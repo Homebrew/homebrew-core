@@ -1,21 +1,27 @@
 class AwsSsoCli < Formula
   desc "Securely manage AWS API credentials using AWS SSO"
   homepage "https://synfinatic.github.io/aws-sso-cli/"
-  url "https://github.com/synfinatic/aws-sso-cli/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "3847945ad19bf9dddaea3a095095fb6e6425d95f8f1ca30d0a5a1f569aeaeaa3"
+  url "https://github.com/synfinatic/aws-sso-cli/archive/refs/tags/v2.4.1.tar.gz"
+  sha256 "1c368a61e46c820945386d0960bac01d26634104e6d24c424abee820daee91b5"
   license "GPL-3.0-only"
   head "https://github.com/synfinatic/aws-sso-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f47036c2b8442cebbf46a951d601851b01ce31e6c075dbb30f2d4a179bf8946e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "aa4bcaf928d65a51d381adeddc0c82a2f76c25b605dbbfb67474ac0622bdbc14"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fe0f94d12f81a718e14ca383c28f7bce59be609673b9af5f456731222d12c1c0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9ef27a3008e909b44d6db8c7c2c7bd75efee8eaedc18277dddc28273b4abe7e6"
-    sha256 cellar: :any,                 arm64_linux:   "e83522c25cf6fe87164978ca43667cce6ad75dcba79cfeeb5ee4589c00f9834b"
-    sha256 cellar: :any,                 x86_64_linux:  "b00d7b1911c9da19a42476f185d956f596663cf0d5e6f20df01d560ba3ae2b81"
+    manifest_sha256 "b461bc2182842fce08bad415fa82bc7642c4548df490a8759a361ce14aff5678"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0784e7c92a218c5b5a0890fc43f933d694b0327d38f0a78b4a6c1ca03252d55"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "603963fdc881ef9c9cb26f8908cb84957a0c34fb734efe285bb803b4cea6759b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f4759a5e0ec82adcbc36b96be72a7a17db02ea006c22da2b172622c21e2be9a1"
+    sha256 cellar: :any,                 arm64_linux:       "051d03083e6cc25cdb40760ef3fb23ab11643559712708269c8ad19299f1d952"
+    sha256 cellar: :any,                 x86_64_linux:      "f33492ee3dc68d481cfff1ec760a69f0913e652a9364b0970e694a7db4f363fd"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

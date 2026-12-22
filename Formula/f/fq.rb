@@ -7,14 +7,13 @@ class Fq < Formula
   head "https://github.com/circonus-labs/fq.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "319d0358ae90ea27c5159a4585fc403b3d7aad3e58a9b6d0f9b2cc5e336e4228"
-    sha256 arm64_sequoia: "33e9232200183fa00074369edd7822c4bdd5b34eca4f0bf1e6f46536b99bdf22"
-    sha256 arm64_sonoma:  "37327110567a05788dbae0310ac20b1c1790a1e1642117435ac900a013bfc5dd"
-    sha256 arm64_ventura: "0c8d4409a94927f6f2a848bb04de94f78de2c1237bc84e0c798ab7cb66900663"
-    sha256 sonoma:        "1d570f53f452d8ec4c4083cd66c8584afaef37ffa23127e048eeb11f8088885e"
-    sha256 ventura:       "7dd8e45903e1180c2f88a33e7d7690c6e897084114b770d52fe1415183051452"
-    sha256 arm64_linux:   "598374e01be91a1db12f92c5a04c4722ee287d11e44437628a99043a7f4a9c3c"
-    sha256 x86_64_linux:  "2425df3421667d23f2734b087ca7c28707ece5604dc7b521313134e102865ba0"
+    rebuild 1
+    manifest_sha256 "320fe526494f3fc1006fc980e308f1b2cc91182915622162d01227c2484da435"
+    sha256 arm64_golden_gate: "0ee4f40eee6d68ea8e39759b2bdb59036eb03863b435c0ca11d21243e2b3a26c"
+    sha256 arm64_tahoe:       "af9f15d2ab89561c12e797f7e709e1b26e47cce0759823f5c6d0478a003b6198"
+    sha256 arm64_sequoia:     "9bb54081fd33ccff3f7cbef0361a7cd1744ba09cbb67f41e779a1dda1b4cd251"
+    sha256 arm64_linux:       "0d08e1ca55ac0b75b522c204cb0aca4bd0044e1f287088858bb84a6cfe9d04a9"
+    sha256 x86_64_linux:      "2c21025a440f8167559fb2daf944f4fbc138b23a472aa0b4f792bc69e0bff46b"
   end
 
   depends_on "concurrencykit"
@@ -24,9 +23,11 @@ class Fq < Formula
 
   on_linux do
     depends_on "bind" => :test # for `dig`
-    depends_on "openssl@3"
+    depends_on "openssl@4"
     depends_on "util-linux"
   end
+
+  allow_network_access! :test
 
   def install
     ENV.append_to_cflags "-DNO_BCD=1"
@@ -42,13 +43,9 @@ class Fq < Formula
   test do
     ipv4 = shell_output("dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com | tr -d '\"'").strip
     port = free_port
-    pid = spawn sbin/"fqd", "-p", port.to_s, "-n", ipv4, "-D", "-c", testpath/"test.sqlite"
-    begin
+    with_test_process(sbin/"fqd", "-p", port.to_s, "-n", ipv4, "-D", "-c", testpath/"test.sqlite") do
       output = shell_output("curl --silent --retry 5 --retry-connrefused 127.0.0.1:#{port}")
       assert_match "Circonus Fq Operational Dashboard", output
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

@@ -1,8 +1,8 @@
 class Gitea < Formula
   desc "Painless self-hosted all-in-one software development service"
   homepage "https://about.gitea.com/"
-  url "https://dl.gitea.com/gitea/1.27.3/gitea-src-1.27.3.tar.gz"
-  sha256 "3283ae40dd1f7b09450bb5a56455e78106fe17f4211d254c7c0179b8927bf382"
+  url "https://dl.gitea.com/gitea/28.5.0/gitea-src-28.5.0.tar.gz"
+  sha256 "a607b4d3d08913d5e2000e646b0310edc1d62934a181d5443907aac4164cab9a"
   license "MIT"
 
   livecheck do
@@ -13,11 +13,12 @@ class Gitea < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e745cce0048869e7c012e656b243e879656625977cd540f9ba0843c92d16d7b5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "44f860fbf3429a7d0d8ef69bb681c3c68475d78d27f92358e95537f8bdc3cde6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5546c8c86cad8c950ca230c6a3c2dbd87b2836e54753cdbd75ce84aba6cc92d9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c74bb2e980b2d5f5ae4ab26524738596ea56a7b89e619b3ba211e6fce7bdccea"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "dcbb9d8029716b6164ec34f2d7697e7cbb0162fccbba5a4b3333d7ad5779eca9"
+    manifest_sha256 "d1ad9cbd39bfc7ee40ac50fa95b49abc268fd0edafac5990bd79a04809fd5259"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bca4ae13d99db61ace89e9b5390524d0fa092437c2e10034a17af6fef97cd7eb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5071fbfc8fc07233a333f936a652e297c4957d59ed1389fe8af8923fc05c397f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d7a1e2ed82d3f60f6a9c78ff3f0a69db0c29cb53563a512aa0ec18e547e12303"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "90554ea095c4d20ea282042f1c4c5547c69f8c929bb0daf699f0d7f5fa9d068a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3a042bfbfcc7398cb31afafa9e2755686ecf24bcee4a6dac5eb93af334ef27d8"
   end
 
   head do
@@ -30,6 +31,8 @@ class Gitea < Formula
   depends_on "go" => :build
 
   uses_from_macos "sqlite"
+
+  allow_network_access! :test
 
   def install
     ENV["TAGS"] = "bindata sqlite sqlite_unlock_notify"
@@ -51,17 +54,14 @@ class Gitea < Formula
     ENV["GITEA_WORK_DIR"] = testpath
     port = free_port
 
-    pid = spawn bin/"gitea", "web", "--port", port.to_s, "--install-port", port.to_s
+    with_test_process(bin/"gitea", "web", "--port", port.to_s, "--install-port", port.to_s) do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused http://localhost:#{port}/api/settings/api")
+      assert_match "Go to default page", output
 
-    output = shell_output("curl --silent --retry 5 --retry-connrefused http://localhost:#{port}/api/settings/api")
-    assert_match "Go to default page", output
+      output = shell_output("curl -s http://localhost:#{port}/")
+      assert_match "Installation - Gitea: Git with a cup of tea", output
 
-    output = shell_output("curl -s http://localhost:#{port}/")
-    assert_match "Installation - Gitea: Git with a cup of tea", output
-
-    assert_match version.to_s, shell_output("#{bin}/gitea -v")
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      assert_match version.to_s, shell_output("#{bin}/gitea -v")
+    end
   end
 end

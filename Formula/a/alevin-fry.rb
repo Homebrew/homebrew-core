@@ -1,22 +1,29 @@
 class AlevinFry < Formula
   desc "Efficient and flexible tool for processing single-cell sequencing data"
   homepage "https://github.com/COMBINE-lab/alevin-fry"
-  url "https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.18.1.tar.gz"
-  sha256 "2b1e0d11c48ec6f589fed5bf7c0c05e91bd121292518bb65fcad6bd55e457b15"
+  url "https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "7f1f4a6c9b4d8093c2bc6f7c499a75ef67916f4601b76d140cc5eed79830db69"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c52467fb225b1c947bf6f623db94fc84a105eb7235bd1d687db115ffa20694a8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b3ee1b5c517558b0a3428b49decaaf59f1b0af4fea4ddf244c2d8fe0e3352ea5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "68788a4301a0d0f7557263bcab237694c845fa2914191299970d86208650112a"
-    sha256 cellar: :any,                 arm64_linux:   "ec0899235f2eed93250da44359c193d98a52cb8fdc6443fd66424fe4ee1a7d09"
-    sha256 cellar: :any,                 x86_64_linux:  "c49083981fb95ce4ad48f4ff3850328a1dc2924a943f2235701dfc9c0628b78a"
+    manifest_sha256 "dcc34d935d54b22de99ef36540598b0c5ff2600cc2ebd4ea9c787d49a1e30391"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bdd125d9e4fdbdd07da62dd1f4b260dd8bb8c8437ef24cc17c40871e92c5875b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a4aa678a08d76b5832982cafb5206132786eb90c64f9cf2b1b4a01c42bac8fd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d730479bd86f3bf944a218f98b043cc7830fa4b8d34f9f1e6c44eda378cf997"
+    sha256 cellar: :any,                 arm64_linux:       "abdcd17bc8b75fdc94a302ffb4b78ea1341871c4a1aa8e5a82d70049cc16d621"
+    sha256 cellar: :any,                 x86_64_linux:      "eacff331fd05658c864c067597e634d94b09775c05523f41d776cce6eeb21c83"
   end
 
   depends_on "cmake" => :build
   depends_on "rust" => :build
 
   uses_from_macos "bzip2"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

@@ -1,31 +1,40 @@
 class Cppinsights < Formula
   desc "See your source code with the eyes of a compiler"
   homepage "https://cppinsights.io/"
-  url "https://github.com/andreasfertig/cppinsights/archive/refs/tags/v_21.1.tar.gz"
-  sha256 "205361d9a19e78a7bfe62b673fc1f86e41af6f6bae37a427c2be2e2444171ff2"
+  url "https://github.com/andreasfertig/cppinsights/archive/refs/tags/v_23.1.tar.gz"
+  sha256 "2c2ac2f96612e8e789c96305031dd55af3d399a572989827d1657c388cdbdbb6"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "c90332769d11df6c4f53571711bc957fd3dd9b85efb36cf8514ec4b68f536763"
-    sha256 cellar: :any,                 arm64_sequoia: "08003aceaa6b2252c6b05cf8f5800cd7b38f0fb3e3f9761ae15bad20a1893028"
-    sha256 cellar: :any,                 arm64_sonoma:  "14204b9de05e74325bcdb50588d6a7ce1549d621b8b256aca59fa25fa567f941"
-    sha256 cellar: :any,                 sonoma:        "d066316a0e075f75bf5681bca990302e2391c986198473c0d4412a237026fa27"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "24f0a681d41862e78db82eadb6334ef1f94a73136281ba9c5b4d7598a8961f62"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "378068391598d3fd0e3a53212ab3d9541391e19fa38ae27f0b6fd572ca873a17"
+    manifest_sha256 "89e9fbe859d8063697cd5f3aab31d943c440db0179875297fcb535a3bd357b1c"
+    sha256 cellar: :any, arm64_golden_gate: "b5633c0e313c6fd70f9410ffd5a10617ecbbaaa152713b912d5da69cfa814863"
+    sha256 cellar: :any, arm64_tahoe:       "30982f0823a19c63dc716f05d93eaa5c7ac2597d7a31de8234160b90d9de5eb6"
+    sha256 cellar: :any, arm64_sequoia:     "3e791d40ac93afe5c9fef513e43f01c5ab05dd6eb5bd98d5c95c9adfba99824f"
+    sha256 cellar: :any, arm64_linux:       "ad14e8ac3e990a2361d68aeee61268b7c2df80df4df147191bfee0b858a2384f"
+    sha256 cellar: :any, x86_64_linux:      "b8122edafbeda16ff1136088b5a8c8d0174340ec7e24ac48d11c04566141661a"
   end
 
   depends_on "cmake" => :build
-  depends_on "llvm@21"
+  depends_on "llvm"
 
   fails_with :clang do
     build 1500
     cause "Requires Clang > 15.0"
   end
 
+  fails_with :gcc do
+    version "14"
+    cause "GNU version must be at least 15.1"
+  end
+
+  deny_network_access!
+
   def install
     args = %W[
-      -DINSIGHTS_LLVM_CONFIG=#{formula_opt_bin("llvm@21")}/llvm-config
+      -DINSIGHTS_LLVM_CONFIG=#{formula_opt_bin("llvm")}/llvm-config
       -DINSIGHTS_USE_SYSTEM_INCLUDES=OFF
+      -DCLANG_LINK_CLANG_DYLIB=ON
+      -DLLVM_LINK_LLVM_DYLIB=ON
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args

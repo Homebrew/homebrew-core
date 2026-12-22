@@ -1,28 +1,53 @@
 class Caddy < Formula
   desc "Powerful, enterprise-ready, open source web server with automatic HTTPS"
   homepage "https://caddyserver.com/"
-  url "https://github.com/caddyserver/caddy/archive/refs/tags/v2.11.4.tar.gz"
-  sha256 "2c3d02078286a6282cdb4d1d8744077788d556659dac0b64d8ed5886a7e5aeb9"
+  url "https://github.com/caddyserver/caddy/archive/refs/tags/v2.11.9.tar.gz"
+  sha256 "fefbe1f72b7a7e244f348c20eba377bb1e6964f51594229d2f38c49eaa2aa9a4"
   license "Apache-2.0"
   head "https://github.com/caddyserver/caddy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8e9aa3be3d01ea8128bd16cdb0de0b274da276dba4882addedd43b8748ad94d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8e9aa3be3d01ea8128bd16cdb0de0b274da276dba4882addedd43b8748ad94d3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8e9aa3be3d01ea8128bd16cdb0de0b274da276dba4882addedd43b8748ad94d3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "27b2aa14d92c02c159a265f1604240cfd55963e6ba5563b7ccac752937624859"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "24e586256f93f81b80de38b8bce008cbaf788f925b81e6aedecf98c7d3612385"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ccfdb7ee4df4bbcbcba207c4a7009fc7d5859435df1277c784421b67d7127639"
+    manifest_sha256 "022d99e19065137226a2ba1a2bbf4dec887e8b94374b129a68ff78ed1c20f4e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9522302c4179ab5aa1cb2246dc8cb0a3d4668188de10bfaddd282ef82dda67fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9522302c4179ab5aa1cb2246dc8cb0a3d4668188de10bfaddd282ef82dda67fd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9522302c4179ab5aa1cb2246dc8cb0a3d4668188de10bfaddd282ef82dda67fd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "199f0c473ff879b4e43f3821b1367a2c3de79f220f3ffbfcdfbe8d2c5ed12bdd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "00014376a9c22d92260efe9baf64b294a13f5d15bfbef1b4fe22c9a4852d308a"
   end
 
   depends_on "go" => :build
 
   resource "xcaddy" do
-    url "https://github.com/caddyserver/xcaddy/archive/refs/tags/v0.4.5.tar.gz"
-    sha256 "53c6a9e29965aaf19210ac6470935537040e782101057a199098feb33c2674f8"
+    url "https://github.com/caddyserver/xcaddy/archive/refs/tags/v0.4.7.tar.gz"
+    sha256 "a8a092d076ea70a42198d4b35c0872da893c6d32c2d02c9df5b8935ee8ffb7ec"
+
+    livecheck do
+      url :url
+      strategy :github_latest
+    end
+  end
+
+  # `test do` block runs a local server
+  allow_network_access! :test
+
+  def fetch
+    # caddy's own modules, for the `go run cmd/caddy/main.go` completions step
+    # and as the dependencies of the tagged caddy module xcaddy builds
+    system "go", "mod", "download", "all"
+    # the tagged caddy module itself, resolved by xcaddy at build time
+    system "go", "mod", "download", "github.com/caddyserver/caddy/v2@v#{version}" unless build.head?
+    # xcaddy's own modules
+    resource("xcaddy").stage do
+      system "go", "mod", "download"
+    end
   end
 
   def install
+    # modules were downloaded and sumdb-verified in `fetch`; the temp module
+    # xcaddy creates has no go.sum, so serve it from the local cache only
+    ENV["GOPROXY"] = "off"
+    ENV["GOSUMDB"] = "off"
+
     revision = build.head? ? version.commit : "v#{version}"
 
     resource("xcaddy").stage do
@@ -69,14 +94,13 @@ class Caddy < Formula
       }
     EOS
 
-    fork do
-      exec bin/"caddy", "run", "--config", testpath/"Caddyfile"
-    end
-    sleep 2
+    with_test_process(bin/"caddy", "run", "--config", testpath/"Caddyfile") do
+      sleep 2
 
-    assert_match "\":#{port2}\"",
-      shell_output("curl -s http://127.0.0.1:#{port1}/config/apps/http/servers/srv0/listen/0")
-    assert_match "Hello, Caddy!", shell_output("curl -s http://127.0.0.1:#{port2}")
+      assert_match "\":#{port2}\"",
+        shell_output("curl -s http://127.0.0.1:#{port1}/config/apps/http/servers/srv0/listen/0")
+      assert_match "Hello, Caddy!", shell_output("curl -s http://127.0.0.1:#{port2}")
+    end
 
     assert_match version.to_s, shell_output("#{bin}/caddy version")
   end

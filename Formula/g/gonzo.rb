@@ -1,22 +1,29 @@
 class Gonzo < Formula
   desc "Log analysis TUI"
   homepage "https://gonzo.controltheory.com/"
-  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.4.3.tar.gz"
-  sha256 "cc9b0c79238f39b18f05ac5076c286166984d55056e8583fd9964b6594f7409f"
+  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.5.2.tar.gz"
+  sha256 "2e2b83dbfc93a47a0e24e55b99e27f90a95e9bc15b5327a287487b27e6e32e7b"
   license "MIT"
   head "https://github.com/control-theory/gonzo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2d6602046e138f09da26fa730ac9660480847da629d3fbd85bb6179f64b0deb8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2d6602046e138f09da26fa730ac9660480847da629d3fbd85bb6179f64b0deb8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2d6602046e138f09da26fa730ac9660480847da629d3fbd85bb6179f64b0deb8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c4c4aab8a07b939305efa47bc763368bf8a3d43f5df116e0da6fd06cfe2f2e7e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b55d2938983e60a000098a29abf11eb79454823ce68bd682e9cc0c301992f30a"
-    sha256 cellar: :any,                 x86_64_linux:  "3dcda4692cf03c51c582043450024d31e083a0e352270a6633dc46e9880a1c80"
+    manifest_sha256 "19a40ca11cb658409491d63a2007055c30d7e1bf28342236df91a2ca340e1834"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7cdbfe34cedf9b85dca1fe374c0cf186bdb13150ff7e4dfb13aa412ba45da6b2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7cdbfe34cedf9b85dca1fe374c0cf186bdb13150ff7e4dfb13aa412ba45da6b2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cdbfe34cedf9b85dca1fe374c0cf186bdb13150ff7e4dfb13aa412ba45da6b2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d20660813c66d92a558be307d49c853246e311d3c338c14d9b916c0cba738122"
+    sha256 cellar: :any,                 x86_64_linux:      "f524e27becea517f20a556883fdaf859ac89eea03c74be0fc92d0dff1af75b69"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "make", "web-deps"
+    system "go", "mod", "download"
+  end
 
   def install
     # UI build

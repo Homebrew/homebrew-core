@@ -1,9 +1,10 @@
 class Meilisearch < Formula
   desc "Ultra relevant, instant and typo-tolerant full-text search API"
   homepage "https://docs.meilisearch.com/"
-  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.53.1.tar.gz"
-  sha256 "b1041d18f18f70b0069689fe46cebfe1d34fe80f48db1177a79a9ca89db5ccdc"
+  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.60.2.tar.gz"
+  sha256 "ca1e1a641bc5d69f45d732c1f8ee834a1efe2ebb8417004e3aa54003c3a00cc9"
   license "MIT"
+  head "https://github.com/meilisearch/meilisearch.git", branch: "main"
 
   # There can be a notable gap between when a version is tagged and a
   # corresponding release is created, so we check the "latest" release instead
@@ -14,15 +15,18 @@ class Meilisearch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5fe0eec48314ff4382c0d9047f08800316667c3189a101140ff392ecfd5eefa2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7c1364596162dd2811c6add0d69133461f96a6571d8735157d93dfe3e0372d4e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "60820cc873b1538fd30fbfe9e553a89b16e1ce45e9c50f518d8bbaac4234def8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d77b2d8c715567c678b6fa94039233c9885bcca239996da39767cf278d1baeb5"
-    sha256 cellar: :any,                 arm64_linux:   "937b0ce58dbb49a74d6846381f9927fb4bea90d3ffa307da490b7fb19570b401"
-    sha256 cellar: :any,                 x86_64_linux:  "f1da77a5131988526f2e217ae6899cb04d35cb045dd11134e55117664d2b2f74"
+    manifest_sha256 "75a95630a92474cc93353f2a32c982823fd295ee733086f098ae29530aea1f37"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb207aeb7b98ac2752eaee759bf124838803065256543e97eb85b279c41c88a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "894ce9779ea87812c06f21ba366e3f8126aa81882eafb463ea51a288e345bea5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80968e6cd9eaa6ef1ab79eed717078b68b072030b1dbc470fcb5b64ded105f05"
+    sha256 cellar: :any,                 arm64_linux:       "679e1bb3617754a5b00952dd1c387c22ea375e59625733d07f3d8d668a65cf10"
+    sha256 cellar: :any,                 x86_64_linux:      "4d5d82ccb76be154006345346238b30a96550152461e53f3fdfeb8335dfebd6b"
   end
 
   depends_on "rust" => :build
+
+  # `:build` phase needs network access because of `lindera-ko-dic` crate
+  deny_network_access! :postinstall
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/meilisearch")
@@ -38,8 +42,9 @@ class Meilisearch < Formula
 
   test do
     port = free_port
-    spawn bin/"meilisearch", "--http-addr", "127.0.0.1:#{port}"
-    output = shell_output("curl --silent --retry 5 --retry-connrefused 127.0.0.1:#{port}/version")
-    assert_match version.to_s, output
+    with_test_process(bin/"meilisearch", "--http-addr", "127.0.0.1:#{port}") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused 127.0.0.1:#{port}/version")
+      assert_match version.to_s, output
+    end
   end
 end

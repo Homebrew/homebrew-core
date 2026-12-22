@@ -1,16 +1,17 @@
 class Fselect < Formula
   desc "Find files with SQL-like queries"
   homepage "https://fselect.rocks"
-  url "https://github.com/jhspetersson/fselect/archive/refs/tags/0.10.3.tar.gz"
-  sha256 "e2dc2d40c58c273a6e9efece80ad14dc05f07ad01bbafd0fba5da3ebd73464e1"
+  url "https://github.com/jhspetersson/fselect/archive/refs/tags/0.10.5.tar.gz"
+  sha256 "6bce95ce28acbba074c36911d176c0a38b6799010653afa1abc35084bad642b0"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "99cec9b7bba4d90fca104cf8949826a97849d041f2f052007f5fcedf32a1d6c5"
-    sha256 cellar: :any, arm64_sequoia: "42f58f785525bb87984c994713ffa21a44a4ceabfeb812c6548a8d1570bad3fe"
-    sha256 cellar: :any, arm64_sonoma:  "5c79c29b248651ff890eb213928065f46d0b36359bdbfe1d8fa41bbf79bdb75b"
-    sha256 cellar: :any, arm64_linux:   "614ab046a0b92ee63de2494eb6ab0cbbe8d8ffabedb77e8666325938dcd90b75"
-    sha256 cellar: :any, x86_64_linux:  "1b63add6068e7da53581b051d2c290c7a187ae91a7d6c7ea1c675964587a5f90"
+    manifest_sha256 "db78f917d6c6d828fde8e0af72a31aa2d10f75fdb0877957cedf241b33260a9d"
+    sha256 cellar: :any, arm64_golden_gate: "1bfad5d0640c8760c4e27d26cb5ae66adb409c247bf6c1c6a2368dda4296d54d"
+    sha256 cellar: :any, arm64_tahoe:       "beddeaac5bc349000df136589a7686cb5b5a5bf887f6ae7dd5f6d597161407a9"
+    sha256 cellar: :any, arm64_sequoia:     "17435c290a8102af499173983babf15aa9450058077fecf62ec82fdf2a720424"
+    sha256 cellar: :any, arm64_linux:       "08eca9e8a00474985fb1b22cdc47065f6f35d0d4419207eaa423ccff5f2eface"
+    sha256 cellar: :any, x86_64_linux:      "87b8b9ebc6b981757090a259a101dd7e090a0d57c03cf588594ef1f85352a0ff"
   end
 
   depends_on "cmake" => :build # for libz-ng-sys
@@ -20,6 +21,12 @@ class Fselect < Formula
   depends_on "libgit2"
 
   uses_from_macos "bzip2"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"

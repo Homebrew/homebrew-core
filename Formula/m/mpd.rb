@@ -1,18 +1,18 @@
 class Mpd < Formula
   desc "Music Player Daemon"
   homepage "https://www.musicpd.org/"
-  url "https://github.com/MusicPlayerDaemon/MPD/archive/refs/tags/v0.24.15.tar.gz"
-  sha256 "448172fcd26aa6eb8bfe95c998cf7bd612ae6beaf5ba54f2cbf984d0249d3de4"
+  url "https://github.com/MusicPlayerDaemon/MPD/archive/refs/tags/v0.25.3.tar.gz"
+  sha256 "46c4419656a288ad797be015f0016bef97168976712b06b40c0ef2d2851822bd"
   license "GPL-2.0-or-later"
-  revision 2
   head "https://github.com/MusicPlayerDaemon/MPD.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6c9360d4abdcce793a1e6d0dc961d414541fea579261757b0dc5704dfdb906b8"
-    sha256 cellar: :any, arm64_sequoia: "2f465cbaf1247fea2fd0f57024bef593b38254cc0bb68705fe709d3713ba86e8"
-    sha256 cellar: :any, arm64_sonoma:  "0dc5d22b2195c7b899de19b16d2bacf66983026908e7dd01175ecddb30a1dcc0"
-    sha256 cellar: :any, arm64_linux:   "50bebe69071d3e58958389e391ffc5041eb11c0714e9f55917c31b4e4079ef50"
-    sha256 cellar: :any, x86_64_linux:  "d347547203b568f673073f1d8c65b769f872d21927d59fcc5a18763f9c43f95d"
+    manifest_sha256 "8414087b0e25c4a38fcf7d0d5c5ae1ad95599cb60508ae0a107f03fa671ab601"
+    sha256 cellar: :any, arm64_golden_gate: "3e8af2157cf3d48fb24a02108895b3e09b98b9cb1dcd4a98a962868a38d89c7d"
+    sha256 cellar: :any, arm64_tahoe:       "8a45b6d798267af6b27ef834c389caf48f1fcf14a9bc4ba56aa3084ab8eeac1a"
+    sha256 cellar: :any, arm64_sequoia:     "cb41a68fb705aab8c331602e6ee84042f377de2ed2cd7b1b170f66faf3642ddd"
+    sha256 cellar: :any, arm64_linux:       "65c1f77175f10fce17412ff70924eb1a36137b6d0f16e4379935a42c7938d336"
+    sha256 cellar: :any, x86_64_linux:      "f5af08e3c9124ea07b84f72dba3c9da153940e3283d8bbadb24d760af61162d9"
   end
 
   depends_on "meson" => :build
@@ -27,7 +27,7 @@ class Mpd < Formula
   depends_on "fluid-synth"
   depends_on "fmt"
   depends_on "game-music-emu"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "lame"
   depends_on "libao"
   depends_on "libid3tag"
@@ -69,6 +69,8 @@ class Mpd < Formula
     depends_on "systemd"
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     if OS.mac? && MacOS.version <= :ventura

@@ -1,23 +1,29 @@
 class Fd < Formula
   desc "Simple, fast and user-friendly alternative to find"
   homepage "https://github.com/sharkdp/fd"
-  url "https://github.com/sharkdp/fd/archive/refs/tags/v10.5.0.tar.gz"
-  sha256 "e6d9e90730bf316101691e49d59cc02565278dc3779d33a77423801569484851"
+  url "https://github.com/sharkdp/fd/archive/refs/tags/v10.5.2.tar.gz"
+  sha256 "8991b6504cac33c00528050622dfe3f2a0db1be1a6faf99f69b46d1a8f737dc5"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/sharkdp/fd.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f8ccfce40967859000e4512fd37b8f0ee178572f3f131d6d6fa37faac4205f16"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "72ac30ac960c40f8bf5746148d94a21f3a14dcb78374108fc5416f29a7a9b146"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d08e1b33c3b39c4ad55a0213c65074ea2c75a7af4559ddfe26f50de361d3f0ac"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c57f68964c5f724c61ab92d691e84d82123fe258e69d416bca3d58d403eeb73a"
-    sha256 cellar: :any,                 arm64_linux:   "fb686c0ddb7761d127084974ca01d9db3a6e14a2e8db50feb709434eebaf6f59"
-    sha256 cellar: :any,                 x86_64_linux:  "651c4799f3f39ff04634016107683fdc333332594a926bdd5623b853855901fd"
+    manifest_sha256 "80f2f3ad9f36c2f2460ba5c57a29dbf7cad4fd818e41eb815cb12a7ea2886f29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e03e492b6c6ace144f79e6397b91fff0138b0657fb4c2332ddabe1fda3da5912"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a8696259e252df9394e6f06488fde396b26caa14b4475e4c19074147031c99db"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c22e0e1a76286468c5a8fe2c3e0898dd7bfa127d66374d8bba5368b77dfed792"
+    sha256 cellar: :any,                 arm64_linux:       "8c27ae96674f38c491cb6c5c04dd284bff98161c061c96469ab0542008d19bcd"
+    sha256 cellar: :any,                 x86_64_linux:      "56444cb4d1d010cf346dbe8a5b2d6f4140208a6467aedb736f37d15f874943c1"
   end
 
   depends_on "rust" => :build
 
   conflicts_with "fdclone", because: "both install `fd` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["JEMALLOC_SYS_WITH_LG_PAGE"] = "16" if Hardware::CPU.arm? && OS.linux?

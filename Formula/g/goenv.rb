@@ -1,8 +1,8 @@
 class Goenv < Formula
   desc "Go version management"
   homepage "https://github.com/go-nv/goenv"
-  url "https://github.com/go-nv/goenv/archive/refs/tags/3.2.0.tar.gz"
-  sha256 "329c9430bba95df90d360e9588d2ad4258d9918b62bba72480113cbae5875fee"
+  url "https://github.com/go-nv/goenv/archive/refs/tags/3.2.3.tar.gz"
+  sha256 "8d389babcbe2f24d84996b3f2ec613c3cf0cf06654db59b7066705c3441f5056"
   license "MIT"
   version_scheme 1
   # TODO: Uncomment when default branch is changed from 'master' to 'main'
@@ -14,19 +14,27 @@ class Goenv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fa06efca46dc559e8bcde9cbbf958a1ff6f0c0f38cd4bdb11b1adaef7ebbaa16"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fa06efca46dc559e8bcde9cbbf958a1ff6f0c0f38cd4bdb11b1adaef7ebbaa16"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fa06efca46dc559e8bcde9cbbf958a1ff6f0c0f38cd4bdb11b1adaef7ebbaa16"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "50ad137f779ebfacc4840ed4ea595d69f5278f93f7eb36c6da39edce078dc763"
-    sha256 cellar: :any,                 x86_64_linux:  "7dbe0c4a8a8ad8a525c778a928e79c95ff1b3c27ad165ccb3acddc81f0d0dc03"
+    manifest_sha256 "4c4ba9eb12304fcf5409c3edc62457f9e8c46d26ecef1a324568e8f58eaa4c3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1405930ab4cb53c47c82a93b7ffab29bb05905ca9b077b0f7eec3c0eaa5bdffc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1405930ab4cb53c47c82a93b7ffab29bb05905ca9b077b0f7eec3c0eaa5bdffc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1405930ab4cb53c47c82a93b7ffab29bb05905ca9b077b0f7eec3c0eaa5bdffc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb52a47a75ca2872c2958b0fda6174977292033e90477fcf72792f718485f4d5"
+    sha256 cellar: :any,                 x86_64_linux:      "271ad5dc89bd2aa9018e853aefc47164c203f580625efc576ede6aca08da600f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
+    build_user = tap&.user || "homebrew"
     ldflags = %W[
       -X main.version=#{version}
-      -X main.commit=#{tap&.user || "homebrew"}
+      -X main.commit=#{build_user}
       -X main.buildTime=#{time.iso8601}
     ]
     system "go", "build", *std_go_args(ldflags:, output: bin/"goenv")

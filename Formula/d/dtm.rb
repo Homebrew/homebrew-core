@@ -7,17 +7,25 @@ class Dtm < Formula
   head "https://github.com/dtm-labs/dtm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9156f67d4bcb54b15e9ee5b1046c4fd71fed0f1e2770c326f158a519384b7bf7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "818718052e97df9ffcfed8c29a8f7bbce0e5302c6639c208c3c080d188ce75c6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "818718052e97df9ffcfed8c29a8f7bbce0e5302c6639c208c3c080d188ce75c6"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "818718052e97df9ffcfed8c29a8f7bbce0e5302c6639c208c3c080d188ce75c6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cb8953792e5ca9d7edd4f56547f3f333ff6bb34de276f60781edd57acedc1288"
-    sha256 cellar: :any_skip_relocation, ventura:       "cb8953792e5ca9d7edd4f56547f3f333ff6bb34de276f60781edd57acedc1288"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "31c5da9b3ef4d90e2612b6b0141f4b105a4e641d595bde14df75647726498cd9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a2def5327f55d8f789fa34bbe6ad73606bbe2807d42a59026f04130456fac0cb"
+    manifest_sha256 "639f6e05d0e6436d39b1ec869011b32dfd77e64114e5a141d96a02717d5029b9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "95ff1f301fe1b93a698227d6c37b9cb3bb906a8a3e973d025071d50e65f29924"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9156f67d4bcb54b15e9ee5b1046c4fd71fed0f1e2770c326f158a519384b7bf7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "818718052e97df9ffcfed8c29a8f7bbce0e5302c6639c208c3c080d188ce75c6"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "818718052e97df9ffcfed8c29a8f7bbce0e5302c6639c208c3c080d188ce75c6"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "818718052e97df9ffcfed8c29a8f7bbce0e5302c6639c208c3c080d188ce75c6"
+    sha256 cellar: :any_skip_relocation, sonoma:            "cb8953792e5ca9d7edd4f56547f3f333ff6bb34de276f60781edd57acedc1288"
+    sha256 cellar: :any_skip_relocation, ventura:           "cb8953792e5ca9d7edd4f56547f3f333ff6bb34de276f60781edd57acedc1288"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "31c5da9b3ef4d90e2612b6b0141f4b105a4e641d595bde14df75647726498cd9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a2def5327f55d8f789fa34bbe6ad73606bbe2807d42a59026f04130456fac0cb"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=v#{version}")

@@ -4,7 +4,7 @@ class ProtocGenGrpcWeb < Formula
   url "https://github.com/grpc/grpc-web/archive/refs/tags/2.1.1.tar.gz"
   sha256 "7766763275c6bf99115c9b535aaa3c507566847d47ea72a1f70da7fe427a98d3"
   license "Apache-2.0"
-  revision 1
+  revision 3
 
   livecheck do
     url :stable
@@ -12,11 +12,12 @@ class ProtocGenGrpcWeb < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c45eba99a26599c4047c46769e2e2077d389e7be3415a4430670d5429021c8a9"
-    sha256 cellar: :any, arm64_sequoia: "f68bdd7172d6c06313043b28fd03dc87d7ea6b641950abff7db3fd325c628e1d"
-    sha256 cellar: :any, arm64_sonoma:  "0c77b82d2e3b4b549e29e57e188574381cf5d4a1759d0d4ad5039cfd64fcaf35"
-    sha256 cellar: :any, arm64_linux:   "1733e5737dd4c074d913e3aa5778be7f6a2c04e0880cfb4f17cfdcfb4ca46b9f"
-    sha256 cellar: :any, x86_64_linux:  "bfacf103e7d09dede55804df05f05dea6c169f7704e3d271f8644c387c69f44a"
+    manifest_sha256 "5701a545263a1e69d94e546377a84a0ec178fa5c2386a6159422932ccc392bcd"
+    sha256 cellar: :any, arm64_golden_gate: "e34daeba9626a5e67c7594b41439606e43cce479faed540aa8453fe3e342de34"
+    sha256 cellar: :any, arm64_tahoe:       "235b9f5af00cd7a47f855d2a14795ef5d7f32b3b27a6e605317a24b3b26d1a17"
+    sha256 cellar: :any, arm64_sequoia:     "36eaab718758eb1811fd7ff9619edbb19a3519b829dcfe4908ecdfed3b57e3a8"
+    sha256 cellar: :any, arm64_linux:       "3d609158b2b4a15910070f6adc02569a0dcf9c43b7ab46268e580855f3d9c4f2"
+    sha256 cellar: :any, x86_64_linux:      "6bb20c7eee29c428192384171899b643e1c7bd86dd155e3dd70003cdd864b8fa"
   end
 
   depends_on "cmake" => :build
@@ -33,6 +34,8 @@ class ProtocGenGrpcWeb < Formula
     type :unofficial
     resolves "https://github.com/grpc/grpc-web/issues/1522"
   end
+
+  allow_network_access! :test
 
   def install
     # Workarounds to build with latest `protobuf` which needs Abseil link flags and C++17
@@ -63,7 +66,7 @@ class ProtocGenGrpcWeb < Formula
         rpc RunTest(Test) returns (TestResult);
       }
     PROTO
-    protoc = Formula["protobuf"].bin/"protoc"
+    protoc = formula_opt_bin("protobuf")/"protoc"
     system protoc, "test.proto", "--plugin=#{bin}/protoc-gen-grpc-web",
                    "--js_out=import_style=commonjs:.",
                    "--grpc-web_out=import_style=typescript,mode=grpcwebtext:."

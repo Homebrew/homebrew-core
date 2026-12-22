@@ -12,6 +12,7 @@ class Alluxio < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "750ae28ed3e7ffee75fe1ee441f061cbe0ec4067f546a654a472f1e7da808193"
     sha256 cellar: :any_skip_relocation, all: "5063a69bf2f9fb8db4f197d44aa9098e206c9b69ab03c2c7f3a2698c94c21f8c"
   end
 
@@ -21,11 +22,7 @@ class Alluxio < Formula
   # Alluxio requires Java 8 or Java 11
   depends_on "openjdk@11"
 
-  def default_alluxio_conf
-    <<~EOS
-      alluxio.master.hostname=localhost
-    EOS
-  end
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]
@@ -39,7 +36,11 @@ class Alluxio < Formula
     ln_sf "#{etc}/alluxio/alluxio-env.sh", "#{libexec}/conf/alluxio-env.sh"
 
     defaults = etc/"alluxio/alluxio-site.properties"
-    defaults.write(default_alluxio_conf) unless defaults.exist?
+    unless defaults.exist?
+      defaults.write <<~EOS
+        alluxio.master.hostname=localhost
+      EOS
+    end
     ln_sf "#{etc}/alluxio/alluxio-site.properties", "#{libexec}/conf/alluxio-site.properties"
 
     # Build `:all` bottle.

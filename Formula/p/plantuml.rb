@@ -1,8 +1,8 @@
 class Plantuml < Formula
   desc "Draw UML diagrams"
   homepage "https://plantuml.com/"
-  url "https://github.com/plantuml/plantuml/releases/download/v1.2026.8/plantuml-1.2026.8.jar"
-  sha256 "5e1ecfa8ecd32c90b03bbf3b1eb6f020943f98ab0fcf4032be31a0002ee2c462"
+  url "https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar"
+  sha256 "e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686"
   license "GPL-3.0-or-later"
   version_scheme 1
 
@@ -12,11 +12,14 @@ class Plantuml < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "c847f51ca480be6219f2558c44966ae4625407bf7b1d5d66a0684c6777a40f2c"
+    manifest_sha256 "6690a5cad158e5ddc761e2ece6c4dcba090b6d2680bb1e3a15728a447bf2b533"
+    sha256 cellar: :any_skip_relocation, all: "34ee70d40f7c24c9bc9ec1a0c7c5bd21ae223687ab2862350d488b01180a973c"
   end
 
   depends_on "graphviz"
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     jar = "plantuml.jar"

@@ -1,8 +1,8 @@
 class Calcurse < Formula
   desc "Text-based personal organizer"
   homepage "https://calcurse.org/"
-  url "https://calcurse.org/files/calcurse-4.8.2.tar.gz"
-  sha256 "849ba852c7f37b6772365cb0c42a94cde0fe75efba91363e96a0e7ef797ba565"
+  url "https://calcurse.org/files/calcurse-4.9.1.tar.gz"
+  sha256 "111f58413e62d47e6eda5807f63b589a2b458e4bf3c80f156ded0107957aa675"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,14 +11,12 @@ class Calcurse < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "36702d8f775d240b6968de8c9920deb70f8a1c4174efb8807a65b137a17abe6d"
-    sha256 arm64_sequoia: "f120135e45863a612646065cb340a33af4dad61e43d7390ad13c04a1fb1cce97"
-    sha256 arm64_sonoma:  "d242f4958c5af9df7208d7b933af6d7a37309754962b38b3979ac639edd28937"
-    sha256 arm64_ventura: "3a330a186dc9bbd742e76b1b366f4a5c2e687ef7f7cee377e8f313cf61dd2d67"
-    sha256 sonoma:        "fc2881f5a9216f5709a37c284406ee3e648c396fd90dedeadebcbee6bd3e8fde"
-    sha256 ventura:       "0141f2a451f9d2be67f5f4e0baef21e97ae4821b4733cdc1c6af2e174ca0a0a1"
-    sha256 arm64_linux:   "3c4da058a54e0a401ac9416c0a57e27e7fd05f02d1ab00bd0f8b4caef798d287"
-    sha256 x86_64_linux:  "d3e722c7e8f3f64fec8f389fa7d46f5799d20a6bb1805a5b0b84aa491325f408"
+    manifest_sha256 "3d83e775315e891a25ff5aa9d7ca825ad0c59ff0d010dc78c00f101319d4f3ec"
+    sha256 arm64_golden_gate: "5d919d1105101456dc8edbd70ad16f914a028aa3210cb6d3205afbd8a9f2a4e9"
+    sha256 arm64_tahoe:       "2ff5c6cda82119ae5677bd6f0331b6443f52a2a8472497198f5524b90c076a93"
+    sha256 arm64_sequoia:     "f0c8b5a5111c647332d1ffc1e54b6eaa6d5884fc50ca4371b84d6005ab8468b2"
+    sha256 arm64_linux:       "ef35631e6bd89ad74c524a86d281251aba13d1ddcd28ae65bc1e411dfc1487c1"
+    sha256 x86_64_linux:      "b2343243b2a588c1d0538a1280d48b190f13a140826460ef5845d56c78e26845"
   end
 
   head do
@@ -35,6 +33,8 @@ class Calcurse < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?

@@ -1,21 +1,27 @@
 class MultiGitter < Formula
   desc "Update multiple repositories in with one command"
   homepage "https://github.com/lindell/multi-gitter"
-  url "https://github.com/lindell/multi-gitter/archive/refs/tags/v0.63.1.tar.gz"
-  sha256 "44114005fd83484a9a3f066aff58cc5d75607a6af14796eeb3c90ab45a70c211"
+  url "https://github.com/lindell/multi-gitter/archive/refs/tags/v0.64.0.tar.gz"
+  sha256 "82cbb58888eeba869702ea60b508d964e093da3b14beb5bf1b93e9cd5aa013f1"
   license "Apache-2.0"
   head "https://github.com/lindell/multi-gitter.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6cc05176fff40c5316f35fd8ebb64661efc2017bee9fe1fd7ff0cb8f0d9115e5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6cc05176fff40c5316f35fd8ebb64661efc2017bee9fe1fd7ff0cb8f0d9115e5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6cc05176fff40c5316f35fd8ebb64661efc2017bee9fe1fd7ff0cb8f0d9115e5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0b2257dca26a7435580255465f33009d0c3b8ad02bc9d54ca6683e38f4277bf5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a215c4672845425df984d04ca25bd11920d4bdad89a53a6a6b6ed204e9cff103"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c008865158a8066123236886afeca1ef27ae78ff7900bc755b299465c113003d"
+    manifest_sha256 "236fc08d7ee311246803b697fa073d2b44d541cf711efdc7896c5e140c8e5826"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d05ff0240f138a63673f450ffdeed76334356e3a48c6b20d702e7065edc59e96"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d05ff0240f138a63673f450ffdeed76334356e3a48c6b20d702e7065edc59e96"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d05ff0240f138a63673f450ffdeed76334356e3a48c6b20d702e7065edc59e96"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a051f1c67488855ccbae81d9a6fe5919eb0f7b50c7c42a087fca51296deafd4a"
+    sha256 cellar: :any,                 x86_64_linux:      "5a66fb4f8232f7fc7014eeb308bb6df4ff3680149380edb8891cf61af38ca987"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser)

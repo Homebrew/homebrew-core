@@ -1,0 +1,107 @@
+name: Attestation sweep
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/attestation-sweep.yml
+  schedule:
+    # Once every day at 3AM
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+concurrency:
+  group: attestation-sweep
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  GH_NO_UPDATE_NOTIFIER: 1
+  GH_PROMPT_DISABLED: 1
+  GH_REPO: ${{ github.repository }}
+  REPORTING_ISSUE: 139929
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  sweep:
+    if: github.repository == 'Homebrew/homebrew-core'
+    strategy:
+      fail-fast: false
+      matrix:
+        # The verifier has to agree on every system that pours bottles.
+        runner: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    permissions:
+      issues: write
+    env:
+      # Formulae are read from the checkout, which has every bottle of each
+      # where the JSON API only has the runner's.
+      HOMEBREW_NO_INSTALL_FROM_API: 1
+      # Manifests are small and a runner's few cores would otherwise allow
+      # only six or eight downloads at a time.
+      HOMEBREW_DOWNLOAD_CONCURRENCY: 16
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
+        with:
+          core: true
+          cask: false
+          brew-gh-api-token: ""
+
+      # Anonymous, as an install is: nothing here is given a token.
+      - name: Verify the attestation of every bottle
+        run: |
+          report="${RUNNER_TEMP}/attestation-sweep.json"
+          tap="$(brew --repository homebrew/core)"
+          # Every bottle is compared with the JSON API, which lags the tap, so
+          # the sweep runs on the revision that the API was generated from.
+          # GitHub Pages takes about 20 minutes to serve a formulae.brew.sh
+          # deploy from all of its servers and the CDN caches each file for 10
+          # more, so until then each platform's API can name another revision.
+          attempts=20
+          seconds_between_attempts=180
+          for (( attempt = 1; attempt <= attempts; attempt++ ))
+          do
+            if (( attempt > 1 )); then sleep "${seconds_between_attempts}"; fi
+            rm -rf "$(brew --cache)/api"
+            # Every formula in the API has the same tap_git_head.
+            revision="$(env -u HOMEBREW_NO_INSTALL_FROM_API brew info --json=v2 --formula homebrew/core/jq |
+              jq -er '.formulae[0].tap_git_head | select(test("^[0-9a-f]{40}$"))')"
+            git -C "${tap}" fetch origin "${revision}"
+            git -C "${tap}" checkout --detach "${revision}"
+            status=0
+            brew verify --tap=homebrew/core --json >"${report}" || status=$?
+            # It stops before it reports if the platforms' APIs name different revisions.
+            if [[ -s "${report}" ]]; then break; fi
+          done
+          exit "${status}"
+
+      - name: Report coverage, failures and retrieval latency
+        if: always()
+        run: |
+          jq --raw-output '
+            "\(.verified) of \(.bottles) bottles have a valid attestation.",
+            "\(.unattested | length) have none and are for systems Homebrew no longer builds bottles for.",
+            "\(.failures | length) failed.",
+            "\(.disabled_formulae | length) formulae are disabled and were not checked.",
+            "Fetched \(.manifests_fetched) manifests in \(.fetch_seconds) seconds.",
+            "",
+            (.failures | to_entries[] | "- `\(.key)`: \(.value | split("\n")[0])")
+          ' "${RUNNER_TEMP}/attestation-sweep.json" | tee -a "${GITHUB_STEP_SUMMARY}"
+
+      - name: Comment on failure
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNNER_LABEL: ${{ matrix.runner }}
+        run: |
+          gh issue comment "${REPORTING_ISSUE}" \
+                           --body "The attestation sweep failed on ${RUNNER_LABEL}. Check ${RUN_URL}" \
+                           --repo "${GITHUB_REPOSITORY}"

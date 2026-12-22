@@ -1,28 +1,39 @@
 class NativefiledialogExtended < Formula
   desc "Native file dialog library with C and C++ bindings"
   homepage "https://github.com/btzy/nativefiledialog-extended"
-  url "https://github.com/btzy/nativefiledialog-extended/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "2fea19102cf4d5283a80fb87a784792166988e85bb92baa962d34f72b22dcc1a"
+  url "https://github.com/btzy/nativefiledialog-extended/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "4a01eafa921169f009f3e83bea8e287d9e5d0b94ca9064cf7f0a546652d7c884"
   license "Zlib"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "a1183c71f2f72655aa54a7ed4031954fdb9a7b346c8ac27cc01d2d74419e481c"
-    sha256 cellar: :any,                 arm64_sequoia: "65a2aa7061b67d6e18055f3beb5269bbb80b52e201d48d7d7ac7cf504b4d2ac3"
-    sha256 cellar: :any,                 arm64_sonoma:  "ca6472d511ece4fc9e6f082f566c2cfa89032bb2b8f42442c3c8c587ed6c5394"
-    sha256 cellar: :any,                 sonoma:        "13ff4a381d5222689b00379c4953ff4de3ef00ab1a6ed107c51e2e6360c99b07"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "51dc0d5a51585b3abe21d9e45a9a913ef38b6de85f7fc89417ad7cf10434c341"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "78ba8588b6b519f5ae687b156c556c5951c7ae59cea47d70cc3021e0f9555673"
+    manifest_sha256 "4a957d057d008fc1670d12028fba7d6d5e401add671d2bf95a3f37aaf81e65a6"
+    sha256 cellar: :any, arm64_golden_gate: "d368ee5c6aee72210d1852bf1eb11104ef0d90d769a04a1870ad08fd95a97c17"
+    sha256 cellar: :any, arm64_tahoe:       "a9edd26f4d75837a4f6131d0c939f053807c85889ba11f03b996b968c2f7b5bc"
+    sha256 cellar: :any, arm64_sequoia:     "20da32af5dccba65607c4843b948b3229fcfdd1b780ca78b7480fb848c321ea2"
+    sha256 cellar: :any, arm64_linux:       "579a141cd500780b4458c3f83433f9f6197755a59f4d061e12aa6f2addc39439"
+    sha256 cellar: :any, x86_64_linux:      "90957ce82bb45b2ff30b190423c2d41772f8e5df789fa8391186421cf5b1cca5"
   end
 
   depends_on "cmake" => :build
 
   on_linux do
     depends_on "pkgconf" => :build
+    depends_on "wayland-protocols" => :build
     depends_on "glib"
     depends_on "gtk+3"
+    depends_on "wayland"
   end
 
+  deny_network_access!
+
   def install
+    if OS.linux?
+      # Use our `wayland-protocols` as the tarball lacks the `3ps/wayland-protocols` submodule
+      rmdir "3ps/wayland-protocols"
+      ln_s Formula["wayland-protocols"].opt_pkgshare, "3ps/wayland-protocols"
+    end
+
     args = %w[
       -DBUILD_SHARED_LIBS=ON
       -DNFD_BUILD_TESTS=OFF

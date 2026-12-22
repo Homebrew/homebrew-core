@@ -12,18 +12,20 @@ class Nload < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "990a89bc4a31bb98e18e9db1d84839d01db9d6cd9de1e4b951ca8b20886c7a98"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "a45171a86a39f2386824b9b9acafcdb1d054b43839513022859eac52693de221"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "06f18bf46c748111bb588cf2f2fbc63c38d255cfae76e33cc3a61fc642228e98"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "9744511493995a64c3af0ec5523840e73d204fb3a5c5ab69678a18f5e4a30ae7"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "a179869cf1ff0fc1d62619d85a23004ca8f5ac9d17a2157fe86fdc717c2fc796"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "2c5db3ac98383bf71154283dbca344ef7e4ac355338bdff337936cb4836b8ace"
-    sha256 cellar: :any_skip_relocation, sonoma:         "c3914fbe454faf676b8af160dd9eb7f81935db7b89ec6e8a15d3b9e9bb482899"
-    sha256 cellar: :any_skip_relocation, ventura:        "0924f27e44c24642832a73d9f2f1f1d2f4880f38b23fe2e46ecbe3422125af7f"
-    sha256 cellar: :any_skip_relocation, monterey:       "fa676ad48d38191b0cfc2a7a5277ec26cbae48ba7a40c06b10bc1760692fdbf1"
-    sha256 cellar: :any_skip_relocation, big_sur:        "497154bd3de08b44994d05c69467266bb5ea54e6ddb7c9353bbf63bc77463447"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "a2366f0c72199e2ae1729e247e5c6fc0bfdb5c02cae34cc4f6859832fd0649ae"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "4b1d3e77437ea1f37ab063237a2b71318370b23248b8be6d6d10d07f786bed89"
+    manifest_sha256 "29c5daa4333ae1b790ceccd2c92beb02ae1b37c313f66a541fb7c6fd3c78bcd3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7ec6f47d79eb8caf67dc1b43d6d4a314e610ccef05f435bd96424c76d682d36a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "990a89bc4a31bb98e18e9db1d84839d01db9d6cd9de1e4b951ca8b20886c7a98"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a45171a86a39f2386824b9b9acafcdb1d054b43839513022859eac52693de221"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "06f18bf46c748111bb588cf2f2fbc63c38d255cfae76e33cc3a61fc642228e98"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "9744511493995a64c3af0ec5523840e73d204fb3a5c5ab69678a18f5e4a30ae7"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "a179869cf1ff0fc1d62619d85a23004ca8f5ac9d17a2157fe86fdc717c2fc796"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "2c5db3ac98383bf71154283dbca344ef7e4ac355338bdff337936cb4836b8ace"
+    sha256 cellar: :any_skip_relocation, sonoma:            "c3914fbe454faf676b8af160dd9eb7f81935db7b89ec6e8a15d3b9e9bb482899"
+    sha256 cellar: :any_skip_relocation, ventura:           "0924f27e44c24642832a73d9f2f1f1d2f4880f38b23fe2e46ecbe3422125af7f"
+    sha256 cellar: :any_skip_relocation, monterey:          "fa676ad48d38191b0cfc2a7a5277ec26cbae48ba7a40c06b10bc1760692fdbf1"
+    sha256 cellar: :any_skip_relocation, big_sur:           "497154bd3de08b44994d05c69467266bb5ea54e6ddb7c9353bbf63bc77463447"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a2366f0c72199e2ae1729e247e5c6fc0bfdb5c02cae34cc4f6859832fd0649ae"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4b1d3e77437ea1f37ab063237a2b71318370b23248b8be6d6d10d07f786bed89"
   end
 
   depends_on "autoconf" => :build
@@ -43,11 +45,13 @@ class Nload < Formula
   # Patch taken from MacPorts.
   patch :DATA
 
+  deny_network_access!
+
   def install
     system "./run_autotools"
     args = []
     # Help old config scripts identify arm64 linux
-    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
     system "./configure", *args, *std_configure_args
     # Unset LDFLAGS, "-s" causes the linker to crash

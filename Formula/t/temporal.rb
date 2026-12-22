@@ -1,25 +1,32 @@
 class Temporal < Formula
   desc "Command-line interface for running and interacting with Temporal Server and UI"
   homepage "https://temporal.io/"
-  url "https://github.com/temporalio/cli/archive/refs/tags/v1.8.3.tar.gz"
-  sha256 "14280dbc5f157373a2b34d7d333dd0c8f1b8506fa9ff5b332edc9048527af6f8"
+  url "https://github.com/temporalio/cli/archive/refs/tags/v1.11.0.tar.gz"
+  sha256 "f0995f07850bb44a0dff6617557753f8198ff4357969fc190e5f4c726315f4b6"
   license "MIT"
   head "https://github.com/temporalio/cli.git", branch: "main"
 
   livecheck do
     url :stable
-    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_latest
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "29ea945ee33d6305113e48604e328d0a7528618a4704d92817baf157df916577"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3ae10408774c8319d5a7e6a571da083afd5ed3c2521c8532162febe87a11cb6a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "713b6bd559c89e0b2950399d7c2c0ec29f063e6ffec1c7b7a1c1c4af7490db52"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "870fb1f806477746de9ef77b4e0db55d78a6575280204b63c2fe9b0d1301ea92"
-    sha256 cellar: :any,                 x86_64_linux:  "9e9bb58ca66c323bff062b813b4c0cf6b278555693addb95d833b4d8518c421f"
+    manifest_sha256 "21796a22aac1fb83550cc6bac92015161f9042e4a9d4d99bd0e31511ef156830"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "96e570a422092737d91ff3df2f068e8bb0759a82ea72b5760479e868f5e83487"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c802767659726211294dc75ad24d190d6a4c425aac46c06569a0ce08d930c6d9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d4cbf8a03e23f3d376b808779f1594184c10261a2dcc66a6703d9f0dff8db3c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "56e23e6abf65bb26e48c07ebce62644afc4489d16ea8abba4a1fb730cd40b7c5"
+    sha256 cellar: :any,                 x86_64_linux:      "87f686ca19453fc4914e67eb35d83e74567d7105cdc43e47f2ca285671403796"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     v = build.head? ? "0.0.0-HEAD+#{Utils.git_short_head}" : version.to_s
@@ -38,10 +45,9 @@ class Temporal < Formula
   end
 
   test do
-    run_output = shell_output("#{bin}/temporal --version")
-    assert_match "temporal version #{version}", run_output
+    assert_match version.to_s, shell_output("#{bin}/temporal --version")
 
-    run_output = shell_output("#{bin}/temporal workflow list --address 192.0.2.0:1234 2>&1", 1)
-    assert_match "failed reaching server", run_output
+    assert_match "failed connecting to Temporal server",
+      shell_output("#{bin}/temporal workflow list --address 192.0.2.0:1234 2>&1", 1)
   end
 end

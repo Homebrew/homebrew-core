@@ -1,20 +1,27 @@
 class Osdctl < Formula
   desc "CLI tool for managed OpenShift clusters"
   homepage "https://github.com/openshift/osdctl"
-  url "https://github.com/openshift/osdctl/archive/refs/tags/v0.64.0.tar.gz"
-  sha256 "da817547c5f2992d52abe7c13be6d6d7c56535184392aa76739a46ad5978b2c6"
+  url "https://github.com/openshift/osdctl/archive/refs/tags/v0.69.0.tar.gz"
+  sha256 "ee21a799fa9dbff7cde1d2ffae58b5c62f871b9b54881c884000b3f979f8ff27"
   license "Apache-2.0"
   head "https://github.com/openshift/osdctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "83bd97a6deebbed90593088c1339d88c6bbe738b7e5dc6ff1fbeae875a5e2a76"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "83bd97a6deebbed90593088c1339d88c6bbe738b7e5dc6ff1fbeae875a5e2a76"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "83bd97a6deebbed90593088c1339d88c6bbe738b7e5dc6ff1fbeae875a5e2a76"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0ac2e8adaf213abafcbf1d56742bb4145897e8b8d82c962f6961d63225f7ed44"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fd850f295a27b3f3193bfa5f1ca9dc0b733006cf4bb24e0da814ca00b2849cef"
+    manifest_sha256 "359c002fce45e4a141c5b070d1e809b869d55d06f4cf780cb2daaa633abbd1ce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47e36417eea6548bb34bd66af067fc8c1ee07c9584e1474822b674b89882bd8c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47e36417eea6548bb34bd66af067fc8c1ee07c9584e1474822b674b89882bd8c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "47e36417eea6548bb34bd66af067fc8c1ee07c9584e1474822b674b89882bd8c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dfbbf2b66a9d855cee239dcbf4457a5cdde122dc1e38f6b14e3b7625054ed6af"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cc1d2073aa21639204f0fd9118aa7066093a47cff80462baf9e942466b626a37"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"

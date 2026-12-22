@@ -1,8 +1,9 @@
 class Cdo < Formula
   desc "Climate Data Operators"
   homepage "https://code.mpimet.mpg.de/projects/cdo"
-  url "https://code.mpimet.mpg.de/attachments/download/30224/cdo-2.6.3.tar.gz"
-  sha256 "889ece29314b48cbf47ba14ab5f1779886f128767f6d22dfcc7fad1e62f2d017"
+  url "https://code.mpimet.mpg.de/attachments/download/30254/cdo-2.6.6_1.tar.gz"
+  version "2.6.6-1"
+  sha256 "8a98fe0e0969c4ced89030ab0b755fe9578ce4df3989cc86480fcf9c89a6d91f"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,12 +14,12 @@ class Cdo < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a75356e92082bf15dd5e2a34ecdaa76ce90f685ed26cc8d4d5274b6a9afad23d"
-    sha256 cellar: :any, arm64_sequoia: "21b3817ed37b85eb083c66446513f7723339e08b756d6bf2fe6f4e22f7495f27"
-    sha256 cellar: :any, arm64_sonoma:  "aba61de8c396d53047b463da5cbb5b6b5062e81b1779962e2e128d0fa82ca21b"
-    sha256 cellar: :any, sonoma:        "7afda5a6b4cf1edb5985368a5a625e5123b3f247e3e89ce3c7622596ef962ae8"
-    sha256 cellar: :any, arm64_linux:   "052eae77c40f99aabb13d462b4587146af8cae3ad8f8544b88a61695fdb0f60c"
-    sha256 cellar: :any, x86_64_linux:  "3aa04c919529653869e71c6a8847380fd15303164af778f281110d8bff34cc88"
+    manifest_sha256 "751d3583d032e905f22bd34d1cbc37c33617ab10376c2f4e7867598db0e79deb"
+    sha256 cellar: :any, arm64_golden_gate: "f9077858f95b445f3163e23b01169213079839c8d024a9df70d83635a4006f44"
+    sha256 cellar: :any, arm64_tahoe:       "be75aa3d9169245e31e5e20ba457b54b71733d899b4a0936463b7383c0b61b57"
+    sha256 cellar: :any, arm64_sequoia:     "a14b629df79549759e6dba33f2e0fa6ae4e13196622da8f7bd193e69fb254be9"
+    sha256 cellar: :any, arm64_linux:       "9c97f391b0fccb8f7e2b84510913e26b1f9d2ebc113dab5fe82f644c839fb479"
+    sha256 cellar: :any, x86_64_linux:      "132e4ee262f83c4977a565d03c0f4cbcd742d23a815302beeaa5d39e056c28d8"
   end
 
   depends_on "eccodes"
@@ -45,6 +46,8 @@ class Cdo < Formula
     build 1699
     cause "needs C++20 std::jthreads"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

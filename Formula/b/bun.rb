@@ -1,10 +1,8 @@
 class Bun < Formula
   desc "Incredibly fast JavaScript runtime, bundler, test runner, and package manager"
   homepage "https://bun.com/"
-  # Need git checkout to build. Alternatively could set GIT_SHA if we extract the commit.
-  url "https://github.com/oven-sh/bun.git",
-      tag:      "bun-v1.4.0",
-      revision: "34cbb9a40b4bd1bd767d134a7065e66c2432a676"
+  url "https://github.com/oven-sh/bun/archive/refs/tags/bun-v1.4.5.tar.gz"
+  sha256 "118dc25c12ec4ef3d95b597866a477079e170a071c79ccebca90954e05b0215e"
   license all_of: [
     "MIT",
     "LGPL-2.0-or-later", # JavaScriptCore
@@ -15,10 +13,12 @@ class Bun < Formula
     "BSD-2-Clause",      # libarchive, libbase64, libspng
     "BSD-3-Clause",      # lol-html, libwebp, zstd
     "IJG",               # libjpeg-turbo
+    "ISC",               # glob-parent, eslint-plugin-promise, @handlebars/parser
     "LGPL-2.1-or-later", # tinycc
     "Zlib",              # zlib-ng
     "Apache-2.0" => { with: "LLVM-exception" }, # __cxa_thread_atexit
   ]
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -26,18 +26,18 @@ class Bun < Formula
   end
 
   bottle do
-    sha256                               arm64_tahoe:   "e3b0580902ec45450316af3115ebeb532ad7d13a0762d0c1d2ac8c2c138665f5"
-    sha256                               arm64_sequoia: "bba32ee189892fac6a4a87754f97ed2151bd29ec6921f29a7e5f66d57400e155"
-    sha256                               arm64_sonoma:  "4c9a4fbc278636c9a9124593f52205bd951410415ca945437b3e650f08d188e2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7a4c17c9fb7da44ad94825d7a3bf060f9b1a3596611236cd908a43a9da61a232"
-    sha256                               arm64_linux:   "3d8fbeb5b40a8a3b885d3ef8c0f2c7de65ae353206004ffe21266715cf5fd2c7"
-    sha256                               x86_64_linux:  "a0909fe4fba19d4a6b9abe2b613ea61cab901bd6a320e550284a853ec0a92782"
+    manifest_sha256 "082bfaa074acb0b5856eec31ca00a457fa2b44d48d8b1707a04298d0faa23b17"
+    sha256 arm64_golden_gate: "dedb3c7e91fa5da117dea4c01f9709b123aa4b1d1fa8a739ae96557d4e9e2019"
+    sha256 arm64_tahoe:       "204e417d93e48dda51889d5fea60a7228aed6d265dd5f66f02e3c5ecc37d5999"
+    sha256 arm64_sequoia:     "2b3fef43cfc0dac7514947fd189c5571dd5c575094dab5b9f99ea3c8112b5fbb"
+    sha256 arm64_linux:       "0ec120ba299078d3aac02927846d679a6ac6c9e0bfb0406d3223720ff5586354"
+    sha256 x86_64_linux:      "95cf103159110588bdf6b7a010243389a753d07ccf741f697b8ac85fdae3b5ef"
   end
 
   depends_on "cmake" => :build
-  depends_on "llvm@21" => :build # LLVM 22 PR: https://github.com/oven-sh/bun/pull/34299
+  depends_on "llvm" => :build
   depends_on "ninja" => :build
-  depends_on "rustup" => :build # needs nightly as uses `-Z` flags and unstable `#![feature(...)]`
+  depends_on "rust" => :build
 
   uses_from_macos "llvm" => :build
   uses_from_macos "perl" => :build # for webkit
@@ -46,8 +46,8 @@ class Bun < Formula
   uses_from_macos "unzip" => :build
 
   on_linux do
-    depends_on "lld@21" => :build
-    depends_on "icu4c@78"
+    depends_on "lld" => :build
+    depends_on "icu4c@79"
   end
 
   on_intel do
@@ -59,43 +59,80 @@ class Bun < Formula
   end
 
   # Bootstrap with the same Bun version as upstream CI,
-  # https://github.com/oven-sh/bun/blob/bun-v#{version}/.buildkite/Dockerfile
+  # https://github.com/oven-sh/bun/blob/bun-v#{version}/scripts/build/ci-images/spec.ts
   resource "bootstrap" do
+    checksums = {
+      "linux-x64"      => "bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c",
+      "linux-aarch64"  => "baa6bb36f51d6e58561e02bbea825038a9df454f673d6d776e8bbf86f8c7850e",
+      "darwin-x64"     => "50a3491f73abc2fe81673171a85762d3bc2cc1680ccecadd983de99adf77977e",
+      "darwin-aarch64" => "c240d7f0ccb90c263a849fcdb09b7ee62630d921348ed6aafda86b9d577bc510",
+    }
+
+    version "1.4.4"
+
     on_macos do
       on_arm do
-        url "https://github.com/oven-sh/bun/releases/download/bun-v1.3.13/bun-darwin-aarch64.zip"
-        version "1.3.13"
-        sha256 "5467e3f65dba526b9fea98f0cce04efafc0c63e169733ec27b876a3ad32da190"
+        url "https://github.com/oven-sh/bun/releases/download/bun-v#{version}/bun-darwin-aarch64.zip"
+        sha256 checksums["darwin-aarch64"]
       end
       on_intel do
-        url "https://github.com/oven-sh/bun/releases/download/bun-v1.3.13/bun-darwin-x64-baseline.zip"
-        sha256 "a98ba6a480f22fda9b343626b906a4e26aa53618bf85d2bc5928ecf2ba45f0ed"
+        url "https://github.com/oven-sh/bun/releases/download/bun-v#{version}/bun-darwin-x64.zip"
+        sha256 checksums["darwin-x64"]
       end
     end
     on_linux do
       on_arm do
-        url "https://github.com/oven-sh/bun/releases/download/bun-v1.3.13/bun-linux-aarch64.zip"
-        version "1.3.13"
-        sha256 "70bae41b3908b0a120e1e58c5c8af30e74afae3b8d11b0d3fdd8e787ddfb4b22"
+        url "https://github.com/oven-sh/bun/releases/download/bun-v#{version}/bun-linux-aarch64.zip"
+        sha256 checksums["linux-aarch64"]
       end
       on_intel do
-        url "https://github.com/oven-sh/bun/releases/download/bun-v1.3.13/bun-linux-x64-baseline.zip"
-        sha256 "9d8a24292a7068090205daac0a5a223f5f69736f5287e37bf88d3b4031edc750"
+        url "https://github.com/oven-sh/bun/releases/download/bun-v#{version}/bun-linux-x64.zip"
+        sha256 checksums["linux-x64"]
       end
     end
   end
 
-  # Work around superenv only supporting unversioned LLVM which results in enabling
-  # unsupported SVE code. Based on LLVM 22 PR https://github.com/oven-sh/bun/pull/34299
-  patch :DATA
+  # Allow building with Rust 1.100.0 until release with https://github.com/oven-sh/bun/pull/49051
+  patch do
+    file "Patches/bun/rust-1.100.0.diff"
+    type :unofficial # mostly a backport but some differences for stable Rust
+  end
 
-  # Performing a manual shallow git clone since a full clone of WebKit repo is ~18GB in size
-  # and brew's unpack strategy will duplicate a resource requiring over 36GB of disk space.
-  # This exceeds limit of GitHub-hosted runners. A shallow git clone is instead ~7GB.
-  def fetch_webkit
+  allow_network_access! :test
+
+  def fetch
+    resource("bootstrap").stage("bootstrap")
+    inreplace "scripts/prefetch-deps.ts", 'webkit: "prebuilt"', 'webkit: "local"'
+    system "./bootstrap/bun", "scripts/prefetch-deps.ts", buildpath/"bun-prefetch"
+    system "./bootstrap/bun", "install", "--frozen-lockfile", "--ignore-scripts"
+    system "./bootstrap/bun", "install", "--frozen-lockfile", "--ignore-scripts", "--cwd=packages/bun-error"
+    system "./bootstrap/bun", "install", "--frozen-lockfile", "--ignore-scripts", "--cwd=src/node-fallbacks"
+
+    # Cargo dependency resolution needs lolhtml and rust-argon2 unpacked.
+    # These were downloaded to a hashed filename by prefetch-deps.ts.
+    {
+      "lolhtml"     => "oven-sh/lol-html",
+      "rust-argon2" => "sru-systems/rust-argon2",
+    }.each do |dep, repo|
+      commit_var = dep.upcase.tr("-", "_") + "_COMMIT"
+      commit = File.read("scripts/build/deps/#{dep}.ts")[/#{commit_var} = "(\h+)"/, 1]
+      file = Digest::SHA256.hexdigest("https://github.com/#{repo}/archive/#{commit}.tar.gz")[...32]
+      dest = (buildpath/"vendor"/dep).mkpath
+      system "tar", "-xzmf", "bun-prefetch/by-url/#{file}", "-C", dest, "--strip-components=1"
+    end
+
+    ENV["RUSTC_BOOTSTRAP"] = "1"
+    rust_std_manifest = formula_opt_lib("rust")/"rustlib/src/rust/library/std/Cargo.toml"
+    system "cargo", "fetch", *std_cargo_fetch_args
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", rust_std_manifest
+    # Remove these to make sure build script applies Bun's patches during install
+    rm_r(["vendor/lolhtml", "vendor/rust-argon2"])
+
+    # Performing a manual shallow git clone since a full clone of WebKit repo is ~18GB in size
+    # and brew's unpack strategy will duplicate a resource requiring over 36GB of disk space.
+    # This exceeds limit of GitHub-hosted runners. A shallow git clone is instead ~7GB.
     webkit_version = File.read("scripts/build/deps/webkit.ts")[/WEBKIT_VERSION = "(\h+)"/i, 1]
     odie "Unable to find WebKit version!" if webkit_version.blank?
-
     clone_args = %W[
       --branch=autobuild-#{webkit_version}
       --config=advice.detachedHead=false
@@ -103,9 +140,8 @@ class Bun < Formula
       --depth=1
     ]
     system "git", "clone", *clone_args, "https://github.com/oven-sh/WebKit.git", "vendor/WebKit"
-
     # Homebrew's swiftc shim causes misconfiguration as Apple expects a valid installation
-    on_linux do
+    if OS.linux?
       inreplace "vendor/WebKit/Source/cmake/WebKitFeatures.cmake",
                 "find_program(_WEBKIT_PROBE_SWIFTC NAMES swiftc)", ""
     end
@@ -113,7 +149,7 @@ class Bun < Formula
 
   # Based on https://github.com/oven-sh/bun/blob/main/CONTRIBUTING.md#building-webkit-locally--debug-mode-of-jsc
   def install
-    bootstrap_version = File.read(".buildkite/Dockerfile")[/OLD_BUN_VERSION="v?(\d+(?:\.\d+)+)"/i, 1]
+    bootstrap_version = File.read("scripts/build/ci-images/spec.ts")[/^\s*bun: \{\n\s*version: "(\d+(?:\.\d+)+)"/m, 1]
     odie "Update bootstrap to #{bootstrap_version}" if resource("bootstrap").version != bootstrap_version
 
     # Upstream only allows building for specific microarchitectures they support
@@ -121,16 +157,27 @@ class Bun < Formula
     # as part of compilation occurs outside of our superenv.
     if Hardware::CPU.intel?
       inreplace "scripts/build/flags.ts", "-march=nehalem", ENV["HOMEBREW_OPTFLAGS"].to_s
+      # 1.4.1 raised libspng's x64 SIMD floor from SSE2 to SSE4.1 to match the
+      # nehalem target replaced above. Our baseline has no SSE4.1, and the
+      # defilter paths are `always_inline`, so drop back to the 1.4.0 level.
+      inreplace "scripts/build/deps/libspng.ts", "{ SPNG_SSE: 4 }", "{ SPNG_SSE: 1 }"
     elsif OS.linux? && Hardware::CPU.arm64?
       inreplace "scripts/build/flags.ts", "-march=armv8-a+crc", ENV["HOMEBREW_OPTFLAGS"].to_s
     end
 
-    fetch_webkit
-    resource("bootstrap").stage("bootstrap")
     ENV.prepend_path "PATH", buildpath/"bootstrap"
+    ENV["BUN_BUILD_PREFETCH_DIR"] = buildpath/"bun-prefetch"
+    ENV["GIT_SHA"] = Utils::Git.get_tar_commit_id(cached_download)
+    ENV["RUSTC_BOOTSTRAP"] = "1" # workaround to build with stable rust
+    # Nested dep builds run `cmake --build` without `--parallel`, four at a time
+    # (the `dep` ninja pool), so each one spawns its own core-count worth of
+    # compilers on top of the outer build and Homebrew's job limit is ignored.
+    ENV["CMAKE_BUILD_PARALLEL_LEVEL"] = ENV.make_jobs.to_s
 
     args = ["--canary=off"]
-    args << "--baseline=on" if Hardware::CPU.intel?
+    # Unless it detects CI, bun takes the deployment target from the SDK's major
+    # version, so Xcode 27 on macOS 26 would build everything `minos 27.0`.
+    args << "--osx-deployment-target=#{MacOS.version}" if OS.mac?
 
     system "bun", "run", "build:release:local", *args
     bin.install "build/release-local/bun"
@@ -143,7 +190,10 @@ class Bun < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/bun --version")
-    refute_match "canary", shell_output("#{bin}/bun --revision")
+
+    bun_revision = shell_output("#{bin}/bun --revision")
+    refute_match "canary", bun_revision
+    refute_match "unknown", bun_revision
 
     system bin/"bun", "init", "--yes"
     assert_equal "Hello via Bun!", shell_output("#{bin}/bun run index.ts").chomp
@@ -167,56 +217,3 @@ class Bun < Formula
     assert_equal '[ "Sue", "Tim", "Bob" ]', shell_output("#{bin}/bun run db.ts").chomp
   end
 end
-
-__END__
-diff --git a/src/jsc/bindings/highway_json.cpp b/src/jsc/bindings/highway_json.cpp
-index d3fba90f25a1..e6e1180cd2ce 100644
---- a/src/jsc/bindings/highway_json.cpp
-+++ b/src/jsc/bindings/highway_json.cpp
-@@ -1,6 +1,12 @@
- // SIMD structural indexer for JSON (simdjson-style "stage 1"), runtime-dispatched via Google
- // Highway. Plain JSON only: a `/` or `'` outside a string sets BUN_JSON_IDX_ODDITY and returns.
- 
-+// BitsFromMask needs a fixed-width vector; Highway only provides it for the
-+// fixed-size SVE_256/SVE2_128 variants, not scalable SVE/SVE2. clang >= 22
-+// stops marking scalable SVE as HWY_BROKEN, so disable it here explicitly.
-+#undef HWY_DISABLED_TARGETS
-+#define HWY_DISABLED_TARGETS (HWY_SVE | HWY_SVE2)
-+
- #undef HWY_TARGET_INCLUDE
- #define HWY_TARGET_INCLUDE "highway_json.cpp"
- #include <hwy/foreach_target.h>
-diff --git a/src/jsc/bindings/highway_sourcemap.cpp b/src/jsc/bindings/highway_sourcemap.cpp
-index 653cdb5ee8cf..46e0a27de005 100644
---- a/src/jsc/bindings/highway_sourcemap.cpp
-+++ b/src/jsc/bindings/highway_sourcemap.cpp
-@@ -34,6 +34,12 @@
- //   Muła, "SIMD base64 decoding"  http://0x80.pl/notesen/2016-01-17-sse-base64-decoding.html
- //   Lemire & Boytsov, "Masked VByte"  https://arxiv.org/abs/1503.07387
- 
-+// BitsFromMask needs a fixed-width vector; Highway only provides it for the
-+// fixed-size SVE_256/SVE2_128 variants, not scalable SVE/SVE2. clang >= 22
-+// stops marking scalable SVE as HWY_BROKEN, so disable it here explicitly.
-+#undef HWY_DISABLED_TARGETS
-+#define HWY_DISABLED_TARGETS (HWY_SVE | HWY_SVE2)
-+
- #undef HWY_TARGET_INCLUDE
- #define HWY_TARGET_INCLUDE "highway_sourcemap.cpp"
- #include <hwy/foreach_target.h> // Must come before highway.h
-diff --git a/src/jsc/bindings/highway_xml.cpp b/src/jsc/bindings/highway_xml.cpp
-index c7b206412e..6553e3a57e 100644
---- a/src/jsc/bindings/highway_xml.cpp
-+++ b/src/jsc/bindings/highway_xml.cpp
-@@ -4,6 +4,12 @@
- // U+FFFE / U+FFFF, EF BF BE|BF; units: 0xFFFE / 0xFFFF), and, between a `<` and the next `>`, of
- // every `\t`, `\n`, `"`, `'` and `=` as well.
- 
-+// BitsFromMask needs a fixed-width vector; Highway only provides it for the
-+// fixed-size SVE_256/SVE2_128 variants, not scalable SVE/SVE2. clang >= 22
-+// stops marking scalable SVE as HWY_BROKEN, so disable it here explicitly.
-+#undef HWY_DISABLED_TARGETS
-+#define HWY_DISABLED_TARGETS (HWY_SVE | HWY_SVE2)
-+
- #undef HWY_TARGET_INCLUDE
- #define HWY_TARGET_INCLUDE "highway_xml.cpp"
- #include <hwy/foreach_target.h>

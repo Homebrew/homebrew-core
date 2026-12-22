@@ -1,20 +1,27 @@
 class Tfcmt < Formula
   desc "Notify the execution result of terraform command"
   homepage "https://suzuki-shunsuke.github.io/tfcmt/"
-  url "https://github.com/suzuki-shunsuke/tfcmt/archive/refs/tags/v4.14.19.tar.gz"
-  sha256 "5c6fe5d838eb3019cad1f7ba1eb2d2ea4f74617529f0c61ed301036d4dd39fc9"
+  url "https://github.com/suzuki-shunsuke/tfcmt/archive/refs/tags/v4.14.21.tar.gz"
+  sha256 "38302ccc161530ec206f0b257ad009d9a1ce61e83a47fe9981758c300c3d7a38"
   license "MIT"
   head "https://github.com/suzuki-shunsuke/tfcmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "90ea369ae934cbb1c8054b6034ad6dd0791cff009eff649e7b898333dc173970"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "90ea369ae934cbb1c8054b6034ad6dd0791cff009eff649e7b898333dc173970"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "90ea369ae934cbb1c8054b6034ad6dd0791cff009eff649e7b898333dc173970"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "84c01adeeab1119b5a356a0bb7a5cadf4999e7286420bd3efe678ce5c4b1a6ba"
-    sha256 cellar: :any,                 x86_64_linux:  "4ab375b6b25943e7e0d9b96b9327f5d107efb2838f13bcd31413d2c1bd6cf77c"
+    manifest_sha256 "7e387081f9c7c5c7eb76665210b3c461f2e5147a527f87c8c4d6e70e11efe57c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "01e869393dd0b59506f244d40a56c9ad12da955f48939d0cc8f45b3e8307eb8a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "01e869393dd0b59506f244d40a56c9ad12da955f48939d0cc8f45b3e8307eb8a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "01e869393dd0b59506f244d40a56c9ad12da955f48939d0cc8f45b3e8307eb8a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bb029b08284603745f731b17eb117cbbf041117a3a34da1dcee4ff961db4d0eb"
+    sha256 cellar: :any,                 x86_64_linux:      "081d8b51274173e241c8402efe1716c5d9512b928101ad6e168422852f68eddb"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"

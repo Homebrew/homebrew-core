@@ -1,8 +1,8 @@
 class Harper < Formula
   desc "Grammar Checker for Developers"
   homepage "https://writewithharper.com"
-  url "https://github.com/Automattic/harper/archive/refs/tags/v2.9.1.tar.gz"
-  sha256 "3b8a751b93d09ab8f38f1dd47f88192334fa73b3b448a0450b1943e74b4d75e9"
+  url "https://github.com/Automattic/harper/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "6f2a3cf305ddeced71b560e2bf9611e03c4d8f3bed40b62e95124d3a95692fc5"
   license "Apache-2.0"
   head "https://github.com/Automattic/harper.git", branch: "master"
 
@@ -12,14 +12,21 @@ class Harper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "147f4dbb1a01b90a78e1fb49d55a19253c511d33bb38a1970bb09466ba2c8ab9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "55e60088ea2ad8a3cc9ff954c53e5490e5b1898bb545614730c5445e293c804e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b145c6355155386303e5ff0fe0d22566649584218f8d5cc2d60ef2a67e7e879e"
-    sha256 cellar: :any,                 arm64_linux:   "f5ebb305434efc620099f70a3ab416a6033f475ff8f57027b343ad000bcd1381"
-    sha256 cellar: :any,                 x86_64_linux:  "89ad45a812997d90ab73581690d1802e0dd11d3c628a513184e6c69bcb0d7909"
+    manifest_sha256 "869f40f4fa53d53abdeb81375ad9a64753dfc97bd1aa0736ec554ab69787a3e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3e245a69c46c40b4878f424037cc10d75f37ba029ac7d59610228abe9d8b1e7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a52e6406b9c261e7392b2f9bcaf537104e55c792a29ef02a8839dfab5f30000a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "777fbfb24f9cbd946781b7ea4b043d4ae8c880e749ccde42618046fbc9a7f9eb"
+    sha256 cellar: :any,                 arm64_linux:       "e4af5f677ea04eb459513201d68dca330e6a33404f4ae895dde5aa670fbdc9e9"
+    sha256 cellar: :any,                 x86_64_linux:      "83f83d00fb9d84d1100551208cc77e95a64b72890363960d4995871ae959ac61"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "harper-cli")

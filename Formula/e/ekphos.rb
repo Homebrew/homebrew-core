@@ -1,21 +1,27 @@
 class Ekphos < Formula
   desc "Terminal-based markdown research tool inspired by Obsidian"
-  homepage "https://ekphos.netlify.app/docs"
-  url "https://github.com/hanebox/ekphos/archive/refs/tags/v0.25.10.tar.gz"
-  sha256 "0f88f0555d1d453458d35fad5779b824288857e95ac039605ac1901733fe044b"
+  homepage "https://ekphos.nostacks.xyz/"
+  url "https://github.com/nostacks/ekphos/archive/refs/tags/v0.70.20.tar.gz"
+  sha256 "53b24168f810e0d5c0b3ac835961e45c22593e89c04e16e3200b87114c68b07c"
   license "MIT"
-  head "https://github.com/hanebox/ekphos.git", branch: "main"
+  head "https://github.com/nostacks/ekphos.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d3ba9674592fbfc527b7cd204c9cc1dc8575cc02304664c85b82b23806f6ab04"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c80a7ab6c5f12ce04accee0cdea02c40788e51ee84146b078c37316ca6dec1eb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "80a651010eafcd57fd2e08a65d2e0fd6cb273c5ae2dfa681aac00af9b85aec8c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fee19795d599090fe107827f628744b48c0ae67f08770ef7a4d1ffc005f424f6"
-    sha256 cellar: :any,                 arm64_linux:   "7b808c61a48038f5beb84c96a87f01ad8289ffff6c7025c13bf4652082b52488"
-    sha256 cellar: :any,                 x86_64_linux:  "110ec970c010a9c74a78f16400a82136a879d8424b6a0f5791520bf4fae9bff2"
+    manifest_sha256 "a1cbf7f1c3f4c238a3d69527ccad696506b95708d0f9f8fd982b38a9bcd0e684"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "295684f1ca6ee1ce7222019a404139de3582caa3ddb209348ba3e850d632ce0e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "114edb9847f073e1ca8512c82d4acd66e143ff67d410437e285a63304ea75874"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6249e8c24033fa1c3cf3f0f32c30c30d732890568f215d54665a76f0757b5a7a"
+    sha256 cellar: :any,                 arm64_linux:       "a75af05aeba574e79364f678b2e41d37edd1ef31efab718b6a3f4a13b3a9bff9"
+    sha256 cellar: :any,                 x86_64_linux:      "b6cce92d56e8857bc359e58aa9bd2ae07003b21756e37dfa5e6b76ad0b008789"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

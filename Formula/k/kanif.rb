@@ -12,10 +12,13 @@ class Kanif < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "1bb5aa4a558756a2ce2e2e87cd62c86c9f4d6fad04d2967847e66f5574afac36"
     sha256 cellar: :any_skip_relocation, all: "f8e0c833384c4479f288c31b55223157190f271ca6489bbcc47cfb8c9c2042e8"
   end
 
   depends_on "taktuk"
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-debug",

@@ -7,14 +7,22 @@ class Treefmt < Formula
   head "https://github.com/numtide/treefmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "73ad0724a4f306f79e231bc9d4f1c940309dae789653b97a13da3c03ba0d4331"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "73ad0724a4f306f79e231bc9d4f1c940309dae789653b97a13da3c03ba0d4331"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "73ad0724a4f306f79e231bc9d4f1c940309dae789653b97a13da3c03ba0d4331"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "06d0f3608c7c737f4c3d3676c605a75ae9f1cc9e9e39fda4d05f5bf5e7bc9f36"
-    sha256 cellar: :any,                 x86_64_linux:  "3adddd155cdefb0b06a8ed90d69173996bbb5e96577cb75bfeecd23afdb57af2"
+    manifest_sha256 "ff3bd13ccbd817b7107623b40cd20c4e147d74daa875fb376bd8d6d4758da02a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9f7850bd5c97f6005c57cd5613bc22895b9478beb0315653299bc1b2ebfb5fa8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73ad0724a4f306f79e231bc9d4f1c940309dae789653b97a13da3c03ba0d4331"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73ad0724a4f306f79e231bc9d4f1c940309dae789653b97a13da3c03ba0d4331"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "73ad0724a4f306f79e231bc9d4f1c940309dae789653b97a13da3c03ba0d4331"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "06d0f3608c7c737f4c3d3676c605a75ae9f1cc9e9e39fda4d05f5bf5e7bc9f36"
+    sha256 cellar: :any,                 x86_64_linux:      "3adddd155cdefb0b06a8ed90d69173996bbb5e96577cb75bfeecd23afdb57af2"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/numtide/treefmt/v2/build.Version=#{version}"

@@ -3,8 +3,8 @@ class Flye < Formula
 
   desc "De novo assembler for single molecule sequencing reads using repeat graphs"
   homepage "https://github.com/mikolmogorov/Flye"
-  url "https://github.com/mikolmogorov/Flye/archive/refs/tags/2.9.6.tar.gz"
-  sha256 "f05a3889b1c7aafed4cc0ed1adc1f19c22618c1c7b97ab5f80d388c8192bd32a"
+  url "https://github.com/mikolmogorov/Flye/archive/refs/tags/2.9.7.tar.gz"
+  sha256 "041635b3b7e7afc69fd50ab9cbf040db4749b04ae626ba65c8b08f550642351f"
   license all_of: [
     "BSD-3-Clause",
     "Apache-2.0", # lib/libcuckoo
@@ -15,21 +15,22 @@ class Flye < Formula
   head "https://github.com/mikolmogorov/Flye.git", branch: "flye"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "da001a71cb1768fa863629df14bbeac7757f83f19cee3efffbf3e45fe84ac972"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fe6f8b6e489495ed8d374ecdd3918e60eeb5abf1818287817526c6e78b435f78"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "72ae20f3a7b3adc25bc6d27ceaa30c4f03ae07e81723ab4aadd1a9380669684e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e5769476e56abbcb2450acf418837e5bb80005f7be5dd8922db99acb21b2d77b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ec4658bd46026fa973059b18e83ce0ccda8f183afe9ce6050c9f23fd4c3c0f8e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "926fdce4a0f64674434d766708ced9310e058ce8ba8f55f7ec2ff2e772b455b1"
+    manifest_sha256 "040fd89a90a2bff3878acfc8755d8f69e4ed9c4b2c927059bec7b27c51d792c1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eeba63bee15ff606b5b3bc0bed01bc5014ad88f736d00bb9916879104f088bf4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c7bbc96f7d7bca0faa9664d04484a334a18482e285d9751a6ecdacd4bba2c44"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3a99a0f664ffdc99a802b3c1d60b17776cec72f22d54672044a143ed372bb7f"
+    sha256 cellar: :any,                 arm64_linux:       "967a146dd6be450d82784387bd647efadef7e5aec454c401a98515b6235be012"
+    sha256 cellar: :any,                 x86_64_linux:      "d9490261e843a5100bc160bbbf43de9e2fc3865ec57d5b0e725edc005f8f593b"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "samtools"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :build
 
   def install
     # Replace bundled samtools

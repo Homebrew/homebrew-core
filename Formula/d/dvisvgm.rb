@@ -1,18 +1,17 @@
 class Dvisvgm < Formula
   desc "Fast DVI to SVG converter"
   homepage "https://dvisvgm.de"
-  url "https://github.com/mgieseki/dvisvgm/releases/download/3.6.1/dvisvgm-3.6.1.tar.gz"
-  sha256 "d6aab13136de758e91530a009ace194c84d909dbdb8efa8fa5721de71ff298d8"
+  url "https://github.com/mgieseki/dvisvgm/releases/download/3.7/dvisvgm-3.7.tar.gz"
+  sha256 "e80a8e97681091717a97c6de7fd9dfa564f282f47484c2d289b0b26dd5d60f24"
   license "GPL-3.0-or-later"
-  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3d504c75913809888cf7a8a147d4702ce78f4c358a7345a122124cddb3d2feb3"
-    sha256 cellar: :any, arm64_sequoia: "09d6ca853a0686c642b72786193f020364f9f5084f729eaac086e406506e6a1e"
-    sha256 cellar: :any, arm64_sonoma:  "2db4ad858a6a26f049e1cf72697e7db0c93d0a98258a7786afeef86091131c86"
-    sha256 cellar: :any, sonoma:        "21157de79def66e80a80b7384177640a45a35eb42f27c99715ab0239f3840284"
-    sha256 cellar: :any, arm64_linux:   "6ef5f92cec2ecd544e9f911777571880c1ff720b285f7cf85fdb1f2efa5236a7"
-    sha256 cellar: :any, x86_64_linux:  "38ac2045863a947fa12434694125f03b3c03971a50b3958f388f6ea20e367a53"
+    manifest_sha256 "2755de5aa066081f6a66ec1643c51ccaacddd096953dbd84897fb5b0b3c9f2d7"
+    sha256 cellar: :any, arm64_golden_gate: "6b8dacf6cef7c0c0cb70608060cbf8d026c2f69862f531a61835825100c75ac8"
+    sha256 cellar: :any, arm64_tahoe:       "3b3a6de410149bfb72268220be0bdcab29be1585e4232cfd6598e9336bb2b5a2"
+    sha256 cellar: :any, arm64_sequoia:     "1537dc67bcacc469ae12990450505d01240f29c406b5d1f3f27e29cd72de6bfd"
+    sha256 cellar: :any, arm64_linux:       "cfa62727c8d77dba6034e6c4c3b475c1813d9fd54e214c9a532bbd9cba91184e"
+    sha256 cellar: :any, x86_64_linux:      "b2704175ca06b131ad435ee5ad14206e4b34592ebd127acd2a3c5d69c3d107fb"
   end
 
   depends_on "autoconf" => :build
@@ -30,6 +29,8 @@ class Dvisvgm < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = [

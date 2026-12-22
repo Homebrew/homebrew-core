@@ -3,15 +3,16 @@ class Pygitup < Formula
 
   desc "Nicer 'git pull'"
   homepage "https://github.com/msiemens/PyGitUp"
-  url "https://files.pythonhosted.org/packages/45/19/b3f4b5adbb9e0118d858d8ede758da325a45ba105ed33eb37eca7668cad9/git_up-2.5.0.tar.gz"
-  sha256 "7341db24c27add12cc16ac7ce048c1a9a851d945b0be4d8a48f93c8b1a69f83f"
+  url "https://files.pythonhosted.org/packages/d8/30/379a2daabd6ec00144afa6e19055684a566a7bbe58fddbadd2bfe36bda85/git_up-2.6.1.tar.gz"
+  sha256 "f2e55a6f6a5254a5cfaa98ebdf53a0cb0ab93aa474d7445a8694a20b450306ec"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "1ddad23f842adc4e720644e07509d5ec93f84285d5241d87aadafe5d80a13338"
+    manifest_sha256 "dd6ec4287e4b894b78a37d1d376cf97ff8c87b0ccb0ec9d71264ac16baa06b12"
+    sha256 cellar: :any_skip_relocation, all: "f19c7f12d11ee83705ee1f9cfebd477482cc6459bbc6872d8afc62797353b004"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "colorama" do
     url "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz"
@@ -24,8 +25,8 @@ class Pygitup < Formula
   end
 
   resource "gitpython" do
-    url "https://files.pythonhosted.org/packages/ca/dc/126b28e76b24a9268ba931ad3e012f71ebdadf62fd9f17758f7074bb0b20/gitpython-3.1.59.tar.gz"
-    sha256 "0a1475cfdc38a5bfba1a3e9a4a9da52a39749ecec322b772915c019f94e5b7e4"
+    url "https://files.pythonhosted.org/packages/c0/ff/fee293f1ec3e1b64db6eb270e00964f29c086d769201474cedb8d1608930/gitpython-3.2.1.tar.gz"
+    sha256 "0f1229ec5c057bdabdeeda8bda4f17bda679ab33dbccc00f24e6a480553c8613"
   end
 
   resource "packaging" do
@@ -42,6 +43,8 @@ class Pygitup < Formula
     url "https://files.pythonhosted.org/packages/46/79/cf31d7a93a8fdc6aa0fbb665be84426a8c5a557d9240b6239e9e11e35fc5/termcolor-3.3.0.tar.gz"
     sha256 "348871ca648ec6a9a983a13ab626c0acce02f515b9e1983332b17af7979521c5"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

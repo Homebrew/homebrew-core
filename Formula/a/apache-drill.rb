@@ -12,10 +12,13 @@ class ApacheDrill < Formula
   end
 
   bottle do
+    manifest_sha256 "1fcdbf1fcf99f8d4c3851da4c2fb9648110680bd7c499b6fc4c0b5b778f87667"
     sha256 cellar: :any_skip_relocation, all: "8822e3447afdecf6c393810d92f67814473e04f5bee2839e150b3e0ad0194c08"
   end
 
   depends_on "openjdk@21"
+
+  allow_network_access! :test
 
   def install
     rm(Dir["bin/*.bat"])

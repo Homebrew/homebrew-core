@@ -8,10 +8,13 @@ class PyenvVirtualenvwrapper < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "dbba613a78c118588cbeef8947496ca0d3e55f6adf920ac09bf39f60529f7658"
     sha256 cellar: :any_skip_relocation, all: "0aeb3455529d63f4cd1ca55acb525e4f38e1fc7b8dca986302f475bc8596a650"
   end
 
   depends_on "pyenv"
+
+  deny_network_access!
 
   def install
     ENV["PREFIX"] = prefix

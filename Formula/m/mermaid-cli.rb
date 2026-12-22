@@ -1,19 +1,22 @@
 class MermaidCli < Formula
   desc "CLI for Mermaid library"
   homepage "https://github.com/mermaid-js/mermaid-cli"
-  url "https://registry.npmjs.org/@mermaid-js/mermaid-cli/-/mermaid-cli-11.17.0.tgz"
-  sha256 "23f2c2722262d98347cf979da6d88bc8693eef2cd8798a38ac393a7f006938a0"
+  url "https://registry.npmjs.org/@mermaid-js/mermaid-cli/-/mermaid-cli-12.2.0.tgz"
+  sha256 "5aea6d89f3c54cfdff969430e1bcdc0212459806d74fd450d4a36d3144869a3b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "95231880e1f86550a5b54289b9f6999068cb3a5323c8ab88de0e408060dd2017"
-    sha256 cellar: :any,                 arm64_sequoia: "95231880e1f86550a5b54289b9f6999068cb3a5323c8ab88de0e408060dd2017"
-    sha256 cellar: :any,                 arm64_sonoma:  "95231880e1f86550a5b54289b9f6999068cb3a5323c8ab88de0e408060dd2017"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "628623b4f972e428b4965ab1c37ffb71755adb6ff7ffe609426dfc4250c97ff2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2a3b6a08e80f3c39f4b733c3bbfd4ce6ec5f46ff0d13ec89ddd5c844cac85d96"
+    manifest_sha256 "41708a82353e90bf2759ef11da5dc8e4e2a16808d725c5cdc05d37b61d40c7c9"
+    sha256 cellar: :any,                 arm64_golden_gate: "a5b6816648c0c22bfb1f81cca48b6a32aaf736cd9c5744c3d58009f79d381ac5"
+    sha256 cellar: :any,                 arm64_tahoe:       "a5b6816648c0c22bfb1f81cca48b6a32aaf736cd9c5744c3d58009f79d381ac5"
+    sha256 cellar: :any,                 arm64_sequoia:     "a5b6816648c0c22bfb1f81cca48b6a32aaf736cd9c5744c3d58009f79d381ac5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5db5c3112b4d7289537303fccc21ef54afe1ba928e8c0ea10bfd6272143d7bf4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "26c2af00ff0c3cd74fd83cd61a7d6d9f23703148ed27884dfe7d305b7b5e1b5e"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

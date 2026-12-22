@@ -1,15 +1,18 @@
 class WikibaseCli < Formula
   desc "Command-line interface to Wikibase"
   homepage "https://codeberg.org/maxlath/wikibase-cli"
-  url "https://registry.npmjs.org/wikibase-cli/-/wikibase-cli-20.3.1.tgz"
-  sha256 "174c998ed2f70785a2d5d409f570894f5abba3492bad7259d28719e1c0d6706e"
+  url "https://registry.npmjs.org/wikibase-cli/-/wikibase-cli-21.0.0.tgz"
+  sha256 "1bb26390675f758abb89cea5f29167f52eae3c5f29314fae505d02b910148754"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "9cca1660048874bfd4d1037f13e3d6cbc375a963db203739c72e220c38f83120"
+    manifest_sha256 "550a9f69275aadfc98006afaebdf9e2e5100fcc0be463d26ca704ac41eb02d6f"
+    sha256 cellar: :any_skip_relocation, all: "5c8a7b804fd0857838ee8c47c4ad3101608d21981a5cfaaf6f65604e0715aa03"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

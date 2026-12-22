@@ -7,15 +7,23 @@ class Falco < Formula
   head "https://github.com/ysugimoto/falco.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "086b2b76fad2f0dd4b8ea6649e83bf0ef92993017af5a54ff8bc99767ce33b31"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "086b2b76fad2f0dd4b8ea6649e83bf0ef92993017af5a54ff8bc99767ce33b31"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "086b2b76fad2f0dd4b8ea6649e83bf0ef92993017af5a54ff8bc99767ce33b31"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d47997207c542444f842cd29eacb1e8640303c7f0567f406f7c4dd0c582d56e6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "38ef3869019f89c1e828e7de5ef9edc49408d22d515c501e6858a4cca998cb1a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "25fb4c8711a5b526df05f7ad4d76f9a439c7fa9229c90c55d1ce6b1a9b0d94bb"
+    manifest_sha256 "5523e9ed0b7fcb7f69baa386440695856b0dc10759e795d499149225ddea8940"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "91881cf91a5b5630efa1844ea0beb3e784acf8ec3f18049bc2e24bdf5fb3a503"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "086b2b76fad2f0dd4b8ea6649e83bf0ef92993017af5a54ff8bc99767ce33b31"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "086b2b76fad2f0dd4b8ea6649e83bf0ef92993017af5a54ff8bc99767ce33b31"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "086b2b76fad2f0dd4b8ea6649e83bf0ef92993017af5a54ff8bc99767ce33b31"
+    sha256 cellar: :any_skip_relocation, sonoma:            "d47997207c542444f842cd29eacb1e8640303c7f0567f406f7c4dd0c582d56e6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "38ef3869019f89c1e828e7de5ef9edc49408d22d515c501e6858a4cca998cb1a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "25fb4c8711a5b526df05f7ad4d76f9a439c7fa9229c90c55d1ce6b1a9b0d94bb"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version}"

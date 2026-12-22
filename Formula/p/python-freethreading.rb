@@ -1,8 +1,8 @@
 class PythonFreethreading < Formula
   desc "Interpreted, interactive, object-oriented programming language"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.14.7/Python-3.14.7.tgz"
-  sha256 "62859805f6fdf25e2bcbf3fa3217801e1996887ca33e6a2af80674bdfa2dbe07"
+  url "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tgz"
+  sha256 "c2ff884704a084b8c9ef7b63f4ab2f1c533901fad36be52cfac6835be8e6baf6"
   license "Python-2.0"
 
   livecheck do
@@ -10,19 +10,18 @@ class PythonFreethreading < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "f5e84a9af0aa65cb85f13c8f5bde598f0784cefbf2de45aee6b74c17a6c0bb16"
-    sha256 arm64_sequoia: "e04554eb94cd8d67616f5d072cdb96dc57e634ecc93132250d9f43d4216530a3"
-    sha256 arm64_sonoma:  "8e5052d2ccb46b4bfe192b6b0a15bf703a1c84baa4c6b406ae37711a7117a116"
-    sha256 tahoe:         "f0d12c3d42be0cf4c272b3e03979b5da09214653141d5d0f6cef75786a211c78"
-    sha256 sequoia:       "c4f997b2bb8a6dbbfeb1d41de181acd3094a63386287b4c5c8fc64ad4f47f736"
-    sha256 sonoma:        "56dc95e40feaab6cb0ca25d0f00e9fc8682315118cc670420becd16a140fc7e3"
-    sha256 arm64_linux:   "27c709fcae76d581b7897a78ab06544d74fff939273bb38ed8a8e1eee24128ea"
-    sha256 x86_64_linux:  "b0a23ba00dd02f7f38c3ae9489e9f8fc061d179a9ea271052f36b8a12847814e"
+    manifest_sha256 "a6c20052e542f55ab6c2a020bbcabdfcc8ff42b0309d6234d3359692f34d5f0e"
+    sha256 arm64_golden_gate: "2e3a7d5cccc075f2465871f4667339198c23a1095a7bd85f2442f646b5652857"
+    sha256 arm64_tahoe:       "7dd823e4186293057a86e5a1de318b955acdf2dd07b7ec8c5da435098ddbab46"
+    sha256 arm64_sequoia:     "1a65058adec3cee6fef2073ccb86cd1e37d3b39ebad421007d998c6f0a4d3c4c"
+    sha256 arm64_linux:       "c167df9ed806988378fd58a13a7477eb3c7a983ce2ec535e63934c39b9e2ad26"
+    sha256 x86_64_linux:      "637ddad11fc33e8c0932b6980d55b1a4ee267416fe53a7b28bd60175287bb055"
   end
 
   depends_on "pkgconf" => :build
+  depends_on "ca-certificates" => :no_linkage
   depends_on "mpdecimal"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "sqlite"
   depends_on "xz"
   depends_on "zstd"
@@ -33,37 +32,24 @@ class PythonFreethreading < Formula
   uses_from_macos "expat", since: :sequoia
   uses_from_macos "libedit"
   uses_from_macos "libffi"
-  uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
 
   on_linux do
     depends_on "gdbm"
-    depends_on "libnsl"
-    depends_on "libtirpc"
     depends_on "zlib-ng-compat"
   end
 
   pypi_packages package_name:   "",
-                extra_packages: %w[flit-core pip wheel]
+                extra_packages: %w[flit-core pip]
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/46/ef/34533186e76c526d9ec17a1ad9a10c7354cbfb20f51583cc36dfe4bdccd0/flit_core-4.0.2.tar.gz"
-    sha256 "b6929defd93884b584d7c87829e0e7b5c26ed6be17b0b873979019314aa841c8"
-  end
-
-  resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
   end
 
   resource "pip" do
-    url "https://files.pythonhosted.org/packages/ae/15/4500e320e6b101ec3b719ae85b697d9940b6cda672bc555bd6016fc60c6f/pip-26.2.1.tar.gz"
-    sha256 "f6ad667e89a1fe78046c8f13232b247200f5258d7828f3f7883d660878e0813f"
-  end
-
-  resource "wheel" do
-    url "https://files.pythonhosted.org/packages/39/62/75f18a0f03b4219c456652c7780e4d749b929eb605c098ce3a5b6b6bc081/wheel-0.47.0.tar.gz"
-    sha256 "cc72bd1009ba0cf63922e28f94d9d83b920aa2bb28f798a31d0691b02fa3c9b3"
+    url "https://files.pythonhosted.org/packages/53/c7/f8d9e2e0e7c1ed8a22a10eeb3b5bf7860bc07d8446c7a978a882c5c8214b/pip-26.3.tar.gz"
+    sha256 "6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c"
   end
 
   # Modify default sysconfig to match the brew install layout.
@@ -84,20 +70,17 @@ class PythonFreethreading < Formula
     end
   end
 
-  def site_packages_cellar
-    lib_cellar/"site-packages"
-  end
+  def site_packages_cellar = lib_cellar/"site-packages"
 
   # The HOMEBREW_PREFIX location of site-packages.
-  def site_packages
-    HOMEBREW_PREFIX/"lib/python#{version.major_minor}t/site-packages"
-  end
+  def site_packages = HOMEBREW_PREFIX/"lib/python#{version.major_minor}t/site-packages"
 
-  def python3
-    bin/"python#{version.major_minor}t"
-  end
+  def python3 = bin/"python#{version.major_minor}t"
+
+  deny_network_access!
 
   def install
+    openssl = dep("openssl").name
     # Unset these so that installing pip and setuptools puts them where we want
     # and not into some other Python the user has installed.
     ENV["PYTHONHOME"] = nil
@@ -106,8 +89,10 @@ class PythonFreethreading < Formula
     # Override the auto-detection of libmpdec, which assumes a universal build.
     # This is currently an inreplace due to https://github.com/python/cpython/issues/98557.
     if OS.mac?
+      machine = Hardware::CPU.arm? ? "uint128" : "x64"
+      ENV["PYTHON_DECIMAL_WITH_MACHINE"] = machine
       inreplace "configure", "libmpdec_machine=universal",
-                "libmpdec_machine=#{ENV["PYTHON_DECIMAL_WITH_MACHINE"] = Hardware::CPU.arm? ? "uint128" : "x64"}"
+                "libmpdec_machine=#{machine}"
     end
 
     # The --enable-optimization and --with-lto flags diverge from what upstream
@@ -122,7 +107,7 @@ class PythonFreethreading < Formula
       --datadir=#{share}
       --without-ensurepip
       --enable-loadable-sqlite-extensions
-      --with-openssl=#{formula_opt_prefix("openssl@3")}
+      --with-openssl=#{formula_opt_prefix(openssl)}
       --enable-optimizations
       --with-system-expat
       --with-system-libmpdec
@@ -150,6 +135,7 @@ class PythonFreethreading < Formula
       args << "--with-framework-name=PythonT"
       args << "--with-dtrace"
       args << "--with-dbmliborder=ndbm"
+      args << "--with-tail-call-interp"
 
       # Avoid linking to libgcc https://mail.python.org/pipermail/python-dev/2012-February/116205.html
       args << "MACOSX_DEPLOYMENT_TARGET=#{MacOS.version}"
@@ -163,7 +149,7 @@ class PythonFreethreading < Formula
     # `brew install enchant && pip install pyenchant`
     inreplace "./Lib/ctypes/macholib/dyld.py" do |f|
       f.gsub! "DEFAULT_LIBRARY_FALLBACK = [",
-              "DEFAULT_LIBRARY_FALLBACK = [ '#{HOMEBREW_PREFIX}/lib', '#{formula_opt_lib("openssl@3")}',"
+              "DEFAULT_LIBRARY_FALLBACK = [ '#{HOMEBREW_PREFIX}/lib', '#{formula_opt_lib(openssl)}',"
       f.gsub! "DEFAULT_FRAMEWORK_FALLBACK = [", "DEFAULT_FRAMEWORK_FALLBACK = [ '#{HOMEBREW_PREFIX}/Frameworks',"
     end
 
@@ -175,7 +161,7 @@ class PythonFreethreading < Formula
 
     # Disabled modules - provided in separate formulae
     args += %w[
-      py_cv_module__tkinter=disabled
+      py_cv_module__tkinter=n/a
     ]
 
     system "./configure", *args
@@ -231,7 +217,7 @@ class PythonFreethreading < Formula
     # Remove the site-packages that Python created in its Cellar.
     rm_r site_packages_cellar.children
 
-    # Prepare a wheel of wheel to install later.
+    # Prepare wheels to install later.
     common_pip_args = %w[
       -v
       --no-deps
@@ -241,15 +227,8 @@ class PythonFreethreading < Formula
     ]
     whl_build = buildpath/"whl_build"
     system python3, "-m", "venv", whl_build
-    %w[flit-core wheel].each do |r|
-      resource(r).stage do
-        system whl_build/"bin/pip3", "install", *common_pip_args, "."
-      end
-    end
-    resource("wheel").stage do
-      system whl_build/"bin/pip3", "wheel", *common_pip_args,
-                                            "--wheel-dir=#{libexec}",
-                                            "."
+    resource("flit-core").stage do
+      system whl_build/"bin/pip3", "install", *common_pip_args, "."
     end
 
     # Replace bundled pip with our own.
@@ -261,8 +240,9 @@ class PythonFreethreading < Formula
     end
 
     # Patch ensurepip to bootstrap our updated version of pip
+    pip_version = resource("pip").version
     inreplace lib_cellar/"ensurepip/__init__.py" do |s|
-      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{resource("pip").version}\"")
+      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{pip_version}\"")
     end
 
     # Rename idle, pydoc to t variants
@@ -279,7 +259,7 @@ class PythonFreethreading < Formula
     # Bootstrap initial install of pip.
     system python3, "-Im", "ensurepip"
 
-    # Install desired versions of pip, wheel using the version of
+    # Install desired version of pip using the version of
     # pip bootstrapped by ensurepip.
     # Note that while we replaced the ensurepip wheels, there's no guarantee
     # ensurepip actually used them, since other existing installations could
@@ -292,8 +272,12 @@ class PythonFreethreading < Formula
            "--upgrade",
            "--isolated",
            "--target=#{root_site_packages}",
-           bundled/"pip-#{resource("pip").version}-py3-none-any.whl",
-           libexec/"wheel-#{resource("wheel").version}-py3-none-any.whl"
+           bundled/"pip-#{pip_version}-py3-none-any.whl"
+
+    # Use brewed ca-certificates PEM file instead of the bundled copy
+    certifi = root_site_packages/"pip/_vendor/certifi"
+    rm certifi/"cacert.pem"
+    certifi.install_symlink Formula["ca-certificates"].pkgetc/"cert.pem" => "cacert.pem"
 
     # pip install with --target flag will just place the bin folder into the
     # target, so move its contents into the appropriate location
@@ -301,7 +285,6 @@ class PythonFreethreading < Formula
     rmdir root_site_packages/"bin"
 
     rm [bin/"pip", bin/"pip3"]
-    mv bin/"wheel", bin/"wheel#{version.major_minor}t"
     mv bin/"pip#{version.major_minor}", bin/"pip#{version.major_minor}t"
 
     if OS.mac?
@@ -380,12 +363,6 @@ class PythonFreethreading < Formula
                f'     You should `unset PYTHONPATH` to fix this.')
       # Only do this for a brewed python:
       if os.path.realpath(sys.executable).startswith('#{rack}'):
-          # Shuffle /Library site-packages to the end of sys.path
-          library_site = '/Library/Python/#{version.major_minor}t/site-packages'
-          library_packages = [p for p in sys.path if p.startswith(library_site)]
-          sys.path = [p for p in sys.path if not p.startswith(library_site)]
-          # .pth files have already been processed so don't use addsitedir
-          sys.path.extend(library_packages)
           # the Cellar site-packages is a symlink to the HOMEBREW_PREFIX
           # site_packages; prefer the shorter paths
           long_prefix = re.compile(r'#{rack}/(?:[0-9\\._abrc]+/Frameworks/PythonT\\.framework/Versions/#{version.major_minor}/)?lib/python#{version.major_minor}t/site-packages')
@@ -421,7 +398,7 @@ class PythonFreethreading < Formula
       Python has been installed as
         #{HOMEBREW_PREFIX}/bin/#{python3.basename}
 
-      See: https://docs.brew.sh/Homebrew-and-Python
+      See: https://docs.brew.sh/Language-Runtimes-and-Packages#python
     EOS
   end
 
@@ -442,15 +419,15 @@ class PythonFreethreading < Formula
     system python3, "-c", "import _zstd"
 
     # tkinter is provided in a separate formula
-    assert_match "ModuleNotFoundError: No module named '_tkinter'",
-                 shell_output("#{python3} -Sc 'import tkinter' 2>&1", 1)
+    assert_match(/ModuleNotFoundError.*_tkinter/,
+                 shell_output("#{python3} -Sc 'import tkinter' 2>&1", 1))
 
     # gdbm is not provided on macOS
     if OS.mac?
-      assert_match "ModuleNotFoundError: No module named '_gdbm'",
-                   shell_output("#{python3} -Sc 'import _gdbm' 2>&1", 1)
-      assert_match "ModuleNotFoundError: No module named '_gdbm'",
-                   shell_output("#{python3} -Sc 'import dbm.gnu' 2>&1", 1)
+      assert_match(/ModuleNotFoundError.*_gdbm/,
+                   shell_output("#{python3} -Sc 'import _gdbm' 2>&1", 1))
+      assert_match(/ModuleNotFoundError.*_gdbm/,
+                   shell_output("#{python3} -Sc 'import dbm.gnu' 2>&1", 1))
     end
 
     # Verify that the selected DBM interface works

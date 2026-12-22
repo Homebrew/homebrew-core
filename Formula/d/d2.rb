@@ -1,21 +1,27 @@
 class D2 < Formula
   desc "Modern diagram scripting language that turns text to diagrams"
   homepage "https://d2lang.com/"
-  url "https://github.com/d2lang/d2/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "9d8b7276c9dd035233008f3a233054ecf5f3c133e89f658f759df6fe3faf6087"
+  url "https://github.com/d2lang/d2/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "48184898c61e8c9bbbff098e52690893fa871609b2aa46bd5b8961b5b217075b"
   license "MPL-2.0"
   head "https://github.com/d2lang/d2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bb38fd85461f60aa45abb10e08c8dc87c55ab14eb9f5fbb3526a0b53f842d85e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bb38fd85461f60aa45abb10e08c8dc87c55ab14eb9f5fbb3526a0b53f842d85e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bb38fd85461f60aa45abb10e08c8dc87c55ab14eb9f5fbb3526a0b53f842d85e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "29c5757d4a96b6680b5370054f7b414970c1bdec6b368cac50121f6cedf70a68"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "62eb05375b09bb37b72f6b511269a845eb5ace7df4885c0c829d14b8da8d3174"
-    sha256 cellar: :any,                 x86_64_linux:  "7efca8f1fa46aac1691221caf1123a40e9720bab5daec392b0f79599a6b87cd0"
+    manifest_sha256 "0f4db023472d90963e024707e65cdc8210600077d9ebf1306d31cdb1d83e2046"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b4609fa186752ab90d7b6ae62ff05cf200b266983a651c7a7662b6192fe234e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b4609fa186752ab90d7b6ae62ff05cf200b266983a651c7a7662b6192fe234e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b4609fa186752ab90d7b6ae62ff05cf200b266983a651c7a7662b6192fe234e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea7a47287a881fd8c3897761637c92f24d2ba321e18e4046ff325b9e280d7f84"
+    sha256 cellar: :any,                 x86_64_linux:      "5f59550d54abbeeb9530d06b971e0933e741fd49fd39e16bcdbc040910fd2837"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/d2lang/d2/lib/version.Version=v#{version}"

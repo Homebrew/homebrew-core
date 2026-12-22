@@ -1,15 +1,18 @@
 class SupabaseMcpServer < Formula
   desc "MCP Server for Supabase"
   homepage "https://supabase.com/docs/guides/getting-started/mcp"
-  url "https://registry.npmjs.org/@supabase/mcp-server-supabase/-/mcp-server-supabase-0.12.0.tgz"
-  sha256 "adb305ef07a85a451998d9d446e0e6da7490f4443f923d74ff7548e14d400745"
+  url "https://registry.npmjs.org/@supabase/mcp-server-supabase/-/mcp-server-supabase-0.22.0.tgz"
+  sha256 "ca2bc5e259669d40252db144aab863c34cdb1a8af109c67195c772ba8ada100b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "c80f69b2ba8767c4ce265792269990092792fc41f4ed14c23fafb71b13a432f4"
+    manifest_sha256 "40ff59dad3b03e5e8071ee338a32530cfb87a79dc67f5ab9cf6e07f1e204aedc"
+    sha256 cellar: :any_skip_relocation, all: "834aebf02975ed07935119343dce63e4ac0fffd92e5a55810a82298f47517ba8"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args
@@ -22,10 +25,17 @@ class SupabaseMcpServer < Formula
     ENV["SUPABASE_ACCESS_TOKEN"] = "test-token"
 
     json = <<~JSON
-      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}
-      {"jsonrpc":"2.0","id":2,"method":"tools/list"}
+      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"homebrew","version":"1.0"}}}
+      {"jsonrpc":"2.0","method":"notifications/initialized","params":{}}
+      {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
     JSON
 
-    assert_match "Lists all Supabase projects for the user", pipe_output(bin/"supabase-mcp-server", json, 0)
+    # Read the replies before closing stdin: 0.14.0 exits on EOF before answering `tools/list`
+    output = IO.popen(bin/"supabase-mcp-server", "r+") do |io|
+      io.write json
+      io.readline
+      io.readline
+    end
+    assert_match "Lists all Supabase projects for the user", output
   end
 end

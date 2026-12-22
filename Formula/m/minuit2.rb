@@ -1,8 +1,8 @@
 class Minuit2 < Formula
   desc "Physics analysis tool for function minimization"
   homepage "https://root.cern.ch/doc/master/Minuit2Page.html"
-  url "https://root.cern.ch/download/root_v6.40.04.source.tar.gz"
-  sha256 "44ada253b1935d34b6801222232d50731fe7c5e3cbcfab47734c85031cfbe4d3"
+  url "https://root.cern.ch/download/root_v6.42.02.source.tar.gz"
+  sha256 "84d504194a60e1261ef268a28ade03b87ba25492695b781f91a3a2f5ef1522bd"
   license "LGPL-2.1-or-later"
   head "https://github.com/root-project/root.git", branch: "master"
 
@@ -11,14 +11,17 @@ class Minuit2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5b42eee0e3c7cbeb2d1bd99b7fad530ea979de0f5451ce5b2475ce0d8dfe281e"
-    sha256 cellar: :any, arm64_sequoia: "29ac8bb3fd9ff98a216c2eb181c8de0e454cc5fe1a3893aa9b5140b550856f39"
-    sha256 cellar: :any, arm64_sonoma:  "f14bc00bcb166adfa4431e152fe3252b5fa2d041e8d844f077410c9ea25801a3"
-    sha256 cellar: :any, arm64_linux:   "0b206ef5b8e5a7d784ddeca32b842ec91b8bf12e23e5c2dc23052e8a4c612b40"
-    sha256 cellar: :any, x86_64_linux:  "f8aea9c171d574f69115878ddf2026d5e0617bff097e4360b75feec82bfed40f"
+    manifest_sha256 "4c2e4bcea0f0334b0714a5cd409ddf164d168c3a90422c68aed7629f0ae210da"
+    sha256 cellar: :any, arm64_golden_gate: "e48ea79ce3a124da9207dd9f9eb69c4f8cca7c4807d30237f7f3306d06a6e14f"
+    sha256 cellar: :any, arm64_tahoe:       "8c2ba0ddf7a9475652447903015fe1dd25b2b52c4aa57da7720674c764967fcb"
+    sha256 cellar: :any, arm64_sequoia:     "a459cc146689f5c88d792e55513274e83647af5041b98f4f53b83d1328f073fb"
+    sha256 cellar: :any, arm64_linux:       "0d2af177c48f9ee8bf060c7f1ee8250d1dc3eb13f2ac3540fcdafa5185104c54"
+    sha256 cellar: :any, x86_64_linux:      "d2c4ff2acc54bd4615175df9dbde59fdfc4ca846a2df14bc35c467bae4ab469a"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", "math/minuit2", "-B", "build/shared", *std_cmake_args,

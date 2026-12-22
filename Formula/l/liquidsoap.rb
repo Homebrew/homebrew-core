@@ -2,12 +2,11 @@ class Liquidsoap < Formula
   desc "Audio and video streaming language"
   homepage "https://www.liquidsoap.info"
   license "GPL-2.0-or-later"
-  revision 1
   head "https://github.com/savonet/liquidsoap.git", branch: "main"
 
   stable do
-    url "https://github.com/savonet/liquidsoap/archive/refs/tags/v2.4.5.tar.gz"
-    sha256 "dc6dee2ef550dbae8f177ae6b0adb88cf789622ad0490176715606aee5b39622"
+    url "https://github.com/savonet/liquidsoap-release-assets/releases/download/v2.4.7/liquidsoap-2.4.7.tar.gz"
+    sha256 "886a5fdc796b56147a0ee580611577d295fe6b182774b1b994d8245ccc1c4b0e"
 
     # Remove bytes compat library reference (part of stdlib since OCaml 4.07)
     patch do
@@ -24,12 +23,12 @@ class Liquidsoap < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "e9af08238819333db3c5541bd2a01c0a08814de2b534ce9cab4f01ddc5dfc2f2"
-    sha256 arm64_sequoia: "1e7bf8839ec4fa7a9c8e5b829f4b4fffa01ca6cd5b420ed4ae84d4526f8f195b"
-    sha256 arm64_sonoma:  "a9426987655c6fdd7f4fcf9d6ce8e53f1113728a76ab525c8dbb23b4f6f0293d"
-    sha256 sonoma:        "8ab528e9b2d23d0fcc7aa6849ad1a6f6f7a718db9868a2fd38e5963774cbf79e"
-    sha256 arm64_linux:   "6cb7a68541d05fa5049b052b8df9e81de8c9834a330bb1605b92e32b556ae4cf"
-    sha256 x86_64_linux:  "079a495c93e6d10cd4bdd71fe2797875e0fe33a98a2ccaccf17c4dcfd20e4e70"
+    manifest_sha256 "3dff4e4a59eae8a46a98e09d9c398cd1168ebb1eceee8c6a94de24dc70ec288f"
+    sha256 arm64_golden_gate: "baf8712fcea43c9bf3e382f66cc8c65fc40a0a04beca1f16deeac0b7f5041ace"
+    sha256 arm64_tahoe:       "6f2b0221d8245ba7505767a715b416c0237e6c1d18b5f1856825da855981e5b8"
+    sha256 arm64_sequoia:     "e665788de5b2fdc2bac6ef60cafe554cc73599b70e16c6b299bccf8e7fec4670"
+    sha256 arm64_linux:       "194bd23174e8e09bbc71c568ce224fe9fae0027701dc6a729be57569d3e1bc4a"
+    sha256 x86_64_linux:      "fc1a1a90b852f0d252c78e9e1b86a90b4f609fcb08e3cf31bc6c09cb21df9abc"
   end
 
   depends_on "ocaml" => :build
@@ -39,12 +38,14 @@ class Liquidsoap < Formula
 
   uses_from_macos "curl"
 
+  allow_network_access! :build
+
   def install
     # opam install prompts "Proceed? [Y/n]"; Homebrew's build has no tty to
     # answer it, so without this the build hangs forever.
     ENV["OPAMYES"] = "1"
 
-    # Build as a release, not a dev snapshot: reports "2.4.5" not "2.4.5+dev".
+    # Build as a release, not a dev snapshot.
     ENV["IS_SNAPSHOT"] = "false"
 
     # opam defaults its root to $HOME/.opam; pin it into the build tree so the
@@ -67,7 +68,9 @@ class Liquidsoap < Formula
            "./opam/liquidsoap.opam", "./opam/liquidsoap-lang.opam"
 
     # OCaml ffmpeg bindings; the depends_on "ffmpeg" provides the C libraries.
-    system "opam", "install", "ffmpeg", "--no-depexts"
+    # TODO: Drop liquidsoap.opam's upper bound when the release includes
+    # https://github.com/savonet/liquidsoap/pull/5166.
+    system "opam", "install", "ffmpeg<1.4.0", "--no-depexts"
 
     system "opam", "exec", "--", "dune", "build", "-p", "liquidsoap,liquidsoap-lang"
     system "opam", "exec", "--", "dune", "install", "-p", "liquidsoap,liquidsoap-lang",

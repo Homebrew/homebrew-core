@@ -1,9 +1,9 @@
 class Exim < Formula
   desc "Complete replacement for sendmail"
   homepage "https://exim.org"
-  url "https://ftp.exim.org/pub/exim/exim4/exim-4.100.tar.xz"
-  mirror "https://ftp.exim.org/pub/exim/exim4/old/exim-4.100.tar.xz"
-  sha256 "5bd0a3e353dbfcd5c8174388b824316a61ee2455d9052ea2f0877dee939d33b3"
+  url "https://ftp.exim.org/pub/exim/exim4/exim-4.100.3.tar.xz"
+  mirror "https://ftp.exim.org/pub/exim/exim4/old/exim-4.100.3.tar.xz"
+  sha256 "7eb66eb6b66bbf521e4bc3e30df6e4d8d7773447853916c0e0b4f290ad2a8086"
   license "GPL-2.0-or-later"
 
   # Maintenance releases are kept in a `fixes` subdirectory, so it's necessary
@@ -30,15 +30,15 @@ class Exim < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "a282cebb088427f1a9280595c8d5f47d405032472722464dfd6a5eacfc652ae1"
-    sha256 arm64_sequoia: "805627e4c1eb2c46384002048278dea4ab5441c819d17b7850b79a840c544627"
-    sha256 arm64_sonoma:  "811793d37e5e93d1dc56036d792df911c753236d6f426d869e726915bb4f999a"
-    sha256 sonoma:        "5ee1805dac66afb85c2536640feb9f4a27d92535b3f788e9392222479c707da4"
-    sha256 arm64_linux:   "4177aad431743c3eac49e1a77a2341f6f40ba41a2f4f753707360a58459eb280"
-    sha256 x86_64_linux:  "c2c2e09d16dbd4ee1985cf6fd4bfbae4c2b614c10621df9e994d93891fd897c6"
+    manifest_sha256 "7f2a44a3505a1a665b506d90ae980c5bbd126c6cdba7a27e541bf9de2b3c92a7"
+    sha256 arm64_golden_gate: "ad1d1dbb06853005bcf9e7f0771f5e76c2e6a1b9808d95eb0c83b9c57ba9a785"
+    sha256 arm64_tahoe:       "5911727b595f059f3c2b73b03eb40fcd4ed5addb14f36208523fa200318d4d7e"
+    sha256 arm64_sequoia:     "17481c9563d90b3ebdd208b1bb89518a40c23212c7ec160cb09896919c0c0910"
+    sha256 arm64_linux:       "35f8552a5f9bed0b41ddaa307a31feff0ef3b86f3c376e2d483042b79acdc25e"
+    sha256 x86_64_linux:      "85ab00cd5a58813853d65bc6ebed0f19eeb120c9f23b042d5c3f8d5c6d018c07"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "libxcrypt"
@@ -53,6 +53,8 @@ class Exim < Formula
       url :url
     end
   end
+
+  deny_network_access!
 
   def install
     # Fix compile with newer Clang
@@ -118,12 +120,8 @@ class Exim < Formula
     system "make"
     system "make", "INSTALL_ARG=-no_chown", "install"
     man8.install "doc/exim.8"
-    (bin/"exim_ctl").write startup_script
-  end
-
-  # Inspired by MacPorts startup script. Fixes restart issue due to missing setuid.
-  def startup_script
-    <<~SH
+    # Inspired by MacPorts startup script. Fixes restart issue due to missing setuid.
+    (bin/"exim_ctl").write <<~SH
       #!/bin/sh
       PID=#{var}/spool/exim/exim-daemon.pid
       case "$1" in

@@ -2,21 +2,27 @@ class Eksctl < Formula
   desc "Simple command-line tool for creating clusters on Amazon EKS"
   homepage "https://eksctl.io"
   url "https://github.com/eksctl-io/eksctl.git",
-      tag:      "v0.230.0",
-      revision: "6ee3b761771c4ae78c76c82bbf2ea168afd61a9e"
+      tag:      "v0.234.0",
+      revision: "b2b0d187ddda4bc531668a97df173bb1bc4d956b"
   license "Apache-2.0"
   head "https://github.com/eksctl-io/eksctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "41fa89e30a3a9828d86124e32644df97bccd9e637b9b5f95a1b7fe99eecce0c5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6cc6403758f63ae26ec34881db41e45acc125a25ba4a4b2671dfff76969b7609"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9b85a8a7c756304693f568ca594c85a85253f3ba07035f81de5d8a354daf96dc"
-    sha256 cellar: :any_skip_relocation, sonoma:        "87b5b47e0bf209a78513c4bf4b68fbbd5a1b233570c2f741b6b998abf2356fc1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4a2085ac39cbf61651724ceab61d57915fcf17dc01029d3ea3267d22213b129e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "38842c2f7c333dbc066840255512a48add4f56b8eb5f64084fad4b24b2dc4ab6"
+    manifest_sha256 "e3a33cd735785bebe90a4f9e780e8b789804487cc4793a2a0ef4cf9c84eea8de"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f5275de01e089d17b16936d0a5947372981f4eeea9034513700476ac8702860a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61797d7f110d4ea3308f6d4120b23cb2b691724ff2e601a0cd0964ac1a40402b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4384813697f8b75a5edee85f0a6ec4e3c24b9074a1f7af4c9d5e3a0fc0a8bef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e006f461d58be46cc628bea6da060780b4ae48542f1610edf3dcb8df4dc4bd61"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c3c62dd10e41677fd48499f3bc9696b259c25890a33f46181d5b2fd46cc6b65f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "binary"

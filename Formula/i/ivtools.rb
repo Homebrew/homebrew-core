@@ -4,7 +4,7 @@ class Ivtools < Formula
   url "https://github.com/vectaport/ivtools/archive/refs/tags/ivtools-2.1.1.tar.gz"
   sha256 "4fa680b9d0fd2af610e9012258e150249d9a8abbc3b1f65eb17d01c959142cfc"
   license "MIT"
-  revision 6
+  revision 7
 
   livecheck do
     url :stable
@@ -12,12 +12,12 @@ class Ivtools < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "db0d98455a5b700918da4ac97302909a9deb87c41715f36021b6f4d9e1199afe"
-    sha256 arm64_sequoia: "abf1527eccf79ff0798f72a67c17e4410883a1054264c8ba9e23c8eb667c9e5f"
-    sha256 arm64_sonoma:  "23e8da85985c1151e96f7fac3364009a3f46c93f5ad6e4a31796803ed662cfe3"
-    sha256 sonoma:        "9200ba39a84bb80ea1f3553d87922fd3b2cf77cd184b3662c30d93efb39ed1f8"
-    sha256 arm64_linux:   "4a334dbf786378fff4c7b21f29ee90ac0508e279fd73de4ceb2e0dec58712d54"
-    sha256 x86_64_linux:  "6567557ed5df4cd228f3d16934536a9cda6c72d1d9975e1151d3ab50a2ce77bd"
+    manifest_sha256 "2bef03be4883411c4bb52dcbc62cbb09b6cee4ea245bf1e262264199a9924277"
+    sha256 arm64_golden_gate: "c0fb5cf339425f2c81f96b03e40aca7142546147f6db26341de06dd7fbf4fc62"
+    sha256 arm64_tahoe:       "0ba68cb5a4d04966ae25bd30ada3ff3cddb192e9f3927792f41a528f96bcaa80"
+    sha256 arm64_sequoia:     "750fb2fc78a73d9fbe7282ab27f514e142d77655dda84d2949bec51fb1838bd3"
+    sha256 arm64_linux:       "bfd8ab978398f976d130f3b484337b98d09b856e47b27c31df9b6c3f91b7075e"
+    sha256 x86_64_linux:      "ebd182c4f41f0712a0b6cf5cfa4970e088c32ecad89166b9a3e93dfc3eda9411"
   end
 
   depends_on "ace"
@@ -30,6 +30,14 @@ class Ivtools < Formula
     end
   end
 
+  # Drop the vendored libc++ `fstream` copy that macOS 27 SDK rejects as a redefinition of `basic_filebuf`
+  patch do
+    url "https://github.com/vectaport/ivtools/commit/df902bfd4bdf883455e65f3a251817193636e42b.patch?full_index=1"
+    sha256 "e8a3cff8f5f8630634675d9acce44e11a7687c8e99bc99e85d3016879cc0f7f2"
+    type :backport
+    resolves "https://github.com/vectaport/ivtools/commit/df902bfd4bdf883455e65f3a251817193636e42b"
+  end
+
   # Fix to error: unknown type name '_LIBCPP_INLINE_VISIBILITY' and '_VSTD'
   patch do
     url "https://github.com/vectaport/ivtools/commit/6c4f2afb11d76fc34fb918c2ba53c4c4c5db55ae.patch?full_index=1"
@@ -38,11 +46,14 @@ class Ivtools < Formula
     resolves "https://github.com/vectaport/ivtools/pull/25"
   end
 
+  deny_network_access!
+
   def install
     # Workaround for ancient config files not recognizing aarch64 linux.
-    if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+    if OS.linux? && Hardware::CPU.arm64?
+      automake = Formula["automake"]
       %w[config.guess config.sub].each do |fn|
-        cp Formula["automake"].share/"automake-#{Formula["automake"].version.major_minor}"/fn, "src/scripts/#{fn}"
+        cp automake.share/"automake-#{automake.version.major_minor}"/fn, "src/scripts/#{fn}"
       end
     end
 

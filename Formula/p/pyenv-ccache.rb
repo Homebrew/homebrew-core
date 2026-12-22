@@ -8,11 +8,14 @@ class PyenvCcache < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "f008d6db206b565d040537ece89f7fd31f43ccd9eb61c7cd9ac38c424e8ee1fa"
     sha256 cellar: :any_skip_relocation, all: "9e3904fdb63362c45c9e2ccd1421a83a444125518b176c5b86c8a547eebd2b56"
   end
 
   depends_on "ccache"
   depends_on "pyenv"
+
+  deny_network_access!
 
   def install
     ENV["PREFIX"] = prefix

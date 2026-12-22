@@ -3,22 +3,24 @@ class Uhdm < Formula
 
   desc "Universal Hardware Data Model, modeling of the SystemVerilog Object Model"
   homepage "https://github.com/chipsalliance/UHDM"
-  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v1.87.tar.gz"
-  sha256 "877b74bf1a0ad5fc64f46df9e2af47a088e50b362469a36c5da5f96dc3926045"
+  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v2.3.tar.gz"
+  sha256 "bd3087227193df0508cbf3cce14b8de167b82dc469c8c540d723388bb16bd542"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/chipsalliance/UHDM.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "fcbce8c33693e89df27c415e5ff8e84c814d0b521514629762ccc2930d2d8edf"
-    sha256 cellar: :any, arm64_sequoia: "2347b003868577a54f2209b3a1e1fd2e04f568ade18197bcb8de8b7fa0732195"
-    sha256 cellar: :any, arm64_sonoma:  "f7625c203f0179593070fb879c6db569ad2ccc8a5fbc935289ffe698736809db"
-    sha256 cellar: :any, sonoma:        "23d836b3f21e4ee4edd378c70326108e6caf9517d2b3f73d1762b472317a4fd5"
-    sha256 cellar: :any, arm64_linux:   "5283c0153383bf25cfed03aa78a3f6fccf415610d17c383644f8dbf2332e778f"
-    sha256 cellar: :any, x86_64_linux:  "9ed54340103454bfba146eeeb9514899c73165e110d9e6a2d3429c468eb0303d"
+    manifest_sha256 "a94194b19ff97c1d44218824c8831d1ccbeb575097677c12ec0cecafaaca4419"
+    sha256 cellar: :any, arm64_golden_gate: "9df081eee32bc5468f66a2dffc515ef78c32fc39f82f128d8e8b019fd4811057"
+    sha256 cellar: :any, arm64_tahoe:       "f01efb3c7aaf26559abf7371dca4d2550312b52e1d83a460ca164e5a4170de5b"
+    sha256 cellar: :any, arm64_sequoia:     "5396fa9e8c73685cfa83d9a6f43bdd84b31ca4e0e3f775adf615999657884e47"
+    sha256 cellar: :any, arm64_linux:       "f2764767548fa36a21dd733cd248242b0557311bd0ba16e1d791f01625748fa5"
+    sha256 cellar: :any, x86_64_linux:      "d3161393b7a0d1b5f61e30a8be0b4ea9f7c0bc206fdbec0144ff42f22e7af5d7"
   end
 
   depends_on "cmake" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15" => :build
   depends_on "pkgconf" => :test
   depends_on "capnp"
 
@@ -35,9 +37,11 @@ class Uhdm < Formula
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
 
+  deny_network_access!
+
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
-    venv.pip_install resources
+    venv.pip_install resources, build_isolation: false
 
     args = %W[
       -DBUILD_SHARED_LIBS=ON

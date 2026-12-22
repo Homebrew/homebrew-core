@@ -3,18 +3,21 @@ class Durdraw < Formula
 
   desc "Versatile ASCII and ANSI Art text editor for drawing in the terminal"
   homepage "https://durdraw.org"
-  url "https://github.com/cmang/durdraw/archive/refs/tags/0.29.0.tar.gz"
-  sha256 "7878cc0ed97d03defe01f24935f0fbe18d11c1cfc5c3b801ee12c9116dddf0c5"
+  url "https://github.com/cmang/durdraw/archive/refs/tags/0.31.1.tar.gz"
+  sha256 "c87f67cdb6c1e419bc3ef5d165d06c7408629777fb9d52adddb5c822892a39fb"
   license "BSD-3-Clause"
   head "https://github.com/cmang/durdraw.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "f0c308ff22b2a8446c4d611bb3566c612762264b9b9ba19ef2bf333d539b159f"
+    manifest_sha256 "13fc2d7d446b7e89a6fefa1e4786381bb2bc9a77ca5b5a34ae2da2c8bf40f894"
+    sha256 cellar: :any_skip_relocation, all: "d9e9b2ead603ff760c2725961a1b7efece1994dfa49449ce9437295d31ddfb62"
   end
 
   depends_on "ansilove" => :no_linkage
   depends_on "pillow" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

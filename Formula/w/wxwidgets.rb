@@ -1,24 +1,25 @@
 class Wxwidgets < Formula
   desc "Cross-platform C++ GUI toolkit"
   homepage "https://www.wxwidgets.org"
-  url "https://github.com/wxWidgets/wxWidgets/releases/download/v3.3.3/wxWidgets-3.3.3.tar.bz2"
-  sha256 "0d55c1b9dadb31536c922b846194072aaf608641cd7e314a3b983996d1a30ccd"
+  url "https://github.com/wxWidgets/wxWidgets/releases/download/v3.4.0/wxWidgets-3.4.0.tar.bz2"
+  sha256 "e23668b201f7be4379db70006e307414657a1739300c3720f5915947533031f9"
   license "LGPL-2.0-or-later" => { with: "WxWindows-exception-3.1" }
-  compatibility_version 2
+  compatibility_version 4
   head "https://github.com/wxWidgets/wxWidgets.git", branch: "master"
 
   livecheck do
     url :stable
-    strategy :github_latest
+    strategy :github_releases
+    regex(/^v?(\d+\.\d*[02468](?:\.\d+)*)$/i)
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5ddfe1fc453bda4bd65f9bbb028a733e6cb75fe57acb2cb2239d49f1c588031f"
-    sha256 cellar: :any, arm64_sequoia: "2acf596951ac6165e4289125ac0c36ecc084929c405e6e3ca4b6e76d96cbad35"
-    sha256 cellar: :any, arm64_sonoma:  "98de1755bff45bcd1558ab6978e3e292d405da89e2c0044835dca7e6c1b54323"
-    sha256 cellar: :any, sonoma:        "baf4c2220cc478236a4d683b6648100cc9ef0907e5a9f5b54d216bef065549b5"
-    sha256 cellar: :any, arm64_linux:   "9f2e05b0cad6b305d65ca845c9f11ffe733bf72b491460ae27aaa145ab54eeed"
-    sha256 cellar: :any, x86_64_linux:  "5001a50bcca05750cb776e6732afb68e303d38785f50eeeec6121f982685f8ad"
+    manifest_sha256 "0b8f8d48ea0f9fd597ea75c271b4c1e1fc7083d59fbc041c5cabdbd57a720fe8"
+    sha256 cellar: :any, arm64_golden_gate: "837c92c94e565ff96b322b60eec40ce74690aff38da18f3dae095f49f45f3db5"
+    sha256 cellar: :any, arm64_tahoe:       "e78734afee36f716624c656930e2ea48427c55709c406e29b25cb0aca0d27945"
+    sha256 cellar: :any, arm64_sequoia:     "bb32f3bc9b44c293cf550699f747af012d26f8a5e14c2ef6101cd798d9ce8779"
+    sha256 cellar: :any, arm64_linux:       "c0c826deb91ad0405adfbdd3bd0bc543568d2f93de6f4b2d97760bb185639d20"
+    sha256 cellar: :any, x86_64_linux:      "f4ec178b71fd2ac6d4a7c2698467a80fc7c57e195884152ce60b3e1a44eeba2e"
   end
 
   depends_on "pkgconf" => :build
@@ -31,6 +32,7 @@ class Wxwidgets < Formula
   uses_from_macos "expat"
 
   on_linux do
+    depends_on "at-spi2-core"
     depends_on "cairo"
     depends_on "fontconfig"
     depends_on "gdk-pixbuf"
@@ -48,9 +50,11 @@ class Wxwidgets < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Remove all bundled libraries excluding `nanosvg` which isn't available as formula
-    %w[catch pcre libwebp].each { |l| rm_r(buildpath/"3rdparty"/l) }
+    rm_r(Dir["3rdparty/*"] - ["3rdparty/nanosvg"])
     %w[expat jpeg png tiff zlib].each { |l| rm_r(buildpath/"src"/l) }
 
     args = [
@@ -97,6 +101,16 @@ class Wxwidgets < Formula
   end
 
   test do
-    system bin/"wx-config", "--libs"
+    (testpath/"test.cpp").write <<~CPP
+      #include <wx/string.h>
+      #include <iostream>
+
+      int main() {
+        std::cout << wxString::FromUTF8("homebrew").Upper().ToStdString();
+      }
+    CPP
+    flags = shell_output("#{bin}/wx-config --cxxflags --libs base").split
+    system ENV.cxx, "test.cpp", "-o", "test", *flags
+    assert_equal "HOMEBREW", shell_output("./test")
   end
 end

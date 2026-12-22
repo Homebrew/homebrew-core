@@ -6,6 +6,7 @@ class PariSeadata < Formula
   version "20090618"
   sha256 "c9282a525ea3f92c1f9c6c69e37ac5a87b48fb9ccd943cfd7c881a3851195833"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   # The only difference in the `livecheck` blocks for pari-* formulae is the
   # package name in the regex and they should otherwise be kept in parity.
@@ -21,10 +22,13 @@ class PariSeadata < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "b2eb789bdd2188a3c1eeadd0e61c70fb1ae6f790763b1931654fe5e9757215bf"
     sha256 cellar: :any_skip_relocation, all: "3990030642949d8e67c3aebe1f86584df2fa7406cfe455f4b21ecdf5d5801b6a"
   end
 
   depends_on "pari"
+
+  deny_network_access!
 
   def install
     (share/"pari/seadata").install Utils::Gzip.compress(*Dir["#{buildpath}/seadata/sea*"])

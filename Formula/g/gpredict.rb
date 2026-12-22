@@ -1,8 +1,8 @@
 class Gpredict < Formula
   desc "Real-time satellite tracking/prediction application"
   homepage "https://oz9aec.dk/gpredict/"
-  url "https://github.com/csete/gpredict/releases/download/v2.6/gpredict-2.6.tar.bz2"
-  sha256 "f4e6967cb2eeb6d74b8e8208c90dc8f4b1c00955ae1049753ad8352c927e54a3"
+  url "https://github.com/csete/gpredict/releases/download/v2.7/gpredict-2.7.tar.bz2"
+  sha256 "1d58b0fc4f13173cde6f64277a8b2e36e84cf0f2a27d8b8d0e48b76780b1236c"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Gpredict < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "f8c9b2ea6c7c613968ed61ec00ef72cb897ede678f428ad5a2107c706504463b"
-    sha256 arm64_sequoia: "9332a1c6ba2c43e207305c0bca832a84027895724c5e5149589aa47c183debfa"
-    sha256 arm64_sonoma:  "a0cdca7cc480453838f440fe8a2103b97ef89ff4bf49ae2c885ad202ed80bfda"
-    sha256 sonoma:        "5c0e019f9018ffe5ac78e68389b45c56dd3f33b9ffba0ffb0613e6234f71468c"
-    sha256 arm64_linux:   "c52fdcdfaa81e8a571176bc769d8a7360b29dcc04fc0409a974912ef5bbc27da"
-    sha256 x86_64_linux:  "6c985a8fb04516aac9e28e7bd717c20e784ca199bccea3a32a537c6028fa0420"
+    manifest_sha256 "5b1b0b93b47632655cae8a1a4da53b9622e60e829882cf4ed0c9e8269960490b"
+    sha256 arm64_golden_gate: "853ff92e19db578d2daab8f38e1b836ef37b62db6d5ccc98085a25225cc17a8b"
+    sha256 arm64_tahoe:       "ca08f60f1d77d7d11636c8a866792e03d6035bbc94eaf4b0bc686fef0e8bd443"
+    sha256 arm64_sequoia:     "36d1de6214f153295991fe9be7e4fa8cc61fb433d01c9f305932f53719b6f97d"
+    sha256 arm64_linux:       "d8d2cebac568a0361b3fe44c262ca858e3172da6fe425ebf0959cba4ede27cfe"
+    sha256 x86_64_linux:      "9e0d73f9c585f31f5ce74f0b9820e09ff1cde0f7289e634bed0b3f868fe587f0"
   end
 
   head do
@@ -53,6 +53,8 @@ class Gpredict < Formula
     depends_on "xorg-server" => :test
   end
 
+  deny_network_access!
+
   def install
     if build.head?
       inreplace "autogen.sh", "libtoolize", "glibtoolize"
@@ -65,7 +67,7 @@ class Gpredict < Formula
 
   test do
     cmd = "#{bin}/gpredict -h"
-    cmd = "#{Formula["xorg-server"].bin}/xvfb-run #{cmd}" if OS.linux? && ENV.exclude?("DISPLAY")
+    cmd = "#{formula_opt_bin("xorg-server")}/xvfb-run #{cmd}" if OS.linux? && ENV.exclude?("DISPLAY")
     assert_match "real-time", shell_output(cmd)
   end
 end

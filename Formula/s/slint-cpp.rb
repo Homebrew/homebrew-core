@@ -1,18 +1,18 @@
 class SlintCpp < Formula
   desc "C++ library and headers for the Slint UI toolkit"
   homepage "https://slint.dev/"
-  url "https://github.com/slint-ui/slint/archive/refs/tags/v1.17.1.tar.gz"
-  sha256 "68222567f8c70ff677cd4a98cd94fb4765ac0f797eb8f8608a646911c908dc2a"
+  url "https://github.com/slint-ui/slint/archive/refs/tags/v1.19.1.tar.gz"
+  sha256 "9c921f375de12fcf8647ddf076cf13af579b5cff61db5800e378cbedea9bff19"
   license "GPL-3.0-only"
   head "https://github.com/slint-ui/slint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "883bfd40161b12b860e39ef4113303ba610acd0af912b04b41cd944148373be7"
-    sha256 cellar: :any, arm64_sequoia: "29938b7c67fc384bdca7ac36f7e8193d5b72ece52521ee5dddbe110e51a666f6"
-    sha256 cellar: :any, arm64_sonoma:  "78c5e6972536a39571316a547226f310af0e1d9571b91d93df8645174da64f31"
-    sha256 cellar: :any, sonoma:        "fa7817e90096b9091d634513b51721722a7f79658c70a399d436c920a148a28a"
-    sha256 cellar: :any, arm64_linux:   "50031c3e2a873007c6b8df3603cbbb054698c74ce22872aac8d46633e9f5cf41"
-    sha256 cellar: :any, x86_64_linux:  "d068802ba35eb6a11ff632bbc12d167112638852064a8fb28b08671773a2d7f4"
+    manifest_sha256 "de684cc7b6926fff1dbb017c23908befc81ccdeedb456fb2f8070157d993afb5"
+    sha256 cellar: :any, arm64_golden_gate: "4771d6433dcec7df724d75c55599a1d68d6b4d99547eb5ad96fb7480263eb82f"
+    sha256 cellar: :any, arm64_tahoe:       "71ca56a265260ce1f7c45db3806567d56b2e8fef588b0726808a09e9a4366281"
+    sha256 cellar: :any, arm64_sequoia:     "309b04c96547842792d4efcc067abf65d2c5c19427776148df5925169fb4bd10"
+    sha256 cellar: :any, arm64_linux:       "61c4f0ff229eae8e867a883d07dbaac77bf8295bfa53f319a0c37a6fd1a9d50a"
+    sha256 cellar: :any, x86_64_linux:      "47799cd08ebe9d44e374db82b6e09ad5dd27e9677a8a9e792b2ba53a321453ae"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +24,9 @@ class SlintCpp < Formula
     depends_on "fontconfig"
     depends_on "freetype"
   end
+
+  # `skia-bindings` crate downloads skia during `:build` phase
+  allow_network_access! :build
 
   def install
     # Optimizations recommended by upstream:

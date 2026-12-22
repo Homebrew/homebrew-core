@@ -1,17 +1,18 @@
 class AtuinServer < Formula
   desc "Sync server for atuin - Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.21.0/source.tar.gz"
-  sha256 "369dd1946133756e174d902008496585cfd04abe80f8e519bb57cec6c4283bd5"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.29.0/source.tar.gz"
+  sha256 "c0d24bf2d9a6885be33b57a3c7ec878d82d697eabfb2eea9d2c2385cbcf8e938"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4b052b7c980f1a9f59ba2e64f130a6c8e46e63291c7da220e9db05f9ea966bf8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6a5107b0c072ab7e96230a94475e4a47644d1284d18e558f27312a3a9a69fc96"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "68ebf2a9097dd45f8d5166818cab1cfe560cdb6d027c637ebc953cbb361b1d01"
-    sha256 cellar: :any,                 arm64_linux:   "3b3eda4a2a10a49b151eb84cc29db2c628bcee27e69803d5688e1eb0a29c62f1"
-    sha256 cellar: :any,                 x86_64_linux:  "22c346a4955215b14c33c8a2eabca9dcbb6a02bfe51f2de477948aed17590b8e"
+    manifest_sha256 "412642085a092e2a29ca71284b3617feb559a7d780cee8a0a9d4212295110ab7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5cef99107201a8faa5d487d86e2ab5e50e6876ee659943d2df65d139f4970c4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6979ac06067096b1274163fdc41c11262c212f2948017e44ec27823aae56804f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1a240d20024b31a9b2c8be2c22f6281d4f377d7142f882a0167d1c4698a26db3"
+    sha256 cellar: :any,                 arm64_linux:       "522612a488eef1d3d7a3086c9876e44c01b0af74ae29656f3db0a91a83f9b105"
+    sha256 cellar: :any,                 x86_64_linux:      "ddbae768d838192ea13089d807916b823f888fb8b57d1b78dc88a5c51cf101cc"
   end
 
   depends_on "pkgconf" => :build
@@ -19,7 +20,13 @@ class AtuinServer < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

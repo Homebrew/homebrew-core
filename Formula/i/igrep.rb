@@ -6,17 +6,25 @@ class Igrep < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "391741525996465c8daec9146826c5a7970ffe361a8587b420e627070f4ec583"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "434a63f52f457e3ab6cc31b65b9e68816fc7a61f68f207ce8256cbbdd821e638"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f4d4909e6565fc5392780bd4e98ea21c7c3ac0c57c13de04718dcbae5d432f19"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "13aa62146a39d0ca77fd0447083250a91895c525366416a3a6b4f89cd7339916"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cec39eb06f65f3f609ed041178d24d9b421076c6bb5cde8b2b497f3f4c11e135"
-    sha256 cellar: :any_skip_relocation, ventura:       "c3d75de9c19cfeef74696cac8f70b7ae883abe652b3235bdd8533f34c793f869"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b40c50a1fef708517db4d64b7847c46b6b0ddd0a2f2a28459a265b1c33077fba"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2b6d905e2675588fe40f375b699b30c314ac1e2b18606ce416d3ddac103ec4a1"
+    manifest_sha256 "8841f9d09ff32227543ea128d87190e598ed137758ba6d16a209a985fa222c25"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b96b54396acb0b3f1b7f374c4ce92e2dd3779f8e33c1d9610b60dbbf2a8f5b8a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "391741525996465c8daec9146826c5a7970ffe361a8587b420e627070f4ec583"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "434a63f52f457e3ab6cc31b65b9e68816fc7a61f68f207ce8256cbbdd821e638"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "f4d4909e6565fc5392780bd4e98ea21c7c3ac0c57c13de04718dcbae5d432f19"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "13aa62146a39d0ca77fd0447083250a91895c525366416a3a6b4f89cd7339916"
+    sha256 cellar: :any_skip_relocation, sonoma:            "cec39eb06f65f3f609ed041178d24d9b421076c6bb5cde8b2b497f3f4c11e135"
+    sha256 cellar: :any_skip_relocation, ventura:           "c3d75de9c19cfeef74696cac8f70b7ae883abe652b3235bdd8533f34c793f869"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b40c50a1fef708517db4d64b7847c46b6b0ddd0a2f2a28459a265b1c33077fba"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2b6d905e2675588fe40f375b699b30c314ac1e2b18606ce416d3ddac103ec4a1"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

@@ -6,12 +6,14 @@ class Xmp < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 arm64_tahoe:   "8a83641cb1f63efabdcb932c6bfea4c44915514af1186394dab92ee332154332"
-    sha256 arm64_sequoia: "d8a40694abaf2eb15637f85c4faeb950867e74346070e44698dc449e4343ec95"
-    sha256 arm64_sonoma:  "d8ed457bc7507cf37e7418cb679829a2510765f6484f38c2bc18498abb9955d9"
-    sha256 sonoma:        "9834e4b17427595cf9fae5f015121de3495cf217241d952b7986d80a91277fba"
-    sha256 arm64_linux:   "59b38e80194b5cbca5e8c440a7040d9692d333f1fe9b929fcd8c863272821776"
-    sha256 x86_64_linux:  "bc3262ee98ef085100b01524a5ba46c205ab36cb05e04ccf88f04b7480230e61"
+    manifest_sha256 "a9e32400de9c82adb5cea335e963259183eee0275633236d911a7b301ed73a80"
+    sha256 arm64_golden_gate: "2ec1d15e70bdde683b1a7f16a7fe2c5c8fa4b6f06d14466dda9712809d7b36f8"
+    sha256 arm64_tahoe:       "8a83641cb1f63efabdcb932c6bfea4c44915514af1186394dab92ee332154332"
+    sha256 arm64_sequoia:     "d8a40694abaf2eb15637f85c4faeb950867e74346070e44698dc449e4343ec95"
+    sha256 arm64_sonoma:      "d8ed457bc7507cf37e7418cb679829a2510765f6484f38c2bc18498abb9955d9"
+    sha256 sonoma:            "9834e4b17427595cf9fae5f015121de3495cf217241d952b7986d80a91277fba"
+    sha256 arm64_linux:       "59b38e80194b5cbca5e8c440a7040d9692d333f1fe9b929fcd8c863272821776"
+    sha256 x86_64_linux:      "bc3262ee98ef085100b01524a5ba46c205ab36cb05e04ccf88f04b7480230e61"
   end
 
   head do
@@ -24,6 +26,8 @@ class Xmp < Formula
 
   depends_on "pkgconf" => :build
   depends_on "libxmp"
+
+  deny_network_access!
 
   def install
     if build.head?

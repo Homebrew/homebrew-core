@@ -1,17 +1,17 @@
 class Nghttp2 < Formula
   desc "HTTP/2 C Library"
   homepage "https://nghttp2.org/"
-  url "https://github.com/nghttp2/nghttp2/releases/download/v1.70.0/nghttp2-1.70.0.tar.gz"
-  sha256 "aa317e2cf9dca6afa0aed68f8fad6ff303ec6982e25a78c75c0b65e2b9b3ded5"
+  url "https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.gz"
+  sha256 "443b05d6cae9ffe934257d350c6fb93a68d0a082503f09030a08f4b32d798dcd"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "2f36cb8a86910371dfcd4963b1d50ae82522c077d37041ed56198181262a3b03"
-    sha256 cellar: :any, arm64_sequoia: "32b441750d304f3621feaf0424880dfb6aa0bb6563fcc85e59bc361a895f45a2"
-    sha256 cellar: :any, arm64_sonoma:  "926f2b7a4c85a24ce41d46bfaf3fe97daa0047233377f44fcd8322967340c72e"
-    sha256 cellar: :any, sonoma:        "3dbdd0376f89bd63e9b473993ad9d5db5dacb46f38b8431d435b1642f33433c0"
-    sha256 cellar: :any, arm64_linux:   "5606a9f74f3670f803f91cab65703119cd264b088f319e79483ecf7ebe4c731a"
-    sha256 cellar: :any, x86_64_linux:  "bb8ceeb4c929cf58760de0004852e160811df4ae409993cd0373409bd851817a"
+    manifest_sha256 "e633dc9bceb509af21ba61a7ce88856f6a1eba522999aa30da12f74714132596"
+    sha256 cellar: :any, arm64_golden_gate: "e9e7e9d6625472bc87c499f07b75ace5e9427705dff6b343849b9ba73e068736"
+    sha256 cellar: :any, arm64_tahoe:       "5290cd200b030e5c273eb23db41e15b6c560db2fd7cc617af2d89ab3c4007d69"
+    sha256 cellar: :any, arm64_sequoia:     "9bf3f28707c086bd3aefdac453bae33e9fa18dae717522a5c978a8e2a6f5e131"
+    sha256 cellar: :any, arm64_linux:       "862909f088ff37537cd8efd549e535984166d44d4c775624a8afa9073e4b2dab"
+    sha256 cellar: :any, x86_64_linux:      "4c90afe78095e33224b3f1ec8bf62f88997eef6d14ee06a3b35aa60d88070cad"
   end
 
   head do
@@ -27,7 +27,7 @@ class Nghttp2 < Formula
   depends_on "jemalloc"
   depends_on "libev"
   depends_on "libnghttp2"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "libxml2"
 
@@ -48,6 +48,8 @@ class Nghttp2 < Formula
     version "13"
     cause "Requires C++23 <print> header"
   end
+
+  allow_network_access! :test
 
   def install
     # Don't build nghttp2 library - use the previously built one.

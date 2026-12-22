@@ -1,21 +1,27 @@
 class Nfpm < Formula
   desc "Simple deb and rpm packager"
   homepage "https://nfpm.goreleaser.com/"
-  url "https://github.com/goreleaser/nfpm/archive/refs/tags/v2.47.0.tar.gz"
-  sha256 "906b8dde0c5626376779f3ebddea3554b0eb6e1b8450a09bdc746cba92ef5dea"
+  url "https://github.com/goreleaser/nfpm/archive/refs/tags/v2.49.2.tar.gz"
+  sha256 "4dccd4f5484519ba1d8ce0db4b22351a349be9f6fc56e1f74c629ad6da9aed45"
   license "MIT"
   head "https://github.com/goreleaser/nfpm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "60c13a961c2dbd2dee9691efe6cad1016731ef9d7706692361975a7ee1441739"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "60c13a961c2dbd2dee9691efe6cad1016731ef9d7706692361975a7ee1441739"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "60c13a961c2dbd2dee9691efe6cad1016731ef9d7706692361975a7ee1441739"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2b152ceac3d45544db522af2e1298c6b63aded4d9f7eca5d04cd776975c025ba"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0ab518bcdb693665f49f66c7e31c5a18bb12c727a30ad482abca26e06364dd35"
-    sha256 cellar: :any,                 x86_64_linux:  "9d2752ad789936e4b51eeb49095b952ce234fe15efbbe6497bf9f9e949ac654f"
+    manifest_sha256 "b9280f037b1fecd650174d1e968f55a0aaac0c63f6e1b5c02048d953241de992"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89fce9c50a8f4cbbc26cf0e4cdfc47220f21f8e718b15e27ea02af5901c37a6c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "89fce9c50a8f4cbbc26cf0e4cdfc47220f21f8e718b15e27ea02af5901c37a6c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "89fce9c50a8f4cbbc26cf0e4cdfc47220f21f8e718b15e27ea02af5901c37a6c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e6e03f511fe03e3c644a5db2afe59915eac1ea7277406487139310cce57926a0"
+    sha256 cellar: :any,                 x86_64_linux:      "6067429f7e9cddc2397a7368cd9577603cc1fab41a5c693eed403ce17d9c3285"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=v#{version}"), "./cmd/nfpm"

@@ -1,23 +1,27 @@
 class Tfsort < Formula
   desc "CLI to sort Terraform variables and outputs"
   homepage "https://github.com/AlexNabokikh/tfsort"
-  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "6f72bb06b57573ee63fec715cd4493ed90d0af0dfeea7478abfde04745d39157"
+  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "d6d1177f1f688bf6947afde83094002712ebd9dfbb0910257147e25623710d52"
   license "Apache-2.0"
   head "https://github.com/AlexNabokikh/tfsort.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a909ead38b4e912cdb01422b2de69df0c1e4ec6dca044df587e54ecda98bdfe4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3fb6cc984f31e20e1d481f5170ba5d0afa80a5eb42c070e3e1e58a0b3c427726"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3fb6cc984f31e20e1d481f5170ba5d0afa80a5eb42c070e3e1e58a0b3c427726"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "3fb6cc984f31e20e1d481f5170ba5d0afa80a5eb42c070e3e1e58a0b3c427726"
-    sha256 cellar: :any_skip_relocation, sonoma:        "997f3dbd8f733cb8ac4885f5c1e847167aab98aa2026e2bff412538b5feea54d"
-    sha256 cellar: :any_skip_relocation, ventura:       "997f3dbd8f733cb8ac4885f5c1e847167aab98aa2026e2bff412538b5feea54d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "87487fc1f259042ccd78e6cf15983308a5f9dd856193fcb59a73f838e9e768ea"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3424821cc7dd576fa0a9814cf0da0b292b5f754ef8e63485af5f85b7e15233f2"
+    manifest_sha256 "b5111387e72cc9436b84aad03ca80ce6fb0405b2b0c71a288560e387ba03ea7a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de5251b6a93495470952bfdeb5cca5089c38a228c3407b21eb3ee61757f965c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de5251b6a93495470952bfdeb5cca5089c38a228c3407b21eb3ee61757f965c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de5251b6a93495470952bfdeb5cca5089c38a228c3407b21eb3ee61757f965c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1d96c8b4174f1c0df829d0222599201a3702d199441ced54202aedf7d308da25"
+    sha256 cellar: :any,                 x86_64_linux:      "026af88ad09b5451ffe19f5a99a7163eeb60c681502fa100b9f8fa00ca9fcafb"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"

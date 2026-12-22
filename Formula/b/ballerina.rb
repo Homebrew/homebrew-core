@@ -1,8 +1,8 @@
 class Ballerina < Formula
   desc "Programming Language for Network Distributed Applications"
   homepage "https://ballerina.io"
-  url "https://dist.ballerina.io/downloads/2201.13.5/ballerina-2201.13.5-swan-lake.zip"
-  sha256 "042cee12015aad6eb1acc9fb0462f1f81adbafdcfdfa02240cafb16de2b24efc"
+  url "https://dist.ballerina.io/downloads/2201.14.2/ballerina-2201.14.2-swan-lake.zip"
+  sha256 "4217b97a1893bf18db573d0db06b67ed92c547f109a06aaab63595f8d2b45e1e"
   license "Apache-2.0"
 
   # The Downloads and Installation Options pages don't include any version
@@ -18,10 +18,13 @@ class Ballerina < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "5005cc4896f7de0cdb1994ad472d75714d3cd721f50a5168790005cecb5f4223"
+    manifest_sha256 "7ab6a96a8f8d062a0294ce76569c5e9ca86f14c8182d63fa6b31e82067cf4def"
+    sha256 cellar: :any_skip_relocation, all: "e95f41d0a98de9af903df838cc444743427886eec1a0a36cd56dc86bf5f6c0c0"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     # Remove Windows files

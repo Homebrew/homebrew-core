@@ -7,13 +7,17 @@ class Jansson < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "363280ce32ec598136c0ddeb8c2ced1fb215f9d69444acfe3d0f11ddaa00bef3"
-    sha256 cellar: :any, arm64_sequoia: "f6f3e1de5cd7b36c7438f0df2ab9792ff83f829b40e23e7063735aefce9a96b7"
-    sha256 cellar: :any, arm64_sonoma:  "4b84257a5dfd88b79870599b53486c60706f90d5c1031740c123732db0ea7f8e"
-    sha256 cellar: :any, sonoma:        "aa40cfda276fc59d4d2142d4673f8521c36f0e25deb97a5fb8388aeb546dbeb3"
-    sha256 cellar: :any, arm64_linux:   "51d8b4486d39fd4839c521110cb6abadb4c7222f7c34ba4bf3cd09289131b2cf"
-    sha256 cellar: :any, x86_64_linux:  "f589a116c676bbc84a4b0628f9498080b8a05c5a89490008de69a12a7b12c548"
+    manifest_sha256 "8e1b8d04f9c4eb751f0f1001a53bdc6f78fa9a9ec4794628f2e7e063edd623ad"
+    sha256 cellar: :any, arm64_golden_gate: "23c4849e3a1a15b424e1598770cd1525458b0f8e8589735cde5f0c6aeb4059a9"
+    sha256 cellar: :any, arm64_tahoe:       "363280ce32ec598136c0ddeb8c2ced1fb215f9d69444acfe3d0f11ddaa00bef3"
+    sha256 cellar: :any, arm64_sequoia:     "f6f3e1de5cd7b36c7438f0df2ab9792ff83f829b40e23e7063735aefce9a96b7"
+    sha256 cellar: :any, arm64_sonoma:      "4b84257a5dfd88b79870599b53486c60706f90d5c1031740c123732db0ea7f8e"
+    sha256 cellar: :any, sonoma:            "aa40cfda276fc59d4d2142d4673f8521c36f0e25deb97a5fb8388aeb546dbeb3"
+    sha256 cellar: :any, arm64_linux:       "51d8b4486d39fd4839c521110cb6abadb4c7222f7c34ba4bf3cd09289131b2cf"
+    sha256 cellar: :any, x86_64_linux:      "f589a116c676bbc84a4b0628f9498080b8a05c5a89490008de69a12a7b12c548"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

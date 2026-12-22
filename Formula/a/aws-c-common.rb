@@ -1,20 +1,23 @@
 class AwsCCommon < Formula
   desc "Core c99 package for AWS SDK for C"
   homepage "https://github.com/awslabs/aws-c-common"
-  url "https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "94de89f65d4917dd7381679ea3297d7304c43338158fa7bec190fa53c218ce90"
+  url "https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.8.tar.gz"
+  sha256 "b7942da05040ff10d14eabda68af03dfa75f20b483a88a58a06a8c0267fbcecb"
   license "Apache-2.0"
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "4b69b0bd82b1f824c4852ebcb40f059a809d68664fcbfd734582f57dbb0daeef"
-    sha256 cellar: :any, arm64_sequoia: "23c04076faef589323317f3983a163e0eceb1b370cf662ca1ac8dcd922af1481"
-    sha256 cellar: :any, arm64_sonoma:  "caeb3dd620c850fb2b1078a07937740075706926d95154bafda9641153ae5d34"
-    sha256 cellar: :any, arm64_linux:   "dc9030e091c219ac23215545dbec64234860f54c311f3bb325b38fd84182cc10"
-    sha256 cellar: :any, x86_64_linux:  "af4dc71befe301b97a835a52c0b77c67b8e4f3760c990425616963e3f8f1bd3e"
+    manifest_sha256 "639081b23820b3a4022f7b9539e7042eff086141d3789b9a24e77be51e3c5e93"
+    sha256 cellar: :any, arm64_golden_gate: "b9cd25fd24fc436735fd354d9485ef4322ffc142170b04deec5c152591a80480"
+    sha256 cellar: :any, arm64_tahoe:       "f7d2d868a0738581f5e0c58ed25bd0fc59b0b61f5292149c61046ddf93b6a65c"
+    sha256 cellar: :any, arm64_sequoia:     "bb86525de499ceec401649c1a79797f023fe5ba7bcd2444c7329c56fd33ec654"
+    sha256 cellar: :any, arm64_linux:       "d155ada3394619ffd4952e620dedc5bfcceec224d67d80748d703c97fd28e4d6"
+    sha256 cellar: :any, x86_64_linux:      "771be287d97b2366c4a134eeaecbb03e5b0f197a36f42f61c5bef6f28a3c885e"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args

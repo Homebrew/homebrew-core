@@ -1,30 +1,31 @@
 class Mvfst < Formula
   desc "QUIC transport protocol implementation"
-  homepage "https://github.com/facebook/mvfst"
-  url "https://github.com/facebook/mvfst/archive/refs/tags/v2026.07.27.00.tar.gz"
-  sha256 "7e3b85c6dcbb96804936883eca2b429bc17ac9a74e5a86dfae5f919701bf12a5"
+  homepage "https://github.com/meta/mvfst"
+  url "https://github.com/meta/mvfst/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "2c0ab3337500e5bdbf817ea290acaa6ab3d509db264fdc3713175f154589d92a"
   license "MIT"
   compatibility_version 1
-  head "https://github.com/facebook/mvfst.git", branch: "main"
+  head "https://github.com/meta/mvfst.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "62e31ebe6aa72e7361d27b15f11acf51e5c6d8933021ce26d5bc73b402d76b01"
-    sha256 cellar: :any, arm64_sequoia: "b377758a2e1a1d855ac6b43cba00983c4eebf4f78e9ec1a2e815ac89d7dd1eac"
-    sha256 cellar: :any, arm64_sonoma:  "190215cd0304f5abc99ec91ecea28e6fbd6bb71a3b2301f58df30ffe67dd0698"
-    sha256 cellar: :any, sonoma:        "df50c840d961c0f093e5df52cf345c087415023df4e9a9ed6ee877932f69c352"
-    sha256 cellar: :any, arm64_linux:   "c6d61739c645e4f34c580dc064fff7199a473c73b94033c00c8c4ec71ea840c5"
-    sha256 cellar: :any, x86_64_linux:  "21be84a5cc6cc72274266372367be19e6c0b5d1138b55538a21fed551d26f24c"
+    manifest_sha256 "b5cc5732ac7b82ab74fbbc4e1e2a5f6c511a44fb12fe8510f66da6eed873cec3"
+    sha256 cellar: :any, arm64_golden_gate: "d657ae0296d4e7fd9a3a47db2df75da504fe81d20f0932573188c16f0e8c4fa0"
+    sha256 cellar: :any, arm64_tahoe:       "7459e21e39d9e21d2902c319bbc4714919914f96307bdfcabaf9a013eaf03c73"
+    sha256 cellar: :any, arm64_sequoia:     "10aff48a1e426af60c2bdb4aecae99d4f51a39e5c877eec6eacd26d656907489"
+    sha256 cellar: :any, arm64_linux:       "69c1de4e64f936b6286ba33969bfec1dba233996b456b1460a37eccbf905cc29"
+    sha256 cellar: :any, x86_64_linux:      "20dc6952d4b17367e74621f18a99d35fc48653a87814525cc7606008729fb46a"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "googletest" => :test
-  depends_on "double-conversion"
   depends_on "fizz"
   depends_on "fmt"
   depends_on "folly"
   depends_on "gflags"
   depends_on "glog"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  allow_network_access! :test
 
   def install
     shared_args = ["-DBUILD_SHARED_LIBS=ON", "-DCMAKE_INSTALL_RPATH=#{rpath}"]
@@ -57,10 +58,11 @@ class Mvfst < Formula
         quic/common/test/TestTransportUtils.cpp
       )
       target_link_libraries(echo mvfst::mvfst fizz::fizz_test_support GTest::gmock)
-      target_include_directories(echo PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+      target_include_directories(echo PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${OPENSSL_INCLUDE_DIR})
       set_target_properties(echo PROPERTIES BUILD_RPATH "#{lib};#{HOMEBREW_PREFIX}/lib")
     CMAKE
 
+    ENV.append_path "CMAKE_PREFIX_PATH", dep("openssl").opt_prefix
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
 

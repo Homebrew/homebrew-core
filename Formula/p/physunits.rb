@@ -7,10 +7,13 @@ class Physunits < Formula
   head "https://github.com/martinmoene/PhysUnits-CT-Cpp11.git", branch: "master"
 
   bottle do
+    manifest_sha256 "70de69eebf4f8cca6fa36c3a08f89595b03b0671de1db1ffbbf1fac5351372bb"
     sha256 cellar: :any_skip_relocation, all: "e4d6c75204e45953990cd24da453433b51fecadea96fae5565348329c66fd687"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "builddir", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", *std_cmake_args

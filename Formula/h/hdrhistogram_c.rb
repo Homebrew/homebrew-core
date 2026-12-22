@@ -1,18 +1,18 @@
 class HdrhistogramC < Formula
   desc "C port of the HdrHistogram"
   homepage "https://github.com/HdrHistogram/HdrHistogram_c"
-  url "https://github.com/HdrHistogram/HdrHistogram_c/archive/refs/tags/0.11.10.tar.gz"
-  sha256 "c3b06d077e680d112abf9f027d8a558f1176ee4a55a7c523577833391d8c2249"
+  url "https://github.com/HdrHistogram/HdrHistogram_c/archive/refs/tags/0.12.1.tar.gz"
+  sha256 "b2cff564b49f900e7f951c95428100a4aed36561703237ffc5e41b4843d804ce"
   license any_of: ["CC0-1.0", "BSD-2-Clause"]
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "82d614866ee4351be8d84502e69e74efb972fcaa55e2e77ea8eff259ee9f1d56"
-    sha256 cellar: :any, arm64_sequoia: "ac019705090ca3db22752a5e5e6e1c15f0fcb325b23cb01149dc79cf225328ec"
-    sha256 cellar: :any, arm64_sonoma:  "5b3c031677f867bb59289642df237f9b0461b3824cd1d8f54218916a6ff27a57"
-    sha256 cellar: :any, sonoma:        "5a016888fa563bf94872596847b42628c6cdcc5e3b629e9acc9f9ba3e4a92285"
-    sha256 cellar: :any, arm64_linux:   "a30dd526a00a0a501f182f9a363240b8a084315823988e62e317bfb6b2b2197a"
-    sha256 cellar: :any, x86_64_linux:  "00929c5ef0d3a7c83956877411dfe888bf7642b3001678632f9c3c840bd207de"
+    manifest_sha256 "2d17d280bd07b185227ab2bd91d49b5c856a44f923b9989894db7d2b1b66687d"
+    sha256 cellar: :any, arm64_golden_gate: "1aadec5ca79aaa35ac1a23a67d68b5890d2c94da125ee9ad3b7d6412770296c1"
+    sha256 cellar: :any, arm64_tahoe:       "4fabc58a96b5d3444a23dfdb3963aa6d8b30ce7939ee445b01891822e9236726"
+    sha256 cellar: :any, arm64_sequoia:     "9ac2a2b0243ba0f796abfb23928e0362fbaa1b447354bb24b63fb96c901d0ed2"
+    sha256 cellar: :any, arm64_linux:       "3af4fb4d544da1208e4544b933d318808e7dd0dbbc35bb309bc39afcebcab416"
+    sha256 cellar: :any, x86_64_linux:      "5c10dd53f8f44d1ae7ef10a0ba3247c159b810a418b3a232d447a394289125c3"
   end
 
   depends_on "cmake" => :build
@@ -20,6 +20,8 @@ class HdrhistogramC < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DHDR_HISTOGRAM_BUILD_PROGRAMS=OFF", *std_cmake_args

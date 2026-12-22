@@ -1,21 +1,28 @@
 class Faketty < Formula
   desc "Wrapper to exec a command in a pty, even if redirecting the output"
   homepage "https://github.com/dtolnay/faketty"
-  url "https://github.com/dtolnay/faketty/archive/refs/tags/1.0.20.tar.gz"
-  sha256 "40a4d1cfa3f265f94895cb1430e9100df43ba0b04c551349cac2973e033a7775"
+  url "https://static.crates.io/crates/faketty/faketty-1.0.22.crate"
+  sha256 "dcc0644efae37b45ffdc558b5cacfc6df8806e959416142d6d279a72a354af5d"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/dtolnay/faketty.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a86caecd28c8fad74d1454ea7843974a03fc16341564bef4320aad1d865693c0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "52f36ccefed5e98d700837c7d72add3b35ebd96118730875c5e919441758eb9c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2bbb88d91f41f836daf40ab26ae264fb4fec30371c40a0a094be0748af26185c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "65f0f924b5db899f619d126b38ee38cd47aa1e04b425fdac44b5a3b41caf535a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3c1416b7cdfb26821b8602c1a71cc5cd0e2ca31966d2cb4255832b578fb3d598"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e7ad352b95eb94a89baf8441410dcecbad6c33fbe4b77e8d55253f3c662e0307"
+    manifest_sha256 "a89450fcd555b8e1aa7e850378878331e019767da1b8f58d608818c61751415e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3d8d9067c34cd3f141e81d301e9529e48aa1a13c85e9a4bc17a3cb8a61f6485"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40062cae8d3a22e8c92e974f9881a335d48cc67d53d423e3bc1d0e576e3aed2c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "765511f8313bb2a0ba08f38feb65bc21a70fc318c60c95fcaeb4ca472d14eb54"
+    sha256 cellar: :any,                 arm64_linux:       "f3f244e5e4b94b1bd9771725c1b4b1b26238493a85cbced20b8330445a4e6f29"
+    sha256 cellar: :any,                 x86_64_linux:      "c93f368d36431a432d2b90170335c3b3546d2a9e3a92eedf12b0c093ea35d683"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "generate-lockfile" if build.head?
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

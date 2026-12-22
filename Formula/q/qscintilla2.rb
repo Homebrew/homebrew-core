@@ -4,7 +4,8 @@ class Qscintilla2 < Formula
   url "https://www.riverbankcomputing.com/static/Downloads/QScintilla/2.14.1/QScintilla_src-2.14.1.tar.gz"
   sha256 "dfe13c6acc9d85dfcba76ccc8061e71a223957a6c02f3c343b30a9d43a4cdd4d"
   license "GPL-3.0-only"
-  revision 5
+  revision 7
+  compatibility_version 1
 
   # The downloads page also lists pre-release versions, which use the same file
   # name format as stable versions. The only difference is that files for
@@ -17,23 +18,29 @@ class Qscintilla2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "a4ce4700e5e688b9b0b60890459a3793fc53e8cbaf27884f9ba88e94fa719515"
-    sha256 cellar: :any,                 arm64_sequoia: "27499e5e9430c801ac7265f06845ccc56d6669f1626fab44a16f1b7aec80d61b"
-    sha256 cellar: :any,                 arm64_sonoma:  "02d7ea7c1097a24289133b376012cc1592b395c6dd6bae358491de18a2c89d0d"
-    sha256 cellar: :any,                 sonoma:        "d31a27c30e7b08f0635bb310d7f585de74a99d41f31705cb3ab3bf6b9f921cdb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "72fdcaf8876a39d1d6f68eb1cc46377fb444d4850fdec6e86e7658a16579bff5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "388eef42d4cde7ec7ebd053bea92d3fae910ba2aff0167644b0b14bc3428e28f"
+    manifest_sha256 "307f32589a050b1cc3e85e85182ea8d459a93cc554ad696c210d76cfb390124c"
+    sha256 cellar: :any, arm64_golden_gate: "93a24d7ccc16cd7a9f8d60b13454e967e454c53e1cb2acaf8822982e1da2256a"
+    sha256 cellar: :any, arm64_tahoe:       "93a24d7ccc16cd7a9f8d60b13454e967e454c53e1cb2acaf8822982e1da2256a"
+    sha256 cellar: :any, arm64_sequoia:     "56b396fd81246ea9521595ba013b1363c8ed63560d6327bde0085c9a4e3ed40c"
+    sha256 cellar: :any, arm64_linux:       "2d7a069b3bab0c136ca7918ad2391081d519477a95d152121e500b96b57187e7"
+    sha256 cellar: :any, x86_64_linux:      "889d4d702e472f3fc9ef64dde1c3b94e795a5921959fe41ffc40406055c4a787"
   end
 
   depends_on "pyqt" => [:build, :test]
   depends_on "pyqt-builder" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "qtbase"
+
+  deny_network_access!
 
   def install
     args = %w[-config release]
     if OS.mac?
-      spec = (ENV.compiler == :clang) ? "macx-clang" : "macx-g++"
+      spec = if ENV.compiler == :clang
+        "macx-clang"
+      else
+        "macx-g++"
+      end
       args += %W[-spec #{spec}]
     end
 
@@ -66,11 +73,11 @@ class Qscintilla2 < Formula
       mv "pyproject-qt#{qt.version.major}.toml", "pyproject.toml"
       (buildpath/"Python/pyproject.toml").append_lines <<~TOML
         [tool.sip.project]
-        sip-include-dirs = ["#{pyqt.opt_prefix/site_packages}/PyQt#{pyqt.version.major}/bindings"]
+        sip-include-dirs = ["#{pyqt.opt_prefix}/#{site_packages}/PyQt#{pyqt.version.major}/bindings"]
       TOML
 
       args = %W[
-        --target-dir #{prefix/site_packages}
+        --target-dir #{prefix}/#{site_packages}
         --qsci-features-dir #{share}/qt/mkspecs/features
         --qsci-include-dir #{include}
         --qsci-library-dir #{lib}
@@ -109,7 +116,7 @@ class Qscintilla2 < Formula
     ENV["LC_ALL"] = "en_US.UTF-8"
     ENV["QT_QPA_PLATFORM"] = "minimal" if OS.linux? && ENV["HOMEBREW_GITHUB_ACTIONS"]
 
-    system Formula["qtbase"].bin/"qmake"
+    system formula_opt_bin("qtbase")/"qmake"
     system "make"
     assert_equal "homebrew", shell_output("./test")
 

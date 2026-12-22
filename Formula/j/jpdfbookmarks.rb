@@ -7,10 +7,13 @@ class Jpdfbookmarks < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "5211a2a5dd3f2a85ecd207622bc0c7116c4c8da28431814cf02edc4e6594f5d6"
     sha256 cellar: :any_skip_relocation, all: "bbac7244d29ddb86bb5342e4752fa87479247a239a57663c5a701d2687aafc46"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["jpdfbookmarks.jar", "lib"]

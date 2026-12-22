@@ -1,17 +1,18 @@
 class Gensio < Formula
   desc "Stream I/O Library"
   homepage "https://github.com/cminyard/gensio"
-  url "https://github.com/cminyard/gensio/releases/download/v3.0.4/gensio-3.0.4.tar.gz"
-  sha256 "e28c24fc5d9f3cb90005bc008fec8bb8eedce503753024ab650bed0ac250cbe3"
+  url "https://github.com/cminyard/gensio/releases/download/v3.0.5/gensio-3.0.5.tar.gz"
+  sha256 "8e25f62e7fe3873daad8f81dd9a3e2a73dc6fb5337e17716b57f3bc3323d999e"
   license all_of: ["LGPL-2.1-only", "GPL-2.0-only", "Apache-2.0"]
+  compatibility_version 1
 
   bottle do
-    sha256 arm64_tahoe:   "7cf85625c9588a9d12c6ae72fb8039ca03bd5d7b46087e216f02c12ecb4193c9"
-    sha256 arm64_sequoia: "c7d02cc1451278dc1cdd9053e6b9207912d1e1e3aa9f05feca195c30b3339948"
-    sha256 arm64_sonoma:  "624e7f57297490067bae297467bc75bcc22fb851d4886d53264c29e51534421c"
-    sha256 sonoma:        "cd1b75a48babd6d3a3ed118aa612b6ba4510b5b9b9da40ace9c0248db324b37c"
-    sha256 arm64_linux:   "e587dc19dcdc948d6c80b12cd58e8847e9d507cddb685343e42d9261895cecb9"
-    sha256 x86_64_linux:  "3bd5149aa658a458e4e45b4ccf1a9f08aa50ee46203bf9a4ef664bf0c437722e"
+    manifest_sha256 "c47131621d2e0880fa5194b3c865079ef0adc2132246a4dc0757fa127cee1227"
+    sha256 arm64_golden_gate: "bd0527aff30e5a4e1343330e1680f1ba4931702e702ea256750ca6cab78c7b8f"
+    sha256 arm64_tahoe:       "f872347d278c0f6879c3560a3a3714e49b7ce67dd22c8bff9ae887b88315a8c3"
+    sha256 arm64_sequoia:     "6abb3b3a4c2a6c9bd7694e3bbfbb2e970fdd44c456acf2b9500281c5479e4b9c"
+    sha256 arm64_linux:       "1263a0836c145a6962d14164c5c3aff06fc5a8b88ae8de7a65d962af54fa5b33"
+    sha256 x86_64_linux:      "8e1dc3eb8d6991a8a394378e1afe9957ba7443a30b6d0ac22232ca9d25f2b35d"
   end
 
   depends_on "go" => :build
@@ -19,8 +20,8 @@ class Gensio < Formula
   depends_on "swig" => :build
 
   depends_on "glib"
-  depends_on "openssl@3"
-  depends_on "python@3.14"
+  depends_on "openssl@4"
+  depends_on "python@3.15"
   depends_on "tcl-tk"
 
   on_macos do
@@ -34,6 +35,8 @@ class Gensio < Formula
     depends_on "linux-pam"
     depends_on "systemd"
   end
+
+  deny_network_access!
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

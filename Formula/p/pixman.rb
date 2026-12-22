@@ -13,19 +13,23 @@ class Pixman < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "2b011051909d7f9ad432a76d32c0490f796ad545f7acbd6445356024f0c712e5"
-    sha256 cellar: :any,                 arm64_sequoia: "86f5fc013d2b22bbe41c1c14661287bf8e8e4c3ac95cd05b08b886d24918fe34"
-    sha256 cellar: :any,                 arm64_sonoma:  "13dbd43835c979d6857f9b0e29a9eba81fadc0804f11cad392fb344f27a71f9b"
-    sha256 cellar: :any,                 arm64_ventura: "3cf671513baea31dfd16eb5ac688e23ed6c8209e0688ba96e2aa994e34c17676"
-    sha256 cellar: :any,                 sonoma:        "491c963c8c80dc12305465d1191e4f29670a0cbda311d741ef8d074660392abc"
-    sha256 cellar: :any,                 ventura:       "76ca1ceb7abe16fc7980e4b49284c64fc91868a98cb0bea14c3602685ba67281"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c16a1c1e8cfd9b07b36f2c53eac2e8ab8d6b26e9c2961ff060588b8a60b217d3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "acad642a52a0e39159ba340f1e676c63d014422bf1d90e218ba7397b5873a2d1"
+    manifest_sha256 "85baec5e23feecb6b44d0116c4e8b6594ac79aa7675b95dc86a1d9d9a3baf09f"
+    sha256 cellar: :any,                 arm64_golden_gate: "918ff532bf70bc121376f4b51420f44fc1abd0b9c519d7f8040f6ad9d304bc02"
+    sha256 cellar: :any,                 arm64_tahoe:       "2b011051909d7f9ad432a76d32c0490f796ad545f7acbd6445356024f0c712e5"
+    sha256 cellar: :any,                 arm64_sequoia:     "86f5fc013d2b22bbe41c1c14661287bf8e8e4c3ac95cd05b08b886d24918fe34"
+    sha256 cellar: :any,                 arm64_sonoma:      "13dbd43835c979d6857f9b0e29a9eba81fadc0804f11cad392fb344f27a71f9b"
+    sha256 cellar: :any,                 arm64_ventura:     "3cf671513baea31dfd16eb5ac688e23ed6c8209e0688ba96e2aa994e34c17676"
+    sha256 cellar: :any,                 sonoma:            "491c963c8c80dc12305465d1191e4f29670a0cbda311d741ef8d074660392abc"
+    sha256 cellar: :any,                 ventura:           "76ca1ceb7abe16fc7980e4b49284c64fc91868a98cb0bea14c3602685ba67281"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c16a1c1e8cfd9b07b36f2c53eac2e8ab8d6b26e9c2961ff060588b8a60b217d3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "acad642a52a0e39159ba340f1e676c63d014422bf1d90e218ba7397b5873a2d1"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "--default-library=both", *std_meson_args

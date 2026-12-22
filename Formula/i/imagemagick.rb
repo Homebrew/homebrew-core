@@ -1,8 +1,8 @@
 class Imagemagick < Formula
   desc "Tools and libraries to manipulate images in select formats"
   homepage "https://imagemagick.org"
-  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-31/ImageMagick-7.1.2-31.7z"
-  sha256 "a050a1f6b632cf3a5b326fe6fb863790ce4d52d55fba9c6a7645b42599660e18"
+  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38.tar.xz"
+  sha256 "5e0a1e8bee1cf891e543e79c14e2f5debd44a40fe6badf6ae4471fdb20581038"
   license "ImageMagick"
   compatibility_version 3
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
@@ -14,11 +14,12 @@ class Imagemagick < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "f72504a4f06aa03a45d787ea6fb43d14d31833b85d128b317a9a9b6ec0da62c9"
-    sha256 arm64_sequoia: "035185eb153f354021cf8aa54022ec42a2064f07c0de5118424066a8eed98755"
-    sha256 arm64_sonoma:  "39624884b98c527f93677951289db3759cb902a8d73f69552a73fb65903a7bca"
-    sha256 arm64_linux:   "5949df67af1593e6d2b82ca721d1029174707f4f9aa8d47d436882a4dd06afa9"
-    sha256 x86_64_linux:  "c26e8a7a710f22a741474f32c3f8b034adf53d18fc15e372d2addce4469302df"
+    manifest_sha256 "76c0ef7124d6f6aaaabfc8c13c0ad52352e118f77bf3e1e8f0fc0811fb27b278"
+    sha256 arm64_golden_gate: "862796e4657ee68f0a3ca2057855221cbf40db65c4c1747273c03f128f89eb50"
+    sha256 arm64_tahoe:       "5bf72f2d652f2239d890125c5bf9b8b0196c25d7e5d87596ba1e630400ae59ad"
+    sha256 arm64_sequoia:     "4840b4b4b60b028cf395cdd4b74a78816009857dbf189ef3132072f743b5a99a"
+    sha256 arm64_linux:       "09f759ddbaf81f123eaa3e5f772b50464a8a0219aa76672763db2ab7a63cdfcc"
+    sha256 x86_64_linux:      "4784e9362a1b2713a0dc55557f866e0974b1befdf935af0349555301ee9fecfb"
   end
 
   depends_on "pkgconf" => :build
@@ -36,6 +37,7 @@ class Imagemagick < Formula
   depends_on "little-cms2"
   depends_on "webp"
   depends_on "xz"
+  depends_on "zstd"
 
   uses_from_macos "bzip2"
   uses_from_macos "libxml2"
@@ -73,8 +75,8 @@ class Imagemagick < Formula
       "--without-wmf",
       "--without-jxl",
       "--without-openexr",
+      "--without-x",
     ]
-    args << "--without-x" if OS.mac?
 
     system "./configure", *args, *std_configure_args
     system "make", "install"

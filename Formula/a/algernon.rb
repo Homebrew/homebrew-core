@@ -1,8 +1,8 @@
 class Algernon < Formula
   desc "Pure Go web server with Lua, Markdown, HTTP/2 and template support"
   homepage "https://algernon.roboticoverlords.org"
-  url "https://github.com/xyproto/algernon/archive/refs/tags/v1.17.11.tar.gz"
-  sha256 "74df2a6983ff1e57be4f0fe4cca66f86b2d9156a399517215ffda69ecc57feac"
+  url "https://github.com/xyproto/algernon/archive/refs/tags/v1.19.3.tar.gz"
+  sha256 "5859819ebb93972bbe43dc38f6bafb9e001080a4126669ec49f410e93476be5a"
   license "BSD-3-Clause"
   version_scheme 1
   head "https://github.com/xyproto/algernon.git", branch: "main"
@@ -13,15 +13,18 @@ class Algernon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f8b6771094221f152c4c92fb0014cd0a07e2bc2f2ea056fbbe0dd8eea1769f3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9f8b6771094221f152c4c92fb0014cd0a07e2bc2f2ea056fbbe0dd8eea1769f3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9f8b6771094221f152c4c92fb0014cd0a07e2bc2f2ea056fbbe0dd8eea1769f3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2dea6c1d74ce17efe284b90e76fc10529273f8e2300c28369d62ba7c4677abf2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "392ad1ed39cee16f8e9eb5645ce9fe1b532a57ce16ad4323b6587fc75189d837"
-    sha256 cellar: :any,                 x86_64_linux:  "ad30dcccb133c8c52fcfb22256f4cb3c87a0c2afa297c5bb0599c371bf825106"
+    manifest_sha256 "e927f197ce0a821ac04ecfe7837d94629d2cf0f08b50962d5d1a1f9689450132"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c14301d5c525ffea14dfd5c2ef036118aab78c8f7a85f155fdfeb14c4f38e951"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c14301d5c525ffea14dfd5c2ef036118aab78c8f7a85f155fdfeb14c4f38e951"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c14301d5c525ffea14dfd5c2ef036118aab78c8f7a85f155fdfeb14c4f38e951"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8bf3f160bcca4c450683f28552fe5f1ab174d18c46095c532e612bff63748d75"
+    sha256 cellar: :any,                 x86_64_linux:      "69267c2b0714497561b7c2354977d6ef92f6051484d666038a59a39b4ee6f335"
   end
 
   depends_on "go" => :build
+
+  # `test do` block runs a local HTTP server
+  allow_network_access! :test
 
   def install
     system "go", "build", *std_go_args, "-mod=vendor"
@@ -31,11 +34,11 @@ class Algernon < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"algernon", "-s", "-q", "--httponly", "--boltdb", "tmp.db", "--addr", ":#{port}"
-    sleep 20
-    output = shell_output("curl -sIm3 -o- http://localhost:#{port}")
-    assert_match(/200 OK.*Server: Algernon/m, output)
-  ensure
-    Process.kill("HUP", pid)
+    with_test_process(bin/"algernon", "-s", "-q", "--httponly", "--boltdb", "tmp.db", "--addr", ":#{port}",
+                      signal: "HUP") do
+      sleep 20
+      output = shell_output("curl -sIm3 -o- http://localhost:#{port}")
+      assert_match(/200 OK.*Server: Algernon/m, output)
+    end
   end
 end

@@ -8,10 +8,13 @@ class Xcenv < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "d299c96a872cfa589582017df8c8c986dbbd16eb776bb8cb75270a591e770edb"
     sha256 cellar: :any_skip_relocation, all: "65bfc4db841df3001acc419d3d784768a955462fe78faa85c7674132aeb78bb4"
   end
 
   depends_on :macos
+
+  deny_network_access!
 
   def install
     prefix.install ["bin", "libexec"]

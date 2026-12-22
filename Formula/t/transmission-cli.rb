@@ -1,8 +1,8 @@
 class TransmissionCli < Formula
   desc "Lightweight BitTorrent client"
   homepage "https://transmissionbt.com/"
-  url "https://github.com/transmission/transmission/releases/download/4.1.3/transmission-4.1.3.tar.xz"
-  sha256 "ce7d2d8b101f7eb54bc3cf0bc55f52f7ebd4a25fa48e00bdca9a7e0fc02617da"
+  url "https://github.com/transmission/transmission/releases/download/4.1.5/transmission-4.1.5.tar.xz"
+  sha256 "187b86e72850fad36d0cc29ec8a7e7983668c497c674c09247be881efe386105"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only"]
 
   livecheck do
@@ -11,12 +11,12 @@ class TransmissionCli < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "a86cf8ff4b7e410a4a425d25a755b42a63a4f66fc705d9b949f7ab5a32a10da8"
-    sha256 arm64_sequoia: "f41d28ab18aeef94caace9eb08860e127c92ae939f2cb68b35701e9f69ac0743"
-    sha256 arm64_sonoma:  "8007dc63413ea7624d89c28d2ad58dd5d0e3a07d074041e249b71765086a2484"
-    sha256 sonoma:        "1a1db00f6da2d16a2d6a8c47b638b3f44de9791c9ccb80e84a1ad61b239dd361"
-    sha256 arm64_linux:   "2d179322f917e733098066db8705c4ca5e552a35b2537634a4ee878136600af2"
-    sha256 x86_64_linux:  "eaa2633e4f06cbcc683d52b8ce2fcf9ead1c2073d31c8100aa0b332d6992780b"
+    manifest_sha256 "21f51bc525d7203271d59154766f787e0f4227c6fd2082f7e49ed4b8d19ebe50"
+    sha256 arm64_golden_gate: "e07da3fffb09451fd335874058e7b042e7a78af44b1a6abe2c32519c4506f852"
+    sha256 arm64_tahoe:       "d785d5881c8da556c3c8c8b223c41674d79ce169e6030b0c1402447dfa00a0fc"
+    sha256 arm64_sequoia:     "997bb2a09ba63d543124bf0f7b8bafac98bc93960e3d3d1f588679491b03af33"
+    sha256 arm64_linux:       "7836f5240a77f7a38678566880c61bbd9a33b851a37b0ef75bac03cda28afa7a"
+    sha256 x86_64_linux:      "cc2b9b2c3bb906880dca8ac4b8046bc775b680e07f3fcbbe6475290a087983a0"
   end
 
   depends_on "cmake" => :build
@@ -30,14 +30,17 @@ class TransmissionCli < Formula
   uses_from_macos "curl"
 
   on_linux do
-    depends_on "openssl@3" # Uses CommonCrypto on macOS
+    depends_on "openssl@4" # Uses CommonCrypto on macOS
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
       -DENABLE_CLI=ON
       -DENABLE_DAEMON=ON
+      -DENABLE_GTK=OFF
       -DENABLE_MAC=OFF
       -DENABLE_NLS=OFF
       -DENABLE_QT=OFF

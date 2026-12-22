@@ -1,8 +1,8 @@
 class HelmDocs < Formula
   desc "Tool for automatically generating markdown documentation for helm charts"
   homepage "https://github.com/norwoodj/helm-docs"
-  url "https://github.com/norwoodj/helm-docs/archive/refs/tags/v1.14.2.tar.gz"
-  sha256 "88d1b3401220b2032cd27974264d2dc0da8f9e7b67a8a929a0848505c4e4a0ae"
+  url "https://github.com/norwoodj/helm-docs/archive/refs/tags/v1.16.1.tar.gz"
+  sha256 "3ef1bd34c699d5f4d3698255dc2449131fc197efabacf9a21124991e19b7df79"
   license "GPL-3.0-or-later"
   head "https://github.com/norwoodj/helm-docs.git", branch: "master"
 
@@ -16,19 +16,21 @@ class HelmDocs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "6469d4abf186a72f762ed839038ccbcb5b0a9ae1ba3d2e184b448129dc29ca38"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "91c39e8d994bccf86a38142464dad370c4f90efd76f0708a44ad179a8616c192"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "83ae9a4b26f989027ccdb15b93bdf17cab1d501f1fe593f1c803399406b6be4a"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "cf56a0615e759c2723e4c01c05655e9c830f652cbaa0a6b97f72ede69a8d53a5"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "4abcec8420c006dd7ecb2e120b1784a2ba037ca11f208461dd15daeba9d4ba80"
-    sha256 cellar: :any_skip_relocation, sonoma:         "75d1650efc32f8b5539301435719ddd40d32ca7e619e497f0baa5ba374ee6b7f"
-    sha256 cellar: :any_skip_relocation, ventura:        "1f25d968c9cd5ae22a5e2cc08f5ff15361fc990b9a3aa618dfb9c3180109b2f8"
-    sha256 cellar: :any_skip_relocation, monterey:       "8967c19d3cea006bd846275c7be9e97e289dd7fff3763e763c50ec20c410ce73"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "426ed8f120588091d3e45a7f22f4b4ffb3b43f3cdf4c71f5b5b64aead9ad40ae"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "78df0661852c388c2245a14aeeaf3442206a33ac08b1b7b74f233c72ec5d0cc5"
+    manifest_sha256 "2d2ea762ec3165e3c34ae34839909c3fbb21a3a1f82b3d221511580d2e624607"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30b72877289aeac45413a8c7404ebf2fc31c1f90e866054e04aea75303a5ef1e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30b72877289aeac45413a8c7404ebf2fc31c1f90e866054e04aea75303a5ef1e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30b72877289aeac45413a8c7404ebf2fc31c1f90e866054e04aea75303a5ef1e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb690f70fad1ee2f606834fdc53fc994bcbb9e8b024a6749e04c6228d51c027d"
+    sha256 cellar: :any,                 x86_64_linux:      "00d07fa55064b2969a02204eee32ae1c048a5f366cf24f149a66565704b99319"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/helm-docs"

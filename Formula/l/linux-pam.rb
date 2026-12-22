@@ -1,14 +1,16 @@
 class LinuxPam < Formula
   desc "Pluggable Authentication Modules for Linux"
   homepage "https://github.com/linux-pam/linux-pam"
-  url "https://github.com/linux-pam/linux-pam/releases/download/v1.7.2/Linux-PAM-1.7.2.tar.xz"
-  sha256 "3d86b6383fb5fd9eb9578d2cd47d92801191f4bf3f9bc61419bfefc8aa1e531a"
+  url "https://github.com/linux-pam/linux-pam/releases/download/v1.7.4/Linux-PAM-1.7.4.tar.xz"
+  sha256 "c343f85891c6fbdd039599612a63144a4c6ebc1b74cad7cfd1e49315d67c0ab2"
   license any_of: ["BSD-3-Clause", "GPL-1.0-only"]
+  compatibility_version 1
   head "https://github.com/linux-pam/linux-pam.git", branch: "master"
 
   bottle do
-    sha256 arm64_linux:  "3e541f42f80d3d7f993b99967fb4a148d48bc036d6bcf975969eb102aa26cdd0"
-    sha256 x86_64_linux: "1320fdd62af4198e52f35271742e0b91db573f4429edffad6c44dcc0cf169663"
+    manifest_sha256 "14cad233033fbbe429ade96c312737cc7f08973b8b74ff3a01e54602f5e90221"
+    sha256 arm64_linux:  "2b092083ac1f799281c4c774b95e9d198490226d112009c4f715e8242cce1b8d"
+    sha256 x86_64_linux: "42a4a5e0fa4f0c3e5a2ee90b2e4ff0ef6efecf76691eb9c48d8d7274359dc203"
   end
 
   depends_on "meson" => :build
@@ -18,6 +20,8 @@ class LinuxPam < Formula
   depends_on "libtirpc"
   depends_on "libxcrypt"
   depends_on :linux
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "--sysconfdir=#{etc}", "-Dvendordir=#{pkgshare}/security",

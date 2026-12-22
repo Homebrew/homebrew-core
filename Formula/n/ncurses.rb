@@ -2,7 +2,7 @@ class Ncurses < Formula
   desc "Text-based UI library"
   homepage "https://invisible-island.net/ncurses/announce.html"
   url "https://invisible-mirror.net/archives/ncurses/ncurses-6.6.tar.gz"
-  mirror "https://ftpmirror.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz"
+  mirror "https://ftpmirror.gnu.org/ncurses/ncurses-6.6.tar.gz"
   mirror "http://invisible-mirror.net/archives/ncurses/ncurses-6.6.tar.gz"
   sha256 "355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11"
   license "X11-distribute-modifications-variant"
@@ -14,12 +14,14 @@ class Ncurses < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "b43443ba3c3c8728e79413c7c3fed4a0eb293bd77c8492c1ec4c5d05233a97f1"
-    sha256 arm64_sequoia: "3fe0a6d4482023f880e9542af63e9229c6fcd7456b46e88b5d2d4703eb2ec943"
-    sha256 arm64_sonoma:  "d4df00300346955c4703c7deecd3affca58a0a27477087d6ff387beb30a3ac9f"
-    sha256 sonoma:        "3981626d4214e14e1d01528b4652e0c9ac470c0a63fc2c995b875cd39efd1976"
-    sha256 arm64_linux:   "02abc7eacf7d1f27c992888494a19a397bd4911fc6a92c34db232714488aec12"
-    sha256 x86_64_linux:  "12c037b176c3300398cc53f0f278ba14195ae525cb6188dc085fd07236e5db48"
+    manifest_sha256 "25e8655bd111860794d9edbbddc6e8981d270be107ccc697099a8527a966145d"
+    sha256 arm64_golden_gate: "36a1f053f1be8ce8dce8a92b68395fb1483b077d313077e9c8f4b20b6f712602"
+    sha256 arm64_tahoe:       "b43443ba3c3c8728e79413c7c3fed4a0eb293bd77c8492c1ec4c5d05233a97f1"
+    sha256 arm64_sequoia:     "3fe0a6d4482023f880e9542af63e9229c6fcd7456b46e88b5d2d4703eb2ec943"
+    sha256 arm64_sonoma:      "d4df00300346955c4703c7deecd3affca58a0a27477087d6ff387beb30a3ac9f"
+    sha256 sonoma:            "3981626d4214e14e1d01528b4652e0c9ac470c0a63fc2c995b875cd39efd1976"
+    sha256 arm64_linux:       "02abc7eacf7d1f27c992888494a19a397bd4911fc6a92c34db232714488aec12"
+    sha256 x86_64_linux:      "12c037b176c3300398cc53f0f278ba14195ae525cb6188dc085fd07236e5db48"
   end
 
   keg_only :provided_by_macos

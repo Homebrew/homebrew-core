@@ -3,18 +3,19 @@ class Toxcore < Formula
   homepage "https://tox.chat/"
   # This repo is a fork, but it is the source used by Debian, Fedora, and Arch,
   # and is the repo linked in the homepage.
-  url "https://github.com/TokTok/c-toxcore/releases/download/v0.2.23/c-toxcore-v0.2.23.tar.xz"
-  sha256 "a6c3d559ac06eb6b9d48b3edc72f64a97df823c9f64f7dd97c3999ffdc05381b"
+  url "https://github.com/TokTok/c-toxcore/releases/download/v0.2.25/c-toxcore-v0.2.25.tar.xz"
+  sha256 "38022f6d334835799179e85a5fee1411164273820c653242e2ac8078963f7035"
   license "GPL-3.0-or-later"
+  compatibility_version 1
   head "https://github.com/TokTok/c-toxcore.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "be61c36f2d75c7a8ddfd426cca426d5d5415c7a2231912bd5d0f9b03bfffde7c"
-    sha256 cellar: :any, arm64_sequoia: "18629a3bd9859806b30f36a1ecca6732ca8d39eea03bee3b9e5d8d61c70d2f34"
-    sha256 cellar: :any, arm64_sonoma:  "17ad87fbbc239a376f2a3515650f2830b1ad2b574e8f23911d3dcd3dbbf79a8a"
-    sha256 cellar: :any, sonoma:        "fc60d49a955a51bdba2e5c1d1966bc5d0f341bcfaa8703842afe9733ebd2abaf"
-    sha256 cellar: :any, arm64_linux:   "2087f424bb492e8d937dbe211ddc52b4e91f30e223c7f08ae43645b71fcb3baf"
-    sha256 cellar: :any, x86_64_linux:  "96ecbb342f92bb35f2f97d4f305a1ec446605f6c6f7f1f978f20e27fc74e58e8"
+    manifest_sha256 "d683d3817488a59225820e1c33733d27803faef887c4ef110f4e036721e47a24"
+    sha256 cellar: :any, arm64_golden_gate: "8a346f560c171312c774e794d070c495311a0135b86a66318c3d933dd8e068f6"
+    sha256 cellar: :any, arm64_tahoe:       "d78c3ac7f0f8487e05051f9e55a036ba3bba55eb9ea99f62bf0f338e9358697c"
+    sha256 cellar: :any, arm64_sequoia:     "abdf1d7fea6de829529a9d538faefd7e98513ef60168fb14501fe0cf2f56b77d"
+    sha256 cellar: :any, arm64_linux:       "86d462fa30f74854290a419c7525647516efde3f7c0bc49541e957087273839f"
+    sha256 cellar: :any, x86_64_linux:      "fd5275b8ba90595ae36c4599a387f81646fcfd12390ad54d821d90b43e9dabe4"
   end
 
   depends_on "cmake" => :build
@@ -23,6 +24,8 @@ class Toxcore < Formula
   depends_on "libsodium"
   depends_on "libvpx"
   depends_on "opus"
+
+  allow_network_access! :test
 
   def install
     system "cmake", "-S", ".", "-B", "_build", *std_cmake_args

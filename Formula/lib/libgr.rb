@@ -1,17 +1,17 @@
 class Libgr < Formula
   desc "GR framework: a graphics library for visualisation applications"
   homepage "https://gr-framework.org/"
-  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.27.tar.gz"
-  sha256 "970cec765c4ef655b428d8af563edfadf21b733aa0530cf7e90ed18b913ee7b0"
+  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.30.tar.gz"
+  sha256 "1e9e6419ec4dbde543716f6ba9b13d711a22bc57ad8c6ae246fd2bcba7e18ebb"
   license "MIT"
 
   bottle do
-    sha256 arm64_tahoe:   "8c0ac01aebbcae1f6b8060e753e1045cb29265e58d4455d32467f39fd39a9554"
-    sha256 arm64_sequoia: "7cdcbe82efa0bcec2651d1e3037ef6619747d921f04823831e90415fa643a72f"
-    sha256 arm64_sonoma:  "a0f2107330148a7999098e58b8c2d7adef934b9e8de2511edbe2f7592c6aafbc"
-    sha256 sonoma:        "86544e72a5ef6edd05cfa1da91fb8e7eabbc8c712d2f4979930cc9e76024832d"
-    sha256 arm64_linux:   "b9e9c85bde0859c553504ebb2798d7c5603265c98d648183dc195e8345365c2a"
-    sha256 x86_64_linux:  "acfae23f4f9fd49b358212855cd7ae4af44f5f4609665ec73524f8fc1f0fc9ae"
+    manifest_sha256 "17095e279d1b529e4252ee1dc5f2ffcd28b2a79de9409a03b6bfba35ddd0f3a4"
+    sha256 arm64_golden_gate: "8631d3aedc39b46172d60e8dee818ffa396dbeaef25a26d78848943b1e65b9aa"
+    sha256 arm64_tahoe:       "014cd1f1cad9d800f43941b95e8a65a058aa69eec819a298aa1e64d1cd75eacb"
+    sha256 arm64_sequoia:     "2a3327d95969d58e475d025912194bef29c37bcac2be242c3b3be218da41a45d"
+    sha256 arm64_linux:       "01a07e01e8144f1d1b5c231413ecac7dc4c8c88d6043669543f4977e687361b4"
+    sha256 x86_64_linux:      "b9927936e729dbbf2ea9f932d8011ca1a14c11e9fb04a4536bfedac8144f7369"
   end
 
   depends_on "cmake" => :build
@@ -33,6 +33,8 @@ class Libgr < Formula
     depends_on "mesa"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DGR_PREFER_XCODEBUILD=OFF",

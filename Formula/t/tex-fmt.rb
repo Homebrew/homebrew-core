@@ -1,21 +1,27 @@
 class TexFmt < Formula
   desc "Extremely fast LaTeX formatter written in Rust"
   homepage "https://wgunderwood.github.io/tex-fmt/"
-  url "https://github.com/WGUNDERWOOD/tex-fmt/archive/refs/tags/v0.5.7.tar.gz"
-  sha256 "fee9ccd8f13be00cf437ce73928892eb0b55349bd4c81e226bc3fd3cb9de644c"
+  url "https://github.com/WGUNDERWOOD/tex-fmt/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "87a526546e5cce90a3cc32acd08cba9cf41bc5b68240615ae745fb4146b5a9de"
   license "MIT"
   head "https://github.com/WGUNDERWOOD/tex-fmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5be164037ac7b438000cef392c642d0aaa44dcec7d6c6f5697ba5fa292a1b098"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e2e644f93e0b05d1c7d7de759828490398907480bb54670f1dabe8f4feaff18b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "23fa5f27f2598686e652f992565fa80694e36fcac2e9585d2c3fb6a3de88aa07"
-    sha256 cellar: :any_skip_relocation, sonoma:        "bb4acc89497665495792222dabb1b748ba7af1f9d22539a22e3a4c212a89351d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c88d676684f0ee36cea1beef980bcbf89d950bbe8f1a3a28a975af65b7f06cd2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d687c3d3889c07d59801d34bbbbb733fc29751fa34d607c9fe48ee096ad15430"
+    manifest_sha256 "9541fd3079fccdc58aad65c29bb00543eaf1d9669f7bba70329d4ef180a53bf5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "300ed59a7252c418735d071c0a5f4924260435724d373198fc297a35f4317b29"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bea7e5a36b700c70b40d7a1e5f02e0c9a8657975a3759fd87d2c20bb0ed1222"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71348756f58d4b9762016ebedee059b787064aa6f929975535b634addb2ae91c"
+    sha256 cellar: :any,                 arm64_linux:       "2a8844249a52c64715b9bfc8db6cb748301dea1ccef63b091836945856deb2a8"
+    sha256 cellar: :any,                 x86_64_linux:      "1203e172d77d3163d7967208ba3816f4f135811c7e359ec123bee0788ba105e8"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

@@ -1,23 +1,29 @@
 class ZshPatina < Formula
   desc "Blazingly fast Zsh syntax highlighter"
   homepage "https://github.com/michel-kraemer/zsh-patina"
-  url "https://github.com/michel-kraemer/zsh-patina/archive/refs/tags/1.10.0.tar.gz"
-  sha256 "045f219f9d73b8fd57fef619be307129b8b5b740d969a0c61fdbc709673a606e"
+  url "https://github.com/michel-kraemer/zsh-patina/archive/refs/tags/1.12.0.tar.gz"
+  sha256 "fb9e04ac4d10c0a5e136bf51d84a756367615a1864de16d272379dc07901fff6"
   license "MIT"
   head "https://github.com/michel-kraemer/zsh-patina.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fc191ca58cdc0311a63c06e39648731bf8d80262d71129d26e2aee9e52bd40ec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "24d05678e28fd76d2144c4fa9cd745d2a96d607ff8cb2886bc406055b824b602"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "940514999af87c27e5a43431e2484da3fa35844a5cce5c3377e84e5306f92515"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c41650b0d74b73562e0b0d7199f6d601f32b37e8c0bba92c284f289a74a7255c"
-    sha256 cellar: :any,                 arm64_linux:   "0a29df30fa0480bef0d35a45ca054436e0a873870705cef4f4dc639a8096b19a"
-    sha256 cellar: :any,                 x86_64_linux:  "c70a3dea00ffed9ce2d6657e4596b3d3d62696bb708a33ce2cbe02b8bd5ed8d3"
+    manifest_sha256 "b7dc63389c1e70d1fcc9ef0272d580d189571b3f8024621f405e41cfcc17af10"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ddd1ab6eb70ddf8c4ac55a3a847538104bb8b9e1e9ee2afc7f40d2b3b2abbec0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "510d187fdf47acb53715cb28435ecdae69effc5728a380428e8f9feeddb30b6c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "af51432cda28da136ae201bb5f9eed7bb07cce11ed7c786d1bbd56c559b8c161"
+    sha256 cellar: :any,                 arm64_linux:       "77d35a8e72205726adc2a0d472dc51ecc8d1b35e78d3652b0b9a51361061476a"
+    sha256 cellar: :any,                 x86_64_linux:      "fa4fe13392d2ea7bf290e7065289c0021dce6b5b06700063b957d76fa1f0de19"
   end
 
   depends_on "rust" => :build
 
   uses_from_macos "zsh" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["CARGO_PROFILE_RELEASE_LTO"] = "fat"

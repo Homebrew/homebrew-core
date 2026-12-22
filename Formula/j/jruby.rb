@@ -1,8 +1,8 @@
 class Jruby < Formula
   desc "Ruby implementation in pure Java"
   homepage "https://www.jruby.org/"
-  url "https://search.maven.org/remotecontent?filepath=org/jruby/jruby-dist/10.1.1.0/jruby-dist-10.1.1.0-src.zip"
-  sha256 "825d47f43ef288b218b965406ef8a97117c9b080986b3ad9883e1850da312166"
+  url "https://search.maven.org/remotecontent?filepath=org/jruby/jruby-dist/10.1.3.1/jruby-dist-10.1.3.1-src.zip"
+  sha256 "9ff3566481d109d841eef07a1b82bb61d878285bb0c9ca20db6c3c5a49f374e4"
   license any_of: ["EPL-2.0", "GPL-2.0-only", "LGPL-2.1-only"]
 
   livecheck do
@@ -11,12 +11,12 @@ class Jruby < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ef135ad4275bf5e0e0c2a15dfc86ef1ad8cd81430ce99b1f4bf5d8160073826f"
-    sha256 cellar: :any, arm64_sequoia: "9fc40e6063f4d1657f4f05830c65ae7c3a408d895fa853712e468b20a1456933"
-    sha256 cellar: :any, arm64_sonoma:  "5aee533ae387d52f08194ed37f52b1316860d6e9d4a9b133e486e0f1f28310d5"
-    sha256 cellar: :any, sonoma:        "f925279918b068fbb0ac7257fc448c76126ad3a66154f8315fda98f8b880ec57"
-    sha256 cellar: :any, arm64_linux:   "cae9427d6b4e1f4b065debd0ead51ca33f35b0f52b2f95dd07acec51361517db"
-    sha256 cellar: :any, x86_64_linux:  "791ee764e797b26044ffe9645058435d8de83628706fadc322741f8bda0d5873"
+    manifest_sha256 "7f7fc1f06c06c8a888aa3d9567e54db38290bda804fbf01028b0779aa3b4276d"
+    sha256 cellar: :any, arm64_golden_gate: "6a1f63f649053b7df5651a028000ea45bcf54c5100ce0feb56286261e88964bc"
+    sha256 cellar: :any, arm64_tahoe:       "fa6ee8434741da5f04281c5ddc032da598dde735dc90a1f78561dc5e4689d0bb"
+    sha256 cellar: :any, arm64_sequoia:     "02f0a689f9ce1d3d5b15a2359f61b663ee884818fad93d7bc8552ff34efc18ad"
+    sha256 cellar: :any, arm64_linux:       "9660e24561132dcd87086b5c418529d4a8f743cf25a5249f9d606e0aa1610836"
+    sha256 cellar: :any, x86_64_linux:      "2ed62b4ac6b890a378f62151083474e62091a1f4c07ce52e2e6d990eea6c47df"
   end
 
   depends_on "ant" => :build # for jffi
@@ -30,8 +30,8 @@ class Jruby < Formula
   uses_from_macos "libffi" # for jffi
 
   resource "jffi" do
-    url "https://github.com/jnr/jffi/archive/refs/tags/1.4.0.tar.gz"
-    sha256 "1cc8174ca1fb86a3400da5838705d455c0be59fd93f2d675512dcb2f727fe45f"
+    url "https://github.com/jnr/jffi/archive/refs/tags/jffi-1.4.7.tar.gz"
+    sha256 "be9b8369acac1baa1b08872ecfd64c7d8fe00206ad65bca830881edbb3293e52"
 
     livecheck do
       url "https://raw.githubusercontent.com/jruby/jruby/refs/tags/#{LATEST_VERSION}/pom.xml"
@@ -40,6 +40,21 @@ class Jruby < Formula
       end
     end
   end
+
+  # Backport fix for rdoc download
+  patch do
+    url "https://github.com/jruby/jruby/commit/c33f0a394f688311a3ee55436dfd7e41014b85ca.patch?full_index=1"
+    sha256 "90e4f815e730f00cdd1ade7011270f1c4d670a2b892e203ec0615c21fafe5a9f"
+    type :backport
+  end
+  patch do
+    url "https://github.com/jruby/jruby/commit/fb4ce71f0ada61ad8418b9bfedc34d1d67ac3073.patch?full_index=1"
+    sha256 "11d7184b9e1076c1d0b85a635924de8f96294b1031d1bc12e0d9a85f55e4d88f"
+    type :backport
+  end
+
+  # Unable to get `mvn dependency:go-offline` to fetch dependencies needed by jffi `mvn package`
+  allow_network_access! [:build, :test]
 
   def install
     jffi_version = Version.new(File.read("pom.xml")[/<jffi\.version>([\d.]+)</i, 1])
@@ -66,7 +81,9 @@ class Jruby < Formula
 
       system "ant", "-Duse.system.libffi=1", "jar"
       system "ant", "-Duse.system.libffi=1", "archive-platform-jar"
-      system "mvn", "package"
+      # jnr-parent sets `maven.compiler.release` to 8, which hides `sun.misc` from the class above.
+      # Javadoc is not needed and fails without that release value.
+      system "mvn", "package", "-Dmaven.compiler.release=", "-Dmaven.javadoc.skip=true"
 
       # Install JARs into local repository to be used by Maven when building JRuby
       system "mvn", "install:install-file", "-Dfile=target/jffi-#{r.version}.jar"

@@ -1,15 +1,18 @@
 class Marked < Formula
   desc "Markdown parser and compiler built for speed"
   homepage "https://marked.js.org/"
-  url "https://registry.npmjs.org/marked/-/marked-18.0.11.tgz"
-  sha256 "cef55476c7551e73e1a89118fa69fee9f7eef9960e9c774ad266e22ee966b994"
+  url "https://registry.npmjs.org/marked/-/marked-18.4.2.tgz"
+  sha256 "87595069257039c0e0930d33d33db2a85dc94fe90035d3ee177832425b99d9df"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "ee5f83a54c9e274f9bd79c38c7dcb2e77cdab41470317e7903de321857eb90b8"
+    manifest_sha256 "f8e13ddb795f426a81fd369f4aa921616625580cc272669370be764293b95374"
+    sha256 cellar: :any_skip_relocation, all: "10b15a82a7b2a241df6f5921c19ca29f2086d6b14adac4b71c2f67b1c1b57f37"
   end
 
   depends_on "node"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

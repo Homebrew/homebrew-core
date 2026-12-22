@@ -1,8 +1,8 @@
 class Ov < Formula
   desc "Feature-rich terminal-based text viewer"
   homepage "https://noborus.github.io/ov/"
-  url "https://github.com/noborus/ov/archive/refs/tags/v0.54.0.tar.gz"
-  sha256 "78248f48adb5deb6ca2e560b57583f0ae66ac5e71704b7dc0b35d2378e0df5ac"
+  url "https://github.com/noborus/ov/archive/refs/tags/v0.55.0.tar.gz"
+  sha256 "a715b1ef3e8a4d4525155a4d30458d44b2aab2c9741fe89dea8bfd3640691bb5"
   license "MIT"
   head "https://github.com/noborus/ov.git", branch: "master"
 
@@ -12,15 +12,21 @@ class Ov < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5b088b9716ec07662400f568b3c12603ff518e471be64594d8f18354a48a8115"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4c9d75a90397c5dac2a1959cf46c5bda96556700be9df5a232c519abc7749c0c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "66e164cfee2763f231e650df2496be029eb6a8bee6d05926ddedb29c7baa8cb5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e53f8d4997f05c4fe5f4ab0dc297bc1e827f41addd5006c012320ac5b2b8e5c9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1f6f3f3188f2cee378e202096bd586ab696c6dff463a9821dcdd5410cffd9552"
-    sha256 cellar: :any,                 x86_64_linux:  "2566302d126f08ac5ce167e677cebb2baf9010f2c736281cf33b3bbfa475b8dc"
+    manifest_sha256 "0f0dd19bd77c7758ebb7f7103491e7f9941fb0bb29386ab89a40cb7a313c139c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f0948571ca33114301de28bd0603d09a35544b594b97cb497366a642fb9af209"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3be862544a9f634bdd3e90abd3772887ed1a7bdd96c7043e1058cb56822c1491"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e851911df688f51760308e6c4e97b9696d1c5b8549c807f4fceba3df92188b38"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "09845ff14a34a3c0334359d8aabbe3401a42f5461690037672a00b0d567df8f3"
+    sha256 cellar: :any,                 x86_64_linux:      "ceaeab943d1040bd609a2c485e6f11bca23adde0c4f1d285a8e597654b87ea66"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.Version=#{version} -X main.Revision=#{tap.user}"

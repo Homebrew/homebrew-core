@@ -1,8 +1,8 @@
 class PostgresqlAT15 < Formula
   desc "Object-relational database system"
   homepage "https://www.postgresql.org/"
-  url "https://ftp.postgresql.org/pub/source/v15.19/postgresql-15.19.tar.bz2"
-  sha256 "e1a64a87a46b825b88c082e4518161a47aab53c45694964f8ba1df28f7859f89"
+  url "https://ftp.postgresql.org/pub/source/v15.20/postgresql-15.20.tar.bz2"
+  sha256 "30e65cbbb771a39b553ed2df7e65622e65647aed55dbc19bd0fe853ff0a08442"
   license "PostgreSQL"
 
   livecheck do
@@ -11,12 +11,12 @@ class PostgresqlAT15 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "017e310db188186c2384ba7cbbe52edd3bee728c485866613022810b4e849495"
-    sha256 arm64_sequoia: "4f454e0f48e7494a5012d6f3107de482d811e9475b3f7319fbbfc0d77f2a6a61"
-    sha256 arm64_sonoma:  "b26d0c354a7ea88c6889a2fe2a39806086ff25b175fb4f9e8f77eb9e19f1e7a1"
-    sha256 sonoma:        "b638bfe162853f492cda81e1c76684e0094cdaf0edd438f4bfb7344efe1a102b"
-    sha256 arm64_linux:   "1629771f554d4ad8a85c16cf859b3db57a0c7b2e4a0db21f3ac68a69b9430eb9"
-    sha256 x86_64_linux:  "92d1cb7f96bddf480aebd047919ca2ace548ff4e587e37c69f1b9bc842f0c375"
+    manifest_sha256 "0c0969ae49ce05a613566ade30617a5861ddffe9797b286c6e2754848e538f61"
+    sha256 arm64_golden_gate: "50f9d3526b91adc9adc45ad0c4ad896c37d78431e7c99598d4000de7a5639055"
+    sha256 arm64_tahoe:       "f7178d45418e85ecc8eca0f39597bc59541e7c5977afaa5b226a344098ee48eb"
+    sha256 arm64_sequoia:     "58fee85fb50d9c4c6eb997619977ab63a73a61c4d090e6f3e088cb65756dfae8"
+    sha256 arm64_linux:       "bd60977174e42ab65f212059850997a4c49e41ffaffbdea4da625372f8be43cd"
+    sha256 x86_64_linux:      "62ed4b034d6e877d28e39c6acd868cc3e537c915caa4969f376762c0b9e98ff2"
   end
 
   keg_only :versioned_formula
@@ -27,14 +27,14 @@ class PostgresqlAT15 < Formula
 
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
 
   # GSSAPI provided by Kerberos.framework crashes when forked.
   # See https://github.com/Homebrew/homebrew-core/issues/47494.
   depends_on "krb5"
 
   depends_on "lz4"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "readline"
   depends_on "zstd"
 
@@ -53,16 +53,23 @@ class PostgresqlAT15 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def openssl = dep("openssl").name
+
   def install
     ENV.runtime_cpu_detection
     ENV.delete "PKG_CONFIG_LIBDIR"
-    ENV.prepend "LDFLAGS", "-L#{formula_opt_lib("openssl@3")} -L#{formula_opt_lib("readline")}"
-    ENV.prepend "CPPFLAGS", "-I#{formula_opt_include("openssl@3")} -I#{formula_opt_include("readline")}"
+
+    flag_libs = [openssl, "readline"]
 
     # Fix 'libintl.h' file not found for extensions
-    if OS.mac?
-      ENV.prepend "LDFLAGS", "-L#{formula_opt_lib("gettext")}"
-      ENV.prepend "CPPFLAGS", "-I#{formula_opt_include("gettext")}"
+    # Update config to fix `error: could not find function 'gss_store_cred_into' required for GSSAPI`
+    flag_libs += ["gettext", "krb5"] if OS.mac?
+
+    flag_libs.each do |l|
+      ENV.prepend "LDFLAGS", "-L#{formula_opt_lib(l)}"
+      ENV.prepend "CPPFLAGS", "-I#{formula_opt_include(l)}"
     end
 
     args = std_configure_args + %W[

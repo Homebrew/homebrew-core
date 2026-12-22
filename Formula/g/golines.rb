@@ -1,21 +1,27 @@
 class Golines < Formula
   desc "Golang formatter that fixes long lines"
   homepage "https://github.com/golangci/golines"
-  url "https://github.com/golangci/golines/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "0dc245339b1508d6489950315d46ac1643a70dce40d172e85b6bd9e6bd6cf6d3"
+  url "https://github.com/golangci/golines/archive/refs/tags/v0.16.1.tar.gz"
+  sha256 "8cc653d7451b526edcc61b6dd51e7ac07815f6ba93c99a350495d97e02661ae0"
   license "MIT"
   head "https://github.com/golangci/golines.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1768a0b88ae03962ccbbc4ecd02dfdb64573d1e1588c9814dbf4c226067c6662"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1768a0b88ae03962ccbbc4ecd02dfdb64573d1e1588c9814dbf4c226067c6662"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1768a0b88ae03962ccbbc4ecd02dfdb64573d1e1588c9814dbf4c226067c6662"
-    sha256 cellar: :any_skip_relocation, sonoma:        "6b246f8fc0182e890e8babcce81df93ddd30c933f225f307b436436e74fd8ada"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "245d523aa725056d03ded066dbd317349ad1507a6fac5acf08993d6b12d28c54"
-    sha256 cellar: :any,                 x86_64_linux:  "3acd39b31187c3db07ad21275a8783a2c49f9da3ac034e032d15425b7e81cb9b"
+    manifest_sha256 "d44ad89dc8e55819cb9456d7ed53a87b9b4f15c5a50a7c19e9fcfe9a42ecbfd6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "928817ce71f8528144706d58cfd8955c5707c700e5a2c507077c1dffaf3f04e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "928817ce71f8528144706d58cfd8955c5707c700e5a2c507077c1dffaf3f04e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "928817ce71f8528144706d58cfd8955c5707c700e5a2c507077c1dffaf3f04e0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "292ae7465a357a3dcf49d3ae6379644ad9d76f0e9e6b12f68f76f12b85de3e89"
+    sha256 cellar: :any,                 x86_64_linux:      "34fa9d08dac818747076ce68253c0f51623df3c7186148214646ea16fe5f7408"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"

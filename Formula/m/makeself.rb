@@ -7,8 +7,11 @@ class Makeself < Formula
   head "https://github.com/megastep/makeself.git", branch: "master"
 
   bottle do
+    manifest_sha256 "fcaad377a5470b70d59cf935e283e21e785e631b5f024957215f4624ef05fab4"
     sha256 cellar: :any_skip_relocation, all: "abccb8a90adc143ed2a09ff2b57057c3a09ef57fcb1c365d70caf260fb3c0020"
   end
+
+  deny_network_access!
 
   def install
     libexec.install "makeself-header.sh"

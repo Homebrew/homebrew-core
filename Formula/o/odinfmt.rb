@@ -1,19 +1,22 @@
 class Odinfmt < Formula
   desc "Formatter for The Odin Programming Language"
   homepage "https://github.com/DanielGavin/ols"
-  url "https://github.com/DanielGavin/ols/archive/refs/tags/dev-2026-08.tar.gz"
-  sha256 "e8d368f35b6833efa7e840753881d01f76607f3c0872c614e536f2b7e939f800"
+  url "https://github.com/DanielGavin/ols/archive/refs/tags/dev-2026-12.tar.gz"
+  sha256 "c7f41c95bdd9ffe6b03391a785d49280352ef726285c94bc460ca68d58840850"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f26b6a496b8213bd10aad2d2d630ad8d3dd202bd62f36bf766b3b1419dfc9c5c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "16240d03be08c79ff463e78278f04e72a7b73f89b0c9990dbbc76a42bbffdd41"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "487253cf55edf35c4b603118dc4090f416c207d55f17f1233ab7e0606dda5111"
-    sha256 cellar: :any,                 arm64_linux:   "9210172c28d1f25625325be06afa3e18c2b23a1c02ebcbb375f6b8ca68bcb2c2"
-    sha256 cellar: :any,                 x86_64_linux:  "655f9706f47e3d2a6f919d95cc4cbb5c60e292713e9d2e742146de4d9d9177c7"
+    manifest_sha256 "d68f9df61ff1ca876b81e18fe821c60464ad859126522a233c77c1d48838c8cd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "22c8800cce4cc4e574ed7514ae1e394ac3335422481f3d2a39d6b9463a5716a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2342d964dfc3de57db2744d76b7c1142e931fb999e7570d6ab815be05777858"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a437288466169bb161f588fc4e399cfe225fcaa71c0e0a32b434351e0be0b603"
+    sha256 cellar: :any,                 arm64_linux:       "93b41bb9f9da917de631be3421458353fadbc0e327b0502131ab439165290def"
+    sha256 cellar: :any,                 x86_64_linux:      "1a8b67baf09ddb6dd7d50724ac1f7c09b3cd95e78b156ffe7b743d95e7e09d30"
   end
 
   depends_on "odin" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
@@ -22,6 +25,8 @@ class Odinfmt < Formula
       -o:speed
       -file
     ]
+    # Odin defaults to x86-64-v2, which is newer than Homebrew's oldest supported x86_64 CPU
+    args << "-microarch:#{ENV.effective_arch}" if Hardware::CPU.intel?
     system "odin", "build", "tools/odinfmt/main.odin", *args
 
     bin.install "odinfmt"

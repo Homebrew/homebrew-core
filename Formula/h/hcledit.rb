@@ -1,21 +1,27 @@
 class Hcledit < Formula
   desc "Command-line editor for HCL"
   homepage "https://github.com/minamijoyo/hcledit"
-  url "https://github.com/minamijoyo/hcledit/archive/refs/tags/v0.2.18.tar.gz"
-  sha256 "40be8406251263e90006853bcd336dc27b09fae93c56840dc3a44c3fd72f968c"
+  url "https://github.com/minamijoyo/hcledit/archive/refs/tags/v0.2.19.tar.gz"
+  sha256 "c89c66d480caa4365ba6318580964e551ce89b52087c44c6d73daa8a5d83623b"
   license "MIT"
   head "https://github.com/minamijoyo/hcledit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "26ef5207f2ea741c27c5a519cd59abdb614ec76ba88df2b5c952b636cfc0205b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "26ef5207f2ea741c27c5a519cd59abdb614ec76ba88df2b5c952b636cfc0205b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "26ef5207f2ea741c27c5a519cd59abdb614ec76ba88df2b5c952b636cfc0205b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "3d3c45b42e09e19149b5f1eadef9d07775c0382ed0d539ff86e40dbdd5067ed2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "af426dfe5cbe58a7b8fae3280585c4d435409d69163488cd22e13f4403dcafe2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8fb5a34f86a074e3dd1fdea34d82c293e2a345a65b5f26bbbc348cb3b585964b"
+    manifest_sha256 "382e3d4325b21feae20d06fde4e5ec8e4c0c2ae2df72fe3d87fcee96f417057e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ee9942a766ff5c2674c6fafc20f5cb2329b731f17a4be00ae646d45d441b334f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee9942a766ff5c2674c6fafc20f5cb2329b731f17a4be00ae646d45d441b334f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee9942a766ff5c2674c6fafc20f5cb2329b731f17a4be00ae646d45d441b334f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ddcd6855be0a7538995124d36476590e98a934d10628c8dc21458ce5c78262ae"
+    sha256 cellar: :any,                 x86_64_linux:      "f1594efba998e64ee6c4a31a93bb6e8dd6a480c1a46920ff79e9669b71c40101"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/minamijoyo/hcledit/cmd.Version=#{version}"

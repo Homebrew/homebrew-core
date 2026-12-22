@@ -11,11 +11,11 @@ AllCops:
   - Homebrew/sorbet/rbi/parser*.rbi
   - Homebrew/bin/*
   - Homebrew/vendor/**/*
+  - Taps/*/*/Aliases/*
   - Taps/*/*/vendor/**/*
   - "**/.github/copilot-instructions.md"
   - "**/vendor/**/*"
-  SuggestExtensions:
-    rubocop-minitest: false
+  SuggestExtensions: false
 Layout/ArgumentAlignment:
   Exclude:
   - Taps/*/*/*.rb
@@ -48,6 +48,7 @@ Layout/LineLength:
   - ' name "'
   - ' pkg "'
   - ' pkgutil: "'
+  - ' version "'
   - "    sha256 cellar: "
   - "    sha256  "
   - "#{language}"
@@ -67,7 +68,12 @@ Layout/SpaceBeforeBrackets:
   - Taps/*/*/*.rb
   - "/**/{Formula,Casks}/**/*.rb"
   - "**/{Formula,Casks}/**/*.rb"
+Style/CommandLiteral:
+  Exclude:
+  - Homebrew/**/*.rb
 Lint/AmbiguousBlockAssociation:
+  Enabled: false
+Lint/ArgumentMismatch:
   Enabled: false
 Lint/DuplicateBranch:
   Exclude:
@@ -146,6 +152,8 @@ Style/ClassAndModuleChildren:
   - "**/*.rbi"
 Style/CollectionMethods:
   Enabled: true
+Style/DirectiveScope:
+  Enabled: false
 Style/DisableCopsWithinSourceCodeDirective:
   Enabled: true
   Include:

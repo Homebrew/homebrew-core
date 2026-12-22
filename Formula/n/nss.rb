@@ -1,8 +1,8 @@
 class Nss < Formula
   desc "Libraries for security-enabled client and server applications"
   homepage "https://firefox-source-docs.mozilla.org/security/nss/index.html"
-  url "https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_128_RTM/src/nss-3.128.tar.gz"
-  sha256 "70ea638f4e4fc341b24782ef9af6d88a2d3280ef5e46736748411fe8ca586351"
+  url "https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_135_RTM/src/nss-3.135.tar.gz"
+  sha256 "47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819"
   license "MPL-2.0"
   compatibility_version 1
 
@@ -15,11 +15,12 @@ class Nss < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0c44c0480efbb6be252f33075c272609cdb9c4c7e7b4f1f4a16759b038c3b07b"
-    sha256 cellar: :any, arm64_sequoia: "3b2e1c490afbb0c660b993d8cb0dbc8df4413054a925831d6b034c37bc62c9f2"
-    sha256 cellar: :any, arm64_sonoma:  "8debda2455de366ed0b9074fb481c709e94c8ac2a2727f963b76f9039ca7e74f"
-    sha256 cellar: :any, arm64_linux:   "6064bda8e75cef023581eb6c65543536a2b7a6c7eaa16249894d8278b8d67a61"
-    sha256 cellar: :any, x86_64_linux:  "a64bb690a5e54dc99ab2d08b6b6430a596dd259e5829e3d59ea38c5828f75c5a"
+    manifest_sha256 "d351e4e61fff654dbe97b511deec9b09a32aa43f74cc9b02cbe087a877c89c3c"
+    sha256 cellar: :any, arm64_golden_gate: "6d3e93b35392feaa70e1b70b485f8ecce61165abb0281a196b535680089daced"
+    sha256 cellar: :any, arm64_tahoe:       "b862523dde74f473b097d45682c201ab4844dbde51b0488cd04b84659a232508"
+    sha256 cellar: :any, arm64_sequoia:     "b6ab72a82645f5efce3dbdda1ae4c811995e38ce39ccaaa92517d084471524c5"
+    sha256 cellar: :any, arm64_linux:       "8d85e29955d99508e393ba37069062c3bed4789c543e9f46de14de55acd3c0d5"
+    sha256 cellar: :any, x86_64_linux:      "21eb4043523e3031ef3a16be644fb874dd1877da9baad32f135217e65974a120"
   end
 
   depends_on "nspr"
@@ -32,6 +33,8 @@ class Nss < Formula
 
   conflicts_with "arabica", because: "both install `mangle` binaries"
   conflicts_with "resty", because: "both install `pp` binaries"
+
+  deny_network_access!
 
   def install
     # Fails on arm64 macOS for some reason with:
@@ -70,7 +73,14 @@ class Nss < Formula
 
     include_target = include/"nss"
     include_target.mkpath
-    Dir.glob("public/{dbm,nss}/*") { |file| cp file, include_target }
+    # Keep subdirectories such as `mozpkix`, which its headers include as `mozpkix/*.h`
+    Dir.glob("public/{dbm,nss}/**/*") do |file|
+      next if File.directory?(file)
+
+      target = include_target/Pathname(file).each_filename.drop(2).join("/")
+      target.dirname.mkpath
+      cp file, target
+    end
 
     lib.mkpath
     libexec.mkpath
@@ -84,21 +94,9 @@ class Nss < Formula
     # resolves conflict with openssl, see legacy-homebrew#28258
     rm lib/"libssl.a"
 
-    (bin/"nss-config").write config_file
-    (lib/"pkgconfig/nss.pc").write pc_file
-  end
-
-  test do
-    # See: https://developer.mozilla.org/docs/Mozilla/Projects/NSS/tools/NSS_Tools_certutil
-    (testpath/"passwd").write("It's a secret to everyone.")
-    system bin/"certutil", "-N", "-d", pwd, "-f", "passwd"
-    system bin/"certutil", "-L", "-d", pwd
-  end
-
-  # A very minimal nss-config for configuring firefox etc. with this nss,
-  # see https://bugzil.la/530672 for the progress of upstream inclusion.
-  def config_file
-    <<~SH
+    # A very minimal nss-config for configuring firefox etc. with this nss,
+    # see https://bugzil.la/530672 for the progress of upstream inclusion.
+    (bin/"nss-config").write <<~SH
       #!/bin/sh
       for opt; do :; done
       case "$opt" in
@@ -108,10 +106,7 @@ class Nss < Formula
       esac
       pkg-config "$opt" nss
     SH
-  end
-
-  def pc_file
-    <<~PC
+    (lib/"pkgconfig/nss.pc").write <<~PC
       prefix=#{prefix}
       exec_prefix=${prefix}
       libdir=${exec_prefix}/lib
@@ -124,5 +119,12 @@ class Nss < Formula
       Libs: -L${libdir} -lnss3 -lnssutil3 -lsmime3 -lssl3
       Cflags: -I${includedir}
     PC
+  end
+
+  test do
+    # See: https://developer.mozilla.org/docs/Mozilla/Projects/NSS/tools/NSS_Tools_certutil
+    (testpath/"passwd").write("It's a secret to everyone.")
+    system bin/"certutil", "-N", "-d", pwd, "-f", "passwd"
+    system bin/"certutil", "-L", "-d", pwd
   end
 end

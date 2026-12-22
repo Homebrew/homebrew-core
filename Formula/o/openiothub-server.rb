@@ -2,21 +2,23 @@ class OpeniothubServer < Formula
   desc "Server for OpenIoTHub"
   homepage "https://github.com/OpenIoTHub/server-go"
   url "https://github.com/OpenIoTHub/server-go.git",
-      tag:      "v1.2.25",
-      revision: "fdb2c316abb5b128cc1862032d3a724ba4378d59"
+      tag:      "v1.2.28",
+      revision: "b07f02e588f78182f2a433a08970f6f8d99a42d8"
   license "MIT"
   head "https://github.com/OpenIoTHub/server-go.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5757632fdd6d54d98a0ec8d16d6515c79e93c4ad801b79e4730fccf02e386290"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5757632fdd6d54d98a0ec8d16d6515c79e93c4ad801b79e4730fccf02e386290"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5757632fdd6d54d98a0ec8d16d6515c79e93c4ad801b79e4730fccf02e386290"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b3ecd0d5cd2faa7bb3c00af571e89dd06fd31c96eb87b72d2bf431d33e24fc50"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fb01133397e06f82b40a6ea102b59aa3afca37afb8eb51d70d292a7147f4fc99"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5bb63c2b8d87b6aaf9c0f88840fcda0cf9d176754386e191c3ffeedc1a3ef18d"
+    manifest_sha256 "d452b3038a4a1267a2ce6f75fb217d7ef1196d1de62a9388a29cf70e795b0941"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf660a48acd90613c6af0f35e50492b7ba12ec845fefcea907288363524a814e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf660a48acd90613c6af0f35e50492b7ba12ec845fefcea907288363524a814e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf660a48acd90613c6af0f35e50492b7ba12ec845fefcea907288363524a814e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2e8a537a42403b7235b925104951e284ee3ea63056d660bc5ba6c0e4c2f07353"
+    sha256 cellar: :any,                 x86_64_linux:      "404eb429fd432e654a9061b4dad1a1ae20487551b2f8cf7649a793d95ecce5a0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     (etc/"server-go").mkpath

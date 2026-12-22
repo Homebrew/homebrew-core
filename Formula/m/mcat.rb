@@ -1,22 +1,29 @@
 class Mcat < Formula
   desc "Terminal image, video, directory, and Markdown viewer"
   homepage "https://github.com/Skardyy/mcat"
-  url "https://github.com/Skardyy/mcat/archive/refs/tags/v0.6.5.tar.gz"
-  sha256 "d998b70d88acc06910c0092e5724b72e617abe2d34e7a8601c47f56ff25bd0e1"
+  url "https://github.com/Skardyy/mcat/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "8a891bf49cbbfb5b1476d633841bbe2821936d8165591bd7d2d612b5122e90ae"
   license "MIT"
   head "https://github.com/Skardyy/mcat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "37eee59c4d98186de389836b9a70dea4e5a56654a5bf230924ca1f53f5144d9e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2bb0b6017ab2e805c7d19ae4abe23b776161149063225d86a6d48a0555f9bc33"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "eba8da8ec142bd8d603ed1998377ac926bf7a29c86e134d124745341af0be33b"
-    sha256 cellar: :any,                 arm64_linux:   "0edf6a0f117170b07bc1f8e54dedc3eb8e714fa9f0871c8463be15a4aebafb6f"
-    sha256 cellar: :any,                 x86_64_linux:  "ada543b6769a56b0632afc92284a26588fbb642e135200ac30b30678e69ce344"
+    manifest_sha256 "1f3446a0282965ea74005b968bd83d7487a4fea35b113e5564c03cc0ecc2c8b9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be628a47faf9840647e6d14227077e8721779d393c6113b23651ce53b4a52a38"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e37c24d21d1dbc89e0528239fe545098c7ad6ecc101eafc8ff3d239c43c7062e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c08537bf20e5366c24dcc01e52d128af00ed8901f4ee9aee9d0b1622e32608c3"
+    sha256 cellar: :any,                 arm64_linux:       "6218bb8ee5f78ff1cf51cf8d9eb34a48891197ab877bf33e12121567f24f985c"
+    sha256 cellar: :any,                 x86_64_linux:      "3d069d38e60848d55b8712a200100a1fcda07793f1e84934ca3dca4e481b1adb"
   end
 
   depends_on "rust" => :build
 
   conflicts_with "mtools", because: "both install `mcat` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/core")

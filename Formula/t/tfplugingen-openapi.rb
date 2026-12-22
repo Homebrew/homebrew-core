@@ -7,15 +7,23 @@ class TfplugingenOpenapi < Formula
   head "https://github.com/hashicorp/terraform-plugin-codegen-openapi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a0aeb3eacbc8acbd4b5b6a3def118e3b020a5b46615cb1404b35ba8172aba72e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a0aeb3eacbc8acbd4b5b6a3def118e3b020a5b46615cb1404b35ba8172aba72e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a0aeb3eacbc8acbd4b5b6a3def118e3b020a5b46615cb1404b35ba8172aba72e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "bd1f2d1c1db38774680f5db82b743824fbcedfc44be28f67bcd33ce49f293190"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cb727f1c401fbe225a9407b9aa7e326bf4dd15fe2e1b5c938a467b26fe9bf387"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "13808c557251e72adfa46d56d9194aef2a947568441e4bc422489891a6387852"
+    manifest_sha256 "e754eada5908f5cd670c31b32027abb553c770afc3c5a985e40648abd81ac781"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a78940bfd37f403045a0c28fd347d1cd5febae5b9a567a098a89ce9d27fab208"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a0aeb3eacbc8acbd4b5b6a3def118e3b020a5b46615cb1404b35ba8172aba72e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a0aeb3eacbc8acbd4b5b6a3def118e3b020a5b46615cb1404b35ba8172aba72e"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "a0aeb3eacbc8acbd4b5b6a3def118e3b020a5b46615cb1404b35ba8172aba72e"
+    sha256 cellar: :any_skip_relocation, sonoma:            "bd1f2d1c1db38774680f5db82b743824fbcedfc44be28f67bcd33ce49f293190"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb727f1c401fbe225a9407b9aa7e326bf4dd15fe2e1b5c938a467b26fe9bf387"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "13808c557251e72adfa46d56d9194aef2a947568441e4bc422489891a6387852"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     commit = build.head? ? Utils.git_short_head : tap.user

@@ -6,10 +6,13 @@ class Webfont < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "52af08c92c430db69325d0bd2c6b9495d9b2d55489d97c02b7b3c382b1780341"
     sha256 cellar: :any_skip_relocation, all: "f2ad6347d1fb6ada09b636f93050ee1c2772b9313e362112a92c834945b27a8f"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -3,7 +3,7 @@ class Standardese < Formula
   homepage "https://standardese.github.io"
   # TODO: use resource blocks for vendored deps
   license "MIT"
-  revision 24
+  revision 25
   head "https://github.com/standardese/standardese.git", branch: "master"
 
   # Remove stable block when patch is no longer needed.
@@ -38,12 +38,12 @@ class Standardese < Formula
   end
 
   bottle do
-    sha256               arm64_tahoe:   "02650f5f4cf05d0ceb43b84e961212f94f0c3f8688aa4a59822de3ba7dbb9e88"
-    sha256               arm64_sequoia: "6fcd27cbbf062db43f605889d470370afcbefd2e9c280ab1e1480e2c1a6ad7be"
-    sha256               arm64_sonoma:  "964f027d8dba659ae6b5cf4cb77d42580b2c161c89fbc2697329a735d9953f0e"
-    sha256               sonoma:        "4cd4a037661c297fcbe04c97d0607fb5e092f166a49c318a1b95a75b465e9719"
-    sha256               arm64_linux:   "a3e9bef78629337245d0abd0b7fdec775f345bd5c7c7405804a5213eba7bdb8b"
-    sha256 cellar: :any, x86_64_linux:  "11c3636d297e1abf4e4380db2cd5918a5039ba5b1a69ce3bdefc6f366add499e"
+    manifest_sha256 "cb43ed2edca32ddee38f67090e7716289c29c906c297b4d1759590ca8c51b265"
+    sha256               arm64_golden_gate: "b08295fabbe51894b8122229f9e3c57bf2eded24960c2566da08e826c04e4d18"
+    sha256               arm64_tahoe:       "af60907f8dc7197d4571bc34eb016c23de51f8981b73c83f5754e5aa01778893"
+    sha256               arm64_sequoia:     "d04fb151ca1608e9fd5e7fc8601aea6c1699b9c15c7aca714ae2169cf737b308"
+    sha256               arm64_linux:       "ea0f203a7bdf21e2f03e17414b2f29d2d4ec0f0874093a79d68a166ca0871e15"
+    sha256 cellar: :any, x86_64_linux:      "7790155d4ff1c554e5bcefdffaf1b5b2d7201ca5b76dea0f9b964233d7f88b09"
   end
 
   depends_on "cmake" => :build
@@ -64,6 +64,8 @@ class Standardese < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     (buildpath/"type_safe").install resource("type_safe")
 
@@ -74,7 +76,7 @@ class Standardese < Formula
     system "cmake", "-S", ".", "-B", "build",
                     "-DBUILD_SHARED_LIBS=OFF",
                     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
-                    "-DCMARK_LIBRARY=#{formula_opt_lib("cmark-gfm")/shared_library("libcmark-gfm")}",
+                    "-DCMARK_LIBRARY=#{formula_opt_lib("cmark-gfm")}/#{shared_library("libcmark-gfm")}",
                     "-DCMARK_INCLUDE_DIR=#{formula_opt_include("cmark-gfm")}",
                     "-DFETCHCONTENT_SOURCE_DIR_TYPE_SAFE=#{buildpath}/type_safe",
                     "-DSTANDARDESE_BUILD_TEST=OFF",

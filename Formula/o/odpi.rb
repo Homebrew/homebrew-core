@@ -1,18 +1,20 @@
 class Odpi < Formula
   desc "Oracle Database Programming Interface for Drivers and Applications"
   homepage "https://oracle.github.io/odpi/"
-  url "https://github.com/oracle/odpi/archive/refs/tags/v6.0.0.tar.gz"
-  sha256 "86c3ab03bb58efe259755db398962324e1401c1e2ea4c535fd47d236206e092b"
+  url "https://github.com/oracle/odpi/archive/refs/tags/v26.1.0.tar.gz"
+  sha256 "22e245171ecbc0684f385905985f9c70a09d02c9079d316a654a229f7abdb179"
   license any_of: ["Apache-2.0", "UPL-1.0"]
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "bb1fe7b315e2159a2ec658ebcb255466d8e7934a9334e9d3f5137f3c334eabb5"
-    sha256 cellar: :any,                 arm64_sequoia: "0b944ae9da22534f21126f7eca817ee4baac3aa17454f1722b3e25febd5969ae"
-    sha256 cellar: :any,                 arm64_sonoma:  "d4831e62bddc6abcc76ce7680f9e3a2e3bbbc133ea4f76c1bbb879a14b8dd1d9"
-    sha256 cellar: :any,                 sonoma:        "1b1fe28f3a2bc19f1941dbf6098c7681d0deaa9615257f71dd8f452c40f96b2e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4fb4c98302c9677a564272bf9e210ebd78236944076c502c8b3e6aad38b101be"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "acb3d83d48ffe23b73c40800c6dda24994dabb7410447e79810e753afcbf156d"
+    manifest_sha256 "ea05a77ae298cd3db804f2f4c49ef0ef261fcbc57678b01984fd147cf3373ac0"
+    sha256 cellar: :any, arm64_golden_gate: "61264544cce450113adc03b177925c9d65ec2ebd554b594e919d127caa907fd7"
+    sha256 cellar: :any, arm64_tahoe:       "751a0f4be7e7fdf57d5e620099a65b244e52a6ab679167c5b64130ff434c1036"
+    sha256 cellar: :any, arm64_sequoia:     "ab5dd584de889e3d22cdd83a5ad487d509e5de52d017204e785268b1ce20722f"
+    sha256 cellar: :any, arm64_linux:       "629161db5cd9e8343720b7d58a8d1b17e6545f69f9642322fc554d83bdbfa2be"
+    sha256 cellar: :any, x86_64_linux:      "d6eba96c090b83fd6732c29837007270a200cdf8c1fdfe4880bd67f073496711"
   end
+
+  deny_network_access!
 
   def install
     system "make"

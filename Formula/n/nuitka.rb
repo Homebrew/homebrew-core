@@ -3,25 +3,28 @@ class Nuitka < Formula
 
   desc "Python compiler written in Python"
   homepage "https://nuitka.net"
-  url "https://files.pythonhosted.org/packages/14/f7/305d1eca71f554f52cac820b8d1765aeb5fb2b3732d7f49f5a32aa4d97d2/nuitka-4.2.tar.gz"
-  sha256 "b6112c10a5d0431e2b4309780257a03049a42605290e83f771d57a067a387410"
+  url "https://files.pythonhosted.org/packages/f2/00/b1b9661c006976e88b393032a6b6e8a21ec564222eefb7cf8b875fc63c28/nuitka-4.4.4.tar.gz"
+  sha256 "9bd3f93943d96f2688a25a23879560c4aa0b95c9c4b8033f88f718669273c4e5"
   license "AGPL-3.0-only"
   head "https://github.com/Nuitka/Nuitka.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4097c8fd6aabe3004dfd2b155057354a955dd7b57838669490b1d85cea590db8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "623119ea08f6eb949bd7c58e25c1504be61466d2a2f2b1d592760f0ed912a9b7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fc7a58a859402ef37bdb81d4be56a8774c7b0233a992bf9fc35ebab9b08044ed"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d7dea4fcd3f27e678a40f733bad814f5d640f43b5b29409da82f64d87f4f0d40"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8420156fb5c645ef43b35c2e6677199a132b5e253134f0311b2cab85da3cc4f4"
+    manifest_sha256 "6c119146c2075e09a783f71b439f2f2353478828e708f64078e7a1670aac70dd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "41de4f77747cae403e01f74ec13111fc9a9ca45e83e6257f5be796ef49d3c79c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ab1b70a4b55acb093c6b217204db25189edfd235fc0fd46efb91c3e707287de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cf52501f4259e808624cf9063042ae4546f156d223a86a675cac28106f5bde0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea139fea5463564b1db9026e89293034c00538043a5ee975421fea6d3ad319af"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "381a0ff7d020bf1f935ed873c43b7549a58990d0608b1d0c2f34b50c2fbada20"
   end
 
   depends_on "ccache"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   on_linux do
     depends_on "patchelf"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

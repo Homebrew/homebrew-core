@@ -1,17 +1,18 @@
 class AwsCAuth < Formula
   desc "C99 library implementation of AWS client-side authentication"
   homepage "https://github.com/awslabs/aws-c-auth"
-  url "https://github.com/awslabs/aws-c-auth/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "12a29eb62c61cef4b38c90d4f0dd2657dc585a15c138d60941d6f20c1ad3b12d"
+  url "https://github.com/awslabs/aws-c-auth/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "daa1d37710b49be8e2a7c49776d8899c3378d4602f4e758f6adc8bc9339dd943"
   license "Apache-2.0"
-  compatibility_version 2
+  compatibility_version 5
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "347f11c6e772a94298aff3463f3044e7234474018dca30a1d97eb0f2f8fdcde4"
-    sha256 cellar: :any, arm64_sequoia: "a9d57dbf4d39e117ab299795f3fc36e6e57c094630a371817fcdc1031f3dfc4c"
-    sha256 cellar: :any, arm64_sonoma:  "ab507e68ea1ced21d87eb8d321628f357bc1b5399d6956b6d12f98b0ae1ad15c"
-    sha256 cellar: :any, arm64_linux:   "3e6e970fc23afd5a33355ba4e77350852c89daee59de3594b2e8b7a0e50026ec"
-    sha256 cellar: :any, x86_64_linux:  "5b8291ff7e841d525a8ee1b2ea16b15f6dd793f42aadf6ac7ba170a15e82d6a8"
+    manifest_sha256 "43c84271e346b961238ef059edee514e51159b2ad1fe85db5702868dc56f75ea"
+    sha256 cellar: :any, arm64_golden_gate: "2b912e3b7cbc242040586e37d9f15d33c05f2d62311e8c72ae1a9520626811d9"
+    sha256 cellar: :any, arm64_tahoe:       "02dfcec414b3a79d63d464512c11c8d5f23a2ab26bd99fadd793bf9d06e8d54d"
+    sha256 cellar: :any, arm64_sequoia:     "4ddd1ad7f420715990c4282f49ec45cd22bcccdba2f4303ed9b065f5ae937633"
+    sha256 cellar: :any, arm64_linux:       "e0506ce884c6305ff1961d6cfff3c0053d1937f054ab12ad709fccd9975993e4"
+    sha256 cellar: :any, x86_64_linux:      "190a0552f1bc2a63d170840ac7204135078c6a41537209bb812c7a54bbbf09f6"
   end
 
   depends_on "cmake" => :build
@@ -20,6 +21,8 @@ class AwsCAuth < Formula
   depends_on "aws-c-http"
   depends_on "aws-c-io"
   depends_on "aws-c-sdkutils"
+
+  deny_network_access!
 
   def install
     args = ["-DBUILD_SHARED_LIBS=ON"]

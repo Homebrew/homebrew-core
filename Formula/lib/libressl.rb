@@ -2,10 +2,11 @@ class Libressl < Formula
   desc "Version of the SSL/TLS protocol forked from OpenSSL"
   homepage "https://www.libressl.org/"
   # Please ensure when updating version the release is from stable branch.
-  url "https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.3.2.tar.gz"
-  mirror "https://mirrorservice.org/pub/OpenBSD/LibreSSL/libressl-4.3.2.tar.gz"
-  sha256 "edf01aee24c65d69e6a9efcb9d44bcda682ff9d4f3bbbd95e794e1dfa90847b5"
+  url "https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.4.1.tar.gz"
+  mirror "https://mirrorservice.org/pub/OpenBSD/LibreSSL/libressl-4.4.1.tar.gz"
+  sha256 "290cdf1b53c086255dc302f118b98602a444e9ae6d11e9bfdd8c9b1b60aa3a22"
   license "OpenSSL"
+  compatibility_version 1
 
   livecheck do
     url :homepage
@@ -13,13 +14,12 @@ class Libressl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "d7f59fb77e249e6499cc8c3031e471d48b439afcb2eebbd50f99d35b48f3c991"
-    sha256 arm64_sequoia: "9e826fa4c8fc297ad979a7f5efac314c2d873a6d52ab02a32a86ce56b3432dc3"
-    sha256 arm64_sonoma:  "dc47df0307f526c64c05165b3d184ab88c1ab39a2c9fffae78cb75ac55b217e5"
-    sha256 sonoma:        "ffd12aa7317281477581314261af6708b45d2fe8e5472dae65a5a05def4332ae"
-    sha256 arm64_linux:   "2b9597ee1a7667b55c5c0ace8d7522fdae204706d0f7dcaaf6e4698518171f00"
-    sha256 x86_64_linux:  "e018a0cefa50aab8fe96a39e0fcb6911b9f1479280023dc73435950a38f5947a"
+    manifest_sha256 "0c0339d3f7f5d5ed35cd5a601541ac31e73b6ae91d9763787b4b88229c571313"
+    sha256 arm64_golden_gate: "e349a8c3490ae8d9119467135c2e068f6fec359d196b809fdb1d6623677bae61"
+    sha256 arm64_tahoe:       "aebf532e1c5a0a09848bc0908c32146df91868b610c3fbe05367b27a4261e1b5"
+    sha256 arm64_sequoia:     "ffb499a0617f07c4390820afc1e075861e058fc0acd66c3041ef1c4669c0ec6a"
+    sha256 arm64_linux:       "386316ba49a6dcb5e483af7b3472a34e8ea0b797eb433727b40ad6eb957db9ec"
+    sha256 x86_64_linux:      "c0761706ff693594ddd6e25324808ccb54eb39f3c9fa07c0004175c5e923bd94"
   end
 
   head do
@@ -33,6 +33,8 @@ class Libressl < Formula
   keg_only "it conflicts with OpenSSL"
 
   depends_on "ca-certificates"
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -68,7 +70,7 @@ class Libressl < Formula
   test do
     # Make sure the necessary .cnf file exists, otherwise LibreSSL gets moody.
     assert_path_exists HOMEBREW_PREFIX/"etc/libressl/openssl.cnf",
-"LibreSSL requires the .cnf file for some functionality"
+      "LibreSSL requires the .cnf file for some functionality"
 
     # Check LibreSSL itself functions as expected.
     (testpath/"testfile.txt").write("This is a test file")

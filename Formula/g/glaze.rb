@@ -1,15 +1,18 @@
 class Glaze < Formula
   desc "Extremely fast, in-memory JSON and interface library for modern C++"
   homepage "https://stephenberry.github.io/glaze/"
-  url "https://github.com/stephenberry/glaze/archive/refs/tags/v8.3.0.tar.gz"
-  sha256 "6a8f97f5cdb8df5c87f1b32710679585f3f1a577b67bb66150f2516072e00317"
+  url "https://github.com/stephenberry/glaze/archive/refs/tags/v9.1.0.tar.gz"
+  sha256 "55f8a675397c505f9bee6c160e1c26b0085868f185d04d7a7727531fdbff4bd4"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e9443287fed21191aeb4cd188fb8983f28763064fb17e83aac069ad3362cc57d"
+    manifest_sha256 "8fb3337fc3a89a27317da8a3c568fbbd5e9cccc56cb400b3787dabd6524c6340"
+    sha256 cellar: :any_skip_relocation, all: "db4c5f7e256452f4ecb2852c57d2fc6bc8dffd070b2b80280329f02eae9e27b6"
   end
 
   depends_on "cmake" => [:build, :test]
+
+  deny_network_access!
 
   def install
     args = %w[

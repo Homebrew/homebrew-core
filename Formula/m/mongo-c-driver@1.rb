@@ -1,8 +1,8 @@
 class MongoCDriverAT1 < Formula
   desc "C driver for MongoDB"
   homepage "https://github.com/mongodb/mongo-c-driver"
-  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.30.9.tar.gz"
-  sha256 "ff6e4c439c2da5d2dc32f4a22fc13509bc60700103eb8fa8f516917fe83ad0d9"
+  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.30.17.tar.gz"
+  sha256 "329caa3cb26bfb5c37e439eb7f8066aa8bcdc264f34637f3f58e439da43fa03c"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,12 @@ class MongoCDriverAT1 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "01ea07e4781de9fa9efd3b9655d7be8f94bfece0991e18182b924afe7a1c8ebe"
-    sha256 cellar: :any, arm64_sequoia: "6985aa18cf09faa18a7fd21525962ec90871b8ac78a069824a6224ba55cc5975"
-    sha256 cellar: :any, arm64_sonoma:  "be82049294de21ff6c6311497bba223e33209c2d1ec73acef7ae4806b98b85e4"
-    sha256 cellar: :any, arm64_linux:   "5f44504c5ebafd15a0bbbf8079d557a1358ea503a8bba1449c28f9e488161a9c"
-    sha256 cellar: :any, x86_64_linux:  "41d606c19443331de72b3d325e494ccfb63129d2a54bbae92660ceb7475adc27"
+    manifest_sha256 "01e1184f1c1ec602eee65992750c6040c97fb1d0b5d3a3259fe5d85de28e74dc"
+    sha256 cellar: :any, arm64_golden_gate: "f86ca04341747b174837a6852270d531ee5aed94cc9db37eb62b230391cf5475"
+    sha256 cellar: :any, arm64_tahoe:       "dd718bf8ecac947f4449e2c85a7411b04794ea72a333ce34dca036f1ecf08150"
+    sha256 cellar: :any, arm64_sequoia:     "fbf48de8e803d527bd76ea5d50778d5f69ed3672c8e5855261a0bed83cac8bbf"
+    sha256 cellar: :any, arm64_linux:       "ffb9de53965bd0c6c14b80afd15a4c1e69de64557ce416438919a92379639420"
+    sha256 cellar: :any, x86_64_linux:      "55e7b506e7338c5a657b58e0d92a6833836445e9e710b9029c745a1dd544608b"
   end
 
   keg_only :versioned_formula
@@ -26,12 +27,14 @@ class MongoCDriverAT1 < Formula
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "sphinx-doc" => :build
-  depends_on "openssl@3"
   depends_on "zstd"
 
   on_linux do
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     File.write "VERSION_CURRENT", version.to_s

@@ -1,23 +1,29 @@
 class CargoDeny < Formula
   desc "Cargo plugin for linting your dependencies"
   homepage "https://github.com/EmbarkStudios/cargo-deny"
-  url "https://github.com/EmbarkStudios/cargo-deny/archive/refs/tags/0.20.2.tar.gz"
-  sha256 "31fc1d33fae8d5b4264db8ed5c6c070c27cd2f869cc6d2983ac03548c5a81c8e"
+  url "https://github.com/EmbarkStudios/cargo-deny/archive/refs/tags/0.22.3.tar.gz"
+  sha256 "74d762e76b79d1d09250ae21f85a0461c2904c0de9558e13400c55dc843c9276"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/EmbarkStudios/cargo-deny.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "30ce04dc022e270c84586b96c9cb36d5d2dbdccfc265bb7fcdf6ef3c7efcc3cc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "435197f76fec67b0eea9e55f1784cff835b1902040769129ee4a701f406fba91"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "52ecaebf8b3bbb03018bdb1a66a00aecd5798ef2f84ee33be21728f3b60b907c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a9bfd9373d28dde611de1a8b7fa517cd81b1e32804259ebf5049a86854da58c3"
-    sha256 cellar: :any,                 arm64_linux:   "8cc4e141ff370be3d6600d6672fb7010b5b1799e85c5effea2ab9172c15730e4"
-    sha256 cellar: :any,                 x86_64_linux:  "6440ce44b036e0af6e77d49c28b49ec3e180660e788e18a71407f12e63de53ac"
+    manifest_sha256 "d1e576fdc2cb3baefb58a16783b8d5ee5bc2687166a451e15cd627774692cb60"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eccb0c2d21c1c4113e2c3eb7ea77ca83273756270b914fd1434217e3e4c9e6f2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27301258f36ead0caa8bd25afad8ca94334e03794bd782cb0b2017d412a12feb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2a14385c5af92b46a2037ecdf506d7bcc64a91acd8c32d1d4557036ebd73dd17"
+    sha256 cellar: :any,                 arm64_linux:       "d410edda870a566b271dd5192d641775dd45656c366c10d1f772dca94f6da865"
+    sha256 cellar: :any,                 x86_64_linux:      "6cf3c26395180e4066840188cc383303dc3589909c0fb106936b8fe4a44c40c1"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -26,7 +32,7 @@ class CargoDeny < Formula
   test do
     # Show that we can use a different toolchain than the one provided by the `rust` formula.
     # https://github.com/Homebrew/homebrew-core/pull/134074#pullrequestreview-1484979359
-    ENV.prepend_path "PATH", Formula["rustup"].bin
+    ENV.prepend_path "PATH", formula_opt_bin("rustup")
     system "rustup", "set", "profile", "minimal"
     system "rustup", "default", "beta"
 

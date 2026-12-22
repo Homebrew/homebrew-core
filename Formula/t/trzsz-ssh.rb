@@ -1,22 +1,28 @@
 class TrzszSsh < Formula
   desc "Highly OpenSSH-compatible client with extended features"
   homepage "https://trzsz.github.io/tssh"
-  url "https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.26.tar.gz"
-  sha256 "67c9082543e1785ece3f5ab09f6299cd655e3657593d55cc85751c097c1bb381"
+  url "https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.29.tar.gz"
+  sha256 "4408da4e7b3b716114524d3ea21964bed7f336227bf80d2012b5b5c7827b4cbf"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "25d9347e231161ded28bd30b6372f1af327148c753a803b8fb4c87689ccead52"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "25d9347e231161ded28bd30b6372f1af327148c753a803b8fb4c87689ccead52"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "25d9347e231161ded28bd30b6372f1af327148c753a803b8fb4c87689ccead52"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d11fa6e154eca29b481906cf219ed5660964e21867ba1412b1d322f18f7cb563"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b0485e744eb41a00e334e8e9d1c456bd94ec40cab1d1a2510b36b77904aea389"
-    sha256 cellar: :any,                 x86_64_linux:  "6b6d164a14fcade3738be4672279032468e2ea521bbf86fb661bae2477bc82c0"
+    manifest_sha256 "fa45ba2678fdea04365c102a45a90d1aad0a50727f82485f36372d99c2dfabbf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd85e56bbea2b4f064fed4fae9772927194375851023cfe99633cc27f8426626"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd85e56bbea2b4f064fed4fae9772927194375851023cfe99633cc27f8426626"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd85e56bbea2b4f064fed4fae9772927194375851023cfe99633cc27f8426626"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "797e495faf3724d7c9e0ab96f653f4575fbf7d0642ca41f741a05492b21061d8"
+    sha256 cellar: :any,                 x86_64_linux:      "958da2434f449f9c52c7a8f17298d33c5a80a3d1b5505e796100bb0dd5cf6033"
   end
 
   depends_on "go" => :build
 
   conflicts_with "tssh", because: "both install `tssh` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(output: bin/"tssh"), "./cmd/tssh"

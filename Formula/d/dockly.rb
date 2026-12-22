@@ -1,19 +1,17 @@
 class Dockly < Formula
   desc "Immersive terminal interface for managing docker containers and services"
   homepage "https://lirantal.github.io/dockly/"
-  url "https://registry.npmjs.org/dockly/-/dockly-3.24.5.tgz"
-  sha256 "278203ca5fe88f802f50a9fe58f37e95309ccb098b47a6f5f3558ccc9dc623b6"
+  url "https://registry.npmjs.org/dockly/-/dockly-3.24.7.tgz"
+  sha256 "d529e0486fc708b60fed91ee9f4eec3a075a6e4780178f3ba16f1fd6b8f3b463"
   license "MIT"
 
   bottle do
-    sha256                               arm64_tahoe:   "e276939bcb8b5909e0c6ab1d39a740b724de614668235b8c3606d57e67d41e64"
-    sha256                               arm64_sequoia: "6765be9e2eb88427da832627e84bfc14e832546ec895c4f3a80e618521a29bbb"
-    sha256                               arm64_sonoma:  "21d9206c6dd01067b8ab10a86bbce37c1c1b33c1fa8f06aaed4ab4b3e2d11f79"
-    sha256                               arm64_ventura: "edba097b50de91a673b9504054ec42ed435cbd6766985af57a90b4de005900c8"
-    sha256                               sonoma:        "b6075b00e725da80c041f56a98977e4c74059eaec6486d26d628e5288157301a"
-    sha256                               ventura:       "fa994bb066eb8c0190c2c7cfa674255fe9de6491a4a182d75697f2eed99dd435"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "961cd52469f0445138bda46c29f8466f7d7f2e0587af77d2f0981a9d30e253a0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f10763b5b89d92dd010032e24ac0e060df6bb12f44118dec3ee2e0c28938d55a"
+    manifest_sha256 "bfad3abc8cbdfef607060bf546d690f591406b6945b8f606bea5e87fc6d33207"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "653e38b6f26732b4285baf114f43a8ed0cd43a703135f033b4b8b3949b04ef74"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "653e38b6f26732b4285baf114f43a8ed0cd43a703135f033b4b8b3949b04ef74"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "653e38b6f26732b4285baf114f43a8ed0cd43a703135f033b4b8b3949b04ef74"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0a0587ea6a61da26542c9493ea65683f2c520a67b56641ed7151d03688f7f7fe"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0a0587ea6a61da26542c9493ea65683f2c520a67b56641ed7151d03688f7f7fe"
   end
 
   depends_on "node"
@@ -21,6 +19,8 @@ class Dockly < Formula
   on_linux do
     depends_on "xsel"
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

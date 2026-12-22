@@ -1,30 +1,20 @@
 class Mpv < Formula
   desc "Media player based on MPlayer and mplayer2"
   homepage "https://mpv.io"
+  url "https://github.com/mpv-player/mpv/archive/refs/tags/v0.42.0.tar.gz"
+  sha256 "bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 9
+  revision 1
   compatibility_version 1
   head "https://github.com/mpv-player/mpv.git", branch: "master"
 
-  stable do
-    url "https://github.com/mpv-player/mpv/archive/refs/tags/v0.41.0.tar.gz"
-    sha256 "ee21092a5ee427353392360929dc64645c54479aefdb5babc5cfbb5fad626209"
-
-    # Backport support for Vapoursynth 74+
-    patch do
-      url "https://github.com/mpv-player/mpv/commit/75b2ccfeb1ce4ed5a40ac9860fa74f3d1265e13f.patch?full_index=1"
-      sha256 "3906b98b02071a0d5747a400406494ca69cef7afd8d3eee4a99fdbe40dc90c1f"
-      type :backport
-      resolves "https://github.com/mpv-player/mpv/pull/17731"
-    end
-  end
-
   bottle do
-    sha256 arm64_tahoe:   "136d94fc3b285de144445862e16b4a988b032dafb74e126bf5172055182b6457"
-    sha256 arm64_sequoia: "ef4f4e6295d752e686b16750e607ef1955d9df68afce1004744e0462415d1b7a"
-    sha256 arm64_sonoma:  "adeccfdd66dd3d5c1a0a6f44dd400b10d01263e876941f8eb03e33975ba6cdc8"
-    sha256 arm64_linux:   "a9847b882a10583d069c850a84e96ac241081a9876c1edc972835f2eca8e4ec4"
-    sha256 x86_64_linux:  "56173ebbe72abfcbf17681a55eadc3270a45b39937175857f7852deef2769c80"
+    manifest_sha256 "bd11f66caf07e13d17c7f8d000fd27cb5545bfa4b7f1905ae8e6a3540a7b4c8e"
+    sha256 arm64_golden_gate: "20f3540339b3d73a174c3661d9388e2c7bc9f972acbfc3b6e771f7042b47745d"
+    sha256 arm64_tahoe:       "6a1b54f165edafb7b4a7b3d09b5e88097d6fcfb1dd91f94a1bea9dc1803f2d2d"
+    sha256 arm64_sequoia:     "05850494459b51fee48c8b5c394257b616318cf226d58a108a2eb0232b233601"
+    sha256 arm64_linux:       "925ff4382a3289fc919924ffa8796dba503d48b99c4026a40ab40c3c039c5f7a"
+    sha256 x86_64_linux:      "6ce1761d1f9a30bf856bfa370f79ecf0c4ef009d72c54fb369557c8b8257461d"
   end
 
   depends_on "docutils" => :build
@@ -71,7 +61,7 @@ class Mpv < Formula
     depends_on "zlib-ng-compat"
   end
 
-  conflicts_with cask: "stolendata-mpv", because: "both install `mpv` binaries"
+  deny_network_access!
 
   def install
     args = %W[
@@ -97,16 +87,6 @@ class Mpv < Formula
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
     bash_completion.install share/"bash-completion/completions/mpv"
-
-    return unless OS.mac?
-
-    # `pkg-config --libs mpv` includes libarchive, but that package is
-    # keg-only so it needs to look for the pkgconfig file in libarchive's opt
-    # path.
-    libarchive = formula_opt_prefix("libarchive")
-    inreplace lib/"pkgconfig/mpv.pc",
-              /^Requires\.private:(.*)\blibarchive\b(.*?)(,.*)?$/,
-              "Requires.private:\\1#{libarchive}/lib/pkgconfig/libarchive.pc\\3"
   end
 
   def caveats
@@ -119,8 +99,5 @@ class Mpv < Formula
   test do
     system bin/"mpv", "--ao=null", "--vo=null", test_fixtures("test.wav")
     assert_match "vapoursynth", shell_output("#{bin}/mpv --vf=help")
-
-    # Make sure `pkgconf` can parse `mpv.pc` after the `inreplace`.
-    system "pkgconf", "--print-errors", "mpv"
   end
 end

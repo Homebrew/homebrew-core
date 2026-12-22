@@ -4,13 +4,17 @@ class UtilMacros < Formula
   url "https://xorg.freedesktop.org/archive/individual/util/util-macros-1.20.2.tar.xz"
   sha256 "9ac269eba24f672d7d7b3574e4be5f333d13f04a7712303b1821b2a51ac82e8e"
   license "MIT"
+  compatibility_version 1
 
   bottle do
     rebuild 1
+    manifest_sha256 "29fadaf36f9a7f3558e3c32c4300d8cb1724678397e87745dd14625b7663e382"
     sha256 cellar: :any_skip_relocation, all: "1667d87ebab1bae1e48e9ef068534059be1bc7398cea4a39de35cb850109bd79"
   end
 
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     args = %W[

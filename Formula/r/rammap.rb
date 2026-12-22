@@ -1,21 +1,37 @@
 class Rammap < Formula
   desc "Extensible and performant aligner and read mapper"
   homepage "https://github.com/jwanglab/rammap"
-  url "https://github.com/jwanglab/rammap/archive/refs/tags/v1.1.2.tar.gz"
-  sha256 "d6d349495da8fb26e50ce6408235a587a297f666063f01ca8ebf05439b47d33c"
   license "MIT"
   head "https://github.com/jwanglab/rammap.git", branch: "main"
 
+  stable do
+    url "https://github.com/jwanglab/rammap/archive/refs/tags/v1.3.0.tar.gz"
+    sha256 "9eae7f0eb07cbdb668cf2520e28dc49426070eceb5c3bf2e75e4efc89b078559"
+
+    patch do
+      url "https://github.com/jwanglab/rammap/commit/f6fecb920b429f77e7bab5c5d8a91116160f9247.patch?full_index=1"
+      sha256 "139ef59944fcbca6901c176545f29dd816d077c24f6ac4f50254074ecfbc3e1f"
+      type :backport
+      resolves "https://github.com/jwanglab/rammap/pull/21"
+    end
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3c230660b760455357ef639a9d5ed521cafca8f0d427b916b8c0420ab9f1a49c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "93df8805e393847485dedc6de1f8a0c0aa9bce162c486723e6dee92bb75e84e2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c004cc6781f948985fdda36982f013f9f9a7eb627c9151d08eb26715a6389482"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b1453cd0dbb877a0756061e58e84d6a07be60fd3ded457efb6e7ad33c9235287"
-    sha256 cellar: :any,                 arm64_linux:   "ca1ad43da63c59688c85dc0dface39ae63a40eec96a58c88cbb6c6ee997d1de6"
-    sha256 cellar: :any,                 x86_64_linux:  "2f08907e5d89e9a4b604d567606738528222893b05b51b6ff5a1bc58f03542a9"
+    manifest_sha256 "6231e4b87e6128c43ebdf7d8a73e5c0f544453b72039a138a7d75963681a1b3a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60bfce6230ee4b09a511cd4490bef964bf56af1ef3960d8eac6dc07d26fc9724"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "941c5cea66a87500b49bcb9ab39864dfa9ea9a5fce22082a212aaebdce5b4ab2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e1c433be4755339c637df59c0c6aa699af204fcba60f019a0864f27baf4bf94c"
+    sha256 cellar: :any,                 arm64_linux:       "368ad4399f2d5b14b00653269c47fe5b77e1338c210a0f37bdeba8f436234e8e"
+    sha256 cellar: :any,                 x86_64_linux:      "ef3ec6e1802affdbf0e6e874ed3f5551f83c6e4f3f07d3158a1ea9abffd8602a"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "rammap")
@@ -28,11 +44,13 @@ class Rammap < Formula
       seed = ((seed * 1_103_515_245) + 12_345) % (2**31)
       "ACGT"[(seed >> 16) % 4]
     end.join
-    (testpath/"ref.fa").write ">chr1\n#{reference.scan(/.{1,60}/).join("\n")}\n"
+    wrapped_reference = reference.scan(/.{1,60}/).join("\n")
+    (testpath/"ref.fa").write ">chr1\n#{wrapped_reference}\n"
 
     # A read lifted verbatim out of the reference, so it must align exactly.
     read = reference[300, 200]
-    (testpath/"reads.fq").write "@read1\n#{read}\n+\n#{"I" * read.length}\n"
+    quality = "I" * read.length
+    (testpath/"reads.fq").write "@read1\n#{read}\n+\n#{quality}\n"
 
     paf = shell_output("#{bin}/rammap -x map-ont ref.fa reads.fq 2>/dev/null")
     fields = paf.lines.first.chomp.split("\t")

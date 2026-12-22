@@ -1,52 +1,50 @@
 class Arturo < Formula
   desc "Simple, modern and portable programming language for efficient scripting"
   homepage "https://arturo-lang.io/"
-  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "408646496895753608ad9dc6ddfbfa25921c03c4c7356f2832a9a63f4a7dc351"
+  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.11.1.tar.gz"
+  sha256 "dbe6db93e58ae264e5b9636341a5674b27fba6ddf98925ab2a192d7744577d94"
   license "MIT"
 
+  # TODO: remove if undeprecated
+  livecheck do
+    url :stable
+  end
+
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "ebba8e3fbb4a744beaac399da9b1ffb8307a0804d7c05b7076fb785613b5d552"
-    sha256 cellar: :any,                 arm64_sequoia: "9341ba90985816c15c47bdcac2920389879773a50ef363041dc6f4ecee689fd0"
-    sha256 cellar: :any,                 arm64_sonoma:  "17408c0bbc0e822b990ecff5b09984217bbb759533c9583fa4cbe522126a370d"
-    sha256 cellar: :any,                 sonoma:        "1d3f1fda2e54e2a47a255e4da81b268e00cb004990957cc920bc83b5fb867c7d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1d022b862b9319ffddd133b8701fbc1d57c012288d0edb3a4d5481b53a3ec4f0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c0ca9d6b0315a3d4cd6ad14ab1b385a0cbc42d5eaa0cce0ec69241931bd2b864"
+    manifest_sha256 "2f55e91d36e26e765e19ed15155a72b1fe9ae3f0aa7eadb25f6530c12d10f97d"
+    sha256 cellar: :any, arm64_golden_gate: "a1ac9de1d0ba1effdc3365abb0cce7810ad63d31a3f626b369996aff62e55e9a"
+    sha256 cellar: :any, arm64_tahoe:       "4a497056b15217c8f5fc1c14be400927ddb4d05b40f2fd8196bf92db32a3b7b4"
+    sha256 cellar: :any, arm64_sequoia:     "316d298f30dd792a64da33b69e1397cad03802ec4b4007531f18fc2d7c04eb4a"
+    sha256 cellar: :any, arm64_linux:       "8c0eda019d4319aa71a6ddaf0110d27c2ea023a0dbcd959249f4559096da5c01"
+    sha256 cellar: :any, x86_64_linux:      "20c7b50fd0c6a13ddc5fe89c9a3d2d44e42c8c448dd21176c2d251a575eb9db4"
   end
 
   depends_on "nim" => :build
   depends_on "gmp"
   depends_on "mpfr"
-  depends_on "openssl@3"
-  depends_on "pcre2" => :no_linkage # accessed via dlsym
+
+  uses_from_macos "libffi"
 
   on_linux do
+    disable! date: "2027-11-13", because: "needs EOL `pcre`"
+
     depends_on "pkgconf" => :build
     depends_on "glib"
     depends_on "gtk+3"
     depends_on "libxcb"
+    depends_on "pcre" # https://github.com/arturo-lang/arturo/issues/2027
     depends_on "webkitgtk"
   end
 
+  deny_network_access!
+
   def install
-    # Remove bundled libraries
-    rm_r("src/deps")
-
-    # FIXME: Unbundle OpenSSL. Should find a way to do this upstream
-    inreplace "src/library/Net.nim",
-              /\{\.passL: "[^"]*(-lcrypto|libcrypto\.a)[^"]*"\.\}/,
-              "{.passL: \"-Wl,-rpath,#{formula_opt_lib("openssl@3")} -lssl -lcrypto\".}"
-
-    # Workaround to use pcre2 after patching `nimble`
-    inreplace "src/vm/values/custom/vregex.nim",
-              /\{\.passL: "[^"]*(-lpcre|libpcre\.a)[^"]*"\.\}/,
-              "{.passL: \"-Wl,-rpath,#{formula_opt_lib("pcre2")}\"}"
+    ENV["ARTURO_EXTRA"] = "-d:SYSTEM_LIBFFI -d:SYSTEM_PCRE"
 
     # Adjust installation path to homebrew one
     inreplace "build.nims", 'targetDir = getHomeDir()/".arturo"', "targetDir=\"#{prefix}\""
 
-    system "./build.nims", "--install", "--log"
+    system "./build.nims", "--install", "--log", "--ui", "--gmp"
   end
 
   test do

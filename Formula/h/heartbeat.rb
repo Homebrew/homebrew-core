@@ -2,21 +2,29 @@ class Heartbeat < Formula
   desc "Lightweight Shipper for Uptime Monitoring"
   homepage "https://www.elastic.co/beats/heartbeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.3",
-      revision: "05460763bc6067b3a4708bc80219092eba134988"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "de8ec4460f5fbc8a47a5d15daa80d3bf54dc07d5ff6cd162a0e460dcdeb73c6c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "99aa5ba785b24f8dbbfcfd3070cac2fa3378693421d58b723b17a7f322baa53c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "cba1ece0b75b981b2b411c4d9e5c915b05c2b8feb4d901113cde9895ca415d22"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "080a139c556a9fcbb28f8943edd1ff9cbb91c4bd1dbd06d6c0d61f8d86103433"
-    sha256 cellar: :any,                 x86_64_linux:  "3021e2a198421ea3f133c9803b20daac739a5e413bdc93258db964f70c6fabaa"
+    manifest_sha256 "857321f5aa7788dd5605dcec34289a27b0ae86c092b8e5d2fd5250a08e86ea3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4f3cc59c222c20a4015fe184a2c66726a71f4db149e6ecd59a7165dabc65d7b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5f7dda2651383abf7f93401296fb27e6882c87da6c163a60804f1c3270663c8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1bbc3f34d390cd520b45382473613f36e36581556e227d2fb71990adcc2858b9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "40c445f2804a3d8efde74dbe12b560c705639fb9852631310ef3f3bab0c742c2"
+    sha256 cellar: :any,                 x86_64_linux:      "830c6213467c9a90390460a77e1dbf90e758f9ae3fbab049f62eeaf6b71721bd"
   end
 
   depends_on "go" => :build
   depends_on "mage" => :build
+
+  # `test do` block runs a local TCP server for the monitor to check
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # remove non open source files

@@ -6,6 +6,7 @@ class Nftables < Formula
   url "https://www.netfilter.org/pub/nftables/nftables-1.1.7.tar.xz"
   sha256 "a6fbf060d8d4fff001517a2b94f356bb4366bfbf0ba366366f9d27cc38caa58f"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url "https://www.netfilter.org/projects/nftables/downloads.html"
@@ -13,12 +14,13 @@ class Nftables < Formula
   end
 
   bottle do
+    manifest_sha256 "4f91b957dc296753ea101efc178716d098e95573c040dd6fc18302122775ae99"
     sha256 arm64_linux:  "f4e88eb3601de61d4bc143f045de22842b58c7768b19cc5eedb6df38769382ad"
     sha256 x86_64_linux: "5dd3c91e659a0215036dea0d2d3a28e46811f71980fff946a06deea11d89ae3c"
   end
 
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "gmp"
   depends_on "jansson"
   depends_on "libedit"
@@ -27,6 +29,8 @@ class Nftables < Formula
   depends_on :linux
   depends_on "ncurses"
   depends_on "readline"
+
+  deny_network_access!
 
   def install
     venv = virtualenv_create(libexec, python3)

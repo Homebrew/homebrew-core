@@ -1,10 +1,9 @@
 class ApacheArrowAdbcGlib < Formula
   desc "GLib bindings for Apache Arrow ADBC"
   homepage "https://arrow.apache.org/adbc"
-  url "https://www.apache.org/dyn/closer.lua?path=arrow/apache-arrow-adbc-24/apache-arrow-adbc-24.tar.gz"
-  sha256 "2b4b420937f62f7ae56f46dbd6951a5e4ef0da43158080a58cb44cdd09a8b2e0"
+  url "https://www.apache.org/dyn/closer.lua?path=arrow/apache-arrow-adbc-25/apache-arrow-adbc-25.tar.gz"
+  sha256 "de2910f951eeb3c57d882e621a32d133580cc6b0ad01ac25056f4ac709b8b2c0"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/apache/arrow-adbc.git", branch: "main"
 
   livecheck do
@@ -12,12 +11,12 @@ class ApacheArrowAdbcGlib < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ebf8cbb9f09b50648c862485614c1cc7246f9fa52160e6313de72f26a544780e"
-    sha256 cellar: :any, arm64_sequoia: "42ab2cba36d98d42217d1f36f45077f845cfb679dae5df10cd429c686ee401fe"
-    sha256 cellar: :any, arm64_sonoma:  "db0d6e08d916b403fb14bb4cc9e179e1b2fd0235863f0a891b3578ad7cea9c96"
-    sha256 cellar: :any, sonoma:        "f03bf66a491f26b09091b00d3467757d61c3aa0008480658daa2acf99dd58e0c"
-    sha256               arm64_linux:   "6e3b697f7b04a341babea669604bbb025d36c4d7a81af7b1be72b3a0da67da9b"
-    sha256               x86_64_linux:  "fa5ecd0e58c97fc3b45f24c4072fdf609791746fadc56cd56874219a57bb78e3"
+    manifest_sha256 "9b48102c4e5e99e4ff0f7baa20af1ee66085ea14901a064fb9705c02b810cb0c"
+    sha256 cellar: :any, arm64_golden_gate: "fdc7e4a6a2e4e5c3187670fb2ae110163149cf8efbcf791bd5f3fd20d7c3ecf7"
+    sha256 cellar: :any, arm64_tahoe:       "3f6a7b829577c7f5a814971190bad4dbf806c4bb38ac9f007ae3134f06de0fe0"
+    sha256 cellar: :any, arm64_sequoia:     "35f137b7227b159b726828a56f517fd722a23075dd2404086677b7f1e3d58b59"
+    sha256 cellar: :any, arm64_linux:       "acd88f4875d03bf090a232e0b489e6110d0e0520bc4a8d676cfc1f1068dc8c81"
+    sha256 cellar: :any, x86_64_linux:      "9d47877852c9a603cc0bcaa8b8459da9c5571fbea9ac6980f601d159cdb76a02"
   end
 
   depends_on "gobject-introspection" => :build
@@ -27,6 +26,8 @@ class ApacheArrowAdbcGlib < Formula
   depends_on "apache-arrow-adbc"
   depends_on "apache-arrow-glib"
   depends_on "glib"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "glib", *std_meson_args

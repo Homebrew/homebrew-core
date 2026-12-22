@@ -1,10 +1,11 @@
 class Postgis < Formula
   desc "Adds support for geographic objects to PostgreSQL"
   homepage "https://postgis.net/"
-  url "https://download.osgeo.org/postgis/source/postgis-3.6.4.tar.gz"
-  sha256 "ed8dc6679f1e06f7b113592b04cde2a7e00f1b1e681294c8ca2204058990cec6"
+  url "https://download.osgeo.org/postgis/source/postgis-3.7.0.tar.gz"
+  sha256 "832bbf50f2b6f57fab053bc9676b3bfe641e5bf966cdcb28c7926f8d4b3c5e04"
   license "GPL-2.0-or-later"
-  compatibility_version 1
+  revision 1
+  compatibility_version 2
 
   livecheck do
     url "https://download.osgeo.org/postgis/source/"
@@ -12,12 +13,12 @@ class Postgis < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "637de6faada08ae27145297d3d94d630e171d90bb8d67620713e58bfb593589e"
-    sha256 cellar: :any, arm64_sequoia: "bf6dd20ac38e4d74c8375a5201918ee3ef4e63e0d855a76f82bebae731b78424"
-    sha256 cellar: :any, arm64_sonoma:  "787dc636eb2c94e894b13149e8b3f44104abdea3f7c7df84ddc1888871465e29"
-    sha256 cellar: :any, sonoma:        "4521f98cd466216438b9c75d4ff227cbc487ea9b302b19f06824d7747378d2f4"
-    sha256 cellar: :any, arm64_linux:   "036c0694f6d771035e2bcd2429d94f8e3017fef7b9e69faf80643c29fe66003d"
-    sha256 cellar: :any, x86_64_linux:  "97abab90cc0c00d566d74927e13d47987831972a91864f285d20c95586419f76"
+    manifest_sha256 "62437290b5403daaffe51635a94790c52fadf5dedca6cfcf7d90d2b1b559b6dc"
+    sha256 cellar: :any, arm64_golden_gate: "2f1b9274adde3ae5b09e919d926aa7b62a18c328818fc6462da83aa775dcb400"
+    sha256 cellar: :any, arm64_tahoe:       "4f77712e7ce00b697325f79378c905070cad295fc0cc41695f3b542712719ea9"
+    sha256 cellar: :any, arm64_sequoia:     "3e0e225813f837b098e9b4886df6e83967306a0b73d77d08213071dfd5bc3011"
+    sha256 cellar: :any, arm64_linux:       "820375324dab8f12786ebb1973563d866611384f1958b00241a2ac0506803f81"
+    sha256 cellar: :any, x86_64_linux:      "d903bee5848976f685fa56e942acbb1b6b264f7cad4645c0fb955a849a580873"
   end
 
   head do
@@ -29,12 +30,13 @@ class Postgis < Formula
   end
 
   depends_on "pkgconf" => :build
-  depends_on "postgresql@17" => [:build, :test]
   depends_on "postgresql@18" => [:build, :test]
+  depends_on "postgresql@19" => [:build, :test]
 
   depends_on "gdal"
   depends_on "geos"
-  depends_on "icu4c@78"
+  depends_on "gmp"
+  depends_on "icu4c@79"
   depends_on "json-c"
   depends_on "libpq"
   depends_on "libxml2"
@@ -50,9 +52,10 @@ class Postgis < Formula
   end
 
   def postgresqls
-    deps.filter_map { |dep| dep.to_formula if dep.name.start_with?("postgresql@") }
-        .sort_by(&:version)
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
+
+  allow_network_access! :test
 
   def install
     odie "Too many postgresql dependencies!" if postgresqls.count > 2
@@ -90,9 +93,9 @@ class Postgis < Formula
         system "make", "install", "bindir=#{bin}",
                                   "docdir=#{doc}",
                                   "mandir=#{man}",
-                                  "pkglibdir=#{lib/postgresql.name}",
-                                  "datadir=#{share/postgresql.name}",
-                                  "PG_SHAREDIR=#{share/postgresql.name}"
+                                  "pkglibdir=#{lib}/#{postgresql.name}",
+                                  "datadir=#{share}/#{postgresql.name}",
+                                  "PG_SHAREDIR=#{share}/#{postgresql.name}"
       end
 
       rm(bin/"postgres")
@@ -145,7 +148,7 @@ class Postgis < Formula
 
     result = shell_output("#{bin}/shp2pgsql #{testpath}/brew.shp")
     assert_match "Point", result
-    assert_match "AddGeometryColumn", result
+    assert_match "geometry(POINTZM,0)", result
 
     postgresqls.each do |postgresql|
       pg_version = postgresql.version.major
@@ -163,10 +166,11 @@ class Postgis < Formula
 
         shared_preload_libraries = 'postgis-3'
         port = #{port}
+        unix_socket_directories = '#{testpath}'
       CONF
       system pg_ctl, "start", "-D", datadir, "-l", testpath/"log-#{postgresql.name}"
       begin
-        system psql, "-p", port.to_s, "-c", "CREATE EXTENSION \"postgis\";", "postgres"
+        system psql, "-h", testpath, "-p", port.to_s, "-c", "CREATE EXTENSION \"postgis\";", "postgres"
       ensure
         system pg_ctl, "stop", "-D", datadir
       end

@@ -3,18 +3,18 @@ class Fwupd < Formula
 
   desc "Firmware update daemon"
   homepage "https://github.com/fwupd/fwupd"
-  url "https://github.com/fwupd/fwupd/releases/download/2.1.7/fwupd-2.1.7.tar.xz"
-  sha256 "472e9426f7a1b18fa9d199666c15482d4ee51ea35e916ca53bb3ca25919edb10"
+  url "https://github.com/fwupd/fwupd/releases/download/2.1.10/fwupd-2.1.10.tar.xz"
+  sha256 "cb23ab505cabaf616dacfc199f710f883329e8782ca3aa67548bdb7181d62fab"
   license "LGPL-2.1-or-later"
   head "https://github.com/fwupd/fwupd.git", branch: "main"
 
   bottle do
-    sha256 arm64_tahoe:   "2c13bbb68ba70e822eef84b8aa6e14de77cef14b300e339e36afaefa2045c3cc"
-    sha256 arm64_sequoia: "a734cb1f1e20c4ba1b1aad778f2f433b4c050a4e0bc6b6d63e0ea66296f00900"
-    sha256 arm64_sonoma:  "152453522babdd351986ef97f23a416e05c82f40b6fe26ceea1d7762ebccaf13"
-    sha256 sonoma:        "3fef4c9f1a7cdbc2adb5d4d3dc9ce8dce99bf1606ddbe083bee8f9fa3b409db9"
-    sha256 arm64_linux:   "5562a3a0da5f0f416a7343af282609493650de5d9ff6f68cd7dd5ce85e9f8c4b"
-    sha256 x86_64_linux:  "1173b922171ee90211fa684d1ee6eb66229036fb08369caed07fa83f2d6ed159"
+    manifest_sha256 "4332c817cb68e931a8c24554133ac0a61747b9b485aa48add36d9a3a4425d9d8"
+    sha256 arm64_golden_gate: "e4fd71b1c53999fdeb720ecc39a6c6d06da841691e41f09e06b9e8a6616c77bc"
+    sha256 arm64_tahoe:       "470ab3b92d3c0c6c6b8ff277b46822bcae2c84ce714a6c4176c253d2dd43656f"
+    sha256 arm64_sequoia:     "8a99217b06ab51d145bcb532bfeb3374b67d2f519600d87f9f461991f569db2d"
+    sha256 arm64_linux:       "2184942e0f6903c60ebfd088c6802b3bd09e6b76c204a9c23bc37149c64506ca"
+    sha256 x86_64_linux:      "603caafbe0b2addf42a46d63cb5a8156fb43f0ae3ed9e9f94b7180c3459e6e17"
   end
 
   depends_on "gettext" => :build # for msgfmt
@@ -22,7 +22,7 @@ class Fwupd < Formula
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "vala" => :build
 
   depends_on "glib"
@@ -56,9 +56,11 @@ class Fwupd < Formula
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
@@ -69,6 +71,7 @@ class Fwupd < Formula
       "-Dbuild=standalone", # this is used as PolicyKit is not available on macOS
       "-Dpython=#{python3}",
       "-Dsupported_build=enabled",
+      "-Dopenssl=disabled", # GnuTLS already provides crypto; avoid linking an indirect `openssl@4`
       "-Dplugin_modem_manager=disabled",
       "-Dplugin_uefi_capsule_splash=false",
       "-Dtests=false",

@@ -2,25 +2,32 @@ class Duckdb < Formula
   desc "Embeddable SQL OLAP Database Management System"
   homepage "https://www.duckdb.org"
   url "https://github.com/duckdb/duckdb.git",
-      tag:      "v1.5.5",
-      revision: "d8cdaa33fda8df955cc76ef58a280f68f4cd43fa"
+      tag:      "v2.0.1",
+      revision: "8d78114e90a53823803660bf821f6073ac87da8c"
   license "MIT"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ce2c29e9534404052072cfb6a3a01b384c00ad69484285fc0779e05acb1ff0b7"
-    sha256 cellar: :any, arm64_sequoia: "7749ce1d58110b2ac15690d2a6a0d95926e47f60206327ba92142a0dcb5d1a56"
-    sha256 cellar: :any, arm64_sonoma:  "696d9997a895034d76ce44d30a6d34df67b8c66d93857a4070f6a69ad587d46b"
-    sha256 cellar: :any, sonoma:        "685ef15e1586acbb115664c70b0203df61ef6eb31f8de9d3d66beeded7f07076"
-    sha256 cellar: :any, arm64_linux:   "7b90524dd811def9e3b26f707a2d018a2d0844720088129d8e7f2db25efb1ad2"
-    sha256 cellar: :any, x86_64_linux:  "6c046cb30353e8879f64066663a4515fb4d6975abc939bdcc9cea173a202ab3d"
+    manifest_sha256 "2d365093824b0abb4d053ffd9e099ef6738903e59d76f02a7e9e8abd7e75f139"
+    sha256 cellar: :any, arm64_golden_gate: "70366b6021757995ee977924d36a948b40dc748dfc1b53df5d6838dab38dfa6c"
+    sha256 cellar: :any, arm64_tahoe:       "4c20b4187aa6a6f0c85d31643cc5b96597a9f7cd7a48855d6f24641cb0b5ed86"
+    sha256 cellar: :any, arm64_sequoia:     "ca081c603065488f74c6f8de8d2c7f4a45a873171c8802bd9ef39a45c54da6e7"
+    sha256 cellar: :any, arm64_linux:       "f977eeccd9963a88f6f2d32333079fe0e6ab5ac5c3db76b09ec33738be9eb02f"
+    sha256 cellar: :any, x86_64_linux:      "a9abc43565b5294032b5dfc251ebad7d326d895aa86ad77cc74fddf5328b9ddd"
   end
 
   depends_on "cmake" => [:build, :test]
   uses_from_macos "python" => :build
 
+  deny_network_access!
+
   def install
-    args = %w[
+    # See https://github.com/duckdb/duckdb/blob/v2.0-cyanoptera/.github/workflows/OSX.yml#L24
+    args = %W[
+      -DOVERRIDE_GIT_DESCRIBE=v#{version}
       -DBUILD_EXTENSIONS='autocomplete;icu;parquet;json'
+      -DLINK_CORE_EXTENSIONS=1
+      -DDUCKDB_CAPABILITIES=httplib;loadable_extensions
       -DENABLE_EXTENSION_AUTOLOADING=1
       -DENABLE_EXTENSION_AUTOINSTALL=1
     ]
@@ -35,6 +42,19 @@ class Duckdb < Formula
   end
 
   test do
+    # a release build must report the tagged version, not a -dev build
+    assert_match "v#{version} ", shell_output("#{bin}/duckdb --version")
+    refute_match "-dev", shell_output("#{bin}/duckdb --version")
+
+    # the extensions named in BUILD_EXTENSIONS must be linked in, not merely built
+    linked_sql = "SELECT extension_name FROM duckdb_extensions() " \
+                 "WHERE install_mode = 'STATICALLY_LINKED' " \
+                 "AND extension_name IN ('autocomplete', 'icu', 'json', 'parquet') ORDER BY 1"
+    assert_equal "autocomplete\nicu\njson\nparquet\n",
+                 shell_output("#{bin}/duckdb -csv -noheader -c \"#{linked_sql}\"")
+    autocomplete_sql = "SELECT suggestion FROM sql_auto_complete('SEL')"
+    assert_match "SELECT", shell_output("#{bin}/duckdb -csv -noheader -c \"#{autocomplete_sql}\"")
+
     sql_commands = <<~SQL
       CREATE TABLE weather (temp INTEGER);
       INSERT INTO weather (temp) VALUES (40), (45), (50);
@@ -69,7 +89,7 @@ class Duckdb < Formula
     (testpath/"CMakeLists.txt").write <<~CMAKE
       cmake_minimum_required(VERSION 3.10)
       project(test_duckdb)
-      set(CMAKE_CXX_STANDARD 11)
+      set(CMAKE_CXX_STANDARD 17)
       find_package(DuckDB REQUIRED)
       add_executable(test test.cpp)
       target_link_libraries(test duckdb)

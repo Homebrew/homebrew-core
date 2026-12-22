@@ -1,8 +1,8 @@
 class Aqua < Formula
   desc "Declarative CLI Version manager"
   homepage "https://aquaproj.github.io/"
-  url "https://github.com/aquaproj/aqua/archive/refs/tags/v2.62.3.tar.gz"
-  sha256 "fceb5a55a9e8dc7996ed8b6cafbb463997c82ba44e07c39ffc5f0b8fa3f67417"
+  url "https://github.com/aquaproj/aqua/archive/refs/tags/v2.66.6.tar.gz"
+  sha256 "a28c26fbcf08369e87b5c75aa4ea2f9835f71b03fda60ccfb953799ee001e111"
   license "MIT"
   head "https://github.com/aquaproj/aqua.git", branch: "main"
 
@@ -15,15 +15,21 @@ class Aqua < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8fb23fb94fa385f14e61ca47bab5538293dbe9ddd8d1d022edc2fe2946be46aa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8fb23fb94fa385f14e61ca47bab5538293dbe9ddd8d1d022edc2fe2946be46aa"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8fb23fb94fa385f14e61ca47bab5538293dbe9ddd8d1d022edc2fe2946be46aa"
-    sha256 cellar: :any_skip_relocation, sonoma:        "017efd0c98534cd260d5eb6b277e69722688017aa17fced63b3a6da5beab8c23"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6a800cb77b7a76c37d0d0b6e8c2151cb41e300ad906f00d2ccbf774c25e3b5e8"
-    sha256 cellar: :any,                 x86_64_linux:  "3f37611acbe58ef2fc004b4dc4105610aa6c61c2257b86cf8ad2f1fb4cf1b433"
+    manifest_sha256 "838b4e3f15fb0c7b5c70e740fd4308a5763913f9168662bf1c86ac5c0c785689"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ec8db62f32bd3cc3f044ca9c5cbdde80078fe950dbe2212d0ae5870ca81ddb61"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec8db62f32bd3cc3f044ca9c5cbdde80078fe950dbe2212d0ae5870ca81ddb61"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec8db62f32bd3cc3f044ca9c5cbdde80078fe950dbe2212d0ae5870ca81ddb61"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d45fe56c600a0e3aa5d0c2d1624a76d5ddb2271fbfcd38cb03c8b8f10d373666"
+    sha256 cellar: :any,                 x86_64_linux:      "2e97285df34f231483f0c58eccd6fa1dd6fe4d05e557392182c8db7c4726ea5a"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/aqua"

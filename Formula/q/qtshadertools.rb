@@ -1,10 +1,9 @@
 class Qtshadertools < Formula
   desc "Provides tools for the cross-platform Qt shader pipeline"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtshadertools-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtshadertools-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtshadertools-everywhere-src-6.11.2.tar.xz"
-  sha256 "805046b8b7757665586890b375940047e874ae3ab00adb6d3f2b38fc6b200b1c"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtshadertools-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtshadertools-everywhere-src-6.12.1.tar.xz"
+  sha256 "f8c5b9c91eca0927198918c537d1b4d515f96dc9a3b178a88a1ff1d2f85c7877"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # qsb
@@ -13,7 +12,7 @@ class Qtshadertools < Formula
                "GPL-3.0-or-later" => { with: "Bison-exception-2.2" }] }, # bundled glslang
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtshadertools.git", branch: "dev"
 
   livecheck do
@@ -21,17 +20,20 @@ class Qtshadertools < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3d0bf5ce8ec69dc8c39acf4ed20556443d63dff8f67743cc6fa7b6e590dcfb4c"
-    sha256 cellar: :any, arm64_sequoia: "2ef6ac078dbc0fa9dcb90231d00430e70f72d20bd34b82745353e8fda2dd444a"
-    sha256 cellar: :any, arm64_sonoma:  "c2606bc42523b6ac8580674b0c3a648076224d1d184b95480cf251fe6ee8bbdb"
-    sha256 cellar: :any, arm64_linux:   "f2422660ec1184a399bb32f83a884813c0ad682261f4233f1bc30def5eaa5ecc"
-    sha256 cellar: :any, x86_64_linux:  "828192d5dcbc902079ab07c56c73b58defec955e7a83ee338a2457d416e5ffc0"
+    manifest_sha256 "dcf2e0372b6e511c4b87546d305fde6fbc028d25dd2f2fecc965630b5ef15177"
+    sha256 cellar: :any, arm64_golden_gate: "e560d52ecd3ddb6908dfe7261442dbb77302fb280f2947969fae207cf0c5700c"
+    sha256 cellar: :any, arm64_tahoe:       "cd6e7fef62ae754d1afbd6b712aebfd2d9c400e7a9e822bfeb0796d60fba8790"
+    sha256 cellar: :any, arm64_sequoia:     "298acbbcbe17d12a31031e116261bcbd1738a18501066430894bdeca48268ee9"
+    sha256 cellar: :any, arm64_linux:       "17d26b3d897364eeb2a5e49e7731fc6dfbe6edd8f08835eb6617632de9dd4282"
+    sha256 cellar: :any, x86_64_linux:      "5b65bb3a5172b7168f20f2515f644a14de56e3e7550996a8eae0f425bad68934"
   end
 
   depends_on "cmake" => :build
   depends_on "ninja" => :build
 
   depends_on "qtbase"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]

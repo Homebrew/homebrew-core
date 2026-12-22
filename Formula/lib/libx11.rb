@@ -1,18 +1,18 @@
 class Libx11 < Formula
   desc "X.Org: Core X11 protocol client library"
   homepage "https://www.x.org/"
-  url "https://xorg.freedesktop.org/archive/individual/lib/libX11-1.8.13.tar.gz"
-  sha256 "acf0e7cd7541110e6330ecb539441a2d53061f386ec7be6906dfde0de2598470"
+  url "https://xorg.freedesktop.org/archive/individual/lib/libX11-1.8.14.tar.gz"
+  sha256 "ebb8a58549ddde50aa2e742b3b256557f451053d173be8dbfc2e8ac078eee1d6"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    sha256 arm64_tahoe:   "cddc8c50c6140f0f64724e4f7c508fe7d26676b24cf7ae2b2527bf884a07a5ea"
-    sha256 arm64_sequoia: "1151df800309c229d23b41bdf27973d63619c423ce369164296af84b779482ce"
-    sha256 arm64_sonoma:  "5d5325771c9ba385b0dec12f257cdd8baf43491dd79c55e79d1d600a6ae4d7e7"
-    sha256 sonoma:        "32a48ce69d27f65034e12ecdf7053708dc88f6edc6c8c6c3b10ff471fbd056c5"
-    sha256 arm64_linux:   "affc9d4a098b828773661c5dfecb32f3e32c2f07701ce11e6495c64f189f2aa3"
-    sha256 x86_64_linux:  "d7b4f02a9f494cfe80106d3ec885233e06c1c34bbfdfff06a6548869d6844ab6"
+    manifest_sha256 "17c85282ea36cb762e3591741055defb134e3f9f5cfb17ec723043aff1314cf3"
+    sha256 arm64_golden_gate: "f16e804d426ea8b43df43c0a6207a106a342b35275e5c061ec8f89ad032140a1"
+    sha256 arm64_tahoe:       "38fbafb4e0ff48cf924f110e1e11442df06091298dfce50b82866dcb7355cb1b"
+    sha256 arm64_sequoia:     "fdc6503c67fb5814bf7de665629b8dbda0807eda7b07d3c2668807768b4ae103"
+    sha256 arm64_linux:       "4fee0a56737a4d2f402edaa3e4b762c45766790c2903899a9a062f3e081b8d19"
+    sha256 x86_64_linux:      "f45a8c9534486b9537d4be52ac32b0742f72d7faf485b99e0f089f07803be224"
   end
 
   depends_on "pkgconf" => :build
@@ -20,6 +20,8 @@ class Libx11 < Formula
   depends_on "xtrans" => :build
   depends_on "libxcb"
   depends_on "xorgproto"
+
+  deny_network_access!
 
   def install
     ENV.delete "LC_ALL"
@@ -31,7 +33,6 @@ class Libx11 < Formula
       --enable-unix-transport
       --enable-tcp-transport
       --enable-ipv6
-      --enable-loadable-i18n
       --enable-xthreads
       --enable-specs=no
     ]
@@ -44,8 +45,13 @@ class Libx11 < Formula
   test do
     (testpath/"test.c").write <<~C
       #include <X11/Xlib.h>
+      #include <locale.h>
       #include <stdio.h>
+
       int main() {
+        setlocale(LC_ALL, "");
+        printf("XSupportsLocale=%d", XSupportsLocale());
+
         Display* disp = XOpenDisplay(NULL);
         if (disp == NULL)
         {
@@ -74,6 +80,6 @@ class Libx11 < Formula
       }
     C
     system ENV.cc, "test.c", "-L#{lib}", "-lX11", "-o", "test", "-I#{include}"
-    system "./test"
+    assert_match "XSupportsLocale=1", shell_output("./test")
   end
 end

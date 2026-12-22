@@ -1,19 +1,17 @@
 class Libbsc < Formula
   desc "High performance block-sorting data compression library"
   homepage "http://libbsc.com"
-  url "https://github.com/IlyaGrebnov/libbsc/archive/refs/tags/v3.3.12.tar.gz"
-  sha256 "3d8eee9351468bdd3fb3bc28dda0e24cfc0332997eb0210ea7bd548d77c3d194"
+  url "https://github.com/IlyaGrebnov/libbsc/archive/refs/tags/v3.4.1.tar.gz"
+  sha256 "49c98200c0cf7bb942bc0313afb28c7a775f843532b2ced80bbf57ecae2090d4"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "854969cf0bcec5a2b0f200300dcb083612cb1d88aee5b22e192acde3460fbb2b"
-    sha256 cellar: :any,                 arm64_sequoia: "b0413bddefb5d23873e1b3ef62f0faa6d54b6c47bc317108f3df4f4fa1ab9ce5"
-    sha256 cellar: :any,                 arm64_sonoma:  "97a4a2cfdc8a9c65d0cfc5002dc652aea7dad01daf8fa3a11bfa662b5240c6ba"
-    sha256 cellar: :any,                 arm64_ventura: "72cabda9eb1df38246c1a7e42f8a1b3c6aa3b8f27e1122aa039db04929b0a7de"
-    sha256 cellar: :any,                 sonoma:        "b0fb4bcf12cb54f6457c48d6c3ab4140b1f0196ed1deb018633f013cb02121cf"
-    sha256 cellar: :any,                 ventura:       "85ebfb7e3ba754f0139d8e003957899adb23840cc977e2096b8d06c4e0c41061"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "823338cedcf64c6f7de67238c9e71f5117011b009167301069674aeaadeb1253"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a40d01db777bfa872f61fa03440755c8a5c13cca0002942b68f5f0c55e3f4215"
+    manifest_sha256 "3cfac7c10b4219dcc61df43ad9159b2793c86e8a124f4622f7d410d284908520"
+    sha256 cellar: :any, arm64_golden_gate: "cd5efed0dfa81b74813899fe7e035084c44d8e0fd22f3c92fff02af18d750502"
+    sha256 cellar: :any, arm64_tahoe:       "9d6a1f9492a19074c4e8432c0891dcae76d25d16ae92619fa090f541eaac6ee5"
+    sha256 cellar: :any, arm64_sequoia:     "b28efd13ee30d9d53649787fc3e7a0ee2dc683a1a716a3c407c004cc7bcee8cb"
+    sha256 cellar: :any, arm64_linux:       "2da1f787b6375037e4d3a463282a1ecb0f642fd56dd48f7a88ba3c623a20171a"
+    sha256 cellar: :any, x86_64_linux:      "2131ba885502308ea1c2ff5992a736638227d995d78314d02bbfe36daa72defa"
   end
 
   depends_on "cmake" => :build
@@ -23,6 +21,8 @@ class Libbsc < Formula
   end
 
   conflicts_with "bsc", because: "both install `bsc` binaries"
+
+  deny_network_access!
 
   def install
     args = %W[

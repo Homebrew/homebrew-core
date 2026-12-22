@@ -1,8 +1,8 @@
 class Regal < Formula
   desc "Linter and language server for Rego"
   homepage "https://www.openpolicyagent.org/projects/regal"
-  url "https://github.com/open-policy-agent/regal/archive/refs/tags/v0.42.0.tar.gz"
-  sha256 "804a38ed49279dc1e3b36c75d8e63ec0ee1659e3bd04feecd295eb142773f3dc"
+  url "https://github.com/open-policy-agent/regal/archive/refs/tags/v0.45.0.tar.gz"
+  sha256 "0035f12ba8e9fa7377bcfcdd2af42d0dd3632e9074cde5a7e152581def50e608"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/regal.git", branch: "main"
 
@@ -12,15 +12,21 @@ class Regal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0c3b3a774eee8cb9148a39a41693d86e8bc385323705d24178e151efa5bf754c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0c3b3a774eee8cb9148a39a41693d86e8bc385323705d24178e151efa5bf754c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0c3b3a774eee8cb9148a39a41693d86e8bc385323705d24178e151efa5bf754c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c4d780d582a04ed92c1a69f3dd0d1d725b8f39df68d0ce6ff62534f2b4c8d956"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d3709d0a40e2515380896683e2b5ae183449577186f396c38f9c2e5c4e0916e6"
-    sha256 cellar: :any,                 x86_64_linux:  "2d9f43a5147777b4ada27b821f34a035fd74732c3ebe5dd41301f07d81026efa"
+    manifest_sha256 "d700a2e2e126f297ec1a5d94ab10a32310f710191c2fd2ae79bdbfea0e9e47a9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8f16c116e876421e8035d98df307d28f42775f67da816d1a877a5200b4a5d67"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a8f16c116e876421e8035d98df307d28f42775f67da816d1a877a5200b4a5d67"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a8f16c116e876421e8035d98df307d28f42775f67da816d1a877a5200b4a5d67"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2eda6e6ed5c546b93ad43859d575a8b919af0c39c79c0abc81b3f64e7e40f582"
+    sha256 cellar: :any,                 x86_64_linux:      "52846cec1674e8c3865b8512649c47b615e242b884631fdf876d39458adf5f1e"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

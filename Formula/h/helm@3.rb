@@ -2,8 +2,8 @@ class HelmAT3 < Formula
   desc "Kubernetes package manager"
   homepage "https://helm.sh/"
   url "https://github.com/helm/helm.git",
-      tag:      "v3.21.4",
-      revision: "813176c51bb5c181dbbd7901298ddcc104cd3417"
+      tag:      "v3.22.2",
+      revision: "408a02119ceab973b89c93f17bd2b00400dc9ae5"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -13,17 +13,23 @@ class HelmAT3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4b7c49de425f9b2c8b27e3df46d6da0bb8bba3a47aebb1188a8f227207aed477"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a31582da7aad9da1e03192e1cc948318a8d9f3758392976039ef100a4accba88"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "448dfe5078993f9e5742d1bafa92d82bbf092ddb1a40d5e1bddbece447dc4429"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b78eb9577ffbdf00e782489756e7e8abe5b1cef0422c6b7ec5808b9eb7c465b9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2a7aad193b07224724dedf93044ba6d64de009350b635034578bec4325673122"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0bb90c5db86b0ff59818bc8e8b4acdcc08e7913d154af40782c63ab4be95a022"
+    manifest_sha256 "f154a42a56bc34e6dedfe856035342ba3510acd6e7f939a64a9f1d1c4dcda56c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af44901a4bbd902ce538127bd364f3d850b9b4c69380079a147ac19b1519d0a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "af447102c37545cf85cee86e13d3f0bc31d5c5fa95d30c977deaf65424a8c71c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5eacb53e46d6011e3b8559abbdfeaad95f1c5be6963aa60c5d3a88cc0008b0c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c282c5fe201a9833d168431e90ce6ecc4a4782d55c3f8b7c2b14fd531adcab53"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "92cdb21bff716af041b37125ca77edff53b7ce8bedb765d6841a1be026685200"
   end
 
   keg_only :versioned_formula
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "build"

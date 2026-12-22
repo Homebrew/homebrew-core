@@ -1,16 +1,15 @@
 class Qtremoteobjects < Formula
   desc "Provides APIs for inter-process communication"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtremoteobjects-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtremoteobjects-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtremoteobjects-everywhere-src-6.11.2.tar.xz"
-  sha256 "5e0c9681799ec2b1179a712506266fb01fb2491e94bd2dba942b72fdef797cfd"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtremoteobjects-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtremoteobjects-everywhere-src-6.12.1.tar.xz"
+  sha256 "be13ec1de1b9362a1112913871f390abb0bc85a61ff239eea3929264ace10ad8"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # repc
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtremoteobjects.git", branch: "dev"
 
   livecheck do
@@ -18,11 +17,12 @@ class Qtremoteobjects < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3fcdd058b6f8e52664c2bdca3a21afabcdf62ac036d0aaa42177757df72ed0ec"
-    sha256 cellar: :any, arm64_sequoia: "d9a0ecef48fb4c76fd8a0bb25855f898a184804e6a96a5dd0529fa1dbbc7d719"
-    sha256 cellar: :any, arm64_sonoma:  "fec40f51c4062962b2abfc79ab8e693adaad24676dc65de08c3326ffe109eb12"
-    sha256 cellar: :any, arm64_linux:   "b8c8be2aea7984c57f213b0df1e3631527103eb104706f24dccb72a4fa3048a6"
-    sha256 cellar: :any, x86_64_linux:  "1f0f7e176a94adda23db422c5572230fa259ce209b0952befae706b3078aaff4"
+    manifest_sha256 "b08a64ec85051646167479c4bb8d4870ddedf80bb35e0dc4be6abbd3dccdc473"
+    sha256 cellar: :any, arm64_golden_gate: "5cdcc2d60f7be5f4c6d844ca7624de629d8c4e4072c6b5bc07824d6e1aac8ff7"
+    sha256 cellar: :any, arm64_tahoe:       "209967fe020ec2547b9fb1a2d225357fa9c6cfc75ef457018a8b7eede79f40e3"
+    sha256 cellar: :any, arm64_sequoia:     "caac8487fc33e39a3e2e027c5f8252e394db4ad0220827246a202144699f7625"
+    sha256 cellar: :any, arm64_linux:       "154c44dc8a0062cd31b8123835d5a87d40996d331edbf3aa27520e4a5a498ab9"
+    sha256 cellar: :any, x86_64_linux:      "f58dedfc863fbca0876625dfcc77679339e3708edec4fdf7c92fbe424be81e43"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -33,6 +33,8 @@ class Qtremoteobjects < Formula
   depends_on "qtdeclarative"
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
@@ -85,7 +87,7 @@ class Qtremoteobjects < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

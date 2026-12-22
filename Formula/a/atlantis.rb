@@ -1,8 +1,8 @@
 class Atlantis < Formula
   desc "Terraform Pull Request Automation tool"
   homepage "https://www.runatlantis.io/"
-  url "https://github.com/runatlantis/atlantis/archive/refs/tags/v0.47.1.tar.gz"
-  sha256 "6bcf0bd15d333f52ccadb59c699af19e5cb6980485284aec55bbac093b7097b9"
+  url "https://github.com/runatlantis/atlantis/archive/refs/tags/v0.50.0.tar.gz"
+  sha256 "75f5b5b966bdfb94462c1d0c00b500d463e4499fa2ef9ce3fddbdca278a62b8c"
   license "Apache-2.0"
   head "https://github.com/runatlantis/atlantis.git", branch: "main"
 
@@ -12,16 +12,22 @@ class Atlantis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "10439ca68f408b4d43478d4433d81ef16b5bce7fb50e887c7d1da0dbc0e6cfce"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "10439ca68f408b4d43478d4433d81ef16b5bce7fb50e887c7d1da0dbc0e6cfce"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "10439ca68f408b4d43478d4433d81ef16b5bce7fb50e887c7d1da0dbc0e6cfce"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4f6e66753c46c5cfe6abb5ad097e46e10b4dfe775367b4e9ec0efdeca10cdca5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9e219f331d665bfaf0dc4239669e0f3cc42e62b42671c2862be36e1dc2354cac"
-    sha256 cellar: :any,                 x86_64_linux:  "00b695a46f8c263c41f71b38ffb7e98b17d7c059e04adae83a9f4318dabd815a"
+    manifest_sha256 "30e9a28dead940c0480481bf7118961ee607f048b75f605ede35eb01637777dd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a0321a58b6ea214d202c97c912590ccadc7c67af2b3aeee28767d93d8892b79"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a0321a58b6ea214d202c97c912590ccadc7c67af2b3aeee28767d93d8892b79"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a0321a58b6ea214d202c97c912590ccadc7c67af2b3aeee28767d93d8892b79"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7c86f4ef8fdefe4672b60a87ede6522772189cca17f8a2e4a3bb0273c006a349"
+    sha256 cellar: :any,                 x86_64_linux:      "08c7253baed2a6fc0ddc6ccf280022d891b570e785749f7e02fac51742a1db81"
   end
 
   depends_on "go" => :build
   depends_on "opentofu" => :test
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # The commit variable only displays 7 characters, so we can't use #{tap.user} or "Homebrew".
@@ -50,12 +56,11 @@ class Atlantis < Formula
       --default-tf-distribution opentofu
       --default-tf-version #{Formula["opentofu"].version}
     ]
-    pid = spawn(bin/"atlantis", "server", *args)
-    sleep 5
-    output = shell_output("curl -vk# 'http://localhost:#{port}/' 2>&1")
-    assert_match %r{HTTP/1.1 200 OK}m, output
-    assert_match "atlantis", output
-  ensure
-    Process.kill("TERM", pid)
+    with_test_process(bin/"atlantis", "server", *args) do
+      sleep 5
+      output = shell_output("curl -vk# 'http://localhost:#{port}/' 2>&1")
+      assert_match %r{HTTP/1.1 200 OK}m, output
+      assert_match "atlantis", output
+    end
   end
 end

@@ -1,10 +1,9 @@
 class Metaproxy < Formula
   desc "Z39.50 proxy and router utilizing Yaz toolkit"
   homepage "https://www.indexdata.com/resources/software/metaproxy/"
-  url "https://ftp.indexdata.com/pub/metaproxy/metaproxy-1.22.4.tar.gz"
-  sha256 "79bffb2786bfd7612dab9603bd69ab1505c6d04053db192e0cc9ef6a842450dc"
+  url "https://ftp.indexdata.com/pub/metaproxy/metaproxy-2.0.1.tar.gz"
+  sha256 "788e61cbada08b08de1876079dda05edf310c1070f15cf07ca451e6bdb02f999"
   license "GPL-2.0-or-later"
-  revision 1
 
   # The homepage doesn't link to the latest source file, so we have to check
   # the directory listing page directly.
@@ -14,12 +13,12 @@ class Metaproxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "bb7dd17aaa31d29f07e36c3c7c134664d0b98b934a062a32f44d1f5db56abc35"
-    sha256 cellar: :any, arm64_sequoia: "27c686d53c31b2fda02e4d5d78351e160273406f8331c602adaba37822104f7c"
-    sha256 cellar: :any, arm64_sonoma:  "6b8a78f19e896c498719dadc26d58585266601e940d232b7e59987088268936c"
-    sha256 cellar: :any, sonoma:        "ac288d2d87e77596277973174c86a02796f867c88a6cc0de3888b53a9f392194"
-    sha256 cellar: :any, arm64_linux:   "cd7c69ca1620a93dd5c124d59c417fa901b0d4daaf7b8519af03bfacf2bd76bb"
-    sha256 cellar: :any, x86_64_linux:  "dfd64eb44a115381c59b5ff0c81bf991a56fcb5dc2f93d2671543676271c53cc"
+    manifest_sha256 "9ca1e3d2a6c157f070ca67114d3358aaf877d1e3c825659c43fea95991dafd58"
+    sha256 cellar: :any, arm64_golden_gate: "8fdb1751af071772deb1a253d6878b4509413d76b3e34a3a573147f3801ec4cb"
+    sha256 cellar: :any, arm64_tahoe:       "e6c01f03a1891bab0fad854b06b745b41c234df432c239a8a35f12f57f6cc293"
+    sha256 cellar: :any, arm64_sequoia:     "71d76b643c07d85ae35e85baf84b69a1ce90c66a48528e0300393d71b2837db3"
+    sha256 cellar: :any, arm64_linux:       "b6c3c17c88fe388a3d88c476b8c6e47c7fbbb28284c468897284e1d6ac1041a7"
+    sha256 cellar: :any, x86_64_linux:      "27fcd769dd856fb267d22d1625028c60654bd63f34ebe047e99e934b3f3d172a"
   end
 
   depends_on "pkgconf" => :build
@@ -30,6 +29,8 @@ class Metaproxy < Formula
 
   uses_from_macos "libxml2"
   uses_from_macos "libxslt"
+
+  deny_network_access!
 
   def install
     # Match C++ standard in boost to avoid undefined symbols at runtime

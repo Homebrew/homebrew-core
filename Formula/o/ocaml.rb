@@ -11,10 +11,10 @@
 class Ocaml < Formula
   desc "General purpose programming language in the ML family"
   homepage "https://ocaml.org/"
-  url "https://caml.inria.fr/pub/distrib/ocaml-5.5/ocaml-5.5.0.tar.xz"
-  sha256 "fcc6ae665d1ec51d52510eaac7834a86a9806bf5a258bb7cca78733fccf015ba"
+  url "https://caml.inria.fr/pub/distrib/ocaml-5.5/ocaml-5.5.2.tar.xz"
+  sha256 "5503e1baad8b625da35f1fe71d47558014fa36253ae5f1a22cc3a18fab041e0d"
   license "LGPL-2.1-only" => { with: "OCaml-LGPL-linking-exception" }
-  compatibility_version 3
+  compatibility_version 5
   head "https://github.com/ocaml/ocaml.git", branch: "trunk"
 
   livecheck do
@@ -23,17 +23,19 @@ class Ocaml < Formula
   end
 
   bottle do
-    sha256               arm64_tahoe:   "0d48c3078a778fa1de69bfedb7f7696001812add764554d64ead0e8d69206ad9"
-    sha256               arm64_sequoia: "f52b904227f30bc0e67d333f15cd3e6d85e8620c8313ec6d5c435607e9aeb01c"
-    sha256               arm64_sonoma:  "2204aec877a5b2f408bb9b405f34f5d026692f25fc3aad8b0a3df4a5c6a25aa3"
-    sha256 cellar: :any, sonoma:        "c244bd048371c9cccdf514d2aae303094afeac614fce66f626e8b1957d13a7aa"
-    sha256               arm64_linux:   "8727fddf919b9fc6d179ac761d8c24173345d6398901424c23fbdd431733488e"
-    sha256               x86_64_linux:  "2c5dbf3005114fde4cfc7da70edd3f8ef79ae47f10a8cac617582a10b87f406c"
+    manifest_sha256 "2cfbe4438cc5e3fb198fdcab90e81fa17e1874a97ef6d373819a0384ebecef43"
+    sha256 arm64_golden_gate: "70d202877721d3441f384974a537bfb4b9291ee23e0a8ed3fb7a00257ee824ac"
+    sha256 arm64_tahoe:       "2d6b73c411a5a5658f846cd549f909f73a07a9b14afd37be56a9dd20bf552dce"
+    sha256 arm64_sequoia:     "f7b18f86268ea9883f0ac60683ff31cdb71dcdfcde82712e452c3fcd6eb0b7ec"
+    sha256 arm64_linux:       "8d5275c343fc5db6fe871d89d327e7d5cc428045fb551667278dc1502fb2f285"
+    sha256 x86_64_linux:      "d5fc5d78c1399ff84f64d921a5e64bfa3ebb0879094a556f36874b97d8e2eb73"
   end
 
   # The ocaml compilers embed prefix information in weird ways that the default
   # brew detection doesn't find, and so needs to be explicitly blocked.
   pour_bottle? only_if: :default_prefix
+
+  deny_network_access!
 
   def install
     ENV.deparallelize # Builds are not parallel-safe, esp. with many cores

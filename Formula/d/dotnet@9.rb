@@ -2,8 +2,8 @@ class DotnetAT9 < Formula
   desc ".NET Core"
   homepage "https://dotnet.microsoft.com/"
   # Source-build tag announced at https://github.com/dotnet/source-build/discussions
-  url "https://github.com/dotnet/dotnet/archive/refs/tags/v9.0.120.tar.gz"
-  sha256 "8275eda8c700ad9faefc06ea30ae9bc01ba48871002a1f4b0e2108c0044a0443"
+  url "https://github.com/dotnet/dotnet/archive/refs/tags/v9.0.124.tar.gz"
+  sha256 "fd055e20d087763e500538af70742f8f9d4c61395b38eca5c0ebf76722232a9c"
   license "MIT"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class DotnetAT9 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8c812e21497acd707f6fd9d22fbc63f3c03a3c725f0bf7549621150af22d468d"
-    sha256 cellar: :any, arm64_sequoia: "97631ed7e45e975b7570d80d5b8d71a02a01bf2a931b771d776e408861bff9f7"
-    sha256 cellar: :any, arm64_sonoma:  "5b426feef767c5db6294a42f62b3a9f4ad7713c93da43373422e2d216a0df18b"
-    sha256 cellar: :any, sonoma:        "b1fbfd5907ee05937ba68dbfc8fe2a2bf4c591351d6806f9fa419a4678f60860"
-    sha256 cellar: :any, arm64_linux:   "f113dc7714aa22109fe2a5f1e8f3fc7244214ed317fcad39accd7e2f6d32fd39"
-    sha256               x86_64_linux:  "a6780b3e2e1aab65a0da2b6cba25730846bfdc53bf0e440f52d7b7430c7ae220"
+    manifest_sha256 "b17e44d76ccba2d4710e4b88aa9d9c749d1cd96d7008c3b3370a0c6c809b4c62"
+    sha256 cellar: :any, arm64_golden_gate: "b249703853d4c677f043266c011e74505636f5ffc514a43ead1af950a983c9b6"
+    sha256 cellar: :any, arm64_tahoe:       "3c14a61a78d45081ec616cb4fa9581fea01d04b0697bcd4d3196ad6737c77dd3"
+    sha256 cellar: :any, arm64_sequoia:     "7547d7e1c6dcdfd4f1fa244311a65b303e511f850aca253619b26a1bb08d4d9c"
+    sha256 cellar: :any, arm64_linux:       "78f511e71aaaef61dfcdf9fbb53e4a5ca1969366e0bd1aa30cb49760c168f86d"
+    sha256 cellar: :any, x86_64_linux:      "47ea0987fb773cd29c3047a84c46f704e8400574d5e198dd29405a7bcc8ceebd"
   end
 
   keg_only :versioned_formula
@@ -31,7 +31,7 @@ class DotnetAT9 < Formula
   depends_on "pkgconf" => :build
   depends_on "rapidjson" => :build
   depends_on "brotli"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "openssl@3"
 
   uses_from_macos "python" => :build
@@ -57,12 +57,33 @@ class DotnetAT9 < Formula
   end
 
   resource "release.json" do
-    url "https://github.com/dotnet/dotnet/releases/download/v9.0.120/release.json"
-    sha256 "2597bef4676920737b879b1798465af3fd752747aef7d872b20c2d1707e3ce64"
+    url "https://github.com/dotnet/dotnet/releases/download/v9.0.124/release.json"
+    sha256 "3cfe914c6ff85c834ba6839a5490dabe361c2122b6ec357a51fbfb9c937a21b6"
 
     livecheck do
       formula :parent
     end
+  end
+
+  # Test to avoid uploading broken Intel Sonoma bottle which has stack overflow on restore.
+  # See https://github.com/Homebrew/homebrew-core/issues/197546
+  resource "docfx", :test do
+    url "https://github.com/dotnet/docfx/archive/refs/tags/v2.78.4.tar.gz"
+    sha256 "255f71f4a6fc7b9ffd0c598d0eba11630dc01262f1fa45ec4f1794508f7033cf"
+  end
+
+  # Test verifies `dotnet restore` which downloads dependencies
+  allow_network_access! :test
+
+  def fetch
+    ENV.append_path "LD_LIBRARY_PATH", dep("icu4c").opt_lib if OS.linux?
+    # Avoid a possible race in telemetry data writing/reading/removing during build
+    ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
+
+    system "./prep-source-build.sh"
+    return unless OS.mac?
+
+    system ".dotnet/dotnet", "restore", "src/msbuild/src/MSBuild/MSBuild.csproj", "-maxcpucount:1"
   end
 
   def install
@@ -80,43 +101,75 @@ class DotnetAT9 < Formula
     ENV["CLR_CC"] = which(ENV.cc)
     ENV["CLR_CXX"] = which(ENV.cxx)
 
+    # Avoid a possible race in telemetry data writing/reading/removing during build
+    ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
+
     if OS.mac?
       # Need GNU grep (Perl regexp support) to use release manifest rather than git repo
-      ENV.prepend_path "PATH", Formula["grep"].libexec/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("grep")/"gnubin"
 
       # Avoid mixing CLT and Xcode.app when building CoreCLR component which can
       # cause undefined symbols, e.g. __swift_FORCE_LOAD_$_swift_Builtin_float
       ENV["SDKROOT"] = MacOS.sdk_for_formula(self).path
-    else
-      icu4c_dep = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-      ENV.append_path "LD_LIBRARY_PATH", icu4c_dep.to_formula.opt_lib
 
-      # Work around build script getting stuck when running shutdown command on Linux
-      # Ref: https://github.com/dotnet/source-build/discussions/3105#discussioncomment-4373142
-      inreplace "build.sh", '"$CLI_ROOT/dotnet" build-server shutdown', ""
-      inreplace "repo-projects/Directory.Build.targets",
-                '"$(DotnetTool) build-server shutdown --vbcscompiler"',
-                '"true"'
+      # Deparallelize to avoid bootstrap Roslyn crashes.
+      ENV.deparallelize
+    else
+      ENV.append_path "LD_LIBRARY_PATH", dep("icu4c").opt_lib
     end
 
-    args = %w[
-      --clean-while-building
-      --release-manifest release.json
-      --source-build
-      --with-system-libs brotli+libunwind+rapidjson+zlib
-    ]
+    # Work around the bootstrap SDK failing when it shuts down build servers
+    # Ref: https://github.com/dotnet/source-build/discussions/3105#discussioncomment-4373142
+    inreplace "build.sh", '"$CLI_ROOT/dotnet" build-server shutdown', ""
+    inreplace "repo-projects/Directory.Build.targets",
+              '"$(DotnetTool) build-server shutdown --vbcscompiler"',
+              '"true"'
 
-    system "./prep-source-build.sh"
+    if OS.mac?
+      # MSBuild hardcodes `/tmp` for its sockets, which the build sandbox denies, so prefer a short `TMPDIR`.
+      # Below 38 characters, even its longest socket name (66) fits macOS's 103-byte socket path limit.
+      # https://github.com/Homebrew/brew/issues/23934
+      inreplace "src/msbuild/src/Shared/NamedPipeUtil.cs",
+                'Path.Combine("/tmp", pipeName)',
+                'Path.Combine(Path.GetTempPath().Length < 38 ? Path.GetTempPath() : "/tmp", pipeName)'
+      # Avoid worker nodes, which the unpatched bootstrap MSBuild cannot reach
+      system ".dotnet/dotnet", "build", "src/msbuild/src/MSBuild/MSBuild.csproj", "--configuration", "Release",
+             "--no-restore", "-maxcpucount:1"
+      # Replace the bootstrap SDK's MSBuild with the patched one
+      cp Dir["src/msbuild/artifacts/bin/MSBuild/Release/net*/{MSBuild,Microsoft.Build*}.dll"],
+         Dir[".dotnet/sdk/*"].first
+      # `build.sh` builds MSBuild again into the same directory
+      rm_r "src/msbuild/artifacts"
+      # The sandbox also denies the Roslyn compiler server's `/tmp` socket, so compile without it
+      ENV["UseSharedCompilation"] = "false"
+    end
+
     # We unset "CI" environment variable to work around aspire build failure
     # error MSB4057: The target "GitInfo" does not exist in the project.
     # Ref: https://github.com/Homebrew/homebrew-core/pull/154584#issuecomment-1815575483
     with_env(CI: nil) do
-      system "./build.sh", *args
+      system "./build.sh", "--clean-while-building",
+                           "--release-manifest", "release.json",
+                           "--source-build",
+                           "--with-system-libs", "brotli+libunwind+rapidjson+zlib"
     end
 
     libexec.mkpath
     tarball = buildpath.glob("artifacts/*/Release/dotnet-sdk-*.tar.gz").first
     system "tar", "--extract", "--file", tarball, "--directory", libexec
+
+    if OS.linux?
+      # Source-only builds default `KeepNativeSymbols` to true, so the native
+      # binaries keep their DWARF. That leaves build paths in the binaries and
+      # adds hundreds of MB to the x86_64 bottle. Upstream asks packagers to
+      # strip downstream rather than flip that switch, see
+      # https://github.com/dotnet/source-build/blob/main/Documentation/debugging-support.md
+      # `--strip-debug` keeps `.symtab`, so native frames still symbolise, and
+      # unlike an `--only-keep-debug` split it leaves no `.dbg` files behind.
+      native_binaries = libexec.glob("**/*").select { |path| path.file? && path.elf? }
+      system "strip", "--strip-debug", "--preserve-dates", *native_binaries
+    end
+
     doc.install libexec.glob("*.txt")
     (bin/"dotnet").write_env_script libexec/"dotnet", DOTNET_ROOT: libexec
 
@@ -174,12 +227,6 @@ class DotnetAT9 < Formula
     output = shell_output("#{bin}/dotnet run --framework #{target_framework} #{testpath}/test.dll a b c")
     assert_equal "#{testpath}/test.dll,a,b,c\n", output
 
-    # Test to avoid uploading broken Intel Sonoma bottle which has stack overflow on restore.
-    # See https://github.com/Homebrew/homebrew-core/issues/197546
-    resource "docfx" do
-      url "https://github.com/dotnet/docfx/archive/refs/tags/v2.78.4.tar.gz"
-      sha256 "255f71f4a6fc7b9ffd0c598d0eba11630dc01262f1fa45ec4f1794508f7033cf"
-    end
     resource("docfx").stage do
       system bin/"dotnet", "restore", "src/docfx", "--disable-build-servers", "--no-cache"
     end

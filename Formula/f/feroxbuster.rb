@@ -1,27 +1,37 @@
 class Feroxbuster < Formula
   desc "Fast, simple, recursive content discovery tool written in Rust"
   homepage "https://epi052.github.io/feroxbuster"
-  url "https://github.com/epi052/feroxbuster/archive/refs/tags/v2.13.1.tar.gz"
-  sha256 "6f1f3466319ea5485b9d6f05000718c6ccbe1210c1cea7b2af83a5343d068a23"
+  url "https://github.com/epi052/feroxbuster/archive/refs/tags/v2.14.0.tar.gz"
+  sha256 "1d6cc31d5ce3bd21e8b58ef32ac5745f6684682278be4b905b229cf49990887d"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cf3d55e45eb9afabc85f7c67eae77c6709d1fc4a8185778623123a80122c6c28"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7ab47077afdd89da24c43701285b8c72907793e5f8c37c45937d658477468b78"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "48a383c603dd30adc6c913746686c4e7ffa734b7a5891e0fa26ec70a7e3d763a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "71c0e2331a9c2181491888c1bc1c76aadd6ee454fea4c872115ae661ea2abd19"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2352ef2c7a4f221b5ab323274e35ff40793ec3d787a0daf8744637645b7467f7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "20afd4144eff9917898c9708e1073c071c27a5a8b4dfff6ba65f211b86862c9c"
+    manifest_sha256 "debce3470f883b049bce6eaab802a31b6415caaec36403433159efbb205faf2c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d10158ff551d838481f26ef80f5a90ae643340bf6968d96b57adc62b06f9e0b0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e7cad76ca6438ee744b26fb8b18506e5b95dfeb4430894adad724394a591d80f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11cbc814e32b12539004720dc865b62ac5a0c8b1fafee4c25859982854ff60a8"
+    sha256 cellar: :any,                 arm64_linux:       "98567bbf9e7e3270c17725118dfb798cc6d5ed5289a4d0f30a79357c3c3085ff"
+    sha256 cellar: :any,                 x86_64_linux:      "237326dc35e6a5f99dbfea3493222d7170f67be93a5d5e619b7bbe05109d3051"
   end
 
+  depends_on "openssl@4" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "miniserve" => :test
-  depends_on "openssl@3"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
 
     system "cargo", "install", *std_cargo_args
 
@@ -41,14 +51,9 @@ class Feroxbuster < Formula
     (testpath/"web/b.txt").write "b"
 
     port = free_port
-    pid = spawn "miniserve", testpath/"web", "-i", "127.0.0.1", "--port", port.to_s
-    sleep 1
-
-    begin
-      exec bin/"feroxbuster", "-q", "-w", testpath/"wordlist", "-u", "http://127.0.0.1:#{port}"
-    ensure
-      Process.kill("SIGINT", pid)
-      Process.wait(pid)
+    with_test_process("miniserve", testpath/"web", "-i", "127.0.0.1", "--port", port.to_s, signal: "INT") do
+      sleep 1
+      system bin/"feroxbuster", "-q", "-w", testpath/"wordlist", "-u", "http://127.0.0.1:#{port}"
     end
   end
 end

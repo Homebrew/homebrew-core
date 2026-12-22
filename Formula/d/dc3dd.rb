@@ -6,23 +6,27 @@ class Dc3dd < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 arm64_tahoe:    "1319a1907495f80e22c8e4047ff2a3764821774313b674853ac89f0f95159c1d"
-    sha256 arm64_sequoia:  "1cdfecc59688663ad056a3dc3db19a87d5e7c6356f9f88c33695126b0270639c"
-    sha256 arm64_sonoma:   "31e4adf9ec3c885a693cc149e6319e6ca2b4e8af140a4b72c6a537196daa2e21"
-    sha256 arm64_ventura:  "e0f138b256f063d582d624d041ff18933e3cdec9921cbea06b4500f766a6a2cf"
-    sha256 arm64_monterey: "f77cd62b64d5ae2680254fd0568f82a5cc86afe8340d9cf523b54e88c9ad1f26"
-    sha256 arm64_big_sur:  "a4f247d8b8f6f68e697c325989fd79d1c019e7d8babcbd48d0327480a676c43b"
-    sha256 sonoma:         "45804b97f88239ae78085257aee9c32a397e183d8f83035cd84d0a8fb4d2aa66"
-    sha256 ventura:        "f65cccfafa99f62c687eb87c64cfdb3492f8050e86a268045d73f53f5c5dfe97"
-    sha256 monterey:       "b8270f518be57090a150e2d78048b8f2e6a81e16092007e48bef6e5e567a4cf3"
-    sha256 big_sur:        "f61a5f9196c0c30c9087d92b22522db1c344137406a3272381add30d49c9621f"
-    sha256 arm64_linux:    "f56498b96fad1eb7f15ad686bf19360f92844322299627e0e20c57c3a5d5c219"
-    sha256 x86_64_linux:   "bdaae1ff1efcea3319dbf1e84f68c1d51a1b12e8a8eae4c13f2e2069084051c7"
+    manifest_sha256 "43012bca24051c0d3cc081cc286709ecbe7bbb8864bcbe7df023989a849acc5f"
+    sha256 arm64_golden_gate: "1eb7d3bb6ae27ce011432edd46a3f69a0facd4d93e0b87208bb5acfca5c7c173"
+    sha256 arm64_tahoe:       "1319a1907495f80e22c8e4047ff2a3764821774313b674853ac89f0f95159c1d"
+    sha256 arm64_sequoia:     "1cdfecc59688663ad056a3dc3db19a87d5e7c6356f9f88c33695126b0270639c"
+    sha256 arm64_sonoma:      "31e4adf9ec3c885a693cc149e6319e6ca2b4e8af140a4b72c6a537196daa2e21"
+    sha256 arm64_ventura:     "e0f138b256f063d582d624d041ff18933e3cdec9921cbea06b4500f766a6a2cf"
+    sha256 arm64_monterey:    "f77cd62b64d5ae2680254fd0568f82a5cc86afe8340d9cf523b54e88c9ad1f26"
+    sha256 arm64_big_sur:     "a4f247d8b8f6f68e697c325989fd79d1c019e7d8babcbd48d0327480a676c43b"
+    sha256 sonoma:            "45804b97f88239ae78085257aee9c32a397e183d8f83035cd84d0a8fb4d2aa66"
+    sha256 ventura:           "f65cccfafa99f62c687eb87c64cfdb3492f8050e86a268045d73f53f5c5dfe97"
+    sha256 monterey:          "b8270f518be57090a150e2d78048b8f2e6a81e16092007e48bef6e5e567a4cf3"
+    sha256 big_sur:           "f61a5f9196c0c30c9087d92b22522db1c344137406a3272381add30d49c9621f"
+    sha256 arm64_linux:       "f56498b96fad1eb7f15ad686bf19360f92844322299627e0e20c57c3a5d5c219"
+    sha256 x86_64_linux:      "bdaae1ff1efcea3319dbf1e84f68c1d51a1b12e8a8eae4c13f2e2069084051c7"
   end
 
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     # Fix to error: call to undeclared function 'strtod_l';

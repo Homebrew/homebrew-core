@@ -1,8 +1,8 @@
 class Gtksourceview5 < Formula
   desc "Text view with syntax, undo/redo, and text marks"
   homepage "https://projects.gnome.org/gtksourceview/"
-  url "https://download.gnome.org/sources/gtksourceview/5.20/gtksourceview-5.20.0.tar.xz"
-  sha256 "e38bcd23f52b86eadf0fe4d8bde698e3a8ca102322b8b4cf1a51ac294a448c1b"
+  url "https://download.gnome.org/sources/gtksourceview/5.22/gtksourceview-5.22.1.tar.xz"
+  sha256 "b06b636c44e6bd6381ba7f9f737953492b1ef493ab2b18985426192001bcc2b3"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Gtksourceview5 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "70a17179abf784dd6c8d713c0c982d692c07d91f05b90fca64cc07c1881dd8e9"
-    sha256 arm64_sequoia: "405e52ea93ca006b2e0da8976f7f5fd3f434acc2449928221989f55e37d87dd7"
-    sha256 arm64_sonoma:  "7675dfa3f0a4c7659e71cf2fb6db2b71b513a2264f90eae0fd805706b4bd1006"
-    sha256 sonoma:        "f8ad540c64c2c6915b6dccec298abb7ad268cebd06f9e1b7e2fd9e35c76a7108"
-    sha256 arm64_linux:   "efb6484056b6b7aa19f09590fd73304dea43bbd5ca1183f2e2f44cf59ce3a2b6"
-    sha256 x86_64_linux:  "3cd0683c7d6775ae957e80bca3e6bb8081271904b9395d614ae6b3d5870698aa"
+    manifest_sha256 "b68dd1fae4882654a07f55915fdc4f6f5f25b933527f19147c63ef8e216e8351"
+    sha256 arm64_golden_gate: "900b0deda90b07bc66a48f4eab09e282e8530683d6c4c647de899e3b6040d2e1"
+    sha256 arm64_tahoe:       "fbc78894c07aded9acb5ac546c06cf614db97f35d8dadd6a5f122f55efe8f50e"
+    sha256 arm64_sequoia:     "56eac1098d916b7a6ecffdf474f7c6b4467c7f6978a35d47e7222be323303350"
+    sha256 arm64_linux:       "616693873a9f85c94133912adc191ea7192569d380116deef292abe14e3f63df"
+    sha256 x86_64_linux:      "5d6d5e0ca5d0f4d02b340c23465f217177b633b01642c354f2ff192a614c8eb0"
   end
 
   depends_on "gobject-introspection" => :build
@@ -41,6 +41,8 @@ class Gtksourceview5 < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     args = %w[

@@ -1,8 +1,8 @@
 class Mdfried < Formula
   desc "Terminal markdown viewer"
   homepage "https://github.com/benjajaja/mdfried"
-  url "https://github.com/benjajaja/mdfried/archive/refs/tags/v0.22.5.tar.gz"
-  sha256 "366f904940ff5e4863ab85862cc126d111c16dd83578d2a144d91dac2a09e43b"
+  url "https://github.com/benjajaja/mdfried/archive/refs/tags/v0.22.8.tar.gz"
+  sha256 "55b6b9aa22b9944f7f5f9634bbaef8d412fca091027ea0f1b08ede68d6335dec"
   license "GPL-3.0-or-later"
   head "https://github.com/benjajaja/mdfried.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Mdfried < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c2db802211a4d6f9a76bb599951aaadbae197003f626e5f1e9036049ef2676f1"
-    sha256 cellar: :any, arm64_sequoia: "9c4e5ddc51ac46a8b8914f1cc9a780808723c03fc3107e40362c85b11898da37"
-    sha256 cellar: :any, arm64_sonoma:  "b212375ad181005a6e3f4339332120cfd30ee368ab70dc667d5dbb82933683d1"
-    sha256 cellar: :any, sonoma:        "fbdfe32caf1b703b5e3e3dde8cc6e88f9752c2aae4d55c1ac1fad1270dec56cf"
-    sha256 cellar: :any, arm64_linux:   "ec8147d82bc0077ae71d6053e9613d6da763b875335ed864c9a132db5dce8253"
-    sha256 cellar: :any, x86_64_linux:  "798de72d8f2233249b4d9277359e2becf9f49132020da1bcb33b3b82051de5b4"
+    manifest_sha256 "419e47227dca815dd495b9d4399155a0c2108f846a437d1e2596275413ba0cba"
+    sha256 cellar: :any, arm64_golden_gate: "b5bcf103808b47687e5a01e64410bedce14289cd1cf763decd8cf6a3e6a4e27d"
+    sha256 cellar: :any, arm64_tahoe:       "ccfbfb1c3672b95779cab7d4d49553df089e93ae27c47c8836ec226ebfcb6612"
+    sha256 cellar: :any, arm64_sequoia:     "0ef65c20ffd6bdf17532a6373db7554d249f3624590d4e131616cfb96117cc22"
+    sha256 cellar: :any, arm64_linux:       "213a6726b1705c2c6b624da83de9160919c2c46643d69150596931320d8a6f9c"
+    sha256 cellar: :any, x86_64_linux:      "27cfad89c58dbc115be62c3bfd390328285187457d4ee2ef0ea9823b9af170c3"
   end
 
   depends_on "pkgconf" => :build
@@ -27,6 +27,12 @@ class Mdfried < Formula
   on_macos do
     depends_on "gettext"
     depends_on "glib"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

@@ -1,16 +1,20 @@
 class Tomcat < Formula
   desc "Implementation of Java Servlet and JavaServer Pages"
   homepage "https://tomcat.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-11/v11.0.25/bin/apache-tomcat-11.0.25.tar.gz"
-  mirror "https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.25/bin/apache-tomcat-11.0.25.tar.gz"
-  sha256 "071ae2c6213e3c02c58b8581113b7887a96ef2756439b3c5be36fa6aec350090"
+  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz"
+  mirror "https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz"
+  sha256 "254ffe90fbf244eab5190ba33536c08045aed4165c518dd25fd85eb71af6d486"
   license "Apache-2.0"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "d6d4069537625d7e239ff35f3efade9412435fb6af7798311c042b36a9e7af52"
+    manifest_sha256 "1e829cbbca285f3a7a92d5fbb498c87b1b9ff87708c1250503cf8977947bc1da"
+    sha256 cellar: :any_skip_relocation, all: "3817052eeb3d4d371ab1057da261be43ea5676c5ed47b5d4218aad107eaa45e4"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     # Remove Windows scripts

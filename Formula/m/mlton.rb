@@ -6,6 +6,7 @@ class Mlton < Formula
   sha256 "cd170218f67b76c3fcb4d487ba8841518babcebb41e4702074668e61156ca6f6"
   license "HPND"
   version_scheme 1
+  compatibility_version 1
   head "https://github.com/MLton/mlton.git", branch: "master"
 
   livecheck do
@@ -14,14 +15,16 @@ class Mlton < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "6f47a554a7b7d3cdf4a05db0c0c0018ddde8a352d6701834cd009a9afa4ea2d8"
-    sha256 cellar: :any,                 arm64_sequoia: "e4ab226d1c19700cfb7336f58945cffa425aa1a8e1efdbc661a34434be2ef571"
-    sha256 cellar: :any,                 arm64_sonoma:  "27c4f97455e26387cee36bdba2faa5df88b69a80b385a74735b1631c6b7f1592"
-    sha256 cellar: :any,                 arm64_ventura: "bed247cd0a0a8e1d219a0aa227bc0c1521546c982d6e39252471ca9788037702"
-    sha256 cellar: :any,                 sonoma:        "6d43cf4850c6254329c6a4c1ee06f6e860bf133fca2772eac31c9d8f9e1645dd"
-    sha256 cellar: :any,                 ventura:       "de3736436eba0b0a13c9f5c04dc472912366b1ab4aafce7c88d0b0b7687d1fbf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8d7c7205060e030f40a39f4eb83ca2a24a177bba7fddfa929222ec287251eddd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ed7629b2e4edf19250fc7c6311fbf582b2f8b63658b3e8dd37083ceb98c8a801"
+    manifest_sha256 "6fb7f905795f444fc0b7f96c0197cefbfe4c6ef77dac3cf82c2b9b661f4043df"
+    sha256 cellar: :any,                 arm64_golden_gate: "e5c9131bcfd1b61c8c240b36e4a6ca7999a1586b912c19412f561a780b29f488"
+    sha256 cellar: :any,                 arm64_tahoe:       "6f47a554a7b7d3cdf4a05db0c0c0018ddde8a352d6701834cd009a9afa4ea2d8"
+    sha256 cellar: :any,                 arm64_sequoia:     "e4ab226d1c19700cfb7336f58945cffa425aa1a8e1efdbc661a34434be2ef571"
+    sha256 cellar: :any,                 arm64_sonoma:      "27c4f97455e26387cee36bdba2faa5df88b69a80b385a74735b1631c6b7f1592"
+    sha256 cellar: :any,                 arm64_ventura:     "bed247cd0a0a8e1d219a0aa227bc0c1521546c982d6e39252471ca9788037702"
+    sha256 cellar: :any,                 sonoma:            "6d43cf4850c6254329c6a4c1ee06f6e860bf133fca2772eac31c9d8f9e1645dd"
+    sha256 cellar: :any,                 ventura:           "de3736436eba0b0a13c9f5c04dc472912366b1ab4aafce7c88d0b0b7687d1fbf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8d7c7205060e030f40a39f4eb83ca2a24a177bba7fddfa929222ec287251eddd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ed7629b2e4edf19250fc7c6311fbf582b2f8b63658b3e8dd37083ceb98c8a801"
   end
 
   depends_on "autoconf" => :build
@@ -59,6 +62,8 @@ class Mlton < Formula
       end
     end
   end
+
+  deny_network_access!
 
   def install
     # Install the corresponding upstream binary release to 'bootstrap'.

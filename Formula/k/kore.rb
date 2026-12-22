@@ -13,16 +13,20 @@ class Kore < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "3147b297014a79e06b6a7ee03cbeab03736d02b1d94fd2886263309e79426aad"
-    sha256 arm64_sequoia: "89189fa27de08b5e348fe2fade868237614af312b3e5793d265d3317df0f176e"
-    sha256 arm64_sonoma:  "75c9eb9e12ca1023275eeb0517dddbcd88c1acc2435b601f373a408c3308f997"
-    sha256 sonoma:        "be43b043c4baa1ce0094c7a071b9ab0e6a690a01b0b7b643ecfd3c7ea77029fe"
-    sha256 arm64_linux:   "9b465cc894bb5c79b694074b46492285b9890bd684e7a7b7b856841e16598a61"
-    sha256 x86_64_linux:  "71c449df397bf69830432c1cc213c428b6211a1bb3fe551279036d55ab9ca1a5"
+    manifest_sha256 "c380dddd46d520f90a9212a14c837a3531b4216cffcb7818cf458ab04b1da647"
+    sha256 arm64_golden_gate: "af15301f6f32345dc918b1a1edd783fa8c0fed51e38c8457056baf98e020288e"
+    sha256 arm64_tahoe:       "3147b297014a79e06b6a7ee03cbeab03736d02b1d94fd2886263309e79426aad"
+    sha256 arm64_sequoia:     "89189fa27de08b5e348fe2fade868237614af312b3e5793d265d3317df0f176e"
+    sha256 arm64_sonoma:      "75c9eb9e12ca1023275eeb0517dddbcd88c1acc2435b601f373a408c3308f997"
+    sha256 sonoma:            "be43b043c4baa1ce0094c7a071b9ab0e6a690a01b0b7b643ecfd3c7ea77029fe"
+    sha256 arm64_linux:       "9b465cc894bb5c79b694074b46492285b9890bd684e7a7b7b856841e16598a61"
+    sha256 x86_64_linux:      "71c449df397bf69830432c1cc213c428b6211a1bb3fe551279036d55ab9ca1a5"
   end
 
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     openssl = Formula["openssl@4"]

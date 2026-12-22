@@ -1,8 +1,8 @@
 class Apko < Formula
   desc "Build OCI images from APK packages directly without Dockerfile"
   homepage "https://github.com/chainguard-dev/apko"
-  url "https://github.com/chainguard-dev/apko/archive/refs/tags/v1.2.43.tar.gz"
-  sha256 "d38960ff2db7e14ca7d8453dd171d8775c4e0f3b1e72c8cf2dd0aaab4d7a2738"
+  url "https://github.com/chainguard-dev/apko/archive/refs/tags/v1.5.24.tar.gz"
+  sha256 "236ae193a83c6537a586c38535ef781d41e3c2d2de21b5a544a5d0a397839b99"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/apko.git", branch: "main"
 
@@ -15,14 +15,22 @@ class Apko < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "62916ac92332699d12e2b961e7f4a23ff677c67806f5a821d3e10dce3883e085"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "51af9b4ebf448c5fc4dcae68b6460147b23fb30fd49280c9568ae5d79e26822c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ba1a9b86d191089daee3b0e43a8e64201577700ce9304c08eab4c28a30c759eb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e2cbdaefd80876fa51753eb87e2b3e3399c07f8b34a2e1f82df40fa30a248f19"
-    sha256 cellar: :any,                 x86_64_linux:  "f4de799f4974916796fb9c9f0680c9d8a870cb315913190d828649a88a19f961"
+    manifest_sha256 "c217d4bfed210827f7617c5e905fd466ea8ffa5dd49784369ef7af73ec771c1b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "635d7a4fc67621243def4aeaffe9c2a1e042e09c426769b600897f00a77f9183"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ff5944174f511508c9647f018e5114df8c1ff7e491ffcc5728a63474db9ab5c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88d606a94fa7c9fb0764ba71f2b68230cfa8870ecf34b48ac8a66346d8d46514"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2456ed869690cec8d2b815ecff1a9e76a78d3ee30975d2cbfe81fdbb1e3ee8a9"
+    sha256 cellar: :any,                 x86_64_linux:      "78e89036d21e2a1644b4ef83cde64c09926648f5cf29bdfb8902c73a65f7f4d8"
   end
 
   depends_on "go" => :build
+
+  # `test do` block queries Alpine package repositories
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

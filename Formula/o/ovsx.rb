@@ -1,24 +1,26 @@
 class Ovsx < Formula
   desc "Command-line interface for Eclipse Open VSX"
   homepage "https://www.npmjs.com/package/ovsx"
-  url "https://registry.npmjs.org/ovsx/-/ovsx-1.1.1.tgz"
-  sha256 "0d8481c3c8e51f8014a35eb882444c496bee9802e3631bd877a08e1646e4a935"
+  url "https://registry.npmjs.org/ovsx/-/ovsx-1.5.0.tgz"
+  sha256 "497bff2acc58b430660b95d7bd0d6c545fff76d0c71f488921f88c5d0e786860"
   license "EPL-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6238633f47ebc022fec061b1e3de1cf4cad48180804cba241ba6acc0c9664dd7"
-    sha256 cellar: :any, arm64_sequoia: "6238633f47ebc022fec061b1e3de1cf4cad48180804cba241ba6acc0c9664dd7"
-    sha256 cellar: :any, arm64_sonoma:  "6238633f47ebc022fec061b1e3de1cf4cad48180804cba241ba6acc0c9664dd7"
-    sha256 cellar: :any, sonoma:        "a236b31d41994685f933f7363f78514230ad50eb32f247e8a21fc6d1202863a5"
-    sha256 cellar: :any, arm64_linux:   "758cc0389b19b8a74a85ce3bbe2a6e211442fd401fb3dbd913e83e5b31feb93c"
-    sha256 cellar: :any, x86_64_linux:  "7a7093a9a309132aa7c9f775f8244c446f7879837dad5652adfd9fae92bfcf54"
+    manifest_sha256 "5aec048e3dcc0b12067d5777e5340ca9901e086cf28a6617bdb1fbcbd73391a9"
+    sha256 cellar: :any, arm64_golden_gate: "4dd6eab1efb1d6d06d191afa8c6184c280d8fdbaed55401119d7b3ae630c9098"
+    sha256 cellar: :any, arm64_tahoe:       "4dd6eab1efb1d6d06d191afa8c6184c280d8fdbaed55401119d7b3ae630c9098"
+    sha256 cellar: :any, arm64_sequoia:     "4dd6eab1efb1d6d06d191afa8c6184c280d8fdbaed55401119d7b3ae630c9098"
+    sha256 cellar: :any, arm64_linux:       "e4771e895cf8280cc67917b7f7ef5caf98f1b42705378fc35e86609b7aa2640c"
+    sha256 cellar: :any, x86_64_linux:      "e77eea430eb429de73f2147deef0140bc9b4776e6c01342335815239183ebea1"
   end
 
   depends_on "node"
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
-    bin.install_symlink Dir[libexec/"bin/*"]
+    bin.install_symlink libexec.glob("bin/*")
   end
 
   test do

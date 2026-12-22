@@ -15,18 +15,20 @@ class Skktools < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "20ab94e9dabb1954777337c8abb6d98e39fc9da6963e7ec852cf96b65bae7f5a"
-    sha256 cellar: :any,                 arm64_sequoia:  "84de631d3930f335f030cfa8a3c8669d76c0052c26213b5321496087c4a156ec"
-    sha256 cellar: :any,                 arm64_sonoma:   "e29e36abbb09213d335f3610286be258c8ee4f0f692cc30d66fa6553656c8e49"
-    sha256 cellar: :any,                 arm64_ventura:  "00331db039291620e97f2dbd6b56062d00ffe4337a0fd6b041f1fb8952255be9"
-    sha256 cellar: :any,                 arm64_monterey: "efda775981959fb7379c266e566532e39413278adc47cd63edad01d1e5b6479e"
-    sha256 cellar: :any,                 arm64_big_sur:  "a00ce61f36ef97371d14fcd190fd130f5e3effda89a9e9dc42f416c366cfc17f"
-    sha256 cellar: :any,                 sonoma:         "d48010adc51d34eb8dd0fd09e51006b70e026ae9939dcb613236b81ee89e79ab"
-    sha256 cellar: :any,                 ventura:        "34347fbfb91b8272223fc83b58b8314a8fea0b66dfeab6d169b8f76a68f52ec0"
-    sha256 cellar: :any,                 monterey:       "e1183e406c1029e930284dd352e92429e12dc695af9e1f01d80d35871328c4bc"
-    sha256 cellar: :any,                 big_sur:        "8fbd977dbce7602bff5b095508963570d20555cb607e8526d0fa0f7941aedc42"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "0fb78300abadf0685a2be3a0e51eed5581127a51c3aa56d85da8ce6e4192d419"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "ac8ed96d1342ecee708da56e9da672b9603b75c542bd835a83435d136e54100e"
+    manifest_sha256 "741de287d79a2f323673ce3995166233d4d46a2635e47b3db1ace9da7cafea04"
+    sha256 cellar: :any,                 arm64_golden_gate: "fa1c041b1be18592ab4c88978e5d123958caa5a1ab20ea7052364151af175385"
+    sha256 cellar: :any,                 arm64_tahoe:       "20ab94e9dabb1954777337c8abb6d98e39fc9da6963e7ec852cf96b65bae7f5a"
+    sha256 cellar: :any,                 arm64_sequoia:     "84de631d3930f335f030cfa8a3c8669d76c0052c26213b5321496087c4a156ec"
+    sha256 cellar: :any,                 arm64_sonoma:      "e29e36abbb09213d335f3610286be258c8ee4f0f692cc30d66fa6553656c8e49"
+    sha256 cellar: :any,                 arm64_ventura:     "00331db039291620e97f2dbd6b56062d00ffe4337a0fd6b041f1fb8952255be9"
+    sha256 cellar: :any,                 arm64_monterey:    "efda775981959fb7379c266e566532e39413278adc47cd63edad01d1e5b6479e"
+    sha256 cellar: :any,                 arm64_big_sur:     "a00ce61f36ef97371d14fcd190fd130f5e3effda89a9e9dc42f416c366cfc17f"
+    sha256 cellar: :any,                 sonoma:            "d48010adc51d34eb8dd0fd09e51006b70e026ae9939dcb613236b81ee89e79ab"
+    sha256 cellar: :any,                 ventura:           "34347fbfb91b8272223fc83b58b8314a8fea0b66dfeab6d169b8f76a68f52ec0"
+    sha256 cellar: :any,                 monterey:          "e1183e406c1029e930284dd352e92429e12dc695af9e1f01d80d35871328c4bc"
+    sha256 cellar: :any,                 big_sur:           "8fbd977dbce7602bff5b095508963570d20555cb607e8526d0fa0f7941aedc42"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0fb78300abadf0685a2be3a0e51eed5581127a51c3aa56d85da8ce6e4192d419"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ac8ed96d1342ecee708da56e9da672b9603b75c542bd835a83435d136e54100e"
   end
 
   depends_on "pkgconf" => :build
@@ -39,6 +41,8 @@ class Skktools < Formula
   on_linux do
     depends_on "gdbm"
   end
+
+  deny_network_access!
 
   def install
     args = ["--with-skkdic-expr2"]

@@ -13,11 +13,14 @@ class Libmnl < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "4d6dac50c5681878ee14dda2763d975b636e921198b5bb143285b7e37fb272c4"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "a2f88b9fc807bcdbc77da6579b9937d9c993a637187f1b98c85b82ef6d2f5c98"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "7dc8eaa75b820802be23b7ba7a95e3fe7b4788b0ec8f2d1f1f8180dea1a7daa4"
   end
 
   depends_on :linux
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-debug",

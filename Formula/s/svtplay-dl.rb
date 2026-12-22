@@ -3,34 +3,34 @@ class SvtplayDl < Formula
 
   desc "Download videos from https://www.svtplay.se/"
   homepage "https://svtplay-dl.se/"
-  url "https://files.pythonhosted.org/packages/f2/ef/02ce377eee317bd5c69f77bfc93a8ba732654b5ebeb5ff3790b2daaf1448/svtplay_dl-4.193.tar.gz"
-  sha256 "2e2222e3f8ffd79a8d44332d6254f66c9304adbb58122f2c0a7f3c17798da63d"
+  url "https://files.pythonhosted.org/packages/b1/bf/da7508c10d3baebec017ab44fe645f35883d4ce0b191e2b76480c3a88782/svtplay_dl-4.223.tar.gz"
+  sha256 "efaa7e6b2a914ce7f4c7693cd0b9b59a3021de656b455a0b6e5a04f3af19e088"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ddbb7d06ee6053787fd924b4a817acea212c610b1eff3140a705661545fef511"
-    sha256 cellar: :any, arm64_sequoia: "4b0185caebf9eb58ed3102bf778536073f520e0840fa7a01160065ce0ac09253"
-    sha256 cellar: :any, arm64_sonoma:  "fd771ae7e52e3d0bac4a9d910b9c284233835b7742c6e84539a6c4836e719772"
-    sha256 cellar: :any, sonoma:        "a2da1d651d72fb8ba4c79ebddea015aa60684a8e1a0add93e99a0b803d945f57"
-    sha256 cellar: :any, arm64_linux:   "58a5526406db6ef066272177228ae58b584ef2e06895d53e5f072d1e049b4191"
-    sha256 cellar: :any, x86_64_linux:  "a244f0c06b80ab358174b924d2974a35e1c769a305b339aafc18a958d4b18b10"
+    manifest_sha256 "82e843c08c70f7ccf1818bab85b8ff81231a38779978a5b191007ea66d8f153f"
+    sha256 cellar: :any, arm64_golden_gate: "b308a2c0a121832fe75cbb079212aa843f209295234c195c04973e159240d925"
+    sha256 cellar: :any, arm64_tahoe:       "69a434f6480002555edf8da0f15226cef6d94993e4e04d509cde827dd8fabeb3"
+    sha256 cellar: :any, arm64_sequoia:     "22e71b766f8bc03d5706390f784ebe55f4b4e1451bc3f88fd00df98d45c328e0"
+    sha256 cellar: :any, arm64_linux:       "f5d843ba66590d7883c71709b56907596c85cc84e00c5be773b9d9604b7c27b4"
+    sha256 cellar: :any, x86_64_linux:      "74c21d5f765ac0057cf94544ab5bc00c13bd5cdae67463e4b38374dda38471f6"
   end
 
   depends_on "certifi"
   depends_on "cryptography"
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages exclude_packages: %w[certifi cryptography]
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/bd/2a/23f34ec9d04624958e137efdc394888716353190e75f25dd22c7a2c7a8aa/charset_normalizer-3.4.9.tar.gz"
-    sha256 "673611bbd43f0810bec0b0f028ddeaaa501190339cac411f347ac76917c3ae7b"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/cd/63/9496c57188a2ee585e0f1db071d75089a11e98aa86eb99d9d7618fc1edce/idna-3.18.tar.gz"
-    sha256 "ffb385a7e039654cef1ab9ef32c6fafe283c0c0467bba1d9029738ce4a14a848"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "pysocks" do
@@ -39,8 +39,8 @@ class SvtplayDl < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "requests" do
@@ -49,9 +49,11 @@ class SvtplayDl < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

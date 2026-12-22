@@ -1,18 +1,18 @@
 class Felinks < Formula
   desc "Text mode browser and Gemini, NNTP, FTP, Gopher, Finger, and BitTorrent client"
   homepage "https://github.com/rkd77/elinks"
-  url "https://github.com/rkd77/elinks/releases/download/v0.20.0/elinks-0.20.0.tar.xz"
-  sha256 "75af7ba88af99ff5069ec7b4b7a3241d5920f4089764c7297cff3c8484a9e33f"
+  url "https://github.com/rkd77/elinks/releases/download/v0.20.1.1/elinks-0.20.1.1.tar.xz"
+  sha256 "ea41cf073277ca2870e1f078a28dded7d45b52f67833dc38b4fef134e3f64860"
   license "GPL-2.0-only"
   head "https://github.com/rkd77/elinks.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "804d1b3d616ab0e9c86b93255d083edc11fa1d2712f4b8af895c6bd755a03a5d"
-    sha256 cellar: :any, arm64_sequoia: "f99ce5754dc6c1ca5da7b8d9e2cb8458d2b204ce111fbd83f31f08ca0c95a37d"
-    sha256 cellar: :any, arm64_sonoma:  "5f5afff26bebf42b4a252e65412f9f18bcfc308cdc3a8283b4e895f32a07984e"
-    sha256 cellar: :any, sonoma:        "e38c3fd569881af542f8f84f1d29896b4d370d8cef402a2d0a8368dc0049a44c"
-    sha256               arm64_linux:   "4e932d76b25f7c7bef491cd7a3211b19cbe2fcb3cf773256b96ccad103393760"
-    sha256               x86_64_linux:  "351d479c1388e91660ce963d57d03dfc4832647f71278e0ae4f459475ce534d3"
+    manifest_sha256 "f6cad3737280abb25db155d6665303b5f9b3e2f5aab54b7572bc049a5d520771"
+    sha256 cellar: :any, arm64_golden_gate: "99a4f86cfaedc8336dd8cdd9c2d77527567e5c1ab69d96306c71db341361ba84"
+    sha256 cellar: :any, arm64_tahoe:       "047a8aa8376c9f8c15fbcee04671be1ebd88bf086848b91f9f357170446d3592"
+    sha256 cellar: :any, arm64_sequoia:     "505f971a72b609359d31b04aac790f8db2671bf789b3bc6c2038817bff9512f3"
+    sha256 cellar: :any, arm64_linux:       "7699e94f8b337277bad6e5e9dcff03169649f1f0cc237d12eac101491ec7eab3"
+    sha256 cellar: :any, x86_64_linux:      "61e5466b810258d642cd628976f0f5eb5e3575de0b297b639243d046d770ecba"
   end
 
   depends_on "meson" => :build
@@ -36,6 +36,8 @@ class Felinks < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # We use GnuTLS rather than OpenSSL as Apache-2.0 is not compatible with GPL-2.0-only

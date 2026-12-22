@@ -5,6 +5,7 @@ class Concurrencykit < Formula
   url "https://github.com/concurrencykit/ck/archive/refs/tags/0.7.2.tar.gz"
   sha256 "568ebe0bc1988a23843fce6426602e555b7840bf6714edcdf0ed530214977f1b"
   license "BSD-2-Clause"
+  compatibility_version 1
   head "https://github.com/concurrencykit/ck.git", branch: "master"
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
@@ -16,17 +17,21 @@ class Concurrencykit < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "78b475639766ea82bbc20c59535a1c87c7da041f39734ba5055f7bb91c1a3822"
-    sha256 cellar: :any,                 arm64_sequoia:  "64b9e71ccc8a487ee176d5aa42ba6a9506ea3b76982e567cfe666306b5613656"
-    sha256 cellar: :any,                 arm64_sonoma:   "61349da656422bd19044368a9dd6a07e9e6a45e77e301baff35e8af1a8331087"
-    sha256 cellar: :any,                 arm64_ventura:  "0a0a6868102744de167a27d8ce774ac1542b268713588998879cc782ce7d0f50"
-    sha256 cellar: :any,                 arm64_monterey: "2b96f7b0f8b586812621ca5711c4cc59d4916e69658ff7b95c11166730611069"
-    sha256 cellar: :any,                 sonoma:         "d94a55b7f88f9cf03147ec862d25be282781c0c6fbcc6d2dbc1bd70ec0abfeb1"
-    sha256 cellar: :any,                 ventura:        "e1adfa5622f3b5dfc3fe5832ae5a8b7241e914483654bbbd7dfc5fda4d90afa7"
-    sha256 cellar: :any,                 monterey:       "9f009724d28dad411a65eae3aad260b7fdb26a4ea6d8fda2125b21350eff06ed"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "fadc30ccce380bdd39bd85a9c26b4a15a733feb0378fbbb3399618575f2156bb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "ae7af3262f13d4917f84f0522cc36cc8709e482f458067578c6e58f0a26737ac"
+    manifest_sha256 "57d1e583059073c8ebf7df9aa807685451eed7caef4268c8493d2d4dee066af9"
+    sha256 cellar: :any,                 arm64_golden_gate: "7e97dc6fe0e658fb2bf5afa39228214d5210935d2bea948eccf987fcbc2d5cd5"
+    sha256 cellar: :any,                 arm64_tahoe:       "78b475639766ea82bbc20c59535a1c87c7da041f39734ba5055f7bb91c1a3822"
+    sha256 cellar: :any,                 arm64_sequoia:     "64b9e71ccc8a487ee176d5aa42ba6a9506ea3b76982e567cfe666306b5613656"
+    sha256 cellar: :any,                 arm64_sonoma:      "61349da656422bd19044368a9dd6a07e9e6a45e77e301baff35e8af1a8331087"
+    sha256 cellar: :any,                 arm64_ventura:     "0a0a6868102744de167a27d8ce774ac1542b268713588998879cc782ce7d0f50"
+    sha256 cellar: :any,                 arm64_monterey:    "2b96f7b0f8b586812621ca5711c4cc59d4916e69658ff7b95c11166730611069"
+    sha256 cellar: :any,                 sonoma:            "d94a55b7f88f9cf03147ec862d25be282781c0c6fbcc6d2dbc1bd70ec0abfeb1"
+    sha256 cellar: :any,                 ventura:           "e1adfa5622f3b5dfc3fe5832ae5a8b7241e914483654bbbd7dfc5fda4d90afa7"
+    sha256 cellar: :any,                 monterey:          "9f009724d28dad411a65eae3aad260b7fdb26a4ea6d8fda2125b21350eff06ed"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fadc30ccce380bdd39bd85a9c26b4a15a733feb0378fbbb3399618575f2156bb"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ae7af3262f13d4917f84f0522cc36cc8709e482f458067578c6e58f0a26737ac"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}"

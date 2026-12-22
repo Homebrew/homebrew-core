@@ -1,6 +1,4 @@
 class Flawfinder < Formula
-  include Language::Python::Shebang
-
   desc "Examines code and reports possible security weaknesses"
   homepage "https://dwheeler.com/flawfinder/"
   url "https://dwheeler.com/flawfinder/flawfinder-2.0.20.tar.gz"
@@ -14,13 +12,16 @@ class Flawfinder < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "67572b363574067724474f17367453dd18f8fc7d20cf78b34fea299cf56435bb"
+    rebuild 2
+    manifest_sha256 "c83ba9a8769f6532d211db4ee989c63c521e1def845dfb683c6f975add5c9d94"
+    sha256 cellar: :any_skip_relocation, all: "aa87731edffcda8ecab4d8338635f5dff27567eab1bea3ec4e2c8f56f5153d9b"
   end
 
-  depends_on "python@3.14"
+  uses_from_macos "python"
+
+  deny_network_access!
 
   def install
-    rewrite_shebang detected_python_shebang, "flawfinder.py"
     system "make", "prefix=#{prefix}", "install"
   end
 

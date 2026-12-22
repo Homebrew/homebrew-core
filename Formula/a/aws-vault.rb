@@ -1,8 +1,8 @@
 class AwsVault < Formula
   desc "Securely store and access AWS credentials in development environments"
   homepage "https://github.com/ByteNess/aws-vault"
-  url "https://github.com/ByteNess/aws-vault/archive/refs/tags/v7.13.6.tar.gz"
-  sha256 "84d282802cd867ea37dde7824ec2628cbe19f599b3acd55e73cd3d6f6cf244de"
+  url "https://github.com/ByteNess/aws-vault/archive/refs/tags/v7.19.7.tar.gz"
+  sha256 "aff186f405224fbc52baf71d9db1697c89ddb3297f04c2765aa6aec2e0cfd0d0"
   license "MIT"
   head "https://github.com/ByteNess/aws-vault.git", branch: "main"
 
@@ -12,14 +12,21 @@ class AwsVault < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b8d2bdf35d6678b4a66803948bb0a366836917ba7fbc4ef85c1fd106b5828ca9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eac8e0448989a337be87f623891ab5d9ce8e8da5b7d31fe977c96c55e547123a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "764a3ec701dc1ac594f5714ccdb49226c56a5c704a9619f010a4e0c9fe9dbe8f"
-    sha256 cellar: :any,                 arm64_linux:   "05e66d8d53c8e3ab087e6ca81c50ff8c696e58b67f1eda3db25a2d78aacc13fc"
-    sha256 cellar: :any,                 x86_64_linux:  "60aa9423ece90b33abf3f8ee7aabb272d03af58bd8303d80eb4bd0ca452af0c8"
+    manifest_sha256 "ec4f17248a19a48bf53d214c642601f3f8f38f2230875c1ec61b414585ad2346"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "07f2306487699fdd99fd2b1544240fa3dc364f50e45fa5dc9df9b87785461e21"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92d2d820c484664a37aeae943b175777d145d622085d07994c4d54d90d2f0cc5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d2d6f947141d3e0a5322e5a30b141a117ab26dc917be9312f8d26b7fd768f575"
+    sha256 cellar: :any,                 arm64_linux:       "55edd9f8e57969b4131055de8ab7b0f542ce567e2e4591a1424b290b98dfb139"
+    sha256 cellar: :any,                 x86_64_linux:      "1c44374a0bf9bc885cad9021c250a5ce657ee3db970fcd030334d54272007bf1"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

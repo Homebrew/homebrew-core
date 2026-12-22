@@ -1,15 +1,14 @@
 class Qtnetworkauth < Formula
   desc "Provides support for OAuth-based authorization to online services"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtnetworkauth-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtnetworkauth-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtnetworkauth-everywhere-src-6.11.2.tar.xz"
-  sha256 "0c83c23077ab7824393fa15bb0015c3c5acaf5678544aa789e3fcbb4d41fa05b"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtnetworkauth-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtnetworkauth-everywhere-src-6.12.1.tar.xz"
+  sha256 "796fce05afe25a7100e74192567f90ac08f677a02abedbfd436b52efdaed7487"
   license all_of: [
     "GPL-3.0-only",
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtnetworkauth.git", branch: "dev"
 
   livecheck do
@@ -17,11 +16,12 @@ class Qtnetworkauth < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a1bd785769edb011ec1fe4030a3b694a844fccb0afa80bebebc4c3a258fc5a06"
-    sha256 cellar: :any, arm64_sequoia: "51bda879d89efb0b158a1a2b2fb011095ef870c5342e98f74821d850c6b26b8b"
-    sha256 cellar: :any, arm64_sonoma:  "a21674fd159a0dc63deab64b29a354d792bc1693d2160e6cf9fd868ac4874424"
-    sha256 cellar: :any, arm64_linux:   "7e8200e2233687f6810d0d00d9492c882737fe0b4aa0420660ae6b85ce7889e5"
-    sha256 cellar: :any, x86_64_linux:  "020c6770a708e8903a47754158b096ae7415d3ec8847787cd8f749e6e79713cd"
+    manifest_sha256 "4521988829460e73908787aa2b2961ae278e324d8463f1624602a0c1f9813439"
+    sha256 cellar: :any, arm64_golden_gate: "050a855016fa0ab061798f64aeb885cf18c7a346e11789e19df4007dfb4c82aa"
+    sha256 cellar: :any, arm64_tahoe:       "00f4fb4918a2a92dbe22a980597ee845cda48ac527993df0dcad7a5964181037"
+    sha256 cellar: :any, arm64_sequoia:     "329124f86992692d18d1adb4de4b822cae68c5752340535fa44e4eb3f8d188ca"
+    sha256 cellar: :any, arm64_linux:       "200a701cab33957000f7f4044487df07657aee76dc7dea808d81073ebe9300a6"
+    sha256 cellar: :any, x86_64_linux:      "0d0dfa65c557d4cf7ef4ca2b473b4f242c30b3d749de359d7e174c69e261862c"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -31,6 +31,8 @@ class Qtnetworkauth < Formula
   depends_on "qtbase"
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
@@ -86,7 +88,7 @@ class Qtnetworkauth < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

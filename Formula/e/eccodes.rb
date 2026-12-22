@@ -1,8 +1,8 @@
 class Eccodes < Formula
   desc "Decode and encode messages in the GRIB 1/2 and BUFR 3/4 formats"
   homepage "https://confluence.ecmwf.int/display/ECC"
-  url "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-2.48.0-Source.tar.gz"
-  sha256 "62e8fa5ca137d138189a5fdd6d5b2205c89cc26338e3f4286aba3d89b49c9f9a"
+  url "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-2.50.1-Source.tar.gz"
+  sha256 "cba10e2221d5faea9da0d674c5bcc98493badce42fbf336cd7d9bb3424a6ce29"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Eccodes < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "e786e80c6ed8a9ca496f9abf841fc02d1a086855c508ca02a0fb056386f22ce2"
-    sha256 arm64_sequoia: "4fa85c5d33e38c8e667c4d16d875f809ccbb3af0f808c1ebdc4a4bc690b3bbee"
-    sha256 arm64_sonoma:  "6c99bf984310295024d1ef5f6c012a4fe56c7c68775650fe83462cbaa28d8a78"
-    sha256 sonoma:        "bbf561b45aab1b39c485479824f53700a45cdf9f478a6fff9d7906ff232f935f"
-    sha256 arm64_linux:   "50c47a5cbffa1448cbc0fa703d6b615c9af58ffe59b0eb1962e013bfdbbef39b"
-    sha256 x86_64_linux:  "d9200d5dd37fbe1332ba9d3708fbb847774a8beb83ac8d2b731b6c1a526c308b"
+    manifest_sha256 "04f648b5bad3c09add02013db40128634383a2bda09752e8b78045d63a5f986f"
+    sha256 arm64_golden_gate: "5cd69792a53268294267d13b100692719cbe1862bcda547cbc12aa716e10ddab"
+    sha256 arm64_tahoe:       "12071e38cbb3f5b18e55ffb2a1acdfdd2aa6d2ed02bda53e296f5af3f9a7c39d"
+    sha256 arm64_sequoia:     "079496809e7fef3b7b1075e7d53ce2d6b9125941715ffc1ebaf1fef03b0a826a"
+    sha256 arm64_linux:       "b3c14f13758d0b50d72f087c7ff7b1befe6aa71e5d2a42043ebb2596ebc9afc8"
+    sha256 x86_64_linux:      "11c4970a5aa635e8e88f8c63fb4ab38c5e49f115d48f58e5bc45bded99bee622"
   end
 
   depends_on "cmake" => :build
@@ -26,6 +26,8 @@ class Eccodes < Formula
   depends_on "libpng"
   depends_on "netcdf"
   depends_on "openjpeg"
+
+  deny_network_access!
 
   def install
     args = %w[

@@ -13,12 +13,14 @@ class Jnettop < Formula
 
   bottle do
     rebuild 3
-    sha256 cellar: :any,                 arm64_tahoe:   "0718bfddbc7db4199af6d06c8410cb25e1c19fa8199e77399b8711bd4537a24c"
-    sha256 cellar: :any,                 arm64_sequoia: "cafcb2e1c6f02334c406bb7ff8b7d73e3caf1a728dd45f1c68dbf69bd4516252"
-    sha256 cellar: :any,                 arm64_sonoma:  "a4d177c35919b5b7f27097739b860e60834e1384a78082fd6e169afc0f0e2621"
-    sha256 cellar: :any,                 sonoma:        "4b1574c7eb8c5245d4f25a876361c6ddcd1784d9dd73dd65487fbaf212fc8103"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bdc34f37d6af5d676d8aac29edd603b27eed4a4e2ed53417699c4b79e52b4828"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a8f2c08236725ce449e6fc09b1864113a87a9c5abd08450707e6007d8f178533"
+    manifest_sha256 "b063069fc9f0257e971292dc2819d109918abf99a6fe7141dfabb94592873b22"
+    sha256 cellar: :any,                 arm64_golden_gate: "c8a1876e27e05bc1748c047ed7e49794edb5fca74357c8430a15efd09b1b442a"
+    sha256 cellar: :any,                 arm64_tahoe:       "0718bfddbc7db4199af6d06c8410cb25e1c19fa8199e77399b8711bd4537a24c"
+    sha256 cellar: :any,                 arm64_sequoia:     "cafcb2e1c6f02334c406bb7ff8b7d73e3caf1a728dd45f1c68dbf69bd4516252"
+    sha256 cellar: :any,                 arm64_sonoma:      "a4d177c35919b5b7f27097739b860e60834e1384a78082fd6e169afc0f0e2621"
+    sha256 cellar: :any,                 sonoma:            "4b1574c7eb8c5245d4f25a876361c6ddcd1784d9dd73dd65487fbaf212fc8103"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bdc34f37d6af5d676d8aac29edd603b27eed4a4e2ed53417699c4b79e52b4828"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a8f2c08236725ce449e6fc09b1864113a87a9c5abd08450707e6007d8f178533"
   end
 
   depends_on "pkgconf" => :build
@@ -30,6 +32,8 @@ class Jnettop < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     # Fix compile with Clang

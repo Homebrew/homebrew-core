@@ -1,37 +1,35 @@
 class Tzdb < Formula
   desc "Time Zone Database"
   homepage "https://www.iana.org/time-zones"
-  url "https://data.iana.org/time-zones/releases/tzdb-2026c.tar.lz"
-  sha256 "427a11b1c5f2ebccad18f11650221c4f0465b4f1bb7f44dd02ff192d2808d944"
+  url "https://data.iana.org/time-zones/releases/tzdb-2026f.tar.lz"
+  sha256 "357829e3a16a78224d23f1ae2327704c1da1fd35f6769a7aac0682755fb9027a"
   license all_of: ["BSD-3-Clause", :public_domain]
 
   livecheck do
-    url :homepage
+    url "https://ftp.iana.org/tz/releases/"
     regex(/href=.*?tzdb[._-]v?(\d+(?:\.\d+)*[a-z]?)\.t/i)
   end
 
   bottle do
-    sha256 arm64_tahoe:   "8a6bb1e350180b9f4fd663b978a62f3b1e619abe4dbe44bd036bc11d13929e44"
-    sha256 arm64_sequoia: "57f2e3df9b23e8a516d19003e58e8913cd9722871fb35d276bc828c99abc520e"
-    sha256 arm64_sonoma:  "5f63a56aa763704156b8975e15ae36287bd1b7b8e1fa6a23de872b716a338747"
-    sha256 sonoma:        "5a103b160d721ec140a4755b4646a0a460e303c0e0d40448a5919fa0285086ac"
-    sha256 arm64_linux:   "f1c71b47d7bd999f7a4c5f65195c12d44ba7c1382b81a9f73c4afbb0d0dd9263"
-    sha256 x86_64_linux:  "c7c074142d223ac902e8c5548238fb5e6b25f355b31677d7fce73ad80311839d"
+    manifest_sha256 "cedc095b6af4fc35973048bdd2a3928669ccd171adc3c938d37b324a182eb78a"
+    sha256 arm64_golden_gate: "44178343a80320276fd8c7ed164219a0ecae54e4e9174b85d6480bf86d1dae45"
+    sha256 arm64_tahoe:       "620594aeea1cf9e1308cbed040844913150f260b55bdc4f58290c3dc4e5214d3"
+    sha256 arm64_sequoia:     "afadc17f4bb2d55c65dd65baef63543af67e1bd1658b4360897fe3df5acc28a2"
+    sha256 arm64_linux:       "812b56c6a5ba9c862ab7413056521f1eab3f8feefd0c1856e8a5c40d875dc956"
+    sha256 x86_64_linux:      "9c2729129ebd06d7557e311939dd0400e10f16dd959729aca87113917f848f2c"
   end
 
   on_macos do
     depends_on "gettext"
   end
 
-  def localtime
-    etc/"localtime"
-  end
+  deny_network_access!
 
   def install
     make_args = %W[
       CFLAGS=#{ENV.cflags}
       USRDIR=#{prefix}
-      TZDEFAULT=#{localtime}
+      TZDEFAULT=#{etc}/localtime
     ]
     make_args << "LDLIBS=-lintl" if OS.mac?
 

@@ -2,22 +2,24 @@ class Teku < Formula
   desc "Java Implementation of the Ethereum 2.0 Beacon Chain"
   homepage "https://docs.teku.consensys.net/"
   url "https://github.com/ConsenSys/teku.git",
-      tag:      "26.8.0",
-      revision: "b37812f9ff3ac75d898335dea11cf4cf47e6f983"
+      tag:      "26.12.0",
+      revision: "8b55f25bfb50983ba949e70881c0f7eaae4d3ddc"
   license "Apache-2.0"
   head "https://github.com/ConsenSys/teku.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "56efef952b223060c9215a94ec764a825ad01f58b453ccfa27cf94dff7367a4d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "56efef952b223060c9215a94ec764a825ad01f58b453ccfa27cf94dff7367a4d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "56efef952b223060c9215a94ec764a825ad01f58b453ccfa27cf94dff7367a4d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "56efef952b223060c9215a94ec764a825ad01f58b453ccfa27cf94dff7367a4d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "be08f9d5773428c71be2efde9c6d0efbfeb02dbd7188ff336cd3ff736d1d8bb4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "be08f9d5773428c71be2efde9c6d0efbfeb02dbd7188ff336cd3ff736d1d8bb4"
+    manifest_sha256 "535eb34f23afac5ae137479a7b8aa472cd6e4d3ecb3ed06f2ef320e12b77ad23"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b6ffb4e424a89ce39b524c45616c3171ddf4566d54d4813d83b3174650df88be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b6ffb4e424a89ce39b524c45616c3171ddf4566d54d4813d83b3174650df88be"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b6ffb4e424a89ce39b524c45616c3171ddf4566d54d4813d83b3174650df88be"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "effe98f20dddc20be495d9511dadfb3fc34f3480278b20ebe4fbdcf5a1902896"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "effe98f20dddc20be495d9511dadfb3fc34f3480278b20ebe4fbdcf5a1902896"
   end
 
   depends_on "gradle" => :build
   depends_on "openjdk@25"
+
+  allow_network_access! [:build, :test]
 
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("25")

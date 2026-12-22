@@ -1,8 +1,8 @@
 class Ratify < Formula
   desc "Artifact Ratification Framework"
   homepage "https://ratify.dev"
-  url "https://github.com/notaryproject/ratify/archive/refs/tags/v1.4.5.tar.gz"
-  sha256 "82b05fc373327e71495cbec472afd2eec81e08a30b472e2c634eda507d3baa00"
+  url "https://github.com/notaryproject/ratify/archive/refs/tags/v1.4.10.tar.gz"
+  sha256 "8906f61e40f685519f07a188b6f1b1f91bf6d40685f5826438be6af40f6c047b"
   license "Apache-2.0"
   head "https://github.com/notaryproject/ratify.git", branch: "main"
 
@@ -14,15 +14,21 @@ class Ratify < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "138ff2891fc6d28cffa3afc63552d7800abdcf7ac5e3b943f6c4c50712554dc1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bccb8c1b10b819dece823328d6bc546aa2d7199f3947bb480a4f65932739e065"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b41d9dae5ef28639388da97e914ccc17515d1726dd36e1e41868dc978f03d354"
-    sha256 cellar: :any_skip_relocation, sonoma:        "573b841032f0500c9d80c9fec0e5d323a7ab17fd90616a5719f087b1c0570301"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4e0d4355b3d54e5e99f6f33aa50ed324c962a91e4f4ae2281e64070934c78ee3"
-    sha256 cellar: :any,                 x86_64_linux:  "9ad4310af1f42945f2b52f78991a0a2efefecc9dba064a9f6d38793f8a100a8a"
+    manifest_sha256 "2b3aae570edbf968dd221feedefab1a79d383e2e83ab34a026dc8348d7a98a35"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "07c8b0fa86b71420055150cca38062a92c356e95ebb3f2d1ba42235acee1fddd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f50ad4f2c776e0378ee6de53f9ae41763f7241ebf4ce921594c9ebe4ca72956"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c41489fdffba8e82f95f305c9a3fb0e4274c67a23259ce423fb12aa5d7c4618"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "721f4bb0720da07fd57011c64d1c55a6fc23a82db2180372708c834ccc4781e3"
+    sha256 cellar: :any,                 x86_64_linux:      "5774f3ffcd80b2877fe6cacac9666ec69417a3d943d4ad32eb2f114cc328ec39"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

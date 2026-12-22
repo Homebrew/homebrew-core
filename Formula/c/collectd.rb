@@ -1,19 +1,10 @@
 class Collectd < Formula
   desc "Statistics collection and monitoring daemon"
   homepage "https://collectd.org/"
+  url "https://github.com/collectd/collectd/releases/download/collectd-6.4.0/collectd-6.4.0.tar.bz2"
+  sha256 "7e8ee2c0d51259f136b8dac6d7f7cebc46f2a37a45514f39eca8e6ce22239788"
   license "MIT"
-  revision 11
-
-  stable do
-    url "https://storage.googleapis.com/collectd-tarballs/collectd-5.12.0.tar.bz2"
-    sha256 "5bae043042c19c31f77eb8464e56a01a5454e0b39fa07cf7ad0f1bfc9c3a09d6"
-
-    # Fix -flat_namespace being used on Big Sur and later.
-    patch do
-      file "Patches/libtool/configure-big_sur.diff"
-      type :unofficial
-    end
-  end
+  compatibility_version 1
 
   livecheck do
     url "https://www.collectd.org/download.html"
@@ -21,12 +12,12 @@ class Collectd < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "324dda8ec5aa63c4d4b84b36f6858321e63f31c03e46cf692bf6bce2173df4cd"
-    sha256 arm64_sequoia: "7aea2380df608747796f5f7c3aac79ee6c36a301f07beb4ff25db121119a7311"
-    sha256 arm64_sonoma:  "4d93f8eb7f727cfaab7784fb1d94c5efb9763447c29d1f9662a9558859dfb74a"
-    sha256 sonoma:        "315359880ba2c73615ce322d5a56074e72179c75c694b1ad31ef0f2d0d653e46"
-    sha256 arm64_linux:   "3c3fce87eece6ded5ece1b4cf1a377e42df47015287218f88df213c5b299d32d"
-    sha256 x86_64_linux:  "6c17fdeb04fee0e5b58e8b08a2c3586f427c1952dfe95f981ae3cf95ce935d27"
+    manifest_sha256 "8f9e1388ba384aeec9f619150c93de794ebfef471c45d509168e6acfb7760f0f"
+    sha256 arm64_golden_gate: "51feae97878c2eeff32fa67dfe02a61c2fab732377527d14cd381833905b940c"
+    sha256 arm64_tahoe:       "24c9547db6d3c38056e29f39780da2fd053cc85b358dd28852179fae5e4d923b"
+    sha256 arm64_sequoia:     "d0f9e4d8827c7b5c9f65b5b0be13082c3d32d200b4ac979a7c71287ab08c1c58"
+    sha256 arm64_linux:       "884f141a37cef0c73d5edacf083101003684165895ef0243afb22b1d3b864dfb"
+    sha256 x86_64_linux:      "d71028478bc9081d248a8b3a57a857c678838652d28a72cc700b04b4ff4c4b3f"
   end
 
   head do
@@ -41,7 +32,6 @@ class Collectd < Formula
   depends_on "libtool"
   depends_on "net-snmp"
   depends_on "protobuf-c"
-  depends_on "riemann-client"
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
@@ -50,6 +40,8 @@ class Collectd < Formula
   on_macos do
     depends_on "libgpg-error"
   end
+
+  deny_network_access!
 
   def install
     # Workaround for: Built-in generator --c_out specifies a maximum edition
@@ -61,7 +53,6 @@ class Collectd < Formula
     args = %W[
       --localstatedir=#{var}
       --disable-java
-      --enable-write_riemann
     ]
     args << "--with-perl-bindings=PREFIX=#{prefix} INSTALLSITEMAN3DIR=#{man3}" if OS.linux?
 
@@ -86,14 +77,10 @@ class Collectd < Formula
       </Plugin>
       LoadPlugin memory
     EOS
-    begin
-      pid = spawn sbin/"collectd", "-f", "-C", "collectd.conf"
+    with_test_process(sbin/"collectd", "-f", "-C", "collectd.conf", signal: "INT") do
       sleep 3
       assert_path_exists log, "Failed to create log file"
       assert_match "plugin \"memory\" successfully loaded.", log.read
-    ensure
-      Process.kill("SIGINT", pid)
-      Process.wait(pid)
     end
   end
 end

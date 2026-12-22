@@ -1,11 +1,11 @@
 class Mupdf < Formula
   desc "Lightweight PDF and XPS viewer"
   homepage "https://mupdf.com/"
-  url "https://mupdf.com/downloads/archive/mupdf-1.28.3-source.tar.gz"
-  sha256 "37c3209dc0e06fa4f3781ed44839ad933a9e6143eb4731f99e069204715bcef2"
+  url "https://mupdf.com/downloads/archive/mupdf-1.28.7-source.tar.gz"
+  sha256 "4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea"
   license "AGPL-3.0-or-later"
-  compatibility_version 6
-  head "git://git.ghostscript.com/mupdf.git", branch: "master"
+  compatibility_version 10
+  head "https://github.com/ArtifexSoftware/mupdf.git", branch: "master"
 
   livecheck do
     url "https://mupdf.com/releases"
@@ -13,15 +13,15 @@ class Mupdf < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1e20963ff995c1a710026ad04a98fe9125c5690a0a773f21bb23ecc24d4a5a90"
-    sha256 cellar: :any, arm64_sequoia: "9635c8e6292b6b8db2c62514478b056f270f514e0562fe733d01821dba65f33e"
-    sha256 cellar: :any, arm64_sonoma:  "3cc432932538d075571e6472ed00e29d9502deb0ea81fb9623bebe3964adcd4a"
-    sha256 cellar: :any, sonoma:        "8948445a765fb18c4f01d35a26a921d07a6483cb36e98da21fe458604928c6b2"
-    sha256 cellar: :any, arm64_linux:   "d7f91440ef45a5a5439203aeece5d067643dd755a6b82e15e0fb67d002a5c8e5"
-    sha256 cellar: :any, x86_64_linux:  "777691907a61320173032293c2e974d7c6943ff6a87836c8048304ec068cddbc"
+    manifest_sha256 "fb508e81b3778136e7e1a797a485a77757bf062519fd328614a75ec79189febc"
+    sha256 cellar: :any, arm64_golden_gate: "9f468890b31b6d70ec1731d8101cb8bd70ef55d4e85dd586a8a9f4fbe5e42633"
+    sha256 cellar: :any, arm64_tahoe:       "c20b39c28ced27d53b3452884faabacba4f85353d084a284e77aebc61d73ac1e"
+    sha256 cellar: :any, arm64_sequoia:     "aafde4689f6b40e1ac44bb3386e71f020f124df5e12acde49db33041cbb49a54"
+    sha256 cellar: :any, arm64_linux:       "bf9ee4e349ed07d425ef5d707f28d691b96f0a15078abeddcb7fd919a2451f62"
+    sha256 cellar: :any, x86_64_linux:      "36cba2dc8f8cca7d1ead4d98aa0ba2474e763cc84d5c2544323c686ac954ecc6"
   end
 
-  depends_on "llvm@21" => :build
+  depends_on "llvm@21" => :build # Clang 22+ issue: https://bugs.ghostscript.com/show_bug.cgi?id=709448
   depends_on "pkgconf" => :build
   depends_on "swig" => :build
   depends_on "brotli"
@@ -32,8 +32,8 @@ class Mupdf < Formula
   depends_on "jpeg-turbo"
   depends_on "leptonica"
   depends_on "openjpeg"
-  depends_on "openssl@3"
-  depends_on "python@3.14"
+  depends_on "openssl@4"
+  depends_on "python@3.15"
   depends_on "tesseract"
 
   on_macos do
@@ -50,11 +50,26 @@ class Mupdf < Formula
 
   conflicts_with "mupdf-tools", because: "both install the same binaries"
 
+  # Build scripts import `pipcl`, which upstream unbundled in 1.28.1
+  # Ref: https://github.com/ArtifexSoftware/mupdf/commit/ecef7b70bc5
+  pypi_packages package_name:   "",
+                extra_packages: "pipcl"
+
+  resource "packaging" do
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
+  end
+
+  resource "pipcl" do
+    url "https://files.pythonhosted.org/packages/1c/9d/d797318cf82fff625670bbbf88a722d87299c9d8f3fc8372603713ac0af4/pipcl-13.tar.gz"
+    sha256 "286aba9785463c83659a565210a82a77896195d3303bff0542e825479b56daf2"
+  end
+
   # Currently, some source of mujs is required for building mupdf, so can't use formula
   # Issue ref: https://bugs.ghostscript.com/show_bug.cgi?id=708968
   resource "mujs" do
-    url "https://mujs.com/downloads/mujs-1.3.9.tar.gz"
-    sha256 "956d5a20dd4efe5aa58673558787b9e2539255f9bf62585e90e1921fa040d89d"
+    url "https://mujs.com/downloads/mujs-1.3.11.tar.gz"
+    sha256 "456a395769daf110a30f9bf6f793044261e261481d5dca33b63cdc8714774ca4"
 
     # Resource `livecheck` blocks don't support package references (yet), so we
     # can't use `formula "mujs"` here.
@@ -64,12 +79,7 @@ class Mupdf < Formula
     end
   end
 
-  # Build scripts import `pipcl`, which upstream unbundled in 1.28.1
-  # Ref: https://github.com/ArtifexSoftware/mupdf/commit/ecef7b70bc5
-  resource "pipcl" do
-    url "https://files.pythonhosted.org/packages/64/1a/9ab2b272def9db9c80bf18fe8282119c2c4c074cc542030a28e4136dd13b/pipcl-12.tar.gz"
-    sha256 "c7545480cfa808500d8b606da73db7f89a872258bcdb293716126e2ccff1a5c6"
-  end
+  deny_network_access!
 
   def install
     # Remove bundled libraries excluding `extract`, "strongly preferred" `lcms2mt` (lcms2 fork)
@@ -82,10 +92,12 @@ class Mupdf < Formula
 
     # For python bindings needed by `pymupdf`: https://pymupdf.readthedocs.io/en/latest/packaging.html
     site_packages = Language::Python.site_packages(python3)
-    ENV.prepend_path "PYTHONPATH", formula_opt_prefix("llvm@21")/site_packages
+    ENV.prepend_path "PYTHONPATH", dep("llvm").opt_prefix/site_packages
 
     (buildpath/"pipcl").install resource("pipcl")
     ENV.prepend_path "PYTHONPATH", buildpath/"pipcl/src"
+    (buildpath/"packaging").install resource("packaging")
+    ENV.prepend_path "PYTHONPATH", buildpath/"packaging/src"
 
     args = %W[
       build=release
@@ -93,7 +105,7 @@ class Mupdf < Formula
       tesseract=yes
       verbose=yes
       prefix=#{prefix}
-      pydir=#{prefix/site_packages}
+      pydir=#{prefix}/#{site_packages}
       CC=#{ENV.cc}
       USE_SYSTEM_LIBS=yes
       USE_SYSTEM_MUJS=no
@@ -111,8 +123,10 @@ class Mupdf < Formula
         ["OPENJPEG", "libopenjp2"],
         ["TESSERACT", "tesseract"],
       ].each do |argname, libname|
-        args << "SYS_#{argname}_CFLAGS=#{Utils.safe_popen_read("pkgconf", "--cflags", libname).strip}"
-        args << "SYS_#{argname}_LIBS=#{Utils.safe_popen_read("pkgconf", "--libs", libname).strip}"
+        cflags = Utils.safe_popen_read("pkgconf", "--cflags", libname).strip
+        args << "SYS_#{argname}_CFLAGS=#{cflags}"
+        libs = Utils.safe_popen_read("pkgconf", "--libs", libname).strip
+        args << "SYS_#{argname}_LIBS=#{libs}"
         args << "HAVE_SYS_#{argname}=yes"
       end
 

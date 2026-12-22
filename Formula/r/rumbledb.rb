@@ -1,8 +1,8 @@
 class Rumbledb < Formula
   desc "JSONiq and XQuery query engine on Apache Spark"
   homepage "https://rumbledb.org/"
-  url "https://github.com/RumbleDB/rumble/releases/download/v2.1.0/rumbledb-2.1.0-brew.zip"
-  sha256 "250b9a79e6fed34c595f75bb60d786b366e335c361169d1447538442fd32f29b"
+  url "https://github.com/RumbleDB/rumble/releases/download/v3.1.0/rumbledb-3.1.0-brew.zip"
+  sha256 "254e23d98bfb10fce996d599bf2e0cb7c2a636cd6a333b87b168ccb1b93cdd7b"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,14 @@ class Rumbledb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "c3461f8f7ecc1a25a2d3c4036be2f21613dce95f08c8111a15618395e7ee4e42"
+    manifest_sha256 "d491a13d0df39c552c2896cb5647f64861eada9b465551cd8ac177effb7d9970"
+    sha256 cellar: :any_skip_relocation, all: "c4170f03feb4049f38fa8493c01ec723bfbea79e798766932edc9fd5c3a24a32"
   end
 
   depends_on "apache-spark"
   depends_on "openjdk@21"
+
+  allow_network_access! :test
 
   def install
     libexec.install "jars"
@@ -25,7 +28,11 @@ class Rumbledb < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/rumbledb repl < /dev/null 2>&1")
-    assert_equal "2", shell_output("#{bin}/rumbledb -q '1+1'").strip
+    (testpath/"test.query").write "1+1"
+    assert_equal "2", shell_output("#{bin}/rumbledb run test.query").strip
+
+    assert_equal "2550",
+                 shell_output("#{bin}/rumbledb run -q " \
+                              "'sum(for $x in parallelize(1 to 100) where $x mod 2 eq 0 return $x)'").strip
   end
 end

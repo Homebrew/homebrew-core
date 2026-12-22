@@ -1,18 +1,33 @@
 class Apfel < Formula
   desc "Apple Intelligence from the command-line, with OpenAi-compatible API server"
   homepage "https://apfel.franzai.com"
-  url "https://github.com/Arthur-Ficial/apfel/archive/refs/tags/v1.9.1.tar.gz"
-  sha256 "919d9eb319ccccff313fcf3625a099caf50430fd566c58894c635d07ffec5730"
+  url "https://github.com/Arthur-Ficial/apfel/archive/refs/tags/v1.20.0.tar.gz"
+  sha256 "0708e93e35a6617424cc2b49d7f7f518dd33a87312c25db49bfc7dd5f5aa6180"
   license "MIT"
   head "https://github.com/Arthur-Ficial/apfel.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "6b3c1f47301b84286aa4d1a7d78baa5c0b596c6c9acf3bfc980cf8d234716970"
+    manifest_sha256 "9be8b337184eaeb996a3840b16980a3579892a95a90624ff70ac49aecc7805a4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "241c3a3995785e30739fa60fd5dd251a256040004e43bfc8b8a1366df5f10580"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d5c3f66a830c0a40545ad93db2f2c5325e9b5eec20273c30e1da4f74a0095f3"
   end
 
   depends_on xcode: ["26.4", :build]
   depends_on arch: :arm64
   depends_on macos: :tahoe
+
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
   def install
     system "swift", "build", *std_swift_args

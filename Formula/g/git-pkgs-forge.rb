@@ -1,20 +1,27 @@
 class GitPkgsForge < Formula
   desc "Go library and CLI for working with git forges"
   homepage "https://github.com/git-pkgs/forge"
-  url "https://github.com/git-pkgs/forge/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "fb221afbe54cbd8dcfbe5a476df0b6aa93bea83e23455ac8eaca3b7b0eedd33c"
+  url "https://github.com/git-pkgs/forge/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "eb3b7ba99ed4e459aa10df347bb95f782106062816833a157a3c2f62a96a4d20"
   license "MIT"
   head "https://github.com/git-pkgs/forge.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7791a8d3f7a1cf8fa5856972d8382aa0ce2f2d1c82bf06548dff115adedf73e9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7791a8d3f7a1cf8fa5856972d8382aa0ce2f2d1c82bf06548dff115adedf73e9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7791a8d3f7a1cf8fa5856972d8382aa0ce2f2d1c82bf06548dff115adedf73e9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7c8b8fc5132c9740199fb51c5db18f135bd4093c75c278e2a2d85ef318bf74f0"
-    sha256 cellar: :any,                 x86_64_linux:  "7f5a232a6eebc2b7faa5a3f7525484446bdbef2da91e84d6bfc5eb49aacc0997"
+    manifest_sha256 "99f52b7e278196a311f3bf299796ba58176810023e1ed2cf818fe79be63aa7ca"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f2f6f4b9d5cd4247528891bbcfd364f71fb6bcaa394ffe0a27d7c9cd52fd2837"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f2f6f4b9d5cd4247528891bbcfd364f71fb6bcaa394ffe0a27d7c9cd52fd2837"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f2f6f4b9d5cd4247528891bbcfd364f71fb6bcaa394ffe0a27d7c9cd52fd2837"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "40e2204a1d88fc22c8d372453ed0e40ee16e5ae16c04df6d7784dda10c1708c6"
+    sha256 cellar: :any,                 x86_64_linux:      "070d21565e565efa0451dc09952577d31b2c56196be8f1a070f6f65e3dc8f405"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
@@ -27,7 +34,7 @@ class GitPkgsForge < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/forge version")
 
-    output = shell_output("#{bin}/forge repo view 2>&1", 1)
+    output = shell_output("#{bin}/forge repo view 2>&1", 128)
     assert_match "Error: reading remote \"origin\"", output
   end
 end

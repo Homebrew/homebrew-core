@@ -6,20 +6,24 @@ class E2tools < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "956c82862c23ce3476acaf07cca07a5816443e06b8e9ad0f0617d2bc751372c4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1d4e761cc4311ffbd6f95f98c70bcef07dc394af629fd89226a27897aaaccac3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "18e786263cd16c9a8da32596f9114863909e5c50173d568c494be81171894de0"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "7e9ee3814830d3eac0c97e348da1f334929bbbaea3c8b5a2623cf320c470ce8e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7b4a366c607a8bca05a57a5ae4b086a86370e33f7ee3d51d198b04fdfeffaa20"
-    sha256 cellar: :any_skip_relocation, ventura:       "972f0d6881b1fbbccf01f8c65991e7ea7ae277d0d437162c4ff613f9aee73412"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2b96b8a916a9ac6332b720e7b2fa1863a4f7939b2d7de3e31ac71da74c7bfb2c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "181c2ef88431d8c4795507d7df121a32eae776ea8e89d1fb0029e00aaa017963"
+    manifest_sha256 "1bf2d6c1fa9e4bf0fce6c94a9f4311a055c2d5e567de22b44fcd0f2d303da357"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b0d59852dd26e7b6676fdd547443ca6118a299acbe84afcb46a84ecb00b05888"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "956c82862c23ce3476acaf07cca07a5816443e06b8e9ad0f0617d2bc751372c4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d4e761cc4311ffbd6f95f98c70bcef07dc394af629fd89226a27897aaaccac3"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "18e786263cd16c9a8da32596f9114863909e5c50173d568c494be81171894de0"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "7e9ee3814830d3eac0c97e348da1f334929bbbaea3c8b5a2623cf320c470ce8e"
+    sha256 cellar: :any_skip_relocation, sonoma:            "7b4a366c607a8bca05a57a5ae4b086a86370e33f7ee3d51d198b04fdfeffaa20"
+    sha256 cellar: :any_skip_relocation, ventura:           "972f0d6881b1fbbccf01f8c65991e7ea7ae277d0d437162c4ff613f9aee73412"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2b96b8a916a9ac6332b720e7b2fa1863a4f7939b2d7de3e31ac71da74c7bfb2c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "181c2ef88431d8c4795507d7df121a32eae776ea8e89d1fb0029e00aaa017963"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
   depends_on "e2fsprogs"
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"

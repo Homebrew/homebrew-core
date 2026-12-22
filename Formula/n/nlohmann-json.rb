@@ -9,6 +9,7 @@ class NlohmannJson < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "a725d616ec6b8e4b1d9964c5a10f41c1aac753101f3527e750de6064f6e774ee"
     sha256 cellar: :any_skip_relocation, all: "df65065eb8504f15f8802b7c681df015a592a68336db7fe290eeeda59fa1e440"
   end
 
@@ -21,6 +22,8 @@ class NlohmannJson < Formula
     type :backport
     resolves "https://github.com/nlohmann/json/pull/4736"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

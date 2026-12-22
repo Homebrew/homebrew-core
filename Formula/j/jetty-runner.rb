@@ -11,6 +11,7 @@ class JettyRunner < Formula
   end
 
   bottle do
+    manifest_sha256 "b87eeacfbf358047d50ea9bd2f4bf06a9cfffbb5f6037522e9a7aadeb278e3a2"
     sha256 cellar: :any_skip_relocation, all: "8958471cd8133f453afbee348c696884a56eaaa493ecf224beab6d7d57887dbd"
   end
 
@@ -19,6 +20,8 @@ class JettyRunner < Formula
   disable! date: "2026-06-04", because: :deprecated_upstream
 
   depends_on "openjdk"
+
+  allow_network_access! [:build, :test]
 
   def install
     libexec.install Dir["*"]

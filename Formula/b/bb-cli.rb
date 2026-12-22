@@ -6,10 +6,13 @@ class BbCli < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "7bc4f33a9aac864e534004444d22a7ad877f2f6beb0966bb27da3761fbe1d743"
     sha256 cellar: :any_skip_relocation, all: "9103b2f8975990a2d66486c6e1e0b7432393dfdee1477393f5b8e8d2f28471c8"
   end
 
   depends_on "php"
+
+  deny_network_access!
 
   def install
     bin.install "bb"

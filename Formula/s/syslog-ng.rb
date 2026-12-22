@@ -3,10 +3,9 @@ class SyslogNg < Formula
 
   desc "Log daemon with advanced processing pipeline and a wide range of I/O methods"
   homepage "https://www.syslog-ng.com"
-  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.12.0/syslog-ng-4.12.0.tar.gz"
-  sha256 "03a03d19ac203dca53c7ec79a7005c8a850665a95ff4cd0f1e7bb4c497c64d46"
+  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.1/syslog-ng-4.13.1.tar.gz"
+  sha256 "aba5e2d59185974c6fcfa3ea0b9841d51e11d5ed5563809aa2049cb3993db13b"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
-  revision 7
   head "https://github.com/syslog-ng/syslog-ng.git", branch: "develop"
 
   livecheck do
@@ -15,14 +14,16 @@ class SyslogNg < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2a7b5fef32f156011fa66b94c1d35453dc31cd9cf47ecc05709521adfca6d608"
-    sha256 arm64_sequoia: "554f23e2461511eb4454159d4c9040a798ee89bc1c1cff025a3629c2f8a65b9f"
-    sha256 arm64_sonoma:  "c2fe226c7c1dee1c1bff06c04bc5866e68d71b8dc47e3c1bad9d96e92d38dcfe"
-    sha256 arm64_linux:   "64681f566f8a380d8d387b35c2f0964b5ea51e9123fd9b1249d7cf8f8f51b897"
-    sha256 x86_64_linux:  "baf9ffa618a42d146a0c2d72b5707878ccbd838e4708918eaaafb914597fca20"
+    manifest_sha256 "8d62ad9f02d6570adca4108834c57c9c661b6b9058d765957975b6e364077cfe"
+    sha256 arm64_golden_gate: "62711d6fd06f4ac44f91c1c97cc37624e1ad5fc116e3f215995a8d242a4338b9"
+    sha256 arm64_tahoe:       "5611a39342b2268f1388d1f2f3e7b08f5a9a1b8f58860c10e6496a37d7341049"
+    sha256 arm64_sequoia:     "dfe79d176f8af5d53d0cd68f71da00564350d3534c275ddf5f15e413f474ca0c"
+    sha256 arm64_linux:       "50a3ee47c40188dcc140b9c9d22b2bd43b805429dc2f4cf7129e60b3b55b7a60"
+    sha256 x86_64_linux:      "6107270140fbf59d7077b4b8a4904d525db89192b8e35c06d0c8c1c81303e4dc"
   end
 
   depends_on "pkgconf" => :build
+  depends_on "rust" => :build # for kubernetes > pydantic > pydantic-core
 
   depends_on "abseil"
   depends_on "glib"
@@ -38,10 +39,10 @@ class SyslogNg < Formula
   depends_on "libyaml"
   depends_on "mongo-c-driver"
   depends_on "net-snmp"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "protobuf"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "rabbitmq-c"
   depends_on "riemann-client"
 
@@ -52,18 +53,10 @@ class SyslogNg < Formula
     depends_on "automake" => :build
     depends_on "libtool" => :build
     depends_on "gettext"
-
-    # Drop `-no-undefined` so modules resolve core symbols at load time; remove in next release.
-    # macOS-only: `autoreconf` only runs there and the mtime bump breaks the Linux dist build.
-    patch do
-      url "https://github.com/syslog-ng/syslog-ng/commit/97e2a3e5281af6fab88354bc2cc408bfb662c3c6.patch?full_index=1"
-      sha256 "112d45c528ab9c872b81444d2aa1e5b0bd88c65244583ee38cf172cee50f0338"
-      type :backport
-      resolves "https://github.com/syslog-ng/syslog-ng/pull/5743"
-    end
   end
 
   on_linux do
+    depends_on "libcap"
     depends_on "zlib-ng-compat"
   end
 
@@ -83,7 +76,7 @@ class SyslogNg < Formula
     system "./configure", "--disable-silent-rules",
                           "--enable-all-modules",
                           "--sysconfdir=#{pkgetc}",
-                          "--localstatedir=#{var/name}",
+                          "--localstatedir=#{var}/#{name}",
                           "--with-ivykis=system",
                           "--with-python=#{Language::Python.major_minor_version python3}",
                           "--with-python-venv-dir=#{venv.root}",

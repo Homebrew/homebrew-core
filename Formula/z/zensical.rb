@@ -1,0 +1,99 @@
+class Zensical < Formula
+  include Language::Python::Virtualenv
+
+  desc "Modern static site generator by the Material for MkDocs team"
+  homepage "https://zensical.org/docs/"
+  url "https://files.pythonhosted.org/packages/99/5b/fe76fe145ed17090d79bda16e3689008128aa3b4dc2bef0a61962ba40eb1/zensical-0.1.7.tar.gz"
+  sha256 "317ede866a0aeafb5b67fb5b2d97f086198ceabe3b3a20ce2cfa73e1c4d189a7"
+  license "MIT"
+
+  bottle do
+    manifest_sha256 "5fa0bae6dee779c49b1695b124bbf336bf49993d8090424285a285f2182fcb46"
+    sha256 cellar: :any, arm64_golden_gate: "7d081b32a1731ac1c7b59a78dbc4d801ef99ad0183ae01eb8aa9884ef722714b"
+    sha256 cellar: :any, arm64_tahoe:       "a62724b0921490649d07b7c6227a22200d43d8dce945294643cbd324bfe14f2f"
+    sha256 cellar: :any, arm64_sequoia:     "c1af7e597343dc4c875f7cc0054afbda067aa8b1ddc268a573e1553636d146df"
+    sha256 cellar: :any, arm64_linux:       "35380f14aa881b6416ea8ec86c09f340538d02a569a46fd54b08b9a00fbdc707"
+    sha256 cellar: :any, x86_64_linux:      "a96958c02e7f56968a3ba438c2185a1d958c072adc359891f0c7b4c45b7aa592"
+  end
+
+  depends_on "rust" => :build
+  depends_on "libyaml"
+  depends_on "python@3.15"
+
+  resource "click" do
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
+  end
+
+  resource "jinja2" do
+    url "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz"
+    sha256 "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d"
+  end
+
+  resource "markdown" do
+    url "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz"
+    sha256 "c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"
+  end
+
+  resource "markupsafe" do
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
+  end
+
+  resource "pathspec" do
+    url "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz"
+    sha256 "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a"
+  end
+
+  resource "pygments" do
+    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
+    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+  end
+
+  resource "pymdown-extensions" do
+    url "https://files.pythonhosted.org/packages/35/c8/128aa3781e5c32761270f2360dfdfa80730872121d0717958a2f2238dd4c/pymdown_extensions-14.0.tar.gz"
+    sha256 "d2bc372f0e6ebd9b47ceaca2ff135caa52332852fa75179a6bdc69d8bd9ab326"
+  end
+
+  resource "pyyaml" do
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
+  end
+
+  resource "tomli" do
+    url "https://files.pythonhosted.org/packages/b0/78/9ad63712633ed3ab5cc1a648d863d7e7da371e9425e209555a0fe711b695/tomli-2.5.0.tar.gz"
+    sha256 "264507556cd8b8c8e7c6ee037cdf443a463f03f4c958e57195e3d369711b8ff6"
+  end
+
+  resource "zensical-ui" do
+    url "https://files.pythonhosted.org/packages/9b/36/8c865f0b06ff487133510081350ffa176a8b519a5c04d0acf051d4d559d6/zensical_ui-0.0.46.tar.gz"
+    sha256 "ba90f90210f3856fc6a82e82cab720cb285df26c22f395f9b9fd1a026fd4155d"
+  end
+
+  allow_network_access! :build
+
+  def install
+    virtualenv_install_with_resources
+
+    generate_completions_from_executable(bin/"zensical", shell_parameter_format: :click)
+  end
+
+  test do
+    (testpath/"zensical.toml").write <<~TOML
+      [project]
+      site_name = "MkLorum"
+      nav = [
+        { "Home" = "index.md" }
+      ]
+    TOML
+    mkdir testpath/"docs"
+    (testpath/"docs/index.md").write <<~MARKDOWN
+      # A heading
+
+      And some deeply meaningful prose.
+    MARKDOWN
+    system bin/"zensical", "build", "--clean", "--strict"
+    assert_match "deeply meaningful prose", (testpath/"site/index.html").read
+    assert_match version.to_s, shell_output("#{bin}/zensical --version")
+  end
+end

@@ -1,10 +1,9 @@
 class Getxbook < Formula
   desc "Tools to download ebooks from various sources"
   homepage "https://njw.name/getxbook/"
-  url "https://njw.name/getxbook/getxbook-1.2.tar.xz"
-  sha256 "7a4b1636ecb6dace814b818d9ff6a68167799b81ac6fc4dca1485efd48cf1c46"
+  url "https://njw.name/getxbook/getxbook-1.3.tar.xz"
+  sha256 "a1b8252a50ba61e7c66a82161af35e08f4e6187e8c2cea1e2a040d167932de18"
   license "ISC"
-  revision 1
 
   livecheck do
     url :homepage
@@ -13,21 +12,17 @@ class Getxbook < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:    "b96137ef10aade7270e91deec24e1487fc1626b19d45ce68755f982b4e85cc96"
-    sha256 cellar: :any,                 arm64_sequoia:  "a85ed5a0d8897a0fbffbc97e23dff2575241b3a620ecb2f274d757f1812621cb"
-    sha256 cellar: :any,                 arm64_sonoma:   "142814753bace7b2f0465c067b29a1e58bba5d638c53e044e8250843b7be64e2"
-    sha256 cellar: :any,                 arm64_ventura:  "7254e0b761a6e9eb9388b1a7af5f70d4ec26afbfec79924a11ff343ac68cffd8"
-    sha256 cellar: :any,                 arm64_monterey: "2237deb414c3adb1808dd399db44aaa9716d6c015a23091fd0293551caa18d41"
-    sha256 cellar: :any,                 arm64_big_sur:  "00932264ebc086317cc3ef8fbd68c7cc06be424ecd51c331fc84797a1a862268"
-    sha256 cellar: :any,                 sonoma:         "3f75182278ee1a2114c21be830e8b3c805e62ff7c8f943b990e08a8d5bcd1ce8"
-    sha256 cellar: :any,                 ventura:        "cf59d18cfd93e5378cfa7d99833955936c352c78de14f30fea628fb828057bb0"
-    sha256 cellar: :any,                 monterey:       "95ba1369c672fc85ee368dfeed1854d0c60ead37fb2ee61d970b62e4c0ae5668"
-    sha256 cellar: :any,                 big_sur:        "2af17bd072313e56ca6c199dcf9aadbdfbed69288fb21345a7395777b5d88a45"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "9a7a42e68f0b88ac65a703f2d06486ec72ca8283c587cceecfc072f7e844361c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "9c87c43136c6d85bd87766fff817a618abedc7392a1a4be393acd0546a02cdc6"
+    manifest_sha256 "76b9fb8805421a7d85bc78b8c583ca342dc8cb2290c2df96af2fbed04f8586a5"
+    sha256 cellar: :any, arm64_golden_gate: "7793d356cf9b68b80252935afe198f9a762984db38dd7d100129b79ea8b72e2b"
+    sha256 cellar: :any, arm64_tahoe:       "c6379b8509478c4deed1c672e2a6adae0a113885812edc61510ce706b436a2ea"
+    sha256 cellar: :any, arm64_sequoia:     "7dc7859714c82d25b8b60eea5d33e25e0ae7846b8f7c7fae705871142d6a0a1c"
+    sha256 cellar: :any, arm64_linux:       "a1e97e82598234f99cd802dceddf434c12c0dc690d137008739f9a7d35fb9e4f"
+    sha256 cellar: :any, x86_64_linux:      "dc83d3c17c8d0c66559fd677418eabc6c2a1b7ebc6303a895ff7ea27bbd53443"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     system "make", "CC=#{ENV.cc}", "PREFIX=#{prefix}"

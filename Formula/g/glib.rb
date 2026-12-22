@@ -3,19 +3,26 @@ class Glib < Formula
 
   desc "Core application library for C"
   homepage "https://docs.gtk.org/glib/"
-  url "https://download.gnome.org/sources/glib/2.88/glib-2.88.3.tar.xz"
-  sha256 "ab24d24e698dfa1e408b7bcdb508f4aafc906185a8b8ce72fdf79bbbdc9b383b"
+  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+  sha256 "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
+  # This regex is intended to avoid the `Gnome` strategy's version filtering
+  # logic while maintaining the "even-numbered minor is stable" behavior, as
+  # minor versions >= 90 are still stable in this case.
+  livecheck do
+    url :stable
+    regex(/glib[._-]v?(\d+\.\d*[02468](?:\.\d+)*)\.t/i)
+  end
+
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "04cba8ddae9201ed3e950547bfdde97927e4151da37db32c80f5298bf4d6255f"
-    sha256 arm64_sequoia: "ca168ac34920f6ee13187d8e88af7d55c50b582fa78a5511e15fe9dd875e8b40"
-    sha256 arm64_sonoma:  "360e1e14e0db7d9374a2ebc5e0df52c3765e6f42e3d4c8080ac8df8289e181c8"
-    sha256 sonoma:        "77ecae9f10b03757b47b6c9dc2e8cadcace52a685dccc0f846871037628e1c3e"
-    sha256 arm64_linux:   "9362d75c1ee1db3ebb022d00d20a651e0dcc76293a51ad3182a5293953d14c97"
-    sha256 x86_64_linux:  "6e2840b72dee7594f310838f9b0b0b82894eb12e562894b3f1b43563487b9987"
+    manifest_sha256 "defe7ec3ba8a385c9abdafffe27b79dfb907261f02a5d58c776e00a16297cf3e"
+    sha256 arm64_golden_gate: "98939d231426a30a1fed00550c4a577cbfa9447dadb99d872e35beef90dedb50"
+    sha256 arm64_tahoe:       "3cc289a3035f676a2964cd4a274725068411bfab0c7c630b753930d1a6dcfcb3"
+    sha256 arm64_sequoia:     "501f09d5ec7a42388a5add8e346d8d94ee160a6bcd8cc1dc18cfda7b1441d9e9"
+    sha256 arm64_linux:       "5c5d457ab2f58f5ccd1e3dd7386f912715bceba9a991d5897cc879bb6150f15a"
+    sha256 x86_64_linux:      "db46c054506e742fa1bbed77f40f351bf79b81752c0923c21d08c90dd8f17589"
   end
 
   depends_on "bison" => :build # for gobject-introspection
@@ -24,7 +31,7 @@ class Glib < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "python-setuptools" => :build # for gobject-introspection
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "pcre2"
 
   uses_from_macos "flex" => :build # for gobject-introspection
@@ -117,12 +124,11 @@ class Glib < Formula
 
     # `pkg-config --libs glib-2.0` includes -lintl, and gettext itself does not
     # have a pkgconfig file, so we add gettext lib and include paths here.
-    gettext = Formula["gettext"]
     inreplace lib/"pkgconfig/glib-2.0.pc" do |s|
       s.gsub! "Libs: -L${libdir} -lglib-2.0 -lintl",
-              "Libs: -L${libdir} -lglib-2.0 -L#{gettext.opt_lib} -lintl"
+              "Libs: -L${libdir} -lglib-2.0 -L#{formula_opt_lib("gettext")} -lintl"
       s.gsub! "Cflags: -I${includedir}/glib-2.0 -I${libdir}/glib-2.0/include",
-              "Cflags: -I${includedir}/glib-2.0 -I${libdir}/glib-2.0/include -I#{gettext.opt_include}"
+              "Cflags: -I${includedir}/glib-2.0 -I${libdir}/glib-2.0/include -I#{formula_opt_include("gettext")}"
     end
   end
 

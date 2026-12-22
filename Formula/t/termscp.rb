@@ -2,22 +2,23 @@ class Termscp < Formula
   desc "Feature rich terminal file transfer and explorer"
   # https://termscp.veeso.dev is not accessible, upstream bug report, https://github.com/veeso/termscp/issues/420
   homepage "https://termscp.rs"
-  url "https://github.com/veeso/termscp/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "fe35ae14d72a3e40f43532c44ffbced9667ca515c82b93ce2b4398b768fd1113"
+  url "https://github.com/veeso/termscp/archive/refs/tags/v1.2.3.tar.gz"
+  sha256 "ec3f9f01200a3c948c5acd738ed6a7f227e902c7448caa07beefcc37f0e3efcf"
   license "MIT"
   head "https://github.com/veeso/termscp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "66ffc3b3b471ef4ce25c5e3d2671288408463b343933406fa7b29cdbde4ab83c"
-    sha256 cellar: :any, arm64_sequoia: "7efb6875872adf0d7581f5d4a1768205bc12eefb2b573e4bb1eedde435605888"
-    sha256 cellar: :any, arm64_sonoma:  "297b0c32b09e07d5a03a7ba59d0c508c09ab9ce24feebaa240401e0c23e56e27"
-    sha256 cellar: :any, arm64_linux:   "62a49ec5f6d76aae853fd84563201e50c8e7e3104cd556b018280c34da05208e"
-    sha256 cellar: :any, x86_64_linux:  "bd7c8fc286d3a4e9672c91ba3255f5f0c34ecfc088ff41d1248f5fb537e78035"
+    manifest_sha256 "3d280a23b78a1f89869c53479c2ae396669b6e294ba71dfe2d890630e7c348ba"
+    sha256 cellar: :any, arm64_golden_gate: "5ceb1ce1f912b20db2e996c1b947cb78c776bd11e9356fa5ff78376ed0640bfc"
+    sha256 cellar: :any, arm64_tahoe:       "a06e03c870553a33727df80995d0f1aea07a28bb377344dc4b6fc33de7ec23c2"
+    sha256 cellar: :any, arm64_sequoia:     "33cf57a04070e3dc951ce8ad2c89cf0c68524b6d730c363e054394729b4aa33d"
+    sha256 cellar: :any, arm64_linux:       "27077e7d19ce0983f8fb57070b50da46bd9a11913d7991a9f6f0b8201f839140"
+    sha256 cellar: :any, x86_64_linux:      "de59381b028f7c3d8594f60cee2660e6f137231c12b832d0daf6c78a2317f7fd"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "samba"
 
   on_linux do
@@ -25,9 +26,15 @@ class Termscp < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
 
     system "cargo", "install", *std_cargo_args
   end

@@ -1,18 +1,17 @@
 class Nvc < Formula
   desc "VHDL compiler and simulator"
   homepage "https://www.nickg.me.uk/nvc/"
-  url "https://github.com/nickg/nvc/releases/download/r1.22.1/nvc-1.22.1.tar.gz"
-  sha256 "8cde9a11603dc512e40f12a349a1d3b1bef4a6fdcec9bf0ab0f790899390c56f"
+  url "https://github.com/nickg/nvc/releases/download/r1.23.1/nvc-1.23.1.tar.gz"
+  sha256 "6e3d1551a3fce8087c96daf9bb8a5514be68850f1c4a30a5e05b8ee2be03acdd"
   license "GPL-3.0-or-later"
-  revision 1
 
   bottle do
-    sha256 arm64_tahoe:   "e486075d582fb3b05662b0d3b4053e568145ccfa630193484128d72e4bcfbf3d"
-    sha256 arm64_sequoia: "ffb13e65afaafcb83f439742a5766359658ce5c0a857edc07d81a66d855d4727"
-    sha256 arm64_sonoma:  "1bd46aa2821cdcc482be6091e09d8b683da054e1069ffb3198223cc64000435d"
-    sha256 sonoma:        "9c86d2077d7975fb2c6abd7b185b53266a47e5a29ad7de48434be164364c72f4"
-    sha256 arm64_linux:   "f5ea4953cf63dcb730deca3a9c7fa1091dcdf742351ba7d71ad6c3df0c23b6b8"
-    sha256 x86_64_linux:  "574fadc94fba04697060ce77c001cd718d02abf028ac4408da566d75643016ef"
+    manifest_sha256 "107a90ccb4b7b0571ec9aca3629f087881e64199f604681bba099f6056838c90"
+    sha256 arm64_golden_gate: "3f02b1685f4025a60c17ae1ec48eb6749bc1b47f190b80d61cf0f2f97d9f845f"
+    sha256 arm64_tahoe:       "82433b55e8597004f2bc83802922116c09b36231dc5626db2137d868cab4c3f3"
+    sha256 arm64_sequoia:     "e331069b4c5ec9eea363bc619829e865def0c3ca27d4d7cc144613389e5cd657"
+    sha256 arm64_linux:       "0fa759d56f04c8b705aed826fc96e4e9329cd6012718d9aa068ebab74b8ae2c7"
+    sha256 x86_64_linux:      "d1a2819b90467271bf0b80d565f1d5b7d3b6c3e7073cb7c773ae6e0636667e39"
   end
 
   head do
@@ -35,6 +34,13 @@ class Nvc < Formula
     depends_on "zlib-ng-compat"
   end
 
+  resource "homebrew-test", :test do
+    url "https://raw.githubusercontent.com/suoto/vim-hdl-examples/fcb93c287c8e4af7cc30dc3e5758b12ee4f7ed9b/basic_library/very_common_pkg.vhd"
+    sha256 "42560455663d9c42aaa077ca635e2fdc83fda33b7d1ff813da6faa790a7af41a"
+  end
+
+  deny_network_access!
+
   def install
     system "./autogen.sh" if build.head?
 
@@ -54,11 +60,6 @@ class Nvc < Formula
   end
 
   test do
-    resource "homebrew-test" do
-      url "https://raw.githubusercontent.com/suoto/vim-hdl-examples/fcb93c287c8e4af7cc30dc3e5758b12ee4f7ed9b/basic_library/very_common_pkg.vhd"
-      sha256 "42560455663d9c42aaa077ca635e2fdc83fda33b7d1ff813da6faa790a7af41a"
-    end
-
     testpath.install resource("homebrew-test")
     system bin/"nvc", "-a", testpath/"very_common_pkg.vhd"
     system bin/"nvc", "-a", pkgshare/"examples/wait1.vhd", "-e", "wait1", "-r"

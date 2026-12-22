@@ -1,27 +1,28 @@
 class Pacparser < Formula
   desc "Library to parse proxy auto-config (PAC) files"
   homepage "https://github.com/manugarg/pacparser"
-  url "https://github.com/manugarg/pacparser/archive/refs/tags/v1.5.2.tar.gz"
-  sha256 "d744c3972f96e499dcf98fb853112e7b581fd53bb9bb4d9b7df738c2e7519cba"
+  url "https://github.com/manugarg/pacparser/archive/refs/tags/v1.5.4.tar.gz"
+  sha256 "15cf308ddab9e9c19c59db355189dbfa008eac636ac651b0f9ff673b2edcadc5"
   license "LGPL-3.0-or-later"
   head "https://github.com/manugarg/pacparser.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0dedb667324c98e705a42aa5549c3fb792f8eedd6266169ca123c2b2ec256326"
-    sha256 cellar: :any, arm64_sequoia: "f5049f601598f92f754216c0e6abc0f31681cdceedfbbf2af1ebc0658cded65a"
-    sha256 cellar: :any, arm64_sonoma:  "4fb077bb0c6f1412c3bd3056dcc94b215ee4b97bfa754c227a64b7ce157e98bd"
-    sha256 cellar: :any, sonoma:        "22515a30e8f9381a7deafd0e5616de5124f716d3131c1cec84d37823d48662bb"
-    sha256 cellar: :any, arm64_linux:   "c05adf8ba53a8eb4eaef1aabbea6a7d1b9268112bea40677f00531edd5f2ca2b"
-    sha256 cellar: :any, x86_64_linux:  "1dc57e13e0ee31903d0e98b95a23414e09659b64279a8edfa0de59aa7694e28e"
+    manifest_sha256 "3717e99650812e52a09de880771f783ceda419c224be689fbff09b60e50e79af"
+    sha256 cellar: :any, arm64_golden_gate: "f71f4a257a886be7da0a3919b66ab59ab6a9e3c62603cb43120b6781110989df"
+    sha256 cellar: :any, arm64_tahoe:       "13f355c8bf2e9e4b84b08b93d6e72f0b6165bba1249fc593a14c960611a295ef"
+    sha256 cellar: :any, arm64_sequoia:     "94c8383c09a4f49b081dee75b26e61cb0a4e67bb1e99c63cf050d9197c1f44ac"
+    sha256 cellar: :any, arm64_linux:       "51352cd2b2e2261613846961b1b3209ca229df09c376cdc34d9b24b155589ecb"
+    sha256 cellar: :any, x86_64_linux:      "20fd90bba14b1437fb5748c51ea1517a7aacd5be9e221957137846ee398c24be"
   end
+
+  allow_network_access! :test
 
   def install
     # Disable parallel build due to upstream concurrency issue.
     # https://github.com/manugarg/pacparser/issues/27
     ENV.deparallelize
-    ENV["VERSION"] = version
-    Dir.chdir "src"
-    system "make", "install", "PREFIX=#{prefix}"
+    ENV["VERSION"] = version if build.stable?
+    system "make", "-C", "src", "install", "PREFIX=#{prefix}", "NO_INTERNET=1"
   end
 
   test do

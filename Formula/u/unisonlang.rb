@@ -4,12 +4,12 @@ class Unisonlang < Formula
   license "MIT"
 
   stable do
-    url "https://github.com/unisonweb/unison/archive/refs/tags/release/1.4.0.tar.gz"
-    sha256 "43fd81354afd6f16adefb6beda6bb06f3df853ba74cf0ae3e85baa4018c22b31"
+    url "https://github.com/unisonweb/unison/archive/refs/tags/release/2.0.2.tar.gz"
+    sha256 "b8ee1754ccaafd67d7d069edd536ad9d64cfae24a85b4c38b04d116c11b78dc9"
 
     resource "local-ui" do
-      url "https://github.com/unisonweb/unison-local-ui/archive/refs/tags/release/1.4.0.tar.gz"
-      sha256 "36e5b24d4e9836b5b7bb52669fcd59bc5a952777c8a69c5136a61e606fa08a13"
+      url "https://github.com/unisonweb/unison-local-ui/archive/refs/tags/release/2.0.2.tar.gz"
+      sha256 "7eae3d82cd5a8508015848f85e0bb1576e652d84b56e988fbf93a6f43decfb04"
 
       livecheck do
         formula :parent
@@ -23,12 +23,12 @@ class Unisonlang < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e1b182aaa2007527105a98e8d11683fe393902fb51e07ce9b8c09d36db70ad7f"
-    sha256 cellar: :any, arm64_sequoia: "a788df11b94caf5e1dc7aca9d27a4ea55d3ad7b2815de476a93a5482737016e9"
-    sha256 cellar: :any, arm64_sonoma:  "d6c410157b80a751527439ca540d77ab4847c6a4e177b6b61480b703b6540a95"
-    sha256 cellar: :any, sonoma:        "e4dfacde76d8a10d1bbe5bf6822cc3d5aeff21345e797c336420102fc1ea7710"
-    sha256 cellar: :any, arm64_linux:   "02f273b7190cb560122167ae28f46844e7481fcec589c21b7c70d78e1d552e93"
-    sha256 cellar: :any, x86_64_linux:  "b2748c470b5e364faac2d2322da18e478357a0232d12d93024b503367ade718a"
+    manifest_sha256 "7fa73e4a847eb1ee97efd201a25445fac9311342b2ee624cdab8b43b2e474b23"
+    sha256               arm64_golden_gate: "13bc88d12b7511ae21e9c6cda39a9e46677ea02bfd0057a40ce0550b5de5f215"
+    sha256               arm64_tahoe:       "7f79f66856886d951ca5c8518164c6627a89b3231190cc70b3fd8b5f55841ddf"
+    sha256               arm64_sequoia:     "d5dea5c3babfc5d1797969c2704031af04cd879cb5d24732114388cee731ca01"
+    sha256 cellar: :any, arm64_linux:       "6c39e8aa727507e44999c69185dae1c03579a91aaac3efe9a4079fe2e7fe97e0"
+    sha256 cellar: :any, x86_64_linux:      "f15a0bc0834b1fd573dd7b80a285cd0891657d4aa9555048084d1e03313b4a4b"
   end
 
   head do
@@ -46,14 +46,18 @@ class Unisonlang < Formula
   depends_on "node" => :build
   depends_on "pkgconf" => :build
   depends_on "libyaml"
+  depends_on "sqlite" # macOS sqlite lacks `sqlite3_enable_load_extension` used by `direct-sqlite`
 
   uses_from_macos "python" => :build
   uses_from_macos "xz" => :build
-  uses_from_macos "sqlite"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Trying to fetch packages with `stack build --dry-run --prefetch` fails
+  # Issue ref: https://github.com/commercialhaskell/stack/issues/5435
+  allow_network_access! [:build, :test]
 
   def install
     odie "local-ui resource needs to be updated" if build.stable? && version != resource("local-ui").version
@@ -79,6 +83,7 @@ class Unisonlang < Formula
       # HACK: Flaky command occasionally stalls build indefinitely so we force fail
       # if that occurs. Problem seems to happening while running `elm-json install`.
       # Issue ref: https://github.com/zwilias/elm-json/issues/50
+      require "timeout"
       Timeout.timeout(300) do
         system "npm", "run", "ui-core-install"
       end
@@ -99,6 +104,8 @@ class Unisonlang < Formula
       --skip-ghc-check
       --system-ghc
     ]
+    # `ghc@9.10`'s `rts` puts the SDK `usr/lib` on the library path, so search Homebrew `sqlite` first
+    stack_args << "--extra-lib-dirs=#{formula_opt_lib("sqlite")}" if OS.mac?
     if OS.linux?
       stack_args << "--ghc-options=-pie"
 

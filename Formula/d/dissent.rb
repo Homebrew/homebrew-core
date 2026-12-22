@@ -1,19 +1,18 @@
 class Dissent < Formula
   desc "GTK4 Discord client in Go"
   homepage "https://github.com/diamondburned/dissent"
-  url "https://github.com/diamondburned/dissent/archive/refs/tags/v0.0.37.tar.gz"
-  sha256 "b08ae331e5c69759eb7b9511908007fc3e9c7a28208bfa66ffbd84b6f335364a"
+  url "https://github.com/diamondburned/dissent/archive/refs/tags/v0.0.50.tar.gz"
+  sha256 "b60e7b27b05ec8402b22855009f708355065501628dde5c7c14855aaa3a5d0e1"
   license "GPL-3.0-or-later"
   head "https://github.com/diamondburned/dissent.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "dd1e49a1cba57126c5863d4a2b677b02fd03fdbaf8a1ce6f81474007b9394661"
-    sha256 cellar: :any,                 arm64_sequoia: "b45fd55dfd1e9cd6191fb59cc7cac06c310e90414a44033c916c84fb572da839"
-    sha256 cellar: :any,                 arm64_sonoma:  "9604a42062cae3551df4c41f8c47a79f7d743fd8fe42c870655240652d79c074"
-    sha256 cellar: :any,                 sonoma:        "ea9319c548bdd84c5a00e110f352299d4c3f586fc9a176005e71dd5fdd18ad07"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "09d43aa6bfef20752ac31e2b33ad1737a2e40ee0d57bf3ee214833302e2ad81a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b7cb6a3cebf7c5fcebeed8c7ee8180e59dc465c4e9c4c1595b40de885392caaa"
+    manifest_sha256 "47e6a7e414a32b17d8dcd59e9be7fb4577910dd8ae606f1af5bc969dd62a217c"
+    sha256 cellar: :any, arm64_golden_gate: "6cebc3028caf7721873117c91c16bc7c498fbb759d9aaa52a1497b81dd7aca16"
+    sha256 cellar: :any, arm64_tahoe:       "77125542ff2a01bf7d0748cebff68e8234292183b3c75f090604c1978c408549"
+    sha256 cellar: :any, arm64_sequoia:     "972c6f9df51a00e5ea334dccea76307d3eff7f6b7dd142006c025fc5340138b1"
+    sha256 cellar: :any, arm64_linux:       "4de591e4ed135e79cd8b3ea0f5ffb1e30a66a7c672735b1ad4b625c9d0a2c406"
+    sha256 cellar: :any, x86_64_linux:      "662f912fbb6b31bebf16b893d967512f8322236d0fe979bfeaff945fadb42757"
   end
 
   depends_on "go" => :build
@@ -30,6 +29,7 @@ class Dissent < Formula
   depends_on "libcanberra"
   depends_on "libspelling"
   depends_on "pango"
+  depends_on "pcre2"
 
   on_macos do
     depends_on "gettext"
@@ -40,6 +40,12 @@ class Dissent < Formula
     depends_on "xorg-server" => :test
   end
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     # Workaround to avoid patchelf corruption when cgo is required
     if OS.linux? && Hardware::CPU.arm64?
@@ -48,7 +54,8 @@ class Dissent < Formula
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
 
-    system "go", "build", *std_go_args
+    # Browser login needs webkitgtk-6.0 (GTK 4), but `webkitgtk` is built for GTK 3
+    system "go", "build", *std_go_args(tags: "nowebkit")
   end
 
   test do
@@ -58,7 +65,7 @@ class Dissent < Formula
     pid = nil
     if OS.linux?
       IO.pipe do |read_io, write_io|
-        pid = spawn(Formula["xorg-server"].bin/"Xvfb", "-displayfd", write_io.fileno.to_s, write_io => write_io)
+        pid = spawn(formula_opt_bin("xorg-server")/"Xvfb", "-displayfd", write_io.fileno.to_s, write_io => write_io)
         write_io.close
         ENV["DISPLAY"] = ":#{read_io.read.strip}"
       end

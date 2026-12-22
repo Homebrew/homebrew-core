@@ -1,13 +1,13 @@
 class FfmpegAT6 < Formula
   desc "Play, record, convert, and stream audio and video"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.xz"
-  sha256 "d4fcb164028dd3beee5d92c0ac72e46aac6973c75ea12dc14de07bf8f407370a"
+  url "https://ffmpeg.org/releases/ffmpeg-6.1.7.tar.xz"
+  sha256 "bda602e66efa78163a8c6d3280b984f75e680d6fe4d521761fa8d72c816e2e08"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  revision 3
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -16,12 +16,12 @@ class FfmpegAT6 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "a4d5c60ea0a8304b4152dd3296cf0caa5a101607df6e6fd1153933ee1af75af3"
-    sha256 arm64_sequoia: "2408a68098ddb6cc3db8a45afa96aa6503aa391f6b09fb7d5cc8074be1aa55b9"
-    sha256 arm64_sonoma:  "8ab1d0b2e43794725a5393f35c448889288d19ca87c0be81c9b618667cfae27d"
-    sha256 sonoma:        "7da18c2b2806433b24fd05a73e4d22dab4793451b55340d6441d1d9bb3e7bf57"
-    sha256 arm64_linux:   "81eaf92960b5149036ba3cfee2074d3abd3747f083c0a9c87c3724b90ab04c11"
-    sha256 x86_64_linux:  "b007db0a668362b32cd8d87c61d7a23b29571539b7bd6f97e6ab2c936e21d2ae"
+    manifest_sha256 "38be0938b30082aa2f0af9ec6ca26091ceffd7e6e417d4a20570eff613f968b0"
+    sha256 arm64_golden_gate: "83d93f8cef344649ae723ad660843a29b97d456aadc5d06b8778c3f993caf1f2"
+    sha256 arm64_tahoe:       "c71bfb4a6258e4d4ceec059d9b494b1371d577164c9b9383f839b553a53668fa"
+    sha256 arm64_sequoia:     "7af9427cb73b4d3a33565d9cec47c8d2573821efb1df430078021d04943d0760"
+    sha256 arm64_linux:       "95f624d7b28ae6a9edc76232740cbab3786f3b9370d4bad0a361ca3c0484c1f1"
+    sha256 x86_64_linux:      "7cad2a16fb999401889cc0b2fc237a6bda7d4e3b69ee5ed4371aaeac58b153ef"
   end
 
   keg_only :versioned_formula
@@ -88,19 +88,7 @@ class FfmpegAT6 < Formula
     depends_on "nasm" => :build
   end
 
-  # Backport support for recent svt-av1 (3.0.0)
-  patch do
-    url "https://github.com/FFmpeg/FFmpeg/commit/d1ed5c06e3edc5f2b5f3664c80121fa55b0baa95.patch?full_index=1"
-    sha256 "0eb23ab90c0e5904590731dd3b81c86a4127785bc2b367267d77723990fb94a2"
-    type :backport
-  end
-
-  # Backport support for svt-av1 4.x
-  patch do
-    url "https://github.com/FFmpeg/FFmpeg/commit/a5d4c398b411a00ac09d8fe3b66117222323844c.patch?full_index=1"
-    sha256 "19bae44a05aa7adbdabfe7479ee2f20e6ed6ad1f4b8adee6f646edba12d47030"
-    type :backport
-  end
+  deny_network_access!
 
   def install
     # The new linker leads to duplicate symbol issue https://github.com/homebrew-ffmpeg/homebrew-ffmpeg/issues/140

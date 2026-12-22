@@ -7,10 +7,13 @@ class Webpod < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "a32d97021b910ab7265f5eedb95d6ade57cf76c44361f7f1c2c66600058f7c33"
     sha256 cellar: :any_skip_relocation, all: "ef076e7974529c853c352407873ff5cd53c23fccd374510778b508983995bd3a"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -1,30 +1,38 @@
 class Conftest < Formula
   desc "Test your configuration files using Open Policy Agent"
   homepage "https://www.conftest.dev/"
-  url "https://github.com/open-policy-agent/conftest/archive/refs/tags/v0.69.0.tar.gz"
-  sha256 "91bba4a58039c8da1e318f927b42a6c227554623268e49b5c955078a3eb64d82"
+  url "https://github.com/open-policy-agent/conftest/archive/refs/tags/v0.71.1.tar.gz"
+  sha256 "1bf5a6ff4b9d7bd943b9713ace13c83c40b77fd3fcf2a9659f32be67c4a2c368"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/conftest.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f41dbda68a6932878f6b26a976256eb415b179f552fd81e10966b0ee39c1bb9f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f41dbda68a6932878f6b26a976256eb415b179f552fd81e10966b0ee39c1bb9f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f41dbda68a6932878f6b26a976256eb415b179f552fd81e10966b0ee39c1bb9f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "20074a465ce01f069909f6953447dd05a1d1ca335dd8fc03eec005fdf669a52e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "91d89282e5bc2ee6cb118e355bd420c3b7e381cd26badb2c42ddcd4e51cbacfd"
-    sha256 cellar: :any,                 x86_64_linux:  "e7846f4cf2ece44da7ac537953b27ed639932836191b1bb522211fae3bb4dd77"
+    rebuild 1
+    manifest_sha256 "40b6c66378553fe92be1d62fb23ade36d4e1f9b953cf26be4d4f75976a31e139"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c2b306fb1560944374b67ff2e5ea1d79abd99fe42277baa8684ca18f368210d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c2b306fb1560944374b67ff2e5ea1d79abd99fe42277baa8684ca18f368210d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1c2b306fb1560944374b67ff2e5ea1d79abd99fe42277baa8684ca18f368210d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2eeedbb293d92583e484fe1442cbba07036be3647cba8ffa9ef7705046f8824d"
+    sha256 cellar: :any,                 x86_64_linux:      "51fd7a108b7739364730e63f341d83b449ce9c9f0e1b7dd2417b5a496b4898ac"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-X github.com/open-policy-agent/conftest/internal/commands.version=#{version}"
+    ldflags = "-X github.com/open-policy-agent/conftest/internal/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"conftest", shell_parameter_format: :cobra)
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/conftest --version")
     assert_match "Test your configuration files using Open Policy Agent", shell_output("#{bin}/conftest --help")
 
     # Using the policy parameter changes the default location to look for policies.

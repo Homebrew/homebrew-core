@@ -10,10 +10,13 @@ class ChromeExport < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "ec86c8201e1950d3c091e84b8ac6c06b4f1e2c8ce9f3608fdcaf5712edcd89a6"
     sha256 cellar: :any_skip_relocation, all: "4eb537cddb8040188b19d7e91771f1e85f31760b36b053f57d606e2356110f2a"
   end
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     bin.install "export-chrome-bookmarks", "export-chrome-history"

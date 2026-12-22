@@ -6,23 +6,25 @@ class CoboCli < Formula
   url "https://files.pythonhosted.org/packages/a4/78/6ce4772eac6acfdf58c1b2f51c4a074e7abf8ab44bb3c6e37ff998ef888a/cobo_cli-0.1.10.tar.gz"
   sha256 "fc631b4b51346941fcde398080e23cace14afb922ed9754777d2e0bb3e9763d6"
   license "MIT"
+  revision 2
   head "https://github.com/CoboGlobal/cobo-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "88cb56e7953b2cbf533015992d01c00ef06df4cba17f6e03a6569aac1ce48ad4"
-    sha256 cellar: :any, arm64_sequoia: "543eb52ebddec3f7cd090d89cf3f8c4c85ca351c38a9e9c2636448b6b487d267"
-    sha256 cellar: :any, arm64_sonoma:  "be0d6b7580cf6c3c8623e153b4ba0080e3f15ff209ea8e89c23e089628d7db3d"
-    sha256 cellar: :any, sonoma:        "68196ab45a13ae2db473edd79ec330b2c41d50f1901878ec6622d39235a86bd7"
-    sha256 cellar: :any, arm64_linux:   "3b98a46864cddcc1416bb63bdd8a8ef0b0579a48c16612fe54efbc7cda41dd48"
-    sha256 cellar: :any, x86_64_linux:  "37b951f57447afb1aaf9421a5c2a3f7d10438eafb422b69f6d3004fa97897647"
+    manifest_sha256 "38b638f36dc056e50f7f5b2c3425702f747c80009a5fd1bdd39f5f8b8f7a63a5"
+    sha256 cellar: :any, arm64_golden_gate: "addcd50b7fe1e588c36ca5f1babe2ed50b432ddb0682f94d7992957a93c23986"
+    sha256 cellar: :any, arm64_tahoe:       "7d197f1eaa311cb10e365cf271e266104bc58358491db26cce2add6a96f530c0"
+    sha256 cellar: :any, arm64_sequoia:     "35337c24c2a9d6fe55042acd59dd6e5d722740a0b0644560c7d2a43d490824be"
+    sha256 cellar: :any, arm64_linux:       "7b656093f3b5b2e2ec4128784904cfff92afc785b69d39100570103522bf0f10"
+    sha256 cellar: :any, x86_64_linux:      "365b5749e42ec5aaa3026af19c37cd387de90dbcf906d885877572174ab7279f"
   end
 
+  depends_on "rust" => :build # for dnspython > uv_build > maturin
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "libsodium"
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "libffi"
 
@@ -30,13 +32,13 @@ class CoboCli < Formula
                 extra_packages:   "typing-inspection"
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/e5/3f/143b048436775b0f76ac3eec145c019e8173ccc2885c8f20319b996d5e83/charset_normalizer-3.5.1.tar.gz"
-    sha256 "6117b84ea48435e5356dc737f5121485c30920ba43375fa7b434fd753df0eac3"
+    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
+    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/76/d4/81420972a676e8ffea40450d8c8c92943e7218a78fe9b64359836cc9876b/click-8.4.2.tar.gz"
-    sha256 "9a6cea6e60b17ebe0a44c5cc636d94f09bd66142c1cd7d8b4cd731c4917a15f6"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "dataclasses-json" do
@@ -45,8 +47,8 @@ class CoboCli < Formula
   end
 
   resource "dnspython" do
-    url "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz"
-    sha256 "181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f"
+    url "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz"
+    sha256 "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9"
   end
 
   resource "email-validator" do
@@ -65,8 +67,8 @@ class CoboCli < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/5f/f7/abb373e5757eaec4b922b92f97ec8d6d7e057cf06778247604fbc4e7c3f3/idna-3.19.tar.gz"
-    sha256 "5e0811a4383b21dc5838069f801c4fb62113b7447663d2530d2bd6e77b49bf15"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "marshmallow" do
@@ -75,8 +77,8 @@ class CoboCli < Formula
   end
 
   resource "mypy-extensions" do
-    url "https://files.pythonhosted.org/packages/a2/6e/371856a3fb9d31ca8dac321cda606860fa4548858c0cc45d9d1d4ca2628b/mypy_extensions-1.1.0.tar.gz"
-    sha256 "52e68efc3284861e772bbcd66823fde5ae21fd2fdb51c62a211403730b916558"
+    url "https://files.pythonhosted.org/packages/d0/6f/43edf3be2748d0e40974a5ee046a8bb4c9961a4bdd3e7d5c6dcbf32d1af6/mypy_extensions-1.2.0.tar.gz"
+    sha256 "c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51"
   end
 
   resource "packaging" do
@@ -130,13 +132,20 @@ class CoboCli < Formula
   end
 
   resource "typing-inspection" do
-    url "https://files.pythonhosted.org/packages/a3/26/b09b8010994eccc3c09092e6b34058f36a460eea2d4c3e8b910c695975a0/typing_inspection-0.4.4.tar.gz"
-    sha256 "547274fa6b0a561ccf549cc9524b999a578e737d015d8709d021f9d0d13bea47"
+    url "https://files.pythonhosted.org/packages/ff/50/0195198eb1d75bab716bb0a813abea4cc394bfa17a92a189f021a34859af/typing_inspection-0.4.5.tar.gz"
+    sha256 "7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7"
   end
 
   resource "urllib3" do
     url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
     sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+
+    # Backport fix for OpenSSL 4 until cobo-cli updates urllib3 pin to allow 2.8.0
+    patch do
+      url "https://github.com/urllib3/urllib3/commit/627636551e0e0159996b0f28dd21a60372cc5b10.patch?full_index=1"
+      sha256 "6e5f13b1b60313fbd8a70d0aab58f7c6a413f641ad6fa2e5a3539e3de68bbe27"
+      type :backport
+    end
   end
 
   resource "websocket-client" do
@@ -144,15 +153,34 @@ class CoboCli < Formula
     sha256 "3239df9f44da632f96012472805d40a23281a991027ce11d2f45a6f24ac4c3da"
   end
 
+  # Make the removed OpenAPI spec optional
+  patch do
+    url "https://github.com/CoboGlobal/cobo-cli/commit/576d1f6a77565ee7823d1c1c2ab28ed6dda4c48d.patch?full_index=1"
+    sha256 "92eb35be25c6b0d17855157f4bdb4d1d7c2eff34250c0b681649a2cb0eb141b6"
+    type :backport
+    resolves "https://github.com/CoboGlobal/cobo-cli/pull/23"
+  end
+
+  allow_network_access! :build
+
   def install
+    urllib3 = resource("urllib3")
+    odie "Remove urllib3 check as version is now >= 2.8.0!" if urllib3.version >= "2.8.0"
+    odie "Restore urllib3 patch!" if urllib3.patches.empty?
+
     virtualenv_install_with_resources
 
     generate_completions_from_executable(bin/"cobo", shell_parameter_format: :click)
   end
 
   test do
-    assert_match "Available webhook event types:", shell_output("#{bin}/cobo webhook events")
-
     assert_match version.to_s, shell_output("#{bin}/cobo version")
+
+    output = shell_output("#{bin}/cobo keys generate --key-type API --file #{testpath}/keys.env")
+    pubkey = output[/Public key: (\h{64})/, 1]
+    secret = (testpath/"keys.env").read[/^COBO_API_SECRET=(\h+)$/, 1]
+    system bin/"cobo", "keys", "validate", "--secret", secret, "--pubkey", pubkey
+    assert_match "Public key does not match",
+                 shell_output("#{bin}/cobo keys validate --secret #{secret} --pubkey #{"0" * 64} 2>&1", 1)
   end
 end

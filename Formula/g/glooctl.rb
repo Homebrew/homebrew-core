@@ -1,8 +1,8 @@
 class Glooctl < Formula
   desc "Envoy-Powered API Gateway"
   homepage "https://docs.solo.io/gloo-edge/main/reference/cli/glooctl/"
-  url "https://github.com/solo-io/gloo/archive/refs/tags/v1.22.3.tar.gz"
-  sha256 "69150674c01271cc1f9bd6b0970814f76e31d390d525a7662a5e983928ceb5d8"
+  url "https://github.com/solo-io/gloo/archive/refs/tags/v1.22.11.tar.gz"
+  sha256 "86cc193c238c6e208b0ec37cac4ee84e5f2be22f8799739180e01e4fcd145705"
   license "Apache-2.0"
   head "https://github.com/solo-io/gloo.git", branch: "main"
 
@@ -16,17 +16,24 @@ class Glooctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b02ef50ef27e70bd06771cc4b4421bd80af2697489df5d8d83e7666193aa9c26"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3594730e1f3a296ac60a2a73523a6012c8ec4f2698b2a23cb961e9ed66e2c0d0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1a363bf94b8b4f9618ba6209f03c9dc8213f799c340f353a2afe07ca0ac4a583"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b6adda73bdf542a6e88ed59e29e11439b2175d0bafa35c38ff4f59955430a89d"
-    sha256 cellar: :any,                 x86_64_linux:  "cbcfc4e404d033f861ae32bc337af9e124936dd22b4bfea00baf611dab70ea4a"
+    manifest_sha256 "f4cfe07af9fbc63cedced9d41980b47449a9376cb23f6b724fd6ddbe8e83b91a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "56ead759a9e8e5e74144b624738c2b5156dd8636ace17a00795e4678097ceef6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0e6dea3c00f790603edc9aa11683d49e0b98f37c891531fd2d81fa6259f026a0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69add6f923c472cbbbc8c6ef5137559d9755c38c7253101a37c8be719b4a510e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f4b0a1d41c1f931fdbc73db18f897e75ea67293a13c21a06f1e7f29f8cffbd60"
+    sha256 cellar: :any,                 x86_64_linux:      "be0876d63d61a7fbadfd03a472dfbcb19744b1601f390c7ac4f7ac196c6e1f95"
   end
 
   deprecate! date: "2026-12-31", because: :deprecated_upstream
   disable! date: "2027-12-31", because: :deprecated_upstream
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "--X github.com/solo-io/gloo/pkg/version.Version=#{version}"

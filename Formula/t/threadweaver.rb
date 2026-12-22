@@ -1,8 +1,8 @@
 class Threadweaver < Formula
   desc "Helper for multithreaded programming"
   homepage "https://api.kde.org/threadweaver-index.html"
-  url "https://download.kde.org/stable/frameworks/6.29/threadweaver-6.29.0.tar.xz"
-  sha256 "0d61797f9400acea7c94a0998e21954685f2de0b2c57760b85186560819fd5cc"
+  url "https://download.kde.org/stable/frameworks/6.32/threadweaver-6.32.0.tar.xz"
+  sha256 "b3ee9e6cdfdb3dec7c7df8e7f66ace6a94e73a531ba4f1d8f7b74360e7201e05"
   license "LGPL-2.0-or-later"
   head "https://invent.kde.org/frameworks/threadweaver.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Threadweaver < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7e086e70d89345492c037f70cd7dd3c644b467d4b71f5495770764a00707ebb2"
-    sha256 cellar: :any, arm64_sequoia: "0255a638cca38befc775e2006da5bc5f003cb5c314f9770a2e0a47ec902ffed7"
-    sha256 cellar: :any, arm64_sonoma:  "e25ab3887fba44e1bea0c72d84847c5d5ed051b27664ba819e0dec34a31e9b72"
-    sha256 cellar: :any, sonoma:        "adaffc30340ad3aa7078f9bec5c4fd0edb4a74fea6345e113f721bc05168d832"
-    sha256 cellar: :any, arm64_linux:   "6f214403a2a425ae7fdd21320950aa7cbd740a61063439c3df916532bbb6fbc3"
-    sha256 cellar: :any, x86_64_linux:  "1dba4a03c99ddd8d748c9e33c88b6f2fb1c556deac8ec7b23af3c929a1eb6a57"
+    manifest_sha256 "f107917b955193706393e6ae77e6ac63cb113cd49059faee43878afb6ccecfcf"
+    sha256 cellar: :any, arm64_golden_gate: "1b2a737109308dd9a68d33675eab25addd5cada00aa53d4eb6dc360343b35db4"
+    sha256 cellar: :any, arm64_tahoe:       "76dce7506e6d698e4229cdca6ced2686ceecf47ed3f8798caa57c61a5a218152"
+    sha256 cellar: :any, arm64_sequoia:     "4c4c4109b5944b1656ab46fb122068df9e2e7bb59d98b6a5cccff5cb9972c98b"
+    sha256 cellar: :any, arm64_linux:       "75e95a42069fd4ff13ce4a102b6f1c95f7612dbfb2dd5eba9b859e791a945c20"
+    sha256 cellar: :any, x86_64_linux:      "ac2f1c4d5fc4c6ca5c0430d55327aa95b17aa66926c4ac9caa718cb41f8bd4ec"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -25,6 +25,8 @@ class Threadweaver < Formula
   depends_on "extra-cmake-modules" => [:build, :test]
   depends_on "qttools" => :build
   depends_on "qtbase"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_QCH=ON", *std_cmake_args

@@ -3,32 +3,39 @@ class Badkeys < Formula
 
   desc "Tool to find common vulnerabilities in cryptographic public keys"
   homepage "https://badkeys.info"
-  url "https://files.pythonhosted.org/packages/43/71/e2a8f3e504f3cdaeded9c4726dff0929d38ec4ab447560019c690a4777a3/badkeys-0.0.20.tar.gz"
-  sha256 "b1cbf5722dd3daf34d7dd205b33d0a57650608ce7a3ce6d6be595c6cfa5d27f2"
+  url "https://files.pythonhosted.org/packages/88/05/20473adb8dddf078263f44d9763abea75dfe205cdacacb8331bbe6122223/badkeys-0.0.24.tar.gz"
+  sha256 "f70301a9cfab14dac77531f69b588027335696db569dbcb2b69eea1173dde65b"
   license "MIT"
   head "https://github.com/badkeys/badkeys.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "782ce0a0ddb91780b60e5de6b43af415f82705228d07c51a407d7cdbf6fb58b3"
-    sha256 cellar: :any, arm64_sequoia: "17ab5252ef5caf13185ec3f17c681415fe1aba25ebadd1c485d099bd3d435a4d"
-    sha256 cellar: :any, arm64_sonoma:  "bcd881be16bda24b4b8846605ab14191525a702a5d3d23da075b7548f73451f9"
-    sha256 cellar: :any, sonoma:        "10d63e76b950fa2afa98b55c559b170abab0ab2280abc35ab141542c98b6f0d0"
-    sha256 cellar: :any, arm64_linux:   "39440953d69aec9be44039a73443708372aa9d5ed89aac4e4a4f72996ead5c1f"
-    sha256 cellar: :any, x86_64_linux:  "28e1a8d73bb7867d4fe2ed590364a9a39c8d00e855326d3dadf06f9acc8527d1"
+    manifest_sha256 "8ceae200245bbfb470dc95b34a0c9339c1e927f21d9a60c5bda122cbbc7631e0"
+    sha256 cellar: :any, arm64_golden_gate: "910d660a25c605eced5f6416148e3ec94b5b4e0fa885e265c3a36301c1a785b6"
+    sha256 cellar: :any, arm64_tahoe:       "c8018e1bc0a298cc8ea6ed10f07503079686b1a8e4f47a99ecb2baf8027c77a0"
+    sha256 cellar: :any, arm64_sequoia:     "7b6c7604300f8010430c938fa34cb8cf88d7b9054362c25e894227ba8ed28df3"
+    sha256 cellar: :any, arm64_linux:       "9d2eb6bdb71a565ad11903ef1da9c92651cd127744a4f4dcaf4c6d38f0169bd8"
+    sha256 cellar: :any, x86_64_linux:      "4f56e7a8e3c45b164efd9fd4e86657655b512e7891682af2598e722de26b2dfd"
   end
 
   depends_on "cryptography" => :no_linkage
   depends_on "gmp"
   depends_on "libmpc"
   depends_on "mpfr"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages exclude_packages: "cryptography"
 
   resource "gmpy2" do
-    url "https://files.pythonhosted.org/packages/03/47/5c59682cd4d94291382f447dbe1f6229c8b8a144aa85d32d38ecaf8cfb73/gmpy2-2.3.1.tar.gz"
-    sha256 "313f35e9fe6b9ddf72759b14dac25166fe5757c970403e4bbf87a70ab2be07df"
+    url "https://files.pythonhosted.org/packages/0b/3d/1c648af871024438207d5a017fb3f0ebc6da6b59bb9ff6f5047464a3192d/gmpy2-2.3.2.tar.gz"
+    sha256 "f20b7e2f8fd16f8d6846bb5b73359c3cc5aa41ec5cf266321d362f547c8fd097"
   end
+
+  resource "pyopenssl" do
+    url "https://files.pythonhosted.org/packages/ae/f8/288355ae9e0b7e21b600807009cc3494bc90234c643b75c400ec51e9060a/pyopenssl-26.5.1.tar.gz"
+    sha256 "390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa"
+  end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

@@ -1,8 +1,8 @@
 class Kraftkit < Formula
   desc "Build and use highly customized and ultra-lightweight unikernel VMs"
   homepage "https://unikraft.org/docs/cli"
-  url "https://github.com/unikraft/kraftkit/archive/refs/tags/v0.12.15.tar.gz"
-  sha256 "285028e9216723ba8b4ec1bf8ce2b4d121ba76f186519b6ebc2fa4b99e53c828"
+  url "https://github.com/unikraft/kraftkit/archive/refs/tags/v0.13.1.tar.gz"
+  sha256 "7e9c1f7e0d83e245987517892af64bdf555c76818ecd61d28a2d6620252ea8cc"
   license "BSD-3-Clause"
   head "https://github.com/unikraft/kraftkit.git", branch: "staging"
 
@@ -12,15 +12,21 @@ class Kraftkit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0a1ff6697028d85f8fcf4e22517155d523209135e395abbc7e654f4a1bf0cbf8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eee06a268e1cd6d16e8530be4651f765a30b459218414824da25b17ada16e729"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0523ba9d72bb17c7e2783a861142d8c499c017f122c7971f921f369dbf73b9ad"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e7b20fdffb21c9b2171a74c37658f002a4550ed2f11eec2016773b3efcfaaac8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a5e8ac3e5594eb862d90ffb7db27cbe4a8deb294692292b1f7326168d04f0cf6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "92f2d1640760d6422693fedae1cdcc16a40793625d41e310cc7b65d76f324f73"
+    manifest_sha256 "08e39c88802e3cb18259c55a98be8e6b8acf6fb562270a84c5ec59c656554f5d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ec1933301c640ae5dd838d241073f112248579f1dda402cf5dff9ee82dc0f10f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0b9ce31aa08cba5553da4ed4f9791a2bf3eb4c9462d9ae6f1803856b848170f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a32631fe978c42ccba8406ec320af0058e2afacd2c3a1a261e85ff6d66884fc3"
+    sha256 cellar: :any,                 arm64_linux:       "5aaf30a2e1058717c77572be9967b7460e6a40c65174440c3c95a8e8a8e56225"
+    sha256 cellar: :any,                 x86_64_linux:      "2f14959d7cfc5a89e5c423f7fa42dcd7511cfc32577fbb72fe3ecb3a761e14b6"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1"
@@ -30,11 +36,7 @@ class Kraftkit < Formula
       -X kraftkit.sh/internal/version.commit=#{tap.user}
       -X kraftkit.sh/internal/version.buildTime=#{time.iso8601}
     ]
-    # Upstream suggested workaround for undefined: securejoin functions
-    # Issue ref: https://github.com/unikraft/kraftkit/issues/2581
-    tags = %w[
-      containers_image_storage_stub containers_image_openpgp netgo osusergo
-    ]
+    tags = %w[containers_image_openpgp exclude_graphdriver_btrfs netgo osusergo]
     system "go", "build", *std_go_args(ldflags:, tags:, output: bin/"kraft"), "./cmd/kraft"
 
     generate_completions_from_executable(bin/"kraft", shell_parameter_format: :cobra)

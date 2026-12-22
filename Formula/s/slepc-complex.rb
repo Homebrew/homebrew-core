@@ -1,8 +1,8 @@
 class SlepcComplex < Formula
   desc "Scalable Library for Eigenvalue Problem Computations (complex)"
   homepage "https://slepc.upv.es"
-  url "https://slepc.upv.es/download/distrib/slepc-3.25.1.tar.gz"
-  sha256 "906ddbe15a20774c23ddcdf13a5054889d00a26c3c37463447ee593c757d03ee"
+  url "https://slepc.upv.es/download/distrib/slepc-3.26.1.tar.gz"
+  sha256 "d9b8bb27f6402e72e9d8f7ae9a1de241ff772b55d0bf265e8e10c61750f49cb9"
   license "BSD-2-Clause"
 
   livecheck do
@@ -10,12 +10,12 @@ class SlepcComplex < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "de1a0d597d6d9867024781f8d5990bd82ebc34dbf1c394a95d3fd2c0996c5d97"
-    sha256 arm64_sequoia: "25381b6aa0fcfec55713f8e4771add1dd72b853196ee18e9f823ac55d744eb88"
-    sha256 arm64_sonoma:  "05063a6b83b50453c48b1b8a30ea09d9bd31732214ffa891ca047dec78fe9b17"
-    sha256 sonoma:        "7f6ca31f531c31fccf186442e012cc88f4820dc3b8d82fb0edfa0a7d73c21981"
-    sha256 arm64_linux:   "f4c3ebfa585a1e29ccf238625a69088eafd40397c8cdb8aa2a4b6b69bad83c6c"
-    sha256 x86_64_linux:  "ccf9450ca0c24fcae2259b1a20284a277730eeb95ec8fa7bae670eb95464cf31"
+    manifest_sha256 "c9cadc60d2236d9aaceccbeadb8f764c2c801ee5587dff0334b833d9781848cb"
+    sha256 arm64_golden_gate: "7f840add5705bbdebf81c3ded67bbd8901607b3d4386631dd4066896c9bf0c2d"
+    sha256 arm64_tahoe:       "802be17cac3210eb7236743362a81aa7282c5f83ddd383956f9cb3cc92aaad2b"
+    sha256 arm64_sequoia:     "2c96a29adcb3994ce95c403460a58ff20f14eb2884d16ee130239f925af26472"
+    sha256 arm64_linux:       "618741230266683c686e29333e1a8861fc4fea63e4b875f814dd155b8cd7e5f4"
+    sha256 x86_64_linux:      "f910b556aa3bd40cdb30e7157cdfd86be76638c46a26e941b20eb2b8ccbfd4f2"
   end
 
   depends_on "open-mpi"
@@ -34,6 +34,8 @@ class SlepcComplex < Formula
 
   conflicts_with "slepc", because: "slepc must be installed with either real or complex support, not both"
 
+  deny_network_access!
+
   def install
     ENV["PETSC_DIR"] = Formula["petsc-complex"].prefix.realpath
     ENV["SLEPC_DIR"] = buildpath
@@ -46,8 +48,8 @@ class SlepcComplex < Formula
 
   test do
     pform = "petsc-complex"
-    flags = %W[-I#{include} -L#{lib} -lslepc -I#{Formula[pform].include} -L#{Formula[pform].lib} -lpetsc]
-    flags << "-Wl,-rpath,#{lib},-rpath,#{Formula[pform].lib}" if OS.linux?
+    flags = %W[-I#{include} -L#{lib} -lslepc -I#{formula_opt_include(pform)} -L#{formula_opt_lib(pform)} -lpetsc]
+    flags << "-Wl,-rpath,#{lib},-rpath,#{formula_opt_lib(pform)}" if OS.linux?
     system "mpicc", pkgshare/"../slepc/examples/src/eps/tutorials/ex2.c", "-o", "test", *flags
     output = shell_output("./test -terse")
     # This SLEPc example prints several lines of output. The 7th line contains

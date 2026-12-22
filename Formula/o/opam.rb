@@ -1,9 +1,10 @@
 class Opam < Formula
   desc "OCaml package manager"
   homepage "https://opam.ocaml.org"
-  url "https://github.com/ocaml/opam/releases/download/2.5.2/opam-full-2.5.2.tar.gz"
-  sha256 "b3623809567f19ed6b5d679b8c7bbc0bdec9418bff4a875ff0799d446d8555c3"
+  url "https://github.com/ocaml/opam/releases/download/2.6.1/opam-full-2.6.1.tar.gz"
+  sha256 "ebbaffa4192e69d612d2c1a5fc5a15b32730322d7e34bc4456ad4076bb987007"
   license "LGPL-2.1-only"
+  compatibility_version 1
   head "https://github.com/ocaml/opam.git", branch: "master"
 
   # Upstream sometimes publishes tarballs with a version suffix (e.g. 2.2.0-2)
@@ -22,12 +23,12 @@ class Opam < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b0b6bfce1051e49930f546f98c2fa091b139693b9928a2430c02bb23dd05d42d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ec2877603b2b08aa53acd6323e2b13a5dce214f43da6469897f7b9397b5b65f1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3b2dfe20800aee2c5c69ffee27e2221ed3b30cba4508317da0f70117f50070b6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "35a4afd97a9951ca0dc3dcf65e677d54936649fe43c2107b7ad2bc4df755227c"
-    sha256 cellar: :any,                 arm64_linux:   "01eae40001fd0a8f6e3346758d2de6b4027bb838f93c7c5470b8d2cc08adef13"
-    sha256 cellar: :any,                 x86_64_linux:  "ad75dafb8b3159be00ccf60cb5e6474939610503e9b81847eaa00f005adac516"
+    manifest_sha256 "237cb33482a1ce66b5901f707c33933799d7139d14174e88a161da157b67691e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "65aef9939bb8a7d25547e9d5997c6c02026e6bcec2e85b39560a690a64ebd8c9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82d27fc543dfa4ba9c8724432511b325198626d1f314e4915e2d129d24598116"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0588e2f9616926a171ba59287de00181b3a65aed3e5d185e97fa50ba26c7444"
+    sha256 cellar: :any,                 arm64_linux:       "dba1c12e1d41519f1e5ca1254a577959b7b802803ebd2c2391c2e93416ca26dc"
+    sha256 cellar: :any,                 x86_64_linux:      "81d90ec454f53c9dee1efb34af235bb1cb81659e4c7cfdcbd4b96cace23e1fcc"
   end
 
   depends_on "ocaml" => [:build, :test]

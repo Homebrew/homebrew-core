@@ -1,9 +1,10 @@
 class Tinysparql < Formula
   desc "Low-footprint RDF triple store with SPARQL 1.1 interface"
   homepage "https://tinysparql.org/"
-  url "https://download.gnome.org/sources/tinysparql/3.11/tinysparql-3.11.1.tar.xz"
-  sha256 "cfd46021ee1514ad435e714f7aa1ec7a787c7f516a94f4c7438897ee3d6eca1e"
+  url "https://download.gnome.org/sources/tinysparql/3.12/tinysparql-3.12.0.tar.xz"
+  sha256 "40e3e3ae9811ae07a94ac7dfe8259f218679ebb1c9bc98d7ab345b2405926b57"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
+  revision 1
   head "https://gitlab.gnome.org/GNOME/tinysparql.git", branch: "main"
 
   # TinySPARQL doesn't follow GNOME's "even-numbered minor is stable" version
@@ -15,12 +16,12 @@ class Tinysparql < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "09243fa8ca6c894e94fe7b6b061cf01894bc041959ef4bf880a95ba2f45b4b2d"
-    sha256 arm64_sequoia: "bb41121e6df1a9216611c53cd2b3d6f0ac83a057b5371e2edd45fbfe57581908"
-    sha256 arm64_sonoma:  "865f12d2617eb5b49dca8fba5c552f832ca1d7a6d28c14fbd6ff62ac94f672ed"
-    sha256 sonoma:        "5d71b933c2c672a09c96184a308285dabb9d9c09afd3b8e9258878c6135b6373"
-    sha256 arm64_linux:   "c29b33dbc0392d8dfe2660754ec76292bddccc79d07a943e03111ba4d45a70d8"
-    sha256 x86_64_linux:  "03f94a5ec379639b70423314555bee512d5e6a2d69a0a7bb9b1e7154cf5348fe"
+    manifest_sha256 "64f8af3dd385d72c239f46123e1a208c1b9450e35d8b846d8f444f3b58deb340"
+    sha256 arm64_golden_gate: "f3a3fa79d247071aef1693e23736493547f6451d1023980f31d48eb83687c0e4"
+    sha256 arm64_tahoe:       "41f53597b99d193d0b0d97d3acfaf5749fae91e40508ce489bcb184ac1f33ac5"
+    sha256 arm64_sequoia:     "698818722e7f8cbada0871b90ffa22acb3d64adf3d533ecccbb3c5df3bb67385"
+    sha256 arm64_linux:       "ab4a0ba4c4c5c10142fe8a1e3199ebc49b6af97f17b7a030ea95f430f6af8339"
+    sha256 x86_64_linux:      "1c61bfa231a650dd43732b73854dbae8b20ddbb2b26524a12bd6f49e0def90df"
   end
 
   depends_on "gettext" => :build
@@ -32,7 +33,7 @@ class Tinysparql < Formula
 
   depends_on "dbus"
   depends_on "glib"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "json-glib"
   depends_on "libsoup"
   depends_on "sqlite"
@@ -42,6 +43,8 @@ class Tinysparql < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
@@ -102,9 +105,7 @@ class Tinysparql < Formula
       }
     C
 
-    icu4c = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                .to_formula
-    ENV.prepend_path "PKG_CONFIG_PATH", icu4c.opt_lib/"pkgconfig"
+    ENV.prepend_path "PKG_CONFIG_PATH", dep("icu4c").opt_lib/"pkgconfig"
     flags = shell_output("pkgconf --cflags --libs tracker-sparql-3.0").chomp.split
     system ENV.cc, "test.c", "-o", "test", *flags
     system "./test"

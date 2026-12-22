@@ -1,22 +1,29 @@
 class Kubelogin < Formula
   desc "OpenID Connect authentication plugin for kubectl"
   homepage "https://github.com/int128/kubelogin"
-  url "https://github.com/int128/kubelogin/archive/refs/tags/v1.36.3.tar.gz"
-  sha256 "b8ef89b66887b9da17e2e585b906021c436a117354aa2758a83e08412eeb8ede"
+  url "https://github.com/int128/kubelogin/archive/refs/tags/v1.36.5.tar.gz"
+  sha256 "c22864749dfc7d299ec18bead6e32501de6f278fcb0d82781feb63d65f3d80ed"
   license "Apache-2.0"
   head "https://github.com/int128/kubelogin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c2ebc21dcb9ea13139e4ef305af8eeb024edf6880e81ccaa4c0d51557b6a5335"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c2ebc21dcb9ea13139e4ef305af8eeb024edf6880e81ccaa4c0d51557b6a5335"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c2ebc21dcb9ea13139e4ef305af8eeb024edf6880e81ccaa4c0d51557b6a5335"
-    sha256 cellar: :any_skip_relocation, sonoma:        "39d8d47fc8400c4f11b613bf7670c19ab1630fc5f9f0f1ecec949e5231f2c9ea"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f4bc01589c3a45a05d747d2524f103a4c8ae1386cdd494d582cb614cc7a016b2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "033ec8de4f686e7290a1c45967fa81e2ef4f97d592fa67bc39ec63ea61fbca09"
+    manifest_sha256 "c74582aa144614b239ce5a231c5793683ff3cf3d7d720ca5693b5a573eb76c92"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e3df0b24e35f46fb69ab5a36b3f58391c5ec6ab3431c5651c70d2a188e1acb07"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3df0b24e35f46fb69ab5a36b3f58391c5ec6ab3431c5651c70d2a188e1acb07"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3df0b24e35f46fb69ab5a36b3f58391c5ec6ab3431c5651c70d2a188e1acb07"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "44d69d1464a24aa8a75724d3aa2c7d2c93f0f750fa44f1ce3415c9c2eedf9834"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "69ffa49d5f5baadcf2cdec61e0a01b8501dc0214b5a2916152bbf044fb456f69"
   end
 
   depends_on "go" => :build
   depends_on "kubernetes-cli" => :test
+
+  # `test do` block performs OIDC discovery against samples.auth0.com
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"

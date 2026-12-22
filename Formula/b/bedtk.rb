@@ -7,17 +7,21 @@ class Bedtk < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cd6687dd9bad59b278142fd479824d407c6a905c24626b97f1539ad7eeb5caa9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "74a65feea27bbbde2c15445ad3f9c3c2b2a519b3128e789356daf7ed0700ebeb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "662b0278c4f58613e36036346bf93855ae5ddc59659bad93b6eea2e8dcd67083"
-    sha256 cellar: :any_skip_relocation, sonoma:        "149a91b7c3a8bff8b66d0cf23407ea2c1b9acb261cadb85e73ab887b7426d6e6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "634e3fce5cdedd155c531a2d98e327bc7312d9553236fbefa771eb05499c8d48"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "96e41ae22f6efd0be9dd6f7b8facec49bcef5f9f563dc73420ca7631904850a2"
+    manifest_sha256 "13a2f399150d0d19a4e2e7b33d6a8a6edf37716470628de4b1ab591e0d5087d1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "060c0992f3f27b68639c249180cdf539fd47ea861c1939045131e55b8f073050"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd6687dd9bad59b278142fd479824d407c6a905c24626b97f1539ad7eeb5caa9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "74a65feea27bbbde2c15445ad3f9c3c2b2a519b3128e789356daf7ed0700ebeb"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "662b0278c4f58613e36036346bf93855ae5ddc59659bad93b6eea2e8dcd67083"
+    sha256 cellar: :any_skip_relocation, sonoma:            "149a91b7c3a8bff8b66d0cf23407ea2c1b9acb261cadb85e73ab887b7426d6e6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "634e3fce5cdedd155c531a2d98e327bc7312d9553236fbefa771eb05499c8d48"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "96e41ae22f6efd0be9dd6f7b8facec49bcef5f9f563dc73420ca7631904850a2"
   end
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "make"

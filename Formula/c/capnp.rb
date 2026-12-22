@@ -1,10 +1,10 @@
 class Capnp < Formula
   desc "Data interchange format and capability-based RPC system"
   homepage "https://capnproto.org/"
-  url "https://github.com/capnproto/capnproto/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "d5ebdf858e9885c33d4b3f765006d68bd66e9b002bf4d607ff4317ef9c1aac6a"
+  url "https://github.com/capnproto/capnproto/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "b293b30426b0cb7cf528a24c118ba484aaf9fbed887b723aded02ce4f369bfa2"
   license "MIT"
-  compatibility_version 3
+  compatibility_version 5
   head "https://github.com/capnproto/capnproto.git", branch: "v2"
 
   livecheck do
@@ -13,20 +13,22 @@ class Capnp < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "5665a71fb8c0b1fcb4a093a9184af9f7e0c272a50dfa1034c720f9aefbfa5853"
-    sha256 arm64_sequoia: "631e9a4c90da11c4c4530ffab27ab993c309af1ab40f5db0ea4303210e01dab8"
-    sha256 arm64_sonoma:  "6528998926fad4016e93d0ba899fed20e460b410562bce475542ace24f25303e"
-    sha256 sonoma:        "5f137b8eabb0147b51e77bfc9ec99855ae0231a1aa54a2f9df3fcc97beaff527"
-    sha256 arm64_linux:   "40568ae1e83cafce1333b0880b29e841fefb81e886201046edffe5dca9eed83f"
-    sha256 x86_64_linux:  "53597d8b7773ca1762768b64538c5c5ecd85fe01b6b0fc9537f568c64a6de8ad"
+    manifest_sha256 "e3336aa5038247f9fce6365a6f7b795bd4ff3eb4027a82ce731d34c526f4d554"
+    sha256 arm64_golden_gate: "28f1483ddffc1244d05c573842624c354b2ac8b46c4c36181c1c6bf5520b26e9"
+    sha256 arm64_tahoe:       "849e7be93e3c32829cd24477a83893c33eaefd40e633af0527266838ceb99229"
+    sha256 arm64_sequoia:     "f997ea52ad6a412f2f0570616c9e7644023034721dbac209a573b218839f4893"
+    sha256 arm64_linux:       "e6878becdc40a56a75f613f6faa61d36560d4b6ce3c705a99b6bc5a42931878c"
+    sha256 x86_64_linux:      "7cdad3dafeb3740844e17ef07d36ddafd65037c7e9c26d3ec2580d9373fb6f7a"
   end
 
   depends_on "cmake" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Build shared library

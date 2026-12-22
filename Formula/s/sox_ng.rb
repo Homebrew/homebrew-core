@@ -1,9 +1,10 @@
 class SoxNg < Formula
   desc "Sound eXchange NG"
   homepage "https://codeberg.org/sox_ng/sox_ng"
-  url "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-14.8.1/sox_ng-14.8.1.tar.gz"
-  sha256 "1dedd9ad574abc576bbda06743867fb778accf98a1eacde1a42913acbf072448"
+  url "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-14.9.0.1/sox_ng-14.9.0.1.tar.gz"
+  sha256 "0e17171b4a4963f431419c234ea81612bb4c5d2d44d934954abc0e4498d8863b"
   license "GPL-2.0-only"
+  compatibility_version 1
   head "https://codeberg.org/sox_ng/sox_ng.git", branch: "main"
 
   livecheck do
@@ -12,11 +13,12 @@ class SoxNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a9481f718eb294147d57280662c9f696d8a73b560be4cd3ba6ee4de7d9114756"
-    sha256 cellar: :any, arm64_sequoia: "b974f68f8218d5d255667ad2a34be8c9d3a8558b0b01c2555956cb51dbed6806"
-    sha256 cellar: :any, arm64_sonoma:  "7ee9392ed3a945b9c5308a35a0e6d0ce306d30adbe22c5b3da9432fcdd5f2328"
-    sha256 cellar: :any, arm64_linux:   "b8b7b8e6ab3cee3be0988ac9136951e1a36791ca23c5b8a13f898a251c9ecb67"
-    sha256 cellar: :any, x86_64_linux:  "b10d761996d46680e7817a5f66101d8b90dfec39c07aa18d1637cc3ed0dc1e67"
+    manifest_sha256 "5220e08bf1150eddb868b8e4cf7e1d2c5dd19ebe5b78df14dda57dbc32098d76"
+    sha256 cellar: :any, arm64_golden_gate: "cb2ca76a951f380bc4ae711cb4f9ce60ac729ab1a2e15db57db6c4679183b149"
+    sha256 cellar: :any, arm64_tahoe:       "fa3a99a096142e1a6283f3313a96d7c4908d6ecaf8d18d93d828721532685eb6"
+    sha256 cellar: :any, arm64_sequoia:     "43dc0f9b2c19fa335ad28a3e66d59c3e869e508a7c43a583dbaadea4fea069fa"
+    sha256 cellar: :any, arm64_linux:       "f9631eef0bf3ed994011199ac4dca0a7f10a209e8a98e0955ce164c2653b2651"
+    sha256 cellar: :any, x86_64_linux:      "3532121ae767f95b49939226f0fd6ea271f36e32582537de104690b7a18c6987"
   end
 
   depends_on "pkgconf" => :build
@@ -40,6 +42,8 @@ class SoxNg < Formula
   end
 
   conflicts_with "sox", because: "both install `play`, `rec`, `sox`, `soxi` binaries"
+
+  deny_network_access!
 
   def install
     args = %w[--enable-replace]

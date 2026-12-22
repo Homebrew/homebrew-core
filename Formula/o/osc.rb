@@ -3,17 +3,18 @@ class Osc < Formula
 
   desc "Command-line interface to work with an Open Build Service"
   homepage "https://openbuildservice.org"
-  url "https://files.pythonhosted.org/packages/30/4b/f30fedc9142a8445f12c92203fbbf6cecb3afc2d14c2e84d4311ef9f1f15/osc-1.27.3.tar.gz"
-  sha256 "c2cf934fe52509cd61887b6daebe2d1d4fb3ac5e80e190eeefa7440e1d6f38fc"
+  url "https://files.pythonhosted.org/packages/a8/42/d26e8cac936012d07780f32274219c160a1c27eb8a75ff8fb44ee5471930/osc-1.28.0.tar.gz"
+  sha256 "f2500db68c0a58282cb9bfc7f48f833a18b7fa7df7cb25db32b14dd278f56af8"
   license "GPL-2.0-or-later"
   head "https://github.com/openSUSE/osc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "c8e7d59efa00e7f369bd5a4e65ab1a2c5af1c49737c8c0fbef78571ca8025f9c"
+    manifest_sha256 "5c6878d316781e4ba821f67c8adbcc955c1eb3433bbacbfa66250daf6b456a74"
+    sha256 cellar: :any_skip_relocation, all: "976ab32c1279c96e449f399097c5aac0bd314e943ac47cb5252329c30b45ac3a"
   end
 
   depends_on "cryptography" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "rpm"
 
   uses_from_macos "curl"
@@ -29,9 +30,11 @@ class Osc < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

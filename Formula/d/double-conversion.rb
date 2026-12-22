@@ -8,15 +8,19 @@ class DoubleConversion < Formula
   head "https://github.com/google/double-conversion.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "0954007c6e1b25d54f10e4c95144658a0f682c52c2b6880e1943ed6c95cc17b5"
-    sha256 cellar: :any,                 arm64_sequoia: "62ed17d278c1feef69b809ac237e14eafcc42dc7bc9a27409ca43e33fcd149c6"
-    sha256 cellar: :any,                 arm64_sonoma:  "03b3d8fce4e1baa082b32993478a9e286d1aaf300ec6a346fba0f779af5a5cf8"
-    sha256 cellar: :any,                 sonoma:        "17621ed8f18ebe63f962d07321a602df40667125795e128c8accdcfecd739774"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "acba98e75abc255fa0b0a6279796590c947481d43da2d3c62ce655e8847c59bf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e979034104679d840c699976d0c1c4f5ddb2d155e7ddf99752d682dfc0628fe6"
+    manifest_sha256 "b7796d29133d42885e3d9dd5235c1e2d2e9aaaa07c6eaea707c1addcc230b2b9"
+    sha256 cellar: :any,                 arm64_golden_gate: "86e96cc2521f36666e82424baaebaf8131dd6aa8649990b79dee6f95200b9058"
+    sha256 cellar: :any,                 arm64_tahoe:       "0954007c6e1b25d54f10e4c95144658a0f682c52c2b6880e1943ed6c95cc17b5"
+    sha256 cellar: :any,                 arm64_sequoia:     "62ed17d278c1feef69b809ac237e14eafcc42dc7bc9a27409ca43e33fcd149c6"
+    sha256 cellar: :any,                 arm64_sonoma:      "03b3d8fce4e1baa082b32993478a9e286d1aaf300ec6a346fba0f779af5a5cf8"
+    sha256 cellar: :any,                 sonoma:            "17621ed8f18ebe63f962d07321a602df40667125795e128c8accdcfecd739774"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "acba98e75abc255fa0b0a6279796590c947481d43da2d3c62ce655e8847c59bf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e979034104679d840c699976d0c1c4f5ddb2d155e7ddf99752d682dfc0628fe6"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "shared", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args

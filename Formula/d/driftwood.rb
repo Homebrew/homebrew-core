@@ -7,6 +7,7 @@ class Driftwood < Formula
   head "https://github.com/trufflesecurity/driftwood.git", branch: "main"
 
   bottle do
+    manifest_sha256 "ea0316bc5e301277e2ffcbc5925ae8f2e1845f782e093032768d1430333d727f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "9a229b45fe454df15804d0191c819d3eeb090b0fdb8d9881a1a76b86e99e3980"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "248ffb3e4e1f77251d56f7a9c0a0ed6be2b90c4d31e151ad0ea96a1914f47403"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "05adc63ca02329151e5f5b07639f7dec8de81608b3806ee9dbe3319798bfda5d"
@@ -25,6 +26,12 @@ class Driftwood < Formula
   disable! date: "2026-04-27", because: :repo_archived, replacement_formula: "trufflehog"
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

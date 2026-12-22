@@ -1,21 +1,27 @@
 class RalphOrchestrator < Formula
   desc "Multi-agent orchestration framework for autonomous AI task completion"
   homepage "https://github.com/mikeyobrien/ralph-orchestrator"
-  url "https://github.com/mikeyobrien/ralph-orchestrator/archive/refs/tags/v2.10.1.tar.gz"
-  sha256 "10e7a99e87a30709a154bdb8ff3ea315164801e6d76e4fe90c4a4c34a02a9163"
+  url "https://github.com/mikeyobrien/ralph-orchestrator/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "3604dbf36466c4be86dacefe87cf476281192670787b1ea22fc309f11a64ee60"
   license "MIT"
   head "https://github.com/mikeyobrien/ralph-orchestrator.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "107c3ce7ce402c38fbf40725985a4c87d0014d81eb0ba1e2165e537e049afef4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "117b7fff70a243cfd173c6eb81af3e36f9acea87bcc773542c9d118b13aa8cfc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0cdce3e76b8abe0cbf49a120364e4071bffb305c16dd96c836ee935e4113f320"
-    sha256 cellar: :any_skip_relocation, sonoma:        "47ea5b183c8e3903fc97acfed356d66a58059d94a88a013b65bd72d5494c19dc"
-    sha256 cellar: :any,                 arm64_linux:   "2b43f03210e1cd98b08b9c77f783d89d059e0a81318db860641d2c2b6156f3b8"
-    sha256 cellar: :any,                 x86_64_linux:  "db66a85e1cdbc99db729fba22e4d31c71a4312f71ac618ff5b8bdf823626d57b"
+    manifest_sha256 "085208133cd9d28739cbb1cbf9a2a920ed4a8d5c212bd1aec1c85582e972a436"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df61b571f97f9b37403f7f9836fd53d9b907627359081c153b63d6ad667dafc8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42a9d3df63bac09635746071921a240cf62853f61f33430cab0c45a7cbe206f4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a4a4d146eb4d47755a0acbe97a013ae9a6ae968cb4d914dcee6f8b1ceb62ecd3"
+    sha256 cellar: :any,                 arm64_linux:       "3e0dcbcadef4be33b6b34ca12a42067d664b9d44a952ee8e063300e995682a98"
+    sha256 cellar: :any,                 x86_64_linux:      "8cf623cbf69d5745ccbb412d08951cb8038121395e01b60f4f800dcbe1513453"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/ralph-cli")

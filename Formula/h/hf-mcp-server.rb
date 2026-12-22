@@ -1,19 +1,22 @@
 class HfMcpServer < Formula
   desc "MCP Server for Hugging Face"
   homepage "https://github.com/evalstate/hf-mcp-server"
-  url "https://registry.npmjs.org/@llmindset/hf-mcp-server/-/hf-mcp-server-0.4.16.tgz"
-  sha256 "0166059fcd06b788901c70c031294867273c34fd1d8f31d819824192c936f0d9"
+  url "https://registry.npmjs.org/@llmindset/hf-mcp-server/-/hf-mcp-server-0.5.8.tgz"
+  sha256 "fa0a7aa7e33979d217a5ceaf638754110e247ba20eee0d424fb68a0c9fc0b36e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ddc6314967212a19e483dc72b27ae87c6962afd9fc8ae1fe79a72f653824b819"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ddc6314967212a19e483dc72b27ae87c6962afd9fc8ae1fe79a72f653824b819"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ddc6314967212a19e483dc72b27ae87c6962afd9fc8ae1fe79a72f653824b819"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "526d729e9870bfcbfe79a4a4de521e69b7bab8ba6720c60a55431eba3dc83193"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "526d729e9870bfcbfe79a4a4de521e69b7bab8ba6720c60a55431eba3dc83193"
+    manifest_sha256 "1c288bf0dd41fef4e6b4016278bae639926aa60618992040ace807a3d0b2e445"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "785ffc415469639fd650695287aa488bf5904ea5137b210af1b64b2d97b53d79"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "785ffc415469639fd650695287aa488bf5904ea5137b210af1b64b2d97b53d79"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "785ffc415469639fd650695287aa488bf5904ea5137b210af1b64b2d97b53d79"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "269767258470fbd1a60fe75c4595a2321d5ec83b83f3159dd870d31e7a7a3fef"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "269767258470fbd1a60fe75c4595a2321d5ec83b83f3159dd870d31e7a7a3fef"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args
@@ -40,12 +43,14 @@ class HfMcpServer < Formula
     ENV["DEFAULT_HF_TOKEN"] = "hf_testtoken"
 
     output_log = testpath/"output.log"
-    pid = spawn bin/"hf-mcp-server", [:out, :err] => output_log.to_s
-    sleep 10
-    sleep 15 if OS.mac? && Hardware::CPU.intel?
-    assert_match "Failed to authenticate with Hugging Face API", output_log.read
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+    with_test_process(bin/"hf-mcp-server", [:out, :err] => output_log.to_s) do
+      # The first `node` launch on macOS CI VMs can spend 20+ seconds in dyld
+      90.times do
+        break if output_log.read.include?("Failed to authenticate with Hugging Face API")
+
+        sleep 1
+      end
+      assert_match "Failed to authenticate with Hugging Face API", output_log.read
+    end
   end
 end

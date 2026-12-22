@@ -1,19 +1,26 @@
 class MdTui < Formula
   desc "Markdown renderer in the terminal written in rust"
   homepage "https://github.com/henriklovhaug/md-tui"
-  url "https://github.com/henriklovhaug/md-tui/archive/refs/tags/v0.10.4.tar.gz"
-  sha256 "be1ad53a3291165b80e6eb14159dcdeddb206ce299a89b3235a5c1fda766890b"
+  url "https://github.com/henriklovhaug/md-tui/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "e7c8ca65f909a232ed7bd90335e04faf47025486abb2aaf395f1fbaadb174cce"
   license "AGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5a955792a3cd55bf6745274cd05a683cbc693f47af6901b59b12d6882e7f05f1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "811e9845558003da468b26dc4b001fd9d83a4e4c70357938acb8931bafdac81c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "580b11e479088f504714e1b48cdafec559f6e65045408807f2fbb08a36bb6138"
-    sha256 cellar: :any,                 arm64_linux:   "0d86897e9c4a8167f74a8c4b57a37be5f92599e63de122343e9611e762fed4f3"
-    sha256 cellar: :any,                 x86_64_linux:  "72778804f7f21c761af098eb595e8356a5051d2156ab9d1e90ecc8f9e2873118"
+    manifest_sha256 "ea11a745118f2a1ca4ac1f4c32b9b7dd843a67c1fb6007d2664ebe751d7ae6fb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "83ca3e51de30a61a11ffdf7d68a25264dfd13395a6e0038667bbd1712bc8a326"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74de48a0a95c0f65fa8821d15517dd83b77d4337ca031543e9d4a3bab05ff223"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc955dde6ee8949c70dae9ed26479ed04e0fddb0abe4a01b0f7c21d570e10c68"
+    sha256 cellar: :any,                 arm64_linux:       "f7db08ef20049f544438fe2a2e15ec12be621c472623c5af67213f0e5aa7594e"
+    sha256 cellar: :any,                 x86_64_linux:      "a5fbff8d4008f142c71393552d8f909577e2a4e3c854ad376c604bad021d746d"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

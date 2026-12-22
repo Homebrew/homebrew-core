@@ -1,18 +1,18 @@
 class Cuttlefish < Formula
   desc "Build compacted de Bruijn graphs from references or reads"
   homepage "https://combine-lab.github.io/cuttlefish/"
-  url "https://github.com/COMBINE-lab/cuttlefish/archive/refs/tags/v3.0.1.tar.gz"
-  sha256 "4ff54df7ebd105196f890b3aa96f97980e77044220b18e668901c7bd21f2d125"
+  url "https://github.com/COMBINE-lab/cuttlefish/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "10eb5b1d7ec4ba4bcb76a10e0d14bace4a2a624f9d8927647b5b82eabe3320b2"
   license "BSD-3-Clause"
   head "https://github.com/COMBINE-lab/cuttlefish.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "df4899064b27a35b0f824bef4eccbfd19fd5e36eced98804187de89c00423d5a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6d9ba948e34307a6ce855708a032e7a6ac59f2c70a90550793b8cb5b34989250"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "260b7796a06102f8166512ec28202d9cc27d1a124ff230f2530c69575d20b2f3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7e98ec0fbb00a4276c348f4c13903bdb59eeddf89c9ef0563fef68bf5af63ec7"
-    sha256 cellar: :any,                 arm64_linux:   "a6346d38256d5c5ffb77dcd300a9c9e4286c95fdfdc4cf5db959a278e819bce6"
-    sha256 cellar: :any,                 x86_64_linux:  "d9403807ea9a5f15fcee046ef1755ef321c9d8df898e8dc8f8e07ef90cc19ce5"
+    manifest_sha256 "378cd8ed01d976a94d50d4d735ba4bc84f9c00c065a42cb97271f7dd1504c3fd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "790c1bc93135f66ccffa1a453b8ee7ada035426436e9ae341adfee38b2c7e848"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f25452ab1ab0ce9a1e3627d8f7aac941117e0b8b7d9e13eaab4feac0a33847fe"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3001392dd25e4f8f0d3bd0ae9fdaca1eff6860d6e4713123989201ef1057bea"
+    sha256 cellar: :any,                 arm64_linux:       "f4185b7ad89821d165524686cffe30bb797c18097aa4f53fa9fd47a8e454fa14"
+    sha256 cellar: :any,                 x86_64_linux:      "00e9331cb63accce73e35a844436a75a36daabad1e7396d69cb5906f22a904ec"
   end
 
   depends_on "rust" => :build

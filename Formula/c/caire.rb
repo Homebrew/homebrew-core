@@ -1,20 +1,18 @@
 class Caire < Formula
   desc "Content aware image resize tool"
   homepage "https://github.com/esimov/caire"
-  url "https://github.com/esimov/caire/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "d63c5edff4f12bc14e787c0a8f3acb456119e1a03d4bd8bfcf70114abd44f941"
+  url "https://github.com/esimov/caire/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "caad6520cc42a17216d5cd95f18cb778d42844468cfb1405e5bee71d36f023c6"
   license "MIT"
   head "https://github.com/esimov/caire.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "413a46b531e0f7f0fd954c70d65ca5158a8b01ae7748b56859eb07cf4eb97d31"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3aa63b8d899dde73b2137eb9bf77b51e970eaf124523887bb6db25a40fb8c6ce"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "18a7667e7b36e996206c910087a5e667945d1bf7a111fd033e2934c915303237"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "5e03f494a7f6fa1411aa724859f27f555f3ba850d5b0a3f9dc76810e314e43a0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "70d79acf65528d8c7b30ef658380fac4d0c9cd6cf8ebdfe2a75d6e1e9ef2fb87"
-    sha256 cellar: :any_skip_relocation, ventura:       "93d0172823e84beee86f213dfd1738de678668778bfd48d6ece7a73892cd8070"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3054ab90f891eee21ac084564e33c4b280c99870f66bae2beb1f198edd665f72"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9d6d577c0674569e1ec5951618888fff00373551779eeacbfa2712b95fe936d2"
+    manifest_sha256 "9af087cef70f76a3b5a86067b8a8bcf18d40bfd6a3d0606c62c77267e8c21d7f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11a1ee28dbf61d888d0450e8552f9efa303cc64fb47bc02d3612d09b7e7566a4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02acaf95303772d66003245f6d9a7404bbdb22277ceadc7ea8bd18a4d59f3170"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68626f375331041ad4e6c104fa0dbbaec3cf45f0f9cff98bc33fa1cf771e2bbd"
+    sha256 cellar: :any,                 arm64_linux:       "69ed543fc5e65b8d6dd0590013dbafe674a6096fa1be4dad8107e6ef090365b3"
+    sha256 cellar: :any,                 x86_64_linux:      "6a5e78c69d85e468bef1e9c094e3370e11a40d269f069b78b27e2c40ec24adec"
   end
 
   depends_on "go" => :build
@@ -30,9 +28,15 @@ class Caire < Formula
     depends_on "wayland"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     # Workaround to avoid patchelf corruption when cgo is required (for gioui.org/internal/vk)
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       ENV["CGO_ENABLED"] = "1"
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"

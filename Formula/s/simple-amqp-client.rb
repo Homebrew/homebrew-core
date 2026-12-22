@@ -27,17 +27,21 @@ class SimpleAmqpClient < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "db26e0a40c159daa4680c3b23a6a53ced0bf4fd240cf181c897c92cd0851d255"
-    sha256 cellar: :any, arm64_sequoia: "2010ef5df3e2d1e685739897f2f7ff55f510c406803e16e60853a54299638260"
-    sha256 cellar: :any, arm64_sonoma:  "61aa82ec66b12476d11ebbfd6c51183eb6d66f0ecc021ea2eda1c9dfa4efeb3d"
-    sha256 cellar: :any, sonoma:        "74ea0b00190bea3b99f3f652402b81a9b0786e64fa6e1cd31a1bf124086d3017"
-    sha256 cellar: :any, arm64_linux:   "4a6373da70659b19a24922cc54a37e7ce7b55ea0307d3b5c9f5c11866303e931"
-    sha256 cellar: :any, x86_64_linux:  "2cdfe62960ec9f7f73f87fb90fb2b29a78767a794a5bd20cb3730392b683f4a6"
+    manifest_sha256 "271f32bf5efd5b93ba715e3148f77408028966dabe6c5d4010d64cf89821088f"
+    sha256 cellar: :any, arm64_golden_gate: "f423f874fc4c51303d756f478eedb9fc192e0497b6235c0d996d83d487ead3ca"
+    sha256 cellar: :any, arm64_tahoe:       "db26e0a40c159daa4680c3b23a6a53ced0bf4fd240cf181c897c92cd0851d255"
+    sha256 cellar: :any, arm64_sequoia:     "2010ef5df3e2d1e685739897f2f7ff55f510c406803e16e60853a54299638260"
+    sha256 cellar: :any, arm64_sonoma:      "61aa82ec66b12476d11ebbfd6c51183eb6d66f0ecc021ea2eda1c9dfa4efeb3d"
+    sha256 cellar: :any, sonoma:            "74ea0b00190bea3b99f3f652402b81a9b0786e64fa6e1cd31a1bf124086d3017"
+    sha256 cellar: :any, arm64_linux:       "4a6373da70659b19a24922cc54a37e7ce7b55ea0307d3b5c9f5c11866303e931"
+    sha256 cellar: :any, x86_64_linux:      "2cdfe62960ec9f7f73f87fb90fb2b29a78767a794a5bd20cb3730392b683f4a6"
   end
 
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "rabbitmq-c"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_API_DOCS=OFF", "-DCMAKE_CXX_STANDARD=14", *std_cmake_args

@@ -1,22 +1,28 @@
 class Air < Formula
   desc "Fast and opinionated formatter for R code"
   homepage "https://posit-dev.github.io/air/"
-  url "https://github.com/posit-dev/air/archive/refs/tags/0.11.0.tar.gz"
-  sha256 "07ce82c3200296afca23efdbc9aae1943c4d0b6dfd5aa3fa47353dd709dff648"
+  url "https://github.com/posit-dev/air/archive/refs/tags/0.13.0.tar.gz"
+  sha256 "2a7c8d7a64e0d2e7cb888e17266a8f543ac97831aa7c793d8378873dd109062f"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fe24773c57236eb5e15a7866185f11961f17b1f63830c029a0f5e8a1a14b33fb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d06c1ec27ce2c8e58c555014b5518201f39e49fcbb7d60bfd5325f624afd74c4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d0fd2e24c4886fca0baa0faf78d7e1da9438f2498f084cdd89dabfad8d77d637"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5df4891be551c21c65a8bbc6579be7ce4acefa9c161f1f64c53853da5426a2fd"
-    sha256 cellar: :any,                 arm64_linux:   "5a521a49c5a2fef3999d8f9b3c3a281743ea5150bd3be98c0f4912947a258162"
-    sha256 cellar: :any,                 x86_64_linux:  "0de3fde42a0cd0d489dc3fd643a7e7924da954ca4c537a7479b390cf02f52f96"
+    manifest_sha256 "441db8479bab88e379ed70dc616b5b0aa264d0f6e917c375efdb0741c7b9cab6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bcecbad2270a620ae7f9c4e7828111eff44b23d3f8c185b8128e4c8da1008ebe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a7563ed37a53433095ba207b03738dba62b70f40dd3eaf48a2cdbbe55d499dda"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f5363c786a1e19e6f3235939b30f0bb7fdcaedc5062db904e7673dccbe53294"
+    sha256 cellar: :any,                 arm64_linux:       "1916044aed3b838fe99090df7220db08fd922f3ba5bca24e6a48aec703f6bd88"
+    sha256 cellar: :any,                 x86_64_linux:      "c6be0fe99691dfb5475a1f1a51ce1db7988785d70924a71a47bdef3bbd7ffbbb"
   end
 
   depends_on "rust" => :build
 
   conflicts_with "go-air", because: "both install binaries with the same name"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", "--locked", "--target", "host-tuple"
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/air")
@@ -32,7 +38,7 @@ class Air < Formula
       print(x+y)
     R
 
-    assert_match "air #{version}", shell_output("#{bin}/air --version")
+    assert_match version.to_s, shell_output("#{bin}/air --version")
 
     system bin/"air", "format", testpath/"test.R"
 

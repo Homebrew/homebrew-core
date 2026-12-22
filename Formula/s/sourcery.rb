@@ -1,20 +1,19 @@
 class Sourcery < Formula
   desc "Meta-programming for Swift, stop writing boilerplate code"
   homepage "https://github.com/krzysztofzablocki/Sourcery"
-  url "https://github.com/krzysztofzablocki/Sourcery/archive/refs/tags/2.3.0.tar.gz"
-  sha256 "097aa2628cfbba2f8c2d412c57f7179c96082ab034fc6b2a2e905a0d344269e6"
+  url "https://github.com/krzysztofzablocki/Sourcery/archive/refs/tags/2.4.1.tar.gz"
+  sha256 "6ed3b89e22dd9612d0558b75e47117edcfc745acf1825dade151fcc0c085afb2"
   license "MIT"
-  revision 1
   version_scheme 1
   head "https://github.com/krzysztofzablocki/Sourcery.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d8338cca5f963c8d7d45267a13aca1f01ef594783da95a96d96ca0dd84ecdb8a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4a12451e3bc1920d070923c9a9472d2202dc04d41f0bace58928eb6445ae6a79"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "57c585fe096b6dff6c82cb975f5bc654d162759c0d3b4c74d56a5b2c669ee008"
-    sha256 cellar: :any_skip_relocation, sonoma:        "786e56e3881666c1ea880ead6b070fd6cf4b300634c3dbdf2a1f43e7e16bdbc2"
-    sha256                               arm64_linux:   "db8d5bc1475a737448111a97790c2a4ed72b0144048fd5b5c28ed6b533fa5616"
-    sha256                               x86_64_linux:  "017c7fc58e6665e6cd19bf0fc37af3dd77c2bc93d991d329b69814ff6b4f20f9"
+    manifest_sha256 "6ba9e8a13086aed0d29e8e981aa058abc0f4a735b8d54d3ac4c07f371a653c45"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e1b536836e2d8850e44b9a818b0d3709aad05e99abe6bd53fa467977917fcd5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2286ce97036b0091e5037ef08773fbb18efc1ff0f5723710b2d97e395d6ab667"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53a201824024b709f9c39167ab4636edfabd0d58f50e1d5262ad308caf151220"
+    sha256                               arm64_linux:       "e4c004c754ad37efb97f8397c08880e9ab93506e7a2596156e8ddc98567ac310"
+    sha256                               x86_64_linux:      "5a1a609457bc912e1e98ee55d81e99a7df9e8fae3a13335270a690e195543563"
   end
 
   uses_from_macos "ruby" => :build
@@ -29,11 +28,25 @@ class Sourcery < Formula
     depends_on xcode: "14.3"
   end
 
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    # The Rakefile builds with `--build-path build/`; resolve into the same
+    # SwiftPM scratch path so the checkouts are found offline.
+    system "swift", "package", "resolve", "--disable-sandbox", "--build-path", "build/"
+  end
+
   def install
     # Build script is unfortunately not customisable.
     # We want static stdlib on Linux as the stdlib is not ABI stable there
-    # and use our ld shim to help find Homebrew libraries
-    inreplace "Rakefile", "--disable-sandbox", "--static-swift-stdlib -Xswiftc -use-ld=ld" if OS.linux?
+    # and use our ld shim to help find Homebrew libraries.
+    # Swift Build bypasses our compiler and linker shims, so use the native build system.
+    if OS.linux?
+      inreplace "Rakefile", "--disable-sandbox",
+                "--build-system native --static-swift-stdlib -Xswiftc -use-ld=ld"
+    end
 
     system "rake", "build"
     bin.install "cli/bin/sourcery"

@@ -2,8 +2,8 @@ class Goreleaser < Formula
   desc "Deliver Go binaries as fast and easily as possible"
   homepage "https://goreleaser.com/"
   url "https://github.com/goreleaser/goreleaser.git",
-      tag:      "v2.18.1",
-      revision: "9fa2a65578f357f21fc3f3035ff96ba9e2890ad9"
+      tag:      "v2.20.6",
+      revision: "2d96a9c89438b9655b82562b95d986f40caee54c"
   license "MIT"
   head "https://github.com/goreleaser/goreleaser.git", branch: "main"
 
@@ -13,14 +13,21 @@ class Goreleaser < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0abfe03d9686cd6cb94fb38c030d212a012e242fbcf342187454c666e784c147"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "28a5fa890321ca8fedfc31e0998c0e1fa00a644787d48a420b8b902723a04ad3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1087c3bf0dc9e08a0f0e9c97ed5936d2a479cbff244a640173fe1f551ff1d325"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1727f276e2ba8ce7c6e475d8c0dad0c3d0db5e2c5735f9c16f3b5f8db5c22ed7"
-    sha256 cellar: :any,                 x86_64_linux:  "7fabc937a70d3b4fc153da55f5c5eeee3cd01cafe2cf84737426c516af90feeb"
+    manifest_sha256 "458928950a93cf753ca8533b6881d3471b39d6af7bb23495976ede56febb2bc7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e1003945230648d828a46f489a404b48f479860f979610e0f64ab4bd571e2794"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5c4b31776e2f69d1b714dd9a37d877e12b3b04a5fed2bd1746e821ecf393212b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9476751b78f9deb1e1001c44d688fdcf34672870c2f3337aaffb90b0db797084"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8dc3f188be5aac2f37a3aec08255327a5aac1844a90433fc09bb4cb7f01fea5b"
+    sha256 cellar: :any,                 x86_64_linux:      "bb1951e42680d368ffcd5ba56f192584f995b041af92d13e6ee414ab9bf6ad1d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser)

@@ -6,6 +6,7 @@ class Yamdi < Formula
   license "BSD-3-Clause"
 
   bottle do
+    manifest_sha256 "6890b022ad0284674a5e9f7ee4a8a1884dfb09f96f03f724a409c9d7e8fba875"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "5bedaf2bee4c5fc9401b576f4e56848eb0b81fc9ce6ae9174009572dda490738"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "d1682a7424cf30298588c37aa36158d5d39ec11729cd7dae34303d244b1ad15a"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "423627352b9bd50656cb38b57ddd40faad37c001d52f9cf941a62f6d0fd0b997"
@@ -24,9 +25,15 @@ class Yamdi < Formula
   deprecate! date: "2025-03-21", because: :unmaintained
   disable! date: "2026-03-21", because: :unmaintained
 
+  deny_network_access!
+
   def install
     system ENV.cc, "yamdi.c", "-o", "yamdi", *ENV.cflags.to_s.split
     bin.install "yamdi"
     man1.install "man1/yamdi.1"
+  end
+
+  test do
+    false
   end
 end

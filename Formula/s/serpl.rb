@@ -1,21 +1,27 @@
 class Serpl < Formula
   desc "Simple terminal UI for search and replace"
   homepage "https://github.com/yassinebridi/serpl"
-  url "https://github.com/yassinebridi/serpl/archive/refs/tags/0.3.6.tar.gz"
-  sha256 "d794e020e3e6535ac2c0cee3613ffb9122e4df7a47d4e5c466e8b35e59e08312"
+  url "https://github.com/yassinebridi/serpl/archive/refs/tags/0.3.11.tar.gz"
+  sha256 "e28cdbffd92640bf73486a13c0b36406514811694bf721d3ab7f459c107ae439"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "691d73b56ebd15a6b95cfb0290639a2b708d58cb4dcbd896689fed79f3f3f2ea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8cc7b7dad763673aae27fc5dba3c4a95bd6c170ce52e497111110dfa374a3959"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "88bf27db3054865d754aeb1ef375dc4251562bcbba7c1141130309603ef67169"
-    sha256 cellar: :any_skip_relocation, sonoma:        "69998a4447ab18444ee915ddf89869dcf47810b94aa33bc84ae54f722b98f979"
-    sha256 cellar: :any,                 arm64_linux:   "b6b72ecbe27cdb0daac5649d0a4d350f3eb3e8785a790b1363c83e7bcf6f1fee"
-    sha256 cellar: :any,                 x86_64_linux:  "55f90b322c27459a3e3d113b1a8f6bed4d34df6f8cca622b68039c72c4c34849"
+    manifest_sha256 "227470c7f0f895a4f1479a9276f3bfa29df208f57337af7a09beeeeea9ce0163"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d485b8e8070a4fc09c6dd4e7bd324d14c1125e63a0b28f39ea64ab24dbccb540"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c9b2160d6f3d0e52d674e1103dc93d2f261099e5658f9feb5f70eb2b08433bc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee009b7ae3a243a7aa231e25fc848afe7ee97433a717b6e0bab655317e5b5eee"
+    sha256 cellar: :any,                 arm64_linux:       "7441c287dffb7f53ed8260fbc62854cd447f91bf0ec7ea131c618447e91dff77"
+    sha256 cellar: :any,                 x86_64_linux:      "b56420c7c75843d887db4308c78e6d3ebdcb5f94f88508499d62490e48a6d30e"
   end
 
   depends_on "rust" => :build
   depends_on "ripgrep"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

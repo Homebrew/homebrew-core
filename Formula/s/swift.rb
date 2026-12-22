@@ -4,8 +4,8 @@ class Swift < Formula
   desc "High-performance system programming language"
   homepage "https://www.swift.org"
   # NOTE: Keep version in sync with resources below
-  url "https://github.com/swiftlang/swift/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-  sha256 "a96425b6626ede8518423810450763da541fb28501e27009badb6a6f6534c411"
+  url "https://github.com/swiftlang/swift/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+  sha256 "610eac504e85cb2d4c1137ba27354f17c61178d8769d2aa37d7e6ef2f3d8a788"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -18,12 +18,12 @@ class Swift < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a2c5d83ddd008ce998d5f2e6589fc6bce3ed0af792436094604ce4574ded86f9"
-    sha256 cellar: :any, arm64_sequoia: "8afd2a1a21b36a4835ef6f0a1f2f3899822672cf8b91afd74db578ddd6734344"
-    sha256 cellar: :any, arm64_sonoma:  "dd586b2892e98b74b68b6607034f02e4f2d75cf4c02690ceed1bd101ec34f5f3"
-    sha256 cellar: :any, sonoma:        "0a80913a4662537ab778cf9a8f770ab608b71d56d58bf23cad2d5278292aa87f"
-    sha256 cellar: :any, arm64_linux:   "4275f2946d80138644aa4e74ee392768581f5070b3d574c7eaef4ecd77724246"
-    sha256 cellar: :any, x86_64_linux:  "3e0b0c6063d8b8bd909a2431924ae7b9870b630dc5a614182c30f49520277315"
+    manifest_sha256 "5e9afa0de9b46f41e7d292099515bb8632ff39cd4308ec92d9e72d6ec0323b8e"
+    sha256 arm64_golden_gate: "b0a565799bccf90b1490debb5929138f40c02909b196eadbc20b75e17ce3f169"
+    sha256 arm64_tahoe:       "20cd37ccd61212e69ce9206f1e3ac8093f9269e349c8976d09d141c7853bd00c"
+    sha256 arm64_sequoia:     "13cea0aa16da1c2af4671a2c7548062c338cec28f78c688c588e83b620ce8039"
+    sha256 arm64_linux:       "20f2881f1201aad44e2516bda16a50f9718d1f55b48d9e8feb0ec7463be2e541"
+    sha256 x86_64_linux:      "c112dbd8f4546b8fabe3c6a91a1cf1579a06a97814ba6b305fd4a8710ec5db72"
   end
 
   keg_only :provided_by_macos
@@ -31,7 +31,7 @@ class Swift < Formula
   depends_on "cmake" => :build
   depends_on "ninja" => :build
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "zstd"
 
   uses_from_macos "llvm" => :build
@@ -52,25 +52,24 @@ class Swift < Formula
 
   on_linux do
     depends_on "lld" => :build
-    depends_on "python-setuptools" => :build # for distutils in lldb build
     depends_on "util-linux"
     depends_on "zlib-ng-compat"
 
     # Doesn't have to be in sync but does need to be no older than X.(Y - 1).0
     resource "bootstrap" do
       on_arm do
-        url "https://download.swift.org/swift-6.2.4-release/ubuntu2404-aarch64/swift-6.2.4-RELEASE/swift-6.2.4-RELEASE-ubuntu24.04-aarch64.tar.gz"
-        sha256 "420bcde2ee4b2a36e49524b15373d0cb24eb4b679103f8cc8349af8a768832b7"
+        url "https://download.swift.org/swift-6.3.3-release/ubuntu2404-aarch64/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-ubuntu24.04-aarch64.tar.gz"
+        sha256 "47126395429653fa768d370655876ec1b68f6a95c7884f5e4f179700141c9b7f"
       end
       on_intel do
-        url "https://download.swift.org/swift-6.2.4-release/ubuntu2404/swift-6.2.4-RELEASE/swift-6.2.4-RELEASE-ubuntu24.04.tar.gz"
-        sha256 "15608c4fa0364ef906014343d81639cf58169e8a40de2b2d3503c3f35a8bb66d"
+        url "https://download.swift.org/swift-6.3.3-release/ubuntu2404/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-ubuntu24.04.tar.gz"
+        sha256 "da8272a5fddccd65b1529ed0e52e04526e2eadd4237d58d6220efeb973c6cd19"
       end
     end
 
     resource "swift-corelibs-foundation" do
-      url "https://github.com/swiftlang/swift-corelibs-foundation/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-      sha256 "cfba08125b15c3138f6d1e2b6cf5058ef2f294f3a08c54ef322d903a5002c20d"
+      url "https://github.com/swiftlang/swift-corelibs-foundation/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "b1348bbb9975bded83626e930e288ded59874d139d2806eda71fca588cc2899f"
 
       livecheck do
         formula :parent
@@ -78,8 +77,8 @@ class Swift < Formula
     end
 
     resource "swift-foundation" do
-      url "https://github.com/swiftlang/swift-foundation/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-      sha256 "23972ee7ef5e103fa2a9df2704abce787b0f64073fec3df1846c2f2039bf0f3d"
+      url "https://github.com/swiftlang/swift-foundation/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "95cd59d6454489553d9d042a9e26e691b1df11d8c202bc961fa33ceee559adba"
 
       livecheck do
         formula :parent
@@ -87,8 +86,8 @@ class Swift < Formula
     end
 
     resource "swift-foundation-icu" do
-      url "https://github.com/swiftlang/swift-foundation-icu/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-      sha256 "3568e41730bce792bb90fbc592ad37df319a62352587ff134a8e554751063cf8"
+      url "https://github.com/swiftlang/swift-foundation-icu/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "70c3a9d4a36e9ec62dc94a756df5aee270ef996c61030c01a2af6267d5d60470"
 
       livecheck do
         formula :parent
@@ -96,8 +95,8 @@ class Swift < Formula
     end
 
     resource "swift-corelibs-libdispatch" do
-      url "https://github.com/swiftlang/swift-corelibs-libdispatch/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-      sha256 "c3a61c08387937622a291e08e64eb4ec0be07f1df252574552641129057951bb"
+      url "https://github.com/swiftlang/swift-corelibs-libdispatch/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "77cb9236fcd365f4c9c36d774e03dc0e1c4de08cb151533d4bdce93dadf6fea9"
 
       livecheck do
         formula :parent
@@ -105,8 +104,8 @@ class Swift < Formula
     end
 
     resource "swift-corelibs-xctest" do
-      url "https://github.com/swiftlang/swift-corelibs-xctest/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-      sha256 "0255806248b1bb21c09dd7f798b6db8068eb56d88a7e28bb3b667f70277efa66"
+      url "https://github.com/swiftlang/swift-corelibs-xctest/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "244b409160be14bb81ece5f2f3fe0e495fed3aaf68f1be85209740852c9abd54"
 
       livecheck do
         formula :parent
@@ -114,13 +113,17 @@ class Swift < Formula
     end
   end
 
+  # Swift adds RPATHs so we can keep `@rpath` install names. This also avoids
+  # needing to patch in `-headerpad_max_install_names` for swift-built dylibs
+  preserve_rpath
+
   fails_with :gcc do
     cause "Currently requires Clang to build successfully."
   end
 
   resource "llvm-project" do
-    url "https://github.com/swiftlang/llvm-project/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "4e0bfc8045a1036d3a49c65d411ffca1e4b6af117ac2bf5070871f375c097610"
+    url "https://github.com/swiftlang/llvm-project/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "200db4c662350780138de7232bc1dee14a3dad5e59bb4b32f4b8bbd5654e68d0"
 
     livecheck do
       formula :parent
@@ -128,8 +131,8 @@ class Swift < Formula
   end
 
   resource "cmark" do
-    url "https://github.com/swiftlang/swift-cmark/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "c9f981c268b4d2beca1d43878f5dd1d69dc629e62157bc400064d6c6111e2020"
+    url "https://github.com/swiftlang/swift-cmark/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "3f042e4cda0703cab6d7e5bf6ab4384c41c1e98fa1d61647f0d0e1d434ef7a4d"
 
     livecheck do
       formula :parent
@@ -137,8 +140,8 @@ class Swift < Formula
   end
 
   resource "llbuild" do
-    url "https://github.com/swiftlang/swift-llbuild/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "89d9267a1ae741c4d12a58fa3f81a3d07985b5947795eb2edbb41ead373f6a46"
+    url "https://github.com/swiftlang/swift-llbuild/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "d4536c1fc6d71d06dfbd4880aa37c5299123b5f3075ceef22f89b8d978728cb7"
 
     livecheck do
       formula :parent
@@ -160,17 +163,25 @@ class Swift < Formula
   end
 
   resource "swift-build" do
-    url "https://github.com/swiftlang/swift-build/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "8bb78bb89d03489f0e5a529b2a1dbb29e98de947b187b2bc282a6ae4f939d663"
+    url "https://github.com/swiftlang/swift-build/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "7f167533ab510e18b7078e235b2225eb118060dfe6826e81ec17ceefd4b3a2e0"
 
     livecheck do
       formula :parent
     end
+
+    # Backport fix for linking static libs
+    patch do
+      url "https://github.com/swiftlang/swift-build/commit/9766f5f94a3b1e384995ecfe44681240080258c7.patch?full_index=1"
+      sha256 "c499e470c9d4909ebccb6f580a468e0237c4769773620825581019db13a2d24b"
+      type :backport
+      resolves "https://github.com/swiftlang/swift-build/issues/1764"
+    end
   end
 
   resource "swiftpm" do
-    url "https://github.com/swiftlang/swift-package-manager/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "191a953608b99241cd53e9f02d0ddbdbccd32bb4cb5c6aaff3e47b78003dfa94"
+    url "https://github.com/swiftlang/swift-package-manager/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "49cfbc9f3ad6fc42dcf9f053be2bf5d9d9be9256df3b693bf14c8df989f84f88"
 
     livecheck do
       formula :parent
@@ -184,8 +195,8 @@ class Swift < Formula
   end
 
   resource "indexstore-db" do
-    url "https://github.com/swiftlang/indexstore-db/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "c49a8c3481dfbdd37abd58800a6f6654b52cf051200ea9bcfc2fe2535d3f8841"
+    url "https://github.com/swiftlang/indexstore-db/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "b6c84318f8f564c26b6c9dfd1070e495291b779ffc06a636071a109712bc1973"
 
     livecheck do
       formula :parent
@@ -193,8 +204,8 @@ class Swift < Formula
   end
 
   resource "sourcekit-lsp" do
-    url "https://github.com/swiftlang/sourcekit-lsp/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "6f79fb228df8b5c50e8b47ec7ee588de0a8240aaf45a1d5ce7bbf2a733dcaf42"
+    url "https://github.com/swiftlang/sourcekit-lsp/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "e3fc620c93489be49703c31279b9738ad7989ad750142d20142626a5f7cee3f1"
 
     livecheck do
       formula :parent
@@ -202,8 +213,8 @@ class Swift < Formula
   end
 
   resource "swift-driver" do
-    url "https://github.com/swiftlang/swift-driver/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "d4fcada9b5ad99ed9194b3fae35de234a56d80e833dc19016ac8e904dcc7cd76"
+    url "https://github.com/swiftlang/swift-driver/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "4fd6152447d738a2b6d23d6f93ef65f4214088596c877c409062eaa00dfa8ca2"
 
     livecheck do
       formula :parent
@@ -211,8 +222,8 @@ class Swift < Formula
   end
 
   resource "swift-tools-support-core" do
-    url "https://github.com/swiftlang/swift-tools-support-core/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "df4dc7e94360d3af711b78d28691df1082faf389d0db78c0ea702e2217a4036f"
+    url "https://github.com/swiftlang/swift-tools-support-core/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "3582bc2d7abd21e01e7e735664c4bfe9b35de1a0e3b54f7b34e53d4b9b3e3eee"
 
     livecheck do
       formula :parent
@@ -228,8 +239,8 @@ class Swift < Formula
   end
 
   resource "swift-docc" do
-    url "https://github.com/swiftlang/swift-docc/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "c785529e3ddcf4ee982a26c9ee4e2ec30175fc9ec0727bf9b0cd26c638b14393"
+    url "https://github.com/swiftlang/swift-docc/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "72fddb2632fbd992892c697400d3943c189286b197ef36306a43cd5d267a3f54"
 
     livecheck do
       formula :parent
@@ -237,8 +248,8 @@ class Swift < Formula
   end
 
   resource "swift-lmdb" do
-    url "https://github.com/swiftlang/swift-lmdb/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "b8b14a954f737e2cc45458c52e17def09a474448346febf4d4f73deaba9905a5"
+    url "https://github.com/swiftlang/swift-lmdb/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "53fc887413af3befa9aa2b151ac8f18e75c93b7dbc85924fdc44c2e56cbd0d4d"
 
     livecheck do
       formula :parent
@@ -246,8 +257,8 @@ class Swift < Formula
   end
 
   resource "swift-docc-render-artifact" do
-    url "https://github.com/swiftlang/swift-docc-render-artifact/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "a1deb9b3a1a17e10c1b9d88e6f321e099457d5c45bb2ed03374b2263e48dcf55"
+    url "https://github.com/swiftlang/swift-docc-render-artifact/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "0245a44e3347ac9cb51c648d1df9b3cfadcf548287532c30cfa0f6cf324c9ced"
 
     livecheck do
       formula :parent
@@ -255,8 +266,8 @@ class Swift < Formula
   end
 
   resource "swift-docc-symbolkit" do
-    url "https://github.com/swiftlang/swift-docc-symbolkit/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "02457ea2dc733f66d39a1db7b9a1bc75b39acaee228da09caaa1a15c5207543c"
+    url "https://github.com/swiftlang/swift-docc-symbolkit/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "000189e833d402a8c4e776278302258f45a6d0cbd0f0be27184ed5a759a60340"
 
     livecheck do
       formula :parent
@@ -264,8 +275,8 @@ class Swift < Formula
   end
 
   resource "swift-markdown" do
-    url "https://github.com/swiftlang/swift-markdown/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "93684a45e81577a8640292e406c7e645adf9c9e143c59527e833cd49609c98cf"
+    url "https://github.com/swiftlang/swift-markdown/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "bfc3b00436c2824fd78cbe4c9c9d9ffb9fc9036089cb22e29295a6ce97659d29"
 
     livecheck do
       formula :parent
@@ -273,8 +284,8 @@ class Swift < Formula
   end
 
   resource "swift-experimental-string-processing" do
-    url "https://github.com/swiftlang/swift-experimental-string-processing/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "1ca338ea222031f5d67fa34922a55111ffb67524197f33a6be0540abaafe0b52"
+    url "https://github.com/swiftlang/swift-experimental-string-processing/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "3507a5d89aa650db7ce8faba4e57fea11f6fa13a2ee55688999dad25e744fbd9"
 
     livecheck do
       formula :parent
@@ -282,8 +293,8 @@ class Swift < Formula
   end
 
   resource "swift-syntax" do
-    url "https://github.com/swiftlang/swift-syntax/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "94d58f82c8d3c1831283f85c64f3485a9caf1e9c0834d7142feac5bfcf6fc3d9"
+    url "https://github.com/swiftlang/swift-syntax/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "a0672193314a4df1bba0a58d87e79c012121e6283c5bdae0c35195ba2aeb3237"
 
     livecheck do
       formula :parent
@@ -291,8 +302,17 @@ class Swift < Formula
   end
 
   resource "swift-testing" do
-    url "https://github.com/swiftlang/swift-testing/archive/refs/tags/swift-6.3.3-RELEASE.tar.gz"
-    sha256 "926c9bf7c1ad4eaedb7913f0bb79221734adc87c46bc664f40de6f8d78ce9d91"
+    url "https://github.com/swiftlang/swift-testing/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "64fee9e14626eefb074bc773c21315fafc4cea83bfc8521ddeddc6499c15d2dc"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
+  resource "swift-tools-protocols" do
+    url "https://github.com/swiftlang/swift-tools-protocols/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "07bf0f2ab0d8a6f38c878a3cedb7e2d0af9d4e54563fd560fea82037114c9cdc"
 
     livecheck do
       formula :parent
@@ -304,66 +324,200 @@ class Swift < Formula
   resource "swift-argument-parser" do
     url "https://github.com/apple/swift-argument-parser/archive/refs/tags/1.6.1.tar.gz"
     sha256 "d2fbb15886115bb2d9bfb63d4c1ddd4080cbb4bfef2651335c5d3b9dd5f3c8ba"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-argument-parser")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # As above: refer to update-checkout-config.json
   resource "swift-atomics" do
     url "https://github.com/apple/swift-atomics/archive/refs/tags/1.2.0.tar.gz"
     sha256 "33d9f4fbaeddee4bda3af2be126791ee8acf3d3c24a2244457641a20d39aec12"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-atomics")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # As above: refer to update-checkout-config.json
   resource "swift-collections" do
     url "https://github.com/apple/swift-collections/archive/refs/tags/1.1.6.tar.gz"
     sha256 "2f558b33b6eba5b0c263110d7cb1a11b59d63059e845dc1984c65359e36f29da"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-collections")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # As above: refer to update-checkout-config.json
   resource "swift-crypto" do
     url "https://github.com/apple/swift-crypto/archive/refs/tags/3.12.5.tar.gz"
     sha256 "cad9b04e5e23706bc3bf00ba6a976c397fea8111d964656a1a459fa4b1dc36a3"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-crypto")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # As above: refer to update-checkout-config.json
   resource "swift-certificates" do
     url "https://github.com/apple/swift-certificates/archive/refs/tags/1.10.1.tar.gz"
     sha256 "1002a2aa66ced92dd216b9ed236d9ce8c73f98f02810f39f2437d43ba35d60a0"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-certificates")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # As above: refer to update-checkout-config.json
   resource "swift-asn1" do
     url "https://github.com/apple/swift-asn1/archive/refs/tags/1.3.2.tar.gz"
     sha256 "45061bdf808ed138a71b55abc90c8cbff8980b82e5ffd39d86e65a5cbee31241"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-asn1")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # As above: refer to update-checkout-config.json
   resource "swift-numerics" do
     url "https://github.com/apple/swift-numerics/archive/refs/tags/1.0.2.tar.gz"
     sha256 "786291c6ff2a83567928d3d8f964c43ff59bdde215f9dedd0e9ed49eb5184e59"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-numerics")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # As above: refer to update-checkout-config.json
   resource "swift-system" do
     url "https://github.com/apple/swift-system/archive/refs/tags/1.5.0.tar.gz"
     sha256 "4bf5d5db04d48f484289371b63dd7bdced0db1ab1307c49127b9f894341a521d"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-system")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # As above: refer to update-checkout-config.json
   resource "swift-nio" do
-    url "https://github.com/apple/swift-nio/archive/refs/tags/2.65.0.tar.gz"
-    sha256 "feb16b6d0e6d010be14c6732d7b02ddbbdc15a22e3912903f08ef5d73928f90d"
+    url "https://github.com/apple/swift-nio/archive/refs/tags/2.92.2.tar.gz"
+    sha256 "d4b7d348e160044ddd395b4f0614eb92f25bf14ddc56d7e3a87816b283edab91"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-nio")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # As above: refer to update-checkout-config.json
   resource "swift-toolchain-sqlite" do
-    url "https://github.com/swiftlang/swift-toolchain-sqlite/archive/refs/tags/1.0.7.tar.gz"
-    sha256 "5a267a6eff88bd8e7d23ed0713cb8f3955f57ef71539da2d1c64b54c4865b3ea"
-  end
+    url "https://github.com/swiftlang/swift-toolchain-sqlite/archive/refs/tags/1.0.9.tar.gz"
+    sha256 "dd2879b21ca9f2ceeadcd25881d3e1845f3db865026e2e7e7a2b1dfd62c637ec"
 
-  # As above: refer to update-checkout-config.json
-  resource "swift-tools-protocols" do
-    url "https://github.com/swiftlang/swift-tools-protocols/archive/refs/tags/0.0.9.tar.gz"
-    sha256 "cc23820a634523d6dac4bb3abd6d659f7ede50a4f38bb4b10188775095d8e000"
+    livecheck do
+      url "https://raw.githubusercontent.com/swiftlang/swift/refs/tags/swift-#{LATEST_VERSION}-RELEASE/utils/update_checkout/update-checkout-config.json"
+      regex(%r{^(:?release/)?(\d+(?:\.\d+)+)$}i)
+      strategy :json do |json, regex|
+        # `LATEST_VERSION` constant does not work here as the substitution happens only in `url`
+        # Selecting the latest version in `update-checkout-config.json` and assume it's the same as `LATEST_VERSION`
+        latest_version = json["branch-schemes"].keys.max_by do |key|
+          # Use `|| Version.new("0")` to prevent `nil` comparison exception
+          key.match(%r{^release/(\d+(?:\.\d+)+)$}i) { |m| Version.new(m[1]) } || Version.new("0")
+        end
+        json.dig("branch-schemes", latest_version, "repos", "swift-toolchain-sqlite")&.scan(regex)&.[](0)
+      end
+    end
   end
 
   # Homebrew-specific patch to make the default resource directory use opt rather than Cellar.
@@ -376,6 +530,7 @@ class Swift < Formula
 
   # Fix linkage test failure on Linux for missing libswiftCore.so as RPATH was not updated for
   # https://github.com/swiftlang/swift/commit/7f67eb3fc57b95c023f4c7d767a0f241e0ee541a
+  # Skip module-only architectures (custom targets) when adding backtracing assembly sources
   patch :DATA
 
   deny_network_access!
@@ -388,7 +543,8 @@ class Swift < Formula
       toolchain_prefix = "/Swift-#{version.major_minor}.xctoolchain"
       "#{toolchain_prefix}/usr"
     else
-      "/libexec"
+      # Swift Build expects a `<toolchain>/usr/bin/swiftc` layout
+      "/libexec/usr"
     end
 
     ln_sf buildpath, workspace/"swift"
@@ -405,6 +561,9 @@ class Swift < Formula
     inreplace workspace/"swift-docc/build-script-helper.py",
               "[swift_exec, 'package',",
               "\\0 '--disable-sandbox',"
+    # `swift-bootstrap` builds SwiftPM with Swift Build, which sandboxes macro plugins unconditionally
+    inreplace workspace/"swiftpm/Sources/swift-bootstrap/main.swift",
+              "shouldDisableSandbox: false,", "shouldDisableSandbox: true,"
 
     # Fix swift-driver somehow bypassing the shims.
     inreplace workspace/"swift-driver/Utilities/build-script-helper.py",
@@ -427,9 +586,10 @@ class Swift < Formula
     end
 
     extra_cmake_options = if OS.mac?
+      sdk_path = MacOS.sdk_for_formula(self).path
       %W[
-        -DSQLite3_INCLUDE_DIR=#{MacOS.sdk_for_formula(self).path}/usr/include
-        -DSQLite3_LIBRARY=#{MacOS.sdk_for_formula(self).path}/usr/lib/libsqlite3.tbd
+        -DSQLite3_INCLUDE_DIR=#{sdk_path}/usr/include
+        -DSQLite3_LIBRARY=#{sdk_path}/usr/lib/libsqlite3.tbd
       ]
     else
       []
@@ -455,9 +615,9 @@ class Swift < Formula
       ]
       llvm_components = %w[
         llvm-ar llvm-nm llvm-ranlib llvm-cov llvm-profdata
-        llvm-symbolizer IndexStore
+        llvm-objdump llvm-objcopy llvm-symbolizer IndexStore
         clang clang-resource-headers builtins runtimes
-        clangd clang-features-file libclang lld
+        clangd clang-features-file libclang lld LTO
       ]
 
       if OS.mac?
@@ -526,13 +686,16 @@ class Swift < Formula
         end
         args << "--extra-llvm-cmake-options=#{extra_llvm_cmake_options.join(" ")}"
 
+        # SwiftPM passes `CC` to Swift Build, which runs it without the environment our shims need.
+        ENV.delete("CC")
+
         ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_lib("sqlite")
         ENV.remove "PKG_CONFIG_PATH", formula_opt_lib("sqlite")/"pkgconfig"
       end
       if OS.linux?
         # List of valid values in class StdlibDeploymentTarget in
         # utils/swift_build_support/swift_build_support/targets.py
-        arch = (Hardware::CPU.arm? && Hardware::CPU.is_64_bit?) ? "aarch64" : Hardware::CPU.arch
+        arch = Hardware::CPU.arm64? ? "aarch64" : Hardware::CPU.arch
 
         args += %W[
           --libcxx=0
@@ -579,6 +742,10 @@ class Swift < Formula
       # Prebuild modules for faster first startup.
       ENV["SWIFT_EXEC"] = "#{prefix}#{install_prefix}/bin/swiftc"
       MacOS.sdk_locator.all_sdks.each do |sdk|
+        # FIXME: trying to prebuild macOS 27 SDK modules errors on MobileGestaltPrivate and arm64e.x1.
+        # When limiting to `-core` and patching in arm64e.x1, it still fails but without any error.
+        next if sdk.version >= 27
+
         system "#{prefix}#{install_prefix}/bin/swift", "build-sdk-interfaces",
                "-sdk", sdk.path,
                "-o", "#{prefix}#{install_prefix}/lib/swift/macosx/prebuilt-modules",
@@ -617,6 +784,8 @@ class Swift < Formula
   end
 
   test do
+    ENV.delete "CPATH" if OS.mac?
+
     # Don't use global cache which is long-lasting and often requires clearing.
     module_cache = testpath/"ModuleCache"
     module_cache.mkdir
@@ -667,7 +836,7 @@ class Swift < Formula
     expected_resource_dir = if OS.mac?
       opt_prefix/"Swift-#{version.major_minor}.xctoolchain/usr/lib/swift"
     else
-      opt_libexec/"lib/swift"
+      opt_libexec/"usr/lib/swift"
     end.to_s
     assert_equal expected_resource_dir, default_resource_dir
   end
@@ -689,3 +858,15 @@ index cd68ea874a6..fff338411f4 100644
  endif()
 
  if(SWIFT_BUILD_SWIFT_SYNTAX)
+diff --git a/stdlib/public/RuntimeModule/CMakeLists.txt b/stdlib/public/RuntimeModule/CMakeLists.txt
+--- a/stdlib/public/RuntimeModule/CMakeLists.txt
++++ b/stdlib/public/RuntimeModule/CMakeLists.txt
+@@ -187,7 +187,7 @@
+     foreach(arch ${sdk_supported_archs})
+       set(base_target "swiftRuntime-${SWIFT_SDK_${sdk}_LIB_SUBDIR}-${arch}")
+       foreach(target ${base_target} ${base_target}-static)
+-        if(TARGET ${target})
++        if(TARGET ${target} AND arch IN_LIST SWIFT_SDK_${sdk}_ARCHITECTURES)
+           if(sdk STREQUAL "WINDOWS")
+             message(STATUS "Using get-cpu-context-${arch}.asm for target ${target}")
+             target_sources(${target}

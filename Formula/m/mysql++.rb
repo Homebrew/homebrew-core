@@ -12,22 +12,25 @@ class Mysqlxx < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "bb03e282116800237c75a9374bb020f8cd9f6cd84b01a56549da52d595ff79e8"
-    sha256 cellar: :any,                 arm64_sequoia: "5c39095c830382c0de716906058fdfc99dc8ba77c57b2682ffab177767790c21"
-    sha256 cellar: :any,                 arm64_sonoma:  "20c4acc648555402a0e94e9d4f771ae4952e1a207ff86af5b088694b5bc0195d"
-    sha256 cellar: :any,                 arm64_ventura: "40a3f055ec5b42ab64ed3996133d2250b4d01e35aadf3d4c156ed5c011708aaa"
-    sha256 cellar: :any,                 sonoma:        "57348bc88e3ed7dfccd4c0b51a7c5416473a0e81d23eb6f9c863d21da02fa236"
-    sha256 cellar: :any,                 ventura:       "5c9da073209c874fa0fd85f0d98783444e1af93e527871d7dc47366f22f9ab28"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6fe9c4d8235e6b18d24d4c957347282d9c8a6476de38ac598568866d1b568fa9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "05a8a2b24a6e5b63f6ed9b997686059ea081726bce22555a0665c4b19826effa"
+    manifest_sha256 "a09f8f6740b9685aaedb752f09bd2eea603ea4fbd3025577aa642ea5a2b6e1db"
+    sha256 cellar: :any,                 arm64_golden_gate: "20f3da03ef361b26cd2a5db99fdcc5ecdc688e2e035836fe20d5932e43f63320"
+    sha256 cellar: :any,                 arm64_tahoe:       "bb03e282116800237c75a9374bb020f8cd9f6cd84b01a56549da52d595ff79e8"
+    sha256 cellar: :any,                 arm64_sequoia:     "5c39095c830382c0de716906058fdfc99dc8ba77c57b2682ffab177767790c21"
+    sha256 cellar: :any,                 arm64_sonoma:      "20c4acc648555402a0e94e9d4f771ae4952e1a207ff86af5b088694b5bc0195d"
+    sha256 cellar: :any,                 arm64_ventura:     "40a3f055ec5b42ab64ed3996133d2250b4d01e35aadf3d4c156ed5c011708aaa"
+    sha256 cellar: :any,                 sonoma:            "57348bc88e3ed7dfccd4c0b51a7c5416473a0e81d23eb6f9c863d21da02fa236"
+    sha256 cellar: :any,                 ventura:           "5c9da073209c874fa0fd85f0d98783444e1af93e527871d7dc47366f22f9ab28"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6fe9c4d8235e6b18d24d4c957347282d9c8a6476de38ac598568866d1b568fa9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "05a8a2b24a6e5b63f6ed9b997686059ea081726bce22555a0665c4b19826effa"
   end
 
   depends_on "mariadb-connector-c"
 
+  deny_network_access!
+
   def install
-    mariadb = Formula["mariadb-connector-c"]
     system "./configure", "--with-field-limit=40",
-                          "--with-mysql=#{mariadb.opt_prefix}",
+                          "--with-mysql=#{formula_opt_prefix("mariadb-connector-c")}",
                           *std_configure_args
 
     # Delete "version" file incorrectly included as C++20 <version> header

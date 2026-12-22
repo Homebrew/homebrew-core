@@ -1,8 +1,8 @@
 class Conduit < Formula
   desc "Streams data between data stores. Kafka Connect replacement. No JVM required"
   homepage "https://conduitio.github.io/"
-  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.19.0.tar.gz"
-  sha256 "5be3d85a87dda65e3b71af2163819206d04de91bf7cd821ac3f7a95000c4123a"
+  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "679dc60f80f564620739819351d0313bc5303f19bb36d20ad39b88ca7701d159"
   license "Apache-2.0"
   head "https://github.com/ConduitIO/conduit.git", branch: "main"
 
@@ -12,17 +12,28 @@ class Conduit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0782eed000c41288fd2a0bb14443962fe16d77ef57e3bedd24e884ec8ba0d8f8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "72e6aa5c12cc7d6b6f2ddc1b840d7ca77e505b3d703d4560850fa39309478d57"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2097f40dd7c0088ba5eedd8e8fd2e3760058a4fe56406c754a1f7b1c4f3904c2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "71417b6e9516375738ce987251c00ecb492f1cb23a7f6e1e6ed1311c7273d1dc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "61e66d25b01b7cf9fd4a6e0eb8ac8dacc6a7f524bfa9645eee77fc50cd7c5698"
-    sha256 cellar: :any,                 x86_64_linux:  "b219847e1a6b8559f1b588ac176ef5a86e160393cb3a18fa1b6d057acadf1791"
+    manifest_sha256 "ad6ddf10e3719af2dce8c877bfb46d8d1adf97d70ac285bf945c18f54a20b2e0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f7fea15849245679d0e53adb496de171981079706cc32f770accf552a633f6b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd323311d9a560370986fb6bd45c600289dae221715e7eb957f9259d9dcf66de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b99c975c514c13e53cce7f56882e377e2845dd1ea53e026280d66f527cdf0ab"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "533a096f16ed41e4df716b963d85ee74f630884af1ee7eb02703a11666c7e685"
+    sha256 cellar: :any,                 x86_64_linux:      "38be876cac50e8b8b2ff79f306a3b3686ec49aacf77285bd14654c86e2f89963"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
+    # Drop the test files the revert patch deletes but `patch` leaves empty
+    %w[pkg/lifecycle-poc/archv2_batching_boot_test.go pkg/provisioning/boot_start_test.go].each do |f|
+      rm f if File.empty?(f)
+    end
+
     system "make", "VERSION=#{version}"
     bin.install "conduit"
   end
@@ -30,15 +41,11 @@ class Conduit < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/conduit --version")
 
-    File.open("output.txt", "w") do |file|
-      # redirect stdout to the file
-      $stdout.reopen(file)
-      pid = spawn bin/"conduit", "run", "--api.enabled", "true",
-                                 "--api.grpc.address", ":0",
-                                 "--api.http.address", ":0"
+    with_test_process(bin/"conduit", "run", "--api.enabled", "true",
+                      "--api.grpc.address", "127.0.0.1:0",
+                      "--api.http.address", "127.0.0.1:0",
+                      signal: "KILL", out: "output.txt") do
       sleep(5)
-      # Kill process
-      Process.kill("SIGKILL", pid)
     end
     assert_match "grpc API started", (testpath/"output.txt").read
     assert_match "http API started", (testpath/"output.txt").read

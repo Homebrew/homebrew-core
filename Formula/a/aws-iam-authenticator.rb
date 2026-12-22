@@ -1,8 +1,8 @@
 class AwsIamAuthenticator < Formula
   desc "Use AWS IAM credentials to authenticate to Kubernetes"
   homepage "https://github.com/kubernetes-sigs/aws-iam-authenticator"
-  url "https://github.com/kubernetes-sigs/aws-iam-authenticator/archive/refs/tags/v0.7.20.tar.gz"
-  sha256 "3e0a6d95d43add722e8a0fb44d6149e99175792c66b3543b9790c6d32e06780c"
+  url "https://github.com/kubernetes-sigs/aws-iam-authenticator/archive/refs/tags/v0.7.25.tar.gz"
+  sha256 "13d9efbf2ec0662127805cb0a1b1ec8fae0df8895e8c173277bc0a559fd518d1"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/aws-iam-authenticator.git", branch: "master"
 
@@ -16,15 +16,21 @@ class AwsIamAuthenticator < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b893ece9c6cda87b2e3088bd6283e6db784d362927dfed2782218d857797d3d2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2b5625fbf3bb9585a1d21bf8cd3d5be092f8988deba2d6661516ba546b369f17"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b553e85f451d667e68ad5cd2d7f302bbc0f11fe6b7e61de7db3a537c7810cb14"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4733bb833f781143eefe015aecf234ced788c616907be416dd46b97031241bcf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "caa4a9e900ae0a7fc017be1630068e8b5d3be8dc4e75243df2fe33143bdf1c93"
-    sha256 cellar: :any,                 x86_64_linux:  "4625f2eabdbd0db65a9af0018cf06db7c4e52243aafa5f014479e7a5fbe40142"
+    manifest_sha256 "f25a896faedb8499e1ddce6caedc4ec3415744cc7a6ffaf1a3edc912cc2a8f26"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99d92ef9c5b585053efe36e6c9b344b1d83c3812db38bcb1a04aa8efc9f35b44"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95048e7833066b8fd97bf1f53d28897313ecbf2a1e5f2b0539a0f33973a7e23d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6eaec6bf97e4308d1a157b65a106257409d9ac1d77d3a99c7cd151669be579f1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a5a492df93640b3b7999e6145c7c8f51ab2f989711a9b203408e433b6fa739f2"
+    sha256 cellar: :any,                 x86_64_linux:      "a5f641cfc531737ea027e421f218c60db1eb47131762dc1c721f47f71ea14e0b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

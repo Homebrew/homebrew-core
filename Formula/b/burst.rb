@@ -8,11 +8,14 @@ class Burst < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "f56cfb9d849dc21cdcbe65ed11e07f5818e026edbd7bdaa6762344ad71228c5d"
     sha256 cellar: :any_skip_relocation, all: "f9f985b7be3eee4cd5a80bb0a32064f454e66345085f46b302f3312f767260a1"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "boost" => :no_linkage
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

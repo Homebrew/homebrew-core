@@ -13,12 +13,14 @@ class Pinentry < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "21e2614c38af0287f96dd0c288dea2c13bfbb7810ce1d6e659ed82e5c2073c92"
-    sha256 cellar: :any, arm64_sequoia: "eb7ffd4b8a4f31ce85cf0395656bbc1fd5241fdc1b9f92d9900e813993d4e1e0"
-    sha256 cellar: :any, arm64_sonoma:  "e4a96896da1a1a8f6ff7e95dfc39cd3f39d8200a51ef4e1e3097b93aec01088b"
-    sha256 cellar: :any, sonoma:        "590157c44b9ac5eadfdfac5d46897d720ff8d09ef4b64514acaa46432b8d3e1f"
-    sha256 cellar: :any, arm64_linux:   "898bda8003ce5f9e51689351dc6853c0fdde77a0d1d3cc68fd431452b558f2f8"
-    sha256 cellar: :any, x86_64_linux:  "b5e23cb72d88f6ea3c9c9f95aa356231ea072dd8f91886249154366db8ea6c69"
+    manifest_sha256 "dc267e2a5459d2be3dc0907bed9951238e60f59e483c915837f87bd29cafe2a9"
+    sha256 cellar: :any, arm64_golden_gate: "12da28eefce12a79764f58d84b87896daf9ec44d7645d41b6434c3d4a2d58ba3"
+    sha256 cellar: :any, arm64_tahoe:       "21e2614c38af0287f96dd0c288dea2c13bfbb7810ce1d6e659ed82e5c2073c92"
+    sha256 cellar: :any, arm64_sequoia:     "eb7ffd4b8a4f31ce85cf0395656bbc1fd5241fdc1b9f92d9900e813993d4e1e0"
+    sha256 cellar: :any, arm64_sonoma:      "e4a96896da1a1a8f6ff7e95dfc39cd3f39d8200a51ef4e1e3097b93aec01088b"
+    sha256 cellar: :any, sonoma:            "590157c44b9ac5eadfdfac5d46897d720ff8d09ef4b64514acaa46432b8d3e1f"
+    sha256 cellar: :any, arm64_linux:       "898bda8003ce5f9e51689351dc6853c0fdde77a0d1d3cc68fd431452b558f2f8"
+    sha256 cellar: :any, x86_64_linux:      "b5e23cb72d88f6ea3c9c9f95aa356231ea072dd8f91886249154366db8ea6c69"
   end
 
   depends_on "pkgconf" => :build
@@ -31,6 +33,8 @@ class Pinentry < Formula
     depends_on "glib"
     depends_on "libsecret"
   end
+
+  deny_network_access!
 
   def install
     # Fix compile with newer Clang

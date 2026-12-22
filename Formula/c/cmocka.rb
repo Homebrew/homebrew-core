@@ -1,22 +1,24 @@
 class Cmocka < Formula
   desc "Unit testing framework for C"
   homepage "https://cmocka.org/"
-  url "https://cmocka.org/files/2.0/cmocka-2.0.2.tar.xz"
-  sha256 "39f92f366bdf3f1a02af4da75b4a5c52df6c9f7e736c7d65de13283f9f0ef416"
+  url "https://cmocka.org/files/2.0/cmocka-2.0.5.tar.xz"
+  sha256 "84303d93cff31654a52deb500b2593dac188abd4420bafa9cf7ed346670368c1"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://git.cryptomilk.org/projects/cmocka.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "1526e9b10b209071770801428c41d08bf7f8601f23dce9b93ee03260dd419529"
-    sha256 cellar: :any,                 arm64_sequoia: "920260e22db9b96a6bfba2c54b48286b66b654680c37067099478abdce4a472d"
-    sha256 cellar: :any,                 arm64_sonoma:  "e2c2de2b3ade844e2b765b495c82e73e540fa0262fdaa5959f2104223310fd7b"
-    sha256 cellar: :any,                 sonoma:        "44075b56a67f29c890e88e9711337a48a4212b598998641c985f1d2a8e42e0be"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b436e2a03af8a0666e671ab970a16da1c40981de1bfeeb27dbb344cf39ba533c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3509a180a3d4d2dba82c53c2ff8465c07196ddede5298f316cd8a9540f70037d"
+    manifest_sha256 "8c310bb7220eddc2e10a890e34f16caa4c498e8872a8b01a72afd0ec9adb237b"
+    sha256 cellar: :any, arm64_golden_gate: "1271e378260e3937aa94f162855c1c87cd0876fc099bd05ecc4c93e1b64d8fa8"
+    sha256 cellar: :any, arm64_tahoe:       "89922cf2e79ed2373d4e9855cd63d80578de9daa3181b4f75ae0f8874b166c16"
+    sha256 cellar: :any, arm64_sequoia:     "40a34cff175d6bff5500d82a0fdde8acc71ea7d655c87e2b5fcca85ed7bc6512"
+    sha256 cellar: :any, arm64_linux:       "39f9f10b875538939ce3f17498093add432a9de17589924bdbaf760710356c79"
+    sha256 cellar: :any, x86_64_linux:      "ccd0446ba9c3b9d3bb85b5752af872abc61d546f8ce0f72adeb70791aa05cb11"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
   def install
     args = %w[
       -DWITH_STATIC_LIB=ON

@@ -1,8 +1,8 @@
 class Wassette < Formula
   desc "Security-oriented runtime that runs WebAssembly Components via MCP"
   homepage "https://microsoft.github.io/wassette/"
-  url "https://github.com/microsoft/wassette/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "2b806f53a251bf038bc768f22af20a50e5c92d630c3b4c4d115c13f2cc381266"
+  url "https://github.com/microsoft/wassette/archive/refs/tags/v0.8.1.tar.gz"
+  sha256 "62a8b7197a3193c604fa4374619529e2ec95e1416017863625fe9b1449453c48"
   license "MIT"
   head "https://github.com/microsoft/wassette.git", branch: "main"
 
@@ -12,22 +12,27 @@ class Wassette < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "874e1e02934b06938d5a58d63111fb3bffd3ddbf3c3227211deb92ef9a75ac22"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7321b646c81597bac0b728cf6191a86030217a171f9480fa8c0c3b944a86412e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c26f159a91cc7ada77122b6d9136be782da2be3f86e877d0ca56c48752ceda5f"
-    sha256 cellar: :any,                 arm64_linux:   "b96a77ad983a2f1c19c6112b8b18298efc8071b8fa9f43913e49daf1a8f795dc"
-    sha256 cellar: :any,                 x86_64_linux:  "6dea58b56b76a0f3f08279e231ce864bd0f1bf6b5223ff7da293dc619aa428b8"
+    manifest_sha256 "b5ba315a893bddf1a62660ba2a0a8ceccfe2898de24fe2085a54e40f5c8a9091"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef62c7ac5ad4d35d1341d27110d61dd581c599143237460b65d7fe3305c13974"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c00fb78d2effda46b3d6e418260abdac618dcdc239c202cf11199575db9b7c35"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81d4110b0658d2fc2c14fb978ff521161785034e8ef3a6710809fe0681e770db"
+    sha256 cellar: :any,                 arm64_linux:       "4dad7b94d3d45624be3ce63d9d0651beebeeb956a84eb02238e1fdc8221fced9"
+    sha256 cellar: :any,                 x86_64_linux:      "7c853a29092ed9c65efa7732e354ec427277408c4c0e232174e747c632ad0d7f"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  on_linux do
-    depends_on "openssl@3"
+  deny_network_access!
+
+  def crate_path = "crates/wassette-mcp-server"
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "#{crate_path}/Cargo.toml"
   end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/wassette-mcp-server")
+    system "cargo", "install", *std_cargo_args(path: crate_path)
   end
 
   test do

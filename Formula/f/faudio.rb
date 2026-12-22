@@ -1,21 +1,24 @@
 class Faudio < Formula
   desc "Accuracy-focused XAudio reimplementation for open platforms"
   homepage "https://fna-xna.github.io/"
-  url "https://github.com/FNA-XNA/FAudio/archive/refs/tags/26.09.tar.gz"
-  sha256 "b393b2f90b21e9160fedfd3d0da88c6c449df38c17699790b1df1abbf5751792"
+  url "https://github.com/FNA-XNA/FAudio/archive/refs/tags/26.12.tar.gz"
+  sha256 "34686965d6bcf0199c96bff25a17b00513bb032d6340aaf9b81d74f12e4f14dc"
   license "Zlib"
   head "https://github.com/FNA-XNA/FAudio.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "075871cac458afca889436220d3d992698a017b0015f88925b365de895595ade"
-    sha256 cellar: :any, arm64_sequoia: "8449333647cfb4be4c81066d15cac1d3d63cba91f4b686f8887eb335e7f8bf61"
-    sha256 cellar: :any, arm64_sonoma:  "cc6a84a669e7db5a524b1fd19c27a6031a194142bf8bfcfcc815aebfb5d37f9b"
-    sha256 cellar: :any, arm64_linux:   "8856f17cbf870e34539ac5aa2e422f6cf2256611739e03c48a877466ab85485f"
-    sha256 cellar: :any, x86_64_linux:  "da4a9504501cadd75d8cab9dd5927981b3663d56f701b46ee8a87b8cf87b4e5e"
+    manifest_sha256 "7844312f73c0211be76c6405b371c9d0d12c5dfad8e3ed5f25b256793e577a92"
+    sha256 cellar: :any, arm64_golden_gate: "2724e0dbd4b556cce4ddb28cd8e354b6ff84de9d4e5d197bdefff0d0509a72a2"
+    sha256 cellar: :any, arm64_tahoe:       "9e4b036021c577e53501e88ae9e5b6709bd649072e4d35a90d58d4ac084e980b"
+    sha256 cellar: :any, arm64_sequoia:     "b8d3d32bbd326faf593f69a4f49aa3181a75de5e14d191f671f183c64418b0a1"
+    sha256 cellar: :any, arm64_linux:       "a72066718b8d25a7f4564501756764cb48d65dfef57f3b451a459e6893d72af1"
+    sha256 cellar: :any, x86_64_linux:      "9f702df03c4b2d4dd5ed289101237a58ed39e711175c11a2e50d841112375ab0"
   end
 
   depends_on "cmake" => :build
   depends_on "sdl3"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

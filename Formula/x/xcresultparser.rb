@@ -1,20 +1,28 @@
 class Xcresultparser < Formula
   desc "Parse binary .xcresult bundles from Xcode builds and test runs"
   homepage "https://github.com/a7ex/xcresultparser"
-  url "https://github.com/a7ex/xcresultparser/archive/refs/tags/2.2.0.tar.gz"
-  sha256 "6e3d1dbaf7f575380adf2bd4c3a0a24389873a0c7d03d23c4794be37e4f36a7b"
+  url "https://github.com/a7ex/xcresultparser/archive/refs/tags/3.0.0.tar.gz"
+  sha256 "bd68629dddbbd71da01be69266bed0987eac973d1f2b497349282fa89b7b96c3"
   license "MIT"
   head "https://github.com/a7ex/xcresultparser.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c89ca6259f4cc9fe6e767f93303afd8e2a34fc094e9c8d65885cbf62c6f4b7aa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a57176cf99fc6fc28a0cb47e7fa9c3f1ab4a7e9ffe9a2db0029e58fc0cd47cc8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "21dd804f523e44f606b15b83548fa38bc9a070b467f951d4606f628e21e0036c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "533bcf0644b239b3524ea1c98281411ee0d29f32277bf0ee7120cf2b2cfbebd6"
+    manifest_sha256 "87547e1bf8f7973c343986b40a2faf58e57ddf33438a655a14548abdd644f2b5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99b7df49ee3b582e1b3266a33050615f6e11d1cbc96a7d04f462cb2e45daa342"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bae2567a29616506108afb55136cbf7fbcd16d3578d15a6297aac13811f4bc6e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b554b904b42e42b01509fb770131375a4829edb54ae84b1656b044fc076a1f91"
   end
 
   depends_on xcode: ["15.0", :build]
   depends_on :macos
+
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
   def install
     system "swift", "build", *std_swift_args

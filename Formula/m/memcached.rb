@@ -1,9 +1,10 @@
 class Memcached < Formula
   desc "High performance, distributed memory object caching system"
   homepage "https://memcached.org/"
-  url "https://www.memcached.org/files/memcached-1.6.45.tar.gz"
-  sha256 "d362c64e6d8d5287153501eabf7c85b4a761432fbf53f5d7b085d0bb1653c1dd"
+  url "https://www.memcached.org/files/memcached-1.6.47.tar.gz"
+  sha256 "1a8ecf423b528147f8fb7a1ef36228e09e705ca58f8f8aa2efc09e7d43b5b13e"
   license "BSD-3-Clause"
+  compatibility_version 1
 
   livecheck do
     url :homepage
@@ -11,12 +12,12 @@ class Memcached < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "68e37be8e89af4d756d69cbcc46334f310bf4865d4d0f70bebf5db16a3a9c3db"
-    sha256 cellar: :any, arm64_sequoia: "63862e6cd5e5f3d7f146a8d7d05e29be08943ff2efee6364d759604c63024904"
-    sha256 cellar: :any, arm64_sonoma:  "60b574b8eee009f0332f3f9baddbd00ee050f19126c5d69a356fda88f40b8d72"
-    sha256 cellar: :any, sonoma:        "0addce6ba648a7e617ceb0efe5e7fae7309e20a6c2383905c44faed13e42d48f"
-    sha256 cellar: :any, arm64_linux:   "55341142efcfc8946468e3cf6765d29fe0e3c58e661a7e53bf04a745ab3cdea5"
-    sha256 cellar: :any, x86_64_linux:  "3b54b11a1b8f0edc671ab50c1a38a6b6c224e2b806ffce1e097047a9e3ce802b"
+    manifest_sha256 "92d44723e8f8663faf9ad0970fe7cec026a17c42a8d43afdb0545ea74324fd9d"
+    sha256 cellar: :any, arm64_golden_gate: "f28df70f49564383b0507be2233b0e3b121c4b4d20e68ba87c5e8164f89e67ff"
+    sha256 cellar: :any, arm64_tahoe:       "f192e3a1be6a65e237ca352f8c1325d01ea91fd1360f9e87e2eb8623644067d3"
+    sha256 cellar: :any, arm64_sequoia:     "885e7ba71a79eefede1c4af1e517de57a17858fc1c912c8259dd3a9a06aa4f7b"
+    sha256 cellar: :any, arm64_linux:       "52d75e07611b9a7eb2daa84cf34e52ef9d055d99930cfdec780f204195ad54e1"
+    sha256 cellar: :any, x86_64_linux:      "e0dd3c7ae448e80be54b781d89a19ab7e2cd07d47c7fc03fee86326d4814f776"
   end
 
   head do
@@ -26,10 +27,16 @@ class Memcached < Formula
     depends_on "automake" => :build
   end
 
+  depends_on "pkgconf" => :build
   depends_on "libevent"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  allow_network_access! :test
 
   def install
+    # Workaround to disable sandbox feature due to https://github.com/memcached/memcached/issues/1313
+    ENV["ac_cv_header_sandbox_h"] = "no" if OS.mac? && MacOS.version >= :golden_gate
+
     system "./autogen.sh" if build.head?
     system "./configure", "--disable-coverage", "--enable-tls", *std_configure_args
     system "make", "install"

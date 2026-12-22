@@ -9,6 +9,7 @@ class GhcAT910 < Formula
     "MIT", # libffi
     any_of: ["LGPL-3.0-or-later", "GPL-2.0-or-later"], # GMP
   ]
+  compatibility_version 1
 
   livecheck do
     url "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC%20Status#all-released-ghc-versions"
@@ -16,20 +17,20 @@ class GhcAT910 < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any, arm64_tahoe:   "5d45a266d556ab13dfbac50bd09aafe2d9d6b6a16d1ac2c7ffca7f0e7b728dc4"
-    sha256 cellar: :any, arm64_sequoia: "7f565ca7f2097973e3f1fee7414a919c0e894c408df26c2f6f53185f423d2c80"
-    sha256 cellar: :any, arm64_sonoma:  "536c415e3a3e31c4c2c12a6f7bcf93904911f937125ea91679d3465a50e3f7c5"
-    sha256 cellar: :any, sonoma:        "8bf14f971c0a27a20aea6f73a4f8f0cc3e07acaf56d7c06d01eb137bfb5d3718"
-    sha256 cellar: :any, arm64_linux:   "53c74ddc820efa09e79666ead4c88c1c47b3d6da572a3fb68599dd58ac2f5bf3"
-    sha256 cellar: :any, x86_64_linux:  "bbbc4a0cfa6aa36b3f4b08c21ebcdaeefea7fc2a10d7b2070f00670c49d8f4a7"
+    rebuild 4
+    manifest_sha256 "d00c8872ff361e27bdddb6c5c528335bdac839706ffdff3e106933ebf8ff53f8"
+    sha256 cellar: :any, arm64_golden_gate: "26636555cc528ae268f74cd351b9924c2f98835d6eb1380f2be03946cdb72a0a"
+    sha256 cellar: :any, arm64_tahoe:       "61b4523d731e4e509a41cdeb4d3a4200adeb541b65d7dd7ca12b3b7ab4ae1320"
+    sha256 cellar: :any, arm64_sequoia:     "215def5d4bbfb4acf2ad48124b4352fdb55f441d9656ae4d4adc69ecb15ec86d"
+    sha256 cellar: :any, arm64_linux:       "0fecd304531e00292ef60b6642b54686364427b6d2887de3ef210c4f61f6ef61"
+    sha256 cellar: :any, x86_64_linux:      "ccc41231eaee72d6e32203b07e08cac00acd9d62997e098d56545cd0a81a86bf"
   end
 
   keg_only :versioned_formula
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "sphinx-doc" => :build
   depends_on "xz" => :build
 
@@ -42,50 +43,95 @@ class GhcAT910 < Formula
 
   # A binary of ghc is needed to bootstrap ghc
   resource "binary" do
+    livecheck do
+      url "https://downloads.haskell.org/~ghc/#{LATEST_VERSION}/hadrian-bootstrap-sources/"
+      regex(/href=.*?hadrian-bootstrap-sources[._-]v?(\d+(?:\.\d+)+)\.t/i)
+    end
+
     on_macos do
       on_arm do
-        url "https://downloads.haskell.org/~ghc/9.8.2/ghc-9.8.2-aarch64-apple-darwin.tar.xz"
-        sha256 "67be089dedbe599d911efd8f82e4f9a19225761a3872be74dfd4b5a557fb8e1a"
+        url "https://downloads.haskell.org/~ghc/9.8.1/ghc-9.8.1-aarch64-apple-darwin.tar.xz"
+        sha256 "a38bb06f60c92d348e3ee927a4a88e88488f874e99f440d06244a4e4f9db9e3b"
       end
       on_intel do
-        url "https://downloads.haskell.org/~ghc/9.8.2/ghc-9.8.2-x86_64-apple-darwin.tar.xz"
-        sha256 "64e8cca6310443cd6de8255edcf391d937829792e701167f7e5fb234f7150078"
+        url "https://downloads.haskell.org/~ghc/9.8.1/ghc-9.8.1-x86_64-apple-darwin.tar.xz"
+        sha256 "1ea10e3b4b81b4159737128434babefff891b68345e48516828547ad8949820e"
       end
     end
     on_linux do
       on_arm do
-        url "https://downloads.haskell.org/~ghc/9.8.2/ghc-9.8.2-aarch64-deb10-linux.tar.xz"
-        sha256 "9a3776fd8dc02f95b751f0e44823d6727dea2c212857e2c5c5f6a38a034d1575"
+        url "https://downloads.haskell.org/~ghc/9.8.1/ghc-9.8.1-aarch64-deb10-linux.tar.xz"
+        sha256 "aab7af72614f8bf9ca624407aa4dbc69bc009c2b4cc1a0f3c062008db81bdb95"
       end
       on_intel do
-        url "https://downloads.haskell.org/~ghc/9.8.2/ghc-9.8.2-x86_64-ubuntu20_04-linux.tar.xz"
-        sha256 "a65a4726203c606b58a7f6b714a576e7d81390158c8afa0dece3841a4c602de2"
+        url "https://downloads.haskell.org/~ghc/9.8.1/ghc-9.8.1-x86_64-ubuntu20_04-linux.tar.xz"
+        sha256 "436a34dffafdd0fe2019e973805d479b6a0494f7bd1200502efa95a3c73053b1"
       end
     end
   end
 
-  resource "cabal-install" do
-    on_macos do
-      on_arm do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.12.1.0/cabal-install-3.12.1.0-aarch64-darwin.tar.xz"
-        sha256 "9c165ca9a2e593b12dbb0eca92c0b04f8d1c259871742d7e9afc352364fe7a3f"
-      end
-      on_intel do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.12.1.0/cabal-install-3.12.1.0-x86_64-darwin.tar.xz"
-        sha256 "e89392429f59bbcfaf07e1164e55bc63bba8e5c788afe43c94e00b515c1578af"
-      end
-    end
-    on_linux do
-      on_arm do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.12.1.0/cabal-install-3.12.1.0-aarch64-linux-deb10.tar.xz"
-        sha256 "c01f2e0b3ba1fe4104cf2933ee18558a9b81d85831a145e8aba33fa172c7c618"
-      end
-      on_intel do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.12.1.0/cabal-install-3.12.1.0-x86_64-linux-ubuntu20_04.tar.xz"
-        sha256 "3724f2aa22f330c5e6605978f3dd9adee4e052866321a8dd222944cd178c3c24"
-      end
+  resource "hadrian-bootstrap-sources" do
+    url "https://downloads.haskell.org/~ghc/9.10.3/hadrian-bootstrap-sources/hadrian-bootstrap-sources-9.8.1.tar.gz", using: :nounzip
+    version "9.10.3"
+    sha256 "eec7233763bc31801fcbc996edc9c1f5abae707c1661deb8b22f0a7c2780b5e9"
+
+    livecheck do
+      formula :parent
     end
   end
+
+  # Remove RTS `-undefined dynamic_lookup` use broken by macOS 26 linkers, from 9.10.4 backports (GHC MR !16079)
+  # TODO: Try removing in 9.10.4
+  patch do
+    url "https://gitlab.haskell.org/ghc/ghc/-/commit/6db1e81c76b338ca18677906c9767e5f60e9ff0e.diff"
+    sha256 "48f8a2bdb6af1c060f6f4d976744c9d9d1c3297c9f8f26ca39f65a18dab7f81c"
+    type :backport
+    resolves "https://gitlab.haskell.org/ghc/ghc/-/issues/26166"
+  end
+
+  patch do
+    url "https://gitlab.haskell.org/ghc/ghc/-/commit/d0966d3753da095dc76f2c314b2eb0dcbc828b65.diff"
+    sha256 "229cf8ebf7c3228a4addf1c6dc40d79b1d4892fad4e9ca339dfc393fbc1cac2e"
+    type :backport
+    resolves "https://gitlab.haskell.org/ghc/ghc/-/issues/26166"
+  end
+
+  patch do
+    url "https://gitlab.haskell.org/ghc/ghc/-/commit/4ab3132f1318f36b84e7a9382bb7f26144e22388.diff"
+    sha256 "cbe091d1c20473b6e1eb7e0a86674f09a336cd2fffb094656d19bd3b21aea6f4"
+    type :backport
+    resolves "https://gitlab.haskell.org/ghc/ghc/-/issues/26166"
+  end
+
+  patch do
+    url "https://gitlab.haskell.org/ghc/ghc/-/commit/31db96c597a6427c49de52def42883e7a3352569.diff"
+    sha256 "cb5e5e7028891293927a2e2daa730dee33bfa0458f2d386cb724d0f55b22e187"
+    type :backport
+    resolves "https://gitlab.haskell.org/ghc/ghc/-/issues/26166"
+  end
+
+  patch do
+    url "https://gitlab.haskell.org/ghc/ghc/-/commit/2c27a1e1a39b45816323b9b0cda8585599625b63.diff"
+    sha256 "399415d688a941ffcd5d22027cb3529ca2808ad9ced5e7b9a1ab9605f6bcfbe2"
+    type :backport
+    resolves "https://gitlab.haskell.org/ghc/ghc/-/issues/26166"
+  end
+
+  patch do
+    url "https://gitlab.haskell.org/ghc/ghc/-/commit/e1911282f61806b41fe78024b784b2d4daf4a1f8.diff"
+    sha256 "60a363e1edcdf4242a8e1113b53f9545a118aa10a465c0513abfa09faa58a398"
+    type :backport
+    resolves "https://gitlab.haskell.org/ghc/ghc/-/issues/26166"
+  end
+
+  patch do
+    url "https://gitlab.haskell.org/ghc/ghc/-/commit/062c10a7cb68ee95ff52ae76552d6c4ff01b1d66.diff"
+    sha256 "a28682b246f66900d450c877ede7b44f31b11d1a619ed692fb0ed99fea291642"
+    type :backport
+    resolves "https://gitlab.haskell.org/ghc/ghc/-/issues/26166"
+  end
+
+  deny_network_access!
 
   def install
     # ENV.cc and ENV.cxx return specific compiler versions on Ubuntu, e.g.
@@ -100,9 +146,10 @@ class GhcAT910 < Formula
     ENV["LD"] = ENV["MergeObjsCmd"] = "ld"
     ENV["PYTHON"] = python3
 
-    # Workaround for https://gitlab.haskell.org/ghc/ghc/-/issues/26166
-    if DevelopmentTools.ld64_version >= "1221.4"
-      inreplace "rts/rts.cabal", /("-Wl,-undefined,dynamic_lookup)"/, "\\1,-ld_classic\""
+    # macOS `patch` ignores the git renames in the backported diffs, so finish moving these files
+    # TODO: Try removing in 9.10.4
+    %w[atomic bitrev bswap clz ctz longlong mulIntMayOflo pdep popcnt word2float].each do |file|
+      mv "libraries/ghc-prim/cbits/#{file}.c", "rts/prim" unless File.exist?("rts/prim/#{file}.c")
     end
 
     binary = buildpath/"binary"
@@ -118,8 +165,7 @@ class GhcAT910 < Formula
     end
 
     ENV.prepend_path "PATH", binary/"bin"
-    resource("cabal-install").stage { (binary/"bin").install "cabal" }
-    system "cabal", "v2-update"
+    system "hadrian/bootstrap/bootstrap.py", "-s", resource("hadrian-bootstrap-sources").cached_download
 
     args = []
     if OS.mac?
@@ -130,10 +176,11 @@ class GhcAT910 < Formula
     end
 
     system "./configure", "--prefix=#{prefix}", "--disable-numa", "--with-intree-gmp", *args
+    # Skip profiled libraries: they are over half of the installed size and only used to profile Haskell programs
     hadrian_args = %W[
       -j#{ENV.make_jobs}
       --prefix=#{prefix}
-      --flavour=release
+      --flavour=release+no_profiled_libs
       --docs=no-haddocks
       --docs=no-sphinx-html
       --docs=no-sphinx-pdfs
@@ -143,7 +190,7 @@ class GhcAT910 < Formula
     hadrian_args << "*.*.ghc.*.opts += -fPIC -fexternal-dynamic-refs" if OS.linux? && !Hardware::CPU.arm?
 
     # Let hadrian handle its own parallelization
-    ENV.deparallelize { system "hadrian/build", "install", *hadrian_args }
+    ENV.deparallelize { system "_build/bin/hadrian", "install", *hadrian_args }
 
     bash_completion.install "utils/completion/ghc.bash" => "ghc"
     (lib/"ghc-#{version}/lib/package.conf.d/package.cache").unlink

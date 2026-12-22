@@ -1,20 +1,23 @@
 class Nx < Formula
   desc "Smart, Fast and Extensible Build System"
   homepage "https://nx.dev"
-  url "https://registry.npmjs.org/nx/-/nx-23.2.0.tgz"
-  sha256 "edc02089226dc54b9f29b8c027915e176c4e2b2c7a7c274e29f46baad667d53a"
+  url "https://registry.npmjs.org/nx/-/nx-24.1.1.tgz"
+  sha256 "7167f90e881990a4cf0ffe898e29937d43b1f0e0b69af0d2455f35a89aab2a40"
   license "MIT"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "a1e01ec75374837be985d6dd6248f4d44711945c51ba111ea4fb844ce5faff72"
-    sha256 cellar: :any,                 arm64_sequoia: "a1e01ec75374837be985d6dd6248f4d44711945c51ba111ea4fb844ce5faff72"
-    sha256 cellar: :any,                 arm64_sonoma:  "a1e01ec75374837be985d6dd6248f4d44711945c51ba111ea4fb844ce5faff72"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a2524e766f4e7d3d65833cab13add01c8a1f17e19ebb06fefbdb8dff316a970a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "567163df6cad693ef53e36fed4320e25d39ee97e8b49f60ae76fc1c29b407ba9"
+    manifest_sha256 "2efdfbdb6dfa870b7b36e959bf16c87b34bf2bf16acf5055373d7d82e87aea76"
+    sha256 cellar: :any,                 arm64_golden_gate: "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
+    sha256 cellar: :any,                 arm64_tahoe:       "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
+    sha256 cellar: :any,                 arm64_sequoia:     "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9ddcbe066cbb31257d70829e9a72ac12acb81d933c19457010c2115aaf979ae7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "48735a362ef6bff366d5161d2e6906887dc0f0c8b03e5d88e840669e3f30ed23"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args
@@ -22,6 +25,10 @@ class Nx < Formula
   end
 
   test do
+    # Avoid daemon and plugin worker sockets in the test sandbox.
+    ENV["NX_DAEMON"] = "false"
+    ENV["NX_ISOLATE_PLUGINS"] = "false"
+
     (testpath/"package.json").write <<~JSON
       {
         "name": "@acme/repo",

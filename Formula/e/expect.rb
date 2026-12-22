@@ -12,15 +12,26 @@ class Expect < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "02453adc4b8102ccdea2eddf5bb2a282ad6a62ad373121bf6ee6d9273e3d6d4c"
-    sha256 arm64_sequoia: "bc49887735929062d3e347a111a7b53a0de95813652d626f00d9b5663ecb0c1d"
-    sha256 arm64_sonoma:  "67bbdee9a025af2b9a8be9a9f6a1692078f5ce4d2b6528b2bad75ff41154dee9"
-    sha256 arm64_ventura: "095903e79761e107ffdca6ebf7833be3d83437977a1e7fd5e962f7d4a46014ba"
-    sha256 sonoma:        "8e07086c078379a4c6cdbde7b14b70376228b8a15798fc32059c9336287ce18b"
-    sha256 ventura:       "3e841e410fdcbb63b135eda50a712df978fa54e6288347718a63fcc77d5cb8e7"
-    sha256 arm64_linux:   "d58c5bfe8071a22c8d2a868ea97b122feca090b9641d58f5f80dd4f7de7385ba"
-    sha256 x86_64_linux:  "500bbf556dea3b9536753959c9a2a7c6c8b8d79ac929ce3008529812b62f6209"
+    manifest_sha256 "7764f1843ebb3ab9f123baa902541fb11a5f18d578853b492ca8397a62dfb1f7"
+    sha256 arm64_golden_gate: "37a73083cba27d264ac23b0fbaba5d2e4fe252a0841d742147ab56fd561b1634"
+    sha256 arm64_tahoe:       "02453adc4b8102ccdea2eddf5bb2a282ad6a62ad373121bf6ee6d9273e3d6d4c"
+    sha256 arm64_sequoia:     "bc49887735929062d3e347a111a7b53a0de95813652d626f00d9b5663ecb0c1d"
+    sha256 arm64_sonoma:      "67bbdee9a025af2b9a8be9a9f6a1692078f5ce4d2b6528b2bad75ff41154dee9"
+    sha256 arm64_ventura:     "095903e79761e107ffdca6ebf7833be3d83437977a1e7fd5e962f7d4a46014ba"
+    sha256 sonoma:            "8e07086c078379a4c6cdbde7b14b70376228b8a15798fc32059c9336287ce18b"
+    sha256 ventura:           "3e841e410fdcbb63b135eda50a712df978fa54e6288347718a63fcc77d5cb8e7"
+    sha256 arm64_linux:       "d58c5bfe8071a22c8d2a868ea97b122feca090b9641d58f5f80dd4f7de7385ba"
+    sha256 x86_64_linux:      "500bbf556dea3b9536753959c9a2a7c6c8b8d79ac929ce3008529812b62f6209"
   end
+
+  # TODO: Can consider https://github.com/tcltk-depot/expect if it ever meets
+  # out fork policy, see https://docs.brew.sh/Acceptable-Formulae#forks
+  # Currently none of original Expect maintainers have commented on fork
+  # (https://sourceforge.net/p/expect/bugs/107/) but it is maintained by a
+  # Tcl Core Team member (https://www.tcl-lang.org/community/coreteam/).
+  # As of deprecation date, not used by any major distro and no stable release.
+  deprecate! date: "2026-10-12", because: :unmaintained
+  disable! date: "2028-01-01", because: :unmaintained
 
   # Autotools are introduced here to regenerate configure script. Remove
   # if the patch has been applied in newer releases.
@@ -48,7 +59,12 @@ class Expect < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
+    # Upstream still uses K&R function definitions, which do not compile as C23.
+    ENV.append_to_cflags "-std=gnu17"
+
     tcltk = Formula["tcl-tk@8"]
     args = %W[
       --prefix=#{prefix}

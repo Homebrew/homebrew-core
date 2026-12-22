@@ -1,7 +1,7 @@
 class Emacs < Formula
   desc "GNU Emacs text editor"
   homepage "https://www.gnu.org/software/emacs/"
-  url "https://ftpmirror.gnu.org/gnu/emacs/emacs-31.1.tar.xz"
+  url "https://ftpmirror.gnu.org/emacs/emacs-31.1.tar.xz"
   mirror "https://ftp.gnu.org/gnu/emacs/emacs-31.1.tar.xz"
   sha256 "1da5790d9580c81932b5bf700633114468da7b3412d69faa767daebf974f4586"
   license "GPL-3.0-or-later"
@@ -9,11 +9,13 @@ class Emacs < Formula
   compatibility_version 1
 
   bottle do
-    sha256 arm64_tahoe:   "94788c3c3a722d705b8d9c1be997082937c7d0dec2b55c2d041e31ecbe0e2444"
-    sha256 arm64_sequoia: "c09a5cb576342b2b84c661335361746cf80e1ce79f90660a11112a726606fb10"
-    sha256 arm64_sonoma:  "31cd32fba7dfd4f5053f5bbe2e376735910a474635a1fe41f400bbc5b7326d20"
-    sha256 arm64_linux:   "57224b6cfe249ba96771bfcb889f84b44e51f8dc68af3c1d26eb31bc4057fbe5"
-    sha256 x86_64_linux:  "b030ab6c8cc2faf4182fbfd8f5dcd154527494272003467dbc7cc8e358bd7429"
+    manifest_sha256 "44530007859ef6eef2f0ea63bff805f199100a9e9b4feb676e5bcd1144375d60"
+    sha256 arm64_golden_gate: "5e69cc44d20e2ec48437bec2b875e9665c86513eab0aec88ad0ab797d2e2cec5"
+    sha256 arm64_tahoe:       "94788c3c3a722d705b8d9c1be997082937c7d0dec2b55c2d041e31ecbe0e2444"
+    sha256 arm64_sequoia:     "c09a5cb576342b2b84c661335361746cf80e1ce79f90660a11112a726606fb10"
+    sha256 arm64_sonoma:      "31cd32fba7dfd4f5053f5bbe2e376735910a474635a1fe41f400bbc5b7326d20"
+    sha256 arm64_linux:       "57224b6cfe249ba96771bfcb889f84b44e51f8dc68af3c1d26eb31bc4057fbe5"
+    sha256 x86_64_linux:      "b030ab6c8cc2faf4182fbfd8f5dcd154527494272003467dbc7cc8e358bd7429"
   end
 
   head do
@@ -37,9 +39,7 @@ class Emacs < Formula
     depends_on "zlib-ng-compat"
   end
 
-  conflicts_with cask: "emacs-app"
-  conflicts_with cask: "emacs-app@nightly"
-  conflicts_with cask: "emacs-app@pretest"
+  deny_network_access!
 
   def install
     args = %W[

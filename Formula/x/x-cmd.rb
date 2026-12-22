@@ -1,8 +1,8 @@
 class XCmd < Formula
   desc "Bootstrap 1000+ command-line tools in seconds"
   homepage "https://x-cmd.com"
-  url "https://github.com/x-cmd/x-cmd/archive/refs/tags/v0.10.9.tar.gz"
-  sha256 "fe11c284e712a4c40dbd3a02f4dde842557aa9aa7401fd91839b4482c7b96d9a"
+  url "https://github.com/x-cmd/x-cmd/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "90f4160c07d938eff5c491d5453d10bc02148ef36186a1400f39ba1b3a725324"
   license all_of: ["Apache-2.0", "MIT", "BSD-3-Clause"]
   head "https://github.com/x-cmd/x-cmd.git", branch: "X"
 
@@ -12,12 +12,15 @@ class XCmd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a19764b9488f6516b7369d15136421a22bcad501384ce1c522549ff1d043959f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a19764b9488f6516b7369d15136421a22bcad501384ce1c522549ff1d043959f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a19764b9488f6516b7369d15136421a22bcad501384ce1c522549ff1d043959f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "14bc4d63f76b3e6b130c31341ce9e4b287da62c9445f8cccd5525c40ea75e995"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "14bc4d63f76b3e6b130c31341ce9e4b287da62c9445f8cccd5525c40ea75e995"
+    manifest_sha256 "f02fce7d2d207b59fc6ec61a95cd2170538b233a235b6388ac67c0ca06a2ff2b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6fd3ba5ee7824f294de186bb31246686c7ac6009b3b75eb61c3e7be20381515"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6fd3ba5ee7824f294de186bb31246686c7ac6009b3b75eb61c3e7be20381515"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6fd3ba5ee7824f294de186bb31246686c7ac6009b3b75eb61c3e7be20381515"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e3fe69f6681173f8c18c69c97d06f66dfcc5426bf104bbdbdd6ec987e7cf84b4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e3fe69f6681173f8c18c69c97d06f66dfcc5426bf104bbdbdd6ec987e7cf84b4"
   end
+
+  deny_network_access!
 
   def install
     prefix.install Dir.glob("*")

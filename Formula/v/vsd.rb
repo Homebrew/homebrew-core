@@ -1,9 +1,10 @@
 class Vsd < Formula
   desc "Download video streams over HTTP, DASH (.mpd), and HLS (.m3u8)"
   homepage "https://clitic.github.io/vsd/"
-  url "https://github.com/clitic/vsd/archive/refs/tags/vsd-0.5.0.tar.gz"
-  sha256 "d47092ce89c22d36d0fd976bd558fa9f895384025cb98e568adbf9793134d7dc"
+  url "https://github.com/clitic/vsd/archive/refs/tags/vsd-0.6.0.tar.gz"
+  sha256 "59d70c8c61fcbea92ba923c4bcd97a971e62923bde6d402d797eae27f3cfe05a"
   license "MIT"
+  head "https://github.com/clitic/vsd.git", branch: "main"
 
   livecheck do
     url :stable
@@ -11,12 +12,12 @@ class Vsd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2824d1545037a038493c3ea5dc2ef33d168793e55c256ad165e5ace9892f34ec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8f420d304a245d8d8ec270f04f7071eea800f65661bf1e905b8fd67da1c7c25e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "cac2b1c8306daf6220a6ef4e1791d1d9308cf18cce7eb308151f9809181ae4de"
-    sha256 cellar: :any_skip_relocation, sonoma:        "26e2ab4d646c354ca91cd73e8012eefb3fa5032ac80e2f3aae9fc1de8b5fa64b"
-    sha256 cellar: :any,                 arm64_linux:   "e881b922206a2cb5a53ac4cd339618f4fe989357032e7aa634e05cc2d9dfd150"
-    sha256 cellar: :any,                 x86_64_linux:  "9cf551ab8f7248233379b7bd4245de341380deb146e780d207c579b8c0271517"
+    manifest_sha256 "b092a2980b1535ee18a402b6a5786fb2d048f61e60c5719ccf1c0866562d4a9d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "13e9cd63146d7b50ca43d790b210588753a48f59040096a919780b592412cbd8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8867e569b1e6d7ae36bcdc1e69ea44bed1c85fa5080c250cea7f871df96fe51f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "27dc1d14b87dd3f7de3868a3c58e5b10304c2af3baacbe460e0fd65cbbf39a54"
+    sha256 cellar: :any,                 arm64_linux:       "ee06fe96f60751d92afff0b1f59ba6260f16d76c0220491bfa120c94e3f9241d"
+    sha256 cellar: :any,                 x86_64_linux:      "04f3447588b2d30e0d974559e68ed4168af9fc1b09a8dd74030b16ab2b558b74"
   end
 
   depends_on "pkgconf" => :build
@@ -25,15 +26,22 @@ class Vsd < Formula
   depends_on "ffmpeg"
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
 
-    inreplace "vsd/Cargo.toml", ", path = \"../vsd-mp4\"", ""
+    # Replace rustls + aws-lc with our preferred native TLS backend
+    features = %w[license native-tls]
 
-    system "cargo", "install", *std_cargo_args(path: "vsd")
+    system "cargo", "install", "--no-default-features", *std_cargo_args(path: "vsd", features:)
   end
 
   test do
@@ -42,6 +50,6 @@ class Vsd < Formula
 
     system bin/"vsd", "save", test_url, "-o", output
     assert_path_exists output
-    assert_operator output.size, :>, 0
+    assert_predicate output.size, :positive?
   end
 end

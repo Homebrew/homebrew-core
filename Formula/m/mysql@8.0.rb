@@ -6,19 +6,21 @@ class MysqlAT80 < Formula
   url "https://cdn.mysql.com/Downloads/MySQL-8.0/mysql-boost-8.0.46.tar.gz"
   sha256 "dff4332ee7f8f37fc0516c66763600a22a81c8192c743c477b6484206e314f2f"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
-  revision 5
+  revision 7
 
   livecheck do
-    url "https://dev.mysql.com/downloads/mysql/8.0.html?tpl=files&os=src&version=8.0"
+    url "https://dev.mysql.com/downloads/mysql/8.0.html?tpl=files&os=src&version=8.0",
+        user_agent: :browser
     regex(/href=.*?mysql[._-](?:boost[._-])?v?(8\.0(?:\.\d+)*)\.t/i)
   end
 
   bottle do
-    sha256 arm64_tahoe:   "e9c5b4bcdf64fac800410c56d339de8e3421f79fc71c56e6b3a6a8a8cb0f3517"
-    sha256 arm64_sequoia: "aebfa9f870fb55dbee6d7a09feac29f9498725006b0c790e3972164daa0d6e51"
-    sha256 arm64_sonoma:  "f0da69c7c8c6b7fb0fb13f415a4cbaed60b6dff0ceb5e74f9d314af434b0ccc2"
-    sha256 arm64_linux:   "95de49164c6a70060fc1f92a156480d6cc106ebce8d97316acce59758096e300"
-    sha256 x86_64_linux:  "807c0fc9e21e40f5e9e146d19088d0015f08b1450f4e5d896ead265cbca79a7a"
+    manifest_sha256 "35a9e8179589bfef51e8a124841f9cba91bfdf7ad6c1ad520c67777c60a58edc"
+    sha256 arm64_golden_gate: "d47564e7bfb71b6c03b8118558ea91c48b70f6d71793db2ee901431f9cc919c2"
+    sha256 arm64_tahoe:       "5a31a5f4cfe7dca3105c1b07d1228b1f71e44b01a92e40e8113371e8f2aecc46"
+    sha256 arm64_sequoia:     "4d8693266399992ad2948bd91f66924e2969101d97a0b3da6e7fb6ae559961b0"
+    sha256 arm64_linux:       "370495de0d40210abe2cb54a9d42952bee3e2ceb7bd267862885b8c2a2532cc9"
+    sha256 x86_64_linux:      "1994c01344ad028ecb7346ac667621d483daf2e9a358c9eb9092eb72d34ecbd1"
   end
 
   keg_only :versioned_formula
@@ -30,7 +32,7 @@ class MysqlAT80 < Formula
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "abseil"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libevent"
   depends_on "libfido2"
   depends_on "lz4"
@@ -53,9 +55,8 @@ class MysqlAT80 < Formula
   # https://github.com/Homebrew/homebrew-test-bot/pull/820
   patch :DATA
 
-  def datadir
-    var/"mysql"
-  end
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
 
   def install
     # Remove bundled libraries other than explicitly allowed below.
@@ -70,9 +71,9 @@ class MysqlAT80 < Formula
     # Workaround for error: 'is_default_constructible' cannot be specialized
     ENV.append_to_cflags "-Wno-invalid-specialization" if OS.mac? && MacOS.version >= :tahoe
 
-    icu4c = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                .to_formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DINSTALL_DOCDIR=share/doc/#{name}
@@ -81,11 +82,11 @@ class MysqlAT80 < Formula
       -DINSTALL_MANDIR=share/man
       -DINSTALL_MYSQLSHAREDIR=share/mysql
       -DINSTALL_PLUGINDIR=lib/plugin
-      -DMYSQL_DATADIR=#{datadir}
+      -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_BOOST=boost
       -DWITH_EDITLINE=system
@@ -142,7 +143,7 @@ class MysqlAT80 < Formula
       A "/etc/my.cnf" or "/etc/mysql/my.cnf" from another install may interfere
       with a Homebrew-built server starting up correctly.
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
@@ -182,14 +183,12 @@ class MysqlAT80 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

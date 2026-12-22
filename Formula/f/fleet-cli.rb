@@ -1,8 +1,8 @@
 class FleetCli < Formula
   desc "Manage large fleets of Kubernetes clusters"
   homepage "https://fleet.rancher.io/"
-  url "https://github.com/rancher/fleet/archive/refs/tags/v0.16.1.tar.gz"
-  sha256 "95c60643fb1de6c3f9d22ae3ddf02d334e91cb3160b8cf71d06d289cc345ddb9"
+  url "https://github.com/rancher/fleet/archive/refs/tags/v0.17.1.tar.gz"
+  sha256 "e748cef4fb71628978923e538ee5ab93095521c3fb1c5ada80bbb1850a94cbab"
   license "Apache-2.0"
   head "https://github.com/rancher/fleet.git", branch: "main"
 
@@ -12,15 +12,21 @@ class FleetCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "75f2e274897b2103149a1178683839796567e310d50e5799a733257fa01687a1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7582af24149d23125e1a4720faa697fedf19ec180a8551441e926dc7761664de"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ca9f51339d4835bec662b474dcef6bb381c80593c00df14e3bb20df360acea58"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a16f44c78282c598f02dc4b4c017633673cb8c00c0412a03e36ef9f9348390e7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aeec16d964fba65735f07151d6a3e26e5c5d3976ffe37f55ebeb7a690c6278df"
-    sha256 cellar: :any,                 x86_64_linux:  "a06a660176087be292078277c087243c98e2df73007d8516d0a787ec06e4bb6c"
+    manifest_sha256 "ca475fa1a4b5d4367afd9053c62f4b332f64abf0f5446697470ecd9b00668aac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "18f123652d7fcf4ea69f1dfb590a1e325421b2077bf9a030436febb931ed6b4a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f97a92c2faa06f7936eb3b11f63cae1515478e3715741a65ab7dbc5685d3733"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64a4693581272ca90a7328029559c8182bfc9b914a8a354086cb3d4ca68fb108"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dbd636a29c6b7e45ad33b7b130ffc16e727afe165b68e94c61ab634d1920d7fe"
+    sha256 cellar: :any,                 x86_64_linux:      "ac31ac6d44005d38f8409550bf1badd25a111a993810bb4fdfa01ec0997fb158"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

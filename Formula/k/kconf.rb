@@ -8,15 +8,23 @@ class Kconf < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "716e365025812d14fe17774fc209d18cc8f37aeae47916525f4a1547797e12a0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "716e365025812d14fe17774fc209d18cc8f37aeae47916525f4a1547797e12a0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "716e365025812d14fe17774fc209d18cc8f37aeae47916525f4a1547797e12a0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "848797af83206e5beba36e0796a0627a87ebf8821753cfaf11d2f4a916fa8aec"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3f003fc02c549d3c6963af7c0a455bdb796147ddba2d66aa0bf5c2be3458082f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "847f19228e51932af6b6ca5b484c82fc5e5b0baf62d54189333cf5f45e2fa6fd"
+    manifest_sha256 "575cfdb51209ebe7928b1421ba82d9883704ad3d06265d1e95ac2f2605dd4fc4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93d1b487bd0f430b79fa757e9bd2ac2e67e820dd47cde8b4ef18ded41c87a426"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "716e365025812d14fe17774fc209d18cc8f37aeae47916525f4a1547797e12a0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "716e365025812d14fe17774fc209d18cc8f37aeae47916525f4a1547797e12a0"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "716e365025812d14fe17774fc209d18cc8f37aeae47916525f4a1547797e12a0"
+    sha256 cellar: :any_skip_relocation, sonoma:            "848797af83206e5beba36e0796a0627a87ebf8821753cfaf11d2f4a916fa8aec"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3f003fc02c549d3c6963af7c0a455bdb796147ddba2d66aa0bf5c2be3458082f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "847f19228e51932af6b6ca5b484c82fc5e5b0baf62d54189333cf5f45e2fa6fd"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

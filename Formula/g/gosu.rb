@@ -1,17 +1,18 @@
 class Gosu < Formula
   desc "Pragmatic language for the JVM"
   homepage "https://gosu-lang.github.io/"
-  url "https://github.com/gosu-lang/gosu-lang/archive/refs/tags/v1.18.11.tar.gz"
-  sha256 "fa2562023ecbe83a95befeb7465c61c5f7e8fadb5c4e420194ef6a8c01906593"
+  url "https://github.com/gosu-lang/gosu-lang/archive/refs/tags/v1.18.18.tar.gz"
+  sha256 "3c88e58b359d7d50a50c0f6ab044e0a696c551717c113334d65dee4c8350d22d"
   license "Apache-2.0"
   head "https://github.com/gosu-lang/gosu-lang.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "eeb2a517a202f3a05b1e5fc26fcf1fc90e6c61ea563fbe819a8331671ba9c027"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "04c11c5216058a04eca5cb2e4c0481df9bbfba0072522ac69a48e865ecc34a46"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "dc051231f8ca139bb46a4c63c7853e023019120836cec98ec99a25cea01f6234"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "86109b1939cebda10eaeab6ddac4f567c1083ecdf44b3b0bba810a0aeef06e74"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "cc6d498301ff31e45fc88b13638012892af1350beaa4406364b8353cc11c5242"
+    manifest_sha256 "8e23873ad07da1fe117d2338a187e1c27fd3949a683d5c4eeb181ce776d5630c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "508cc472336abef107f7ceff0f11522ca46ec04087b3cfd4de61a9f9a97247e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b369fec616ec6939cad79dfcdbf64703c69b84227d519314ee7f26b92e478eb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c28a91fe4e99471e1f723d2be2a5a92b78746cd3b20239707902d53a7f5d0a6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b0f2e84f2520769c20c970d7924c3658e215b922ba550c19fd68c0fc1f0bf718"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "38e80bd93ef79463c49ed7803a5b1793a379bd2422b24972d7198fd517408f73"
   end
 
   depends_on "maven" => :build
@@ -19,7 +20,8 @@ class Gosu < Formula
 
   skip_clean "libexec/ext"
 
-  # Drop gosu-doc (javadoc internals don't compile on JDK 17+) and uncomment
+  # Drop gosu-doc (javadoc internals don't compile on JDK 17+) and gosu-ant-tools
+  # (depends on gosu-doc, not part of the distribution), and uncomment
   # JDK 13+ TreeVisitor stubs upstream left disabled.
   patch :DATA
 
@@ -41,7 +43,12 @@ end
 __END__
 --- a/pom.xml
 +++ b/pom.xml
-@@ -25,7 +25,6 @@
+@@ -26,12 +26,10 @@
+   <modules>
+     <module>gosu</module>
+-    <module>gosu-ant-tools</module>
+     <module>gosu-core</module>
+     <module>gosu-core-api</module>
      <module>gosu-core-api-precompiled</module>
      <module>gosu-process</module>
      <module>gosu-lab</module>

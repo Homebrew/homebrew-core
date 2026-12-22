@@ -1,10 +1,9 @@
 class Iperf3 < Formula
   desc "Update of iperf: measures TCP, UDP, and SCTP bandwidth"
   homepage "https://github.com/esnet/iperf"
-  url "https://downloads.es.net/pub/iperf/iperf-3.21.tar.gz"
-  sha256 "656e4405ebd620121de7ceca3eaf43a88f79ea1b857d041a6a0b1314801acdd8"
+  url "https://downloads.es.net/pub/iperf/iperf-3.22.2.tar.gz"
+  sha256 "b9c1cc6c7e16152e0fff7921bd3a88d9d242c4670edf4df6ef815e89d9b260a4"
   license "BSD-3-Clause"
-  revision 1
 
   livecheck do
     url "https://downloads.es.net/pub/iperf/"
@@ -12,12 +11,12 @@ class Iperf3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "4c9732362cf41e8564f33fca550a9a49356ea2b54bf5b1c021ac828038c6ae46"
-    sha256 cellar: :any,                 arm64_sequoia: "9c2798aa7042d06364caca9fec400651d5cc5ae26446b24c308827c30649a40a"
-    sha256 cellar: :any,                 arm64_sonoma:  "c63e8ff6df89f6a8f9e5bf7689d0aee545d47725f9bf9068e492b42890fdabdc"
-    sha256 cellar: :any,                 sonoma:        "27a27e6ade18fc7b85803b70c08571a6a76178a7a12c27f48a4917dc5f05646a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fcf35af72941dad9ecfc704500471dfb43bb5dc35bba09b47ad358acf25e6369"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "aa5c3dae2b89ab6be2a65e6c3f90a29d4a99ef5b54254c78331d970781eb82e2"
+    manifest_sha256 "0cf369f913d93ed53d884922fdfbdc0b9d7b498155cf22440092aebdc4204152"
+    sha256 cellar: :any, arm64_golden_gate: "5276779a2b0ae19e6de7652c2be523ecd05c9ead94905203627106c9efe852e3"
+    sha256 cellar: :any, arm64_tahoe:       "3fe8c31397974d025b18d62736828f382fce7d96f50bcd8e03d5dcb07b9123fa"
+    sha256 cellar: :any, arm64_sequoia:     "d327764948e9f5b8313bf7e5b1b0278ae5d75c7804c6a0a68ea2deb99d23e6dc"
+    sha256 cellar: :any, arm64_linux:       "9c94e54e8720c757a8244d0e6f2d61beb04e9e34a9c68af24e379157dc0861a1"
+    sha256 cellar: :any, x86_64_linux:      "ae87d045a88c7418ff022a46856b4c105c304b0b59ed5c8921d96551dd27d586"
   end
 
   head do
@@ -30,11 +29,14 @@ class Iperf3 < Formula
 
   depends_on "openssl@4"
 
+  allow_network_access! :test
+
   def install
     system "./bootstrap.sh" if build.head?
+    openssl_prefix = dep("openssl").opt_prefix
     system "./configure", "--disable-silent-rules",
                           "--disable-profiling",
-                          "--with-openssl=#{formula_opt_prefix("openssl@4")}",
+                          "--with-openssl=#{openssl_prefix}",
                           *std_configure_args
     system "make", "clean" # there are pre-compiled files in the tarball
     system "make", "install"
@@ -42,12 +44,9 @@ class Iperf3 < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"iperf3", "--server", "--port", port.to_s
-    sleep 1
-    sleep 2 if OS.mac? && Hardware::CPU.intel?
-    assert_match "Bitrate", shell_output("#{bin}/iperf3 --client 127.0.0.1 --port #{port} --time 1")
-  ensure
-    Process.kill("SIGINT", pid)
-    Process.wait(pid)
+    with_test_process(bin/"iperf3", "--server", "--port", port.to_s, signal: "INT") do
+      sleep 1
+      assert_match "Bitrate", shell_output("#{bin}/iperf3 --client 127.0.0.1 --port #{port} --time 1")
+    end
   end
 end

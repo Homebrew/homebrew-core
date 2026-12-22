@@ -1,16 +1,18 @@
 class Tabiew < Formula
   desc "TUI to view and query tabular files (CSV,TSV, Parquet, etc.)"
   homepage "https://github.com/shshemi/tabiew"
-  url "https://github.com/shshemi/tabiew/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "6ec0cde2802c66e053a94a2f8c957fcb4cf6f8c161bd3956f4897e3401dabd05"
+  url "https://github.com/shshemi/tabiew/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "e90301e79d0f0e6416e85204ed78d9e80752ca9fff76f9456f3edb9e8de6b8b4"
   license "MIT"
+  head "https://github.com/shshemi/tabiew.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8417050eae69855ae4f3066d90674b8ae6b10bddbbecc582bb2b48c5f17d8766"
-    sha256 cellar: :any, arm64_sequoia: "c5da263bfcda1c4ef2bcc63c23f4c90028ab4e4f6743e0e5eae9d12ee30a5863"
-    sha256 cellar: :any, arm64_sonoma:  "de97e21475160301f555e5e97acc755b19732d9e10d7d240118f11acc1f3761f"
-    sha256 cellar: :any, arm64_linux:   "2846d40541c94b145186e416233316d5c0b2b21495f9dd0441f68fcc2da3e692"
-    sha256 cellar: :any, x86_64_linux:  "8517687827b03ef4d72edf0fe558ca71f41cc415c0e392caa2fcb12c89bd7a37"
+    manifest_sha256 "34f3b7b0d586463e1de157e482e6171865558d04f8694c0541b478fa759d54e7"
+    sha256 cellar: :any, arm64_golden_gate: "b59474a2591256ae50667a83c3d447b629b1eec31643cf761e2cb4b2df44044f"
+    sha256 cellar: :any, arm64_tahoe:       "c02c30f78ceb8f751645ec8dfa778f3ae8b533a268ecf3eaf6ba3a7a2762894d"
+    sha256 cellar: :any, arm64_sequoia:     "4a3f135a4f55fac03083770d7ebc184157792ca1d8f562b5bf9878dcc5f392c7"
+    sha256 cellar: :any, arm64_linux:       "03f8a836204a491fec13261d645fe4cdf7a905dfb7fcafa63b04d9fd77e17cb1"
+    sha256 cellar: :any, x86_64_linux:      "5b9197b043b2238211c7adc646c6ef5417f867a6477e591c8735434f7d8fdf18"
   end
 
   depends_on "pkgconf" => :build
@@ -19,8 +21,14 @@ class Tabiew < Formula
 
   conflicts_with "watcher", because: "both install `tw` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     system "cargo", "install", *std_cargo_args
 
     man1.install "target/manual/tabiew.1" => "tw.1"

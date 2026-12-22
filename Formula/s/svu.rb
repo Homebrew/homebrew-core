@@ -1,21 +1,27 @@
 class Svu < Formula
   desc "Semantic version utility"
   homepage "https://github.com/caarlos0/svu"
-  url "https://github.com/caarlos0/svu/archive/refs/tags/v3.4.1.tar.gz"
-  sha256 "b40fe73b43926051885045cdf72a3882d3b5e4826577532bd95ef15a9313e418"
+  url "https://github.com/caarlos0/svu/archive/refs/tags/v3.4.4.tar.gz"
+  sha256 "2b1a2fc5bf804c80a9261686370bf882dcc092b1cb8e1605920fce7da7562f0e"
   license "MIT"
   head "https://github.com/caarlos0/svu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9fbb8d4392171c75d6949b322d900a4f8bdee26f714a9c4250f5e8dea22d43bd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9fbb8d4392171c75d6949b322d900a4f8bdee26f714a9c4250f5e8dea22d43bd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9fbb8d4392171c75d6949b322d900a4f8bdee26f714a9c4250f5e8dea22d43bd"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4bf2db740cb081a92a5e619945631bf9cd2aba7a047442ce2ea42ac62d1fb732"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1da09dc2baa8695ebe3cdb32f36829ff438c85671a890db2bbbd8efeb3280fe7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "100a92ac58251333d989171e67366067965e3fb4e2546df4693ea71e44167427"
+    manifest_sha256 "1977b2f8e1dbc443af740705ccc33d46ca56ad1f287c3a7651c2c8d9a9558c8e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b84c4946391ababdae7dd7c853214e628a4b67927b27f8c358f99961dd5efb8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0b84c4946391ababdae7dd7c853214e628a4b67927b27f8c358f99961dd5efb8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b84c4946391ababdae7dd7c853214e628a4b67927b27f8c358f99961dd5efb8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "949992c142ab3234650ed39d8633067afc1cca27e6f436c379aa4c7ae7c28819"
+    sha256 cellar: :any,                 x86_64_linux:      "def6dff8589a790941696b8b505784e7bad0011eb18ae201cfc2bda209bc81af"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601} -X main.builtBy=#{tap.user} -X main.treeState=clean"

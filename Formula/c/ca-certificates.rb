@@ -1,8 +1,8 @@
 class CaCertificates < Formula
   desc "Mozilla CA certificate store"
   homepage "https://curl.se/docs/caextract.html"
-  url "https://curl.se/ca/cacert-2026-08-13.pem"
-  sha256 "f66dff1bdf8f96060b8177976f8b7d9254bc89bc4db933d769f7384d28480bc9"
+  url "https://curl.se/ca/cacert-2026-12-03.pem"
+  sha256 "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12"
   license "MPL-2.0"
   compatibility_version 1
 
@@ -12,17 +12,28 @@ class CaCertificates < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "37f5c1413f65c05d86e1279d76699f5d27ad77f8126f5776db13f3d64ee3d010"
+    manifest_sha256 "5d8582d72223c74d488d07e5b952a04ef38a726d832700827951fd8d8ece7d5d"
+    sha256 cellar: :any_skip_relocation, all: "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
   end
 
   deny_network_access!
 
+  EXCLUDED_SPKI_HASHES = %w[
+    bd153ed7b0434f6886b17bce8bbe84ed340c7132d702a8f4fa318f756ecbd6f3
+    c619e4780ed8e0abeda24ad732567de4383a7ea941338f6d1a7d1b49ac792fe9
+    8d417db2dd8bf5e3084d1e3f196d583849d81bdd4c00c70b9d39369e96b8c782
+  ].freeze
+
   def install
-    pkgshare.install "cacert-#{version}.pem" => "cacert.pem"
+    require "openssl"
+
+    certificates = OpenSSL::X509::Certificate.load_file("cacert-#{version}.pem").reject do |certificate|
+      EXCLUDED_SPKI_HASHES.include?(Digest::SHA256.hexdigest(certificate.public_key.public_to_der))
+    end
+    (pkgshare/"cacert.pem").write certificates.map(&:to_pem).join
 
     post_install = libexec/"post-install"
-    post_install.write <<~'BASH'
+    post_install.write <<~'BASH'.sub("@EXCLUDED_SPKI_HASHES@", EXCLUDED_SPKI_HASHES.join("|"))
       #!/bin/bash
       # Build a CA bundle from trusted system and Mozilla certificates.
       set -euo pipefail
@@ -72,10 +83,18 @@ class CaCertificates < Formula
       append_unique_certificate() {
         local certificate_file="$1"
         local openssl_command="$2"
-        local fingerprint
+        local fingerprint spki_hash
         fingerprint="$("$openssl_command" x509 -inform pem -fingerprint -sha256 -noout \
           <"$certificate_file" 2>/dev/null)" || return 0
         grep -Fqx "$fingerprint" "$fingerprints_file" && return
+
+        # Exclude AAA Certificate Services and the emSign G3 roots by their public keys.
+        spki_hash="$("$openssl_command" x509 -inform pem -pubkey -noout <"$certificate_file" 2>/dev/null |
+          "$openssl_command" pkey -pubin -outform der 2>/dev/null |
+          "$openssl_command" dgst -sha256 -r)" || return 0
+        case "${spki_hash%% *}" in
+          @EXCLUDED_SPKI_HASHES@) return 0 ;;
+        esac
 
         printf '%s\n' "$fingerprint" >>"$fingerprints_file"
         cat "$certificate_file" >>"$bundle_file"
@@ -175,8 +194,20 @@ class CaCertificates < Formula
   end
 
   test do
+    require "openssl"
+
     assert_path_exists pkgshare/"cacert.pem"
     assert_path_exists pkgetc/"cert.pem"
-    assert_match "-----BEGIN CERTIFICATE-----", (pkgetc/"cert.pem").read
+
+    system libexec/"post-install", pkgshare/"cacert.pem", testpath/"cert.pem"
+
+    [pkgshare/"cacert.pem", pkgetc/"cert.pem", testpath/"cert.pem"].each do |bundle|
+      certificates = OpenSSL::X509::Certificate.load_file(bundle)
+      refute_empty certificates
+      spki_hashes = certificates.map do |certificate|
+        Digest::SHA256.hexdigest(certificate.public_key.public_to_der)
+      end
+      assert_empty spki_hashes & EXCLUDED_SPKI_HASHES
+    end
   end
 end

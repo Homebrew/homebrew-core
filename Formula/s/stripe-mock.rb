@@ -1,20 +1,22 @@
 class StripeMock < Formula
   desc "Mock HTTP server that responds like the real Stripe API"
   homepage "https://github.com/stripe/stripe-mock"
-  url "https://github.com/stripe/stripe-mock/archive/refs/tags/v0.203.0.tar.gz"
-  sha256 "33a312e15291d77d8448fb4155bf6a9e606973795f22f52562b0fec3fcc3a12f"
+  url "https://github.com/stripe/stripe-mock/archive/refs/tags/v0.208.0.tar.gz"
+  sha256 "6b05d12072d8c375131fe63ebb877310535d16380a23ca46f23fd870677f7f9b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a81f7c149e949a740128e1d3bd8280546ef20ceba66e522da3230ca062c82a7e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a81f7c149e949a740128e1d3bd8280546ef20ceba66e522da3230ca062c82a7e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a81f7c149e949a740128e1d3bd8280546ef20ceba66e522da3230ca062c82a7e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "310e44eb83f80a2f6976f191244770a21f2b61638696e2ca5bb55f5ed7ea1432"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "dfaa520eb649d46ce9ff38425b5893d91e1c2bc96383f00af9873f552f86082d"
-    sha256 cellar: :any,                 x86_64_linux:  "aa3a1f890edb1e3b65a01ec5eb57129ad44e0cecc0d4719e8012e3a7015b4c56"
+    manifest_sha256 "04605cd5ba267907a754ded8c3f9b65dc8ab588aeef0f55279af03e9d8d8df29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d1773a78974ab0c365a1da715716fd2f4261f898fb6e0f6cdd59a95c0723d78"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0d1773a78974ab0c365a1da715716fd2f4261f898fb6e0f6cdd59a95c0723d78"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d1773a78974ab0c365a1da715716fd2f4261f898fb6e0f6cdd59a95c0723d78"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "031e49383daccc8a4fad7bb3a01573b4e9170e4f3f0506d5c3583cee7fce6d0f"
+    sha256 cellar: :any,                 x86_64_linux:      "85b50384ec36bd5d9d05ffe049c3c0bd1f77e1570096a03367c69547d891a034"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

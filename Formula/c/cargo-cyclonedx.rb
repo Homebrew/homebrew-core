@@ -1,8 +1,8 @@
 class CargoCyclonedx < Formula
   desc "Creates CycloneDX Software Bill of Materials (SBOM) from Rust (Cargo) projects"
   homepage "https://cyclonedx.org/"
-  url "https://github.com/CycloneDX/cyclonedx-rust-cargo/archive/refs/tags/cargo-cyclonedx-0.5.9.tar.gz"
-  sha256 "36f0dbdd203424cdcb2d73d71093a2795494c776ca5ff9039d5002e4b7785da7"
+  url "https://github.com/CycloneDX/cyclonedx-rust-cargo/archive/refs/tags/cargo-cyclonedx-0.5.10.tar.gz"
+  sha256 "e32a1a7a6f3766c9bfe8201025f224f6270b3a3158062f9924dd262a669076c6"
   license "Apache-2.0"
   head "https://github.com/CycloneDX/cyclonedx-rust-cargo.git", branch: "main"
 
@@ -12,16 +12,23 @@ class CargoCyclonedx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ce17165c9bee2938de66837ca8e86a6a5f87355da84728f3b49420956eada0d1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3415a06c50578e57b1a6baf9a1a4e470713b92904b1df7921e69a392c6bf602f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0314789edaac1408c04ba42f058ea5e9ae38ee88b4913b4fb7c2db0b6f2b19d1"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c640eb162b69d7fc4833cf18fefbdf178268bb952b91c990b97cfc9467b91541"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9c616c3e41fb4e29e25bc0ed4247a731a61d9fd8cf3d0a164ccac849f203b798"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0db5dbbdc52e869cbb5a075a40150bdf54e5a3862741fd55b95c11aedbe88fab"
+    rebuild 1
+    manifest_sha256 "6a77cd50616a5460f422d0dbd49b89978a51166225585a41fe868355359cd3f8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b97a60ca7a1c1cb9efff230726c88e0cc4d11bf29e397cf47a0da256f622c3c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "801a7070bed32e6004d20c0abd06102d442639f6389951397ea352e6201b2c20"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c6d1bac217ad86bb5d105c5bee6c4ccfab293bcffe8aef7aa7cee10144631a2"
+    sha256 cellar: :any,                 arm64_linux:       "3a9d355033fed6db93f4168d9bdfab51f9bbcbdd8db722d28407b712a8144fc1"
+    sha256 cellar: :any,                 x86_64_linux:      "790444e6a95f59efe08c0ba19a3983e695deb8b39c543860cf168bc90c1a96fd"
   end
 
   depends_on "rust" => :build
   depends_on "rustup" => :test
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "cargo-cyclonedx")
@@ -30,7 +37,7 @@ class CargoCyclonedx < Formula
   test do
     # Show that we can use a different toolchain than the one provided by the `rust` formula.
     # https://github.com/Homebrew/homebrew-core/pull/134074#pullrequestreview-1484979359
-    ENV.prepend_path "PATH", Formula["rustup"].bin
+    ENV.prepend_path "PATH", formula_opt_bin("rustup")
     system "rustup", "set", "profile", "minimal"
     system "rustup", "default", "beta"
 

@@ -1,8 +1,8 @@
 class Openapv < Formula
   desc "Open Advanced Professional Video Codec"
   homepage "https://github.com/AcademySoftwareFoundation/openapv"
-  url "https://github.com/AcademySoftwareFoundation/openapv/archive/refs/tags/v0.3.0.0.tar.gz"
-  sha256 "dc5cd1618a07e8b340e12562cae37d612b3a1467ee80d986c477165ae602a37e"
+  url "https://github.com/AcademySoftwareFoundation/openapv/archive/refs/tags/v1.1.3.0.tar.gz"
+  sha256 "38f841ce44e80c40b682a5323b4f3ebc6e339b6071965bc1c705a17d46ab2fc8"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,15 +11,22 @@ class Openapv < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "abcd874dce7e4ac8577428fb08bf93b1f839d195b70664f01bba068d087df1ed"
-    sha256 cellar: :any, arm64_sequoia: "8df78dbe5b900706b49d6852bede6262b4d1c1b105828181d43dd83546e26e4b"
-    sha256 cellar: :any, arm64_sonoma:  "b70a48694eb92a8e7f12fa27b7225dbbd5f96b76e6add885d60fd16850529c97"
-    sha256 cellar: :any, sonoma:        "f8be2589dd2e7b95901da0cb88cd93d1523004c73e37569d44414aa8933596e8"
-    sha256 cellar: :any, arm64_linux:   "c14f3f9dc3bf5c7b3d1c5ca7bf6065b5dcd9b447dd2d3e7515ad55b2b4a8a239"
-    sha256 cellar: :any, x86_64_linux:  "1e40f77c375b513d71fb4d7197ccb5592f6c1ace011aed9041e319509b2ad44b"
+    manifest_sha256 "ddbcdf530ff495df24a7b7625d2192530f708e4e3ce61c863526660bf27ac637"
+    sha256 cellar: :any, arm64_golden_gate: "2a8715fd76c564d029a4ac0295481b6d412ad22d371e9017905d34eb9877f807"
+    sha256 cellar: :any, arm64_tahoe:       "2a11f2037eb3ae23d34b1b7d3bb8d35a1926b06f2dc4f7a3ed46a6f0027db52c"
+    sha256 cellar: :any, arm64_sequoia:     "c6e5d28d52c6ba6514ab78fa5e2041c5bdd6c3d25ffa0db15cf22729142cfd75"
+    sha256 cellar: :any, arm64_linux:       "669736bc07bf97ad792f0fae3144087aa201547d46455eab62cf03349e12d115"
+    sha256 cellar: :any, x86_64_linux:      "4595fa9445d051da79dfff9cbc7aef24f1682e4846c0f996e7e83372f6976eb5"
   end
 
   depends_on "cmake" => :build
+
+  resource "homebrew-test_video", :test do
+    url "https://raw.githubusercontent.com/fraunhoferhhi/vvenc/master/test/data/RTn23_80x44p15_f15.yuv"
+    sha256 "ecd2ef466dd2975f4facc889e0ca128a6bea6645df61493a96d8e7763b6f3ae9"
+  end
+
+  allow_network_access! :test
 
   def install
     system "cmake", "-S", ".", "-B", "build",
@@ -31,11 +38,6 @@ class Openapv < Formula
   end
 
   test do
-    resource "homebrew-test_video" do
-      url "https://raw.githubusercontent.com/fraunhoferhhi/vvenc/master/test/data/RTn23_80x44p15_f15.yuv"
-      sha256 "ecd2ef466dd2975f4facc889e0ca128a6bea6645df61493a96d8e7763b6f3ae9"
-    end
-
     resource("homebrew-test_video").stage testpath
 
     system bin/"oapv_app_enc", "-i", "RTn23_80x44p15_f15.yuv",

@@ -2,9 +2,9 @@ class Php < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.5.10.tar.xz"
-  mirror "https://fossies.org/linux/www/php-8.5.10.tar.xz"
-  sha256 "6a8bebaa4d5a979a38db29a9373e9851f60c6b11f72172c585947e78f3081957"
+  url "https://www.php.net/distributions/php-8.6.1.tar.xz"
+  mirror "https://fossies.org/linux/www/php-8.6.1.tar.xz"
+  sha256 "0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd"
   license all_of: [
     "PHP-3.01",
 
@@ -37,11 +37,12 @@ class Php < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "f939e3ee25945422952580a819c662044be4f79b745f774c33d9dca3c48df3e6"
-    sha256 arm64_sequoia: "9cd0b46d875bfa9abb127d16c8ca6d48b275bef21f4cbf8d19b45a5a5abbc201"
-    sha256 arm64_sonoma:  "ee2f9717a62c2fe85361d512b0d7514b7bec67c8f4aa90881d4f58bfb0b2604a"
-    sha256 arm64_linux:   "aaff10e91ea1172d500faf3ef8ee1f479fd6c35c2ddac12b6079aa3080324c10"
-    sha256 x86_64_linux:  "6dd394a94093f117729471eb74ccbc094e089443ab7e2e5585d1c67ff7d24525"
+    manifest_sha256 "6a8421d3a4c60946f9db3b58584d2f8032d2b673a5cd9b1551cbac85369b72ea"
+    sha256 arm64_golden_gate: "51788c52d6fa1ba3ffa5ebd33393d04fd833d439113877d93ead01006f59120a"
+    sha256 arm64_tahoe:       "3474c4d122f8253b7645d2b9ec48dd8c381d3df4a14f87c230c29e61359396ee"
+    sha256 arm64_sequoia:     "bc48df605a99999fdc2d52a317d6da3ed351e66322038f1114b5fdfaf9f564df"
+    sha256 arm64_linux:       "7de4681bfe93a062a2f766c9f28ad4d7aa098f31e20332a07a24690c313308ba"
+    sha256 x86_64_linux:      "9e080d96bf3dfdeb548a1448b9f407160bc0dcef9faf588e9378d096e3b428dc"
   end
 
   head do
@@ -61,14 +62,14 @@ class Php < Formula
   depends_on "freetds"
   depends_on "gd"
   depends_on "gmp"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libpq"
   depends_on "libsodium"
   depends_on "libzip"
   depends_on "net-snmp"
   depends_on "oniguruma"
   depends_on "openldap"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "sqlite"
   depends_on "tidy-html5"
@@ -89,7 +90,8 @@ class Php < Formula
     depends_on "zlib-ng-compat"
   end
 
-  deny_network_access! [:build, :postinstall]
+  # Allow network access during `:postinstall` and `:test` phases
+  deny_network_access! :build
 
   def install
     system "./buildconf", "--force" if build.head?
@@ -166,6 +168,7 @@ class Php < Formula
       --enable-mbstring
       --enable-mysqlnd
       --enable-pcntl
+      --enable-pic
       --enable-phpdbg
       --enable-phpdbg-readline
       --enable-shmop
@@ -202,7 +205,6 @@ class Php < Formula
       --with-pdo-pgsql=#{formula_opt_prefix("libpq")}
       --with-pdo-sqlite
       --with-pgsql=#{formula_opt_prefix("libpq")}
-      --with-pic
       --with-snmp=#{formula_opt_prefix("net-snmp")}
       --with-sodium
       --with-sqlite3
@@ -233,7 +235,7 @@ class Php < Formula
       s.gsub! %r{; ?extension_dir = "\./"}, "extension_dir = \"#{HOMEBREW_PREFIX}/lib/php/pecl/#{orig_ext_dir}\""
 
       # Use OpenSSL cert bundle
-      openssl = Formula["openssl@3"]
+      openssl = Formula["openssl@4"]
       s.gsub!(/; ?openssl\.cafile=/, "openssl.cafile = \"#{openssl.pkgetc}/cert.pem\"")
       s.gsub!(/; ?openssl\.capath=/, "openssl.capath = \"#{openssl.pkgetc}/certs\"")
     end
@@ -354,26 +356,15 @@ class Php < Formula
       </FilesMatch>
     EOS
 
-    begin
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf"
+    with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
+    end
 
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
-      sleep 10
-      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      if pid
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      end
-      if fpm_pid
-        Process.kill("TERM", fpm_pid)
-        Process.wait(fpm_pid)
+    with_test_process(sbin/"php-fpm", "-y", "fpm.conf") do
+      with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf") do
+        sleep 10
+        assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
       end
     end
   end

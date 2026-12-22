@@ -1,22 +1,27 @@
 class Lazycut < Formula
   desc "Terminal-based video trimming TUI"
   homepage "https://github.com/ozemin/lazycut"
-  url "https://github.com/ozemin/lazycut/archive/refs/tags/v0.3.9.tar.gz"
-  sha256 "14c18eeef885c90a1660a85d760b0520d1d2256b38e4f5fe5b750f0d34baadd4"
+  url "https://github.com/ozemin/lazycut/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "e5c3c408c8a4730f856715a047e60227c2672a63e5856d05499b46d787f05a48"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c471cf67d2950ab0f4b533935e509521086e581339a55def5c746a7dd69b0ea8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c471cf67d2950ab0f4b533935e509521086e581339a55def5c746a7dd69b0ea8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c471cf67d2950ab0f4b533935e509521086e581339a55def5c746a7dd69b0ea8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b05635d8c0f9ab4fdd58f1018a6575e150eb805f3c3d139b2edbde3893419550"
+    manifest_sha256 "45becb64dd892d2c78dda27e17f6e803ec212cc884a615b4b67127d99006fdae"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e9fc469f2f867a4e6111b5424fba2afcdd69df22f71288e283e16b0e7d5e299"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "467c573425af5e32aba61c7fcc9b418acdacb4f71c06db805936041e95347700"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1719f957188cd6843e3a19fed2908438b8204485d799ec5a118d6df9e364869"
   end
 
   depends_on "go" => :build
   depends_on "chafa"
   depends_on "ffmpeg"
   depends_on :macos
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

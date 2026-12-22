@@ -13,24 +13,28 @@ class Png2ico < Formula
 
   bottle do
     rebuild 2
-    sha256 cellar: :any,                 arm64_tahoe:    "1230f7e82d9a9af6e1a67d105b01ef64d00e3bb6ed2e34f9710ca32e8b4d39c3"
-    sha256 cellar: :any,                 arm64_sequoia:  "a6af9f89d575ccf1b4bb27b2b24eac106315c65775ca654859931a8b90cf09de"
-    sha256 cellar: :any,                 arm64_sonoma:   "509b072c04016428a60fa1f3513e1dbcc71ff1706581b1e98998955914c42155"
-    sha256 cellar: :any,                 arm64_ventura:  "6c622455e21df4ad015229e650548f113e34da96dc9e3fce58917ac55a2dc59c"
-    sha256 cellar: :any,                 arm64_monterey: "065215647e66fd79ec6412ce65189d5f26ecda3e6f71220707e57952351a8c80"
-    sha256 cellar: :any,                 arm64_big_sur:  "af73312990d3438e1a996e9f22cd034805b4851b2fa13d8fae17437e8123538b"
-    sha256 cellar: :any,                 sonoma:         "cc6ca2cf58514c7d2543bc85e9572fbbde0f7633470850e603d82769e71bb205"
-    sha256 cellar: :any,                 ventura:        "2ecc84b99276ef5631e78be7ee5af4890972b3071aa288174a215ce3fdfc5b53"
-    sha256 cellar: :any,                 monterey:       "df5fa87e241b6bf89efb2fc809cc499151ca2911030b33aa53547b6837810a35"
-    sha256 cellar: :any,                 big_sur:        "b1fd25cc9bdcb94af6aa9bfa1a3b3fb401561e1c923ba5d88eef9fd12dd62678"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "7a6b840c65addf3f2e5d113ac2b15abcf50adace8b5baf740f4066deeea4f5ec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "52b7eb707f96b3b8526ca15ce86c442247f0e4c34112ccef3ed22fe6cafb5a3b"
+    manifest_sha256 "8c4fa644c039afe5b0afac75cfa81d490a8360fd2cfabca4924f3396c3415b9a"
+    sha256 cellar: :any,                 arm64_golden_gate: "8985719285376e8adccca4c07390d93060dd2616f90778f6bca9f23ff34aff90"
+    sha256 cellar: :any,                 arm64_tahoe:       "1230f7e82d9a9af6e1a67d105b01ef64d00e3bb6ed2e34f9710ca32e8b4d39c3"
+    sha256 cellar: :any,                 arm64_sequoia:     "a6af9f89d575ccf1b4bb27b2b24eac106315c65775ca654859931a8b90cf09de"
+    sha256 cellar: :any,                 arm64_sonoma:      "509b072c04016428a60fa1f3513e1dbcc71ff1706581b1e98998955914c42155"
+    sha256 cellar: :any,                 arm64_ventura:     "6c622455e21df4ad015229e650548f113e34da96dc9e3fce58917ac55a2dc59c"
+    sha256 cellar: :any,                 arm64_monterey:    "065215647e66fd79ec6412ce65189d5f26ecda3e6f71220707e57952351a8c80"
+    sha256 cellar: :any,                 arm64_big_sur:     "af73312990d3438e1a996e9f22cd034805b4851b2fa13d8fae17437e8123538b"
+    sha256 cellar: :any,                 sonoma:            "cc6ca2cf58514c7d2543bc85e9572fbbde0f7633470850e603d82769e71bb205"
+    sha256 cellar: :any,                 ventura:           "2ecc84b99276ef5631e78be7ee5af4890972b3071aa288174a215ce3fdfc5b53"
+    sha256 cellar: :any,                 monterey:          "df5fa87e241b6bf89efb2fc809cc499151ca2911030b33aa53547b6837810a35"
+    sha256 cellar: :any,                 big_sur:           "b1fd25cc9bdcb94af6aa9bfa1a3b3fb401561e1c923ba5d88eef9fd12dd62678"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7a6b840c65addf3f2e5d113ac2b15abcf50adace8b5baf740f4066deeea4f5ec"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "52b7eb707f96b3b8526ca15ce86c442247f0e4c34112ccef3ed22fe6cafb5a3b"
   end
 
   depends_on "libpng"
 
   # Fix build with recent clang
   patch :DATA
+
+  deny_network_access!
 
   def install
     inreplace "Makefile", "g++", "$(CXX)"

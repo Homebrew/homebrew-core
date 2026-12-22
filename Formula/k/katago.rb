@@ -3,13 +3,13 @@ class Katago < Formula
   homepage "https://katagotraining.org/"
   # Occasionally check upstream docs in case recommended model/network is changed.
   # Ref: https://github.com/lightvector/KataGo?tab=readme-ov-file#other-questions
-  url "https://github.com/lightvector/KataGo/archive/refs/tags/v1.18.2.tar.gz"
-  sha256 "fefd554bfaf0daa00d97ac3a767c7aef8d303545b135b0fbf8bd6837772f8bf9"
+  url "https://github.com/lightvector/KataGo/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "f3f4529fa70a962805bb4e4de544bc447619ea753dfd142b88dc705387c1090b"
   license all_of: [
     "MIT",
     "CC0-1.0", # g170 resources
   ]
-  revision 1
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -17,11 +17,12 @@ class Katago < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a5d94fa6c5a4ee62144f9caeea69df03057ca1cff2c39a3fd984fac758cd0887"
-    sha256 cellar: :any, arm64_sequoia: "12b4947ca775ab6f38a50053b845ad19da7a20be4a142b91982ef2b8ca123ec7"
-    sha256 cellar: :any, arm64_sonoma:  "d932fc15526cd251dae30eceeafcdc4bb215e9c50b2b8245d3767cd7d8e665bb"
-    sha256 cellar: :any, arm64_linux:   "daf0e1bec32efb456e78f809a33c6c991c555426e64491a3db734de1b2720392"
-    sha256 cellar: :any, x86_64_linux:  "e40f12ebf48b8a16a26627c7696b5e708236cfb542ab5253d45ae3e49671d89e"
+    manifest_sha256 "b797bf8d4fa27af1a6934d67f17f151a02afda12c0b46d7a47bbed606801b807"
+    sha256 cellar: :any, arm64_golden_gate: "b7b0a72fa515871dbcb871f43cf9f6f9311e63705b97fc3c1bf3dae257503987"
+    sha256 cellar: :any, arm64_tahoe:       "8a48b4ffad1e724bdf96d1604a4dfa26aeccf2a47922144fff0bc177220401eb"
+    sha256 cellar: :any, arm64_sequoia:     "74b50b31fa72937e7adad86c03e8cce120d4e9ab2b17c0af0fcc57098a86526b"
+    sha256 cellar: :any, arm64_linux:       "f1649f6b123cb9e4e717efde6c63ff12b5155e2a1b518745ecba160aed69ac97"
+    sha256 cellar: :any, x86_64_linux:      "3934958489c85387cf5c3685855f94e95d645e8b361ab6b910fe3f9534a6b93d"
   end
 
   depends_on "cmake" => :build
@@ -80,6 +81,8 @@ class Katago < Formula
       skip "Final g170 40-block network"
     end
   end
+
+  deny_network_access!
 
   def install
     # `quick_exit` is absent from the macOS 14 SDK; map it to the equivalent `_Exit`.

@@ -7,6 +7,7 @@ class AwsKeychain < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "fdf7545751b0730e8f3628785f2488bfddffac6e9d322ceb4ea3aca34430eddf"
     sha256 cellar: :any_skip_relocation, all: "133f33991e2bb9a17768272ab806e803b25935480f4eec03826c8ecfb3d93272"
   end
 
@@ -15,6 +16,8 @@ class AwsKeychain < Formula
   disable! date: "2026-12-08", because: :unmaintained, replacement_formula: "aws-vault"
 
   depends_on :macos
+
+  deny_network_access!
 
   def install
     bin.install "aws-keychain"

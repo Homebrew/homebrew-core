@@ -8,16 +8,24 @@ class Surfer < Formula
   head "https://gitlab.com/surfer-project/surfer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c3ccd3b8def9247442b19ec02afd47579ed36daf5e21aa1602a24748af77c254"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0cc2a6fffbe2dacc7ac15a125f90e61565e03a71f45dec28b66cc8f69c06428e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "71d186edcbdfb3f2caebcac11d052080144cf938fd395ed7135379210b9aaf95"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cb5ddc4c85f303feeacedd67b53a9d23140147206c4ac37bf841296fe41fae66"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cdc2e9c7066f7447868bb8a397bf5955ee1a2a6bee554dfbba20aed2efd3d94e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3ec6e93b0d0433555b594262c3eddf08886ec7c2263a0e312a0112805af36eb2"
+    manifest_sha256 "c78c32c74746d218a13281d46769a11b5b6f219e050ac8a7cb98f7613c516e48"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc978a16216c7cb39892c1e0ed73e7d5bf510306a7365d4e238a44bc86c33ae1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c3ccd3b8def9247442b19ec02afd47579ed36daf5e21aa1602a24748af77c254"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cc2a6fffbe2dacc7ac15a125f90e61565e03a71f45dec28b66cc8f69c06428e"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "71d186edcbdfb3f2caebcac11d052080144cf938fd395ed7135379210b9aaf95"
+    sha256 cellar: :any_skip_relocation, sonoma:            "cb5ddc4c85f303feeacedd67b53a9d23140147206c4ac37bf841296fe41fae66"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cdc2e9c7066f7447868bb8a397bf5955ee1a2a6bee554dfbba20aed2efd3d94e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3ec6e93b0d0433555b594262c3eddf08886ec7c2263a0e312a0112805af36eb2"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "surfer")
@@ -46,15 +54,12 @@ class Surfer < Formula
     EOS
 
     token = "tokentoken"
-    pid = spawn bin/"surfer", "server", "--file", "test.vcd", "--port", port.to_s, "--token", token
+    with_test_process(bin/"surfer", "server", "--file", "test.vcd", "--port", port.to_s, "--token", token) do
+      sleep 2
 
-    sleep 2
-
-    output = shell_output("curl -S http://localhost:#{port}/#{token}")
-    expected = "Surfer Remote Server"
-    assert_includes output, expected
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      output = shell_output("curl -S http://localhost:#{port}/#{token}")
+      expected = "Surfer Remote Server"
+      assert_includes output, expected
+    end
   end
 end

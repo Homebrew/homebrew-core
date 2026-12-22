@@ -1,10 +1,10 @@
 class Botan < Formula
   desc "Cryptographic algorithms and formats library in C++"
   homepage "https://botan.randombit.net/"
-  url "https://botan.randombit.net/releases/Botan-3.13.0.tar.xz"
-  sha256 "12f5a8358890bbee82edfe9d2e7769b0a610b6dd0e0698aea13d20a675d84620"
+  url "https://botan.randombit.net/releases/Botan-3.14.1.tar.xz"
+  sha256 "5b85cba0f014d344eb8e9919aee0a3bdc31e16acb05816410025be9bee1e0930"
   license "BSD-2-Clause"
-  compatibility_version 3
+  compatibility_version 4
   head "https://github.com/randombit/botan.git", branch: "master"
 
   livecheck do
@@ -13,17 +13,18 @@ class Botan < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "772694ed0fa9b6b0b7485e1ee6772cc3605fcad2605f6c312ea6768056846d8b"
-    sha256 arm64_sequoia: "624d3920b982a37290cd5111230ae0da8ddfc0693e9c47392ceb454973140435"
-    sha256 arm64_sonoma:  "dcc157679f64f323e9070ce9f34026d5ace2319a713cae3594307cda5a0b89a5"
-    sha256 sonoma:        "b1c30c3273b0b1663045b350c9d6420e643e40f4db74106e0c5abb9cfa12ea4f"
-    sha256 arm64_linux:   "249a35ff5fd21acad1a9c5470c89d77eb384fce407757e8518592b6585e1b8e5"
-    sha256 x86_64_linux:  "1ec44df72694f1fbc8b6f3bfa65a9ac5f1f237e9ef5cf81158326383232b8984"
+    rebuild 1
+    manifest_sha256 "945ca9fb7b76169181bcfe56dd7ed9fba6656fc1718ab584f6e5c654b1de0bd8"
+    sha256 arm64_golden_gate: "49fbebcc201dafbb3e69a9f9c3f1f0f201ad23483959c617571ab2848ab1c8b7"
+    sha256 arm64_tahoe:       "72b1c1c5aeba3f20e6ce13d54bc6b22427827976c20c747b9228bd066f9f9628"
+    sha256 arm64_sequoia:     "bcdee762b2a0e8a901cd041c754ab6198b7c8b54cc33877a668b447f48cc41db"
+    sha256 arm64_linux:       "f4af003a0926688c332b3a12c0cbfee658b05271f4dc4ed7988245397dbe1b07"
+    sha256 x86_64_linux:      "928063c7cc99d6be7e4fdbf06f20392fa7498777929ecfc404d60039b0dfe3b3"
   end
 
   depends_on "pkgconf" => :build
-  depends_on "ca-certificates"
-  depends_on "python@3.14"
+  depends_on "python@3.15" => [:build, :test]
+  depends_on "ca-certificates" => :no_linkage
   depends_on "sqlite"
 
   uses_from_macos "bzip2"
@@ -41,18 +42,29 @@ class Botan < Formula
     cause "Requires C++20"
   end
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
 
+    python_formula = Keg.for(python3).to_formula
+    python_versions = [python_formula, *python_formula.versioned_formulae].map(&:version).select { |v| v >= "3.12" }
+
+    supported_versions = python_versions.map(&:major_minor).join(",")
     args = %W[
       --prefix=#{prefix}
       --docdir=share/doc
       --with-zlib
       --with-bzip2
+      --with-python-versions=#{supported_versions}
       --with-sqlite3
       --system-cert-bundle=#{Formula["ca-certificates"].pkgetc}/cert.pem
     ]
-    args << "--with-commoncrypto" if OS.mac?
+    if OS.mac?
+      args << "--with-commoncrypto"
+      # The CLI's `sandbox_init` profile constants were removed from the macOS 27 SDK
+      args << "--without-os-features=sandbox_proc"
+    end
 
     if OS.mac? && DevelopmentTools.clang_build_version <= 1400
       ldflags = %W[-L#{formula_opt_lib("llvm")}/c++ -L#{formula_opt_lib("llvm")}/unwind -lunwind]
@@ -68,5 +80,12 @@ class Botan < Formula
     base64_enc = pipe_output("#{bin}/botan base64_enc -", text)
     refute_empty base64_enc
     assert_equal text, pipe_output("#{bin}/botan base64_dec -", base64_enc).chomp
+    system python3, "-c", <<~PYTHON
+      import botan3 as botan
+      r = botan.RandomNumberGenerator()
+      phash = botan.bcrypt('testing', r)
+      assert(phash.startswith("$2a$"))
+      assert(botan.check_bcrypt('testing', phash))
+    PYTHON
   end
 end

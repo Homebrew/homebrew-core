@@ -1,17 +1,18 @@
 class Resterm < Formula
   desc "Terminal client for .http/.rest files with HTTP, GraphQL, and gRPC support"
   homepage "https://github.com/unkn0wn-root/resterm"
-  url "https://github.com/unkn0wn-root/resterm/archive/refs/tags/v1.5.6.tar.gz"
-  sha256 "4ca0155985af4d567615593f0176a5732b79950c281cb30cd9f82d2d573c519a"
+  url "https://github.com/unkn0wn-root/resterm/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "682007cd55e97cc9ded846c34d98f20b21d470fc1652ab0b8d07c59f064a865f"
   license "Apache-2.0"
   head "https://github.com/unkn0wn-root/resterm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "be08a28685c9d8d63c0a17d4254ca2ccd0ea758421fb8a955719560582fc1750"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "be08a28685c9d8d63c0a17d4254ca2ccd0ea758421fb8a955719560582fc1750"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "be08a28685c9d8d63c0a17d4254ca2ccd0ea758421fb8a955719560582fc1750"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ee4b37345e7af7214b8528a6758ab65fd339b97af56e64be331ebeaf1a22799b"
-    sha256 cellar: :any,                 x86_64_linux:  "5e40db2416289f7f8b2de45b410e4eccd086113b940fe75b2905126f75b6126a"
+    manifest_sha256 "7a47cffc8b1b15c61a56bffb7f667f54aabcda0664e2c3a2645fe505e8ebf77e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f945a330e56c038e8b27ab1787639ea7ab385c65ef64ef64c13c83381ddd3b0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f945a330e56c038e8b27ab1787639ea7ab385c65ef64ef64c13c83381ddd3b0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f945a330e56c038e8b27ab1787639ea7ab385c65ef64ef64c13c83381ddd3b0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a2b543386ad374bcf1b128a3c3303dd794fb507406138d10e14f7cf385c0a830"
+    sha256 cellar: :any,                 x86_64_linux:      "40792c49a985ea497098748a00f6c265fedf430c067f4c5d45dee8b03cfdd89a"
   end
 
   depends_on "go" => :build

@@ -1,17 +1,18 @@
 class Hyphy < Formula
   desc "Hypothesis testing using Phylogenies"
   homepage "https://www.hyphy.org"
-  url "https://github.com/veg/hyphy/archive/refs/tags/2.5.101.tar.gz"
-  sha256 "7eb3ff9c660e9a88b3e5f3ed8c553dc9ed6ab254259a9d00612d8347795c961f"
+  url "https://github.com/veg/hyphy/archive/refs/tags/2.5.104.tar.gz"
+  sha256 "608b16322071453812be3c032d9ab575c74d245969c03dca298b2a041933d6a0"
   license "MIT"
+  head "https://github.com/veg/hyphy.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "9c2090b54e8021f1fa91639f95ef0c9d0b120c819db3ed73a89a977b363ce3db"
-    sha256 arm64_sequoia: "695e75fa0363144ec45dc50afc8fb2cf59fa23c3b4873eeebcd372648e9a1250"
-    sha256 arm64_sonoma:  "5a4c658273673d2db12c03312b6c94cc3f066fecf66d3a3aaba01704a75aaafa"
-    sha256 sonoma:        "e0b20b65a50800eede00bfd6155575f375d2c447a3a6542aa1aa878cd7e4793a"
-    sha256 arm64_linux:   "8f5256d366e9e42359b0d013dead4676f97672b920ee03abf378561ff9d1795b"
-    sha256 x86_64_linux:  "4a711bdfbd1b2c591308c548a6694cd65eed3ccb9cad195e5053c860e498f16a"
+    manifest_sha256 "baa407d55b39a9ad95891f535df8f33fb720a018444c2e0bf28bb270b011d2e2"
+    sha256 arm64_golden_gate: "b1018e682c0a1c86a6e520c2c66bcef1e77aad6934038f75bd6688374301b75a"
+    sha256 arm64_tahoe:       "b067ed0bbd1da88d831fa6b1c8a15ed4e293cd2b94132fc97f3e64e69cdd5c65"
+    sha256 arm64_sequoia:     "6090d09d58c263cc947290f1db06e7522902c571e4529c36cf0edd32ee61b729"
+    sha256 arm64_linux:       "244af4c673d50a544a923044f62105745dd87c9f949e5c5452e478dcb8affc37"
+    sha256 x86_64_linux:      "8e9080a29c53f7ae5343b661151af6c928b57c628f2e0c202d50e7730926827e"
   end
 
   depends_on "cmake" => :build
@@ -25,6 +26,8 @@ class Hyphy < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

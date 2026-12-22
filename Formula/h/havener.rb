@@ -7,15 +7,23 @@ class Havener < Formula
   head "https://github.com/homeport/havener.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4397c0d71d256f7b8421d9594c5ee43c4f13b36b55bd54321537a24377b92545"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5ce7e308cf1a51537d8a5a2d48ec5a024d6e7d340ca2f304e279512ba7e49bcd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bfacaa784ba083394e92da83f9bca7ed6881e2c58393e75fd08d69323020087f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "532bac41859f345e8109fbf42e907252e63baab9898ae6254f626119b6fc8d6a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "75dba74d30e26878c3c1640d43bfd02fc403d45b5292f52d19288da461cb3ab0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "14c8e859323222fd570e03f56edd2290754bfdc6740c1f3de551683945967cf9"
+    manifest_sha256 "ed106518e53bb0152ce32e084e2799f39aecb34ac6a72cd8869b66963eaacd0b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2e6bdee81b8cc435ae81f0a2df324fabb84aa72b46d7bd775ee4f35a62778176"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4397c0d71d256f7b8421d9594c5ee43c4f13b36b55bd54321537a24377b92545"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5ce7e308cf1a51537d8a5a2d48ec5a024d6e7d340ca2f304e279512ba7e49bcd"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "bfacaa784ba083394e92da83f9bca7ed6881e2c58393e75fd08d69323020087f"
+    sha256 cellar: :any_skip_relocation, sonoma:            "532bac41859f345e8109fbf42e907252e63baab9898ae6254f626119b6fc8d6a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "75dba74d30e26878c3c1640d43bfd02fc403d45b5292f52d19288da461cb3ab0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "14c8e859323222fd570e03f56edd2290754bfdc6740c1f3de551683945967cf9"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/homeport/havener/internal/cmd.version=#{version}"

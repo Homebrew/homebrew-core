@@ -1,8 +1,8 @@
 class JpegTurbo < Formula
   desc "JPEG image codec that aids compression and decompression"
   homepage "https://www.libjpeg-turbo.org/"
-  url "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.0/libjpeg-turbo-3.2.0.tar.gz"
-  sha256 "6f30092cef9fb839779646608f4ee14ae3cbac989c47fa05e841b0841f09878e"
+  url "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/libjpeg-turbo-3.2.2.tar.gz"
+  sha256 "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a"
   license all_of: [
     "IJG", # libjpeg API library and programs
     "Zlib", # libjpeg-turbo SIMD source code
@@ -17,12 +17,12 @@ class JpegTurbo < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "02539b0736cfacdc6c4bb6a7d274d0c5c8b6e1faf9b5bab1e155168961d288aa"
-    sha256 cellar: :any, arm64_sequoia: "6dc55edcd33c693e474299ed2bba3c472ac1331cbe300066ec8ef99b88fab17c"
-    sha256 cellar: :any, arm64_sonoma:  "3ff48858f9042df4ce6ca4bf4006bae5e46f919037cba077f0c81a1f6e0a288a"
-    sha256 cellar: :any, arm64_linux:   "17e9fc799ed71fa8453d35fae0bdec249b015d2ba61d3258c8a4ba2bd47faf86"
-    sha256 cellar: :any, x86_64_linux:  "85713cddd87d363f7e772f9ab0db5d4192d6f4ef8793393458601ffdba8a1e07"
+    manifest_sha256 "b400ae29047e31f4e2bfe99fb2fd7025aaae6b0668cc1117b4dcfaffd3909cfe"
+    sha256 cellar: :any, arm64_golden_gate: "49b3d8141f2efcfd4b82117e8730c559b698f58a4a2feb363cfb928dbd41c20a"
+    sha256 cellar: :any, arm64_tahoe:       "d867d0cb08cfb5cb393179bfff6ebb58ee3ba7e19d50c2023addd91ac6074ced"
+    sha256 cellar: :any, arm64_sequoia:     "547c7e2f314deaf41889c8f331770dc8a988a0e02f00d6f8884face966d0c1c3"
+    sha256 cellar: :any, arm64_linux:       "196c9720dc8f8ef604750eaa12fb4a31dca69588894886807af06156e6403033"
+    sha256 cellar: :any, x86_64_linux:      "bf09216602291678bc32e9ec7c62abfa146d37f20e43e722ba6cfac43d1d5ee7"
   end
 
   depends_on "cmake" => :build

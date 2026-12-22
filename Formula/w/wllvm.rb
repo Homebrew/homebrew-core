@@ -7,17 +7,23 @@ class Wllvm < Formula
   sha256 "3e057a575f05c9ecc8669a8c4046f2bfdf0c69533b87b4fbfcabe0df230cc331"
   license "MIT"
   revision 1
+  compatibility_version 1
 
   bottle do
-    rebuild 6
-    sha256 cellar: :any_skip_relocation, all: "34b9e23ff00414b2329a09ea3e9820175aa07881d236a218aeebd5abec34d9c6"
+    rebuild 7
+    manifest_sha256 "bc71a31c1c96b5ae045ac76227bed3b60062a643f05266482d4c7e95f4ae8225"
+    sha256 cellar: :any_skip_relocation, all: "e0626150b6fa122d1618d8685fb547a6fc094d6a2bb65295cf0244f4b8e761ce"
   end
 
+  depends_on "python-setuptools" => :build
   depends_on "llvm" => :test
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  deny_network_access!
 
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   test do

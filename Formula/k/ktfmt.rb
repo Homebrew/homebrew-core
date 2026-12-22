@@ -1,28 +1,31 @@
 class Ktfmt < Formula
   desc "Kotlin code formatter"
-  homepage "https://facebook.github.io/ktfmt/"
-  url "https://github.com/facebook/ktfmt/archive/refs/tags/v0.64.tar.gz"
-  sha256 "e36494b88d8f42aad412573fbc834e3539e66aab40dba00e5e3433a6b04f0bfc"
+  homepage "https://kotlin.github.io/ktfmt/"
+  url "https://github.com/Kotlin/ktfmt/archive/refs/tags/v0.65.1.tar.gz"
+  sha256 "2895b71e2ebf144189cbd778a3d260269b8ab9de4752e8efe1318af2be7e6f96"
   license "Apache-2.0"
+  head "https://github.com/Kotlin/ktfmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cb58fc5af9f3ded98524361f7f292136f70c7f0bfbde24e3ffa86a8e4fc5a61e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cb58fc5af9f3ded98524361f7f292136f70c7f0bfbde24e3ffa86a8e4fc5a61e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "cb58fc5af9f3ded98524361f7f292136f70c7f0bfbde24e3ffa86a8e4fc5a61e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cb58fc5af9f3ded98524361f7f292136f70c7f0bfbde24e3ffa86a8e4fc5a61e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b0ce91fcefed03a6657f5e96b03acb698e7acb960e2b1ac751abafa14b962248"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b0ce91fcefed03a6657f5e96b03acb698e7acb960e2b1ac751abafa14b962248"
+    manifest_sha256 "2e165838e230f104702449a8d2d3674c6fbef56c2be47e18e4b62c951dd298b2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52db0efa58e3f9bd27fdd707f73ed3a2fb94d3b1919754998cb933a70c7afcc0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52db0efa58e3f9bd27fdd707f73ed3a2fb94d3b1919754998cb933a70c7afcc0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52db0efa58e3f9bd27fdd707f73ed3a2fb94d3b1919754998cb933a70c7afcc0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "07ab245d48f3e3e6438c20ab6ae3515f4cc9227ca61e70ce455180a3d7a6a4e8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "07ab245d48f3e3e6438c20ab6ae3515f4cc9227ca61e70ce455180a3d7a6a4e8"
   end
 
   depends_on "gradle" => :build
-  depends_on "openjdk@17"
+  depends_on "openjdk"
+
+  allow_network_access! :build
 
   def install
-    ENV["JAVA_HOME"] = formula_opt_prefix("openjdk@17")
+    ENV["JAVA_HOME"] = Language::Java.java_home
 
     system "gradle", "shadowJar", "--no-daemon"
     libexec.install "core/build/libs/ktfmt-#{version}-with-dependencies.jar"
-    bin.write_jar_script libexec/"ktfmt-#{version}-with-dependencies.jar", "ktfmt", java_version: "17"
+    bin.write_jar_script libexec/"ktfmt-#{version}-with-dependencies.jar", "ktfmt"
   end
 
   test do

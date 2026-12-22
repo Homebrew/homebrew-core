@@ -7,18 +7,26 @@ class RipgrepAll < Formula
   head "https://github.com/phiresky/ripgrep-all.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6a9273f9063c28cf81ea8cc7c5149e587a68ee73ebe6a11ca8d5899ad97b05a3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "098963fe5e660560264fa2bdf55a4e0689ecd0ef15f24a0a7819946e5f150619"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d4358ce8b6f6c9904c3db18e3a20a8a02b222b74ba3ced112fbb303f34700119"
-    sha256 cellar: :any_skip_relocation, sonoma:        "492ea96a51e34f1ecdba5c5da4c587324eb0c7e5959d4e493a663b528b5b885c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "039158fe4635df5c4b1596be7d62d4e0177a8c3caa09bd1ba5a9715c1e3dab75"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "640b5394853bac77a1805e11518ab09d1623a8ff9dcacd161eabbacc4c46cd85"
+    manifest_sha256 "38a860543b5f4732c5ad7028725f865f15b4247d40d553f93e22db0ff2e77f2b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89b51c758e879e234f428504e90124a7ad748d11cd024ba004cf9ce85dc24515"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6a9273f9063c28cf81ea8cc7c5149e587a68ee73ebe6a11ca8d5899ad97b05a3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "098963fe5e660560264fa2bdf55a4e0689ecd0ef15f24a0a7819946e5f150619"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d4358ce8b6f6c9904c3db18e3a20a8a02b222b74ba3ced112fbb303f34700119"
+    sha256 cellar: :any_skip_relocation, sonoma:            "492ea96a51e34f1ecdba5c5da4c587324eb0c7e5959d4e493a663b528b5b885c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "039158fe4635df5c4b1596be7d62d4e0177a8c3caa09bd1ba5a9715c1e3dab75"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "640b5394853bac77a1805e11518ab09d1623a8ff9dcacd161eabbacc4c46cd85"
   end
 
   depends_on "rust" => :build
   depends_on "ripgrep"
 
   uses_from_macos "zip" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

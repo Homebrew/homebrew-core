@@ -1,10 +1,9 @@
 class Zig < Formula
   desc "Programming language designed for robustness, optimality, and clarity"
   homepage "https://ziglang.org/"
-  url "https://ziglang.org/download/0.16.0/zig-0.16.0.tar.xz"
-  sha256 "43186959edc87d5c7a1be7b7d2a25efffd22ce5807c7af99067f86f99641bfdf"
+  url "https://ziglang.org/download/0.17.1/zig-0.17.1.tar.xz"
+  sha256 "1e89bf06610b769a8c77676c6c8d54b093a0db60f4891f2f91014829012f0e24"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,35 +12,25 @@ class Zig < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "1e3cc31b59bdac9883f04d975ce5da65aac6141fd05e259646a566b0a83ccb25"
-    sha256 cellar: :any, arm64_sequoia: "44dd9125a5e849a2623b61a98aa48e382859cf942599d0b003fc32597b93a5f3"
-    sha256 cellar: :any, arm64_sonoma:  "25d0484f1dc6caf78fda4497eb68f0103002eca1e2ae414c62459b9a3cebe569"
-    sha256 cellar: :any, arm64_linux:   "d37d996c260f2f6602d4aa7d6d0695bb6a7da657b89f901a51d8270c799c3e0c"
-    sha256 cellar: :any, x86_64_linux:  "451386463068f96031bab7c650a3945e7f1a3e555f7f8d516e9ee558b3342146"
+    manifest_sha256 "5f9037a9bcac4505b63201640b1751686af2422f367c6c08af6a5db6baf3182a"
+    sha256 cellar: :any, arm64_golden_gate: "8cfb43412ab96df414cc0ebfe9713901a202b5b8cd1a1e3b920f128e91830d48"
+    sha256 cellar: :any, arm64_tahoe:       "1c8ab891d1e7aea40c4c0a8e0eb0676de2d24e850b67a93c4a4e1c127b15f4f7"
+    sha256 cellar: :any, arm64_sequoia:     "d362a466a649b7bef7e461ee630bbabf38277e5113eb22f509968ddb55ac0d74"
+    sha256 cellar: :any, arm64_linux:       "45559bf3bfd329c9bc1738c144a9b3196517958004cbe404b74284ab8040830e"
+    sha256 cellar: :any, x86_64_linux:      "0415c6661ab8ac17f838ca2dbdc138f6941e9773890fb87d9ee8b24870af9f1b"
   end
 
   depends_on "cmake" => :build
-  depends_on "lld@21"
-  depends_on "llvm@21"
+  depends_on "lld@22"
+  depends_on "llvm@22"
 
   # NOTE: `z3` should be macOS-only dependency whenever we need to re-add
   on_macos do
-    depends_on macos: :big_sur # https://github.com/ziglang/zig/issues/13313
     depends_on "zstd"
   end
 
-  conflicts_with "anyzig", because: "both install `zig` binaries"
-
   # https://github.com/Homebrew/homebrew-core/issues/209483
   skip_clean "lib/zig/libc/darwin/libSystem.tbd"
-
-  # Backport fix for zig to fetch zip files to cache
-  patch do
-    url "https://codeberg.org/ziglang/zig/commit/cfde9303ff75322525746aa325026f0e12fb402c.diff"
-    sha256 "9e9aa27db65d5b66eb82df7eae13baff57656de2088c0ee15eccbda404e690fa"
-    type :backport
-  end
 
   # Force Zig to use the system libc++ on Darwin. Without this, the vendored
   # libc++ gives `zig` a private std::error_code category that disagrees with
@@ -53,12 +42,13 @@ class Zig < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     # Reduce max_rss to build on CI with less than 8GB memory available
     inreplace "build.zig", ".max_rss = 8_000_000_000,", ".max_rss = 6_900_000_000,"
 
-    llvm = deps.find { |dep| dep.name.match?(/^llvm(@\d+)?$/) }
-               .to_formula
+    llvm = dep("llvm").to_formula
     if llvm.versioned_formula? && deps.any? { |dep| dep.name == "z3" }
       # Don't remove this check even if we're using a versioned LLVM
       # to avoid accidentally keeping it when not needed in the future.
@@ -103,7 +93,8 @@ class Zig < Formula
           assert_match(/\b#{arch.tr("_", "-")}\b/, file_output)
         else
           assert_match(/\bMach-O\b/, file_output)
-          expected_arch = (arch == "aarch64") ? "arm64" : arch
+          expected_arch = arch
+          expected_arch = "arm64" if arch == "aarch64"
           assert_match(/\b#{expected_arch}\b/, file_output)
         end
       end

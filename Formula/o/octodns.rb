@@ -6,33 +6,35 @@ class Octodns < Formula
   url "https://files.pythonhosted.org/packages/d7/dc/7459cfb9f3bf85aa541b1b3283f0d9749e82be3d70b03129409b72b4f0e2/octodns-1.22.0.tar.gz"
   sha256 "b880ece209a19f33edc05ec13db55abee844e4a851978a19c48b4e3ef317bbf0"
   license "MIT"
+  revision 1
   head "https://github.com/octodns/octodns.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "f3dc3fcc4c7b6fdea451597ad4465af23bb569aba3efcaad5fefbf94c6c80ac9"
-    sha256 cellar: :any, arm64_sequoia: "13db06a3b1907478267041a9059df9027b0ce07d003a19277d814dbfc68f92ae"
-    sha256 cellar: :any, arm64_sonoma:  "18ac95ea33de14362443d3ba04c8f89a5bb8055c9e16173144d8de35f786e723"
-    sha256 cellar: :any, sonoma:        "f067617dcf840cd1cdf33218816e36e79fbf9b00bd08131da8656e07b2aaab9a"
-    sha256 cellar: :any, arm64_linux:   "d7f35b3e6b084220342f7d19e25b118edc18c88c7ce00e3883920b419acdaff5"
-    sha256 cellar: :any, x86_64_linux:  "f3737913821bbc78de28116961db917c716284708e21789cd238958c88c46dff"
+    manifest_sha256 "88b1990e8879f751183d822c842cc00b396ee2906bbd9c0cd26fc08e9f666957"
+    sha256 cellar: :any, arm64_golden_gate: "a607178fb1a7aaced381219620ad9071fa884bf8f6a902e49051a1ef0a9bd835"
+    sha256 cellar: :any, arm64_tahoe:       "e11effc2a17845539fabc8276b03b4b5f03e21ed2867dfb68370e596396fd08e"
+    sha256 cellar: :any, arm64_sequoia:     "70f594d225c9b4026ee02cf6c39c7aff64893847368931a78e210403396c7796"
+    sha256 cellar: :any, arm64_linux:       "2290656400a7b312f06e1dd73810a1b2846d234b96930af46a788292849b539c"
+    sha256 cellar: :any, x86_64_linux:      "cf06ef0095f8e086a3c3987a383559458e25b7e4a12cc72114f73e8ce88eb3b1"
   end
 
+  depends_on "rust" => :build # for dnspython > uv_build > maturin
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "dnspython" do
-    url "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz"
-    sha256 "181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f"
+    url "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz"
+    sha256 "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9"
   end
 
   resource "fqdn" do
-    url "https://files.pythonhosted.org/packages/30/3e/a80a8c077fd798951169626cde3e239adeba7dab75deb3555716415bd9b0/fqdn-1.5.1.tar.gz"
-    sha256 "105ed3677e767fb5ca086a0c1f4bb66ebc3c100be518f0e0d755d9eae164d89f"
+    url "https://files.pythonhosted.org/packages/02/01/248d44fbda9e78fa1a7b5a475194bef4c4a3e285db286419f3bb42f2efdf/fqdn-1.6.0.tar.gz"
+    sha256 "e39bf62e2a9481aa2cb780554fdfd944dd8ee5f230eb831684d539cbafed8de2"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/cd/63/9496c57188a2ee585e0f1db071d75089a11e98aa86eb99d9d7618fc1edce/idna-3.18.tar.gz"
-    sha256 "ffb385a7e039654cef1ab9ef32c6fafe283c0c0467bba1d9029738ce4a14a848"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "natsort" do
@@ -41,8 +43,8 @@ class Octodns < Formula
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz"
-    sha256 "37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
   end
 
   resource "pyyaml" do
@@ -50,10 +52,12 @@ class Octodns < Formula
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
 
-  resource "six" do
-    url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
-    sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
+  resource "tzdata" do
+    url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
+    sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

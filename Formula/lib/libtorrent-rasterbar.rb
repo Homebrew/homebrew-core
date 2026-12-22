@@ -1,10 +1,9 @@
 class LibtorrentRasterbar < Formula
   desc "C++ bittorrent library with Python bindings"
   homepage "https://www.libtorrent.org/"
-  url "https://github.com/arvidn/libtorrent/releases/download/v2.1.1/libtorrent-rasterbar-2.1.1.tar.gz"
-  sha256 "0f163516ecef2e3331500266751de3098835a3c3ae0c2290448046c632bc0e93"
+  url "https://github.com/arvidn/libtorrent/releases/download/v2.1.3/libtorrent-rasterbar-2.1.3.tar.gz"
+  sha256 "de05681acc564651211b4351af7d633a7a225587f0604611d657729dec299ae6"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
   head "https://github.com/arvidn/libtorrent.git", branch: "RC_2_1"
 
@@ -14,22 +13,24 @@ class LibtorrentRasterbar < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0fc57ac1c7e5282e8ee53d1f7669a43b83895ec5e9e01ec319fdc8588475c6fd"
-    sha256 cellar: :any, arm64_sequoia: "cbd7bcc10d0f39a94ae4e840efb3d20276fed1ce35f712c0337583338ef4cad2"
-    sha256 cellar: :any, arm64_sonoma:  "8d023bf7105bb19804d1687f176bb6d2d222865c23599471aa9e37f93e5b96f1"
-    sha256 cellar: :any, sonoma:        "b743c21dc561aec8a7aba1fa16e22fb00c831801ba5394dabef728a33d5117cb"
-    sha256 cellar: :any, arm64_linux:   "991c9397f2dabaa5165fbd54b497e5c7cc5a915bdfae0b0333a99bbe54490406"
-    sha256 cellar: :any, x86_64_linux:  "e47e247a055d9d0a9fc1029f90ee38f3d7e5391430ab971ccf4ff6d8a83480af"
+    manifest_sha256 "9b75e7667666c9141621efbf98423df919686043a43efaf16b5885f41ca1210c"
+    sha256 cellar: :any, arm64_golden_gate: "b8c5d2a81f2282d0286623d97d5840225fb33f9f22a6f72b51695577dce03d1b"
+    sha256 cellar: :any, arm64_tahoe:       "c2250c992f63e20bb6464dfa4e6f001c982d4fa264bd57c0da3b0a616b9b644e"
+    sha256 cellar: :any, arm64_sequoia:     "dbe631a93891dfa71f2aef3bbd4b9f017834993d0107e398c7bf7447c59a3978"
+    sha256 cellar: :any, arm64_linux:       "89ce8c76a6b70d777cb820f13908ef0b2577242c4d50e63e69594b477cf47bc1"
+    sha256 cellar: :any, x86_64_linux:      "5d851afb01d68b912484172ceb5d677db5f981dd02813526a6e244129d49a9ac"
   end
 
   depends_on "cmake" => :build
   depends_on "python-setuptools" => :build
   depends_on "boost"
   depends_on "boost-python3"
-  depends_on "openssl@3"
-  depends_on "python@3.14"
+  depends_on "openssl@4"
+  depends_on "python@3.15"
 
   conflicts_with "libtorrent-rakshasa", because: "both use the same libname"
+
+  deny_network_access!
 
   def install
     # Work around Homebrew's prefix scheme, which makes Python's reported
@@ -55,8 +56,8 @@ class LibtorrentRasterbar < Formula
 
   test do
     args = [
-      "-I#{Formula["boost"].include}",
-      "-L#{Formula["boost"].lib}",
+      "-I#{formula_opt_include("boost")}",
+      "-L#{formula_opt_lib("boost")}",
       "-I#{include}",
       "-L#{lib}",
       "-DTORRENT_USE_OPENSSL",

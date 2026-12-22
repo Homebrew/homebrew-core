@@ -1,8 +1,8 @@
 class Cppcheck < Formula
   desc "Static analysis of C and C++ code"
   homepage "https://sourceforge.net/projects/cppcheck/"
-  url "https://github.com/cppcheck-opensource/cppcheck/archive/refs/tags/2.21.0.tar.gz"
-  sha256 "f028ff75ca5372738f3737c8b3e8611426a6526b6aea2ef01301ab0f5902f044"
+  url "https://github.com/cppcheck-opensource/cppcheck/archive/refs/tags/2.23.0.tar.gz"
+  sha256 "ea25fe22db2b8570f8a08b38ffd1d669ef08428a84e64a22089e5a9c5a1d17b6"
   license "GPL-3.0-or-later"
   head "https://github.com/cppcheck-opensource/cppcheck.git", branch: "main"
 
@@ -15,19 +15,21 @@ class Cppcheck < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "e7aa9fd6d8b26b46f2aa1c0a9ad725b441879f015bc9ea00f74897e70f174ade"
-    sha256 arm64_sequoia: "a4fcdca779d6a6816a96dca58cc116633559386f7c93be6aa9a35f98bd65e8c8"
-    sha256 arm64_sonoma:  "405485182f62e046556e95528496913ca5f88378f5d182ca1581b90832d6f66a"
-    sha256 sonoma:        "6c75ce3a821d3fe3e829551ad0132fddf532cc2df96d3d2ab54d78b8aaaa60b2"
-    sha256 arm64_linux:   "e0f23d00ee3ab5f90b22eb72b4d2f8c54c2e5493072fc4e16163369e75921433"
-    sha256 x86_64_linux:  "92afc58d79bf245bfeef31e25ea99eba731899d094e1bdb35be36964796af85a"
+    manifest_sha256 "8e4a164ce2ea986e141e661b07340b15cdf9f3f594d8b45094ee208e253f4590"
+    sha256 arm64_golden_gate: "29570d00f466b57cbc408b70626d007d4992bdd27c0abf597a54d4d784760c26"
+    sha256 arm64_tahoe:       "ef4415b55f7c1bb3f1a432f8133961a36281b9aaa4a8ad336187d38800b54a84"
+    sha256 arm64_sequoia:     "ccc500410f1723277dd634ea924df740a4463858f6d626807a1a27dc247bd310"
+    sha256 arm64_linux:       "94c6c0aacdc59ceb17ad070bc2fdd2342c1bc4935b9eadefb5aac2a5fa64e08c"
+    sha256 x86_64_linux:      "05edd95ed28d52a1e390ae277f0295eaa6925d67554bf5f924baf0b7fb9638f1"
   end
 
   depends_on "cmake" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "tinyxml2"
 
   uses_from_macos "libxml2" => :build
+
+  deny_network_access!
 
   def install
     ENV.deparallelize

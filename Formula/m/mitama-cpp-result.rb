@@ -7,11 +7,14 @@ class MitamaCppResult < Formula
   head "https://github.com/loliGothicK/mitama-cpp-result.git", branch: "main"
 
   bottle do
+    manifest_sha256 "4e753aa85c1575ca69d830ae984a1260a93dd807cf9f88f929f6201fde57537e"
     sha256 cellar: :any_skip_relocation, all: "28440190e9a47c233c1ad311a8adb5d4ecee78b57ee8b790c35a12ae27110419"
   end
 
   depends_on "cmake" => :build
   depends_on "fmt" => :test
+
+  deny_network_access!
 
   def install
     # We don't need to do `cmake --build` since this is header-only.

@@ -1,8 +1,8 @@
 class Mlkit < Formula
   desc "Compiler for the Standard ML programming language"
   homepage "https://melsman.github.io/mlkit"
-  url "https://github.com/melsman/mlkit/archive/refs/tags/v4.7.22.tar.gz"
-  sha256 "b8dcf6047595da0bd1a5a18168d7f430eb74e9927c092d20bfeacecea9b8a397"
+  url "https://github.com/melsman/mlkit/archive/refs/tags/v4.7.27.tar.gz"
+  sha256 "c4e3aa2b1a1c9cd6f79d77110a9535b8c21478164967f77b737e38ce02dfd51c"
   license "GPL-2.0-or-later"
   head "https://github.com/melsman/mlkit.git", branch: "master"
 
@@ -12,28 +12,49 @@ class Mlkit < Formula
   end
 
   bottle do
-    sha256 sonoma:       "b541fe0ef24e6c2bd3099b2e12462de310d1358d6ed8c5ff817bea516bda408e"
-    sha256 x86_64_linux: "1f19cf6f078616b113668e9b37766e0879746f64669c9634811b5ab320c6ca24"
+    manifest_sha256 "a6cd87d46f8fbd1040b068a0f77885001209ac99dab6ad899b86002c7ad7646f"
+    sha256 arm64_golden_gate: "f79f526d5ba87ba88f2e6cbdbf2bc385b58b0cfe546f04b873a33351d4aefab8"
+    sha256 arm64_tahoe:       "9339a7e974818f982ee114a12ebcdee918c94342ba5007bd765a9027fb398f11"
+    sha256 arm64_sequoia:     "dec13d45199ffa8bab62ee93c957eae61228aed979a39baf4f1f5c8dfa95605c"
+    sha256 x86_64_linux:      "a78e23501f5b7798653b163540690077fcf1143f188a8ed8ea7da2120823d734"
   end
 
   depends_on "autoconf" => :build
-  depends_on "mlton" => :build
-  depends_on arch: :x86_64 # https://github.com/melsman/mlkit/issues/115
   depends_on "gmp"
 
-  on_macos do
-    # Can be undeprecated if upstream decides to support arm64 macOS
-    deprecate! date: "2025-09-28", because: "is unsupported, https://docs.brew.sh/Support-Tiers#future-macos-support"
-    disable! date: "2026-09-28", because: "is unsupported, https://docs.brew.sh/Support-Tiers#future-macos-support"
+  on_linux do
+    depends_on arch: :x86_64 # https://github.com/melsman/mlkit/tree/master#mlkit---native-backends
   end
 
+  on_intel do
+    depends_on "mlton" => :build
+  end
+
+  # Apple Silicon build requires building with mlkit not mlton.
+  # Similar to other bootstraps, can keep on oldest compatible version.
+  resource "bootstrap" do
+    on_arm do
+      url "https://github.com/melsman/mlkit/releases/download/v4.7.24/mlkit-bin-dist-darwin.tgz"
+      sha256 "3d01153394d967b2fead9fa004332f087066fba3904677b15423ac06e592739b"
+    end
+  end
+
+  deny_network_access!
+
   def install
-    # AArch64 inline asm is gated on the compiler rather than the target arch, breaking x86_64 clang
-    # https://github.com/melsman/mlkit/commit/f1811c7c8da109f4ef1a9d6314edb20f65d84cc6
-    inreplace "src/Runtime/Region.c", "#ifdef __clang__", "#if defined(__aarch64__)"
+    # https://github.com/melsman/mlkit/tree/master#native-arm64-on-macos
+    if OS.mac? && Hardware::CPU.arm?
+      resource("bootstrap").stage("bootstrap")
+      ENV["SML_LIB"] = buildpath
+      ENV["DARWIN_NATIVE"] = "1"
+      args = [
+        "--with-compiler=#{buildpath}/bootstrap/bin/mlkit",
+        "--with-compiler-lib=#{buildpath}/bootstrap/lib/mlkit",
+      ]
+    end
 
     system "sh", "./autobuild"
-    system "./configure", "--prefix=#{prefix}"
+    system "./configure", "--prefix=#{prefix}", *args
 
     # The ENV.permit_arch_flags specification is needed on 64-bit
     # machines because the mlkit compiler generates 32-bit machine

@@ -1,10 +1,10 @@
 class AzureCoreCpp < Formula
   desc "Primitives, abstractions and helpers for Azure SDK client libraries"
   homepage "https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/core/azure-core"
-  url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-core_1.16.4.tar.gz"
-  sha256 "25f8badf23c66ae82debd95e0d074d6269b276e5fa2ce5d4d3cff38fda9ab8c2"
+  url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-core_1.16.5.tar.gz"
+  sha256 "058bf5652bc3d70bf0fdb996e5df5296baba60db2ff54572a46c1dbc26ec4d0c"
   license "MIT"
-  compatibility_version 2
+  compatibility_version 3
 
   livecheck do
     url :stable
@@ -12,18 +12,20 @@ class AzureCoreCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "278b20974bb5afc458a553213006ce0da4860309ab2df83c9390cf60bc8c9778"
-    sha256 cellar: :any, arm64_sequoia: "b508082cfb2ea85fe887b5f8f174d790d886da721c16931cd2370b4c7243f173"
-    sha256 cellar: :any, arm64_sonoma:  "7892aead1278609b42c310075f280d2d0976b302ed6a84448bf6245bf76570ac"
-    sha256 cellar: :any, sonoma:        "711c420a260ecb876ea996e3cc61b1361e0f82e743bcc094526632c50be2a551"
-    sha256 cellar: :any, arm64_linux:   "ce60d756b60210c4454068bfecd5429bdc2f7c22c816de5afc572b6e9341c37f"
-    sha256 cellar: :any, x86_64_linux:  "4b9f90561cf7322cb06a551a5a6fb9fef2190db6afbbd57c8447a4136adb3489"
+    manifest_sha256 "0e3696d27f7b240e19d27a7ed3951b3b827e32c00ae2c0de7be3985042a4caa8"
+    sha256 cellar: :any, arm64_golden_gate: "2fb07d20072dc040e558b059a30beeda7bce9c1e772649631ca52c770e73ad2e"
+    sha256 cellar: :any, arm64_tahoe:       "dbda9e888fc2a107f505ccccd4ce7136e40594511f30c10c65e6a8ded77825df"
+    sha256 cellar: :any, arm64_sequoia:     "f1574b17baccf95c23355a7f894ed7e03c8c6b8084611d0047fcb6a2b745d0c4"
+    sha256 cellar: :any, arm64_linux:       "e1d3d34e1b1fab8531f7f1c2fd6e9d23eda09cd47a5998f5bffd8bcc65974309"
+    sha256 cellar: :any, x86_64_linux:      "6b6c12c49cf5896ee81d487b6a90ae079e4f16016c0086997aec33b0cd923557"
   end
 
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "curl"
+
+  deny_network_access!
 
   def install
     ENV["AZURE_SDK_DISABLE_AUTO_VCPKG"] = "1"

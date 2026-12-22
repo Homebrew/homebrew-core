@@ -1,10 +1,10 @@
 class Lowdown < Formula
   desc "Simple markdown translator"
   homepage "https://kristaps.bsd.lv/lowdown"
-  url "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-3.1.1.tar.gz"
-  sha256 "59b2cf35bf32fe602c92f33ae917a71e0b2ea76a67bbe48fbae901a8efc6fef3"
+  url "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-3.2.1.tar.gz"
+  sha256 "664afc7c00aadbaf16cdcf7dc464e64b529f432eba9dffc950acb0d55d1be90d"
   license "ISC"
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/kristapsdz/lowdown.git", branch: "master"
 
   livecheck do
@@ -13,15 +13,17 @@ class Lowdown < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6e979fc15e9673122684946b4236d49614080f043fdbc583dc6915d3d5b851ea"
-    sha256 cellar: :any, arm64_sequoia: "a89c3145a2149f876d90d5e523f50330c19c7ed623299cd0ce1963507eaa3d25"
-    sha256 cellar: :any, arm64_sonoma:  "e5b4df3fdda7a9c0db7f86d8c152e1d3c97706a9207327a3dc47d409ae169985"
-    sha256 cellar: :any, sonoma:        "4ae9db89997a6c1cc75bd75785c195c3d3e80db2594b801def65c07193ebce74"
-    sha256 cellar: :any, arm64_linux:   "c27253a5683ec9a531639a3e90a7864f8a0c15b712fde033a6ad0b48e52a44ad"
-    sha256 cellar: :any, x86_64_linux:  "3d4099aaece1ca24361ea3cbf3239e595ae8b784921887926885692498424e99"
+    manifest_sha256 "d659d31b1c065a8196fea5946130938aae8ff2fcdde9ff3253638b23bdcf9edf"
+    sha256 cellar: :any, arm64_golden_gate: "38a9c03bfb5c39b6d63be0274944d3b5e160a6be420940b3824f5aeea47be83d"
+    sha256 cellar: :any, arm64_tahoe:       "1db06afacaaec6d74c6eab22e02640d6baf377ce2174aa58cd24dbe2610b0c73"
+    sha256 cellar: :any, arm64_sequoia:     "5e8ba6edc11595adff2d93a89c7faeee42403b24a6d8659d5d3a29eba9e70260"
+    sha256 cellar: :any, arm64_linux:       "f218d5b57a9de3ed769afcdd8cead044567f94c8a9eefafd2349a0aa2b10bbfd"
+    sha256 cellar: :any, x86_64_linux:      "bdd9ee43b62835566b8f141d3937924c63b0c1ef565a60c749b35c9fc13551b0"
   end
 
   depends_on "bmake" => :build
+
+  deny_network_access!
 
   def install
     configure_args = %W[MANDIR=#{man} PREFIX=#{prefix}]

@@ -1,21 +1,27 @@
 class Wtfutil < Formula
   desc "Personal information dashboard for your terminal"
   homepage "https://wtfutil.com"
-  url "https://github.com/wtfutil/wtf/archive/refs/tags/v0.50.0.tar.gz"
-  sha256 "cec9b0a4d01dd6d2a81a8cd429e992786a2a3a212d4e2c090ab4d10172ca9794"
+  url "https://github.com/wtfutil/wtf/archive/refs/tags/v0.51.1.tar.gz"
+  sha256 "d06cf62027b2f213d9f666ca11edf1d4b298a379f0a6790fbfd0a8c32162d3d2"
   license "MPL-2.0"
   head "https://github.com/wtfutil/wtf.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4ea6938225069f6512debc79090300e93255eccb23c808e6b735399bdf770156"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dcb07cc6d7a924e00969fc1bf6b6b77c478588ae7e0bfd613e4c7fb287c86fb0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5435bdf1477ed48580cb7f3c35f6b6341364160cb70d645dc3bc415c6ce9652d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "22ccab71cb51acea3500ad7ab7936cb85a494e4b391c836f9510780cf553e065"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eb863500bb7249c9baa2607b7c0cf3a47035ed62904bbebc3f446a17ca33bfb0"
-    sha256 cellar: :any,                 x86_64_linux:  "6fd1868752f7e160cff65cb962484c0f7a577f1226f5d2c81b81f239999e29f4"
+    manifest_sha256 "7ec81c5fa9aed33d9ab0033533d3385a8d5ba3527b839a143cd950047edd1370"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "760f4e20cdab02487cebb7f3e2beb671d988d132ff77cd2bf626f482417198ee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94f6737d867324df357b812cd221b6dea284710352a840fb7e5459b2cac395d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fead1bff75d0c08872051477d94b3bf6370e6496b97b0906a0204cbfb26287f6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea2e074dbec296e56fd465d454609f8fa47b8ae50ac28a101310de2f16d93dc5"
+    sha256 cellar: :any,                 x86_64_linux:      "9bf1cfe93930e33bcad10145493a1ef50256bb6b9f899f6ca2b6784d679071a6"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.date=#{time.iso8601}"

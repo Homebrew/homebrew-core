@@ -1,9 +1,10 @@
 class Knot < Formula
   desc "High-performance authoritative-only DNS server"
   homepage "https://www.knot-dns.cz/"
-  url "https://knot-dns.nic.cz/release/knot-3.5.8.tar.xz"
-  sha256 "4197c902feccf32475b254c7ddaa1ac123700e3895f50b80103ffeb8352a2807"
+  url "https://knot-dns.nic.cz/release/knot-3.6.3.tar.xz"
+  sha256 "f757bdb6fe77c9818c503b7bdd6f7e11618cd26b4bcc00dbadb314b3b5fbfcdd"
   license all_of: ["GPL-3.0-or-later", "0BSD", "BSD-3-Clause", "LGPL-2.0-or-later", "MIT"]
+  compatibility_version 1
 
   livecheck do
     url "https://www.knot-dns.cz/download/"
@@ -11,11 +12,12 @@ class Knot < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "bbdcecfc6e0ea4541dcac260c0fdfac676d16b76baae90494fe65213b71d8a56"
-    sha256 arm64_sequoia: "49f7778dd14da241092ddbf68828d6e67380c28a7dfc366d7f20eaabfc3f4901"
-    sha256 arm64_sonoma:  "5b6eede65219171966859e192f4556804fa924e03cd63a3903d4ca50467fdc33"
-    sha256 arm64_linux:   "b81c573044159eba52899ac644f7e95bc6de03b461dbe2f938e34ba0eee1021f"
-    sha256 x86_64_linux:  "e2bac05b85f72da61b65ec57744e8b33e19306839b1d433e7c8a727a0c4f0de5"
+    manifest_sha256 "83a85f1452696b4da3607b60ad91ebfcae6e7e44287b3621819d7b41957447c7"
+    sha256 arm64_golden_gate: "45f19fa309f50d704d0a06ea591edd9d93ad62144c5abe2713faf55a8d3e831d"
+    sha256 arm64_tahoe:       "ef192584ae3eba6b6a9084d24afa4122f27f4ffe4acfe9d18ad75b3eababdcd7"
+    sha256 arm64_sequoia:     "398999dcb987cf31184cd234f37bc39bb9f6b8eb6ca979fcdfed944f7ddc3f63"
+    sha256 arm64_linux:       "0556d9302e672c12383c511f44bdd37e87da145e63035beeb15e64a573abb01b"
+    sha256 x86_64_linux:      "dca577abb9adc3d97d1bd0ffd91d7881cd0b0e0943ba1da7e25e5b420c82e567"
   end
 
   head do
@@ -38,6 +40,8 @@ class Knot < Formula
 
   uses_from_macos "libedit"
 
+  deny_network_access! :test
+
   def install
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
     system "./configure", "--disable-silent-rules",
@@ -55,13 +59,7 @@ class Knot < Formula
     system "make", "install"
     system "make", "install-singlehtml"
 
-    (buildpath/"knot.conf").write(knot_conf)
-    etc.install "knot.conf"
-    (var/"knot").mkpath
-  end
-
-  def knot_conf
-    <<~YAML
+    (buildpath/"knot.conf").write <<~YAML
       server:
         rundir: "#{var}/knot"
         listen: [ "127.0.0.1@53", "::@53" ]
@@ -77,6 +75,8 @@ class Knot < Formula
         - id: "default"
           storage: "#{var}/knot"
     YAML
+    etc.install "knot.conf"
+    (var/"knot").mkpath
   end
 
   service do
@@ -88,8 +88,12 @@ class Knot < Formula
   end
 
   test do
-    system bin/"kdig", "@94.140.14.140", "www.knot-dns.cz", "+quic"
-    system bin/"khost", "brew.sh"
+    (testpath/"example.zone").write <<~EOS
+      example.test. 3600 IN SOA ns.example.test. hostmaster.example.test. 1 3600 600 86400 3600
+      example.test. 3600 IN NS ns.example.test.
+      ns.example.test. 3600 IN A 127.0.0.1
+    EOS
+    system bin/"kzonecheck", "-o", "example.test.", testpath/"example.zone"
     system sbin/"knotc", "conf-check"
   end
 end

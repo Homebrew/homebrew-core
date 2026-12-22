@@ -6,10 +6,13 @@ class Claudekit < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "3a0733f84a871060df75bc9d5fabef189d0f1a4d119d88204c233b0625537e13"
     sha256 cellar: :any_skip_relocation, all: "ab214114f730abb2e91457d273f6f067aa29be48fa8541e3e85f002f64e4f8e4"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -1,24 +1,30 @@
 class Resvg < Formula
   desc "SVG rendering tool and library"
   homepage "https://github.com/linebender/resvg"
-  url "https://github.com/linebender/resvg/archive/refs/tags/v0.48.1.tar.gz"
-  sha256 "40dafea6b4b9d01e9d28b6d49f1e912daf3e9055676ad9179a5a2db6e7386945"
+  url "https://github.com/linebender/resvg/archive/refs/tags/v0.51.0.tar.gz"
+  sha256 "ea1217acbbc07a5260ebf824503cb75d4080493485235cbe67f97e7921b076ba"
   license "MPL-2.0"
   compatibility_version 1
   head "https://github.com/linebender/resvg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "449716d5a7f828b57202b65c37fb27d946bc77a2ab416a41e6fc3520c962a7e3"
-    sha256 cellar: :any, arm64_sequoia: "58c2ab3142ad4b2a3000c06c2f660579deb4b39a3bcf5a310a27d71d8623ca9b"
-    sha256 cellar: :any, arm64_sonoma:  "208e78e1f8c07a4f6772a9865ef1adcfdd39e867b5cd6974a96be57606d6ab21"
-    sha256 cellar: :any, sonoma:        "7c76b84eea40473a25dfa1402103736f2b180c95b379b0509c3fb8cff6981772"
-    sha256 cellar: :any, arm64_linux:   "dcf43aaa57996d454fb087c660a18515b90b122c49b43071d463232df975fb02"
-    sha256 cellar: :any, x86_64_linux:  "7b9945b64cabc2a23d70a6bf65f3b1c3a71adb79c6f988c4a841aad9d6f6fcae"
+    manifest_sha256 "4aca9e81ccecb5652b3b1539c4d7984aaed09b674880dbe9d2b1c6e3026822ca"
+    sha256 cellar: :any, arm64_golden_gate: "7de8b5c5b7b73d6f2a330b7d7483a39fe7f36d72358fc9972afc8497e6fa9d6a"
+    sha256 cellar: :any, arm64_tahoe:       "af74a8750f8cc43e8c625f36f104b375743c5a1f5022fc9739da4bcd163a8304"
+    sha256 cellar: :any, arm64_sequoia:     "dbb2d64f38a44c48818c67e1980184c39844b37f81f465986a671d30f1c11c06"
+    sha256 cellar: :any, arm64_linux:       "05615460fae26ab89895c245c4479d99d636b0da32be8bfd2748fcff8afbfd44"
+    sha256 cellar: :any, x86_64_linux:      "b53034316b4215cdd9029711dee5ae873827a15f34642ca32b56820a39b8ae29"
   end
 
   depends_on "cargo-c" => :build
   depends_on "rust" => :build
   depends_on "pkgconf" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/usvg")

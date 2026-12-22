@@ -1,24 +1,27 @@
 class Libtpms < Formula
   desc "Library for software emulation of a Trusted Platform Module"
   homepage "https://github.com/stefanberger/libtpms"
-  url "https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.2.tar.gz"
-  sha256 "edac03680f8a4a1c5c1d609a10e3f41e1a129e38ff5158f0c8deaedc719fb127"
+  url "https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.3.tar.gz"
+  sha256 "624b1bb12f0c491c1bcad7ea5255997a3b2620a05daae3d6ad0f803891cb4723"
   license "BSD-2-Clause"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "66fd464e0e778e9d1c3bfff440e5f280891e5eee4d58e2c536a0d855bda23116"
-    sha256 cellar: :any,                 arm64_sequoia: "0439dcadfc4c140158d1a5d7f63c7ffeb3fdc69b4e90943c422e3d5de7664a7e"
-    sha256 cellar: :any,                 arm64_sonoma:  "112fd1f45e4a807f37a3e1cb29039e767c6d202d06209387ae484502d79775de"
-    sha256 cellar: :any,                 sonoma:        "f066899b2329dd5224682c03485d8f376538f888d443f4efa411cbb2ad5d01fd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9647eaa61b0021650f0d1f7bf6f9d6dce81d4df1cf33cedbc2de1315e99035d3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8726633ed87a22297c0943d83329308c0e9187496cfdab7c322789f536e8a4b8"
+    manifest_sha256 "710a2a9d531f1594d5b1599e76e4684d6fafc363ba53462eabe0087f9cc0b1ea"
+    sha256 cellar: :any, arm64_golden_gate: "465248067399a5adb4f948f31f35acf10da912b3c3b1ef93dd95bd9e97f0af20"
+    sha256 cellar: :any, arm64_tahoe:       "7d749e1ec06ad8e31c8f567f1aa2b5535924f22fd2c182dec0884defa0240e1e"
+    sha256 cellar: :any, arm64_sequoia:     "051409983598aa28efd5f9ca4e7341c5e164c02456b88b82727952831cbda191"
+    sha256 cellar: :any, arm64_linux:       "f32eebdcc2736a854e8b9cb8d7c18227bd43b42c4e6d7071463014d72a81bea7"
+    sha256 cellar: :any, x86_64_linux:      "48c3216b5255c27441957dbf92ec029813777cef5e9ecaafa0f7d213696caab1"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh", "--with-openssl", "--with-tpm2", *std_configure_args

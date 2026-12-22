@@ -3,8 +3,8 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-3.7.tar.bz2"
-  sha256 "a04ba99fc8745f440fc77dbaca07da4d05cd8d4a96e6aafabdf5c57e3809867d"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.6.tar.bz2"
+  sha256 "5b618a09ac9b23f527c7f59d93a624fc2727a45f34510928b60781037265937e"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -13,11 +13,12 @@ class GraphTool < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "e37dcc50527415d4fc064896e416bfea7f6f23a39948fc5caae942898bc62d39"
-    sha256 arm64_sequoia: "bdd5e66d58ff1700ec0d68a28f1e837ede76dfdf04d326e2e2b3182ca4c9df59"
-    sha256 arm64_sonoma:  "d6f70f039946ea94daf2c12f0529205803484a238911265a159eba8b139d6648"
-    sha256 arm64_linux:   "07d8fa9927808548e9e1c3f0a3307033fad618119cd32bd03e6dd7c83c920ec9"
-    sha256 x86_64_linux:  "b5b3f727fbc6ba05e8ff6921b5ab67ca5c3c9cc1e89518ba0d8edcb35a90f2ed"
+    manifest_sha256 "686807b6e5e87f22ca077f693cb7eb6498212c2855dd5414d39dda73ecbd7ef7"
+    sha256 arm64_golden_gate: "f0d2bcd82c8ac040d08ce76552a5f0680e3cf1eed073af981fa477f93a0d1fc9"
+    sha256 arm64_tahoe:       "f1c9132ffdf63f7111e4270b03426fa862ddd32d1d7a4e37066e3d7a0624b9ef"
+    sha256 arm64_sequoia:     "f02acad23314d2bfb07338cb298e732bd9057a60dc19f34fb6c0a65949a59e50"
+    sha256 arm64_linux:       "f9fbf4f8db3e0302ca0d888f38de6e7c2ed8b8ab60bf279e80d8ac4087a73af1"
+    sha256 x86_64_linux:      "00677c82fdcbc7c7a4e1103399d557ce2659db6c9ce77bfa95ea41fa3694624b"
   end
 
   depends_on "cgal" => :build
@@ -26,24 +27,24 @@ class GraphTool < Formula
   depends_on "python-setuptools" => :build # for zstandard
 
   # only test optional graph drawing feature to reduce required runtime dependencies
-  depends_on "gtk+3" => :test
   depends_on "pygobject3" => :test
   depends_on "python-matplotlib" => :test
 
   depends_on "boost"
   depends_on "boost-python3"
+  depends_on "cairo"
   depends_on "cairomm"
   depends_on "gmp"
   depends_on "numpy" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "scipy" => :no_linkage
+  depends_on "xz"
   depends_on "zstd"
 
   uses_from_macos "expat", since: :sequoia
 
   on_macos do
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 2100
-    depends_on "cairo"
     depends_on "libomp"
     depends_on "libsigc++"
   end
@@ -66,8 +67,8 @@ class GraphTool < Formula
                 extra_packages: "zstandard"
 
   resource "zstandard" do
-    url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
-    sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
+    url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
+    sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
 
   def install
@@ -92,10 +93,11 @@ class GraphTool < Formula
     # > Enforce -O3. It makes a substantial difference, e.g. 12x speed improvement over -O2 in benchmarks.
     ENV.O3
 
+    boost_python = python3.basename.to_s.delete(".")
     args = %W[
       PYTHON=#{python3}
-      --with-python-module-path=#{prefix/Language::Python.site_packages(python3)}
-      --with-boost-python=boost_#{python3.basename.to_s.delete(".")}
+      --with-python-module-path=#{prefix}/#{Language::Python.site_packages(python3)}
+      --with-boost-python=boost_#{boost_python}
       --with-boost-libdir=#{formula_opt_lib("boost")}
       --with-boost-coroutine=boost_coroutine
       --disable-silent-rules
@@ -114,12 +116,15 @@ class GraphTool < Formula
         brew install gtk+3 py3cairo pygobject3 python-matplotlib
 
       If you want zstd decompression, you can use the bundled Python package, e.g.
-        export PYTHONPATH="#{opt_libexec/Language::Python.site_packages(python3)}"
+        export PYTHONPATH="#{opt_libexec}/#{Language::Python.site_packages(python3)}"
     EOS
   end
 
   test do
     (testpath/"test.py").write <<~PYTHON
+      import sys
+      # Importing Gtk initialises GDK, which aborts without a window server, so skip GTK+ drawing
+      sys.modules["gi.repository.Gtk"] = None
       import graph_tool.all as gt
       g = gt.Graph()
       v1 = g.add_vertex()
@@ -128,6 +133,6 @@ class GraphTool < Formula
       assert g.num_edges() == 1
       assert g.num_vertices() == 2
     PYTHON
-    refute_match "drawing will not work", shell_output("#{python3} test.py 2>&1")
+    refute_match(/Error importing (cairo|matplotlib)/, shell_output("#{python3} test.py 2>&1"))
   end
 end

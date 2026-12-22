@@ -1,23 +1,27 @@
 class Gotestwaf < Formula
   desc "Tool for API and OWASP attack simulation"
   homepage "https://lab.wallarm.com/test-your-waf-before-hackers/"
-  url "https://github.com/wallarm/gotestwaf/archive/refs/tags/v0.5.8.tar.gz"
-  sha256 "46e6cf3f07957aa58683447572cb9bd68c51aa684b3a5f84439f0f1cbd83621c"
+  url "https://github.com/wallarm/gotestwaf/archive/refs/tags/v0.5.11.tar.gz"
+  sha256 "4f80879d0e8e4fc81c98c720f3ee7352f4e50176dac84442124c92ea3a886027"
   license "MIT"
   head "https://github.com/wallarm/gotestwaf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fc87754a9989cda5d3ae5bc5c08b286956f457395b37b09d5523213060e84fcf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6b2f734f1ed87f7a69a4358c38d0d0041dcd4a8cfbdbd853752cf8663269c361"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6b2f734f1ed87f7a69a4358c38d0d0041dcd4a8cfbdbd853752cf8663269c361"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "6b2f734f1ed87f7a69a4358c38d0d0041dcd4a8cfbdbd853752cf8663269c361"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d9ba660878866bb9683bc9088c8d1b4dff7e8bc6e63a244b4197a02f214dc3e6"
-    sha256 cellar: :any_skip_relocation, ventura:       "d9ba660878866bb9683bc9088c8d1b4dff7e8bc6e63a244b4197a02f214dc3e6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2d70cda56e9eb2065923ad47c7598c87b01c5d18f46e69df22b59eff89fd76c2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ea85ed53e64ccd081738ee8b3e80b311128ffdd9ad44d284b956cfd1df8ce86f"
+    manifest_sha256 "4b8f3df54dcbc2448ce535d03272e6e1d6a3b721c7e91d223fc323f89a9f283e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33f76dee16655553540f43ac66859cc5f15eb3b817378dd2c06c5b302d45d007"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33f76dee16655553540f43ac66859cc5f15eb3b817378dd2c06c5b302d45d007"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33f76dee16655553540f43ac66859cc5f15eb3b817378dd2c06c5b302d45d007"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "56091edb73c266f609ac6f5f053a8c995fe9b6e6d03d899f3be801ab884ad7a5"
+    sha256 cellar: :any,                 x86_64_linux:      "6b92abd630763516312773a1cefa301e740a66df6d804d76d4b41b3d4c668b6e"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/wallarm/gotestwaf/internal/version.Version=#{version}"

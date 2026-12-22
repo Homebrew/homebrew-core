@@ -2,21 +2,27 @@ class Cosign < Formula
   desc "Container Signing"
   homepage "https://github.com/sigstore/cosign"
   url "https://github.com/sigstore/cosign.git",
-      tag:      "v3.1.3",
-      revision: "11926fa5bbbbde47e88fc006b625a17769b743b2"
+      tag:      "v3.1.7",
+      revision: "b885999ed48e497e2d8992e9bb89a3b69eedf687"
   license "Apache-2.0"
   head "https://github.com/sigstore/cosign.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0a945ba6dbde67cfc2a079b21e74875e2cbd3dcd46b190a64878fb7c08a84431"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0a945ba6dbde67cfc2a079b21e74875e2cbd3dcd46b190a64878fb7c08a84431"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0a945ba6dbde67cfc2a079b21e74875e2cbd3dcd46b190a64878fb7c08a84431"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0ad7d41284b44486c19adc12f96201c36638f5edcd73d07b5fa2385b38774d18"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1729b9ae1608e63f92786b59332ad0d2a58ee3eb719af943b354cf04381944eb"
-    sha256 cellar: :any,                 x86_64_linux:  "ec952c936a5a3c70afabbc9cd9be14385bca6b57063c1e195a359ed95945757a"
+    manifest_sha256 "77a2b6f6700673662c079c0c53a9193dbdf7f480f2cef727ef4f3d18fe178b4d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82361777346d6480c71a4bcb66a742f4035737f724652684b69fc17f2b80da53"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82361777346d6480c71a4bcb66a742f4035737f724652684b69fc17f2b80da53"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82361777346d6480c71a4bcb66a742f4035737f724652684b69fc17f2b80da53"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8d4528505f66ac8eacc185ec7e407fe9e27c7c5ea634a1998d880bb6b86bada9"
+    sha256 cellar: :any,                 x86_64_linux:      "45b2d189d29217db1e1e7d1abb167d573852740f3a3d6814f9db016b5768815c"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     pkg = "sigs.k8s.io/release-utils/version"

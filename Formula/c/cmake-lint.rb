@@ -8,14 +8,19 @@ class CmakeLint < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "37812acbfd761cf26c9e8f96c3a71a89d458b3e8973f3a9d5b97eb9757236871"
+    rebuild 2
+    manifest_sha256 "9e46420d47f03c2414c5acec8a28143e93d4fc78b6a94844614815c69658b8bc"
+    sha256 cellar: :any_skip_relocation, all: "ed77dd4088e262aed589c7e9cf52306935289dfe836d9d1e6f434ab3cdacb3e5"
   end
 
-  depends_on "python@3.14"
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15"
+
+  deny_network_access!
 
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   test do

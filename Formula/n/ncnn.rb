@@ -1,18 +1,19 @@
 class Ncnn < Formula
   desc "High-performance neural network inference framework"
   homepage "https://github.com/Tencent/ncnn"
-  url "https://github.com/Tencent/ncnn/archive/refs/tags/20260526.tar.gz"
-  sha256 "da1ade826bc22858a9fb87ae052789bbd614d042b3ec2c22e6544ca83db6bc04"
+  url "https://github.com/Tencent/ncnn/archive/refs/tags/20261020.tar.gz"
+  sha256 "968d8d8e65ccadc803322f8238736176e0f9c929fcf484895f58a63e6b227127"
   license "BSD-3-Clause"
-  revision 5
+  revision 1
   head "https://github.com/Tencent/ncnn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "f273f90de600dcdb743d864829d3661d920a5c857c6c06b6922f1848b932436f"
-    sha256 cellar: :any, arm64_sequoia: "d0e8d070276f2015dda656cc6b523d6520f79745e512ec9d5c932d657a00276a"
-    sha256 cellar: :any, arm64_sonoma:  "df92e9aa25d56103911c147d521dc1b0fe4cadfdd3a17ea09c506a9e92ee5f3a"
-    sha256               arm64_linux:   "26c65250954a7950cc67f6a919006f22b1041eed79ad83d88032b33e370835b3"
-    sha256               x86_64_linux:  "97cc5e2345c54d5e07fa684843247d7dc25cdd65dacce6de7d8489ccc9c1168c"
+    manifest_sha256 "9a589a9d212a3fcfb17fbdb4db0cd1c817c5e049face1bd8c4a81aa91703834f"
+    sha256 cellar: :any, arm64_golden_gate: "4340fa41e3aa5e50effe215df7d8dbc4e3464f492545dc928c5c9ad8e9f1898b"
+    sha256 cellar: :any, arm64_tahoe:       "dde55697e63eb31083760a5733e5883895c9ba3709d77ae0127226df24f33c0a"
+    sha256 cellar: :any, arm64_sequoia:     "a195c8a2a0392b4617d0bb77704873ff5bd2c2032d55c80dc3a764ac6a21a860"
+    sha256               arm64_linux:       "4f80ac73b1fe1ac22e4b22feace976f161f827aebcda8cc3609916c39b28305c"
+    sha256               x86_64_linux:      "b577d2c5f31d3d82d0b19e2621f3df6a4b4eb99a89d809c24cb342a624da320e"
   end
 
   depends_on "cmake" => :build
@@ -29,6 +30,8 @@ class Ncnn < Formula
   on_linux do
     depends_on "vulkan-tools" => :test
   end
+
+  deny_network_access!
 
   def install
     # fix `libabsl_log_internal_check_op.so.2301.0.0: error adding symbols: DSO missing from command line` error
@@ -50,7 +53,7 @@ class Ncnn < Formula
     if OS.mac?
       args += %W[
         -DVulkan_INCLUDE_DIR=#{formula_opt_include("molten-vk")}
-        -DVulkan_LIBRARY=#{formula_opt_lib("molten-vk")/shared_library("libMoltenVK")}
+        -DVulkan_LIBRARY=#{formula_opt_lib("molten-vk")}/#{shared_library("libMoltenVK")}
       ]
 
       # Apple Clang 16 crashes compiling AVX-VNNI(-INT8) and AVX-512(BF16/FP16) intrinsics.

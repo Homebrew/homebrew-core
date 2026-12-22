@@ -1,8 +1,8 @@
 class Mongocli < Formula
   desc "MongoDB CLI enables you to manage your MongoDB in the Cloud"
   homepage "https://www.mongodb.com/docs/mongocli/current/"
-  url "https://github.com/mongodb/mongodb-cli/archive/refs/tags/mongocli/v2.0.7.tar.gz"
-  sha256 "39060cf7b67650963b45e7e8f5bb3ba1b91187adf4bf779bb88fd4d43782f71e"
+  url "https://github.com/mongodb/mongodb-cli/archive/refs/tags/v2.0.13.tar.gz"
+  sha256 "ae7962540de408299dd45eaad743595e7a31f71203a4bc41a344c1b052cfada3"
   license "Apache-2.0"
   head "https://github.com/mongodb/mongodb-cli.git", branch: "main"
 
@@ -12,15 +12,21 @@ class Mongocli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1f35ee0b5565c50098d5153c9ab3fdaeae8e5980b9c3c247218c232e130e507"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c69443a3dee4214f6c7f4df6389658dc3559454f692ad9816e59309fd9bc50bb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "772f76e5ff26d57ae8560413ce8164339f0189f91b22685bf9b6498590932af4"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1ec225fe62b327fc3ba91969ebbf1b5a84b568070e5152b2f657b5cc2f39c192"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4c34d8f7f035603070b116f1bbc8067ea3a389a0ef8a57662774dd1c0cb98780"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "dea1584b44fa20fd97342d27690b9e0361fb0b05d9be4f85f864b9502465b592"
+    manifest_sha256 "1af6984e645f2ee8e61b25607987d5c07d69945a31626d38e0f5753f1f1ee67f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b96148da60b87865baa3d3d09dc6d89c11a1f904057122ffe849d209a0f6a9c5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27edf34ec51abbcf6a86daac4cf7d49b82d718e024da8c8888abf6a0725d60ed"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5444cae5c906a434a3297158dd687756386eb96c4e87d398fb98ce1ada5734c3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "854e3a7d980c520d8e12e441bd205e5ef9c310e785a93afb4007c8aea4281bdc"
+    sha256 cellar: :any,                 x86_64_linux:      "35981970677b98cb33f5b110ffd84aec2626453fb432ade6cfc7cf8a03748902"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     with_env(

@@ -1,22 +1,24 @@
 class Xlsxio < Formula
   desc "C library for reading values from and writing values to .xlsx files"
   homepage "https://github.com/brechtsanders/xlsxio"
-  url "https://github.com/brechtsanders/xlsxio/archive/refs/tags/0.2.36.tar.gz"
-  sha256 "80d3df95a7a108a41f83f0ce4c6706873fd2afafd92424fcccea475a8acbd044"
+  url "https://github.com/brechtsanders/xlsxio/archive/refs/tags/0.2.39.tar.gz"
+  sha256 "bf62dd1b715df488919dfa63a225bb028ef2584ec456baff8856cd4049a7ffa5"
   license "MIT"
   head "https://github.com/brechtsanders/xlsxio.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "5dcc3ae7f8963c3ee9f56bb2117d666d089e40b801edd882f77d5281ca5c7001"
-    sha256 cellar: :any,                 arm64_sequoia: "9181031f8b1370139f5cd5c40698ad29e63d2e907181385c237be46c6a7789e6"
-    sha256 cellar: :any,                 arm64_sonoma:  "309fd1194f2edab285b7e492816f61e8fbb342c5ccade5d2613220f6118d48a0"
-    sha256 cellar: :any,                 sonoma:        "20a7d4de3d612257ef01593a42db2609dedb3a6e883b65f7cf7b49019bbc9341"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bed81fdea13430eae538e69af3e1d984e0a275b71aaacf904abf8f8a1d810dd2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7a8fe52036112b2ed8497ea996965894e3be4eab10c17dbcf106ff46a0f116a0"
+    manifest_sha256 "5ae39e3260693228fe9cef26c45c669cbca894e2b0bb1ff788f679f1a599395e"
+    sha256 cellar: :any, arm64_golden_gate: "1921f028c338c9628a5a7b8626acf0505298b5786637c4cd1e4dd47b7c57b3f4"
+    sha256 cellar: :any, arm64_tahoe:       "160842937531c76ee0ff20dd83512e58013b42e1103411d3b82e1e309c139dc6"
+    sha256 cellar: :any, arm64_sequoia:     "2434494f29f8f1e3f1a6f023b2445c678a7fc9f6d5a0fa0b07571882b90f64ba"
+    sha256 cellar: :any, arm64_linux:       "e68ee565499cefd28a02d97583cf6654e1ab5d4e0257ffa124c3405fc037445a"
+    sha256 cellar: :any, x86_64_linux:      "94899cbcab1ffd122ee00c53d0e6a0928c5e1f7ec7e55257a1006013e9b2ba2e"
   end
 
   depends_on "libzip"
   uses_from_macos "expat"
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}", "V=1", "WITH_LIBZIP=1"

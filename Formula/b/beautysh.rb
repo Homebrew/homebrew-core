@@ -8,10 +8,12 @@ class Beautysh < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "14ac5b6157587a1693d8a7b88164f5182406948ddbf8c3a4a5e8291305ef38ae"
+    rebuild 1
+    manifest_sha256 "a47b0ba6a50f2a46713cd4b55aace89a0e641e848b6b00f80c53acffbed90b51"
+    sha256 cellar: :any_skip_relocation, all: "bd087a1c69b02c1665640295280af9881b6b0fddbf8fe27408846552c1702988"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "colorama" do
     url "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz"
@@ -22,6 +24,8 @@ class Beautysh < Formula
     url "https://files.pythonhosted.org/packages/88/3a/a61d9a1f319a186b05d14df17daea42fcddea63c213bcd61a929fb3a6796/editorconfig-0.17.1.tar.gz"
     sha256 "23c08b00e8e08cc3adcddb825251c497478df1dada6aefeb01e626ad37303745"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -2,8 +2,8 @@ class Tailscale < Formula
   desc "Easiest, most secure way to use WireGuard and 2FA"
   homepage "https://tailscale.com"
   url "https://github.com/tailscale/tailscale.git",
-      tag:      "v1.102.3",
-      revision: "53a0d659afa51835dd7a9283873cca44261454f8"
+      tag:      "v1.106.7",
+      revision: "d2641f8fb86254fe12d145ff57e6846603ef0257"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,24 +13,32 @@ class Tailscale < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "05df4570550a22685b8c237c90efd53313fb72d27277f530fae15841d05ea15b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca9c36e9c17ec9f098447e6957ed1862fe12f4c727dc7dccc460106f286bc087"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "46c67806a1fadef72641f73e214419fbe9589aa96952a7d99d42f0b4393ae23b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "30d20988a55dd0afb46fb6e4fa2f64d0885ba6f07d2506872435c40881037aad"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "719be1169e342f835aaccdc3fc020c7ab7abf4590f43d4081a027b64d59a4888"
-    sha256 cellar: :any,                 x86_64_linux:  "cdf2399665e752c51c1010db0618fa034643bc2b2c49e7dc0eeee10728b8add8"
+    manifest_sha256 "9b5ca1293fd9fdc63ec8d4f52adf4f21f781b1b14f6e77b3c6c75ac1e7159100"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4adb294560d845e9885dae9e132056e641f254e2301ada556da110446152c647"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95fc034974089609b651537758bde0874a4afe3b397352aaa89cd2c400c3d51b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b52ac0f4713fe7d1c95e6d3528cc366194989803a58f794715c3507650aafec9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e9da863683e39aae60e19d6227ce27a328de82c6ef4e22329adcd237324e0f6d"
+    sha256 cellar: :any,                 x86_64_linux:      "a150c534c4e5eb35227e05c88025de1e837609071b6a4b89a6ab542ce8db3ecd"
   end
 
   depends_on "go" => :build
 
-  conflicts_with cask: "tailscale-app"
+  # `test do` block runs tailscaled, which attempts network connections
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     vars = Utils.safe_popen_read("./build_dist.sh", "shellvars")
+    long_version = vars.match(/VERSION_LONG="(.*)"/)[1]
+    short_version = vars.match(/VERSION_SHORT="(.*)"/)[1]
+    git_hash = vars.match(/VERSION_GIT_HASH="(.*)"/)[1]
     ldflags = %W[
-      -X tailscale.com/version.longStamp=#{vars.match(/VERSION_LONG="(.*)"/)[1]}
-      -X tailscale.com/version.shortStamp=#{vars.match(/VERSION_SHORT="(.*)"/)[1]}
-      -X tailscale.com/version.gitCommitStamp=#{vars.match(/VERSION_GIT_HASH="(.*)"/)[1]}
+      -X tailscale.com/version.longStamp=#{long_version}
+      -X tailscale.com/version.shortStamp=#{short_version}
+      -X tailscale.com/version.gitCommitStamp=#{git_hash}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/tailscale"
     system "go", "build", *std_go_args(ldflags:, output: bin/"tailscaled"), "./cmd/tailscaled"

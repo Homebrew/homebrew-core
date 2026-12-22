@@ -1,20 +1,20 @@
 class GnomePapers < Formula
   desc "Document viewer for PDF and other document formats aimed at the GNOME desktop"
   homepage "https://apps.gnome.org/Papers/"
-  url "https://download.gnome.org/sources/papers/50/papers-50.2.tar.xz"
-  sha256 "ae1bdcf1cd47cb50c9d84765784607f81c72df17dd6e6ad933fea14173d2b9f4"
+  url "https://download.gnome.org/sources/papers/51/papers-51.1.tar.xz"
+  sha256 "ac0db229883b3d2aacbbda1700dc12aa69716664df201120926096f066e4796b"
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "3f7bb27f681c69012d108287647ae77c02ad7b56be6d60477aa70f39bc4d0486"
-    sha256 arm64_sequoia: "0a7eb9f5d98d177e80765e227713aea126a80f02864e27e72776dbba9c3fc046"
-    sha256 arm64_sonoma:  "feb32fc65382b39775ee259b439866b6d04715d216a334c4de2a9206b5a87b11"
-    sha256 sonoma:        "b02a90873c3167c99796f386f3db964fc49a214271dc599ed2fe44d2cdde2cff"
-    sha256 arm64_linux:   "24661722391d382acff3ae510a5f18cddff50e849fa97bdd5ee142cf483fae90"
-    sha256 x86_64_linux:  "290f60f324b8222008683b05d02dc55495f0f76f04c3394ffe58b635e4a0a3b8"
+    manifest_sha256 "d3e6c3ba6ea0edf2b890a2e6acbcef2fc3f61f73e7e0c834014fc8957d829a4d"
+    sha256 arm64_golden_gate: "6f8be0e1cbcfd5137b4cdd00cae89547cb21740fc901d9588ad6f9ecf95e9c3b"
+    sha256 arm64_tahoe:       "da53f4399ec5f490911694b5f646260278de69c9ff81499fca84a905409bdc56"
+    sha256 arm64_sequoia:     "1bed9b320e5861ce1ef07297ba84648f358706a8afcd46381da9d7e4197eebd3"
+    sha256 arm64_linux:       "38091300352e41102547f22d85518e7e3975a777627a58767e9f1ff119b7c7ee"
+    sha256 x86_64_linux:      "c0f9bc83b5c0d628769b0ba1bee476390928c69ae0f6c004582186afcb344457"
   end
 
+  depends_on "appstream" => :build
   depends_on "blueprint-compiler" => :build
   depends_on "desktop-file-utils" => :build
   depends_on "gettext" => :build # for msgfmt
@@ -23,7 +23,6 @@ class GnomePapers < Formula
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
-  depends_on "python@3.14" => :build # For blueprint-compiler
   depends_on "rust" => :build
 
   depends_on "adwaita-icon-theme"
@@ -43,9 +42,16 @@ class GnomePapers < Formula
   depends_on "pango"
   depends_on "poppler"
 
+  uses_from_macos "python" => :build
+
   on_macos do
     depends_on "gettext"
     depends_on "harfbuzz"
+  end
+
+  resource "test-pdf", :test do
+    url "https://gitlab.freedesktop.org/poppler/test/-/raw/1aca8a13eeaa37403f9330febcb4745affcfd139/tests/text.pdf"
+    sha256 "9fac4cf9ac688f067ee38ddddcf9f237d4f6adf29601672e4ef1765c63997880"
   end
 
   def install
@@ -89,42 +95,37 @@ class GnomePapers < Formula
   end
 
   test do
-    resource "test-pdf" do
-      url "https://gitlab.freedesktop.org/poppler/test/-/raw/1aca8a13eeaa37403f9330febcb4745affcfd139/tests/text.pdf"
-      sha256 "9fac4cf9ac688f067ee38ddddcf9f237d4f6adf29601672e4ef1765c63997880"
-    end
-
     resource("test-pdf").stage testpath
     (testpath/"test.c").write <<~C
+      #include <fcntl.h>
       #include <glib.h>
       #define I_KNOW_THE_PAPERS_LIBS_ARE_UNSTABLE_AND_HAVE_TALKED_WITH_THE_AUTHORS
       #include <papers-document.h>
       #include <papers-view.h>
 
       int main(void) {
-        g_autoptr(GFile) file = NULL;
+        g_autoptr(GError) error = NULL;
         g_autoptr(PpsJob) job = NULL;
         g_autoptr(PpsDocument) document = NULL;
         g_autoptr(PpsPage) page = NULL;
-        g_autofree gchar *uri = NULL;
-        const gchar *file_path = "text.pdf";
+        int fd;
         gint n_pages;
         gboolean has_backend;
 
         has_backend = pps_init();
         g_assert_true(has_backend);
 
-        file = g_file_new_for_path(file_path);
-        g_assert_nonnull(file);
-
-        uri = g_file_get_uri(file);
-        g_assert_nonnull(uri);
+        fd = open("text.pdf", O_RDONLY);
+        g_assert_cmpint(fd, !=, -1);
 
         job = pps_job_load_new();
         g_assert_nonnull(job);
 
-        pps_job_load_set_uri(PPS_JOB_LOAD(job), uri);
+        /* Pass the MIME type explicitly; sniffing it needs a MIME database or LaunchServices */
+        pps_job_load_take_fd(PPS_JOB_LOAD(job), fd, "application/pdf");
         pps_job_run(job);
+        pps_job_is_succeeded(job, &error);
+        g_assert_no_error(error);
 
         document = pps_job_load_get_loaded_document(PPS_JOB_LOAD(job));
         g_assert_nonnull(document);

@@ -3,24 +3,27 @@ class RobotFrameworkRobocop < Formula
 
   desc "Static code analysis tool (linter) and code formatter for Robot Framework"
   homepage "https://robocop.dev"
-  url "https://files.pythonhosted.org/packages/17/dc/96ab338c9f701ae26309943d92e77a4762feb2f8030c676e3caa8fa0be8b/robotframework_robocop-9.0.0.tar.gz"
-  sha256 "c176337e235a3ebf563bf7c064d6c2f890366133f8beccedf62152c2cb1a6009"
+  url "https://files.pythonhosted.org/packages/40/fa/f52808896a677fb803c209da1d13690d7c7427322d7f7a13e4a75ccb6261/robotframework_robocop-9.5.1.tar.gz"
+  sha256 "339e2ec04532bb3df6be8da9daa2f0be658392ee387f9389567c8149aa486ff4"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b11fe41aaacc9ea88c8b04745143a738c9be95270a3292f00bfd75c1e4726bea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "195774bd8bb8d649acab3afe19bdc6f56e0e6e640c449b84dfd9c6f026b6ea4f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7023d91c06a214d988b3faed7d7cf4b1cea9e0de6c0f5de5cd8bdb30513d2601"
-    sha256 cellar: :any,                 arm64_linux:   "d1a90238ebc681d4e31e91264ebd1ff4f6ee914402fdd5c425137116545ea4b5"
-    sha256 cellar: :any,                 x86_64_linux:  "da514cb7f8273e40147b3c076b9804785e721fa267292fd071657e5ba609a1e5"
+    manifest_sha256 "95e5f0dca5e03709c6702b2d08edb421ffdf30b57da2aec7a776e8fa11b67d1a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1042ae14f5e920c6b6564f17f58f5438b399ca4da671505724465b6815fcf644"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4fb02a82d4213c279d8999654335f8ba12238b9ec5d46a01e76b4d6662ae0180"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc0a43cb135cb72b605939a1fa036cb9f7005d9954c078b0ba18566670e0a87b"
+    sha256 cellar: :any,                 arm64_linux:       "d1e9277340ee21231b07f4222a4457be03e82807b0922227a2fa9d8f189d0048"
+    sha256 cellar: :any,                 x86_64_linux:      "bb640c934db1a67d74db32ced8379f7a68256a397c2fec7146e64bf92f3d7f4f"
   end
 
-  depends_on "python@3.14"
+  depends_on "pydantic" => :no_linkage
+  depends_on "python@3.15"
+
+  pypi_packages exclude_packages: "pydantic"
 
   resource "annotated-doc" do
-    url "https://files.pythonhosted.org/packages/5a/8e/38aa427ed5402449e226975b649c5dc73ccadfefeb95e6aecb8f8ea4b6b6/annotated_doc-0.0.5.tar.gz"
-    sha256 "c7e58ce09192557605d8bbd92836d7e1d520ac9580096042c0bfd197efacf1bb"
+    url "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz"
+    sha256 "0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5"
   end
 
   resource "jinja2" do
@@ -29,13 +32,13 @@ class RobotFrameworkRobocop < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz"
-    sha256 "04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49"
+    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
+    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
   resource "mdurl" do
@@ -44,8 +47,8 @@ class RobotFrameworkRobocop < Formula
   end
 
   resource "msgpack" do
-    url "https://files.pythonhosted.org/packages/6d/44/ea2100ec54d30c46ee9dba10a3bfb79b655e96c6df237238a3234c75869b/msgpack-1.2.2.tar.gz"
-    sha256 "9eb0b0e602064527a045ea28c4f174ed69383587e29cebe28947e3b84106eb2a"
+    url "https://files.pythonhosted.org/packages/cc/52/1ec7ead2c7528bf3d1db73e886fa4df10f9e6f0eb7854a448b7090cfcef7/msgpack-1.2.4.tar.gz"
+    sha256 "475c44e12f2a5de766a8448783f149c9b33f3f49b88953c6cd739a77d93c732c"
   end
 
   resource "pathspec" do
@@ -54,18 +57,13 @@ class RobotFrameworkRobocop < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/69/b7/802a56eca9f2fac455b8bab5375a2647b0f0e14a2cd63ef077de3c4a7658/platformdirs-4.11.7.tar.gz"
-    sha256 "4f41487eeeeeb07f3a6625e61d9bc0ae6809f92d3386dbd74392fbb76108104d"
+    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
+    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
   end
 
   resource "pygments" do
     url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
-  end
-
-  resource "pytz" do
-    url "https://files.pythonhosted.org/packages/fb/48/fb042503b6ca6cd271261dc559fd6432f7d8c713153e9ec5c591af4dfc1c/pytz-2026.3.post1.tar.gz"
-    sha256 "2211d3fcf9a797d3405cac96ac7f61d80e6a644f72a3309607282fe8a2010c5d"
   end
 
   resource "rich" do
@@ -74,8 +72,8 @@ class RobotFrameworkRobocop < Formula
   end
 
   resource "robotframework" do
-    url "https://files.pythonhosted.org/packages/19/f3/ad51daf85d95848831601851598640f951a47a9f9de88039235cf58c5bb9/robotframework-7.4.2.tar.gz"
-    sha256 "1c934e7f43600de407860cd2bd2fdc41adad4a4a785d8b46b1ed485fdc0f6c9f"
+    url "https://files.pythonhosted.org/packages/99/82/c7e3f8acb173c63e17cbdffdadf95a55520c0139cc548ce9ac963424361b/robotframework-7.5.1.tar.gz"
+    sha256 "00f63dc7b0477a137f8a9c1f2e14db8084a4d187a76f3fec6c2567875c32b932"
   end
 
   resource "shellingham" do
@@ -89,14 +87,11 @@ class RobotFrameworkRobocop < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/16/f7/57713ba479fd405eb76de31404b2c744c289e336b2d999511ebf51e496f7/typer-0.27.2.tar.gz"
-    sha256 "269b7eb9d3c202ca84b4bc9618cb04ebb43d3d4d1e567e4c768607232c05f945"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
-  resource "typing-extensions" do
-    url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
-    sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
-  end
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

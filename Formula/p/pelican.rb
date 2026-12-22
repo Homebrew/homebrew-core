@@ -6,25 +6,26 @@ class Pelican < Formula
   url "https://files.pythonhosted.org/packages/c4/8d/da26b77f0d9827d341bdedea357ccb5670717e3a9b4142e3e44c7f34db44/pelican-4.12.0.tar.gz"
   sha256 "3983b5d2dc84c7bdf967154359077a2b78c0bbd2f7dcc55292133a7779609458"
   license "AGPL-3.0-or-later"
-  revision 1
+  revision 2
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "575a26128b8a21c976fd9726c5a00596fcaa13541aaede1423f7955df0a77be0"
-    sha256 cellar: :any,                 arm64_sequoia: "8a2de8dac1d853cb45c6506f3047f3c28a4d534c3537265702802f044ae37e52"
-    sha256 cellar: :any,                 arm64_sonoma:  "12bcfb7eaeff51b9815f3e92339b5f5bcebb4fa608e7f56e22803b6d5dd8cb95"
-    sha256 cellar: :any,                 sonoma:        "73bcfc23553b0ff495be0418a87b8c445cae1a3495470b0c2f1cc1145d8e7433"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b3c168ff276f6d90bedb0f4b71f096d2a9e452988d9123009b208bc3d64c30ac"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "340a351673764f9a8b95436827415b0372cac78fd70b6048c001ee6d1dc47dbb"
+    rebuild 1
+    manifest_sha256 "f4cb0234c4571fddfb26eaafe4ae71c1793771bd11475a38dd7f93272de59b07"
+    sha256 cellar: :any, arm64_golden_gate: "e4d4b234a114e63ac7918f18c23c817c9a6061f3ed342b4ff162e68ecdc23d5b"
+    sha256 cellar: :any, arm64_tahoe:       "2b256eeecbffe79c2402b59de863d0fc6aea32c53e4aa3b24e9ef9dbce3a7d04"
+    sha256 cellar: :any, arm64_sequoia:     "d68daee02086b1576fd7c06e5638dd420109def37f5fba8817e153251c9dcaca"
+    sha256 cellar: :any, arm64_linux:       "0a6e032b84fa365d5879ab943feef2c9cbf7b3be8c52403e77abc199f6a810da"
+    sha256 cellar: :any, x86_64_linux:      "94079716f3a461d29022ffecd7c44458897709d21290d5527b216b88d04c0905"
   end
 
   depends_on "rust" => :build # for `watchfiles`
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages package_name: "pelican[markdown]"
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/19/14/2c5dd9f512b66549ae92767a9c7b330ae88e1932ca57876909410251fe13/anyio-4.13.0.tar.gz"
-    sha256 "334b70e641fd2221c1505b3890c69882fe4a2df910cba14d97019b90b24439dc"
+    url "https://files.pythonhosted.org/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz"
+    sha256 "9f28306018cbd6d329e64a36d58256edff76dd996fe423bc957326e578b82a94"
   end
 
   resource "blinker" do
@@ -33,8 +34,8 @@ class Pelican < Formula
   end
 
   resource "docutils" do
-    url "https://files.pythonhosted.org/packages/ae/b6/03bb70946330e88ffec97aefd3ea75ba575cb2e762061e0e62a213befee8/docutils-0.22.4.tar.gz"
-    sha256 "4db53b1fde9abecbb74d91230d32ab626d94f6badfc575d6db9194a49df29968"
+    url "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
+    sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
   end
 
   resource "feedgenerator" do
@@ -43,8 +44,8 @@ class Pelican < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/82/77/7b3966d0b9d1d31a36ddf1746926a11dface89a83409bf1483f0237aa758/idna-3.15.tar.gz"
-    sha256 "ca962446ea538f7092a95e057da437618e886f4d349216d2b1e294abfdb65fdc"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "jinja2" do
@@ -53,8 +54,8 @@ class Pelican < Formula
   end
 
   resource "markdown" do
-    url "https://files.pythonhosted.org/packages/2b/f4/69fa6ed85ae003c2378ffa8f6d2e3234662abd02c10d216c0ba96081a238/markdown-3.10.2.tar.gz"
-    sha256 "994d51325d25ad8aa7ce4ebaec003febcce822c3f8c911e3b17c52f7f589f950"
+    url "https://files.pythonhosted.org/packages/f8/4f/700155c8c20d9e655dd0732b5fc3c7614f291b9148da271d7388e50bf774/markdown-3.11.tar.gz"
+    sha256 "180224db6aed87ba9ce1f2781ebcd5826253de8ff637112090e24b84502bbf9f"
   end
 
   resource "markdown-it-py" do
@@ -63,8 +64,8 @@ class Pelican < Formula
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
   resource "mdurl" do
@@ -103,9 +104,11 @@ class Pelican < Formula
   end
 
   resource "watchfiles" do
-    url "https://files.pythonhosted.org/packages/cd/41/5e1a4bb12aac5f1493fa1bdc11154eca3b258ca4eba65d39c473fe19d8e9/watchfiles-1.2.0.tar.gz"
-    sha256 "c995fba777f1ea992f090f9236e9284cf7a5d1a0130dd5a3d82c598cacd76838"
+    url "https://files.pythonhosted.org/packages/b3/68/e6aa0b77d217b31f8f486ec0cdfe5e00e6e38dc0be657e7d85819b9faf0a/watchfiles-1.3.0.tar.gz"
+    sha256 "99aee4a07847c06820765fd7b1b49ceac4f3f711ccb7d104655a33231de1c207"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -1,21 +1,28 @@
 class Rustypaste < Formula
   desc "Minimal file upload/pastebin service"
   homepage "https://blog.orhun.dev/blazingly-fast-file-sharing"
-  url "https://github.com/orhun/rustypaste/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "53db137b8429f44d9bf700063fc42f1047460a60713cac801a5983946facb13f"
+  url "https://github.com/orhun/rustypaste/archive/refs/tags/v0.18.2.tar.gz"
+  sha256 "9468d87e536a7557612470f448d06fb6393e21eaa464eea0c9871cae0dae4879"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/orhun/rustypaste.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "802cb98ad814a3984f98b38a3306706b63ae590cf87d006f1253dbbb1e33faab"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7badde7285cb1b6ecf3a0677abb0a547af134f2104c0a99598f76a9a7f7cd1a5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8a65131e6263546728bd2e131e058037b5e91dad4b4de73e9b53e85623689c0f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9ad50f05f9144817f6a19eed5ea26594c957621675ee582b8c4a91c3f09bc004"
-    sha256 cellar: :any,                 arm64_linux:   "17c58ce436361c03b05ec4d85205e4de8e2919203287321ebfb015c65a9eb83a"
-    sha256 cellar: :any,                 x86_64_linux:  "a9cc542716155d55681257e8edde37e17d38101a99c5d9570a303fe19fc37038"
+    manifest_sha256 "f9d3048a1feaca96b573c41f9eafb52c0a05f23fd388cc9e978752ae27884750"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "07a58da0969fc70bf6740d01e0ac99cdb3a2edc28b5d3f4a6fa0e17e5537f380"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "894b9f70062db6f951237f209dfcb0cdbf0fb3302e02d1553707cc18d51816b4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c31ce043892b721d24102da4973f3785873c478c2f21b4ca9f5b98b23627ac54"
+    sha256 cellar: :any,                 arm64_linux:       "80043e22b5b1d0567450be05e23b711ccf69935188bfb4373c47139379cbb3ee"
+    sha256 cellar: :any,                 x86_64_linux:      "95ae2674cd3497991c45c867ed61ff52bfd9b75955930057a53f941f6b29ef7c"
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

@@ -1,10 +1,10 @@
 class Xz < Formula
   desc "General-purpose data compression with high compression ratio"
   homepage "https://tukaani.org/xz/"
-  url "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz"
-  mirror "https://downloads.sourceforge.net/project/lzmautils/xz-5.8.3.tar.gz"
-  mirror "http://downloads.sourceforge.net/project/lzmautils/xz-5.8.3.tar.gz"
-  sha256 "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
+  url "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.gz"
+  mirror "https://downloads.sourceforge.net/project/lzmautils/xz-5.8.5.tar.gz"
+  mirror "http://downloads.sourceforge.net/project/lzmautils/xz-5.8.5.tar.gz"
+  sha256 "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789"
   license all_of: [
     "0BSD",
     "GPL-2.0-or-later",
@@ -13,14 +13,12 @@ class Xz < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "55c891f5d47142fe923c87df0e3343d7ef2bc7d368c67892b4ad2c80e53069d5"
-    sha256 cellar: :any,                 arm64_sequoia: "c4be907ac8459f8b3e764c06287cc88b79c1d5c16a2db1c0335e1facf4fd4dbe"
-    sha256 cellar: :any,                 arm64_sonoma:  "0a6e40dbeea3358a1277f347ef9b892070096a79a81cda90edfedbfe721c4ba3"
-    sha256 cellar: :any,                 tahoe:         "df5011c2bf8ce426cd62fcd0b849268511cfdbf71331f7eaa07bf790bcf93a0f"
-    sha256 cellar: :any,                 sequoia:       "be9bd234f1e9ec28b25cd8ce0850ea841751cd337dffd6f104432c57cdc32c78"
-    sha256 cellar: :any,                 sonoma:        "fcd2df6962b5b94ef14232d02df71ee0b329482c2d8478942e07287f016ebe73"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "18d983dde14681d8403f46f7fc1a5b743b98b0fa84e3cf4b07153709847a71f9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "61032fd340234974371a87c9908c998d9a52bebdf056b83e629ebf7aa038840f"
+    manifest_sha256 "c483ef0168b0dd53c7252e67b0ba8a56bbea6b4a63b42d8263c2d1c9c627c91f"
+    sha256 cellar: :any, arm64_golden_gate: "39fe47cad9e769942d14213adb4a58823a6b71670563a2a4b3d1434f315e222f"
+    sha256 cellar: :any, arm64_tahoe:       "58830f1135725271937d2a70246d6dfc63dc87212a55d0722709798f9a12686a"
+    sha256 cellar: :any, arm64_sequoia:     "b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd"
+    sha256 cellar: :any, arm64_linux:       "261e036ddd1634931d5fb0bc3a4a14b761c0e65e34afae711940f9fa58277cfe"
+    sha256 cellar: :any, x86_64_linux:      "60fa9e09e59eef224c09287035db7e09c36820b8bf876cf4d6ac8657541de4e3"
   end
 
   deny_network_access!

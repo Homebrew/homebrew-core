@@ -1,10 +1,17 @@
 class Rustpython < Formula
   desc "Python Interpreter written in Rust"
   homepage "https://rustpython.github.io"
-  url "https://github.com/RustPython/RustPython/archive/refs/tags/0.5.0.tar.gz"
-  sha256 "6fa2bfd6d3a6c0ecb2aae216552ba24ad263546198c8a7b0c03c8111b6389d9c"
   license "MIT"
   head "https://github.com/RustPython/RustPython.git", branch: "main"
+
+  stable do
+    url "https://github.com/RustPython/RustPython/archive/refs/tags/0.6.0.tar.gz"
+    sha256 "bf290cf7a70f813758819d895868b2b49b9edea1f10de3524df2cae1f2d58a4d"
+
+    # Backport the SQLite converter fix. The upstream test hunk needs newer tests.
+    # https://github.com/RustPython/RustPython/pull/9443
+    patch :DATA
+  end
 
   livecheck do
     url :stable
@@ -12,29 +19,88 @@ class Rustpython < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a5c86e8851fd6fe9d48ff14a3a2a21ce70df5b6c8e10578801d92dcefb57c8f1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "507eb7aee8187bc1c145af2740f35283c6c171d4fe99c847ba465f3d884376f2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bc8c185cc3e0f3e06891ce0feb0f92551fc9262c3575cf9283711af7bb8885c7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "73d601ed328462e95ac1c711b1b1b9cc4c3b901777e47e842c9873c2bab39e62"
-    sha256                               arm64_linux:   "18d1505421182ac5bf45b0fac1a84e9f78f2c8d9a8c3f1707bcb99ff1c090ff7"
-    sha256                               x86_64_linux:  "9608e34be5adb1e39746c6f02e22b229ab8391bb56cd6b1739c21902059e83de"
+    rebuild 1
+    manifest_sha256 "5b09afad4b4718fe9b57e4efe423dab22d8a255bb34cd687b3d05c522a6fc7cb"
+    sha256 cellar: :any, arm64_golden_gate: "32b96826e4b146eb8da9087b901abb0b3de402cfccdc715033caf8594bfb9225"
+    sha256 cellar: :any, arm64_tahoe:       "d7c23a21ed6d900fce850871007411de6f0b16616d2e4617fd96266b7b276bef"
+    sha256 cellar: :any, arm64_sequoia:     "2650563342d31ece6064c9483d2cb5600c9531b76f7579e9ab9592c97c17f50c"
+    sha256 cellar: :any, arm64_linux:       "3c35053b50fa0da6a9cf00645f73679f6da5815b79a21ffd7e062c9eca02f083"
+    sha256 cellar: :any, x86_64_linux:      "056a0156d032e513535752f5329884da65dd2b4a347205053dca018e462a3f1f"
   end
 
+  depends_on "pkgconf" => :build
   depends_on "rust" => :build
+  depends_on "sqlite"
 
   uses_from_macos "libffi"
 
-  def install
-    # Avoid references to Homebrew shims
-    inreplace "crates/vm/build.rs", "std::env::vars_os()",
-                                    'std::env::vars_os().filter(|(k, _)| k != "PATH" && k != "RUSTC_WRAPPER")'
+  deny_network_access!
 
-    system "cargo", "install", "--features=freeze-stdlib", *std_cargo_args
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
+    ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
+    system "cargo", "install", *std_cargo_args(features: %w[freeze-stdlib sqlite])
   end
 
   test do
     system bin/"rustpython", "-c", "print('Hello, RustPython!')"
     system bin/"rustpython", "-c", "import sys"
     system bin/"rustpython", "-m", "venv", "--without-pip", testpath/".venv"
+    system bin/"rustpython", "-c", <<~PYTHON
+      import sqlite3
+      conn = sqlite3.connect(":memory:", detect_types=sqlite3.PARSE_DECLTYPES)
+      assert conn.execute("SELECT 1").fetchone() == (1,)
+    PYTHON
   end
 end
+
+__END__
+diff --git a/crates/stdlib/src/_sqlite3.rs b/crates/stdlib/src/_sqlite3.rs
+index 0fc0454af..ca2b22c72 100644
+--- a/crates/stdlib/src/_sqlite3.rs
++++ b/crates/stdlib/src/_sqlite3.rs
+@@ -2529,22 +2529,31 @@ mod _sqlite3 {
+                 if detect_types & PARSE_COLNAMES != 0 {
+                     let col_name = st.column_name(i);
+                     let col_name = ptr_to_str(col_name, vm)?;
+-                    let col_name = col_name
+-                        .chars()
+-                        .skip_while(|&x| x != '[')
+-                        .skip(1)
+-                        .take_while(|&x| x != ']')
+-                        .flat_map(|x| x.to_uppercase())
+-                        .collect::<Box<str>>();
+-                    if let Some(converter) = converters().get_item_opt(&*col_name, vm)? {
++                    let mut start = None;
++                    let type_name = col_name.char_indices().find_map(|(index, ch)| match ch {
++                        '[' => {
++                            start = Some(index + 1);
++                            None
++                        }
++                        ']' => start.map(|start| &col_name[start..index]),
++                        _ => None,
++                    });
++                    if let Some(type_name) = type_name
++                        && let Some(converter) =
++                            converters().get_item_opt(&type_name.to_uppercase(), vm)?
++                    {
+                         cast_map.push(Some(converter));
+                         continue;
+                     }
+                 }
+                 if detect_types & PARSE_DECLTYPES != 0 {
+                     let decltype = st.column_decltype(i);
+-                    let decltype = ptr_to_str(decltype, vm)?;
+-                    if let Some(decltype) = decltype.split_terminator(&[' ', '(']).next() {
++                    // Expressions and columns without a declared type return NULL.
++                    if !decltype.is_null()
++                        && let Some(decltype) = ptr_to_str(decltype, vm)?
++                            .split_terminator(&[' ', '('])
++                            .next()
++                    {
+                         let decltype = decltype.to_uppercase();
+                         if let Some(converter) = converters().get_item_opt(&decltype, vm)? {
+                             cast_map.push(Some(converter));

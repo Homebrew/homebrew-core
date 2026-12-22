@@ -1,21 +1,29 @@
 class Shfmt < Formula
   desc "Autoformat shell script source code"
   homepage "https://github.com/mvdan/sh"
-  url "https://github.com/mvdan/sh/archive/refs/tags/v3.14.0.tar.gz"
-  sha256 "f193c946e2882c4fa04935cd583f60e2cab60344209bd982a3a5933c4192aad8"
+  url "https://github.com/mvdan/sh/archive/refs/tags/v3.15.0.tar.gz"
+  sha256 "ca93e26f8270722b2185245238e32a83a605334f51f3f76384d7e3cb19410f35"
   license "BSD-3-Clause"
+  compatibility_version 1
   head "https://github.com/mvdan/sh.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "283f674d188041688dcbc89adede9ed3e1008075e59c1e8452c4620f2c101ac9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "283f674d188041688dcbc89adede9ed3e1008075e59c1e8452c4620f2c101ac9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "283f674d188041688dcbc89adede9ed3e1008075e59c1e8452c4620f2c101ac9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9e30e48ee6a087081a05cea304a4eff808a636d5d7240e98e0cf0e16427dae1a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "46934914e5b8696fa22d0c5046a01d1060ab4eb50a8fbb7bf0ed1e77b96954ca"
+    manifest_sha256 "fb958f698f541d43ba00e6ebcf08374ecbb8040df7d23d7b28b68dd1d42122de"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1abfd7c3ef781c10c5f1bb787105ddfdd2ffd3643b285b2ed6cde6a210326924"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1abfd7c3ef781c10c5f1bb787105ddfdd2ffd3643b285b2ed6cde6a210326924"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1abfd7c3ef781c10c5f1bb787105ddfdd2ffd3643b285b2ed6cde6a210326924"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c66785c34670621e51edda28c5943c95fa441200adefcd048429597f82726843"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "52ad862164ace81ad756ba6cf326f2b691945e414135e694f1f1b33323eac8b0"
   end
 
   depends_on "go" => :build
   depends_on "scdoc" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"

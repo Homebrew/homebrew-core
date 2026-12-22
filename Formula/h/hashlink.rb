@@ -4,16 +4,19 @@ class Hashlink < Formula
   url "https://github.com/HaxeFoundation/hashlink/archive/refs/tags/1.16.tar.gz"
   sha256 "c392ce6e1d3670bcb60c85d83a161591707de9cdb6b00b48e79f9ea7807fc5a9"
   license "MIT"
+  revision 1
   head "https://github.com/HaxeFoundation/hashlink.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a7f1b7bd2d084befd08ccc1a7b5f05fb982497e37c2b58f0ab4375a114f36fe8"
-    sha256 cellar: :any, arm64_sequoia: "eda46e0a3237e12be3e314a0740236802febe02b5ea0211f2d04c1b570473f5e"
-    sha256 cellar: :any, arm64_sonoma:  "bb29479f1a69924cbeeef56223aba8308f62a1777c7daa1161fe4c147c86badb"
-    sha256 cellar: :any, sonoma:        "dd0624dab469e02d214f598339b9881c9ad0dad59a11140d7bb9210f33363f35"
-    sha256 cellar: :any, arm64_linux:   "e8af66f5bf10c4186694e2d12f059d4f4e946313953705022896e679bf2bf2e3"
-    sha256 cellar: :any, x86_64_linux:  "d4983f2cbe53b940c32c193ed345d1f07d226746a0f43db3ea4cd719769d7763"
+    manifest_sha256 "a4a18ba6a691a791cf1b96b63ac6010d994ed6189498928354f873500060e2a8"
+    sha256 cellar: :any, arm64_golden_gate: "5a3f7bb9afc8b15ee6c6b908d5573e5ae79464b3f0570906597e29663481ccdc"
+    sha256 cellar: :any, arm64_tahoe:       "d56e01dc93c896bf944bc4bf2681e3b07e21d799b3efe6b76c4782aac1d8220a"
+    sha256 cellar: :any, arm64_sequoia:     "8c5c6d5360b4fc4736b2f309a504f4f484ed5df51eb56f305964392597ac407a"
+    sha256 cellar: :any, arm64_linux:       "2ae4c203061f11b96a22c58401384d0dad4b908ca8b1d4c7da09c1fba7c1346b"
+    sha256 cellar: :any, x86_64_linux:      "31bbf0fa11a130c8caad66cc6c3245afab6fe7b644f1a958104d7f2df7875115"
   end
+
+  deprecate! date: "2027-03-31", because: "needs deprecated `haxe` which needs EOL `mbedtls@3`"
 
   depends_on "pkgconf" => :build
   depends_on "haxe" => :test
@@ -22,7 +25,7 @@ class Hashlink < Formula
   depends_on "libpng"
   depends_on "libuv"
   depends_on "libvorbis"
-  depends_on "mbedtls@3"
+  depends_on "mbedtls"
   depends_on "openal-soft"
   depends_on "sdl3"
 
@@ -33,6 +36,8 @@ class Hashlink < Formula
     depends_on "mesa-glu"
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     # NOTE: This installs lib/*.hdll files which would be audited by `--new`.
@@ -56,7 +61,7 @@ class Hashlink < Formula
   end
 
   test do
-    haxebin = Formula["haxe"].bin
+    haxebin = formula_opt_bin("haxe")
 
     (testpath/"HelloWorld.hx").write <<~HAXE
       class HelloWorld {

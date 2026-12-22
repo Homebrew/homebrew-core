@@ -13,12 +13,13 @@ class Gom < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "511ed8f353a51336ea55364d8cd3fd626ecb5f6d04f91d7cfc0c23be3b0fb04b"
-    sha256 cellar: :any, arm64_sequoia: "4c93590b5956c317a7d2bc6a38aede4e0c047c9925e967ebc7884a6f4b77dbbc"
-    sha256 cellar: :any, arm64_sonoma:  "ea9dc8fd99c38aff11dd81cb0eebae01044ad73b6a6cffc4f117726edbf50ba0"
-    sha256 cellar: :any, sonoma:        "d560aa062fcbb20f4a5085682fa3f862b6dca8c30eb21b562418e7e83965634c"
-    sha256               arm64_linux:   "c1131eafb65f0da08a9e3d1d63ff1b00e9caaf801bbd1ed5ce94f6d3b840c79d"
-    sha256               x86_64_linux:  "028268f8e15073088bd20359757d2436a43e0b018d07f44b9ff3d25c6a6eeacc"
+    rebuild 2
+    manifest_sha256 "92b3d26bbd3ae46a8f0bca87a5d1e084f311ba5ec73a1a4f581d3d3c974a4e54"
+    sha256 cellar: :any, arm64_golden_gate: "5bd51f701b73b8146758870182f539e5ad15ef7ed2987fd87006df71bf70b129"
+    sha256 cellar: :any, arm64_tahoe:       "0367b23bd13c51fb41cbd7d536488ef34d798321a7d64b6aa4c6a85d9c0661c5"
+    sha256 cellar: :any, arm64_sequoia:     "ba98021d67f1f966727723d8f99662c1dfd91326bbbddb712cf8beaaa7d89023"
+    sha256 cellar: :any, arm64_linux:       "fea810b0633df96f76a938f43751d21f9c90eaf327e2c069370455621078f3f5"
+    sha256 cellar: :any, x86_64_linux:      "a6168f7e7b8e11dd51a8da141408a51ba7c30f22f3860aeb47e4a6094614d946"
   end
 
   depends_on "gdk-pixbuf" => :build # https://gitlab.gnome.org/GNOME/gom/-/issues/18
@@ -26,25 +27,25 @@ class Gom < Formula
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "glib"
   depends_on "sqlite" # indirect dependency via glib
 
-  # Help find `gdk-pixbuf` as superenv doesn't add dependencies of build dependencies
-  def gdk_pixbuf_add_pkgconfig_paths!
+  deny_network_access!
+
+  def install
+    site_packages = prefix/Language::Python.site_packages(python3)
+
+    # Help find `gdk-pixbuf` as superenv doesn't add dependencies of build dependencies
     deps_set = Set.new
     Formula["gdk-pixbuf"].recursive_dependencies do |_, dep|
-      Dependency.prune if !dep.required? || deps_set.include?(dep)
+      next Dependable::PRUNE if !dep.required? || deps_set.include?(dep)
 
+      deps_set << dep
       dep_f = dep.to_formula
       ENV.append_path "PKG_CONFIG_PATH", dep_f.opt_lib/"pkgconfig" if (dep_f.opt_lib/"pkgconfig").exist?
       ENV.append_path "PKG_CONFIG_PATH", dep_f.opt_share/"pkgconfig" if (dep_f.opt_share/"pkgconfig").exist?
     end
-  end
-
-  def install
-    site_packages = prefix/Language::Python.site_packages(python3)
-    gdk_pixbuf_add_pkgconfig_paths!
 
     system "meson", "setup", "build", "-Dpygobject-override-dir=#{site_packages}", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

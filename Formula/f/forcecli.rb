@@ -1,21 +1,27 @@
 class Forcecli < Formula
   desc "Command-line interface to Force.com"
   homepage "https://force-cli.herokuapp.com/"
-  url "https://github.com/ForceCLI/force/archive/refs/tags/v1.13.0.tar.gz"
-  sha256 "8ada253bbb81ca0d5d686964a0ba3418296473dc7e1c8e4f19a5f3df42fa1eb2"
+  url "https://github.com/ForceCLI/force/archive/refs/tags/v1.22.0.tar.gz"
+  sha256 "6155b712f761c641320674f7f9740e4949e68f68322dbe1b95d6b0442f089e8d"
   license "MIT"
   head "https://github.com/ForceCLI/force.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "78529fb73d4130221b347ee65032dfca6303cc2987077453bfca2e2204f9b031"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "78529fb73d4130221b347ee65032dfca6303cc2987077453bfca2e2204f9b031"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "78529fb73d4130221b347ee65032dfca6303cc2987077453bfca2e2204f9b031"
-    sha256 cellar: :any_skip_relocation, sonoma:        "98ebc0c3e2d9a6c3d1531b7d12f5fbce17a3adea6cec461323ea4722079979d1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4b36063db087a453be766ce6544a02cd808ad68df667d4fb4b5ae582abc5b032"
-    sha256 cellar: :any,                 x86_64_linux:  "f1e7ceef8a2093f725650c0cede2ff8dd25f662ce86b835280e77491d22fb9f0"
+    manifest_sha256 "e086117763786f0b4b024c3d7040bd37ddd2a318ac689898f44957d4a1045c18"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "493d32ce6d47cdd35d4d0025d2623f425e4ed1b15e8c0278d9e7d634bd22b56a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "493d32ce6d47cdd35d4d0025d2623f425e4ed1b15e8c0278d9e7d634bd22b56a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "493d32ce6d47cdd35d4d0025d2623f425e4ed1b15e8c0278d9e7d634bd22b56a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dec9786deab81c2fcfc7dfb2c0569ddf44ad9f0896fa95898134252eb26c2d05"
+    sha256 cellar: :any,                 x86_64_linux:      "938f16d670e91906482242a6db74ba63a223c068544c5bb056144b606fca0800"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(output: bin/"force")

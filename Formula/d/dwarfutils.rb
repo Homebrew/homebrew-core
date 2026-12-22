@@ -1,8 +1,8 @@
 class Dwarfutils < Formula
   desc "Dump and produce DWARF debug information in ELF objects"
   homepage "https://www.prevanders.net/dwarf.html"
-  url "https://www.prevanders.net/libdwarf-2.3.2.tar.xz"
-  sha256 "7992e7b9019ebfabdda5773e86243517c48cf89fafed3209e853692bc9573efd"
+  url "https://www.prevanders.net/libdwarf-2.3.4.tar.xz"
+  sha256 "099e338ee44e4e34817c8ecce5a88c591dc03a60abeb86f9180f0b89357821a8"
   license all_of: ["BSD-2-Clause", "LGPL-2.1-or-later", "GPL-2.0-or-later"]
   version_scheme 1
   compatibility_version 1
@@ -13,12 +13,12 @@ class Dwarfutils < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "643aa33e3d75290e16d5331e0c9f410600e04bae54d256425dd18df584f6c190"
-    sha256 arm64_sequoia: "acdec047b3dc147910ae5077b5df5b78bf138e4d6bc4e15b5a267d5bff39822f"
-    sha256 arm64_sonoma:  "4b9ef180a6ff347e60adb8e76485f9c7b44dbfd3882ccb7737d7373798a29c35"
-    sha256 sonoma:        "502e6f5f3904e60e0e936c09231ccd6dd62559f479c84ef6166718e96dd7e539"
-    sha256 arm64_linux:   "54131c858e607b095ce19673c4053f38a64e3f99c4fce942d9478aebf197801f"
-    sha256 x86_64_linux:  "566bde5460f570bcee6f61fc20b3191ed8608353e89bda0f6ca1dd64b565ea97"
+    manifest_sha256 "c0e65a3f258f99e2fbe0a1958f05a1eff62a7f083c848efab074d4ddade2f77d"
+    sha256 arm64_golden_gate: "8ac7739814a82cbe0cebea3366403cc4f438dce8261d94f80e0deb7068c5514e"
+    sha256 arm64_tahoe:       "40f61b040c0dc5a0b0d580e73822070540805ec3ba1c23fcc39a24d8a375c636"
+    sha256 arm64_sequoia:     "55970a345a30b39994d6153202050a18d4b3a2ad8061729cacd5acea65a5ffab"
+    sha256 arm64_linux:       "bea6c8149c3c414f7f60e08bda8d82080100fdc172da82e708bb395aaaad0052"
+    sha256 x86_64_linux:      "05fe58083387a3ff925ef822cd91dcfab279119d4c187a41639dacdb6ed2f54c"
   end
 
   head do
@@ -34,6 +34,8 @@ class Dwarfutils < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "sh", "autogen.sh" if build.head?

@@ -1,10 +1,9 @@
 class Qttranslations < Formula
   desc "Qt translation catalogs"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qttranslations-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qttranslations-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qttranslations-everywhere-src-6.11.2.tar.xz"
-  sha256 "021684c1a7937a9fabc3b056a6698ad5978794caf9ac190fd6cc11399e67c014"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qttranslations-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qttranslations-everywhere-src-6.12.1.tar.xz"
+  sha256 "5d537a0b849df9a0586fb20435ce232bc3e21e95025134f6ea8f5cc19622158a"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://code.qt.io/qt/qttranslations.git", branch: "dev"
@@ -14,17 +13,20 @@ class Qttranslations < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "60c52acffb352decaa1670716836ce1a2f696f2d2f703fa06267373a65a25cfa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cf66db2b576e2895f90cdeb4fece21af78259bff883675b5f55733bd47c4ea0a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "321d87ab9eb265668c54390a2002fdee47d12adf2b56e3f4132ebbd423747e49"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a2cd2c620d4444abf98f941baf4b4965e4406d5e3123a19f9c6603b62ca42d53"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "34ca44f8e8245ce1c5ad394d5d1f86ce4eaee55549d85534dd8805876f3ac1bd"
+    manifest_sha256 "16a135de334488adb0e61181530ba0bb4a0be5ef2e9b687089a42eb7612d77c3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e8fbb7b85de956e19336085f9077dca2148e6a0a076accf7b2087fc9ca777b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0e8fbb7b85de956e19336085f9077dca2148e6a0a076accf7b2087fc9ca777b5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "770abbd536b98027093a147f0a98c932aa319e9e79fa8d4ada80f4c4463dcec0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a5577393dba17fff8b25bf142675ffb8d28eb4dcde25b15588ecdab578bd0a8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8f9efa1c276fb12822c2a00a191fbb80f6dc797e08176b37e29dfaefd6395467"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "ninja" => :build
   depends_on "qtbase" => [:build, :test]
   depends_on "qttools" => :build
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]

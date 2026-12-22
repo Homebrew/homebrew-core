@@ -1,10 +1,10 @@
 class Petsc < Formula
   desc "Portable, Extensible Toolkit for Scientific Computation (real)"
   homepage "https://petsc.org/"
-  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.25.5.tar.gz"
-  sha256 "6d61c472db39006d261542d1a42f1fa6c52d6e89f9e77041386189aa8c24b490"
+  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.26.2.tar.gz"
+  sha256 "991dfb273ffa2c31d0730c5066ef1a733ffb6bd8c865474ca8bf107caf1d34ca"
   license "BSD-2-Clause"
-  compatibility_version 2
+  compatibility_version 3
 
   livecheck do
     url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/"
@@ -12,11 +12,12 @@ class Petsc < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2eadc5e5cc9f673c3b92b9e9c501c721f23a35cb732c77406457228f8558ab91"
-    sha256 arm64_sequoia: "462817a9835ed8d437e4b3ea2d2c85a03f5801409c3b935cf360c3172b76b249"
-    sha256 arm64_sonoma:  "cc24d5b28967c26192170fea71b0837fdca35329488e3cb452cb86f8a93eb30e"
-    sha256 arm64_linux:   "24fd12da9daabcbe19aa821c4cd53808b82eb7a3a79e45acf274c068ba2f20c2"
-    sha256 x86_64_linux:  "b393216dd349f86ea2435c2f19fd4213df49ba3b8d15f14e457298f48b912214"
+    manifest_sha256 "2b2bb52e62f13c36e2f89bb0daec924124126e700d5b6eede4bc5b4e9aeabf89"
+    sha256 arm64_golden_gate: "852c686ae2adf6c1d2b0e4b826cbdcd7dafec0f0e31d42b92af96f5e9518918b"
+    sha256 arm64_tahoe:       "a9d1d70741be15329df21d255b9d80e5ed7e1ab753cee2d897d1c1e22e235d0d"
+    sha256 arm64_sequoia:     "b22e397875be2c74751dd307088bf5bf4e674ccdd1f1836bf2bc76139ffb6947"
+    sha256 arm64_linux:       "6964fec7d4698b9d20ee3cb019cdfc65c68953f19fe6fa4c08ce41f067e008f4"
+    sha256 x86_64_linux:      "b2ffc251cbd4825d4b05b6422bcf652e7f69b07be5dc4552e87086ccc1cc7472"
   end
 
   depends_on "fftw"
@@ -32,6 +33,8 @@ class Petsc < Formula
   uses_from_macos "python" => :build
 
   conflicts_with "petsc-complex", because: "petsc must be installed with either real or complex support, not both"
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}",

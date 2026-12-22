@@ -1,10 +1,22 @@
 class Verapdf < Formula
   desc "Open-source industry-supported PDF/A validation"
   homepage "https://verapdf.org/home/"
-  url "https://github.com/veraPDF/veraPDF-apps/archive/refs/tags/v1.30.2.tar.gz"
-  sha256 "77dfc85544b83784ba4a9d2807bdb3f194b0c22d83904ecf222054ddf10a5347"
   license any_of: ["GPL-3.0-or-later", "MPL-2.0"]
-  head "https://github.com/veraPDF/veraPDF-apps.git", branch: "integration"
+
+  stable do
+    url "https://github.com/veraPDF/veraPDF-apps/archive/refs/tags/v1.30.4.tar.gz"
+    sha256 "306343acfb2ec4686460f7fcf755e0c1d18883106f052dc64989317bd0480253"
+
+    # Only need RELEASENOTES.md but using archive to align with HEAD resource
+    resource "veraPDF-library" do
+      url "https://github.com/veraPDF/veraPDF-library/archive/refs/tags/v1.30.4.tar.gz"
+      sha256 "7e35a4c92249917e74485c3d7b0cd0fb782c3653b84bd4b679b2128d3453740a"
+
+      livecheck do
+        formula :parent
+      end
+    end
+  end
 
   livecheck do
     url :stable
@@ -12,20 +24,47 @@ class Verapdf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0777676af3574208da83ded887a52621c70e0a097f846c4a0ef2abaafbe1f1d4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7dddc5159ea8fb6dca099a3603dd1a0282342930fda3929b53e114ba49888fdc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5013d8c30f5c8ed497c5f4e114a48934cb5adce5587210346e8b368aa36b62c7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cdb9eb31e0d5201d96e3dc88285d9fe2f6766f9766651cf1d4540c659ee337a2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9f5cd64b1d7119058d7906ae65de57f505f77972e5b8ccc24a852d33982fd666"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "336018e296fce7322e4e9c44793f779e198875a32d52c7f7129886242610e933"
+    manifest_sha256 "fc9697a1a5cb23bb8acbbb07d503482a1f20dea558066ca856f203a37d1e01d7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "38d27f278d7bfc58ba5dae932e6564e2fe859961e0bab31d53365468a7330b7b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b75306d0a3543a7fba70241ef295a3743911d1fc45d4aba53358946e2f757357"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "758fd615119ba60d715edf48d4c186e5e9e37f44d470714d9453574d7a292435"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c954b84b175ea7705964985721d8271ba0b42e8f7dd854aa3ff0bc2c6747ff7b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cef74906d8577f600271757cbd2c6383a2a3acd8431e65a766be30aa53be12a2"
+  end
+
+  head do
+    url "https://github.com/veraPDF/veraPDF-apps.git", branch: "integration"
+
+    resource "veraPDF-library" do
+      url "https://github.com/veraPDF/veraPDF-library.git", branch: "integration"
+    end
   end
 
   depends_on "maven" => :build
   depends_on "openjdk"
 
+  allow_network_access! :test
+
+  def fetch
+    ENV["JAVA_HOME"] = Language::Java.java_home
+
+    system "mvn", "dependency:go-offline"
+  end
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home
-    system "mvn", "clean", "install", "-DskipTests"
+
+    # Create an empty zip for sample plugin pack since it is not installed (preselected=no):
+    # https://github.com/veraPDF/veraPDF-apps/blob/v1.30.4/installer/src/main/izpack/install.xml#L150-L158
+    pack_version = build.head? ? "dev" : "rel"
+    plugin_pack = buildpath/"installer/target/staging/plugins/veraPDF-sample-plugin-pack-#{pack_version}.zip"
+    plugin_pack.write "UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==".unpack1("m")
+
+    resource("veraPDF-library").stage do
+      (buildpath/"installer/target/staging/documents").install "RELEASENOTES.md"
+    end
+
+    system "mvn", "package", "-DskipTests"
 
     installer_file = Pathname.glob("installer/target/verapdf-izpack-installer-*.jar").first
     system "java", "-DINSTALL_PATH=#{libexec}", "-jar", installer_file, "-options-system"

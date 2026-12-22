@@ -6,17 +6,25 @@ class TerraformProviderLibvirt < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2b4d7d9e3a013173b18c0fdd592b1cadf2a95537d530def466b3928fd9be571a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2b4d7d9e3a013173b18c0fdd592b1cadf2a95537d530def466b3928fd9be571a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2b4d7d9e3a013173b18c0fdd592b1cadf2a95537d530def466b3928fd9be571a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7c3f8dc493d2694dc239f4a3d4041aa37392cbc7e3dbef75f486dc5d7b12656f"
-    sha256 cellar: :any,                 x86_64_linux:  "f346f7fdf0492086389b01fb749c3ba5f41ac918ba0d407db2daf95a941e1edb"
+    manifest_sha256 "a307fb67f5a10ae22120071d11cab266f9c82f7f701b8f9e57b8d7bf04d87411"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ecf2ea570063ead11059953492b9f30bb1f487ab32699a76e308fca2279fd4e2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b4d7d9e3a013173b18c0fdd592b1cadf2a95537d530def466b3928fd9be571a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b4d7d9e3a013173b18c0fdd592b1cadf2a95537d530def466b3928fd9be571a"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2b4d7d9e3a013173b18c0fdd592b1cadf2a95537d530def466b3928fd9be571a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7c3f8dc493d2694dc239f4a3d4041aa37392cbc7e3dbef75f486dc5d7b12656f"
+    sha256 cellar: :any,                 x86_64_linux:      "f346f7fdf0492086389b01fb749c3ba5f41ac918ba0d407db2daf95a941e1edb"
   end
 
   depends_on "go" => :build
   depends_on "pkgconf" => :build
 
   depends_on "libvirt"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "run", "./internal/codegen"

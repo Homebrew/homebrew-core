@@ -1,21 +1,27 @@
 class Sendme < Formula
   desc "Tool to send files and directories, based on iroh"
   homepage "https://iroh.computer/sendme"
-  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.36.0.tar.gz"
-  sha256 "69897a9785c5b87c769417f77de8bff6e34e5391eed3d2df5d270599daf485ad"
+  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.37.3.tar.gz"
+  sha256 "9721cc62d12c52828087b9dd2bf982380d4cc1cd95938535eb0be7416789e879"
   license "MIT"
   head "https://github.com/n0-computer/sendme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0f7f0524e038b8a3072a2d8ed153f5a93c049c3545157f42a3a6c826885c96a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8ca15d93e8ba160a1f0d0565ef798cabdb61e27f54a9caa28948eccb5f5ec080"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "02a809e07c0afd0c99d3435ed74b0375746a24f8e0d4dc67af6905c8d1ab68ca"
-    sha256 cellar: :any_skip_relocation, sonoma:        "271ff4f22ee303866e8c45cf0ed278a33dc1513cf1d547dce2e542038def3a7e"
-    sha256 cellar: :any,                 arm64_linux:   "10929be76d3000b5cdedc8a1d49ab08413947cc43fc6bcbfe2dc8c32131c149d"
-    sha256 cellar: :any,                 x86_64_linux:  "f4629942a570de5a781197b8616e1da24bc23c3ae478f95252522b2f09c2c1c6"
+    manifest_sha256 "6f1725beb47351052541d3f170119cd1e34ba2bb75301cede7431c9a5c2a254f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "43d90c16c5057b63391e7eda42946cec69a19259756981089a6ba6f5998eb7ea"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f483a92865d38bfc43ea1e26fc9f09166393969f2c3c812412d7863450fb85b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a8b374bf5ce83882cf8d626e3abbe1b3b8c45df2f8590591da3a388208f5e4c"
+    sha256 cellar: :any,                 arm64_linux:       "70e40d99701237eda92c5768b9848d1294858c44e826d226c0a4ca42610d66d6"
+    sha256 cellar: :any,                 x86_64_linux:      "0c6dddf236bdd5ca123c84add8421b42fa89ea902aa8cf13cc91c6bdbbbf0ccc"
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

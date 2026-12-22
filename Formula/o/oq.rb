@@ -7,12 +7,14 @@ class Oq < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "023cabb88d541a227fe92c766625d0c1cd39a4d754d632db66d3c50b2e569fe2"
-    sha256 cellar: :any,                 arm64_sequoia: "9c6c9f859e94646a4a4ee19c52ca6a458fb606e39f37476211bde90df945f16b"
-    sha256 cellar: :any,                 arm64_sonoma:  "74da5986b16f5183f91c22f10fc515f24f4c96ddf2db01484357e43ed818da84"
-    sha256 cellar: :any,                 sonoma:        "eb071190d60a7ca25bfdd41b2f7b6e6532cc67fa2de3ca2de9eed499e98c882e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fcbe0948bfc1edc6f5fc03b667784348d8b3a4213a5a2970a0ad1c564795e1f3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f5b40019bdaf79268a1b35432bd8a5af1529a3cbcce8bc7b5eaa1b434e6d10b1"
+    manifest_sha256 "5a6696a563556aba31db579bea226cab2de1e51ef7eea79984974ca7684ce615"
+    sha256 cellar: :any,                 arm64_golden_gate: "d1dad828e007f7c3873fe0154b7be1c05ecb4d252e823400dd47a0c244d5db2c"
+    sha256 cellar: :any,                 arm64_tahoe:       "023cabb88d541a227fe92c766625d0c1cd39a4d754d632db66d3c50b2e569fe2"
+    sha256 cellar: :any,                 arm64_sequoia:     "9c6c9f859e94646a4a4ee19c52ca6a458fb606e39f37476211bde90df945f16b"
+    sha256 cellar: :any,                 arm64_sonoma:      "74da5986b16f5183f91c22f10fc515f24f4c96ddf2db01484357e43ed818da84"
+    sha256 cellar: :any,                 sonoma:            "eb071190d60a7ca25bfdd41b2f7b6e6532cc67fa2de3ca2de9eed499e98c882e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fcbe0948bfc1edc6f5fc03b667784348d8b3a4213a5a2970a0ad1c564795e1f3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f5b40019bdaf79268a1b35432bd8a5af1529a3cbcce8bc7b5eaa1b434e6d10b1"
   end
 
   depends_on "crystal" => :build
@@ -24,10 +26,11 @@ class Oq < Formula
   uses_from_macos "jq", since: :sequoia
   uses_from_macos "libxml2"
 
+  deny_network_access!
+
   def install
-    system "shards", "build", "--production", "--release", "--no-debug"
-    system "strip", "./bin/oq"
-    bin.install "./bin/oq"
+    system "shards", "build", *std_shards_args
+    bin.install "bin/oq"
   end
 
   test do

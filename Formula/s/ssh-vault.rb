@@ -1,23 +1,29 @@
 class SshVault < Formula
   desc "Encrypt/decrypt using SSH keys"
   homepage "https://ssh-vault.com/"
-  url "https://github.com/ssh-vault/ssh-vault/archive/refs/tags/1.3.4.tar.gz"
-  sha256 "6dc377accfcd06d50280511a5736d99eb495ddfac006d96ad8fde79f801d1c1a"
+  url "https://github.com/ssh-vault/ssh-vault/archive/refs/tags/1.4.1.tar.gz"
+  sha256 "3d7fefe34c102743580d5c4a73a2ec65867ad11e1963449dd6b1b6c03b55a0f7"
   license "BSD-3-Clause"
   head "https://github.com/ssh-vault/ssh-vault.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f65c587485165810c1fadf6eb440b57de6effd6f4a6ac825fb1ec274d330564"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e9a1e0f8446fc26fd69ec216802cd124576d205cbd876349e609ed700df4bf48"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5a6c2cf9a409f6420a754dbff908f27f6cd805df72781ad491c88142b1684e02"
-    sha256 cellar: :any_skip_relocation, sonoma:        "03051b4af1ac48bf28858a5d272651ba361e73d6e846b4d0689f4bc0903b6b56"
-    sha256 cellar: :any,                 arm64_linux:   "68f6f59a6271a883e1c1e2f5982ed15432bb23467dc58e3d9bf9ccc6a3006839"
-    sha256 cellar: :any,                 x86_64_linux:  "013388faa924e8751c45f9bce1a02940a9858e9714d1ad56d9b34126b55801cf"
+    manifest_sha256 "a47290239ccff28ec01971f6457423f461df8b762c919aed1f41d6fa32d13201"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4c1695a0b639d4573df35187bc4bc76b529029ed0dd2d12a2c5e916ab7bf5962"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d7ad26e198062a7f978e11d7db12fdc802747a16e41901b91e0872502e41308"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35cb704b73c1a52068c9ca0fe60592cbbeec058c24ac29043a308ebe962905fa"
+    sha256 cellar: :any,                 arm64_linux:       "8d1ba4b0ba5604589df17163ccd75d436ed81bb4931f6ea2ae5f99674b2e7b96"
+    sha256 cellar: :any,                 x86_64_linux:      "9780ae25af4a3d5cd449425fd149fbfa8a9b23486633843abfe8fd0696b22ba7"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

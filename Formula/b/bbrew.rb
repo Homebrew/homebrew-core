@@ -1,21 +1,28 @@
 class Bbrew < Formula
   desc "TUI for managing Homebrew, Flatpak, and Mac App Store packages"
   homepage "https://bold-brew.com"
-  url "https://github.com/Valkyrie00/bold-brew/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "2e22f351e9726128746a3f2f8591e9d1a2f525cbe1aca6b0af6a20f6f909faec"
+  url "https://github.com/Valkyrie00/bold-brew/archive/refs/tags/v2.4.0.tar.gz"
+  sha256 "17f131bdd89dd3e9c0d9b2477a1af005492086ca9d1e2eabfe17a7d354092249"
   license "MIT"
   head "https://github.com/Valkyrie00/bold-brew.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "aa4c3f513dc30dd1375dd3c65f6489143ced0a16a524fdd4eeaa976bcf3dce50"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "aa4c3f513dc30dd1375dd3c65f6489143ced0a16a524fdd4eeaa976bcf3dce50"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "aa4c3f513dc30dd1375dd3c65f6489143ced0a16a524fdd4eeaa976bcf3dce50"
-    sha256 cellar: :any_skip_relocation, sonoma:        "96abe299c275d4e5876a1d9b91c58dd5fabcd9f2fe9d77e5e832ad4fc5a25a31"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d2af56528689c162a158b7c403510a2565d632192a540e75da2c1887a6c847cc"
-    sha256 cellar: :any,                 x86_64_linux:  "65aa8bcd1bf0dc292311ff01e305599adfb137fd238e8a4629f5603056250bc4"
+    manifest_sha256 "87775f6a2627692fad763b46f3b056e8f8aa239ce07eba794f658877c00f3ab5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "568f80af528d5e902c0e2a9f8246bb9a9013d5d8ce3856716dffc7700913c0ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "568f80af528d5e902c0e2a9f8246bb9a9013d5d8ce3856716dffc7700913c0ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "568f80af528d5e902c0e2a9f8246bb9a9013d5d8ce3856716dffc7700913c0ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "135f3d3e4a4985c1f8698c86fffa36f88e8bb69f69275d993a4ef34701a6e67c"
+    sha256 cellar: :any,                 x86_64_linux:      "a5aaa4cfa27ae9ea937a9af9e5f47517fb5422a6011eaa26632ec57560e659e1"
   end
 
   depends_on "go" => :build
+
+  # `test do` block fetches data from formulae.brew.sh
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X bbrew/internal/services.AppVersion=#{version}"

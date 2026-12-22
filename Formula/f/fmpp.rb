@@ -8,10 +8,13 @@ class Fmpp < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "e46046a850a74e0fa3e39a109df5c307b01ff81e14a8d6fb6fefa6ad3b0af5af"
     sha256 cellar: :any_skip_relocation, all: "fd2a84f1e4cb90f27ac04f99af1b5da3499c81e111e78370ebd71f448dd97d12"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "lib"

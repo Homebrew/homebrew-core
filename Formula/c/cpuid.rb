@@ -1,21 +1,27 @@
 class Cpuid < Formula
   desc "CPU feature identification for Go"
   homepage "https://github.com/klauspost/cpuid"
-  url "https://github.com/klauspost/cpuid/archive/refs/tags/v2.4.0.tar.gz"
-  sha256 "84646f95812586763e010f46c7cf2d9aee6774724ff75f34e0ea4a25aa51a437"
+  url "https://github.com/klauspost/cpuid/archive/refs/tags/v2.4.2.tar.gz"
+  sha256 "038db54e006d0e2525632fc32358ba7394a9c8df0503236b04d9bc3bd1064f64"
   license "MIT"
   head "https://github.com/klauspost/cpuid.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "05c690130690c2fbb988e37bd5e40d23f16115030997c9c4605dbf07835784e3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "05c690130690c2fbb988e37bd5e40d23f16115030997c9c4605dbf07835784e3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "05c690130690c2fbb988e37bd5e40d23f16115030997c9c4605dbf07835784e3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e6c2e4ff86d85de9e5bab22dafa4c5d81f81fc40c749833dcc98a7593d00f9c4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2cdee2cb73e8210cf5e9d7341afc0844c505da349e3a6d5a9421fc4becf7a439"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "aef010ef8db4bef315e0d82f6c42e4bc59ac0f6e5a6ff7330f19baea34a39bf9"
+    manifest_sha256 "329c3372e567fa338c1c9c77e5257de5ea597a25ec3df87e9a3041da31df9179"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ef8dd3158e7b63058d7be95c03e81f1dcc62cd768aefc5da7eb6a9ff9e02156"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ef8dd3158e7b63058d7be95c03e81f1dcc62cd768aefc5da7eb6a9ff9e02156"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ef8dd3158e7b63058d7be95c03e81f1dcc62cd768aefc5da7eb6a9ff9e02156"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d82b57a4cb9dd71df3f2d4e402f585615bdbc58db62b72e0dc3f5547937fd51a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "26f636932dcdb2c45c6a49e4ed849a22a147ce82df7dbbfe4479c873fce905c7"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/cpuid"

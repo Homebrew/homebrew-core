@@ -6,6 +6,7 @@ class Termshark < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "854ba38bfcd7f48980d89fb161d84b7e3601360b60e894a651062c8aec70ddb7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "4d25d6397d1fd6a69180bb90da9b2278d6e17b25db52493e8264ca61f5c75403"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "a0c4f19d16204de97425576057c2ac0d841a78bb26981703c919ed102e104982"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "097ad857907c26ef893a9f0863fbe6d21d49d5015068c3bc981f0c7a522ba52f"
@@ -27,6 +28,12 @@ class Termshark < Formula
   depends_on "go" => :build
   depends_on "socat" => :test
   depends_on "wireshark"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/termshark"

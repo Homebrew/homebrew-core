@@ -1,10 +1,11 @@
 class CypherShell < Formula
   desc "Command-line shell where you can execute Cypher against Neo4j"
   homepage "https://neo4j.com"
-  url "https://dist.neo4j.org/cypher-shell/cypher-shell-2026.07.1.zip"
-  sha256 "beae24efc0bf4bff48498825ac497addce28d932d8c2cbe2e845c7f2fb761d41"
+  url "https://dist.neo4j.org/cypher-shell/cypher-shell-2026.11.0.zip"
+  sha256 "ec5457c373cd58b7bdf40c322fd4ec1447af79c6d754094fb4c70a26df3b5777"
   license "GPL-3.0-only"
   version_scheme 1
+  compatibility_version 1
 
   livecheck do
     url "https://neo4j.com/deployment-center/"
@@ -12,10 +13,13 @@ class CypherShell < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "4aefe3396b7bb2e61a79b8cf30547fee4f199c62b6f88d777d9eb6b32c39d6c6"
+    manifest_sha256 "e8b3c7d96b978070f0516d49cf54f451d3585415d8ae5b7ef7db600ae39a0cb7"
+    sha256 cellar: :any_skip_relocation, all: "2717e68d5bc4f39c42602afa1780f7f13cb0e89a70c13b9254447a598f567b1d"
   end
 
   depends_on "openjdk@21"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]

@@ -4,6 +4,7 @@ class Etl < Formula
   url "https://github.com/synfig/synfig/releases/download/v1.5.5/ETL-1.5.5.tar.gz"
   sha256 "570c898f1c976fac3026866d718ea3f48f8bce1b232ed8cbedc65921c4e3cc25"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,11 +12,14 @@ class Etl < Formula
   end
 
   bottle do
+    manifest_sha256 "9154ef1bd48411579eed463c89eec88b8f3b1043b2474e9d5e59075bae476d66"
     sha256 cellar: :any_skip_relocation, all: "0a4090f4ab50fbb307622bff66ee04cc9150a73eb1213b4130d923153a755f66"
   end
 
   depends_on "pkgconf" => :build
   depends_on "glibmm@2.66"
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

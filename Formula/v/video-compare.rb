@@ -1,21 +1,24 @@
 class VideoCompare < Formula
   desc "Split screen video comparison tool using FFmpeg and SDL2"
   homepage "https://github.com/pixop/video-compare"
-  url "https://github.com/pixop/video-compare/archive/refs/tags/20260828.tar.gz"
-  sha256 "2445dc623dec996d8033bad051a6a1bde0678b4852ae80f5cf5d38cec025c826"
+  url "https://github.com/pixop/video-compare/archive/refs/tags/20261123.tar.gz"
+  sha256 "4318bc4778697ab8d6aaafbee234f537eeec897bccc583297435200efa00a027"
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c0d1390a0e692ae732a60745cbe6e5ade5aae2cdd6eb8c396a463ae39ed8f03d"
-    sha256 cellar: :any, arm64_sequoia: "fe3c085c61e7fbdc78b0e566a3a9a43010129ca9f6d5a0b78d2dc0f05dbdd72f"
-    sha256 cellar: :any, arm64_sonoma:  "7337a29c7732a134c1bc90f8fe555f77f00458fd92cd1fcca889734f459b7439"
-    sha256 cellar: :any, arm64_linux:   "eae7164ac9462b1b6abe9dd5929272fed33b7cf831b5c12ebb42395fac9d5eff"
-    sha256 cellar: :any, x86_64_linux:  "793914efbf653521ed39436d9b30f6fdf67ee4f502c17ac49b9f8553c9d3ebfd"
+    manifest_sha256 "af5144673631ecaed1d6405d48a8d742203a001c48e3f6be22e265b58f8595ac"
+    sha256 cellar: :any, arm64_golden_gate: "aa6097ad2be8995d586bb508d12339e2e87fc974b8f7a7b8a14ae5174f3b4604"
+    sha256 cellar: :any, arm64_tahoe:       "256c31bc48fc499457c3ba80bdba35f407524a8c59c089fc2862b7431a1639fd"
+    sha256 cellar: :any, arm64_sequoia:     "85552dd3ebf49d8126afcb960054698141aca0a780432e294c46362563548908"
+    sha256 cellar: :any, arm64_linux:       "02616cb7d49c5e17445ddb7ec67a91a921bd687231e6ba328b4b16cf1898b5e5"
+    sha256 cellar: :any, x86_64_linux:      "9cca4adf3450321cbd04e522363ce2359d280d9b4b89450dd7889ea575d1a824"
   end
 
   depends_on "ffmpeg"
   depends_on "sdl2-compat"
   depends_on "sdl2_ttf"
+
+  deny_network_access!
 
   def install
     system "make"
@@ -24,12 +27,8 @@ class VideoCompare < Formula
 
   test do
     testvideo = test_fixtures("test.gif") # GIF is valid ffmpeg input format
-    begin
-      pid = spawn bin/"video-compare", testvideo, testvideo
+    with_test_process(bin/"video-compare", testvideo, testvideo) do
       sleep 3
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

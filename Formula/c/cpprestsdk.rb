@@ -5,16 +5,16 @@ class Cpprestsdk < Formula
   url "https://github.com/microsoft/cpprestsdk/archive/refs/tags/v2.10.19.tar.gz"
   sha256 "4b0d14e5bfe77ce419affd253366e861968ae6ef2c35ae293727c1415bd145c8"
   license "MIT"
-  revision 4
+  revision 6
   head "https://github.com/microsoft/cpprestsdk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "b3490b01defba37b82b788cef763a32d394ac72a3036fb80f7c85b717cf3e9e4"
-    sha256 cellar: :any,                 arm64_sequoia: "326dec0d7be0b1004f74ee9b4909445a519412778ca302ce9b1c21273c1e1494"
-    sha256 cellar: :any,                 arm64_sonoma:  "53d492f25bbae3750a7ceae18b47273988b261b038af74946728def83eb54957"
-    sha256 cellar: :any,                 sonoma:        "d7304db7e5240b7cbacde6ae229c233ccb89bb77d5b7756d48ea662c8448a7d8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6241e1c9cccd4b2ecc7bdb739a3c90aaafb0823455b1348d093db9f6270ea500"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "810d1b3b84f31d6a55dc8fa8f2b757a97dd4d2f2479a7a1d34da7b0069dce398"
+    manifest_sha256 "b2a44e35a7aa913772a515385a58d2848f83600b8cbb6eab9a0aec3b90493648"
+    sha256 cellar: :any, arm64_golden_gate: "4374610a899c5fccfae72e8046214524e44efdee0dd6917f48d29796c9ac6922"
+    sha256 cellar: :any, arm64_tahoe:       "eba8604e61c0fbb86a6454d67d055eb04b9fbaec2d1f5cff061226e30f179e74"
+    sha256 cellar: :any, arm64_sequoia:     "0a2e8da8a13011eeb13977160d588f246ef4af7529a913663ca96dd6ca93cec8"
+    sha256 cellar: :any, arm64_linux:       "dbacd6afc0e299e42d21c98a9223137e2db980dad16223f9d453f430448797e7"
+    sha256 cellar: :any, x86_64_linux:      "78497093bf3b7b0c294b1a126ab591f3c819ebb2f9ed8d2402feb2fa522f1908"
   end
 
   # https://github.com/microsoft/cpprestsdk/commit/7c3f8782e36303c896d1b75a9d23160d4e76b4c7
@@ -23,8 +23,8 @@ class Cpprestsdk < Formula
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
-  depends_on "boost"
-  depends_on "openssl@3"
+  depends_on "boost" => :no_linkage
+  depends_on "openssl@4"
 
   # Apply FreeBSD patches for libc++ >= 19 needed in Xcode 16.3
   on_sequoia :or_newer do
@@ -54,10 +54,6 @@ class Cpprestsdk < Formula
     end
   end
 
-  on_linux do
-    depends_on "zlib-ng-compat"
-  end
-
   # Apply vcpkg patch to support Boost 1.87.0+
   patch do
     url "https://raw.githubusercontent.com/microsoft/vcpkg/566f9496b7e00ee0cc00aca0ab90493d122d148a/ports/cpprestsdk/fix-asio-error.patch"
@@ -70,15 +66,21 @@ class Cpprestsdk < Formula
   # Workaround to build with Boost 1.89.0
   patch :DATA
 
+  allow_network_access! :test
+
   def install
-    system "cmake", "-S", "Release", "-B", "build",
-                    "-DBUILD_SAMPLES=OFF",
-                    "-DBUILD_TESTS=OFF",
-                    # Disable websockets feature due to https://github.com/zaphoyd/websocketpp/issues/1157
-                    # Needs upstream response and fix in `websocketpp` formula (do not use bundled copy)
-                    "-DCPPREST_EXCLUDE_WEBSOCKETS=ON",
-                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}",
-                    *std_cmake_args
+    openssl_prefix = dep("openssl").opt_prefix
+    args = [
+      "-DBUILD_SAMPLES=OFF",
+      "-DBUILD_TESTS=OFF",
+      # Disable websockets feature due to https://github.com/zaphoyd/websocketpp/issues/1157
+      # Needs upstream response and fix in `websocketpp` formula (do not use bundled copy)
+      "-DCPPREST_EXCLUDE_WEBSOCKETS=ON",
+      "-DOPENSSL_ROOT_DIR=#{openssl_prefix}",
+    ]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac? # strip boost linkage
+
+    system "cmake", "-S", "Release", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
@@ -92,10 +94,10 @@ class Cpprestsdk < Formula
         std::cout << client.request(web::http::methods::GET).get().extract_string().get() << std::endl;
       }
     CPP
-    boost = Formula["boost"]
+    openssl = dep("openssl")
     system ENV.cxx, "test.cc", "-std=c++11",
-                    "-I#{boost.include}", "-I#{Formula["openssl@3"].include}", "-I#{include}",
-                    "-L#{boost.lib}", "-L#{Formula["openssl@3"].lib}", "-L#{lib}",
+                    "-I#{formula_opt_include("boost")}", "-I#{openssl.opt_include}", "-I#{include}",
+                    "-L#{formula_opt_lib("boost")}", "-L#{openssl.opt_lib}", "-L#{lib}",
                     "-lssl", "-lcrypto", "-lboost_random", "-lboost_chrono", "-lboost_thread",
                     "-lboost_filesystem", "-lcpprest",
                     "-o", "test_cpprest"

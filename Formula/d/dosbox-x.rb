@@ -1,8 +1,8 @@
 class DosboxX < Formula
   desc "DOSBox with accurate emulation and wide testing"
   homepage "https://dosbox-x.com/"
-  url "https://github.com/joncampbell123/dosbox-x/archive/refs/tags/dosbox-x-v2026.08.31.tar.gz"
-  sha256 "992ea538ea858f9fb196b39de2276ce3048c731965e144e6288202abed109782"
+  url "https://github.com/joncampbell123/dosbox-x/archive/refs/tags/dosbox-x-v2026.12.01.tar.gz"
+  sha256 "992444184a171980e7d9b729a6446bacd1ad42003f0314c18587c1fabf6007fe"
   license "GPL-2.0-or-later"
   version_scheme 1
   head "https://github.com/joncampbell123/dosbox-x.git", branch: "master"
@@ -19,11 +19,12 @@ class DosboxX < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "ac291913fcbbedb30739eac8f63c7f4231e089718986fb782610d30f78e0963e"
-    sha256 arm64_sequoia: "4d8558778681d2261f901d6ec705ed93ac9afed7196ddf179bb6656e363ebfc4"
-    sha256 arm64_sonoma:  "aded9fe9a2c4c843d769118ceef3ab4b25ce14b2bb2b1abc6c28e888a2056c5c"
-    sha256 arm64_linux:   "ddd78322191cad52b47cdfa728de559a62f61d9e19086e4469cdb98de28a4c2f"
-    sha256 x86_64_linux:  "a70023e71a690b3ce491cc334efb47ad8aa428ef6f750163078838acc5aab468"
+    manifest_sha256 "827cff970746efffd6c8b26c9f27c4dd2c26b4f3e824452e359ef82ae38e37c2"
+    sha256 arm64_golden_gate: "4595157f27990d7bb07ebe572446d0d4e5a3647e52e319aa832164f040174022"
+    sha256 arm64_tahoe:       "524d22a845bd9d192f78d28ebf61b8b662d9ad7f3e2b05f4e545b5c3a11532db"
+    sha256 arm64_sequoia:     "51a680aa1b62b9ad820c5578eb33a16cb73783f7c9a5ffc743a8eaff280ee60b"
+    sha256 arm64_linux:       "c414c0c4e0adac34a1a580bfd3d01fa483294a9fb776a00ea4dfc0abe1acd5c9"
+    sha256 x86_64_linux:      "70f2bca0b6e238779fbca26f69cce11b93b9e78d9647363d86620e2e4419c9fb"
   end
 
   depends_on "autoconf" => :build
@@ -51,6 +52,8 @@ class DosboxX < Formula
     depends_on "libxrandr"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Set `LDFLAGS` to link against the Metal and QuartzCore frameworks on macOS Ventura and later

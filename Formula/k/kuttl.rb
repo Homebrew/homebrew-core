@@ -1,22 +1,28 @@
 class Kuttl < Formula
   desc "KUbernetes Test TooL"
   homepage "https://github.com/kudobuilder/kuttl"
-  url "https://github.com/kudobuilder/kuttl/archive/refs/tags/v0.26.0.tar.gz"
-  sha256 "03832766b9cbc6df5ee89668f34773074c91b67806ada70c18f13b2cacbf6ce1"
+  url "https://github.com/kudobuilder/kuttl/archive/refs/tags/v0.29.0.tar.gz"
+  sha256 "e2d78bd4896e7a5484da4e2d00fc4756c258ec4e8512b8264bcf6b5354b6f056"
   license "Apache-2.0"
   head "https://github.com/kudobuilder/kuttl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4cda7934094575e8a9788d66e5ecc75a22f840132020b1752e2b96c517c3cb02"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "01f2b46e610f641f50cf50cfc01c56b960b7fc5e28acf8b1e837149628db1e35"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6076a9df8d80b2dd8a6367bf86f6a2e4dc592c68ff94bc484596d57718247ecd"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1ad73996974ea968b07c6cbe3548e8d0bc9822d401329fa2124b212163d6e80d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "add1eafb789240a5f286712a64053edb434003ac3981690691c13f373edf7e58"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f56b90a6d0bcc3ada605317e74a64851e87435018d3c3a8205fa56d1f00bfad2"
+    manifest_sha256 "fdc9d8464aa05cb90c5030e989225e69ece325e63cead8b110857bed1e71cf2d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c373d20a2189c796e01a0ea310c626143554cfd997c82671420faa6462a3ea34"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c533509932a27a31392e9d63ff6a48a8bef2858ebdb3d57d850f2aeab61879f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2df9160156e122da8b6fcf4bb0ed5fcccaf09131d96598ee6c0fbb3e9c0c99bd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1e7dbfe8ae20e7fec0bce162ac1602b159698ac75e9faa912b3e52e88430a68f"
+    sha256 cellar: :any,                 x86_64_linux:      "91717de9881927c38290bdcacd949d996bf151557866f83661a52ef37d496870"
   end
 
   depends_on "go" => :build
   depends_on "kubernetes-cli" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     project = "github.com/kudobuilder/kuttl"

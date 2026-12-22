@@ -4,35 +4,22 @@ class PerconaXtrabackupAT80 < Formula
   url "https://downloads.percona.com/downloads/Percona-XtraBackup-8.0/Percona-XtraBackup-8.0.35-36/source/tarball/percona-xtrabackup-8.0.35-36.tar.gz"
   sha256 "a73a5e3e055075524968b116f9c2ca7c49eedcae88f7c5ef8227ba84ea3364b6"
   license "GPL-2.0-only"
-
-  livecheck do
-    url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
-      action:     "percona_downloads",
-      product_id: "Percona-XtraBackup-#{version.major_minor}",
-    }
-    regex(/^Percona-XtraBackup-v?(\d+(?:[.-]\d+)+)$/i)
-    strategy :json do |json, regex|
-      json.dig("data", "versions")&.filter_map do |version|
-        # Convert a version like 1.2.3-4.0 to 1.2.3-4 (but leave a version like
-        # 1.2.3-4.5 as-is).
-        version[regex, 1]&.sub(/(-\d+)\.0$/, '\1')
-      end
-    end
-  end
+  revision 1
 
   bottle do
-    sha256 arm64_tahoe:   "0d8453095dd648b3c6d2e71b984d959ad8a3aa933099f9c33b34de24664e4658"
-    sha256 arm64_sequoia: "60f4e29f0faf6aec44fc2bc3b737c54e20d4a252112ceace4459171c98957446"
-    sha256 arm64_sonoma:  "29e37abf3e2b674c802a14728ec36812db73e59bd5204589dca6611fc47d38bb"
-    sha256 sonoma:        "fd4f6b832c36d3845ca43255928bb5305cbba619934c3b609682eb69b6c8e15b"
-    sha256 arm64_linux:   "dc4c5a0084075e2ddce294d86e3b4a408addb6b42aeb979a40c7f2628a359c67"
-    sha256 x86_64_linux:  "fcea77641b8d584bcb1c9b3585ca8c26297d5659f08bb25538f29efbf7f7f4d0"
+    manifest_sha256 "ca821f77cafbaab427abee286578ad572bd0a14982523a6a6d9928d83e4431f1"
+    sha256 arm64_golden_gate: "a7d4f2825392d1b8c3b82c5339c11928096f9d7d08716d6e2602292cbc1dd593"
+    sha256 arm64_tahoe:       "1c2ecc4d23bdde37bac9cb8fd8ce41afec7b4f45f18cc0642c5d490a5284875a"
+    sha256 arm64_sequoia:     "e62979bf7ec51682c2fff376259e0fe51399d19b5c9487bf8d05019958d48856"
+    sha256 arm64_linux:       "371cc73e27cb7112d436fa6d9c18c4a13c721549ffc647d4555a3d2d2a9dcb1b"
+    sha256 x86_64_linux:      "1bcc070d92f96347aab728152c015710854a4a662b144109e63b7f7e502faf73"
   end
 
   keg_only :versioned_formula
 
   # https://www.percona.com/services/policies/percona-software-support-lifecycle
   deprecate! date: "2026-04-01", because: :unsupported
+  disable! date: "2027-04-01", because: :unsupported
 
   depends_on "bison" => :build # needs bison >= 3.0.4
   depends_on "cmake" => :build
@@ -40,7 +27,7 @@ class PerconaXtrabackupAT80 < Formula
   depends_on "pkgconf" => :build
   depends_on "sphinx-doc" => :build
   depends_on "mysql@8.0" => :test
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libev"
   depends_on "libgcrypt"
   depends_on "lz4"
@@ -151,6 +138,8 @@ class PerconaXtrabackupAT80 < Formula
   # These fixes are analogous to the changes made by the FreeBSD patches.
   patch :DATA
 
+  allow_network_access! :test
+
   def install
     # Remove bundled libraries other than explicitly allowed below.
     # `boost` and `rapidjson` must use bundled copy due to patches.
@@ -169,9 +158,10 @@ class PerconaXtrabackupAT80 < Formula
     # Make sure Perl from `perl-dbd-mysql` is used at runtime. Otherwise may have incompatible modules
     inreplace "storage/innobase/xtrabackup/src/backup_copy.cc", 'popen("perl",', "popen(\"#{perl}\","
 
-    icu4c = deps.map(&:to_formula).find { |f| f.name.match?(/^icu4c@\d+$/) }
     # -DWITH_FIDO=system isn't set as feature isn't enabled and bundled copy was removed.
     # Formula paths are set to avoid HOMEBREW_HOME logic in CMake scripts
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     cmake_args = %W[
       -DBUILD_CONFIG=xtrabackup_release
       -DCOMPILATION_COMMENT=Homebrew
@@ -180,8 +170,8 @@ class PerconaXtrabackupAT80 < Formula
       -DWITH_MAN_PAGES=ON
       -DINSTALL_MYSQLTESTDIR=
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_BOOST=#{buildpath}/boost
       -DWITH_EDITLINE=system
@@ -231,8 +221,7 @@ class PerconaXtrabackupAT80 < Formula
     assert_match "Failed to connect to MySQL server", output
 
     system mysql.bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(mysql.bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(mysql.bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/xtrabackup #{xtrabackup_args.join(" ")} 2>&1")
       refute_match "[ERROR]", output
@@ -241,7 +230,6 @@ class PerconaXtrabackupAT80 < Formula
       assert_path_exists testpath/"backup/xtrabackup_info"
     ensure
       system mysql.bin/"mysqladmin", *mysqladmin_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

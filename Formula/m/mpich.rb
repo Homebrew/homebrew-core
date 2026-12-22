@@ -1,10 +1,10 @@
 class Mpich < Formula
   desc "Implementation of the MPI Message Passing Interface standard"
   homepage "https://www.mpich.org/"
-  url "https://www.mpich.org/static/downloads/5.0.1/mpich-5.0.1.tar.gz"
-  mirror "https://github.com/pmodels/mpich/releases/download/v5.0.1/mpich-5.0.1.tar.gz"
-  sha256 "8c1832a13ddacf071685069f5fadfd1f2877a29e1a628652892c65211b1f3327"
-  license "mpich2"
+  url "https://www.mpich.org/static/downloads/5.0.3/mpich-5.0.3.tar.gz"
+  mirror "https://github.com/pmodels/mpich/releases/download/v5.0.3/mpich-5.0.3.tar.gz"
+  sha256 "918238f0f68360f4b101138fe83f458a2b10851403de45f330b384acdfc6630d"
+  license "Apache-2.0"
 
   livecheck do
     url "https://www.mpich.org/static/downloads/"
@@ -12,13 +12,12 @@ class Mpich < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "6a2f959bc2b8dd695c32ae58e089a9af89f650b1c526d03c70fc3a27df5f0b5d"
-    sha256 cellar: :any, arm64_sequoia: "aee2fba617b861e8da95cf0d910505ec2a57f1bb07331d6ec1ea2f4fa77700aa"
-    sha256 cellar: :any, arm64_sonoma:  "d6057eecea78e99013d7a8b97e9c0a22686806c6c937250af029428313f97879"
-    sha256 cellar: :any, sonoma:        "378a784581c8b6ed5068e15f2195e05794129a2355bb8a8b8fc7be2e72a30e55"
-    sha256 cellar: :any, arm64_linux:   "8a71c6ff9137cf5ce6d64d93eeda5e1091c1c3c983496429546a473806cfa728"
-    sha256 cellar: :any, x86_64_linux:  "3c4e74676db58666f9de2cc4b14cdb90ea6bf79b9208647519e8e1a45f429f12"
+    manifest_sha256 "d05ab7587b4107ba1560739c9c59f7bd46fa9e70c030c386414763315ab6c933"
+    sha256 cellar: :any, arm64_golden_gate: "b106523724291e7959667b66efbd47f0a1c2fab3acb7e232a4ce7de05232e28a"
+    sha256 cellar: :any, arm64_tahoe:       "51ea2dd70fc1a5db8dc59563f063150aed1e098507685e7c7914e526af1c8ee5"
+    sha256 cellar: :any, arm64_sequoia:     "a1ad5583487d9a0d9ad97aca79e4481a6512158ebf85ee9e684ca066a1fc32fe"
+    sha256 cellar: :any, arm64_linux:       "702f99c66349a1beb8207481c90277557c5f0e01687c73d232c3dc7117aab47b"
+    sha256 cellar: :any, x86_64_linux:      "de5ca2e2611385f8a04cb198934ad5822f789884efa219e33bf559b774d3fc7c"
   end
 
   head do
@@ -44,6 +43,8 @@ class Mpich < Formula
   end
 
   conflicts_with "open-mpi", because: "both install MPI compiler wrappers"
+
+  allow_network_access! :test
 
   def install
     if build.head?

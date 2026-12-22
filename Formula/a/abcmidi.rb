@@ -1,9 +1,10 @@
 class Abcmidi < Formula
   desc "Converts abc music notation files to MIDI files"
-  homepage "https://ifdo.ca/~seymour/runabc/top.html"
-  url "https://ifdo.ca/~seymour/runabc/abcMIDI-2026.06.09.zip"
-  sha256 "4b19d93b66cf382e0a50e91206b1ac2082bdceeaa29d29f8b61738b576db8c40"
+  homepage "https://ifdo.ca/~seymour/runabc/"
+  url "https://ifdo.ca/~seymour/runabc/abcMIDI-2026.11.20.zip"
+  sha256 "24c10331dbb1681f10a121b95d3a676c45f0478f91760fa2c74290e8985b556f"
   license "GPL-2.0-or-later"
+  head "https://github.com/sshlien/abcmidi.git", branch: "master"
 
   livecheck do
     url :homepage
@@ -11,20 +12,18 @@ class Abcmidi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "86749a5a4c79becbee4804bc41318352f5d5e22c0891a62ed850041453a60722"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3f10831d262cc38cdc705f6d9ffed1b0b48be94281d89daca214b0eab8145314"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1a7680bfd65269ed9c71517d8a9be0dbb3cb82148152da38d98cf9dd81ffe3ce"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cdc40e360405b88af8f4b7323b5002c11e8facabf6e29d907baa347a14518de7"
-    sha256 cellar: :any,                 arm64_linux:   "21e2b48aff01d92d055bc4962ee83a76b52b84160d68195f9425935f9a739dcf"
-    sha256 cellar: :any,                 x86_64_linux:  "469d41a626fbf6344c0d137ab4056117f490737f77527b3a3e82391f4a4160f3"
+    manifest_sha256 "f939f43b0a5d9007b69927384f5a11391a5983dede8a2ec8ed34b6638c4e48ec"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f1e1cdc4d8ca3ac9e40b42debf021837a993eba184132777e7e5212a4f1236e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64dc1bc87163c6a37b37efc8ec766262546cd21f01c18f9cf689b05db05359d8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45bee19f75d2636e4977c3802e68e64f8d07250ea6af1dae12624373b8d49834"
+    sha256 cellar: :any,                 arm64_linux:       "5ce03a501d068918495af3f037ca679bc8d2b23143a2271d1e4cf7a815e8454e"
+    sha256 cellar: :any,                 x86_64_linux:      "ad598a1f47eba41e36e602f0e3976757460a92aa1f28ce211305afb3cd2e6dc7"
   end
 
   deny_network_access!
 
   def install
-    # Work around incompatible function pointer types with newer Clang
-    ENV.append_to_cflags "-Wno-incompatible-function-pointer-types" if DevelopmentTools.clang_build_version >= 1500
-
+    chmod "+x", "configure"
     system "./configure", *std_configure_args
     system "make", "install"
   end

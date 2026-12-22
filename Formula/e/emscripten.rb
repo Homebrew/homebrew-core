@@ -1,8 +1,8 @@
 class Emscripten < Formula
   desc "LLVM bytecode to JavaScript compiler"
   homepage "https://emscripten.org/"
-  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/6.0.9.tar.gz"
-  sha256 "f15e20d2b485f047fee35e5801cbf85be1edd696602c919d60f122f9d18d4529"
+  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.5.tar.gz"
+  sha256 "313d79027da232a6ad3f0c6aa1aaf073b4915409d566773107e35ed20f4a041b"
   license all_of: [
     "Apache-2.0", # binaryen
     "Apache-2.0" => { with: "LLVM-exception" }, # llvm
@@ -16,28 +16,20 @@ class Emscripten < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c26be06556dd6aaffd1375dac5f93a63617a9657b2bf5ec46a81017f6f5508f1"
-    sha256 cellar: :any, arm64_sequoia: "a84cc196d5b4dd04156e17769cdf5f8a92ea243595dc51289dfb2557a1766ccf"
-    sha256 cellar: :any, arm64_sonoma:  "074c529bd2e74b896a390db5404a550d60bd7bd50630d96dc5e21e1923fdcaa6"
-    sha256 cellar: :any, arm64_linux:   "29dba8937994ead18a7d2642e92249234e547dbf42e24a2809379af2763abdec"
-    sha256 cellar: :any, x86_64_linux:  "2f816d73ed8afd8e2bcee43ced57214ed1b244fa307ad0cc358b3e042ac335ff"
+    manifest_sha256 "376188f11021842c9de83147dad110176a56a651dbaf58ea59545e6a54845666"
+    sha256 cellar: :any, arm64_golden_gate: "8ab2c5ed939a96f8ae04e2950d5a4cce983f2aa2c7d858144b4a4000ab5bae16"
+    sha256 cellar: :any, arm64_tahoe:       "43c65b7b2dde3ca1697b89037d212414d3d7e79bf64633b705c9557847867906"
+    sha256 cellar: :any, arm64_sequoia:     "40eee77cae336c4e9498d27a7e134d0c5d3f5b32f4449081f7eec87438e9f56e"
+    sha256 cellar: :any, arm64_linux:       "bbdff80a526c30c6124233f2635b82ce51cc9ef8d90eccb58ad85990b59ac84c"
+    sha256 cellar: :any, x86_64_linux:      "def2c0c5a09c1b0072c6c0fcf3a9283d9505a4aa5303e961bb7be33ea40a07d3"
   end
 
   depends_on "cmake" => :build
   depends_on "node"
-  depends_on "python@3.14"
-  depends_on "yuicompressor"
-
-  # OpenJDK is needed as a dependency on Linux and ARM64 for google-closure-compiler,
-  # an emscripten dependency, because the native GraalVM image will not work.
-  on_macos do
-    on_arm do
-      depends_on "openjdk"
-    end
-  end
+  depends_on "openjdk"
+  depends_on "python@3.15"
 
   on_linux do
-    depends_on "openjdk"
     depends_on "zlib-ng-compat"
   end
 
@@ -49,13 +41,13 @@ class Emscripten < Formula
   # https://chromium.googlesource.com/emscripten-releases/+/<commit>/DEPS
   # Then use the listed binaryen_revision for the revision below.
   resource "binaryen" do
-    url "https://github.com/WebAssembly/binaryen/archive/d03c25ea43d8f147fc222f9b88ff3bf641abe8da.tar.gz"
-    version "d03c25ea43d8f147fc222f9b88ff3bf641abe8da"
-    sha256 "f16d9e97dc1b7ce3397f0cf10336f015d7aee9ef54f0d6dd98632436388be81a"
+    url "https://github.com/WebAssembly/binaryen/archive/9db90750b6795d4bd6bac7ba15054634f5c17ffd.tar.gz"
+    version "9db90750b6795d4bd6bac7ba15054634f5c17ffd"
+    sha256 "3c885cab01699037ad025732df72f1b33978d1f58db4e38d312deb9ba14cccb3"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
-      regex(/["']binaryen_revision["']:\s*["']([0-9a-f]+)["']/i)
+      regex(/["']binaryen_revision["']:\s*["'](\h+)["']/i)
       strategy :json do |json, regex|
         # TODO: Find a way to replace `json.dig("aliases", "latest")` with substituted LATEST_VERSION
         release_hash = json.dig("releases", json.dig("aliases", "latest"))
@@ -75,13 +67,13 @@ class Emscripten < Formula
   # See binaryen resource above for instructions on how to update this.
   # Then use the listed llvm_project_revision for the tarball below.
   resource "llvm" do
-    url "https://github.com/llvm/llvm-project/archive/b158b0ae6c559f87be325b8f427c5588e6a48823.tar.gz"
-    version "b158b0ae6c559f87be325b8f427c5588e6a48823"
-    sha256 "29064b66a4bec8f33a92022518378b83e2488aae3aea4a4e9285f12948706a2e"
+    url "https://github.com/llvm/llvm-project/archive/57e4f60633e86b57c995d8415ee79b26f9f30c7c.tar.gz"
+    version "57e4f60633e86b57c995d8415ee79b26f9f30c7c"
+    sha256 "93ac486c09b1832259ea8ab6882e1bf896b674e4db33ec87075d37905569ada8"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
-      regex(/["']llvm_project_revision["']:\s*["']([0-9a-f]+)["']/i)
+      regex(/["']llvm_project_revision["']:\s*["'](\h+)["']/i)
       strategy :json do |json, regex|
         # TODO: Find a way to replace `json.dig("aliases", "latest")` with substituted LATEST_VERSION
         release_hash = json.dig("releases", json.dig("aliases", "latest"))
@@ -96,23 +88,21 @@ class Emscripten < Formula
     end
   end
 
+  deny_network_access!
+
+  def fetch
+    system "npm", "ci", *std_npm_args(prefix: false)
+  end
+
   def install
-    system "tools/maint/create_entry_points.py"
+    # Avoid trying to add git hooks or test/third_party submodules which are unneeded
+    ENV["CI"] = "1"
+    (buildpath/"out").mkpath
+    (buildpath/"out/git_submodules.stamp").write "Timestamp file created by Homebrew"
 
-    # Avoid hardcoding the executables we pass to `write_env_script` below.
-    # Prefer executables without `.py` extensions, but include those with `.py`
-    # extensions if there isn't a matching executable without the `.py` extension.
-    emscripts = buildpath.children.select do |pn|
-      pn.file? && pn.executable? && !(pn.extname == ".py" && pn.basename(".py").exist?)
-    end.map(&:basename)
-
-    # All files from the repository are required as emscripten is a collection
-    # of scripts which need to be installed in the same layout as in the Git
-    # repository.
-    libexec.install buildpath.children
-
-    # Remove unneeded files. See `tools/install.py`.
-    rm_r(libexec/"test/third_party")
+    # https://github.com/emscripten-core/emscripten/blob/main/docs/packaging.md
+    system "./bootstrap.py", "--verbose"
+    system "./tools/install.py", "--verbose", libexec
 
     # emscripten needs an llvm build with the following executables:
     # https://github.com/emscripten-core/emscripten/blob/#{version}/docs/packaging.md#dependencies
@@ -129,6 +119,7 @@ class Emscripten < Formula
 
       # See upstream configuration in `src/build.py` at
       # https://chromium.googlesource.com/emscripten-releases/
+      enable_terminfo = !OS.linux?
       args = %W[
         -DLLVM_ENABLE_LIBXML2=OFF
         -DLLVM_INCLUDE_EXAMPLES=OFF
@@ -140,12 +131,13 @@ class Emscripten < Formula
         -DLLVM_INSTALL_TOOLCHAIN_ONLY=ON
         -DLLVM_TARGETS_TO_BUILD=#{targets.join(";")}
         -DLLVM_ENABLE_PROJECTS=#{projects.join(";")}
-        -DLLVM_ENABLE_TERMINFO=#{!OS.linux?}
+        -DLLVM_ENABLE_TERMINFO=#{enable_terminfo}
         -DCLANG_ENABLE_ARCMT=OFF
         -DCLANG_ENABLE_STATIC_ANALYZER=OFF
         -DLLVM_INCLUDE_TESTS=OFF
         -DLLVM_INSTALL_UTILS=OFF
         -DLLVM_ENABLE_ZSTD=OFF
+        -DLLVM_ENABLE_LZMA=OFF
         -DLLVM_ENABLE_Z3_SOLVER=OFF
         -DLLVM_INCLUDE_BENCHMARKS=OFF
       ]
@@ -159,7 +151,7 @@ class Emscripten < Formula
 
       # Remove unneeded tools. Taken from upstream `src/build.py`.
       unneeded = %w[
-        check cl cpp extef-mapping format func-mapping import-test offload-bundler refactor rename scan-deps
+        check cl cpp extef-mapping format func-mapping import-test offload-bundler refactor rename
       ].map { |suffix| "clang-#{suffix}" }
       unneeded += %w[lld-link ld.lld ld64.lld llvm-lib ld64.lld.darwinnew ld64.lld.darwinold]
       (libexec/"llvm/bin").glob("{#{unneeded.join(",")}}").map(&:unlink)
@@ -188,44 +180,25 @@ class Emscripten < Formula
       system "cmake", "--install", "build"
     end
 
-    cd libexec do
-      system "npm", "install", *std_npm_args(prefix: false)
-      # Delete native GraalVM image in incompatible platforms.
-      if OS.linux? && Hardware::CPU.intel?
-        rm_r("node_modules/google-closure-compiler-linux")
-      elsif OS.linux? && Hardware::CPU.arm?
-        rm_r("node_modules/google-closure-compiler-linux-arm64")
-      elsif OS.mac? && Hardware::CPU.arm?
-        rm_r("node_modules/google-closure-compiler-macos")
-      end
-
-      # Remove incompatible pre-built binaries
-      os = OS.kernel_name.downcase
-      arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
-      rollup = libexec/"node_modules/@rollup"
-      platform = OS.linux? ? "#{os}-#{arch}-gnu" : "#{os}-#{arch}"
-      permitted_dir = "rollup-#{platform}"
-      rollup.glob(rollup/"rollup-*").each do |dir|
-        next if Dir.glob("#{dir}/rollup.*.node").empty?
-
-        rm_r(dir) if permitted_dir != dir.basename.to_s
-      end
-
-      # Remove musl-libc native variants
-      rm_r libexec/"node_modules/lightningcss-#{os}-#{arch}-musl" if OS.linux?
+    # Delete prebuilt GraalVM image
+    if OS.linux? && Hardware::CPU.intel?
+      rm_r(libexec/"node_modules/google-closure-compiler-linux")
+    elsif OS.linux? && Hardware::CPU.arm64?
+      rm_r(libexec/"node_modules/google-closure-compiler-linux-arm64")
+    elsif OS.mac? && Hardware::CPU.arm?
+      rm_r(libexec/"node_modules/google-closure-compiler-macos")
     end
 
-    # Add JAVA_HOME to env_script on ARM64 macOS and Linux, so that google-closure-compiler
-    # can find OpenJDK
-    emscript_env = { PYTHON: python3 }
-    emscript_env.merge! Language::Java.overridable_java_home_env if OS.linux? || Hardware::CPU.arm?
-
-    emscripts.each do |emscript|
-      (bin/emscript).write_env_script libexec/emscript, emscript_env
+    # Avoid hardcoding the executables we pass to `env_script_all_files` below.
+    # Exclude executables with `.py` extensions as the only one without an
+    # entry point script is bootstrap.py which should not be exposed.
+    emscripts = libexec.children.select do |pn|
+      pn.file? && pn.executable? && pn.extname != ".py"
     end
 
-    # Replace universal binaries with their native slices
-    deuniversalize_machos libexec/"node_modules/fsevents/fsevents.node"
+    # Add JAVA_HOME to env_script so that google-closure-compiler can find OpenJDK
+    bin.install emscripts
+    bin.env_script_all_files libexec, Language::Java.overridable_java_home_env.merge(EMSDK_PYTHON: python3)
 
     (libexec/"post-install").write <<~SH
       #!/bin/sh

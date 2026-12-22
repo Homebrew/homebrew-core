@@ -1,9 +1,9 @@
 class Tarlz < Formula
   desc "Data compressor"
   homepage "https://www.nongnu.org/lzip/tarlz.html"
-  url "https://download.savannah.gnu.org/releases/lzip/tarlz/tarlz-0.30.tar.lz"
-  mirror "https://download-mirror.savannah.gnu.org/releases/lzip/tarlz/tarlz-0.30.tar.lz"
-  sha256 "c6339319413f37fc4b155b1ba8a58640a7fee36498b095d3b6d3c13d9c7f286c"
+  url "https://download.savannah.gnu.org/releases/lzip/tarlz/tarlz-0.33.tar.lz"
+  mirror "https://download-mirror.savannah.gnu.org/releases/lzip/tarlz/tarlz-0.33.tar.lz"
+  sha256 "5df763a8ae2c2bcb94a87294630db2fe3ca827aeb21354d6f2215ed1dcca7970"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -12,15 +12,17 @@ class Tarlz < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1c39f86e634b0a13f0614047a41694748d26a75ab32c0a4b15fd3c4c87426f85"
-    sha256 cellar: :any, arm64_sequoia: "016449a5c0caeb49d96fb2527aa349d2a7eba7a973fc752c3cf7832ecf6a1a77"
-    sha256 cellar: :any, arm64_sonoma:  "12903a0aeed39ee40488a1002a6a38cb4d66ef24d2e2e05cae22d7d163034f4d"
-    sha256 cellar: :any, sonoma:        "519b3f566e1e46725938f5977ba4d05575289504991af71ef2d0df10c9aec8fa"
-    sha256 cellar: :any, arm64_linux:   "6b515b803fbd636ec1bd9cf5bd4993ed6938a4fbb788d46f421a98679a02fce0"
-    sha256 cellar: :any, x86_64_linux:  "7d177431afd66cbada06599e62702594724f02f7a1bba544668b053051ad0ae8"
+    manifest_sha256 "19402848878d6eff2c1ff9a387840c0ba4e4ad246b6fe96acbfd3d3ab1defc62"
+    sha256 cellar: :any, arm64_golden_gate: "d07bbea8b6e086d0cf9b3fef70922c4ea94bd63a9624a76e676123c038e0b638"
+    sha256 cellar: :any, arm64_tahoe:       "731345a4ea45bf6b6fc35d5a3bfc2bd8c1249cd60db89a3a7730f822112e4951"
+    sha256 cellar: :any, arm64_sequoia:     "9f670f14e056431a696da9dc113d749e2ca47129436c4ac01fe96a628a425f54"
+    sha256 cellar: :any, arm64_linux:       "1ba531a0af4c7be6fdc3bd656a8e213db3a16c6cd65a0e769a952dcb691f6271"
+    sha256 cellar: :any, x86_64_linux:      "c0e3a4867727db9430396d993f3e08a49bddbb17d9d59de905d1b05909bcdb56"
   end
 
   depends_on "lzlib"
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args
@@ -30,20 +32,14 @@ class Tarlz < Formula
   end
 
   test do
-    spath = testpath/"source"
-    dpath = testpath/"destination"
-    stestfilepath = spath/"test.txt"
-    dtestfilepath = dpath/"source/test.txt"
-    lzipfilepath = testpath/"test.tar.lz"
-    stestfilepath.write "TEST CONTENT"
+    archive = testpath/"test.tar.lz"
+    (testpath/"source/test.txt").write "TEST CONTENT"
+    (dest = testpath/"destination").mkpath
 
-    mkdir_p spath
-    mkdir_p dpath
+    system bin/"tarlz", "-C", testpath, "-cf", archive, "source"
+    assert_path_exists archive
 
-    system bin/"tarlz", "-C", testpath, "-cf", lzipfilepath, "source"
-    assert_path_exists lzipfilepath
-
-    system bin/"tarlz", "-C", dpath, "-xf", lzipfilepath
-    assert_equal "TEST CONTENT", dtestfilepath.read
+    system bin/"tarlz", "-C", dest, "-xf", archive
+    assert_equal "TEST CONTENT", (dest/"source/test.txt").read
   end
 end

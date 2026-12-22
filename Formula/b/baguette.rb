@@ -1,24 +1,35 @@
 class Baguette < Formula
   desc "Headless iOS Simulator manager and host-side input injection for iOS 26"
   homepage "https://tddworks.github.io/baguette/"
-  url "https://github.com/tddworks/baguette/archive/refs/tags/v0.1.97.tar.gz"
-  sha256 "90785b339da7ac2925a706c0f7e624640ebda60b563a9cecb3c4d777868b7da5"
+  url "https://github.com/tddworks/baguette/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "cc4d21bb55141ae3700d2e01f3470cc06eecb8e42d0922b1d28cf2bd38d70c2a"
   license "Apache-2.0"
   head "https://github.com/tddworks/baguette.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe: "cb4d7960c42c2c4f02a4f51d60342919aa7ca10da62ea550729484d652433f55"
+    manifest_sha256 "c52d2783264b5b15b6da6f75984b9bf5d038041351d5c82f26ef39558a4a24ae"
+    sha256 cellar: :any, arm64_golden_gate: "6bbca13c53c288c6012cc33d169ef2f5f7020fbaf2ed959d9cdcd8b174cb9a96"
+    sha256 cellar: :any, arm64_tahoe:       "e506dc6db7b8e14601c886a4bbb33ff0a1ebed225a6d67939906ad087fdafecb"
   end
 
   depends_on xcode: ["26.0", :build]
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
+  # `swift build` fetches packages
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     # replace version like upstreams release process
-    inreplace "Sources/Baguette/App/Version.swift",
-              "let baguetteVersion = \"0.1.61\"",
-              %Q(let baguetteVersion = "#{version}")
+    inreplace "Sources/Commands/Version.swift",
+              'let baguetteVersion = "0.1.61"',
+              "let baguetteVersion = \"#{version}\""
 
     # Rebuild the iOS-Simulator injection dylibs from source: upstream ships them prebuilt and universal,
     # which `brew audit` rejects. Mirrors each Injected/*/build.sh, for this arch only.
@@ -60,6 +71,8 @@ class Baguette < Formula
     libexec.install ".build/release/Baguette" => "baguette"
     libexec.install ".build/release/Baguette_Baguette.bundle"
     bin.install_symlink libexec/"baguette"
+
+    deuniversalize_machos
   end
 
   test do

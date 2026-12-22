@@ -7,6 +7,7 @@ class LibunwindHeaders < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "511819e727aab26a6012513a195d6e6dbbb8e9cd27a53586532967b748441824"
     sha256 cellar: :any_skip_relocation, all: "c577eb37a7a223cb6ace388cf86d3b3c436e41ca7d058d949458f0b204046a58"
   end
 
@@ -17,10 +18,27 @@ class LibunwindHeaders < Formula
   deprecate! date: "2026-05-17", because: :unmaintained
   disable! date: "2027-05-17", because: :unmaintained
 
+  deny_network_access!
+
   def install
     cd "libunwind" do
       include.install Dir["include/*"]
       (include/"libunwind").install Dir["src/*.h*"]
     end
+  end
+
+  test do
+    (testpath/"test.c").write <<~C
+      #include <stdio.h>
+      #include <libunwind.h>
+      #include <mach-o/compact_unwind_encoding.h>
+
+      int main(void) {
+        printf("0x%08x\\n", (unsigned)UNWIND_ARM64_MODE_FRAME);
+        return 0;
+      }
+    C
+    system ENV.cc, "test.c", "-I#{include}", "-o", "test"
+    assert_equal "0x04000000", shell_output("./test").strip
   end
 end

@@ -4,22 +4,30 @@ class Gastown < Formula
   url "https://github.com/gastownhall/gastown/archive/refs/tags/v1.1.0.tar.gz"
   sha256 "ddfaf8e774e9f3a281239c04592d04aee10afe621cbfa5df3e29310c9838d753"
   license "MIT"
+  revision 1
   head "https://github.com/gastownhall/gastown.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d22e1b8dfd9ddc572dc95278f322f58440873e0489b412f028b9d9c595f2cbd9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d22e1b8dfd9ddc572dc95278f322f58440873e0489b412f028b9d9c595f2cbd9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d22e1b8dfd9ddc572dc95278f322f58440873e0489b412f028b9d9c595f2cbd9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "43185d214231cb9b775e2c4931c2a9614561b5e6fd432f582720fb6a6df2d1d5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "361f7e4997fb48a94df7af73132ba5af3c69b13f0ccc66d7da995ce6defcf26f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "65c96bcb23693122ac7327608779305c37f9978cf4530e060807bb4209e85932"
+    manifest_sha256 "40a4fa97c05be8cd7808f3735ff7db0f619f3c978fe044fe08a9db59c4213be9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "16569af307eb9f748826dc349752cbdf1af973d165cdbc3bea6a9f3c97229f07"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "16569af307eb9f748826dc349752cbdf1af973d165cdbc3bea6a9f3c97229f07"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "16569af307eb9f748826dc349752cbdf1af973d165cdbc3bea6a9f3c97229f07"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2f228cd4bcf6538fc2763dcf93dcfd19954d5a6e569fa909bb3eee6a38a0f79f"
+    sha256 cellar: :any,                 x86_64_linux:      "ba271ecd30c05d75634e1abfa64034877dceec64197c947cc259b291b05d0af0"
   end
 
   depends_on "go" => :build
   depends_on "beads"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
 
   conflicts_with "genometools", "libslax", because: "both install `gt` binaries"
+
+  # Test binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

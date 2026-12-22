@@ -6,10 +6,13 @@ class Jsonlint < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "637d07836af2dc8db2236068c8c5b9db79b5500b265a068af7845148520af159"
     sha256 cellar: :any_skip_relocation, all: "f385934d75bcc430e766ac449f35048cb99579b9179f8d7e38bf38459047bac1"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

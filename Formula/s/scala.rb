@@ -1,9 +1,10 @@
 class Scala < Formula
   desc "JVM-based programming language"
   homepage "https://scala-lang.org/"
-  url "https://github.com/scala/scala3/releases/download/3.9.0/scala3-3.9.0.tar.gz"
-  sha256 "8ecddee33ecda620256e4b744b928d3ad6de64653bd41e4b6a308992b3b6bb31"
+  url "https://github.com/scala/scala3/releases/download/3.10.1/scala3-3.10.1.tar.gz"
+  sha256 "02bffb7cb800138fc78f54a42fa802feac50918d2202f58d4cd781abf6e953c9"
   license "Apache-2.0"
+  compatibility_version 1
 
   livecheck do
     url "https://www.scala-lang.org/download/"
@@ -11,12 +12,15 @@ class Scala < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "f5c47931ac30446fab0640587f03b69c4603920a39eda4f713101f3b82f3e944"
+    manifest_sha256 "19391fcdfdf81b832f9088ace84fc976dc7e40ac159d2f6210da88ffd098b9b0"
+    sha256 cellar: :any_skip_relocation, all: "ee2c41cfe2baf01fb6f5d1df758cdf9b7276fa620447a7794ca7b01bdefa7efe"
   end
 
   # JDK Compatibility: https://docs.scala-lang.org/overviews/jdk-compatibility/overview.html
   depends_on "openjdk"
   depends_on "scala-cli"
+
+  deny_network_access!
 
   def install
     rm Dir["bin/*.bat"]

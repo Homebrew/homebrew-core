@@ -1,9 +1,10 @@
 class Avisynthplus < Formula
   desc "Improved version of the AviSynth frameserver"
   homepage "https://avs-plus.net"
-  url "https://github.com/AviSynth/AviSynthPlus/archive/refs/tags/v3.7.5.tar.gz"
-  sha256 "2533fafe5b5a8eb9f14d84d89541252a5efd0839ef62b8ae98f40b9f34b3f3d5"
+  url "https://github.com/AviSynth/AviSynthPlus/archive/refs/tags/v3.7.6.tar.gz"
+  sha256 "8c019a934189688e73fe1cd85e6768cc0bc120fe1f4a3310c889060283c9e083"
   license "GPL-2.0-or-later"
+  compatibility_version 1
   head "https://github.com/AviSynth/AviSynthPlus.git", branch: "master"
 
   livecheck do
@@ -12,12 +13,12 @@ class Avisynthplus < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "8a80b4e719e788150160e0585e719b89f55c92f726d0250dfbf2390455207dbe"
-    sha256 arm64_sequoia: "2c452d3b25bba973f1e8ff57d85af94489c177639f0e9eb1bc5f966622ec80d1"
-    sha256 arm64_sonoma:  "0f17831e53889ceda0a5bf4878c14c3fb8896795a97ede0d09ea38f6e36cc1cb"
-    sha256 sonoma:        "a5df0ec857a195ec9c86189880b58341b1a1a90fe1aa4401239171b4646eac84"
-    sha256 arm64_linux:   "77b0a83a30fe2e3e1c3fc115d658fc9e9776fe70362f50ca27f33182704e8857"
-    sha256 x86_64_linux:  "e8849de05a2acd980696ef8f508cbec84d0d9ca30c7499b8bf31005b827c8f0c"
+    manifest_sha256 "be0144462428f493d448e3da32ff394899ba82f092183572f05972a21b0390eb"
+    sha256 arm64_golden_gate: "9f8926380d3e19a56eb2222e149e5383e8f670c428f9a34405b32ea39301db95"
+    sha256 arm64_tahoe:       "41b2bc58ddf5cfbf87c78705239d3c660741fdb8dc50a91076939d4e0340aa7d"
+    sha256 arm64_sequoia:     "69f00da4f099e889cca4d58a0f69344533332093b4061bca6b12534aa58114a5"
+    sha256 arm64_linux:       "b494d3dc138aa1b7ef4c977b3aad34606fb5c7359b6d9523808f39511a3296e3"
+    sha256 x86_64_linux:      "c3886160551d7752b811d0511a84368750e8c6872832a1e50215dfdf26124827"
   end
 
   depends_on "cmake" => :build
@@ -29,7 +30,12 @@ class Avisynthplus < Formula
     depends_on "hicolor-icon-theme"
   end
 
+  deny_network_access!
+
   def install
+    # Preserve per-file SIMD flags for code selected by runtime CPU detection.
+    ENV.runtime_cpu_detection
+
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

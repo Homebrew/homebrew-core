@@ -1,21 +1,27 @@
 class HarborCli < Formula
   desc "CLI for Harbor container registry"
   homepage "https://github.com/goharbor/harbor-cli"
-  url "https://github.com/goharbor/harbor-cli/archive/refs/tags/v0.0.26.tar.gz"
-  sha256 "2ce6c95839de85ac0dfa7f908faf486d11a7ac2cdaac3b8b27e75ccdb59c81a7"
+  url "https://github.com/goharbor/harbor-cli/archive/refs/tags/v0.0.29.tar.gz"
+  sha256 "1e7e907382ecf877b0fc21e28c6f062dd5a5c1a39e6e2d7fd00a4399c3c5fc44"
   license "Apache-2.0"
   head "https://github.com/goharbor/harbor-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "75d38377c0081bfac5b17108aee885bd4cfd4e4162f284c7a6763d2e861b3951"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bf6cf1a20aa02b391083da46686815a922256907eac228d9e12c3c49c04550cd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "53b43eef46b7d9c30c5a6440dc63cbd69697e9815b84a5d8e3727ef4dac2558f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f1928085497768837398421ce304ed1eeccc64495f09b94fa7ca0fd1396230f0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "227d92d12d90bdebe5c4307e5f7262c4a020f5c7fa4e077724bf47856c947e1c"
-    sha256 cellar: :any,                 x86_64_linux:  "aba31f343be1d2de2e288e0c029618aac70a21a969c752ff628503d86f26a5cf"
+    manifest_sha256 "03ebce230a66face609af63d4b33f00f897de31c0d58209a3a11a1f064ba94a8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2363fac4f0190c0cb3e9270a398eb8c5c00785e0bcf2a2c135b881e8d9682a69"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ae2c8e1de0a1d9f28d5c90a8662cdfee553a5ac42c69d3aa58a3b6b295c2d7c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d1a86c87ff988dfad231c5f7c1fac10568843a94973fd78b453088b6d4f083f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "44139ef64a51241215e5c37e3976a9b39b9ed5e4830591448d0b734106886f32"
+    sha256 cellar: :any,                 x86_64_linux:      "1f955dfaec0eaeabdd4dce5a8d7850ed59f19ec7ed7e4b7fed6e29953b053764"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

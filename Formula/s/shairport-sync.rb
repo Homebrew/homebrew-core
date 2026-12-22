@@ -1,8 +1,8 @@
 class ShairportSync < Formula
   desc "AirTunes emulator that adds multi-room capability"
   homepage "https://github.com/mikebrady/shairport-sync"
-  url "https://github.com/mikebrady/shairport-sync/archive/refs/tags/5.5.tar.gz"
-  sha256 "5fcce2ee6b6fbda5fcfb381d0000ab799ec7ce4c285098da6bef82a17237945f"
+  url "https://github.com/mikebrady/shairport-sync/archive/refs/tags/5.9.tar.gz"
+  sha256 "4f64fa88742f980be8fb376938f8a5d5eab535bfb042da3184074d5ec7d0909e"
   license "MIT"
   head "https://github.com/mikebrady/shairport-sync.git", branch: "master"
 
@@ -12,23 +12,27 @@ class ShairportSync < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2cfb6fd26a6d1f94006d9a8d914f2209259c6d379d875073ff4bd85d5927f620"
-    sha256 arm64_sequoia: "1ae6fbe02ffd4ec128c52ac9368d4c6074f89f3c51a43abef0d14345c3698f5e"
-    sha256 arm64_sonoma:  "0e7889bbac9189819e53638f6afd63a28da6c8f6688c07e82309e674071ec07b"
-    sha256 arm64_linux:   "aebc0ec1788dcb879365dcfabd45728276be91953e8f52589673dea7a3d54fd3"
-    sha256 x86_64_linux:  "895eb38e70ded382f1c1823fd327a00301e1425dade1ae078f0715e1525fd2df"
+    manifest_sha256 "ebdbbd39a3cc9c5a40d2393feceb0c1b78e6750ebfc77d1a3a885c23177c6bfa"
+    sha256 arm64_golden_gate: "3415b7b8215a0ab59e831888b35e35687d20d07c6bcb8706894667eb11650c2b"
+    sha256 arm64_tahoe:       "bf272b8e63983a3e98f7bb9689257461e9f2814851f12fd3a5d50a9660011b84"
+    sha256 arm64_sequoia:     "bebcac2b15cd43e6c03f34802a152b04a8712130c986c4a17fc375d78ce83a13"
+    sha256 arm64_linux:       "1b343633d6351573759aec44cd30ceb064a97ad508ce8045f005abcaaea9032e"
+    sha256 x86_64_linux:      "ae880020c645530b18a2c0b49786291b6910969915f9d1df77b27a1abe886a61"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
+  depends_on "ffmpeg"
   depends_on "libao"
   depends_on "libconfig"
   depends_on "libdaemon"
   depends_on "libsoxr"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "popt"
   depends_on "pulseaudio"
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"

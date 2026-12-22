@@ -3,21 +3,21 @@ class Xonsh < Formula
 
   desc "Python-powered, cross-platform, Unix-gazing shell language and command prompt"
   homepage "https://xon.sh"
-  url "https://files.pythonhosted.org/packages/c1/28/974f44afd5c05bcfb012d52a91b514e629706048c85d669a29eab2f0369a/xonsh-0.24.2.tar.gz"
-  sha256 "461244cf1de8ed28d0c07cc548342b9e7969d46e17ef8d71b5d3064307930a25"
+  url "https://files.pythonhosted.org/packages/35/e3/b0632485c281227e04f6d0fd215df09cf37d7eee247928f1dd7e14a4dc4b/xonsh-0.25.0.tar.gz"
+  sha256 "87949263855c7b5338092c57b573ee8b959f001352a5631f98cef413995d5c7b"
   license "BSD-2-Clause-Views"
   head "https://github.com/xonsh/xonsh.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bd6f5febe88a740e4c4dca1374fa5ce1fbe6e4c85bdf75f6c39179ee8aff0f7b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "be2d52d63d46ccffb6313cc3dba49be635c6609242acebcd9121e272857017b1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8fb8bb34f74abfe7fd2a64d08e26149a4cd69072b6bd29944040eff0b0513c84"
-    sha256 cellar: :any_skip_relocation, sonoma:        "205915b9bce44c8a08b6222e91a4dc5e65ada04fc1a965c408cc368c7245482d"
-    sha256 cellar: :any,                 arm64_linux:   "68cb88360903556f2320da899c5891e39cd7ceef4846a36820ea92e7e56c58b2"
-    sha256 cellar: :any,                 x86_64_linux:  "9f2fa3eef2c63c50f0b8fbb99c630bb7490b567d4bf653dbab02cbd9ebd3d8fb"
+    manifest_sha256 "9eade39427cc0a34d3a67c6073ec330f32c7ca8b1126dc250fd7e6bda4ce0985"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6bef787c86b4d3c103522ecbb59e9ef54fc8631a659ddd9888097e49cc75b6f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "733875464be2647887d2dc800dd5413305ff98b02faf478f88713cb44d64e9c7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4191aaaacda7249c6d7a7ef81ff568023caccd2f9d639f9aec0f5a3ed8989075"
+    sha256 cellar: :any,                 arm64_linux:       "5ce4d5714d3b7091c5484d020f8ece81e8ff497321ebab0b4f80bd8f42ac9317"
+    sha256 cellar: :any,                 x86_64_linux:      "0a42afa2f0b03575c5c8ea2d3300b02a69e57a53ac20ac9e7a72766d25ba8b93"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages package_name: "xonsh[ptk,pygments,proctitle]"
 
@@ -37,14 +37,16 @@ class Xonsh < Formula
   end
 
   resource "setproctitle" do
-    url "https://files.pythonhosted.org/packages/8d/48/49393a96a2eef1ab418b17475fb92b8fcfad83d099e678751b05472e69de/setproctitle-1.3.7.tar.gz"
-    sha256 "bc2bc917691c1537d5b9bca1468437176809c7e11e5694ca79a9ca12345dcb9e"
+    url "https://files.pythonhosted.org/packages/49/b0/6b8a516c5a9e9630bd5293db78314ac012f690305fe93beadea388626efb/setproctitle-1.3.8.tar.gz"
+    sha256 "cafe209d064a6efb88cb45a03e97981ff8832802b2b5d009dde0197a3b7b41c8"
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/34/74/c6428f875774288bec1396f5bfcbc2d925700a4dad61727fd5f2b12f249d/wcwidth-0.8.2.tar.gz"
-    sha256 "91fbef97204b96a3d4d421609b80340b760cf33e26da123ff243d76b1fda8dda"
+    url "https://files.pythonhosted.org/packages/69/4a/82d61476a1ccc20d43d0805724c5de4baa4971131a8db1816705ef53fe16/wcwidth-0.9.3.tar.gz"
+    sha256 "dfe7cfbd4cb59db9fe0931bd6091ab4a95b3acc5d56bfb50fa9fef0ccba5dc5c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

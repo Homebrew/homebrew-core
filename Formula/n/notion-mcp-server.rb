@@ -1,15 +1,18 @@
 class NotionMcpServer < Formula
   desc "MCP Server for Notion"
   homepage "https://github.com/makenotion/notion-mcp-server"
-  url "https://registry.npmjs.org/@notionhq/notion-mcp-server/-/notion-mcp-server-2.5.1.tgz"
-  sha256 "d399ef17d829e15768a620dd65efbe1110736ca24d83dfcf8548323b02fb843d"
+  url "https://registry.npmjs.org/@notionhq/notion-mcp-server/-/notion-mcp-server-2.7.0.tgz"
+  sha256 "7072aa75a0d2131044cfc129d5525608b44b96d08620ff5dcab6a598d3988441"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "18e86c17e61199cdb3289766e5a1a22e38cb4278cd1bdb070ab5476651eb1c6a"
+    manifest_sha256 "89b0326cdee55be8602a323986da750129b75f965f28d4da8d76c95f2538721b"
+    sha256 cellar: :any_skip_relocation, all: "9a6a790de03ca7a1a9faedbceca6fe9714dc58b1cae2ca5fbf8c54a004897fb7"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -3,18 +3,21 @@ class Nodeenv < Formula
 
   desc "Node.js virtual environment builder"
   homepage "https://ekalinin.github.io/nodeenv/"
-  url "https://github.com/ekalinin/nodeenv/archive/refs/tags/1.10.0.tar.gz"
-  sha256 "5000579763a6e7f5e3d18ae8f69ae01b1b91ef2e4cb8b2d5d6a6f7f3e9a201b8"
+  url "https://github.com/ekalinin/nodeenv/archive/refs/tags/1.12.0.tar.gz"
+  sha256 "f3440cca5e907a733727b799d065ec56a9cd4be99ef5608eee0b7689d137893d"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "2ffa768f40d3865b095678e91ad8e2658d061d3c3d5571c0050d96ae0c4069f6"
+    manifest_sha256 "1fa376d488ae9d1015dc4173ba0a2e8120b39bbfd0ac86c55fa0f9c459516f80"
+    sha256 cellar: :any_skip_relocation, all: "9c8c160de1c363b8fd2c51adaaac767fa5245015a36a16fc909c67c521edc009"
   end
 
-  uses_from_macos "python"
+  depends_on "python@3.15"
+
+  allow_network_access! :test
 
   def install
-    rewrite_shebang detected_python_shebang(use_python_from_path: true), "nodeenv.py"
+    rewrite_shebang detected_python_shebang, "nodeenv.py"
     bin.install "nodeenv.py" => "nodeenv"
   end
 

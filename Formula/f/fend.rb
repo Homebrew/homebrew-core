@@ -1,8 +1,8 @@
 class Fend < Formula
   desc "Arbitrary-precision unit-aware calculator"
   homepage "https://printfn.github.io/fend"
-  url "https://github.com/printfn/fend/archive/refs/tags/v1.5.8.tar.gz"
-  sha256 "2c53922b83b693c852581942ddcf8e02e1bcd691f30c00e8066cdd6ab2070b86"
+  url "https://github.com/printfn/fend/archive/refs/tags/v1.5.9.tar.gz"
+  sha256 "3622b09d197d4be374880f3f97256633d0481e7a3c7da2f69f2cb5141aac1721"
   license "MIT"
   head "https://github.com/printfn/fend.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Fend < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "db21c648244b0a4d53fef9aeb10d7d0dc3b640af0229eb3a986fa58955cf417c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "23a873fb4f16bfa2c049f65b7c68d7dc3ac9976a81a4191eec08b2bcd508c3f5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "81f331397cacc008651ea31bb3a1618a1317eb11e4879cde6655036a86c7f4cb"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2c50f9bac90906163d04042ec31be34db7f24836f410c3a42685afa379d6dd15"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5783a60f33bce682339b2fcc8a74c80196895022b3dd0a08b15d678836963a98"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c3643edb40ac0aff3cf9cf5cc6a3733bfa2e5eb562ed959f11e93b7914ee1225"
+    manifest_sha256 "85a122c922436a758cc55da9ab66395998aada6fe36946a298491ab864a9f0ee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2a18235fa7f6de8f7f38d90e477147f24dfc372272fd833666b168833ffa760d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "23fe7e45d34f460baa763d2424bcc1d319c684881491720d89d21d5951f53f5d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d067d51b05963bc38be4c60133ead918e7dc1d5df4a386104f4729784ad001cb"
+    sha256 cellar: :any,                 arm64_linux:       "0293e2dfad04512cf43e0b02608989c95c21b3efdb08692851f5527f77d7f9e0"
+    sha256 cellar: :any,                 x86_64_linux:      "06e6725a3de6b1f8ed89be982d895aea9d15eef0839a1efea41f5e1cac3586b4"
   end
 
   depends_on "pandoc" => :build
@@ -25,14 +25,20 @@ class Fend < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
 
-    system "cargo", "install", *std_cargo_args(path: "cli")
+    system "cargo", "install", "--no-default-features", *std_cargo_args(path: "cli", features: "native-tls")
     system "./documentation/build.sh"
     man1.install "documentation/fend.1"
   end

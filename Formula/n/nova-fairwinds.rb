@@ -1,23 +1,29 @@
 class NovaFairwinds < Formula
   desc "Find outdated or deprecated Helm charts running in your cluster"
   homepage "https://github.com/FairwindsOps/nova"
-  url "https://github.com/FairwindsOps/nova/archive/refs/tags/v3.12.0.tar.gz"
-  sha256 "f2bb6e7b16efd5b6667840174693df0f95510baee1354a39ee3477d9a082732d"
+  url "https://github.com/FairwindsOps/nova/archive/refs/tags/v3.13.1.tar.gz"
+  sha256 "5a2de8cd2b8be747eff04f980cbb9d62e7a094dae3fb5817ca29f6e2ac2f112c"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/nova.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b6a71a7529095aa9c812aea57685bd8686a84373d71a949dc169bba6d8b3e624"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b6a71a7529095aa9c812aea57685bd8686a84373d71a949dc169bba6d8b3e624"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b6a71a7529095aa9c812aea57685bd8686a84373d71a949dc169bba6d8b3e624"
-    sha256 cellar: :any_skip_relocation, sonoma:        "42aaffdb24071f954e982ddc11c5381e228b0e18af65f32792a801af3486327b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e6ec73e30b1ebe49471ae51a848ad074742f90721910ef84007636e7cac7e97d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b53ff509779a2d8f105abe9f10e2325640585ccf9b648d7c280ec4ac5fd6b36f"
+    manifest_sha256 "fbe462147bb2d907150d51ab77c4348415b90a2ba0b8836c2878936e993997fb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88a0bed8dc8920b28ad7f62c7bc43032ba6d04ee5e9ebc80a0d182809931ede0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "88a0bed8dc8920b28ad7f62c7bc43032ba6d04ee5e9ebc80a0d182809931ede0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88a0bed8dc8920b28ad7f62c7bc43032ba6d04ee5e9ebc80a0d182809931ede0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3aaf89deda34b13bbc3551be46e5eb363bae6c40359c4fa0b40e02ad69855534"
+    sha256 cellar: :any,                 x86_64_linux:      "10f8215b3313e06fa1b49e3e00d5c5151c6770a5f4fcf9dffe008d24dea1c473"
   end
 
   depends_on "go" => :build
 
   conflicts_with "open-simh", because: "both install `nova` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.commit=#{tap.user}"

@@ -3,64 +3,50 @@ class MailDeduplicate < Formula
 
   desc "CLI to deduplicate mails from mail boxes"
   homepage "https://kdeldycke.github.io/mail-deduplicate/"
-  url "https://files.pythonhosted.org/packages/93/6f/74c987273c00163db2ea828f6e7a2e545605bce9608cf7d25ead5a1a0db0/mail_deduplicate-9.3.1.tar.gz"
-  sha256 "4e7968e0caef32635e9ed0198e795928c8728e8f6055064023a47fe29c883f59"
+  url "https://files.pythonhosted.org/packages/05/ed/d275eff89e5b62a5297c069f7aaba0aaa213a08f1412d67bc6032f413423/mail_deduplicate-9.7.2.tar.gz"
+  sha256 "048fccdfc1ca999a091ac27e2697ea58f8ce86d2741d26eb56ccd6cbbc4eadaa"
   license "GPL-2.0-or-later"
   head "https://github.com/kdeldycke/mail-deduplicate.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "57703fc7c9f2a2f3c7e1eed80bcc955dc229e2175b5693d5d2cbca182addd2c3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "57703fc7c9f2a2f3c7e1eed80bcc955dc229e2175b5693d5d2cbca182addd2c3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "57703fc7c9f2a2f3c7e1eed80bcc955dc229e2175b5693d5d2cbca182addd2c3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5c9cc70f9ed98c3825498e4bfbaf0dfb93c71b6db03df5943c28eb2b88bc3505"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5c9cc70f9ed98c3825498e4bfbaf0dfb93c71b6db03df5943c28eb2b88bc3505"
+    manifest_sha256 "507e4b971f5a4cc30d220be52dc970b33b25c5e89e5202a74a03d773ff9d4b49"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db22df3c9625adeed7fb2f6768f0dd3f254d76b5afac1d96957862ce91470b41"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac89cbf0f4b9e036b590fbe3f1c574b1092c248cd9fcdbe676139055887ac34c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3dba98cafb8695a7d0d38d66b89a95b1d1c8f3b0613e9e82369cb3ed84af2c2c"
+    sha256 cellar: :any,                 arm64_linux:       "533b6df528d758d8fa29480e18c95aa75bb6d54403da9a4da8bb3a9dc672b44f"
+    sha256 cellar: :any,                 x86_64_linux:      "83ff2c9765b28f07b20f66ab1edb52caa6a46716395698d765980191b5d984ca"
   end
 
   depends_on "rust" => :build # for click_extra > uv_build
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages exclude_packages: "certifi"
 
-  resource "boltons" do
-    url "https://files.pythonhosted.org/packages/47/99/12bace94ae2ba961bdc46d49277ff15d38dba074bc3987b0c0b4355a37a7/boltons-26.1.0.tar.gz"
-    sha256 "5764468aba493b15995ed17f46a16789023f123ca2a62d491a9ce825c1cbe26c"
-  end
-
   resource "bracex" do
-    url "https://files.pythonhosted.org/packages/ac/01/5f394b8bcd6e5b92f73130990960423bbb19711f906bd9fe9ea5557c667c/bracex-3.0.1.tar.gz"
-    sha256 "4e38e32392e4a4780fe15d644bfc7c8514057cfc3861e060b11814ce829c25e4"
+    url "https://files.pythonhosted.org/packages/66/6f/95a6fcb1c430007cda4122c77aace4541fba297f08e2be791ab235a4c548/bracex-3.2.4.tar.gz"
+    sha256 "c1e67eb59f81445dee15b2c588b7c81352b697cfbd6c4931a2943ea6b71eb5ea"
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
-    sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "click-extra" do
-    url "https://files.pythonhosted.org/packages/fd/59/f527fbd7c2d36c057073900b69da480d928f2d91840d08dcf80929512c81/click_extra-8.9.1.tar.gz"
-    sha256 "18a99d91d94375aaa27dc6a5efdebf6cb0cd0637bae49fd1cb6d8a6398cf8294"
+    url "https://files.pythonhosted.org/packages/f8/e3/59ccec0ba318598efc66827a9c90b83b313c3b51843c2e273a1f036eda52/click_extra-10.4.0.tar.gz"
+    sha256 "592c101ba95e964f026316ce686005e5839d091bba393f04e5613719e6b0fd0c"
   end
 
   resource "cloup" do
-    url "https://files.pythonhosted.org/packages/42/ca/cf02e965cfeb70d65c61fd3abb8022aaf5111a0de71b3c73a6ec2113aa25/cloup-3.1.0.tar.gz"
-    sha256 "637c1e628fe98f3f20a5e44da591a72b42bf54d7d4527190bf39ed5f64af7585"
-  end
-
-  resource "deepmerge" do
-    url "https://files.pythonhosted.org/packages/b7/6c/9f4577a36d5f463a3a3f8322bd65d33e1a1a6b6ba1d692a5ebc3cba19015/deepmerge-3.0.tar.gz"
-    sha256 "14ed69f063de64b7743985c732ccff5d6c34ff4560946e7fbfd99086b853b9ce"
+    url "https://files.pythonhosted.org/packages/05/e2/d41446c6195eff0db3b671ddb202e39f42f9ea7c0dd15cd43fbf5cf0d7f7/cloup-4.0.0.tar.gz"
+    sha256 "83b0870ee863bcc85129e40e1b208bcfdebe4cd2142e9ce1d0daf7d276cab038"
   end
 
   resource "extra-platforms" do
-    url "https://files.pythonhosted.org/packages/3d/e1/01785853e8f1b1029b7417f4ca057ff1c58690e7e8bd97f2e79c101287ab/extra_platforms-13.7.0.tar.gz"
-    sha256 "888437802eb1734de914c1dce062371c1c942acdddbfa0b94dd04be99eec0240"
-  end
-
-  resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/ea/06/cf1564dcc2e2261c8c8c6c05628dc8b418943bdae2a4e58640ceb2f770fa/platformdirs-4.11.5.tar.gz"
-    sha256 "e8b31f4f8bcbbedef91a6b57a706255e4f148d2a4e01648382a0a47342539173"
+    url "https://files.pythonhosted.org/packages/99/37/5c2fde6d7c6036fd53144e63b37d8632314f791f3d681d3fcf0456d06292/extra_platforms-14.0.1.tar.gz"
+    sha256 "c58c5cb5dab87ee907b977be403ed2fa2e923bdc27bd39c76c6b60c99ea0700c"
   end
 
   resource "tabulate" do
@@ -68,20 +54,22 @@ class MailDeduplicate < Formula
     sha256 "e2cfde8f79420f6deeffdeda9aaec3b6bc5abce947655d17ac662b126e48a60d"
   end
 
-  resource "tomlkit" do
-    url "https://files.pythonhosted.org/packages/94/96/e07752635b98536177fa1f37671c8f3cdde2e724c6bcf6034b2cfb571565/tomlkit-0.15.1.tar.gz"
-    sha256 "e25bbf38843005246210a12982776f27f99cb9be67160e14434d0c0d21ee1e97"
+  resource "tomlrt" do
+    url "https://files.pythonhosted.org/packages/91/b7/008d6ccd7a4b4987616ab9ab4dcfb2a8b44e52e0b75ca9fcec616a901388/tomlrt-2.3.4.tar.gz"
+    sha256 "00526a86d491c7945061f706be6773f750fe37fe2fed07e5cae57d76e657baff"
   end
 
   resource "wcmatch" do
-    url "https://files.pythonhosted.org/packages/57/43/30e407989e313677dbb9d5f045f966549a7254834571e342eaa4b55cc67b/wcmatch-11.0.1.tar.gz"
-    sha256 "1ea2b4fa678b8ca268253798d5963935df39132d47c3e241c0a0732224005e7d"
+    url "https://files.pythonhosted.org/packages/96/3a/fd5e95b2c1c04e3874682f9796d06f7389e2a95ab581177800ca17e785fa/wcmatch-12.0.4.tar.gz"
+    sha256 "23fe77fbfa3fff9e46f0f4a3d1891065270596774bd6131bd2f973fb822242a1"
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/34/74/c6428f875774288bec1396f5bfcbc2d925700a4dad61727fd5f2b12f249d/wcwidth-0.8.2.tar.gz"
-    sha256 "91fbef97204b96a3d4d421609b80340b760cf33e26da123ff243d76b1fda8dda"
+    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
+    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
@@ -111,6 +99,6 @@ class MailDeduplicate < Formula
     # Run mail-deduplicate to check functionality
     output = shell_output("#{bin}/mdedup --dry-run " \
                           "--export=#{testpath}/deduped_mail.mbox test_mail1.eml test_mail2.eml 2>&1")
-    assert_match "No mail selected to perform action on", output
+    assert_match "DRY RUN: would have Copied 2/2 mails", output
   end
 end

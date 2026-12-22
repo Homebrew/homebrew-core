@@ -1,8 +1,8 @@
 class BazelAT8 < Formula
   desc "Google's own build tool"
   homepage "https://bazel.build/"
-  url "https://github.com/bazelbuild/bazel/releases/download/8.8.0/bazel-8.8.0-dist.zip"
-  sha256 "71cea4e6df77d5d85e185db7f238d96db50132bf40c94e4978a35d92eaf42108"
+  url "https://github.com/bazelbuild/bazel/releases/download/8.9.0/bazel-8.9.0-dist.zip"
+  sha256 "6320f08f70285bcae626ce10dc3e281088b748532b182d7ad77453acd146a8b3"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,12 @@ class BazelAT8 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "45ab17c56c065ada98033d83604ae330bf416e39f5d7dc97655fd69ca6296c32"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "68c06176600a688cebde2b0b719e612e05ff20b700531597df7eb411b2b8236e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "819f7f90b0c7e38f1566d2b5cb63eb3c763073fcf25ca429867e3fc8c1ffac2e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b0099f6e24178be4bea03b13bab549836052c5a5bda89b5e69bad8bda3d43dbf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f02618a3fc77f4c914127c252a6a68f0e2c17c2f8c6003b1b94b1df593160a60"
+    manifest_sha256 "9c28c123cba6af517dc28a15a06426fd04b94200cfe757617b2887b57b71ba3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82145d357e631aa73fa9387ace404d2263f425a55c4c1829ff08d306c5b6f45e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24e1bdc956e3f3805883bb024aaeaac924e92a43094a29e131ae3892a71f4dc0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "803f273f969a3ac5cf78ad637b4c423ff0a84e92e23dbb59869d675c85cb2f85"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e945f6374753e798c0a9a74c90095f8bd28d9d7e6ff7d7cefe3a847ffcad00b9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8de376f56f4c6b0f568ee57f1c8afd7aa49a41926882dee12af5edb5d36c73df"
   end
 
   keg_only :versioned_formula
@@ -42,6 +43,17 @@ class BazelAT8 < Formula
     end
   end
 
+  resource "bazel-completion.fish" do
+    url "https://github.com/bazelbuild/bazel/releases/download/8.9.0/bazel-8.9.0-completion.fish"
+    sha256 "79c1ed68bba9607cb14a9c206afe1686a71c5d3bb7e5a5ca3e11b570265a836a"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
+  allow_network_access! :test
+
   def bazel_real
     libexec/"bin/bazel-real"
   end
@@ -54,6 +66,11 @@ class BazelAT8 < Formula
     ENV["BAZEL_WRKDIR"] = buildpath/"work"
     # Force Bazel to use brew OpenJDK
     extra_bazel_args = ["--tool_java_runtime_version=local_jdk"]
+    if OS.mac?
+      # Tools built for the exec configuration only follow `--host_macos_minimum_os`
+      extra_bazel_args << "--macos_minimum_os=#{MacOS.version}.0"
+      extra_bazel_args << "--host_macos_minimum_os=#{MacOS.version}.0"
+    end
     ENV.merge! java_home_env.transform_keys(&:to_s)
     # Bazel clears environment variables which breaks superenv shims
     ENV.remove "PATH", Superenv.shims_path
@@ -70,7 +87,7 @@ class BazelAT8 < Formula
       extra_bazel_args << "--linkopt=-Wl,--dynamic-linker=#{ENV["HOMEBREW_DYNAMIC_LINKER"]}"
     end
 
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       extra_bazel_args << "--linkopt=-fuse-ld=lld"
       extra_bazel_args << "--host_linkopt=-fuse-ld=lld"
     end
@@ -81,20 +98,15 @@ class BazelAT8 < Formula
 
     cd "sources" do
       system "./compile.sh"
-      system "./output/bazel", "--output_user_root=#{buildpath}/output_user_root",
-                               "build",
-                               *extra_bazel_args,
-                               "scripts:bash_completion",
-                               "scripts:fish_completion"
+
+      generate_completions_from_executable("./output/bazel", "--batch", "help", "completion", shells: [:bash])
+      fish_completion.install resource("bazel-completion.fish").cached_download => "bazel.fish"
+      zsh_completion.install "scripts/zsh_completion/_bazel"
 
       bin.install "scripts/packages/bazel.sh" => "bazel"
       ln_s bazel_real, bin/"bazel-#{version}"
       (libexec/"bin").install "output/bazel" => "bazel-real"
       bin.env_script_all_files libexec/"bin", java_home_env
-
-      bash_completion.install "bazel-bin/scripts/bazel-complete.bash" => "bazel"
-      zsh_completion.install "scripts/zsh_completion/_bazel"
-      fish_completion.install "bazel-bin/scripts/bazel.fish"
     end
 
     # Workaround to avoid breaking the zip-appended `bazel-real` binary.

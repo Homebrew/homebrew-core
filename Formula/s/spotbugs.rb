@@ -1,17 +1,18 @@
 class Spotbugs < Formula
   desc "Tool for Java static analysis (FindBugs's successor)"
   homepage "https://spotbugs.github.io/"
-  url "https://repo.maven.apache.org/maven2/com/github/spotbugs/spotbugs/4.10.4/spotbugs-4.10.4.tgz"
-  sha256 "72bc0d4edd686e462c0f71f42a049b27bf4da6708797ff7b2b56dd202714b4e5"
+  url "https://github.com/spotbugs/spotbugs/releases/download/4.10.5/spotbugs-4.10.5.tgz"
+  sha256 "cce3244900cc215ccd9f5a8db29ed9468fc47824faf662f4fad005343d96007e"
   license "LGPL-2.1-or-later"
 
   livecheck do
-    url "https://repo.maven.apache.org/maven2/com/github/spotbugs/spotbugs/"
-    regex(%r{href=["']?v?(\d+(?:\.\d+)+)/?["' >]}i)
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e80ff37b2d5081732eb35efe4757539664ad74242e4092e40cacf0b2182a1f2a"
+    manifest_sha256 "b9f2fa842ac1ff33ec3c69267c1ad4d87739f3c4f178c35ac4a0ba262d19db24"
+    sha256 cellar: :any_skip_relocation, all: "d55488bdf0421e05da53eae4f78088d1ef3e2c3e7596385fc49e3accaaa7dd3a"
   end
 
   head do
@@ -23,6 +24,8 @@ class Spotbugs < Formula
   depends_on "openjdk"
 
   conflicts_with "fb-client", because: "both install a `fb` binary"
+
+  deny_network_access!
 
   def install
     ENV["JAVA_HOME"] = formula_opt_prefix("openjdk")
@@ -49,8 +52,8 @@ class Spotbugs < Formula
         }
       }
     JAVA
-    system Formula["openjdk"].bin/"javac", "HelloWorld.java"
-    system Formula["openjdk"].bin/"jar", "cvfe", "HelloWorld.jar", "HelloWorld", "HelloWorld.class"
+    system formula_opt_bin("openjdk")/"javac", "HelloWorld.java"
+    system formula_opt_bin("openjdk")/"jar", "cvfe", "HelloWorld.jar", "HelloWorld", "HelloWorld.class"
     output = shell_output("#{bin}/spotbugs -textui HelloWorld.jar")
     assert_match(/M V EI.*\nM C UwF.*\n/, output)
   end

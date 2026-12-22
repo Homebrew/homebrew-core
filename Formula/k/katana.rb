@@ -1,21 +1,27 @@
 class Katana < Formula
   desc "Crawling and spidering framework"
   homepage "https://github.com/projectdiscovery/katana"
-  url "https://github.com/projectdiscovery/katana/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "eface6334d46ad8235e647bc5c6853c4defd34dfc2c8703a5fb52824025a2d59"
+  url "https://github.com/projectdiscovery/katana/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "d5b3d4f6facb1f6c0e888f031d46ac0d383d42906e1bcdbeb3305fca1695a405"
   license "MIT"
   head "https://github.com/projectdiscovery/katana.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3987951ad50ff7dccda0c9ca1cb33070e288a491b83c06204459e5f847df18d5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3987951ad50ff7dccda0c9ca1cb33070e288a491b83c06204459e5f847df18d5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3987951ad50ff7dccda0c9ca1cb33070e288a491b83c06204459e5f847df18d5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4c1f22ee6ba3170ddaa4282dfb1365da5c88d0314f16794900faa326e59d115b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "03c5c6bb8f2986110343989ba12118807f186d0b1bd187bdc6b56472ace0f535"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1947661e2533c9dc13a648be10fe0c898eb522f4a1a1435810014cfa152a1f15"
+    manifest_sha256 "7c6cca7e3ba917110db025a101cb23263d43a91de8f6704626fa0b953918936b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "070657f463989108a01e4f29c34af353a109ca6920a732eb44b6525d048be119"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "070657f463989108a01e4f29c34af353a109ca6920a732eb44b6525d048be119"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "070657f463989108a01e4f29c34af353a109ca6920a732eb44b6525d048be119"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "95e821f806a55f478e9b01521235be08ef9d1cde799fd52d16eaa511ab55ccfb"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "afdb9f0b997bf83b1135c8f449d6639549d4e413cd3d29e2541fe8f1c3643f0c"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"

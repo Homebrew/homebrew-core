@@ -4,22 +4,15 @@ class Libu2fServer < Formula
   url "https://developers.yubico.com/libu2f-server/Releases/libu2f-server-1.1.0.tar.xz"
   sha256 "8dcd3caeacebef6e36a42462039fd035e45fa85653dcb2013f45e15aad49a277"
   license "BSD-2-Clause"
-  revision 3
+  revision 4
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:    "bfeddb8ea5570906354b711dd21758baaa28c612ddde47ec17f22f30c2d8b9ac"
-    sha256 cellar: :any,                 arm64_sequoia:  "ba4f595c0638e3c766d45b0bae4ae189482ef6e14611073cee2c805d8ff947aa"
-    sha256 cellar: :any,                 arm64_sonoma:   "02828c78b609450b8675cda154506543bdd3b6c7290af5ff8dc6031e28d1073f"
-    sha256 cellar: :any,                 arm64_ventura:  "3ee5815ba1a374c9a85206466bd83b20f5de894ede219927281bf17cf4a1f415"
-    sha256 cellar: :any,                 arm64_monterey: "78d60a35c880f7f993f07eb38dc6d1944082ca6325d88c6ee4f22a34fe9cb50f"
-    sha256 cellar: :any,                 arm64_big_sur:  "8e294e52f4bc809affacf5a39d61eda94851600d345c946c942bbeda202dc607"
-    sha256 cellar: :any,                 sonoma:         "ac197783bab5879b29b56d80da3c931482313e9e3314fb9c9be7f6a5f083ae0a"
-    sha256 cellar: :any,                 ventura:        "e69be1150f198f72d7ed21bef98e94ae97eb893b68d09cd09b0f8673f5b800e6"
-    sha256 cellar: :any,                 monterey:       "d45bdb7ea77081757ae316157db4dea008f06a2998345f6e3c64c98f46830535"
-    sha256 cellar: :any,                 big_sur:        "f22956d7adce96f3e73bf0e6584f864f2f2aec7137398f5e6a151965f30655fd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "380db415620d20a896929d242dfeceae1ee2588ad8fd18544fef87b3f10a2d0c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "c7e4dfb9db89bfc5720aba123638286a77d5d76d9bb108a1bf7b2c1bf01ffa6e"
+    manifest_sha256 "65ae148760b74e29f969337cb3c747616db9334e3513064ee737a1bd2f243a45"
+    sha256 cellar: :any, arm64_golden_gate: "59f0515b756b791b09d679388ad5c7b43a9f0f00b9f58d7132811aa236ca0be3"
+    sha256 cellar: :any, arm64_tahoe:       "a76f87a11f1a8f488d21d4d3669f70113665921bdd469875dd13b4ce5aec3bb8"
+    sha256 cellar: :any, arm64_sequoia:     "6314feddac6c047aaf6e5225c275a1908e39c162685b45c39be866dca77091e3"
+    sha256 cellar: :any, arm64_linux:       "71ea095fbe97fd0ac32de3c95907d20012a8ecdb2a9a09c925c1c6c8e6546011"
+    sha256 cellar: :any, x86_64_linux:      "e5cd37fc774c251bd110b13f832a5a34b39b82ff062eda33020712770d6ab6bf"
   end
 
   # https://www.yubico.com/support/terms-conditions/yubico-end-of-life-policy/eol-products/
@@ -31,7 +24,7 @@ class Libu2fServer < Formula
   depends_on "help2man" => :build
   depends_on "pkgconf" => :build
   depends_on "json-c"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   # Compatibility with json-c 0.14. Remove with the next release.
   patch do
@@ -40,6 +33,8 @@ class Libu2fServer < Formula
     type :backport
     resolves "https://github.com/Yubico/libu2f-server/pull/42"
   end
+
+  deny_network_access!
 
   def install
     ENV["LIBSSL_LIBS"] = "-lssl -lcrypto -lz"

@@ -1,8 +1,8 @@
 class Git < Formula
   desc "Distributed revision control system"
   homepage "https://git-scm.com"
-  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.55.0.tar.xz"
-  sha256 "457fdb04dc8728e007d4688695e6912e6f680727920f2a40bf11eacc17505357"
+  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz"
+  sha256 "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725"
   license all_of: [
     "GPL-2.0-only",
     "GPL-2.0-or-later",  # imap-send.c; trace.c; ...
@@ -19,12 +19,12 @@ class Git < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "8cae58826d317457128023d07c07f00ac00aaf3019356ff72a837e804f5d0306"
-    sha256 arm64_sequoia: "5df08160c5e705ffcce25edfe1bb189d50fd3366a0e451fc254a8d70904adc5f"
-    sha256 arm64_sonoma:  "3d7a66500cc7bf1530d7a5e862f4b4c2e317ed53c95bf76c012ce8ff7ec92ae7"
-    sha256 sonoma:        "f7477c65f53669d1f9fd90ad2d633e6c009d5f6b0e10e039c15ebc022ac18bde"
-    sha256 arm64_linux:   "ea73cb7a909a7c80c2c5474b15b53659dd04b1222efd678e9a693bb06a7ed314"
-    sha256 x86_64_linux:  "01365c33768a2cb170a34f8f201ea3f3a7bb8c0d2140640ff3fbc58584e9758e"
+    manifest_sha256 "1547dcae744cf867f3adf14b99e77fedfa27c424301dd66703a3208547089ffc"
+    sha256 arm64_golden_gate: "3b38abe9510ed0e4fc527e014dad471ae5e74b68678c059f17aa1fef52059b71"
+    sha256 arm64_tahoe:       "ec38d88dcd5033785acda12e1f02c5615adebf77ddda8b7db01ef4bcef399666"
+    sha256 arm64_sequoia:     "830305d99d7df7cb55dba5fd661f41d7321f86087d07ad2d6544dc3b83e0982f"
+    sha256 arm64_linux:       "50400ac59543f7d17000fc2f43abab8f467eecbbe98f0c7865ebb4ca3b347306"
+    sha256 x86_64_linux:      "dbfa6f31589e2f8af4d91d2dc999b03e9fca9493d9d50b9ad8c4c4c87ea2f64c"
   end
 
   depends_on "gettext" => :build
@@ -42,7 +42,7 @@ class Git < Formula
   end
 
   on_linux do
-    depends_on "openssl@3" # for git-imap-send (GPL-2.0-or-later), uses CommonCrypto on macOS
+    depends_on "openssl@4" # for git-imap-send (GPL-2.0-or-later), uses CommonCrypto on macOS
     depends_on "zlib-ng-compat"
   end
 
@@ -52,8 +52,8 @@ class Git < Formula
   end
 
   resource "html" do
-    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-htmldocs-2.55.0.tar.xz"
-    sha256 "d1142c4e28b469d297d6df6519653e92a76c952f55202fde17a72a3b03d49437"
+    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-htmldocs-2.98.0.tar.xz"
+    sha256 "4e60669613ddf2a06ffb68f8ea2d7010b2292133c07f25aece3552f13d365ab9"
 
     livecheck do
       formula :parent
@@ -61,8 +61,8 @@ class Git < Formula
   end
 
   resource "man" do
-    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-manpages-2.55.0.tar.xz"
-    sha256 "a32d432f80df46a14a05d1104c72d5a13fe27e9feba9aa0f017e54131db6b982"
+    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-manpages-2.98.0.tar.xz"
+    sha256 "36be2202577841bf61fbf5c7fe52bc82e9ad0656df4d01633353396c0df2b39d"
 
     livecheck do
       formula :parent
@@ -74,7 +74,7 @@ class Git < Formula
     sha256 "7b29c45add19d3d5084b751f7ba89a8e40479a446ce21cfd9cc741e558332a00"
   end
 
-  deny_network_access! [:build, :postinstall]
+  allow_network_access! :test
 
   def install
     odie "html resource needs to be updated" if build.stable? && version != resource("html").version
@@ -119,8 +119,7 @@ class Git < Formula
     args += if OS.mac?
       %w[NO_OPENSSL=1 APPLE_COMMON_CRYPTO=1]
     else
-      openssl_prefix = formula_opt_prefix("openssl@3")
-
+      openssl_prefix = dep("openssl").opt_prefix
       %W[NO_APPLE_COMMON_CRYPTO=1 OPENSSLDIR=#{openssl_prefix}]
     end
 

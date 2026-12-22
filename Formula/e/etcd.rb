@@ -2,21 +2,29 @@ class Etcd < Formula
   desc "Key value store for shared configuration and service discovery"
   homepage "https://etcd.io"
   url "https://github.com/etcd-io/etcd.git",
-      tag:      "v3.7.1",
-      revision: "5e7fd0de9a57db03ecc11794dc40403a734c07bb"
+      tag:      "v3.7.5",
+      revision: "fa584c3d18508839a18415675572391aeacd0646"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/etcd-io/etcd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e77c3f1ce01a9acf550251a874879769d738fa893dce62ac3c9ffa84197dba4f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e77c3f1ce01a9acf550251a874879769d738fa893dce62ac3c9ffa84197dba4f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e77c3f1ce01a9acf550251a874879769d738fa893dce62ac3c9ffa84197dba4f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f8de28b8fc4b368984a14eafeefd824b8ab46a39aea039ce8d32dafae1938578"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "91f3b43636ec5cd82663db1a232217483158de6687561dcded40419d1595c6fc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2536b0d8da2ccc0367830ea57888093e0eb01c9c91717048385e1bedbf5200e7"
+    manifest_sha256 "4910014c8c58a03687da209af404cf66e99b63ca431fc47bb26a552e454eaa9c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ae3f2fc3fe6dbd1a8c50921059c7868a767fc87b7dff850e9147faeebb447b7c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae3f2fc3fe6dbd1a8c50921059c7868a767fc87b7dff850e9147faeebb447b7c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae3f2fc3fe6dbd1a8c50921059c7868a767fc87b7dff850e9147faeebb447b7c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "160f6d7905827512a1b3f9c9e28fc1f97a6d258c04d7cc1b09e7af4787a6bcf4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0c805af56afbb8060fbb4c420b6b35c6d9be204e4f7e187fdcafa8b6909a1dff"
   end
 
   depends_on "go" => :build
+
+  # `test do` block runs a local etcd server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "build"
@@ -33,29 +41,28 @@ class Etcd < Formula
 
   test do
     test_string = "Hello from brew test!"
-    etcd_pid = spawn bin/"etcd", "--force-new-cluster", "--logger=zap", "--data-dir=#{testpath}"
-    sleep 10
+    with_test_process(bin/"etcd", "--force-new-cluster", "--logger=zap", "--data-dir=#{testpath}") do
+      sleep 10
 
-    key_base64 = ["brew_test"].pack("m0")
-    value_base64 = [test_string].pack("m0")
+      key_base64 = ["brew_test"].pack("m0")
+      value_base64 = [test_string].pack("m0")
 
-    # PUT the key using the v3 API
-    put_payload = { key: key_base64, value: value_base64 }.to_json
-    system "curl", "-L", "http://127.0.0.1:2379/v3/kv/put", "-X", "POST", "-d", put_payload
+      # PUT the key using the v3 API
+      put_payload = { key: key_base64, value: value_base64 }.to_json
+      system "curl", "-L", "http://127.0.0.1:2379/v3/kv/put", "-X", "POST", "-d", put_payload
 
-    # GET the key back
-    get_payload = { key: key_base64 }.to_json
-    curl_output = shell_output("curl -L http://127.0.0.1:2379/v3/kv/range -X POST -d '#{get_payload}'")
-    response_hash = JSON.parse(curl_output)
+      # GET the key back
+      get_payload = { key: key_base64 }.to_json
+      curl_output = shell_output("curl -L http://127.0.0.1:2379/v3/kv/range -X POST -d '#{get_payload}'")
+      response_hash = JSON.parse(curl_output)
 
-    retrieved_value_base64 = response_hash.dig("kvs", 0, "value")
-    retrieved_value = retrieved_value_base64.unpack1("m")
+      retrieved_value_base64 = response_hash.dig("kvs", 0, "value")
+      retrieved_value = retrieved_value_base64.unpack1("m")
 
-    assert_equal test_string, retrieved_value
+      assert_equal test_string, retrieved_value
 
-    assert_equal "OK\n", shell_output("#{bin}/etcdctl put foo bar")
-    assert_equal "foo\nbar\n", shell_output("#{bin}/etcdctl get foo 2>&1")
-  ensure
-    Process.kill("HUP", etcd_pid)
+      assert_equal "OK\n", shell_output("#{bin}/etcdctl put foo bar")
+      assert_equal "foo\nbar\n", shell_output("#{bin}/etcdctl get foo 2>&1")
+    end
   end
 end

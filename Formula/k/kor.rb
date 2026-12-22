@@ -1,20 +1,27 @@
 class Kor < Formula
   desc "CLI tool to discover unused Kubernetes resources"
   homepage "https://github.com/yonahd/kor"
-  url "https://github.com/yonahd/kor/archive/refs/tags/v0.6.9.tar.gz"
-  sha256 "2b354562dd032a629dec136bb38c288886f5d362dabbd2597bf9bde8628b59e1"
+  url "https://github.com/yonahd/kor/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "6a63c1c97e23398b2ab731a0e7bce1191ebb6430a037c98a15a1f0abdd720679"
   license "MIT"
   head "https://github.com/yonahd/kor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dac701ca478b47ae91e0001f3fbdf7c03d6ddf924819f74c38e5c2276d12cc10"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "722638c29705dd0f21a39d0b7e933b56b35b7bf8187b70d06774fc1b76d62d08"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "85716b98a25d177c1a1714be3b14d4551e0230efa841a82d9fe8d384d52fc8b5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "49ec91bfea64cfc3dff65409d393d90caff7ec59f76879cb43cd023990ec6e6b"
-    sha256 cellar: :any,                 x86_64_linux:  "ca4949616867ffc9b820f736f6db8b79ee50bc6f5fa1128d68226d48d1ed100f"
+    manifest_sha256 "5801f130b59eecf4a1d68ee24684a6f32b6df39b9dd631d99fe6ac48c7f22adb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de951069b863b1cb8d161ec22d798a60e2b99bac730b6873f47584023617fb64"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95fe84953763cb3ac612d9cd8cf4341bd23191d2c2ac6f6f846925693b541ee4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8061d157e77bda70b6d8e994985d0f092c2e9c08c36b07fc5a311b9553264f92"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "88084f7dcb507c97d0d182f298160648b8fae80b044705a971be6184f17cb71c"
+    sha256 cellar: :any,                 x86_64_linux:      "981d585bb24d3a70d8ad380704d8438bd9a776291ea224cab84da77b8b8f19a8"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/yonahd/kor/pkg/utils.Version=#{version}"

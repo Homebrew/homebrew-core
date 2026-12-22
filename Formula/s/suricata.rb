@@ -3,8 +3,8 @@ class Suricata < Formula
 
   desc "Network IDS, IPS, and security monitoring engine"
   homepage "https://suricata.io"
-  url "https://www.openinfosecfoundation.org/download/suricata-8.0.6.tar.gz"
-  sha256 "b264584edda4a3b2b462050099c7c54f4f35ac0c7164e41084be9b216c090f8c"
+  url "https://www.openinfosecfoundation.org/download/suricata-8.0.9.tar.gz"
+  sha256 "fcf4f12278cce0670633b91c9dd87b73d1939cdc86a08572e0f7632d56dcf518"
   license "GPL-2.0-only"
 
   livecheck do
@@ -13,12 +13,12 @@ class Suricata < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "5467429d1980c9738ad39f3e8a550533169ec7fe6b51ae3a7900c8488ab839c9"
-    sha256 arm64_sequoia: "b4b78ac56ea5f6ca45267ce85d14f3e7ac8ea3ba6c4c8f31ee8a910e31f7028f"
-    sha256 arm64_sonoma:  "418ab60b075ed7b451e5193aaf24319bf67dbecba4a18b27ce92aeb8f41262e4"
-    sha256 sonoma:        "16bf5d573f146d0d588ab9905fd492200a09d4ddd24fd368ee97fb79bb1447a0"
-    sha256 arm64_linux:   "1e898b52704f3fa8bd6b3f73b4dde961254dfacfaf7e3089b339754c6966338b"
-    sha256 x86_64_linux:  "4038ec5b1a100f989dbda2f26d8cce70a92129a91b7de56ad7a17496b178a8c0"
+    manifest_sha256 "f911e0f07ec42b95a1dcdc1829d4bbbbcba339879d79e26225d49a20ade27619"
+    sha256 arm64_golden_gate: "db7907ae76d23b47099c68b208203c2ecf8608ffbed41a71726898b0f3c11bb9"
+    sha256 arm64_tahoe:       "6468c19b1aec422ee9684cdbbc138d640b482b518d5e7d17135dca566c4e983c"
+    sha256 arm64_sequoia:     "4569a2dec8e8d0ae11c323390f3f94ef6f0fb42d6f842e841d3af114026ff26c"
+    sha256 arm64_linux:       "5d7cabff42d7ed8548fd67dd3641c7e5ba4e9c095670afe7b38196d2025357ca"
+    sha256 x86_64_linux:      "3dd5405eafa33e5c5865c8919b58fab5a1b6a8a14138a2e166f3d2c183d7d6a8"
   end
 
   depends_on "pkgconf" => :build
@@ -29,7 +29,7 @@ class Suricata < Formula
   depends_on "libyaml"
   depends_on "lz4"
   depends_on "pcre2"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "libpcap"
 
@@ -41,9 +41,11 @@ class Suricata < Formula
                 extra_packages: "pyyaml"
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(libexec, python3)

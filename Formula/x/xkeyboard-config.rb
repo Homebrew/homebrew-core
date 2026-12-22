@@ -8,6 +8,7 @@ class XkeyboardConfig < Formula
   head "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config.git", branch: "master"
 
   bottle do
+    manifest_sha256 "cfb30df9a110b1d46fdf564cd058f9b7d7e0a634506ea9b845e50e48eaf9f002"
     sha256 cellar: :any_skip_relocation, all: "38ecdc9a6c476d429383108b2424d6e160c1bd31f768ae93ad1ae33e57490025"
   end
 
@@ -15,9 +16,11 @@ class XkeyboardConfig < Formula
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
 
   uses_from_macos "libxslt" => :build
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

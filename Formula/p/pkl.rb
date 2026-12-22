@@ -1,17 +1,18 @@
 class Pkl < Formula
   desc "CLI for the Pkl programming language"
   homepage "https://pkl-lang.org"
-  url "https://github.com/apple/pkl/archive/refs/tags/0.32.1.tar.gz"
-  sha256 "a0c4b4c67711b1e6b79a43ae6833d99a1613d163d2b93323785c8f4699f03fdb"
+  url "https://github.com/apple/pkl/archive/refs/tags/0.33.2.tar.gz"
+  sha256 "5652c2ce609a1fb2ce3370ebd3efe95fd633685def24bcc1174dba9d550d31ef"
   license "Apache-2.0"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b16ee390b9713158589b7dd095a4931b00c81207c0b0a53f887eb7d2b0a571a0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "115fbb80ba094c6f84c4cb43f83bebea6f21fcb0ce2819c58c872d97c66883c2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c165aeca1146bcc69f4cbb7864b270153c30cbf98c30b0515811e8f3394c097b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "df6dcd16b83d520376cfeb64b7085b5b747e200f6114dcb11420f48a283e2c8e"
-    sha256 cellar: :any,                 arm64_linux:   "dfb2d79f373c5befd9bb35a01e711fd292526c5f95abbe140c784d081c08ffa0"
-    sha256 cellar: :any,                 x86_64_linux:  "91f78fd26468cd9625aa34be24ae0f008cdbe2e4c7ccfef09a6cdda119139d1f"
+    manifest_sha256 "0544b4cd719f9197411b93d672b14e4d1f39027825d630d02b1f6287e8c7e159"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "09750d4cf6829fe404b62fae2352a4ca582de1441ca9511e4984aaa5260d18d2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a8e638ad13e4e95cff3fbc9682f13e129fcc93d025319bab709936f9fea0805a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d13b1884b43d7b6b330e3689c8481bebe7d8c56655bdc907d0e54d1cd64981d"
+    sha256 cellar: :any,                 arm64_linux:       "18fbae1dd50f11f9835eb70a5da1e2ca28dfce026d5e9b7861cfbcd0e7d8b67a"
+    sha256 cellar: :any,                 x86_64_linux:      "1f1528311e7b127c730e2627ea40ed9a3c48fe49d1c528a03f7723dce053fc1e"
   end
 
   depends_on "gradle" => :build
@@ -21,11 +22,14 @@ class Pkl < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :build
+
   def install
-    ENV["JAVA_HOME"] = formula_opt_prefix("openjdk@21")
+    ENV["JAVA_HOME"] = dep("openjdk").opt_prefix
 
     arch = Hardware::CPU.arm? ? "aarch64" : "amd64"
-    job_name = "pkl-cli:#{OS.mac? ? "mac" : "linux"}Executable#{arch.capitalize}"
+    target_os = OS.mac? ? "mac" : "linux"
+    job_name = "pkl-cli:#{target_os}Executable#{arch.capitalize}"
 
     args = %W[
       --no-daemon
@@ -34,7 +38,8 @@ class Pkl < Formula
     ]
 
     system "gradle", *args, job_name
-    bin.install "pkl-cli/build/executable/pkl-#{OS.mac? ? "macos" : "linux"}-#{arch}" => "pkl"
+    archive_os = OS.mac? ? "macos" : "linux"
+    bin.install "pkl-cli/build/executable/pkl-#{archive_os}-#{arch}" => "pkl"
     generate_completions_from_executable(bin/"pkl", "shell-completion")
   end
 

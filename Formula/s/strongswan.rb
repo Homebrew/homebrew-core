@@ -1,8 +1,8 @@
 class Strongswan < Formula
   desc "VPN based on IPsec"
   homepage "https://www.strongswan.org"
-  url "https://download.strongswan.org/strongswan-6.0.7.tar.bz2"
-  sha256 "e518e34e159514f4c6ba80d1f926cb151e0dd4e3a1d94213171234b8b9ae6f55"
+  url "https://download.strongswan.org/strongswan-6.2.0.tar.bz2"
+  sha256 "d67e527b9d5c4293e5f018e58736e2617f51a2c1761665ca1b6ff34cf3a0421c"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Strongswan < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "7bd43ab39cec6f034b96305c0c0bf4cd6b9231b6c1ae52ce97163bdc492383e5"
-    sha256 arm64_sequoia: "f6c423122548239b373bb5e7e2e90e405f6772356d740b4c6816a706fa59b1df"
-    sha256 arm64_sonoma:  "8a6c284e2875455346674231e3a9955658266f2e53cbecf692b917394290be51"
-    sha256 sonoma:        "b87388e52525585c6231c491c502e3f257a487a62f8b71d32081d1452f3b9546"
-    sha256 arm64_linux:   "df712b35364bac846fce6f2cfb46b210d9f3b9d6f6a38a18ef9a0d5e93822daf"
-    sha256 x86_64_linux:  "51bc4b8c786cc8606e3cf64ff920d1a89d0ca243e59ec850e09a7c539959028d"
+    manifest_sha256 "e29800cd54609fe1e9ddfc1150fcb52e08c3b3a35d554ddb7117c1508ba01773"
+    sha256 arm64_golden_gate: "3e96b0f5b33368bd13424da7257299771b1ebf14e51e797c374cc8e866caf92b"
+    sha256 arm64_tahoe:       "cf9a84a7fbc9b97ae6ead8515ae3c3001fc86c30ac6b4fd912f27c8391a8d387"
+    sha256 arm64_sequoia:     "802d14105145d15a4b47ea666dfebf1fb59df72acb32d4844c644342c6b31cec"
+    sha256 arm64_linux:       "69354248f1acfa419a8c6c23bed1b8592da4ddfcb36257d2ddd400a30bd174b6"
+    sha256 x86_64_linux:      "14eb788a27cbb0b519583095e0881be02fdf3bfa90133ef082c9a9d327e78bf3"
   end
 
   head do
@@ -27,12 +27,14 @@ class Strongswan < Formula
     depends_on "bison" => :build
     depends_on "gettext" => :build
     depends_on "libtool" => :build
-    depends_on "pkgconf" => :build
   end
 
-  depends_on "openssl@3"
+  depends_on "pkgconf" => :build
+  depends_on "openssl@4"
 
   uses_from_macos "curl"
+
+  deny_network_access!
 
   def install
     # Work around RPATH modifications corrupting binary. Upstream patchelf fixed this issue

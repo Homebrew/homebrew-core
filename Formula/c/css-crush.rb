@@ -7,10 +7,13 @@ class CssCrush < Formula
   head "https://github.com/peteboere/css-crush.git", branch: "master"
 
   bottle do
+    manifest_sha256 "429b75f5ce6a1789b187827b2d2546fa508df7a16bf79508dae5299f8306d670"
     sha256 cellar: :any_skip_relocation, all: "85d7cf94858273e35f58f6d87bf6b8d62c0fa9b595bda0b716bd684f60c538f3"
   end
 
   depends_on "php"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]

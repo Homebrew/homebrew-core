@@ -1,56 +1,75 @@
 class Colmap < Formula
   desc "Structure-from-Motion and Multi-View Stereo"
   homepage "https://colmap.github.io/"
-  url "https://github.com/colmap/colmap/archive/refs/tags/4.1.1.tar.gz"
-  sha256 "0cadd938756d7046055751ca35bcf0d35911403fcb65b91d022ddc418dc110a5"
+  url "https://github.com/colmap/colmap/archive/refs/tags/4.2.1.tar.gz"
+  sha256 "15fb9e333541676e4ee9bc5d8ab95a3ed6e549a20eb13fc5aafd04ca06c76c88"
   license "BSD-3-Clause"
-  revision 3
+  revision 5
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e1751ac1e2ef1a407d0e6a2b455b93c2e5d6514aab241b6df162bd1deb1358b1"
-    sha256 cellar: :any, arm64_sequoia: "63710bf2c48708309e9147b4cd669408ffd0c94064f14621693b9852b31293c5"
-    sha256 cellar: :any, arm64_sonoma:  "9c29d290792ce7dd4e322014e3fb9beac5952dea893f7583956b0c078bd96982"
-    sha256 cellar: :any, sonoma:        "4b9ea15305d0ad94aa8441fefa3212d8da00969573d28cc5f43058cb12a027de"
-    sha256 cellar: :any, arm64_linux:   "edf0463a635bd42b4c79371addbd7acf8fcde62b87caaac0295e8c45b0d6c8f2"
-    sha256 cellar: :any, x86_64_linux:  "08d9dd4c6812b86caa36e74de8f06cc2d62be9374fa516a86ea8679864f06de8"
+    manifest_sha256 "caf73fea80e0c1401cdd20532d5f1104b0d29b679844722169cca2d956f53c38"
+    sha256 cellar: :any, arm64_golden_gate: "9073f9fd6a2a9808de2b6544a1c644b8dd06b7d949cef4fd936063984d2e0771"
+    sha256 cellar: :any, arm64_tahoe:       "64d5f36cebbb44196ea40f6bdb0e747f0377314d4cfda4a7e8ff570694880df1"
+    sha256 cellar: :any, arm64_sequoia:     "4edefcc0345487619cc91a1e033751dca113f00e7c94887a9e1ecaee6df9928b"
+    sha256 cellar: :any, arm64_linux:       "6fb26fdb0be96194f3ef5d9414083ef430586fc8fdeb25764c355b538f3d93b2"
+    sha256 cellar: :any, x86_64_linux:      "84264bbea6389eb057dc663abdb050dfdd88f3ac21dbd19833224239744e6ac1"
   end
 
+  depends_on "cgal" => :build
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "ceres-solver"
-  depends_on "cgal"
   depends_on "eigen" => :no_linkage
   depends_on "faiss"
-  depends_on "flann"
-  depends_on "gflags"
   depends_on "glew"
   depends_on "glog"
   depends_on "gmp"
-  depends_on "lz4"
   depends_on "metis"
   depends_on "mpfr"
-  depends_on "onnx"
   depends_on "onnxruntime"
   depends_on "openimageio"
-  depends_on "openssl@3"
-  depends_on "poselib"
+  depends_on "openssl@4"
   depends_on "qtbase"
   depends_on "qtsvg"
+  depends_on "sqlite"
   depends_on "suite-sparse"
 
   uses_from_macos "curl"
-  uses_from_macos "sqlite"
 
   on_macos do
+    depends_on "gflags"
     depends_on "libomp"
-    depends_on "sqlite"
   end
 
   on_linux do
     depends_on "mesa"
   end
 
+  # TODO: Restore the poselib dependency when a release includes the required solvers.
+  # Release tracking: https://github.com/PoseLib/PoseLib/issues/180
+  # Required solver: https://github.com/PoseLib/PoseLib/pull/208
+  resource "poselib" do
+    url "https://github.com/PoseLib/PoseLib/archive/fa7280fee27f97aff31ae7f98bab7f583fac7d08.tar.gz"
+    sha256 "ff1c44342ab2c84ac9ac74c4028762c50d12ab5a483d20466cc1f635fe8f4d1f"
+  end
+
+  deny_network_access!
+
   def install
+    resource("poselib").stage do
+      system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON",
+                      *std_cmake_args(install_prefix: libexec/"poselib")
+      system "cmake", "--build", "build"
+      system "cmake", "--install", "build"
+    end
+
+    # Keep the private PoseLib available to consumers of COLMAP's CMake package.
+    inreplace "cmake/colmap-config.cmake.in", "set(FETCH_POSELIB @FETCH_POSELIB@)",
+              <<~CMAKE.chomp
+                set(FETCH_POSELIB @FETCH_POSELIB@)
+                set(PoseLib_DIR "${PACKAGE_PREFIX_DIR}/libexec/poselib/lib/cmake/PoseLib")
+              CMAKE
+
     args = %w[
       -DCUDA_ENABLED=OFF
       -DFETCH_POSELIB=OFF
@@ -59,12 +78,13 @@ class Colmap < Formula
       -DBUILD_SHARED_LIBS=ON
     ]
 
+    args << "-DPoseLib_DIR=#{libexec}/poselib/lib/cmake/PoseLib"
+
     # Fix library install directory and rpath
     inreplace "CMakeLists.txt", "LIBRARY DESTINATION thirdparty/", "LIBRARY DESTINATION lib/"
-    args << "-DCMAKE_INSTALL_RPATH=#{loader_path}"
-    # Set openssl@3 to avoid indirect linkage with openssl@4
-    # TODO: switch to openssl@4
-    args << "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}"
+    args << "-DCMAKE_INSTALL_RPATH=#{loader_path};#{loader_path}/../libexec/poselib/lib"
+    openssl_prefix = dep("openssl").opt_prefix
+    args << "-DOPENSSL_ROOT_DIR=#{openssl_prefix}"
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

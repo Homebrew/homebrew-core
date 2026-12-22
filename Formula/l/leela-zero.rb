@@ -9,12 +9,14 @@ class LeelaZero < Formula
   revision 13
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ebcec12f4bf9ac5f08ca649e1f5c747ac6ed9fd566191a6f923a2a508008eab7"
-    sha256 cellar: :any, arm64_sequoia: "85999bd9485c5c3618a012f08e3158a9d47b26d51feeb771bfb97f101c250d9f"
-    sha256 cellar: :any, arm64_sonoma:  "a70f5e723931265b9e002844bbed6c5ffd59c6899a64c2500a2433eefd700219"
-    sha256 cellar: :any, sonoma:        "751ba35825b65bcfac431f9ecd3436a721839c4036049c5933107f7dda4974a0"
-    sha256 cellar: :any, arm64_linux:   "3ae95483113aeee4955c35c7caa73d751ca9187aee9415f9c4f1d0a074de779b"
-    sha256 cellar: :any, x86_64_linux:  "d77992e2eb3982eb5026ca9987202627af13e2ceb3b490d1aece28cd8d6409ff"
+    manifest_sha256 "0a4a7154c3c13663787b814bad5a890b0aa4a03b843fa095a0daced2d87f954e"
+    sha256 cellar: :any, arm64_golden_gate: "882441564f2223a249724c627e5de3baa8c49fb949e056e83fe5c64925899575"
+    sha256 cellar: :any, arm64_tahoe:       "ebcec12f4bf9ac5f08ca649e1f5c747ac6ed9fd566191a6f923a2a508008eab7"
+    sha256 cellar: :any, arm64_sequoia:     "85999bd9485c5c3618a012f08e3158a9d47b26d51feeb771bfb97f101c250d9f"
+    sha256 cellar: :any, arm64_sonoma:      "a70f5e723931265b9e002844bbed6c5ffd59c6899a64c2500a2433eefd700219"
+    sha256 cellar: :any, sonoma:            "751ba35825b65bcfac431f9ecd3436a721839c4036049c5933107f7dda4974a0"
+    sha256 cellar: :any, arm64_linux:       "3ae95483113aeee4955c35c7caa73d751ca9187aee9415f9c4f1d0a074de779b"
+    sha256 cellar: :any, x86_64_linux:      "d77992e2eb3982eb5026ca9987202627af13e2ceb3b490d1aece28cd8d6409ff"
   end
 
   depends_on "cmake" => :build
@@ -31,6 +33,8 @@ class LeelaZero < Formula
     url "https://leela.online-go.com/networks/00ff08ebcdc92a2554aaae815fbf5d91e8d76b9edfe82c9999427806e30eae77.gz", using: :nounzip
     sha256 "5302f23818c23e1961dff986ba00f5df5c58dc9c780ed74173402d58fdb6349c"
   end
+
+  deny_network_access!
 
   def install
     # Workaround as upstream targets C++14 for older distros but Boost.Spirit 1.88.0 needs C++17 std::optional

@@ -1,17 +1,22 @@
 class Breseq < Formula
   desc "Computational pipeline for finding mutations in short-read DNA resequencing data"
   homepage "https://barricklab.org/breseq"
-  url "https://github.com/barricklab/breseq/releases/download/v0.40.2/breseq-0.40.2-Source.tar.gz"
-  sha256 "48983208a12b094022203ffcebb83f247fdebf13e82eacce072d271e227a41e5"
+  url "https://github.com/barricklab/breseq/releases/download/v0.40.4/breseq-0.40.4-Source.tar.gz"
+  sha256 "d2ad8b49da0695ae8f1e018f5c7096ca87767c861a31f6884a9f3467cbfef5b8"
   license all_of: ["GPL-2.0-or-later", "MIT", "BSD-3-Clause"]
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "55c917e2b31851435889dab41c77d179725e315f3bc08f47e83c3db9223ebef1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "34427cfc91cb99f96eff833928e6b99ca7905a3b06cbab32045e01ee82230e7c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "463797f0a600385f50fd16a9d7c07be58976c3d72e35c635859d2231c96dc68a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2a3f85cef0ef0ceb80f32e6365fe0c84357c2c35a7598729e2d5476dfc0da3ef"
-    sha256 cellar: :any,                 arm64_linux:   "55583e338a76372cd2df9672da425894060453e187ffd07054555e3cbd23998d"
-    sha256 cellar: :any,                 x86_64_linux:  "282be82d60584b68970046a1d4547045aa2fec58bc81d557065864ad61661e21"
+    manifest_sha256 "360dd66ad142838230c0804c0791a2dacfd8363b0ccff74993c7f8c0ef507951"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27f7d75905bb4058d4893b8855358352fc8b560aca25030f15af55f6742b25b8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "628a9d0251758ecf0cf1e87b665800a863e7a29b6a7124e5cef314c8231f992e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cb4ae72dba49bacbd58324b4ba00a5ccaf80434d5919efb46f4bb63290bfb37"
+    sha256 cellar: :any,                 arm64_linux:       "f4f90c2f5630b558594d33c42f2a76bfb823cc52e361041eb0e84d6a694b47c8"
+    sha256 cellar: :any,                 x86_64_linux:      "7a0cff41b39ebd6d24bc9abca74c492b4e9a62b11699ebba3bec82f6d18888be"
   end
 
   head do
@@ -35,6 +40,18 @@ class Breseq < Formula
     end
   end
 
+  resource "homebrew-test-gbk", :test do
+    url "https://raw.githubusercontent.com/barricklab/breseq/refs/tags/v0.39.0/tests/data/REL606/REL606.fragment.gbk"
+    sha256 "0e6edf3df46da73db9d07622316e0b9617e7a95faf87589bb0a7bc2393e2d92e"
+  end
+
+  resource "homebrew-test-fastq", :test do
+    url "https://raw.githubusercontent.com/barricklab/breseq/refs/tags/v0.39.0/tests/data/REL606/REL606.fragment.2.fastq"
+    sha256 "79775ab79421d43b41087f256f99f38681af5421d1303b86e6e92a471edbb0fb"
+  end
+
+  deny_network_access!
+
   def install
     system "./bootstrap.sh" if build.head?
     system "./configure", "--disable-silent-rules", *std_configure_args
@@ -42,16 +59,6 @@ class Breseq < Formula
   end
 
   test do
-    resource "homebrew-test-gbk" do
-      url "https://raw.githubusercontent.com/barricklab/breseq/refs/tags/v0.39.0/tests/data/REL606/REL606.fragment.gbk"
-      sha256 "0e6edf3df46da73db9d07622316e0b9617e7a95faf87589bb0a7bc2393e2d92e"
-    end
-
-    resource "homebrew-test-fastq" do
-      url "https://raw.githubusercontent.com/barricklab/breseq/refs/tags/v0.39.0/tests/data/REL606/REL606.fragment.2.fastq"
-      sha256 "79775ab79421d43b41087f256f99f38681af5421d1303b86e6e92a471edbb0fb"
-    end
-
     testpath.install resource("homebrew-test-gbk")
     testpath.install resource("homebrew-test-fastq")
 

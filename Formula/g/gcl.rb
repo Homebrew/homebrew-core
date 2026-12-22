@@ -11,6 +11,7 @@ class Gcl < Formula
   ]
 
   bottle do
+    manifest_sha256 "a976331e22b1945b74e92782b400c52656e3b23b00150d1bdd4de30142ae2eeb"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "dfa35d12b4ccf9fb802cbfef7fdc2e8300734a3d6eb375520db4070ef8b5428d"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "28c991bd2a4fcde47e5ed5199c69d521406cfe75a1e84b9b9ac282b6c3bbe384"
   end
@@ -25,6 +26,8 @@ class Gcl < Formula
   # And backport fix needed for Homebrew's non-lowercase CC path
   # https://cgit.git.savannah.gnu.org/cgit/gcl.git/commit/gcl?id=fd8984c0fcdaa45ff4296ebfdf13eddd12c2362b
   patch :DATA
+
+  deny_network_access!
 
   def install
     ENV.append "CPPFLAGS", "-I#{formula_opt_include("libtirpc")}/tirpc"

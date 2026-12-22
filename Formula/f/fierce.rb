@@ -9,16 +9,21 @@ class Fierce < Formula
   head "https://github.com/mschwager/fierce.git", branch: "master"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, all: "96b093b0e668c92c6bb46ff8603f42460146ae4cd195978e8cbd502e7ce183f5"
+    rebuild 3
+    manifest_sha256 "8e0040b4db7c379d629adb78f1bee36830dc8bc6740b3708fb4812d1f68c89aa"
+    sha256 cellar: :any_skip_relocation, all: "fcbcf538612e5812a261476e07f4491df5aa1d94f4d113a4a0e6ca29498d8b4d"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  pypi_packages package_name: "fierce"
 
   resource "dnspython" do
     url "https://files.pythonhosted.org/packages/ec/c5/14bcd63cb6d06092a004793399ec395405edf97c2301dfdc146dfbd5beed/dnspython-1.16.0.zip"
     sha256 "36c5e8e38d4369a08b6780b7f27d790a292b2b08eea01607865bf0936c558e01"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

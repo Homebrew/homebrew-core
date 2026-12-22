@@ -1,26 +1,31 @@
 class Apptainer < Formula
   desc "Application container and unprivileged sandbox platform for Linux"
   homepage "https://apptainer.org/"
-  url "https://github.com/apptainer/apptainer/releases/download/v1.5.3/apptainer-1.5.3.tar.gz"
-  sha256 "5a3bf360a5240086324aa7f7005ab7eeee91095e2091078b3f9783eaf6e7288a"
+  url "https://github.com/apptainer/apptainer/releases/download/v1.6.1/apptainer-1.6.1.tar.gz"
+  sha256 "93f6ac63d59ab68ec618b857c38be8faf7e12d857c1129c40e01661fa39ba8b9"
   license "BSD-3-Clause"
   head "https://github.com/apptainer/apptainer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_linux:  "01fd8bad65282e4318436fa892dd79b825e4cc11564078b96e4bd71b82dfeebe"
-    sha256 cellar: :any, x86_64_linux: "a475188da8cf418e3fa1afed2dedfdd178f18b29195a5c0912b3f983002b7e59"
+    manifest_sha256 "32d4e61710f7976473aed8aa73e4477fab29d5798172e094c400cb0fbd906b44"
+    sha256 cellar: :any, arm64_linux:  "805e897451b1e4bf2359fbcba174880e6f30d25c5ae9be49da3da5f9ee1af0cc"
+    sha256 cellar: :any, x86_64_linux: "e81199e2c7f4f6ede72d45e2b98d2ec2d7d2944ef741a1f68e8c7d85bf7fbf5e"
   end
 
   # No relocation, the localstatedir to find configs etc is compiled into the program
   pour_bottle? only_if: :default_prefix
 
-  # TODO: unpin go@1.26 when apptainer release supports go 1.27
-  # ref: https://github.com/apptainer/apptainer/pull/3563
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
   depends_on "pkgconf" => :build
   depends_on "libseccomp"
   depends_on :linux
   depends_on "squashfs"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "vendor"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if Hardware::CPU.arm?

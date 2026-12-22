@@ -1,15 +1,14 @@
 class Qtwebsockets < Formula
   desc "Provides WebSocket communication compliant with RFC 6455"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtwebsockets-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtwebsockets-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtwebsockets-everywhere-src-6.11.2.tar.xz"
-  sha256 "2bfe25c383c37f7690e3c59b02c9907d2744cf8527b1f3f1fc2c785b2ff3c9a3"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwebsockets-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtwebsockets-everywhere-src-6.12.1.tar.xz"
+  sha256 "a8d91e4649b22e9f606eb1f363a10f77ac82d1c22945d5ff3c88a8f7410a0d8e"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtwebsockets.git", branch: "dev"
 
   livecheck do
@@ -17,11 +16,12 @@ class Qtwebsockets < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b109a87ab128dfd4b9512fcf36626f52ff4b02cc6fa3018d13a7a8aa09548718"
-    sha256 cellar: :any, arm64_sequoia: "fc840142fe3232a844b87536afc44e474db3ebdb5b665e66486c5f84dc374616"
-    sha256 cellar: :any, arm64_sonoma:  "d8d1faf11f0762053cd1b0ec265077a764928ea504392b9179d807e88b8a44b6"
-    sha256 cellar: :any, arm64_linux:   "9e1461d323f2bd9d322fd04f98af2c85cc0d9833b7cfae4d22713518d921748e"
-    sha256 cellar: :any, x86_64_linux:  "959810e91bf034f7a51b1fa43b6a7377b8cba8a1fbdd9bf8dc4f02b41dd972e4"
+    manifest_sha256 "52f5943f6b66a1c8571c52f2a13308eb903128df93731788ed4ed056c37a5632"
+    sha256 cellar: :any, arm64_golden_gate: "656246aa5061fbfd95f6535a5f922cf69dc236be9e033efca40d225ddac4ee33"
+    sha256 cellar: :any, arm64_tahoe:       "defa3a574f6143def9eea4edf228b675a642c25a8d28a9da8e522e2a7cd893d1"
+    sha256 cellar: :any, arm64_sequoia:     "2966681637c9d94470c9e4073c210543209f933a5e204a1aabba2fb68116e515"
+    sha256 cellar: :any, arm64_linux:       "3fec7ad5f4563afaf9441c5512a421b936728d5acc1329663ac93bd4c1752332"
+    sha256 cellar: :any, x86_64_linux:      "4b1436787f1dba8e8224cc0d0948afa52ed345081097635fe44b7a43d66fc1ab"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -32,6 +32,8 @@ class Qtwebsockets < Formula
   depends_on "qtdeclarative"
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  allow_network_access! :test
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
@@ -85,7 +87,7 @@ class Qtwebsockets < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

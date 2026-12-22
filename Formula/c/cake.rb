@@ -1,28 +1,38 @@
 class Cake < Formula
   desc "Cross platform build automation system with a C# DSL"
   homepage "https://cakebuild.net/"
-  url "https://github.com/cake-build/cake/archive/refs/tags/v6.2.0.tar.gz"
-  sha256 "5fe61d9df142ef8c1d15def04dc3a634f07459f0ecc6098efb760207ddc6a452"
+  url "https://github.com/cake-build/cake/archive/refs/tags/v7.1.0.tar.gz"
+  sha256 "24159455c6377911bdb5d1749dd24aa43ab35b614f8c394215dfbcfd027a5aea"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "66aca50add4eb13e63791f5358f4cb88df0090dad8e259a1f5fd4dced99d4a9d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2fb46fcfcaa4a522f3b3564d1e0c12ce8bd88c43f51415c92d01d8c2fda2c8ef"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e01b123fa2ec64278de8b5240e5425ab6ec1d7f07465687d4d63419ff0112c7b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0910f94001d5073311e780ebc5aaee94e48617467e1578480c82991d8fce486d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a272a1691e03fecf254ab324a9a024d0cd1f420edc356661f593571852dd2f04"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2012a88e489d8d3f680a975c66f22a8ecfaad8ace90bdcc222530c04dc075bbb"
+    manifest_sha256 "5d2db5ff3d08b9782b913b16e55e7d41af28a856e46cb42bd037b2406554a594"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "12341b10d2504fdfe7d38de4cddebe82e4767f7a2168cbe9cc201b13bf73d4fb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "277084d2a57133203e5cd8dbb635a1b3b383743536dc9e2d7468e2364a0beaa6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "23c77073c7ceb099e36b313d64eb7f13e33cdd3b4f97463e4cf12c17119199ca"
+    sha256 cellar: :any,                 arm64_linux:       "6460c5ab267c8c61f98792ad164e3e2d6d59fb8833d31523dcbf065ffb21647a"
+    sha256 cellar: :any,                 x86_64_linux:      "2477f945124d0a4922cabaa147953704a7378d6bcb1d27b37dfb235f29e6302d"
   end
 
   depends_on "dotnet"
 
   conflicts_with "coffeescript", because: "both install `cake` binaries"
 
+  deny_network_access!
+
+  def dotnet = dep("dotnet").to_formula
+
+  def fetch
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+    system "dotnet", "restore", "src/Cake", "--use-current-runtime",
+           "-p:TargetFrameworks=net#{dotnet.version.major_minor}"
+  end
+
   def install
+    ENV["XDG_RUNTIME_DIR"] = buildpath
     # Ignore dotnet version specification and use homebrew one
     rm "global.json"
 
-    dotnet = Formula["dotnet"]
     args = %W[
       --configuration Release
       --framework net#{dotnet.version.major_minor}
@@ -30,7 +40,9 @@ class Cake < Formula
       --no-self-contained
       --use-current-runtime
       -p:AppHostRelativeDotNet=#{dotnet.opt_libexec.relative_path_from(libexec)}
+      -p:TargetFrameworks=net#{dotnet.version.major_minor}
       -p:Version=#{version}
+      -p:WarningsNotAsErrors=NU1902%3BNU1903
     ]
 
     system "dotnet", "publish", "src/Cake", *args

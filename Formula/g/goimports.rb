@@ -1,8 +1,8 @@
 class Goimports < Formula
   desc "Go formatter that additionally inserts import statements"
   homepage "https://pkg.go.dev/golang.org/x/tools/cmd/goimports"
-  url "https://github.com/golang/tools/archive/refs/tags/v0.49.0.tar.gz"
-  sha256 "df7f087706730d85ced76f5f2e3d1a51703de3beb305acc72d1170d405f5a21e"
+  url "https://github.com/golang/tools/archive/refs/tags/v0.54.0.tar.gz"
+  sha256 "80dc8338045e949a871411cd6a782a7c1aded8cd564ec8e3105df4bcb5f6c43a"
   license "BSD-3-Clause"
   head "https://github.com/golang/tools.git", branch: "master"
 
@@ -12,15 +12,21 @@ class Goimports < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "86f5f48d0cdac1376a2ea4ed730c36c970910eee27965ab596530b48cf78a783"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "86f5f48d0cdac1376a2ea4ed730c36c970910eee27965ab596530b48cf78a783"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "86f5f48d0cdac1376a2ea4ed730c36c970910eee27965ab596530b48cf78a783"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8f99566b870b10f7cbee3c22e6be6c59648fbf0f61305da1eec0cb3f4bd71c21"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "403f06cfe5a8855c36d3fc9a5893338bdf04f3f0431c91a67b0c36998a0983a0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "05fa520b201aeb8f8d5e1ddbe0660377da9cf553ae56a29d21e68d17de2e9f2c"
+    manifest_sha256 "1aad7da23d86e1c322c04f770fa3420474cedc9587f301a31784799cceed4bcc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a38350b0ca8aa0cce87f573f5b003f708562be3c68400930dfa154f2c5834b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a38350b0ca8aa0cce87f573f5b003f708562be3c68400930dfa154f2c5834b9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a38350b0ca8aa0cce87f573f5b003f708562be3c68400930dfa154f2c5834b9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6c9d90a071be96b8909ea56d3711fca8e6888f5503fde503e00aa23b56ca07b1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "394efcc15d1cc66d313b83931471717a240667148042221ea65e64e408d3208e"
   end
 
   depends_on "go"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     chdir "cmd/goimports" do

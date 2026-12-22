@@ -1,8 +1,8 @@
 class Podman < Formula
   desc "Tool for managing OCI containers and pods"
   homepage "https://podman.io/"
-  url "https://github.com/podman-container-tools/podman/archive/refs/tags/v6.1.1.tar.gz"
-  sha256 "3646384ab6eff7b3d4473e1a0c1e34b6a8001e5a89600af44cc12376da77bccc"
+  url "https://github.com/podman-container-tools/podman/archive/refs/tags/v6.2.1.tar.gz"
+  sha256 "10a56f6a36c4f7ea19956d7298615a6ff1f46978fc36d31dfe31be14899d10fb"
   license all_of: ["Apache-2.0", "GPL-3.0-or-later"]
   compatibility_version 1
   head "https://github.com/podman-container-tools/podman.git", branch: "main"
@@ -18,21 +18,24 @@ class Podman < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1b5eddf74e17b0be5c420f18cd7cf7d699185e5e46b23e823d7707675dafc651"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f8f01f2596990de27cc68b9f4875c8d2951a37a7826687ad32b1c04b3c863ba2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "815ae65b713798863793326d426dfcda15dcb6a27cad73f99d1af6ecf6e93f2a"
-    sha256                               arm64_linux:   "57c8a1c7d19bba3adeb7a087d949c4c20b4c71416981e0d5f977db830e3c0dc9"
-    sha256                               x86_64_linux:  "bc1448a1b168505091c9d398a33f72032584c39977e13ccf7e001a68dadb78c9"
+    manifest_sha256 "fb2b2c6ff37daa198bdd2e018b721538650c6b30b78c1d0dc3e033c665e63906"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "22ab404742f777abfe41c9e88d2dad222cb5bb5adf23deeff1b061ce813a81e6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ebd9073c77cb8833fc88999c0a6bfc39e583bdc2058b64996ddd44d22e25c7c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "778e336a5a8131398ea3120cf1152607b6e97850ed4a3d2598e16ca7bcb70854"
+    sha256                               arm64_linux:       "129f6a008433f53c3864c4a51b84dfbb26f089cb1448fba1ee298a8832c2ebf7"
+    sha256                               x86_64_linux:      "2d2ca628f8761c42a77077e19e6cac09d8b88ba83115fa7b80b835127e88dddd"
   end
 
   depends_on "go" => :build
   depends_on "go-md2man" => :build
 
+  uses_from_macos "perl" => :build
   uses_from_macos "python" => :build
 
   on_macos do
     depends_on "make" => :build
     depends_on arch: :arm64
+    depends_on "krunkit" => :no_linkage
     depends_on macos: :ventura # see discussions in https://github.com/containers/podman/issues/22121
   end
 
@@ -53,18 +56,17 @@ class Podman < Formula
     depends_on "systemd"
   end
 
-  # Bump these resources versions to match those in the corresponding version-tagged Makefile
-  # at https://github.com/podman-container-tools/podman/blob/#{version}/contrib/pkginstaller/Makefile
+  # Match the macOS helpers to go.mod and contrib/pkginstaller/Makefile at the release tag.
   #
   # More context: https://github.com/Homebrew/homebrew-core/pull/205303
   resource "gvproxy" do
     on_macos do
-      url "https://github.com/containers/gvisor-tap-vsock/archive/refs/tags/v0.8.9.tar.gz"
-      sha256 "6cbcb7959a5d90b59253ea6d8bdf0285e2cfbc3b301398704b41e3069293f4fb"
+      url "https://github.com/containers/gvisor-tap-vsock/archive/refs/tags/v0.9.0.tar.gz"
+      sha256 "b83e6049623845f626aa09720ba162e630188f3a5d539d5a773457bc5ab61023"
 
       livecheck do
-        url :url
-        regex(/^v?(\d+(?:\.\d+)+)$/i)
+        url "https://raw.githubusercontent.com/podman-container-tools/podman/refs/tags/v#{LATEST_VERSION}/go.mod"
+        regex(%r{github\.com/containers/gvisor-tap-vsock\s+v?(\d+(?:\.\d+)+)}i)
       end
     end
   end
@@ -75,8 +77,8 @@ class Podman < Formula
       sha256 "ff496bd6ee6772ed070f286c4282a8a2e2f5231d4f8e98b2255b883ba69af42d"
 
       livecheck do
-        url :url
-        regex(/^v?(\d+(?:\.\d+)+)$/i)
+        url "https://raw.githubusercontent.com/podman-container-tools/podman/refs/tags/v#{LATEST_VERSION}/contrib/pkginstaller/Makefile"
+        regex(/^VFKIT_VERSION\s*\?=\s*v?(\d+(?:\.\d+)+)/i)
       end
     end
   end
@@ -117,15 +119,26 @@ class Podman < Formula
     end
   end
 
-  # Starting in podman 6.0.0, libkrun (via krunkit) is the default machine
-  # driver on macOS. krunkit is not yet available in homebrew-core, so continue
-  # using the previous default driver applehv.
-  #
-  # See https://github.com/Homebrew/homebrew-core/issues/291552
-  # Remove once krunkit is available in homebrew-core.
-  patch do
-    file "Patches/podman/revert-libkrun-default.patch"
-    type :unofficial
+  # `test do` block needs local sockets for machine setup
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+    if OS.mac?
+      resource("gvproxy").stage do
+        system "go", "mod", "download"
+      end
+      resource("vfkit").stage do
+        system "go", "mod", "download"
+      end
+    else
+      resource("netavark").stage do
+        system "cargo", "fetch", *std_cargo_fetch_args
+      end
+      resource("aardvark-dns").stage do
+        system "cargo", "fetch", *std_cargo_fetch_args
+      end
+    end
   end
 
   def install
@@ -138,7 +151,7 @@ class Podman < Formula
       bin.install_symlink bin/"podman-remote" => "podman"
 
       system "gmake", "podman-mac-helper"
-      bin.install "bin/darwin/podman-mac-helper" => "podman-mac-helper"
+      bin.install "bin/darwin/podman-mac-helper"
 
       resource("gvproxy").stage do
         system "gmake", "gvproxy"
@@ -172,7 +185,7 @@ class Podman < Formula
       ENV["BUILD_ORIGIN"] = "brew"
 
       # Workaround to avoid patchelf corruption when cgo is required
-      if Hardware::CPU.arch == :arm64
+      if Hardware::CPU.arm64?
         ENV["CGO_ENABLED"] = "1"
         ENV["GO_EXTLINK_ENABLED"] = "1"
         ENV.append "GOFLAGS", "-buildmode=pie -trimpath"
@@ -246,11 +259,6 @@ class Podman < Formula
       # See https://github.com/Homebrew/homebrew-core/pull/166471
       out = shell_output("#{bin}/podman-remote machine init homebrew-testvm")
       assert_match "Machine init complete", out
-
-      # Remove once krunkit is available and we follow the upstream behavior of using it
-      # by default
-      cfg_output = shell_output("#{bin}/podman-remote machine inspect homebrew-testvm --format {{.ConfigDir.Path}}")
-      assert_equal (testpath/".config/containers/podman/machine/applehv").to_s, cfg_output.chomp
 
       system bin/"podman-remote", "machine", "rm", "-f", "homebrew-testvm"
     else

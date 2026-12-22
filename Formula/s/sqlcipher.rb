@@ -1,18 +1,19 @@
 class Sqlcipher < Formula
   desc "SQLite extension providing 256-bit AES encryption"
   homepage "https://www.zetetic.net/sqlcipher/"
-  url "https://github.com/sqlcipher/sqlcipher/archive/refs/tags/v4.18.0.tar.gz"
-  sha256 "1df02d1b346fa27feaf2da2cb2c0d8209e788248e461ec288718aa5d3e9643e5"
+  url "https://github.com/sqlcipher/sqlcipher/archive/refs/tags/v4.22.0.tar.gz"
+  sha256 "da37fa00352b7f95fbea49edbe564bceb6279ba780fe011caf6c3bf4d9807089"
   license all_of: ["BSD-3-Clause", "blessing"]
+  compatibility_version 1
   head "https://github.com/sqlcipher/sqlcipher.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d2d1915e6c863d4275ab6e652ff92525d680d809fa4bc23ddc8cace90e1e8966"
-    sha256 cellar: :any, arm64_sequoia: "6dd403474a83b92f681e8846302b39a37565c2c3aef7ea8c8d482c1a568d7c2c"
-    sha256 cellar: :any, arm64_sonoma:  "8c60b8bc8026f544414618a277d729a2520de2252b72c5cffd3479aadf312334"
-    sha256 cellar: :any, sonoma:        "1acbafbf90531e442484924e9f1b617e36e5efb01424d219814299ba0962c6f6"
-    sha256 cellar: :any, arm64_linux:   "e419e1ffe04932fea5ece81820804df28c8d54fd179c00c4b321b8d482587ea5"
-    sha256 cellar: :any, x86_64_linux:  "119735044cb333401779954331c75c791636d10b4e8c7fcce19f436075f7b5be"
+    manifest_sha256 "84e3404d880d684a78220e0d21ff2a9313314147c250f620146c60f98db086eb"
+    sha256 cellar: :any, arm64_golden_gate: "b87ef8b0e382a94d5d01222190b9e7c6027b366ad0ff0f76ffa27165b8983e7f"
+    sha256 cellar: :any, arm64_tahoe:       "61a2d15eb26eed62cb08db9347360f8c48e1b2e677baef00059b22295a022e32"
+    sha256 cellar: :any, arm64_sequoia:     "c32ebb50b1e3303ede7763c246da1cbf95b0b166d47484916c48995e9e612c1a"
+    sha256 cellar: :any, arm64_linux:       "e7a252568ebf49465a159d6da472ce72f4f10f08e7ceb99418dbc08447d68d32"
+    sha256 cellar: :any, x86_64_linux:      "1cf42221ccfddcb2a68ed57d5a7a5b659294d1d642dac813bdb1edd6464f2d15"
   end
 
   depends_on "openssl@4"
@@ -24,6 +25,8 @@ class Sqlcipher < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Build with full-text search enabled
@@ -79,8 +82,7 @@ class Sqlcipher < Formula
   end
 
   test do
-    path = testpath/"school.sql"
-    path.write <<~SQL
+    school = <<~SQL
       create table students (name text, age integer);
       insert into students (name, age) values ('Bob', 14);
       insert into students (name, age) values ('Sue', 12);
@@ -88,7 +90,7 @@ class Sqlcipher < Formula
       select name from students order by age asc;
     SQL
 
-    names = shell_output("#{bin}/sqlcipher < #{path}").strip.split("\n")
+    names = pipe_output(bin/"sqlcipher", school, 0).strip.split("\n")
     assert_equal %w[Sue Tim Bob], names
   end
 end

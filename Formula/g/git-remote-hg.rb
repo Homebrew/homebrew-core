@@ -6,17 +6,17 @@ class GitRemoteHg < Formula
   url "https://github.com/felipec/git-remote-hg/archive/refs/tags/v0.7.tar.gz"
   sha256 "ada593c2462bed5083ab0fbd50b9406b8e83b04a6c882de80483e7c77ce8bf07"
   license "GPL-2.0-only"
-  revision 2
+  revision 3
   head "https://github.com/felipec/git-remote-hg.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "39dc290161415c5eff6a64fe5903931ef9b6ec077dc8d44f90328566e722e9b4"
+    manifest_sha256 "b3c501545a27dd8689ed5e0b0b01e1d28234df8a18d5434245854d23bc94b23a"
+    sha256 cellar: :any_skip_relocation, all: "e90eff0db403519edc1c7a28c118fca81a007fe16ca8b909d80b320136d26bfa"
   end
 
   depends_on "asciidoctor" => :build
   depends_on "mercurial"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   conflicts_with "git-cinnabar", because: "both install `git-remote-hg` binaries"
 
@@ -33,6 +33,8 @@ class GitRemoteHg < Formula
     resolves "https://github.com/felipec/git-remote-hg/pull/100"
   end
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang, "git-remote-hg"
     system "make", "install", "prefix=#{prefix}"
@@ -42,6 +44,17 @@ class GitRemoteHg < Formula
   end
 
   test do
-    system "git", "clone", "hg::https://www.mercurial-scm.org/repo/hello"
+    mkdir "hg-repo" do
+      system "hg", "init"
+      (testpath/"hg-repo/hello.txt").write "hello world\n"
+      system "hg", "add", "hello.txt"
+      system "hg", "--config", "ui.username=brew", "commit", "-m", "initial commit"
+    end
+
+    system "git", "clone", "hg::#{testpath}/hg-repo", "git-repo"
+
+    assert_path_exists testpath/"git-repo/hello.txt"
+    assert_match "hello world", (testpath/"git-repo/hello.txt").read
+    assert_match "initial commit", shell_output("git -C git-repo log -1")
   end
 end

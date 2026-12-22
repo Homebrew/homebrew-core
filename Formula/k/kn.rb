@@ -2,21 +2,27 @@ class Kn < Formula
   desc "Command-line interface for managing Knative Serving and Eventing resources"
   homepage "https://github.com/knative/client"
   url "https://github.com/knative/client.git",
-      tag:      "knative-v1.23.0",
-      revision: "e411e88475005c36abaa42530521065210c8588d"
+      tag:      "knative-v1.24.1",
+      revision: "1730e403d2a3607050602e8ac08eab4320eb93cd"
   license "Apache-2.0"
   head "https://github.com/knative/client.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9fa42c082218b8b828f4b1b32bef27c70177defaeb5bab1f8322e232c5eb54fa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "002bb1f5bee5ced0408be0497f90d49180e5231eb4aa64fa263801e2281429f3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8e9e1ebd135d62b449e6d717dc7fb5aec9e319800a75b05eb9101be4ea1f0aeb"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c93dc1d9fef9b153e9ffc7dd444ec17e550774ca02f8c0cac9ee9f8e0c07ead7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "51dcfe063122ef3400b7d43e0519491f5435c67377ed81a84c7885265a45ff10"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4d780f9623ccb237493eb530278fd023f4b5dc79fdb0fbbd91fd377b9d8deda8"
+    manifest_sha256 "64002d7882e8beba61ac415991a59a358d8a282bceb858522f6fb7df000b8ca5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a21863e18867ae4bf54f042df5073a777a8b018c8afe0891273c6a3f81bb7af7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a69b108aafe4b98092f4f5a9ddf193b082540514166537c403a2e28d5eec2a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd366ddce67d97f65f91f35b49de6130f89569b99cbcfd92df59a07553498b57"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d54930c72ac2259f9dfa486366593f19d476f4b3031abe92707536b272ad27f1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1ba92a92a1c8ef330876f458dfdf3eb2ac8ef8111833734a03340ade58d3586f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"

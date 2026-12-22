@@ -1,14 +1,15 @@
 class Bitcoin < Formula
   desc "Decentralized, peer to peer payment network"
   homepage "https://bitcoincore.org/"
-  url "https://bitcoincore.org/bin/bitcoin-core-31.1/bitcoin-31.1.tar.gz"
-  sha256 "50411d5b43c7e4c90099394759eb6c2add6e7c2dbe728840893d638b6fc6afc9"
+  url "https://bitcoincore.org/bin/bitcoin-core-32.1/bitcoin-32.1.tar.gz"
+  sha256 "a5f2f61e32cf7f790641c9ec306a3c88ca7b5a556946956b1f35ffd7e27813f9"
   license all_of: [
     "MIT",
     "BSD-3-Clause", # src/crc32c, src/leveldb
     "BSL-1.0", # src/tinyformat.h
   ]
-  revision 1
+  revision 2
+  compatibility_version 1
   head "https://github.com/bitcoin/bitcoin.git", branch: "master"
 
   livecheck do
@@ -17,12 +18,12 @@ class Bitcoin < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "25eb3100de0efdbbc3673d8afe07e2a32df3f68847ad4d5ff10ae2b4f8c22bb8"
-    sha256 cellar: :any, arm64_sequoia: "a57d478221b6de21b5a9cc5a62b8ea882a958b2bd0b376a15b295be57932dbb5"
-    sha256 cellar: :any, arm64_sonoma:  "5024963b269d7f21ec6a7125f7d1fbfdce5d24324c9e8e8b8f4a416a3c59b607"
-    sha256 cellar: :any, sonoma:        "71329ebc26775ff50a12240dd5fc0aa20c783eeeadd9a61c27d73866ad857d76"
-    sha256 cellar: :any, arm64_linux:   "097b870be991319fdbf343795723c47bdb67c70c9301652b84d52caf78599815"
-    sha256 cellar: :any, x86_64_linux:  "827c1ae0789963fd003a4287b1f19ae161b4872275e712f0520e1fd2211751db"
+    manifest_sha256 "06e6a4e8c2295f324a55b5cd6a818879230cfcc5322d645c32034fd7d102f6a2"
+    sha256 cellar: :any, arm64_golden_gate: "10e855b199c29f84fa80a5c19ff07626f57db4952785b11c8cbb6f4587207607"
+    sha256 cellar: :any, arm64_tahoe:       "9ca932a3d5098c2c27858cb0bdeef2b42969c4f0b847bf8740bd02962241ed3c"
+    sha256 cellar: :any, arm64_sequoia:     "9c3dc58eaa2545f84c2f5126453156c95a580187fd63f4ac4fe2dade4b61772d"
+    sha256 cellar: :any, arm64_linux:       "2aa1bc646aa566464d71197a3c62a4a1df1e74674337cb67883d826d39000cb4"
+    sha256 cellar: :any, x86_64_linux:      "13b779234747749d60b3537aa452ff1e16151ed0f4d5b08a6c2673fc44a69964"
   end
 
   depends_on "boost" => :build
@@ -43,6 +44,8 @@ class Bitcoin < Formula
     cause "Requires C++ 20"
   end
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
     args = %w[
@@ -59,6 +62,9 @@ class Bitcoin < Formula
   end
 
   test do
-    system bin/"bitcoin", "test"
+    ENV["TMPDIR"] = testpath
+
+    # sock_tests bind TCP sockets on loopback, which the network sandbox denies
+    system bin/"bitcoin", "test", "--run_test=!sock_tests"
   end
 end

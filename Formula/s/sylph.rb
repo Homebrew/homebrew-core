@@ -1,21 +1,27 @@
 class Sylph < Formula
   desc "Ultrafast taxonomic profiling and genome querying for metagenomic samples"
   homepage "https://github.com/bluenote-1577/sylph"
-  url "https://github.com/bluenote-1577/sylph/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "c11fbe5720500c43e7102a359dd9ec59b09b93a15a8ce6f6a3bb917430c3059e"
+  url "https://github.com/bluenote-1577/sylph/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "41216e57324f299910b0ed2999960f80ca4016d33a0c7b3be4c57069dd31715e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "65a5db917f22490e7ccfe1c708fbea9ef4e12d58e9e204f1be4cba864dfa5a9d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "90e6499a3be2395901efaecb8b29f8afed13d73f43c15d2f85206975d971c98c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a96d1d8693721ee1e787c42758e4e50c30a8d63d3104e8a50709edf1ecc22ed5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "6558b4a6efc0fffea34185b1efd5930b6465b0020467815e923f436d5813b9cb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "49a547053071374c6de1152c674611eaacf7ba5ca3b51eba8e0e286d20d207a1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2d5ab406da26adf6e3b73144a1bdce61fba7aeb84082691510fdb3254782d0d2"
+    manifest_sha256 "57ee4074e4e02e3c7b6d4066939d2097be4141ded27dabc876d2948cb1a2d7f2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef66d364a7cac14533307288286aa1cab09d827ae23cfe20a7b8e7779fa6cb7d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfae85f0877628ca38706e6abf2748d36cb260d3924e1cbf2c36e2ccb29e6a97"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f6224d7f424be70986164e227b301aa8df1d7a246d6e2767bd64e0177e37f074"
+    sha256 cellar: :any,                 arm64_linux:       "0b83f2559d4e2235501508bfd080872045b861828b8fa583f2f78bccb6c34487"
+    sha256 cellar: :any,                 x86_64_linux:      "d7526daea620e23aeee5f968cb5f31da20513650ddca9a3756bf3f9af90edb69"
   end
 
   depends_on "cmake" => :build
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

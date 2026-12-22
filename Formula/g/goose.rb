@@ -1,22 +1,29 @@
 class Goose < Formula
   desc "Go Language's command-line interface for database migrations"
   homepage "https://pressly.github.io/goose/"
-  url "https://github.com/pressly/goose/archive/refs/tags/v3.28.0.tar.gz"
-  sha256 "71644c9d60710096ecc721edba4edf44e1f53cd0417564321c4b848e26c75bfa"
+  url "https://github.com/pressly/goose/archive/refs/tags/v3.30.2.tar.gz"
+  sha256 "9a79b2a4c93cb9ee2de4dd30cf9fbe9d8d9ac57c851c3105b4a0bebcdd7ea875"
   license "MIT"
   head "https://github.com/pressly/goose.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "482b8e7d37cf41e60761a398d576b17bae658a6dd981c33009775c5d18550454"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b017cc08ed52d83b8bb586d5064d5a778170425e7b793fd7c17dba4f22d9ed51"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "42b5d98de4039b5a747efb56f3e11544b2220793f5ce022962bb1699d01fe126"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7a7c7c27be0c3edb9e0992e8d88ceeb227440873e4cdb11a873880f70773787e"
-    sha256 cellar: :any,                 x86_64_linux:  "5460126d7689fb58bde8f81e9e1b8efaee4561bc6fb11f3806fa35116ffbbdc7"
+    manifest_sha256 "552ccb6f88a20cb4ea10db20d1492a664fc76e823e712fc08925a5c13e05e44f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9e37aea8d73b047755dc4632d189a6a69e0e64b4d6279b1121b6ac4db2a9e88d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c468414c308f6a424dddb372d5a319b5bb62e7d0101bf64a38dd7ee67ce1b3b1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "54ebe85c99de68579ab2fe8a8c328501b1d43a139eab6151db413c47a62b0189"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "467c5b22dbe408498c89c9e009d6742bdc6e482cc039d8059c3915c86b889e10"
+    sha256 cellar: :any,                 x86_64_linux:      "236c3e72d8ac07926fda403a9cb51bd087818b61606eff8c91b9d67858a0c980"
   end
 
   depends_on "go" => :build
 
-  conflicts_with "block-goose-cli", because: "both install `goose` binaries"
+  conflicts_with "block-goose-cli", "goose-lang", because: "both install `goose` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X main.version=v#{version}]

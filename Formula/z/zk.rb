@@ -1,10 +1,10 @@
 class Zk < Formula
   desc "Plain text note-taking assistant"
   homepage "https://zk-org.github.io/zk/"
-  url "https://github.com/zk-org/zk/archive/refs/tags/v0.15.6.tar.gz"
-  sha256 "ac4e1744655bc5c42caf132ca667e0d882dda2e05ba08762f9f49dd784bec115"
+  url "https://github.com/zk-org/zk/archive/refs/tags/v0.15.7.tar.gz"
+  sha256 "69a9f72a0b18d89b2a7ec080aa3c2fbca0e5cfb31bfa89bf47e64c3f8a2d1ad0"
   license "GPL-3.0-only"
-  head "https://github.com/zk-org/zk.git", branch: "dev"
+  head "https://github.com/zk-org/zk.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,18 +12,25 @@ class Zk < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1971a61ffabe5373bc6f702724e11637e09be825d0a2cd681b65569a685b7f77"
-    sha256 cellar: :any, arm64_sequoia: "c499482cdc173715708750ce76abdbbb237a7a8560f3f7e3cd5d28e2718cebf9"
-    sha256 cellar: :any, arm64_sonoma:  "59250e660fa7b8684e0f423689891c6e1afc204b3a7327c81f4b76ebcb6afb84"
-    sha256 cellar: :any, sonoma:        "a0c337e067e1491ebf19f3684bf6e97a02318e2618686153f14bfdece4d6ba2e"
-    sha256 cellar: :any, arm64_linux:   "8b20d3a7054bd2e0fc4cfae836f3f159b29eea5a3a4e18d58591cb68a57d840e"
-    sha256 cellar: :any, x86_64_linux:  "a581655c423fdd954a8d16cfc75b4ce2ff4c344ecb44cb9e0a33818d258039b2"
+    rebuild 1
+    manifest_sha256 "adeb5ce45a1c0f2a7698b03c9c7da49578af8b21bf9c8bc5cf0e362b859e3d83"
+    sha256 cellar: :any, arm64_golden_gate: "17a307b11212fbbb7a5c189ba5ef1ae9bdc40b7482636dc14bd7ab59d7c19667"
+    sha256 cellar: :any, arm64_tahoe:       "a9262d927cd99f23408ba2e2c099790b6c85e88b439cfcfaefa386ac91833ee0"
+    sha256 cellar: :any, arm64_sequoia:     "1dc6aeee97969369c46a43c08003c0b700e0b892f049232114b6a96f6e19bf41"
+    sha256 cellar: :any, arm64_linux:       "15b415f05cd374d72d696f8dbc427952714604a7295246906d8e7e00da3bac27"
+    sha256 cellar: :any, x86_64_linux:      "6f294a27742322ff5c74023be48de9408dfd3517b09efa4d7b592f993f641f80"
   end
 
   depends_on "go" => :build
 
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   uses_from_macos "sqlite"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

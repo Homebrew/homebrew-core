@@ -1,8 +1,8 @@
 class Srtp < Formula
   desc "Implementation of the Secure Real-time Transport Protocol"
   homepage "https://github.com/cisco/libsrtp"
-  url "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.0.tar.gz"
-  sha256 "d123dcff5c56d4f1a9006f2b311ea99a85016cbf3bb24b1007885d422237db85"
+  url "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.3.tar.gz"
+  sha256 "dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/cisco/libsrtp.git", branch: "main"
@@ -13,16 +13,18 @@ class Srtp < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "57991308e7a77e9101f56b5746b72dc84d7ec71cccb0952255e150bb61fa8b31"
-    sha256 cellar: :any,                 arm64_sequoia: "456aa17cfcc530e2e116ea4dc8dc8bac7d1f57e82e9354da9c5afdf73efb719a"
-    sha256 cellar: :any,                 arm64_sonoma:  "fe511a421b2601d56208bca5b723dcf0cedabac7820b6dbc29b2e9a9975027be"
-    sha256 cellar: :any,                 sonoma:        "1f4d6d9dd142b054f6ce5951553620d5638bcdad5b476049a8d8aef66699f3e0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d8a50543ee3639a000b4e79006e72d66b7023905bb96a7b2699fc839cf16fd0a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5efdbe2656736401da2b1b83008f1b61be3831f33c675d77f1b3446888a01813"
+    manifest_sha256 "dd3121194f47f229eb96332572e82dda38b5f709b1154b3ae1fc30ce84280cce"
+    sha256 cellar: :any, arm64_golden_gate: "e22894a51b3ed36bd4a6c2b624f36475c5e6d1832a65f3e86e246f02a6492f09"
+    sha256 cellar: :any, arm64_tahoe:       "449cae6c909bc8e91a4ea0fadd3aaf3789ce6646bbb58c4e0b27e17d04dce10e"
+    sha256 cellar: :any, arm64_sequoia:     "118bf2178789ef50a6d362b66cb5121ace1bb91cea8f76da5732ee0ac8644ad7"
+    sha256 cellar: :any, arm64_linux:       "21947753ea0efc49cb7086f6cb3ffb9b488dfb52024808379ae85fafafe783df"
+    sha256 cellar: :any, x86_64_linux:      "96960986d489cc37063eda6488208bb6adf7814703967ba40436349c8638fa0a"
   end
 
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     system "./configure", "--enable-openssl", *std_configure_args

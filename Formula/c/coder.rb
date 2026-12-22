@@ -1,8 +1,8 @@
 class Coder < Formula
   desc "Tool for provisioning self-hosted development environments with Terraform"
   homepage "https://coder.com"
-  url "https://github.com/coder/coder/archive/refs/tags/v2.36.4.tar.gz"
-  sha256 "184540bdd3c6bab56acf485f52351560632444ad5e42780c4d4a779bf00c6efc"
+  url "https://github.com/coder/coder/archive/refs/tags/v2.39.7.tar.gz"
+  sha256 "102911881c5fbbc2cef101e6f00feb37df4daf69e97d6bc0491922a24ae5e120"
   license "AGPL-3.0-only"
   head "https://github.com/coder/coder.git", branch: "main"
 
@@ -15,15 +15,22 @@ class Coder < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fbd3d40f8857fffaff7f7f2ac1cf2bd2b1a0cfba17ef47d1fbda2179fd5d25f3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "336303f44942432b1147d978c1ca8189ffba4d10ada4c5a21517f9b5dfc1c950"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "50a38d27fe3ef118fbf42fc886620ca88e6c16429dcf0881d3a0698208675b39"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6a1e5028640535bd33e2deeb078ab9b55dabee8fe2971f20818778e7da77c774"
-    sha256 cellar: :any,                 x86_64_linux:  "d9e3f188c86c8c7b6dc954b34b8675d1d8168888f02d07f302fde2a9409b7863"
+    manifest_sha256 "e444c6b59e93cffc2beb236eb0d59cd28dc017b5073faad27617d843a20918a8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f0c83a7379416643f42af35ddd9322c1b9a1ad1efd0f3d72357e1854ab0f2ef9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "32b60ae821c5219aae6495a65dd8cc3222541929625b2e229b42c247e06184eb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8405bb0bc1f1d9db1d073860154c5b6fbc224c2850eb8c54d3ec7cad65cf6f3f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e1f7bb0b9c3bcbb8f634c638f4e0fb49beeda8d9e79dc0acb4c3de77e245a66"
+    sha256 cellar: :any,                 x86_64_linux:      "d336cc5802b4e3d7cf89bc9bbe9a0f931bcee356744e94c209e2dab78ee92cef"
   end
 
   # TODO: unpin go@1.26 when coder supports go 1.27
   depends_on "go@1.26" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

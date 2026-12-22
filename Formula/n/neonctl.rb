@@ -1,20 +1,23 @@
 class Neonctl < Formula
   desc "Neon CLI tool"
-  homepage "https://neon.tech/docs/reference/neon-cli"
-  url "https://registry.npmjs.org/neonctl/-/neonctl-4.14.1.tgz"
-  sha256 "7fd226963b81e22051712e678b8688e3d89c31b1ba3bc830f27ad28567e618c0"
+  homepage "https://neon.com/docs/cli"
+  url "https://registry.npmjs.org/neonctl/-/neonctl-9.22.2.tgz"
+  sha256 "b7f26b143c6ef32aae108810105c01712b2a1b4f874a590b519873cffe239e28"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "c438e935aecab4f74511ace6c8a189617b52e7e585214726ca132475c885b15c"
-    sha256 cellar: :any,                 arm64_sequoia: "c438e935aecab4f74511ace6c8a189617b52e7e585214726ca132475c885b15c"
-    sha256 cellar: :any,                 arm64_sonoma:  "c438e935aecab4f74511ace6c8a189617b52e7e585214726ca132475c885b15c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d55c4b8c4c61369cbdcbc8bd071b636b992273cbc7da9e159c0d25e8a4c1230d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "90d19f0f7ceebcced8a285205b9b099a0a5a465d7b19ead264413a417bf2e84b"
+    manifest_sha256 "b94d7cd10e01fb4604f1c54c6204b7c322f495cbc00ab72918b5ad0219e103e2"
+    sha256 cellar: :any,                 arm64_golden_gate: "4bbc982694232e80e104762fc0383204399ee1e71dbaf869b732be3b1ebe8741"
+    sha256 cellar: :any,                 arm64_tahoe:       "4bbc982694232e80e104762fc0383204399ee1e71dbaf869b732be3b1ebe8741"
+    sha256 cellar: :any,                 arm64_sequoia:     "4bbc982694232e80e104762fc0383204399ee1e71dbaf869b732be3b1ebe8741"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3d20d82a76cd77e09335da0ebc25ff1222039c886a8edbf8e4e52dcc292a7a11"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a1a4b29cc503654af7b88680c7a8b9d97f154184c3a75ff95ea5d8452e49a030"
   end
 
   depends_on "esbuild" # replaces the bundled copy
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args
@@ -51,10 +54,11 @@ class Neonctl < Formula
     TS
     port = free_port
     log = testpath/"dev.log"
-    pid = spawn bin/"neonctl", "dev", "--source", testpath/"neon/index.ts", "--port", port.to_s,
-                "--config-dir", testpath/"config", "--analytics", "false",
-                out: log.to_s, err: log.to_s
-    begin
+    # Poll instead of using FSEvents, which the `brew test` sandbox denies
+    ENV["CHOKIDAR_USEPOLLING"] = "1"
+    with_test_process(bin/"neonctl", "dev", "--source", testpath/"neon/index.ts", "--port", port.to_s,
+                      "--config-dir", testpath/"config", "--analytics", "false",
+                      out: log.to_s, err: log.to_s) do
       Timeout.timeout(60) do
         loop do
           contents = log.read if log.exist?
@@ -67,13 +71,6 @@ class Neonctl < Formula
       assert_match "Hello, Homebrew!",
                    shell_output("curl --silent --retry 5 --retry-connrefused --retry-all-errors " \
                                 "127.0.0.1:#{port}/")
-    ensure
-      begin
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      rescue Errno::ESRCH, Errno::ECHILD
-        nil
-      end
     end
   end
 end

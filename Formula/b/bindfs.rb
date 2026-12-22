@@ -11,6 +11,7 @@ class Bindfs < Formula
   end
 
   bottle do
+    manifest_sha256 "e7d71f1e76f62f7a10d4efbb1c07e8e90475a4c87db22172fdd8f8436fd62fc5"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "082f5bc6fe4cdd5dc562c096e2de48b14563db48cd0a87e19f87f5785ff1e6b9"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "52697682462f7a4fdbdbfd29900e55604045f93baaf66c00eccd483602cc7538"
   end
@@ -26,6 +27,8 @@ class Bindfs < Formula
   depends_on "pkgconf" => :build
   depends_on "libfuse"
   depends_on :linux # on macOS, requires closed-source macFUSE
+
+  deny_network_access!
 
   def install
     configure = build.head? ? "./autogen.sh" : "./configure"

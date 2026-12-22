@@ -1,21 +1,27 @@
 class Mcpsnoop < Formula
   desc "Transparent proxy and TUI for debugging MCP traffic"
   homepage "https://github.com/kerlenton/mcpsnoop"
-  url "https://github.com/kerlenton/mcpsnoop/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "a0f29d27e44977b4d2ce484bdf5274ee1156beea59f768c85e6c42e54e5e2b38"
+  url "https://github.com/kerlenton/mcpsnoop/archive/refs/tags/v0.31.0.tar.gz"
+  sha256 "5e1f480ed9b333152e381edc4e38aa2ef4fc06f6087716a9c8012c842f956d8f"
   license "MIT"
   head "https://github.com/kerlenton/mcpsnoop.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0227c3ec8ab4ee40334d63991b37ee311df98b78fe41d7e7ca03c5679c707237"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0227c3ec8ab4ee40334d63991b37ee311df98b78fe41d7e7ca03c5679c707237"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0227c3ec8ab4ee40334d63991b37ee311df98b78fe41d7e7ca03c5679c707237"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1e6a6718374121a97666e5a0d90ddb103d5b6ccb76f48c5f26b725b261ffffa3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3d2f0e5b95c1c7fc2422e3b52a8e16959411c11e74cc73d71ea0212a54dae542"
-    sha256 cellar: :any,                 x86_64_linux:  "45dfda246d340b8c674cddceab0f5c6c36021604519387b6b8c8c0f1a90f791b"
+    manifest_sha256 "6dac89bd4ce2b3bef8e5d18ec258701248efea8170257a93a8ad1c6415210ad1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ae4de467e597ce8d4a0794205e9a3b80cf280129eaf7cfae7a138a98ba56f6d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9ae4de467e597ce8d4a0794205e9a3b80cf280129eaf7cfae7a138a98ba56f6d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9ae4de467e597ce8d4a0794205e9a3b80cf280129eaf7cfae7a138a98ba56f6d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e8bcdce1d25a06cc2bbf308dbc9d1aae310289075f2306753622f0184b91f7c"
+    sha256 cellar: :any,                 x86_64_linux:      "44e87e20fc78721f30c3e34ff1d2b5939d484353f78254ccca41a1321631821f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/mcpsnoop"

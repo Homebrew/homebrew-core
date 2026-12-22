@@ -8,6 +8,7 @@ class Jvmtop < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "c2c221a328d7973c2bd1deaacbef05db1b971a95654bf81063fdaea86845ec57"
     sha256 cellar: :any_skip_relocation, all: "b9fabbeac0618290d38994f556f5de9288b33c2e23c7dd00e1892d111c23c4ce"
   end
 
@@ -23,6 +24,8 @@ class Jvmtop < Formula
     depends_on arch: :x86_64 # openjdk@8 is not supported on ARM
   end
 
+  deny_network_access!
+
   def install
     rm Dir["*.bat"]
     mv "jvmtop.sh", "jvmtop"
@@ -30,5 +33,9 @@ class Jvmtop < Formula
 
     libexec.install Dir["*"]
     (bin/"jvmtop").write_env_script(libexec/"jvmtop", Language::Java.java_home_env("1.8"))
+  end
+
+  test do
+    false
   end
 end

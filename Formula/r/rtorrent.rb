@@ -1,16 +1,17 @@
 class Rtorrent < Formula
   desc "Ncurses BitTorrent client based on libtorrent-rakshasa"
   homepage "https://github.com/rakshasa/rtorrent"
-  url "https://github.com/rakshasa/rtorrent/releases/download/v0.16.22/rtorrent-0.16.22.tar.gz"
-  sha256 "4b157f83d93fd6fd3741a018a7397485dec5c080cbf222b336749b7d5f8f63d6"
+  url "https://github.com/rakshasa/rtorrent/releases/download/v0.16.31/rtorrent-0.16.31.tar.gz"
+  sha256 "77b0f5dbc7a3b34ad1cd8054607f41930604c814696b7ae2dc50486772c565fa"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9434d6a330a5d6278f6fac82b1ec3399bba44ca0c99ce3068cc2e45dc6f999ed"
-    sha256 cellar: :any, arm64_sequoia: "1c2df5bbd2dad55f1d7476460631533323c3f55241f4328f1d425c7848e1698a"
-    sha256 cellar: :any, arm64_sonoma:  "826f8674034b7ff1d248521012c964ca72111f4495f1f44b9542bca0824b5cf0"
-    sha256 cellar: :any, arm64_linux:   "fff496c38480197bb47af1f5550804edcd9b109e32a080641225e3ada0b904b0"
-    sha256 cellar: :any, x86_64_linux:  "81209ba0c8430d3d3bb45bfb7fa99767f2be1c7e030134d3bdac3364f11d1867"
+    manifest_sha256 "e276805e16f2039ff9778f40fd9fac93caf5c923f22177b4f81d2e0c7fd00f9f"
+    sha256 cellar: :any, arm64_golden_gate: "50b882c1068c8ff899a40829647db79cf83a8e87dca53f9bcff432f936583ec4"
+    sha256 cellar: :any, arm64_tahoe:       "7334a62bc2b86e59985fbfe777734791e89ba2b819c7fd5e79165dadd3e778b4"
+    sha256 cellar: :any, arm64_sequoia:     "ed233926c12faf7c0991ed4bd62e6d314b53c4c70c076940c1e67d7104b824ed"
+    sha256 cellar: :any, arm64_linux:       "908f66db1b29708efcec0f0a5c9d6f18fc3225165906664aa2c80dbd90abd45d"
+    sha256 cellar: :any, x86_64_linux:      "d16bfdba3b83a6fc47f9d1aafbd228a5dbd70088b7d5faeda4e9d373af0927f2"
   end
 
   depends_on "autoconf" => :build
@@ -28,6 +29,8 @@ class Rtorrent < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"

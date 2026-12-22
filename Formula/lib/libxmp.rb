@@ -1,18 +1,18 @@
 class Libxmp < Formula
   desc "C library for playback of module music (MOD, S3M, IT, etc)"
   homepage "https://xmp.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/xmp/libxmp/4.7.2/libxmp-4.7.2.tar.gz"
-  sha256 "510a96eefd79e4558fb1fa41fb5494870328776b3f77563f94f61f241f64bde1"
+  url "https://downloads.sourceforge.net/project/xmp/libxmp/4.7.4/libxmp-4.7.4.tar.gz"
+  sha256 "a25583aa3b031c78ba0b4e83387fa596fb05742622e60f60d1540ee2af79b8d9"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7cb3fb487400b980835dc20acb69779ef9cdcbbf89008e252d56329dda3610b0"
-    sha256 cellar: :any, arm64_sequoia: "06ae96e14958654c243dffbeb09863b097e705cfe89eff732ce194573a0d0788"
-    sha256 cellar: :any, arm64_sonoma:  "beaddbcd68c5260efd6dca97b6c8cc311e322fcef22e4c39714b4c80d3b68568"
-    sha256 cellar: :any, sonoma:        "5900fd3ab0fd2b7d852cfc472128cab3c71b274f6d71408a9d9cd482a272634a"
-    sha256 cellar: :any, arm64_linux:   "e8753a783bb56fe6fbda76d3912af25f9f79930da4f7c95b71a1319b53f04a3f"
-    sha256 cellar: :any, x86_64_linux:  "3b672eda22d9aec83153bebf9aa82909462cc17f6293565ce74e6db0ecdade07"
+    manifest_sha256 "6d00afefa6b410e3626f5936eb9f2eecb269cd0eb03a93c3b6a43e66e1799c67"
+    sha256 cellar: :any, arm64_golden_gate: "93fda5c152b511eaaee3cd362886f86ea0492e08be785ce0f7bcc095bbb075c2"
+    sha256 cellar: :any, arm64_tahoe:       "f50aeb7e74e46c1c34934382db3c5847389ba5351e7ccaac6b822e8a3114bb9b"
+    sha256 cellar: :any, arm64_sequoia:     "998f473fab874225a675bcbd165dea19ed8d4efb9a08093bee2e453e3a9167cb"
+    sha256 cellar: :any, arm64_linux:       "76b4573938095a0b2d4151ac57dc36e8d3d5f3b53c0f860856ea2addf808661e"
+    sha256 cellar: :any, x86_64_linux:      "4706dd629fda1efe6140b300b87b6b251f4d3b3692f8ed644424afd82a7bb6db"
   end
 
   head do
@@ -26,6 +26,8 @@ class Libxmp < Formula
     url "https://files.scene.org/get:us-http/mirrors/modsoulbrother/vim/vim-best-of.zip"
     sha256 "df8fca29ba116b10485ad4908cea518e0f688850b2117b75355ed1f1db31f580"
   end
+
+  deny_network_access!
 
   def install
     system "autoconf" if build.head?

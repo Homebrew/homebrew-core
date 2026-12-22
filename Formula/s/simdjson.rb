@@ -1,18 +1,19 @@
 class Simdjson < Formula
   desc "SIMD-accelerated C++ JSON parser"
   homepage "https://simdjson.org"
-  url "https://github.com/simdjson/simdjson/archive/refs/tags/v4.6.11.tar.gz"
-  sha256 "61d948fc24f0d793829ad658058e7597d064988a89b4607ea02e401a82df98ff"
+  url "https://github.com/simdjson/simdjson/archive/refs/tags/v5.5.0.tar.gz"
+  sha256 "303efabe8349b54ff0cb01e2b90d95a5df818680aaa203961d71b0d99a4673ea"
   license "Apache-2.0"
-  compatibility_version 3
+  compatibility_version 6
   head "https://github.com/simdjson/simdjson.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "f1c46af72c3a884dea4645b1908cb1e52cdc967173a4f92ad28d81a1774bd7ba"
-    sha256 cellar: :any, arm64_sequoia: "3d99a177ab9a3e6be0bc39fab7723dc0fa96b0cb0f6fb27ee9ee6cc3ec0551bb"
-    sha256 cellar: :any, arm64_sonoma:  "a150e8d93f10e371e8af98100de9b1adaedab8c3caf7f4dc1b8cdab008aa18f9"
-    sha256 cellar: :any, arm64_linux:   "b1fb32e3b1239b2a689dfe48858669c3ac011d55b353cf423ed8f7ec24b7abda"
-    sha256 cellar: :any, x86_64_linux:  "07bc2cac4a896e0235b46a36fc2fb1cc65824d9bb6962238d18c63ce68525abf"
+    manifest_sha256 "ac3ef84c5a4e912af5f059c1813b7763ab75b7b898976112ec2daa7acad9b175"
+    sha256 cellar: :any, arm64_golden_gate: "54504ae30e561958c44d1bd9688bff18ef1f1626aca3ef09ddaee3cc149378f5"
+    sha256 cellar: :any, arm64_tahoe:       "e923874f0290eee08bd4911b12fdfc734dadf938bfd30086cbca6f2ca92ba701"
+    sha256 cellar: :any, arm64_sequoia:     "2bf29f7fddb92575ad174394481a676855538c34aad7ba941b89166cddcc0f33"
+    sha256 cellar: :any, arm64_linux:       "08d97161ef1ab8199ad2dd74bf46272a85fc2074e4cd026fe30a6b932cda9877"
+    sha256 cellar: :any, x86_64_linux:      "dd31e9d9f604be8559db09b06555d326611d9061badda67eb61f590ee16ab108"
   end
 
   depends_on "cmake" => :build

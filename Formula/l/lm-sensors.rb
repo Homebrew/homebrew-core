@@ -5,8 +5,10 @@ class LmSensors < Formula
   version "3.6.2"
   sha256 "c6a0587e565778a40d88891928bf8943f27d353f382d5b745a997d635978a8f0"
   license any_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+  compatibility_version 1
 
   bottle do
+    manifest_sha256 "1b7d32326a6b300cc1c30aa6ada74d6110936b4b4cbd90925857ef8e243f5643"
     sha256 arm64_linux:  "05d1a0969a84d7ed3f9b95effe63bc9378452f2a1a1e367b8c8ef1efde275af9"
     sha256 x86_64_linux: "24aa125e2b8fe32e1600b64c0c5d8a32a575db9ef4dea9e17d31c6a02a48087f"
   end
@@ -14,6 +16,8 @@ class LmSensors < Formula
   depends_on "bison" => :build
   depends_on "flex" => :build
   depends_on :linux
+
+  deny_network_access!
 
   def install
     args = %W[

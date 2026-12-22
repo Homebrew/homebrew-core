@@ -1,18 +1,18 @@
 class Mdcat < Formula
   desc "Show markdown documents on text terminals"
   homepage "https://github.com/BIRSAx2/mdcat"
-  url "https://github.com/BIRSAx2/mdcat/archive/refs/tags/mdcat-2.15.0.tar.gz"
-  sha256 "a70e81e1dfbef05d2a46fa21a0d035ac6881766eaaa425016c27ff27e52357c7"
+  url "https://github.com/BIRSAx2/mdcat/archive/refs/tags/mdcat-2.21.0.tar.gz"
+  sha256 "4063603fe1c7fc913c78dff37c03d58dd4fdc4c2681388e7a9b089fb4866a767"
   license "MPL-2.0"
   head "https://github.com/BIRSAx2/mdcat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f4d70bc88ff4fadcaad4a5300901f6104190c5444f4fea280a932cc4046b5576"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b7cf044d81a3f951483cdef7d08d1690ff78226c39c8a09d85970f32833803c4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2f1f7e3e0a08a40fa5ec90eda0f000d6762083813a8638269362265ad22a6d8b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b41b6e6f0fdf5d49a52a4dce0c407025dcc5206d2b44efedfd0d7f61655f241a"
-    sha256 cellar: :any,                 arm64_linux:   "dd168301d67278404a3ab9f26c397345016307178d037295131cb796f5e7bc46"
-    sha256 cellar: :any,                 x86_64_linux:  "704d1f58dabfecf105b894e4b06d9a0dcf40337490b3ee8cfc55da8052ad9a8d"
+    manifest_sha256 "d38198d6496ea0a4fa6365ef5f4d8af69d5705ed9614748c022db383473a119c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a51d2cbe34eb8964b210b6678e9041190a8a110de0030c6d7a017649867cddca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8cd8be3a1a359089712c7d9afd05c7407b474b33bf29f039a84d16a4503d4f11"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19973e5c2ef9b6ba2d750b456ee69e6403db9fce990aa1d67acbc6c2a1512eaa"
+    sha256 cellar: :any,                 arm64_linux:       "4bbc8204ca2714f8c35739326561b99b8e75f43b6cfde1f22ffe4b3577dcf549"
+    sha256 cellar: :any,                 x86_64_linux:      "779b13f9029f1c522eadea1521615870b2ca025d38f52d83a20c6b24e563e174"
   end
 
   depends_on "asciidoctor" => :build
@@ -22,14 +22,20 @@ class Mdcat < Formula
   uses_from_macos "curl"
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     system "cargo", "install", *std_cargo_args
 
     # https://github.com/BIRSAx2/mdcat?tab=readme-ov-file#packaging
-    generate_completions_from_executable(bin/"mdcat", "--completions")
+    generate_completions_from_executable(bin/"mdcat", shell_parameter_format: "--completions=")
     system "asciidoctor", "-b", "manpage", "-a", "reproducible", "-o", "mdcat.1", "mdcat.1.adoc"
     man1.install Utils::Gzip.compress("mdcat.1")
   end

@@ -7,17 +7,21 @@ class Rsnapshot < Formula
   head "https://github.com/rsnapshot/rsnapshot.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e6404aabe4e16911cc94cc72f61b06e05cb1837c21ab04294d0916c109b068de"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "39b58196928c11b7de3c7dd9672da95b53d5df2c03191b9a7d6aafb869b02a95"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "39b58196928c11b7de3c7dd9672da95b53d5df2c03191b9a7d6aafb869b02a95"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "8a674cc867fa495164b1d4d9c09b3f88f0e02d918c593f3a5a63969612bdd0a0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e46b5d9473dd7afd78d62ce1113a3b7b165e3e15ee43ee2993b06bd1dd89956c"
-    sha256 cellar: :any_skip_relocation, ventura:       "681fd3a9e4c2276dcbecc2a22e721cf31efadd6ed786beae3efc127f8b488ec0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1c3384d109f947065a499e2980c0d982a38a94bae93072bdd04540133ea774b4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a02d7163670d6f9a5086e0c50c3ba6b5442639d961a630773a9f1d001a211cbc"
+    manifest_sha256 "07e3cff5f7c0fbc687dedb024e2cc841521ded004384690f6406762d3afcbbb7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "baaee4115805330726ae123c2e347b7fd794707960e64d81d207c728ae8e8162"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e6404aabe4e16911cc94cc72f61b06e05cb1837c21ab04294d0916c109b068de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39b58196928c11b7de3c7dd9672da95b53d5df2c03191b9a7d6aafb869b02a95"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "39b58196928c11b7de3c7dd9672da95b53d5df2c03191b9a7d6aafb869b02a95"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "8a674cc867fa495164b1d4d9c09b3f88f0e02d918c593f3a5a63969612bdd0a0"
+    sha256 cellar: :any_skip_relocation, sonoma:            "e46b5d9473dd7afd78d62ce1113a3b7b165e3e15ee43ee2993b06bd1dd89956c"
+    sha256 cellar: :any_skip_relocation, ventura:           "681fd3a9e4c2276dcbecc2a22e721cf31efadd6ed786beae3efc127f8b488ec0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1c3384d109f947065a499e2980c0d982a38a94bae93072bdd04540133ea774b4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a02d7163670d6f9a5086e0c50c3ba6b5442639d961a630773a9f1d001a211cbc"
   end
 
   uses_from_macos "rsync" => :build
+
+  deny_network_access!
 
   def install
     system "./configure", "--mandir=#{man}", *std_configure_args

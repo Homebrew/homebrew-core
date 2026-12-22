@@ -7,6 +7,7 @@ class KubernetesCliAT133 < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "9f81f59cc7a71de9ca68d319b6ad2f3416d1a247beff15c348d214d23b2a4d1e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "42a09e00b253c7edb43a8276717773865ea7f0b42f6fbf8d3ef1a9b0c6b8e8a2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia: "11f809ffb9c2656f1fa11acadf1a105be7211ee7a5c7b48da7f90e2d8b7d6bd5"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9b3742affeeabb6b423bc1b9307091f83a3a201db2557747045f160ab0c437f3"
@@ -29,8 +30,10 @@ class KubernetesCliAT133 < Formula
     depends_on "coreutils" => :build
   end
 
+  allow_network_access! [:build, :test]
+
   def install
-    ENV.prepend_path "PATH", Formula["coreutils"].libexec/"gnubin" if OS.mac? # needs GNU date
+    ENV.prepend_path "PATH", formula_opt_libexec("coreutils")/"gnubin" if OS.mac? # needs GNU date
     ENV["FORCE_HOST_GO"] = "1"
     system "make", "WHAT=cmd/kubectl"
     bin.install "_output/bin/kubectl"

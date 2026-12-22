@@ -1,24 +1,25 @@
 class Pygobject3 < Formula
   desc "GNOME Python bindings (based on GObject Introspection)"
   homepage "https://pygobject.gnome.org"
-  url "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.0.tar.gz"
-  sha256 "45068697de3ffe46840ca369705f23118b34db4f7deb63f6eff079a6734ddcca"
+  url "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.2.tar.gz"
+  sha256 "8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e0cea8a3c19efd7f42aeafcb4984c91021d32ec33236026fa0076188d387bce8"
-    sha256 cellar: :any, arm64_sequoia: "c74b6b2e15dacaf078d61343744a187b1314cac236d400ee3a2919e5a5ea80ba"
-    sha256 cellar: :any, arm64_sonoma:  "951312ab397caff435a557403b8a3df7729e975ed607374953a1ed2049ea5e42"
-    sha256 cellar: :any, arm64_linux:   "b6585e7540b17a48d30f88fcc9544cf5b5b2d1586a9ed3cc9069f90810c76876"
-    sha256 cellar: :any, x86_64_linux:  "47da6e2a9f3449014a5d741fb7758443fa0a353d5c309395eff5e33f720774ec"
+    manifest_sha256 "c2883af17f3f728b60a07a9ad3028c7128c80a066677b4fb4ac9ee371e711e16"
+    sha256 cellar: :any, arm64_golden_gate: "12d3b1efb7090d325430ec0341736a48fdb2a76ff951c8ae60ebfe3abc0f3a28"
+    sha256 cellar: :any, arm64_tahoe:       "45a03098e57cebe4fd25c1a2622611615d3324d7dd9b4b78c0a9e735667d1524"
+    sha256 cellar: :any, arm64_sequoia:     "a6a85fd988942a73ab8faf0915f07270604f14768f5c55bf3133f35beffbc165"
+    sha256 cellar: :any, arm64_linux:       "b09d000c69c070d22afbf60188454421a49f0ce3ff27dc9f9844f9bfff498f2b"
+    sha256 cellar: :any, x86_64_linux:      "8de1518734b91afb8c5c616832913a6d53908d84cff3e8b6a14565af2bf9c7ca"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "python@3.13" => [:build, :test]
   depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
 
   depends_on "cairo"
   depends_on "glib"
@@ -27,14 +28,10 @@ class Pygobject3 < Formula
 
   uses_from_macos "libffi"
 
-  def pythons
-    deps.map(&:to_formula)
-        .select { |f| f.name.match?(/^python@\d\.\d+$/) }
-        .map { |f| f.opt_libexec/"bin/python" }
-  end
+  deny_network_access!
 
   def install
-    pythons.each do |python|
+    python3_interpreters.each do |python|
       xy = Language::Python.major_minor_version(python)
       builddir = "buildpy#{xy}".delete(".")
       site_packages = prefix/Language::Python.site_packages(python)
@@ -59,7 +56,7 @@ class Pygobject3 < Formula
       assert(31 == GLib.Date.get_days_in_month(GLib.DateMonth.JANUARY, 2000))
     PYTHON
 
-    pythons.each do |python|
+    python3_interpreters.each do |python|
       system python, "test.py"
     end
   end

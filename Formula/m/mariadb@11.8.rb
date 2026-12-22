@@ -1,8 +1,8 @@
 class MariadbAT118 < Formula
   desc "Drop-in replacement for MySQL"
   homepage "https://mariadb.org/"
-  url "https://archive.mariadb.org/mariadb-11.8.9/source/mariadb-11.8.9.tar.gz"
-  sha256 "2e015b7e91004142eda8b3a20d3ceb875cf2ae55e72603e7222cd497d4e56fc6"
+  url "https://archive.mariadb.org/mariadb-11.8.10/source/mariadb-11.8.10.tar.gz"
+  sha256 "77d62a86477d5b836da960f5228eb4e13458692ab775f2ad95d55fd4a4d3b117"
   license "GPL-2.0-only"
 
   livecheck do
@@ -18,12 +18,12 @@ class MariadbAT118 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2a49278226d6874408af5601c4f2467d8430f99e18aa1b92fab0ee2ceb0f1e84"
-    sha256 arm64_sequoia: "db65880fbeb05cfb471b3a30374a32062467a8cc8796c90eea78e3051cdc39a6"
-    sha256 arm64_sonoma:  "6db6e268d87c4c4cde4ff00acfc5221975ffc700e8ddb5007dc70ca956e15c4e"
-    sha256 sonoma:        "46014bf3e2cc82ce7dda243e93c73e7bd05e71aa791afe8400fce603802d2eee"
-    sha256 arm64_linux:   "edf09d7be69c12f892328b32d969b7532c4ca88446643f813bc3e12f0f988b06"
-    sha256 x86_64_linux:  "c3c099c542f891e6ab473728cb141aa1fc488be501ae45e314596f15ad4cf020"
+    manifest_sha256 "7ae7a26d49f8874ebe3779beca86c1e7b6d0c776c0a54d450947d5445fbbf9aa"
+    sha256 arm64_golden_gate: "622a932430cb11541cc9e00c52196d0a6d9725d505d7d31722fa841e9ff30237"
+    sha256 arm64_tahoe:       "0ee3fc3acb23cd1960f10fb89a8c404a271842a649a5e14f7e9ae6ab9068575c"
+    sha256 arm64_sequoia:     "b8eb8b74f9f8061e887bc2d6ab01c5807976c0244920f98fb0b7d948b2a27db6"
+    sha256 arm64_linux:       "21c444b6c97c0685c186e71bf5ba9c29da4c8da66fc4fe2c9937eb8cf5fa11f7"
+    sha256 x86_64_linux:      "eec7df63550ca28601b81669bf5ed18fcbd499aa05b63857e4b0502f13eea399"
   end
 
   keg_only :versioned_formula
@@ -38,7 +38,7 @@ class MariadbAT118 < Formula
   depends_on "groonga"
   depends_on "lz4"
   depends_on "lzo"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "xz"
   depends_on "zstd"
@@ -58,6 +58,18 @@ class MariadbAT118 < Formula
     depends_on "linux-pam"
     depends_on "zlib-ng-compat"
   end
+
+  # Apply open PR to fix issue when using OpenSSL 4. This has been applied by
+  # Debian Forky / Ubuntu Stonking since Aug/Sep 2026. MariaDB may end up merging
+  # https://github.com/MariaDB/server/pull/5652 instead but it doesn't cleanly apply.
+  patch do
+    url "https://github.com/MariaDB/server/commit/5ca4ab639ad5f99d74f794b54ba1b4d6182ec2a9.patch?full_index=1"
+    sha256 "a0cc83631f63368457f8880626a18bb791409dfe02a672989b94b205c2cefaef"
+    type :unofficial
+    resolves "https://github.com/MariaDB/server/pull/5029"
+  end
+
+  allow_network_access! :test
 
   def install
     ENV.runtime_cpu_detection

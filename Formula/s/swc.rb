@@ -1,8 +1,8 @@
 class Swc < Formula
   desc "Super-fast Rust-based JavaScript/TypeScript compiler"
   homepage "https://swc.rs"
-  url "https://github.com/swc-project/swc/archive/refs/tags/v1.16.2.tar.gz"
-  sha256 "3d1709d2cfd980bfcff11275d49f8e32e2dc3c5c0a2e9999eb1ad1eab64fb94e"
+  url "https://github.com/swc-project/swc/archive/refs/tags/v1.16.32.tar.gz"
+  sha256 "d0deae94159fa9a11d2b55a6734db2210c18e76a716540ec043d13e1185d39b5"
   license "Apache-2.0"
   head "https://github.com/swc-project/swc.git", branch: "main"
 
@@ -12,19 +12,26 @@ class Swc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "839efb09bf7d289f7d3efd8ad19be4d7c142d79cbbcef64afe5810e521df20b5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "737997e6277be3ef370b929cfd3eb43a0da6ae174735d265d3371ac3006de79b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "efc08514824d2178406f66f889e2f31898de6e9b2eba38eb8ffe7d762e9897f9"
-    sha256 cellar: :any,                 arm64_linux:   "71b595b0e5956eb30b880089b9c426e87ec8588217dde8047d57786b4dc51fa8"
-    sha256 cellar: :any,                 x86_64_linux:  "4f6bbfa4a652a05e267f272c0b585327ee88c4d555d43250d1664d72eceaaf4e"
+    manifest_sha256 "f5258e84ff19ec3aeb1331ab2bedcff734f40ed1b17736a6cf16c14ba7bf19bb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c8a3ea4a77599c140cfce5c0cf26b4e7f079be2503b0a06ff01add835993683"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "14ed95b5b23d542538bca6f372e0afcb7e486aa9fd3df4c7a09702dc22654d7e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d71963de92b539c3ef7946eda02ca1006e25117f267ccb6827e3eabf1f2ed5f6"
+    sha256 cellar: :any,                 arm64_linux:       "e26c6b76acd13869e4a8db2392316d61ead7dfd4123655f7662696faf12e0f11"
+    sha256 cellar: :any,                 x86_64_linux:      "92c76d965962f221ce4363ebe423e79e84968120f60549a91b19c454cf0cf81b"
   end
 
   depends_on "rust" => :build
 
-  def install
+  deny_network_access!
+
+  def fetch
     # `-Zshare-generics=y` flag is only supported on nightly Rust
     rm ".cargo/config.toml"
 
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
     system "cargo", "install", *std_cargo_args(path: "crates/swc_cli_impl")
   end
 

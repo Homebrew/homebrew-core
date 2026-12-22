@@ -1,23 +1,27 @@
 class Alejandra < Formula
   desc "Command-line tool for formatting Nix Code"
-  homepage "https://kamadorueda.com/alejandra/"
-  url "https://github.com/kamadorueda/alejandra/archive/refs/tags/4.0.0.tar.gz"
-  sha256 "f3f9989c3fb6a56e2050bf5329692fae32a2b54be7c0652aa394afe4660ebb74"
+  homepage "https://alejandra.kamadorueda.com/"
+  url "https://github.com/kamadorueda/alejandra/archive/refs/tags/6.1.0.tar.gz"
+  sha256 "c3ccce8d17559228740e02d1bb3dd141bf9ac91fc2fb6c49bc969ec16b37ced6"
   license "Unlicense"
   head "https://github.com/kamadorueda/alejandra.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ee21f9015c2853fb4ccd0b5e8b8674c7d1c27ef9c17ff73771ca33f035a4eddd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a105b8e8c06f4e240b052d62e5b271e4a1c196f8367780ae22fe4bf705ad65b1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e02b48f1e647cf69ccbb6846c8335f912cc08344f7107af6f3b4ad3780981f8c"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "d220e43933b6412b9b2c55193af67aa046a935f282f7bb2bcbe73ce0987561fe"
-    sha256 cellar: :any_skip_relocation, sonoma:        "82324a20fbc443a94c675997c412c0394d9dc511f7bb72e9b36e1861deeee324"
-    sha256 cellar: :any_skip_relocation, ventura:       "bbdac460582dfb76e32ca4976eae2ca4a58ab2ce5aa54091136040d9634b9af8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cc7e20816b52cb47ab33221af91747fdf9e537a7b4bc252ed3aab37602cd4e65"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "34b9aa4a4f9d81bec8bd22b0f2199000be9469a732f3c140f5fabd7a4e766c04"
+    manifest_sha256 "4bc030c75a853e39d3c8b8a470f4974a76123eecc4ff347564d758a68dfb2b5f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aeab656e85b2728c7e29c4cc49340cb96ff9131e262909ed115e5ec907b597fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c5a4f78938de0df641ed8077535ffbb40aa2e463aab0a6f2f6d1730d36be6291"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbbdd0b1123e1ba33593197573a74525ee49493e6d892604c41a7f6f76c76aaf"
+    sha256 cellar: :any,                 arm64_linux:       "f3c30125e67f7eb94f5682d194baf8e21659df9ab52fb30e2d460723d77b2b4a"
+    sha256 cellar: :any,                 x86_64_linux:      "4e1c7b10f511580bf6dbf252a466da4aab5675a5ad15f15529d0e26343bd57af"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "src/alejandra_cli")

@@ -4,14 +4,18 @@ class Cxxopts < Formula
   url "https://github.com/jarro2783/cxxopts/archive/refs/tags/v3.3.1.tar.gz"
   sha256 "3bfc70542c521d4b55a46429d808178916a579b28d048bd8c727ee76c39e2072"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/jarro2783/cxxopts.git", branch: "master"
 
   bottle do
     rebuild 1
+    manifest_sha256 "3aaf6efe416eafd8514b91dd707d89ef75ec8a73eb356ff480972d02be35da92"
     sha256 cellar: :any_skip_relocation, all: "5c90eb7984473c65039f6dce14c4d9df760f5545777d8901dd5725a87f72a43c"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # set `CXXOPTS_CMAKE_DIR` and `CMAKE_INSTALL_LIBDIR_ARCHIND` to create an `:all` bottle.

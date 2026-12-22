@@ -1,19 +1,19 @@
 class Cryptol < Formula
   desc "Domain-specific language for specifying cryptographic algorithms"
   homepage "https://galoisinc.github.io/cryptol/master/RefMan.html"
-  url "https://hackage.haskell.org/package/cryptol-3.5.0/cryptol-3.5.0.tar.gz"
-  sha256 "7341c026ef83b18d2c784cfedb37003f74d1560605cd9c3107b5b6fc31fb2f84"
+  url "https://hackage.haskell.org/package/cryptol-3.6.0/cryptol-3.6.0.tar.gz"
+  sha256 "cc0a7ef3b20f4543386209b9077c0d9064c22e0db81f30e8ab4cc8f5dc4a8d93"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/GaloisInc/cryptol.git", branch: "master"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any, arm64_tahoe:   "442c223f23feefe428c40453fec095caac6b0eae8fc6e757ce927df7a48b34b5"
-    sha256 cellar: :any, arm64_sequoia: "5eedb6d9e418457f4a167256cb66e9af62e8615f6824e3727a7c7c6d3f283cdc"
-    sha256 cellar: :any, arm64_sonoma:  "883d9fa8b52331e1f3d63afcbf445a85043dfe4e32f33f15eb633fea00bd4260"
-    sha256 cellar: :any, sonoma:        "3e77ef0212f48a223ced63e75a1f40bf610607ad0b44615d1ba36a9d435dd89b"
-    sha256 cellar: :any, arm64_linux:   "772daa96008c391f444a2b33c1a6b4ab219bffdf4b1932ac8c882eb3c0729ce9"
-    sha256 cellar: :any, x86_64_linux:  "7a2376a36d364c39725f0a119a3c2ea4123fe5d4cf6b50fe15784fa1bd6021e6"
+    manifest_sha256 "4c9c9c440588de38c6b9ed28df3588fe1df58ccac4427248a06d2b3eb9effcbb"
+    sha256 cellar: :any, arm64_golden_gate: "e0954bc152744c95e1a4fcc9906413003dd04f0656c214dbd0a8a2f42e13fab0"
+    sha256 cellar: :any, arm64_tahoe:       "f3d0a0295ad14f3049a3c90d1b9c18d946c3a28efd25ab41820d1037f9c31077"
+    sha256 cellar: :any, arm64_sequoia:     "27d07d49485c5507677ece6f0e73f2c2237b521eb758698c3d500949515db27a"
+    sha256 cellar: :any, arm64_linux:       "06943dea01ca9f8b1e30a85668ac35ad210352f777b48f9b35635d19a77424a8"
+    sha256 cellar: :any, x86_64_linux:      "31b45aacbf5cf51fb3aa3bf364b268f5e37a16c4d1776e7176d3b154a3c05c08"
   end
 
   depends_on "cabal-install" => :build

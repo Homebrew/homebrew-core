@@ -1,8 +1,8 @@
 class Openlist < Formula
   desc "New AList fork addressing anti-trust issues"
   homepage "https://doc.oplist.org/"
-  url "https://github.com/OpenListTeam/OpenList/archive/refs/tags/v4.2.6.tar.gz"
-  sha256 "028694b14ba7368429774f33c1b7eb584b2bf6235fb7d72df371e528a5c6b04c"
+  url "https://github.com/OpenListTeam/OpenList/archive/refs/tags/v4.2.10.tar.gz"
+  sha256 "4e45a675ee4719a98038a64f0f2095bd82146bb7342466f42d2407f5d3e701f7"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -11,11 +11,12 @@ class Openlist < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "558f9a9115717cd973d26151ab983af4cf05dda0c1f02ff1e324b02c29d8742b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f0126b6d42c84eb2dea7d05cdae57a917fe73ab5eff8ec9a5bf7aa42e29f1d04"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "44edcb3af9b3a8ecb0bc8c9eaa46d2f13d32710c5c49275c99712501f9c4b4e5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1c346e22a062a88c903ed18d82041604c2a2f4c064db06c2b37ffaf1e138e7de"
-    sha256 cellar: :any,                 x86_64_linux:  "037afac81ed773cb2f5cca80adf079336a6e645c748ab079bb3a4af5a68ba9d7"
+    manifest_sha256 "58e978507dfa0c03bc51a2bdd3dd1839287e9e01c191e5ca4a43967b46921928"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b30566adb51646b950303415de9ee1ac83c70cc58a9518c1136b959023862e42"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2c25f479c5456453487bfcf4e2b3ef1afb08bd4837339ad9453e947d804d3a4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bb5af0645130b68e721b2c797fa15a2f8684b569b69c66886ea6575406a0603f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6fec4464fe306639e132d46694c38a3316ad04b0254b7ec5d0362fa93bd3928d"
+    sha256 cellar: :any,                 x86_64_linux:      "98b1da5a0a14e18d4bd7b6e6ef867be417c62083d8a7caa2f1d9195053e59118"
   end
 
   depends_on "go" => :build
@@ -27,8 +28,8 @@ class Openlist < Formula
   end
 
   resource "frontend" do
-    url "https://github.com/OpenListTeam/OpenList-Frontend/archive/refs/tags/v4.2.6.tar.gz"
-    sha256 "fa613bd495cd7708c22a3c511145e5a517c920eb6067513c74762ca15dfa0f3a"
+    url "https://github.com/OpenListTeam/OpenList-Frontend/archive/refs/tags/v4.2.10.tar.gz"
+    sha256 "b847ca699a497efd43b8c2b512bb278e7c36466cf3f49be809797eb3a8b1de9f"
 
     livecheck do
       formula :parent
@@ -36,12 +37,21 @@ class Openlist < Formula
   end
 
   resource "i18n" do
-    url "https://github.com/OpenListTeam/OpenList-Frontend/releases/download/v4.2.6/i18n.tar.gz"
-    sha256 "de3160d4a784666002ff632e77c1653bbff32358a81377a1c964e6a29e306556"
+    url "https://github.com/OpenListTeam/OpenList-Frontend/releases/download/v4.2.10/i18n.tar.gz"
+    sha256 "f442b6de2f636407d7eb7bfb22525ff9f9be55cc2ff0706ada5b12bf432030e8"
 
     livecheck do
       formula :parent
     end
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    resource("frontend").stage do
+      system "pnpm", "with", "current", "fetch"
+    end
+    system "go", "mod", "download"
   end
 
   def install
@@ -50,7 +60,7 @@ class Openlist < Formula
     resource("frontend").stage do
       cp_r Dir[buildpath/"i18n/*"], Pathname.pwd/"src/lang"
 
-      system "pnpm", "with", "current", "install"
+      system "pnpm", "--offline", "with", "current", "install"
       system "pnpm", "with", "current", "build"
       cp_r Pathname.pwd/"dist", buildpath/"public"
     end

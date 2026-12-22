@@ -1,20 +1,26 @@
 class Wait4x < Formula
   desc "Wait for a port or a service to enter the requested state"
   homepage "https://wait4x.dev"
-  url "https://github.com/wait4x/wait4x/archive/refs/tags/v3.7.1.tar.gz"
-  sha256 "36b1e0d3e7894ab20d29dfed19ec306c19e94608c2cb1a61ef5084d5127dfca8"
+  url "https://github.com/wait4x/wait4x/archive/refs/tags/v3.7.3.tar.gz"
+  sha256 "4fbb68d1387128fed8d8072761e021f67853668287c37bfc7f52d6561dbf5f3e"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4da6bfdb8a6dc72b8ac91582928f8948ca7cf6f78f8cb79abc255115e5746e04"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "76ee44ccaa3a6e7572a93fafe409ef2a28fa28147551bfaabe0e7da7a9f39d82"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "81d21d37a78296987be49ac49ba3ef618aa89920871402ad4b9977ae3c724ab8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "3cbe17c4dccc6bc02b0a32d952a8e20e05aebb4b88b89b60afe0da105a7f3f21"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0c554115fa790e91f6c42ba600ac7bac454eb78b1355aec6157150e1d3cf1645"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9a94b6e7f58cdb63547b00ab415245f97cdd65c86a588693f06e0f115b053948"
+    manifest_sha256 "ca533639d7d9ead645fdf1e4c94f730e19f07168aa65837169c22174ac2abd88"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8cd9e957e6dcda9e8a71d525154040783e20dc19a1b23bc17ea97246f9d68f54"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "85a26eee38cd805c1caf15078bafe0ed21a7d839ff772910c8c6024cd043ae9e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a34358f9719b38db18dcf5f8820e9b32947b2db269a3ac8a659b9c9b2e059796"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b6a0aa30f94f862d2d582849a7e9c56d83af683d461ad804ec7cfbf8bf4ff218"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "13f71f6278714cc188d5947ef1f7b70fd1026f3564bcd033ec32dcc60695dba6"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "build"

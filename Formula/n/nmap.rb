@@ -1,11 +1,10 @@
 class Nmap < Formula
   desc "Port scanning utility for large networks"
   homepage "https://nmap.org/"
-  url "https://nmap.org/dist/nmap-7.991.tar.bz2"
-  sha256 "a5d507f29437bef3bedd4771ff9aaa8fc1c2a109ddba1f5b1cf12027456929be"
+  url "https://nmap.org/dist/nmap-7.993.tar.bz2"
+  sha256 "270e55f04915bfcecb5db8feb959d4c5ba86a48c094520a4f1c07571e1c79c59"
   license :cannot_represent
   compatibility_version 1
-  head "https://svn.nmap.org/nmap/"
 
   livecheck do
     url "https://nmap.org/download"
@@ -13,12 +12,18 @@ class Nmap < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "7b44210db7bec422a6db3551c6ce37c032d549c6e4b7c1fc73dfc3fd84ffcb61"
-    sha256 arm64_sequoia: "53af60fb8bc2a54c94d48522bec7b90c8de5843e1057203e56d5ed922ee05f5e"
-    sha256 arm64_sonoma:  "7f1314efd3f78af8cebad0f254de7c4a8d0b1f4f0e881f99f64bbc42d184d9aa"
-    sha256 sonoma:        "8e0cf28019b8f08cd0c861743fce47446e11197a1c0dd4fa5e6d930ef5c0c78a"
-    sha256 arm64_linux:   "1d20106da65dabc3c10921eac6666505c2433cc4d9646fefc4cfa6a2403fb547"
-    sha256 x86_64_linux:  "d3f0b702152aaba2e73585a51352ec2143ca9f1870f1849058de81fdfed7a116"
+    manifest_sha256 "f6524729a6d68b9a875df2fad27986a3ecff26077d4d875216a7d8c692c6fb77"
+    sha256 arm64_golden_gate: "224b7bc076c6dc0f138c257625c4d8ac29d13f35b5f03bf49adc2677617e9970"
+    sha256 arm64_tahoe:       "d73f46bc48f88239668916175d56817240f6e8673b1411b55560d9e9828dc067"
+    sha256 arm64_sequoia:     "8f09090b946adaf527925c0a837250fc791166fbc5263e21774a067cb5079ce6"
+    sha256 arm64_linux:       "f18f36e19b5254ba6a2c92b0f701319d0d9043c706763382763fc681fb20b637"
+    sha256 x86_64_linux:      "8d0587a88a10f7fee0d7f73716116003e1fbbe85ed9e440f0cee9b7b8bf782ed"
+  end
+
+  head do
+    url "https://svn.nmap.org/nmap/"
+
+    depends_on "autoconf" => :build
   end
 
   depends_on "python-setuptools" => :build
@@ -26,9 +31,9 @@ class Nmap < Formula
   depends_on "libssh2"
   # Check supported Lua version at https://github.com/nmap/nmap/tree/master/liblua.
   depends_on "lua"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
-  depends_on "python@3.14" # for ndiff
+  depends_on "python@3.15" # for ndiff
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
@@ -39,7 +44,9 @@ class Nmap < Formula
   end
 
   conflicts_with "cern-ndiff", "ndiff", because: "both install `ndiff` binaries"
-  conflicts_with cask: "zenmap", because: "both install `nmap` binaries"
+
+  # needs a network connection to test
+  allow_network_access! :test
 
   def install
     # Fix to missing VERSION file
@@ -54,10 +61,11 @@ class Nmap < Formula
       formula_opt_prefix("libpcap")
     end
 
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --with-liblua=#{formula_opt_prefix("lua")}
       --with-libpcre=#{formula_opt_prefix("pcre2")}
-      --with-openssl=#{formula_opt_prefix("openssl@3")}
+      --with-openssl=#{openssl_prefix}
       --with-libpcap=#{libpcap_path}
       --without-nmap-update
       --disable-universal
@@ -70,7 +78,7 @@ class Nmap < Formula
     system "make", "install"
 
     # Install `ndiff` separately so that we can use `pip` and `setuptools`.
-    system "python3", "-m", "pip", "install", *std_pip_args, "./ndiff"
+    system python3, "-m", "pip", "install", *std_pip_args, "./ndiff"
     bin.glob("uninstall_*").map(&:unlink) # Users should use brew uninstall.
   end
 

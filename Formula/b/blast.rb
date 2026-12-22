@@ -5,7 +5,7 @@ class Blast < Formula
   version "2.17.0"
   sha256 "502057a88e9990e34e62758be21ea474cc0ad68d6a63a2e37b2372af1e5ea147"
   license :public_domain
-  revision 1
+  revision 2
 
   livecheck do
     url "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/VERSION"
@@ -13,14 +13,16 @@ class Blast < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 arm64_tahoe:   "c899b804e8fe6495c89198d57cc47c37a3a75bd20bd671e224244ef956be8459"
-    sha256 arm64_sequoia: "d94cb26d4736310ed0268b857ab3aa00879ab725e266a66eb6c325d4d620f222"
-    sha256 arm64_sonoma:  "763dfe79ed5e4ad591893199cb2369622408869b3693731e08fdaa1b830ec607"
-    sha256 sonoma:        "eb6553ea5219eb2369852aa9da77bc0afc683172707b0b2e49cdca45a0d25dbe"
-    sha256 arm64_linux:   "5f1789a3a285888887723a7a606c0a74c072f99557ae5590a30b7ccfc088c2a0"
-    sha256 x86_64_linux:  "08990287f4f3ae8cc07763209bfe7a5a52f04d79b9baca6207cdf50c25172ca9"
+    manifest_sha256 "a5f920a401fcd98f5847799f73412649f55db185df785147a034d7ff09731d44"
+    sha256 arm64_golden_gate: "5db429964b697b4d39c1323366522f675b780c8577087042edb62a4091aad0b3"
+    sha256 arm64_tahoe:       "c4b40232e3ae04bad85618d2a855b75e58059878e7c0ded5a327f7ab3e070af7"
+    sha256 arm64_sequoia:     "c653cb7d6f812f794a5496c9c7c4e1fdfa2fe600263294cfbf38dc6a4a6b5ade"
+    sha256 arm64_sonoma:      "fbca1a7dac99eb6600ed29ae4a5071263b4239ae5d127afc52016ccca0994023"
+    sha256 arm64_linux:       "7515cbd0a555a55262fd7021eb4001d573f39362ccecf34c5476fbb117809552"
+    sha256 x86_64_linux:      "969d1e7c127e73ba543b86cb5515cb1aee569b85a1742fdff57a3a54ba3b5a4b"
   end
+
+  deprecate! date: "2027-03-31", because: "needs EOL `mbedtls@3`"
 
   depends_on "lmdb"
   depends_on "mbedtls@3"
@@ -40,6 +42,17 @@ class Blast < Formula
 
   conflicts_with "proj", because: "both install a `libproj.a` library"
 
+  # Apply Debian patch to remove version check on the compile-time TLS library
+  # patch version. This avoids unnecessary rebuilds across ABI-compatible updates.
+  # The alternative is to use the bundled copy which isn't ideal for a TLS library.
+  patch do
+    url "https://salsa.debian.org/med-team/ncbi-blastplus/-/raw/81bb56c0d709fd571c9b99958b6651fed5a13dcd/debian/patches/suppress_tls_version_checks"
+    sha256 "35f3e916762129a2b48d78e1c5f15e6108fe7e5525e3e0c605c5ca7882000f6e"
+    type :unofficial
+  end
+
+  allow_network_access! :test
+
   def install
     cd "c++" do
       # Remove bundled libraries to make sure the brew/system libraries are used
@@ -48,6 +61,7 @@ class Blast < Formula
         rm_r("src/util/#{lib_subdir}")
       end
       rm_r(Dir["include/util/regexp/*"] - ["include/util/regexp/ctre"])
+      rm_r("src/connect/mbedtls")
 
       # Remove Cloudflare zlib on arm64 linux as it requires a minimum of armv8-a+crc
       # TODO: re-enable if we increase our minimum march to require crc
@@ -60,11 +74,12 @@ class Blast < Formula
       end
 
       # Boost is only used for unit tests.
+      mbedtls_prefix = dep("mbedtls").opt_prefix
       args = %W[
         --prefix=#{prefix}
         --with-bin-release
         --with-dll
-        --with-mbedtls=#{formula_opt_prefix("mbedtls@3")}
+        --with-mbedtls=#{mbedtls_prefix}
         --with-mt
         --with-pcre2=#{formula_opt_prefix("pcre2")}
         --without-strip
@@ -73,16 +88,9 @@ class Blast < Formula
         --without-boost
         --without-internal
       ]
-
-      if OS.mac?
-        # Allow SSE4.2 on some platforms. The --with-bin-release sets --without-sse42
-        args << "--with-sse42" if Hardware::CPU.intel? && MacOS.version.requires_sse42?
-        args += ["OPENMP_FLAGS=-Xpreprocessor -fopenmp",
-                 "LDFLAGS=-lomp"]
-      end
+      args += ["OPENMP_FLAGS=-Xpreprocessor -fopenmp", "LDFLAGS=-lomp"] if OS.mac?
 
       system "./configure", *args
-
       # Fix the error: install: ReleaseMT/lib/*.*: No such file or directory
       system "make"
       system "make", "install"

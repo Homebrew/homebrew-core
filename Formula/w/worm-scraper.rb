@@ -7,15 +7,19 @@ class WormScraper < Formula
   head "https://github.com/domenic/worm-scraper.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "78160f3a123f883d8c93deadc9ac45f1b7d7bec753ad0d900b0fae773912aca8"
-    sha256 cellar: :any, arm64_sequoia: "78160f3a123f883d8c93deadc9ac45f1b7d7bec753ad0d900b0fae773912aca8"
-    sha256 cellar: :any, arm64_sonoma:  "78160f3a123f883d8c93deadc9ac45f1b7d7bec753ad0d900b0fae773912aca8"
-    sha256 cellar: :any, sonoma:        "a527ad1b5502bfb87c4af4f21b80f3d74b98bf6757067096b3501adc95df40e6"
-    sha256 cellar: :any, arm64_linux:   "23f86398abad56a5233a70aaed9de6c299a083f550164873d4cd5e21e798b088"
-    sha256 cellar: :any, x86_64_linux:  "277071885b9a5b54c078b1bc101a13d11a311b9e43081cd1e1b9598b86149534"
+    manifest_sha256 "1bf8e92f6c8fb4bd9eb8e4362aa5dc0a43919606f00cd757103351a8e793a546"
+    sha256 cellar: :any, arm64_golden_gate: "06e8fce767b38854e0bd24c19dff68b665fff1998e6b52bc436194fc3e413b7d"
+    sha256 cellar: :any, arm64_tahoe:       "78160f3a123f883d8c93deadc9ac45f1b7d7bec753ad0d900b0fae773912aca8"
+    sha256 cellar: :any, arm64_sequoia:     "78160f3a123f883d8c93deadc9ac45f1b7d7bec753ad0d900b0fae773912aca8"
+    sha256 cellar: :any, arm64_sonoma:      "78160f3a123f883d8c93deadc9ac45f1b7d7bec753ad0d900b0fae773912aca8"
+    sha256 cellar: :any, sonoma:            "a527ad1b5502bfb87c4af4f21b80f3d74b98bf6757067096b3501adc95df40e6"
+    sha256 cellar: :any, arm64_linux:       "23f86398abad56a5233a70aaed9de6c299a083f550164873d4cd5e21e798b088"
+    sha256 cellar: :any, x86_64_linux:      "277071885b9a5b54c078b1bc101a13d11a311b9e43081cd1e1b9598b86149534"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args
@@ -25,7 +29,7 @@ class WormScraper < Formula
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
     node_modules = libexec/"lib/node_modules/worm-scraper/node_modules"
-    node_modules.glob("{bare-fs,bare-path,bare-url}/prebuilds/*")
+    node_modules.glob("bare-{buffer,fs,path,url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
   end
 

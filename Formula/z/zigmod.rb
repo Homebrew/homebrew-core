@@ -1,9 +1,9 @@
 class Zigmod < Formula
   desc "Package manager for the Zig programming language"
   homepage "https://nektro.github.io/zigmod/"
-  url "https://github.com/nektro/zigmod/archive/refs/tags/r105.tar.gz"
-  version "r105"
-  sha256 "b88a477602b63ce4f013701369ab4356ff91830915021443aa74380df474c1b3"
+  url "https://github.com/nektro/zigmod/archive/refs/tags/r108.tar.gz"
+  version "r108"
+  sha256 "fdf2cd806c810858aedc9bb36d3ca055f5664c52966800154b0def18f9dafe7c"
   license "MIT"
   version_scheme 1
 
@@ -13,14 +13,22 @@ class Zigmod < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f37c874532fafe5bebe759e1d780063e8a8e1203ab0eab92397c4e51e7911bc0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bc17ae0d9a279c31fc35588761117b8533f3e03c05190e7f05d8823d29f074bc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f3a25a78f5a61d2d5e1e7b828bd5532adf9e13c51b35dc78512d907cecb3ae32"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b614aa01d3a6253b86ad4c066fc24902db2e6db296d6277e899de656d5ea9d67"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "456c7505eecfd41737459a8cf5d4f3f2f4a745a9e71421b6bda86fa515320e55"
+    manifest_sha256 "6a165a9291b5be2cc5f8655ad56a4fe53d9951ea3d5c07ada3e796168ee8ec6d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "01c307610766390ff554a5963cb2b28d9202cb1d6b2f907c366fd50a17884531"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "094ee70ac4800a172d93ccfedaf9ccc8298f91c444aac417565b6ef345c3f0aa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "abc524cb6249b4ad16dd0a075f5533df69316bdf3e4db3d74f932f14364c9ece"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8d50ae042edb8ee6387d910a42db667f7359b67dad181c59934e36321b89c603"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "edd926ff1fabbc44b9919a7765283b4713f49253c357f7a714a6a63afc2cae58"
   end
 
+  depends_on "git" => :build # `zig build fetch` runs `git clone --revision` (git 2.49+)
   depends_on "zig"
+
+  deny_network_access!
+
+  def fetch
+    system "zig", "build", "fetch", "-Dtag=#{version}"
+  end
 
   def install
     args = %W[
@@ -28,8 +36,7 @@ class Zigmod < Formula
       -Dstrip=true
     ]
 
-    # Upstream doesn't use `-Doptimize`, see: https://github.com/nektro/zigmod/pull/109
-    system "zig", "build", *args, *std_zig_args.map { |s| s.sub "-Doptimize=", "-Dmode=" }
+    system "zig", "build", *args, *std_zig_args
   end
 
   test do

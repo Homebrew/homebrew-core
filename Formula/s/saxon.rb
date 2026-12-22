@@ -5,6 +5,7 @@ class Saxon < Formula
   version "13.0"
   sha256 "4a08ac02d8ea26b769bf14274bef27b3c8bbf2557b20b7e4258d172e99638163"
   license all_of: ["BSD-3-Clause", "MIT", "MPL-2.0"]
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -24,10 +25,13 @@ class Saxon < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
+    manifest_sha256 "a9a12a1afc69e03f0467f07e43531ca1bfab3a8b2a0d6e69ee6cb5e02ff57704"
     sha256 cellar: :any_skip_relocation, all: "2b7a415763330016dde1427ac8308a61bfe0d642b13ebeb9ad819c302adb6b37"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*.jar", "doc", "lib", "notices"]

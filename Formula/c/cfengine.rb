@@ -1,8 +1,8 @@
 class Cfengine < Formula
   desc "Help manage and understand IT infrastructure"
   homepage "https://cfengine.com/"
-  url "https://cfengine-package-repos.s3.amazonaws.com/tarballs/cfengine-community-3.28.0.tar.gz"
-  sha256 "03722ab589c00b4e823ee22eb0afef5611b82e4f764fccc37ad3b18a3732c49e"
+  url "https://cfengine-package-repos.s3.amazonaws.com/tarballs/cfengine-community-3.29.0.tar.gz"
+  sha256 "83ce77165543884de90a1ee69ae8728fd4a7c6a41e6b470dc5df48b48107d6c7"
   license all_of: ["BSD-3-Clause", "GPL-2.0-or-later", "GPL-3.0-only", "LGPL-2.0-or-later"]
 
   livecheck do
@@ -17,17 +17,17 @@ class Cfengine < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "154c060b7fcd7ed487b6e2e8f58af6cc1ca81334f546579e45b273c1a6680140"
-    sha256 arm64_sequoia: "4ad15e1ad7532ad7c52d27584ad5ed459381b585d62f90554297d55146c7cb9a"
-    sha256 arm64_sonoma:  "16307ea57719fa7677365d75cfd98f957d458ed83e611ce4d3ab1f0dd025a2bf"
-    sha256 sonoma:        "89635917980c1fe090f1d36ad33a8d6a7e33817dec514714a5180dd7c4eab755"
-    sha256 arm64_linux:   "732453e8f736bfd354579b01e65065dc7dc9e4cfa2efd2d06e8ded9d9afdf0db"
-    sha256 x86_64_linux:  "1facd055a632f3948294b974e5e74c12c29b6c62dec1c454a9e614b6924034e1"
+    manifest_sha256 "6b0a9c581b6e785c5e325e6cc898879e1147d5d4cae82e210da902f63fd923be"
+    sha256 arm64_golden_gate: "515b67cde9cf20546dbd9f8d62e377cd8eb45e6eed8a57da55b1dd4d414e2bfd"
+    sha256 arm64_tahoe:       "8d3e6c69df8774c97c08a791258c3e69ad96dfea7825065a12e8d05fc22ee7e6"
+    sha256 arm64_sequoia:     "f5f093e482c0ed6c0e1e93eaa49c046eaa4c43329395c64828892501890becd8"
+    sha256 arm64_linux:       "84ed830e95bc25d3341c99958c5a120c3e9d7a5333ed97b0083ea619426b03bb"
+    sha256 x86_64_linux:      "ab7b10dd0b082db3da01620e1a3a7b8783990cbe2f14aa17fd825eec75fc3430"
   end
 
   depends_on "librsync"
   depends_on "lmdb"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "curl", since: :ventura # uses CURLOPT_PROTOCOLS_STR, available since curl 7.85.0
@@ -38,13 +38,15 @@ class Cfengine < Formula
   end
 
   resource "masterfiles" do
-    url "https://cfengine-package-repos.s3.amazonaws.com/tarballs/cfengine-masterfiles-3.28.0.tar.gz"
-    sha256 "e044ce5926491e649f96c943482bf56bc268389fcb5d2edc4bcc4e94ceff09aa"
+    url "https://cfengine-package-repos.s3.amazonaws.com/tarballs/cfengine-masterfiles-3.29.0.tar.gz"
+    sha256 "db0a97ae7ee1f46430b5ad79127a7594849a222adc1934eeb3e5aa14843ff47e"
 
     livecheck do
       formula :parent
     end
   end
+
+  deny_network_access!
 
   def install
     odie "masterfiles resource needs to be updated" if version != resource("masterfiles").version

@@ -1,8 +1,8 @@
 class Glslang < Formula
   desc "OpenGL and OpenGL ES reference compiler for shading languages"
   homepage "https://www.khronos.org/opengles/sdk/Reference-Compiler/"
-  url "https://github.com/KhronosGroup/glslang/archive/refs/tags/16.5.0.tar.gz"
-  sha256 "01af17195fbeb59e39e31e9506de35bb39dfd35807ea0c9a1a99d7d1183ddd45"
+  url "https://github.com/KhronosGroup/glslang/archive/refs/tags/16.7.0.tar.gz"
+  sha256 "68b6beb0d4575fdac61b0530a46a427993543124f751fd08954048b4bf6ec04e"
   license all_of: ["BSD-3-Clause", "GPL-3.0-or-later", "MIT", "Apache-2.0"]
   compatibility_version 1
   head "https://github.com/KhronosGroup/glslang.git", branch: "main"
@@ -13,12 +13,12 @@ class Glslang < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b14c788c5c9c3fd1b115a1ace94e0c88394830906b303415f4099ed6ee34dec4"
-    sha256 cellar: :any, arm64_sequoia: "878541e1f3d9aac590992db34e7f7738a3d596d80b00074c17a786c74a99776e"
-    sha256 cellar: :any, arm64_sonoma:  "03fb2c015a54b7674d6ed5c6feb57ea75df30b79a9249361e3ac25f91c04466d"
-    sha256 cellar: :any, sonoma:        "42735380880b59539e319bb51d6c3444520adf310c933f5624cc61a73e36400e"
-    sha256 cellar: :any, arm64_linux:   "35aa345c2298c4de03542b1a3007c8fef93014e57ce7bb4b6cb8e75b6b0754aa"
-    sha256 cellar: :any, x86_64_linux:  "465e795f4b6e62d9d342107c7e86bfa6337012405a982d1e3181d79c012956be"
+    manifest_sha256 "33074b65ab16c6b9ea5cd9789701f45272c1e2ae62d235358740fbd289cc04df"
+    sha256 cellar: :any, arm64_golden_gate: "ba1cb6b9d31e8f0db399f3ce6e9df1fb1fd54c2c4443ca66e99df48f68842cb7"
+    sha256 cellar: :any, arm64_tahoe:       "eeb20947e6d846a2f40ac4d4afce571b906baec2438aba538c7a4e3ebd2c23d7"
+    sha256 cellar: :any, arm64_sequoia:     "ecda57417c066f3cbe3925ca7cebb4d1aec79eeec46b78893c18ddff76d6b04b"
+    sha256 cellar: :any, arm64_linux:       "34129f077c968f9a5fdd0f05bbac42a78f765237d3a06a78c1926b14f9424576"
+    sha256 cellar: :any, x86_64_linux:      "7420e67e821f9347dcf4be88090e79ff281d2d90cca1e533402c8fbc89597c5b"
   end
 
   depends_on "cmake" => :build
@@ -26,6 +26,8 @@ class Glslang < Formula
   depends_on "spirv-tools"
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     args = %W[

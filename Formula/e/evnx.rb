@@ -1,20 +1,26 @@
 class Evnx < Formula
   desc "Comprehensive CLI tool for managing .env files"
   homepage "https://evnx.dev"
-  url "https://github.com/urwithajit9/evnx/archive/refs/tags/v0.3.8.tar.gz"
-  sha256 "00fdccff473c51c26f2184d02cf249da2d5b973381a32e41c8049501ee554f65"
+  url "https://github.com/urwithajit9/evnx/archive/refs/tags/v0.16.1.tar.gz"
+  sha256 "a548b295abafff461950d647d245ba98ede2ae47e80cb2390afa2c4e1c308bf2"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "42dae3897b04507b5b399fbbbebe35ae555568db249973d17700b87e258aa919"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3b6424d5bf74b165c563c395504074b17009a36009b59cdb56fab780b9507453"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "39a4dbef29c2f0d350c5e8dd8e5f65fe43004f787a9219e864c32da661c85aa2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9b27fd4c9042cb39600b129e1b0e754ce5b1f8d6563d9bdec19471c3ed6bf86f"
-    sha256 cellar: :any,                 arm64_linux:   "1b5b22d1c6c9804ffc2556f3db58e97a8f9157686efd33e497dc43a376a77048"
-    sha256 cellar: :any,                 x86_64_linux:  "506cd3ed6458721fa6c262db5c4825e11a75017019dee17edbd0dc61de8ba0bd"
+    manifest_sha256 "c6c43871040d8890c1630c90ad8a442860448a23d301cdd6a5aa5d8eb81b598a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a80fa1695cd66ef84ba6b48de309232c0433b7ae5c94497e59a222e653b46f4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "68d21a84d9774397211accfffb619948fc574b438f5804e4cbbd6e7e68c63557"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "18c4101afd6fb6ac81763586c5d7f896a9a1302c8c216f50c3de2762125842b9"
+    sha256 cellar: :any,                 arm64_linux:       "7a586bf0e308913f5b12137ddf9f294bafa86c72e5623bdbc1e3352dd373b554"
+    sha256 cellar: :any,                 x86_64_linux:      "19342253d04b76e31183cfead3eeb28d40c63dfe17fabbe30657038bdb358c48"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -25,6 +31,9 @@ class Evnx < Formula
 
     system bin/"evnx", "init", "--yes"
     assert_path_exists testpath/".env"
+    assert_match "All checks passed", shell_output("#{bin}/evnx validate")
+
+    (testpath/".env.example").append_lines "API_KEY="
     assert_match "Validation failed", shell_output("#{bin}/evnx validate 2>&1", 1)
   end
 end

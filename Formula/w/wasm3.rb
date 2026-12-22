@@ -5,17 +5,31 @@ class Wasm3 < Formula
   sha256 "cab79ce74bcac25bbf80b5ebe14af9795b9bac30b05ee8f620a3bc8002f3b8e6"
   license "MIT"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "535442b0baca3955b8b1a2a863a3c1435ea6f95905c4d65bd986190a5c47d0fd"
-    sha256 cellar: :any, arm64_sequoia: "d7852e9d45aa2640f29069800eda68c8100238a6d09d89562e9a30b162d14a55"
-    sha256 cellar: :any, arm64_sonoma:  "333a6c7876562076b43d00bd81ac1f33589d87ba4fab58b35091e3411052c94d"
-    sha256 cellar: :any, sonoma:        "8de67257d87de88ccd2f8fb154e7115730bc9944b392e9639d7be967f4b80432"
-    sha256 cellar: :any, arm64_linux:   "6e341d6fed466a7ad6f4f0f2aff871ee29a5caa972336152b65f9da6cdb799ce"
-    sha256 cellar: :any, x86_64_linux:  "0fd6fcd632856e0c0c728afe74cbd7c4d87f1a243b0a1bedec5fb78ffc433b67"
+    manifest_sha256 "901f0a5e35f9da2eefe97544087dea5b0d550b4ca4154fd51802095af0917079"
+    sha256 cellar: :any, arm64_golden_gate: "d6229dbb39c41cb2947dd6cbcd1380a023f935dc81614c9b30a18065f70271c0"
+    sha256 cellar: :any, arm64_tahoe:       "535442b0baca3955b8b1a2a863a3c1435ea6f95905c4d65bd986190a5c47d0fd"
+    sha256 cellar: :any, arm64_sequoia:     "d7852e9d45aa2640f29069800eda68c8100238a6d09d89562e9a30b162d14a55"
+    sha256 cellar: :any, arm64_sonoma:      "333a6c7876562076b43d00bd81ac1f33589d87ba4fab58b35091e3411052c94d"
+    sha256 cellar: :any, sonoma:            "8de67257d87de88ccd2f8fb154e7115730bc9944b392e9639d7be967f4b80432"
+    sha256 cellar: :any, arm64_linux:       "6e341d6fed466a7ad6f4f0f2aff871ee29a5caa972336152b65f9da6cdb799ce"
+    sha256 cellar: :any, x86_64_linux:      "0fd6fcd632856e0c0c728afe74cbd7c4d87f1a243b0a1bedec5fb78ffc433b67"
   end
 
   depends_on "cmake" => :build
   depends_on "uvwasi"
+
+  resource "homebrew-fib32.wasm", :test do
+    url "https://github.com/wasm3/wasm3/raw/ae7b69b6d2f4d8561c907d1714d7e68b48cddd9e/test/lang/fib32.wasm"
+    sha256 "80073d9035c403b6caf62252600c5bda29cf2fb5e3f814ba723640fe047a6b87"
+  end
+
+  allow_network_access! :test
 
   def install
     # Unbundle uvwasi and link to shared library
@@ -36,11 +50,6 @@ class Wasm3 < Formula
   end
 
   test do
-    resource "homebrew-fib32.wasm" do
-      url "https://github.com/wasm3/wasm3/raw/ae7b69b6d2f4d8561c907d1714d7e68b48cddd9e/test/lang/fib32.wasm"
-      sha256 "80073d9035c403b6caf62252600c5bda29cf2fb5e3f814ba723640fe047a6b87"
-    end
-
     testpath.install resource("homebrew-fib32.wasm")
 
     # Run function fib(24) and check the result is 46368

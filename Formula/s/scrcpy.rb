@@ -1,10 +1,9 @@
 class Scrcpy < Formula
   desc "Display and control your Android device"
   homepage "https://github.com/Genymobile/scrcpy"
-  url "https://github.com/Genymobile/scrcpy/archive/refs/tags/v4.1.tar.gz"
-  sha256 "537b2ade623cb94b6edddfa5c61bf0b0af21484aa8365ea2531b686ea573249a"
+  url "https://github.com/Genymobile/scrcpy/archive/refs/tags/v5.1.tar.gz"
+  sha256 "af919613f5676cd5310e5b0a4a9bbf58f8f34dd35ff34f00d3ba5f2d93958763"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url :stable
@@ -13,12 +12,12 @@ class Scrcpy < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "645018bb3c49bf575317e28c286e9c27b79c378044b774bef8a0061a97857417"
-    sha256 arm64_sequoia: "c52aeac3da0f31a41357daec5b29e9c739cce303c8d4425db14c28c7064eefec"
-    sha256 arm64_sonoma:  "3138af17805ee58bf974e234863402c5f4e829004f6113b80e52ee39c011ae32"
-    sha256 sonoma:        "d0f1333995560049557f0258839bda2cb4895964f7b9579a79af267033f24dff"
-    sha256 arm64_linux:   "cbc29f4775bccc612a2a6a1758348770c8b7d9b783b5485f7716d3ffac997b60"
-    sha256 x86_64_linux:  "6fc8bd0bcfb4b15d52997791f58cbca8cde6536f95ffed1156c6394fbe269bce"
+    manifest_sha256 "ca3db2f53fbcab183c0c00f216b83ded75693c2f34570a9c260e5d454c5793eb"
+    sha256 arm64_golden_gate: "11fde7cc674228370d6ef881a5d6aedb49ed788c0b4cb0b924cdca98382788d9"
+    sha256 arm64_tahoe:       "a149d1d97d12a769f3ba9c6c0a65dfdd8db3b389592f2a6da3476666784aca07"
+    sha256 arm64_sequoia:     "356074472e268e6296952c1029910e06ec90f43870315ace56f2fefe48bd4ffa"
+    sha256 arm64_linux:       "90d6d1ae7198b1c88a73079ba352442fa9e795ff079028554a1ec4e840e678e7"
+    sha256 x86_64_linux:      "2fbd95f8d74635d9e723c37b3183a92b461e09e0091247ae6139b27391156c75"
   end
 
   depends_on "meson" => :build
@@ -28,14 +27,20 @@ class Scrcpy < Formula
   depends_on "libusb"
   depends_on "sdl3"
 
+  on_linux do
+    depends_on "libdrm"
+  end
+
   resource "prebuilt-server" do
-    url "https://github.com/Genymobile/scrcpy/releases/download/v4.1/scrcpy-server-v4.1", using: :nounzip
-    sha256 "deacb991ed2509715160ffdc7907e47b4160eb30d1566217e9047fd5b8850cae"
+    url "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-server-v5.1", using: :nounzip
+    sha256 "7adb82c9634e015df3b34d7eef44a2a0fde4cd2a5d302a886e438e47f15c1739"
 
     livecheck do
       formula :parent
     end
   end
+
+  allow_network_access! :test
 
   def install
     odie "prebuilt-server resource needs to be updated" if version != resource("prebuilt-server").version
@@ -72,7 +77,7 @@ class Scrcpy < Formula
 
     fakeadb.write <<~SH
       #!/bin/sh
-      echo "$@" >> #{testpath/"fakeadb.log"}
+      echo "$@" >> #{testpath}/fakeadb.log
 
       if [ "$1" = "devices" ]; then
         echo "List of devices attached"

@@ -1,8 +1,8 @@
 class Flowrs < Formula
   desc "TUI application for Apache Airflow"
   homepage "https://github.com/jvanbuel/flowrs"
-  url "https://github.com/jvanbuel/flowrs/archive/refs/tags/flowrs-tui-v0.15.0.tar.gz"
-  sha256 "b00f0153e5741a0904e07b848ee4cf1a0850b2b431a4a942ae816a82ebecfeac"
+  url "https://github.com/jvanbuel/flowrs/archive/refs/tags/flowrs-tui-v0.18.2.tar.gz"
+  sha256 "cab85ab3716134c3578863ad5e32b4a1bcfa986a21d8dec2f8f71915a3fd0c19"
   license "MIT"
   head "https://github.com/jvanbuel/flowrs.git", branch: "main"
 
@@ -12,18 +12,21 @@ class Flowrs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5188dc199c9a1b3ca62c574c564b2a836718519eb48ff8f6543d24dd3d996334"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7c1adf82a7099219477e2304b1d5c7cdea6d741fa319c171930a6c624a8134f9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bb6a8dc78d5cd684497aecff39a5d754cb7d89fae11a3d36b4467bfedabf0659"
-    sha256 cellar: :any,                 arm64_linux:   "0a62e55b215ebb88b3950bd5d40097af0b1a1f3b04110e0ad95e56c6bc66ad85"
-    sha256 cellar: :any,                 x86_64_linux:  "f211674ddd3524f94c16bdf24dfafca1a49f0e3b1373322276a5873d5dd5a44e"
+    manifest_sha256 "b0913800691c32c4f8048575675af1d1fcef8616e8ab5df00519e58b4931b63d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6188fd77145ac1fe4e961084ccc8ada6f0669aeb368484297cc98a25a7dcf92"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7622112fdbcf174689612c66cccac10e6eebc3b982ae7040c0367658a3d4b75e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "58c964e731253b2e7cc35edbd8f842d99f20229cec8c7206f32cee5b8b2b212e"
+    sha256 cellar: :any,                 arm64_linux:       "f40cd447d9a0c999ea0e4a65e1ac87ad3665929ab33b6df1d94dd303cc8bee68"
+    sha256 cellar: :any,                 x86_64_linux:      "e6168e414f6bb739679010479b386c103fb4806cb293fcf7ff74f3dde576c4d4"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  on_linux do
-    depends_on "openssl@3"
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

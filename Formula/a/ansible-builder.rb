@@ -3,22 +3,22 @@ class AnsibleBuilder < Formula
 
   desc "CLI tool for building Ansible Execution Environments (Containers)"
   homepage "https://ansible-builder.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/fe/6b/0525894e5dd510c3a67da0b8819209333ca939cfa94b7f0d3ef041a628ec/ansible_builder-3.1.1.tar.gz"
-  sha256 "9d88bc15acc7d31056d0c51914a6102dac8e5ad73f9f2d35ba98378c89714ed2"
+  url "https://files.pythonhosted.org/packages/b0/87/999145b4dadcde9916990ca8462d78564fbcbe754e8256d9037537ffa663/ansible_builder-3.2.0.tar.gz"
+  sha256 "8cd8639011127aaa5046fd60e56ae753eb599061bf493eca2c6b75c54cfc6212"
   license "Apache-2.0"
   revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a3c7948caddd81ba892ad8c0ac781b33d26aaaa0f884f035af192fd523fdd43d"
-    sha256 cellar: :any, arm64_sequoia: "b8b984f597adeebaea844aa67d8d2b9f98289f98fd1a681399156ce2c7b02a10"
-    sha256 cellar: :any, arm64_sonoma:  "89a2129d196ad564997ff6825672a1213f3296d9ec925c47e13db4460e67f661"
-    sha256 cellar: :any, sonoma:        "5e959e4f95270a8e9a1a9951ae86278e239e2b07d713cc60454ce725259f66a2"
-    sha256 cellar: :any, arm64_linux:   "b6157ba9546a46a72aa44758a12240cfc6e4af81b1b5cd465fb98fc641c24130"
-    sha256 cellar: :any, x86_64_linux:  "678f255237e8825954cc8dad01272a881729f1486c96ffa01cd3202903b5d59a"
+    manifest_sha256 "241f0f288a5929dfc1922320e4b60bf5a0a566fa0b17a80c7f743a3179a24a73"
+    sha256 cellar: :any, arm64_golden_gate: "874766b57678de7117a97a6fbd2caf0cd42fe550df032fd8364c99405fc34a01"
+    sha256 cellar: :any, arm64_tahoe:       "81b0a4f82251ad9eb9c3e5c3d31f59d5ff257680cfbbd41ae9bb9aa9e4ebe98c"
+    sha256 cellar: :any, arm64_sequoia:     "fa6d255518aaf7b73ae8c1fc22193a4249898e449fe4a219336d16c2a6ff1bbb"
+    sha256 cellar: :any, arm64_linux:       "7d3ae35428a994b7c93c60601e09d89da8567c54cbecf4111ea790ab81ae39ae"
+    sha256 cellar: :any, x86_64_linux:      "2c49e642f152368c00eb04ad6fb13e4c9c7dc91209d13184436318b3a8674f7e"
   end
 
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
 
   pypi_packages exclude_packages: "rpds-py"
@@ -49,8 +49,8 @@ class AnsibleBuilder < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/d7/f1/e7a6dd94a8d4a5626c03e4e99c87f241ba9e350cd9e6d75123f992427270/packaging-26.2.tar.gz"
-    sha256 "ff452ff5a3e828ce110190feff1178bb1f2ea2281fa2075aadb987c2fb221661"
+    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
+    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
   end
 
   resource "parsley" do
@@ -59,8 +59,8 @@ class AnsibleBuilder < Formula
   end
 
   resource "pbr" do
-    url "https://files.pythonhosted.org/packages/5e/ab/1de9a4f730edde1bdbbc2b8d19f8fa326f036b4f18b2f72cfbea7dc53c26/pbr-7.0.3.tar.gz"
-    sha256 "b46004ec30a5324672683ec848aed9e8fc500b0d261d40a3229c2d2bbfcedc29"
+    url "https://files.pythonhosted.org/packages/6b/8d/ce438c28c7958e33184e8ac851ea2225b47a41e5e9e708fa3bddba631135/pbr-7.1.3.tar.gz"
+    sha256 "9a4a85b84e906337708009af0b5f5cdabeeb72d4dc213c9e97974da54fd9acc5"
   end
 
   resource "pyyaml" do
@@ -74,9 +74,11 @@ class AnsibleBuilder < Formula
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/34/26/f5d29e25ffdb535afef2d35cdb55b325298f96debd670da4c325e08d70f4/setuptools-83.0.0.tar.gz"
-    sha256 "025bccbbf0fa05b6192bc64ae1e7b16e001fd6d6d4d5de03c97b1c1ade523bef"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -1,20 +1,27 @@
 class GitPkgsBrief < Formula
   desc "Tool that detects and reports a project's toolchain, configuration, and more"
   homepage "https://github.com/git-pkgs/brief"
-  url "https://github.com/git-pkgs/brief/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "15186cde57401e7886ec10629707aaba01d465b05f02a6d27fc05d9a0703ff11"
+  url "https://github.com/git-pkgs/brief/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "add24630e3259d00c69a0aadd5cd4f6d72496bcec161c5d4e64b738d4a6dd20c"
   license "MIT"
   head "https://github.com/git-pkgs/brief.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "240f01ced079efdf7707f3cf1c322ac78c1de095889ae802ed058f029c3a991c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "240f01ced079efdf7707f3cf1c322ac78c1de095889ae802ed058f029c3a991c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "240f01ced079efdf7707f3cf1c322ac78c1de095889ae802ed058f029c3a991c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d9be209f730f2085288e29b713c698dd8e3698504ed227b459c7f709f0ed8f85"
-    sha256 cellar: :any,                 x86_64_linux:  "a76c8e005cc7fdbaa99dcb21d9704f81e7370e12728154dd269e3368f02c38df"
+    manifest_sha256 "e447fbe9038b5bb2a298eca12ba468f4759833a1d4c04a5894d4ee03e1f62deb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "65870be58c23282f5c11b5a1cfd2e42d5f7433ff79110a1ac7405ae835891143"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "65870be58c23282f5c11b5a1cfd2e42d5f7433ff79110a1ac7405ae835891143"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "65870be58c23282f5c11b5a1cfd2e42d5f7433ff79110a1ac7405ae835891143"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b56f11b7fb65a2a4034e6bc8114823861081acf5ca1a11ae2849f25cd48965e"
+    sha256 cellar: :any,                 x86_64_linux:      "b397e6b604e076324ed95411107a3c2af74517b4852ac914fe2c02c6a5d3a4cc"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

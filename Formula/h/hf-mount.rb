@@ -1,17 +1,18 @@
 class HfMount < Formula
   desc "Mount Hugging Face Buckets and repos as local filesystems"
   homepage "https://github.com/huggingface/hf-mount"
-  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "10dcb56e216779a33a99d25a716673cb0aacd16ea675410292560032e5b42e61"
+  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "2e1a09d4f060ad87512fcfb4f69417cb74f91deabdd5a3c90423266bd5eec2c1"
   license "Apache-2.0"
   head "https://github.com/huggingface/hf-mount.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "89b2492c85dc7dfc4013dbc614b6498ad542141d0cb6d057cd70cfbfa913f1c7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7cf95cd5d186d5b7dc8fc8076911581ea3ea02e5054960e788063450e1fbb0a1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "736be132ff0f893a1b6dcd9848c9a6508511f89be9a900795c9aa58fc9bf07c7"
-    sha256 cellar: :any,                 arm64_linux:   "d07d4336b1768cf9489d4ad29d07e73b0d463a9f54087386bc5ce8f3120ab80c"
-    sha256 cellar: :any,                 x86_64_linux:  "da18ab85473823d8cfb6d2ec89ce5e88342420180116cf99646605bae15a673c"
+    manifest_sha256 "ad4308f2e61cc614e20354351a9a009098a18dc68d165edd75e86bbba74b3d65"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d119403940977a3662f1e96b159cc6ec28b43246d0cdf02e266eff5806463152"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be76288a33497d61142b3495cd532535a3aa6dc707b9efcad2f61642c3c22e6a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8bedda2f3614f84cea8f84f5c993c8bb7576d9bef2f5ecd6e53901c866edbb31"
+    sha256 cellar: :any,                 arm64_linux:       "b207b965addc242acd7887214594b7214ab3a36bcee1bf7d32c9712cf5263e23"
+    sha256 cellar: :any,                 x86_64_linux:      "1cb2ab522743658f8e409ad71629e99e65491806d55deb6b5ad2f8249102e23d"
   end
 
   depends_on "pkgconf" => :build
@@ -20,6 +21,12 @@ class HfMount < Formula
   on_linux do
     depends_on "libfuse"
     depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

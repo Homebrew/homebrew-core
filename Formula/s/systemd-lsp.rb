@@ -1,20 +1,26 @@
 class SystemdLsp < Formula
   desc "Language server for systemd unit files"
   homepage "https://github.com/JFryy/systemd-lsp"
-  url "https://github.com/JFryy/systemd-lsp/archive/refs/tags/v2026.08.03.tar.gz"
-  sha256 "4ad6b6cf282cbf197cd1aedd95123a1f17a2a335855010850ede18d6f465814d"
+  url "https://github.com/JFryy/systemd-lsp/archive/refs/tags/v2026.12.03.tar.gz"
+  sha256 "cc2177a721e1a08818ed4adb416c48b850ef0b3ad6c7f6ac2405013a9ece3803"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2126d8b1e73c6f1b58dc378ffaec479ba39db86ce989fda6797441805995c907"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a5c70928cf27aa61b0dab578b6e00be0e99956a16250d51180cd9ed1d849aa91"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c30d81730b689e0dbbefc5983c191ace33f2cb360df198769f98fe69345ffbb7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "659f76775eddac294315c5e56710d2157f82273111d215d8b0b4a149f309efcb"
-    sha256 cellar: :any,                 arm64_linux:   "ebfa4b0f1e9b5e9bc4280070957557e78588325006a65fd58a38b085c42355f3"
-    sha256 cellar: :any,                 x86_64_linux:  "71c484f7bee531281ca02260bb3ac2c10dcbda45dece6d14d67033c754f8eb81"
+    manifest_sha256 "42b9e6cea751af63b64c07513b901af874a7396a7dacd33c5727eb41d9846b77"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59544ed9c4a482432e43262c57bfb0b384802549d367e81f5983aed3252ed2a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91ef6fac793e3bd6de978c7f2deaf9331a3d47e9788e058b6cf09440db9e8280"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3380e2bffb21c13d9578a205952d65f25e7c232c5f0e5eca0ba5b1bb54855de7"
+    sha256 cellar: :any,                 arm64_linux:       "a7885983bb60316d5030626caa784e601c3a89168dfe5e04015eaa2b74366332"
+    sha256 cellar: :any,                 x86_64_linux:      "b74d4d72bce4ba29b72377629dc4f951a484f486f393f7ad7cc63c8416a64a26"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

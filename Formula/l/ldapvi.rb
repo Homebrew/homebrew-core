@@ -1,10 +1,11 @@
 class Ldapvi < Formula
   desc "Update LDAP entries with a text editor"
   homepage "http://www.lichteblau.com/ldapvi/"
-  url "https://github.com/ldapvi/ldapvi/releases/download/1.8/ldapvi-1.8.tar.gz"
-  mirror "http://www.lichteblau.com/download/ldapvi-1.8.tar.gz"
-  sha256 "359c84d61198c4b4b62930e21670c077c380a41a121f299313330907967949db"
+  url "https://github.com/ldapvi/ldapvi/releases/download/1.9/ldapvi-1.9.tar.gz"
+  mirror "http://www.lichteblau.com/download/ldapvi-1.9.tar.gz"
+  sha256 "27d805cfbb69ba24fc1d6e3bb38d66da09580cc9d2185d312b793a83646578d4"
   license "GPL-2.0-or-later"
+  head "https://github.com/ldapvi/ldapvi.git", branch: "master"
 
   livecheck do
     url :homepage
@@ -12,19 +13,19 @@ class Ldapvi < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "ad2aec84c8f148541274a0c4ba6842d394422a3fd2a2b4fda522f85d2de04609"
-    sha256 cellar: :any,                 arm64_sequoia: "0249209d0b49735a766a5748e276e1cf771a1ac7247ee3a3c3dc440721e28a32"
-    sha256 cellar: :any,                 arm64_sonoma:  "7f21a70ed40abb81148808896b2263cb6c1fe53afc44e60093af4c179a4f59ff"
-    sha256 cellar: :any,                 sonoma:        "a6d7ee2c1782381ee26aafc8ad37d2d6cb6f36867e0148d2fb6b69c28b41812d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4dc2d9dc55afa63a8fd1a6a538a28eae84c9251c4f032916e6e0aeeaf941a849"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3dad790aaa830697230bbfc4e37d8a8ee245d4b066a09679736eed27ab821b43"
+    manifest_sha256 "4cc480afb6838106ca5645ff8de0b87b7bfcd0fccb02a34fd4774690e91ff1d4"
+    sha256 cellar: :any, arm64_golden_gate: "6f503bf387e0cc1a93d049600c1788d283e70f5bf79950ae406481d6dfa87a61"
+    sha256 cellar: :any, arm64_tahoe:       "fc5c99b9fb76e57bc14bd679af097025143daf3f5175d2477181b034e85c413a"
+    sha256 cellar: :any, arm64_sequoia:     "b7a54ed59bfb079d3540cee0bf57a2de1a071a7c9f0f9e3eaae98ff7e7758a6e"
+    sha256 cellar: :any, arm64_linux:       "912d25670ea0885f197531a4abc28ac588c3a88ff59d0f0333d3396e7a30481c"
+    sha256 cellar: :any, x86_64_linux:      "1904948940716892b080b2c723abbdb8f5259fc102e835e98b836ad0f86401ee"
   end
 
   depends_on "pkgconf" => :build
 
   depends_on "glib"
   depends_on "libxcrypt" # for crypt.h
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "popt"
   depends_on "readline"
 
@@ -35,7 +36,11 @@ class Ldapvi < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
+    # `--disable-debug` sets `-std=c89`, which hides `strdup` on glibc and truncates its pointer
+    ENV.append "CPPFLAGS", "-D_GNU_SOURCE" if OS.linux?
     system "./configure", *std_configure_args
     system "make", "install"
   end

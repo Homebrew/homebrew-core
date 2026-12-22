@@ -1,9 +1,9 @@
 class Ngircd < Formula
   desc "Lightweight Internet Relay Chat server"
   homepage "https://ngircd.barton.de/"
-  url "https://arthur.barton.de/pub/ngircd/ngircd-28.tar.xz"
-  mirror "https://ngircd.sourceforge.io/pub/ngircd/ngircd-28.tar.xz"
-  sha256 "b48ba320a931d445ae335c47f88a9406a20f5c71c623bee5f7755d0522d435ee"
+  url "https://arthur.barton.de/pub/ngircd/ngircd-29.tar.xz"
+  mirror "https://ngircd.sourceforge.io/pub/ngircd/ngircd-29.tar.xz"
+  sha256 "4d681074619284c230842f865a2586e49e166a352de6e577feca692d21b2d5f5"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -12,20 +12,22 @@ class Ngircd < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "8420033aa662564ea50929687690e933b4ced45a802d6167e4e370092f93452c"
-    sha256 arm64_sequoia: "8735f62952cfe1b1606dbabb8b2702a4d29eb7a11a148aef0262f9c9a1621108"
-    sha256 arm64_sonoma:  "0b0cf7bc44eafface072719512c90d87ea21f416832e361258d0b90a1d195591"
-    sha256 sonoma:        "e59912741a534222eea238627a9b747680fcd80c26b637c59aa73d1adfa4ebd6"
-    sha256 arm64_linux:   "f7ab85c075855fe140f879f1335741153912efbbe622b2204b8c528dd8048244"
-    sha256 x86_64_linux:  "8a3eef52801ab52e10cd3f1d858abe5b315ac9c2431afb12c2950968661b7fe1"
+    manifest_sha256 "6691aefe9f5f81d36f14827c63d1a7b09607ff294bb745d99d899ef22d96b0ab"
+    sha256 arm64_golden_gate: "56f14ab9a074587f4d39529d62c31d0b2fbd2b256b2e4bda751def6cc9c8c087"
+    sha256 arm64_tahoe:       "2df323d33b0203f8453a37401526db1e5e8dc3c17a6cc7bef50e3e5bf9535d3c"
+    sha256 arm64_sequoia:     "4c8b43195e0a89611d251fe1c2dd0ab2f1df8059e4ba0a09f71a85101d8ceb4c"
+    sha256 arm64_linux:       "65339d1c54a01fa8d145c04fb9a326d6809e1f7a8911fbf0ce0caeabc521b638"
+    sha256 x86_64_linux:      "682b5e11e7a4a93f0878394ac9eb79494a18a42cb1975329931541f8de155513"
   end
 
   depends_on "libident"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules",

@@ -1,10 +1,10 @@
 class JvmMon < Formula
   desc "Console-based JVM monitoring"
   homepage "https://ajermakovics.github.io/jvm-mon/"
-  url "https://github.com/ajermakovics/jvm-mon/archive/refs/tags/1.3.tar.gz"
-  sha256 "71f27098bc130525c837ce5821481d795be1b315464f327dbe9d828a221338dd"
+  url "https://github.com/ajermakovics/jvm-mon/archive/refs/tags/1.4.tar.gz"
+  sha256 "1fda84dbb8e848c1fe6046468a290ac53fcfeb147db8585d9f4ea2ecbdec0058"
   license "Apache-2.0"
-  head "https://github.com/ajermakovics/jvm-mon.git", branch: "master"
+  head "https://github.com/ajermakovics/jvm-mon.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,23 +12,27 @@ class JvmMon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "043a2ae54a8892543d300f963d276da6c317bac4c57b7ff31039649b782371b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "61c0f2de3ba96b85b364c0c6df8a11dfca3a61790a19b105f5579ffba96f8fb5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "569d3b771bab87123faac0038aa194a79788b5f5b8a5e1b73974baf70daf30c0"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "45ed63d60bbb978e2a1916675d38f7240ce6ea0d69b3510b05b9d3bc1e86e6a5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1041bf832360e6d61b4a229e64d3db2ea3e210ce52c5de8285c3a53cd3783a9c"
-    sha256 cellar: :any_skip_relocation, ventura:       "e5f8b80e136462bc508d6b3089048ecbeb0ef70ff38d9fabd20f23234a6b471a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4f6fe2a99d138c77ad21c6774fac197ea841265eccb240cdc14dd25df6a740eb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "102d1f23f51c01a4c4959f508ad1d6c6b012ddfbaac2f142710fd04b2bfbb371"
+    manifest_sha256 "899d69b20987f0ce0fd2defdfe60e734f5719b0d07019d66d00485feec7b05f5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "01f510494d209ae05c088c18cb10aaab7e9a8773d014602098850a196a7d60d9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d642e46eb31394c752d72259da9ea93eff02d017cec4e5cebeb4af0ccf06fc7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1ec8458aea8a3a61085af2f928b83ba20f97e6ac8cbb79abd68df625201102f1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "840b2301153d7703088f2cf1530cc780387c2f53495fc1968cb827846f1545c0"
+    sha256 cellar: :any,                 x86_64_linux:      "7c4c6bad086318fa9dda63e4eecbd7595ffdce1558f60e87ee7c2c995476353e"
   end
 
   depends_on "go" => :build
   depends_on "openjdk" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download", "-C", "jvm-mon-go"
+  end
+
   def install
     cd "jvm-mon-go" do
       system "./make-agent.sh"
-      system "go", "build", *std_go_args
+      system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
     end
   end
 

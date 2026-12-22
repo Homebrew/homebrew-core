@@ -1,21 +1,27 @@
 class Gnmic < Formula
   desc "GNMI CLI client and collector"
   homepage "https://gnmic.openconfig.net"
-  url "https://github.com/openconfig/gnmic/archive/refs/tags/v0.47.0.tar.gz"
-  sha256 "bf6eee469cdba77fd0751d96e5dfdb0bb0dc439b28986fadc77e1ac2e54426d8"
+  url "https://github.com/openconfig/gnmic/archive/refs/tags/v0.50.0.tar.gz"
+  sha256 "132f2d80cd298d90fe906876d7a71dff3b5ffb3a8f8a3f56dd6564cb99e72c3a"
   license "Apache-2.0"
   head "https://github.com/openconfig/gnmic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b45b976f09a13ea18c870a50da21d4d61193ec4553dd87e8bfd5273c0f190b99"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "606af74995695fbec908f24475e2d1fdf06ba0ee848679e6997b0102ae17bd9e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c41a4ef7f999a79b5b8255e9dad26661f3baec3dcb31678f2f9c3afb01b53d09"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f769987b67b136c9a58facd19c5ac4ba938431a29c7d1fc513997151e62556ec"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8cee5a42b59de6dd96950c954cad23a33988096dae0d36966df60287ac3f8aae"
-    sha256 cellar: :any,                 x86_64_linux:  "36f1267f7f57c71b634d70ba3bb1f8757e01b2bba461b39a617984642dac7e78"
+    manifest_sha256 "6b982d8c9d4856dbf6f979c21baa42ea84ecee5e4570e619dd5258a2de6fb543"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "62df817cacd70117f061eea13871c073f476cbf991e24c288603766ea0db0c45"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "437a5109a106cc9e025e92f91b3d26b72665eb531448802265383efa3fc08782"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ed69fe6e77fadfd2f17b73e246fdf764fcb45f85fc32bd271c32b93ccc0e844"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "53a73aee3f876bf0baeb329272477900e251b353ada1a47373a85b1d7357835d"
+    sha256 cellar: :any,                 x86_64_linux:      "d148ca2e7c9e8034bd4c9156310ea05c28db7643e5ba7e9bbeee79559e37bb47"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

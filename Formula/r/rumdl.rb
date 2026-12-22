@@ -1,8 +1,8 @@
 class Rumdl < Formula
   desc "Markdown Linter and Formatter written in Rust"
   homepage "https://github.com/rvben/rumdl"
-  url "https://github.com/rvben/rumdl/archive/refs/tags/v0.2.66.tar.gz"
-  sha256 "38672e4a5646076ceb31ccefb056b9a653fe25009b3c032a7c470b9d04c05d43"
+  url "https://github.com/rvben/rumdl/archive/refs/tags/v0.4.3.tar.gz"
+  sha256 "2a250df4e1656004b0111b4b2dea9731f625e8df41b4e20a65366ab13a0cade8"
   license "MIT"
 
   livecheck do
@@ -11,14 +11,21 @@ class Rumdl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "634a258d0e85faa2d252e2370ab10e0ec0a0a7884676a8f2a43c4ce25df0fb3c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7a6f9f59c392e60386fb5797309b873500f5b13c826e133fbf7660a68dd211b7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6601608f3bfefb9e0e1431151848c73003da521a271361485d3775a518bb753f"
-    sha256 cellar: :any,                 arm64_linux:   "164e07eb28432fb76a2a72916d978833deb817d061f3ca030bf2aa769039d0ba"
-    sha256 cellar: :any,                 x86_64_linux:  "f03c1086ed87b970d2cb8afc8a23ab2331d7beb771ada8837ebef5b20176f2ad"
+    manifest_sha256 "886dc30e8c4f55f0021bc7c0a41abdd5a54e2701e500056f3448fc54cb0bf2c4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "296a27866778f41cfae40c32f7e560e081d48088f4e6ad8b134dc4a4c02cb647"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b28444ecbcae5ed43da7baf80f78e832b1bc910de414b532651be890e82c385d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6f41ecdcf4f8cad4918c9c419a92bd8726ab9e615d9a2bdb1b53fc339953e849"
+    sha256 cellar: :any,                 arm64_linux:       "c7262dba3560b62eb386cd473359237c2160825cac91347532e0c91eaed9da40"
+    sha256 cellar: :any,                 x86_64_linux:      "2a408b6646274d36caef06a56a8dcce915988b66f9ffdd4d611a0d490246df89"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

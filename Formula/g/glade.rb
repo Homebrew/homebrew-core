@@ -8,12 +8,14 @@ class Glade < Formula
 
   bottle do
     rebuild 1
-    sha256 arm64_tahoe:   "e0a5106b1b40c33b0637a7b713a544023d04aef3006600771947360bcfafe5bf"
-    sha256 arm64_sequoia: "7faf1cfde42ae08400dbe029171e8e0c28e56da3f8a105248a3dcdaab7444477"
-    sha256 arm64_sonoma:  "7821188717113ff0e90a2dcd0784710daeacc2e8eb0bae549538b7ec937ae952"
-    sha256 sonoma:        "3f9b197634b5fad04891dd5181201cfe00ebf6cff650e348b3983862a5cb2d7c"
-    sha256 arm64_linux:   "14206c16e70adf01ddcbc74e3ba1b70171312cca1a6074abbac2c688dce408ce"
-    sha256 x86_64_linux:  "ca74259d91f9c96f10b28453ed7a8f205267d94687ebfc4c79563e80b839287b"
+    manifest_sha256 "97b5093e61af4240e20c632b73f37ce14afc59e6740c4b5894b6feffcbbc9436"
+    sha256 arm64_golden_gate: "2c60635ff61fb73cba21c2751e1bee96a3836b1e492b11c7e4488860beaac9c6"
+    sha256 arm64_tahoe:       "e0a5106b1b40c33b0637a7b713a544023d04aef3006600771947360bcfafe5bf"
+    sha256 arm64_sequoia:     "7faf1cfde42ae08400dbe029171e8e0c28e56da3f8a105248a3dcdaab7444477"
+    sha256 arm64_sonoma:      "7821188717113ff0e90a2dcd0784710daeacc2e8eb0bae549538b7ec937ae952"
+    sha256 sonoma:            "3f9b197634b5fad04891dd5181201cfe00ebf6cff650e348b3983862a5cb2d7c"
+    sha256 arm64_linux:       "14206c16e70adf01ddcbc74e3ba1b70171312cca1a6074abbac2c688dce408ce"
+    sha256 x86_64_linux:      "ca74259d91f9c96f10b28453ed7a8f205267d94687ebfc4c79563e80b839287b"
   end
 
   # https://gitlab.gnome.org/GNOME/glade (archived)
@@ -44,6 +46,8 @@ class Glade < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     # Find our docbook catalog

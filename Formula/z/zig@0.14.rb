@@ -5,12 +5,8 @@ class ZigAT014 < Formula
   sha256 "237f8abcc8c3fd68c70c66cdbf63dce4fb5ad4a2e6225ac925e3d5b4c388f203"
   license "MIT"
 
-  livecheck do
-    url "https://ziglang.org/download/"
-    regex(/href=.*?zig[._-]v?(0\.14(?:\.\d+)+)\.t/i)
-  end
-
   bottle do
+    manifest_sha256 "17555ab4c28d53c8f3d87803cd9233b79f8fdf0000e78e5c6d4e4ed628971aa5"
     sha256 cellar: :any,                 arm64_tahoe:   "ed459b4f22e43748e723704ba25ed2019707082ecc27fffb9b2772c7ec8a6d56"
     sha256 cellar: :any,                 arm64_sequoia: "03851d2d9118608f887d97b3674d5a8929699855c73fa7bcf6f6dc7c72fdf70b"
     sha256 cellar: :any,                 arm64_sonoma:  "01f5813d555a56abab6d5076bfc93048b7c792336d9839513df1ccef355644d9"
@@ -34,7 +30,6 @@ class ZigAT014 < Formula
 
   on_macos do
     depends_on maximum_macos: [:sequoia, :build]
-    depends_on macos: :big_sur # https://github.com/ziglang/zig/issues/13313
     depends_on "zstd"
   end
 
@@ -47,6 +42,8 @@ class ZigAT014 < Formula
     file "Patches/zig/0.14.patch"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     # Workaround for https://github.com/Homebrew/homebrew-core/pull/141453#discussion_r1320821081.
@@ -88,7 +85,8 @@ class ZigAT014 < Formula
           assert_match(/\b#{arch.tr("_", "-")}\b/, file_output)
         else
           assert_match(/\bMach-O\b/, file_output)
-          expected_arch = (arch == "aarch64") ? "arm64" : arch
+          expected_arch = arch
+          expected_arch = "arm64" if arch == "aarch64"
           assert_match(/\b#{expected_arch}\b/, file_output)
         end
       end

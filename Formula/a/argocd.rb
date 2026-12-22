@@ -2,8 +2,8 @@ class Argocd < Formula
   desc "GitOps Continuous Delivery for Kubernetes"
   homepage "https://argoproj.github.io/cd/"
   url "https://github.com/argoproj/argo-cd.git",
-      tag:      "v3.5.2",
-      revision: "e258ee23c3e52266d407572f4bcdfe7d9ed36cb5"
+      tag:      "v3.6.7",
+      revision: "803c55c4f03d8800ec228b9c24dd302c23df2ec1"
   license "Apache-2.0"
 
   # There can be a notable gap between when a version is tagged and a
@@ -18,25 +18,31 @@ class Argocd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "abadcabbc73e8ea325c315a0dceaf1d2d4b852b51b621e5a7b05857f4f8f98e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7a7c1a62432c644b864f2a1f8889ed910ec1832c86eb302fdaa0789accce9cbb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "92e20e94a623a4be88351fdf0c1d036b1faf2e8e6ea09b73ea55a4b010111831"
-    sha256 cellar: :any_skip_relocation, sonoma:        "293f3fb2db435cdd0bca86cb62219f18401bd6123afbcaf07f727028155fcfe6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "98ac8084728f63831eb16abd15f1a2e70c78994cb1d46b3d05cca4b75dcd929f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "58ef74768ab40c503ab9a702798732772fcd3e4e86b58894e41e8260d359266e"
+    manifest_sha256 "c4ca4503dab35e9ead23ccadda51c9c52bc2ee23f9d631e3ddaff20636691647"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5539f429d53c970cc1d38ef60b75b15266d449756e0edd2d80f618ef8af293f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aff8d9f9ea8803a8b700c1ae45ffc59da7dedb2244e47df6c9b8cb16f59a945f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15325c98d24e0efee7d61a2bb1cfe075be652d91085e1936cd86318fb3ef9ec0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dbd58b1204b97f3b7cc0c24e17889d75a80801bf6bedc73e8d541b6ee3a0ddd5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b2b03aad998a121009b80c6d3179b890f5a32385c18b83bbdf6db2690bbdebf8"
   end
 
-  depends_on "corepack" => :build # requires newer `yarn`
   depends_on "go" => :build
   depends_on "node" => :build
+  depends_on "pnpm" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+    system "pnpm", "with", "current", "--dir", "ui", "install", "--frozen-lockfile", "--ignore-scripts"
+  end
 
   def install
-    system "make", "dep-ui-local"
     with_env(
       NODE_ENV:        "production",
       NODE_ONLINE_ENV: "online",
     ) do
-      system "yarn", "--cwd", "ui", "build"
+      system "pnpm", "with", "current", "--dir", "ui", "run", "build"
     end
     system "make", "cli-local", "GIT_TAG=v#{version}"
     bin.install "dist/argocd"

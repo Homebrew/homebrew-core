@@ -3,26 +3,25 @@ class Bazarr < Formula
 
   desc "Companion to Sonarr and Radarr for managing and downloading subtitles"
   homepage "https://www.bazarr.media"
-  url "https://github.com/morpheus65535/bazarr/releases/download/v1.6.0/bazarr.zip"
-  sha256 "9c7523258bde58528d53acc91239774215e44e4f31d28cb2fb1c620ecdaef7b3"
+  url "https://github.com/morpheus65535/bazarr/releases/download/v1.6.3/bazarr.zip"
+  sha256 "95e15581e9f764ef956095f3593ffa21a9eeb61345b05cfdb99367897827f921"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/morpheus65535/bazarr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7fb73aad01bf88f7dd6cf654432b617e82db2cf403d6a508d36483b21d996d35"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "646bbecf893d730ebde4bebf09b1d711b128868a30c76fe09dc2dc49245986b1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d2d742f231b7122b2922f85fbef50fdc9ccd15dc01cbef80c53ed1d78f019af9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "252eb55fbc8c0d43c04489a7a6572a32cd5c9d9f5dcff17751c8e22b20b36c7e"
-    sha256 cellar: :any,                 arm64_linux:   "1b0dfc9b4b015f12e9501ef7c5b19379e69081a1231165571f019fd6f6821dbb"
-    sha256 cellar: :any,                 x86_64_linux:  "9b9f3abba5c4be54a143a39f4644cdf85b47645e0ed727a49a0a60eb03e9058c"
+    manifest_sha256 "4719e76c76357a8527adb298047313c73bb95e8d4a5c132932b3f3be54971f16"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f92c12b1e4497f3b76ee2b5b8ad2e796d05d23fe7ea7ae313e3519ff01724674"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53a03532b80913ac145f6c76bc1365137164e76eee4e2b409e42735854550147"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d0ff4f32014ca411a77107410a3639ca380413afc2fd32170879c65fcd8efb8"
+    sha256 cellar: :any,                 arm64_linux:       "fab9ebdabaf1edd99fe2c91e0533a9ced7cb34dd37ce4a7a5c6b5105c1494d9d"
+    sha256 cellar: :any,                 x86_64_linux:      "214e0f5e045a478c38f2b110569ae5316613edcab55f4ecefd895eaab8655add"
   end
 
   depends_on "node" => :build
   depends_on "ffmpeg"
   depends_on "numpy"
   depends_on "pillow" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "unar"
 
   uses_from_macos "libxml2", since: :ventura
@@ -36,19 +35,21 @@ class Bazarr < Formula
                 extra_packages: ["lxml", "setuptools", "webrtcvad-wheels"]
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/05/3b/aab6728cae887456f409b4d75e8a01856e4f04bd510de38052a47768b680/lxml-6.1.1.tar.gz"
-    sha256 "ba96ae44888e0185281e937633a743ea90d5a196c6000f82565ebb0580012d40"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/34/26/f5d29e25ffdb535afef2d35cdb55b325298f96debd670da4c325e08d70f4/setuptools-83.0.0.tar.gz"
-    sha256 "025bccbbf0fa05b6192bc64ae1e7b16e001fd6d6d4d5de03c97b1c1ade523bef"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
   resource "webrtcvad-wheels" do
-    url "https://files.pythonhosted.org/packages/28/ba/3a8ce2cff3eee72a39ed190e5f9dac792da1526909c97a11589590b21739/webrtcvad_wheels-2.0.14.tar.gz"
-    sha256 "5f59c8e291c6ef102d9f39532982fbf26a52ce2de6328382e2654b0960fea397"
+    url "https://files.pythonhosted.org/packages/5a/8d/0597fa376df2f11dbd28fd4dca333d063d6f8fd993eb32563b80d09c6fc6/webrtcvad_wheels-2.0.14.post1.tar.gz"
+    sha256 "c740e93d24b5d0d7ecdd5548c43e37e2c88564826e869c861d5e3fa7f1cee7ff"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     venv = virtualenv_create(libexec, python3)

@@ -1,35 +1,39 @@
 class Iodine < Formula
   desc "Tunnel IPv4 traffic through a DNS server"
   homepage "https://code.kryo.se/iodine"
-  url "https://github.com/yarrick/iodine/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "ffc7a58cdde390a01580f4cfc78c446b0965bcb719bde2c68c5e0c27345a8dfc"
+  url "https://github.com/yarrick/iodine/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "9c1017dc9ede3a4300ce3026d98b502897e76ae93072ae5045d97b169516f84b"
   license "ISC"
   head "https://github.com/yarrick/iodine.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a8e87d64fdc26c599c69d781412172b9393917733d1994e3687f4c435d32fa0c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6665baf56a99f8935d607204ce6e04bbe5cfbd3955391b83eea7841e493e7cb5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "827a52aaabfea1e49e71eedef3939dda8a6434e5c99f41ad45c3e562d0a8fb92"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ab1dad85f08ae67fef8adfff742b87f8771351448a2dc30cf0ea3c8f28ab1350"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "98b07d712bd33ca41e4f06ddd68e3976371e7cc79fd5a4ad26614bcc0cfb4bc6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ba56bb7d3d06fd6fd4fa2ca908c17dec0b5724a49247c105c456b57c6b4111f8"
+    manifest_sha256 "aa182d189a6e5d904d36b8e5140fe04189357249d8ba9aeb07d806dc02f186da"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fe4405a1a0581ad167dde750fa8d10563247b95a6b939715c950328f7695c2b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3dfbdd4a60cd1e1b8fd1b40690e70ef559a39602c1e7f5b098746ebe1704842"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f48b20fbb015a1e342b58a61b2296298cf44c5a8508c8330ebde7238a5f164ba"
+    sha256 cellar: :any,                 arm64_linux:       "53e4519e844d319a4e2ca48c5bac06d39717989db5099571e23a4e8cabec1d2e"
+    sha256 cellar: :any,                 x86_64_linux:      "9b137f9a738afc4411d82915684362f4a448e66bc9ee8b33e8422503443e3e6c"
   end
 
-  depends_on "cmake" => :build
+  depends_on "meson" => :build
+  depends_on "ninja" => :build
+  depends_on "pkgconf" => :build
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    system "make", "prefix=#{prefix}", "install"
+    system "meson", "setup", "build", *std_meson_args
+    system "meson", "compile", "-C", "build", "--verbose"
+    system "meson", "install", "-C", "build"
   end
 
   test do
-    # iodine and iodined require being run as root. Match on the non-root error text, which is printed to
-    # stderr, as a successful test
-    assert_match("iodine: Run as root and you'll be happy.", pipe_output("#{sbin}/iodine google.com 2>&1"))
-    assert_match("iodined: Run as root and you'll be happy.", pipe_output("#{sbin}/iodined google.com 2>&1"))
+    # Both executables require root.
+    shell_output("#{sbin}/iodine google.com 2>&1", 255)
+    shell_output("#{sbin}/iodined 10.0.0.1 google.com 2>&1", 255)
   end
 end

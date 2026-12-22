@@ -3,8 +3,8 @@ class KnotResolver < Formula
 
   desc "Minimalistic, caching, DNSSEC-validating DNS resolver"
   homepage "https://www.knot-resolver.cz"
-  url "https://knot-resolver.nic.cz/release/knot-resolver-6.4.2.tar.xz"
-  sha256 "854ad23367bab66392f7d74f142f2219e3090ae81126b635430fce7b1916f1a3"
+  url "https://knot-resolver.nic.cz/release/knot-resolver-6.5.1.tar.xz"
+  sha256 "3b2a04626c1df9b42420960025bc94e28777744d31c567adb9580c37189aae97"
   license all_of: ["CC0-1.0", "GPL-3.0-or-later", "LGPL-2.1-or-later", "MIT"]
   head "https://gitlab.labs.nic.cz/knot/knot-resolver.git", branch: "master"
 
@@ -14,12 +14,12 @@ class KnotResolver < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "eb4258758c39ab9a9dd80b3de456d40fcaab69ab0c35efdb3797765456500f01"
-    sha256 arm64_sequoia: "2bb9f8af9fba2d6edf96b9eb47d34939605c55267ca4d8cb88262e0e616ff714"
-    sha256 arm64_sonoma:  "edf07f516753a0ceec3cd7de8e0ac9485dd478bad75acbeaf44d898952c7b9d8"
-    sha256 sonoma:        "396e3fd42c9ee46c5a7e879940fc0848bd44b591195b659a189243d73fa333a6"
-    sha256 arm64_linux:   "93258de643ad10094590545393533bec986d1b0f10a9b6a0ca1b5b31651c8b6a"
-    sha256 x86_64_linux:  "db6e2a1b36f0cb6db722883bfc258f679f5f8e34c4c8bf1f1e1e011cf4f0880e"
+    manifest_sha256 "3bce3c4b0d491f3149a159447b319c81803db049f5f288ae032257115e21532f"
+    sha256 arm64_golden_gate: "17e4ed5fc06566defc2d482ecec5926f1579e1719972670e88174dccc76585c0"
+    sha256 arm64_tahoe:       "f452bb5fad7c2016e1ef8a398428440d69457926938fb28f0b7f470fa2026a92"
+    sha256 arm64_sequoia:     "1e10d2b91f282207ea06afbe1ba0f193c840d3808e3378b87cb77dfbd21fcc26"
+    sha256 arm64_linux:       "396ef7cdfc0b6eaedda2acd930bd672ed18e973966c856373945bc208d36402e"
+    sha256 x86_64_linux:      "c782e5ff0350f4cc2b5a9dc0ac975cebfa9c811a4b562f4f8e74aa6388fd681b"
   end
 
   depends_on "meson" => :build
@@ -34,7 +34,7 @@ class KnotResolver < Formula
   depends_on "lmdb"
   depends_on "luajit"
   depends_on "protobuf-c"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "libedit"
 
@@ -53,8 +53,8 @@ class KnotResolver < Formula
   end
 
   resource "aiohttp" do
-    url "https://files.pythonhosted.org/packages/58/d9/22ce5786ac0c1653ae8b6c23bded02c1686d11f0dbb45b31ce128e0df985/aiohttp-3.14.3.tar.gz"
-    sha256 "9491196535a88924a60afd5b5f434b5b203b6cc616250878dbdb223a8f7844bc"
+    url "https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz"
+    sha256 "5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178"
   end
 
   resource "aiosignal" do
@@ -73,8 +73,8 @@ class KnotResolver < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/cd/63/9496c57188a2ee585e0f1db071d75089a11e98aa86eb99d9d7618fc1edce/idna-3.18.tar.gz"
-    sha256 "ffb385a7e039654cef1ab9ef32c6fafe283c0c0467bba1d9029738ce4a14a848"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "jinja2" do
@@ -83,13 +83,13 @@ class KnotResolver < Formula
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
   resource "multidict" do
-    url "https://files.pythonhosted.org/packages/1a/c2/c2d94cbe6ac1753f3fc980da97b3d930efe1da3af3c9f5125354436c073d/multidict-6.7.1.tar.gz"
-    sha256 "ec6652a1bee61c53a3e5776b6049172c53b6aaba34f18c9ad04f82712bac623d"
+    url "https://files.pythonhosted.org/packages/f9/79/84ddb5ba16c4eb2c69c71db76ae3c579fe546e511f7170c7e27eedbab7c1/multidict-7.1.0.tar.gz"
+    sha256 "61a4e5d81b8d4e4ad61964b230129e7a2b914793d96289029078fc9009f074ec"
   end
 
   resource "prometheus-client" do
@@ -98,8 +98,8 @@ class KnotResolver < Formula
   end
 
   resource "propcache" do
-    url "https://files.pythonhosted.org/packages/ec/44/c87281c333769159c50594f22610f77398a47ccbfbbf23074e744e86f87c/propcache-0.5.2.tar.gz"
-    sha256 "01c4fc7480cd0598bb4b57022df55b9ca296da7fc5a8760bd8451a7e63a7d427"
+    url "https://files.pythonhosted.org/packages/b3/9a/9fbf4e4ec0c2d7f1c32519fff782ef467859b8faa9fbc5331a96f6395d43/propcache-0.5.4.tar.gz"
+    sha256 "ff6b113f50bc066a698db5d944d2c6dc7507168dd3341e255a8892fd0715a558"
   end
 
   resource "pyyaml" do
@@ -123,9 +123,11 @@ class KnotResolver < Formula
   end
 
   resource "yarl" do
-    url "https://files.pythonhosted.org/packages/31/33/ebe9e3d1f86c7a0b51094c0a146392045ca1631d2664889539dec8088a33/yarl-1.24.5.tar.gz"
-    sha256 "e81b83143bee16329c23db3c1b2d82b29892fcbcb849186d2f6e98a5abe9a57f"
+    url "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
+    sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
+
+  deny_network_access! :test
 
   def install
     args = %W[

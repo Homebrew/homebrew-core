@@ -1,28 +1,47 @@
 class Mruby < Formula
   desc "Lightweight implementation of the Ruby language"
   homepage "https://mruby.org/"
-  url "https://github.com/mruby/mruby/archive/refs/tags/4.0.0.tar.gz"
-  sha256 "e2ea271dbed14e9f2b33df773ae447b747dbc242ce2675022c0a57efea85a7b4"
+  url "https://github.com/mruby/mruby/archive/refs/tags/4.1.1.tar.gz"
+  sha256 "05e20d99966fc91852accbd1fd285152ca33cc64d5f3274e608cff96c329c377"
   license "MIT"
   head "https://github.com/mruby/mruby.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d0a3d3a3f842a842d9cec36a08cdaff6161887ed1c2c222098f0e063c55863ec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "99b8781738cb0864ef63b328b02f4fad6588b80d3c58728a2d5274129dc40f68"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "71deb7d31b3334da2c773093bba951513cce8c42a044dcd88b672a031b21ac6a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d2d49d516e0ab05213fc902be1b1fe6f8c47d2aa7c8f42304643fb8416e8a96e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "72df680f25d3bf7b427eaf8cbad7688896f22736c5a33f680d697a906b3aeccb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c9d7f08b13bbe8f0db66ec128ba959cf3555e5929c9643fd46c8aabe385efca7"
+    manifest_sha256 "1b2f63ddb37193f28aa51a97c2ca075153aad19b248636684164f6c48ce0ce66"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc6b302861bdea8f2ec73b85ed7e83e2a3ec05baaa48cb963dbe14946a161dee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "97f199d5f777518b62c9b842e897fc657ac4edb6befc9f1f18066e8878db81e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "adaa68b214b918984b3ea2edcc6ead925b14955437a8408863f8d8aebc87877c"
+    sha256 cellar: :any,                 arm64_linux:       "cff3108fb6201000d19042e83418cf66b2c92a160ca7a5d08068364547eb41f2"
+    sha256 cellar: :any,                 x86_64_linux:      "0adf081df93f82b26d9d669c327c38cc03d97bfa9860083598c92338df8c3c54"
   end
 
   depends_on "bison" => :build
-  uses_from_macos "ruby" => :build
+  # Build scripts need Ruby 3 keyword argument semantics
+  depends_on "ruby" => :build
 
   on_linux do
     depends_on "readline"
   end
 
+  # Git submodule, not included in the release tarball
+  resource "prism" do
+    url "https://github.com/ruby/prism/archive/c0e37816e97e23e92524a4070e1b99a4025bc63f.tar.gz"
+    version "c0e37816e97e23e92524a4070e1b99a4025bc63f"
+    sha256 "1d90fcd65f78c361d8fb1f9a835611e3f48c1816471feed6764204f037f73383"
+
+    livecheck do
+      url "https://api.github.com/repos/mruby/mruby/contents/mrbgems/mruby-compiler/lib/prism?ref=#{LATEST_VERSION}"
+      strategy :json do |json|
+        json["sha"]
+      end
+    end
+  end
+
+  deny_network_access!
+
   def install
+    (buildpath/"mrbgems/mruby-compiler/lib/prism").install resource("prism")
+
     cp "build_config/default.rb", buildpath/"homebrew.rb"
     inreplace buildpath/"homebrew.rb",
       "conf.gembox 'default'",
@@ -33,10 +52,8 @@ class Mruby < Formula
 
     cd "build/host/" do
       lib.install Dir["lib/*.a"]
-      prefix.install %w[bin mrbgems mrblib]
+      prefix.install %w[bin include mrbgems mrblib]
     end
-
-    prefix.install "include"
   end
 
   test do

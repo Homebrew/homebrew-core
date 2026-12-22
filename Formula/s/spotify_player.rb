@@ -1,18 +1,18 @@
 class SpotifyPlayer < Formula
   desc "Command driven spotify player"
   homepage "https://github.com/aome510/spotify-player"
-  url "https://github.com/aome510/spotify-player/archive/refs/tags/v0.24.1.tar.gz"
-  sha256 "211da7f76d412708315ccd36b77424bd53bc4ad19813ed69de44451779812f1f"
+  url "https://github.com/aome510/spotify-player/archive/refs/tags/v0.25.2.tar.gz"
+  sha256 "60cc7cd60f66729039c0a48b134d8032c14817c88210d420722ad08340ad15cc"
   license "MIT"
   head "https://github.com/aome510/spotify-player.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "db22d6b4ba7fff47594a867c7ec81ab50489e16b45190a3209086c9b9fa365a5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5c9f3c68992746840ffdbca379fe4691c57fc43f425a42e8a976be333b4dba5a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ab0b47ed58794f384550de3381493950a7354cd8afc8f5821f1e9de8190ac8e5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d9482fce68c1132819b380aea1795cb2e70f31e9fe9982d1dc407c05f4360694"
-    sha256 cellar: :any,                 arm64_linux:   "cc2e4c5b8bcb035b3d210149592e8d44f1195e38326136250590f25d675105d2"
-    sha256 cellar: :any,                 x86_64_linux:  "ce23435b21baba082dbaa40ab180333bfc3510fb5079d225babc40bef9ce803c"
+    manifest_sha256 "cf03652f31e0e2b28ef6023129ff3295cb0e419253c786ce740c3535b8eb3e44"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef0bdc1161439fcc3ea673b05f2928690e2c4e962abc17a5a4aa08346e9fb523"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04917bcdbefe0824841fb8dd6bf067da00abffaa0e7b4c3840d3f94697998e9b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e17806aa52cff776c7794e3904d0a8becbcc1587ed3fa39a44307c4a069c447f"
+    sha256 cellar: :any,                 arm64_linux:       "4f7b26ff1f6d62d923b5502d705d2f8f1ed0909bae4698912bffbca5d658ac9d"
+    sha256 cellar: :any,                 x86_64_linux:      "b49cf120c3cdf46df599e44ffe917f16d6959522a43951637e60151d7e73b9b4"
   end
 
   depends_on "pkgconf" => :build
@@ -21,12 +21,18 @@ class SpotifyPlayer < Formula
   on_linux do
     depends_on "alsa-lib"
     depends_on "dbus"
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
 
     features = ["image", "notify"]
     system "cargo", "install", *std_cargo_args(path: "spotify_player", features:)
@@ -36,8 +42,10 @@ class SpotifyPlayer < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/spotify_player --version")
 
-    cmd = "#{bin}/spotify_player -C #{testpath}/cache -c #{testpath}/config 2>&1"
-    _, stdout, = Open3.popen2(cmd)
-    assert_match "https://accounts.spotify.com/authorize", stdout.gets("\n")
+    assert_match "complete -F _spotify_player", shell_output("#{bin}/spotify_player generate bash")
+
+    (testpath/"config/app.toml").write "client_id = 123\n"
+    output = shell_output("#{bin}/spotify_player -C #{testpath}/cache -c #{testpath}/config 2>&1", 1)
+    assert_match "invalid type: integer `123`, expected a string", output
   end
 end

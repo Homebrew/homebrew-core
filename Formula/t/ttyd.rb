@@ -4,16 +4,17 @@ class Ttyd < Formula
   url "https://github.com/tsl0922/ttyd/archive/refs/tags/1.7.7.tar.gz"
   sha256 "039dd995229377caee919898b7bd54484accec3bba49c118e2d5cd6ec51e3650"
   license "MIT"
-  revision 12
+  revision 15
+  compatibility_version 1
   head "https://github.com/tsl0922/ttyd.git", branch: "main"
 
   bottle do
-    sha256 arm64_tahoe:   "6d433a3726aa3f167156665bcef2fd7076c593bf6705322b88b76d4ac7f49193"
-    sha256 arm64_sequoia: "8e033c105b99fff94359a9534455292539208f3869579548673571ba397f6959"
-    sha256 arm64_sonoma:  "a65be2c97b4721cea27863ecde0e2de31102047e5088761c560f9bce203a3e3a"
-    sha256 sonoma:        "650810e61dd339b7364960f959fc734d51627b3f10cb9f1e1882879b052e0e41"
-    sha256 arm64_linux:   "19ae582d056afbe6edd2f5035fd818129fdcb854b93bdb0356f4c45eae4fe3ab"
-    sha256 x86_64_linux:  "0a39cb933e574bef839f2d9913a77f9dd7814ee3c9d708c41fc3fc80b6e1ffae"
+    manifest_sha256 "3258d66da34bc3d2e3bbdcdd730cf95f467e77cb3f786f8a8bbcaa91859b57f3"
+    sha256 arm64_golden_gate: "c12c23ab10ea0ca8de625359fba6964aed32f2c67b3794459a68e83984dd106f"
+    sha256 arm64_tahoe:       "cea9d6cddc179d6219e21ed19dddf4b6c51895696e957999c5655c6f40a9fdf1"
+    sha256 arm64_sequoia:     "e074e9140fe2e77d597dfb53b841e0c49aa9e48b9f168ac6e9f69ab17f2f9f5f"
+    sha256 arm64_linux:       "b2c46232a6a319ba24099a4cb38cd895681fa13204f5d06ff636d73c416da23f"
+    sha256 x86_64_linux:      "a646eda3acd22047ed2b590c12b8977f027b10ae6e07c15e305757abd19187d5"
   end
 
   depends_on "cmake" => :build
@@ -21,7 +22,7 @@ class Ttyd < Formula
   depends_on "libevent"
   depends_on "libuv"
   depends_on "libwebsockets"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "vim" # needed for xxd
 
@@ -29,9 +30,20 @@ class Ttyd < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Run the libuv loop directly as `lws_service` only runs a single turn from libwebsockets 5.1
+  patch do
+    url "https://github.com/tsl0922/ttyd/commit/fddd63815631223a794f3474869d5685362d5017.patch?full_index=1"
+    sha256 "7b98a6acf9df66ffeb77423ff1af75111f220065eedc4157691f59fbac9d3bf2"
+    type :unofficial
+    resolves "https://github.com/tsl0922/ttyd/pull/1589"
+  end
+
+  allow_network_access! :test
+
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     system "cmake", "-S", ".", "-B", "build",
-                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}",
+                    "-DOPENSSL_ROOT_DIR=#{openssl_prefix}",
                     "-Dlibwebsockets_DIR=#{formula_opt_lib("libwebsockets")}/cmake/libwebsockets",
                     *std_cmake_args
     system "cmake", "--build", "build"

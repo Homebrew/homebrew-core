@@ -1,14 +1,17 @@
 class DiffSoFancy < Formula
   desc "Good-lookin' diffs with diff-highlight and more"
   homepage "https://github.com/so-fancy/diff-so-fancy"
-  url "https://github.com/so-fancy/diff-so-fancy/archive/refs/tags/v1.4.12.tar.gz"
-  sha256 "6f6b6e8910821766ce55a99fd5d6c960f1943440738a36b12b66a7165188ce7d"
+  url "https://github.com/so-fancy/diff-so-fancy/archive/refs/tags/v1.4.14.tar.gz"
+  sha256 "7ebdaaac4aade23a9b5296f560484e42a864331903febe92314b530380a34734"
   license "MIT"
   head "https://github.com/so-fancy/diff-so-fancy.git", branch: "next"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "17985db1f40e3f59947c1614a9d9f9d6d0feb358800da357370bd83a694ab955"
+    manifest_sha256 "f36bbe583b79f9a2d293bd343f40fdb43610cc51a22aa83e896f0e927031f020"
+    sha256 cellar: :any_skip_relocation, all: "7d41a32350b7b648fe09bdb7ec135d3426d84fd2be2f7aff60090591eb0e6e1a"
   end
+
+  deny_network_access!
 
   def install
     libexec.install "diff-so-fancy", "lib"

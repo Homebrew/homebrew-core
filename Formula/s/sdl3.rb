@@ -1,8 +1,8 @@
 class Sdl3 < Formula
   desc "Low-level access to audio, keyboard, mouse, joystick, and graphics"
   homepage "https://libsdl.org/"
-  url "https://github.com/libsdl-org/SDL/releases/download/release-3.4.16/SDL3-3.4.16.tar.gz"
-  sha256 "7322236cd12090c3eb40b9728be4d49c76f66ad17d04369584d4ecad5cf77c68"
+  url "https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz"
+  sha256 "60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427"
   license "Zlib"
   compatibility_version 1
   head "https://github.com/libsdl-org/SDL.git", branch: "main"
@@ -14,11 +14,12 @@ class Sdl3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8af6805a4ba6d9cb9cc74706fe55b7ae6580cfea36f6fe8322c6803be07e116e"
-    sha256 cellar: :any, arm64_sequoia: "142a410ba886252d5513468bd8f7f5bf6c70e81fa3416ebcd5ea8a3099e37de8"
-    sha256 cellar: :any, arm64_sonoma:  "62039a2d5144f2d26cde40c37d2652ac1d24f40f2ba29f71f0beb49ee3e27b68"
-    sha256 cellar: :any, arm64_linux:   "03fc3250d61e60df27c63fd761aa8e8ceea586140b43f37df918abd2dbbcef52"
-    sha256 cellar: :any, x86_64_linux:  "e7ab0f26eb97910bdc92e879b3e91a031a64e5136276d3f1970877ecf9d5b54b"
+    manifest_sha256 "87ec7ec3460d0cc11844f7f0ea13c812e602218c423df1a83f260b71e0da199d"
+    sha256 cellar: :any, arm64_golden_gate: "58891494d59c8db48f925be8932a4b016db745e9714dbe3d2f455cfbdbe85ea6"
+    sha256 cellar: :any, arm64_tahoe:       "4b763f4c11d31f3b2dd1307d9e03e1398732f5df1ff14d9ec66b3569e9146a8e"
+    sha256 cellar: :any, arm64_sequoia:     "5182bf06d7f654fb53beac1902c8e681a7d4929243d6f0d4ec71e806813896e1"
+    sha256 cellar: :any, arm64_linux:       "de2c4359b7966f70a1ea8f8ddf4e69a67c9b41edb16dd17b78862aaed94106b1"
+    sha256 cellar: :any, x86_64_linux:      "36d81dda74a003bfcc18d4f50ac6bf9ab33ced57c9c1d36d51e368eddcfe1383"
   end
 
   depends_on "cmake" => :build
@@ -45,6 +46,8 @@ class Sdl3 < Formula
     depends_on "libxscrnsaver" => :no_linkage
     depends_on "pulseaudio" => :no_linkage
   end
+
+  deny_network_access!
 
   def install
     inreplace "cmake/sdl3.pc.in", "@SDL_PKGCONFIG_PREFIX@", HOMEBREW_PREFIX

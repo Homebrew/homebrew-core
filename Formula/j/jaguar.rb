@@ -1,8 +1,8 @@
 class Jaguar < Formula
   desc "Live reloading for your ESP32"
   homepage "https://toitlang.org/"
-  url "https://github.com/toitlang/jaguar/archive/refs/tags/v1.71.0.tar.gz"
-  sha256 "52830c096d0431fd7575999b108253cb9a2ce1e74a30b864f165a633b6494bbc"
+  url "https://github.com/toitlang/jaguar/archive/refs/tags/v1.73.0.tar.gz"
+  sha256 "1bdc3171854c9fadb8c70e6809fd88faa90e1c0cd25cdeef1e331e87c3cde3ba"
   license "MIT"
   head "https://github.com/toitlang/jaguar.git", branch: "main"
 
@@ -12,15 +12,21 @@ class Jaguar < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "acd2a4afb712b1a837db32bd9b1d3cc07efe096f25c49cd427875756fbb68ca1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "acd2a4afb712b1a837db32bd9b1d3cc07efe096f25c49cd427875756fbb68ca1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "acd2a4afb712b1a837db32bd9b1d3cc07efe096f25c49cd427875756fbb68ca1"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7070d9bf338218ea4a99dd71f81283faa36ae3f3bae0f6c2fbe3e644fc706d78"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eec098fb40645d567f3105d2a7ad82c60bb50aa3454df8c4c59e5263ddec1995"
-    sha256 cellar: :any,                 x86_64_linux:  "37ba96e3ede21dbc09d35ea299d351152f850900349d559929f668bb409bdd7a"
+    manifest_sha256 "e7982429dd8f3d0b0fd5598b172f54602de6d3cbbb053d07a5ae8ea5a959ff6e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6af74950badc64f04f8b664f2e08279b2df6890048688595ec0a1dd6b6697237"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6af74950badc64f04f8b664f2e08279b2df6890048688595ec0a1dd6b6697237"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6af74950badc64f04f8b664f2e08279b2df6890048688595ec0a1dd6b6697237"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ed5b17f2de9870904c601c62aa4ee0cebd11fd98bdc69c3db0ecfc4a3aa8600a"
+    sha256 cellar: :any,                 x86_64_linux:      "de533d08baf9ded29eca33ed6be5b3156fa67d044b4fe22f2f5402df248b48f7"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

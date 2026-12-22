@@ -1,7 +1,7 @@
 class X8664LinuxGnuBinutils < Formula
   desc "GNU Binutils for x86_64-linux-gnu cross development"
   homepage "https://www.gnu.org/software/binutils/binutils.html"
-  url "https://ftpmirror.gnu.org/gnu/binutils/binutils-2.47.tar.bz2"
+  url "https://ftpmirror.gnu.org/binutils/binutils-2.47.tar.bz2"
   mirror "https://ftp.gnu.org/gnu/binutils/binutils-2.47.tar.bz2"
   sha256 "3068128c75cda9f898ccb4211d360246e8e195ffcc9dfb655b23ae23a54800e8"
   license "GPL-3.0-or-later"
@@ -11,12 +11,14 @@ class X8664LinuxGnuBinutils < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "dd420be3f81bac1ac1639d24e3fcef579cc5c5b0fff241e07019bf9bf9affc11"
-    sha256 arm64_sequoia: "60a102524f74f12cbcea905af273b9fef6138b0a1b317334e88f1721b973d012"
-    sha256 arm64_sonoma:  "a53245a5ba4dc2b7d5e26aff307dffa50b193fe1ed692a922173901b3a484844"
-    sha256 sonoma:        "c9706b8f941a2066e9b5c028bc49b5c3a072016ecc39fff13bd2ddf20074ed03"
-    sha256 arm64_linux:   "99ce019a819bdc54a7e0bd043246cc659233a6b6ca51e54323d2970554f58e47"
-    sha256 x86_64_linux:  "f59b5a8c6e2020aa7c0c4d26dcfbbda6729947bec7e116749f67ca6f13be4b3f"
+    manifest_sha256 "f8235980bd79531b204b11a10ddf374e494f8a11b7beb30b85dce74515585121"
+    sha256 arm64_golden_gate: "9008e8c48cc8f65278cab9acb59caa21d6e7c46e2691a8eb6cd948ad6500b603"
+    sha256 arm64_tahoe:       "dd420be3f81bac1ac1639d24e3fcef579cc5c5b0fff241e07019bf9bf9affc11"
+    sha256 arm64_sequoia:     "60a102524f74f12cbcea905af273b9fef6138b0a1b317334e88f1721b973d012"
+    sha256 arm64_sonoma:      "a53245a5ba4dc2b7d5e26aff307dffa50b193fe1ed692a922173901b3a484844"
+    sha256 sonoma:            "c9706b8f941a2066e9b5c028bc49b5c3a072016ecc39fff13bd2ddf20074ed03"
+    sha256 arm64_linux:       "99ce019a819bdc54a7e0bd043246cc659233a6b6ca51e54323d2970554f58e47"
+    sha256 x86_64_linux:      "f59b5a8c6e2020aa7c0c4d26dcfbbda6729947bec7e116749f67ca6f13be4b3f"
   end
 
   depends_on "pkgconf" => :build
@@ -42,6 +44,13 @@ class X8664LinuxGnuBinutils < Formula
     end
   end
 
+  resource "homebrew-sysroot", :test do
+    url "https://commondatastorage.googleapis.com/chrome-linux-sysroot/toolchain/2028cdaf24259d23adcff95393b8cc4f0eef714b/debian_bullseye_amd64_sysroot.tar.xz"
+    sha256 "1be60e7c456abc590a613c64fab4eac7632c81ec6f22734a61b53669a4407346"
+  end
+
+  deny_network_access!
+
   def install
     ENV.cxx11
 
@@ -53,8 +62,8 @@ class X8664LinuxGnuBinutils < Formula
                           "--disable-dependency-tracking",
                           "--enable-deterministic-archives",
                           "--prefix=#{prefix}",
-                          "--libdir=#{lib/target}",
-                          "--infodir=#{info/target}",
+                          "--libdir=#{lib}/#{target}",
+                          "--infodir=#{info}/#{target}",
                           "--disable-werror",
                           "--target=#{target}",
                           "--enable-gold=yes",
@@ -69,11 +78,6 @@ class X8664LinuxGnuBinutils < Formula
   end
 
   test do
-    resource "homebrew-sysroot" do
-      url "https://commondatastorage.googleapis.com/chrome-linux-sysroot/toolchain/2028cdaf24259d23adcff95393b8cc4f0eef714b/debian_bullseye_amd64_sysroot.tar.xz"
-      sha256 "1be60e7c456abc590a613c64fab4eac7632c81ec6f22734a61b53669a4407346"
-    end
-
     assert_match "f()", shell_output("#{bin}/x86_64-linux-gnu-c++filt _Z1fv")
 
     (testpath/"sysroot").install resource("homebrew-sysroot")

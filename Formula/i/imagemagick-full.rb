@@ -1,8 +1,8 @@
 class ImagemagickFull < Formula
   desc "Tools and libraries to manipulate images in many formats"
   homepage "https://imagemagick.org"
-  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-31/ImageMagick-7.1.2-31.7z"
-  sha256 "a050a1f6b632cf3a5b326fe6fb863790ce4d52d55fba9c6a7645b42599660e18"
+  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38.tar.xz"
+  sha256 "5e0a1e8bee1cf891e543e79c14e2f5debd44a40fe6badf6ae4471fdb20581038"
   license "ImageMagick"
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
 
@@ -13,11 +13,12 @@ class ImagemagickFull < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "db10a23adf7227b4774fbb3736d75ac9be4880a6d862fbff9ff6d5b58245f58a"
-    sha256 arm64_sequoia: "cf6754d2b8eed8e3125aa919e4964674648892da941b14f736b13c7760346349"
-    sha256 arm64_sonoma:  "2e05a1c4ba06b68b674a27e5f05b3cce0d34a2d42b3cf65900731455306b8208"
-    sha256 arm64_linux:   "07a66c18c280a02a5a3c0f15a9b1472736819339f6940fe05b39ba517bf5bc91"
-    sha256 x86_64_linux:  "7541a4e962d8d5b117ce333a7778941b6d37ffbdc532c8c8ea8e96a1fce94885"
+    manifest_sha256 "f9ef474f80e4e92bbb6afe12950a945c1c9b4fb119c03ee0a69931ebdab2651c"
+    sha256 arm64_golden_gate: "f4dd9940f7a596d8358c93736efe52835c0c24e78ebc8850608fc562527172f4"
+    sha256 arm64_tahoe:       "d67a1c8ec96883e843155098da6ef539e63b95c3b5539ce8505b7e4be569b8b5"
+    sha256 arm64_sequoia:     "ed07527760f586aff94e01e9ae95f3f707c0f13e9ad27ae354904ab29194b3ac"
+    sha256 arm64_linux:       "f66614f04efbb4d759968e270a0f41a701fe318a18a77c5c4c16d11520087a52"
+    sha256 x86_64_linux:      "8b284c400d472b32fa0e115aa12df798e33b6cd72376fef72352b7a02dcd7ca3"
   end
 
   keg_only :versioned_formula
@@ -44,6 +45,7 @@ class ImagemagickFull < Formula
   depends_on "openjpeg"
   depends_on "webp"
   depends_on "xz"
+  depends_on "zstd"
 
   uses_from_macos "bzip2"
   uses_from_macos "libxml2"
@@ -62,6 +64,8 @@ class ImagemagickFull < Formula
   end
 
   skip_clean :la
+
+  deny_network_access!
 
   def install
     # Avoid references to shim

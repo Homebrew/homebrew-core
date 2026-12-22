@@ -3,18 +3,19 @@ class Awscli < Formula
 
   desc "Official Amazon AWS command-line interface"
   homepage "https://aws.amazon.com/cli/"
-  url "https://github.com/aws/aws-cli/archive/refs/tags/2.36.40.tar.gz"
-  sha256 "7473f8485827327b16012aced0f1445e1185c5f44ca62f0b6c44a8835c2812b4"
+  url "https://github.com/aws/aws-cli/archive/refs/tags/2.44.6.tar.gz"
+  sha256 "2674fef859e9178fa5ed7d46c2610072414740b76e4d779669219330912e6e23"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/aws/aws-cli.git", branch: "v2"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9506eab46c305b0ef3b8c872cbc312d53cd4e67c8c745add69b298616207e666"
-    sha256 cellar: :any, arm64_sequoia: "6c9c6b87dcc4c16151006b2f59718b05a1618a20794824650590ff096d5ff709"
-    sha256 cellar: :any, arm64_sonoma:  "e6a76dc79d629076907d1b80dd800bf6be44cea0c1443f9d796ce2adb5c6b7e1"
-    sha256 cellar: :any, arm64_linux:   "f7f904bc3a0880379cd9ff0739e0ab85f65656084067d9c0bc33c39d44b9e4f0"
-    sha256 cellar: :any, x86_64_linux:  "fba94ff873af63851cc8f56ddcd3dd7c6246ba7fcc61e082a8175edc4c334ae1"
+    manifest_sha256 "5d59be17f3e92c2045bb1f028a9849ad2d0fa78f076ab3877ee057139a82c826"
+    sha256 cellar: :any, arm64_golden_gate: "f7468997eb66cf5f50bfb75778bb855814a49a8c2a4bdfb7d2709ba797944b90"
+    sha256 cellar: :any, arm64_tahoe:       "2ddbe3a12b160e90546e2b3f09a33450815dee05261ced76e6baa15d7a106498"
+    sha256 cellar: :any, arm64_sequoia:     "904adcdfd6362c70b7cc959024b26196c6a471db1d8c47bb451bf7fca35fffa8"
+    sha256 cellar: :any, arm64_linux:       "3ae3fea117b16db05f18dbb085a466af06f8d6b5efb7237e157b55d77f5e5808"
+    sha256 cellar: :any, x86_64_linux:      "90f289991c5e8e181ee4dfd521e3d2a7024e6506383e3cd7532626b8b123d4a7"
   end
 
   depends_on "aws-c-auth"
@@ -26,15 +27,15 @@ class Awscli < Formula
   depends_on "aws-c-mqtt"
   depends_on "aws-c-s3"
   depends_on "aws-checksums"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "mandoc"
 
   pypi_packages extra_packages: "flit-core"
 
   resource "awscrt" do
-    url "https://files.pythonhosted.org/packages/fd/d5/7bb52ee6dfcb36abfc787d5512c8d11fb231f1a7caac7c52479d98ed8dd6/awscrt-0.36.2.tar.gz"
-    sha256 "6a6ad171cc3bb2763fb006c9c5c1c3df85d9c1d30b2ca0908ce539e5ee694629"
+    url "https://files.pythonhosted.org/packages/39/be/56e6646fe5e866b4df5b8d92ee35dc0cbc0888871c5755f86c33a91960ea/awscrt-0.38.1.tar.gz"
+    sha256 "0dcebfaa70cf079133cd2352119e3d05e9b8ca1d1621736cfb54c03f3d5fef0f"
   end
 
   resource "colorama" do
@@ -53,8 +54,8 @@ class Awscli < Formula
   end
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/46/ef/34533186e76c526d9ec17a1ad9a10c7354cbfb20f51583cc36dfe4bdccd0/flit_core-4.0.2.tar.gz"
-    sha256 "b6929defd93884b584d7c87829e0e7b5c26ed6be17b0b873979019314aa841c8"
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
   end
 
   resource "jmespath" do
@@ -90,6 +91,13 @@ class Awscli < Formula
   resource "urllib3" do
     url "https://files.pythonhosted.org/packages/c7/24/5f1b3bdffd70275f6661c76461e25f024d5a38a46f04aaca912426a2b1d3/urllib3-2.6.3.tar.gz"
     sha256 "1b62b6884944a57dbe321509ab94fd4d3b307075e0c2eae991ac71ee15ad38ed"
+
+    # Backport fix for OpenSSL 4 until awscli updates urllib3 pin to allow 2.8.0
+    patch do
+      url "https://github.com/urllib3/urllib3/commit/627636551e0e0159996b0f28dd21a60372cc5b10.patch?full_index=1"
+      sha256 "6e5f13b1b60313fbd8a70d0aab58f7c6a413f641ad6fa2e5a3539e3de68bbe27"
+      type :backport
+    end
   end
 
   resource "wcwidth" do
@@ -97,10 +105,14 @@ class Awscli < Formula
     sha256 "4d478375d31bc5395a3c55c40ccdf3354688364cd61c4f6adacaa9215d0b3605"
   end
 
-  # downloads wheels during build
+  # downloads sdists during build for build-system dependencies
   allow_network_access! :build
 
   def install
+    urllib3 = resource("urllib3")
+    odie "Remove urllib3 check as version is now >= 2.8.0!" if urllib3.version >= "2.8.0"
+    odie "Restore urllib3 patch!" if urllib3.patches.empty?
+
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBCRYPTO"] = "1"
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBS"] = "1"
     # Avoid overlinking to aws-c-* indirect dependencies

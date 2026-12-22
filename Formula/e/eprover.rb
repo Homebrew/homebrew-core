@@ -1,25 +1,27 @@
 class Eprover < Formula
   desc "Theorem prover for full first-order logic with equality"
   homepage "https://eprover.org/"
-  url "https://wwwlehre.dhbw-stuttgart.de/~sschulz/WORK/E_DOWNLOAD/V_3.2/E.tgz"
-  sha256 "074c8e5fc3062476341ce790fd15ad8004d322d6b6627844bd2768a8830bd4ae"
+  url "https://wwwlehre.dhbw-stuttgart.de/~sschulz/WORK/E_DOWNLOAD/V_3.5/E.tgz"
+  version "3.5.16"
+  sha256 "d0d0e36716745236ebb0d5f604e18e26b6400b97046ff10c9270299811fd7515"
   license any_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
 
+  # The tarball in each `V_*` minor version directory is replaced by every patch release
   livecheck do
-    url "https://wwwlehre.dhbw-stuttgart.de/~sschulz/WORK/E_DOWNLOAD/"
-    regex(%r{href=.*?V?[._-]?(\d+(?:\.\d+)+)/?["' >]}i)
+    url "https://wwwlehre.dhbw-stuttgart.de/~sschulz/E/Download.html"
+    regex(/\(E v?(\d+(?:\.\d+)+)\) is the latest release/i)
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c01a004aee61d877eecbb457c34217d181e560455e5c70faaaaaecb3d753d59c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "223a449ee66977e8d1dcbb7754ae3abdb46f22fc543ce0649051b720c23a2586"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f690b2f275b3a37b8ab622efae78bfa9170f40cbcf46cb3750efe63d6a471838"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "6fe61cbeabd5935b6f020064ab65bd93b36cf4c69069ec207fdfd29db08026cb"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4211bca5c7075d8a387d3a3f112270bde241a9f7e9621cdf631224d67b21a55f"
-    sha256 cellar: :any_skip_relocation, ventura:       "0bbb0c7af2039115ab05e98ee1b355fe4f33610d1940ad560b824cbcacabf9e5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d8787c5f0cb13c1ca7093aab86bcb2e80e03b321faeacddd0ed325c2f1ab7a55"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9938d476044c8d9a8733cd3e0417f42aecdb488ce719f3c2eabf32d151dbd6ba"
+    manifest_sha256 "ef1e16a8d2dc5b2428527291ae6129e4e0b7760414c96b80acad1803d498ed36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7e286f0aab800e62a44901a7dc6aa5f52663ca78236ab80e6945d7dbfba9c922"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7662b1a9f34946e9f6d9f61453b1279ff102a2652a7b250b963a674f6fa9afea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3fac67bf2fd3781d5e50bf2565fac9314f3fb3e30ccb6fe378c7dbb3046c1979"
+    sha256 cellar: :any,                 arm64_linux:       "849baba512b3b762659866c8ad617a35a7fb787dc315232a4f1d068f73403815"
+    sha256 cellar: :any,                 x86_64_linux:      "14ea88b91bfa13226d61171d26e85c3dc9f48503772c204800d835ec7e964331"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}",

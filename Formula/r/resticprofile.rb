@@ -1,29 +1,35 @@
 class Resticprofile < Formula
   desc "Configuration profiles manager and scheduler for restic backup"
   homepage "https://creativeprojects.github.io/resticprofile/"
-  url "https://github.com/creativeprojects/resticprofile/archive/refs/tags/v0.33.1.tar.gz"
-  sha256 "3b8a26dbc17ac9268108de59ce0fedf831fe5bc8c41f7b36b8341fa9157b8f5a"
+  url "https://github.com/creativeprojects/resticprofile/archive/refs/tags/v0.35.0.tar.gz"
+  sha256 "890e768a98948a85f5f7594a666784159209423f3688bf87b3f9c103b3c735f7"
   license "GPL-3.0-only"
   head "https://github.com/creativeprojects/resticprofile.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f986d017c8ce9414c2f1ad6b1b0c16287decbcd5f923e8bf82d36a9f098cbeb2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "08755807092ca3abb8bef66adb739364686facc2bf82884a9e0d657d7467be7b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "253287995bf155d81c1a21df23eff213f46dce7fdbeb593253f0ed5d5924d42f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a48b32ea01fff0fb9d80f038b201b96ee36b99c43feffc831d4a39b943a22f4b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c7e2912941204582a3c1f6229dda13ab9b5e3d9e7878f78f8b09862f1a454727"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "867d857a556e6e0fc36fcf1aa7eae9257dd70a097248762130787fcfe0647ae7"
+    manifest_sha256 "c781a0ffe7fcc4cfc9c7c25867d758eb050130ba474f1db5c86e647c1c73eaf9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a9a5c3a633b82cb4fac64a5a429d1502931d591c4c918b7ff6cc4415c9e1c83"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "401c1f515dbe0678bafdc1bd94011178fd52f77906678e999f5067da2874eeb4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5d137cd5bc88fff7a8b418d7c30261275c0ee3d54f47b49f5f9cc04f3900103"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "12e40d0dc1a986d3d3e6d633cc1462705f035aba680af56fb3f98eee98ba3d4e"
+    sha256 cellar: :any,                 x86_64_linux:      "403a33da9ea51d519769940597190b6c697e36513bd2b723907e4baca58593bf"
   end
 
   depends_on "go" => :build
   depends_on "restic"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser, tags: "no_self_update")
 
     bash_completion.install "contrib/completion/bash-completion.sh" => "resticprofile"
     fish_completion.install "contrib/completion/fish-completion.fish" => "resticprofile.fish"
-    zsh_completion.install "contrib/completion/zsh-completion.sh" => "_resticprofile"
+    zsh_completion.install "contrib/completion/zsh-completion.zsh" => "_resticprofile"
   end
 
   test do

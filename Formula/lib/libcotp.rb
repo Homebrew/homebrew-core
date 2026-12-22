@@ -1,23 +1,25 @@
 class Libcotp < Formula
   desc "C library that generates TOTP and HOTP"
   homepage "https://github.com/paolostivanin/libcotp"
-  url "https://github.com/paolostivanin/libcotp/archive/refs/tags/v4.2.1.tar.gz"
-  sha256 "5f0cc41049e9fa296c1edf09c6fb0bb6dae588b149d5049adbc41d21aefc1bb1"
+  url "https://github.com/paolostivanin/libcotp/archive/refs/tags/v4.3.0.tar.gz"
+  sha256 "ee727c977a0052ea26b567656068e436549dd4b05655bfc886bccc9adb8080f6"
   license "Apache-2.0"
   head "https://github.com/paolostivanin/libcotp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "89aaa0b61256652958c90a61f3f82c59a7fb6f5afa32364b59c1093308467f7f"
-    sha256 cellar: :any, arm64_sequoia: "069635228f8a0182050038461b51ad26949391ef6bae57e0fd304b83e7e1f661"
-    sha256 cellar: :any, arm64_sonoma:  "0e9bb7e9d5b67337df2bfd7e7f618f506b383d87112ced2e9a3a678e2a9b5683"
-    sha256 cellar: :any, sonoma:        "6dac76c234edfd66e5b6f5a5e5880420f017ce5af6e6c0991c66b399575350d0"
-    sha256 cellar: :any, arm64_linux:   "b4fd5d204436162d64a817f4fe258cf44a6397bf0e2eb27ee89d9027ed76be6b"
-    sha256 cellar: :any, x86_64_linux:  "81790c9183e22d2fb1f2c38ae40d8b3543fc14a1ece83c06556f108c9061e47f"
+    manifest_sha256 "bc0bddbf7eded887716de919c2bda01385e164990dfd2bf624968d5849c2e9bb"
+    sha256 cellar: :any, arm64_golden_gate: "28dc9b5390ac00148cfdffc55750dbd449cbcc78479b5f28ebfe334844a89d4c"
+    sha256 cellar: :any, arm64_tahoe:       "9d6e43e0ba19f2a2381fd23b6a14cd8a4e31213d8e2c6d851699706fea94a70b"
+    sha256 cellar: :any, arm64_sequoia:     "13fd4fb9055a41d7b5a3abeada1562166b6e6ffcf875069e0d6a289f8400c328"
+    sha256 cellar: :any, arm64_linux:       "1ceb3af2d06ef5226accabd35806fc685031152d69216bc20629dfcdfee1f606"
+    sha256 cellar: :any, x86_64_linux:      "280bace85fa38ba958888ff63e76e958b6ef9345244031413d1510ed504969bd"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libgcrypt"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

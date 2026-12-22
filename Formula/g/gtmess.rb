@@ -7,19 +7,13 @@ class Gtmess < Formula
   revision 2
 
   bottle do
-    rebuild 1
-    sha256                               arm64_tahoe:    "032661770161ac72df852e094fc8e45548d91740ff5f462563941972e31d374f"
-    sha256                               arm64_sequoia:  "89e1ecfa7ac4a5fe6aeefeb3596be4602112e32ca6bd2a6de51da26abaaad0f5"
-    sha256                               arm64_sonoma:   "2a4138a4ba629449a00d75128520da749d92a1baeb648a14d765072722a81765"
-    sha256                               arm64_ventura:  "b900139985694c245c0211f9fea3ccdaa14fbde5094d7201bccb51029fd9ce41"
-    sha256                               arm64_monterey: "19e8f974e8f84874a9d06a195d5a45b8c2d881689f767706eec5692589a6af4c"
-    sha256                               arm64_big_sur:  "a0b6c3219910c5014fb968fad3d3cf06694f5f2fc173b615df3d04e8e8b5e93d"
-    sha256                               sonoma:         "fb98cc013a64f99d2d603c825d8a819f4e65d0605cfbb635eaaaabb13ae585df"
-    sha256                               ventura:        "4ede269a5b42a857aa94e09d68eb889de5a15a190145efd09fb07b907971b4c7"
-    sha256                               monterey:       "ff05dfd808dd3c468e004dfa944117208e9f44bfe542bd45cbaa851f8981e04a"
-    sha256                               big_sur:        "28119023b99b93091412443d9ca881c06cd120b97f60719bf3705680d8c2eb39"
-    sha256                               arm64_linux:    "9a4e59aeaeb6da7270ae2ccf566297007dd7710da2f13440089a7e6edbfdb163"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "ae09e63f26ccef723a73cf04f5dc36ba60ab1588b558d15b5e248132d7d88eea"
+    rebuild 2
+    manifest_sha256 "d85d528ab8fcc44179fd762d74160e4afb0ed1da59459cf592f4ea77d188c553"
+    sha256               arm64_golden_gate: "c6d0bdc523f6f346283161551179074e1e9189eb636ee76e5f9ed0806ef1e35e"
+    sha256               arm64_tahoe:       "f1c4a256b74ceb1dc3de6e6bacf62639872a48d5ece557945193398b443ace33"
+    sha256               arm64_sequoia:     "d64191c76570b2cf0b0b9326717c850334d917e7f4fae3523353cd96996d3956"
+    sha256               arm64_linux:       "58b93d7529dcd3393909e80ecc60cf4cb7a4fa7b55b520a8b78136eab5530855"
+    sha256 cellar: :any, x86_64_linux:      "42eca8ca77ad9c4ee59c164c415667499faca23bb2f3b9f588b78d1ab170918f"
   end
 
   head do
@@ -30,16 +24,19 @@ class Gtmess < Formula
     depends_on "libtool" => :build
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     # Workaround for newer Clang
     ENV.append_to_cflags "-Wno-implicit-int" if DevelopmentTools.clang_build_version >= 1403
 
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
-    system "./configure", "--with-ssl=#{formula_opt_prefix("openssl@3")}", *std_configure_args
+    openssl_prefix = dep("openssl").opt_prefix
+    system "./configure", "--with-ssl=#{openssl_prefix}", *std_configure_args
     system "make", "install"
   end
 

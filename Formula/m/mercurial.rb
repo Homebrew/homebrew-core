@@ -3,8 +3,8 @@
 class Mercurial < Formula
   desc "Scalable distributed version control system"
   homepage "https://mercurial-scm.org/"
-  url "https://www.mercurial-scm.org/release/mercurial-7.2.4.tar.gz"
-  sha256 "85839e0f39e6cb893a88932aa36ef661759f3c5c5de4551ad26bd9df53cb71a2"
+  url "https://www.mercurial-scm.org/release/mercurial-7.2.6.tar.gz"
+  sha256 "925cae0dda1a97406ef999e53c92a1d18ef375add42e2d35415bf48115a31799"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -14,17 +14,17 @@ class Mercurial < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "7f52a7affab2e09b5ec08bbafa6d6a4ebc1cf2b37e2b98c90ce686264744bbe7"
-    sha256 arm64_sequoia: "ffd20e262451e1862f127f8e75d648ecda78bb6589f2b354d559d9df84aa3822"
-    sha256 arm64_sonoma:  "f3f855fe4266ebe8b38c83d5d70fd345997fae94ecef8bf6ffc72bc1bea2dee1"
-    sha256 tahoe:         "c7b9d6bfc7ab3058a5bfb785d4adabd3b8f7f54727d948e799d2c3c9382b8bb7"
-    sha256 sequoia:       "cafcc38e97898eb6e59f55687243975cb4a87f92c961b72a5ab43ae1c35a7a4c"
-    sha256 sonoma:        "84332e34f88fe9c9e6145e6481b5d6b040ba6145c20f467f546c6eed7bad97bc"
-    sha256 arm64_linux:   "a092320a52ba91f68c03739001c8e839ada479e160d089bf910d15feded01832"
-    sha256 x86_64_linux:  "d10aabdfebac0890ed4a50783eaea66569f09b0a0519de3ef4f4c2efdff5f859"
+    manifest_sha256 "8606019bf521b44eac7637e680303c0717c9421e930633cc8818c2c4be2583e8"
+    sha256 arm64_golden_gate: "340a403c6f3565f55e4aa66bc3ffa2168e3eebdb302658d824931b3dff148deb"
+    sha256 arm64_tahoe:       "a0be301fbd844b7b21bf2708a26df58ddd4b71e60577fb6cc2c6d7be71e1dc92"
+    sha256 arm64_sequoia:     "d785fc477be2744916fa144b7062160cb432b0a5b098a0cc30e0900abd9b4ba5"
+    sha256 arm64_linux:       "d120e887b7e2de18324c4211624c7a2477f757977b26a10b3d1ce3de1791faaf"
+    sha256 x86_64_linux:      "d6eb02d35bb8261964b836009bc49cee83a722e776455f6d39dcf6283e57093f"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."

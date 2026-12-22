@@ -3,23 +3,23 @@ class YleDl < Formula
 
   desc "Download Yle videos from the command-line"
   homepage "https://aajanki.github.io/yle-dl/index-en.html"
-  url "https://files.pythonhosted.org/packages/43/44/6cfc893c159050df7f79a8c48b306f195ca3aa5f1106ea389ec3e3015400/yle_dl-20260716.tar.gz"
-  sha256 "d40f494a95be954e1c47f762cac697e06de54ee36c3334277817ac63b09870d0"
+  url "https://files.pythonhosted.org/packages/03/7b/a8bb4db61ec4736c2f09397382090601c160eaff766f743a0d9ce8fd1ac6/yle_dl-20261106.tar.gz"
+  sha256 "924f0e49650f47d6753d819bd10fc7dd8fef8ae7019bbaafdbc3a59087db2797"
   license "GPL-3.0-or-later"
   head "https://github.com/aajanki/yle-dl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6cf7ff443030f4cc8f980a7694bb69c152c22f02034d64cc20dc063e641d2bcb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "21e1a16baa5311620b03a7f5261bff0daff0d6750450b70c069ae592a35a2854"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "718b44edb9f41c711851be2fc1c9e4175ce95598ea0d6834a412b5acec9b6d2d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ea8c81ca953437a47e9b5985ad4034cb3dfaed2257763d8bdb21421a2faf3ae7"
-    sha256 cellar: :any,                 arm64_linux:   "ca75eff86ebf06d1e9a70a404195312daa8d7e152f78c30610578d71b225fd10"
-    sha256 cellar: :any,                 x86_64_linux:  "cded839dad03050899cda712b71162c1e39f5b3554ba2f4e289f5bbd0b507296"
+    manifest_sha256 "153bfc69bb597252e1dde9274b0de1b1605c06b7733af1aa08c7ee3284630cb8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab17ae57276fea4d29a63d453782fd26424faaf2df3e1bb4f639960ba3c3676a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f90361493db7e557df2b7fda5c0130c7bf70b51d63ce2d563cb6f589b1cbb941"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39826de4e80cf4e904d0ec454d0ff42089f4540d9c7c444a7ce794101ec14c95"
+    sha256 cellar: :any,                 arm64_linux:       "64da696c6ea518a5786e9cd463e65fa6abba3f108373a4819cff101e5b6e0373"
+    sha256 cellar: :any,                 x86_64_linux:      "ca748de0b6c2250ecf7baaacf72deb89646bbafd30983bbb46e21c026d97e5f7"
   end
 
   depends_on "certifi"
   depends_on "ffmpeg"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "rtmpdump"
 
   uses_from_macos "libxml2", since: :ventura
@@ -28,23 +28,23 @@ class YleDl < Formula
   pypi_packages exclude_packages: "certifi"
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/bd/2a/23f34ec9d04624958e137efdc394888716353190e75f25dd22c7a2c7a8aa/charset_normalizer-3.4.9.tar.gz"
-    sha256 "673611bbd43f0810bec0b0f028ddeaaa501190339cac411f347ac76917c3ae7b"
+    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
+    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
   end
 
   resource "configargparse" do
-    url "https://files.pythonhosted.org/packages/3f/0b/30328302903c55218ffc5199646d0e9d28348ff26c02ba77b2ffc58d294a/configargparse-1.7.5.tar.gz"
-    sha256 "e3f9a7bb6be34d66b2e3c4a2f58e3045f8dfae47b0dc039f87bcfaa0f193fb0f"
+    url "https://files.pythonhosted.org/packages/bc/d9/c591a80cf3335de7820c6762f8ee9298a43da5319803d319e16657b6fdf2/configargparse-1.9.0.tar.gz"
+    sha256 "48d9c22affe4ac419b4dd0691fa929d759e1f99574be41826785f2dbf3da63a5"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/cd/63/9496c57188a2ee585e0f1db071d75089a11e98aa86eb99d9d7618fc1edce/idna-3.18.tar.gz"
-    sha256 "ffb385a7e039654cef1ab9ef32c6fafe283c0c0467bba1d9029738ce4a14a848"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/05/3b/aab6728cae887456f409b4d75e8a01856e4f04bd510de38052a47768b680/lxml-6.1.1.tar.gz"
-    sha256 "ba96ae44888e0185281e937633a743ea90d5a196c6000f82565ebb0580012d40"
+    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
+    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
   end
 
   resource "pysocks" do
@@ -58,9 +58,11 @@ class YleDl < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  deny_network_access! :postinstall
 
   def install
     virtualenv_install_with_resources

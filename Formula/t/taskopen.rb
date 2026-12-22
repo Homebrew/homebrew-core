@@ -27,16 +27,24 @@ class Taskopen < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9da42ed8caf399acc74ddd682209d6673a47eed66c23172fa9856882554113de"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "38746ec6070116946d4d63fffceebd884df4db71e8092958d0197356ae693ea8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "edf50c36fb82f0096fba1700cf00c68f27a6da173fa49a2c09e7935c7e60ad5b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "078950525ce9f618c1a98b4e552e73417ad094500be2494e4061a3c2d1474bb6"
-    sha256 cellar: :any,                 arm64_linux:   "82fee5c6862258f84333118f2916ad4dee8b3ab4449f8f2f96f101486c71d260"
-    sha256 cellar: :any,                 x86_64_linux:  "f1150a5b56acd30150070169ca2a96ac3f41caf9d5b2cdb39b311d02aa5202a9"
+    manifest_sha256 "5125cbf3307c5f2702f46283e28bf2d96d118b15e54c14eccaa05fd3667b731c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0ac50d2818d5d2d5b467e793014f2ef3381a6145cba60297b7c544f872a3b4f8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9da42ed8caf399acc74ddd682209d6673a47eed66c23172fa9856882554113de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "38746ec6070116946d4d63fffceebd884df4db71e8092958d0197356ae693ea8"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "edf50c36fb82f0096fba1700cf00c68f27a6da173fa49a2c09e7935c7e60ad5b"
+    sha256 cellar: :any_skip_relocation, sonoma:            "078950525ce9f618c1a98b4e552e73417ad094500be2494e4061a3c2d1474bb6"
+    sha256 cellar: :any,                 arm64_linux:       "82fee5c6862258f84333118f2916ad4dee8b3ab4449f8f2f96f101486c71d260"
+    sha256 cellar: :any,                 x86_64_linux:      "f1150a5b56acd30150070169ca2a96ac3f41caf9d5b2cdb39b311d02aa5202a9"
   end
 
   depends_on "nim" => :build
   depends_on "task"
+
+  deny_network_access!
+
+  def fetch
+    system "nimble", "install", "--depsOnly"
+  end
 
   def install
     # Workaround for https://codeberg.org/jschlatow/taskopen/issues/180

@@ -20,12 +20,14 @@ class Luacheck < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "47abd7b613466d911acb17b8e58f503620b85ede27555aa5dd7961e98d7d3bdf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1307faab569321d52282f0d80841f030c52f097545489d3e538229a5cc605883"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5dea250ce1ef474d4d52aef628332f449a53eb0d10aeb1b171796ef545143573"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5710f2c553d6237cc5607e1c2780c285467ffc7ed9c2fc990db12e8d96b32abc"
-    sha256 cellar: :any,                 arm64_linux:   "80288fccea7a08ee549c0a332a049b92de291440b905dea4a7d1251abd730b2e"
-    sha256 cellar: :any,                 x86_64_linux:  "de5fe88d34b1e15e80798657677acc59e22f2d39a6a4a263c60fe8a215cffa8e"
+    manifest_sha256 "f09c43e6ea6d3cc5520dea72a1b8cbc7bd89a23abcb958a2071ce44d87d79009"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c5410e4267e366bbe80e8c4c283b87e9b60943ef8b5df50afa459da4e30120f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47abd7b613466d911acb17b8e58f503620b85ede27555aa5dd7961e98d7d3bdf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1307faab569321d52282f0d80841f030c52f097545489d3e538229a5cc605883"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "5dea250ce1ef474d4d52aef628332f449a53eb0d10aeb1b171796ef545143573"
+    sha256 cellar: :any_skip_relocation, sonoma:            "5710f2c553d6237cc5607e1c2780c285467ffc7ed9c2fc990db12e8d96b32abc"
+    sha256 cellar: :any,                 arm64_linux:       "80288fccea7a08ee549c0a332a049b92de291440b905dea4a7d1251abd730b2e"
+    sha256 cellar: :any,                 x86_64_linux:      "de5fe88d34b1e15e80798657677acc59e22f2d39a6a4a263c60fe8a215cffa8e"
   end
 
   depends_on "luarocks" => :build

@@ -1,20 +1,33 @@
 class Keploy < Formula
   desc "Testing Toolkit creates test-cases and data mocks from API calls, DB queries"
   homepage "https://keploy.io"
-  url "https://github.com/keploy/keploy/archive/refs/tags/v3.6.49.tar.gz"
-  sha256 "fd26c6cd5a0ca28afa27f8e3b833665a4c75b8b77941790a2110150b07d0f69d"
+  url "https://github.com/keploy/keploy/archive/refs/tags/v3.8.6.tar.gz"
+  sha256 "bd3cd072e1a4ca6175346504fc7806ca08875861f75e1782bba7410267c1c8fb"
   license "Apache-2.0"
   head "https://github.com/keploy/keploy.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    throttle days: 1
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "837a69ee59771b528eba55f71d3691690d18b7104cc37a9356e257ed208853df"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "837a69ee59771b528eba55f71d3691690d18b7104cc37a9356e257ed208853df"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "837a69ee59771b528eba55f71d3691690d18b7104cc37a9356e257ed208853df"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4b2c7ca31fc014859196f27b0feaebe7055e45a534e470206312160a355b4d91"
-    sha256 cellar: :any,                 x86_64_linux:  "86d8d9232b43ad7ca710c7cde85da97d74b08ec9b0df005d7153d6e3ebc16782"
+    manifest_sha256 "7b93af361a5dfcaa1fb67d2dd0fd7d175025d91a99eb58255f516d04f20b1923"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "611debaf9f2d75ae4b439bed806a065be781705bdc5ced51ced0d243fa35c4c9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "611debaf9f2d75ae4b439bed806a065be781705bdc5ced51ced0d243fa35c4c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "611debaf9f2d75ae4b439bed806a065be781705bdc5ced51ced0d243fa35c4c9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f3c320a19c8ff5294bbb6919e666f00e40691f9121822d06be8ffb542fcb1221"
+    sha256 cellar: :any,                 x86_64_linux:      "90bcfffcd1a384c8f66b075a0e09893fad86996230b207c65cf4f7c578585ca5"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

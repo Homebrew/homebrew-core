@@ -1,8 +1,8 @@
 class LibpqAT16 < Formula
   desc "Postgres C API library"
   homepage "https://www.postgresql.org/docs/16/libpq.html"
-  url "https://ftp.postgresql.org/pub/source/v16.15/postgresql-16.15.tar.bz2"
-  sha256 "c1575341fa7bd40f5274ea465b34390f4dc64cdd0770af327005caaeb9f6b7ed"
+  url "https://ftp.postgresql.org/pub/source/v16.16/postgresql-16.16.tar.bz2"
+  sha256 "9d5cd8633043b75740d5d59749c6b7365e6aeb53c47098b1a5e80bb18f87881a"
   license "PostgreSQL"
 
   livecheck do
@@ -11,12 +11,12 @@ class LibpqAT16 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "40aef818b1edf5183e57430f991e351a4fc7144daf80a4ea4158ea1cb72ec732"
-    sha256 arm64_sequoia: "293a98bbe2a3e7e0cbad9b8697527a8f2a3b6405bf22965a72252c76b3f62e60"
-    sha256 arm64_sonoma:  "8cfef349fef864b677d5766d79a5790184ca8d6f482977e4c3ce3d4f1b687d41"
-    sha256 sonoma:        "2a0796c5eea99b04eb190cd17fb1d9749f1dbcb2b3a2f4433396d65f8b85c77f"
-    sha256 arm64_linux:   "a02949aa19aad9e8bfa44a338ffc93b038cbf72b2fbe3040bf76e5683ecbb2a6"
-    sha256 x86_64_linux:  "b029d8467f74dfaab7f72d8f76a3f72038e43afd807c8ec366fe587312392902"
+    manifest_sha256 "e332bc3454d50dab568d9a8534b2f16f4343231c81425ed98039a96745116b72"
+    sha256 arm64_golden_gate: "60bfdfdb73888a46c590bb863ff078fdebdf62cc63316267688d3c55f0531425"
+    sha256 arm64_tahoe:       "e6ceb424a15eae8a54b3969cd649465ab5ec933921dbfb304eb6c79bcfe2446f"
+    sha256 arm64_sequoia:     "aa7204411a5920ec9e2d0496afa7f26b05467470e2f9133b31c6c19019e81d4f"
+    sha256 arm64_linux:       "956eb30605049c7c8c5becc95015eaacd94938810d062cacc5fa21cbed0962cc"
+    sha256 x86_64_linux:      "445083bc44249cea7f13891fe26d30a2b7b90e686682a7e43845c43fb1fc46f2"
   end
 
   keg_only :versioned_formula
@@ -26,16 +26,18 @@ class LibpqAT16 < Formula
   disable! date: "2029-11-09", because: :unmaintained, replacement_formula: "libpq"
 
   depends_on "pkgconf" => :build
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   # GSSAPI provided by Kerberos.framework crashes when forked.
   # See https://github.com/Homebrew/homebrew-core/issues/47494.
   depends_on "krb5"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "readline"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     ENV.runtime_cpu_detection

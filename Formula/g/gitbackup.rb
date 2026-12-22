@@ -7,15 +7,23 @@ class Gitbackup < Formula
   head "https://github.com/amitsaha/gitbackup.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "10cd40fec14b449158896a82ded36a16654218713d9fd2842e6dac83cf5d6826"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "10cd40fec14b449158896a82ded36a16654218713d9fd2842e6dac83cf5d6826"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "10cd40fec14b449158896a82ded36a16654218713d9fd2842e6dac83cf5d6826"
-    sha256 cellar: :any_skip_relocation, sonoma:        "04d0890e0ddf5e10bf1bcf0b92438fb3fd1fd8babc811a8042fb65607a475772"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c8a3d749c5fa1031d0317f3479665baff492c60b50db388cd68aded2c214c68a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4f1afcb9846e80ec64754ed7ecd89e58d840837d156aff616d870b5d0fa24895"
+    manifest_sha256 "2981567f3be3c11614b8a1f506481912620b13a99e502987d2385b1aee6d6ba0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ade149980ca0bf6097fc83fea6d87a53632cf483dd906026a8094e2f78312922"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10cd40fec14b449158896a82ded36a16654218713d9fd2842e6dac83cf5d6826"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10cd40fec14b449158896a82ded36a16654218713d9fd2842e6dac83cf5d6826"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "10cd40fec14b449158896a82ded36a16654218713d9fd2842e6dac83cf5d6826"
+    sha256 cellar: :any_skip_relocation, sonoma:            "04d0890e0ddf5e10bf1bcf0b92438fb3fd1fd8babc811a8042fb65607a475772"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c8a3d749c5fa1031d0317f3479665baff492c60b50db388cd68aded2c214c68a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4f1afcb9846e80ec64754ed7ecd89e58d840837d156aff616d870b5d0fa24895"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"

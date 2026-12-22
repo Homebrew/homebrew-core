@@ -11,16 +11,19 @@ class Minicom < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "a7ccffde0108b847384bfd1b59b65de15b2fa0038243b4b89929469f9d8e3a31"
-    sha256 arm64_sequoia: "c1046b7a4d8540dded35f2d6c758132ca368ff643ace8a43830c93933dde4211"
-    sha256 arm64_sonoma:  "40e8ee3f381fd2f7d947d3d225d90a3ae7ad8d57da02a62f17e982c027594ebb"
-    sha256 sonoma:        "87c70d667abc34630459c7f77fcb4ccbaf6999c99a0bf41b2c8c64e3fe9cefa2"
-    sha256 arm64_linux:   "a0e36a528830ec4e3c82e15d2e33c73cfc58aaf6f4ece7bfe6994f31e48c43dd"
-    sha256 x86_64_linux:  "7d3b7a1bfe3f23bc11c7b8b437d0673b6b86363e9c92b39ae5ccfadf164a9737"
+    manifest_sha256 "75b7021231435dcff2082d887f1580a80d006c6a2609e37dce45851c9fb9d0b2"
+    sha256 arm64_golden_gate: "7ee73d67640f0ac057430a14dc4e90419aeda0f4919e474f4d2cba5c89f8278e"
+    sha256 arm64_tahoe:       "a7ccffde0108b847384bfd1b59b65de15b2fa0038243b4b89929469f9d8e3a31"
+    sha256 arm64_sequoia:     "c1046b7a4d8540dded35f2d6c758132ca368ff643ace8a43830c93933dde4211"
+    sha256 arm64_sonoma:      "40e8ee3f381fd2f7d947d3d225d90a3ae7ad8d57da02a62f17e982c027594ebb"
+    sha256 sonoma:            "87c70d667abc34630459c7f77fcb4ccbaf6999c99a0bf41b2c8c64e3fe9cefa2"
+    sha256 arm64_linux:       "a0e36a528830ec4e3c82e15d2e33c73cfc58aaf6f4ece7bfe6994f31e48c43dd"
+    sha256 x86_64_linux:      "7d3b7a1bfe3f23bc11c7b8b437d0673b6b86363e9c92b39ae5ccfadf164a9737"
   end
 
   head do
     url "https://salsa.debian.org/minicom-team/minicom.git", branch: "master"
+
     depends_on "autoconf" => :build
     depends_on "automake" => :build
   end
@@ -28,6 +31,8 @@ class Minicom < Formula
   depends_on "pkgconf" => :build
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     # There is a silly bug in the Makefile where it forgets to link to iconv. Workaround below.

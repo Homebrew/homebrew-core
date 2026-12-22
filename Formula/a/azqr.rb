@@ -3,21 +3,27 @@ class Azqr < Formula
   homepage "https://azure.github.io/azqr/"
   # pull from git tag to get submodules
   url "https://github.com/Azure/azqr.git",
-      tag:      "v.4.0.1",
-      revision: "ffda262cbccc33bf4f472c07f81758839b165b1a"
+      tag:      "v.4.4.0",
+      revision: "7d82ad28005afc4a50dec443c9f32f74974bd818"
   license "MIT"
   head "https://github.com/Azure/azqr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1fbe65add3e6c2b5be38f03fc441fbf8137f1b71e184b93aec538d2be8009950"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1fbe65add3e6c2b5be38f03fc441fbf8137f1b71e184b93aec538d2be8009950"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1fbe65add3e6c2b5be38f03fc441fbf8137f1b71e184b93aec538d2be8009950"
-    sha256 cellar: :any_skip_relocation, sonoma:        "14069091723514b725a38a12762e9e9786d09b2fb7424bf45f8b2899087460b1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f199bd173534d0dc07c71af6283b3b86b53de7bcd075286164eebe3d4f6f5129"
-    sha256 cellar: :any,                 x86_64_linux:  "bcb747d0c874f7e6a903c7067b9835d04a27282ae62c34b5081a429260b37776"
+    manifest_sha256 "9c87a5ffce8c8c624d97953e9007cc8e6ceee0491fe9c86425a1859e403956ed"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf81546185f86b130271128bb858431a630b14d082a34f7cc48f46335fcbc9cf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf81546185f86b130271128bb858431a630b14d082a34f7cc48f46335fcbc9cf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf81546185f86b130271128bb858431a630b14d082a34f7cc48f46335fcbc9cf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "499bb60d5e1999ee0d81d42e1eef6d911ed7f3ca848f12a5feca35e2fa8dd745"
+    sha256 cellar: :any,                 x86_64_linux:      "8a3e0e0aee6c68a29483a4f77a2bfc6fe6a1236bbe0143698ae65a1e9b6f18c7"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/Azure/azqr/cmd/azqr/commands.version=#{version}]

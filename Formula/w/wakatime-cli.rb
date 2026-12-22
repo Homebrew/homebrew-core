@@ -2,20 +2,27 @@ class WakatimeCli < Formula
   desc "Command-line interface to the WakaTime api"
   homepage "https://wakatime.com/"
   url "https://github.com/wakatime/wakatime-cli.git",
-      tag:      "v2.26.0",
-      revision: "2c50d2df62302951d107c669a811f35fb8af1e91"
+      tag:      "v2.28.5",
+      revision: "a1e72ec8bf42f034949be29e826982d8ff775b58"
   license "BSD-3-Clause"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "71227a9753c1f121bd0eadba35fa367fc6ae20f2dbad6bf6ca6f855e6b1f17d0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "71227a9753c1f121bd0eadba35fa367fc6ae20f2dbad6bf6ca6f855e6b1f17d0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "71227a9753c1f121bd0eadba35fa367fc6ae20f2dbad6bf6ca6f855e6b1f17d0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "95d963ff055c13889b87570599083fb1149eab978207d76df159651dea62fe1d"
-    sha256 cellar: :any,                 x86_64_linux:  "b5fc7c69fd263bcd0a81fb739c5ed35764ecbc063cc10e526c45e5ff8734a9d4"
+    manifest_sha256 "fc73c811b9580db1930ebdeecf11d2d8242e5e29608ada80e1f023e04ca5132e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4294e435996cdd12a65b596aec96a4d7a0e22d30a0d32dfe77ccba2a2c03161c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4294e435996cdd12a65b596aec96a4d7a0e22d30a0d32dfe77ccba2a2c03161c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4294e435996cdd12a65b596aec96a4d7a0e22d30a0d32dfe77ccba2a2c03161c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "aea59a2e939d9f0cef78cdbc906cb2b7168e5f030d0b6e284cfe055dc4bc424e"
+    sha256 cellar: :any,                 x86_64_linux:      "71808eb5c69c4781acfb2ddd5a1d11fbb80c74a6aa10f3dde905ff02d720d33b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     arch = Hardware::CPU.intel? ? "amd64" : Hardware::CPU.arch.to_s

@@ -1,20 +1,26 @@
 class Pint < Formula
   desc "Prometheus rule linter/validator"
   homepage "https://cloudflare.github.io/pint/"
-  url "https://github.com/cloudflare/pint/archive/refs/tags/v0.87.0.tar.gz"
-  sha256 "ec1cfe7e458d61bce0efe8e11c65c137be933d64c7a857e6134ce1af70478c2f"
+  url "https://github.com/cloudflare/pint/archive/refs/tags/v0.91.0.tar.gz"
+  sha256 "50de4cdce4d1890bc9c5342220f428e2f3768fe5195060fc13a164e4f721d64b"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0fdb289960b0fba196a9854313acfa1cdd92fdd0528114669c5a8cbecd199e16"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bba91c91f82a3be20568600b42e851131f5109146c2ce200f40cc57397624d05"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f92f20f354ec3578691c63534b38ac55f295ca9e55f9000e1190d9c778cbf4e0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "96f73d7260dcac560acc01b7b569406a7ed39195d5cb2106ee9bf4c0b96a0bb3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6567b8038131bb0a0edf84693cee4277b85462a88cc73a5e3632c470d32c6501"
-    sha256 cellar: :any,                 x86_64_linux:  "fe3a2791e29da24a6d8d70f22bea2b868bed39eb0550005ca60dd5c1472e6457"
+    manifest_sha256 "cb29bf16a82f33e320a1b7022159f17f212f2136526c663f8c40383424d8b387"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6793dfcab2116738138a252e64f12a7b313860e956f899cb2d93b0f34b483169"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4c39cb4c4e4c0876def7942f2029043500b39573d6357ca86b2a4c5901f3457"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b10877a7aaf56c388efeb738f20b1edc600161de0e333bd370b7641a0e9413ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "232d5d25f47095893fbdd90bd1badda08511efef1ec380540e38723f9acaa6f9"
+    sha256 cellar: :any,                 x86_64_linux:      "903d31c4e039f8a8ae8f686bbc221bedca7959c394f1185ba886ea87b1461cf9"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/pint"

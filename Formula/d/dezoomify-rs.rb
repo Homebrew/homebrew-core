@@ -15,19 +15,30 @@ class DezoomifyRs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4278295b02ab9bb9238647062c80d212d5ac7dca1ef11c6b58a202e2d13f272e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d56ffe89a721d957109b8584323b5776a3cc09d69bc66ee6ff3cca84e43f64a8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1c98b45e9728f62fa83f361e2d45ab574585ef4143c2da5a47698b573e9f1228"
-    sha256 cellar: :any,                 arm64_linux:   "72782237b0bdfa2759b02f8e7367d54b2f9c0f5f22b3bfb5e03e9f8f412859f1"
-    sha256 cellar: :any,                 x86_64_linux:  "7c5e8aab13824ebf5de540e3e09b11355eee779f28c9454171cf6e828766ccdd"
+    rebuild 1
+    manifest_sha256 "99d54153134e67dce7050e2734209f3b1a43b6c95b04b04026d705a26f9693e3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "179f2ed66371b6ff9cb9ce85d486da8fea363df71a27d579d423f2bec5923667"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "12d4c54639a279ddecce1ee261cf5332a6ab5502c05732d18e8de29d28ca7be6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5440984a1efd75c6d8055918470d46ebc4974c6263ca661fd1ccf7fab66662d"
+    sha256 cellar: :any,                 arm64_linux:       "af7f8fa647d4f69dda36180b8f61c55f87127b8f32549c711a4d22a09781f5ed"
+    sha256 cellar: :any,                 x86_64_linux:      "a8944cd48ae08c98eed6b573046448fca162138eb57178726ba6755b844d19c3"
   end
+
+  deprecate! date: "2026-11-22", because: :repo_archived, replacement_formula: "dezoomify-cli"
+  disable! date: "2027-11-22", because: :repo_archived, replacement_formula: "dezoomify-cli"
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "imagemagick" => :test
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

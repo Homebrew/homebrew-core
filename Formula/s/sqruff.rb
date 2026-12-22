@@ -1,21 +1,27 @@
 class Sqruff < Formula
   desc "Fast SQL formatter/linter"
   homepage "https://github.com/quarylabs/sqruff"
-  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.40.0.tar.gz"
-  sha256 "80bcfff3b0f4cf32c715ccfd129b006e729e1d5d7cbcdcd87118db51cd9e52ba"
+  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.45.0.tar.gz"
+  sha256 "d29ca7297214b937a8b0722b5236aef19d46a296876c61bbfd91daad32641e34"
   license "Apache-2.0"
   head "https://github.com/quarylabs/sqruff.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "14d04d2e599fc7402d308450b4021a430c1585feaa28be6c0844238826dd2dfb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f43f58c9d29537b464c116aafccd62d99e50d5698d0bdba9264c47ebb4ac3877"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6ac792f5ae6d9ed836ea88680df676ea9ee767a44a050ca57aa96b5db3f726dc"
-    sha256 cellar: :any_skip_relocation, sonoma:        "724f24b7858cd79ac1f04a22513359468d9f9784f75f9b811d799de71efae2e4"
-    sha256 cellar: :any,                 arm64_linux:   "253437a39de9af104ffba3a4b2622950090fbc1cfb5312206396ec87c711480a"
-    sha256 cellar: :any,                 x86_64_linux:  "5ea4617191f8593fe4a75d1533b8363a614ded71e4c735e98e10cca0bdc6de1f"
+    manifest_sha256 "88351b35ba193ba4dd85603e5296ecde6fe72bc63beeaa411010cddc6ae8e927"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b778ce29e4b1291df552b8ffb5968ee9eee530d3aacb75c45d3427c2eb48aa6c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cfcfdd4b28aa18fcd159bd60eed81aaea4e70a12eb92d910bee16b965a97b88"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ecbdbaa474e2276788bd8d90c9b668a4e4e32e9e25456c7ac75c475bf73e27b"
+    sha256 cellar: :any,                 arm64_linux:       "9853495d653562ef200b71ae02af5fc01f24aa0dc99f601e92934e142b612b53"
+    sha256 cellar: :any,                 x86_64_linux:      "5b7906678e3a867fed237d5816f8a2f1400526d91a70b947816dd10309eb1928"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", "--bin", "sqruff", *std_cargo_args(path: "crates/cli")
@@ -24,7 +30,7 @@ class Sqruff < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/sqruff --version")
 
-    assert_match "AL01:	[aliasing.table]", shell_output("#{bin}/sqruff rules")
+    assert_match "AL01: [aliasing.table]", shell_output("#{bin}/sqruff rules")
 
     (testpath/"test.sql").write <<~SQL
       SELECT * FROM user JOIN order ON user.id = order.user_id;

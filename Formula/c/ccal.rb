@@ -7,6 +7,7 @@ class Ccal < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "4100f416f8c326f47c2b07678a7907a70109779880b68a040344d2bb7ada2f55"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "886e52e30ce5de3a7be8fecca2367e09629a0832f48d286d61b122e77fc98f95"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "514253e54ddbf113dd2bfbb6c18e70d7640e05a7fad9f5a833f4d62a582e571e"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "9e29b7227b250b957eef3c4ad4f111147c20d81d511fbbdcd0940ae3eed77671"
@@ -22,8 +23,8 @@ class Ccal < Formula
   end
 
   # Upstream homepage is gone
-  deprecate! date: "2026-06-22", because: :repo_removed
-  disable! date: "2027-06-22", because: :repo_removed
+  deprecate! date: "2026-06-22", because: :does_not_build
+  disable! date: "2026-12-22", because: :does_not_build
 
   def install
     system "make", "-e", "BINDIR=#{bin}", "install"

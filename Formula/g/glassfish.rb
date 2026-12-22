@@ -1,9 +1,9 @@
 class Glassfish < Formula
   desc "Java EE application server"
   homepage "https://glassfish.org/"
-  url "https://download.eclipse.org/ee4j/glassfish/glassfish-8.0.4.zip"
-  mirror "https://github.com/eclipse-ee4j/glassfish/releases/download/8.0.4/glassfish-8.0.4.zip"
-  sha256 "2412176ccb3e773a95472318cbd519b67c093bc1a75d4f374238b0e54397d364"
+  url "https://download.eclipse.org/ee4j/glassfish/glassfish-8.0.5.zip"
+  mirror "https://github.com/eclipse-ee4j/glassfish/releases/download/8.0.5/glassfish-8.0.5.zip"
+  sha256 "19a948687603935766fbfdc24b7a67d0e6a7516dcde63cfab0b18891c45e1584"
   license "EPL-2.0"
 
   livecheck do
@@ -12,12 +12,15 @@ class Glassfish < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "b50d9f9eeb515b1d61c4db98736d1f70fc9d22718278b2a3558d2e034d1ad93e"
+    manifest_sha256 "bf810e7bb31267106e1b3fd4a55fcf2cf72a4c7856dc289cf03d3b52aa105060"
+    sha256 cellar: :any_skip_relocation, all: "1908efc2b6b64c122b34ae77c3588d67cdb10ff33ff89f8a08942c22625393eb"
   end
 
   depends_on "openjdk@25"
 
   conflicts_with "payara", because: "both install the same scripts"
+
+  allow_network_access! :test
 
   def install
     # Remove all windows files
@@ -51,15 +54,13 @@ class Glassfish < Formula
     cp_r libexec/"glassfish/domains", testpath
     inreplace testpath/"domains/domain1/config/domain.xml", "port=\"4848\"", "port=\"#{port}\""
 
-    pid = spawn bin/"asadmin", "start-domain", "--domaindir=#{testpath}/domains", "domain1"
+    with_test_process(bin/"asadmin", "start-domain", "--domaindir=#{testpath}/domains", "domain1") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused -X GET localhost:#{port}")
+      assert_match "GlassFish Server", output
 
-    output = shell_output("curl --silent --retry 5 --retry-connrefused -X GET localhost:#{port}")
-    assert_match "GlassFish Server", output
-
-    assert_match version.to_s, shell_output("#{bin}/asadmin version")
-  ensure
-    system bin/"asadmin", "stop-domain", "--domaindir=#{testpath}/domains", "domain1"
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      assert_match version.to_s, shell_output("#{bin}/asadmin version")
+    ensure
+      system bin/"asadmin", "stop-domain", "--domaindir=#{testpath}/domains", "domain1"
+    end
   end
 end

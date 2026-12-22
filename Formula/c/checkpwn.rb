@@ -1,20 +1,27 @@
 class Checkpwn < Formula
   desc "Check Have I Been Pwned and see if it's time for you to change passwords"
   homepage "https://github.com/brycx/checkpwn"
-  url "https://static.crates.io/crates/checkpwn/checkpwn-0.6.1.crate"
-  sha256 "96b9c24f535d00f32031fe3b2d4bab9e6276ad5ad565b141ebf4f9d1bd197fa7"
+  url "https://static.crates.io/crates/checkpwn/checkpwn-0.6.4.crate"
+  sha256 "3cd332d710423463b159cc5e3e0af42d4d498e0d36eda3bae9e8c3c18fb11d44"
   license "MIT"
   head "https://github.com/brycx/checkpwn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "52a6b3eaa8d91838f553b3c2bf62de861bc598682fdb8a2e555184250d0f1608"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eb40324086a06beec2f0a09343193141ede8d54c065d2a63ca505ae6e19281dc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fe0612a01cb7399ec573706fba582c89cad825d012c7829db1aca0f2fc1114a0"
-    sha256 cellar: :any,                 arm64_linux:   "1e8426c2c2bfc07fdc43a1059da103205733f36e36efa8a54cffafead7e09585"
-    sha256 cellar: :any,                 x86_64_linux:  "217bdc353245d2fd5adfe8f4f46e0ecb40a33077418c340f8a36ac96c416d14e"
+    manifest_sha256 "5ee93987e270301db8c01a7c0a833e73cdcac6291d78ab75c105917acd4f945c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3bcffcb46396526499677515dc7d7de1c76ec7612f8c031c4f4c73acf668ff96"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db00354c907dae8adb8e44f6ecfc7a0cfd161a02955fb88ddab72ee71c5a0b1b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03aa4b28a66b2c9868f5f93c861af8e687fdee26b5d466a198fbbf63f0772901"
+    sha256 cellar: :any,                 arm64_linux:       "708bc118f65c085b5ce79f8739149513455ece0dca8d7e3da7d336e8efa72cee"
+    sha256 cellar: :any,                 x86_64_linux:      "50f5f3fd6051d8d0140df890ea66c48cea953ff2d07800ad32f1d18f4905d5d0"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

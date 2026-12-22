@@ -1,22 +1,29 @@
 class Kwctl < Formula
   desc "CLI tool for the Kubewarden policy engine for Kubernetes"
   homepage "https://www.kubewarden.io/"
-  url "https://github.com/kubewarden/adm-controller/archive/refs/tags/v1.37.2.tar.gz"
-  sha256 "08a374c320d7014a399111a88a7949886ee381b4df2bd94485ae9d7f2a2646ba"
+  url "https://github.com/kubewarden/adm-controller/archive/refs/tags/v1.40.0.tar.gz"
+  sha256 "daed71834c096640d44510016ae700d9a58362f4b6fbd7cc6db237ccd3219954"
   license "Apache-2.0"
   head "https://github.com/kubewarden/adm-controller.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "aa3b3b9a679328629fb1bd22a877e8e858980da307b7fb7e0f1fc28154f8f6b8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cb4ddd2fe66a8f75206f6c3e24bda5ca7865951acea3adc597eaa89e9808924f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b2f628d0d6f3479fad45c9fe276990c4e591e68e32c5b1b8f9cbea32757f5442"
-    sha256 cellar: :any_skip_relocation, sonoma:        "79a877d74bde9758d1f9e2df44b117ce87bf9547b3cceeccde225f212cf730b5"
-    sha256 cellar: :any,                 arm64_linux:   "de877e4f82577420fe015396ab96c88f207a93a94645b26b8977dc9ebc12192e"
-    sha256 cellar: :any,                 x86_64_linux:  "cded51da47522bc1ca44018949500507932e6bdbe6e64d1cd72cc6c449161742"
+    manifest_sha256 "6afed851dc33cd3718a1fd92624b85422f3862f90c779a2cf939a700ec61b5d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e44b25769cf8e90b3c948e34d414d66320504ace86aff65c4c60a42f0bb9c7f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d54a37f9d85b5393c4fc88daf715363721d2f7c7cfb3187947fee64440a673ad"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8906293a7ae43c99cf533b763b9a8c1ad7a026a18375b9fca367f286e1d35959"
+    sha256 cellar: :any,                 arm64_linux:       "c693763f90cbb1afd2420f83a53d987fde4e56a10eedcb62f6f02b45808c452f"
+    sha256 cellar: :any,                 x86_64_linux:      "1b7e5ce5564b3c9043e9e58a995e27a87fc8ccb27f83fc8540fd574ffdac9e56"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
+
+  # The test downloads a policy from the container registry.
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/kwctl")

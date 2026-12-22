@@ -1,20 +1,27 @@
 class Render < Formula
   desc "Command-line interface for Render"
   homepage "https://render.com/docs/cli"
-  url "https://github.com/render-oss/cli/archive/refs/tags/v2.26.0.tar.gz"
-  sha256 "f1934ac179570a37ef2986c0b792eb8b3bfaf97ae2f2d36d112cc2282a71fa22"
+  url "https://github.com/render-oss/cli/archive/refs/tags/v2.46.0.tar.gz"
+  sha256 "bc7a8c3191486b31e3ee4cad1dd5ba5a393b58d774c9d39dc100fd8c96700b10"
   license "Apache-2.0"
   head "https://github.com/render-oss/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "af5cadb6ba903a5aa4a0746939435229ce8281a69d06f4ff5436e43f9a819593"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "af5cadb6ba903a5aa4a0746939435229ce8281a69d06f4ff5436e43f9a819593"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "af5cadb6ba903a5aa4a0746939435229ce8281a69d06f4ff5436e43f9a819593"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b5de0677998520b4ee6dacf29f4fe2be2093d78c1be65148e1f1b8f78fa48333"
-    sha256 cellar: :any,                 x86_64_linux:  "e74c119eb757d1dc2ea60b9a79844e51f9b0cf51bf4cc17b132617ff3147ca50"
+    manifest_sha256 "2f7e2796883aa1ca224eefe1ab3bb7ace94e4d576f2fbe4b5fd43f2ff02de1fc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d64c60842775f2bfcee5cb2ec489285741c2509ca2a8e7a9cfea638c87073e0c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d64c60842775f2bfcee5cb2ec489285741c2509ca2a8e7a9cfea638c87073e0c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d64c60842775f2bfcee5cb2ec489285741c2509ca2a8e7a9cfea638c87073e0c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a03e5092372ac87af9a94a73afd076886a5413d2af446cb38fece6ae2761f677"
+    sha256 cellar: :any,                 x86_64_linux:      "53fcf141b9b9f3b8c7ce0be75969716f368fdfad6676889ca3dfabdac261edec"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/render-oss/cli/pkg/cfg.Version=#{version}]

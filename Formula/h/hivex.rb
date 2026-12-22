@@ -1,10 +1,9 @@
 class Hivex < Formula
   desc "Library and tools for extracting the contents of Windows Registry hive files"
   homepage "https://libguestfs.org"
-  url "https://download.libguestfs.org/hivex/hivex-1.3.24.tar.gz"
-  sha256 "a52fa45cecc9a78adb2d28605d68261e4f1fd4514a778a5473013d2ccc8a193c"
+  url "https://download.libguestfs.org/hivex/hivex-1.3.26.tar.gz"
+  sha256 "e9ddc6dac63146b8ad9aa19ad80bd5a2f72b2a3f1f95abcafffe6d97c620915f"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-only"]
-  revision 1
 
   livecheck do
     url "https://download.libguestfs.org/hivex/"
@@ -12,12 +11,12 @@ class Hivex < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "513f520b5576ba24f182a2de912bfa318f37f7f792976b5bef917af066113820"
-    sha256 cellar: :any, arm64_sequoia: "8af38ad8bd4300148430887052eb5f84fdbe094a2bf1e9a049b6e5d5f344d96a"
-    sha256 cellar: :any, arm64_sonoma:  "103d76ee907491f3082f1225740be40d1de8c6b8f39d3f55d417a10ea41c2522"
-    sha256 cellar: :any, sonoma:        "8b0a01c675005731b25f5c38719cc69e9f3eb77bcb92c2883b88adeb90daf5c6"
-    sha256               arm64_linux:   "2e399093f65da88d153957e646969f331e252eff7863a5af3e4055dbf342ed88"
-    sha256               x86_64_linux:  "ffdf125155e8818f0a520df7b9da7da779737af046214192e16bf25be5774c07"
+    manifest_sha256 "2b728bc678a8d953ef6cf6c43e1c1757df8b0aa284bbc0b6abf4fed998a58290"
+    sha256 cellar: :any, arm64_golden_gate: "ec313383f3abcfd9db18115aab2ec3c08bb9a32b5d53a8de5203cb309b5df0b3"
+    sha256 cellar: :any, arm64_tahoe:       "6ec959283aab6130e734d11baa35e53914136472ab4ae739647e58132b8b83ec"
+    sha256 cellar: :any, arm64_sequoia:     "b17a4231f2db752ddb3c1a746a31f3b32cb0491ee0c71a12bebfa24647f64c9a"
+    sha256               arm64_linux:       "911797b90560b9830fc0cb1dacd380d95f4eadfc9aa4200d8692a22197278d41"
+    sha256               x86_64_linux:      "c2db3c6b4d8a0221b11e1b1322a5e2b18262ad0c749f8e1ae234c40ca726b29b"
   end
 
   depends_on "pkgconf" => :build
@@ -29,6 +28,8 @@ class Hivex < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     # Work around `-Wl,-M` usage. This was fixed in parent project (libguestfs) but not yet in hivex

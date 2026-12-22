@@ -3,15 +3,18 @@ class Sqlparse < Formula
 
   desc "Non-validating SQL parser"
   homepage "https://github.com/andialbrecht/sqlparse"
-  url "https://files.pythonhosted.org/packages/5f/d3/3f06a1006f2261d1342aefb3c71eed02f5d4ca5bdbecd86ebc12ad38306e/sqlparse-0.6.0.tar.gz"
-  sha256 "113c35c75365ab9cc9c7231d68c6428fb11c085fc8e9eb1ad659b7ddbf6cd2b9"
+  url "https://files.pythonhosted.org/packages/7e/e0/361c764ea58cc1a75f7b4b424a74b08449db8bfa5e9199c7275999fdd1b9/sqlparse-0.6.1.tar.gz"
+  sha256 "ca722573f848ff2d30e40ea30f53a104b7dea7635ea9285891263eb2c58fb6e7"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "d2173fbe670a0950434b86eefeeb7379e4400a801ac891c060a89538c628e7a6"
+    manifest_sha256 "4f669769a588e38643bb52fc51cf0dd454774ed46b7e4eef0e6b5869694be4c1"
+    sha256 cellar: :any_skip_relocation, all: "a0ca9aba847343d657811307258132d0f67f3979aa1e5400941ef675da297e69"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

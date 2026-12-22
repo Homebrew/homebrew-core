@@ -1,19 +1,18 @@
 class Analog < Formula
   desc "Logfile analyzer"
   homepage "https://www.c-amie.co.uk/software/analog/"
-  url "https://github.com/c-amie/analog-ce/archive/refs/tags/6.0.18.tar.gz"
-  sha256 "6c5d3f05643196b64eadeccb7b5063e2508c0155ac34c1fe848f6d055c371933"
+  url "https://github.com/c-amie/analog-ce/archive/refs/tags/6.0.20.tar.gz"
+  sha256 "77d9ca5c5a372fa32002a755b1b7caf58105e99ccaa4d19b447076758d284d5e"
   license "GPL-2.0-only"
   head "https://github.com/c-amie/analog-ce.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "f22cbd76f12ee0e8c0d4b1796634aca86f5e3201c1803314de1e3c454b5e8c16"
-    sha256 arm64_sequoia: "c00525c34d51ac0b67b85e4f9801ea066182af4d2f43fb6062275c4591a40ebb"
-    sha256 arm64_sonoma:  "0346aa1c3b80936b8bcad80a898283a7094ae5a792def8892500ab07e4a8d96e"
-    sha256 sonoma:        "6225d15ba873ae228f09bfb64ef1a1e4bdaecd6e3dd7d7825a2cc9b470ac4985"
-    sha256 arm64_linux:   "d0050e27757f0c7a60c9a44c28fc8b57b91b0e00a1cbd4abf5e458c1deda9974"
-    sha256 x86_64_linux:  "d0a8c9b27401c61853b013a89a2be2810d9b8dda0b1967270959d0838376b0e5"
+    manifest_sha256 "b96708af156c8755d619ca6a028f5454af47f18aed36376f3d8fad01f2964bc0"
+    sha256 arm64_golden_gate: "807e0ed3bae5837a59dbd88fced3583bfcff8ea917beff59607f52b0a3a2d624"
+    sha256 arm64_tahoe:       "f60f8e30ecb676bccf0bda41fa605eaae8ed2b803ed48fab328804ba9917761e"
+    sha256 arm64_sequoia:     "e8fdcd4666f22c2ed4c406f4c1003a7618b7058c090d78d27463dfe7f941d47a"
+    sha256 arm64_linux:       "701478b44c03f86be055e9d95009839d2b4231bcac05b3d7c2d0bfc81cd4f4f9"
+    sha256 x86_64_linux:      "5d44b9f094171dae948269ce4d837786cf7c061e5d3a54d0997c1bd551ae10af"
   end
 
   depends_on "gd"
@@ -28,13 +27,16 @@ class Analog < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
+    target_os = OS.mac? ? "OSX" : "UNIX"
     args = [
       "CC=#{ENV.cc}",
       "CFLAGS=#{ENV.cflags}",
       %Q(DEFS='-DLANGDIR="#{pkgshare}/lang/"' -DHAVE_GD -DHAVE_ZLIB -DHAVE_BZLIB -DHAVE_PCRE),
       "LIBS=-lgd -lpng -ljpeg -lz -lbz2 -lpcre2-8 -lminizip -lm",
-      "OS=#{OS.mac? ? "OSX" : "UNIX"}",
+      "OS=#{target_os}",
       "SUBDIRS=libgd",
       "SUBDIROBJS=libgd/gdfontf.o",
     ]

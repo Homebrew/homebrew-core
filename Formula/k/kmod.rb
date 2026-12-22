@@ -1,9 +1,10 @@
 class Kmod < Formula
   desc "Linux kernel module handling"
   homepage "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git"
-  url "https://mirrors.edge.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.2.tar.xz"
-  sha256 "5a5d5073070cc7e0c7a7a3c6ec2a0e1780850c8b47b3e3892226b93ffcb9cb54"
+  url "https://mirrors.edge.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.4.tar.xz"
+  sha256 "4c7942dda4793d08f975270322db582c9701438afd4d76ed9e6e7cf4094cb967"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
+  compatibility_version 1
 
   livecheck do
     url "https://mirrors.edge.kernel.org/pub/linux/utils/kernel/kmod/"
@@ -11,9 +12,9 @@ class Kmod < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_linux:  "61677724c3f5a7390c6fb6b7ea9bb8a63d579be87223b4d1bc4a958c5a2413dd"
-    sha256 x86_64_linux: "bf100adc797109c78f5a9811d224673e36f7670f90677cbf4d6ce1b5fbe49d3e"
+    manifest_sha256 "ad3ab7a600ad12934c135b2c3c0629aef05e15f880a3c827d4d29f452bf197dc"
+    sha256 arm64_linux:  "e2e9d906967bbe2c0c0ffa591248170c0ebb267591c3a90e527be11a63034ca3"
+    sha256 x86_64_linux: "f6a258a9c6ede3ecf99c8ffba746596a8baec67ceab554dda253603f5f0e2ec4"
   end
 
   depends_on "meson" => :build
@@ -21,10 +22,12 @@ class Kmod < Formula
   depends_on "pkgconf" => :build
   depends_on "scdoc" => :build
   depends_on :linux
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "xz"
   depends_on "zlib-ng-compat"
   depends_on "zstd"
+
+  deny_network_access!
 
   def install
     args = %W[

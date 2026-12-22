@@ -1,16 +1,19 @@
 class Taze < Formula
   desc "Modern cli tool that keeps your deps fresh"
   homepage "https://github.com/antfu-collective/taze"
-  url "https://registry.npmjs.org/taze/-/taze-21.1.0.tgz"
-  sha256 "1bf46e8a0f36409a694cb22b8a01ca6506f19c8545b089eef601d952f68fa77e"
+  url "https://registry.npmjs.org/taze/-/taze-21.3.0.tgz"
+  sha256 "a3cd18531b35d53417ddcf287363a650da3adf61129ca45ca6441d0e1edc1b30"
   license "MIT"
   head "https://github.com/antfu-collective/taze.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "af4a550671edac31c05933eae476533050122aeba2daea24ad97be8f9fe7af6c"
+    manifest_sha256 "bcdf5ae2fff1deb97eb07ecac1990c2b99d95198c858e59a7633a90cd1c2b559"
+    sha256 cellar: :any_skip_relocation, all: "afa980aa86130eb11590958b349c78fe4ba3c5d7e9b09309a70663f088406063"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

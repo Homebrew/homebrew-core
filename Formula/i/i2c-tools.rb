@@ -4,6 +4,7 @@ class I2cTools < Formula
   url "https://mirrors.edge.kernel.org/pub/software/utils/i2c-tools/i2c-tools-4.4.tar.xz"
   sha256 "8b15f0a880ab87280c40cfd7235cfff28134bf14d5646c07518b1ff6642a2473"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+  compatibility_version 1
 
   livecheck do
     url "https://mirrors.edge.kernel.org/pub/software/utils/i2c-tools/"
@@ -11,17 +12,21 @@ class I2cTools < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "8f6ac4fca0fb5e2bb8dd2cc1891c75021b6af50de8e3e66cef13131a67e4bfee"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "5adf339cef451fb12532d73760ad36036d22367f32ef951fbfaecf882d2b642e"
+    rebuild 2
+    manifest_sha256 "b61b270e7b4049814778d02f282ed90fd61c7f6a121de15087cb6c1e5de53885"
+    sha256 cellar: :any, arm64_linux:  "6228c8359cabac82da31be8281bbf7c7b76d398db2917ca9790c466ff9da1664"
+    sha256 cellar: :any, x86_64_linux: "0fcc4db1a850c7f7d37e941b6a5de063a3d2bdb5e344aeedcc36d5f768389ab0"
   end
 
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15" => [:build, :test]
   depends_on :linux
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}", "EXTRA=eeprog"
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "./py-smbus"
+    system python3, "-m", "pip", "install", *std_pip_args, "./py-smbus"
   end
 
   test do

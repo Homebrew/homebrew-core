@@ -1,20 +1,26 @@
 class Vet < Formula
   desc "Policy driven vetting of open source dependencies"
   homepage "https://safedep.io/"
-  url "https://github.com/safedep/vet/archive/refs/tags/v1.19.0.tar.gz"
-  sha256 "cafa628de006e4c11d6fa5d884d8aafc2e38f7826feb50d309fc66edece5cefb"
+  url "https://github.com/safedep/vet/archive/refs/tags/v1.20.0.tar.gz"
+  sha256 "cef8d530f23af3b239fe051a31edf6aef3f0a22f40f755f10428ee19f3e10673"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1967f1934b044953f7e8b9dbf9c76f98b9c6e834b5f215318a1a3bc3e1ba9534"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1e7a3df6e2beb2e0cf4cd5f39807f67a2bce86c29be28e9d4f1b6d49a4701464"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0aa809c9d900a27399acd879b8dfccefe0996825b5256ccab569db6ee9878c83"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fff1713ed4a0a4f1c944a61b1ff274b6c9bad4ac70af0eb6814bdac6fae84afa"
-    sha256 cellar: :any,                 arm64_linux:   "2b33aa666462b63f321ea2e339580e3bb0f284b3426dfb29a96dfc25ff695d3c"
-    sha256 cellar: :any,                 x86_64_linux:  "98a77eca9816e455efe9c76a0bd61dd0bad22e200c7a15d0b1defc4c83a5da11"
+    manifest_sha256 "abe4e7db3b50ae1b310b45cf8326a0525763fb3a9e5539a9d7260248d7b4d53a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "387b8d242092d848a79804438f1e411359787785d287e03a16dcbbbb03be0d20"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96b902ac256cef54a720a097a3f24c9c9eeb62d25c2f5b77728c1599ccb8b49a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10a5339f1655bde060388ee95cd38e36faa0c23dceb831221d2463a35d79c2f7"
+    sha256 cellar: :any,                 arm64_linux:       "2b45fcbcf3d69f4ba03b0404d62a2f0d4eae50f4e0979fbd252107e541c588b6"
+    sha256 cellar: :any,                 x86_64_linux:      "f481046af7334b55849f26eb6a7151b67e86c91111eee4221f1fafe068be828b"
   end
 
   depends_on "go"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1"

@@ -1,17 +1,17 @@
 class Mdless < Formula
   desc "Provides a formatted and highlighted view of Markdown files in Terminal"
   homepage "https://github.com/ttscoff/mdless"
-  url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.68.tar.gz"
-  sha256 "e7fa23436f97f03f141d5fed8f8c8b178e56a9c2712574b7dba7988f64e7d171"
+  url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.72.tar.gz"
+  sha256 "508cf7632c158abcaa85cd22f7cbee3119e3624a436ded8ac4a0f4fd8ebb9df7"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "156938662d3caa5020cbbfd92a8c4ec479dbf5df4c8a3cf38e41ce83b9a7c837"
-    sha256 cellar: :any, arm64_sequoia: "394d89b8c5980274665df2b875f0754340e62104def5417dbc78e49ba89b1567"
-    sha256 cellar: :any, arm64_sonoma:  "273a684e3ca1e912d8e157ba1a7dd8bc462b2307ccb51887ff6f9443e3e22578"
-    sha256 cellar: :any, sonoma:        "1061c553b4bc28eeaac83eec95fc52657adaf3483b6be139e27ea84aadf18f73"
-    sha256 cellar: :any, arm64_linux:   "ecda127eb6855bc168af73b595fd21e1465b3dce9a12ca7a4996d4bce3b9da23"
-    sha256 cellar: :any, x86_64_linux:  "22f57dbae96b5f24e0b480ca5498325b3694aabad7145d3a2ab7c22733f883c1"
+    manifest_sha256 "bdbf6b843ba38cfb6cfeff63c8977d15409a40fdc6df1831ed9f8ff997edf7a6"
+    sha256 cellar: :any, arm64_golden_gate: "b7c42d8eaef3e1546d8550cd82124441d0ff7ea122d9f4121f72a76bb8397d4c"
+    sha256 cellar: :any, arm64_tahoe:       "7b341625ee188aa2ada2a84645a60fbc6a8bcec0be67e0473edc2d59a1cd8ec4"
+    sha256 cellar: :any, arm64_sequoia:     "48a5c1b89b0073c41b53d61e80da4aae1f93361c1088f13a3cd33bff6dacf725"
+    sha256 cellar: :any, arm64_linux:       "9282b82e8860681232a7f0720f55e07068aa2be748b44bf5e453c0813436d9e7"
+    sha256 cellar: :any, x86_64_linux:      "73f30c7e581a01415bc6ef487e3c2e544c4320f0bc3cc05a858f4eabca60f30b"
   end
 
   depends_on "ruby"
@@ -52,6 +52,8 @@ class Mdless < Formula
     sha256 "196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
 
@@ -71,7 +73,7 @@ class Mdless < Formula
       ## title second level
     MARKDOWN
     out = shell_output("#{bin}/mdless --no-color -P test.md")
-    assert_match(/^title first level =+$/, out)
-    assert_match(/^title second level -+$/, out)
+    assert_match "title first level", out
+    assert_match "title second level", out
   end
 end

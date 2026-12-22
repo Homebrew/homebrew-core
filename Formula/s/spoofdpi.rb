@@ -1,8 +1,8 @@
 class Spoofdpi < Formula
   desc "Simple and fast anti-censorship tool written in Go"
   homepage "https://spoofdpi.dev"
-  url "https://github.com/xvzc/SpoofDPI/releases/download/v1.5.3/spoofdpi-1.5.3.tar.gz"
-  sha256 "5c948c8969411dbc0482d62c8ebb19a1d0e4d64aec7753ed673b686c65dae4d8"
+  url "https://github.com/xvzc/SpoofDPI/releases/download/v1.8.2/spoofdpi-1.8.2.tar.gz"
+  sha256 "a548fcd6c803f1ad42fd6573502e68c8d66519612aa7a860f7d162ccb85f605f"
   license "Apache-2.0"
   head "https://github.com/xvzc/SpoofDPI.git", branch: "main"
 
@@ -15,15 +15,21 @@ class Spoofdpi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2e631168212bca6fec6f132de41ba3339085432b9a34724b7eb3dbb6e7950122"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "59fe319df1427800638209c50a6f2cb78a8476e85c39868c74515c2ba064a9d0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fc77553af4edfe22b9791ce8e2e6586a1f894e7a3a647199157509581b148cfb"
-    sha256 cellar: :any_skip_relocation, sonoma:        "810d35048180d765431b7797892b55f6e6f039a9fb12187acaa97c722315483e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8e1e998d069638b33eeb9c5de62d44844b8f83b43ca83a11b300da4f3edc16e5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8930ac9608dc25b6677ea0e2f17d09f1a939c30883eed01752f18a8517e4ae71"
+    manifest_sha256 "996954ef5e89b35949d8f63749785d0dcd086d0d1adc705bd288f4a989c65181"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2715071d0bd0d75bd11045653e700653fca3580e96c2d2c9e53755da98b82a15"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "774d52c683316acf338d4b9a1cf586236c2b27efd04b23c57a6b7c543d32b43c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f3bd46f7061c30c415ab77bdeb2abb568eb5e03df5345af7ab4770b936a3abf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c1e442c8471b65eee758db345738396233c2dc70636b4a2b505c54384bd50e60"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b2606c6508a7ae365d4862539179c04f5a90f7574fd796ac3d112c61c013823d"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # Disable CGO for Linux builds

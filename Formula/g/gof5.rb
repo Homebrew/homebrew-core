@@ -7,15 +7,23 @@ class Gof5 < Formula
   head "https://github.com/kayrus/gof5.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0ee93bcf3d09a81771d580217796c75dbf33e234f202c5a010eb61522cabef99"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0ee93bcf3d09a81771d580217796c75dbf33e234f202c5a010eb61522cabef99"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0ee93bcf3d09a81771d580217796c75dbf33e234f202c5a010eb61522cabef99"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4e94f9c1fa6e77ae7321a5464b93d22636fef18fd533b0638e574cc5e9cffde9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d9829dfab109bf82fb320df186c444a8424c9935e588dd5bf59d7e8bcd747266"
-    sha256 cellar: :any,                 x86_64_linux:  "f5524a1ccc6b2245c2d819d80a8b376ca15bfecce20e0bc22dd1384ff1167841"
+    manifest_sha256 "d950f590aff8b2d230ecce86552f9abef00847d395d002d434a3b49e3b9fd3d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e78f46f9b3e5a327c6487dcfb244b5fd7c0d7d34de260acd51bfe5d9d5b840de"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0ee93bcf3d09a81771d580217796c75dbf33e234f202c5a010eb61522cabef99"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ee93bcf3d09a81771d580217796c75dbf33e234f202c5a010eb61522cabef99"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "0ee93bcf3d09a81771d580217796c75dbf33e234f202c5a010eb61522cabef99"
+    sha256 cellar: :any_skip_relocation, sonoma:            "4e94f9c1fa6e77ae7321a5464b93d22636fef18fd533b0638e574cc5e9cffde9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d9829dfab109bf82fb320df186c444a8424c9935e588dd5bf59d7e8bcd747266"
+    sha256 cellar: :any,                 x86_64_linux:      "f5524a1ccc6b2245c2d819d80a8b376ca15bfecce20e0bc22dd1384ff1167841"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/gof5"

@@ -15,8 +15,11 @@ class Gpcslots2 < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "51aeb22b2d47601937a6b2a8ec5fde825104c5df481a7e0ca367857b11f8acf9"
     sha256 cellar: :any_skip_relocation, all: "929c7fc634b2f18293d05562d73850df33ac33ff14e1d43bb62ccb42a4ab778b"
   end
+
+  deny_network_access!
 
   def install
     bin.install "gpcslots2_0-4-5b" => "gpcslots2"

@@ -1,21 +1,27 @@
 class Kubecfg < Formula
   desc "Manage complex enterprise Kubernetes environments as code"
   homepage "https://github.com/kubecfg/kubecfg"
-  url "https://github.com/kubecfg/kubecfg/archive/refs/tags/v0.37.0.tar.gz"
-  sha256 "498740a30c3a3300cf5de0b051b0e7b3a58fd6052960249f7f8c361e44da44d3"
+  url "https://github.com/kubecfg/kubecfg/archive/refs/tags/v0.43.0.tar.gz"
+  sha256 "b71f195e575d46488f90042ebcd8ff947465a121b41265523393dd2c344b415e"
   license "Apache-2.0"
   head "https://github.com/kubecfg/kubecfg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c115300757a0c287e522932b176d47a18e2362bca7a873d32ca3c17d1b705fb6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a58b6e3d4533e0b4ee2057514060406c89f53bd414e8105f7f42a8134d73ec1d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "adc1fcaaea72365981a64169a12afdbbd7a8988aea0a82a5346397c14e540b04"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0cc8eb89ede8db606d71fa9fae41918ca9db7a40fa9b8f53163153eca10756ff"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ecb9c958447054835814ea066abc65a1f5f02c236b70294c706c4569ad3c8eb4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4b1bccc632857a7ec7b3413d27f98e19a4d5ecad46d2a90a6e58202ec61c07b9"
+    manifest_sha256 "a5085a270bb824a1169aa999367cea72e65237d705f980e8468a95c35497fc20"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "617145ca626af6bfbea695192dba5d84b39cd57de8899af119a5a2ee523209dd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "77c8441a2601f511a927c3af21e36bea92ae40ada39af42dc8a4e1f521ec1100"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82206c027cb9fd10662443b66bb241da43dec501384d07f2a690e4bd06c202a4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fdc06fd07d3eb54ea5125f2fd837786d734c9d3fa9c71acb000264e586cf58a8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b6437c02c751907b7a1f4618d57cde779a3d841167e65223435015ffb16c9930"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "VERSION=v#{version}"

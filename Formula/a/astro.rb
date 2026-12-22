@@ -1,8 +1,8 @@
 class Astro < Formula
   desc "To build and run Airflow DAGs locally and interact with the Astronomer API"
   homepage "https://www.astronomer.io/"
-  url "https://github.com/astronomer/astro-cli/archive/refs/tags/v1.45.0.tar.gz"
-  sha256 "d390f5a9aec106bba44a9dce1c0a27068682a6a7240c5573ceed5193e4625aaf"
+  url "https://github.com/astronomer/astro-cli/archive/refs/tags/v1.48.1.tar.gz"
+  sha256 "79a8e4298eb0fc772e3a63f38a59eb6c05dd695820e71b2e3e7803f3c22551cf"
   license "Apache-2.0"
   head "https://github.com/astronomer/astro-cli.git", branch: "main"
 
@@ -12,17 +12,25 @@ class Astro < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "62e96d794bec8a890993b6d777fc3d559c991f4a87b43219bc9d0c6960d3be69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d4d242faf0ba3887625815339c4465e1eaca61330e876fe155f8534d9aca1618"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1eaeb9caba33cc650223238eaab2ea24b735aea9d825114402e7665eaa1205ae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "854eea480a48f56e271682f95a12c0a847904fdcdfa3b0ad9b53528b258cb26f"
-    sha256 cellar: :any,                 x86_64_linux:  "171fc9c06c224f635e1bcc764e93b1b6e4ce988ef2ec9b4134ceb028640921e2"
+    manifest_sha256 "30a0c65e839205a9e66935508431e7e0c8c78a4672171c52138cb65e40d00a31"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e65b8c7d5fb047361d9dfc94571787f7826f3b15eb31271a32722c8ffa30bb4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b06cde6b1f47e9c4070b3e9554e4de1e31c283223a8d49cf3b4c9f39cae3bdca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a906d0a1633d902335a0ada210f1c2e47557dbedcc6c2dee34439e98c7484d2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8038b37411419b74435e83f8872b03f1d2375198254f99c4209aaa60afa5ef1b"
+    sha256 cellar: :any,                 x86_64_linux:      "385b54492bd2bb66cc2785b2878d7498d8231200e507431857dd7a822b38e6b8"
   end
 
   depends_on "go" => :build
 
   on_macos do
     depends_on "podman"
+  end
+
+  # `test do` block queries updates.astronomer.io
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install

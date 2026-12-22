@@ -1,20 +1,27 @@
 class Auth0 < Formula
   desc "Build, manage and test your Auth0 integrations from the command-line"
   homepage "https://auth0.github.io/auth0-cli"
-  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.34.0.tar.gz"
-  sha256 "af0d75fc51deed8ea3313bfa384b2ae55fdec21fbfe000bcb7f4e1d8a3e4980a"
+  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.41.0.tar.gz"
+  sha256 "40cd6fdd7008bac1b2987cd126513f976b8a51edcf3a24d09be32dd263e81ead"
   license "MIT"
   head "https://github.com/auth0/auth0-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8701aca992bb56c70f8d13d2168bacb78b43b4fb6870728df3a0c542c694c139"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8701aca992bb56c70f8d13d2168bacb78b43b4fb6870728df3a0c542c694c139"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8701aca992bb56c70f8d13d2168bacb78b43b4fb6870728df3a0c542c694c139"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0fa59ddb22ec39e896fbdf6792b961c78ba73aca7ecaabc7b1d9c79864fccf3a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ddf0eb98b2f19be4d481d1b0aa6aa0797d99cbf381d15cab8e420acfa62f5a64"
+    manifest_sha256 "e2908db2563af97467355c2dd0e16ac61dbc4d53f6a4ec27e2040ac8a7d7173a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eeb3050a8fab3d57696019456216a4c241555c804ba36afdd53a3f3c7ca96277"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eeb3050a8fab3d57696019456216a4c241555c804ba36afdd53a3f3c7ca96277"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eeb3050a8fab3d57696019456216a4c241555c804ba36afdd53a3f3c7ca96277"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "982da6ceb93177907d1f9019bcdc95316f0449f6fe75da2b9b27f4965c97725b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5162f5b63d27a0c02a26747a8291a6e6d7fc76ad9a46962fb3bc916eab7ae9e3"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"

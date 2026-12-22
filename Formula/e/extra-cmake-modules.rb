@@ -1,9 +1,10 @@
 class ExtraCmakeModules < Formula
   desc "Extra modules and scripts for CMake"
   homepage "https://api.kde.org/ecm/"
-  url "https://download.kde.org/stable/frameworks/6.29/extra-cmake-modules-6.29.0.tar.xz"
-  sha256 "aaf2542edd5c5af9ea56a46468892d38a7978af65f0f3518379fa8ce66cad2b8"
+  url "https://download.kde.org/stable/frameworks/6.32/extra-cmake-modules-6.32.0.tar.xz"
+  sha256 "305f4e2b82eb073be6ac3e50ace85578b3c0c409be262ccc51d445449e3d9312"
   license all_of: ["BSD-2-Clause", "BSD-3-Clause", "MIT"]
+  compatibility_version 1
   head "https://invent.kde.org/frameworks/extra-cmake-modules.git", branch: "master"
 
   livecheck do
@@ -12,11 +13,14 @@ class ExtraCmakeModules < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "1a87fab14d11762d805908806e7eff6044e6dafac6e37d683a38555e8159a926"
+    manifest_sha256 "f1a79cecac3527995520408a63374cb3da458ba282532c333537f2df6d4313fa"
+    sha256 cellar: :any_skip_relocation, all: "a6126fbcd14ca68d49b20b6fb0161b988b3d5d720e661cf07c48585dcf4cd8dc"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "sphinx-doc" => :build
+
+  deny_network_access!
 
   def install
     args = %w[

@@ -1,8 +1,8 @@
 class Gtkmm4 < Formula
   desc "C++ interfaces for GTK+ and GNOME"
   homepage "https://www.gtkmm.org/"
-  url "https://download.gnome.org/sources/gtkmm/4.22/gtkmm-4.22.0.tar.xz"
-  sha256 "2e8a21b4b0725f620e33aaee0cd343ed121b533275b632896619b1c89e96de67"
+  url "https://download.gnome.org/sources/gtkmm/4.24/gtkmm-4.24.0.tar.xz"
+  sha256 "7fd9cea356e7d3b74bf7d2a51d7e0e6763f3f9f1cddc5e77c8b0b5b7fa9d5e5a"
   license "LGPL-2.1-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Gtkmm4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5019a6a838cfdb66402a58a076e55b75bba6047bb057d66c4b8394b750697656"
-    sha256 cellar: :any, arm64_sequoia: "fd5b4a4af9452f8362b3a89d6276aaffad7e7bcf5ea60bb0a969bb26e6faddf7"
-    sha256 cellar: :any, arm64_sonoma:  "c15e328c41f4c0b0fc58e3e8ccb397950bcd5f2f58168f1ea79630d73b961587"
-    sha256 cellar: :any, sonoma:        "a9f3106a239e143f95d1266c27bd97c8fe4642834dfb4f00e2e9c6d402a73ff9"
-    sha256               arm64_linux:   "ba6496171930003554fee4c2c985f5adab37e10a73bad7a3e744642fba694e55"
-    sha256               x86_64_linux:  "75a94d1632ef8fd4bdec9853484f828d0717b67f12e558f7bcb9bca08766e755"
+    manifest_sha256 "a22242ec4308d73e444a0a8914adc1ce7b895693d4227909d00ca57cec482270"
+    sha256 cellar: :any, arm64_golden_gate: "842cd6a2ab287b029f18c493d663c909f0db8c6c77c58575cc2f9919d5321f36"
+    sha256 cellar: :any, arm64_tahoe:       "25d09172c0222520d662c50f9ef212084b5aad4a9ddf6a96cc8f45527552e179"
+    sha256 cellar: :any, arm64_sequoia:     "8f11a6f9b562287f1190bdf5698c4e0545f1cc020f8c92364e3a86bd2f421c38"
+    sha256 cellar: :any, arm64_linux:       "a4c9e45c8e91c1f9394abaafa23f90a9d76cb6f1006b38e0e3e80c469e34ee18"
+    sha256 cellar: :any, x86_64_linux:      "5621947bac3a749a61832a72fca3b1a244d542b345f0b69d87acf765adc38c67"
   end
 
   head do
@@ -44,6 +44,8 @@ class Gtkmm4 < Formula
   depends_on "gtk4"
   depends_on "libsigc++"
   depends_on "pangomm"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dbuild-documentation=false", *std_meson_args

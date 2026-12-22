@@ -1,8 +1,8 @@
 class Libslirp < Formula
   desc "General purpose TCP-IP emulator"
   homepage "https://gitlab.freedesktop.org/slirp/libslirp"
-  url "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.4/libslirp-v4.9.4.tar.gz"
-  sha256 "3998863b020aeda34bddc567097c6efba55a78cdf6eeee6bcd42c11ef23967da"
+  url "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.8/libslirp-v4.9.8.tar.gz"
+  sha256 "8e6419aba575d9b35a188ae3c1f2c4ba5140469100823561122bd890e5b94bae"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,18 +12,20 @@ class Libslirp < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "85933cddee6ab6b7bd3de70d4a00b22ee54482bc77c24fd6061787dc6e5e0c2a"
-    sha256 cellar: :any, arm64_sequoia: "78dc33e108213bceb8f4b8a9d0293c0ff578a806ace4dfc4199af8c9714a2ffe"
-    sha256 cellar: :any, arm64_sonoma:  "e15efc0fe9723daa55244be80ebbb3e62b7530cc8d7be1c6ac62fbd229ee740e"
-    sha256 cellar: :any, sonoma:        "9f0d539814503d22bfdf171064372fd4b2b5cc777fd5128cb81243e49f60d8c3"
-    sha256               arm64_linux:   "592da2491c816e9e97a3eab49789e8af2dcf611ba824999b63f15dfe40543652"
-    sha256               x86_64_linux:  "7767c469e12306692839f22e506127f793746b0ce5d44e37cbb8dff43c63cb58"
+    manifest_sha256 "b88dac555f6c145499141c808de193d097534db441c9f5a2e15753025d7fb93e"
+    sha256 cellar: :any, arm64_golden_gate: "bb0662251728f4cac29972e3b945fb5b4fa3e7107a4de9d6e4b0e532e69da041"
+    sha256 cellar: :any, arm64_tahoe:       "9e791fd4060dc2788a3da7f205d2b79fb10f9c5fa42b828345e77226e2d638e8"
+    sha256 cellar: :any, arm64_sequoia:     "a0ff32fc144e61121d82b7851596ee72fd2aac2582a750b838013333bafc0f9e"
+    sha256 cellar: :any, arm64_linux:       "78dd5b6101bc34b7d2d78c306f9facce0f4a3b1df42ca520e97d40581b228680"
+    sha256 cellar: :any, x86_64_linux:      "061126ece5347abd4d2d383ba5f3c25ac20c5a89b5d668ab7992c3e94e33b4a7"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "glib"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Ddefault_library=both", *std_meson_args

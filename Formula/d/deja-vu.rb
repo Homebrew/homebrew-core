@@ -1,22 +1,29 @@
 class DejaVu < Formula
   desc "Local searchable memory over the session histories of coding agents"
   homepage "https://github.com/vshulcz/deja-vu"
-  url "https://github.com/vshulcz/deja-vu/archive/refs/tags/v0.19.3.tar.gz"
-  sha256 "9f2b9286e0f94548576938cd945f68914367789346db096ee75387af663b6ea3"
+  url "https://github.com/vshulcz/deja-vu/archive/refs/tags/v0.26.2.tar.gz"
+  sha256 "bbbfe1445f3eb0b80eb14d52a21dbd6f56768eb408456f4869020944851f3013"
   license "MIT"
   head "https://github.com/vshulcz/deja-vu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f8566182101e3555794cd86181f7f79ab3d22d483e9008632f3904a661a5015a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f8566182101e3555794cd86181f7f79ab3d22d483e9008632f3904a661a5015a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f8566182101e3555794cd86181f7f79ab3d22d483e9008632f3904a661a5015a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eb8f99eca0ea8a7fab07e15b01c2aa09f750bce7d6374149b77409fb0e19f64e"
-    sha256 cellar: :any,                 x86_64_linux:  "063c127c8679446c0907482a6ebbc9a64fcbdaf7fdbb5b17bff9863d2186742b"
+    manifest_sha256 "0010e52f24e86b28583c7a9b387a3f10f3d7732fee416e364add263b7271002a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ccfb1b2607fff2f66fe7fe68767bf90ff331ce34c19789ef3584c1046d6ffdf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ccfb1b2607fff2f66fe7fe68767bf90ff331ce34c19789ef3584c1046d6ffdf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ccfb1b2607fff2f66fe7fe68767bf90ff331ce34c19789ef3584c1046d6ffdf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "48a21820069339d8e3a7e896e110175bd93aa2733b7aae921f3b4162e5ecac1e"
+    sha256 cellar: :any,                 x86_64_linux:      "945aeb3c2c3302a4bd2cdef8ad247476d962ff98974e7bdfca502e8c29e4cf52"
   end
 
   depends_on "go" => :build
 
-  deny_network_access! [:postinstall, :test]
+  conflicts_with "deja", because: "both install `deja` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version}"

@@ -4,6 +4,7 @@ class Acl < Formula
   url "https://download.savannah.nongnu.org/releases/acl/acl-2.4.0.tar.gz"
   sha256 "73c853c3d44e1f693e5a96a986f1bd19d3d0dac2c7d453e796177774bc4e5f6a"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+  compatibility_version 1
 
   livecheck do
     url "https://download.savannah.nongnu.org/releases/acl/"
@@ -11,12 +12,15 @@ class Acl < Formula
   end
 
   bottle do
+    manifest_sha256 "f5fb3cf25ae7a438f523ab710b72aef5907f198b1a5401b86e059f9ad63269b0"
     sha256 arm64_linux:  "48bae129ac5466a87580baa10d4c9fa6e371767b7d0d86380c25d6f642a4d64f"
     sha256 x86_64_linux: "cf320c35f8f78b11ae1d7dfcf0dcc8e4f532755ecb13d346cffa363e5eef7f2b"
   end
 
   depends_on "attr" => :build
   depends_on :linux
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args, "--disable-silent-rules"

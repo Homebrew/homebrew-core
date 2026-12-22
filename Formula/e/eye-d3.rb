@@ -3,16 +3,18 @@ class EyeD3 < Formula
 
   desc "Work with ID3 metadata in .mp3 files"
   homepage "https://eyed3.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/ee/aa/5873b98fa5f570724a65757987c155dea68d27f0acae17da1b1ffc8cd0d2/eyed3-0.9.9.tar.gz"
-  sha256 "a8affaae19384aca66f6efef3babd705042a76e546f08e886f5f28691ac62a3b"
+  url "https://files.pythonhosted.org/packages/da/d7/e0be7e8d7fde661403f409ab7ee531b4aef1fcd4f2497fd37e612103a68c/eyed3-0.9.11.tar.gz"
+  sha256 "da84a1a1998090a2fbb2fa5b396b97530b12093e537174f83121bd713a7df827"
   license "GPL-3.0-or-later"
+  compatibility_version 1
   head "https://github.com/nicfit/eyeD3.git", branch: "0.9.x"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "c6bbc59b8cca30423c14cd273ec694b3025e2c3aa2b6425966301121fb791889"
+    manifest_sha256 "1a3b431a002edc83fd88d4419a856af35a7d765fd7f9a5e6151b6618c46aa6d9"
+    sha256 cellar: :any_skip_relocation, all: "47fee506c1460194ecd9c1a5e36508ec0d0e6958ed281830d841403b08895b76"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "deprecation" do
     url "https://files.pythonhosted.org/packages/5a/d3/8ae2869247df154b64c1884d7346d412fed0c49df84db635aab2d1c40e62/deprecation-2.1.0.tar.gz"
@@ -25,9 +27,11 @@ class EyeD3 < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/a1/d4/1fc4078c65507b51b96ca8f8c3ba19e6a61c8253c72794544580a7b6c24d/packaging-25.0.tar.gz"
-    sha256 "d443872c98d677bf60f6a1f2f8c1cb748e8fe762d2bf9d3148b5599295b0fc4f"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

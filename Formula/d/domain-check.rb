@@ -1,21 +1,27 @@
 class DomainCheck < Formula
   desc "CLI tool for checking domain availability using RDAP and WHOIS protocols"
   homepage "https://github.com/saidutt46/domain-check"
-  url "https://github.com/saidutt46/domain-check/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "8ce92177fb4739b9c8d8c262c85d370173769e46411af4418d02acf70876ad54"
+  url "https://github.com/saidutt46/domain-check/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "175e738e72042bd6d6175f7a29b3ca69fca382560f98fd6a6429409d5a86a811"
   license "Apache-2.0"
   head "https://github.com/saidutt46/domain-check.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6dc3a3825a8ed97d4801594785706fbc6de93938bc6fdc51646f90ff48ad8b9b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2f081fb38c78ec4e3e8e5a8c7c9c60824a57472aa3232e4c4301da3cf5eece24"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "58e12669d93aa4548ec57d5bba34e8debedaf5d684113e637f2fada060fd62a6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7155ec86dcf2d43f982b20959c906a2aae5d6abdc1eadcf4c557a13338e8df9d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "247221e67740fbfaa07daeab28b729211c75fec790dbece9a52336f4d9da50d2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "626d05f289cc1e412d8dcd8de8328b928b1b55c0115c33917a125dd262fbc13c"
+    manifest_sha256 "cb3b4c50791565d48cf00b62f8022129608c15e1ffbed4477cde9effae02ae41"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3141987f2defe531925977d9c04542513c88f8afb227cf711fd4625f7e29b88"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c21f777d0a5bb22c766e927c047ea45bd98329ed149982027070505d00ca289b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac1a0e5fa22dc5bbb29b1014d8f0375058e150f270089d157185e5a5c4ad4d16"
+    sha256 cellar: :any,                 arm64_linux:       "3816ad65c085a2c9577af0a42cf86855838550104a84152e4b1e092e4fb181bd"
+    sha256 cellar: :any,                 x86_64_linux:      "4b46bbc27a845659cb95baebd4b7e4c2741d73377c89493f96b7e36368cee1ea"
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "domain-check")

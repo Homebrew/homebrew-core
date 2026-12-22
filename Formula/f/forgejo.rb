@@ -1,24 +1,26 @@
 class Forgejo < Formula
   desc "Self-hosted lightweight software forge"
   homepage "https://forgejo.org/"
-  url "https://codeberg.org/forgejo/forgejo/releases/download/v16.0.3/forgejo-src-16.0.3.tar.gz"
-  sha256 "169df80055a819e3062eab365c384470ad34f71a0b921a58c3dcd1f838c10864"
+  url "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.4/forgejo-src-17.0.4.tar.gz"
+  sha256 "b9161e550ac0e361e318f76381d98c53cc42a051e88d64a5a3e11be805eee78c"
   license "GPL-3.0-or-later"
   head "https://codeberg.org/forgejo/forgejo.git", branch: "forgejo"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f52ddf234221723780afc9ecfbf78fee2329bcd3739a1e4de34134f3c6155300"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2ae238386991a96777e991ed3e2c5691046b789e52ab510b28ccca920ffb9ee4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8fcc713b24ee3345b02347210cb8ad4732666f6c517b31226b8bd1473467838f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5b214434b46ce18259369ffc8fbd65762cc29ff1e08567d965b251f1cb53f9be"
-    sha256 cellar: :any,                 arm64_linux:   "e917f8a91f0d754b49c7f9a5eac49fabb7c4e4c753a87f6bfd90139f08746fb9"
-    sha256 cellar: :any,                 x86_64_linux:  "dba6378fdd65c06e39147296e2d7980a3bc90b9601c399267b79c990ee64d174"
+    manifest_sha256 "ac42ea83d4424ff8601f4d1b2e3bab61356a57f7799445b8d2d980f6877ded98"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7874dff18c9030f4f1b333281719860789f06fe4005b868b466b58a6d8aba61f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6abf78fbd71ac33b739e2f0838d11b3a91eac036224adf5af3bca81e91a3b6c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "84f5e0a2210ce9a24861a279c26dea8265928a3cbb9ddab5957e220c4fb657f2"
+    sha256 cellar: :any,                 arm64_linux:       "6a74946c0b1601b5f8b86f5817442f824f5a91da6391e31736c52d1ddba6b91a"
+    sha256 cellar: :any,                 x86_64_linux:      "d8c6bcab72164f39b282d579c6775ee9af3f431c2cb5461f48d55b8bc5fe8266"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
 
   uses_from_macos "sqlite"
+
+  allow_network_access! :test
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
@@ -44,17 +46,14 @@ class Forgejo < Formula
     ENV["FORGEJO_WORK_DIR"] = testpath
     port = free_port
 
-    pid = spawn bin/"forgejo", "web", "--port", port.to_s, "--install-port", port.to_s
+    with_test_process(bin/"forgejo", "web", "--port", port.to_s, "--install-port", port.to_s) do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused http://localhost:#{port}/api/settings/api")
+      assert_match "Go to default page", output
 
-    output = shell_output("curl --silent --retry 5 --retry-connrefused http://localhost:#{port}/api/settings/api")
-    assert_match "Go to default page", output
+      output = shell_output("curl --silent http://localhost:#{port}/")
+      assert_match "Installation - Forgejo: Beyond coding. We Forge.", output
 
-    output = shell_output("curl --silent http://localhost:#{port}/")
-    assert_match "Installation - Forgejo: Beyond coding. We Forge.", output
-
-    assert_match version.to_s, shell_output("#{bin}/forgejo -v")
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      assert_match version.to_s, shell_output("#{bin}/forgejo -v")
+    end
   end
 end

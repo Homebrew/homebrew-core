@@ -7,16 +7,24 @@ class KubectlTree < Formula
   head "https://github.com/ahmetb/kubectl-tree.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c8c9c1a1c4e2a65ea14c2d7f9990bd8f2fe6c8e3e830919ad640c869e166d046"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "45fd6b68d10fa64ce250f52d574634672c210570ab0b0960a9c84ce42178efa9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1dcd520acf245e481c48b5c08af866a78d69792e4ee18c6f60ae6f14e8a13885"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ba008a72584d6be183422f3d988b35d26141745bcd05d00e0154d637d80f63b1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "224504e2c9fd2de41560172c879f24176d6121fc007c62d2793f9956a271d225"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5a4a5b3d0e76566295fb81859c31ff111b4329a22b147fe1be68a6063abe4ddc"
+    manifest_sha256 "4d70dfd4d2a7a54c89dcaddae5e8d7838bb21d115862562058b86fe3df0bf475"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1226181a7fc2df776dcaba11f5076b8931fdcd101ae883ba9498cab471ac0f43"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8c9c1a1c4e2a65ea14c2d7f9990bd8f2fe6c8e3e830919ad640c869e166d046"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45fd6b68d10fa64ce250f52d574634672c210570ab0b0960a9c84ce42178efa9"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "1dcd520acf245e481c48b5c08af866a78d69792e4ee18c6f60ae6f14e8a13885"
+    sha256 cellar: :any_skip_relocation, sonoma:            "ba008a72584d6be183422f3d988b35d26141745bcd05d00e0154d637d80f63b1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "224504e2c9fd2de41560172c879f24176d6121fc007c62d2793f9956a271d225"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5a4a5b3d0e76566295fb81859c31ff111b4329a22b147fe1be68a6063abe4ddc"
   end
 
   depends_on "go" => :build
   depends_on "kubernetes-cli"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/kubectl-tree"

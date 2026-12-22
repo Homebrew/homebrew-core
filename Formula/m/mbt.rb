@@ -1,21 +1,27 @@
 class Mbt < Formula
   desc "Multi-Target Application (MTA) build tool for Cloud Applications"
   homepage "https://sap.github.io/cloud-mta-build-tool"
-  url "https://github.com/SAP/cloud-mta-build-tool/archive/refs/tags/v1.2.49.tar.gz"
-  sha256 "2fad4220c91a2cd65b055cd80ad4eac265a2c608ab21d0c4c974ceaceb1df524"
+  url "https://github.com/SAP/cloud-mta-build-tool/archive/refs/tags/v1.2.57.tar.gz"
+  sha256 "074e6c7f35f8e252e00e8eda88e5ccb2ad6471243b8c924f3ecc753a07c4e82d"
   license "Apache-2.0"
   head "https://github.com/SAP/cloud-mta-build-tool.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "682eccadecee91e4d8e39c95c12a05b362b185b80130ed82e4a771719e92be68"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "682eccadecee91e4d8e39c95c12a05b362b185b80130ed82e4a771719e92be68"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "682eccadecee91e4d8e39c95c12a05b362b185b80130ed82e4a771719e92be68"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a488b709329ffe18ea54d1c2915ab3a33eacc1d85951574c38760baff39cd2ea"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "58e47a88975233cd653229bd753fc860b556a85bef08aef709d43c2c78a2d290"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5ecf32deb44316832c57d9efe142467a0f3901d224b2f5f3732dfd9b9af24690"
+    manifest_sha256 "edede467ac5e62032a5da690dbf0cea387ce51754cea565d2d18c903eea20b44"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4af5b081846d1c39e6785bcf05f858a7d0581246d4c7511efd5a9fd090bba87"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d4af5b081846d1c39e6785bcf05f858a7d0581246d4c7511efd5a9fd090bba87"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4af5b081846d1c39e6785bcf05f858a7d0581246d4c7511efd5a9fd090bba87"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6b8d6b4dba47a274ce7b7343ae5e957726712fc35a9425f902a65094f021503"
+    sha256 cellar: :any,                 x86_64_linux:      "7744323f6a913ef10174aeb85782bbc4f0295a84d4cd27b2fff48a5dfba81756"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.Version=#{version} -X main.BuildDate=#{time.iso8601}"

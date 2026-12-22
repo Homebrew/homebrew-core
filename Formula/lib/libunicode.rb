@@ -1,17 +1,17 @@
 class Libunicode < Formula
   desc "Modern C++20 Unicode library"
   homepage "https://github.com/contour-terminal/libunicode"
-  url "https://github.com/contour-terminal/libunicode/archive/refs/tags/v0.9.3.tar.gz"
-  sha256 "78b715bc2d929530bc89e47c1c6772b72f511e1831b14e7d6d92cceb62592920"
+  url "https://github.com/contour-terminal/libunicode/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "4e464495bd399fda956c5649c92157ef3d4591fbd194b4499a000f1c02386c2f"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d87a815a68fa968eb1bb053fe6b1fdf2833cdd290fd0ff3e9609be7f29336a26"
-    sha256 cellar: :any, arm64_sequoia: "547e9d97ee56e3f0da1649bc84dd7436eaa739177c84c2f7c8ee1fd1ee589952"
-    sha256 cellar: :any, arm64_sonoma:  "0908f43adef9b8bed573686cb5365f47b2a42226578ce33cf201db6a043f5036"
-    sha256 cellar: :any, sonoma:        "7546d637544f4e2857c54536dbba50f95a1eb32aee4b57b352db353870a3f1d1"
-    sha256 cellar: :any, arm64_linux:   "a372501aa4e4cbef8dc2cfeface7c4ee3cdca87394ede7df56603fd8dd0b8d0e"
-    sha256 cellar: :any, x86_64_linux:  "562aeadd971b66d0a063e4cbf4740e52b8bde3ac93a00c0a6c9e600cbf078e91"
+    manifest_sha256 "80560b501a7f39e50f988ee9d8b54eaa59b3c3cd92e9462dcda880188219a339"
+    sha256 cellar: :any, arm64_golden_gate: "067f1b6dc1664be51cfa81e5c2570185987ac15469661860be9802bc9136958b"
+    sha256 cellar: :any, arm64_tahoe:       "14665e65d56ef2a0f809c204d1b123bf53397edc2d7a902d9de88f8f1a60bd6e"
+    sha256 cellar: :any, arm64_sequoia:     "ff491c884c3c13eab0119b91fa43005e35915fbd2ce9ecf09f6b723652bd8677"
+    sha256 cellar: :any, arm64_linux:       "29f51f37598019420bce0f02593b5f45d7860f33b4f8c9fe0960970e895ad172"
+    sha256 cellar: :any, x86_64_linux:      "001008191c5fdc06ec239890f06d92618ca794d4350bddd893cc8b94cc784bff"
   end
 
   depends_on "cmake" => :build
@@ -32,7 +32,33 @@ class Libunicode < Formula
     cause "Requires C++20 std::format, https://gcc.gnu.org/gcc-13/changes.html#libstdcxx"
   end
 
+  resource "ucd" do
+    url "https://www.unicode.org/Public/17.0.0/ucd/UCD.zip"
+    sha256 "2066d1909b2ea93916ce092da1c0ee4808ea3ef8407c94b4f14f5b7eb263d28e"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/contour-terminal/libunicode/refs/tags/v#{LATEST_VERSION}/CMakeLists.txt"
+      regex(/LIBUNICODE_UCD_VERSION "v?(\d+(?:\.\d+)+)"/i)
+    end
+  end
+
+  resource "idna-mapping-table" do
+    url "https://www.unicode.org/Public/17.0.0/idna/IdnaMappingTable.txt"
+    sha256 "87f05505dc026fdb2bff16132bdc68a8014675836882a9a2b1844540ad3be382"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/contour-terminal/libunicode/refs/tags/v#{LATEST_VERSION}/CMakeLists.txt"
+      regex(/LIBUNICODE_UCD_VERSION "v?(\d+(?:\.\d+)+)"/i)
+    end
+  end
+
+  deny_network_access!
+
   def install
+    ucd = resource("ucd")
+    ucd.stage("_ucd/ucd-#{ucd.version}")
+    resource("idna-mapping-table").stage("_ucd/idna-#{ucd.version}")
+
     args = %W[
       -DLIBUNICODE_EXAMPLES=OFF
       -DLIBUNICODE_TESTING=OFF

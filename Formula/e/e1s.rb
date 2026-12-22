@@ -1,8 +1,8 @@
 class E1s < Formula
   desc "TUI for managing AWS ECS, inspired by k9s"
   homepage "https://github.com/keidarcy/e1s"
-  url "https://github.com/keidarcy/e1s/archive/refs/tags/v1.0.53.tar.gz"
-  sha256 "1f99a3fb44fb784eea7a77aceba7730efa8b0cdac4f1095eebd7be8e355afbda"
+  url "https://github.com/keidarcy/e1s/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "6a538490725d87d0bc6855c28b4fb414edb617d17a2fca616163b3fc6681bf09"
   license "MIT"
   head "https://github.com/keidarcy/e1s.git", branch: "master"
 
@@ -13,15 +13,21 @@ class E1s < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "956efa09d22006af0d594aa4074f5d56a59f59c98b921c2a11b5d178227b4deb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "956efa09d22006af0d594aa4074f5d56a59f59c98b921c2a11b5d178227b4deb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "956efa09d22006af0d594aa4074f5d56a59f59c98b921c2a11b5d178227b4deb"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c26b95f97627bb02af628d243b2b30d9ccc88c0dfc1a6b075ddc64dbf6dc21a9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d82cfca717d176b42ae9de03ffb5552f4f553520fb4fbf81fdc28b8888dcc900"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "954696ee65202bef01a079757c4ed5d3bd8c9bab92f9054b48a5040776df453b"
+    manifest_sha256 "36108c546dd79090570e59602a1c61b35f76ceb96d09cfa72e371d0804f9e9a2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17c98e8b41bf7094146381776a8ba893bdeeab9999fb3563b286cf0d010dad41"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17c98e8b41bf7094146381776a8ba893bdeeab9999fb3563b286cf0d010dad41"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17c98e8b41bf7094146381776a8ba893bdeeab9999fb3563b286cf0d010dad41"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "218eddb67b1eb5e1448a09e510693dda4cb712c5d40b5e93dc87be9319c79332"
+    sha256 cellar: :any,                 x86_64_linux:      "dc4d7da2a771c2ae514147e8b8d708ebe3821c57a7042fb161e890652c97bc42"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/e1s"

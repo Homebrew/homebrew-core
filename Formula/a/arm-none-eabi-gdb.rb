@@ -1,9 +1,9 @@
 class ArmNoneEabiGdb < Formula
   desc "GNU debugger for arm-none-eabi cross development"
   homepage "https://www.gnu.org/software/gdb/"
-  url "https://ftpmirror.gnu.org/gnu/gdb/gdb-17.2.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/gdb/gdb-17.2.tar.xz"
-  sha256 "1c036c0d72e4b3d1fb5c94c88632add6f9d76f4d7c4d2ea793c12a9f19a3228c"
+  url "https://ftpmirror.gnu.org/gdb/gdb-18.1.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/gdb/gdb-18.1.tar.xz"
+  sha256 "cd9fc3fe2b47743840e42c1592d3d87f8302eb18639c0b8b4ba0898002e2348f"
   license "GPL-3.0-or-later"
   head "https://sourceware.org/git/binutils-gdb.git", branch: "master"
 
@@ -12,40 +12,41 @@ class ArmNoneEabiGdb < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "19ff195ba43db782e3372141e75cd917c9a809616f7d8fdc7a8ad8559bc8d8d4"
-    sha256 arm64_sequoia: "2c65dcacf5b6c19079287f80d14ab3be2331dd77240fccf6a13838df240f26d0"
-    sha256 arm64_sonoma:  "b3270d6dfee7ba828fd39f6e7b2347a554c37cceafecf9d8d3fb573e452cb795"
-    sha256 sonoma:        "b234e1006af9ea544524938cc6036419df58a7123f2c444ee12b9f6aaad44d21"
-    sha256 arm64_linux:   "03e8f7a7b814ab6026058b33c9604a0b762e67d342dde2c28acc65aa64eee791"
-    sha256 x86_64_linux:  "2c8bc28b9e200aa0f03bbf6875b731ff8a34c75a9cdcef1bce0b63423c593ffd"
+    rebuild 2
+    manifest_sha256 "3534725210aea0ea931695f3dc2a5ba871b49b4988da8b1a84b086b1f2810323"
+    sha256 arm64_golden_gate: "2320ab678e7e144c1a6044ce875f201fad9d09e3178446d72435094f77f1d9de"
+    sha256 arm64_tahoe:       "67fce6a2642eed6e634b1c81cab770c3ceee8484aa8d678f37089ac6948d442c"
+    sha256 arm64_sequoia:     "8842d13fad824a04177373ec80ff5f2c4f64f8d7890ab6d9353a00d806ec6650"
+    sha256 arm64_linux:       "f2735f9c9b6e491e9fda17607e6c7a6355a512085d6b19e05b117760a0d9ed0e"
+    sha256 x86_64_linux:      "2e8768e1e1120420dacd79c8d2b143418e785a4ee1c2164f75448065136cf23e"
   end
 
   depends_on "pkgconf" => :build
+  depends_on "texinfo" => :build
   depends_on "arm-none-eabi-gcc" => :test
   depends_on "gmp"
   depends_on "mpfr"
-  depends_on "ncurses" # https://github.com/Homebrew/homebrew-core/issues/224294
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "readline"
   depends_on "xz" # required for lzma support
   depends_on "zstd"
 
   uses_from_macos "expat", since: :sequoia # minimum macOS due to python
-
-  # Workaround for https://github.com/Homebrew/brew/issues/19315
-  on_sequoia :or_newer do
-    on_intel do
-      depends_on "expat"
-    end
-  end
-
-  on_system :linux, macos: :ventura_or_newer do
-    depends_on "texinfo" => :build
-  end
+  uses_from_macos "ncurses"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Work around `mvwaddstr` and `mvwaddnstr` in macOS ncurses writing nothing,
+  # which leaves TUI windows such as `layout regs` empty
+  patch do
+    file "Patches/gdb/macos-system-ncurses.patch"
+    type :unofficial
+    resolves "https://github.com/Homebrew/homebrew-core/issues/224294"
+  end
+
+  deny_network_access!
 
   def install
     target = "arm-none-eabi"
@@ -79,7 +80,7 @@ class ArmNoneEabiGdb < Formula
 
   test do
     (testpath/"test.c").write "void _start(void) {}"
-    system "#{Formula["arm-none-eabi-gcc"].bin}/arm-none-eabi-gcc", "-g", "-nostdlib", "test.c"
+    system "#{formula_opt_bin("arm-none-eabi-gcc")}/arm-none-eabi-gcc", "-g", "-nostdlib", "test.c"
     assert_match "Symbol \"_start\" is a function at address 0x",
           shell_output("#{bin}/arm-none-eabi-gdb -batch -ex 'info address _start' a.out")
   end

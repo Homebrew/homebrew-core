@@ -7,19 +7,27 @@ class Gomodifytags < Formula
   head "https://github.com/fatih/gomodifytags.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "2bb3e43ab010627c5f030b08b5dda260dac10c5035303c9188eccaf2e0ab0e04"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "b7474e31cc4b65ec1f641c57a371aa13754a0044cfd63f611f29e594e799ea7f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "6b8b61d88b7f280dce019aca484de7be64234a31ba3b20192e35f3c58dc5e0ac"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "6b8b61d88b7f280dce019aca484de7be64234a31ba3b20192e35f3c58dc5e0ac"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "6b8b61d88b7f280dce019aca484de7be64234a31ba3b20192e35f3c58dc5e0ac"
-    sha256 cellar: :any_skip_relocation, sonoma:         "c45d10a4c19d9898dadbd7b98b07ebcd7f9cf1bcd14641db6d3d665226c4f163"
-    sha256 cellar: :any_skip_relocation, ventura:        "c45d10a4c19d9898dadbd7b98b07ebcd7f9cf1bcd14641db6d3d665226c4f163"
-    sha256 cellar: :any_skip_relocation, monterey:       "c45d10a4c19d9898dadbd7b98b07ebcd7f9cf1bcd14641db6d3d665226c4f163"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "59d33031dcc82467c4a778fb04b3cbae0f2ba73fccce73b0585fdff0fdb6fbaa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "0150f69a9b1e40bc73e41616c4b7cc0d4e515e8eba31756302899a5dd64203cd"
+    manifest_sha256 "e0fe61b2a8f20c0ba39d61b78efe45b5d82633f14e81613ee108c58d5ba7ad04"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bc55c4951c0e1f7e2e55e4c4e4f129e0f4148859fa0ab013924621ebd4b4c0ae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2bb3e43ab010627c5f030b08b5dda260dac10c5035303c9188eccaf2e0ab0e04"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7474e31cc4b65ec1f641c57a371aa13754a0044cfd63f611f29e594e799ea7f"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "6b8b61d88b7f280dce019aca484de7be64234a31ba3b20192e35f3c58dc5e0ac"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "6b8b61d88b7f280dce019aca484de7be64234a31ba3b20192e35f3c58dc5e0ac"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "6b8b61d88b7f280dce019aca484de7be64234a31ba3b20192e35f3c58dc5e0ac"
+    sha256 cellar: :any_skip_relocation, sonoma:            "c45d10a4c19d9898dadbd7b98b07ebcd7f9cf1bcd14641db6d3d665226c4f163"
+    sha256 cellar: :any_skip_relocation, ventura:           "c45d10a4c19d9898dadbd7b98b07ebcd7f9cf1bcd14641db6d3d665226c4f163"
+    sha256 cellar: :any_skip_relocation, monterey:          "c45d10a4c19d9898dadbd7b98b07ebcd7f9cf1bcd14641db6d3d665226c4f163"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "59d33031dcc82467c4a778fb04b3cbae0f2ba73fccce73b0585fdff0fdb6fbaa"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0150f69a9b1e40bc73e41616c4b7cc0d4e515e8eba31756302899a5dd64203cd"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

@@ -1,21 +1,25 @@
 class Svlang < Formula
   desc "SystemVerilog compiler and language services"
   homepage "https://sv-lang.com/"
-  url "https://github.com/MikePopoloski/slang/archive/refs/tags/v11.0.tar.gz"
-  sha256 "50676d5a9adbefb97d266a4b174e6b0513901afd5ac57a6cdfea0a61149c3704"
+  url "https://github.com/MikePopoloski/slang/archive/refs/tags/v12.2.tar.gz"
+  sha256 "29c8dee801e489e10f84ebc8a65b641bbcee18614fd183223b35e85c2461b6ab"
   license "MIT"
+  revision 1
   head "https://github.com/MikePopoloski/slang.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a5182e41983044275fc167af043d81ea8d202821017f8417d094a9c94f910600"
-    sha256 cellar: :any, arm64_sequoia: "87aa125dca574a01827c92420c92b15a081597e4c03c1b2e09cb788919c91d79"
-    sha256 cellar: :any, arm64_sonoma:  "dc82f99aa17fdd9b112627b0c20134a3406efe2fb607ef16b58519f777f6f7af"
-    sha256 cellar: :any, sonoma:        "8841904fbbe822758474f70428b8c3978448b9b1b0a3e96c1dcbe2883bc5336d"
-    sha256 cellar: :any, arm64_linux:   "5c4e0748b60d9749502143b043f1d0e639f98aa476ed654b46ffe620387bb6e3"
-    sha256 cellar: :any, x86_64_linux:  "b960c02e941ea96322f3540dd07c271537edaf6c05f44db4f62e276b7db304ee"
+    rebuild 1
+    manifest_sha256 "b81786851715f8a1628f73c2348021a15f2621f4cb8be677e35924bfb315015c"
+    sha256 cellar: :any, arm64_golden_gate: "9d0849c6f22e6f2f2f24676d123fe50e004ffe7592723dd6e6e82153063a42e8"
+    sha256 cellar: :any, arm64_tahoe:       "19530b3e481a6e6f4d7b751072729002d34b077b9c9254531f52334284905a52"
+    sha256 cellar: :any, arm64_sequoia:     "4267fb30cf46d0854e2b6204ed94b247dc386f93eb66cec7f0f1122f688550b6"
+    sha256 cellar: :any, arm64_linux:       "b8b64fe35535174a6662e29a4655e19cae86f600d04b713b808a08f399b77e80"
+    sha256 cellar: :any, x86_64_linux:      "f5f5a9634355b50d7e8c2c6b562912a05983c0efda62d2abc2fd1bc171d6e6af"
   end
 
+  depends_on "boost" => :build
   depends_on "cmake" => :build
+  depends_on "tomlplusplus" => :build
   depends_on "fmt"
   depends_on "mimalloc"
 
@@ -31,16 +35,19 @@ class Svlang < Formula
     cause "needs std::views::join, missing from the macOS 14 SDK's libc++"
   end
 
-  def install
-    # `fmt/core.h` stopped pulling in `fmt::format` in fmt 12.2, remove in next release
-    ENV.append_to_cflags "-DFMT_DEPRECATED_HEAVY_CORE"
+  deny_network_access!
 
+  def install
     args = %w[
+      -DBUILD_SHARED_LIBS=ON
       -DHOMEBREW_ALLOW_FETCHCONTENT=ON
       -DFETCHCONTENT_FULLY_DISCONNECTED=ON
       -DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS
       -DSLANG_INCLUDE_TESTS=OFF
       -DSLANG_INCLUDE_TOOLS=ON
+      -DSLANG_USE_SYSTEM_BOOST=ON
+      -DSLANG_USE_SYSTEM_FMT=ON
+      -DSLANG_USE_SYSTEM_TOMLPLUSPLUS=ON
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args

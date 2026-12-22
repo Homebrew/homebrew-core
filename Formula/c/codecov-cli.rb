@@ -3,29 +3,30 @@ class CodecovCli < Formula
 
   desc "Codecov's command-line interface"
   homepage "https://cli.codecov.io/"
-  url "https://files.pythonhosted.org/packages/b8/c3/d097b669f1d794d956e4afc52cf5d2ce3d1d0bc42cb3505092fbb5b4d319/codecov_cli-11.3.1.tar.gz"
-  sha256 "316bd39d0e90491b9bd609bc4ad0c2c037ee9c724faf4b2b72c1f70755d4e616"
+  url "https://files.pythonhosted.org/packages/f2/19/1367324bced99f812abb12258ea210aa15a35de424916fd2af6eea47da69/codecov_cli-11.3.2.tar.gz"
+  sha256 "efe8c3aad2fae8f1645d9498d56647e57acfc8f97bcb22167233f7f9f3dfb95b"
   license "Apache-2.0"
+  head "https://github.com/codecov/codecov-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "95d320429fad70ed6f5e0247b26aaf7a363d24dffe0a90f169b170e04c2f40ea"
-    sha256 cellar: :any, arm64_sequoia: "1b5b70c4ffa1e44ad6f0e86910df40e60141795c877d606a75f93b21648b5fae"
-    sha256 cellar: :any, arm64_sonoma:  "4ad3da9686921f3c6fb0688813f7d69be01da5ed33723df733dc503fed0d760d"
-    sha256 cellar: :any, sonoma:        "dadc1647832a92dfa13f85542b4ea14bfaf2be0172708be86e73e116945b5727"
-    sha256 cellar: :any, arm64_linux:   "a7d8b91c9b81ac8c410d3cbbf916d5f255ba34d392c530268625ed6d201d6652"
-    sha256 cellar: :any, x86_64_linux:  "67356e9a85d1b0656f9ad03b7e2bd4cf4d8abf5fd1611a3543167b8815dad720"
+    manifest_sha256 "fd711351b2604e079df8b9a55327a552a51d98478166b146f082a02be14b2a64"
+    sha256 cellar: :any, arm64_golden_gate: "be39a692b3532dd6916f0fe7d7818eb96db4b894cee6215257d3de6911216bbb"
+    sha256 cellar: :any, arm64_tahoe:       "7275d21d76a057e7bbde21764739c56eefe0e37bb7b18b51600e65dde2ecee8d"
+    sha256 cellar: :any, arm64_sequoia:     "676f8c0815bf63119e0feb666c5131d66fcc2cba469127acb8cd72225a36a45e"
+    sha256 cellar: :any, arm64_linux:       "6609005450b7a72cd19669bffb4ee0393df578e6a4c1898a3ece4e591206aeb7"
+    sha256 cellar: :any, x86_64_linux:      "756d48462d90aa5abe13a6bd06db1a69b839b730237823fadde2ec3f19ab8aa6"
   end
 
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages exclude_packages: "certifi"
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/bd/2a/23f34ec9d04624958e137efdc394888716353190e75f25dd22c7a2c7a8aa/charset_normalizer-3.4.9.tar.gz"
-    sha256 "673611bbd43f0810bec0b0f028ddeaaa501190339cac411f347ac76917c3ae7b"
+    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
+    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
   end
 
   resource "click" do
@@ -34,13 +35,13 @@ class CodecovCli < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/cd/63/9496c57188a2ee585e0f1db071d75089a11e98aa86eb99d9d7618fc1edce/idna-3.18.tar.gz"
-    sha256 "ffb385a7e039654cef1ab9ef32c6fafe283c0c0467bba1d9029738ce4a14a848"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "ijson" do
-    url "https://files.pythonhosted.org/packages/3a/06/b31f040a8764336a11152e474a7abcb3782fedb0d1cdf78f442b82878c56/ijson-3.5.1.tar.gz"
-    sha256 "af40bd1a85f55db0b8b30715c858761306bd92d5590148636f75c3309e6e76bd"
+    url "https://files.pythonhosted.org/packages/75/61/4066af787ed25bfca02c3edd2d7fd489b1b5ca27b54b400b187e5f2865e7/ijson-3.6.0.tar.gz"
+    sha256 "ec8f9265524e724905ecf00bdd061c374baaa8d5045ef50425695fb06efb45f5"
   end
 
   resource "pyyaml" do
@@ -54,8 +55,8 @@ class CodecovCli < Formula
   end
 
   resource "sentry-sdk" do
-    url "https://files.pythonhosted.org/packages/60/31/b7341f156a5f6f36f0b4845d6f1c28a2ae4799171dba7007f3a1e9b234b4/sentry_sdk-2.64.0.tar.gz"
-    sha256 "68be2c29e14ae310f8a39e1a79916b6d85c6cb41dcce789d14ff05fe293e4c55"
+    url "https://files.pythonhosted.org/packages/c5/3b/1e47acf2456781c26e12007379ecc154bf310b8f64d40390d78b791d55c3/sentry_sdk-2.73.0.tar.gz"
+    sha256 "4a2ab97b16e4693c325ab361c7bbbb346dbc7d0bc0150922d795a25bac8d5280"
   end
 
   resource "test-results-parser" do
@@ -64,11 +65,16 @@ class CodecovCli < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
+  allow_network_access! :build
+
   def install
+    # TODO: Remove when test-results-parser supports Python 3.15: https://github.com/codecov/test-results-parser/issues/97
+    ENV["PYO3_USE_ABI3_FORWARD_COMPATIBILITY"] = "1"
+
     virtualenv_install_with_resources
 
     generate_completions_from_executable(bin/"codecovcli", shell_parameter_format: :click)
@@ -76,6 +82,15 @@ class CodecovCli < Formula
 
   test do
     assert_equal "codecovcli, version #{version}\n", shell_output("#{bin}/codecovcli --version")
+
+    system libexec/"bin/python", "-c", <<~PYTHON
+      from test_results_parser import Outcome, parse_junit_xml
+
+      result = parse_junit_xml(b'<testsuite name="example"><testcase name="success" time="0.1"/></testsuite>')
+      assert len(result.testruns) == 1
+      assert result.testruns[0].name == "success"
+      assert result.testruns[0].outcome == Outcome.Pass
+    PYTHON
 
     (testpath/"coverage.json").write <<~JSON
       {

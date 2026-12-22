@@ -1,8 +1,8 @@
 class Atari800 < Formula
   desc "Atari 8-bit machine emulator"
   homepage "https://atari800.github.io/"
-  url "https://github.com/atari800/atari800/releases/download/ATARI800_7_1_2/atari800-7.1.2-src.tgz"
-  sha256 "9602badfd7c45551cb5c4cc77f862af377c43a07caaa0bfc77ac87f9179673e3"
+  url "https://github.com/atari800/atari800/releases/download/ATARI800_7_3_1/atari800-7.3.1-src.tgz"
+  sha256 "61b53aa27a0b8bf58ca8c1065e4494dd643687d54471aac8913030ae98761c13"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -14,12 +14,12 @@ class Atari800 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ead342a44a99702268f6ac063affae6865e23dbb958c5816bbd36d74bd7a5b76"
-    sha256 cellar: :any, arm64_sequoia: "b4b5a4e801826dd486726a8ad2475115c3ebfdda8aad73bbb04fc2dd68c92a4b"
-    sha256 cellar: :any, arm64_sonoma:  "8a729644bf33cb139b3ba9b5402e9f7501784ffc3e6b9bba9f5a2c71700b1abc"
-    sha256 cellar: :any, sonoma:        "01da96e221060afbb1f74ce602208bc83a73653f287044b3cd1674028f3b24ff"
-    sha256 cellar: :any, arm64_linux:   "3ee1fbff7fa7788a73771565abf5e56632817bf0b9be2312ecd0183b94a656f8"
-    sha256 cellar: :any, x86_64_linux:  "36fa5a1669964012f938dbad4b4e4172376b38139ea2e74d9b428042f7fa125c"
+    manifest_sha256 "01ce63af4360194863a34c3c57534ad78e61dd7e14524d38c2da4a52b4b31967"
+    sha256 cellar: :any, arm64_golden_gate: "9378f75ab5e58b3b09c395f6676d93caa40d39400758c2478b483c36af2cb769"
+    sha256 cellar: :any, arm64_tahoe:       "862041c8d8993970b4ba348d5a41189f452faf3a9b9c60d35541a669a7b6947a"
+    sha256 cellar: :any, arm64_sequoia:     "bfad143f74dbfd6d8c7803ec06685631e65d06c560596403907d3a1c905e18ce"
+    sha256 cellar: :any, arm64_linux:       "0a1bf8ada340e85540bb4d19aa7aa87366c71683c6dcce0d387056f5e42c2d64"
+    sha256 cellar: :any, x86_64_linux:      "12d79c4eaa659510e43b18b080f5d915e8005f60a1685d89640e42cc15ed7e4b"
   end
 
   head do
@@ -37,6 +37,8 @@ class Atari800 < Formula
     depends_on "readline"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?

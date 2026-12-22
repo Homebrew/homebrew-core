@@ -1,24 +1,29 @@
 class Trivy < Formula
   desc "Vulnerability scanner for container images, file systems, and Git repos"
   homepage "https://trivy.dev/"
-  url "https://github.com/aquasecurity/trivy/archive/refs/tags/v0.74.0.tar.gz"
-  sha256 "04268af574690b84bc3474a5f19e002cd6da3e16899fac9fd39c6e84e7843940"
+  url "https://github.com/aquasecurity/trivy/archive/refs/tags/v0.77.0.tar.gz"
+  sha256 "88eea432e845c9737c1954e2169c28bf70a3d30743d3c99e4d7b13677b37612f"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/aquasecurity/trivy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e2d5390bfd71240ba47eb2ef480d95b172d7379ff2a7d7c74024efa44ecad4b4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dac4c732a6accc32250b680c47c84a4f5c66bed80405c0ccc30526586581d080"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e0163b35fb42cca43a4b1bd813ed0138d10e91a5942e20fa0d7d2489f2ed3c5c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "94ef7d1e238b3f48415445be41799b5e229495e57192665fdf569e09f82d38c9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7db8a5e8c1cadbc46fead3c842d3bcdcd883c4d0013c9a61febdd20239721ebd"
-    sha256 cellar: :any,                 x86_64_linux:  "3ff0409831540fa6fdb8208be7bfb2e4d5acd45cdba93849e815bfd8242d9322"
+    manifest_sha256 "aa002f116ecb97909a55edaa2a8a8ae5b926a41e527699c6f8b6fef9a78e46eb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3fbd13663328bc1128451e63ccc20892e9c52a203d93c069d7f92380e8d1842f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b57dc8d8894b6855757033678b9e3a85198770a179cf5cf4d2c386d49cd766f3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cdc0c408cb55aa49ff2bb8c4129e2ae4003b1432faee39d5daf6b75418d973f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f99e8d15a688014e226cc363ce973cf53f27049d11a8918c5b6aa4f199f2105"
+    sha256 cellar: :any,                 x86_64_linux:      "2158f5f3942e76a50eb0931395099c0a9c6822fe401c1db96de70c39ca1767c4"
   end
 
-  # TODO: unpin go@1.26 when trivy supports go 1.27
-  # ref: https://github.com/aquasecurity/trivy/pull/11127
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
+
+  # `test do` block downloads a container image and the vulnerability DB
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["GOEXPERIMENT"] = "jsonv2"

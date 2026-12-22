@@ -1,17 +1,21 @@
 class Meson < Formula
   desc "Fast and user friendly build system"
   homepage "https://mesonbuild.com/"
-  url "https://github.com/mesonbuild/meson/releases/download/1.12.0/meson-1.12.0.tar.gz"
-  sha256 "88afe0c20e52030218924ac37d0c81c59b4b5f3ae3752c8c6d7470c7d365886c"
+  url "https://github.com/mesonbuild/meson/releases/download/1.13.0/meson-1.13.0.tar.gz"
+  sha256 "9c689a80a73bd51d98868f463f3554a64e4def838a609c2bfd223f048b0c2d02"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "9eab9abe1614db897c8c9e0052f409717b0ff782ddfa3ec8b0bf7947ca269df3"
+    manifest_sha256 "80da2d9816ed6a622191ccc43a46d3192273f4964abe9a35b1e6ed1343c78297"
+    sha256 cellar: :any_skip_relocation, all: "dc948bfb3d92b17805b6d4f2572f0b613e9bba36fc722d64198b454875af5755"
   end
 
   depends_on "ninja"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."

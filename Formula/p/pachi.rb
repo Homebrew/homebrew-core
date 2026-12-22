@@ -7,15 +7,16 @@ class Pachi < Formula
     "GPL-2.0-only",
     "BSD-2-Clause", # `caffe`
   ]
-  revision 5
+  revision 7
   head "https://github.com/pasky/pachi.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "734625ac6d675722426e52eaaf7e1e563b4f8d146c4b03fad7157b1a46d56a83"
-    sha256 arm64_sequoia: "e2b2f3ac17be9b585a4f23951c150d0fa38c4e852c3807acefde1e6e3da8c5cf"
-    sha256 arm64_sonoma:  "f52dd39d2b20068be6a16840ed41b2b061df4f3e42efe1857d3f9d5f2712fa94"
-    sha256 arm64_linux:   "12ca150737445d171efc9e7fdd8e1431435720af44193ff9d30fb36d92b6f95a"
-    sha256 x86_64_linux:  "f06d9c3a2fc42db7f8ea8711a09b63be9f83863d24e0976ed73c4710d3a8d65d"
+    manifest_sha256 "0dbba34f0f62591ed1057b1757f2afed27ba9d266f90f818bfb9b62a6692e179"
+    sha256 arm64_golden_gate: "6d74ddf7b29e1f319a98405d6ed1b9622e4f8a313453d3ec95120ff620214b97"
+    sha256 arm64_tahoe:       "41161ee1beacdfe654207dc2ab7383cdb20f7ee36a5fb866a2a01fa0d648af4e"
+    sha256 arm64_sequoia:     "8b619ff7252670e6b56751282005f6a2755dad4f600ea83ebcbac0e0666d03c6"
+    sha256 arm64_linux:       "a32671a52291e5db56ea42a76e9bc60c38fbce2788a72d090868b8e061fd8f38"
+    sha256 x86_64_linux:      "cc9dde7b7712c744b3b2946fb5146a0c35566d36c3d79b6224d4855351c8fd63"
   end
 
   depends_on "cmake" => :build
@@ -42,8 +43,20 @@ class Pachi < Formula
     end
   end
 
+  resource "detlef54" do
+    url "https://github.com/pasky/pachi/releases/download/pachi_networks/detlef54.zip"
+    sha256 "a165a7a1b8ab4b023297c63b845eb603127ec18148bfb69fe540443575b339df"
+  end
+
+  resource "opening.dat" do
+    url "https://github.com/pasky/pachi/releases/download/pachi-10.00-satsugen/opening.dat.zip"
+    sha256 "b973410173b8b45528b1c8ecf3cb7f903c01ac8f549bccbb636a663d89063db6"
+  end
+
   # Fix glog LogSeverity cast, portable rpath.
   patch :DATA
+
+  deny_network_access!
 
   def install
     caffe_prefix = libexec/"caffe"
@@ -94,6 +107,12 @@ class Pachi < Formula
       (caffe_prefix/"include").install "include/caffe"
       (caffe_prefix/"include/caffe").install "build/include/caffe/proto"
     end
+
+    resource("detlef54").stage do
+      buildpath.install "detlef54.prototxt", "detlef54.trained"
+    end
+
+    resource("opening.dat").stage(buildpath)
 
     katago_model = "g170e-b20c256x2-s5303129600-d1228401921.bin.gz" # from resource of katago formula
 

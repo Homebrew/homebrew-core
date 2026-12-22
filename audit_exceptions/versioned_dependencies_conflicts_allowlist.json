@@ -1,5 +1,7 @@
 [
   "hive",
+  "klee",
   "opencoarrays",
-  "pake"
+  "sapling",
+  "thors-anvil"
 ]

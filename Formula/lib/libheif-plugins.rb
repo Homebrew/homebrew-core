@@ -1,23 +1,26 @@
 class LibheifPlugins < Formula
   desc "ISO/IEC 23008-12:2017 HEIF file format decoder and encoder"
   homepage "https://www.libde265.org/"
-  url "https://github.com/strukturag/libheif/releases/download/v1.23.3/libheif-1.23.3.tar.gz"
-  sha256 "11c1179e0e4bec33624b87f22ec42c1e993a40d946d44d26f9c431cf1456a863"
+  url "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz"
+  sha256 "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475"
   license "LGPL-3.0-or-later"
+  revision 1
 
   livecheck do
     formula "libheif"
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3b5c20d59ce48181aba57e2eb62569ed3484bac67ce332b79addff9fdd99e567"
-    sha256 cellar: :any, arm64_sequoia: "7b7455e0ec14d457f534b6436d3e620f7d801f5593d9698d9f3ead5926c5f623"
-    sha256 cellar: :any, arm64_sonoma:  "16ad1387403e50e1462db10937b747c21f58563aad0475261bca2b08b8fa664f"
-    sha256 cellar: :any, arm64_linux:   "110e552f888e7c216f8cfc310db390740b7a24e8b3b281dcaa193434262c0d84"
-    sha256 cellar: :any, x86_64_linux:  "4e00c2890a2df5d43062519ecd80a8d04a32501b7a613cc63e10b092fe286710"
+    manifest_sha256 "f706ac092eba23f9aeef8bf31d2d799e712f4849d5c6ba424c5c8d9579e71830"
+    sha256 cellar: :any, arm64_golden_gate: "d4dc196e0b515c875bda6a658eb440870490bfcc33c3f5e94c8ba16ff4715d7f"
+    sha256 cellar: :any, arm64_tahoe:       "bdc5a65726583d24adcc7d7922d5d4ef2c5d2e5bdee1a6389c8f74ac5fc9ac16"
+    sha256 cellar: :any, arm64_sequoia:     "bc39a9a63aeaad2434c493cb991e84377e16aba02f3d2fb266070a630cfd6d6e"
+    sha256 cellar: :any, arm64_linux:       "7ed22f954ba8caed4c5ae7afcc5da67a8054f25b3a6afaf8febcb4b276315a54"
+    sha256 cellar: :any, x86_64_linux:      "2d7de8bdaa19608345e9981aa8e99be2e537399d5dd9f84540ed60212b3d3b16"
   end
 
   depends_on "cmake" => :build
+
   depends_on "pkgconf" => :build
 
   depends_on "dav1d"
@@ -30,6 +33,7 @@ class LibheifPlugins < Formula
   depends_on "svt-av1"
   depends_on "x264"
 
+  deny_network_access!
   def install
     # Enabling plugins for "popular" formulae
     plugins = %w[
@@ -45,8 +49,9 @@ class LibheifPlugins < Formula
       X264
     ]
 
+    plugin_rpath = rpath(source: lib/"libheif", target: formula_opt_lib("libheif"))
     args = %W[
-      -DCMAKE_INSTALL_RPATH=#{rpath(source: lib/"libheif", target: formula_opt_lib("libheif"))}
+      -DCMAKE_INSTALL_RPATH=#{plugin_rpath}
       -DPLUGIN_DIRECTORY=#{HOMEBREW_PREFIX}/lib/libheif
       -DPLUGIN_INSTALL_DIRECTORY=#{lib}/libheif
       -DWITH_AOM_DECODER=OFF
@@ -64,7 +69,7 @@ class LibheifPlugins < Formula
   end
 
   test do
-    libheif_bin = Formula["libheif"].bin
+    libheif_bin = formula_opt_bin("libheif")
     decoders = shell_output("#{libheif_bin}/heif-dec --list-decoders")
     encoders = shell_output("#{libheif_bin}/heif-enc --list-encoders")
 

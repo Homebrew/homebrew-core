@@ -1,20 +1,26 @@
 class Betterglobekey < Formula
   desc "Reworked Globe key for faster input source switching"
   homepage "https://github.com/Serpentiel/betterglobekey"
-  url "https://github.com/Serpentiel/betterglobekey/archive/refs/tags/v4.0.1.tar.gz"
-  sha256 "7afa2128bbd2fb2a7c33f4a9b6c2ddfe26a370017d9eb8a0dee904c49f7e915d"
+  url "https://github.com/Serpentiel/betterglobekey/archive/refs/tags/v4.3.2.tar.gz"
+  sha256 "34e920e9a72bd403f33ffaeb01913765b92e2126ccc3f468fff61db6d93e3951"
   license "MIT"
   head "https://github.com/Serpentiel/betterglobekey.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4ec4d470351e26b94f5b40dd679386bebe4b4a3803125a1eac90f9c3c7b31f85"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bc368174670be60a8cb0c1bcd89790106832a97f37a56c2c4881a802a75e4f0d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "45dd809d958a950aa2e1205ea76359ff68b47dae3dd36136d3d1569bc3f5ef77"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5a38b512bc8138cf37502d6db7fa86adccf5d886d283682c5687ee546d2e3a26"
+    manifest_sha256 "cb8e9eb25dbea2dc91d768bb4248ce7f24cd99d0de92ed0f9dcd42405013ba49"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53378e9a7b3568af2d8dd937b26f3093ea6857a6c84a1e5f012758477d55d93c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9c4fe7be4741b74ce7cc33da23aca66147e578da2fb5777ddb3651db44dc6e87"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "131009dd80247ddbfc679b0cfebd042d40fc695fdc72c0bec66d560e39315edd"
   end
 
   depends_on "go" => :build
   depends_on :macos
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

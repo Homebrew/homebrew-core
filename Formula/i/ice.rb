@@ -1,8 +1,8 @@
 class Ice < Formula
   desc "Comprehensive RPC framework"
   homepage "https://zeroc.com"
-  url "https://github.com/zeroc-ice/ice/archive/refs/tags/v3.8.2.tar.gz"
-  sha256 "d350ebbcdd7971fafccebfdf1e99db139dc6d121f5a5dcdc4036256206735078"
+  url "https://github.com/zeroc-ice/ice/archive/refs/tags/v3.8.3.tar.gz"
+  sha256 "62240ed349317f72269ebf1b26e8b3629a09ad9a915031e942e83f75e9fb6971"
   # See https://github.com/zeroc-ice/ice/blob/main/ICE_LICENSE for a special
   # exception to combine Ice with the OpenSSL library and Apache-2.0 libraries
   license "GPL-2.0-only"
@@ -13,12 +13,13 @@ class Ice < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e5531b89902400d1d4c92be7fba9f2f23d698cf1d294c7df5acbccd4560973d4"
-    sha256 cellar: :any, arm64_sequoia: "0e908f79827033d24305469f2e446aaee91cd7cec82f4e5340a49de087f6ee5c"
-    sha256 cellar: :any, arm64_sonoma:  "554344817bb31eba6bf45a8ca40f545612eb22bbabdbe2dd86bd4f9302125420"
-    sha256 cellar: :any, sonoma:        "0f68d166703bf0a112710432b7f366334d4d781a8ebc0dffb19a3c2871246e1c"
-    sha256 cellar: :any, arm64_linux:   "89bb7e85d0ea9aaca429730a46207589bfbd9dfc8f749c9226646a446eaa8d75"
-    sha256 cellar: :any, x86_64_linux:  "dd11f21ce440a415e2652185e6cea0e8e8dde2eba6d365da127a70289f1de9c3"
+    rebuild 1
+    manifest_sha256 "722d8d06dc6b5f034eb234c4d08f280a575d33686affac6be7730f56966e6bdd"
+    sha256 cellar: :any, arm64_golden_gate: "8e073f0de8b5851202081052d662844ac4fff71b610af8a666241bab1d7e6d22"
+    sha256 cellar: :any, arm64_tahoe:       "e59ea26dbcd53be26c2cc49f5025c66e9ce43da5ee49306a2dd1c721ab87a64f"
+    sha256 cellar: :any, arm64_sequoia:     "5d405e0f2fac608487efea6d942b94c509fd89797c5cb115a5dc8eb2a0c82eed"
+    sha256 cellar: :any, arm64_linux:       "2dc3df4164dd9eb9242483c04b17fd34bb66d198af413f8fc56e25ce99e6f41d"
+    sha256 cellar: :any, x86_64_linux:      "065f81ee9430824803fa10f2dec841717271e22473b3b691fd521ccf6a67dfd2"
   end
 
   depends_on "lmdb"
@@ -30,13 +31,17 @@ class Ice < Formula
   uses_from_macos "libxcrypt"
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
+
+  allow_network_access! :test
 
   def install
     if DevelopmentTools.clang_build_version < 1700
       inreplace "config/Make.rules.Darwin", "-Wl,-max_default_common_align,0x4000", ""
     end
+    # Work around some const correctness when using OpenSSL 4
+    ENV.append_to_cflags "-fpermissive" if OS.linux?
 
     args = [
       "prefix=#{prefix}",
@@ -85,8 +90,8 @@ class Ice < Formula
     CPP
 
     system bin/"slice2cpp", "Hello.ice"
-    system ENV.cxx, "-std=c++20", "-c", "-I#{include}", "Hello.cpp"
-    system ENV.cxx, "-std=c++20", "-c", "-I#{include}", "Test.cpp"
+    system ENV.cxx, "-std=c++20", "-c", "-I#{include}", "-I#{formula_opt_include("openssl@4")}", "Hello.cpp"
+    system ENV.cxx, "-std=c++20", "-c", "-I#{include}", "-I#{formula_opt_include("openssl@4")}", "Test.cpp"
     system ENV.cxx, "-L#{lib}", "-o", "test", "Test.o", "Hello.o", "-lIce", "-lpthread"
     system "./test"
   end

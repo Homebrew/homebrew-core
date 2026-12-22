@@ -1,20 +1,22 @@
 class PetscComplex < Formula
   desc "Portable, Extensible Toolkit for Scientific Computation (complex)"
   homepage "https://petsc.org/"
-  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.25.5.tar.gz"
-  sha256 "6d61c472db39006d261542d1a42f1fa6c52d6e89f9e77041386189aa8c24b490"
+  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.26.2.tar.gz"
+  sha256 "991dfb273ffa2c31d0730c5066ef1a733ffb6bd8c865474ca8bf107caf1d34ca"
   license "BSD-2-Clause"
+  compatibility_version 1
 
   livecheck do
     formula "petsc"
   end
 
   bottle do
-    sha256 arm64_tahoe:   "9f06d4b805ded4054e30a111223984aefbaec206b5c78d27ae0c7142561328c7"
-    sha256 arm64_sequoia: "135626b0125b31f2b39c7c684529dff4d1f89cda4fd728e41784a01408519f6b"
-    sha256 arm64_sonoma:  "b42c430ea65ada14e5d64d837cb23ed64bc46179ab90e755cc5bf8d444c98e43"
-    sha256 arm64_linux:   "25714b37da187eed13038e051d228e666201cb2a2ac902e9554d9c660af98e8d"
-    sha256 x86_64_linux:  "d66bb400150ed33018e78b3316ef96c28879e63e5893aa08b3659f0184d78041"
+    manifest_sha256 "bd1075fa86f59031495a968ab385a266dec9ce5f9e3f94e06f47b7735321afc4"
+    sha256 arm64_golden_gate: "fc1fdc048eb831ecd355219e927e5cc956d97775f05b3c985646bba13a7a0315"
+    sha256 arm64_tahoe:       "6744890b06d4d75001200b7144b5d516cccc1e4496e5dbc1a96607bd28319d9c"
+    sha256 arm64_sequoia:     "b359a5ae4017261a4dffe9c4cdba50c791e3f782a81ae3a916b68066478d6300"
+    sha256 arm64_linux:       "a0029a5bdec676b29b5ec96837a2ec8c6f2b8397917f5e404bcb69d44a995a7e"
+    sha256 x86_64_linux:      "ed39520bc0ecae7dbdf3a42680e9d39b3b96bfd43240f2ac8f6ab98e5d2c47ef"
   end
 
   depends_on "fftw"
@@ -30,6 +32,8 @@ class PetscComplex < Formula
   uses_from_macos "python" => :build
 
   conflicts_with "petsc", because: "petsc must be installed with either real or complex support, not both"
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}",

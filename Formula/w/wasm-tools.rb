@@ -1,9 +1,14 @@
 class WasmTools < Formula
   desc "Low level tooling for WebAssembly in Rust"
   homepage "https://github.com/bytecodealliance/wasm-tools"
-  url "https://github.com/bytecodealliance/wasm-tools/archive/refs/tags/v1.258.0.tar.gz"
-  sha256 "14a867a7f5ae233f27c6ad93c2ce6153afa43bf93b0a60450b8ba789d65f8ce4"
-  license "Apache-2.0" => { with: "LLVM-exception" }
+  url "https://github.com/bytecodealliance/wasm-tools/archive/refs/tags/v1.264.0.tar.gz"
+  sha256 "7e5377e651a477f7353030fba84b05d1c03673cb7d3c20cba799cc6009b653f9"
+  license any_of: [
+    { "Apache-2.0" => { with: "LLVM-exception" } },
+    "Apache-2.0",
+    "MIT",
+  ]
+  compatibility_version 1
   head "https://github.com/bytecodealliance/wasm-tools.git", branch: "main"
 
   livecheck do
@@ -12,15 +17,21 @@ class WasmTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "19c56a325742786e2984d50028dc7219f5ddd029229504a00b5e3446bf94becb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bdffec88981a2b3671ffb082af534dd25ac18f83bd47c5b64ce3d0f84f37c5a7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e05450b7ec4800488c7a26e36403cb8a2735e939a75c9d2ef770e7979d7c5777"
-    sha256 cellar: :any_skip_relocation, sonoma:        "190d88f8cd1b4611f5094a3347226def943beb5f2c04f63775ba75069d89222e"
-    sha256 cellar: :any,                 arm64_linux:   "9c968287ac519fd3110346b63a56e0ab3b651941080ec65fb196dc35a335c351"
-    sha256 cellar: :any,                 x86_64_linux:  "12e9de705ae8366c64027499e6b80ee79fd2a628e45c74ca2e687bdc0dd8237a"
+    manifest_sha256 "20fd1b1a4d0eabebf2fbeacc08d095b0554f21227a4003154e3dc9a9a1f62210"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d8f5f08823d9fdda178989dbddd7fb5bd7d24d7a001b75d0fe5e85e9b68511c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb94d9b6922ec224ca710753e5bc65342e8f41cff4226a44a186a35c2feb9d44"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5ec651344d8a6bdf2ef1a7cf3a2cd654a633eba409e3c14d3e8ff0a36bc268e"
+    sha256 cellar: :any,                 arm64_linux:       "f54cf9c07d2be5d7ed18b6ad1a0c3bfec213ce8b77a9dc63a189f211facb9fc3"
+    sha256 cellar: :any,                 x86_64_linux:      "c210764f7d6ed06088f2e4210877491b5825eda60884a122b0f5c4582e9ec0be"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

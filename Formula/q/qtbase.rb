@@ -1,17 +1,16 @@
 class Qtbase < Formula
   desc "Cross-platform application and UI framework"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  sha256 "5b2e00eccaf5a4d8c14134ffa0ea8dfd0a35ae1ffc7f8d87fa4305a1ed23cf22"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  sha256 "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # qmake
     "BSD-3-Clause", # *.cmake
     "GFDL-1.3-no-invariants-only", # *.qdoc
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtbase.git", branch: "dev"
 
   # The first-party website doesn't make version information readily available,
@@ -22,11 +21,12 @@ class Qtbase < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "486a59ab53fa0c5cf5896f11e0447725fd0a1f75935934f96beef7359a966a0e"
-    sha256 cellar: :any, arm64_sequoia: "915107dff86161df385ff082f795e8fdb81c66e8b91d0dc4cee268b9988d0121"
-    sha256 cellar: :any, arm64_sonoma:  "7dec8f7c74e6cfb3bd30a546543ffb28285fc25a53c16d976ffa6245827a6845"
-    sha256 cellar: :any, arm64_linux:   "6316df1e04451026a2d556366f0e34d59e1bb3a8e4ace4e1193ce3b01e9436ea"
-    sha256 cellar: :any, x86_64_linux:  "a3661100c16372cc4b7ede861225a658d574ba0cf3081d31c3a639a1462d879a"
+    manifest_sha256 "acb2d059f8e4bbc2b16f8b1b04e97518bebf84801836d1778f933745725a5063"
+    sha256 cellar: :any, arm64_golden_gate: "1a8b070a26e708f0dacc7bf8c19203d2d132c7717eaa99069620ec658a96932a"
+    sha256 cellar: :any, arm64_tahoe:       "7c144b7c6c835d6a1ba804abe7766b78a3ebeb3f731c66b0a261882f60619da7"
+    sha256 cellar: :any, arm64_sequoia:     "76d09020ac3fd8353fd7e11f01cfa5a5d22ab0a6c0cfb3680c43fd285682e8ec"
+    sha256 cellar: :any, arm64_linux:       "d2bbf40b5acc4ae2c9ab6995ede531bd5af74eaee624e086ef46caff620716b1"
+    sha256 cellar: :any, x86_64_linux:      "0bc01f8222b4e8bca6f8bcbcaa012b3947ef9aeaa7f7528894f5ad603732fbd5"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -40,12 +40,12 @@ class Qtbase < Formula
   depends_on "freetype"
   depends_on "glib"
   depends_on "harfbuzz"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "jpeg-turbo"
   depends_on "libb2"
   depends_on "libpng"
   depends_on "md4c"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "zstd"
 
@@ -55,7 +55,6 @@ class Qtbase < Formula
 
   on_macos do
     depends_on "molten-vk" => :build
-    depends_on xcode: :build
   end
 
   on_linux do
@@ -84,6 +83,8 @@ class Qtbase < Formula
   end
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     # Allow -march options to be passed through, as Qt builds
@@ -138,14 +139,12 @@ class Qtbase < Formula
                 'set(QT_CONFIGURE_LIBLOCATION_TO_PREFIX_PATH "${from_lib_location_to_prefix}")',
                 "set(QT_CONFIGURE_LIBLOCATION_TO_PREFIX_PATH \"#{HOMEBREW_PREFIX.relative_path_from(lib)}\")"
 
-      # Cannoy deploy to version later than 14, due to functions obsoleted in macOS 15.0
-      # https://bugreports.qt.io/browse/QTBUG-128900
-      deploy = [MacOS.version, MacOSVersion.from_symbol(:sonoma)].min
-
-      %W[
-        -DCMAKE_OSX_DEPLOYMENT_TARGET=#{deploy}.0
+      # Avoid opportunistic linkage to `at-spi2-core`. The AT-SPI bridge is
+      # Linux-only and fails to build on macOS if `at-spi2-core` is installed.
+      %w[
         -DFEATURE_relocatable=ON
         -DQT_NO_APPLE_SDK_AND_XCODE_CHECK=ON
+        -DFEATURE_accessibility_atspi_bridge=OFF
       ]
     else
       # FIXME: Unable to use workaround for relocatable installs as paths are resolved relative
@@ -213,6 +212,7 @@ class Qtbase < Formula
 
   test do
     modules = %w[Core Gui Widgets Sql Concurrent Network]
+    vulkan_include = formula_opt_include("vulkan-headers")
 
     (testpath/"CMakeLists.txt").write <<~CMAKE
       cmake_minimum_required(VERSION 4.0)
@@ -225,14 +225,15 @@ class Qtbase < Formula
       target_link_libraries(test PRIVATE Qt6::#{modules.join(" Qt6::")})
     CMAKE
 
+    qt_modules = modules.join(" ").downcase
     (testpath/"test.pro").write <<~QMAKE
-      QT      += #{modules.join(" ").downcase}
+      QT      += #{qt_modules}
       TARGET   = test
       CONFIG  += console
       CONFIG  -= app_bundle
       TEMPLATE = app
       SOURCES += main.cpp
-      INCLUDEPATH += #{formula_opt_include("vulkan-headers")}
+      INCLUDEPATH += #{vulkan_include}
     QMAKE
 
     (testpath/"main.cpp").write <<~CPP
@@ -274,7 +275,7 @@ class Qtbase < Formula
     # Test compiler and linker flags work separately
     cflags = shell_output("pkgconf --cflags Qt6#{modules.join(" Qt6")}").chomp.split
     ldflags = shell_output("pkgconf --libs Qt6#{modules.join(" Qt6")}").chomp.split
-    system ENV.cxx, "-std=c++17", "-c", "main.cpp", "-o", "main.o", *cflags
+    system ENV.cxx, "-std=c++17", "-c", "main.cpp", "-o", "main.o", "-I#{vulkan_include}", *cflags
     system ENV.cxx, "main.o", "-o", "test", *ldflags
     system "./test"
 

@@ -1,8 +1,8 @@
 class Pypy < Formula
   desc "Highly performant implementation of Python 2 in Python"
   homepage "https://pypy.org/"
-  url "https://downloads.python.org/pypy/pypy2.7-v7.3.23-src.tar.bz2"
-  sha256 "7aa8eaf414d25f916fe426365404759c56aa28aea6190e65967c4a45f64dc899"
+  url "https://downloads.python.org/pypy/pypy2.7-v8.1.1-src.tar.gz"
+  sha256 "6be793db4b2a97e1b6aa440fe655f527f78bd2b977d53c4d462868bfe63419e8"
   license "MIT"
   head "https://github.com/pypy/pypy.git", branch: "main"
 
@@ -12,14 +12,16 @@ class Pypy < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "f403fcf0e3dc6ea661c1f2beea1a9230fa296b99d92ca3dc130c981dda34e719"
-    sha256 cellar: :any, arm64_sequoia: "88a6553cd49af39771447c20095bd6fc500caeed422a2f932e8f2075eaf250e0"
-    sha256 cellar: :any, arm64_sonoma:  "85f7eab78c8a24c73377af3791bbaf7a6ff275105b008020fd4bb6f91fe6ef17"
-    sha256 cellar: :any, sonoma:        "395b16e6d61733b95ecf1006994d54fb66cccdffcc9a55b78f5dbbe3f386f9be"
-    sha256 cellar: :any, arm64_linux:   "1f98e9cba9cdc685d855555a4b20c5b50a4914e09dc92268e1e328a4dcafcdd3"
-    sha256 cellar: :any, x86_64_linux:  "a7aaf47dac6ff47d8ee48fff1a496baba49fc52c0ff461ff7807b053772acdcb"
+    manifest_sha256 "3d9c6be76cb4dfc1211d7aec701f187f612a3391bb3ed670462c11a8df58f952"
+    sha256 cellar: :any, arm64_golden_gate: "12d9981d942e9dca158cd95627b194343746c737bccd8cd33af0681d0971e59a"
+    sha256 cellar: :any, arm64_tahoe:       "22dae05542312aae5fbf45236c554b0bf62ca6064ebd91908981ec55926dd91a"
+    sha256 cellar: :any, arm64_sequoia:     "0566adae1bc0b490bfc5fbef53abcf678d1017f0f2694ab79bb1e066da380b60"
+    sha256 cellar: :any, arm64_linux:       "6fe95941c4edd4e74d5ce932122029b641ba6b7c379ee37eb6e108e58ef0131c"
+    sha256 cellar: :any, x86_64_linux:      "0f6dfe1f0eb98b8e43d722d212b6407f95cd7026cb9d4a2d6b32679f2082b249"
   end
+
+  deprecate! date: "2026-09-29", because: "is Python 2 and needs vulnerable versions of pip and setuptools"
+  disable! date: "2027-03-29", because: "is Python 2 and needs vulnerable versions of pip and setuptools"
 
   depends_on "pkgconf" => :build
   depends_on "gdbm"
@@ -130,7 +132,7 @@ class Pypy < Formula
                                                    "--no-keep-debug",
                                                    "--no-make-portable"
     libexec.mkpath
-    system "tar", "-C", libexec.to_s, "--strip-components", "1", "-xf", "pypy.tar.bz2"
+    system "tar", "-C", libexec.to_s, "--strip-components", "1", "-xf", "pypy.tar.gz"
 
     %w[setuptools pip].each do |pkg|
       resource(pkg).stage do

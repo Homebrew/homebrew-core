@@ -1,17 +1,18 @@
 class Aicommit2 < Formula
   desc "Reactive CLI that generates commit messages for Git and Jujutsu with AI"
   homepage "https://github.com/tak-bro/aicommit2"
-  url "https://registry.npmjs.org/aicommit2/-/aicommit2-2.11.1.tgz"
-  sha256 "c60685e3f1f4e0d3f496b42980e7aebff87a654313fd32a6d08f2f6f3c77889f"
+  url "https://registry.npmjs.org/aicommit2/-/aicommit2-2.17.2.tgz"
+  sha256 "5a1f368601fd22cec947c7549a08d8aab48c81c08ab21bcad321ef20d21d659f"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "ae714093bdb7f5d70ed80dbab27cf18f632e5ecbe5d029de97d5ef7eee411776"
+    manifest_sha256 "36efca2a48a90735ba1c519928bde4bf1139055f8a2d29e9cf029178d0867722"
+    sha256 cellar: :any_skip_relocation, all: "699cee466e03f3a81db0255968e11c0989d80091e2c270f3e23ed988b0d2f5bc"
   end
 
   depends_on "node"
 
-  deny_network_access! [:postinstall, :test]
+  allow_network_access! :build
 
   def install
     # Optional dependencies include `@github/copilot-sdk`

@@ -1,8 +1,8 @@
 class Neo4j < Formula
   desc "Robust (fully ACID) transactional property graph database"
   homepage "https://neo4j.com/"
-  url "https://neo4j.com/artifact.php?name=neo4j-community-2026.07.1-unix.tar.gz"
-  sha256 "fbb3a11705cdbc87953242e3667dad37cd39f8d1e1168faa642c01a2fd1d144d"
+  url "https://neo4j.com/artifact.php?name=neo4j-community-2026.11.0-unix.tar.gz"
+  sha256 "ad9ba8daaa74258e7d7d41e0dc82e388e90f802829ee1c7121bff370914188fb"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -12,11 +12,14 @@ class Neo4j < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "7cf25be21028261080d77f0ae3c01b9060e8c38255571188ac93860431b84387"
+    manifest_sha256 "2f0486b5db2d5716e0d525b44c782895bf9e0a2806e1f4d82c93e728be40eba7"
+    sha256 cellar: :any_skip_relocation, all: "c4af5803699cd547bf5185faca0eaac35a48a277b88c4769f78509a7458c6f91"
   end
 
   depends_on "cypher-shell"
   depends_on "openjdk@21"
+
+  deny_network_access!
 
   def install
     env = Language::Java.java_home_env("21").merge(NEO4J_HOME: libexec)

@@ -3,6 +3,7 @@
 First time contributing to Homebrew? Read our [Code of Conduct](https://github.com/Homebrew/.github/blob/HEAD/CODE_OF_CONDUCT.md#code-of-conduct).
 
 Ensure your commits follow the [commit style guide](https://docs.brew.sh/Formula-Cookbook#commit).
+Squash commits after updating a pull request so that each formula has one commit.
 
 ### "Artificial intelligence"/large language model (AI/LLM) usage
 
@@ -10,7 +11,7 @@ We allow you to create issues and pull requests with AI/LLM with the following r
 
 * You must disclose in the initial issue or pull request that you used AI/LLM and what tool/model/etc. you used.
 * You must review all AI/LLM generated code, prose, etc. content before you ask anyone in Homebrew to review it for you.
-* You must not attribute a commit to AI/LLM as an author, co-author, committer or signatory, including through an `Assisted-by`, `Co-developed-by` or similar commit trailer.
+* You must attribute every commit to at least one human author or `Co-authored-by` co-author; attribution to AI/LLM is only allowed alongside them.
 * You must answer all maintainer questions and pull request review comments yourself, without using AI/LLM.
 * Unless you are a maintainer, you may only have one AI-assisted/generated pull request open at a time.
 * If you reach the point where you feel unwilling or unable to do the above, please close your issue or pull request.
@@ -27,7 +28,7 @@ Thanks for contributing!
 ### To submit a version upgrade for the `foo` formula
 
 * check if the same upgrade has been already submitted by [searching the open pull requests for `foo`](https://github.com/Homebrew/homebrew-core/pulls?utf8=✓&q=is%3Apr+is%3Aopen+foo).
-* `brew tap homebrew/core`
+* `brew tap --force homebrew/core`
 * `brew bump-formula-pr --strict foo` with one of the following:
   * `--url=...` and `--sha256=...`
   * `--tag=...` and `--revision=...`

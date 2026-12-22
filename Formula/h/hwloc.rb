@@ -1,8 +1,8 @@
 class Hwloc < Formula
   desc "Portable abstraction of the hierarchical topology of modern architectures"
   homepage "https://www.open-mpi.org/projects/hwloc/"
-  url "https://download.open-mpi.org/release/hwloc/v2.14/hwloc-2.14.0.tar.bz2"
-  sha256 "966b9bb3e9f29f8d65ce8d106779e457f40e246a645e584b100772a42f9ae94b"
+  url "https://download.open-mpi.org/release/hwloc/v2.16/hwloc-2.16.0.tar.bz2"
+  sha256 "ad05eb466b915a4f0e0228173d7e09974ac38760c38d5b6f060254c050fca12d"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,16 +12,17 @@ class Hwloc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "fadf2b01c4d8501f3143482cd8022f0f3af3d6f82da20007bf56e11e49be8e3c"
-    sha256 cellar: :any, arm64_sequoia: "8c70695320ac8ce21235f5ca2f5f9017f309d3a6b2cd8882184c4b3a2383e281"
-    sha256 cellar: :any, arm64_sonoma:  "4bcf523dc45275b6c7f18cbafea174e15f0e88e4653b15ac5971a93ce50dabd1"
-    sha256 cellar: :any, sonoma:        "df9fa8f78e8708e728184396d4721aca222186cd1c314dba20a04d4dccf956ea"
-    sha256 cellar: :any, arm64_linux:   "8c02236bcac41db3cffd81bf1ca859ee11e9ef34744d5175396e85326a5c39f7"
-    sha256 cellar: :any, x86_64_linux:  "8b4c5dcbbe2171f0f9384915001c086dc2909318ce34b61ba5285644b4222120"
+    manifest_sha256 "03290b43b7ee06ac8a96ff4ec8747f31c888db2215d84b93504bb97420c0f216"
+    sha256 cellar: :any, arm64_golden_gate: "c0b62d65c0f5865468d380b55d02da120d54b22a813d69408c7dfb488a7b7f92"
+    sha256 cellar: :any, arm64_tahoe:       "ff18d6b1f50d604331341e9a061426ad3379add277cab1f4554602cca3357966"
+    sha256 cellar: :any, arm64_sequoia:     "1392635c0406064a026dd2a07dd7a130b2ca04caf9389ccf68c777e5d19444bd"
+    sha256 cellar: :any, arm64_linux:       "095b3342f4603691b0b5bfa52a856d2ba3a9edc9067a593c790cbe62fd6fdff7"
+    sha256 cellar: :any, x86_64_linux:      "ca6bd3d33f100800402246076aa743b211bfb3164138ae9676de95b7073e18e2"
   end
 
   head do
     url "https://github.com/open-mpi/hwloc.git", branch: "master"
+
     depends_on "autoconf" => :build
     depends_on "automake" => :build
     depends_on "libtool" => :build
@@ -31,6 +32,8 @@ class Hwloc < Formula
 
   uses_from_macos "libxml2"
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?

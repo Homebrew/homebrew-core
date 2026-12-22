@@ -1,8 +1,8 @@
 class Podofo < Formula
   desc "Library to work with the PDF file format"
   homepage "https://github.com/podofo/podofo"
-  url "https://github.com/podofo/podofo/archive/refs/tags/1.1.2.tar.gz"
-  sha256 "d6ffe6fc173ac6d6e5b00f5cb9db01990cab1bdf7cc03bdeffce3013bc9ec63a"
+  url "https://github.com/podofo/podofo/archive/refs/tags/1.1.3.tar.gz"
+  sha256 "9fe13b87148cd9691dc7f5b40dca9ce789576c131fe65e90a09e163a4fb25c31"
   license all_of: [
     { any_of: ["LGPL-2.0-or-later", "MPL-2.0"] },
     "GPL-2.0-or-later", # tools/
@@ -23,12 +23,12 @@ class Podofo < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1a7b951f6e9d553a2958ed922fd18d08b13a24e429b82820d19ce13787819b7c"
-    sha256 cellar: :any, arm64_sequoia: "0ac2ef3c796d651a47ac64e0b4125b2a3fe1b7d286c1b722f8700145b3bf569b"
-    sha256 cellar: :any, arm64_sonoma:  "6e20f51323ed0c344798ef7f14333b8ec66730d93ce5a7a4d3e77b59e4a3a38f"
-    sha256 cellar: :any, sonoma:        "9c0338f3168227a7c7d5efe212c4333b72f169937e42006903f3b0c0aa8a695d"
-    sha256 cellar: :any, arm64_linux:   "87ce69276e48983f3e63b968fc2b29bca490735691c090467a5d72209a59ac63"
-    sha256 cellar: :any, x86_64_linux:  "e5eb97711f90edd3eb9a85e450010aafcdedc5259912d69f235c3fb9cbf8bd05"
+    manifest_sha256 "e51463dc747eb596bddfc68655c99869455066ac52bd037c7e47aaeb0c74153d"
+    sha256 cellar: :any, arm64_golden_gate: "9e11b51e2e308ca45fb0c483d8adbaaf8272043bb7bd631c12762e92494ce977"
+    sha256 cellar: :any, arm64_tahoe:       "f22d4674d26b4f003513bd2a6e44567e71cd0645f356defffe5d71ed03da07d2"
+    sha256 cellar: :any, arm64_sequoia:     "369f6c7df2f1be6a619ca173743da48a3a80522de1fe12908d26c6e9641d1b83"
+    sha256 cellar: :any, arm64_linux:       "b078619aafb24a3a58c73d02df87614bcc0725db98b6b124ecf670626cb585a8"
+    sha256 cellar: :any, x86_64_linux:      "09772d6811fd33b614e42a5a80b9a13bff7add415117f311b13fd7e50051639a"
   end
 
   depends_on "cmake" => :build
@@ -39,7 +39,7 @@ class Podofo < Formula
   depends_on "jpeg-turbo"
   depends_on "libpng"
   depends_on "libtiff"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "libxml2"
 
@@ -54,6 +54,8 @@ class Podofo < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     if OS.mac? && MacOS.version <= :ventura

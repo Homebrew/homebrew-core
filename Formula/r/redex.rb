@@ -4,19 +4,19 @@ class Redex < Formula
 
   desc "Bytecode optimizer for Android apps"
   homepage "https://fbredex.com/"
-  url "https://github.com/facebook/redex/archive/refs/tags/v2026.04.30.tar.gz"
-  sha256 "60c638403ce608b7d96d76592f4e2bfcb5e541b2eee33f97d06f771f2c147880"
+  url "https://github.com/meta/redex/archive/refs/tags/v2026.09.09.tar.gz"
+  sha256 "9bea5953cd1e06f6c32ec913c79c11893624caf621a62f3b4d065a6c77e0988e"
   license "MIT"
   revision 1
-  head "https://github.com/facebook/redex.git", branch: "main"
+  head "https://github.com/meta/redex.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "bedc7d74c8c6aae4dfde67293b461ddfb8cf0391466a0bca535377adb7546ab4"
-    sha256 cellar: :any, arm64_sequoia: "8b7979ae9df58e485b86d4de4bdade6e851b7748a256c11ded8bd22f50580357"
-    sha256 cellar: :any, arm64_sonoma:  "80f2572ec3edecb40908bc0de68f18625ec71ac6c21cba6143617e92ef5bd164"
-    sha256 cellar: :any, sonoma:        "3392e2b95d7d3cf00d250e2875fa877f9844d289283470d0591b9a7434438ffd"
-    sha256 cellar: :any, arm64_linux:   "a96632b9d002482b4b69a16a045cac8d05b46c0297d9362e447a7bc6d42c3fc7"
-    sha256 cellar: :any, x86_64_linux:  "f0421685457e0b1657c294396973da261c0e3be40059a5a23c07ebb37ab907f8"
+    manifest_sha256 "066e32d9fe78841a73aa4edb6f850a259fca7cdb345d71f5858a1f217c1ca9b0"
+    sha256 cellar: :any, arm64_golden_gate: "20a063c4644e2531248458e23c1b6a3001de8fef0e2873f2ee3699210bad3dd1"
+    sha256 cellar: :any, arm64_tahoe:       "35d57c0731d2e992dcf7239194a2cdebc2ebf72bb071bd694ad0086593a7633b"
+    sha256 cellar: :any, arm64_sequoia:     "12cb20a278dea9becf6315273bf333ddb0f671513db1752d4b1424c19cd54c2a"
+    sha256 cellar: :any, arm64_linux:       "d94f1c627bca1a8e875fcca1a31b796531684943a263bd37d7ec2680a58f1525"
+    sha256 cellar: :any, x86_64_linux:      "6ae288548ccd9ba4fc9a148cd6599a55278810aaaf703338ba82f5c2a159a73b"
   end
 
   depends_on "cmake" => :build
@@ -24,37 +24,35 @@ class Redex < Formula
   depends_on "libtool" => :build
   depends_on "boost"
   depends_on "jsoncpp"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
-  resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/4d/5b/dc575711b6b8f2f866131a40d053e30e962e633b332acf7cd2c24843d83d/setuptools-69.2.0.tar.gz"
-    sha256 "0ff4183f8f42cd8fa3acea16c45205521a4ef28f73c6391d8a25e92893134f2e"
-  end
+  pypi_packages package_name:   "",
+                extra_packages: %w[setuptools packaging]
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/a1/d4/1fc4078c65507b51b96ca8f8c3ba19e6a61c8253c72794544580a7b6c24d/packaging-25.0.tar.gz"
-    sha256 "d443872c98d677bf60f6a1f2f8c1cb748e8fe762d2bf9d3148b5599295b0fc4f"
+    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
+    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
   end
 
-  # Patch to allow redex.py to detect redex-binary
-  patch do
-    url "https://github.com/facebook/redex/commit/f1d9211256ac03d92a4176bea36fb97bee581f41.patch?full_index=1"
-    sha256 "d3ce5c0b758ae7f61c30ca7ebea115d782abe43af61672454874be9810201ce1"
-    type :unofficial
-    resolves "https://github.com/facebook/redex/pull/982"
+  resource "setuptools" do
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
-  # Backport macOS SDK .tbd zlib detection, missing from the v2026.04.30 release
-  patch do
-    url "https://github.com/facebook/redex/commit/a885d52ce6121ed96b78c511d1920116de10ff86.patch?full_index=1"
-    sha256 "ca1321b1fb500203110f5da701106eaab89f61ecbdc62182e94f8747b17cfc65"
-    type :backport
-    resolves "https://github.com/facebook/redex/pull/980"
+  resource "homebrew-test_apk", :test do
+    url "https://raw.githubusercontent.com/facebook/redex/fa32d542d4074dbd485584413d69ea0c9c3cbc98/test/instr/redex-test.apk"
+    sha256 "7851cf2a15230ea6ff076639c2273bc4ca4c3d81917d2e13c05edcc4d537cc04"
+
+    livecheck do
+      skip "Test fixture"
+    end
   end
+
+  allow_network_access! :build
 
   def install
     zlib_home = if OS.linux?
@@ -64,7 +62,7 @@ class Redex < Formula
     end
 
     venv = virtualenv_create(libexec, python3)
-    venv.pip_install resources
+    venv.pip_install resources.reject(&:test?)
 
     python_scripts = %w[
       apkutil
@@ -97,11 +95,6 @@ class Redex < Formula
   end
 
   test do
-    resource "homebrew-test_apk" do
-      url "https://raw.githubusercontent.com/facebook/redex/fa32d542d4074dbd485584413d69ea0c9c3cbc98/test/instr/redex-test.apk"
-      sha256 "7851cf2a15230ea6ff076639c2273bc4ca4c3d81917d2e13c05edcc4d537cc04"
-    end
-
     (testpath/"homebrew-default.config").write <<~JSON
       {
         "redex": {

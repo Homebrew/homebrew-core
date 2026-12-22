@@ -1,21 +1,28 @@
 class Scilla < Formula
   desc "DNS, subdomain, port, directory enumeration tool"
   homepage "https://edoardottt.com/"
-  url "https://github.com/edoardottt/scilla/archive/refs/tags/v1.3.3.tar.gz"
-  sha256 "d3d767422c371bdbeda0f674f658b22b538c5dbc88ae4b449d8bfcb351b734d4"
+  url "https://github.com/edoardottt/scilla/archive/refs/tags/v1.3.4.tar.gz"
+  sha256 "f1a738745a2b45aa1dd37e1754a186bc08fb186f01e241257c7ae5a176eb7d44"
   license "GPL-3.0-or-later"
   head "https://github.com/edoardottt/scilla.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "968a6a0a37bf3b81c4fc81e7f9d0efb785804ec0985592df6539928b3cf0611e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "968a6a0a37bf3b81c4fc81e7f9d0efb785804ec0985592df6539928b3cf0611e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "968a6a0a37bf3b81c4fc81e7f9d0efb785804ec0985592df6539928b3cf0611e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "eb32cbea3e5b752249679b19271065d1f162db6e10ed3d134fbbf9755743df2d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cf1bbd9b3cccf8550bcb1c314a148dda1b345d2c197fb50a18cc7cee65ac2d9b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7f3039444e569c1e56d1db44299961cbe0262f39875faaea24cb804616d33f02"
+    manifest_sha256 "2a68191e08a009ed297637c1c48f461a63d4a1e76138dbe4f4b47d2c8a3730ba"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b143f09dc5934d6b3cada68a00d3c74c1698bafb1d0d8656c0968c81bec95cc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0b143f09dc5934d6b3cada68a00d3c74c1698bafb1d0d8656c0968c81bec95cc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b143f09dc5934d6b3cada68a00d3c74c1698bafb1d0d8656c0968c81bec95cc"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "0b143f09dc5934d6b3cada68a00d3c74c1698bafb1d0d8656c0968c81bec95cc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1ec399d2a8a7b3dac091eaf0b296de3f8d295a4743da1773e8d2bb9b750159a9"
+    sha256 cellar: :any,                 x86_64_linux:      "5f6669a27970bf70cb89a4f937a9b08ea5878ee4d8883d65e905425c5c5d2245"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/scilla"

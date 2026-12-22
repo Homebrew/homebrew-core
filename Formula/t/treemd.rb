@@ -1,24 +1,31 @@
 class Treemd < Formula
   desc "TUI and CLI dual pane markdown viewer"
   homepage "https://github.com/epistates/treemd"
-  url "https://github.com/Epistates/treemd/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "728265d193e24c66067f57b6b270e104e7f03efcdc492784208dac0925a9bf67"
+  url "https://github.com/Epistates/treemd/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "61e04bb0cc0bd730299f569772da84f9801f82612cbafd1b17ed37da132b0609"
   license "MIT"
   head "https://github.com/epistates/treemd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8564b86d4a7b15c17449b41f8cc759a84f5e22af294b74e38f8a53c19cae4481"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3d0d1c89974db03f99543beea8e62378943f6b75bcb81ac340f253b15093654b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d1b779b6b91a7baecf3feeb2a088aafd033f4b96160ce6b895fa0707b06d0487"
-    sha256 cellar: :any_skip_relocation, sonoma:        "3ddebd88a5ba0a02189e53394c934b6659899c99a7b7f660a8cab747031ef96f"
-    sha256 cellar: :any,                 arm64_linux:   "b7878e3a71ce3c5a328d7b77356c44fc284800c0d8f163bef38f752785e048b4"
-    sha256 cellar: :any,                 x86_64_linux:  "73ab9bd8a8b5eb02cd9ba8a39ee1c71f3618f4ea7e734ad905c3c7f9f5ec59be"
+    manifest_sha256 "6288ac432b04392c60408d02860c6ed48774ec7ef3cb57ebd714f8f17ae62b32"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c153750d7bf94ba72225e3048adf896c9a80d12732fb0777583459f400fab5b4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39485559d93f6eb84a3905b871b493b74c71516da39803c289930fb1f923ffdd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "95016f683c27c0c04f91797d4e0ef051e3b8366dbb484a9264cedfbaa664108f"
+    sha256 cellar: :any,                 arm64_linux:       "9b20db382b95708d675da25d21e7700123959af127d2fc876173ac880518ddbc"
+    sha256 cellar: :any,                 x86_64_linux:      "a5271dd06a2bf8f65ffca2fb7b5ae22ac495c95ac576220986de5f31ae1e83e4"
   end
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
+    generate_completions_from_executable(bin/"treemd", shell_parameter_format: :clap)
   end
 
   test do
@@ -26,20 +33,7 @@ class Treemd < Formula
 
     (testpath/"test.md").write("# Test Heading\n\nThis is a test paragraph.")
 
-    begin
-      output_log = testpath/"output.log"
-      if OS.mac?
-        pid = spawn bin/"treemd", testpath/"test.md", [:out, :err] => output_log.to_s
-      else
-        require "pty"
-        r, _w, pid = PTY.spawn("#{bin}/treemd #{testpath}/test.md > #{output_log}")
-        r.winsize = [80, 43]
-      end
-      sleep 3
-      assert_match "treemd - test.md - 1 headings", output_log.read
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-    end
+    assert_equal (testpath/"test.md").read, shell_output("#{bin}/treemd test.md")
+    assert_equal "# Test Heading\n", shell_output("#{bin}/treemd --list test.md")
   end
 end

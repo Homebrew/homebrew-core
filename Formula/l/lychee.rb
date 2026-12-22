@@ -8,16 +8,24 @@ class Lychee < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8128df40ab0e154013827ac8b157d319f4dbe848a6413888f69ca08306e8e753"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "22d012cc8ad34dd603d9a65b2e4b06820bcd241368ab1c58f3e7d1523221a22f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "678784041262bf50259e1e115702226f43fc9e848706cdf77ca80492e8100e34"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8dedc67ad89a74da8142eb1a17c8011fbb1d409aab891e253ec1551b1834fd23"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b6d69c7053d9aa12044829fca11747afaee2bcbee83344357851f715504bd82f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a2384d234e01ecef101eefa3485dcf88f5b33d1796a8638e5d3fcc38afcca6f1"
+    manifest_sha256 "ec98c2fcd88558bdd9b16e63bff4e0804880fc1014a218dfb8444670be87e912"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d1557a4b78c08a9c1873cfafc89e8eb93bd65717adb15461cf87b068b7357420"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8128df40ab0e154013827ac8b157d319f4dbe848a6413888f69ca08306e8e753"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "22d012cc8ad34dd603d9a65b2e4b06820bcd241368ab1c58f3e7d1523221a22f"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "678784041262bf50259e1e115702226f43fc9e848706cdf77ca80492e8100e34"
+    sha256 cellar: :any_skip_relocation, sonoma:            "8dedc67ad89a74da8142eb1a17c8011fbb1d409aab891e253ec1551b1834fd23"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b6d69c7053d9aa12044829fca11747afaee2bcbee83344357851f715504bd82f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a2384d234e01ecef101eefa3485dcf88f5b33d1796a8638e5d3fcc38afcca6f1"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "lychee-bin")

@@ -1,20 +1,27 @@
 class Sesh < Formula
   desc "Smart session manager for the terminal"
   homepage "https://github.com/joshmedeski/sesh"
-  url "https://github.com/joshmedeski/sesh/archive/refs/tags/v2.29.0.tar.gz"
-  sha256 "7e163e3c8250d80db858827d1db8e35f0c63f7d9c0b947bf41026cc5819ccd34"
+  url "https://github.com/joshmedeski/sesh/archive/refs/tags/v2.39.0.tar.gz"
+  sha256 "15260da3baf58e78ad4399e48d9e73c364913a5308bb8a81a3d1186f811e6611"
   license "MIT"
   head "https://github.com/joshmedeski/sesh.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1dcfd354072f19ea88843c9ce223ad19b285a338edbaf5f5f977c3abb1f5c61b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1dcfd354072f19ea88843c9ce223ad19b285a338edbaf5f5f977c3abb1f5c61b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1dcfd354072f19ea88843c9ce223ad19b285a338edbaf5f5f977c3abb1f5c61b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b2ea3ab1e2311a52bd585c77be3956ef20bcd99a0fc090e73cec71cb4468fb6a"
-    sha256 cellar: :any,                 x86_64_linux:  "c5cb0564bbde59a395d014afd949f0c635a74a7d0a0bf7cbe4d46ab392996e4b"
+    manifest_sha256 "194572aa357cc1a4501965841315c400acdf2d1be85b83c2748d265cae208266"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9dc5ce4e810e48a901f9abf0a7053838f35229501bbaa2c6ed917a0e172e1a2d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9dc5ce4e810e48a901f9abf0a7053838f35229501bbaa2c6ed917a0e172e1a2d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9dc5ce4e810e48a901f9abf0a7053838f35229501bbaa2c6ed917a0e172e1a2d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ef7891e26afb31b9994b34f4d5cccf2fe8a3e85a0101f3c348d6b83e65bc3d29"
+    sha256 cellar: :any,                 x86_64_linux:      "7d14091160a3ef5e69316b284719c96822b2769c23c95bdf459b953e828e9d66"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

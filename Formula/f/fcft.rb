@@ -4,9 +4,11 @@ class Fcft < Formula
   url "https://codeberg.org/dnkl/fcft/releases/download/3.3.3/fcft-3.3.3.tar.gz"
   sha256 "bb298772d625e7d917373d541456f34f1957a9e22b16f17f64158b2c3816563c"
   license "MIT"
+  compatibility_version 1
 
   bottle do
     rebuild 1
+    manifest_sha256 "3e58dfd6c5b33b4cb9cb1508c1b2770c08e97378ebae6d6a0b8726fcaa4c5573"
     sha256 arm64_linux:  "422fc6622e50b8938d35ef4c65ea4c712425925eaa7e53eda599de004fd239f5"
     sha256 x86_64_linux: "686fdf37a1c72b3078e5b2ff4ffabfb44c0d963034f5dc6d4fa54702dc4e0144"
   end
@@ -23,6 +25,8 @@ class Fcft < Formula
   depends_on :linux
   depends_on "pixman"
   depends_on "utf8proc"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Ddocs=enabled", *std_meson_args

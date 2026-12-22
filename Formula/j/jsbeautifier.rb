@@ -8,10 +8,12 @@ class Jsbeautifier < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "04f3b3efd3fc55b377f684781a83bc467ae023341687e5bdac5806d7672d091e"
+    rebuild 1
+    manifest_sha256 "f60fc02552fe8ec53d230c7aae895310ac11d64d477cdf4e868467e29d28c79f"
+    sha256 cellar: :any_skip_relocation, all: "cfb7f587cfe2ee456f8f27a32d269fdc17fdaf6d889cc563a66a14a75ffd7b57"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   conflicts_with "js-beautify", because: "both install `js-beautify` binaries"
 
@@ -19,6 +21,8 @@ class Jsbeautifier < Formula
     url "https://files.pythonhosted.org/packages/88/3a/a61d9a1f319a186b05d14df17daea42fcddea63c213bcd61a929fb3a6796/editorconfig-0.17.1.tar.gz"
     sha256 "23c08b00e8e08cc3adcddb825251c497478df1dada6aefeb01e626ad37303745"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

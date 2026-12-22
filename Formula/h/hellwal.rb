@@ -1,20 +1,20 @@
 class Hellwal < Formula
   desc "Fast, extensible color palette generator"
   homepage "https://github.com/danihek/hellwal"
-  url "https://github.com/danihek/hellwal/archive/refs/tags/v1.0.7.tar.gz"
-  sha256 "78cea94425b35a4dc377e498921ddb2927b093ed6b825606554f25b98699310c"
+  url "https://github.com/danihek/hellwal/archive/refs/tags/v1.0.9.tar.gz"
+  sha256 "f708cbe7326299ac14a9a39869f5a833d58668ec7bbc679fea8b24915b307864"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cfc5e8ad72740938b145df1f38466551c055a2fbf5119859a7cd35423a68d54c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "96f793601bdf6475d4d23ceb1f187acd6e8d6847975c4910ba887044cc655e31"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "87cd5c204b43091bc96917c0b6511517eb93b89b2f5d8c85ed7a61203bb4425f"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "82a9c9ffbfd161281dcf0171794cb523396ba53f3489ef5f2ce64d21fe87b964"
-    sha256 cellar: :any_skip_relocation, sonoma:        "30c0b0f64a0de8093a854c19a8f18ac5dbc3113f49182b874d18bfd663948b54"
-    sha256 cellar: :any_skip_relocation, ventura:       "d753966a3b24aedb2b838060414951b9f05310c6cf10ab7dea0d0f40f5ef058c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5a2eba338afdcf106cb12a2a6a8213c53b8996309e1cae25364bc4e403f7b169"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "dbd4d1a76335f7fe6a12d94124cd2ec8f3a0d72eff2f3d5bdf0375894d79d715"
+    manifest_sha256 "421202d90c84b2bf17b5770abb660c08c00f074c62df713d3e57b926db22fbe6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "73c42183853342a619ad62d146619ca992325adbc96a7959f10d3025b70b93bd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bb34f50c33798fb23e15b178bcff244744199e147b4aadfe8cfb9394d845f3d9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b728f3d510f7919680a2ac779e4b148e2fb5b7eea2199202829d0e4894ef985"
+    sha256 cellar: :any,                 arm64_linux:       "b52d11f7d04d3482589e1a6a1a1d2ef0f5abb2e1be59deddcf336aac4067c352"
+    sha256 cellar: :any,                 x86_64_linux:      "ab5393bf8906a565866ea561ae8166fe8cf11409ec63a5d265e9c0ce7e8cb96d"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "DESTDIR=#{bin}"

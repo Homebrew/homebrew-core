@@ -3,15 +3,16 @@ class Visidata < Formula
 
   desc "Terminal spreadsheet multitool for discovering and arranging data"
   homepage "https://www.visidata.org/"
-  url "https://files.pythonhosted.org/packages/eb/dd/682ac00672daf1325a3174d5cb5f32b9d9a2aeb42d3baa18e669278308d0/visidata-3.4.tar.gz"
-  sha256 "f5afcdb6823c570760be9692f33d0642a20cd86925b4cab721d108050d0f8201"
+  url "https://files.pythonhosted.org/packages/29/ca/93a39d30d0df28f47239ce777e030185170f75781dd813ac31f63ad3850c/visidata-3.5.1.tar.gz"
+  sha256 "28bbf2a0af8273a7b073813ddc8d58a6d16a6fb7ada3ca62aba40177e74ff3e8"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "8d1cc1740d0894e8e5e114d20875497cf722a57c19b8c72288133d25d7b8d086"
+    manifest_sha256 "5315fa7434cb7653008e808c7c20c3d7ec9955d7005fb00e72687556319acbbf"
+    sha256 cellar: :any_skip_relocation, all: "599957f683cc2be4313ffb392b3f673fa25e85e4903fcb7894afd2e43e8faeee"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages extra_packages: "openpyxl"
 
@@ -26,19 +27,21 @@ class Visidata < Formula
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz"
-    sha256 "37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3"
-  end
-
-  resource "six" do
-    url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
-    sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
   end
 
   resource "standard-mailcap" do
     url "https://files.pythonhosted.org/packages/53/e8/672bd621c146b89667a2bfaa58a1384db13cdd62bb7722ddb8d672bf7a75/standard_mailcap-3.13.0.tar.gz"
     sha256 "19ed7955dbeaccb35e8bb05b2b5443ce55c1f932a8cbe7a5c13d42f9db4f499a"
   end
+
+  resource "tzdata" do
+    url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
+    sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
+  end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

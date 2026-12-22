@@ -1,8 +1,8 @@
 class Psalm < Formula
   desc "PHP Static Analysis Tool"
   homepage "https://psalm.dev"
-  url "https://github.com/vimeo/psalm/releases/download/6.16.1/psalm.phar"
-  sha256 "7ace71e4f698466e7e16810679a1895ea623060579aff46fcf9fd0f1c09abe00"
+  url "https://github.com/vimeo/psalm/releases/download/7.46.0/psalm.phar"
+  sha256 "f1dfa9dab190a3227d7abb13ad56afabd91796b46dd2c1ee3c47beaa0d4c75c2"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,8 @@ class Psalm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "dac221bf058fb65febc3640fa45736d45a5729c4b0c54aba6a5eb41f5440d741"
+    manifest_sha256 "9bef8a1cf1600876ee7c1108a2ef8c06a432ed2184716aaaddfbe21d6adedac6"
+    sha256 cellar: :any_skip_relocation, all: "d8eb5e2a012067aaf439b1fb94974005c4fa5b72af244a09d77536f30055d617"
   end
 
   depends_on "composer" => :test
@@ -24,6 +25,8 @@ class Psalm < Formula
     end
   end
 
+  allow_network_access! :test
+
   def install
     libexec.install "psalm.phar" => "psalm"
 
@@ -34,6 +37,8 @@ class Psalm < Formula
   end
 
   test do
+    require "rexml/document"
+
     (testpath/"composer.json").write <<~JSON
       {
         "name": "homebrew/psalm-test",
@@ -69,9 +74,6 @@ class Psalm < Formula
           $this->email = $email;
         }
 
-        /**
-        * @psalm-suppress PossiblyUnusedMethod
-        */
         public static function fromString(string $email): self
         {
           return new self($email);
@@ -96,10 +98,19 @@ class Psalm < Formula
       }
     PHP
 
+    (testpath/"src/main.php").write <<~PHP
+      <?php
+      require __DIR__ . '/../vendor/autoload.php';
+
+      echo (string) \\Homebrew\\PsalmTest\\Email::fromString('brew@example.com');
+    PHP
+
     system "composer", "install"
 
-    assert_match "Config file created successfully. Please re-run psalm.",
-                 shell_output("#{bin}/psalm --init")
+    system bin/"psalm", "--init"
+    config = REXML::Document.new((testpath/"psalm.xml").read)
+    assert_equal "src", config.root.elements["projectFiles/directory"].attributes["name"]
     system bin/"psalm", "--no-progress"
+    assert_equal "brew@example.com", shell_output("php src/main.php")
   end
 end

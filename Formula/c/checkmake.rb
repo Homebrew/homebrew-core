@@ -7,24 +7,31 @@ class Checkmake < Formula
   head "https://github.com/checkmake/checkmake.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "830ad356f8143c6cf17c178be7e6b244982354975ffa8a4b2fa1b5150907b58d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f4cc9b6deb720d7ef53cad7f243810dc3e1217307035256d7b56865eda287382"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "128dd99341f31a790f9ae61549bb735909989086659b192cecff3f0aeba556f5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "62d2f5dcd3fd0fd6f1162bd67d58812aa5e59f78af2dc193c98c20b04eaa07fa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ac2838e91b6e12598749426385f3f02470cc749d78bb5783020a00fd65f82139"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "73f82defd4eb6ae7267171725d0c0c672583ec1184463858b90d79b1dccf884c"
+    rebuild 3
+    manifest_sha256 "0096cebf3b89b4525822feb804eadc6b2b2f5bd46aa1a68c744e241868084e21"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "03b0296c51a1a1591cfb4ba020fb11433650c830e1740bb5dbf9c93dd5bdfd36"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e5495d72ffcfc0321d0246cb8c413d9fb06d441342d4687b4d6439119acde275"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6b73e17530d40a205b4bcdba99d62074de8a667d84c2028fa54f2bec275f9604"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e0d3fd2a9648ec4ca6786626bb78b19e332aa7690ea423d402c7b0675fbd3990"
+    sha256 cellar: :any,                 x86_64_linux:      "3df3736989476f56406c25e1537d61c442795abac9804c3106d2fb293818efea"
   end
 
   depends_on "go" => :build
   depends_on "pandoc" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["BUILDER_NAME"] = "Homebrew"
     ENV["BUILDER_EMAIL"] = "homebrew@brew.sh"
     ENV["PREFIX"] = prefix
-    system "make", "VERSION=#{version}"
-    system "make", "install"
+    # The default target runs an unpinned `golangci-lint@latest`, whose new checks fail on the test files
+    system "make", "install", "VERSION=#{version}"
+    generate_completions_from_executable(bin/"checkmake", shell_parameter_format: :cobra)
   end
 
   test do

@@ -1,19 +1,22 @@
 class Codeburn < Formula
   desc "See where your AI coding tokens go - by task, tool, model, and project"
   homepage "https://codeburn.app/"
-  url "https://registry.npmjs.org/codeburn/-/codeburn-0.9.24.tgz"
-  sha256 "cd6a68a665c15916f4bb507b361d08ea4a0967821e0a9d594229d4009a4b034b"
+  url "https://registry.npmjs.org/codeburn/-/codeburn-0.9.29.tgz"
+  sha256 "7ac5268110cd8df5e1053e5082554f1c56fa3a98c5b055db6c2e3631137b7a5d"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "46583016cc2e75ea9351f90aee571d163ca31f3ac9e2c930fbaf10607bd70778"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "46583016cc2e75ea9351f90aee571d163ca31f3ac9e2c930fbaf10607bd70778"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "46583016cc2e75ea9351f90aee571d163ca31f3ac9e2c930fbaf10607bd70778"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8dd7d0d4ebe5513098e0410f276c4e9fdfc1ae1f1b74473c5acca599743551ee"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8dd7d0d4ebe5513098e0410f276c4e9fdfc1ae1f1b74473c5acca599743551ee"
+    manifest_sha256 "8ef6a17ddcb8085c9e2995b35eb192470e2085be14e13464871297d1b4625751"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6564473773f439cedcd596ad50e04658bf971995426860d2d3a541b4d6e33957"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6564473773f439cedcd596ad50e04658bf971995426860d2d3a541b4d6e33957"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6564473773f439cedcd596ad50e04658bf971995426860d2d3a541b4d6e33957"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "78a48ff05d6524c61c109e2c869e75f329d2501c7827a41ec6547765f9f86cdd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "78a48ff05d6524c61c109e2c869e75f329d2501c7827a41ec6547765f9f86cdd"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

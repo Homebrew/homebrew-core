@@ -1,16 +1,15 @@
 class Qt3d < Formula
   desc "Provides functionality for near-realtime simulation systems"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qt3d-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qt3d-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qt3d-everywhere-src-6.11.2.tar.xz"
-  sha256 "411185a4795a711472c8f72ff7d6b13a0a9082a5f2c3c3d1ca9556727efbac29"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qt3d-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qt3d-everywhere-src-6.12.1.tar.xz"
+  sha256 "e5f062d3c9ca492e1e2e172f7bf0e35be529805b1294d0b734d77222daad4849"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
     "MIT", # bundled imgui
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qt3d.git", branch: "dev"
 
   livecheck do
@@ -18,11 +17,12 @@ class Qt3d < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9e353e745ec8081d0abd2d06a617e7b8bbc42e0fcc350486788fc39a03c78267"
-    sha256 cellar: :any, arm64_sequoia: "b00dbd354b7d4e5c99725d6f0af5dc98b95c0468465ff5b30fe89d715ba5a2bd"
-    sha256 cellar: :any, arm64_sonoma:  "d7e2081162cd7770e4b15beb3fdd70deb344b79a1b3da25b74f2a84241316eef"
-    sha256 cellar: :any, arm64_linux:   "32cddf2f35a3718ec8d01d60579c930195c80210182d62173a8e228ea58b22fd"
-    sha256 cellar: :any, x86_64_linux:  "34c9a4029381194a8cb96bd289b6af2c394a80dc492a133ec1c3a7ffbf70854b"
+    manifest_sha256 "4a5b14d3e5ffe071005458ca90746c7adaa08cc12a4221b33ad0d06bbc8ecc2e"
+    sha256 cellar: :any, arm64_golden_gate: "355346ceeac48aff1295368424bd5bee1927a2d441ba6e5c8b0e90066f77f050"
+    sha256 cellar: :any, arm64_tahoe:       "745191120d4cd05c52c110165aaa3b053a6da2e8cdb0b49a265844338cf2fbff"
+    sha256 cellar: :any, arm64_sequoia:     "fc1e466a26d3e4e313200997a78a02f0b8af306df83da3ac751a3618c3b103e4"
+    sha256 cellar: :any, arm64_linux:       "e494757da2e54c498df53864f5bc57d75bdafbc1063c985db769cd0a2f1c2228"
+    sha256 cellar: :any, x86_64_linux:      "e2e30ede85a05ed73d72135003f29a59676bf1a95144e668882d6ab1bb4a143a"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -45,6 +45,8 @@ class Qt3d < Formula
     type :unofficial
     resolves "https://bugreports.qt.io/browse/QTBUG-137996"
   end
+
+  deny_network_access!
 
   def install
     rm_r("src/3rdparty/assimp/src")
@@ -76,8 +78,9 @@ class Qt3d < Formula
       target_link_libraries(test PRIVATE Qt6::#{modules.join(" Qt6::")})
     CMAKE
 
+    qt_modules = modules.join(" ").downcase
     (testpath/"test.pro").write <<~QMAKE
-      QT      += #{modules.join(" ").downcase}
+      QT      += #{qt_modules}
       TARGET   = test
       CONFIG  += console
       CONFIG  -= app_bundle
@@ -114,7 +117,7 @@ class Qt3d < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

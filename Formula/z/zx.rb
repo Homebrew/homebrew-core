@@ -6,10 +6,13 @@ class Zx < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "dd7b0372545987edc3391ed958973bc265e3955e72fefef3ee508bd66235031c"
     sha256 cellar: :any_skip_relocation, all: "7b9906d0d69c0dcf726b2e8287fc62518b2f4dc08be0cc72cbfd1b92aa79b55e"
   end
 
   depends_on "node"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

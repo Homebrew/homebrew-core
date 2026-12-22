@@ -1,20 +1,27 @@
 class GitPkgsProxy < Formula
   desc "Lightweight caching proxy for package registries"
   homepage "https://github.com/git-pkgs/proxy"
-  url "https://github.com/git-pkgs/proxy/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "6c11a75241d3cfe4c761d9b25dc691862206284173d23d7aa6d29c988f80ff0d"
+  url "https://github.com/git-pkgs/proxy/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "2eb45257964be24b3670897c1beea4005e38d6434590e55f8312c9a0c2cfaea3"
   license "GPL-3.0-or-later"
   head "https://github.com/git-pkgs/proxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "aa4aaa889f6efe5d370a352ecf133c9e792967a68297814fd6c1de84a4406c4a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6b486d5235c786c4da3a0dd71a561d24e9010c0669bcb7458929b3f8b5a307fe"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "57810e998e2d11cc505643fd25e98fb7b76c8a49cda2fc21188e7b7f32d44fbf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cc15257fbe8485700261012c843b297e677659e42943c2e24a9cccf7d7e90a3b"
-    sha256 cellar: :any,                 x86_64_linux:  "b2ea13b6f85c9ec8819ed78f9e8af06a5fff6bc2487d7f8d06d6e8fb5ae54779"
+    manifest_sha256 "2b8e02fe064254531fbd6018774f91faee9b62d336ee2d9eb395f5f9eee14c36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "03d9ff2620ca11a70ef81bf134c96c09a3f2a921283dc88c21f0007ea257a72d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05f47df368a3a489157e862eadfd05ad2fe85f9d54760857c08fceb141f35e52"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b73c13f87c290224c461213b567cf6caf77026420ea34878a2e96fb2583760fd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8049dbc5d3d1ba03640bb0ae7c2a326517f4f11de53ec404395034e30cecac6b"
+    sha256 cellar: :any,                 x86_64_linux:      "83113bd5378a0b8b27065863c6d8f6e1dc61eb8ea0aff534679f64d759a1503f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

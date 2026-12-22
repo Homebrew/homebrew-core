@@ -1,20 +1,27 @@
 class Tpack < Formula
   desc "Drop-in replacement for tmux-plugin-manager (tpm) with a TUI"
   homepage "https://github.com/tmuxpack/tpack"
-  url "https://github.com/tmuxpack/tpack/archive/refs/tags/v2.0.6.tar.gz"
-  sha256 "d730b97b7f7c9dd70310bba6fa7ce9016e62624b16099612a468e13ba7853976"
+  url "https://github.com/tmuxpack/tpack/archive/refs/tags/v2.0.7.tar.gz"
+  sha256 "c3d7937421c09bc7f746facb0d484c1ba23897e8fd9ddb8e92e795fcc03b19be"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "53019e028f96af647e3e6c6e3577f6939dce6042301c67abca67aba0ae50beab"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "53019e028f96af647e3e6c6e3577f6939dce6042301c67abca67aba0ae50beab"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "53019e028f96af647e3e6c6e3577f6939dce6042301c67abca67aba0ae50beab"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4e99db776e413b2ebbeac4933fa5027ddf0c36a377ba7863b4ba5fe37add57cc"
-    sha256 cellar: :any,                 x86_64_linux:  "a2f1360e8ad728241ff4791870b460ffa752180cb7461d888074b6309a3a5635"
+    manifest_sha256 "19b4eef204eaa743d45b3b39400ed0eeb50511ab3ab982581245e6d0f2b6eef2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db5abb348c763c4c00589b280dad6d927375d85291b81cb203e100f5bfb0e0a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db5abb348c763c4c00589b280dad6d927375d85291b81cb203e100f5bfb0e0a8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db5abb348c763c4c00589b280dad6d927375d85291b81cb203e100f5bfb0e0a8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "69a0edbf6b193dc33d3b1cb56edcb82d50b387fbd45ee272d85d1778624d14d6"
+    sha256 cellar: :any,                 x86_64_linux:      "06ce291852f17b88ceaa22cc6335406f364f2adc807a7f66e726628c5174f5b4"
   end
 
   depends_on "go" => :build
   depends_on "tmux"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/tpack"

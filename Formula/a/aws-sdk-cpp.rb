@@ -1,22 +1,23 @@
 class AwsSdkCpp < Formula
   desc "AWS SDK for C++"
   homepage "https://github.com/aws/aws-sdk-cpp"
-  url "https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.885.tar.gz"
-  sha256 "b9fb6d2accb9b27bbe62b168556a8666f3e49deedbfa2d924601b77ecc70b563"
+  url "https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.955.tar.gz"
+  sha256 "fb34336e55691665c64b5fa21ec559e397b8ddf86f5ba694fa8a78b8fe026fe5"
   license "Apache-2.0"
   compatibility_version 3
   head "https://github.com/aws/aws-sdk-cpp.git", branch: "main"
 
   livecheck do
-    throttle 15
+    throttle days: 1
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "68ddc7ba1e114d4737f1a718a2157cad7ec2f56b06d0c624ff2549c917eea217"
-    sha256 cellar: :any, arm64_sequoia: "759b26255ce47538a2c5b6c0aa0817a66b69d394bd887ff1cc65a57de8088105"
-    sha256 cellar: :any, arm64_sonoma:  "890d3836f28241dacfe228f9eff85528cc79725bf19ee01654d7a5e3645c1f41"
-    sha256 cellar: :any, arm64_linux:   "17f0cef6911e65481ce956bc03b0d63b77167d479e75c03f75a767bcf643a1ca"
-    sha256 cellar: :any, x86_64_linux:  "96494b199811a2c26f6fc42b4a420e64de1116c8911994bee0028a06868bbf00"
+    manifest_sha256 "59da4315c558175a0065b7bbee50956cf02ffdfcd38c6aefa2748498fc7faa58"
+    sha256 cellar: :any, arm64_golden_gate: "e7f755eab82e89513a07889ed256305fcd2d3fc79e4313f3fef145823a41572d"
+    sha256 cellar: :any, arm64_tahoe:       "d61985c0c3aeed3f003eb41849d1887c9d9b7f1322afaac2dd231c32a604dd13"
+    sha256 cellar: :any, arm64_sequoia:     "5a2200191ea44feb02b68bca3b61941a78939b0c10ba8b53a9fc2941accd2973"
+    sha256 cellar: :any, arm64_linux:       "bc14aad627cf277fed1816ec361de8576be58377887c4f0065dc05e9c9b25efa"
+    sha256 cellar: :any, x86_64_linux:      "070d3517cdf27f21ae8c687109601fc87de362032c49c889e2591a2ad3c8b099"
   end
 
   depends_on "cmake" => :build
@@ -33,6 +34,8 @@ class AwsSdkCpp < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Avoid OOM failure on Github runner

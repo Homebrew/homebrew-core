@@ -8,12 +8,14 @@ class DhallToml < Formula
 
   bottle do
     rebuild 3
-    sha256 cellar: :any, arm64_tahoe:   "47f4e8cbcd85074cc4fc806d77280a0698768f252247b2d6238300cfd4ed8289"
-    sha256 cellar: :any, arm64_sequoia: "c78a2cb703727122a513ec63dc164827260fc1b43d55b36abfedaf24840cb098"
-    sha256 cellar: :any, arm64_sonoma:  "fea67b3c34c81ea0e9db66f2527bc10610fb60e2eb16e4ee0446a2913ed30a20"
-    sha256 cellar: :any, sonoma:        "d9d3818dec3ff50798a8a96eb5aec30684b054b1f4a246d801c8f7f880cfb3e2"
-    sha256 cellar: :any, arm64_linux:   "9c3dc1dc74998aef89783d3798d6465db609731af0cdf1703fa163962f8ab2da"
-    sha256 cellar: :any, x86_64_linux:  "cb0a3329f50824fa61942f2368a0d2beaed20033534d423dd9c09e3299897f7e"
+    manifest_sha256 "70d1edd01ce2fc51b57cefdf8f4cd4e8ccccae02c79fd11783572fa3aab45630"
+    sha256 cellar: :any, arm64_golden_gate: "a7a5e3757d26f483cbebd00922b8c246aaeaef6cccb7f9d589f2c4e1ab73ca6e"
+    sha256 cellar: :any, arm64_tahoe:       "47f4e8cbcd85074cc4fc806d77280a0698768f252247b2d6238300cfd4ed8289"
+    sha256 cellar: :any, arm64_sequoia:     "c78a2cb703727122a513ec63dc164827260fc1b43d55b36abfedaf24840cb098"
+    sha256 cellar: :any, arm64_sonoma:      "fea67b3c34c81ea0e9db66f2527bc10610fb60e2eb16e4ee0446a2913ed30a20"
+    sha256 cellar: :any, sonoma:            "d9d3818dec3ff50798a8a96eb5aec30684b054b1f4a246d801c8f7f880cfb3e2"
+    sha256 cellar: :any, arm64_linux:       "9c3dc1dc74998aef89783d3798d6465db609731af0cdf1703fa163962f8ab2da"
+    sha256 cellar: :any, x86_64_linux:      "cb0a3329f50824fa61942f2368a0d2beaed20033534d423dd9c09e3299897f7e"
   end
 
   depends_on "cabal-install" => :build
@@ -27,11 +29,17 @@ class DhallToml < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
+  deny_network_access!
 
+  # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
+  def args = ["--allow-newer=base,containers,template-haskell"]
+
+  def fetch
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *args, *std_cabal_v2_args
   end
 

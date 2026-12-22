@@ -1,25 +1,27 @@
 class Libxmi < Formula
   desc "C/C++ function library for rasterizing 2D vector graphics"
   homepage "https://www.gnu.org/software/libxmi/"
-  url "https://ftpmirror.gnu.org/gnu/libxmi/libxmi-1.2.tar.gz"
+  url "https://ftpmirror.gnu.org/libxmi/libxmi-1.2.tar.gz"
   mirror "https://ftp.gnu.org/gnu/libxmi/libxmi-1.2.tar.gz"
   sha256 "9d56af6d6c41468ca658eb6c4ba33ff7967a388b606dc503cd68d024e08ca40d"
   license "GPL-2.0-only"
 
   bottle do
     rebuild 2
-    sha256 cellar: :any,                 arm64_tahoe:    "97d08e23a85103e733e90fa33b96e59f5f141f6081e5d09f9c8135e0000d221a"
-    sha256 cellar: :any,                 arm64_sequoia:  "02dd0c4d25870675c7609b021e7030213aeb55b2799eb0c4d981842637ec29f3"
-    sha256 cellar: :any,                 arm64_sonoma:   "c3b129b35e3e50b1bdba2987150164d3e553d31118119c94691d17b6e0297e5f"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "932b2ebc8aa7c03aa6f8f372f5ec3e2def0dc6d5f628dfbfcd7952c52b4c8384"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "6d4415d53e7ab98998a088de1148339142edd47d8abf8058d9014b077907ef07"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "0f62b288c26ca17a79f7c066f82a0a26b84e768960095eefdcf6c0c3b420d4a1"
-    sha256 cellar: :any,                 sonoma:         "0326bd04964e9707c76d9f532e50e4871d78f519b721f7cc8f502ec7f64e3f6f"
-    sha256 cellar: :any_skip_relocation, ventura:        "bad9ab9655d2e75c8d999725163da71b9061f05f8c9bf5ff89b5e81c1b0fdb11"
-    sha256 cellar: :any_skip_relocation, monterey:       "fafba3428a0f8d222ed035043883dc2230be492abc71fd8eb140b2b3e1884922"
-    sha256 cellar: :any_skip_relocation, big_sur:        "f5e9c2fce42f171773589cb0b1bfbf88cadf5036d86a6f502d5f415b8ad20f62"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "ede22f9abf05a18ec44e5009276815c87ce99bbd7c3a2699d58b8ab31ea8d4b0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "a82bdaa8f3c6d1d63dc572bf315c10418d39a0f1e12407dc187f793d8e6e9609"
+    manifest_sha256 "2ef344af69a1a180e96f99092bd3fed4aed391950fcdd32b1824290268e6cfc8"
+    sha256 cellar: :any,                 arm64_golden_gate: "9270428e7e0b52c250bf65271e760da946af29ea2a586f5c3d24d77cf079d5b0"
+    sha256 cellar: :any,                 arm64_tahoe:       "97d08e23a85103e733e90fa33b96e59f5f141f6081e5d09f9c8135e0000d221a"
+    sha256 cellar: :any,                 arm64_sequoia:     "02dd0c4d25870675c7609b021e7030213aeb55b2799eb0c4d981842637ec29f3"
+    sha256 cellar: :any,                 arm64_sonoma:      "c3b129b35e3e50b1bdba2987150164d3e553d31118119c94691d17b6e0297e5f"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "932b2ebc8aa7c03aa6f8f372f5ec3e2def0dc6d5f628dfbfcd7952c52b4c8384"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "6d4415d53e7ab98998a088de1148339142edd47d8abf8058d9014b077907ef07"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "0f62b288c26ca17a79f7c066f82a0a26b84e768960095eefdcf6c0c3b420d4a1"
+    sha256 cellar: :any,                 sonoma:            "0326bd04964e9707c76d9f532e50e4871d78f519b721f7cc8f502ec7f64e3f6f"
+    sha256 cellar: :any_skip_relocation, ventura:           "bad9ab9655d2e75c8d999725163da71b9061f05f8c9bf5ff89b5e81c1b0fdb11"
+    sha256 cellar: :any_skip_relocation, monterey:          "fafba3428a0f8d222ed035043883dc2230be492abc71fd8eb140b2b3e1884922"
+    sha256 cellar: :any_skip_relocation, big_sur:           "f5e9c2fce42f171773589cb0b1bfbf88cadf5036d86a6f502d5f415b8ad20f62"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ede22f9abf05a18ec44e5009276815c87ce99bbd7c3a2699d58b8ab31ea8d4b0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a82bdaa8f3c6d1d63dc572bf315c10418d39a0f1e12407dc187f793d8e6e9609"
   end
 
   on_system :linux, macos: :ventura_or_newer do
@@ -28,7 +30,12 @@ class Libxmi < Formula
     depends_on "libtool" => :build
   end
 
+  deny_network_access!
+
   def install
+    # Workaround to avoid C23
+    ENV["ac_cv_prog_cc_c23"] = "no"
+
     system "autoreconf", "--force", "--install", "--verbose" if OS.linux? || (OS.mac? && MacOS.version >= :ventura)
     system "./configure", "--disable-debug", "--disable-dependency-tracking",
                           "--prefix=#{prefix}", "--infodir=#{info}"

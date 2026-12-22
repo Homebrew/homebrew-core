@@ -4,6 +4,7 @@ class Vtzero < Formula
   url "https://github.com/mapbox/vtzero/archive/refs/tags/v1.2.0.tar.gz"
   sha256 "bdbd4a70404fbd6efc8588cc34065aa401b3bcd2533b532e68ff790267f4fc23"
   license "BSD-2-Clause"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,6 +12,7 @@ class Vtzero < Formula
   end
 
   bottle do
+    manifest_sha256 "e6eefa5e9b55cc7c5ec3b5feabe5ec3cda50bbbebf91e998d947c2f7535aea88"
     sha256 cellar: :any_skip_relocation, all: "7edfaf64ec1282ee246f33e362201810ea0c633a609569f021f80c5b4e207601"
   end
 
@@ -18,6 +20,7 @@ class Vtzero < Formula
   depends_on "cmake" => :build
   depends_on "protozero" => :no_linkage
 
+  deny_network_access!
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"

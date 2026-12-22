@@ -19,12 +19,14 @@ class Blink < Formula
 
   bottle do
     rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fe96f01e4cb3db83a0d8fe235ce54e5a00ff81d82da4872ac75772d93b49fe02"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "728a23165b6adb6121ef66bf6b0ef9b9e68d863eb66b33bf40814d19bda11134"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0ce2f125a8c3ce801bd477453488423c476a1768310bc6da2134a1e79f5edef6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fbbe63a33126b154702707e358e10da2d4adaf9d9fe53db3cad1ed78f9223dac"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "53e2fc3a0987c15b8d8062fd564c33e2a2ed9718ae642480ccbad551b8076922"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fd87330b12e6d29f51065b58eeef882b7509537e145218f5d49b3102caf6e53e"
+    manifest_sha256 "485b03d72997526b46c0e7f424e4cbf4fbe1364347cf4689426ba3fabd4d0633"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93b4d1ffeb443803df329d90ba8959dd6e81a6f3c4cbb8fbe51d3cec51695b4c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fe96f01e4cb3db83a0d8fe235ce54e5a00ff81d82da4872ac75772d93b49fe02"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "728a23165b6adb6121ef66bf6b0ef9b9e68d863eb66b33bf40814d19bda11134"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "0ce2f125a8c3ce801bd477453488423c476a1768310bc6da2134a1e79f5edef6"
+    sha256 cellar: :any_skip_relocation, sonoma:            "fbbe63a33126b154702707e358e10da2d4adaf9d9fe53db3cad1ed78f9223dac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "53e2fc3a0987c15b8d8062fd564c33e2a2ed9718ae642480ccbad551b8076922"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fd87330b12e6d29f51065b58eeef882b7509537e145218f5d49b3102caf6e53e"
   end
 
   depends_on "pkgconf" => :build
@@ -36,6 +38,8 @@ class Blink < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}", "--enable-vfs"

@@ -1,21 +1,22 @@
 class Gpatch < Formula
   desc "Apply a diff file to an original"
   homepage "https://savannah.gnu.org/projects/patch/"
-  url "https://ftpmirror.gnu.org/gnu/patch/patch-2.8.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/patch/patch-2.8.tar.xz"
-  sha256 "f87cee69eec2b4fcbf60a396b030ad6aa3415f192aa5f7ee84cad5e11f7f5ae3"
+  url "https://ftpmirror.gnu.org/patch/patch-2.8.1.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/patch/patch-2.8.1.tar.xz"
+  sha256 "3240c7959c5347c8ed347e3c4201c0337bf4240d5cf09d68889e58eeaba30e17"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c79a8b5d256e2208b32446babb95be637d48bf1fa571bca1773c9c73414ca3ff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "01993d9f869309a9494840d4da0ed1997b4d21181679fd226bb9038a0e59f81e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "692a394eae0b5a7fd95bb25822e8750cd493f9afee1e5db272f6445c88ae3bef"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "78c60664e4eb56d03f582b2ca45a1f3861ae6a331bd9f7997ce587ac2415b440"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5c46ba36e9b3e9fee27bd96ea873caa2a5938119a0e1dbd241fe408eca239a1f"
-    sha256 cellar: :any_skip_relocation, ventura:       "c953a2bb4faddd18394392879c8dce68094772834f5f9de162bd87657f56b8a9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "390fa81b06e4db0aca8c86068b653c3dc27494508c4febd61ee647fb2deb4ce2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "62f0d5010f2d0a3e11af30cc8b7b5982b1da2c7badc027f01d4fb33f2e6cc2bb"
+    manifest_sha256 "6171ab9931d691c781c9df19ec9e0f7197e3e50d693be650fb3654686fde8f13"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b1381f45a7565f59b5e14294855454764e6e5464b784f2cffa3467a1b449834"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eae0f543c862bce1c2c4573bbb6ad58d2b28aa9afbf9d1e384b922474e82481a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "035c677c43e4d3563c180b7d628fcf227469e2207219d86c8d0059a1a5d63e0c"
+    sha256 cellar: :any,                 arm64_linux:       "85b72be46eabb77cffc2140eb1c1b0c75fee19800390c433009195990c98740e"
+    sha256 cellar: :any,                 x86_64_linux:      "fdb287af00677fbc8e72209e586632811c004ea178505cd48796362bae162c04"
   end
+
+  deny_network_access!
 
   def install
     args = std_configure_args

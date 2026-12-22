@@ -1,20 +1,27 @@
 class Timoni < Formula
   desc "Package manager for Kubernetes, powered by CUE and inspired by Helm"
   homepage "https://timoni.sh/"
-  url "https://github.com/stefanprodan/timoni/releases/download/v0.34.0/timoni_0.34.0_source_code.tar.gz"
-  sha256 "a82c0915dfa4026b429ad42e6042389a0e2b803c98931a50600d1a5fafcafdfe"
+  url "https://github.com/stefanprodan/timoni/releases/download/v0.38.0/timoni_0.38.0_source_code.tar.gz"
+  sha256 "a57b3b7210659eff86691383cda2bfa97a1ceea7fa401a06ae19ac19774ac3e7"
   license "Apache-2.0"
   head "https://github.com/stefanprodan/timoni.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7d9ee3d88207f20c8ad04b32e55effb9a98c1aa9ab60c303d331769eaf467816"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8c6fabd04bfeb5e4e578cc6959b77af6f28051007ac7242c60d675cefd95b16f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f5b6fd2dd8e19d7b7970d131f0e46ba3dd679953e31b3766cf0f9dc88d260613"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2c75ccc777c83b1ad9379b70df7b476e5f651ca706ccb0db29b05b8f53578e96"
-    sha256 cellar: :any,                 x86_64_linux:  "35ae7c609532e9873a329cb8a828275c8b592fe55f54d7208245f92992661dd7"
+    manifest_sha256 "9844e0e52ab50e2d2b9b084411d6ef15780a1ecaeeebe8bccd1e2468434670aa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "633d746a791bb45ed67127a914bb3621686befc35b7c8f39f39c85b66cc1f352"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8038b9b239801665283ca368ab4f4a29e1c1edb20662ce230628cb3b848a30f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cef2e21b812e2ce749df1436165adf0e698090ccb58c72df1dd82ec91b637cb5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "438c200b13db5d6b5295209567497f8fb5624dde53bf2b3f1cdf6bd5969ba68e"
+    sha256 cellar: :any,                 x86_64_linux:      "92d125a4ca40facb3db9de1a0c46ca9a127e22b4358986af805660763bfac58e"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.VERSION=#{version}"), "./cmd/timoni"

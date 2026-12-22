@@ -1,25 +1,29 @@
 class Fastly < Formula
   desc "Build, deploy and configure Fastly services"
   homepage "https://www.fastly.com/documentation/reference/cli/"
-  url "https://github.com/fastly/cli/archive/refs/tags/v16.0.0.tar.gz"
-  sha256 "537e2948843eeebfba80cec6f2018ca2bee96c61783ac4f2408fa9602f732f08"
+  url "https://github.com/fastly/cli/archive/refs/tags/v18.0.0.tar.gz"
+  sha256 "babbd2f2d752c1ee7c0dcc7aa4b309e27e286fb6acad8affc07f24247f2270ac"
   license "Apache-2.0"
   head "https://github.com/fastly/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "210c3d7e4e404b25effba54100cfde4606d2f841383d310331da04bd20bba571"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "210c3d7e4e404b25effba54100cfde4606d2f841383d310331da04bd20bba571"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "210c3d7e4e404b25effba54100cfde4606d2f841383d310331da04bd20bba571"
-    sha256 cellar: :any_skip_relocation, sonoma:        "68426e35f81b7a4d89cdf293169d04e258a2f412691092830ed07e803c8ce4f2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cdda9823eadcb7216f399261d5c2c9e1a719f6439a9a783a041d4c65d5bb2a93"
-    sha256 cellar: :any,                 x86_64_linux:  "308bcb904c6b76beec03ee846f9f5972250731a1f91203aeee4dc14193731adf"
+    manifest_sha256 "5f9385adfd4ac1b099bb283e5762ed6dfc1bbfb48d6d2abb53e320a46842621a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3f8c0feecf632b5c6ca230393f372a0fededdd1c8f081adaaa7718b7c8058de1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f8c0feecf632b5c6ca230393f372a0fededdd1c8f081adaaa7718b7c8058de1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f8c0feecf632b5c6ca230393f372a0fededdd1c8f081adaaa7718b7c8058de1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e8091bc2df6811079dd9b1123a69ee1c671f545b43f45d2d9af394e0d32d106"
+    sha256 cellar: :any,                 x86_64_linux:      "fd050445c0bf0a772b4f205a7aa09dc78d18be3148e9668d9c33cb6aedb51328"
   end
 
   depends_on "go" => :build
 
-  def install
-    mv ".fastly/config.toml", "pkg/config/config.toml"
+  allow_network_access! :test
 
+  def fetch
+    system "go", "mod", "download"
+  end
+
+  def install
     os = Utils.safe_popen_read("go", "env", "GOOS").strip
     arch = Utils.safe_popen_read("go", "env", "GOARCH").strip
 

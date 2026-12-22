@@ -1,13 +1,27 @@
 class Grpc < Formula
   desc "Next generation open source RPC library and framework"
   homepage "https://grpc.io/"
-  url "https://github.com/grpc/grpc.git",
-      tag:      "v1.83.1",
-      revision: "aae267021b1ac256f8b9038d0ef528c3798cc137"
   license "Apache-2.0"
-  revision 1
-  compatibility_version 5
+  compatibility_version 8
   head "https://github.com/grpc/grpc.git", branch: "master"
+
+  stable do
+    url "https://github.com/grpc/grpc/archive/refs/tags/v1.86.1.tar.gz"
+    sha256 "b53ea98ecd8f5faeb0243aa51e9890ebe2e3350c7c1fbb32b5704cea08d95f29"
+
+    resource "grpc-proto" do
+      url "https://github.com/grpc/grpc-proto/archive/dd549fc4ed04b60b0fdd3866b82ef0a7c87c6e4f.tar.gz"
+      version "dd549fc4ed04b60b0fdd3866b82ef0a7c87c6e4f"
+      sha256 "6aaa807572edfe307eaddc15161ce684d02d054e3fca36b38993efc85575ddfa"
+
+      livecheck do
+        url "https://api.github.com/repos/grpc/grpc/contents/third_party/grpc-proto?ref=v#{LATEST_VERSION}"
+        strategy :json do |json|
+          json["sha"]
+        end
+      end
+    end
+  end
 
   # There can be a notable gap between when a version is tagged and a
   # corresponding release is created, so we check releases instead of the Git
@@ -21,18 +35,19 @@ class Grpc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d9efd348f8cfd206a552b20165ebcbd5a73c537eae4e10c81a701412642ae074"
-    sha256 cellar: :any, arm64_sequoia: "45f106ec43ca4613b997f865175b70d494d419c3dabddc623c981f766b6c9ebc"
-    sha256 cellar: :any, arm64_sonoma:  "2561a44d9512baf36699f27033ac37f329ea132395e089c56cdedb12de083099"
-    sha256               arm64_linux:   "2533139254064999fcb1397b99ea6d5913042f59603884b58c7c07ad471f559e"
-    sha256               x86_64_linux:  "2e11e158a5ab744095d9eb8cff3a4c3917a5f04172bbe6c253798a90ec4dbe1a"
+    manifest_sha256 "b3d976dba3da15decab7bcbac9cc6a3708731884e4074c5165306ff92118ed19"
+    sha256 cellar: :any, arm64_golden_gate: "ffca07d69a07e6d71864145527fa21a909bf7bccf74900302ede0e958f741bac"
+    sha256 cellar: :any, arm64_tahoe:       "27a76b93cacf604cf0fe3af7d1050463f0e2947dc7c78653da29e65266567188"
+    sha256 cellar: :any, arm64_sequoia:     "75ecef8191fedbfac4bca89f7b5850556e445649b899aa71d258af251a80dcf5"
+    sha256               arm64_linux:       "8be1e1350a3f79a52165680d98c3aae7e39ccbdedd46921225c6c34671632877"
+    sha256               x86_64_linux:      "2c5afdfd66c9776423a60e84729bcc3f3b8a1b43aee91b86f92a54fdaded721b"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
   depends_on "abseil"
   depends_on "c-ares"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "protobuf"
   depends_on "re2"
 
@@ -40,12 +55,25 @@ class Grpc < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Fix build with OpenSSL 4
+  patch do
+    url "https://github.com/grpc/grpc/commit/a4ce13edd2440357ed5e2bb1b01a8101252564eb.patch?full_index=1"
+    sha256 "bb69e2e95121e1c1fde93049b647ef4b0f1a1c813606deb10f615d425d5f0c45"
+    type :unofficial
+    resolves "https://github.com/grpc/grpc/issues/44051"
+  end
+
+  deny_network_access!
+
   def install
+    resource("grpc-proto").stage("third_party/grpc-proto") if build.stable?
+
     args = %W[
       -DCMAKE_CXX_STANDARD=17
       -DCMAKE_INSTALL_RPATH=#{rpath}
       -DBUILD_SHARED_LIBS=ON
       -DgRPC_INSTALL=ON
+      -DgRPC_BUILD_TESTS=OFF
       -DgRPC_ABSL_PROVIDER=package
       -DgRPC_CARES_PROVIDER=package
       -DgRPC_PROTOBUF_PROVIDER=package
@@ -53,7 +81,7 @@ class Grpc < Formula
       -DgRPC_ZLIB_PROVIDER=package
       -DgRPC_RE2_PROVIDER=package
     ]
-    system "cmake", "-S", ".", "-B", "_build", "-DgRPC_BUILD_TESTS=OFF", *args, *std_cmake_args
+    system "cmake", "-S", ".", "-B", "_build", *args, *std_cmake_args
     system "cmake", "--build", "_build"
     system "cmake", "--install", "_build"
   end
@@ -68,7 +96,6 @@ class Grpc < Formula
       }
     CPP
 
-    ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("openssl@3")/"pkgconfig"
     ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("zlib-ng-compat")/"pkgconfig" if OS.linux?
     flags = shell_output("pkgconf --cflags --libs libcares protobuf re2 grpc++").chomp.split
     system ENV.cc, "test.cpp", "-L#{formula_opt_lib("abseil")}", *flags, "-o", "test"

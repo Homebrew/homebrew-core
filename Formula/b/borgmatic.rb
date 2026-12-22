@@ -3,17 +3,22 @@ class Borgmatic < Formula
 
   desc "Simple wrapper script for the Borg backup software"
   homepage "https://torsion.org/borgmatic/"
-  url "https://files.pythonhosted.org/packages/6c/8a/3652e103c7d1908d8bf93109921614af093e6cda1319d783395166494f9c/borgmatic-2.1.7.tar.gz"
-  sha256 "aac07ce7ae3009605e9acc67eef2019a7b5d69bccad63eda80ff192b69f375cf"
+  url "https://files.pythonhosted.org/packages/2b/9c/a4de67591f1ca5c6a8c288024fd18b20318dbb126f5b447e6f584a828ed4/borgmatic-2.2.3.tar.gz"
+  sha256 "6e6eaa2ca42012e83443082c97526948de45f35822b69b2c113fa7437ae58763"
   license "GPL-3.0-or-later"
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "240707f0c2369f7522d62c009bc2421c2ab525e41d9c0aa24b93919b447863fd"
+    manifest_sha256 "f493af79fdd38f188a899b1fc70816b30bc90fbaeb9d66b9f3b9b9f43e607f37"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc68e7605dfe6c99bb08089be5357efde934f65baa160d9398409f9ec23e7c65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c51574fe2332a41bfe78c3e43183ee42c4b798a998088ded2bf890100207602"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2087e937c0320d647044cc293074aeadc2bfc63a313754c46189db0275d8f1d7"
+    sha256 cellar: :any,                 arm64_linux:       "743795115504e935263854e6b7667a4b8281effbabee417d3027b3fb0e20498c"
+    sha256 cellar: :any,                 x86_64_linux:      "a09200ef91ca5283a8c4d58ab03dd6a4e6be7c603391f09ee0c5c3b39ccaf91f"
   end
 
   depends_on "certifi" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
 
   pypi_packages exclude_packages: ["certifi", "rpds-py"]
@@ -24,13 +29,13 @@ class Borgmatic < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/cb/31/4971872b3ed8715346231fb6eb4da8fcba65a4143c189db151ee28a2812b/charset_normalizer-3.5.0.tar.gz"
-    sha256 "49bd5feb59b0bf3cbf6ebcf4352e371c95b9da9bacd4449f8b64d0ad2c10a26e"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/cd/63/9496c57188a2ee585e0f1db071d75089a11e98aa86eb99d9d7618fc1edce/idna-3.18.tar.gz"
-    sha256 "ffb385a7e039654cef1ab9ef32c6fafe283c0c0467bba1d9029738ce4a14a848"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jsonschema" do
@@ -44,8 +49,13 @@ class Borgmatic < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
+  end
+
+  resource "psutil" do
+    url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
+    sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
   end
 
   resource "referencing" do
@@ -64,11 +74,16 @@ class Borgmatic < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
+  allow_network_access! :build
+
   def install
+    # Avoid copying macOS file flags: https://projects.torsion.org/borgmatic-collective/borgmatic/issues/1413
+    inreplace "borgmatic/hooks/data_source/bootstrap.py", "shutil.copystat(", "shutil.copymode("
+
     virtualenv_install_with_resources
   end
 

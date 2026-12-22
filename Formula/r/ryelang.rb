@@ -1,8 +1,8 @@
 class Ryelang < Formula
   desc "Rye is a homoiconic programming language focused on fluid expressions"
   homepage "https://ryelang.org/"
-  url "https://github.com/refaktor/rye/archive/refs/tags/v0.2.60.tar.gz"
-  sha256 "c098887fbb5b7208c9b829f5f230832a57cd34f333f95dc1984dde985a61fbaf"
+  url "https://github.com/refaktor/rye/archive/refs/tags/v0.2.87.tar.gz"
+  sha256 "fddd98ca722f6ad3eab0198e0526b61c71c194b8624d059bc298ba45e6050aa0"
   license "BSD-3-Clause"
   head "https://github.com/refaktor/rye.git", branch: "main"
 
@@ -12,17 +12,23 @@ class Ryelang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "137e428da22c9715f3ac1c429e9f8b3d568bd3600f460d53a5389dea8e7a1785"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0306c5f59086d2d23aa3c0a4f767477e109c693c88ae7d2f1d797cb391127a04"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3a3d34c9164a5b4ce7c7a59a427597fd3c46722928a5d9e5e0c06d90ed23f280"
-    sha256 cellar: :any_skip_relocation, sonoma:        "37a74a5b9b7ac7c35f6e2aa68a09fc6db3bc906af01bda984f6dcfb0edea8734"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "61ec96abefc06d865c001f938d64bc6abad63e62ad1727c0e64c8fca1e11304a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e082248a1710d7e8701dd706fb9745ea0fd49a894eea890a4eba214241997261"
+    manifest_sha256 "cf5c3f4871f22ba44e23800b97b39edd489002333ba6fda428f7ffd242f7511d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ae0d149b94bee77b9a2f6a696ea47faabf676b61b0d4fb930f4ae7b987b068f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "197beb78f74283cd6194fa3022dcb6b346c50a579cfd2c8c5cee075d04c8eff8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3a831ab11c06740dbaeb892bb3a3986307a9a586354455af60afe5f57f818922"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eecd3c1f731e546726c7c0a2787fff43996372f04e93e4aa4398eb3e60391433"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bffd4a705b4ff2429240acf37ba3504ace18c7f9ce83e307f5a572d5144cfca1"
   end
 
   depends_on "go" => :build
 
   conflicts_with "rye", because: "both install `rye` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"

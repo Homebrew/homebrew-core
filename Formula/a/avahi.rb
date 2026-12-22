@@ -9,6 +9,7 @@ class Avahi < Formula
   url "https://github.com/avahi/avahi/archive/refs/tags/v0.9-rc5.tar.gz"
   sha256 "5b0a9d88110b0fc8aaafc5cc0a26e83e7d2a4aca3a36bc27c9b626db7ead27b0"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
 
   # Remove livecheck after 0.9 release
   livecheck do
@@ -17,6 +18,7 @@ class Avahi < Formula
   end
 
   bottle do
+    manifest_sha256 "4ddd93dc16b707ce82e4ffeda02f56229d79c0ea05e989a8ba389a999f7a09f4"
     sha256 arm64_linux:  "ab5d4c2704d2796fe9957a62f99c8195054d077570596cb09ca71bc4b74b1fd8"
     sha256 x86_64_linux: "51b84437fd35e39139a86221e62ee8f6b9c70cbb74b2fbdcd5cbd3274ea50090"
   end
@@ -38,6 +40,8 @@ class Avahi < Formula
   depends_on "libdaemon"
   depends_on :linux
   depends_on "systemd"
+
+  deny_network_access!
 
   def install
     system "./bootstrap.sh", "--disable-silent-rules",

@@ -1,20 +1,19 @@
 class Edencommon < Formula
   desc "Shared library for Watchman and Eden projects"
   homepage "https://github.com/facebookexperimental/edencommon"
-  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.07.27.00.tar.gz"
-  sha256 "7be895a8d9a6eb88523488142503ce9b14d097b518967dd50b9c4cf7675c8080"
+  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "e33ab577d896a0b95823bfe3c3e399b0e1dcbb56690adba7605632ca473bf0eb"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a383d39e667eddaf4e0e99aec0ea721c259a85a024825a37051ff494f6d8b494"
-    sha256 cellar: :any, arm64_sequoia: "4a467cb502c1c63b9ea93a41cfbb5023914d56b46b81fe794266045a7b4432c1"
-    sha256 cellar: :any, arm64_sonoma:  "191759e6fcee746840053a1905bd5aa5c86d49fe01879b42806fd1c500a8c7a9"
-    sha256 cellar: :any, sonoma:        "f81229eb96a146cac1d15bc610b9e106d08d798e3d60fa6a936704e9f94e9cb7"
-    sha256 cellar: :any, arm64_linux:   "502b1f1a25c311f44ff1e1a20ab3baa9cdb9c550a9b85a6eb0be5523b7926e93"
-    sha256 cellar: :any, x86_64_linux:  "e5cabb86e645026ad23c8a0d83e9035aba08ca59494a81f1a3b0c0d187555147"
+    manifest_sha256 "cd676ceb3435723d2ebd32aeceede6f86f7b5a8e7a85b7a421bc3885f8f46a2b"
+    sha256 cellar: :any, arm64_golden_gate: "8696a6ab151b119179051fc3be34b78a95f2f8ee3833547be777fba29f688776"
+    sha256 cellar: :any, arm64_tahoe:       "920843eb1b6fd69c1dbe662f1aa419322b4c344097e8c788a25573186a901b3a"
+    sha256 cellar: :any, arm64_sequoia:     "4c17561ffc846046ec52f8097a04e2d9e0a1fe670764b68e40de48e8799953ff"
+    sha256 cellar: :any, arm64_linux:       "4c8c3b9b2ae38bb248e3ee1918d7273aae07ff4a3f524788401740ac2847994e"
+    sha256 cellar: :any, x86_64_linux:      "a0369de1606ea22cd3bb31962ebc0d776d199e637586b2b39f253157e84d0a94"
   end
 
   depends_on "cmake" => :build
@@ -29,14 +28,7 @@ class Edencommon < Formula
   depends_on "fmt"
   depends_on "folly"
 
-  # GCC 13 libstdc++ no longer pulls in <string> via <string_view>.
-  # PR ref: https://github.com/facebookexperimental/edencommon/pull/32
-  patch do
-    url "https://github.com/facebookexperimental/edencommon/commit/7dc082da238446cde535b03370be0b709701b7ac.patch?full_index=1"
-    sha256 "1becb3b9bcba13f19cb697baa015bece72b0330e4beae6db5a459f4e6fbff5a5"
-    type :unofficial
-    resolves "https://github.com/facebookexperimental/edencommon/pull/32"
-  end
+  deny_network_access!
 
   def install
     # Fix "Process terminated due to timeout" by allowing a longer timeout.

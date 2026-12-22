@@ -1,17 +1,18 @@
 class SofiaSip < Formula
   desc "SIP User-Agent library"
   homepage "https://sofia-sip.sourceforge.net/"
-  url "https://github.com/freeswitch/sofia-sip/archive/refs/tags/v1.13.18.tar.gz"
-  sha256 "d2ad4e64753a7c9843b766b8de8081d9c1d7acfaeb53c12b3aed7fdb9235766c"
+  url "https://github.com/freeswitch/sofia-sip/archive/refs/tags/v1.13.20.tar.gz"
+  sha256 "151d990e3e289825421fe1d75287b3f1c9be162bda448cb591b563c34b6a6096"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b1d96d85915ed7a95744337041749a36b841584a499356bc069ce3299332d2da"
-    sha256 cellar: :any, arm64_sequoia: "4840834de6b64498db02a4309f9884564cf9341f3ca5d19107c1e00efa096eeb"
-    sha256 cellar: :any, arm64_sonoma:  "698a25d99dca0ada63546c8b1fb3be3f9594853c7e9e5b837167a7446518d594"
-    sha256 cellar: :any, sonoma:        "a1a08d7d93926c9d060e75696da3bc205f8e827fb1c32682425cf86bde1557bf"
-    sha256 cellar: :any, arm64_linux:   "14eb12b0274aef8caa5c1645f8dbbe6585a434c61759389868f2efb6336dd79c"
-    sha256 cellar: :any, x86_64_linux:  "4e0073c4f4e0594fcb5c71fec4ae35e3b3e6e59e63e7cbe0176a3a8b1b67cc98"
+    manifest_sha256 "7a06b8ef709667f68242fe0233bf874d4e016c2fff8d82574fe09c4539365df3"
+    sha256 cellar: :any, arm64_golden_gate: "de4edd82d46322d18daa0b3e68f293d7e70b11f8fb1eb7bc09dd0cd2a05225d2"
+    sha256 cellar: :any, arm64_tahoe:       "d4f96185182d19a2bfb71f9ffd28ff34df2f7508452dc5091757768febebd973"
+    sha256 cellar: :any, arm64_sequoia:     "572c6dd0e61b4ce0086371955dcbb61997e0b6f239498d5dae13e956f24673c4"
+    sha256 cellar: :any, arm64_linux:       "bd268c81479ad10df21be89ec12deaaef8b1e4df903db1a017ba4008f63ef3b6"
+    sha256 cellar: :any, x86_64_linux:      "6e85cd6266e612fefa7bcf653a9113cd82f5639c07966e7383044c52878670d6"
   end
 
   depends_on "autoconf" => :build
@@ -20,7 +21,7 @@ class SofiaSip < Formula
   depends_on "pkgconf" => :build
 
   depends_on "glib"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_macos do
     depends_on "gettext"
@@ -29,6 +30,8 @@ class SofiaSip < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./bootstrap.sh"

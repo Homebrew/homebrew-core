@@ -1,29 +1,40 @@
 class RosaCli < Formula
   desc "RedHat OpenShift Service on AWS (ROSA) command-line interface"
   homepage "https://www.openshift.com/products/amazon-openshift"
-  url "https://github.com/openshift/rosa/archive/refs/tags/v1.2.65.tar.gz"
-  sha256 "98a8c41c2bf28089afacf374deb0c9aef20c8e2651196c656d2bdb66572e14c9"
+  url "https://github.com/openshift/rosa/archive/refs/tags/v1.2.68.tar.gz"
+  sha256 "b0544368eb6023d533afb8c75ab09d0fa6ba537f416c9449d9825e0f7a7ff9ff"
   license "Apache-2.0"
   head "https://github.com/openshift/rosa.git", branch: "master"
 
   livecheck do
     url :stable
-    strategy :github_latest
+    regex(/^v?(\d+(:?\.\d+)+)$/i)
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c2f518eb0a062dfd4c7972060e466c0383a1bba97d58d0904759310e51e9963b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3ef9fda09ffaa58099e389b79d29984586639dd806663d209c7d2d07c3199fbc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "751eac3a27d4e44f4fb1a2c940914df698bcdb7636225a1ca5d6113ce918eaae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2e8c28f08327c384acb78885da265c879addd34756f9cc1ecf40c443dfaf27c7"
-    sha256 cellar: :any,                 x86_64_linux:  "c5025e84940f1331c304724eb41223063066ae327185d59d0b0f46fb5b18b3f7"
+    manifest_sha256 "cb1bab4fcdfbbf40f6f78343c279b85cdb7cdbe47e08ffe66b9c6434f618d9c8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bfa4151a55da72f2f843ef4b6a2e7f1972b619592be100808107ca25b20284b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33fad8f8c07748642f470ee26870d220b38558910d69050ee15e44bad56f3e5f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dec97a454ffe9c94d6701c8bb1b7e253a04e152504a9a68b12fded71c5c2ad4e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1b4dfd6bd88b87f1e162794d475a1eff8b8ec2734c07b79f681617fb1bc35e23"
+    sha256 cellar: :any,                 x86_64_linux:      "d8fccdc5abee2e4db34680e65d65e039f091b56f6d31fabda3eca052192caabc"
   end
 
   depends_on "go" => :build
   depends_on "awscli"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(output: bin/"rosa"), "./cmd/rosa"
+    ldflags = %W[
+      -X github.com/openshift/rosa/pkg/info.DefaultVersion=#{version}
+      -X github.com/openshift/rosa/pkg/info.Build=#{tap.user}
+    ]
+    system "go", "build", *std_go_args(output: bin/"rosa", ldflags:), "./cmd/rosa"
 
     generate_completions_from_executable(bin/"rosa", shell_parameter_format: :cobra)
   end
@@ -32,9 +43,6 @@ class RosaCli < Formula
     output = shell_output("#{bin}/rosa create cluster 2<&1", 1)
     assert_match "Failed to create OCM connection: Not logged in", output
 
-    # FIXME: 1.2.65 was tagged without bumping `DefaultVersion`, so `rosa version` reports 1.2.64.
-    # Re-enable the assertion below on the next bump.
-    odie "Re-enable the `rosa version` assertion!" if version != "1.2.65"
-    # assert_match version.to_s, shell_output("#{bin}/rosa version")
+    assert_match version.to_s, shell_output("#{bin}/rosa version")
   end
 end

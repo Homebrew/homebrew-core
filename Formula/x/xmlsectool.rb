@@ -11,10 +11,13 @@ class Xmlsectool < Formula
   end
 
   bottle do
+    manifest_sha256 "24859edc64563b37e648bbf9d593c5a3795950935d594eb785a2eec9195924e2"
     sha256 cellar: :any_skip_relocation, all: "8c96a42cbce1a2f648e740c9b81d868009eccd90cb83ef3cfd74a2cdcf06c6f3"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     prefix.install "doc/LICENSE.txt"

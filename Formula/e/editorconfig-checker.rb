@@ -1,8 +1,8 @@
 class EditorconfigChecker < Formula
   desc "Tool to verify that your files are in harmony with your .editorconfig"
   homepage "https://editorconfig-checker.github.io/"
-  url "https://github.com/editorconfig-checker/editorconfig-checker/archive/refs/tags/v4.0.1.tar.gz"
-  sha256 "9a53621851423ea758647521be5f2bbc45c97dfca2197e7dfd3a814196a0b783"
+  url "https://github.com/editorconfig-checker/editorconfig-checker/archive/refs/tags/v4.1.0.tar.gz"
+  sha256 "098c80ffeeed046fc93e1cbffee1dd6a0129a0bd849dfedffbf9b6cdbddb3182"
   license "MIT"
   head "https://github.com/editorconfig-checker/editorconfig-checker.git", branch: "main"
 
@@ -12,14 +12,21 @@ class EditorconfigChecker < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7a1d28f73dfb85a04bd4d37334cd658e65d5388311e81d2de6283929809e3388"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7a1d28f73dfb85a04bd4d37334cd658e65d5388311e81d2de6283929809e3388"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7a1d28f73dfb85a04bd4d37334cd658e65d5388311e81d2de6283929809e3388"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "31f9c41d8ae8ff72455eaa933278fc9a1180894eb34218ebf1575b58828aca8a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9a3f10415c9211b25420a08a37ae6e18c3f2a006f03c2913efcaa96a98c437d1"
+    manifest_sha256 "641e387f1369b66376837083a2276f74ff8829d3f88ef8a6ade2a7d685a14310"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82c45e2a69aee0c4fa569cc2d6207257837d988f0b63e4333f628feb0c09eaf0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82c45e2a69aee0c4fa569cc2d6207257837d988f0b63e4333f628feb0c09eaf0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82c45e2a69aee0c4fa569cc2d6207257837d988f0b63e4333f628feb0c09eaf0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4804942ee2a4250806f8919d4ae262625d0d4e708745589ee25816774c78078d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "610bbebb8f64c70fc7818aa8661bb331d1f01683f3ea8f283af16a312faa4b0b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version}"

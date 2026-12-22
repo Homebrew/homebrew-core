@@ -6,17 +6,19 @@ class Blitzwave < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "af9617a5b1ac77f4118d9bed451601510403a32d7e45c1c0b0c67073f36a724b"
-    sha256 cellar: :any,                 arm64_sequoia:  "6ddfd2d5b7388e38647c23c2556e37258da48bbb0408290ccc1e54c5970fc68f"
-    sha256 cellar: :any,                 arm64_sonoma:   "358c1c33c449b774875a06bd2ec0dd68d306bf7a829ca7b79cd69d4ba9616dcb"
-    sha256 cellar: :any,                 arm64_ventura:  "76ae73757551645b65f9215711c26a43d6dc9ef8226d9812abbf032ee4092921"
-    sha256 cellar: :any,                 arm64_monterey: "d63c1a6c2d85a04ee6bd22f26895abac9fe84a818220437c80d56dd022826b45"
-    sha256 cellar: :any,                 sonoma:         "d691bde9853f4c6d6b2655ba1c85bdbeb3cace6c803c5a7119558a188342a67e"
-    sha256 cellar: :any,                 ventura:        "44d4e4c784f0ef1a896eebac068467b780e90e8e7e8ba38aa6caede688eb5bf5"
-    sha256 cellar: :any,                 monterey:       "dcbb61c393f804b7edba2e42caaf7688df8b9693ce4f4956814089f407651c09"
-    sha256 cellar: :any,                 big_sur:        "1e65e0e917a0454346801ea361b5186676150edc50f296abcb5f682456375589"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "cb6ebd0241d46c3083fe7c665d80af3a6222e9dc33aad7d23a7b8cd9770541dd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "353fd7cf26dc62a4441d2a7498a7d947c163dd0994a9bc2d1da6ef8677525b39"
+    manifest_sha256 "270b8c7f4392831675aae9e6835b13afb33607bec82cfe7147b3d02f020d7b07"
+    sha256 cellar: :any,                 arm64_golden_gate: "f502e6783c2ac0da43bbcb895e3bc72a6743965f218ca40852893bc7f76feabe"
+    sha256 cellar: :any,                 arm64_tahoe:       "af9617a5b1ac77f4118d9bed451601510403a32d7e45c1c0b0c67073f36a724b"
+    sha256 cellar: :any,                 arm64_sequoia:     "6ddfd2d5b7388e38647c23c2556e37258da48bbb0408290ccc1e54c5970fc68f"
+    sha256 cellar: :any,                 arm64_sonoma:      "358c1c33c449b774875a06bd2ec0dd68d306bf7a829ca7b79cd69d4ba9616dcb"
+    sha256 cellar: :any,                 arm64_ventura:     "76ae73757551645b65f9215711c26a43d6dc9ef8226d9812abbf032ee4092921"
+    sha256 cellar: :any,                 arm64_monterey:    "d63c1a6c2d85a04ee6bd22f26895abac9fe84a818220437c80d56dd022826b45"
+    sha256 cellar: :any,                 sonoma:            "d691bde9853f4c6d6b2655ba1c85bdbeb3cace6c803c5a7119558a188342a67e"
+    sha256 cellar: :any,                 ventura:           "44d4e4c784f0ef1a896eebac068467b780e90e8e7e8ba38aa6caede688eb5bf5"
+    sha256 cellar: :any,                 monterey:          "dcbb61c393f804b7edba2e42caaf7688df8b9693ce4f4956814089f407651c09"
+    sha256 cellar: :any,                 big_sur:           "1e65e0e917a0454346801ea361b5186676150edc50f296abcb5f682456375589"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb6ebd0241d46c3083fe7c665d80af3a6222e9dc33aad7d23a7b8cd9770541dd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "353fd7cf26dc62a4441d2a7498a7d947c163dd0994a9bc2d1da6ef8677525b39"
   end
 
   depends_on "autoconf" => :build
@@ -28,11 +30,16 @@ class Blitzwave < Formula
   # reported upstream: https://github.com/oschulz/blitzwave/issues/2
   patch :DATA
 
+  deny_network_access!
+
   def install
     system "./autogen.sh"
-    system "./configure", "--disable-debug", "--disable-dependency-tracking",
-                          "--prefix=#{prefix}"
+    system "./configure", *std_configure_args
     system "make", "install"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/blitzwave-config --version")
   end
 end
 

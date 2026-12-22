@@ -1,21 +1,28 @@
 class Jj < Formula
   desc "Git-compatible distributed version control system"
   homepage "https://github.com/jj-vcs/jj"
-  url "https://github.com/jj-vcs/jj/archive/refs/tags/v0.45.1.tar.gz"
-  sha256 "72bf95905a92c592dd0e7316e2cbbad9a8f2ca04ca770cc4f4f7960495a44e15"
+  url "https://github.com/jj-vcs/jj/archive/refs/tags/v0.48.0.tar.gz"
+  sha256 "2d93a81fdec6ea90e40dc50f781bbdab0b91cfbf47724b37ffdfec23f8b71a52"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/jj-vcs/jj.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7d0bf5e8851234e8ff04702971091c37ab63e531195f11c3bf53dc8dc36ee51b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "07d5262b6c09bd46ccc805abb1eb279ff26be779442433f055d8f9570fbcb9d2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f461b0f7aabe7ced9335adcfc9badc7d59454fe8709b8eae2e16ab4bc88dabed"
-    sha256 cellar: :any,                 arm64_linux:   "00872c1ab64311e69ca6b43004e303592e5e68eb0a9829a080a185b24d7afb29"
-    sha256 cellar: :any,                 x86_64_linux:  "f05a01b79407a47effa2de144d7ce084712343234f3b659450cc01b9af884d9c"
+    manifest_sha256 "9863bb634c22682fe3bca37d9924f6d602c29935618df5cbe7018ee098987da8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5609e575abee770467bddc678a293ab45df303048fc9fda60b85e29d55e2837f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac1538951e330bf22226b6df75fa8ded663ef98f169e90b86e409aa90c86be5c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c1a6ecf520ed02246dcd0444f3b00ba01c6aa49987a7ecbc8aa4e560dc290d45"
+    sha256 cellar: :any,                 arm64_linux:       "e5b60e2fe58c044e746174a7397ad6ee0960181161b7e20166cf333b2d1a44e8"
+    sha256 cellar: :any,                 x86_64_linux:      "5712ed969b199f6aac300ce391b55ad15d725f211664c19ba20a62b7a8df650a"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "cli")

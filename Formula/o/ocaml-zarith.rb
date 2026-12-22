@@ -4,20 +4,23 @@ class OcamlZarith < Formula
   url "https://github.com/ocaml/Zarith/archive/refs/tags/release-1.14.tar.gz"
   sha256 "5db9dcbd939153942a08581fabd846d0f3f2b8c67fe68b855127e0472d4d1859"
   license "LGPL-2.0-only"
-  revision 5
+  revision 7
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "4f4af8b87fdfada4fc2d5f663d2f29bbf5545d5c6fefb8c42e3a3fbc80cb1095"
-    sha256 cellar: :any, arm64_sequoia: "9842f3a1e28611bb3f3434aa496fc42819b074a75c419d6c8776670e5247bad4"
-    sha256 cellar: :any, arm64_sonoma:  "02a47b67c765cb427f471f3f37a5cc15b982a57cfb62e65161c8ad4183e0a027"
-    sha256 cellar: :any, sonoma:        "7758c035679677929605be1c7fa8519149791ec8400a9b8a3c9f52a7332c57c3"
-    sha256 cellar: :any, arm64_linux:   "6bee95138f01362fc0bb3bcf91db9437350829211bad5d07a71df1a572cbbfd1"
-    sha256 cellar: :any, x86_64_linux:  "a0bbf8d7541049b4efa4360f9fc40374ef1100159b39ba0b3a58d34cc65f8bac"
+    manifest_sha256 "3826ddaa5c74a16f551bcfe25be01497618a90078ad3842b004f8e02268d8d6f"
+    sha256 cellar: :any, arm64_golden_gate: "2796d9feedfae5f9cf45b4742d4eee43c5062b4d6ec765d879be7a2f7021fc14"
+    sha256 cellar: :any, arm64_tahoe:       "4b0d2155bccf49bd37725767aa82e1d28bb889423aaaaa180def10dcb3f748b8"
+    sha256 cellar: :any, arm64_sequoia:     "00dc5230b27e5cec0baffc31c4177c2216c5061bcf16e8c24cf0ff045257e21e"
+    sha256 cellar: :any, arm64_linux:       "a55453e9852a3d2c02a957a6af8d6e8d35e4c3b6c7d9f0979e7d2547d87a0c0f"
+    sha256 cellar: :any, x86_64_linux:      "f5c977b53e4226694a0fe5ec3ea78f0e18e195f1c9f461fadaa4e7b446522bc9"
   end
 
   depends_on "ocaml-findlib" => :build
   depends_on "gmp"
   depends_on "ocaml"
+
+  deny_network_access!
 
   def install
     # Work around for https://github.com/Homebrew/homebrew-test-bot/issues/805

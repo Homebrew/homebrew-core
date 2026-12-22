@@ -1,20 +1,27 @@
 class Zeroclaw < Formula
   desc "Rust-first autonomous agent runtime"
   homepage "https://www.zeroclawlabs.ai/"
-  url "https://github.com/zeroclaw-labs/zeroclaw/archive/refs/tags/v0.8.5.tar.gz"
-  sha256 "4991b28f10ad82fcdbeda499c7312d41d90e6ae18ee38339c7a3867d3dd80756"
+  url "https://github.com/zeroclaw-labs/zeroclaw/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "7ad18f952ed474b90aa66484978da54676e95cfd39bc6fb79b758f63e4028bdf"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/zeroclaw-labs/zeroclaw.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e5587cfcdc862fd75f1fe7ee02213f81cbcfa978bd8f440f53ab43dd65cd741c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e319780b2d33b5d8c444b93756b6feb1b67da8afeae2d7294f771c98ac210c71"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1f689f9fab53f427ed2deef59051e86dddab4ae0f9e6608b73475b80ddccb5b1"
-    sha256 cellar: :any,                 arm64_linux:   "9fcfddc33c13a2d838ea0cfa473399cb65e4821634aeb39f1fbd360fd5fc2356"
-    sha256 cellar: :any,                 x86_64_linux:  "d68bdec257f48f1d513a4c26a14a36e2875fef52a7691f1bbef0e9480ba1aceb"
+    manifest_sha256 "e88d1f855373a713d09671a8547806c6106f424e441ca66ad91a28a0dfb95a37"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d34008e37a926467c0326203d4d22887a3b1390e2f131b0e08dd16b8d841147"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e8ec42c8cc74e3fbf18ba2708a8a041840edb2ab25ea1951a51032572a67b1a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fbd31e2e18a358da49cf7bf31721059eedfdd4640390b0393bf92fe2ae66f0d0"
+    sha256 cellar: :any,                 arm64_linux:       "c1e0520feff9318c770e6453130dee363f5f3f969c38e1f930ba775f3f485bed"
+    sha256 cellar: :any,                 x86_64_linux:      "9ee34432bf107aadccbff07237fabc0519a8a5cf1191eb58161a9bdd2bf0b2a1"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

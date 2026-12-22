@@ -1,8 +1,8 @@
 class Libjwt < Formula
   desc "JSON Web Token C library"
   homepage "https://libjwt.io/"
-  url "https://github.com/benmcollins/libjwt/archive/refs/tags/v3.6.1.tar.gz"
-  sha256 "b483a5f77e548964553f54a0ec5f0c810cc6c0629c5ac5a03610bcced150e7be"
+  url "https://github.com/benmcollins/libjwt/archive/refs/tags/v3.8.0.tar.gz"
+  sha256 "7af71a58aa4b3ebd487361000c80191624a07883436cb1b5f5303488f29778ec"
   license "MPL-2.0"
   head "https://github.com/benmcollins/libjwt.git", branch: "master"
 
@@ -12,18 +12,20 @@ class Libjwt < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any, arm64_tahoe:   "cea180d3a620bee3e9d57c421d7d6b3d5323ae50a6a6ae16da8675fc22f60300"
-    sha256 cellar: :any, arm64_sequoia: "6ff0d3d51daa751ee1ef30c19072b42cf53e281b1f1d356bc505d9b804999042"
-    sha256 cellar: :any, arm64_sonoma:  "277a593fe23a1b1450a4a5a93e9306daef9b7d99ad24b0f4f6974dbde2d20915"
-    sha256 cellar: :any, arm64_linux:   "07b4955d42e1b1fa82e7f910e2a0f08ab94b3b30581b636ae6882473710f02a5"
-    sha256 cellar: :any, x86_64_linux:  "19818bfb277320e56a4824886c08d64a5b94247cb121fec0cda2c4f97de6a06c"
+    manifest_sha256 "3e5d9af241331a6390901bd2d6db45f0053477636e73e563258168a2ce6d1288"
+    sha256 cellar: :any, arm64_golden_gate: "6049ce8a9026f5e9f625fc971b1fefb33094e7704826ab10fab5d7a8312cf741"
+    sha256 cellar: :any, arm64_tahoe:       "286fe3134fb2f276422922c54b037cc61b8fc1e8b9155cdcf4522792d65d23b3"
+    sha256 cellar: :any, arm64_sequoia:     "150c7297d7eae2afccd6f5a3f6cb76d4c6b5cd17148d1d5f04c8aad735354349"
+    sha256 cellar: :any, arm64_linux:       "7e69cb531d54edd592e91269bbf546966450beec0521773c194122ccc60925ce"
+    sha256 cellar: :any, x86_64_linux:      "3fc8f75dfad10d4fcf5c76c6014f9a0cd1097946ea99ab328533e3f5369f2b8a"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "jansson"
   depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     args = %W[

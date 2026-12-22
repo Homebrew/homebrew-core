@@ -3,25 +3,24 @@ class PolicySentry < Formula
 
   desc "Generate locked-down AWS IAM Policies"
   homepage "https://policy-sentry.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/87/fb/1d8cd9672d757481f6ffbdb18ca92d628d8d2b08cbf1829a1c4d700bc1ab/policy_sentry-0.15.2.tar.gz"
-  sha256 "6e16f059dde400c856815be9368052102993499e66754207f9a9a1cdcf996dd2"
+  url "https://files.pythonhosted.org/packages/a5/61/3dcc975c34a93a06be159465046acebed866fe85697604ce7f3483d96161/policy_sentry-0.17.0.tar.gz"
+  sha256 "e2396bf05a0cf1d979dea4df61cc91918d12337034a85102f0f754dbac0da2b4"
   license "MIT"
-  revision 2
   head "https://github.com/salesforce/policy_sentry.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b56882c611f1de3bb3c28ee2d5e8b7638f0b64a381ac346aad1a0130f7ebe365"
-    sha256 cellar: :any, arm64_sequoia: "b4cb83b15ad4c6a45b59a5e7a914fb1ffdd619ce745b91ef19dd17c4389ae201"
-    sha256 cellar: :any, arm64_sonoma:  "9f71934a84833ea1755c1e5462d73ddf5dbc2ef5a2ff966b6c8c6d6fa3316ab8"
-    sha256 cellar: :any, sonoma:        "712e22fda9e82894b966aa1c0c11b064b1d0fcd110df1296b48c4973844d617f"
-    sha256 cellar: :any, arm64_linux:   "6738667765d4cd013bec844e5683089b062f995db3c9bb9654850130ba76f407"
-    sha256 cellar: :any, x86_64_linux:  "38e681329d557ba7e39051f75d0b723b7aeb01e83f285deedfa2aaebeb8bc34a"
+    manifest_sha256 "9c2366d608a9b6439ee7035f5b9fb9e2eab01fad8b3e4b265854f01c8a984cdb"
+    sha256 cellar: :any, arm64_golden_gate: "f716e4513bb951fa0537e0f663219618f4f8f9b07da6ba57b2001ddf9807a2b6"
+    sha256 cellar: :any, arm64_tahoe:       "9a3e78914ab133babac8c7e4d985d3aa6c03faa0a30b3050bc2151ed843c757f"
+    sha256 cellar: :any, arm64_sequoia:     "6644cb80aa5d4c62c75b738c1b784d9ad850cc18e5ba3b122059a4de8c854ca2"
+    sha256 cellar: :any, arm64_linux:       "2d67c2d75e3ce2f3a170fa3380f5449ed95bfb8a315567b60a202afc84bc8a6e"
+    sha256 cellar: :any, x86_64_linux:      "a8e06a5b8e7c99a2322e668aed04f4ad37cbc031d84da72dbb157967a66112b0"
   end
 
-  depends_on "rust" => :build # for orjson
+  depends_on "rust" => :build # for meteorjson
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages exclude_packages: "certifi"
 
@@ -31,28 +30,28 @@ class PolicySentry < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/bd/2a/23f34ec9d04624958e137efdc394888716353190e75f25dd22c7a2c7a8aa/charset_normalizer-3.4.9.tar.gz"
-    sha256 "673611bbd43f0810bec0b0f028ddeaaa501190339cac411f347ac76917c3ae7b"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/76/d4/81420972a676e8ffea40450d8c8c92943e7218a78fe9b64359836cc9876b/click-8.4.2.tar.gz"
-    sha256 "9a6cea6e60b17ebe0a44c5cc636d94f09bd66142c1cd7d8b4cd731c4917a15f6"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/cd/63/9496c57188a2ee585e0f1db071d75089a11e98aa86eb99d9d7618fc1edce/idna-3.18.tar.gz"
-    sha256 "ffb385a7e039654cef1ab9ef32c6fafe283c0c0467bba1d9029738ce4a14a848"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/7e/0c/964746fcafbd16f8ff53219ad9f6b412b34f345c75f384ad434ceaadb538/orjson-3.11.9.tar.gz"
-    sha256 "4fef17e1f8722c11587a6ef18e35902450221da0028e65dbaaa543619e68e48f"
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "requests" do
@@ -66,8 +65,8 @@ class PolicySentry < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/47/2c/0a5f6f8ee0d5589e48c7640213ed5175d52cf540a06725b628cc1a45d6ce/soupsieve-2.8.4.tar.gz"
-    sha256 "e121fd02e975c695e4e9e8774a5ee35d74714b59307868dcc5319ad2d9e3328e"
+    url "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz"
+    sha256 "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
   end
 
   resource "typing-extensions" do
@@ -76,9 +75,11 @@ class PolicySentry < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

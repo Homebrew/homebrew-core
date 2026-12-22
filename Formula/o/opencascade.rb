@@ -1,9 +1,10 @@
 class Opencascade < Formula
   desc "3D modeling and numerical simulation software for CAD/CAM/CAE"
   homepage "https://dev.opencascade.org/"
-  url "https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V7_9_3.tar.gz"
-  sha256 "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+  url "https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V8_0_2.tar.gz"
+  sha256 "4b3ecaa559cd4f772a8a763668ca692bf79a36b05c41e8871139eb8d4625de9c"
   license "LGPL-2.1-only"
+  compatibility_version 2
 
   # The first-party download page (https://dev.opencascade.org/release)
   # references version 7.5.0 and hasn't been updated for later maintenance
@@ -19,13 +20,12 @@ class Opencascade < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "7f142d6d6e9e14e95f63a4d44251930ceddbe1a1e105187a6c7afe0d3bc4c2c9"
-    sha256 cellar: :any, arm64_sequoia: "ae642e896bd65bb440b1a27392d917dd459512a81d3ef75431cff5287ad2fafd"
-    sha256 cellar: :any, arm64_sonoma:  "406660387186268f468a229c1b911d3579c7a001cff117cfdf4f56d5690230f4"
-    sha256 cellar: :any, sonoma:        "83ac6a62d80fa2e56d28ebf48aa9abadc832f69232e75e7c9c3d789122f8776c"
-    sha256 cellar: :any, arm64_linux:   "dc913ed6e8b8e4d1bd217d9687fc439eccb10b1377303d192563851719c32cfa"
-    sha256 cellar: :any, x86_64_linux:  "5139ef26e7b86024f68541d005a1681810690098fb303b47a37b8de0f58f4299"
+    manifest_sha256 "2f2be272e29d3b1eee1de93b24f1fc9fe545a6b770d865ab96c95890adab3fc2"
+    sha256 cellar: :any, arm64_golden_gate: "c61199347b0ed05240c47d567de71155f2f328ce596d4c2c80dbda9135d96daf"
+    sha256 cellar: :any, arm64_tahoe:       "4b60bc448ae6929579db7ee1cd510dfa536699da041c7a18edd998a8d77b88b9"
+    sha256 cellar: :any, arm64_sequoia:     "67b981cf20b1c50ce81c9f7f229dba99ac6997afc5601f32794d08742a449589"
+    sha256 cellar: :any, arm64_linux:       "19e85b9def3c432442b32ff9a36293d7e72dbd833953d687f97cd900051d605d"
+    sha256 cellar: :any, x86_64_linux:      "b2299fbce1fc70578ef4a4bc0696f171001dab5e26708e344d9b48e417ac6826"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -35,50 +35,50 @@ class Opencascade < Formula
   depends_on "freetype"
   depends_on "tbb"
 
-  on_macos do
-    depends_on "tcl-tk@8" # FIXME: TCL 9 causes segfaults in `f3d`
-  end
+  uses_from_macos "tcl-tk" # FIXME: TCL 9 causes segfaults in `f3d`
 
   on_linux do
     depends_on "libx11"
     depends_on "mesa" # For OpenGL
-    depends_on "tcl-tk"
   end
+
+  deny_network_access!
 
   def install
     # FreeImage has multiple CVEs and has been dropped by distros like Arch Linux
     # Ref: https://archlinux.org/todo/drop-freeimage/
     odie "FreeImage should not be a dependency!" if deps.map(&:name).include?("freeimage")
 
-    if OS.mac?
-      tcltk = Formula["tcl-tk@8"]
-      libtk = tcltk.opt_lib/shared_library("libtk#{tcltk.version.major_minor}")
-    else
+    args = %W[
+      -DUSE_FREEIMAGE=OFF
+      -DUSE_RAPIDJSON=ON
+      -DUSE_TBB=ON
+      -DINSTALL_DOC_Overview=ON
+      -DBUILD_RELEASE_DISABLE_EXCEPTIONS=OFF
+      -D3RDPARTY_FREETYPE_DIR=#{formula_opt_prefix("freetype")}
+      -D3RDPARTY_RAPIDJSON_DIR=#{formula_opt_prefix("rapidjson")}
+      -D3RDPARTY_RAPIDJSON_INCLUDE_DIR=#{formula_opt_include("rapidjson")}
+      -D3RDPARTY_TBB_DIR=#{formula_opt_prefix("tbb")}
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+    ]
+
+    unless OS.mac?
       tcltk = Formula["tcl-tk"]
       libtk = tcltk.opt_lib/shared_library("libtcl#{tcltk.version.major}tk#{tcltk.version.major_minor}")
+      libtcl = tcltk.opt_lib/shared_library("libtcl#{tcltk.version.major_minor}")
+      args += %W[
+        -D3RDPARTY_TCL_DIR:PATH=#{tcltk.opt_prefix}
+        -D3RDPARTY_TK_DIR:PATH=#{tcltk.opt_prefix}
+        -D3RDPARTY_TCL_INCLUDE_DIR:PATH=#{tcltk.opt_include}/tcl-tk
+        -D3RDPARTY_TK_INCLUDE_DIR:PATH=#{tcltk.opt_include}/tcl-tk
+        -D3RDPARTY_TCL_LIBRARY_DIR:PATH=#{tcltk.opt_lib}
+        -D3RDPARTY_TK_LIBRARY_DIR:PATH=#{tcltk.opt_lib}
+        -D3RDPARTY_TCL_LIBRARY:FILEPATH=#{libtcl}
+        -D3RDPARTY_TK_LIBRARY:FILEPATH=#{libtk}
+      ]
     end
-    libtcl = tcltk.opt_lib/shared_library("libtcl#{tcltk.version.major_minor}")
 
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DUSE_FREEIMAGE=OFF",
-                    "-DUSE_RAPIDJSON=ON",
-                    "-DUSE_TBB=ON",
-                    "-DINSTALL_DOC_Overview=ON",
-                    "-DBUILD_RELEASE_DISABLE_EXCEPTIONS=OFF",
-                    "-D3RDPARTY_FREETYPE_DIR=#{formula_opt_prefix("freetype")}",
-                    "-D3RDPARTY_RAPIDJSON_DIR=#{formula_opt_prefix("rapidjson")}",
-                    "-D3RDPARTY_RAPIDJSON_INCLUDE_DIR=#{formula_opt_include("rapidjson")}",
-                    "-D3RDPARTY_TBB_DIR=#{formula_opt_prefix("tbb")}",
-                    "-D3RDPARTY_TCL_DIR:PATH=#{tcltk.opt_prefix}",
-                    "-D3RDPARTY_TK_DIR:PATH=#{tcltk.opt_prefix}",
-                    "-D3RDPARTY_TCL_INCLUDE_DIR:PATH=#{tcltk.opt_include}/tcl-tk",
-                    "-D3RDPARTY_TK_INCLUDE_DIR:PATH=#{tcltk.opt_include}/tcl-tk",
-                    "-D3RDPARTY_TCL_LIBRARY_DIR:PATH=#{tcltk.opt_lib}",
-                    "-D3RDPARTY_TK_LIBRARY_DIR:PATH=#{tcltk.opt_lib}",
-                    "-D3RDPARTY_TCL_LIBRARY:FILEPATH=#{libtcl}",
-                    "-D3RDPARTY_TK_LIBRARY:FILEPATH=#{libtk}",
-                    "-DCMAKE_INSTALL_RPATH=#{rpath}",
-                    *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
@@ -123,7 +123,7 @@ class Opencascade < Formula
     # Make sure hardcoded library name references in our CMake config files are valid.
     (testpath/"CMakeLists.txt").write <<~CMAKE
       cmake_minimum_required(VERSION 4.0)
-      set(CMAKE_CXX_STANDARD 11)
+      set(CMAKE_CXX_STANDARD 17)
       project(test LANGUAGES CXX)
       find_package(OpenCASCADE REQUIRED)
       add_executable(test main.cpp)

@@ -3,20 +3,21 @@ class Fonttools < Formula
 
   desc "Library for manipulating fonts"
   homepage "https://github.com/fonttools/fonttools"
-  url "https://files.pythonhosted.org/packages/d4/41/0f072a712dc74496e03710e462a18a4cfd8a258ad055a4e22d28b43a7abd/fonttools-4.64.0.tar.gz"
-  sha256 "ecb2e59a7bc692fee64dda6010deb66222335693b30046f15cccf81233aa715f"
+  url "https://files.pythonhosted.org/packages/06/7a/83dd380d74b56a57c3eafce90265035d8727469d05ca4d2942d14367a6c7/fonttools-4.69.1.tar.gz"
+  sha256 "d09a2ea8ed4c71ac52e789ba9313da3e26cee3f812400d7e8a8b3a38d0f98dfe"
   license "MIT"
   head "https://github.com/fonttools/fonttools.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3b348eb7badceb48b95b8bb7de3d53a386727c96bb867544a2b65c67cb1c483b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "55b1af9eadfa990279231c520ea6123912fddac2ca4bd8c6449401f17195ff7c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "cb8fd95a4bf60c71306c8e363f29a7b84de00e2e061241b52773b1a229df41ee"
-    sha256 cellar: :any,                 arm64_linux:   "dac124c83cc4ca12c21a46bca89d442a997ca20d08eee0a4c32278aab9391466"
-    sha256 cellar: :any,                 x86_64_linux:  "bbeba1b8c01e83add47f01421598954040b98a4cb836486d825063004cf3491b"
+    manifest_sha256 "df9a85677a7f437ab6e0c71eaa4f01e40ae359dfda8c95f1fc8e914f1b20b9e0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40416ec5a9685137b460bf41f3e85b1d620530dd9e6483bd15fdf1d885ec7396"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f465a1ab6fd74e9592de39158112ae782d953295e597cf359d816caa310662ea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36b90fc365b79d50a8dcf18732fb132dc15b112771697cdcf2f466e19a357c85"
+    sha256 cellar: :any,                 arm64_linux:       "8e7c408c17ecd3e806e8805236bfea7f5c8b100882d8101335ea3c881a2fc2bb"
+    sha256 cellar: :any,                 x86_64_linux:      "454a17e629f68464155b7bde0c85dcebd935c9431fc0be76477e996e3da43ad7"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "libxml2"
   uses_from_macos "libxslt"
@@ -24,19 +25,21 @@ class Fonttools < Formula
   pypi_packages package_name: "fonttools[lxml,woff]"
 
   resource "brotli" do
-    url "https://files.pythonhosted.org/packages/f7/16/c92ca344d646e71a43b8bb353f0a6490d7f6e06210f8554c8f874e454285/brotli-1.2.0.tar.gz"
-    sha256 "e310f77e41941c13340a95976fe66a8a95b01e783d430eeaf7a2f87e0a57dd0a"
+    url "https://files.pythonhosted.org/packages/cf/81/1546c983678a9b4e77cb4718eaedd1b2caf24a6cdbf1eb8775938d22aff7/brotli-1.2.1.tar.gz"
+    sha256 "02b2f7b5a83485efe448a44ddf7983def05c3bb1dcf917d4f7154070260e13de"
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/ad/a9/970b8fa0ecc4fbf1dfaed0d89bbc1fc1421b25ec26a2038c91e872dc6c8e/lxml-6.1.2.tar.gz"
-    sha256 "1055241852f2b02068af4a625a5d32c087db193c12251928af2562ecd2239f18"
+    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
+    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
   end
 
   resource "zopfli" do
     url "https://files.pythonhosted.org/packages/74/21/3b6af43a663b22b00e738bb0642931a2579e15da6852613d56c6aa535d28/zopfli-0.4.3.tar.gz"
     sha256 "d3a50f91a13cea9bafe025de8fd87a005eb26de02a4f0c193127ddbf23ac8ebe"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

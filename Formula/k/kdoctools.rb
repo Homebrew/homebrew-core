@@ -1,8 +1,8 @@
 class Kdoctools < Formula
   desc "Create documentation from DocBook"
   homepage "https://l10n.kde.org/docs/doc-primer/"
-  url "https://download.kde.org/stable/frameworks/6.29/kdoctools-6.29.0.tar.xz"
-  sha256 "1e1cb8bbf53e4f0482a916e1db9e202c8a8e8f4f2264dbcf98e837876ef83fae"
+  url "https://download.kde.org/stable/frameworks/6.32/kdoctools-6.32.0.tar.xz"
+  sha256 "431b6cb8c419576ed86d38a2488db35c26b720abf7b6f9bc2cfd28056229a10d"
   license all_of: [
     "BSD-3-Clause",
     "GPL-2.0-or-later",
@@ -17,12 +17,12 @@ class Kdoctools < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "85827ca6eac3bfdc5e153f9b546225d198d38efb3223e6c48319ee898848bef2"
-    sha256 cellar: :any, arm64_sequoia: "fa595d4fea8174f42255eca1c17c7b513e1a9ddc2028155326e8bee5a364bb36"
-    sha256 cellar: :any, arm64_sonoma:  "d02018941ca9e1161df282ac6cf350e976eda68798cb3127ac1476b56a364319"
-    sha256 cellar: :any, sonoma:        "8495b7372cdde8a7069101a207d29d10bd8f28a7273279b4c3c36524bb773fd0"
-    sha256 cellar: :any, arm64_linux:   "f77b1e648882dfaf5f3a874e07c5daa90d6b8c4fbf133b431f43d5c3903e2205"
-    sha256 cellar: :any, x86_64_linux:  "63c0648207d0ef4650b2c0edaea1134432049699a4ed0ea043c3e3253de2dadc"
+    manifest_sha256 "327928f1c7455c3fe9701bc67189005604404b5e9abb83b163f12815ebe75efa"
+    sha256 cellar: :any, arm64_golden_gate: "c0980319f3b79e89650e9dc1559ddebaed31bf43f3e818b4b9bd83f43dee4335"
+    sha256 cellar: :any, arm64_tahoe:       "94720c45505a8838e21a46deaba0a5764e0bd3c7f50249a52be83e6f42a84115"
+    sha256 cellar: :any, arm64_sequoia:     "0f0610d5ec5ce32bce253f01effde8a2735290b9b21d7e473ce98e0ae2a43778"
+    sha256 cellar: :any, arm64_linux:       "5169c9a31ef56fbafbd4cba9eff553b1320bed863cfce94c37dd3baca58425e5"
+    sha256 cellar: :any, x86_64_linux:      "436bf8b15ea331cd0ff661fe60afab085ebb6e42ee4c0c676b7e3d37aab3a3ca"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -45,6 +45,8 @@ class Kdoctools < Formula
       sha256 "de64c779a212ff1821896c5ca2bb69e74767d2674cee411e777deea7a22604a8"
     end
   end
+
+  deny_network_access!
 
   def install
     if OS.linux?

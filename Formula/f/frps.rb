@@ -1,26 +1,34 @@
 class Frps < Formula
   desc "Server app of fast reverse proxy to expose a local server to the internet"
   homepage "https://github.com/fatedier/frp"
-  url "https://github.com/fatedier/frp/archive/refs/tags/v0.71.0.tar.gz"
-  sha256 "1dd367d6d822a7fce1d3012fce0a6e778bc90c454e2c7baa0eb1e6de6054c61b"
+  url "https://github.com/fatedier/frp/archive/refs/tags/v0.72.1.tar.gz"
+  sha256 "9fcf620b4c56e2e6d5249ac771aa663cd41008c0de0dc63dbc24a3f891a48de1"
   license "Apache-2.0"
   head "https://github.com/fatedier/frp.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3441d6d6bf5101947401f27cea2265ec66e53e492521c67c60fd33fdb9334b37"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3441d6d6bf5101947401f27cea2265ec66e53e492521c67c60fd33fdb9334b37"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3441d6d6bf5101947401f27cea2265ec66e53e492521c67c60fd33fdb9334b37"
-    sha256 cellar: :any_skip_relocation, sonoma:        "18323a3812a3abab7a9b768bcb84e98f35409c25443ccf22a629956d6d937b06"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2951b9f94b57589cc9ce26a2e981bae0a1676a0cb734186cccf3065e3ea7238e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "03b579fb0524da8dc8f37f214362f14b1f60850bb288ceb39977aa3208e2b9a0"
+    manifest_sha256 "2b3c740905f622cf16bf01ae7abac6920ef268b0db5ff71a8faad6d6a5d104d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaff67b3a3cac3dc445f3a683774229c54efcb39a2a8decd31e7eff410bb964e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eaff67b3a3cac3dc445f3a683774229c54efcb39a2a8decd31e7eff410bb964e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eaff67b3a3cac3dc445f3a683774229c54efcb39a2a8decd31e7eff410bb964e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3765ee155418931d75b4c27fac1b7da9842c37a88701c189dea89f2487530f30"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6782714b10fa5699351fa5276b269d878d54322debc12f5040412f03ea500f2f"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
 
+  deny_network_access!
+
+  def fetch
+    cd "web/frps" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+    system "go", "mod", "download"
+  end
+
   def install
     cd "web/frps" do
-      system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build-only"
     end
 
@@ -44,12 +52,11 @@ class Frps < Formula
     assert_match "Flags", shell_output("#{bin}/frps --help")
 
     read, write = IO.pipe
-    fork do
-      exec bin/"frps", out: write
-    end
-    sleep 3
+    with_test_process(bin/"frps", out: write) do
+      sleep 3
 
-    output = read.gets
-    assert_match "frps uses command line arguments for config", output
+      output = read.gets
+      assert_match "frps uses command line arguments for config", output
+    end
   end
 end

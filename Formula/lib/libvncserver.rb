@@ -5,6 +5,7 @@ class Libvncserver < Formula
   sha256 "62352c7795e231dfce044beb96156065a05a05c974e5de9e023d688d8ff675d7"
   license "GPL-2.0-or-later"
   revision 1
+  compatibility_version 1
   head "https://github.com/LibVNC/libvncserver.git", branch: "master"
 
   livecheck do
@@ -13,12 +14,14 @@ class Libvncserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "865a4376a6361437e19230eb55c8baaa89c837e693e7a352d080a91050c7c2ee"
-    sha256 cellar: :any,                 arm64_sequoia: "09c5d54a804cd66267e2f453978281e19edbcacd434b6507bef2d928da69a79d"
-    sha256 cellar: :any,                 arm64_sonoma:  "18f58d8fedea600268bb9a70a470fb279c1afe0086b09b8282e1454904bf3c0c"
-    sha256 cellar: :any,                 sonoma:        "7a127ab1078d09af7ad9d28f554a8ce44fcc32e0259db44031b2ac8ece3b41ce"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9a66daa25ce9cdb07ed0000ff45f93f3f6101621188f712f8a2d97b216891af8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3ce999949a58f1263bd09e67af8a39f1709c0f5d8a055696151b0594a1793fda"
+    manifest_sha256 "94fb29e2011e3d620491821a9ce982499ee28d8e633b873955f4b92728bfe4fc"
+    sha256 cellar: :any,                 arm64_golden_gate: "915e8f1cd3abfab73e396d7d08425b2e93dfcd75bc4e4b5c2c204777678ffe71"
+    sha256 cellar: :any,                 arm64_tahoe:       "865a4376a6361437e19230eb55c8baaa89c837e693e7a352d080a91050c7c2ee"
+    sha256 cellar: :any,                 arm64_sequoia:     "09c5d54a804cd66267e2f453978281e19edbcacd434b6507bef2d928da69a79d"
+    sha256 cellar: :any,                 arm64_sonoma:      "18f58d8fedea600268bb9a70a470fb279c1afe0086b09b8282e1454904bf3c0c"
+    sha256 cellar: :any,                 sonoma:            "7a127ab1078d09af7ad9d28f554a8ce44fcc32e0259db44031b2ac8ece3b41ce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9a66daa25ce9cdb07ed0000ff45f93f3f6101621188f712f8a2d97b216891af8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3ce999949a58f1263bd09e67af8a39f1709c0f5d8a055696151b0594a1793fda"
   end
 
   depends_on "cmake" => :build
@@ -30,11 +33,14 @@ class Libvncserver < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       -DJPEG_INCLUDE_DIR=#{formula_opt_include("jpeg-turbo")}
-      -DJPEG_LIBRARY=#{formula_opt_lib("jpeg-turbo")/shared_library("libjpeg")}
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
+      -DJPEG_LIBRARY=#{formula_opt_lib("jpeg-turbo")}/#{shared_library("libjpeg")}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
       -DWITH_EXAMPLES=OFF
       -DWITH_GCRYPT=OFF
       -DWITH_GNUTLS=OFF

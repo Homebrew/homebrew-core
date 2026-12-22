@@ -1,20 +1,27 @@
 class Dalfox < Formula
   desc "XSS scanner and utility focused on automation"
   homepage "https://dalfox.hahwul.com"
-  url "https://github.com/hahwul/dalfox/archive/refs/tags/v3.2.2.tar.gz"
-  sha256 "c66e1fffc4c3294bd4081df6817f22facca94cd2fda84161acb4717c8a6d8c7e"
+  url "https://github.com/hahwul/dalfox/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "9613d8266b7fa7348829590caed0af567ba7cd0137075add913d8037066dd9dd"
   license "MIT"
   head "https://github.com/hahwul/dalfox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b26bcbd7350b308b3a69664406cfab35feb004e3f557065dfc2be1a3e8202dcd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3a742187f832e8289ea93c52a6d71c53519a47f0a27268dc59b232e65171330b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ac5b328045e460d3fd1008d000fb86814421d334bb267f9ced4d44f201c19036"
-    sha256 cellar: :any,                 arm64_linux:   "c47cb01749ebb60321664cbacedf2ef469e3569f217e65083a2cfdc69260dd42"
-    sha256 cellar: :any,                 x86_64_linux:  "e96bb9b6c573970a16917aa3e7ffced70cffb38199b10935c8797ddd78980918"
+    manifest_sha256 "bc7860c0a6808b0967a4b394c98d5066e1f6d6833b9af745202c5945ec35b58b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8e3972ab205b9177b5ccdec97f60e0bf825efad16ac10ad90c5d4861fcf59de4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6bd20b84c5031e5c13742b8fb960e9875ef67da01bcb33b6086bdb6e186dc75"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "733c353c8820b9ff3862e504e9dd363456584a57d4f6811ba71369287aa8e322"
+    sha256 cellar: :any,                 arm64_linux:       "f617c06a4f778fa825c6043257b093ea206e91f415f1ecab3b5d68b02c640e55"
+    sha256 cellar: :any,                 x86_64_linux:      "4b52f28bb775e03e8022757dff261a1043c71380c6f305b6772f5f070aa88666"
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

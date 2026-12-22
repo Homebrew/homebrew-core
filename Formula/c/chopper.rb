@@ -1,18 +1,18 @@
 class Chopper < Formula
   desc "Filter and trim long-read sequencing data by quality and length"
   homepage "https://github.com/wdecoster/chopper"
-  url "https://github.com/wdecoster/chopper/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "f5df330e68e76ceb62f33338be7f7c21bd876e2ad84baa9e50ecbcfdfbd9d232"
+  url "https://github.com/wdecoster/chopper/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "9193c545fca75eb580b0d04f2434fa2f36fbb6a95969c38956546ba0aaac0576"
   license "MIT"
   head "https://github.com/wdecoster/chopper.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c835741bd35d334fbacb1e28830740c2754dba4b2c6a7001c64da088135beb1b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9e2020b75cb62b58f351fcef525925fd9bd153d4bf6243cc9a0d48a37c8266e6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6f76861d8e2f717c0b9f4d441cf6af01ad8419412f11ec263c95b2c4de73fb47"
-    sha256 cellar: :any_skip_relocation, sonoma:        "87fb3e532cbaf141839681fc9ecf74f20652b76e301f962d005cc5e4c6d1785c"
-    sha256 cellar: :any,                 arm64_linux:   "8b809d09c25541dd76bb83286a931243fab064e6cb077e628f36f1e684e692e2"
-    sha256 cellar: :any,                 x86_64_linux:  "e1ae22b6a580020f5a1b72be1e502da1de05df47668b69d417dced7876b478a9"
+    manifest_sha256 "d8bf27b467a5c4859a9fd1d36f71611641921c8e4b79b9005f29dff9b8c331c6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2da445b34e705eb275c041c09dbbaba477589fb44cfdfd5ab0323e884a6044e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf94e9510a482e0c5c3f53b2f98b919a7dabe03ceecaaedcd27ff9cf1995bf6c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9134d08fd6e25bfe15149d6c72302ddb77692d1650a99cb09b7c0a419c598af4"
+    sha256 cellar: :any,                 arm64_linux:       "d453e22fa8c541a560e4b39cc976f3e540fde59dfe5d84f0e63deb958f0d8059"
+    sha256 cellar: :any,                 x86_64_linux:      "4368ac9b3050ca90d9edf9a9c85caa6716119f9897a03f470d3af87b2d4be04f"
   end
 
   depends_on "cmake" => :build
@@ -20,6 +20,12 @@ class Chopper < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

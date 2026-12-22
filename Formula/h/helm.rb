@@ -2,21 +2,29 @@ class Helm < Formula
   desc "Kubernetes package manager"
   homepage "https://helm.sh/"
   url "https://github.com/helm/helm.git",
-      tag:      "v4.2.4",
-      revision: "3900f434fd3ef2b84065dc04508df48f288dba00"
+      tag:      "v4.3.3",
+      revision: "cd79a8946f4c14b5c153fe988f14d0b2fe32f11c"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/helm/helm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b3af0dd1fb1e042dc50c88ae0368dc9e2f0376baea89343364c2987198bf8838"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d3243930f44f003b3686f4291d1e4120728027e91b923f2073361f1846c8cd8e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "77e13b32c188dfa16654ebc443e227d858e32ddfafbe9c7759fdc672d341f5c3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b155ea9f4e8755ec993e4e41206b7ee39680ef73cf655de6243767752437fd4b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "704fa602a842b457d450a52e859f6e1601865fd4975fd881ebd5744458ca1543"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4eb6ea8fe1dbc211b45f4fd4ab7187c09211b0344b64b9e23eea282cfe803215"
+    manifest_sha256 "cf98086815c19f47cc0e972dc8dfa5c390f668d6818678854b2e2c8689df1bd4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8910b12a8561cd90591764e3c12c99aee1f5ca8f6a3bfa5358335d2866bc712e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "57a17268264395ffb0ee01e9c99e0cb18c3d3009097eaab74b553aa061483669"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "630da9e82813b5464f3dd127ac2b9f5f56a316dcce0536447e86a2c58a9f701a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7fc9446c56153dcc22e0525c4a35bab70ad113676a6e7beb0d51d422b5af3dec"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ade928c17dffad3534ad38dd22b911024ce1f795e3496e4310ec2e40c400da5c"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    # `make build` runs `go mod tidy`, which needs the full module graph
+    system "go", "mod", "download", "all"
+  end
 
   def install
     system "make", "build"

@@ -9,10 +9,13 @@ class GitFormatStaged < Formula
   head "https://github.com/hallettj/git-format-staged.git", branch: "main"
 
   bottle do
+    manifest_sha256 "f5dce15aa93a7437aca5742d0a6455d99ec03ab64217232c85efa62da6fe1df6"
     sha256 cellar: :any_skip_relocation, all: "666a072db7821d60c7bbfa4455dcc15adf3726757e6a6f20c974ace2c99fd5d9"
   end
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "git-format-staged"

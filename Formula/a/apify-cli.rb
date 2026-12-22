@@ -1,21 +1,22 @@
 class ApifyCli < Formula
   desc "Apify command-line interface"
   homepage "https://docs.apify.com/cli/"
-  url "https://registry.npmjs.org/apify-cli/-/apify-cli-1.10.0.tgz"
-  sha256 "40322cc78c95f502e4995752bc9e7d53c6509204d6a94dc24b1f8ebc9174d2d5"
+  url "https://registry.npmjs.org/apify-cli/-/apify-cli-1.15.0.tgz"
+  sha256 "1d9725a680ff13ac20369be55960bf49590f7760c3c329cbe4b130055cbe60cf"
   license "Apache-2.0"
 
-  no_autobump! because: :bumped_by_upstream
-
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "25b7521ea1b85820ca47954e7181e442bec8e40a7719975a9e043a31543fcdeb"
-    sha256 cellar: :any, arm64_sequoia: "25b7521ea1b85820ca47954e7181e442bec8e40a7719975a9e043a31543fcdeb"
-    sha256 cellar: :any, arm64_sonoma:  "25b7521ea1b85820ca47954e7181e442bec8e40a7719975a9e043a31543fcdeb"
-    sha256 cellar: :any, arm64_linux:   "1159db3511a97e46b265c9051de8759ec4cffbd4ab61c6b0afd15f334fd6aaa1"
-    sha256 cellar: :any, x86_64_linux:  "2a2f52dc973dcd235e0e4b7f025df54ace5bb50693fe2b5a98f107d923ee4053"
+    manifest_sha256 "20ce6d24f1c75b96e1f9305bbc0020100dd6fb98ffb9f93646fb1e6de1991dbe"
+    sha256 cellar: :any, arm64_golden_gate: "b93028f906fc44162033e64757f571952337746acd7a6635b28861e6d59c7e3c"
+    sha256 cellar: :any, arm64_tahoe:       "b93028f906fc44162033e64757f571952337746acd7a6635b28861e6d59c7e3c"
+    sha256 cellar: :any, arm64_sequoia:     "b93028f906fc44162033e64757f571952337746acd7a6635b28861e6d59c7e3c"
+    sha256 cellar: :any, arm64_linux:       "e4802cb5bfdec5f4557af467bb6ed54e98d99b665cbf6a5b419819160aea72d2"
+    sha256 cellar: :any, x86_64_linux:      "44ce46113006587d1cf03a9cc56539f8ffb5b9277df4d88d2a3f12915ee5aff9"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args
@@ -26,7 +27,7 @@ class ApifyCli < Formula
     # Remove incompatible pre-built `bare-fs`/`bare-path`/`bare-os`/`bare-url` binaries
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
-    node_modules.glob("{bare-fs,bare-path,bare-os,bare-url}/prebuilds/*")
+    node_modules.glob("{bare-buffer,bare-fs,bare-path,bare-os,bare-url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
   end
 

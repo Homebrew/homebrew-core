@@ -35,21 +35,25 @@ class Pit < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "f777c3a9a9df0126578d3bfcac99340c9de06de98f9a81af90a5e0f1c11a2dfc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "1c47710f90f70ca700d78780d7a9ecca7edb1c00d131c5b35eca39d22ca50b20"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "4bb4f8b9fcc6c163347d862d0886d998600259a914148dbb56bd1ef720fa96ac"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "bab334d334f9076b84f008dffa276886491a4567dcce911bca2de19f0a4d462e"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "cdb46ba810ed638aa93d076788bbc3a21f0d563aa5175fdccdae7b9c3476608c"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "2d3857a0cf9c47d2d53f87109d87a4823fed481398cf2adb6c9f3809b8085985"
-    sha256 cellar: :any_skip_relocation, sonoma:         "c58c911d92fce75efe1c60827d6a3d55df5eb063e579d60e4272883a17bc9b33"
-    sha256 cellar: :any_skip_relocation, ventura:        "43d88cf92d08f7169764740b0dcf55d529ad3e88e5297d8eede1b9cbcbca2849"
-    sha256 cellar: :any_skip_relocation, monterey:       "cea94d460905b3f03d850b3e15a99d9a2e1d18558be52a8740dfbae36d7b27e4"
-    sha256 cellar: :any_skip_relocation, big_sur:        "853489d4ee4f37e97f89415f5a3d1e0c225cb2dace8f61680293bb61ad57dd52"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "cb9c8ae7f2445d94adf1d721988c9c03e4501ce200d9b82ddb6e278befe533d4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "d9d22e313984a6d20930041fd3cbb5896826e0be8a687992866ceef0e79152c7"
+    manifest_sha256 "4e93ed6e6ff54a97bfe72006ad01c2bcd266408e04f23c5a2485567d1ca69fa8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2af5d71f3ee32a8d9089d41fd1ca72d1763da26b28a873b1b23142d44e9e5bea"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f777c3a9a9df0126578d3bfcac99340c9de06de98f9a81af90a5e0f1c11a2dfc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1c47710f90f70ca700d78780d7a9ecca7edb1c00d131c5b35eca39d22ca50b20"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "4bb4f8b9fcc6c163347d862d0886d998600259a914148dbb56bd1ef720fa96ac"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "bab334d334f9076b84f008dffa276886491a4567dcce911bca2de19f0a4d462e"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "cdb46ba810ed638aa93d076788bbc3a21f0d563aa5175fdccdae7b9c3476608c"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "2d3857a0cf9c47d2d53f87109d87a4823fed481398cf2adb6c9f3809b8085985"
+    sha256 cellar: :any_skip_relocation, sonoma:            "c58c911d92fce75efe1c60827d6a3d55df5eb063e579d60e4272883a17bc9b33"
+    sha256 cellar: :any_skip_relocation, ventura:           "43d88cf92d08f7169764740b0dcf55d529ad3e88e5297d8eede1b9cbcbca2849"
+    sha256 cellar: :any_skip_relocation, monterey:          "cea94d460905b3f03d850b3e15a99d9a2e1d18558be52a8740dfbae36d7b27e4"
+    sha256 cellar: :any_skip_relocation, big_sur:           "853489d4ee4f37e97f89415f5a3d1e0c225cb2dace8f61680293bb61ad57dd52"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb9c8ae7f2445d94adf1d721988c9c03e4501ce200d9b82ddb6e278befe533d4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d9d22e313984a6d20930041fd3cbb5896826e0be8a687992866ceef0e79152c7"
   end
 
-  uses_from_macos "ruby"
+  uses_from_macos "ruby" => :build
+
+  deny_network_access!
 
   def install
     ENV.deparallelize

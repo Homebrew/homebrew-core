@@ -1,9 +1,9 @@
 class TomcatAT10 < Formula
   desc "Implementation of Java Servlet and JavaServer Pages"
   homepage "https://tomcat.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-10/v10.1.59/bin/apache-tomcat-10.1.59.tar.gz"
-  mirror "https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.59/bin/apache-tomcat-10.1.59.tar.gz"
-  sha256 "15e435e8ecafd30e500dec7cd30fc289aed4cd8743db14d55024896be77d9241"
+  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63.tar.gz"
+  mirror "https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63.tar.gz"
+  sha256 "3672298a13a4ae32ea0608cf90a570e1ee1b7301395af088178dc5c91383d72a"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,15 @@ class TomcatAT10 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "5d728411c1737cc980b5b92e4615df309dc590a286d81e2632b416d47cd98d43"
+    manifest_sha256 "9a7981279694846ae827051b39292f6e9f8c3d9d5c66e4a833a9a456380d2755"
+    sha256 cellar: :any_skip_relocation, all: "f6857fde1eaa2ba81f713b1318818716564483e4116c9a172c6c191c56a1c33c"
   end
 
   keg_only :versioned_formula
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     # Remove Windows scripts

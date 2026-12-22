@@ -1,21 +1,27 @@
 class TryRs < Formula
   desc "Temporary workspace manager for fast experimentation in the terminal"
   homepage "https://try-rs.org/"
-  url "https://github.com/tassiovirginio/try-rs/archive/refs/tags/v1.7.11.tar.gz"
-  sha256 "39c9c5dbc2eb9153048e7801d756bdf1d38fc2a0d32bff8e52eb05ef342fac10"
+  url "https://github.com/tassiovirginio/try-rs/archive/refs/tags/v1.7.17.tar.gz"
+  sha256 "67574410ebbb1f6dd8a2cc7426c387d45df35da1df9670873ce999dc6f71315d"
   license "MIT"
   head "https://github.com/tassiovirginio/try-rs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "629432a8e55484285e55415c0d3433c645484df302425c0b798c4372e05f51a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "983894930d210a059f4864963c960d745677d0395582b659e0c3f50ffe270115"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "88c709eb5f863b5f3da24ff343296d65f3b5c4b543c9912213148c661ed4f48f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "afa22b6a00502092fb623a0fb9def23dbb38d59669da7fe9db7da9960ab0aa66"
-    sha256 cellar: :any,                 arm64_linux:   "46f8824577d9fcb76e2a7a311f4db145546226dc92081a8a2e0c21468985ddf5"
-    sha256 cellar: :any,                 x86_64_linux:  "cac7d7538156c49d787fc177e8d035cf1cbfbc5756482b419270ae9c723781c6"
+    manifest_sha256 "b5bbf270fdac7b68e3f0f1ed7c4064d10615ee5b4fd6fca1b658543e94243f6f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2a8c5028ba10d362346c850e852c9e91743faafabd7b686b1fcc5955f1003461"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10ed064e3e890c1d4b1b2d390ced3fca55dc91108f0bf232487269c0d728937f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb99258ed3bea096fadcb2f028094483f5acdf621e60d9b319150a53f507260d"
+    sha256 cellar: :any,                 arm64_linux:       "a66f52ca356dd725676cb3996840eba0dfbe517fb13a57f8a3cb72414f920c20"
+    sha256 cellar: :any,                 x86_64_linux:      "24c5ea626d9e0a274cffb598deb190bbbdb204cdadd521bbb6c2b1e5a065b12a"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

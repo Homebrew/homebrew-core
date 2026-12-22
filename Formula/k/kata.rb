@@ -1,19 +1,23 @@
 class Kata < Formula
   desc "Local-first, federated issue tracker for humans and coding agents"
   homepage "https://katatracker.com"
-  url "https://github.com/kenn-io/kata/releases/download/v0.16.0/kata_0.16.0_source.tar.gz"
-  sha256 "f82f99998d6625119b49a0971aaee2518b472cc71d0658c663dbb86cb7f45d07"
+  url "https://github.com/kenn-io/kata/releases/download/v0.27.0/kata_0.27.0_source.tar.gz"
+  sha256 "4024e3fe2fe420d6df81f4624e3b3043996e472cb8513fa8d629ff0ecabc30da"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ecf750c8d0c5e490dfd451515eec57f7e22fdea7d87a02829470d8ba8c0a1eba"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ecf750c8d0c5e490dfd451515eec57f7e22fdea7d87a02829470d8ba8c0a1eba"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ecf750c8d0c5e490dfd451515eec57f7e22fdea7d87a02829470d8ba8c0a1eba"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f106c1636b980c2bfce5a4aa2a56a58d6bcbbbd45809480eb56c40c612054bcd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8eefb444475f5debc46feb043a6710973bb555d6f142584c1f7c31c602565527"
+    manifest_sha256 "1890e0f850d1532ec5181f6172becfb5a7175267b8c760272faaf953519da390"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "83096c6dcd9fb21884f8809ccf02e008c4c07304fdebe44e2dac86c3d0a5b8ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83096c6dcd9fb21884f8809ccf02e008c4c07304fdebe44e2dac86c3d0a5b8ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83096c6dcd9fb21884f8809ccf02e008c4c07304fdebe44e2dac86c3d0a5b8ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5954adfffc3629a394d6fcfccbee3f6764380507746e8b9725e0b2e877311def"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3432c66d1da41cd63aba1486e307ed4302e65485e09011c51b467dedccc88365"
   end
 
   depends_on "go" => :build
+
+  # `test do` block needs network access for `kata init`
+  allow_network_access! :test
 
   def install
     ENV["CGO_ENABLED"] = "0"

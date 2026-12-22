@@ -2,7 +2,7 @@ class GccAT11 < Formula
   desc "GNU compiler collection"
   homepage "https://gcc.gnu.org/"
   # TODO: Remove maximum_macos if Xcode 16 support is added to https://github.com/iains/gcc-11-branch
-  url "https://ftpmirror.gnu.org/gnu/gcc/gcc-11.5.0/gcc-11.5.0.tar.xz"
+  url "https://ftpmirror.gnu.org/gcc/gcc-11.5.0/gcc-11.5.0.tar.xz"
   mirror "https://ftp.gnu.org/gnu/gcc/gcc-11.5.0/gcc-11.5.0.tar.xz"
   sha256 "a6e21868ead545cf87f0c01f84276e4b5281d672098591c1c896241f09363478"
   license "GPL-3.0-or-later" => { with: "GCC-exception-3.1" }
@@ -13,6 +13,7 @@ class GccAT11 < Formula
   end
 
   bottle do
+    manifest_sha256 "a92db480d9a040457e347751c3dc2788470e6e90e243b2cb235d3875e62976c1"
     sha256                               arm64_sonoma:   "55ec3e36278e110b74b148fefe5ccacf82223d0fb2fceb3c8230a03bfbc2857f"
     sha256                               arm64_ventura:  "b0936cf63d97795bfe8e17a9e4a4f75be0fd3f9407e467d5d02df1fba5caa499"
     sha256                               arm64_monterey: "85d430ddf596edf1f14639ca164d7370a46456c017008723392fcf9cd1f91bfa"
@@ -47,6 +48,8 @@ class GccAT11 < Formula
   patch do
     file "Patches/gcc/gcc-11.5.0.diff"
   end
+
+  deny_network_access!
 
   def install
     # GCC will suffer build errors if forced to use a particular linker.
@@ -125,20 +128,13 @@ class GccAT11 < Formula
     # Handle conflicts between GCC formulae and avoid interfering
     # with system compilers.
     # Rename man7.
-    man7.glob("*.7") { |file| add_suffix file, version.major }
+    man7.glob("*.7") { |file| file.rename file.sub_ext("-#{version.major}.7") }
     # Even when we disable building info pages some are still installed.
     rm_r(info)
 
     # Work around GCC install bug
     # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=105664
     rm_r(bin.glob("*-gcc-tmp"))
-  end
-
-  def add_suffix(file, suffix)
-    dir = File.dirname(file)
-    ext = File.extname(file)
-    base = File.basename(file, ext)
-    File.rename file, "#{dir}/#{base}-#{suffix}#{ext}"
   end
 
   post_install_steps do

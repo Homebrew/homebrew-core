@@ -4,10 +4,9 @@ class Foundry < Formula
   # `build.rs` in `common` crate requires `.git` repository
   # https://github.com/foundry-rs/foundry/blob/4072e48705af9d93e3c0f6e29e93b5e9a40caed8/crates/common/build.rs#L9-L12
   url "https://github.com/foundry-rs/foundry.git",
-      tag:      "v1.8.1",
-      revision: "982849d3140c01fd3b72905759581a132df7aa98"
+      tag:      "v1.11.0",
+      revision: "a85487150c92bfc121bd8e574288c60373253c0c"
   license any_of: ["MIT", "Apache-2.0"]
-  revision 1
   head "https://github.com/foundry-rs/foundry.git", branch: "master"
 
   livecheck do
@@ -16,11 +15,12 @@ class Foundry < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9acb882e4d603375b01d15efc86dfb5e9e5d344534ee29caa96acb0b1ae7979d"
-    sha256 cellar: :any, arm64_sequoia: "7fa4bd804bfc661f485d03d9649030a2704ddcc10621161fbdf592d210c3f1e7"
-    sha256 cellar: :any, arm64_sonoma:  "96e4a7296c13d9ce0f1c4c0a80ddf82cdd934fcc362f3c5ba66729d66c7a06b6"
-    sha256 cellar: :any, arm64_linux:   "5f5dd31240f6320adce2b0a77a42346e6578aae57c08a4f8aff72efab6f5c1ea"
-    sha256 cellar: :any, x86_64_linux:  "17c890376be9c85d8d806d244fceefe1021a0501b7336723c0e8567406eb4f8e"
+    manifest_sha256 "949f69bae80ff68281a366edd6564c07d55f1b1e0d9a5a9b8a94fc253e338775"
+    sha256 cellar: :any, arm64_golden_gate: "9e5d5f30de5644b68ef16e41ebc38fc46fcdd0334b4e0705edc57b615b837474"
+    sha256 cellar: :any, arm64_tahoe:       "31620de626bf83e67809896a760d33b0d4e8a606a411b1fc0bad01ad7dd58723"
+    sha256 cellar: :any, arm64_sequoia:     "764639c9ca55aadb21cb006517824a70164caa44355f6a6868f405a57e4a7c38"
+    sha256 cellar: :any, arm64_linux:       "f819e84da8831dfad416c60ca30f793d6cb3928148caa79a4096c6d725463138"
+    sha256 cellar: :any, x86_64_linux:      "615ed435b2b98367b53528676e4833f4aef9494df5c67305d9220837302b4af4"
   end
 
   depends_on "help2man" => :build
@@ -31,6 +31,7 @@ class Foundry < Formula
   end
 
   conflicts_with "chisel-tunnel", because: "both install `chisel` binaries"
+  conflicts_with "chisel-ubuntu", because: "both install `chisel` binaries"
   conflicts_with "jboss-forge", because: "both install `forge` binaries"
 
   def install
@@ -73,13 +74,9 @@ class Foundry < Formula
     assert_match "Decimal: 2\n", pipe_output("#{bin}/chisel", "1+1")
 
     anvil_port = free_port
-    anvil = spawn bin/"anvil", "--port", anvil_port.to_s
-    sleep 2
-    assert_equal "31337", shell_output("#{bin}/cast cid -r 127.0.0.1:#{anvil_port}").chomp
-  ensure
-    if anvil
-      Process.kill("TERM", anvil)
-      Process.wait anvil
+    with_test_process(bin/"anvil", "--port", anvil_port.to_s) do
+      sleep 2
+      assert_equal "31337", shell_output("#{bin}/cast cid -r 127.0.0.1:#{anvil_port}").chomp
     end
   end
 end

@@ -8,11 +8,13 @@ class Ipopt < Formula
   head "https://github.com/coin-or/Ipopt.git", branch: "stable/3.14"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e4b7041cb746ff1320d6106736541a4e2de198683cbfd425430ed720e6c1f1b8"
-    sha256 cellar: :any, arm64_sequoia: "8920dc5c3ce9bb6a7394111af6a136c3a9569f39c073c5825d6e3aeac33c2448"
-    sha256 cellar: :any, arm64_sonoma:  "f8743bed926e11ceb367300edcf3ffbc94f22011449348953b92daa404b63ee7"
-    sha256 cellar: :any, arm64_linux:   "d4e412e60add7a503b878dbd1d145d7cc5a67885294a3de3e17810477b1ae294"
-    sha256 cellar: :any, x86_64_linux:  "822e41f4859327dc1beb834e1ccc1a50da15befee522c3b77003d0ce2260b860"
+    manifest_sha256 "8bd9d5053e32ee1f2faa864fea517bd59c3692733bda034698c6b0072b0aa05c"
+    sha256 cellar: :any, arm64_golden_gate: "6d411466685323eaf4fdfbefd4da8dbb35c7a20c844b8221ce62466debe96362"
+    sha256 cellar: :any, arm64_tahoe:       "e4b7041cb746ff1320d6106736541a4e2de198683cbfd425430ed720e6c1f1b8"
+    sha256 cellar: :any, arm64_sequoia:     "8920dc5c3ce9bb6a7394111af6a136c3a9569f39c073c5825d6e3aeac33c2448"
+    sha256 cellar: :any, arm64_sonoma:      "f8743bed926e11ceb367300edcf3ffbc94f22011449348953b92daa404b63ee7"
+    sha256 cellar: :any, arm64_linux:       "d4e412e60add7a503b878dbd1d145d7cc5a67885294a3de3e17810477b1ae294"
+    sha256 cellar: :any, x86_64_linux:      "822e41f4859327dc1beb834e1ccc1a50da15befee522c3b77003d0ce2260b860"
   end
 
   depends_on "openjdk" => :build
@@ -40,6 +42,18 @@ class Ipopt < Formula
       end
     end
   end
+
+  resource "test", :test do
+    url "https://github.com/coin-or/Ipopt/archive/refs/tags/releases/3.14.19.tar.gz"
+    sha256 "b3eb84a23812b53a3325bcd2c599de2b0f5df45a18ed251f9e3c1cd893136287"
+  end
+
+  resource "miniampl", :test do
+    url "https://github.com/dpo/miniampl/archive/refs/tags/v1.0.tar.gz"
+    sha256 "b836dbf1208426f4bd93d6d79d632c6f5619054279ac33453825e036a915c675"
+  end
+
+  deny_network_access!
 
   def install
     ENV.delete("MPICC")
@@ -82,16 +96,6 @@ class Ipopt < Formula
   end
 
   test do
-    resource "test" do
-      url "https://github.com/coin-or/Ipopt/archive/refs/tags/releases/3.14.19.tar.gz"
-      sha256 "b3eb84a23812b53a3325bcd2c599de2b0f5df45a18ed251f9e3c1cd893136287"
-    end
-
-    resource "miniampl" do
-      url "https://github.com/dpo/miniampl/archive/refs/tags/v1.0.tar.gz"
-      sha256 "b836dbf1208426f4bd93d6d79d632c6f5619054279ac33453825e036a915c675"
-    end
-
     testpath.install resource("test")
     pkgconf_flags = shell_output("pkgconf --cflags --libs ipopt").chomp.split
     system ENV.cxx, "examples/hs071_cpp/hs071_main.cpp", "examples/hs071_cpp/hs071_nlp.cpp", *pkgconf_flags

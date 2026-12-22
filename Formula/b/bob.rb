@@ -1,20 +1,26 @@
 class Bob < Formula
   desc "Version manager for neovim"
   homepage "https://github.com/MordechaiHadad/bob"
-  url "https://github.com/MordechaiHadad/bob/archive/refs/tags/v4.1.7.tar.gz"
-  sha256 "ad9c8b7ba04e3eb006d1d3646107abfcf5615ee588c1deb7969a9cfca6267f76"
+  url "https://github.com/MordechaiHadad/bob/archive/refs/tags/v4.3.0.tar.gz"
+  sha256 "1f026e303bf79274da0ef2ad72ea5de3d3b75001fc17998437f9e3ce2ce87454"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "24380fb4df756e2c13586d049d76f6da879dbb606f3d7288e9c7911bbfc1570a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "62fbf4131d2f43b1e5771358c5b46272f1c7df3be3d0b9fda8931ff5d81592e2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e4f6717e783186338cf38ed614e717e648f9290aa51cb319e565ed79d448e41d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b549c88829bd38e798d9882380eeb8789e4319fc7561d6d4fe2bc87f360d19c7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2a5f3d29d468128ffb037aa8553353bf007ef0d6d095ffc0a33031d050c3f9f8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a0cd8c2bdb705538d162ca02c2ffb48c87cf19ff85953156e755a4cbfe50f062"
+    manifest_sha256 "418edc9f325e775357ceefa92f84a137e4eac8ffdce680b2cfa0e75dbc356ec5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2ce9fe5b3f78f2e5528cc04de2e4b086a5adee9ee139b153f79d50a8ebb4b3b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b07709a4646b4ab5fa8fe53a86e0789e6b83ae3cad2b6e51190c9d10d5763c4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "14343a61594aea0fa8bf60db1870cc2bba3ac02e6973b967cf543e8322949abf"
+    sha256 cellar: :any,                 arm64_linux:       "cb1c369dbdd6706425db6247905342b670d23f1c14e2006f9d44219ca94cc539"
+    sha256 cellar: :any,                 x86_64_linux:      "8ab8550262dd5c1042262d8cdfcdf206ba8cf8994fde4fcaf99b285d89f1ff9a"
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

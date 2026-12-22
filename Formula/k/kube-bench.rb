@@ -1,21 +1,27 @@
 class KubeBench < Formula
   desc "Checks Kubernetes deployment against security best practices (CIS Benchmark)"
   homepage "https://github.com/aquasecurity/kube-bench"
-  url "https://github.com/aquasecurity/kube-bench/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "41fb9a5db1030439270a6a969da49cccb5149bd760fa478c0ca8757d0ef7bcce"
+  url "https://github.com/aquasecurity/kube-bench/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "491afb651b02df49f640e22259b648036d7da5998d19620f765b75f4f22d0741"
   license "Apache-2.0"
   head "https://github.com/aquasecurity/kube-bench.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "54137041c8f63712c87feaf9419da2676babe0c4adbe26be272685166dd992c5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "54137041c8f63712c87feaf9419da2676babe0c4adbe26be272685166dd992c5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "54137041c8f63712c87feaf9419da2676babe0c4adbe26be272685166dd992c5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b3704dd31bb67c43ca5efe1beace4e37301698e32a42d0c3a827f8bcaf850a16"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4676363ac4624e562dc7194f0b083d173dddb8dfd0209834e8b8afa6e7e6dc90"
-    sha256 cellar: :any,                 x86_64_linux:  "529e7bc8af2cc5cea42e0096e70a15ddf9dca4da10ebe7110f2af504e1e85a40"
+    manifest_sha256 "60fed9b723d2bc71ce0cd8f93b0011d8b20fa2d40e6f9f51f2e09a36921bf2da"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30631c1b9e674a1f6af0895d906cb3028f7f4f6afc523e4c587419f99814000c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30631c1b9e674a1f6af0895d906cb3028f7f4f6afc523e4c587419f99814000c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30631c1b9e674a1f6af0895d906cb3028f7f4f6afc523e4c587419f99814000c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "db3ffde52ae62a029f356b402cfb22b5a38a9be71e34eeb28f098d72c4e97ca7"
+    sha256 cellar: :any,                 x86_64_linux:      "8403c6d06b73ceb40c4d73efc3f0924bea79c4ffcdf044a03fd37c850abaa434"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X github.com/aquasecurity/kube-bench/cmd.KubeBenchVersion=#{version}")

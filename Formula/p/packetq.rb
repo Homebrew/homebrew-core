@@ -1,8 +1,8 @@
 class Packetq < Formula
   desc "SQL-like frontend to PCAP files"
   homepage "https://www.dns-oarc.net/tools/packetq"
-  url "https://www.dns-oarc.net/files/packetq/packetq-1.7.3.tar.gz"
-  sha256 "faa9a3700bf6010347fbfa595b7777d32059a77abbb027f6e070b419369d7718"
+  url "https://www.dns-oarc.net/files/packetq/packetq-1.8.0.tar.gz"
+  sha256 "d89be327a505a86af0a76c3e41529998b75ebee10bd86e0c0b7f907666f9c741"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,18 +11,25 @@ class Packetq < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "29f2ffe806704b6ccf4a3b36ed2a03229aec5ab347638c02bc048b1869c269b8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0616b69581ac77fc31dc4a4d4a3d9258421ee38538997e38eca9a66a62d10339"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "175c53c989f9b926e7ddcf382517cec08f015ab1635938659ef8045f69e37e0d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "26f2629870ea59d9bc6673411af50187b30cd4cee701fadf1557e6c949b43749"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1d955362f371fe590e3a44a3fb66eef99bf88782410e6c7ee4c3b9c3b62c5d68"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5afff996605124f10306b5a479c3b619b35f1719b262a939f4a02d3528a29800"
+    manifest_sha256 "f5b307e7c3a08bb1f3445ccc8b4ed35ea5c65371ec39a792d1f0a276ad10cd73"
+    sha256 cellar: :any, arm64_golden_gate: "bffbf8b039c3e2d1364a5114ec3e1e550a51eaa19c46604bdf5dd1126bc67ef6"
+    sha256 cellar: :any, arm64_tahoe:       "9e7c6165060837d81be19767afbb9f78ca3648152684e7ecfaa8b9fc4bfc8ecd"
+    sha256 cellar: :any, arm64_sequoia:     "93f379e6c0b6f00334b243d08bab26c4f5f43bb5a04fe16254a21948ba4b3050"
+    sha256 cellar: :any, arm64_linux:       "451a60c57176afac58bac1f6ce3c5441e63a4224818a566823bce56a37fdc209"
+    sha256 cellar: :any, x86_64_linux:      "f7d2e36a2c80912d2c6d416180e2183f8c6193985ae6eb2e52c29c90cc6d6f6b"
   end
+
+  depends_on "pkgconf" => :build
+  depends_on "dnswire"
+  depends_on "libmaxminddb"
+  depends_on "protobuf-c"
+  depends_on "tinyframe"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

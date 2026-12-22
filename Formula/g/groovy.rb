@@ -1,8 +1,8 @@
 class Groovy < Formula
   desc "Java-based scripting language"
   homepage "https://www.groovy-lang.org/"
-  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-5.1.1.zip"
-  sha256 "51a5a86c638abc618273f9f318ad2d906fcd4fecbdc1b9fa3c9f47c8c3cd753b"
+  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.1.zip"
+  sha256 "aa04f3eded7761171c2d4260d352bd72ce742b2b6aa3284e5d531e5355ede881"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,15 @@ class Groovy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "f4ba2108f99146e62141d3f3d412442713357f3cd25b402fa4eabcefacdb7a3d"
+    manifest_sha256 "4538eaf74d7084a2122517ac65c0d48bf56c16a9e58c21060c99eedb2c4b7c4d"
+    sha256 cellar: :any_skip_relocation, all: "dc9b6c807b4ee0c0285f0df4469e864d6ec45b317e05469160b19f0712a319d5"
   end
 
   depends_on "openjdk"
 
   conflicts_with "groovysdk", because: "both install the same binaries"
+
+  allow_network_access! :test
 
   def install
     libexec.install "conf", "lib"
@@ -38,7 +41,7 @@ class Groovy < Formula
   end
 
   test do
-    output = shell_output("#{bin}/grape install org.activiti activiti-engine 5.16.4")
+    output = shell_output("#{bin}/grape install org.activiti activiti-engine 5.16.4 2>&1")
     assert_match "found org.activiti#activiti-engine;5.16.4", output
     assert_match "65536", pipe_output("#{bin}/groovysh", "println 64*1024\n:exit\n")
   end

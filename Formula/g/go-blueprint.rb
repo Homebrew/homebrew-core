@@ -8,15 +8,23 @@ class GoBlueprint < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "42adecab62200e2165d945a5c3b76e4f6cdec39a6a48e8935f6bbf14d86c16a9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "42adecab62200e2165d945a5c3b76e4f6cdec39a6a48e8935f6bbf14d86c16a9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "42adecab62200e2165d945a5c3b76e4f6cdec39a6a48e8935f6bbf14d86c16a9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "663fef6abed7598105374838919cf7e37832c6a0ee4b6eec64a9ff6b8277b470"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5f1d443b7345a6939245e91d96bca1eb63d704c5144207b2f82f2541ffe7277b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2b9d52610b84ad4d63ed527aa5e688980ba56aaa5ffa80bdd0dc5d9c0f132b87"
+    manifest_sha256 "7bedecc0dcbae8045501eeba04cec7c3a961c279714159a7999ed47a91605140"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d27d7cb0462e79f0b41084fe4e7d6c03506e27e4616c80b46f667db0a3b9bd1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42adecab62200e2165d945a5c3b76e4f6cdec39a6a48e8935f6bbf14d86c16a9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "42adecab62200e2165d945a5c3b76e4f6cdec39a6a48e8935f6bbf14d86c16a9"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "42adecab62200e2165d945a5c3b76e4f6cdec39a6a48e8935f6bbf14d86c16a9"
+    sha256 cellar: :any_skip_relocation, sonoma:            "663fef6abed7598105374838919cf7e37832c6a0ee4b6eec64a9ff6b8277b470"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f1d443b7345a6939245e91d96bca1eb63d704c5144207b2f82f2541ffe7277b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2b9d52610b84ad4d63ed527aa5e688980ba56aaa5ffa80bdd0dc5d9c0f132b87"
   end
 
   depends_on "go"
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X github.com/melkeydev/go-blueprint/cmd.GoBlueprintVersion=#{version}")

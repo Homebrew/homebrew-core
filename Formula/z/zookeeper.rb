@@ -1,19 +1,20 @@
 class Zookeeper < Formula
   desc "Centralized server for distributed coordination of services"
   homepage "https://zookeeper.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=zookeeper/zookeeper-3.9.5/apache-zookeeper-3.9.5.tar.gz"
-  mirror "https://archive.apache.org/dist/zookeeper/zookeeper-3.9.5/apache-zookeeper-3.9.5.tar.gz"
-  sha256 "0e2d7c487daeff75b38354b231a006caa14c4596ddc21fd37a840c078419357b"
+  url "https://www.apache.org/dyn/closer.lua?path=zookeeper/zookeeper-3.10.0/apache-zookeeper-3.10.0.tar.gz"
+  mirror "https://archive.apache.org/dist/zookeeper/zookeeper-3.10.0/apache-zookeeper-3.10.0.tar.gz"
+  sha256 "a94a9ccc4f2816ac4ebcf9083da85fd9ddf4dac3422ca2bd79d696bea1a5fbc1"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://gitbox.apache.org/repos/asf/zookeeper.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "f91fb927cb73a86eaec23244cbadc075103a0be7aae4dd8607ad8cbace61fc37"
-    sha256 cellar: :any,                 arm64_sequoia: "af56f7c9860c1cac7df366af4ef67f2468f22da0f86df6014d27a98842b77ffe"
-    sha256 cellar: :any,                 arm64_sonoma:  "f4f7470323f32eb3895d9c19a0029fe26e2721d08086c11c62b20f1e6cb67458"
-    sha256 cellar: :any,                 sonoma:        "bfa429b82f2bbe542a3d23468424fcbc71797539874436a401572a6d9d9fa23f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1782caca768915452beeee04c9432d715fdb26c74596664cd2a66ba52c2f51b1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "19589017b7367c465a31ecf568c1aeb238a6ab8d38fcba0a63a5f5bbdaa2e064"
+    manifest_sha256 "9959d12b1125f67074e580ad01de2099d6b9b07160d7f6fd53884a5b16e12473"
+    sha256 cellar: :any, arm64_golden_gate: "740a725fbeb3fc73936a6c646b11cac1255770b9fd3018ba536741768881de2d"
+    sha256 cellar: :any, arm64_tahoe:       "3c6d6efa9619279e4cd7ed22eb2f7a2c68dc9008eff34de63146771acbc761f7"
+    sha256 cellar: :any, arm64_sequoia:     "12489ee4b27e3e8212d94f671c0a8d28e73f7f49ec75b8bb68acc0377d48cd9b"
+    sha256 cellar: :any, arm64_linux:       "3b0522256c9229bca55d6640e35cdeaad13291b9caa04a8e7c271422ad15b173"
+    sha256 cellar: :any, x86_64_linux:      "60afb392ff0b4d26e804ab0d744e76246031abd869ed261de454ff0b2211a31d"
   end
 
   depends_on "autoconf" => :build
@@ -24,16 +25,17 @@ class Zookeeper < Formula
   depends_on "pkgconf" => :build
 
   depends_on "openjdk"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
-  def default_zk_env
-    <<~ZSH
-      [ -z "$ZOOCFGDIR" ] && export ZOOCFGDIR="#{pkgetc}"
-    ZSH
+  deny_network_access!
+
+  def fetch
+    system "mvn", "dependency:go-offline", "-Pfull-build"
   end
 
   def install
-    system "mvn", "install", "-Pfull-build", "-DskipTests"
+    openssl_prefix = dep("openssl").opt_prefix
+    system "mvn", "install", "-Pfull-build", "-DskipTests", "-Dc-client-openssl=#{openssl_prefix}"
 
     system "tar", "-xf", "zookeeper-assembly/target/apache-zookeeper-#{version}-bin.tar.gz"
     binpfx = "apache-zookeeper-#{version}-bin"
@@ -48,7 +50,7 @@ class Zookeeper < Formula
     (var/"log/zookeeper").mkpath
     (var/"run/zookeeper/data").mkpath
 
-    Pathname.glob("#{libexec}/bin/*.sh") do |path|
+    libexec.glob("bin/*.sh") do |path|
       next if path == libexec/"bin/zkEnv.sh"
 
       script_name = path.basename
@@ -61,7 +63,9 @@ class Zookeeper < Formula
       BASH
     end
 
-    (buildpath/"defaults").write(default_zk_env)
+    (buildpath/"defaults").write <<~ZSH
+      [ -z "$ZOOCFGDIR" ] && export ZOOCFGDIR="#{pkgetc}"
+    ZSH
     cp "conf/logback.xml", "logback.xml"
     cp "conf/zoo_sample.cfg", "conf/zoo.cfg"
     inreplace "conf/zoo.cfg",

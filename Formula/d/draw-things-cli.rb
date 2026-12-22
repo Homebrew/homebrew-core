@@ -1,19 +1,27 @@
 class DrawThingsCli < Formula
   desc "Local inference and LoRA training CLI for Draw Things"
   homepage "https://github.com/drawthingsai/draw-things-community"
-  url "https://github.com/drawthingsai/draw-things-community/archive/refs/tags/v1.20260716.0.tar.gz"
-  sha256 "b5ebcb18f1f71ba3a819ea9c5a2bc01f0f72b9c19550004905cd1bea1315c836"
+  url "https://github.com/drawthingsai/draw-things-community/archive/refs/tags/v26.1128.0.tar.gz"
+  sha256 "4ba4d0696862c667523c1ab05a29dcaecccc0de1a6270ac38fceb6e3e6ea21ec"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8dfa13c36ec1cc599a6b21ec2b655f44d3c7416a687f07e62caabbe26daba95b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "29ca7974bb402d9d8fae361a61619d792add641017bd062f578888f8af3efeba"
+    manifest_sha256 "9874a7549c23084447c08b3c40132b70b52d02dade63382912517cd39967f8db"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b98f1a11eea46ab920b27e49014d28e7be23566f9c459dd0177598ba2b3b5f3d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "729cd7cf496c7f75e0b6572f280bebd2a05f871ae79ac3478b890631d68586d7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5546ec6dd87930e5bb26f61cf0aa9756fc90d1513d62d66fe5cfe8dec7eee526"
   end
 
   depends_on xcode: ["26.3", :build]
-  depends_on macos: :ventura # needs CoreML and other Apple frameworks
+  depends_on macos: :sequoia # aligned to build Xcode as cannot cross-compile
 
   uses_from_macos "swift" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
   def install
     system "swift", "build", "--product", "draw-things-cli", *std_swift_args

@@ -1,23 +1,27 @@
 class Libyojimbo < Formula
   desc "Secure client/server network protocol library for multiplayer games"
   homepage "https://github.com/mas-bandwidth/yojimbo"
-  url "https://github.com/mas-bandwidth/yojimbo/archive/refs/tags/v1.12.1.tar.gz"
-  sha256 "df1b4894f9b90fe4d3a0bc4941fcdddb7a9b978c55d6c6bdee3f1edaf4cc28f7"
+  url "https://github.com/mas-bandwidth/yojimbo/archive/refs/tags/v1.16.1.tar.gz"
+  sha256 "c1a76ac99c09f616584f72decec331bf705f5c6926901abee3baecc1d317fad3"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "25131687cc074372cf6aab3706b52b7dd45b2b77b4a2f1612b04983bba8cd941"
-    sha256 cellar: :any, arm64_sequoia: "cf2cbcb10f8b893bd5baa7d229d6fed7a2792ae498a11cebc3716e5250d26350"
-    sha256 cellar: :any, arm64_sonoma:  "f3f20397cdb25bb684130b7c5e41f339928df211da6284ca508c5d14ee45e76c"
-    sha256 cellar: :any, arm64_linux:   "16ddfb3cd385e022f00b599b371ca7499bdad6622b6a9f496660e01c3a329033"
-    sha256 cellar: :any, x86_64_linux:  "f16478934220cd9543753b9881955d8f0946e1dfd5d3be7b824dcdf90892675f"
+    manifest_sha256 "cc8ad0ae11be32d4e076241eb6ab8a03f85a5adee44afaf2136de4f906b88279"
+    sha256 cellar: :any, arm64_golden_gate: "db17a5c9b6d753eb28220e94687783f5ab42ed01abf556a546bf4b9b362b5cc7"
+    sha256 cellar: :any, arm64_tahoe:       "e13c38a4023bb0fdb5d1fd48adc43a0622ffb546000ba404f6dc2692e9e97043"
+    sha256 cellar: :any, arm64_sequoia:     "e4c60715cb83f4a2f675e860031521f5ff8a6847f530ce9668505e43ba881e66"
+    sha256 cellar: :any, arm64_linux:       "a0cd9fe434d5f3e1ba9582a23d8864cb8c07d970adf3c9381e9a80058212a283"
+    sha256 cellar: :any, x86_64_linux:      "788a738ee572728165be8d543038ee82347aab6954ca05cfb68a7e93b9f86137"
   end
 
   depends_on "cmake" => :build
+
   depends_on "libsodium"
   depends_on "netcode"
   depends_on "reliable"
   depends_on "serialize"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

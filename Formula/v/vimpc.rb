@@ -8,14 +8,16 @@ class Vimpc < Formula
   head "https://github.com/boysetsfrog/vimpc.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "8013c280a8da6f6acbe6df84589b721620b2ae2d171374a8a1775e80636d213a"
-    sha256 arm64_sequoia: "1fcf1d047f24ee3ba7d4ef487535073559d3cd25129d607581784f2625e40bcf"
-    sha256 arm64_sonoma:  "e1e7386a32a897ad76ea0a934d81f3c694f32638df2a7ec6a440703e00086f00"
-    sha256 arm64_ventura: "c8ba4e9529a838e511d9a8cef03df1fff057074983c6ec28a8b89b5b948257d3"
-    sha256 sonoma:        "f176d799036dee333704bb6fbc5c682703b384df24710d566353fbd36c5c73c1"
-    sha256 ventura:       "5c2aaf2d541312c5cc94edee59489088f397a5345e548e869057b1c62eb32d65"
-    sha256 arm64_linux:   "7228a6e08f338c414bd766a2616bc2b25dab0daad7d6c0c381c62724f634a1c9"
-    sha256 x86_64_linux:  "20f51a883a9520406f7cbfd7e8c8d9bc533efbb03ce4ecd63e3578aca351daa4"
+    manifest_sha256 "ce05b8e4f821e3425a1a19ebbfc24e01840ef1d211f9188c065081370ee80416"
+    sha256 arm64_golden_gate: "ea70d9dc5ce69e304346ddf5b092598b5c339c85957d8823143818c34c49b01e"
+    sha256 arm64_tahoe:       "8013c280a8da6f6acbe6df84589b721620b2ae2d171374a8a1775e80636d213a"
+    sha256 arm64_sequoia:     "1fcf1d047f24ee3ba7d4ef487535073559d3cd25129d607581784f2625e40bcf"
+    sha256 arm64_sonoma:      "e1e7386a32a897ad76ea0a934d81f3c694f32638df2a7ec6a440703e00086f00"
+    sha256 arm64_ventura:     "c8ba4e9529a838e511d9a8cef03df1fff057074983c6ec28a8b89b5b948257d3"
+    sha256 sonoma:            "f176d799036dee333704bb6fbc5c682703b384df24710d566353fbd36c5c73c1"
+    sha256 ventura:           "5c2aaf2d541312c5cc94edee59489088f397a5345e548e869057b1c62eb32d65"
+    sha256 arm64_linux:       "7228a6e08f338c414bd766a2616bc2b25dab0daad7d6c0c381c62724f634a1c9"
+    sha256 x86_64_linux:      "20f51a883a9520406f7cbfd7e8c8d9bc533efbb03ce4ecd63e3578aca351daa4"
   end
 
   # Last release on 2014-03-02 and needs EOL `pcre`
@@ -33,6 +35,8 @@ class Vimpc < Formula
 
   uses_from_macos "curl"
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh"

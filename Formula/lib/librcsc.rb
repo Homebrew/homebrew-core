@@ -4,14 +4,15 @@ class Librcsc < Formula
   url "https://github.com/helios-base/librcsc/archive/refs/tags/rc2026.tar.gz"
   sha256 "876d2903eace3f46be3a91b184ccce96a7885c73903c0e73d52cf0df3d79b9d5"
   license "LGPL-3.0-or-later"
+  revision 7
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "22e97da85a53bb46ae2e25a3b8a26e067c9d67ad48ec5e3733e4d8f2cf6c279a"
-    sha256 cellar: :any, arm64_sequoia: "ae48b5d96ab1d195aa015a6ba7f7b5e9248c3280c0e985b6805432289c11b406"
-    sha256 cellar: :any, arm64_sonoma:  "b4caa311ede10c91c77ae087097b639442acbb38342dbf8c5683e2181f009c37"
-    sha256 cellar: :any, sonoma:        "312f196b314dca9fe928353821cb17c5928a10c98b26884c9c8630eedc72b83d"
-    sha256 cellar: :any, arm64_linux:   "e7589456904f712bfdb879416b96017c03587a6698bd785807b3a57e9b0c30ba"
-    sha256 cellar: :any, x86_64_linux:  "516e9f063d5110fbd7c9551f30ff732a1e6e9d05137a5f7ae3d885586b4c1ba0"
+    manifest_sha256 "1f645da9b3e9765bd193e098d716b76ddaa0d386143f05e2ef4dc89808852946"
+    sha256 cellar: :any, arm64_golden_gate: "b2ae92184ac663d4f6bbc4ae9f1701ccc887d000217a6d659f51780d0fd247fc"
+    sha256 cellar: :any, arm64_tahoe:       "a73c381c1815b0659f20946b623dd7037db7ce7d5d3f071b046595a01e094e7c"
+    sha256 cellar: :any, arm64_sequoia:     "e3203caae52fba15c20f8ae36b551f95126e06f642d8b638bd6e1e66962b38a8"
+    sha256 cellar: :any, arm64_linux:       "f598c300bbcad91cda27255fd681acd37e932bf7cda358345ee107d09bff1862"
+    sha256 cellar: :any, x86_64_linux:      "3e78abb077ce767b099a49c7788e59891a5a4a15c709ef0f003222dc4eee1587"
   end
 
   depends_on "autoconf" => :build
@@ -27,6 +28,8 @@ class Librcsc < Formula
 
   # Unbundle simdjson
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Remove bundled nlohmann-json and simdjson

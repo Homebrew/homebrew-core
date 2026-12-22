@@ -8,11 +8,14 @@ class IosSim < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "a1191b53d422ac062cf130f0763b521e9daca041c916a77a52bc0e542ff545e2"
     sha256 cellar: :any_skip_relocation, all: "7659fa28568951c5036b1d0b02becfb30d4d2f8242545367930e964ab16f49d9"
   end
 
   depends_on :macos
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

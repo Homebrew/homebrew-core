@@ -1,33 +1,35 @@
 class Iir1 < Formula
   desc "DSP IIR realtime filter library written in C++"
   homepage "https://berndporr.github.io/iir1/"
-  url "https://github.com/berndporr/iir1/archive/refs/tags/1.10.0.tar.gz"
-  sha256 "13b53f14d276adf6cafd3564fcda1d4b3e72342108d1c40ec4b4f0c7fc3ac95a"
+  url "https://github.com/berndporr/iir1/archive/refs/tags/1.11.1.tar.gz"
+  sha256 "ee3ffd1c8b7d406cd5610d537a9e033d93e00f5db208ea0341f0dbd0472e486a"
   license "MIT"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "317685b9afecb323ab66baf7ddd1fc71fe1bf38ecafc1c619b9eed54323686f9"
-    sha256 cellar: :any,                 arm64_sequoia: "d4d36001c5a821f3d7aae49213dfdf489b65f099f79e6c8d71e92b6a5fa02da4"
-    sha256 cellar: :any,                 arm64_sonoma:  "b08b3915658ff5cfbf1c5286e2ec5a64a7f6bd2a83c8d479805536767ec21d9a"
-    sha256 cellar: :any,                 arm64_ventura: "fce931c03ab9577bd8a564c7b70cbdad3b5ff08fc9e0f46b7ac637a16b93de2e"
-    sha256 cellar: :any,                 sonoma:        "1dfbb17db4c2289d4c96225fcde00438cb116fdeb78e94c09e772fd1d8493320"
-    sha256 cellar: :any,                 ventura:       "5ed6de11a8deb8e386f76ba3cfdd070fae5065519962b12b0bdcfc8086b62141"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2099517c738a6e833f534ae384cc77adee1a399f84b043c718dad87d84d83e60"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "70477ac82f71d9275b48ec51ab83ebbc57292d072f0f511ae9e237e924950076"
+    manifest_sha256 "7d7cbf1871589f3fb81accf96d94e0d1521f1de179c748a84419d497358bdc54"
+    sha256 cellar: :any, arm64_golden_gate: "fb1447fc77cd41cd22080c4b3cbaea302319df9cd2ca86b84fdae381a6cb8a8b"
+    sha256 cellar: :any, arm64_tahoe:       "2dd89ed006de829e65d26195f19f1d9a2e7a68bcd052789c963f0d9f92d52946"
+    sha256 cellar: :any, arm64_sequoia:     "c7364004c8cfb3e774dd350005cad09020123b4e31710eb1c0b2a1fa7f6690e5"
+    sha256 cellar: :any, arm64_linux:       "76b6fc1a45e0963f1c5bcdae2eb445baf60d8249d6272012318364159a325813"
+    sha256 cellar: :any, x86_64_linux:      "0e462e7b0cb0dc9b0d5e58c5271e0f0f1f3f6d2b26e5129df3332c7d6dff80c2"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
-    (pkgshare/"test").install "test/butterworth.cpp", "test/assert_print.h"
+    (pkgshare/"test").install "test/assert_print.h", "test/butterworth.cpp", "test/scipy.cpp",
+                              "test/scipy.h", "test/signal.csv", *Dir["test/butterworth-*.csv"]
   end
 
   test do
     cp (pkgshare/"test").children, testpath
-    system ENV.cxx, "-std=c++11", "butterworth.cpp", "-o", "test", "-L#{lib}", "-liir"
+    system ENV.cxx, "-std=c++11", "butterworth.cpp", "scipy.cpp", "-o", "test", "-L#{lib}", "-liir"
     system "./test"
   end
 end

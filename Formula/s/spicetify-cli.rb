@@ -1,30 +1,35 @@
 class SpicetifyCli < Formula
   desc "Command-line tool to customize Spotify client"
   homepage "https://spicetify.app/"
-  url "https://github.com/spicetify/cli/archive/refs/tags/v2.44.0/v2.44.0.tar.gz"
-  sha256 "aafdfceeae5ff926ffe27bf3808cd4228e3a2725f7f3539531f4f5c0ac98962d"
+  url "https://github.com/spicetify/cli/archive/refs/tags/v2.46.7/v2.46.7.tar.gz"
+  sha256 "b6609b1f62cd2ee6bd8a6c4512d010f9ef041a219ae615cfa1d2c0904bb74729"
   license "LGPL-2.1-only"
-  revision 1
   head "https://github.com/spicetify/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a5e3ac3dddee5a8cf47fbecc45ad7ba67e2dfb5870131c63b35a159b74087a34"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a5e3ac3dddee5a8cf47fbecc45ad7ba67e2dfb5870131c63b35a159b74087a34"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a5e3ac3dddee5a8cf47fbecc45ad7ba67e2dfb5870131c63b35a159b74087a34"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8d55eff227a058202b96d673c7814aae9386594db3de6da875ab51497b664987"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9496a44e7a97861a41e26121b3dddd03b11dfe7381bb78c8d3cf0aa8fd965df3"
-    sha256 cellar: :any,                 x86_64_linux:  "0709541332b4ed3092ba6562ca0b6991f5ce510b110c5a7ac8e7e317128da3d3"
+    manifest_sha256 "9534d21380217c09ca81836cecbbaad1289adfeddf4efe384e8b702b60e4bb4d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "15bd0484c3df698312d90bba9185060f9a745cc2ce996a58033e5d36f09864bb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "15bd0484c3df698312d90bba9185060f9a745cc2ce996a58033e5d36f09864bb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15bd0484c3df698312d90bba9185060f9a745cc2ce996a58033e5d36f09864bb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "43b9b939cc41c48aa6d5b9e09a8c0d83835a325cfb6ad91f60fb0d0675eae682"
+    sha256 cellar: :any,                 x86_64_linux:      "22e57d09702b9c11983f9f776cccd4cd0b540ae93b9685bca4b3283e5dc3ee40"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "pnpm" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+    system "pnpm", "with", "current", "install", "--frozen-lockfile"
+  end
+
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", output: libexec/"spicetify")
 
-    system "pnpm", "with", "current", "install", "--frozen-lockfile"
-    system "pnpm", "with", "current", "run", "build:wrapper"
+    system "pnpm", "--offline", "with", "current", "run", "build:wrapper"
 
     libexec.install [
       "css-map.json",

@@ -1,19 +1,19 @@
 class Deno < Formula
   desc "Secure runtime for JavaScript and TypeScript"
   homepage "https://deno.com/"
-  url "https://github.com/denoland/deno/releases/download/v2.9.6/deno_src.tar.gz"
-  sha256 "dfd816eea5147eeafda5e235c241a3286e67aeaae1d0e50f9973ff6bf4f14fb2"
+  url "https://github.com/denoland/deno/releases/download/v2.9.9/deno_src.tar.gz"
+  sha256 "c48174b9df60e734a2748b8c3b12d2302b26ab83675b2d1a7f1d79ac1b9edf01"
   license "MIT"
   compatibility_version 1
   head "https://github.com/denoland/deno.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "fa8623e42360c728c1c3e99cb756bc8769efc3a753d66ccf6c16b52fec8bfc13"
-    sha256 cellar: :any, arm64_sequoia: "675494457db27e146c723c1ffe4ade585423112c96c59d28e8856420d35cb65d"
-    sha256 cellar: :any, arm64_sonoma:  "8210051458267666358ca7883f9b75f771eb2456b6a92ce8726a3699194d08c2"
-    sha256 cellar: :any, sonoma:        "231acf0fb4f65e2f82471336380bd3a97b756a7f2b3e9560726b549e8f3afd2e"
-    sha256 cellar: :any, arm64_linux:   "d468db8b91e95b13dc58554937c920ef3dd611494a457200f0d06979d8539f33"
-    sha256 cellar: :any, x86_64_linux:  "60fb9a55aa0c310a57a305fda4ec36ad17fd92bba983b25d5a429c4eeb76e36f"
+    manifest_sha256 "cbef50017fdf91d6aa0f6c817cc5d6784aee19a78e4dada257614d9950777f09"
+    sha256 cellar: :any, arm64_golden_gate: "01271f7cff679bd57b61acb5e3c7a81b6c2cf7b76f49a42b70d5a8ba91afd686"
+    sha256 cellar: :any, arm64_tahoe:       "f09d000a8d2b447129e835f4fe08d5e59e8d1e381589cfcb5be20f9c6e8074db"
+    sha256 cellar: :any, arm64_sequoia:     "73d3840c76d064e27b267b71bf87e3110e26a620c9be40888b4ca6d3df34d80f"
+    sha256 cellar: :any, arm64_linux:       "540784027b0695e2ef2cb9e3f1bc26b3b1d27c08ee1190f02dd8ecc9b0191a04"
+    sha256 cellar: :any, x86_64_linux:      "b84d10ab496c3294ce4580fffac00246bf910a6291b16c7820421e708cb411cd"
   end
 
   depends_on "cmake" => :build
@@ -67,14 +67,10 @@ class Deno < Formula
   test do
     require "utils/linkage"
 
-    IO.popen("deno run -A -r https://fresh.deno.dev fresh-project", "r+") do |pipe|
-      pipe.puts "n"
-      pipe.puts "n"
-      pipe.close_write
-      pipe.read
+    system bin/"deno", "init", "my_project"
+    cd "my_project" do
+      system bin/"deno", "test"
     end
-
-    assert_match "# Fresh project", (testpath/"fresh-project/README.md").read
 
     (testpath/"hello.ts").write <<~TYPESCRIPT
       console.log("hello", "deno");

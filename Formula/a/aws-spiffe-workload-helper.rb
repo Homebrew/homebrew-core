@@ -1,21 +1,27 @@
 class AwsSpiffeWorkloadHelper < Formula
   desc "Helper for providing AWS credentials to workloads using their SPIFFE identity"
   homepage "https://github.com/spiffe/aws-spiffe-workload-helper"
-  url "https://github.com/spiffe/aws-spiffe-workload-helper/archive/refs/tags/v0.0.5.tar.gz"
-  sha256 "480071226243042f639422639edd38571199c4ab752f90f3ef71cdc71bef49b7"
+  url "https://github.com/spiffe/aws-spiffe-workload-helper/archive/refs/tags/v0.0.7.tar.gz"
+  sha256 "9ff2c4f824dd8715e5eb5c186a9bf877887aff1b3bef153b653facbd833040ca"
   license "Apache-2.0"
   head "https://github.com/spiffe/aws-spiffe-workload-helper.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f8f0d08b54b3b9afebdcea300e7b8b815cc73207139c73d7bf7401d503098e99"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f8f0d08b54b3b9afebdcea300e7b8b815cc73207139c73d7bf7401d503098e99"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f8f0d08b54b3b9afebdcea300e7b8b815cc73207139c73d7bf7401d503098e99"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8b9681ce3e3137b5bcbbca25922c87f0659d537e867fe5757a73b69e19547b98"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "77f121ce67cafbf8256ab11d73efbcba6d703202ae9d0a44324a3276ad38c4f7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f7bf548d97cab892689d127a5284848748adbacf7f4dcc3f0e3eccd9c9d8bb57"
+    manifest_sha256 "f37a98cb291cc94fa1ef5a9df88ea5f8c3445ad59cf77836d1a675ed48979cb6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fef17afdd9796fac88f78499fb895f8859f8fb7e866b27314ec7dcdac96eb764"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fef17afdd9796fac88f78499fb895f8859f8fb7e866b27314ec7dcdac96eb764"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fef17afdd9796fac88f78499fb895f8859f8fb7e866b27314ec7dcdac96eb764"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1871af561bc24aed02cad20fc83d633190eb3f2b8a3fe4476c8d945e9c096f4b"
+    sha256 cellar: :any,                 x86_64_linux:      "254a0144af1ab9ba1ce6e83dfb6995acf69d7da5aeb240f2882bd50a28fd09ec"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd"

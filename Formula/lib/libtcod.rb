@@ -1,8 +1,8 @@
 class Libtcod < Formula
   desc "API for roguelike developers"
   homepage "https://github.com/libtcod/libtcod"
-  url "https://github.com/libtcod/libtcod/archive/refs/tags/2.2.2.tar.gz"
-  sha256 "69f30fe65df1c84049a8f4f4b1ea0894191221da3a671be61832e33e75df898e"
+  url "https://github.com/libtcod/libtcod/archive/refs/tags/2.3.4.tar.gz"
+  sha256 "4e8553bd879e6a82519cffaa2b9cd3c11daf0db41edc67722cee5d53b6845313"
   license all_of: [
     "BSD-3-Clause",
     "Zlib", # src/vendor/lodepng.c
@@ -11,13 +11,12 @@ class Libtcod < Formula
   ]
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "612e3f1e9f6976f652fbcf1a2eb61eea4fcc89587d7b53b15787b4397540da73"
-    sha256 cellar: :any,                 arm64_sequoia: "2936e52ddf2b7f8b348dd7c853b72151525639fa980e48db5321546887b8d472"
-    sha256 cellar: :any,                 arm64_sonoma:  "2fb1ffcb63481f5bdd7ccbb37cc9ee5306893d6f081b80449066bab9b9259534"
-    sha256 cellar: :any,                 sonoma:        "658e1e5d8b99476480480624806bc1f356064487dec25717193218d13564f1f8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7061320d3e56653d9479caaaaf03cfc2a8ba93e3072afbf9a2edac0cd6852c81"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9bd3c9f84e29286387f4741845a996b3fcecffec5ba6715842db8168f25249ee"
+    manifest_sha256 "cbcd1c43bc107cb87da60bde3a31e901849e0b29688f870b83fcc47b819bc44b"
+    sha256 cellar: :any, arm64_golden_gate: "395eea533fc4d3de1db4ca4c7d20473120507b6311e95dd3ce714e6023b6dc18"
+    sha256 cellar: :any, arm64_tahoe:       "d47ae59d120ce91199e4f5515980f2176feea2f506986895c83e144b41e6e8f0"
+    sha256 cellar: :any, arm64_sequoia:     "a165d8bb8d83df0068fff71b21485181d2d6fd6213b783424046153979d987cc"
+    sha256 cellar: :any, arm64_linux:       "e643ebe88e3a1c079fe89094b34d30683a0d03cd387f42e8437326befae22cdd"
+    sha256 cellar: :any, x86_64_linux:      "360b2be4c98785ce43c27ce347a232ccafea12a22b42bb65ee932a955772d8ed"
   end
 
   depends_on "cmake" => :build
@@ -29,8 +28,10 @@ class Libtcod < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    rm_r("src/vendor/zlib")
+    rm_r Dir["src/vendor/{utf8croc,zlib}"]
 
     # We bypass brew's dependency provider to set `FETCHCONTENT_TRY_FIND_PACKAGE_MODE`
     # which redirects FetchContent_Declare() to find_package() and helps find our `sdl3`.

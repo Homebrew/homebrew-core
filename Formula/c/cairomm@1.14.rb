@@ -4,6 +4,7 @@ class CairommAT114 < Formula
   url "https://cairographics.org/releases/cairomm-1.14.6.tar.xz"
   sha256 "7e0d5c7f29175d573a03ab5c45aef63f48dd91a5caf335a404cd763e4b7cea4a"
   license "LGPL-2.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url "https://cairographics.org/releases/?C=M&O=D"
@@ -11,12 +12,14 @@ class CairommAT114 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6657f08fd9b8775951f39f9c97a1cc917e3ae77e9bd4a4aa9df3ca55cfade320"
-    sha256 cellar: :any, arm64_sequoia: "e33f2d072d63f550e21c87789221905a84f4d9437719edf3120723dd63dc7a3f"
-    sha256 cellar: :any, arm64_sonoma:  "ef5168a5a841031385526072af775570265b9647617682b4e61cdbc3e0c4ee94"
-    sha256 cellar: :any, sonoma:        "bf98c509c631f27d850fd822af7027f02acbc08ddf56cfd30d741bfc29f96e3c"
-    sha256               arm64_linux:   "d2784e171727d5b1848c9bbd02fdc3f023f3b682f62c0b9356f7a4a3ee177ecb"
-    sha256               x86_64_linux:  "bc2b29bfdd4694ce73af6df152c134d9d6b289ba801de6580ed7b430038e8e54"
+    manifest_sha256 "2208206902344f587cb9ff4f52730ed3b41f31433f0b12ca54789661e2e8d082"
+    sha256 cellar: :any, arm64_golden_gate: "849a46a263c88b15e591ced3d4d29cb06f686b80ebe9fa5f4444cdfe26f051c7"
+    sha256 cellar: :any, arm64_tahoe:       "6657f08fd9b8775951f39f9c97a1cc917e3ae77e9bd4a4aa9df3ca55cfade320"
+    sha256 cellar: :any, arm64_sequoia:     "e33f2d072d63f550e21c87789221905a84f4d9437719edf3120723dd63dc7a3f"
+    sha256 cellar: :any, arm64_sonoma:      "ef5168a5a841031385526072af775570265b9647617682b4e61cdbc3e0c4ee94"
+    sha256 cellar: :any, sonoma:            "bf98c509c631f27d850fd822af7027f02acbc08ddf56cfd30d741bfc29f96e3c"
+    sha256               arm64_linux:       "d2784e171727d5b1848c9bbd02fdc3f023f3b682f62c0b9356f7a4a3ee177ecb"
+    sha256               x86_64_linux:      "bc2b29bfdd4694ce73af6df152c134d9d6b289ba801de6580ed7b430038e8e54"
   end
 
   depends_on "meson" => :build
@@ -25,6 +28,8 @@ class CairommAT114 < Formula
   depends_on "cairo"
   depends_on "libpng"
   depends_on "libsigc++@2"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

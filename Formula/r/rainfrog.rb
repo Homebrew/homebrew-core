@@ -1,21 +1,27 @@
 class Rainfrog < Formula
   desc "Database management TUI for PostgreSQL/MySQL/SQLite"
   homepage "https://github.com/achristmascarl/rainfrog"
-  url "https://github.com/achristmascarl/rainfrog/archive/refs/tags/v0.4.5.tar.gz"
-  sha256 "93e4c2fb0bd1aab0caf2eba25de9bff90aa56356d24c814f5c58871d7d4112ab"
+  url "https://github.com/achristmascarl/rainfrog/archive/refs/tags/v0.4.7.tar.gz"
+  sha256 "9bcbbb6576fbb046fc823dfbd9fc592f69791ca7c3a2031be1b1e0b0fe9147e5"
   license "MIT"
   head "https://github.com/achristmascarl/rainfrog.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e6395720824b4049ffbd0341d896d0a4229efb39ea4666f8130afafe6ce31972"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2d167b8601d34ea2e86ec735fd10e06190e5396765556d055d09c826e619da58"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3b23163e3500f6c1578941fe69c1fb319d3298963a50e9284bb08d0270e48c53"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1522d478be2d3dbbd924c43a38e6c7c11dabaade127bca3c7fba6ed884f6a23f"
-    sha256 cellar: :any,                 arm64_linux:   "c6bfa6d5eb6f9ddbcb5c8f7a9025221051e229ff8d2f62677042972cb59cf12f"
-    sha256 cellar: :any,                 x86_64_linux:  "77aac98ccf8712f40a101bd1675a706b82cbabe5fce830aaa2d5ee9de08cbe0f"
+    manifest_sha256 "d825e3bde0d31dd3690f465f412dd8ab75f8f3d9e11b1babebf2ccf1ec235b61"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7e7f92d6cfb870664231d582d547fa748d137bc7e8826075f759bc281a17dd20"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dbc433166e62fb97df5005f95dc94117b5066637209cbc2f6ec78bd3006fb4d9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8cea024c1b241db6f3065e29791cda5257b51e6e4035c2f7ead89615a8959de4"
+    sha256 cellar: :any,                 arm64_linux:       "16eb55aba6cf8a5d8b157089d1d04ffb3444d8b6e0cfae3e6189973df6eea53d"
+    sha256 cellar: :any,                 x86_64_linux:      "fa0dc3ec38abef37d62cf541cd40fa55002978c2aaa8cba0c4836a09bbd0ef37"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

@@ -7,21 +7,29 @@ class GitHound < Formula
   head "https://github.com/ezekg/git-hound.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "15f176bb2320758e6a88797ee77011a189b7814857a0ed920dd4b32a3335012d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "373e91c48dda4ac71e85490387430dbfdb73d27d72a0964a33933e8e6d5f1753"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "741af126dfc7d95d6d5b17efd48a36335e60fc1cf4847a5487e36a969739b2a0"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "5d2d41fc442a37b2902a182cb034a023bfcdb992fd27e7d668ddab3077bd07cd"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "af1391d6c19eb3b2aa550fc169c4015d3b9302577f699d26e01a8def2d1bc196"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "ee385550d377c33a0daf08fc38454c782d849c72a73e6dd257123d047437711c"
-    sha256 cellar: :any_skip_relocation, sonoma:         "8313b4d62a2b0d21d21bc42812431573b07585c179cbbad7c2d5bd1fba20d88d"
-    sha256 cellar: :any_skip_relocation, ventura:        "5958f86063b6163227599ba6fa622ff75e600698017d97f4222f0d5de5f9d41a"
-    sha256 cellar: :any_skip_relocation, monterey:       "f443b7b00338cda50f23d0fa64b3e6db5a7d57c5a5e685e1b5f1e222b0a0cca7"
-    sha256 cellar: :any_skip_relocation, big_sur:        "4431bf04ab9f0e93b9da932b71c4c53be423d73c1a20e5321fdcd6a4f5b0bd85"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "b3f6b4750e32e5f6b3a11bd754c2b026261373e3e1b54256b6ae3e48dc3bc4a2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "f27441dca7619968e685c5b91221d251872376412332fea4d318a17d4c283c4c"
+    manifest_sha256 "f5c04b6a73575d79ff4c58a7ae1a57557ff4c43f31fbbb37670b373cf986e589"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "520162fb66edff86bd38147241b28bcf5a66aa8f3ae9efb4e207e001127684f4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "15f176bb2320758e6a88797ee77011a189b7814857a0ed920dd4b32a3335012d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "373e91c48dda4ac71e85490387430dbfdb73d27d72a0964a33933e8e6d5f1753"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "741af126dfc7d95d6d5b17efd48a36335e60fc1cf4847a5487e36a969739b2a0"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "5d2d41fc442a37b2902a182cb034a023bfcdb992fd27e7d668ddab3077bd07cd"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "af1391d6c19eb3b2aa550fc169c4015d3b9302577f699d26e01a8def2d1bc196"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "ee385550d377c33a0daf08fc38454c782d849c72a73e6dd257123d047437711c"
+    sha256 cellar: :any_skip_relocation, sonoma:            "8313b4d62a2b0d21d21bc42812431573b07585c179cbbad7c2d5bd1fba20d88d"
+    sha256 cellar: :any_skip_relocation, ventura:           "5958f86063b6163227599ba6fa622ff75e600698017d97f4222f0d5de5f9d41a"
+    sha256 cellar: :any_skip_relocation, monterey:          "f443b7b00338cda50f23d0fa64b3e6db5a7d57c5a5e685e1b5f1e222b0a0cca7"
+    sha256 cellar: :any_skip_relocation, big_sur:           "4431bf04ab9f0e93b9da932b71c4c53be423d73c1a20e5321fdcd6a4f5b0bd85"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b3f6b4750e32e5f6b3a11bd754c2b026261373e3e1b54256b6ae3e48dc3bc4a2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f27441dca7619968e685c5b91221d251872376412332fea4d318a17d4c283c4c"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

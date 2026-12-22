@@ -12,12 +12,14 @@ class Libusb < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "184daaa6108f0a56eb72c58cc4124dbbb0b54a655632dffdf8334569d71e2a34"
-    sha256 cellar: :any,                 arm64_sequoia: "a8d271bd5d9e7065987960caa52a9130d7fe6321ff1bad751499e465d0413e38"
-    sha256 cellar: :any,                 arm64_sonoma:  "74fa9ed0291e2d3e7827a06ea836a57c96d8861a7079544d47be231f08eb4c02"
-    sha256 cellar: :any,                 sonoma:        "1387aea9bbed3a1e57884b5b43166fc83cfdae415e5f3803a8259ff77a4ba613"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d5789dcd1c84d316fa7f4ffec90277f0967f70a499cb239cefb37d919a3e5207"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6ad452e6a96823fcef03781dd0980147b91690d0bb34c97f44e57130de8878f6"
+    manifest_sha256 "53b74ce55d47d70e283fa2d48c64bc67d6202b42454a6ceaa86fec3d9bc77ba3"
+    sha256 cellar: :any,                 arm64_golden_gate: "b462926c2314b5bb7d1a6721f9a3cf7336a4166ba67024b4bbd0226de457132a"
+    sha256 cellar: :any,                 arm64_tahoe:       "184daaa6108f0a56eb72c58cc4124dbbb0b54a655632dffdf8334569d71e2a34"
+    sha256 cellar: :any,                 arm64_sequoia:     "a8d271bd5d9e7065987960caa52a9130d7fe6321ff1bad751499e465d0413e38"
+    sha256 cellar: :any,                 arm64_sonoma:      "74fa9ed0291e2d3e7827a06ea836a57c96d8861a7079544d47be231f08eb4c02"
+    sha256 cellar: :any,                 sonoma:            "1387aea9bbed3a1e57884b5b43166fc83cfdae415e5f3803a8259ff77a4ba613"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d5789dcd1c84d316fa7f4ffec90277f0967f70a499cb239cefb37d919a3e5207"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6ad452e6a96823fcef03781dd0980147b91690d0bb34c97f44e57130de8878f6"
   end
 
   head do
@@ -31,6 +33,8 @@ class Libusb < Formula
   on_linux do
     depends_on "systemd"
   end
+
+  deny_network_access!
 
   def install
     args = %W[--disable-dependency-tracking --prefix=#{prefix}]

@@ -3,30 +3,33 @@ class Libxmlb < Formula
 
   desc "Library for querying compressed XML metadata"
   homepage "https://github.com/hughsie/libxmlb"
-  url "https://github.com/hughsie/libxmlb/releases/download/0.3.29/libxmlb-0.3.29.tar.xz"
-  sha256 "448294be33bfae62f00fa66e506f1cae80237ce71b7ab6530aefa75005eeb08a"
+  url "https://github.com/hughsie/libxmlb/releases/download/0.3.30/libxmlb-0.3.30.tar.xz"
+  sha256 "2cb894b873aac5fc9e9b6228d4e795f7236d16e429ed2de8f95179a131be3a68"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://github.com/hughsie/libxmlb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "74ca7fceb54bfd53a6cde29046221ee8aba126cfa46606c5cc77686f1e5fb4d4"
-    sha256 cellar: :any, arm64_sequoia: "db700b5477855d7392277d6e0c6e2adb5d2ef8bc7a85a43f898a825bd02112ea"
-    sha256 cellar: :any, arm64_sonoma:  "7475e67ffa742121e2808fa7d462b1e8e4f065f1d00a4ab9eba5d3711d25722b"
-    sha256 cellar: :any, sonoma:        "f780e8399cb1b3ff57373f2c5ba345d0f454dc41d531293483e8421e07dc8440"
-    sha256               arm64_linux:   "17e851b7249e9176ecf9219a7a64a3f82ffa8d82a74cbb79c4d63357df27f95a"
-    sha256               x86_64_linux:  "a64a9b8b8e43a14508becec1a0e7a2948cc2b605587d36f58d1ef85af5ad557c"
+    manifest_sha256 "b498f61b1d3b4215658b83668408e10caba58b91791953418bd92cb426b3af55"
+    sha256 cellar: :any, arm64_golden_gate: "173ffe8a5811ca458180b310e47d9b4e64735d4368d55160d100015648304c05"
+    sha256 cellar: :any, arm64_tahoe:       "46ee8c6feea335867472b2b7c9031ea7bce340fcf84cd308e081dc02c15bad49"
+    sha256 cellar: :any, arm64_sequoia:     "169787720f5f4f63bb19f6cfa8b307c0cf126b8b651b4d8a58ed642ee4c27884"
+    sha256 cellar: :any, arm64_linux:       "e224c540d4fae63704b91c96decfa3fbd4cf61777a0d5cb9acb38e0ad2fbe95d"
+    sha256 cellar: :any, x86_64_linux:      "838fd4d5d09e1a732a00d1dc2f76e46ef197054ba3f0c7d6b492151f424990dc"
   end
 
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
-  depends_on "python@3.14" => :build
   depends_on "vala" => :build
   depends_on "glib"
   depends_on "xz"
   depends_on "zstd"
+
+  uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "src/generate-version-script.py"

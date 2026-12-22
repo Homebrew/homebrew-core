@@ -1,21 +1,27 @@
 class Dockerfmt < Formula
   desc "Dockerfile format and parser. a modern dockfmt"
   homepage "https://github.com/reteps/dockerfmt"
-  url "https://github.com/reteps/dockerfmt/archive/refs/tags/v0.5.4.tar.gz"
-  sha256 "feceb63f17513d8310efbe81c660bf48f6a3bd8040ab00a45dc4c9fbf591033f"
+  url "https://github.com/reteps/dockerfmt/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "3bbed8d06a049bac352cbb06b7a369439578896f63a6995d1ac6b52c7b7fed52"
   license "MIT"
   head "https://github.com/reteps/dockerfmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "616e59f71899b1225cb0de54e14a6b39f32620bbfe572cddc1b089de7041f07a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "616e59f71899b1225cb0de54e14a6b39f32620bbfe572cddc1b089de7041f07a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "616e59f71899b1225cb0de54e14a6b39f32620bbfe572cddc1b089de7041f07a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9a131af8db5ec613549d66beea5a8c72e458b79a3670b4a83a79b4c86b0dc42c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eb66081d92a1e6c44bd49402bf1f4307628565e582030a7d36fa8ab70ec2001b"
-    sha256 cellar: :any,                 x86_64_linux:  "49e3e106d2bc3011a7cb725584c614ac6fe4b3bf71bb886ffc9e38477e4771b1"
+    manifest_sha256 "7194d90c36351266a6c4cc5cb5a1203ed374b9d5fb112e073175741b6d8248a5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0154fa93fb6ac7ae66eec73a78f72928dc3082049e8b26404942e648606f1d66"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0154fa93fb6ac7ae66eec73a78f72928dc3082049e8b26404942e648606f1d66"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0154fa93fb6ac7ae66eec73a78f72928dc3082049e8b26404942e648606f1d66"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7c75dee3243b4eb2e9a073071882b62a994407d522a75f78ee0b8b1928d72314"
+    sha256 cellar: :any,                 x86_64_linux:      "2f466ea71d7fe36aad5c1c710e0b0d3017cf36a64e5e171c42db9b9223ba08c0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X github.com/reteps/dockerfmt/cmd.Version=#{version}")
@@ -26,10 +32,13 @@ class Dockerfmt < Formula
     assert_match version.to_s, shell_output("#{bin}/dockerfmt version")
 
     (testpath/"Dockerfile").write <<~DOCKERFILE
-      FROM alpine:latest
+      from alpine:latest
+      run   echo hi
     DOCKERFILE
 
-    output = shell_output("#{bin}/dockerfmt --check Dockerfile 2>&1", 1)
-    assert_match "Dockerfile is not formatted", output
+    shell_output("#{bin}/dockerfmt --check Dockerfile", 1)
+    system bin/"dockerfmt", "--write", "Dockerfile"
+    assert_equal "FROM alpine:latest\nRUN echo hi\n", (testpath/"Dockerfile").read
+    system bin/"dockerfmt", "--check", "Dockerfile"
   end
 end

@@ -1,18 +1,20 @@
 class Concord < Formula
   desc "Terminal user interface client for Discord"
   homepage "https://github.com/chojs23/concord"
-  url "https://github.com/chojs23/concord/archive/refs/tags/v2.5.16.tar.gz"
-  sha256 "e5ad35f6ea14ac4b16f9c44d1119d4513b335885ffc7329c55a009d17801b9f8"
+  url "https://github.com/chojs23/concord/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "c9636dcfb8b6d1bad43ef3b24442fcd1d8d2ce39a2cb9cad49ac2a98b0da6816"
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ce9f14b5b7af30898aa9cff5b972e2adb221f21923c9c92ff1bc110968960467"
-    sha256 cellar: :any, arm64_sequoia: "d640653a2156b9c8e78dd40ffc77ab4569d50887a50d9c45776b77dcc0b04b06"
-    sha256 cellar: :any, arm64_sonoma:  "ba9376f0a087b5b84e45d26a801ee8af0a465a5a742834297e29180bb9e0938c"
-    sha256 cellar: :any, arm64_linux:   "84570f29ca8b0ea71028c1f313d3f55bbb837e7b4e71bcdae0365e5413920715"
-    sha256 cellar: :any, x86_64_linux:  "041807fe1c41f852c7cde411e81aee3596d9af104006b89ba15d4ca5c3592939"
+    manifest_sha256 "efef6d00651833edc80c23db58decb8d0170ebbc85616151a07449a9ecfd690a"
+    sha256 cellar: :any, arm64_golden_gate: "0a5744ce2984160f9560471aa19571d51555f71589ff778861c25d385f395093"
+    sha256 cellar: :any, arm64_tahoe:       "64eb31c58aa88d65396d301f4572c3a3ef9931ea101b1c377296c717b4476c50"
+    sha256 cellar: :any, arm64_sequoia:     "260fac8c51994c133a97adae1d17db4889d4d1c2e7b8a8fc4fde975fca6f1423"
+    sha256 cellar: :any, arm64_linux:       "041059b604cec43b4f19e87e0eef70e9455b3ddeb4c0ca4de291bf3e0cc44fdf"
+    sha256 cellar: :any, x86_64_linux:      "d04fa9adf6261cd060b901a615b4f0d30513a8263f5212eeaae2873fb8f60d51"
   end
 
+  depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "opus"
@@ -23,6 +25,12 @@ class Concord < Formula
     depends_on "alsa-lib"
     depends_on "libva"
     depends_on "pipewire"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

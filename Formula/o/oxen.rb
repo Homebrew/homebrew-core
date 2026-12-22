@@ -1,8 +1,8 @@
 class Oxen < Formula
   desc "Data VCS for structured and unstructured machine learning datasets"
-  homepage "https://www.oxen.ai/"
-  url "https://github.com/Oxen-AI/Oxen/archive/refs/tags/v0.56.1.tar.gz"
-  sha256 "daa72b36788fe0f36495434f519d2d66e48f9c6842e2c9bd5c17c1f83e556152"
+  homepage "https://www.oxen.ai/", browsed: "2026-10-12"
+  url "https://github.com/Oxen-AI/Oxen/archive/refs/tags/v0.72.1.tar.gz"
+  sha256 "366e903e0deab142998b290685f0c848a7248eb8a267b6ff3018d887822cc712"
   license "Apache-2.0"
   head "https://github.com/Oxen-AI/Oxen.git", branch: "main"
 
@@ -17,11 +17,12 @@ class Oxen < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1bc50faa75e7458bc5d2fd86f70fee9a3c41a6461d842f55dad7317e59b8145c"
-    sha256 cellar: :any, arm64_sequoia: "a68d0f3bea053be859a498e9375cbda6e5c909369d1727948b65c23afb651c4d"
-    sha256 cellar: :any, arm64_sonoma:  "a221996f2a8ff134ed7e57605c373678e6c6724ae78e6104c8f69fc5f91563ba"
-    sha256 cellar: :any, arm64_linux:   "c139e1d072a5366cdffe21ab9a50698d94ef50c06a66b9f1b6739683e34fcf3b"
-    sha256 cellar: :any, x86_64_linux:  "d8e65fd0cb0606a311d9e93152f53bae1ee83f4b7c20b1256df024d21ff4b488"
+    manifest_sha256 "bb6ff845f467b9d4fbc20ee4e06f16865822885035c7886c82adde51cc103c21"
+    sha256 cellar: :any, arm64_golden_gate: "95221aec7612ad8d6d83ec3998c3d5084b7aada59356d9456d5df559ffc30ebe"
+    sha256 cellar: :any, arm64_tahoe:       "f21d02c2e6f2591c6fa51c5a40c5b5a45ebee33041502c7e9a9ea9fa3ac2022c"
+    sha256 cellar: :any, arm64_sequoia:     "932e92e5e8f0a352b1cc7f54043161a54e7b78d49f73b68a5aa04bf8a1a975cb"
+    sha256 cellar: :any, arm64_linux:       "da9d10aed0cfd8f2be2a6d7612801ac6f96601eb7c84ea30b29b66e78dfdbb22"
+    sha256 cellar: :any, x86_64_linux:      "4b9c7f6a9a75c5e694ecc8f15637a5a4cba3df8d368cc813ab80b8fc61fd6f49"
   end
 
   depends_on "cmake" => :build # for libz-ng-sys
@@ -29,6 +30,12 @@ class Oxen < Formula
   depends_on "rocksdb"
 
   uses_from_macos "llvm" => :build # for libclang
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["ROCKSDB_LIB_DIR"] = formula_opt_lib("rocksdb")

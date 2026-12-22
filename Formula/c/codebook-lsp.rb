@@ -1,8 +1,8 @@
 class CodebookLsp < Formula
   desc "Code-aware spell checker language server"
   homepage "https://github.com/blopker/codebook"
-  url "https://github.com/blopker/codebook/archive/refs/tags/v0.3.42.tar.gz"
-  sha256 "1d625f648ea417a9e336a7f6e269065f30c6fca95615e0fd35877cfd3e12058b"
+  url "https://github.com/blopker/codebook/archive/refs/tags/v0.4.1.tar.gz"
+  sha256 "d0ee5f1003094d7a08be0ca08061b893de7442d552dc500997e089c832850d85"
   license "MIT"
   head "https://github.com/blopker/codebook.git", branch: "main"
 
@@ -12,15 +12,21 @@ class CodebookLsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ba0081938e6f4872d4bfc33b453eec983b8942c147ce52ef77530e985335ccbb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b2574c737b0b229ec36fca665330da029153cec98d5be6f0c74357de5859f62c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7f505d7f3478727d4c5e33b6e3c067152ff42459ab328d6d1b0b23801d1b9d33"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1ed7a9ace3f9eca73df9bb288e953a8c9ebff0ee0a853721f464b735ab373587"
-    sha256 cellar: :any,                 arm64_linux:   "6f26c3f405eb929bd7b71b612bdfa9bcfec3aa49591d629ae7a9642332a0d9f5"
-    sha256 cellar: :any,                 x86_64_linux:  "881a3eb2bc08676dd90344b7a555ca62800dddb1c691092b2c09067cedb8db79"
+    manifest_sha256 "7d904e1a94b2d8a672b0abe354343e9fbbb1aa29a7ef9ab12ebae222affc1f55"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf7f6fab42d896a2d4ba1f7936949eeee8213c34b3538c4a16af90aa2ae76bd3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e54c0ac35aff17075b2f2f01e948e914ecf0fee0a9ae0e241a33ef326d56e61"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5304677b110c5508faef049f96667ae749255a4d2585519e22b49f28d4dd4f37"
+    sha256 cellar: :any,                 arm64_linux:       "b93aaf7e4d1abc4cf0c171f4504992290f1f4ece06e06da6e7d94da715294109"
+    sha256 cellar: :any,                 x86_64_linux:      "cf23af009f8d63c3b382f108603f0e181ab258a0c10218f88ea6065589bb40ea"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/codebook-lsp")

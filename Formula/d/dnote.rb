@@ -1,8 +1,8 @@
 class Dnote < Formula
   desc "Simple command-line notebook"
   homepage "https://www.getdnote.com"
-  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.16.0.tar.gz"
-  sha256 "fb63c6099ca441a2027a9e8ae2a3c38376e5c0950bef9e8028b96ca2b8b6427f"
+  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.20.0.tar.gz"
+  sha256 "7ef2d595e901bc3ccac31ec0ec0c1175fd5a87fc89fba4ead1107e84a0a20c24"
   license "Apache-2.0"
   head "https://github.com/dnote/dnote.git", branch: "master"
 
@@ -12,15 +12,21 @@ class Dnote < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f637f4ab476f78b3958461227122f698b0f11f7ea63b24db9e58c3c766b075e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "883b47fc6eb59dc29cf6bdda3fd5733da9268dd3b5bef0d8a3dd39b3a6fe2be2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "46f67f0f6bed3576a601c8de799a14c46a239b43971ddac113fab02fc3f05b88"
-    sha256 cellar: :any_skip_relocation, sonoma:        "55ef785d358763e6266ad5d5d806cd7bd115b25841b5d161537881babc60f91b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9f11ba266b712e74a4a06caccd74592e975eba3e8157e88ed64bd0e228ade1e3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f51a5368322863db842812dde4cd9ddc1db22feecf5fc7c937012c40155c28dd"
+    manifest_sha256 "7bd40fdfffc5a48208bf565ae068436151a078859b5b163a1ca1e416d6006b6e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "423cce26c5fb6230f690c5ffb9546dc79b369559f6aa7e1bf74cee9650d4d4bf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7603bceb14252705998e94e569c5727e6544a4870b04091bdcae019073c1df0e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b190d70ab10dc033cb4441801539981233ecc3d3007e53614e2750016b94a0fb"
+    sha256 cellar: :any,                 arm64_linux:       "1fcc4ca13931ce470439676807cd7d53d1c42ff955f07fad5e5333a3a53d35e7"
+    sha256 cellar: :any,                 x86_64_linux:      "7605042bbed501d9ab08166369dd02cb6b16052e6bcb231083140d0a2e7b55dd"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

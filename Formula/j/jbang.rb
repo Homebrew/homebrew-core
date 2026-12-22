@@ -1,8 +1,8 @@
 class Jbang < Formula
   desc "Tool to create, edit and run self-contained source-only Java programs"
   homepage "https://jbang.dev/"
-  url "https://github.com/jbangdev/jbang/releases/download/v0.141.0/jbang-0.141.0.zip"
-  sha256 "be34e7416227dac8b98c79e07d80488d73b3e131272a616e0754a7d496133fc0"
+  url "https://github.com/jbangdev/jbang/releases/download/v0.145.0/jbang-0.145.0.zip"
+  sha256 "c3f279d43b9054c8a64d56b1fb64ddc68aced6c0b3989a1c2ae9792f617a3557"
   license "MIT"
 
   livecheck do
@@ -11,10 +11,13 @@ class Jbang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "0aac5d3f9b24799ee55110844a6a021c9bf41b16b1cc614c2697e0e3641841b5"
+    manifest_sha256 "989c4498d762e43eb46773036565b31a90456c1c45cc3563dcf90335500a09bd"
+    sha256 cellar: :any_skip_relocation, all: "c2809c8e7c7c7dbfaf60220cd3328672b9017624a41a860aac273feb2ad52ed9"
   end
 
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     libexec.install Dir["*"]

@@ -1,10 +1,9 @@
 class Autotrace < Formula
   desc "Convert bitmap to vector graphics"
   homepage "https://autotrace.sourceforge.net/"
-  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.31.10.tar.gz"
-  sha256 "14627f93bb02fe14eeda0163434a7cb9b1f316c0f1727f0bdf6323a831ffe80d"
+  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.40.1.tar.gz"
+  sha256 "ee302e9debc516571c9ff2bc60d8c9d7e7830e9f8b9099ce8b25ac1e3fef0df3"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 2
   head "https://github.com/autotrace/autotrace.git", branch: "master"
 
   livecheck do
@@ -13,12 +12,12 @@ class Autotrace < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "ab9f30deffcfe2b3eadbb7a1483f29f5ab1fff7bf4518d0ecf9062fa2839d39b"
-    sha256 arm64_sequoia: "b36ba642259814567ac88161df1330c8e1e1160d0022eb0ff8556992a9ff6c0c"
-    sha256 arm64_sonoma:  "b9725af1513a0da94e283765802022e0e9ae80b0d785a0d5c78da4981a16496e"
-    sha256 sonoma:        "e4d9f47afb4b508a32cbcb02bcb2266c70bc15103337a502c1a5b0b064a1ff8a"
-    sha256 arm64_linux:   "55965727c03a1092493b6e0affc35fcebd8a86e2a4d74b928c9b931ca03ede47"
-    sha256 x86_64_linux:  "b8b573bdd4ece3b522e921a559424bea53474d39b7d0b6484a0719a9c6653f53"
+    manifest_sha256 "9973001a4e2e218d022f7bfe1f9e90694bf8d892816c2a7482d880270f70a6e3"
+    sha256 cellar: :any, arm64_golden_gate: "b66192ebdd9b1631461c515ed0483afae9085644258815370ffdd075c9daad58"
+    sha256 cellar: :any, arm64_tahoe:       "0af058c75ce7d19ccbd69a956bce38f28d820a466e490da95899057b67a721c5"
+    sha256 cellar: :any, arm64_sequoia:     "cca57fe95a256ebc3780d47fb82215e83d8ddc9e555f8fe1c3e6915c7e06675a"
+    sha256               arm64_linux:       "8966390f18b3aa1662e80b6c45cbd1a006721d3024eccdbc255aa6287d014107"
+    sha256               x86_64_linux:      "2daecc0aa3e2f5b4559bb8859ee68e94bf1fc1a62bde1ab85f5facab9b67904a"
   end
 
   depends_on "autoconf" => :build
@@ -44,11 +43,14 @@ class Autotrace < Formula
     depends_on "libomp"
     depends_on "libtool"
     depends_on "little-cms2"
+    depends_on "zstd"
   end
 
   on_linux do
     depends_on "perl-xml-parser" => :build
   end
+
+  deny_network_access!
 
   def install
     system "./autogen.sh"

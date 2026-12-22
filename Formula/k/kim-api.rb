@@ -4,6 +4,7 @@ class KimApi < Formula
   url "https://s3.openkim.org/kim-api/kim-api-2.4.2.txz"
   sha256 "1710bd6ceaea093062e000d2308719c51cc0a2d2def1bdcb0a03df8ed867b11f"
   license "CDDL-1.0"
+  compatibility_version 1
 
   livecheck do
     url "https://openkim.org/kim-api/previous-versions/"
@@ -11,12 +12,14 @@ class KimApi < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "f0d402382a7e3acc25fadf264e845cfd38ce6d90f3655c378131733b12b423ca"
-    sha256 cellar: :any,                 arm64_sequoia: "1181985a7e96785c5ddc7260827b287d0d0903252dc8b3322f0a99cff91be5ea"
-    sha256 cellar: :any,                 arm64_sonoma:  "a1c9e33c70217ca4bab42c68fcd75dc9f3fe85cde8b93921068d907bb66e7d56"
-    sha256 cellar: :any,                 sonoma:        "7c2d3a557941e0592e68277f76e7313d3c29587622e5c073fed418c68de78f01"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "be9b43027b8e9b74b00523c55967e4473cdf1d8eb0502d30e591b804d76a0512"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "89ab47d448baf6377f979a0c78ba00c1b5b85faa8d14a3a74026ba40df4edfea"
+    manifest_sha256 "df2e0b7d5e569557697a0f33a42a85e8976725b8be7169a7fc59cd9ecfafd3e6"
+    sha256 cellar: :any,                 arm64_golden_gate: "48804bcaa17acaebd4ea116652c081cbcd830b7d556f290ae80a349599b2ecd4"
+    sha256 cellar: :any,                 arm64_tahoe:       "f0d402382a7e3acc25fadf264e845cfd38ce6d90f3655c378131733b12b423ca"
+    sha256 cellar: :any,                 arm64_sequoia:     "1181985a7e96785c5ddc7260827b287d0d0903252dc8b3322f0a99cff91be5ea"
+    sha256 cellar: :any,                 arm64_sonoma:      "a1c9e33c70217ca4bab42c68fcd75dc9f3fe85cde8b93921068d907bb66e7d56"
+    sha256 cellar: :any,                 sonoma:            "7c2d3a557941e0592e68277f76e7313d3c29587622e5c073fed418c68de78f01"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "be9b43027b8e9b74b00523c55967e4473cdf1d8eb0502d30e591b804d76a0512"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "89ab47d448baf6377f979a0c78ba00c1b5b85faa8d14a3a74026ba40df4edfea"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +27,8 @@ class KimApi < Formula
   depends_on "gcc" # for gfortran
 
   uses_from_macos "xz"
+
+  deny_network_access!
 
   def install
     args = [

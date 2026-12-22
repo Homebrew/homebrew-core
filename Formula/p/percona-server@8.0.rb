@@ -4,42 +4,28 @@ class PerconaServerAT80 < Formula
   url "https://downloads.percona.com/downloads/Percona-Server-8.0/Percona-Server-8.0.46-37/source/tarball/percona-server-8.0.46-37.tar.gz"
   sha256 "cedff3c191ff160dfc0ce1c574440165f3f2bfe7a621699170adf4d1dc556617"
   license "BSD-3-Clause"
-  revision 2
-
-  livecheck do
-    url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
-      action:     "percona_downloads",
-      product_id: "Percona-Server-#{version.major_minor}",
-    }
-    regex(/^Percona-Server-v?(\d+(?:[.-]\d+)+)$/i)
-    strategy :json do |json, regex|
-      json.dig("data", "versions")&.filter_map do |version|
-        # Convert a version like 1.2.3-4.0 to 1.2.3-4 (but leave a version like
-        # 1.2.3-4.5 as-is).
-        version[regex, 1]&.sub(/(-\d+)\.0$/, '\1')
-      end
-    end
-  end
+  revision 3
 
   bottle do
-    sha256 arm64_tahoe:   "7dbdefce759675d7c4ba887cce8bca497e26c6c28f422a32c6d76fbf810b981a"
-    sha256 arm64_sequoia: "1da65c56489717d417a16f087764696088a91a9101f006901ac855126b3ff135"
-    sha256 arm64_sonoma:  "37e3d848c139355ad5772547ad971d25d5e1bad433a41b0aa65d0c1957e1bfbf"
-    sha256 sonoma:        "6caf0adb3b488f8d0ea2513d5dab3870fcae99e86275e8d42d47222465e84dd6"
-    sha256 arm64_linux:   "48ef9e61d5903f0dd7f780fe5b613fdc1d4bb2001ac11e5159bdbfffbc24408a"
-    sha256 x86_64_linux:  "e0e25d3f8aa9909a78833ce458d9f3745da874574341ffb398d2e07294537785"
+    manifest_sha256 "98dc88da18ab02e822f54356d78041445d1ead72966e49d8b8b259185622e5a2"
+    sha256 arm64_golden_gate: "66a927b7e416e7815d2934ee526a5acee8585100739294e97b3d542f47b469d5"
+    sha256 arm64_tahoe:       "63658f76ea2a50908855081752abb5932350af4038979615860d900789ac18b1"
+    sha256 arm64_sequoia:     "1d2747f1592996bb41a5a3a399d9643f03cc77b128dd31db9bf1b6be9b96c60a"
+    sha256 arm64_linux:       "9761c778d90088d3ecff5a176157e5300ac41d6854560fc9d49cb760dc65536e"
+    sha256 x86_64_linux:      "a3c404e7cb3c7d80ec2dd4cb8d6bfc90e92d3cf20f9677d4455d35f5d22e6fd4"
   end
 
   keg_only :versioned_formula
 
   # https://www.percona.com/services/policies/percona-software-support-lifecycle
   deprecate! date: "2026-04-01", because: :unsupported
+  disable! date: "2027-04-01", because: :unsupported
 
   depends_on "bison" => :build
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "abseil"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libevent"
   depends_on "libfido2"
   depends_on "lz4"
@@ -83,10 +69,6 @@ class PerconaServerAT80 < Formula
   # https://github.com/Homebrew/homebrew-test-bot/pull/820
   patch :DATA
 
-  def datadir
-    var/"mysql"
-  end
-
   def install
     # Remove bundled libraries other than explicitly allowed below.
     # `boost` and `rapidjson` must use bundled copy due to patches.
@@ -106,9 +88,9 @@ class PerconaServerAT80 < Formula
     # Workaround for error: 'is_default_constructible' cannot be specialized
     ENV.append_to_cflags "-Wno-invalid-specialization" if OS.mac? && MacOS.version >= :tahoe
 
-    icu4c = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                .to_formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DDEFAULT_CHARSET=utf8mb4
@@ -119,11 +101,11 @@ class PerconaServerAT80 < Formula
       -DINSTALL_MANDIR=share/man
       -DINSTALL_MYSQLSHAREDIR=share/mysql
       -DINSTALL_PLUGINDIR=lib/percona-server/plugin
-      -DMYSQL_DATADIR=#{datadir}
+      -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_BOOST=#{buildpath}/boost
       -DWITH_EDITLINE=system
@@ -189,7 +171,7 @@ class PerconaServerAT80 < Formula
 
   def caveats
     <<~EOS
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
@@ -229,14 +211,12 @@ class PerconaServerAT80 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

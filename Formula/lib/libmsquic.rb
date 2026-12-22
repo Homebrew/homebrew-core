@@ -1,10 +1,10 @@
 class Libmsquic < Formula
   desc "Cross-platform, C implementation of the IETF QUIC protocol"
   homepage "https://github.com/microsoft/msquic"
-  url "https://github.com/microsoft/msquic.git",
-      tag:      "v2.6.1",
-      revision: "a01333cf7c2659cce0ff03ef3f21e1ff15bb5b83"
+  url "https://github.com/microsoft/msquic/archive/refs/tags/v2.6.5.tar.gz"
+  sha256 "9ebc4eeca8556cf2a4ea45584abaf6db4b776bb57572ed975cb7065e2f3635e3"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -12,24 +12,25 @@ class Libmsquic < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "bb9557aa2f1c15030883efabb8d4fd714aa197c34d92050bb0eed3e30b059558"
-    sha256 cellar: :any, arm64_sequoia: "eb965abad227fe87e784f9e2009c960d08f398f5fecac1acbdfc90fe6034df27"
-    sha256 cellar: :any, arm64_sonoma:  "7240014c3758b61e502cf50d29d81193ffcb5527808fe77f36e2020fc8d54f02"
-    sha256 cellar: :any, arm64_linux:   "7aa5a4163ea76a9dbfd895cae12b3ed8d79735354a80e2b662840d2be9807032"
-    sha256 cellar: :any, x86_64_linux:  "c0f526d7285b0ad2dbb1b536f30a5ae69a91597598021a699501010b8d9da19d"
+    manifest_sha256 "28061a7e99fad3a961e110b28fac803b070a5d0b5ecc8dcdb8a717cd62cf4227"
+    sha256 cellar: :any, arm64_golden_gate: "e51d3649b63f86294dcb2a13e75aed388fb91ba723de76a69bf3134a8665ab84"
+    sha256 cellar: :any, arm64_tahoe:       "2f67f565b3de3380b9770cb9f573e1eccc17e3ab580d3166e357e11a7b31ef92"
+    sha256 cellar: :any, arm64_sequoia:     "cb8e95a3f6f045f803ead4946180b458fb8fbf49156c87696f62c1db1747ec71"
+    sha256 cellar: :any, arm64_linux:       "852fda7bab0d6b008916edfa448beb4d3d5bb24111295e69378d07c8ecfe8390"
+    sha256 cellar: :any, x86_64_linux:      "3f7e2e434d8ba30984ea8fd16a167e049975948a61499b79b5eba12d0cf9eedf"
   end
 
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     args = %w[
-      -DQUIC_USE_SYSTEM_LIBCRYPTO=true
       -DQUIC_BUILD_PERF=OFF
       -DQUIC_BUILD_TOOLS=OFF
-      -DHOMEBREW_ALLOW_FETCHCONTENT=ON
-      -DFETCHCONTENT_FULLY_DISCONNECTED=ON
-      -DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS
+      -DQUIC_TLS_LIB=openssl
+      -DQUIC_USE_EXTERNAL_OPENSSL=ON
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
@@ -57,7 +58,7 @@ class Libmsquic < Formula
           return 0;
       }
     CPP
-    system ENV.cxx, example, "-I#{include}", "-L#{lib}", "-lmsquic", "-o", "test"
+    system ENV.cxx, "-std=c++17", example, "-I#{include}", "-L#{lib}", "-lmsquic", "-o", "test"
     assert_equal "MsQuicOpen2 succeeded", shell_output("./test").strip
   end
 end

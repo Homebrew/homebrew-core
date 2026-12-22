@@ -1,8 +1,8 @@
 class Buildkitd < Formula
   desc "Concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit (Daemon)"
   homepage "https://github.com/moby/buildkit"
-  url "https://github.com/moby/buildkit/archive/refs/tags/v0.33.0.tar.gz"
-  sha256 "c365476e1b10e27a2ab809e3a7a6dcd0647a60fa6e8917799b894d4127af7306"
+  url "https://github.com/moby/buildkit/archive/refs/tags/v0.35.2.tar.gz"
+  sha256 "7912de3a25c79658ce09e48fdc54da27b46d4c118b7d1290b90c0b2e6b932c45"
   license "Apache-2.0"
   head "https://github.com/moby/buildkit.git", branch: "master"
 
@@ -15,14 +15,21 @@ class Buildkitd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "71c4d219053a9d6b84d0038d9b9f98d897c938c1acc2d9cc37fba8dd38480201"
-    sha256 cellar: :any,                 x86_64_linux: "6f60d572fdf3814c817010dec8b430c2b48add485638f44c3e1814bfc233e578"
+    manifest_sha256 "b9bf37b71ad54c66220d4cf5f893b268c387cadaf4e5171b0660575a8331a12e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "c00048410ce69cbf8de42b575d4feddc8dd339c6dbef436c02c83600d59dbf8f"
+    sha256 cellar: :any,                 x86_64_linux: "5a1a6e5e1944cb23f7da56d1339fd6d927865133e73c4c197536b454e0fcd370"
   end
 
   depends_on "go" => :build
 
   depends_on :linux
   depends_on "runc"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     revision = build.head? ? Utils.git_short_head : tap.user

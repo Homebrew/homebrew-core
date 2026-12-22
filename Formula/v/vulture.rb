@@ -9,13 +9,19 @@ class Vulture < Formula
   head "https://github.com/jendrikseipp/vulture.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e4969db78c39c58d4a158aa8efd5ab19020c52b1e2536919c2b3c65929c50f18"
+    rebuild 1
+    manifest_sha256 "04b6c3a4d5f1242bf6de63bb8d4aa2194030585cadc63dd7e6907ac6de1772dc"
+    sha256 cellar: :any_skip_relocation, all: "10233601603d20d892777d91a98452adfe1490f02c89464af1edeb3354f749a7"
   end
 
-  depends_on "python@3.14"
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15"
+
+  deny_network_access!
 
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   test do

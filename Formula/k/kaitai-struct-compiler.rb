@@ -12,10 +12,13 @@ class KaitaiStructCompiler < Formula
   end
 
   bottle do
+    manifest_sha256 "2e150164eb9d302323e14a2adc78cdbf1f5ac5fc6b3b4d6ee6b184a0776395fa"
     sha256 cellar: :any_skip_relocation, all: "66821f7ac017603678d4c0d615f1421a9a68996d5a7592421e72dbea54f829b8"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]

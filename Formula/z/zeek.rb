@@ -1,8 +1,8 @@
 class Zeek < Formula
   desc "Network security monitor"
   homepage "https://zeek.org/"
-  url "https://github.com/zeek/zeek/releases/download/v8.2.2/zeek-8.2.2.tar.gz"
-  sha256 "a3b6d60ef6bec3eb12818fe32caec707f9b6d63053eaeee942e4ec9af64d862c"
+  url "https://github.com/zeek/zeek/releases/download/v9.0.2/zeek-9.0.2.tar.gz"
+  sha256 "6436585307912d539ebc57b6bc78e579bc8c5bbed189b56c87ad8f24010a316a"
   license "BSD-3-Clause"
   head "https://github.com/zeek/zeek.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Zeek < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "7fb16a75374d6da3411667e22f229c77ad11591a0ec1faef7da085b1cd03e6dc"
-    sha256 arm64_sequoia: "56222db303c6779bb90a04ad098057ec05760a58d5e80f3a01b20a8e64269c4e"
-    sha256 arm64_sonoma:  "2f2351d94aa134bedcd202382f823cc68911b1f8f0138513f9305458ec863171"
-    sha256 sonoma:        "dcad9d7f36ac957f9cbfbd93b47a8ebf76c842a750d1eb6841be770aab9ef92f"
-    sha256 arm64_linux:   "64a75d8e56df913863d76d29c1a78c72bb4f522ba49e54de080c99f6b8ce8de0"
-    sha256 x86_64_linux:  "2e91ac8ae93e05274108f20071df18529433a5aa0d9f165bafdd96c92d4206c0"
+    manifest_sha256 "7174e70ed6e87c779df98efcc55b279aeaf8c96cf839016c8be4834ebf16bd74"
+    sha256 arm64_golden_gate: "4a7eece6ffe2a9546e1552f41f33b14ae8c09b89e53de9a0272a53f906130257"
+    sha256 arm64_tahoe:       "d18b0b58484e4bc61862f454dac01a0b9201866d6ba90d4a64b2f1511a6d5223"
+    sha256 arm64_sequoia:     "f229e369275f6948c220e9bad134672dbee8d7d7307dacc066d557da4d7e702d"
+    sha256 arm64_linux:       "88db8d6c20aa491fc4b04502fd44cc3a9c262e04893f5287c80802e0ac9fbc7a"
+    sha256 x86_64_linux:      "f8dd882db3e3a2fa3cf1f4887c7a56cbb2fe6428a02892f4a7fefdfedd29b567"
   end
 
   depends_on "bison" => :build
@@ -27,9 +27,9 @@ class Zeek < Formula
   depends_on "c-ares"
   depends_on "libmaxminddb"
   depends_on "libuv"
-  depends_on "node@24"
-  depends_on "openssl@3"
-  depends_on "python@3.14"
+  depends_on "node"
+  depends_on "openssl@4"
+  depends_on "python@3.15"
   depends_on "zeromq"
 
   uses_from_macos "krb5"
@@ -52,21 +52,24 @@ class Zeek < Formula
     # Avoid references to the Homebrew shims directory
     inreplace "auxil/spicy/hilti/toolchain/src/config.cc.in", "${CMAKE_CXX_COMPILER}", ENV.cxx
 
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DBROKER_DISABLE_TESTS=on",
-                    "-DINSTALL_AUX_TOOLS=on",
-                    "-DINSTALL_ZEEKCTL=on",
-                    "-DUSE_GEOIP=on",
-                    "-DCARES_ROOT_DIR=#{formula_opt_prefix("c-ares")}",
-                    "-DCARES_LIBRARIES=#{formula_opt_lib("c-ares")/shared_library("libcares")}",
-                    "-DLibMMDB_LIBRARY=#{formula_opt_lib("libmaxminddb")/shared_library("libmaxminddb")}",
-                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}",
-                    "-DPYTHON_EXECUTABLE=#{python3}",
-                    "-DZEEK_ETC_INSTALL_DIR=#{etc}",
-                    "-DZEEK_LOCAL_STATE_DIR=#{var}",
-                    "-DDISABLE_JAVASCRIPT=off",
-                    "-DNODEJS_ROOT_DIR=#{formula_opt_prefix("node@24")}",
-                    *std_cmake_args
+    openssl_prefix = dep("openssl").opt_prefix
+    args = %W[
+      -DBROKER_DISABLE_TESTS=on
+      -DINSTALL_AUX_TOOLS=on
+      -DINSTALL_ZEEKCTL=on
+      -DUSE_GEOIP=on
+      -DCARES_ROOT_DIR=#{formula_opt_prefix("c-ares")}
+      -DCARES_LIBRARIES=#{formula_opt_lib("c-ares")}/#{shared_library("libcares")}
+      -DLibMMDB_LIBRARY=#{formula_opt_lib("libmaxminddb")}/#{shared_library("libmaxminddb")}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DPYTHON_EXECUTABLE=#{python3}
+      -DZEEK_ETC_INSTALL_DIR=#{etc}
+      -DZEEK_LOCAL_STATE_DIR=#{var}
+      -DDISABLE_JAVASCRIPT=off
+      -DNODEJS_ROOT_DIR=#{formula_opt_prefix("node")}
+    ]
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

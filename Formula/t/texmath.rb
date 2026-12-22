@@ -1,17 +1,18 @@
 class Texmath < Formula
   desc "Haskell library for converting LaTeX math to MathML"
   homepage "https://johnmacfarlane.net/texmath.html"
-  url "https://hackage.haskell.org/package/texmath-0.13.2.2/texmath-0.13.2.2.tar.gz"
-  sha256 "27221986436d75b8464adf5f632ce55fa782de26a32d8362f509506531fa8e11"
+  url "https://hackage.haskell.org/package/texmath-0.13.5/texmath-0.13.5.tar.gz"
+  sha256 "dfd379674a5debc29c42d64fa70696beb421ccc4778e12e192db318b0ff0a4fe"
   license "GPL-2.0-or-later"
   head "https://github.com/jgm/texmath.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "2b795d4331c7584b1e02c1dbd93394d90cf99d54931b97ef6dc0423b20e1bf34"
-    sha256 cellar: :any, arm64_sequoia: "32729630b3b3ab38a3b9810fd7a5e3d6012b879f965966dca90b442b2635979b"
-    sha256 cellar: :any, arm64_sonoma:  "8ca7c861d4969d8ce5cd59dc856b3f1b5385ea9b6734e9e719c4cd2f056934c5"
-    sha256 cellar: :any, arm64_linux:   "197c050dde531338905ff000ab8474ceda95adb1407058aeedd9281d328c2ae8"
-    sha256 cellar: :any, x86_64_linux:  "ba138e6d3ca44cca1e0c5ae6bb05a0d1632d82f902c5da8d30440a0227eb8d54"
+    manifest_sha256 "0c7444e2da5c7bef10701ef5a14770cb12766cc4b8cb98c0fcdc2a7ee5f91ba1"
+    sha256 cellar: :any, arm64_golden_gate: "fcfcf8f53ce0f3bacf331f40dc00987dcd1ca10a4bb11700a6422e9f64462c30"
+    sha256 cellar: :any, arm64_tahoe:       "7341d5fdcc26120ba193326084b255f1bd1cbee2607d0d9707f81c6dda4fb56c"
+    sha256 cellar: :any, arm64_sequoia:     "de0a23074a5c9b6e8c2943b8e4edc79e6425af37cd7ab557ac8aa130c954c0e5"
+    sha256 cellar: :any, arm64_linux:       "1882c894e64f8e70fb84ed43ab0db96772c6254e3eedb33d96391bf131a0d1b0"
+    sha256 cellar: :any, x86_64_linux:      "5775876e09f31bb931c629e115eac5bbf57198ab550545b4fecc2a987c21fee1"
   end
 
   depends_on "cabal-install" => :build

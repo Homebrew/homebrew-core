@@ -1,32 +1,34 @@
 class Ledit < Formula
   desc "Line editor for interactive commands"
   homepage "https://pauillac.inria.fr/~ddr/ledit/"
-  url "https://github.com/chetmurthy/ledit/archive/refs/tags/ledit-2-07.tar.gz"
-  sha256 "0252dc8d3eb40ba20b6792f9d23b3a736b1b982b674a90efb913795f02225877"
+  url "https://github.com/chetmurthy/ledit/archive/refs/tags/2.08.tar.gz"
+  sha256 "0f10f70bcdde68ce6514d4eedeb0774653322385a642d1ee696438b5594050f1"
   license "BSD-3-Clause"
-  revision 3
+  revision 1
 
   livecheck do
     url :stable
-    regex(/^ledit[._-]v?(\d+(?:[.-]\d+)+)$/i)
+    regex(/^(?:ledit[._-])?v?(\d+(?:[.-]\d+)+)$/i)
     strategy :git do |tags, regex|
       tags.filter_map { |tag| tag[regex, 1]&.tr("-", ".") }
     end
   end
 
   bottle do
-    sha256                               arm64_tahoe:   "4409b258391836771d7b24c656e38cb5fbb5ae393cde9aacf410a44805c24af4"
-    sha256                               arm64_sequoia: "4b19f4388acc0e7c77a6e3f3f74e897cc4a4de68c38d89c1aab6a39b2c1efe83"
-    sha256                               arm64_sonoma:  "63df5cec4d9ad65c50543f76d1ba897282479bc12a2b60e1a65838362a04e48f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a0aace47236bb34f7749c03df3c4b8dd97ffd7da4cdc2e2af3f8df99b1296804"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1e959fe2160d3fb329459c68a09204cbe888ef0bb6515fc644013de7cd414582"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1e959fe2160d3fb329459c68a09204cbe888ef0bb6515fc644013de7cd414582"
+    manifest_sha256 "91b12e33c91ae43ad8ed080e4aaec3feda6d71fde11586623d912faf18f5e0db"
+    sha256                               arm64_golden_gate: "991855179eac253440d7e9286c46839ea9ce0fea6475ee1a9462120a14ab14ab"
+    sha256                               arm64_tahoe:       "4588fe36e65c0dc2aceac049ce08b4896dbc68c3937894f973c9b3302efd7400"
+    sha256                               arm64_sequoia:     "d5591770d02fd1dbd69441274604e91269742865c2ac64dedeb95cd3f8cdabc4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "35264e3ace14f2b900d145b92577cc47ae4ae4208ba1cf01e6e2b1ed4618153e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "35264e3ace14f2b900d145b92577cc47ae4ae4208ba1cf01e6e2b1ed4618153e"
   end
 
   depends_on "ocaml-findlib" => :build
   depends_on "camlp-streams"
   depends_on "camlp5"
   depends_on "ocaml"
+
+  deny_network_access!
 
   def install
     # Work around for https://github.com/Homebrew/homebrew-test-bot/issues/805

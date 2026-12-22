@@ -2,45 +2,45 @@ class Barman < Formula
   include Language::Python::Virtualenv
 
   desc "Backup and Recovery Manager for PostgreSQL"
-  homepage "https://www.pgbarman.org/"
-  url "https://files.pythonhosted.org/packages/6a/f4/aa08320a5763e2be204379a0c384f8557a9de1d8b6a3de2d0f454f876b48/barman-3.20.0.tar.gz"
-  sha256 "02dd8936e62c1829c78597eefedfcab0aa820f5618da2871f38b5bc684891a54"
+  homepage "https://pgbarman.org/"
+  url "https://files.pythonhosted.org/packages/41/3c/738de855112d6d6b305aaa235ec6bb1059d968a0f6c49792a3a91019db6e/barman-3.21.0.tar.gz"
+  sha256 "962108f674177f3a457d8f73cc7d545d4a1db1de5c5b135e1104ef12e1217275"
   license "GPL-3.0-or-later"
+  head "https://github.com/EnterpriseDB/barman.git", branch: "REL_3_X_master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "67aff887cf4c408e648b5956969a3d557ab52ee5efd472eccd7f18c4fc9fe018"
-    sha256 cellar: :any, arm64_sequoia: "7037114db5d16fd46256f06ae035f19e3fc0e259f9f2c5c7b5654e790fb2d23f"
-    sha256 cellar: :any, arm64_sonoma:  "caba2aa9a13c8d8bc8ea1bee54831afd7caa446ed86f96801312d258a2e1defe"
-    sha256 cellar: :any, arm64_linux:   "fbb8f2c4fb412734665d5238e4c40871b9dcc217baae3bb440535f5953c7da23"
-    sha256 cellar: :any, x86_64_linux:  "1044127050d0ee8ace9de1d208a5cb60d4beebf5cb02ccb4fd8a3123e036e59b"
+    manifest_sha256 "dd0d0fe348f27bf77bbb92073a4e4451e74d26250659d607a6dd88eeef768ec5"
+    sha256 cellar: :any, arm64_golden_gate: "807b020165260e205d057450f2bad47b17c0d1d4796fa875cdc6ecc9f0ff500b"
+    sha256 cellar: :any, arm64_tahoe:       "fda0c7c42d4181abc7ca33d61ac556398dc77e8cfafb07d672d20720096fb24f"
+    sha256 cellar: :any, arm64_sequoia:     "477dd38796ee7b570afb69326a5508f4d2ed39b115b25efef3274b20ae55297e"
+    sha256 cellar: :any, arm64_linux:       "c5efaf571dc77cd294152547d39310aa7f9839ee8872f3c1e1eeb8eb7702cdca"
+    sha256 cellar: :any, x86_64_linux:      "5234ee7fba853e65200687e7fe73e34b184da9002f80c19d82af434a4c00ebe0"
   end
 
   depends_on "rust" => :build # for uv_build > maturin
   depends_on "libpq"
-  depends_on "openssl@3"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "psycopg2" do
-    url "https://files.pythonhosted.org/packages/c7/bc/f66df707ed1aec949fbf24e4460e4f4277a7ba23cdadb3965bb1f634ddb9/psycopg2-2.9.12.tar.gz"
-    sha256 "1dedb1c7a1d8552c4a6044c6b1c41a52e6a8e2d144af83eccac758076b1b7c15"
+    url "https://files.pythonhosted.org/packages/91/81/6ea19b8b28feb9405c8c87a307776614d6e404bdb98467d1ce10a39d2c1d/psycopg2-2.9.13.tar.gz"
+    sha256 "d36784fc2dae69523ba4b79c7d1d1b4d6e83e87836874f111262f4db940b16a6"
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz"
-    sha256 "37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
   end
 
-  resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/4f/db/cfac1baf10650ab4d1c111714410d2fbb77ac5a616db26775db562c8fab2/setuptools-82.0.1.tar.gz"
-    sha256 "7d872682c5d01cfde07da7bccc7b65469d3dca203318515ada1de5eda35efbf9"
+  resource "tzdata" do
+    url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
+    sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
   end
 
-  resource "six" do
-    url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
-    sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
-  end
+  allow_network_access! :build
 
   def install
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac? # avoid openssl linkage
+
     virtualenv_install_with_resources
     etc.install "docs/barman.conf"
   end

@@ -6,6 +6,7 @@ class Screenpipe < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "02961907cc98b5dff5778e67025cfc54a2659c6d191bd41960cf8cacead2d1fa"
     sha256 cellar: :any,                 arm64_sequoia: "e19fe81711f2b581441d5ef4e4894229ff0b40bcb7ec97620649b41ccfac3784"
     sha256 cellar: :any,                 arm64_sonoma:  "b029a73f249a978552cc4d6e7fcd35655bfc466f0f343a8dc7ef3e47feeb6f07"
     sha256 cellar: :any,                 sonoma:        "fedcdd0173129e061e5dec07b3ee9f178cabb5af29e775038a29de39eec50a63"
@@ -37,6 +38,8 @@ class Screenpipe < Formula
     depends_on "xz"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     features = ["metal", "pipes"] if OS.mac? && Hardware::CPU.arm?
     system "cargo", "install", *std_cargo_args(path: "screenpipe-server", features:)
@@ -47,13 +50,11 @@ class Screenpipe < Formula
     assert_match version.to_s, shell_output("#{bin}/screenpipe -V")
 
     log_file = testpath/".screenpipe/screenpipe.#{time.strftime("%Y-%m-%d")}.log"
-    pid = spawn bin/"screenpipe", "--disable-vision", "--disable-audio", "--disable-telemetry"
-    sleep 200
+    with_test_process(bin/"screenpipe", "--disable-vision", "--disable-audio", "--disable-telemetry") do
+      sleep 200
 
-    assert_path_exists log_file
-    assert_match(/INFO.*screenpipe/, File.read(log_file))
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      assert_path_exists log_file
+      assert_match(/INFO.*screenpipe/, File.read(log_file))
+    end
   end
 end

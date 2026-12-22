@@ -1,22 +1,27 @@
 class Logdy < Formula
   desc "Web based real-time log viewer"
   homepage "https://logdy.dev"
-  url "https://github.com/logdyhq/logdy-core/archive/refs/tags/v0.17.1.tar.gz"
-  sha256 "bd5db124e736e42d3671697787a26b354e0be6e787a95e69c054ad873058fcec"
+  url "https://github.com/logdyhq/logdy-core/archive/refs/tags/v0.20.2.tar.gz"
+  sha256 "62cf900f36a76c211cd7eef48aee9fe1a867208457dbafff62f5b3da0e16f477"
   license "Apache-2.0"
   head "https://github.com/logdyhq/logdy-core.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "53f402762567926f939ba76f3f885f54828264dc2c160c6d5bcf46f8afe49227"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "53f402762567926f939ba76f3f885f54828264dc2c160c6d5bcf46f8afe49227"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "53f402762567926f939ba76f3f885f54828264dc2c160c6d5bcf46f8afe49227"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f77f84e02e77364a615b9aa0c20abe11e759944c4398b4b886fb2dc0766f8a72"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d4251ec939cfdb8640b16d3c2a1f0a1c8a8afe46a84f5630936470b0ff4e9caf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "164bd9fef16faca0f6a3d14b38a72c63127c1b7a8c4739428e2aba731265b3bc"
+    manifest_sha256 "4dff323f38114c9a81268403fd899343133a7731aafa2d6ac2392a5744c9e8aa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af6b2cd9fbbd0beb5acc0d875d3e7a7703d71c79a7db08796d9a4231275b4180"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "af6b2cd9fbbd0beb5acc0d875d3e7a7703d71c79a7db08796d9a4231275b4180"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "af6b2cd9fbbd0beb5acc0d875d3e7a7703d71c79a7db08796d9a4231275b4180"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b9ab731a306c134ffa361f05d5b406472523fc0a0e38c0c3603969d427369f3b"
+    sha256 cellar: :any,                 x86_64_linux:      "b1c400e1f7ecebb71ba0f6a053607eb859375d14cf5a120280244eb87413b1d1"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")

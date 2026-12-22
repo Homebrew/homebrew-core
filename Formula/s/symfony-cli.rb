@@ -1,20 +1,27 @@
 class SymfonyCli < Formula
   desc "Build, run, and manage Symfony applications"
   homepage "https://symfony.com/download"
-  url "https://github.com/symfony-cli/symfony-cli/archive/refs/tags/v5.20.0.tar.gz"
-  sha256 "07e528495409a1ba147a7a3905086f50c629762c60d186547d5483148e7a2cc2"
+  url "https://github.com/symfony-cli/symfony-cli/archive/refs/tags/v5.23.0.tar.gz"
+  sha256 "649e6a9583c5c6456eada1ca8102e9cbe00a6b8d66ff5bfe5e5c89fd370172a5"
   license "AGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4a6ea35d3bab3d4e19d2c5c5b63f7cd2c2eee406443b334bd02b84b1cbfe37b8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5d54c29c835761895c4dfada3b62d7c275416c625791bd28787cf2a87e2ba1e7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "423e0ab008485c6c4c699f3290ce45b97b2ed510534053f89034ddf1b5f894e1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "54df7c542a8ffcae55de7196e04ff741dc5a3f83e0653ec0813a79b7307534c9"
-    sha256 cellar: :any,                 x86_64_linux:  "158e4fae43aac84cf45592e575f0e6277eb551b3ffa5f09bc7ce2845d2dd2b46"
+    manifest_sha256 "0f9bf69e2d26f767d680b717d8607e6bcf86219f69c223005113ac9318e5b14b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53674a63a7ca5ffd661d3ed2b8521f66b2669a57af6e632e8510607955726e76"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb25316b26b40337fbcb3c4f5a6bc47883e285edc3f141c19fd7c0a5dd79102b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ecc750fcffbfc5ec0319435129c9f904ecafcfd8006cc480aeb1b819736dc156"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b1be9f3b7fe0eb1b6dea4376f074d208247c7e165ee4184f103028dd2791cb25"
+    sha256 cellar: :any,                 x86_64_linux:      "303e75b97b1975f98278e50322d0d45cb9a0f1f4307638160870a0f7d48e0a15"
   end
 
   depends_on "go" => :build
   depends_on "composer" => :test
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

@@ -1,20 +1,27 @@
 class Dbxcli < Formula
   desc "Command-line tool for Dropbox users and team admins"
   homepage "https://github.com/dropbox/dbxcli"
-  url "https://github.com/dropbox/dbxcli/archive/refs/tags/v3.7.3.tar.gz"
-  sha256 "7e8c6817d9b72e0b691a875ea09fdfa04c3243c9ab910a27de15bb3db28499ca"
+  url "https://github.com/dropbox/dbxcli/archive/refs/tags/v3.8.3.tar.gz"
+  sha256 "ed7a3ab89535bef97ddf64cd8b2a7bef15d7b8c2de911021bf87843a2b33e132"
   license "Apache-2.0"
   head "https://github.com/dropbox/dbxcli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1b2d91c18a5678b651dfd3412534473a9a6161d888a825ea8ce46e1330ccc6bc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1b2d91c18a5678b651dfd3412534473a9a6161d888a825ea8ce46e1330ccc6bc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1b2d91c18a5678b651dfd3412534473a9a6161d888a825ea8ce46e1330ccc6bc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a7c6e224496b931d5422eca603c667c3872bd1583a123e44be46bc02e3bf883d"
-    sha256 cellar: :any,                 x86_64_linux:  "3b58ef40ea180781a28d4909cb3e7b7420c548e2fdb148d70d003df8ceece7a0"
+    manifest_sha256 "9119a36c42639728a9a1f1e38256875cf76a2119077e0ba47e344d8450aa6a9f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a85246e602b1eb12cd6b193b4e52c88a01b24fcd670a4844480eea05fd976e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a85246e602b1eb12cd6b193b4e52c88a01b24fcd670a4844480eea05fd976e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a85246e602b1eb12cd6b193b4e52c88a01b24fcd670a4844480eea05fd976e0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "89d2ecaad3a928cfea3ab6a427cb11ad2246fe7672336177cd58c99dc5e5dac5"
+    sha256 cellar: :any,                 x86_64_linux:      "14551dafdc2f9dfa99d7df19f716645e16678143b327143fdc3dd3cd5d8b3efb"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

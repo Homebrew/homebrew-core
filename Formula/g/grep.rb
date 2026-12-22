@@ -1,21 +1,23 @@
 class Grep < Formula
   desc "GNU grep, egrep and fgrep"
   homepage "https://www.gnu.org/software/grep/"
-  url "https://ftpmirror.gnu.org/gnu/grep/grep-3.12.tar.xz"
+  url "https://ftpmirror.gnu.org/grep/grep-3.12.tar.xz"
   mirror "https://ftp.gnu.org/gnu/grep/grep-3.12.tar.xz"
   sha256 "2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "f1455dc9ac997c60bfe18c1f147c1fc9f72e7c5096ff59a2c41cd97f0ca99936"
-    sha256 cellar: :any,                 arm64_sequoia: "cb3715e0ab1d3d667c577b6823d444ade6ea5ca2f6bf82a30daf072bdb8f0f3a"
-    sha256 cellar: :any,                 arm64_sonoma:  "195169d334c119c284407191a0a3b55b008d16ba59c4046391b7f5c4b747b2ed"
-    sha256 cellar: :any,                 arm64_ventura: "3bca0cd49cefeac06e5656a349069e8435fd07e3f3c97f04c1351d48bbc44e4d"
-    sha256 cellar: :any,                 sonoma:        "742da3d1e04f240f7dc0de96eb1a9d309a36e238af851adc1623d1482c1f6699"
-    sha256 cellar: :any,                 ventura:       "92d27595ccca0054a7995282b20d004dfa41e8f11a28cfac18f9f4b80e26ec9e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3c15cf4f4a7a9f24466a59e6b0deb5cc785015adac16f87777ac346a333f0c8c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8c50dff022ebab698c92d9accf3534d6e38ae5d5920ffcd172fa1bfbb9017c71"
+    manifest_sha256 "95f03eb50407f568a92fbd943e44eb62b230c326e2b7502fc94d310f95c69d9c"
+    sha256 cellar: :any,                 arm64_golden_gate: "b6ae50cc043529aa626ea1aa0956606322eb02311c6d4b8b7be38e5f8c1f6136"
+    sha256 cellar: :any,                 arm64_tahoe:       "f1455dc9ac997c60bfe18c1f147c1fc9f72e7c5096ff59a2c41cd97f0ca99936"
+    sha256 cellar: :any,                 arm64_sequoia:     "cb3715e0ab1d3d667c577b6823d444ade6ea5ca2f6bf82a30daf072bdb8f0f3a"
+    sha256 cellar: :any,                 arm64_sonoma:      "195169d334c119c284407191a0a3b55b008d16ba59c4046391b7f5c4b747b2ed"
+    sha256 cellar: :any,                 arm64_ventura:     "3bca0cd49cefeac06e5656a349069e8435fd07e3f3c97f04c1351d48bbc44e4d"
+    sha256 cellar: :any,                 sonoma:            "742da3d1e04f240f7dc0de96eb1a9d309a36e238af851adc1623d1482c1f6699"
+    sha256 cellar: :any,                 ventura:           "92d27595ccca0054a7995282b20d004dfa41e8f11a28cfac18f9f4b80e26ec9e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c15cf4f4a7a9f24466a59e6b0deb5cc785015adac16f87777ac346a333f0c8c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8c50dff022ebab698c92d9accf3534d6e38ae5d5920ffcd172fa1bfbb9017c71"
   end
 
   head do
@@ -32,6 +34,8 @@ class Grep < Formula
 
   depends_on "pkgconf" => :build
   depends_on "pcre2"
+
+  deny_network_access!
 
   def install
     system "./bootstrap" if build.head?

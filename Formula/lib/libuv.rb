@@ -1,8 +1,10 @@
 class Libuv < Formula
+  include Language::Python::Virtualenv
+
   desc "Multi-platform support library with a focus on asynchronous I/O"
   homepage "https://libuv.org/"
-  url "https://dist.libuv.org/dist/v1.52.1/libuv-v1.52.1.tar.gz"
-  sha256 "66d511b9e6e334c0e62279eb234fbfb2b3110b1479c09b95b44c7afca8cff9e7"
+  url "https://dist.libuv.org/dist/v1.53.0/libuv-v1.53.0.tar.gz"
+  sha256 "cb0d6dd2128d5a95bd242c6cc982a24fe608fa93da57b6b4ec763b0018c53e64"
   license "MIT"
   compatibility_version 1
   head "https://github.com/libuv/libuv.git", branch: "v1.x"
@@ -13,18 +15,34 @@ class Libuv < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "6e8478545dc49bd505a4fac61617cd15d8fec4475d2add5ea1cc92f7281818bf"
-    sha256 cellar: :any,                 arm64_sequoia: "495b7322c4b9d0a2e5ceb96de24f5cc10d781e99179f94ca5e31d350547a235d"
-    sha256 cellar: :any,                 arm64_sonoma:  "6300ab64e5d20aa145fe987c40f65f994a54f571cf113d96100c07feb98e0c10"
-    sha256 cellar: :any,                 sonoma:        "4630cfebfbc75d75a085568e7e6183cc805271871aa8d70f5fa515b05141f641"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "601a1e2db4efec5d8464aba357970310183925c80fe32c7b449fbfc8b8d71b19"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ae4d9ac18871f6a4f4250be25da29e904755fb3067c8fb08d48fdc71311c623b"
+    manifest_sha256 "83fec50f302ba72f662952fba2eae5468b1b3ac04d397855a6abef87bbcb6370"
+    sha256 cellar: :any, arm64_golden_gate: "2fea505cd00bcf4b00c6f39a8a70a7b669b57db9c7ced4195c59221f4647c9b6"
+    sha256 cellar: :any, arm64_tahoe:       "76e5d3743160ff4da9a91f35f1e10614ffef9c4aeafb8f44e8e7b07a9bfa32fe"
+    sha256 cellar: :any, arm64_sequoia:     "fd36aed546040f791778940d56586bbbeaa2f8ed804f1a957b4baf83657d5b1f"
+    sha256 cellar: :any, arm64_linux:       "d0980c41c5fd765f0e2936fccc4ab0e29c147ca464601fca52d2a75621817235"
+    sha256 cellar: :any, x86_64_linux:      "5697a3e2ebf129603045c088824fb7fcf5e99fcf139eeed6239bc50375ad4cae"
   end
 
   depends_on "cmake" => :build
+  depends_on "python-setuptools" => :build # for sphinx-copybutton
   depends_on "sphinx-doc" => :build
 
+  pypi_packages package_name:     "",
+                exclude_packages: "sphinx",
+                extra_packages:   "sphinx-copybutton"
+
+  resource "sphinx-copybutton" do
+    url "https://files.pythonhosted.org/packages/fc/2b/a964715e7f5295f77509e59309959f4125122d648f86b4fe7d70ca1d882c/sphinx-copybutton-0.5.2.tar.gz"
+    sha256 "4cf17c82fb9646d1bc9ca92ac280813a3b605d8c421225fd9913154103ee1fbd"
+  end
+
+  deny_network_access!
+
   def install
+    venv = virtualenv_create(buildpath/"venv", Formula["sphinx-doc"].python3)
+    venv.pip_install resources, build_isolation: false
+    ENV.prepend_path "PYTHONPATH", venv.site_packages
+
     # This isn't yet handled by the make install process sadly.
     system "make", "-C", "docs", "man"
     man1.install "docs/build/man/libuv.1"

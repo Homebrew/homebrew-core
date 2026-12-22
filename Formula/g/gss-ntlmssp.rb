@@ -1,14 +1,16 @@
 class GssNtlmssp < Formula
   desc "NTLM authentication plugin for GSSAPI"
   homepage "https://github.com/gssapi/gss-ntlmssp"
-  url "https://github.com/gssapi/gss-ntlmssp/releases/download/v1.3.1/gssntlmssp-1.3.1.tar.gz"
-  sha256 "eb87b4c2c1137959025b355296fa556b4d5a09c480e75918ee4b13c354eae29d"
+  url "https://github.com/gssapi/gss-ntlmssp/releases/download/v1.3.2/gssntlmssp-1.3.2.tar.gz"
+  sha256 "e5cc8d74e5f88cfe74622b14d1d28e85710dec898b754c2c78969f25147bbb55"
   license "ISC"
+  revision 1
   head "https://github.com/gssapi/gss-ntlmssp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_linux:  "e86ca4dcbe5d70c868f9c7b8739ef8a2e0944825dd6e66972a74f74a3d03a030"
-    sha256 cellar: :any, x86_64_linux: "d68f43184a27e73931f39e7843df728ba6d6663c2b6d43c4278deecf08b9a78d"
+    manifest_sha256 "3a7cc28b1178c39efcad823ff584b1eeee8e8b7e9efddc9d33b1b93fca11b453"
+    sha256 cellar: :any, arm64_linux:  "452cf617ebb8d1d30afb7544ed432feda059349ebd2334ed3741313e0e6610a6"
+    sha256 cellar: :any, x86_64_linux: "010b908c8cc53f2d309ab73ca84b3422272b93efe4923cf446a24eaf01adb9b0"
   end
 
   depends_on "gettext" => :build
@@ -17,8 +19,10 @@ class GssNtlmssp < Formula
   depends_on "krb5"
   depends_on "libunistring"
   depends_on :linux
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "zlib-ng-compat"
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-static",

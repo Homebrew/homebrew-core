@@ -1,23 +1,23 @@
 class Bibtexconv < Formula
   desc "BibTeX file converter"
   homepage "https://www.nntb.no/~dreibh/bibtexconv/"
-  url "https://github.com/dreibh/bibtexconv/archive/refs/tags/bibtexconv-2.2.4.tar.gz"
-  sha256 "c2a04a622c9ce612a73451cb6b7c206eec80e57b7e4940cc58e3a18d5e588270"
+  url "https://github.com/dreibh/bibtexconv/archive/refs/tags/bibtexconv-2.2.7.tar.gz"
+  sha256 "54c8fd99ff8a94d65897b121862ddee29b70c9209b6857d45b763bbb3598f592"
   license "GPL-3.0-or-later"
   head "https://github.com/dreibh/bibtexconv.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d560c331fff19bb700bd2dc7ef3259e72d94392b907dddc255235fa885ee95ea"
-    sha256 cellar: :any, arm64_sequoia: "0a05f381a0251dd693a62483b3b6c236f340de879c3e10e12990de1442d5b45e"
-    sha256 cellar: :any, arm64_sonoma:  "f72a8f0c9790d6a6e53a5203315a158e54d578192be145ec6b012497a82b2c9c"
-    sha256 cellar: :any, sonoma:        "68a2cf8fe0a09cb49295d84c7061b9edf046668711d943210b0916491ff139ad"
-    sha256 cellar: :any, arm64_linux:   "9bdc08148a87a83e43b2e38048faf2755f12101c4a7b6dac8a5628d7d6101f6c"
-    sha256 cellar: :any, x86_64_linux:  "63216c6c8da53bfdb7409b186014798bf273671dad47c18775776aeb1e0095fc"
+    manifest_sha256 "92c856c0c2599b412d4c0cf6e2e6de697f1ebaaa4f80c41aad6e76780efd5001"
+    sha256 cellar: :any, arm64_golden_gate: "4fa4bbb0f410fdc425c757b4bf21472bb8e8c3f848d02a7b376552be692cf5c6"
+    sha256 cellar: :any, arm64_tahoe:       "610929b82638ad084240bfae304b57bccb11f14e277bcb4b8832e82fba583926"
+    sha256 cellar: :any, arm64_sequoia:     "ae49482756b102fab4142b5a8f073cd858d5a29d7c60911477456dd6b6ef33a2"
+    sha256 cellar: :any, arm64_linux:       "3196a6e30f657a380cb088426f50b5fee624b2aa0c1b1f2fd7fe4dcfb8aa2cf9"
+    sha256 cellar: :any, x86_64_linux:      "c0b87593b941d3becceab17bb407a41add42513a97448c21c4d292db2e9917a2"
   end
 
   depends_on "bison" => :build
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "flex" => :build
   uses_from_macos "curl"
@@ -30,9 +30,12 @@ class Bibtexconv < Formula
     build 1600
   end
 
+  deny_network_access!
+
   def install
+    openssl_lib = dep("openssl").opt_lib
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args,
-                    "-DCRYPTO_LIBRARY=#{formula_opt_lib("openssl@3")}/#{shared_library("libcrypto")}"
+                    "-DCRYPTO_LIBRARY=#{openssl_lib}/#{shared_library("libcrypto")}"
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

@@ -1,23 +1,26 @@
 class FernApi < Formula
   desc "Stripe-level SDKs and Docs for your API"
   homepage "https://buildwithfern.com/"
-  url "https://registry.npmjs.org/fern-api/-/fern-api-5.114.0.tgz"
-  sha256 "f0a1e28c75db907e2581a08da1773c9f0a80a8993e1503a2d336b2ea77ec05a5"
+  url "https://registry.npmjs.org/fern-api/-/fern-api-5.254.0.tgz"
+  sha256 "6fbba7fbc29c4db50a338c2e4451697f41e6e732597e5e5cb83ae8672657774a"
   license "Apache-2.0"
 
   livecheck do
-    throttle 5
+    throttle days: 1
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "9ce859cddfae5477f928e796fde11261d50fd6ffba3beba4444fe7e79c5dc64f"
-    sha256 cellar: :any,                 arm64_sequoia: "9ce859cddfae5477f928e796fde11261d50fd6ffba3beba4444fe7e79c5dc64f"
-    sha256 cellar: :any,                 arm64_sonoma:  "9ce859cddfae5477f928e796fde11261d50fd6ffba3beba4444fe7e79c5dc64f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4b5e6f198a5a8957fb0855cb2c38cc870dd099b3af3643a527aa204dc2fb9ee1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f9d541c8c3e79b9740b7fab393261a161007421f66c6549a662dbb8b12e9a9ed"
+    manifest_sha256 "b77a0341d1e346ab2c89a0f324836e50684d4b0f275e6819066eb8200df41cf0"
+    sha256 cellar: :any,                 arm64_golden_gate: "f74e16e82f6121ee34c8e14c4fa70df604b5265b0350ffea82256544143e7c7b"
+    sha256 cellar: :any,                 arm64_tahoe:       "f74e16e82f6121ee34c8e14c4fa70df604b5265b0350ffea82256544143e7c7b"
+    sha256 cellar: :any,                 arm64_sequoia:     "f74e16e82f6121ee34c8e14c4fa70df604b5265b0350ffea82256544143e7c7b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0183a4582665f1bc0ab82226f81e1baa8ece5c8fb79b612079e079541d80a3cc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0b8102c66e94287393f1360ed56e2ac3680b20b120f96234c007318580b9e9db"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     # Supress self update notifications

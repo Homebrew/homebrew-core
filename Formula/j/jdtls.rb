@@ -3,9 +3,9 @@ class Jdtls < Formula
 
   desc "Java language specific implementation of the Language Server Protocol"
   homepage "https://github.com/eclipse-jdtls/eclipse.jdt.ls"
-  url "https://www.eclipse.org/downloads/download.php?file=/jdtls/milestones/1.60.0/jdt-language-server-1.60.0-202606262232.tar.gz"
-  version "1.60.0"
-  sha256 "e94c303d8198f977930803582738771fd18c52c5492878410bf222b1aa81ef1d"
+  url "https://www.eclipse.org/downloads/download.php?file=/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz"
+  version "1.64.0"
+  sha256 "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd"
   license "EPL-2.0"
   version_scheme 1
 
@@ -17,15 +17,19 @@ class Jdtls < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "137c2d6c82c7865ddf2e5078ce866a29efb283112e70f1dceb6deff78478f6a0"
+    manifest_sha256 "cf157a4c3cf65106501500b8c8a4df3d152842849e5bea33349c718b86a4a566"
+    sha256 cellar: :any_skip_relocation, all: "a26d501a8c811e410ed85ead39d239379d2b629d1fd7e8d360238fb1c28f9071"
   end
 
   depends_on "openjdk"
-  depends_on "python@3.14"
+
+  uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     libexec.install buildpath.glob("*") - buildpath.glob("config*win*")
-    rewrite_shebang detected_python_shebang, libexec/"bin/jdtls"
+    rewrite_shebang detected_python_shebang(use_python_from_path: true), libexec/"bin/jdtls"
     (bin/"jdtls").write_env_script libexec/"bin/jdtls", Language::Java.overridable_java_home_env
   end
 

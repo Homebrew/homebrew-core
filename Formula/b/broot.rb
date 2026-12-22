@@ -1,27 +1,26 @@
 class Broot < Formula
   desc "New way to see and navigate directory trees"
   homepage "https://dystroy.org/broot/"
-  url "https://github.com/Canop/broot/archive/refs/tags/v1.59.0.tar.gz"
-  sha256 "61cb29922ef3953bae7f696b9f33fef51d85b5a4d85075c3612fcc6824663c37"
+  url "https://github.com/Canop/broot/archive/refs/tags/v1.63.0.tar.gz"
+  sha256 "e3543b9946ec281a30168ff8e5781775b9d5a7be38741ea56bd5edf2a7f2480a"
   license "MIT"
   head "https://github.com/Canop/broot.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f816b17745e51902d867bf924afb052bb19df6bb418a305d51eaffb7c31eebde"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "500676f26ee0a0d2bd93e65a7ef7c3a870c1885a6f0fc81808317ca696b7f6d6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fe7132a62188856f58d0cea8279c6e9c706609ba891d5c788ccdddb0895cc025"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1540c4a568ae76457b86e770e05b8f2e9c4f290e3e23b41b22d4fe4ecf5f0088"
-    sha256 cellar: :any,                 arm64_linux:   "0daa8649ee3a14ebaf81034f92a1c43905ea59362f8fdcd637eeced7f4d5eda3"
-    sha256 cellar: :any,                 x86_64_linux:  "90b0ca3bf48a34d578de2ff84b2e7a6e85c55f5ed4b923f1a93a5d5e7d4d4ebb"
+    manifest_sha256 "160cb4abe20ab94ec4208ab060401c8ee15df1bf0eede10880e8fba4a77d7820"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a1b873f65c37f99d98352d37fb37dc6b1b064ff1885718437bb8eaf80c6603fc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5458f3bf86249c7d2b4c46b6904a97b11101ade789eff756d5b70ae1a7936d78"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "336b65d8d0b57b262158e75d15f7549063cfd89b9d6047e80d75d7a5a0a8d0f9"
+    sha256 cellar: :any,                 arm64_linux:       "10b3d34583b907880b373d1522a55f85261e05f66bc6a222e15e0043a2d209f5"
+    sha256 cellar: :any,                 x86_64_linux:      "668bf5560ab70f5bc6dc7ed862d3f0016dd140cb6c35b204c6ee01914e611cea"
   end
 
   depends_on "rust" => :build
-  depends_on "libxcb"
 
-  uses_from_macos "curl" => :build
+  deny_network_access!
 
-  on_linux do
-    depends_on "zlib-ng-compat"
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -34,9 +33,7 @@ class Broot < Formula
     end
     man1.install "man/page" => "broot.1"
 
-    # Completion scripts are generated in the crate's build directory,
-    # which includes a fingerprint hash. Try to locate it first
-    out_dir = Dir["target/release/build/broot-*/out"].first
+    out_dir = Pathname.glob("target/release/**/broot.bash").first.dirname
     fish_completion.install "#{out_dir}/broot.fish"
     fish_completion.install "#{out_dir}/br.fish"
     zsh_completion.install "#{out_dir}/_broot"
@@ -48,22 +45,22 @@ class Broot < Formula
   end
 
   test do
-    output = shell_output("#{bin}/broot --help")
-    assert_match "lets you explore file hierarchies with a tree-like view", output
     assert_match version.to_s, shell_output("#{bin}/broot --version")
+
+    (testpath/"conf.hjson").write "enable_kitty_keyboard: false\n"
+    (testpath/"test.txt").write "Homebrew\n"
 
     require "pty"
     require "io/console"
-    PTY.spawn(bin/"broot", "-c", ":print_tree", "--color", "no", "--outcmd", testpath/"output.txt") do |r, w, pid|
+    PTY.spawn(bin/"broot", "--conf", testpath/"conf.hjson", "-c", ":print_tree", "--color", "no") do |r, _w, pid|
       r.winsize = [20, 80] # broot dependency terminal requires width > 2
-      w.write "n\r\n"
       output = ""
       begin
         r.each { |line| output += line }
       rescue Errno::EIO
         # GNU/Linux raises EIO when read is done on closed pty
       end
-      assert_match "New Configuration files written in", output
+      assert_match "test.txt", output
       assert_predicate Process::Status.wait(pid), :success?
     end
   end

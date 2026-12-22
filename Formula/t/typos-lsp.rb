@@ -1,8 +1,8 @@
 class TyposLsp < Formula
   desc "Language Server for typos-cli"
   homepage "https://github.com/tekumara/typos-lsp"
-  url "https://github.com/tekumara/typos-lsp/archive/refs/tags/v0.1.56.tar.gz"
-  sha256 "e23730dd4e34788274da702e1a59b7a2cc7df76c75e90eead37bec5eea3d0cbb"
+  url "https://github.com/tekumara/typos-lsp/archive/refs/tags/v0.1.59.tar.gz"
+  sha256 "6fd3b5d3a5bdc099280827e2a9a43ac0bd979f6bd1308e663b8a5a57ba8d1e16"
   license "MIT"
 
   livecheck do
@@ -11,14 +11,21 @@ class TyposLsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ab5ae5ef508a5c37514509930fcc20e42ec26d17c14269533a96340f9b010c4b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e302900a9bcba810fbab688bd96c5954115dba19ff01df62f291fd31d149ea6f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f3f7864a66498ac99a179d6a11fd261d88b5018483ece2804d4e7ed4fbda2c8a"
-    sha256 cellar: :any,                 arm64_linux:   "a229f6a7e6a8d20acbf9b7e1a2224fe340b5dd1553d1c12ebca5e3f123804efd"
-    sha256 cellar: :any,                 x86_64_linux:  "9d636f6282b04d20c860ba996e254147a3b7d4c4debb57a4bd884b9ac0fc0df0"
+    manifest_sha256 "75b570dd06a65ada2731577774840bf77653c9bb015f52e37933f8e3f9c5323d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c57021aeb34a87ded3bf7383532db140d790a4245af7b509592a607738dd14eb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "78bb2a95d28e1c520a15a119965124652706b1b4957a3086597cbeae39322da1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6dfc16f7e9c628ffc02053720b59f8a8fcf82055c1e7bf1360aa5d84c8621261"
+    sha256 cellar: :any,                 arm64_linux:       "3e2978141b703dd51904207f8f48cad91f49005a4aa2a4d5ce8a556206d86ece"
+    sha256 cellar: :any,                 x86_64_linux:      "47ba05b22cc584ae3057e936bf923519b7c954814d7b3e630bb658a0a30a00c6"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/typos-lsp")

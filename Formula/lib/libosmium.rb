@@ -4,8 +4,10 @@ class Libosmium < Formula
   url "https://github.com/osmcode/libosmium/archive/refs/tags/v2.23.1.tar.gz"
   sha256 "eb47d8163396c73870dbf27819dcadda0c56f0191935c4f8659d1e61b261552f"
   license "BSL-1.0"
+  compatibility_version 1
 
   bottle do
+    manifest_sha256 "92a768399e30c2fa9d0b7feff0812e144b12b798b2529e3f1bd4db19ef4c2e2a"
     sha256 cellar: :any_skip_relocation, all: "fd58fa48dfc0c19e696e717b13215cc2bf965667f018b708e6f2264f1fc4f1c0"
   end
 
@@ -20,6 +22,8 @@ class Libosmium < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

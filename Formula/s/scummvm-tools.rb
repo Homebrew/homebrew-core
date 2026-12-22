@@ -4,7 +4,7 @@ class ScummvmTools < Formula
   url "https://downloads.scummvm.org/frs/scummvm-tools/2.9.0/scummvm-tools-2.9.0.tar.xz"
   sha256 "1b4bbd7a7ccf4584bfc2c0142b7c1b4e5db97c39d8d214757c72d50e0905b71d"
   license "GPL-3.0-or-later"
-  revision 9
+  revision 11
   head "https://github.com/scummvm/scummvm-tools.git", branch: "master"
 
   livecheck do
@@ -13,12 +13,12 @@ class ScummvmTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "50d8ffe794a9964152bdea3d644cdb767ce3079188e19f0de9a3b1c24421c6e4"
-    sha256 cellar: :any, arm64_sequoia: "e853d26598617e90007df486edca6e605807d7f6907521824e4511ed12a6c9e4"
-    sha256 cellar: :any, arm64_sonoma:  "4a639a517509d37e91bda0648e602e1d84a5b3fd0a617d1a1779cf419ac96866"
-    sha256 cellar: :any, sonoma:        "b798c2ab29611357294932f855b796752fdaa35e38e1a6022e302ab55e0c994b"
-    sha256 cellar: :any, arm64_linux:   "b91848b334c016d83a1448a91222a77771684eaa41aa6c085739009d3b8f1ad7"
-    sha256 cellar: :any, x86_64_linux:  "1c1103f04abccbaad16ae1b72bb2460fa4594ca5fc1400d123026ff3959d35b5"
+    manifest_sha256 "66c9db2eb41d13af4e9627b5a20734740d182d687d3f613c4cb9c92279c3ff0a"
+    sha256 cellar: :any, arm64_golden_gate: "998b5331b64485e40b2f92ca9a6a156179572f2df13ee28679439e419e437e99"
+    sha256 cellar: :any, arm64_tahoe:       "8bdee5ce284a78f3a7191b19b3b50a8e2dda3f19f7325e71a0d1c910dd8a3771"
+    sha256 cellar: :any, arm64_sequoia:     "178495baaf61c9cefa64cb9ee4d96a6096b335558b5b61902b1e8abc8b657450"
+    sha256 cellar: :any, arm64_linux:       "e76f4ed4b0bc38513ad9a3b8f8b6bc5982773c08cdd11b46bb525f31f85d8a15"
+    sha256 cellar: :any, x86_64_linux:      "6cba0154e97d266a30b14af935a0841d38de82c124ba16216fb4eabb12386b43"
   end
 
   depends_on "boost"
@@ -34,12 +34,13 @@ class ScummvmTools < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # configure will happily carry on even if it can't find wxwidgets,
     # so let's make sure the install method keeps working even when
     # the wxwidgets dependency version changes
-    wxwidgets = deps.find { |dep| dep.name.match?(/^wxwidgets(@\d+(\.\d+)?)?$/) }
-                    .to_formula
+    wxwidgets = dep("wxwidgets").to_formula
 
     # The configure script needs a little help finding our wx-config
     wxconfig = "wx-config-#{wxwidgets.version.major_minor}"

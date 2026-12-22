@@ -8,11 +8,25 @@ class Auditwheel < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "65da5fbaead988dfbcc6e68330356ab7ccdee99d3d8cf6960cf03932a836a7f8"
+    rebuild 1
+    manifest_sha256 "d3a44597e257dfc5facd97a18ef1340e5126185f54fb7c8e63a144162ebbe002"
+    sha256 cellar: :any_skip_relocation, all: "67943d7c0e4ac5fefeb877bf5c64c73c76fae624084cb202ad8b35d58a8317a8"
   end
 
   depends_on :linux
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  resource "cffi", :test do
+    on_arm do
+      url "https://files.pythonhosted.org/packages/5f/e4/fb8b3dd8dc0e98edf1135ff067ae070bb32ef9d509d6cb0f538cd6f7483f/cffi-1.17.1-cp313-cp313-musllinux_1_1_aarch64.whl"
+      sha256 "3edc8d958eb099c634dace3c7e16560ae474aa3803a5df240542b305d14e14ed"
+    end
+
+    on_intel do
+      url "https://files.pythonhosted.org/packages/f1/47/d7145bf2dc04684935d57d67dff9d6d795b2ba2796806bb109864be3a151/cffi-1.17.1-cp313-cp313-musllinux_1_1_x86_64.whl"
+      sha256 "72e72408cad3d5419375fc87d289076ee319835bdfa2caad331e377589aebba9"
+    end
+  end
 
   resource "packaging" do
     url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
@@ -24,6 +38,8 @@ class Auditwheel < Formula
     sha256 "660d82dcbeb8e83d1702bd97f223f761625da06111c0cc988eac6b8ab0c1b61f"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
@@ -32,22 +48,14 @@ class Auditwheel < Formula
     assert_match version.to_s, shell_output("#{bin}/auditwheel -V")
 
     if Hardware::CPU.intel?
-      resource "homebrew-test-wheel" do
-        url "https://files.pythonhosted.org/packages/f1/47/d7145bf2dc04684935d57d67dff9d6d795b2ba2796806bb109864be3a151/cffi-1.17.1-cp313-cp313-musllinux_1_1_x86_64.whl"
-        sha256 "72e72408cad3d5419375fc87d289076ee319835bdfa2caad331e377589aebba9"
-      end
       platform_tag = "musllinux_1_2_x86_64"
       wheel_file = "cffi-1.17.1-cp313-cp313-musllinux_1_1_x86_64.whl"
     else
-      resource "homebrew-test-wheel" do
-        url "https://files.pythonhosted.org/packages/5f/e4/fb8b3dd8dc0e98edf1135ff067ae070bb32ef9d509d6cb0f538cd6f7483f/cffi-1.17.1-cp313-cp313-musllinux_1_1_aarch64.whl"
-        sha256 "3edc8d958eb099c634dace3c7e16560ae474aa3803a5df240542b305d14e14ed"
-      end
       platform_tag = "musllinux_1_2_aarch64"
       wheel_file = "cffi-1.17.1-cp313-cp313-musllinux_1_1_aarch64.whl"
     end
 
-    resource("homebrew-test-wheel").stage testpath
+    resource("cffi").stage testpath
 
     output = shell_output("#{bin}/auditwheel show #{wheel_file}")
     assert_match "is consistent with\nthe following platform tag: \"#{platform_tag}\"", output

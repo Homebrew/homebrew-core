@@ -6,6 +6,7 @@ class GradleAT7 < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "40d21a028801f591a3f20a55dd454effe4bc8a6d092f95f3c413c2573da1407e"
     sha256 cellar: :any_skip_relocation, all: "d65eb2a55c0be7b144b661bea1d9f3df08d67eb0aa7a033c3088a58272b7b2db"
   end
 
@@ -18,6 +19,8 @@ class GradleAT7 < Formula
 
   # TODO: Check if support for running on Java 20 is backported to Gradle 7.x.
   depends_on "openjdk@17"
+
+  allow_network_access! [:build, :test]
 
   def install
     rm(Dir["bin/*.bat"])

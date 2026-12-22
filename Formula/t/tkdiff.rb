@@ -13,6 +13,7 @@ class Tkdiff < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "3e7287b986200aaaa5d392d036f41f00f2db0b6208ef3f8c1d6a19bb72e6c0e1"
     sha256 cellar: :any_skip_relocation, all: "0d252a16273fc3118cb657242250606329c9076ea30a20ba5ecbffd2b7d304d5"
   end
 
@@ -22,27 +23,27 @@ class Tkdiff < Formula
     depends_on "xorg-server" => :test
   end
 
+  deny_network_access!
+
   def install
     bin.install "tkdiff"
   end
 
   test do
-    cmd = "#{bin}/tkdiff --help"
+    tkdiff = bin/"tkdiff"
+    assert_path_exists tkdiff
+    return if OS.mac? # unable to run tkdiff in macOS sandbox
 
-    pid = nil
-    if OS.linux?
-      IO.pipe do |read_io, write_io|
-        pid = spawn(Formula["xorg-server"].bin/"Xvfb", "-displayfd", write_io.fileno.to_s, write_io => write_io)
-        write_io.close
-        ENV["DISPLAY"] = ":#{read_io.read.strip}"
+    IO.pipe do |read_io, write_io|
+      pid = spawn(formula_opt_bin("xorg-server")/"Xvfb", "-displayfd", write_io.fileno.to_s, write_io => write_io)
+      write_io.close
+      ENV["DISPLAY"] = ":#{read_io.read.strip}"
+      assert_match "tkdiff FSPEC1 FSPEC2", shell_output("#{tkdiff} --help")
+    ensure
+      if pid
+        Process.kill "TERM", pid
+        Process.wait pid
       end
-    end
-
-    assert_match "tkdiff FSPEC1 FSPEC2", shell_output(cmd)
-  ensure
-    if pid
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

@@ -4,7 +4,7 @@ class Acl2 < Formula
   url "https://github.com/acl2/acl2/archive/refs/tags/8.7.tar.gz"
   sha256 "d6013c22e190cbd702870d296b5370a068c14625bf7f9d305d2d87292b594d52"
   license "BSD-3-Clause"
-  revision 6
+  revision 9
 
   livecheck do
     url :stable
@@ -12,10 +12,11 @@ class Acl2 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "78143826f951f09570c6322c57a1e050ecab473f06669a29ee454079575a09c2"
-    sha256 arm64_sequoia: "5d6cb354d886b5485c15ee1f846ea047854fbfe92791382f209c8db812fe906a"
-    sha256 arm64_sonoma:  "6415333e59af5e96233aea4ecb4c83192353acae63902ae93d2bb65991dc1272"
-    sha256 x86_64_linux:  "75dcfc87206f0977870b59e285aae2d96a5d52d0cba2c0b525fb70874d3ce72b"
+    manifest_sha256 "801a92ca29084c63b830bf137fe84a064e8df00004b00e5aad41b9032c7d4d0b"
+    sha256 arm64_golden_gate: "38180a53ffe7e4be712db068f4a9461c3cc4a4b16edccafbbe589d55e624143e"
+    sha256 arm64_tahoe:       "81327a6bac010d64159b357a7607b30d045457c7322f8658dd9c8212beaf0d1c"
+    sha256 arm64_sequoia:     "fd403d0ee6ee908710e1d5f559ae6adae53124e30a16e58d554fb13cf9dedc4c"
+    sha256 x86_64_linux:      "c29286af59fd02784fdc8acf6ab28e618de3b712567fe7e8d8b827b66bb37841"
   end
 
   depends_on "sbcl"
@@ -24,6 +25,8 @@ class Acl2 < Formula
     # ACL2 rejects a Lisp that doesn't error on floating-point overflow
     depends_on arch: :x86_64
   end
+
+  deny_network_access!
 
   def install
     # Remove prebuilt binaries
@@ -44,8 +47,7 @@ class Acl2 < Formula
   end
 
   test do
-    (testpath/"simple.lisp").write "(+ 2 2)"
-    output = shell_output("#{bin}/acl2 < #{testpath}/simple.lisp | grep 'ACL2 !>'")
-    assert_equal "ACL2 !>4\nACL2 !>Bye.", output.strip
+    output = pipe_output(bin/"acl2", "(+ 2 2)", 0)
+    assert_match "ACL2 !>4\nACL2 !>Bye.", output.strip
   end
 end

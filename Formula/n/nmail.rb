@@ -1,24 +1,24 @@
 class Nmail < Formula
   desc "Terminal-based email client for Linux and macOS"
   homepage "https://github.com/d99kris/nmail"
-  url "https://github.com/d99kris/nmail/archive/refs/tags/v5.15.8.tar.gz"
-  sha256 "51f763e310c5f4467a17a926a0e3b8b2eaeb166af888b3f0277c46b2961d56e8"
+  url "https://github.com/d99kris/nmail/archive/refs/tags/v5.18.25.tar.gz"
+  sha256 "178b9fbc134778fb233871d79a2e4891437a8cb9ba902b309b534e5e57d16b9b"
   license "MIT"
   head "https://github.com/d99kris/nmail.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d03f95813a44d8d10823aa7658a3a317dafa3090c72265823b9222a7e55ab0e2"
-    sha256 cellar: :any, arm64_sequoia: "743f40ad3da2dabbeb12cf886b5d421a40777c31d4fd9c0b997bef713d21c472"
-    sha256 cellar: :any, arm64_sonoma:  "63a7aac49b893b99575e345a09092f24c3e3b86c40314323b96b2c89bde25cbd"
-    sha256 cellar: :any, sonoma:        "430855416092be503b0c30718d3c23dd2545986a8cc489d72611d8cd3badcf0e"
-    sha256 cellar: :any, arm64_linux:   "ebc0469ab79db456e1ef77c67a5a5c742a1b36cfa4b90ff8f2eab28b1c5d6967"
-    sha256 cellar: :any, x86_64_linux:  "b46e3c70199307c937a6c0723a42bc98def0096a8acbea769652247870f5545f"
+    manifest_sha256 "220b44ff491dccbbaf0b479fdb3b0b5f2a8fe2f1883e97695be233c7293c2b32"
+    sha256 cellar: :any, arm64_golden_gate: "ce978cdc424db1ac1f1e3a6cf80c247b8b39b96d8987c676bda83767229dbdba"
+    sha256 cellar: :any, arm64_tahoe:       "e3467b918386a7ef759fe6674a315399f8a2314da4c2c4699021a97f6fef608b"
+    sha256 cellar: :any, arm64_sequoia:     "d545e262cf1ac2b04a5aa1733e98db666157d59ca97bbd5f0edb82ae162f4979"
+    sha256 cellar: :any, arm64_linux:       "ac7641af00f8ca42d8d024b2b96c7fce61c32dfa17e04e5d8f45ae30fc701f39"
+    sha256 cellar: :any, x86_64_linux:      "eff3aa22aaf50253237d9684a7d34c15a3becd4fd26bab04aaaf565eb43512bb"
   end
 
   depends_on "cmake" => :build
   depends_on "libmagic"
   depends_on "ncurses"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "xapian"
 
   uses_from_macos "curl"
@@ -30,6 +30,8 @@ class Nmail < Formula
     depends_on "util-linux" # for libuuid
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = []

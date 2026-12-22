@@ -1,23 +1,29 @@
 class CargoInstruments < Formula
   desc "Easily generate Instruments traces for your rust crate"
   homepage "https://github.com/cmyr/cargo-instruments"
-  url "https://github.com/cmyr/cargo-instruments/archive/refs/tags/v0.4.17.tar.gz"
-  sha256 "51b9bb614642e5de30a8757de8bad988d63e2064c7eb5fa5a9fadadc22f35c06"
+  url "https://github.com/cmyr/cargo-instruments/archive/refs/tags/v0.4.18.tar.gz"
+  sha256 "54be64e0439b3e49a37d0423dd04864c720db9b37ad98d57c6d1569bb817088c"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "abe5a19dc7b3551007122f352de254d4ce544dc2dba35bb6efd2a6e6051325bd"
-    sha256 cellar: :any, arm64_sequoia: "6aa01e9cffc3f4f6c0fa611bbd58f69b4732e09a24a075388e8834242f935c05"
-    sha256 cellar: :any, arm64_sonoma:  "9f110ad87270e265ab8fd9590af3e28429a2b76e007b43808381e1b5175a0af1"
-    sha256 cellar: :any, sonoma:        "9e719583cf14cd5633e929007380abc8601e23d957ccd2022bfe8ba71ddf05d1"
+    manifest_sha256 "568c1188731605904238ff9311628c2554e1f1886682654a7c6ccb2c615f4643"
+    sha256 cellar: :any, arm64_golden_gate: "79db7adb9b9f2e2f82d44e2e4cb09c40c769a69a9af1c3e7380692f54575333e"
+    sha256 cellar: :any, arm64_tahoe:       "cd29b16b05a30a7b6a892cb6c61c3d9532d3a5e84eabf8888afcbefe9c1d687a"
+    sha256 cellar: :any, arm64_sequoia:     "1d62781aec700d7d31a55689f7274f0c994e2f1b606e3f52daa802574a93e55e"
   end
 
   depends_on "rust" => :build
   depends_on :macos
   depends_on "openssl@4"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", "--locked"
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     system "cargo", "install", *std_cargo_args
   end
 

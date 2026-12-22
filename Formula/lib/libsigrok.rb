@@ -4,6 +4,7 @@ class Libsigrok < Formula
   # fw-fx2lafw is GPL-2.0-or-later and LGPL-2.1-or-later"
   license all_of: ["GPL-3.0-or-later", "GPL-2.0-or-later", "LGPL-2.1-or-later"]
   revision 5
+  compatibility_version 1
 
   stable do
     url "https://sigrok.org/download/source/libsigrok/libsigrok-0.5.2.tar.gz"
@@ -48,13 +49,13 @@ class Libsigrok < Formula
   end
 
   bottle do
-    rebuild 4
-    sha256                               arm64_tahoe:   "6c226511f47960806234805a61c081be4951ac579cb9492c61940f92360b1b81"
-    sha256                               arm64_sequoia: "ae00fe2035dcc37cd642d351aae8f1e5670196abe63a5b618fb2e11cea120623"
-    sha256                               arm64_sonoma:  "b736c6afd2d3db63696355aa02b613237dacf115b626f384e2a97e9688990ae9"
-    sha256                               sonoma:        "9be55acc242d543e4f1d853e1d58df3f9c05840bdb3e959649c9e36a8d0194ea"
-    sha256                               arm64_linux:   "e8ee1b325f73075f927dff66d9d02c419273fb98f00084485fbabc6fa05edb1d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "28e1eeccbe1471973305c0c57cdf01e454623fdee93b47ec0a7567ac10fca17b"
+    rebuild 6
+    manifest_sha256 "dae85b04b1167f1314bd559a238ed1b96847a431953a509b2995daf05e8573e7"
+    sha256               arm64_golden_gate: "009b89ccb79ec3cf829d13817aed5138ed4243552533bb0bc123644442dbf6ea"
+    sha256               arm64_tahoe:       "bcfaaca5249efd3400a5611b2cae07f80e1c179dcde274b1d3bd4e34779c13d6"
+    sha256               arm64_sequoia:     "3953ff1611f9d1f60b6d574ce945ba34f8df60844fcc70b7ee0c967dc881fc0c"
+    sha256               arm64_linux:       "c1360cf48bca514c59fb64ce1d284e8cd890083e4575088a43d9f6e534bea74b"
+    sha256 cellar: :any, x86_64_linux:      "e581eb13731c5111ace2d99e4bf5513dae33ffb409abc1f15762868fca1a2e95"
   end
 
   head do
@@ -87,15 +88,19 @@ class Libsigrok < Formula
   depends_on "libzip"
   depends_on "numpy"
   depends_on "pygobject3"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   on_macos do
     depends_on "gettext"
     depends_on "libsigc++@2"
   end
 
-  # Fix for swig 4.4 changing the return type of %init
+  # Fix for swig 4.4 changing the return type of %init and a backport of
+  # https://github.com/sigrokproject/libsigrok/pull/303 for swig 4.5 dropping
+  # the Python 2 integer API macros
   patch :DATA
+
+  deny_network_access!
 
   def install
     resource("fw-fx2lafw").stage do
@@ -164,9 +169,54 @@ class Libsigrok < Formula
 end
 
 __END__
-diff --git a/bindings/python/sigrok/core/classes.i b/bindings/python/sigrok/core/classes.i
 --- a/bindings/python/sigrok/core/classes.i
 +++ b/bindings/python/sigrok/core/classes.i
-@@ -85,1 +85,1 @@ typedef guint pyg_flags_type;
+@@ -85,7 +85,7 @@
+     if (!GLib) {
+         fprintf(stderr, "Import of gi.repository.GLib failed.\n");
+ #if PY_VERSION_HEX >= 0x03000000
 -        return nullptr;
 +        return 0;
+ #else
+         return;
+ #endif
+@@ -325,8 +325,6 @@
+ {
+     enum sr_datatype type = (enum sr_datatype) key->data_type()->id();
+ 
+-    if (type == SR_T_UINT64 && PyInt_Check(input))
+-        return Glib::Variant<guint64>::create(PyInt_AsLong(input));
+     if (type == SR_T_UINT64 && PyLong_Check(input))
+         return Glib::Variant<guint64>::create(PyLong_AsLong(input));
+     else if (type == SR_T_STRING && string_check(input))
+@@ -335,8 +333,8 @@
+         return Glib::Variant<bool>::create(input == Py_True);
+     else if (type == SR_T_FLOAT && PyFloat_Check(input))
+         return Glib::Variant<double>::create(PyFloat_AsDouble(input));
+-    else if (type == SR_T_INT32 && PyInt_Check(input))
+-        return Glib::Variant<gint32>::create(PyInt_AsLong(input));
++    else if (type == SR_T_INT32 && PyLong_Check(input))
++        return Glib::Variant<gint32>::create(PyLong_AsLong(input));
+     else
+         throw sigrok::Error(SR_ERR_ARG);
+ }
+@@ -347,8 +345,6 @@
+ {
+     GVariantType *type = option->default_value().get_type().gobj();
+ 
+-    if (type == G_VARIANT_TYPE_UINT64 && PyInt_Check(input))
+-        return Glib::Variant<guint64>::create(PyInt_AsLong(input));
+     if (type == G_VARIANT_TYPE_UINT64 && PyLong_Check(input))
+         return Glib::Variant<guint64>::create(PyLong_AsLong(input));
+     else if (type == G_VARIANT_TYPE_STRING && string_check(input))
+@@ -357,8 +353,8 @@
+         return Glib::Variant<bool>::create(input == Py_True);
+     else if (type == G_VARIANT_TYPE_DOUBLE && PyFloat_Check(input))
+         return Glib::Variant<double>::create(PyFloat_AsDouble(input));
+-    else if (type == G_VARIANT_TYPE_INT32 && PyInt_Check(input))
+-        return Glib::Variant<gint32>::create(PyInt_AsLong(input));
++    else if (type == G_VARIANT_TYPE_INT32 && PyLong_Check(input))
++        return Glib::Variant<gint32>::create(PyLong_AsLong(input));
+     else
+         throw sigrok::Error(SR_ERR_ARG);
+ }

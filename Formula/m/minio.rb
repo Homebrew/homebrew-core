@@ -17,18 +17,26 @@ class Minio < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f399aa93691336acf3ef6f79c08f97f2d43784ecf14d1f535c77bd3813082ee1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "70f9defde59619293b7a906256a5ae47901e138fa3d34e56f37254041adee9ef"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f8e0395a3145bc094c61b7da79df655d708d9c610b8aec82d765fdeca940d6cd"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4fee9c7ff052812ef350126d9c1d7861072119ac4f3443025260c42ef53234fc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c4097405967ef5849556ed9d301a74545d53a725bd64fe8617dc5d3f039f4f77"
-    sha256 cellar: :any,                 x86_64_linux:  "a36e522f309bb9a9c4487133ccab4c1b8c62b1f31f5afb177f090ea3e3eb78e5"
+    manifest_sha256 "1e0ff188a028416dd4fce851b06d9373a01571fa82bd68359ff3013313d193ce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dca65714c5b06ca35154a93e9182f3e145e270019ddd8a59267e65c9b2f49458"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f399aa93691336acf3ef6f79c08f97f2d43784ecf14d1f535c77bd3813082ee1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70f9defde59619293b7a906256a5ae47901e138fa3d34e56f37254041adee9ef"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "f8e0395a3145bc094c61b7da79df655d708d9c610b8aec82d765fdeca940d6cd"
+    sha256 cellar: :any_skip_relocation, sonoma:            "4fee9c7ff052812ef350126d9c1d7861072119ac4f3443025260c42ef53234fc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4097405967ef5849556ed9d301a74545d53a725bd64fe8617dc5d3f039f4f77"
+    sha256 cellar: :any,                 x86_64_linux:      "a36e522f309bb9a9c4487133ccab4c1b8c62b1f31f5afb177f090ea3e3eb78e5"
   end
 
   deprecate! date: "2026-02-17", because: :repo_archived
   disable! date: "2027-02-17", because: :repo_archived
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     if build.head?

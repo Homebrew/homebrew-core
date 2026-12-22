@@ -1,8 +1,8 @@
 class Vuls < Formula
   desc "Agentless Vulnerability Scanner for Linux/FreeBSD"
   homepage "https://vuls.io/"
-  url "https://github.com/future-architect/vuls/archive/refs/tags/v0.40.1.tar.gz"
-  sha256 "d2ff0468632b582aab434ee051c057c44fb0878ad9a7ad3ed980b6d4f2940de0"
+  url "https://github.com/future-architect/vuls/archive/refs/tags/v0.43.0.tar.gz"
+  sha256 "966ec35edde6c2b854013af2fc861c144e29460632a2b94718ade642e803c0bf"
   license "GPL-3.0-only"
   head "https://github.com/future-architect/vuls.git", branch: "master"
 
@@ -12,21 +12,23 @@ class Vuls < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "288b2fdd583b429604539a0a0fe54e460a1e388ee8895eec329994853ca6ec7a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "288b2fdd583b429604539a0a0fe54e460a1e388ee8895eec329994853ca6ec7a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "288b2fdd583b429604539a0a0fe54e460a1e388ee8895eec329994853ca6ec7a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "65b3d1fdddc4a2156c9f549ff0a85c623cc1c63d2672ba9393b2c8ce2d81144b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "15075240cce58136758fdfc9682c696b84626d4f4902d98a3679fff7e6a55352"
-    sha256 cellar: :any,                 x86_64_linux:  "bfc81776e8cbaf72f3b5035e44947d66469b11b1f1b68467165c6b00fba52aa9"
+    manifest_sha256 "19e6d0db13743a26710ae94610a2e52e20bebbc6be9087148824878fcf6ac1fb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "09e7834ab3ae9d0fa80652eacc6b97765ab50570f5ffae9d501d6ca3ddf7ecff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "09e7834ab3ae9d0fa80652eacc6b97765ab50570f5ffae9d501d6ca3ddf7ecff"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "09e7834ab3ae9d0fa80652eacc6b97765ab50570f5ffae9d501d6ca3ddf7ecff"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3a7651cfb5fcb75d89eb8e281f8e45f4d3ac6da4ee08d19570b8731dfc115324"
+    sha256 cellar: :any,                 x86_64_linux:      "a378f0f645c3ec7f9cc2f7a02800c31dbddb56bddc407f3f7bebe726ef1135d1"
   end
 
-  # TODO: unpin go@1.26 when vuls (and trivy) support go 1.27
-  # ref: https://github.com/aquasecurity/trivy/pull/11127
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
-    ENV["GOEXPERIMENT"] = "jsonv2"
-
     ldflags = %W[
       -X github.com/future-architect/vuls/config.Version=#{version}
       -X github.com/future-architect/vuls/config.Revision=#{tap.user}

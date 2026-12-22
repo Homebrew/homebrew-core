@@ -1,8 +1,8 @@
 class JfrogCli < Formula
   desc "Command-line interface for JFrog products"
   homepage "https://docs.jfrog.com/integrations/docs/jfrog-cli"
-  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.123.0.tar.gz"
-  sha256 "0afcb3a7813cae6d4aebf89430440f55f333fcb288b18f57fcd04cb2e6934fd9"
+  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.138.1.tar.gz"
+  sha256 "ecd4cb20a69a5408d04b0bd98acfd8fba325fd9cf1104a79f009847de6734bc5"
   license "Apache-2.0"
   head "https://github.com/jfrog/jfrog-cli.git", branch: "master"
 
@@ -15,14 +15,21 @@ class JfrogCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "db0e447a361aa234060d81b78f0fe2b0024212da19716bff5b933a40f9ec72b7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "db0e447a361aa234060d81b78f0fe2b0024212da19716bff5b933a40f9ec72b7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "db0e447a361aa234060d81b78f0fe2b0024212da19716bff5b933a40f9ec72b7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1f20ffb0de4708fad05aa5177d18984c505628a30126298547a4d0b7451a9d93"
-    sha256 cellar: :any,                 x86_64_linux:  "c8328b775b19f238c8fb7cce1d8a3deeeaafc98710d8f453186c07a6c6217ca8"
+    manifest_sha256 "13f4c56c1cace3e7bbed9bc66615c372dd747494041fda637d556f0d56587ec9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a142515a8ac2ee450ae67d53fcd41974602ba4de507c42b69a8be0fdf7f6e345"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a142515a8ac2ee450ae67d53fcd41974602ba4de507c42b69a8be0fdf7f6e345"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a142515a8ac2ee450ae67d53fcd41974602ba4de507c42b69a8be0fdf7f6e345"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c70a167ed740e140e2b3ab7baa8d5521d600674f55f1828d61752911d53aa2d6"
+    sha256 cellar: :any,                 x86_64_linux:      "38a74746b5258560b1886a8c15d5b19164a4fe04ee4ece91f7d7725990c4c3d8"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(output: bin/"jf")

@@ -1,16 +1,16 @@
 class Qttools < Formula
   desc "Facilitate the design, development, testing and deployment of applications"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qttools-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qttools-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qttools-everywhere-src-6.11.2.tar.xz"
-  sha256 "9ea75af35c512f7e09e61c8c3af3997f13b4d43bb099cf43fcec470126b4041e"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qttools-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qttools-everywhere-src-6.12.1.tar.xz"
+  sha256 "0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } },
     "BSD-3-Clause", # *.cmake
     "BSL-1.0", # bundled catch2
   ]
+  compatibility_version 2
   head "https://code.qt.io/qt/qttools.git", branch: "dev"
 
   livecheck do
@@ -18,11 +18,12 @@ class Qttools < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "66c37228f5f5ba71e26506035333923f608584b87c4cfcf691f5b552d8de32c3"
-    sha256 cellar: :any, arm64_sequoia: "78b0f29ca849e22ff8dd14e28ac978e1cc9beb4824051497e408d66bc4a83c74"
-    sha256 cellar: :any, arm64_sonoma:  "16d7aab73a91061c0e4429110992cb0ebd3b10caefa524311f966f4305e789bb"
-    sha256 cellar: :any, arm64_linux:   "823d09fdb9907482ced3af13d2c978cdfdb67d6ca9ba4b0e9166ae99f754f05c"
-    sha256 cellar: :any, x86_64_linux:  "86085d619081adc79b7b2f91e8ca2d1ef4a018cc041411f34884253aaa8609eb"
+    manifest_sha256 "6908f13ad089e498781bae099a000cae18a55f839ccfdcc3d8bd326203454484"
+    sha256 cellar: :any, arm64_golden_gate: "96b5153572e587d9955dd95747bcbf9a0b128b001d2e54b0aa82294ace399fa5"
+    sha256 cellar: :any, arm64_tahoe:       "bca9b2a7c13603d4d1bddaa7dc55e1434623e3288133dcb1082ec0289df27299"
+    sha256 cellar: :any, arm64_sequoia:     "d2365946dff985660a0a2648f71b8a2f0589bfd905858186eaf9c2c78af9c87e"
+    sha256 cellar: :any, arm64_linux:       "bc91dd337b8aab6dce68b0c2a189db1efa7aa99172ba6f52fd2fca8f33110cf6"
+    sha256 cellar: :any, x86_64_linux:      "f8e84a04244854b73a0f722a5b429bda060f5adfaa99ee2bdd31d4cf4b753f1e"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -40,12 +41,7 @@ class Qttools < Formula
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
 
-  # Backport qlitehtml's litehtml 0.10 support, which qttools has not pulled into its submodule yet.
-  patch do
-    file "Patches/qttools/litehtml-0.10.patch"
-    type :backport
-    resolves "https://code.qt.io/cgit/playground/qlitehtml.git/commit/?id=1f56cfe0a8e9a8a99072e0d325632bd8dc0e20d3"
-  end
+  deny_network_access!
 
   def install
     rm_r("src/assistant/qlitehtml/src/3rdparty/litehtml")

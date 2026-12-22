@@ -1,32 +1,18 @@
 class Flex < Formula
   desc "Fast Lexical Analyzer, generates Scanners (tokenizers)"
   homepage "https://github.com/westes/flex"
+  url "https://github.com/westes/flex/releases/download/v2.7.24/flex-2.7.24.tar.gz"
+  sha256 "d680ebfea5d955693cc0a61076962cac547403d79c041208677c4a98ffee749b"
   license "BSD-2-Clause"
-  revision 2
-
-  stable do
-    url "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz"
-    sha256 "e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995"
-
-    # Fix -flat_namespace being used on Big Sur and later.
-    patch do
-      file "Patches/libtool/configure-big_sur.diff"
-    end
-  end
+  compatibility_version 2
 
   bottle do
-    sha256 arm64_tahoe:    "62ca8b8763bc2c97fe3ec02a4f55e410a6bf80ab26c291b0914313a82d004afe"
-    sha256 arm64_sequoia:  "e675e024d2d6f1946303689717a345257cbfc6ba52c20b34447a25b75ae995ff"
-    sha256 arm64_sonoma:   "0f7f1fc52a0326f07019c5e90dfc3dd728c69afaffc2e5a75154f132975e8b0b"
-    sha256 arm64_ventura:  "900f81d92ac336f0deac4e23141807b77cd15c57460c55ddfafa873d62447d0c"
-    sha256 arm64_monterey: "fba3fc3fe93abae2c8c436f0cf2fba194f6cf68e6938496937163c416fe6f402"
-    sha256 arm64_big_sur:  "ba78304da35f69526d386e1d1decca8818b155b4dda4f470d9393d23cf713e11"
-    sha256 sonoma:         "cebd471efdf0faed6d8fdc615c7637a99bef34e5a21d41f75317d0067ffcc293"
-    sha256 ventura:        "d4b974c982ab96f6d372d7e76b0a3965ae2afb084cb533a0abedc840979f78b9"
-    sha256 monterey:       "937f34d36419d74cb32ef93df71f5fad1638b2ec5290cb865840e1fcc95ac595"
-    sha256 big_sur:        "89ec2b04b1aab94297f490c60fe6ca2bcde7de9b7661482728b07931e635d21c"
-    sha256 arm64_linux:    "87601a69b6f78fbd8135aad3717263a9fc4469de7a34418bbffc8b035c8d4837"
-    sha256 x86_64_linux:   "b2bff056ad86d8a1cb1a08944867b5f60636ad4e7edca623810937330d87d8eb"
+    manifest_sha256 "807fcb4b63a648137c6ce02c32a3997e18944038d3a3d3da8378eb53ca913dd8"
+    sha256 cellar: :any, arm64_golden_gate: "dfedeafae99feaeac1340957246e559a9c6171deaa51aa9e39b9613d9f77fabd"
+    sha256 cellar: :any, arm64_tahoe:       "0ef6551eb0a10743274b560837d986dc0eac31d21744b31f8f32b46d970d8005"
+    sha256 cellar: :any, arm64_sequoia:     "ae25eb9af0593a13018f243bb5b39ca8fa9ba9171900d23ec703d40d139b493d"
+    sha256               arm64_linux:       "b6d38f1f1a87bcabbb4443cf84d64c13cd0d39a98ccca3a50f5a9abc1b0763c0"
+    sha256               x86_64_linux:      "e2d874a35276bbb1081ec8527bdfdfff229b3b2a0e508d07b1082536ef14133a"
   end
 
   head do
@@ -53,16 +39,14 @@ class Flex < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     if build.head?
       ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin"
 
       system "./autogen.sh"
     end
-
-    # Fix segmentation fault during install on Ubuntu 18.04 (caused by glibc 2.26+),
-    # remove with the next release
-    ENV.append "CPPFLAGS", "-D_GNU_SOURCE" if OS.linux?
 
     system "./configure", *std_configure_args,
                           "--disable-silent-rules",

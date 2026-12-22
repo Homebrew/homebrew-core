@@ -15,10 +15,13 @@ class BrewGem < Formula
   end
 
   bottle do
+    manifest_sha256 "84739b82ecf238bb02a42c94c19a6883c7cb34f7dda4a6000ea1901062756834"
     sha256 cellar: :any_skip_relocation, all: "a322402a45384a5775ae109821bc3d7b9123914696a9a42fe6d7ada9e7680f04"
   end
 
   uses_from_macos "ruby"
+
+  deny_network_access!
 
   def install
     lib.install Dir["lib/*"]

@@ -1,21 +1,27 @@
 class Typstyle < Formula
   desc "Beautiful and reliable typst code formatter"
   homepage "https://typstyle-rs.github.io/typstyle/"
-  url "https://github.com/typstyle-rs/typstyle/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "0f1b86584a0eb93b0cef374ddcc62508c46ee76cd8b5ede31414260d29a38f12"
+  url "https://github.com/typstyle-rs/typstyle/archive/refs/tags/v0.15.4.tar.gz"
+  sha256 "80a5e7f1042bdd6fd4c4979c34ade7ce547a6b25dbd97273291358b91f0d9b55"
   license "Apache-2.0"
   head "https://github.com/typstyle-rs/typstyle.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2d4814bc088ce3bfa9082ac35317abac0185d12e2860c1bc8fba4602efe74dc8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "073e5d7c82fefa4af929b9a6dc5cbf783b50ce6b02d899e520f61c088bdd3827"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "061559d040369bd47ca21334652e2018f9e94c6cdab35affa6a3177e2423f0c1"
-    sha256 cellar: :any_skip_relocation, sonoma:        "45afd09ffe3a4feca5afb2ceaebda6478cfab315ecd312c45716cfe72210d87b"
-    sha256 cellar: :any,                 arm64_linux:   "b219d37ebaa2197bae9ca416e9d1b1c0515913c13aaeb8cf2c6e68d78f2b1956"
-    sha256 cellar: :any,                 x86_64_linux:  "cd469bc2f94e0593f04a2b7c8595d701e4716b9ddc1e6a3e52c1b417bc4677d9"
+    manifest_sha256 "b5ad96cbab2ddcd355d460c0c6b49563eb952ad057b2ea43ad3a9f2ee8e8c55f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "34ba66b3235ddfe85513abed32c220b2c7a666a46f087293c5a075487a1be15f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f3dee09ecdcc7b3569581da275c71e34c15fc55abdce82c46ac2e77d20e4e74"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6172925461486e7e82665e3f46df78b4e5f8b636a2bbeeeaab4bf6a7c070e282"
+    sha256 cellar: :any,                 arm64_linux:       "1ec4e688644a758610c859336dc891dfb894fdc3bf1ffa80f7ccd67fccac764b"
+    sha256 cellar: :any,                 x86_64_linux:      "c385a01d87a71f678d3fa93a41c8fbf1e8f8da77a48e51c6eb97f03c171497ec"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/typstyle")

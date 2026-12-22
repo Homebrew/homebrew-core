@@ -1,8 +1,8 @@
 class Htslib < Formula
   desc "C library for high-throughput sequencing data formats"
   homepage "https://www.htslib.org/"
-  url "https://github.com/samtools/htslib/releases/download/1.24/htslib-1.24.tar.bz2"
-  sha256 "28a8de191381c7a97a35675ceac76fa1ea95e7b678d6a2e9d600a7874e4077de"
+  url "https://github.com/samtools/htslib/releases/download/1.25/htslib-1.25.tar.bz2"
+  sha256 "158c271e4e2986bb2dd11283b640edc10c56695b293df77a109ce99480303730"
   license all_of: ["MIT", "BSD-3-Clause"]
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Htslib < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5fbfbd1e6936abb951a1035f66be1b343bddd425e8ce5e330bad96827e30208d"
-    sha256 cellar: :any, arm64_sequoia: "557f5aff701fbb5d230be31d84000508e14bace991451776d7d91358f4c0121e"
-    sha256 cellar: :any, arm64_sonoma:  "f8b2b0f9f21febb627c79195f52f8dcca98aa53614f5268947e119599a34957c"
-    sha256 cellar: :any, sonoma:        "ef7eb37986f3a176eae80679018e6d2ac1b74a40f7cdf183308a6e8c0d6ee921"
-    sha256 cellar: :any, arm64_linux:   "e0eac6114c0301bd47d94fda21c2e9b95212f919987ca33a83db7f528a906755"
-    sha256 cellar: :any, x86_64_linux:  "f23d948a57a9dc4ef393ac5ef1c698897ffe49cf5f79aaf115e9353141993f47"
+    manifest_sha256 "b7bfe6a272fe9adf0217490bdda140ccedac5a6dc18e8c9df770c67acd26aeb7"
+    sha256 cellar: :any, arm64_golden_gate: "f6fffd5e60809ca366c36a88857cdbb5b08439096449e0d5f6183ae7f9a6e838"
+    sha256 cellar: :any, arm64_tahoe:       "82449dd9519fd1399fc3afbf4c6c71dbb554de80aae76a6472b743477d47cf9f"
+    sha256 cellar: :any, arm64_sequoia:     "93facfb91f1ea0426afc19bbac3c90a0f07f1f4e3dc5aba030f9656d8defe75f"
+    sha256 cellar: :any, arm64_linux:       "114bd0fa08392cbdc70b8605602b00c1b1960cea579776644b1cab4ecdebcd8d"
+    sha256 cellar: :any, x86_64_linux:      "b872122faad374b5469a29824bac6bd149b528a3edf6407ebd8ed2322df8ab9d"
   end
 
   depends_on "libdeflate"
@@ -27,9 +27,11 @@ class Htslib < Formula
   uses_from_macos "curl"
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--enable-libcurl", "--with-libdeflate", *std_configure_args

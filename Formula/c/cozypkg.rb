@@ -1,8 +1,8 @@
 class Cozypkg < Formula
   desc "CLI for managing Cozystack packages"
   homepage "https://cozystack.io"
-  url "https://github.com/cozystack/cozystack/archive/refs/tags/v1.6.3.tar.gz"
-  sha256 "0325fad3a856a52937a397befc7f5fbe32076db991f19cdc8cd656367728cc1c"
+  url "https://github.com/cozystack/cozystack/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "a0ad82ccddb3d5c748b06e25b1267d755f04640c0412d813ee7b46b9aba826cd"
   license "Apache-2.0"
   head "https://github.com/cozystack/cozystack.git", branch: "main"
 
@@ -12,14 +12,21 @@ class Cozypkg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f61129d70cd9b7d12437ec9d54d0a896eb399f219992ac1974e16f7a2dccb6c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "743590b7871d991c487734a9259e1eae794683e29c4b26adf50c5359735f7385"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3c41d7e630d3d34720f8a114b36c84abf2dce833050a60afa65de88398dddc3c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7c61f1da1a9b9978c9ff351cf0ae89e60fd4739949371a737b6b4c5d8b3367a8"
-    sha256 cellar: :any,                 x86_64_linux:  "e5a1d41f9950c6be51f3be3b4cdef0b9f252874e18199f7ee658957ccf426f4e"
+    manifest_sha256 "5778ba3fb6f8149591288ef51f53f91e20a5c61eef8f47a866e57e7cabf741f0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c89b36b40551f76a132ac0dabc08b6a2bfdcdfd56fa32126de0ca032e4e05fa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab206d405f7d8f0e40367aa02a33219a78f7d28448cf5734a23cae5f4455aa46"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b3a8ea89a48d85e17f0d3d8f2b89e420eae8a2ac210ffd61403725cefc7a86d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f1005449dbe8302d0e4ebff8cb210ede9d6a1c6da29e68cf60d02e3f934bd274"
+    sha256 cellar: :any,                 x86_64_linux:      "ef662ec19592f261cb1910be2ceb028708cd596560be2eddf3dc8e9e786cd4ae"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/cozystack/cozystack/cmd/cozypkg/cmd.Version=#{version}]

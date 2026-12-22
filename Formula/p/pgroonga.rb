@@ -1,8 +1,8 @@
 class Pgroonga < Formula
   desc "PostgreSQL plugin to use Groonga as index"
   homepage "https://pgroonga.github.io/"
-  url "https://packages.groonga.org/source/pgroonga/pgroonga-4.0.8.tar.gz"
-  sha256 "09509b7c23f29bcb00d8c769b222156a023ee7ddd896ee875b0a4acdcd657498"
+  url "https://packages.groonga.org/source/pgroonga/pgroonga-4.1.1.tar.gz"
+  sha256 "2cf255a8f8186138a44ea60d45a579aec1147a33b11785c2b77a186ebe443d91"
   license "PostgreSQL"
 
   livecheck do
@@ -11,25 +11,27 @@ class Pgroonga < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "be226018f10397f393fc94b08be1cb8aae94d4c0f03b09c05c4a559902bf3688"
-    sha256 cellar: :any, arm64_sequoia: "43782ac2bec73ec954972ab95473a9bfa9e68cfe146b3a118b1c016a4c4ae403"
-    sha256 cellar: :any, arm64_sonoma:  "f170aea63296b816880ef4dc7778d078a28fd4dd85ecf7c02aa26006436c92b6"
-    sha256 cellar: :any, sonoma:        "1a1d445f5cf62200b3b0a3051cba3d7a5297818f140d1024955a2d5a8f66427e"
-    sha256               arm64_linux:   "9eed0d181b97fe6efc875d6fb0b0cdbf649a8c41ad71f2b6feab6cc3975d7598"
-    sha256               x86_64_linux:  "9d37fa0c32b65e643908f80a037168d5f477a42fbfc622c543c55bb2a4ea1945"
+    manifest_sha256 "33ec5f929d6962397f8c4d6c484d0f7a8416b516f1c20a4f05406b60d1e5dcf4"
+    sha256 cellar: :any, arm64_golden_gate: "44ff8ec9f75573f0a8534be98307fa96ea67e56b3e9743979db1f562bc764ae4"
+    sha256 cellar: :any, arm64_tahoe:       "fb7c6daa04cc4bdf2e06c4be91031b0fdfe319ab65c18149c6469a09ec78e8eb"
+    sha256 cellar: :any, arm64_sequoia:     "e2ea5045755ed8cdbfb94823a56ea68f7d461e58549c21eff61708f4ee024c09"
+    sha256 cellar: :any, arm64_linux:       "aa4d61da2c3173921a6d970ff7393d66fb02eff4e5771460ef716d3dc8204b11"
+    sha256 cellar: :any, x86_64_linux:      "4d35cb182484c23691f0a3fcd65caf58fa72a4dd0680de7403cf7be042c0b071"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "postgresql@17" => [:build, :test]
   depends_on "postgresql@18" => [:build, :test]
+  depends_on "postgresql@19" => [:build, :test]
   depends_on "groonga"
   depends_on "msgpack"
   depends_on "xxhash"
 
+  deny_network_access!
+
   def postgresqls
-    deps.map(&:to_formula).sort_by(&:version).filter { |f| f.name.start_with?("postgresql@") }
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
 
   def install
@@ -42,8 +44,8 @@ class Pgroonga < Formula
           -Dtest=false
           --prefix=#{prefix}
           --bindir=#{bin}
-          --libdir=#{lib/postgresql.name}
-          --datadir=#{share/postgresql.name}
+          --libdir=#{lib}/#{postgresql.name}
+          --datadir=#{share}/#{postgresql.name}
           --buildtype=release
           --wrap-mode=nofallback
         ]
@@ -60,16 +62,16 @@ class Pgroonga < Formula
     postgresqls.each do |postgresql|
       pg_ctl = postgresql.opt_bin/"pg_ctl"
       psql = postgresql.opt_bin/"psql"
-      port = free_port
 
       datadir = testpath/postgresql.name
       system pg_ctl, "initdb", "-D", datadir
       (datadir/"postgresql.conf").write <<~CONF, mode: "a+"
-        port = #{port}
+        listen_addresses = ''
+        unix_socket_directories = '#{testpath}'
       CONF
       system pg_ctl, "start", "-D", datadir, "-l", testpath/"log-#{postgresql.name}"
       begin
-        system psql, "-p", port.to_s, "-c", "CREATE EXTENSION \"pgroonga\";", "postgres"
+        system psql, "-h", testpath, "-c", "CREATE EXTENSION \"pgroonga\";", "postgres"
       ensure
         system pg_ctl, "stop", "-D", datadir
       end

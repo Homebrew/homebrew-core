@@ -1,21 +1,24 @@
 class Libyang < Formula
   desc "YANG data modeling language library"
   homepage "https://github.com/CESNET/libyang"
-  url "https://github.com/CESNET/libyang/archive/refs/tags/v5.8.6.tar.gz"
-  sha256 "6906b0f26c1d4494c5c2464313b16169ec92ccd07b45ecf3a1e9eb9cd7a55c0b"
+  url "https://github.com/CESNET/libyang/archive/refs/tags/v6.5.2.tar.gz"
+  sha256 "b86c52a0ec5cd33769e0519cf90c21effc304ea9eb70263dba8e75c4b7ccd7ec"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 arm64_tahoe:   "df2603408387362fe94e1ac5edeafbac46321f9f9f755cab342c7c342db58249"
-    sha256 arm64_sequoia: "0492d0014e209506ee5226ba0845ecec581310a60077e91f2427c2f727a7e9f3"
-    sha256 arm64_sonoma:  "a9faede86d3f06e93214b1b34ae4b0f9babcad694ee135876999334b8a1ad9de"
-    sha256 sonoma:        "715fd9ad19079c748720f743be056834261b817e1a261b4cad3e1747b749772e"
-    sha256 arm64_linux:   "c44b9fd6eb56a1fcbdaeccadef17c4446be642b96c1da0c1b53f53ef5d395ea2"
-    sha256 x86_64_linux:  "29a4c2815e999c23334bf39ef9a46cb15994ce563ef164dfa9c1138173df48a3"
+    manifest_sha256 "d752109065d469cf83f566b7964b74d610e66f74e8b0bb398d1bc5afae18bb13"
+    sha256 arm64_golden_gate: "282c50f788bc2a69d2b0dcb188ff746ca54946f5b940936c6c0c698d2cb0f518"
+    sha256 arm64_tahoe:       "6ea9ecded195f519a8856afbe41e38535b69e86edc2d34ceac0108c79934acc3"
+    sha256 arm64_sequoia:     "a146894e30ff6d3861b9fd5593b96be5269f024326e73da1e810e9e90a5239c4"
+    sha256 arm64_linux:       "b6be58a58606f3f7a5ffca9d9bcb3a0478bc65f102101329a3bcb381071c97f0"
+    sha256 x86_64_linux:      "1887cc4ed88f4174bf01c1c04303830aea37ae57e053bb65f68d0c212dabf652"
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
   depends_on "pcre2"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args, "-DCMAKE_INSTALL_RPATH=#{lib}"

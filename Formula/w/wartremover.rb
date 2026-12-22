@@ -1,8 +1,8 @@
 class Wartremover < Formula
   desc "Flexible Scala code linting tool"
   homepage "https://www.wartremover.org/"
-  url "https://github.com/wartremover/wartremover/archive/refs/tags/v3.6.1.tar.gz"
-  sha256 "311ae54c70e846c43137fa5ed63f142f6eb45e92f684615033ed2645ad32b353"
+  url "https://github.com/wartremover/wartremover/archive/refs/tags/v3.6.3.tar.gz"
+  sha256 "5e59bdf52b921ff0292d11ef41518046729a491f4b515510ff0d70562a75ab20"
   license "Apache-2.0"
   head "https://github.com/wartremover/wartremover.git", branch: "master"
 
@@ -12,16 +12,18 @@ class Wartremover < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "40f211cb144d0bc21d9dbbacb0fab92236267ce03b295c8acf8e692a51d55c91"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "40f211cb144d0bc21d9dbbacb0fab92236267ce03b295c8acf8e692a51d55c91"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "40f211cb144d0bc21d9dbbacb0fab92236267ce03b295c8acf8e692a51d55c91"
-    sha256 cellar: :any_skip_relocation, sonoma:        "40f211cb144d0bc21d9dbbacb0fab92236267ce03b295c8acf8e692a51d55c91"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e91d94a4f3ec102d5c764d9afa099c6dd17585a2abda47f29b72463aff858791"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e91d94a4f3ec102d5c764d9afa099c6dd17585a2abda47f29b72463aff858791"
+    manifest_sha256 "e0fb1602be03f0a7a201e3535f11e21323383a5ab37139188048a1afb70ce81e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98c429ae80b3516e29dfed49932e8496088559ac554896f44982bf3ebf95e186"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98c429ae80b3516e29dfed49932e8496088559ac554896f44982bf3ebf95e186"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "98c429ae80b3516e29dfed49932e8496088559ac554896f44982bf3ebf95e186"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "99ca5ada0097b2a5908b991d63fd06c322f17d9c7ebd431e871a24c261040aec"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "99ca5ada0097b2a5908b991d63fd06c322f17d9c7ebd431e871a24c261040aec"
   end
 
   depends_on "sbt" => :build
   depends_on "openjdk"
+
+  allow_network_access! :build
 
   def install
     system "sbt", "--server", "assembly"

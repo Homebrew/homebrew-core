@@ -9,6 +9,7 @@ class Kuzco < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
+    manifest_sha256 "6b72275430e818ec4d64d33db1288701c7ba2940ecaf8de071b3f9fbb007c227"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "257b62873665e901e8dd573154e0980b693d16011c5cf67bb6d55c3fe52f5f09"
     sha256 cellar: :any_skip_relocation, arm64_sequoia: "257b62873665e901e8dd573154e0980b693d16011c5cf67bb6d55c3fe52f5f09"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:  "257b62873665e901e8dd573154e0980b693d16011c5cf67bb6d55c3fe52f5f09"
@@ -18,11 +19,13 @@ class Kuzco < Formula
   end
 
   # upstream repository is removed (or made private)
-  deprecate! date: "2026-07-03", because: :repo_removed
-  disable! date: "2027-07-03", because: :repo_removed
+  deprecate! date: "2026-07-03", because: :does_not_build
+  disable! date: "2027-01-03", because: :does_not_build
 
   depends_on "go" => :build
   depends_on "opentofu" => :test
+
+  allow_network_access! [:build, :test]
 
   def install
     ldflags = "-s -w -X github.com/RoseSecurity/kuzco/cmd.Version=#{version}"

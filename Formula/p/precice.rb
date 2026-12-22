@@ -1,19 +1,19 @@
 class Precice < Formula
   desc "Coupling library for partitioned multi-physics simulations"
   homepage "https://precice.org/"
-  url "https://github.com/precice/precice/archive/refs/tags/v3.4.1.tar.gz"
-  sha256 "ef4713c938a1b2000d0b071175e1b45f9ec55c7aec4bbe7b65c3992edcc74ac7"
+  url "https://github.com/precice/precice/archive/refs/tags/v3.5.0.tar.gz"
+  sha256 "cf60ae64b5f738a45c5bc06e39321c3b3a987f4115b401a30246222194797e99"
   license "LGPL-3.0-or-later"
-  revision 4
+  revision 1
   head "https://github.com/precice/precice.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "f2560f69ec542e81209a4ba60873057a0582469bcb27fec8ad9acb7fb6d8df8e"
-    sha256 cellar: :any, arm64_sequoia: "8f1158924e9c6e1b513ef1d2c24cfa1986c96c555888563ecd112bcbb2cdd057"
-    sha256 cellar: :any, arm64_sonoma:  "d5c034b5eb8ab7bafeba185c466ce995a619c66f74966552fc149f7d07bbaa49"
-    sha256 cellar: :any, sonoma:        "deeef1e2e3ac12b3aaa6c1d8028b65cd4bc92c102b6ceb384bd4f6151b185c73"
-    sha256 cellar: :any, arm64_linux:   "d2f280ee4336e69a8519524a87e143381f59e1ecf7fa6dd2c3e512cfc4a00295"
-    sha256 cellar: :any, x86_64_linux:  "605e71842fbacbb44548fded27b8afb850d5c590d016919e7801d3f60737b2c5"
+    manifest_sha256 "7742e0f71092f64cd608022687dc02cce7b07bf458813485a20dc693683c5831"
+    sha256 cellar: :any, arm64_golden_gate: "73e96fe42575da52b7253d3821d5d243b0db01ae8bf5ffaaac455cca3419d2c3"
+    sha256 cellar: :any, arm64_tahoe:       "106d1ff72b107c9b724d97e77426471f29e5deda55ae5d613302953191d29769"
+    sha256 cellar: :any, arm64_sequoia:     "f0e4712c87ea7b64ac223e8ae12d120d5165c38bb0ca2749174e347b831f03cb"
+    sha256 cellar: :any, arm64_linux:       "6d62f5878a286d804de288b0d5dbe43b92a22d3ea8b9fd742a15451b696dbf9a"
+    sha256 cellar: :any, x86_64_linux:      "cb7bf5e9495f8a25ce6840c90da810ad84096bb595ee522431cbb821d26de224"
   end
 
   depends_on "cmake" => :build
@@ -25,13 +25,15 @@ class Precice < Formula
   depends_on "numpy"
   depends_on "open-mpi"
   depends_on "petsc"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "libxml2"
 
   on_macos do
     depends_on "libomp"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

@@ -1,8 +1,8 @@
 class Sysprof < Formula
   desc "Statistical, system-wide profiler"
   homepage "https://gitlab.gnome.org/GNOME/sysprof"
-  url "https://download.gnome.org/sources/sysprof/50/sysprof-50.0.tar.xz"
-  sha256 "aace44e90e90f6c34bb2fbec8ccb47b8f81103080978d65759287843c329d53a"
+  url "https://download.gnome.org/sources/sysprof/51/sysprof-51.0.tar.xz"
+  sha256 "f2c8d9c5c8294ce3fdc8be7d9f4be56a72ed71522cb54987f1723a8cfd91637d"
   # See Debian's Copyright File. https://metadata.ftp-master.debian.org/changelogs//main/s/sysprof/sysprof_47.0-2_copyright
   license all_of: [
     "GPL-2.0-or-later",
@@ -13,11 +13,13 @@ class Sysprof < Formula
     "BSD-3-Clause",
     :public_domain,
   ]
+  compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/sysprof.git", branch: "master"
 
   bottle do
-    sha256 arm64_linux:  "45d806cabe1c20a7e7871b25360a05c673e2355a415beca15fbf49d63e5ed85c"
-    sha256 x86_64_linux: "9c06d5dcd6432402a808b722d4f014174a44e4d62e3a9f55fabdc26b7503311c"
+    manifest_sha256 "00cb17df3c7bc9ea1e694cdccb17020b32803a61a2feff67785ae0fa79f20d0e"
+    sha256 arm64_linux:  "9c472a201104527f209526fd92285d3fe5b25951fc8ecd3e19a3d6fbd6b403a6"
+    sha256 x86_64_linux: "53fd3f707c7a8beac16d11716b98691da2afb304376d81e5cbb057e6400fdfec"
   end
 
   depends_on "desktop-file-utils" => :build
@@ -41,6 +43,8 @@ class Sysprof < Formula
   depends_on "polkit"
   depends_on "systemd"
 
+  deny_network_access!
+
   def install
     ENV.prepend_path "XDG_DATA_DIRS", HOMEBREW_PREFIX/"share"
     ENV["DESTDIR"] = "/"
@@ -51,6 +55,7 @@ class Sysprof < Formula
                     "-Dtools=true",
                     "-Dtests=false",
                     "-Dexamples=false",
+                    "-Dsystemdunitdir=#{lib}/systemd/system",
                     *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"

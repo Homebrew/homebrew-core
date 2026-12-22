@@ -1,16 +1,15 @@
 class Qtserialbus < Formula
   desc "Provides access to serial industrial bus interfaces"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtserialbus-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtserialbus-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtserialbus-everywhere-src-6.11.2.tar.xz"
-  sha256 "8f06c9ba95f6b045ec43f011094e35a4116047310aa24280966541b720df36c1"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtserialbus-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtserialbus-everywhere-src-6.12.1.tar.xz"
+  sha256 "a8932fe92971e6db8d4694067b485d59f507554f56468d4e000ba285b4b0d010"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # canbusutil
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtserialbus.git", branch: "dev"
 
   livecheck do
@@ -18,11 +17,12 @@ class Qtserialbus < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8b4b84cb66fb8983650e508fa19102ad529b980ec3bc277d230488788ab8e8a3"
-    sha256 cellar: :any, arm64_sequoia: "bb5e795db2d2f4a5e610b79b5a2adc30332a1cb7a4da886c5d40c8a555a01159"
-    sha256 cellar: :any, arm64_sonoma:  "ae3efabc11f9fc5997ecee32cb1a27c2f027988d3e0cc1354a79863d169ad22c"
-    sha256 cellar: :any, arm64_linux:   "af0045f4766726b9283ff5f6cbd71332049a8b805a29e64d572a8625aba07cfc"
-    sha256 cellar: :any, x86_64_linux:  "e6fc900bdc2b8d4f5825daef66d43a7d6431e15fcf6ad440b7502faeee3567f2"
+    manifest_sha256 "bcad7a8da0abc5f56b748f30e638d4259d1a3da452810d7bcc54d1e31fba658c"
+    sha256 cellar: :any, arm64_golden_gate: "70c40733e03866c5d010c6b0e0b89a24c3ac100139226c96f11fa26861a3e4cb"
+    sha256 cellar: :any, arm64_tahoe:       "214b0d2924776a5c970aba4330e154fb75265f11cbfa855d70cb35afca2476e0"
+    sha256 cellar: :any, arm64_sequoia:     "178f702351b798eeab2a25ee57d931c57ec829d1584e4c22a499a57b03bb12d1"
+    sha256 cellar: :any, arm64_linux:       "bd6e85f3b2bcc18819817503cea8aefe5c9f922427ddcccfa59447c97f9047d9"
+    sha256 cellar: :any, x86_64_linux:      "2dee9e590ec7110ded07ad6254d319a596ff2a60f891701ce53aeff990b80e6a"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -31,6 +31,8 @@ class Qtserialbus < Formula
 
   depends_on "qtbase"
   depends_on "qtserialport"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
@@ -86,7 +88,7 @@ class Qtserialbus < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

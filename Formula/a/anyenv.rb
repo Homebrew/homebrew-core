@@ -7,8 +7,11 @@ class Anyenv < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "54c0fadcd6997d0cf3903975cbb96345a0269f892be9dd49da2759ab5970d606"
     sha256 cellar: :any_skip_relocation, all: "be1c3998ca482ca2cf3377f5db6690f1c74877e5cdfc4266d62c5cc1627caacd"
   end
+
+  allow_network_access! :test
 
   def install
     inreplace "libexec/anyenv", "/usr/local", HOMEBREW_PREFIX

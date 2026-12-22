@@ -1,10 +1,11 @@
 class GitAnnex < Formula
   desc "Manage files with git without checking in file contents"
   homepage "https://git-annex.branchable.com/"
-  url "https://hackage.haskell.org/package/git-annex-10.20260901/git-annex-10.20260901.tar.gz"
-  sha256 "f7843f937103819b93d7c436410ac5cd2db0a8863d14eabeb15712f2bfd74582"
+  url "https://hackage.haskell.org/package/git-annex-10.20261221/git-annex-10.20261221.tar.gz"
+  sha256 "b51989bf0acb43a919e333dccadabb8ff8e439bd9a71f8ab31188805c8c5373c"
   license all_of: ["AGPL-3.0-or-later", "BSD-2-Clause", "BSD-3-Clause",
                    "GPL-2.0-only", "GPL-3.0-or-later", "MIT"]
+  compatibility_version 1
   head "git://git-annex.branchable.com/", branch: "master"
 
   livecheck do
@@ -13,43 +14,47 @@ class GitAnnex < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "4cda8ae78638da2c565fc647da1f1ac89f68abb520667e1b576338f69d0d1668"
-    sha256 cellar: :any, arm64_sequoia: "0b746e311ac679111567b04a38a7971b146995f212403bf94f283f66dcac9318"
-    sha256 cellar: :any, arm64_sonoma:  "18334bbad00bc354db80fb38f554967525862cd8a5d8e8cb62056a2bab7af5e3"
-    sha256 cellar: :any, arm64_linux:   "f03f332529b3663beb1b563121dfcf757afbd3f553cb6fa95f634037d6bea750"
-    sha256 cellar: :any, x86_64_linux:  "dc9d64a74745c070a8095d2a1e392bc55945b63ec3d1ae258a3a801b465dbb40"
+    manifest_sha256 "a3f893f7a816b3c5d8a8d4547b08718dd03ce1f13d54a124c9780e7f028a19ee"
+    sha256 cellar: :any, arm64_golden_gate: "d63d0308f4e593974eb97b7854faf957ecd6ff2f90739f670a41c73e7d2dc58b"
+    sha256 cellar: :any, arm64_tahoe:       "8f6cef39bf403d56bd066667a1dc201e6e65a10c4b5d4cd19b1e91f227a13164"
+    sha256 cellar: :any, arm64_sequoia:     "3d490b1605edab90184fc0a35bfc46a906e3d58ab9f48fe744eadeded13e4e29"
+    sha256 cellar: :any, arm64_linux:       "4fb921da9b1547bf8f104a2d33fab7c7f3fe510a93ef8dc8ce58fc198643c28c"
+    sha256 cellar: :any, x86_64_linux:      "105f2a0b2abf3f48b57d72b8adc73c91fdc669879715bd87116043f7cdef88a0"
   end
 
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
   depends_on "pkgconf" => :build
+  depends_on "botan"
   depends_on "gmp"
   depends_on "libmagic"
+  depends_on "sqlite"
 
   uses_from_macos "libffi"
-  uses_from_macos "sqlite"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     args = [
       # Workaround to build with GHC 9.14
       "--allow-newer=base,template-haskell",
-      # Workaround for https://github.com/yesodweb/yesod/issues/1917
-      "--constraint=ram<0",
-      # Workaround for API breaking release of magic
-      "--constraint=magic<2",
-      # Workaround for QuickCheck 2.17+ providing its own `Arbitrary (NonEmpty a)`
-      # Upstream fix in commit 16cd931e9383ef295e4faf97f51c6fdfd2b9c61c, unreleased as of 10.20260901
-      "--constraint=QuickCheck<2.17",
+      # Workaround build failing if memory flag falls back to negated resolution
+      "--constraint=aws<0.25.3",
       # Unbundle sqlite
       "--constraint=persistent-sqlite +systemlib +use-pkgconfig",
     ]
+    system "cabal", "v2-configure", *args
 
     system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
     bin.install_symlink "git-annex" => "git-annex-shell"
     bin.install_symlink "git-annex" => "git-remote-annex"
     bin.install_symlink "git-annex" => "git-remote-tor-annex"

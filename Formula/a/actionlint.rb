@@ -8,12 +8,14 @@ class Actionlint < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cf32eeac6a6f6dcd816944d78ad0c1553952c3c2b5c72c71ea4fb71aa777ca75"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cf32eeac6a6f6dcd816944d78ad0c1553952c3c2b5c72c71ea4fb71aa777ca75"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "cf32eeac6a6f6dcd816944d78ad0c1553952c3c2b5c72c71ea4fb71aa777ca75"
-    sha256 cellar: :any_skip_relocation, sonoma:        "288e9dd084bbc163fe8be8cf49817b1db5cca7ce47366b0dc2c499be59c3ef91"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5fd8db6e4cf4685bea81a6225478b142635d8b9bd14cb664101a870760e57a21"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7d32ef049f0af2e06ab5f948e1850988f4e9ffb758f26e86279c7ebc395c25b7"
+    manifest_sha256 "53eb9af70b1099cc9db29f5637fa38e87640c9bef36f988bb1bd9ac077ab829d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "41e4f13772ee2d57f6be7a99c8bf0baa23b2401fd4f1d82f40f7d25b3258cc05"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf32eeac6a6f6dcd816944d78ad0c1553952c3c2b5c72c71ea4fb71aa777ca75"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf32eeac6a6f6dcd816944d78ad0c1553952c3c2b5c72c71ea4fb71aa777ca75"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "cf32eeac6a6f6dcd816944d78ad0c1553952c3c2b5c72c71ea4fb71aa777ca75"
+    sha256 cellar: :any_skip_relocation, sonoma:            "288e9dd084bbc163fe8be8cf49817b1db5cca7ce47366b0dc2c499be59c3ef91"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5fd8db6e4cf4685bea81a6225478b142635d8b9bd14cb664101a870760e57a21"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7d32ef049f0af2e06ab5f948e1850988f4e9ffb758f26e86279c7ebc395c25b7"
   end
 
   depends_on "go" => :build
@@ -27,9 +29,9 @@ class Actionlint < Formula
   end
 
   def install
-    ldflags = %W[
-      -X "github.com/rhysd/actionlint.version=#{version}"
-      -X "github.com/rhysd/actionlint.installedFrom=installed from Homebrew"
+    ldflags = [
+      "-X", "github.com/rhysd/actionlint.version=#{version}",
+      "-X", "\"github.com/rhysd/actionlint.installedFrom=installed from Homebrew\""
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/actionlint"
     system "ronn", "man/actionlint.1.ronn"

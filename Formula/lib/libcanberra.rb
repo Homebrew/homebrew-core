@@ -2,6 +2,7 @@ class Libcanberra < Formula
   desc "Implementation of XDG Sound Theme and Name Specifications"
   homepage "https://0pointer.de/lennart/projects/libcanberra/"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
 
   stable do
     url "https://0pointer.de/lennart/projects/libcanberra/libcanberra-0.30.tar.xz"
@@ -20,18 +21,20 @@ class Libcanberra < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:    "ec6a63b0eb4cea2f117b082fadb5acc4792206193e3a64f8a02dcfdd6abda217"
-    sha256 cellar: :any,                 arm64_sequoia:  "710648952f9dde5a4292a1d0911d3da6d471684f86eb2c0192b9a6110ae28acd"
-    sha256 cellar: :any,                 arm64_sonoma:   "41b031dfdc5078762fa0e135ef5846d6a067999e1d2fa3ab567846dd19f5ef78"
-    sha256 cellar: :any,                 arm64_ventura:  "1874b238a6e087b86523eec9845e8ea16934041295bf2833ae676261dc186204"
-    sha256 cellar: :any,                 arm64_monterey: "2407b2f3645eb6d00b7aec1ea237c48a0e7131c8b8d7e5b5d3e8f97d4e07b8ad"
-    sha256 cellar: :any,                 arm64_big_sur:  "2183cecb64492002ff553ea1e4cc74be23921dec369d86c37c0950b8cdfa2fcd"
-    sha256 cellar: :any,                 sonoma:         "a2822a52008b3d1fdac3f9f1486072a356b17b91149fa747846eea2c44839d3e"
-    sha256 cellar: :any,                 ventura:        "07441e73895530de938f0a567885882ed7eef3a3709266b641ab60690f253f84"
-    sha256 cellar: :any,                 monterey:       "0da5077b448fcb7b6971cf9544872d5670aff827c8150ea9782c0aebbcb6b1c1"
-    sha256 cellar: :any,                 big_sur:        "37f03c26282f804ee5d3c1ae6335c53b494cc89418c017ea3ff3e7c1025dcd12"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "74befcfd2bc08601e7ec7cff6548d6a6a8960a9d904340948fbe9513cfc1b620"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "a8c25edecba69fd90fbd847fede6df5a01107e469422a2f937fff082a43d6073"
+    manifest_sha256 "c5d56e1ad4d1bae812ac30edf7b49dea0156275a62ff67ff4ca30b6b5d2e06e7"
+    sha256 cellar: :any,                 arm64_golden_gate: "bc51567bc3dbdafd137e8fa5d3abe0dd239de7091f28c90e09a6a638f75daabc"
+    sha256 cellar: :any,                 arm64_tahoe:       "ec6a63b0eb4cea2f117b082fadb5acc4792206193e3a64f8a02dcfdd6abda217"
+    sha256 cellar: :any,                 arm64_sequoia:     "710648952f9dde5a4292a1d0911d3da6d471684f86eb2c0192b9a6110ae28acd"
+    sha256 cellar: :any,                 arm64_sonoma:      "41b031dfdc5078762fa0e135ef5846d6a067999e1d2fa3ab567846dd19f5ef78"
+    sha256 cellar: :any,                 arm64_ventura:     "1874b238a6e087b86523eec9845e8ea16934041295bf2833ae676261dc186204"
+    sha256 cellar: :any,                 arm64_monterey:    "2407b2f3645eb6d00b7aec1ea237c48a0e7131c8b8d7e5b5d3e8f97d4e07b8ad"
+    sha256 cellar: :any,                 arm64_big_sur:     "2183cecb64492002ff553ea1e4cc74be23921dec369d86c37c0950b8cdfa2fcd"
+    sha256 cellar: :any,                 sonoma:            "a2822a52008b3d1fdac3f9f1486072a356b17b91149fa747846eea2c44839d3e"
+    sha256 cellar: :any,                 ventura:           "07441e73895530de938f0a567885882ed7eef3a3709266b641ab60690f253f84"
+    sha256 cellar: :any,                 monterey:          "0da5077b448fcb7b6971cf9544872d5670aff827c8150ea9782c0aebbcb6b1c1"
+    sha256 cellar: :any,                 big_sur:           "37f03c26282f804ee5d3c1ae6335c53b494cc89418c017ea3ff3e7c1025dcd12"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "74befcfd2bc08601e7ec7cff6548d6a6a8960a9d904340948fbe9513cfc1b620"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a8c25edecba69fd90fbd847fede6df5a01107e469422a2f937fff082a43d6073"
   end
 
   head do
@@ -45,6 +48,8 @@ class Libcanberra < Formula
   depends_on "pkgconf" => :build
   depends_on "libtool"
   depends_on "libvorbis"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?

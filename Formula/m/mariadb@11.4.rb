@@ -1,8 +1,8 @@
 class MariadbAT114 < Formula
   desc "Drop-in replacement for MySQL"
   homepage "https://mariadb.org/"
-  url "https://archive.mariadb.org/mariadb-11.4.13/source/mariadb-11.4.13.tar.gz"
-  sha256 "1bb254b106d0a7ca871cfa18fa6e18d4b80a7430f9ec9d1571ec4271a13def96"
+  url "https://archive.mariadb.org/mariadb-11.4.14/source/mariadb-11.4.14.tar.gz"
+  sha256 "5295025835da449871518606f50c1134047df978e43939e4553737dd078e1261"
   license "GPL-2.0-only"
 
   livecheck do
@@ -18,12 +18,12 @@ class MariadbAT114 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2e50d83abc662bdcf905a8a6c0ee0292ccfb70b0a203985263fc9f9b720a0c4a"
-    sha256 arm64_sequoia: "1bf823abb22709674ef0f856271e856ce8f68da32636e8fcedceb8eaa5bca1bd"
-    sha256 arm64_sonoma:  "6d6cb23ff89b8064bf0feab3c40a9d137d4dfce6b4fab96f28ef8965c62fe937"
-    sha256 sonoma:        "1f8822a19b350d0d0df6454cd079e5e01f5d6f188e848a3ab2bdc2f56cb8d35e"
-    sha256 arm64_linux:   "ac5f7d5c5ac82b44671ad239bbdd27784550c4acab1f7dcd4d5d189612f463dd"
-    sha256 x86_64_linux:  "bdedbfa8b581f48a5a9343f34a7ce8a69b0ba2f98fed92415427ef32bd5cd761"
+    manifest_sha256 "4c59dfb67571be5dacaec3bf95b35fcfc6d65f9b9ca423a0d948027ef41a2dd8"
+    sha256 arm64_golden_gate: "9a8287e4cad67b55a976eb34dff974e5d1dae1182c4342d05628fc51d77827fc"
+    sha256 arm64_tahoe:       "25f19ea7fb77cc7c56c485f82f8063832752da3d1be3d05c96161735226d8e56"
+    sha256 arm64_sequoia:     "a2ab3ccb6e557f21d17c091794805893bd03f3118b4701bb35145aef544768d8"
+    sha256 arm64_linux:       "55055c72c8fe7582659dc4ed46f18755c06f6e1b86e9970c2c31e8574e27dcc1"
+    sha256 x86_64_linux:      "4a23e2d10c12e5b5db9c6362579a451af36d52992ee9830d45a26a6989e51248"
   end
 
   keg_only :versioned_formula
@@ -39,7 +39,7 @@ class MariadbAT114 < Formula
   depends_on "groonga"
   depends_on "lz4"
   depends_on "lzo"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "xz"
   depends_on "zstd"
@@ -59,6 +59,8 @@ class MariadbAT114 < Formula
     depends_on "linux-pam"
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     ENV.runtime_cpu_detection

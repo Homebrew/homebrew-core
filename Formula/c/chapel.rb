@@ -3,33 +3,33 @@ class Chapel < Formula
 
   desc "Programming language for productive parallel computing at scale"
   homepage "https://chapel-lang.org/"
-  url "https://github.com/chapel-lang/chapel/releases/download/2.9.0/chapel-2.9.0.tar.gz"
-  sha256 "d91ececfc070f0e94c979dd08cdd3f6da84db4ee48fe06f3187ad259ea9553e7"
+  url "https://github.com/chapel-lang/chapel/releases/download/2.11.0/chapel-2.11.0.tar.gz"
+  sha256 "f2d1da4c61eeb3d94e5b24710689fd40c167f2c81a123a90bde7b5d063562884"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/chapel-lang/chapel.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 arm64_tahoe:   "02a0ac8fd456d4370bf14bead7f287056b2445b083e6023e9c82a3b6bcbf2446"
-    sha256 arm64_sequoia: "fe9c991b88fbbc248466c5ba1597c982f5b95760e1dfec924e54ba94e0aefa64"
-    sha256 arm64_sonoma:  "e65c9c49a4b9f0cf664eadb9bdfcc4b779cdb601d7c1e37e21723c0330412da8"
-    sha256 sonoma:        "16ea1b15ae7f4051236e3483a14091b3b6ff5658fd05a7fb13000d12f18c298f"
-    sha256 arm64_linux:   "80ce9f9f681e7a494740675b0e9cc6deba17d3faeaa53bed0aacce827fdf4bdb"
-    sha256 x86_64_linux:  "df7fc5d6f337777e8be3036def8b5075f780126fa9ac21017aed99432ef283af"
+    rebuild 1
+    manifest_sha256 "a92973d540c73b9e8578cff4d428a2f99e1955eff83eccdb008b2ce66b0a09e7"
+    sha256 arm64_golden_gate: "7be302075346bc3ab93eff0428fc93706b7538b12ba0ee1a04cff9508b85fb40"
+    sha256 arm64_tahoe:       "d803916ca1a1dcd747c4d38fd0cad7a86b89e8ddb2c3720ace354fb4b390929b"
+    sha256 arm64_sequoia:     "c408c34700757ca1250539a0c8cb548d602dd69ab3271129bc4f975e30b262b2"
+    sha256 arm64_linux:       "fa3639fbdd76d7ccdbb5138ebd428c4b0fa6473273d65c9c2b6d1853e42d6cab"
+    sha256 x86_64_linux:      "577b1102722896387396a3df7e53281cb0179259fdb8ba6857143827065c9a52"
   end
 
   depends_on "cmake"
   depends_on "gmp"
   depends_on "hwloc"
   depends_on "jemalloc"
-  depends_on "llvm@22"
+  depends_on "llvm"
   depends_on "pkgconf"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def llvm
-    deps.map(&:to_formula).find { |f| f.name.match? "^llvm" }
+    dep("llvm").to_formula
   end
 
   # determine the C backend to use based on the system
@@ -44,7 +44,7 @@ class Chapel < Formula
 
   def install
     # Always detect Python used as dependency rather than needing aliased Python formula
-    inreplace "util/config/find-python.sh", /^(for cmd in )(python3 )/, "\\1#{python3} \\2"
+    inreplace "util/config/find-python.sh", /^(for cmd in )(python3 )/, "\\1#{python3.basename} \\2"
 
     # We link jemalloc dynamically, so its `Libs.private` only adds a duplicate C++ runtime
     inreplace "util/chplenv/chpl_jemalloc.py",
@@ -67,6 +67,10 @@ class Chapel < Formula
 
     # This ENV avoids issues with GASNet picking up the wrong linker
     ENV["CHPL_IGNORE_GASNET_LD"] = "1"
+
+    # LLVM's `clang` targets the minor macOS version it runs on, so linking against
+    # the bottled runtime would warn on older minor versions
+    ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version.to_s if OS.mac?
 
     # don't try to set CHPL_LLVM_GCC_PREFIX since the llvm
     # package should be configured to use a reasonable GCC
@@ -152,7 +156,8 @@ class Chapel < Formula
 
     # Install chpl and other binaries (e.g. chpldoc) into bin/ as exec scripts.
     platform = if OS.linux? && Hardware::CPU.is_64_bit?
-      "linux64-#{Hardware::CPU.arm? ? "aarch64" : Hardware::CPU.arch}"
+      target_arch = Hardware::CPU.arm? ? "aarch64" : Hardware::CPU.arch
+      "linux64-#{target_arch}"
     else
       "#{OS.kernel_name.downcase}-#{Hardware::CPU.arch}"
     end

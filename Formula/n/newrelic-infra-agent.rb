@@ -2,8 +2,8 @@ class NewrelicInfraAgent < Formula
   desc "New Relic infrastructure agent"
   homepage "https://github.com/newrelic/infrastructure-agent"
   url "https://github.com/newrelic/infrastructure-agent.git",
-      tag:      "1.80.2",
-      revision: "005e97f63bb515bad8feb83930c2b1165854280d"
+      tag:      "2.3.0",
+      revision: "8dd62ef65b155eabc2ac7d73a7442ef5731ee732"
   license "Apache-2.0"
   head "https://github.com/newrelic/infrastructure-agent.git", branch: "master"
 
@@ -15,14 +15,21 @@ class NewrelicInfraAgent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f84c39d8f837e2c2e4c4e5934881add726065248a3b0e353d138c2b1be8c9cb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "526d612525f365e2c8a4f58b3420702b0d9921a56e81376a42a6c488ba97a736"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "743bde26d2f0a6a4d10845fa22d46b2ba7a4db06379bd49805e9ad7af6373a4a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "11e858a80dd80278618e95913ba9ad83bd3a38a8f783ab1a55e0d1615d5195e1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "117125ca6e107c83d65913d15a47c33aa19af7b78e5be71582276c830d7840bb"
+    manifest_sha256 "b933cc4cf9f538ec6479a9ad6ee384b14e343563e3cc27a0ce826065c74733cd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7326ad56e71906696b5270a4f9bacbcd814b998ca2454b77504877e43e3f0865"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f296dbe7248a89a5d43c71f129bd26f83388990cd4a3cf19c7e2987764a5203f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6119bb46548a51f37f3e8e037e7924d3e57d1845216c44f6b2d0b3a5446e10c4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cd407171bd83e4df65461371cbdc9bc4a51b5f87be1c13ee20e3d99e6dc71d0a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7bc0c0fd6189d2babec4d18aa435aa0b72ca2440b7579c41f919edd4ea2ed65f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     goarch = Hardware::CPU.intel? ? "amd64" : Hardware::CPU.arch.to_s

@@ -1,10 +1,9 @@
 class QtPostgresql < Formula
   desc "Qt SQL Database Driver"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  sha256 "5b2e00eccaf5a4d8c14134ffa0ea8dfd0a35ae1ffc7f8d87fa4305a1ed23cf22"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  sha256 "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only", "LGPL-3.0-only"]
 
   livecheck do
@@ -12,11 +11,12 @@ class QtPostgresql < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5865bbfc66483219a64ed65c0e2b282b9ef5c9bd1769fcd69a541ffb29e2bea5"
-    sha256 cellar: :any, arm64_sequoia: "420d03606cadcd62d338c830fb40c9b835319819b6e9a8d4b21c715f986a8c20"
-    sha256 cellar: :any, arm64_sonoma:  "690810dbd87ffbf85f35547a9c8d429e3ba14cee560c9ac34ae4e2463b50f6c0"
-    sha256 cellar: :any, arm64_linux:   "9dded3414dd394fad63d4ea6aef42091349c7f34e4c4737e594301f587609046"
-    sha256 cellar: :any, x86_64_linux:  "846307c043177a4f5548b1915fb6706d60ea1b7ddaea8195428a71b5dbc8a1a2"
+    manifest_sha256 "acaf43b249d671a6eb4530f3003d1b4c72a9e20711f208d65cf5309919948cce"
+    sha256 cellar: :any, arm64_golden_gate: "a5f30d79aed31fb2bb9aaf2c55f3c4bc9c63494b89301d5b7b89f00e68c98736"
+    sha256 cellar: :any, arm64_tahoe:       "d070a68dcd8bb1284901ae5fc948b57ba6f76db2c093efda6777ea58a2095c66"
+    sha256 cellar: :any, arm64_sequoia:     "b0af9a69ff669ed9836fef0feff53a85566ac1fec6056b3f82abf1d093fb0d13"
+    sha256 cellar: :any, arm64_linux:       "4bac6583ab1b11e373645dde74d54a91ec4864cf441c88a6a5b9dc8caec8ed11"
+    sha256 cellar: :any, x86_64_linux:      "dc4edd3ca77579db12240e95de0d4fcde9f23f43a50f593080c1854301ffa88b"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -24,6 +24,8 @@ class QtPostgresql < Formula
 
   depends_on "libpq"
   depends_on "qtbase"
+
+  deny_network_access!
 
   def install
     args = %W[

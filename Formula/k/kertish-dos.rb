@@ -8,17 +8,26 @@ class KertishDos < Formula
   head "https://github.com/freakmaxi/kertish-dos.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bce3b8645b27f84f8c8452740dfd4494c747fbee848d8d667148fd1e0cc19db8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7b3abc8c569185063a1ba3d2e6d634c446cad8ee07d4ae36c31221aa875dd6bd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "db21c167e067540fd373e1c963f5ab5b55ed94e642541b457a5806ceb7546db5"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "66e15349b37cc6586d55d102d5941565aa0db46e4a5c1cbaa87f5c45b946180d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "58bf87f97fb1e1399d1a09a0de3d9db3ba783c821343ef8de762ba835417b6fe"
-    sha256 cellar: :any_skip_relocation, ventura:       "bfd2942609310c775b5ae27df2a982300f03603edd8745856c3ab0c2d544b3eb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "35615629ee3146399af7190ed267eacbad3123c2b0515a91c35b518d41c9dea7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "bbca4d722bae4b3f940401a080bdf08f664411b93c161dba75f06686c52e2c94"
+    manifest_sha256 "593a26dc9273b6317e68a091a14e823da21dc9554f7bbd385dfe8a3ba859cd80"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a08b5def06373bbd7e03ced6263a7ec0deb90f53506174b9aa8f4a13c91d9570"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bce3b8645b27f84f8c8452740dfd4494c747fbee848d8d667148fd1e0cc19db8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b3abc8c569185063a1ba3d2e6d634c446cad8ee07d4ae36c31221aa875dd6bd"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "db21c167e067540fd373e1c963f5ab5b55ed94e642541b457a5806ceb7546db5"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "66e15349b37cc6586d55d102d5941565aa0db46e4a5c1cbaa87f5c45b946180d"
+    sha256 cellar: :any_skip_relocation, sonoma:            "58bf87f97fb1e1399d1a09a0de3d9db3ba783c821343ef8de762ba835417b6fe"
+    sha256 cellar: :any_skip_relocation, ventura:           "bfd2942609310c775b5ae27df2a982300f03603edd8745856c3ab0c2d544b3eb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "35615629ee3146399af7190ed267eacbad3123c2b0515a91c35b518d41c9dea7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bbca4d722bae4b3f940401a080bdf08f664411b93c161dba75f06686c52e2c94"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download", "-C", "fs-tool"
+    system "go", "mod", "download", "-C", "admin-tool"
+  end
 
   def install
     cd "fs-tool" do

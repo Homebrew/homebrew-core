@@ -1,31 +1,38 @@
 class SequoiaChameleonGnupg < Formula
   desc "Reimplementatilon of gpg and gpgv using Sequoia"
   homepage "https://sequoia-pgp.org"
-  url "https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/archive/v0.13.1/sequoia-chameleon-gnupg-v0.13.1.tar.bz2"
-  sha256 "8e204784c83b2f17cdd591bd9e2e3df01f9f68527bb5c97aa181c8bec5c6f857"
+  url "https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/archive/v0.13.2/sequoia-chameleon-gnupg-v0.13.2.tar.bz2"
+  sha256 "d47f1f3de84b222d62f6943a19dfbb034842ccd52eb6fe2629e66ba172c043e5"
   license "GPL-3.0-or-later"
-  revision 1
+  head "https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "61d7aec3f79054bece9da5f074cd523f76a5eae6a833d571d297c9a8cec830a0"
-    sha256 cellar: :any,                 arm64_sequoia: "2311543687172f7d8344999c541536ac205311176819910b598ee9cd8d84431b"
-    sha256 cellar: :any,                 arm64_sonoma:  "de741debb4bea7b839d94e20a92332db0320c2b8bfe8a6492a0908313a7db371"
-    sha256 cellar: :any,                 sonoma:        "01d2c0ab94f7fc524efe45f550dc9a8dfdc639885a215ac7b5a22b46397469ee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c52d89c0162ecd6f5d998088684dc5279db8aaacf023dc2f2f92747a90abb832"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ebf8923298bf97bc5e41aae618e275eb9b5b34fc3669411659d26f7f7513567e"
+    manifest_sha256 "0a83fe5f47bdf5eab74b1981c0b2308d45377d3cd580f7d920e34224120ad6e3"
+    sha256 cellar: :any, arm64_golden_gate: "8a4f4eac5034eb999257459c35436851b7c08066d956283396432145443a0e0f"
+    sha256 cellar: :any, arm64_tahoe:       "f9fd76763c64445ce5af6acc9d3b7b2e8617209ebbc4995edd2685942e33de28"
+    sha256 cellar: :any, arm64_sequoia:     "11781e372b32df3ab21a2068a1d01dad3091acb08c80c883b72ef95edbae0d35"
+    sha256 cellar: :any, arm64_linux:       "1007e72cbf766873b420059131a8a3b8438b5b0e780b9ffc61f143cf98200680"
+    sha256 cellar: :any, x86_64_linux:      "1c2887182e5e7a0a8cf7e8796fbcdb70a3cdcb6d7966a86b0dce526b323631e4"
   end
 
+  depends_on "capnp" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "llvm" => :build
   uses_from_macos "bzip2"
   uses_from_macos "sqlite"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     ENV["ASSET_OUT_DIR"] = buildpath
 
     system "cargo", "install", "--no-default-features", *std_cargo_args(features: "crypto-openssl")

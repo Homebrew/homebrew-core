@@ -1,20 +1,27 @@
 class Gabo < Formula
   desc "Generates GitHub Actions boilerplate"
   homepage "https://ashishb.net/tech/common-pitfalls-of-github-actions/"
-  url "https://github.com/ashishb/gabo/archive/refs/tags/v1.19.0.tar.gz"
-  sha256 "4e915becb142044d0f4de66ca691bb7b7de8aeb66f010f179e1be2bd5faff133"
+  url "https://github.com/ashishb/gabo/archive/refs/tags/v1.28.0.tar.gz"
+  sha256 "d647d683b7cc05df31811ae307cd5f47181139b2f7549b4e9b77c4a7ef7b639c"
   license "Apache-2.0"
   head "https://github.com/ashishb/gabo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c3b55bebaa6b3e232c9a54d17376d2f422960774b368528fab4fc76c8dbb35c1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c3b55bebaa6b3e232c9a54d17376d2f422960774b368528fab4fc76c8dbb35c1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c3b55bebaa6b3e232c9a54d17376d2f422960774b368528fab4fc76c8dbb35c1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "04cc56778f238eccbe002e11dc4ccd94367aab6e6a307075604eafb0f3c99676"
-    sha256 cellar: :any,                 x86_64_linux:  "6e2912c92984262ac824fccdfefeb50b06b84f5dc60387c43e8f99f56f6e6334"
+    manifest_sha256 "5756fa8cd0bfea1ff8d2a4744f31f23eae7f65f8ac1dfd82b8fca07189a2b331"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ea110e45838b9f038ecc508cd1ef04092329b29ab4eccb02b13113ff40ceb7db"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea110e45838b9f038ecc508cd1ef04092329b29ab4eccb02b13113ff40ceb7db"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea110e45838b9f038ecc508cd1ef04092329b29ab4eccb02b13113ff40ceb7db"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b6cd2eae55ccc8e3f855b60901c4961bd35d176ecdb8bd9821dcb9ee07200820"
+    sha256 cellar: :any,                 x86_64_linux:      "11e0abf2be1d7531fac943a802d43e47a9e7947db78373221a8c02076a7358eb"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "src/gabo"
+  end
 
   def install
     cd "src/gabo" do

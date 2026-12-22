@@ -24,10 +24,13 @@ class Frege < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "63c7ed3f00b5382336989ed4514254f58080ba7ebf405d4ddcd08e52952c3b02"
     sha256 cellar: :any_skip_relocation, all: "644724d94a5b46f40c49bd15c1e979a4cbb06c73d018891245c4ae69c46bbd23"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "frege#{version}.jar"
@@ -44,7 +47,7 @@ class Frege < Formula
           println (greeting "World")
     EOS
     system bin/"fregec", "-d", testpath, "test.fr"
-    output = shell_output "#{Formula["openjdk"].bin}/java -Xss1m -cp #{testpath}:#{libexec}/frege#{version}.jar Hello"
+    output = shell_output "#{formula_opt_bin("openjdk")}/java -Xss1m -cp #{testpath}:#{libexec}/frege#{version}.jar Hello"
     assert_equal "Hello, World!\n", output
   end
 end

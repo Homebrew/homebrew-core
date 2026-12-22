@@ -1,17 +1,17 @@
 class Ncspot < Formula
   desc "Cross-platform ncurses Spotify client written in Rust"
   homepage "https://github.com/hrkfdn/ncspot"
-  url "https://github.com/hrkfdn/ncspot/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "fef88f9d9062102ab2d234c8402bfab52181b4c4d892c149f1ae5eefa6182345"
+  url "https://github.com/hrkfdn/ncspot/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "1c90dfcf33612ea408ad7af88749ee1d4f08cc242cf887337aacff18048c1aad"
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c932922e219318296220c0e73fcdd1cc8231cf394f74e6e912731873e52d14a8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e73cb974f9a767f19620ac49b494946c4d158097b03ec72e7b06d71004a139f4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "72a294a741196177a7a7a5663d0240b23d72b6287611532eba27364b491dd2b9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7dd30dedb8c57ac5221d1e5ec19c6c1ccf7e759d033d10d1eb03d296f4526747"
-    sha256 cellar: :any,                 arm64_linux:   "ecc68590eceedde232dd341536f8977245dade87cf21c95dd06f5b33682bef6a"
-    sha256 cellar: :any,                 x86_64_linux:  "21b7c64e7d8c4ae7de59e90ba93e5ae9f6659a9397c08db2a53f5292451bdada"
+    manifest_sha256 "9b094fa04fb0b485a7ae66ab7cc3af258cf462145825995b504d205a1c1c8d8c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bb3e62aa21729cf77a320d01fa1da2bf1e89da64509e2763cf19e6075ce256f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3b26c770d94d045711922106ae532ee43bc58be48cb50172bf296faf16e805b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "002e88722108029f98ddbd7bfb3b852619c3d5b5fe8dba193801b05e76e8ddd0"
+    sha256 cellar: :any,                 arm64_linux:       "72cdd2892e97c6c354e0e6f7e5982726c69ecb9a6d7a118377632144225e7ddd"
+    sha256 cellar: :any,                 x86_64_linux:      "9ffc7ccc89a7d3cde68f73c4e1fc8316d50b02d6152ee8ed88c78f236bb94b5c"
   end
 
   depends_on "pkgconf" => :build
@@ -20,8 +20,14 @@ class Ncspot < Formula
   uses_from_macos "python" => :build
 
   on_linux do
-    depends_on "openssl@3" # Uses Secure Transport on macOS
+    depends_on "openssl@4" # Uses Secure Transport on macOS
     depends_on "pulseaudio"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

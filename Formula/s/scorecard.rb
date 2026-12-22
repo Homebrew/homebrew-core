@@ -2,8 +2,8 @@ class Scorecard < Formula
   desc "Security health metrics for Open Source"
   homepage "https://scorecard.dev"
   url "https://github.com/ossf/scorecard.git",
-      tag:      "v5.5.0",
-      revision: "c395761df6afe1a69e476bc60a013a94bcbc153f"
+      tag:      "v5.7.0",
+      revision: "d7552fb3cdc05e9f6426177d3328887304fce554"
   license "Apache-2.0"
   head "https://github.com/ossf/scorecard.git", branch: "main"
 
@@ -16,15 +16,21 @@ class Scorecard < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "67d18c35608006abd0c078f9c98da51256ba6b159ed3fea77155bcd69b71ef8e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "20a23690754ffdc36a7420865bedb257e5329ba0b628c87958823b66f7b1a994"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "4c540379921b421b86c879fcd8167eefaae143063ba3898a5abaedb80d7b0cf5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "eedcab40b54e6de161675bd1f981715d8934400e2b206a5ee8783e410cad53fc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a2ce3626e278f23f9c521eba6389cacd79f81b03fc39364fea07b92d6db608dd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3279aec0409aff3b2868d943fc8e9a88c201f328c29aa69b0f4d20673359155e"
+    manifest_sha256 "11322f8fae5291b91c199139cf2d9baf70761bb0463ee5e77d1b3808186adc7e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "05d9482a837f1e6026b75fb5b849ea05cc9602be17e578a6e509cf7c73147683"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3f8bf84060df953762b65d75f7a68d59c28c26984d60bdfe365a978221896b7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2053401d4740fc10ef0249776f4696648e32edecb36382a0b4a63e3fe98e635f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2307e4654a79619ec55ea3691cdf98453cd6a5609bf431a9e69cd5265c512dc5"
+    sha256 cellar: :any,                 x86_64_linux:      "7589d61d70d51f946ee22e0f7bda2576c64c865e35c9293e2be7d1d75ca3ff23"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     pkg = "sigs.k8s.io/release-utils/version"
@@ -43,7 +49,7 @@ class Scorecard < Formula
 
   test do
     ENV["GITHUB_AUTH_TOKEN"] = "test"
-    output = shell_output("#{bin}/scorecard --repo=github.com/kubernetes/kubernetes --checks=Maintained 2>&1")
+    output = shell_output("#{bin}/scorecard --repo=github.com/kubernetes/kubernetes --checks=Maintained 2>&1", 1)
     expected_output = "repo unreachable: GET https://api.github.com/repos/kubernetes/kubernetes"
     assert_match expected_output, output
 

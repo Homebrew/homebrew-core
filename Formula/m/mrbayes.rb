@@ -1,8 +1,8 @@
 class Mrbayes < Formula
   desc "Bayesian inference of phylogenies and evolutionary models"
   homepage "https://nbisweden.github.io/MrBayes/"
-  url "https://github.com/NBISweden/MrBayes/releases/download/v3.2.7a/mrbayes-3.2.7a.tar.gz"
-  sha256 "1a4670be84e6b968d59382328294db4c8ceb73e0c19c702265deec6f2177815c"
+  url "https://github.com/NBISweden/MrBayes/archive/refs/tags/v3.2.9.tar.gz"
+  sha256 "03d86cbf6ef52336d3dc6d7cd73cde415bb368bba6994f0586b47083426ac17c"
   license "GPL-3.0-or-later"
   head "https://github.com/NBISweden/MrBayes.git", branch: "develop"
 
@@ -12,31 +12,31 @@ class Mrbayes < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "7e0813e7f10eb1abadd4172e54fc18d7fac02f2a2521d3034217ea8ee99ffa04"
-    sha256 cellar: :any,                 arm64_sequoia: "098da5cbc7c3371cbc845399356634f3373723ab9a10813af39420706adc495b"
-    sha256 cellar: :any,                 arm64_sonoma:  "3297974985b7c483dad355decca53663b6dd88f9aff0571200997b491a44d582"
-    sha256 cellar: :any,                 sonoma:        "4e22bb908f3d2fabacebe0f1896de5cc05f74b5a1bcd224fb2fa85585db5074c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4b2aaf7489371e64e11bc0dde781218fd8b4a85a41cd7db039f2a8c377f726c1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5b7379add8dcffcc268785b68f80f88fb0478f10c76ef139b43b0c6983e30675"
+    manifest_sha256 "59bb150c699ec2d4d1cbfa210266a14d52f98cdeb34c42dcc22f2cd96b65375a"
+    sha256 cellar: :any, arm64_golden_gate: "d20c10fee249fb2bd102820244c507b1bf2163d86d397e68afc84e2f749b2712"
+    sha256 cellar: :any, arm64_tahoe:       "57f6ebe1f009e290776b0ad3e04a9afb9511b5ec24d2746cdcba2c408c71dddb"
+    sha256 cellar: :any, arm64_sequoia:     "401445a3d210c80679e654c8e9793dcdc713a43cefac498f7ca49599e9328ac2"
+    sha256 cellar: :any, arm64_linux:       "5b40e78e1d314d3ca92bd149af5153e14f96da2d453ac8ef336825b2f6bf9e20"
+    sha256 cellar: :any, x86_64_linux:      "6b828fe2205d3d305dbe92a581851784607b258144a3d27f8f6d4308a0d31d81"
   end
 
   depends_on "pkgconf" => :build
   depends_on "beagle"
   depends_on "open-mpi"
 
+  deny_network_access!
+
   def install
-    args = ["--with-mpi=yes"]
+    args = [
+      "--with-mpi=yes",
+      "--with-beagle=#{formula_opt_prefix("beagle")}",
+    ]
     if Hardware::CPU.intel?
       args << "--disable-avx"
       # There is no argument to override AX_EXT SIMD auto-detection, which is done in
       # configure and adds -m<simd> to build flags and also defines HAVE_<simd> macros
-      if OS.mac?
-        args << "ax_cv_have_sse41_cpu_ext=no" unless MacOS.version.requires_sse41?
-        args << "ax_cv_have_sse42_cpu_ext=no" unless MacOS.version.requires_sse42?
-      else
-        args << "ax_cv_have_sse41_cpu_ext=no"
-        args << "ax_cv_have_sse42_cpu_ext=no"
-      end
+      args << "ax_cv_have_sse41_cpu_ext=no"
+      args << "ax_cv_have_sse42_cpu_ext=no"
       args << "ax_cv_have_sse4a_cpu_ext=no"
       args << "ax_cv_have_sha_cpu_ext=no"
       args << "ax_cv_have_aes_cpu_ext=no"
@@ -50,6 +50,10 @@ class Mrbayes < Formula
   end
 
   test do
+    beagle_output = pipe_output(bin/"mb", "showbeagle\nquit\n")
+    assert_match "Available resources reported by beagle library:", beagle_output
+    assert_match "Resource 0:", beagle_output
+
     cp doc/"examples/primates.nex", testpath
     cmd = "mcmc ngen = 5000; sump; sumt;"
     cmd = "set usebeagle=yes beagledevice=cpu;" + cmd

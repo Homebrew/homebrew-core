@@ -6,6 +6,7 @@ class Bento4 < Formula
   sha256 "8258faf0de7253f2aac016018f33d4a04c16d9060735e14ec8711f84aaedf0c8"
   license "GPL-2.0-or-later"
   revision 1
+  compatibility_version 1
 
   livecheck do
     url "https://www.bok.net/Bento4/source/"
@@ -13,18 +14,22 @@ class Bento4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5367dba6956a756d81d778166578f003e29d2509b16e84a8fb0118b8bc387560"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3be0b7e4aa10081340266b8c4ecd5ff536ea75489fc739cfd3948195d94508af"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7e46e918ac116bfab1bad50f448b816fe75aba44b9f1331dcd01e9f4f8c9d1c8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8c362b9bfd9caf4a3dfad70c80adb0d5166489c87021c17ee5ffc34ade8a34a9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e3cedc1416a3b31db7e328d170bbfd699b6d315ac1930aafbeb67bf283e0533b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "79f1631cc68c122870fefb5815f100643587326f7663bfc1ff0b91657c5dc11e"
+    rebuild 2
+    manifest_sha256 "11fa21ae75b4a1de879b6619198d2a34cff9e6b52d4c63ab9864d66c14f47182"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23f5b127edf77c6247dbf4e12a18674b293ea73a8d5328d8a1bcd693edf16ba3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bd7908ec30ff3ccd37b5b6d884614d59eff3f6b828db0d88968611e86b9b1d36"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eea70d3d08878646439061a6e419630e41ca3d90b22ac6f235582bc2e03c3567"
+    sha256 cellar: :any,                 arm64_linux:       "e1b52385b464ed058e97ead071bbd65a6f03f343d033585821250e2101e46885"
+    sha256 cellar: :any,                 x86_64_linux:      "8218133aff9f4f40ebe98369a8ff052fdde498e27fbbd2e8b2fd5353a73f8eba"
   end
 
   depends_on "cmake" => :build
-  depends_on "python@3.14"
+
+  uses_from_macos "python"
 
   conflicts_with "mp4v2", because: "both install `mp4extract` and `mp4info` binaries"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "cmakebuild", "-DCMAKE_OSX_ARCHITECTURES=#{Hardware::CPU.arch}", *std_cmake_args
@@ -32,10 +37,8 @@ class Bento4 < Formula
     system "cmake", "--install", "cmakebuild"
 
     rm Dir["Source/Python/wrappers/*.bat"]
-    inreplace Dir["Source/Python/wrappers/*"],
-              "BASEDIR=$(dirname $0)", "BASEDIR=#{libexec}/Python/wrappers"
     libexec.install "Source/Python"
-    bin.install_symlink Dir[libexec/"Python/wrappers/*"]
+    bin.write_exec_script Dir[libexec/"Python/wrappers/*"]
   end
 
   test do

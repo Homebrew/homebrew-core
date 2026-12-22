@@ -1,9 +1,10 @@
 class Tirith < Formula
   desc "Detect terminal injection, homograph, and pipe-to-shell attacks"
   homepage "https://tirith.sh/"
-  url "https://github.com/sheeki03/tirith/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "0074778f56ec7ab4b4b64288db24b37c78cba2411adab926827d4ceb3ced49c1"
+  url "https://github.com/sheeki03/tirith/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "bcde1306c0229dff305f9469ce1a47bc05f588342e77e901a6cfaa04e29a0ccb"
   license "AGPL-3.0-only"
+  compatibility_version 1
   head "https://github.com/sheeki03/tirith.git", branch: "main"
 
   livecheck do
@@ -12,14 +13,21 @@ class Tirith < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d1958801738d1c2582b98f6ed55dff6a387cdd253fae7cbbf6fade869407f0b9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9fe0169137baf4b3d1268167dc771773ecd0eec2ababb784eec5f72fcbbd8a1c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "18a0b614b3a89dd198f9641160fd1bd9762dfc71ee8594047b83f6f7a5a9272e"
-    sha256 cellar: :any,                 arm64_linux:   "4a4e9317c93e935abe71f11ead09cb35181bedc3842170d55b4f614aa7a628e6"
-    sha256 cellar: :any,                 x86_64_linux:  "c6fd856d7e6078cf50d811dd27eb179dc482e88c651456b93125c8d0b70c25bc"
+    manifest_sha256 "8a5648d47cc7d34d0338e1b30893d5ec7ad68ec6a3e52710d48e3c7aba054607"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "deb0fd62298eee14703bf3386c56b7270c08736fe2127743c475523ce6ff677d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee5d9eff3a6d5479854173aa55f271ecaea697a5953470ef5d09969408f209e5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc9803643bc14e745e71d24f57226a7d10fc61e4f30e94f432e4d300641b387d"
+    sha256 cellar: :any,                 arm64_linux:       "153b7a640b263619693825d4107beae2e8c6cbeee6929b89b1710b9e44e8bc63"
+    sha256 cellar: :any,                 x86_64_linux:      "2ed67475675191c0fa4343cb0ecf8d9720281d3a1a411a9351ade676e9b95ece"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     # Build only the `tirith` binary from the workspace (skip the threat-db compiler crate).

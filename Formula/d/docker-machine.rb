@@ -1,9 +1,9 @@
 class DockerMachine < Formula
   desc "Create Docker hosts locally and on cloud providers"
   homepage "https://docs.gitlab.com/runner/executors/docker_machine.html"
-  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.54/docker-machine-v0.16.2-gitlab.54.tar.bz2"
-  version "0.16.2-gitlab.54"
-  sha256 "a92bee9793d01280656379e6c862680f8b0f41aec5786098fdd5d9eeac650826"
+  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.72/docker-machine-v0.16.2-gitlab.72.tar.bz2"
+  version "0.16.2-gitlab.72"
+  sha256 "4b7c66e6f4933481b6e58e8277402aa5d24826a8c786065e403c1a44907962ed"
   license "Apache-2.0"
   compatibility_version 1
   head "https://gitlab.com/gitlab-org/ci-cd/docker-machine.git", branch: "main"
@@ -14,11 +14,12 @@ class DockerMachine < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a444ce011f2be0143aeae3086b4fe2c114dc55f0fdaeb448049a7f26ec8933b0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a444ce011f2be0143aeae3086b4fe2c114dc55f0fdaeb448049a7f26ec8933b0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a444ce011f2be0143aeae3086b4fe2c114dc55f0fdaeb448049a7f26ec8933b0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b50911cbc35a1467831fd32e44289bad2961a97fa9e9347097b4748ffc365ba6"
-    sha256 cellar: :any,                 x86_64_linux:  "2b19ab85a14e35c248d28d96a56df8a9217864966de7c4c237bd93aedb4d87df"
+    manifest_sha256 "7dc2f69a8511545b75981ecf2862174f78a5d90140a35a0ef9136d0cd3aa61e7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "62e3b57d6b2ae65ab4b2f7c5aab1587f521a989a785ad98b284ee0672a3158cb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "62e3b57d6b2ae65ab4b2f7c5aab1587f521a989a785ad98b284ee0672a3158cb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "62e3b57d6b2ae65ab4b2f7c5aab1587f521a989a785ad98b284ee0672a3158cb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dd41e9a02d3febaa4ece4457074ff12abe46e3d3ba839cae38b2cb5859ab6eac"
+    sha256 cellar: :any,                 x86_64_linux:      "005d986737008be4dec97e5d1cfb5a514541bde92b5e61ae7e009b55bfafd16d"
   end
 
   # After Docker ended support for original docker-machine[^1], we have used
@@ -30,6 +31,12 @@ class DockerMachine < Formula
   disable! date: "2027-06-30", because: :deprecated_upstream
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/docker-machine"

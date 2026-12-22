@@ -8,8 +8,11 @@ class Colormake < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "84b83145cc4f38e3f8a99e3e4c70ec7f503146868130f15a83e5bbc8daa1115d"
     sha256 cellar: :any_skip_relocation, all: "a628cc6cde2a938abc044ae867405b3232bc9c999b10729652fbe3088535da44"
   end
+
+  deny_network_access!
 
   def install
     inreplace "colormake", "colormake.pl", "#{libexec}/colormake.pl"

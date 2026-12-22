@@ -1,6 +1,7 @@
 class SNail < Formula
   desc "Fork of Heirloom mailx"
   homepage "https://www.sdaoden.eu/code.html"
+  # TODO: Switch to openssl@4 on next release
   url "https://www.sdaoden.eu/downloads/s-nail-14.9.25.tar.xz"
   sha256 "20ff055be9829b69d46ebc400dfe516a40d287d7ce810c74355d6bdc1a28d8a9"
   license all_of: [
@@ -18,16 +19,18 @@ class SNail < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:    "694010922da95400d2613164c134a3820f1db8aec0f23267915c490110e5cc6b"
-    sha256 arm64_sequoia:  "38bef1a5706829568846930febb7f0544d2ae65bf05bc099e3d0d0cec63ab89e"
-    sha256 arm64_sonoma:   "84aaf90c9666df6a015cacc2e9f7598bebe010904e7c67432a7cd647ceaf22f3"
-    sha256 arm64_ventura:  "d12aaf7bef7b6b6df01c85628df68acee52d95a6581c6f10c1f4cf3e8e88ec86"
-    sha256 arm64_monterey: "64a71a850ff155293b889b74aaf448cafd3a7cb0e4dbf5e907374cf3be97073d"
-    sha256 sonoma:         "1233acc467105675251c16c62d77185f9fa1adcc39ac8020498ed34865b6669d"
-    sha256 ventura:        "0f32c32dabfb374441e1d57a3e3cba11f98657a800cfc188f788599c120c9c20"
-    sha256 monterey:       "251e79282a3a1bca628513e03693484386a8efd3df7693390a41bec94ce9c995"
-    sha256 arm64_linux:    "9ee474cf7423192b3351e52cf64a77c20caa55465c3b7720e0cd66c37ada9705"
-    sha256 x86_64_linux:   "803cfa3485cc7bb7f528290ad09612233cb79e68ecb66f75477ac6d015d24636"
+    manifest_sha256 "8868e97571231561f6c895a22dff41a1536e259b6f5bbf1361137cbc68d72b0d"
+    sha256 arm64_golden_gate: "e79402faaa96f32791c48bfc47b811f41ba35445dc3ac92e889b3ef3d3b0e66b"
+    sha256 arm64_tahoe:       "694010922da95400d2613164c134a3820f1db8aec0f23267915c490110e5cc6b"
+    sha256 arm64_sequoia:     "38bef1a5706829568846930febb7f0544d2ae65bf05bc099e3d0d0cec63ab89e"
+    sha256 arm64_sonoma:      "84aaf90c9666df6a015cacc2e9f7598bebe010904e7c67432a7cd647ceaf22f3"
+    sha256 arm64_ventura:     "d12aaf7bef7b6b6df01c85628df68acee52d95a6581c6f10c1f4cf3e8e88ec86"
+    sha256 arm64_monterey:    "64a71a850ff155293b889b74aaf448cafd3a7cb0e4dbf5e907374cf3be97073d"
+    sha256 sonoma:            "1233acc467105675251c16c62d77185f9fa1adcc39ac8020498ed34865b6669d"
+    sha256 ventura:           "0f32c32dabfb374441e1d57a3e3cba11f98657a800cfc188f788599c120c9c20"
+    sha256 monterey:          "251e79282a3a1bca628513e03693484386a8efd3df7693390a41bec94ce9c995"
+    sha256 arm64_linux:       "9ee474cf7423192b3351e52cf64a77c20caa55465c3b7720e0cd66c37ada9705"
+    sha256 x86_64_linux:      "803cfa3485cc7bb7f528290ad09612233cb79e68ecb66f75477ac6d015d24636"
   end
 
   depends_on "libidn2"
@@ -35,10 +38,13 @@ class SNail < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
+    openssl = dep("openssl")
     system "make", "CC=#{ENV.cc}",
-                   "C_INCLUDE_PATH=#{formula_opt_include("openssl@3")}",
-                   "LDFLAGS=-L#{formula_opt_lib("openssl@3")}",
+                   "C_INCLUDE_PATH=#{openssl.opt_include}",
+                   "LDFLAGS=-L#{openssl.opt_lib}",
                    "VAL_PREFIX=#{prefix}",
                    "OPT_DOTLOCK=no",
                    "config"

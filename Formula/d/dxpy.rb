@@ -3,16 +3,17 @@ class Dxpy < Formula
 
   desc "DNAnexus toolkit utilities and platform API bindings for Python"
   homepage "https://github.com/dnanexus/dx-toolkit"
-  url "https://files.pythonhosted.org/packages/21/1c/674870249e045f330882e117ca25e6fc744f5b3be4c3a4d53c427546fd2c/dxpy-0.413.0.tar.gz"
-  sha256 "dd2550622399594902d922db15c676388079f3c5c421f1be2bedad1145687c84"
+  url "https://files.pythonhosted.org/packages/29/64/a9c6ef31cc49887a8688530d883240074d84647284b9d32f97fcb1e70d6b/dxpy-0.423.0.tar.gz"
+  sha256 "a514227c6c8181993efb59c3f791651073086849a18a4c5f4500bbb3af58ea1c"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a020e559e7ed4017c980a7d25b5ab44087bda9559f31a76c82891fa45e15c2de"
-    sha256 cellar: :any, arm64_sequoia: "854d3da4a7e10afade84e3c8edc128c5af7d2c957dfffd85cb8fa454ec91620d"
-    sha256 cellar: :any, arm64_sonoma:  "0c2998e4a4b5a79f6e2c7450d6569da9e75ee2f15c6cbfbe21da04533b2bbd3e"
-    sha256 cellar: :any, arm64_linux:   "e00b75781ae74d94fdc69446bc510588c9d3245febba584bc62a4c0504567daf"
-    sha256 cellar: :any, x86_64_linux:  "e8852e1549925028a9fe7de8b70aacecd1dfc190d19cfba283403a6b616e845b"
+    manifest_sha256 "ed5990efc941079bf17524177cbeed0b6151c4c49670f37b575ba3380b82f324"
+    sha256 cellar: :any, arm64_golden_gate: "7dcb4d1ad80817da2c55f7b4edb6a07ffaea77944f3af48e85e8da9aa163acb3"
+    sha256 cellar: :any, arm64_tahoe:       "3f318f29cd101c3e803333b6cc70d5dc284bbe66424e75099506cca6659656b0"
+    sha256 cellar: :any, arm64_sequoia:     "aee2f3de63261db3da8535121c3a11c0868a81ac4f4845d62a9b52bc5af537de"
+    sha256 cellar: :any, arm64_linux:       "7e205c47a873352884788e7192daadf45cb8f4673f89122524226031c1c56b9d"
+    sha256 cellar: :any, x86_64_linux:      "25451965b514b0de651fb8e3461e3efbae207fa6149dfe80d32f59cceeac3d42"
   end
 
   depends_on "aws-c-auth"
@@ -26,32 +27,25 @@ class Dxpy < Formula
   depends_on "aws-checksums"
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
-  depends_on "python@3.14"
-  depends_on "s2n"
-
-  on_macos do
-    depends_on "aws-c-compression"
-    depends_on "aws-c-sdkutils"
-    depends_on "openssl@3"
-  end
+  depends_on "python@3.15"
 
   conflicts_with "deno", because: "both install `dx` binaries"
 
   pypi_packages exclude_packages: %w[cryptography certifi websocket-client]
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/87/6f/5a73f04007ca950701765949209f068da628bd11f9c2da287278ce91e0ee/argcomplete-3.7.2.tar.gz"
-    sha256 "aad8b69a0b9969edb62db0d1752354c0d50717b10e0cbb00e2a958381b9fc6b9"
+    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
+    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
   end
 
   resource "awscrt" do
-    url "https://files.pythonhosted.org/packages/fd/d5/7bb52ee6dfcb36abfc787d5512c8d11fb231f1a7caac7c52479d98ed8dd6/awscrt-0.36.2.tar.gz"
-    sha256 "6a6ad171cc3bb2763fb006c9c5c1c3df85d9c1d30b2ca0908ce539e5ee694629"
+    url "https://files.pythonhosted.org/packages/bb/02/2a724318c05aa0e6e74e2537e3a841097ad2aeb737bdc27c6a74ce72358f/awscrt-0.36.4.tar.gz"
+    sha256 "5b6a53f10e8dd060e7c0c91d063831137239c234877a6d1f03b277dfbac0c507"
   end
 
   resource "crc32c" do
-    url "https://files.pythonhosted.org/packages/b8/2a/1b7eadbd3c858204a90406a2a1e0dccd1592f69b77ec278a202fa325c50f/crc32c-2.9.tar.gz"
-    sha256 "d6d2ae0299a417e5fb2e3641838cec34a23778a62fb4ce928792366476c1983b"
+    url "https://files.pythonhosted.org/packages/f6/07/b5fabe88654f5eded3e4b6d84cde572dd0280a7362a6a5b698bbd77be5df/crc32c-2.9.post0.tar.gz"
+    sha256 "6a089e0340de8438e836a09e613c6b541675d0f3aa92b3fe34295aaba62f014f"
   end
 
   resource "psutil" do
@@ -60,18 +54,18 @@ class Dxpy < Formula
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz"
-    sha256 "37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
   end
 
-  resource "six" do
-    url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
-    sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
+  resource "tzdata" do
+    url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
+    sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   # Issue ref: https://github.com/dnanexus/dx-toolkit/pull/1530
@@ -84,9 +78,13 @@ class Dxpy < Formula
     end
   end
 
+  allow_network_access! :build
+
   def install
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBCRYPTO"] = "1"
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBS"] = "1"
+    # Avoid overlinking to aws-c-* indirect dependencies
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
 
     virtualenv_install_with_resources
   end

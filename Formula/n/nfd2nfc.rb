@@ -1,20 +1,26 @@
 class Nfd2nfc < Formula
   desc "Convert filesystem entry names from NFD to NFC for cross-platform compatibility"
   homepage "https://github.com/elgar328/nfd2nfc"
-  url "https://github.com/elgar328/nfd2nfc/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "76ba19c0d93fb0e1020f6758cde0c9fc3308ee682afab524b6f1f1fdc084c4a0"
+  url "https://github.com/elgar328/nfd2nfc/archive/refs/tags/v3.0.4.tar.gz"
+  sha256 "7d6630722d3bdd404d5dc7d35d586f4e21bdcf5c9c1e3d8bb6cc48e134b3f3f0"
   license "MIT"
   head "https://github.com/elgar328/nfd2nfc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "758878a854fcc43aac88516abac91bed3661382cc01ca32662da3bd102ff2971"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2427d41aa6715e1c6988495abeda198c5f58ce2cfff32e6686e4c68457d1462d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f9047a9ba262f39e7a4bb18fa027e94b44efdd994e6754b5624711d7a5658092"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7b2435805f7bdf8fcc3adb49f9faafb7bd2bf72b36ee497f3aa54f9b2782c3ec"
+    manifest_sha256 "3a9efad9d690872fa6e28b79b881418bfd72dc37e1d211ea0df224459f629193"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5dcb0b1f00bedf36581af7374e8bd3e9a07ed0a6e141170ab19b6b7bbd013bab"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4bef5fd8261aff7211555e52635a7ed9d422a4ce7b7d7f116b29eecdaf181a90"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50084005f029bdadfc47057f8c10875c231ffb98be22827ce4841b37dfa05fbf"
   end
 
   depends_on "rust" => :build
   depends_on :macos
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "nfd2nfc")
@@ -45,7 +51,7 @@ class Nfd2nfc < Formula
       mode = "recursive"
     TOML
 
-    spawn bin/"nfd2nfc-watcher" do |watcher_pid|
+    with_test_process(bin/"nfd2nfc-watcher") do
       sleep 2
 
       # NFD name: Korean "가" decomposed (ᄀ + ᅡ)
@@ -62,9 +68,6 @@ class Nfd2nfc < Formula
       (ignore_dir/nfd_name).write("test")
       sleep 1
       assert_path_exists ignore_dir/nfd_name
-    ensure
-      Process.kill("TERM", watcher_pid)
-      Process.wait(watcher_pid)
     end
 
     # 3. TUI Config tab test

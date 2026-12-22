@@ -11,18 +11,13 @@ class Bonniexx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "751104c5d03e4f91086a337c4ed4b12acd1464170f67b994cf20ec30f6456176"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "2cdb858040bf6e8c19142a19932a6aa6294c863a4b3f7b2faebd5ebcb945ee29"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "748ee8216cf3b93d071f7fd95977e3d7a7ef28dd3c73467b212ef9594b037f7d"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "bb48f4977b6fffe6260f6adf6a20b15d0e33ef6f0f70a3d5fe36f3d1cd708c3c"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "0cfe1657cc446af26bc4d3f2cf50e4a804fa98539993a007ab13b466536cda1d"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "902ceb61db37a6795eee8d7941a44633faa38bcd9c2a4b952bf837bab0ee6d59"
-    sha256 cellar: :any_skip_relocation, sonoma:         "097a86502ffbab14bbae35829de5d631181c0ff0db9e214d1b7c6c3899e1d5c2"
-    sha256 cellar: :any_skip_relocation, ventura:        "6f87cb770bbb2cac134625c7998bd3bc0974ceaaf9d352045a5659adba6d6ae6"
-    sha256 cellar: :any_skip_relocation, monterey:       "d6203a132a5f2e56a85356d5dd9c4545af59e7199b72eaca3a9571d171322d5a"
-    sha256 cellar: :any_skip_relocation, big_sur:        "75e1876579c6638c1e4c0509af5c76950ae379b034e6a051d091593cb08c1ddd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "d88efefa2ddd179f4ba11870b49a1c4166b44be03930ed9b801c070dd6f86ceb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "f0418a37628a09a44eeb05aecca9b6fc6149dcfdf40729d4a41f754f030fac51"
+    rebuild 1
+    manifest_sha256 "6aeedeb42b6e7207a7bf7157ae09657c22c5fb41b40b504287d4f23811805f3b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84fd1e486465aeb00c1a1f8c3820b336cfafef7867d4bccbdcc873d9ae596ec2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "08e292d8b9ed4e96aa54ebc50f0fa67e43b2fc99ce817b8ba515861dbe7f8668"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ceed0542a0147c3b8a902aedd2c8bf87377a88f50ea65ba5da4c9e8faf85ee4"
+    sha256 cellar: :any,                 arm64_linux:       "1ec4e0f867669e824aee81620de70aff90f4d59620b602cd8de354bcc6cd1db1"
+    sha256 cellar: :any,                 x86_64_linux:      "ed2ec705d02407601e3709ded19555954d2cb1d0966efdc7260e4d14165e9fee"
   end
 
   # Remove the #ifdef _LARGEFILE64_SOURCE macros which not only prohibits the
@@ -30,9 +25,11 @@ class Bonniexx < Formula
   # also incorrectly tests for it in the first place. The ideal fix would be to
   # replace the AC_TRY_RUN() in configure.in if the fail code actually worked.
   patch do
-    file "Patches/bonnie%2B%2B/remove-large-file-support-macros.diff"
+    file "Patches/bonnie++/remove-large-file-support-macros.diff"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     ENV.cxx11

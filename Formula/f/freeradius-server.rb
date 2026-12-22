@@ -1,10 +1,9 @@
 class FreeradiusServer < Formula
   desc "High-performance and highly configurable RADIUS server"
   homepage "https://freeradius.org/"
-  url "https://github.com/FreeRADIUS/freeradius-server/releases/download/release_3_2_10/freeradius-server-3.2.10.tar.gz"
-  sha256 "40e0cdfdcceb22cf0acb79bc29cf7c32995466a61fda09445ce5220608a55afd"
+  url "https://github.com/FreeRADIUS/freeradius-server/releases/download/release_3_2_11/freeradius-server-3.2.11.tar.gz"
+  sha256 "6cc6be535ca33ad13080b7d4114b75f810a946f11ae0788f54557a271066b114"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 1
   head "https://github.com/FreeRADIUS/freeradius-server.git", branch: "master"
 
   livecheck do
@@ -16,18 +15,18 @@ class FreeradiusServer < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "532b3720fb3fc420f4585af91d229398d6ac2ffa377954ee84f282870fca1fb2"
-    sha256 arm64_sequoia: "cdb9e076e72940aa871e452671283bb683e987c43c71bdf51a8283c60bb6a157"
-    sha256 arm64_sonoma:  "7dfe6d59e276163df2bf90211f1b89a2db3e480068f5cff66af3a65fc5010c2b"
-    sha256 sonoma:        "237c68e330d5f43f2c772dcbeec6f40d6e7c4ab3f4d4baf08cbac481d3ddd7ae"
-    sha256 arm64_linux:   "277c2f46a945caba616e1f4b25b9ecf00fe14d6bcb7537d4cf6f4ebf454debc0"
-    sha256 x86_64_linux:  "f5b14e3602ba57cdb296bd1aee12f3440043f9ae958d8d8f7014b2d95b1b8680"
+    manifest_sha256 "87c66f3db0b25631dc0de68325275d4280ab248db8bedc0bee5067f72e71545b"
+    sha256 arm64_golden_gate: "c6529f174ebda0bfbe5b6c9c06a345da27e95cb965ba358c991bad6efaebc015"
+    sha256 arm64_tahoe:       "c2a068e9b3375d8602b3c9f92551fe1b51be0382aeee7f1ab4ec72d428829505"
+    sha256 arm64_sequoia:     "d5ccc04cd42f6ba3b34fd5c5ac35ad8f02fdd613adc96ddce5aa6096e33c41da"
+    sha256 arm64_linux:       "a753a9d5af92edcdf82ecd1ae27924367b5f7e7ddd2a57196ac4d14ad354626d"
+    sha256 x86_64_linux:      "9b6535df0fb1055363589575de17d3a8b99a28c69b61f281991d8ac321b4c2a9"
   end
 
   depends_on "collectd"
   depends_on "json-c"
-  depends_on "openssl@3"
-  depends_on "python@3.14"
+  depends_on "openssl@4"
+  depends_on "python@3.15"
   depends_on "talloc"
 
   uses_from_macos "krb5"
@@ -45,14 +44,17 @@ class FreeradiusServer < Formula
     depends_on "gdbm"
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
 
+    openssl = dep("openssl")
     args = %W[
       --sbindir=#{bin}
       --localstatedir=#{var}
-      --with-openssl-includes=#{formula_opt_include("openssl@3")}
-      --with-openssl-libraries=#{formula_opt_lib("openssl@3")}
+      --with-openssl-includes=#{openssl.opt_include}
+      --with-openssl-libraries=#{openssl.opt_lib}
       --with-talloc-lib-dir=#{formula_opt_lib("talloc")}
       --with-talloc-include-dir=#{formula_opt_include("talloc")}
     ]

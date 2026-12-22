@@ -6,18 +6,20 @@ class OpenJtalk < Formula
   license all_of: ["BSD-3-Clause", "CC-BY-3.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "cb7361d9bbf78cc39da0b9992981dc8485c7f5ac0f5f3f191f5e0b27c8c1b9ed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "51df7e0512ffe97b112a49dcb57c51da678a0cce2893cf8e3a9430044aef7d7f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "01962b472c100d6d7e9e3b908f31bed428eabf103cdd8c0a64d5611b59bccb58"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "481210a86e81dd0e1deee82d4e046025d9b1cb273352b75744404f7bc30c9400"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "a6fb63e85e6e7e5b3e6bc4071fe38e9bca7f3f820deb6838a4a6b700529b02c5"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "c0e84db4a3e1d2a336eb2da7f1060845f35ac1db68be727e524dcbfdb2f785ad"
-    sha256 cellar: :any_skip_relocation, sonoma:         "083c7ea85b750c1479190d22ccd418d55753705653536132294e185c756246fa"
-    sha256 cellar: :any_skip_relocation, ventura:        "54f06b56bf45958a2df00f97459427d4afc13cfc9017936c7f26b0c33635b5ed"
-    sha256 cellar: :any_skip_relocation, monterey:       "6d2bd635abd20f62e50e9d39be4d2b1c50f1bb2a94d87bc2ab396d4f0afba310"
-    sha256 cellar: :any_skip_relocation, big_sur:        "b68172f2ccf166ea5e1b46c1908714386cfb24dcafa374a1ab172faa4844cc9a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "bb8ac88296db73881f77f3b343ac172562036e06132e06603ca18c8ab66e372d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "09fa6df65a5004730ee6d41ca9580ccd58933ddc33c6b3f64f1ba732ce7f3ce8"
+    manifest_sha256 "2214b5cb30b2ae3df88f22167b3e0df125837be57200ddbbfc99795b4b4a901d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f88ec5e20185e1a1153b6bd3f7f6d5f1a256e01a57dd130ef9a11fbe0bd67d1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cb7361d9bbf78cc39da0b9992981dc8485c7f5ac0f5f3f191f5e0b27c8c1b9ed"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51df7e0512ffe97b112a49dcb57c51da678a0cce2893cf8e3a9430044aef7d7f"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "01962b472c100d6d7e9e3b908f31bed428eabf103cdd8c0a64d5611b59bccb58"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "481210a86e81dd0e1deee82d4e046025d9b1cb273352b75744404f7bc30c9400"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "a6fb63e85e6e7e5b3e6bc4071fe38e9bca7f3f820deb6838a4a6b700529b02c5"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "c0e84db4a3e1d2a336eb2da7f1060845f35ac1db68be727e524dcbfdb2f785ad"
+    sha256 cellar: :any_skip_relocation, sonoma:            "083c7ea85b750c1479190d22ccd418d55753705653536132294e185c756246fa"
+    sha256 cellar: :any_skip_relocation, ventura:           "54f06b56bf45958a2df00f97459427d4afc13cfc9017936c7f26b0c33635b5ed"
+    sha256 cellar: :any_skip_relocation, monterey:          "6d2bd635abd20f62e50e9d39be4d2b1c50f1bb2a94d87bc2ab396d4f0afba310"
+    sha256 cellar: :any_skip_relocation, big_sur:           "b68172f2ccf166ea5e1b46c1908714386cfb24dcafa374a1ab172faa4844cc9a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bb8ac88296db73881f77f3b343ac172562036e06132e06603ca18c8ab66e372d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "09fa6df65a5004730ee6d41ca9580ccd58933ddc33c6b3f64f1ba732ce7f3ce8"
   end
 
   resource "hts_engine API" do
@@ -34,6 +36,8 @@ class OpenJtalk < Formula
     url "https://downloads.sourceforge.net/project/mmdagent/MMDAgent_Example/MMDAgent_Example-1.8/MMDAgent_Example-1.8.zip"
     sha256 "f702f2109a07dca103c7b9a5123a25c6dda038f0d7fcc899ff0281d07e873a63"
   end
+
+  deny_network_access!
 
   def install
     resource("hts_engine API").stage do

@@ -1,9 +1,10 @@
 class Graalvm < Formula
   desc "JDK distribution with Graal compiler and Native Image"
   homepage "https://www.graalvm.org/"
-  url "https://github.com/oracle/graal/archive/refs/tags/graal-25.3.4.1.tar.gz"
-  sha256 "b23958094838298a9959d6f189f064915504ba2dd827c07c14fab0febd9e2d8c"
+  url "https://github.com/oracle/graal/archive/refs/tags/graal-25.6.5.1.tar.gz"
+  sha256 "3f7b06acfd347a37274c783cad95472c0d982d7ed81e0d0fe3ca6ad76e4e8172"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
+  compatibility_version 1
 
   livecheck do
     url "https://github.com/graalvm/graalvm-ce-builds"
@@ -11,11 +12,12 @@ class Graalvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3fb2dc918c9eee6fe867ed67ffe032145b16635fd35090033d0f3b7bb6fc86f0"
-    sha256 cellar: :any, arm64_sequoia: "f12bfb3fa10e9293562c1663153063bf738624ec3a729cc4c077d5e7cf226b8a"
-    sha256 cellar: :any, arm64_sonoma:  "b49a50e8facc9cb6dbc68b3cec8540081920e46c229007d1263ed6857581fadc"
-    sha256               arm64_linux:   "31a115f3cf1412c6b7cadc0b643fcf35280a7e037d97c01707524e3ea1499528"
-    sha256               x86_64_linux:  "bb445c3d5c0e26a771bd65eab529323afd8238d70fd626410963ae2fe4fad63a"
+    manifest_sha256 "71a91aeb4f7aa447d0338e9977bcbd1babca0c02a0708b4e3a8d2a14f12b3729"
+    sha256 cellar: :any, arm64_golden_gate: "123915038f75e55c3e2c9b2f843253f7e81fdbc1d3d7ec7e613d1148dc9495c2"
+    sha256 cellar: :any, arm64_tahoe:       "8c5e1dbac816916b36ba2474bbd2087622267abb1a5d692e28cf378eada4bb59"
+    sha256 cellar: :any, arm64_sequoia:     "8af3e6c4366e184d2f603adf45184a26efa729ef6c6220839329fd466a9230f4"
+    sha256               arm64_linux:       "f3b8268bb35194f404fe2ac972aea941de14570980ad2ded8d0723499136286b"
+    sha256               x86_64_linux:      "531182ffc1410ea3d40c50abc8b0cc4a8d882c0122fa5ee1c1f9e94755db8523"
   end
 
   keg_only "installs a JDK which shadows openjdk"
@@ -55,9 +57,9 @@ class Graalvm < Formula
   end
 
   resource "labs-openjdk" do
-    url "https://github.com/graalvm/labs-openjdk/archive/refs/tags/jvmci-25.3-b22.tar.gz"
-    version "25.3-b22"
-    sha256 "b93afb50b186b69d15c573706fb00d326a35f1a7f05f76b3dd4ac4201df2d98e"
+    url "https://github.com/graalvm/labs-openjdk/archive/refs/tags/jvmci-25.6-b29.tar.gz"
+    version "25.6-b29"
+    sha256 "d83845116f0fdbe8c0d804e9450e776f192d610eb3ca4c011658ca9be475b8b4"
 
     livecheck do
       url "https://raw.githubusercontent.com/oracle/graal/refs/tags/graal-#{LATEST_VERSION}/common.json"

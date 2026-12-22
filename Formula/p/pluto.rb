@@ -1,21 +1,27 @@
 class Pluto < Formula
   desc "CLI tool to help discover deprecated apiVersions in Kubernetes"
   homepage "https://fairwinds.com"
-  url "https://github.com/FairwindsOps/pluto/archive/refs/tags/v5.24.3.tar.gz"
-  sha256 "0768ca0d76ecafbda4c810ff52dcb3b2739d9472e3f251c6673626e8773dd1db"
+  url "https://github.com/FairwindsOps/pluto/archive/refs/tags/v5.24.7.tar.gz"
+  sha256 "bb04e3d7df7869dbe3a51d81ac0ad5b6be646fedb9f1f89776912350aaf57e24"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/pluto.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e58e0ddb3c45d3398c260eaf9ec3528a80b09f0453224fb2b651ce0258df27e1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e58e0ddb3c45d3398c260eaf9ec3528a80b09f0453224fb2b651ce0258df27e1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e58e0ddb3c45d3398c260eaf9ec3528a80b09f0453224fb2b651ce0258df27e1"
-    sha256 cellar: :any_skip_relocation, sonoma:        "467aafc338ed8f2762c76c4f337a4340f91fef789636f1b57cda32cd9b8177cb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c80598275eeb984cd64fc71e1422581c0387f7d1cf6f332ad06083d03a0162f8"
-    sha256 cellar: :any,                 x86_64_linux:  "406a26cebf2851eee248b6311aa99725f2c0c9123a9bc04adfc7f75b5ea42d01"
+    manifest_sha256 "ccbf9f791431ca09a38b825c678dc43b65f6d162c99cd91e34d0b0cede933f30"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b46ff39149dd9be98b46528c52f1e00c9ebcb5525f1ba6624c823cd573faf8c1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b46ff39149dd9be98b46528c52f1e00c9ebcb5525f1ba6624c823cd573faf8c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b46ff39149dd9be98b46528c52f1e00c9ebcb5525f1ba6624c823cd573faf8c1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2142e67896c762be4095b2aa93754422b47bb2c647aba982f67fc8650c444126"
+    sha256 cellar: :any,                 x86_64_linux:      "29ed42f0dae888171fd826f21bef8d6163c76fa19cd92256f9199d085f85187b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "cmd/pluto/main.go"

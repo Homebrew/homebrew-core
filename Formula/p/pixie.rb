@@ -14,26 +14,35 @@ class Pixie < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "83b266db822d9793caf6cf5a03e8317e02739f0d5f9406ca81beaec183f0146e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1d6e42fdcbc35d05f2eeaffdf327ee3ca07e8e8ae7f07d418441f7446eee67f0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "381b9ea04db887835776f25887660ff3377ab78da55c8e71408d7c0f023e499f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fd4ac012e19ff02c9ab8717d1a2fdc49b1da39ad8a37075d3d3bc848b353b0d5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c86ec5008b0fbbeab19146112fb8b9474b41c09ec3de504c30727bf119b9b1cd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f803b6103598540b99c6ad6f663c4240bba259e6da0ee27f7453e3cde980f80d"
+    manifest_sha256 "8e28aff0cb9090ecf44bafe2a2f13a8ff1e78512dac67299b9d33eed10e5c6b8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5aa120d8ce9d2457672f97163d371c93a6deddd37b4f525954f9439058ba726e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83b266db822d9793caf6cf5a03e8317e02739f0d5f9406ca81beaec183f0146e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d6e42fdcbc35d05f2eeaffdf327ee3ca07e8e8ae7f07d418441f7446eee67f0"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "381b9ea04db887835776f25887660ff3377ab78da55c8e71408d7c0f023e499f"
+    sha256 cellar: :any_skip_relocation, sonoma:            "fd4ac012e19ff02c9ab8717d1a2fdc49b1da39ad8a37075d3d3bc848b353b0d5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c86ec5008b0fbbeab19146112fb8b9474b41c09ec3de504c30727bf119b9b1cd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f803b6103598540b99c6ad6f663c4240bba259e6da0ee27f7453e3cde980f80d"
   end
 
   depends_on "go" => :build
 
   conflicts_with "px", because: "both install `px` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     semver = build.head? ? "0.0.0-dev" : version
+    build_number = revision + bottle&.rebuild.to_i + 1
     ldflags = %W[
       -X px.dev/pixie/src/shared/goversion.buildSCMRevision=#{Utils.git_short_head}
       -X px.dev/pixie/src/shared/goversion.buildSCMStatus=Distribution
       -X px.dev/pixie/src/shared/goversion.buildSemver=#{semver}
       -X px.dev/pixie/src/shared/goversion.buildTimeStamp=#{time.to_i}
-      -X px.dev/pixie/src/shared/goversion.buildNumber=#{revision + bottle&.rebuild.to_i + 1}
+      -X px.dev/pixie/src/shared/goversion.buildNumber=#{build_number}
       -X px.dev/pixie/src/shared/goversion.builtBy=#{tap.user}
     ]
     system "go", "build", *std_go_args(ldflags:, output: bin/"px"), "./src/pixie_cli"

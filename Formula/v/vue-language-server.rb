@@ -1,20 +1,18 @@
 class VueLanguageServer < Formula
   desc "Vue.js language server"
-  homepage "https://deepwiki.com/vuejs/language-tools"
-  url "https://registry.npmjs.org/@vue/language-server/-/language-server-3.3.11.tgz"
-  sha256 "dbd73606bc0691431fceb5aa5d278af0178d39c1154ca6878c526e704cf00594"
+  homepage "https://github.com/vuejs/language-tools"
+  url "https://registry.npmjs.org/@vue/language-server/-/language-server-3.4.4.tgz"
+  sha256 "640c0f6ce04f38f9f7e9b4ba394877fe2e59ef0e5bd18dad00f3c41447050c58"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6b50bae93c087d8cc00862ac325461c139246a992d3d62366a77d6d56b21e888"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6b50bae93c087d8cc00862ac325461c139246a992d3d62366a77d6d56b21e888"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6b50bae93c087d8cc00862ac325461c139246a992d3d62366a77d6d56b21e888"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f82b0b77584cfc37ff40d3dd1a7783fc6c5724331c9181656d6beea0771d9c49"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b83f264426a02ba47c2cf73d1423fa27594941fd73ddd4ce5d271c19de5b1aa2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0453b3641734dd78c4a23edbf8991c09f4a80069594d4aa7139148d0c197b6a0"
+    manifest_sha256 "243283b3c6412c6c354c3c26320401b91277c8b5fa51c1d96cdedc9d1cf89a83"
+    sha256 cellar: :any_skip_relocation, all: "ead8b71afd27614eff0a36c9147542775b48e6399165895a9ca79c9da3272c74"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

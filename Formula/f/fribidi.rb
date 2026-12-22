@@ -1,20 +1,24 @@
 class Fribidi < Formula
   desc "Implementation of the Unicode BiDi algorithm"
   homepage "https://github.com/fribidi/fribidi"
-  url "https://github.com/fribidi/fribidi/releases/download/v1.0.16/fribidi-1.0.16.tar.xz"
-  sha256 "1b1cde5b235d40479e91be2f0e88a309e3214c8ab470ec8a2744d82a5a9ea05c"
+  url "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz"
+  sha256 "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "4f6b90cece7f5eb2491a4938689366c84e5cba64e4a99009f20c92aaf341d186"
-    sha256 cellar: :any,                 arm64_sequoia: "4904bb3375c1b1f2539cb657fbf17b0d93c050904febbba51e9dd690f3540e3b"
-    sha256 cellar: :any,                 arm64_sonoma:  "0b03218a59bba62ca5a27b1a59d8c63f40478e3a957192121e1b2c593fcdb80c"
-    sha256 cellar: :any,                 arm64_ventura: "334c412359217397f5e5c5ad082540ac3d5d494ef543d81c01f4e482b36b699b"
-    sha256 cellar: :any,                 sonoma:        "abda3f3925574ac53d9fa5a7629102dda29132a64cf1a9f756eedc3258d1e855"
-    sha256 cellar: :any,                 ventura:       "70e46d9ac5dafc34d891f6d4e1fea8416e23383c30a3ef7b52250295a9643643"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f77859595dfecda802be39353e61b545c1cf1c67e9630f9441be68010f555d00"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "da83ac3be7e395ab2444c0968fb3dce389161f10c2b481ddd4b18a9056bc2d60"
+    manifest_sha256 "3f0ae504852e800363955b836b1b18f502992c0754297cc8b062dc052a331d3d"
+    sha256 cellar: :any, arm64_golden_gate: "8509ef7fdecd81cce30f0831067a8f33453f836ec560a73809ccef32d6a8e1b6"
+    sha256 cellar: :any, arm64_tahoe:       "ae519b32a32cdee65b95c9f89bbe6d0ad995de5d4e0431f7486e055ffec9ad66"
+    sha256 cellar: :any, arm64_sequoia:     "a6b2601a1cfa7c14ecc0b98a2018a5ec1b11a8ca939918442b770964abf601ca"
+    sha256 cellar: :any, arm64_linux:       "6554d52eeba10c1ae84a31a72a30a4dbcbe6f33bd88917f8c9ce5c70eafe9b89"
+    sha256 cellar: :any, x86_64_linux:      "35a6b2a9fcfe67c0ac51736db8030c27d50e523cf77d83b89253735d7fae370d"
   end
+
+  depends_on "help2man" => :build
+  depends_on "pkgconf" => :build
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-debug",

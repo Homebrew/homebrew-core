@@ -3,37 +3,46 @@
 class PythonPackaging < Formula
   desc "Core utilities for Python packages"
   homepage "https://packaging.pypa.io/"
-  url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-  sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+  url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+  sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   license any_of: ["Apache-2.0", "BSD-2-Clause"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f7ce5f0b6af0dd3231f10ad0715140a36c56e360011d2574390324f655c43368"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f7ce5f0b6af0dd3231f10ad0715140a36c56e360011d2574390324f655c43368"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f7ce5f0b6af0dd3231f10ad0715140a36c56e360011d2574390324f655c43368"
-    sha256 cellar: :any_skip_relocation, sonoma:        "091d97d0c398a712bf90d0f965d37027ae09e6713ba50054f571fa58ddf50512"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f7ce5f0b6af0dd3231f10ad0715140a36c56e360011d2574390324f655c43368"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f7ce5f0b6af0dd3231f10ad0715140a36c56e360011d2574390324f655c43368"
+    manifest_sha256 "287ce66d3864bc8e15fdd3205ef909b725c76fdc91712b570ba742b154d282e0"
+    sha256 cellar: :any_skip_relocation, all: "9ee62437879827ffd8db0f4da03f8d16afa4433e748f9016d6ba56de9b9dfe23"
   end
 
-  depends_on "python@3.13" => [:build, :test]
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
 
-  def pythons
-    deps.map(&:to_formula)
-        .select { |f| f.name.start_with?("python@") }
-        .map { |f| f.opt_libexec/"bin/python" }
-  end
+  allow_network_access! :build
 
   def install
-    pythons.each do |python|
-      system python, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+
+    # Pure python installation can be used on different Python versions
+    # Add symlinks to use on all externally-managed pythons
+    extra_pythons = Keg.for(python3).to_formula.versioned_formulae.select { |f| f.version >= "3.12" }
+    extra_site_packages_list = extra_pythons.map { |f| lib/"python#{f.version.major_minor}/site-packages" }
+    python_version = Formula["python-freethreading"].version.major_minor
+    extra_site_packages_list << (lib/"python#{python_version}t/site-packages")
+    site_packages = prefix/Language::Python.site_packages(python3)
+    site_packages.find.select(&:file?).each do |path|
+      extra_site_packages_list.each do |extra_site_packages|
+        (extra_site_packages/path.relative_path_from(site_packages)).dirname.install_symlink path
+      end
     end
   end
 
   test do
-    pythons.each do |python|
-      system python, "-c", "import packaging"
-    end
+    system python3, "-c", <<~PYTHON
+      from packaging.version import Version, parse
+      v1 = parse("1.0a5")
+      v2 = Version("1.0")
+      assert v1 < v2
+    PYTHON
+
+    # Check that the wheel is safe to use on all pythons
+    wheel = prefix/Language::Python.site_packages(python3)/"packaging-#{version}.dist-info/WHEEL"
+    assert_match(/^Tag: py3-none-any$/, wheel.read)
   end
 end

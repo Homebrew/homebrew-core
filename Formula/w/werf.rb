@@ -1,8 +1,8 @@
 class Werf < Formula
   desc "Consistent delivery tool for Kubernetes"
   homepage "https://werf.io/"
-  url "https://github.com/werf/werf/archive/refs/tags/v2.75.3.tar.gz"
-  sha256 "44efae6e7542a7d929fcc222000f633372239ff24e3d079beacd980adb461070"
+  url "https://github.com/werf/werf/archive/refs/tags/v3.14.0.tar.gz"
+  sha256 "b2b6027fe87047f483f5275ca94eb53c25fe2887fa3aea11aa21a12ef3507b89"
   license "Apache-2.0"
   head "https://github.com/werf/werf.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Werf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4ccaca4e9dd17613a3436da023cb8f5cf82fbde35060f0f56beaf45bf4691abe"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a28b9813a91c9bb002d321651fc4f52536f5082a03b679983ead7b5eae09e3c3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9eb00da6f89ae458b1b9e82cfb088ba0cb133d18e047694fa6797c47ebc1c5fd"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ba254c94cbd8a0c3b9e078a34756de81c617dc6320fabe61a3b71e169a3d512d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "311b9b44c3db926a5ddb1a285d7c9209ac5b16432d4406d413caad8bfdee2d84"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "415197a216ce03dba12ac077c4b7c9018da957007bc14fa758f31ebc12da9507"
+    manifest_sha256 "abb79ffe71233567eed9cc530056eedb36e770358a73b9b5dec651c52ee84f73"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88c333cbe678f9ad42d35500c09c577ec2f33c7d3ac737813bd0014f1f357a75"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73b45fbcb41bc1f757d75f1e603ba09a72d2800cd6c68cbf912e0c86afe6de65"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69e6b3aab49810460446d23171a44f71c3a5a5772ed0f43787715981bd405a16"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2ff0bc1ceead94dae7207e370ce291b27345502b434b865524e9f13ec81e6ae8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a3286d3c3fd6e9edcbce568fd74822170b520fbd46a191d27cd497582bf8163f"
   end
 
   depends_on "go" => :build
@@ -29,10 +29,16 @@ class Werf < Formula
     depends_on "btrfs-progs" => :build
   end
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1"
 
-    ldflags = %W[-X github.com/werf/werf/v2/pkg/werf.Version=#{version}]
+    ldflags = %W[-X github.com/werf/werf/v3/pkg/werf.Version=#{version}]
     tags = %w[dfrunsecurity dfrunnetwork dfrunmount dfssh containers_image_openpgp]
     if OS.linux?
       ldflags += %w[-linkmode external -extldflags=-static]

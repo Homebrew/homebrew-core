@@ -1,8 +1,8 @@
 class RRig < Formula
   desc "R Installation Manager"
   homepage "https://github.com/r-lib/rig"
-  url "https://github.com/r-lib/rig/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "a0f00e7c84573c15819cf7d907dd8668ad67a31784b07e1edd59039e514675fd"
+  url "https://github.com/r-lib/rig/archive/refs/tags/v0.12.1.tar.gz"
+  sha256 "e172c85dde5ea18c61430a42e7ba83f33ef7b62716703aebf0d03be5ff213ec5"
   license "MIT"
 
   livecheck do
@@ -11,17 +11,22 @@ class RRig < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "65b85df1c4324713324196fb256f99a49b66699dada1f040e71451610c39eae6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d4e421e0ab51394d40e0e8e72513a0465753840c809808c87605dd471a6b7bc9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5cd7e40ecc47ec03a4a9c27dfa8ca18f2dfe298d07c936e4f5d281513e505e67"
-    sha256 cellar: :any_skip_relocation, sonoma:        "37d62621eb1f01413a185009e93b424efa6ed14a5de5e14e81e8f367af78cb35"
-    sha256 cellar: :any,                 arm64_linux:   "78301c10dda15d1c359a552706b603ae3bd87ae66c45f95061dc89a0e62dd27a"
-    sha256 cellar: :any,                 x86_64_linux:  "b278bf851710cf4251259f1870c64d3b23868eeece7fbd19d1c4456b582f187c"
+    manifest_sha256 "cfabfd4bf1a06dba74f046bada2210dd3ef4c30eff0f2c3da75c8299ac34d2a4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d25142bc0234ad85c276656341d21bab4f0aba978ecd14ee1e635ca2b4b2eb1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8c6182645ab4ca8f649a73c0cef01cee59389aa827d3d30c3555811960bdf7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15dd34905eecf7af67a03a9c3535dc6b34cc76f1f99d35dc701f920e61e1b7f2"
+    sha256 cellar: :any,                 arm64_linux:       "57f35c8f85d57f17d6a59768ada28bc7bf2bde8674c70b8ba7147b00676f2667"
+    sha256 cellar: :any,                 x86_64_linux:      "70cfbdd7f808642dd859d7b36c2dc303fec297c81683ed71e12c01f130fdb8f1"
   end
 
   depends_on "rust" => :build
 
   conflicts_with "rig", because: "both install `rig` binary"
+
+  # `build.rs` script for `rig` crate has a complicated logic for downloading resources at build-time
+  # See https://github.com/r-lib/rig/blob/main/src/repos/allpackages_embed/generate.rs for more details
+  # Allowing network access during `:build` phase to reduce maintenance burden for `:fetch` phase
+  allow_network_access! :build
 
   def install
     system "cargo", "install", *std_cargo_args

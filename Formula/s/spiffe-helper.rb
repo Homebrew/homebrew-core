@@ -1,21 +1,27 @@
 class SpiffeHelper < Formula
   desc "Tool that can be used to retrieve and manage SVIDs on behalf of a workload"
   homepage "https://github.com/spiffe/spiffe-helper"
-  url "https://github.com/spiffe/spiffe-helper/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "124b009c0dc737c5e5f7afd11eed4fe41b0ac9b98e98fc51cd1a49b38b3e6090"
+  url "https://github.com/spiffe/spiffe-helper/archive/refs/tags/v0.12.4.tar.gz"
+  sha256 "316c9c27959effc6eb6fd027112d642e56a00cae31c73be1f98c5ec02f2daea1"
   license "Apache-2.0"
   head "https://github.com/spiffe/spiffe-helper.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c489a48d0b8d1593f7badfe5b735b7038ec85fdc573027626ade3c005ee04306"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c489a48d0b8d1593f7badfe5b735b7038ec85fdc573027626ade3c005ee04306"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c489a48d0b8d1593f7badfe5b735b7038ec85fdc573027626ade3c005ee04306"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fa6bf56087d81d01a312e2c855fba496e9e3f99d8c526655f6092d783aace956"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cac2dbc3746b6296cb35a00d1ea90a96fe1ca593f52d72cde19b74b66c35c286"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3f2053bc574698df586253d646f5a5324e556b366b01d04f34c238c1aae6ac73"
+    manifest_sha256 "229ad1c798494fb716f6a0d70072f4dcf12275f3591214a231540aa769e98a1d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f2f40134b38cc74a8cb5358a31a96b627899d8e54c3d77a7284d90ebc65b817c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f2f40134b38cc74a8cb5358a31a96b627899d8e54c3d77a7284d90ebc65b817c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f2f40134b38cc74a8cb5358a31a96b627899d8e54c3d77a7284d90ebc65b817c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e679c3f142d9a508723f01b1bb2ad3668fca16d278678cea6086132ebac3961"
+    sha256 cellar: :any,                 x86_64_linux:      "1d049cfe940c8e2269314be4cf038df75568337c69fcd7fb972c7dcea4bb594f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/spiffe/spiffe-helper/pkg/version.gittag=#{version}"

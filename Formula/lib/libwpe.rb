@@ -4,6 +4,7 @@ class Libwpe < Formula
   url "https://github.com/WebPlatformForEmbedded/libwpe/releases/download/1.16.3/libwpe-1.16.3.tar.xz"
   sha256 "c880fa8d607b2aa6eadde7d6d6302b1396ebc38368fe2332fa20e193c7ee1420"
   license "BSD-2-Clause"
+  compatibility_version 1
   head "https://github.com/WebPlatformForEmbedded/libwpe.git", branch: "master"
 
   livecheck do
@@ -12,6 +13,7 @@ class Libwpe < Formula
   end
 
   bottle do
+    manifest_sha256 "0f97352c09cfd2bd13ced01289dc07e2c1898e6cac6a031408ee23efeb409bdc"
     sha256 arm64_linux:  "509848541dbc05034cdce7e67cb1d06105ee409094296f46a98d286def80ffbb"
     sha256 x86_64_linux: "e9adaa0604d9498c7fe4401bc9d8c482f4840155f5d107e04e8014c2249289ab"
   end
@@ -22,6 +24,8 @@ class Libwpe < Formula
   depends_on "libxkbcommon"
   depends_on :linux
   depends_on "mesa"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

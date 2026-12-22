@@ -2,6 +2,7 @@ class Pgloader < Formula
   desc "Data loading tool for PostgreSQL"
   homepage "https://github.com/dimitri/pgloader"
   license "PostgreSQL"
+  revision 1
 
   stable do
     # Using git checkout as Makefile runs `git archive` to create bundle
@@ -11,7 +12,7 @@ class Pgloader < Formula
 
     depends_on "sbcl" => :build
     depends_on "freetds" => :no_linkage
-    depends_on "openssl@3" => :no_linkage
+    depends_on "openssl@4" => :no_linkage
     depends_on "zstd"
 
     # Resources to avoid `git clone`-ing them in Makefile
@@ -42,12 +43,12 @@ class Pgloader < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "12b8c22a69da1b380adc072b1f8ea9b9d2bdc69d03530a566251e163c7cfbe2b"
-    sha256 cellar: :any,                 arm64_sequoia: "65977622649cc618a60bd5acaaedcce4ea0b5de39ef9a0ee3a77a5ba0819ffad"
-    sha256 cellar: :any,                 arm64_sonoma:  "69167a059b6cf21e05fba0680ca9e0184dc269b556940ce0e304d1bd731c30ef"
-    sha256 cellar: :any,                 sonoma:        "826b9b6529e101637416205667f78a0d0830f6f54c50b0b21f3ed8ef0d750758"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f5640cc4d253febe88e8531a1767f7f3e3be20521192def77bac8bbeb1b10225"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9f23ab10e44dba2d37a2581cf3ded0f0cfceb731e49af0f4565c98d60278a8a7"
+    manifest_sha256 "c97c45a8ae82074dfc35729194b6932c579aed9450112e1291b38ec2600dac4e"
+    sha256 cellar: :any, arm64_golden_gate: "e8fe4fee4c412f044630dd7895ea2ccdfaea858329311f5ae47422aa113783a1"
+    sha256 cellar: :any, arm64_tahoe:       "f165cb8d195b73c68033bbc9f88807c694f86868928e544eb3fa0efd6887831d"
+    sha256 cellar: :any, arm64_sequoia:     "6d197ce7cb750d3b7fe7df0d687ab23915f0b5c52474e2169c2de306d9c28cdc"
+    sha256 cellar: :any, arm64_linux:       "9c17f985edac3620ec52b5407be64fe0547bb34712ef157e910c3e660ce00a04"
+    sha256 cellar: :any, x86_64_linux:      "7cdd5f783ddcad605de8a46615c1d5bcfd1bae4c287e0cf4745bf4b37c605199"
   end
 
   head do
@@ -63,7 +64,9 @@ class Pgloader < Formula
     pour_bottle? only_if: :default_prefix
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     if build.stable?
       bundlename = "pgloader-bundle"
       # Improve reproducibility by avoiding master branch and git clones usage
@@ -75,7 +78,16 @@ class Pgloader < Formula
       # Creating bundle to use fixed date for reproducibly fetching dependencies. Increasing date to get
       # https://github.com/melisgl/named-readtables/commit/6eea56674442b884a4fee6ede4c8aad63541aa5b
       system "make", "build/#{bundlename}.tgz", "BUNDLENAME=#{bundlename}", "BUNDLEDIST=2026-01-01"
+    else
+      cd "clojure" do
+        system "clojure", "-P", "-T:build", "uber"
+      end
+    end
+  end
 
+  def install
+    if build.stable?
+      bundlename = "pgloader-bundle"
       bin.mkpath
       system "tar", "-xf", "build/#{bundlename}.tgz"
       system "make", "-C", bundlename, "PGLOADER=#{bin}/pgloader"

@@ -19,7 +19,7 @@ class MoltenVk < Formula
 
       livecheck do
         url "https://raw.githubusercontent.com/KhronosGroup/MoltenVK/refs/tags/v#{LATEST_VERSION}/ExternalRevisions/SPIRV-Cross_repo_revision"
-        regex(/^([0-9a-f]+)$/i)
+        regex(/^(\h+)$/i)
       end
     end
 
@@ -31,7 +31,7 @@ class MoltenVk < Formula
 
       livecheck do
         url "https://raw.githubusercontent.com/KhronosGroup/MoltenVK/refs/tags/v#{LATEST_VERSION}/ExternalRevisions/SPIRV-Headers_repo_revision"
-        regex(/^([0-9a-f]+)$/i)
+        regex(/^(\h+)$/i)
       end
     end
 
@@ -43,7 +43,7 @@ class MoltenVk < Formula
 
       livecheck do
         url "https://raw.githubusercontent.com/KhronosGroup/MoltenVK/refs/tags/v#{LATEST_VERSION}/ExternalRevisions/SPIRV-Tools_repo_revision"
-        regex(/^([0-9a-f]+)$/i)
+        regex(/^(\h+)$/i)
       end
     end
 
@@ -55,7 +55,7 @@ class MoltenVk < Formula
 
       livecheck do
         url "https://raw.githubusercontent.com/KhronosGroup/MoltenVK/refs/tags/v#{LATEST_VERSION}/ExternalRevisions/Vulkan-Headers_repo_revision"
-        regex(/^([0-9a-f]+)$/i)
+        regex(/^(\h+)$/i)
       end
     end
 
@@ -67,7 +67,7 @@ class MoltenVk < Formula
 
       livecheck do
         url "https://raw.githubusercontent.com/KhronosGroup/MoltenVK/refs/tags/v#{LATEST_VERSION}/ExternalRevisions/Vulkan-Tools_repo_revision"
-        regex(/^([0-9a-f]+)$/i)
+        regex(/^(\h+)$/i)
       end
     end
 
@@ -79,7 +79,7 @@ class MoltenVk < Formula
 
       livecheck do
         url "https://raw.githubusercontent.com/KhronosGroup/MoltenVK/refs/tags/v#{LATEST_VERSION}/ExternalRevisions/cereal_repo_revision"
-        regex(/^([0-9a-f]+)$/i)
+        regex(/^(\h+)$/i)
       end
     end
   end
@@ -90,10 +90,12 @@ class MoltenVk < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5a83a9421fb588695613464a75ea469443f9aef72db475c3b2ae64dccc97c98a"
-    sha256 cellar: :any, arm64_sequoia: "fb4d355feaf8f36631695721b1ea2ac2e63cfdced0f3044c85ed8e6305a9acbc"
-    sha256 cellar: :any, arm64_sonoma:  "69674ab4252fb0ce4c7369565105a06665af8e0c4df4c6bc251050ea012d3ece"
-    sha256 cellar: :any, sonoma:        "4d72464ad51723c9afeea216088deb733596fc6b544d4738e90824f4eb04a039"
+    manifest_sha256 "0460076b413f46d8ecec6c30e2cf220360d7b5e8fda074cdf55d29c151c306bf"
+    sha256 cellar: :any, arm64_golden_gate: "0de19dbda466d4dabcfdd57963f81764e6f33447b723623683a0a3ddde954031"
+    sha256 cellar: :any, arm64_tahoe:       "5a83a9421fb588695613464a75ea469443f9aef72db475c3b2ae64dccc97c98a"
+    sha256 cellar: :any, arm64_sequoia:     "fb4d355feaf8f36631695721b1ea2ac2e63cfdced0f3044c85ed8e6305a9acbc"
+    sha256 cellar: :any, arm64_sonoma:      "69674ab4252fb0ce4c7369565105a06665af8e0c4df4c6bc251050ea012d3ece"
+    sha256 cellar: :any, sonoma:            "4d72464ad51723c9afeea216088deb733596fc6b544d4738e90824f4eb04a039"
   end
 
   head do
@@ -129,6 +131,8 @@ class MoltenVk < Formula
   depends_on :macos # Linux does not have a Metal implementation. Not implied by the line above.
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     resources.each do |res|
@@ -174,8 +178,8 @@ class MoltenVk < Formula
 
     (libexec/"include").install "External/SPIRV-Cross/include/spirv_cross"
     (libexec/"include").install "External/SPIRV-Tools/include/spirv-tools"
-    (libexec/"include").install "External/Vulkan-Headers/include/vulkan" => "vulkan"
-    (libexec/"include").install "External/Vulkan-Headers/include/vk_video" => "vk_video"
+    (libexec/"include").install "External/Vulkan-Headers/include/vulkan"
+    (libexec/"include").install "External/Vulkan-Headers/include/vk_video"
 
     frameworks.install "Package/Release/MoltenVK/static/MoltenVK.xcframework"
     lib.install "Package/Release/MoltenVK/dylib/macOS/libMoltenVK.dylib"
@@ -213,7 +217,7 @@ class MoltenVk < Formula
         return 0;
       }
     CPP
-    system ENV.cc, "-o", "test", "test.cpp", "-I#{include}", "-I#{libexec/"include"}", "-L#{lib}", "-lMoltenVK"
+    system ENV.cc, "-o", "test", "test.cpp", "-I#{include}", "-I#{libexec}/include", "-L#{lib}", "-lMoltenVK"
     system "./test"
   end
 end

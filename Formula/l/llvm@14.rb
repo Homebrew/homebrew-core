@@ -6,12 +6,9 @@ class LlvmAT14 < Formula
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
 
-  livecheck do
-    skip "No longer developed or maintained"
-  end
-
   bottle do
     rebuild 4
+    manifest_sha256 "8639ffe589d918e3d4c5b87fc12dcc0a0af2e562c114827ef3ad772864527ce7"
     sha256 cellar: :any,                 arm64_sonoma:   "1b081d8bd775b69b5c95e98df2689844a3c44a77509bfd9adc1f169e9502c6a7"
     sha256 cellar: :any,                 arm64_ventura:  "89591ec1b0a6bcafe0e2bba53852eef97ad8d99c4135a96442e85892b02356b4"
     sha256 cellar: :any,                 arm64_monterey: "f384ea62cf9c9a18add6ab68a96ada4a4639a0b52d906304cb961d5a1c96df1b"
@@ -26,6 +23,8 @@ class LlvmAT14 < Formula
   pour_bottle? only_if: :clt_installed
 
   keg_only :versioned_formula
+
+  disable! date: "2027-04-15", because: :versioned_formula
 
   # https://llvm.org/docs/GettingStarted.html#requirement
   # We intentionally use Make instead of Ninja.
@@ -55,6 +54,8 @@ class LlvmAT14 < Formula
   # https://github.com/spack/spack/issues/40158
   # Backport of https://reviews.llvm.org/D130060
   patch :DATA
+
+  deny_network_access!
 
   def install
     # The clang bindings need a little help finding our libclang.
@@ -330,7 +331,8 @@ class LlvmAT14 < Formula
       # Testing Command Line Tools
       if OS.mac? && MacOS::CLT.installed?
         toolchain_path = "/Library/Developer/CommandLineTools"
-        cpp_base = (MacOS.version >= :big_sur) ? MacOS::CLT.sdk_path : toolchain_path
+        cpp_base = toolchain_path
+        cpp_base = MacOS::CLT.sdk_path if MacOS.version >= :big_sur
         system bin/"clang++", "-v",
                "-isysroot", MacOS::CLT.sdk_path,
                "-isystem", "#{cpp_base}/usr/include/c++/v1",
@@ -345,7 +347,11 @@ class LlvmAT14 < Formula
 
       # Testing Xcode
       if OS.mac? && MacOS::Xcode.installed?
-        cpp_base = (MacOS::Xcode.version >= "12.5") ? MacOS::Xcode.sdk_path : MacOS::Xcode.toolchain_path
+        cpp_base = if MacOS::Xcode.version >= "12.5"
+          MacOS::Xcode.sdk_path
+        else
+          MacOS::Xcode.toolchain_path
+        end
         system bin/"clang++", "-v",
                "-isysroot", MacOS::Xcode.sdk_path,
                "-isystem", "#{cpp_base}/usr/include/c++/v1",
@@ -362,7 +368,8 @@ class LlvmAT14 < Formula
 
       # link against installed libc++
       # related to https://github.com/Homebrew/legacy-homebrew/issues/47149
-      cxx_libdir = OS.mac? ? opt_lib/"c++" : opt_lib
+      cxx_libdir = opt_lib
+      cxx_libdir /= "c++" if OS.mac?
       system bin/"clang++", "-v",
              "-isystem", "#{opt_include}/c++/v1",
              "-std=c++11", "-stdlib=libc++", "test.cpp", "-o", "testlibc++",

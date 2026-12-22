@@ -1,24 +1,27 @@
 class Nuspell < Formula
   desc "Fast and safe spellchecking C++ library"
   homepage "https://nuspell.github.io/"
-  url "https://github.com/nuspell/nuspell/archive/refs/tags/v5.1.8.tar.gz"
-  sha256 "4221df51003a4406717440f617044e03f916dfcb900e2d1f13902c533b0969f8"
+  url "https://github.com/nuspell/nuspell/archive/refs/tags/v5.1.9.tar.gz"
+  sha256 "658a28d2c622b6da5271544043a5b7b3e09881be8516a23efc11c43971b4b046"
   license "LGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "730c02fd898abdc8535fb72a8a21f5c86b5be1afaa2de50018bafd8534062a95"
-    sha256 cellar: :any, arm64_sequoia: "ff39a089ac3b7bad56e023934d1890bae37dab47b16ab82be4f64c782a70b9e5"
-    sha256 cellar: :any, arm64_sonoma:  "bb95316eeef45739b00d50b28311bbf861302ca5e3fac5eea560e1b4044e8560"
-    sha256 cellar: :any, sonoma:        "7bbb925dc194ca5ec31528d7fc2ed5e4050000aaeb764d2080519571293d54c0"
-    sha256 cellar: :any, arm64_linux:   "1fd12a096c62e208c24f0ceba66a14c34a4f937bda2383a104135979e26608b1"
-    sha256 cellar: :any, x86_64_linux:  "e176e981474bb728c85385fa332bb063053fa4f14b0fce27e645690af5843d19"
+    rebuild 1
+    manifest_sha256 "96b854ce8afa1d9ef9a067d56eeefecea9ef8544603b0216751c013413a20f8a"
+    sha256 cellar: :any, arm64_golden_gate: "6ce5bc25046ec320f50c92381b0a5281acac6065ac4464d7b4f508b4c4fa78c7"
+    sha256 cellar: :any, arm64_tahoe:       "98356bfbd20766ee9c159949bfa28406842f35845533d5f0c967c4686e2fb1f3"
+    sha256 cellar: :any, arm64_sequoia:     "03ff40e178ddeab40c63f112ff0195bcea199de886b85d0321f19e364be53612"
+    sha256 cellar: :any, arm64_linux:       "f74a91a92da4b11bb8cff11b913fce633a81909581b19bccf93d6ceca9ecdecd"
+    sha256 cellar: :any, x86_64_linux:      "ae6971d94579600eb7735f510e7059c7f7975bab497d335e8820597c79f49237"
   end
 
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "pandoc" => :build
   depends_on "pkgconf" => :test
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args
@@ -33,7 +36,7 @@ class Nuspell < Formula
 
     (testpath/"test.txt").write("helloo\nworlld")
     assert_match <<~EOS, shell_output("#{bin}/nuspell test.txt 2>&1", 1)
-      INFO: Locale LC_CTYPE=en_US.UTF-8, Input encoding=UTF-8, Output encoding=UTF-8
+      INFO: Input encoding=UTF-8, Output encoding=UTF-8
       ERROR: Dictionary en_US not found
     EOS
 
@@ -83,8 +86,7 @@ class Nuspell < Formula
       }
     CPP
 
-    icu4c = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                .to_formula
+    icu4c = dep("icu4c")
     ENV.prepend_path "PKG_CONFIG_PATH", icu4c.opt_lib/"pkgconfig"
     flags = shell_output("pkg-config --cflags --libs nuspell").chomp.split
     flags << "-Wl,-rpath,#{lib},-rpath,#{icu4c.opt_lib}" if OS.linux?

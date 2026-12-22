@@ -6,21 +6,23 @@ class CharmTools < Formula
   url "https://files.pythonhosted.org/packages/b4/0b/579c79350b94ad0b934ca06fc7ab71504527b8f1d5e505819cd430a46f97/charm_tools-3.0.9.tar.gz"
   sha256 "802d305d61d1872029bea81a6435d7a1c8f9fdbc5e397426567bdc0788cc3bb2"
   license "GPL-3.0-only"
+  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "4e15ada6affe004aa8d3a667d1009c0b63546ce3feee5f28506f30b567709635"
-    sha256 cellar: :any, arm64_sequoia: "7695de1183ff3b6c7876e1b3d956ee25ad05477795115ea471e9de595ab25aac"
-    sha256 cellar: :any, arm64_sonoma:  "89a52f93f295e7f8d80aca460a4c770895d74483ec17b610e1024367f3518150"
-    sha256 cellar: :any, sonoma:        "1f1d53ef2a7fb2d351599df0c9ac5b0408b41b40a3772ae822e5e82c2b97ca36"
-    sha256 cellar: :any, arm64_linux:   "7feb41a8214df7ae50212c257602dc1886a119fa75e75b785fd2b718750c3332"
-    sha256 cellar: :any, x86_64_linux:  "d9a46be98bbb263a38c15c39413489ca51deac708bcdda32756ffe6f4796faed"
+    rebuild 1
+    manifest_sha256 "75a639251ca676876f25e7448e06977d44b55423aa9fd5d17f14abbebad4854d"
+    sha256 cellar: :any, arm64_golden_gate: "31405c0ada15a4c8d4630e2eedac24d3e3b90575fe012a0d235d5c234c996d2e"
+    sha256 cellar: :any, arm64_tahoe:       "c5b94902d0459fb5176804709ffcfdf713f1697e455080d6c30d20615e065639"
+    sha256 cellar: :any, arm64_sequoia:     "fa725a4426ab04cbbb895fa8abe1bf7d03c07de0e254b5ea5f559a6b53fb94d1"
+    sha256 cellar: :any, arm64_linux:       "5b69ce2a8ca38ed765635b6b276b6c150963c098a1aa1759f425cca2f4ceb8ca"
+    sha256 cellar: :any, x86_64_linux:      "ec6aa2da19d5bdfd2b8cd92af9e105f9888421e23cf208a14ae7d4b73c30c634"
   end
 
   depends_on "certifi"
   depends_on "charm"
   depends_on "cryptography"
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   on_linux do
     depends_on "gmp"
@@ -43,8 +45,8 @@ class CharmTools < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/bd/2a/23f34ec9d04624958e137efdc394888716353190e75f25dd22c7a2c7a8aa/charset_normalizer-3.4.9.tar.gz"
-    sha256 "673611bbd43f0810bec0b0f028ddeaaa501190339cac411f347ac76917c3ae7b"
+    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
+    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
   end
 
   resource "colander" do
@@ -68,13 +70,13 @@ class CharmTools < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/c0/80/8232b582c4b318b817cf1274ba74976b07b34d35ef439b3eb948f98645a1/filelock-3.32.0.tar.gz"
-    sha256 "7be2ad23a14607ccc71808e68fe30848aeace7058ace17852f68e2a68e310402"
+    url "https://files.pythonhosted.org/packages/0f/59/e19834834cb01a32febfbb0f8a23a9088088f5d45991824ff2bc3b5e8acb/filelock-3.32.7.tar.gz"
+    sha256 "37b8a3d9811b0f9aef7e5ec5c71bb320de52df51e6ca9bcd6f5ad81187660da7"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/cd/63/9496c57188a2ee585e0f1db071d75089a11e98aa86eb99d9d7618fc1edce/idna-3.18.tar.gz"
-    sha256 "ffb385a7e039654cef1ab9ef32c6fafe283c0c0467bba1d9029738ce4a14a848"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "iso8601" do
@@ -118,8 +120,8 @@ class CharmTools < Formula
   end
 
   resource "parse" do
-    url "https://files.pythonhosted.org/packages/a4/f2/0b504486c2a5564798607d3860e48ed19c6443d5e9cc3ec61cc6b8b4ef58/parse-1.22.1.tar.gz"
-    sha256 "d3a4740ec3da338e2b258b2d69741b731eadfddca59e24a14bc4ee5fce38c911"
+    url "https://files.pythonhosted.org/packages/c6/ee/0d009de843577b7a4893517fe517b54791e576dedd00ed9209c8498eddc2/parse-1.22.2.tar.gz"
+    sha256 "8ff0b98202798b8cefa4f8fac06b670d6d00e5ec6ecbbacaf97ac0d0e93a54e6"
   end
 
   resource "path" do
@@ -133,8 +135,8 @@ class CharmTools < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/78/9b/560e4be8e26f6fd133a03630a8df0c663b9e8d61b4ade152b72005aec83b/platformdirs-4.11.0.tar.gz"
-    sha256 "0555d18370482847566ffabcaa53ad7c6c1c29f195989ae1ed634a05f76ea1e0"
+    url "https://files.pythonhosted.org/packages/90/a1/d5f9002a70298c64a789779077d8dd90c10aa1f47fe40c86802df874f2a6/platformdirs-4.12.4.tar.gz"
+    sha256 "63743c02414e755de4e31b8f68125c1407495b86c5a006e203c01ff8b9924250"
   end
 
   resource "pyrsistent" do
@@ -188,19 +190,21 @@ class CharmTools < Formula
   end
 
   resource "types-setuptools" do
-    url "https://files.pythonhosted.org/packages/fe/fa/deb7066a472bb23d28205a9dde66caef317db4b0f2ce612068c5d45a9f87/types_setuptools-83.0.0.20260716.tar.gz"
-    sha256 "a36ad71a57919b80db314e6104478ee75376a34abea88ba0f3d28db4d10006d7"
+    url "https://files.pythonhosted.org/packages/fc/36/012e992d81f3c3575e6428d53c2bbe266858cf1b7df7335476ab99f17908/types_setuptools-84.0.0.20261006.tar.gz"
+    sha256 "0f123655f44390a15ec62c9fa30b57f6dafe53014524d28b62cab1edbc303059"
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
   resource "virtualenv" do
     url "https://files.pythonhosted.org/packages/08/28/3b1b939f7d7d1b370c86919fcbc7e44549aa5bd94254b5ca8f8cb10d8aef/virtualenv-20.39.1.tar.gz"
     sha256 "c551ea1072d7717a273dd9a4a0adad8f45571af134b0f63a12430e85f6ac1c08"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     # Unpin ruamel.yaml to support Python 3.14

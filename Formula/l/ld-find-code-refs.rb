@@ -1,21 +1,27 @@
 class LdFindCodeRefs < Formula
   desc "Build tool for sending feature flag code references to LaunchDarkly"
   homepage "https://launchdarkly.com"
-  url "https://github.com/launchdarkly/ld-find-code-refs/archive/refs/tags/v2.17.0.tar.gz"
-  sha256 "27b30c4900c8b56d9646e875fbc7ce80e848f0eb4d48fcaddfcde8a3b8c37b9d"
+  url "https://github.com/launchdarkly/ld-find-code-refs/archive/refs/tags/v2.18.4.tar.gz"
+  sha256 "0f0da15bd8785de0a75a5876660ddcd12ac21deba176bd40760d65cb2e01af94"
   license "Apache-2.0"
   head "https://github.com/launchdarkly/ld-find-code-refs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "153c354766a0fd86f382848ecfd3a3b79a6fb2dbbc796f5b5e87fe7ebbcb1738"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "153c354766a0fd86f382848ecfd3a3b79a6fb2dbbc796f5b5e87fe7ebbcb1738"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "153c354766a0fd86f382848ecfd3a3b79a6fb2dbbc796f5b5e87fe7ebbcb1738"
-    sha256 cellar: :any_skip_relocation, sonoma:        "39237943638a5a43521d28dd74aa2a70d70aa8cbfbe25b933d6702ddb5fcc1fd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f1ca77d19e09b06b6372593076295e56778070d9178b9ec2727664673eae872a"
-    sha256 cellar: :any,                 x86_64_linux:  "a242da99dbf4be66986e481dec806ea2d678ca7571ed8558001de23a8c379be8"
+    manifest_sha256 "968b997775d01b2fe2f3a5cbb202cddbb4381a4becd05c88aca8d4344e4e4332"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26acdf803b336880349694719afa1f246b1c8888397bc8a92ebe526b8471e10e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26acdf803b336880349694719afa1f246b1c8888397bc8a92ebe526b8471e10e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26acdf803b336880349694719afa1f246b1c8888397bc8a92ebe526b8471e10e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "94bae9a74944ae56c21f1ff7c4cbed864a9a75382208dc982110d129a0d8389d"
+    sha256 cellar: :any,                 x86_64_linux:      "e961cfc1592c7b85707d734df0a5c1bdf290bc47bb855a41e0a7de9b0bdb8259"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/ld-find-code-refs"

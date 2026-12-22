@@ -4,15 +4,18 @@ class Ginkgo < Formula
   url "https://github.com/ginkgo-project/ginkgo/archive/refs/tags/v1.11.0.tar.gz"
   sha256 "8052c3d5994e1c996ebabe50a169deb565965da4f1c6c02e814ff0c7146c0378"
   license "BSD-3-Clause"
+  compatibility_version 1
 
   bottle do
     rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "3ff463015e01cd53930559ccf943e7a37ff7a943575c46049c58ef28bfdf0904"
-    sha256 cellar: :any, arm64_sequoia: "1c0ca68f48b47019a9f735a4233b0143fa698c360e789e608932630809465a97"
-    sha256 cellar: :any, arm64_sonoma:  "76aeaabaaf2a48be3c2af53781be43aba8355399365df77ae482aabf1e3ce37a"
-    sha256 cellar: :any, sonoma:        "7506667c5a4635d27f87e0751c4b16d604008d968a4cf00d6751c3d3338b999d"
-    sha256 cellar: :any, arm64_linux:   "bf8024742f555ed57bac19002b1d020d408667f4636732c47f7f593c8766de7f"
-    sha256 cellar: :any, x86_64_linux:  "f0ffea61795eb9e84e415a04f1ae91c608c80fe02fa8f8b2d4f31f607ce90a85"
+    manifest_sha256 "79fadbb1ce9a08d66c5cbfbbecce45dcda869ffdd744c834b8fe97565a36e430"
+    sha256 cellar: :any, arm64_golden_gate: "e9dc001ce0561f3b456a832f55c20ce2f4149c43a079a1eca2e75b958a7cb972"
+    sha256 cellar: :any, arm64_tahoe:       "3ff463015e01cd53930559ccf943e7a37ff7a943575c46049c58ef28bfdf0904"
+    sha256 cellar: :any, arm64_sequoia:     "1c0ca68f48b47019a9f735a4233b0143fa698c360e789e608932630809465a97"
+    sha256 cellar: :any, arm64_sonoma:      "76aeaabaaf2a48be3c2af53781be43aba8355399365df77ae482aabf1e3ce37a"
+    sha256 cellar: :any, sonoma:            "7506667c5a4635d27f87e0751c4b16d604008d968a4cf00d6751c3d3338b999d"
+    sha256 cellar: :any, arm64_linux:       "bf8024742f555ed57bac19002b1d020d408667f4636732c47f7f593c8766de7f"
+    sha256 cellar: :any, x86_64_linux:      "f0ffea61795eb9e84e415a04f1ae91c608c80fe02fa8f8b2d4f31f607ce90a85"
   end
 
   depends_on "cmake" => :build
@@ -25,6 +28,8 @@ class Ginkgo < Formula
   on_macos do
     depends_on "libomp"
   end
+
+  deny_network_access!
 
   def install
     # Avoid superenv shim reference

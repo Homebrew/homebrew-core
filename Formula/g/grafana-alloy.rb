@@ -1,8 +1,8 @@
 class GrafanaAlloy < Formula
   desc "OpenTelemetry Collector distribution with programmable pipelines"
   homepage "https://grafana.com/oss/alloy-opentelemetry-collector/"
-  url "https://github.com/grafana/alloy/archive/refs/tags/v1.19.2.tar.gz"
-  sha256 "3906c641ccfa03ad2ff777618c13ca3a0ee8417f995d192b5912d310aa5a34a4"
+  url "https://github.com/grafana/alloy/archive/refs/tags/v1.23.0.tar.gz"
+  sha256 "773ce273ed27d8990e6f35e432859ab5d563b37cbc154fb3c532e3ed76bde3b1"
   license "Apache-2.0"
   head "https://github.com/grafana/alloy.git", branch: "main"
 
@@ -12,12 +12,12 @@ class GrafanaAlloy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "129bd2ac4a2490c75daf16f158b2e20eee190e467b8512361f85afc218c67a74"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b930361f022e115483b0a0648a7811e14e1301d97ff7d295a3086a261e708468"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "473289a03a7b5f8e874a262ae7369e81982e980539cfacc628d380562f1f81c0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "3fd4efacf9cf10fbe6dfc9ef3a1d77fdcb801147aef7b0ff4a632d4e0d7f431b"
-    sha256 cellar: :any,                 arm64_linux:   "da08511ff740cc2742b7c6f37df769840d58173312a103a0071cb4ddd2017009"
-    sha256 cellar: :any,                 x86_64_linux:  "a8324ee08b3e3c0d066c2500bbf91dc66a8b173e124cc1a7cff17127d699ecca"
+    manifest_sha256 "5dd0b85d493299952015338d7ecf756af196d4470094e78f4c1a6cbde8c56010"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f58ace34e9b892259b93067a6c0b9633bc1519154056148e8e512792c8d7cd65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c804a5fc799b1884d61ec4d6e1a668e55373e542f42b6f034223e5e2a1f933e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99e2f91f41d8561c6b9b00440fe9a08405512bb3b077da26186f164633d9fd25"
+    sha256 cellar: :any,                 arm64_linux:       "a24324eb48ae25d569b56c8c7407349eabe570878cfc314b1d2acdd38ebbf830"
+    sha256 cellar: :any,                 x86_64_linux:      "e03531c472b8c299e753e138dfb60c342a0fe02160a749ac8030edb9e626b504"
   end
 
   depends_on "go" => :build
@@ -29,9 +29,19 @@ class GrafanaAlloy < Formula
 
   conflicts_with "alloy-analyzer", because: "both install `alloy` binaries"
 
+  # `test do` block runs a local server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download", "-C", "collector"
+    cd "internal/web/ui" do
+      system "npm", "install", *std_npm_args(prefix: false)
+    end
+  end
+
   def install
     # Workaround to avoid patchelf corruption when cgo is required (for godror)
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       ENV["CGO_ENABLED"] = "1"
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"
@@ -49,8 +59,7 @@ class GrafanaAlloy < Formula
     tags << "promtail_journal_enabled" if OS.linux?
 
     cd "internal/web/ui" do
-      system "npm", "install", *std_npm_args(prefix: false)
-      system "npm", "run", "build"
+      system "npm", "--offline", "run", "build"
     end
 
     system "go", "build", "-C", "collector", *std_go_args(ldflags:, tags:, output: bin/"alloy")
@@ -74,12 +83,10 @@ class GrafanaAlloy < Formula
     assert_match version.to_s, shell_output("#{bin}/alloy --version")
 
     port = free_port
-    pid = spawn bin/"alloy", "run", "--server.http.listen-addr=127.0.0.1:#{port}", testpath
-    sleep 10
-    output = shell_output("curl -s 127.0.0.1:#{port}/metrics")
-    assert_match "alloy_build_info", output
-  ensure
-    Process.kill "TERM", pid
-    Process.wait pid
+    with_test_process(bin/"alloy", "run", "--server.http.listen-addr=127.0.0.1:#{port}", testpath) do
+      sleep 10
+      output = shell_output("curl -s 127.0.0.1:#{port}/metrics")
+      assert_match "alloy_build_info", output
+    end
   end
 end

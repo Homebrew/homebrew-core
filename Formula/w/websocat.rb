@@ -1,8 +1,8 @@
 class Websocat < Formula
   desc "Command-line client for WebSockets"
   homepage "https://github.com/vi/websocat"
-  url "https://github.com/vi/websocat/archive/refs/tags/v1.14.1.tar.gz"
-  sha256 "5c976c535800ca635b72839fe49d0fe4ad2479db8744c5a00f0cf911e4832e2d"
+  url "https://github.com/vi/websocat/archive/refs/tags/v1.14.2.tar.gz"
+  sha256 "cb49afdb6c108c5be9ae2e78d72f4c31cd2e464d4e3a9faa1e9f958b61e53e3d"
   license "MIT"
 
   livecheck do
@@ -11,19 +11,33 @@ class Websocat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6f1d55c1251a7ba4f35cfba173b03597528e12299a05997e4b7b53fce1f554e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "266c6def79896bc1474ec11fe544e31465c4dc44fc1f4e6f0024e8487eb5a4d1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "519e9b048400f4650931d4f95b98d526fbf809d49afcd341ff63e6b2919e8d0c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8aa7862d2353ab1b8c3d3200d486419cf2f9b87f379e2872d3ea48acc3fead93"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "38cb45e49cfd724483a5b95f86e3de3fc65d1238c9607269b53136867931a5a6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "33fe3fb016eec0925dfcd6cf0e8882abfa834bd247463d89ace9db6ef4d137f9"
+    manifest_sha256 "3cc28d158f7dfc7eb6057a187c22f965bb9b2935a73adc0f0892fd2e25b5fd29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2b31104c3edbbb58342905c27e0146433af3db4b65040e128248126f6989757"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bd74ae2eba6236f2eaa6e04c0550ef19b0a431a1db434ac4e1497dfdc1df5b18"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c942390b0f1a464cf83ba31e44a8720a5396b36876b6ef43b9412606795ad30"
+    sha256 cellar: :any,                 arm64_linux:       "04a777829753b2ecc3a484e32819fafc160760faea9d0e861f4a2029913d43de"
+    sha256 cellar: :any,                 x86_64_linux:      "707f5a76e7c7bd461236ff3521ed81ac09a8741600bd3855916bc79a24adca93"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  # Match Cargo.lock's package version to Cargo.toml for locked builds.
+  patch do
+    url "https://github.com/vi/websocat/commit/dbeaa84544e054014a23d199de5c490c8989248a.patch?full_index=1"
+    sha256 "c7473d519369f89978dfcfe7c8eed285e085b87a955cd3394737528c66a2e50a"
+    type :unofficial
+    resolves "https://github.com/vi/websocat/pull/319"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

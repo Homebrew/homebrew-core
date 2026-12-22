@@ -1,15 +1,14 @@
 class Qtserialport < Formula
   desc "Provides classes to interact with hardware and virtual serial ports"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtserialport-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtserialport-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtserialport-everywhere-src-6.11.2.tar.xz"
-  sha256 "df3a733616444f31b2ecb689218ea1444be91d8628aa3ab8e464c5eb1b17ad8e"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtserialport-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtserialport-everywhere-src-6.12.1.tar.xz"
+  sha256 "ee05511d4993438b6b2babd8df8f8fae8c5e7aab563090dd81f1f0be9bbb3374"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtserialport.git", branch: "dev"
 
   livecheck do
@@ -17,11 +16,12 @@ class Qtserialport < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a1748cf5658971cda06dbb4006622334a5b4e44f3ebbc53ad498607ff840d39f"
-    sha256 cellar: :any, arm64_sequoia: "ec458a0310d2c542c2801c9c9997397568ba51098ab49972304f6f390bb8eebf"
-    sha256 cellar: :any, arm64_sonoma:  "f06e16c104ce0c86303ed8202d9cc801d07b4349bab84296f015b46ee6c964cc"
-    sha256 cellar: :any, arm64_linux:   "c2e2d415225cfbb98e511a8b5988bcadc2f28696af1a9df5fb6539b83eebbedc"
-    sha256 cellar: :any, x86_64_linux:  "8758b1c4d8c33a559210b65dd1f02d14f9dfe5bb7d5170ed08f3764fec395b28"
+    manifest_sha256 "de6942555519c8f7d3cc6da61364f0c87e483a62a3265d0436f6212240e8e943"
+    sha256 cellar: :any, arm64_golden_gate: "87dad8f817d2c9f565e1feb3756e0460b5d9c89dd996580c5683d0f5ca65a0cf"
+    sha256 cellar: :any, arm64_tahoe:       "cb0f97dd381c577b3b40b1283e818f0e063d6373f2f0472f55dabdd61fb39d84"
+    sha256 cellar: :any, arm64_sequoia:     "325657e7c0113e3c529e7e33891f2732449e18cec1a51597742084ff79caf5e0"
+    sha256 cellar: :any, arm64_linux:       "6a93fa2e065907710d83fb091f398f6edc9507479e7dc9dea48ef3c232e82261"
+    sha256 cellar: :any, x86_64_linux:      "0a4768029ae3e85d5d835eee0275ffdbc1ce1fd0e1bbd12e0b59207a0c35a620"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -36,6 +36,8 @@ class Qtserialport < Formula
   end
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
@@ -91,7 +93,7 @@ class Qtserialport < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

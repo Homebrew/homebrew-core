@@ -13,11 +13,14 @@ class AlsaLib < Formula
   end
 
   bottle do
+    manifest_sha256 "9bfbea017c81ebf26a6df96a9e5a59874d9fda9c4fee8c0366d6c2e5c32276b3"
     sha256 arm64_linux:  "b1ae855e221183539e46de1223bd314cada603de3e8d4b34737774cbe272d0d1"
     sha256 x86_64_linux: "2585ca003b5d398419bffad120e55d7b0429c0986e70bf03e7435329136013ac"
   end
 
   depends_on :linux
+
+  deny_network_access!
 
   def install
     args = %W[

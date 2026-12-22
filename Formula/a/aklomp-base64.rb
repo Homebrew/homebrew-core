@@ -1,22 +1,25 @@
 class AklompBase64 < Formula
   desc "Fast Base64 stream encoder/decoder in C99, with SIMD acceleration"
   homepage "https://github.com/aklomp/base64"
-  url "https://github.com/aklomp/base64/archive/refs/tags/v0.5.2.tar.gz"
-  sha256 "723a0f9f4cf44cf79e97bcc315ec8f85e52eb104c8882942c3f2fba95acc080d"
+  url "https://github.com/aklomp/base64/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "2e84a02a0119c0c5baf0cd73e4b35ee5cd8878dca57309442ef21b0a8349660a"
   license "BSD-2-Clause"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "3daaafdc28fb46f6aa2f966dbc3215aac870cde7c32490c314ac22f284b0f065"
-    sha256 cellar: :any,                 arm64_sequoia: "224ec7e34699c7e20fdeaf82fbc3c2f9095976aeeb9a3b3c2a1da51e6412cc71"
-    sha256 cellar: :any,                 arm64_sonoma:  "9280f92f3823ce2a46df639b8b2f3d8346f172f92cede706b1ff0bb3ecb95d7e"
-    sha256 cellar: :any,                 sonoma:        "315b527699ff71266db22bdd47d39a9de2f6043d17694f05554f316ac8f97fc3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "520b2d0968addeb42a64a90107bbd20d06a271dc305f0341638c4c3f61eae998"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "72f952c1e3ad8fd261cf9e76a8583f57855615a775044bce93b29c4f23cad175"
+    manifest_sha256 "1c3f218fd48205cc6dfb17e0ab0f81369cfd86b683e2197f36324dbf5214df0d"
+    sha256 cellar: :any, arm64_golden_gate: "d0a284f863fec303d8691f8a57d5230276894a1ac0c63f9cdef94c8832f11457"
+    sha256 cellar: :any, arm64_tahoe:       "7624b815fffd4826bb7cb0d7a56b2b17bf935f1c902a93a7560443eae20ddfbf"
+    sha256 cellar: :any, arm64_sequoia:     "90b9e0fe74badbdf26542fbbfc35d315b13be7a07c04c0de1f749bdabbf9487c"
+    sha256 cellar: :any, arm64_linux:       "8091b7963ea7e8a475094ff6433a5341740151a532b6daf113e607ac8fb27d68"
+    sha256 cellar: :any, x86_64_linux:      "e36f864601af6129a0779567a5493a191e15067c6a4ef08959286d03600c0b64"
   end
 
   depends_on "cmake" => :build
 
   conflicts_with "base64", because: "both install `base64` binaries"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

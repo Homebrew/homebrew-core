@@ -7,17 +7,25 @@ class Odbc2parquet < Formula
   head "https://github.com/pacman82/odbc2parquet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "4dcd4ad1a4cd7389030d7b7bafd6c40e28f41c5aa433f7557b6ae6dafcd32cc0"
-    sha256 cellar: :any, arm64_sequoia: "87b1aef161357b051ecb4fd5d8987f4e14ed79aae7ce5e91edf486f2176084a5"
-    sha256 cellar: :any, arm64_sonoma:  "3286a42dce654c4835a83b0740200d60c33ce0c2cf8286e1ba3ce2039c0e4cd8"
-    sha256 cellar: :any, sonoma:        "dd34990371fccce6df031a9159d489cada937ef8b0479971ce4ad4b7e856209a"
-    sha256 cellar: :any, arm64_linux:   "8b1ebff41594d351fa0cbdf0910dc96b13d87576a01f1c65d9f75f82612833e5"
-    sha256 cellar: :any, x86_64_linux:  "115a5ba97a88946c509c74a012d19feb4edcb9c1cca6f0ccbb31c2d532ef52b4"
+    manifest_sha256 "a7acffc761114d087297f84479094603fcaa0c0a6c7b61d17bc0ce24baac64c0"
+    sha256 cellar: :any, arm64_golden_gate: "f30bb60683b6bea920903bdc0eac81ff0abfb2c5898f9124511dc1a44be116f6"
+    sha256 cellar: :any, arm64_tahoe:       "4dcd4ad1a4cd7389030d7b7bafd6c40e28f41c5aa433f7557b6ae6dafcd32cc0"
+    sha256 cellar: :any, arm64_sequoia:     "87b1aef161357b051ecb4fd5d8987f4e14ed79aae7ce5e91edf486f2176084a5"
+    sha256 cellar: :any, arm64_sonoma:      "3286a42dce654c4835a83b0740200d60c33ce0c2cf8286e1ba3ce2039c0e4cd8"
+    sha256 cellar: :any, sonoma:            "dd34990371fccce6df031a9159d489cada937ef8b0479971ce4ad4b7e856209a"
+    sha256 cellar: :any, arm64_linux:       "8b1ebff41594d351fa0cbdf0910dc96b13d87576a01f1c65d9f75f82612833e5"
+    sha256 cellar: :any, x86_64_linux:      "115a5ba97a88946c509c74a012d19feb4edcb9c1cca6f0ccbb31c2d532ef52b4"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "unixodbc"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

@@ -13,12 +13,14 @@ class Flint < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e040bcec24eecf023f8a852fdc2794de46e0587c6e0e01313b8141225a653b4c"
-    sha256 cellar: :any, arm64_sequoia: "b57f4c7c5416116829ea76751d48d95abb921310c5530c1ba61cfb435b8c4aac"
-    sha256 cellar: :any, arm64_sonoma:  "dd74071df50a5635f1abc805c7bc0b5624a54c74b53da578e3fb7a3659cba8c6"
-    sha256 cellar: :any, sonoma:        "597672fed24e829d2b71d57a5942e7090f2e45e40795c23ee3b993b239e751f4"
-    sha256 cellar: :any, arm64_linux:   "7d72101ca52195bbce9cf296649c3d0408286e855df53bf549a145975e26b337"
-    sha256 cellar: :any, x86_64_linux:  "76e84930b504a663deadec306b1ba53e0e28e9aaa207b04174530e16d7fd3230"
+    manifest_sha256 "51ce61adb180388714a5d4bacc903a69870ecdef252e722c934ef24bf966e3d2"
+    sha256 cellar: :any, arm64_golden_gate: "c1e64e40044d32f7e4491d03d4cd0b1a6afceb438522978e317ddb25f0ea9ef6"
+    sha256 cellar: :any, arm64_tahoe:       "e040bcec24eecf023f8a852fdc2794de46e0587c6e0e01313b8141225a653b4c"
+    sha256 cellar: :any, arm64_sequoia:     "b57f4c7c5416116829ea76751d48d95abb921310c5530c1ba61cfb435b8c4aac"
+    sha256 cellar: :any, arm64_sonoma:      "dd74071df50a5635f1abc805c7bc0b5624a54c74b53da578e3fb7a3659cba8c6"
+    sha256 cellar: :any, sonoma:            "597672fed24e829d2b71d57a5942e7090f2e45e40795c23ee3b993b239e751f4"
+    sha256 cellar: :any, arm64_linux:       "7d72101ca52195bbce9cf296649c3d0408286e855df53bf549a145975e26b337"
+    sha256 cellar: :any, x86_64_linux:      "76e84930b504a663deadec306b1ba53e0e28e9aaa207b04174530e16d7fd3230"
   end
 
   head do
@@ -34,6 +36,8 @@ class Flint < Formula
 
   uses_from_macos "m4" => :build
 
+  deny_network_access!
+
   def install
     args = %W[
       --with-gmp=#{formula_opt_prefix("gmp")}
@@ -46,11 +50,7 @@ class Flint < Formula
       # we cannot rely on -march options
       if build.bottle?
         # prevent avx{2,512} in case we are building on a machine that supports it
-        args << if OS.mac?
-          "--host=#{ENV.effective_arch}-apple-darwin#{OS.kernel_version}"
-        else
-          "--host=#{ENV.effective_arch}-unknown-linux-gnu"
-        end
+        args << "--host=#{ENV.effective_arch}-unknown-linux-gnu"
       elsif Hardware::CPU.avx2?
         # TODO: enable avx512 support
         args << "--enable-avx2"

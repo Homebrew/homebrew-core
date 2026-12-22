@@ -7,12 +7,14 @@ class Gxml < Formula
   revision 2
 
   bottle do
-    sha256 arm64_tahoe:   "a3da5e42590fe64560597a9dd87d4ef7b99a7fab333a8ce2b1b307709892eab6"
-    sha256 arm64_sequoia: "371bfb0dcf652b8f7fa6f79783ca427c1228fba85314a430397080ba47aebe2a"
-    sha256 arm64_sonoma:  "440e8583de82f846393564e4e505b952250609103377dce30cc4141cdb9a5afd"
-    sha256 sonoma:        "f26bdae2e98a12878bf0266f81ead6d0d35049aac22f6d7e998dec91f4cbe1ab"
-    sha256 arm64_linux:   "a005ed52b097ee095f4ec60799afa0428ddc924a84715522d5787e5430f50448"
-    sha256 x86_64_linux:  "34f65c1d4ae3dedf814cf963ac7bcc5619bd80285d22f151a679cc1eb24e6e4b"
+    manifest_sha256 "aa79efd7ebd9e149d42ed07539b8d07e3ece391837fc635d457ae96870d840cb"
+    sha256 arm64_golden_gate: "791623e8ba28447a1c22d7c1d2afad720c000b74fe5d80d45dc419e64c64e082"
+    sha256 arm64_tahoe:       "a3da5e42590fe64560597a9dd87d4ef7b99a7fab333a8ce2b1b307709892eab6"
+    sha256 arm64_sequoia:     "371bfb0dcf652b8f7fa6f79783ca427c1228fba85314a430397080ba47aebe2a"
+    sha256 arm64_sonoma:      "440e8583de82f846393564e4e505b952250609103377dce30cc4141cdb9a5afd"
+    sha256 sonoma:            "f26bdae2e98a12878bf0266f81ead6d0d35049aac22f6d7e998dec91f4cbe1ab"
+    sha256 arm64_linux:       "a005ed52b097ee095f4ec60799afa0428ddc924a84715522d5787e5430f50448"
+    sha256 x86_64_linux:      "34f65c1d4ae3dedf814cf963ac7bcc5619bd80285d22f151a679cc1eb24e6e4b"
   end
 
   depends_on "gobject-introspection" => :build
@@ -36,6 +38,8 @@ class Gxml < Formula
     type :unofficial
     resolves "https://gitlab.gnome.org/GNOME/gxml/-/merge_requests/28"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dintrospection=true", "-Ddocs=false", *std_meson_args

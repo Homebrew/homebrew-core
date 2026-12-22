@@ -1,13 +1,15 @@
 class Socktainer < Formula
   desc "Docker-compatible REST API on top of Apple container"
   homepage "https://socktainer.github.io"
-  url "https://github.com/socktainer/socktainer/archive/refs/tags/v1.2.1.tar.gz"
-  sha256 "6cc0c5c6356d72075f3bd4f9e116e52937d1dd8822ad623e2d0df97f4601e59e"
+  url "https://github.com/socktainer/socktainer/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "4859c5bfc4fd69029b5ac312547d5990f2eb8d6c0c163b3112e7da0251860c25"
   license "Apache-2.0"
   head "https://github.com/socktainer/socktainer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "683723cdbfb182aaba934848a889e2839a4847b4117c14b21ad0bb8187fe01e2"
+    manifest_sha256 "8191649dc532d30d231b27723ce102e0cea053bf12df9d0fab7559419763795c"
+    sha256 arm64_golden_gate: "79a5796d5b0578aa3bf291654a52ce20093b61b2381fbc3790d16f2fd3f15d46"
+    sha256 arm64_tahoe:       "cf08fe359549ade4b174487fb5436c87ccbcb1215525dd149d7caa012ae59501"
   end
 
   depends_on xcode: ["26.0", :build]
@@ -17,8 +19,16 @@ class Socktainer < Formula
 
   uses_from_macos "swift" => :build
 
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
-    with_env(BUILD_VERSION: version) do
+    with_env(BUILD_VERSION: version.to_s) do
       system "swift", "build", *std_swift_args
     end
     bin.install ".build/release/socktainer"

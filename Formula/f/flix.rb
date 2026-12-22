@@ -1,8 +1,8 @@
 class Flix < Formula
   desc "Statically typed functional, imperative, and logic programming language"
   homepage "https://flix.dev/"
-  url "https://github.com/flix/flix/archive/refs/tags/v0.75.3.tar.gz"
-  sha256 "453d5d7a1c183ed68b51988dfad7ec2eb68b3a1f3a62f2009ef9f5634bb3600f"
+  url "https://github.com/flix/flix/archive/refs/tags/v0.82.3.tar.gz"
+  sha256 "6191a2dfd09cae7d0cd7cb1fdc092cf99679b24927457edc38972446e083e6b5"
   license "Apache-2.0"
   head "https://github.com/flix/flix.git", branch: "master"
 
@@ -12,22 +12,32 @@ class Flix < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4bd414a8b6eb64cbc74e0245ccc1ea5abadd1b97bd074363b496c356934c1b2f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d51c947530650dd3f95cc3f903c36b0a20e8bb9592985770b755511664771c78"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fda39dab991839aca38eb222e6ccd9ffaf1e94864ef4da58ba6dc53dd3024530"
-    sha256 cellar: :any_skip_relocation, sonoma:        "daba37ea8474679f25ba86dd6f553743f3c70164dc3173e2fc7a556991747952"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "209f9a9f269b58789dcd3bca784decd9de26e30ba124edf979e63807da28c0e7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "18e839a50eb1134270f0c52a0ede56004e8fe29dceab679912a1bb8d0439bbea"
+    manifest_sha256 "8b0da33612e7e3674e8a384e99216eee58a31a047a0a06a1f2d45d2583d69abc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1bd8d2a4532c862038f1ae518f0937e3085074d316848723ef41e79af589b949"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1bd8d2a4532c862038f1ae518f0937e3085074d316848723ef41e79af589b949"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1bd8d2a4532c862038f1ae518f0937e3085074d316848723ef41e79af589b949"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8db48f728e958630de7359b008341db4047a8615573edf6e59c63d1ed641b42a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8db48f728e958630de7359b008341db4047a8615573edf6e59c63d1ed641b42a"
   end
 
   depends_on "mill" => :build
-  depends_on "scala" => :build
+  depends_on "openjdk@25" => :build # doesn't support building with JDK 27+
   depends_on "openjdk"
 
+  deny_network_access!
+
+  def fetch
+    # Avoid downloading Zulu, see https://github.com/com-lihaoyi/mill/issues/6521
+    (buildpath/".mill-jvm-version").write "system"
+
+    ENV["JAVA_HOME"] = Language::Java.java_home("25")
+    system "mill", "--no-daemon", "__.prepareOffline"
+  end
+
   def install
-    ENV["JAVA_HOME"] = Language::Java.java_home
-    system "mill", "--no-daemon", "flix.compile"
-    system "mill", "--no-daemon", "flix.assembly"
+    ENV["JAVA_HOME"] = Language::Java.java_home("25")
+    system "mill", "--no-daemon", "--offline", "flix.compile"
+    system "mill", "--no-daemon", "--offline", "flix.assembly"
     libexec.install "out/flix/assembly.dest/out.jar" => "flix.jar"
     bin.write_jar_script libexec/"flix.jar", "flix"
   end

@@ -1,8 +1,8 @@
 class Nono < Formula
   desc "Capability-based sandbox shell for AI agents with OS-enforced isolation"
   homepage "https://nono.sh"
-  url "https://github.com/nolabs-ai/nono/archive/refs/tags/v0.75.0.tar.gz"
-  sha256 "96f13cbd3f880bc91fd77b2d076fecca7b80ee7880f5f15e5c6ab2f746d2a823"
+  url "https://github.com/nolabs-ai/nono/archive/refs/tags/v0.84.0.tar.gz"
+  sha256 "a5fa86cc635105adec472b42f1921b9d9300af80a955c8ef5edd164193d7d24f"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,12 @@ class Nono < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b2928be50f6b55f94beca87640091c6933e7560ea21d602e8031e4445cdc4f96"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8d550258f17fd65d3e44fff5a81a4a55165c8677a1c224a073721d235069250d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2a7daaa0e9531d036627cc9a06b12f5982cb9ac661a9dd7896d53a1d9f1c7089"
-    sha256 cellar: :any,                 arm64_linux:   "3b5b550bb6685f49e49f0bc5b2c2397a840047db15fd57acb405495f541a5fc3"
-    sha256 cellar: :any,                 x86_64_linux:  "9d680618ae9e845a27ffcb734259860028bfe172396260f1c5edd055afe23c8c"
+    manifest_sha256 "601910b40a489e46db2065ed9a1c80b8db7c815b9def27115b5ab7df7b1621d4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84bc12b0f0ad3443addb10a37d17279b28772f84ba245712ad416732c57c37df"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5d36b354af411fc80d149b18a74b866fcd83ba9207ad8a098119600509b39887"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c39718ae5b33f16853eb5b69dab0f1321e17592d808b341e6df36961a38d8601"
+    sha256 cellar: :any,                 arm64_linux:       "205ef8f2863274e58e7b0d257c56e8f055fbf3e799d43aad771fe914c209265b"
+    sha256 cellar: :any,                 x86_64_linux:      "c8be10a104fdf7eb13d66ce96905a5b9d73933a867935ebc3fb8c460e1755002"
   end
 
   depends_on "pkgconf" => :build
@@ -23,6 +24,12 @@ class Nono < Formula
 
   on_linux do
     depends_on "dbus"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

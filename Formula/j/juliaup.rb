@@ -1,8 +1,8 @@
 class Juliaup < Formula
   desc "Julia installer and version multiplexer"
   homepage "https://github.com/JuliaLang/juliaup"
-  url "https://github.com/JuliaLang/juliaup/archive/refs/tags/v1.22.3.tar.gz"
-  sha256 "74479b687a914db8c0b7e63c58babdf25f7dff4183d729f576b6e9d59dd30a8e"
+  url "https://github.com/JuliaLang/juliaup/archive/refs/tags/v1.24.0.tar.gz"
+  sha256 "e33d53a71cd3c54537af21ffa935f60046a2b6e84708b533d7c5876f5ce5ffe5"
   license "MIT"
   head "https://github.com/JuliaLang/juliaup.git", branch: "main"
 
@@ -12,20 +12,28 @@ class Juliaup < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "660455eea953c53291adb1c5b3886cf94721e82f6ebb8d45f1131c9ad1a0b558"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "072cb1540138c7c2e6f95ab2d4fdaf62baf7d04eecb73a0682b9b4bb1d7c7f16"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "15eb9a5f851ab770002f05ca3d9a8591afa2ca170b005d8c7987209146b568a5"
-    sha256 cellar: :any,                 arm64_linux:   "9a0845fbe62014edd5627fc8ad05e5b9739d8072afe4877d13ce0d7d2a08fe62"
-    sha256 cellar: :any,                 x86_64_linux:  "5132e0f4ac6990ab33ffd995585681e681f78840056b8ecaaaceebe93c58f55d"
+    manifest_sha256 "27c13118ba93ef31af0822ba93f108dee2db543154052537bf9d7211ed48d0da"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "911246c090445d0465fd1621379533ff1007880f62d1df886bc37c92763150f1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "104d37d949b16e17810a6747caf627cf28c9ac0225c7497d172bcab98e297dc9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7704096f7c7c2c734337dd3700e7c9ac81ca40ae29bb59772a8497903c780cf9"
+    sha256 cellar: :any,                 arm64_linux:       "2e1b82b5ff1430f53a3ff450d6ed696d79f43f25d8167c9df5e9c82adc56f2c8"
+    sha256 cellar: :any,                 x86_64_linux:      "c3818ba414715943dc273291f68d3c982039b07b7128258a3b152c42f4ded115"
   end
 
   depends_on "rust" => :build
 
   conflicts_with "julia", because: "both install `julia` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", "--bin", "juliaup", *std_cargo_args
     system "cargo", "install", "--bin", "julialauncher", *std_cargo_args(features: "binjulialauncher")
+    system "cargo", "install", *std_cargo_args(path: "juliaupgui")
 
     bin.install_symlink "julialauncher" => "julia"
 
@@ -35,5 +43,6 @@ class Juliaup < Formula
   test do
     expected = "Default  Channel  Version  Update"
     assert_equal expected, shell_output("#{bin}/juliaup status").lines.first.strip
+    assert_path_exists bin/"juliaupgui"
   end
 end

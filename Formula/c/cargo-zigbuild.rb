@@ -1,22 +1,29 @@
 class CargoZigbuild < Formula
   desc "Compile Cargo project with zig as linker"
   homepage "https://github.com/rust-cross/cargo-zigbuild"
-  url "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.23.4.tar.gz"
-  sha256 "bdad52913b4b163777134e68be9b4ffeb010df459db00f4ddd071d223c891b85"
+  url "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.25.1.tar.gz"
+  sha256 "e44b24c2b1e964af9ffa26608d854e1dd4e992a3ed97e36bfc2c6e101f6aafae"
   license "MIT"
   head "https://github.com/rust-cross/cargo-zigbuild.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3ee4662fdd35ca2433ce6fb4825dedeea283f7bf8619e7e70676d88fb73a25e6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "56ab8720d4e5eed24498f15bd53add38a06f0b6c85f2d547a589b0a30e870a0b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b4fc3839eb6ac77b4307760856a5ee621e75edaa4c7239083d0bc09141702b85"
-    sha256 cellar: :any,                 arm64_linux:   "a217ed16327b8078fa21c401c35b1c845b42d90ca71914c609237bc305c6be3b"
-    sha256 cellar: :any,                 x86_64_linux:  "42e962fc0891821d3dc7e1ce09080bbbba9e72430773446d6787c44dbf81bf8f"
+    manifest_sha256 "fff8bf305626101610d001af9a2a7b2d06378c63941fdc967c78d24ce2471f5a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f3704ffe09edd7b4c29b274dbb0539700693d7bbf6c29dba7e9e2eff69705f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4cbbc2b59ebc74d0fd8b6cc47795f7635365f3dd1b28bb2fa7121ecc83aa97ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5275b8758edaeb2aee77872553b3b5756f15ee1196311d6e5526d8a41e12dcd9"
+    sha256 cellar: :any,                 arm64_linux:       "e78550a839b20c1fe5c34b7d2ff7dd2cea22a4d6ce251b039cdbcbb5b22ee3c5"
+    sha256 cellar: :any,                 x86_64_linux:      "c61d8a988cace2644bd8d98d5b03792753e44c1e4689be0e6dcac38b9142cbf7"
   end
 
   depends_on "rust" => :build
   depends_on "rustup" => :test
   depends_on "zig"
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -28,7 +35,7 @@ class CargoZigbuild < Formula
     ENV.delete "CPATH"
     ENV.delete "RUSTFLAGS"
 
-    ENV.prepend_path "PATH", Formula["rustup"].bin
+    ENV.prepend_path "PATH", formula_opt_bin("rustup")
     system "rustup", "set", "profile", "minimal"
     system "rustup", "default", "beta"
     system "rustup", "target", "add", "aarch64-unknown-linux-gnu"

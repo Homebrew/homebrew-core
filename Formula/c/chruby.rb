@@ -4,12 +4,16 @@ class Chruby < Formula
   url "https://github.com/postmodern/chruby/releases/download/v0.3.9/chruby-0.3.9.tar.gz"
   sha256 "7220a96e355b8a613929881c091ca85ec809153988d7d691299e0a16806b42fd"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/postmodern/chruby.git", branch: "master"
 
   bottle do
     rebuild 3
+    manifest_sha256 "93f83a4a5fe274cc6a153dae34e2140a13c208e466132f3a0225b81fac8e8931"
     sha256 cellar: :any_skip_relocation, all: "a93d7f31af99177bb1884086e94e0c9dcb99ba4ef1ffb1f6fe33bff584c385de"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"

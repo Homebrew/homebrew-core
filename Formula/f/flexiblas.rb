@@ -1,14 +1,24 @@
 class Flexiblas < Formula
   desc "BLAS and LAPACK wrapper library with runtime exchangable backends"
   homepage "https://www.mpi-magdeburg.mpg.de/projects/flexiblas"
-  url "https://csc.mpi-magdeburg.mpg.de/mpcsc/software/flexiblas/flexiblas-3.5.0.tar.xz"
-  sha256 "504c0eeac09dca98e4bc930757f44bc409cb770f8fa7578ddb18c0d6accba072"
   license all_of: [
     "LGPL-3.0-or-later",
     "LGPL-2.1-or-later", # libcscutils/
     "BSD-3-Clause-Open-MPI", # contributed/
   ]
-  head "https://gitlab.mpi-magdeburg.mpg.de/software/flexiblas-release.git", branch: "master"
+  head "https://github.com/mpimd-csc/flexiblas.git", branch: "master"
+
+  stable do
+    url "https://csc.mpi-magdeburg.mpg.de/mpcsc/software/flexiblas/flexiblas-3.5.0.tar.xz"
+    sha256 "504c0eeac09dca98e4bc930757f44bc409cb770f8fa7578ddb18c0d6accba072"
+
+    # Backport to remove -flat_namespace
+    patch do
+      url "https://github.com/mpimd-csc/flexiblas/commit/d01ab9e55f8737ddf1b599f79645e2dacdfaec4c.patch?full_index=1"
+      sha256 "6d72ada1c1b2960d0667c0a80c771f49386840c23e132e62e7bffdab6a8b7273"
+      type :backport
+    end
+  end
 
   livecheck do
     url :homepage
@@ -16,12 +26,14 @@ class Flexiblas < Formula
   end
 
   bottle do
-    sha256               arm64_tahoe:   "05bba3927380ff8a265da10c84f569fff2cd132e187afded0faeb69059f04fd3"
-    sha256               arm64_sequoia: "8cb09438e43dfd0ee600bcd458e5355bd9de97deb9a5d21682c840b6d35acce3"
-    sha256               arm64_sonoma:  "f3160f603ca0154101be20031c70edff5f7ec323330dd2f955bb73894cda1002"
-    sha256 cellar: :any, sonoma:        "9c533f075296f83a0206f08691730068aea716c7c7eadce83b8b620c5889be04"
-    sha256               arm64_linux:   "8cc351182c7d5553aedb9b2f7f2863cab2a063af8a76fbc4f1f0a1c5cd29e5db"
-    sha256               x86_64_linux:  "b1d9f77c9b2c2a2bff3c464d43eadae6e156e435edb14bfda308b13df042ecdf"
+    manifest_sha256 "b02ab164e168bddef5c8a368db2ba363f1d2e34f0fe2e15824a28aa26d7ccc6d"
+    sha256               arm64_golden_gate: "bdfe66d20a8f68de1b57905c5ace3e695928c2ec84fd51d9f48a325ca7dcee12"
+    sha256               arm64_tahoe:       "05bba3927380ff8a265da10c84f569fff2cd132e187afded0faeb69059f04fd3"
+    sha256               arm64_sequoia:     "8cb09438e43dfd0ee600bcd458e5355bd9de97deb9a5d21682c840b6d35acce3"
+    sha256               arm64_sonoma:      "f3160f603ca0154101be20031c70edff5f7ec323330dd2f955bb73894cda1002"
+    sha256 cellar: :any, sonoma:            "9c533f075296f83a0206f08691730068aea716c7c7eadce83b8b620c5889be04"
+    sha256               arm64_linux:       "8cc351182c7d5553aedb9b2f7f2863cab2a063af8a76fbc4f1f0a1c5cd29e5db"
+    sha256               x86_64_linux:      "b1d9f77c9b2c2a2bff3c464d43eadae6e156e435edb14bfda308b13df042ecdf"
   end
 
   depends_on "cmake" => :build
@@ -43,21 +55,15 @@ class Flexiblas < Formula
     backends
   end
 
+  deny_network_access!
+
   def install
     # CMake FortranCInterface_VERIFY fails with LTO on Linux due to different GCC and GFortran versions
     ENV.append "FFLAGS", "-fno-lto" if OS.linux?
 
-    # Remove -flat_namespace usage
-    flat_namespace_files = %w[
-      src/fallback_blas/CMakeLists.txt
-      src/fallback_lapack/CMakeLists.txt
-      src/hooks/dummy/CMakeLists.txt
-      src/hooks/profile/CMakeLists.txt
-    ]
-    inreplace flat_namespace_files, " -flat_namespace\"", '"'
-
+    library_rpath = rpath(source: lib/"flexiblas")
     args = %W[
-      -DCMAKE_INSTALL_RPATH=#{rpath};#{rpath(source: lib/"flexiblas")}
+      -DCMAKE_INSTALL_RPATH=#{rpath};#{library_rpath}
       -DFLEXIBLAS_DEFAULT=#{blas_backends.first}
       -DSYSCONFDIR=#{etc}
       -DEXAMPLES=OFF

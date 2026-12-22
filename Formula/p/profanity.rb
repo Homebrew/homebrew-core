@@ -1,19 +1,18 @@
 class Profanity < Formula
   desc "Console based XMPP client"
   homepage "https://profanity-im.github.io"
-  url "https://profanity-im.github.io/tarballs/profanity-0.18.2.tar.xz"
-  sha256 "46964928742733fffcf8ca65d37ac0874c8ccd6270cbc065cb1013cee94e9e3b"
+  url "https://profanity-im.github.io/tarballs/profanity-0.20.0.tar.xz"
+  sha256 "371f3c987a1800905632dc04b28c980acce8a5783eba55e8b1f9c5ca1df266f4"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/profanity-im/profanity.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "30b0296eed40de1140470010da6fe562574a802c6f41ff1848e519e897b7971f"
-    sha256 arm64_sequoia: "047d3d9b82750ac907046107803d465738dec5692b6180cc931f8b234cbe0940"
-    sha256 arm64_sonoma:  "509d59ceaab4bdf334f58e24af6391bc9b2151345b40ac95038299fd8399a36e"
-    sha256 sonoma:        "107b58f0db1b558f20f76e59633ebe6f628ebd7dd1a44406d62fee8c85e5551b"
-    sha256 arm64_linux:   "c1862ab73b74923268ae57e7ebc966cc5804bff0ae4b6eaf5023f28c74b07e86"
-    sha256 x86_64_linux:  "f3512d92fd693b0e65dcd9912c7166652f04d2cc9829d22fa76d5df04ae970d5"
+    manifest_sha256 "98f13cc4c4d3d0a3546978215019f91c685598abda0781b56f523d1e57fb6b29"
+    sha256 arm64_golden_gate: "5a28ad0761eedf5992728ffab64fe33d53f3d1f1131e6b7974dbb4ad63fad817"
+    sha256 arm64_tahoe:       "5fb38ee91e6cc8108526c585e3a4ebfb129c369c49f3aea6e4031555073e5900"
+    sha256 arm64_sequoia:     "64e3e150bb8624ecef473365be54eaf86145909b8a397455f020d97925e6f29a"
+    sha256 arm64_linux:       "0dafd91d852afef58162651fb4c67815b793d5087f427bef12356de1bd172685"
+    sha256 x86_64_linux:      "83af0b90702018319134166a9be0f070880bde45707a34be0d7d78f2a1b8e0de"
   end
 
   depends_on "meson" => :build
@@ -22,14 +21,11 @@ class Profanity < Formula
   depends_on "gdk-pixbuf"
   depends_on "glib"
   depends_on "gpgme"
-  depends_on "gtk+3"
   depends_on "libgcrypt"
   depends_on "libomemo-c"
   depends_on "libotr"
   depends_on "libstrophe"
-  depends_on "libx11"
-  depends_on "libxscrnsaver"
-  depends_on "python@3.14"
+  depends_on "lua"
   depends_on "qrencode"
   depends_on "readline"
   depends_on "sqlite"
@@ -41,27 +37,25 @@ class Profanity < Formula
     depends_on "terminal-notifier"
   end
 
-  on_linux do
-    depends_on "libnotify"
-  end
+  deny_network_access!
 
   def install
     # Meson shells out to `brew --prefix readline` on macOS if `dependency("readline")`
     # cannot resolve directly, so keep Homebrew's `brew` executable discoverable.
     ENV.prepend_path "PATH", File.dirname(HOMEBREW_BREW_FILE)
+    # Meson strips its build rpaths on install, dropping the matching `opt/*/lib` entries from superenv
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{HOMEBREW_PREFIX}/lib" if OS.linux?
 
     args = %w[
       -Dnotifications=enabled
-      -Dpython-plugins=enabled
-      -Dc-plugins=enabled
+      -Dplugins=enabled
       -Dotr=enabled
       -Dpgp=enabled
       -Domemo=enabled
       -Domemo-backend=libomemo-c
       -Domemo-qrcode=enabled
-      -Dicons-and-clipboard=enabled
+      -Dtray=enabled
       -Dgdk-pixbuf=enabled
-      -Dxscreensaver=enabled
     ]
 
     system "meson", "setup", "build", *std_meson_args, *args

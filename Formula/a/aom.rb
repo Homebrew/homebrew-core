@@ -2,17 +2,19 @@ class Aom < Formula
   desc "Codec library for encoding and decoding AV1 video streams"
   homepage "https://aomedia.googlesource.com/aom"
   url "https://aomedia.googlesource.com/aom.git",
-      tag:      "v3.15.0",
-      revision: "de4c1d1edc49723a78954d30a83690aa1937422f"
+      tag:      "v3.15.3",
+      revision: "b141d9c45db236335351c8a4b2a14b3ade27c937"
   license "BSD-2-Clause"
+  compatibility_version 1
   head "https://aomedia.googlesource.com/aom.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "fa21f5d8f33607865ebb97f3d0d00c1b66478974655429fbb380453860b49bc8"
-    sha256 cellar: :any, arm64_sequoia: "11f0ac517540167458ed0cf802122c1c2acb0e68324e4e15f68b42fbcbcb4085"
-    sha256 cellar: :any, arm64_sonoma:  "55e1d1912482f0eb4b3a1d361aa539d60a133fc7970b54fbf03a9de6b9a06979"
-    sha256 cellar: :any, arm64_linux:   "a3050f86d92eaff18666350a942860196c36beaf918dbbea42f461f7a05246bb"
-    sha256 cellar: :any, x86_64_linux:  "cab4a72d9c97b16f8e418afcb05d4660f64fe68d20668b821cb57d47296b59b8"
+    manifest_sha256 "9912a2f63f553e0d589c2bf31ef5e2d0438e1a054d575c9895bb19bc4244a191"
+    sha256 cellar: :any, arm64_golden_gate: "62c6e88627ca648845e877164e637feb66e64fbcc95a839f1f4a484fdfa359cd"
+    sha256 cellar: :any, arm64_tahoe:       "1700f28827f8c737481b7f0b702aadd0c2c760108a3cf9fa8c227e4bfe17e518"
+    sha256 cellar: :any, arm64_sequoia:     "39acbc6e2fc0c0e02623a314fc1247153288cd4c30d8945e45e4629da963f784"
+    sha256 cellar: :any, arm64_linux:       "aa0af3f40be623f4b538464c2040f5c67f065de387833cda57c4c7e91a499e5e"
+    sha256 cellar: :any, x86_64_linux:      "1e3c1c9925e655d8c21273ff97ee8828d9162a837f58cf503e5bb0e77ba46e02"
   end
 
   depends_on "cmake" => :build
@@ -22,6 +24,13 @@ class Aom < Formula
   on_intel do
     depends_on "nasm" => :build
   end
+
+  resource "homebrew-bus_qcif_15fps.y4m", :test do
+    url "https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m"
+    sha256 "868fc3446d37d0c6959a48b68906486bd64788b2e795f0e29613cbb1fa73480e"
+  end
+
+  allow_network_access! :test
 
   def install
     ENV.runtime_cpu_detection
@@ -49,11 +58,6 @@ class Aom < Formula
   end
 
   test do
-    resource "homebrew-bus_qcif_15fps.y4m" do
-      url "https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m"
-      sha256 "868fc3446d37d0c6959a48b68906486bd64788b2e795f0e29613cbb1fa73480e"
-    end
-
     testpath.install resource("homebrew-bus_qcif_15fps.y4m")
 
     system bin/"aomenc", "--webm",

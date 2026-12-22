@@ -1,21 +1,23 @@
 class DerAscii < Formula
   desc "Reversible DER and BER pretty-printer"
   homepage "https://github.com/google/der-ascii"
-  url "https://github.com/google/der-ascii/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "1ab23597139a6e006efc38e1105b81bf8ca2486c3fab42be7a9ccabb8a1aef2a"
+  url "https://github.com/google/der-ascii/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "1755addd83b7f5d05c2d64abdad16f17585af2a1f75682710826cceab890f825"
   license "Apache-2.0"
   head "https://github.com/google/der-ascii.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6fa6de5038d534489c96633367decdb1dd2c1551858d6aab33217b94be3f5170"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6fa6de5038d534489c96633367decdb1dd2c1551858d6aab33217b94be3f5170"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6fa6de5038d534489c96633367decdb1dd2c1551858d6aab33217b94be3f5170"
-    sha256 cellar: :any_skip_relocation, sonoma:        "11f733dbc4b5c511ead29361e1e6d7461f719416def5044b24193eb5336faed5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "14497d6a5b43b29de266da7c68f38339f3920299083113514afac90629e2c4e4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "66207c1fead032727e757ade6ffbb02c75c54e97fe39a9a2f4de582da442e60b"
+    manifest_sha256 "9eb545e65409cfa07796fbe1f94225a0ae3017da42921926e79f84b805b2c64f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b5077ffc5cce456b2e7d4e26d3e72e593e3daec46478cb93f91cc0870061fec"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b5077ffc5cce456b2e7d4e26d3e72e593e3daec46478cb93f91cc0870061fec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b5077ffc5cce456b2e7d4e26d3e72e593e3daec46478cb93f91cc0870061fec"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "164de840aac6e2f4096dc89004b0c91c7e03b2f6fef3013660a0bbdf1d964c4d"
+    sha256 cellar: :any,                 x86_64_linux:      "75d785d3aeff2ef1204efc36a730f439bc63f2408a255facd5bc886464775db1"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     system "go", "build", *std_go_args(output: bin/"ascii2der"), "./cmd/ascii2der"

@@ -6,22 +6,26 @@ class Pla < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "daa4f5dec64b4beba34a971523cc108879bc605eb20d0f69cbb9bbcea837b424"
-    sha256 cellar: :any,                 arm64_sequoia:  "bb80455464cd182092c87cc0c242eda1050fdb3579ac6204338934741c5af632"
-    sha256 cellar: :any,                 arm64_sonoma:   "34622b25b182676b0af0bcb5832d47a7d72672d3ad6e972036efdb551011fa7e"
-    sha256 cellar: :any,                 arm64_ventura:  "7be71e6a234104ac6da8b3fdbf000f04345d08c4e1ba933bf736833628e1c415"
-    sha256 cellar: :any,                 arm64_monterey: "f335f954b419f71258a566f1abee2db8211f21aee91bb98f1c97ea8d42e48761"
-    sha256 cellar: :any,                 arm64_big_sur:  "2cf83294bbf3d2bd6679e81eb248c588a413ddeadac46ceb24de6affb368aa06"
-    sha256 cellar: :any,                 sonoma:         "0f45496b905bbfe8c259e01559fb2a2b4a1675bc211b80af5c5b62b4a5cf132d"
-    sha256 cellar: :any,                 ventura:        "326cc1c21ff09f02478fc21e8a9050c413c5a6d233e53a49920bc8b0fde09b83"
-    sha256 cellar: :any,                 monterey:       "0787de036e4a83bc03c2153ec4f447d187d6382c5bbf55f19cefb96488412b1a"
-    sha256 cellar: :any,                 big_sur:        "a40094ed802100f73d1ba8fedf5e536649c7fcae1e8a1bed9e240abdc690f221"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "64bb6856b07419d9cab8f02202a2410766c5da793d41d71f3464f20775e64175"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "f9d8b9816ad19faa6e3fafc3c461124f00a9633ef3c22d4c66c589f25395d60e"
+    manifest_sha256 "7cb70c75025b3ff7a4fb5cd0f21f6d4acf5bea7e58fe1b310b701ae36fa30628"
+    sha256 cellar: :any,                 arm64_golden_gate: "b094e215f50b3220703ac3cf086d6166f2fdeff6dd9b798709634958078583f9"
+    sha256 cellar: :any,                 arm64_tahoe:       "daa4f5dec64b4beba34a971523cc108879bc605eb20d0f69cbb9bbcea837b424"
+    sha256 cellar: :any,                 arm64_sequoia:     "bb80455464cd182092c87cc0c242eda1050fdb3579ac6204338934741c5af632"
+    sha256 cellar: :any,                 arm64_sonoma:      "34622b25b182676b0af0bcb5832d47a7d72672d3ad6e972036efdb551011fa7e"
+    sha256 cellar: :any,                 arm64_ventura:     "7be71e6a234104ac6da8b3fdbf000f04345d08c4e1ba933bf736833628e1c415"
+    sha256 cellar: :any,                 arm64_monterey:    "f335f954b419f71258a566f1abee2db8211f21aee91bb98f1c97ea8d42e48761"
+    sha256 cellar: :any,                 arm64_big_sur:     "2cf83294bbf3d2bd6679e81eb248c588a413ddeadac46ceb24de6affb368aa06"
+    sha256 cellar: :any,                 sonoma:            "0f45496b905bbfe8c259e01559fb2a2b4a1675bc211b80af5c5b62b4a5cf132d"
+    sha256 cellar: :any,                 ventura:           "326cc1c21ff09f02478fc21e8a9050c413c5a6d233e53a49920bc8b0fde09b83"
+    sha256 cellar: :any,                 monterey:          "0787de036e4a83bc03c2153ec4f447d187d6382c5bbf55f19cefb96488412b1a"
+    sha256 cellar: :any,                 big_sur:           "a40094ed802100f73d1ba8fedf5e536649c7fcae1e8a1bed9e240abdc690f221"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "64bb6856b07419d9cab8f02202a2410766c5da793d41d71f3464f20775e64175"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f9d8b9816ad19faa6e3fafc3c461124f00a9633ef3c22d4c66c589f25395d60e"
   end
 
   depends_on "pkgconf" => :build
   depends_on "cairo"
+
+  deny_network_access!
 
   def install
     # Ubuntu-specific fix to add --no-as-needed linker flag on Linux.

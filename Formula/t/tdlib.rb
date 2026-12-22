@@ -1,29 +1,30 @@
 class Tdlib < Formula
   desc "Cross-platform library for building Telegram clients"
   homepage "https://core.telegram.org/tdlib"
-  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "30d560205fe82fb811cd57a8fcbc7ac853a5b6195e9cb9e6ff142f5e2d8be217"
+  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.71.tar.gz"
+  sha256 "ca92c4f7f984ca2105c7870d13cee5855a3f935a3d46c081ed9fd8a417d1c1ae"
   license "BSL-1.0"
   head "https://github.com/tdlib/td.git", branch: "master"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any,                 arm64_tahoe:   "9d1fd3dd4b4f6f6dd59c2e1534e86d48321e922ab731ac2f1fdefc1af67a10c1"
-    sha256 cellar: :any,                 arm64_sequoia: "7cb6fd775b4dbe3570749cb293e59813c6374078c7f51ef1edc3c92faa35e492"
-    sha256 cellar: :any,                 arm64_sonoma:  "623df62e47d351af45a941e704ced66b97abf7a6a54cdc0fd065f4f0bbd5d5c8"
-    sha256 cellar: :any,                 sonoma:        "625b06e1fb521c8e2dae96cc5715b0a9cf5c80714a2ff1c92eff9166784e4a30"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5db1c940a4cbf27205ab7bf666196ae0951d38661ecab0df338a6b0a8c548e46"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c71a6f6d59ab8bb956483673fafbe5666e111856596661c6a3ebd210e1212ab4"
+    manifest_sha256 "d5d1b43ef9c9654353dea543e5344c51a822f8bcabdecbb2494438b040b0f3ee"
+    sha256 cellar: :any, arm64_golden_gate: "33a544e4c26142cedbd0f45bc8060c229606b73dcf28790261e8f7de24c9ae67"
+    sha256 cellar: :any, arm64_tahoe:       "faceeb30e5646985fd257606d4e473853c080da6a0ebe8fffe80f591ef2de07f"
+    sha256 cellar: :any, arm64_sequoia:     "3547c483a74c9832df62765a8c4c7cbfdbb2659f8376cf276fb572bbd7db7dd3"
+    sha256 cellar: :any, arm64_linux:       "e18bc64b5887cb2d0d918b8ecb2f6494d6cb50d34e0c573e01d533dd46a71f8b"
+    sha256 cellar: :any, x86_64_linux:      "c1fc6657a2845498175a38c1e9fcce1dec49e94db3b98c7100712ec8ea8843c2"
   end
 
   depends_on "cmake" => :build
   depends_on "gperf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "readline"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Workaround to build with CMake 4

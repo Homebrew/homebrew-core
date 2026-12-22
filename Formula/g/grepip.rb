@@ -1,8 +1,8 @@
 class Grepip < Formula
   desc "Filters IPv4 & IPv6 addresses with a grep-compatible interface"
   homepage "https://ipinfo.io"
-  url "https://github.com/ipinfo/cli/archive/refs/tags/grepip-1.2.2.tar.gz"
-  sha256 "2ed9477bc5599a10348a7026968242fb4609e6b580c04aaae46d7c71b9fa3d55"
+  url "https://github.com/ipinfo/cli/archive/refs/tags/grepip-3.3.4.tar.gz"
+  sha256 "c3d843248818733f032474ac19357d32f3d35b81c4276dcd091dbe65a4b50f45"
   license "Apache-2.0"
   head "https://github.com/ipinfo/cli.git", branch: "master"
 
@@ -12,18 +12,17 @@ class Grepip < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "22b47360d59e127a7ef33ec598cbae91fbc393d2c4a7d787a589bf1e308e9695"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ef333d42f469784211e7520c89ac8ac07014ca9e56a7ef3a87a29749ddae30dd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ef333d42f469784211e7520c89ac8ac07014ca9e56a7ef3a87a29749ddae30dd"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "ef333d42f469784211e7520c89ac8ac07014ca9e56a7ef3a87a29749ddae30dd"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d831e7a316e08e58f230b208ed0b7a5db4b2c3ae425dbb71a52b1099d15bf77b"
-    sha256 cellar: :any_skip_relocation, ventura:       "d831e7a316e08e58f230b208ed0b7a5db4b2c3ae425dbb71a52b1099d15bf77b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e2ad83ecab46b2e50890c75e9e583b060de0fb480da868639645ad48702f84b1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "89fb159a561f18bd7ddb41e4fe0e280d1aa632165f0b887d4ce2c04af65633bc"
+    manifest_sha256 "11494b96fa7679614db40abcd7cfe529465feebc9b2ceb24b2a52283eb3fa3f1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f43ab994d404c100b91448e83dc90f6b16d596b68f4c6e548ad6bc65a901e3d8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f43ab994d404c100b91448e83dc90f6b16d596b68f4c6e548ad6bc65a901e3d8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f43ab994d404c100b91448e83dc90f6b16d596b68f4c6e548ad6bc65a901e3d8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ab270c15148698a0b826abdacade95a2e221d743cd2d4fc94ec03fca7063ff27"
+    sha256 cellar: :any,                 x86_64_linux:      "2d1eec640f7b05a0f349caf1a195a68f262a09ad02700d1a569c5cf8790c7bd6"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     system "go", "build", *std_go_args, "./grepip"

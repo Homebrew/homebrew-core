@@ -1,10 +1,10 @@
 class Llgo < Formula
   desc "Go compiler based on LLVM integrate with the C ecosystem and Python"
   homepage "https://github.com/xgo-dev/llgo"
-  url "https://github.com/xgo-dev/llgo/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "f79aa5da8c7baad55b0a287c0c9c7d073428156a58750204ef0fa9098ea71f5d"
+  url "https://github.com/xgo-dev/llgo/archive/refs/tags/v1.0.11.tar.gz"
+  sha256 "f5b6b43dafa01cd00444e32873e8808821692b82d03abee1bc893d749daa6196"
   license "Apache-2.0"
-  head "https://github.com/xgo-dev/llgo.git", branch: "main"
+  head "https://github.com/xgo-dev/llgo.git", branch: "dev"
 
   livecheck do
     url :stable
@@ -12,50 +12,46 @@ class Llgo < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a1b93a51f8113cf721a4476b4c551671d7d4ada058e877d8536a2f7aa15a4d6f"
-    sha256 cellar: :any, arm64_sequoia: "15443597e404a1c13e89987fcebb0e5809280156adc53d201296918ae287e860"
-    sha256 cellar: :any, arm64_sonoma:  "cf9b9e247503025306e7b8d33c025dfec006a0a294dd264584d1834cf32e3ed8"
-    sha256               arm64_linux:   "de3c42a43fc4ef504c001abdbd5a22d2dec9c026c1b6783b0e6189bbd05ea436"
-    sha256               x86_64_linux:  "26bdb4af0b6d70d1efe9a176ad0e88d782097a5c664f83294a4ca0d3529f8e9a"
+    manifest_sha256 "a6bd6d18850bfc0c28ff0394e55866538e9bffa34eb8f0da5c29f5029d7a4e03"
+    sha256 cellar: :any, arm64_golden_gate: "c216ee427822a72b2b743696f8eeb7a6826cb69a4d52d483ef5fb33e3dd53f8b"
+    sha256 cellar: :any, arm64_tahoe:       "4a300c8efaca94d1ac59f309e1e0292cf0318a64fc1c30cb2beba4e7e611e2a2"
+    sha256 cellar: :any, arm64_sequoia:     "b20ca0a81db672ef100d8a4e2832880b042371ca625b631123c68fa86030aaf7"
+    sha256               arm64_linux:       "acd7217dc84a5c7900571dfdf78addedc78b7a23b2bcea7211268a2a3a6b5f41"
+    sha256               x86_64_linux:      "fcb6b53c3c79446e527868a12fb7f011808e5517f5e8bb851fdc47a5d05d3062"
   end
 
   depends_on "bdw-gc" => :no_linkage
   depends_on "go"
   depends_on "libuv" => :no_linkage
-  depends_on "openssl@3"
+  depends_on "lld"
+  depends_on "llvm"
+  depends_on "openssl@4" => :no_linkage # runtime/internal/clite/openssl/openssl.go
   depends_on "pkgconf"
 
   uses_from_macos "libffi"
 
-  on_macos do
-    depends_on "lld@21"
-    depends_on "llvm@21"
-  end
-
   on_linux do
     depends_on "libunwind"
-    depends_on "lld@19"
-    depends_on "llvm@19" # Newer LLVM doesn't work with aarch64-linux-unknown triple llgo passes
     depends_on "zlib-ng-compat"
   end
 
-  def find_dep(name)
-    deps.find { |f| f.name.match?(/^#{name}(@\d+(\.\d+)*)?$/) }
-        .to_formula
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
-    llvm = find_dep("llvm")
+    llvm = dep("llvm")
     module_path = "github.com/xgo-dev/llgo"
     ldflags = %W[
       -X #{module_path}/internal/env.buildVersion=v#{version}
       -X #{module_path}/internal/env.buildTime=#{time.iso8601}
       -X #{module_path}/xtool/env/llvm.ldLLVMConfigBin=#{llvm.opt_bin}/llvm-config
     ]
-    tags = %W[llvm#{llvm.version.major}]
-    path_deps = %w[lld go pkgconf].map { |name| find_dep(name).opt_bin }
-    path_deps << llvm.opt_bin
-    script_env = { PATH: "#{path_deps.join(":")}:${PATH}" }
+    tags = []
+    dependency_bins = %w[lld llvm go pkgconf].map { |name| dep(name).opt_bin }.join(":")
+    script_env = { PATH: "#{dependency_bins}:${PATH}" }
 
     if OS.linux?
       # Workaround to avoid patchelf corruption when cgo is required
@@ -74,7 +70,7 @@ class Llgo < Formula
       ENV.prepend "CGO_LDFLAGS", "-L#{llvm.opt_lib} -lLLVM"
 
       tags << "byollvm"
-      libunwind = find_dep("libunwind")
+      libunwind = dep("libunwind")
       script_env[:CFLAGS] = "-I#{libunwind.opt_include} ${CFLAGS}"
       script_env[:LDFLAGS] = "-L#{libunwind.opt_lib} -Wl,-rpath,#{libunwind.opt_lib} ${LDFLAGS}"
     end
@@ -85,14 +81,17 @@ class Llgo < Formula
   end
 
   test do
-    go = find_dep("go")
+    # Let LLGo select an installed SDK supported by LLVM 23.
+    ENV.delete "SDKROOT" if OS.mac?
+
+    go = dep("go")
     goos = shell_output("#{go.opt_bin}/go env GOOS").chomp
     goarch = shell_output("#{go.opt_bin}/go env GOARCH").chomp
     assert_equal "llgo v#{version} #{goos}/#{goarch}", shell_output("#{bin}/llgo version").chomp
 
     # Add bdw-gc library path to LD_LIBRARY_PATH, this is a workaround for the libgc.so not found issue
     # Will be fixed in the next release
-    bdwgc = find_dep("bdw-gc")
+    bdwgc = dep("bdw-gc")
     ENV.prepend_path "LD_LIBRARY_PATH", bdwgc.opt_lib
 
     (testpath/"hello.go").write <<~'GO'
@@ -138,6 +137,6 @@ class Llgo < Formula
     system bin/"llgo", "build", "-o", "hello", "."
     assert_equal expected, shell_output("./hello")
     # Test llgo test
-    assert_match "PASS", shell_output("#{bin}/llgo test .")
+    assert_match "PASS", shell_output("#{bin}/llgo test -v .")
   end
 end

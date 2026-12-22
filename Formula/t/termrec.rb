@@ -13,12 +13,14 @@ class Termrec < Formula
 
   bottle do
     rebuild 2
-    sha256 cellar: :any,                 arm64_tahoe:   "83130b80ca5853bcb36c51451cf600c22c5fa8138cd525723cd8e9b960ff9791"
-    sha256 cellar: :any,                 arm64_sequoia: "9a3d784e024e949a5fe44cb29e1edfbe6021bc07f9aba114337c49aa9e94f755"
-    sha256 cellar: :any,                 arm64_sonoma:  "3967ae0f38e3f4232a886c6b96d51db474588e950dcc3c3acf6c4b2b02425a1a"
-    sha256 cellar: :any,                 sonoma:        "6b37974b1c45960c3572d2a030dc45a1c3d10e4e8165e158167a5949625e1f72"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "adc70be44639d06db0b15cbd211ded8e4e84826389152de96dc9e089a9d78a0f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fd26bd9def49e75e6030be96b864fa6cb0ddca5660f06b858d9176edecf6883b"
+    manifest_sha256 "5989163a8fe8a2bd61406d2b5de1661b177ebaf8645d823b0413106e738b6d15"
+    sha256 cellar: :any,                 arm64_golden_gate: "4f71dd0fa408f4685253fd9c5eef957cba775cc6a27c6978678ff5bf81a866d8"
+    sha256 cellar: :any,                 arm64_tahoe:       "83130b80ca5853bcb36c51451cf600c22c5fa8138cd525723cd8e9b960ff9791"
+    sha256 cellar: :any,                 arm64_sequoia:     "9a3d784e024e949a5fe44cb29e1edfbe6021bc07f9aba114337c49aa9e94f755"
+    sha256 cellar: :any,                 arm64_sonoma:      "3967ae0f38e3f4232a886c6b96d51db474588e950dcc3c3acf6c4b2b02425a1a"
+    sha256 cellar: :any,                 sonoma:            "6b37974b1c45960c3572d2a030dc45a1c3d10e4e8165e158167a5949625e1f72"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "adc70be44639d06db0b15cbd211ded8e4e84826389152de96dc9e089a9d78a0f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fd26bd9def49e75e6030be96b864fa6cb0ddca5660f06b858d9176edecf6883b"
   end
 
   depends_on "autoconf" => :build
@@ -29,6 +31,8 @@ class Termrec < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Work around build error: call to undeclared function 'forkpty'

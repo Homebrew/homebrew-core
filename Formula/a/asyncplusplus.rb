@@ -6,17 +6,21 @@ class Asyncplusplus < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "2dac09584a6d6b1fadb97f9a1fb4e439acc0c7dc9a33b24bef1fc5b32312d31e"
-    sha256 cellar: :any,                 arm64_sequoia: "2f1f1563fd122b947f728ed73168c062ffb569adbc92f02e1bbd372edbdaf889"
-    sha256 cellar: :any,                 arm64_sonoma:  "405f620fcdc1fd59da54ac754d28fa308c0f1abab3369dcfc77d2ee80b17fad5"
-    sha256 cellar: :any,                 arm64_ventura: "2a2f1cdc93741e0db73b4359a7881225631f008a7b9e6e3d67d9d2de8d1c8765"
-    sha256 cellar: :any,                 sonoma:        "251aea5c5562246a1ab1a394fa7396a4949df464c354f2007f4d671eee4a75be"
-    sha256 cellar: :any,                 ventura:       "38434ba8c7542abbffd781b7f5f547f166f3143e971677d31bd1dd6a2c9da049"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3fc17239cf85202f52390b6c1297bfd75db621c0dddb37d1df24366b0013538a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "31b9d42407804a993ea90e4e2cf04c0466ea226f4a967f1ac8b732d9bf830aec"
+    manifest_sha256 "9a3b0f51ba85ca2d6df5434880892d740ce07e2474f13186c6c3b65ba03b8118"
+    sha256 cellar: :any,                 arm64_golden_gate: "97bda081d9e62de5f12f54f3b94d4dbcc89b52c4714d49d301f74584b5fe83e9"
+    sha256 cellar: :any,                 arm64_tahoe:       "2dac09584a6d6b1fadb97f9a1fb4e439acc0c7dc9a33b24bef1fc5b32312d31e"
+    sha256 cellar: :any,                 arm64_sequoia:     "2f1f1563fd122b947f728ed73168c062ffb569adbc92f02e1bbd372edbdaf889"
+    sha256 cellar: :any,                 arm64_sonoma:      "405f620fcdc1fd59da54ac754d28fa308c0f1abab3369dcfc77d2ee80b17fad5"
+    sha256 cellar: :any,                 arm64_ventura:     "2a2f1cdc93741e0db73b4359a7881225631f008a7b9e6e3d67d9d2de8d1c8765"
+    sha256 cellar: :any,                 sonoma:            "251aea5c5562246a1ab1a394fa7396a4949df464c354f2007f4d671eee4a75be"
+    sha256 cellar: :any,                 ventura:           "38434ba8c7542abbffd781b7f5f547f166f3143e971677d31bd1dd6a2c9da049"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3fc17239cf85202f52390b6c1297bfd75db621c0dddb37d1df24366b0013538a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "31b9d42407804a993ea90e4e2cf04c0466ea226f4a967f1ac8b732d9bf830aec"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Workaround to build with CMake 4

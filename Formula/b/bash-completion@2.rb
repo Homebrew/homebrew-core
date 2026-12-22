@@ -1,8 +1,8 @@
 class BashCompletionAT2 < Formula
   desc "Programmable completion for Bash 4.2+"
   homepage "https://github.com/scop/bash-completion"
-  url "https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz"
-  sha256 "88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f"
+  url "https://github.com/scop/bash-completion/releases/download/2.19.0/bash-completion-2.19.0.tar.xz"
+  sha256 "2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,8 @@ class BashCompletionAT2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c4155c66f3e11be146daec64a9c0121f87dadd27fda2f631b1aa55784016a0c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c4155c66f3e11be146daec64a9c0121f87dadd27fda2f631b1aa55784016a0c6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c4155c66f3e11be146daec64a9c0121f87dadd27fda2f631b1aa55784016a0c6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f96ab73a09477ff6eec8b56c8f02e4c2bf9db31bd35274b21616754ed6d0dad5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c4155c66f3e11be146daec64a9c0121f87dadd27fda2f631b1aa55784016a0c6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c4155c66f3e11be146daec64a9c0121f87dadd27fda2f631b1aa55784016a0c6"
+    manifest_sha256 "2732c51868e93551682e95ffe708e122abcba01c9e036000b1811e79cf539492"
+    sha256 cellar: :any_skip_relocation, all: "95c711a655471245bda97630c670fa5311aa8be6ced0b808cc509687f0f0ba2b"
   end
 
   head do
@@ -30,16 +26,18 @@ class BashCompletionAT2 < Formula
     depends_on "bash"
   end
 
+  # Allow all bottle to work on macOS without `readlink -f` (12.3+) or `realpath` (13+)
+  on_big_sur :or_older do
+    depends_on "coreutils"
+  end
+
   conflicts_with "bash-completion", because: "each are different versions of the same formula"
 
+  deny_network_access!
+
   def install
-    inreplace "bash_completion" do |s|
-      # `/usr/bin/readlink -f` exists since macOS 12.3. Older systems
-      # (including earlier Monterey releases) do not support this option.
-      s.gsub! "readlink -f", "readlink" if OS.mac? && MacOS.version <= :monterey
-      # Automatically read Homebrew's existing v1 completions
-      s.gsub! "(/etc/bash_completion.d)", "(#{etc}/bash_completion.d)"
-    end
+    # Automatically read Homebrew's existing v1 completions
+    inreplace "bash_completion", "(/etc/bash_completion.d)", "(#{etc}/bash_completion.d)"
 
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
     system "./configure", *std_configure_args

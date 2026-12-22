@@ -4,22 +4,33 @@ class Sby < Formula
 
   desc "Front-end for Yosys-based formal verification flows"
   homepage "https://symbiyosys.readthedocs.io/en/latest/"
-  url "https://github.com/YosysHQ/sby/archive/refs/tags/v0.68.tar.gz"
-  sha256 "ff2c70177f0aeee756dfb30d1464711f663ecf323c079f494eade7adc56d33e5"
+  url "https://github.com/YosysHQ/sby/archive/refs/tags/v0.72.tar.gz"
+  sha256 "9bbff5a89dc4bc1ae132e3c2d158c8dc0890589fbf947fa5afd3fd15175d01ae"
   license "ISC"
   head "https://github.com/YosysHQ/sby.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "17ad094c2962f7e33367ca4a9f8df91d15babc14a7a3df57cffe036c833ca76f"
+    manifest_sha256 "93ff9fc9faf57dbbf78abfdf6792389a877cb2b536bd81d67473e3c9be7e0579"
+    sha256 cellar: :any_skip_relocation, all: "78ff13f0886f8dbdd96895995c376a3c7fe32bb93ddefe759bca0fdd47bdb1fb"
   end
 
   depends_on "yices2" => :test
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "yosys"
+
+  pypi_packages package_name:   "",
+                extra_packages: "click"
+
+  resource "click" do
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
+  end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(libexec, python3)
-    venv.pip_install "click"
+    venv.pip_install resources
 
     system "make", "install", "PREFIX=#{prefix}"
     rewrite_shebang python_shebang_rewrite_info(venv.root/"bin/python"), bin/"sby"

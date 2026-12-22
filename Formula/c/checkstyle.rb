@@ -1,8 +1,8 @@
 class Checkstyle < Formula
   desc "Check Java source against a coding standard"
   homepage "https://checkstyle.sourceforge.io/"
-  url "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.1.0/checkstyle-14.1.0-all.jar"
-  sha256 "51e2bc7fed1bb56808aa39045f655a316194997acd24bac5195253dcf342b380"
+  url "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.5.0/checkstyle-14.5.0-all.jar"
+  sha256 "7c0244e749b5265b0ee0c5af17b9eedfe89cb67224b7b25403953d0fa98f2b01"
   license "LGPL-2.1-or-later"
 
   livecheck do
@@ -11,10 +11,13 @@ class Checkstyle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "eb03685019b616d5302a290227ae259dbceb03283b2fa9847f7cd2fc1774230e"
+    manifest_sha256 "bd542da6f0d5c72c15e0b2da65d1eb8bae7840af538340d61a30b055c10cddf3"
+    sha256 cellar: :any_skip_relocation, all: "8fd10c68d711a7f5af5ae8023f5321c81a0ab606dce6a0dd15d08b7c2542c306"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "checkstyle-#{version}-all.jar"

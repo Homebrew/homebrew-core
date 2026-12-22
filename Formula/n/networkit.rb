@@ -1,17 +1,17 @@
 class Networkit < Formula
   desc "Performance toolkit for large-scale network analysis"
   homepage "https://networkit.github.io"
-  url "https://github.com/networkit/networkit/archive/refs/tags/11.2.1.tar.gz"
-  sha256 "969718847465937086728a884b5f143d7f36cfd3f6cdc04ef9ae4f64ba61b60c"
+  url "https://github.com/networkit/networkit/archive/refs/tags/11.3.tar.gz"
+  sha256 "5aa5813110438270e9bb83c73f597943c4c5bedd5a9634fdaf5f2052a0053ba4"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ced2920bc1e6701e30cca2d8fc70cf0f9b785cb5fdced49dcaae63ddb2f77d9b"
-    sha256 cellar: :any, arm64_sequoia: "04f4977d13c5198b836327852a765cd9e9a8d213817f859cbc51b66a7cd324ca"
-    sha256 cellar: :any, arm64_sonoma:  "3dc11cc11c07c71c6d19a9990ecbaa90f0482a0c7d6ef2947ceb3b2550053018"
-    sha256 cellar: :any, sonoma:        "84202ae39b325a754d091cb55f9ea530fd378fc9bf81f3aea896b49f3cf8bcd1"
-    sha256               arm64_linux:   "b0a4297e282a3eece612c67f3ef520ef56df2687e060588bc8fea3d13cec2b36"
-    sha256               x86_64_linux:  "f3490cbbda12ffaeff0028a1353d8763c526d8dd430b01512f4c908cb8619905"
+    manifest_sha256 "64d1a4072784b0a5b6fa26246ba782fc885540de54b9021e067efa8794672450"
+    sha256 cellar: :any, arm64_golden_gate: "c9985e3080312d841e42b6b7a74d72e49bd339b770941dde3aa8bb17d47ced89"
+    sha256 cellar: :any, arm64_tahoe:       "aaff02040deb0eb23b43404e86e3034b8c34008737742ade042180253353e4cf"
+    sha256 cellar: :any, arm64_sequoia:     "b971d6acbc5939fadb29fa7fe4971176262616ed316f0694a4bc9e011bb4be8c"
+    sha256 cellar: :any, arm64_linux:       "6928954e1fb4ec0e4086db2b023821f3b6e486f8a2ad57698ca33983b2d1197b"
+    sha256 cellar: :any, x86_64_linux:      "2410efe3e9b974b2fb2ef33442f436fa9e3bdfe4f472c314cf29e30ce1c26e0c"
   end
 
   depends_on "cmake" => :build
@@ -22,14 +22,31 @@ class Networkit < Formula
 
   depends_on "libnetworkit"
   depends_on "numpy"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "scipy"
 
   on_macos do
     depends_on "libomp"
   end
 
+  # Must match the `extlibs/dhb` submodule pinned by this release
+  resource "dhb" do
+    url "https://github.com/hu-macsy/dhb/archive/fb413abb5936ccf30d47e30a448cb8799c63b127.tar.gz"
+    version "fb413abb5936ccf30d47e30a448cb8799c63b127"
+    sha256 "3a0b726ce537359568cdf5e9ac73ff9606d7e6def1bf208a51d8f6971b3c0c2b"
+
+    livecheck do
+      url "https://api.github.com/repos/networkit/networkit/contents/extlibs/dhb?ref=#{LATEST_VERSION}"
+      strategy :json do |json|
+        json["sha"]
+      end
+    end
+  end
+
+  deny_network_access!
+
   def install
+    resource("dhb").stage buildpath/"extlibs/dhb"
     site_packages = Language::Python.site_packages(python3)
 
     ENV.prepend_create_path "PYTHONPATH", prefix/site_packages

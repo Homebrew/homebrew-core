@@ -1,8 +1,8 @@
 class Talosctl < Formula
   desc "CLI for out-of-band management of Kubernetes nodes created by Talos"
   homepage "https://www.talos.dev/"
-  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.0.tar.gz"
-  sha256 "41d89d3bba1c0a5b1713cc72e09167b99048da79d0fc6146561a458591b6e45f"
+  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.8.tar.gz"
+  sha256 "f825827fec827cc35b6b3ddb3d2b99dbaf3c735078c772b9497d40d6d825a695"
   license "MPL-2.0"
   head "https://github.com/siderolabs/talos.git", branch: "main"
 
@@ -12,14 +12,21 @@ class Talosctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "670fa71becd64f64c604f8ce59eba8645407eb16afc1ae5f6b212a8fbdd4d821"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "954c439b26189eaf02f287605d1ba4e0fe8ed465c19c5b3f706c95652c92c9cf"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "475a4bd4073ea19658469b85c04a799335c5fd08f68f4a1ba5cd2ef1ae57d03a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aa7a2f05a141fc1ae8f436088ee63f80644ab73db41e6bedbe01fdccd9b38936"
-    sha256 cellar: :any,                 x86_64_linux:  "a8e6a14fe611ce8b0ceb3cfdbdf8047ba05f1e12f98f84def730eb25fe4afe2e"
+    manifest_sha256 "193747b221c0305bd270164ba0f8913abcda05ffc083698b94484c4e31f873a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9fcafed9ae44ed05e4740fd32825293d38438eaeac3775d3442af69ce4e45e8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "49856c0effb60e9136ece8ff9cf115906b1d5e5209cd1d419956dd71a6131959"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56f8f0c4d300e0c3bc31446034ef0fd409eb9f1eec81a2178666f6d03b8d2731"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb04777c12be31aa96ba9dbf49bfd06db4a0d10d6fc8b5cdf19879a9051f7491"
+    sha256 cellar: :any,                 x86_64_linux:      "a600f8628fe3223449063a865003de4dbcae4077d0aaa0731bc39c4002febffa"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

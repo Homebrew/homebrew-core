@@ -5,21 +5,22 @@ class Libpulsar < Formula
   mirror "https://archive.apache.org/dist/pulsar/pulsar-client-cpp-4.2.0/apache-pulsar-client-cpp-4.2.0.tar.gz"
   sha256 "cc48a168dc44dc2f89122edd692c2919736c794564c8a71c6a7acff86ca2d315"
   license "Apache-2.0"
-  revision 3
+  revision 7
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "56e8b731e0e47ed8e83525da0ee6b2aeade1d9100e5795ba2320b47a8f10df1d"
-    sha256 cellar: :any, arm64_sequoia: "5c376c4585c70a28641d0c69ef04af16d99c1f3641c61166c030f452dc95d708"
-    sha256 cellar: :any, arm64_sonoma:  "43be9beba30dd8e0cf02628be400c332d5ce0b6741322d757d0c1b3b982c6acc"
-    sha256 cellar: :any, arm64_linux:   "f5d215b744e9b56cea0aa36ed7d373a87d6054da78bf25f646aaa42bbc5a4091"
-    sha256 cellar: :any, x86_64_linux:  "5ada6d94b2adcca97d988561c991fc5b962cca7a7c8ab3851cee3852c0465675"
+    manifest_sha256 "93c895b4c93d37dc5da533c27a8d7418d941e476a2c77d18f4f1d3a508adfcd5"
+    sha256 cellar: :any, arm64_golden_gate: "4b8d18d34d5c78bcf2ff83cd97e2a56e4c346389a9b60dae6183eb7301e8e27b"
+    sha256 cellar: :any, arm64_tahoe:       "15e7f6c6a4edad461271e5fb325bcf81514554362fddab15cfdb5bdc479564d6"
+    sha256 cellar: :any, arm64_sequoia:     "6926c8d71b1e072399698c361560d11315f6120481d914852a38d8d6d613a6ea"
+    sha256 cellar: :any, arm64_linux:       "ea65117c3d852c34865c793d895f0314cf5d06f5dec9dd7ad2a00ffd59b085f2"
+    sha256 cellar: :any, x86_64_linux:      "21b88d99aaa8882af9f85701a00113c98526b183458c549b639af5c8c347e392"
   end
 
   depends_on "boost" => :build
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "protobuf"
   depends_on "snappy"
   depends_on "zstd"
@@ -30,11 +31,14 @@ class Libpulsar < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       -DBUILD_TESTS=OFF
       -DCMAKE_CXX_STANDARD=17
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
       -DUSE_ASIO=OFF
     ]
     # Avoid over-linkage to `abseil`.

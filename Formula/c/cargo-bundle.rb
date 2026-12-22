@@ -1,18 +1,19 @@
 class CargoBundle < Formula
   desc "Wrap rust executables in OS-specific app bundles"
   homepage "https://github.com/burtonageo/cargo-bundle"
-  url "https://github.com/burtonageo/cargo-bundle/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "b97d0abdfc97c3ed17bba5c07ef97f0daeec39b938e507735d109dd96aebc8b1"
+  url "https://github.com/burtonageo/cargo-bundle/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "686592eca1e4d0bac0a29b28825214809d02b6552f2c9fd5e954920632b6016b"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/burtonageo/cargo-bundle.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d90ead8844e0d2a937132fb9f59a6d547f024efc24e2d8e1e84fe1d39db53748"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1244930efa3939e12dcbdf74e4195e0330491d3f87d504311e511d17a526e315"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2147b5460f747be986c3930c64622e744f5a21e77cf16e29a3ed75ff0aa41b71"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a25d957a67641f4bf3ed6ab61462a72aed20b13bf7c9013d98c536b23f7bf670"
-    sha256 cellar: :any,                 arm64_linux:   "c85d8f26eb34760821105d9f8b48a96ff609fd0f20e41e438501d0f0652cb7fc"
-    sha256 cellar: :any,                 x86_64_linux:  "53e8cf1605f5eadf0a26920e2c5477cca6e9411e46629e83b7c71c9dfa596232"
+    manifest_sha256 "951b7e29a881d110f9d01858b1142bbc71f36a2770397f151ba6408ab9a1b764"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bd88e7255e722bc01364958afb0af26a55b7ab5022576a8c7ef0c9e5a8bff0a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e6cd6e199ef1ec95a34aaa6fc0cbbe4883f08481b99fe05ad9be1ab7712aa6f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "265625df34d3dece4148cee7f08c9d9d1b376e9ae48bfb473305522141e76f5b"
+    sha256 cellar: :any,                 arm64_linux:       "2df287c9e1cf0525c2fe3be957ed789666a2ddc68c9f77fe0ca7b9568945f122"
+    sha256 cellar: :any,                 x86_64_linux:      "99d8cf87f996786235b96e5a4c1761b9bc58c50115da3516227775fbe0620807"
   end
 
   depends_on "pkgconf" => :build
@@ -21,7 +22,15 @@ class CargoBundle < Formula
 
   on_linux do
     depends_on "squashfs" => :test
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    # `Cargo.lock` file is ignored
+    system "cargo", "generate-lockfile"
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -31,7 +40,7 @@ class CargoBundle < Formula
   test do
     # Show that we can use a different toolchain than the one provided by the `rust` formula.
     # https://github.com/Homebrew/homebrew-core/pull/134074#pullrequestreview-1484979359
-    ENV.prepend_path "PATH", Formula["rustup"].bin
+    ENV.prepend_path "PATH", formula_opt_bin("rustup")
     system "rustup", "set", "profile", "minimal"
     system "rustup", "default", "beta"
 

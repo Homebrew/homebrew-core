@@ -6,12 +6,9 @@ class LlvmAT17 < Formula
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
 
-  livecheck do
-    skip "No longer developed or maintained"
-  end
-
   bottle do
     rebuild 1
+    manifest_sha256 "09c8add087137effa62589bcb029f163bcd0f4e073a2f2555893601863515562"
     sha256 cellar: :any,                 arm64_tahoe:   "f2de15b5a454478b08b3e67e08bd9568a84b4468120194ec0856e2408123f9e9"
     sha256 cellar: :any,                 arm64_sequoia: "87797d1de6483245791f42e1de022599d4b18f342cbcdaa6cd24ab76c8a6ad1b"
     sha256 cellar: :any,                 arm64_sonoma:  "608b1dc67fe4d80baf65077c69a7c4d58350c800a9e25fce4438f11c90340d9c"
@@ -27,15 +24,21 @@ class LlvmAT17 < Formula
 
   keg_only :versioned_formula
 
+  disable! date: "2027-04-15", because: :versioned_formula
+
   # https://llvm.org/docs/GettingStarted.html#requirement
   depends_on "cmake" => :build
   depends_on "ninja" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.14" => [:build, :test] # NOTE: avoid migrating to preserve bottles
   depends_on "zstd"
 
   uses_from_macos "libedit"
   uses_from_macos "libffi"
   uses_from_macos "ncurses"
+
+  on_macos do
+    depends_on maximum_macos: [:tahoe, :build]
+  end
 
   on_linux do
     depends_on "binutils" => :build # needed for LLVMgold plugin
@@ -58,6 +61,8 @@ class LlvmAT17 < Formula
       resolves "https://github.com/llvm/llvm-project/pull/194836"
     end
   end
+
+  deny_network_access!
 
   def install
     # The clang bindings need a little help finding our libclang.
@@ -284,9 +289,10 @@ class LlvmAT17 < Formula
     # These tests should ignore the usual SDK includes
     with_env(CPATH: nil) do
       # Testing Command Line Tools; skipped on CLT 26.4+ due to __builtin_clzg added in LLVM 19+
-      if OS.mac? && MacOS::CLT.installed? && MacOS::CLT.version < "26.4"
+      if OS.mac? && !MacOS::CLT.version.null? && MacOS::CLT.version < "26.4"
         toolchain_path = "/Library/Developer/CommandLineTools"
-        cpp_base = (MacOS.version >= :big_sur) ? MacOS::CLT.sdk_path : toolchain_path
+        cpp_base = toolchain_path
+        cpp_base = MacOS::CLT.sdk_path if MacOS.version >= :big_sur
         system bin/"clang++", "-v",
                "-isysroot", MacOS::CLT.sdk_path,
                "-isystem", "#{cpp_base}/usr/include/c++/v1",
@@ -301,7 +307,11 @@ class LlvmAT17 < Formula
 
       # Testing Xcode; skipped on Xcode 26.4+ due to __builtin_clzg added in LLVM 19+
       if OS.mac? && MacOS::Xcode.installed? && MacOS::Xcode.version < "26.4"
-        cpp_base = (MacOS::Xcode.version >= "12.5") ? MacOS::Xcode.sdk_path : MacOS::Xcode.toolchain_path
+        cpp_base = if MacOS::Xcode.version >= "12.5"
+          MacOS::Xcode.sdk_path
+        else
+          MacOS::Xcode.toolchain_path
+        end
         system bin/"clang++", "-v",
                "-isysroot", MacOS::Xcode.sdk_path,
                "-isystem", "#{cpp_base}/usr/include/c++/v1",
@@ -318,7 +328,8 @@ class LlvmAT17 < Formula
 
       # link against installed libc++
       # related to https://github.com/Homebrew/legacy-homebrew/issues/47149
-      cxx_libdir = OS.mac? ? opt_lib/"c++" : opt_lib
+      cxx_libdir = opt_lib
+      cxx_libdir /= "c++" if OS.mac?
       system bin/"clang++", "-v",
              "-isystem", "#{opt_include}/c++/v1",
              "-std=c++11", "-stdlib=libc++", "test.cpp", "-o", "testlibc++",

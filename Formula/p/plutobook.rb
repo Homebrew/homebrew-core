@@ -1,17 +1,18 @@
 class Plutobook < Formula
   desc "Paged HTML Rendering Library"
   homepage "https://github.com/plutoprint/plutobook"
-  url "https://github.com/plutoprint/plutobook/archive/refs/tags/v0.19.0.tar.gz"
-  sha256 "8f344b446d62a1aa43855e0b0b142aaa192f85ed16b07f9791715da5e3343c3e"
+  url "https://github.com/plutoprint/plutobook/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "050cf46a9b00c7ead5ee7510b26689cc760772f70523c8676b8c8870bc2d8f0a"
   license "MPL-2.0"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "68e18b53ec30bad2c021728e221bab88e647c6b7c92fb9fb764482499bad9817"
-    sha256 cellar: :any, arm64_sequoia: "c2d75d81af62fa8bb5c26fa7007f81315a45319b5c6fbab63db5269225e1337a"
-    sha256 cellar: :any, arm64_sonoma:  "2c9d4a32319a534d4257d9da82a00456300c2e90ea9319bbd94786d687e8bb19"
-    sha256 cellar: :any, sonoma:        "124eda3c1f50005fe02dbe28c49b51dfdf1f14ecf4eec00f269a04dcbc047732"
-    sha256               arm64_linux:   "a33b96066e2d14ed16ddf10d228f27891b193b2c1bd753109f2c1a357b3f8e6f"
-    sha256               x86_64_linux:  "621757a68a187515024a26cd72d6d95e0c37c133d6dd2e1374b26d17e872a659"
+    manifest_sha256 "f7da1080363ca3de154fd7e2c3c3bf12f9219e96cbdfc4d82b05ba3381842c44"
+    sha256 cellar: :any, arm64_golden_gate: "10d29b7503f307bb031392978ac945e1c1bc15a419b3222d04c633bcacbf8bc9"
+    sha256 cellar: :any, arm64_tahoe:       "e6e8e7bdbc8ce49c7addffc292d078a993f1a922d87fadb634f33a153c8e53a3"
+    sha256 cellar: :any, arm64_sequoia:     "cae41530e60c1e5291c775b85c9f4c234221204e392bdde0eecf35e58cc21166"
+    sha256 cellar: :any, arm64_linux:       "8661cc1ed177021348dd9158f964811aa5055c1495167f342d6286179f9c2587"
+    sha256 cellar: :any, x86_64_linux:      "ad12fe9d77156178d1b77f8a1a7cf963dc17f05349ad77aa5abd08bc4b1bf0e5"
   end
 
   depends_on "meson" => :build
@@ -21,7 +22,7 @@ class Plutobook < Formula
   depends_on "fontconfig"
   depends_on "freetype"
   depends_on "harfbuzz"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "jpeg-turbo"
   depends_on "libidn2"
   depends_on "webp"
@@ -44,6 +45,8 @@ class Plutobook < Formula
     version "9"
     cause "requires GCC 10+"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

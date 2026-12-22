@@ -1,21 +1,28 @@
 class Overtls < Formula
   desc "Simple proxy tunnel for bypassing the GFW"
   homepage "https://github.com/ShadowsocksR-Live/overtls"
-  url "https://github.com/ShadowsocksR-Live/overtls/archive/refs/tags/v0.3.13.tar.gz"
-  sha256 "0362d1844db2c2adaffcb0a315fa5fa6c30ae05a0810affb63ab7270eab17cc2"
+  url "https://static.crates.io/crates/overtls/overtls-0.3.18.crate"
+  sha256 "eff87b0b843290b3dfbc436277a22d34359c5e66a857f907c8167bc86e102283"
   license "MIT"
   head "https://github.com/ShadowsocksR-Live/overtls.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d8a07d8d3154be6490f141dc453d69b746f33cfb1012995be5b6634fce80f18f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d93ed28badbd48f2e498b069efc036b4967c141a80505d8823df780fa9b3accc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "4118339e23b456fefcfeb7c1ef192dbf733d3b93fc839514c1251237862e4154"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f4679aa9b5d17fc0e51ece4cd1fe2291c722f93dc8a55e91a1fe88af90bd1c1c"
-    sha256 cellar: :any,                 arm64_linux:   "7bff3fc87fe117b2eee8a9e8c63258a175a92cda52ec599523f5f4d6bc998427"
-    sha256 cellar: :any,                 x86_64_linux:  "6601a2161882705d5227ffed702eb5ae7a9cac7cf798cfa0b2aab798e138d317"
+    manifest_sha256 "dd62eddb1da1f57acf229863afb757e8b4cc694cdb1a3ec8b4bf17f10edb2703"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "529c00ddb993d9df2dc95e5c4accc4fad9f6e79301f8cc0b5f38fe05d5a2df3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60ce4798e126c89e669fad554156bc8bf6603fce5399d3ec8f5bfa24b2112304"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "41583aa1a086ca885cb142ad97f65036189c6ffaed6a315556f5aad889c765d3"
+    sha256 cellar: :any,                 arm64_linux:       "0e0f1841be51be11945c3363361cd985c4677d55d29069c3e0a2f9a33a6ac805"
+    sha256 cellar: :any,                 x86_64_linux:      "f2ab1d97096fab66491a321eeeb6e3ab831284436381f9e66579e53be4480250"
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "generate-lockfile" if build.head?
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

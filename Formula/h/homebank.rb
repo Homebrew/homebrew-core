@@ -1,8 +1,8 @@
 class Homebank < Formula
   desc "Manage your personal accounts at home"
   homepage "https://www.gethomebank.org/en/index.php"
-  url "https://www.gethomebank.org/public/sources/homebank-5.10.2.tar.gz"
-  sha256 "f0beafe07ea22155c8f8e267798d6eb05d6e015d5660b96fb34fdeca5a6bc4c7"
+  url "https://www.gethomebank.org/public/sources/homebank-5.10.4.tar.gz"
+  sha256 "f8072131328e7c1d6ca336f809e265e483c6d6d21f3654bc520700d27deae2d8"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Homebank < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "f8acf36dcc600a51c0a0577fcae6fff43cced30e6775c1a69ace49f6b23c116f"
-    sha256 arm64_sequoia: "27ccfea4b001f6a2d3361ba1687fc4ff05775411dbc11b301254bd8091780f7e"
-    sha256 arm64_sonoma:  "52aab13d2fd46ab8995fde3f4ca2226d33e5d503bb7ca62c2629bb39aff1a0bc"
-    sha256 sonoma:        "75ce6beb4b7bf4ce40724af7789a2b29e16344b8f59d7148d4d788e83f7343c2"
-    sha256 arm64_linux:   "1131d591e8646bec5eacf394ef409e294a519d44ccd2659a4550a016e6fdc098"
-    sha256 x86_64_linux:  "48a3475d25060f8741d09f725417b78e99f2c1056f6da28d6f8eb2daa0991932"
+    manifest_sha256 "99c67d16bd60765ba91d08317dd46315d26173b1e752a846db69d83eb6340395"
+    sha256 arm64_golden_gate: "1cb5dffff7a9b706d9fc1a8314fb733ac7d1e9dba92b590acbf21cb7b0dc0b46"
+    sha256 arm64_tahoe:       "2401e8227cb13f9de1dcf89b6bfd0eafa26b38d12d37bb8a29e10092b49f8c0f"
+    sha256 arm64_sequoia:     "80a9c76f9e24b128cd09d0df0389487d25de98a69627db6b238c73e3c467d228"
+    sha256 arm64_linux:       "00b09eedf572a3377473ed8a33721eb1526491d4eedf1385a5d493d5de259d75"
+    sha256 x86_64_linux:      "22083dfe1482b212a832340f5b5c40a45d301848cde30c71c57680897085aa10"
   end
 
   depends_on "gettext" => :build
@@ -44,6 +44,8 @@ class Homebank < Formula
   on_linux do
     depends_on "perl-xml-parser" => :build
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--with-ofx", *std_configure_args

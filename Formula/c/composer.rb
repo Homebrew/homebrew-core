@@ -1,9 +1,10 @@
 class Composer < Formula
   desc "Dependency Manager for PHP"
   homepage "https://getcomposer.org/"
-  url "https://getcomposer.org/download/2.10.3/composer.phar"
-  sha256 "7a2d379d5b8ffdaa028580ef26494c36d2feef4b178d3dd1473a4dbc5e17c8d6"
+  url "https://getcomposer.org/download/2.11.4/composer.phar"
+  sha256 "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url "https://getcomposer.org/download/"
@@ -11,11 +12,12 @@ class Composer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8855724526da9db4caa9a2c99f9964676bdc9462098adb8ad1388b051a5ad7b9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8855724526da9db4caa9a2c99f9964676bdc9462098adb8ad1388b051a5ad7b9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8855724526da9db4caa9a2c99f9964676bdc9462098adb8ad1388b051a5ad7b9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d4c0a7ebb8e215eadc9489779cabba06ca58e1bb6b4e168c2e2b35b9af32aab6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d4c0a7ebb8e215eadc9489779cabba06ca58e1bb6b4e168c2e2b35b9af32aab6"
+    manifest_sha256 "556e026c6c7066ef684f995a3a83bd64c074552dbf0084e1e6ee30d8504482bb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4db4f6b0c271b39c4ff487c9b8993215ecb8cc2e7073233c42790dce2825550"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4db4f6b0c271b39c4ff487c9b8993215ecb8cc2e7073233c42790dce2825550"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4db4f6b0c271b39c4ff487c9b8993215ecb8cc2e7073233c42790dce2825550"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "339e7ea275c625b4c2e07ea08ed4b8e34e5abc61ef01f3467406ed9ad595d734"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "339e7ea275c625b4c2e07ea08ed4b8e34e5abc61ef01f3467406ed9ad595d734"
   end
 
   depends_on "php"
@@ -24,6 +26,8 @@ class Composer < Formula
   on_macos do
     pour_bottle? only_if: :default_prefix
   end
+
+  allow_network_access! :test
 
   def install
     bin.install "composer.phar" => "composer"

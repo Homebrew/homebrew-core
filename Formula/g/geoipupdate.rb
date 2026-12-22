@@ -7,12 +7,14 @@ class Geoipupdate < Formula
   head "https://github.com/maxmind/geoipupdate.git", branch: "main"
 
   bottle do
-    sha256                               arm64_tahoe:   "53761d79291dc1203d796c4925cb052ef269053a56b9797ca4d1d0e6546226b2"
-    sha256                               arm64_sequoia: "7af9a34dbbde40e9fe6d2090dcce008f1dbb41384fab7c98faae51d752496d2f"
-    sha256                               arm64_sonoma:  "238536387d47281a17c77d96c90908955a605d5ed84f9c477472425e41780cc8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "04af5528d8b08aee621646895a7c6fc814ccb21af176401bdaa354c43e81a55a"
-    sha256                               arm64_linux:   "db7cb6597e6a838f977105f425129bfe94a898f5b4315cde46e379a34e699834"
-    sha256                               x86_64_linux:  "68fcf40ea953d7e52b213984cd3235c50f226395dc352563c48528446358b9be"
+    manifest_sha256 "40303770ea03534b6f22879fc05848da409fd0c511686a8fa1c1e7332a4c2216"
+    sha256                               arm64_golden_gate: "518251fee23e293ef772181f80110b11d2e6fe8557680cd40bc17fe911b273d8"
+    sha256                               arm64_tahoe:       "53761d79291dc1203d796c4925cb052ef269053a56b9797ca4d1d0e6546226b2"
+    sha256                               arm64_sequoia:     "7af9a34dbbde40e9fe6d2090dcce008f1dbb41384fab7c98faae51d752496d2f"
+    sha256                               arm64_sonoma:      "238536387d47281a17c77d96c90908955a605d5ed84f9c477472425e41780cc8"
+    sha256 cellar: :any_skip_relocation, sonoma:            "04af5528d8b08aee621646895a7c6fc814ccb21af176401bdaa354c43e81a55a"
+    sha256                               arm64_linux:       "db7cb6597e6a838f977105f425129bfe94a898f5b4315cde46e379a34e699834"
+    sha256                               x86_64_linux:      "68fcf40ea953d7e52b213984cd3235c50f226395dc352563c48528446358b9be"
   end
 
   depends_on "go" => :build
@@ -22,6 +24,12 @@ class Geoipupdate < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install

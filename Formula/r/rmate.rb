@@ -8,10 +8,13 @@ class Rmate < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "f07ca4b26b0b478cfd153d78492d85e6f1a62c0f675f769eca05d8f124ecec9a"
     sha256 cellar: :any_skip_relocation, all: "fb6dd771050399730a0a7592fe0a135705a294b10fd02263bd6cfcbc284cee2a"
   end
 
   uses_from_macos "ruby"
+
+  deny_network_access!
 
   def install
     bin.install "bin/rmate"

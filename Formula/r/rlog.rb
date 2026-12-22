@@ -6,21 +6,25 @@ class Rlog < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "abe2bf8a021e632b0e828b667b5e2e09be2cb2bf5356b40adc7787248c16b12e"
-    sha256 cellar: :any,                 arm64_sequoia:  "17aeadbbb0c7138389b80f0cecf0c59b6a329176eda02d38a9566502110f72f4"
-    sha256 cellar: :any,                 arm64_sonoma:   "408100778814811a72a063dd53302248c2d291baa55534a3a58daf16a14a1ffe"
-    sha256 cellar: :any,                 arm64_ventura:  "d33c09168d248f72b7c81e8a61f3d8f69a1d13127f8f75d7526a28220e5d7f4c"
-    sha256 cellar: :any,                 arm64_monterey: "cd251b465737a2c5d9cd4aaeff4a625d1c48d50778bc8c93ad4e683b04ca82c5"
-    sha256 cellar: :any,                 arm64_big_sur:  "543009caf7c0dede6026949c6ccd5569183cabd78414542efcc3a43ae1a25cfa"
-    sha256 cellar: :any,                 sonoma:         "d1e8d4a9e1765d6d916b4c5882bc88ef3eaeb277d5de3384a922c4d680003521"
-    sha256 cellar: :any,                 ventura:        "d9647143281d40fc2b06eedacdea150af04bc014a9d0e9a912bbb45ad4b40179"
-    sha256 cellar: :any,                 monterey:       "239d339429358a6e685e6793eee4c528008eeeb40731b4c6cfa44f2ca571adf4"
-    sha256 cellar: :any,                 big_sur:        "4d6953945346cc4b3548510ebad0bd441246101be7c7a8c633b98c6e94c9fdaa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "5bde76b56501c03e8394ffb8302a2e80523b25b64a664ab6155a49a71a7ef88c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "a272cb9d709fffe4c798d278a49455a5a05a0e4c408e158609b168718b9c5e1b"
+    manifest_sha256 "33f135ef504291de80a63fbbc973fa012c6cb62913220d08fbba9d425d14290c"
+    sha256 cellar: :any,                 arm64_golden_gate: "3e0532f318d10904fb884f11ed2518eaa25685b62c24ac8f86eda6b9617d953d"
+    sha256 cellar: :any,                 arm64_tahoe:       "abe2bf8a021e632b0e828b667b5e2e09be2cb2bf5356b40adc7787248c16b12e"
+    sha256 cellar: :any,                 arm64_sequoia:     "17aeadbbb0c7138389b80f0cecf0c59b6a329176eda02d38a9566502110f72f4"
+    sha256 cellar: :any,                 arm64_sonoma:      "408100778814811a72a063dd53302248c2d291baa55534a3a58daf16a14a1ffe"
+    sha256 cellar: :any,                 arm64_ventura:     "d33c09168d248f72b7c81e8a61f3d8f69a1d13127f8f75d7526a28220e5d7f4c"
+    sha256 cellar: :any,                 arm64_monterey:    "cd251b465737a2c5d9cd4aaeff4a625d1c48d50778bc8c93ad4e683b04ca82c5"
+    sha256 cellar: :any,                 arm64_big_sur:     "543009caf7c0dede6026949c6ccd5569183cabd78414542efcc3a43ae1a25cfa"
+    sha256 cellar: :any,                 sonoma:            "d1e8d4a9e1765d6d916b4c5882bc88ef3eaeb277d5de3384a922c4d680003521"
+    sha256 cellar: :any,                 ventura:           "d9647143281d40fc2b06eedacdea150af04bc014a9d0e9a912bbb45ad4b40179"
+    sha256 cellar: :any,                 monterey:          "239d339429358a6e685e6793eee4c528008eeeb40731b4c6cfa44f2ca571adf4"
+    sha256 cellar: :any,                 big_sur:           "4d6953945346cc4b3548510ebad0bd441246101be7c7a8c633b98c6e94c9fdaa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5bde76b56501c03e8394ffb8302a2e80523b25b64a664ab6155a49a71a7ef88c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a272cb9d709fffe4c798d278a49455a5a05a0e4c408e158609b168718b9c5e1b"
   end
 
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Fix flat namespace usage
@@ -28,7 +32,7 @@ class Rlog < Formula
 
     args = []
     # Help old config scripts identify arm64 linux
-    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
     system "./configure", *args, *std_configure_args
     system "make", "install"

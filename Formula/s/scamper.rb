@@ -1,8 +1,8 @@
 class Scamper < Formula
   desc "Advanced traceroute and network measurement utility"
   homepage "https://www.caida.org/catalog/software/scamper/"
-  url "https://www.caida.org/catalog/software/scamper/code/scamper-cvs-20260902.tar.gz"
-  sha256 "a2c5bc636d6351a395f57e121b4d813f46c001e7b831b538fd467b9cbc7625de"
+  url "https://www.caida.org/catalog/software/scamper/code/scamper-cvs-20261214.tar.gz"
+  sha256 "f666e0fcb2fde092edcb9be6fa8bf4b8d960f1f6fabb6c55618d8af824868f4d"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,11 +11,12 @@ class Scamper < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e0601f8241076da65ec5e9efa8aaa28dcd524fc6faac3f6f17b4629ad617cc63"
-    sha256 cellar: :any, arm64_sequoia: "ea5acd2bd87287bf95a4906d09ea8c4912a1fb613fc0c2f73a12f8ad08c5756e"
-    sha256 cellar: :any, arm64_sonoma:  "173ceeca357f7bdbc11d8cbf02a5ad02fd3792522977da899b4a4b467351842c"
-    sha256 cellar: :any, arm64_linux:   "4c086c292231bb8f21a95be6d1591c17e66b4784323d9c497c47671223076e3b"
-    sha256 cellar: :any, x86_64_linux:  "b7dd05c9b140144840bc61672e798245b31ec43c5628363a59d38fd9ac1b6c7a"
+    manifest_sha256 "8357bcd6b681fc922eebcfebda2f7ff93851478561c5ea21d2a0e5a3670e4f01"
+    sha256 cellar: :any, arm64_golden_gate: "baa1c4821d25b4e42fe9671070352608d48b22e424ab556d70b169c2afdf8b74"
+    sha256 cellar: :any, arm64_tahoe:       "95697bb4b26e6f71168fa9f202dc3c030e3d80b8a258ad5dd299a0cfa56e81a4"
+    sha256 cellar: :any, arm64_sequoia:     "a4b91b1b2e8c53985bf5e8251ae0210db110fd2c15c9fc53fca98f72ccddf4cf"
+    sha256 cellar: :any, arm64_linux:       "f8dc86c9f0afe960736b3ad30c8485c62500fa10e508aef3d35af5ecd44e92e0"
+    sha256 cellar: :any, x86_64_linux:      "f5e593b2c59f734f169e87a827a0f5d2bf7fa2d8218e917e720710c41b186c59"
   end
 
   depends_on "pkgconf" => :build
@@ -26,18 +27,16 @@ class Scamper < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     system "./configure", *std_configure_args
     system "make", "install"
   end
 
   test do
-    expected = if OS.mac?
-      "dl_bpf_open_dev"
-    else
-      "scamper_privsep_init"
-    end
-    assert_match expected, shell_output("#{bin}/scamper -i 127.0.0.1 2>&1", 255)
+    expected = OS.mac? ? "dl_bpf_open_dev" : "scamper_privsep_init"
+    assert_match expected, shell_output("#{bin}/scamper -i 127.0.0.1 2>&1", 1)
     assert_match version.to_s, shell_output("#{bin}/scamper -v")
   end
 end

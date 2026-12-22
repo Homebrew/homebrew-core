@@ -1,10 +1,10 @@
 class Kokkos < Formula
   desc "C++ Performance Portability Ecosystem for parallel execution and abstraction"
   homepage "https://kokkos.org"
-  url "https://github.com/kokkos/kokkos/releases/download/5.2.1/kokkos-5.2.1.tar.gz"
-  sha256 "3f754c99aa6130b1dd6520d904db7b2fd44ed618cd91e0dfd921956f23f6812d"
+  url "https://github.com/kokkos/kokkos/releases/download/5.3.1/kokkos-5.3.1.tar.gz"
+  sha256 "7b0f5499a9543ceb2d3741f5c7f07e02821bf1954499ded4d4223054953f8998"
   license "Apache-2.0"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/kokkos/kokkos.git", branch: "develop"
 
   livecheck do
@@ -13,19 +13,22 @@ class Kokkos < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5dcb045088638adcc72fee127b7df17c3fd109373b4838ad2c665e53898b10af"
-    sha256 cellar: :any, arm64_sequoia: "2da092ed063f1fdb11b9c5a387f3d5454d853c5e2c0f4397b0484a3e2da8bae0"
-    sha256 cellar: :any, arm64_sonoma:  "90fde3ab2c665c9996eed846741bcd91300523e1d4dcb3776de614bfd14a3c5c"
-    sha256 cellar: :any, sonoma:        "0210b6301a661415c6ad367531c2e59cd09794beda01d5ab1e91c9353312238d"
-    sha256 cellar: :any, arm64_linux:   "c31df52d82804f75715089d5f25121526bef3d9ae3fa6beed89254a0f580a11b"
-    sha256 cellar: :any, x86_64_linux:  "c0bf9d61a3f347f92dbbc472475358099bd6f8d3abed7fb2485c15a98425fded"
+    manifest_sha256 "5046e0335139a6c23cc756ac6a36f846cf0306a63fb35cd289e031003ec52f06"
+    sha256 cellar: :any, arm64_golden_gate: "4077a64565ebe2b1ecda45d2e54bd998341d29f9f3701ce029adac7798324ffb"
+    sha256 cellar: :any, arm64_tahoe:       "8971ae5c621c8db1f830771ed3a0f623ac74519973ce2dc7bb79120d847b88e8"
+    sha256 cellar: :any, arm64_sequoia:     "1810e5a10733e98eb54eb24b2cb178b30bee57a815acf78a9834c3320fdf86fd"
+    sha256 cellar: :any, arm64_linux:       "bd7bda945aadce10fb1762fc3307689c909ba9ed0b6352651f075bc34e4a49bb"
+    sha256 cellar: :any, x86_64_linux:      "38df2c847f484c407729b16ce2c739381aebd2babd2d82e99b8000a9643b29a1"
   end
 
   depends_on "cmake" => :build
+  depends_on "mdspan" => :no_linkage
 
   on_macos do
     depends_on "libomp"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -33,6 +36,7 @@ class Kokkos < Formula
       -DKokkos_ENABLE_TESTS=OFF
       -DKokkos_ENABLE_EXAMPLES=OFF
       -DKokkos_ENABLE_BENCHMARKS=OFF
+      -DKokkos_ENABLE_MDSPAN_EXTERNAL=ON
       -DBUILD_SHARED_LIBS=ON
       -DCMAKE_INSTALL_RPATH=#{rpath}
     ]

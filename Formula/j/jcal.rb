@@ -11,13 +11,17 @@ class Jcal < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "1d99b7c820e2ce327574391474b7df09d566a28f100b88de82acf36dd0ba8f3f"
-    sha256 cellar: :any,                 arm64_sequoia: "ab7b65b7a25b070edc429eee2bb0d4aa22065ff6a777a7a431ec40e708de6d2c"
-    sha256 cellar: :any,                 arm64_sonoma:  "7c190e4905389edfaad628267dd865481b8af78c8d209eb64d287f5697830e61"
-    sha256 cellar: :any,                 sonoma:        "ea20664a7760295682e565a5acb888e1cdf97aab562596f82800feb7f31ae02c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ed5943cf2774a86f3952b141894ce2f455978c5df556fb82367936285b95cd48"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "deca24243279710d9f91efb98dfed609ace40ffd24b4499e76838ddb690164ad"
+    manifest_sha256 "0036b1855cf6220a5a9039e282979f672147516d3c4055e93797fc4a2c920755"
+    sha256 cellar: :any,                 arm64_golden_gate: "aecf3edbdc67556e3bdd88e200fd2786861bf7e6f325b283c25346582a05ce5c"
+    sha256 cellar: :any,                 arm64_tahoe:       "1d99b7c820e2ce327574391474b7df09d566a28f100b88de82acf36dd0ba8f3f"
+    sha256 cellar: :any,                 arm64_sequoia:     "ab7b65b7a25b070edc429eee2bb0d4aa22065ff6a777a7a431ec40e708de6d2c"
+    sha256 cellar: :any,                 arm64_sonoma:      "7c190e4905389edfaad628267dd865481b8af78c8d209eb64d287f5697830e61"
+    sha256 cellar: :any,                 sonoma:            "ea20664a7760295682e565a5acb888e1cdf97aab562596f82800feb7f31ae02c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ed5943cf2774a86f3952b141894ce2f455978c5df556fb82367936285b95cd48"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "deca24243279710d9f91efb98dfed609ace40ffd24b4499e76838ddb690164ad"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}",

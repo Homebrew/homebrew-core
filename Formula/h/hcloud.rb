@@ -1,21 +1,27 @@
 class Hcloud < Formula
   desc "Command-line interface for Hetzner Cloud"
   homepage "https://github.com/hetznercloud/cli"
-  url "https://github.com/hetznercloud/cli/archive/refs/tags/v1.67.0.tar.gz"
-  sha256 "e3e0f58c1e893ac1848ec749308ea08f49cf692c6e04762b55f0df73b633cd2c"
+  url "https://github.com/hetznercloud/cli/archive/refs/tags/v1.72.1.tar.gz"
+  sha256 "cd56db106a191759d0c5dd0c5c6896b5dd80b7ee4582ed7939c36588bb600585"
   license "MIT"
   head "https://github.com/hetznercloud/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5eb8da390af6ae7079579a487ba7564ff32ff471d919c1c7ae47e853a1dc66cc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0856455c3d999394def2b96d11fe7a16c0ef937b500c1e75cc874d2bb2df4f7a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6f460b5dbbc75b9b0d9485bbc11a299cd2b28b5da18e981546ec9bbf440e43f5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cd40ccf960de97bd692d7ca2d523bd91a7f0355062bb53b3b857ab25bd5e700c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2496bfd05d4074b443938d78423fb679f3ef860ce9b746a766d723410ccc5dde"
-    sha256 cellar: :any,                 x86_64_linux:  "728679684522e708c67612c51d2f363d02c87338a2da5321a510520beb1ea8f1"
+    manifest_sha256 "14310ff1ee69a41d24a10b559c17757ed0edd32b721ddaaeb4f6ead15e5ef5c7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4f06f433e1cc4dd0d7edf84ed3a91c6ef18cbaa11f9cfa0c082ba053ba4b9f7f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f92f73c2c4e3287d597d2d9b3ce215430df0f2c8450c0a7061ff00d446edbe92"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e77ab024b99b61624191d624015cb6e5d8a5c1a201e70e3d0ffc9e3ede5bf125"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9f3375c81067648347c7faae8626dea0d4b14670bb310eb26e6266bf27d2d2f5"
+    sha256 cellar: :any,                 x86_64_linux:      "210fc0e7af224fd905d8a35ab410b42dd11771f7a5d78f7d1bd7e8013e50626e"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

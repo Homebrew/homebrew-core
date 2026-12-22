@@ -4,19 +4,21 @@ class OcamlNum < Formula
   url "https://github.com/ocaml/num/archive/refs/tags/v1.6.tar.gz"
   sha256 "b5cce325449aac746d5ca963d84688a627cca5b38d41e636cf71c68b60495b3e"
   license "LGPL-2.1-only" => { with: "OCaml-LGPL-linking-exception" }
-  revision 2
+  revision 4
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7d97a11ca99de9facad637811bf78e035b5a5ad856b19b80c587e37f8e9c0628"
-    sha256 cellar: :any, arm64_sequoia: "154565a6ae34f0f39ae5d49fc210cfe30b96fc28a696cac9c959caa41492423b"
-    sha256 cellar: :any, arm64_sonoma:  "fa6c8ca8310d041378a0afc352c4e7493d184975d897c10d7fee8b7bbb1968d3"
-    sha256 cellar: :any, sonoma:        "f395332e2c24a0b5a1ddb7bc7805ffff5a9760b521cd40597a552ef82b8eaa81"
-    sha256 cellar: :any, arm64_linux:   "eda1ad6028d87729064c9db02372bfc62c0a8bfe5ddac5a72671327c267f4e57"
-    sha256 cellar: :any, x86_64_linux:  "8528646cb785d24c4463a68e687c791eee4c36ca854daa37f799fe322240a8ce"
+    manifest_sha256 "ab3d4e6aa4138ca3094130fcd400d57d2463d60c9132b2052d8b8114eff24713"
+    sha256 cellar: :any, arm64_golden_gate: "8349429bb4a3cdb4f9b0e738059f01514795d86f33ef261674282370abbb1338"
+    sha256 cellar: :any, arm64_tahoe:       "ef15b3831114422acc88995db4eec4e9aee44ad456f55c7c3f60c34396f1abc6"
+    sha256 cellar: :any, arm64_sequoia:     "02ac14d66bc42588f9a2cf29e41cb21fe1b7b3809704ccb7bdbe848f4ea1308a"
+    sha256 cellar: :any, arm64_linux:       "68e1f62ca8dd2ab506a736ab3ee0d7856dd99a9fea748dd90d48c3b295350cb5"
+    sha256 cellar: :any, x86_64_linux:      "4ba99c3802dcf641cbdc8340b580f02ef33033d1ae23bc6cf65c6ecd191a3d81"
   end
 
   depends_on "ocaml-findlib" => :build
   depends_on "ocaml"
+
+  deny_network_access!
 
   def install
     ENV["OCAMLFIND_DESTDIR"] = lib/"ocaml"

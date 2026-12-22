@@ -1,21 +1,23 @@
 class Rtp2httpd < Formula
   desc "Multicast RTP/RTSP-to-HTTP converter with web player and status dashboard"
   homepage "https://rtp2httpd.com"
-  url "https://github.com/stackia/rtp2httpd/archive/refs/tags/v3.16.0.tar.gz"
-  sha256 "83ff812c5b454cf70057bd2b714c891c8650260d4092d6b86629e451fda57d26"
+  url "https://github.com/stackia/rtp2httpd/archive/refs/tags/v3.17.2.tar.gz"
+  sha256 "ce866091321a0d69dff7e8f7dda5d68be94e901659ed7d2ff4896029c8200ee6"
   license "GPL-2.0-only"
   head "https://github.com/stackia/rtp2httpd.git", branch: "main"
 
   bottle do
-    sha256 arm64_tahoe:   "b99b2427a9aea636f9d5bbc0c41aca150491d720d92e5d26429b300829a0429d"
-    sha256 arm64_sequoia: "9018ea24eb2214e35a4dd2e092b49cf9ed4e6edefee60af3966df6eb3525ec6c"
-    sha256 arm64_sonoma:  "ef2e6626ba91596f778d5f15e5fc7aa0972c2998b11c6311371d1d668994fd4f"
-    sha256 sonoma:        "bb4f84b6e69684fe7db2f874f95f6d89de1074592fc7f263fc4f22b22a3ba0b2"
-    sha256 arm64_linux:   "a0bb72866857ec948f06d5c88483e21667580b553a11d679e48503294cd7b955"
-    sha256 x86_64_linux:  "856a10e0b705c3b8c52cacedbdbc8d6efb206aa77150cecba3a8b1571ad4db30"
+    manifest_sha256 "5eb68974598080a53465b0dac3faf875f008dde0887538fcb0dc0cc693e19e83"
+    sha256 arm64_golden_gate: "0a5c8ccf2c236d874fbc2ee7aa978e45aa860667acab10521ff2270542f369c3"
+    sha256 arm64_tahoe:       "82e40d2fe11c5350bfee687493453e116af38e840d524561476b7bf7084605ee"
+    sha256 arm64_sequoia:     "d9e1f4b04ed160d2fb45adc74cabf0bf0c2520a731fa624276cb64d1e863c440"
+    sha256 arm64_linux:       "ebba26587104316ef99fe165bef108e800960a0451b307b462150654cba1d511"
+    sha256 x86_64_linux:      "1cbf9541b3c0b895db6bf24b9ce1944d87fd6eb26d904eae4d5627e3cd551001"
   end
 
   depends_on "cmake" => :build
+
+  allow_network_access! :test
 
   def install
     ENV["RELEASE_VERSION"] = version.to_s
@@ -40,14 +42,10 @@ class Rtp2httpd < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"rtp2httpd", "--noconfig", "--listen", "127.0.0.1:#{port}"
-    sleep 2
+    with_test_process(bin/"rtp2httpd", "--noconfig", "--listen", "127.0.0.1:#{port}") do
+      sleep 2
 
-    assert_match "rtp2httpd", shell_output("curl --silent http://127.0.0.1:#{port}/status")
-  ensure
-    if pid
-      Process.kill("TERM", pid)
-      Process.wait(pid)
+      assert_match "rtp2httpd", shell_output("curl --silent http://127.0.0.1:#{port}/status")
     end
   end
 end

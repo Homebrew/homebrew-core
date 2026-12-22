@@ -2,23 +2,23 @@ class Genometools < Formula
   desc "Versatile open source genome analysis software"
   homepage "https://genometools.org/"
   # genometools does not have source code on par with their binary dist on their website
-  url "https://github.com/genometools/genometools/archive/refs/tags/v1.6.6.tar.gz"
-  sha256 "cc5d92c44708a4566a07650bbe7e9009fb602262548427814c04d3a7043d26e9"
+  url "https://github.com/genometools/genometools/archive/refs/tags/v1.6.7.tar.gz"
+  sha256 "30bca6111dc6f2d3c4bf334419aa31c0a24e5b83db0fb09ab74c6021bb848314"
   license "ISC"
   head "https://github.com/genometools/genometools.git", branch: "master"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any,                 arm64_tahoe:   "93b7227c19b00dcfc203cd07035c587c581f50290c60d9c2c01aa8eb8243ef39"
-    sha256 cellar: :any,                 arm64_sequoia: "36d3a55a5f66a64b9e0f71335057388eeb752d0fb1df95f0e723d6172d759b09"
-    sha256 cellar: :any,                 arm64_sonoma:  "ab952c4fab136b0eb780b29a9bcfdfa11743dc0d89c057181a821a2a21b5d8c4"
-    sha256                               sonoma:        "710d23047dbe28c95592437e8d08e9cdaed34d416f5430090354efe0f0552564"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a6183d1cfa09dea81e547a747785a419753cc0c044934f96e0919c79e9858e18"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "20bd4d59acfc6ceb6c15053a4e00494a563cfaa4a0736a18a18db2e0a73d0b08"
+    manifest_sha256 "696507263fc0662511bddeaae30ec7efa83a288effd4fa0511d4fa961c161c33"
+    sha256 cellar: :any, arm64_golden_gate: "97faf46bd8257ca9ab977b2fcd32bed16972dc3a5ae7cc6c647385df5d154ddc"
+    sha256 cellar: :any, arm64_tahoe:       "9236b163b2d2881ebb8710d44f9a686f6dcf5bc7307cc10cede97af9bab2f8fa"
+    sha256 cellar: :any, arm64_sequoia:     "9efd744ba122199ca073fa60d4db29aa709f79584528f87df757bd56cac31901"
+    sha256 cellar: :any, arm64_linux:       "ce6f290d926b8d8cdf20f26271082dc97f250809ed7d0820a553bbeadbc0a090"
+    sha256 cellar: :any, x86_64_linux:      "307ae30b5555e8207cbf88fbcb3a6f7ee84844396e38d9f552452ba9b944a753"
   end
 
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15" => [:build, :test]
   depends_on "cairo"
   depends_on "glib"
   depends_on "pango"
@@ -38,6 +38,8 @@ class Genometools < Formula
   end
 
   conflicts_with "gastown", "libslax", because: "both install `gt` binaries"
+
+  deny_network_access!
 
   def install
     # Workaround for arm64 linux from char being unsigned.
@@ -64,7 +66,7 @@ class Genometools < Formula
         "gtlib = CDLL(\"libgenometools\" + soext)",
         "gtlib = CDLL(\"#{lib}/libgenometools\" + soext)"
 
-      system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+      system python3, "-m", "pip", "install", *std_pip_args, "."
       system python3, "-m", "unittest", "discover", "tests"
     end
   end

@@ -1,9 +1,10 @@
 class Fracturedjson < Formula
   desc "JSON formatter that produces highly readable but fairly compact output"
   homepage "https://github.com/j-brooke/FracturedJson"
-  url "https://github.com/j-brooke/FracturedJson/archive/refs/tags/cli-v1.0.2.tar.gz"
-  sha256 "039e199c246206cb7a01dc800d10c60aced0e26572660c10148c7e6f303e3ab3"
+  url "https://github.com/j-brooke/FracturedJson/archive/refs/tags/cli-v1.1.0.tar.gz"
+  sha256 "0b6efec044f5c7d738f837124cdf5fc9d3b94864be8a9b07c2de8ffe22e2235a"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,30 +12,39 @@ class Fracturedjson < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "abb2da14912a49e0c78f00d589e486d7fb6f5a3c024833bf957fdcb78b795a87"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "24ec04771ada599b928f6fc4fedd45ee5e16e670b03959d9781fb1650526507e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "4f118eca5e7ed9c0ee83255cccd608469d1dc31b3ee1f5b0c49952d831d7a76d"
-    sha256 cellar: :any,                 arm64_linux:   "1e5d27d48dba85088a5f9a667946137acd1b5fbace83cc5ed71c95b37d881d83"
-    sha256 cellar: :any,                 x86_64_linux:  "a010c974d6327aa06d0a2a31ea18b84da90db6d9e7f54d863eb496f7c78b6353"
+    manifest_sha256 "7a8cf6a7c569940cc9a0f9e20dfa4778a954b5325e80133dd83d57ac9e318a68"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a57edd5e053e55f2d6bab72a0fc3dc4c4239953cd8380946a72a574dd6df8bb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "35921d7848b5894d982076ab05db4247d750c1198f0d5bce3b4d64ba84cd25db"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0545a795ac385f38f7b46ac4ad48987426e807ea4181532cb80afa099dd26f7"
+    sha256 cellar: :any,                 arm64_linux:       "7cae27feb3aa9021cfafad2f9eb29196b22cd23b3872e04c50d1f65ed0314999"
+    sha256 cellar: :any,                 x86_64_linux:      "31b175d1d1691b9d06cfa58991efca8d8da2554524d95877c448a73b6a46e7c3"
   end
 
-  depends_on "dotnet" => :build
+  depends_on "dotnet@10"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+    system "dotnet", "restore", "Cli/Cli.csproj", "--use-current-runtime"
+  end
+
   def install
-    arch = Hardware::CPU.arm? ? "arm64" : "x64"
-    os_tag = OS.mac? ? "osx" : "linux"
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+
+    dotnet = dep("dotnet").to_formula
     args = %W[
       --configuration Release
-      --runtime #{os_tag}-#{arch}
+      --no-self-contained
       --output #{libexec}
-      --property InvariantGlobalization=true
+      --use-current-runtime
     ]
     system "dotnet", "publish", "Cli/Cli.csproj", *args
-    bin.install_symlink libexec/"fracjson"
+    (bin/"fracjson").write_env_script libexec/"fracjson", DOTNET_ROOT: dotnet.opt_libexec
   end
 
   test do

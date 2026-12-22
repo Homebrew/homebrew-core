@@ -1,8 +1,8 @@
 class OpenlibertyMicroprofile4 < Formula
   desc "Lightweight open framework for Java (Micro Profile 4)"
   homepage "https://openliberty.io"
-  url "https://public.dhe.ibm.com/ibmdl/export/pub/software/openliberty/runtime/release/26.0.0.8/openliberty-microProfile4-26.0.0.8.zip"
-  sha256 "e321195aeb3e4cd7b3e103ac74f036c2992014096c7df06f4e1b8f3cec7016cc"
+  url "https://public.dhe.ibm.com/ibmdl/export/pub/software/openliberty/runtime/release/26.0.0.11/openliberty-microProfile4-26.0.0.11.zip"
+  sha256 "f1d54dd050f6234be59f36690558da230ac1e46733456dbc138e731faad401ab"
   license "EPL-1.0"
 
   livecheck do
@@ -11,10 +11,13 @@ class OpenlibertyMicroprofile4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "6f49588157545b1849b5ff4ef58c64293cf6479bf0501c136e4750511c1d40ae"
+    manifest_sha256 "121771911bfb261dcfcf6a460e28c846c7ffcc8dd1b0a46611e3569e0b4fe257"
+    sha256 cellar: :any_skip_relocation, all: "6a4f1713b76fd8bf152bb7e4b1418f460dea67ee40668cfbb9f5f745dba7d8a8"
   end
 
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     rm_r(Dir["bin/**/*.bat"])

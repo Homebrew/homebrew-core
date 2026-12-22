@@ -2,9 +2,9 @@ class PhpAT82 < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.2.33.tar.xz"
-  mirror "https://ftp.osuosl.org/pub/php/php-8.2.33.tar.xz"
-  sha256 "fbdeace9b38220436a4c8fd79b900df92878151db145e641750743a283b514c1"
+  url "https://www.php.net/distributions/php-8.2.37.tar.xz"
+  mirror "https://ftp.osuosl.org/pub/php/php-8.2.37.tar.xz"
+  sha256 "aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263"
   license all_of: [
     "PHP-3.01",
 
@@ -35,12 +35,12 @@ class PhpAT82 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "55a47f6e04a4811e70a28774637f960c0f871f945267cd10ac8c7cc14d3e8155"
-    sha256 arm64_sequoia: "67d56b56b0eb8920b881a9dbb49f64628140f3bd307fa1b26aa07338ec9e0ab8"
-    sha256 arm64_sonoma:  "f03be1d8a2064762ed51c196bafc718ae89ff2d8eee2de8d9b27a3a499081d09"
-    sha256 sonoma:        "6a5e5d80a4e1fb1655038114177aa1b08a967cca2c79655227466b0c1cf2ab0c"
-    sha256 arm64_linux:   "382c400d259afd63058080696e5dc066e8edc13a887c239d4e002b05d0b18bc5"
-    sha256 x86_64_linux:  "a8f970f1770e2eadb10e11355f29762a358b214db599cc6d04c386d40c4b16dd"
+    manifest_sha256 "ca24d2515dd6a544daf971e4d3fd501aa5f9fcd7c095ad5db0e584595f8c7e0c"
+    sha256 arm64_golden_gate: "0bcc60448ccacf27632cbf31dfba276a651e623099a8423a4a0c6c8cf9bffdfd"
+    sha256 arm64_tahoe:       "329aacbbc7f6a12a44d4f12ee43953f466458624b4aca0f48d13407d85c79d5e"
+    sha256 arm64_sequoia:     "4ba3e751561281ecdf09fc268a18f0eae9c71a7a63209866765e5a17ce6f9b09"
+    sha256 arm64_linux:       "2a56625e6cd29cff91438a1bd59021c7442a4d81830842a0de5cadb95a6ab4c4"
+    sha256 x86_64_linux:      "1ee9d899e3e7b964dbe1bc770c40d35e59ed0c844576b27b1531ad597134bd20"
   end
 
   keg_only :versioned_formula
@@ -61,14 +61,14 @@ class PhpAT82 < Formula
   depends_on "freetds"
   depends_on "gd"
   depends_on "gmp"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "krb5"
   depends_on "libpq"
   depends_on "libsodium"
   depends_on "libzip"
   depends_on "oniguruma"
   depends_on "openldap"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "sqlite"
   depends_on "tidy-html5"
@@ -91,6 +91,9 @@ class PhpAT82 < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Allow network access during `:postinstall` and `:test` phases
+  deny_network_access! :build
 
   def install
     # buildconf required due to system library linking bug patch
@@ -237,7 +240,7 @@ class PhpAT82 < Formula
     orig_ext_dir = File.basename(extension_dir)
     inreplace bin/"php-config", lib/"php", prefix/"pecl"
 
-    openssl = Formula["openssl@3"]
+    openssl = Formula["openssl@4"]
     %w[development production].each do |mode|
       inreplace "php.ini-#{mode}" do |s|
         # Allow pecl to install outside of Cellar
@@ -366,26 +369,15 @@ class PhpAT82 < Formula
       </FilesMatch>
     CONF
 
-    begin
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf"
+    with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
+    end
 
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
-      sleep 10
-      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      if pid
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      end
-      if fpm_pid
-        Process.kill("TERM", fpm_pid)
-        Process.wait(fpm_pid)
+    with_test_process(sbin/"php-fpm", "-y", "fpm.conf") do
+      with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf") do
+        sleep 10
+        assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
       end
     end
   end

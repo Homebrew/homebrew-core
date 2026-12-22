@@ -1,8 +1,8 @@
 class JdnssecTools < Formula
   desc "Java command-line tools for DNSSEC"
   homepage "https://github.com/dblacka/jdnssec-tools"
-  url "https://github.com/dblacka/jdnssec-tools/releases/download/v0.20.1/jdnssec-tools-0.20.1.tar.gz"
-  sha256 "fba298d1105f4e82eca3e2a6b8138cc4831d35e4f056dbc98386343a4c30bf48"
+  url "https://github.com/dblacka/jdnssec-tools/releases/download/v0.22.2/jdnssec-tools-0.22.2.tar.gz"
+  sha256 "0f38b8218dd6a56c6212071ca544f3ab2f50cba7904dd36be7aad7d0774d84be"
   license "LGPL-2.1-or-later"
   head "https://github.com/dblacka/jdnssec-tools.git", branch: "master"
 
@@ -12,10 +12,13 @@ class JdnssecTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "858e3b4879a31ebc05bba2a846ef68bba5e1fd41e44f6efcecfdedce13431213"
+    manifest_sha256 "310143d6a3467751e442d24137516b440db6fe6ab87d5ec36fdf8465872a58b7"
+    sha256 cellar: :any_skip_relocation, all: "41f1cc927156d69a47c7fa326aaac69478a8a290a2d99bc50be603b113b4a5ae"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     inreplace Dir["bin/*"], /basedir=.*/, "basedir=#{libexec}"

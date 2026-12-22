@@ -7,17 +7,26 @@ class Jprq < Formula
   head "https://github.com/azimjohn/jprq.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6195dfee83fd21ef69de93949b49ac904954ab516c301a0a92900f6c9d6f9c6c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dccb9dad79cf8951cceb2c9d53e25a393b796bcf34470f538715054fc1005236"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "dccb9dad79cf8951cceb2c9d53e25a393b796bcf34470f538715054fc1005236"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "dccb9dad79cf8951cceb2c9d53e25a393b796bcf34470f538715054fc1005236"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d0061191f55e023d50c1bc33534c827564d6f1e9dbf82e5adabf6fac707eccd0"
-    sha256 cellar: :any_skip_relocation, ventura:       "d0061191f55e023d50c1bc33534c827564d6f1e9dbf82e5adabf6fac707eccd0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2ad7f038e996d116f06bffe8ddc2192d0ba296ef2a615bcfd899644727eddb33"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e246f6c4571348c952e771002559477ef11baf395722922e74038113a20ea012"
+    manifest_sha256 "86972b0557141ca6869891e5dea871748ef2d703929173031c89832bcdbda3cc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6d0bd99978bf08e45ab6f2ad4ce73c194edaa0339dbf949bb5ed13df8415d18a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6195dfee83fd21ef69de93949b49ac904954ab516c301a0a92900f6c9d6f9c6c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dccb9dad79cf8951cceb2c9d53e25a393b796bcf34470f538715054fc1005236"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "dccb9dad79cf8951cceb2c9d53e25a393b796bcf34470f538715054fc1005236"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "dccb9dad79cf8951cceb2c9d53e25a393b796bcf34470f538715054fc1005236"
+    sha256 cellar: :any_skip_relocation, sonoma:            "d0061191f55e023d50c1bc33534c827564d6f1e9dbf82e5adabf6fac707eccd0"
+    sha256 cellar: :any_skip_relocation, ventura:           "d0061191f55e023d50c1bc33534c827564d6f1e9dbf82e5adabf6fac707eccd0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2ad7f038e996d116f06bffe8ddc2192d0ba296ef2a615bcfd899644727eddb33"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e246f6c4571348c952e771002559477ef11baf395722922e74038113a20ea012"
   end
 
   depends_on "go" => :build
+
+  # `test do` block starts a local server and contacts the jprq service
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cli"

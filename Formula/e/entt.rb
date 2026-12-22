@@ -12,11 +12,14 @@ class Entt < Formula
   end
 
   bottle do
+    manifest_sha256 "66bbfc31ffc8490fb9d3808bde7c9bfc0a5cb42fed597c873bde4ce9d96c303b"
     sha256 cellar: :any_skip_relocation, all: "e01e8be59d9793cdd9fea68edc82707291606027ee9602ac78f8f957228c9c1d"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DENTT_INSTALL=ON", "-DENTT_BUILD_DOCS=OFF", *std_cmake_args

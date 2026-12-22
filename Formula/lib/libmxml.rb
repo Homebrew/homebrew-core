@@ -1,21 +1,23 @@
 class Libmxml < Formula
   desc "Mini-XML library"
   homepage "https://michaelrsweet.github.io/mxml/"
-  url "https://github.com/michaelrsweet/mxml/releases/download/v4.0.5/mxml-4.0.5.tar.gz"
-  sha256 "28ecade70e3481e726907e79f8816b9e77d03cb810bccc8535a7a32bb08740c0"
+  url "https://github.com/michaelrsweet/mxml/releases/download/v4.0.7/mxml-4.0.7.tar.gz"
+  sha256 "5e2204b7271327e618ab181cf036d4d72dcc393201933060cd34d73d486ee5cc"
   license "Apache-2.0"
   head "https://github.com/michaelrsweet/mxml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "63249105e541f275772497ee648662944489e4c48fb08ac49b2f2481ce6fc3c1"
-    sha256 cellar: :any, arm64_sequoia: "36f1c25086b7d53bf920f27f4c545e1f53f72295defb904f8d6cba8983ac1500"
-    sha256 cellar: :any, arm64_sonoma:  "3458a98b468310caaf60a7f969999af01ed2448cae6ac90f0203e74136a7da30"
-    sha256 cellar: :any, sonoma:        "46708becd4693826a74064c96ce90b0199275dd26cba22608e041745d66dfad1"
-    sha256 cellar: :any, arm64_linux:   "949838339c6eb13aff8235b4d31c27731107294358d7ca11b994444d4fbb6d08"
-    sha256 cellar: :any, x86_64_linux:  "41c5022d54b96b08890c92cbd5994e70bf6264920e395edd7681d1ad42ac7e7f"
+    manifest_sha256 "b4a88cc0df70804d15a4f53867da4d346193107e1d61753b00b855a668a2e3ee"
+    sha256 cellar: :any, arm64_golden_gate: "2179d8141751c97570d245fec006fcbd587ccfe052aa7c79107d9b0a51f8ef0c"
+    sha256 cellar: :any, arm64_tahoe:       "a0bb4fc788b770d96a4b7b923ab1a07338de7d70211b45dd5ebb0b7528bb13cd"
+    sha256 cellar: :any, arm64_sequoia:     "19ecd215325f7080bb1229179f47b98ad57d62a27ca68ba0ba7bd19ab960aefb"
+    sha256 cellar: :any, arm64_linux:       "7667c105825d1fa0c72aa09782ff844a39f6f9a78b5ea934ac4c1a27144d7bd9"
+    sha256 cellar: :any, x86_64_linux:      "5f63e885d9ad57c57887ee89268c4bd7b0a3ec7d6fdd32efd036d6af62524869"
   end
 
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     system "./configure", "--enable-shared", *std_configure_args

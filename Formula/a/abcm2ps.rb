@@ -11,12 +11,14 @@ class Abcm2ps < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "ad72e488f58816b605a868a4b62886e7da304c35c0147cc5d56d0903a8d950fd"
-    sha256 arm64_sequoia: "218e1a99f51365c6127247efd11381714550ffbd3f28c142f59fc8aa52c76177"
-    sha256 arm64_sonoma:  "9fd6fa884bb60b2ba984fff532d76ab6781b67bf85146a1800303a3cfdaf46fb"
-    sha256 sonoma:        "616ecb66446b00f4eb9f0141663041a192f3c99c802f794a5b73751926d358c4"
-    sha256 arm64_linux:   "2c295fe0316d1f77957df93a0f99c70ba2da1a1176f51b9e1901be03947d1063"
-    sha256 x86_64_linux:  "cf383769496265b65b8cbf4f4f574f9db53f43b5946f246b6d6c2500dfc0fa78"
+    manifest_sha256 "c8890278860e9b8411719a85d21018f268c7c97653a9b39ba883d8f351850db3"
+    sha256 arm64_golden_gate: "451fbe60563ab6300cb38caa63304148ea76c030687d35428371248984828ce4"
+    sha256 arm64_tahoe:       "ad72e488f58816b605a868a4b62886e7da304c35c0147cc5d56d0903a8d950fd"
+    sha256 arm64_sequoia:     "218e1a99f51365c6127247efd11381714550ffbd3f28c142f59fc8aa52c76177"
+    sha256 arm64_sonoma:      "9fd6fa884bb60b2ba984fff532d76ab6781b67bf85146a1800303a3cfdaf46fb"
+    sha256 sonoma:            "616ecb66446b00f4eb9f0141663041a192f3c99c802f794a5b73751926d358c4"
+    sha256 arm64_linux:       "2c295fe0316d1f77957df93a0f99c70ba2da1a1176f51b9e1901be03947d1063"
+    sha256 x86_64_linux:      "cf383769496265b65b8cbf4f4f574f9db53f43b5946f246b6d6c2500dfc0fa78"
   end
 
   depends_on "pkgconf" => :build
@@ -30,8 +32,8 @@ class Abcm2ps < Formula
 
   def install
     if OS.mac?
-      ENV.prepend_path "PATH", Formula["gnu-sed"].libexec/"gnubin"
-      ENV.prepend_path "PATH", Formula["coreutils"].libexec/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("coreutils")/"gnubin"
     end
 
     system "./configure", "--prefix=#{prefix}"

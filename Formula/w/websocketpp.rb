@@ -7,6 +7,7 @@ class Websocketpp < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "64e16f7129d1257bcfdf4302231246fbc77298d818d27a67fe3787cbd025efa8"
     sha256 cellar: :any_skip_relocation, all: "782e6a1f87776d26f0aa59cecb2413a4e1b69291cfe5feadb07614138280ef11"
   end
 
@@ -17,6 +18,8 @@ class Websocketpp < Formula
 
   depends_on "cmake" => :build
   depends_on "asio"
+
+  allow_network_access! [:build, :test]
 
   def install
     # cmake 4.0 support PR, https://github.com/zaphoyd/websocketpp/pull/1168

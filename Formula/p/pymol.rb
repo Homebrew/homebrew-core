@@ -4,7 +4,7 @@ class Pymol < Formula
   desc "Molecular visualization system"
   homepage "https://pymol.org/"
   license :cannot_represent
-  revision 3
+  revision 5
   head "https://github.com/schrodinger/pymol-open-source.git", branch: "master"
 
   stable do
@@ -18,16 +18,23 @@ class Pymol < Formula
       type :backport
       resolves "https://github.com/schrodinger/pymol-open-source/issues/428"
     end
+
+    # Fix PyQt6 gesture enum compatibility, remove on next release
+    patch do
+      url "https://github.com/schrodinger/pymol-open-source/commit/6786f099c877c31cab1b18ad768e9b6c4aa6afab.patch?full_index=1"
+      sha256 "d2ac61d66d92926c6dc8940563f546962b8b7d50c9b0c0b5532d898b8a33c175"
+      type :backport
+      resolves "https://github.com/schrodinger/pymol-open-source/issues/441"
+    end
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "79544fccc4d17bd20141025aae92f35b17f88a5c1758ab78c89fcccf5615c14e"
-    sha256 cellar: :any,                 arm64_sequoia: "665acb4efa21c515d5e6509db8fbaacc7e40ce859503a05035fe75a4f3f14000"
-    sha256 cellar: :any,                 arm64_sonoma:  "a9abfeb724074d4d4f0db7ad04209ab03003b585c139d857a7bf13424c9b26c8"
-    sha256 cellar: :any,                 sonoma:        "3c6324e63327d59aab594c97b560404d65808239706184dc5e06acdd703f82d4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a338973b21416583937072cd7061b4aa3b6e08e68fe779dd8a3b4c9a598384a7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c886c77fa66a6563c17e0f049af5528e269df4315b794b4b8951f6350135a525"
+    manifest_sha256 "c8ec6d16c368cbecb61fa34577a5e2a5dc964f499f961f691d3b271e2694581b"
+    sha256 cellar: :any, arm64_golden_gate: "1f0b702c9a12588bfd196a002a63608e2eda0067288777b47c3c87d3d2ea244a"
+    sha256 cellar: :any, arm64_tahoe:       "a953b68a2aa0853934d60ddf01f9b75767249eeb61bd86af61d7ee3464a42aa5"
+    sha256 cellar: :any, arm64_sequoia:     "93af8d6fb3d4935c5705cf63477016fd55c2203b793d0053abacb9dc856ae912"
+    sha256 cellar: :any, arm64_linux:       "8d0711e57cd2a42eae33d8e5d4ad72af7ccb97d7c1e7e5fec05c404b7bc33229"
+    sha256 cellar: :any, x86_64_linux:      "8734eff661f17509979f54b41325acff16d9732888cdd96cdac44e12e21088bb"
   end
 
   depends_on "cmake" => :build
@@ -41,7 +48,7 @@ class Pymol < Formula
   depends_on "netcdf"
   depends_on "numpy"
   depends_on "pyqt"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "libxml2"
 
@@ -57,6 +64,8 @@ class Pymol < Formula
       url :url
     end
   end
+
+  deny_network_access!
 
   def install
     resource("mmtf-cpp").stage do

@@ -4,8 +4,10 @@ class Sol2 < Formula
   url "https://github.com/ThePhD/sol2/archive/refs/tags/v3.5.0.tar.gz"
   sha256 "86c0f6d2836b184a250fc2907091c076bf53c9603dd291eaebade36cc342e13c"
   license "MIT"
+  compatibility_version 1
 
   bottle do
+    manifest_sha256 "3ea93d87d909847d61265ac007cb31e6a0123628094d32e8042764ff1778f387"
     sha256 cellar: :any_skip_relocation, all: "0eb3e697a4eea493659041a9c714c3b7ba1dad59c38e10fbea596f2d4825a6b1"
   end
 
@@ -27,6 +29,8 @@ class Sol2 < Formula
     type :unofficial
     resolves "https://github.com/ThePhD/sol2/pull/1676"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DSOL2_BUILD_LUA=OFF", *std_cmake_args

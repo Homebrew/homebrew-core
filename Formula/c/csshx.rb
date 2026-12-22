@@ -10,8 +10,11 @@ class Csshx < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "9931b18b1a8ad027ecedbd5e33b628baf21259fe7d4c831795f779d4244cba7e"
     sha256 cellar: :any_skip_relocation, all: "b8bdc972870bbf205b870ecd86251a2975d517f0da679aecdc0299b9472ef338"
   end
+
+  deny_network_access!
 
   def install
     bin.install "csshX"

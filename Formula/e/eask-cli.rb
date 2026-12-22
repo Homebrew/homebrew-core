@@ -6,10 +6,13 @@ class EaskCli < Formula
   license "GPL-3.0-or-later"
 
   bottle do
+    manifest_sha256 "3306b26527ffb07bf8846de48247eaf548116fbb29415249c5651eaec3194613"
     sha256 cellar: :any_skip_relocation, all: "2ab54d08c719a69368634c7827130436b13c88de78c6c3c533c12796322d34c8"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

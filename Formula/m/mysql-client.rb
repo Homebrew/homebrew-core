@@ -1,9 +1,9 @@
 class MysqlClient < Formula
   desc "Open source relational database management system"
   homepage "https://github.com/mysql/mysql-server"
-  url "https://cdn.mysql.com/Downloads/MySQL-26.7/mysql-26.7.0.tar.gz"
-  mirror "https://repo.mysql.com/apt/ubuntu/pool/mysql-innovation/m/mysql-community/mysql-community_26.7.0.orig.tar.gz"
-  sha256 "95e949183b94bbe39e70c6355e6c90d2a640a62ede996ca5f7a6a3e0827a3260"
+  url "https://cdn.mysql.com/Downloads/MySQL-26.10/mysql-26.10.0.1.tar.gz"
+  mirror "https://repo.mysql.com/apt/ubuntu/pool/mysql-innovation/m/mysql-community/mysql-community_26.10.0.1.orig.tar.gz"
+  sha256 "3d91f6b127ffd2fbd04794c1a11a364a4c73f89c8c44d1e2a07f5661a1b7a46a"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class MysqlClient < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "3f655342bbb90437bdd0fc133d828d10d9b180d538a872a87f8cf2c5b03f5e67"
-    sha256 arm64_sequoia: "17894b365f010f08663cb42480338e10a71b7a0dc06af080a004e6d55964e080"
-    sha256 arm64_sonoma:  "ce8fe4eb5db85e2d7ff9a24ae44f9dfdd97eabc9f4d6842c367e302491faed71"
-    sha256 sonoma:        "8f98c6afa096b5f28cc5817fa102885646bb24c9a312670a117f5397ed495f88"
-    sha256 arm64_linux:   "dbd664e5e0d8104215a60d2876f27e6a79ddddf7cc168f57a7aebe0e5be9a130"
-    sha256 x86_64_linux:  "f285392a0803303256db9c87b1ac56ee208b16715fa764c55ac59e51abd05ab8"
+    manifest_sha256 "747c16f9f003e5417a84b4ef801c14cabf41c273a917f12bd5c977c51ea60aa6"
+    sha256 arm64_golden_gate: "93312d43333561eacd21870eb39851d1e440f8e7bca2542be1a625a20353f60b"
+    sha256 arm64_tahoe:       "e47c9092b3f3566353f9203a85c659923bba79ff84930f13a13b4f607bae5efd"
+    sha256 arm64_sequoia:     "85699593804678b1e9c1fe3e257c016fea072e7af58df526a1544d84adafd536"
+    sha256 arm64_linux:       "fd219134d7f33d102eacded9f97c48862da2871b18885f01967aa70a17a355b6"
+    sha256 x86_64_linux:      "98c4108314b2c5d9111ec7df2f3ad617362ac8e066b34e9d5149c98273a9a4ea"
   end
 
   keg_only "it conflicts with mysql (which contains client libraries)"
@@ -26,7 +26,7 @@ class MysqlClient < Formula
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libfido2"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "zlib-ng-compat" # Zlib 1.2.13+
   depends_on "zstd"
 
@@ -53,6 +53,8 @@ class MysqlClient < Formula
     version "9"
     cause "Requires C++20"
   end
+
+  deny_network_access!
 
   def install
     # Disable ABI checking

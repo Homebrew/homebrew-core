@@ -1,25 +1,24 @@
 class Cfssl < Formula
   desc "CloudFlare's PKI toolkit"
   homepage "https://cfssl.org/"
-  url "https://github.com/cloudflare/cfssl/archive/refs/tags/v1.6.5.tar.gz"
-  sha256 "b682452402f403b6ee668bb042bd9b753fe48df84fa7a18a1c32606ffd4918af"
+  url "https://github.com/cloudflare/cfssl/archive/refs/tags/v1.7.2.tar.gz"
+  sha256 "2f11682791c7d86fb24bfe1eb2a074a0a03bb8c7ad544da0daa12e43b747daa8"
   license "BSD-2-Clause"
   head "https://github.com/cloudflare/cfssl.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "601f2a0f658414311595bde5f9ac2c35b557ba0c4d5383fb73a9ae36743be9a5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "423c61fc2dd3289c74cfd8d2eb4bb30029da5bcaa991c6bcdd4a1bab69b70aee"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "856a862e8c5986e402c4ffde122f70fd2b9743a2545a18b8a01a237ef023c8f4"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "2f00e10322e3ca648154246d1f33b622d3043030842d571c320f423f10baa20a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7343337bf340f001683abb5f00711d3d1e504ec77cdac8dd8f1905368fb312a7"
-    sha256 cellar: :any_skip_relocation, ventura:       "b4ce95ba0600589a5dd79efd12ab197f688b10ae8c732943b8171520cad39ffe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "74ef31d5f9c24be580f7ca74e48173640cc28a381eba8463bf56c6a0c81d2e9d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "46934407006530d046e2171da9988fdc1cf8cc5e519924d7ba050ee6dee8f0fb"
+    manifest_sha256 "5b46ca75d9f54572a9de455deecfd109161866c4b1c703bd77b01e092e583731"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3228f04fca4e28af5c6cae91a6956a1e80dd8986633e33c972960221b1bdca38"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "454146d8ccd8ad3538912fad3bd46ce904928661ce48af223bf32ef8379ea66a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f92102ef032549d333ea5937028f8a4014d1717a75511a1eb4459c92a9557caa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "61824211ef966870b0eec0260180c86ba17d3fd3989c3f745e42322432b771ab"
+    sha256 cellar: :any,                 x86_64_linux:      "f66343a19754e0c69da334f3904feb48de242f1984f06f314994fd8bf1945333"
   end
 
   depends_on "go" => :build
   depends_on "libtool"
+
+  deny_network_access!
 
   def install
     ldflags = "-X github.com/cloudflare/cfssl/cli/version.version=#{version}"

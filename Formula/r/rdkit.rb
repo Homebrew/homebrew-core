@@ -2,8 +2,8 @@ class Rdkit < Formula
   desc "Open-source chemoinformatics library"
   homepage "https://rdkit.org/"
   # NOTE: Make sure to update RPATHs if any "@rpath-referenced libraries" show up in `brew linkage`
-  url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_03_6.tar.gz"
-  sha256 "d4d20b3b140237084694518aab34fdba6929d44bd7f720bce69329516abef663"
+  url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_09_3.tar.gz"
+  sha256 "3c7c113ccd3e9196f7914d895839e23a3c937da1228b9e0c1c4b50558fe17d75"
   license "BSD-3-Clause"
   head "https://github.com/rdkit/rdkit.git", branch: "master"
 
@@ -16,11 +16,12 @@ class Rdkit < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "dedcf00d2c5b8b1021f3695eeb8788779886ad60dae6c14ac830f72e38ec5622"
-    sha256 cellar: :any, arm64_sequoia: "80273e89611148b15e117cfe2502494085a3eea88620e201b9c9561e06c9d176"
-    sha256 cellar: :any, arm64_sonoma:  "c9ef0680e9e1ff558ebf8b0b525aa70fc1172c392800311ab2917a4a88adf27f"
-    sha256 cellar: :any, arm64_linux:   "cb9c967c6c923c879fa93718c8c40a4b1203920f854f33f36f5f3665ffbfdf73"
-    sha256 cellar: :any, x86_64_linux:  "a5e9d3892a3c813d4f36f2faddceee1527ba5025118a98dec2a3a25de07081eb"
+    manifest_sha256 "e27682971ddd118672eae5647b494b4224eb045858dc10b407d188dd3dae60e2"
+    sha256 cellar: :any, arm64_golden_gate: "e86c1140eede5ff97d878ced120e48b78b215003101c77f5dfeff84ea6dd98a4"
+    sha256 cellar: :any, arm64_tahoe:       "f155149a33d4ffcd46cb23fb429ed1382d403997027a4fb062996196686dfa48"
+    sha256 cellar: :any, arm64_sequoia:     "1068408ad61215dd68ee717333707eaa3c616f4f7fe4cfe0b4f54d32d50777b5"
+    sha256 cellar: :any, arm64_linux:       "0b98c8e1b0382c34dcd42a1e64701097f3b8248a368d815adf360c311e2ded25"
+    sha256 cellar: :any, x86_64_linux:      "ae53d2b11a8029eb366033e7ed93eea26e2f976f493cad78395b62afc0b8788d"
   end
 
   depends_on "catch2" => :build
@@ -38,36 +39,26 @@ class Rdkit < Formula
   depends_on "maeparser"
   depends_on "numpy"
   depends_on "py3cairo" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "expat", since: :sequoia # minimum macOS due to python
-
-  # Workaround for https://github.com/Homebrew/brew/issues/19315
-  on_sequoia :or_newer do
-    on_intel do
-      depends_on "expat"
-    end
-  end
 
   resource "better_enums" do
     url "https://github.com/aantron/better-enums/archive/refs/tags/0.11.3.tar.gz"
     sha256 "1b1597f0aa5452b971a94ab13d8de3b59cce17d9c43c8081aa62f42b3376df96"
   end
 
-  def postgresqls
-    deps.filter_map { |f| f.to_formula if f.name.start_with?("postgresql@") }
-        .sort_by(&:version)
-  end
+  allow_network_access! :test
 
-  def install
-    odie "Too many postgresql dependencies!" if postgresqls.count > 2
-    (buildpath/"better_enums").install resource("better_enums")
+  def postgresqls = deps("postgresql").map(&:to_formula).sort_by(&:version)
 
+  def cmake_args
     python_rpath = rpath(source: lib/Language::Python.site_packages(python3))
     python_rpaths = [python_rpath, "#{python_rpath}/..", "#{python_rpath}/../.."]
-    args = %W[
+    rpath_flags = python_rpaths.map { |path| "-Wl,-rpath,#{path}" }.join(" ")
+    %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
-      -DCMAKE_MODULE_LINKER_FLAGS=#{python_rpaths.map { |path| "-Wl,-rpath,#{path}" }.join(" ")}
+      -DCMAKE_MODULE_LINKER_FLAGS=#{rpath_flags}
       -DCMAKE_PREFIX_PATH='#{formula_opt_lib("maeparser")};#{formula_opt_lib("coordgen")}'
       -DCMAKE_REQUIRE_FIND_PACKAGE_coordgen=ON
       -DCMAKE_REQUIRE_FIND_PACKAGE_maeparser=ON
@@ -86,10 +77,23 @@ class Rdkit < Formula
       -DRDK_BUILD_FREESASA_SUPPORT=ON
       -DPython3_EXECUTABLE=#{python3}
     ]
-    if build.bottle? && Hardware::CPU.intel? && (!OS.mac? || !MacOS.version.requires_sse42?)
-      args << "-DRDK_OPTIMIZE_POPCNT=OFF"
-    end
-    system "cmake", "-S", ".", "-B", "build", "-DRDK_BUILD_PGSQL=OFF", *args, *std_cmake_args
+  end
+
+  def fetch
+    (buildpath/"better_enums").install resource("better_enums")
+
+    # Configure the build during fetch phase to download bundled dependencies:
+    # AvalonToolkit, FreeSASA, YAeHMOP, RingDecomposerLib, pubchem_shape,
+    # chemdraw and comicneue. These are checksum verified (though via MD5).
+    #
+    # TODO: try switching to resources. This currently requires manual resource updates
+    # as we cannot use LATEST_VERSION livecheck when tags don't match formula version.
+    system "cmake", "-S", ".", "-B", "build", "-DRDK_BUILD_PGSQL=OFF", *cmake_args, *std_cmake_args
+  end
+
+  def install
+    odie "Too many postgresql dependencies!" if postgresqls.count > 2
+
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
@@ -113,7 +117,7 @@ class Rdkit < Formula
                       "-DRDK_BUILD_PGSQL=ON",
                       "-DPostgreSQL_ROOT=#{postgresql.opt_prefix}",
                       "-DPostgreSQL_ADDITIONAL_VERSIONS=#{postgresql.version.major}",
-                      *args, *std_cmake_args
+                      *cmake_args, *std_cmake_args
       system "cmake", "--build", "#{builddir}/Code/PgSQL/rdkit"
       system "cmake", "--install", builddir, "--component", "pgsql"
     end
@@ -146,10 +150,11 @@ class Rdkit < Formula
       (datadir/"postgresql.conf").write <<~CONF, mode: "a+"
 
         port = #{port}
+        unix_socket_directories = '#{testpath}'
       CONF
       system pg_ctl, "start", "-D", datadir, "-l", testpath/"log-#{postgresql.name}"
       begin
-        system psql, "-p", port.to_s, "-c", "CREATE EXTENSION \"rdkit\";", "postgres"
+        system psql, "-h", testpath, "-p", port.to_s, "-c", "CREATE EXTENSION \"rdkit\";", "postgres"
       ensure
         system pg_ctl, "stop", "-D", datadir
       end

@@ -6,12 +6,18 @@ class Pedump < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "4f39fee149a2b0bc7be2426ea9002d7fd3bcce4a67211fc876bd68cb4de454ac"
     sha256 cellar: :any_skip_relocation, all: "ccd29d804ae3bac05e6b7796f812a696feace243c131f3b599dd7f7d86eaa792"
   end
 
   depends_on "ruby"
 
   conflicts_with "mono", because: "both install `pedump` binaries"
+
+  resource "notepad.exe", :test do
+    url "https://github.com/zed-0xff/pedump/raw/master/samples/notepad.exe"
+    sha256 "e4dce694ba74eaa2a781f7696c44dcb54fed5aad337dac473ac8a6b77291d977"
+  end
 
   allow_network_access! :test
 
@@ -34,11 +40,6 @@ class Pedump < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/pedump --version")
-
-    resource "notepad.exe" do
-      url "https://github.com/zed-0xff/pedump/raw/master/samples/notepad.exe"
-      sha256 "e4dce694ba74eaa2a781f7696c44dcb54fed5aad337dac473ac8a6b77291d977"
-    end
 
     resource("notepad.exe").stage testpath
     assert_match "2008-04-13 18:35:51", shell_output("#{bin}/pedump --pe notepad.exe")

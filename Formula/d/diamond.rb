@@ -1,16 +1,18 @@
 class Diamond < Formula
   desc "Accelerated BLAST compatible local sequence aligner"
   homepage "https://github.com/bbuchfink/diamond"
-  url "https://github.com/bbuchfink/diamond/archive/refs/tags/v2.2.6.tar.gz"
-  sha256 "4be3298f3331bece6a5a436987f2c9965b3807ade89fb808b89d905b6f6291e4"
+  url "https://github.com/bbuchfink/diamond/archive/refs/tags/v2.2.9.tar.gz"
+  sha256 "9c7e71a096c2a722b2f5d8c0b17866568b58c672c702492b8e8dfbce57472d66"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9a89de766ef1c2a2fd7415b5a8aae00648b6fd3d18968f10591ccac0199980a3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "092c6e283318d945f7d013f4a6ecb3e06b0adaa112e5c3623fc5625f9af9e751"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3fa3fcd741b2b7c60456e80445648aea04f1df88d12cd83830f1d7c71d900d8b"
-    sha256 cellar: :any,                 arm64_linux:   "5b9bbc9a0f1fa2da55e2029ca414567b502b9b02042536541ea5debc9d7543c9"
-    sha256 cellar: :any,                 x86_64_linux:  "8182397ce6b7f598d6a889b50b8774a897efa1b37c442193555593c277e020e5"
+    manifest_sha256 "dc70d8ee9e52f058378a0c2258da0d3d6928a542b25658ba1dde7954ae59fa6c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70f71cc45c1aa79d860b339a5f24b7bd349f0fa64edd7543b7501fcd54d23fa0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04949f1905cdedba2ab0c22745d0cddac07450f89a57b9e3b4280b442b6b189f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "574834d34813cb9f8ae14ce88f73e94c62bb6c0c0b38130a27166f940fc8b127"
+    sha256 cellar: :any,                 arm64_linux:       "18497a563175139db9c7888b62259238e24d1c576c706d59b405702280f7cb8c"
+    sha256 cellar: :any,                 x86_64_linux:      "88418f8126e4fcc390f1450edb4b041cfa44a9bc161d8bf3dcf35212783ac1b0"
   end
 
   depends_on "cmake" => :build
@@ -20,6 +22,8 @@ class Diamond < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

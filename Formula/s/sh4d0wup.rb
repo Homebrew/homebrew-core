@@ -7,11 +7,13 @@ class Sh4d0wup < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "a6279e7eeb190a0a04ab8a9f90a101f84438c54e6c6cd61ed39d40edb6caf236"
-    sha256 cellar: :any, arm64_sequoia: "314a2bc7d776e0cf034a665cec3f9036b2a3fd24812c9e96f2444a2fdd1deede"
-    sha256 cellar: :any, arm64_sonoma:  "a9080458a5d207b84902f2b5bd29b30907536a2e09f3d58a7544c56e2116d498"
-    sha256 cellar: :any, arm64_linux:   "fbe8a62b11f71851f3a5fa620c7c1691aafd9d3bce41414475fc648c3de8f4e0"
-    sha256 cellar: :any, x86_64_linux:  "5a7deebaadb04cd1e385afe305a7d366a71e4cb8dc2fe9be5de3a6daae38e45e"
+    manifest_sha256 "c371cb1b3af3e6e8ef4f5bc70c5b1b96626b1b058010f3bbc8692f6098025beb"
+    sha256 cellar: :any, arm64_golden_gate: "9335eed1619e8bbd08e27e73b5e147a83760090470daa834fca0a6d226537e35"
+    sha256 cellar: :any, arm64_tahoe:       "a6279e7eeb190a0a04ab8a9f90a101f84438c54e6c6cd61ed39d40edb6caf236"
+    sha256 cellar: :any, arm64_sequoia:     "314a2bc7d776e0cf034a665cec3f9036b2a3fd24812c9e96f2444a2fdd1deede"
+    sha256 cellar: :any, arm64_sonoma:      "a9080458a5d207b84902f2b5bd29b30907536a2e09f3d58a7544c56e2116d498"
+    sha256 cellar: :any, arm64_linux:       "fbe8a62b11f71851f3a5fa620c7c1691aafd9d3bce41414475fc648c3de8f4e0"
+    sha256 cellar: :any, x86_64_linux:      "5a7deebaadb04cd1e385afe305a7d366a71e4cb8dc2fe9be5de3a6daae38e45e"
   end
 
   depends_on "pkgconf" => :build
@@ -25,9 +27,15 @@ class Sh4d0wup < Formula
   uses_from_macos "llvm" => :build
   uses_from_macos "pcsc-lite"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
 
     system "cargo", "install", *std_cargo_args
 
@@ -50,8 +58,8 @@ class Sh4d0wup < Formula
     assert_match("ASN1 OID: secp256k1", output)
 
     [
-      formula_opt_lib("openssl@4")/shared_library("libssl"),
-      formula_opt_lib("openssl@4")/shared_library("libcrypto"),
+      dep("openssl").opt_lib/shared_library("libssl"),
+      dep("openssl").opt_lib/shared_library("libcrypto"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"sh4d0wup", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."

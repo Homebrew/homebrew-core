@@ -1,20 +1,22 @@
 class DbmlCli < Formula
   desc "Convert DBML file to SQL and vice versa"
   homepage "https://www.dbml.org/cli/"
-  url "https://registry.npmjs.org/@dbml/cli/-/cli-10.1.1.tgz"
-  sha256 "a7c188851bb7c62e9a0be69a710be7b31c61c35aeed07a3e3d5f75659ad00855"
+  url "https://registry.npmjs.org/@dbml/cli/-/cli-13.1.1.tgz"
+  sha256 "7705cae2e9df7742ab49b3f16c4700dcd901511ae768ae10628f1be888e1557a"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "a389208232134ba9e3a84f1061f75aaf8a69fe2e36dc97d0973cb515a0738f39"
-    sha256 cellar: :any,                 arm64_sequoia: "a389208232134ba9e3a84f1061f75aaf8a69fe2e36dc97d0973cb515a0738f39"
-    sha256 cellar: :any,                 arm64_sonoma:  "a389208232134ba9e3a84f1061f75aaf8a69fe2e36dc97d0973cb515a0738f39"
-    sha256 cellar: :any,                 sonoma:        "70bd7016dc60f4bc9104a2721cf204318c0e15a5c8be90cc6d732f135de76b1b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7488cac965b2261dfe34c67bacfa5a8192f0539700514d14d1cbd76a8907af45"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "86c5499127c749c17f7f3a5c7204898a788ad8f783ab2eab0f2bae914d663e91"
+    manifest_sha256 "aa8815ed5f2259c0b082fc542dbc407eaa996bfef585f516b46831b967d0b4d0"
+    sha256 cellar: :any,                 arm64_golden_gate: "8e875f01d70c92701bff39ae8318dc4a56823a752fbc8ffdb22acab734cb215d"
+    sha256 cellar: :any,                 arm64_tahoe:       "8e875f01d70c92701bff39ae8318dc4a56823a752fbc8ffdb22acab734cb215d"
+    sha256 cellar: :any,                 arm64_sequoia:     "8e875f01d70c92701bff39ae8318dc4a56823a752fbc8ffdb22acab734cb215d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "088a5fbcb9a83bb322d5745ac58c25d61d7531f8639e8be0044623c7f31fde91"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "48207245175bfaeb68475c3f5845d1d50998c3712185e45789c33f3f2361e997"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

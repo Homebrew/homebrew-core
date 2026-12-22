@@ -1,17 +1,19 @@
 class Wiiuse < Formula
   desc "Connect Nintendo Wii Remotes"
   homepage "https://github.com/wiiuse/wiiuse"
-  url "https://github.com/wiiuse/wiiuse/archive/refs/tags/0.15.7.tar.gz"
-  sha256 "d16dbe3b38e3c1dbe3e9a2c5b0a32a801710da2aca66581500ef2b98eba1d8ff"
+  url "https://github.com/wiiuse/wiiuse/archive/refs/tags/0.16.0.tar.gz"
+  sha256 "084e0afe3ecd392a2daf4392e62e171be7bdf404659c1bfee92e914f973be9a5"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "6f849e7e3d6d27d6c42b1bab948d6155863bc01d88b249aadc3c69b1b17277bf"
-    sha256 cellar: :any,                 arm64_sequoia: "a9027f49f43e79bc47b7de50b96aeec1bec4a5afe68650065b3e6eb414c3365f"
-    sha256 cellar: :any,                 arm64_sonoma:  "9be4cbe0cf4d421607f693006860578348018c8d074543b4d102021ec8c19899"
-    sha256 cellar: :any,                 sonoma:        "9f4d0974a2a2443626e74ab1218827defeff80e2d8cae14e3a7e64d7386f20b1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "31d5ce2c575faab8098f0265a1e8fb610ae068445a3d311008e2e9d8e1777da7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "14cd9b83e9f2b799673ebfe3f65c11d5409db0e9af64831d812d3bdcb8374d70"
+    rebuild 1
+    manifest_sha256 "910b9918e1a2aca882b62264b2949168c3b8633eee1042613910871658b4863a"
+    sha256 cellar: :any, arm64_golden_gate: "f7cb495f77d3c10593a9ee7047829389808d9fdb8d279f5f70fd5827ef371941"
+    sha256 cellar: :any, arm64_tahoe:       "fd5a82ce640c286677832fa788bbe784370c41b13425a619e2480873aa205ac1"
+    sha256 cellar: :any, arm64_sequoia:     "b7a924dd8a993b16522c7a871afd957ffa717d9af11ebec54bf17bbd0c2ce046"
+    sha256 cellar: :any, arm64_linux:       "8b18075a1a1ec4935b8d2b644b99261d50ad8ae32d9ff4ef4f5eca970c694922"
+    sha256 cellar: :any, x86_64_linux:      "263628707d76c8a9c98aed1803fcfca64b9ef111fbd152c62d4d0517e50400e5"
   end
 
   depends_on "cmake" => :build
@@ -19,6 +21,8 @@ class Wiiuse < Formula
   on_linux do
     depends_on "bluez"
   end
+
+  deny_network_access!
 
   def install
     args = %w[

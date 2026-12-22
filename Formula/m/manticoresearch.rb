@@ -1,16 +1,31 @@
 class Manticoresearch < Formula
   desc "Open source text search engine"
   homepage "https://manticoresearch.com"
-  url "https://github.com/manticoresoftware/manticoresearch/archive/refs/tags/29.0.2.tar.gz"
-  sha256 "e2d0184acd2583c69ffab76a1b854146cc47f9980afb60679e171c3ebf132e5b"
   license all_of: [
     "GPL-3.0-or-later",
-    "GPL-2.0-only", # wsrep
-    { "GPL-2.0-only" => { with: "x11vnc-openssl-exception" } }, # galera
     { any_of: ["Unlicense", "MIT"] }, # uni-algo (our formula is too new)
   ]
+  revision 2
   version_scheme 1
   head "https://github.com/manticoresoftware/manticoresearch.git", branch: "main"
+
+  stable do
+    url "https://github.com/manticoresoftware/manticoresearch/archive/refs/tags/32.1.3.tar.gz"
+    sha256 "3261be44aea2e8998a20602c2780dca96c1a00780b5115ca7a2535a9e9ed3e9f"
+
+    resource "mcl" do
+      url "https://github.com/manticoresoftware/columnar/archive/12f86b4299dcef1495972838b76931bf46e4426f.tar.gz"
+      version "12f86b4299dcef1495972838b76931bf46e4426f"
+      sha256 "54c4e48e283280eabbe664627bd6d1cb07306e6a8bf3fe9557dc366f1a9213f0"
+
+      livecheck do
+        url "https://api.github.com/repos/manticoresoftware/manticoresearch/contents/mcl?ref=#{LATEST_VERSION}"
+        strategy :json do |json|
+          json["sha"]
+        end
+      end
+    end
+  end
 
   # There can be a notable gap between when a version is tagged and a
   # corresponding release is created, so we check the "latest" release instead
@@ -21,68 +36,69 @@ class Manticoresearch < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "b96d843a5023ed1c3c92d4794b2f21a37f6849549dc1843c7b1cf3c4ea4267fe"
-    sha256 arm64_sequoia: "38dfadcf951b18de50f0de234c1fda400e448037602cb3f830005c3f587fadf2"
-    sha256 arm64_sonoma:  "f699654fd343925286515b3318fb8fabf2983fe9b7031587af8cd236daa3eaec"
-    sha256 sonoma:        "b76b8e6ca791c87cafc355b0386faacea5aea670dda8fc78a80d210821d7a374"
-    sha256 arm64_linux:   "a9f86e38bcdda37fc37949eee1cc2ec7873eb12553a6694bb8f9141102ef3661"
-    sha256 x86_64_linux:  "a746694fdf5b25540b2d62e9536dc07f299c0ac9ddf862a6f580cae7d4e5ec32"
+    manifest_sha256 "3648a2b5978435fa2b06d5e0bb12ee2d0f6e4dc166067ae6b2f651b20ee8b384"
+    sha256 arm64_golden_gate: "bdc090d42a81b144fd14363f2f9edda3bc928a6f8c4c2769f4ae0799ac0212c2"
+    sha256 arm64_tahoe:       "9dc3095fe1217dfa503995b4cac2b38f0cf9c16cb6e5412e41408a64b69b5450"
+    sha256 arm64_sequoia:     "18bec75339184e264f162102143df5c6342b104710aa43f19c428ccf9bd6ba3f"
+    sha256 arm64_linux:       "a2af636f5d34b801012f0df069a0dffbfed6ae0f8634b9da999c050bcef26a8d"
+    sha256 x86_64_linux:      "887c808cc5ea2ae52ea0a9b1a78c8a066c22cb56755afc6ad8297ebe7e1e2252"
   end
 
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
   depends_on "snowball" => :build # for libstemmer.a
 
-  # NOTE: `libpq`, `mariadb-connector-c`, `unixodbc` and `zstd` are dynamically loaded rather than linked
   depends_on "boost"
   depends_on "cctz"
-  depends_on "icu4c@78"
-  depends_on "libpq"
-  depends_on "mariadb-connector-c"
-  depends_on "openssl@3"
+  depends_on "croaring"
+  depends_on "icu4c@79"
+  depends_on "libpq" => :no_linkage
+  depends_on "mariadb-connector-c" => :no_linkage
+  depends_on "openssl@4"
   depends_on "re2"
-  depends_on "unixodbc"
+  depends_on "unixodbc" => :no_linkage
   depends_on "xxhash"
-  depends_on "zstd"
+  depends_on "zstd" => :no_linkage
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
-  uses_from_macos "expat"
+  uses_from_macos "expat" => :no_linkage
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
-  resource "mcl" do
-    url "https://github.com/manticoresoftware/columnar/archive/dbc40aa7a6955ddb33be3b1f777f74576f65a6a6.tar.gz"
-    version "dbc40aa7a6955ddb33be3b1f777f74576f65a6a6"
-    sha256 "8b3edb801951f1e7d1dc4ee7c0b9c3728dbc4626e927b91a745750db60791759"
+  resource "uni-algo" do
+    url "https://github.com/manticoresoftware/uni-algo/archive/refs/tags/v0.7.2.tar.gz"
+    sha256 "4df3a10b6f9f0cc3be98834f09100c822ba3e3be13e9dfd23cf4810ed229633f"
 
     livecheck do
-      url "https://api.github.com/repos/manticoresoftware/manticoresearch/contents/mcl?ref=#{LATEST_VERSION}"
-      strategy :json do |json|
-        json["sha"]
-      end
+      url "https://raw.githubusercontent.com/manticoresoftware/manticoresearch/refs/tags/release-#{LATEST_VERSION}/cmake/GetUniAlgo.cmake"
+      regex(%r{UNIALGO_GITHUB.*?/v?(\d+(?:\.\d+)+)\.t}i)
     end
   end
 
-  # Workarounds for building with Boost 1.89+ and GCC, until fixed upstream:
-  # - galera: disable Boost (Boost.System stub removed in 1.89)
-  #   Issue ref: https://github.com/manticoresoftware/manticoresearch/issues/3673
-  # - searchdbuddy: include Boost.Process v1 environment header
-  #   (`<boost/process.hpp>` now pulls Process v2 where `environment` is a namespace)
-  # - sortergroup: drop redundant `using` that GCC rejects as private
+  # Workaround to support OpenSSL 4 until fixed upstream
   patch :DATA
 
+  allow_network_access! :test
+
   def install
-    resource("mcl").stage buildpath/"mcl"
+    resource("mcl").stage("mcl") if build.stable?
 
-    # Avoid statically linking to boost
+    resource("uni-algo").stage do
+      system "cmake", "-S", ".", "-B", "build", *std_cmake_args(install_prefix: buildpath/"uni-algo")
+      system "cmake", "--build", "build"
+      system "cmake", "--install", "build"
+      ENV.append_path "CMAKE_PREFIX_PATH", buildpath/"uni-algo"
+    end
+
+    # Avoid statically linking to boost and openssl
     inreplace "src/CMakeLists.txt", "set ( Boost_USE_STATIC_LIBS ON )", "set ( Boost_USE_STATIC_LIBS OFF )"
+    inreplace "CMakeLists.txt", "set ( OPENSSL_USE_STATIC_LIBS ON )", "set ( OPENSSL_USE_STATIC_LIBS OFF )"
 
-    ENV["ICU_ROOT"] = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                          .to_formula.opt_prefix.to_s
-    ENV["OPENSSL_ROOT_DIR"] = formula_opt_prefix("openssl@3").to_s
+    ENV["ICU_ROOT"] = dep("icu4c").opt_prefix.to_s
+    ENV["OPENSSL_ROOT_DIR"] = dep("openssl").opt_prefix.to_s
     ENV["PostgreSQL_ROOT"] = formula_opt_prefix("libpq").to_s
 
     args = %W[
@@ -93,10 +109,13 @@ class Manticoresearch < Formula
       -DCMAKE_REQUIRE_FIND_PACKAGE_cctz=ON
       -DCMAKE_REQUIRE_FIND_PACKAGE_nlohmann_json=ON
       -DCMAKE_REQUIRE_FIND_PACKAGE_re2=ON
+      -DCMAKE_REQUIRE_FIND_PACKAGE_roaring=ON
       -DCMAKE_REQUIRE_FIND_PACKAGE_stemmer=ON
       -DCMAKE_REQUIRE_FIND_PACKAGE_xxHash=ON
       -DMYSQL_CONFIG_EXECUTABLE=#{formula_opt_bin("mariadb-connector-c")}/mariadb_config
-      -DRE2_LIBRARY=#{formula_opt_lib("re2")/shared_library("libre2")}
+      -DRE2_LIBRARY=#{formula_opt_lib("re2")}/#{shared_library("libre2")}
+      -DWITH_GALERA=OFF
+      -DWITH_JIEBA=OFF
       -DWITH_ICU_FORCE_STATIC=OFF
       -DWITH_RE2_FORCE_STATIC=OFF
       -DWITH_STEMMER_FORCE_STATIC=OFF
@@ -118,58 +137,58 @@ class Manticoresearch < Formula
   end
 
   test do
+    port = free_port
+    (testpath/"data").mkpath
+    (testpath/"binlog").mkpath
     (testpath/"manticore.conf").write <<~EOS
       searchd {
-        pid_file = searchd.pid
-        binlog_path=#
+        listen = 127.0.0.1:#{port}:http
+        log = #{testpath}/searchd.log
+        pid_file = #{testpath}/searchd.pid
+        data_dir = #{testpath}/data
+        binlog_path = #{testpath}/binlog
       }
     EOS
-    pid = spawn(bin/"searchd")
-  ensure
-    Process.kill(9, pid)
-    Process.wait(pid)
+
+    query = lambda do |sql, retry_connection: false|
+      args = %w[--silent --show-error --fail]
+      # The first `searchd` launch on CI macOS VMs can spend 20s+ in dyld loading its many `abseil` dylibs
+      args += %w[--retry 60 --retry-connrefused --retry-delay 1] if retry_connection
+      system "curl", *args, "--output", testpath/"response.json",
+                     "--data-urlencode", "query=#{sql}", "--data", "mode=raw",
+                     "http://127.0.0.1:#{port}/sql"
+      response = JSON.parse((testpath/"response.json").read).first
+      assert_equal "", response.fetch("error")
+      response
+    end
+
+    with_test_process(bin/"searchd", "--config", testpath/"manticore.conf", "--nodetach") do
+      query.call("SHOW TABLES", retry_connection: true)
+      query.call("CREATE TABLE abi_test(body text, group_id uint)")
+      query.call("INSERT INTO abi_test(id,body,group_id) VALUES" \
+                 "(1,'roaring bitmap test',7),(2,'unrelated document',8)")
+      matches = query.call("SELECT id FROM abi_test WHERE MATCH('bitmap') AND group_id=7")
+      assert_equal [{ "id" => 1 }], matches.fetch("data")
+      assert_empty query.call("SELECT id FROM abi_test WHERE MATCH('bitmap') AND group_id=8").fetch("data")
+    end
   end
 end
 
 __END__
-diff --git a/cmake/galera-imported.cmake.in b/cmake/galera-imported.cmake.in
-index 0ffa9caf1..806c929b4 100644
---- a/cmake/galera-imported.cmake.in
-+++ b/cmake/galera-imported.cmake.in
-@@ -15,9 +15,9 @@ include ( ExternalProject )
- ExternalProject_Add ( galera_populate
- 		URL @GALERA_PLACE@
- 		URL_MD5 @GALERA_SRC_MD5@
--		CMAKE_CACHE_ARGS -DWSREP_PATH:STRING=${wsrep_populate_SOURCE_DIR} -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo -DGALERA_REV:STRING=@GALERA_REV@
-+		CMAKE_CACHE_ARGS -DWSREP_PATH:STRING=${wsrep_populate_SOURCE_DIR} -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo -DGALERA_REV:STRING=@GALERA_REV@ -DWITH_BOOST:BOOL=OFF -DCMAKE_CXX_FLAGS:STRING=-DASIO_DISABLE_BOOST_REGEX=1\ -DBOOST_DATE_TIME_POSIX_TIME_STD_CONFIG=1
- 		BUILD_COMMAND "@CMAKE_COMMAND@" --build . --config RelWithDebInfo
- 		INSTALL_COMMAND "@CMAKE_COMMAND@" --install . --config RelWithDebInfo --prefix "@GALERA_BUILD@"
- 		)
+diff --git a/src/searchdssl.cpp b/src/searchdssl.cpp
+index 5d947f949..7a270d97d 100644
+--- a/src/searchdssl.cpp
++++ b/src/searchdssl.cpp
+@@ -261,9 +261,11 @@ static bool GenerateInMemorySslKeys ( CSphString & sSslCert, CSphString & sSslKe
+ 	X509_set_pubkey ( pCert.get(), pKey.get() );
  
--# file configured from cmake/galera-imported.cmake.in
-\ No newline at end of file
-+# file configured from cmake/galera-imported.cmake.in
-diff --git a/src/searchdbuddy.cpp b/src/searchdbuddy.cpp
-index 39985f6..9c83062 100644
---- a/src/searchdbuddy.cpp
-+++ b/src/searchdbuddy.cpp
-@@ -24,6 +24,7 @@
- #include <boost/process/v1/error.hpp>
- #include <boost/process/v1/handles.hpp>
- #include <boost/process/v1/io.hpp>
-+#include <boost/process/v1/env.hpp>
- #else
- #include <boost/process.hpp>
- #endif
-diff --git a/src/sortergroup.cpp b/src/sortergroup.cpp
-index 13c4feb..d1f91ad 100644
---- a/src/sortergroup.cpp
-+++ b/src/sortergroup.cpp
-@@ -347,7 +347,6 @@ protected:
- 	using BaseGroupSorter_c::AggrSetup;
- 	using BaseGroupSorter_c::AggrUpdate;
- 	using BaseGroupSorter_c::AggrUngroup;
--	using BaseGroupSorter_c::AggrDiscard;
+ 	// subject and issuer name (self-signed)
+-	X509_NAME * pName = X509_get_subject_name ( pCert.get() );
++	X509_NAME * pName = X509_NAME_new();
+ 	X509_NAME_add_entry_by_txt ( pName, "CN", MBSTRING_ASC, (const BYTE *)"ManticoreSoftwareLTD", -1, -1, 0);
++	X509_set_subject_name ( pCert.get(), pName );
+ 	X509_set_issuer_name ( pCert.get(), pName );
++	X509_NAME_free ( pName );
  
- 	using CSphMatchQueueTraits::m_iSize;
- 	using CSphMatchQueueTraits::m_dData;
+ 	// extensions for TLS server certificate
+ 	if ( !AddCertExtension ( pCert.get(), NID_subject_alt_name, "IP:127.0.0.1,DNS:localhost" ) || !AddCertExtension ( pCert.get(), NID_basic_constraints, "critical,CA:FALSE" ) || !AddCertExtension ( pCert.get(), NID_key_usage, "critical,digitalSignature,keyEncipherment" ) )

@@ -12,16 +12,17 @@ class Seexpr < Formula
 
   bottle do
     rebuild 3
-    sha256 cellar: :any,                 arm64_tahoe:   "d4fedca978d91b1a42b576ef1f225c684897945f78293fadee966d41f2217bdf"
-    sha256 cellar: :any,                 arm64_sequoia: "3614da63f916d5bcf3ebfbb5e707891cce153aff309b701a08d689e8c973b50e"
-    sha256 cellar: :any,                 arm64_sonoma:  "889e644f77e922e3afe2ed53c6c111d35fb7837c04509e3a27eba0a9af53ac7c"
-    sha256 cellar: :any,                 sonoma:        "fe743ec07b0822631267242e83c572bbdbceb95dc12b991f0075b68fbba676cf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f486c2cef08b8cc2e96b906608c22d77c4f22a3f302ffb1b31fecfaea85b53ba"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c6c0b48fe9fe1f0239ff16864d3c1b28c5ff683a9d18cedfb27c28ee6c98ba61"
+    manifest_sha256 "a75652719a54184c8ee3c0d33ee525037ea0da342406799e5120a6f8a879095e"
+    sha256 cellar: :any,                 arm64_golden_gate: "7166c674e7a92785780fe531474dc11d83b9686e4739afab93a9a4f0208ec0c1"
+    sha256 cellar: :any,                 arm64_tahoe:       "d4fedca978d91b1a42b576ef1f225c684897945f78293fadee966d41f2217bdf"
+    sha256 cellar: :any,                 arm64_sequoia:     "3614da63f916d5bcf3ebfbb5e707891cce153aff309b701a08d689e8c973b50e"
+    sha256 cellar: :any,                 arm64_sonoma:      "889e644f77e922e3afe2ed53c6c111d35fb7837c04509e3a27eba0a9af53ac7c"
+    sha256 cellar: :any,                 sonoma:            "fe743ec07b0822631267242e83c572bbdbceb95dc12b991f0075b68fbba676cf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f486c2cef08b8cc2e96b906608c22d77c4f22a3f302ffb1b31fecfaea85b53ba"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c6c0b48fe9fe1f0239ff16864d3c1b28c5ff683a9d18cedfb27c28ee6c98ba61"
   end
 
   depends_on "cmake" => :build
-  depends_on "doxygen" => :build
   depends_on "libpng"
 
   uses_from_macos "bison" => :build
@@ -32,21 +33,23 @@ class Seexpr < Formula
     depends_on "mesa-glu"
   end
 
-  def install
-    sse4 = Hardware::CPU.intel? && ((OS.mac? && MacOS.version.requires_sse4?) ||
-                                    (!build.bottle? && Hardware::CPU.sse4?))
+  deny_network_access!
 
-    args = %W[
-      -DUSE_PYTHON=FALSE
-      -DENABLE_LLVM_BACKEND=FALSE
-      -DENABLE_QT5=FALSE
-      -DENABLE_SSE4=#{sse4 ? "ON" : "OFF"}
+  def install
+    args = %w[
+      -DBUILD_DOC=OFF
+      -DENABLE_LLVM_BACKEND=OFF
+      -DENABLE_QT5=OFF
+      -DENABLE_SSE4=OFF
+      -DUSE_PYTHON=OFF
     ]
-    args << "-DCMAKE_INSTALL_RPATH=#{rpath};#{rpath(source: share/"SeExpr2/utils")}" if OS.mac?
+    if OS.mac?
+      utils_rpath = rpath(source: share/"SeExpr2/utils")
+      args << "-DCMAKE_INSTALL_RPATH=#{rpath};#{utils_rpath}"
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
-    system "cmake", "--build", "build", "--target", "doc"
     system "cmake", "--install", "build"
   end
 

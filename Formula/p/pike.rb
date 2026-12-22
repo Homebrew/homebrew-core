@@ -13,12 +13,14 @@ class Pike < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "ce99d1862387995d645b98b72e8704350c594f195ba0bae38e1b5f05aadd0fb0"
-    sha256 arm64_sequoia: "268dff89f0555fb7cdbcaa8e0fc48ff02325d0b174ac540859b540c7a802eb94"
-    sha256 arm64_sonoma:  "baefe332ca33ef1b915c7b34881586b8681279acc47e645126d4629df1212911"
-    sha256 sonoma:        "bf5ba584a6a0c2b013f22b4b13c7d09285503f27a343400c7036001f914b3a02"
-    sha256 arm64_linux:   "416e9e7fb333941f6c8c234a34d3fe9d9359b59525b53c26757ad5b6cdeae59f"
-    sha256 x86_64_linux:  "9f54cedbb927f268a2c63563962ae27533deadf7f00ae636804491f948abca5d"
+    manifest_sha256 "dc39b8c3c6832f8af2276332f5b9ba14d6a5ba97d8613e2dd02249090e0350d7"
+    sha256 arm64_golden_gate: "fb1b6089bd79c2ea9c0822fd970d7d0754da209a0891112ee4f32bd3b305652f"
+    sha256 arm64_tahoe:       "ce99d1862387995d645b98b72e8704350c594f195ba0bae38e1b5f05aadd0fb0"
+    sha256 arm64_sequoia:     "268dff89f0555fb7cdbcaa8e0fc48ff02325d0b174ac540859b540c7a802eb94"
+    sha256 arm64_sonoma:      "baefe332ca33ef1b915c7b34881586b8681279acc47e645126d4629df1212911"
+    sha256 sonoma:            "bf5ba584a6a0c2b013f22b4b13c7d09285503f27a343400c7036001f914b3a02"
+    sha256 arm64_linux:       "416e9e7fb333941f6c8c234a34d3fe9d9359b59525b53c26757ad5b6cdeae59f"
+    sha256 x86_64_linux:      "9f54cedbb927f268a2c63563962ae27533deadf7f00ae636804491f948abca5d"
   end
 
   depends_on "gmp"
@@ -41,6 +43,8 @@ class Pike < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     ENV.append "CFLAGS", "-m64" if !OS.linux? || Hardware::CPU.intel?
     ENV.deparallelize
@@ -48,7 +52,7 @@ class Pike < Formula
     # Use GNU sed on macOS to avoid this build failure:
     # sed: RE error: illegal byte sequence
     # Reported upstream here: https://git.lysator.liu.se/pikelang/pike/-/issues/10082.
-    ENV.prepend_path "PATH", Formula["gnu-sed"].libexec/"gnubin" if OS.mac?
+    ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
 
     # clang: error: unsupported option '-mrdrnd' for target 'arm64-apple-darwin25.0.0'
     ENV["pike_cv_option_opt_rdrnd"] = "no" if Hardware::CPU.arm?

@@ -1,25 +1,27 @@
 class MupdfTools < Formula
   desc "Lightweight PDF and XPS viewer"
   homepage "https://mupdf.com/"
-  url "https://mupdf.com/downloads/archive/mupdf-1.28.3-source.tar.gz"
-  sha256 "37c3209dc0e06fa4f3781ed44839ad933a9e6143eb4731f99e069204715bcef2"
+  url "https://mupdf.com/downloads/archive/mupdf-1.28.7-source.tar.gz"
+  sha256 "4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea"
   license "AGPL-3.0-or-later"
-  head "git://git.ghostscript.com/mupdf.git", branch: "master"
+  head "https://github.com/ArtifexSoftware/mupdf.git", branch: "master"
 
   livecheck do
     formula "mupdf"
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0c83f81e058928fae31807319f2a28580ea43eccfb303bf0aa2b4caf836da37f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a585805bbd33563c3b95886e4beccb817e45a554ff353d5ae721ca93c74d69b6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "42d1dd33c832b15a56f414ddc508b4821f93a8111b73f0c8e1ea4b9c1821013d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cfc51e17e4d46ef79369c43d6a30b99322b61e7a8bad07d8b932dd5830e860c0"
-    sha256 cellar: :any,                 arm64_linux:   "9dcaa51f5aeb5e41d6e045fd16c9b47a725820eff6eb06cfc4c91330b4c079fd"
-    sha256 cellar: :any,                 x86_64_linux:  "6324c4a03108274a79d97d88a2bb0f103adc51f1dddd0648250472f225d6df15"
+    manifest_sha256 "d3ce136a7e350d8562036e70309afee7adac23752f83e7973dcbed268b59657e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "96da09b3643b53233668daa4ade4a154646b3d418d6427271ad2a320ebc957cf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a58675e3f283561368170a32214ccf6b26964406c54444800f87a33370e8d7c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4283c8747b7caa0d2329be912adad2b25777b468caa1d966ceab14dc86f8c5fb"
+    sha256 cellar: :any,                 arm64_linux:       "45e1ab12afcf438cd8503bcbf4bdc9cd2950db7b8356a50286a7110f1a7bc6c4"
+    sha256 cellar: :any,                 x86_64_linux:      "9a7efcb3d6f3bdb529fc25593972f67dadf623a6f0515c48158d7d6953ca5e8d"
   end
 
   conflicts_with "mupdf", because: "mupdf and mupdf-tools install the same binaries"
+
+  deny_network_access!
 
   def install
     system "make", "install",

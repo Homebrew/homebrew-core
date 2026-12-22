@@ -16,12 +16,14 @@ class Wv2 < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "d264df90b7b45b15d1aafa19c346cad1fa08f825411fcb219bd42250be96930b"
-    sha256 cellar: :any,                 arm64_sequoia: "af5f8163837dec3fe37596271172275a69a09029bccaf811776ecf8140b705dc"
-    sha256 cellar: :any,                 arm64_sonoma:  "b39554aadf87fc57071d72c9f41836ff4a923cf6a9b2b0f0808f4585643a2ec0"
-    sha256 cellar: :any,                 sonoma:        "88912743304f2a42ecc6d32a1a893596105f379c7c7bb29693c5c1d1beffe368"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9dff4c442ccddd4106cf37b90df3919361f2e452bc0e1092187bd10c8f1de42f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3f0ec2558210fb1e81614db1a25319a8bdc6ff2dd3d91dc775bfc1636b462cfe"
+    manifest_sha256 "0d452231b5ba8e7768af593ab7ca780ce004c1840608a3a4e9ca04f715d0d4ef"
+    sha256 cellar: :any,                 arm64_golden_gate: "f3e25493d339a18ad98ad9a3261880a8a48616008d8edc21319fc35c8acffcbd"
+    sha256 cellar: :any,                 arm64_tahoe:       "d264df90b7b45b15d1aafa19c346cad1fa08f825411fcb219bd42250be96930b"
+    sha256 cellar: :any,                 arm64_sequoia:     "af5f8163837dec3fe37596271172275a69a09029bccaf811776ecf8140b705dc"
+    sha256 cellar: :any,                 arm64_sonoma:      "b39554aadf87fc57071d72c9f41836ff4a923cf6a9b2b0f0808f4585643a2ec0"
+    sha256 cellar: :any,                 sonoma:            "88912743304f2a42ecc6d32a1a893596105f379c7c7bb29693c5c1d1beffe368"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9dff4c442ccddd4106cf37b90df3919361f2e452bc0e1092187bd10c8f1de42f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3f0ec2558210fb1e81614db1a25319a8bdc6ff2dd3d91dc775bfc1636b462cfe"
   end
 
   depends_on "cmake" => :build
@@ -34,21 +36,17 @@ class Wv2 < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Temporary test resource for bottles built before testole.doc was added.
-  resource "testole.doc" do
-    url "https://sourceforge.net/p/wvware/svn/2/tree/wv2-trunk/tests/testole.doc?format=raw"
-    sha256 "fd3a5e28d96655fa320c3118f5ccdc6435034513779b1f59f88e8d8892e78954"
-  end
-
   # Remove .la file creation logic it does not work with CMake 4, and .la files
   # are cleaned up post-build.
   patch :DATA
+
+  deny_network_access!
 
   def install
     ENV.append "LDFLAGS", "-lgobject-2.0" # work around broken detection
     ENV.append "LDFLAGS", "-liconv" if OS.mac?
     # Help libgsf find its libxml2 dependency. It is not directly used by wv2
-    ENV.append "CXXFLAGS", "-I#{Formula["libxml2"].include}/libxml2" unless OS.mac?
+    ENV.append "CXXFLAGS", "-I#{formula_opt_include("libxml2")}/libxml2" unless OS.mac?
 
     # Workaround to build with CMake 4
     args = %w[-DCMAKE_POLICY_VERSION_MINIMUM=3.5]
@@ -59,7 +57,7 @@ class Wv2 < Formula
   end
 
   test do
-    testpath.install resource("testole.doc")
+    cp pkgshare/"test/testole.doc", testpath
 
     (testpath/"test.cpp").write <<~CPP
       #include <cstdlib>

@@ -6,29 +6,30 @@ class Parliament < Formula
   url "https://files.pythonhosted.org/packages/a6/12/92bbf5db0eac6d901ccca51f001b64a4a57f8b06d7189147cd3c9ee570ce/parliament-1.6.4.tar.gz"
   sha256 "ea6b930de2afd2f1591d5624b56b8c9361e746c76ce50a9586cab209054dfa4c"
   license "BSD-3-Clause"
-  revision 4
+  revision 5
   head "https://github.com/duo-labs/parliament.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "8a32fbc0d772491172bc792519e772f17254dee56a9bf10f879a8fb33374e70f"
-    sha256 cellar: :any,                 arm64_sequoia: "72f87a3f3696e9056981ae3543f257e48f37398daacd513457bd8eac025d77c2"
-    sha256 cellar: :any,                 arm64_sonoma:  "e5bb1e63e1d30c97ef683c7cb7620caa13bf8f337ddb69eea77938b56e69a447"
-    sha256 cellar: :any,                 sonoma:        "0244eeeb1d30bd936423fcc48dc3d6cfb35e4e8ab5a38570a91cd034b519f963"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3e8f093814c8483ebb6683a36cfe76e12ce125211533f96d3cd10910590c4181"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6dd3a6866499f4272d07c91b9000135d63e514e9d8b42a540c6630f3a4ed2367"
+    rebuild 1
+    manifest_sha256 "755756e106a5e4f4748a961ce065be8d0cba7147d36dfc16bd6ae281f37d8d4d"
+    sha256 cellar: :any, arm64_golden_gate: "f39845987b80f583d51223490907646a76382feb787e8be05153ce295c6d5f5b"
+    sha256 cellar: :any, arm64_tahoe:       "9e880878226940d4391c8fa490e9ac0aa62015eca8b265f7a865b221348f965a"
+    sha256 cellar: :any, arm64_sequoia:     "4ad6aec97846a442b667a0c62ac71bc81d23d4be0ce4693925fc8dc45c5b0578"
+    sha256 cellar: :any, arm64_linux:       "4b3b122a3273b4135dbecd3ff79bcc8763e29520d0a57d9f07538cedbbfd6f80"
+    sha256 cellar: :any, x86_64_linux:      "3f4b4db54f9b5335a3d51f8e76803bffae3c3da4e7c098d51f1e7f06d666ee8d"
   end
 
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/0a/37/78c630d1308964aa9abf44951d9c4df776546ff37251ec2434944e205c4e/boto3-1.43.6.tar.gz"
-    sha256 "e6315effaf12b890b99956e6f8e2c3000a3f64e4ee91943cec3895ce9a836afb"
+    url "https://files.pythonhosted.org/packages/59/d3/fa092ae1c109100d0c5c14c69a316cd6d53c05fb57183fa77b1fcdef86ce/boto3-1.43.111.tar.gz"
+    sha256 "5ae342a16c848909cd42d4be404f69d9082e5705460198d4d3327eca5f6cddcb"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/79/a7/23d0f5028011455096a1eeac0ddf3cbe147b3e855e127342f8202552194d/botocore-1.43.6.tar.gz"
-    sha256 "b1e395b347356860398da42e61c808cf1e34b6fa7180cf2b9d87d986e1a06ba0"
+    url "https://files.pythonhosted.org/packages/6c/43/257e97270ddd6833fd54b11e544a09b441b02f8c731bdeb29b90479be565/botocore-1.43.111.tar.gz"
+    sha256 "44d5e80962ac6cb9e85af72667b77c9586451e3328ab0ce33195380767e213d8"
   end
 
   resource "jmespath" do
@@ -57,8 +58,8 @@ class Parliament < Formula
   end
 
   resource "s3transfer" do
-    url "https://files.pythonhosted.org/packages/9b/ec/7c692cde9125b77e84b307354d4fb705f98b8ccad59a036d5957ca75bfc3/s3transfer-0.17.0.tar.gz"
-    sha256 "9edeb6d1c3c2f89d6050348548834ad8289610d886e5bf7b7207728bd43ce33a"
+    url "https://files.pythonhosted.org/packages/76/43/35e4d8aa320bffe8287fe8f65f578fa2d2db0a64212f0e710dce58267854/s3transfer-0.19.2.tar.gz"
+    sha256 "ba0309fd86be3c27dbf78cdd813c13c5e1df16e5874b99d2535ebbdfb9892993"
   end
 
   resource "six" do
@@ -67,12 +68,14 @@ class Parliament < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
   # Replace `pkg_resources` for Python 3.12+: https://github.com/duo-labs/parliament/pull/258
   patch :DATA
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

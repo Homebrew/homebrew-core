@@ -1,17 +1,24 @@
 class Rootlesskit < Formula
   desc "Linux-native \"fake root\" for implementing rootless containers"
   homepage "https://github.com/rootless-containers/rootlesskit"
-  url "https://github.com/rootless-containers/rootlesskit/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "71213cea8077681cb4c1894929b99942c11c525d09bd90f6246b5d3343ff1648"
+  url "https://github.com/rootless-containers/rootlesskit/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "e6b4c1254b9c7f22fbf81a2ee824b67ba06bd0fef5f1b238f684d6532ba0ee45"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "339fdbcea8681640c6a8f84b63a0e7253cfde334f4e1d07f057293a696cd0c87"
-    sha256 cellar: :any,                 x86_64_linux: "89af051915253db2a4206290f2602b26877d478a9eab136f4697a4c3e05fb8c6"
+    manifest_sha256 "bd40098c1dbdb02bbf7c08a51bb4a18c37363b49304a3975aa12ffb72827e1a0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "af5073620e44e0dd083ed6b23d8dcb6d4fc1a6a6c1960b6950d2831dabb0d093"
+    sha256 cellar: :any,                 x86_64_linux: "d28f02510402b09f86bb3f9fa6f2991c953b4e78f6dd8735ac3d26f1411d47f7"
   end
 
   depends_on "go" => :build
   depends_on :linux
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/rootlesskit"

@@ -1,21 +1,27 @@
 class McpPublisher < Formula
   desc "Publisher CLI tool for the Official Model Context Protocol (MCP) Registry"
   homepage "https://github.com/modelcontextprotocol/registry"
-  url "https://github.com/modelcontextprotocol/registry/archive/refs/tags/v1.8.1.tar.gz"
-  sha256 "e9de5b2fb214a2a7f4da80d4a795d20b5918ca819c441c10b8e3aa109617f004"
+  url "https://github.com/modelcontextprotocol/registry/archive/refs/tags/v1.8.41.tar.gz"
+  sha256 "9d63bd90fb9b53b2d55c96877571556c4f6579ce389238c9c2e261d1e57db3ca"
   license "MIT"
   head "https://github.com/modelcontextprotocol/registry.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1ab02af45e7054a0104ab6fdfdc682b685aa94c873d3c18e91d9dc561d068c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c1ab02af45e7054a0104ab6fdfdc682b685aa94c873d3c18e91d9dc561d068c6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c1ab02af45e7054a0104ab6fdfdc682b685aa94c873d3c18e91d9dc561d068c6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4951d39d8d9476e78206616b639216ab1a5a029357d0b96cb1a784ce0c3efaa2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0306032369607e8ef425fd5461b2e1fae0b8c5151485eaab6844045bf18f81c0"
-    sha256 cellar: :any,                 x86_64_linux:  "ec4115143e7155829f3f8cfea82db317c21b73238c8852234b59a14df7b6e3a1"
+    manifest_sha256 "651a2b9535a4037fbfe8ba8555f291cadfc425e35d0a0af0865c1421477bb509"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "441670aab6ca05da7ad2318c6a62a6a902fcdec5d12d3f8df5745c3e68857846"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "441670aab6ca05da7ad2318c6a62a6a902fcdec5d12d3f8df5745c3e68857846"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "441670aab6ca05da7ad2318c6a62a6a902fcdec5d12d3f8df5745c3e68857846"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "499f2969e6d2fd47fca1fc8217c5bc5e39b2bf27ffad6136b30dd5d2ead0033d"
+    sha256 cellar: :any,                 x86_64_linux:      "63d1958b0431e114fcfa00f896f00debf0127299e7c5d1625497f1b7bc730db7"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.Version=#{version} -X main.GitCommit=#{tap.user} -X main.BuildTime=#{time.iso8601}"

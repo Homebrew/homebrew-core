@@ -1,21 +1,24 @@
 class AwsCSdkutils < Formula
   desc "C99 library implementing AWS SDK specific utilities"
   homepage "https://github.com/awslabs/aws-c-sdkutils"
-  url "https://github.com/awslabs/aws-c-sdkutils/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "ddf9d09ba137ad0697afe1c09f5d778d6b2f1aadb277dffd231ff615ae34bc82"
+  url "https://github.com/awslabs/aws-c-sdkutils/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "c74ce4e19304051d961255fdeb3cd431cfc81896c608a22f94c2321b5a19d6ba"
   license "Apache-2.0"
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d8c8dd2adee020199b6e165b41eb5b5e15ce98eedf402aed6f33878b4a8fced7"
-    sha256 cellar: :any, arm64_sequoia: "03bf903dcfb4c442dfa6d4c6d33fe6f65198ab0397d88386a70fdbdb5bbbc3e2"
-    sha256 cellar: :any, arm64_sonoma:  "4c1fac854ae9970781e1ec73c963e8ad0255dd8999283f8a262706aceed2da3c"
-    sha256 cellar: :any, arm64_linux:   "a8cfc7f6908f0a4e8c697205b417bed5862608f96ef7dd1e8f2a28d96c24c655"
-    sha256 cellar: :any, x86_64_linux:  "0cc97e4c629fcfde41f8dcf3112cd18e41c2114717ed30dafb3bde5cb8ae3f9b"
+    manifest_sha256 "3df3c03355bf7ff2da8973c02de735915d7a9639460fa2ff6b7e8c1d58a7690d"
+    sha256 cellar: :any, arm64_golden_gate: "5756276d411ed024984ee7bb45e373d7b4824704eced8b16f06d3108090a0532"
+    sha256 cellar: :any, arm64_tahoe:       "ea064e55171cfa96038657274b54d2794a771939039645817fd514793a0d313e"
+    sha256 cellar: :any, arm64_sequoia:     "8a2edf42ddfe0402d5c7fc9f905b0bf322c8702f8646746b4d9aaafbac3da1b0"
+    sha256 cellar: :any, arm64_linux:       "ca20b692fe49a7e38049d6e6a20e571f88e6ae158ec8274358b49ae91110908f"
+    sha256 cellar: :any, x86_64_linux:      "2837b0147c9f6f70f2927e721163f8bee7103396eeb95b8587431f7874981f0f"
   end
 
   depends_on "cmake" => :build
   depends_on "aws-c-common"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args

@@ -13,10 +13,13 @@ class Fizsh < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "beb2387f18c4be4398447af0da675e0291b8a5f78ea5914aaea8bf8fff657f69"
     sha256 cellar: :any_skip_relocation, all: "f893871f51a8542bbc01321935e948a6753e4eb5865885307dbdeed9882e7192"
   end
 
   depends_on "zsh"
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-debug",

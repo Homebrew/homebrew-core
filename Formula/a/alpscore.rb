@@ -1,17 +1,17 @@
 class Alpscore < Formula
   desc "Applications and libraries for physics simulations"
   homepage "https://alpscore.org"
-  url "https://github.com/ALPSCore/ALPSCore/archive/refs/tags/v2.3.3.tar.gz"
-  sha256 "2ed251001fbf1889aef8cf01ee80f87e95e25edb3d6b561d053ec4ddbd27d6b2"
+  url "https://github.com/ALPSCore/ALPSCore/archive/refs/tags/v2.3.4.tar.gz"
+  sha256 "f58942a6352fa421a30365cfda13c3761119891fdf7f7fdfae8fa37853322656"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "16b003e1fcfc63f47e2217207533f1405444f36f6b369ffb3b6a87797d2299cc"
-    sha256 cellar: :any,                 arm64_sequoia: "d508dd93dcb9b30108f016c3bde1e489a068ffd973c4ec1b8d9533a8a46404ca"
-    sha256 cellar: :any,                 arm64_sonoma:  "19cf64b22d44d1ccdfe0191d7bfb4cc3612099a6dc4dd3d097c289ddba5265c9"
-    sha256 cellar: :any,                 sonoma:        "4eebc3f7b25ef31e92e780d7f2d1ecbb9042ede6babf538a26b69605492439bc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "05f2a3395aa08f324c86a989a576c4befecee594adf30429b8b43c541002c81a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e27347e7bd388ee1d21bdde50c1d0311141caabcbd7e9900fe8cca5fa09a7ef2"
+    manifest_sha256 "a6bf8e16724a450d8a38c5cf5304667ae5a9b5a99dcda09db1c37ed581df7af0"
+    sha256 cellar: :any, arm64_golden_gate: "0c54bc0c64c22f3b00bff54d86f79f460882f72efe57568f775ff37ecad1e39c"
+    sha256 cellar: :any, arm64_tahoe:       "dc5d881f51c39ed8ea6b158ba017130e2f4e1383f25c74e156ab2e008a5c310d"
+    sha256 cellar: :any, arm64_sequoia:     "23f613335b2de32002383f117db063156401b3bec772794de426709d92592cc6"
+    sha256 cellar: :any, arm64_linux:       "51cbae65d9ab5b5be206a1d7bce0091fe881815d4d58ca4a87ee743527c23bbb"
+    sha256 cellar: :any, x86_64_linux:      "fa67d201477ab00c8307d9bde3c7c822bea92a9e4e6c88087259ba40258c74c4"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -19,6 +19,8 @@ class Alpscore < Formula
   depends_on "eigen" => :no_linkage
   depends_on "hdf5"
   depends_on "open-mpi"
+
+  deny_network_access!
 
   def install
     args = %W[

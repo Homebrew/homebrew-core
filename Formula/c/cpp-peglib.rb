@@ -1,20 +1,22 @@
 class CppPeglib < Formula
   desc "Header-only PEG (Parsing Expression Grammars) library for C++"
   homepage "https://yhirose.github.io/cpp-peglib/"
-  url "https://github.com/yhirose/cpp-peglib/archive/refs/tags/v1.17.0.tar.gz"
-  sha256 "48145b73d080d4cad950ca6f89d5ccd3373ba4017ab488733f532a0d74afc67a"
+  url "https://github.com/yhirose/cpp-peglib/archive/refs/tags/v1.31.0.tar.gz"
+  sha256 "78cf9fc9110af3775c967592f5269563e6f8ee21024eb3d81a572bc0866fcb91"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1b131c3478dcb4caef29b9dc686837d8165e168d321899888f07e77388014eae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "27dffb52a0bb338e8230697010f53c5e9a76510bde26e7aaedb664852f642b8b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "02a589a388bcd684345b64a8325da2817c402f7fc6c87f97cc6ee9c2576df552"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d312e62949f03de8888de76bb027d7609b0bef6964808b6ed83f87f3345b8f84"
-    sha256 cellar: :any,                 arm64_linux:   "c83d2cf505df4a8ec79b18da5774d4a7006bf00238942e117f4231111c5508af"
-    sha256 cellar: :any,                 x86_64_linux:  "6b469f1026b5911dc6c9c8521494bca86b2e14bad7720ab5fe251dd980504c69"
+    manifest_sha256 "00abd35ab958ef0d39f358515fffa63717ef2422536c2d813464fd548f23b486"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4b458d4471bddbab8797ff8bc628a0e366c1597ef68d8f9a51959f52b12fbff2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ce0dc0b0b72b00b317fb7db2f0ae4521c045f6cfd081a75defe87a70390526f2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea4e4572d1b7ece429d2bc620dd62b66b889ec0df10eeab5a56f97fd0032ce7e"
+    sha256 cellar: :any,                 arm64_linux:       "341272153d639ca4f576063c30af7b418d8806cb1ae2a188a0ad580b48e3e461"
+    sha256 cellar: :any,                 x86_64_linux:      "bc0e8f9a24a6bd27bc50fbf8c1a5e066d235e5c7c8d3c4c553ef9fc3e6cf5e30"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[

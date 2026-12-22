@@ -1,8 +1,8 @@
 class Ghostscript < Formula
   desc "Interpreter for PostScript and PDF"
   homepage "https://www.ghostscript.com/"
-  url "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10071/ghostpdl-10.07.1.tar.xz"
-  sha256 "56f6a82907c3a73bba95de1319e029adf16477e34df2dea180d390e71e7c4053"
+  url "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostpdl-10.08.1.tar.xz"
+  sha256 "907c16d16b29ffcc4932dc92ce11b4e792e1ff69ae492d7a1b4f86c46f7d6eb7"
   license "AGPL-3.0-or-later"
   compatibility_version 1
 
@@ -20,12 +20,12 @@ class Ghostscript < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 arm64_tahoe:   "6a3f21338c5e00b6d99930d96bdd12c9884147d033ae03f0ba3f3ae9d3f5ed06"
-    sha256 arm64_sequoia: "9011189c67f9727d4ada8f29201d320d0b0fb478dbc56449a1cbf4d44fa1aa2c"
-    sha256 arm64_sonoma:  "bbfa666526be13321a6ad2dfb557661b318c085ac12df041f10501486179406e"
-    sha256 sonoma:        "44e942ac04a6dd9f856f989483c86b372e8b86aac831acba7fc8b754292bc3e3"
-    sha256 arm64_linux:   "7c27cf6a1db4ccbaf969f57d15af41a18b5547424b1c9e3683ea320a0d69c241"
-    sha256 x86_64_linux:  "82acdc247c1252a412cb239f5de814e6bc4b8f6cfff4050b64716b0244d55bdb"
+    manifest_sha256 "0d6c4a4308279e75c953f32ecadb13d45e03ac4d19712648004e4ee02087600d"
+    sha256 arm64_golden_gate: "29373baa35ee45df8ece92966fce9ec9080182e190042672cd11cae818e95eee"
+    sha256 arm64_tahoe:       "a93c9a32e0bcc96efd98a04a668cb514f935ae372cbdc965b4d5e8f1a3016674"
+    sha256 arm64_sequoia:     "64aa195ae88cb186a9a3afb5cb2c8afa56cca2115c55c6d7e2624700cca74723"
+    sha256 arm64_linux:       "65169c14d6f3fd4467dd988566cfa2fa5dc1e07b305e3f43961fa15797142b90"
+    sha256 x86_64_linux:      "0bb2ff864f28840a92fe6f37a15bee0f22182b73823a7f138ffc665b69629f80"
   end
 
   head do
@@ -64,6 +64,8 @@ class Ghostscript < Formula
     url "https://downloads.sourceforge.net/project/gs-fonts/gs-fonts/8.11%20%28base%2035%2C%20GPL%29/ghostscript-fonts-std-8.11.tar.gz"
     sha256 "0eb6f356119f2e49b2563210852e17f57f9dcc5755f350a69a46a0d641a0c401"
   end
+
+  deny_network_access!
 
   def install
     # Delete local vendored sources so build uses system dependencies

@@ -1,10 +1,11 @@
 class OpensslAT4 < Formula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-4.0.2/openssl-4.0.2.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/openssl-4.0.2.tar.gz"
-  sha256 "736b467530f916737b7031310ccb21d8218c6229e61e8e160cd1d3458cd543a8"
+  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/openssl-4.1.1.tar.gz"
+  sha256 "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
   license "Apache-2.0"
+  compatibility_version 1
 
   livecheck do
     url "https://openssl-library.org/source/"
@@ -12,19 +13,22 @@ class OpensslAT4 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2742943fdd8150e103c39a9aeed12e43f02fa000376325e7bf9777223e01d45a"
-    sha256 arm64_sequoia: "8179e41f918b17d5abb711cc4a82d7f3fd5e24ac754570b476fb4f10097934df"
-    sha256 arm64_sonoma:  "e64521a48ded0b9d6609944973314da009329d47516d85ba25c27ba7c60f172a"
-    sha256 sonoma:        "f4c03c28ad367d82fcb6df1bb14e0c5067ecfb4ff88a93cf22cd5d25ac856e47"
-    sha256 arm64_linux:   "e6bbb81518fc93b7c838dbd8ad7250542b6451c547bfa4f74b963c765bbcf40a"
-    sha256 x86_64_linux:  "a6c90e1d28e9162beda1bd23fbeb60f2b36196d89217092867e929f45aa76277"
+    manifest_sha256 "b39ed6f3f12ff5409166e7017af0dd8838991d4eb8475117f68dddafbb831a90"
+    sha256 arm64_golden_gate: "a7fa87b8faa4ae940da7f0f02121d5f6fbfe9927902ee34b74b89b370ac06d33"
+    sha256 arm64_tahoe:       "6d57611572fb35a691f9ed59e1b1c40901e5db16b7db2d644b69803583444959"
+    sha256 arm64_sequoia:     "5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9"
+    sha256 arm64_linux:       "3c7d975bf24ad25e0f32ff19b69db43b9bd7775a9f0a789bb76cd3b4a5298335"
+    sha256 x86_64_linux:      "e4271cca849843056792ca62d185f255dd26b855ba7980b6be2c5bc183964b63"
   end
-
-  keg_only :versioned_formula
 
   depends_on "ca-certificates" => :no_linkage
 
   uses_from_macos "perl" => :build
+
+  link_overwrite "bin/openssl", "include/openssl/*", "share/man/man*/*ssl.gz"
+  link_overwrite "lib/libcrypto*", "lib/libssl*", "lib/ossl-modules/legacy.*"
+  link_overwrite "lib/cmake/OpenSSL/OpenSSLConfig.cmake", "lib/cmake/OpenSSL/OpenSSLConfigVersion.cmake"
+  link_overwrite "lib/pkgconfig/libcrypto.pc", "lib/pkgconfig/libssl.pc", "lib/pkgconfig/openssl.pc"
 
   # Tests require an internet connection
   allow_network_access! :build
@@ -40,7 +44,7 @@ class OpensslAT4 < Formula
     if OS.mac?
       arch_args += %W[darwin64-#{Hardware::CPU.arch}-cc enable-ec_nistp_64_gcc_128]
     elsif Hardware::CPU.intel?
-      arch_args << (Hardware::CPU.is_64_bit? ? "linux-x86_64" : "linux-elf")
+      arch_args << "linux-x86_64"
     elsif Hardware::CPU.arm?
       arch_args << (Hardware::CPU.is_64_bit? ? "linux-aarch64" : "linux-armv4")
     end
@@ -50,6 +54,18 @@ class OpensslAT4 < Formula
     system "make"
     system "make", "install", "MANDIR=#{man}", "MANSUFFIX=ssl"
     system "make", "HARNESS_JOBS=#{ENV.make_jobs}", "test" if build.bottle?
+
+    # Remove HTML copies of manpages
+    rm_r(share/"doc/openssl/html")
+
+    # Compress manpages to reduce installation size
+    # TODO: brew should compress manpages by default similar to Arch, Debian and Fedora
+    symlinks, manpages = man.glob("man*/*ssl").select(&:file?).partition(&:symlink?)
+    Utils::Gzip.compress(*manpages)
+    symlinks.each do |symlink|
+      ln_s "#{symlink.readlink}.gz", "#{symlink}.gz"
+      rm(symlink)
+    end
 
     # Prevent `brew` from pruning the `certs` and `private` directories.
     touch %w[certs private].map { |subdir| pkgetc/subdir/".keepme" }
@@ -61,11 +77,11 @@ class OpensslAT4 < Formula
 
   def caveats
     <<~EOS
-      To add additional certificates, place .pem files in
+      To add additional certificates, place .pem, .crt, .cer, or .crl files in
         #{pkgetc}/certs
 
       and run
-        #{opt_bin}/c_rehash
+        #{bin}/openssl rehash #{pkgetc}/certs
     EOS
   end
 

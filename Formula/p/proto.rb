@@ -1,8 +1,8 @@
 class Proto < Formula
   desc "Pluggable multi-language version manager"
   homepage "https://moonrepo.dev/proto"
-  url "https://github.com/moonrepo/proto/archive/refs/tags/v0.62.0.tar.gz"
-  sha256 "436b1e11518e452ba0e6109f620cc574a143bb7e564c68636bc4213e3fc4fd6d"
+  url "https://github.com/moonrepo/proto/archive/refs/tags/v0.65.1.tar.gz"
+  sha256 "72627f73478b48d003f796e957d0022ac6e1f14b7a3df74cbd03d3a145265dd0"
   license "MIT"
   head "https://github.com/moonrepo/proto.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Proto < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2a87b3a8affa476f796eb4decfd2e4d855f4a42cff1232655312a5f6dd9b9408"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3eb14c4e8f8105e4a16becc577cca22876cfe10c3e49700c780a83b9049cd5b8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "92e3ebf615167dd7289601382780d27df0bd2b9bc63f81a13e9002d1ce92d3c8"
-    sha256 cellar: :any,                 arm64_linux:   "f8be87a9a736958b72e3f0098335b1976f47bb5bc9cf19d4d6e16365340cded2"
-    sha256 cellar: :any,                 x86_64_linux:  "68a6350732fa16b838ae62c95d323604e84d871e611e1984ceb639558ca74b14"
+    manifest_sha256 "4ead7bc0bd84e46fdba999fac5c3b39c45f4aff9fce9743b35d9bb328e1ac1cb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33a345e667dcd63f1f4d198f37678f7353697e9b69366e26f3133eb4c3e112af"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d113e6d338bfd3afee365f2fa81d23b9d53f7b64a9f73c83da3045e6cb58bd6a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "406af6bd04bb3e9995376cc32cf46086fc4a4eca1cbe296eeae24bec668f9bc0"
+    sha256 cellar: :any,                 arm64_linux:       "ba0b379aef507fadea85d6ce09286b171184d7d9305737d14ff44b55c16bf2aa"
+    sha256 cellar: :any,                 x86_64_linux:      "a1da2e6bf1f2a5749901233a32404e42666ae0c54cacd18736d65bc9922a4416"
   end
 
   depends_on "pkgconf" => :build
@@ -29,8 +30,14 @@ class Proto < Formula
     depends_on "xz"
   end
 
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
     system "cargo", "install", *std_cargo_args(path: "crates/cli")
     generate_completions_from_executable(bin/"proto", "completions", "--shell")
 

@@ -1,21 +1,23 @@
 class GitCodereview < Formula
   desc "Tool for working with Gerrit code reviews"
   homepage "https://pkg.go.dev/golang.org/x/review/git-codereview"
-  url "https://github.com/golang/review/archive/refs/tags/v1.20.0.tar.gz"
-  sha256 "0361d7c03b773b64f03650948dec1643f0a755b77445e16b849f7bda290ba4e0"
+  url "https://github.com/golang/review/archive/refs/tags/v1.22.0.tar.gz"
+  sha256 "ecf3d44f0a294a7e8d5e9a4203e67a1a2348380cd84d8f502aa1c436983a5e8d"
   license "BSD-3-Clause"
   head "https://github.com/golang/review.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "09214c67d66964c8787f72428575c013f80397af8911dad3bae9449ba441f7ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "09214c67d66964c8787f72428575c013f80397af8911dad3bae9449ba441f7ad"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "09214c67d66964c8787f72428575c013f80397af8911dad3bae9449ba441f7ad"
-    sha256 cellar: :any_skip_relocation, sonoma:        "74b3ca7ff54882aa48cacc8135d6a974f37ee3573ca8b561f6bb653e93324e1e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ba8d551b9f797f5b5abb72fb92ae09defab2b7527436ece64b44b03188b56036"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "32af71f2dc750607410e5aec7f8c3eca9555de6cf3d8b9a1dc9bfb08c1573eb1"
+    manifest_sha256 "02456cfb7d743101922b29abf9652486543cf8bae2362a8762a3c0ba8b18970c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9970d6217d9a118fddeebd03fa289fca4f48c72f5f53517e6c4211b275e883b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9970d6217d9a118fddeebd03fa289fca4f48c72f5f53517e6c4211b275e883b6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9970d6217d9a118fddeebd03fa289fca4f48c72f5f53517e6c4211b275e883b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dd705af4782ed68ea517fedee82d085ac039efb8d7cd3e512813650bd07e822d"
+    sha256 cellar: :any,                 x86_64_linux:      "950cb6bcd81e9833622220840710835f5594959c8a8e555e07f7be29732c613d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     system "go", "build", *std_go_args, "./git-codereview"

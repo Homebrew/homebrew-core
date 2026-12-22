@@ -8,12 +8,14 @@ class ClickhouseCpp < Formula
   head "https://github.com/ClickHouse/clickhouse-cpp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cc59c8e3812ac0243f69277819fb097c4b94edff75ec71eaf442d4fd08b87566"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca145c9c1ae7a243e04cf0a778f4584c4bd94670856caf81a8cbaa1b12b1b19d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d5137ef34624dc1d60aab6785255f463573817185a5f8c7ddbd522759bf482d2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f317b491cfea5a75a3b80ae807030bd39d9de290137567ff124f67f6d685abe4"
-    sha256 cellar: :any,                 arm64_linux:   "7aad58121084d70034101aebbb4dc4ea48849d9bb00dc8cfead4f09ae6c15066"
-    sha256 cellar: :any,                 x86_64_linux:  "be84342d0c97860051537d8c5e2557e16ffbc8d26cbf5419f8b6bab9532b6e64"
+    manifest_sha256 "ef3ea86e71f618938dbef1351ea50f46add3374c3de7472af1dad72701fde25e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8e075d735f1f7a83a1e7df312171f1a30530bd741647a722bd0b552da4a06b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc59c8e3812ac0243f69277819fb097c4b94edff75ec71eaf442d4fd08b87566"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ca145c9c1ae7a243e04cf0a778f4584c4bd94670856caf81a8cbaa1b12b1b19d"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d5137ef34624dc1d60aab6785255f463573817185a5f8c7ddbd522759bf482d2"
+    sha256 cellar: :any_skip_relocation, sonoma:            "f317b491cfea5a75a3b80ae807030bd39d9de290137567ff124f67f6d685abe4"
+    sha256 cellar: :any,                 arm64_linux:       "7aad58121084d70034101aebbb4dc4ea48849d9bb00dc8cfead4f09ae6c15066"
+    sha256 cellar: :any,                 x86_64_linux:      "be84342d0c97860051537d8c5e2557e16ffbc8d26cbf5419f8b6bab9532b6e64"
   end
 
   depends_on "cmake" => :build
@@ -22,13 +24,16 @@ class ClickhouseCpp < Formula
   depends_on "openssl@4"
   depends_on "zstd"
 
+  allow_network_access! :test
+
   def install
     # We use the vendored version (1.0.2) of `cityhash` because newer versions
     # break hash compatibility. See:
     #   https://github.com/ClickHouse/clickhouse-cpp/pull/301#issuecomment-1520592157
     rm_r(Dir["contrib/*"] - ["contrib/cityhash"])
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
       -DWITH_OPENSSL=ON
       -DWITH_SYSTEM_ABSEIL=ON
       -DWITH_SYSTEM_CITYHASH=OFF
@@ -84,9 +89,10 @@ class ClickhouseCpp < Formula
       }
     CPP
 
+    openssl_lib = dep("openssl").opt_lib
     args = %W[
       -std=c++17 -I#{include} -L#{lib} -lclickhouse-cpp-lib
-      -L#{formula_opt_lib("openssl@4")} -lcrypto -lssl
+      -L#{openssl_lib} -lcrypto -lssl
       -L#{formula_opt_lib("lz4")} -llz4
       -L#{formula_opt_lib("zstd")} -lzstd
     ]

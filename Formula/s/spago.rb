@@ -1,17 +1,20 @@
 class Spago < Formula
   desc "PureScript package manager and build tool"
   homepage "https://github.com/purescript/spago"
-  url "https://registry.npmjs.org/spago/-/spago-1.0.4.tgz"
-  sha256 "1e21539c3bdc91bca6ce8ecbf46d02af6876b91de7005a486f3c43efb1c26683"
+  url "https://registry.npmjs.org/spago/-/spago-1.0.6.tgz"
+  sha256 "a570f026a1953419948e8c7b22b0c4de31069fd7e2a4a49e3840ccb641aaa305"
   license "BSD-3-Clause"
   head "https://github.com/purescript/spago.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "8f15578c91fc5b99f261bd916cfca2918858caec6532099d63a47d8dc94955dd"
+    manifest_sha256 "2babe48565f617a04d594baab921590a52d956247ee7bcb2078816c30410ba01"
+    sha256 cellar: :any_skip_relocation, all: "7ac4e8b81a7731ec59286eddb740392773de0d61fccb9cc4a9e0bd1f3a3f53b3"
   end
 
   depends_on "node"
   depends_on "purescript"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

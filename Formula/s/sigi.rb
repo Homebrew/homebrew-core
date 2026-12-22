@@ -1,12 +1,14 @@
 class Sigi < Formula
   desc "Organizing tool for terminal lovers that hate organizing"
-  homepage "https://sigi-cli.org"
+  homepage "https://sigi.quest/"
+  # TODO: url "https://static.crates.io/crates/sigi/sigi-3.8.0.crate"
   url "https://github.com/so-dang-cool/sigi/archive/refs/tags/v3.8.0.tar.gz"
   sha256 "a40abce8da7fadd4ce4b51f9124210cc9337c474b40046e4eb6301c42da9af22"
   license "GPL-2.0-only"
   head "https://github.com/so-dang-cool/sigi.git", branch: "core"
 
   bottle do
+    manifest_sha256 "26fee90e1766a957cd568cf55c33e3085b62ff17fe3584c81bcc9354fc38f672"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "757ca1039232442b3540534d73ce4b5d9d94b8763761186535e7f193009a1d15"
     sha256 cellar: :any_skip_relocation, arm64_sequoia: "028bd7ae19a22f744a0b7b48e9865e85f207dbcac03facf8c3bb68f8a032caf0"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:  "50658caf088b4d06f79520e6d06cb4832a0383ffcf6fc1301c0b208007422f82"
@@ -15,7 +17,15 @@ class Sigi < Formula
     sha256 cellar: :any,                 x86_64_linux:  "7f33abcfa44f8164cc54e0a4c222e2019ea573a644469daffc20e40b4f1d6967"
   end
 
+  # TODO: Can be undeprecated if upstream responds:
+  # https://github.com/so-dang-cool/sigi/issues/30
+  deprecate! date: "2026-09-17", because: :checksum_mismatch
+  disable! date: "2027-09-17", because: :checksum_mismatch
+
   depends_on "rust" => :build
+
+  # TODO: Deny build network after checksum mismatch issue is resolved
+  allow_network_access! :build
 
   def install
     system "cargo", "install", *std_cargo_args

@@ -7,11 +7,13 @@ class Boa < Formula
   head "https://github.com/boa-dev/boa.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "734b4d4e1d779492698c4a3ff6fa71e831f4f3e4a11de3803d57448f2b96834b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "75ceb7e28892c7bbbeb8c530a32e13fccc4a8cece6cee118962bd28e3e77fd2f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "af9dd97d7410112767e97197f3988df7e344c6ee8f3b289e82f4bf5bd61170be"
-    sha256 cellar: :any,                 arm64_linux:   "3dfd882d066e3bfc0a595ce52cb8ad8d56567f34bec8af5e0da1c518e34489c7"
-    sha256 cellar: :any,                 x86_64_linux:  "943d9c6050470900410b6887cf9a300f2dada0828a1497c7cfd4643884d4e804"
+    manifest_sha256 "71c1f8ce851e992bb882e6820af9fb720c06931f31d268066ab3385bc4f932fe"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f2c7e3daa24325b40f783569690beac926cf0ea858f59614757f47a0a0b8ed9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "734b4d4e1d779492698c4a3ff6fa71e831f4f3e4a11de3803d57448f2b96834b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75ceb7e28892c7bbbeb8c530a32e13fccc4a8cece6cee118962bd28e3e77fd2f"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "af9dd97d7410112767e97197f3988df7e344c6ee8f3b289e82f4bf5bd61170be"
+    sha256 cellar: :any,                 arm64_linux:       "3dfd882d066e3bfc0a595ce52cb8ad8d56567f34bec8af5e0da1c518e34489c7"
+    sha256 cellar: :any,                 x86_64_linux:      "943d9c6050470900410b6887cf9a300f2dada0828a1497c7cfd4643884d4e804"
   end
 
   depends_on "cmake" => :build
@@ -20,6 +22,12 @@ class Boa < Formula
 
   on_linux do
     depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

@@ -1,8 +1,8 @@
 class Qsv < Formula
   desc "Ultra-fast CSV data-wrangling toolkit"
   homepage "https://qsv.dathere.com/"
-  url "https://github.com/dathere/qsv/archive/refs/tags/22.0.1.tar.gz"
-  sha256 "b4c40736b74375ac10340d8ddef0bd715418b9b22b8bdff395b59f07a7126b09"
+  url "https://github.com/dathere/qsv/archive/refs/tags/30.0.0.tar.gz"
+  sha256 "d859605b6a9e270de8e5f9875577a5d798a65a09aa9fd802b85c927861aac48d"
   license any_of: ["MIT", "Unlicense"]
   head "https://github.com/dathere/qsv.git", branch: "master"
 
@@ -15,12 +15,12 @@ class Qsv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "be7051632decc060935756bc0ce2284d4fdfa9dd3de4967bce1fb0732c315f63"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ec664433eb9a02264d8262569434ef5ecaca7efec4f6a8ffc9f26d213c6baf89"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "61d85341dcfcfd48d720a7abfb23c4c8ad8390eab33077ce6c9459280b696aee"
-    sha256 cellar: :any_skip_relocation, sonoma:        "63cf2c82751f9317ade5ca3079ac4f2ace1b43761ded00654afdd8298bdc6cc8"
-    sha256 cellar: :any,                 arm64_linux:   "340f99693ce4cb26ae2487dccd7a47d361b3a9d4e9cb3c868271d6a4b5d13ae2"
-    sha256 cellar: :any,                 x86_64_linux:  "3581e88eb24ddfbb71abeee11d0d89e2ad860bc1d6b01b705c9c78abe427257f"
+    manifest_sha256 "ec7cecca12305511b2ab6b301ebbfb892675228f2a777027f9734d544b8de340"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1cdd14e63513a8b302abc9445c08eae202a891097c5bc7a84d8a73b1e215d909"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "abdc0ad575298dea2748baae6d0d04733d0e732d33f1411c125eec3e5f5449e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ca8b9d01aa3224f74b665eaa6898d8bf9521173e45cd68b5aece645421b398bf"
+    sha256 cellar: :any,                 arm64_linux:       "4e6834c198da984c9376b7411ecb8aa0bdc4e15874c71b9965ca5205f5449c19"
+    sha256 cellar: :any,                 x86_64_linux:      "af50d30093a495dfba5e8ea06b4f5bd9df47fb454c160a75b044a292acc613ab"
   end
 
   depends_on "cmake" => :build # for libz-ng-sys
@@ -29,6 +29,13 @@ class Qsv < Formula
 
   on_linux do
     depends_on "libmagic"
+    depends_on "openssl@4" # native-tls for the `viz_static` webdriver client
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -36,13 +43,29 @@ class Qsv < Formula
     # see discussion at https://github.com/briansmith/ring/discussions/2528#discussioncomment-13196576
     ENV.append_to_rustflags "-C target-cpu=apple-m1" if OS.mac? && Hardware::CPU.arm?
 
-    features = %w[apply fetch foreach geocode lens luau to feature_capable]
-    system "cargo", "install", *std_cargo_args(features:)
+    # Keep the large Polars-enabled build within CI time and memory limits.
+    ENV["CARGO_PROFILE_RELEASE_LTO"] = "thin"
+
+    # Build `viz_static` without plotly's build-time webdriver download and default the
+    # runtime driver to the `chromedriver` cask (`WEBDRIVER_PATH` overrides it)
+    inreplace "Cargo.toml", '"plotly/static_export_default"', '"plotly/static_export_chromedriver"'
+    ENV["WEBDRIVER_DOWNLOAD_PATH"] = HOMEBREW_PREFIX/"bin/chromedriver"
+
+    features = %w[distrib_features lens]
+    system "cargo", "install", "--profile", "release-luau", *std_cargo_args(features:)
 
     bash_completion.install "contrib/completions/examples/qsv.bash" => "qsv"
     fish_completion.install "contrib/completions/examples/qsv.fish"
     zsh_completion.install "contrib/completions/examples/qsv.zsh" => "_qsv"
     pwsh_completion.install "contrib/completions/examples/qsv.ps1" => "qsv"
+  end
+
+  def caveats
+    <<~EOS
+      `qsv viz` image export (PNG/SVG/PDF) needs Google Chrome and ChromeDriver:
+        brew install --cask google-chrome chromedriver
+      or set WEBDRIVER_PATH to an existing chromedriver binary.
+    EOS
   end
 
   test do
@@ -52,5 +75,10 @@ class Qsv < Formula
       first header,NULL,,,,,,,,,,,,,,,,,,,,,,0,,,,,
       second header,NULL,,,,,,,,,,,,,,,,,,,,,,0,,,,,
     CSV
+
+    # Luau callbacks must report errors rather than aborting across the FFI boundary.
+    (testpath/"overflow.csv").write("value\n1e308\n1e308\n")
+    output = shell_output("#{bin}/qsv luau map total 'qsv_cumsum(value)' overflow.csv 2>&1", 1)
+    assert_match "Luau errors encountered: 1", output
   end
 end

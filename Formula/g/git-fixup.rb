@@ -7,8 +7,11 @@ class GitFixup < Formula
   head "https://github.com/keis/git-fixup.git", branch: "master"
 
   bottle do
+    manifest_sha256 "30f8f951e25b0f7a3f504ee6c6fef2cbf523a67cd6ef3e918b67ce2eb35e331a"
     sha256 cellar: :any_skip_relocation, all: "d9e677b598f75ff4cd9fb7c34b1787dc2e798061f32ce8dc6c3e953e6313aec9"
   end
+
+  deny_network_access!
 
   def install
     system "make", "PREFIX=#{prefix}", "install"
@@ -17,11 +20,6 @@ class GitFixup < Formula
   end
 
   test do
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Real Person
-        email = notacat@hotmail.cat
-    EOS
     system "git", "init"
     (testpath/"test").write "foo"
     system "git", "add", "test"

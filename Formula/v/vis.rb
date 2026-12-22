@@ -20,12 +20,14 @@ class Vis < Formula
 
   bottle do
     rebuild 1
-    sha256 arm64_tahoe:   "97ddde56165642945938829637059178f29af95c72a5482bb9a7272c626c61dc"
-    sha256 arm64_sequoia: "3f88d6256d0451e27a3ff8f196a8265ffeb0a3d342213a920b8241cae163f95e"
-    sha256 arm64_sonoma:  "51de2810491922e24ae72da32bc1294dfe65841ee08c684d2a30d3883039a0da"
-    sha256 sonoma:        "1078b13e6c05d6c896cac3243a460eab1cd4f664f98cba82edc98b37397fd10a"
-    sha256 arm64_linux:   "5ae58c3cd109e0034454061cb5dcdc0424ac7dba6d9d9dbef4597728158ed035"
-    sha256 x86_64_linux:  "0ae9466c15d8572690620c9db4dfb0b76445a1715217e2c9d4e4439770f92ff7"
+    manifest_sha256 "bf3ebc97a45ce7ae4bb6d471f4b29d2da138b932598b8f7cc2e0fe223828f46d"
+    sha256 arm64_golden_gate: "631b8f632f72ed0eb6e054463caf75827b860ebc5687a9fd0d067a3c599c8537"
+    sha256 arm64_tahoe:       "97ddde56165642945938829637059178f29af95c72a5482bb9a7272c626c61dc"
+    sha256 arm64_sequoia:     "3f88d6256d0451e27a3ff8f196a8265ffeb0a3d342213a920b8241cae163f95e"
+    sha256 arm64_sonoma:      "51de2810491922e24ae72da32bc1294dfe65841ee08c684d2a30d3883039a0da"
+    sha256 sonoma:            "1078b13e6c05d6c896cac3243a460eab1cd4f664f98cba82edc98b37397fd10a"
+    sha256 arm64_linux:       "5ae58c3cd109e0034454061cb5dcdc0424ac7dba6d9d9dbef4597728158ed035"
+    sha256 x86_64_linux:      "0ae9466c15d8572690620c9db4dfb0b76445a1715217e2c9d4e4439770f92ff7"
   end
 
   depends_on "pkgconf" => :build
@@ -40,6 +42,8 @@ class Vis < Formula
   on_linux do
     depends_on "acl"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--enable-lua", *std_configure_args
@@ -62,11 +66,7 @@ class Vis < Formula
   end
 
   test do
-    binary = if OS.mac?
-      bin/"vise"
-    else
-      bin/"vis"
-    end
+    binary = bin/(OS.mac? ? "vise" : "vis")
 
     assert_match "vis #{version} +curses +lua", shell_output("#{binary} -v 2>&1")
   end

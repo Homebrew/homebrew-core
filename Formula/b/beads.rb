@@ -1,24 +1,30 @@
 class Beads < Formula
   desc "Memory upgrade for your coding agent"
   homepage "https://github.com/gastownhall/beads"
-  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.2.2.tar.gz"
-  sha256 "892b8b641d1f9eb3fa9f0cddf704f3f41aea0da872e546fe623ddec30b2ea9cf"
+  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.4.2.tar.gz"
+  sha256 "4db31daa984c3cb5c8f7ef35b29439d1f7b002f778948cf1fc278b18f8db938f"
   license "MIT"
   compatibility_version 1
   head "https://github.com/gastownhall/beads.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "177187f3b96cbb368afeb6c6183df127366542e31b18869b3c73cf1281c29a6e"
-    sha256 cellar: :any, arm64_sequoia: "c5d25601126a203f1aad282f46b1e325b02db54bfd68989067b16d5e1449ee4f"
-    sha256 cellar: :any, arm64_sonoma:  "6dc2c1d63a641b0781b5599185895f55ba36a83bf4a7d4af637d620365a33fbb"
-    sha256 cellar: :any, sonoma:        "94ffc4b49596090b1d917693d4c83ce32673954321aa7d36ad8a7a5ef679e757"
-    sha256 cellar: :any, arm64_linux:   "24bc1bb65a8441983afc2a78427c32e02a2b23efe07241501934162308f9f7ac"
-    sha256 cellar: :any, x86_64_linux:  "69775853ae28bafa20f1b280753424146360231c4a28ff1b324036a69028777d"
+    manifest_sha256 "d44b730f9c9b4f48f9d712a383148e707891bc1e84712125c72372be0f15518e"
+    sha256 cellar: :any, arm64_golden_gate: "cff65b3ab45c8816aacb98eb6be15653e911256a4850a05147a3afbb35a89372"
+    sha256 cellar: :any, arm64_tahoe:       "6a4357ec17fb72a5d8b72b973b0bb18deb7fd6f55774e2dff35f525d76f3619b"
+    sha256 cellar: :any, arm64_sequoia:     "42ba2cc2a9915e6d586b512c1b2711a2e849aed38c056d678ef7c280ca222725"
+    sha256 cellar: :any, arm64_linux:       "4193d66667ebe1ffd79703b97d3ea926cdd5c8890da290d8a2f219822b1757ca"
+    sha256 cellar: :any, x86_64_linux:      "5d9a78757f212455913028d075be11bec466caf0f24e68391f27132ad46a3fb3"
   end
 
   depends_on "go" => :build
   depends_on "dolt"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     if OS.linux? && Hardware::CPU.arm64?
@@ -27,10 +33,11 @@ class Beads < Formula
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
 
+    revision = build.head? ? "HEAD" : "v#{version}"
     ldflags = %W[
       -X main.Version=#{version}
       -X main.Build=#{tap.user}
-      -X main.Branch=#{build.head? ? "HEAD" : "v#{version}"}
+      -X main.Branch=#{revision}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/bd"
     bin.install_symlink "beads" => "bd"

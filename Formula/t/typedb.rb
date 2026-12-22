@@ -1,23 +1,29 @@
 class Typedb < Formula
   desc "Strongly-typed database with a rich and logical type system"
   homepage "https://typedb.com/"
-  url "https://github.com/typedb/typedb/archive/refs/tags/3.12.3.tar.gz"
-  sha256 "a942b753d4f28528eb5942f08ceb0cfbcd972bad7935eafb2f0ad49c6c734724"
+  url "https://github.com/typedb/typedb/archive/refs/tags/3.15.0.tar.gz"
+  sha256 "a7af244dec329fa6f6979cf5449ec45bc6a00177ef62234c919fe8b6b8212697"
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0ea5ba239ae3f6cb66e6783c7668fa1267be8c801b277177009a01db0005b117"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eafd7f6fcb7e4dd8491606012b36b06ebec042ba4b938dc4ba065c80a7b50920"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ce990ad8568c665d673eb2fd9d65ead905ed2df09c061422e1d18e713a69b0e7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ff4e2d1e53db25d26f12e73cb831e3b429a18de5474aa074c06dedb743067c74"
-    sha256 cellar: :any,                 arm64_linux:   "afa84a8b372a111a2a0afbb6e43c32900f7b52c797e547318beebb260b3a9f78"
-    sha256 cellar: :any,                 x86_64_linux:  "51ac2b03b99ae9e1f5099b18fcc3f813a837a45a3456f7cb8d0fadbdc9d1ef29"
+    manifest_sha256 "75e0233748c0675f94fb2042a2e1426f66df59741ff214c45b6f41c0bbd8f835"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0e0bbc8b621c2c8676b5b63353a4be893ea13e0448d39bd15e3d0bbba1657da"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "293988d846632c0b7bcb915d63f968deff4cc06e5c1404cb26e7601a15f128bf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a0158a50bcd5cc28a78aa0bcccb280ae6138f772fc69ede2dfc4c1bad589aae2"
+    sha256 cellar: :any,                 arm64_linux:       "12c9acd8e82127c1ce1be15a3c48bf3cd440fa1b6ce2f16dc24c989b8988ea00"
+    sha256 cellar: :any,                 x86_64_linux:      "93ff5013cd83da6f0cb67ce56321efd59082675629df0d9e77ebbf9a6863f29f"
   end
 
   depends_on "protobuf" => :build
   depends_on "rust" => :build
 
   uses_from_macos "llvm" => :build # for libclang
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -60,15 +66,13 @@ class Typedb < Formula
           directory: "#{testpath}/log"
     YAML
 
-    pid = spawn bin/"typedb", "--config", testpath/"config.yml", [:out, :err] => log_path.to_s
-    sleep 5
+    with_test_process(bin/"typedb", "--config", testpath/"config.yml", [:out, :err] => log_path.to_s) do
+      sleep 5
 
-    output = log_path.read
-    assert_match "Running TypeDB", output
-    assert_match(/Serving:\n\s+gRPC:\s+0.0.0.0:#{server_port}/i, output)
-    assert_match "TLS: disabled", output
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      output = log_path.read
+      assert_match "Running TypeDB", output
+      assert_match(/Serving:\n\s+gRPC:\s+0.0.0.0:#{server_port}/i, output)
+      assert_match "TLS: disabled", output
+    end
   end
 end

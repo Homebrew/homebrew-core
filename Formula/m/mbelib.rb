@@ -7,21 +7,25 @@ class Mbelib < Formula
   head "https://github.com/szechyjs/mbelib.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "fb72e50f6461676e8b9f0bc61ac16133652bc92e84a139f8db55db0f39952291"
-    sha256 cellar: :any,                 arm64_sequoia:  "4303b80f4b00f9a5ba52109c0995c196d0d54b19f9d105520379206eb50b373c"
-    sha256 cellar: :any,                 arm64_sonoma:   "cd9b0cc3c21687f175d3f4aee0229bd9b7aafe34eba6360f26f0619296a0acfe"
-    sha256 cellar: :any,                 arm64_ventura:  "5efa031e17f6e6fbfa06cb1bab625af8721ec46b287044fa5cbb0e0567417a80"
-    sha256 cellar: :any,                 arm64_monterey: "4a189fcd966e9a57fb11df30a7e136d98bd7b2e989d01af3731117475e2afc94"
-    sha256 cellar: :any,                 arm64_big_sur:  "053dd044423318deba18dbccbbd1d85efec94b507dd5646beb7b6c3d32064010"
-    sha256 cellar: :any,                 sonoma:         "2a453c236a4520b7dfc9e50e9fec24fdd2167c31b94b25ac1004b108c212ad14"
-    sha256 cellar: :any,                 ventura:        "81eca52ffaa4828961e274c2c00ff39574ed1f9fddbc2d55fbea56068d2882e5"
-    sha256 cellar: :any,                 monterey:       "925321b8a121e7cae27ec3736d1035d27d9945255ea9113f430c5dd15e7d4b7e"
-    sha256 cellar: :any,                 big_sur:        "508ed0ed1f9603c7c3e50accea0e201d391f673b63a4acb71574827fddcbb1ef"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "bd598eb6c1483c8d083384b4e8edce2a37fbdebaf0efcfd7585f26440ffd66f5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "2aa416bb9571e03c0bb7b877a44f08e874f069367367ca6c3bd6cefb87ecd70d"
+    manifest_sha256 "a1ba93f4a778d114ce79a4e800e0ed4b8b41a743073c37d2741a0ff2367df53e"
+    sha256 cellar: :any,                 arm64_golden_gate: "c1aa45fd4fcf146555356077468f1b1d37fa81a665cbf2bf73e8f38c68541220"
+    sha256 cellar: :any,                 arm64_tahoe:       "fb72e50f6461676e8b9f0bc61ac16133652bc92e84a139f8db55db0f39952291"
+    sha256 cellar: :any,                 arm64_sequoia:     "4303b80f4b00f9a5ba52109c0995c196d0d54b19f9d105520379206eb50b373c"
+    sha256 cellar: :any,                 arm64_sonoma:      "cd9b0cc3c21687f175d3f4aee0229bd9b7aafe34eba6360f26f0619296a0acfe"
+    sha256 cellar: :any,                 arm64_ventura:     "5efa031e17f6e6fbfa06cb1bab625af8721ec46b287044fa5cbb0e0567417a80"
+    sha256 cellar: :any,                 arm64_monterey:    "4a189fcd966e9a57fb11df30a7e136d98bd7b2e989d01af3731117475e2afc94"
+    sha256 cellar: :any,                 arm64_big_sur:     "053dd044423318deba18dbccbbd1d85efec94b507dd5646beb7b6c3d32064010"
+    sha256 cellar: :any,                 sonoma:            "2a453c236a4520b7dfc9e50e9fec24fdd2167c31b94b25ac1004b108c212ad14"
+    sha256 cellar: :any,                 ventura:           "81eca52ffaa4828961e274c2c00ff39574ed1f9fddbc2d55fbea56068d2882e5"
+    sha256 cellar: :any,                 monterey:          "925321b8a121e7cae27ec3736d1035d27d9945255ea9113f430c5dd15e7d4b7e"
+    sha256 cellar: :any,                 big_sur:           "508ed0ed1f9603c7c3e50accea0e201d391f673b63a4acb71574827fddcbb1ef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd598eb6c1483c8d083384b4e8edce2a37fbdebaf0efcfd7585f26440ffd66f5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2aa416bb9571e03c0bb7b877a44f08e874f069367367ca6c3bd6cefb87ecd70d"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Workaround for CMake 4 compatibility

@@ -1,21 +1,27 @@
 class Yeet < Formula
   desc "Packaging tool that lets you declare build instructions in JavaScript"
   homepage "https://github.com/TecharoHQ/yeet"
-  url "https://github.com/TecharoHQ/yeet/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "c76bd0513c4e7601c1181f99565d2015329622d7cb35dfbde06f40b020f66c90"
+  url "https://github.com/TecharoHQ/yeet/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "ce5a3844c86bd60c73f13b3afe441298837c9f89e4d43dbdd77dfa77fecc3dd8"
   license "MIT"
   head "https://github.com/TecharoHQ/yeet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b7d0ae322fc55da7ae91d4e9a8216c5794e59b2da1985035a6b3df06178787ff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b7d0ae322fc55da7ae91d4e9a8216c5794e59b2da1985035a6b3df06178787ff"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b7d0ae322fc55da7ae91d4e9a8216c5794e59b2da1985035a6b3df06178787ff"
-    sha256 cellar: :any_skip_relocation, sonoma:        "50c5e4231d0606dd7925dd7d13d6b58012e9f0a3016f2c49e21df6203dd8559b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aa12094fd192cddec58727aad205f5c3ea3a1d8aeed846cd42cd2d7f42e04293"
-    sha256 cellar: :any,                 x86_64_linux:  "263b9afeab43805d8d02278fcf30e8fe8674188606bd947f7decf8167b6dda52"
+    manifest_sha256 "e45b730f520a69eab2dcb65d5c0ef98033e498aa42ba4aa57c1dd2824738f54f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "269010542555aee142c669a8230051b845a6b39b8fecece0f5676e138e84a19c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "269010542555aee142c669a8230051b845a6b39b8fecece0f5676e138e84a19c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "269010542555aee142c669a8230051b845a6b39b8fecece0f5676e138e84a19c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "33dd98476ff9203f53e7775a5b6140458183f79236a2c8c1e2764e1c6a97ed71"
+    sha256 cellar: :any,                 x86_64_linux:      "7dfe7f06cea20eb53ee17b01b83461e30173b44fad6c8a242ee2263fc28bd428"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/TecharoHQ/yeet.Version=#{version}]

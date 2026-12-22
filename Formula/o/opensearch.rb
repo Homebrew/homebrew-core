@@ -2,21 +2,25 @@ class Opensearch < Formula
   desc "Open source distributed and RESTful search engine"
   homepage "https://github.com/opensearch-project/OpenSearch"
   url "https://github.com/opensearch-project/OpenSearch.git",
-      tag:      "3.8.0",
-      revision: "e5a3c5691be87af6c12dbe3e158c59c04ee72973"
+      tag:      "3.10.1",
+      revision: "8f41a7a09efd4fc25dfb52f8fa392a1bb930c260"
   license "Apache-2.0"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "86c43adb1d25c94bc339b0f4935ef1087417f7cc7eadcddfc9fdb8b7e3756400"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a7d56e828e1885ede7e3adb502595a47d66010395a551214781fb236ce0654c7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e908826782f1b15322ffa71fc9f900ebf8c3111a714cfa5846249e54e1962709"
-    sha256 cellar: :any_skip_relocation, sonoma:        "354105ab2e288f3ab9f9837951d2c8af259609eb815564815749e40351993b0d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c3a74d5b8dc06f7c83b2a01febcdbb1772bbef752efc8f8d7c4141461c031079"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1f97ef7a2b0aa396252da4fed36b9750ee95bc32855f38168f2b57ab135f9d4a"
+    manifest_sha256 "f24ac1e31001dd225799a4b8275042fd5186dda8675b69d4c5bc828ae504a4f6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5e966d1dc0af2e08d7e5ffd25cf3786103f23e87fb22aedf4629364d30a2daa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4d65215427f7732e51a418f704de7cae35f2a4a62ecbca3b0e3689f81b125363"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2aec53381ea372fe440bd82537e894c59d852a1a644f283e9a97712db437a90a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8220f6b16426ec5722a178112288d243139bb09542d9d395b13084ddfd106b9e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b4af1c7cc1f01ffbb3d268e82b3ad1bad60cbb25249ada97af0ce3027dab63e9"
   end
 
   # TODO: Use the vendored Gradle wrapper until its minor version matches Homebrew's `gradle`.
   depends_on "openjdk@25"
+
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! [:build, :test]
 
   def install
     platform = OS.kernel_name.downcase
@@ -58,7 +62,7 @@ class Opensearch < Formula
                 libexec/"bin/opensearch-keystore",
                 libexec/"bin/opensearch-plugin",
                 libexec/"bin/opensearch-shard"
-    bin.env_script_all_files(libexec/"bin", JAVA_HOME: formula_opt_prefix("openjdk@25"))
+    bin.env_script_all_files(libexec/"bin", JAVA_HOME: dep("openjdk").opt_prefix)
 
     (var/"lib/opensearch").mkpath
     (var/"log/opensearch").mkpath
@@ -95,16 +99,14 @@ class Opensearch < Formula
     port = free_port
     (testpath/"data").mkdir
     (testpath/"logs").mkdir
-    pid = spawn bin/"opensearch", "-Ehttp.port=#{port}",
-                            "-Epath.data=#{testpath}/data",
-                            "-Epath.logs=#{testpath}/logs"
-    sleep 30
-    output = shell_output("curl -s -XGET localhost:#{port}/")
-    assert_equal "opensearch", JSON.parse(output)["version"]["distribution"]
+    with_test_process(bin/"opensearch", "-Ehttp.port=#{port}",
+                      "-Epath.data=#{testpath}/data",
+                      "-Epath.logs=#{testpath}/logs") do
+      sleep 30
+      output = shell_output("curl -s -XGET localhost:#{port}/")
+      assert_equal "opensearch", JSON.parse(output)["version"]["distribution"]
 
-    system bin/"opensearch-plugin", "list"
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      system bin/"opensearch-plugin", "list"
+    end
   end
 end

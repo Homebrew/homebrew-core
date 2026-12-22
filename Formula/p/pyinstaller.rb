@@ -3,23 +3,23 @@ class Pyinstaller < Formula
 
   desc "Bundle a Python application and all its dependencies"
   homepage "https://pyinstaller.org/"
-  url "https://files.pythonhosted.org/packages/cc/2b/836d9def811c02522e0921d8b8cdf0c16b0545a216e97e71041758057859/pyinstaller-6.22.2.tar.gz"
-  sha256 "89b65a3ad07d9dd5832253e37bc45f31872d10d7f9d5c9fd0fdd6088a83829dd"
+  url "https://files.pythonhosted.org/packages/63/41/f90302845945abd4ed647933ff5ee7c6ac93983187be67f897b6cb613331/pyinstaller-6.22.3.tar.gz"
+  sha256 "05eb2f5615503e72939a7224d68b4aff572c6b0438ee4a17d0a4b481f399362d"
   license "GPL-2.0-or-later"
+  revision 1
+  compatibility_version 1
   head "https://github.com/pyinstaller/pyinstaller.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "305ab3f270881769096ec82fa71d1d80bc80ef8c7894f1e958852f7c4bbe1238"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5b86a3cf26e8a1c9cd37aa206a96d9a419021ef76de3fa3ee8045d7fd5050286"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "54f3b1afacf067554db230ce01ede693275db1365f3c86f8b13df5452386ae82"
-    sha256 cellar: :any_skip_relocation, tahoe:         "8a418fb9d32e8e5a04409087c928c434f802b69cc4a5d2e2aa6a65de8840ac4b"
-    sha256 cellar: :any_skip_relocation, sequoia:       "f006f5b002bd964e595927074134db9ab5a69336884187f3b78c4831367b5384"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7e26b9fdfbd92b66d88eaf1d35e6fec6606c1a364838699a734f6975c2e9b044"
-    sha256 cellar: :any,                 arm64_linux:   "84231b49c33542e16f0fc650e7e56e0101f92b65d97e2e7527bb944e4815b64b"
-    sha256 cellar: :any,                 x86_64_linux:  "b72336867aa0cda5311b29bba3b1263283d58e27f72402690431bb1893da451b"
+    manifest_sha256 "e2115c03cb42f33bd1134adb30aae9cb0fc8f530b2a9b0f7128b42f039e7ed92"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "778cf65f9f6d9914c254d0a8ed921f574a3e4e4d588b16dc0e8a77fae9cb853c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a627e7d9a2512d36d045e0316905c25c8fccd116e8aebfdb64a4ec2e0318ed2a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf2e5ba2bd4c14ef54ef6563113238f8156580afc057ea1bcf2948fc5b52a4e6"
+    sha256 cellar: :any,                 arm64_linux:       "ca8f013836cb4cdefd248f35f17fa6e6eb36f2840d12deb1579b65358c6aee30"
+    sha256 cellar: :any,                 x86_64_linux:      "11a4f4b1831a81d66d74b77cf1f672497130f1af29be54ce1e627daaa6226c08"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -43,14 +43,16 @@ class Pyinstaller < Formula
   end
 
   resource "pyinstaller-hooks-contrib" do
-    url "https://files.pythonhosted.org/packages/94/5b/c9fe0db5e83ee1c39b2258fa21d23b15e1a60786b6c5990ee5074ead8bb6/pyinstaller_hooks_contrib-2026.6.tar.gz"
-    sha256 "bef5002c32f4f50bd55b005da12cff64eca8783e7eaf86a06a62410164bab725"
+    url "https://files.pythonhosted.org/packages/96/25/e47c6188228281372be7e9911a93931e01ec8798c02c93abd680b9b9521f/pyinstaller_hooks_contrib-2026.9.tar.gz"
+    sha256 "2748767901acb5cecd1304652b6c7add5bffcff1d71d01207fe24a5d42942a56"
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz"
-    sha256 "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
+
+  allow_network_access! :build
 
   def install
     cd "bootloader" do

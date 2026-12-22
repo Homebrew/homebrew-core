@@ -1,18 +1,18 @@
 class Ktexttemplate < Formula
   desc "Libraries for text templating with Qt"
   homepage "https://api.kde.org/ktexttemplate-index.html"
-  url "https://download.kde.org/stable/frameworks/6.29/ktexttemplate-6.29.0.tar.xz"
-  sha256 "6ca3b4be8a76fff109297a5c6b1d23f5d55fa4b4110575d4c3287ee8b10619a9"
+  url "https://download.kde.org/stable/frameworks/6.32/ktexttemplate-6.32.0.tar.xz"
+  sha256 "074a1616a41600b358e20c40cab16113906c2394600a4fdc62a22696cc3d4156"
   license "LGPL-2.1-or-later"
   head "https://invent.kde.org/frameworks/ktexttemplate.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "54097972a8db1f98fdc1754321a5f9e910bfc56a3de56021e30d254f17e933e4"
-    sha256 arm64_sequoia: "7a3656b638e1d504e0ce1c4752808f7c3d87bf274806be29a5bc197c51356957"
-    sha256 arm64_sonoma:  "5856906fcac8fd7b8e7cd5a518f9c335b6f57d9cecc78ba673989856fc2dd48c"
-    sha256 sonoma:        "7e1bf988cd9f0bc1192e54baba27df76362ff086f2de0f8e18fa585a3cbeb343"
-    sha256 arm64_linux:   "10c72e25679aac673d065bfb88954fdf92e00d488823602ce75636729e77ff50"
-    sha256 x86_64_linux:  "090d4ab29d1cf54d0019fb0f60b19c81d0892d4d43e3512835d1fd11fab1d92d"
+    manifest_sha256 "e15d465501bea9223f17e1f4273c334993f0f4c6f3de57af08f0abec5a9ba554"
+    sha256 arm64_golden_gate: "fffbb65e121cac61c87a9db484a2e4cb8f0a27891c3a501109b330ddc3ca74ff"
+    sha256 arm64_tahoe:       "f9d3c9f3d4619addfb5c7acadd195df16e144096ab4bea1d4231ed860ade58ca"
+    sha256 arm64_sequoia:     "4f215d4a27fcec3b26503b1f481ec271f457b97c662598f5dfc5adc3fec3fd0a"
+    sha256 arm64_linux:       "4db62d401de6e246547554dec8ec1472e39bdb508a35ea565b4349df28fb566d"
+    sha256 x86_64_linux:      "d7a51a475d23921646734fd8264026aacad06529959ba8e2ddf08fcd3c8551ad"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -20,6 +20,8 @@ class Ktexttemplate < Formula
   depends_on "qttools" => :build
   depends_on "qtbase"
   depends_on "qtdeclarative"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

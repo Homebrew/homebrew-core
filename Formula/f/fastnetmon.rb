@@ -1,17 +1,17 @@
 class Fastnetmon < Formula
   desc "DDoS detection tool with sFlow, Netflow, IPFIX and port mirror support"
   homepage "https://github.com/pavel-odintsov/fastnetmon/"
-  url "https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v1.2.9.tar.gz"
-  sha256 "5ecc10791af04fc1fd720a9a113060668426aa798d5b6c3921364213a31a5e9b"
+  url "https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v1.2.10.tar.gz"
+  sha256 "3497d711b5263183b112c5f99e0badab0d57ae5cef229e2c50fbb631f2abf167"
   license "GPL-2.0-only"
-  revision 10
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1322f1394239b6983c857446ef580fa161012b86fcad26b4b762cfc6cbc052cf"
-    sha256 cellar: :any, arm64_sequoia: "8c7966d28bcf84e54f954fa1cbc3c8537117de0ac89c4d67d5f46fc6a866db31"
-    sha256 cellar: :any, arm64_sonoma:  "3894841e670858c4ec0feb6500502459ef3d5dda07a173a587670cbd20c1570c"
-    sha256               arm64_linux:   "9a32365c0828b3d953eb17dda5203a7f16ded81f68821622eaa7a69e23215ba9"
-    sha256               x86_64_linux:  "760f6f5877bccd46432c15434b535431633750c9ca4c708da5233c4e4ca8222a"
+    manifest_sha256 "228dd352935ce270f77a5c519d69eee47d797a1de6d1724afeae5d277ee69800"
+    sha256 cellar: :any, arm64_golden_gate: "857f6cc28321d04f4ea97b079b507455186005695808eecdaa020ae6eeb28a2d"
+    sha256 cellar: :any, arm64_tahoe:       "92f7195fffd740e0d1d8e84f87b82f82a18c44ca779d287f0b9012d4cb25208b"
+    sha256 cellar: :any, arm64_sequoia:     "5245d9b58be228da3cd4c18131d7d3cbc6c0790f2e98b5798017143c426b6323"
+    sha256               arm64_linux:       "fcf8229f6acb7cd844edb01f1a0e4db507b738cd7f5465b7b54081c9b6e7bf83"
+    sha256               x86_64_linux:      "bd0af3bb118521ee65fc86fd673514212e715176c2fa7b285c0b592b6a793c4b"
   end
 
   depends_on "cmake" => :build
@@ -22,20 +22,18 @@ class Fastnetmon < Formula
   depends_on "hiredis"
   depends_on "log4cpp"
   depends_on "mongo-c-driver"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "protobuf"
 
   uses_from_macos "libpcap"
   uses_from_macos "ncurses"
 
-  on_macos do
-    depends_on macos: :big_sur # We need C++ 20 available for build which is available from Big Sur
-  end
-
   on_linux do
     depends_on "elfutils"
     depends_on "libbpf"
   end
+
+  allow_network_access! :test
 
   def install
     system "cmake", "-S", "src", "-B", "build",
@@ -67,15 +65,12 @@ class Fastnetmon < Formula
     cp etc/"fastnetmon.conf", testpath
     inreplace "fastnetmon.conf", %r{/tmp/(fastnetmon(?:_ipv6)?\.dat)}, testpath/"\\1"
 
-    pid = spawn opt_sbin/"fastnetmon", "--configuration_file", testpath/"fastnetmon.conf", "--log_to_console"
-    sleep 60
-    sleep 40 if OS.mac? && Hardware::CPU.intel?
-
-    assert_path_exists testpath/"fastnetmon.dat"
-    assert_path_exists testpath/"fastnetmon_ipv6.dat"
-    assert_match "Incoming traffic", (testpath/"fastnetmon.dat").read
-    assert_match "Incoming traffic", (testpath/"fastnetmon_ipv6.dat").read
-  ensure
-    Process.kill "SIGTERM", pid
+    with_test_process(sbin/"fastnetmon", "--configuration_file", testpath/"fastnetmon.conf", "--log_to_console") do
+      sleep 60
+      assert_path_exists testpath/"fastnetmon.dat"
+      assert_path_exists testpath/"fastnetmon_ipv6.dat"
+      assert_match "Incoming traffic", (testpath/"fastnetmon.dat").read
+      assert_match "Incoming traffic", (testpath/"fastnetmon_ipv6.dat").read
+    end
   end
 end

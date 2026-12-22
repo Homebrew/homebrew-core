@@ -7,6 +7,7 @@ class Arttime < Formula
   head "https://github.com/poetaman/arttime.git", branch: "main"
 
   bottle do
+    manifest_sha256 "279a4ecd3a7fb7d151cc840cd40624a521a94ac9758afcc0d97ac111fc6ca1cb"
     sha256 cellar: :any_skip_relocation, all: "ef556d2933044dbc7906a0761f63045d1c9f7b0d7e0bddf11d5967034e194aef"
   end
 
@@ -20,13 +21,32 @@ class Arttime < Formula
     depends_on "zsh"
   end
 
+  deny_network_access!
+
   def install
     ENV["TERM"]="xterm"
     system "./install.sh", "--noupdaterc", "--prefix", prefix, "--zcompdir", zsh_completion
   end
 
   test do
-    # arttime is a GUI application
-    assert_match version.to_s, shell_output("#{bin}/arttime --version")
+    require "pty"
+
+    # arttime runs an interactive `zsh` that needs a controlling terminal
+    output = ""
+    PTY.spawn(bin/"arttime", "--version") do |r, _w, pid|
+      r.winsize = [24, 80]
+      begin
+        r.each_line { |line| output += line }
+      rescue Errno::EIO
+        # GNU/Linux raises EIO when read is done on closed pty
+      ensure
+        Process.wait(pid)
+      end
+    end
+    assert_match version.to_s, output
+
+    output = shell_output("#{bin}/artprint -a butterfly -t Homebrew --width 40")
+    assert_match "( @ : `.", output
+    assert_match "Homebrew", output
   end
 end

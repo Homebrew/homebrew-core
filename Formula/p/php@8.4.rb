@@ -2,9 +2,9 @@ class PhpAT84 < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.4.25.tar.xz"
-  mirror "https://fossies.org/linux/www/php-8.4.25.tar.xz"
-  sha256 "dc1ad8b4109898d9db49744450403874858c23efc685b1032a50bd1e83906848"
+  url "https://www.php.net/distributions/php-8.4.29.tar.xz"
+  mirror "https://fossies.org/linux/www/php-8.4.29.tar.xz"
+  sha256 "f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47"
   license all_of: [
     "PHP-3.01",
 
@@ -37,11 +37,12 @@ class PhpAT84 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "30b20b3a48e3df37abf6bde328c4d0d5288475d63fd49105064d506b23582f3c"
-    sha256 arm64_sequoia: "0defe3137bca2b145971e7b7076449f63e96d914ff1e21e61003131e7ce99443"
-    sha256 arm64_sonoma:  "d0a9105f6e70779e9bafd05b42a7123798660811936883592093ee4c2cfe8e7c"
-    sha256 arm64_linux:   "ba1bb6cb3c8539a085aba5aa7c45f74ca4fe5d6ee06933e39956b813e2e8204b"
-    sha256 x86_64_linux:  "3f690e642215990e64ef6013ded9029d8941db9a9a0effae1be77ed660bd79b6"
+    manifest_sha256 "f1eebbaa404945170e89e2b29e6cce3fa5ee4fd5bf5a93afba8f260fce158a86"
+    sha256 arm64_golden_gate: "b31c4ee23f4ced4859c8d118e303642d170afb8656c021207806bdc13bd3141a"
+    sha256 arm64_tahoe:       "fa1490862f546040ec2d2aea444f69719f0c2fa61dd334a554397941051eb33f"
+    sha256 arm64_sequoia:     "25a9873c44a80fe2d10f4813f6c6012243ed7c8de482bf489aff008c4e5c33a4"
+    sha256 arm64_linux:       "dc78d1eafd638450b8a7a1497e084bd7350c3079ca4ad64831c465a6d4d0ca9c"
+    sha256 x86_64_linux:      "39bb9eb299fc2dd0b3fb89e11eeedbdea47c5c445aa7d6c0b360bf396717e1ea"
   end
 
   keg_only :versioned_formula
@@ -61,14 +62,14 @@ class PhpAT84 < Formula
   depends_on "freetds"
   depends_on "gd"
   depends_on "gmp"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libpq"
   depends_on "libsodium"
   depends_on "libzip"
   depends_on "net-snmp"
   depends_on "oniguruma"
   depends_on "openldap"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "sqlite"
   depends_on "tidy-html5"
@@ -88,6 +89,9 @@ class PhpAT84 < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Allow network access during `:postinstall` and `:test` phases
+  deny_network_access! :build
 
   def install
     inreplace "configure" do |s|
@@ -231,7 +235,7 @@ class PhpAT84 < Formula
     orig_ext_dir = File.basename(extension_dir)
     inreplace bin/"php-config", lib/"php", prefix/"pecl"
 
-    openssl = Formula["openssl@3"]
+    openssl = Formula["openssl@4"]
     %w[development production].each do |mode|
       inreplace "php.ini-#{mode}" do |s|
         # Allow pecl to install outside of Cellar
@@ -370,26 +374,15 @@ class PhpAT84 < Formula
       </FilesMatch>
     EOS
 
-    begin
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf"
+    with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
+    end
 
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
-      sleep 10
-      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      if pid
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      end
-      if fpm_pid
-        Process.kill("TERM", fpm_pid)
-        Process.wait(fpm_pid)
+    with_test_process(sbin/"php-fpm", "-y", "fpm.conf") do
+      with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf") do
+        sleep 10
+        assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
       end
     end
   end

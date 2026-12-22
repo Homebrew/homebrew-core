@@ -2,12 +2,11 @@ class Crystal < Formula
   desc "Fast and statically typed, compiled language with Ruby-like syntax"
   homepage "https://crystal-lang.org/"
   license "Apache-2.0"
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   stable do
-    url "https://github.com/crystal-lang/crystal/archive/refs/tags/1.21.0.tar.gz"
-    sha256 "5e2d69f565553aa7287e76570d4540a231bfdf1a37f3be179f497ef1df8a0d9a"
+    url "https://github.com/crystal-lang/crystal/archive/refs/tags/1.22.3.tar.gz"
+    sha256 "90f2613cc004d5734fe0a0364c3fcac3918e3a50e357ae33bdcb506ac44fcbb1"
 
     resource "shards" do
       url "https://github.com/crystal-lang/shards/archive/refs/tags/v0.20.0.tar.gz"
@@ -21,12 +20,12 @@ class Crystal < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "008aa5f3949504e18a1100dd2ed4d5694ff4376177f3bc9d683754d25ef07d8f"
-    sha256 cellar: :any, arm64_sequoia: "d4738ecb0c7642b9d00d91ca665e7a8d8aaa43541b1e7aa7baf992c7d01f2b37"
-    sha256 cellar: :any, arm64_sonoma:  "1df3d451f7730becd6f19ed5ae8fcb70a18bc1f0a01e8c2a2df63926069ac913"
-    sha256 cellar: :any, sonoma:        "b94a518e6d97f00349300d579f0d98899ffd05a17bdfc90184e42c2a38dce79f"
-    sha256 cellar: :any, arm64_linux:   "85b9e9996abe59d4a87e1b16f08c879ec6cd9978d89d9c7149e3c5bf129ad50a"
-    sha256 cellar: :any, x86_64_linux:  "c10c75388df09b65da27a53d82094fbe3d13052c99bfb3dcfbeeba3b66b5e91e"
+    manifest_sha256 "87913be9540b0ea19a91fbaf07d31413b7463a35dee6393a219a6d0a4c190427"
+    sha256 cellar: :any, arm64_golden_gate: "2d2b742e54aa21abd3acb19669bdbc52a12cac4e7cee479a195cdb69960d1672"
+    sha256 cellar: :any, arm64_tahoe:       "1d9aed5f46f637057e04026bf4331402b3a8406cd66198eedc0a736c247d857f"
+    sha256 cellar: :any, arm64_sequoia:     "7cf4b191e1b38bf62c3d8ae1f93b6f4838dba329dc27cb0eb059e9882529e1d3"
+    sha256 cellar: :any, arm64_linux:       "1f4f5ef69c09be80182b8330a7331893b1f573cb02f89b823ca5eca4b560863f"
+    sha256 cellar: :any, x86_64_linux:      "5d71df3162571f5441b6f99c875ddd173c925cf60e30697e954c92963ed669f0"
   end
 
   head do
@@ -41,8 +40,8 @@ class Crystal < Formula
   depends_on "bdw-gc"
   depends_on "gmp" => :no_linkage # std uses it but it's not linked
   depends_on "libyaml"
-  depends_on "llvm@22"
-  depends_on "openssl@3" # std uses it but it's not linked
+  depends_on "llvm"
+  depends_on "openssl@4" # std uses it but it's not linked
   depends_on "pcre2"
   depends_on "pkgconf" # @[Link] will use pkg-config if available
 
@@ -83,21 +82,15 @@ class Crystal < Formula
     end
   end
 
-  # Check version in `shard.lock` in shards repo.
-  resource "molinillo" do
-    url "https://github.com/crystal-lang/crystal-molinillo/archive/refs/tags/v0.2.0.tar.gz"
-    sha256 "e231cf2411a6a11a1538983c7fb52b19e650acc3338bd3cdf6fdb13d6463861a"
-  end
+  deny_network_access!
 
   def install
-    llvm = deps.find { |dep| dep.name.match?(/^llvm(@\d+)?$/) }
-               .to_formula
     non_keg_only_runtime_deps = deps.filter_map { |dep| dep.to_formula unless dep.build? }
                                     .reject(&:keg_only?)
 
     resource("boot").stage "boot"
     ENV.append_path "PATH", "boot/bin"
-    ENV["LLVM_CONFIG"] = llvm.opt_bin/"llvm-config"
+    ENV["LLVM_CONFIG"] = dep("llvm").opt_bin/"llvm-config"
     ENV["CRYSTAL_LIBRARY_PATH"] = ENV["HOMEBREW_LIBRARY_PATHS"]
     if OS.mac? && (sdk_path = MacOS.sdk_path)
       ENV.append_path "CRYSTAL_LIBRARY_PATH", sdk_path/"usr/lib"
@@ -132,15 +125,6 @@ class Crystal < Formula
 
     # Build shards (with recently built crystal)
     resource("shards").stage do
-      require "yaml"
-
-      shard_lock = YAML.load_file("shard.lock")
-      required_molinillo_version = shard_lock.dig("shards", "molinillo", "version")
-      available_molinillo_version = resource("molinillo").version.to_s
-      odie "`molinillo` resource is outdated!" if required_molinillo_version != available_molinillo_version
-
-      resource("molinillo").stage "lib/molinillo"
-
       shards_build_opts = release_flags + [
         "CRYSTAL=#{buildpath}/bin/crystal",
         "SHARDS=false",

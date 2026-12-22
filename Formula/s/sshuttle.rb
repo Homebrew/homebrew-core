@@ -3,17 +3,19 @@ class Sshuttle < Formula
 
   desc "Proxy server that works as a poor man's VPN"
   homepage "https://github.com/sshuttle/sshuttle"
-  url "https://files.pythonhosted.org/packages/f3/fd/18f958bb11d6ae59c8a1388bf03152499270eb9e2ac5ed544b551a693f4f/sshuttle-1.3.2.tar.gz"
-  sha256 "eeb2eee300a7de16117a86bbb9adb7b0647158edccfb8076f260e0535a439448"
+  url "https://files.pythonhosted.org/packages/a8/40/958254d5c3e24b11e4d25a6be8075cbbc8c968c2d8d11664e9283838eee5/sshuttle-2.1.0.tar.gz"
+  sha256 "6cf782cfe8d25ddb55fc0b27cfaa141fef519e3189153df2f3e06c0932344804"
   license "LGPL-2.1-or-later"
   head "https://github.com/sshuttle/sshuttle.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "d2e5883c37f914d2101e5e1bca23c33181d1950c8ac727c520f17b3e059b61f7"
+    manifest_sha256 "982fdce3f2f010b87e019f92ace7f3a17392469a5f34ff45a93a82db55d08851"
+    sha256 cellar: :any_skip_relocation, all: "2aa01eff9a7fe4de1a3d3be40e6ab64ed8b2fc5a52e27670d5a1a1ea6c2324d1"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     # Building the docs requires installing

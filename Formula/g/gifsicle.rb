@@ -1,8 +1,8 @@
 class Gifsicle < Formula
   desc "GIF image/animation creator/editor"
   homepage "https://www.lcdf.org/gifsicle/"
-  url "https://www.lcdf.org/gifsicle/gifsicle-1.96.tar.gz"
-  sha256 "fd23d279681a6dfe3c15264e33f344045b3ba473da4d19f49e67a50994b077fb"
+  url "https://www.lcdf.org/gifsicle/gifsicle-1.100.tar.gz"
+  sha256 "abc59ee738c8c09d97a5b5e473d00cb43316dbe4af941c4c2840e32ca01df386"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,14 +11,12 @@ class Gifsicle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "33c1243bdc845aa74b15f5e89eb46be030360140687dca87a06eebb30b8d0308"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "75b564ba2a3671f341b02b63b0a8429ea02db301a6ecf1ab346a31d158f44139"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "90eddb31b7d51d074eb66c11a6f7dcbb39e086adf5fa37465e3d6c53f7eb9790"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "bddb0e3c75d143311b6d718302aa0aaa73c2ffa7dec3506087c3302d1397c09e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fddb207d04bf9452a711aa8fdfad464e8a11ced975329263f41025abf1dfaa5c"
-    sha256 cellar: :any_skip_relocation, ventura:       "19fe7f8c9fc05b0998a762d8b57d4736d858e56a24e97b4f23078ab17bbd1e9e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2b41540353a764c3307806e38aa2f3e8d0a7e1af16dd3366e277d6361f0919d4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a1e4342a1be7ae45ff3d7edacfdaee5f4f57753835353ad86e0dc5b3c528e302"
+    manifest_sha256 "5f5b5a469aff3f512ecb36d5f1589dfcb01f8f39c5a96f8551017d27a85194ca"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d803bd7f04cd82c5d9a6e6d76c880d6b19165ea9aa681bea63fd7b7125c779f4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8b8be94ba61052f3f48193cfa188490e2e95ea8e5adb74aed995ae88b401856"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e97afcc9f713cdf4ab400e15ad96cc8f89b75fc6f61a98e136ab91833d2d0c9a"
+    sha256 cellar: :any,                 arm64_linux:       "a9882009f05e438264b43de6f1e41b9bb41ce6f0a2a4b4ecaee843b3fbb8b388"
+    sha256 cellar: :any,                 x86_64_linux:      "08fc611d8f787f17ba04a1c06ce80262eaaee3870d754f595e4856267f257054"
   end
 
   head do
@@ -27,6 +25,8 @@ class Gifsicle < Formula
     depends_on "autoconf" => :build
     depends_on "automake" => :build
   end
+
+  deny_network_access!
 
   def install
     args = %W[

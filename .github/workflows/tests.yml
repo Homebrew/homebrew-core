@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - master
   pull_request:
   merge_group:
 
@@ -38,17 +37,17 @@ jobs:
     strategy:
       matrix:
         stable: [false, true]
-    name: tap_syntax${{ matrix.stable && ' (stable)' || '' }}
-    runs-on: ubuntu-latest
+    name: tap_syntax${{ case(matrix.stable, ' (stable)', '') }}
+    runs-on: ubuntu-24.04-arm
     continue-on-error: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'CI-no-fail-fast-syntax') }}
     container:
-      image: ghcr.io/homebrew/brew:${{ matrix.stable && 'latest' || 'main'}}
+      image: ghcr.io/homebrew/brew:${{ case(matrix.stable, 'latest', 'main') }}
     env:
       HOMEBREW_SIMULATE_MACOS_ON_LINUX: 1
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           core: true
           cask: false
@@ -58,50 +57,51 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /home/linuxbrew/.cache/Homebrew/style
-          key: style-cache-${{ matrix.stable && 'stable-' || 'main-' }}${{ github.sha }}
-          restore-keys: style-cache-${{ matrix.stable && 'stable-' || 'main-' }}
+          key: style-cache-${{ case(matrix.stable, 'stable', 'main') }}-${{ github.sha }}
+          restore-keys: style-cache-${{ case(matrix.stable, 'stable', 'main') }}-
 
-      - run: brew test-bot --only-tap-syntax ${{ matrix.stable && '--stable' || '' }}
+      - run: brew test-bot --only-tap-syntax ${STABLE:+"--stable"}
         env:
           HOMEBREW_SORBET_RECURSIVE: 1
+          STABLE: ${{ case(matrix.stable, '1', '') }}
 
-  formulae_detect:
+  packages_detect:
     if: github.repository_owner == 'Homebrew' && github.event_name != 'push'
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/homebrew/brew:main
     outputs:
-      testing_formulae: ${{ steps.formulae-detect.outputs.testing_formulae }}
-      added_formulae: ${{ steps.formulae-detect.outputs.added_formulae }}
-      deleted_formulae: ${{ steps.formulae-detect.outputs.deleted_formulae }}
+      testing_formulae: ${{ steps.packages-detect.outputs.testing_formulae }}
+      added_formulae: ${{ steps.packages-detect.outputs.added_formulae }}
+      deleted_formulae: ${{ steps.packages-detect.outputs.deleted_formulae }}
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           core: true
           cask: false
 
-      - run: brew test-bot --only-formulae-detect
-        id: formulae-detect
+      - run: brew test-bot --only-packages-detect
+        id: packages-detect
 
       - name: Fetch detected formulae bottles
         if: >
           github.event_name == 'merge_group' ||
           (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') &&
-           github.base_ref != 'master' && github.base_ref != 'main')
+           github.base_ref != 'main')
         env:
-          TESTING_FORMULAE: ${{ steps.formulae-detect.outputs.formulae_to_fetch }}
+          TESTING_FORMULAE: ${{ steps.packages-detect.outputs.formulae_to_fetch }}
         run: brew test-bot --only-bottles-fetch --testing-formulae="$TESTING_FORMULAE"
 
   report_analytics:
     runs-on: ubuntu-slim
-    needs: formulae_detect
+    needs: packages_detect
     if: github.repository_owner == 'Homebrew' && github.event_name == 'pull_request'
     steps:
       - name: Publish Analytics to Summary
         env:
-          TESTING_FORMULAE: ${{needs.formulae_detect.outputs.testing_formulae}}
+          TESTING_FORMULAE: ${{needs.packages_detect.outputs.testing_formulae}}
         run: |
           if [[ -z "$TESTING_FORMULAE" ]]
           then
@@ -135,7 +135,7 @@ jobs:
       pull-requests: read
     if: github.repository_owner == 'Homebrew' && github.event_name == 'pull_request'
     runs-on: ubuntu-slim
-    needs: formulae_detect
+    needs: packages_detect
     outputs:
       syntax-only: ${{ steps.check-labels.outputs.syntax-only }}
       linux-self-hosted: ${{ steps.check-labels.outputs.linux-self-hosted }}
@@ -144,7 +144,6 @@ jobs:
       long-timeout: ${{ steps.check-labels.outputs.long-timeout }}
       test-bot-formulae-args: ${{ steps.check-labels.outputs.test-bot-formulae-args }}
       test-bot-dependents-args: ${{ steps.check-labels.outputs.test-bot-dependents-args }}
-      download-concurrency: ${{ steps.check-labels.outputs.download-concurrency }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -154,9 +153,7 @@ jobs:
         id: check-labels
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          TESTING_FORMULAE: ${{needs.formulae_detect.outputs.testing_formulae}}
-          ADDED_FORMULAE: ${{needs.formulae_detect.outputs.added_formulae}}
-          DELETED_FORMULAE: ${{needs.formulae_detect.outputs.deleted_formulae}}
+          TESTING_FORMULAE: ${{needs.packages_detect.outputs.testing_formulae}}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           retries: 3
@@ -164,20 +161,14 @@ jobs:
             const path = require('path')
             const script = require(path.resolve(`${process.env.SCRIPTS_PATH}/check-labels.js`))
 
-            const formulae_detect = {
-              testing_formulae: `${process.env.TESTING_FORMULAE}`,
-              added_formulae: `${process.env.ADDED_FORMULAE}`,
-              deleted_formulae: `${process.env.DELETED_FORMULAE}`
-            }
-
             try {
-              await script({github, context, core}, formulae_detect, false)
+              await script({github, context, core}, process.env.TESTING_FORMULAE, false)
             } catch (error) {
               console.error(error);
             }
 
   setup_runners:
-    needs: [formulae_detect, setup_tests]
+    needs: [packages_detect, setup_tests]
     if: >
       github.event_name == 'pull_request' &&
       !fromJson(needs.setup_tests.outputs.syntax-only)
@@ -190,12 +181,12 @@ jobs:
     env:
       HOMEBREW_LINUX_SELF_HOSTED: ${{needs.setup_tests.outputs.linux-self-hosted}}
       HOMEBREW_MACOS_LONG_TIMEOUT: ${{needs.setup_tests.outputs.long-timeout}}
-      TESTING_FORMULAE: ${{needs.formulae_detect.outputs.testing_formulae}}
-      DELETED_FORMULAE: ${{needs.formulae_detect.outputs.deleted_formulae}}
+      TESTING_FORMULAE: ${{needs.packages_detect.outputs.testing_formulae}}
+      DELETED_FORMULAE: ${{needs.packages_detect.outputs.deleted_formulae}}
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           core: true
           cask: false
@@ -205,7 +196,7 @@ jobs:
         run: brew determine-test-runners "$TESTING_FORMULAE" "$DELETED_FORMULAE"
 
   tests:
-    needs: [tap_syntax, formulae_detect, setup_tests, setup_runners]
+    needs: [tap_syntax, packages_detect, setup_tests, setup_runners]
     if: >
       github.event_name == 'pull_request' &&
       !fromJson(needs.setup_tests.outputs.syntax-only) &&
@@ -228,7 +219,7 @@ jobs:
       BOTTLES_DIR: ${{matrix.workdir || github.workspace}}/bottles
     steps:
       - name: Pre-test steps
-        uses: Homebrew/actions/pre-build@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/pre-build@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           bottles-directory: ${{ env.BOTTLES_DIR }}
           cleanup: ${{ matrix.cleanup }}
@@ -250,16 +241,15 @@ jobs:
             --deleted-formulae="$DELETED_FORMULAE" \
             <<<"$TEST_BOT_FORMULAE_ARGS"
         env:
-          HOMEBREW_DOWNLOAD_CONCURRENCY: ${{ needs.setup_tests.outputs.download-concurrency }}
           TEST_BOT_FORMULAE_ARGS: ${{ needs.setup_tests.outputs.test-bot-formulae-args }}
-          TESTING_FORMULAE: ${{ needs.formulae_detect.outputs.testing_formulae }}
-          ADDED_FORMULAE: ${{ needs.formulae_detect.outputs.added_formulae }}
-          DELETED_FORMULAE: ${{ needs.formulae_detect.outputs.deleted_formulae }}
+          TESTING_FORMULAE: ${{ matrix.testing_formulae }}
+          ADDED_FORMULAE: ${{ needs.packages_detect.outputs.added_formulae }}
+          DELETED_FORMULAE: ${{ needs.packages_detect.outputs.deleted_formulae }}
         working-directory: ${{ env.BOTTLES_DIR }}
 
       - name: Post-build steps
         if: always()
-        uses: Homebrew/actions/post-build@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/post-build@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           runner: ${{ matrix.runner }}
           cleanup: ${{ matrix.cleanup }}
@@ -271,7 +261,7 @@ jobs:
       pull-requests: read
     if: github.repository_owner == 'Homebrew' && github.event_name == 'pull_request'
     runs-on: ubuntu-slim
-    needs: [setup_tests, formulae_detect]
+    needs: [setup_tests, packages_detect]
     outputs:
       syntax-only: ${{ steps.check-labels.outputs.syntax-only }}
       linux-self-hosted: ${{ steps.check-labels.outputs.linux-self-hosted }}
@@ -281,7 +271,6 @@ jobs:
       dependent-shards: ${{ steps.check-labels.outputs.dependent-shards }}
       test-bot-formulae-args: ${{ steps.check-labels.outputs.test-bot-formulae-args }}
       test-bot-dependents-args: ${{ steps.check-labels.outputs.test-bot-dependents-args }}
-      download-concurrency: ${{ steps.check-labels.outputs.download-concurrency }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -291,9 +280,7 @@ jobs:
         id: check-labels
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          TESTING_FORMULAE: ${{needs.formulae_detect.outputs.testing_formulae}}
-          ADDED_FORMULAE: ${{needs.formulae_detect.outputs.added_formulae}}
-          DELETED_FORMULAE: ${{needs.formulae_detect.outputs.deleted_formulae}}
+          TESTING_FORMULAE: ${{needs.packages_detect.outputs.testing_formulae}}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           retries: 3
@@ -301,20 +288,14 @@ jobs:
             const path = require('path')
             const script = require(path.resolve(`${process.env.SCRIPTS_PATH}/check-labels.js`))
 
-            const formulae_detect = {
-              testing_formulae: `${process.env.TESTING_FORMULAE}`,
-              added_formulae: `${process.env.ADDED_FORMULAE}`,
-              deleted_formulae: `${process.env.DELETED_FORMULAE}`
-            }
-
             try {
-              await script({github, context, core}, formulae_detect, true)
+              await script({github, context, core}, process.env.TESTING_FORMULAE, true)
             } catch (error) {
               console.error(error);
             }
 
   setup_dep_runners:
-    needs: [formulae_detect, setup_dep_tests]
+    needs: [packages_detect, setup_dep_tests]
     if: >
       github.event_name == 'pull_request' &&
       !fromJson(needs.setup_dep_tests.outputs.syntax-only) &&
@@ -329,11 +310,11 @@ jobs:
       HOMEBREW_LINUX_SELF_HOSTED: ${{needs.setup_dep_tests.outputs.linux-self-hosted}}
       HOMEBREW_MACOS_LONG_TIMEOUT: ${{needs.setup_dep_tests.outputs.long-timeout}}
       DEPENDENT_SHARDS: ${{needs.setup_dep_tests.outputs.dependent-shards}}
-      TESTING_FORMULAE: ${{needs.formulae_detect.outputs.testing_formulae}}
+      TESTING_FORMULAE: ${{needs.packages_detect.outputs.testing_formulae}}
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           core: true
           cask: false
@@ -346,7 +327,7 @@ jobs:
 
   test_deps:
     needs:
-      [tap_syntax, formulae_detect, setup_dep_tests, setup_dep_runners, tests]
+      [tap_syntax, packages_detect, setup_dep_tests, setup_dep_runners, tests]
     if: >
       (success() ||
       (failure() &&
@@ -375,7 +356,7 @@ jobs:
       TESTING_FORMULAE: ${{matrix.testing_formulae}}
     steps:
       - name: Pre-test steps
-        uses: Homebrew/actions/pre-build@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/pre-build@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           bottles-directory: ${{ env.BOTTLES_DIR }}
           cleanup: ${{ matrix.cleanup }}
@@ -393,17 +374,16 @@ jobs:
             --tested-formulae="$TESTED_FORMULAE" \
             <<<"$TEST_BOT_DEPENDENTS_ARGS"
         env:
-          HOMEBREW_DOWNLOAD_CONCURRENCY: ${{ needs.setup_dep_tests.outputs.download-concurrency }}
           FORMULAE_DEPENDENTS_SHARD: ${{ matrix.formulae_dependents_shard || '' }}
           TEST_BOT_DEPENDENTS_ARGS: ${{ needs.setup_dep_tests.outputs.test-bot-dependents-args }}
-          TESTED_FORMULAE: ${{ needs.formulae_detect.outputs.testing_formulae }}
+          TESTED_FORMULAE: ${{ needs.packages_detect.outputs.testing_formulae }}
         working-directory: ${{ env.BOTTLES_DIR }}
 
       - name: Steps summary and cleanup
         if: always()
-        uses: Homebrew/actions/post-build@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/post-build@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
-          runner: ${{ runner.os == 'Linux' && format('{0}-deps', matrix.runner) || matrix.runner }}
+          runner: ${{ case(runner.os == 'Linux', format('{0}-deps', matrix.runner), matrix.runner) }}
           cleanup: ${{ matrix.cleanup }}
           bottles-directory: ${{ env.BOTTLES_DIR }}
           logs-directory: ${{ format('{0}/logs', env.BOTTLES_DIR) }}
@@ -433,15 +413,6 @@ jobs:
             # Silence lint error about backtick usage inside single quotes.
             # shellcheck disable=SC2016
             printf '::error ::`tests` job %s.\n' "$result"
-
-            deps_result="${DEPS_TESTS_RESULT}"
-            if [[ "$deps_result" = "skipped" ]]
-            then
-              # Silence lint error about backtick usage inside single quotes.
-              # shellcheck disable=SC2016
-              printf '::error ::`test_deps` job skipped. Do not merge until re-run with `CI-no-fail-fast-deps`\n'
-            fi
-
             exit 1
           fi
 

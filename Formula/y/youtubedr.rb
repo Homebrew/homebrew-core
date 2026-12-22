@@ -1,20 +1,26 @@
 class Youtubedr < Formula
   desc "Download Youtube Video in Golang"
   homepage "https://github.com/kkdai/youtube"
-  url "https://github.com/kkdai/youtube/archive/refs/tags/v2.10.6.tar.gz"
-  sha256 "c334c04c07c3576e911d78b65b068b574e81e33e385f63a86b4862022391240d"
+  url "https://github.com/kkdai/youtube/archive/refs/tags/v2.10.8.tar.gz"
+  sha256 "14ea78ee215a017e8cffa85b3de34f69063c9619ae13eb0154229a67362b03ab"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "049accac2a24feea5955585770e6dbdf33094ac2b5d2b72272c99066bab42db2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "049accac2a24feea5955585770e6dbdf33094ac2b5d2b72272c99066bab42db2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "049accac2a24feea5955585770e6dbdf33094ac2b5d2b72272c99066bab42db2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ebaa5b1f556aae997a5f09774620f28cda593faf13cf150db364ac1f070babe9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c2e1ef375afceeace7ee6847b8abb5c65e33b434e79211e1e7b5ed7f1f6d8e02"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d9fab3a1306590624f89889c85218e5e89b0a899b158a048a96a808b55955005"
+    manifest_sha256 "e6cae99f01fa3403a40302b3b1955ebb7b414c65e388a8ade4fc64f23bd68a61"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b8d7caed31508e087e9fa2cab2a92bee662d05c173667a6c4240dc9f80a5aa31"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8d7caed31508e087e9fa2cab2a92bee662d05c173667a6c4240dc9f80a5aa31"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b8d7caed31508e087e9fa2cab2a92bee662d05c173667a6c4240dc9f80a5aa31"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2fe82860956884e36c7a468b194b196a1265b4189295108e5416a40056f79342"
+    sha256 cellar: :any,                 x86_64_linux:      "e9c476e55e3ca5623d00395b23bafa16c21b9663fd43e46d6708bfc22ba12c39"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.date=#{time.iso8601}"
@@ -30,7 +36,7 @@ class Youtubedr < Formula
     output = pipe_output("#{bin}/youtubedr info https://www.youtube.com/watch?v=pOtd1cbOP7k 2>&1")
     if $CHILD_STATUS.exitstatus.nonzero? && ENV["HOMEBREW_GITHUB_ACTIONS"]
       # CI runners can be blocked by YouTube, https://github.com/kkdai/youtube/issues/336
-      assert_match "can't bypass age restriction:", output
+      assert_match "youtube requires a sign-in to confirm you're not a bot", output
     else
       info_output = output.split("\n")
       assert_match "Title:       History of homebrew-core", info_output[0]

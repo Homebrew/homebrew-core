@@ -1,18 +1,18 @@
 class Firefoxpwa < Formula
   desc "Tool to install, manage and use Progressive Web Apps in Mozilla Firefox"
   homepage "https://pwasforfirefox.filips.si/"
-  url "https://github.com/filips123/PWAsForFirefox/archive/refs/tags/v2.19.0.tar.gz"
-  sha256 "4755ca8828169199c5d9023905660f9f11e3d224f1d8f2d467cb738e4ba03536"
+  url "https://github.com/filips123/PWAsForFirefox/archive/refs/tags/v2.21.0.tar.gz"
+  sha256 "de88cb61365d529c517de4fc41fe0e39a3635454b43ae9127ec936f9d6227b2d"
   license "MPL-2.0"
   head "https://github.com/filips123/PWAsForFirefox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5ed1dab37b5830016b723d0a169facdf28d13ed43c746bf14570f8e54d95fbe2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2d3d8501f8617a4ffe18036799c0e774413ef2a6f24d2c4892fa5e6af8f72b6e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8b0bd7bb0c81b286c1ad4bb11db3909ee22c9539c35639247ead176196f97442"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5256bfebaa5ffbbc331b4281e0efd9f1f4d08023779a2449e571c6c6214697af"
-    sha256 cellar: :any,                 arm64_linux:   "128b0b576b3ecfa732c277cc5753dd1afa98c07912903a4910a5a540b6de80e7"
-    sha256 cellar: :any,                 x86_64_linux:  "aa914b3488472d3bfe60cfba2accc4421a39fe50a91b07f8fb729fcdf6cb40d7"
+    manifest_sha256 "b04a52ddcd8136745b3080782355506f8ba26c76f2baa1a7ff623501fcf92593"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "094570e1cb571d9c87087beb0a8f61b5401ca55791b6dbddbc1bc9454a4a495c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "933e06e57aa94484c8bd46a5ad2d6926c8dd455fe4637af7cc8baef95b228967"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3a9e3f61e7c5f6020d7bea93389cc5342ad07fca0bc23afae646caed3dcd860d"
+    sha256 cellar: :any,                 arm64_linux:       "1306c68723441a388781a847f46c88f0bdd9526930c7898dd73d50efb5267323"
+    sha256 cellar: :any,                 x86_64_linux:      "80c06513c947a2d106424d893f5672563da6643d4b1ab019a5ffed8ea6b34be7"
   end
 
   depends_on "pkgconf" => :build
@@ -20,7 +20,15 @@ class Firefoxpwa < Formula
 
   on_linux do
     depends_on "bzip2" # not used on macOS
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    cd "native" do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
   end
 
   def install

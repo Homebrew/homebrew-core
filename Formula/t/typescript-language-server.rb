@@ -1,16 +1,19 @@
 class TypescriptLanguageServer < Formula
   desc "Language Server Protocol implementation for TypeScript wrapping tsserver"
   homepage "https://github.com/typescript-language-server/typescript-language-server"
-  url "https://registry.npmjs.org/typescript-language-server/-/typescript-language-server-6.0.0.tgz"
-  sha256 "6e23b48efc76af4e70928cdfe62ea6e6cfef67ab4c1e7579c4e82dd284fbdfd2"
+  url "https://registry.npmjs.org/typescript-language-server/-/typescript-language-server-6.1.0.tgz"
+  sha256 "7e32f3958f4ce9f6e5d7169dd091602456896d2768a62a32b5abc62ea51767b0"
   license all_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e32077036e769522780f323b3f6774ac43e163c8559c19f27b8a3eacd77dbd57"
+    manifest_sha256 "5b8854779713b04d33b9945bd7ef840d29f275e724913ecb194c2dcfb09ef684"
+    sha256 cellar: :any_skip_relocation, all: "4cfa66be35975fde5b1266d0daeb38093d71e931f98a7de647d490f4d973ab80"
   end
 
   depends_on "node"
   depends_on "typescript"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

@@ -2,29 +2,21 @@ class Ejdb < Formula
   desc "Embeddable JSON Database engine C11 library"
   homepage "https://ejdb.org"
   url "https://github.com/Softmotions/ejdb.git",
-      tag:      "v2.73",
-      revision: "bc370d1aab86d5e2b8b15cbd7f804d3bbc6db185"
+      tag:      "v2.102",
+      revision: "5f261b70f6b7f96b4ff207d05f44c7f150d47876"
   license "MIT"
   head "https://github.com/Softmotions/ejdb.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "c56f28aa34314717114685cbfbf7590c67747ceb211b0585bb55d97fd607049e"
-    sha256 cellar: :any,                 arm64_sequoia:  "5edce24e64d4033d0cacaa8cfac387a347bb895d7ffb7d93e205581eaa4b32bd"
-    sha256 cellar: :any,                 arm64_sonoma:   "e0b8000aa7f9e587b5c003bc949f897692fd67ee2e2b75024f2c4900495fd68a"
-    sha256 cellar: :any,                 arm64_ventura:  "4d04af75587bace755ce51b52efbb350f21fe9ff68e627e46ba6df5c0b3d802d"
-    sha256 cellar: :any,                 arm64_monterey: "651db63cf52361e30d51e00be5d21d0312a987ecf6fb13ca4db0aaa6e36419fc"
-    sha256 cellar: :any,                 arm64_big_sur:  "a8c53e49e903e393a00c1f8f252f24427aa3d597621b0a60aa625fed023e47f6"
-    sha256 cellar: :any,                 sonoma:         "52d1253849cb1549564033fce4841d5c0b5b67f9802eda77bd171d39b5e74279"
-    sha256 cellar: :any,                 ventura:        "d1ea43ae8a72ba4c3fd46ea22cc0959a6db9ef46d99dad2443ed1896b6f745ca"
-    sha256 cellar: :any,                 monterey:       "be42fe4d45f8c3ee1e9780df885e2a9176685f741ba936cc7969e7a1dffb881a"
-    sha256 cellar: :any,                 big_sur:        "d015a8db5f02bc71e50daf8dfc76ac9224815abab9637bdb19bbb1adf814ad4d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "4e728b6fa0f94e81ba515b9e8d134b46846ffc6d880302c0a6557806076296ee"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "69a8f6d1769f13275c84bb8b1bc96eb68727d85863bbf4f423f6cc6aefa1aed9"
+    manifest_sha256 "9363d161b3c22e0cd1d92fc3ebb85291d72c2c0c2f9cb7e852d0faa4550f4d63"
+    sha256 cellar: :any, arm64_golden_gate: "8dec69882cd76d9f5331e8d54fbae4e470e9db3aaa8c61813ec4dcdf066da1bd"
+    sha256 cellar: :any, arm64_tahoe:       "3922cab1df8c5d888e1eea71848f659cf9707f7ec6eb2e5b8dae7d2a8d4d65ab"
+    sha256 cellar: :any, arm64_sequoia:     "5746a422b4ba40e91b102fcd952b01bcd3537f86d23e414a68a9f91f9f02e4ad"
+    sha256 cellar: :any, arm64_linux:       "917f4298a99a3af5a6fbeb6fa18713d406be8c2a5acd573deceaa40df8c59b19"
+    sha256 cellar: :any, x86_64_linux:      "bf4b4fd444b2ddbe6c67da4fdf313aaffc24b3fa52abfbae966cbde3eac41fdc"
   end
 
-  depends_on "cmake" => :build
-
-  uses_from_macos "curl" => :build
+  depends_on "pkgconf" => :build
 
   fails_with :gcc do
     version "7"
@@ -34,11 +26,48 @@ class Ejdb < Formula
     EOS
   end
 
+  resource "iwnet" do
+    url "https://github.com/Softmotions/iwnet/archive/refs/tags/v1.8.0.tar.gz"
+    sha256 "f24d94a10542ef1a8cdf6780fca75c3376398321f041698d2a33b33627b2f4fc"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/Softmotions/ejdb/refs/tags/v#{LATEST_VERSION}/Autark"
+      regex(%r{/iwnet/archive/refs/tags/v?(\d+(?:\.\d+)+)\.zip}i)
+    end
+  end
+
+  # iowow is pinned by iwnet rather than ejdb, so follow iwnet's default branch
+  resource "iowow" do
+    url "https://github.com/Softmotions/iowow/archive/refs/tags/v1.7.3.tar.gz"
+    sha256 "ede6541dcad267801482c169f484afc7128a0ca899943af001fab76c1ffb2583"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/Softmotions/iwnet/refs/heads/master/iowow.autark"
+      regex(%r{/iowow/archive/refs/tags/v?(\d+(?:\.\d+)+)\.zip}i)
+    end
+  end
+
+  deny_network_access! :test
+
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
-    ENV.deparallelize # CMake Error: WSLAY Not Found
-    system "cmake", "--build", "build"
-    system "cmake", "--install", "build"
+    resources.each do |r|
+      r.stage buildpath/r.name
+    end
+
+    # Keep dependency libraries in Homebrew's lib directory on Linux too.
+    inreplace ["iwnet.autark", "iwnet/iowow.autark"], "--prefix", "--libdir=lib --prefix"
+
+    # Use the staged resource instead of downloading it.
+    inreplace "iwnet/iowow.autark",
+              %r{https://github\.com/Softmotions/iowow/archive/\S+\.zip},
+              "dir://#{buildpath}/iowow"
+
+    # Bundled peg's `make install` can copy its man page before creating the directory
+    jobs = ENV.make_jobs
+    ENV.deparallelize
+
+    system "./build.sh", "--prefix=#{prefix}", "--libdir=lib", "--jobs=#{jobs}",
+                         "-DIWNET_URL=dir://#{buildpath}/iwnet", "-DEJDB_BUILD_SHARED_LIBS=1"
   end
 
   test do
@@ -116,7 +145,7 @@ class Ejdb < Formula
       }
     C
 
-    system ENV.cc, "-I#{include}/ejdb2", "test.c", "-L#{lib}", "-lejdb2", "-o", testpath/"test"
+    system ENV.cc, "-I#{include}/ejdb2", "test.c", "-L#{lib}", "-Wl,-rpath,#{lib}", "-lejdb2", "-o", testpath/"test"
     system "./test"
   end
 end

@@ -2,9 +2,10 @@ class Kapacitor < Formula
   desc "Open source time series data processor"
   homepage "https://github.com/influxdata/kapacitor"
   url "https://github.com/influxdata/kapacitor.git",
-      tag:      "v1.8.6",
-      revision: "ab88ca501f0ce0873dd837bee8643ef64f4d518b"
+      tag:      "v1.8.9",
+      revision: "acdeb951399e424437df095eea22d71422df8dd0"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/influxdata/kapacitor.git", branch: "master"
 
   livecheck do
@@ -13,30 +14,42 @@ class Kapacitor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7c3bb986375c4e6ad9f6a2ff2f9bd2f4b9498037ce8dcac1386173ddebcd35a5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "976a2f80f1773a2f7cf1fb0ba7070e306764deb43b7d2decef53185ed7b8016f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0f2baf08a8efad92ac0ba6badf160dd7816a5017f218a6ec97d3f0ee0e1a1210"
-    sha256 cellar: :any_skip_relocation, sonoma:        "49247f7c6d705941c141f864dbc946349d0c3b560b9a41e495e3e4d6386d67fc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a6d78e06c5a2426d6f9d40e2cccaed1d529d95c0266481d90e107eb07c800b9f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6561b70701cb82e1390bf52d2eaf674cdce8c8b529c3358f6cadababce7950e5"
+    manifest_sha256 "d619efee519fe5692cb8302d8cd0005484fdb6211e121224497248bf0107c48a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69be42df44208979c89ab5757af10b71686458acfa99bfd59ef423de21956fab"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2428a28404fb19f38d9668ce56501c99070a200570d53cb61a29263f12a86c5e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37cc0a50deff63ee105d9311dae6f783c637f00ea3431db6c094a4de8839f101"
+    sha256 cellar: :any,                 arm64_linux:       "dbaad8fab63e85890dc9fb3ef8b93c1ec2b8b004328e20133687a0dea5a111b9"
+    sha256 cellar: :any,                 x86_64_linux:      "6c65c502838dbc554f3c7092fda9c920620aaad0d161e8caa584642f3153bd10"
   end
 
-  # TODO: unpin go@1.26 when kapacitor supports go 1.27
-  # ref: https://github.com/influxdata/kapacitor/pull/2902
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
   depends_on "pkgconf" => :build # for `pkg-config-wrapper`
   depends_on "rust" => :build
 
   # NOTE: The version here is specified in the go.mod of kapacitor.
   # If you're upgrading to a newer kapacitor version, check to see if this needs upgraded too.
   resource "pkg-config-wrapper" do
-    url "https://github.com/influxdata/pkg-config/archive/refs/tags/v0.2.12.tar.gz"
-    sha256 "23b2ed6a2f04d42906f5a8c28c8d681d03d47a1c32435b5df008adac5b935f1a"
+    url "https://github.com/influxdata/pkg-config/archive/refs/tags/v0.3.1.tar.gz"
+    sha256 "11776c4f44b4d338619723cba1a6ef716573e80a358b0943ff2e2a86129ca8d5"
 
     livecheck do
       url "https://raw.githubusercontent.com/influxdata/kapacitor/v#{LATEST_VERSION}/go.mod"
       regex(/pkg-config\s+v?(\d+(?:\.\d+)+)/i)
     end
+  end
+
+  # `test do` block runs a local kapacitord server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+    resource("pkg-config-wrapper").stage do
+      system "go", "mod", "download"
+    end
+    # `pkg-config-wrapper` drives a cargo build of libflux inside the `flux`
+    # Go module during `install`; warm the cargo cache for it here.
+    flux_dir = Utils.safe_popen_read("go", "list", "-m", "-f", "{{.Dir}}", "github.com/influxdata/flux").chomp
+    system "cargo", "fetch", "--manifest-path", "#{flux_dir}/libflux/Cargo.toml", *std_cargo_fetch_args
   end
 
   def install
@@ -46,9 +59,11 @@ class Kapacitor < Formula
     ENV.append_to_rustflags "--allow hidden_glob_reexports"
     # `flux` Workaround for `error: value assigned to `<varname>` is never read`
     ENV.append_to_rustflags "--allow unused_assignments"
+    # `flux` Workaround for `error: use of deprecated associated function` with `rust` 1.99+
+    ENV.append_to_rustflags "--allow deprecated"
 
     # Workaround to avoid patchelf corruption when cgo is required (for flux)
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       ENV["CGO_ENABLED"] = "1"
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"
@@ -97,13 +112,9 @@ class Kapacitor < Formula
     ENV["KAPACITOR_INFLUXDB_0_ENABLED"] = "false"
     ENV["KAPACITOR_REPORTING_ENABLED"] = "false"
 
-    begin
-      pid = spawn "#{bin}/kapacitord -config #{testpath}/config.toml"
+    with_test_process(bin/"kapacitord", "-config", testpath/"config.toml", signal: "INT") do
       sleep 20
       shell_output("#{bin}/kapacitor list tasks")
-    ensure
-      Process.kill("SIGINT", pid)
-      Process.wait(pid)
     end
   end
 end

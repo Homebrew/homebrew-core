@@ -1,13 +1,15 @@
 class Crun < Formula
   desc "Fast and lightweight fully featured OCI runtime and C library"
   homepage "https://github.com/containers/crun"
-  url "https://github.com/containers/crun/releases/download/1.29.1/crun-1.29.1.tar.zst"
-  sha256 "0fc095f629b6bba010b0cfa8b25ca1f769455e8891e06eb62c829ddc92ea2cad"
+  url "https://github.com/containers/crun/releases/download/1.32/crun-1.32.tar.zst"
+  sha256 "db19d11654d27631f14d8db79c30eea0fda40f2ed166470a3be22b2650dbf7e9"
   license any_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_linux:  "4d91b9badf593c9fbe77f2d14b0e30d1612ac97a7b1d3174f9672e939b93d538"
-    sha256 cellar: :any, x86_64_linux: "53d354b9b1a01ffb2bf49ed319e156290447e654a2e1b34f69f1b6eea4d456fd"
+    manifest_sha256 "b0dc379c4a470fb190756878635971c86f5b2451bc130db1872936bedd16ee26"
+    sha256 cellar: :any, arm64_linux:  "7382d31fb7208516ba5cc956ba54ba1694b781915c2e844ac7df7cd1cdc45670"
+    sha256 cellar: :any, x86_64_linux: "f627f95a3646294c2b00895c250b7daa630184c2bd0816f184866ddaed65a766"
   end
 
   head do
@@ -20,13 +22,15 @@ class Crun < Formula
 
   depends_on "go-md2man" => :build
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
 
   depends_on "json-c"
   depends_on "libcap"
   depends_on "libseccomp"
   depends_on :linux
   depends_on "systemd"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?

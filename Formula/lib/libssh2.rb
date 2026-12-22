@@ -6,7 +6,7 @@ class Libssh2 < Formula
   mirror "http://download.openpkg.org/components/cache/libssh2/libssh2-1.11.1.tar.gz"
   sha256 "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7"
   license "BSD-3-Clause"
-  revision 4
+  revision 7
   compatibility_version 1
 
   livecheck do
@@ -15,14 +15,12 @@ class Libssh2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "2700fe402d514ccc6de4d21bf893fea1f346c97ff1668a448a1db1aa2e67c900"
-    sha256 cellar: :any, arm64_sequoia: "cb769ecbc0bbe4c71dd2c1dfd95b5b44433824065cce6e9a7ba639b835f54263"
-    sha256 cellar: :any, arm64_sonoma:  "09fc033c60259a35c9e485134ad1244b130eaee32881a42d0220c6dae70585ae"
-    sha256 cellar: :any, tahoe:         "d53208e08777656d275e00f505a50cf1ed2980e0613c5802036002db95c175e9"
-    sha256 cellar: :any, sequoia:       "77458987f6ef9dc1a0c888f0ae98705e6e8c2b1073dbf6b314042e814d18e68d"
-    sha256 cellar: :any, sonoma:        "75fe7a276a6749ac0b5d41e6887bb520f616c3fb68288913b92699de61844793"
-    sha256 cellar: :any, arm64_linux:   "a88a923e03603ee53c0486e6e17f43df283bb10faee8c42ca9c262fdfc12e6e6"
-    sha256 cellar: :any, x86_64_linux:  "97de8d2b3b5ba7320aa04d16f11f98e86b79b70906ac8009fe5e4249b2d3c0b0"
+    manifest_sha256 "d0a27f5b2c7c1545a23ccbe7ab27f8f1f1dab8afd91a755a49a3b52366db250c"
+    sha256 cellar: :any, arm64_golden_gate: "5556a728575577915ed43171a3881c8aeed3d0d62c24d1eb13798f8a6a03834d"
+    sha256 cellar: :any, arm64_tahoe:       "d51f26fef662c9f562f8d6bee348c9e9fdd2a917cc96bb1b26aa53116b9e7481"
+    sha256 cellar: :any, arm64_sequoia:     "e0cd7666188510728b2e133ddfab7357437f4df5c347dfbe12cc89d8c06bd2ee"
+    sha256 cellar: :any, arm64_linux:       "d429e38ea1d9345a3590d16e1ef79b2d10b9689ac1b02f175c3725ded666d76e"
+    sha256 cellar: :any, x86_64_linux:      "67939513d8a056ee430572396dcae0446e75f7a6963cc34771971fc9eb2dfefb"
   end
 
   head do
@@ -33,7 +31,7 @@ class Libssh2 < Formula
     depends_on "libtool" => :build
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -126,13 +124,33 @@ class Libssh2 < Formula
     resolves "CVE-2026-66035"
   end
 
+  # Backport of https://github.com/libssh2/libssh2/commit/631e2f82a32ef016299ebb1af66efeae0161f68e
+  # Remove with the next release.
+  patch do
+    url "https://github.com/libssh2/libssh2/commit/631e2f82a32ef016299ebb1af66efeae0161f68e.patch?full_index=1"
+    sha256 "a790ab6c15c8dd6300ca8a651121ecc91e90e0eda1a221ad8108f51de05e1cf3"
+    type :backport
+    resolves "OSV-2025-90", "OSV-2025-92"
+  end
+
+  # Disable deprecated algorithms; remove with the next release containing this fix.
+  patch do
+    url "https://github.com/libssh2/libssh2/commit/b89858b83d68d7e29e0c5b0bb803f8a68271710c.patch?full_index=1"
+    sha256 "76bdf62172e16e2f74fdde35cd3daa3db27b753c48c4a7bdfd295463444eb936"
+    type :backport
+    resolves "OSV-2022-24", "OSV-2024-847"
+  end
+
+  deny_network_access!
+
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --disable-silent-rules
       --disable-examples-build
       --with-openssl
       --with-libz
-      --with-libssl-prefix=#{formula_opt_prefix("openssl@3")}
+      --with-libssl-prefix=#{openssl_prefix}
     ]
 
     system "./buildconf" if build.head?

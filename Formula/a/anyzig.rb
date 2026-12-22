@@ -1,40 +1,51 @@
 class Anyzig < Formula
   desc "Universal zig executable that runs any version of zig"
   homepage "https://github.com/marler8997/anyzig"
-  url "https://github.com/marler8997/anyzig/archive/refs/tags/v2026_03_26.tar.gz"
-  sha256 "bad066c1d98a4ac469cf1d9a0203a3be65425d4cd0bc1f1a3dbf042ebb9c1c62"
+  url "https://github.com/marler8997/anyzig/archive/refs/tags/v2026_11_12.tar.gz"
+  sha256 "5403be7549905990e98f036f920536cbf5948008a818cfb1587e408029333133"
   license "MIT"
 
-  no_autobump! because: :incompatible_version_format
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:[._]\d+)+)$/i)
+    strategy :git do |tags, regex|
+      tags.filter_map { |tag| tag[regex, 1]&.tr("_", ".") }
+    end
+  end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b74b8a10618d168a874dfb7cbb1bd8a32a81347b6a818f223b47867090b86f23"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e325f79fe7feec7d8be39362aeb50782bf324ea99c074fb1eb392dc7991e0b96"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "22edb36bfb2d62b7c3e70b970fb811fc9c3609eefe87181d5e7c5200b2e8a206"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1b8227dc878ab1f9ddb379e15ae0d886f40dcdd4a472314c6fb96eafe96a075c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eff964177238e0129e2dce0d96b6e0c09a690da2135148607b6597f409179034"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0ec5b50befefe7b3e36c11b2ad750ba9e64905a1594fc3ec5d74a08b5e8abd82"
+    manifest_sha256 "2be93c04f9e6b5d62c60ad9fe1e1abc5a0e0c5ec16230e06ac6a6cafcf054250"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6004e78570797f615903092c18a3f5e8ba15ef1894514f0ebc2b528418179880"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c85a54f13e90b84484c214ad3413723c828c414aabbf41f08a7103c6db9cbe6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63a2f299e178d499dbce83ae53551ec92de8926585fd0f29ce8987d97813c306"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb9566d6579255093365e7e67c4c70081299ba9c92e2daca1a8ee22a439640af"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a65799eb719b1d60b83dfe63ade4ed967dce2979687f86c9c7bf1143ca407f98"
   end
 
-  # Aligned to `zig@0.14` formula. Can be removed if upstream updates to newer Zig.
-  deprecate! date: "2026-08-19", because: "does not build with Zig >= 0.15"
-  disable! date: "2027-08-19", because: "does not build with Zig >= 0.15"
+  keg_only "it conflicts with zig"
 
-  depends_on "zig@0.14" => :build # https://github.com/marler8997/anyzig/pull/76
+  depends_on "zig" => :build
 
-  on_macos do
-    depends_on maximum_macos: [:sequoia, :build] # TODO: remove with Zig 0.15+
+  deny_network_access!
+
+  def fetch
+    system "zig", "build", "--fetch=all"
   end
-
-  conflicts_with "zig", because: "both install `zig` binaries"
 
   def install
-    args = %W[-Dforce-version=v#{version.to_s.tr(".", "_")}]
+    # zig-patch preserves the read-only permissions of Homebrew's Zig standard library.
+    cp_r formula_opt_lib("zig")/"zig", buildpath/"zig-lib"
+    chmod_R "u+w", buildpath/"zig-lib"
+    ENV["ZIG_LIB_DIR"] = buildpath/"zig-lib"
+
+    archive_version = version.to_s.tr(".", "_")
+    args = %W[-Dforce-version=v#{archive_version}]
     system "zig", "build", *args, *std_zig_args
   end
 
   test do
-    assert_match "v#{version.to_s.tr(".", "_")}", shell_output("#{bin}/zig any version").strip
+    archive_version = version.to_s.tr(".", "_")
+    assert_match "v#{archive_version}", shell_output("#{bin}/zig any version").strip
     system bin/"zig", "any", "list-installed"
   end
 end

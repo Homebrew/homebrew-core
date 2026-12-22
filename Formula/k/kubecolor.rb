@@ -1,22 +1,28 @@
 class Kubecolor < Formula
   desc "Colorize your kubectl output"
   homepage "https://kubecolor.github.io/"
-  url "https://github.com/kubecolor/kubecolor/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "7c56c03e5a72ad8d78a0da317ef6e1b7aa56dd573854e4277f544707e4f85c1f"
+  url "https://github.com/kubecolor/kubecolor/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "2b2b9d845f5eadd025c16718c6f0e62557cc345fef1c036292c62f9473964301"
   license "MIT"
   head "https://github.com/kubecolor/kubecolor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "047f880ed5a77aa531444fba7011668e0a809120b6c2db4ee2baf0adb7d612b7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "047f880ed5a77aa531444fba7011668e0a809120b6c2db4ee2baf0adb7d612b7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "047f880ed5a77aa531444fba7011668e0a809120b6c2db4ee2baf0adb7d612b7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "85ba0dbfd11497501694537435b603ad3551218704d99859a95d9f9e92d896ab"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3142ed58b0c4c6470136b681ef72470717af9cd5e76fffc9cf29d07403819c25"
-    sha256 cellar: :any,                 x86_64_linux:  "fb07a18e26f80f9e50155d095417f93a04013014e4857e072cdc73065ef5389f"
+    manifest_sha256 "dbea8e333d89867b16aef4ef90c523298c4e72e3e6303b8ace57ce92a343df9d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24399f44b9380f07abd26927bb03e282b9ae2cf1dab5f8d065b6b5fd6068e793"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24399f44b9380f07abd26927bb03e282b9ae2cf1dab5f8d065b6b5fd6068e793"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24399f44b9380f07abd26927bb03e282b9ae2cf1dab5f8d065b6b5fd6068e793"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f30c403f4cf8ba382c3c8f5a2e34fb9fadae8edc4ee94b2f97e39d97769927bf"
+    sha256 cellar: :any,                 x86_64_linux:      "136993e3cb2399bdcbe44556fdeabdab0a5e500aabd967763c6a582b3e706368"
   end
 
   depends_on "go" => :build
   depends_on "kubernetes-cli" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.Version=v#{version}"

@@ -3,10 +3,10 @@ class Nginx < Formula
   homepage "https://nginx.org/"
   # Use "mainline" releases only (odd minor version number), not "stable"
   # See https://www.nginx.com/blog/nginx-1-12-1-13-released/ for why
-  url "https://nginx.org/download/nginx-1.31.5.tar.gz"
-  sha256 "e951607d534836624bd36b6b45a71dbfb055237deae3738da6bbf3270dada279"
+  url "https://nginx.org/download/nginx-1.31.11.tar.gz"
+  sha256 "70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e"
   license "BSD-2-Clause"
-  compatibility_version 10
+  compatibility_version 16
   head "https://github.com/nginx/nginx.git", branch: "master"
 
   livecheck do
@@ -15,14 +15,15 @@ class Nginx < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2285e889a085372c5165266cd9f364dee9219593b1903783498b763b8973f93b"
-    sha256 arm64_sequoia: "9a7a468f0702b6e2dc423af5bc95b4b0ac6768d16e42cb9fcfba6634c48e409b"
-    sha256 arm64_sonoma:  "a41fc855d10b32a7b630e17bd408d1f62ebf1037585bbe564cfb70b6e641a283"
-    sha256 arm64_linux:   "0637837a24ae15f8bc955f592dfcf41ea22868bcdf790717003135a6e971d89d"
-    sha256 x86_64_linux:  "2dbdb48babfc0854407447bd878645694d12b2c166a12f3852904c1c05f51c75"
+    manifest_sha256 "b43adc991da60642ee304d37d44e782fbdbc3b8bd80e1a7deaafa9b76e202192"
+    sha256 arm64_golden_gate: "286a07f09ee4f5bd556c6a638d8fd66943615f82551cce19c841d63eb6627a3b"
+    sha256 arm64_tahoe:       "49b395ff82ebf72ba8f9515aebdfe91d810ac7d546fffe761b61d0294c88eb6b"
+    sha256 arm64_sequoia:     "00cb7cc0086a1d318740b84020207177dc7c2a92783422732c535a9869c153ec"
+    sha256 arm64_linux:       "add9c1eac69363feac203709a44f44dde923c3783dfa6f6ce9b4938bfa924b30"
+    sha256 x86_64_linux:      "bc92f70ed39143a3f2c959571cf39714cb91ebace85537b20371f851df07f761"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "xz" => :build
@@ -35,6 +36,9 @@ class Nginx < Formula
   # Allow broken symlink to be created by post install
   skip_clean "html"
 
+  # Test starts a local nginx server
+  allow_network_access! :test
+
   def install
     # keep clean copy of source for compiling dynamic modules e.g. passenger
     (pkgshare/"src").mkpath
@@ -46,8 +50,9 @@ class Nginx < Formula
       s.gsub! "    #}\n\n}", "    #}\n    include servers/*;\n}"
     end
 
-    cc_opt = "-I#{formula_opt_include("pcre2")} -I#{formula_opt_include("openssl@3")}"
-    ld_opt = "-L#{formula_opt_lib("pcre2")} -L#{formula_opt_lib("openssl@3")}"
+    openssl = dep("openssl")
+    cc_opt = "-I#{formula_opt_include("pcre2")} -I#{openssl.opt_include}"
+    ld_opt = "-L#{formula_opt_lib("pcre2")} -L#{openssl.opt_lib}"
 
     args = %W[
       --prefix=#{prefix}

@@ -6,8 +6,14 @@ class Flash < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "3a714e57507324146add8343ea941623d58753643b86514399b78eb6f784c8f4"
     sha256 cellar: :any_skip_relocation, all: "7ba28ca5b0372393c667b70b7841d4b9b6f587e9ce0c0c1a6bf9bb67dddec577"
   end
+
+  deprecate! date: "2026-11-27", because: :repo_archived
+  disable! date: "2027-11-27", because: :repo_archived
+
+  deny_network_access!
 
   def install
     bin.install "flash"

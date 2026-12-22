@@ -7,17 +7,22 @@ class Asciidoc < Formula
   sha256 "d9f13c285981b3c7eb660d02ca0a2779981e88d48105de81bb40445e60dddb83"
   license "GPL-2.0-or-later"
   revision 1
+  compatibility_version 1
   head "https://github.com/asciidoc-py/asciidoc-py.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "1bc7364d821058b91231a5ccf9481b508bd85713522c2d2702c51807feecef78"
+    rebuild 1
+    manifest_sha256 "630c530136c3acea91f13420d937f905b0afeb5fabf0f164740a02794469a395"
+    sha256 cellar: :any_skip_relocation, all: "7855ebed76e3eb32109ab72cf0013683ef9a34213b8c7dc7aab9b7141db99067"
   end
 
   depends_on "docbook"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "source-highlight"
 
   uses_from_macos "libxml2"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

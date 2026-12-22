@@ -1,8 +1,8 @@
 class Gost < Formula
   desc "GO Simple Tunnel - a simple tunnel written in golang"
   homepage "https://gost.run/"
-  url "https://github.com/go-gost/gost/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "2a65e2da14fef6b6da8d4e32a8bc62e39970dbb141db42bc6f5821f90ac1e9a3"
+  url "https://github.com/go-gost/gost/archive/refs/tags/v3.3.3.tar.gz"
+  sha256 "2c79c7675894cfd5849d646f037dc82e4278cd43439e3e0b0160fdf112269564"
   license "MIT"
   head "https://github.com/go-gost/gost.git", branch: "master"
 
@@ -12,16 +12,24 @@ class Gost < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7f7625d05dbe9b50a1f7dac7bfa17a5e9683ab3ea865c62ebdf12c4bc380e9fa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0d4e8bf9fa72d8eb49ffb1ce702f8f01f3a230a7b292d28e18d0187430e7c230"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1238386751302b5bca7602e0ff2074a4e2b3474ae664d10b7006ce28d94d1901"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1719e4fcdab08676af111c791e8407a9a2fe899a2503c0f499eb57fcfeb2ff85"
-    sha256 cellar: :any,                 x86_64_linux:  "c7847986d95a3eeb747872885f2bce043229758187977b28a8bd459870b18df8"
+    manifest_sha256 "67caead79b8eb8664528cd5f1f56f1edb31f904d056e2b3aad2d0c1675f8e4a8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "adb13bfc76e0932f92b344d81f0fd9f18fb6a82be3b379ec0e0d25010e7af6c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8a3c880db2b207ada8a3a51e779a8a0e6e65c9d8d84da87882cf1fd131e40446"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8cfbc2edcf33ba62ec935dbca0d208a7b45c8f3032f59c2f2308ca9d7e584b6f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1056c80d076fac6995eba1182fe7ec52c962e651b8d7b2f83fe903ec3895ba06"
+    sha256 cellar: :any,                 x86_64_linux:      "37493978bcad3e7350b8c294472ef8445fcedd3806e6fa5f016011044e7e828a"
   end
 
   depends_on "go" => :build
 
   conflicts_with "vulsio-gost", because: "both install `gost` binaries"
+
+  # `test do` block runs a local proxy server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/gost"
@@ -52,17 +60,15 @@ class Gost < Formula
           listener:
             type: tcp
     YAML
-    pid = spawn bin/"gost", "-C", testpath/"gost.yml"
-    sleep 2
-    output = shell_output("curl --max-time 10 -I -x #{bind_address} https://github.com")
-    assert_match %r{HTTP/\d+(?:\.\d+)? 200}, output
-    assert_match(/Server: GitHub.com/i, output)
+    with_test_process(bin/"gost", "-C", testpath/"gost.yml") do
+      sleep 2
+      output = shell_output("curl --max-time 10 -I -x #{bind_address} https://github.com")
+      assert_match %r{HTTP/\d+(?:\.\d+)? 200}, output
+      assert_match(/Server: GitHub.com/i, output)
 
-    output = shell_output("curl --max-time 10 -I --socks5-hostname #{bind_address} https://github.com")
-    assert_match %r{HTTP/\d+(?:\.\d+)? 200}, output
-    assert_match(/Server: GitHub.com/i, output)
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      output = shell_output("curl --max-time 10 -I --socks5-hostname #{bind_address} https://github.com")
+      assert_match %r{HTTP/\d+(?:\.\d+)? 200}, output
+      assert_match(/Server: GitHub.com/i, output)
+    end
   end
 end

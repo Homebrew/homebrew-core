@@ -1,8 +1,8 @@
 class Newsboat < Formula
   desc "RSS/Atom feed reader for text terminals"
   homepage "https://newsboat.org/"
-  url "https://newsboat.org/releases/2.44/newsboat-2.44.tar.xz"
-  sha256 "8cb376b14c44809750a41b74c239a47092edb8e496f657c38af9b852dd8e4ea4"
+  url "https://newsboat.org/releases/2.45.1/newsboat-2.45.1.tar.xz"
+  sha256 "bf7dd8c99f60220b659607a03d8f56ecaba4f697ac29984504108575b4a41474"
   license "MIT"
   head "https://github.com/newsboat/newsboat.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Newsboat < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "91917308c99d3f4c520f0212ab9f597345105d5341a643521b48712f3f1d90ae"
-    sha256 arm64_sequoia: "b809a6a65a626b2e779f57a8c7d2e4e33167fcf69f13e6254621689064ccaffa"
-    sha256 arm64_sonoma:  "7fb79dbc72d0137d2925ed7522f85b6efc789876abca75d916520176518c127f"
-    sha256 sonoma:        "c4b1492ed64c4065c4728491cde8c2de33beebad6297b16a71462db45c473e06"
-    sha256 arm64_linux:   "d000281082142d1e0d75047862d81b52040c6e6a9e617b1fb8d43b050da2d11f"
-    sha256 x86_64_linux:  "b395a1bb45221e70742c3b45ec172f6bd79db497af79e2ed63b62d5166a5c03a"
+    manifest_sha256 "4f74e9e3f300cc6e5d9f4269fc4b110fc408b1a335d8a480418929e0100f805b"
+    sha256 arm64_golden_gate: "65f6e4342e40360b603fb28f9830e44ae015bea7dbe633dfa5f450e3c069945b"
+    sha256 arm64_tahoe:       "0c2ff6cc5e5145d8155272cd666926558ecefda18a82807c9a84aca98809d0ac"
+    sha256 arm64_sequoia:     "b6479318b3f7e5ab216b5211d9ed0d09e911a2a2629c2572b179cebcfa727b03"
+    sha256 arm64_linux:       "29f5fcac6ad6f156943de04e697a7453dc3696a85cd964f444082cbfe9f7d8e3"
+    sha256 x86_64_linux:      "bf2c487832841680d113e2fef858c1a0c76922e124ec4e8d181e9c9e854b7f2d"
   end
 
   depends_on "asciidoctor" => :build
@@ -52,9 +52,15 @@ class Newsboat < Formula
   # They do not want to be the new upstream, but use that fork as a temporary
   # workaround until they migrate to some rust crate
   # https://github.com/newsboat/newsboat/issues/232
-  resource("libstfl") do
+  resource "libstfl" do
     url "https://github.com/newsboat/stfl.git",
         revision: "bbb2404580e845df2556560112c8aefa27494d66"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -94,11 +100,9 @@ class Newsboat < Formula
       cp (libexec/"lib/libstfl.so"), (libexec/"lib/libstfl.so.0") if OS.linux?
     end
 
-    gettext = Formula["gettext"]
-
-    ENV["GETTEXT_BIN_DIR"] = gettext.opt_bin.to_s
-    ENV["GETTEXT_LIB_DIR"] = gettext.lib.to_s
-    ENV["GETTEXT_INCLUDE_DIR"] = gettext.include.to_s
+    ENV["GETTEXT_BIN_DIR"] = formula_opt_bin("gettext")
+    ENV["GETTEXT_LIB_DIR"] = formula_opt_lib("gettext")
+    ENV["GETTEXT_INCLUDE_DIR"] = formula_opt_include("gettext")
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
 
     # Remove once libsftl is not used anymore

@@ -1,13 +1,13 @@
 class FfmpegAT4 < Formula
   desc "Play, record, convert, and stream audio and video"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-4.4.8.tar.xz"
-  sha256 "c73848c4ae283d9eaee7be3b276affbc3543380483555500d0dd2c9b7e1c39c3"
+  url "https://ffmpeg.org/releases/ffmpeg-4.4.9.tar.xz"
+  sha256 "c85dc1f9f35c34bcd1bbba3fdbb44ece296e13769f822534b28b7b1c7be302a1"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  revision 2
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -16,12 +16,12 @@ class FfmpegAT4 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "1dc704f1f0afcbc58eb7de210f3d93ba91555e6372f4d04391f5defdc73a43d8"
-    sha256 arm64_sequoia: "8ac5df0df1c550a37563aaae53a25a1278a0f09684de47057801a01e1427eb68"
-    sha256 arm64_sonoma:  "227185fb2caf48864186b9cc8b4a0ed89a6c439cd1f35bbc9a547e7922338e12"
-    sha256 sonoma:        "74dfca5a2aafed4d8c2ce3eb2f714f1454d792a19a289fa53ef1e6a6affc3f3f"
-    sha256 arm64_linux:   "70fbfe8921b129e23672163719c5f53d7922b3d5958abbf0e3ac843633c12118"
-    sha256 x86_64_linux:  "08697a5ab01ddfec41ad7d4a66285e0424327b5fcbaf4f925a044bf52baed129"
+    manifest_sha256 "e5787bb9650e62aad8cc87a9d39785eb0f4e2a25960044c5590913a1bd87ceb3"
+    sha256 arm64_golden_gate: "6b6246a7346fbc8143b5634ff32c6d8af5264fbfe542f4723e48df512bc4d10e"
+    sha256 arm64_tahoe:       "c6989fce7b02ae5b958f6d8e2b0ad6f6c2428a0895eabeb3767798523d4da5b6"
+    sha256 arm64_sequoia:     "d3234438d3f9d2c0318012c718daf04471a41b1ae493cda7e5dca918de336134"
+    sha256 arm64_linux:       "8a00c04ecb9774c1890f60ad87dbd42dbf9c84626d77f8113c0b54e55c6951e8"
+    sha256 x86_64_linux:      "509af90b0575bd65318b6b41ed3a5963dd13141f3f97fb8fa093efce7a3189da"
   end
 
   keg_only :versioned_formula
@@ -101,6 +101,8 @@ class FfmpegAT4 < Formula
   on_intel do
     depends_on "nasm" => :build
   end
+
+  deny_network_access!
 
   def install
     args = %W[

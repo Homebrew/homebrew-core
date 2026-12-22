@@ -1,4 +1,4 @@
-module.exports = async ({github, context, core}, formulae_detect, dependent_testing) => {
+module.exports = async ({github, context, core}, testing_formulae, dependent_testing) => {
     const deps_suffix = dependent_testing ? '-deps' : ''
 
     const { data: { labels: labels } } = await github.rest.pulls.get({
@@ -28,7 +28,9 @@ module.exports = async ({github, context, core}, formulae_detect, dependent_test
 
     core.setOutput('linux-self-hosted', label_names.includes(`CI-linux-self-hosted${deps_suffix}`))
 
-    if (label_names.includes(`CI-no-fail-fast${deps_suffix}`)) {
+    if (dependent_testing) {
+      core.setOutput('fail-fast', false)
+    } else if (label_names.includes(`CI-no-fail-fast${deps_suffix}`)) {
       console.log(`CI-no-fail-fast${deps_suffix} label found. Continuing tests despite failing matrix builds.`)
       core.setOutput('fail-fast', false)
     } else {
@@ -39,7 +41,7 @@ module.exports = async ({github, context, core}, formulae_detect, dependent_test
     if (label_names.includes('CI-skip-dependents')) {
       console.log('CI-skip-dependents label found. Skipping brew test-bot --only-formulae-dependents.')
       core.setOutput('test-dependents', false)
-    } else if (!formulae_detect.testing_formulae) {
+    } else if (!testing_formulae) {
       console.log('No testing formulae found. Skipping brew test-bot --only-formulae-dependents.')
       core.setOutput('test-dependents', false)
     } else {
@@ -75,22 +77,6 @@ module.exports = async ({github, context, core}, formulae_detect, dependent_test
 
     const test_bot_formulae_args = ["--only-formulae", "--junit", "--only-json-tab", "--skip-dependents"]
     const test_bot_dependents_args = ["--only-formulae-dependents", "--junit"]
-
-    if (label_names.includes(`CI-test-bot-no-concurrent-downloads`)) {
-      console.log(`CI-test-bot-no-concurrent-downloads label found. Running with HOMEBREW_DOWNLOAD_CONCURRENCY=1`)
-      core.setOutput('download-concurrency', '1')
-    } else {
-      console.log(`No CI-test-bot-no-concurrent-downloads label found. Running with HOMEBREW_DOWNLOAD_CONCURRENCY=auto`)
-      core.setOutput('download-concurrency', 'auto')
-    }
-
-    if (label_names.includes(`CI-test-bot-fail-fast${deps_suffix}`)) {
-      console.log(`CI-test-bot-fail-fast${deps_suffix} label found. Passing --fail-fast to brew test-bot.`)
-      test_bot_formulae_args.push('--fail-fast')
-      test_bot_dependents_args.push('--fail-fast')
-    } else {
-      console.log(`No CI-test-bot-fail-fast${deps_suffix} label found. Not passing --fail-fast to brew test-bot.`)
-    }
 
     if (label_names.includes('CI-build-dependents-from-source')) {
       console.log('CI-build-dependents-from-source label found. Passing --build-dependents-from-source to brew test-bot.')

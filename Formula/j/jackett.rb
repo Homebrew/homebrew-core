@@ -1,30 +1,36 @@
 class Jackett < Formula
   desc "API Support for your favorite torrent trackers"
   homepage "https://github.com/Jackett/Jackett"
-  url "https://github.com/Jackett/Jackett/archive/refs/tags/v0.24.2541.tar.gz"
-  sha256 "5a3797da34cb5679c1b0fa0ce23e8f2b67fdcf956cf206f3b68a3771289255a6"
+  url "https://github.com/Jackett/Jackett/archive/refs/tags/v0.25.232.tar.gz"
+  sha256 "d099bf95e8ed407099249c29f3a22eb20aea01240d99e5066215ac2ef85fc164"
   license "GPL-2.0-only"
   head "https://github.com/Jackett/Jackett.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c5baddf245728b52be75b0974b4c316f23de114f91907acb04d7deab3ae43926"
-    sha256 cellar: :any, arm64_sequoia: "5128906cb3ffd368419ba4a07cacc950e8ac77b3fd345d125d057b4b92468809"
-    sha256 cellar: :any, arm64_sonoma:  "d3acc65099e78c7c5a09d5bf9fd419573148072e695f6e4f5383c6d8785f0e50"
-    sha256 cellar: :any, arm64_linux:   "73320468b5f13edb2eba7b298536d2edb0318dad32ca2406f48d03649e990941"
-    sha256 cellar: :any, x86_64_linux:  "1fceef6a072ee0ce9dd965b20b6ee473bc4ecd320c81cafd008bffd5bbd6d633"
+    manifest_sha256 "5518dfb9f96787467fb4873479eab49c5777c3938f6190befd688773aa7ccf8d"
+    sha256 cellar: :any, arm64_golden_gate: "35a35a92d989c337725c380b455ee889ee99cd341d408b0579b2d6d93a9fed12"
+    sha256 cellar: :any, arm64_tahoe:       "ec70dbe3d8548a10bc00c2cc9b2066772da1d92175fabd3fdbe34cc6f252cd8a"
+    sha256 cellar: :any, arm64_sequoia:     "5c4ec2838fbc0f6a451a33fe645d2bf80449277b27026cc4b0632ce8f47b11a4"
+    sha256 cellar: :any, arm64_linux:       "a01f3c2ecf1d1da56f65f4848480b5ed88e7789590b928273b7fb0102294e812"
+    sha256 cellar: :any, x86_64_linux:      "3ed4dbe61bd0f43e8f7b27f9bbca972becfaa9f2adea7cb2ae98deae05a8ccff"
   end
 
-  # Aligned to .NET dependency. Can remove if updated to latest .NET
-  deprecate! date: "2026-11-10", because: "needs end-of-life .NET 9"
-  disable! date: "2027-11-10", because: "needs end-of-life .NET 9"
+  depends_on "dotnet@10"
 
-  depends_on "dotnet@9"
+  allow_network_access! :test
+
+  def dotnet = dep("dotnet").to_formula
+
+  def fetch
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+
+    system "dotnet", "restore", "src/Jackett.Server", "--use-current-runtime"
+  end
 
   def install
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
     ENV["DOTNET_SYSTEM_GLOBALIZATION_INVARIANT"] = "1"
-
-    dotnet = Formula["dotnet@9"]
+    ENV["XDG_RUNTIME_DIR"] = buildpath
 
     args = %W[
       --configuration Release
@@ -57,18 +63,16 @@ class Jackett < Formula
   end
 
   test do
+    # The sandbox denies FSEvents, so .NET's config file watcher would hang
+    ENV["DOTNET_USE_POLLING_FILE_WATCHER"] = "1" if OS.mac?
+
     assert_match(/^Jackett v#{Regexp.escape(version)}$/, shell_output("#{bin}/jackett --version 2>&1; true"))
 
     port = free_port
 
-    pid = spawn bin/"jackett", "-d", testpath, "-p", port.to_s
-
-    begin
+    with_test_process(bin/"jackett", "-d", testpath, "-p", port.to_s) do
       sleep 15
       assert_match "<title>Jackett</title>", shell_output("curl -b cookiefile -c cookiefile -L --silent http://localhost:#{port}")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

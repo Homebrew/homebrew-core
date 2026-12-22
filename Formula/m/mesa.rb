@@ -3,8 +3,8 @@ class Mesa < Formula
 
   desc "Graphics Library"
   homepage "https://www.mesa3d.org/"
-  url "https://archive.mesa3d.org/mesa-26.2.2.tar.xz"
-  sha256 "eeb29ca7e56cfaa8e8a79538dcf834e3b18e501c31bef5145e959ea437cc4216"
+  url "https://archive.mesa3d.org/mesa-26.3.3.tar.xz"
+  sha256 "36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025"
   license all_of: [
     "MIT",
     "Apache-2.0", # include/{EGL,GLES*,vk_video,vulkan}, src/egl/generate/egl.xml, src/mapi/glapi/registry/gl.xml
@@ -24,29 +24,30 @@ class Mesa < Formula
   head "https://gitlab.freedesktop.org/mesa/mesa.git", branch: "main"
 
   bottle do
-    sha256 arm64_tahoe:   "dbd98b3a630082cfd33e1dd45751af4eccfe610e5fedaea366aba4f711bd6523"
-    sha256 arm64_sequoia: "b37dd89aed3f02acfb78201716dcce30317dd3c83a9d0cef8176d3bca1ead9f5"
-    sha256 arm64_sonoma:  "1d4005c486575de0d028932c054b59924fb2b2404347e4cafe222c2d7679ba8e"
-    sha256 arm64_linux:   "3a97eff9252820a20a9f199457ad9aabd25849d16bcb966faeb239c42c18fb99"
-    sha256 x86_64_linux:  "9a02d335dd8104816826c7d1cda415b13235dcf3e1e09dc5365c0ee63a25d095"
+    manifest_sha256 "d4bafba4e97eecb74a21b6e0abb30cde81104bda31f3c54299e42c74df5df9d7"
+    sha256 arm64_golden_gate: "44760941440970da51393ca6adfbb6494a20219f60ba05dc578cb871546acaf2"
+    sha256 arm64_tahoe:       "6abc2726d92efcf595cdfb6e2e852a400dd18212dc437a9395359cd2db70ee61"
+    sha256 arm64_sequoia:     "7e887be8f7e0d471643a1175f7492b3b762ca9a0538d08750ca1da2026af1961"
+    sha256 arm64_linux:       "dd0ad09d173be2832ddb75fbdc20cf9654bae254305432c473589ef586e8bc72"
+    sha256 x86_64_linux:      "c5dc24479af7a7bd8662b86a799bf2943cd595df8a183edebfb42c1e57cc2eab"
   end
 
   depends_on "bindgen" => :build
   depends_on "bison" => :build # can't use from macOS, needs '> 2.3'
-  depends_on "cmake" => :build # for mesa-libclc
   depends_on "glslang" => :build
   depends_on "libxrandr" => :build
   depends_on "libxrender" => :build
   depends_on "libxshmfence" => :build
   depends_on "libyaml" => :build
-  depends_on "llvm@22" => :build # FIXME: https://github.com/rust-lang/rust-bindgen/issues/3397
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
-  depends_on "python@3.14" => :build
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15" => :build
   depends_on "rust" => :build
   depends_on "xorgproto" => :build
 
+  depends_on "libclc" => :no_linkage # OpenCL support needs libclc.spv files at runtime
   depends_on "libpng"
   depends_on "libx11"
   depends_on "libxcb"
@@ -88,21 +89,26 @@ class Mesa < Formula
   end
 
   pypi_packages package_name:   "",
-                extra_packages: %w[mako packaging ply pyyaml]
+                extra_packages: %w[flit-core mako packaging ply pyyaml]
+
+  resource "flit-core" do
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
+  end
 
   resource "mako" do
-    url "https://files.pythonhosted.org/packages/2a/12/b5fa2353e2754cd67fb9f83793fa48ff42c213a5da7e719869d2301f6ab8/mako-1.4.1.tar.gz"
-    sha256 "d7904710b662996425a21627710c4777c45053146942cf8a7aebf757c92b8c27"
+    url "https://files.pythonhosted.org/packages/5a/09/e07c4b5579a79f4b16f8d4f29f6c54514ac787c4ad506b8c4f28a0e6b0bf/mako-1.4.3.tar.gz"
+    sha256 "cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a"
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "ply" do
@@ -111,38 +117,42 @@ class Mesa < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
-  # Mesa is not compatible with LLVM 23+ libclc as it no longer provides spirv64-mesa3d-.spv.
-  # Until Mesa updates to handle it, use mesa-libclc which Mesa applies fixes to:
-  # https://gitlab.freedesktop.org/mesa/mesa/-/commit/b8f6be5a51b0952e4b2fc2a71d42eedea884739e
-  resource "mesa-libclc" do
-    url "https://gitlab.freedesktop.org/karolherbst/mesa-libclc/-/archive/22.1.8.3/mesa-libclc-22.1.8.3.tar.bz2"
-    sha256 "ff6c01fb68c4b885e13400c50298ee6a8bfcf3ac5995cf3039565f6814095226"
+  resource "glxgears.c", :test do
+    url "https://gitlab.freedesktop.org/mesa/demos/-/raw/mesa-demos-9.0.0/src/xdemos/glxgears.c"
+    sha256 "344a03aff01708350d90603fd6b841bccd295157670f519b459bbf3874acf847"
 
     livecheck do
-      url :url
+      url "https://gitlab.freedesktop.org/mesa/demos.git"
+      regex(/^mesa-demos[._-]v?(\d+(?:\.\d+)+)$/i)
     end
+  end
+
+  resource "gl_wrap.h", :test do
+    url "https://gitlab.freedesktop.org/mesa/demos/-/raw/mesa-demos-9.0.0/src/util/gl_wrap.h"
+    sha256 "41f5a84f8f5abe8ea2a21caebf5ff31094a46953a83a738a19e21c010c433c88"
+
+    livecheck do
+      url "https://gitlab.freedesktop.org/mesa/demos.git"
+      regex(/^mesa-demos[._-]v?(\d+(?:\.\d+)+)$/i)
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    # Fetching all Rust subprojects since Meson doesn't recursively download subprojects
+    system "meson", "subprojects", "download", "*-rs"
+    # Venus protocol headers moved out of tree in 26.3 and are required by the virtio Vulkan driver
+    system "meson", "subprojects", "download", "venus-protocol" if OS.linux?
   end
 
   def install
-    resource("mesa-libclc").stage do
-      system "cmake", "-S", ".", "-B", "build", *std_cmake_args
-      system "cmake", "--build", "build"
-      system "cmake", "--install", "build"
-      ENV.prepend_path "PKG_CONFIG_PATH", share/"pkgconfig"
-    end
-
-    # TODO: Remove once bindgen issue is fixed: https://github.com/rust-lang/rust-bindgen/issues/3397
-    env_vars = %w[CMAKE_PREFIX_PATH HOMEBREW_INCLUDE_PATHS HOMEBREW_LIBRARY_PATHS PATH PKG_CONFIG_PATH]
-    ENV.remove env_vars, /(^|:)#{Regexp.escape(formula_opt_prefix("llvm@22"))}[^:]*/
-    ENV.remove "HOMEBREW_DEPENDENCIES", "llvm@22"
-    ENV["CLANG_PATH"] = formula_opt_bin("llvm@22")/"clang"
-
     venv = virtualenv_create(buildpath/"venv", python3)
-    venv.pip_install resources.reject { |r| r.name == "mesa-libclc" || (OS.mac? && r.name == "ply") }
+    venv.pip_install resources.reject { |r| r.test? || (OS.mac? && r.name == "ply") }, build_isolation: false
     ENV.prepend_path "PYTHONPATH", venv.site_packages
     ENV.prepend_path "PATH", venv.root/"bin"
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}" if OS.mac?
@@ -160,7 +170,11 @@ class Mesa < Formula
       ENV["SDKROOT"] = MacOS.sdk_for_formula(self).path
 
       # KosmicKrisp requires Metal 4 / macOS 26, see https://docs.mesa3d.org/drivers/kosmickrisp.html
-      vulkan_drivers = (MacOS.version >= :tahoe) ? "kosmickrisp,swrast" : "swrast"
+      vulkan_drivers = if MacOS.version >= :tahoe
+        "kosmickrisp,swrast"
+      else
+        "swrast"
+      end
 
       %W[
         -Dgallium-drivers=llvmpipe,zink
@@ -192,7 +206,7 @@ class Mesa < Formula
         -Dvalgrind=enabled
         -Dvulkan-drivers=#{drivers}
         -Dvulkan-layers=device-select,intel-nullhw,overlay,screenshot,vram-report-limit
-        --force-fallback-for=indexmap,paste,pest_generator,roxmltree,rustc-hash,syn
+        --force-fallback-for=indexmap,paste,pest_generator,roxmltree,rustc-hash,syn,venus-protocol
       ]
     end
 
@@ -219,16 +233,6 @@ class Mesa < Formula
   end
 
   test do
-    resource "glxgears.c" do
-      url "https://gitlab.freedesktop.org/mesa/demos/-/raw/a533acd00ed0b6d1beda7df0c68a59a873dba2b3/src/xdemos/glxgears.c"
-      sha256 "36376674e73fb0657fd56a3738c330b828da6731c934e2b29d75253dc02ad03b"
-    end
-
-    resource "gl_wrap.h" do
-      url "https://gitlab.freedesktop.org/mesa/demos/-/raw/ddc35ca0ea2f18c5011c5573b4b624c128ca7616/src/util/gl_wrap.h"
-      sha256 "41f5a84f8f5abe8ea2a21caebf5ff31094a46953a83a738a19e21c010c433c88"
-    end
-
     %w[glxgears.c gl_wrap.h].each { |r| resource(r).stage(testpath) }
     flags = shell_output("pkgconf --cflags --libs gl x11 xext").chomp.split
     system ENV.cc, "glxgears.c", "-o", "gears", *flags, "-lm"

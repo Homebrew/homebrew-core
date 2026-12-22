@@ -7,12 +7,14 @@ class Mle < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "d1fca3abdacc62e424b44f3c6b1fd986636ed1db3b4665ab66c26127e36bfd5e"
-    sha256 cellar: :any,                 arm64_sequoia: "404813ee668f4f176f9ca668a77f6b2aef7247e40c4ca154178c8fff5862bc4b"
-    sha256 cellar: :any,                 arm64_sonoma:  "fc3b0341e86f538ab1a0790e8df3bf195e91036889ec84a83788547d13dce1d7"
-    sha256 cellar: :any,                 sonoma:        "472c405e8d10a960e1414c44a5375a0e23c8e173e48b57147134cf5d20c8e881"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ba4b8a00e82b00b0be6f1362b7b3a9c757fe5d912894b3b35a4bef0ad81f8548"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "cec050c18c9439ec0a9505ef0c95649c88432ae8fe095f5ecfc53848ee27492c"
+    manifest_sha256 "a93d969897031ce89bfe4d489d870bd7d61838dc8f5058386fcdbaa8c54cc870"
+    sha256 cellar: :any,                 arm64_golden_gate: "9b34cd5e87768af487b467fbd1eb59a92794211978f9b7a70ebfef2085ea87f3"
+    sha256 cellar: :any,                 arm64_tahoe:       "d1fca3abdacc62e424b44f3c6b1fd986636ed1db3b4665ab66c26127e36bfd5e"
+    sha256 cellar: :any,                 arm64_sequoia:     "404813ee668f4f176f9ca668a77f6b2aef7247e40c4ca154178c8fff5862bc4b"
+    sha256 cellar: :any,                 arm64_sonoma:      "fc3b0341e86f538ab1a0790e8df3bf195e91036889ec84a83788547d13dce1d7"
+    sha256 cellar: :any,                 sonoma:            "472c405e8d10a960e1414c44a5375a0e23c8e173e48b57147134cf5d20c8e881"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ba4b8a00e82b00b0be6f1362b7b3a9c757fe5d912894b3b35a4bef0ad81f8548"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cec050c18c9439ec0a9505ef0c95649c88432ae8fe095f5ecfc53848ee27492c"
   end
 
   depends_on "uthash" => :build
@@ -22,6 +24,8 @@ class Mle < Formula
   # Backport support for Lua 5.5
   # https://github.com/adsr/mle/commit/3325a1b73d546201c419d9150ff3a10d13ebcb6d
   patch :DATA
+
+  deny_network_access!
 
   def install
     system "make", "install", "prefix=#{prefix}"

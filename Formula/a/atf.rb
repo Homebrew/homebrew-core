@@ -1,9 +1,10 @@
 class Atf < Formula
   desc "Automated testing framework"
   homepage "https://github.com/freebsd/atf"
-  url "https://github.com/freebsd/atf/releases/download/atf-0.25/atf-0.25.tar.gz"
-  sha256 "a52be96b5565733e71df8d0ecc8a4255a495e45183de7e3657491e0a8069423f"
+  url "https://github.com/freebsd/atf/archive/refs/tags/atf-0.27.1.tar.gz"
+  sha256 "385e474956125add011b108f0b57bf09213ac7525c5726888a6badbbc386ab14"
   license "BSD-2-Clause"
+  compatibility_version 1
   head "https://github.com/freebsd/atf.git", branch: "master"
 
   livecheck do
@@ -12,16 +13,19 @@ class Atf < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "fb483a4bfb905030f23acc52a4d22688ff59fc01274f85522b94b79d4d60272f"
-    sha256 arm64_sequoia: "934ba19c92a9f651894a6cd0a5fac1aebea671dccc715545a20abf10c561bb18"
-    sha256 arm64_sonoma:  "01d599530b6d95f2bf45736dcdab54f2e6fc9c3742f9d8d5bf4d7ea87a4649f3"
-    sha256 arm64_linux:   "50061091613fbeabe2648a321a54d6d12bf7819975c18b0fd91bb3231552e7e8"
-    sha256 x86_64_linux:  "ad68b17ba5aa3c92fe7999ab71686e77e57806d6b211473531825221856015b2"
+    manifest_sha256 "cb30ac91cf6cbf2df66b7944a3e6c0ad6a886f1bad62bb77227ab9a62720152a"
+    sha256 arm64_golden_gate: "ec42dee01a82084ffaaa3441fc7f708297d01e1bbc7cdf2f60dc6e93eca60768"
+    sha256 arm64_tahoe:       "b713edc5713a7673d3c3cd326a373aa99708ad28901963efa4609a7c651ac676"
+    sha256 arm64_sequoia:     "9c4734029237b0a47ad6c027483e1a01151608512e0d7eb76d943ab98bf81343"
+    sha256 arm64_linux:       "f1194c5cc105876650217818be4a4b61372c7da2dce7fed2a3fe543de1784184"
+    sha256 x86_64_linux:      "3e0c9e25376a8ea6efefe19145ca604bbd945587ae8e857fc6f231e79ced1de3"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
+
+  deny_network_access!
 
   def install
     system "glibtoolize", "--force", "--install"
@@ -36,11 +40,11 @@ class Atf < Formula
   end
 
   test do
-    (testpath/"test.sh").write <<~SHELL
+    (testpath/"test.sh").write <<~SH
       #!/usr/bin/env atf-sh
       echo test
       exit 0
-    SHELL
+    SH
     system "bash", "test.sh"
   end
 end

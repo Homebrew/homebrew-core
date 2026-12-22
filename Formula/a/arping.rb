@@ -6,12 +6,14 @@ class Arping < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "25dba4967ef50f57082286ba82b3fb5e9e921c5a2bad0f39a3376163fa306d21"
-    sha256 cellar: :any, arm64_sequoia: "1a359d4a111ed2c09ca3a1b4785d79639ad1a7b5d19fa9b69de07455dea673eb"
-    sha256 cellar: :any, arm64_sonoma:  "a741cd57ca5ab1b0a4b3768a9520a0648c7b391667e5b3d2d5732c575b73f49f"
-    sha256 cellar: :any, sonoma:        "8f3fa85c579d98901338b021a7bf319c001dfd368d4c0ab581813a1312d59077"
-    sha256 cellar: :any, arm64_linux:   "9a1e907a064c6ee8591c3a16cfb724159931e40d39c57d068a7bbb33bf840b62"
-    sha256 cellar: :any, x86_64_linux:  "e171219ab884938ae1b3885e31464246cd3b6058ad865d9fcd3278740c91b5f8"
+    manifest_sha256 "b8a14f6496bee0f42f7a9d6e7aaa3c97f6740a84541b8ba2866b8dce93384ff2"
+    sha256 cellar: :any, arm64_golden_gate: "f6f0c3408796f3286ebf8084df8e9a82a50c002e8234f5a23756eb89385af345"
+    sha256 cellar: :any, arm64_tahoe:       "25dba4967ef50f57082286ba82b3fb5e9e921c5a2bad0f39a3376163fa306d21"
+    sha256 cellar: :any, arm64_sequoia:     "1a359d4a111ed2c09ca3a1b4785d79639ad1a7b5d19fa9b69de07455dea673eb"
+    sha256 cellar: :any, arm64_sonoma:      "a741cd57ca5ab1b0a4b3768a9520a0648c7b391667e5b3d2d5732c575b73f49f"
+    sha256 cellar: :any, sonoma:            "8f3fa85c579d98901338b021a7bf319c001dfd368d4c0ab581813a1312d59077"
+    sha256 cellar: :any, arm64_linux:       "9a1e907a064c6ee8591c3a16cfb724159931e40d39c57d068a7bbb33bf840b62"
+    sha256 cellar: :any, x86_64_linux:      "e171219ab884938ae1b3885e31464246cd3b6058ad865d9fcd3278740c91b5f8"
   end
 
   depends_on "autoconf" => :build
@@ -19,6 +21,8 @@ class Arping < Formula
   depends_on "libnet"
 
   uses_from_macos "libpcap"
+
+  deny_network_access!
 
   def install
     system "./bootstrap.sh"

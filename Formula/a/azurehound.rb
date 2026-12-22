@@ -1,8 +1,8 @@
 class Azurehound < Formula
   desc "Azure Data Exporter for BloodHound"
   homepage "https://github.com/SpecterOps/AzureHound"
-  url "https://github.com/SpecterOps/AzureHound/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "d750284f75070218bcaceb604916f08f77b06191ce1372d7d3f54dc70e01df1c"
+  url "https://github.com/SpecterOps/AzureHound/archive/refs/tags/v3.1.6.tar.gz"
+  sha256 "a0636f2d29d972c8c0558dfcbea3f0175d28cf58909a6c49c42e1be7ca8ee035"
   license "GPL-3.0-or-later"
   head "https://github.com/SpecterOps/AzureHound.git", branch: "main"
 
@@ -12,18 +12,24 @@ class Azurehound < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f913fbeb620704b1e0aca49ddf071ca08144c6640eeacc85244ff01173b1eee8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f913fbeb620704b1e0aca49ddf071ca08144c6640eeacc85244ff01173b1eee8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f913fbeb620704b1e0aca49ddf071ca08144c6640eeacc85244ff01173b1eee8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c310b38cba3874756f18debb933e1bd1c8f8ca0453f065c43ff060f561b28e5e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8caf8d47d5180683ae166e3558d5220566438a526c1184e745edd689b842ab20"
-    sha256 cellar: :any,                 x86_64_linux:  "b5f08e24900c2145335790da02ca79995a85fc709d0737029e97ec13726be254"
+    manifest_sha256 "f5f9473979387b35c6b3ba308595196f4484237d626806a682a094896adbf553"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2da6c499765bc0d83eb4fcfd16d66071bc4681a7234f6b727e4714e4c3de3c7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c2da6c499765bc0d83eb4fcfd16d66071bc4681a7234f6b727e4714e4c3de3c7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c2da6c499765bc0d83eb4fcfd16d66071bc4681a7234f6b727e4714e4c3de3c7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4144e04e44517a56c9f3aa0a7568acafd1836bbae4d9ad809d57133b5353a381"
+    sha256 cellar: :any,                 x86_64_linux:      "df7d6aa0a464d14493afa0381a2dfc2b8525b0cf61ed8d1520fcbacfecf39041"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-X github.com/bloodhoundad/azurehound/v2/constants.Version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X github.com/SpecterOps/AzureHound/v2/constants.Version=#{version}")
 
     generate_completions_from_executable(bin/"azurehound", shell_parameter_format: :cobra)
   end

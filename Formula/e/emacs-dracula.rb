@@ -7,10 +7,13 @@ class EmacsDracula < Formula
   head "https://github.com/dracula/emacs.git", branch: "main"
 
   bottle do
+    manifest_sha256 "64259129a44a84fd30095cef0381c200f2cc4267f4db2bdfd684038967d641eb"
     sha256 cellar: :any_skip_relocation, all: "fdd1a29498717bebf1d4eda6f8fdd4645d05d59a62c218407c5a32904780c97e"
   end
 
   depends_on "emacs"
+
+  deny_network_access!
 
   def install
     elisp.install "dracula-theme.el"

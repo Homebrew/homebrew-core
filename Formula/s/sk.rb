@@ -1,8 +1,8 @@
 class Sk < Formula
   desc "Fuzzy Finder in rust!"
   homepage "https://github.com/skim-rs/skim"
-  url "https://github.com/skim-rs/skim/archive/refs/tags/v5.6.6.tar.gz"
-  sha256 "4f988bf6da4a5e1f71e296d7f96047db2d24253a06a5597b179206f7ecd034d7"
+  url "https://github.com/skim-rs/skim/archive/refs/tags/v5.9.0.tar.gz"
+  sha256 "ef0a254a8bdf5ffc52dd5ebf909e7ed0498976b445dfadb8c412c29c1279baed"
   license "MIT"
   head "https://github.com/skim-rs/skim.git", branch: "master"
 
@@ -12,15 +12,21 @@ class Sk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e251502b810d05888409305772e3e1722b8d74193ffcb853d03b0f9364bcdcf9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e8e897d93420b25575b1f477e96e7ba7cf382f9f88da73257af2acb3dc82d85c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0373a6f1a0115f965644dd4e4d5107dd58b970dcb85ada0f9f4b6acc66b2af93"
-    sha256 cellar: :any_skip_relocation, sonoma:        "45c22ab44b016f19f5cb940497132e1a4f4724e0d73fe0eed3fc8a0c948a9a70"
-    sha256 cellar: :any,                 arm64_linux:   "02a5dd1accaa89124bf55b348c4256a4fe60fdae2bdd5395f711c55ad8f82e24"
-    sha256 cellar: :any,                 x86_64_linux:  "1f0f9e5ded752bede9054c11c3934d019068990eef2c7566a9be43d62dad075d"
+    manifest_sha256 "93f47810fe2a1d32a96a9f940d7ab0c626ee762aca8090e6da6665a10b41c640"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3c7a606d83730dbdeb9fb3472c8267cf266c9829f909dee857bf1c9bb9e5fad"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fea644ff8744b8d2a336cd516183cf766c2004dd461c50099ed15e2e8458598e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2cc0b03af7a8cdd88bc6c97953d3370793605b1b3dc6dd7c8b9ce2662926f312"
+    sha256 cellar: :any,                 arm64_linux:       "18eabeacdebbd1bc49a5b61fc056bee9199e1b04b7f354fcb2fc27662394b6aa"
+    sha256 cellar: :any,                 x86_64_linux:      "b3278a94a7708751f80fd62f0b47f7a8c0162763eda80a8210d2006b6705f0d0"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

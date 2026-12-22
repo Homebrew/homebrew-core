@@ -1,10 +1,9 @@
 class Gdal < Formula
   desc "Geospatial Data Abstraction Library"
   homepage "https://gdal.org/en/stable/"
-  url "https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.gz"
-  sha256 "5e0c388d83da2d686cc00a40272882432cdb54edff43d4af173e532844a0a0ea"
+  url "https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.gz"
+  sha256 "5322358853bffd5d62f1123cfffb54197cfef71fb750fc5b5d549ad795f005ca"
   license "MIT"
-  revision 1
   compatibility_version 2
 
   livecheck do
@@ -13,11 +12,12 @@ class Gdal < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "3a107d130ee62736cfe7676c58752d13aceccfb6b285c9030948d3febe417146"
-    sha256 arm64_sequoia: "94f1c075a4f487139d9781eea0c61242c90d5854ad76dafa94fa0a0cd258191f"
-    sha256 arm64_sonoma:  "71bde058a7e323f089f452cc58f57832bf0d927b5cdfb653190743003451c280"
-    sha256 arm64_linux:   "9ad76e2fb6f93989ef52b20e38e395529fe3744a27d4ddd336411dc3564af949"
-    sha256 x86_64_linux:  "cb1d03dabed46e7bccebe2e6602f075d47a7eb19b4479250ae3d933a42762aff"
+    manifest_sha256 "9d1ee94bc2940fb38bd63bba80c40b5f6fce915aef817e8fa729d538b127f7b9"
+    sha256 arm64_golden_gate: "8ddf0e6e143a60702e6462d1740ca30d7a7041fb83b1e3193ce7dade3203a76b"
+    sha256 arm64_tahoe:       "0bb6b900f570900567fb9647b680ffaa8ed497726343cbd548e4d5295bd7b184"
+    sha256 arm64_sequoia:     "bbab3ead2c499e3bd646b38389fcfcbaa405b6e0c209427d0fe1a7e78c82101a"
+    sha256 arm64_linux:       "2389b6748486524bb88dc74ec04f3c99f588411d48e8ed8aec7eb289bba99c18"
+    sha256 x86_64_linux:      "3f212f3e65677883c8da3b620dd967aa1f73c0d6e21ec620214a621b2dffb7e4"
   end
 
   head do
@@ -60,11 +60,11 @@ class Gdal < Formula
   depends_on "numpy"
   depends_on "openexr"
   depends_on "openjpeg"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "poppler"
   depends_on "proj"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "qhull"
   depends_on "sfcgal"
   depends_on "sqlite"
@@ -98,6 +98,8 @@ class Gdal < Formula
     resolves "https://github.com/OSGeo/gdal/pull/15042"
   end
 
+  deny_network_access!
+
   def install
     site_packages = prefix/Language::Python.site_packages(python3)
     # Work around Homebrew's "prefix scheme" patch which causes non-pip installs
@@ -108,7 +110,8 @@ class Gdal < Formula
 
     osgeo_ext = site_packages/"osgeo"
     rpaths = [rpath, rpath(source: osgeo_ext)]
-    ENV.append "LDFLAGS", "-Wl,#{rpaths.map { |rp| "-rpath,#{rp}" }.join(",")}"
+    linker_rpaths = rpaths.map { |rp| "-rpath,#{rp}" }.join(",")
+    ENV.append "LDFLAGS", "-Wl,#{linker_rpaths}"
     # keep C++ standard in sync with `abseil.rb`
     args = %W[
       -DENABLE_PAM=ON

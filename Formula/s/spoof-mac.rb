@@ -10,11 +10,12 @@ class SpoofMac < Formula
   head "https://github.com/feross/SpoofMAC.git", branch: "master"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, all: "5e718f8027feceaf1fa8499fafc6e5638107ef2ed128b41d4c7467d3a824b65c"
+    rebuild 3
+    manifest_sha256 "819c3ae1938f0f3b11cf7d14feea47364c40395101f385da5bac24c98451cf00"
+    sha256 cellar: :any_skip_relocation, all: "1ec7bdf0400b71026e91cf744f9cfc9ecfc278755a7fb0392826a10eb9f64716"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   on_linux do
     depends_on "net-tools"
@@ -24,6 +25,8 @@ class SpoofMac < Formula
     url "https://files.pythonhosted.org/packages/a2/55/8f8cab2afd404cf578136ef2cc5dfb50baa1761b68c9da1fb1e4eed343c9/docopt-0.6.2.tar.gz"
     sha256 "49b3a825280bd66b3aa83585ef59c4a8c82f2c8a522dbe754a8bc8d08c85c491"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -12,6 +12,7 @@ class Libpcl < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "15ac8345c1b28b86dd973481ced1671cc03fb971e924964603293cda99848cc3"
     sha256 cellar: :any,                 sonoma:       "c2f937aca27092e775dc6c4262a318129560b1e079de3f077a307756ec31a417"
     sha256 cellar: :any,                 ventura:      "7318b096881fc158179da00e979a134736447b31f3c7f1047a78befeb129790c"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "cf0d6f7004ede33ceafaad3b1922a9ea3fefb7903c4060cd84e310df5c4b5f7d"
@@ -33,11 +34,37 @@ class Libpcl < Formula
     file "Patches/libtool/configure-pre-0.4.2.418-big_sur.diff"
   end
 
+  deny_network_access!
+
   def install
     args = []
-    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
     system "./configure", *args, *std_configure_args
     system "make", "install"
+  end
+
+  test do
+    (testpath/"test.c").write <<~C
+      #include <stdio.h>
+      #include <pcl.h>
+
+      static void set_value(void *data) {
+        *(int *)data = 42;
+        co_exit();
+      }
+
+      int main(void) {
+        int value = 0;
+        coroutine_t co = co_create(set_value, &value, NULL, 32768);
+        if (co == NULL) return 1;
+        co_call(co);
+        printf("%d\\n", value);
+        return 0;
+      }
+    C
+
+    system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lpcl", "-o", "test"
+    assert_equal "42", shell_output("./test").strip
   end
 end

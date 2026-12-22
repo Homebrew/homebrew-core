@@ -1,16 +1,19 @@
 class Prettier < Formula
   desc "Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML"
   homepage "https://prettier.io/"
-  url "https://registry.npmjs.org/prettier/-/prettier-3.9.6.tgz"
-  sha256 "997da95cf2ae81053cafc79ef122a6e8dc12e3f2c619d57eb1f2e19525fb212f"
+  url "https://registry.npmjs.org/prettier/-/prettier-3.10.3.tgz"
+  sha256 "ffa3b7561988ecf005bf73684c2a04364470f11c8c12834224bc8915d797467c"
   license "MIT"
   head "https://github.com/prettier/prettier.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "11ced1e32dd67a59c5601a88999cf0721878fe2d142ffbf73d994ff2237bb398"
+    manifest_sha256 "45867ef0f879c0eb63b89b22321ba40cd2dd62f1c83e087ddcf85545af59239b"
+    sha256 cellar: :any_skip_relocation, all: "8d969b77e9a8decab882e13e14fb5fc7cf7a6b60af2e40edbc2b80b44f0a8c16"
   end
 
   depends_on "node"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

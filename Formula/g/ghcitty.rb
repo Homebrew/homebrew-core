@@ -1,21 +1,28 @@
 class Ghcitty < Formula
   desc "Fast, friendly GHCi"
   homepage "https://github.com/mattlianje/ghcitty"
-  url "https://github.com/mattlianje/ghcitty/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "d38c1c030351f18f4d35e6ccf2be2d8e9ba388501b5f4f6de8b7f2574a254c58"
+  url "https://github.com/mattlianje/ghcitty/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "2764c26ca4bece4c2d404ad805604029a0ba047d8075d4d13a108fa7e6156623"
   license "Apache-2.0"
+  head "https://github.com/mattlianje/ghcitty.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0c032fe52845c09a4e0060ca069654e3d8040938e09ffae30a11d9f4baa9fe8e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "660748c0dcc151ef38a6e90290e82f88a37335d428e2f120826ba30a2d178570"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9a8eacddfc7f17fff0cb4bddc55ffdb96a2e41958bbff6b43172fdd7d05fa189"
-    sha256 cellar: :any_skip_relocation, sonoma:        "33ed928e52c558faa71991d4e34beb3001c5e6aef080f5ef7a213d2518baf530"
-    sha256 cellar: :any,                 arm64_linux:   "97c2d267f8ded96f071276d288de59af7d53b11a7590dfd7fad0eada0107d8da"
-    sha256 cellar: :any,                 x86_64_linux:  "1e5077aa314e3d6b8f68182a226fdf628ebb7a27828e7720f3ab756aecab0a86"
+    manifest_sha256 "353be147d8144b8ebe8fe99a0ed3b2c82f80302e5b60ffe0e6e8b8f419f20a49"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7cda3696f77434a34734e73997d4a0e80be71db888390b64af0de2a5d8b662d0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed0864413a064715f5274cd1f42bf2d96d222a05a1d9e65fd7fc6fc31546bfac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8cf74e25ed7dab735b699a5f2123297dc424578aaf80adac2af5d52a7c98a7af"
+    sha256 cellar: :any,                 arm64_linux:       "9b02c532a767776162c5bdb7aa5f077463aa7bd92ff3e3b8c93550c9425119d4"
+    sha256 cellar: :any,                 x86_64_linux:      "75d289bf6592e79bcc7a6799797653ab8848b00c66db6e86f8611bc78545473b"
   end
 
   depends_on "rust" => :build
   depends_on "ghc" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

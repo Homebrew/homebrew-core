@@ -1,19 +1,26 @@
 class Jscpd < Formula
   desc "Copy/paste detector for programming source code"
   homepage "https://jscpd.dev/"
-  url "https://github.com/kucherenko/jscpd/archive/refs/tags/v5.1.2.tar.gz"
-  sha256 "08dfb94cec707c5fc1aef60bed7c92f7b40a3a725ecdb533adfac0dc0f0c4f37"
+  url "https://github.com/kucherenko/jscpd/archive/refs/tags/v5.4.4.tar.gz"
+  sha256 "774201dbf5df9e266a0d19a334f9daa8f4750fe52fd92301872d1890c6996556"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f5a72c7003c98160d4165f04a5132facc24e67d481d287b898363e5ae43e6557"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "89dde750845d758f438007e1cc818c275c982c33d791454c7855ceca2beb9ed6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9a1a1ec7ea6e85069b8c866668a8fbeee8d79675829fa06a7765faf0d0da3855"
-    sha256 cellar: :any,                 arm64_linux:   "aeb872508e99f24813ec587a728a67c08433f3154285d39399dbb6946da07d7b"
-    sha256 cellar: :any,                 x86_64_linux:  "1e9a89977d074b2c9f0e59cdf25771d3da277638c7d44982058507ab98b4d536"
+    manifest_sha256 "6949699c32ffb4543ab041bac37ec97f9491680aa72ddd76eeb462817521eaed"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fa02e5c13a446740c3b812a148a9ab950a11a5b1b89fc853bbc66cc5d97f2644"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "606c622e51c8b98554a900d7c0378aa477dd25f554d7d4f0fe66733174d729a8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b137bc5485b091e1599e6693a6258ec96b0ccdf62e082d0848d045390ee4328"
+    sha256 cellar: :any,                 arm64_linux:       "99fbce5cd1a78e81df834fc02bcddb3f0fc2186772cd457857d0178a76b15848"
+    sha256 cellar: :any,                 x86_64_linux:      "0cfb3c6ac2c0a370ab8e712a0c98190d9fe724b42e5f6cda8314bbec75d0d291"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "rust/Cargo.toml"
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "rust/crates/cpd")

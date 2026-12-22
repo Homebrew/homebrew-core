@@ -4,13 +4,17 @@ class Numactl < Formula
   url "https://github.com/numactl/numactl/releases/download/v2.0.19/numactl-2.0.19.tar.gz"
   sha256 "f2672a0381cb59196e9c246bf8bcc43d5568bc457700a697f1a1df762b9af884"
   license all_of: ["GPL-2.0-only", "LGPL-2.1-only", :public_domain, :cannot_represent]
+  compatibility_version 1
 
   bottle do
+    manifest_sha256 "28340ce1ade7f9bb2702f9d92c8b642ec46a5d69741a6e17500f708704197790"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "cbabb9e7d3bccc03ad04aa04e52a009f37fc8d2f725d37fa369f9149de61fefa"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "43bce9542369d74930001dfdc0e77f532ec0dd93f41f1ade35f0205c800270cc"
   end
 
   depends_on :linux
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args, "--disable-silent-rules"

@@ -1,9 +1,10 @@
 class Metview < Formula
   desc "Meteorological workstation software"
   homepage "https://metview.readthedocs.io/en/latest/"
-  url "https://confluence.ecmwf.int/download/attachments/3964985/Metview-5.26.2-Source.tar.gz"
-  sha256 "6245b34909ac697f941f92ee1293f14f96c31c3919f41db5dba706de6c9d43e3"
+  url "https://confluence.ecmwf.int/download/attachments/3964985/Metview-5.27.0-Source.tar.gz"
+  sha256 "075a8c420c4850bd6695637470ef4a4638486a82d77092c65cc7921a30cdd5f0"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url "https://confluence.ecmwf.int/display/METV/Releases"
@@ -11,13 +12,12 @@ class Metview < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "8ea0aac6d5efa12195864cd47b2a6c3f2947fb67c08dcd20484776aabc6ee1c8"
-    sha256 cellar: :any,                 arm64_sequoia: "8d3b1a19af31c9bd7e1c2bc0e9ee7d973531072b8a21809bf33c3f1fc1af19f2"
-    sha256 cellar: :any,                 arm64_sonoma:  "3c7f68f83c3a04ccf87213a3c2e658c5c1d8d3042e0bc938a6fc79c4822bceb5"
-    sha256 cellar: :any,                 sonoma:        "9967ae04346f24e99ef21b3f8cb173b2bd60adc0282f0f148bff79b7917d6923"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7924342f589a4aa78003c16731d9a13dfdf2ce19cc2c666f214083a263c667fe"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "81dbd92e9ed28d630b33df5e19c966dde006ce193601edb94713d1a8c7d4636c"
+    manifest_sha256 "a0d8620c2b5676e6545615f0a1e1bd92764174aad3da38b4dfd962c02152e0f7"
+    sha256 cellar: :any, arm64_golden_gate: "dfb282b1c5507e99fb619cde5a4c87802b82888db63dbfb8e4eed976e4a9ed9a"
+    sha256 cellar: :any, arm64_tahoe:       "4dee35909fa7bc6d88967a6912e0353ae2ecabb62d94d662fb0c5a4bc98d4a13"
+    sha256 cellar: :any, arm64_sequoia:     "2a203d99f7c6c5925331c1ff4bba1ed94657b65b23e1bdb326c079b2ec81da21"
+    sha256 cellar: :any, arm64_linux:       "580d042ccf9f5fb138a2e926881164f2322efd899c0ba15df093fcb3d87663cf"
+    sha256 cellar: :any, x86_64_linux:      "ea204f35e438b8a3d66bcdf364019603d48a22426c640f65d15bd38c722e2d7a"
   end
 
   depends_on "cmake" => :build
@@ -48,12 +48,16 @@ class Metview < Formula
     depends_on "gcc" # for gfortran
     depends_on "gettext"
     depends_on "harfbuzz"
+    depends_on "libomp"
   end
 
   on_linux do
     depends_on "libtirpc"
     depends_on "openblas"
+    depends_on "util-linux"
   end
+
+  allow_network_access! :test
 
   def install
     args = %W[

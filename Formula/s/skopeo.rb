@@ -1,17 +1,17 @@
 class Skopeo < Formula
   desc "Work with remote images registries"
   homepage "https://github.com/podman-container-tools/skopeo"
-  url "https://github.com/podman-container-tools/skopeo/archive/refs/tags/v1.24.0.tar.gz"
-  sha256 "1eea9364e344c4d6cb398fac53bc387663d19690552003b43c75819e8bb55527"
+  url "https://github.com/podman-container-tools/skopeo/archive/refs/tags/v1.25.2.tar.gz"
+  sha256 "d2ebe154195934908e2dd8d992bfda5dc554e1f5d8586c49b6a931fd69563d24"
   license "Apache-2.0"
 
   bottle do
-    sha256               arm64_tahoe:   "c74b2682dac252629ff09804a4f4e0ed6f553b1b27125c1e31b9366acb98626b"
-    sha256               arm64_sequoia: "dcaecd12aeddc4df66766d0076edb3c699d6e84dc512653aede47ae62b9f8352"
-    sha256               arm64_sonoma:  "4f9d7e60258db1d6c4225519704c569c268c5c296e8f0f8a9be5fcfed0abcb78"
-    sha256 cellar: :any, sonoma:        "39f5447da03e88d5e53a4751f786067ee83f152d379b22065f7c87f6d808163c"
-    sha256               arm64_linux:   "6b909e109ed9289ea283977d6a39540812eca422c1677ce8701c7692867611db"
-    sha256               x86_64_linux:  "bf78f2d80e89cfc8073aa38f412f7ae72d8dbdde0d15dbc7aa800788d67c81fa"
+    manifest_sha256 "e044e067e67fec441db707d5be8755afdc914b1112ac359adab9e20d8bb64b55"
+    sha256 arm64_golden_gate: "97198a8f5aaa9b01de0b4780b0ef3edc75581ba3c0310f533e8c73dbc8d69617"
+    sha256 arm64_tahoe:       "587e70941026a0b340773891dc6e0bf15646450ae9095349cc50bcea45f8fd2d"
+    sha256 arm64_sequoia:     "6a6177e3e429105d1a33e5f17bc30528e094e431ea285c2135e6718c1e1c09c3"
+    sha256 arm64_linux:       "d1fcb02e54bdf5c40e9cd2bc8d56f2138fb771d3b2d24864d4d1be1677f49193"
+    sha256 x86_64_linux:      "33fd64e5b4dfa30fc267d154cfcf4c53978d56a65d8af4f66b391a44ef9cf325"
   end
 
   depends_on "go" => :build
@@ -21,6 +21,13 @@ class Skopeo < Formula
 
   on_linux do
     depends_on "device-mapper"
+  end
+
+  # `test do` block inspects an image on Docker Hub
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
@@ -60,7 +67,7 @@ class Skopeo < Formula
 
     # https://github.com/Homebrew/homebrew-core/pull/47766
     # https://github.com/Homebrew/homebrew-core/pull/45834
-    assert_match(/Invalid destination name test: Invalid image name .+, expected colon-separated transport:reference/,
-                 shell_output("#{bin}/skopeo copy docker://alpine test 2>&1", 1))
+    output = shell_output("#{bin}/skopeo copy docker://alpine test 2>&1", 1)
+    assert_match(/invalid destination name test: Invalid image name .+, expected colon-separated/i, output)
   end
 end

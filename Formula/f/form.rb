@@ -1,10 +1,9 @@
 class Form < Formula
   desc "Symbolic manipulation system"
   homepage "https://www.nikhef.nl/~form/"
-  url "https://github.com/form-dev/form/releases/download/v5.0.1/form-5.0.1.tar.gz"
-  sha256 "ce62530a54e5232dfefb6c1ff0e7047372a43941b3c0e0db08b5714fd868722c"
+  url "https://github.com/form-dev/form/releases/download/v5.0.2/form-5.0.2.tar.gz"
+  sha256 "90a3fbc31a31de50a181e63ce222d0224642a5916fdbb25373913558a6d6921a"
   license "GPL-3.0-or-later"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,12 +11,12 @@ class Form < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "bb75ccd07f0cc125ffd856062ebf74ba0bb19f8acbb02be549c39fc4e3033684"
-    sha256 cellar: :any, arm64_sequoia: "f250314c8d59119c18883644a13183bb6f420a79422c900c3884335c9d4e452d"
-    sha256 cellar: :any, arm64_sonoma:  "811f978b7138d3982982836fdc271cfce2d3f15f7163d04ee5ed7f0a77ffa2d4"
-    sha256 cellar: :any, sonoma:        "45a57f910be5dbb5f6e39cc238d3ed1855fadb36d56fed3a36619c64aee2eb15"
-    sha256 cellar: :any, arm64_linux:   "e2b0714d5c30e5b1d2ae552cd87adc64eafc3c860645979f90a2ac6f98e8c602"
-    sha256 cellar: :any, x86_64_linux:  "f26e66ad0b1b7644cc4346b7170679be7fb42371031df212a854fcc8c848b588"
+    manifest_sha256 "8e174ed1b0ab6e3e4d8cb6e30952bd46613d229d94bd91dee2f6157e29ba30a0"
+    sha256 cellar: :any, arm64_golden_gate: "91a588458025f662e3d469bcdeb1ca00af618bec583793225cf930cf031990c9"
+    sha256 cellar: :any, arm64_tahoe:       "1c2d7cfa2efa9ac28d44008f71d4986657a005111bc9d7e133d7bda36e4e5f6b"
+    sha256 cellar: :any, arm64_sequoia:     "243cd6d28cff1929fd5dcef809dbdf352422bd9cd89ec54a4a7430ac01f9af70"
+    sha256 cellar: :any, arm64_linux:       "34a6d153868d8187ce3600a15bbb3ffc7cbf9e73496d177ffb347f3d225c8fa3"
+    sha256 cellar: :any, x86_64_linux:      "d7f56f73162c63f91e725f35d11d69c0910edce32c9b99af2cfc310159c3a276"
   end
 
   depends_on "flint"
@@ -28,6 +27,8 @@ class Form < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args, "--disable-silent-rules", "--disable-native"

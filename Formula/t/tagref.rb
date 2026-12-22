@@ -1,23 +1,31 @@
 class Tagref < Formula
   desc "Refer to other locations in your codebase"
   homepage "https://github.com/stepchowfun/tagref"
-  url "https://github.com/stepchowfun/tagref/archive/refs/tags/v1.13.0.tar.gz"
-  sha256 "18663bc5628a437eb756de72d0f0ecf1a1100806c768895d6c3be85ae92a9d7e"
+  url "https://github.com/stepchowfun/tagref/archive/refs/tags/v1.14.1.tar.gz"
+  sha256 "53dbab64d87eff0c774f049f3ccb0ee2f9548fbd2bd5f93f94a6d88591ed3bd0"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ef46bd26be5719fd68aa0ed4a8b132d4fe1bcadf7e258f598bb3e3a11b71424d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8973472b765cf3ceaac8f21dd4d40fc66837b3ad8dcb80ca748ea6d3533e363a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9fd932b84bc1ebd27eaf725fd382fca7f04ffbf592ab0a15f1dee6d3e235a5fe"
-    sha256 cellar: :any_skip_relocation, sonoma:        "339d31bfb497429597f56e74f31fcf4ebb06945d5db6bf81c2f34a56d6e16498"
-    sha256 cellar: :any,                 arm64_linux:   "b280a4fca55ed96b32662267c11d49d636064731c6f5b9c62e9a0d286c446f92"
-    sha256 cellar: :any,                 x86_64_linux:  "508ba941b3247e43efa7ee2c93110e188a703e0ff23fbcc9ca5bb7e25f9492b6"
+    rebuild 1
+    manifest_sha256 "c7c14d52f3ccff77e40862a0f08828afd70d92b948d9ab5feaaf179791bd1e4f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1edab561752768bf302c081a5e99ac3b1f1b2ccb2e326df6cd192f312113443"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea6bf49e40377729b2f4ab7c20aac3944500237dcb8808c35089a4beb108627a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73ad6d453c0453f9cdc4eb076ba95d453da804e7058b83ff140ec7cc1ca76081"
+    sha256 cellar: :any,                 arm64_linux:       "2b71a66ebe7b26c02efb7b4aebfbaf3f3e0b3db331fc73a30c9fabba222bf039"
+    sha256 cellar: :any,                 x86_64_linux:      "570727ced9d07690f113d89cbd4325ff03b9f6adb633b0a8875645bf657375ff"
   end
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/tagref.1"
   end
 
   test do
@@ -34,7 +42,7 @@ class Tagref < Formula
     ENV["NO_COLOR"] = "true"
     output = shell_output("#{bin}/tagref 2>&1")
     assert_match(
-      "2 tags, 2 tag references, 0 file references, and 0 directory references",
+      "2 tags, 0 group members, 2 references, 0 file references, and 0 directory references",
       output,
       "Tagref did not find all the tags.",
     )
@@ -45,7 +53,7 @@ class Tagref < Formula
 
     output = shell_output("#{bin}/tagref 2>&1", 1)
     assert_match(
-      "No tag found for [ref:baz] @ file-3.txt:1.",
+      "No tag or group found for [ref:baz] @ file-3.txt:1.",
       output,
       "Tagref did not complain about a missing tag.",
     )

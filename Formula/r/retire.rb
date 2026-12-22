@@ -1,15 +1,18 @@
 class Retire < Formula
   desc "Scanner detecting the use of JavaScript libraries with known vulnerabilities"
   homepage "https://retirejs.github.io/retire.js/"
-  url "https://registry.npmjs.org/retire/-/retire-5.7.0.tgz"
-  sha256 "b48a548d44b2fbd71a4a0094281a9df10aac2ed81c1fae6bfeb1fa0c9a9b268a"
+  url "https://registry.npmjs.org/retire/-/retire-6.1.3.tgz"
+  sha256 "4d4c57da4e6858cbe7052c67219e725f1b5be5771a5375b617fca7515998b969"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "bcb10ae3028a2512973c3f375988b51798be9331c015d33c11638e0d3026f282"
+    manifest_sha256 "d4128f7c40c70ab0ef5fee0ba35e0a97168582485f0b3bf5e7676aeb9ee3f662"
+    sha256 cellar: :any_skip_relocation, all: "8068be3444b98e6f2814968bedb5e6e7dea7ff778497fd614038206bc01ce532"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

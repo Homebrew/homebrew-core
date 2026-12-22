@@ -1,9 +1,10 @@
 class Libuninameslist < Formula
   desc "Library of Unicode names and annotation data"
   homepage "https://github.com/fontforge/libuninameslist"
-  url "https://github.com/fontforge/libuninameslist/releases/download/20260107/libuninameslist-dist-20260107.tar.gz"
-  sha256 "aadfaf62a96f20914d8dd248e8f19325471ead0cf3133b2f8ae0624c2da3657b"
+  url "https://github.com/fontforge/libuninameslist/releases/download/20261216/libuninameslist-dist-20261216.tar.gz"
+  sha256 "a6a4120c1884b87564aba99b5d4b34dceefd5f11a00738020b3bc917be34274a"
   license "BSD-3-Clause"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -12,12 +13,12 @@ class Libuninameslist < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "53b985c29ff83f71b0dba677c75f7fc710f0f0649295258efd0d3d7ef95344a2"
-    sha256 cellar: :any,                 arm64_sequoia: "c536b67396adcce357f243174654cbbe708b8be3ee655620236c867a8ceecbe5"
-    sha256 cellar: :any,                 arm64_sonoma:  "a3e816eddacb78c8cd10d4139b142e8fbae5ee24b5170558d1314416ddc12a9b"
-    sha256 cellar: :any,                 sonoma:        "fe1fb18127b16de2f48709a26873e90dfc20e01da58467589c3c281b4ae1b854"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "32ea5e402bcd2d9a72d7bd4a2e660bfd70e11e6cbbe06ca43b8938073e402b74"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d0f4513836950d34e04e862392706ec2bc51e274d162e9dde35044b89e2564a8"
+    manifest_sha256 "abe86c2a9d2fd22ad91058bd95cc1168c43ce62cf36e2337c9cbfc5b9f84c31d"
+    sha256 cellar: :any, arm64_golden_gate: "ee0083dfa4b308c4d273d15274f7f595acacaabe5c0c07bb6f3f6e3480c95887"
+    sha256 cellar: :any, arm64_tahoe:       "fc3bb86385695331eacc17bbcdc3d877c26bba6bdcb248840c86f1c71fd05d73"
+    sha256 cellar: :any, arm64_sequoia:     "05b74daf15a5a95321520a046fd02c487363b7c9c5a2b3a7ffa972e61831b9f6"
+    sha256 cellar: :any, arm64_linux:       "f7c3a96ec8b8fcc6aba09fd508887459befc470a17ed35606d7b360169886499"
+    sha256 cellar: :any, x86_64_linux:      "1bf051ad966253cd30944d8cd6a7cca31edfe5d99aab01ef8558ec816f5bfdbc"
   end
 
   head do
@@ -27,6 +28,8 @@ class Libuninameslist < Formula
     depends_on "automake" => :build
     depends_on "libtool" => :build
   end
+
+  deny_network_access!
 
   def install
     if build.head?

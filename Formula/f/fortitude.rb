@@ -1,24 +1,30 @@
 class Fortitude < Formula
   desc "Fortran linter"
   homepage "https://fortitude.readthedocs.io/en/stable/"
-  url "https://github.com/PlasmaFAIR/fortitude/archive/refs/tags/v0.9.2.tar.gz"
-  sha256 "90ea53522c423380079a58e5f8c813d01d487756f25aa3cc1b40a2ce2f55e7d6"
+  url "https://github.com/PlasmaFAIR/fortitude/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "1b03901650199fb05e6c9f7afda0789b67a73b52bb0bf0f9d3e877b47890c736"
   license "MIT"
   head "https://github.com/PlasmaFAIR/fortitude.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "db7e886c979d9ba7478bd577ab59a72b7caff475384c6923a84b60ce33f75ba6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6cc085a2bf4e106de34b4a1dd7707b623e9d765261f03c9b84c4da52671b3cd5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "04ed4828a178e34842cfaff2c97a85f27865f6d88d1bdc41dc16134aac757a8a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "de4c8463acc9d1a22a7ee49c779252b87fa3b8d9aa8fbf2d7807643caeb62ea0"
-    sha256 cellar: :any,                 arm64_linux:   "f293c61552b068b8e96b84176b53459303a04dba4ddfb56830c88dd4c015cb42"
-    sha256 cellar: :any,                 x86_64_linux:  "6f4d21f8601f25ac226a1a649abe506047f1da590e767ccf5a59cea2c57b4c60"
+    manifest_sha256 "4ce26ecf61eea08d27cb0ed54feb5e2d4fceb01c4687cbb26e8528787a224d07"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3171afb506b4cfed8e1e0c46884378c022baacfb0cd634db0c0151485deda2c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cfe64c5e4f99dbb1d7c59ebe31c6c36bb96687b810ed107153cfda100b0e9c16"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "00595d6bd8317b93079c06fca3360b8462833e54cf125efe94e448f202fa1058"
+    sha256 cellar: :any,                 arm64_linux:       "9b37f393a67578d9643fa3358b0068301dd5b131ac80d0b63ded8ff3f52bee9b"
+    sha256 cellar: :any,                 x86_64_linux:      "d83e2071ce217cf97fc2fb0c2de1acb8b8310c7f3471d15aa224f0362f261a11"
   end
 
   depends_on "rust" => :build
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -34,7 +40,7 @@ class Fortitude < Formula
       ENDPROGRAM
     FORTRAN
 
-    output = shell_output("#{bin}/fortitude check #{testpath}/test.f90 --output-format concise 2>&1", 1)
-    assert_match "fortitude: 1 files scanned.\nNumber of errors: 5", output
+    output = shell_output("#{bin}/fortitude check #{testpath}/test.f90 --select C001 --output-format json", 1)
+    assert_equal "C001", JSON.parse(output).first.fetch("code")
   end
 end

@@ -1,26 +1,35 @@
 class Pie < Formula
   desc "PHP Installer for Extensions"
   homepage "https://github.com/php/pie"
-  url "https://github.com/php/pie/releases/download/1.4.10/pie.phar"
-  sha256 "b88792235c8e80be568436d4cb043b49fd1869c89b64e83d23e2882ae19d70a8"
+  url "https://github.com/php/pie/releases/download/1.6.4/pie.phar"
+  sha256 "16e87b4e3870dc3045690afaf0b6833dab4af23b418cebd121aedb96ffe1946d"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "baae917ed758cea16f5b9c168d86a4b0ef82156c65a0e22b6860af18865bafa7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "baae917ed758cea16f5b9c168d86a4b0ef82156c65a0e22b6860af18865bafa7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "baae917ed758cea16f5b9c168d86a4b0ef82156c65a0e22b6860af18865bafa7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8506d994669184b540a39a841aabca66996b2549b7082e551b37d59ecf5318be"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "691d3fe2c6c0b70d801de76f0107f49e9e1efb57b594b7f87cd78704f1437486"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "691d3fe2c6c0b70d801de76f0107f49e9e1efb57b594b7f87cd78704f1437486"
+    manifest_sha256 "542683ff4ab0ee625eab460999d6551d0252e2fa47a22325d7ea7180a8500ef8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6d56af229172d7a481df65688d012f0e97d1ff1374b6bbcc01da9889c8919b47"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d56af229172d7a481df65688d012f0e97d1ff1374b6bbcc01da9889c8919b47"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6d56af229172d7a481df65688d012f0e97d1ff1374b6bbcc01da9889c8919b47"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "02acaf71e2e9ab1d4a1a949c03ea1e7b2b25ed8f0ccb412dbea08ab8acdbe959"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "02acaf71e2e9ab1d4a1a949c03ea1e7b2b25ed8f0ccb412dbea08ab8acdbe959"
   end
 
   depends_on "pkgconf" => :test
   depends_on "re2c" => :test
-  depends_on "php"
+  depends_on "php@8.5"
+
+  allow_network_access! :test
 
   def install
-    bin.install "pie.phar" => "pie"
-    generate_completions_from_executable("php", bin/"pie", "completion")
+    # TODO: Switch to following when using unversioned `php`:
+    # bin.install "pie.phar" => "pie"
+    libexec.install "pie.phar" => "pie"
+    (bin/"pie").write <<~PHP
+      #!#{formula_opt_bin("php@8.5")}/php
+      <?php require '#{libexec}/pie';
+    PHP
+    chmod "+x", bin/"pie"
+    generate_completions_from_executable(bin/"pie", "completion")
   end
 
   test do

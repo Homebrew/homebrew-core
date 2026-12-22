@@ -1,20 +1,27 @@
 class Pscale < Formula
   desc "CLI for PlanetScale Database"
   homepage "https://www.planetscale.com/"
-  url "https://github.com/planetscale/cli/archive/refs/tags/v0.329.0.tar.gz"
-  sha256 "ff53494ad04bb3e5d116676710d7b23509e0f6c3bacc59837e0c4e9435e4784e"
+  url "https://github.com/planetscale/cli/archive/refs/tags/v0.367.0.tar.gz"
+  sha256 "7d5ee0fdd77a0157219f8b490cd57cf1617bf2e073cf010c5a1249c0001f51e3"
   license "Apache-2.0"
   head "https://github.com/planetscale/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ed14c82abc8b329ec1a7641c423c1d549100398f5c35839a752135c223b6c530"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eacaa9edf5a318267c6037a8224a247f74cc2eb6da27f655b1f6f1d7d41e2135"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5d1f485b180831da00e3a7c265e88bde0e9d448075088b5287373dde148c565f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4733c92231f54b55a74d02d448a286a6dc5b027189f7d3ec740199e57b690907"
-    sha256 cellar: :any,                 x86_64_linux:  "18ea870fa71c87a09623b79a188f867a99e7ee5284cbf69558237e966ac325cc"
+    manifest_sha256 "f354e43437e38b6700b6842ff4ff1d5dc77f87db09e83c89e76d821c39891337"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3cdcff4f8edd453a4708b77520b2ca41ba6186aae5be505abe30c048fe1257ec"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b07db0155163b5b2b7283ddf8ae92e90f1f7f17a4a386d45a5be2e11c73e378"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "12a1f772741997c5ebd8084c889f2e1c6c0c1122685af83e5675ea0319a1a124"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "738529034f22863037759e8bf64b3065269d919f471702f080f1eb64e340b47d"
+    sha256 cellar: :any,                 x86_64_linux:      "c9ca116631817009d63cf38383009fe39eb696dceb15db627e27305ef4df5812"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/pscale"

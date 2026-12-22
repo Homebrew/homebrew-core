@@ -6,6 +6,7 @@ class ZshAutosuggestions < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "6e36220eceedb421c7f29a7203cea9053734975adb366a57d1788c87dbd3ee42"
     sha256 cellar: :any_skip_relocation, all: "b81edc29e7e71866042bb3e06be7c23ce5501b6cd72be6cd5f3fdfd14b311c71"
   end
 

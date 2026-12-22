@@ -7,12 +7,14 @@ class Libxfont < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "e67ab6488122aaf72e62534722893856d438840f8c2be91950e922f6b2aa509c"
-    sha256 cellar: :any,                 arm64_sequoia: "4e2981c04822c7efdc9cd2b29625f52f5406db53613ef8474c57e9f32ff79b65"
-    sha256 cellar: :any,                 arm64_sonoma:  "d4ceed82b1c206c84407c66028ddd6ea0b874d8f5c77290871fb93aba5c0a2d5"
-    sha256 cellar: :any,                 sonoma:        "913aa317afeac3ee52224b4bab70b27047776573aaad9ae5d9f8a585731519e2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fc80dc4b8c1597f1848ed8694f4f85073a7d983fd8750291424f04a19f75379c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fd3c5bf1aee1eda7aa8a4f56b8e1e25a91d138a220825e9f59e4f11f8f11ee1c"
+    manifest_sha256 "c636e28f815c4dc11c7470cdee3b82e21364b2345aca39ce7dc2e20a95a0fb52"
+    sha256 cellar: :any,                 arm64_golden_gate: "77a9bc56f3343e69773bce619c3c51d778ef2e698ed5f6bdd65256560356600e"
+    sha256 cellar: :any,                 arm64_tahoe:       "e67ab6488122aaf72e62534722893856d438840f8c2be91950e922f6b2aa509c"
+    sha256 cellar: :any,                 arm64_sequoia:     "4e2981c04822c7efdc9cd2b29625f52f5406db53613ef8474c57e9f32ff79b65"
+    sha256 cellar: :any,                 arm64_sonoma:      "d4ceed82b1c206c84407c66028ddd6ea0b874d8f5c77290871fb93aba5c0a2d5"
+    sha256 cellar: :any,                 sonoma:            "913aa317afeac3ee52224b4bab70b27047776573aaad9ae5d9f8a585731519e2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fc80dc4b8c1597f1848ed8694f4f85073a7d983fd8750291424f04a19f75379c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fd3c5bf1aee1eda7aa8a4f56b8e1e25a91d138a220825e9f59e4f11f8f11ee1c"
   end
 
   depends_on "pkgconf" => :build
@@ -27,6 +29,8 @@ class Libxfont < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -54,6 +58,5 @@ class Libxfont < Formula
       }
     C
     system ENV.cc, "test.c"
-    assert_equal 0, $CHILD_STATUS.exitstatus
   end
 end

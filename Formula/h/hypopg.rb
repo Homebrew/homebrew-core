@@ -1,8 +1,8 @@
 class Hypopg < Formula
   desc "Hypothetical Indexes for PostgreSQL"
   homepage "https://github.com/HypoPG/hypopg"
-  url "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.3.tar.gz"
-  sha256 "498a961d88cf37057fd9e98027d06fe805c8959d51895c3d9b94c9eb4e14f706"
+  url "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.6.tar.gz"
+  sha256 "29501c5815c6adfd6f63a08c00ecb61ae04d9355053e72b51b1acae5a9513a3e"
   license "PostgreSQL"
 
   livecheck do
@@ -11,20 +11,22 @@ class Hypopg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bd9b3f0fd688be3fb87a4358ceb1fa26795d0656e4259471c1dc4d06226e491c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4400da6e1c03a1191731970937b77bb51658a3d511a8072a4a5d6b1671ebb334"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "eb8da815fc50ef28c904f5f2e708362fe1a009edbe296448d405dc7475eaa7b2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "134f43444d5b25257deca0e280efac9402ab8b4463b917a46bf0224a4c01ec8d"
-    sha256 cellar: :any,                 arm64_linux:   "342602a4162d72a7c3f422402224da25921ef6e8decc2227cfbae9eec920dee7"
-    sha256 cellar: :any,                 x86_64_linux:  "a684953f0358ecc052b5ac2d27387d837c3557423bf8a6e9674ab8f2b130a4f6"
+    manifest_sha256 "a2b155ea81ab3e1b263725502357b20f4cf6f27c8052d1b19d62db99c8c1456c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ff2c7efff600be6ca88ce2e1e7a8c9dee6d5eb0d6b6f94abfb91dbac7a98abe7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "338aa4e8638bc25cd8fcab1994f781e030678c295d316c4ce3278db1e897303d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ebe6b03e5355f2521d8149f85ac020eef01f6bd2815fcb0e0da5924ef070830"
+    sha256 cellar: :any,                 arm64_linux:       "1e88a6ba8405bef8307c8b5969c27d12f3247c29c17acf76d85bf192ec461249"
+    sha256 cellar: :any,                 x86_64_linux:      "0d309034abced2d3ec9268d8464a8f985b27b31d239a5631f4b90b4eed529ec7"
   end
 
-  depends_on "postgresql@17" => [:build, :test]
   depends_on "postgresql@18" => [:build, :test]
+  depends_on "postgresql@19" => [:build, :test]
 
   def postgresqls
-    deps.map(&:to_formula).sort_by(&:version).filter { |f| f.name.start_with?("postgresql@") }
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
+
+  allow_network_access! :test
 
   def install
     odie "Too many postgresql dependencies!" if postgresqls.count > 2
@@ -32,9 +34,9 @@ class Hypopg < Formula
     postgresqls.each do |postgresql|
       ENV["PG_CONFIG"] = postgresql.opt_bin/"pg_config"
       system "make"
-      system "make", "install", "pkglibdir=#{lib/postgresql.name}",
-                                "datadir=#{share/postgresql.name}",
-                                "pkgincludedir=#{include/postgresql.name}"
+      system "make", "install", "pkglibdir=#{lib}/#{postgresql.name}",
+                                "datadir=#{share}/#{postgresql.name}",
+                                "pkgincludedir=#{include}/#{postgresql.name}"
       system "make", "clean"
     end
   end
@@ -50,10 +52,11 @@ class Hypopg < Formula
       system pg_ctl, "initdb", "-D", datadir
       (datadir/"postgresql.conf").write <<~EOS, mode: "a+"
         port = #{port}
+        unix_socket_directories = '#{testpath}'
       EOS
       system pg_ctl, "start", "-D", datadir, "-l", testpath/"log-#{postgresql.name}"
       begin
-        system psql, "-p", port.to_s, "-c", "CREATE EXTENSION hypopg;", "postgres"
+        system psql, "-h", testpath, "-p", port.to_s, "-c", "CREATE EXTENSION hypopg;", "postgres"
       ensure
         system pg_ctl, "stop", "-D", datadir
       end

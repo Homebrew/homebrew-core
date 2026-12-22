@@ -5,8 +5,8 @@ class Freeciv < Formula
   head "https://github.com/freeciv/freeciv.git", branch: "main"
 
   stable do
-    url "https://downloads.sourceforge.net/project/freeciv/Freeciv%203.2/3.2.6/freeciv-3.2.6.tar.xz"
-    sha256 "b3ce15f54083b1fca146f62837a5f7d41d298537fa34940cca70eeb09c7a9c6e"
+    url "https://downloads.sourceforge.net/project/freeciv/Freeciv%203.2/3.2.7/freeciv-3.2.7.tar.xz"
+    sha256 "2720076d50f29db42cdc5e510e7c098f7793f7c0ac410fdf390a52bc57507917"
 
     # Backport support for Lua 5.5
     patch do
@@ -27,11 +27,12 @@ class Freeciv < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "7be9340d5ebbffcb1f17c4c36e68ccefc04938878d7d817d39af0a3515f0fff7"
-    sha256 arm64_sequoia: "709df87f487030ce374381e87fbfce8190fb59729d0cb18ec16132bd8fdd9d1f"
-    sha256 arm64_sonoma:  "49151c65b32eae9e15a7731d32c9ef7e1a4c957d03d2097bc3e3885caeb3f859"
-    sha256 arm64_linux:   "e7c84f78d381f18e0f50b2c9406707405ea887612d6f795b8c6d5481caf659ad"
-    sha256 x86_64_linux:  "67b2f95aa037eacf5618daba18916104f41f407f424f9fbee6ff169cb0dbd65b"
+    manifest_sha256 "91e9469abc88da0606b40dd88493c4b1cd22f297ebffcf9103d68e6f244f43f9"
+    sha256 arm64_golden_gate: "23add6a497ac8e9f22db314e622eead2899cf7c0aa8545103b9328bf498a94a5"
+    sha256 arm64_tahoe:       "3bf3f47bd721c6016056385f42eb081e7e25c3d48a23a2fd1aed7cf6f8f03f64"
+    sha256 arm64_sequoia:     "f28fe448562920102cdd043c55ae6584e383c2dcd94304c4cbca1f8850f95bd2"
+    sha256 arm64_linux:       "e37d66ca4f4babc3c2aed8284ac289c244a9ba7817465f53ff6fdd9884128213"
+    sha256 x86_64_linux:      "3cf6366672e9284816b1e407c9960a17c9478c29c95c1e4502a626804d055662"
   end
 
   depends_on "meson" => :build
@@ -42,7 +43,7 @@ class Freeciv < Formula
   depends_on "gdk-pixbuf"
   depends_on "glib"
   depends_on "gtk4"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "lua"
   depends_on "pango"
   depends_on "readline"
@@ -62,6 +63,8 @@ class Freeciv < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}" if OS.mac?
@@ -99,8 +102,9 @@ class Freeciv < Formula
       assert_path_exists testpath/file
     end
 
-    spawn bin/"freeciv-server", "-l", testpath/"test.log"
-    sleep 5
-    assert_path_exists testpath/"test.log"
+    with_test_process(bin/"freeciv-server", "-l", testpath/"test.log") do
+      sleep 5
+      assert_path_exists testpath/"test.log"
+    end
   end
 end

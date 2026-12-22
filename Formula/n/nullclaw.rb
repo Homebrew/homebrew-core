@@ -7,15 +7,17 @@ class Nullclaw < Formula
   head "https://github.com/nullclaw/nullclaw.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2c6c5cd7aabcc533829b9ee017442e6c55388abc5d189753cb2a94437ac5ccc8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fd03f135ff9b32805d4332cff7b2d8a9c5688a46bec7cc2c07c10dcc2a1e84b7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b6b3853284d86a7382b1c3d31475781cd9919fab73100a60c87bb095122e4dfc"
-    sha256 cellar: :any_skip_relocation, sonoma:        "226eb65565bbb87fd756b923fed761eba23935acd2f9609ffeeb870026117df8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "41c858ae155ce44906bc504d93361cc2595948638e3d7cbe1fdcd7146b810a2c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e922a86bd4f9edf53e908775158d5de6a0918673da9ff4a02fa6bbb5eaea3e71"
+    manifest_sha256 "b1d168c3378e6d113fe4b303b7ffcbad57b9f3eaffe622b594e4f457c00f73ff"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d794509890b17584e688fada38fceecfcfdc2843718482c72f7b3d5fd22ed7ff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c6c5cd7aabcc533829b9ee017442e6c55388abc5d189753cb2a94437ac5ccc8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd03f135ff9b32805d4332cff7b2d8a9c5688a46bec7cc2c07c10dcc2a1e84b7"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b6b3853284d86a7382b1c3d31475781cd9919fab73100a60c87bb095122e4dfc"
+    sha256 cellar: :any_skip_relocation, sonoma:            "226eb65565bbb87fd756b923fed761eba23935acd2f9609ffeeb870026117df8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "41c858ae155ce44906bc504d93361cc2595948638e3d7cbe1fdcd7146b810a2c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e922a86bd4f9edf53e908775158d5de6a0918673da9ff4a02fa6bbb5eaea3e71"
   end
 
-  depends_on "zig" => :build
+  depends_on "zig@0.16" => :build
 
   deny_network_access!
 

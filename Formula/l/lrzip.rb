@@ -1,8 +1,8 @@
 class Lrzip < Formula
   desc "Compression program with a very high compression ratio"
   homepage "https://github.com/ckolivas/lrzip"
-  url "https://github.com/ckolivas/lrzip/releases/download/v0.7.2/lrzip-0.7.2.tar.xz"
-  sha256 "2954d650633cbb3134ca023f50990cd460c891e1d0518824850213a84c9ce1a3"
+  url "https://github.com/ckolivas/lrzip/releases/download/v0.7.4/lrzip-0.7.4.tar.xz"
+  sha256 "296b0987bfbb5060bc4dd5ca13f90ebe9ff38bb7a36fb42cccbe889dbc57b762"
   license "GPL-2.0-or-later"
   version_scheme 1
   head "https://github.com/ckolivas/lrzip.git", branch: "master"
@@ -13,12 +13,12 @@ class Lrzip < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1336ea32214e5a828317a17e16f4b98ffe1d23f972f423a69211f10c8ea4fada"
-    sha256 cellar: :any, arm64_sequoia: "66d0f33698a2cd55962dea6d0ae07f99b8de094022bad88a8d19696e05bd54ed"
-    sha256 cellar: :any, arm64_sonoma:  "49e4756d544aaa1a35d61de30b92980a021328d32c1bc730ff2040f4faf340b2"
-    sha256 cellar: :any, sonoma:        "24c58b9098ba037f001207d583e6c46111c2af83eff7910d3b1d88d37ebca5f2"
-    sha256 cellar: :any, arm64_linux:   "8594e4c49f76c7c77fd45fbdcc317d097eb5a15a1e4a0f92cc1207c82162ffc5"
-    sha256 cellar: :any, x86_64_linux:  "b2bb00a3676f64e2807dbe90210e58ed47d2c32f7592d2e3349f64e993d531b9"
+    manifest_sha256 "4423f5f4b4014ca50d1cdb23785b133fc643993d1013f275db505b1f790b9a12"
+    sha256 cellar: :any, arm64_golden_gate: "9a35d79507baadb2cb8b88211b27835b08b56f5c59209102a9fd7e0bd8589fa4"
+    sha256 cellar: :any, arm64_tahoe:       "fe9c3cc332864bc28ec5c767e33e07fb1a4ca7e6a3f8b9c32afb365fe43d5dec"
+    sha256 cellar: :any, arm64_sequoia:     "969365b9d25df3f8898d4f13db4053e2dfec6641b952e3f8c5c43a781d50a62f"
+    sha256 cellar: :any, arm64_linux:       "6e66551070c7bd5103e5cc53fff0819cf65607a43858a3ad88b810af00e00c9e"
+    sha256 cellar: :any, x86_64_linux:      "58eda3f5f3067dbe37dfc2a01a145a9e55c408d534fde9d9c77b0b3225c6db47"
   end
 
   depends_on "lz4"
@@ -31,6 +31,8 @@ class Lrzip < Formula
   end
 
   conflicts_with "lrzsz", because: "both install `lrz` binaries"
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

@@ -1,22 +1,29 @@
 class Sonic < Formula
   desc "Fast, lightweight & schema-less search backend"
   homepage "https://github.com/valeriansaliou/sonic"
-  url "https://github.com/valeriansaliou/sonic/archive/refs/tags/v1.8.1.tar.gz"
-  sha256 "41e18e27fc8f1aa5d156877497fbc8960a4800c771cbd76ac5d221b0c203c95f"
+  url "https://github.com/valeriansaliou/sonic/archive/refs/tags/v1.10.2.tar.gz"
+  sha256 "9cf63d9500286aeb77739e0ba441f0aeaf8fbaf8697fe93b2a7c4488285adc7f"
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "62f7f84c587f8dcd4b10bb2f6d5d1d90f41d801a48a71e961ce3c0578c366a1c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "36253e08494b81dda36c123ff2087b5eca859cb40ede9ca24f67880d999d78ab"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a893cd56f7143dc605d4c16ef6e42476181a15398f9ceaa0bff4a9ebdf69f396"
-    sha256 cellar: :any_skip_relocation, sonoma:        "6b836a5514f7f2433f84fdc8a3423ffec0c9a2ce46b37280cb1c9881b016237b"
-    sha256 cellar: :any,                 arm64_linux:   "386ad2610ffa0db0f447b0a275297f698a5a40e99bbea68d1079945d7d285871"
-    sha256 cellar: :any,                 x86_64_linux:  "13a3c03f6e821b12af217c45b65202df0102c90a8d3767120023e9ae893a9eb8"
+    manifest_sha256 "d5ab1a9a9462c9432ca91e90b2fece09e058dca1214617d0e1f9d1abecbd6ba6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f92ea8b95c12bf04ca279fe0a04974a1cab1aebef7b634748c14fc195460018b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b0946ed1d302793526b980f2eb17abf0c08ade6424c4b16ac52567d0544d6bea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "387e0c28f7ed9849955a9134db57858106fedb2f7c470dbb276be24a2f20ced1"
+    sha256 cellar: :any,                 arm64_linux:       "f453c7a0e7e9b1d39f5e0b0619982bb3d88c28ae54f770047994282704f4d629"
+    sha256 cellar: :any,                 x86_64_linux:      "82389d4926b02a358afdbebb8741cb3691c42c3c80e48e87d08a9cb4a667bd34"
   end
 
   depends_on "rust" => :build
 
   uses_from_macos "llvm" => :build
+
+  # `test do` block runs a local server
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "server")

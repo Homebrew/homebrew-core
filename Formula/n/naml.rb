@@ -7,21 +7,25 @@ class Naml < Formula
   head "https://github.com/krisnova/naml.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "e0956fd9b0b5be64918c42a43f7d4a46271122c8141d3b9d0a399fd8e324772a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "9419a7e317f004467aa1ce33906f4fcb74d33d5ea29e4b5959173f69a1e95117"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "2d2757a3ba04823d969e9298bebf32444870a24d94e47e9db8ce8ab80cec512c"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "c77699304de1696f3c92d571ff1665310464ffd6b737bcaef0c90c68c624408f"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "8620c41653aff4870bcc091d644b0f6845a38cb344c18ba61673fe4ef6bd04a0"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "731c3edcac16fcce065e0bf79674ca20273a2874cb0a28e0dd3aa4b354a46a9d"
-    sha256 cellar: :any_skip_relocation, sonoma:         "a1ebf7874087424b1a8e9ef16fee7767c715d7c569f63cd12c4dc5b1d64f6ce6"
-    sha256 cellar: :any_skip_relocation, ventura:        "26cea66677bb7672bfb8fd52ddffb96478442c48b72c2d08eec9cf45557a8c6d"
-    sha256 cellar: :any_skip_relocation, monterey:       "2171e40ba252fb5716f30dc8cf05d2a83ea88616c92ed5c2b9e45d48f6521061"
-    sha256 cellar: :any_skip_relocation, big_sur:        "7e4965a3e7d56956ba85367b8bb70bf78e096dd3cf2f07648c2e0efcfff503aa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "e89f839a62cd34498050873134d6459be85c2e0dea8bfff8362914dba5f89d91"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "cfb2de73a6ca925bdb4599464e3e7759bcb823900ee2fe5ba0d0c3e4bb27d0c3"
+    manifest_sha256 "368f0422138795fe49c38ffb3e794b4ab8df0cc1c2625c228a74916ba102dcb9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b9de011fc25da3f7ad381991e58ea2bb38d7c5dceddcd329a8e9c6569a29a415"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e0956fd9b0b5be64918c42a43f7d4a46271122c8141d3b9d0a399fd8e324772a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9419a7e317f004467aa1ce33906f4fcb74d33d5ea29e4b5959173f69a1e95117"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2d2757a3ba04823d969e9298bebf32444870a24d94e47e9db8ce8ab80cec512c"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "c77699304de1696f3c92d571ff1665310464ffd6b737bcaef0c90c68c624408f"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "8620c41653aff4870bcc091d644b0f6845a38cb344c18ba61673fe4ef6bd04a0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "731c3edcac16fcce065e0bf79674ca20273a2874cb0a28e0dd3aa4b354a46a9d"
+    sha256 cellar: :any_skip_relocation, sonoma:            "a1ebf7874087424b1a8e9ef16fee7767c715d7c569f63cd12c4dc5b1d64f6ce6"
+    sha256 cellar: :any_skip_relocation, ventura:           "26cea66677bb7672bfb8fd52ddffb96478442c48b72c2d08eec9cf45557a8c6d"
+    sha256 cellar: :any_skip_relocation, monterey:          "2171e40ba252fb5716f30dc8cf05d2a83ea88616c92ed5c2b9e45d48f6521061"
+    sha256 cellar: :any_skip_relocation, big_sur:           "7e4965a3e7d56956ba85367b8bb70bf78e096dd3cf2f07648c2e0efcfff503aa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e89f839a62cd34498050873134d6459be85c2e0dea8bfff8362914dba5f89d91"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cfb2de73a6ca925bdb4599464e3e7759bcb823900ee2fe5ba0d0c3e4bb27d0c3"
   end
 
   depends_on "go"
+
+  deny_network_access!
 
   def install
     ldflags = %W[-X github.com/kris-nova/naml.Version=#{version}]

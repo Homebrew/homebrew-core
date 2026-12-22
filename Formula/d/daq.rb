@@ -1,18 +1,19 @@
 class Daq < Formula
   desc "Network intrusion prevention and detection system"
   homepage "https://www.snort.org/"
-  url "https://github.com/snort3/libdaq/archive/refs/tags/v3.0.27.tar.gz"
-  sha256 "03fac3da27e3230a7d26262f2480cd65a409cee3596c6758a7f9eacb7f24601c"
+  url "https://github.com/snort3/libdaq/archive/refs/tags/v3.0.29.tar.gz"
+  sha256 "136deba78d195163687eb71a6dc81b725c27fde7765b7ef70eb741c371e887a8"
   license "GPL-2.0-only"
+  compatibility_version 1
   head "https://github.com/snort3/libdaq.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "d7a9c596136102d3a7cd140178b9e30fcb0ba527ba2d58d7795f971c6793a4e8"
-    sha256 cellar: :any,                 arm64_sequoia: "261762fc04618a6f9e13252f58c08c1a8ebde7cc24d83d5b8fd70865696d9b89"
-    sha256 cellar: :any,                 arm64_sonoma:  "d54a17fad985d4a696d1445beef32daa15a59ecf7b8e42d05057432dcaaa596a"
-    sha256 cellar: :any,                 sonoma:        "1458daa5b057fd3f539cc53e95876c240564bd85a618a020f2b654437eb90f15"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e790783a96e3e08b0c6529bff97f7b531c268beb95fa2ee233887374559335f0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fe57804cfdca5b15a86fbe37f4a2733a5c73568d5191e9ed5aa13a93b8a0d17f"
+    manifest_sha256 "8edf817b821bb24aa0d46587426efccbcbb8a29095160ffa836555ff4d407c7c"
+    sha256 cellar: :any, arm64_golden_gate: "30ded0080accc1f12e29b4478ab4230b8bbc91a1a72960bd84daf42cefc20b24"
+    sha256 cellar: :any, arm64_tahoe:       "840d13d1d40d14a49178f292c243ee49b91879412fd2877b5fb922185fb02295"
+    sha256 cellar: :any, arm64_sequoia:     "0e3ff47c6024e57199b0d9fb4e3e1a873c73c5d800cf379a5b1e43955aa1e9a6"
+    sha256 cellar: :any, arm64_linux:       "27b1065702a8eb49e9e39d5b67deb187c78029e5db414799d0c8bc24072c9bcb"
+    sha256 cellar: :any, x86_64_linux:      "62cfd8d1370dad00879c6cb5c284b29f94e1def98b023953991bd899f3ceaff0"
   end
 
   depends_on "autoconf" => :build
@@ -21,6 +22,8 @@ class Daq < Formula
   depends_on "pkgconf" => :build
 
   uses_from_macos "libpcap"
+
+  deny_network_access!
 
   def install
     system "./bootstrap"

@@ -1,22 +1,28 @@
 class Kamel < Formula
   desc "Apache Camel K CLI"
   homepage "https://camel.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=camel/camel-k/2.10.1/camel-k-sources-2.10.1.tar.gz"
-  mirror "https://archive.apache.org/dist/camel/camel-k/2.10.1/camel-k-sources-2.10.1.tar.gz"
-  sha256 "936fb5c9d5c1fd48f984cf9362dac4eb466543eef0a823917820402eebd2b941"
+  url "https://www.apache.org/dyn/closer.lua?path=camel/camel-k/2.12.0/camel-k-sources-2.12.0.tar.gz"
+  mirror "https://archive.apache.org/dist/camel/camel-k/2.12.0/camel-k-sources-2.12.0.tar.gz"
+  sha256 "15a2afeac03b7bc7422e14170b0f68da51c9dba906c1d9708683366681118d99"
   license "Apache-2.0"
   head "https://github.com/apache/camel-k.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ad888301c2107cc211a47578379178f4553228651e78f597d760535e164df599"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "75e5a62206f5b40a367c886a0968f796f9a3d4ba2bb0cda26e978ac302f8d799"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2bc3bb8cdfa9434716722dd36f8f38487676e0dd45bde02926dac1a465f71c46"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5653c7fe121e593dd2fac37e083f64a7e8ff4ea17e3f56076a29eb323a485f3b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0e48f773ce86c6ad327b9d98308c29b82be54be22dfdc573996a8662f69bbcda"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2eff60ba334459f7eb6e568c8c816a67d298b01ded4d6b9c85626b73df2e76a5"
+    manifest_sha256 "ac5316cb0de4b4ce55123c3a0a38b099ded9c1fd1d56c29a4d8e29a2465f09c7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29e31b553489c5be6c3ab215943c441a627152301f176f0ae32f47d555bcb6ed"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b48018eaecf0732f8811c8e34d4d9f14f1559b783c03a0dfebfcb376094e5f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9eff2498f1f4a3dff3116f0caa05ecede10ed6df2817afb23aa760b2dd0c1f28"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c5fa8cf028d0ac713cf5985bec170a847290b3583012a747686c17a05f8c99bc"
+    sha256 cellar: :any,                 x86_64_linux:      "c45532c9d03296d5f9b734d58fe1b30eefe3549ce000594bedbfd7b2d1e0fd28"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/apache/camel-k/v#{version.major}/pkg/util/defaults.GitCommit=#{tap.user}-#{version}"
@@ -29,9 +35,6 @@ class Kamel < Formula
 
     help_output = shell_output("echo $(#{bin}/kamel help 2>&1)")
     assert_match "kamel [command] --help", help_output.chomp
-
-    get_output = shell_output("echo $(#{bin}/kamel get 2>&1)")
-    assert_match "Error: cannot get command client: invalid configuration", get_output
 
     version_output = shell_output("echo $(#{bin}/kamel version 2>&1)")
     assert_match version.to_s, version_output

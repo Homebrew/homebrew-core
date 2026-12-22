@@ -8,13 +8,15 @@ class Nu < Formula
   head "https://github.com/programming-nu/nu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b58a4f88db0117eae2d986cfb083129c6247b160f4a79f45d8af94b32a557ec1"
-    sha256 cellar: :any, arm64_sequoia: "d3bb01d2370d369f17fc335866e16b316332705eb82ac79c9ec5572abefc3dba"
-    sha256 cellar: :any, arm64_sonoma:  "69497e945208739a28df606a1378a92c58df44126be188d8326e4d9a2dd19d58"
-    sha256 cellar: :any, arm64_ventura: "f1ba59236538e76c7c7dcd66e99e644c959ba55ecaae3f04bb3c38d0f6d1727f"
-    sha256 cellar: :any, sonoma:        "b2c929078f30bbd7c3dd6fe407323a86df1b525d87980ce87828dfb8f2dd9ad0"
-    sha256 cellar: :any, ventura:       "f193d95cab2271ca80753f5ec2915e54b70eeb60200f56f82bea6a0dbd59098c"
-    sha256               x86_64_linux:  "e574e9a1043c30df8da1995fb0d344271e4d2f3cd92815a57a3ddbf420a8f794"
+    manifest_sha256 "cabd4ec296f7074e68211ed6446230720b92a54a5d957e8fe813a8f5e29feac1"
+    sha256 cellar: :any, arm64_golden_gate: "71d467a959e88b7836490684e9657ee7b2eb77315cedebf297aa759e97c1931a"
+    sha256 cellar: :any, arm64_tahoe:       "b58a4f88db0117eae2d986cfb083129c6247b160f4a79f45d8af94b32a557ec1"
+    sha256 cellar: :any, arm64_sequoia:     "d3bb01d2370d369f17fc335866e16b316332705eb82ac79c9ec5572abefc3dba"
+    sha256 cellar: :any, arm64_sonoma:      "69497e945208739a28df606a1378a92c58df44126be188d8326e4d9a2dd19d58"
+    sha256 cellar: :any, arm64_ventura:     "f1ba59236538e76c7c7dcd66e99e644c959ba55ecaae3f04bb3c38d0f6d1727f"
+    sha256 cellar: :any, sonoma:            "b2c929078f30bbd7c3dd6fe407323a86df1b525d87980ce87828dfb8f2dd9ad0"
+    sha256 cellar: :any, ventura:           "f193d95cab2271ca80753f5ec2915e54b70eeb60200f56f82bea6a0dbd59098c"
+    sha256               x86_64_linux:      "e574e9a1043c30df8da1995fb0d344271e4d2f3cd92815a57a3ddbf420a8f794"
   end
 
   # Last release on 2019-07-29. Needs multiple workarounds/hacks and uses EOL `pcre`
@@ -64,6 +66,8 @@ class Nu < Formula
     resolves "https://github.com/programming-nu/nu/pull/103"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     ENV["PREFIX"] = prefix
     # Don't hard code path to clang.
@@ -105,7 +109,11 @@ class Nu < Formula
     rm_r(buildpath/"libffi")
 
     # Remove unused prefix from ffi.h to match directory structure of libffi formula
-    include_path = (OS.mac? && Hardware::CPU.arm?) ? "ffi" : "x86_64-linux-gnu"
+    include_path = if OS.mac? && Hardware::CPU.arm?
+      "ffi"
+    else
+      "x86_64-linux-gnu"
+    end
     inreplace ["objc/NuBridge.h", "objc/NuBridge.m", "objc/Nu.m"], "<#{include_path}/", "<"
 
     system "make", "CC=#{ENV.cc}"

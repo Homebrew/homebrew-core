@@ -2,21 +2,27 @@ class Aztfexport < Formula
   desc "Bring your existing Azure resources under the management of Terraform"
   homepage "https://azure.github.io/aztfexport/"
   url "https://github.com/Azure/aztfexport.git",
-      tag:      "v0.20.0",
-      revision: "d52e1c50f4bd40dbd7c514a487afa09d6a2db560"
+      tag:      "v0.21.1",
+      revision: "76a00502db14a5cc41f4d14252528cdc55d86319"
   license "MPL-2.0"
   head "https://github.com/Azure/aztfexport.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1abc92347edccae85771233af6fbee21ec60cd39f50520184c5823a65a6d9042"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1abc92347edccae85771233af6fbee21ec60cd39f50520184c5823a65a6d9042"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1abc92347edccae85771233af6fbee21ec60cd39f50520184c5823a65a6d9042"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c03fa865c45ee5eedf6358daae3991245779a5b332015727d8b1ae31243083a9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1dfcaf2b2cfffac99fc7a8b8b77628eb99b13ba1aebc18858d04b9d6c44510c1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "13926213180bbdc676dd855cd0626eb92fe836c82faf094ac46faa6ce4ffe704"
+    manifest_sha256 "26120d060a18fb8c9f8455239b25485d0640f824eb66df1392e262f9855bdf54"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86cb1554fbb0f412f40e034dadb72f625c820260417a1cc25414e8ee8e92f649"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "86cb1554fbb0f412f40e034dadb72f625c820260417a1cc25414e8ee8e92f649"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "86cb1554fbb0f412f40e034dadb72f625c820260417a1cc25414e8ee8e92f649"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4492f9bdc91e05b7c5efa3257e5b836198e0f880402975c887dfb03a3e7966e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0fa704f013889fa8c11ff0663e2142b3cd1cf318cf0040cd0688484af6186b37"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"

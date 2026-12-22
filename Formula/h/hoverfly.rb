@@ -1,20 +1,27 @@
 class Hoverfly < Formula
   desc "API simulations for development and testing"
   homepage "https://hoverfly.io/"
-  url "https://github.com/SpectoLabs/hoverfly/archive/refs/tags/v1.12.13.tar.gz"
-  sha256 "9ac6341258bcd5455aa0e3d95db867d842b37178663d922952b2f60e30b1b641"
+  url "https://github.com/SpectoLabs/hoverfly/archive/refs/tags/v1.12.18.tar.gz"
+  sha256 "fe4ed6149c992557c2934532efc1aa80781048c733f33ffe0d1a627ed9973116"
   license "Apache-2.0"
   head "https://github.com/SpectoLabs/hoverfly.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9b61437e2d19100c78d60849db6e598713819dbbe03ce4cb0790c272f70fad55"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9b61437e2d19100c78d60849db6e598713819dbbe03ce4cb0790c272f70fad55"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9b61437e2d19100c78d60849db6e598713819dbbe03ce4cb0790c272f70fad55"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "49bcaf02865fce61f91706fcee016905a04c6bd762c3ac030cc79d6ae2c6075a"
-    sha256 cellar: :any,                 x86_64_linux:  "279e0b5fb26e5dd3cfa7a4145ad592a13355bb9e62c7e0bd6a2bc1ca1902803c"
+    manifest_sha256 "2ab41cbe7299cced42354c53c7ab8b7ab1fd36c5e4e3a87226c10107ee0cb9ce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c0ebc11bfa49ef7b2fc0af5cd99c715fd3f8080ae699eea8229c25a01c68d1b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0ebc11bfa49ef7b2fc0af5cd99c715fd3f8080ae699eea8229c25a01c68d1b5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0ebc11bfa49ef7b2fc0af5cd99c715fd3f8080ae699eea8229c25a01c68d1b5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3457e0055a73a62eb5f42d5096aec10110b0132fcff7e42f127291dd10267365"
+    sha256 cellar: :any,                 x86_64_linux:      "65493e90759baf7fcf8a2976c079b0a5c955604bf17cdf4ab65a5d1aa191ef25"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.hoverctlVersion=#{version}"

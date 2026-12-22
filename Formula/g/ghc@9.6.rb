@@ -16,6 +16,7 @@ class GhcAT96 < Formula
   end
 
   bottle do
+    manifest_sha256 "3b563f8b6a7d22f2fae82639e1e76aaad53188a741a41bf555c0d64b3efa23da"
     sha256 cellar: :any,                 arm64_tahoe:   "dd60a4884f86dfbdaa5c449e491b881d6c2de4ceba80c3945fc153f5606e17b0"
     sha256 cellar: :any,                 arm64_sequoia: "4dcf5e47d790fe743ca3b5c071619ca00630900c269e7bb279ac69b7cf705bb3"
     sha256 cellar: :any,                 arm64_sonoma:  "846e69dce0f0c5163b0814e9bb3f0f2e0cd0d935095811f0d070e92564e6f2d2"
@@ -29,7 +30,7 @@ class GhcAT96 < Formula
   keg_only :versioned_formula
 
   deprecate! date: "2026-06-08", because: :versioned_formula
-  disable! date: "2027-06-08", because: :versioned_formula
+  disable! date: "2026-12-08", because: :versioned_formula
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
@@ -39,6 +40,10 @@ class GhcAT96 < Formula
   uses_from_macos "m4" => :build
   uses_from_macos "xz" => :build
   uses_from_macos "ncurses"
+
+  on_macos do
+    depends_on maximum_macos: [:tahoe, :build]
+  end
 
   on_linux do
     depends_on "gmp" => :build
@@ -97,6 +102,8 @@ class GhcAT96 < Formula
     sha256 "f7e921f7096c97bd4e63ac488186a132eb0cc508d04f0c5a99e9ded51bf16b25"
     type :backport
   end
+
+  allow_network_access! :build
 
   def install
     # ENV.cc and ENV.cxx return specific compiler versions on Ubuntu, e.g.

@@ -1,20 +1,27 @@
 class K8sgpt < Formula
   desc "Scanning your k8s clusters, diagnosing, and triaging issues in simple English"
   homepage "https://k8sgpt.ai/"
-  url "https://github.com/k8sgpt-ai/k8sgpt/archive/refs/tags/v0.4.38.tar.gz"
-  sha256 "fc31d4755f7174e3935baa3ae2867e25c78d32c70f5951de61d346ae72ba2747"
+  url "https://github.com/k8sgpt-ai/k8sgpt/archive/refs/tags/v0.4.41.tar.gz"
+  sha256 "5bf358be47b5e7a9f78bf70318244acb737f5916084c85212f898aa6d12e323c"
   license "Apache-2.0"
   head "https://github.com/k8sgpt-ai/k8sgpt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "625e06380b2ebb42ddcd198d5631961dcccc47f5737668f8062f0a52f8052abb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d8e4a5bf515b26d846f05358afe2ac05a86de625f7dc1b1de6b4cbe62254f3a0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8d2b6d3320a581af6fb8d214a9cc0113a76d6d80158404e8e19710cda4a76391"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a601c71544157251f9287299c482053592b4fb2a4c5e6c41fc3e6334f66b4cc8"
-    sha256 cellar: :any,                 x86_64_linux:  "87e22fee485303c3a34ae982541892624aabd96d999d83f648ff3b84d020e1fc"
+    manifest_sha256 "a35642c01028cabcc13014edd4b8d1cb3710c252119666a2a1e6768d5c0dc024"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a25091a0a7c9a600535278fc1f60a53e79a343fdb6ffc02e7f3e925ad604623e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e143adddb0cfc61b737bbc56ef0b45066e9e30c55b4c52a8ae088c347b41145c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8721a7155df58096c40ac8fba544130bb464fa8bca1caf998103cb2bfdffe32"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f7c3e8da3ef5d2738cfec0e3209ff0a274713369d29a0ddb117582ef1600d3c"
+    sha256 cellar: :any,                 x86_64_linux:      "a1547609059266dc134533cc786d38dd88f95ab95e4ce3253089eaddc3bedf4f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser)

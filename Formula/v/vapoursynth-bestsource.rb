@@ -1,9 +1,10 @@
 class VapoursynthBestsource < Formula
   desc "Audio/video source and FFmpeg wrapper"
   homepage "https://github.com/vapoursynth/bestsource"
-  url "https://github.com/vapoursynth/bestsource/archive/refs/tags/R21.tar.gz"
-  sha256 "37bfc1a40c04506e7a2906bf09b4ac12ebe161a9d6aa1cf06d866b61230f81c1"
+  url "https://github.com/vapoursynth/bestsource/archive/refs/tags/R23.tar.gz"
+  sha256 "1cbc9586bd83668be130b2d69faa46448d3f6a2e2c075dae2977a87358e8986b"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/vapoursynth/bestsource.git", branch: "master"
 
   livecheck do
@@ -12,12 +13,12 @@ class VapoursynthBestsource < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0fae161dc623ebd34acf7b5029c3444dfade4069cb206fb62dd603298ef76cec"
-    sha256 cellar: :any, arm64_sequoia: "632e26f30d52ec3bbbee064973540d8e1beab36624219233819f8422389ca704"
-    sha256 cellar: :any, arm64_sonoma:  "dc9b9bba33649512d87cfea9ad387a724a21a2febb6bd4514428ec1ffd27314b"
-    sha256 cellar: :any, sonoma:        "8c548d9106de9713e05d1ef824e3303269a75443d150b83ef78f80d590c9c229"
-    sha256               arm64_linux:   "bb5d49a9f8d49e3970568104556b68aaf85127926a50de94d3970c47ba5d24c5"
-    sha256               x86_64_linux:  "3d09f51b11b7a0907cd3b43029fb2c27216c20ab04600ba33b0c61c4bb9825b1"
+    manifest_sha256 "9cdc7afedac44fd25cc86aa585ada40f89154b15252d00f5f2621b5b7549702b"
+    sha256 cellar: :any, arm64_golden_gate: "8a83450bb6659509b78f57c137a5796d78c43245066fa187cfe427b8b7bf4fd6"
+    sha256 cellar: :any, arm64_tahoe:       "d8aa49b70135998fd2ec0d9b67b6044a709cc4bc1b19a05a61e91fdae7712e2b"
+    sha256 cellar: :any, arm64_sequoia:     "5c941a7240dbfb5ac9b75d8a06d1bedf552844b0f02a456bb15df77aebddd708"
+    sha256 cellar: :any, arm64_linux:       "52c9a753b99e12e5d05896c54542c8643288610647aab2abdf7ef0e973664180"
+    sha256 cellar: :any, x86_64_linux:      "f7d31522be39c19bb4fdee8b3199f12b883de5740bfba4099fbfbcea54efd1c9"
   end
 
   depends_on "avisynthplus" => :build
@@ -25,7 +26,7 @@ class VapoursynthBestsource < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "ffmpeg"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "vapoursynth"
   depends_on "xxhash"
 
@@ -48,7 +49,7 @@ class VapoursynthBestsource < Formula
     ENV.append_path "PKG_CONFIG_PATH", buildpath/"pkgconfig"
 
     # Work around Homebrew's python prefix patch
-    args = %W[-Dpython.platlibdir=#{prefix/Language::Python.site_packages(python3)}]
+    args = %W[-Dpython.platlibdir=#{prefix}/#{Language::Python.site_packages(python3)}]
 
     # Using nodownload as nofallback with `--force-fallback-for` can download HEAD git repos
     system "meson", "setup", "build", *args, *std_meson_args, "--wrap-mode=nodownload"

@@ -19,12 +19,15 @@ class Ski < Formula
   end
 
   bottle do
+    manifest_sha256 "b4943b4b20569c6640e54f308149d1b32d31f35265f9ba2a8a4c43120e001dae"
     sha256 cellar: :any_skip_relocation, all: "98a857570a3b6256fa5c54a790c7f688c0283df59cef730b59409d3ede94fa65"
   end
 
   depends_on "asciidoctor" => :build
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     system "make"

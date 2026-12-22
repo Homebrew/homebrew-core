@@ -3,34 +3,37 @@ class TranslateToolkit < Formula
 
   desc "Toolkit for localization engineers"
   homepage "https://toolkit.translatehouse.org/"
-  url "https://files.pythonhosted.org/packages/a3/65/72c1346001fc92f3b2f69d126918f5f7ef96c9ad439256b05a614ca7df1c/translate_toolkit-3.19.19.tar.gz"
-  sha256 "f8099801886845f46f63457ceb312284421b76711e76e9053b9c1ae50b2faf16"
+  url "https://files.pythonhosted.org/packages/ef/34/f48bfcb89567add4e0edc7b3e4c1b58ef2b333d9944adc03936521263d2e/translate_toolkit-3.21.4.tar.gz"
+  sha256 "3f97897348063fccc9cad9491f0bfcec54e4b7dd1f78a5e90ee69ffdc22cadc9"
   license "GPL-3.0-or-later"
   head "https://github.com/translate/translate.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0500d76142f4bc2d68c2ecf253f6bfff231d6a9274cdabb180c56e848599555d"
-    sha256 cellar: :any, arm64_sequoia: "e2950503788e6ea3495ae0459e40b03160e5b34e6210994b593158407c4b74e2"
-    sha256 cellar: :any, arm64_sonoma:  "e5735cd82a465bc5b0c8b73824f4636413fd7bfccec4b3344cea13c6c14cb573"
-    sha256 cellar: :any, arm64_linux:   "1a7034f965033650e01af5a67746f09bd1a8a4a1274aee378b8558b442e224be"
-    sha256 cellar: :any, x86_64_linux:  "e5dfb4348d89063280572877d48bf73d9231f92ca3b5741a8107c268c3e1c96a"
+    manifest_sha256 "c5f011abae9396020983b05850689da56ba5ed2128e10dd57629e0c546c3dfb7"
+    sha256 cellar: :any, arm64_golden_gate: "10d8ba50667277cd0913526566c37f2a2b3adabc9deb0516e7b88a7ca5995891"
+    sha256 cellar: :any, arm64_tahoe:       "0ad1314c1970169c1eb24927aacff95cc4cccbdba2ae0d8fe9c0f3bcf03392df"
+    sha256 cellar: :any, arm64_sequoia:     "053bb16b6723eb2bc5774997b98399da3e2867ff8751a49dd8c61d0c390f24c6"
+    sha256 cellar: :any, arm64_linux:       "a384f15317bf89086391543a5537c296535119af7341de5b6446f370523275d3"
+    sha256 cellar: :any, x86_64_linux:      "c2af99d6ce68a61f09b1484c66cf60b46bd3678abf205da4216bc2ab38c63e4a"
   end
 
   depends_on "rust" => :build # for `unicode_segmentation_py`
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "libxml2", since: :ventura
   uses_from_macos "libxslt"
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/ad/a9/970b8fa0ecc4fbf1dfaed0d89bbc1fc1421b25ec26a2038c91e872dc6c8e/lxml-6.1.2.tar.gz"
-    sha256 "1055241852f2b02068af4a625a5d32c087db193c12251928af2562ecd2239f18"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "unicode-segmentation-rs" do
-    url "https://files.pythonhosted.org/packages/0b/02/e5804acc54945ecf29a280f5f173db61c019166bfe3adeee386f4c135f17/unicode_segmentation_rs-0.3.3.tar.gz"
-    sha256 "d6625b2d3435ca814c9dd6590d39ae58ebeb8a4891eecb81446ad8b3e917f39b"
+    url "https://files.pythonhosted.org/packages/76/ce/3ea1a212af193525f26dfe40f419d67b734c52b43dd5214839c214dbefbe/unicode_segmentation_rs-1.0.1.tar.gz"
+    sha256 "9bd38cbd89338b5d16f8a029c37d4d5743e1c2c91602a1df860bb5661b8e8a0b"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

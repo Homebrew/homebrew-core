@@ -1,9 +1,10 @@
 class Lutok < Formula
   desc "Lightweight C++ API for Lua"
   homepage "https://github.com/freebsd/lutok"
-  url "https://github.com/freebsd/lutok/releases/download/lutok-0.6.3/lutok-0.6.3.tar.gz"
-  sha256 "5f33fdf8be36c2d95b866947ff49aa4a90ffd6f10a6172d9ed9243f6a6b42f18"
+  url "https://github.com/freebsd/lutok/releases/download/lutok-0.7.1/lutok-0.7.1.tar.gz"
+  sha256 "6a9a8b95515dee536d3ffc95f981f3060828eef543e2edfd54f795e7868a7455"
   license "BSD-3-Clause"
+  compatibility_version 2
   head "https://github.com/freebsd/lutok.git", branch: "master"
 
   livecheck do
@@ -12,11 +13,12 @@ class Lutok < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "06a6f522db223ff41e67fb28cea46f0e24d8f09a457b5d8caa69944e08ecb0a8"
-    sha256 cellar: :any, arm64_sequoia: "477f60409c479d51f20b6467b202b97919db6e55809957f06ec541b7af7ac541"
-    sha256 cellar: :any, arm64_sonoma:  "12d966b62f0fafcce6a8fe964a756e10db17b607ca556890f9f982d6daff2eb5"
-    sha256 cellar: :any, arm64_linux:   "cdc4e113066fac43195aee24f430ecac72ca79074f14c6bc2c60def0b8b9188e"
-    sha256 cellar: :any, x86_64_linux:  "cc327216db439ec4987c36ddd4a72a6353d65e64ff89400fb86328a0bdbde126"
+    manifest_sha256 "a216e85871548c197e56424664f8866f88888380cb43c1d44d62b9e20ed1ba0c"
+    sha256 cellar: :any, arm64_golden_gate: "822aa20e6e7f5f22070e8c3478d4b75444f56b1c39b2771f3a3cb94b3e48d25a"
+    sha256 cellar: :any, arm64_tahoe:       "27cf74055b3a16efe5394262bff61dd9b72ceb3275f6135533fe0c2538030181"
+    sha256 cellar: :any, arm64_sequoia:     "9e175638bc78fd7ef76893bd256a8a80fabd8d001aaee785b14c8e06011828a5"
+    sha256 cellar: :any, arm64_linux:       "7e1ef29bd167f2e7597715d4204160b3241dcf3b28e15f64335a5c64251332f1"
+    sha256 cellar: :any, x86_64_linux:      "501b6c2c0832d4ba04f92fb6b6fc4bcb0428c16622388c8db9f22a9731776ea9"
   end
 
   depends_on "autoconf" => :build
@@ -25,6 +27,8 @@ class Lutok < Formula
   depends_on "pkgconf" => [:build, :test]
 
   depends_on "lua"
+
+  deny_network_access!
 
   def install
     system "glibtoolize", "--force", "--install"

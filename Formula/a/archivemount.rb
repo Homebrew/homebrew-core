@@ -1,20 +1,23 @@
 class Archivemount < Formula
   desc "File system for accessing archives using libarchive"
   homepage "https://git.sr.ht/~nabijaczleweli/archivemount-ng"
-  url "https://git.sr.ht/~nabijaczleweli/archivemount-ng/archive/1b.tar.gz"
-  version "1b"
-  sha256 "de10cfee3bff8c1dd2b92358531d3c0001db36a99e1098ed0c9d205d110e903d"
+  url "https://git.sr.ht/~nabijaczleweli/archivemount-ng/archive/1c.tar.gz"
+  version "1c"
+  sha256 "7bc489a1a77ce718c84b751a57779ded6bb192cf54f9cd0bf7bff2527cf98bfc"
   license "LGPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "1b2c37826bee586ebbcf04b697dbd60f4056e87893597e26ac429091f99eb13b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "aa0cc94db21b3b5cb29a330a8aab4b0fb5612f2b3fac6476fc298d99ca26b9d0"
+    manifest_sha256 "2da80459676040980a02e6f4e58898a9dd32707f746fe7bf50fe3a7ef2057082"
+    sha256 cellar: :any, arm64_linux:  "1d624447a2e932adfb13c34cc558a7a71912a849aad2c2acb050e8957ad13f60"
+    sha256 cellar: :any, x86_64_linux: "b86976cfadc9d17ba468dd34bdd482adb1104f201b4a279d9bdb651108e368ed"
   end
 
   depends_on "pkgconf" => :build
   depends_on "libarchive"
   depends_on "libfuse"
   depends_on :linux # on macOS, requires closed-source macFUSE
+
+  deny_network_access!
 
   def install
     system "make", "PREFIX=#{prefix}", "install"

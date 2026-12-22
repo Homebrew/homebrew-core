@@ -1,30 +1,31 @@
 class Wangle < Formula
   desc "Modular, composable client/server abstractions framework"
-  homepage "https://github.com/facebook/wangle"
-  url "https://github.com/facebook/wangle/archive/refs/tags/v2026.07.27.00.tar.gz"
-  sha256 "308f7205e7840eca987d953549336835a3bd7e29f6b5697e44eeaf50d56ca4ca"
+  homepage "https://github.com/meta/wangle"
+  url "https://github.com/meta/wangle/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "dbc49f9d70dbfa3d5092433052729acbdd177ec3f31f6e66d628a7c8c39c8f08"
   license "Apache-2.0"
   compatibility_version 1
-  head "https://github.com/facebook/wangle.git", branch: "main"
+  head "https://github.com/meta/wangle.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6986b7db7544f902675204e5c03d9771abf6fb2a422b2c2ae44b2ffe2ce3f014"
-    sha256 cellar: :any, arm64_sequoia: "9707ee79a12672f2ea69460a5ac8d51d9d2da9dd69ccfbda0604e82701676c88"
-    sha256 cellar: :any, arm64_sonoma:  "8fb5200b73a39e2f5aae9c8a28bfc0af94fb9ab0b27b179153413d62636cbcc3"
-    sha256 cellar: :any, sonoma:        "5b296934e1f83a7a338e0bee70de412d1f9e3950c343ad533c3678ea05a5ecdf"
-    sha256 cellar: :any, arm64_linux:   "3a9c0f847eb6c479111ce27fb0caed5304c2e67455439973bcbebd2e45d73758"
-    sha256 cellar: :any, x86_64_linux:  "9766e9dbe9afb23b931311813633e03b571ffae73fe55459ff5cb7e5850e8982"
+    manifest_sha256 "920e7073dd1d092cabc55a01290e9d15a1f3b3768de7671a33beeb485ac263bd"
+    sha256 cellar: :any, arm64_golden_gate: "e23cf9969cbf8232017e6ea58f0fe3249081042860e36d456824b29d4f472ff1"
+    sha256 cellar: :any, arm64_tahoe:       "6c8b8fbe63e58738e004babb962ddaff6bc48a24e31a30367f6e8510a776a03d"
+    sha256 cellar: :any, arm64_sequoia:     "466979b15675ee0a3f5ff16d704f344fa44fd08adef164eb54bc01bf82d352e8"
+    sha256 cellar: :any, arm64_linux:       "aec555f8df21dc0697f3890b85b3eb57c29ec02e1e9234d7420a74b7a1400aa1"
+    sha256 cellar: :any, x86_64_linux:      "1d6ede3714fa220508d785d3e4efde0107ea21ca2e3f04166f0ea754bf665a4e"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "libevent" => :build
-  depends_on "double-conversion"
   depends_on "fizz"
   depends_on "fmt"
   depends_on "folly"
   depends_on "gflags"
   depends_on "glog"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  allow_network_access! :test
 
   def install
     args = ["-DBUILD_TESTS=OFF"]
@@ -61,7 +62,10 @@ class Wangle < Formula
     CMAKE
 
     ENV.delete "CPATH"
-    system "cmake", "-S", ".", "-B", "build", "-DCMAKE_MODULE_PATH=#{testpath}/cmake", "-Wno-author"
+    openssl_prefix = dep("openssl").opt_prefix
+    system "cmake", "-S", ".", "-B", "build", "-DCMAKE_MODULE_PATH=#{testpath}/cmake",
+                    "-DCMAKE_BUILD_RPATH=#{HOMEBREW_PREFIX}/lib",
+                    "-DOPENSSL_ROOT_DIR=#{openssl_prefix}", "-Wno-author"
     system "cmake", "--build", "build"
 
     port = free_port
@@ -69,15 +73,18 @@ class Wangle < Formula
     sleep 30
 
     require "pty"
+    require "io/console"
     output = ""
-    PTY.spawn(testpath/"build/EchoClient", "-port", port.to_s) do |r, w, pid|
-      w.write "Hello from Homebrew!\nAnother test line.\n"
-      sleep 60
-      Process.kill "TERM", pid
-      begin
-        r.each_line { |line| output += line }
-      rescue Errno::EIO
-        # GNU/Linux raises EIO when read is done on closed pty
+    PTY.spawn(testpath/"build/EchoClient", "-host", "127.0.0.1", "-port", port.to_s) do |r, w, pid|
+      r.noecho do
+        w.write "Hello from Homebrew!\nAnother test line.\n"
+        sleep 60
+        Process.kill "TERM", pid
+        begin
+          r.each_line { |line| output += line }
+        rescue Errno::EIO
+          # GNU/Linux raises EIO when read is done on closed pty
+        end
       end
     end
     assert_match("Hello from Homebrew!", output)

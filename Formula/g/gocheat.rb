@@ -7,15 +7,23 @@ class Gocheat < Formula
   head "https://github.com/Achno/gocheat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ae08f0650712309af012501f33769c1687deaaaaec02f3a0bedb58a0136a460e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ae08f0650712309af012501f33769c1687deaaaaec02f3a0bedb58a0136a460e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ae08f0650712309af012501f33769c1687deaaaaec02f3a0bedb58a0136a460e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "955708f2189090ecf8a3c9eb4186761ab97dcb6469db93a2f398ab00d9575f86"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "76cbed7ecfcf140e7265c160bf91e37b15d79beae99a9ba2964614e73b1ba173"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "62a71a0b01f80ddadd42cf1888bb9c086ce849727f2e01982ee19309748744f0"
+    manifest_sha256 "0b7d52e5769bff5112f9b01c886847eeaff755a0e713d5b48c1649e8a36e3023"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "320845812c07036793b2337773e30cea988fffbf23dd64e005e657b21e6374c1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae08f0650712309af012501f33769c1687deaaaaec02f3a0bedb58a0136a460e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae08f0650712309af012501f33769c1687deaaaaec02f3a0bedb58a0136a460e"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ae08f0650712309af012501f33769c1687deaaaaec02f3a0bedb58a0136a460e"
+    sha256 cellar: :any_skip_relocation, sonoma:            "955708f2189090ecf8a3c9eb4186761ab97dcb6469db93a2f398ab00d9575f86"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "76cbed7ecfcf140e7265c160bf91e37b15d79beae99a9ba2964614e73b1ba173"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "62a71a0b01f80ddadd42cf1888bb9c086ce849727f2e01982ee19309748744f0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

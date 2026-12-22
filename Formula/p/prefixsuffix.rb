@@ -8,12 +8,14 @@ class Prefixsuffix < Formula
 
   bottle do
     rebuild 1
-    sha256               arm64_tahoe:   "67f1d60548d347f793c3416522ea4f6b5ea884f58cdfe6d7ef4f468345818fb3"
-    sha256               arm64_sequoia: "ea1addddc2ca75fe7a5af2115e1aac889b31427ec090b2bcfda18424762a0db2"
-    sha256               arm64_sonoma:  "5f40e86d1a0aed0f708e54ba07d2b7eb7b51a7b0f08c6d25930d1e5e3b7966f0"
-    sha256               sonoma:        "65103955a0c43a6d89ff7cb87d923040d488b64076ffc174cc8a54de2dd15d88"
-    sha256               arm64_linux:   "cce97dd8441e779ba1c5795bdb542328504993d5c9d2f9672508d89f2d458d1d"
-    sha256 cellar: :any, x86_64_linux:  "ad9e1a4dc06e55b7a45c586eae321c5862fc520d978a283b4f4715af1ac804ac"
+    manifest_sha256 "3afc7c1e0f4a2d2b4dfc6d5f97ce5dfba3fdf2841d595cf2ce8c159adad135a9"
+    sha256               arm64_golden_gate: "bfc154c3427275e34e16883200fcb65bda97c295b14efbed4aafc10b006e4f60"
+    sha256               arm64_tahoe:       "67f1d60548d347f793c3416522ea4f6b5ea884f58cdfe6d7ef4f468345818fb3"
+    sha256               arm64_sequoia:     "ea1addddc2ca75fe7a5af2115e1aac889b31427ec090b2bcfda18424762a0db2"
+    sha256               arm64_sonoma:      "5f40e86d1a0aed0f708e54ba07d2b7eb7b51a7b0f08c6d25930d1e5e3b7966f0"
+    sha256               sonoma:            "65103955a0c43a6d89ff7cb87d923040d488b64076ffc174cc8a54de2dd15d88"
+    sha256               arm64_linux:       "cce97dd8441e779ba1c5795bdb542328504993d5c9d2f9672508d89f2d458d1d"
+    sha256 cellar: :any, x86_64_linux:      "ad9e1a4dc06e55b7a45c586eae321c5862fc520d978a283b4f4715af1ac804ac"
   end
 
   depends_on "gettext" => :build
@@ -44,8 +46,10 @@ class Prefixsuffix < Formula
     depends_on "perl-xml-parser" => :build
   end
 
+  deny_network_access!
+
   def install
-    ENV.prepend_path "PERL5LIB", Formula["perl-xml-parser"].libexec/"lib/perl5" unless OS.mac?
+    ENV.prepend_path "PERL5LIB", formula_opt_libexec("perl-xml-parser")/"lib/perl5" unless OS.mac?
 
     ENV.cxx11
     system "./configure", "--disable-silent-rules",

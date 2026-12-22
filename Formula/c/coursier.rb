@@ -1,8 +1,8 @@
 class Coursier < Formula
   desc "Pure Scala Artifact Fetching"
   homepage "https://get-coursier.io/"
-  url "https://github.com/coursier/coursier/releases/download/v2.1.24/coursier.jar"
-  sha256 "8c724dc204534353ea8263ba0af624979658f7ab62395f35b04f03ce5714f330"
+  url "https://github.com/coursier/coursier/releases/download/v2.1.27/coursier.jar"
+  sha256 "8d1e0d684a55c09828b7afda481139472d87a18e0544bb875e2e5e3e300f64b3"
   license "Apache-2.0"
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
@@ -14,10 +14,13 @@ class Coursier < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "3e90a3dd8a4c8ac572b350cf5b92a71035a97ab67fcf57c4207025cad73cc863"
+    manifest_sha256 "6fbbffae9b2d1dd58945500be4fef554533574d0555a53ace7ff90b8a70cbdee"
+    sha256 cellar: :any_skip_relocation, all: "3f307428d6edf316003c0b10e2e0ff1d5309ec71c3ecbe04836e4b7d9222a456"
   end
 
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     (libexec/"bin").install "coursier.jar"

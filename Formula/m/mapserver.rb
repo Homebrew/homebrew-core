@@ -1,8 +1,8 @@
 class Mapserver < Formula
   desc "Publish spatial data and interactive mapping apps to the web"
   homepage "https://mapserver.org/"
-  url "https://download.osgeo.org/mapserver/mapserver-8.6.5.tar.gz"
-  sha256 "2ecc96ff8e87346f0ed63751675b899806910e5feafeb16066362ad0cd661760"
+  url "https://download.osgeo.org/mapserver/mapserver-8.6.7.tar.gz"
+  sha256 "b92b14d13ffbfbd2f7ab821757eb5b16cc9eb1898ff3b220db7728324637b4a7"
   license "MIT"
 
   livecheck do
@@ -11,16 +11,17 @@ class Mapserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e2e159cc8989667c7ad4fc1cd877beb4004ef1541d15fd891da0b680a71600c4"
-    sha256 cellar: :any, arm64_sequoia: "ad7657ff85914e264593c19493b41c06a74a0245d120b632b2eb8dc603e44e26"
-    sha256 cellar: :any, arm64_sonoma:  "300d163f303b043290fddab63b161dcb8f001ae6d8a57db559b95dd0c560eb82"
-    sha256 cellar: :any, sonoma:        "94fc6b03b9d3b99d3241b094fd31580d17a7017e681e4b693fdd6d989c897244"
-    sha256 cellar: :any, arm64_linux:   "a54994ecade6191ea53e29ca242c66c9133c79e5a8fcb315378786e445adeb1f"
-    sha256 cellar: :any, x86_64_linux:  "1c03f7979b77b302f14d707d5e674f7ec195126a77bb7bbe7a18bd9528286fba"
+    manifest_sha256 "5eccff8a96c03659de445154cfe7a7dcb3db2cbab4cb9f51d280952965908c20"
+    sha256 cellar: :any, arm64_golden_gate: "a898637cd813f9e63a5bbf02528fece5d8538b2235a0730d6277e2b4e564df8e"
+    sha256 cellar: :any, arm64_tahoe:       "51e443711b804a97ac6e4aaef118cc9cf7023ee1f89d5806d8b0b32b5445da05"
+    sha256 cellar: :any, arm64_sequoia:     "b2aad0d2175d2afd8ba359246131ff9fd33d8edef2bea0fc1d893dbca91b108c"
+    sha256 cellar: :any, arm64_linux:       "853663fc59c64f04c0e5b4bf998e255c2fd54e2eb8f304e983b0c8672f5508c7"
+    sha256 cellar: :any, x86_64_linux:      "56fa0b5362360cb60c6bf43cfbadef9b3927d3606003c440abd190797a7cfdc7"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+  depends_on "python-setuptools" => :build
   depends_on "swig" => :build
   depends_on "cairo"
   depends_on "fcgi"
@@ -35,9 +36,11 @@ class Mapserver < Formula
   depends_on "pcre2"
   depends_on "proj"
   depends_on "protobuf-c"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "curl"
+
+  deny_network_access!
 
   def install
     if OS.mac?
@@ -47,29 +50,31 @@ class Mapserver < Formula
                                                        "-Wl,-undefined,dynamic_lookup,-rpath,#{mapscript_rpath}"
     end
 
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DCMAKE_INSTALL_RPATH=#{rpath}",
-                    "-DWITH_CLIENT_WFS=ON",
-                    "-DWITH_CLIENT_WMS=ON",
-                    "-DWITH_CURL=ON",
-                    "-DWITH_FCGI=ON",
-                    "-DWITH_FRIBIDI=OFF",
-                    "-DWITH_GDAL=ON",
-                    "-DWITH_GEOS=ON",
-                    "-DWITH_HARFBUZZ=OFF",
-                    "-DWITH_KML=ON",
-                    "-DWITH_OGR=ON",
-                    "-DWITH_POSTGIS=ON",
-                    "-DWITH_PYTHON=ON",
-                    "-DWITH_SOS=ON",
-                    "-DWITH_WFS=ON",
-                    "-DPython_EXECUTABLE=#{python3}",
-                    "-DPHP_EXTENSION_DIR=#{lib}/php/extensions",
-                    *std_cmake_args
+    args = %W[
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DWITH_CLIENT_WFS=ON
+      -DWITH_CLIENT_WMS=ON
+      -DWITH_CURL=ON
+      -DWITH_FCGI=ON
+      -DWITH_FRIBIDI=OFF
+      -DWITH_GDAL=ON
+      -DWITH_GEOS=ON
+      -DWITH_HARFBUZZ=OFF
+      -DWITH_KML=ON
+      -DWITH_OGR=ON
+      -DWITH_POSTGIS=ON
+      -DWITH_PYTHON=ON
+      -DWITH_SOS=ON
+      -DWITH_WFS=ON
+      -DPython_EXECUTABLE=#{python3}
+      -DPHP_EXTENSION_DIR=#{lib}/php/extensions
+    ]
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "./build/src/mapscript/python"
+    system python3, "-m", "pip", "install", *std_pip_args, "./build/src/mapscript/python"
   end
 
   test do

@@ -1,20 +1,29 @@
 class Asc < Formula
   desc "Fast, lightweight CLI for App Store Connect"
   homepage "https://asccli.sh"
-  url "https://github.com/rorkai/App-Store-Connect-CLI/archive/refs/tags/4.11.0.tar.gz"
-  sha256 "f4ce4de51ebc5bb0a17fc8ebabbe12f9fe78fb08748c1b13f0a8b7157963535c"
+  url "https://github.com/rorkai/App-Store-Connect-CLI/archive/refs/tags/7.21.5.tar.gz"
+  sha256 "e8fcc721050f6d9393387e54cf456a57b94c8ab0d56e3247aab6981f31d1bee4"
   license "MIT"
   head "https://github.com/rorkai/App-Store-Connect-CLI.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4adbe7b14872f7875b02e8203182020da38ac3d04e01f55658469b3c391223c3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3e010c641572f872a07d94cfe006788b4accc76dbb6eb23c5526c8f1ab8e9ca2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a34984c7d4dbf7d3b616fbcbc30a74cc4f97a40b472fa724ae902acfecba62f1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4fc145f42ab9667c783d61520729da24bfa11aed14aebf737701571ee85f774e"
-    sha256 cellar: :any,                 x86_64_linux:  "0d8fe3e8c78f2526a2ecd884b3aad67b864535f35c4ac67bb70805e193211f43"
+    manifest_sha256 "35de5e920c0415964c55a8f94df5d6872fa440306cebb83203b1978a1a979292"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9e5ab8cb38e662308d52c3c348fe531008183881ae6fce69d21d1acad7a3aeca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b179667c98e4aa8181c1c5319ad1fbacd1e9da358d049a321a5f0cefc5b3dee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d586414279097d51be10f5cb1f17cb115fac0758df9c2889817ef3c677df1f02"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "993297e6f8e7bab8a8ab81bcc967b89945d2b4cdeeb43613530eeb2153c2b808"
+    sha256 cellar: :any,                 x86_64_linux:      "5c6027aac593ea0a5c7448ea2bc36ec1047462534925744ee08c98268a28f1b6"
   end
 
   depends_on "go" => :build
+
+  conflicts_with "asccli", because: "both install `asc` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version}"

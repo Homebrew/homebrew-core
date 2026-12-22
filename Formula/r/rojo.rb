@@ -3,22 +3,28 @@ class Rojo < Formula
   homepage "https://rojo.space/"
   # pull from git tag to get submodules
   url "https://github.com/rojo-rbx/rojo.git",
-      tag:      "v7.7.0",
-      revision: "bcadc97de27ab3800e915abcb72c6c7a3c30f363"
+      tag:      "v7.8.1",
+      revision: "f486090545b4d6168d1ee7b91d474e5a6e9616fd"
   license "MPL-2.0"
   head "https://github.com/rojo-rbx/rojo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4a2d2340181f55e3a7e830dae54658354627f7857f565d1051e57501a60a99f0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca3f71f354df37affbed09735fa2837a90b2ee1b95a414043084aed88b49ed1d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "925ec4ed4ad786d0f66653cf74718aae999fb3a48d8add78199be1c7d972940e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "314a73502fca77c28f9069dc13528132d0e667876739547efe1f42b6748fb831"
-    sha256 cellar: :any,                 arm64_linux:   "f6c3268f919bd8b3741a062a97ee664734415baad1759aeacf8e5abe298ba1cd"
-    sha256 cellar: :any,                 x86_64_linux:  "d0f110a75c6e1e9bbd18b64e2705182cd90d0ec520d7266232f8cbd1e603e9e3"
+    manifest_sha256 "9a59f10cba180d3e83f9777fe04d7fb6d1c4ee131d68bbec79fdb46709fe1283"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "61ba15af0e8b0de99e4f422bbbedc198e07cc80d73cced727f28c4c922586068"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "12056fa1d5649268c607bd2073e3486d281d8c3954c53f8493ced5bf6e481954"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9feae41868c08f2563d09a372cc71cce8c8c132ae9d694f7ef015294b46b40ce"
+    sha256 cellar: :any,                 arm64_linux:       "b192ccac4cd1014bb18fd7338a2377083676ea2ca44b1aeebe772778403b083c"
+    sha256 cellar: :any,                 x86_64_linux:      "e659f92d186f114eaca69e44c0b70b0cbb40f25c91348d60ae6bf1f8ddefe1d3"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

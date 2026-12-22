@@ -1,8 +1,8 @@
 class CiliumCli < Formula
   desc "CLI to install, manage & troubleshoot Kubernetes clusters running Cilium"
   homepage "https://cilium.io"
-  url "https://github.com/cilium/cilium-cli/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "afdc484e06858349b69c3deac2f25326fee06cada31749195b22461b85d35c7e"
+  url "https://github.com/cilium/cilium-cli/archive/refs/tags/v0.20.3.tar.gz"
+  sha256 "bbb768efce3591d6f701b47dee9140dc4945c055e3626c98cfa670878e1c62e6"
   license "Apache-2.0"
   head "https://github.com/cilium/cilium-cli.git", branch: "main"
 
@@ -15,14 +15,21 @@ class CiliumCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5f5ecf74b40e705214e6703b029e46d4fc9587f1f06b357f934a67ae68b436bb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4f0af84735d655050137e1bce823f2cd622eca1a05b8b2a40c0fd28b8aac604f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "70b1e8f05fea717efe56ae680e128f987bcaaed7317667ef1aca44c794d6724f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "29977f59f500b770e6614f15599a0a46a7157c646adfa09d4e0fb6f1b68d089e"
-    sha256 cellar: :any,                 x86_64_linux:  "84d6729c9adc7b15398296d5d560cfb0c3cd1bd4e3255d7c60bc3513e4b44105"
+    manifest_sha256 "862b6cbfb9ff15eb024605a270e8b060536e574f09c5ed6e872c12a4c818ea88"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "16ddb3115382631494d93f21bd14128f2215264ab8738cd19d23928929c0a06a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "813cd825372b5aa2d636ca77b23c90bbbe6ef4843bc5e4e3c67af646c235d679"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad3c42001808f207eb0ecf0224c4d93835320a445a46711d31614d7bed4ff898"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "85859cca0c06e86c9a6db509f3945512252f2988fea45ac591e4afacc0ff4bc0"
+    sha256 cellar: :any,                 x86_64_linux:      "1c01baa1533440e2b345103b89b2983d8c89f618377a2de39e5414bcd15d4663"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/cilium/cilium/cilium-cli/defaults.CLIVersion=v#{version}]

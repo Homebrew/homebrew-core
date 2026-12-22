@@ -3,6 +3,7 @@ class OpenSceneGraph < Formula
   homepage "https://github.com/openscenegraph/OpenSceneGraph"
   license "LGPL-2.1-or-later" => { with: "WxWindows-exception-3.1" }
   revision 2
+  compatibility_version 1
   head "https://github.com/openscenegraph/OpenSceneGraph.git", branch: "master"
 
   stable do
@@ -19,12 +20,14 @@ class OpenSceneGraph < Formula
 
   bottle do
     rebuild 2
-    sha256               arm64_tahoe:   "98b12a674ce6d9934b3242ee26c7f19019e7b6d3f853270aac328069e5154dfd"
-    sha256               arm64_sequoia: "581fe650587d4f4754ca98ef918c4d0ea5ade5511be34c59fbc4f0ac78f2d6d2"
-    sha256               arm64_sonoma:  "39d01e3a2744d0883e813155f5147c3d2527a3b9627b89d21a49af8699bbd4d8"
-    sha256               sonoma:        "6df520ae97f3f4483057f2a1700d3cad92f5bb58605e3f84af2999ae145e44ae"
-    sha256               arm64_linux:   "c2ae7b0358fe9fd5828f69a7af80d061f642a96cdbe49b6580ed568045f484ae"
-    sha256 cellar: :any, x86_64_linux:  "30c478b397a355079032f8837c093077fdafd9ad2becfd0c3e6703b25f24bf11"
+    manifest_sha256 "b770e3de3ec8c912a9b865038bc0b3e5511d1937877d140f9e36bfa6ad7cea2b"
+    sha256               arm64_golden_gate: "7ea6ae99fba93e91fdb9dfdef5aba7f15c291ef994493c0d7d1a62bd3d996e9f"
+    sha256               arm64_tahoe:       "98b12a674ce6d9934b3242ee26c7f19019e7b6d3f853270aac328069e5154dfd"
+    sha256               arm64_sequoia:     "581fe650587d4f4754ca98ef918c4d0ea5ade5511be34c59fbc4f0ac78f2d6d2"
+    sha256               arm64_sonoma:      "39d01e3a2744d0883e813155f5147c3d2527a3b9627b89d21a49af8699bbd4d8"
+    sha256               sonoma:            "6df520ae97f3f4483057f2a1700d3cad92f5bb58605e3f84af2999ae145e44ae"
+    sha256               arm64_linux:       "c2ae7b0358fe9fd5828f69a7af80d061f642a96cdbe49b6580ed568045f484ae"
+    sha256 cellar: :any, x86_64_linux:      "30c478b397a355079032f8837c093077fdafd9ad2becfd0c3e6703b25f24bf11"
   end
 
   depends_on "cmake" => :build
@@ -51,6 +54,8 @@ class OpenSceneGraph < Formula
     depends_on "mesa"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

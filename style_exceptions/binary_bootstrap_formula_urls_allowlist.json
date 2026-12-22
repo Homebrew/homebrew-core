@@ -13,6 +13,7 @@
   "ghc@9.8",
   "go",
   "ldc",
+  "mlkit",
   "mlton",
   "openjdk",
   "openjdk@11",
@@ -22,5 +23,6 @@
   "openjdk@8",
   "pypy",
   "pypy3.11",
+  "pypy3.12",
   "rust"
 ]

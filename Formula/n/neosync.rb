@@ -8,18 +8,26 @@ class Neosync < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bc8511aed8b89a42f541a67b4dad182c92b035ccdd80b9c72876f4eba0b0ba83"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bc8511aed8b89a42f541a67b4dad182c92b035ccdd80b9c72876f4eba0b0ba83"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bc8511aed8b89a42f541a67b4dad182c92b035ccdd80b9c72876f4eba0b0ba83"
-    sha256 cellar: :any_skip_relocation, sonoma:        "172953b083fafdc022eb569843bc73ee34a2748a2ac38538aabfcd02b31da70c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "287fca0fc0f4f143b28c9086ec8a9459bf07476d5929e01eb355863e31d2d4f2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5902ad8c570eb479ae4f4a4f2b87e601e633357138b9f58f22fc46dcfba1a8a7"
+    manifest_sha256 "42b2d43661ce86513673ddc2f50cc0737f83b032027df341c0f39957b6f143bc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0fdec49d7b3be0ca25e22db170c6c13ebf8046dcd36cafcc9a84d971192676c7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc8511aed8b89a42f541a67b4dad182c92b035ccdd80b9c72876f4eba0b0ba83"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc8511aed8b89a42f541a67b4dad182c92b035ccdd80b9c72876f4eba0b0ba83"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "bc8511aed8b89a42f541a67b4dad182c92b035ccdd80b9c72876f4eba0b0ba83"
+    sha256 cellar: :any_skip_relocation, sonoma:            "172953b083fafdc022eb569843bc73ee34a2748a2ac38538aabfcd02b31da70c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "287fca0fc0f4f143b28c9086ec8a9459bf07476d5929e01eb355863e31d2d4f2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5902ad8c570eb479ae4f4a4f2b87e601e633357138b9f58f22fc46dcfba1a8a7"
   end
 
   deprecate! date: "2025-10-02", because: :repo_archived
   disable! date: "2026-10-02", because: :repo_archived
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

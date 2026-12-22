@@ -1,21 +1,27 @@
 class CloudProviderKind < Formula
   desc "Cloud provider for KIND clusters"
   homepage "https://kubernetes-sigs.github.io/cloud-provider-kind/"
-  url "https://github.com/kubernetes-sigs/cloud-provider-kind/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "87a8c713be6b0635f7cd32832c40a929afd93ddffc57a03076a7574bd7dfc43c"
+  url "https://github.com/kubernetes-sigs/cloud-provider-kind/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "9a9dd366bfe121245cbc456f2b68b5261214299ffc911795bb67a386c5131145"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/cloud-provider-kind.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f8d1de5545e141ab7617ea3269311ab3857aa7e6a44984c02f58e3dbac0d394"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e1725a751ed6db0fab8bec8efe77a2487e536bf3e3bbbd63b4b055f35cb85e42"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3acd801c2cc47554fc2bfc0d05c07c50356da3f160f1c79068d4d1bfc4523bd9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5b6dfc5a7e927a9eabcddc3a64a79e9da7da48d2002da5e6460c90aaff762c43"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2a53c2ffdea610a88da6335ab48b34ed0cc4fc1f365d97ede01debcae8bfc637"
-    sha256 cellar: :any,                 x86_64_linux:  "599cb32b9ce4fac0bd642c328a8f8a76fff0055481fa6b5fd8018c3294407e5f"
+    manifest_sha256 "9538675fa0bb5e467098a70421a7c9f8dba4567b8915dcf9c89187edc5d60cf5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c497e9ef00709e97cb72209c64cd596219077b8db62984f9cbefe544a390fe5d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9363d9263416f89282ebea7e0600f029bf6edb850a6306bb9d407b05b6ac53ce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36767915314faf5005d7474fff9598c17145243986d4c50c283bcf5d0806baa9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6bc741bd0a815a92b900d9b8001ad01420c3923d9c7352602ef013fa7d397c2c"
+    sha256 cellar: :any,                 x86_64_linux:      "ad4e54319fab6acd45262717b14ce1b931ab14fe609c7a70b992cb21ca0b79e6"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
@@ -26,12 +32,6 @@ class CloudProviderKind < Formula
   test do
     ENV["DOCKER_HOST"] = "unix://#{testpath}/invalid.sock"
     status_output = shell_output("#{bin}/cloud-provider-kind 2>&1", 1)
-    if OS.mac?
-      # Should error out as requires root on Mac
-      assert_match "Error: please run this again with `sudo`", status_output
-    elsif OS.linux?
-      # Should error out because without docker or podman
-      assert_match "no supported container runtime found", status_output
-    end
+    assert_match "no supported container runtime found", status_output
   end
 end

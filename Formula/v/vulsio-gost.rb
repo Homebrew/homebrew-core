@@ -6,17 +6,25 @@ class VulsioGost < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "659c2e3ef48fd7a5fe9ca4ce3ecaed7fea7850736775a85022f3d84714f3b753"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "659c2e3ef48fd7a5fe9ca4ce3ecaed7fea7850736775a85022f3d84714f3b753"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "659c2e3ef48fd7a5fe9ca4ce3ecaed7fea7850736775a85022f3d84714f3b753"
-    sha256 cellar: :any_skip_relocation, sonoma:        "bc70aa2dc1cff197237b3bb522eea78eb58757e6e915d90d925a5cb5844255fe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c649a1be4fb30aeab9dd6b09e2dae2ce3cacfdc358befa2f4792d3e8da7a84ad"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b173cc152421d8aa5015adda5e467b38e00a23e2c3f0a13977a1330eb825512e"
+    manifest_sha256 "47acbfa9ad4850f7c23f9db07abe2aa99cac4ebd0dbe9e92fe7b293a3a8e0329"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fbc5d0f4fc562f5e6953cad92b1b73376d7474b9df65b0a6e51acd5e89760f4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "659c2e3ef48fd7a5fe9ca4ce3ecaed7fea7850736775a85022f3d84714f3b753"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "659c2e3ef48fd7a5fe9ca4ce3ecaed7fea7850736775a85022f3d84714f3b753"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "659c2e3ef48fd7a5fe9ca4ce3ecaed7fea7850736775a85022f3d84714f3b753"
+    sha256 cellar: :any_skip_relocation, sonoma:            "bc70aa2dc1cff197237b3bb522eea78eb58757e6e915d90d925a5cb5844255fe"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c649a1be4fb30aeab9dd6b09e2dae2ce3cacfdc358befa2f4792d3e8da7a84ad"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b173cc152421d8aa5015adda5e467b38e00a23e2c3f0a13977a1330eb825512e"
   end
 
   depends_on "go" => :build
 
   conflicts_with "gost", because: "both install `gost` binaries"
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

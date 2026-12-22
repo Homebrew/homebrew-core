@@ -1,34 +1,37 @@
 class Verilator < Formula
   desc "Verilog simulator"
   homepage "https://www.veripool.org/wiki/verilator"
-  url "https://github.com/verilator/verilator/archive/refs/tags/v5.052.tar.gz"
-  sha256 "8c8d2e11e6ad32f641dd250742a94195ddecb912e2e2dabe2f42ddbbb99c1092"
+  url "https://github.com/verilator/verilator/archive/refs/tags/v5.054.tar.gz"
+  sha256 "18658731b46922ef660bcb650be0aa503d751e5c17eb9d4644fdfabb11835198"
   license any_of: ["LGPL-3.0-only", "Artistic-2.0"]
   head "https://github.com/verilator/verilator.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "a63b3d71bbede6310fe3b5c11bc11770edbf16fb68d9d65d425928c556653e8f"
-    sha256 arm64_sequoia: "3c91aed6b03099c6fd99b58ff0cb0b65b91121dc7491146c29e67c8a24463f6e"
-    sha256 arm64_sonoma:  "7751a4969262543593b50d464206a7c73ffccdffcdc180e0c1a1a35b3c890d80"
-    sha256 arm64_linux:   "0c80a9945d24cd2637a8a9306296d00698f0e0d315b653ba73a773c1a4d24034"
-    sha256 x86_64_linux:  "7aaf304fbe83c038d8aa9656fbc870f5d7bd681d47bbb5c03910d900931fdab4"
+    manifest_sha256 "f3e260ae7d496d746b13b75b16938a721003b3a34faef0547783023fb2a39914"
+    sha256 arm64_golden_gate: "977c1c40552522c2dc5d71a190547b00a40f67a9e4ef7c5a7157dcb4a116c6d2"
+    sha256 arm64_tahoe:       "5b18598ea779983c69b09f65ff7d5cf7385470337b380d782ff82910ecb4f383"
+    sha256 arm64_sequoia:     "f3e0ae1fbed848217fc8d4151a98fbf5e6ddf0c7a15c1da092c69c369ec38b09"
+    sha256 arm64_linux:       "a15e7001126b0f915e00d4162d37791b2645ec4a4f492125698d464783cb60dc"
+    sha256 x86_64_linux:      "ae61306c19ea1b8f570bd02327b784a0787b0345adff1caf4b0fc4d3d37eac25"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
+  # macOS 27's system flex emits `yy_create_buffer(FILE *, yy_size_t)`, mismatching `src/V3PreLex.h`
+  depends_on "flex" => :build
   depends_on "help2man" => :build
 
   uses_from_macos "bison" => :build
-  uses_from_macos "flex" => :build
   uses_from_macos "perl"
   uses_from_macos "python"
 
   skip_clean "bin" # Allows perl scripts to keep their executable flag
 
+  deny_network_access!
+
   def install
-    system "autoconf"
+    system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--prefix=#{prefix}"
-    ENV.deparallelize if OS.mac?
     # `make` and `make install` need to be separate for parallel builds
     system "make"
     system "make", "install"

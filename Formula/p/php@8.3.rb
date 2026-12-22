@@ -2,9 +2,9 @@ class PhpAT83 < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.3.33.tar.xz"
-  mirror "https://fossies.org/linux/www/php-8.3.33.tar.xz"
-  sha256 "e293ed620cec74651bb4a071317892a478aa6840fab22db45c72d77cd42f9676"
+  url "https://www.php.net/distributions/php-8.3.38.tar.xz"
+  mirror "https://fossies.org/linux/www/php-8.3.38.tar.xz"
+  sha256 "c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415"
   license all_of: [
     "PHP-3.01",
 
@@ -35,12 +35,12 @@ class PhpAT83 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "e2808123926bd2133ed9170bc984d31e78b6427ee6af850486d2b89ddb6c9877"
-    sha256 arm64_sequoia: "7f2ec11cd59bb8e825e517df73d4fd880983b7b9a62911dad2ec2be49de04ce9"
-    sha256 arm64_sonoma:  "1543b8d7c32ad17524c1e7dcaf8f058ab91ffc980baeea2e4673d1720cec0363"
-    sha256 sonoma:        "5c63c0f8e31c97b9224fa497884361f27611c0bdc0c23da6e205c40b289c22fc"
-    sha256 arm64_linux:   "9e70b2a2c7245e04d58dee8f4d1a8e4471f6c78d982fc6fa8a3402eae026441c"
-    sha256 x86_64_linux:  "6a7c2fe30286539becbe45363d347833b3101b4de339813f8e2a286ea07ba8f8"
+    manifest_sha256 "f9e79d2a3852344d6a661a4a62ac168ac0c78e85d002bc8d858821638996931c"
+    sha256 arm64_golden_gate: "58eb3988860aa12169498412f43cb98d4a1b65ffe9f8a6f772645c7ded3a0453"
+    sha256 arm64_tahoe:       "e3b609d862cbe3dd7f9294d97f9b9c0924a9575b5d648cd58dcf6f83a4e472ae"
+    sha256 arm64_sequoia:     "bdeae0dac6a076c9655528fae344727902a6f1f95c7039b64a6667ee5d5e53f5"
+    sha256 arm64_linux:       "bd141d4baa907f72cec1822bb099ff5347e3f3848e4d63c5633f73af353484b3"
+    sha256 x86_64_linux:      "db7a138cdffb179dcab084635e40e899a45a8ac666b439d076579d66b018eb8f"
   end
 
   keg_only :versioned_formula
@@ -61,14 +61,14 @@ class PhpAT83 < Formula
   depends_on "freetds"
   depends_on "gd"
   depends_on "gmp"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "krb5"
   depends_on "libpq"
   depends_on "libsodium"
   depends_on "libzip"
   depends_on "oniguruma"
   depends_on "openldap"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "sqlite"
   depends_on "tidy-html5"
@@ -91,6 +91,9 @@ class PhpAT83 < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Allow network access during `:postinstall` and `:test` phases
+  deny_network_access! :build
 
   def install
     # buildconf required due to system library linking bug patch
@@ -237,7 +240,7 @@ class PhpAT83 < Formula
     orig_ext_dir = File.basename(extension_dir)
     inreplace bin/"php-config", lib/"php", prefix/"pecl"
 
-    openssl = Formula["openssl@3"]
+    openssl = Formula["openssl@4"]
     %w[development production].each do |mode|
       inreplace "php.ini-#{mode}" do |s|
         # Allow pecl to install outside of Cellar
@@ -366,26 +369,15 @@ class PhpAT83 < Formula
       </FilesMatch>
     CONF
 
-    begin
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf"
+    with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
+    end
 
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
-      sleep 10
-      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      if pid
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      end
-      if fpm_pid
-        Process.kill("TERM", fpm_pid)
-        Process.wait(fpm_pid)
+    with_test_process(sbin/"php-fpm", "-y", "fpm.conf") do
+      with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf") do
+        sleep 10
+        assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
       end
     end
   end

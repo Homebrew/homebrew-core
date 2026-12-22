@@ -1,8 +1,8 @@
 class Yutu < Formula
-  desc "MCP server and CLI for YouTube"
+  desc "CLI, MCP server, and AI agent to automate YouTube workflows"
   homepage "https://yutu.ifor.dev"
-  url "https://github.com/eat-pray-ai/yutu/archive/refs/tags/v0.10.10.tar.gz"
-  sha256 "1439e051f13b3471000400b714ee801170b68f255806c88fad1b7183dbe39ab7"
+  url "https://github.com/eat-pray-ai/yutu/archive/refs/tags/v0.11.2.tar.gz"
+  sha256 "2c1088514bc5944ad7803a8bdc92734a85c493daddc9e5d4986954e0768de80e"
   license "Apache-2.0"
   head "https://github.com/eat-pray-ai/yutu.git", branch: "main"
 
@@ -12,20 +12,27 @@ class Yutu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1ddb1afe46737ba670b26805c4afd8505f3600c3d6b27fd49a8e7be8aa60c396"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1ddb1afe46737ba670b26805c4afd8505f3600c3d6b27fd49a8e7be8aa60c396"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1ddb1afe46737ba670b26805c4afd8505f3600c3d6b27fd49a8e7be8aa60c396"
-    sha256 cellar: :any_skip_relocation, sonoma:        "868d1f8e98742806562bb84944388c6ac700cf34f0886ffe4ac6d87d5c7f3cd4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "894921a3f1ad13c2fc2a7bec7e629401bf7788a9181c9c35842e6fe48f9ea73a"
-    sha256 cellar: :any,                 x86_64_linux:  "ff2e4da54a3047ebc885ad732c9ca9bd6db501b6b3572f99fc4997b8d24a6876"
+    manifest_sha256 "ed921f44a56bc76ce7a9a17a3821eff7d5b098a5d6241a9971df2899b10e657a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f992925f5f1b861ded6b6f84c0250ed31102ef625ac022a00412082f3d469dad"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f992925f5f1b861ded6b6f84c0250ed31102ef625ac022a00412082f3d469dad"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f992925f5f1b861ded6b6f84c0250ed31102ef625ac022a00412082f3d469dad"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ac89c2f3ecd3d4a5b6b8003e7f980c4ff5bf1cca8eca47e2cbc959c943d2374e"
+    sha256 cellar: :any,                 x86_64_linux:      "40d6d7fb0f26dfb7f6fee6f5c7748bc8c691abd7ba7b98cd73bf749521fc735e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     mod = "github.com/eat-pray-ai/yutu/cmd"
+    target_os = OS.mac? ? "darwin" : "linux"
     ldflags = %W[
-      -X #{mod}.Os=#{OS.mac? ? "darwin" : "linux"}
+      -X #{mod}.Os=#{target_os}
       -X #{mod}.Arch=#{Hardware::CPU.arch}
       -X #{mod}.Version=v#{version}
       -X #{mod}.CommitDate=#{time.iso8601}

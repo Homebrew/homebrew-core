@@ -3,8 +3,8 @@ class Hk < Formula
   homepage "https://hk.jdx.dev"
   # pull from git tag to get submodules
   url "https://github.com/jdx/hk.git",
-      tag:      "v1.58.1",
-      revision: "0e97b4e719592307a0cde6a7e8fd264583b1a68f"
+      tag:      "v2.18.0",
+      revision: "c76cb61b6156e124c3100f1cc9c129824813c045"
   license "MIT"
   head "https://github.com/jdx/hk.git", branch: "main"
 
@@ -14,17 +14,17 @@ class Hk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7834ca5da1ef9c6362f4261edc85b2fe5b3052a6e4c3b3572e82b07ba49f1871"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e54c784a0dee80a88ba1e3c139d18420b97db67e103d8be712cde39f17e82215"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e3154ff18d779e778b8e471cb9f8d6cc180cb7c6fe7a8d909d92edd194f3ff9d"
-    sha256 cellar: :any,                 arm64_linux:   "b9a546d8498a43fb1bab8eb17f87910e5d0ed49841fbe593c30fa5c707503e21"
-    sha256 cellar: :any,                 x86_64_linux:  "cfbc9f4512eaf5f5c903dd336693be9f6d4a384baa40fca3f62af488407a5bc6"
+    manifest_sha256 "7a7d5d08ed353d184aa41091ac901988c40630a18457bfe8b63811047c457375"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c969f6678bf66e214ec2bb95ec0d11cd2dd56c53fc0d8ff95a946e46842cfa23"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5ae6e58dfe52dd6d639121e98b790f468369c5b47ebdc86d318ea9672e816b37"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c852dd8f62c55f7a4f77eeadc784f6a97acbfa49ec6a45906bac9d70f47f1988"
+    sha256 cellar: :any,                 arm64_linux:       "eadcf50d826c44f4e9728cf6a6444239b4183091418be83f3d9ef20bbe9c876d"
+    sha256 cellar: :any,                 x86_64_linux:      "e3201f88c795fb4e9709124be5fcb476e37fa0607e10d3ed3c9df44820b86c58"
   end
 
   depends_on "pkl" => :build
   depends_on "rust" => [:build, :test]
 
-  depends_on "openssl@3"
   depends_on "usage"
 
   uses_from_macos "python" => :build
@@ -33,10 +33,13 @@ class Hk < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # Ensure the correct `openssl` will be picked up.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+  deny_network_access!
 
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
     system "cargo", "install", *std_cargo_args
 
     generate_completions_from_executable(bin/"hk", "completion")

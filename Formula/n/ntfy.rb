@@ -1,20 +1,28 @@
 class Ntfy < Formula
   desc "Send push notifications to your phone or desktop via PUT/POST"
   homepage "https://ntfy.sh/"
-  url "https://github.com/binwiederhier/ntfy/archive/refs/tags/v2.28.0.tar.gz"
-  sha256 "edfa7efdfd7e76a250bdec021c464ac3dfcaf928a4710433946e2a86c6d66c9e"
+  url "https://github.com/binwiederhier/ntfy/archive/refs/tags/v2.38.4.tar.gz"
+  sha256 "c88ac398d05fcd89b25f20a139935b57d4256ff3d284eb3e9661145b942dba96"
   license any_of: ["Apache-2.0", "GPL-2.0-only"]
   head "https://github.com/binwiederhier/ntfy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b0bba97e142047a8416cb9f8be6dfff235776526295ee0137e3e436dfd767a0b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b0bba97e142047a8416cb9f8be6dfff235776526295ee0137e3e436dfd767a0b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b0bba97e142047a8416cb9f8be6dfff235776526295ee0137e3e436dfd767a0b"
-    sha256 cellar: :any,                 arm64_linux:   "5a0e1fdd492a7485ca935bd09a78b7ef12cd8a169a739f95e12a179e6cc8d6f6"
-    sha256 cellar: :any,                 x86_64_linux:  "31c80978a13521946e92c1fe8ffb4e4a63cc1db666278f048b3f68f95dcd993b"
+    manifest_sha256 "282c40779979c85597529b6ee76220c7047773f0ba8468428907288b292783d7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f1faa62a3b2959433c67fd0eb19b29b9c3292d942f7c8ad1436ae292a012a4d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f1faa62a3b2959433c67fd0eb19b29b9c3292d942f7c8ad1436ae292a012a4d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f1faa62a3b2959433c67fd0eb19b29b9c3292d942f7c8ad1436ae292a012a4d"
+    sha256 cellar: :any,                 arm64_linux:       "5737d0db587a85b1ff4c7b16537635638f397c53bf2dc4fc734008b6c5513abe"
+    sha256 cellar: :any,                 x86_64_linux:      "8b9f872dfe6599b848d8a7054163ab7cf6e80ef2496daaddd18c1e870b890c42"
   end
 
   depends_on "go" => :build
+
+  # `test do` block publishes a message to ntfy.sh
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     tags = %w[noserver]

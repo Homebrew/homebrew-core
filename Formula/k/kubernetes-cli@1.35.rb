@@ -2,8 +2,8 @@ class KubernetesCliAT135 < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.35.8",
-      revision: "1c2e10a409eb1b03f2f28f401ce935312e20d9fb"
+      tag:      "v1.35.12",
+      revision: "5648fbb1c7169bc349a9a355d8d8421a8c5f5d6c"
   license "Apache-2.0"
 
   livecheck do
@@ -12,12 +12,12 @@ class KubernetesCliAT135 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d0ff2018ac224d639a5313f448c9d6101209bea3f0ca6fa4281e4cedbd1b6624"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0bec2f8f84038e996263b3f51fc56e45cb5b4ecfefa4dd406e95b0b04f9709b6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "54f9fa2302ef2ee2c723960f06b790edd8e4a594ba6443f6115ae48ce50bfeda"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7b8507c5a268f797eedc38e585121aacd72cc9e2344db26b6141c243c30a9979"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "930814bb286f87940bf7c957aff0404410f712876753d2618ccc329f4bc64a4e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a0f76fb2d12fac891521adde8981cdb11e4e3acb46e130b2d0536b5baccb2002"
+    manifest_sha256 "ef74c3beaa6962a33b5050083b15547f65c2984b01c988a9ccc188aad24a8905"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "707231fe3cd11f1576cfa8148fe65757786c1d6817f142cb7b02fa6e9aada204"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d29e86fafe50e063f76347577b24d5eb9c807a92a10ec81687222f12846e5b4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "07023b3d0b7aee8a9481d56091714c563ff5742b820923522c76702d95add231"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "222552e7428d9af7a0bb4a74629462edae5fd2ef33c3869494d2db8424f1502c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bf71b5fb3c02a6166cce3bc6510aed504872f834db5ac19643f3a0b6cbfa5c99"
   end
 
   keg_only :versioned_formula
@@ -32,8 +32,11 @@ class KubernetesCliAT135 < Formula
     depends_on "coreutils" => :build
   end
 
+  # Go dependencies are vendored
+  deny_network_access!
+
   def install
-    ENV.prepend_path "PATH", Formula["coreutils"].libexec/"gnubin" if OS.mac? # needs GNU date
+    ENV.prepend_path "PATH", formula_opt_libexec("coreutils")/"gnubin" if OS.mac? # needs GNU date
     ENV["FORCE_HOST_GO"] = "1"
     system "make", "WHAT=cmd/kubectl"
     bin.install "_output/bin/kubectl"

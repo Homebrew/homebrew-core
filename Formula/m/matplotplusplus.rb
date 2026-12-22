@@ -7,12 +7,14 @@ class Matplotplusplus < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "12afe3a93bd74cc8c1039cfe96eec69e9ad490de007b89dd2dee691848fc4a94"
-    sha256 cellar: :any,                 arm64_sequoia: "b5c2fff54b01a15975ab60daf1b38908c0bd5772be34b07417e4e3e55c8d500e"
-    sha256 cellar: :any,                 arm64_sonoma:  "7c5bbc02ddef5de8311d9635b53c8abb40fea9619beffe32b656a9e3aff9b06e"
-    sha256 cellar: :any,                 sonoma:        "ef278a8c8acbad0e5cb1984fc4eae897beb79d698552ef7f1d051679305448e5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b53553604ff956b056570d08fa562c43cd7f5d54160ad02bf654dbb03807dcec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4221d3f2856320db0988a6661bdf045fd82b62145fc51b46e87e822752249eb3"
+    manifest_sha256 "a501f52fd3e88678efc058d62edad8b2fa12849813744ce86a71269c089537f2"
+    sha256 cellar: :any,                 arm64_golden_gate: "012cb300c56c28610b787224b53685e7a4cc50f861e37c45fc42f6691b58b720"
+    sha256 cellar: :any,                 arm64_tahoe:       "12afe3a93bd74cc8c1039cfe96eec69e9ad490de007b89dd2dee691848fc4a94"
+    sha256 cellar: :any,                 arm64_sequoia:     "b5c2fff54b01a15975ab60daf1b38908c0bd5772be34b07417e4e3e55c8d500e"
+    sha256 cellar: :any,                 arm64_sonoma:      "7c5bbc02ddef5de8311d9635b53c8abb40fea9619beffe32b656a9e3aff9b06e"
+    sha256 cellar: :any,                 sonoma:            "ef278a8c8acbad0e5cb1984fc4eae897beb79d698552ef7f1d051679305448e5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b53553604ff956b056570d08fa562c43cd7f5d54160ad02bf654dbb03807dcec"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4221d3f2856320db0988a6661bdf045fd82b62145fc51b46e87e822752249eb3"
   end
 
   depends_on "cmake" => :build
@@ -28,6 +30,8 @@ class Matplotplusplus < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build",
                     "-DBUILD_SHARED_LIBS=ON",
@@ -39,9 +43,8 @@ class Matplotplusplus < Formula
   end
 
   test do
-    # Set QT_QTP_PLATFORM to "minimal" on Linux so that it does not fail with this error:
-    # qt.qpa.xcb: could not connect to display
-    ENV["QT_QPA_PLATFORM"] = "minimal" unless OS.mac?
+    # Set QT_QTP_PLATFORM to "minimal" for headless/sandboxed testing
+    ENV["QT_QPA_PLATFORM"] = "minimal"
     cp pkgshare/"examples/exporting/save/save_1.cpp", testpath/"test.cpp"
     system ENV.cxx, "-std=c++17", "test.cpp", "-L#{lib}", "-lmatplot", "-o", "test"
     system "./test"

@@ -8,16 +8,24 @@ class DockerMachineDriverVultr < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8a2113c1e6022f95fd189b597885b1dbd321584adcb48558d5918d8b8c3b82d0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8a2113c1e6022f95fd189b597885b1dbd321584adcb48558d5918d8b8c3b82d0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8a2113c1e6022f95fd189b597885b1dbd321584adcb48558d5918d8b8c3b82d0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "803bc1f9822027a2f45a6a2713a13f9eca07b17fa4e6b8902f665cd30b388555"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "15d423cb1c6f861f95de022a8df429df7abc0e9684601c03f068eef9b062c72c"
-    sha256 cellar: :any,                 x86_64_linux:  "0a716e6a759a224d1d94a60b87a7565f7bce54a671f7420170a5dd095739e263"
+    manifest_sha256 "ebec11a52fe7ac7dfca24cd52b069a0826833da29d4b65cb5af5d0b9b868d79c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d334101552b7cc0af9b6fd7558ffaac42d4726569d0fa82e3abffe988afb0ff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8a2113c1e6022f95fd189b597885b1dbd321584adcb48558d5918d8b8c3b82d0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8a2113c1e6022f95fd189b597885b1dbd321584adcb48558d5918d8b8c3b82d0"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "8a2113c1e6022f95fd189b597885b1dbd321584adcb48558d5918d8b8c3b82d0"
+    sha256 cellar: :any_skip_relocation, sonoma:            "803bc1f9822027a2f45a6a2713a13f9eca07b17fa4e6b8902f665cd30b388555"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "15d423cb1c6f861f95de022a8df429df7abc0e9684601c03f068eef9b062c72c"
+    sha256 cellar: :any,                 x86_64_linux:      "0a716e6a759a224d1d94a60b87a7565f7bce54a671f7420170a5dd095739e263"
   end
 
   depends_on "go" => :build
   depends_on "rancher-machine"
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./machine"
@@ -25,6 +33,6 @@ class DockerMachineDriverVultr < Formula
 
   test do
     assert_match "--vultr-api-key",
-      shell_output("#{Formula["rancher-machine"].bin}/rancher-machine create --driver vultr -h")
+      shell_output("#{formula_opt_bin("rancher-machine")}/rancher-machine create --driver vultr -h")
   end
 end

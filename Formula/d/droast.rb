@@ -1,19 +1,26 @@
 class Droast < Formula
   desc "Opinionated Dockerfile linter"
   homepage "https://ewry.net/droast-dockerfile-linter/"
-  url "https://github.com/immanuwell/dockerfile-roast/archive/refs/tags/1.7.0.tar.gz"
-  sha256 "5acfdb95d78aa6dbef4ee31abc954aeb7c7a84b6bc6de14307d1e061e583da64"
+  url "https://github.com/immanuwell/dockerfile-roast/archive/refs/tags/1.9.0.tar.gz"
+  sha256 "824bc37ee1792e40db5fc524a56440c5e65975fdc62870f2f0e59a5126fe18dc"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4e90e79021e4f044708898eb631dec18cbe88a95748fe5e9691c066811d0f59"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d8170757f11569fec0c06f124701deff67810d4fe2b98ed1f917e53e2b5c92dd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fec449fbdebda54b485e67caf1e9cf2bd45c3415ae4b030bd1d0cd3b04e7f90d"
-    sha256 cellar: :any,                 arm64_linux:   "39ca98e1a875e9f74dff27dd9f29014a14d3be0c2ed3b36aaf9ea034f00247d3"
-    sha256 cellar: :any,                 x86_64_linux:  "0b564b29fc87935061d3135cea4be76db3dbe03c7734512d4c3d67f11b44a7bd"
+    manifest_sha256 "b16ee6da56fff33e38baf0ae4c3ecf3cda4bea0630028f67443fd3f1ff8ba49c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d54214d2810afddf5f6d9e3548181d01b6eb1a43aed010a51e5c205e5a37ac23"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a934d28d14311f7ddbf8934647d78fe7a93dc03e66cfb82e332216e664ab74bc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93dfdf100db7defc7ec806ef130ab367d733d7c43f309cbe1e4d03e55895852d"
+    sha256 cellar: :any,                 arm64_linux:       "c1c254feda374cbd31b60b760b3de8df386249abbae839ece00164f9b97af14d"
+    sha256 cellar: :any,                 x86_64_linux:      "b92587b017aa74652da785f69923fb1512736656713f2164eacbd7ec4b266fb3"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

@@ -1,20 +1,28 @@
 class Doggo < Formula
   desc "Command-line DNS Client for Humans"
   homepage "https://doggo.mrkaran.dev/"
-  url "https://github.com/mr-karan/doggo/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "e0d043aa34fb8daa44df07558fd32fe2686eba6644d5f6834edbc8a789d42e1d"
+  url "https://github.com/mr-karan/doggo/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "b69036fa3d0d44e5097e60bb866710b6c0dbd3b8864c61915a8ce16d17aa2ba4"
   license "GPL-3.0-or-later"
   head "https://github.com/mr-karan/doggo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e805f38eb20b5ca3fe542b6514c41d0565116973718b592bf8f07673707fc130"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e805f38eb20b5ca3fe542b6514c41d0565116973718b592bf8f07673707fc130"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e805f38eb20b5ca3fe542b6514c41d0565116973718b592bf8f07673707fc130"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "634f72e44332cf18023aeaccabf6b104eb3166c8c71fce16557a1ca5cca9e74e"
-    sha256 cellar: :any,                 x86_64_linux:  "174fd0f70d500a3aa1788391c3773beef6fac920ec8f4b878247d1723436c33c"
+    manifest_sha256 "13a9d734b2718b9cf3c59522f644bc91065f25adc94fb7b1754a7e099d236760"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "387c8f4239e97341180dd31a8733ce9a498da487afef45873a41a469876c28f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "387c8f4239e97341180dd31a8733ce9a498da487afef45873a41a469876c28f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "387c8f4239e97341180dd31a8733ce9a498da487afef45873a41a469876c28f5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5d1c5b0fbcb1fc13b02db2b23798862e3e8858bf6eb89ab3baf26243a40107f7"
+    sha256 cellar: :any,                 x86_64_linux:      "0381d0b0f9b10fd2534008241a1787b8ee192af5e89efe2f7b1b66fe7ea3e22b"
   end
 
   depends_on "go" => :build
+
+  # `test do` block performs DNS lookups
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.buildVersion=#{version} -X main.buildDate=#{time.iso8601}"

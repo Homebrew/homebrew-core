@@ -1,22 +1,28 @@
 class Dexidp < Formula
   desc "OpenID Connect Identity and OAuth 2.0 Provider"
   homepage "https://dexidp.io"
-  url "https://github.com/dexidp/dex/archive/refs/tags/v2.45.1.tar.gz"
-  sha256 "6dc9bf768d67723d8117268d5177c7450519608f5403cd10e857c89465fa2b9e"
+  url "https://github.com/dexidp/dex/archive/refs/tags/v2.46.1.tar.gz"
+  sha256 "05e2e149b53f9876269362fefa9061b4b1abd3d5437f23247d79e44a77ac487d"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "15141e3dd75c5bc4e0f665553457211b74b3833c6c5926973a4d661f7a9994a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b6ab2b2c4aaed2d3e57e28a85909980ecebe65889850d7e4298ee9baed5b9e79"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8d4965e80f2f6201d6c2d801918a02484c5d998b8d4bafbdd27f760922025e22"
-    sha256 cellar: :any_skip_relocation, sonoma:        "384968f300366d8edba254f785db8a530e7d9f39cd9c0570b2d57c3d380425b8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aa05dc5aa680b8c18f7f487fb252540451a694ed4cb3f81c37a0adb197bd1d1a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ecff412bcb6adc3c72ce03780b650dd123cf4b403c66e0c08baa4ba33f06b019"
+    manifest_sha256 "37088ae98e1575ebaa9cc694dfea873cb8921c6a2c2302589978a829551b2226"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c49941080d7700d092b37d8a0f42d3945495e4f2e8a770f57e011f70870c4c57"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f94f5276080627a13b98d89712e9bfd627bf2e613b0c75ffd289c89c134d372"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "515d4e247412bf390427b19817dc46e31700b087e0ea959dec9cec9a5fb6537b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fe7c35f968ac055bf0c7afadc2b2aaacaddb9a9efeb9d0e22c78d8e4ce0f31f6"
+    sha256 cellar: :any,                 x86_64_linux:      "457e0db33b14cec95d8cd8b64028b408fb2149edd99d1ac891d472d1951ec1bd"
   end
 
   depends_on "go" => :build
 
   conflicts_with "dex", because: "both install `dex` binaries"
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-w -X main.version=#{version}"
@@ -38,11 +44,9 @@ class Dexidp < Formula
     cp pkgetc/"config.yaml", testpath
     inreplace "config.yaml", "5556", port.to_s
 
-    pid = spawn bin/"dex", "serve", "config.yaml"
-    sleep 3
-
-    assert_match "Dex", shell_output("curl -s localhost:#{port}/dex")
-  ensure
-    Process.kill "TERM", pid
+    with_test_process(bin/"dex", "serve", "config.yaml") do
+      sleep 3
+      assert_match "Dex", shell_output("curl -s localhost:#{port}/dex")
+    end
   end
 end

@@ -7,11 +7,14 @@ class GitOctopus < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "b6279d7b7536da758d2fafdad3e4fbc16e4864a586a27b000b1605e324822a0e"
     sha256 cellar: :any_skip_relocation, all: "85596e8a14e47ed9ca1982b4ae0fb3c3afd7bc991722d8e19045a406055d13e0"
   end
 
   deprecate! date: "2025-12-14", because: :repo_archived
   disable! date: "2026-12-14", because: :repo_archived
+
+  deny_network_access!
 
   def install
     system "make", "build"
@@ -20,11 +23,6 @@ class GitOctopus < Formula
   end
 
   test do
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Real Person
-        email = notacat@hotmail.cat
-    EOS
     system "git", "init"
     touch "homebrew"
     system "git", "add", "."

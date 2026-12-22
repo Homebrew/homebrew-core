@@ -3,20 +3,21 @@ class Ipython < Formula
 
   desc "Interactive computing in Python"
   homepage "https://ipython.org/"
-  url "https://files.pythonhosted.org/packages/b9/32/99451b1283ec5d92ad77073f12e1c667dc10775384d8f15c2914207149dd/ipython-9.17.1.tar.gz"
-  sha256 "8919be8c27f20a6f4423145028063f6637b42a03ce57665bb12015ee1f073529"
+  url "https://files.pythonhosted.org/packages/00/7e/26321a87b91702b94b62a8d90acdbff90d7d928e0216457c24a30dc25b86/ipython-9.19.1.tar.gz"
+  sha256 "8d717edbe293adcb1b9fdeaad7ccfb1573f62d91bc10f0ae62604dbf31e6acac"
   license "BSD-3-Clause"
   head "https://github.com/ipython/ipython.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e9c5a8fa8341fd0e8366b3809b69d1c33ec448ea49c7665359e4704b6cc459ec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ede02525b1d8a6565ec5629eb6bb368c711b829f1d59fea0c29131c787efabfe"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c1dce825656a8f617f06edcc9b7eb1e176396b854666d33463790765c62c9152"
-    sha256 cellar: :any,                 arm64_linux:   "42657843c15ee8a448c391fcdf56c760ae15089f14619b14a7b5833ae42009c5"
-    sha256 cellar: :any,                 x86_64_linux:  "9b0aa6632516554f6a45a3c09af25c934a6c527ffb5aedf1d10746923f2c878b"
+    manifest_sha256 "5e7ab56775998424ed679feadcf5600a7c0cc187b7f9cf9d14797dfa06d61cdb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9e1f243c33717760661b5a9386494403e5c2e674ccddcf653d77b1d06330f7b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b84a07ab59e8ad08215324235820cbdc644d72860de5a9a44af9d5a09ecfb9b2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4488e5d1abb0f318ec00c9742af5c81e6faf0c90c5612f42e0b8915d952192a"
+    sha256 cellar: :any,                 arm64_linux:       "d944df3cfbc79a4bb7da1e3aa40fe72099f14d3342da2e885048e82508c9f5ec"
+    sha256 cellar: :any,                 x86_64_linux:      "9e698ad87c5a9137ee9437fb1ef6a733f72f6e54b307e6b1bf59a90f29fed603"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "asttokens" do
     url "https://files.pythonhosted.org/packages/25/1e/faf0f247f6f881b98fc4d6d07e14085cb89d13665084e6d6ac1dc2c03d0b/asttokens-3.0.2.tar.gz"
@@ -24,8 +25,8 @@ class Ipython < Formula
   end
 
   resource "executing" do
-    url "https://files.pythonhosted.org/packages/cc/28/c14e053b6762b1044f34a13aab6859bbf40456d37d23aa286ac24cfd9a5d/executing-2.2.1.tar.gz"
-    sha256 "3632cc370565f6648cc328b32435bd120a1e4ebb20c77e3fdde9a13cd1e533c4"
+    url "https://files.pythonhosted.org/packages/52/92/8a611141e42930c0f194f7504063ab87dfe970cf1a5af28e7703df448734/executing-2.3.0.tar.gz"
+    sha256 "15919cb5d667e5cb4e099511971d00d659573fff2dd5c4e6cd8b71636c7858d2"
   end
 
   resource "ipython-pygments-lexers" do
@@ -34,8 +35,8 @@ class Ipython < Formula
   end
 
   resource "jedi" do
-    url "https://files.pythonhosted.org/packages/46/b7/a3635f6a2d7cf5b5dd98064fc1d5fbbafcb25477bcea204a3a92145d158b/jedi-0.20.0.tar.gz"
-    sha256 "c3f4ccbd276696f4b19c54618d4fb18f9fc24b0aef02acf704b23f487daa1011"
+    url "https://files.pythonhosted.org/packages/a3/a4/4692ecd7fa700ac1066b1c1f6cadef60aa2e01e5e364710235137d823e0a/jedi-0.20.1.tar.gz"
+    sha256 "2f71208c3f9c1bca057c0e90d3f272aba44ace88fc4067d7587e9e069331b7e5"
   end
 
   resource "matplotlib-inline" do
@@ -69,8 +70,8 @@ class Ipython < Formula
   end
 
   resource "pure-eval" do
-    url "https://files.pythonhosted.org/packages/cd/05/0a34433a064256a578f1783a10da6df098ceaa4a57bbeaa96a6c0352786b/pure_eval-0.2.3.tar.gz"
-    sha256 "5f4e983f40564c576c7c8635ae88db5956bb2229d7e9237d03b3c0b0190eaf42"
+    url "https://files.pythonhosted.org/packages/da/9f/abfd2959e9261dd5217ca8551d4de211ca6ab26fe9b72cf44731ff6c4442/pure_eval-0.2.4.tar.gz"
+    sha256 "260c2774686e651b79f8b8e7fc9d80b3599ea6a66334b47d5f4abb69fc2c0ea1"
   end
 
   resource "pygments" do
@@ -89,9 +90,11 @@ class Ipython < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/36/57/ed58088fafdf4c55a0ad6bde846502567645424d7ebf325230b9237f4085/wcwidth-0.8.3.tar.gz"
-    sha256 "d128512515fbf4612e0ff21fd6380399210318b7b54a9af59dff8454cf9730eb"
+    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
+    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources

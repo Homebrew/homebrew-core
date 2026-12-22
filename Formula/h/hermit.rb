@@ -1,21 +1,27 @@
 class Hermit < Formula
   desc "Manages isolated, self-bootstrapping sets of tools in software projects"
   homepage "https://cashapp.github.io/hermit"
-  url "https://github.com/cashapp/hermit/archive/refs/tags/v0.52.3.tar.gz"
-  sha256 "1767bcb83352618f40f0e377d9df9bd199d342a0e2906ecd261c44dfc631f5a6"
+  url "https://github.com/cashapp/hermit/archive/refs/tags/v0.56.1.tar.gz"
+  sha256 "5522cecffb059e9a55ad68e9093f37fdfe0b0b1a3f3b136143e29e91d2e6aa70"
   license "Apache-2.0"
   head "https://github.com/cashapp/hermit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3baadcab15e843d79d7f207f60067803f4af1702a9f59190039f756b45448301"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cc6691047f335209e36965b365de325cc1f687ce1ee12ea28df19c8c19910f9a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6af4c77ae5f2c921ef4f325b5f26ae30154bb87693dec49b003fe1cac8eb6675"
-    sha256 cellar: :any_skip_relocation, sonoma:        "06493a91f3f916ca63369d0e65f329ba18507539bef8e58e0975395b503f8b10"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ac462fc34adc0852a9a7f748a2117ccbabb5062b6f6049a0497e1f5cb22134d5"
-    sha256 cellar: :any,                 x86_64_linux:  "b9404c1b5871c4866d5b8528d146ccd38f47e36c6ce8c71795736b0d9b20f0f1"
+    manifest_sha256 "0772023e8aca0a2157955380cdbdab8f51e5c72c238c4ce33d8a7e2cb02dfec8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ac9962745abea31e971b07a7635b06b89e7b045dd6bdef688b6f48955caf381"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c270c9e219e27445fa801865735462e910d0827543f34ec499013fa4d77cfe7f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "261692c652c4abdec4a609dc6d19d18f8ea35a7b68965877af543862ebb1730b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "14ddbddeeb64a97a78eda262a827fe2247f37e4990b6038c7ead98a4815e0003"
+    sha256 cellar: :any,                 x86_64_linux:      "a16a77f1cd3b5497db1098bc9858f12aa238ed8aba422c34a367aa8d6dfab455"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

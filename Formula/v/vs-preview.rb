@@ -6,15 +6,17 @@ class VsPreview < Formula
   url "https://files.pythonhosted.org/packages/f2/91/ba18f65f751c63acd9096f719723edefb4c45bd72be77c424a0086028f14/vspreview-0.20.1.tar.gz"
   sha256 "165dc63c6668794216f70a686becaa309b6dd8730db9915ad97f6d190f238274"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/Jaded-Encoding-Thaumaturgy/vs-preview.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "dd12c915ac8d7f5ef5bfe9cd33af9fc2ed07483d2ed59e9239d99ed569b1da9c"
-    sha256 cellar: :any,                 arm64_sequoia: "95d26a70b6cfe3451413338113d38b50d0a03a1c7cc19753a6d4697802d6a653"
-    sha256 cellar: :any,                 arm64_sonoma:  "0df0dfa6bfe06f4f266a50ec3203c797dcfdf580f670a42036df5ec69a97bd33"
-    sha256 cellar: :any,                 sonoma:        "a7f41a6477ebb6317a04952fc0075cca352d189664837301d25cd757cf23a7a5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1e97804631d8682fdbb1f22d4ea8ec7b59b23b7cda63cd50c06d9b8ed998ded3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7606801d7145e257743999ae28282c5aaba2ccd6a337b17ef63524f9905ccae8"
+    rebuild 1
+    manifest_sha256 "bed6c853fcd1398d6e992356e14dffe7258e5983d54fe4118defa73e6728125d"
+    sha256 cellar: :any, arm64_golden_gate: "ef15fdd5971b7ee0d0cd4201c2b64edac49093307be4b34597e3de4ad6f18e81"
+    sha256 cellar: :any, arm64_tahoe:       "570f7bfc7a2cdd18512bc2787b40e8591915fd070c415d0d34f1e24c627e3e85"
+    sha256 cellar: :any, arm64_sequoia:     "eab7968ee133e1e2f3b9ed376cc2a14008c7e3fb767aa7535eee610c0a59aa0c"
+    sha256 cellar: :any, arm64_linux:       "f07b24f592d72b3c36c1a84f942f32eee35c41ebe83c6f9de491729d6065b654"
+    sha256 cellar: :any, x86_64_linux:      "d15a55a76b2522f1b681d4360b1243cdba9fc38b3a8364ea08cf27faae9a1e5b"
   end
 
   # "This repository was archived by the owner on May 13, 2026"
@@ -33,7 +35,7 @@ class VsPreview < Formula
   depends_on "pillow"
   depends_on "pyqt"
   depends_on "python-matplotlib"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "vapoursynth"
 
   pypi_packages exclude_packages: %w[certifi matplotlib numpy pillow pyqt6 vapoursynth]
@@ -119,8 +121,8 @@ class VsPreview < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/c7/24/5f1b3bdffd70275f6661c76461e25f024d5a38a46f04aaca912426a2b1d3/urllib3-2.6.3.tar.gz"
-    sha256 "1b62b6884944a57dbe321509ab94fd4d3b307075e0c2eae991ac71ee15ad38ed"
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
   resource "vsjetengine" do
@@ -132,6 +134,8 @@ class VsPreview < Formula
     url "https://files.pythonhosted.org/packages/9c/94/8d4006eb22839ad169077fd11c70776d4edc7dd3f2e7a192c2cd7608dd78/vsjetpack-1.3.0.tar.gz"
     sha256 "a13bd0b04ac5f89feb1f7a92a14736487d9cfd9b4332fa68126a35955e7a407f"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

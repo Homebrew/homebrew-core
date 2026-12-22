@@ -8,12 +8,15 @@ class Mvnvm < Formula
   head "https://bitbucket.org/mjensen/mvnvm.git", branch: "master"
 
   bottle do
+    manifest_sha256 "5b9e5743122e3b23fe48460b9329dc92429e3a7d9d9d6101b8e1a47bbf0ffd67"
     sha256 cellar: :any_skip_relocation, all: "03af6e6b002c6e176d523f5d182400b70066fa9f2350155a2cd51abd249b122a"
   end
 
   depends_on "openjdk"
 
   conflicts_with "maven", because: "both install `mvn` executables"
+
+  allow_network_access! :test
 
   def install
     bin.install "mvn"

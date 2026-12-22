@@ -1,25 +1,24 @@
 class VimClassic < Formula
   desc "Vim 8 long term support version with no LLM-generated code"
   homepage "https://vim-classic.org/"
-  url "https://git.sr.ht/~sircmpwn/vim-classic/archive/v8.3.0.tar.gz"
-  sha256 "6e1c97c8269e9354bbc474f0efa7e1e0b23fcdb6075067474d731a9bfac6e8ef"
+  url "https://git.sr.ht/~sircmpwn/vim-classic/archive/v8.3.1.tar.gz"
+  sha256 "1d9baef8dab6751145b7c4460e85c0af1f4c432bf8ff03d8db13b977fca31e8c"
   license "Vim"
-  revision 1
 
   bottle do
-    sha256               arm64_tahoe:   "8b12caf8f290174109cbcf4ac7f96c241db1f70436ba4afb32644074f028eaae"
-    sha256               arm64_sequoia: "7f83a8be316c2854e6e3a2ce388a69049445821e3a8835adf32e5d67fb0d3f0a"
-    sha256               arm64_sonoma:  "bafdcdd367475cc91ccd5f3ec2756ef0211966ce501a6e460ae01edfc93a9122"
-    sha256 cellar: :any, sonoma:        "4a98780a59b4fad4d357ea27959fc2586860268dcf01cb9be06c2c72419a2130"
-    sha256               arm64_linux:   "ba446864da4aefa72a614f80c5d884b9476ffb794f06b30377a40a5d524bb639"
-    sha256               x86_64_linux:  "61a37cd38bd938a35feaede87c491839bce33d67b2d5d2a8f4cf65e4dfdbdc06"
+    manifest_sha256 "89070269a71055dfdff2a8dd5e8182d579e6fc0ec33be71e146f9885b9fcd059"
+    sha256 arm64_golden_gate: "8c4f557bd6f096c1d0bf29dfb0c898654227def6f2a9d5e330cc71319b3f70c5"
+    sha256 arm64_tahoe:       "3121c85d28de68639b7c4788a359dda9c8a4e15aead23e16331e2d256ab5ae99"
+    sha256 arm64_sequoia:     "2ec28ae6e1bfa81d91f54b1e3057cb7c129595cda8a45fa01421bb3205f177c9"
+    sha256 arm64_linux:       "114aa74b27901649ebe6ce15612c4fe6d224c9e2ce85e8270bae456ba457673f"
+    sha256 x86_64_linux:      "31a5f868ba90f7558198ef9f5c7c78a00920064dfa50cfa01617bdc8012dc0d5"
   end
 
   # Homebrew Ruby installs (4.x) currently cause a linker error with vim-classic,
   # so we don't try building in Ruby interpreter support.
   depends_on "gettext" => :build
   depends_on "lua" => [:build, :test]
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
 
   uses_from_macos "perl" => [:build, :test]
   uses_from_macos "ncurses"
@@ -36,14 +35,16 @@ class VimClassic < Formula
   conflicts_with "macvim", because: "vim and macvim both install vi* binaries"
   conflicts_with "vim", because: "vim and vim-classic both install vi* binaries"
 
-  def extra_deps = deps.select { |dep| dep.build? && dep.test? }
+  deny_network_access!
+
+  def extra_deps = deps.build.select(&:test?)
 
   def install
-    ENV.prepend_path "PATH", formula_opt_libexec("python@3.14")/"bin"
+    ENV.prepend_path "PATH", python3.dirname
 
     # Allow dynamically loading formulae libraries when not linked
     extra_deps.each do |dep|
-      extra_rpath = dep.to_formula.opt_lib
+      extra_rpath = dep.opt_lib
       extra_rpath = rpath(target: extra_rpath) if OS.mac? # cannot use $ORIGIN
       ENV.append "LDFLAGS", "-Wl,-rpath,#{extra_rpath}"
     end
@@ -52,6 +53,7 @@ class VimClassic < Formula
     # the right place (HOMEBREW_PREFIX/share/vim/{vimrc,vimfiles}) for
     # system vimscript files. We specify the normal installation prefix
     # when calling "make install".
+    perl_linkage = "=dynamic" unless OS.mac?
     system "./configure", "--prefix=#{HOMEBREW_PREFIX}",
            "--mandir=#{man}",
            "--enable-multibyte",
@@ -59,7 +61,7 @@ class VimClassic < Formula
            "--with-compiledby=Homebrew",
            "--enable-cscope",
            "--enable-terminal",
-           "--enable-perlinterp#{"=dynamic" unless OS.mac?}",
+           "--enable-perlinterp#{perl_linkage}",
            "--enable-python3interp=dynamic",
            # Homebrew Ruby installs (4.x) currently cause a linker error with vim-classic,
            # so don't try building in Ruby interpreter support.
@@ -77,7 +79,8 @@ class VimClassic < Formula
   end
 
   def caveats
-    "Additional features can be enabled by installing: #{extra_deps.map(&:name).join(", ")}"
+    dependency_names = extra_deps.map(&:name).join(", ")
+    "Additional features can be enabled by installing: #{dependency_names}"
   end
 
   test do

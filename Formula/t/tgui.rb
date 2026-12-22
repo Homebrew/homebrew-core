@@ -11,18 +11,23 @@ class Tgui < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ac9ad29abf0f6a3cccd59a5cf2243a43aa358371d599d766be6ad33eae76392f"
-    sha256 cellar: :any, arm64_sequoia: "86a3bdd39b884ecb48cdb543c6ec730de37613ce5c8faa9d6609e60d66d68982"
-    sha256 cellar: :any, arm64_sonoma:  "01ea5a223bff9f443a33d5bfb39e95de15b617e018551c74f3cd0e586c4802f3"
-    sha256 cellar: :any, sonoma:        "8c3f0e9603581ab53438679d6d286e234a07695dad2cdd29b5578889f2c5347a"
-    sha256 cellar: :any, arm64_linux:   "cff015f7071d445fd1564c061d080f5a101ecede8b371eb506e0e4b18b937da3"
-    sha256 cellar: :any, x86_64_linux:  "de466c0cec114b5970e36674792036bf700eda325ed4129763f56bf0cb7a6322"
+    rebuild 1
+    manifest_sha256 "ac4028b519662c5d1358ee8d9840863c77d737fbdba61d9df9c66b7efa561b90"
+    sha256 cellar: :any, arm64_golden_gate: "dc21459f599692bc5af688bff211f25c18b2643375cba0fb19ee6dfe45ff3cfd"
+    sha256 cellar: :any, arm64_tahoe:       "5baf47c3dae461e0cb08d37d049c432deabc74480efd9b59d79ca2726f3e573a"
+    sha256 cellar: :any, arm64_sequoia:     "e306726a4cb13fad0b3e1c57bf7d26bd8b67e02e4dc0907616e2e39d80954ed2"
+    sha256 cellar: :any, arm64_linux:       "5df2dee299a11cdb0b3bac9efe114da27b68b7a5fd59b5b368486da8ce01560e"
+    sha256 cellar: :any, x86_64_linux:      "e8c59dd195dc02a9f3ba1c45f425155120101b97115cbd1dfdbbd44fd9f457fd"
   end
 
   depends_on "cmake" => :build
   depends_on "sfml"
 
+  deny_network_access!
+
   def install
+    # `gui-builder` is installed into pkgshare, so it needs its own rpath to lib
+    builder_rpath = rpath(source: pkgshare/"gui-builder")
     args = %W[
       -DTGUI_MISC_INSTALL_PREFIX=#{pkgshare}
       -DTGUI_BACKEND=SFML_GRAPHICS
@@ -30,7 +35,7 @@ class Tgui < Formula
       -DTGUI_BUILD_EXAMPLES=TRUE
       -DTGUI_BUILD_GUI_BUILDER=TRUE
       -DTGUI_BUILD_TESTS=FALSE
-      -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DCMAKE_INSTALL_RPATH=#{rpath};#{builder_rpath}
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
@@ -39,6 +44,7 @@ class Tgui < Formula
   end
 
   test do
+    # Opening a window crashes in the `brew test` sandbox, so only build the SFML backend example
     (testpath/"test.cpp").write <<~CPP
       #include <TGUI/TGUI.hpp>
       #include <TGUI/Backend/SFML-Graphics.hpp>
@@ -59,10 +65,21 @@ class Tgui < Formula
       "-ltgui", "-lsfml-graphics", "-lsfml-system", "-lsfml-window",
       "-o", "test"
 
-    if OS.linux? && ENV["HOMEBREW_GITHUB_ACTIONS"]
-      assert_match "Failed to open X11 display", shell_output("./test 2>&1", 134)
-    else
-      system "./test"
-    end
+    (testpath/"headless.cpp").write <<~CPP
+      #include <TGUI/Base64.hpp>
+      #include <TGUI/Color.hpp>
+      #include <cstdint>
+      #include <iostream>
+      int main()
+      {
+        const tgui::Color color{"#FF8000"};
+        const std::uint8_t data[] = {'H', 'o', 'm', 'e', 'b', 'r', 'e', 'w'};
+        std::cout << static_cast<int>(color.getGreen()) << " " << tgui::base64Encode(data, sizeof(data)) << std::endl;
+        return 0;
+      }
+    CPP
+
+    system ENV.cxx, "headless.cpp", "-std=c++17", "-I#{include}", "-L#{lib}", "-ltgui", "-o", "headless"
+    assert_equal "128 SG9tZWJyZXc=", shell_output("./headless").chomp
   end
 end

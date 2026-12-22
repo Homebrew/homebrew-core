@@ -8,10 +8,13 @@ class Pawk < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "91fde363f2ff2f75d95fae7598231fb47abe8bb44ec29ff18fe432dbc8726bcd"
     sha256 cellar: :any_skip_relocation, all: "ac3b1c476a0e40e5eed34672c9d426989456b17907cfeee03c6e6ed88d0d01b9"
   end
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "pawk.py"
@@ -19,13 +22,13 @@ class Pawk < Formula
   end
 
   test do
-    (testpath/"elements.txt").write <<~EOS
+    elements = <<~EOS
       # Name Symbol
       Hydrogen  H
       Helium    He
       Lithium   Li
     EOS
-    output = shell_output("#{bin}/pawk -B 'd={}' -E 'json.dumps(d)' '!/^#/ d[f[1]] = f[0]' < elements.txt")
+    output = pipe_output("#{bin}/pawk -B 'd={}' -E 'json.dumps(d)' '!/^#/ d[f[1]] = f[0]'", elements, 0)
     assert_equal '{"H": "Hydrogen", "He": "Helium", "Li": "Lithium"}', output.strip
   end
 end

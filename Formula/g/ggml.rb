@@ -1,18 +1,19 @@
 class Ggml < Formula
   desc "Tensor library for machine learning"
   homepage "https://github.com/ggml-org/ggml"
-  url "https://github.com/ggml-org/ggml/archive/refs/tags/v0.23.0.tar.gz"
-  sha256 "ae3f37f599acc16e8213d728f66528c7ba7a9ff2d7cac09181ba1ab19adb445c"
+  url "https://github.com/ggml-org/ggml/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "23607509b44d9a6ced6f0ebfbc19505c014a47395e8edd1082b1a9fc61322832"
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/ggml-org/ggml.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "d7e8b0617c0722d9b2e5f81d3597df2bcae2a866ce63a3d22e4b5b7d8a8d9f7a"
-    sha256 arm64_sequoia: "e9db3752c2cb508d9f1535f57bf388281db25b323570cfaf494bb4ec3f8c85ab"
-    sha256 arm64_sonoma:  "efcf1777bd679f6bb0b90a7d6d48041d4bdae725bcaeebb0cd781e09d80bfa36"
-    sha256 arm64_linux:   "69c278705bc836969a6309b5611c49f8bec2fa3b74df67f8f28debebd0db5ce7"
-    sha256 x86_64_linux:  "d368d1cac4bcc908782bf68456c41a1fd9781d55d545c2eec7e546b64ecad7cb"
+    manifest_sha256 "623d403e141585b421cf3d2588b9a5748beca8df590758ed1d3362ef29d62ab8"
+    sha256 arm64_golden_gate: "3b36fee859c43b3fff1d1dcf03d9c5a660dd9eff72ebb076c09dfb8e5ebd6705"
+    sha256 arm64_tahoe:       "16923b3ecd09919b48e6f3a86007c4fbdc314a98c1b02055f436e990db326992"
+    sha256 arm64_sequoia:     "5b2fe178a2385a46ee3f83fe1f09dcd387d36067b3f457f724b4e35b758791aa"
+    sha256 arm64_linux:       "4db677a7b9ac1b1e4f24ee0cb92b5a377632e6edec4e4a497bf459ed2303c734"
+    sha256 x86_64_linux:      "ee4a365263bda1bbe5c418d81c47413a1dd17363a23fe38e3038969a42b6dde5"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -23,8 +24,8 @@ class Ggml < Formula
 
   on_linux do
     depends_on "pkgconf" => :build
-    depends_on "shaderc" => :build
     depends_on "openblas"
+    depends_on "shaderc"
     depends_on "spirv-headers"
     depends_on "vulkan-loader"
   end
@@ -40,14 +41,16 @@ class Ggml < Formula
   link_overwrite "include/ggml*", "include/gguf.h", "lib/cmake/ggml/", "lib/libggml*"
 
   # Lengthy test so not worth installing. Shorter examples/tests haven't been ported to new DL backend
-  resource "test-backend-ops.cpp" do
-    url "https://raw.githubusercontent.com/ggml-org/ggml/refs/tags/v0.23.0/tests/test-backend-ops.cpp"
-    sha256 "3d59bee564acf41c748280bf9fa8e3f3626d1666884bc5fd342153cf3eec24a1"
+  resource "test-backend-ops.cpp", :test do
+    url "https://raw.githubusercontent.com/ggml-org/ggml/refs/tags/v1.3.0/tests/test-backend-ops.cpp"
+    sha256 "61e794ae876de16354fe78d3de66c7edf6ff93fd5f8768d427411a0166754dac"
 
     livecheck do
       formula :parent
     end
   end
+
+  allow_network_access! :test
 
   def install
     # CPU detection is needed to build multiple backends, particularly on ARM (e.g. `-march=armv8.x-a+...`)
@@ -73,7 +76,16 @@ class Ggml < Formula
     args << "-DGGML_CPU_ALL_VARIANTS=ON" if build.bottle?
 
     # Enabling OpenBLAS for BLAS support and Vulkan for GPU support on Linux
-    args += %w[-DGGML_BLAS_VENDOR=OpenBLAS -DGGML_VULKAN=ON] if OS.linux?
+    if OS.linux?
+      args += %w[-DGGML_BLAS_VENDOR=OpenBLAS -DGGML_VULKAN=ON]
+
+      # Link Homebrew's shaderc instead of downloading and building a static copy
+      inreplace "src/ggml-vulkan/CMakeLists.txt", "include(cmake/shaderc.cmake)\nggml_vk_add_shaderc()", <<~CMAKE
+        find_package(PkgConfig REQUIRED)
+        pkg_check_modules(SHADERC REQUIRED IMPORTED_TARGET GLOBAL shaderc)
+        add_library(ggml-vulkan::shaderc ALIAS PkgConfig::SHADERC)
+      CMAKE
+    end
 
     # Not building Metal backend and Sapphire Rapids on Intel macOS
     if OS.mac? && Hardware::CPU.intel?

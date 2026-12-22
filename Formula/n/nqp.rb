@@ -1,9 +1,10 @@
 class Nqp < Formula
   desc "Lightweight Raku-like environment for virtual machines"
   homepage "https://github.com/Raku/nqp"
-  url "https://github.com/Raku/nqp/releases/download/2026.08/nqp-2026.08.tar.gz"
-  sha256 "120de1ac6f3246e7c5d04261ef18e64d9c3663f6670e952528d0d5c04b889cf2"
+  url "https://github.com/Raku/nqp/releases/download/2026.11/nqp-2026.11.tar.gz"
+  sha256 "a40d60b0062925e6e09d4fed219dafb2b9d23df22052a445a61790aa0bdbaad5"
   license "Artistic-2.0"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,12 +12,12 @@ class Nqp < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "9245bbbcd84edb8bad5756d8c1d3e67705e556665f005ba575a728aab2ef3b6d"
-    sha256 arm64_sequoia: "dd64876d11bbd7c7c2cd5eafc819ff32e2ef12eb66f815fa6b546400ffa6496f"
-    sha256 arm64_sonoma:  "3f7b32a8a0b2684245e85f3d7b5bdb3222842fe928ff74ba97d31c65926ec635"
-    sha256 sonoma:        "c1c4ba1e17e4f2f4e76f08d0182350112bc58aaf349a4df800fc2a7224a9c7eb"
-    sha256 arm64_linux:   "a677f16c648c31065f03be8f92a0d85efc9138483a6e5dd4ecbee3a0c1b65f09"
-    sha256 x86_64_linux:  "99579f04945d17aadf3ecc4f2d8b07fa1f590c8b391487f0a7a5cb4fec2b9f19"
+    manifest_sha256 "1004736b83bcf0e5404ef761da6c09cc06378b2a6df244d040c2b11f6d162a37"
+    sha256 arm64_golden_gate: "f45754adaa4d1a2e2a5692daab29a8a1c3dbe94c57428d21265b790ad462cf61"
+    sha256 arm64_tahoe:       "e88e49cce4da7327d2067501fe2e5e1baa8fea4de36aa9a5d7e9d21421dfa153"
+    sha256 arm64_sequoia:     "d72e3debf93630b768a810b370469fc4bfe17fdcb4c0bf271fc7baee561b77a4"
+    sha256 arm64_linux:       "8966b68c78302ce1edadfafff4c2512a08a0f0b4b32adc68b21acd3c5ae6944d"
+    sha256 x86_64_linux:      "526109e54edd30bd95a032d0f247f58bd84d5577ff63cbf29f72f47da49a4876"
   end
 
   depends_on "moarvm"
@@ -24,6 +25,8 @@ class Nqp < Formula
   uses_from_macos "perl" => :build
 
   conflicts_with "rakudo-star", because: "rakudo-star currently ships with nqp included"
+
+  deny_network_access!
 
   def install
     ENV.deparallelize
@@ -34,7 +37,7 @@ class Nqp < Formula
     system "perl", "Configure.pl",
                    "--backends=moar",
                    "--prefix=#{prefix}",
-                   "--with-moar=#{Formula["moarvm"].bin}/moar"
+                   "--with-moar=#{formula_opt_bin("moarvm")}/moar"
     system "make"
     system "make", "install"
   end

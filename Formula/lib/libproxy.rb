@@ -7,12 +7,14 @@ class Libproxy < Formula
   head "https://github.com/libproxy/libproxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8bca46e33f84587a37f8a37a665f4672231ee8020b1b247e5c42550a64b1047c"
-    sha256 cellar: :any, arm64_sequoia: "b6ccef00e59f141f4805c40e3c3036bcdf8122432091a535e66d1267ce8511fa"
-    sha256 cellar: :any, arm64_sonoma:  "1309d1338d14fee12b987e1cb58694296ce746dadaf241b12158d4a216bde8d7"
-    sha256 cellar: :any, sonoma:        "341f794e4ee6b4dafe8abae0e40ae482235044afbd7748d77c52325db1e13a6b"
-    sha256               arm64_linux:   "8d61bdca52b59c72a01cd3ef69bbe054a1c638e45a04a9849e33902632ca25f3"
-    sha256               x86_64_linux:  "32d70bc35f44a3db4bb2f34f30cc6a19c313f137caf41840a0443442c0ba661d"
+    manifest_sha256 "1d73e86a26fda7877c94d87ccd0a8bfcd84afebabc7a4671f4cb676d0de9bcc4"
+    sha256 cellar: :any, arm64_golden_gate: "43e622ffbe218b0fcee412ab64f66c86162b20b928a229b0125666b613a7755a"
+    sha256 cellar: :any, arm64_tahoe:       "8bca46e33f84587a37f8a37a665f4672231ee8020b1b247e5c42550a64b1047c"
+    sha256 cellar: :any, arm64_sequoia:     "b6ccef00e59f141f4805c40e3c3036bcdf8122432091a535e66d1267ce8511fa"
+    sha256 cellar: :any, arm64_sonoma:      "1309d1338d14fee12b987e1cb58694296ce746dadaf241b12158d4a216bde8d7"
+    sha256 cellar: :any, sonoma:            "341f794e4ee6b4dafe8abae0e40ae482235044afbd7748d77c52325db1e13a6b"
+    sha256               arm64_linux:       "8d61bdca52b59c72a01cd3ef69bbe054a1c638e45a04a9849e33902632ca25f3"
+    sha256               x86_64_linux:      "32d70bc35f44a3db4bb2f34f30cc6a19c313f137caf41840a0443442c0ba661d"
   end
 
   depends_on "gobject-introspection" => :build
@@ -30,6 +32,8 @@ class Libproxy < Formula
   on_linux do
     depends_on "dbus"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "-Ddocs=false", "build", *std_meson_args

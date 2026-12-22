@@ -1,8 +1,8 @@
 class OpenjdkAT21 < Formula
   desc "Development kit for the Java programming language"
   homepage "https://openjdk.org/"
-  url "https://github.com/openjdk/jdk21u/archive/refs/tags/jdk-21.0.12.1-ga.tar.gz"
-  sha256 "9c719670e7be6080a46ebeb1223a375bd53818ba7c5ae11f11a02907b593775f"
+  url "https://github.com/openjdk/jdk21u/archive/refs/tags/jdk-21.0.13.1-ga.tar.gz"
+  sha256 "222ab0f4f790dc93fc244eca0bafaa60976154141cc77ccbd83e5012c6ce8b8d"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class OpenjdkAT21 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b4f233ded4853f0196312ed48cf4a2608b3b8d9174921b728ba84d8c60acf37d"
-    sha256 cellar: :any, arm64_sequoia: "af7d080dcef9170222f2dbceb9ab84d6ffdde877af864ea071ccb3bb09e94022"
-    sha256 cellar: :any, arm64_sonoma:  "ca715809bd25603e5be5a27ddc0041a63bfdb33c3a89a1829a984c48a7720cc5"
-    sha256 cellar: :any, sonoma:        "add3941082aca7d38a4d254ccffb1e5da1fcd49d7c46494f783e11c5e0851ce3"
-    sha256               arm64_linux:   "ef0362bbd59ba540fa4b88e368601036b6cd29123e25a1d1a490d1e02109a11a"
-    sha256               x86_64_linux:  "c5f20db30e9d58438cf396786f089ba21af7d7211fc82724081ebe0311a00aa2"
+    manifest_sha256 "86bcdd764bb8b59cfab10999afc8293d7e16f6a92a126a22421f73ab0a5433ed"
+    sha256 cellar: :any, arm64_golden_gate: "e99f7ebcffe4b1721ba47d95df9aff52b588f51cb4ab8ba688f2e825dc7b351c"
+    sha256 cellar: :any, arm64_tahoe:       "0da4f564a88d12d1d2f13c407ce48ae9c56c91e7bb32a390c57af3fbf2c69710"
+    sha256 cellar: :any, arm64_sequoia:     "3855c44d6294db3c08fe2479b486c46f4e75ff3e800be156862205415db6e826"
+    sha256               arm64_linux:       "47d450c98925ce6915b785ba68627b8625866a95720809c6cb84c10b9cfb50e8"
+    sha256               x86_64_linux:      "da2aa49793a2593a3f95e0232a91f4c76ad0e7dc1d589929f86ceca858697c53"
   end
 
   keg_only :versioned_formula
@@ -78,6 +78,9 @@ class OpenjdkAT21 < Formula
       end
     end
   end
+
+  # uses local ports during build process
+  allow_network_access! :build
 
   def install
     boot_jdk = buildpath/"boot-jdk"

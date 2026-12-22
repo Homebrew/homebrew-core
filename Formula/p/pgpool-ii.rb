@@ -1,8 +1,8 @@
 class PgpoolIi < Formula
   desc "PostgreSQL connection pool server"
   homepage "https://www.pgpool.net/mediawiki/index.php/Main_Page"
-  url "https://www.pgpool.net/source/pgpool-II-4.7.2.tar.gz"
-  sha256 "e72b9d0ff3620f7da7e33a58dda44b77919d056752dc9bd86b2985c4988d1938"
+  url "https://www.pgpool.net/source/pgpool-II-4.8.0.tar.gz"
+  sha256 "e8e600eba39b08eee8331a2f1f040a45da9d3b90fd9c01d76d36e5498f795395"
   license all_of: ["HPND", "ISC"] # ISC is only for src/utils/strlcpy.c
 
   livecheck do
@@ -11,18 +11,20 @@ class PgpoolIi < Formula
   end
 
   bottle do
-    sha256               arm64_tahoe:   "3806b34a57e6d14816d509815a5d20677cbaa384ee2a1b59882400bafa9cb15e"
-    sha256               arm64_sequoia: "8d2ccc431f16cf61383927700db7093b5daf1716196fc29d38c9a89d3afd9b79"
-    sha256               arm64_sonoma:  "8d84be999d0621382adcfcc1542e052f3b5dde0745fd6ecda5776bc072be5efb"
-    sha256 cellar: :any, sonoma:        "3dc9d2b61e2665bb17261337f9604832dab5fec058e656db37c5c99f4090fc2f"
-    sha256               arm64_linux:   "14a5c29f49ff4d7a1f6df15503efcbe8653730735c7527114301018e9a728750"
-    sha256               x86_64_linux:  "16b632529ebf79e4bcc79ba949a2474e872b5285103238168ad0849c4f5c9c3b"
+    manifest_sha256 "36628e37c12b7362334880987bef16b9d69b84a5710d0b4b3408d86876d4334a"
+    sha256 arm64_golden_gate: "40c5a7e185b834c8f7709948f9c7650cfba6f7aa13bdf7447665d31fea5618e6"
+    sha256 arm64_tahoe:       "6cba31c73ce5ddd017531ad0c54227f214c8758b48a05c2f29eb635e7cd6d89e"
+    sha256 arm64_sequoia:     "c0783f33420a713685e2818e15bb839d6d293289a2d619927abd48b3802c73ea"
+    sha256 arm64_linux:       "e0f96cbd70aadc0cda028ae9695aeef5f9ae49304c8d5fc7295078ae6f43a421"
+    sha256 x86_64_linux:      "ba59e926bba7760581233cf70a5756907b630c10766cb877f91b341e211fbde1"
   end
 
   depends_on "libmemcached"
   depends_on "libpq"
 
   uses_from_macos "libxcrypt"
+
+  deny_network_access!
 
   def install
     if OS.mac?

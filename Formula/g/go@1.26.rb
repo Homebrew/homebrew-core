@@ -1,9 +1,9 @@
 class GoAT126 < Formula
   desc "Open source programming language to build simple/reliable/efficient software"
   homepage "https://go.dev/"
-  url "https://go.dev/dl/go1.26.8.src.tar.gz"
-  mirror "https://fossies.org/linux/misc/go1.26.8.src.tar.gz"
-  sha256 "4e39b98e42f946fa05ac8bc5b71877df97dbdb7cbb1a777b541667ad7117fd2e"
+  url "https://go.dev/dl/go1.26.12.src.tar.gz"
+  mirror "https://fossies.org/linux/misc/go1.26.12.src.tar.gz"
+  sha256 "7ba849c2d7d0c485c79be44670a3693106e6c16adb373d8d50f92f5bd1003c01"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -21,16 +21,19 @@ class GoAT126 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "924e4713369484b4f8854ebd0e8cf0e45dc1739f706123b8c7bc9191e018c7b5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "924e4713369484b4f8854ebd0e8cf0e45dc1739f706123b8c7bc9191e018c7b5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "924e4713369484b4f8854ebd0e8cf0e45dc1739f706123b8c7bc9191e018c7b5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8ef68e8708dc3ae3f512ac8b6505fb4a55ad36983f216dda8f1826156443b53e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "617d58e9160b78f861d996405fdb525b12c07bd0c6c7fa51417a94b2055793db"
+    manifest_sha256 "20fa7c49ed5a53615931a6f38c3b96c8b5da5045c580762b34b38ceba9b69988"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b9f7e06d6331baeb2e15fe44a70b5777dc8fdbb8a2a712f7ca030ea1506dea6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b9f7e06d6331baeb2e15fe44a70b5777dc8fdbb8a2a712f7ca030ea1506dea6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b9f7e06d6331baeb2e15fe44a70b5777dc8fdbb8a2a712f7ca030ea1506dea6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "56add54352c92d6e8d2754e668907e7984e77232b1dfe16bb85f6c30a76e7173"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "604a5dea4d432abeee535be84fcc0ea7bf32e256609b20d1bccbd2f9a54dc886"
   end
 
   keg_only :versioned_formula
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]

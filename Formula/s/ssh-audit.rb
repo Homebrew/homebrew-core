@@ -9,11 +9,14 @@ class SshAudit < Formula
   head "https://github.com/jtesta/ssh-audit.git", branch: "master"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, all: "3f1f77cd67b3375aede1430947ce9021ce8e38e0e4941777c1affcb788e8a450"
+    rebuild 3
+    manifest_sha256 "295c06aa8f480a11ba6af215d21bc2fd547e0c542c4fb11a69aa5f2599b6f4d4"
+    sha256 cellar: :any_skip_relocation, all: "65f1074f9a362709f7449e794cc2d3555b6a498dd3a6c4a5a2d4afcd865169df"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

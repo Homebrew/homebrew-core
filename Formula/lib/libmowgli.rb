@@ -9,18 +9,23 @@ class Libmowgli < Formula
 
   bottle do
     rebuild 2
-    sha256 cellar: :any, arm64_tahoe:   "e474d2310973130f4e8a7a027f7e0bbb6d09a6f302a8333fbf6f72957658976d"
-    sha256 cellar: :any, arm64_sequoia: "e9b11ec4c11869ec8d32a9bff60576e35bc8b3046f24222f150efc3bf21b65a2"
-    sha256 cellar: :any, arm64_sonoma:  "4783618f3b79ef69afb32934018b69da53dd39c29ac7f23b158bb5fa827adc1c"
-    sha256 cellar: :any, arm64_linux:   "1104dcc85ec062f874eeb26db299f6e41cf03f8fb61311c72c993ca43c8e1084"
-    sha256 cellar: :any, x86_64_linux:  "4239622c39f18f4866995a42fcba92052c60592e256a87a8f958948b1dd64be4"
+    manifest_sha256 "049bd4eb96d7c56c2e744a3f0605a803c8185cddedd6f25657c669c74cd35487"
+    sha256 cellar: :any, arm64_golden_gate: "9f0a38e5b357eb81d5c8e17c8f6e00a2974b874764fe3b1fc74297c73ee43f21"
+    sha256 cellar: :any, arm64_tahoe:       "e474d2310973130f4e8a7a027f7e0bbb6d09a6f302a8333fbf6f72957658976d"
+    sha256 cellar: :any, arm64_sequoia:     "e9b11ec4c11869ec8d32a9bff60576e35bc8b3046f24222f150efc3bf21b65a2"
+    sha256 cellar: :any, arm64_sonoma:      "4783618f3b79ef69afb32934018b69da53dd39c29ac7f23b158bb5fa827adc1c"
+    sha256 cellar: :any, arm64_linux:       "1104dcc85ec062f874eeb26db299f6e41cf03f8fb61311c72c993ca43c8e1084"
+    sha256 cellar: :any, x86_64_linux:      "4239622c39f18f4866995a42fcba92052c60592e256a87a8f958948b1dd64be4"
   end
 
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     system "./configure", "--prefix=#{prefix}",
-                          "--with-openssl=#{formula_opt_prefix("openssl@4")}"
+                          "--with-openssl=#{openssl_prefix}"
     system "make"
     system "make", "install"
   end

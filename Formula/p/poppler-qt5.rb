@@ -1,8 +1,8 @@
 class PopplerQt5 < Formula
   desc "PDF rendering library (based on the xpdf-3.0 code base)"
   homepage "https://poppler.freedesktop.org/"
-  url "https://poppler.freedesktop.org/poppler-26.09.0.tar.xz"
-  sha256 "8059eadb6805340768f138c465b57f8164c92b4a0773c37ef031ea6c0d987b2e"
+  url "https://poppler.freedesktop.org/poppler-26.12.0.tar.xz"
+  sha256 "1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only"] # see README-XPDF
   compatibility_version 1
   head "https://gitlab.freedesktop.org/poppler/poppler.git", branch: "master"
@@ -12,11 +12,12 @@ class PopplerQt5 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "809b1e3aa2de462ec937763fc84ab6246b962ee95a2f50c7d2d31abeaacdf39f"
-    sha256 arm64_sequoia: "54a7e47e92866c9285366f5d1f1a7d915b37f4302ad2558cc5e8e227e294b212"
-    sha256 arm64_sonoma:  "8fe3dd10b856e6211e791819809d495fb0d9faf455a3b7b52e3e1881f19fbc6c"
-    sha256 arm64_linux:   "1051296b638733ea854c8c50f8b80a59ad4fad7b7694f3eeeac90997aa4b099f"
-    sha256 x86_64_linux:  "82936c0d162cf68767ac99bb3d8fdb519ead0c59670bd583792c946f01eebb6a"
+    manifest_sha256 "9b24dff355e1579b6996fcbf7ab031a8a5c67393a891914cec570973b97e4e57"
+    sha256 arm64_golden_gate: "eb5c9bb7524754642e3c1358662c2977bb67a5c8cba9eb749c90c3cf6f585d08"
+    sha256 arm64_tahoe:       "0ec4bfb1770667ec1f16f9d02d7d2fa0419e5eca73953dafcc45076de53bf045"
+    sha256 arm64_sequoia:     "9dcb0f493aa2995442fb1630bcda69b19f7a7facd39c758728fa706cb7beb283"
+    sha256 arm64_linux:       "cd371785aed8cdf73758794db1ccadeb2bd1d697e3990dd64d9b90733d13e02a"
+    sha256 x86_64_linux:      "7ce21994e054df9ab500caf55cdb90f3e0e4e661d68a31cb3bf5d0ff6582755e"
   end
 
   keg_only "it conflicts with poppler"
@@ -29,6 +30,7 @@ class PopplerQt5 < Formula
   depends_on "gobject-introspection" => :build
   depends_on "pkgconf" => :build
 
+  depends_on "brotli"
   depends_on "cairo"
   depends_on "fontconfig"
   depends_on "freetype"
@@ -65,6 +67,8 @@ class PopplerQt5 < Formula
       regex(/href=.*?poppler-data[._-]v?(\d+(?:\.\d+)+)\.t/i)
     end
   end
+
+  deny_network_access!
 
   def install
     args = std_cmake_args + %W[

@@ -1,12 +1,13 @@
 class Gitbucket < Formula
   desc "Git platform powered by Scala offering"
   homepage "https://gitbucket.github.io/"
-  url "https://github.com/gitbucket/gitbucket/releases/download/4.47.0/gitbucket.war"
-  sha256 "7dd5c864e15eab9cd649694ceff541c5d2b053732619cdc9ea56c5bf63d276c2"
+  url "https://github.com/gitbucket/gitbucket/releases/download/4.48.0/gitbucket.war"
+  sha256 "bbd08775a5a19d51a4358f481fb16eceecb992b2b0c83bfac414e54717310359"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "3e948ec4e30c4f38fffe3ed25b71c3a07ba074428253d43626fcdbd94a88cfd7"
+    manifest_sha256 "b75fe14ddccedd8e4052f6097f22589b6f16d8f93865afd870db6bbf28a5e6f8"
+    sha256 cellar: :any_skip_relocation, all: "ba514792f807df50229673e8aab37945e89b4a5e071c2a9626ff627943a812b5"
   end
 
   head do
@@ -16,9 +17,17 @@ class Gitbucket < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
+  def fetch
+    return unless build.head?
+
+    # https://github.com/sbt/sbt/wiki/User-Stories:--Offline-mode-and-Dependency-Locking
+    system "sbt", "executable"
+  end
+
   def install
     if build.head?
-      system "sbt", "executable"
       libexec.install "target/executable/gitbucket.war"
     else
       libexec.install "gitbucket.war"
@@ -44,11 +53,9 @@ class Gitbucket < Formula
 
   test do
     java = formula_opt_bin("openjdk")/"java"
-    fork do
-      $stdout.reopen(testpath/"output")
-      exec "#{java} -jar #{libexec}/gitbucket.war --port=#{free_port}"
+    with_test_process(java, "-jar", libexec/"gitbucket.war", "--port=#{free_port}", out: "output") do
+      sleep 12
     end
-    sleep 12
     refute_match "Exception", File.read("output")
   end
 end

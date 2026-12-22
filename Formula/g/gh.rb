@@ -1,8 +1,8 @@
 class Gh < Formula
   desc "GitHub command-line tool"
   homepage "https://cli.github.com/"
-  url "https://github.com/cli/cli/archive/refs/tags/v2.100.0.tar.gz"
-  sha256 "39d5123f08a553a6fa69e46de86c22d04d97a217e03d0e6584b66d0fea50f1fe"
+  url "https://github.com/cli/cli/archive/refs/tags/v2.108.0.tar.gz"
+  sha256 "930990fcedc2df8f434a0552c84619465bae4934713c04a5dc8286e5027d7b99"
   license "MIT"
   compatibility_version 1
   head "https://github.com/cli/cli.git", branch: "trunk"
@@ -13,16 +13,17 @@ class Gh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4e98510bc683db27f42ff84c9c7f5b884e3109f499c08241991617031bd63666"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "deaa10d8960ecefb3008008a3d881120aee18f1c0c0301fd6fce5f570289ec58"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ccb93acb03870be8f4fd361de031631225c848552aa3c60c5f292e199b2f4644"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "75f46ca3e63fe494c6d5cce5357cbaceb57b1f195e77cce19e630e78d62b79ee"
-    sha256 cellar: :any,                 x86_64_linux:  "fc13b7681c5eab78725e8ed13a9cd032a9a9dca849c9b04fcf9278627a0c557b"
+    manifest_sha256 "08f1c9df16c57bfa5c69b1aadae9133f1f71c916b675272a7d2058ed6fc2e15a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1015d52b02ed1917ca2a944b0769e1d047fec657105abc17837dba49dd8761c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1ab32a322dcd89df7cd42b0c14369d5cca20d96895e180ef9aa8466e57e68a1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "827be5585b4fb5311d4fb234b3ff5a85efb2606b1029fa1061219cbf222c6dff"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9019e5f88a56076ee10a98094ebdc194995c919d2cbda74e46f71df43794c434"
+    sha256 cellar: :any,                 x86_64_linux:      "f0d1c172dfefd80e2661001eda293c8d59a720dc871c5a5e591e886ae4e59693"
   end
 
   depends_on "go" => :build
 
-  deny_network_access! [:postinstall, :test]
+  allow_network_access! :build
 
   def install
     gh_version = if build.stable?

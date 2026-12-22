@@ -1,8 +1,8 @@
 class Garage < Formula
   desc "S3 object store so reliable you can run it outside datacenters"
   homepage "https://garagehq.deuxfleurs.fr/"
-  url "https://git.deuxfleurs.fr/Deuxfleurs/garage/archive/v2.3.0.tar.gz"
-  sha256 "b83a981677676b35400bbbaf20974c396f32da31c7c7630ce55fc3e62c0e2e01"
+  url "https://git.deuxfleurs.fr/Deuxfleurs/garage/archive/v2.6.0.tar.gz"
+  sha256 "cbe5d9fc04fe8e8d24c15c399edfb08b550b49beaa86577af4d9b55f3ef46cea"
   license "AGPL-3.0-or-later"
   head "https://git.deuxfleurs.fr/Deuxfleurs/garage.git", branch: "main-v2"
 
@@ -12,15 +12,21 @@ class Garage < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0ce66d3ad9ebe1048f0204180cf99b5412b8df4d0bc0f20e90005d774779b402"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3159b0141b055b1db39db05a31e82ed49ef890dca34483c409ca2b7fccf74ef2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8a5e6402a6dedd2ea5d1cdca4821be2619a4abf46b6ce758cbaf34c7015d618f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b444c9a1cb4692a260c5e4e71a8071c0474ab0470d09d307a408f48b3ac30bcb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3ff5c34f181cdf64ec1cd1d79e1804419a45b38eb6df6cac5e8aa99c7ebc6e89"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a68e2ff3276a10d859a9ddaa7c900e01f2068324954f41b94e1fa04efbf3a951"
+    manifest_sha256 "9e8c9f6b6ed2911ea4b2f6ae2e504a6992bc9ec60eb746b7cb00ec31df010ee9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23d7e2b77e95e01e0ec4d81e7da607eebca90575b1ba26cc43454b30cbca7819"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f504466cc760defa0c59afbaa26fa73480153e9f7139cd1e3c45e617f04adf14"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9fa1da623257748d80ed8f7be2656f9f6f08115f94a46051634ba257374bd6b6"
+    sha256 cellar: :any,                 arm64_linux:       "548f69883ac48ace9c99de372e8dbdb48199aae893ec4c47072a1bedb9429450"
+    sha256 cellar: :any,                 x86_64_linux:      "6ef1f8b1272648c7c5c24b09c4e6e5a89320985c8c1fa2eba6927bb09a51a4ad"
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "src/garage")
@@ -55,8 +61,9 @@ class Garage < Formula
       root_domain = ".s3.garage.localhost"
     TOML
 
-    spawn bin/"garage", "--config", testpath/"garage.toml", "server"
-    sleep 5
-    assert_match "==== HEALTHY NODES ====", shell_output("#{bin}/garage -c #{testpath}/garage.toml status")
+    with_test_process(bin/"garage", "--config", testpath/"garage.toml", "server") do
+      sleep 5
+      assert_match "==== HEALTHY NODES ====", shell_output("#{bin}/garage -c #{testpath}/garage.toml status")
+    end
   end
 end

@@ -1,13 +1,14 @@
 class Ki18n < Formula
   desc "KDE Gettext-based UI text internationalization"
   homepage "https://api.kde.org/ki18n-index.html"
-  url "https://download.kde.org/stable/frameworks/6.29/ki18n-6.29.0.tar.xz"
-  sha256 "9037f3caa67768869f00ee257dbb35b81febe6ad600ed0bd3ffdf293c36252ba"
+  url "https://download.kde.org/stable/frameworks/6.32/ki18n-6.32.0.tar.xz"
+  sha256 "b574b381e7510cf3b14d6a16f6ed5670220f10df7f2494c21a579d20ca1d017f"
   license all_of: [
     "BSD-3-Clause",
     "LGPL-2.0-or-later",
     any_of: ["LGPL-2.1-only", "LGPL-3.0-only"],
   ]
+  compatibility_version 1
   head "https://invent.kde.org/frameworks/ki18n.git", branch: "master"
 
   livecheck do
@@ -16,12 +17,12 @@ class Ki18n < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "37179158215b1c79fa7405b357a1887b44208fc8e24571a1d1fbd194f7f650d2"
-    sha256 arm64_sequoia: "a4fa33759f8a9e9fa0298415dc7cd24184e4ba4101ca71a04d63bce3e49598e6"
-    sha256 arm64_sonoma:  "6bdd88a2c59abc0effa3bd73bcd966cf064964cee06adb29ff06902ee1c9140b"
-    sha256 sonoma:        "634eab0200903f3b1d23265cfaf79f9fc8c3657dd88a05473fd029146c7a8b7b"
-    sha256 arm64_linux:   "ae984674b86d63688affbccd6c93e8118d336bf70e4c014c692af4b6eb887a67"
-    sha256 x86_64_linux:  "5ee8ce82f93ea8d38a0f4a66123bfeb80195f82b2d5aaf3c82f336ce3706852b"
+    manifest_sha256 "17f01768670c4e025c85d5aa8d02c172df051ee5f4c3454873761fe99c1da6cc"
+    sha256 arm64_golden_gate: "f5cba2ee272625c6e2f1acd155564102f6fe4608798f3bdef4a705f63f025bf8"
+    sha256 arm64_tahoe:       "4b10da778bee5f9a57d759d7858de8db215ba87bebab02eca0e0900675e19e13"
+    sha256 arm64_sequoia:     "b84358c3961084aff06b52e583a08e7f4581b9735bb95a6dc2fb8f6f3a1b0908"
+    sha256 arm64_linux:       "1cd7c3a90e8da80836a3f785bb2cefa007e0b71c30a32819961d45edefcff7a0"
+    sha256 x86_64_linux:      "6ffdcb38cfffc6718659f9c29ff37a47082bdaea3276345d10bbd36b18599edb"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -35,6 +36,8 @@ class Ki18n < Formula
   depends_on "qtdeclarative"
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -78,8 +81,8 @@ class Ki18n < Formula
 
     args = if OS.mac?
       %W[
-        -DLibIntl_INCLUDE_DIRS=#{Formula["gettext"].include}
-        -DLibIntl_LIBRARIES=#{Formula["gettext"].lib}/libintl.dylib
+        -DLibIntl_INCLUDE_DIRS=#{formula_opt_include("gettext")}
+        -DLibIntl_LIBRARIES=#{formula_opt_lib("gettext")}/libintl.dylib
       ]
     else
       []

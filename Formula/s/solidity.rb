@@ -1,10 +1,10 @@
 class Solidity < Formula
   desc "Contract-oriented programming language"
   homepage "https://soliditylang.org"
-  url "https://github.com/argotorg/solidity/releases/download/v0.8.36/solidity_0.8.36.tar.gz"
-  sha256 "458c525af3a7bc1b5599e1a125cce960631ab8b3e7110c7ed4c9bbf34157fb86"
+  url "https://github.com/argotorg/solidity/releases/download/v0.9.0/solidity_0.9.0.tar.gz"
+  sha256 "88afe9f87369a8c2608bbe558e3193363eb79efa24a66a3283de8501e816aea3"
   license all_of: ["GPL-3.0-or-later", "MIT", "BSD-3-Clause", "Apache-2.0", "CC0-1.0"]
-  revision 1
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -12,12 +12,12 @@ class Solidity < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3a8870e23c3d7ada3e1e55618d57337e88ebc365e061945ea1c92cd652b27f38"
-    sha256 cellar: :any, arm64_sequoia: "d4bdfdbde9e2f2bdbc3d172e8b659c4fdafb6d570caf8c234e526f7631e1e19a"
-    sha256 cellar: :any, arm64_sonoma:  "9473734f9ceebdb670c5f66cb5db824523442e2fe38e9563288d21c9795a53e3"
-    sha256 cellar: :any, sonoma:        "4cfc61e53d82f08cd45a13852f7f1f87c358aa2e8beea118a107f0a728f34b5c"
-    sha256 cellar: :any, arm64_linux:   "cc4e73430a6ed78c805b953d1520db5996bb5ba51ac01cccc46926bc372a3768"
-    sha256 cellar: :any, x86_64_linux:  "821821ed37dcd107fccd3480a6bb862b4ca81cdeb82c4cc0e448731c2b9330be"
+    manifest_sha256 "e8c44a4f5208af73338ce6041bbafd2c7041185565b8e710d9f286baa017740f"
+    sha256 cellar: :any, arm64_golden_gate: "61d6261ea0af44d11f7131f3d789f4630c94f076ac46140c271ff1bdda93bc37"
+    sha256 cellar: :any, arm64_tahoe:       "044ca4604fa2fd1ebd534ad2ff6a67ca74210b470db996e6f85ced4bca65756c"
+    sha256 cellar: :any, arm64_sequoia:     "d1a0b03e07cbf993f4204d972ddd37e06631cb0ebbf411aa54fab594147887ff"
+    sha256 cellar: :any, arm64_linux:       "b218819349e2fd7c121ccd3f652f9a35191f88167e1f15c1b17d28546432224a"
+    sha256 cellar: :any, x86_64_linux:      "3642c3f14132f9993178efa74ac898cc7c9d3121090435b5983924f5b1c4b9dd"
   end
 
   depends_on "cmake" => :build
@@ -29,15 +29,22 @@ class Solidity < Formula
 
   conflicts_with "solc-select", because: "both install `solc` binaries"
 
+  deny_network_access!
+
   def install
     rm_r("deps")
 
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DBoost_USE_STATIC_LIBS=OFF",
-                    "-DSTRICT_Z3_VERSION=OFF",
-                    "-DTESTS=OFF",
-                    "-DIGNORE_VENDORED_DEPENDENCIES=ON",
-                    *std_cmake_args
+    # Avoid using an older deployment target than our bottle
+    inreplace "CMakeLists.txt", "set(CMAKE_OSX_DEPLOYMENT_TARGET ", "# \\0"
+
+    args = %w[
+      -DBoost_USE_STATIC_LIBS=OFF
+      -DSTRICT_Z3_VERSION=OFF
+      -DTESTS=OFF
+      -DIGNORE_VENDORED_DEPENDENCIES=ON
+    ]
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
@@ -45,7 +52,7 @@ class Solidity < Formula
   test do
     (testpath/"hello.sol").write <<~SOLIDITY
       // SPDX-License-Identifier: GPL-3.0
-      pragma solidity ^0.8.0;
+      pragma solidity >=0.8.0;
       contract HelloWorld {
         function helloWorld() external pure returns (string memory) {
           return "Hello, World!";

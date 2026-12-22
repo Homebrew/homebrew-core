@@ -1,17 +1,17 @@
 class TaLib < Formula
   desc "Tools for market analysis"
   homepage "https://ta-lib.org/"
-  url "https://github.com/ta-lib/ta-lib/releases/download/v0.7.1/ta-lib-0.7.1-src.tar.gz"
-  sha256 "508981a5b85edab42ecee0b2d9c7dcd2c4ae9831e859e1aa4e549232734c27e1"
+  url "https://github.com/ta-lib/ta-lib/releases/download/v0.8.4/ta-lib-0.8.4-src.tar.gz"
+  sha256 "e8f8f5a61e6b0981d2314485d5151660735828ba461fbd7ebced1d1312edcae3"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "615037c0200f975c14d6f0001028f3426acd8cc0a045c00291a255fc7095da17"
-    sha256 cellar: :any, arm64_sequoia: "0534ee3f9f69847a53671a4812a33e8772f5b5a930cb1c6f5a5dde68623669a0"
-    sha256 cellar: :any, arm64_sonoma:  "4cdab731fd05fab25a8f36aa22e9ec4379bf84aa12d9aad5f594389f288d899d"
-    sha256 cellar: :any, sonoma:        "0e3ab108a472af579c786be012b0863d9e60e84bb325f7ca68fe728d7061450b"
-    sha256 cellar: :any, arm64_linux:   "e05ea2875d1deb8277e32304fc89e628e46bdbe8835707cc839de89ecca8f8eb"
-    sha256 cellar: :any, x86_64_linux:  "0eebdb7a3a2692591b9ffe32e85fb9ac2f9a8db194277b8c16a784420612df8a"
+    manifest_sha256 "40836b028a10a0dd651373d7db501a910e3e35cda8f867dfd1e76e3e1c508128"
+    sha256 cellar: :any, arm64_golden_gate: "2ab315ad12e8f83c3082e1f862fecc12044c5afb40fc7a5369ed845a4c08f2e9"
+    sha256 cellar: :any, arm64_tahoe:       "6bcb728cc650c9cce8a035947c465a537786608ea082c1847188a6b67af96994"
+    sha256 cellar: :any, arm64_sequoia:     "7bbe109ead4fd8bc5b6e04a1be77ea808429d70e7b2a5980b5d15bbaefe9e13c"
+    sha256 cellar: :any, arm64_linux:       "3d596e35f290f5deceebb5e06c11660efff85fc1db1c1b95bf91cc9d57b52b3d"
+    sha256 cellar: :any, x86_64_linux:      "06c45ef2ee1fcffc76c7ed238aa877917a697ae4ebb04ffc5a2ea6b025dcb07d"
   end
 
   on_macos do
@@ -19,6 +19,8 @@ class TaLib < Formula
     depends_on "automake" => :build
     depends_on "libtool" => :build
   end
+
+  deny_network_access!
 
   def install
     ENV.deparallelize

@@ -7,6 +7,7 @@ class Tgenv < Formula
   head "https://github.com/tgenv/tgenv.git", branch: "main"
 
   bottle do
+    manifest_sha256 "0803ed55a71745748242f55eafe3b0f6c18ac830db7329b5b357af4bd29d13c0"
     sha256 cellar: :any_skip_relocation, all: "41d63971b87c2f8003c821f8cfc00eaf264acef2560a75c7e0dc631da4a726a6"
   end
 
@@ -15,12 +16,18 @@ class Tgenv < Formula
   conflicts_with "tenv", because: "tgenv symlinks terragrunt binaries"
   conflicts_with "terragrunt", because: "tgenv symlinks terragrunt binaries"
 
+  allow_network_access! :test
+
   def install
     prefix.install %w[bin libexec]
   end
 
   test do
-    ret_status = OS.mac? ? 1 : 0
-    assert_match "0.73.6", shell_output("#{bin}/tgenv list-remote 2>&1", ret_status)
+    # `list-remote` caches the version list in `TGENV_ROOT`, by default the read-only keg
+    (testpath/"tgenv").install_symlink libexec
+    ENV["TGENV_ROOT"] = testpath/"tgenv"
+
+    assert_match "0.73.6", shell_output("#{bin}/tgenv list-remote 2>&1")
+    assert_match "0.73.6", (testpath/"tgenv/list_all_versions_offline").read
   end
 end

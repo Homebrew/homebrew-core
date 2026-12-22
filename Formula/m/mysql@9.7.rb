@@ -1,22 +1,24 @@
 class MysqlAT97 < Formula
   desc "Open source relational database management system"
   homepage "https://github.com/mysql/mysql-server"
-  url "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.2.tar.gz"
-  sha256 "e5a676c7cb73738dc6ea33db2093806ebd512b629a139b897fcab68fcd81aaa4"
+  url "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1.tar.gz"
+  sha256 "7f399c598797c6fc0de9a97cbd68008150396ab32cb27f8bcb9746217371237f"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
   revision 1
 
   livecheck do
-    url "https://dev.mysql.com/downloads/mysql/9.7.html?tpl=files&os=src"
+    url "https://dev.mysql.com/downloads/mysql/9.7.html?tpl=files&os=src",
+        user_agent: :browser
     regex(/href=.*?mysql[._-](?:boost[._-])?v?(9\.7(?:\.\d+)+)\.t/i)
   end
 
   bottle do
-    sha256 arm64_tahoe:   "4fdf0c28f25252c0bf48b506a30ce261e96e48a02e5f40f0363f9f4d56248a87"
-    sha256 arm64_sequoia: "4620ba18b7a82c247a917fd15fa933cc9096bf32fa6e3e3713fd5553ef6bd47d"
-    sha256 arm64_sonoma:  "4c3db270c53888995dc7eb6708a2e432ff734d02d7e88870f7203bfdd727d222"
-    sha256 arm64_linux:   "3084db9b0b2bfb483f1fc624b3055e50c96e552fe50fb11a2f141375392b251c"
-    sha256 x86_64_linux:  "91f6eab3ed8b13f563fdbc9ebb17949294b5536ff783ecf17c85593bc1d26235"
+    manifest_sha256 "4f9bb66adee083640856ecdd417c0e05f666ca1dbbb202ea6a62cb36c5fd78f1"
+    sha256 arm64_golden_gate: "5207856c58077f16893b3ebd9d9fa5758ddf7fba02dffc92f65fefa6731d8bd1"
+    sha256 arm64_tahoe:       "8bed673f2155857ad0183ce79842a8419caca58955727aec7dc973258124a6cf"
+    sha256 arm64_sequoia:     "8a4834f1fe1117fd8e8a02ab612daf3f23761c9ffc9dedc977a19f47ebd38d2e"
+    sha256 arm64_linux:       "f00ea5c7a8e7eb715a1daba7537399df0b5a4525f75173c847cacfd65ec379f3"
+    sha256 x86_64_linux:      "ea1006143c437ae470e642d73910d493156aff53aaad32ff94dccc92ffdcbc04"
   end
 
   keg_only :versioned_formula
@@ -28,15 +30,17 @@ class MysqlAT97 < Formula
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "abseil"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
+  depends_on "libfido2"
   depends_on "lz4"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "protobuf"
   depends_on "zlib-ng-compat" # Zlib 1.2.13+
   depends_on "zstd"
 
   uses_from_macos "curl"
   uses_from_macos "cyrus-sasl"
+  uses_from_macos "krb5"
   uses_from_macos "libedit"
 
   on_ventura :or_older do
@@ -59,14 +63,23 @@ class MysqlAT97 < Formula
     cause "fails handling PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED"
   end
 
+  # Apply Debian's MySQL 9.7 patch to fix build with OpenSSL 4
+  patch do
+    url "https://salsa.debian.org/mariadb-team/mysql/-/raw/ac6576612c0afddccebf939fccedacc3b97db567/debian/patches/support-openssl4.patch"
+    sha256 "fd0eb6d47ce5aaef43e58240d9884d04b1ee30fd3c57395b405d9400ae136a02"
+    type :unofficial
+  end
+
   # Patch out check for Homebrew `boost`.
   # This should not be necessary when building inside `brew`.
   # https://github.com/Homebrew/homebrew-test-bot/pull/820
-  patch :DATA
-
-  def datadir
-    var/"mysql"
+  patch do
+    file "Patches/mysql/remove-boost-check.diff"
+    type :unofficial
   end
+
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
 
   def install
     # Remove bundled libraries other than explicitly allowed below.
@@ -85,11 +98,11 @@ class MysqlAT97 < Formula
       ENV.prepend_path "HOMEBREW_LIBRARY_PATHS", formula_opt_lib("llvm")/"c++"
     end
 
-    icu4c = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                .to_formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
     # -DWITH_FIDO=system isn't set as feature isn't enabled and bundled copy was removed.
     # Formula paths are set to avoid HOMEBREW_HOME logic in CMake scripts
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DINSTALL_DOCDIR=share/doc/#{name}
@@ -98,11 +111,11 @@ class MysqlAT97 < Formula
       -DINSTALL_MANDIR=share/man
       -DINSTALL_MYSQLSHAREDIR=share/mysql
       -DINSTALL_PLUGINDIR=lib/plugin
-      -DMYSQL_DATADIR=#{datadir}
+      -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_EDITLINE=system
       -DWITH_LZ4=system
@@ -173,7 +186,7 @@ class MysqlAT97 < Formula
        - brew services stop mysql@8.4
        - brew services start mysql
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
@@ -213,52 +226,12 @@ class MysqlAT97 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end
-
-__END__
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 438dff720c5..47863c17e23 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -1948,31 +1948,6 @@ MYSQL_CHECK_RAPIDJSON()
- MYSQL_CHECK_FIDO()
- MYSQL_CHECK_FIDO_DLLS()
-
--IF(APPLE)
--  GET_FILENAME_COMPONENT(HOMEBREW_BASE ${HOMEBREW_HOME} DIRECTORY)
--  IF(EXISTS ${HOMEBREW_BASE}/include/boost)
--    FOREACH(SYSTEM_LIB ICU LZ4 PROTOBUF ZSTD FIDO)
--      IF(WITH_${SYSTEM_LIB} STREQUAL "system")
--        MESSAGE(FATAL_ERROR
--          "WITH_${SYSTEM_LIB}=system is not compatible with Homebrew boost\n"
--          "MySQL depends on ${BOOST_PACKAGE_NAME} with a set of patches.\n"
--          "Including headers from ${HOMEBREW_BASE}/include "
--          "will break the build.\n"
--          "Please use WITH_${SYSTEM_LIB}=bundled\n"
--          "or do 'brew uninstall boost' or 'brew unlink boost'"
--          )
--      ENDIF()
--    ENDFOREACH()
--  ENDIF()
--  # Ensure that we look in /usr/local/include or /opt/homebrew/include
--  FOREACH(SYSTEM_LIB ICU LZ4 PROTOBUF ZSTD FIDO)
--    IF(WITH_${SYSTEM_LIB} STREQUAL "system")
--      INCLUDE_DIRECTORIES(SYSTEM ${HOMEBREW_BASE}/include)
--      BREAK()
--    ENDIF()
--  ENDFOREACH()
--ENDIF()
--
- IF(WITH_AUTHENTICATION_WEBAUTHN OR
-   WITH_AUTHENTICATION_CLIENT_PLUGINS)
-   IF(WITH_FIDO STREQUAL "system" AND

@@ -1,12 +1,13 @@
 class BtrfsProgs < Formula
   desc "Userspace utilities to manage btrfs filesystems"
   homepage "https://btrfs.readthedocs.io/en/latest/"
-  url "https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v7.1.tar.xz"
-  sha256 "d1f55cc2971398c9142eaa79d203e63d586a3b4b867f956664a1d68322cd4e34"
+  url "https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v7.3.tar.xz"
+  sha256 "d37b63403d25fe025704c758e6a3da0979ae50c30c5f02aa78e4410e7b346e3a"
   license all_of: [
     "GPL-2.0-only",
     "LGPL-2.1-or-later", # libbtrfsutil
   ]
+  compatibility_version 1
 
   livecheck do
     url "https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/"
@@ -14,13 +15,14 @@ class BtrfsProgs < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_linux:  "f218a395fab6d9edaafaa09d468b3633c74bb49831ec3b4c99fa555d718d2179"
-    sha256 cellar: :any, x86_64_linux: "1c41de2221f72268a4b3d6cefc33d48dafda11b6b436579888a824503be2a128"
+    manifest_sha256 "a490f1e17eada4ad0fc84fa5f050e2c63256e49650ccfe258fbfc99686a8d9bc"
+    sha256 cellar: :any, arm64_linux:  "a5557e547355e0963e61f3b4c2b28b38c05005b13a4d6cba866f3d1a7d124951"
+    sha256 cellar: :any, x86_64_linux: "1a7019dd517711c172e5cfae574ac33c8ffb4c513ec0cebcec6c2425f87ec05b"
   end
 
   depends_on "pkgconf" => :build
   depends_on "python-setuptools" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "sphinx-doc" => :build
   depends_on "e2fsprogs"
   depends_on :linux
@@ -32,6 +34,8 @@ class BtrfsProgs < Formula
 
   # remove sphinx-rtd-theme extension for html docs
   patch :DATA
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-python", *std_configure_args

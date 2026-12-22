@@ -8,13 +8,19 @@ class Cfv < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "ab4f236a2f53235d5d8acc132cf81c3c5c44c663e019d0107710aa2d5766b7fc"
+    rebuild 1
+    manifest_sha256 "a3f73d97ab8dd130ab6505c6f4757fe7ac03dd068fcc74ac20f8fc07eacd6fe0"
+    sha256 cellar: :any_skip_relocation, all: "c01efc6fe29098ab67692bd739036cb8b02f948fe72a37503dd989dd10c2c8ae"
   end
 
-  depends_on "python@3.14"
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15"
+
+  deny_network_access!
 
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   test do

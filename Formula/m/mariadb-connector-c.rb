@@ -2,9 +2,9 @@ class MariadbConnectorC < Formula
   desc "MariaDB database connector for C applications"
   homepage "https://mariadb.org/download/?tab=connector&prod=connector-c"
   # TODO: Remove backward compatibility library symlinks on breaking version bump
-  url "https://archive.mariadb.org/connector-c-3.4.9/mariadb-connector-c-3.4.9-src.tar.gz"
-  mirror "https://fossies.org/linux/misc/mariadb-connector-c-3.4.9-src.tar.gz/"
-  sha256 "a84bba97e59b6a322637a189964d4fd72bd8d92f2d22a9f8d6a5f0657c821e97"
+  url "https://archive.mariadb.org/connector-c-3.4.12/mariadb-connector-c-3.4.12-src.tar.gz"
+  mirror "https://fossies.org/linux/misc/mariadb-connector-c-3.4.12-src.tar.gz/"
+  sha256 "212f15c99175e4b167c765576bec69f893809099957f78fca29b4f1b921c09d7"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://github.com/mariadb-corporation/mariadb-connector-c.git", branch: "3.4"
@@ -25,18 +25,18 @@ class MariadbConnectorC < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "45d46ce8efcd4090429cc070975f7d93a87204d9bc466caaa040dadcfb59595f"
-    sha256 arm64_sequoia: "9c081cecb6d0929f1ccd9c0d22a8ab66bbc211ecb1fe2f4193d9f4b6927979b2"
-    sha256 arm64_sonoma:  "d5d8b435dc880722432a7a1518e095233c638ff1a7a22399a08f9791d901896f"
-    sha256 sonoma:        "75ba826c6f9ae85bab7646e590071dea4cdd977a56704dd8cc90f6873648b1ab"
-    sha256 arm64_linux:   "5fe111f3b848bae6b6a3a9894d49da74bb04c1e85719b2e9f3369995c36d38a2"
-    sha256 x86_64_linux:  "d9c0927b765ea810e1ed4525154dc78a93eca791e85c3e8cd72195334225e6b0"
+    manifest_sha256 "f5a1eb8d100e49cd49153f26904b7f2b69d0cc42145df463cc89bd23b99f06c9"
+    sha256 arm64_golden_gate: "efa7bf000a17303f9f17ee149c3cb8a1d6b3b3a08c48fb10323d23a7a482a273"
+    sha256 arm64_tahoe:       "6c4b28976c4e4abc3185a98263814e4fbd433453302f3b66ec64dd8d2b48a4f0"
+    sha256 arm64_sequoia:     "911bde343f369d228bd30831e9639acb34dd728f7dfa277146492aad35464a57"
+    sha256 arm64_linux:       "3225f586eddf6fcc08e5bbc4d7922d161e84505f249de02bc20c3f0e916ddba9"
+    sha256 x86_64_linux:      "cf1d1b9000558848ae8335147061a4ff8087990dcddb1898f8470f915114961c"
   end
 
   keg_only "it conflicts with mariadb"
 
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "zstd"
 
   uses_from_macos "curl"
@@ -45,6 +45,8 @@ class MariadbConnectorC < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     rm_r "external"

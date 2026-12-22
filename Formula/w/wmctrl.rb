@@ -12,18 +12,20 @@ class Wmctrl < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "39edb4ef55820d995ac4b636c4215cee31e25c958f59f1d843cc85ee38e690e8"
-    sha256 cellar: :any,                 arm64_sequoia:  "76d0afbd8d8a925bf3d2137457f49f03f9550733358079820150adc2976010c3"
-    sha256 cellar: :any,                 arm64_sonoma:   "6a1a692f4cb4c2246cb4e1f3e53dfe9e6c56486dd706a7910704e9a09def7cb9"
-    sha256 cellar: :any,                 arm64_ventura:  "388c8eb49eeca6f9ced7eb9d3c7418e7b2f6a5f4cc4a77263e4ddb92ae135b8b"
-    sha256 cellar: :any,                 arm64_monterey: "fb8c3a7dcd11a32b075ba4181f5825bfd9b55a8ee1453f4ad8454c7dd56cf6cf"
-    sha256 cellar: :any,                 arm64_big_sur:  "83b97edb3df52830587f710abc9bbfc53c0a7b3567a18f94c2161be6b988980a"
-    sha256 cellar: :any,                 sonoma:         "2deab4d4326107696a376b85a27c9417b59727513f99b9b5b336f72fb2ac2dcf"
-    sha256 cellar: :any,                 ventura:        "f4b9bdf79af82a76f5cec5db96d01bb48d2c321d96c7b09e8794a1937243ba56"
-    sha256 cellar: :any,                 monterey:       "a5d76fe085cc3ca15ab736376b8250c82fde97e364117bbc7f7050e599dda640"
-    sha256 cellar: :any,                 big_sur:        "90c60692d669660d4d8037d2c6fa94cc13f14b6bb85e6909d0707f30644edde5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "c2f47127d88a26b2522b3948371f2152de9e0ca35bb7a4a33d4feb2a2424ea6e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "f35104a632334a639f0c7d233baea5a9177a2d43fe78cd563870c97b394d78bc"
+    manifest_sha256 "0c274f8af55b8d4d2dfe8eebea1b601686f4e5fd99d8818316e6d4a62196b4e2"
+    sha256 cellar: :any,                 arm64_golden_gate: "ec472036c2084afbf91e48810cce669aaf79ce7298438c7b417abc5101606f07"
+    sha256 cellar: :any,                 arm64_tahoe:       "39edb4ef55820d995ac4b636c4215cee31e25c958f59f1d843cc85ee38e690e8"
+    sha256 cellar: :any,                 arm64_sequoia:     "76d0afbd8d8a925bf3d2137457f49f03f9550733358079820150adc2976010c3"
+    sha256 cellar: :any,                 arm64_sonoma:      "6a1a692f4cb4c2246cb4e1f3e53dfe9e6c56486dd706a7910704e9a09def7cb9"
+    sha256 cellar: :any,                 arm64_ventura:     "388c8eb49eeca6f9ced7eb9d3c7418e7b2f6a5f4cc4a77263e4ddb92ae135b8b"
+    sha256 cellar: :any,                 arm64_monterey:    "fb8c3a7dcd11a32b075ba4181f5825bfd9b55a8ee1453f4ad8454c7dd56cf6cf"
+    sha256 cellar: :any,                 arm64_big_sur:     "83b97edb3df52830587f710abc9bbfc53c0a7b3567a18f94c2161be6b988980a"
+    sha256 cellar: :any,                 sonoma:            "2deab4d4326107696a376b85a27c9417b59727513f99b9b5b336f72fb2ac2dcf"
+    sha256 cellar: :any,                 ventura:           "f4b9bdf79af82a76f5cec5db96d01bb48d2c321d96c7b09e8794a1937243ba56"
+    sha256 cellar: :any,                 monterey:          "a5d76fe085cc3ca15ab736376b8250c82fde97e364117bbc7f7050e599dda640"
+    sha256 cellar: :any,                 big_sur:           "90c60692d669660d4d8037d2c6fa94cc13f14b6bb85e6909d0707f30644edde5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c2f47127d88a26b2522b3948371f2152de9e0ca35bb7a4a33d4feb2a2424ea6e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f35104a632334a639f0c7d233baea5a9177a2d43fe78cd563870c97b394d78bc"
   end
 
   depends_on "pkgconf" => :build
@@ -44,6 +46,8 @@ class Wmctrl < Formula
     type :unofficial
     resolves "https://bugs.debian.org/362068"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--mandir=#{man}", *std_configure_args

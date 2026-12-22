@@ -1,27 +1,34 @@
 class CargoGenerate < Formula
   desc "Use pre-existing git repositories as templates"
   homepage "https://github.com/cargo-generate/cargo-generate"
-  url "https://github.com/cargo-generate/cargo-generate/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "cdabbd70646c41f48fded463fd937a79b1686b3bed6673d14eb9dd9e0e4663f8"
+  url "https://github.com/cargo-generate/cargo-generate/archive/refs/tags/v0.26.1.tar.gz"
+  sha256 "aca22bdcc79e7a4c67d991b047c28b52657fd4e05c6c86f5d9f53e6a90cf3a7e"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/cargo-generate/cargo-generate.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f1e27cfe217f1c56ca1f32071c5aa406ddd458c8bdd86e68de6c216cdf9ac371"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "76f369f6b0f302867029e80ff35401eb42454d64a94fc847b68f50e2b5289f7d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d7c569b36512ee7cffc2e527e37bcf4204cc046f88767e442a11048b9cd73120"
-    sha256 cellar: :any,                 arm64_linux:   "3ef72c55fc567bf6dbe2126c07fdd0f2f3a3d62313d1e50ae4abc4523e45ef28"
-    sha256 cellar: :any,                 x86_64_linux:  "27afafce25134342b371d9d83dedcf6d9651553383a375338dc777af89df49aa"
+    manifest_sha256 "2f90149bfedff2ceb664e719a7bc7920d76c3c32213cfaa87b2d712580a844a1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d0153e131ffeff6da20b653d48227d9a3dee2aa5bbfa2f5ed6361e04f9f24f3a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f9f79c13ffa32b7afdd6134e9a039e23ee19e8e782a0d89346bf3551aeb9f71d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "22269b650de01625d4a2606f664469089e49f21be3c6661b9271558a94d5b99a"
+    sha256 cellar: :any,                 arm64_linux:       "15445ae1a5139edacb50741f99f0766ce2141e1c8ff6e54803451a22b79d9b3c"
+    sha256 cellar: :any,                 x86_64_linux:      "a09afc64e05c3914a64dc7a89e6819bbf2c9be649369901b63fa47f8033055d9"
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
   end
 
   test do
-    assert_match "No favorites defined", shell_output("#{bin}/cargo-generate gen --list-favorites")
+    assert_match "No favorites defined", shell_output("#{bin}/cargo-generate gen --list-favorites 2>&1")
 
     system bin/"cargo-generate", "gen", "--git", "https://github.com/ashleygwilliams/wasm-pack-template",
                                  "--name", "brewtest"

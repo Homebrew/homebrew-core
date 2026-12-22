@@ -1,8 +1,8 @@
 class Libsidplayfp < Formula
   desc "Library to play Commodore 64 music"
   homepage "https://github.com/libsidplayfp/libsidplayfp"
-  url "https://github.com/libsidplayfp/libsidplayfp/releases/download/v3.1.1/libsidplayfp-3.1.1.tar.gz"
-  sha256 "12b79190593bf480b2d11481b5c2de62bac07f344437a66cd8d887329875c626"
+  url "https://github.com/libsidplayfp/libsidplayfp/releases/download/v3.2.0/libsidplayfp-3.2.0.tar.gz"
+  sha256 "20cfe71695718498a726f766dd3686a8b3fc8d2ebb3f1a7b98463777654a6da6"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,11 +11,12 @@ class Libsidplayfp < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7e28827526f55a6b86db4ab3f6ec73d8444f0d0c70c1b2c1144928b19d8ce0dc"
-    sha256 cellar: :any, arm64_sequoia: "39d7143aceb9cde1239627dc1df9bd12e28573f8d8c9f13fc110b4b74ebd5ec0"
-    sha256 cellar: :any, arm64_sonoma:  "e96a6cc0b430e12ba54dbe05ae9724699cff7f06506d8381ceaa12f19ed7f4f6"
-    sha256 cellar: :any, arm64_linux:   "e74e18a0eb0568246bb616aac2110af63e1f50138e52e234c9bb703c4fe03cc9"
-    sha256 cellar: :any, x86_64_linux:  "4d69b454dad108db93d41bb4ae086a3c22b187da4d495b0ba83ed2c5c4605161"
+    manifest_sha256 "05f24fc916879571c253916f2b8e72f4d2074fa2a5fb060690d9e2fefa98ee6e"
+    sha256 cellar: :any, arm64_golden_gate: "aa7edd0c8a77e92f7924d4822b58abea50c3905b7ede905f796fec666e7ad2d3"
+    sha256 cellar: :any, arm64_tahoe:       "f2a58b1adb57f6dd5d5492b2c6d928d2bdeaf310f6bbd97dc528ae3dd911e27f"
+    sha256 cellar: :any, arm64_sequoia:     "1ca856af28e3b6cff647b08d676b846603fdb17210816b2456f262e7e557478a"
+    sha256 cellar: :any, arm64_linux:       "645e49e8237f21ad49e5a8a4dfa5c75e890fc373405c9b8305107fcb6df1e1e1"
+    sha256 cellar: :any, x86_64_linux:      "ec63195ce1c57b3ed0a3f36d3959cb8461182dbccef5585e3b49b3c27ed9c294"
   end
 
   head do
@@ -29,6 +30,8 @@ class Libsidplayfp < Formula
   end
 
   depends_on "pkgconf" => :build
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose" if build.head?

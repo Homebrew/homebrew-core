@@ -11,12 +11,14 @@ class Angband < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "d4aef25f1be9724500e460e68ca2da76fd2294d56e4467bb4f85b156e5193934"
-    sha256 arm64_sequoia: "be8f704be3323d08b76ab1fa16b997450dd9b0aed4d7895d56c2ca591c64756a"
-    sha256 arm64_sonoma:  "28a7168d8525d3c7ac48111b79be016734228d1ea60e7e96105094c44caf99f0"
-    sha256 sonoma:        "d6eab62f0ab0ed7f927fbec829699d7d345bc40b21dbdefb86ef2719e3a1a587"
-    sha256 arm64_linux:   "c3ed6d0c2f79f256df6f136700eeea2f123ff8cd5e4785184062802682f262c7"
-    sha256 x86_64_linux:  "b2f09d71bee68e3c1b051d87ead34426cf2ce64af363afa7b24f9f72bdd0bbf9"
+    manifest_sha256 "af6d19a5b91f0263ab0e53e618e8db7239924d7f0a9aa6f18090e54c4deb61a5"
+    sha256 arm64_golden_gate: "0b83be1bcdb48dc44b484c2a3211d3d92b025ec615f0e989fc431d9416174566"
+    sha256 arm64_tahoe:       "d4aef25f1be9724500e460e68ca2da76fd2294d56e4467bb4f85b156e5193934"
+    sha256 arm64_sequoia:     "be8f704be3323d08b76ab1fa16b997450dd9b0aed4d7895d56c2ca591c64756a"
+    sha256 arm64_sonoma:      "28a7168d8525d3c7ac48111b79be016734228d1ea60e7e96105094c44caf99f0"
+    sha256 sonoma:            "d6eab62f0ab0ed7f927fbec829699d7d345bc40b21dbdefb86ef2719e3a1a587"
+    sha256 arm64_linux:       "c3ed6d0c2f79f256df6f136700eeea2f123ff8cd5e4785184062802682f262c7"
+    sha256 x86_64_linux:      "b2f09d71bee68e3c1b051d87ead34426cf2ce64af363afa7b24f9f72bdd0bbf9"
   end
 
   head do
@@ -27,6 +29,8 @@ class Angband < Formula
   end
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     args = %W[

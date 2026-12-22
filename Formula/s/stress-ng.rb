@@ -1,8 +1,8 @@
 class StressNg < Formula
   desc "Stress test a computer system in various selectable ways"
-  homepage "https://wiki.ubuntu.com/Kernel/Reference/stress-ng"
-  url "https://github.com/ColinIanKing/stress-ng/archive/refs/tags/V0.22.00.tar.gz"
-  sha256 "4dab6440b81a05468c256e3540285d167f4b8b35f48788723f46fada3b7b71a9"
+  homepage "https://github.com/ColinIanKing/stress-ng"
+  url "https://github.com/ColinIanKing/stress-ng/archive/refs/tags/V0.22.03.tar.gz"
+  sha256 "b08a98459fd4570f0638315dd88ae0b29e117d19e46651349d81997a25335fc4"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,20 +11,23 @@ class StressNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "81f244de48718d0e5bc01319b3a94399274ea5ddddedd30a9bf937a4b9e55f84"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fc690f438cc5cf091d487e5fcc874da8a5526f589b5a5bd6242a81463da76224"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "facbc73b640bec0d6de6722657fcceb0b9ce32f8642bfbc806c3b2bc8b9088c2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "21cd99c4bd6949156e6431fbd9dfff167d9912fabf2ca480e446f08073573a35"
-    sha256 cellar: :any,                 arm64_linux:   "588df8735d01237e72fcc7496d19c8cb699bdda0c0f47550623353943c986da5"
-    sha256 cellar: :any,                 x86_64_linux:  "ae058f8bac85f72c65de765a106a836ad5e5fe3e73f8c720f34eba23370e7a20"
+    manifest_sha256 "1797876f7d328c4819787596ddbd2572cd453002ac62d5f35f92a586c795b6f1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8a27b45fb2dc95876a0faaa57544081b5035f73c49f46be4f477dcdedb88a5c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5faaece3f9000c06295c1122ca4fa289891fbcc4aea42f42a76725e9351eb6c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f80fd8aea900ddc6358ec7cf969d0aed9a65eccf116be01906c2d871f7f414c5"
+    sha256 cellar: :any,                 arm64_linux:       "426c18647e3fc728def605c43a73d5d0c531994041e633554b5a163676364461"
+    sha256 cellar: :any,                 x86_64_linux:      "68e3a304e1dce9af5718cc88996c4b6927ddc586732c825d674d97b22c84952b"
   end
 
   uses_from_macos "libxcrypt"
 
   on_linux do
     depends_on "acl"
+    depends_on "gmp"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # disable target_clones so no non-baseline (AVX-512) code lands in the bottle

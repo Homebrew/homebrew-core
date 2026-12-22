@@ -1,21 +1,27 @@
 class Buildozer < Formula
   desc "Rewrite bazel BUILD files using standard commands"
   homepage "https://github.com/bazelbuild/buildtools"
-  url "https://github.com/bazelbuild/buildtools/archive/refs/tags/v8.5.1.tar.gz"
-  sha256 "f3b800e9f6ca60bdef3709440f393348f7c18a29f30814288a7326285c80aab9"
+  url "https://github.com/bazelbuild/buildtools/archive/refs/tags/v10.3.0.tar.gz"
+  sha256 "702c430e765721c7936e60904bbd61d66a1830940caefc03b8f0df08281a50f1"
   license "Apache-2.0"
   head "https://github.com/bazelbuild/buildtools.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bd9592a02db22ff8243d99081cca1da48e4f4fc4664bffd41b16dce39cb8d465"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bd9592a02db22ff8243d99081cca1da48e4f4fc4664bffd41b16dce39cb8d465"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bd9592a02db22ff8243d99081cca1da48e4f4fc4664bffd41b16dce39cb8d465"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1b4609634a3f90b20b3104e6ed459ae0cadec118b659afff986ad132aa27cb51"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8263d5556d0dca20e40d99d0efb1befdc14dbec44683a1b9be36cfd6d701e055"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "625424997cc35a8cf391d02c61788fc1c2b41d32e9a59ac63d24ebdfd33e4a28"
+    manifest_sha256 "964336e4c42920c707efba9af1c47c28e6b0542f4068a2ce40a7b9a935c596b0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "432eb1c63f7f0398e942d864db94684291ed32765e6ef26ba2419487d38bb69e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "432eb1c63f7f0398e942d864db94684291ed32765e6ef26ba2419487d38bb69e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "432eb1c63f7f0398e942d864db94684291ed32765e6ef26ba2419487d38bb69e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "aab6c96cf38960fa8e40405bc5428839d9eb68d3eaaa09bb87966d0bcf8f44fd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "619f944f2e1950fb82a1ce0e736cd934f4fadcf9b3b542e7b4bdc54c8fbf5655"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./buildozer"

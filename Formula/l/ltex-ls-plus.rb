@@ -1,27 +1,26 @@
 class LtexLsPlus < Formula
   desc "LTeX+ Language Server: maintained fork of LTeX Language Server"
   homepage "https://ltex-plus.github.io/ltex-plus/"
-  url "https://github.com/ltex-plus/ltex-ls-plus/releases/download/18.7.0/ltex-ls-plus-18.7.0-src.tar.gz"
-  sha256 "8c5ad69fdbf38061bc511439473b081f2b2db35b0f4788f3516c632345788d2f"
+  url "https://github.com/ltex-plus/ltex-ls-plus/releases/download/19.0.0/ltex-ls-plus-19.0.0-src.tar.gz"
+  sha256 "639799f55909f59bf1c3802890680f053d173d2b7eca34e6c4bf137b59c5aa80"
   license "MPL-2.0"
   head "https://github.com/ltex-plus/ltex-ls-plus.git", branch: "develop"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c8932d4554f943f91770427f83ffc0a82cf22160f025db9b4380dc63a1b9e102"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c8932d4554f943f91770427f83ffc0a82cf22160f025db9b4380dc63a1b9e102"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c8932d4554f943f91770427f83ffc0a82cf22160f025db9b4380dc63a1b9e102"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c8932d4554f943f91770427f83ffc0a82cf22160f025db9b4380dc63a1b9e102"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1f6e0cc5c8fdbe2e3ad62603939883135b3356548a30269854552e79e2aa3f92"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1f6e0cc5c8fdbe2e3ad62603939883135b3356548a30269854552e79e2aa3f92"
+    manifest_sha256 "b738455654b93716beefc8496241d67e062d2814efa946f54e267865a284e916"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "42d9873b3814d9e032f17211c29dc6b3c31a285737fb5f4acc4973a617887979"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42d9873b3814d9e032f17211c29dc6b3c31a285737fb5f4acc4973a617887979"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "42d9873b3814d9e032f17211c29dc6b3c31a285737fb5f4acc4973a617887979"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ae00dd563b49ee49dad327ce82cb43c3681b96bbda14e40b2f63af39fec29d32"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ae00dd563b49ee49dad327ce82cb43c3681b96bbda14e40b2f63af39fec29d32"
   end
 
   depends_on "maven" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "openjdk"
 
   def install
-    ENV.prepend_path "PATH", formula_opt_libexec("python@3.14")/"bin"
+    ENV.prepend_path "PATH", dep("python").opt_libexec/"bin"
     ENV["JAVA_HOME"] = Language::Java.java_home
     ENV["TMPDIR"] = buildpath
 

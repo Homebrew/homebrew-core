@@ -2,21 +2,27 @@ class Ghq < Formula
   desc "Remote repository management made easy"
   homepage "https://github.com/x-motemen/ghq"
   url "https://github.com/x-motemen/ghq.git",
-      tag:      "v1.10.1",
-      revision: "f60089654267c0990f076186b2ced2eb307d2cbe"
+      tag:      "v1.12.0",
+      revision: "2db7c02043f00d12edde29eb27cac9257d6fcf58"
   license "MIT"
   head "https://github.com/x-motemen/ghq.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8dee6d2d2fa1bdd874da33fb577ee8e2a8064c4ed2d40f9edfe8f0d1b5aad7c2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d250f4b20940dbc6ef5da8143d91ceeae81a873bd6819e5eeee83a16f8dea3ed"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5be06b4769465e2cae5c66b654b54eb4289b7c324069377b87cf2c256e5b3e54"
-    sha256 cellar: :any_skip_relocation, sonoma:        "51adefd0138c4bb007cfabaeba674776d1133bc7477f52f912ddb74938a61def"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eca19f878ce105b0d68c6c8053fdce5df87e881d16cc87012b2b50f1f9d45de0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f34d64db75063f3f29c6001ff167ea5388e881190fdad087d270af3f8c5ff1ee"
+    manifest_sha256 "efd3e0cd54ad2bf711a1e3e80245d558c99ec56addc90f83a47fa838f04d6404"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f2f0a8cdd8ccfcb869137b59a606730472a86806bb734a42d84125069ca107a1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "00ce8ebf064a3286232e4d556915e30a538165aed674d1b065e41344d6a3880b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b7bdaa06d09816e4382c5bc25633512430d0c60871f274b31e58b49c489a930"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cc713660b94e38fbd1018d6aa68b9fd0cc6bbce94c6c28a458154a34e556dd50"
+    sha256 cellar: :any,                 x86_64_linux:      "930d6f268113c877750d76ddc47b1ecb32aa55080a377d4d2d1cc35707bf49c0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "all"
+  end
 
   def install
     system "make", "build", "VERBOSE=1"

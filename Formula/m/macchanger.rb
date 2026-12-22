@@ -6,13 +6,17 @@ class Macchanger < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6be915a49e29f68f13dfdbc86259fe3edc1a5ae0c06c938aa59560689dd8a2fe"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5c127da61a8720c9996f555bfd159e581e439628d14507d4ca35dcd49d9b94d9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "adc4d071a13a746234f10c4db647be0800d3b6484bf1709815685344c72b62b8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d84103330c6ed15cdc830bd581cf0fe62bd6876abac6364aa1fc430c874b13aa"
+    manifest_sha256 "0b6b8e6b2f797cf7744ced95e723c1112f94d88391d808ad5bb112daab28cae3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40368bee184ea25094d281c6dec0cda3f4d6bc78110b885189d677b52b915823"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6be915a49e29f68f13dfdbc86259fe3edc1a5ae0c06c938aa59560689dd8a2fe"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5c127da61a8720c9996f555bfd159e581e439628d14507d4ca35dcd49d9b94d9"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "adc4d071a13a746234f10c4db647be0800d3b6484bf1709815685344c72b62b8"
+    sha256 cellar: :any_skip_relocation, sonoma:            "d84103330c6ed15cdc830bd581cf0fe62bd6876abac6364aa1fc430c874b13aa"
   end
 
   depends_on :macos
+
+  deny_network_access!
 
   def install
     system "make", "install", "prefix=#{prefix}"

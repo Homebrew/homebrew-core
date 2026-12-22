@@ -5,7 +5,8 @@ class BerkeleyDb < Formula
   mirror "https://fossies.org/linux/misc/db-18.1.40.tar.gz"
   sha256 "0cecb2ef0c67b166de93732769abdeba0555086d51de1090df325e18ee8da9c8"
   license "AGPL-3.0-only"
-  revision 2
+  revision 4
+  compatibility_version 1
 
   livecheck do
     url "https://www.oracle.com/database/technologies/related/berkeleydb-downloads.html"
@@ -16,23 +17,17 @@ class BerkeleyDb < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "8ab6e76001b5a945ed16eaa85a4a5676bd3a7f54365c2255c90565d73096ff0e"
-    sha256 cellar: :any,                 arm64_sequoia:  "422be2c8877f981442a27bd80d7a4494de3a515b54b1d206e51c4e710f9d83eb"
-    sha256 cellar: :any,                 arm64_sonoma:   "f8a6da9be201214ca17efa824a335060a6f1ff4d72cc579a5878ee06ac2d9b61"
-    sha256 cellar: :any,                 arm64_ventura:  "67fed25d26cb987106b346ee4088959b71306db6a016cb6f58cca9da9350c36d"
-    sha256 cellar: :any,                 arm64_monterey: "e5416a45caf56653c4691f5d939df58d9da2254807efd6ab5425cfa63a472ac9"
-    sha256 cellar: :any,                 arm64_big_sur:  "a68f9cf2daa3a03ea5c9c9e072955d2dec43aff19859ef2c40888b7b85ea379f"
-    sha256 cellar: :any,                 sonoma:         "01746c62817e50160208bd9acb690eec9352e89b5a3b8bda6bea3952b9bc4352"
-    sha256 cellar: :any,                 ventura:        "a6b04772ee3978ec98f1e3e79fec872c9dc5476b49b7d70218e5c850af6ecf79"
-    sha256 cellar: :any,                 monterey:       "6db05f803f05820f25cdd5936a8d23615ef886f0a409946d40d966cf5f35f023"
-    sha256 cellar: :any,                 big_sur:        "5f4917a225a5986f682c85dbcfb6503024738d6eadb637161210ae621c26f457"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "8ae89765b5bcd261562a5dd527459d9fadb46d2aa264240b634e0acc21076a58"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "3ba948d2977fbfcc865086fab6d6567b4f3972fcc46e327817fb7600f64d4312"
+    manifest_sha256 "8ff5b29f80103bff13b59c92604aa34e03c64189e4efee675a10bbe79515feec"
+    sha256 cellar: :any, arm64_golden_gate: "9a6b14a95512978cc752fe673e49ad604422350f72beb47c7f9f1676b8277164"
+    sha256 cellar: :any, arm64_tahoe:       "d94e51bc4878ddf195920e8a64c9f1ec2f513671c64c2862937ae034d5e3708f"
+    sha256 cellar: :any, arm64_sequoia:     "56f53021c4758ce4b4860aa1b6567f2128c5badabb6ebd8c3fd87d093e24c05a"
+    sha256 cellar: :any, arm64_linux:       "aae5235e0a9113eb9f9193e98823f90cc07ddc74061c819a778c999ed6515945"
+    sha256 cellar: :any, x86_64_linux:      "c94fb50d96ac4591613e5432955dadb3cf352a4f2412ccf7758df1776505b674"
   end
 
   keg_only :provided_by_macos
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
@@ -40,6 +35,8 @@ class BerkeleyDb < Formula
     directory "dist"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     # Work around undefined NULL causing incorrect detection of thread local storage class

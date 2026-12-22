@@ -1,9 +1,9 @@
 class Mkvtoolnix < Formula
   desc "Matroska media files manipulation tools"
   homepage "https://mkvtoolnix.download/"
-  url "https://mkvtoolnix.download/sources/mkvtoolnix-101.0.tar.xz"
-  mirror "https://fossies.org/linux/misc/mkvtoolnix-101.0.tar.xz"
-  sha256 "f638b299e49cdd4efc4ab3c68dbb593ed6a61bd01bf8862da74ef7fb4d181ce8"
+  url "https://mkvtoolnix.download/sources/mkvtoolnix-104.0.tar.xz"
+  mirror "https://fossies.org/linux/misc/mkvtoolnix-104.0.tar.xz"
+  sha256 "8f07b39d6cea1aad029f253e0e6e6a54c0e0f3ba91bfc3b2157915630d48a62b"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -13,16 +13,17 @@ class Mkvtoolnix < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3ff5c3aad9f1ab57279360a434eddf3b7216ab2b06c57ee4cf3f7a6a67ad2b93"
-    sha256 cellar: :any, arm64_sequoia: "5e0a5f979ea23ce8a48a9b4b0698136989ee2a3fbc60ce71f36720b8af4609bd"
-    sha256 cellar: :any, arm64_sonoma:  "66af302b764a41ff4212bfbecc26b3aac8993ad6bb04e8504b1874543278287a"
-    sha256 cellar: :any, sonoma:        "efdb3ead6bc75d6ff701c04940b0875d1a522a20979b7c20d62353a62ba999dd"
-    sha256               arm64_linux:   "65fb959753a895dc35eb9ff584353577ed03cfdd18bcf54260bf1af3e18300e4"
-    sha256               x86_64_linux:  "0cbad7fd51fbaf008f50d6270454bda97854b7bfe96eee5dfc0c12e12742e370"
+    manifest_sha256 "3bf67725e92cac466417619cdd2aa22f67baf882f1f9d98bfbfb6a2764c196fa"
+    sha256 cellar: :any, arm64_golden_gate: "ea821b71369fee9a9998aafddd5ea40d880fcd30785effd5483b647fd85b67b6"
+    sha256 cellar: :any, arm64_tahoe:       "c77489e8a4c7f14b0605fd63a6027447c9ea9f320596905e78b08d19a04f88c6"
+    sha256 cellar: :any, arm64_sequoia:     "9a8119d0aacce247a2a7329477c270eb5dc8f8d521e05f2890c865df49db732a"
+    sha256               arm64_linux:       "387914e1da192c76d4026c015462e3dbaa131f08502e96b9f1cd1b4ff67ecee6"
+    sha256               x86_64_linux:      "e370490eaff1b0d05376a170367306a35c9109254faf4ab2590345fe417609be"
   end
 
   head do
     url "https://codeberg.org/mbunkus/mkvtoolnix.git", branch: "main"
+
     depends_on "autoconf" => :build
     depends_on "automake" => :build
     depends_on "libtool" => :build
@@ -55,7 +56,7 @@ class Mkvtoolnix < Formula
     depends_on "zlib-ng-compat"
   end
 
-  conflicts_with cask: "mkvtoolnix-app"
+  deny_network_access!
 
   def install
     # Remove bundled libraries

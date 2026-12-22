@@ -3,32 +3,34 @@ class Robotcode < Formula
 
   desc "Ultimate Robot Framework Toolset"
   homepage "https://robotcode.io"
-  url "https://files.pythonhosted.org/packages/b5/0f/d2d20377b7835eec1c53f9b51bd1ed839c34f2d326864dbb02c601bcca1f/robotcode-2.7.0.tar.gz"
-  sha256 "c07031d5103affc0de98a474a584b27f7dc2589bc908e0b908ca10969e617421"
+  url "https://files.pythonhosted.org/packages/d0/c4/25dcfd4b00649dec8fa7a09bf718024fda65a8aee98dc6bb7f2293ae9e13/robotcode-2.9.0.tar.gz"
+  sha256 "e74cbc74eab09648b08c7d052f210be9c17ba0e2f85b7acd52e67ea155cb34d4"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "dc02d922264811178c04dbfd08b9392eac51531704dfa4239dd5f6bb606ad145"
-    sha256 cellar: :any, arm64_sequoia: "72d4063f3a2822a6cd6a717e64265afc7394132c9beb58cb7d91ecd64c31a805"
-    sha256 cellar: :any, arm64_sonoma:  "53c2166d27e0edcd855340e74850db31d37a10a41ec932066cf482c76d7aea73"
-    sha256 cellar: :any, sonoma:        "2c2397817576f74f14584d570bc467917fd04d51c9cffceea861e6ceb3bcb687"
-    sha256 cellar: :any, arm64_linux:   "ff091dc169596b248548510f29d0f161f945d09dae9576d6c90c8468d6ab7986"
-    sha256 cellar: :any, x86_64_linux:  "5df9e93a9ea8ec9c5cac1ae6acbf5dca1079db2981a63c8f31de5726c561b3a3"
+    manifest_sha256 "fc44de9e78bc58e0341161c9fa9763e6fd1a0bfcf29624d54a225aa8d0260cd5"
+    sha256 cellar: :any, arm64_golden_gate: "864d89c61703684d9eb00429718db30c2452fdebafcb32d39b795d8b2c4ea956"
+    sha256 cellar: :any, arm64_tahoe:       "e3ed4bc23b39e3a07b3d045982eb310fdac29c2284597ed4085d21b32fb13796"
+    sha256 cellar: :any, arm64_sequoia:     "21893b4e377295606e8d378efa26d948eb72586301920836b3a91d0ba0d69b3b"
+    sha256 cellar: :any, arm64_linux:       "7fdbd0d28939196fb0df3152f293ddf6892d3fa4e95281bc699c5c5e0d2280b0"
+    sha256 cellar: :any, x86_64_linux:      "33f942e1e621b563ff4d2f6321f0eee054b765a15091aaba548f5cb1e1a32ea6"
   end
 
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "pydantic" => :no_linkage
+  depends_on "python@3.15"
 
-  pypi_packages package_name: "robotcode[all]"
+  pypi_packages package_name:     "robotcode[all]",
+                exclude_packages: "pydantic"
 
   resource "annotated-doc" do
-    url "https://files.pythonhosted.org/packages/5a/8e/38aa427ed5402449e226975b649c5dc73ccadfefeb95e6aecb8f8ea4b6b6/annotated_doc-0.0.5.tar.gz"
-    sha256 "c7e58ce09192557605d8bbd92836d7e1d520ac9580096042c0bfd197efacf1bb"
+    url "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz"
+    sha256 "0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5"
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/76/d4/81420972a676e8ffea40450d8c8c92943e7218a78fe9b64359836cc9876b/click-8.4.2.tar.gz"
-    sha256 "9a6cea6e60b17ebe0a44c5cc636d94f09bd66142c1cd7d8b4cd731c4917a15f6"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "colorama" do
@@ -37,8 +39,8 @@ class Robotcode < Formula
   end
 
   resource "docutils" do
-    url "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
-    sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
+    url "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz"
+    sha256 "8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622"
   end
 
   resource "jinja2" do
@@ -47,13 +49,13 @@ class Robotcode < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz"
-    sha256 "04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49"
+    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
+    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
   resource "mdurl" do
@@ -62,8 +64,8 @@ class Robotcode < Formula
   end
 
   resource "msgpack" do
-    url "https://files.pythonhosted.org/packages/31/f9/c0a1c127f9049db9155afc316952ea571720dd01833ff5e4d7e8e6352dbb/msgpack-1.2.1.tar.gz"
-    sha256 "04c721c2c7448767e9e3f2520a475663d8ee0f09c31890f6d2bd70fd636a9647"
+    url "https://files.pythonhosted.org/packages/cc/52/1ec7ead2c7528bf3d1db73e886fa4df10f9e6f0eb7854a448b7090cfcef7/msgpack-1.2.4.tar.gz"
+    sha256 "475c44e12f2a5de766a8448783f149c9b33f3f49b88953c6cd739a77d93c732c"
   end
 
   resource "pathspec" do
@@ -72,13 +74,13 @@ class Robotcode < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/b8/d7/e7bfbc86e9f99ff7807e24de7703f032e9c9ba80bb355cf26e0e9bc5a75e/platformdirs-4.11.3.tar.gz"
-    sha256 "66a73d38a849810252df809a3d8bcbda8e26f6c189920e7535ad608a48dbb5ab"
+    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
+    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
   end
 
   resource "pluggy" do
-    url "https://files.pythonhosted.org/packages/f9/e2/3e91f31a7d2b083fe6ef3fa267035b518369d9511ffab804f839851d2779/pluggy-1.6.0.tar.gz"
-    sha256 "7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3"
+    url "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz"
+    sha256 "d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8"
   end
 
   resource "prompt-toolkit" do
@@ -91,14 +93,9 @@ class Robotcode < Formula
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
 
-  resource "pytz" do
-    url "https://files.pythonhosted.org/packages/fb/48/fb042503b6ca6cd271261dc559fd6432f7d8c713153e9ec5c591af4dfc1c/pytz-2026.3.post1.tar.gz"
-    sha256 "2211d3fcf9a797d3405cac96ac7f61d80e6a644f72a3309607282fe8a2010c5d"
-  end
-
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "rich" do
@@ -107,68 +104,68 @@ class Robotcode < Formula
   end
 
   resource "robotcode-analyze" do
-    url "https://files.pythonhosted.org/packages/5e/d0/fcbb84216a9cd840b95c81c3537148926c1b96d78590fa2266b7472c0987/robotcode_analyze-2.7.0.tar.gz"
-    sha256 "073e472152321072e43eb80cb540357a0edfc8c9af09977dc9575b0fb4bdcf31"
+    url "https://files.pythonhosted.org/packages/d0/ef/f1014c975188693ca6580289911a6f50bc876e74cb7c10ff919f5495e8b5/robotcode_analyze-2.9.0.tar.gz"
+    sha256 "182eca4e4516f6145cf2044cdf025d5f852f1aa540d55499c1e5559d0fdee0a6"
   end
 
   resource "robotcode-core" do
-    url "https://files.pythonhosted.org/packages/a9/6e/0588918df4efd5340d7616e3712f6b3caffc9e2fd80da3cd12bace7d8aef/robotcode_core-2.7.0.tar.gz"
-    sha256 "39d493ef4c3c4c6721e9487135c8b5d2256588a3d1b8947ff1bacaf73dc0149c"
+    url "https://files.pythonhosted.org/packages/b0/06/7d0a29e0c5635d2fb160420cc1509df8a6fbf1953953632435afb8115a65/robotcode_core-2.9.0.tar.gz"
+    sha256 "15feb3a6703ad60d1e2c231084ff244208c43100971e4c29865036fafab215d2"
   end
 
   resource "robotcode-debugger" do
-    url "https://files.pythonhosted.org/packages/14/4e/09ef5b227e7ccef7c6b406dcd082700d8e95216dd93d3a9e87f21adcd940/robotcode_debugger-2.7.0.tar.gz"
-    sha256 "7a6b31ad801caa3de9c37ca6ad25a7a104ac142d06099a58d2b2c25f081b9214"
+    url "https://files.pythonhosted.org/packages/bb/fa/5f096825db6e4122bd8b7383350437f554a03f7ffdaadac784f0fc96bc22/robotcode_debugger-2.9.0.tar.gz"
+    sha256 "805896fddcba11da6254f96d8163f33e7544882c800569f8e9b337c35035250f"
   end
 
   resource "robotcode-jsonrpc2" do
-    url "https://files.pythonhosted.org/packages/51/3f/ef17bfcd7649d365e1c89c4825241b16295583624ffdbca5f96f1bc33917/robotcode_jsonrpc2-2.7.0.tar.gz"
-    sha256 "cb4301739c33989698099f51bc913b473ef1e2347c2fa5dfb5ff3e6462e9ddee"
+    url "https://files.pythonhosted.org/packages/c0/c4/8bef5b96cab7f1d0d1db353791bcafb6abb6ad631759150c609cf8874a40/robotcode_jsonrpc2-2.9.0.tar.gz"
+    sha256 "9445ab61348db5c5d41c844eb181161bf2a73b8bf982e8fd430ebf61b74d67e3"
   end
 
   resource "robotcode-language-server" do
-    url "https://files.pythonhosted.org/packages/f2/ae/1526491abe8742d1089dba06521046b89d763a81785262dee591e71a2010/robotcode_language_server-2.7.0.tar.gz"
-    sha256 "de5839055dc67973d0706aa8a4d77cda06fa2dc6e9e3a478bc853549930036cf"
+    url "https://files.pythonhosted.org/packages/88/33/8c500ba9501be0df6ef0ed81450fd17e49178d1f51cba193e8ab33d901b3/robotcode_language_server-2.9.0.tar.gz"
+    sha256 "e2b3cfab87c320bd13a49d585771613959c047c917c1ca9c17e3b45065d24a37"
   end
 
   resource "robotcode-modifiers" do
-    url "https://files.pythonhosted.org/packages/9d/42/d655c03da401d7b7f8f2019e7acb0196f476a763d7df07110ce18ec2be40/robotcode_modifiers-2.7.0.tar.gz"
-    sha256 "86414abd296be9509449210028b2c698aa7213f55b8ced740de0b2fcb6fa4e15"
+    url "https://files.pythonhosted.org/packages/b7/07/97fb1bfa26bd1b8142a1da73353d6efc4979ad7646f8109b8ca9f8463e1a/robotcode_modifiers-2.9.0.tar.gz"
+    sha256 "ad7d5b5bd083932b289f27c66624f334380c95ac6d94ac33b41e463aa196bd83"
   end
 
   resource "robotcode-plugin" do
-    url "https://files.pythonhosted.org/packages/fd/cf/7267f03a8c46e8cd2b2a33cf3957c1fa4917e0ca23ac47b7e8e2f49fc71d/robotcode_plugin-2.7.0.tar.gz"
-    sha256 "1e0f5c40f09c8868ae768f23f4d9bb838ecd1db6a50bf470304acec4cf185800"
+    url "https://files.pythonhosted.org/packages/4b/db/31f758d45a729f0b4dadfad8dde57b46dc4f44ec49bb82222c6d19670b9a/robotcode_plugin-2.9.0.tar.gz"
+    sha256 "64e5f87abafb00b1f0a6ab43be8d79ee7efbeac472f2cdf810c02b1d1ea50394"
   end
 
   resource "robotcode-repl" do
-    url "https://files.pythonhosted.org/packages/0b/b5/20b65d673d31e42c1c44f0b3e298707402f2f2602ec8e381b87ece1f190d/robotcode_repl-2.7.0.tar.gz"
-    sha256 "a5ebabf3fe8a12a140a7b45a9d2fe270b01ed25d27a6ff0eb2c99e2f991beb6f"
+    url "https://files.pythonhosted.org/packages/5f/25/2fb784698782acb667dfbd4df480a40507acc8f84668360f9240e94084e7/robotcode_repl-2.9.0.tar.gz"
+    sha256 "075a252a7cc29e83eb954b9c175ae0e33ddaa4cc7d90d4b1af355af711dd4a3b"
   end
 
   resource "robotcode-repl-server" do
-    url "https://files.pythonhosted.org/packages/7b/9d/dd2df90adfc4080957bc0587f1e41ac1760c316f17270126e708dd95b04b/robotcode_repl_server-2.7.0.tar.gz"
-    sha256 "a203a13b64f52f8f3fd4774e85ed41d6171f42ed8e7f2154845d5db919050918"
+    url "https://files.pythonhosted.org/packages/1f/ec/d67acfb86fcc737f2c74487cddd3e87201876a04c1d3315c1c5694f3414e/robotcode_repl_server-2.9.0.tar.gz"
+    sha256 "2258e26e9a4d98574ab721b116933d03e4554c51164cc8875420b79718e957a7"
   end
 
   resource "robotcode-robot" do
-    url "https://files.pythonhosted.org/packages/75/ec/e40cf80eaf630c6b321252bf85783d08d72a86e0e8c44ab1356eda873eca/robotcode_robot-2.7.0.tar.gz"
-    sha256 "f2976b2ef5f38ac26c7769b8f65a063b197f7642f4cc5e449e72b03858943744"
+    url "https://files.pythonhosted.org/packages/27/5b/708dc8dc21c03ed8fc0938f824a2dc747cfb2a3dc1709bcbc8c9ab414f19/robotcode_robot-2.9.0.tar.gz"
+    sha256 "3cc8c0843ad9813aa10bb8be40179c2a52a69c0191a77acad152b7a4cb88f4e8"
   end
 
   resource "robotcode-runner" do
-    url "https://files.pythonhosted.org/packages/a5/8a/3d0d41c63be6445a103ca73afaa0e7de2cbfb3551f2382b2a3216098486b/robotcode_runner-2.7.0.tar.gz"
-    sha256 "3c2899f91857eb6b14ee50b71d92dfe0878075103ea99516188fb1b88d510035"
+    url "https://files.pythonhosted.org/packages/b8/15/1c30ff9de4b54030fff69547c4ca4070c219e5a8dbc9cf67f0700ce5d1a1/robotcode_runner-2.9.0.tar.gz"
+    sha256 "e4552c0784f362361db1c209a3fb1a6b0a2ddf6c432114abd19614cef284f026"
   end
 
   resource "robotframework" do
-    url "https://files.pythonhosted.org/packages/19/f3/ad51daf85d95848831601851598640f951a47a9f9de88039235cf58c5bb9/robotframework-7.4.2.tar.gz"
-    sha256 "1c934e7f43600de407860cd2bd2fdc41adad4a4a785d8b46b1ed485fdc0f6c9f"
+    url "https://files.pythonhosted.org/packages/99/82/c7e3f8acb173c63e17cbdffdadf95a55520c0139cc548ce9ac963424361b/robotframework-7.5.1.tar.gz"
+    sha256 "00f63dc7b0477a137f8a9c1f2e14db8084a4d187a76f3fec6c2567875c32b932"
   end
 
   resource "robotframework-robocop" do
-    url "https://files.pythonhosted.org/packages/83/17/34141292d0d9d552d2d2bc7107a9c66111d10b932cd594fcaa3dfaf44a72/robotframework_robocop-8.8.0.tar.gz"
-    sha256 "8da173558587e0d0b3f51ac0bd9d333414a7c28565563d4a93d829f10652dedb"
+    url "https://files.pythonhosted.org/packages/40/fa/f52808896a677fb803c209da1d13690d7c7427322d7f7a13e4a75ccb6261/robotframework_robocop-9.5.1.tar.gz"
+    sha256 "339e2ec04532bb3df6be8da9daa2f0be658392ee387f9389567c8149aa486ff4"
   end
 
   resource "shellingham" do
@@ -182,19 +179,16 @@ class Robotcode < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/ae/40/4a3db7990d1f62a53182aa96eaef57aeb2886a27f90a195bc66713565d31/typer-0.27.1.tar.gz"
-    sha256 "a79bef8469a79c45498e7b814ecf8d603cc7644e9acbd9e19cac0334240b18df"
-  end
-
-  resource "typing-extensions" do
-    url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
-    sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/34/74/c6428f875774288bec1396f5bfcbc2d925700a4dad61727fd5f2b12f249d/wcwidth-0.8.2.tar.gz"
-    sha256 "91fbef97204b96a3d4d421609b80340b760cf33e26da123ff243d76b1fda8dda"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

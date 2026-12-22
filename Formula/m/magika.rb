@@ -1,10 +1,10 @@
 class Magika < Formula
   desc "Fast and accurate AI powered file content types detection"
   homepage "https://securityresearch.google/magika/"
-  url "https://github.com/google/magika/archive/refs/tags/cli/v1.0.2.tar.gz"
-  sha256 "bae42b31c8f419f34043cc2cf26fa42d2ade7f7c91e2fb54919914432f799699"
+  url "https://github.com/google/magika/archive/refs/tags/cli/v1.1.0.tar.gz"
+  sha256 "87fd85f33d2c644d657de024b83cdc36bbdcf4a2961be5e93fe74e081477076c"
   license "Apache-2.0"
-
+  revision 3
   head "https://github.com/google/magika.git", branch: "main"
 
   livecheck do
@@ -13,28 +13,32 @@ class Magika < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1e6ee660187e00222ac8f275a6dcc58fe871223bc94f452297cff6d476687810"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d87dee8374e75497ba0a08bff854158560f55d4875939654e5512b3a6c80b706"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "4e62da9eb3b91e53f1e38a2128344e6edf75bafdd4c857678ebeb82cfb0406b9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9de81c192a555a3354d7d84c644e6bcff977eef3b64efd95e81b014a2c629971"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "236bb3ef4c60314dbadb3ec928f32056372f1c27d49a8c3974f60aef1248f6ac"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "18f9da459f002f582bf144208f7c3edb44a58025b7da24283797980216849cdf"
+    manifest_sha256 "74813c2b6531de27731b564a268fe6a2e28da55b43188833f6be513c5afd813c"
+    sha256 cellar: :any, arm64_golden_gate: "60f23f9dbafc87a6930d80d28fed3580073385ef228e6471a111a9968534ecd1"
+    sha256 cellar: :any, arm64_tahoe:       "7cd47bdd1337fa961b886edf9a83b40c5776a097f949e2b44e5cd625732e76f5"
+    sha256 cellar: :any, arm64_sequoia:     "f66dfaecd742cb60aa90d076ca3264a4ea6cccd99bcc1c3d6cfba28045a52049"
+    sha256 cellar: :any, arm64_linux:       "a882a4b8c88c87a93aa1a96f41dee85da1bb271a0578c61a9359ef07e389490f"
+    sha256 cellar: :any, x86_64_linux:      "65ed26a0fd0a0726dd78a6bb36cdb4a5b7a1da1b600c2d4f47d76c036f71da1f"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "onnxruntime"
 
-  # Fix x86_64 build compatibility for ort/ndarray, upstream PR ref,
-  patch do
-    url "https://github.com/google/magika/commit/f56ab8a0806c67a2ae87edc6cd032684d592b978.patch?full_index=1"
-    sha256 "7a3f701733c4df5ef0aceba3b7854f1d8e0f2a23c4fda95804911b0fa5e6ab9c"
-    type :unofficial
-    resolves "https://github.com/google/magika/pull/1312"
+  on_linux do
+    depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "rust/cli/Cargo.toml"
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
+    ENV["ORT_LIB_PATH"] = formula_opt_lib("onnxruntime")
+    ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
 
     system "cargo", "install", *std_cargo_args(path: "rust/cli")
   end

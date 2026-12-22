@@ -1,8 +1,8 @@
 class Openj9 < Formula
   desc "High performance, scalable, Java virtual machine"
   homepage "https://www.eclipse.org/openj9/"
-  url "https://github.com/eclipse-openj9/openj9/archive/refs/tags/openj9-0.61.0.tar.gz"
-  sha256 "903620a8a2625b2c1152a70cfb5ed935623da0b00b41ff12dbf34c526d5f5e17"
+  url "https://github.com/eclipse-openj9/openj9/archive/refs/tags/openj9-0.63.1.tar.gz"
+  sha256 "7b217a5e27533b9bf098aa67042ad4ffac11577a2cba1aabeb99ffbabb935755"
   license any_of: [
     "EPL-2.0",
     "Apache-2.0",
@@ -12,16 +12,16 @@ class Openj9 < Formula
 
   livecheck do
     url :stable
-    regex(/^openj9-(\d+(?:\.\d+)+)$/i)
+    regex(/^openj9-(\d+(?:\.\d+){2})$/i)
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8975b2aa675867b03babb4d95ab6ad79234bee91dfedfb15709f0d7d66dbb316"
-    sha256 cellar: :any, arm64_sequoia: "a4657536bfcb554f30285208dfd4fe411955ced94a731d2aa3fdb68062ddc5ff"
-    sha256 cellar: :any, arm64_sonoma:  "02c70e30a3f5997d9f3e6bd430d3c88513e3643041c613dc2564d8bf5344b089"
-    sha256 cellar: :any, sonoma:        "7df45ebe61b92d2927c7a16d54cdc595185c4809bf918bb98116c19d2618ea70"
-    sha256               arm64_linux:   "f46ad745dd7d13631120430a3b2e3deb53b7c6d5eae5c8047ef6bb6deec83ca5"
-    sha256               x86_64_linux:  "04675d6d8364029a190fec6013afed6c85700c98ceb7a3d46170729aefc7e600"
+    manifest_sha256 "ea4ac625e97b9e93672524e3ee9e5bb36512e490846d803f15dde43bd5578a61"
+    sha256 cellar: :any, arm64_golden_gate: "e5ec3f0929b19efcef53ed15b5aa2bba4f5e28ea6f3107d38c9b049cb2bfdac8"
+    sha256 cellar: :any, arm64_tahoe:       "f4093190084f32557e212860333c446397829b33d19a67bc59e3bb16c8c13014"
+    sha256 cellar: :any, arm64_sequoia:     "67cc43084750a6829554f887dae4c16e6186d06eaca31c5efac5499a3530636c"
+    sha256               arm64_linux:       "b5a1b19f9b091a52af208740901aeb2e1daa681795146fc413588ff778ded525"
+    sha256               x86_64_linux:      "443ce9fadfab25b8105fd8d6a2611b3595f720978ed45a6dc3df31f571a29a4f"
   end
 
   keg_only :shadowed_by_macos
@@ -43,6 +43,10 @@ class Openj9 < Formula
   uses_from_macos "zip" => :build
   uses_from_macos "cups" => :no_linkage
   uses_from_macos "libffi"
+
+  on_macos do
+    depends_on xcode: :build # metal support
+  end
 
   on_linux do
     keg_only "it conflicts with openjdk"
@@ -66,9 +70,8 @@ class Openj9 < Formula
 
   resource "omr" do
     url "https://github.com/eclipse-openj9/openj9-omr.git",
-        branch:   "v0.61.0-release",
-        revision: "ebd02d9129dc06fa67a6f885f99a3926aa869154"
-    version "0.61.0"
+        tag:      "openj9-0.63.1",
+        revision: "186491f3686b27462c924a8f30e1e0b0f304c17a"
 
     livecheck do
       formula :parent
@@ -80,22 +83,16 @@ class Openj9 < Formula
   # This matches official documentation and allows us to bootstrap from an OpenJDK formula
   resource "openj9-openjdk-jdk" do
     url "https://github.com/ibmruntimes/openj9-openjdk-jdk25.git",
-        branch:   "v0.61.0-release",
-        revision: "fd5c7608e811f85a9c9ccaa7263dd52ae4171a0f"
-    version "0.61.0"
+        tag:      "openj9-0.63.1",
+        revision: "19270c84e8f4ad915523f0df61e9df36b5b97cf5"
 
     livecheck do
       formula :parent
     end
   end
 
-  # Fix build on Clang 17+
-  patch do
-    url "https://github.com/eclipse-openj9/openj9/commit/7936ac3ce51ff78e2853b35dce94cb3d4371596b.patch?full_index=1"
-    sha256 "998999131d989b1cf15c6e73650ba66505206e9635f925434182dc709c5d501a"
-    type :backport
-    resolves "https://github.com/eclipse-openj9/openj9/pull/24278"
-  end
+  # uses local ports during build process
+  allow_network_access! :build
 
   def install
     # Make sure JDK resource is on latest supported LTS and using correct tag

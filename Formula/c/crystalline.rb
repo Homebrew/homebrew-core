@@ -1,29 +1,41 @@
 class Crystalline < Formula
   desc "Language Server Protocol implementation for Crystal"
   homepage "https://github.com/elbywan/crystalline"
-  url "https://github.com/elbywan/crystalline/archive/refs/tags/v0.19.0.tar.gz"
-  sha256 "7cab91e23bf2e7d87ab3e63c60a555507a00da709af1fad5fe55de44dadea71a"
+  url "https://github.com/elbywan/crystalline/archive/refs/tags/v0.20.0.tar.gz"
+  sha256 "8693e91c0f2afa9afa66885aa2bbdc971e539ff95e3d89b2f5d499d07acad02d"
   license "MIT"
   revision 1
 
   bottle do
-    sha256 arm64_tahoe:   "f07c7d13ef5fdf413d9258e4a4c421163c8a821c7853d7c03ad15f34c4b28af5"
-    sha256 arm64_sequoia: "77134e5b99a0c697210112504b1e499313858cc3c4ce6ad34ccd186577b16652"
-    sha256 arm64_sonoma:  "1dd71e2bfe371c7af0f60db6932fa708bbfec066de4220695f44529e207e5d69"
-    sha256 sonoma:        "005a9d70afbd4d50f30a92594270775dd0e44648b6b4c514ef3222ea7807dd4b"
-    sha256 arm64_linux:   "1a8246f537582e818bd14d55345edbd691605d83fd6dc79fb1b3cd165455484c"
-    sha256 x86_64_linux:  "c469a271f9fb95142f7bd22971e3f0785f088af26b6d9134e7516c6262ecc418"
+    rebuild 2
+    manifest_sha256 "f45f7e8f1ff88a8909f9f1d0d2df594c01ec7219d221953e9a57d8d82aed8e42"
+    sha256 arm64_golden_gate: "2a05e827574f07ab283178ee6688db5bdd79de5d58f1a6491f9b1c7e6d81fa2e"
+    sha256 arm64_tahoe:       "dc548f85712528c310d4ec001c4daf2d34cdbce4be2d7699c7ae7b5483d76513"
+    sha256 arm64_sequoia:     "45d7719e6fc29a1724970f36bfb7bddddd00d6294420b64eec9bbfad7c16c015"
+    sha256 arm64_linux:       "deb03d0e5761d4e6714e403223bfb5171799fe1c18664b06f66945c6753f85d6"
+    sha256 x86_64_linux:      "1896197fe1204605c8d28c2774c5178a2b18ebcb9f4df8d1e75fc9317a258c08"
   end
 
   depends_on "bdw-gc"
   depends_on "crystal"
-  depends_on "libevent"
   depends_on "libyaml"
-  depends_on "llvm@22"
+  depends_on "llvm"
   depends_on "pcre2"
 
+  deny_network_access!
+
+  def fetch
+    system "shards", "install", "--production", "--skip-postinstall"
+  end
+
   def install
-    system "shards", "install"
+    # Exit at the end of input instead of retrying forever
+    # Remove when crystalline uses an `lsp` shard release with this fix
+    inreplace "lib/lsp/src/server.cr" do |s|
+      s.gsub! "content_length = uninitialized Int32", "content_length : Int32? = nil"
+      s.gsub! "break if (header = io.gets).nil?", "raise IO::EOFError.new if (header = io.gets).nil?"
+    end
+
     system "crystal", "build", "./src/crystalline.cr",
       "--release", "--no-debug",
       "-Dpreview_mt",

@@ -2,9 +2,8 @@ class Puzzles < Formula
   desc "Collection of one-player puzzle games"
   homepage "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
   # Extract https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles.tar.gz to get the version number
-  url "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-20260906.38e7ea3.tar.gz"
-  version "20260906.38e7ea3"
-  sha256 "87329d9782a1b206709118708d5f64200f9db4b81dc608ff733180d9d4bfa47f"
+  url "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-20261129.8291b01.tar.gz"
+  sha256 "6692bd2f089c92a7fa912c5c6de32a595d20eafe422cc130f027c0349192b7e1"
   license "MIT"
   head "https://git.tartarus.org/simon/puzzles.git", branch: "main"
 
@@ -18,11 +17,12 @@ class Puzzles < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a61ab138e6e38d798dd86b874c57094afb74de18c99c6eb0b37e2d2d0253c33e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7e5925e90c4af21413be0137984dd514d431286fa5ab661ea2b16122dbf3d560"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "53522b9dbc0207c9dd7f4af34cf293a2eccfe2f00737cb259022c81f2695a573"
-    sha256                               arm64_linux:   "d324e19e257b69b533f37a6fd6fa8bdbd34ff3a01875a039227b139ac6426142"
-    sha256                               x86_64_linux:  "2ac4c2a80725e1005231f4d0416724112959dfca989d6daa3bd9587a25fb4086"
+    manifest_sha256 "5f3fe097c673d85f2e8ce2ab537a7c84c86663133d62dac84cc6405dd217cbbe"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4bdb4545d4ffe349da92f17373baeb590fe8615c929e45ce6dbdc0e385747a31"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2098f3eec2142d1dcb2a4e50476fc61175f53d7d18fd41c44818fbe2df7cb911"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e965828f415d5cbcb428a87020187fe528b9933f2bf167c2ad3b03819a20875c"
+    sha256                               arm64_linux:       "451b5ba87113f54927d9f7a0618cd9e19e4c6dc6e6c8c749629185ed794b3d14"
+    sha256                               x86_64_linux:      "ab440b68d2d4e26d09ed346d99e4697e7966e1334ff833a2a255e01542d212e3"
   end
 
   depends_on "cmake" => :build
@@ -39,6 +39,8 @@ class Puzzles < Formula
   end
 
   conflicts_with "samba", because: "both install `net` binaries"
+
+  deny_network_access!
 
   def install
     # Disable universal binaries

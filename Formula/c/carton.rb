@@ -7,18 +7,20 @@ class Carton < Formula
   head "https://github.com/perl-carton/carton.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "7cf6c91209b768cb3e963c1eb14131efe738a851748d61d9adf402c274beeabf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "228551b5317d850f5ba6cc3dcf31eced4f9df54d28a804ce0dbf24652ca30e75"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "378f8a49ede0e31685f2086f07967294534e910c18d5427542b2b9093dbe57c2"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "e8b540a262fd997261a20add377f931b7eb4ddfd496954a7af4adb7d692abca3"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "4ed93b6f36dcfcbda3cf60bd27d204ed6e3fef9837a2c604baf5134e5133a75d"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "4ed93b6f36dcfcbda3cf60bd27d204ed6e3fef9837a2c604baf5134e5133a75d"
-    sha256 cellar: :any_skip_relocation, sonoma:         "39ecbbd646dfc4ff3e31efbe751de4917316655add730757dc30c558310f1b4d"
-    sha256 cellar: :any_skip_relocation, ventura:        "1488d2dde96fc144cd7e787b90930275bf1e291850bca2feb2a7639bab69c7d5"
-    sha256 cellar: :any_skip_relocation, monterey:       "ae0fcb618fd8b91fb40d7e52ed07d1ccb8a76ef5fabe0f7a73772f7f63a9979f"
-    sha256 cellar: :any_skip_relocation, big_sur:        "ae0fcb618fd8b91fb40d7e52ed07d1ccb8a76ef5fabe0f7a73772f7f63a9979f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "7b81c0ac17f7fe741e5129166180f44ea13271b3dd283efd97dd4b5b4b0f9cb3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "2b241c14b6caf27b5e0a7eb694e31c186a60670a72a47834eda4883947ce5b89"
+    manifest_sha256 "469751d1087138dca66d298247ef8c2903852484e4c41f3f34d53af41f609a9c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fdf45d3192afc19d0d34401b4055afd0594df1a80d5a92a4755bcd104a620618"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7cf6c91209b768cb3e963c1eb14131efe738a851748d61d9adf402c274beeabf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "228551b5317d850f5ba6cc3dcf31eced4f9df54d28a804ce0dbf24652ca30e75"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "378f8a49ede0e31685f2086f07967294534e910c18d5427542b2b9093dbe57c2"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "e8b540a262fd997261a20add377f931b7eb4ddfd496954a7af4adb7d692abca3"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "4ed93b6f36dcfcbda3cf60bd27d204ed6e3fef9837a2c604baf5134e5133a75d"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "4ed93b6f36dcfcbda3cf60bd27d204ed6e3fef9837a2c604baf5134e5133a75d"
+    sha256 cellar: :any_skip_relocation, sonoma:            "39ecbbd646dfc4ff3e31efbe751de4917316655add730757dc30c558310f1b4d"
+    sha256 cellar: :any_skip_relocation, ventura:           "1488d2dde96fc144cd7e787b90930275bf1e291850bca2feb2a7639bab69c7d5"
+    sha256 cellar: :any_skip_relocation, monterey:          "ae0fcb618fd8b91fb40d7e52ed07d1ccb8a76ef5fabe0f7a73772f7f63a9979f"
+    sha256 cellar: :any_skip_relocation, big_sur:           "ae0fcb618fd8b91fb40d7e52ed07d1ccb8a76ef5fabe0f7a73772f7f63a9979f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7b81c0ac17f7fe741e5129166180f44ea13271b3dd283efd97dd4b5b4b0f9cb3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2b241c14b6caf27b5e0a7eb694e31c186a60670a72a47834eda4883947ce5b89"
   end
 
   depends_on "perl"
@@ -142,6 +144,8 @@ class Carton < Formula
     url "https://cpan.metacpan.org/authors/id/H/HA/HAARG/local-lib-2.000029.tar.gz"
     sha256 "8df87a10c14c8e909c5b47c5701e4b8187d519e5251e87c80709b02bb33efdd7"
   end
+
+  allow_network_access! :test
 
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"

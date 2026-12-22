@@ -12,11 +12,13 @@ class Swig < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "da75d54cd9ad9ae5c7bfc712734f8a971f61735f030584f34e929462223208c3"
-    sha256 arm64_sequoia: "81ecbdfb1e57316004365b47a1c3f3cea100c3ef5f7a9ff0c218b8da73821461"
-    sha256 arm64_sonoma:  "aae4b6f5244c4c56ec3972870855203a78bf7719416365c7f487c549e066de00"
-    sha256 arm64_linux:   "29bcdf36ce033dcc962832928418a115a1ac7833252b8ae47f41875941a7e0bc"
-    sha256 x86_64_linux:  "7d404ec2a625493509c20bfa598c8a7b9bee7c90f99d884822307cae9164f53a"
+    manifest_sha256 "6ead661878740ed78f47ea2e93582c06bfb57567e4bab96137c04f6836a868ce"
+    sha256 arm64_golden_gate: "eb8e83568acb93e4ac956a0e25f58a9ed4427fade74f7ffa9a663ec90e81c71a"
+    sha256 arm64_tahoe:       "da75d54cd9ad9ae5c7bfc712734f8a971f61735f030584f34e929462223208c3"
+    sha256 arm64_sequoia:     "81ecbdfb1e57316004365b47a1c3f3cea100c3ef5f7a9ff0c218b8da73821461"
+    sha256 arm64_sonoma:      "aae4b6f5244c4c56ec3972870855203a78bf7719416365c7f487c549e066de00"
+    sha256 arm64_linux:       "29bcdf36ce033dcc962832928418a115a1ac7833252b8ae47f41875941a7e0bc"
+    sha256 x86_64_linux:      "7d404ec2a625493509c20bfa598c8a7b9bee7c90f99d884822307cae9164f53a"
   end
 
   head do
@@ -33,6 +35,8 @@ class Swig < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     ENV.append "CXXFLAGS", "-std=c++11" # Fix `nullptr` support detection.

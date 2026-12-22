@@ -1,20 +1,22 @@
 class Libaegis < Formula
   desc "Portable C implementations of the AEGIS family of encryption algorithms"
   homepage "https://github.com/aegis-aead/libaegis"
-  url "https://github.com/aegis-aead/libaegis/archive/refs/tags/0.10.3.tar.gz"
-  sha256 "2f2682c1d08d9a5510caca1c82e3f8ea91f7085fef2ecbed0c398b2a921c79b1"
+  url "https://github.com/aegis-aead/libaegis/archive/refs/tags/0.10.7.tar.gz"
+  sha256 "0c64e1addcfb6297d2dcfaba083c76cd041ff9bf63306498ab2a57b6011e8cb9"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9072fddecb6b077000edf40a561759d3aa53377f0e4ca0784044302740c4e299"
-    sha256 cellar: :any, arm64_sequoia: "ec09589bd139feb28aafa06ddfc3b9d966c472d79c7932926c7a3d957e0ad6a2"
-    sha256 cellar: :any, arm64_sonoma:  "82095481991eaa985c7a6f3fb2e368bd7fe942731e0fa5fa9e96877c2f84ae57"
-    sha256 cellar: :any, sonoma:        "79ef35267e08bb4e1a716371da5bb35701bb1c586e00820f75a88eaa74847a8d"
-    sha256 cellar: :any, arm64_linux:   "167e84042e9fee90f3c6ddc23211724f35f839a506cd62c715af3d639958bb86"
-    sha256 cellar: :any, x86_64_linux:  "74ccde5fcd7cdb3bf5ea1f06b79398fc0633935e8e3365e78402280091e41038"
+    manifest_sha256 "adaa13d79517e5eec82a664c1db65fffd0725f3be10872688bf849142b6bb5ba"
+    sha256 cellar: :any, arm64_golden_gate: "dc4fe27e728f04ca93a5a781e846f73ed8b7572b4e8fcb4273455c34c7f6826a"
+    sha256 cellar: :any, arm64_tahoe:       "c59c43ad6fd7d1aac73412d9cf382916a3904b26d48903b2456e51cc19296de0"
+    sha256 cellar: :any, arm64_sequoia:     "681b3b703a09efee168e1a541f1c1191ebd9d4767c2720b6e00e564012b7d960"
+    sha256 cellar: :any, arm64_linux:       "9352bdb9cee0fa158745cd36b455f392d06a560ea5fae821dee0eb3fb8187714"
+    sha256 cellar: :any, x86_64_linux:      "e42af2a777c22f9815288dfe45dd58bda4e47a4f54d63fb07a7ba62d45bf5ba2"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # The library contains multiple implementations, from which the most optimal is

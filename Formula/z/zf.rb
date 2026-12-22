@@ -7,14 +7,16 @@ class Zf < Formula
   head "https://github.com/natecraddock/zf.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ff8a4ce0e60319c68384b126224e2a87aa8882e922906b2bc678362ca229c048"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "522ef5f018185a42effd62b867523ef7190d7ef18a829e1cba0fea412f3f7985"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2070eed83a4b05019805cd9e152b7f6534eab01c1b7bbb5f5dfccc4d9d6bbb29"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f8e42df717fe829ca1875c31b94a9b72d45e43b99cffb2cb57f76e75656a177a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f026b84b2c3f6cb6e9e9a76f16fd56979ffe0d37ea43bd97db38db78cc96f90a"
+    manifest_sha256 "92a0380316e2a3dc567f96af41baf31186c9b8d07006b130da3c367cfefbd467"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "42f3d7b7d0f17c4b1875355ac88e7ca578c49363487b550d80bd173d85ab7f7b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ff8a4ce0e60319c68384b126224e2a87aa8882e922906b2bc678362ca229c048"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "522ef5f018185a42effd62b867523ef7190d7ef18a829e1cba0fea412f3f7985"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2070eed83a4b05019805cd9e152b7f6534eab01c1b7bbb5f5dfccc4d9d6bbb29"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f8e42df717fe829ca1875c31b94a9b72d45e43b99cffb2cb57f76e75656a177a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f026b84b2c3f6cb6e9e9a76f16fd56979ffe0d37ea43bd97db38db78cc96f90a"
   end
 
-  depends_on "zig" => :build
+  depends_on "zig@0.16" => :build
 
   deny_network_access!
 

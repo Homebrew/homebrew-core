@@ -1,8 +1,8 @@
 class Lego < Formula
   desc "Let's Encrypt client and ACME library"
   homepage "https://go-acme.github.io/lego/"
-  url "https://github.com/go-acme/lego/archive/refs/tags/v5.4.1.tar.gz"
-  sha256 "71eb5342f42d3b65002a5ef4c0a2f65889eddaf23bc270814b10f22578139e73"
+  url "https://github.com/go-acme/lego/archive/refs/tags/v5.10.3.tar.gz"
+  sha256 "03843879c15b7cf37085da7848889d6d27131a62d71f8fdaa0d026da1236833a"
   license "MIT"
   head "https://github.com/go-acme/lego.git", branch: "main"
 
@@ -12,14 +12,21 @@ class Lego < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5b5710097a8841f0d8ef9b322bb4655a7bfc45e36ff699c58c70e5fdcef3f31c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5b5710097a8841f0d8ef9b322bb4655a7bfc45e36ff699c58c70e5fdcef3f31c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5b5710097a8841f0d8ef9b322bb4655a7bfc45e36ff699c58c70e5fdcef3f31c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bcf58d14274752517fd5666df37277b27001e2dc3b60315211de4ffbd7fbc7c6"
-    sha256 cellar: :any,                 x86_64_linux:  "587d9894a2b3ce423b05643128d75dbbd7e5e49ba7e97cff9b67dd1fd78f4d22"
+    manifest_sha256 "fa1e38c440a42b32a149350cf9a227ad48928883621647e32875b6bae8d7af3e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4dee5146f4fec71b3ec8816ed4f95eba75160bfc05a296890a41aee80e6d1d4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4dee5146f4fec71b3ec8816ed4f95eba75160bfc05a296890a41aee80e6d1d4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4dee5146f4fec71b3ec8816ed4f95eba75160bfc05a296890a41aee80e6d1d4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "987b4d3c54c30bdca66a4f1f3fd48540ac83ee6eb8077a7204f005841569c648"
+    sha256 cellar: :any,                 x86_64_linux:      "0d60ad4b8d2aaa1cb6c066325af1aed75b6c629b3a8aeffdc54355d0dffac235"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
@@ -29,10 +36,18 @@ class Lego < Formula
     output = shell_output("#{bin}/lego run -a --email test@brew.sh --dns digitalocean -d brew.test 2>&1", 1)
     assert_match "some credentials information are missing: DO_AUTH_TOKEN", output
 
-    output = shell_output(
-      "DO_AUTH_TOKEN=xx #{bin}/lego run -a --email test@brew.sh --dns digitalocean -d brew.test 2>&1", 1
-    )
-    assert_match "No account exists with the provided key", output
+    (testpath/".lego.yml").write <<~YAML
+      challenges:
+        dns:
+          dns:
+            provider: digitalocean
+      certificates:
+        brew:
+          challenge: dns
+          domains:
+            - brew.test
+    YAML
+    assert_match "The configuration file is valid", shell_output("#{bin}/lego validate 2>&1")
 
     assert_match version.to_s, shell_output("#{bin}/lego -v")
   end

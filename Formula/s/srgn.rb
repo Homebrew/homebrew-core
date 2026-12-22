@@ -1,26 +1,32 @@
 class Srgn < Formula
   desc "Code surgeon for precise text and code transplantation"
   homepage "https://github.com/alexpovel/srgn"
-  url "https://github.com/alexpovel/srgn/archive/refs/tags/srgn-v0.14.2.tar.gz"
-  sha256 "2f39cbb6e86e3bfe0a01d7727b6d287a2c2399a9ceeda7ee2f47e7c00503b194"
+  url "https://github.com/alexpovel/srgn/archive/refs/tags/srgn-v0.14.4.tar.gz"
+  sha256 "ea870ebff82a994271cba5d044e664095c9c8810178864e6938eb7aaf643b495"
   license "MIT"
   head "https://github.com/alexpovel/srgn.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f5107accdec90fde7867d0221c94e00f7fca9fa241dcd2a81dcfcd7524a4e57"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "193685484025a92debef55ac8d25d9d39733fe15ca3d83a50de43961dd9c220b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f2ee1a107c6cc81d82a822bad3e25ae902fe5e162e84ad97d1e6297695609450"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d683f84a05fad0c898297cf994169d84597a1008198e6123467a43e6e65fceae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bd17abab9141b6d7e6c616f8391794bce236dafda6c61dfbaf3d19ae831ed737"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "97ee55a9233b7d6fac1e1c5ad81d17d3d311ed86f9da3fc93967b1ae02c81e68"
+    manifest_sha256 "62fd5f4343e5d214808b8831346b472acbea07efe3be7326c0b21b17022848a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df75c95e31fbc290501640f06e2d464dbd5b89cb393b2fc745e0be60023ebe1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d2ddab5db938acd5b2ec33e4e6c57b0798dca3ce13c15c04ece36a7a6c321fff"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c64e9f6b8b0763c4d21d87c889c7131c37b6e114b00e5d207f0ef754d53787a"
+    sha256 cellar: :any,                 arm64_linux:       "edee2221e81ad033f8c67f571e0fce9a1c483af11004460a39336cc8420e70f8"
+    sha256 cellar: :any,                 x86_64_linux:      "4f28e5ae32d13e4fca9dacb3705f10beb1eb71f40fed7590b3e2bfa22e93d245"
   end
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
 
-    generate_completions_from_executable(bin/"srgn", "--completions")
+    generate_completions_from_executable(bin/"srgn", shell_parameter_format: "--completions=")
   end
 
   test do

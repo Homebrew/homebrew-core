@@ -4,11 +4,14 @@ class Yadm < Formula
   url "https://github.com/yadm-dev/yadm/archive/refs/tags/3.5.0.tar.gz"
   sha256 "2a15ed91238dd2f15db9905eb56702272c079ad9c37c505dfee69c6b5e9054b6"
   license "GPL-3.0-or-later"
-  head "https://github.com/yadm-dev/yadm.git", branch: "master"
+  head "https://github.com/yadm-dev/yadm.git", branch: "develop"
 
   bottle do
+    manifest_sha256 "8a28ee9d989cb3a06d77e7754e4e6295ca150e225e0e84b28cee851854435d0b"
     sha256 cellar: :any_skip_relocation, all: "323e01bb5b2d4578628cf24afdd1446f6b858927b62cc461da626339f5c053f0"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"

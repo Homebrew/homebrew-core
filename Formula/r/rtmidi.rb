@@ -1,19 +1,19 @@
 class Rtmidi < Formula
   desc "API for realtime MIDI input/output"
   homepage "https://github.com/thestk/rtmidi"
-  url "https://github.com/thestk/rtmidi/archive/refs/tags/6.0.0.tar.gz"
-  sha256 "ef7bcda27fee6936b651c29ebe9544c74959d0b1583b716ce80a1c6fea7617f0"
+  url "https://github.com/thestk/rtmidi/archive/refs/tags/6.1.0.tar.gz"
+  sha256 "809ce56bfa67b80afcfa566927ce242a60b6f4c1bacc7e89486fbcf5624c5721"
   license "MIT"
-  revision 1
+  compatibility_version 1
   head "https://github.com/thestk/rtmidi.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ceed684241bc1687094e6052effca2bd7790d7dcf6e50b34ad65dbcbcdd92bda"
-    sha256 cellar: :any, arm64_sequoia: "4d1335014ddd04394a77ea4a9b708c7d9ac5fc6b1f1f0f5007f24e2520c5badd"
-    sha256 cellar: :any, arm64_sonoma:  "8ec6008f1f9002017e8f763b500ec1bcbba1261d4412a87c0394bf95c4105709"
-    sha256 cellar: :any, sonoma:        "0b4c9af10733921f5552f95b6fa52125677c4260462f324c523d6aac8f541137"
-    sha256 cellar: :any, arm64_linux:   "88f2b667e7c648e4bdda70ab47b3714c8ecd7bb4a6b4bacfd1758df17dc82db2"
-    sha256 cellar: :any, x86_64_linux:  "efcba96923a670026dd2655f9dc211ece664cc973bc0cfdb50d3360ff5885b82"
+    manifest_sha256 "acb4e6d0ecb7c3f8136a976a7c10380da2ccd9e635267a283e764703ac335dd3"
+    sha256 cellar: :any, arm64_golden_gate: "6dea7bb61e9391f3a3ab65d0cdafcbaf7a4edf521b49bbfaea66aa385cc9c16a"
+    sha256 cellar: :any, arm64_tahoe:       "dfcb4642bc30dc2c458c2f60999ec20ddd344bfc27c9601cb808ef9b02f081c4"
+    sha256 cellar: :any, arm64_sequoia:     "c7cff7e6397c37c658322393b98996ae2795421f8d6cbed6b85b005977cdab75"
+    sha256 cellar: :any, arm64_linux:       "fcb315cdb016204548009ee7b7c5d7bd9f62a568b0dac37075a31093fc20e8f8"
+    sha256 cellar: :any, x86_64_linux:      "bcff5ce9d46166f6dc5528df1dd5344dc3255b559efe2cdb6c7ef54a4ffd8380"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +24,8 @@ class Rtmidi < Formula
     depends_on "jack"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", "-DRTMIDI_BUILD_TESTING=OFF", *std_cmake_args
     system "cmake", "--build", "build"
@@ -33,16 +35,16 @@ class Rtmidi < Formula
   test do
     (testpath/"test.cpp").write <<~CPP
       #include "RtMidi.h"
-      int main(int argc, char **argv, char **env) {
-        RtMidiIn midiin;
-        RtMidiOut midiout;
-        std::cout << "Input ports: " << midiin.getPortCount() << "\\n"
-                  << "Output ports: " << midiout.getPortCount() << "\\n";
+      #include <iostream>
+      #include <vector>
+      int main() {
+        std::vector<RtMidi::Api> apis;
+        RtMidi::getCompiledApi(apis);
+        for (auto api : apis) std::cout << RtMidi::getApiName(api) << "\\n";
       }
     CPP
     system ENV.cxx, "test.cpp", "-o", "test", "-std=c++11", "-I#{include}/rtmidi", "-L#{lib}", "-lrtmidi"
-    # Only run the test on macOS since ALSA initialization errors on Linux CI.
-    # ALSA lib seq_hw.c:466:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
-    system "./test" if OS.mac?
+    # Creating a MIDI client needs a reachable MIDIServer, which headless macOS 27 CI lacks (kMIDINoConnection)
+    assert_match OS.mac? ? "core" : "alsa", shell_output("./test")
   end
 end

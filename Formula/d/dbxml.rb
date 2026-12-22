@@ -8,12 +8,14 @@ class Dbxml < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "3828eca647ae656062c684b2a22643d28cd2f0f1664ec44c960a5f7b20a7d5e6"
-    sha256 cellar: :any,                 arm64_sequoia: "2166cda564eb4f6e94f668bb382754318e67ef46b591e4a6a3739a234876656d"
-    sha256 cellar: :any,                 arm64_sonoma:  "ba173a558212fb40fa962959759c2217185e2827a30fa47ea516e82e449c2f22"
-    sha256 cellar: :any,                 sonoma:        "e40be797484590b2d264134fff52a2f77dd3e8e7f1104bbc312d9618828b9e0f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9a19a0a31bfa89f8b1ae945f05cd44281267114d25d49cc6f0b3f06f6c3f43bc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "afed5853113aeb049c66efecd663697396c9cca6466c67c5b34b7f37981415c6"
+    manifest_sha256 "62f64b728d6bb8b2b49d8df03733f733838718a6b94f07e079faf1a29a6cc055"
+    sha256 cellar: :any,                 arm64_golden_gate: "59d2bcb6cbd7d1c07f81529f0b7adc9f3fdee30a30f3ccf4f0280bfb591a91c4"
+    sha256 cellar: :any,                 arm64_tahoe:       "3828eca647ae656062c684b2a22643d28cd2f0f1664ec44c960a5f7b20a7d5e6"
+    sha256 cellar: :any,                 arm64_sequoia:     "2166cda564eb4f6e94f668bb382754318e67ef46b591e4a6a3739a234876656d"
+    sha256 cellar: :any,                 arm64_sonoma:      "ba173a558212fb40fa962959759c2217185e2827a30fa47ea516e82e449c2f22"
+    sha256 cellar: :any,                 sonoma:            "e40be797484590b2d264134fff52a2f77dd3e8e7f1104bbc312d9618828b9e0f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9a19a0a31bfa89f8b1ae945f05cd44281267114d25d49cc6f0b3f06f6c3f43bc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "afed5853113aeb049c66efecd663697396c9cca6466c67c5b34b7f37981415c6"
   end
 
   deprecate! date: "2026-04-18", because: :unmaintained
@@ -33,8 +35,12 @@ class Dbxml < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     ENV.cxx11
+    # Work around "buffer overflow detected" with Ubuntu gcc default of -D_FORTIFY_SOURCE=3
+    ENV.append_to_cflags "-D_FORTIFY_SOURCE=2" if OS.linux?
 
     inreplace "dbxml/configure" do |s|
       s.gsub! %r{=`ls ("\$with_berkeleydb"/lib)/libdb-\*\.la \| sed -e 's/\.\*db-\\\(\.\*\\\)\.la/},

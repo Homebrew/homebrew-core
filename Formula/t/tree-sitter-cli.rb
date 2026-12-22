@@ -1,9 +1,10 @@
 class TreeSitterCli < Formula
   desc "Parser generator tool"
   homepage "https://tree-sitter.github.io"
-  url "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.27.0.tar.gz"
-  sha256 "d35c96e68736bd9569d2757c3cc71052485f33082c3825f1aed9d0e86013a159"
+  url "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.27.3.tar.gz"
+  sha256 "4aa0c32f52ea3088a26e96caded6c663ff8f10069a0e11011f15f320c0e0e0d7"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/tree-sitter/tree-sitter.git", branch: "master"
 
   livecheck do
@@ -11,11 +12,12 @@ class TreeSitterCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1e4865e90a81586656c0027daef6046757968659c5cebe1f99321ab4e04a021"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "60e4cb5e6ccd6a68e0c0eaddbc6038445cb10b371d3aec47ba258fb3f37617c2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d0e56ea40a11bd7014eeaa98355b36569c6bd7d24ddfd2198f653fdbe73ec15b"
-    sha256 cellar: :any,                 arm64_linux:   "19eb18ac3cf6c11416d2143764efc8c0928ac6e462423ad4578decfbddceacf1"
-    sha256 cellar: :any,                 x86_64_linux:  "88c855f4b54e377a69cb86c457b99716015d0f9e0d4d5b75f01482a37ac747cf"
+    manifest_sha256 "2ca0a56a10f597ac8aa45844048f559af403263615a7328fb023d1db5ccb0874"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4344e9133aec909fa8b67495d42dab694c8d5cf09e3d5146c42e774aadafc6f2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f9e78f0149bb2daa38d82b2ebf1885a2cce45b0286a9b05d629c98f635bbf7f9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c193373d5fe8c711a0e1ccf068d10051eaddf4cbe5c20a8967014cdd5d9b0d1"
+    sha256 cellar: :any,                 arm64_linux:       "5674ee19c46bae82370cab57a8ec0efba2154a68a478a52ce82ffe491ea1178f"
+    sha256 cellar: :any,                 x86_64_linux:      "e5bd60ccb562561e614966756a4b825692548aef00b422212212fcf6e1b4dd98"
   end
 
   depends_on "rust" => :build
@@ -26,6 +28,12 @@ class TreeSitterCli < Formula
   link_overwrite "bin/tree-sitter"
   link_overwrite "etc/bash_completion.d/tree-sitter"
   link_overwrite "share/fish/vendor_completions.d/tree-sitter.fish", "share/zsh/site-functions/_tree-sitter"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/cli")

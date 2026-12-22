@@ -1,23 +1,25 @@
 class HelixDb < Formula
   desc "Open-source graph-vector database built from scratch in Rust"
   homepage "https://helix-db.com"
-  url "https://github.com/HelixDB/helix-db/archive/refs/tags/v3.1.1.tar.gz"
-  sha256 "dd1531d7869a0a09437b621fcf40f5306d867fb98e17f6d0fe03862c15707643"
+  url "https://github.com/HelixDB/helix-db/archive/refs/tags/v3.10.1.tar.gz"
+  sha256 "e8e5a73eb4133000196a9dfb8f0d94f610e685d30bf48a62a82cd8e2a34f2d67"
   license "Apache-2.0"
 
   bottle do
-    sha256 arm64_tahoe:   "778a853ebabcd4bb6d84fe51dfb781deeb456eed7ad3422a74997909fdb38688"
-    sha256 arm64_sequoia: "1b60ef58db787ce17287841f8640bd0dc05f201ce3b123974ef9974cb580afe2"
-    sha256 arm64_sonoma:  "ca4e5f918dd595ab0ec44f6a5713c68a62a122156fbc5309216196aba532e8d6"
-    sha256 sonoma:        "2ed109911f2461e87d030dbcd7c8df78eef6bd624ea08d240e4bebc1b3993f4c"
-    sha256 arm64_linux:   "d2c4a17a05be0ec0b1b35ecb370349ebe59aea9ede6fc047a04231baea2c2d25"
-    sha256 x86_64_linux:  "020289b4becefda52ea77e985bca6946f6114da7247c6a4ad6c204ff190be597"
+    manifest_sha256 "c3b0575e1200af01d94628e0c09933401c1894479cc7a87a730fe3a28a132336"
+    sha256 arm64_golden_gate: "5a52abe74f158ebe3bdcc1f890626b45493d2f1d82bb161a0a343d1e49fd42c9"
+    sha256 arm64_tahoe:       "a05da0531aed09fe3c73e81d0b0035c2b6cd967b5f3c845a177bd4a7839b4840"
+    sha256 arm64_sequoia:     "be1a6f13910e68325e04d5a371326b983f4d8f438eb2501695c690488bc038ff"
+    sha256 arm64_linux:       "03f08719757e24b92e4902b72ad4b45fe2f9fd4bc31c5b8f8f0d08b70a4e9ef2"
+    sha256 x86_64_linux:      "377ebebeb738779851ddf8d6dea1e4957c22791c230225e2de46f413ebf98b29"
   end
 
   depends_on "rust"
 
-  on_linux do
-    depends_on "openssl@3"
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -26,11 +28,11 @@ class HelixDb < Formula
 
   test do
     project = testpath.to_s.split("/").last
-    assert_match "Initialized '#{project}' successfully", shell_output("#{bin}/helix init")
+    assert_match "Initialized #{project}", shell_output("#{bin}/helix init 2>&1")
 
     assert_path_exists testpath/"helix.toml"
 
-    assert_match "Added 'test' successfully", shell_output("#{bin}/helix add local --name test 2>&1")
+    assert_match "Added test", shell_output("#{bin}/helix add local --name test 2>&1")
     assert_match "already exists in helix.toml", shell_output("#{bin}/helix add local --name test 2>&1", 1)
 
     assert_match "helix.toml already exists in #{testpath}", shell_output("#{bin}/helix init 2>&1", 1)

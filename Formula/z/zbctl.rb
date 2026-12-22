@@ -1,19 +1,18 @@
 class Zbctl < Formula
   desc "Zeebe CLI client"
-  homepage "https://docs.camunda.io/docs/apis-tools/community-clients/cli-client/"
-  url "https://github.com/camunda-community-hub/zeebe-client-go/archive/refs/tags/v8.6.0.tar.gz"
-  sha256 "849c3f951b923dfa2bd34443d47bc06b705cb8faa10d2be5e0d411c238dc1f72"
+  homepage "https://github.com/camunda-community-hub/zeebe-client-go"
+  url "https://github.com/camunda-community-hub/zeebe-client-go/archive/refs/tags/v8.7.1.tar.gz"
+  sha256 "42fc26f985d91c9004ab6cf5a92940789ab0dd9516e7949a4097f1479194e73b"
   license "Apache-2.0"
   head "https://github.com/camunda-community-hub/zeebe-client-go.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2c50d697a9616e92dd206e8cd4b017bdd5ff84f2fbf80ce1fd211038d28f8275"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2c50d697a9616e92dd206e8cd4b017bdd5ff84f2fbf80ce1fd211038d28f8275"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2c50d697a9616e92dd206e8cd4b017bdd5ff84f2fbf80ce1fd211038d28f8275"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b4abef43622eccd366d814af4390ecc1f9f8d76290b093d5a1a9f499e9c69dc3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "66d06b626726ebff2314359c8de8d86ba882340de931cae4a3af33cb65a6ca96"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8cf35096a17baca1d4c05d682b73f2c6974c2740b37610220054b35fad034d3a"
+    manifest_sha256 "1c2ec360b8a0abadd5d61b57b717290efe3c1af84f3a3b4fa5eb11df58f6616c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf98b21e9840d8a849536040cadb75f4971d1848e0ef46c8f59f326a77219dd6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf98b21e9840d8a849536040cadb75f4971d1848e0ef46c8f59f326a77219dd6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf98b21e9840d8a849536040cadb75f4971d1848e0ef46c8f59f326a77219dd6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "56d019b025a5ed475bb084e66b29d271101b7e40d52d2a4ddd2970278de6608d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f6f592caac9128160ecb2268c4f0c3919931b211ec5a604ce02bbf5e5aacd036"
   end
 
   depends_on "go" => :build

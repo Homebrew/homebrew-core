@@ -1,8 +1,8 @@
 class Pcre2 < Formula
   desc "Perl compatible regular expressions library with a new API"
   homepage "https://www.pcre.org/"
-  url "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.48/pcre2-10.48.tar.bz2"
-  sha256 "b6c68fdf6f3ac31388b50aa89ff0fc49c00c987c16e7b5146491d12003f2c8ed"
+  url "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2"
+  sha256 "7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,11 +12,12 @@ class Pcre2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "46681bd5769d4c0ab2aec568ff400ea00a69e9e5e05dc32b360bcf113b0af278"
-    sha256 cellar: :any, arm64_sequoia: "a24eb46d4ae083117c3ab683d631b6f510979bda74ee1e82a307e8ebe259904e"
-    sha256 cellar: :any, arm64_sonoma:  "eb8e1a4b93f9bbd228ac41336fa83085de6a1ab47593c8326d2e3544736fac88"
-    sha256 cellar: :any, arm64_linux:   "e3802b431ae9387433cf2abad3600b7fd9e4fa7688d9069f6e806b14fb03437a"
-    sha256 cellar: :any, x86_64_linux:  "73de8eb8fc25969a27d3b204c07034760da8de01524794706a6d874a62bca575"
+    manifest_sha256 "4c9a09d4b4c3b4cd9fbb559e9083bb4f8e1967d2693fe2fc52e65b461805fadf"
+    sha256 cellar: :any, arm64_golden_gate: "9312e2ba8fe0fd4aeb7839d656bc3abb147839fd766ea4ab14040daee9adb40d"
+    sha256 cellar: :any, arm64_tahoe:       "502f474e64361a467974dfed30cb604170c147eb13be8e046412a7a0bdb18be4"
+    sha256 cellar: :any, arm64_sequoia:     "5b3afb3d71d965685599d42dbebd99fdef88dcbd21a016589bbdb1bbfec9e6d0"
+    sha256 cellar: :any, arm64_linux:       "868bd5743d6797134fa9a8c198b0199059941b2d57598dafa8476f0fd57bafc0"
+    sha256 cellar: :any, x86_64_linux:      "a26d1d92d5bd50f49343637b5f81468b596f83d211928cf4be99fc5c4a919f5c"
   end
 
   head do
@@ -54,6 +55,6 @@ class Pcre2 < Formula
   end
 
   test do
-    system bin/"pcre2grep", "regular expression", prefix/"README"
+    system bin/"pcre2grep", "regular expression", prefix/"README.md"
   end
 end

@@ -1,21 +1,27 @@
 class Kool < Formula
   desc "Web apps development with containers made easy"
   homepage "https://kool.dev"
-  url "https://github.com/kool-dev/kool/archive/refs/tags/3.6.0.tar.gz"
-  sha256 "6fec7ef41259b69da8700ed4bb53ea4cf71ecb46634a64f42dc25ec4439dc126"
+  url "https://github.com/kool-dev/kool/archive/refs/tags/3.12.0.tar.gz"
+  sha256 "8947120f6efb84becf8463713ddaf24f17faa6f1def11c40a8f463e830d0c13a"
   license "MIT"
   head "https://github.com/kool-dev/kool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d91f2e9d8b46f95ee9782233b7e182434a5ac77cc84d21c8fc2d97dcdcf4f703"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d91f2e9d8b46f95ee9782233b7e182434a5ac77cc84d21c8fc2d97dcdcf4f703"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d91f2e9d8b46f95ee9782233b7e182434a5ac77cc84d21c8fc2d97dcdcf4f703"
-    sha256 cellar: :any_skip_relocation, sonoma:        "31a23b93af595df38fa5e8b4da05f08cb28cd65fc45eb5258bd3586bfa867779"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "449f0b84102e6b11f9a8a6b51f0e89e75ab0d96e9b2f92c2f48ef927f1290a59"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "31693d6c71d67b9200013d12128632e0fd07550487bb427f4f6889b06416a6d1"
+    manifest_sha256 "a81b71d3188d4cf716dc18aa9c4ea67b4d6fcd3e30ee7afd0857c23d11d9edb8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3aaa191118a950c01ebb58a0c26526076eaf077354b29fdf2224538a0a92aa29"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3aaa191118a950c01ebb58a0c26526076eaf077354b29fdf2224538a0a92aa29"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3aaa191118a950c01ebb58a0c26526076eaf077354b29fdf2224538a0a92aa29"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "572b00a6f20d0063e9df5a4f7881cc7cc7e2e4abac681bd1b9b549c49508044b"
+    sha256 cellar: :any,                 x86_64_linux:      "42603823587f447320d0eec0a05d51e07dd1c4079183fe991fe803cfb0a345f5"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X kool-dev/kool/commands.version=#{version}")

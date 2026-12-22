@@ -1,8 +1,8 @@
 class Azcopy < Formula
   desc "Azure Storage data transfer utility"
   homepage "https://github.com/Azure/azure-storage-azcopy"
-  url "https://github.com/Azure/azure-storage-azcopy/archive/refs/tags/v10.32.8.tar.gz"
-  sha256 "07b362e171e193993b1d0384215e7bef34bc7dadaf681ba4ef5e8a1154bd1556"
+  url "https://github.com/Azure/azure-storage-azcopy/archive/refs/tags/v10.34.4.tar.gz"
+  sha256 "cc221974d3ab378dd1a62e690928e581dff61d630bd9a5fd4c80f8a91b378de4"
   license "MIT"
   head "https://github.com/Azure/azure-storage-azcopy.git", branch: "main"
 
@@ -12,14 +12,21 @@ class Azcopy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1d88718cd51d49313d2e1867819c253282a68594f7f0708fbf404f59ca5969ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b7b81451f3328783151378fe97159bbee04717c653da8d23b6bd869481b1a9af"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0d2480525cdc8949a3a0288f85cd78212381de2a32a162d6a653240d5835cf72"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "be9b3b856ee69fdfc3ecd50ad7b139f11539a93637133379c90d3425bbe9f7be"
-    sha256 cellar: :any,                 x86_64_linux:  "94383b205e506bf43854130703b797faa85b73cc8fab1e1640fa47f3cd7b5f00"
+    manifest_sha256 "3aad3a1f885512cc50eb727bb73f739e70690225133eecf111829b31baa80723"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0489faa8d79eb3200eecdf0de164cd8587315ab0d0e051f8c617fde58777d900"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cdf3b0af8d55ef263ec1b7ee8c165526f90a829efd01647cdc9c4f071e131719"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e73e633d8468c14fe7d23711aca0a9e6ab8c3c088e3dc128c1303f8a9c8c025d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cba477c861279610ea7e265418488d38010916c753e5148908d557272f4f15c0"
+    sha256 cellar: :any,                 x86_64_linux:      "54178f1a7560366a34eb3e944125454e552319821849a5237204dac93e858680"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

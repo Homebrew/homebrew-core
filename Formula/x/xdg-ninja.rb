@@ -8,12 +8,15 @@ class XdgNinja < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "ed3914afcef074e32b0de6579af649a2e17f699d69d609052aa97c26c4dd2277"
     sha256 cellar: :any_skip_relocation, all: "1fe099d79ef105b5a0272c820ccc1c774807c554c3e5e3bf180205afa50703ec"
   end
 
   depends_on "glow"
 
   uses_from_macos "jq", since: :sequoia
+
+  deny_network_access!
 
   def install
     pkgshare.install "programs/"
@@ -26,6 +29,13 @@ class XdgNinja < Formula
   end
 
   test do
-    system bin/"xdg-ninja"
+    # Use clean HOME so brew changes to test environment doesn't cause test failures
+    mkdir "test" do
+      with_env(HOME: Pathname.pwd) do
+        system bin/"xdg-ninja"
+        touch ".zshrc"
+        assert_match 'export ZDOTDIR="$HOME"/.config/zsh', shell_output(bin/"xdg-ninja", 1)
+      end
+    end
   end
 end

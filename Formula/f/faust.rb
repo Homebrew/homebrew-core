@@ -1,10 +1,10 @@
 class Faust < Formula
   desc "Functional programming language for real time signal processing"
   homepage "https://faust.grame.fr"
-  url "https://github.com/grame-cncm/faust/releases/download/2.85.9/faust-2.85.9.tar.gz"
-  sha256 "0cd00968f81357b78df64c25aad12ec94bd4b75bd489ca0449fe7f7b1ad0efe1"
+  url "https://github.com/grame-cncm/faust/releases/download/2.95.5/faust-2.95.5.tar.gz"
+  sha256 "0ae56172af8b44199b7cecf4ac96fc613a6ead69b8e244bd524464e5e4a1b98e"
   license "GPL-2.0-or-later"
-  revision 1
+  compatibility_version 1
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
   # labeled as "pre-release" on GitHub before the version is released, so it's
@@ -15,19 +15,21 @@ class Faust < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "583df2489e564948010f63e7db96c3946620b6574d9ea6f55c180cd1de0e3609"
-    sha256 cellar: :any, arm64_sequoia: "a91455ad39ceab4f8c3f9bb0f82850544b68bef53dbc8b8023f96a3424a5c25d"
-    sha256 cellar: :any, arm64_sonoma:  "31c47744240b27588a6f08f34910d8a50d1a2d06e6284905d88c311f3a09bbf5"
-    sha256               sonoma:        "45ef79ea86ca9938652bcf5f7f743c64765d1f3c8d6481538b94feb1bbd542c5"
-    sha256 cellar: :any, arm64_linux:   "88b69a7855ffced9d18c3e2b8724d55e0fa17c9a3c9a28f6ffa05b6d4fbb2180"
-    sha256 cellar: :any, x86_64_linux:  "50b0845bc291fd3fca26b1c00d5e0096cb194a8a13619081c5753a0e84a6809d"
+    manifest_sha256 "cc774f156d6f7b4993073256599b6bbf3d6dce146add06565fd197a0605bb80e"
+    sha256 cellar: :any, arm64_golden_gate: "0863ecdaa08a11bd7286a62f913fe1dcc47e33d5e846d2b105ebd49f6b0125e1"
+    sha256 cellar: :any, arm64_tahoe:       "a0befc56331d9b0d51cd44d09bf910102c615d12b3ccbe84365d6090051100dc"
+    sha256 cellar: :any, arm64_sequoia:     "19c09b5e36c8398cfddacd76e991905285d5e2e45612612aa5a6626abf0fa963"
+    sha256 cellar: :any, arm64_linux:       "617bee87e13485f93ca0f6d8ac4c4e638feccab50f822b3589e5223cc1b7cafb"
+    sha256 cellar: :any, x86_64_linux:      "822f2c381070f27278c469a3ef389a1750c95b5c8083ffc98e081ad11d713d8e"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libmicrohttpd"
   depends_on "libsndfile"
-  depends_on "llvm@22"
+  depends_on "llvm"
+
+  deny_network_access!
 
   def install
     # `brew linkage` doesn't like the pre-built Android libsndfile.so for faust2android.

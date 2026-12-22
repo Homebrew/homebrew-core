@@ -1,21 +1,27 @@
 class Fuc < Formula
   desc "Modern, performance focused unix commands"
   homepage "https://github.com/supercilex/fuc"
-  url "https://github.com/supercilex/fuc/archive/refs/tags/3.2.0.tar.gz"
-  sha256 "2f9f3572e7a956015593ec7e5f8225f704601404bac7d1e471e1d67632cbf074"
+  url "https://github.com/supercilex/fuc/archive/refs/tags/3.3.0.tar.gz"
+  sha256 "1eeb1d9098bd1b493054d9683873712de5555b509025bcba0dd2598918a9655d"
   license "Apache-2.0"
   head "https://github.com/supercilex/fuc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "233689ca282c04d10b6110abb317240f458dfb7d52f55a3e479fefc7a950505e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ec876dd9f75bd22e4195cf5a7814103c272217d1ce75ae567728bcbf6fda4bbb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5954bb9c04258d9115a63d1be7a7924428aec2f5177ce1219080b216599cdf80"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fd510b9bf56bb0553a5295dc4966dcaf43dd0397d610b4195179052544aa513b"
-    sha256 cellar: :any,                 arm64_linux:   "78270c2365ffb15103240718c3ce4e36bb80c464f898d8e479668f98ef45f892"
-    sha256 cellar: :any,                 x86_64_linux:  "40ac06437dcda2e1b1ce57ad2ec77373435cefb895f013874254c8993a7e4919"
+    manifest_sha256 "ce608d17e2e3449bbd9e8f0e16b02ea7c36dc14dcd16623c46c34f73b9ccff0a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0998f416beecf272dba3eca5bc48ba2e725632b0053ae5e876c34336ff64b9fa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf5456771dc80d754f201ecabef7223263cc6338a4af4dc282896c278fc12969"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a7851ca0ce1916313eaff984504fc482040a18cea39422ec371083d4236fc998"
+    sha256 cellar: :any,                 arm64_linux:       "090a1f7928a8a0295d8450bab5d0feddd915f2c50cffe8b75032301a98edf3c3"
+    sha256 cellar: :any,                 x86_64_linux:      "602e1dc349c904f66ef75a29ef56cbdfe1d65c2087d9e380e9574dac328e4bc2"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "cpz")

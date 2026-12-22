@@ -1,17 +1,18 @@
 class ProtocGenGrpcJava < Formula
   desc "Protoc plugin for gRPC Java"
   homepage "https://grpc.io/docs/languages/java/"
-  url "https://github.com/grpc/grpc-java/archive/refs/tags/v1.84.0.tar.gz"
-  sha256 "4ac03e3244da9565f13f62a24e87f57ee13baa7657033db35ea086e16fc32869"
+  url "https://github.com/grpc/grpc-java/archive/refs/tags/v1.86.0.tar.gz"
+  sha256 "6bf087bf5bb0dd616d66e8af34b400478d7e770688e0476fee2210d8fda4dc23"
   license "Apache-2.0"
   revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c78946f57be9177d00d9662b29445ba0f5bd336016023007f930a675de9f2b40"
-    sha256 cellar: :any, arm64_sequoia: "79c643fd1ada27f9a9ab963594c2efe079c8402d110e610b7a5649fcb7e8ac3e"
-    sha256 cellar: :any, arm64_sonoma:  "d1f9b4acf35b5bfdb013fb94209c4bf2cbd2bac856592f9e27e857dc98a66e9e"
-    sha256 cellar: :any, arm64_linux:   "21028e5f939de70b369d7f74b43af955e0942a1b1ddb0ffc629922d3b5e977ee"
-    sha256 cellar: :any, x86_64_linux:  "d13733a10af0165e2880252ac9883a62791288d82ec2bc753ed6141d8b618194"
+    manifest_sha256 "5d8bcb615958265b53653b519ac6ce727929cbfca40664592e587d4c421b880f"
+    sha256 cellar: :any, arm64_golden_gate: "b640b0dc2bedfbb89e505761d8a679636237f713a4a5e82f9e954218fa213d74"
+    sha256 cellar: :any, arm64_tahoe:       "59cf8ebdb08aa931ef43755bd851f090ff39a524ef370b52df91dae0786511dc"
+    sha256 cellar: :any, arm64_sequoia:     "16ea45f3b1808bd0cc9f03da9a89f94bb4f6742dbd3e139234a1de87c509796d"
+    sha256 cellar: :any, arm64_linux:       "255181a0cd41ab1c62ca15b1e0885892dce064518706cb1a39df534321677233"
+    sha256 cellar: :any, x86_64_linux:      "3ba59221dea775e21238a707f87d481ea9187cfd62b992de7dfd2ca510050d2b"
   end
 
   depends_on "gradle@8" => :build
@@ -19,6 +20,9 @@ class ProtocGenGrpcJava < Formula
   depends_on "pkgconf" => :build
   depends_on "abseil"
   depends_on "protobuf"
+
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! :build
 
   def install
     # Workaround for newer Protobuf to link to Abseil libraries
@@ -46,7 +50,7 @@ class ProtocGenGrpcJava < Formula
   end
 
   test do
-    system Formula["protobuf"].bin/"protoc", "--grpc-java_out=.", "--proto_path=#{pkgshare}", "helloworld.proto"
+    system formula_opt_bin("protobuf")/"protoc", "--grpc-java_out=.", "--proto_path=#{pkgshare}", "helloworld.proto"
     output_file = testpath/"io/grpc/examples/helloworld/GreeterGrpc.java"
     assert_path_exists output_file
     assert_match "public io.grpc.examples.helloworld.HelloReply sayHello(", output_file.read

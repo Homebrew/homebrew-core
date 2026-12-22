@@ -1,9 +1,10 @@
 class Librdkafka < Formula
   desc "Apache Kafka C/C++ library"
   homepage "https://github.com/confluentinc/librdkafka"
-  url "https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.15.0.tar.gz"
-  sha256 "259015220cdca708afe838b5aa79ebf1a5fb710fb4179cf918d390aed85d5dbc"
+  url "https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.16.0.tar.gz"
+  sha256 "e6b61de61d3282879a88e4ee3d9f634a8b05bf78a9198dfc25c4820c0c9ed231"
   license "BSD-2-Clause"
+  revision 1
   compatibility_version 1
   head "https://github.com/confluentinc/librdkafka.git", branch: "master"
 
@@ -13,18 +14,18 @@ class Librdkafka < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9958141ffa7f7719590d7cd9a8cddf04e26df07190f6ed6dd8002b656fb2cdac"
-    sha256 cellar: :any, arm64_sequoia: "dac88b03054e299b1cfdd7f9385c2ebf1f2f8977f1a881929af8e66514347256"
-    sha256 cellar: :any, arm64_sonoma:  "0e5ae213f72d187a328b2f96d1071e94cb041f5679a6692c947c8fd16cac0bb7"
-    sha256 cellar: :any, sonoma:        "3a64d05ec9c2f8a96d1dab18bb70a560319063b8fce6579f08d268ea251c071b"
-    sha256 cellar: :any, arm64_linux:   "8b2af8fd4cecc48355fd6f08e5829ae7a346cb3eae7a00e608096dcea96a66a7"
-    sha256 cellar: :any, x86_64_linux:  "bbbd46aab8045526b53dfc0b4d272b1dce6f7f51beada19bdc950791f8804256"
+    manifest_sha256 "6d7560d7720c37f7c2958f1a7e4fd7797dba22db80c40798bb895e00aa94691b"
+    sha256 cellar: :any, arm64_golden_gate: "65f514461395d96e732205fb23a549dd030c264f1f55de9eedbf1ed7b24d4259"
+    sha256 cellar: :any, arm64_tahoe:       "6158cd4b04a7034da5543eca3004eb64610f4094c7a9ffcc74ce561e40b7b739"
+    sha256 cellar: :any, arm64_sequoia:     "40adcbed915d53f85e575aceb2e43f2723835a5706de6bed51f068c930486cfc"
+    sha256 cellar: :any, arm64_linux:       "06943c2cd73806fac8c4b57df8edbcd6294d9debda5418f69e3e86b0e987455c"
+    sha256 cellar: :any, x86_64_linux:      "24514b2b9fe83f99a0f6ab052c0c0ecc3c47b65a6c9c0d5fc3268b695f7f3504"
   end
 
   depends_on "pkgconf" => :build
   depends_on "lz4"
   depends_on "lzlib"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "zstd"
 
   uses_from_macos "python" => :build
@@ -34,6 +35,8 @@ class Librdkafka < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}"

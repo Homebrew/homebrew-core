@@ -5,16 +5,16 @@ class Ncmpcpp < Formula
   url "https://github.com/ncmpcpp/ncmpcpp/archive/refs/tags/0.10.1.tar.gz"
   sha256 "ddc89da86595d272282ae8726cc7913867b9517eec6e765e66e6da860b58e2f9"
   license "GPL-2.0-or-later"
-  revision 8
+  revision 9
   head "https://github.com/ncmpcpp/ncmpcpp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "2e70df09ef0392be678b106644b84817842e5f7662929a69d091f1e23f002f5b"
-    sha256 cellar: :any, arm64_sequoia: "d441950bc1e0da43d6a59a080d4ec899c3ee3241420b20627d7f469c0d357ae8"
-    sha256 cellar: :any, arm64_sonoma:  "1aa131d853f48e829a66dbc8008fc2013af1f763da4712791ad611fd4cf4ac24"
-    sha256 cellar: :any, sonoma:        "860160a2247e6c23fd944d93088ab8aa6101de5bbd864419cd66311e588c3246"
-    sha256 cellar: :any, arm64_linux:   "295b3a2023ab805b8d62662c4c7deafa80f8e57861c089ab72e414e7e5295f00"
-    sha256 cellar: :any, x86_64_linux:  "1cc1a9db3ce0094c788f17be56d9dcc769d871e5292f62b63fd24ca6ed29ab92"
+    manifest_sha256 "e8e8670ece067b482c643dd9b8668bb35b3dec04b8c2f821f135f6c2e291bb92"
+    sha256 cellar: :any, arm64_golden_gate: "75eec2ab98bd4833d1f6214d12a03f24cfa1fd57da1d3d1b455bddd3d718ef03"
+    sha256 cellar: :any, arm64_tahoe:       "87c0fe37740293ca7628552c644e43abe0bf7ef5caa1ea812f9b70b67fcd2558"
+    sha256 cellar: :any, arm64_sequoia:     "2d2fcafad24da0ef0a1f1f52bb8003465030d5d75a99aa8a747fea859a995917"
+    sha256 cellar: :any, arm64_linux:       "20fc1a29de208f3c6a3ae035210546bf84ebdd0d3a9b673b2edd7f84d0a14e3a"
+    sha256 cellar: :any, x86_64_linux:      "51b1d129653c09f2c65845dc143dc4424588306e62b05ef7791552db552c7cdc"
   end
 
   depends_on "autoconf" => :build
@@ -23,7 +23,7 @@ class Ncmpcpp < Formula
   depends_on "pkgconf" => :build
   depends_on "boost"
   depends_on "fftw"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libmpdclient"
   depends_on "ncurses"
   depends_on "readline"
@@ -39,6 +39,17 @@ class Ncmpcpp < Formula
     resolves "https://github.com/ncmpcpp/ncmpcpp/pull/636",
              "https://github.com/ncmpcpp/ncmpcpp/issues/633"
   end
+
+  # Fix build with libc++ 22
+  patch do
+    url "https://github.com/ncmpcpp/ncmpcpp/commit/7523f11583279a80c1578d29d6c189fa74f4aa64.patch?full_index=1"
+    sha256 "684cd051e7a8a5954d2763c699482fa25b8d5b0b90e2329b02bb9dd48a1e31de"
+    type :unofficial
+    resolves "https://github.com/ncmpcpp/ncmpcpp/pull/665",
+             "https://github.com/ncmpcpp/ncmpcpp/issues/663"
+  end
+
+  deny_network_access!
 
   def install
     ENV.append "LDFLAGS", "-liconv" if OS.mac?

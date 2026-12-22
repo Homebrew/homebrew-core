@@ -1,16 +1,17 @@
 class Anchor < Formula
   desc "Solana Program Framework"
   homepage "https://anchor-lang.com"
-  url "https://github.com/otter-sec/anchor/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "2b08bcb9b0dabb3ca4dfb24cd865f255fc7b5519d0b5c41063b8a8b89e16d58c"
+  url "https://github.com/otter-sec/anchor/archive/refs/tags/v1.2.2.tar.gz"
+  sha256 "2e4dd35104e003ef09890c35b29b45e1bf66f8f214dc749adbcecae9c0e467e2"
   license "Apache-2.0"
 
   bottle do
-    sha256 arm64_tahoe:   "14df7a7e7842f5d04697a6fc03b5165a557a20c2a7a1753b3703499d7c247b4e"
-    sha256 arm64_sequoia: "c7626a179d30f39c07cce1e0d09a22d9ab9082edeaa5710a9a675f1db992ab85"
-    sha256 arm64_sonoma:  "f141564e4868163a823e092bdb1a3ef89090699a8d0b4682c1dfe13767e7c7dd"
-    sha256 arm64_linux:   "4725a7f018759fb80bb11be3eed94ab85124a04098d225f7820a6f9cd53307e9"
-    sha256 x86_64_linux:  "58cc2fdbf9da4037ba125f3a804ce7dbe892b1023b828963186f617b9b0cd911"
+    manifest_sha256 "3db21977a17cee0beaa0be323862d9e27a8a631477db9e1141a9cf7952dd52f4"
+    sha256 arm64_golden_gate: "4f95eea51bf17a81c0d96e7fa277ed22be35f485bd6f4decd4a4c35a4b88e4e8"
+    sha256 arm64_tahoe:       "d73080046f6cfa6f47ebc05dc9f386694647ead7977ded0b228872118c3daeff"
+    sha256 arm64_sequoia:     "4fe59e203357472cf93e8745017c2161282b5116e3804c94d7bfaeb7682d49f8"
+    sha256 arm64_linux:       "3eb818198d3a9234f2d8bfb01135000dedaa8db7505598632e0be0d5240445b5"
+    sha256 x86_64_linux:      "09bb968a6d886515d9cfd5faf7e285ede2bf53cd154bb83f1c67c3993f7ce429"
   end
 
   depends_on "pkgconf" => :build
@@ -20,6 +21,8 @@ class Anchor < Formula
   on_linux do
     depends_on "systemd" # for `libudev`
   end
+
+  allow_network_access! :test
 
   def anchor_workspace_toml
     <<~TOML
@@ -31,11 +34,15 @@ class Anchor < Formula
     TOML
   end
 
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     # FIXME: "Unknown attribute kind (102) (Producer: 'LLVM21.1.8' Reader: 'LLVM APPLE_1_1600.0.26.6_0')"
     inreplace "Cargo.toml", "lto = true", "lto = false"
 
-    system "cargo", "install", "--no-default-features", *std_cargo_args(path: "cli")
+    system "cargo", "install", "--no-default-features", *std_cargo_args(path: "cli", features: "solana-v4")
 
     # TEMPORARY: anchor searches parents for `Anchor.toml` and the Linux sandbox denies listing `/`
     (buildpath/"Anchor.toml").write anchor_workspace_toml
@@ -43,7 +50,7 @@ class Anchor < Formula
   end
 
   test do
-    assert_match "anchor-cli #{version}", shell_output("#{bin}/anchor --version")
+    assert_match version.to_s, shell_output("#{bin}/anchor --version")
 
     (testpath/"Anchor.toml").write anchor_workspace_toml
     (testpath/"Cargo.toml").write <<~TOML

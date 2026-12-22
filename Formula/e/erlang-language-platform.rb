@@ -3,42 +3,46 @@ class ErlangLanguagePlatform < Formula
   homepage "https://whatsapp.github.io/erlang-language-platform/"
   # We require the submodules, so we fetch via git
   url "https://github.com/WhatsApp/erlang-language-platform.git",
-      tag:      "2026-08-10",
-      revision: "81ddb608598ff652a44a362f7a65cf2516bf6d1e"
+      tag:      "2026-12-14",
+      revision: "69426e4913240e0a5d473d09ff4d40122816845a"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/WhatsApp/erlang-language-platform.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9ad391d900393c25caf48f2e470dc335f5108cd845a45efdf8f57d367e87ea4b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "20574935d89a229c0197046b9b02e4c7769dee68c6d138319a07d21c287144d7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5402341a7bcdde555e295f4f64c99f346a74b63f83bb7f3654e028e2e97c5f3f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "26bc1cbb9f6d29613e99c898512f0553b961ac58bc3c6c93ffb93ca4cdadd11c"
-    sha256 cellar: :any,                 arm64_linux:   "05ad6aa17d87cca92348616e11462d600506a3d5d35ecf037b4bf567f2ba08eb"
-    sha256 cellar: :any,                 x86_64_linux:  "b56acf483def3caa12fa96f3c0f973ee79d32b1ca5635445d79859edc86284dd"
+    rebuild 1
+    manifest_sha256 "a39e35086ae91d35085b236b280f6e76c664a4a12e849e82a300611b30d87d8a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0a03308f9c0e53b17474ee3ab7f40c6488f7645430b64cb6e4b27da579c2a32"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f0c4422cbb1e9faf76e983b64590fa0e0155f0697928e965a67982532b447e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1c8808670db65ad1ae8b877f79ad74d7abf8fb27c323b67d182524d540535f1"
+    sha256 cellar: :any,                 arm64_linux:       "29e862998ce1a962554268ef032c2d0fd9fd0bab6203a5cd986b1513ac6746ec"
+    sha256 cellar: :any,                 x86_64_linux:      "c99d639e1166b04848a1d6075be52264c9b2cbef59cd6ac82fbf999576f87bee"
   end
 
   depends_on "rust" => :build
   depends_on "sbt" => :build
-  depends_on "scala" => :build
   depends_on "erlang"
   depends_on "openjdk"
   depends_on "rebar3"
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Build eqwalizer and copy the relevant artifacts to the buildpath
     cd "eqwalizer/eqwalizer" do
+      # TODO: See if possible to prefetch dependencies and run build offline
+      # https://github.com/sbt/sbt/wiki/User-Stories:--Offline-mode-and-Dependency-Locking
       system "sbt", "assembly"
       cp Dir["target/scala-*/eqwalizer.jar"].first, buildpath/"eqwalizer.jar"
     end
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
     # Build ELP, using the generated artifacts
     ENV["ELP_EQWALIZER_PATH"] = buildpath/"eqwalizer.jar"
     ENV["EQWALIZER_DIR"] = "eqwalizer/eqwalizer_support"
-    # The manifest is a workspace manifest, there's nothing "installable"
-    build_args = ["build", "--release"]
-    system "cargo", *build_args, *std_cargo_args.reject { |arg| arg["--root"] || arg["--path"] }
-    bin.install "target/release/elp"
+    system "cargo", "install", *std_cargo_args(path: "crates/elp")
     generate_completions_from_executable(bin/"elp", "generate-completions")
-    bin.env_script_all_files libexec, PATH: "#{formula_opt_bin("erlang")}:${PATH}"
   end
 
   test do

@@ -12,12 +12,14 @@ class Tintin < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "1b32873045afd7f28de23d1f2e7bb8cf6d2443b5be875a075e9788f338f941b0"
-    sha256 cellar: :any,                 arm64_sequoia: "a7173fdb565b12114bf44ab36fab43de5d51d1fa31210463fb4dd895d880b87b"
-    sha256 cellar: :any,                 arm64_sonoma:  "29429cbfdd5bfa3b8e05c7d047d1be43eab5b206cddd3d15e9075f3f82c1674d"
-    sha256 cellar: :any,                 sonoma:        "ed898b18d439132d6275d38e94a2f4dacc7d71de933bfe637562782e32e06def"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f935a18a99c16d1f8f9544970620f0e06877c933f5ca081b7dd30d4eedf3de29"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "09c43f08ffc98738dff09bbec41da931652f2ab68f932c6ac74f5271313bc170"
+    manifest_sha256 "441aa660a01943c72eb231555fcad1c7e52b1c9b8aa7aec846108247d4e9a322"
+    sha256 cellar: :any,                 arm64_golden_gate: "737466d2ec0e880abdd86c4ad89c29ee3f4d4eedc83d1788714115d2f1c0b283"
+    sha256 cellar: :any,                 arm64_tahoe:       "1b32873045afd7f28de23d1f2e7bb8cf6d2443b5be875a075e9788f338f941b0"
+    sha256 cellar: :any,                 arm64_sequoia:     "a7173fdb565b12114bf44ab36fab43de5d51d1fa31210463fb4dd895d880b87b"
+    sha256 cellar: :any,                 arm64_sonoma:      "29429cbfdd5bfa3b8e05c7d047d1be43eab5b206cddd3d15e9075f3f82c1674d"
+    sha256 cellar: :any,                 sonoma:            "ed898b18d439132d6275d38e94a2f4dacc7d71de933bfe637562782e32e06def"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f935a18a99c16d1f8f9544970620f0e06877c933f5ca081b7dd30d4eedf3de29"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "09c43f08ffc98738dff09bbec41da931652f2ab68f932c6ac74f5271313bc170"
   end
 
   depends_on "gnutls"
@@ -26,6 +28,8 @@ class Tintin < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # find Homebrew's libpcre

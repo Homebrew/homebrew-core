@@ -4,17 +4,22 @@ class M4ri < Formula
   url "https://github.com/malb/m4ri/releases/download/20260122/m4ri-20260122.tar.gz"
   sha256 "7e033ca1fd36be8861e2f67d9d124c398fc0d830209bb0226462485876346404"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "86ce9e345f247c809a92ddd82507f17b08e045257d79bfc7ec46ad4586a84bb4"
-    sha256 cellar: :any,                 arm64_sequoia: "c81300628bad5a1186de3e62ebb707bb007fa48d5d92935e21495eee74717cef"
-    sha256 cellar: :any,                 arm64_sonoma:  "efad1f22b119875e7c8f022d5fd6a8588d59d6079952f21b28635f43c20f7635"
-    sha256 cellar: :any,                 sonoma:        "6413a9a63015145d5050c025356b575caa38bf6d17b48831cf77c6d5e71f5f32"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3ff04f54801aecbebfe0fe0b448cc4a1feb889e5c44cd2012c1d791eee8f3d93"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b68236d8084e25816857bdec78252195bb8c8fc8b8aa21c699e77c97ce4188dc"
+    manifest_sha256 "4622edede63b2e23883933fe4e8ebe364adca38ea8293f38b41608cd26dd7103"
+    sha256 cellar: :any,                 arm64_golden_gate: "00a8b67fe3c1e4886a481f584abb169582c3333c1d3471c1c4cc53c7fde1cea9"
+    sha256 cellar: :any,                 arm64_tahoe:       "86ce9e345f247c809a92ddd82507f17b08e045257d79bfc7ec46ad4586a84bb4"
+    sha256 cellar: :any,                 arm64_sequoia:     "c81300628bad5a1186de3e62ebb707bb007fa48d5d92935e21495eee74717cef"
+    sha256 cellar: :any,                 arm64_sonoma:      "efad1f22b119875e7c8f022d5fd6a8588d59d6079952f21b28635f43c20f7635"
+    sha256 cellar: :any,                 sonoma:            "6413a9a63015145d5050c025356b575caa38bf6d17b48831cf77c6d5e71f5f32"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3ff04f54801aecbebfe0fe0b448cc4a1feb889e5c44cd2012c1d791eee8f3d93"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b68236d8084e25816857bdec78252195bb8c8fc8b8aa21c699e77c97ce4188dc"
   end
 
   depends_on "libpng"
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-openmp", "--disable-silent-rules", *std_configure_args

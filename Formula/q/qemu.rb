@@ -1,8 +1,8 @@
 class Qemu < Formula
   desc "Generic machine emulator and virtualizer"
   homepage "https://www.qemu.org/"
-  url "https://download.qemu.org/qemu-11.1.1.tar.xz"
-  sha256 "079ffbff8a7111bbc89022107cbabf3bbfd614d5fc9d7cc675991196aca12482"
+  url "https://download.qemu.org/qemu-11.2.0.tar.xz"
+  sha256 "baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5"
   license "GPL-2.0-only"
   compatibility_version 1
   head "https://gitlab.com/qemu-project/qemu.git", branch: "master"
@@ -13,11 +13,12 @@ class Qemu < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "9ccc238fe40ca1a563b515f89fc78b569344ec943d3905a37f9012ee9d79cb99"
-    sha256 arm64_sequoia: "1fe8d43ce8ffc27303b74c9c8147226d83e1389e3093446ac91684bda8f057df"
-    sha256 arm64_sonoma:  "45f006f7c258c31ef43d5040302d26e2705d41c5743f83b664ac9d480fb86bef"
-    sha256 arm64_linux:   "d576c361d8b97253089493ef884b5aae81a60663e2330f3a18dc74e3a2844efc"
-    sha256 x86_64_linux:  "c15e969bc809551fa701da09112be237c970a7d79fc8fa3109ac829723664fb5"
+    manifest_sha256 "52ecdb1983c14b37369a9d9be44ee9afbdb7947198df84ff7a589ece4484a75b"
+    sha256 arm64_golden_gate: "f021f1c5ffab0b7c6807167bfea9a8a40f1fc9ade54e41abb0f911d88af4432c"
+    sha256 arm64_tahoe:       "2c1c07d2a3e4fc2a5b65266fb890a64cd2590e34585a120624626ab17f8e5704"
+    sha256 arm64_sequoia:     "cbd58aa7589aff5d1427928de8edfe9944f62b688d2b61b619828438847c0059"
+    sha256 arm64_linux:       "f7c6e838860a171df0f0480bd9fe7bb852c142b21bf106549ba8e1b79221df20"
+    sha256 x86_64_linux:      "eefcddefeac8322c289842b7285702a0e8654fa0f939344f2011253574062154"
   end
 
   depends_on "bison" => :build # >= 3.0
@@ -26,7 +27,7 @@ class Qemu < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "python-setuptools" => :build
-  depends_on "python@3.14" => :build # keep aligned with meson
+  depends_on "python@3.15" => :build # keep aligned with meson
   depends_on "spice-protocol" => :build
 
   depends_on "capstone"
@@ -48,6 +49,10 @@ class Qemu < Formula
   uses_from_macos "flex" => :build
   uses_from_macos "bzip2"
 
+  on_macos do
+    depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1499
+  end
+
   on_linux do
     depends_on "attr"
     depends_on "cairo"
@@ -64,6 +69,13 @@ class Qemu < Formula
     depends_on "zlib-ng-compat"
   end
 
+  fails_with :clang do
+    build 1499
+    cause "Requires Xcode Clang 15 or newer"
+  end
+
+  deny_network_access!
+
   def install
     ENV["LIBTOOL"] = "glibtool"
 
@@ -71,6 +83,9 @@ class Qemu < Formula
     # * removes `meson` so that brew `meson` is always used
     # * keeps `pycotap` and `qemu_qmp` which are pure-python "none-any" wheels (allowed in homebrew/core)
     rm(Dir["python/wheels/*"] - Dir["python/wheels/{pycotap,qemu_qmp}-*-none-any.whl"])
+
+    # Python 3.15 no longer bundles `wheel` and setuptools builds wheels without it
+    inreplace "pythondeps.toml", /^"wheel" = .*\n/, ""
 
     args = %W[
       --prefix=#{prefix}
@@ -100,6 +115,13 @@ class Qemu < Formula
 
     # The arm64 HVF backend needs the macOS 15 SDK for its EL2 sysregs and vGIC
     args << "--disable-hvf" if OS.mac? && Hardware::CPU.arm? && MacOS.version <= :sonoma
+
+    # Starting in Golden Gate, ParavirtualizedGraphics.framework is present but
+    # largely unusable. Remove once QEMU configure script is able to correctly
+    # handle this.
+    #
+    # See https://patchew.org/QEMU/20260826203700.39057-1-dude@angrygoose.dev/.
+    args << "--disable-pvg" if OS.mac? && MacOS.version >= :golden_gate
 
     args += if OS.mac?
       ["--disable-gtk", "--enable-cocoa"]

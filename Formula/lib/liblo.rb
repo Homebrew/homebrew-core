@@ -7,12 +7,14 @@ class Liblo < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3e5c9bbe029eb036a57ceb3ac9d21c86207b7664d8090fac3f965a4e727f2c40"
-    sha256 cellar: :any, arm64_sequoia: "0ecd70af8934a06beeefe747b9e3ef582c94ea9614755e50ae3e56b6378ef0b7"
-    sha256 cellar: :any, arm64_sonoma:  "878d985c3f7a2e53c3adcc65e308b7e2370f737c2c4702926c826daf8b3ac54e"
-    sha256 cellar: :any, sonoma:        "965e2bc2f34568601a389b8d362a9372daae9f4a8af538195ea8c27041b7d4ea"
-    sha256 cellar: :any, arm64_linux:   "ece61966fa563a4892581668e9fbed446d46241c6ea6047f85cd210cf3d418f1"
-    sha256 cellar: :any, x86_64_linux:  "e36cf1ed039648e309e60598cb1812342295fba148efb5ee1625ddb895873662"
+    manifest_sha256 "675f688f58aed9c9bceadd94b6157eec1ca123e2462566c65ca1982bb54e1e3d"
+    sha256 cellar: :any, arm64_golden_gate: "f558415024a6b8041888f603191ebc6daca66b44385063256b71b12cd9b51bd1"
+    sha256 cellar: :any, arm64_tahoe:       "3e5c9bbe029eb036a57ceb3ac9d21c86207b7664d8090fac3f965a4e727f2c40"
+    sha256 cellar: :any, arm64_sequoia:     "0ecd70af8934a06beeefe747b9e3ef582c94ea9614755e50ae3e56b6378ef0b7"
+    sha256 cellar: :any, arm64_sonoma:      "878d985c3f7a2e53c3adcc65e308b7e2370f737c2c4702926c826daf8b3ac54e"
+    sha256 cellar: :any, sonoma:            "965e2bc2f34568601a389b8d362a9372daae9f4a8af538195ea8c27041b7d4ea"
+    sha256 cellar: :any, arm64_linux:       "ece61966fa563a4892581668e9fbed446d46241c6ea6047f85cd210cf3d418f1"
+    sha256 cellar: :any, x86_64_linux:      "e36cf1ed039648e309e60598cb1812342295fba148efb5ee1625ddb895873662"
   end
 
   head do
@@ -25,13 +27,12 @@ class Liblo < Formula
 
   depends_on "doxygen" => :build
 
-  def install
-    if build.head?
-      system "./autogen.sh", *std_configure_args
-    else
-      system "./configure", *std_configure_args
-    end
+  deny_network_access!
 
+  def install
+    configure = build.head? ? "./autogen.sh" : "./configure"
+
+    system configure, *std_configure_args
     system "make", "install"
   end
 

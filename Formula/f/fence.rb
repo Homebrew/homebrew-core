@@ -1,17 +1,18 @@
 class Fence < Formula
   desc "Lightweight sandbox for commands with network and filesystem restrictions"
   homepage "https://github.com/fencesandbox/fence"
-  url "https://github.com/fencesandbox/fence/archive/refs/tags/v0.1.67.tar.gz"
-  sha256 "f2e55bd108816d224f45b3115e0c8feba2cb1a92055f0ebf7839f82b87a84f35"
+  url "https://github.com/fencesandbox/fence/archive/refs/tags/v0.1.70.tar.gz"
+  sha256 "197bc9c0ba83809a2bb1d0f69e0a94ed70b6ab9a209794b8e2a977e5a5480a38"
   license "Apache-2.0"
   head "https://github.com/fencesandbox/fence.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fcc5f914430baffa9c9bef9b586a833ef0792c985835bc69f0bf52614b633db9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fcc5f914430baffa9c9bef9b586a833ef0792c985835bc69f0bf52614b633db9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fcc5f914430baffa9c9bef9b586a833ef0792c985835bc69f0bf52614b633db9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "468be92c8e2f0351ce4af9ac725e0336fc168f4da8e4dd3021e24f8df3d4bd48"
-    sha256 cellar: :any,                 x86_64_linux:  "eb63ada8d821232a17d6a1b951d3bc272f7312115c1c40b8f1f7c4f8a165f73a"
+    manifest_sha256 "8494aa8e4bf6a233c58be39d95531cad53f6c2b99aa5881cbd8c0cf7913dfd15"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "50eeb86c83581363f3714e9a0e87215ed62918275fada4dd0504aa60f44da70d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50eeb86c83581363f3714e9a0e87215ed62918275fada4dd0504aa60f44da70d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50eeb86c83581363f3714e9a0e87215ed62918275fada4dd0504aa60f44da70d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "401e272cc99889ee5c4fb1bc875ec66ad0eed51db38a15993d483c38c18c15a9"
+    sha256 cellar: :any,                 x86_64_linux:      "8532cc7d02fd82570c2c312c5af69a61a96ac632c6d116d1a561380e3faaacf1"
   end
 
   depends_on "go" => :build
@@ -19,6 +20,12 @@ class Fence < Formula
   on_linux do
     depends_on "bubblewrap" => :no_linkage
     depends_on "socat" => :no_linkage
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install

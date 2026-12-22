@@ -1,16 +1,22 @@
 class Aube < Formula
   desc "Fast Node.js package manager"
   homepage "https://aube.en.dev"
-  url "https://github.com/jdx/aube/archive/refs/tags/v2.2.12.tar.gz"
-  sha256 "598b6dd1de288f6f9e5ece4a5efdd023a50858aeac307142a877e28830b269ec"
+  url "https://github.com/jdx/aube/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "a85b272ee80f9e6141b20f1b24ac84c50b260cc7aa8619ba58002d4593a5b4d5"
   license "MIT"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bc0a0930460f42ab8c209d896e44961e49fa5623dc90d6c4a8b145db34efdb04"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "627d572ac546b805584be799b5846b2372c77a162edeb3f98647e93df6b9e8e3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a36b32a6f1218f70f2ff6fb2321ccc1b2ab46bfd4f713f30d378c2c26d952d54"
-    sha256 cellar: :any,                 arm64_linux:   "ba903816802ecce5cbf12296a1db5616fb66515160b0b84b44ad324f5b7ab45a"
-    sha256 cellar: :any,                 x86_64_linux:  "b7807557ee503a3c7b730eac3b6bc6c6d1aa85d7b7e0d1e5bbf556e1989d58f4"
+    manifest_sha256 "a49fceade3197310f27ae8c67b71ce89f75ee2b0bf3e53794a3048212e942705"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4fee6ebf0ceb81496728d4966a2e23a433b92650d760497fa228991ccbbe959e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20794512d4a73666bb01ee076906ec1d7137ce642a24e53dd3a3f4f2058499eb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "14b2e5afd9b97455372225be26f91430fbd53c431a6b3a3f3a02f0dc183480d7"
+    sha256 cellar: :any,                 arm64_linux:       "4aab393a87268e86dd00da9adddfd3940321765127f159ddbd6899f4fcd02c65"
+    sha256 cellar: :any,                 x86_64_linux:      "7c04ebcad76e72a8123a9f19635fb426df946057f2efe7307a93bb7211520da5"
   end
 
   depends_on "cmake" => :build
@@ -18,6 +24,13 @@ class Aube < Formula
   depends_on "rust" => :build
   depends_on "usage" => :build
   depends_on "node" => :test
+
+  # Test installs a package from the npm registry
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/aube")

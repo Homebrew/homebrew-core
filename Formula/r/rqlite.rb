@@ -1,24 +1,31 @@
 class Rqlite < Formula
   desc "Lightweight, distributed relational database built on SQLite"
   homepage "https://www.rqlite.io/"
-  url "https://github.com/rqlite/rqlite/archive/refs/tags/v10.3.1.tar.gz"
-  sha256 "61b13407c64968861c126fd6190c857d6e163daf11ad252e8c7509f1ff70cd3a"
+  url "https://github.com/rqlite/rqlite/archive/refs/tags/v10.10.2.tar.gz"
+  sha256 "16eaa5154b483fab7a62f96fa130a004e6ebdda3a1365d0393919bcbff8b0051"
   license "MIT"
   head "https://github.com/rqlite/rqlite.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b99d4ae8ea276f11cd2b0f8946b7b262c48eb1f641ba22feb6df51be9ef06538"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "80af983b84b61ad9502b5e6c73d9812dd0f3f29c9144a9cbea716a06c2ecb4f5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e78cf7a03e6e98b8257eec023bed84f8a80a65c07f802e518e0bfcf559cd3ad3"
-    sha256 cellar: :any,                 arm64_linux:   "2ce8143d5514b20bff8cf99499fb395a656c305b388e5d7e376ecaf6930a25ce"
-    sha256 cellar: :any,                 x86_64_linux:  "02146b0270de971d278c3b079a921f067b7060b8b634bb9fc729765d7ca52932"
+    manifest_sha256 "0b8c9a38ecf6df92722b1339986b6f88be93d1a566415e3c6b2fc03cd16aebf7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dafa6ba0a33c6cb068b6ac778dbc82f601a06b6964f46ed84d079a16f5ddc2ee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92bd9a4c088592e33b3f3063b38fab42cfab99cd6bd014492175b733c8476849"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3599c43bb6f17e95188f5a7ffef785776997dede8f88d8fa4464b63097248b9c"
+    sha256 cellar: :any,                 arm64_linux:       "10ee8ff4b1e4b48a107ac7f58996a27c62091ab73727c8e39eadaf46fca59d7e"
+    sha256 cellar: :any,                 x86_64_linux:      "ef5af4c9c50564bb5d9ae85ada03088f487c0783d8c4d2a6fe81a5f07bbf70de"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     # Workaround to avoid patchelf corruption when cgo is required (for go-sqlite3)
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       ENV["CGO_ENABLED"] = "1"
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"

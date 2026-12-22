@@ -1,18 +1,18 @@
 class GoLibrespot < Formula
   desc "Spotify client"
   homepage "https://github.com/devgianlu/go-librespot"
-  url "https://github.com/devgianlu/go-librespot/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "54f5edebeedf32785383b56be0c5f4c93fbbc4189e54812c9da0a0cbde607b7e"
+  url "https://github.com/devgianlu/go-librespot/archive/refs/tags/v0.10.8.tar.gz"
+  sha256 "aca6152722d8ee218466f41b9d4436f62fb25b42a86a4170cce41ccb5071ed96"
   license "GPL-3.0-only"
   head "https://github.com/devgianlu/go-librespot.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8142a70e2b53b8d4afc88fa9e4660d3bebdaec78820597500d142e0af9f58e0e"
-    sha256 cellar: :any, arm64_sequoia: "985958da0a233c8d60defe869e87763814bdcc37b3eb080c062b1616db35923e"
-    sha256 cellar: :any, arm64_sonoma:  "e52904211aa94a12cf447c7170943f094fc73f486ad7893d1266a7b0adcdb402"
-    sha256 cellar: :any, sonoma:        "eede32f9f6995a24584d4812bd7be44dd55058ed556529052c1e005f0d1db390"
-    sha256 cellar: :any, arm64_linux:   "02a54a8f020f615cc4bfec182f8b3a718eb161b58183f89149ed914fd3e8b9c5"
-    sha256 cellar: :any, x86_64_linux:  "1363b51e5176242e1165c9ba525b641dc5c60d87d3b809b9a64e84d85289f0c3"
+    manifest_sha256 "d63e533fe66ad3e4bb3e6593e41527de61e90b1529be45e6390d74fa8cfac0cb"
+    sha256 cellar: :any, arm64_golden_gate: "230dbe68d96af73b23e30e7ad74db8fd1176212c8abc437a61d1e08c716d0f50"
+    sha256 cellar: :any, arm64_tahoe:       "7009860dfde39edf2c069e97a9e33252a07de89874a5848a0c4981a8856a9c92"
+    sha256 cellar: :any, arm64_sequoia:     "7b2153d1b892ba7868e301e1877470a5eaf65df3b9772ad03436aa34d93aebc2"
+    sha256 cellar: :any, arm64_linux:       "b506e769ffd177d4b97c626d497f27e9121d139f5115807729f3f9adeea7fc66"
+    sha256 cellar: :any, x86_64_linux:      "548e392a36aad022c6389098f56b6c4604ae275a3686b197e32f5b38e6785caa"
   end
 
   depends_on "go" => :build
@@ -24,6 +24,12 @@ class GoLibrespot < Formula
 
   on_linux do
     depends_on "alsa-lib"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install

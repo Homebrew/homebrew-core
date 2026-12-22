@@ -8,25 +8,24 @@ class Gita < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bc72413817dbb2e9686758990e6595ae4a83ce9c40e6d2fe7d89ee51062c044a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bc72413817dbb2e9686758990e6595ae4a83ce9c40e6d2fe7d89ee51062c044a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bc72413817dbb2e9686758990e6595ae4a83ce9c40e6d2fe7d89ee51062c044a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7918b6426b70f7976e28344d41797aa31d766c37aad221380d3e9dabf985f15c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7918b6426b70f7976e28344d41797aa31d766c37aad221380d3e9dabf985f15c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7918b6426b70f7976e28344d41797aa31d766c37aad221380d3e9dabf985f15c"
+    rebuild 3
+    manifest_sha256 "d80e367a2fc6c74724eecc5bfe3700e7072fb7b7845074e0b35dadabe932fb8d"
+    sha256 cellar: :any_skip_relocation, all: "943024f299f7c09bca152aa9daa9070bc47264f23d710ed30fcf159d86e580d2"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/95/c0/c8e94135e66fabf89a120d9b4b123fe6993506beca6c1938a74c24cfa5fd/argcomplete-3.7.0.tar.gz"
-    sha256 "afde224f753f874807b1dc1414e883ab8fe0cda9c04807b6047dcb8e1ac23913"
+    url "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
+    sha256 "0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/d7/f1/e7a6dd94a8d4a5626c03e4e99c87f241ba9e350cd9e6d75123f992427270/packaging-26.2.tar.gz"
-    sha256 "ff452ff5a3e828ce110190feff1178bb1f2ea2281fa2075aadb987c2fb221661"
+    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
+    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

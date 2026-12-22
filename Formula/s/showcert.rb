@@ -10,18 +10,15 @@ class Showcert < Formula
   head "https://github.com/yaroslaff/showcert.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "61efa9e55713a6d1ad96c79bd138592e39559843ce22f68bfe3bd909409929a5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "61efa9e55713a6d1ad96c79bd138592e39559843ce22f68bfe3bd909409929a5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "61efa9e55713a6d1ad96c79bd138592e39559843ce22f68bfe3bd909409929a5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "87f0ab20be8f4845db37ab131205d6a9f92119a07d8473dd41ccce2879dd09c8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "724a82f9351318d77bf7ff9e65eef779a12d7c67cae88c3f6307bd9337aad9fe"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "724a82f9351318d77bf7ff9e65eef779a12d7c67cae88c3f6307bd9337aad9fe"
+    rebuild 2
+    manifest_sha256 "b82e58d318e879b4971d1d730298a8423f62979781cae22af6f5416c8f7e7728"
+    sha256 cellar: :any_skip_relocation, all: "7795613d06188f3ca5580d076b4a8531ad72af9ff9ee55c6b05f575502a73310"
   end
 
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libmagic" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages exclude_packages: %w[certifi cryptography]
 
@@ -31,8 +28,8 @@ class Showcert < Formula
   end
 
   resource "pyopenssl" do
-    url "https://files.pythonhosted.org/packages/74/b7/da07bae88f5a9506b4def6f2f4903cf4c3b8831e560dba8fa18ca08f758f/pyopenssl-26.3.0.tar.gz"
-    sha256 "589de7fae1c9ea670d18422ed00fc04da787bbde8e1454aea872aa57b49ad341"
+    url "https://files.pythonhosted.org/packages/3f/e8/7325d258199b159eb2c03fe32107533e2832e70e63f4fb88a6aa00023201/pyopenssl-26.4.0.tar.gz"
+    sha256 "28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7"
   end
 
   resource "python-magic" do
@@ -40,8 +37,13 @@ class Showcert < Formula
     sha256 "c1ba14b08e4a5f5c31a302b7721239695b2f0f058d125bd5ce1ee36b9d9d3c3b"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_install_with_resources
+
+    # Build an `:all` bottle
+    inreplace venv.site_packages/"magic/loader.py", "/opt/homebrew", HOMEBREW_PREFIX
   end
 
   test do

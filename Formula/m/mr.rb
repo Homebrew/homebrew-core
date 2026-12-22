@@ -9,6 +9,7 @@ class Mr < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "c2ceba3ae67ef0ca983f55b824308fc4de5201c525aa51a091f32393b08b3788"
     sha256 cellar: :any_skip_relocation, all: "4013ab94225c8eafc1aa48b1b9b18220a7051eb8da0b98798b8dc99fd0266730"
   end
 
@@ -17,9 +18,12 @@ class Mr < Formula
 
   uses_from_macos "perl"
 
-  resource("test-repo") do
-    url "https://github.com/Homebrew/homebrew-services.git"
+  resource "test-repo", :test do
+    url "https://github.com/Homebrew/homebrew-services.git",
+        revision: "2c294ab9515576d961cea28c93148c6452db2def"
   end
+
+  deny_network_access!
 
   def install
     # Don't include the perl version in the manpage since it may differ over time

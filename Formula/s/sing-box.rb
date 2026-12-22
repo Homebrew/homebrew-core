@@ -1,17 +1,18 @@
 class SingBox < Formula
   desc "Universal proxy platform"
   homepage "https://sing-box.sagernet.org"
-  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.0.tar.gz"
-  sha256 "87baf6852e37941cbe40bdd94bec81c957c88a56751cecd6bbf0e6108bc69398"
+  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.10.tar.gz"
+  sha256 "c7c296e8fd4dea034a05faf1e6b745bf7fb3575558fdf8c76924e9113a8b7056"
   license "GPL-3.0-or-later"
   head "https://github.com/SagerNet/sing-box.git", branch: "testing"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4d766c8316f9d08c42d64b9c2b14ad2ed12550c2b9890a3deb396f6d8b19128e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f0945632d7fad0e6b62f1f273e258f5b35a302384986b705d6267e3fcfb03277"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "dbb09c5791d1a0930459fd28bf44895fb3d1b5676c3815e7d042b0dea9188c35"
-    sha256 cellar: :any,                 arm64_linux:   "d55ab63b3bd85eec1ef4ddd7b3c8ca91092f647281c1d79b78f636cb9bf420cd"
-    sha256 cellar: :any,                 x86_64_linux:  "11e687d8b117275b9df40c86b229f9efff937f266f0b9b1452aae7ee4ebf2999"
+    manifest_sha256 "2c07ec5fb93e0d0511975d0312eba210129b76beefa79af079aad37a8910eb94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bae6c973be9e92d37078cf70d79df82126c4f47c02aabc76a1d145a5d2cb0f1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de0b7b1bce31fc5eb8597f9e302fe0d203e033ec546e8a38339e3d76ff3a0ec2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a848c593100d48030b4946e9d6c74bdd053af6fd654cfdcefbddd2834ee4f60"
+    sha256 cellar: :any,                 arm64_linux:       "65ebf4fd9f2bd5a8f4af5cc13017fa7a359b16f721b0b24b8c78b247a97a5bef"
+    sha256 cellar: :any,                 x86_64_linux:      "6dbc6ae2031f477bf440368d8a1871dbfcb95ceec1206cada30c02a0a2eda963"
   end
 
   # TODO: unpin go@1.26 when sing-box supports go 1.27
@@ -19,7 +20,7 @@ class SingBox < Formula
   depends_on "go@1.26" => :build
   depends_on "llvm" => :build
   depends_on "ninja" => :build
-  depends_on "python@3.14" => :build # extract_histograms.py fails with macOS python
+  depends_on "python@3.15" => :build # extract_histograms.py fails with macOS python
 
   on_macos do
     depends_on xcode: :build # for xcodebuild
@@ -32,8 +33,8 @@ class SingBox < Formula
   resource "cronet-go" do
     # Using git checkout for submodules
     url "https://github.com/sagernet/cronet-go.git",
-        revision: "45832ab074849607406baa3e3a2c4660274602ed"
-    version "45832ab074849607406baa3e3a2c4660274602ed"
+        revision: "ccefd17767e7b91299e0d54a6b1bb0468cf9173f"
+    version "ccefd17767e7b91299e0d54a6b1bb0468cf9173f"
 
     livecheck do
       url "https://raw.githubusercontent.com/SagerNet/sing-box/v#{LATEST_VERSION}/.github/CRONET_GO_VERSION"
@@ -51,8 +52,8 @@ class SingBox < Formula
 
   resource "gn" do
     url "https://gn.googlesource.com/gn.git",
-        revision: "3357c4f51b1a9e676378c695dd9c7e9911c35ee6"
-    version "3357c4f51b1a9e676378c695dd9c7e9911c35ee6"
+        revision: "150a9d6ba0aa7f407aa4feeabc5f03ce9aa7e04b"
+    version "150a9d6ba0aa7f407aa4feeabc5f03ce9aa7e04b"
 
     livecheck do
       url "https://raw.githubusercontent.com/SagerNet/sing-box/v#{LATEST_VERSION}/.github/CRONET_GO_VERSION"
@@ -74,6 +75,8 @@ class SingBox < Formula
       end
     end
   end
+
+  allow_network_access! :build
 
   def install
     resource("cronet-go").stage("cronet-go")
@@ -114,54 +117,12 @@ class SingBox < Formula
   end
 
   test do
-    ss_port = free_port
-    (testpath/"shadowsocks.json").write <<~JSON
-      {
-        "inbounds": [
-          {
-            "type": "shadowsocks",
-            "listen": "::",
-            "listen_port": #{ss_port},
-            "method": "2022-blake3-aes-128-gcm",
-            "password": "8JCsPssfgS8tiRwiMlhARg=="
-          }
-        ]
-      }
-    JSON
-    server = spawn bin/"sing-box", "run", "-D", testpath, "-c", testpath/"shadowsocks.json"
+    rules = [{ "domain" => "example.com", "ip_cidr" => "192.0.2.0/24" }]
+    (testpath/"rules.json").write JSON.generate({ "version" => 2, "rules" => rules })
 
-    sing_box_port = free_port
-    (testpath/"config.json").write <<~JSON
-      {
-        "inbounds": [
-          {
-            "type": "mixed",
-            "listen": "::",
-            "listen_port": #{sing_box_port}
-          }
-        ],
-        "outbounds": [
-          {
-            "type": "shadowsocks",
-            "server": "127.0.0.1",
-            "server_port": #{ss_port},
-            "method": "2022-blake3-aes-128-gcm",
-            "password": "8JCsPssfgS8tiRwiMlhARg=="
-          }
-        ]
-      }
-    JSON
-    system bin/"sing-box", "check", "-D", testpath, "-c", "config.json"
-    client = spawn bin/"sing-box", "run", "-D", testpath, "-c", "config.json"
-
-    begin
-      sleep 3
-      system "curl", "--socks5", "127.0.0.1:#{sing_box_port}", "github.com"
-    ensure
-      Process.kill "TERM", server
-      Process.kill "TERM", client
-      Process.wait server
-      Process.wait client
-    end
+    system bin/"sing-box", "rule-set", "compile", "rules.json", "--output", "rules.srs"
+    assert_equal "SRS", (testpath/"rules.srs").binread(3)
+    system bin/"sing-box", "rule-set", "decompile", "rules.srs", "--output", "roundtrip.json"
+    assert_equal rules, JSON.parse((testpath/"roundtrip.json").read)["rules"]
   end
 end

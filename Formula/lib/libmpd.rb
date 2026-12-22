@@ -12,18 +12,20 @@ class Libmpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "f636f9c6f31941eacaeb91c4a0dd733fd109071bd66df027cd2cb177b387523f"
-    sha256 cellar: :any,                 arm64_sequoia:  "18186d5954681b7a246a5349ec9ba4a236266e8532850b8e5a6f06692981669e"
-    sha256 cellar: :any,                 arm64_sonoma:   "270b80aef8af0403f00a17400e8c18bc79ccbfd30976e1e981338a93c6f2d9c6"
-    sha256 cellar: :any,                 arm64_ventura:  "f248cd5ff2ab17fecdc881df0841de6201d9526b027a6708aa379c3a1d78d9ab"
-    sha256 cellar: :any,                 arm64_monterey: "3a98a327553640a863093b4e134781ad8b6a86e706661e6cd52508143d34fd70"
-    sha256 cellar: :any,                 arm64_big_sur:  "782e0fccf8dbe605e9fd7740427335d5b7c2340f7506402c17b747560dea4852"
-    sha256 cellar: :any,                 sonoma:         "099b9fe12ebff36bef64632d682323c55db4c2be3e896b43a87e249d35c23ce2"
-    sha256 cellar: :any,                 ventura:        "e71222f9e53c08a8ce4ddd62b6bc55411322b1117c301bd7ec8101a7976151e1"
-    sha256 cellar: :any,                 monterey:       "04542130132d6ba8bbb116d6fc16af7b7b96aaf7d7e3e76ff06a9d71c41aebdd"
-    sha256 cellar: :any,                 big_sur:        "fcc637b68c3896a2eb9a99aecea990941a8f7fb6ccfcd89c16662d01d5616993"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "1c113bbd470bb857807d840af2692dc933613f308b5e1a854b308da5b3a4b070"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "4035c1bec6e7cdd64abca505361da64a9de52e82dcd5da6bd84f2902fbab6157"
+    manifest_sha256 "f7b6f093a6462d5f063bab731ab24369e61ab645a108c6c7a47210781827e426"
+    sha256 cellar: :any,                 arm64_golden_gate: "983c47eaf26627f73d3695f0bf00274c77ec14b756df3b772fc7460b69fe6730"
+    sha256 cellar: :any,                 arm64_tahoe:       "f636f9c6f31941eacaeb91c4a0dd733fd109071bd66df027cd2cb177b387523f"
+    sha256 cellar: :any,                 arm64_sequoia:     "18186d5954681b7a246a5349ec9ba4a236266e8532850b8e5a6f06692981669e"
+    sha256 cellar: :any,                 arm64_sonoma:      "270b80aef8af0403f00a17400e8c18bc79ccbfd30976e1e981338a93c6f2d9c6"
+    sha256 cellar: :any,                 arm64_ventura:     "f248cd5ff2ab17fecdc881df0841de6201d9526b027a6708aa379c3a1d78d9ab"
+    sha256 cellar: :any,                 arm64_monterey:    "3a98a327553640a863093b4e134781ad8b6a86e706661e6cd52508143d34fd70"
+    sha256 cellar: :any,                 arm64_big_sur:     "782e0fccf8dbe605e9fd7740427335d5b7c2340f7506402c17b747560dea4852"
+    sha256 cellar: :any,                 sonoma:            "099b9fe12ebff36bef64632d682323c55db4c2be3e896b43a87e249d35c23ce2"
+    sha256 cellar: :any,                 ventura:           "e71222f9e53c08a8ce4ddd62b6bc55411322b1117c301bd7ec8101a7976151e1"
+    sha256 cellar: :any,                 monterey:          "04542130132d6ba8bbb116d6fc16af7b7b96aaf7d7e3e76ff06a9d71c41aebdd"
+    sha256 cellar: :any,                 big_sur:           "fcc637b68c3896a2eb9a99aecea990941a8f7fb6ccfcd89c16662d01d5616993"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1c113bbd470bb857807d840af2692dc933613f308b5e1a854b308da5b3a4b070"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4035c1bec6e7cdd64abca505361da64a9de52e82dcd5da6bd84f2902fbab6157"
   end
 
   depends_on "pkgconf" => :build
@@ -37,6 +39,8 @@ class Libmpd < Formula
   patch do
     file "Patches/libtool/configure-pre-0.4.2.418-big_sur.diff"
   end
+
+  deny_network_access!
 
   def install
     # Workaround for newer Clang

@@ -4,6 +4,7 @@ class Gtkx3 < Formula
   url "https://download.gnome.org/sources/gtk/3.24/gtk-3.24.52.tar.xz"
   sha256 "80931fa472a77b9a164f6740e3c0b444fac6770054632d35a7ff9d679e5e7b9f"
   license "LGPL-2.0-or-later"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,12 +13,12 @@ class Gtkx3 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "b046772c72f62ad336ae0161e00a09af17b70c8568e8769c532f6345c9fbf87e"
-    sha256 arm64_sequoia: "da2bd2c37afc75b1c7344a8b885e36bf74e71d96cdb6202347bae0c71f257f50"
-    sha256 arm64_sonoma:  "8efa1515fe193eb93755c9efe9e5a54a75dd8be418967eef4ea67064ee78bb74"
-    sha256 sonoma:        "42a24aa1fcabbcebaf230cd4a49d749c819677121b7caa03e92d4c0ce0059ef2"
-    sha256 arm64_linux:   "aa7ec780724c27b7746d2227a304918a09f19864a7f2f57d553ed8b10d569359"
-    sha256 x86_64_linux:  "1e3c5923f46e1642e1d9ead7d89b1ba08517b532738f8a19903ad0e3d94500f6"
+    manifest_sha256 "f2ce164bd21d5484f088e2bec519f6802889c7af7e7a8ce1a4899cb9bd4a4d3c"
+    sha256 arm64_golden_gate: "a999458cf54e8d440673da8f4c110481081b775b8258aaf7b47561792bdf9802"
+    sha256 arm64_tahoe:       "cfb433ae2b1ac08ef423491c7236861c7b25c31743bd1de899b103e7f9cb1a05"
+    sha256 arm64_sequoia:     "1e73c5fefdf1c6395fd3398eafbb484a70fc0059750973ced3c8b3ac9eb7bd01"
+    sha256 arm64_linux:       "d57c67a20ba76eafd8977be29bafd0f4c678177a66b361bf382d65f17a4df4a3"
+    sha256 x86_64_linux:      "513e03c1af12eb60337b6b840e37f0315af8c5b62b9f43dae5a5c2e7499d90d7"
   end
 
   depends_on "docbook" => :build
@@ -63,6 +64,28 @@ class Gtkx3 < Formula
     depends_on "xorgproto"
   end
 
+  # Fix macOS focus regression introduced in GTK 3.24.52:
+  # New dialogs do not receive focus on macOS.
+  # Remove for GTK 3.24.53 or later.
+  patch do
+    url "https://github.com/GNOME/gtk/commit/f80b61d6c8d6de0ce80c29052590c359a7f4b465.patch?full_index=1"
+    sha256 "5f9e57e0824e35fdf78c3c388e084a840909c0d4c760e7fec69d99b2326a37fd"
+    type :backport
+    resolves "https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/9951"
+  end
+
+  # Fix macOS focus regression introduced in GTK 3.24.52:
+  # Closed dialogs do not restore parent focus on macOS.
+  # Remove for GTK 3.24.53 or later.
+  patch do
+    url "https://github.com/GNOME/gtk/commit/9667dc9166513ba0e99043920cf80562f8a8b926.patch?full_index=1"
+    sha256 "3fc4ea96f8be403233421953da572744e4806d76cc2b1ec2d18af79ddc7f8030"
+    type :backport
+    resolves "https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/10037"
+  end
+
+  deny_network_access!
+
   def install
     args = %w[
       -Dgtk_doc=false
@@ -80,6 +103,9 @@ class Gtkx3 < Formula
 
     # Find our docbook catalog
     ENV["XML_CATALOG_FILES"] = "#{etc}/xml/catalog"
+
+    # Fix compile with newer Clang
+    ENV.append_to_cflags "-Wno-implicit-function-declaration"
 
     system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

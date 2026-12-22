@@ -6,17 +6,25 @@ class Xeol < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "80151377a0e570445e58a123fc9256fefdd756fe7bf8ab102de37ca67df34437"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "24658c7b39059111b71cfb881708de816018d13145e3c4e4603267c072e944fa"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5d967d219f6d7a044a13dd6e2efaa495947d68e0344699d013c6ad3942f7e1d4"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "3689cdfc20e5b62ed6853f8d71ef4695ba9a9e0884f5965ce5b5f4aafb5a24d9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "504c4e3d827048d30f47dcab2d2717d13ba99e9a8d90e1775b99bfd5f85881d4"
-    sha256 cellar: :any_skip_relocation, ventura:       "3ee6c78f1c51e03f2d26121218c815959e2e7287b0825dbd56f92b7ffd0b0403"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "87ad9b0ee49109813a35ee1d7030457a1bf8a72cf75938562722389dfa1d26ff"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "386c785c6a49becb1da6ae31414ceb1d95b9ad8299d9ebb34afe0c10a6d98dbd"
+    manifest_sha256 "4ab5998882de7b8ca0e3e3492be952db51c978852ce64022167d433db5ff5fe2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c350d42171c896d0be3765f81d1530f85857320b61e5c0617d38d73745ee151"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "80151377a0e570445e58a123fc9256fefdd756fe7bf8ab102de37ca67df34437"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24658c7b39059111b71cfb881708de816018d13145e3c4e4603267c072e944fa"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "5d967d219f6d7a044a13dd6e2efaa495947d68e0344699d013c6ad3942f7e1d4"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "3689cdfc20e5b62ed6853f8d71ef4695ba9a9e0884f5965ce5b5f4aafb5a24d9"
+    sha256 cellar: :any_skip_relocation, sonoma:            "504c4e3d827048d30f47dcab2d2717d13ba99e9a8d90e1775b99bfd5f85881d4"
+    sha256 cellar: :any_skip_relocation, ventura:           "3ee6c78f1c51e03f2d26121218c815959e2e7287b0825dbd56f92b7ffd0b0403"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "87ad9b0ee49109813a35ee1d7030457a1bf8a72cf75938562722389dfa1d26ff"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "386c785c6a49becb1da6ae31414ceb1d95b9ad8299d9ebb34afe0c10a6d98dbd"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # Turn off homebrew specific database checks

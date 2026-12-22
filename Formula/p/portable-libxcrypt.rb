@@ -6,10 +6,13 @@ class PortableLibxcrypt < PortableFormula
   url "https://github.com/besser82/libxcrypt/releases/download/v4.5.2/libxcrypt-4.5.2.tar.xz"
   sha256 "71513a31c01a428bccd5367a32fd95f115d6dac50fb5b60c779d5c7942aec071"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
 
   livecheck do
     formula "libxcrypt"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *portable_configure_args,
@@ -24,7 +27,7 @@ class PortableLibxcrypt < PortableFormula
   end
 
   test do
-    (testpath/"test.c").write <<~EOS
+    (testpath/"test.c").write <<~C
       #include <crypt.h>
       #include <errno.h>
       #include <stdio.h>
@@ -49,7 +52,7 @@ class PortableLibxcrypt < PortableFormula
 
         return 0;
       }
-    EOS
+    C
     system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lcrypt", "-o", "test"
     system "./test"
   end

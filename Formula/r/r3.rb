@@ -23,12 +23,14 @@ class R3 < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "ee6d57c13ed2ec24283ad9837f731a7964943070535d903206e8b7481a73dfad"
-    sha256 cellar: :any,                 arm64_sequoia: "a6aaba3f459b35b6ef04844f558fc82886c589159e406ad206a0a62e6b15cc1d"
-    sha256 cellar: :any,                 arm64_sonoma:  "8a3ba999410ade8c4c63d420e75f480a6c655172f462da5ed1e61ef4614b2861"
-    sha256 cellar: :any,                 sonoma:        "6ab1c2ef8e37e2d55981cb55fb8ea9556521f4cd9df65792f909573e72d05bc0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b947da0474e0674ab147aa19a3e7d6a5adbf6f22eeb99445be3e43e6af89ff58"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "06edf11bc09dab6f013e3d3ec0c2789572bd64fbdabcb546e6b87600d3c48d4b"
+    manifest_sha256 "444f8b2199047009d9f927642fddc1cabfb1012427c3b03f1318a4c60d7a3701"
+    sha256 cellar: :any,                 arm64_golden_gate: "137fdab23691d2902ac3005cef083df32246ca477bbe182f59a7b2d6f4e24a8f"
+    sha256 cellar: :any,                 arm64_tahoe:       "ee6d57c13ed2ec24283ad9837f731a7964943070535d903206e8b7481a73dfad"
+    sha256 cellar: :any,                 arm64_sequoia:     "a6aaba3f459b35b6ef04844f558fc82886c589159e406ad206a0a62e6b15cc1d"
+    sha256 cellar: :any,                 arm64_sonoma:      "8a3ba999410ade8c4c63d420e75f480a6c655172f462da5ed1e61ef4614b2861"
+    sha256 cellar: :any,                 sonoma:            "6ab1c2ef8e37e2d55981cb55fb8ea9556521f4cd9df65792f909573e72d05bc0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b947da0474e0674ab147aa19a3e7d6a5adbf6f22eeb99445be3e43e6af89ff58"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "06edf11bc09dab6f013e3d3ec0c2789572bd64fbdabcb546e6b87600d3c48d4b"
   end
 
   depends_on "autoconf" => :build
@@ -37,6 +39,8 @@ class R3 < Formula
   depends_on "pkgconf" => :build
   depends_on "jemalloc"
   depends_on "pcre2"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh"

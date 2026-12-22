@@ -1,8 +1,8 @@
 class Rawtoaces < Formula
   desc "Utility for converting camera RAW image files to ACES"
   homepage "https://github.com/AcademySoftwareFoundation/rawtoaces"
-  url "https://github.com/AcademySoftwareFoundation/rawtoaces/archive/refs/tags/v2.2.1.tar.gz"
-  sha256 "87daffd6036d533da948db63d6ac9f9b908385e4af99fd5ba8d063f3787dc5e2"
+  url "https://github.com/AcademySoftwareFoundation/rawtoaces/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "6209eb1ddafb9696b25170e524e1e78704c30e1deaef63f4970b58177cc00bf3"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Rawtoaces < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "8f9ac522c5c84086babad728ede43e5b18065b5ff47ecf2a0f434573b6860f59"
-    sha256 arm64_sequoia: "62cbbb6ff9579a9680af8ffdca0da1ff624f965efd3191ee74cfba83d1af2274"
-    sha256 arm64_sonoma:  "6e37fa5bbd21c466b378154dcf6c7d62718dda2876c995315d04ff47be6f5d19"
-    sha256 sonoma:        "898ff90587abaf64cd9f805c4cabb79571256cd39b291a35652e7a7fa0f15b39"
-    sha256 arm64_linux:   "8f6e43d01779e2860e142a299efb31450ceef7761318ec0256ccb3de68b53e71"
-    sha256 x86_64_linux:  "803dd222c4f433cd5aaa14851cd2da8f97ee9fc24e8ef8c8f850f130186545a8"
+    manifest_sha256 "5a1063e61329655080f0c217b3b38608e45ccfc5fbe083f97c5ebeb48c069854"
+    sha256 arm64_golden_gate: "7e316e2da424e6ed08afb2a4ad1e13a0cd93d373d3a545771d9b8f95f7275694"
+    sha256 arm64_tahoe:       "9433b1b8566011dc7a129d29a56d736ff9d0717e74b5f7d9edadaf7104a36de2"
+    sha256 arm64_sequoia:     "8c15f699526a6093aabedd68cda1548f2e1882bbe1f31577112149486c681ad5"
+    sha256 arm64_linux:       "900138534badd9cba134127696d8ac104e21d6bb05b5694a3cbcff812e68ee8a"
+    sha256 x86_64_linux:      "b19d54da14c239d4e2a1d85c063a3cd7367446dec7133c4541c30b5c80569f4c"
   end
 
   depends_on "cmake" => :build
@@ -29,14 +29,33 @@ class Rawtoaces < Formula
   depends_on "lensfun"
   depends_on "openimageio"
 
+  on_sequoia :or_older do
+    depends_on "llvm"
+
+    fails_with :clang do
+      cause "floating-point `std::from_chars` requires macOS 26 libc++"
+    end
+  end
+
   resource "rawtoaces-data" do
     url "https://github.com/AcademySoftwareFoundation/rawtoaces-data/archive/refs/tags/v1.1.0.tar.gz"
     sha256 "d84051305009e5a154062f837f62d432bc69f7ad9e220f3a57a056ddc9b8911f"
   end
 
+  deny_network_access!
+
   def install
     # Replace data path to homebrew one
-    inreplace "src/rawtoaces_util/image_converter.cpp", "/usr/local/share", "#{HOMEBREW_PREFIX}/share" if OS.linux?
+    if OS.linux?
+      inreplace "src/cpp/rawtoaces_util/image_converter.cpp", "/usr/local/share",
+"#{HOMEBREW_PREFIX}/share"
+    end
+
+    if OS.mac? && MacOS.version <= :sequoia
+      # Link LLVM's libc++ as the system one lacks floating-point `std::from_chars` before macOS 26
+      ENV.prepend_path "HOMEBREW_LIBRARY_PATHS", formula_opt_lib("llvm")/"c++"
+      ENV.append_to_cflags "-D_LIBCPP_DISABLE_AVAILABILITY"
+    end
 
     args = %w[
       -DRTA_INSTALL_DATABASE=OFF

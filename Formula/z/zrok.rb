@@ -1,34 +1,46 @@
 class Zrok < Formula
   desc "Geo-scale, next-generation sharing platform built on top of OpenZiti"
   homepage "https://zrok.io"
-  url "https://github.com/openziti/zrok/releases/download/v2.0.4/source-v2.0.4.tar.gz"
-  sha256 "4da44266316277b4f4b219dd22098534d273f52b08950fca1b22914aebf6f393"
+  url "https://github.com/openziti/zrok/releases/download/v2.0.12/source-v2.0.12.tar.gz"
+  sha256 "764ea725f5d9e0e6d4f408b6f979c4946f4f39c91cd1b7ed7168e341eb323cda"
   # The main license is Apache-2.0. ACKNOWLEDGEMENTS.md lists licenses for parts of code
   license all_of: ["Apache-2.0", "BSD-3-Clause", "MIT"]
   head "https://github.com/openziti/zrok.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d3f28ef52ca95f59282e29d00c11e6db201dc2e792e194db097c52b999b938f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "760e4375381783fcd3180aa1531dda2f40f435fc93eb4c3863c73b552c393d97"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c387edac9bf6497af920b5d217f744ba11fd49c23287265f4e4e3535328c4a0c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "64831f44f09304a5570170dbac396716425f08b6c4b1c99ef50f0668c80f8c6c"
-    sha256 cellar: :any,                 arm64_linux:   "dc0eaa34fcb11f82bbc52212ed2e16d44c9105beaed9fde2ad2e02f8674836ab"
-    sha256 cellar: :any,                 x86_64_linux:  "f1b8406ba51ec78b24be8c118d121c47821876e78f8f123731febe36fa4fc890"
+    manifest_sha256 "162f4984b452a1298dd3821c6a6d9e935f5443f4c0e7c9e10086f0d000f226a6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c6f628b2770433b397e001435398a6d431491686d46ddc7f9e2e3b6ccd26313"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf34445b11e4f4777df7af075feeba1c4c2405cde639781813533e9136be7a96"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4e2caf4057ecc8007a851846949e84e362175f74543f36be02330feb5a92fc19"
+    sha256 cellar: :any,                 arm64_linux:       "74d85d570077ceadfe4e22956410d2d5ef2b471c7ec79275f08c297525edd74f"
+    sha256 cellar: :any,                 x86_64_linux:      "afe1bb06701c661438f6a8a0abd68fbee13ce2371171585005ff6c770c761fc2"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
 
-  def install
-    ["ui", "agent/agentUi"].each do |ui_dir|
-      cd "#{buildpath}/#{ui_dir}" do
+  deny_network_access!
+
+  def ui_dirs = ["ui", "agent/agentUi"]
+
+  def fetch
+    ui_dirs.each do |ui_dir|
+      cd ui_dir do
         system "npm", "install", *std_npm_args(prefix: false)
+      end
+    end
+    system "go", "mod", "download"
+  end
+
+  def install
+    ui_dirs.each do |ui_dir|
+      cd ui_dir do
         system "npm", "run", "build"
       end
     end
 
     # Workaround to avoid patchelf corruption when cgo is required (for go-sqlite3)
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       ENV["CGO_ENABLED"] = "1"
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"

@@ -1,10 +1,10 @@
 class Sbcl < Formula
   desc "Steel Bank Common Lisp system"
   homepage "https://www.sbcl.org/"
-  url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.8/sbcl-2.6.8-source.tar.bz2"
-  sha256 "ad5126dfdfba5db27ee77bcc25893020fe522d0b7653d45b4c4795ade3ddc23d"
+  url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.11/sbcl-2.6.11-source.tar.bz2"
+  sha256 "198009fd584aa45e4a580d3f73957d50f549c4e9d98f51b08709d407ebbe634f"
   license all_of: [:public_domain, "MIT", "Xerox", "BSD-3-Clause"]
-  compatibility_version 7
+  compatibility_version 10
   head "https://git.code.sf.net/p/sbcl/sbcl.git", branch: "master"
 
   livecheck do
@@ -12,11 +12,12 @@ class Sbcl < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0054638247d463759dd1dfc8694cf519c7ceb690f6cc5471f8d09bc54ef59a5c"
-    sha256 cellar: :any, arm64_sequoia: "4f79a06ecba982c60ace2bf96d54630beab47782c661741d809fb2789a61d671"
-    sha256 cellar: :any, arm64_sonoma:  "4c84064407869d59632862316bc4a510235473e0151821c69938c166ad9b7c99"
-    sha256 cellar: :any, arm64_linux:   "6412eeed9d5da9a114d32a5b6bbde3f43651055ca954fe0c794551f2d12c1952"
-    sha256 cellar: :any, x86_64_linux:  "582df812e4fe1d8950bca523c041db3003d4aa85c1fb057e4558da48f01cf5de"
+    manifest_sha256 "eadf8069a8a7f847a9509601e1c91c5ba236f355027a028af407f4de808f936b"
+    sha256 cellar: :any, arm64_golden_gate: "13af7a02f322968c178fe0f7121c4e55464f5f68d0c9173cf4a9ce1c2565b14e"
+    sha256 cellar: :any, arm64_tahoe:       "6c30caa5845495ff504772c986a0b5181e3523cd7c0e2c3c6557501bd5d5fa3d"
+    sha256 cellar: :any, arm64_sequoia:     "5042c055b7aeac27ff16432482e703bb2851694fa388b2cbb413ed5ba0321e52"
+    sha256 cellar: :any, arm64_linux:       "439bbf8a65a5130f8f481da8d939652f362fda15e5d889329bc33a1f6e2d5edf"
+    sha256 cellar: :any, x86_64_linux:      "a8e53abc4328dbab833a05391453d7a5345c1d94d0f28c13dadbc9da493243b9"
   end
 
   depends_on "ecl" => :build
@@ -28,6 +29,8 @@ class Sbcl < Formula
     file "Patches/sbcl/revert-utf8-c-string-simd-regression.patch"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     # Remove non-ASCII values from environment as they cause build failures

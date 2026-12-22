@@ -11,12 +11,15 @@ class XcodeBuildServer < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
+    manifest_sha256 "0dfb4456fccabb0c247b7b471bee5cbb177b7389521cf256a3fe4916979ef5a4"
     sha256 cellar: :any_skip_relocation, all: "61793d886e98bf6a18b02c32944dfd9f98b0186040f3abc5816802840a8dfe91"
   end
 
   depends_on :macos
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]

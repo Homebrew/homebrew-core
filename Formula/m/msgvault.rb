@@ -1,26 +1,37 @@
 class Msgvault < Formula
   desc "Archive a lifetime of email and chat with offline search and analytics"
   homepage "https://github.com/kenn-io/msgvault"
-  url "https://github.com/kenn-io/msgvault/archive/refs/tags/v0.19.3.tar.gz"
-  sha256 "2aa8dc6c3228acb8d94920714fe32617dfd85dc6d02d3aa9c0d511df9e330401"
+  url "https://github.com/kenn-io/msgvault/archive/refs/tags/v0.28.0.tar.gz"
+  sha256 "b23779a4df0f56fd1a311a84280649618dcfb0e81037ddf4920985d362b3f7b7"
   license "MIT"
   head "https://github.com/kenn-io/msgvault.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "2b7bc4fa9802ce4afaa14a7741ed3b8963cf2dd4ddb219bfec9bb98966bcaca4"
-    sha256 cellar: :any, arm64_sequoia: "18d799c24f15051bf52780f891dd61608dbb46ca5ddfe6618f96d4e0096938da"
-    sha256 cellar: :any, arm64_sonoma:  "caef7d82dbac2caddb1a7fd47529d9334096dc1801ad1d70c68fc24e04397a51"
-    sha256 cellar: :any, sonoma:        "650b911af7f0f0153b5817cb50fca1f2fc405430c8f5402a7a3377367e29a242"
-    sha256 cellar: :any, arm64_linux:   "f7e7d23c99a68bfc73e07b913a3489ce69d89ec35020b72389334ce662d5468d"
-    sha256 cellar: :any, x86_64_linux:  "e612f94d976567fb03d614baf1cb5a80de80f9576f1af3d7fdf46e0e7ad0425e"
+    manifest_sha256 "86f0989953d6c09bb1964eebdff06f40b178cf9375c174ff0da584018f8a14cc"
+    sha256 cellar: :any, arm64_golden_gate: "4a568842a745e47c727ca9feea59b9400316c60ccb4229e7f0472f460e7ad7d4"
+    sha256 cellar: :any, arm64_tahoe:       "0ac8976dc0b9d7b88786488d4f83708c960559a3b79741981d4fed42983f2920"
+    sha256 cellar: :any, arm64_sequoia:     "ccb1decd38bba3657fd4debfd9a91f7c89989710829c7eb45631f90ef06ccd99"
+    sha256 cellar: :any, arm64_linux:       "264d2d64cfe87fd938c84358473fb1b7e5ac14e94acc35457607b771232372eb"
+    sha256 cellar: :any, x86_64_linux:      "2465b1ac3774d0bc0e8c0fbb81925f519cb2b0bba43b85b2a8bb7d05dcdc508a"
   end
 
+  depends_on "bun" => :build
   depends_on "go" => :build
+  depends_on "node" => :build
   depends_on "duckdb"
 
   uses_from_macos "sqlite" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+    system "make", "web-install"
+  end
+
   def install
+    system "make", "web-embed"
+
     ENV["CGO_ENABLED"] = "1"
     # DuckDB is linked dynamically against this formula via the duckdb_use_lib
     # tag, rather than the duckdb-go bindings' vendored static library.
@@ -35,14 +46,22 @@ class Msgvault < Formula
 
   test do
     ENV["MSGVAULT_HOME"] = testpath
+    port = free_port
+    (testpath/"config.toml").write <<~TOML
+      [server]
+      api_port = #{port}
+    TOML
 
     system bin/"msgvault", "init-db"
     assert_path_exists testpath/"msgvault.db"
+    assert_match "<title>msgvault</title>", shell_output("curl --fail --silent http://127.0.0.1:#{port}/")
 
     # Build the analytics cache, which runs DuckDB's Parquet ETL over the (empty)
     # database and so exercises the dynamically linked libduckdb.
     system bin/"msgvault", "build-cache"
 
     assert_match(/Messages:\s+0/, shell_output("#{bin}/msgvault stats"))
+  ensure
+    system bin/"msgvault", "daemon", "stop"
   end
 end

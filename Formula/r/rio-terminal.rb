@@ -1,8 +1,8 @@
 class RioTerminal < Formula
   desc "Hardware-accelerated GPU terminal emulator powered by WebGPU"
   homepage "https://rioterm.com/"
-  url "https://github.com/raphamorim/rio/archive/refs/tags/v0.5.27.tar.gz"
-  sha256 "860cb019a4f6a87bffb786ac2408f51f7c7f09551be234355fb3fd4feeac5331"
+  url "https://github.com/raphamorim/rio/archive/refs/tags/v0.5.32.tar.gz"
+  sha256 "04e276bc5613a79cb2826a7fe5439c6a6b4bde8560bfd674d79beb5de61a75ac"
   license "MIT"
   head "https://github.com/raphamorim/rio.git", branch: "main"
 
@@ -13,9 +13,10 @@ class RioTerminal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cc3e184e29e3031cf8da4713a02544c2ceab92173ac02451466e05c0029372e9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a88bc5884c178ebf46b988a538cf2ea3bfdae63a7dca6ec33adc7922e540bbc9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bacf20df6f54d8bcedf1599cbd63fd407a5911f31627b7b2f89de2e38f898a2e"
+    manifest_sha256 "9a405f5d82ef46bc4644938916a7f48ce4b9c81844d5509cd300193ff0f93289"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "15cff4507860d814efecec6854eaf0fa2004dd6acdf2fccbced78bb03a5c1c92"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e22fe8233e82605825e0dbcc984298751ebbff0e42a4e768332ce7b3afaa877a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9c05e38564232404632074b07a2bd719e5e1169753cc5cf4927930911cc90ef5"
   end
 
   depends_on "rust" => :build
@@ -24,7 +25,12 @@ class RioTerminal < Formula
   depends_on :macos
 
   conflicts_with "rasterio", because: "both install `rio` binaries"
-  conflicts_with cask: "rio", because: "both install `rio` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "frontends/rioterm")

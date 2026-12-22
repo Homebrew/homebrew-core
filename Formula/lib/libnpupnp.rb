@@ -1,9 +1,10 @@
 class Libnpupnp < Formula
   desc "C++ base UPnP library, derived from Portable UPnP, a.k.a libupnp"
   homepage "https://www.lesbonscomptes.com/upmpdcli/npupnp-doc/libnpupnp.html"
-  url "https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.0.tar.gz"
-  sha256 "082d999178291ed45ae24c3fd9e781120d3ec94d61d11121e5bac90c69365cda"
+  url "https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.3.tar.gz"
+  sha256 "4cbe4fcb1c4e44c3d1124ed75ec0c201adb4c332fd79a969f2eef94c109bfa8e"
   license "BSD-3-Clause"
+  compatibility_version 1
   head "https://framagit.org/medoc92/npupnp.git", branch: "master"
 
   livecheck do
@@ -12,12 +13,12 @@ class Libnpupnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "141b316ada0746285ff9a60a7dc2c50437b1ea741060ec3a5e59200c92b1e6c2"
-    sha256 cellar: :any, arm64_sequoia: "3f4a7e43041ff717d6e88c893aa0dd62085aebd53a0e2e406bcab3a510f15cb4"
-    sha256 cellar: :any, arm64_sonoma:  "ca8a751ce725212d714e7a7391c32ced32d704745f9cc6d4a350b1242df93eca"
-    sha256 cellar: :any, sonoma:        "9a70d482ade51403f72493297d03b5a554eccd60d06d9c4fdf80b4f36641710a"
-    sha256               arm64_linux:   "c57d0db7317e803bf566e234baaf178cdd14b6263091973b67e7895c677309e9"
-    sha256               x86_64_linux:  "0c9a6ac376600e8456a7fcd6254216a3b80a721a691899b7ef8488ef370a9671"
+    manifest_sha256 "a90b020942dfecf6fabc7bdd42a7d7b35ef9d75cb8fd662d6d34ab2d3227d98c"
+    sha256 cellar: :any, arm64_golden_gate: "c60bf5f6444b74166b642d12dbd06b1d0f7ad79af9bccdb09e7fd40970d9753f"
+    sha256 cellar: :any, arm64_tahoe:       "4eb1f20ba29b2e295cf18f607c51950866edeb1602e156915a4e75c46ee801e7"
+    sha256 cellar: :any, arm64_sequoia:     "a7b1e0c18b128dd9c54168cbc8a7c4563469310b194c5c05cb34192dbc0b6def"
+    sha256 cellar: :any, arm64_linux:       "b8f64db2afc7eb78e56c7f365858bddcb7fe5c4a328b74feaa09a81cbfd28117"
+    sha256 cellar: :any, x86_64_linux:      "9c23dfe6905791db0dbcf38866fae53cf908c3e4bddbcad6b94dc3107d3bd9e7"
   end
 
   depends_on "meson" => :build
@@ -27,6 +28,8 @@ class Libnpupnp < Formula
 
   uses_from_macos "curl"
   uses_from_macos "expat"
+
+  allow_network_access! :test
 
   def install
     system "meson", "setup", "build", *std_meson_args

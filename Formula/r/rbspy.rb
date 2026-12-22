@@ -1,20 +1,26 @@
 class Rbspy < Formula
   desc "Sampling profiler for Ruby"
   homepage "https://rbspy.github.io/"
-  url "https://github.com/rbspy/rbspy/archive/refs/tags/v0.51.0.tar.gz"
-  sha256 "56c574d1f3f1e57d961b6e2fd383497c68e7490c3968f6358e151645a3612eed"
+  url "https://github.com/rbspy/rbspy/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "0108a8539103fe9ba86bb4500a7ec6d67770681eb02a1c84196e4fa7664a5ae4"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6cf0ac649b88792c7957890107b4e492fa558a190df861fc4e430651c7e33a9a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "241fe2fee5f44f9fc80e872a80394816048c86c2476631b7f41feb68f0b8a5c8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "27950ddb3a5c6c72374edd036c613d63979520c790ab4c0b79fbb0f1380be971"
-    sha256 cellar: :any_skip_relocation, sonoma:        "90323590ae132f4879603a264c37cb3335456ec13e9f9c9d04fa63bacec78076"
-    sha256 cellar: :any,                 arm64_linux:   "fffca2ba973325b61a0c7e65e713c00521c36e5128f8082f8c1e5b6f51e33348"
-    sha256 cellar: :any,                 x86_64_linux:  "4c15d92f5a198ed23f67c096062a1cc425571b0ca337bdd56a3fbfeac8046832"
+    manifest_sha256 "ddd1940f8862143d7ec2d2e789a0d39e85b02856c420608ca8570248e6e1e3de"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8110804d5150b2e7ec98213d50f86f100f9dc36c815798b9ca2cc715244331a6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bb0b474f4f1096c43bc3bad1a69a54eb171205565b7a0eac53bc31bffd9aaa1b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d73099add17f5f11f9813e1e6b452474a5d17ccb8fce020409035f576758b2ae"
+    sha256 cellar: :any,                 arm64_linux:       "78bb4516d0e2649878a209288cecd80252a40b655252637982ad331d87df1ad7"
+    sha256 cellar: :any,                 x86_64_linux:      "c6cb5c646d6e62ce9d943969fa0d2da827a14358ca7b6fb392919c99290c0eeb"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

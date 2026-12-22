@@ -1,20 +1,27 @@
 class AzureDev < Formula
   desc "Developer CLI that provides commands for working with Azure resources"
   homepage "https://aka.ms/azd"
-  url "https://github.com/Azure/azure-dev/archive/refs/tags/azure-dev-cli_1.33.0.tar.gz"
-  sha256 "3ee85bdfbaaf7bf9646bb46ca6afc901ee2480668469a7fc11288c373b0b968d"
+  url "https://github.com/Azure/azure-dev/archive/refs/tags/azure-dev-cli_1.41.0.tar.gz"
+  sha256 "0d7dc570a65122425be514e92422611c0e6dba81da088ce48f6b5009f665ab76"
   license "MIT"
   head "https://github.com/Azure/azure-dev.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "46e0188400149b6f1ce176b5b1cac626101b9e786e43774b6a4d8654fdcef0ae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "46e0188400149b6f1ce176b5b1cac626101b9e786e43774b6a4d8654fdcef0ae"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "46e0188400149b6f1ce176b5b1cac626101b9e786e43774b6a4d8654fdcef0ae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6562258b54ff78f553ed1ff50c13b11e78975d88249c3c447f6760317b8bf167"
-    sha256 cellar: :any,                 x86_64_linux:  "0090da01067ccc88f10b4f7979cb519ad4f1558fa4bdedd8cb16d9145cf87a28"
+    manifest_sha256 "35a42c287751f129fd476769aae0db984f30569df4d8a1ccff82376796899d63"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f16dbbcc320df1e7c090cef87634c55413d04ed690580e74324dd47f88c3db3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f16dbbcc320df1e7c090cef87634c55413d04ed690580e74324dd47f88c3db3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f16dbbcc320df1e7c090cef87634c55413d04ed690580e74324dd47f88c3db3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0c8ae2c6ca888ac7d8a9abef11c6582c332875125dfb3fc8ec856baa815a7ee"
+    sha256 cellar: :any,                 x86_64_linux:      "dd5cea8fc4088d106f60807df70b34de706b0ab2d56583cbb9b66a5d8224e9e7"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "cli/azd"
+  end
 
   def install
     # install file to be used to determine if azd was installed by brew
@@ -27,7 +34,8 @@ class AzureDev < Formula
     azd_version = if build.stable?
       "#{version} (commit 0000000000000000000000000000000000000000)"
     else
-      "#{File.read("cli/version.txt").strip} (commit #{Utils.git_head})"
+      cli_version = File.read("cli/version.txt").strip
+      "#{cli_version} (commit #{Utils.git_head})"
     end
     ldflags = %W[-X "github.com/azure/azure-dev/cli/azd/internal.Version=#{azd_version}"]
     system "go", "build", "-C", "cli/azd", *std_go_args(ldflags:, output: bin/"azd")

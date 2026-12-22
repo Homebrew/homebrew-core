@@ -1,18 +1,18 @@
 class LinkGrammar < Formula
   desc "Carnegie Mellon University's link grammar parser"
   homepage "https://github.com/opencog/link-grammar"
-  url "https://github.com/opencog/link-grammar/archive/refs/tags/link-grammar-5.13.0.tar.gz"
-  sha256 "a545b7efb7aceab2d8ad301466f199778a3da712928999ed8d66deb32ca3184f"
+  url "https://github.com/opencog/link-grammar/archive/refs/tags/link-grammar-5.13.2.tar.gz"
+  sha256 "6305b3c0d59dfbf0d0bafc715995beebf0e383a968f4cc7a665f313e69b4c059"
   license "LGPL-2.1-or-later"
   head "https://github.com/opencog/link-grammar.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "5082434ff9e6e700ef8355dbb540108970a46a576bd16adc45355d34942afe61"
-    sha256 arm64_sequoia: "31cc3eed5672970a75316f8d48d903929cb384f3431493276ad8f57595c9cb35"
-    sha256 arm64_sonoma:  "496da3ec09a9cd14994de8ca1e243f9246d6519df45c0cbedc43193a7a4fb13e"
-    sha256 sonoma:        "547980bfce54be897fb4095e0a172523e96574d668d881dfe6788bf8783e6427"
-    sha256 arm64_linux:   "33ffa53d4b71da419d2216e3d108ede83b23655ae0bddb3afab8f4f27be964b0"
-    sha256 x86_64_linux:  "3c3a54388b2f5f386aa59849f1f5f6197c09a97da3b62bfaa1232eb0d820e093"
+    manifest_sha256 "0aa9b4474073056829b4cdc920ad83a43bc1c96e4f637df6190386f0d6c4cf06"
+    sha256 arm64_golden_gate: "df4989f8020fcf54254062dada9d39ef80ed6826afec3d8e13f4141131f79dd3"
+    sha256 arm64_tahoe:       "4cac74fb29fea4f6709a1905bc4f1caa6fc24910e93bd98a9c471e5bb950f33b"
+    sha256 arm64_sequoia:     "c9ff87eb8de5efef331db31ca20054748adac2bb18c690811732884293115ed0"
+    sha256 arm64_linux:       "da01a52e00f81a451a10d707f1647e94daee63a698b280c4fd33f4d7cfab0384"
+    sha256 x86_64_linux:      "01f361dbbeee35e05e0b72ef712fa349c2935cb29465bda6c4379baef4f9ef74"
   end
 
   depends_on "ant" => :build
@@ -21,12 +21,14 @@ class LinkGrammar < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "swig" => :build
 
   uses_from_macos "flex" => :build
   uses_from_macos "libedit"
   uses_from_macos "sqlite"
+
+  deny_network_access!
 
   def install
     # Fix compile with newer Clang

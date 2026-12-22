@@ -6,12 +6,14 @@ class Adapterremoval < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ef915d8223ce4dc9d1a2ba7b67fabd01b75fc08cfa0830f48ffb6c757f3204fb"
-    sha256 cellar: :any, arm64_sequoia: "5c00a2d2b507a17d9d569eb247a2dfdef49b5c3ac3b073f920c23abaaf05ea34"
-    sha256 cellar: :any, arm64_sonoma:  "0808fd52d51e7b1ef9664120fbdf203f7910de67279b1c7c45e50c4a49e0aa2d"
-    sha256 cellar: :any, sonoma:        "06ca0d1c4b56b3a8f5ee607926a151e261f0e92bb77265640bb5bf4e8fec5d1b"
-    sha256               arm64_linux:   "c9d06e27db10962db51126eddcd4254d40181564f6cda562cf1196ac4f6a881f"
-    sha256               x86_64_linux:  "9457322cda074f23c4965f72e6f3d51ab42767c47df8fa35d4bdf62b2de955df"
+    manifest_sha256 "d4cdb4a6fde00fa3868cb9f3ba1ba440fc8b3e1b7d27bcc5f830955c0c2aa2bb"
+    sha256 cellar: :any, arm64_golden_gate: "7f2a7105053319443bdc56bfd9408d4f496bdd281d800b1e532dc765a9573ef0"
+    sha256 cellar: :any, arm64_tahoe:       "ef915d8223ce4dc9d1a2ba7b67fabd01b75fc08cfa0830f48ffb6c757f3204fb"
+    sha256 cellar: :any, arm64_sequoia:     "5c00a2d2b507a17d9d569eb247a2dfdef49b5c3ac3b073f920c23abaaf05ea34"
+    sha256 cellar: :any, arm64_sonoma:      "0808fd52d51e7b1ef9664120fbdf203f7910de67279b1c7c45e50c4a49e0aa2d"
+    sha256 cellar: :any, sonoma:            "06ca0d1c4b56b3a8f5ee607926a151e261f0e92bb77265640bb5bf4e8fec5d1b"
+    sha256               arm64_linux:       "c9d06e27db10962db51126eddcd4254d40181564f6cda562cf1196ac4f6a881f"
+    sha256               x86_64_linux:      "9457322cda074f23c4965f72e6f3d51ab42767c47df8fa35d4bdf62b2de955df"
   end
 
   depends_on "meson" => :build

@@ -1,8 +1,8 @@
 class TinyRemapper < Formula
   desc "Tiny, efficient tool for remapping JAR files using \"Tiny\"-format mappings"
   homepage "https://fabricmc.net/"
-  url "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.14.1/tiny-remapper-0.14.1-fat.jar"
-  sha256 "3d54d68fc747e0799f1080833aad2196fae8007ee9d588e5663dbc1258ff544b"
+  url "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0-fat.jar"
+  sha256 "ca93f562ab05daea928c7b89a355188c068d6154c9f7f485e8704dbaf35bfd44"
   license "LGPL-3.0-only"
 
   livecheck do
@@ -11,18 +11,25 @@ class TinyRemapper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "5876ea3e7f013a4b16ec3ba4cc44e32edd0fd058291ea33b0658f8336b7790fb"
+    manifest_sha256 "c5aa47b0068c0eb6922daf27cbef2b8848313b240688f7479eae3a4d97c2def2"
+    sha256 cellar: :any_skip_relocation, all: "8137195f809c8c06fdb9e70153728cebaf0755f4cc426ecfadbd10812531f4cc"
   end
 
-  depends_on "openjdk"
+  # TODO: Switch back to `openjdk` once a release bundles an ASM that supports
+  # class file major version 71 (JDK 27); 0.14.1 fails with
+  # "Unsupported class file major version 71".
+  depends_on "openjdk@25"
 
   def openjdk
-    Formula["openjdk"]
+    Formula["openjdk@25"]
   end
+
+  deny_network_access!
 
   def install
     libexec.install "tiny-remapper-#{version}-fat.jar"
-    bin.write_jar_script libexec/"tiny-remapper-#{version}-fat.jar", "tiny-remapper"
+    bin.write_jar_script libexec/"tiny-remapper-#{version}-fat.jar", "tiny-remapper",
+                         java_version: "25"
   end
 
   test do

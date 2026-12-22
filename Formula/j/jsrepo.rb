@@ -1,20 +1,22 @@
 class Jsrepo < Formula
   desc "Build and distribute your code"
   homepage "https://jsrepo.dev/"
-  url "https://registry.npmjs.org/jsrepo/-/jsrepo-3.8.1.tgz"
-  sha256 "bc1c7da93e84144f8b5644beefed26848083e1c023866848030ff811b12a0d3c"
+  url "https://registry.npmjs.org/jsrepo/-/jsrepo-3.8.5.tgz"
+  sha256 "584644b661dcd7a47440e3d0c010e0c3eb86173a2a1b862e2af1df9a91ab5b52"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "60738222814804c43a0a3331d69615b2d01105bbd169bc1e0c729be72d4716a9"
-    sha256 cellar: :any,                 arm64_sequoia: "f5930ad2a456251b7b1e8c29403e2d05ad13f397cfca338a49c453d27af10741"
-    sha256 cellar: :any,                 arm64_sonoma:  "f5930ad2a456251b7b1e8c29403e2d05ad13f397cfca338a49c453d27af10741"
-    sha256 cellar: :any,                 sonoma:        "80cb4ca3fefd204c3cec450725dacce894ee17356bfe7af930c35a8237709e9f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9f3bb2af1fd0dc7efc12c69d52f5ed4dec8ae9fb3e835f556b543f9e703976c9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "80102f13fe2ed38139d2a6f557851ab3d30f94886ea2e34e09d05335754c68f2"
+    manifest_sha256 "521304f106f35cdc3df9a6b28e38a417c9e4bce34d921da7d18ff9a406447cc6"
+    sha256 cellar: :any,                 arm64_golden_gate: "097da26e06639bedef0f52d9c59a988024ab43d0108448e51271da4218ac922f"
+    sha256 cellar: :any,                 arm64_tahoe:       "097da26e06639bedef0f52d9c59a988024ab43d0108448e51271da4218ac922f"
+    sha256 cellar: :any,                 arm64_sequoia:     "097da26e06639bedef0f52d9c59a988024ab43d0108448e51271da4218ac922f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "63a6bb57ba99e7b1f00e35e907a39c50c013cba833c09ac41b633d96e423c812"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "34ff6da3d50c48ee4a5f122422623a556aeecf9f3ef00a0bc70ad451dd879417"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

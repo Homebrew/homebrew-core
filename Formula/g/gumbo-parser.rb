@@ -1,24 +1,25 @@
 class GumboParser < Formula
   desc "C99 library for parsing HTML5"
   homepage "https://codeberg.org/gumbo-parser/gumbo-parser"
-  url "https://codeberg.org/gumbo-parser/gumbo-parser/archive/0.13.2.tar.gz"
-  sha256 "90bea83283760339da194fb90112a532854c13cd1eabdabc7ef7a4dede1dbc9d"
+  url "https://codeberg.org/gumbo-parser/gumbo-parser/archive/0.14.1.tar.gz"
+  sha256 "ba5d13b9b508ec693613b3b61518163aced38f8e885f7e28dc047348a4e61365"
   license "Apache-2.0"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "5f81617fa746f60ded3bddbb1254836ede96ed65636f382122c72462a8cc11dd"
-    sha256 cellar: :any, arm64_sequoia: "b3524456aa1c3de29e95b03a256327a2fb1558e542828abb55f34b875600ad5a"
-    sha256 cellar: :any, arm64_sonoma:  "7305c72642f1d6d2f1ab3cfd105bcbca0d2dbce20b7bb85e597dcfe5f0505853"
-    sha256 cellar: :any, sonoma:        "a0a1b68812151bf187dfb4076c8f9e629f7fb8152f7eef52d325210f2db01613"
-    sha256 cellar: :any, arm64_linux:   "b3ceb5af160a71cf77155b4f407eef8a1145640f6a2a9887b8a70f87dc0fb9dc"
-    sha256 cellar: :any, x86_64_linux:  "17adb02cec39144ccfe37434a890131dbca55e4452648740bff1e5350c41df04"
+    manifest_sha256 "843a3698103cf5c9ea1741e4d555c4f6cc36570710d285522632cad489f68e72"
+    sha256 cellar: :any, arm64_golden_gate: "4b8258521e8264f4c1ce161bf8010e8a3bea82a45cb5964979de8f59b5407aad"
+    sha256 cellar: :any, arm64_tahoe:       "f249b09f0538e5150e94cf91bb606a1593c12ebf8939b9b49bd1d8716b342667"
+    sha256 cellar: :any, arm64_sequoia:     "f25fd6ba73915738e518a72469eb9cc6b2a7ad96dea0c63e9e0fcf891ac6369c"
+    sha256 cellar: :any, arm64_linux:       "b392c88b12b3a03ce0d3b526d801e63deb8c3ea3b5da0c557b3981c6f6536427"
+    sha256 cellar: :any, x86_64_linux:      "27d8f965b1538d6427a962e1ebf8908bb263f3ac0aa634e33ccbac4bef51987b"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
+
+  deny_network_access!
 
   def install
     system "./autogen.sh"

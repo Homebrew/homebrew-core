@@ -1,33 +1,21 @@
 class ApacheArrow < Formula
   desc "Columnar in-memory analytics layer designed to accelerate big data"
   homepage "https://arrow.apache.org/"
+  url "https://www.apache.org/dyn/closer.lua?path=arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz"
+  mirror "https://archive.apache.org/dist/arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz"
+  sha256 "1dd1b6701d9de58a4ed82b107539682f46ef6b9e22747e18e03204125c05a987"
   license "Apache-2.0"
-  revision 5
-  compatibility_version 3
+  revision 6
+  compatibility_version 4
   head "https://github.com/apache/arrow.git", branch: "main"
 
-  stable do
-    url "https://www.apache.org/dyn/closer.lua?path=arrow/arrow-25.0.1/apache-arrow-25.0.1.tar.gz"
-    mirror "https://archive.apache.org/dist/arrow/arrow-25.0.1/apache-arrow-25.0.1.tar.gz"
-    sha256 "43d5de0a581f43cf63a2c06b4dcf13b9ff6fcd800f023324596e5781093bc500"
-
-    # Apply commit from Debian maintainer's upstream PR to support CPUs older than SSE4.2.
-    patch do
-      on_intel do
-        url "https://github.com/apache/arrow/commit/d048f71964fe2df5540be2256048eb15f830962b.patch?full_index=1"
-        sha256 "1a6b6924e505f4d1c70a24240e52be90b00aa25b116e7db52fd69f76d2b7e189"
-        type :backport
-        resolves "https://github.com/apache/arrow/pull/50547"
-      end
-    end
-  end
-
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "44d5ae8fb0e6da618bdc437d1e29c37c23eabdd89bbdcd5ce1514fd50a136454"
-    sha256 cellar: :any, arm64_sequoia: "765d8f9d70326d0bfd9a3e19e9f5f3a5f06dc9d3a9af37a6ce448e63484145f3"
-    sha256 cellar: :any, arm64_sonoma:  "3dd69c6e0799074a0cf357ed8842937e6a32309ab3a693d5567653009222bd8f"
-    sha256               arm64_linux:   "1dc5c127f5b8411771fe23f2572b1324f4ecfbbdfe55157e386c04ae49649e1f"
-    sha256               x86_64_linux:  "8a10b4b625932f9724d6e648c9acdcc8a134be0e4a0f7421df133b94a0038325"
+    manifest_sha256 "03b3d2a311d0a1c60fd7b630b33a50eb82dda73bdf048a81d74bbda5f0df9d6d"
+    sha256 cellar: :any, arm64_golden_gate: "d54f573704e5f1b61f95260cd086d9c3ff34623f8effadf03a694fa191132108"
+    sha256 cellar: :any, arm64_tahoe:       "70d501f4d23a459861d42fab987432f393082940562bc91a29f8f740874a7205"
+    sha256 cellar: :any, arm64_sequoia:     "8ad6491a1861f382ab5e75b4794de194af8c26589996a2d42dca80fbf1c6bc29"
+    sha256               arm64_linux:       "5655604c85c5be9334b7f1e5753723c4145aaefd7f07e051045f974be44eabf7"
+    sha256               x86_64_linux:      "1794b6e5dcd1b1c548b78c35828ec1901eeff81f065be969336b95c0aacd19c3"
   end
 
   depends_on "boost" => :build
@@ -40,13 +28,15 @@ class ApacheArrow < Formula
   depends_on "aws-sdk-cpp"
   depends_on "brotli"
   depends_on "grpc"
-  depends_on "llvm@22"
+  depends_on "llvm"
   depends_on "lz4"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "protobuf"
   depends_on "re2"
+  depends_on "simdjson"
   depends_on "snappy"
   depends_on "thrift"
+  depends_on "uriparser"
   depends_on "utf8proc"
   depends_on "zstd"
 
@@ -62,12 +52,27 @@ class ApacheArrow < Formula
     cause "fails handling PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED"
   end
 
+  resource "mimalloc" do
+    url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.4.1.tar.gz"
+    sha256 "37107a52c16baa80c5f74861dddda7b27bb9949e41a6637691867a94c88ca446"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/apache/arrow/refs/tags/apache-arrow-#{LATEST_VERSION}/cpp/thirdparty/versions.txt"
+      regex(/^ARROW_MIMALLOC_BUILD_VERSION=v?(\d+(?:\.\d+)+)$/i)
+    end
+  end
+
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
 
+    resource("mimalloc").stage("mimalloc")
+    ENV["ARROW_MIMALLOC_URL"] = buildpath/"mimalloc"
+
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
-      -DLLVM_ROOT=#{formula_opt_prefix("llvm@22")}
+      -DLLVM_ROOT=#{formula_opt_prefix("llvm")}
       -DARROW_DEPENDENCY_SOURCE=SYSTEM
       -DARROW_ACERO=ON
       -DARROW_COMPUTE=ON

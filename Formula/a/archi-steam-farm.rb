@@ -2,8 +2,8 @@ class ArchiSteamFarm < Formula
   desc "Application for idling Steam cards from multiple accounts simultaneously"
   homepage "https://github.com/JustArchiNET/ArchiSteamFarm"
   url "https://github.com/JustArchiNET/ArchiSteamFarm.git",
-      tag:      "6.3.9.6",
-      revision: "e8733970dd9a240ab357ab85d2d7155b6ec0427e"
+      tag:      "7.0.0.12",
+      revision: "8591054ad16ce2c492321158a9e756c3773a37c7"
   license "Apache-2.0"
   head "https://github.com/JustArchiNET/ArchiSteamFarm.git", branch: "main"
 
@@ -13,37 +13,55 @@ class ArchiSteamFarm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "91f7b543782cdf86f4b0a3bdbb215287f7a3e1f85d6eccc1529316a72a964be8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4819ee9cbae68467af3063c5973d940aa579db7cb81bc0b1b1320d7db9f53807"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3430a9ff96d501a41c383eef3d5edba8b22f8b51d280b6e3462f70dd7e33b702"
-    sha256 cellar: :any,                 arm64_linux:   "ccad4f1dbb20ce658740894c47eb65b71e61bfdac14c81c6d0f6257b4f2578c2"
-    sha256 cellar: :any,                 x86_64_linux:  "4f90f37c7993ec28709db6e46eef98a8d475d8cb99d28b947a0d6b483744e8e3"
+    manifest_sha256 "326fb63a75938a114cf480cb7a1630910e150be814270b4fc933a65cec3e556f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c63d430a2a31155f2c904d82fe9dd3f52b9e98634a8cb9abc0a9444e408700df"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24a257f7db47359d0e3570818779b24535de635b99ad7f011aa0fa516059357b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc8b6b34584921f864e962b3bd07578730d6d97541fa4a0438da3a732defadff"
+    sha256 cellar: :any,                 arm64_linux:       "db370c8c3e69a04767933f2ad8514e8561427b32ccfbaa85752fc95dfb170776"
+    sha256 cellar: :any,                 x86_64_linux:      "7e805a0724d3eecc5eee6fc1997a0d03f7b32711034255d4c25ed1988752c07f"
   end
 
   depends_on "node" => :build
   depends_on "dotnet"
 
-  def install
-    plugins = %w[
+  deny_network_access!
+
+  def plugins
+    %w[
       ArchiSteamFarm.OfficialPlugins.ItemsMatcher
       ArchiSteamFarm.OfficialPlugins.MobileAuthenticator
     ]
+  end
 
-    dotnet = Formula["dotnet"]
+  def dotnet = dep("dotnet").to_formula
+
+  def fetch
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+    system "npm", "ci", "--prefix", "ASF-ui"
+    system "dotnet", "restore", "ArchiSteamFarm", "--use-current-runtime",
+           "-p:TargetFrameworks=net#{dotnet.version.major_minor}"
+    plugins.each do |plugin|
+      system "dotnet", "restore", plugin, "--use-current-runtime",
+             "-p:TargetFrameworks=net#{dotnet.version.major_minor}"
+    end
+  end
+
+  def install
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+
     args = %W[
       --configuration Release
       --framework net#{dotnet.version.major_minor}
+      --no-restore
       --no-self-contained
       --use-current-runtime
     ]
     asf_args = %W[
       --output #{libexec}
       -p:AppHostRelativeDotNet=#{dotnet.opt_libexec.relative_path_from(libexec)}
-      -p:PublishSingleFile=true
     ]
 
-    system "npm", "ci", "--no-progress", "--prefix", "ASF-ui"
-    system "npm", "run-script", "deploy", "--no-progress", "--prefix", "ASF-ui"
+    system "npm", "run-script", "deploy", "--prefix", "ASF-ui"
 
     system "dotnet", "publish", "ArchiSteamFarm", *args, *asf_args
     plugins.each do |plugin|
@@ -63,9 +81,10 @@ class ArchiSteamFarm < Formula
   end
 
   test do
-    _, stdout, wait_thr = Open3.popen2("#{bin}/asf")
-    assert_match version.to_s, stdout.gets("\n")
-  ensure
-    Process.kill("TERM", wait_thr.pid)
+    Open3.popen2("#{bin}/asf") do |_, stdout, wait_thr|
+      assert_match version.to_s, stdout.gets("\n")
+    ensure
+      Process.kill("TERM", wait_thr.pid)
+    end
   end
 end

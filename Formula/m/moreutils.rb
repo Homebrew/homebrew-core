@@ -1,8 +1,8 @@
 class Moreutils < Formula
   desc "Collection of tools that nobody wrote when UNIX was young"
   homepage "https://joeyh.name/code/moreutils/"
-  url "https://git.joeyh.name/index.cgi/moreutils.git/snapshot/moreutils-0.70.tar.gz"
-  sha256 "f2bf46d410ba567cc8d01507e94916994e48742722e690dc498fab59f5250132"
+  url "https://deb.debian.org/debian/pool/main/m/moreutils/moreutils_0.70.orig.tar.xz"
+  sha256 "a844c5e3360a73d12c0a5624750ecc1969d64afea2e84925328f137576e2eb55"
   license all_of: [
     "GPL-2.0-or-later",
     { any_of: ["GPL-2.0-only", "Artistic-2.0"] },
@@ -15,14 +15,13 @@ class Moreutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bb9c8584114eafbe7eab4f89b0502d72688b7ea7d1dea6fd485a1bd5e5541149"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4d054e5d66851413c272c39e156a48467f39959e89c84f91c1de41cd690c6b78"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fe0990b48df79c064ba76b72360019bea03328e6fcbd99a866ab9d6a1a37e95f"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "52bc03dcf5828555287e4f2ddd22da821a332a07f73118449dfd7fb9b86bf2dc"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e26e5d2933b3012c95929c26c6d7298a1820370f9b15e2c05fa10ca4e8b020f5"
-    sha256 cellar: :any_skip_relocation, ventura:       "42dc76da4d89f2bea57718ad8ccba438651099ee27881b5a8e34c9052777947f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3f3ea30db435d1e85633c12f11dc1d4545530c21f0415999b651be6b7d02306f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "06d1c740d7401fec23a230bcd5f113e8d10c00c0d80f8b12861acc5d64b79b3a"
+    rebuild 2
+    manifest_sha256 "ebb2bcde323837d5057137229f881dc3dbab51f1c12b3889b3d1c56443043b83"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6a7ff4ef8702f3fe3e31a148f87b1a5051804d9b971069fda621668cfd9b397d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4791896aa6bbf8d7cc1a59c11210c687960fb2e6a30980bcf39fe5963de44434"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a381a17a5d3a4db5e311c622d78cf23dbe823b3ffe14fe33eba0269c3eb274bf"
+    sha256 cellar: :any,                 arm64_linux:       "a62fe5d94e08dedbb81b2fb11dfd1f2d6af480405da084232dada7f18123e363"
+    sha256 cellar: :any,                 x86_64_linux:      "9e091816d85d311cbee7a188d3ce74a8705d163af9bb80e76981352599002ef8"
   end
 
   depends_on "docbook-xsl" => :build
@@ -37,27 +36,35 @@ class Moreutils < Formula
   conflicts_with "sponge", because: "both install a `sponge` executable"
   conflicts_with "task-spooler", because: "both install a `ts` executable"
 
+  resource "Date::Parse" do
+    on_linux do
+      url "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.35.tar.gz"
+      sha256 "baddd0306ae2e86e9ec28d3de5439e514643e80b3735e43bd0fbb426d73304de"
+    end
+  end
+
   resource "Time::Duration" do
     url "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Time-Duration-1.21.tar.gz"
     sha256 "fe340eba8765f9263694674e5dff14833443e19865e5ff427bbd79b7b5f8a9b8"
   end
 
   resource "IPC::Run" do
-    url "https://cpan.metacpan.org/authors/id/T/TO/TODDR/IPC-Run-20231003.0.tar.gz"
-    sha256 "eb25bbdf5913d291797ef1bfe998f15130b455d3ed02aacde6856f0b25e4fe57"
+    url "https://cpan.metacpan.org/authors/id/T/TO/TODDR/IPC-Run-20260402.0.tar.gz"
+    sha256 "d6a326a8b1ffb19495dea4ff5a09ef138bf3562ab1b069d3fb7efbc77b9f6aca"
   end
+
+  deny_network_access!
 
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
-
-    resource("Time::Duration").stage do
-      system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}", "--skipdeps"
-      system "make", "install"
-    end
-
-    resource("IPC::Run").stage do
-      system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}"
-      system "make", "install"
+    resources.each do |r|
+      r.stage do
+        system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}",
+                                      "INSTALLMAN3DIR=none",
+                                      "NO_PACKLIST=1",
+                                      "NO_PERLLOCAL=1"
+        system "make", "install"
+      end
     end
 
     inreplace "Makefile" do |s|

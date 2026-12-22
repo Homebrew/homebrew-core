@@ -7,15 +7,23 @@ class Vgo < Formula
   head "https://github.com/vg006/vgo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ff3f68e2c54740a2b3cdd2074e33ba392fc4d4398c7ab77c441f96b5294cd4dc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ff3f68e2c54740a2b3cdd2074e33ba392fc4d4398c7ab77c441f96b5294cd4dc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ff3f68e2c54740a2b3cdd2074e33ba392fc4d4398c7ab77c441f96b5294cd4dc"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f1f6d163d6dc4217b8501804008210bdba10fd415b31112d4d78da74e351219a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7d885ec1ff53867945a651083c1c1db6b0aa08fb5eef94f4bf05e47fa65e64b4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2ea7f580c8df4839b99a44f522001776ec0dba68b005afff0b08cc567aafbdd1"
+    manifest_sha256 "4145f3af78e8bb384538487d5741c45eeccb7d540a6c5309174e013f5013e7d9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ebe4662e54e85b96b1f8f92f2f22beab2b4b87db4b613b9e3750a12583beaed9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ff3f68e2c54740a2b3cdd2074e33ba392fc4d4398c7ab77c441f96b5294cd4dc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ff3f68e2c54740a2b3cdd2074e33ba392fc4d4398c7ab77c441f96b5294cd4dc"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ff3f68e2c54740a2b3cdd2074e33ba392fc4d4398c7ab77c441f96b5294cd4dc"
+    sha256 cellar: :any_skip_relocation, sonoma:            "f1f6d163d6dc4217b8501804008210bdba10fd415b31112d4d78da74e351219a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7d885ec1ff53867945a651083c1c1db6b0aa08fb5eef94f4bf05e47fa65e64b4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2ea7f580c8df4839b99a44f522001776ec0dba68b005afff0b08cc567aafbdd1"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
@@ -24,6 +32,18 @@ class Vgo < Formula
   end
 
   test do
-    assert_match "Failed to build the vgo tool", shell_output("#{bin}/vgo build 2>&1")
+    require "pty"
+
+    # vgo opens /dev/tty for its progress output, so give it a terminal of its own
+    output = +""
+    PTY.spawn(bin/"vgo", "build") do |r, _w, pid|
+      begin
+        r.each_line { |line| output << line }
+      rescue Errno::EIO
+        # GNU/Linux raises EIO when read is done on closed pty
+      end
+      Process.wait(pid)
+    end
+    assert_match "Failed to build the vgo tool", output
   end
 end

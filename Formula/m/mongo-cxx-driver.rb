@@ -1,8 +1,8 @@
 class MongoCxxDriver < Formula
   desc "C++ driver for MongoDB"
   homepage "https://github.com/mongodb/mongo-cxx-driver"
-  url "https://github.com/mongodb/mongo-cxx-driver/releases/download/r4.5.2/mongo-cxx-driver-r4.5.2.tar.gz"
-  sha256 "f76d133640f1ce6c2e965f054df77bd8427810fabf56f3cf28ef6eaed54c0611"
+  url "https://github.com/mongodb/mongo-cxx-driver/releases/download/r4.6.2/mongo-cxx-driver-r4.6.2.tar.gz"
+  sha256 "db3d963188af6ab44aa6c1ba9b4d9cd777933c2726a1ebe88a7e6884980e2cdf"
   license "Apache-2.0"
   head "https://github.com/mongodb/mongo-cxx-driver.git", branch: "master"
 
@@ -12,16 +12,19 @@ class MongoCxxDriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b94aed39931e2ea08e69cffeae520507db1fa17e7a7860b6fd3997870465eff6"
-    sha256 cellar: :any, arm64_sequoia: "34272c93e6f7a58b8407b3558e8a86cb1d61fccd446dc89ccb06cefc22d0187c"
-    sha256 cellar: :any, arm64_sonoma:  "21ef31b255002ffeac1e95ef3ea5673f8d07bffc8de928a3f752ca11f908da79"
-    sha256 cellar: :any, arm64_linux:   "951babd32f21b65240025c019fee7ad0b6eccaac083cad98b8d645d8387e36c0"
-    sha256 cellar: :any, x86_64_linux:  "c6fe09e1ff73743534143df0d2a28e147ea9139006f8397e24e722a5b9aa48b1"
+    manifest_sha256 "5bcccd7277b9a29b1d841e96dc888934c7ab336b504926228569da7f4ff80011"
+    sha256 cellar: :any, arm64_golden_gate: "d28d13f495205a4c29e13cbb411ad1ff03cc51660799c4102292a8cb21071d1a"
+    sha256 cellar: :any, arm64_tahoe:       "d3f6f990eb1ab164f46f802d3453152605bd51653fc53dc3f11f070b853bd7ab"
+    sha256 cellar: :any, arm64_sequoia:     "dbc951063d68240b5b303091c5690c2d853c0fe0be03721e6a7d24b8b57ee10c"
+    sha256 cellar: :any, arm64_linux:       "623db8e8afb4fdd9bda26a53ac9b750fa098dc50677e669f53b3f820051a9f13"
+    sha256 cellar: :any, x86_64_linux:      "f732b2a0ac8c20dbbc034ca96e71ea503b39f4ca7f5410adaaae0885bcf5b5a0"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
   depends_on "mongo-c-driver"
+
+  deny_network_access!
 
   def install
     # We want to avoid shims referencing in examples,

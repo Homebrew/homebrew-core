@@ -1,9 +1,10 @@
 class Node < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v26.8.1/node-v26.8.1.tar.xz"
-  sha256 "d1698832a1a10f050cdda044a3e3d6a748246811e2e7bc89ba9a8bd693dc45f2"
+  url "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"
+  sha256 "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7"
   license "MIT"
+  revision 2
   compatibility_version 1
   head "https://github.com/nodejs/node.git", branch: "main"
 
@@ -13,30 +14,33 @@ class Node < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "489838f28f1131c8555ea7b61fffbb4f957c8a20a4731d2305869084fb864db4"
-    sha256 arm64_sequoia: "57b4cb8b3798e1aadec47d67c546ffd3bd90829ffda42953a1fb4ffa492a0efd"
-    sha256 arm64_sonoma:  "dd9950f4de42c441edf498dbcab731ab71dc5ab1ae5a4aed19051df404c743e4"
-    sha256 arm64_linux:   "f5616d4a4451959b8466459f8dc332dd12278e6b1d6de301515342ac833e9a15"
-    sha256 x86_64_linux:  "b675cb3382050af5150399ad247c6760ee92e3647f1d7a0942ddba9bbd6a56c1"
+    manifest_sha256 "17ef37c9369611ad67c81199f72c6bb9d8d7f203563a2270d345e1eb9abc87e1"
+    sha256 arm64_golden_gate: "375314eaff0c847c13dda93da0d78d9fd00a593af481ab210e6355363fb3dd25"
+    sha256 arm64_tahoe:       "b4223852130a1d79818cfd51147bccce58a746aa8680478affaca57a8727c6f2"
+    sha256 arm64_sequoia:     "5793df029f8e03dded1c43a58ff3f2ead09852f7317859b4e754d14917c0a550"
+    sha256 arm64_linux:       "e9bb6ffec5d7fc452cfb27f2cc988214339048d5ae461817a411c4f50f2f7d14"
+    sha256 x86_64_linux:      "9f416e33d669c109053931fbb0df9b6e0b4f01073f18b4c26f4be5ff8212ead7"
   end
 
+  depends_on "highway" => :build
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
+  depends_on "rust" => :build
+  depends_on "abseil"
   depends_on "ada-url"
   depends_on "brotli"
   depends_on "c-ares"
   depends_on "hdrhistogram_c"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libffi" # System `libffi` is missing some definitions used by node
   depends_on "libnghttp2"
-  depends_on "libnghttp3"
-  depends_on "libngtcp2"
   depends_on "libuv"
   depends_on "llhttp"
   depends_on "merve"
   depends_on "nbytes"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "simdjson"
+  depends_on "simdutf"
   depends_on "sqlite" # Fails with macOS sqlite.
   depends_on "uvwasi"
   depends_on "zstd"
@@ -69,8 +73,8 @@ class Node < Formula
   # We track major/minor from upstream Node releases.
   # We will accept *important* npm patch releases when necessary.
   resource "npm" do
-    url "https://registry.npmjs.org/npm/-/npm-11.19.0.tgz"
-    sha256 "31e9770f7dc71119a58509353b27917557aaf0ac9b5ef1a0465ee7d8ec67ae75"
+    url "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+    sha256 "ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
 
     livecheck do
       url "https://raw.githubusercontent.com/nodejs/node/refs/tags/v#{LATEST_VERSION}/deps/npm/package.json"
@@ -80,14 +84,20 @@ class Node < Formula
     end
   end
 
-  deny_network_access! [:build, :postinstall]
+  allow_network_access! :test
 
   def install
-    # `ncrypto.cc` uses `std::vector` but libc++ 23 dropped the transitive include
-    inreplace "deps/ncrypto/ncrypto.cc",
-              "#include <string_view>", "#include <string_view>\n#include <vector>"
     # make sure subprocesses spawned by make are using our Python 3
     ENV["PYTHON"] = python3
+    # simdjson 5 `key_selector` uses `throw` in consteval, which clang <= 20 rejects with -fno-exceptions
+    ENV.append "CXXFLAGS", "-DSIMDJSON_CONCEPT_DISABLED"
+    # highway's SVE code fails to compile with GCC when building for the host CPU
+    if OS.linux? && Hardware::CPU.arm?
+      ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
+    end
+    # Reduce overlinking to abseil to improve load performance
+    # Remove linkage to highway
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
 
     # Ensure Homebrew deps are used
     rm_r(["deps/icu-small", "deps/npm"])
@@ -109,25 +119,26 @@ class Node < Formula
     # used in configure (e.g. `--shared-<flag>`) to the bundled subdirectory
     # and corresponding formula name as these can all differ.
     {
-      # flag name         sub-directory      formula name
-      "ada"           => ["ada",             "ada-url"],
-      "brotli"        => ["brotli",          "brotli"],
-      "cares"         => ["cares",           "c-ares"],
-      "ffi"           => ["libffi",          "libffi"],
-      "hdr-histogram" => ["histogram",       "hdrhistogram_c"],
-      "http-parser"   => ["llhttp",          "llhttp"],
-      "libuv"         => ["uv",              "libuv"],
-      "merve"         => ["merve",           "merve"],
-      "nbytes"        => ["nbytes",          "nbytes"],
-      "nghttp2"       => ["nghttp2",         "libnghttp2"],
-      "nghttp3"       => ["ngtcp2/nghttp3",  "libnghttp3"],
-      "ngtcp2"        => ["ngtcp2",          "libngtcp2"],
-      "openssl"       => ["openssl/openssl", "openssl@3"],
-      "simdjson"      => ["simdjson",        "simdjson"],
-      "sqlite"        => ["sqlite",          "sqlite"],
-      "uvwasi"        => ["uvwasi",          "uvwasi"],
-      "zlib"          => ["zlib",            ("zlib-ng-compat" unless OS.mac?)],
-      "zstd"          => ["zstd",            "zstd"],
+      # flag name         sub-directory                formula name
+      "abseil"        => ["v8/third_party/abseil-cpp", "abseil"],
+      "ada"           => ["ada",                       "ada-url"],
+      "brotli"        => ["brotli",                    "brotli"],
+      "cares"         => ["cares",                     "c-ares"],
+      "ffi"           => ["libffi",                    "libffi"],
+      "hdr-histogram" => ["histogram",                 "hdrhistogram_c"],
+      "highway"       => ["v8/third_party/highway",    "highway"],
+      "http-parser"   => ["llhttp",                    "llhttp"],
+      "libuv"         => ["uv",                        "libuv"],
+      "merve"         => ["merve",                     "merve"],
+      "nbytes"        => ["nbytes",                    "nbytes"],
+      "nghttp2"       => ["nghttp2",                   "libnghttp2"],
+      "openssl"       => ["openssl/openssl",           "openssl@4"],
+      "simdjson"      => ["simdjson",                  "simdjson"],
+      "simdutf"       => ["v8/third_party/simdutf",    "simdutf"],
+      "sqlite"        => ["sqlite",                    "sqlite"],
+      "uvwasi"        => ["uvwasi",                    "uvwasi"],
+      "zlib"          => ["zlib",                      ("zlib-ng-compat" unless OS.mac?)],
+      "zstd"          => ["zstd",                      "zstd"],
     }.each do |flag, (subdir, formula)|
       rm_r(buildpath/"deps"/subdir)
       args << "--shared-#{flag}"
@@ -138,15 +149,20 @@ class Node < Formula
     end
 
     # TODO: Try to devendor these libraries.
+    # - `--shared-temporal_capi`
+    #
+    # Following libraries are unused:
     # - `--shared-gtest` is only used for building the test suite, which we don't run here.
-    # - `--shared-simdutf` seems to result in build failures.
-    # - `--shared-temporal_capi` is only used when building with `--v8-enable-temporal-support`
     # - `--shared-lief` is only used for disabled SEA feature
+    # - `--shared-perfetto` is only used when building with `--with-perfetto`
+    # - `--shared-nghttp3` and `--shared-ngtcp2` are only used when building with `--experimental-quic`
     ignored_shared_flags = %w[
       gtest
-      simdutf
       temporal_capi
       lief
+      perfetto
+      nghttp3
+      ngtcp2
     ].map { |library| "--shared-#{library}" }
 
     configure_help = Utils.safe_popen_read("./configure", "--help")
@@ -228,7 +244,6 @@ class Node < Formula
   def caveats
     <<~EOS
       Single Executable Application is disabled as it doesn't work with shared libnode.
-      Temporal support is disabled as it doesn't work with shared ICU library.
     EOS
   end
 
@@ -243,6 +258,9 @@ class Node < Formula
 
     output = shell_output("#{bin}/node -e 'console.log(new Intl.NumberFormat(\"de-DE\").format(1234.56))'").strip
     assert_equal "1.234,56", output
+
+    output = shell_output("#{bin}/node -e 'console.log(new Temporal.Instant(0n).toString())'").strip
+    assert_equal "1970-01-01T00:00:00Z", output
 
     # make sure npm can find node
     ENV.prepend_path "PATH", opt_bin

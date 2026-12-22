@@ -4,9 +4,10 @@ class Nanopb < Formula
 
   desc "C library for encoding and decoding Protocol Buffer messages"
   homepage "https://jpa.kapsi.fi/nanopb/docs/index.html"
-  url "https://jpa.kapsi.fi/nanopb/download/nanopb-0.4.9.2.tar.gz"
-  sha256 "98b8cadce538f37230ca0d5d8796894e3067d58dd2fb2618e6712c7362bdd8bb"
+  url "https://jpa.kapsi.fi/nanopb/download/nanopb-0.4.9.3.tar.gz"
+  sha256 "3dcfe9e47b7ae5f5e567ca8df7a5d1c8e43996898ad20c7ef9f61c4054b2d250"
   license "Zlib"
+  compatibility_version 1
   head "https://github.com/nanopb/nanopb.git", branch: "master"
 
   livecheck do
@@ -15,24 +16,26 @@ class Nanopb < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "545c00b1ff8f69f6104f8a3973c98fc07a3055632e7338dd2a1bc9c3cf17d2af"
-    sha256 cellar: :any, arm64_sequoia: "c645ddff14a09b5922b976a6638317af9928504a87a8a1432d2038e11d4b590b"
-    sha256 cellar: :any, arm64_sonoma:  "13a2f8f770dfbe5e432b02851b7eba08e49b6e29f37bc8a8e311766cf51115cf"
-    sha256 cellar: :any, arm64_linux:   "c1058306daf087765fd541a3e241331962364f13becb0909807e41be46f8a0f1"
-    sha256 cellar: :any, x86_64_linux:  "42999f9161873535877861e40049b26bde44d665131a5d32311c53a67447b036"
+    manifest_sha256 "e07dbfec1baa2b569c1d02d0383c6d396158eb12550adb3db477b42282ae43c1"
+    sha256 cellar: :any, arm64_golden_gate: "a69403355f3e481abc46c743b42de8629ecb2e76b505888219014413a9b5c14e"
+    sha256 cellar: :any, arm64_tahoe:       "d1361fdc4268124a730fffe8917a6df92c569b9f03a0a54db6b10f91a926abfb"
+    sha256 cellar: :any, arm64_sequoia:     "f2bac7c12022a82ffa21a401064e10c052df7218f0d50ea0d0baabda6ba5eb0e"
+    sha256 cellar: :any, arm64_linux:       "225aa2b92fec562563b2e5a861e422e1ea8d163773cbdb5d07ab7d6d4886a528"
+    sha256 cellar: :any, x86_64_linux:      "34d3ff5365eb36e996eff927930ae3e6f8a8dbb5888329cc22619b59c8e48974"
   end
 
   depends_on "cmake" => :build
   depends_on "protobuf" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
-  # Restore `package_name: "nanopb"` when 0.4.9.2 is on PyPI
-  pypi_packages package_name: "", extra_packages: "protobuf"
+  pypi_packages package_name: "nanopb", extra_packages: "protobuf"
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/86/73/f66c748df06e7fe24e658eddd600d19c4b40bad836c97ce2d0ad9851fb6b/protobuf-7.36.1.tar.gz"
-    sha256 "d0f6470f0ce2b84e3feaea2d4b816378b37ba4d4aa08a274305373de93e2d524"
+    url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
+    sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
   end
+
+  allow_network_access! :build
 
   def install
     ENV.append_to_cflags "-DPB_ENABLE_MALLOC=1"
@@ -57,7 +60,7 @@ class Nanopb < Formula
       }
     PROTO
 
-    system Formula["protobuf"].bin/"protoc", "--nanopb_out=.", "test.proto"
+    system formula_opt_bin("protobuf")/"protoc", "--nanopb_out=.", "test.proto"
     assert_match "Test", (testpath/"test.pb.c").read
     assert_match "Test", (testpath/"test.pb.h").read
   end

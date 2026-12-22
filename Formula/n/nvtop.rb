@@ -1,17 +1,17 @@
 class Nvtop < Formula
   desc "Interactive GPU process monitor"
   homepage "https://github.com/Syllo/nvtop"
-  url "https://github.com/Syllo/nvtop/archive/refs/tags/3.3.2.tar.gz"
-  sha256 "bfcf24a4bbc763c92a630900f1679f05cce3c9d5f4d1f4a95bdb9230ef562665"
+  url "https://github.com/Syllo/nvtop/archive/refs/tags/4.0.0.tar.gz"
+  sha256 "768d0f8f0d60c01cff8bdc78d5913f3be2e0fb0ecaa65aab7386307d8def3bff"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "76ee86ee0c3aff96e54fceceea9fc3ad3df75cb8f31cb9f352f0215abdd33062"
-    sha256 cellar: :any,                 arm64_sequoia: "032b3e5a4782ea16ecbb65a91098a8b2790c2e7add4da4befe2ccc4d57b82dc7"
-    sha256 cellar: :any,                 arm64_sonoma:  "c7b219158274a2fa35cd72acc752fa03877a9d3f2be6de9652d2a5a43bfafdfa"
-    sha256 cellar: :any,                 sonoma:        "2d5113cf560561639cae932298e460da47e07a4ec205be56e8412f83af141262"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "736cd6ffc7e5651becb35246dcecca14ed7a6feca1c52ea3fca4a2c15d31207b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d59233a29922c798943bb0c5706aa7be60ae2237c513b7e926055e9e913062b1"
+    manifest_sha256 "a22253772295be67593f5a0825ab19663f3e91ab9313b1cb728939845bce1dec"
+    sha256 cellar: :any, arm64_golden_gate: "7ffd1a85edac4c6bc579428979a1137f2de05ac46e2f8b07bb11f7d97828b0ac"
+    sha256 cellar: :any, arm64_tahoe:       "b4d0debe62742c06fb4db7b5eea7e1051e9664419b0d21cd830c3a7c745fc395"
+    sha256 cellar: :any, arm64_sequoia:     "fc0d35ed5ea95567c77b50c7c551d3301649fbeb7426bb8fc5d02e68627e6f3d"
+    sha256 cellar: :any, arm64_linux:       "03c0da3974bc081907d75f92b490b61287255b710350e0ead11b9b4ccb5d4390"
+    sha256 cellar: :any, x86_64_linux:      "c997a587db2fa6920bb8530dee04104dd8ce8acad86667d3d77bc37870a330f2"
   end
 
   depends_on "cmake" => :build
@@ -21,6 +21,8 @@ class Nvtop < Formula
     depends_on "libdrm"
     depends_on "systemd"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

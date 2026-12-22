@@ -7,10 +7,13 @@ class Kuto < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "9b07b88bd1920dd3cdf677b456ff04fe2c635dd2cedd2d6f4896d2b6b84aa33d"
     sha256 cellar: :any_skip_relocation, all: "d0b642c13ec7b23fd229ef06d6ab335cb2cb3eaea4785644006ab84572b0d8bf"
   end
 
   depends_on "node"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

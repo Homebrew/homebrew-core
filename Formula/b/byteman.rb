@@ -1,8 +1,8 @@
 class Byteman < Formula
   desc "Java bytecode manipulation tool for testing, monitoring and tracing"
   homepage "https://byteman.jboss.org/"
-  url "https://downloads.jboss.org/byteman/4.0.27/byteman-download-4.0.27-bin.zip"
-  sha256 "729418b94bf7b2499861b7a69a9ecf38374127edb76bf5639e6091afe9463cee"
+  url "https://downloads.jboss.org/byteman/4.0.28.1/byteman-download-4.0.28.1-bin.zip"
+  sha256 "764fd560ac2c33f0e207a256951f40c59ee3a2fa9b2cb5996bd65f027ce680ec"
   license "LGPL-2.1-or-later"
   head "https://github.com/bytemanproject/byteman.git", branch: "main"
 
@@ -12,10 +12,13 @@ class Byteman < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "79f2910b1271e51b64c581d6120d5f11168556382e549886124f288357ed1033"
+    manifest_sha256 "316d1b2661bce89eb065bcf93616ecf861a172cf75f5e353c162710c99665f8c"
+    sha256 cellar: :any_skip_relocation, all: "15752ffd2034dba6ad198b1c95cc8ce586553f4480cbb387ae3e254537d0de70"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     rm_r(Dir["bin/*.bat"])
@@ -58,7 +61,7 @@ class Byteman < Formula
       ENDRULE
     BTM
 
-    system "#{Formula["openjdk"].bin}/javac", "src/main/java/BytemanHello.java"
+    system formula_opt_bin("openjdk")/"javac", "src/main/java/BytemanHello.java"
 
     actual = shell_output("#{bin}/bmjava -l brew.btm -cp src/main/java BytemanHello")
     assert_match("Hello, Brew!", actual)

@@ -6,18 +6,13 @@ class Mosml < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "23b30d52a14bb794091e01411eb3ee9e69ad9fadfccb587f2a83cd0578536abb"
-    sha256 cellar: :any,                 arm64_sequoia:  "4c5e5c68a5bafb747f9bf0ebf55e7e67f6ff97ad8107a788579db55b27a5a1c9"
-    sha256 cellar: :any,                 arm64_sonoma:   "baf1606f54aca14fe0f9a0e734cea0518dc817fd42fb0b755364da0fa3362e9e"
-    sha256 cellar: :any,                 arm64_ventura:  "697eb51321f126674f814f5cca5c08956104eb3d4181c04aa055afbf779f068e"
-    sha256 cellar: :any,                 arm64_monterey: "0bcc8223cece7f0320b69b009eda89cda3cec9fc8e10877fbd985eea878cb345"
-    sha256                               arm64_big_sur:  "0163ff06ef4997b1ab8eb1e55463475fc78f89ad4dd795d7ff4caeaca932a901"
-    sha256 cellar: :any,                 sonoma:         "4a3c5631a1b2156bfc5b890dfcbcca3c131f0f823834b9d6e50b8ce83d3d0e2b"
-    sha256 cellar: :any,                 ventura:        "d416c4d3d7861b6b964aefd53dbb97a2778f111245dabb69b8c3e9bf2933c612"
-    sha256 cellar: :any,                 monterey:       "c0cf01f015c8ea1da6bca0a1a64567fc3535f746bb2a3f07002f3a56f1371234"
-    sha256                               big_sur:        "96fae7154e49e57180eee17d8d90580a0e2d024f2f0b7510cfcc83d59f0449be"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "77e5df31a7aee4060619180f6d795ff2f1e1ce1e11983e5e22a5322a41362034"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "42bf79793655431b313d4c547e7c9b6867b2f1695035005a15b8da6c0b25c416"
+    rebuild 1
+    manifest_sha256 "98d349e45a25e567ac13b8a3a33deed846923e40a50f2c3f062d4b43c1d7e2c2"
+    sha256 cellar: :any, arm64_golden_gate: "12330982905c21a44082b1c229a6cc82a7347b83dd8112f1d87a5303199637e0"
+    sha256 cellar: :any, arm64_tahoe:       "1a7e823a23f184f14b86c7f1c09aae850e733352f8b369a7460a4b4dffb2f7ab"
+    sha256 cellar: :any, arm64_sequoia:     "e7767561750b13027b053e1a080b8bcac8d5e34bfdff98089b4e51c4c0c9e8bd"
+    sha256 cellar: :any, arm64_linux:       "4664f97ff7d7e8b3564a4fbef73d34e6823320a76a4c5e0cf0591fcaff9b096c"
+    sha256 cellar: :any, x86_64_linux:      "4f1904f936092b64032a55a37510d8e865051485ee6ca7efd5b0d6a0cceacb58"
   end
 
   depends_on "gmp"
@@ -28,6 +23,8 @@ class Mosml < Formula
     sha256 "e0db36e944b5d60e0e98afd3f3e9463d193ae89b7aa66d2cc7c452c6c6ed8632"
     type :backport
   end
+
+  deny_network_access!
 
   def install
     # Work around for newer Clang

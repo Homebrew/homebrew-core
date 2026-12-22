@@ -7,31 +7,23 @@ class IosDeploy < Formula
   head "https://github.com/ios-control/ios-deploy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "a265970fdac2b3cbced80ce05eb80cdfeefaf3b8d7b66684b23f8799a4d2d00f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "4c69eb7279d465db83c5d996a519fdc0f045338adaef8a92eb426a67f9733ee9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "6d9ac2ff01049d41618a63ef47738fe9e01cf9b77154b9773bde884a42dd31e1"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "5c87b96b6692afa7b56724cb2e1a0f1cf1e8065f803266c8d83a7d5623496896"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "eae3172eaea91a064b40f05f508d4d4a3d9c18cdba920fec27be57477cfd5ec4"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "8eddbc577a5cfa12da1fa5e0c6a40ae19f2b20c275326f3e9db6ce95bef0c640"
-    sha256 cellar: :any_skip_relocation, sonoma:         "91d82a87a7a1ed736955a407d2fba49053222fd3ab4a4af23123cb6fd6b7ad4b"
-    sha256 cellar: :any_skip_relocation, ventura:        "9c9ca5f1ced69ffa9d96409dce25c135560edce0082391f24c84493b8822fd04"
-    sha256 cellar: :any_skip_relocation, monterey:       "245e3e9a9334e2fc2ee3e1123493849bbfdec93dd33fad32c45dff32da512e96"
-    sha256 cellar: :any_skip_relocation, big_sur:        "b04cc3456def885207da127501db9e3e8defb9b108f1aae2f358e8498d6e8f16"
+    rebuild 1
+    manifest_sha256 "5e6dafccaf4dafa4e5ab9911a80eb3280ab1bc25c280b52a8f759347bd9460b1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f11fad9230cc07dbb54eff6e18ddc59d060f7183d720d0fce04827db256956a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c134e86091b997d8edfa187eb7a85cce002930d61d07b4765be958e6f09332bf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33846928a8bb9a5f7069629efbc5c0d6fed2723f77b8531b1640f918e79c8b34"
   end
 
   depends_on xcode: :build
   depends_on :macos
 
+  deny_network_access!
+
   def install
     xcodebuild "-configuration", "Release",
                "SYMROOT=build",
-               "-arch", Hardware::CPU.arch
-
-    xcodebuild "test",
-               "-scheme", "ios-deploy-tests",
-               "-configuration", "Release",
-               "SYMROOT=build",
-               "-arch", Hardware::CPU.arch
+               "-arch", Hardware::CPU.arch,
+               "MACOSX_DEPLOYMENT_TARGET=#{MacOS.version}"
 
     bin.install "build/Release/ios-deploy"
   end

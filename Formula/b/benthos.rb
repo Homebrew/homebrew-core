@@ -1,20 +1,27 @@
 class Benthos < Formula
   desc "Stream processor for mundane tasks written in Go"
   homepage "https://github.com/redpanda-data/benthos"
-  url "https://github.com/redpanda-data/benthos/archive/refs/tags/v4.79.0.tar.gz"
-  sha256 "d06ebc8e1f72637ab2b375cb4e8fb6c5d35b1024b16c4d92d79b37d3e6bd33f1"
+  url "https://github.com/redpanda-data/benthos/archive/refs/tags/v4.86.0.tar.gz"
+  sha256 "68e225135c896af564005a9bf6204c3d163cc8e818cf413c70df23ea68251c1d"
   license "MIT"
   head "https://github.com/redpanda-data/benthos.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "de6fed65da96773870af9dc358da1e7c8e7d05ab947011e861dab08b99615641"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "de6fed65da96773870af9dc358da1e7c8e7d05ab947011e861dab08b99615641"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "de6fed65da96773870af9dc358da1e7c8e7d05ab947011e861dab08b99615641"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a5b46cf161b061af788a748fd3fb4e438923b9207f76aee9919f353ff124cb21"
-    sha256 cellar: :any,                 x86_64_linux:  "5e28344ff6db4e86d91d90a3b68243ac02a65954ae4ef362cf3d004b4e010649"
+    manifest_sha256 "ff903ff7220483e5894e000ce2de0e749597a8de5938b5a200058948be727442"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "093059e75c05e2968704bb56e92ac6dc98cdd56d924be9ab25902009e71f7404"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "093059e75c05e2968704bb56e92ac6dc98cdd56d924be9ab25902009e71f7404"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "093059e75c05e2968704bb56e92ac6dc98cdd56d924be9ab25902009e71f7404"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ec495093828b947a227669087e333aa0b463b7e7aeb0bec803002b6799f8d0ef"
+    sha256 cellar: :any,                 x86_64_linux:      "487f75389609ef6c7e3638939e850d83af5476a0141c644fad970b6491d329f9"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/benthos"

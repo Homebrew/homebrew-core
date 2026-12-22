@@ -1,36 +1,55 @@
 class Ktea < Formula
   desc "Kafka TUI client"
   homepage "https://github.com/jonas-grgt/ktea"
-  url "https://github.com/jonas-grgt/ktea/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "3bf694bd583e0e655a3540c4d812e64726db632f4e7080d4cf9fbef4b1a3d363"
+  url "https://github.com/jonas-grgt/ktea/archive/refs/tags/v0.9.2.tar.gz"
+  sha256 "ecf0eeadfc95aae9c1d812d4f52841dc8d5370cad72101cd33f5cf4d827acb3f"
   license "Apache-2.0"
   head "https://github.com/jonas-grgt/ktea.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ba120d2a3ebe8797d35a7e776358c06a4f741c8d1b14ae624ece0554c85fc19c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ba120d2a3ebe8797d35a7e776358c06a4f741c8d1b14ae624ece0554c85fc19c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ba120d2a3ebe8797d35a7e776358c06a4f741c8d1b14ae624ece0554c85fc19c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8537976c5e1629a28caf0413542ec0fd35ff4f0a20b2b9f5d5c1d5594ccf9c7f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a55355631ba40c61b309efeede7154d0b07137df1c817d6f6112fb012f76d0d5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "21177f8146ad242c92aaa340e4558369987fbb62395c423becab0e22d85c5292"
+    manifest_sha256 "a9876f2b934ae62b239011253f6ad7f1ad4e586449d28bc892fc9c5e49bdeda5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "94d3a5fbaeb6b46c2338da6efaa7ae42dce7f62ec69756cf823fe8342e4fe870"
+    sha256 cellar: :any,                 x86_64_linux:      "4be9cc5475299c0edd2eec1ecf635b9f7aaad6ce7ea97f3db4eb8be13be8d907"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(tags: "prd"), "./cmd/ktea"
   end
 
   test do
-    output_log = testpath/"output.log"
-    pid = if OS.mac?
-      spawn bin/"ktea", testpath, [:out, :err] => output_log.to_s
-    else
-      require "pty"
-      PTY.spawn("#{bin}/ktea #{testpath} > #{output_log}").last
+    require "expect"
+    require "io/console"
+    require "io/wait"
+    require "pty"
+    require "timeout"
+
+    config_file = testpath/".config/ktea/config.yaml"
+    config_file.dirname.mkpath
+    config_file.write "{clusters: [], plainFonts: true, theme: dracula}\n"
+
+    r, w, pid = PTY.spawn({ "TERM" => "xterm-256color" }, bin/"ktea")
+    r.winsize = [30, 120]
+    r.expect(/Clusters/, 10)
+    w.write "\u000c" # Open Settings.
+    r.expect(/Themes/, 10)
+    w.write "\e[H\r" # Apply the first built-in theme.
+    Timeout.timeout(10) do
+      r.readpartial(4096) until YAML.load_file(config_file)["theme"] == "catppuccin"
+      r.read_nonblock(4096) while r.wait_readable(0.1)
     end
-    sleep 1
-    assert_match "No clusters configured. Please create your first cluster!", output_log.read
+    assert_equal({ "clusters" => [], "plainFonts" => true, "theme" => "catppuccin" },
+                 YAML.load_file(config_file))
   ensure
     Process.kill("TERM", pid)
     Process.wait(pid)

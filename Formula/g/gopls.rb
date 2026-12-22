@@ -1,8 +1,8 @@
 class Gopls < Formula
   desc "Language server for the Go language"
   homepage "https://github.com/golang/tools/tree/master/gopls"
-  url "https://github.com/golang/tools/archive/refs/tags/gopls/v0.23.0.tar.gz"
-  sha256 "1ba41875b918db73c6a409ad8f552b85f72dfeea43ffb541b798322ff6b4152b"
+  url "https://github.com/golang/tools/archive/refs/tags/gopls/v0.25.0.tar.gz"
+  sha256 "088e0a4abd3a07eaa675e5ef12443781178bb58262545cbb9557d9e0b3aa6477"
   license "BSD-3-Clause"
   head "https://github.com/golang/tools.git", branch: "master"
 
@@ -13,15 +13,21 @@ class Gopls < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4506e1cce44eb5d2497c7f8a7bfe519201160990fb8198d69592bb8d3328994"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a4506e1cce44eb5d2497c7f8a7bfe519201160990fb8198d69592bb8d3328994"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a4506e1cce44eb5d2497c7f8a7bfe519201160990fb8198d69592bb8d3328994"
-    sha256 cellar: :any_skip_relocation, sonoma:        "957069cd0ea309c20e4d21c0f65d3987ab56cc3ea9df1f3713aa6e14c08727b1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a13697cb67259be596fe688c0da6248076dd29539bb3a9c07c12e905cac7a8b9"
-    sha256 cellar: :any,                 x86_64_linux:  "2de1dabf908d0a1be228908bb192448ad99969f90000eacb2295afcd19c784d4"
+    manifest_sha256 "0a936a922d1fd393e1c4b539d72b4b9217154ea9b49002704c0462b213032dd4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6da1d5986e80d9922ac514f92d2c81d5999358a00c9d825bd03491c87fddf33f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6da1d5986e80d9922ac514f92d2c81d5999358a00c9d825bd03491c87fddf33f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6da1d5986e80d9922ac514f92d2c81d5999358a00c9d825bd03491c87fddf33f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "55380c5692206a2980a233c4c5b1ece30b5a1d33c473f7d17167b310f39583c2"
+    sha256 cellar: :any,                 x86_64_linux:      "cdbf4b40c1a09aa63ff2fb9863347347fa68c66eb07dc1f448509ccd1fb69bc3"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "gopls"
+  end
 
   def install
     cd "gopls" do

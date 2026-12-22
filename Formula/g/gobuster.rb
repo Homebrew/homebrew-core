@@ -7,17 +7,26 @@ class Gobuster < Formula
   head "https://github.com/OJ/gobuster.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b5ff54ece6cb45fe81471c6ef9e60ecbd5bdaaded4a76ccb5a47ce7214e4afb9"
-    sha256 cellar: :any_skip_relocation, ventura:       "b5ff54ece6cb45fe81471c6ef9e60ecbd5bdaaded4a76ccb5a47ce7214e4afb9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eb8b43b9b3bb9f2da7b8bef4818b16e23121586a8d8daad8dc057e3921c335f3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "cb7fce23ca43b8a3cad902ca7ee55062492b3412ce79175da1dbd04187a20483"
+    manifest_sha256 "caf3698d7a5345e76e5a0a493e6b7ccadd87c61e45d0e2e59eec4b6a91fdec66"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a3f92c9ee6936bb9487bb2665147b7aefbe5af4569f3d39f2302fdd37f662ef"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"
+    sha256 cellar: :any_skip_relocation, sonoma:            "b5ff54ece6cb45fe81471c6ef9e60ecbd5bdaaded4a76ccb5a47ce7214e4afb9"
+    sha256 cellar: :any_skip_relocation, ventura:           "b5ff54ece6cb45fe81471c6ef9e60ecbd5bdaaded4a76ccb5a47ce7214e4afb9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb8b43b9b3bb9f2da7b8bef4818b16e23121586a8d8daad8dc057e3921c335f3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cb7fce23ca43b8a3cad902ca7ee55062492b3412ce79175da1dbd04187a20483"
   end
 
   depends_on "go" => :build
+
+  # `test do` block scans a remote URL
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

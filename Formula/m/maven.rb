@@ -1,9 +1,9 @@
 class Maven < Formula
   desc "Java-based project management"
   homepage "https://maven.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz"
-  sha256 "80ffca22aed9e8b9713a232f3394fd81d7f20322df75efdb2b047dbd3e3a23bb"
+  url "https://www.apache.org/dyn/closer.lua?path=maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
+  sha256 "b1700e1b386c37af31b844749c33b478b7074646af6bd7f399eede47538176a1"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -13,12 +13,15 @@ class Maven < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "b743ffc2719cb22b82c6eb8bdaef80f921714626be44d4867ef14adc13133366"
+    manifest_sha256 "71d42b73f3cfbb029c3d954f3bd4fa7387b1a068bab3cbed8d423fb98a203313"
+    sha256 cellar: :any_skip_relocation, all: "cae96f51cdd1b7d63a13d2a3573cee84a28f67063d15d88ef9e7a7f2fb3095e0"
   end
 
   depends_on "openjdk"
 
   conflicts_with "mvnvm", because: "both install `mvn` executables"
+
+  allow_network_access! :test
 
   def install
     # Remove windows files
@@ -72,5 +75,6 @@ class Maven < Formula
     JAVA
 
     system bin/"mvn", "compile", "-Duser.home=#{testpath}"
+    assert_path_exists testpath/"target/classes/org/homebrew/MavenTest.class"
   end
 end

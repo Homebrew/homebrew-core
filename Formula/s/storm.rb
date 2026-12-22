@@ -3,18 +3,21 @@ class Storm < Formula
 
   desc "Distributed realtime computation system to process data streams"
   homepage "https://storm.apache.org"
-  url "https://www.apache.org/dyn/closer.lua?path=storm/apache-storm-3.0.0/apache-storm-3.0.0.tar.gz"
-  mirror "https://archive.apache.org/dist/storm/apache-storm-3.0.0/apache-storm-3.0.0.tar.gz"
-  sha256 "befcdb1554fea724494d50e934d0a1e60f5a05b5e8a95a5d27ef9be2446087d2"
+  url "https://www.apache.org/dyn/closer.lua?path=storm/apache-storm-3.2.0/apache-storm-3.2.0.tar.gz"
+  mirror "https://archive.apache.org/dist/storm/apache-storm-3.2.0/apache-storm-3.2.0.tar.gz"
+  sha256 "7b5faff7d38dd85edf56c919af852e0c8f42244426f5d700c3bbb7c13a841231"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "98830c99ae66edc7089b33a1f4c5c136327c3b040a021758818627f56fa9be96"
+    manifest_sha256 "0686331cff2795ba42d14e1c1d16371ded8903343f5106c4a087cf8e3ae2467f"
+    sha256 cellar: :any_skip_relocation, all: "ee1d4dea8c9f12543dc22ea6ea1ade41ad652b861c5876b853177eb7f9f91443"
   end
 
   depends_on "openjdk"
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]

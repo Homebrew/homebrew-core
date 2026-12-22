@@ -1,18 +1,18 @@
 class Fourmolu < Formula
   desc "Formatter for Haskell source code"
   homepage "https://fourmolu.github.io/"
-  url "https://hackage.haskell.org/package/fourmolu-0.20.1.0/fourmolu-0.20.1.0.tar.gz"
-  sha256 "345e420b6871852b6148caa26a23991f7646786377276716dd36ae5a6cd842c9"
+  url "https://hackage.haskell.org/package/fourmolu-0.21.1.0/fourmolu-0.21.1.0.tar.gz"
+  sha256 "5c7e4cb1b5933c0c158ab177baa43b19e8d9ab71ff4106ee0f7e2ee7a7f7717e"
   license "BSD-3-Clause"
   head "https://github.com/fourmolu/fourmolu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "acc98406429fac5fa1ed83c9f36df396a4f802987aa164518380077cf9c290ec"
-    sha256 cellar: :any, arm64_sequoia: "05b8da7c1aee0cdfa5994ac1eae2731ef2a890ad5e978d28fe864148eb646726"
-    sha256 cellar: :any, arm64_sonoma:  "21a8f3a16680ef22d8f4d31a57216062ec1173c80181f6cae4b4d7039526bf7c"
-    sha256 cellar: :any, sonoma:        "fb5f5bed2efa7f8ac9494ec6a3b0cebfc36f028f8028c1ffddd49bcffbf3f21d"
-    sha256 cellar: :any, arm64_linux:   "ba2e99eb466748ec13d75dbdf00423e9cf9cc0c6808bc47f39536571979c9e44"
-    sha256 cellar: :any, x86_64_linux:  "252f46576468737725049ac2f14e1e3f2506b3a1c6ef3a153d06a8c7e1369619"
+    manifest_sha256 "5a806012d9e546171c5b76a7346ca7dad25ae44e9cc1592fae4be56d18793ba0"
+    sha256 cellar: :any, arm64_golden_gate: "31b7346d236728b8b47157267bc376b3dab2ab6a2f8c029f03db0ef328a359dd"
+    sha256 cellar: :any, arm64_tahoe:       "5d411e643be8f0a58f888f2f455de641c54d3eecbbc4ef29601aaed86570ec55"
+    sha256 cellar: :any, arm64_sequoia:     "67993f1ebf462ff53bb1dd7e4107e7243a32bf6a5d6a4a9e770640117fb5a5e8"
+    sha256 cellar: :any, arm64_linux:       "597a73bfe8dabfa6718a344f75c150028f175889eb88affa8b1c49fd393107f4"
+    sha256 cellar: :any, x86_64_linux:      "061ab564ba9f58fda32cc2193304926dcbb025112aaa60f2eb47286fec67464c"
   end
 
   depends_on "cabal-install" => :build
@@ -21,8 +21,14 @@ class Fourmolu < Formula
 
   uses_from_macos "libffi"
 
-  def install
+  deny_network_access!
+
+  def fetch
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *std_cabal_v2_args
   end
 

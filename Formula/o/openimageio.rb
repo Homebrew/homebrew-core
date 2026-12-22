@@ -1,9 +1,10 @@
 class Openimageio < Formula
   desc "Library for reading, processing and writing images"
   homepage "https://openimageio.readthedocs.io/en/stable/"
-  url "https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/v3.1.17.0.tar.gz"
-  sha256 "92a26c0af4ffc6676d72d9dfe0e991eb45fdf3192abee3d0855a24d6c721b013"
+  url "https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/v3.2.3.0.tar.gz"
+  sha256 "c6d1211d3869852032eaaffe9a22f964ff2fe0feeee6b93b115dfb57c50a816e"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/AcademySoftwareFoundation/OpenImageIO.git", branch: "main"
 
   livecheck do
@@ -13,16 +14,18 @@ class Openimageio < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7f21f19f750a277c283adf167bc37040303e3e797c84837606f68a4a57ed5d96"
-    sha256 cellar: :any, arm64_sequoia: "c04a4fc35ab97e97826f330d0131181606894894209d3cdcb26fbea912e8840f"
-    sha256 cellar: :any, arm64_sonoma:  "80fcc748bdf097551e2402ac6833c42a81f57f3afffc2101a110b4727c0d09c0"
-    sha256 cellar: :any, arm64_linux:   "9e9552c6b6a19fc01830f0d3ae7979836af1ea8bec9b900d4672481647543a28"
-    sha256 cellar: :any, x86_64_linux:  "9d0085bd1459aa9a5d43bca116466d952db88a3aba6042f360ff02013a03f39e"
+    manifest_sha256 "bef504fe651b722a5eafa81de4c7fcc6557a2d44797ca40cb0b67c5c8eb51e9c"
+    sha256 cellar: :any, arm64_golden_gate: "2dda99e3e0ed9a5830e5d7deff57cadad5cf2c7d6d85aa0a7172df00ca995cd5"
+    sha256 cellar: :any, arm64_tahoe:       "47532d60bdfdd913d7d58cc2d095efba50966da16bdb91b55756ea99acfa1623"
+    sha256 cellar: :any, arm64_sequoia:     "be5b75f3a463949a1ab091d6d63d12d4758fdde25a206dfec6d1dc716597c174"
+    sha256 cellar: :any, arm64_linux:       "0e9a3108b58b1a41f06ba9025b82d3e0ee13bd4bfb3fa219c2b1d57de77248ae"
+    sha256 cellar: :any, x86_64_linux:      "7c7b969786b99f0a503676d97795eab5c09a04e79623be4cf5e994309b3f518a"
   end
 
   depends_on "cmake" => :build
+  depends_on "nanobind" => :build
   depends_on "pkgconf" => :build
-  depends_on "pybind11" => :build
+  depends_on "robin-map" => :build
   depends_on "ffmpeg"
   depends_on "fmt" # needed for headers
   depends_on "freetype"
@@ -37,7 +40,7 @@ class Openimageio < Formula
   depends_on "opencolorio"
   depends_on "openexr"
   depends_on "pugixml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "tbb"
   depends_on "webp"
   depends_on "zlib-ng-compat"
@@ -48,12 +51,15 @@ class Openimageio < Formula
     cause "Requires GCC 9.3 or later"
   end
 
+  deny_network_access!
+
   def install
     py3ver = Language::Python.major_minor_version python3
     ENV["PYTHONPATH"] = site_packages = prefix/Language::Python.site_packages(python3)
 
+    module_rpath = rpath(source: site_packages/"OpenImageIO")
     args = %W[
-      -DCMAKE_INSTALL_RPATH=#{rpath};#{rpath(source: site_packages/"OpenImageIO")}
+      -DCMAKE_INSTALL_RPATH=#{rpath};#{module_rpath}
       -DPython3_EXECUTABLE=#{python3}
       -DPYTHON_VERSION=#{py3ver}
       -DCCACHE_FOUND=

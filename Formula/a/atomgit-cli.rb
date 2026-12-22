@@ -1,33 +1,40 @@
 class AtomgitCli < Formula
   desc "Command-line interface for AtomGit"
   homepage "https://atomgit.com/hust-open-atom-club/atomgit-cli"
-  url "https://raw.atomgit.com/hust-open-atom-club/atomgit-cli/archive/refs/heads/v0.7.3.tar.gz"
-  sha256 "2ff037a7ffa50964ed8927a0d38bde1a84b77a267a015295ea5c5bbf6d42c23d"
+  url "https://raw.atomgit.com/hust-open-atom-club/atomgit-cli/archive/refs/heads/v0.7.5.tar.gz"
+  sha256 "b2cda7652c96fce4e573278d355929d2c617a98e86c3bbb68b38d957502b4815"
   license "MulanPSL-2.0"
   head "https://atomgit.com/hust-open-atom-club/atomgit-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "838d4615d5ade161264963e3afc7b4782a8882d0b951e733cff5cbf68a6f8630"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "838d4615d5ade161264963e3afc7b4782a8882d0b951e733cff5cbf68a6f8630"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "838d4615d5ade161264963e3afc7b4782a8882d0b951e733cff5cbf68a6f8630"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d614f5336262e89c16128ac076af37b3c4372af5dc44310d5c44d50cddea6e55"
-    sha256 cellar: :any,                 x86_64_linux:  "88895a76e781dab56dd597fbcfda980a4548b6e6a9bbd09b7fb97f94fe07eecd"
+    manifest_sha256 "179b6440f569a2555b7c77fd776d2598232ad04dd889091429229f520cf944a2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "382a3488be0d58ac1ce924fd94d121c66744eacb3fbce7f04d06869c73a86bf0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "382a3488be0d58ac1ce924fd94d121c66744eacb3fbce7f04d06869c73a86bf0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "382a3488be0d58ac1ce924fd94d121c66744eacb3fbce7f04d06869c73a86bf0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "40de745573eecd68e1ca592b5e7d93e35cc32be3414e060a9a7b4ae87bd06380"
+    sha256 cellar: :any,                 x86_64_linux:      "b11ead330a6572d99260296748dd631d8f55cf6630cb0074ea3658cb2f74a52d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
       -X atomgit.com/hust-open-atom-club/atomgit-cli/internal/version.Version=#{version}
     ]
-    system "go", "build", *std_go_args(ldflags:, output: bin/"ag"), "./cmd/ag"
+    system "go", "build", *std_go_args(ldflags:, output: bin/"ag-cli"), "./cmd/ag-cli"
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/ag version")
+    assert_match version.to_s, shell_output("#{bin}/ag-cli version")
 
-    system bin/"ag", "alias", "set", "rv", "repo", "view"
-    aliases = shell_output("#{bin}/ag alias list")
+    system bin/"ag-cli", "alias", "set", "rv", "repo", "view"
+    aliases = shell_output("#{bin}/ag-cli alias list")
     assert_match "rv", aliases
     assert_match "repo view", aliases
   end

@@ -8,8 +8,11 @@ class SonarCompletion < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "21b7609f973dd9845d85d9f7ff627c7d25a4c0abf3019355ed4b34678288a0c8"
     sha256 cellar: :any_skip_relocation, all: "26ce38d7913a1a421b3ea7dc99d32b9f3bab8e2bf95c50a1e2fbfca0419dd376"
   end
+
+  deny_network_access!
 
   def install
     bash_completion.install "etc/bash_completion.d/sonar"

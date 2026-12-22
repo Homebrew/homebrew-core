@@ -2,7 +2,7 @@ class Alive2 < Formula
   desc "Automatic verification of LLVM optimizations"
   homepage "https://github.com/AliveToolkit/alive2"
   license "MIT"
-  revision 7
+  revision 11
   head "https://github.com/AliveToolkit/alive2.git", branch: "master"
 
   stable do
@@ -28,12 +28,12 @@ class Alive2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "931b34cb850a65f95e06ab2a89353246be54bdcaf6b2b4715a238f051b40206a"
-    sha256 cellar: :any, arm64_sequoia: "71925aa424b17ebae12b1814ff3e62ead260a10f7427f1d21d31eebf0f69dc89"
-    sha256 cellar: :any, arm64_sonoma:  "4cb092264a0d24937d3cb5c27c9e83c0ba43b121a4ec903918de096e520b8c53"
-    sha256 cellar: :any, sonoma:        "d4c1fc8506bd3e1784eb36e441e4dd38c1bca22bbd60b8abad15c30b403136b3"
-    sha256 cellar: :any, arm64_linux:   "94a0b799c7260777405c892fcebfd7942462a3f1b33a6456d9497477c879895a"
-    sha256 cellar: :any, x86_64_linux:  "499312176a17d4874b3bab005293337c587029c9dbe8cb77d75ed3da1d25d8dd"
+    manifest_sha256 "841932c41fe8a2b200ae314a5681be8bd198a023f1ff17c9106f4ad57a181dc3"
+    sha256 cellar: :any, arm64_golden_gate: "06f9d69f98930c3bf0d2bb9d5c3ea3adbda0b7e66aa9de44ecdda7e3db0f6ef7"
+    sha256 cellar: :any, arm64_tahoe:       "81ec8a38475c2de7b2403ee0c57e804efd8109c77dcf9f55a94a1ff9747e563f"
+    sha256 cellar: :any, arm64_sequoia:     "9660f9abb3a09268cbc957a0d2c4f0c22cee8b920fc0a00633ab3d285f020761"
+    sha256 cellar: :any, arm64_linux:       "fc435d817d80bda343a3a0fb8d37aa66e20c190fc5d851accf4247063b765da8"
+    sha256 cellar: :any, x86_64_linux:      "54420aafcd96fac0ab17e0b43bef456fba8fc1efe0a0a751509b5ac0af562a06"
   end
 
   depends_on "cmake" => :build
@@ -52,6 +52,8 @@ class Alive2 < Formula
     cause "error: reference to local binding 'src_data' declared in enclosing function 'IR::State::copyUBFromBB'"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_LLVM_UTILS=ON", "-DBUILD_TV=ON", *std_cmake_args
     system "cmake", "--build", "build"
@@ -65,7 +67,7 @@ class Alive2 < Formula
 
     clang = formula_opt_bin("llvm")/"clang"
     system clang, "-O3", "test.c", "-S", "-emit-llvm",
-                  "-fpass-plugin=#{lib/shared_library("tv")}",
+                  "-fpass-plugin=#{lib}/#{shared_library("tv")}",
                   "-Xclang", "-load",
                   "-Xclang", lib/shared_library("tv")
   end

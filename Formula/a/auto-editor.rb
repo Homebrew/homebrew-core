@@ -1,25 +1,37 @@
 class AutoEditor < Formula
   desc "Effort free video editing!"
   homepage "https://auto-editor.com"
-  url "https://github.com/WyattBlue/auto-editor/archive/refs/tags/31.5.0.tar.gz"
-  sha256 "c2e2328d38f54428f9efde76e2e3f51716e82b34ffb3d75337e0826fa08d4e1e"
+  url "https://github.com/WyattBlue/auto-editor/archive/refs/tags/31.13.0.tar.gz"
+  sha256 "f02644e2253bb073f50d12fa6cd1343ffef9b956774da2fb88eec5c629869627"
   license "Unlicense"
   head "https://github.com/WyattBlue/auto-editor.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a67fe98e1592de90fb9e5e9df84ffa5309fb2a401530f3ad05f3b5094f636027"
-    sha256 cellar: :any, arm64_sequoia: "92e733bb0e13c189164da633c92e1c8a8a401cbe75e4f28bce3c012fbb1cf0a6"
-    sha256 cellar: :any, arm64_sonoma:  "ed8c96632687ac7bfaefbeddc5b6aba6102c44c7c4961f6a4e601c5906923414"
-    sha256 cellar: :any, sonoma:        "4ccb34a72c7137ae8d7df12cc8393dad9d083fe7faac10581bef3b913f169dec"
-    sha256 cellar: :any, arm64_linux:   "0dbcf5e380bcdab7144da792f838bfd031ccfc52a8a034800cbfc292bd7b7745"
-    sha256 cellar: :any, x86_64_linux:  "96873d7b907125846b130598bc006e89ce6c90a794e1a75a387095d1b3dce9a9"
+    manifest_sha256 "66d2d8347609e813337934207ba206fe185665dbde3d710e8ae1820d03517eb2"
+    sha256 cellar: :any, arm64_golden_gate: "29abd0c6395fa05deb4de35eb4316a970a06190416768fbed9ebdb6415aab7d7"
+    sha256 cellar: :any, arm64_tahoe:       "ebdb33c4e467cfef2f816333c66a2c070bcd97dc55e76cdf05faf47e6d2486b0"
+    sha256 cellar: :any, arm64_sequoia:     "ed84b7a57a524576d6c994c81d428fb0ca8ecb4e616a71b591b9ec3f744a6b9c"
+    sha256 cellar: :any, arm64_linux:       "2d559edb557852c60e228315632262c32f7ab62c33322c23555bf9b4f3642155"
+    sha256 cellar: :any, x86_64_linux:      "34708c6a0fde8176d2d3017669e3576e8747080141ced3b4faffb834212aa1c6"
   end
 
   depends_on "nim" => :build
   depends_on "pkgconf" => :build
   depends_on "ffmpeg"
   depends_on "ggml"
-  depends_on "whisper-cpp"
+  depends_on "libass"
+  depends_on "whisper.cpp"
+
+  resource "homebrew-roboto", :test do
+    url "https://fonts.gstatic.com/s/roboto/v18/KFOmCnqEu92Fr1Mu4mxP.ttf"
+    sha256 "466989fd178ca6ed13641893b7003e5d6ec36e42c2a816dee71f87b775ea097f"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "nimble", "install", "--depsOnly"
+  end
 
   def install
     system "nimble", "brewmake"
@@ -34,7 +46,12 @@ class AutoEditor < Formula
     system bin/"auto-editor", mp4in, "--edit", "none"
     assert_match(/Duration: 00:00:05\.00,.*Video: h264/m, shell_output("ffprobe -hide_banner #{mp4out} 2>&1"))
 
-    whisper = Formula["whisper-cpp"]
+    resource("homebrew-roboto").stage testpath
+    system bin/"auto-editor", mp4in, "--edit", "none", "-w:1",
+      "text:Hello:font=#{testpath}/KFOmCnqEu92Fr1Mu4mxP.ttf", "-o", testpath/"text.mp4"
+    assert_path_exists testpath/"text.mp4"
+
+    whisper = Formula["whisper.cpp"]
     system bin/"auto-editor", "whisper", whisper.pkgshare/"jfk.wav",
       whisper.pkgshare/"for-tests-ggml-tiny.bin"
   end

@@ -1,8 +1,8 @@
 class Limine < Formula
   desc "Modern, secure, portable, multiprotocol bootloader and boot manager"
   homepage "https://github.com/Limine-Bootloader/Limine"
-  url "https://github.com/Limine-Bootloader/Limine/releases/download/v12.8.0/limine-12.8.0.tar.gz"
-  sha256 "6fe2209457cb342ccf102d270ba953153138a191546c7801ed8ee9a6b2dcee4b"
+  url "https://github.com/Limine-Bootloader/Limine/releases/download/v12.12.0/limine-12.12.0.tar.gz"
+  sha256 "8c231fc8de9b7e89fce9ba0b9876af0d0000b82b4183662676e4c6189ea6aa23"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,11 +11,12 @@ class Limine < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "81c1e8ee23da824face8badb1df201eb3dc134bd393ef49d7e596c7802e6c970"
-    sha256 arm64_sequoia: "fd697264ac8aeb35260523e4c29b10e044b6f6e6c995d46c785b1aa66fdc14d2"
-    sha256 arm64_sonoma:  "c1ea6cdebe7aa8f4944e0020acf334849c441a9aaee14c375b31dc765a50e71d"
-    sha256 arm64_linux:   "2e99f1650c8eba7f1d0417da8240d09c538807fbdde46e1f61277561a6b1f58b"
-    sha256 x86_64_linux:  "968d8a092c24a803a181275684b14e475c09070aa08421573e16e0acd3a09cf8"
+    manifest_sha256 "bad3c3e771a189a5b6e0f0fc03181210c11022ee894f983e0b05335e37584f7a"
+    sha256 arm64_golden_gate: "33164afb998239bf50704c3cc98725901bd6898d0fecd65af697543eeb9f0a3e"
+    sha256 arm64_tahoe:       "db656839f17890b1d87ec5ccb0e34057d251e178b0f24b0b6b3cc71985b2b3d6"
+    sha256 arm64_sequoia:     "5e9c0af74afe969cd6532946a01a9875b92c5f1cfd6c9a67bbaeda00d869ef2d"
+    sha256 arm64_linux:       "d9ded6695d89779075f91313be75f34cfcb5085b84bfbef0362ff433248c5312"
+    sha256 x86_64_linux:      "5fb6e7d89cd940e8086039f4aec9f9d3111db9ddd935fcc76b8fc3ddc006bdbc"
   end
 
   # The reason to have LLVM and LLD as dependencies here is because building the
@@ -28,6 +29,8 @@ class Limine < Formula
   depends_on "llvm" => :build
   depends_on "mtools" => :build
   depends_on "nasm" => :build
+
+  deny_network_access!
 
   def install
     # Homebrew LLVM is not in path by default. Get the path to it, and override the

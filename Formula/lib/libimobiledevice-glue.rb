@@ -1,21 +1,19 @@
 class LibimobiledeviceGlue < Formula
   desc "Library with common system API code for libimobiledevice projects"
   homepage "https://libimobiledevice.org/"
-  url "https://github.com/libimobiledevice/libimobiledevice-glue/releases/download/1.3.2/libimobiledevice-glue-1.3.2.tar.bz2"
-  sha256 "6489a3411b874ecd81c87815d863603f518b264a976319725e0ed59935546774"
+  url "https://github.com/libimobiledevice/libimobiledevice-glue/releases/download/1.3.3/libimobiledevice-glue-1.3.3.tar.bz2"
+  sha256 "920ce01382a32695f49b23292b4979a03f0afd16c58e8755d8b7f41804acc1a9"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://github.com/libimobiledevice/libimobiledevice-glue.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "befcdfa53f96584ae27e06bb7fbb39f27bcdbdd6a0b8d9b8c32b90d8af5dc9f9"
-    sha256 cellar: :any,                 arm64_sequoia: "2e0718fa644afc01576aa96df4448e9a13476681b4287973ab3fda5d79e0a52a"
-    sha256 cellar: :any,                 arm64_sonoma:  "8839511835adac2934787a8a575c3dd6e02186d60db24ddb9c9aeed8a8069883"
-    sha256 cellar: :any,                 arm64_ventura: "279cb7a80efc21378015aac5cc440e9fc51b922464adfcd00d08a6e3a5802785"
-    sha256 cellar: :any,                 sonoma:        "0b08285aeb078331e4240420422e5330d91aba640b21c0d1f06c470deb6b9eb6"
-    sha256 cellar: :any,                 ventura:       "c85de1ecdb49bc8ef1833ba82ea8987f121a7681645eb056a6b8b6b3c8689146"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a5a59b43c4831f6c112f50876d8916b6144d66be4ad44741af5a49e6d3949380"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d2472064748544eb0aca6ed2bf16ca7dab2561e3c45f96094f2a98a751fc2d67"
+    manifest_sha256 "861fe254d7bc95436004e43f41b428cf8277493b2727a516fe0c38786dbc0d42"
+    sha256 cellar: :any, arm64_golden_gate: "dc5369924a2c6a2a72fa0272ad2e555368d9202b5d277128ec9015ce118a4d38"
+    sha256 cellar: :any, arm64_tahoe:       "771ea125dd999af5879f39529abd5faa2cb1bff83a52f87c95e842d4c0cba942"
+    sha256 cellar: :any, arm64_sequoia:     "8b529b79effd76fac07f8a85e1596a3e7b6b0c18f06f07c1579b5b5c45b0110e"
+    sha256 cellar: :any, arm64_linux:       "09c546bf5ba30af4019a0e43d5bdc2a4e0a8b5f027d51407be7f430c7f380819"
+    sha256 cellar: :any, x86_64_linux:      "4ef415035d620334870921e36e0f6d4dd973af3507c9d20d464b3648647f008a"
   end
 
   depends_on "autoconf" => :build
@@ -23,6 +21,8 @@ class LibimobiledeviceGlue < Formula
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
   depends_on "libplist"
+
+  deny_network_access!
 
   def install
     configure = build.head? ? "./autogen.sh" : "./configure"

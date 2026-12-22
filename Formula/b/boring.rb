@@ -1,23 +1,29 @@
 class Boring < Formula
   desc "Simple command-line SSH tunnel manager that just works"
   homepage "https://alebeck.github.io/boring/"
-  url "https://github.com/alebeck/boring/archive/refs/tags/v0.16.1.tar.gz"
-  sha256 "cd3acf4650385afe1136cfb8d31a5fa341adfb1baacc81b04436e87643c5684b"
+  url "https://github.com/alebeck/boring/archive/refs/tags/v0.18.3.tar.gz"
+  sha256 "3312fd5730bf31d9cf2bd38d9ebb8d0136f20f96d02a42e5bb0eb28512be4b1f"
   license "MIT"
   head "https://github.com/alebeck/boring.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f4465b8e6a1c84d71815794f38416f4f2d40805498f819eb9583aa8cc9e939b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f4465b8e6a1c84d71815794f38416f4f2d40805498f819eb9583aa8cc9e939b2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f4465b8e6a1c84d71815794f38416f4f2d40805498f819eb9583aa8cc9e939b2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d6ca44ab2dd4bf82558179fdba76cf2c0a783ac90f9b95e78f59a902c60f4aaf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3024490e6a2aa46faee3aa41f4d0bce401b00be38fd35083dfb430cbddca78b3"
-    sha256 cellar: :any,                 x86_64_linux:  "c475db8c8b1957008af45e0f1d9264d29bfe410f85b566ecedc487bd005de36c"
+    manifest_sha256 "8ac5a6034e8773d51a5af30c1e56bc332b0492c4f70e8f387c8faa742a6c73f0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b3575ca05245970a3e05d3a2f4059696da0eff9de90027af73f632e42c42880"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b3575ca05245970a3e05d3a2f4059696da0eff9de90027af73f632e42c42880"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b3575ca05245970a3e05d3a2f4059696da0eff9de90027af73f632e42c42880"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ed12258ffaadb642fe2257f8a516b5d5ec4a249ade5c3b62848bd0ed40586d75"
+    sha256 cellar: :any,                 x86_64_linux:      "d91c483315980d76b9a111325cfc05bd81294356a2aa2e98c27ce2a2f1ae9ebd"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/alebeck/boring/internal/buildinfo.Version=#{version}"
@@ -41,6 +47,8 @@ class Boring < Formula
       host = "dev-server"
     TOML
 
+    # Keep the daemon socket inside testpath, the only place the test sandbox allows unix sockets
+    ENV["BORING_SOCK"] = testpath/"boringd.sock"
     assert_match "dev   9000   ->  localhost:9000  dev-server", shell_output("#{bin}/boring list")
   end
 end

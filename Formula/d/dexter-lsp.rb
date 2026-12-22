@@ -1,18 +1,18 @@
 class DexterLsp < Formula
   desc "Elixir LSP optimized for large codebases"
   homepage "https://github.com/remoteoss/dexter"
-  url "https://github.com/remoteoss/dexter/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "94afaa0ce531ef9b47ab5f6857e91f691f558d8df0201a715826b87604595b6f"
+  url "https://github.com/remoteoss/dexter/archive/refs/tags/v0.8.2.tar.gz"
+  sha256 "aa490fdb92c48ee83a19ccbea789fa153cc5f990cbadd9c80ebe1ce26471829f"
   license "MIT"
   head "https://github.com/remoteoss/dexter.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "685bfac3dec78bb3ac11799a2c99bdf6bd12bb812a8a816ec3a358c69fabb699"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "45f69c3c798bf991b64d7106401b754dfbeeba8f16b950ca7be2efdcd400184f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bf74a4ce2474ce61ab717f266e225a918293e3e6e0ac749736144e9aa5f70ea2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a3bd00dd576bfefb6ff8755e63987d6622006bf79dd07f1865b8d2aedc54f43c"
-    sha256 cellar: :any,                 arm64_linux:   "267d799f1360158b066053ffde354fd0b46f25a685e94a0843f0d4b3b258dca4"
-    sha256 cellar: :any,                 x86_64_linux:  "dc80bdf389b29eab0c260773aab11f9254ef39f55cdf7b66df4873b3759df9a0"
+    manifest_sha256 "5a0f5db097a13326f6afe6d1b28d89d8e0d2b24d2b0a0747b1b3ce5095221adc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4684a56b2ee2050a8d6c6c66c466dfc0bf2c0e9416e1ffd07a2015a9f0b904a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29ff24a68cc8e152770ee8b31ecc0c79f7940750f6b9643ffd7da64b82e9d663"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb9ec0afb0c0f29170ced88f8eba4c776d9028fa31d2337c45eeb69861e405bb"
+    sha256 cellar: :any,                 arm64_linux:       "17fcdd5c64aab7556266b72816abfc1edc886bfbd29d2cfb922f126012018ee0"
+    sha256 cellar: :any,                 x86_64_linux:      "a5229dbc9965b906071c4c90542c019170f3cfbcd18ac22970b6cae628c3b3aa"
   end
 
   depends_on "go" => :build
@@ -20,6 +20,12 @@ class DexterLsp < Formula
   uses_from_macos "sqlite" => :build
 
   conflicts_with "dexter", because: "both install `dexter` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

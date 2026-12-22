@@ -4,6 +4,7 @@ class Libnl < Formula
   url "https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz"
   sha256 "fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -14,6 +15,7 @@ class Libnl < Formula
   end
 
   bottle do
+    manifest_sha256 "ba00ccd05675b2bc0df2b1a0ac66f280c1cf3394933aa857afab2298cc432d01"
     sha256 arm64_linux:  "75c3dff2c1bd4a952ab0b661639b0629829b1d447e20cb6bb7471655d13ffe83"
     sha256 x86_64_linux: "1d3128ef9d8dde95c5da2f454abc2b4b62670fd72528f4a0b9f62e7e163561f7"
   end
@@ -22,6 +24,8 @@ class Libnl < Formula
   depends_on "flex" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on :linux # Netlink sockets are only available in Linux.
+
+  allow_network_access! :test
 
   def install
     system "./configure", "--disable-silent-rules", "--sysconfdir=#{etc}", *std_configure_args

@@ -3,10 +3,9 @@ class Qtwebengine < Formula
 
   desc "Provides functionality for rendering regions of dynamic web content"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtwebengine-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtwebengine-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtwebengine-everywhere-src-6.11.2.tar.xz"
-  sha256 "6101c1aa00ff933d1b65ee5d167f76e8d71b9ac5b378b0111277723ebda7c163"
+  url "https://download.qt.io/official_releases/qtwebengine/6.140/6.140.1/src/qtwebengine-everywhere-src-6.140.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qtwebengine/6.140/6.140.1/src/qtwebengine-everywhere-src-6.140.1.tar.xz"
+  sha256 "41178e50c07c5c2d33e6852b7eca50a45124a492872fc0cad6ad056cb4e6f9d3"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # qwebengine_convert_dict; QtWebEngineProcess
@@ -31,22 +30,25 @@ class Qtwebengine < Formula
   head "https://code.qt.io/qt/qtwebengine.git", branch: "dev"
 
   livecheck do
-    formula "qtbase"
+    url :head
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a1c223d34f2480e338491e7ca8e9c932b70f83664774bb9536ea4a0ccb094341"
-    sha256 cellar: :any, arm64_sequoia: "a992d60f76aa9ecc949296b4aec9d212469d25ff706684d14f4766defc3c49c7"
-    sha256 cellar: :any, arm64_sonoma:  "8950792b5e49b92c1ef132ff3ed46a2b6457129736e6ad9e5e163e92295b7d80"
-    sha256 cellar: :any, arm64_linux:   "81be87b454ee3eeb8e6677f70c58788817685df189b115a88bcd142f6bcb81e0"
-    sha256 cellar: :any, x86_64_linux:  "1b1f9666f90094609bff11ca4f16655ec09f352f18c2d2566ba01b1c00f4c64a"
+    manifest_sha256 "e10426264fa7d1f40d1c0369efe0df515e4aa6d566234409fda6dbaac87e9874"
+    sha256 cellar: :any, arm64_golden_gate: "37a61b325bc6e5fa1e9c9773520154b8070b328e395f14b4654df6f9388a9dac"
+    sha256 cellar: :any, arm64_tahoe:       "7abd587c217e417ebfb71f9f8fe6cb19e6222eae05b8e3b5a988ce6f1ff0820f"
+    sha256 cellar: :any, arm64_sequoia:     "cc5384e1eaa3d61a654eb6b11272af0a02f2a10ee5f2dbc3668311dac799fa67"
+    sha256 cellar: :any, arm64_linux:       "087a79cacf40f1844968dfcfcef4816fd3d7a10dd3dccb6c1e6c3fcaf5e8d966"
+    sha256 cellar: :any, x86_64_linux:      "23839d606fb860f1214b55fbeb2e0fde961d1d3eeb8cb893dd2365306150e44e"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "ninja" => :build
   depends_on "node" => :build
   depends_on "pkgconf" => [:build, :test]
-  depends_on "python@3.14" => :build
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15" => :build
   depends_on "qttools" => :build
 
   depends_on "libpng"
@@ -82,7 +84,7 @@ class Qtwebengine < Formula
     depends_on "fontconfig"
     depends_on "freetype"
     depends_on "harfbuzz"
-    depends_on "icu4c@78"
+    depends_on "icu4c@79"
     depends_on "jpeg-turbo"
     depends_on "libdrm"
     depends_on "libevent"
@@ -112,8 +114,14 @@ class Qtwebengine < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # For build-only html5lib. Also adding flit-core to build webencodings
   pypi_packages package_name:   "",
-                extra_packages: "html5lib"
+                extra_packages: %w[flit-core html5lib]
+
+  resource "flit-core" do
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
+  end
 
   resource "html5lib" do
     url "https://files.pythonhosted.org/packages/ac/b6/b55c3f49042f1df3dcd422b7f224f939892ee94f22abcf503a9b7339eaf2/html5lib-1.1.tar.gz"
@@ -147,9 +155,19 @@ class Qtwebengine < Formula
     sha256 "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"
   end
 
+  # Workaround to build with ICU 79+ until QtWebEngine updates V8
+  # https://github.com/v8/v8/commit/f607706154eabc4a949628a88b38dbe95cd2274c
+  patch do
+    file "Patches/node/icu4c-79.patch"
+    directory "src/3rdparty/chromium/v8"
+    type :unofficial # cherry-picked from V8 but not in Qt yet
+  end
+
+  deny_network_access!
+
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
-    venv.pip_install resources
+    venv.pip_install resources, build_isolation: false
     ENV.prepend_path "PYTHONPATH", venv.site_packages
 
     # Allow -march options to be passed through as Chromium builds runtime
@@ -160,8 +178,10 @@ class Qtwebengine < Formula
     inreplace "src/3rdparty/chromium/build/toolchain/apple/toolchain.gni",
               'rebase_path("$clang_base_path/bin/", root_build_dir)', '""'
 
+    # FEATURE_qtwebengine_build=ON prevents silently building only Qt PDF
     args = %W[
       -DCMAKE_STAGING_PREFIX=#{prefix}
+      -DFEATURE_qtwebengine_build=ON
       -DFEATURE_webengine_proprietary_codecs=ON
       -DFEATURE_webengine_kerberos=ON
       -DNinja_EXECUTABLE=#{which("ninja")}
@@ -170,7 +190,7 @@ class Qtwebengine < Formula
     # Chromium always uses bundled libraries on macOS
     args += if OS.mac?
       # Cannot deploy to version later than 14, due to functions obsoleted in macOS 15.0
-      # https://bugreports.qt.io/browse/QTBUG-128900
+      # https://issues.chromium.org/issues/327458809
       deploy = [MacOS.version, MacOSVersion.from_symbol(:sonoma)].min
 
       %W[
@@ -252,7 +272,7 @@ class Qtwebengine < Formula
     CPP
 
     ENV["LC_ALL"] = "en_US.UTF-8"
-    ENV["QT_QPA_PLATFORM"] = "minimal" if OS.linux? && ENV["HOMEBREW_GITHUB_ACTIONS"]
+    ENV["QT_QPA_PLATFORM"] = "minimal"
     ENV.delete "CPATH" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "cmake"
@@ -260,7 +280,7 @@ class Qtwebengine < Formula
     system "./cmake/test"
 
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

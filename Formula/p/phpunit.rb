@@ -1,8 +1,8 @@
 class Phpunit < Formula
   desc "Programmer-oriented testing framework for PHP"
   homepage "https://phpunit.de"
-  url "https://phar.phpunit.de/phpunit-13.3.2.phar"
-  sha256 "34ec870a6fb7511dbe2a6af95683be4bb0452204bb31507764c37cff8f6ff924"
+  url "https://phar.phpunit.de/phpunit-13.5.4.phar"
+  sha256 "e978f66df57964888cc98c6a7734b4a4cdde7b87110f4a387603ed186c144f0b"
   license "BSD-3-Clause"
 
   livecheck do
@@ -12,10 +12,13 @@ class Phpunit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "aaecfbd930bf28dbc686d4cd1ff88ad5408d5a65a03e334280d903aa19c4c4a5"
+    manifest_sha256 "2be79119896eaf5e01b7d45c1e11a38baa4a59000a369cb2fbcff77e80530f1a"
+    sha256 cellar: :any_skip_relocation, all: "887f5b810c83f5e441e40e6c9a1cedf3366972fc706be7a903701e5ccb80a8f3"
   end
 
   depends_on "php" => :test
+
+  deny_network_access!
 
   def install
     bin.install "phpunit-#{version}.phar" => "phpunit"
@@ -115,6 +118,9 @@ class Phpunit < Formula
 
     PHP
     assert_match(/^OK \(3 tests, 3 assertions\)$/,
-      shell_output("#{bin}/phpunit --bootstrap src/autoload.php tests/EmailTest.php"))
+      shell_output("#{bin}/phpunit " \
+                   "--do-not-record-test-run-history " \
+                   "--bootstrap src/autoload.php " \
+                   "tests/EmailTest.php"))
   end
 end

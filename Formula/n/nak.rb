@@ -1,8 +1,8 @@
 class Nak < Formula
   desc "CLI for doing all things nostr"
   homepage "https://github.com/fiatjaf/nak"
-  url "https://github.com/fiatjaf/nak/archive/refs/tags/v0.20.6.tar.gz"
-  sha256 "3a848d42c4df7172a1f7cdd9e31018005b2efd54c9ff8cfef7dad94e689c9957"
+  url "https://github.com/fiatjaf/nak/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "39310e021e47e9a4dda755be3d28c265583733feef63c8f39ea0266f30ca2f5e"
   license "Unlicense"
   head "https://github.com/fiatjaf/nak.git", branch: "master"
 
@@ -12,15 +12,21 @@ class Nak < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b8e082ce1fb32c86d709b94675a36389b76c29d5f35cce3cf39fb7168b741c3d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b8e082ce1fb32c86d709b94675a36389b76c29d5f35cce3cf39fb7168b741c3d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b8e082ce1fb32c86d709b94675a36389b76c29d5f35cce3cf39fb7168b741c3d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "50e42350e371fecb4c68d8d561fd2a71088469dcee2405a493c6685af3804627"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c30c1cad36e8d18496e7bac4fcadcb68bde4b2c6341238bf10cd4b259dbbe9e1"
-    sha256 cellar: :any,                 x86_64_linux:  "fe4d3ceec063e80ffdeba191c1b3e7bd278d42972065dc1040a9992a072d4279"
+    manifest_sha256 "15238b957ef286b49fbc4c8cff7e23c9e238ddb13062b9e189e525f4a8114855"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6f0344ca719cd91434972fbf757ce9685db7a99c174547f0bdf1f8328112866"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6f0344ca719cd91434972fbf757ce9685db7a99c174547f0bdf1f8328112866"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6f0344ca719cd91434972fbf757ce9685db7a99c174547f0bdf1f8328112866"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e739fdac2ced20365aff2f0112074d859d90b01b9f27993bbbb7ee71da311bb2"
+    sha256 cellar: :any,                 x86_64_linux:      "0a334dca70fa7ef984648ee3d737211cb7d5e06c5aa2c618e27722efee7d3a09"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

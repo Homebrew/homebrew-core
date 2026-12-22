@@ -7,6 +7,7 @@ class Vcsh < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "8259e8048bcf7c09f1e631a530aa3e03a4d18f5727e1d32dc333e8b7c508d0eb"
     sha256 cellar: :any_skip_relocation, all: "3184a9cba5e9b79532e01e2fa7b24478918585c55bed898b0eaed6886390d456"
   end
 
@@ -14,6 +15,8 @@ class Vcsh < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"

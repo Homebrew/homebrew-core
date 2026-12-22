@@ -1,8 +1,8 @@
 class Algol68g < Formula
   desc "Algol 68 compiler-interpreter"
   homepage "https://algol68genie.nl/en/algol-68-genie/"
-  url "https://algol68genie.nl/algol68g-3.13.3.tar.gz"
-  sha256 "78dc53f4a712a9c8ee159b1eb7045fe4ea060c4eb2a49efb9634f83c2cb13995"
+  url "https://algol68genie.nl/algol68g-3.14.0.tar.gz"
+  sha256 "4f3117d07f4314f1551ae0c865543466bcff7309f31b6f5819a297923f765737"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Algol68g < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "7b31cc637dde4a2fe2ae7bbf8a68cbbb228cb5dc49a3d927fcd950da07b64d49"
-    sha256 arm64_sequoia: "b10efc2f9f3d0e402d4e6deea43ed40c304301bdd510bf13eda38d657fc8f4d1"
-    sha256 arm64_sonoma:  "17113284f4c80df7e386009cf87e0f1ff89b92cb095a295f9ffd1555c648327f"
-    sha256 sonoma:        "0a8219dbc78bff8213f83537081724c00b1a0c98a1c641a90b79f73ca823f4bd"
-    sha256 arm64_linux:   "25fa5965ac616a5aaf86d099babea361e9f42749fa7e86fbece5f61787c313a2"
-    sha256 x86_64_linux:  "396709f1219d571c2c66a14e6a9ecfa6bfd5df7472afe73f51f407ddc8870ce3"
+    manifest_sha256 "4dd536ab5fed240d7caa72dbb43c632109c45d942e998c4b6f398c50b12228ce"
+    sha256 cellar: :any, arm64_golden_gate: "e8c4f631637031c10947d6e9ad2f4f78415a7ec3f0c83b7e2667c6e8483cc3a7"
+    sha256 cellar: :any, arm64_tahoe:       "c41cb3b3181b7786567c03df7c762a28534a52e2faefbabce440975131d69b36"
+    sha256 cellar: :any, arm64_sequoia:     "e876c9e38fb99023508d17c022518ea52e8201fdd0542207905f9ecce1b6bc80"
+    sha256               arm64_linux:       "125ec12f604b8026bc231ed72247b2ca31a2db989a194d6a86bc189ef09cd44f"
+    sha256               x86_64_linux:      "d419d2d2ba6147ff7c0096d0be10f3ccce85a4b5847ec6ac291ec2718ed707bf"
   end
 
   depends_on "readline"
@@ -27,6 +27,8 @@ class Algol68g < Formula
   on_linux do
     depends_on "libpq"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

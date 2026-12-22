@@ -7,15 +7,23 @@ class Joker < Formula
   head "https://github.com/candid82/joker.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2c99d37ce578ea253b9443d0688bed37f88d5155ce45570f1f91721f91ae4912"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2c99d37ce578ea253b9443d0688bed37f88d5155ce45570f1f91721f91ae4912"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2c99d37ce578ea253b9443d0688bed37f88d5155ce45570f1f91721f91ae4912"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f08dca004b651c5f21e70d45bd3fb0c1f913e4c59c8a08fc9d03ea19371a19fe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ed6ce659e7a7ff62696091e5a14c69098f6f66a8388b234f5a5ef7ac8d2b4a48"
-    sha256 cellar: :any,                 x86_64_linux:  "dc34af606bd49b22b3d15266c94fd26ddcf8bf11fc1491bf849420b54d00c253"
+    manifest_sha256 "9ceb1cfbfc75dc0db06c3e21e6f7475349d81f4108b4daa0b68cbfcc45c41dc4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "286fd2efdc3256fadd7bec120e4e262445ac819ac6b08c9a12377e3306d055e1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c99d37ce578ea253b9443d0688bed37f88d5155ce45570f1f91721f91ae4912"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2c99d37ce578ea253b9443d0688bed37f88d5155ce45570f1f91721f91ae4912"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2c99d37ce578ea253b9443d0688bed37f88d5155ce45570f1f91721f91ae4912"
+    sha256 cellar: :any_skip_relocation, sonoma:            "f08dca004b651c5f21e70d45bd3fb0c1f913e4c59c8a08fc9d03ea19371a19fe"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ed6ce659e7a7ff62696091e5a14c69098f6f66a8388b234f5a5ef7ac8d2b4a48"
+    sha256 cellar: :any,                 x86_64_linux:      "dc34af606bd49b22b3d15266c94fd26ddcf8bf11fc1491bf849420b54d00c253"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "generate", "./..."

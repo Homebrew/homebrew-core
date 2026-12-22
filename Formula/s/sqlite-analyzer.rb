@@ -1,9 +1,9 @@
 class SqliteAnalyzer < Formula
   desc "Analyze how space is allocated inside an SQLite file"
   homepage "https://www.sqlite.org/"
-  url "https://www.sqlite.org/2026/sqlite-src-3530400.zip"
-  version "3.53.4"
-  sha256 "d18fa15aec74d8c17e1463f861095adc01b5ad190256acb4f91d22f0368d232b"
+  url "https://www.sqlite.org/2026/sqlite-src-3550000.zip"
+  version "3.55.0"
+  sha256 "253298b330bb5c78035db3334610b7aad3f03f92f6079a667ab22d58e3c91a8f"
   license "blessing"
 
   livecheck do
@@ -13,20 +13,29 @@ class SqliteAnalyzer < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e0001cafaca5b5ab9d4e209d81e103ef7a872e4f66912d6d13a094a7737ac5d8"
-    sha256 cellar: :any, arm64_sequoia: "74f7f55896ccdcca311ff43ab4198131384e3d71bd2dca155fba2287663194f4"
-    sha256 cellar: :any, arm64_sonoma:  "87b92e63a163c3ce7840c01c0f6e73bc36eb4a5a606b5a9e418f7c716f6d0af6"
-    sha256 cellar: :any, sonoma:        "397866508a17acfe31147353629863b7ada1107d5e264f4d8a22b6b0c78b7690"
-    sha256 cellar: :any, arm64_linux:   "5bc48810c7bcdef96f13fdd79663191b192ae50deb9ce8659404c3638684904f"
-    sha256 cellar: :any, x86_64_linux:  "a145efe6aa3120502d1214e36ba98b4307d0ef49a28f37310d47529d02f0921c"
+    manifest_sha256 "d29785724bf82b4022e4b6c42207eed9e4164d0961d603dde292c1bba33bc12a"
+    sha256 cellar: :any, arm64_golden_gate: "ca389caf8458cd6a50a56b56a829a3871242c4e37b7463ce489dfbba4f808e9f"
+    sha256 cellar: :any, arm64_tahoe:       "0d5f9761dd6705cde4380f0e5d958cf5a2d62918ae8cdcb77fa23613928ae72f"
+    sha256 cellar: :any, arm64_sequoia:     "2cf9f10bb03b2c3df8b7a4cfea632d622d70092b388d9c1dc8b9004f7f7dff60"
+    sha256 cellar: :any, arm64_linux:       "53d9f350d2e92264a0d00e68870076d8775ac9d9a8a9e56fe599c4c26b0e8c75"
+    sha256 cellar: :any, x86_64_linux:      "4d8e4ca0c444fa646022f03a2d5d88640a2357f6b7d69906c6c896a83c122eab"
   end
 
+  deprecate! date: "2026-10-17", because: :deprecated_upstream
+
+  disable! date: "2027-10-17", because: :deprecated_upstream
+
   depends_on "tcl-tk"
+
   uses_from_macos "sqlite" => :test
 
   on_macos do
     depends_on "libtommath"
   end
+
+  # https://sqlite.org/draft/sqlanalyze.html
+
+  deny_network_access!
 
   def install
     system "./configure", "--with-tcl=#{formula_opt_lib("tcl-tk")}", *std_configure_args

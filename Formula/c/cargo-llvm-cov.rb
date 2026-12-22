@@ -2,22 +2,28 @@ class CargoLlvmCov < Formula
   desc "Cargo subcommand to easily use LLVM source-based code coverage"
   homepage "https://github.com/taiki-e/cargo-llvm-cov"
   # cannot use github tarball due to https://github.com/taiki-e/cargo-llvm-cov/pull/152#issuecomment-1107055622
-  url "https://static.crates.io/crates/cargo-llvm-cov/cargo-llvm-cov-0.9.0.crate"
-  sha256 "cc4d894e2ff02b503a59b14c17bf1e9939a8a9a8f9dae38245f9acfccb12b7d5"
+  url "https://static.crates.io/crates/cargo-llvm-cov/cargo-llvm-cov-0.9.4.crate"
+  sha256 "3b3c5d7dcee217b17526b88398dd92f95ff43929bc454eaaeccfced90f86f19f"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/taiki-e/cargo-llvm-cov.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "910147a3e06787146f679f73a60ef73d38a29fef7c16abcec412f9a1aa87aa78"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b278a10c2187cae52648e07accbb1e6f873f9f53a73726ac57c843ce96665596"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b19ca88cc0ddfcc34e3fadaa6f19df09bee4255f21df67ec4ae9803335f42c62"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b3e69664bb21c4dc968921b04b896ca82cfd2985b35d62023f04db32dee7af27"
-    sha256 cellar: :any,                 arm64_linux:   "1d6a0a30679ce0c723e32fee5cb9917b13ffd976b4b7022b06ad95dbcb8d08a6"
-    sha256 cellar: :any,                 x86_64_linux:  "0619ae89ba9ce47b606b074f7276592ce6ee0ce20b776f47ebbc90b8a49b57c7"
+    manifest_sha256 "601916e91142fff949dc8dc02f73ac51e652ced3f37228e2bc21628ff313e2e4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d61bfaba157ffdfff765858f503ce42d5291f6b2fb5d642713b76aa0cd8ca8b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "59f99b294acae59f878ad33e36f28110856044b75a44cebaf8cd022aef4f2400"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "670513f1e96ac5d1ffa875cddd349ec8b5e6c335bc65d0573e0e0933121ca2aa"
+    sha256 cellar: :any,                 arm64_linux:       "06215aa9ef97d4c733debcdd107b5b1aa1493d345f1ba2cc8cdb0c2721b94e59"
+    sha256 cellar: :any,                 x86_64_linux:      "32e35502a66539c9de9964840e476d8785424a9349a9ce228555ba387e829cf0"
   end
 
   depends_on "rust" => :build
   depends_on "rustup" => :test
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -26,7 +32,7 @@ class CargoLlvmCov < Formula
   test do
     # Show that we can use a different toolchain than the one provided by the `rust` formula.
     # https://github.com/Homebrew/homebrew-core/pull/134074#pullrequestreview-1484979359
-    ENV.prepend_path "PATH", Formula["rustup"].bin
+    ENV.prepend_path "PATH", formula_opt_bin("rustup")
     system "rustup", "set", "profile", "minimal"
     system "rustup", "default", "beta"
 

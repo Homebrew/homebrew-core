@@ -6,29 +6,29 @@ class NeovimRemote < Formula
   url "https://files.pythonhosted.org/packages/69/50/4fe9ef6fd794929ceae73e476ac8a4ddbf3b0913fa248d834c9bb72978b7/neovim-remote-2.5.1.tar.gz"
   sha256 "4b3cc35463544c5747c895c52a0343cfdbba15d307647d7f57f1cce0c6a27d02"
   license "MIT"
-  revision 5
+  revision 6
   head "https://github.com/mhinz/neovim-remote.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cfb949ec950642802834a0ab4885e98f7d517220494ac0a6eaa7b0b1ca4c61fb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3fa3ef8fa2a23963aec8669e2cae440cf4434b08ba03249de079d6b3d94e963c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "623652dfbc99465ae0c33239e8bf31953429bbc33ed3853cf6de0c894a7a23ed"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0731379bdcc3b07973413bba69b66b5b834a6e6f78b1fff727f7bf433b45cba4"
-    sha256 cellar: :any,                 arm64_linux:   "60120ccb99254d4a7b398f81f447130f370157d75f2738fef45b54a0d36f6462"
-    sha256 cellar: :any,                 x86_64_linux:  "cf476f45b1c79a985a3d11f8d1441171059652c20831e57b9973bc6b447eb963"
+    manifest_sha256 "38f562ee7d3d5109a3818ec07fb6964860cd491c24a252d1f636f2681922689b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e274bbbdd1ed9c021169f57fe24f736dafa21ec75bc7fda50f018c33b4e37bb7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "45959030f1ca38d71c6a99994f17d6056a6ed41d4216cbb08729ee67b6f4bf18"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "79dd0fec95d39b071daef4dd4747169ae59449f9a8cc89fd85a39ed0acd3b4c9"
+    sha256 cellar: :any,                 arm64_linux:       "99ab9669331ecab54444aff43d19693c87bccdceaf095bc230a59bc9be071b50"
+    sha256 cellar: :any,                 x86_64_linux:      "a1c25531daba51adfac94e4234e6fcf593bd0b3da3e8440dabdf244260c18d3c"
   end
 
   depends_on "neovim"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "greenlet" do
-    url "https://files.pythonhosted.org/packages/e2/f1/fbbfef6af0bad0548f09bc28948ea3c275b4edb19e17fc5ca9900a6a634d/greenlet-3.5.3.tar.gz"
-    sha256 "a61efc018fd3eb317eeca31aba90ee9e7f26f22884a79b6c6ec715bf71bb62f1"
+    url "https://files.pythonhosted.org/packages/3e/6e/0091f175ccd02b02bc8811bbcbcc6ac2e980be116e3b2f7a736ca322bf84/greenlet-3.5.6.tar.gz"
+    sha256 "8e67c43bdfc88d5fee6db0d3e40175b362fc95fb85f0412d233b9b203c53a575"
   end
 
   resource "msgpack" do
-    url "https://files.pythonhosted.org/packages/31/f9/c0a1c127f9049db9155afc316952ea571720dd01833ff5e4d7e8e6352dbb/msgpack-1.2.1.tar.gz"
-    sha256 "04c721c2c7448767e9e3f2520a475663d8ee0f09c31890f6d2bd70fd636a9647"
+    url "https://files.pythonhosted.org/packages/0a/e7/bb605a7bab2d8425a64b3fa762b39dc1bf1c7e3f11ba6fb5413d6db0ff8c/msgpack-1.2.3.tar.gz"
+    sha256 "32edb81a2b5eb7cd7c9d941b2bfbbb082fd2cd09e0e725930316af6b708db186"
   end
 
   resource "psutil" do
@@ -42,9 +42,11 @@ class NeovimRemote < Formula
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/34/26/f5d29e25ffdb535afef2d35cdb55b325298f96debd670da4c325e08d70f4/setuptools-83.0.0.tar.gz"
-    sha256 "025bccbbf0fa05b6192bc64ae1e7b16e001fd6d6d4d5de03c97b1c1ade523bef"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
@@ -54,21 +56,22 @@ class NeovimRemote < Formula
     socket = testpath/"nvimsocket"
     file = testpath/"test.txt"
 
-    nvim = spawn(
+    with_test_process(
       formula_opt_bin("neovim")/"nvim", "--headless", "-i", "NONE", "-u", "NONE", "--listen", socket, file,
       [:out, :err] => "/dev/null"
-    )
-    sleep 1 until socket.exist? && socket.socket?
+    ) do |nvim|
+      sleep 1 until socket.exist? && socket.socket?
 
-    str = "Hello from neovim-remote!"
-    system bin/"nvr", "--servername", socket, "--remote-send", "i#{str}<ESC>:write<CR>"
-    assert_equal str, file.read.chomp
-    assert_equal Process.kill(0, nvim), 1
+      str = "Hello from neovim-remote!"
+      system bin/"nvr", "--servername", socket, "--remote-send", "i#{str}<ESC>:write<CR>"
+      assert_equal str, file.read.chomp
+      assert_equal Process.kill(0, nvim), 1
 
-    system bin/"nvr", "--servername", socket, "--remote-send", ":quit<CR>"
+      system bin/"nvr", "--servername", socket, "--remote-send", ":quit<CR>"
 
-    # Test will be terminated by the timeout
-    # if `:quit` was not sent correctly
-    Process.wait nvim
+      # Test will be terminated by the timeout
+      # if `:quit` was not sent correctly
+      Process.wait nvim
+    end
   end
 end

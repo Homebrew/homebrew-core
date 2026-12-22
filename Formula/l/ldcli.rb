@@ -1,21 +1,27 @@
 class Ldcli < Formula
   desc "CLI for managing LaunchDarkly feature flags"
   homepage "https://launchdarkly.com/docs/home/getting-started/ldcli"
-  url "https://github.com/launchdarkly/ldcli/archive/refs/tags/v3.11.0.tar.gz"
-  sha256 "143b24e440c492b145e638b004e9927aa198c3bfa707494466a3ee010649be64"
+  url "https://github.com/launchdarkly/ldcli/archive/refs/tags/v4.0.2.tar.gz"
+  sha256 "31e838f9fb7cfcdabdfc114dff06c97bee56e7e016b0ad25373f1983c06c289e"
   license "Apache-2.0"
   head "https://github.com/launchdarkly/ldcli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8fc4eeabf6d26fce2abe6a62e4984dba17ae1270bfef59c13b0c8839a0458d4d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9f22a0071ceb475502a0f44dcbf89a498a656f3d4598026b7743abe4961a5e59"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9a52ce8c4574c9951fa5510649a4989f1d8d4a4b920aee49e801624a058735aa"
-    sha256 cellar: :any_skip_relocation, sonoma:        "32dd88353ea3ba96a48a492091c60aea61299dce72e0feb05023957c9f4a43be"
-    sha256 cellar: :any,                 arm64_linux:   "09fe6881cf1678776d77c9ff8b2661b760bcfe3a7bc3a82b3d7ac94dd12e0528"
-    sha256 cellar: :any,                 x86_64_linux:  "e3cec92e8af7b1a117b7d61f988a69ae469aac28829efc0b516eb57c4643d918"
+    manifest_sha256 "f5641a609182e11dc62d21e90781ffb47d9c7a36ec3172c37ab11af41302636f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "80331ce1c470c2968c3ace3dc4409989619b937f4846ae0ae40c9cba234c7a3b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc06f148ede49ef7f9bb6a0c1a46d38f89c5f5a6613ee90e0b6905e54110ad42"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88fa75e4db6bdaea6cb5ef0b4c8fe58bd7d5da64a498e562b8328f3689880a18"
+    sha256 cellar: :any,                 arm64_linux:       "6be25050da1cbcb6ec81a0c80164cbc1bba6321137f1714ff0ac618e3bcf5c2c"
+    sha256 cellar: :any,                 x86_64_linux:      "b640ddf75b2ac27cd0c10496b7ca70551d80b4585cac9dc433321817254f551d"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1"

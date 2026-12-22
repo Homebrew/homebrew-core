@@ -12,13 +12,17 @@ class Neko < Formula
 
   bottle do
     rebuild 1
-    sha256 arm64_tahoe:   "89c971ad4c60726ebc84ce4a6b5ebb675cd65a5dc400d4cc152cba7b40e52f07"
-    sha256 arm64_sequoia: "45b778978d5a73833248131a9a9bb7019347237547e679aa529622b50054843d"
-    sha256 arm64_sonoma:  "38ef0f1be7bf24efca084864babb69f3ef19ceaf97e473a686a61fda7f06e32a"
-    sha256 sonoma:        "37b217ca868281d49936bb213ac8e27838254a04931b7f9f93493a6f40bc2f0a"
-    sha256 arm64_linux:   "5c036ca3b850ae905d89e474af893486017fdbfc9aa7a8e696c62c4bfd59fddb"
-    sha256 x86_64_linux:  "452562632f23c92792771f4df762168e34f51f1143ff7dc467e755c34594982c"
+    manifest_sha256 "9a469c7826bfa63ebe649e3e05abd6cedbe2166bca90fa415fa33f474ec6d2be"
+    sha256 arm64_golden_gate: "bfc452eb272d576cb151055a58576a08434247f540b9faa7e244c937a5bab182"
+    sha256 arm64_tahoe:       "89c971ad4c60726ebc84ce4a6b5ebb675cd65a5dc400d4cc152cba7b40e52f07"
+    sha256 arm64_sequoia:     "45b778978d5a73833248131a9a9bb7019347237547e679aa529622b50054843d"
+    sha256 arm64_sonoma:      "38ef0f1be7bf24efca084864babb69f3ef19ceaf97e473a686a61fda7f06e32a"
+    sha256 sonoma:            "37b217ca868281d49936bb213ac8e27838254a04931b7f9f93493a6f40bc2f0a"
+    sha256 arm64_linux:       "5c036ca3b850ae905d89e474af893486017fdbfc9aa7a8e696c62c4bfd59fddb"
+    sha256 x86_64_linux:      "452562632f23c92792771f4df762168e34f51f1143ff7dc467e755c34594982c"
   end
+
+  deprecate! date: "2027-03-31", because: "needs EOL `mbedtls@3`"
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
@@ -37,9 +41,11 @@ class Neko < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
-      -DMARIADB_CONNECTOR_LIBRARIES=#{formula_opt_lib("mariadb-connector-c")/"mariadb"/shared_library("libmariadb")}
+      -DMARIADB_CONNECTOR_LIBRARIES=#{formula_opt_lib("mariadb-connector-c")}/mariadb/#{shared_library("libmariadb")}
       -DRELOCATABLE=OFF
       -DRUN_LDCONFIG=OFF
     ]

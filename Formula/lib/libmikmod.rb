@@ -1,9 +1,10 @@
 class Libmikmod < Formula
   desc "Portable sound library"
   homepage "https://mikmod.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/mikmod/libmikmod/3.3.13/libmikmod-3.3.13.tar.gz"
-  sha256 "9fc1799f7ea6a95c7c5882de98be85fc7d20ba0a4a6fcacae11c8c6b382bb207"
+  url "https://downloads.sourceforge.net/project/mikmod/libmikmod/3.3.18/libmikmod-3.3.18.tar.gz"
+  sha256 "5d875a9e15a5579bf35fbbda163f7dc5ac445d50afd67e6bb726e2c72d15439a"
   license "LGPL-2.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,15 +12,15 @@ class Libmikmod < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "d653577b59cde3b147bd826c620943aa4ff7a1e340a04adeafec2f06018eaf57"
-    sha256 cellar: :any,                 arm64_sequoia: "c884c16332ab7a4e5f0885ac41dc8465cad460a8d6d0b16de20df05517b0bd5e"
-    sha256 cellar: :any,                 arm64_sonoma:  "9d5c7c973d4608a40a9936b7f6dffc655f2347dc039954db9a1a8a5e55a88000"
-    sha256 cellar: :any,                 arm64_ventura: "ff1c9e7e9a3f65e4a087c5acb0e6240be6dffe6fd5fa7b9aa2b3f88968152918"
-    sha256 cellar: :any,                 sonoma:        "8ba4615681cd65abe541b9f271b9044f0f9973fd3ca87ff4b0f91a11272ab741"
-    sha256 cellar: :any,                 ventura:       "ebdda328138ed7cf1ce442eb573cbacdac9cdcc4073167137c6a0bb7d7972a4a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "84447d6469b55c513e2151b9bc890ec99cc01b964db194ab45c31adbc04abd26"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8fbaa53e60245b70b5b025c64da98ed014dd083a5c1ad77259139a51df77c216"
+    manifest_sha256 "fc334b2eb92cff0af3062d41759e60d0eb1f415d0a4626f739c80ed445fda779"
+    sha256 cellar: :any, arm64_golden_gate: "07011a72e9a0f67954cf8e8dc28ea29ff4597eede2a37eaee663b171378ab9d7"
+    sha256 cellar: :any, arm64_tahoe:       "ff99dcf731659eaabf7c396e0fd196ee58798b0f09b9dd86fe83e7c419a2591c"
+    sha256 cellar: :any, arm64_sequoia:     "a2ba966f8379bad1bee2420129e6ae0db15999ae7be9a39d5363fa7151ef295d"
+    sha256 cellar: :any, arm64_linux:       "c24e84c85ab0cc9d49aeacb98c1c24f6a678269d1419ee45600533e72df39b71"
+    sha256 cellar: :any, x86_64_linux:      "f18209a1fbcc3180a6d5322fb7e306fd9446cbc503741dd2891e76d958b63553"
   end
+
+  deny_network_access!
 
   def install
     mkdir "macbuild" do

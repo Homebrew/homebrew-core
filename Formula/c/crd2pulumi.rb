@@ -7,15 +7,26 @@ class Crd2pulumi < Formula
   head "https://github.com/pulumi/crd2pulumi.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b7da0ea7695ea0d758899ac82e4587fa4e1ad4833b6ccaec37fde8f2c33109b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0b96823b4f6118f679cff33334e2265f8ebe47f9143ee8517b1f4150a5255ee5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2cd71efb02262c0a13c361877f7c7d72aaf29129ad3e950a8408d980867da47d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "05d07c058146e1ab46573483cdffb215998bc5e45f09216cd87cc40c00298694"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5bc849ec8c4e537395f8848c38b6efaa7596d8465195bee34fea13d2b08a2b15"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "79965c3032a6e4efb67fcc2222bac344808753bdc24e4c777d6c21683c20b5b9"
+    manifest_sha256 "19cc570c9e48b95dc0975c725d4faf05e70cf9dd62b58f6ef8e8c543bb44e43e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f5e081a21f2ce2475c98f4ab67490df8ca1db209a83f96704ea45d1a091687d4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7da0ea7695ea0d758899ac82e4587fa4e1ad4833b6ccaec37fde8f2c33109b2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b96823b4f6118f679cff33334e2265f8ebe47f9143ee8517b1f4150a5255ee5"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2cd71efb02262c0a13c361877f7c7d72aaf29129ad3e950a8408d980867da47d"
+    sha256 cellar: :any_skip_relocation, sonoma:            "05d07c058146e1ab46573483cdffb215998bc5e45f09216cd87cc40c00298694"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5bc849ec8c4e537395f8848c38b6efaa7596d8465195bee34fea13d2b08a2b15"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "79965c3032a6e4efb67fcc2222bac344808753bdc24e4c777d6c21683c20b5b9"
   end
 
+  deprecate! date: "2026-10-21", because: :repo_archived
+  disable! date: "2027-04-21", because: :repo_archived
+
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X github.com/pulumi/crd2pulumi/cmd.Version=#{version}")

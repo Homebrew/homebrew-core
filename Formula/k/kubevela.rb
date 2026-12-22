@@ -2,21 +2,27 @@ class Kubevela < Formula
   desc "Application Platform based on Kubernetes and Open Application Model"
   homepage "https://kubevela.io"
   url "https://github.com/kubevela/kubevela.git",
-      tag:      "v1.11.0",
-      revision: "a1860544f0556828e165ef68701b2926730671a7"
+      tag:      "v1.12.0",
+      revision: "f922d57910adbcdb26c9bdb4fc8faae0ea6ae5af"
   license "Apache-2.0"
   head "https://github.com/kubevela/kubevela.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1da421dd9805aa03e28bd3cc04d5b7457201c1247e88cabca303dba574efecc2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1da421dd9805aa03e28bd3cc04d5b7457201c1247e88cabca303dba574efecc2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1da421dd9805aa03e28bd3cc04d5b7457201c1247e88cabca303dba574efecc2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5911ff4f6043b697b6642b87c30d8816dd232a2bf9709885d57fd37198eed110"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "74bf4c2db0bf524b0692c073c6903366ea80a1147a87611ad4296149d5032d43"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4f6e0c0810ff9c97596622e63e59ae10f8b51104056f266bb426fe20d0c9b7f4"
+    manifest_sha256 "7d4a32f89c8781f3f14ecd5fbfe7bfacca2b420038534d861349e710cb5472e3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "605fceff6ecd208e902c3f304f9437d845173ff75c59255907dba5304d7bfaf8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "605fceff6ecd208e902c3f304f9437d845173ff75c59255907dba5304d7bfaf8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "605fceff6ecd208e902c3f304f9437d845173ff75c59255907dba5304d7bfaf8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a99a9ca2b9630386a59f678ecbdeafb2d2763ee7c464b04e9407d22abdb58d0c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c73ce61edf1f28bfd1f459179c1d536767715e23ccdf900da7b0a1b74ea3b5dc"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"

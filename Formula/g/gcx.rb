@@ -1,21 +1,27 @@
 class Gcx < Formula
   desc "CLI for managing Grafana Cloud resources"
   homepage "https://github.com/grafana/gcx"
-  url "https://github.com/grafana/gcx/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "0692bf03944dac8fc70aac183fea0243a9138bc00491f590f0d209a8de314fd8"
+  url "https://github.com/grafana/gcx/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "477d193599aaaa4d76d4a768804a55eb1b5975c9169bd89d5103c3b8b4f4301d"
   license "Apache-2.0"
   head "https://github.com/grafana/gcx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8842082740e99ec9a7367f1069363ae6f2b5eef79f4c332a9fc99ae2c33e1f61"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0f042e1013bec3495c996667a5d8422151bb0c8e60a1607db4b534ea25d951f3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9bd9eaba8ae8b5ad4daee9cf17c548c37a492f31f53b3b165baa6436bced9803"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ef98e4388b1d73c1ec81ba1c1f3be2895ba8a6eec6e2f491d81024ec228d8c79"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "82dbf9ba4c4bf07d585ad9b9f39b236a096c891a17867b5771e7179804fdc5df"
-    sha256 cellar: :any,                 x86_64_linux:  "1001f6928bdabe01347e772dc829a1bdb98ba875ab6ff1fb9c85c2597009096c"
+    manifest_sha256 "e9780d7abe86b57c9e263b77a062aba38723ac493ebd106052389d7bb10b5320"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d48b18cfae0e1a863a2dea39a1945bb8f544caf26f049337bdbd23ec309aa076"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "76e7f8be87b658e0272015cd8ba3ce12735c3cac8d94a5691cbe508965a38e26"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "46877f90469a03dbfad84573b37f76af6bde9798cdee98a6c23d95d554716ae2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a4069a628214262988d8372372072f51d612ae87b2c8e0329bfc05daa466b600"
+    sha256 cellar: :any,                 x86_64_linux:      "7a9a45f87f8ad18e932fce64a9995397d9b80334941107a63f761fe97f07ce4d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/gcx"
@@ -29,6 +35,6 @@ class Gcx < Formula
     system bin/"gcx", "config", "set", "stacks.test.grafana.server", "https://grafana.example.net"
     assert_match "https://grafana.example.net", shell_output("#{bin}/gcx config view")
 
-    assert_match "Unknown output format", shell_output("#{bin}/gcx commands --output bogus 2>&1", 1)
+    assert_match "unknown output format", shell_output("#{bin}/gcx commands --output bogus 2>&1", 1)
   end
 end

@@ -1,17 +1,18 @@
 class Libiconv < Formula
   desc "Conversion library"
   homepage "https://www.gnu.org/software/libiconv/"
-  url "https://ftpmirror.gnu.org/gnu/libiconv/libiconv-1.19.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.tar.gz"
-  sha256 "88dd96a8c0464eca144fc791ae60cd31cd8ee78321e67397e25fc095c4a19aa6"
+  url "https://ftpmirror.gnu.org/libiconv/libiconv-1.19.1.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.1.tar.gz"
+  sha256 "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab"
   license all_of: ["GPL-3.0-or-later", "LGPL-2.0-or-later"]
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "39e4ffdefdebf658be077d84e1dca6840d4df7d364b990ababbc736037312990"
-    sha256 cellar: :any, arm64_sequoia: "a4049c55b940c08ad3988a56ada9886e2f131592320cf4b9e158e8a44d57f894"
-    sha256 cellar: :any, arm64_sonoma:  "319e71654138da2d8ffee7a0b9041b3bdaa89297b4ae0a2adab72d445cf63dfe"
-    sha256 cellar: :any, sonoma:        "dc9389c9b302277e146eb4a22bb575df3bdf70d9bf82051904781192e9ef86d9"
+    rebuild 1
+    manifest_sha256 "7880226db2f8dad773e15d0199b5233a112a3515e8aae1ae1d9461970fda9931"
+    sha256 cellar: :any, arm64_golden_gate: "f84633ee2d2e32efe68d3c829d413eb47a3910649a4c3c5eeba0afeb17988254"
+    sha256 cellar: :any, arm64_tahoe:       "dd971e307d7f56270bc990789d492a6a76223c89850a52f1ffebe4f53ce803f7"
+    sha256 cellar: :any, arm64_sequoia:     "5ca919781f43941f0f3c625abd01f858a0e7e381c0f369a60f564391083d5aa2"
   end
 
   keg_only :provided_by_macos
@@ -30,18 +31,13 @@ class Libiconv < Formula
 
   patch :DATA
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
 
     # Reported at https://savannah.gnu.org/bugs/index.php?66170
     ENV.append_to_cflags "-Wno-incompatible-function-pointer-types" if DevelopmentTools.clang_build_version >= 1500
-
-    args = %W[
-      --enable-extra-encodings
-      --enable-static
-      --docdir=#{doc}
-    ]
-    system "./configure", *args, *std_configure_args
 
     make_args = %W[
       CFLAGS=#{ENV.cflags}
@@ -50,6 +46,14 @@ class Libiconv < Formula
       AUTOMAKE=automake
     ]
     system "make", "-f", "Makefile.devel", *make_args
+
+    args = %W[
+      --enable-extra-encodings
+      --enable-static
+      --docdir=#{doc}
+    ]
+    system "./configure", *args, *std_configure_args
+
     system "make", "install"
   end
 

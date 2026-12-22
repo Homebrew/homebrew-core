@@ -6,17 +6,21 @@ class Vineflower < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "91e7c7ca9e70c60bb7b16aab8fe65a2af39059f5dc2dd1d37a0e4fa0e1cc20da"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2994bdcc86051fe14ca1cbbfa81a7af61ee3d80b44d24d58a78cd9f6b26dc24c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "37b0f0adaa1789a67e178d4461bb74014c21d288126d2500b420ad5cd479b785"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b44b38172f537e0270cc5a595daf74618b5a6628c91bd0024c804fb12e664951"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eac798f1f14c0f517d1a6a4c62de6b0d7a48d154a628e353825e44c178a113b2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0e4e4f0c65df994935ac48a57c5a367dd05eea111bf6f75e1e74dc2029e51016"
+    manifest_sha256 "57c56325c2545ef6a3e1a3ae241c5ee9dbdd31e4f516beb66298a43da766c5ae"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b0eeb3d84379ec2d7131322827d68a46bd279ca2707975b5f5425590bbe497b1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91e7c7ca9e70c60bb7b16aab8fe65a2af39059f5dc2dd1d37a0e4fa0e1cc20da"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2994bdcc86051fe14ca1cbbfa81a7af61ee3d80b44d24d58a78cd9f6b26dc24c"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "37b0f0adaa1789a67e178d4461bb74014c21d288126d2500b420ad5cd479b785"
+    sha256 cellar: :any_skip_relocation, sonoma:            "b44b38172f537e0270cc5a595daf74618b5a6628c91bd0024c804fb12e664951"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eac798f1f14c0f517d1a6a4c62de6b0d7a48d154a628e353825e44c178a113b2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0e4e4f0c65df994935ac48a57c5a367dd05eea111bf6f75e1e74dc2029e51016"
   end
 
   # Issue ref: https://github.com/Vineflower/vineflower/issues/495
   depends_on "gradle@8" => :build
   depends_on "openjdk"
+
+  allow_network_access! :build
 
   def install
     system "gradle", "build", "-x", "test"
@@ -38,7 +42,7 @@ class Vineflower < Formula
       }
     JAVA
 
-    system Formula["openjdk"].bin/"javac", "FooBar.java"
+    system formula_opt_bin("openjdk")/"javac", "FooBar.java"
     refute_includes shell_output("#{bin}/vineflower FooBar.class"), "error"
   end
 end

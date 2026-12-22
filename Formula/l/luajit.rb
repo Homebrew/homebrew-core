@@ -10,33 +10,37 @@ class Luajit < Formula
   # Get the latest commit with:
   #   `git ls-remote --heads https://github.com/LuaJIT/LuaJIT.git v2.1`
   # This is a rolling release model so take care not to ignore CI failures that may be regressions.
-  url "https://github.com/LuaJIT/LuaJIT/archive/24c20c94e7db195b640854619577441f9b4bc6be.tar.gz"
+  url "https://github.com/LuaJIT/LuaJIT/archive/b82d612fe6d4d9901e63cb9fb9d7ddd201b03180.tar.gz"
   # Use the version scheme `2.1.timestamp` where `timestamp` is the Unix timestamp of the
   # latest commit at the time of updating.
   # `brew livecheck luajit` will generate the correct version for you automatically.
-  version "2.1.1788460057"
-  sha256 "178c656b62bb796e536a23f1d3bb09e1824e4dd28eaf2a4758b295ac328e32e6"
+  version "2.1.1795877850"
+  sha256 "f3d3ac2702e8fac5e7db30d8ac8092e5180113f769d6f5ae0ac88d1f79c2ae9e"
   license "MIT"
-  compatibility_version 29
+  compatibility_version 42
   head "https://github.com/LuaJIT/LuaJIT.git", branch: "v2.1"
 
   livecheck do
     url "https://api.github.com/repos/LuaJIT/LuaJIT/branches/v2.1"
     strategy :json do |json|
       date = json.dig("commit", "commit", "author", "date")
-      "2.1.#{DateTime.parse(date).strftime("%s")}"
+      timestamp = DateTime.parse(date).strftime("%s")
+      "2.1.#{timestamp}"
     end
   end
 
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "2e1ad68775cbdadf3a0fea1176c834c46309c72299d399b4b48156daf8be1374"
-    sha256 cellar: :any, arm64_sequoia: "366ae3228fa869ff9f89296b89ca18965f21899ac9cc5e4f3644c00c679da9ad"
-    sha256 cellar: :any, arm64_sonoma:  "950349ca3ad1d537c2761a01a24df9ad671b667f5a230f6d43023a2dec87fd09"
-    sha256 cellar: :any, arm64_linux:   "c85524f9a1ff90701007d2998779fbf470b86275d80859949790118bdc2a3d59"
-    sha256 cellar: :any, x86_64_linux:  "d58b28b925996b3316c3d20818373e8155d8edb21b2765800d3ac441609a4a35"
+    manifest_sha256 "c30c3d2a2d0c776481aa241d037c4370130752f51b1fd7ffd9fcd9ac452a48bb"
+    sha256 cellar: :any, arm64_golden_gate: "2f48cd91c9b092238caf5157f828100e8ce9c0adb8e975b9d4e61cbba038c0ac"
+    sha256 cellar: :any, arm64_tahoe:       "c02c6be3b1533e9bd210c4e568565244e70926712844d34ee4959ebbb2f40553"
+    sha256 cellar: :any, arm64_sequoia:     "56d0af8b0c783ead751b593e39cb4cc9c330d6d03e5b703ce6fef60ed2da33af"
+    sha256 cellar: :any, arm64_linux:       "45032f5a9809b86612a06d4a26661083929c8b0198003c319a507fbd45ae3dc5"
+    sha256 cellar: :any, x86_64_linux:      "4a4f4244d31b7ef231a0e8f0822d31de2d79a7ec4cb50e34193d70039d5b70fa"
   end
+
+  deny_network_access!
 
   def install
     # 1 - Override the hardcoded gcc.

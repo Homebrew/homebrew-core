@@ -1,22 +1,23 @@
 class Libgsf < Formula
   desc "I/O abstraction library for dealing with structured file formats"
   homepage "https://gitlab.gnome.org/GNOME/libgsf"
-  url "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.58.tar.xz"
-  sha256 "06e07ea12b7a52b9e316faddfecb640b1717a4875c59f0efb3b0cec1e2ccf35a"
+  url "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.61.tar.xz"
+  sha256 "59698b8fdf3db2dae03bb492826168dd9073ff762ccc11e980306aabe97087aa"
   license "LGPL-2.1-only"
   compatibility_version 1
 
   bottle do
-    sha256 arm64_tahoe:   "6e66446753a7dce2b9b4ae00e171fff897f6f4f6ac96da1ef721c630b5c925f1"
-    sha256 arm64_sequoia: "59f3fb38666b431b35203df8ff18fb48182a316a4408c6fe26738c88f9989f16"
-    sha256 arm64_sonoma:  "77fa3f31ce95b4396251273efb748f26dc36f337d776c91cc7d93673be9f5077"
-    sha256 sonoma:        "82ac416b21076164a9f0b3a6fdcb5642e8e6a5460f5ad70588fc464b55b67e1e"
-    sha256 arm64_linux:   "d393e0095b5f024656a724fd4cd707f93e182686cb6120f4b75bf6d7c6c50600"
-    sha256 x86_64_linux:  "caf57cae32526d2adc90044a7c5778723d417dc0676d7406335b4d3502b404a7"
+    manifest_sha256 "71e7d4058e7445483668e0cdd2369c714660d4ad64b8c02b52c363da27f39c5e"
+    sha256 arm64_golden_gate: "bd7a9f597df56731ef5cf30da0056daf00bf28db02147bdf0edf7be435c586b4"
+    sha256 arm64_tahoe:       "b51950a7ba586233cb5d8a39648db343adf549bcea8e4e14fc55407ea63391c8"
+    sha256 arm64_sequoia:     "c5f8fafc3c614c14054d1efe32a590f7ab071ae1994a4bd5803603268fbdd842"
+    sha256 arm64_linux:       "d7f42a64ee35729499053dd88aee6ab425d7934c9a64414934fdae10d794e71f"
+    sha256 x86_64_linux:      "993d46554f6c3d2536ff12815e1ab4ac5db3343ed31f6aa034a95ea4bef49d5a"
   end
 
   head do
     url "https://github.com/GNOME/libgsf.git", branch: "master"
+
     depends_on "autoconf" => :build
     depends_on "automake" => :build
     depends_on "gettext" => :build
@@ -37,6 +38,8 @@ class Libgsf < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     configure = build.head? ? "./autogen.sh" : "./configure"

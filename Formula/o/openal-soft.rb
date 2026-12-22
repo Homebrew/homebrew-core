@@ -13,12 +13,13 @@ class OpenalSoft < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "f880824c9b92cf6e9e9d75cc0119d4a3aa2a7db0da9bae18a0a20e87cb00dd30"
-    sha256 cellar: :any,                 arm64_sequoia: "adb88d850324769a3251f90bac3429dbdaa9269bbb0841f6ac7b218a1ffdcf4d"
-    sha256 cellar: :any,                 arm64_sonoma:  "e3d8931b07469fda75b098324da091b92235ea8120a3f2d107487e6db42af113"
-    sha256 cellar: :any,                 sonoma:        "56c3ef78464993c58c095113234b398b7f9cc42a87debf09eaf53ec992cdde36"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a155e053524da0522d71df4896eb2d83594d16ae2a28e68e7240bbf41a0b0eb4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3f81edc9489d8457835d457054ae5e89ac20e33cc49d309106fae701a4609112"
+    rebuild 1
+    manifest_sha256 "f4040395795797ad08f3d74947096fda63643aad46cd12624d4929f994bcccbc"
+    sha256 cellar: :any, arm64_golden_gate: "f732c34f549bc105ac74a2c57eea035e8d8a4588956dabdde97c3a8993f0b6f0"
+    sha256 cellar: :any, arm64_tahoe:       "a6ec50b9050cf2aebd3403dae993d37499a56f5b3aa7e034088970f4864e6117"
+    sha256 cellar: :any, arm64_sequoia:     "1648060f2a8454167d03de328d509551a3629f5c0f240d18d1715baf4695428a"
+    sha256 cellar: :any, arm64_linux:       "bb5ad337d620639f44896633d3996647462522845d36d412268c6c2c1a247413"
+    sha256 cellar: :any, x86_64_linux:      "bef54577209c931c5ba7293035d84cdfc24e676adf7e41f3393bcf846eff199e"
   end
 
   keg_only :shadowed_by_macos, "macOS provides OpenAL.framework"
@@ -31,7 +32,13 @@ class OpenalSoft < Formula
   end
 
   on_linux do
-    depends_on "binutils" => :build # Ubuntu 22.04 ld has relocation errors
+    # Majority of Linux users do not need runtime dependencies as can use system libraries.
+    # Others would still need to manually set up and configure an audio backend so
+    # requiring any dependencies provides little to no benefit.
+    depends_on "alsa-lib" => :build
+    depends_on "dbus" => :build
+    depends_on "pipewire" => :build
+    depends_on "pulseaudio" => :build
   end
 
   fails_with :clang do
@@ -39,15 +46,28 @@ class OpenalSoft < Formula
     cause "error: no member named 'join' in namespace 'std::ranges::views'"
   end
 
+  deny_network_access!
+
   def install
     # Please don't re-enable example building. See:
     # https://github.com/Homebrew/homebrew/issues/38274
     args = %W[
       -DALSOFT_BACKEND_PORTAUDIO=OFF
-      -DALSOFT_BACKEND_PULSEAUDIO=OFF
       -DALSOFT_EXAMPLES=OFF
       -DCMAKE_INSTALL_RPATH=#{rpath}
     ]
+    args += if OS.mac?
+      %w[
+        -DALSOFT_BACKEND_PULSEAUDIO=OFF
+      ]
+    else
+      # Make sure support for common audio backends are available
+      %w[
+        -DALSOFT_REQUIRE_ALSA=ON
+        -DALSOFT_REQUIRE_PIPEWIRE=ON
+        -DALSOFT_REQUIRE_PULSEAUDIO=ON
+      ]
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

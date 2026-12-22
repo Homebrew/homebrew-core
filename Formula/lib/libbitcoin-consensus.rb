@@ -6,6 +6,7 @@ class LibbitcoinConsensus < Formula
   license "AGPL-3.0-or-later"
 
   bottle do
+    manifest_sha256 "7ba1c5fdd6f2c29e940f4f7e942bd5aba2445246d60e219091ad5dab458d6b81"
     sha256 cellar: :any,                 arm64_tahoe:    "a208eab2c355028b035129dac7a3f1316dff9cec8d84aeee74a0ffc66fc94ac4"
     sha256 cellar: :any,                 arm64_sequoia:  "0becb75eb0a0540a4cb6554887c3b345777278ec8ed8e5fafd76057722c755c6"
     sha256 cellar: :any,                 arm64_sonoma:   "12ab6ca60756919e7347031905778cf42151bc6d5294cf9826a7341a69c6b3dc"
@@ -20,6 +21,10 @@ class LibbitcoinConsensus < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:   "32b0d72b5ff1f2de8effc219182d08b8e3a4a92ec714ddea76691196ca42df61"
   end
 
+  # Upstream repository was removed from GitHub; the library was dropped from libbitcoin v4 builds in 2024.
+  deprecate! date: "2026-09-13", because: :does_not_build
+  disable! date: "2026-12-13", because: :does_not_build
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "boost" => :build
@@ -30,6 +35,8 @@ class LibbitcoinConsensus < Formula
     url "https://github.com/libbitcoin/secp256k1/archive/refs/tags/v0.1.0.20.tar.gz"
     sha256 "61583939f1f25b92e6401e5b819e399da02562de663873df3056993b40148701"
   end
+
+  deny_network_access!
 
   def install
     ENV.cxx11

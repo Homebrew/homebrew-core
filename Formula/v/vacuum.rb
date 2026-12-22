@@ -1,25 +1,34 @@
 class Vacuum < Formula
   desc "World's fastest OpenAPI & Swagger linter"
   homepage "https://quobix.com/vacuum/"
-  url "https://github.com/daveshanley/vacuum/archive/refs/tags/v0.30.3.tar.gz"
-  sha256 "7f12ffef73aa8ba3397b4f2c979ca51cd705cbf9b680685803bf15da6d1dcf3b"
+  url "https://github.com/daveshanley/vacuum/archive/refs/tags/v0.43.2.tar.gz"
+  sha256 "4100032de6da1660d27fc1168128dfd84fb0a1f3be3574b4b9b2811d5dfbda36"
   license "MIT"
   head "https://github.com/daveshanley/vacuum.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7798a207bd9c412d239600db73a03e00d9def6f1f09abe51a5c08fb3dafac709"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d065731b8fa118ec5cbd739e54a079d7e4aab82e3286624b7c883406a307c4ff"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "67ca625e72e1f00e916009f559a4124d12b15aceefd962bfe8ce82336395f8a1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "95771d61f3c7c0227d34fcd8d6121aa377d85c12e1133f64e111c6c5369b01dc"
-    sha256 cellar: :any,                 x86_64_linux:  "037a08a5f423f6c444bfa0d67994783c15176c02e4edf7cdc505b51098025418"
+    manifest_sha256 "7121e29e90074e61079c99a36cad7ae88e450feba49c3b5493ba8a154ba3b9fc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2c6124371e56943b0f3ddc01da6bfc7c19c8d049c1750e4f946d83c2aecf1a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ef857167613c8c507fc6120dd38b1b86bf1ff1e20654b1f9ca3c25b2ac4740f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5d89a6815e90a1e72524d36857e792fb9a07267de3cadb71bf7763dc5027da5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9e34c5517882e95e01ea4eafc0ad270a49cad5af53205f9b48ba9c1b20894054"
+    sha256 cellar: :any,                 x86_64_linux:      "e0bee22c9851d5bb516bb6087e25b5c6713cae0b305ac808ffc7c5adc281bedd"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
 
-  def install
+  deny_network_access!
+
+  def fetch
     cd "html-report/ui" do
       system "npm", "install", *std_npm_args(prefix: false)
+    end
+    system "go", "mod", "download"
+  end
+
+  def install
+    cd "html-report/ui" do
       system "npm", "run", "build"
     end
 

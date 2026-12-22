@@ -1,8 +1,8 @@
 class FaasCli < Formula
   desc "CLI for templating and/or deploying FaaS functions"
   homepage "https://www.openfaas.com/"
-  url "https://github.com/openfaas/faas-cli/archive/refs/tags/0.18.13.tar.gz"
-  sha256 "ebb4958f5232ea3db870efcf953048bcd7be7e0231e3d1cdef38330e00e27d4c"
+  url "https://github.com/openfaas/faas-cli/archive/refs/tags/0.18.18.tar.gz"
+  sha256 "1ca28894490767e8a4ee1e6cd20e173c8cf261572136a059abababf4ab37ec01"
   license "MIT"
   head "https://github.com/openfaas/faas-cli.git", branch: "master"
 
@@ -12,14 +12,21 @@ class FaasCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c84ed4cd5b617c90f85d493b7caebf23b95488d07659fc14b85284fe2a22b1f2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c84ed4cd5b617c90f85d493b7caebf23b95488d07659fc14b85284fe2a22b1f2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c84ed4cd5b617c90f85d493b7caebf23b95488d07659fc14b85284fe2a22b1f2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9731257f63bfd7436d0b59dfabf8ad8a7c5d08a835905ba1449e76b7bb841615"
-    sha256 cellar: :any,                 x86_64_linux:  "bcb56511f7b434444477eb4dd4ca2e9e2c4ce9d065acd882542a91b4e7f2932e"
+    manifest_sha256 "323fc8124b07915073b35d1b750a2a3e6359a4a6b75638ccf687a404bef632a5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72976660daf34feaba5cba88ef4aae18096a99e46d564a77755e885b351d4308"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "72976660daf34feaba5cba88ef4aae18096a99e46d564a77755e885b351d4308"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72976660daf34feaba5cba88ef4aae18096a99e46d564a77755e885b351d4308"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1d2c90880f6859fd98cfd8b2b29ee508db50ccd45a4ddde512526d111ebf831c"
+    sha256 cellar: :any,                 x86_64_linux:      "2e0cfc5896255dc61dfb095eb730cb47baed7ff5c07e2ae7098073e192612afc"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["XC_OS"] = OS.kernel_name.downcase

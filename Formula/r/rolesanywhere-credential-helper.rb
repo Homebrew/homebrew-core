@@ -1,21 +1,27 @@
 class RolesanywhereCredentialHelper < Formula
   desc "Manages getting temporary security credentials from IAM Roles Anywhere"
   homepage "https://github.com/aws/rolesanywhere-credential-helper"
-  url "https://github.com/aws/rolesanywhere-credential-helper/archive/refs/tags/v1.8.5.tar.gz"
-  sha256 "34a6f7daa860cb24d6c38b0cc25c228071b2ff0e2526348f193c18c3ceb6d948"
+  url "https://github.com/aws/rolesanywhere-credential-helper/archive/refs/tags/v1.8.7.tar.gz"
+  sha256 "4b8f70649f5ba78059a13286531d78b5290e297e48f7b49ce87ebc4e18f443f6"
   license "Apache-2.0"
   head "https://github.com/aws/rolesanywhere-credential-helper.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "008bb81b25cc0cf4323be5b608e75dad5c75cdd24b4492d59f4508761f1fb06f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "12fbf5a5447f67ccb2b31d3ffc90ab38104111d6e4c95893480e2000d02c1f54"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1f7f5089a3100c0967438ea9f2cf93cb95abe39b3c6a2eee25d054e94b2ce2d7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2676e59785989ca3eb5380b4e526b9ed99e6c1a4f27621f78aded611778f3c85"
-    sha256 cellar: :any,                 arm64_linux:   "211db6f18b00932c75f8bec0282f53c7e2c8a1b6ec8fdbd4bc658ef5165b4d43"
-    sha256 cellar: :any,                 x86_64_linux:  "3dc2cf95f51d8b3c199f7312420846b23a8e23b33e6cfdfd78b51a2a243e2619"
+    manifest_sha256 "5d68059725b9b7ec9d4ca286f177b4c18883f8d5eec4ee3aca98f63397f066a9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1328a76a488708db2b5df2f1590f7fa3e51ea1d72d50898e1db4f517f56a552d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50893790da51f51b6328e0e337bd1ca1fcbe962673682f88c6ecbd28719253f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d26958d6d9ec083905c2b93c0ee7777b9b3631529a78ff1f53025f7411957947"
+    sha256 cellar: :any,                 arm64_linux:       "f0919a17d0464ad23586f700aaa37febf7cf9000654caa10d6348e4efda1f5d3"
+    sha256 cellar: :any,                 x86_64_linux:      "d630272a6d5bae584e313d0ae7de731619a3ee632fd6c6cfbbdc3decf37a3c32"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

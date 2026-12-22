@@ -2,16 +2,17 @@ class Nemu < Formula
   desc "Ncurses UI for QEMU"
   homepage "https://github.com/nemuTUI/nemu"
   url "https://github.com/nemuTUI/nemu/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "a956b23a492c1d6362a04ef7a88fb62763c2ba5e019d13841e42dec4f3d0d707"
+  sha256 "dc251c6c478d60734a964324c028904e9da97dfeded7e5c6855f65e594e9a065"
   license "BSD-2-Clause"
 
   bottle do
-    sha256 arm64_tahoe:   "8b0f547045eeb45bed56f2e2e94afe95839fe6980238b7e2ab88b9f77e24bc62"
-    sha256 arm64_sequoia: "f5999e45447d2c4a6aa7dcbc37c9cac3954337ee435dc90947de12e0b7091367"
-    sha256 arm64_sonoma:  "1b7228daf1116bade34ca09e93894c26c29b4fa53b0272aadc08decc45ccb543"
-    sha256 sonoma:        "5b68f304698644c440396d1231340c070085d06f2491baee91f795ab6d052915"
-    sha256 arm64_linux:   "84cba712847c252430dd9ea00b2cf00fbe892cff4b14c57619b76bf1b74c852d"
-    sha256 x86_64_linux:  "eb07752126a372cd97200e2493f265c7dc9d36f6af78c55d02ebb70de98a5bc3"
+    rebuild 1
+    manifest_sha256 "f77d57f347ba1ed5e38a3fc82dc08a1124c4ebf0d50cc5d7c4892ae0bf511ea3"
+    sha256 arm64_golden_gate: "ada86ab170e4c827e2c841ec4c96f3ec2274c7ee4288cb1a21913eabb02ea174"
+    sha256 arm64_tahoe:       "22d05d93d1deb46f0103f7cdb6ac44697bb3e5494b2cb41cd37f675d860453d2"
+    sha256 arm64_sequoia:     "fa5178f8c869ce40993be28a1410ea7b7bb77c16cd2b6bc9abb4592bf1964c11"
+    sha256 arm64_linux:       "265283a0c431a5ffd015104a6b0936d65bdb86b1669f88c8ddbb837609d07750"
+    sha256 x86_64_linux:      "cc70ecef5271f8e8aca65da93e205e44a46ac692394110f1c81b08802f2a1931"
   end
 
   depends_on "cmake" => :build
@@ -20,7 +21,6 @@ class Nemu < Formula
   depends_on "json-c"
   depends_on "libarchive"
   depends_on "ncurses"
-  depends_on "openssl@3"
 
   uses_from_macos "libxml2"
   uses_from_macos "sqlite"
@@ -29,9 +29,7 @@ class Nemu < Formula
     depends_on "gettext"
   end
 
-  on_linux do
-    depends_on "libusb"
-  end
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

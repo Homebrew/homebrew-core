@@ -1,8 +1,8 @@
 class InfluxdbAT1 < Formula
   desc "Time series, events, and metrics database"
   homepage "https://influxdata.com/time-series-platform/influxdb/"
-  url "https://github.com/influxdata/influxdb/archive/refs/tags/v1.13.0.tar.gz"
-  sha256 "02cc7b4ec3c46a0aacee44dd7313aa96006bdb7c48dc7bb8f5cf02c5fc1cc0ea"
+  url "https://github.com/influxdata/influxdb/archive/refs/tags/v1.13.2.tar.gz"
+  sha256 "b14af6f3eeb2a81f1fef94f867348d399ee528230fbcc9b947303f3f500ee1f1"
   # 1.x is using MIT license while 1.x and 3.x is using dual license (Apache-2.0/MIT)
   license "MIT"
 
@@ -12,26 +12,30 @@ class InfluxdbAT1 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7b5f8d0276bc545cab4a9fe3880f2b436e0f8367940221720a1dc131eac6782c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "63fa15d135d8cb70856b1ded888fded93f9ebb88e5480cbfad3ed3ed29f41e0c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "aae6aafbfa5597a67d58f16cfe28aaeb800d3d72cec7bfb5ed0002d59260f0be"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b6f71a3f364b528efb42e18fcdd9832e5acd71f206d3727603d5fa4896adcc2a"
-    sha256 cellar: :any,                 arm64_linux:   "51fb720dd2cb00b8593558726f320e0477d986733274f6d6932aa2d3bab19e33"
-    sha256 cellar: :any,                 x86_64_linux:  "1da69f852879346335b0fe53aab77888de9f1525d65c003af2fcefd4e38d9747"
+    manifest_sha256 "1390c17f489440f7da3190bfa1acd2639cc9d99da90853ccef70931a8a4b3ca2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "547734fd16584d8a5aec851062d49b2bec94d5345e3f82f8cf930fe516a334bf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c99ac93d42f58a9937287ce06f54bd41578dda299142c31467eec9bc1d3805e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "166bb7c6e0dca84a4ff51f2bb4e6ef8f89cfa7b45e8f18cc2e22f9b5216233df"
+    sha256 cellar: :any,                 arm64_linux:       "337e6ce73dfd2160f3c1eba64180daf367332750680ad7ec7d95c338025b16f8"
+    sha256 cellar: :any,                 x86_64_linux:      "d57fd348fe58b0955af44cc88f0c7d0f0544b5f14902b342b5bb054d3d588e49"
   end
 
   keg_only :versioned_formula
 
   depends_on "go" => :build
+  depends_on "pkg-config-wrapper" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  # NOTE: The version here is specified in the go.mod of influxdb.
-  # If you're upgrading to a newer influxdb version, check to see if this needs
-  # to be upgraded too.
-  resource "pkg-config-wrapper" do
-    url "https://github.com/influxdata/pkg-config/archive/refs/tags/v0.3.0.tar.gz"
-    sha256 "769deabe12733224eaebbfff3b5a9d69491b0158bdf58bbbbc7089326d33a9c8"
+  allow_network_access! :test
+
+  def fetch
+    gopath = Utils.safe_popen_read("go", "env", "GOPATH").strip
+    flux_version = File.read("go.mod")[%r{influxdata/flux v(\d+(?:\.\d+)+)}, 1]
+    libflux_manifest = "#{gopath}/pkg/mod/github.com/influxdata/flux@v#{flux_version}/libflux/Cargo.toml"
+
+    system "go", "mod", "download"
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", libflux_manifest
   end
 
   def install
@@ -39,17 +43,15 @@ class InfluxdbAT1 < Formula
     ENV.append_to_rustflags "--allow dead_code --allow mismatched_lifetime_syntaxes"
 
     # Workaround to avoid patchelf corruption when cgo is required (for flux)
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       ENV["CGO_ENABLED"] = "1"
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
 
-    # Set up the influxdata pkg-config wrapper
-    resource("pkg-config-wrapper").stage do
-      system "go", "build", *std_go_args(output: buildpath/"bootstrap/pkg-config")
-    end
-    ENV.prepend_path "PATH", buildpath/"bootstrap"
+    ENV["CARGO_NET_OFFLINE"] = "true"
+    ENV["OBJCOPY"] = Formula["rust"].dep("llvm").opt_bin/"llvm-objcopy" if OS.mac?
+    ENV["PKG_CONFIG"] = formula_opt_bin("pkg-config-wrapper")/"pkg-config-wrapper"
 
     %w[influxd influx influx_tools influx_inspect].each do |f|
       system "go", "build", *std_go_args(output: bin/f, ldflags: "-X main.version=#{version}"), "./cmd/#{f}"
@@ -83,14 +85,10 @@ class InfluxdbAT1 < Formula
       s.gsub! %r{/.*/.influxdb/wal}, testpath/"influxdb/wal"
     end
 
-    begin
-      pid = spawn "#{bin}/influxd -config #{testpath}/config.toml"
+    with_test_process(bin/"influxd", "-config", testpath/"config.toml") do
       sleep 6
       output = shell_output("curl -Is localhost:8086/ping")
       assert_match "X-Influxdb-Version:", output
-    ensure
-      Process.kill("SIGTERM", pid)
-      Process.wait(pid)
     end
   end
 end

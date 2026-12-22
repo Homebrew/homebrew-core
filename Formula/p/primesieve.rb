@@ -1,20 +1,23 @@
 class Primesieve < Formula
   desc "Fast C/C++ prime number generator"
   homepage "https://github.com/kimwalisch/primesieve"
-  url "https://github.com/kimwalisch/primesieve/archive/refs/tags/v12.15.tar.gz"
-  sha256 "acaafd94cc30dbeef4808e682d0cb096c05d25f74eda5bacecefd323f697833f"
+  url "https://github.com/kimwalisch/primesieve/archive/refs/tags/v13.0.tar.gz"
+  sha256 "e671f2925cc30efbdee3849bb6a8dacfe6b3402955e307577590091f7dbf811d"
   license "BSD-2-Clause"
+  compatibility_version 2
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "23d18af2344f14d14e7c9bafba8af6a55977ac4b16a7ac846cc67a6d71671789"
-    sha256 cellar: :any, arm64_sequoia: "5d16f66e7470f126df199bd3325c998514886a7575325163dbbdba54d75d3f37"
-    sha256 cellar: :any, arm64_sonoma:  "24d659a8e34beb319c9bbd2db00807d43665e2cbf47ee0a16957baf5ab452b35"
-    sha256 cellar: :any, sonoma:        "c4756dcacfab9b94bf8a030f949526551414f66beb535ad8a8ebc74de25f20f1"
-    sha256 cellar: :any, arm64_linux:   "9685d8a575973dd258652663c08bacb868f774bf38aef2a668a1d3f3f08f1211"
-    sha256 cellar: :any, x86_64_linux:  "ef3e8148314898b8f8c06ee1d28467bc2bfd53449071c781a7f866d6db954ee9"
+    manifest_sha256 "f9c6b0593707c4b9e8b5439b3f76e15b2f7ab7655d523c1df64701650148ac6d"
+    sha256 cellar: :any, arm64_golden_gate: "568b8b201f618ff7ee7c14a2ec6647de7800662fbaa75677d1c35ff8b669e72e"
+    sha256 cellar: :any, arm64_tahoe:       "236ee70bb28d394f9711a98211a42d3060f7c109b5ed46e454f37871eada7780"
+    sha256 cellar: :any, arm64_sequoia:     "f3afacfa981699c34f1bd2840bc0e382422b12ca339f0c5185e12fbe40d6cc76"
+    sha256 cellar: :any, arm64_linux:       "e01c2ccda8877e9b959de35d3cce99c30ac04a024214c91c943e61255f1aea78"
+    sha256 cellar: :any, x86_64_linux:      "f32ba13622bb933aea91dccfce16d1757248d7cb3b1c80b9f20ee0a40e3f4f29"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args

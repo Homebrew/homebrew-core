@@ -12,17 +12,25 @@ class Clair < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ffe483117f1b13ffd763e48a0aac9971d8abdef55e907df19e58827db27c6b6d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7f5862c80475a7b964fb8c18e038f7b209e13fc8952a8ca72e80cea7dddff7e2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7f5862c80475a7b964fb8c18e038f7b209e13fc8952a8ca72e80cea7dddff7e2"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "7f5862c80475a7b964fb8c18e038f7b209e13fc8952a8ca72e80cea7dddff7e2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "09f69fddde54e84dbe00daf2152697499f26c31736bb91666d23daafc55e6fd6"
-    sha256 cellar: :any_skip_relocation, ventura:       "09f69fddde54e84dbe00daf2152697499f26c31736bb91666d23daafc55e6fd6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "58d1cd30b14ef94926e917fc0ce7bff127d5542f9fde081377c347f5639cd185"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c3bd46a3c89a414ca9d775b54ebfc1e1fd15c72be92fe5897ef1218fe151a42f"
+    manifest_sha256 "a10a89fe793ec1e9f94ec5bc71928aa7d0deb5b57889317f97da0b2e1d17aff3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "caa65083ea6e9be2a01cbc0334e6947c87e52fb2d6d14233c26cc08c809ba019"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ffe483117f1b13ffd763e48a0aac9971d8abdef55e907df19e58827db27c6b6d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f5862c80475a7b964fb8c18e038f7b209e13fc8952a8ca72e80cea7dddff7e2"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7f5862c80475a7b964fb8c18e038f7b209e13fc8952a8ca72e80cea7dddff7e2"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "7f5862c80475a7b964fb8c18e038f7b209e13fc8952a8ca72e80cea7dddff7e2"
+    sha256 cellar: :any_skip_relocation, sonoma:            "09f69fddde54e84dbe00daf2152697499f26c31736bb91666d23daafc55e6fd6"
+    sha256 cellar: :any_skip_relocation, ventura:           "09f69fddde54e84dbe00daf2152697499f26c31736bb91666d23daafc55e6fd6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "58d1cd30b14ef94926e917fc0ce7bff127d5542f9fde081377c347f5639cd185"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c3bd46a3c89a414ca9d775b54ebfc1e1fd15c72be92fe5897ef1218fe151a42f"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/clair"

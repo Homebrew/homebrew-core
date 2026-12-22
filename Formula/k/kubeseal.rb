@@ -2,8 +2,8 @@ class Kubeseal < Formula
   desc "Kubernetes controller and tool for one-way encrypted Secrets"
   homepage "https://github.com/bitnami/sealed-secrets"
   url "https://github.com/bitnami/sealed-secrets.git",
-      tag:      "v0.39.1",
-      revision: "af17f829e4647765d5c576837261bf44863c96cc"
+      tag:      "v0.41.2",
+      revision: "51799eb6dd970239e356c1ccffd354fe74408700"
   license "Apache-2.0"
   head "https://github.com/bitnami/sealed-secrets.git", branch: "main"
 
@@ -13,15 +13,21 @@ class Kubeseal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4e535fc5c5dc61ed7ad601a693d8fa20ccc2bfb273a4d139d81947d278866977"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6e4e5e4933e361ddeaff96e5d64fdf56674a98c6b0950c37fe771e01bfc18216"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d1f620438f9bc3f86af4755210901f6eecb4e6ee1cd543e872064521566b6eac"
-    sha256 cellar: :any_skip_relocation, sonoma:        "000b05aad2e638ecb0f0b95fc39473c45584b4d6426e5134e128183fef90edd6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7229da0508341dda5472fdce2f8e164fb2ec0a2a52edc6abc8b3d90efaf29db8"
-    sha256 cellar: :any,                 x86_64_linux:  "3326f2066ee49ae894644eec55c2a1649b3df5704a6b9a384da5a8c780d9164e"
+    manifest_sha256 "66140449dda82e9f1b60f4b983bad99e02e93687b12ec37757d69d174cc06bea"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6d227e2c5c127da29836f8ce23f90b44b7cc52df8d82efd097cec84d6ad90a0e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e144a53b4e6992d1bf17ed85aaf9918c4e097fd136a6cfd13ae1da6ef6106630"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae410afc9a28dc28cc2925304b6548eb5d88c7fc969ea5ba2518f8b347ac94ec"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cfb1b6fbd18fcaa49da1ac3300785ed4dab4c05f52751ba702c8073861ac0ab3"
+    sha256 cellar: :any,                 x86_64_linux:      "7cf02a2c8b746211b465273b67c398213f2a98adcfe0ebcf6d799ded791f2791"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "kubeseal", "DIRTY="

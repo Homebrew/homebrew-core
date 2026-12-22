@@ -7,15 +7,23 @@ class Tml < Formula
   head "https://github.com/liamg/tml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "10b34badd3fef44e0bf17c4b4c82a136d08f4ad72fb80037b5897f338a683464"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "10b34badd3fef44e0bf17c4b4c82a136d08f4ad72fb80037b5897f338a683464"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "10b34badd3fef44e0bf17c4b4c82a136d08f4ad72fb80037b5897f338a683464"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4b24f741548871912f5a3528e28b5cc992e4ae75d194e4598c27d506f2700a4f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a9f31aae22bfb77db6c3d0541ebd2917baafcc96d2bbbf3937b5a482cfb0de47"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6e8917c0a83fd27f6c87020f2279523fefd4ebbcdc479802b6caac90a3e532c9"
+    manifest_sha256 "54c7a5ef0323bbcedbb5d12692db30c38f9d6ff7357ec52f13a8ae6c7dd41286"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d02712a008d59e4d803bcf65bbe6df2d0d25ba284a92cb335e1744cb5731bc41"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10b34badd3fef44e0bf17c4b4c82a136d08f4ad72fb80037b5897f338a683464"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10b34badd3fef44e0bf17c4b4c82a136d08f4ad72fb80037b5897f338a683464"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "10b34badd3fef44e0bf17c4b4c82a136d08f4ad72fb80037b5897f338a683464"
+    sha256 cellar: :any_skip_relocation, sonoma:            "4b24f741548871912f5a3528e28b5cc992e4ae75d194e4598c27d506f2700a4f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a9f31aae22bfb77db6c3d0541ebd2917baafcc96d2bbbf3937b5a482cfb0de47"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6e8917c0a83fd27f6c87020f2279523fefd4ebbcdc479802b6caac90a3e532c9"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./tml"

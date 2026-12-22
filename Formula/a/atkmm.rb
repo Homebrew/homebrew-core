@@ -6,12 +6,14 @@ class Atkmm < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7ddb83b502756b3e2e066918173a8bd07b2e3a3b2a2716832bdd7fe9f6d3c4c8"
-    sha256 cellar: :any, arm64_sequoia: "913a93e6e25e13412b80bacd1839a6bc84f0a4d863982b9d1d5a8d678b1872f5"
-    sha256 cellar: :any, arm64_sonoma:  "09c4416ad6a1a564e44020ac7105a62c5f039ec26d0c07c1884e235873e66775"
-    sha256 cellar: :any, sonoma:        "bae2a1c6ab7b9741edcd6e7f18477fadfcd20a171edf229206eeccc8485b1947"
-    sha256               arm64_linux:   "84c62a27f52f7204fad25e2abbbe448d02b676fd1d328bb4ffe813afffd5e307"
-    sha256               x86_64_linux:  "ec7b0fe0825b753c73c3864de6df4e7dc4b0107e2a5c193eeb4e601f258b918c"
+    manifest_sha256 "19326259ae0393678110237380eb720d54aeee46207d7f607d34e60f6e81bdd1"
+    sha256 cellar: :any, arm64_golden_gate: "3c105e610e6f30c0dad33b46a30db3f97896f9d140c79d78925d3c5214f95fba"
+    sha256 cellar: :any, arm64_tahoe:       "7ddb83b502756b3e2e066918173a8bd07b2e3a3b2a2716832bdd7fe9f6d3c4c8"
+    sha256 cellar: :any, arm64_sequoia:     "913a93e6e25e13412b80bacd1839a6bc84f0a4d863982b9d1d5a8d678b1872f5"
+    sha256 cellar: :any, arm64_sonoma:      "09c4416ad6a1a564e44020ac7105a62c5f039ec26d0c07c1884e235873e66775"
+    sha256 cellar: :any, sonoma:            "bae2a1c6ab7b9741edcd6e7f18477fadfcd20a171edf229206eeccc8485b1947"
+    sha256               arm64_linux:       "84c62a27f52f7204fad25e2abbbe448d02b676fd1d328bb4ffe813afffd5e307"
+    sha256               x86_64_linux:      "ec7b0fe0825b753c73c3864de6df4e7dc4b0107e2a5c193eeb4e601f258b918c"
   end
 
   depends_on "meson" => :build
@@ -26,6 +28,8 @@ class Atkmm < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

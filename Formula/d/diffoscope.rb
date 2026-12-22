@@ -3,28 +3,28 @@ class Diffoscope < Formula
 
   desc "In-depth comparison of files, archives, and directories"
   homepage "https://diffoscope.org"
-  url "https://files.pythonhosted.org/packages/f5/e1/c8e6656893ca111fba107e03195930195e0105fa67b99919f0529b9fc520/diffoscope-329.tar.gz"
-  sha256 "940ee30d8d98231f4d4855e36caf96e9eec9ec3d3cb359b744687b369b2b54d9"
+  url "https://files.pythonhosted.org/packages/de/ee/6e475340059cbe5fb20608935ecac421999c316ef940b57f4bfb777ebac3/diffoscope-343.tar.gz"
+  sha256 "0def06f8082d945c3247dff9bffda592e1c754dbda4ed4e40090aa6be6afcddd"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d29b1e51c8ee39db650ca0e27a30a6e2bf376b56cad363a51a66043cdd94e167"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d29b1e51c8ee39db650ca0e27a30a6e2bf376b56cad363a51a66043cdd94e167"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d29b1e51c8ee39db650ca0e27a30a6e2bf376b56cad363a51a66043cdd94e167"
-    sha256 cellar: :any_skip_relocation, sonoma:        "45f2a45bc5df4b23b291a5c38b7bad347fed9d61148cf08f3e7ca79643f5f5fe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8245ba981949f857b0f13acf02dc45456c15f66daa6d7ecf4a988c3a0bde7c3e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8245ba981949f857b0f13acf02dc45456c15f66daa6d7ecf4a988c3a0bde7c3e"
+    manifest_sha256 "169dc70a54f2d2ebb0b18cc916fee550f0030a82b0389cc816d41db1fef5c65e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7781f2cb775ac8abe4358ac540ceb6cd119c4e95135bebf749169294bc7e0ab1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7781f2cb775ac8abe4358ac540ceb6cd119c4e95135bebf749169294bc7e0ab1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7781f2cb775ac8abe4358ac540ceb6cd119c4e95135bebf749169294bc7e0ab1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "30c3968b034951f4e97667c3095ef4bc407cd2a253d456291d7bfd50e640c713"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "30c3968b034951f4e97667c3095ef4bc407cd2a253d456291d7bfd50e640c713"
   end
 
   depends_on "libarchive"
   depends_on "libmagic" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages package_name: "diffoscope[cmdline]"
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/87/6f/5a73f04007ca950701765949209f068da628bd11f9c2da287278ce91e0ee/argcomplete-3.7.2.tar.gz"
-    sha256 "aad8b69a0b9969edb62db0d1752354c0d50717b10e0cbb00e2a958381b9fc6b9"
+    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
+    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
   end
 
   resource "libarchive-c" do
@@ -41,6 +41,8 @@ class Diffoscope < Formula
     url "https://files.pythonhosted.org/packages/da/db/0b3e28ac047452d079d375ec6798bf76a036a08182dbb39ed38116a49130/python-magic-0.4.27.tar.gz"
     sha256 "c1ba14b08e4a5f5c31a302b7721239695b2f0f058d125bd5ce1ee36b9d9d3c3b"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(libexec, python3)

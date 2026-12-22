@@ -7,12 +7,14 @@ class Zork < Formula
   head "https://github.com/devshane/zork.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "d7e9c0e08036a217ac15242a22fb0f823abf4ca8274966912ded4a3e9ed570c0"
-    sha256 arm64_sequoia: "2b6f0b461fa78bf942403470af76b0ab1e52a4d1e63416d606451bd3c3fc78cc"
-    sha256 arm64_sonoma:  "e600a9fe32aa02251f345633b61e5d35319789acc02d3793d4b6a1ca68614515"
-    sha256 sonoma:        "1f8507e56b1534be36d9e3d879cbb82201c1bfe5e8e571c602cee116a6b9a3fe"
-    sha256 arm64_linux:   "93c6e65c485bde0a27828a355d700cb710f102f8165df99810a347f9a52411e7"
-    sha256 x86_64_linux:  "796ed4fc84b694a6914f440cca5f7cc3ecad16fe30922229c01dd240e5c66ad0"
+    manifest_sha256 "6fe831bc4421c6a710e5b2c8f5d040b6239ac4d6fa8b43804a8f2650079d4325"
+    sha256 arm64_golden_gate: "8f13dc5f2b1d26c0b87b0920b582b34d28a947fde6987f7d7865361e3aafde1a"
+    sha256 arm64_tahoe:       "d7e9c0e08036a217ac15242a22fb0f823abf4ca8274966912ded4a3e9ed570c0"
+    sha256 arm64_sequoia:     "2b6f0b461fa78bf942403470af76b0ab1e52a4d1e63416d606451bd3c3fc78cc"
+    sha256 arm64_sonoma:      "e600a9fe32aa02251f345633b61e5d35319789acc02d3793d4b6a1ca68614515"
+    sha256 sonoma:            "1f8507e56b1534be36d9e3d879cbb82201c1bfe5e8e571c602cee116a6b9a3fe"
+    sha256 arm64_linux:       "93c6e65c485bde0a27828a355d700cb710f102f8165df99810a347f9a52411e7"
+    sha256 x86_64_linux:      "796ed4fc84b694a6914f440cca5f7cc3ecad16fe30922229c01dd240e5c66ad0"
   end
 
   uses_from_macos "ncurses"

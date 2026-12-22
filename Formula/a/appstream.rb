@@ -1,17 +1,18 @@
 class Appstream < Formula
   desc "Tools and libraries to work with AppStream metadata"
   homepage "https://www.freedesktop.org/wiki/Distributions/AppStream/"
-  url "https://github.com/ximion/appstream/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "02f723cb1afa372d434896e138503163a44ad49e4a813d0d30713fc38ccb8d0c"
+  url "https://github.com/ximion/appstream/archive/refs/tags/v1.2.4.tar.gz"
+  sha256 "c29d7f1985082ce1726b6b52e57197e49a4b194dff6afe54e191596d3ed66442"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 arm64_tahoe:   "e6b87c9e02342b8ccd9a395d4f445ced6111339e03a52d5a7b4d861a440b5930"
-    sha256 arm64_sequoia: "604eafd3c96174850663c242804c118d6bc7311a2a9cef8838ceccfe8ff241a3"
-    sha256 arm64_sonoma:  "1524097ba8b03c845424486a93edb3a87572ff033ebc5f8d5b355c75a76924cc"
-    sha256 arm64_linux:   "a6995700d66b2c34cf2830b45cc0385daf371693fa77802a25b6add07eddbe7f"
-    sha256 x86_64_linux:  "9338282f7cf8aa877fe0ede9aa968cc7b295bdffb023e875e1402433dc4bdcf2"
+    manifest_sha256 "6f33ddedd0475c027af3ca847229064182087458301859f67fc6d1d74e07b3c4"
+    sha256 arm64_golden_gate: "dcc299339a5672c3b80959e35f3a3fb7cf22c118e04d972a414a1ec071af54f0"
+    sha256 arm64_tahoe:       "a5db98dd3b1b27847faa291ba1d1c9c84e151f4b4a1cfa77b869e1cb24f6b1a0"
+    sha256 arm64_sequoia:     "046ab6af69d58c78a70313e5b9daa7a9b165522330783fac3611370cd80d662f"
+    sha256 arm64_linux:       "d36123693e7aa3da9896bd66986d207fe04265e0ad2054fb9265e31a53266d2b"
+    sha256 x86_64_linux:      "79ed722dfa4a68447973704d0eef21db3e3074445941faa09acb0056a63169c1"
   end
 
   depends_on "docbook-xsl" => :build
@@ -43,10 +44,10 @@ class Appstream < Formula
     depends_on "wayland"
   end
 
+  deny_network_access!
+
   def install
     ENV["XML_CATALOG_FILES"] = "#{etc}/xml/catalog"
-
-    inreplace "meson.build", "/usr/include", prefix.to_s
 
     args = %w[
       -Dstemming=false

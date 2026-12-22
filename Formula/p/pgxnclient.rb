@@ -10,16 +10,19 @@ class Pgxnclient < Formula
   head "https://github.com/pgxn/pgxnclient.git", branch: "master"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, all: "34e47292dc284c01c684578dca761037d87b54c15d33de6d2be31e3f015a0001"
+    rebuild 3
+    manifest_sha256 "4fa2e92a6d527bbed2d9e55cbbb523ee255a98338eb221e82456c4bd044e8ba3"
+    sha256 cellar: :any_skip_relocation, all: "30d1a0377c785741d3f3508ee6ad3d7dd81ce6b63b578ab7684d2627c15ec5e4"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "six" do
     url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     venv = virtualenv_install_with_resources

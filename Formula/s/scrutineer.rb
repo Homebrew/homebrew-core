@@ -1,21 +1,27 @@
 class Scrutineer < Formula
   desc "Security through scrutiny"
   homepage "https://github.com/alpha-omega-security/scrutineer"
-  url "https://github.com/alpha-omega-security/scrutineer/archive/refs/tags/v2026.08.25.1.tar.gz"
-  sha256 "faefec2195d1edaace0b2f81769ace6ba68444472d06c6d2d796e56ec23cdadc"
+  url "https://github.com/alpha-omega-security/scrutineer/archive/refs/tags/v2026.12.19.1.tar.gz"
+  sha256 "b7f337f544e20cdb32afceed787fcf60dd6c8e3474821e10aa50e6e543d79593"
   license "MIT"
   head "https://github.com/alpha-omega-security/scrutineer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e43ffb2f552d1f1d7e69d4029d3ca2113fc0adf68e7af55bf8cdfd7b44daab3d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e43ffb2f552d1f1d7e69d4029d3ca2113fc0adf68e7af55bf8cdfd7b44daab3d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e43ffb2f552d1f1d7e69d4029d3ca2113fc0adf68e7af55bf8cdfd7b44daab3d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5b6e944d359de9aa09f113ed97423ec84d593ed2dccea21daac09b54178fd774"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "597edb685ebed6061836fa3a619fc144974b065db02fd48d9f14a2472f187729"
-    sha256 cellar: :any,                 x86_64_linux:  "fa5197122f8735771c27344b60885dad26714907e0ac6c3e840e87ee3f564f66"
+    manifest_sha256 "e8f20f7c537b0d8f8ef56b7bacfbbda4d871791ed81ee5fbb74112c42a8a4c40"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "185f6ff682f8560f74c001de14af0008781fb546c6425c79c2bce7786436046d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "185f6ff682f8560f74c001de14af0008781fb546c6425c79c2bce7786436046d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "185f6ff682f8560f74c001de14af0008781fb546c6425c79c2bce7786436046d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f091280f27aed84eb1c9923df741e3dd1fd02d8a2253220132b028f01578277c"
+    sha256 cellar: :any,                 x86_64_linux:      "5c88ac113d8d3729b5151c5d170a34766dc1e695c52cf899bd2257aa907cfa3b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

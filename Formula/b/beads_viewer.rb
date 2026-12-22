@@ -1,23 +1,31 @@
 class BeadsViewer < Formula
   desc "Terminal-based UI for the Beads issue tracker"
   homepage "https://github.com/Dicklesworthstone/beads_viewer"
-  url "https://github.com/Dicklesworthstone/beads_viewer/archive/refs/tags/v0.23.0.tar.gz"
-  sha256 "da80d5b0e946baa8f7c8a7108a79dbd8c46a9698b37882f44758e7d089957c9c"
+  url "https://github.com/Dicklesworthstone/beads_viewer/archive/refs/tags/v0.30.0.tar.gz"
+  sha256 "8d9d9c1a10e2f12cc91f229f6a9f32aeda9c29e2144ba3735b8a4ebd229dfb0f"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4f41ba330907f3c5e62e69a2a312682448c9fd9274183f2a88c392e31e10cd15"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4f41ba330907f3c5e62e69a2a312682448c9fd9274183f2a88c392e31e10cd15"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "4f41ba330907f3c5e62e69a2a312682448c9fd9274183f2a88c392e31e10cd15"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ce15255f448c794bb1637abef749dc1da1b6d5757bf2fd1a9ab513348ccd9e8e"
-    sha256 cellar: :any,                 x86_64_linux:  "406c8db56eafb8549cb9bd01033dc900fe335a7a875e46759c481bdc610f2ac9"
+    manifest_sha256 "3f3235a280af3aaae166f882f39a9e0a38367ab4206d38cd50e608fd409f9e7a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ea9a3643eb6a865dc21c9d237ba687d1a7049318c989090b0c92ed0066e9a3a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea9a3643eb6a865dc21c9d237ba687d1a7049318c989090b0c92ed0066e9a3a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea9a3643eb6a865dc21c9d237ba687d1a7049318c989090b0c92ed0066e9a3a7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f08a6b90aff5b17b3ba69cb2966a1ee741e10602c429e6685e06901f8b5c756"
+    sha256 cellar: :any,                 x86_64_linux:      "60331895507396cabe366a51f160ecfd7161af0077c22c68b0b3075e239aa79c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[-X github.com/Dicklesworthstone/beads_viewer/pkg/version.version=v#{version}]
     system "go", "build", *std_go_args(ldflags:, output: bin/"bv"), "./cmd/bv"
+    generate_completions_from_executable(bin/"bv", shell_parameter_format: :cobra)
   end
 
   test do

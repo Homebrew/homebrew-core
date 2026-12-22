@@ -1,26 +1,34 @@
 class Crit < Formula
   desc "Your feedback loop with the agent: review plans and code locally"
   homepage "https://crit.md/"
-  url "https://github.com/tomasz-tomczyk/crit/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "8499377fa662e3c97ce27a75dea5dbffbbf5d41929f5ce4304925b599cd00053"
+  url "https://github.com/tomasz-tomczyk/crit/archive/refs/tags/v0.25.1.tar.gz"
+  sha256 "414873976f1d91f4ef6041fae9030ca652d38f77a38acc09f90e81c1481cce4f"
   license "MIT"
   head "https://github.com/tomasz-tomczyk/crit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6261d662487892fcefbee89622c61bde9936219c685bd8d3605efafcb708f170"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6261d662487892fcefbee89622c61bde9936219c685bd8d3605efafcb708f170"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6261d662487892fcefbee89622c61bde9936219c685bd8d3605efafcb708f170"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d44e725bdad46afea52df2440103097bb669989bdc950b0da0fe658b9f5a53b3"
-    sha256 cellar: :any,                 x86_64_linux:  "b0091afdd89b9bb128f0ebcc7e6bf93d41afca144137fc12e6bcb21d885899f3"
+    manifest_sha256 "1c24482a24fee1c49c8e9c3f0d2ec8ae3e57c6ab6f923a03066f9fe4e7047698"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d98fba03bc943231f5a208a8a65ec85797a00c94a8b9ab46bc3912def40492d2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d98fba03bc943231f5a208a8a65ec85797a00c94a8b9ab46bc3912def40492d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d98fba03bc943231f5a208a8a65ec85797a00c94a8b9ab46bc3912def40492d2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b44319c3084f01dfe1216d29dc49c1f9bfc6b767a948418a3eae080014d9e74"
+    sha256 cellar: :any,                 x86_64_linux:      "cc6d7f107364ac413cf9e66cf7d596aaf0b81c93054fe90d914aa6ae3aa971c0"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
+    build_date = time.iso8601[0, 10]
     ldflags = %W[
       -X main.version=#{version}
       -X main.commit=brew
-      -X main.date=#{time.iso8601[0, 10]}
+      -X main.date=#{build_date}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/crit"
   end

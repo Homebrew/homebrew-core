@@ -1,20 +1,27 @@
 class Getparty < Formula
   desc "Multi-part HTTP download manager"
   homepage "https://github.com/vbauerster/getparty"
-  url "https://github.com/vbauerster/getparty/archive/refs/tags/v1.28.1.tar.gz"
-  sha256 "1dd4e69a44f5f758b34488073469a01aaefa2e82ef53a26b6b658ba35614a900"
+  url "https://github.com/vbauerster/getparty/archive/refs/tags/v1.29.3.tar.gz"
+  sha256 "7e210c639810d3fd983bbd7382374636940de37b8dd9473e239e2ae30b0e8001"
   license "BSD-3-Clause"
   head "https://github.com/vbauerster/getparty.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6d1720ea607d150686a6f3e20993f280d8c5bc61db7ea0817cfb6223c58ad4e2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6d1720ea607d150686a6f3e20993f280d8c5bc61db7ea0817cfb6223c58ad4e2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6d1720ea607d150686a6f3e20993f280d8c5bc61db7ea0817cfb6223c58ad4e2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6c8a6c5334ed84a351db3672dc5e6198f5c905596257879cd8c702d69bd74f99"
-    sha256 cellar: :any,                 x86_64_linux:  "770ca9fb8583f05acd5d478aae96d400e01402b5762b7839008f5607e6fd85dc"
+    manifest_sha256 "0e5c641902dc32cf3be154f84f367babf651f80acec50a2fecb98a07af91d4a5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e673d478a3666e8c0b0cab51cb52c082a63fe5a71ab13b319823b71ac86c3559"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e673d478a3666e8c0b0cab51cb52c082a63fe5a71ab13b319823b71ac86c3559"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e673d478a3666e8c0b0cab51cb52c082a63fe5a71ab13b319823b71ac86c3559"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e1f709ffdbbb731f918e14a70ad58aa6364d3551687f8b2b7fc6eb36f984d4c3"
+    sha256 cellar: :any,                 x86_64_linux:      "6df460ddfe99eeb5b2507d08fa5bd9929f5c5a16001a8117bef7563b22df7638"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # The commit variable only displays 7 characters, so we can't use #{tap.user} or "Homebrew".

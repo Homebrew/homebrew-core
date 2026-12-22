@@ -1,8 +1,8 @@
 class Lighthouse < Formula
   desc "Rust Ethereum 2.0 Client"
   homepage "https://lighthouse.sigmaprime.io/"
-  url "https://github.com/sigp/lighthouse/archive/refs/tags/v8.2.2.tar.gz"
-  sha256 "d7c2db0cfb18ad4748600b44c872714a1302b437cb8fd98ea42d4d311a0e3f8f"
+  url "https://github.com/sigp/lighthouse/archive/refs/tags/v8.3.3.tar.gz"
+  sha256 "f0e693996e08bf3dc738bc96be76751140906b8e0cb3ac0215e5a3a95ce01c0c"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Lighthouse < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8b2647bb0c98201ee467e5908cbb70c9fcf7274a2fabe9f4650e777c4ed8a27f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a267a85d21783618b287962ed520c5ee8c095a7d6dbbce350115938fcce7f09e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ec9db22729d6dcb6f6460077afae159b5653b6ab2410755d30dec3ed73f2bc39"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ec8d6a540168f52fdaf8bc557cd5e8b3308f9681823e85a0ff410f5405a3ed90"
-    sha256 cellar: :any,                 arm64_linux:   "644cfaab1283328169841955c493d01daae1bb1a2bc2c06900f956711b0b92b9"
-    sha256 cellar: :any,                 x86_64_linux:  "99a1348b937b0e1499ee70a9317bfb733fd56120672247de78245756ad174d82"
+    manifest_sha256 "2f0584a68d839fa6b77061e8319d6a22993416e4640c8c27b1d16af349e188ca"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6616a49c8c67487a8897a8de4004a3e81ee36ff01c18486d4b22bc2d723a7c64"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d17e60557e24a793fb98b82073ee59382227dc1b6f9253235504be20c9ddd30"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "482d0d0f52be6ea27302eb5a57665dd206c477aab4a1bc3e4b01175a69964a2e"
+    sha256 cellar: :any,                 arm64_linux:       "27d80a84cb988f89a8b9629c9998e62dac49b30d941274fd1981613d00e862be"
+    sha256 cellar: :any,                 x86_64_linux:      "19a64910051b64d22511941c5b7423e9cfd617bcdbf5a0d5f7ad6cdbea86d7cd"
   end
 
   depends_on "cmake" => :build
@@ -27,14 +27,41 @@ class Lighthouse < Formula
 
   on_linux do
     depends_on "pkgconf" => :build
-    depends_on "openssl@3"
     depends_on "zlib-ng-compat"
   end
 
+  resource "specs" do
+    url "https://raw.githubusercontent.com/ethereum/eth2.0-specs/v0.12.1/deposit_contract/contracts/validator_registration.json"
+    sha256 "66c9407b5c249a483c4ee6bf0269847c19a3a8c55c1888981f08be5acb04c1af"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/sigp/lighthouse/refs/tags/v#{LATEST_VERSION}/common/deposit_contract/build.rs"
+      regex(/const TAG: &str = "v(\d+(:?\.\d+)+)";/)
+    end
+  end
+
+  resource "deposit-contract" do
+    url "https://raw.githubusercontent.com/sigp/unsafe-eth2-deposit-contract/v0.9.2.1/unsafe_validator_registration.json"
+    sha256 "69e4de1d14f742dc4145234c0884c85a6c7cf6f1ada31d8ecd27dff2f67e4586"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/sigp/lighthouse/refs/tags/v#{LATEST_VERSION}/common/deposit_contract/build.rs"
+      regex(/const UNSAFE_TAG: &str = "v(\d+(:?\.\d+)+)";/)
+    end
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
+    resources.each { |r| r.stage buildpath/"resources" }
+
     ENV["PROTOC_NO_VENDOR"] = "1"
-    # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["LIGHTHOUSE_DEPOSIT_CONTRACT_SPEC_URL"] = "file://#{buildpath}/resources/validator_registration.json"
+    ENV["LIGHTHOUSE_DEPOSIT_CONTRACT_TESTNET_URL"] ="file://#{buildpath}/resources/unsafe_validator_registration.json"
 
     system "cargo", "install", "--no-default-features", *std_cargo_args(path: "lighthouse")
   end
@@ -53,10 +80,11 @@ class Lighthouse < Formula
       "--allow-insecure-genesis-sync", "--ignore-ws-check", "--http",
       "--http-port=#{http_port}", "--port=#{free_port}"
     ]
-    spawn bin/"lighthouse", "beacon_node", *args
-    sleep 18
+    with_test_process(bin/"lighthouse", "beacon_node", *args) do
+      sleep 18
 
-    output = shell_output("curl -sS -XGET http://127.0.0.1:#{http_port}/eth/v1/node/syncing")
-    assert_match "is_syncing", output
+      output = shell_output("curl -sS -XGET http://127.0.0.1:#{http_port}/eth/v1/node/syncing")
+      assert_match "is_syncing", output
+    end
   end
 end

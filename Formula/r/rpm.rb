@@ -2,8 +2,8 @@ class Rpm < Formula
   desc "Standard unix software packaging tool"
   homepage "https://rpm.org/"
   # Using GitHub tarball rather than ftp.osuosl.org to support autobump
-  url "https://github.com/rpm-software-management/rpm/releases/download/rpm-6.1.0-release/rpm-6.1.0.tar.bz2"
-  sha256 "f520810d27c74bf1c5d8b8885845c61e0c845f62d33e68b02e020633a8b62fe3"
+  url "https://github.com/rpm-software-management/rpm/releases/download/rpm-6.1.1-release/rpm-6.1.1.tar.bz2"
+  sha256 "9ae1074c9a2888d616b40ddbaa1477683914b76d05a02e9671f59b3e09b844ad"
   license all_of: [
     "GPL-2.0-or-later",
     "LGPL-2.0-or-later", # rpm-sequoia
@@ -18,24 +18,24 @@ class Rpm < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "d05318fd8cd639a10d516353fa2b1f64cd5955e610b2ee13c035bb997b1357ed"
-    sha256 arm64_sequoia: "363200736332adcfa7cac84e5ff32ac1048aa3d0f6b2610f0d29bf7e3c746bfd"
-    sha256 arm64_sonoma:  "490697dfae364ebee811d76c2fa3145be7f80c81198437637de72a88e2ad8736"
-    sha256 sonoma:        "e762a6d1e18fd2cc12334bdc05eb809e05c22fd6d111a5025a12415766391c93"
-    sha256 arm64_linux:   "4fa984eb8ebf0fe293012bf18c2bb42a279211bddcffa2bc15978603d27cc935"
-    sha256 x86_64_linux:  "d58417ed3db12fd1dd1638167d7556a3b14008bf1433c421a675676f80af8fb2"
+    manifest_sha256 "a7d99c6c18ca64d67fca43e929479e1280335f2c8c7b1eda86324848ee99a7c8"
+    sha256 arm64_golden_gate: "b8875b03a3d4c187efe3ab7be10e6c155965286442c230ffe784bb7d75b9aafd"
+    sha256 arm64_tahoe:       "af0241cb8261363be996ca5a651c709943a5b298186c04e66df88c44cb46d6b7"
+    sha256 arm64_sequoia:     "b8e7af9b0895eb4a2ed6440fe953dcde3f0cc7e16ac111eee907afc797593ee3"
+    sha256 arm64_linux:       "b04fb032f76930f05e753a44f1807cc6d04f7ef4fbe23471b1915b0d5c7023af"
+    sha256 x86_64_linux:      "a630cb7fe4b5f58b4c97033bb23d1b8a9ea0316cf2e18eee24f804128c6acdbd"
   end
 
   depends_on "cmake" => :build
   depends_on "gettext" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "rust" => :build # for rpm-sequoia
   depends_on "scdoc" => :build
 
   depends_on "libarchive"
   depends_on "libmagic"
   depends_on "lua"
-  depends_on "openssl@3" # for rpm-sequoia
+  depends_on "openssl@4" # for rpm-sequoia
   depends_on "pkgconf"
   depends_on "popt"
   depends_on "readline"
@@ -43,6 +43,7 @@ class Rpm < Formula
   depends_on "xz"
   depends_on "zstd"
 
+  uses_from_macos "llvm" => :build # for libclang
   uses_from_macos "bzip2"
 
   on_macos do
@@ -60,8 +61,8 @@ class Rpm < Formula
   conflicts_with "rpm2cpio", because: "both install `rpm2cpio` binaries"
 
   resource "rpm-sequoia" do
-    url "https://github.com/rpm-software-management/rpm-sequoia/archive/refs/tags/v1.10.2.tar.gz"
-    sha256 "ba740c16657498bb1a5a2b04472728089992e93a83d3584f00854b112dfd45df"
+    url "https://github.com/rpm-software-management/rpm-sequoia/archive/refs/tags/v1.10.3.tar.gz"
+    sha256 "64de2578534e2d46079050ba79d4c1a462d7aa2cde01e619ecf99b7084e58044"
 
     livecheck do
       url :url
@@ -76,9 +77,17 @@ class Rpm < Formula
     resolves "https://github.com/rpm-software-management/rpm/pull/4291"
   end
 
+  deny_network_access!
+
+  def fetch
+    resource("rpm-sequoia").stage do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
+
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
 
     resource("rpm-sequoia").stage do |r|
       with_env(PREFIX: prefix) do

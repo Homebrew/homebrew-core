@@ -1,36 +1,38 @@
 class I2pd < Formula
   desc "Full-featured C++ implementation of I2P client"
   homepage "https://i2pd.website/"
-  url "https://github.com/PurpleI2P/i2pd/archive/refs/tags/2.61.0.tar.gz"
-  sha256 "409cd3c0257491286611ab6aaf690940c7248fb898377c13fadb65a836e2a0ab"
+  url "https://github.com/PurpleI2P/i2pd/archive/refs/tags/3.0.0.1.tar.gz"
+  sha256 "e82d4cdcce71180a42f89a753012db9aa303a792afc3e442802761f099ee39e4"
   license "BSD-3-Clause"
-  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "bbb312e11ddd3a87d24916943a010855aa479d41a9023ff2f132e7542f1eb9e1"
-    sha256 cellar: :any, arm64_sequoia: "744b5ed726c6c370d13ef44928636f9d8f109cdbdc6a8aac2afe2aaee27aa4cc"
-    sha256 cellar: :any, arm64_sonoma:  "da60b20f5e1d5ed9daa270863bb5d6b9b852e646b70b780bbb2dbfa8026b9d51"
-    sha256 cellar: :any, sonoma:        "29c619d92c0c49286881fb81551e82c520b1d6e8056d42c32f97dd98076fc114"
-    sha256 cellar: :any, arm64_linux:   "561e64cae448454b85a96b604f00803d23f24ddfffa8e1a4f56aefc7e4e869c0"
-    sha256 cellar: :any, x86_64_linux:  "fac2896ca3f31cc74fb4ee816c05b54027fd3b871d9bce158d8e48922c54e691"
+    manifest_sha256 "f74186d3ee62f2432daca0eb6d091d582c797029cc5a64972be62c93a09bb1f7"
+    sha256 cellar: :any, arm64_golden_gate: "fa2215f7408627641f18b4bd209e5e288e564ffd376557ea9b419db59182e802"
+    sha256 cellar: :any, arm64_tahoe:       "6738bb8b5afd3e42c8a13cd966c8e6895b729e9e49755ec0aed57c0d585e4308"
+    sha256 cellar: :any, arm64_sequoia:     "e841c5994c8ebcf2a9195859de569107da920212281eef7bd74b647bc51fd313"
+    sha256 cellar: :any, arm64_linux:       "9518101d1fcd84a9f26b3992f0bae9e924c756ad534bb08201c3b635a7a2e16d"
+    sha256 cellar: :any, x86_64_linux:      "9fa2f09285867f6d5be9736d9464998a53254551274464c6dd34f886dadc848a"
   end
 
   depends_on "boost"
   depends_on "miniupnpc"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       DEBUG=no
       HOMEBREW=1
       USE_UPNP=yes
       PREFIX=#{prefix}
       BREWROOT=#{HOMEBREW_PREFIX}
-      SSLROOT=#{formula_opt_prefix("openssl@3")}
+      SSLROOT=#{openssl_prefix}
     ]
     args << "USE_AESNI=no" if Hardware::CPU.arm?
 

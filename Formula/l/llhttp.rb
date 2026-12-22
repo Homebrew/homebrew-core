@@ -1,21 +1,23 @@
 class Llhttp < Formula
   desc "Port of http_parser to llparse"
   homepage "https://llhttp.org/"
-  url "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.4.3.tar.gz"
-  sha256 "1eb813c7437b31a87496a1cd3ed79f00746720f5e7e29c79b42c02cb69f36c39"
+  url "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.5.0.tar.gz"
+  sha256 "956d68fbe263eecd774aadc4e8880fdb380526f712745ab4ee1402d251a3b362"
   license "MIT"
-  compatibility_version 2
+  compatibility_version 3
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0a3866a86832c768383c04809baccccfa1293a520d3d13654d7c051f12c02c80"
-    sha256 cellar: :any, arm64_sequoia: "661a11b740692ce17efa18e0d26d4c77e6e39bcdf0cc0ca53bd9a53ab4a4e71d"
-    sha256 cellar: :any, arm64_sonoma:  "a00b9f89b26390cc28dd5fd70187f1830f1f1c9a9ea7df0b25faa7648137f014"
-    sha256 cellar: :any, sonoma:        "a91b41d4c3ae2082308c3a2776d1e441289738801e14cddef2dbed6a6ea686a4"
-    sha256 cellar: :any, arm64_linux:   "d2371130ab55225260beb7ef4e129cd43c8d9b6da4434c4086ec94c15fc8c7ea"
-    sha256 cellar: :any, x86_64_linux:  "064d963ed771884697010f5bee50c78a8f82289cc5b0ff5793c001e5cd7acd27"
+    manifest_sha256 "7b53577c8d15dd9ebf661eb8fc229a7dc73a23909146570bb5d29ba971d3346c"
+    sha256 cellar: :any, arm64_golden_gate: "77e551b9c6d2506b8561ccebc9696d4fe9cb08250e7803a51b691c756dd2dc0d"
+    sha256 cellar: :any, arm64_tahoe:       "277e4e455358ad8c08826041e5a79b708463aedee6b8940beb618bd5180d4e21"
+    sha256 cellar: :any, arm64_sequoia:     "e70a5938fecbc0d0f7a99cfae9b1f568790290a36373bb1dd003ba9cd92a26bd"
+    sha256 cellar: :any, arm64_linux:       "84e95a1f3363e83d05c0b28aebd33761de77b8de986f05447845bf87556ed368"
+    sha256 cellar: :any, x86_64_linux:      "c44241a755eb2d561d375b5d4f7ecfda7007ccd500688b7967eced1811d2ee71"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

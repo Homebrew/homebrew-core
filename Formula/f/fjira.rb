@@ -7,15 +7,23 @@ class Fjira < Formula
   head "https://github.com/mk-5/fjira.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a5b12f169a54c1ff9d45081cc020f3cea87ac1657341ce667114e2d991d9c46d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a5b12f169a54c1ff9d45081cc020f3cea87ac1657341ce667114e2d991d9c46d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a5b12f169a54c1ff9d45081cc020f3cea87ac1657341ce667114e2d991d9c46d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b64f13e76f06a159eb6c5db4589a17489ffccb9ec3f3e8555c6d4592826f1f37"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b60fc25b5137b28fc2087a8da4074c1c1cd4d647f3da84c54240ef49663dcbcd"
-    sha256 cellar: :any,                 x86_64_linux:  "f3d9e71004c9cf52109cd6ab22bb673c0ae9af112563c1e407dd4ce59a2953db"
+    manifest_sha256 "cfef519a2b78eebcc10aeda77fd2b8810cbfb6f80dd6c13dbfa9fab9afe36d13"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2bb4ce37d929ccad4618eed8dc23a3199e5f0f8f22b46b3a09f292950a4acc06"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5b12f169a54c1ff9d45081cc020f3cea87ac1657341ce667114e2d991d9c46d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5b12f169a54c1ff9d45081cc020f3cea87ac1657341ce667114e2d991d9c46d"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "a5b12f169a54c1ff9d45081cc020f3cea87ac1657341ce667114e2d991d9c46d"
+    sha256 cellar: :any_skip_relocation, sonoma:            "b64f13e76f06a159eb6c5db4589a17489ffccb9ec3f3e8555c6d4592826f1f37"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b60fc25b5137b28fc2087a8da4074c1c1cd4d647f3da84c54240ef49663dcbcd"
+    sha256 cellar: :any,                 x86_64_linux:      "f3d9e71004c9cf52109cd6ab22bb673c0ae9af112563c1e407dd4ce59a2953db"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/fjira-cli"
@@ -29,11 +37,9 @@ class Fjira < Formula
     ENV["XDG_CONFIG_HOME"] = testpath
 
     output_log = testpath/"output.log"
-    pid = spawn bin/"fjira", testpath, [:out, :err] => output_log.to_s
-    sleep 1
-    assert_match "Create new workspace default", output_log.read
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+    with_test_process(bin/"fjira", testpath, [:out, :err] => output_log.to_s) do
+      sleep 1
+      assert_match "Create new workspace default", output_log.read
+    end
   end
 end

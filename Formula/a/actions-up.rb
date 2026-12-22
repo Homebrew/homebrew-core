@@ -1,17 +1,18 @@
 class ActionsUp < Formula
   desc "Tool to update GitHub Actions to latest versions with SHA pinning"
   homepage "https://github.com/azat-io/actions-up"
-  url "https://registry.npmjs.org/actions-up/-/actions-up-1.19.0.tgz"
-  sha256 "c9131501b65ea561cc38096e658f63210f26d80baffb8512835cec2f717aea6d"
+  url "https://registry.npmjs.org/actions-up/-/actions-up-2.1.0.tgz"
+  sha256 "ac7f70a441db85163b7c690e901721894d1a7ce7249d6deaef25fc86be59b3d2"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "1ac04e53cafc0187f3aa5a77ffc03eaf93e79ccf9a8554f268150657514f0234"
+    manifest_sha256 "379799c1dd7df0f4af9fec7dd567e6a1f52568afc156a1d6faaa36b6168845ee"
+    sha256 cellar: :any_skip_relocation, all: "3cba487166123ee1c0a56ec58113367d3571eb6208ec62ce163f0469bf8a41f7"
   end
 
   depends_on "node"
 
-  deny_network_access! [:postinstall]
+  deny_network_access! :postinstall
 
   def install
     system "npm", "install", *std_npm_args

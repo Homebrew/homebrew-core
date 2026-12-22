@@ -1,8 +1,8 @@
 class Atmos < Formula
   desc "Universal Tool for DevOps and Cloud Automation"
   homepage "https://atmos.tools"
-  url "https://github.com/cloudposse/atmos/archive/refs/tags/v1.227.0.tar.gz"
-  sha256 "11c006f82c430241c7df1aa07b10b706b6a1bf17f7909518aa83c067babf7876"
+  url "https://github.com/cloudposse/atmos/archive/refs/tags/v1.235.1.tar.gz"
+  sha256 "87754eaa32d7de8e1b9e3ef60d902a01960b82aa1ff68aa0f390c4713bb4f09d"
   license "Apache-2.0"
   head "https://github.com/cloudposse/atmos.git", branch: "main"
 
@@ -14,12 +14,12 @@ class Atmos < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "553118e686dff650ab3ce4d28c34a878538cbadae60d505bfbf8d34ec84331cc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "19d15ad7fa9bd290611d3b47af66bb5143aacab44110ddf725624b5c2eb5f5cb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d0d612f651b94c0261ef71d8caa2dd8059c273ed3a850e992b914481b65512df"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cb5a289006a68bc607da9b10f9ef1b8278958c468a2c774db0998f4692353d9d"
-    sha256 cellar: :any,                 arm64_linux:   "314624c895b4cde87343f8147902015bff06802fefe1d10f2521ef7138356b59"
-    sha256 cellar: :any,                 x86_64_linux:  "4059228c5e5155226d488dd54afcf305d579189653f10b2593390da2d9fae89d"
+    manifest_sha256 "18631a5430682bb6ab48805f962d7c234b24720770199457526354aa7e497f75"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd51147e41c1369af68f1939500e6acac6cf91b6c0c2f8d6a9562e9920d99f22"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bd3b80d712a6772ac1cfbc9b3936301d2b1ffaa6716737d4b605c596b7e9dfd1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a53cfff10fc2270435a3e72cdf3b10269712e21f5ace20400094d5bd16e305fa"
+    sha256 cellar: :any,                 arm64_linux:       "d4f8df460498daef46a37cc8a72cd006e712dff2230ace470492d77236af054f"
+    sha256 cellar: :any,                 x86_64_linux:      "2498acd5d824dcaf30c2ea6512af31be3569c55496356f0362f5829b09e9ce0a"
   end
 
   depends_on "go" => :build
@@ -31,8 +31,15 @@ class Atmos < Formula
 
   conflicts_with "tenv", because: "tenv symlinks atmos binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+    ENV["GOFIPS140"] = "latest"
 
     system "go", "build", *std_go_args(ldflags: "-X 'github.com/cloudposse/atmos/pkg/version.Version=#{version}'")
 

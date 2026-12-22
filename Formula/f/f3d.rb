@@ -1,10 +1,10 @@
 class F3d < Formula
   desc "Fast and minimalist 3D viewer"
   homepage "https://f3d.app"
-  url "https://github.com/f3d-app/f3d/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "033845b5d49af3ae60fcc3fe85d82c841d990d3534638a4472123f84b3e82795"
+  url "https://github.com/f3d-app/f3d/archive/refs/tags/v4.0.1.tar.gz"
+  sha256 "336dd26581a0a9b0bf9e6e9c900e3f103cf6df58971cfd5bbaf6fa93cd285560"
   license "BSD-3-Clause"
-  revision 3
+  revision 2
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
   # labeled as "pre-release" on GitHub before the version is released, so it's
@@ -15,32 +15,26 @@ class F3d < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "04810776ae67df0d47db54b06f72bbac2db97e53dd897794f07a80b5e36552de"
-    sha256 cellar: :any, arm64_sequoia: "b88be3ae8e39f954500453230bd4da83b29145ae06f9ea7a972061805eb82104"
-    sha256 cellar: :any, arm64_sonoma:  "d14d57470cc9fa38892ef71ed9fd1fc87081320307d561e489340ecfb6b14b0a"
-    sha256 cellar: :any, sonoma:        "ac7cf4483fcfc5d4356b1fab1ea535f1c45361041190e416ce0c50c6c809e0b5"
-    sha256 cellar: :any, arm64_linux:   "26376a44ceb96a85f27c6b33b200a0ca1b38b7d75d2ccd37e569de81c56b2093"
-    sha256 cellar: :any, x86_64_linux:  "c1bf2bee831bc117377a070ecf002d9cae957db7cc17fe468e7dc2c05e933427"
+    manifest_sha256 "09127a71fdc01548848949e262ca3b606d2d47d47660b7b9763780b061d45b13"
+    sha256 cellar: :any, arm64_golden_gate: "a10e991cd0f794af15f24b15dbb8923c93c9e19ae9ddb86c2e1bfe99c30b7bf1"
+    sha256 cellar: :any, arm64_tahoe:       "c5ca9efcf7d8ae3d0090d3f6ac58b076546baa54365bb77ece7cc436e2a1b066"
+    sha256 cellar: :any, arm64_sequoia:     "15bc0d2b07b3b9f137b75fbb13b10eec0d7a1b62cf19068d3dd50cbf2dfda3c5"
+    sha256 cellar: :any, arm64_linux:       "31864594b7d49f2b44cd0b02c9c7424b9db36b27de853fecbb185f4d8486c9bb"
+    sha256 cellar: :any, x86_64_linux:      "a0db86b30b8ad7f74ebb5c04ce077a32665e97ea3daaefef28212a6809a6ca17"
   end
 
   depends_on "cmake" => :build
   depends_on "alembic"
   depends_on "assimp"
-  depends_on "freetype"
   depends_on "opencascade"
   depends_on "vtk"
 
-  on_macos do
-    depends_on "hdf5"
-    depends_on "imath"
-    depends_on "netcdf"
-  end
-
   on_linux do
-    depends_on "libx11"
-    depends_on "mesa"
+    depends_on "libpng"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -51,6 +45,7 @@ class F3d < Formula
       -DF3D_PLUGIN_BUILD_ASSIMP=ON
       -DF3D_PLUGIN_BUILD_OCCT=ON
     ]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

@@ -1,8 +1,8 @@
 class MysqlClientAT97 < Formula
   desc "Open source relational database management system"
   homepage "https://github.com/mysql/mysql-server"
-  url "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.2.tar.gz"
-  sha256 "e5a676c7cb73738dc6ea33db2093806ebd512b629a139b897fcab68fcd81aaa4"
+  url "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1.tar.gz"
+  sha256 "7f399c598797c6fc0de9a97cbd68008150396ab32cb27f8bcb9746217371237f"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
 
   livecheck do
@@ -10,12 +10,12 @@ class MysqlClientAT97 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2cca5383f81238797edc113ffb42a82581a1d89f35f4e659e14644726a3f4593"
-    sha256 arm64_sequoia: "a732f3cc0b7defb8a9b6317bc7ee39ddd80a400818acf77394953428473467dd"
-    sha256 arm64_sonoma:  "aa51605824dd336c42700dd73c14b2f14f3436593e34bfdf3eebfb2b1231c687"
-    sha256 sonoma:        "acb57f24bea85cb21d1a1bcb8a2214570ca05627787be2fbf5ba987c851abab0"
-    sha256 arm64_linux:   "29fd350bdf8c3f6e4cd53f9466f89290f8f833ae0a5d1689caab6ef3e837631a"
-    sha256 x86_64_linux:  "52744624f607dbb78c94fddacbb102ecaebee9c3382b852d10312db5b00c2350"
+    manifest_sha256 "c5c8770c2773dfe5fd85f1db12609eaca1cfb2a9aeb24d437be3379c45bccb70"
+    sha256 arm64_golden_gate: "02bb87e9f75d7a199dd5557d9d2aafc16c7d8bf96a76de711de6472134a987b4"
+    sha256 arm64_tahoe:       "1288736f612bd0435e9025dca452eda315683f14e8028dc8da6b5f092fe2f3a7"
+    sha256 arm64_sequoia:     "5074b6cc128d91a631caaab8dce7db4065576d807ff42ed74e30fac6f4fc6235"
+    sha256 arm64_linux:       "a3d1d03d078044fd07e4387fed39db4c31b7b59d2b1cef0a6bd8ded313623e4f"
+    sha256 x86_64_linux:      "32d7bae413f338a48702d5ec62b95e19892633bb300886463a0fac091e96821f"
   end
 
   keg_only :versioned_formula
@@ -27,7 +27,7 @@ class MysqlClientAT97 < Formula
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libfido2"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "zlib-ng-compat" # Zlib 1.2.13+
   depends_on "zstd"
 
@@ -54,6 +54,15 @@ class MysqlClientAT97 < Formula
     version "9"
     cause "Requires C++20"
   end
+
+  # Apply Debian's MySQL 9.7 patch to fix build with OpenSSL 4
+  patch do
+    url "https://salsa.debian.org/mariadb-team/mysql/-/raw/ac6576612c0afddccebf939fccedacc3b97db567/debian/patches/support-openssl4.patch"
+    sha256 "fd0eb6d47ce5aaef43e58240d9884d04b1ee30fd3c57395b405d9400ae136a02"
+    type :unofficial
+  end
+
+  deny_network_access!
 
   def install
     # Disable ABI checking

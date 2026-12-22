@@ -1,8 +1,8 @@
 class Grokj2k < Formula
   desc "JPEG 2000 Library"
   homepage "https://github.com/GrokImageCompression/grok"
-  url "https://github.com/GrokImageCompression/grok/releases/download/v20.4.3/source-full.tar.gz"
-  sha256 "f195f5e286392a045b1f34b251f8fd0650c65c2080665c018f144fb1febff2f6"
+  url "https://github.com/GrokImageCompression/grok/releases/download/v22.1.1/source-full.tar.gz"
+  sha256 "5878a13ab0e1805cb73a45a798678d3f530d0741d36b005a1ddc82008e0ecd31"
   license "AGPL-3.0-or-later"
   head "https://github.com/GrokImageCompression/grok.git", branch: "master"
 
@@ -12,15 +12,17 @@ class Grokj2k < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3fcc1a44976cbd36f5d35274bd431bd7dc9830c4d3ee842abaceddef8815eb0f"
-    sha256 cellar: :any, arm64_sequoia: "56dd7a45322e3f61326fc20cf505bb13780700afdc81c90fe5f0480b5ff73888"
-    sha256 cellar: :any, arm64_sonoma:  "3a6c849acd48e56792568d8f87da38420030075138a7b699f1fc9e2e09a28e53"
-    sha256 cellar: :any, arm64_linux:   "31a9cd99cabcc809015485c5af297a73b1bfbabf15558b1545deee7a204ebd71"
-    sha256 cellar: :any, x86_64_linux:  "e1b66d55271eabfe2ed37e38d9b7d764246cf9dfe3dcc307d87fd9d3f025a819"
+    manifest_sha256 "0ba920cff75a4bce1aba2732815e1a20ef0d22af72c208d5c09dd6d4b81488fe"
+    sha256 cellar: :any, arm64_golden_gate: "9b6d29c4f2eb1e61ccd41d42fc6c6d0492b3d831235e9b8cf6cc2188711e4473"
+    sha256 cellar: :any, arm64_tahoe:       "00cabbbf9d7d47e94f763b3830e880e8e1c82b0aea8b2a059ca788849593154e"
+    sha256 cellar: :any, arm64_sequoia:     "a42000cb63027d6b2890b3d01ae0266c854fec5fb780a21778c8a81c48a8162d"
+    sha256 cellar: :any, arm64_linux:       "d6629a47d24351498bd5fe7d548639fcb19ebc1b19660c39665b04f192c04c90"
+    sha256 cellar: :any, x86_64_linux:      "ef08127db09cb8fa923a667143108ea695e379900a3030e0833d85edcaafe4af"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+  depends_on "rust" => :build
   depends_on "exiftool" => :test
   depends_on "fmt"
   depends_on "jpeg-turbo"
@@ -49,6 +51,19 @@ class Grokj2k < Formula
     cause "GNU compiler version must be at least 10.0"
   end
 
+  resource "homebrew-test_image", :test do
+    url "https://github.com/GrokImageCompression/grok-test-data/raw/43ce4cb/input/nonregression/basn6a08.tif"
+    sha256 "d0b9715d79b10b088333350855f9721e3557b38465b1354b0fa67f230f5679f3"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    cd "mercury" do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
+
   def install
     # Ensure we use Homebrew libraries
     %w[liblcms2 libpng libtiff libz].each { |l| rm_r(buildpath/"thirdparty"/l) }
@@ -60,6 +75,7 @@ class Grokj2k < Formula
       -DGRK_BUILD_LCMS2=OFF
       -DGRK_BUILD_LIBPNG=OFF
       -DGRK_BUILD_LIBTIFF=OFF
+      -DGRK_BUILD_PYTHON_SWIG=OFF
       -DSPDLOG_FMT_EXTERNAL=ON
     ]
 
@@ -70,11 +86,6 @@ class Grokj2k < Formula
   end
 
   test do
-    resource "homebrew-test_image" do
-      url "https://github.com/GrokImageCompression/grok-test-data/raw/43ce4cb/input/nonregression/basn6a08.tif"
-      sha256 "d0b9715d79b10b088333350855f9721e3557b38465b1354b0fa67f230f5679f3"
-    end
-
     (testpath/"test.c").write <<~C
       #include <grok/grok.h>
 
@@ -96,7 +107,7 @@ class Grokj2k < Formula
     testpath.install resource("homebrew-test_image")
     system bin/"grk_compress", "--in-file", "basn6a08.tif",
                                "--out-file", "test.jp2", "--out-fmt", "jp2"
-    output = shell_output("#{Formula["exiftool"].bin}/exiftool test.jp2")
+    output = shell_output("#{formula_opt_bin("exiftool")}/exiftool test.jp2")
 
     expected_fields = [
       "Capture X Resolution            : 2835",

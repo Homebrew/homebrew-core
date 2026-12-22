@@ -1,20 +1,29 @@
 class Licenseplist < Formula
   desc "License list generator of all your dependencies for iOS applications"
   homepage "https://www.slideshare.net/mono0926/licenseplist-a-license-list-generator-of-all-your-dependencies-for-ios-applications"
-  url "https://github.com/mono0926/LicensePlist/archive/refs/tags/3.28.0.tar.gz"
-  sha256 "57d53eea12e792213824c56eae2fc763577f97f043945f288c0389ab5363bfcd"
+  url "https://github.com/mono0926/LicensePlist/archive/refs/tags/3.28.3.tar.gz"
+  sha256 "f5e1482fae8207fec4f11e8b665c0b12f6a8f4e46188c9f1e45af6611a99f360"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "11edfae88a7fa250f2b2d2487dbc40e1b263c4a273c54a3d60a7bfdb058cab60"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0c2701c708e8414227d67577475c92befbc5e3cca8b732c04031168af79c0ca8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "158ab1e35ea5e04c71c1a481c26b23a789ca58ed4500cda04c8fc17851be4be3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e76717a115d53914e6782aac2ab36812c2d0a43ab182cc4e0f9d51fee6e04016"
+    manifest_sha256 "a150acb4ed4b0a69b26202be4a41f9728493e1b897fcc49929d03f8137fe4440"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "352f7dfb1298a9e044fecd09d28207e47e3d83baea07701c46db530912a26197"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73585c84fdc083e751d9bec8a72992b591a814fd34cb075dbe88f0656f30fdec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6113e8950f5b958465c945859fd52467b8d82d63e2d4735886dfcee05746ef3a"
   end
 
   depends_on :macos
 
   uses_from_macos "swift" => :build, since: :sonoma # swift 6.0+
+
+  # `test do` block looks up the license of a GitHub repository
+  allow_network_access! :test
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
   def install
     system "swift", "build", *std_swift_args

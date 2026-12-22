@@ -1,34 +1,29 @@
 class Wasmedge < Formula
   desc "Lightweight, high-performance, and extensible WebAssembly runtime"
   homepage "https://WasmEdge.org/"
-  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.17.1/WasmEdge-0.17.1-src.tar.gz"
-  sha256 "c8881a8c43407fc424ccd8586594a79068305b31c76aad0025efea9339be18e0"
+  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.19.0/WasmEdge-0.19.0-src.tar.gz"
+  sha256 "df6ba6556abe7bd7290ea9e4e9c581bfd3908a125b74ce19a9a561eb1e1e5e2c"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/WasmEdge/WasmEdge.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "08a15d84119eb87825abb2cd5ccbed0765fd766444bfda266066a5d66fc00e04"
-    sha256 cellar: :any, arm64_sequoia: "4805b96d3cc962277a7f87f9bb8c22009df4a2eedbd8869a16dd6f2d9229cab9"
-    sha256 cellar: :any, arm64_sonoma:  "066d710be5450fb820f186aff4c6b893abf8e0bdb67d0ae5232af900f6943625"
-    sha256 cellar: :any, sonoma:        "8cbace2766fe8682361d1486449e27d21ddb42e6f5aea441ec338c011526323c"
-    sha256 cellar: :any, arm64_linux:   "e62328ea1a1cb84202a5125a618c00f28489c26c4ba64543d20e2c990d4be538"
-    sha256 cellar: :any, x86_64_linux:  "e68050c525b9db68df52cc9deb393f1f8e47c785ec4b727471f4e920b104dbce"
+    manifest_sha256 "6751775f513f17185681eee8bbf68489b21de92552fbb452e625c4af50c18ca5"
+    sha256 cellar: :any, arm64_golden_gate: "9fbdb5f1bde05ad3e2ddf7319e22309b457fac89e5453728a0c9d82ff9487714"
+    sha256 cellar: :any, arm64_tahoe:       "5cf6ff8fd6c070434653fd447fd58d4e17f705f13920870138b9136ed47bbef8"
+    sha256 cellar: :any, arm64_sequoia:     "9f319a6965c657021475a84218de7fbbfc9b2a5645c149cc400de653d7f931ec"
+    sha256 cellar: :any, arm64_linux:       "37d1c7124e5a78db87c411bf1df135fe399595ea01948902fc195df8f71fbb98"
+    sha256 cellar: :any, x86_64_linux:      "01540a53fadfb0cc10ad9880eb7d574db8f04ff7ce7ea917d908fa6520ce82de"
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
   depends_on "fmt"
   depends_on "lld"
   depends_on "llvm"
   depends_on "spdlog"
+  depends_on "tree-sitter"
 
-  # fmt 12.2 dropped operator~ on uint128_fallback; upstream fix not in 0.17.1.
-  patch do
-    url "https://github.com/WasmEdge/WasmEdge/commit/41a01b6b4f40defbac0dd551663c542cdcf9ae76.patch?full_index=1"
-    sha256 "55657c3a628a406b655ba224019f0121f2489140dca128c3f8c623c019de84b1"
-    type :backport
-    resolves "https://github.com/WasmEdge/WasmEdge/pull/4936"
-  end
+  deny_network_access!
 
   def install
     # Use CMAKE_BUILD_WITH_INSTALL_RPATH to keep versioned LLVM in RPATH on Linux
@@ -44,6 +39,6 @@ class Wasmedge < Formula
     wasm = ["0061736d0100000001070160027f7f017f030201000707010373756d00000a09010700200020016a0b"].pack("H*")
     (testpath/"sum.wasm").write(wasm)
     assert_equal "3\n",
-      shell_output("#{bin}/wasmedge --reactor #{testpath/"sum.wasm"} sum 1 2")
+      shell_output("#{bin}/wasmedge --reactor #{testpath}/sum.wasm sum 1 2")
   end
 end

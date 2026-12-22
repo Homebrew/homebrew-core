@@ -6,14 +6,16 @@ class Btcli < Formula
   url "https://files.pythonhosted.org/packages/58/5f/fd9ede99e419ec618d5b6e6136b62a94840bd45be3af8bb0ded5f45cfbb4/bittensor_cli-9.23.2.tar.gz"
   sha256 "0770e70cd756328093f32556561faa548a8ea357ddc5726918b9422068d2a25d"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "cd66ced85caa927fc232ba3a42fd3207823b194a89d7cc467941b41e8c242040"
-    sha256 cellar: :any, arm64_sequoia: "27f15b2b825b3b2fa9439421752904b283d6ce1bb7c77bf300a5f3706a3740e9"
-    sha256 cellar: :any, arm64_sonoma:  "e36967d257272c1354b845eaf51254cc924a679c960101086ecf4a10cb1d9de9"
-    sha256 cellar: :any, sonoma:        "610ad3d89f8c20fcd311ac6a602d34ab3001f4061d8b82d148d965dbbde01b35"
-    sha256 cellar: :any, arm64_linux:   "2103af4d0efd7fef4a1eabf429a2018a683d840eaa0db906516ef5dda07769e6"
-    sha256 cellar: :any, x86_64_linux:  "ce5a5e1273092385254bbdd077740282045952647236287c01676028af77d6e8"
+    rebuild 1
+    manifest_sha256 "d3a7b6c3eb33f10d9c5dd9e4157fe13b7e6848f8c0295deb72d390b3356008d4"
+    sha256 cellar: :any, arm64_golden_gate: "618772884f53325079c11c9a705059ceaaf630dbc3ba4486c2e38bb8428cf4eb"
+    sha256 cellar: :any, arm64_tahoe:       "a20f9df2cfb19458f8199d0ccbfd238c7cc7a83d8a8dc2d217310702c10acee1"
+    sha256 cellar: :any, arm64_sequoia:     "747d7d2b2ed643867ad7eeb461f303dd2d566e444c8092b5d9e26abb2ea9cd61"
+    sha256 cellar: :any, arm64_linux:       "77b08d812aaf25dc9779395cf567b4e2598463da6fccc4c9c5c7c59f2623b938"
+    sha256 cellar: :any, x86_64_linux:      "259b3d9958214a28ebfe47bbe106be8f81bbfae6c47f0c29a6547ef3d69a4e8d"
   end
 
   deprecate! date: "2026-07-19", because: :repo_removed, replacement_formula: "bittensor"
@@ -24,8 +26,8 @@ class Btcli < Formula
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "numpy"
-  depends_on "openssl@3"
-  depends_on "python@3.14"
+  depends_on "openssl@4"
+  depends_on "python@3.15"
   depends_on "xxhash"
 
   conflicts_with "bittensor", "btpd", because: "both install `btcli` binaries"
@@ -70,11 +72,24 @@ class Btcli < Formula
   resource "bittensor-drand" do
     url "https://files.pythonhosted.org/packages/70/c8/f1fdee0f0f5088585d6804a0099554f66834fd6d7347b921a0fedfc18e73/bittensor_drand-2.0.0.tar.gz"
     sha256 "517cd8cabb4634a980e26aaf85ac0a8481f62fefadc0499ddbadb6467ae030c7"
+
+    # Bump PyO3 dependency to support Python 3.15
+    patch do
+      url "https://github.com/RaoFoundation/bittensor-drand/commit/e206a2aae1c79fd56d24e54630324484b4faec6b.patch?full_index=1"
+      sha256 "744ab6282f1754e909ff30847c37bf113ac7e50bc0eed8e8d6dccfbfd300bfd8"
+      type :backport
+    end
   end
 
   resource "bittensor-wallet" do
-    url "https://files.pythonhosted.org/packages/a0/30/7eb06cfd5d901d2cd3760a8b85d66c7b84f96f03d6d0402b306fdf8b6a2d/bittensor_wallet-4.1.0.tar.gz"
-    sha256 "f0f34641a4b9110def9e35fe22498195fcb31d143dc4f76dd9022db374ccd484"
+    url "https://files.pythonhosted.org/packages/78/65/acb38687b638c1511ac7795a8dff6dc986865e9050a0146f5f02f4cdf2cc/bittensor_wallet-4.1.1.tar.gz"
+    sha256 "074df6eaa417e105039df72189cd68127f76fdcf8361f93a88e9f988ca8010d7"
+
+    # Bump PyO3 dependency to support Python 3.15
+    patch do
+      file "Patches/btcli/bittensor-wallet-deps.diff"
+      type :unofficial
+    end
   end
 
   resource "cyscale" do
@@ -202,17 +217,22 @@ class Btcli < Formula
     sha256 "9ac374123c6fd7abf64d1fec93962b0bd4ee2c19751755a762a72dd96c0378f8"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
-    ENV.O0
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     ENV["XXHASH_LINK_SO"] = "1"
-    virtualenv_install_with_resources
+    without = "async-substrate-interface"
+    venv = virtualenv_install_with_resources(without:)
+    resource("async-substrate-interface").stage do
+      inreplace "pyproject.toml", 'requires-python = ">=3.10,<3.15"', 'requires-python = ">=3.10,<3.16"'
+      venv.pip_install Pathname.pwd
+    end
 
     generate_completions_from_executable(bin/"btcli", shell_parameter_format: :typer)
   end
 
   test do
-    require "json"
     wallet_path = testpath/"btcli-brew-test"
     test_wallet_name = "brew-test"
     ss58_address = "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"

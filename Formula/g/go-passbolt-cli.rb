@@ -1,20 +1,27 @@
 class GoPassboltCli < Formula
   desc "CLI for passbolt"
   homepage "https://www.passbolt.com/"
-  url "https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.2.tar.gz"
-  sha256 "a1956f16f207ee63fa6f6373ec93c9e3e4f9fc406af6424ac3ddd6962de11d14"
+  url "https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.4.tar.gz"
+  sha256 "c099e2712b0d8cb16f631076ad4180b9048fc1c6d40717fc2ae4a0a80ab01f3f"
   license "MIT"
   head "https://github.com/passbolt/go-passbolt-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9672c3e8ed85c6aacfddd23df747a5adb33afc94a2df63a50dc01c89e261dc0a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9672c3e8ed85c6aacfddd23df747a5adb33afc94a2df63a50dc01c89e261dc0a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9672c3e8ed85c6aacfddd23df747a5adb33afc94a2df63a50dc01c89e261dc0a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b17aee4c4c92cc4982dc4e107342bc68f5ecb5cd6a865a6b826dc530a8db9e3d"
-    sha256 cellar: :any,                 x86_64_linux:  "50d3740c4ab7e97cabb8ef66bf9983070d4cbfa38eea6fdf82e8f424e0dfef6b"
+    manifest_sha256 "0ad018fc4e0edf83faff6aac77a510640ae5906b02ede8ce9878d538fcbd0088"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "45b18c2330f35ba08e582104fcc9b0da3128b878c5577755585ded90ea8699e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "45b18c2330f35ba08e582104fcc9b0da3128b878c5577755585ded90ea8699e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45b18c2330f35ba08e582104fcc9b0da3128b878c5577755585ded90ea8699e4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a28ed611e0b25b84ff151bdd1439f3811a4e43119dbedc357e871072354c112"
+    sha256 cellar: :any,                 x86_64_linux:      "d78568906ec461de437a1cfa4fec2efb8035a5d2b3ec911ca73c499a2ac75755"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"

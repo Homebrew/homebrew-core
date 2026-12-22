@@ -6,18 +6,20 @@ class Vc4asm < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "212c820e20fe7369665a9193ac74df93754800cd6b538a8a1b76957310a844ac"
-    sha256 cellar: :any,                 arm64_sequoia:  "c66f2ce86c71a5c824c8e0f19edd39b714ae56d6f3ebdfc287fa7549e66a8f2d"
-    sha256 cellar: :any,                 arm64_sonoma:   "8292e0e5586e00d1e0c74c5b411ac925547a0b46dbdbd3ca54b7ffc95eed2248"
-    sha256 cellar: :any,                 arm64_ventura:  "49337c5ba68c5868f9804568af0ab0fc29223eee04b6f50154fa30ef49fb23f1"
-    sha256 cellar: :any,                 arm64_monterey: "af417dc649bc49003da98b9756e05da700076907cc4963818b839b817f721bc5"
-    sha256 cellar: :any,                 arm64_big_sur:  "64082d8d1fd7f2a360f9ffdd29a9fbde0a24b600f38806bc4556e4ea9b5175bc"
-    sha256 cellar: :any,                 sonoma:         "87bd89c5992b3b7fdbd6d87bcc9fe0a96958dddbb4cad8ee1210d19d84b32c49"
-    sha256 cellar: :any,                 ventura:        "3962b9835cebd3238c331effab584026a12adfec4be373c174e7f7575a9e8ff7"
-    sha256 cellar: :any,                 monterey:       "1a80a7ddd01b91da357ecae8507af244f0dde770275e36ee523b0da7c0f489f4"
-    sha256 cellar: :any,                 big_sur:        "1eefbd03ec375b8021eb783af2fdf5e343c5548201eddbb29e6cf9b6db47e80c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "f6fa60166e7cf2540a0a7f87c2b179b3b0bb2df5e9c9a764cf883c5b03baab18"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "7c0fe82118a412102288a10b2470baa741000c5448d6a1fa719fd8974daf73eb"
+    manifest_sha256 "e5e30ed9220809a63fd31436733da8e9559b2e895cfd2748db0ddf2efa3172ef"
+    sha256 cellar: :any,                 arm64_golden_gate: "9732a12f5c685dbec6e26c5808d92d10963706229719687824795f8663ee5654"
+    sha256 cellar: :any,                 arm64_tahoe:       "212c820e20fe7369665a9193ac74df93754800cd6b538a8a1b76957310a844ac"
+    sha256 cellar: :any,                 arm64_sequoia:     "c66f2ce86c71a5c824c8e0f19edd39b714ae56d6f3ebdfc287fa7549e66a8f2d"
+    sha256 cellar: :any,                 arm64_sonoma:      "8292e0e5586e00d1e0c74c5b411ac925547a0b46dbdbd3ca54b7ffc95eed2248"
+    sha256 cellar: :any,                 arm64_ventura:     "49337c5ba68c5868f9804568af0ab0fc29223eee04b6f50154fa30ef49fb23f1"
+    sha256 cellar: :any,                 arm64_monterey:    "af417dc649bc49003da98b9756e05da700076907cc4963818b839b817f721bc5"
+    sha256 cellar: :any,                 arm64_big_sur:     "64082d8d1fd7f2a360f9ffdd29a9fbde0a24b600f38806bc4556e4ea9b5175bc"
+    sha256 cellar: :any,                 sonoma:            "87bd89c5992b3b7fdbd6d87bcc9fe0a96958dddbb4cad8ee1210d19d84b32c49"
+    sha256 cellar: :any,                 ventura:           "3962b9835cebd3238c331effab584026a12adfec4be373c174e7f7575a9e8ff7"
+    sha256 cellar: :any,                 monterey:          "1a80a7ddd01b91da357ecae8507af244f0dde770275e36ee523b0da7c0f489f4"
+    sha256 cellar: :any,                 big_sur:           "1eefbd03ec375b8021eb783af2fdf5e343c5548201eddbb29e6cf9b6db47e80c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6fa60166e7cf2540a0a7f87c2b179b3b0bb2df5e9c9a764cf883c5b03baab18"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7c0fe82118a412102288a10b2470baa741000c5448d6a1fa719fd8974daf73eb"
   end
 
   depends_on "cmake" => :build
@@ -29,6 +31,8 @@ class Vc4asm < Formula
     type :backport
     resolves "https://github.com/maazl/vc4asm/pull/28"
   end
+
+  deny_network_access!
 
   def install
     # Upstream create a "CMakeCache.txt" directory in their tarball

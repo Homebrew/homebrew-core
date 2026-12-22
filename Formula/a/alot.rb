@@ -7,16 +7,16 @@ class Alot < Formula
       tag:      "v0.12",
       revision: "40a190f4c5f18c1283fdb3186393c4a778f865a5"
   license "GPL-3.0-only"
-  revision 2
-  head "https://github.com/pazz/alot.git", branch: "master"
+  revision 4
+  head "https://github.com/pazz/alot.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4c0dfbfe3647e134f91767e72b908a3e1b24ab994c91d10c53dc8b36087792d6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e01192444286d89e9341ca9782cb36d9ae3bd0a6fb8cf6ff4fbc5f134a6f063a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1acb758067096184a9b2ce4a5b022f920201ce72aedbb76549dea947026a3553"
-    sha256 cellar: :any_skip_relocation, sonoma:        "3d994fa5d8eb76029ca9c537e16b55a54a2981b0ac6b4b963de9a3056891a0f2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6fa30cc144494600df5d1c416d84151fced2eb6924a733bc567388c0bd8c1316"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "368c652bd63705c5c9a1644524c00e476a826a22870d56119c70efe4b3b3b5b2"
+    manifest_sha256 "82833031820247cde38ef51a8af14cf419961953f6581fbdfbed800d6740b8bf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "950e7bfd59a2336e80c88938d6391e907d36ada6fa70ba277fdab4115bfd16df"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2d4c3b50d87bd8a1cb07d597b7233105aae73e071487a7efa5a0cd51e192a1b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5eca46b580869353b7ad41f997021ad23c87e182a59a5ba5805d931555eaaa1d"
+    sha256 cellar: :any,                 arm64_linux:       "4f36986f60984088fce65e7c61be2f4419fc55059279d5f4118ed46854ad5bc9"
+    sha256 cellar: :any,                 x86_64_linux:      "b23d4a9fd081d19667aaabca7f3b6b5881ee0268428f2128e176e2db44de3c2a"
   end
 
   depends_on "sphinx-doc" => :build
@@ -24,7 +24,7 @@ class Alot < Formula
   depends_on "gpgmepy" => :no_linkage
   depends_on "libmagic" => :no_linkage
   depends_on "notmuch"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   # Dependencies include non-PyPI packages so cannot use Homebrew's default resolver
   pypi_packages package_name:   "",
@@ -56,8 +56,8 @@ class Alot < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/82/77/7b3966d0b9d1d31a36ddf1746926a11dface89a83409bf1483f0237aa758/idna-3.15.tar.gz"
-    sha256 "ca962446ea538f7092a95e057da437618e886f4d349216d2b1e294abfdb65fdc"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "incremental" do
@@ -66,8 +66,8 @@ class Alot < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/d7/f1/e7a6dd94a8d4a5626c03e4e99c87f241ba9e350cd9e6d75123f992427270/packaging-26.2.tar.gz"
-    sha256 "ff452ff5a3e828ce110190feff1178bb1f2ea2281fa2075aadb987c2fb221661"
+    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
+    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
   end
 
   resource "python-magic" do
@@ -81,18 +81,18 @@ class Alot < Formula
   end
 
   resource "twisted" do
-    url "https://files.pythonhosted.org/packages/db/97/6e9beb1e78247ae6dc34114f27d538cf2cb183c4afcd3609dfdf2b0439c8/twisted-26.4.0.tar.gz"
-    sha256 "dbfd0fe1ee409d0243fdd7a6a6ff14f4948cec1fd78e0376291f805e1501fae9"
+    url "https://files.pythonhosted.org/packages/fe/31/a5f99ae7f1550914b0702b8f78118d95a79da20525d26fbc1b2ab42bc8ae/twisted-26.10.0.tar.gz"
+    sha256 "5f0355403e507fc23ceea85e9dbb4bc59335aabde41dd324e8b8cea180dd38de"
   end
 
   resource "typing-extensions" do
-    url "https://files.pythonhosted.org/packages/72/94/1a15dd82efb362ac84269196e94cf00f187f7ed21c242792a923cdb1c61f/typing_extensions-4.15.0.tar.gz"
-    sha256 "0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466"
+    url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
+    sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
 
   resource "urwid" do
-    url "https://files.pythonhosted.org/packages/1c/09/afbd44c7c57b1124d94ffe6321154798b816bd09c00e0aaabb701583a1c8/urwid-4.0.0.tar.gz"
-    sha256 "58ddc5c65eb3109b69e2e95469553f9f86070645cc1b553d6ee3fe8dbac2e0ba"
+    url "https://files.pythonhosted.org/packages/ee/16/8d5b79d05dc960ec6527bb58c773b1bfe68ac90c8ee551771765e87a3971/urwid-5.0.1.tar.gz"
+    sha256 "338d6a0f8e7c58c205dd823b9c777b0f7a290c7ea661fcf81b12c42e4072ca24"
   end
 
   resource "urwidtrees" do
@@ -101,28 +101,37 @@ class Alot < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/2c/ee/afaf0f85a9a18fe47a67f1e4422ed6cf1fe642f0ae0a2f81166231303c52/wcwidth-0.7.0.tar.gz"
-    sha256 "90e3a7ea092341c44b99562e75d09e4d5160fe7a3974c6fb842a101a95e7eed0"
+    url "https://files.pythonhosted.org/packages/ea/01/e5ac23733628a6bbb91913a765fcf55ee8070d8d991bc88fdaaf805052c7/wcwidth-0.9.4.tar.gz"
+    sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
   end
 
   resource "zope-interface" do
-    url "https://files.pythonhosted.org/packages/9f/65/34a6e6e4dfa260c4c55ee02bb2fc53625e126ff0181485286cf0c9d453d6/zope_interface-8.4.tar.gz"
-    sha256 "9dbee7925a23aa6349738892c911019d4095a96cff487b743482073ecbc174a8"
+    url "https://files.pythonhosted.org/packages/de/ff/a1f0021a26033da0df223fd05a7455d6d2881b67daf2c6dc897b4fe0a427/zope_interface-8.7.tar.gz"
+    sha256 "0b47b62e8d0d99b24bcdd32f4f2120425e5019c3bee2ad69a0e1d75737487a96"
   end
 
-  # Check for any changes needed in `extra_packages`
-  def check_pypi_extra_packages
-    pypi_deps = File.read("pyproject.toml")[/^dependencies\s*=\s*\[\s*"([^\]]*)"\s*,?\s*\]/, 1]
-    odie "Failed to parse PyPI dependencies from pyproject.toml!" if pypi_deps.nil?
-
-    pypi_deps = pypi_deps.split(/"\s*,\s*"/).map { |pypi_dep| pypi_dep[/^([a-z0-9._-]+)/i, 1] }
-    pypi_deps -= %w[gpg notmuch2]
-    pypi_deps.sort!
-    odie "Parsed extra_packages: #{pypi_deps.inspect}" if pypi_packages_info.extra_packages != pypi_deps
+  # Python 3.15 removed `glob.glob1`
+  patch do
+    url "https://github.com/pazz/alot/commit/1632613bf03a20d0d81b6e1cb0e5b8fc96e6c16e.patch?full_index=1"
+    sha256 "4f4826967eaae447aca7fae399fcc4e89af37f14bc8bf5a89aeba752471d743e"
+    type :backport
+    resolves "https://github.com/pazz/alot/pull/1713"
   end
+
+  allow_network_access! :build
 
   def install
-    check_pypi_extra_packages if build.stable?
+    # Check for any changes needed in `extra_packages`
+    if build.stable?
+      pypi_deps = File.read("pyproject.toml")[/^dependencies\s*=\s*\[\s*"([^\]]*)"\s*,?\s*\]/, 1]
+      odie "Failed to parse PyPI dependencies from pyproject.toml!" if pypi_deps.nil?
+
+      pypi_deps = pypi_deps.split(/"\s*,\s*"/).map { |pypi_dep| pypi_dep[/^([a-z0-9._-]+)/i, 1] }
+      pypi_deps -= %w[gpg notmuch2]
+      pypi_deps.sort!
+      odie "Parsed extra_packages: #{pypi_deps.inspect}" if pypi_packages_info.extra_packages != pypi_deps
+    end
+
     venv = virtualenv_install_with_resources
 
     pkgshare.install Pathname("extra").children - [Pathname("extra/completion")]
@@ -145,7 +154,7 @@ class Alot < Formula
       path=#{testpath}/Mail
     EOS
     (testpath/"Mail").mkpath
-    system Formula["notmuch"].bin/"notmuch", "new"
+    system formula_opt_bin("notmuch")/"notmuch", "new"
 
     require "pty"
     PTY.spawn(bin/"alot", "--logfile", testpath/"out.log") do |_r, _w, pid|

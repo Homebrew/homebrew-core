@@ -1,22 +1,28 @@
 class Garble < Formula
   desc "Obfuscate Go builds"
   homepage "https://github.com/burrowers/garble"
-  url "https://github.com/burrowers/garble/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "feab001d7e9ff4ce66011ebd70791de93eb1554d34d3ea44c33d102a25c1be0a"
+  url "https://github.com/burrowers/garble/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "56ca8f1c354eb1043c18099726c7ab7b685751d5f020434561b1676308ea9754"
   license "BSD-3-Clause"
-  revision 3
+  revision 4
   head "https://github.com/burrowers/garble.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "290227241a741481fed7e63c4ccac9abe19863fb6309330c8bd31010d38f17ba"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "290227241a741481fed7e63c4ccac9abe19863fb6309330c8bd31010d38f17ba"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "290227241a741481fed7e63c4ccac9abe19863fb6309330c8bd31010d38f17ba"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cfcb885c94cfb38785c1e5ea932021f454ab97dfc10f959af6586b5126fdf1bd"
-    sha256 cellar: :any,                 x86_64_linux:  "3856487659a02f1d90d0f6ad467d5bde8b2f253ff21454faca452602ed421179"
+    manifest_sha256 "02c12b0230d0910a44c1ababa7e0d7f5c132b0581599e55f5e3344e9731cf430"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d6dcadda3af73e8f41cc187267fb24e9a317a7adf047f04576fcb647898744f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d6dcadda3af73e8f41cc187267fb24e9a317a7adf047f04576fcb647898744f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d6dcadda3af73e8f41cc187267fb24e9a317a7adf047f04576fcb647898744f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b6199ed6623a8f2dd1af800581970a2df61b760f2a2d69e18f6941e5bbd3a32"
+    sha256 cellar: :any,                 x86_64_linux:      "e5f6dc61be1e6d53a9bf98cfc8caf8a1d223c55b0d191fc335d9b2dce288e47b"
   end
 
-  # TODO: unpin go@1.26 when garble supports go 1.27
-  depends_on "go@1.26" => [:build, :test]
+  depends_on "go" => [:build, :test]
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
@@ -32,9 +38,6 @@ class Garble < Formula
           fmt.Println("Hello World")
       }
     GO
-
-    # TODO: remove when unpinning go 1.26
-    ENV.prepend_path "PATH", formula_opt_libexec("go@1.26")/"bin" # for keg_only go 1.26 binary
 
     # `garble` breaks our git shim by clearing the environment.
     # Remove once git is no longer needed. See caveats:

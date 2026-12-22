@@ -1,16 +1,19 @@
 class Nifi < Formula
   desc "Easy to use, powerful, and reliable system to process and distribute data"
   homepage "https://nifi.apache.org"
-  url "https://www.apache.org/dyn/closer.lua?path=/nifi/2.11.0/nifi-2.11.0-bin.zip"
-  mirror "https://archive.apache.org/dist/nifi/2.11.0/nifi-2.11.0-bin.zip"
-  sha256 "e549acad7e320416b12cb3a902884d0d5458cecd602d1ffd3f26d79081d7f512"
+  url "https://www.apache.org/dyn/closer.lua?path=/nifi/2.13.0/nifi-2.13.0-bin.zip"
+  mirror "https://archive.apache.org/dist/nifi/2.13.0/nifi-2.13.0-bin.zip"
+  sha256 "9e08620e8a329148448da1f3ab5020b4684478797cac059cb44f42bc5c2e700d"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "23e34f45bbbcdd545484a9db7ab4defbecb17d1b7b864b18fb9c66926612c954"
+    manifest_sha256 "9de28b8de690fa2852f9bc49583aff697f333fbec3f084ed8b8ffac58ca891e9"
+    sha256 cellar: :any_skip_relocation, all: "efe0c047f4f66390ca8dcb65bb75ac5c3addceb6b1a78ab8c868a623e0f2bc00"
   end
 
   depends_on "openjdk@21"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]

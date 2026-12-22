@@ -1,8 +1,8 @@
 class Calc < Formula
   desc "Arbitrary precision calculator"
   homepage "http://www.isthe.com/chongo/tech/comp/calc/"
-  url "https://github.com/lcn2/calc/archive/refs/tags/v2.17.0.0.tar.gz"
-  sha256 "aeea09ed7c5b5a7c1913e4eff5bc49cd4bad0b987da8b259792293416b986525"
+  url "https://github.com/lcn2/calc/archive/refs/tags/v2.17.0.2.tar.gz"
+  sha256 "12471c2c23ae6b8a010be7472ef58e877a94022bd2e8c172cb60bede98b6417f"
   license "LGPL-2.1-or-later"
   head "https://github.com/lcn2/calc.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Calc < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "8c3e00cad2b6248ba7ef6979b6cb14936029c7f1433eba2edb401113c217596c"
-    sha256 arm64_sequoia: "6c2015c6e285c4f78bb011c5dd0ff257eeebdb74b05e037475c7f0ec7ef0902b"
-    sha256 arm64_sonoma:  "53465dff12e74fb188d96c7d3cd975b57a8569c551eccc1843b804a5ef73ba03"
-    sha256 sonoma:        "6b452caa0141901021e0e5d3937019dbbb7584490f5d4efca98c050d7f92c95d"
-    sha256 arm64_linux:   "5b0f5a4d0f5b89d83ef5725126673529869bb472d58b60f1b1bd46224b04c8f2"
-    sha256 x86_64_linux:  "8a7b0de4ae90f6cb33a6b2dbec0bce240219a9832bbe8a0678af92c1fc7374ff"
+    manifest_sha256 "97b50996e251b4c9fd4fbd0c95b1991bd8f3d6a1de377ca424e4af8453b2733c"
+    sha256 arm64_golden_gate: "0edf5361bf3a7a3e59c5cf28cb131be9d56404567909df0ac5d8ba6f1a30db74"
+    sha256 arm64_tahoe:       "2b97b124467e1165ac167933d6c4c8da8ba8bb41affba09d02ecd7cbabe0030a"
+    sha256 arm64_sequoia:     "3dc9dfbf237fd68855b2f611bf671054fbdd38fb78b9d357ecc5792c4d0f8ee8"
+    sha256 arm64_linux:       "045ffa26795a0462d71f3538e3caa7285f4709b2f69bd75a189c3aa04141697d"
+    sha256 x86_64_linux:      "7f75a8453e4f35233aefc1d1541a584fe8baa5741229c9eff9bc860176bbc623"
   end
 
   depends_on "readline"
@@ -25,6 +25,8 @@ class Calc < Formula
   on_linux do
     depends_on "util-linux" # for `col`
   end
+
+  deny_network_access!
 
   def install
     ENV.deparallelize

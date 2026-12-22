@@ -4,13 +4,17 @@ class Cli11 < Formula
   url "https://github.com/CLIUtils/CLI11/archive/refs/tags/v2.7.2.tar.gz"
   sha256 "46eef3101da70852ec7af026e09d485ccee81813331c8c6052d39344443b83da"
   license "BSD-3-Clause"
+  compatibility_version 1
   head "https://github.com/CLIUtils/CLI11.git", branch: "main"
 
   bottle do
+    manifest_sha256 "194d7318ff2feb7c17612a8f7a491564a8ab1dc8197c4156c0c53a22a4d37cc2"
     sha256 cellar: :any_skip_relocation, all: "3bf8de501264890b36e7c4a4704ecc97d96fdeddee61662ce60a58143b7e5e68"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[

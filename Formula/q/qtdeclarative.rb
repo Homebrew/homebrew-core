@@ -1,17 +1,16 @@
 class Qtdeclarative < Formula
   desc "QML, Qt Quick and several related modules"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtdeclarative-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtdeclarative-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtdeclarative-everywhere-src-6.11.2.tar.xz"
-  sha256 "215b7b70517e380123eabc6b92243f3c47b6f016a91d126057dbe53551c6b430"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtdeclarative-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtdeclarative-everywhere-src-6.12.1.tar.xz"
+  sha256 "91853e52d7ba958bfd85ea46b5efcf4a3b28b02e7bcd0e7c97a7b797ed6d1ecc"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # qml
     "BSD-2-Clause", # masm
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtdeclarative.git", branch: "dev"
 
   livecheck do
@@ -19,11 +18,12 @@ class Qtdeclarative < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5bb514e40e1bf72352604ac4cfbacb532b37c0ba6ab84e405b99a385d1eb4c27"
-    sha256 cellar: :any, arm64_sequoia: "1fe4b9a56a769fafe8baa95d9ad022c68594fcc2f1026d5c7ee079c319d3c35c"
-    sha256 cellar: :any, arm64_sonoma:  "80e410e4dfa3423a1b8f4cebb191d5195738bdf79e4478f1b342d0257230f49f"
-    sha256 cellar: :any, arm64_linux:   "8dc3a256247d767407b7e9dcd187d357862e3f55d714f3413bfdf3a4b3267f4f"
-    sha256 cellar: :any, x86_64_linux:  "24690731582b68d8000f06fef3573b38e91198f42aeb00277791758bb53310fc"
+    manifest_sha256 "e163c852857860ac8b2ff58e6cd289544a4380db542e48a1df0e6b7cd4647565"
+    sha256 cellar: :any, arm64_golden_gate: "8df460a01b69d405d229906d30bec083f924eb37211f4357279efdba44e925a6"
+    sha256 cellar: :any, arm64_tahoe:       "2df10b1cb377b1fb5104b9ef37dad32d3021623f8cd573f8937e6da346a42203"
+    sha256 cellar: :any, arm64_sequoia:     "614d24e8c9cf52b6be2d1ca0a4755f386125810e6a64c41a337e018a7010fafb"
+    sha256 cellar: :any, arm64_linux:       "ecde657c400f0d723e801ecc57797fa4397ebf8d4ebba4031655ae332fdc41ba"
+    sha256 cellar: :any, x86_64_linux:      "e055b9bf89335432234519c3a1ef62ddd622ebec67d3a3670ba36b600f590645"
   end
 
   depends_on "cmake" => :build
@@ -38,6 +38,8 @@ class Qtdeclarative < Formula
   uses_from_macos "python" => :build
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]

@@ -2,23 +2,30 @@ class Filebeat < Formula
   desc "File harvester to ship log files to Elasticsearch or Logstash"
   homepage "https://www.elastic.co/products/beats/filebeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.3",
-      revision: "05460763bc6067b3a4708bc80219092eba134988"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   # Outside of the "x-pack" folder, source code in a given file is licensed
   # under the Apache License Version 2.0
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "831ff5ae81953b8195149f414c1bab349593bd888e1f4358b3bcf00c4fbac76e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "22792609df6cbb91c1187f783366056d9aac67658c54c5062eca12c8c867617c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "61d1571e78261f76fe1d99e3f6f177454a8e585a6713683b9101b319537b4f1d"
-    sha256 cellar: :any,                 arm64_linux:   "87f21f45915dd3bf76f1f0a298bdaafbc2c0df1ae9bb0644e5380d27b078d74d"
-    sha256 cellar: :any,                 x86_64_linux:  "027611b59f067898c97c1cdcaea3be7bf6115519719651063e939b21b5bf2335"
+    manifest_sha256 "0f541ae4ebe207d9a4754e9c81be8b7b375469d1e9b581cfcbcca25ee1865cce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f7ed63d13273f45e8dc064c09ff7fc3d6fe4f1a3179183db39182240542a946c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d1996a70ea2cf99712f1d285e2bfe57aa4cc45dd2f11434a28d4ccf48511c24"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c20afda8d119171ff1c9f356c29b6e957b57deab2201c76f0003d09a48b4fefb"
+    sha256 cellar: :any,                 arm64_linux:       "a4bcf8d3cf96dc7df4c85aa2f26505e309135bf8d33f49493af21106614d2576"
+    sha256 cellar: :any,                 x86_64_linux:      "31402afde6beccf08077db36784c68892a2a842848e4feb18e1dbb62d02db6e2"
   end
 
   depends_on "go" => :build
   depends_on "mage" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
@@ -82,20 +89,17 @@ class Filebeat < Formula
     (testpath/"log").mkpath
     (testpath/"data").mkpath
 
-    pid = spawn bin/"filebeat", "-c", testpath/"filebeat.yml",
-                                "--path.config", testpath/"filebeat",
-                                "--path.home=#{testpath}",
-                                "--path.logs", testpath/"log",
-                                "--path.data", testpath
+    with_test_process(bin/"filebeat", "-c", testpath/"filebeat.yml",
+                      "--path.config", testpath/"filebeat",
+                      "--path.home=#{testpath}",
+                      "--path.logs", testpath/"log",
+                      "--path.data", testpath) do
+      sleep 1
+      log_file.append_lines "foo bar baz"
+      sleep 5
 
-    sleep 1
-    log_file.append_lines "foo bar baz"
-    sleep 5
-
-    assert_path_exists testpath/"meta.json"
-    assert_path_exists testpath/"registry/filebeat"
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      assert_path_exists testpath/"meta.json"
+      assert_path_exists testpath/"registry/filebeat"
+    end
   end
 end

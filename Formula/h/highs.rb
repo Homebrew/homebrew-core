@@ -1,10 +1,10 @@
 class Highs < Formula
   desc "Linear optimization software"
   homepage "https://www.maths.ed.ac.uk/hall/HiGHS/"
-  url "https://github.com/ERGO-Code/HiGHS/releases/download/v1.15.1/source-archive.tar.gz"
-  sha256 "30132da2b21899c62f07c4d6566325a3b869a7da4ce61d8b25f833b38e1562b1"
+  url "https://github.com/ERGO-Code/HiGHS/releases/download/v1.16.1/source-archive.tar.gz"
+  sha256 "af0596e5f0839b3bb183fa55c7bf21c7cee5bcc2ae054d17a593c3ee2c838609"
   license "MIT"
-  compatibility_version 4
+  compatibility_version 6
 
   # Upstream appears to use GitHub releases to indicate that a version is
   # released (and some tagged versions don't end up as a release), so it's
@@ -15,12 +15,12 @@ class Highs < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d7065ab57341a0f87fc871af14ae92ac4c065fccf93062d1a74683de8d7ae78f"
-    sha256 cellar: :any, arm64_sequoia: "270b098a9d4531bf7231c83229d2a6349b973af0fca85f43a2ad01a2bf3b5586"
-    sha256 cellar: :any, arm64_sonoma:  "0a850956801830bada13e9ddaef57f9e8e83e07b35d426821b1e60e875bb243d"
-    sha256 cellar: :any, sonoma:        "a862c48545dbe8806790523b519b7d4ec62bdd598974e0f0d3591f546856f1f5"
-    sha256 cellar: :any, arm64_linux:   "ec6c40f034ea5c11f80e32ea0a80c7ed95f7ab786933155bb1a67e160fcdf358"
-    sha256 cellar: :any, x86_64_linux:  "0fca654e3d99718bf0308bfe08f5845c9771865af9d0448bf8e730bcae0d2935"
+    manifest_sha256 "e45eb94008746893768855ce03bdf5e8d9344b2cb216fe1d4bbbba5cac5917b6"
+    sha256 cellar: :any, arm64_golden_gate: "b320ad6293347ad5e08788562d808e5c56adb634607d3805441cd5ed8b35e59b"
+    sha256 cellar: :any, arm64_tahoe:       "31257eb53f9ac8f623d94d98d82de4dcf1955360b31fea5c1f350ae2c29618a7"
+    sha256 cellar: :any, arm64_sequoia:     "a0f51b9bfa2c5a40efe14955b4e4f70a3f37f88dba3a7c3190274c8e134e19ea"
+    sha256 cellar: :any, arm64_linux:       "8f076b3245333d3b49f943e89c93aa7375c99f8798a4334a68550911ac58a642"
+    sha256 cellar: :any, x86_64_linux:      "e4f08f574323f3fd7941795488516dc0130ff4b8249d53a35c801977fd582afe"
   end
 
   depends_on "cmake" => :build
@@ -29,6 +29,8 @@ class Highs < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

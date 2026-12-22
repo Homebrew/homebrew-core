@@ -1,21 +1,23 @@
 class FishLsp < Formula
   desc "LSP implementation for the fish shell language"
   homepage "https://www.fish-lsp.dev"
-  url "https://registry.npmjs.org/fish-lsp/-/fish-lsp-1.1.4.tgz"
-  sha256 "d42edf4cb15f09b1e6bd96ddbf9a4954c11b24b504d1118d84bef4df414efa90"
+  url "https://registry.npmjs.org/fish-lsp/-/fish-lsp-1.1.5.tgz"
+  sha256 "2fa71212c2e0eefae779c97a596f760db008a08878758887e37c86513fe83258"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fcbef4048454b6950e049149de392a7fe255299b02f42a6d9836597ad7be4907"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f470b1874386527238b5ed0748d5f7adb1bbb1f32d0e71d355f930bc1c09b749"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3d200592220693ec2fcbfa5fc0e824fe950ac4c62d4a8d4ce6702e8e0fa414fd"
-    sha256 cellar: :any_skip_relocation, sonoma:        "dc8c154948af7b3465829bf3615dba777c1b36efb13d9d36b8c8e7e4d503e8bc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ec93370a9d330ad22a741a82541967ec5dbe792d7849d7629b5baf1330be4c15"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7e9b96d6996eda61eadab4a30c14cc1f8fd9901a5d3565cba8ee9592f575afbd"
+    manifest_sha256 "2f093d57740fa3face8d0749981b9393f42cef51835b9118955a1f5e886825cd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "614c08f5b75b2123c83e3d98bc134f89d328a1755e94cb4a7f8464dd2221f192"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "15a3dc930fb05216ba3a018a0e1d23b99f479583c91bffa4edc5bb8ab50af501"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1fef8d6e569de2184a5a779d0ec699b11950186757e8569eaf007e6592f44468"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "54d885288c48afc29251a85dc2bc4cdbf2060c93ee3c9e71393c6b0b94a749c9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "47f64045c6b6057f6eba0db59239d2ba81d9eea748ea0de11544d72a52dd6891"
   end
 
   depends_on "fish" => [:build, :test]
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

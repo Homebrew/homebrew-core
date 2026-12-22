@@ -4,6 +4,7 @@ class Xmlto < Formula
   url "https://codeberg.org/xmlto/xmlto/archive/0.0.29.tar.gz"
   sha256 "ccf0657f71f874d01a28729e7c08ea468ae705e087a4e12d1dcacb6b54a5d25d"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url "https://codeberg.org/xmlto/xmlto.git"
@@ -12,12 +13,14 @@ class Xmlto < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "093adabbf11aa710fcb01f202d87e16145258e602206c64b5aa2ab1f63f2014f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2411a7fc2154cbd347d2aaa8ab9e176d66fee18b727568baa3b8eeb65f71fd5c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7f324ec83fa2423985776c484451b7b9b099c0432cdaceb8f72932a73cfeced6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7c97020bc7310a85ddba7461e891c63de136637d26ec7cff04dca86ec13d1055"
-    sha256 cellar: :any,                 arm64_linux:   "5bf1c1bb7849861745d92fb18d6c11987b305ca2714b67819922e2ebfe8a5ed9"
-    sha256 cellar: :any,                 x86_64_linux:  "7225b4d8b7bcda34ae55ef034503ee7afe24a72d454a78870854a2bdc9a7ecc2"
+    manifest_sha256 "8e956634d33531eefcfd61c56375ecf523428914ca4a633caaa791b60faf5628"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "949ec7164297f748831a7ab87250d846fb30a105ad8baddce568b6b3ac7bff7b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "093adabbf11aa710fcb01f202d87e16145258e602206c64b5aa2ab1f63f2014f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2411a7fc2154cbd347d2aaa8ab9e176d66fee18b727568baa3b8eeb65f71fd5c"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7f324ec83fa2423985776c484451b7b9b099c0432cdaceb8f72932a73cfeced6"
+    sha256 cellar: :any_skip_relocation, sonoma:            "7c97020bc7310a85ddba7461e891c63de136637d26ec7cff04dca86ec13d1055"
+    sha256 cellar: :any,                 arm64_linux:       "5bf1c1bb7849861745d92fb18d6c11987b305ca2714b67819922e2ebfe8a5ed9"
+    sha256 cellar: :any,                 x86_64_linux:      "7225b4d8b7bcda34ae55ef034503ee7afe24a72d454a78870854a2bdc9a7ecc2"
   end
 
   depends_on "autoconf" => :build
@@ -33,6 +36,8 @@ class Xmlto < Formula
     # does not support longopts in the optstring, so use GNU getopt.
     depends_on "gnu-getopt"
   end
+
+  deny_network_access!
 
   def install
     # GNU getopt is keg-only, so point configure to it

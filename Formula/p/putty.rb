@@ -7,12 +7,14 @@ class Putty < Formula
   head "https://git.tartarus.org/simon/putty.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a4e421f1fa6345d1ac144df17dde9b51ed850ccf2f455f78c425745e18893e24"
-    sha256 cellar: :any, arm64_sequoia: "9827f9974dab6b05e1cd8afc5b54332a91f2b070b5011452c6358631e21fa3bd"
-    sha256 cellar: :any, arm64_sonoma:  "7926b63799e359c16920b4adc709349d7643f0e3c3d8a5b5593272df227646e7"
-    sha256 cellar: :any, sonoma:        "be46bf5d09cb2255f9c31c8bb223cef56c368007c89ada9697d96bb1bac5b767"
-    sha256 cellar: :any, arm64_linux:   "6efe8b3b257063721dfd653918a6f449bf711d859dbc68abc8151847a4a8e5cc"
-    sha256 cellar: :any, x86_64_linux:  "6f2d73f3c6e67b86e2cab8dbc634c6389267f0ea693802af27f5615e701a4e46"
+    manifest_sha256 "6fd2a7ce290f560d924d3628bda99a547502224b1d62e43376d7dd673234325b"
+    sha256 cellar: :any, arm64_golden_gate: "884b067f71a01693f144585ab385120d0d5003ba388db9f93573d54db8af7099"
+    sha256 cellar: :any, arm64_tahoe:       "a4e421f1fa6345d1ac144df17dde9b51ed850ccf2f455f78c425745e18893e24"
+    sha256 cellar: :any, arm64_sequoia:     "9827f9974dab6b05e1cd8afc5b54332a91f2b070b5011452c6358631e21fa3bd"
+    sha256 cellar: :any, arm64_sonoma:      "7926b63799e359c16920b4adc709349d7643f0e3c3d8a5b5593272df227646e7"
+    sha256 cellar: :any, sonoma:            "be46bf5d09cb2255f9c31c8bb223cef56c368007c89ada9697d96bb1bac5b767"
+    sha256 cellar: :any, arm64_linux:       "6efe8b3b257063721dfd653918a6f449bf711d859dbc68abc8151847a4a8e5cc"
+    sha256 cellar: :any, x86_64_linux:      "6f2d73f3c6e67b86e2cab8dbc634c6389267f0ea693802af27f5615e701a4e46"
   end
 
   depends_on "cmake" => :build
@@ -32,7 +34,10 @@ class Putty < Formula
     depends_on "libxrender"
   end
 
+  conflicts_with "plink1", because: "both install a `plink` binary"
   conflicts_with "pssh", because: "both install `pscp` binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DPUTTY_GTK_VERSION=3"]

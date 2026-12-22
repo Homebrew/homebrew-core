@@ -1,7 +1,7 @@
 class GccAT12 < Formula
   desc "GNU compiler collection"
   homepage "https://gcc.gnu.org/"
-  url "https://ftpmirror.gnu.org/gnu/gcc/gcc-12.5.0/gcc-12.5.0.tar.xz"
+  url "https://ftpmirror.gnu.org/gcc/gcc-12.5.0/gcc-12.5.0.tar.xz"
   mirror "https://ftp.gnu.org/gnu/gcc/gcc-12.5.0/gcc-12.5.0.tar.xz"
   sha256 "71cd373d0f04615e66c5b5b14d49c1a4c1a08efa7b30625cd240b11bab4062b3"
   license "GPL-3.0-or-later" => { with: "GCC-exception-3.1" }
@@ -12,13 +12,16 @@ class GccAT12 < Formula
   end
 
   bottle do
-    sha256                               arm64_tahoe:  "d8adb7354a111d55e61c661379749d99cb6d0cbaac40b2552e471071cb38c1a6"
-    sha256                               arm64_sonoma: "ca7a9e949ae62998f413a0068cd3eba834297669f92043da35548766246ef6cf"
-    sha256                               tahoe:        "45b46f68b0f409889443043fdb529e484c858c2a9abfa165d97c6ec118089bfc"
-    sha256                               sequoia:      "93386ba3329d06cb4288e10f7fef54e606103bf940bf5be87dc099119364f22c"
-    sha256                               sonoma:       "60e80d01ab1801326bf3e3919f7c883109daa056a5d52d496707d2ce75280ab7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "2b65fe2eb9ddd411fbaa0eae6d8470aca65d60d956843df26921b3e3619f6c89"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "9c1bcaa7819147a8539e81064d9f34d4cc9746d70e14b0ece9a80d81818ebec8"
+    manifest_sha256 "a9c13f1764d4850ba51ce3b482cfc4b9f5e56270e4d3d5164f83de60539f7ad2"
+    sha256                               arm64_golden_gate: "02859879761ea8e1e4d039e43938e860b539c047c8348c5f0191898f67aed21d"
+    sha256                               arm64_tahoe:       "d8adb7354a111d55e61c661379749d99cb6d0cbaac40b2552e471071cb38c1a6"
+    sha256                               arm64_sequoia:     "ec2e956a9ceb21a8d27260db9b50c09e310aa5a061230ed52426d7e54f426ba3"
+    sha256                               arm64_sonoma:      "ca7a9e949ae62998f413a0068cd3eba834297669f92043da35548766246ef6cf"
+    sha256                               tahoe:             "45b46f68b0f409889443043fdb529e484c858c2a9abfa165d97c6ec118089bfc"
+    sha256                               sequoia:           "93386ba3329d06cb4288e10f7fef54e606103bf940bf5be87dc099119364f22c"
+    sha256                               sonoma:            "60e80d01ab1801326bf3e3919f7c883109daa056a5d52d496707d2ce75280ab7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2b65fe2eb9ddd411fbaa0eae6d8470aca65d60d956843df26921b3e3619f6c89"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9c1bcaa7819147a8539e81064d9f34d4cc9746d70e14b0ece9a80d81818ebec8"
   end
 
   # The bottles are built on systems with the CLT installed, and do not work
@@ -57,6 +60,24 @@ class GccAT12 < Formula
       type :unofficial
     end
   end
+  # Backport the Darwin version mapping from the GCC 16 branch.
+  # https://github.com/iains/gcc-16-branch/commit/45cfd989e0f3915b631bbb76372097cbcc9a055f
+  patch do
+    on_macos do
+      file "Patches/gcc/gcc-12-13-darwin-version-mapping.diff"
+      type :unofficial
+    end
+  end
+  # Backport the Darwin fix for C11 keywords in C++ system headers.
+  # https://github.com/iains/gcc-13-branch/commit/dea972ef87154580730f76d92e813e93b18db846
+  patch do
+    on_macos do
+      file "Patches/gcc/gcc-12.5.0-alignof.diff"
+      type :unofficial
+    end
+  end
+
+  deny_network_access!
 
   def install
     # GCC will suffer build errors if forced to use a particular linker.
@@ -68,7 +89,8 @@ class GccAT12 < Formula
     #  - BRIG
     languages = %w[c c++ objc obj-c++ fortran]
 
-    pkgversion = "Homebrew GCC #{pkg_version} #{build.used_options*" "}".strip
+    build_options = build.used_options * " "
+    pkgversion = "Homebrew GCC #{pkg_version} #{build_options}".strip
 
     args = %W[
       --prefix=#{opt_prefix}
@@ -98,8 +120,8 @@ class GccAT12 < Formula
 
       # Work around a bug in Xcode 15's new linker (FB13038083)
       if DevelopmentTools.clang_build_version >= 1500
-        toolchain_path = "/Library/Developer/CommandLineTools"
-        args << "--with-ld=#{toolchain_path}/usr/bin/ld-classic"
+        classic_ld = Pathname("/Library/Developer/CommandLineTools/usr/bin/ld-classic")
+        args << "--with-ld=#{classic_ld}" if classic_ld.executable?
       end
     else
       # Fix Linux error: gnu/stubs-32.h: No such file or directory.
@@ -135,20 +157,13 @@ class GccAT12 < Formula
     # Handle conflicts between GCC formulae and avoid interfering
     # with system compilers.
     # Rename man7.
-    man7.glob("*.7") { |file| add_suffix file, version.major }
+    man7.glob("*.7") { |file| file.rename file.sub_ext("-#{version.major}.7") }
     # Even when we disable building info pages some are still installed.
     rm_r(info)
 
     # Work around GCC install bug
     # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=105664
     rm_r(bin.glob("*-gcc-tmp"))
-  end
-
-  def add_suffix(file, suffix)
-    dir = File.dirname(file)
-    ext = File.extname(file)
-    base = File.basename(file, ext)
-    File.rename file, "#{dir}/#{base}-#{suffix}#{ext}"
   end
 
   post_install_steps do

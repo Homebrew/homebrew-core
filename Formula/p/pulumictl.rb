@@ -8,21 +8,27 @@ class Pulumictl < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f16c5f57ad6bc4f89f15f468b9330118ab430700aba5d8277fb1c39afbd700ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f16c5f57ad6bc4f89f15f468b9330118ab430700aba5d8277fb1c39afbd700ef"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f16c5f57ad6bc4f89f15f468b9330118ab430700aba5d8277fb1c39afbd700ef"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c7775fe4816a00fe38c48a7f90cfb3a96c620175dbb79b9e982384858144e848"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cc8ec7a5704c20da306196d68524fb2a13956b225b43dcab8c947da99acf22ec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a1424eb7c55b6b704f81424e95bb63a3042fe458cc9cb9cfbd78442932bd545f"
+    manifest_sha256 "2292b7034b1a3aac6c1fc5997cb9b8f2f14ecc379c81302c13217b49a1ac4a2e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99bec228174b3200adf2944a6d9a52f328a4d43c8e00106ef769172eaaae7130"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f16c5f57ad6bc4f89f15f468b9330118ab430700aba5d8277fb1c39afbd700ef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f16c5f57ad6bc4f89f15f468b9330118ab430700aba5d8277fb1c39afbd700ef"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "f16c5f57ad6bc4f89f15f468b9330118ab430700aba5d8277fb1c39afbd700ef"
+    sha256 cellar: :any_skip_relocation, sonoma:            "c7775fe4816a00fe38c48a7f90cfb3a96c620175dbb79b9e982384858144e848"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cc8ec7a5704c20da306196d68524fb2a13956b225b43dcab8c947da99acf22ec"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a1424eb7c55b6b704f81424e95bb63a3042fe458cc9cb9cfbd78442932bd545f"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = "-X github.com/pulumi/pulumictl/pkg/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/pulumictl"
-
-    generate_completions_from_executable(bin/"pulumictl", shell_parameter_format: :cobra)
   end
 
   test do

@@ -9,10 +9,13 @@ class Ddgr < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "67583ad29d935b16fe89366b464e4a4a0633fe9648a5b23f7432fda02bd4a761"
     sha256 cellar: :any_skip_relocation, all: "fe1e5b35a67ae65335a46b0cc9fa8d362f9196aa64a527f7f73210d95fd97848"
   end
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "ddgr"

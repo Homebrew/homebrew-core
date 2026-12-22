@@ -4,7 +4,7 @@ class Stp < Formula
   url "https://github.com/stp/stp/archive/refs/tags/2.4.1.tar.gz"
   sha256 "6f8bca3612e3d61868450dbf7771897b2a909f446e8de460bdf31f13a6cd0318"
   license "MIT"
-  revision 1
+  revision 3
   compatibility_version 1
   head "https://github.com/stp/stp.git", branch: "master"
 
@@ -14,25 +14,25 @@ class Stp < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8c80280e9010ee4f6d9b8d3209a22db3165174ad547995c864b70deb05c01519"
-    sha256 cellar: :any, arm64_sequoia: "566f097aa3fd82f63b405394b3dfd22d0fc6d97f083771f51c8fe3949c86043f"
-    sha256 cellar: :any, arm64_sonoma:  "6ffeab720b5ba93ee2d2b5aaec0fc0d11be336ceb33cf6c226c87b5dc088608e"
-    sha256 cellar: :any, sonoma:        "3b8b9955b7c6785bcc1223282d97fea39279c6f1bc21d6aff9c9d8647f3b20fd"
-    sha256 cellar: :any, arm64_linux:   "6fed04895b8b20d2e8f7584b33ac235c31d472a5cbbde9f5c525068c33214530"
-    sha256 cellar: :any, x86_64_linux:  "86e662b2511abad1e3044eec93c903554f308e853dad949c4ec45c02939b73a9"
+    manifest_sha256 "fc18f6adf6e295fe38efac380f727609e44193b9a55d982bd534ccee2df38251"
+    sha256 cellar: :any, arm64_golden_gate: "b46e932bc0cb8d47313521d5d7f124c4895aa36f049ced3420c95040f973d387"
+    sha256 cellar: :any, arm64_tahoe:       "42fba605353833fcaf8d0b42901eb6c654a8fca49659c1cbc441563506f417a7"
+    sha256 cellar: :any, arm64_sequoia:     "62529f08124c79ca30f1f62ff114cf2143382fa3445be5f38070ef88bec24eca"
+    sha256 cellar: :any, arm64_linux:       "70b18543ccdf7611b3a8ff8e8777acaec85f2b3a0a7078240e4b1aaed2af996d"
+    sha256 cellar: :any, x86_64_linux:      "a73da09555ea745e91dc862af9f42763225e05c4aa702f8a26c3748e89094d09"
   end
 
   # stp refuses to build with system bison and flex
   depends_on "bison" => :build
   depends_on "cmake" => :build
   depends_on "flex" => :build
+  depends_on "pkgconf" => :build
   depends_on "boost"
   depends_on "cryptominisat"
-  depends_on "gmp"
   depends_on "minisat"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
-  uses_from_macos "perl"
+  uses_from_macos "perl" => :build
 
   # Must match the `lib/extlib-abc` submodule as stp builds only the ABC sources that revision needs
   resource "extlib-abc" do
@@ -48,6 +48,8 @@ class Stp < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     resource("extlib-abc").stage buildpath/"lib/extlib-abc"
 
@@ -60,6 +62,7 @@ class Stp < Formula
       -DPYTHON_LIB_INSTALL_DIR=#{site_packages}
       -DSTP_ALLOCATOR=system
     ]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac? # strip gmp linkage
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
@@ -115,6 +118,6 @@ class Stp < Formula
       print(s.check())
     PYTHON
 
-    assert_equal "True\n", shell_output("python3.14 test.py")
+    assert_equal "True\n", shell_output("#{python3} test.py")
   end
 end

@@ -3,21 +3,29 @@ class Govulncheck < Formula
   homepage "https://github.com/golang/vuln"
   # git checkout needed for buildInfo support
   url "https://github.com/golang/vuln.git",
-      tag:      "v1.7.0",
-      revision: "617f44b718537dccdea1915395650e0529e3b72e"
+      tag:      "v1.11.0",
+      revision: "039e9e7ff8de846d324f0c5d818718b35cb10194"
   license "BSD-3-Clause"
-  revision 3
+  compatibility_version 1
   head "https://github.com/golang/vuln.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "323c0bed415a875c630b84a3f98a66c9584b4333339b8a72a18bb23a8e4a50d5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "323c0bed415a875c630b84a3f98a66c9584b4333339b8a72a18bb23a8e4a50d5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "323c0bed415a875c630b84a3f98a66c9584b4333339b8a72a18bb23a8e4a50d5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7adec523a851b911f6132e48eec81e51ff3c9012dcae721f4a48cd06418d9527"
-    sha256 cellar: :any,                 x86_64_linux:  "c2ce8a517a7869b781ab275b61f96771caf03ea1ded584675e02ba5b32cbb937"
+    manifest_sha256 "a730a49495b6986fa343e7c913dceb9dddacbe735464b0904c8711858593f734"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "efca65d9aaa508dadae946680453dd60529436b3fab97043038c8f01ffeadb66"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "efca65d9aaa508dadae946680453dd60529436b3fab97043038c8f01ffeadb66"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "efca65d9aaa508dadae946680453dd60529436b3fab97043038c8f01ffeadb66"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "728861c42ab25d43ce60cefee99c856fd0dada3fae8b8d73d806b4ace6c70a32"
+    sha256 cellar: :any,                 x86_64_linux:      "bdde14baf1843b45a02d48d885e58c6c20340d688e66d9952275add63222cba9"
   end
 
   depends_on "go" => [:build, :test]
+
+  # `test do` block queries the Go vulnerability database
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/govulncheck"

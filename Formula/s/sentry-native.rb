@@ -1,16 +1,17 @@
 class SentryNative < Formula
   desc "Sentry SDK for C, C++ and native applications"
   homepage "https://docs.sentry.io/platforms/native/"
-  url "https://github.com/getsentry/sentry-native/archive/refs/tags/0.16.5.tar.gz"
-  sha256 "8d3f63f092ab24ab7f5d30cd8f0e80dc78670a3b3be3f1237948667907cdc3a4"
+  url "https://github.com/getsentry/sentry-native/releases/download/0.17.8/sentry-native.zip"
+  sha256 "3040e052b657edbb69401b00b21b31d381d7fbfce33576bd22f3e32f58d89401"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "907c21274f06c6ed76141151d5018236d48e7576fdc750744221824a48675de8"
-    sha256 cellar: :any, arm64_sequoia: "ab8f63e462ecafa288c779b55f12e57fbcf95e78eb62c29d54ca1f45ec9e60de"
-    sha256 cellar: :any, arm64_sonoma:  "b587f27a13fda19e85fe63b12bb21dea7da0f1cf1a475b6ff12128aa9b09d568"
-    sha256 cellar: :any, arm64_linux:   "381de2fdb846955ea0ddeeff0b7258446df126ae33fbb43fc200dbd0651bb048"
-    sha256 cellar: :any, x86_64_linux:  "5fb8117daa110b180427f70cc29d9b551ac60154b5e301ee5e4a5700c497a222"
+    manifest_sha256 "c05c251db69a18a638918b80070bac817c423d16a1d57328d2453e35ba475dac"
+    sha256 cellar: :any, arm64_golden_gate: "b4075cfb57501125de39e34c84432c797dd876c2638f69e316403003465bab98"
+    sha256 cellar: :any, arm64_tahoe:       "aace1c668dac3cc79ba2cd4a7b2b1a5ad62f38f14fcea7e2ba6d885efa715e85"
+    sha256 cellar: :any, arm64_sequoia:     "781e1916366df4ff17015122c2d465a9b543d0d2c5d825924ed88085483df42d"
+    sha256 cellar: :any, arm64_linux:       "74d70f11d23e6bfef48b31f8cff4c7e2749cbeaa9a6171a5322f3267330731a1"
+    sha256 cellar: :any, x86_64_linux:      "a98528648d369455d7236183b723a5fad304d25ecd315e57c51f282e243e12b2"
   end
 
   depends_on "cmake" => :build
@@ -18,46 +19,23 @@ class SentryNative < Formula
   uses_from_macos "curl"
 
   on_linux do
+    depends_on "pkgconf" => :build
+    depends_on "libunwind"
     depends_on "zlib-ng-compat"
   end
 
-  # No recent tagged releases, use the latest commit
-  resource "breakpad" do
-    url "https://github.com/getsentry/breakpad.git",
-        revision: "47d70322c848012ed801e36841767d7ffb79412d"
-  end
-
-  # No recent tagged releases, use the latest commit
-  resource "crashpad" do
-    url "https://github.com/getsentry/crashpad/archive/aae505d3daf73e8a48136ccc7398663f16096712.tar.gz"
-    sha256 "cfc713e322f1ec7c9d963a9e25b176937464a39a7e95826ffe588cd0bb9bad62"
-  end
-
-  resource "crashpad/third_party/mini_chromium/mini_chromium" do
-    url "https://github.com/getsentry/mini_chromium/archive/bcc80d6edf8b49d9bbe7a06fff308c222287b112.tar.gz"
-    sha256 "009adf4cce8d3aba9e8d5ecd802cdc60eb87d271a3fb5f356c453b4a4122b219"
-  end
-
-  resource "crashpad/third_party/lss/lss" do
-    url "https://chromium.googlesource.com/linux-syscall-support.git",
-        revision: "9719c1e1e676814c456b55f5f070eabad6709d31"
-  end
-
-  # No recent tagged releases, use the latest commit
-  resource "libunwindstack-ndk" do
-    url "https://github.com/getsentry/libunwindstack-ndk.git",
-        revision: "284202fb1e42dbeba6598e26ced2e1ec404eecd1"
-  end
-
-  resource "third-party/lss" do
-    url "https://chromium.googlesource.com/linux-syscall-support.git",
-        tag:      "v2024.02.01",
-        revision: "ed31caa60f20a4f6569883b2d752ef7522de51e0"
-  end
+  allow_network_access! :test
 
   def install
-    resources.each { |r| r.stage buildpath/"external"/r.name }
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    rm_r("vendor/libunwind")
+
+    args = %w[
+      -DSENTRY_BUILD_EXAMPLES=OFF
+      -DSENTRY_BUILD_TESTS=OFF
+    ]
+    args << "-DSENTRY_LIBUNWIND_SYSTEM=ON" if OS.linux?
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

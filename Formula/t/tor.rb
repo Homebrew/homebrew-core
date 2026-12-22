@@ -1,9 +1,9 @@
 class Tor < Formula
   desc "Anonymizing overlay network for TCP"
   homepage "https://www.torproject.org/"
-  url "https://dist.torproject.org/tor-0.4.9.11.tar.gz"
-  mirror "https://fossies.org/linux/misc/tor-0.4.9.11.tar.gz"
-  sha256 "2e6c1720118c812acf0079fd47cf91b6bfaba5d766c321c4d3d2a28d6a11a8ed"
+  url "https://dist.torproject.org/tor-0.4.9.18.tar.gz"
+  mirror "https://fossies.org/linux/misc/tor-0.4.9.18.tar.gz"
+  sha256 "d40321e3b9fadd8783e2c9d1606586592f2c65184b1c6e81d1fbe3fd586cdc59"
   # Complete list of licenses:
   # https://gitweb.torproject.org/tor.git/plain/LICENSE
   license all_of: [
@@ -20,30 +20,32 @@ class Tor < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "f40abed00c0583d77db71d59306931c62b237afbc09cfe2a9a70569631d636a3"
-    sha256 arm64_sequoia: "dcc6c8a124af75fa28ca2d4e24ee3f4df60f9a9a6c51e6653c74acb55f7c31d7"
-    sha256 arm64_sonoma:  "30f1a580580d7b80b8c143fe0829d5e0db021980a9d95979f01d3b7870403a55"
-    sha256 sonoma:        "84fea8e84da6f4a967d920ed9fe7b23926004d278b36dd3b6da20376bd8fe46e"
-    sha256 arm64_linux:   "e2f147b43fa4bbaaa9758e8e4d16435727eb9ca5e43d60c7405781a240116faf"
-    sha256 x86_64_linux:  "378c975a7d21d93718dad2e1e1eb6f3d9b2f0789a248188e01fd3573959e232d"
+    manifest_sha256 "097665507ea9bba14bb199b3305bf126389193118261e6d70b6a8157ff6a72e0"
+    sha256 arm64_golden_gate: "1880a36c6c4d3e439874fe931231d65cd6bc06f2deba64b4bea12e2ee04abfd6"
+    sha256 arm64_tahoe:       "8e2ddd39fb2ce86b017c071134191881140e9034f00c5b432eba61e0c4c5ab65"
+    sha256 arm64_sequoia:     "4a8580de3925a9eb0fa1d0ff6fae5ea4a9925298eb381b30cd8fe97e888ae995"
+    sha256 arm64_linux:       "6ae5f6dfa59272085c97d6287d0556e365b75bd404a9a38ee3f6a45f81951768"
+    sha256 x86_64_linux:      "c92f54c5ae61944186f25d6b5c8e0e50b4cf1514c2f4976055b4045c2864c77d"
   end
 
   depends_on "pkgconf" => :build
   depends_on "libevent"
   depends_on "libscrypt"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --disable-silent-rules
       --sysconfdir=#{etc}
       --localstatedir=#{var}
-      --with-openssl-dir=#{formula_opt_prefix("openssl@3")}
+      --with-openssl-dir=#{openssl_prefix}
     ]
 
     system "./configure", *args, *std_configure_args

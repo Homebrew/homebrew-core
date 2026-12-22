@@ -9,7 +9,9 @@ class Zim < Formula
   head "https://github.com/zim-desktop-wiki/zim-desktop-wiki.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e6565c3460f6e8dca6e1a3ead1068b11996f5df20f7eb7c2b18eb0dfd2bacd9d"
+    rebuild 2
+    manifest_sha256 "0334974134239db08218347858f2f8217f9cab63a9dd70270b8a5abbfb77b59b"
+    sha256 cellar: :any_skip_relocation, all: "db97bd8040ab582ac6f38728eb27d8908fa92a5c7c5dd01bb4e8a68dba4e813e"
   end
 
   depends_on "pkgconf" => :build
@@ -19,7 +21,7 @@ class Zim < Formula
   depends_on "gtk+3"
   depends_on "gtksourceview4"
   depends_on "pygobject3"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages package_name:   "",
                 extra_packages: "pyxdg"
@@ -29,9 +31,13 @@ class Zim < Formula
     sha256 "3267bb3074e934df202af2ee0868575484108581e6f3cb006af1da35395e88b4"
   end
 
+  deny_network_access!
+
   def install
+    # Importing zim initialises GTK's Quartz display, which brew's macOS sandbox denies; build and test need none
+    ENV["GDK_BACKEND"] = "none" if OS.mac?
     venv = virtualenv_create(libexec, python3)
-    venv.pip_install resources
+    venv.pip_install resources, build_isolation: false
     venv.pip_install buildpath, build_isolation: false
 
     (bin/"zim").write_env_script libexec/"bin/zim",
@@ -49,7 +55,11 @@ class Zim < Formula
 
   test do
     # Workaround for https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/2665
-    ENV["LC_ALL"] = (OS.mac? && MacOS.version >= :sequoia) ? "C" : "en_US.UTF-8"
+    ENV["LC_ALL"] = if OS.mac? && MacOS.version >= :sequoia
+      "C"
+    else
+      "en_US.UTF-8"
+    end
     ENV["LANG"] = "en_US.UTF-8"
 
     mkdir_p %w[Notes/Homebrew HTML]
@@ -61,6 +71,7 @@ class Zim < Formula
       "Content-Type: text/x-zim-wiki\nWiki-Format: zim 0.4\n" \
       "Creation-Date: 2020-03-02T07:17:51+02:00\n\n[[https://brew.sh|Homebrew]]",
     )
+    ENV["GDK_BACKEND"] = "none" if OS.mac?
     system bin/"zim", "--index", "./Notes"
     system bin/"zim", "--export", "-r", "-o", "HTML", "./Notes"
     assert_match "Homebrew:Homebrew", (testpath/"HTML/Homebrew/Homebrew.html").read

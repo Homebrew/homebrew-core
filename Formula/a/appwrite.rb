@@ -1,19 +1,27 @@
 class Appwrite < Formula
   desc "Command-line tool for Appwrite"
   homepage "https://appwrite.io"
-  url "https://github.com/appwrite/sdk-for-cli/archive/refs/tags/27.3.0.tar.gz"
-  sha256 "363950af2290b149d5ea376e1f7dd202d61a3a38f3b536bb2fcefd515a1c9a57"
+  url "https://github.com/appwrite/sdk-for-cli/archive/refs/tags/29.0.1.tar.gz"
+  sha256 "2810555ca1411be96ccb5ea72442b2796bffe4e57fb76382763a1085d038367d"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bd0c8a4785bb6944364a965ef3c15987c859c18e0d80dccc559d3c5cf4aeca51"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bd0c8a4785bb6944364a965ef3c15987c859c18e0d80dccc559d3c5cf4aeca51"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bd0c8a4785bb6944364a965ef3c15987c859c18e0d80dccc559d3c5cf4aeca51"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3a04abd5e78b12d6d40ab45fb69872059e3f10df2f10f13478daec3c9cdbffc8"
-    sha256 cellar: :any,                 x86_64_linux:  "0a334eda8cd171ea41f0a2b7336080b5ec8f1450495b6e2fb30d6154cd1a24fa"
+    manifest_sha256 "fad7eedfbae3f9c555511e58c9a3d7fcc289e10ab26df18969644e0442625790"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "712447f4382310067323474864e93c3271db51490c2475939f49732edec3f0c1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "712447f4382310067323474864e93c3271db51490c2475939f49732edec3f0c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "712447f4382310067323474864e93c3271db51490c2475939f49732edec3f0c1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9f10100021ec6d7dd54f1c30d49f4d9c7bccd8df49a4e1cb1a07e6eed872f147"
+    sha256 cellar: :any,                 x86_64_linux:      "8366ce96c42acb6ea77e6bfc7e495d85883e999a8e0f94761371e1fec4230340"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    # `go mod tidy` needs module metadata beyond what `go mod download` fetches
+    system "go", "mod", "tidy"
+  end
 
   def install
     # https://github.com/appwrite/sdk-for-cli/blob/4399a3321898f40cf982acbd4859d506c9d4d9f4/.goreleaser.yaml#L19-L22

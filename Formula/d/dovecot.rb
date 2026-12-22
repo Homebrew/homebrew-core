@@ -4,6 +4,7 @@ class Dovecot < Formula
   url "https://dovecot.org/releases/2.4/dovecot-2.4.5.tar.gz"
   sha256 "868c2686a61b5f8e00a3e4721789b1ab46e6528fd773a5fbed07a6ecba7731e6"
   license all_of: ["BSD-3-Clause", "LGPL-2.1-or-later", "MIT", "Unicode-DFS-2016", :public_domain]
+  revision 1
 
   livecheck do
     url "https://dovecot.org/releases/"
@@ -24,17 +25,18 @@ class Dovecot < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "f08cdbd8a8a08cc5cfe4cb88e7778e3bdc2fde397d7f5fd49419df431e832e8c"
-    sha256 arm64_sequoia: "07c117e94751ec30e84929a325769d4336766768f0d50b5512040635268fa14b"
-    sha256 arm64_sonoma:  "e622eceaf9503f90fe3885e0cae85b4e24ef77fd7758791bb8f7ea32d6da0939"
-    sha256 arm64_linux:   "2eaa5b099192d8ba403e1ee17c96e83d8cde47e3fbea6ba33e9ee1afb9780c6b"
-    sha256 x86_64_linux:  "42cb242c1bcb23e6a3aae74041417f7537255661c9cdcb48a80337df89902157"
+    manifest_sha256 "9464f893cde90aae4b0addf623d87619f9433936330b66294824e37c151da588"
+    sha256 arm64_golden_gate: "89a75374ef14cde4deefe941de542d357a0bcb6636d37904b0b305d0c863d2cd"
+    sha256 arm64_tahoe:       "08f27f366e57bde9ca31919a00c50e7d36b763400c0d331e6b6e837359e61225"
+    sha256 arm64_sequoia:     "f7dc6857fe2cab49800f04cb4a1dd7437d140eb73fd72fd05c98c1830d6b9233"
+    sha256 arm64_linux:       "32f1741d8b552f03855892aead9c083620b230f0d061675393d6417fe20cfeba"
+    sha256 x86_64_linux:      "40f1b8c637675b8ee35d65f6e6eebef88479abd1ab5a055dd612091e7f3e90c6"
   end
 
   depends_on "pkgconf" => :build
   depends_on "lua"
   depends_on "openldap"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "python" => :build
   uses_from_macos "netcat" => :test
@@ -53,7 +55,7 @@ class Dovecot < Formula
 
   resource "pigeonhole" do
     url "https://pigeonhole.dovecot.org/releases/2.4/dovecot-pigeonhole-2.4.5.tar.gz"
-    sha256 "06259be224aed23e2448fba5f620c2accca1f35694d31ba8ce9b30b2414f71ec"
+    sha256 "ad7c478cb3aaa76c5f81f86727a3e6843645b0a1253f5684fb8a0beec0d22925"
 
     livecheck do
       formula :parent
@@ -76,6 +78,8 @@ class Dovecot < Formula
     sha256 "e43bf7b80f6f5537178966b915c9d87cf80057da3d129148999b9ec7539f70ef"
     type :unofficial
   end
+
+  allow_network_access! :test
 
   def install
     # Re-generate file as only Linux has inotify support for imap-hibernate
@@ -130,6 +134,7 @@ class Dovecot < Formula
 
     port = free_port.to_s
     cp_r share/"doc/dovecot/example-config", testpath/"config"
+    internal_group = Etc.getgrgid(Process.egid).name
     (testpath/"config/dovecot.conf").write <<~EOS
       dovecot_config_version = #{version}
       dovecot_storage_version = #{version}
@@ -147,20 +152,16 @@ class Dovecot < Formula
 
       default_login_user = #{ENV["USER"]}
       default_internal_user = #{ENV["USER"]}
-      default_internal_group = #{Etc.getgrgid(Process.egid).name}
+      default_internal_group = #{internal_group}
       auth_mechanisms = plain
       log_path = #{testpath}/dovecot.log
     EOS
 
     system bin/"doveconf", "-c", testpath/"config/dovecot.conf"
 
-    pid = spawn sbin/"dovecot", "-c", testpath/"config/dovecot.conf", "-F"
-    begin
+    with_test_process(sbin/"dovecot", "-c", testpath/"config/dovecot.conf", "-F") do
       sleep 5
       system "nc", "-z", "localhost", port
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

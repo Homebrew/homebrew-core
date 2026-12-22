@@ -7,11 +7,14 @@ class Keyd < Formula
   head "https://github.com/rvaiya/keyd.git", branch: "master"
 
   bottle do
+    manifest_sha256 "340f2a506323c5cd6656f38b42e1bacda899cc7daab417c0d3142cc996e379f0"
     sha256 arm64_linux:  "ec0b6c7eb5cc05f443806d1b83ed19057c7625be96c64bab28b7df7e771c6d65"
     sha256 x86_64_linux: "b064222519572ae5ac23b65a5d5fc17d3347b9d20e9c2385a8ad218608378592"
   end
 
   depends_on :linux
+
+  deny_network_access!
 
   def install
     args = %W[

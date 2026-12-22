@@ -13,12 +13,14 @@ class Gmt < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "8426d92d217b614cb0fd5066c486fc93191fb2cf675bd038e001c040a9284f54"
-    sha256 arm64_sequoia: "3e935e5a493a00f309aecbea1fd3f3221350b29dfb254be5f96d76c87838bae6"
-    sha256 arm64_sonoma:  "3e3e036dd4c5240ae42368fd3e7f9cc6dd15ddbd2224e4be586558185636e5e0"
-    sha256 sonoma:        "28fab84c6fab03639ae90774f12b054daa953570d3422dd929853238c5bcbade"
-    sha256 arm64_linux:   "5584f987ee3454a4579c697642e7246bb8c1a2e529f2b62dab59f22c1a493311"
-    sha256 x86_64_linux:  "52d1c66b978f82152ebf68fc61d692f50ef7d16dd7779f0d0eb6d2f92f5044dc"
+    manifest_sha256 "cd29745fedd3a7ef29a0b7f78c8f0d905438af90cb29816e3429a2d00c189c74"
+    sha256 arm64_golden_gate: "2a47ba19f278c325a6415608196ed0962ff20c48667df9f690e087c109f3ccdd"
+    sha256 arm64_tahoe:       "8426d92d217b614cb0fd5066c486fc93191fb2cf675bd038e001c040a9284f54"
+    sha256 arm64_sequoia:     "3e935e5a493a00f309aecbea1fd3f3221350b29dfb254be5f96d76c87838bae6"
+    sha256 arm64_sonoma:      "3e3e036dd4c5240ae42368fd3e7f9cc6dd15ddbd2224e4be586558185636e5e0"
+    sha256 sonoma:            "28fab84c6fab03639ae90774f12b054daa953570d3422dd929853238c5bcbade"
+    sha256 arm64_linux:       "5584f987ee3454a4579c697642e7246bb8c1a2e529f2b62dab59f22c1a493311"
+    sha256 x86_64_linux:      "52d1c66b978f82152ebf68fc61d692f50ef7d16dd7779f0d0eb6d2f92f5044dc"
   end
 
   depends_on "cmake" => :build
@@ -47,6 +49,8 @@ class Gmt < Formula
     mirror "https://mirrors.ustc.edu.cn/gmt/dcw-gmt-2.2.0.tar.gz"
     sha256 "f2a8a7b7365bdd17269aa1d412966a871528eefa9b2a7409815832a702ff7dcb"
   end
+
+  deny_network_access!
 
   def install
     (buildpath/"gshhg").install resource("gshhg")

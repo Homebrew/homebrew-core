@@ -12,15 +12,23 @@ class Goreman < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "71bcf6a2b0299a437724ae85118480325a6e7be09c4ebfc1f5eea542e1cbf8fd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "71bcf6a2b0299a437724ae85118480325a6e7be09c4ebfc1f5eea542e1cbf8fd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "71bcf6a2b0299a437724ae85118480325a6e7be09c4ebfc1f5eea542e1cbf8fd"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9b196f2ca3f59f36b879074b79fd08ba2c7f7f091a2944cafd5bfead3d92f2e8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c4ef0ceb79b0654307b60efa39bf2cf9b89befb9834e0d8b2e2de3d753bf3676"
-    sha256 cellar: :any,                 x86_64_linux:  "e70cdc57c97d96e4f30da4cd7196a17751e5245ae2211c0528976e39c872da02"
+    manifest_sha256 "075a5fe1d91481c49806344b6c64e20a293b5b90d90418d725c6d5cb92681d55"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70779e46bd0a4e0772d5a4f6fb47b94cf8a028db4e9d97e08c26620a60e1ca59"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71bcf6a2b0299a437724ae85118480325a6e7be09c4ebfc1f5eea542e1cbf8fd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71bcf6a2b0299a437724ae85118480325a6e7be09c4ebfc1f5eea542e1cbf8fd"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "71bcf6a2b0299a437724ae85118480325a6e7be09c4ebfc1f5eea542e1cbf8fd"
+    sha256 cellar: :any_skip_relocation, sonoma:            "9b196f2ca3f59f36b879074b79fd08ba2c7f7f091a2944cafd5bfead3d92f2e8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4ef0ceb79b0654307b60efa39bf2cf9b89befb9834e0d8b2e2de3d753bf3676"
+    sha256 cellar: :any,                 x86_64_linux:      "e70cdc57c97d96e4f30da4cd7196a17751e5245ae2211c0528976e39c872da02"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

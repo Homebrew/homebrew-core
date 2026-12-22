@@ -12,6 +12,7 @@ class Bwidget < Formula
   end
 
   bottle do
+    manifest_sha256 "558e30f2844911abad633eabfccb295dae58a1a0f8771771db10b56f86be4671"
     sha256 cellar: :any_skip_relocation, all: "d524a18515be797d08ad291537351a3688c6ec100c38663f4729f50c938204af"
   end
 
@@ -21,18 +22,32 @@ class Bwidget < Formula
     depends_on "xorg-server" => :test
   end
 
+  deny_network_access!
+
   def install
     (lib/"bwidget").install Dir["*"]
   end
 
   test do
-    cmd = Formula["tcl-tk"].bin/"tclsh"
-    cmd = "#{Formula["xorg-server"].bin}/xvfb-run #{cmd}" if OS.linux? && ENV.exclude?("DISPLAY")
-
+    tclsh = formula_opt_bin("tcl-tk")/"tclsh"
     test_bwidget = <<~TCL
       puts [package require BWidget]
       exit
     TCL
-    assert_equal version.to_s, pipe_output(cmd, test_bwidget, 0).chomp
+
+    # unable to run in macOS sandbox so only check for error message
+    if OS.mac?
+      assert_match "cannot use non-numeric floating-point value", pipe_output("#{tclsh} 2>&1", test_bwidget, 0).chomp
+      return
+    end
+
+    IO.pipe do |read_io, write_io|
+      fd = write_io.fileno.to_s
+      with_test_process(formula_opt_bin("xorg-server")/"Xvfb", "-displayfd", fd, write_io => write_io) do
+        write_io.close
+        ENV["DISPLAY"] = ":#{read_io.read.strip}"
+        assert_equal version.to_s, pipe_output(tclsh, test_bwidget, 0).chomp
+      end
+    end
   end
 end

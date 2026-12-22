@@ -1,16 +1,17 @@
 class Seal < Formula
   desc "Easy-to-use homomorphic encryption library"
   homepage "https://github.com/microsoft/SEAL"
-  url "https://github.com/microsoft/SEAL/archive/refs/tags/v4.4.4.tar.gz"
-  sha256 "0661a0dc5f385e44c9a69136c841985c2cd47e165aeab7be8aebecf58470b9ad"
+  url "https://github.com/microsoft/SEAL/archive/refs/tags/v4.7.3.tar.gz"
+  sha256 "6783e2734aef49db4441df5e60c51d4f624e79ec6b63a446fddcd5766f9829e2"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3d73269761305e2011c338a56c1f153ae97d4ae83ebf399a9e96155a27589d45"
-    sha256 cellar: :any, arm64_sequoia: "ca0eaf2aa6b65f8d74c55a9b772e5a5bbe49dc8d398d8ce616c56b5c2ce3e583"
-    sha256 cellar: :any, arm64_sonoma:  "aeb068675001e3fdb3ba1e8c6c1c3a0a3f78e95f58ff143a3a0e0fab1fe3d8c3"
-    sha256 cellar: :any, arm64_linux:   "7ba142e344ff66f105bea858510dc5ca0c28fd6c7a5a5087efc480dc1ce8a870"
-    sha256 cellar: :any, x86_64_linux:  "40d94ec3d3b2d8abfcb8f0df846dd94ca8936c96b8bf07e43da3aed2426f4319"
+    manifest_sha256 "45d656f6a75f8ede2959b79d8cdd81b7bf21c39fed2b28b5ecfb1abacb221ec2"
+    sha256 cellar: :any, arm64_golden_gate: "4e0dcabd933a0bf6bf54762858f5f1d5fe27b8e067160028912db4391e0c7723"
+    sha256 cellar: :any, arm64_tahoe:       "07e8d6e8dd98d7c0209bc0791affd9836bf62118972ebab9d0e874dc0c950795"
+    sha256 cellar: :any, arm64_sequoia:     "908d3080a14f61074bc928d5eee12a9c0983349d241e96d986f2b0b556c66d95"
+    sha256 cellar: :any, arm64_linux:       "ecfd87b69281e260fc7bfd35174826c12fe62542adafd699a4b5e88cbb8a58fb"
+    sha256 cellar: :any, x86_64_linux:      "805f5557542d40ce271032cdcfe698111d5b8ad13d5f6c1c24c18a3183b9a8fb"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -21,15 +22,18 @@ class Seal < Formula
     depends_on "zlib-ng-compat"
   end
 
+  on_intel do
+    depends_on "cpu_features"
+  end
+
   resource "hexl" do
     url "https://github.com/IntelLabs/hexl/archive/refs/tags/v1.2.6.tar.gz"
     sha256 "5035cedff6984060c10e2ce7587dab83483787ea2010e1b60d18d19bb3538f3b"
   end
 
-  def install
-    # Support Microsoft GSL 5.x, which upstream has not widened its version request to yet
-    inreplace "CMakeLists.txt", "Microsoft.GSL 4 CONFIG", "Microsoft.GSL 5 CONFIG"
+  deny_network_access!
 
+  def install
     if Hardware::CPU.intel?
       resource("hexl").stage do
         hexl_args = %w[
@@ -44,11 +48,13 @@ class Seal < Formula
       ENV.append "LDFLAGS", "-L#{lib}"
     end
 
+    build_headers = OS.mac? ? "ON" : "OFF"
+    use_hexl = Hardware::CPU.intel? ? "ON" : "OFF"
     args = %W[
       -DBUILD_SHARED_LIBS=ON
       -DSEAL_BUILD_DEPS=OFF
-      -DSEAL_USE_ALIGNED_ALLOC=#{OS.mac? ? "ON" : "OFF"}
-      -DSEAL_USE_INTEL_HEXL=#{Hardware::CPU.intel? ? "ON" : "OFF"}
+      -DSEAL_USE_ALIGNED_ALLOC=#{build_headers}
+      -DSEAL_USE_INTEL_HEXL=#{use_hexl}
       -DCMAKE_CXX_FLAGS=-I#{include}
     ]
 
@@ -88,7 +94,8 @@ class Seal < Formula
       # Import Microsoft SEAL
       find_package(SEAL #{version} EXACT REQUIRED
           # Providing a path so this can be built without installing Microsoft SEAL
-          PATHS ${SEALExamples_SOURCE_DIR}/../src/cmake
+          PATHS #{lib}/cmake/SEAL
+          NO_DEFAULT_PATH
       )
 
       # Link Microsoft SEAL

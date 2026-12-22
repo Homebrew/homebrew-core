@@ -1,8 +1,8 @@
 class Qrcp < Formula
   desc "Transfer files to and from your computer by scanning a QR code"
   homepage "https://qrcp.sh"
-  url "https://github.com/claudiodangelis/qrcp/archive/refs/tags/v0.11.6.tar.gz"
-  sha256 "a3eff505f366713fcb7694e0e292ff2da05e270f9539b6a8561c4cf267ec23c8"
+  url "https://github.com/claudiodangelis/qrcp/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "7aba9290ff94a6265f99a85da2c1a94fadcc47d65c40cc172bbaa19ebcc43cc3"
   license "MIT"
 
   livecheck do
@@ -11,16 +11,21 @@ class Qrcp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7a8bbc5ad237bf97d73501062a2f1e30d7ce8a5b9a38912f6ffb158370c96a8e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7a8bbc5ad237bf97d73501062a2f1e30d7ce8a5b9a38912f6ffb158370c96a8e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7a8bbc5ad237bf97d73501062a2f1e30d7ce8a5b9a38912f6ffb158370c96a8e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ffc63e2c7d66b1e1faedb36c2df428c712fb5852f1d88d55c7ed80bb7b18bb2e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9a37b2bba75a20fd96c2dc6754444afb0bb152258e869d855644fa5bebb185a9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d18ce31b0d751e4fffb64ecbac9d20fcb3bcda31877ca6de1950070fa3c06c91"
+    manifest_sha256 "31aad07f7e1589a003b51fa2554cc1a766b4092d1ef93656816b708ca330a171"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2245506a6b1b0cb89f7edee65212f2057993007fd9cd136fae05faa11f06d3ee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2245506a6b1b0cb89f7edee65212f2057993007fd9cd136fae05faa11f06d3ee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2245506a6b1b0cb89f7edee65212f2057993007fd9cd136fae05faa11f06d3ee"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fbbc5f11d3f40742b35c5350587d9d3042684ba4cb191b078f5c89e0894e16c6"
+    sha256 cellar: :any,                 x86_64_linux:      "652cf5524f7fa98ffa4f9123f0473e2a62d64578fbfb05479fbd19c490226510"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
@@ -48,10 +53,11 @@ class Qrcp < Formula
       }
     JSON
 
-    spawn bin/"qrcp", "-c", testpath/"config.json", "--path", "testing", testpath/"test_data.txt"
-    sleep 1
+    with_test_process(bin/"qrcp", "-c", testpath/"config.json", "--path", "testing", testpath/"test_data.txt") do
+      sleep 1
 
-    # User-Agent header needed in order for curl to be able to receive file
-    assert_equal data, shell_output("curl -H \"User-Agent: Mozilla\" #{server_url}")
+      # User-Agent header needed in order for curl to be able to receive file
+      assert_equal data, shell_output("curl -H \"User-Agent: Mozilla\" #{server_url}")
+    end
   end
 end

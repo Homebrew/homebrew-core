@@ -1,20 +1,27 @@
 class Tailcat < Formula
   desc "Netcat-like tool over Tailscale's data plane, without its control plane"
   homepage "https://github.com/tailscale/tailcat"
-  url "https://github.com/tailscale/tailcat/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "14d0e1a80dd4836053dd3e2cd6bbb1ad40ecf72c181c3f92d319d325bf7f6e6f"
+  url "https://github.com/tailscale/tailcat/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "4bcf86535445f1160f29958dbce57fda54bb203ffb89e5a153b6ecc933e91814"
   license "BSD-3-Clause"
   head "https://github.com/tailscale/tailcat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f686d22d495a8ee91bc1af7f908500af276851aaf7913a8a99c5993974d429b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3e132bd00487bca6a37dd8c500a5343b4febe7663b5063d89eaf348fffd23179"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f91c1798eb7e91de6ea3cdea482c467e4810f607393af82080d743461228a345"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7a913305bf974b4cc867189a6f6a3f33d792f5f990a4be06a6ba4a78c36b43df"
-    sha256 cellar: :any,                 x86_64_linux:  "1d2ff46c7d8d17f801c5517631a1779d85981a872ffa56db56d43282addd384e"
+    manifest_sha256 "35731da4461867a7bc93e7837a058f232740da2717d1f046cf97448b1e72338b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2d4af4f6cb1134222019c885b30db4820faecceff297565d92aff9af59a6d2e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc196387cb6a0e34ddc5d74e0fa2050e1c68d8752c48c2a372ecb3c94474501c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ab0fe8d21e26d88d11193fe854b712e0970aa9c016fcecfb5bb707285b4ff3e5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd7474caddb6615e0f3a2f914a31a9978c76e33b713566fc5e65adfcfda7f011"
+    sha256 cellar: :any,                 x86_64_linux:      "082b3a59eda197987b5a0de492f75f2c40141d7df77c902c68e62c7369efc484"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=v#{version}"), "./cmd/tailcat"

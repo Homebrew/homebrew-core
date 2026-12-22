@@ -3,8 +3,8 @@ class Dnsdist < Formula
 
   desc "Highly DNS-, DoS- and abuse-aware loadbalancer"
   homepage "https://www.dnsdist.org/"
-  url "https://downloads.powerdns.com/releases/dnsdist-2.1.1.tar.xz"
-  sha256 "bdb6cdbf56c4c2448b112f74c94c15b0b2764703faeebe7dc5ad56b4b5a9a576"
+  url "https://downloads.powerdns.com/releases/dnsdist-2.1.4.tar.xz"
+  sha256 "9a9d3088716468a885bcf255ee5daf17673cf01ad67d6fa4be1bbab14b4da201"
   license "GPL-2.0-only" # with OpenSSL Exception (non-SPDX)
 
   livecheck do
@@ -13,23 +13,23 @@ class Dnsdist < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "8d1119f20446fa1e19013a2cd762d4ffd8f60c91c8915553115ea8c49d488d78"
-    sha256 arm64_sequoia: "81a28beeccae5007be3eb2e6c727b356c779b6c2b9386df2ab08f0c92c549e56"
-    sha256 arm64_sonoma:  "118ecfb11c797747e80d8fee1a6cd31361a12ed676a9e431ceaf97ce4947458b"
-    sha256 sonoma:        "9cbd391e1ce1fca71f0611ec65ccc65defa968e99b9251c5073bc4c46d7bb482"
-    sha256 arm64_linux:   "57c8c61be292a82deceeb74c06ab12f6bfb90392a94c90f6b448961e5e54dbf2"
-    sha256 x86_64_linux:  "b89c9fd87dbd14864f146cd00dae2b40ee214eba695933c90915835d4fc01bbd"
+    manifest_sha256 "0e242959be2ed04d918de8f90fbfb0cd41fa09da2d834359780007a639340614"
+    sha256 arm64_golden_gate: "0f94c442b4bec949ff9327de9018d158e85dd40c83433fbcdec783877a460c40"
+    sha256 arm64_tahoe:       "a37899adf14161f196a445a783271e8da7df9bb0198c2ff9bd845c9f68f1876c"
+    sha256 arm64_sequoia:     "cf30a8b788b2aed45aa37ec1eec5fb88e51bf29d856e7bc242cd3dd7c55017cf"
+    sha256 arm64_linux:       "765107200f70dfdc03f1dbc4d1107159edd511f850528943544c3bf9ce1f5ba1"
+    sha256 x86_64_linux:      "b7a7cedfe5dc3c12656f3dfe028382fde0aa87ecbced7869aec5b9552d24682c"
   end
 
   depends_on "boost" => :build
   depends_on "libyaml" => :build # for PyYaml
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "fstrm"
   depends_on "libnghttp2"
   depends_on "libsodium"
   depends_on "luajit"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "re2"
   depends_on "tinycdb"
 
@@ -39,9 +39,11 @@ class Dnsdist < Formula
                 extra_packages: "pyyaml"
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(buildpath/"bootstrap", python3)

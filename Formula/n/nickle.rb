@@ -1,8 +1,8 @@
 class Nickle < Formula
   desc "Desk calculator language"
   homepage "https://www.nickle.org/"
-  url "https://nickle.org/release/nickle-2.108.tar.xz"
-  sha256 "0b68a2f3e123f27c32b971029658abaae00b4c3ae6e79c3f2c18c5dbbfe554d3"
+  url "https://nickle.org/release/nickle-2.116.tar.xz"
+  sha256 "8356a2c3d159a3f71a03def4dffa9d83244b0243b9b091dacf27122ec436906d"
   license "MIT"
 
   livecheck do
@@ -11,23 +11,25 @@ class Nickle < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "0b0cbbfd7d0e29a4d35cbb8324c7858298314c4204281f7f3789ebf5150d8275"
-    sha256 arm64_sequoia: "0b1d839629c53de7ac232441773022b2f77419ed11c6bdf67ad9bb905d4c2f95"
-    sha256 arm64_sonoma:  "4d1937f0a86214e91a544b49261329f9823bee528b744f548704be2c8ab5791e"
-    sha256 sonoma:        "cb2833fdb38bf1bee8a5410ccf5d5a9826c788ba2e4d42b84c682a7f05a89d6e"
-    sha256 arm64_linux:   "481fbbf107f27a96f0af9f4210eb517625186398fd78f5bb04ce13278764133a"
-    sha256 x86_64_linux:  "57f71c8ef976c7f3be7f27897b7a7cb3b9292e6f8ea5f804182088a035908d5b"
+    manifest_sha256 "3a1c16d3d49144446824296f28407476bad6235f7179e051e84196fac4d2fc74"
+    sha256 arm64_golden_gate: "c13cd22d50aa5274337b777e080d077ea5fdd8aeb363c91c1c42dc79f2c90072"
+    sha256 arm64_tahoe:       "c398ace6241ff4c500f6a8621baa1723d9bb1c68d313fe3d2cd8023ee602e432"
+    sha256 arm64_sequoia:     "c41d7010263b548c4bde473a434091c64cd94e7f27a806979af683d915fab78b"
+    sha256 arm64_linux:       "0e404d0cd4039f23870c2c787fd459ccc561ba63ee188174f3e93e1fdb628c29"
+    sha256 x86_64_linux:      "4c15213ef3e90011aa0537268d55df62e45b8ec7094d5b3fbba52b908a0836c1"
   end
 
+  depends_on "bison" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "gmp"
 
   uses_from_macos "bc-gh" => :build
-  uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
   uses_from_macos "libedit"
+
+  deny_network_access!
 
   def install
     # Fix to ERROR: None of values ['gnu23'] are supported by the C compiler
@@ -36,6 +38,7 @@ class Nickle < Formula
     system "meson", "setup", "build", "-Dlibedit=true", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
+    elisp.install share/"emacs/site-lisp/nickle-mode.el"
   end
 
   test do

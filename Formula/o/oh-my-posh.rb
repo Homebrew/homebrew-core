@@ -1,8 +1,8 @@
 class OhMyPosh < Formula
   desc "Prompt theme engine for any shell"
   homepage "https://ohmyposh.dev"
-  url "https://github.com/JanDeDobbeleer/oh-my-posh/archive/refs/tags/v31.1.3.tar.gz"
-  sha256 "8899edaf6df046a0510f26219324485bd3b15517855c35c34bd7be799a98465e"
+  url "https://github.com/JanDeDobbeleer/oh-my-posh/archive/refs/tags/v33.4.2.tar.gz"
+  sha256 "a9eb658527d143390c370dd7191d1043815ffba0e52c28b316d5899c719e17ef"
   license "MIT"
   head "https://github.com/JanDeDobbeleer/oh-my-posh.git", branch: "main"
 
@@ -15,14 +15,21 @@ class OhMyPosh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "830f70cfe8e72b49e0c3c3ada09b7041dc0f7f5974699fa48181e43564b1ea5c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "28dbc570ec8b69c2a45e201d633276d4d5c7ea0da087e7b1a6c22bbc9400a2ca"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ccdf99ac98af4b85cfc0223d9a30e5b625a18c497c91662cff55407d91aca728"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f05b72e1164bd88830ce0c59cd0b00ec23e5e91d4f87c7a7c48ba7325ddcdba1"
-    sha256 cellar: :any,                 x86_64_linux:  "13edc8660227ab67592741e795694cbffaa95179142aa3b7ba4dcb5f64c34e62"
+    manifest_sha256 "9ed487cdec8d72d0df7ccde833eb58dba29f8667dce90cae20005ae95e9913fc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8dfcced5f66a0564beead3958a79cf1d6fde58b7620d459ca2c9d6eb1a1c1c8e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40522bc8f65a70197a7eb279308b4cd84b525b081fd17684e7861d197c8c2c74"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81c365654569e525443a603058083b5803c5136ca071da4459be0fc36ddca644"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dc2285978b13c42d4b3fb1ac16656e306ec35fe1f03b2142cc7440ca44d67cc8"
+    sha256 cellar: :any,                 x86_64_linux:      "8a5c0d8d7c0dc746c4f4b7eec84c4c2171f7025c0016b70ef40f9bbaa8667ae0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "src"
+  end
 
   def install
     ldflags = %W[

@@ -1,21 +1,27 @@
 class Talm < Formula
   desc "Manage Talos Linux configurations the GitOps way"
   homepage "https://github.com/cozystack/talm"
-  url "https://github.com/cozystack/talm/archive/refs/tags/v0.34.0.tar.gz"
-  sha256 "459b97ccbbd76f4daec83b95dc6f4ffc4f1563b60623323e0a4d2e1f7f0c3f79"
+  url "https://github.com/cozystack/talm/archive/refs/tags/v0.36.0.tar.gz"
+  sha256 "4d0c54429f166c31aaef96b9c70a8fc90ed19963e3cc0f2f832abec8ee751fcd"
   license "Apache-2.0"
   head "https://github.com/cozystack/talm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "aa184a0a78a0e492ac0e31f91bd3e6b848c2ee8a13c3c03c33b5e04314df42d4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "093605a417b9f7e2e8bef5a64de4b4fc7f1d61285d78075a8f14f236cb20f2ea"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a7836b4c613a73ba46258f3c6977a7c8ce5ae4ba1a274928031abb22debef138"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8a8fbc96a20e24797ed6d48a9ed26f832617cbc3fc9c8e001577d755b81b6a98"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4ad454982bfd720343c01764e6613fa3a1aee0af468ad70c65e895ae553b7746"
-    sha256 cellar: :any,                 x86_64_linux:  "314f67dca38af98c692290742f6f2247481485fca9ad10d7b405e9f140dcbb2e"
+    manifest_sha256 "3caf346f6149cd67ed6c76fad487eec89f9848b746d4031f2a2ff672e7726854"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fe5724023917cd14f2fac587731c9e5340c6e59ec717e69828c59eeb198ea1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e93787d3df711e7f6614daf1923f5e0434450380b0563f44a4e63bf26526a4ab"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3012237959e6845db3d26c598524514df1ae3810b297ce010593149961c97e10"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a31f4dd2de14f3c80dbe665a3abc1f3012583836ffb449099405955ef0f0cf14"
+    sha256 cellar: :any,                 x86_64_linux:      "e9fb114a3ff5d80645bbd462ac3b962c301e98d2ddbbeca3a3a8451835f4388d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")

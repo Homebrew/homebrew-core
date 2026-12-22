@@ -1,24 +1,24 @@
 class Expert < Formula
   desc "Official Elixir Language Server Protocol implementation"
   homepage "https://expert-lsp.org"
-  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.1.9.tar.gz"
-  sha256 "e1d8cc0479fb91b461373ca55d66a49704fa01376bfcd0e62b8523b563505dff"
+  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.6.tar.gz"
+  sha256 "3610c1ff33abd3b706a8b90689fb3ae16d817fbf75409a70a31f29291ebd504e"
   license "Apache-2.0"
   head "https://github.com/expert-lsp/expert.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "47d4e24586a830fda03277716e0bfd2aadb6219b033c0de78fde165bb3f47f7a"
-    sha256 cellar: :any, arm64_sequoia: "313a0c1e91a815ca0f392a51ec7deed478f5023224a43b3026b581c8d585ceb0"
-    sha256 cellar: :any, arm64_sonoma:  "a54d25e7b0d0393ac975e260a25655ba3b84df1db65bb9cb57ce1279de35c7fe"
-    sha256 cellar: :any, sonoma:        "52cc401498b811626e1efe2d6562d2a6542b43bbfc8b7b22a0457e5553a94e8c"
-    sha256 cellar: :any, arm64_linux:   "fd253b026058cc5aacaa6c57ded7b3f0af27239813b6e845a3bd1e32476affba"
-    sha256 cellar: :any, x86_64_linux:  "5650b4b500d9c9681c83d6e9f2195165d3b22f98d63f24294b1eef370825f372"
+    manifest_sha256 "91cc9e50494d8b2d1c205dfc5450077205a84eeb0d9595f0542e955fad28b3e9"
+    sha256 cellar: :any, arm64_golden_gate: "de4767869a85e230753199dfc296e45c66cddb9697008b41d259a8da2a5779f1"
+    sha256 cellar: :any, arm64_tahoe:       "7a367e7849f0cfcbeca9e57239003eb50e055d63173965d60d8c27f140eb0ff8"
+    sha256 cellar: :any, arm64_sequoia:     "ed52daa4c925389ddb8bf6cd5d6fece28faba99e0b1f9bb679ed5e7899764c6b"
+    sha256 cellar: :any, arm64_linux:       "75bf62aeceeff7b4e3e9eae06f1c06be339324f030e9ffb8cb4cbf29eddcd421"
+    sha256 cellar: :any, x86_64_linux:      "daf080ee3e2dac33a967d82957f4fe4c696e657e3b1dbcab3bb137789f7c4406"
   end
 
   depends_on "elixir" => :build
   depends_on "erlang" => :build
   depends_on "just" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "ncurses"
 
@@ -26,11 +26,22 @@ class Expert < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     system "mix", "local.hex", "--force", "--if-missing"
     system "mix", "local.rebar", "--force", "--if-missing"
+    system "just", "deps"
+  end
 
+  def install
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
     system "just", "install", "--prefix=#{prefix}"
+
+    # Use brewed ca-certificates PEM file instead of the bundled copy
+    cacerts = libexec.glob("expert/lib/*/priv/engine_source/apps/engine/deps/castore/priv/cacerts.pem").fetch(0)
+    rm cacerts
+    cacerts.make_relative_symlink Formula["openssl@4"].pkgetc/"cert.pem"
   end
 
   test do

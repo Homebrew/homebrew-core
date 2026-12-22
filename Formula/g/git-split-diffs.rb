@@ -6,10 +6,13 @@ class GitSplitDiffs < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "449d9420562d11590a28bc55d55a32dda02983bbd86757b45e59c3d5c87c8404"
     sha256 cellar: :any_skip_relocation, all: "2103d2b959bb461d8752cef4f0bd669bf22825c1c90ce375c9c84edaa4631c85"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

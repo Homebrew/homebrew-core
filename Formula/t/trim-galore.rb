@@ -1,8 +1,8 @@
 class TrimGalore < Formula
   desc "Quality and adapter trimming for FastQ sequencing reads"
   homepage "https://github.com/FelixKrueger/TrimGalore"
-  url "https://github.com/FelixKrueger/TrimGalore/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "6dd4d99c10a2d1e740d8e49ee870b1f9a7ccb8ee94c0bc5183d2ae507492aab0"
+  url "https://github.com/FelixKrueger/TrimGalore/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "b7b8652521e1b75deca4ac49dc87e945ddca1f719c34c5337689f47e1cdbbf50"
   license "GPL-3.0-only"
   head "https://github.com/FelixKrueger/TrimGalore.git", branch: "master"
 
@@ -12,18 +12,24 @@ class TrimGalore < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "21715e4c80f487a2e3e4ad673e12cdfa872bde5685597b6790e062be97a275ed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4be9dd3a0cba6a7671eb0e3cbc426e30e621c3754831bcdbf25dfcafed47e9df"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "981fa7a134a77f9ed8af9e91eaf7dfe6e37536a2bea3eb1baab6345fa55b331f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c2475710430a340a61d03036f9b626226e3e2cd7f9a6544fc2ddbfe404488f19"
-    sha256 cellar: :any,                 arm64_linux:   "95e72c2c77cb70c6348c5f5b4ff4053fb9a455ad61ac3ed42e5ea42789cfebdd"
-    sha256 cellar: :any,                 x86_64_linux:  "5b67d87bfc3fd3e780117d9c7aa98485a02f0c39d99f3c0ce1df3df2957efa05"
+    manifest_sha256 "2d817114f7874b74823010946219e679e1f60cf0d8f0fc61dddd3dad501d9e3d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70b9f20afeea89b456561fbb47cd3554d83880a8aa2148342824657d8d6cc8ca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0e0b6d8f1eaaa75f1e60b103d26e0f6add841e55c26b3a7d466a4a7401c4e39"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8edcedcdf7024fc36bbe0c630897435f7a134ec8b7e18677c9ed37eb45112597"
+    sha256 cellar: :any,                 arm64_linux:       "d5314a545b3a729056eea914cd6b03ada846d021afb8094c3bd062fa0d7172bf"
+    sha256 cellar: :any,                 x86_64_linux:      "4454534aa2c065e9a055829cfb6ff4a300c4279236d4c6cb6fadfe078e71692d"
   end
 
   depends_on "rust" => :build
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

@@ -1,8 +1,8 @@
 class Mysqltuner < Formula
   desc "Increase performance and stability of a MySQL installation"
   homepage "https://mysqltuner.com/"
-  url "https://github.com/jmrenouard/MySQLTuner-perl/archive/refs/tags/v2.9.2.tar.gz"
-  sha256 "314113c2179db6b17f409ead367900a5247c18fe5ba77944cb076ba7dee1ee3b"
+  url "https://github.com/jmrenouard/MySQLTuner-perl/archive/refs/tags/v2.9.4.tar.gz"
+  sha256 "8732ea93f2e382463f368fcd8e0445659856371d828262e85e9690e3f43b8f40"
   license "GPL-3.0-or-later"
   head "https://github.com/jmrenouard/MySQLTuner-perl.git", branch: "master"
 
@@ -12,8 +12,11 @@ class Mysqltuner < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "6687cd0dbf7d7a65bb1acfbadd31ed456204b2184dca3f8a1cad8ee91fede8f4"
+    manifest_sha256 "8bf2a63d85b52e76a8fbf2f88fb5e6eb27fce47e0bb7330133249cdc56c095b8"
+    sha256 cellar: :any_skip_relocation, all: "2a13257351682b1d2f1aafab11fbf070804786fd68e0a9634c1cdffcb702a784"
   end
+
+  deny_network_access!
 
   def install
     bin.install "mysqltuner.pl" => "mysqltuner"

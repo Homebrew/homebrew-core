@@ -1,52 +1,51 @@
 class OpensslAT3 < Formula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-3.6.4/openssl-3.6.4.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/openssl-3.6.4.tar.gz"
-  mirror "http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.6.4.orig.tar.gz"
-  sha256 "9bffaa1ad1e07b354c21bd3324ec02fa15579f45a7d0494b3e74bc449b7333ef"
+  url "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz"
+  sha256 "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
   license "Apache-2.0"
+  version_scheme 1
   compatibility_version 1
 
   livecheck do
     url "https://openssl-library.org/source/"
-    regex(/href=.*?openssl[._-]v?(3(?:\.\d+)+)\.t/i)
+    regex(/href=.*?openssl[._-]v?(3\.5(?:\.\d+)+)\.t/i)
   end
 
   bottle do
-    sha256 arm64_tahoe:   "8c7dab98311d025fda379dba80eaf985af1ceca26c403c66318b3c7d43a028b9"
-    sha256 arm64_sequoia: "b7139450ed389be82f807daaadffa778d9c4753a3b2d8f784da1cf7383994ee2"
-    sha256 arm64_sonoma:  "01887accd1964e9940ba516509e948eed9850d58d55cc02ca52c503435750685"
-    sha256 arm64_linux:   "e0f84cb8ab776813a17750423a6ce1b75b870df3ab2c21c54df9ce02646c1e1c"
-    sha256 x86_64_linux:  "73c4159878b98d82e6f4e343ef34a79b74ca2224927d38c0956ce3ea781d6d20"
+    manifest_sha256 "0833735223c12d8a9652b6a36f50a13801553a34ff32aee6c20bb9a8c81096cf"
+    sha256 arm64_golden_gate: "c4a227bd0b48b17941afa50594a4694baae152874cf7a9f37055c79bf8bedee4"
+    sha256 arm64_tahoe:       "1fed5d2f0cda8d96635396c25ef1e277ec4c8adac3f452d1b0d0eea460280e8b"
+    sha256 arm64_sequoia:     "eb56ed4fdd3af6052b641db5185817375af1549d17ec94cdf081c95e680bfe68"
+    sha256 arm64_linux:       "c3a9f078128bec0935cb995dc6bfd8d17d8b2dd3c62d62f25b7865c8758ea097"
+    sha256 x86_64_linux:      "0d6ad376dfe783c1e38a9d53df73a7244c27e71c149b2689708ae01b8b25315d"
   end
+
+  keg_only :versioned_formula
+
+  # https://openssl-library.org/post/2026-09-16-eol30/
+  # OpenSSL 3.5 is a LTS version
+  deprecate! date: "2030-04-08", because: :unmaintained
+  disable! date: "2031-04-08", because: :unmaintained
 
   depends_on "ca-certificates" => :no_linkage
 
   on_linux do
     resource "Test::Harness" do
       url "https://cpan.metacpan.org/authors/id/L/LE/LEONT/Test-Harness-3.52.tar.gz"
-      mirror "http://cpan.metacpan.org/authors/id/L/LE/LEONT/Test-Harness-3.52.tar.gz"
       sha256 "8fe65cfc0261ed3c8a4395f0524286f5719669fe305f9b03b16cf3684d62cd70"
     end
 
     resource "Test::More" do
-      url "https://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test-Simple-1.302224.tar.gz"
-      mirror "http://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test-Simple-1.302224.tar.gz"
-      sha256 "6c366b8ab03553976dd1813940770b60bdb4396e7bbae8c263baa6e96ec52fd7"
+      url "https://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test-Simple-1.302226.tar.gz"
+      sha256 "caddb962eeb0fb3ee474e2b25beed30254638d74407106bbc12bf25e3118ec80"
     end
 
     resource "ExtUtils::MakeMaker" do
       url "https://cpan.metacpan.org/authors/id/B/BI/BINGOS/ExtUtils-MakeMaker-7.78.tar.gz"
-      mirror "http://cpan.metacpan.org/authors/id/B/BI/BINGOS/ExtUtils-MakeMaker-7.78.tar.gz"
       sha256 "43b33c20f8d82dba7cc48f8cd702f8fc9811e9d07880886dfd31b7077bd4a3a6"
     end
   end
-
-  link_overwrite "bin/c_rehash", "bin/openssl", "include/openssl/*"
-  link_overwrite "lib/libcrypto*", "lib/libssl*"
-  link_overwrite "lib/pkgconfig/libcrypto.pc", "lib/pkgconfig/libssl.pc", "lib/pkgconfig/openssl.pc"
-  link_overwrite "share/doc/openssl/*", "share/man/man*/*ssl"
 
   # SSLv2 died with 1.1.0, so no-ssl2 no longer required.
   # SSLv3 & zlib are off by default with 1.1.0 but this may not
@@ -127,9 +126,6 @@ class OpensslAT3 < Formula
 
       and run
         #{opt_bin}/c_rehash
-
-      OpenSSL 3.6 is only supported until 2026-11-01 so the `openssl@3`
-      formula will be downgraded to OpenSSL 3.5 (LTS) in a future update.
     EOS
   end
 

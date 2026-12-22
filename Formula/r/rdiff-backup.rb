@@ -3,24 +3,22 @@ class RdiffBackup < Formula
 
   desc "Reverse differential backup tool, over a network or locally"
   homepage "https://rdiff-backup.net/"
-  url "https://files.pythonhosted.org/packages/e9/9b/487229306904a54c33f485161105bb3f0a6c87951c90a54efdc0fc04a1c9/rdiff-backup-2.2.6.tar.gz"
-  sha256 "d0778357266bc6513bb7f75a4570b29b24b2760348bbf607babfc3a6f09458cf"
+  url "https://files.pythonhosted.org/packages/ab/23/3fab9ee2a2691859bcd99601682806cd86f530bfeaff13d284c5f1f8bfae/rdiff_backup-2.2.7.tar.gz"
+  sha256 "a88a1eb895f3c6c7dcc12d897ab53e301f9f49c9ac61b05039be212891c7d5d7"
   license "GPL-2.0-or-later"
-  revision 2
 
   bottle do
-    rebuild 3
-    sha256 cellar: :any,                 arm64_tahoe:   "ebea57ecc6915c0b154d732cc9694f360c77815e98d8b81948e6e52b3bb881b9"
-    sha256 cellar: :any,                 arm64_sequoia: "2f5ac3490d900871fae7157a93425498112962b41824c0b725dc3a0acd466673"
-    sha256 cellar: :any,                 arm64_sonoma:  "bccc1b81a71c6c37e91412f2083c8922045b07f5a5cf1c11a37924a480f58871"
-    sha256 cellar: :any,                 sonoma:        "9136e68895a67828a273cd4930fcbc2dbf8dbf4598c5ba938d4c2825d1f25c2f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "baba91a650c1813d89435bfe1bcc41463e9fa64ff81d79592c70a7219147216b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "384758ed7f5ab60a60993d6c73f2a835a878c00cd6066ede4e054334aafc7731"
+    manifest_sha256 "d53423265296d93cf25bf3bcc298018fb1f9b7d97cb3d48362029f68e4302f45"
+    sha256 cellar: :any, arm64_golden_gate: "bd794dd0f598c1069b8c19f2ecdbf703dd29d4ad449de318435badb5918eb4bc"
+    sha256 cellar: :any, arm64_tahoe:       "02e02612c2b348abe1ea2bfe25218ffb52e982f6a85789f4d474f13298dea740"
+    sha256 cellar: :any, arm64_sequoia:     "e40643ee8da8d16804b9900c0d872f5de44c3f02258a6c46604583e97f8d4896"
+    sha256 cellar: :any, arm64_linux:       "e2f94b9318635896b15aac24d9f2db6252432a9c6c9ab579b339da3270f0bb0b"
+    sha256 cellar: :any, x86_64_linux:      "6dd27b9aae721d3c8e8f1d9371fbcf85ac3edd118bc01830fa59d24fd9e049ea"
   end
 
   depends_on "librsync"
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages extra_packages: "pyxattr"
 
@@ -33,6 +31,8 @@ class RdiffBackup < Formula
     url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

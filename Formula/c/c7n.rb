@@ -3,8 +3,8 @@ class C7n < Formula
 
   desc "Rules engine for cloud security, cost optimization, and governance"
   homepage "https://cloudcustodian.io"
-  url "https://github.com/cloud-custodian/cloud-custodian/archive/refs/tags/0.9.52.0.tar.gz"
-  sha256 "0994149695058bf9ebfcd345ee8e9d9261de9366856696c582611690e89912be"
+  url "https://github.com/cloud-custodian/cloud-custodian/archive/refs/tags/0.9.53.0.tar.gz"
+  sha256 "4b2bfaabe2d62f2118d0d1ee74011006248822ae1ebc6fefbb67f813244a6628"
   license "Apache-2.0"
 
   livecheck do
@@ -13,16 +13,18 @@ class C7n < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "423cbe275c19c6d19ae77383482170019ee9db912db3965343d427a121089ec2"
-    sha256 cellar: :any, arm64_sequoia: "9c487cbd876770b6901a0d695c5be50f570019b47c88c19061bf897738a1bd46"
-    sha256 cellar: :any, arm64_sonoma:  "89b1d39a891709533916771240af5f46055bf27430a3a0be6f6e30fbd42fc993"
-    sha256 cellar: :any, arm64_linux:   "e81786c2d6ddbc1a4f9d3c489731595e34c17e610e344a0188eaed0280e43908"
-    sha256 cellar: :any, x86_64_linux:  "e3da7282ae35ca6928e4c78386c8dd78b7e09d2412e0d0918aab2fb2638869ff"
+    rebuild 1
+    manifest_sha256 "92209bed15b607bec2e2ec3b74d4097e502ebbf84b0436e7550c990dfd5b6b2f"
+    sha256 cellar: :any, arm64_golden_gate: "d8bfb1bd8df74b73afd88e2a33fde9fd4d1fdb42b7a677a9d1e17b81fdcf2174"
+    sha256 cellar: :any, arm64_tahoe:       "0ac26c46b65095f865d3314ffffeb66776871c93c0a7153fc207a46a898f9801"
+    sha256 cellar: :any, arm64_sequoia:     "01108cb118124a596c55911adcf461fb4b9af32d107ba47c7be6b3ae23c9474d"
+    sha256 cellar: :any, arm64_linux:       "7b47743d9f5191949ef57796335bfa95b2645e7b242786414d8e09862a0e6ac8"
+    sha256 cellar: :any, x86_64_linux:      "c6a0b6b350189b897291b2b3aec16f1a70b1ed9776163dfae9bd05a79bee76a6"
   end
 
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
 
   pypi_packages exclude_packages: ["cryptography", "rpds-py"]
@@ -38,13 +40,13 @@ class C7n < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/5c/0c/b14374e9458030076cd22ff9381cf86d170f31b648fd901db1d88011094b/boto3-1.43.87.tar.gz"
-    sha256 "8d9521c7c292194b8ce9fb61043d52e45cdba29b5f690981f3eb5e75103ba57d"
+    url "https://files.pythonhosted.org/packages/59/d3/fa092ae1c109100d0c5c14c69a316cd6d53c05fb57183fa77b1fcdef86ce/boto3-1.43.111.tar.gz"
+    sha256 "5ae342a16c848909cd42d4be404f69d9082e5705460198d4d3327eca5f6cddcb"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/97/c4/64ebb159810a9840c57659f3ed98439bbc5680dc9708e3b08212deea301a/botocore-1.43.87.tar.gz"
-    sha256 "928598e7275fa70385d7f694d60d59afe115a0b914cc699dbf3eb60954c23bf1"
+    url "https://files.pythonhosted.org/packages/6c/43/257e97270ddd6833fd54b11e544a09b441b02f8c731bdeb29b90479be565/botocore-1.43.111.tar.gz"
+    sha256 "44d5e80962ac6cb9e85af72667b77c9586451e3328ab0ce33195380767e213d8"
   end
 
   resource "jmespath" do
@@ -93,9 +95,11 @@ class C7n < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -1,17 +1,17 @@
 class Modsecurity < Formula
   desc "Libmodsecurity is one component of the ModSecurity v3 project"
   homepage "https://github.com/owasp-modsecurity/ModSecurity"
-  url "https://github.com/owasp-modsecurity/ModSecurity/releases/download/v3.0.16/modsecurity-v3.0.16.tar.gz"
-  sha256 "739be3c71b1939f14e91afe1eeae654acbd440da11bd29790458840bc315b4c0"
+  url "https://github.com/owasp-modsecurity/ModSecurity/releases/download/v3.0.19/modsecurity-v3.0.19.tar.gz"
+  sha256 "4e8f62b55980e8fc922750878105be7720a8f3286faafa57a2bf8c3f5a68dc81"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c5da00e5e5acf53ce53798e9e0bfcd768d6b46f4063ca021d589165d00a7cd84"
-    sha256 cellar: :any, arm64_sequoia: "ed15406a6e8b0194ba73746044697c4b89941c1aeffe7cb470f5510fc2a96366"
-    sha256 cellar: :any, arm64_sonoma:  "2defe052614124fa7e20e16358c4d18429009a78028d9bb1bb0eff5d04f19878"
-    sha256 cellar: :any, sonoma:        "48b159b5e26675c53e6fe6d0f54d8d77cfe3b9f5b5b3a29859a6d61f97b71a68"
-    sha256 cellar: :any, arm64_linux:   "00cb4763e7114913214907f09f3064aa5d31c1b01468ddef6dd27f9591b4f81c"
-    sha256 cellar: :any, x86_64_linux:  "44b13d984cff8b0f4b75ac029cc6bf69f55990dea11efd4e2902753113350a2f"
+    manifest_sha256 "cfdc07a1c4101ba03cca8ac9f82d7c12caba53e1165c5cf918a78b5477d11a5f"
+    sha256 cellar: :any, arm64_golden_gate: "ceb1a76302a747fff10642cc3a53533e741c0c2eff035c7660f6a3a7b9f1c150"
+    sha256 cellar: :any, arm64_tahoe:       "5b15598d8dd83f3262112eaf43df3711311e187b7f24707da9f6381c3b660bc6"
+    sha256 cellar: :any, arm64_sequoia:     "220b99fa566e0e381a7d5f8bc348d444535062119e3d53c494deca463335e3c0"
+    sha256 cellar: :any, arm64_linux:       "74b90cfdf3c38a6734abfb6b53c3b3d320a1757f105f3d5d778c6c37974642e3"
+    sha256 cellar: :any, x86_64_linux:      "b5356fd48ea8967d9fa5117b27b9f4ff4d1af6d897dbc4a1fc9f06adb17e983e"
   end
 
   depends_on "autoconf" => :build
@@ -25,6 +25,8 @@ class Modsecurity < Formula
 
   uses_from_macos "curl", since: :monterey
   uses_from_macos "libxml2"
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"

@@ -1,8 +1,8 @@
 class Libhdhomerun < Formula
   desc "C library for controlling SiliconDust HDHomeRun TV tuners"
-  homepage "https://www.silicondust.com/support/linux/"
-  url "https://download.silicondust.com/hdhomerun/libhdhomerun_20260313.tgz"
-  sha256 "792d43b98bdc146fa8872f8205f4f8feb1c1d5557e3c77edda6b6b1ede9b9db0"
+  homepage "https://github.com/Silicondust/libhdhomerun"
+  url "https://download.silicondust.com/hdhomerun/libhdhomerun_20261212.tgz"
+  sha256 "a2e02fb74096a029fc6456f6a2c3f2efcbbd4d3d0ac5e9c55e949444ab4e6f42"
   license "LGPL-2.1-or-later"
 
   livecheck do
@@ -12,13 +12,15 @@ class Libhdhomerun < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "c40ac7a094030a4f15e9edfac94ce0bf0d47742edaf0c035d021222527f6c174"
-    sha256 cellar: :any,                 arm64_sequoia: "a3340353584c80d273aff9acee853ae3320c54c3f897daf1d4208f8c9aa9cbcd"
-    sha256 cellar: :any,                 arm64_sonoma:  "adf8fe192ddd194186516644c31ac80031062e009ddb03dd653834e1b09f1be1"
-    sha256 cellar: :any,                 sonoma:        "17c9afa4faba64af7726035a5b87fd326661c1f11fafcb5d935e53268a84f3af"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f742f0f12a70fc98c70ce3ee227295f3bd83f5211004cf3e2f3f1a6d37bb435b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "573a0aed2cc1bed2f790a9e4bf13bc50f5860b9e10c9b241edcdae9510ceac86"
+    manifest_sha256 "503603b0420afa0fbd92ff3e89e225fd7774af52505fa024cb1a1503bc9a7525"
+    sha256 cellar: :any, arm64_golden_gate: "5b36aef6a93ba7d27aa42b31fa23a12b451688ea036046d343457020e5e74ee8"
+    sha256 cellar: :any, arm64_tahoe:       "06c2be99a53ffaa5124b8fde1f3cfd18b1aed2f4bf713eace503bfeed3988234"
+    sha256 cellar: :any, arm64_sequoia:     "6c6e96320dcdf1700b0f9b113682aadd7deae41b5e400d25efb9a313a5f077e3"
+    sha256 cellar: :any, arm64_linux:       "2195d85b22366fd81cda0e1c49f11f6122d3971de1edebfb675607709709248a"
+    sha256 cellar: :any, x86_64_linux:      "691f514dd43a06847d33aa4e1776ab0a566758650cea4a440413f79ba3b133fa"
   end
+
+  allow_network_access! :test
 
   def install
     suffix = if OS.mac?

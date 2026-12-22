@@ -1,17 +1,17 @@
 class Xroar < Formula
   desc "Dragon and Tandy 8-bit computer emulator"
   homepage "https://www.6809.org.uk/xroar/"
-  url "https://www.6809.org.uk/xroar/dl/xroar-1.12.1.tar.gz"
-  sha256 "ba525225fbd732c4dbf2cbb571dc9d2810fd9dcedf0482133cf637e2eef61f88"
+  url "https://www.6809.org.uk/xroar/dl/xroar-1.13.1.tar.gz"
+  sha256 "75251696df8053d2fd6c02c30fc6f02506f074dbf9cc2fc6eaf2183a3739be7c"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "45fc17a5ef64c9f5d03568ab92be47a74f2e063445e22ea7b080216c10616b02"
-    sha256 cellar: :any, arm64_sequoia: "3ce570ced666937ec8de3b7cd32a1365cf1856954e4ab7c9eb518ff000ea83bb"
-    sha256 cellar: :any, arm64_sonoma:  "e73e983da1247571d0d820fff89dcb0838992c0b902becc7b6cdb72453bc8a83"
-    sha256 cellar: :any, sonoma:        "0541fa0834dfdbcf8a72f3dbf1367b0649b335a32e03f6a5600f9e4bb33f5660"
-    sha256 cellar: :any, arm64_linux:   "f21256affa2a7f37611b453f19249adce26768f650eee897d64f722d66b3617f"
-    sha256 cellar: :any, x86_64_linux:  "db0cc1aeeaa264958470c4da85d1a17bbee5a28068510fb7a6f399e2c3a62b41"
+    manifest_sha256 "7b52841968de023d05133b4b70af347c1ba3d3b1b904ef8e0d2fee0b2ba5beec"
+    sha256 cellar: :any, arm64_golden_gate: "907102152aca4756e8de67a34cad2c3680bed7114a922811bbd8cc99ab99402a"
+    sha256 cellar: :any, arm64_tahoe:       "9311a78f485ab94417bff88fece1997147012afefe0b913c85d92cdbda06756f"
+    sha256 cellar: :any, arm64_sequoia:     "8a6aeaf56d22e4428a8cbe54046a1753f731a4b9c874eb3410d940d16884ae56"
+    sha256 cellar: :any, arm64_linux:       "4c651acfa66e4d6c4905f3f5c1c599444781528cc206e1f021db070941a81951"
+    sha256 cellar: :any, x86_64_linux:      "6ef152807a40a61029abfc231808fcfe3c07372ef32923430823ff1eb199b8b0"
   end
 
   head do
@@ -23,6 +23,7 @@ class Xroar < Formula
     depends_on "texinfo" => :build
   end
 
+  depends_on "pkgconf" => :build
   depends_on "libpng"
   depends_on "libsndfile"
   depends_on "sdl2-compat"
@@ -34,12 +35,15 @@ class Xroar < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
 
     system "./autogen.sh" if build.head?
-    system "./configure", "--disable-silent-rules", "--without-x", *std_configure_args
+    # Keep SDL3 from being selected through sdl2-compat's transitive dependency.
+    system "./configure", "--disable-silent-rules", "--without-x", "--with-sdl2", *std_configure_args
     system "make", "install"
   end
 

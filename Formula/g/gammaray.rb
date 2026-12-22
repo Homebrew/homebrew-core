@@ -1,20 +1,18 @@
 class Gammaray < Formula
   desc "Examine and manipulate Qt application internals at runtime"
   homepage "https://www.kdab.com/software-technologies/developer-tools/gammaray/"
-  url "https://github.com/KDAB/GammaRay/releases/download/v3.4.0/gammaray-3.4.0.tar.gz"
-  sha256 "bcac8aa24671bcfd563213f5cfd9e61cf555b22ee3896e8111a5c3a588aacadf"
+  url "https://github.com/KDAB/GammaRay/releases/download/v3.5.0/gammaray-3.5.0.tar.gz"
+  sha256 "d5da64e35bf6734bdb93c0f7f5405f7d29e0bafeb848cf6b228ad9cc27eff564"
   license "GPL-2.0-or-later"
-  revision 1
   head "https://github.com/KDAB/GammaRay.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "c0223fd056506e3eabc4fdde27eca3ee0b7d95c2b2d8d3dee7c028f7344873b1"
-    sha256 cellar: :any, arm64_sequoia: "1620f3ce5fc6abac6d87e80022ea773b496e13dc5b69191c1f45a89152577e54"
-    sha256 cellar: :any, arm64_sonoma:  "1c69fefd316a5da83b5dcff89924fa549ecf66a9f8979fc4b4dcad760de528fe"
-    sha256 cellar: :any, sonoma:        "81f1b1ed7c0eb5daf8c4504506911c5f5c0c90e9d026d5b030371f7d8a2d9e32"
-    sha256 cellar: :any, arm64_linux:   "72277a6183c81c8e71994b248be74f1d5532dcfca6f7edbdd1b21a037c864ddc"
-    sha256 cellar: :any, x86_64_linux:  "b5b2546e543d8565d1f487cba7b7a8eb974aff43da5f18f6a1d676e609533ddd"
+    manifest_sha256 "751e435be55ac047c04b122612f9c4573178063b5b3e28be4b1b73d701d76ac0"
+    sha256 cellar: :any, arm64_golden_gate: "e33fe1cb84501eec0c4a7f71399a20751fe0e1f8aba2e5bdea3496269e14b066"
+    sha256 cellar: :any, arm64_tahoe:       "7802554b58f52a322f4f1863cc9477f5d70a73bfb821d2ed55dc1b66220f49da"
+    sha256 cellar: :any, arm64_sequoia:     "bba689ef7626220b44a2b4a7be3d3cd2d9b054fc3f54838be83a0a3a7521d041"
+    sha256 cellar: :any, arm64_linux:       "8aca2f8784746d472ab682d45da5a83538ca3f0bfb109d8496f8b6572336c86d"
+    sha256 cellar: :any, x86_64_linux:      "cef644ae53f09ffddaff2d266c5734a3171cb8bb6abd5021cfbdbe3d5e4786fb"
   end
 
   depends_on "cmake" => :build
@@ -43,13 +41,7 @@ class Gammaray < Formula
     depends_on "wayland"
   end
 
-  # Make rootPath follow symlink to support linked keg.
-  patch do
-    url "https://github.com/KDAB/GammaRay/commit/23e98b93e4e430806a43f6cfa5b1dd0ee1ee1c80.patch?full_index=1"
-    sha256 "aed9d33a97b4c2dbe11eaff0d06554aa4f80fc2ca10e0f34f1a55526da79423a"
-    type :backport
-    resolves "https://github.com/KDAB/GammaRay/pull/1126"
-  end
+  deny_network_access!
 
   def install
     rpaths = [rpath]

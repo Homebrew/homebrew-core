@@ -3,19 +3,24 @@ class Vermin < Formula
 
   desc "Concurrently detect the minimum Python versions needed to run code"
   homepage "https://github.com/netromdk/vermin"
-  url "https://files.pythonhosted.org/packages/24/7b/2c1b403f2a844e1acb36694fc336e323df742f7f752edb4188311ad43f9e/vermin-1.8.0.tar.gz"
-  sha256 "3621955ac2a2950175c5b4a9b2fc3bd24bd416da0388893c9eb6971264e4ca1f"
+  url "https://files.pythonhosted.org/packages/28/5c/bf551b0f7fa891764451443aa69eec3d41b3db8d2db8d80973ac19a33b3e/vermin-1.9.3.tar.gz"
+  sha256 "ea3e7aab97a77544d416d64bf3827950ef88d74c288736fdf366a87190874b43"
   license "MIT"
   head "https://github.com/netromdk/vermin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "0ec82df48d8d1c8e0793fd34b3217b2d11a572c624ab770b4c2adaa7e1d6e5a4"
+    manifest_sha256 "67319668bdc04cd57523d54e34f3e718d36e3df0a1eab9e6f82d0439e98b1433"
+    sha256 cellar: :any_skip_relocation, all: "b49754dd49b8dbf35a2670fa152fbe999a40116b3dd46afdaa61c55e335788b9"
   end
 
-  depends_on "python@3.14"
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15"
+
+  deny_network_access!
 
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   test do

@@ -4,16 +4,8 @@ class Pypy310 < Formula
   url "https://github.com/pypy/pypy/archive/refs/tags/release-pypy3.10-v7.3.19.tar.gz"
   sha256 "48648aa0a63f4e5fa30315e06b27999ea7157da68a8d4503ebc4a7ee308b5f66"
   license "MIT"
+  revision 1
   head "https://github.com/pypy/pypy.git", branch: "main"
-
-  bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b80a1002fd362e89ae2e3353ce566cd4d0e71a1f2c9fa29c1320a28d925dc630"
-    sha256 cellar: :any, arm64_sequoia: "13d02f7c456b3561f313153df622cb3c8291104669bfa10c2c9b99a39c7a701d"
-    sha256 cellar: :any, arm64_sonoma:  "8c19c7d138dabdb6e6caca03d190132722ede28c816b02e607cb4f1a89d9bb68"
-    sha256 cellar: :any, sonoma:        "d825e5ab5629a4da05ca828ca78288653e5235dca4eaddbd003078a7d11a35d1"
-    sha256 cellar: :any, arm64_linux:   "f90b17c54b31bc396034479dadef0461ba7882b109c2c85c55e5dbcd04a6cff1"
-    sha256 cellar: :any, x86_64_linux:  "6bb389560952b0632d23c74ee4cc871bb658e30960fbfed02cea97ed4d677a5b"
-  end
 
   # PyPy 3.10 was dropped in 7.3.20 and source tarballs have been removed
   deprecate! date: "2026-06-22", because: :deprecated_upstream
@@ -46,17 +38,15 @@ class Pypy310 < Formula
 
   # always pull the latest pip, https://pypi.org/project/pip/#files
   resource "pip" do
-    url "https://files.pythonhosted.org/packages/b7/06/6b1ad0ae8f97d7a0d6f6ad640db10780578999e647a9593512ceb6f06469/pip-23.3.2.tar.gz"
-    sha256 "7fd9972f96db22c8077a1ee2691b172c8089b17a5652a44494a9ecb0d78f9149"
+    url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
+    sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
   end
 
   def abi_version
     stable.url[/pypy(\d+\.\d+)/, 1]
   end
 
-  def newest_abi_version?
-    self == Formula["pypy3"]
-  end
+  allow_network_access! [:build, :test]
 
   def install
     # Avoid statically linking to libffi
@@ -119,7 +109,7 @@ class Pypy310 < Formula
     lib.install_symlink libexec/"bin"/shared_library("libpypy#{abi_version}-c")
     include.install_symlink libexec/"include/pypy#{abi_version}"
 
-    if newest_abi_version?
+    if self == Formula["pypy3"]
       bin.install_symlink "pypy#{abi_version}" => "pypy3"
       lib.install_symlink shared_library("libpypy#{abi_version}-c") => shared_library("libpypy3-c")
     end
@@ -159,11 +149,6 @@ class Pypy310 < Formula
     EOS
   end
 
-  # The HOMEBREW_PREFIX location of site-packages
-  def site_packages(root)
-    root/"lib/pypy#{abi_version}/site-packages"
-  end
-
   # Where setuptools will install executable scripts
   def scripts_folder
     HOMEBREW_PREFIX/"share/pypy#{abi_version}"
@@ -171,7 +156,7 @@ class Pypy310 < Formula
 
   # The Cellar location of distutils
   def distutils
-    site_packages(libexec).parent/"distutils"
+    libexec/"lib/pypy#{abi_version}/distutils"
   end
 
   test do

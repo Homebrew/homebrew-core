@@ -1,24 +1,27 @@
 class Wmbusmeters < Formula
   desc "Read wired or wireless mbus protocol to acquire utility meter readings"
   homepage "https://github.com/wmbusmeters/wmbusmeters"
-  url "https://github.com/wmbusmeters/wmbusmeters/archive/refs/tags/3.0.0.tar.gz"
-  sha256 "d1bfc90db81e0340b806151f6c05337e9a0be3d5418c625e18bb137f45fb6ed7"
+  url "https://github.com/wmbusmeters/wmbusmeters/archive/refs/tags/3.1.1.tar.gz"
+  sha256 "973278c4febc57faa15854879d12c0e36beebea9ea5374f15717d7f727b6b246"
   license "GPL-3.0-or-later"
   head "https://github.com/wmbusmeters/wmbusmeters.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6fe2c42deaddacdd876bc496e814ee84c2821ee9d38f2cc86b760b7538bb42c5"
-    sha256 cellar: :any, arm64_sequoia: "c31c6432c57e2a1bcb220fbed474f5ec6a0b0c57bebb2d1cce2a355e4fa5673c"
-    sha256 cellar: :any, arm64_sonoma:  "9ffbd595ef709f53a2181a134d6f1d88230ecfcbbd10bb708a6779fc2994b831"
-    sha256 cellar: :any, sonoma:        "b925711df363a619dabd00d46f780d4a72e612be4cabb0554b444847a6a10d6b"
-    sha256 cellar: :any, arm64_linux:   "d012dacb1ad806412121128c76ed5c62dde3480efbaf2f14b2a94e411f559c32"
-    sha256 cellar: :any, x86_64_linux:  "29171c7a663c1f19b054d22c8f9f51153a614f3d88c7748bd6531565be40b603"
+    manifest_sha256 "35708588a7e0b2f8c26d40e85b58577f7e24c123e7cccc24db6612ca363e3e14"
+    sha256 cellar: :any, arm64_golden_gate: "e2fd559d09ce4b94e64365709bd53698458bc7311b72e018cd49d1c31638d789"
+    sha256 cellar: :any, arm64_tahoe:       "165c7c7669b9723691e0b865a970bc87361181b8baaea3d235604f7b16c74451"
+    sha256 cellar: :any, arm64_sequoia:     "3839673c5bfcee34e30287bd63423d54f4afbbadd489331c516d4c1e5a63969f"
+    sha256 cellar: :any, arm64_linux:       "ef2840dcfb127f700e435959666ff59b85cc685cb46381a36d5a12511f800a62"
+    sha256 cellar: :any, x86_64_linux:      "b6d9f2355e80f75641e8463c9b0013106e967421c619e34fa2f9f7ff6bd3e1f8"
   end
 
   depends_on "pkgconf" => :build
   depends_on "librtlsdr"
   depends_on "libusb"
+
   uses_from_macos "libxml2"
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

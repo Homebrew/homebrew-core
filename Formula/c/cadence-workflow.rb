@@ -2,8 +2,8 @@ class CadenceWorkflow < Formula
   desc "Distributed, scalable, durable, and highly available orchestration engine"
   homepage "https://cadenceworkflow.io/"
   url "https://github.com/cadence-workflow/cadence.git",
-      tag:      "v1.4.1",
-      revision: "3410187d214d4b6bc19fd74e34b8cb11d112f93c"
+      tag:      "v1.4.6",
+      revision: "38f144ab0fbea13b9e26d4267a67e6adef66e350"
   license "Apache-2.0"
   head "https://github.com/cadence-workflow/cadence.git", branch: "master"
 
@@ -16,17 +16,24 @@ class CadenceWorkflow < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "83967799528abc05e2d8d4cdc63eb2310a26eabdee9103ed2fe6d8f162ade0af"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "940105d1f7548ae8aac4e1c36014c2d0dc6f668fa6ce43247fe8864a4b734b4a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1fe5ed3fc9fe5ebf020dda5d58892915aed73725deb67854e596837e755448b9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "66c97e89bc92c2b3b032493454c80f44591c4dde2f5161980b4b8e04548ca374"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cc8686c857b14d9a8bf8c01e4dba2a1f02146e95803cafa3e93579e16d55e51e"
-    sha256 cellar: :any,                 x86_64_linux:  "d5d49406904313d8865c861eaafddbbb850d7feab408b8aead5f14e8a078be5b"
+    manifest_sha256 "92aef75b8aaa8fb75a3455bd87e13679717d1372392e83188e6ea0163bc6ae36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "77a44358c215281c7f191695c5bf1e8a82993011f0bbea81200669c4b1fa2230"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "068c095affc7d31b44ebd6e5a8a4088af3fd9de56dde33cf09de9441d560982f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "671f8a77241bbab443a7d1d385c8a3b2384c8d8540ef26c045678d1adc61e444"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "98dc255a8a8b8499f228907b990f87c40558c8353057aedb84f5f5f9f407ee46"
+    sha256 cellar: :any,                 x86_64_linux:      "379d20d2f7db3b89b57f508e38ad7baaa6d5b2347ecd2ccb6310d66b6ea35b3a"
   end
 
   depends_on "go" => :build
 
   conflicts_with "cadence", because: "both install an `cadence` executable"
+
+  # `test do` block binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", ".just-build"

@@ -1,8 +1,8 @@
 class Bitrise < Formula
   desc "Command-line automation tool"
   homepage "https://github.com/bitrise-io/bitrise"
-  url "https://github.com/bitrise-io/bitrise/archive/refs/tags/v2.43.3.tar.gz"
-  sha256 "e58c06dea561b206f4bc0e7677a6e1d8baed6997765c3542f22dc73fbcfb8dd5"
+  url "https://github.com/bitrise-io/bitrise/archive/refs/tags/v3.4.1.tar.gz"
+  sha256 "a9f7b2cc10857167c875124b301681b5fce02bacf52d02691943f9aba4025a57"
   license "MIT"
   head "https://github.com/bitrise-io/bitrise.git", branch: "master"
 
@@ -12,16 +12,24 @@ class Bitrise < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5c068a55b44f9fa7bdf4b9ac206eba07fb4ebc2d2ba9e9ee2878e6e4079e5fcf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5c068a55b44f9fa7bdf4b9ac206eba07fb4ebc2d2ba9e9ee2878e6e4079e5fcf"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5c068a55b44f9fa7bdf4b9ac206eba07fb4ebc2d2ba9e9ee2878e6e4079e5fcf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ac28e8060a679bca7b1967afc57ab50185bc860648fc086d6d41176053319ef9"
-    sha256 cellar: :any,                 x86_64_linux:  "b105a12fce957f6d9d428bb8d0a8fac44ba914afa822ae0d03cc96280e6eb17f"
+    manifest_sha256 "3bddd00bf6372b43f68148d19ab93b40f546aff6d5eb12ab968a8626552cf19f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e66b1b3dee4c03a9bdcc20a63b0a13802aed26678c9930ecc70f5bca9aa476d0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e66b1b3dee4c03a9bdcc20a63b0a13802aed26678c9930ecc70f5bca9aa476d0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e66b1b3dee4c03a9bdcc20a63b0a13802aed26678c9930ecc70f5bca9aa476d0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f34589353ade8562ad105fafaccc35f9eebd224f95d3e37af61995a8933a6549"
+    sha256 cellar: :any,                 x86_64_linux:      "2709700be0fca127d0fab21eb0e18068b664171db6c3dceccc62fe67ab494639"
   end
 
   depends_on "go" => [:build, :test]
 
   uses_from_macos "rsync"
+
+  # Test downloads the envman and stepman tools and the step library
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

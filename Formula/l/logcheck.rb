@@ -11,6 +11,7 @@ class Logcheck < Formula
   end
 
   bottle do
+    manifest_sha256 "dd7a851b7515949a3eced7bb4cb460962bf26ef996023a0433a77b947659236f"
     sha256 cellar: :any_skip_relocation, all: "19ea8aec29460a47f04121aea1ff7151a215179bff66fd3091cb546664ed74dd"
   end
 
@@ -18,9 +19,11 @@ class Logcheck < Formula
     depends_on "gnu-sed" => :build
   end
 
+  deny_network_access!
+
   def install
     # use gnu-sed on macOS
-    ENV.prepend_path "PATH", Formula["gnu-sed"].libexec/"gnubin" if OS.mac?
+    ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
 
     # Fix dependency on `dpkg-parsechangelog`
     inreplace "Makefile", "$$(dpkg-parsechangelog -S version)", version.to_s

@@ -1,8 +1,8 @@
 class Zpaqfranz < Formula
   desc "Deduplicating command-line archiver and backup tool"
   homepage "https://github.com/fcorbelli/zpaqfranz"
-  url "https://github.com/fcorbelli/zpaqfranz/archive/refs/tags/64.8.tar.gz"
-  sha256 "051b903b34bbdd98af2bc94558119f48b81bfa382a3ea8c507788f0751ddeda4"
+  url "https://github.com/fcorbelli/zpaqfranz/archive/refs/tags/66.7.tar.gz"
+  sha256 "490ae731c04cc1008925a72488e1a5f62457d0829afda2c47c0b412f66ebfdf4"
   license all_of: [:public_domain, "MIT", "Zlib", "Unlicense", "BSD-2-Clause", "Apache-2.0"]
   head "https://github.com/fcorbelli/zpaqfranz.git", branch: "main"
 
@@ -14,12 +14,12 @@ class Zpaqfranz < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4fd1a25bc69e290ce43891bc84094c1957f269c81c5c0c1becd86cd27c2a5ac7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3587224af19043dab95664ed1177c522b0b48aa07f4112aec39fe26144d86e13"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "da0fc868b5f9d331f7de9bfd26db91237b60addbff90a6be982320e85a1dc483"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c6b9e24c6222392d2aa62e1a5ca59a7804f45f769acd5df039a899063e59cbc5"
-    sha256 cellar: :any,                 arm64_linux:   "8257c88ac8c28d293bf9e33a6ab7976539df225965c869188c2b7eb242f55319"
-    sha256 cellar: :any,                 x86_64_linux:  "24a956caa2761b5594b378f38d4dde946b681e23c1376925966c9772d2775520"
+    manifest_sha256 "06195405ceaf936786a63b9912c288516eeded8fac4a7d78eb61b8e12525527b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5396735deef0cb5311553f4c8047cae5fb83ef651a7847e2646b9cdc7b4d077c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "986c0f0a089437a98ef9b44717491169eb4a8b61b8fc696c62c0b00c0cfb3134"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f89437de46f8b2961d3cc7fd7bb5616693f26a36a0da3b6ed75951b2dba0d278"
+    sha256 cellar: :any,                 arm64_linux:       "1be18a3434814d163c8b4a612cd7a7fd92589cef8f99c217f40bc31584359a70"
+    sha256 cellar: :any,                 x86_64_linux:      "a1998e0ededa6f0fbb338f3f6dcc937c834af43c3b0dfcee0eb292884747fbd5"
   end
 
   deny_network_access!
@@ -30,7 +30,7 @@ class Zpaqfranz < Formula
     # JIT only works on Intel (might work on Linux aarch64, but not Apple Silicon)
     ENV.append_to_cflags "-DNOJIT" unless Hardware::CPU.intel?
 
-    system "make", "install", "-f", "NONWINDOWS/Makefile", "BINDIR=#{bin}/#{name}"
+    system "make", "install", "-f", "NONWINDOWS/Makefile", "PREFIX=#{prefix}"
     man1.install Utils::Gzip.compress("man/zpaqfranz.1")
   end
 

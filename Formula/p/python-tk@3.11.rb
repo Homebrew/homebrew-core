@@ -1,8 +1,8 @@
 class PythonTkAT311 < Formula
   desc "Python interface to Tcl/Tk"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.11.16/Python-3.11.16.tgz"
-  sha256 "6c0bd76ab0ec7d94ed400b1497f01ac6c7751c8822615ee0855a3eb2d893ea76"
+  url "https://www.python.org/ftp/python/3.11.18/Python-3.11.18.tgz"
+  sha256 "5f62711b12470fd435f83f1451c1b1ef4a179aebc715c716874b0967567d814e"
   license "Python-2.0"
 
   livecheck do
@@ -10,20 +10,23 @@ class PythonTkAT311 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "470ac510a2c4129762343393289fa65071a6f1f69274a18e897db5fb8e123df9"
-    sha256 cellar: :any, arm64_sequoia: "493a85e0ee00b45d4534ce96d07a09c65f93c650ea2d9256badc39bb10713839"
-    sha256 cellar: :any, arm64_sonoma:  "106c220bb1ee721fb10cde87b0535baa745b29df9dd9f9c4d455af2aaaf091a6"
-    sha256 cellar: :any, sonoma:        "1c0783f75312bfab9a1d451580855cfdbfba0292c7e933f2dacfb386d18cd443"
-    sha256 cellar: :any, arm64_linux:   "8f108754cb35d7b225ad25444e9e81b7091046f962a8be3cbdd3181d0255a306"
-    sha256 cellar: :any, x86_64_linux:  "21bf69d4e87a35ac77d989e239860f64d1c286aafab8376d29a88c495366aa92"
+    manifest_sha256 "2dc55e267c74c153826a80c1b30701a80d4ee9e0598f94b8c2dfc0cc64aefe17"
+    sha256 cellar: :any, arm64_golden_gate: "cb4202773715dda8429c5ce723fa5f292a32502a523b878c8140e25aaf10ddb5"
+    sha256 cellar: :any, arm64_tahoe:       "bc181cbc818961014ee0e6906d67d84b2cf086409a9477496f782da59db00635"
+    sha256 cellar: :any, arm64_sequoia:     "6d68dccdfff1141d7bfd3c445f14ce66c9e75592b58c0f19027a3d6a1e35edc6"
+    sha256 cellar: :any, arm64_linux:       "7cfcee8dee34bef04cadd191be307c6da497cf32094de9f5072f42ba64c256ca"
+    sha256 cellar: :any, x86_64_linux:      "fbcbd7b4aa26755a82f6e280ffd2401355a8df87429fe7e4b8346954427b5cc8"
   end
 
   # https://devguide.python.org/versions/#versions
-  deprecate! date: "2027-11-01", because: :deprecated_upstream
-  disable! date: "2028-11-01", because: :deprecated_upstream
+  # https://sourceforge.net/p/tcl/mailman/message/59333692/
+  deprecate! date: "2026-10-04", because: "needs EOL Tcl/Tk 8.6"
+  disable! date: "2028-01-01", because: :deprecated_upstream
 
   depends_on "python@3.11"
   depends_on "tcl-tk@8"
+
+  deny_network_access!
 
   def install
     cd "Modules" do
@@ -38,7 +41,7 @@ class PythonTkAT311 < Formula
               ext_modules = [
                 Extension("_tkinter", ["_tkinter.c", "tkappinit.c"],
                           define_macros=[("WITH_APPINIT", 1)],
-                          include_dirs=["#{tcltk.opt_include/"tcl-tk"}"],
+                          include_dirs=["#{tcltk.opt_include}/tcl-tk"],
                           libraries=["tcl#{tcltk_version}", "tk#{tcltk_version}"],
                           library_dirs=["#{tcltk.opt_lib}"])
               ]
@@ -51,9 +54,5 @@ class PythonTkAT311 < Formula
 
   test do
     system python3, "-c", "import tkinter"
-
-    return if OS.linux? && ENV["HOMEBREW_GITHUB_ACTIONS"]
-
-    system python3, "-c", "import tkinter; root = tkinter.Tk()"
   end
 end

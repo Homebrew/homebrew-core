@@ -1,8 +1,8 @@
 class Prog8 < Formula
   desc "Compiled programming language targeting the 8-bit 6502 CPU family"
   homepage "https://prog8.readthedocs.io"
-  url "https://github.com/irmen/prog8/archive/refs/tags/v12.3.2.tar.gz"
-  sha256 "aba6dac673944129ca96e600ffd7e03c122a15e2015978a431bbdcbd9ac89a73"
+  url "https://github.com/irmen/prog8/archive/refs/tags/v14.0.tar.gz"
+  sha256 "f8e6b387d72c129cb4ba851cca82bd2798826853f017a1b8723378aab2b7b30d"
   license "GPL-3.0-only"
 
   livecheck do
@@ -11,11 +11,12 @@ class Prog8 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "80bf0a7ab61a6b6f1614fd44a9a3f5607aadbbbf72842ef3a57ad3dff130ffc2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "694c56625db1ffc1d706454603445cf0b44860a24f9b8988a43e478cfb9c6d6a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c78b3e3deaf665e2e06a33304aa2d9bc48eee31f4583de95ecf894922ebe3c7a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bd144766ff9a02fa0f9ee6359817a7f7e0a044e5ec03dae7a8cb6eed82d8a067"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5b84af0aecd3c7f01dc7f2ae2d30b432cef0d041dae705c637eed9c4f4029fdc"
+    manifest_sha256 "4eae9b30a5b68262db46a428d5098e3d2ad3bc5a0967791611ae244a2a5a0fa6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "378fef63a3b4ff7046e1db0752c8084479594751e73ed5efe23f07bbebcc9c17"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0de0f624eb3eb55556f69e4ebadedfab290b079851a44360ec611d71cdebf036"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e05649f8ad07e93ff4123e51b79ccba105b3e3056ef5852a3ac4242c7b6d634f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d38670894bf265060dc104191e7444ca70fb432b1ad3d211a683ac5cec6c47ad"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "33ba979f7a19196974c21eef6dae2ff6ff1a8dbf12bfb7f35910bee4a5257114"
   end
 
   depends_on "gradle" => :build
@@ -23,6 +24,8 @@ class Prog8 < Formula
 
   depends_on "openjdk"
   depends_on "tass64"
+
+  allow_network_access! :build
 
   def install
     system "gradle", "installDist"

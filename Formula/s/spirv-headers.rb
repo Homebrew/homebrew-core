@@ -1,9 +1,10 @@
 class SpirvHeaders < Formula
   desc "Headers for SPIR-V"
   homepage "https://github.com/KhronosGroup/SPIRV-Headers"
-  url "https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz"
-  sha256 "4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07"
+  url "https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "81774784df75dbb93a5eb0561e66e90f656bf412f5ddd232cce7360e13fe0263"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/KhronosGroup/SPIRV-Headers.git", branch: "main"
 
   livecheck do
@@ -12,10 +13,13 @@ class SpirvHeaders < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "eac59c62ed2b1ed63d112a6574dc0caa15530c08c2a6ad44429d08bfc51ec4ba"
+    manifest_sha256 "9008542bc9036cc6d058354d01e874ce98f248c1db583d4c50c32dbc422f9863"
+    sha256 cellar: :any_skip_relocation, all: "d3e5ce97102ba7c6df8769e68bc32627a1b040a4a0cf6dcb7a9f4dfe02548691"
   end
 
   depends_on "cmake" => [:build, :test]
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

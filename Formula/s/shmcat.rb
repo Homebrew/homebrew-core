@@ -11,13 +11,17 @@ class Shmcat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "24cab1a879fd6393b619d8ce55dc53d44a0c6904407e3b4ab019a35c5a9e71ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b757e03b867f96daec5e0ea37feea323c860f72d0f42a08e3c791acfa48eb84d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b4c2be3dfc01ab485e1ace4b7d48630fd92e1c28ca7db55e7e397e049ac34d59"
-    sha256 cellar: :any_skip_relocation, sonoma:        "58b4e00c9ecb0f46f7a66a9228d4a59cc0f2baf760b8135eb5d682872766ac4e"
-    sha256 cellar: :any,                 arm64_linux:   "cbcb3afa59ff299acbdf239e00061c3a4a825605519f2766e67a712fe47eefb2"
-    sha256 cellar: :any,                 x86_64_linux:  "3b13cb57ab14e269ece886119d76470e54a64328bf164f3500f61d0a48e36b97"
+    manifest_sha256 "b6daace94e183a5dcbd03bcd6789496098c027c28cbe0197a8771adc031e0adf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cfa1b08f0de40b06d2b09aed764b3851abec26268b93aa4103933c4b2f54d39a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24cab1a879fd6393b619d8ce55dc53d44a0c6904407e3b4ab019a35c5a9e71ef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b757e03b867f96daec5e0ea37feea323c860f72d0f42a08e3c791acfa48eb84d"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b4c2be3dfc01ab485e1ace4b7d48630fd92e1c28ca7db55e7e397e049ac34d59"
+    sha256 cellar: :any_skip_relocation, sonoma:            "58b4e00c9ecb0f46f7a66a9228d4a59cc0f2baf760b8135eb5d682872766ac4e"
+    sha256 cellar: :any,                 arm64_linux:       "cbcb3afa59ff299acbdf239e00061c3a4a825605519f2766e67a712fe47eefb2"
+    sha256 cellar: :any,                 x86_64_linux:      "3b13cb57ab14e269ece886119d76470e54a64328bf164f3500f61d0a48e36b97"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}",

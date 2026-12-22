@@ -1,8 +1,8 @@
 class Xgboost < Formula
   desc "Scalable, Portable and Distributed Gradient Boosting Library"
   homepage "https://xgboost.ai/"
-  url "https://github.com/dmlc/xgboost/releases/download/v3.4.1/xgboost-src-3.4.1.tar.gz"
-  sha256 "34a5cb99a67bb98b44f204767eeeae642b65a86b2ecfca60082e4d74fd4d169a"
+  url "https://github.com/dmlc/xgboost/releases/download/v3.5.0/xgboost-src-3.5.0.tar.gz"
+  sha256 "f49f05cfdc90b35fcce43fc9ad5447cdff5e46dc732800ab4b07a0bfe7352e6d"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Xgboost < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0e52eb0f1d5c50e3ffe8043bcdc705f1115d6c1822982aa1a36cb702e27bfb30"
-    sha256 cellar: :any, arm64_sequoia: "740d6fd4fc1df7196a6c07200f5ed8adf8bb86e8d8deb12f94895252a32b1130"
-    sha256 cellar: :any, arm64_sonoma:  "e6274464550e9f4ffaba55a9b274a2abec0b73a7ac74735040f88c8cd878b6a1"
-    sha256 cellar: :any, sonoma:        "0b85787dcd179b6b52647033816b6076227d51f1265407303c55134c969b761f"
-    sha256 cellar: :any, arm64_linux:   "277dc97ea4d1e9d6079ad325ff00784c9c8cf6b3be50c5d0e106bddb66d8d028"
-    sha256 cellar: :any, x86_64_linux:  "2cd992cba15986d33d0adbf41d0610de7858f7f7e8bf3d5173905f3ac8d0c63f"
+    manifest_sha256 "72f640e8b7072861305ebdf36961c7242091a1f55f210df7f50e5decfb52a069"
+    sha256 cellar: :any, arm64_golden_gate: "ea7cb08a554134da509084c488f414d3c0f6f90392e486c847976e502bbccf2f"
+    sha256 cellar: :any, arm64_tahoe:       "b147cea50f05f31ea9c7b4a46f48ce0f2b92493339ac7d2162a5b2ca9112d17f"
+    sha256 cellar: :any, arm64_sequoia:     "c35c9bec49256cf7655834a7f8c247fd8eb5f8036c2fb136940bcb71b0b0cf6e"
+    sha256 cellar: :any, arm64_linux:       "d463b9304c9b9c74fb193608c046ce0f24faa56b7d23006d2b9bee90af71585d"
+    sha256 cellar: :any, x86_64_linux:      "52b7979f0792f9741829917b6a23eff8540f843e4ccc23cce5e05764c39bc442"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +24,8 @@ class Xgboost < Formula
   on_macos do
     depends_on "libomp"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

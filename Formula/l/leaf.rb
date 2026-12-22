@@ -8,11 +8,13 @@ class Leaf < Formula
 
   bottle do
     rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9ebb44dcb74ad80d90acb4b54b656e836b214a3de0bfa14e4121324a65de2015"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9ebb44dcb74ad80d90acb4b54b656e836b214a3de0bfa14e4121324a65de2015"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9ebb44dcb74ad80d90acb4b54b656e836b214a3de0bfa14e4121324a65de2015"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3c0e27908c6af5b51c424bfd428b446c7ce96091cf0240a707d429039b0991da"
-    sha256 cellar: :any,                 x86_64_linux:  "56e5014d28745e5755f1823813e15924744302bd393ffc58ede0821c402fbf4e"
+    manifest_sha256 "54a53de39389bd43e15e80b89bd45b998f1a6e08f149dae251554cd8cb47a81f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e6afbb50ac1e629f44c65a1ff9c3446a25d70a39ef1f85216861c23c20f7638"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9ebb44dcb74ad80d90acb4b54b656e836b214a3de0bfa14e4121324a65de2015"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9ebb44dcb74ad80d90acb4b54b656e836b214a3de0bfa14e4121324a65de2015"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "9ebb44dcb74ad80d90acb4b54b656e836b214a3de0bfa14e4121324a65de2015"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c0e27908c6af5b51c424bfd428b446c7ce96091cf0240a707d429039b0991da"
+    sha256 cellar: :any,                 x86_64_linux:      "56e5014d28745e5755f1823813e15924744302bd393ffc58ede0821c402fbf4e"
   end
 
   deprecate! date: "2026-08-23", because: :unmaintained
@@ -27,6 +29,12 @@ class Leaf < Formula
 
   conflicts_with "leaf-markdown-viewer", because: "both install `leaf` binaries"
   conflicts_with "leaf-proxy", because: "both install `leaf` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/leaf/main.go"

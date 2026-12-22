@@ -1,8 +1,8 @@
 class ArduinoCli < Formula
   desc "Arduino command-line interface"
   homepage "https://arduino.github.io/arduino-cli/latest/"
-  url "https://github.com/arduino/arduino-cli/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "262fbe874f62677d01eb15593144ca82bd6e7c2d0c00f82aa93949ab12924de6"
+  url "https://github.com/arduino/arduino-cli/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "4f4ed5e6a8f9fbdb4e87f9c437bb73a728e8382fff6d077106ca30c6363079e5"
   license "GPL-3.0-only"
   head "https://github.com/arduino/arduino-cli.git", branch: "master"
 
@@ -12,15 +12,21 @@ class ArduinoCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "50f9660eee50b5fa13e9a3015372efbe037aa7f5a7cf6dc2e8cb40a04539f9d4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4219fd4074b79195edf327b20702be7c7f45bf93d7bec8d4971b791c6d7ddd06"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "48f62e85e11bb3aad52c27a76d664cfb4c6f370f6e0c0acdaa316d6d700cd9c0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8a2a89caa7ff64f8cbe348d4a4448ae590128970ed9b8d1d9e83324819add1c4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "53a45f5e2afb48dec9dcc11f606a68a2f23a1df6e5a6b4e12c8a5e896ef396fe"
-    sha256 cellar: :any,                 x86_64_linux:  "2f60d49fba0ef0aa348bcfc7ba1e050cc5777da0df2cc5ba169cd9341844344c"
+    manifest_sha256 "7f0d69542bd429e655ab697f4bdaba0a9ab8101bbf9eb8a444e88e9f6e96b6f4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5ff18db645048250d1a304edb6e2522969be6e7cba49570964294a17754b5724"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0393afdaf4386023aa32a9b0b9cc0bcb42fd122bf96a25d1433ac21fb5b20d65"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d9a6a3464ce2594502e8dcc77e6dc937eb1677e089486cca272f6039897b3613"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b68f972c2b113c284b1253e28993ebd04ea10e371695dc631f6b344d16efe48"
+    sha256 cellar: :any,                 x86_64_linux:      "1b35173701be93fc6891f18cdd6483667efddc1bea256f37c3f856889fb5988e"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

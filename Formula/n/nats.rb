@@ -1,21 +1,27 @@
 class Nats < Formula
   desc "Utility for NATS Server and JetStream administration"
   homepage "https://github.com/nats-io/natscli"
-  url "https://github.com/nats-io/natscli/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "6dc9056aa439f90de2a705983005363ae05f1f9985b81881cbfffa867a344ef6"
+  url "https://github.com/nats-io/natscli/archive/refs/tags/v0.5.2.tar.gz"
+  sha256 "6a735b879a19a7abaa4b45e512f23ddb7df6e8f1cd14b32091cd8568e4e94f63"
   license "Apache-2.0"
   head "https://github.com/nats-io/natscli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ed76909dd6173fb6080410ac2b0c600d5a380e01ae1c86d0508186a97a71e008"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bcc3c11493c0c6ab49a7274d8e5c4a817bfe2ef083a57966982afbc7321ac37c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b449507a6e72777e9ff0134c433c399e588e9606e06a674ee070240b48bb5297"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0854f3a3ffded7e6faae8ee778596d34df27f487fc55974c7bc836318843634d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "95d566e14d2676997b9779b2158589832c248969ce8921c63012fb2c79d74f8d"
-    sha256 cellar: :any,                 x86_64_linux:  "db2b2a103154f64077c04de5971255647898afa12907d71a7e7672bb619859d2"
+    manifest_sha256 "9a33b9a84f94c73d82b45978810533a549711f24365aac9c6b0e82cefdc67da8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "07aed02a4a5fe3bd4bd9d7e4b8da97ecdc1fbabe45298d4487da3e10bceb1e53"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b271b304a8c9418792983c861c00232599d4dfcd045b9cf0169801332c4e2787"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "31e0b7d725783d7e56709f77bcc6774af780f3852cc507c848af36a35f28ea8d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "44684d639a69f983b3c22863b57f3d1af8273b2d121ebab9d992ee3b7764f4ba"
+    sha256 cellar: :any,                 x86_64_linux:      "b74b282f6b1f77ab1ac62e64cc838c06c25325d90c46402b78b61056c013c9ac"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=v#{version}"), "./nats"

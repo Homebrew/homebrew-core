@@ -12,10 +12,13 @@ class Kumo < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "44fa5eac0208eb6de31fdfb083f378e14d01fdd9775b459ccde4317fa4f014dc"
     sha256 cellar: :any_skip_relocation, all: "964493ca566d7dc73ab4519fa820e7360981acd9d8d343920f843b83642cc008"
   end
 
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     libexec.install "kumo-cli-#{version}.jar"

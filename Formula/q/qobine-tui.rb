@@ -1,23 +1,34 @@
 class QobineTui < Formula
   desc "Tui player for Qobuz"
   homepage "https://github.com/SofusA/qobine"
-  url "https://github.com/sofusA/qobine/archive/refs/tags/v2026-07-31.tar.gz"
-  sha256 "702b0ceb99a4c5ceb702dc0ff79360d87e37a1ba5699b2af549d1be7649e80d2"
   license "GPL-3.0-only"
   head "https://github.com/sofusa/qobine.git", branch: "main"
 
+  stable do
+    url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-12-03.tar.gz"
+    sha256 "6f74b4731ff3f374c2a0521c31dc835f0beac74f1bd204f402fec5bc298455fb"
+
+    # Fix broken `Cargo.lock`
+    patch do
+      url "https://github.com/SofusA/qobine/commit/868a0e9bd3955a581bc6704afa685d4faf54aaa8.patch?full_index=1"
+      sha256 "f8eecf5383781036d9eee8c7111f09228b3be53bcd020633da09ed9f45d787c3"
+      type :backport
+    end
+  end
+
   livecheck do
     url :stable
+    regex(/^v?(\d+(?:[._-]\d+)+)$/i)
     strategy :github_latest
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ad9d8cb86366e09dfa83e0797640a805c03697873cc39b41e69c635c29340f36"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f410d308d7071e835b585e0b7da56e3661bc80aee8b768dc3b515a21e2aeea4f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9e8a8e75544fb5c1f570cc3e303db68c54c8167931bc2678437e0e56e4f234b2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e46fe80dd5fa2e50a02a1eec53d44916a149a5e7e0eb4226d1b78373f007ee1d"
-    sha256 cellar: :any,                 arm64_linux:   "90584ec5e533a651d7973c4b86a9135044bb3c36585b2ebf6adc2c1068c7ce70"
-    sha256 cellar: :any,                 x86_64_linux:  "f4d0663682b00d7a5e4b5029ecfe95eacdc3c4681edc902876aacfc50b62e9da"
+    manifest_sha256 "f3a7832ce758387974695e12a6ed810c32aeda6df48ee0d3aa44d0a23af52431"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df2daf933c027467e4605b2f410a882f83ad4b544644e7fb6ac16284d782ebd3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a45ad4c11a091ac703de1b46ff6c84a06f3b4a8142327abb07c4f1a962222f41"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f23b095fbc62537c655017455eeb6393bff99ce5f8efa0901bcc9196d910d2f"
+    sha256 cellar: :any,                 arm64_linux:       "d924a7abe17cf55325a909bd302fb2ec5cff82629e8a99555ee6790ed2d81d88"
+    sha256 cellar: :any,                 x86_64_linux:      "d78a9ceb47a318489ad74cffbbfbe4998079f89b9f4789abcd53bb049f573875"
   end
 
   depends_on "pkgconf" => :build
@@ -26,6 +37,13 @@ class QobineTui < Formula
   on_linux do
     depends_on "alsa-lib"
     depends_on "openssl@4"
+    depends_on "pipewire"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

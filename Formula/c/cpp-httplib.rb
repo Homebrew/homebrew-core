@@ -1,12 +1,14 @@
 class CppHttplib < Formula
   desc "C++ header-only HTTP/HTTPS server and client library"
   homepage "https://yhirose.github.io/cpp-httplib/"
-  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.54.1.tar.gz"
-  sha256 "7310f5312e1423830d649b38ed028e9db86303a979ccbfdbd1c4b1574f422dfb"
+  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.72.0.tar.gz"
+  sha256 "9de44ef21c61ed0ab09d2f3d3ee31fb3d51b7c2926c6da4623f409df8ba2f510"
   license "MIT"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "511b23f77202580816513e9ed2cb705313009815b054cf448189027549284aa1"
+    manifest_sha256 "5b99f07a12c80cebe553ef7b788ccf6f679296864f38ec3129a278403b5b8230"
+    sha256 cellar: :any_skip_relocation, all: "8829f509357979d0350a0f4dec16f24f450c250034b09a83723d3bf657d96a68"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +26,8 @@ class CppHttplib < Formula
       ~~~~~~~~~~~~~~~ ^ ~~
     EOS
   end
+
+  allow_network_access! :test
 
   def install
     # Set args for consistent dependencies used in generated CMake config
@@ -74,8 +78,9 @@ class CppHttplib < Formula
     system ENV.cxx, "server.cpp", "-I#{include}", "-lpthread", "-std=c++11", "-o", "server"
     system ENV.cxx, "client.cpp", "-I#{include}", "-lpthread", "-std=c++11", "-o", "client"
 
-    spawn "./server"
-    sleep 3
-    assert_match "Hello World!", shell_output("./client")
+    with_test_process("./server") do
+      sleep 3
+      assert_match "Hello World!", shell_output("./client")
+    end
   end
 end

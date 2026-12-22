@@ -1,16 +1,17 @@
 class NetlifyCli < Formula
   desc "Netlify command-line tool"
   homepage "https://www.netlify.com/docs/cli"
-  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.5.0.tgz"
-  sha256 "ff33e2720d53419dc225ad0d52931c1308ff8a2e013f23ef4098bcc572c7de03"
+  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.31.0.tgz"
+  sha256 "3ce214daee50d4eecd3cb175901462c89c3dfe114eaa0d2bbd507640a85cffeb"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0a5b23bde7f915c6c370126c8095988e2aba512b30d83384b8c0a086cabffbea"
-    sha256 cellar: :any, arm64_sequoia: "3c1a352a629b5dd650b6a45211462b7b91fc071aad233164bc8fc57b3ca0c780"
-    sha256 cellar: :any, arm64_sonoma:  "6114b70e5ef3e05b1fe4b1e56b1727e4a1885f8a7f2e2b0349c23f58a427f89d"
-    sha256 cellar: :any, arm64_linux:   "36a0ea907fa683e82a42503d6327997be67253b0fbb946b2557e294db7415462"
-    sha256 cellar: :any, x86_64_linux:  "747002f29ce0073d67dd55eb1f8a4e0a1d219c514240cce4f7018a93e34ff2ba"
+    manifest_sha256 "81849fb516b831e9e608c4ac68290b63f0b78c01620c379bccc1a0e16d0beeb8"
+    sha256 cellar: :any, arm64_golden_gate: "c7115aec3eae1a8164d28e7ef675f06b124f31de3dfb13e1e241ac0d4094094c"
+    sha256 cellar: :any, arm64_tahoe:       "cce8f9e9eb5e2408056a543348b4786ba52fd4964cf8518eaed62a44ae98b423"
+    sha256 cellar: :any, arm64_sequoia:     "ab0b57fca8e189d38cd258797afa736b4a7bbf193ccb03fbcbfc85e034c1f66d"
+    sha256 cellar: :any, arm64_linux:       "b6a19fd751e3f247881601aa85f37ef97caa8d30ce7502791707cbc677c74ee3"
+    sha256 cellar: :any, x86_64_linux:      "e36105c09375745b879ddb3f0705a4b4ce4034b3f9626bbd697256e03764e25f"
   end
 
   depends_on "pkgconf" => :build
@@ -32,12 +33,22 @@ class NetlifyCli < Formula
   resource "node-addon-api" do
     url "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz"
     sha256 "4cd65698541b19a33f798f1dc25c02c6ed1c9d7749b8824b1a1ccecdd197c8ea"
+
+    livecheck do
+      url :url
+    end
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.0.2.tgz"
-    sha256 "1b1524d914331bd01312729e31a828192d53af84e113dacb6e36afabb6c21a6d"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+    sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
+
+    livecheck do
+      url :url
+    end
   end
+
+  allow_network_access! :build
 
   def install
     ENV["SHARP_FORCE_GLOBAL_LIBVIPS"] = "1"
@@ -48,6 +59,12 @@ class NetlifyCli < Formula
     node_modules = libexec/"lib/node_modules/netlify-cli/node_modules"
     rm_r(node_modules.glob("@img/sharp-*"))
     rm_r(node_modules.glob("@parcel/watcher-{darwin,linux}*"))
+
+    # sharp 0.35+ no longer builds from source on install, so build it against brewed `vips` explicitly
+    cd node_modules/"sharp" do
+      system "npm", "run", "build"
+      rm_r("src/build/Release/obj.target")
+    end
 
     clipboardy_fallbacks_dir = node_modules/"clipboardy/fallbacks"
     rm_r(clipboardy_fallbacks_dir, force: true) # remove pre-built binaries
@@ -61,7 +78,7 @@ class NetlifyCli < Formula
     # Remove incompatible pre-built `bare-fs`/`bare-os`/`bare-url` binaries
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
-    node_modules.glob("{bare-fs,bare-os,bare-path,bare-url}/prebuilds/*")
+    node_modules.glob("{bare-buffer,bare-fs,bare-os,bare-path,bare-url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
   end
 

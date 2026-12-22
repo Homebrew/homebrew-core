@@ -1,8 +1,8 @@
 class MinijinjaCli < Formula
   desc "Render Jinja2 templates directly from the command-line to stdout"
   homepage "https://docs.rs/minijinja/latest/minijinja/"
-  url "https://github.com/mitsuhiko/minijinja/archive/refs/tags/2.24.0.tar.gz"
-  sha256 "18450631ca5feeb01c69c0dce4fd5917330310801866fa74717068f08e18fe3f"
+  url "https://github.com/mitsuhiko/minijinja/archive/refs/tags/3.1.0.tar.gz"
+  sha256 "6eddec4714167d07dd29a68c7d1489777e81f6cbc7f164710607b1e9a87837bc"
   license "Apache-2.0"
   head "https://github.com/mitsuhiko/minijinja.git", branch: "main"
 
@@ -11,15 +11,21 @@ class MinijinjaCli < Formula
     strategy :github_latest
   end
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "61468c194eda369a29e775bdc2a817f9fbad9375ad0456b40acb608892076fb0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "de48a151b831b3c978710792955178575149dc64906ecf4c46dbe4ee53388587"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ceeb4f08a666e5deba4f7dbf1b48c180ac568d141b2ce2c1b9f6bf5e633b59a5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7c0ae1e251e099869c00cefc9072fb4b58b7c9275fec5e2ceb1d259c6a592b53"
-    sha256 cellar: :any,                 arm64_linux:   "a2b476a3e3db9193c580aad08085c5bb421a2da7e03c7e9f14d3d53d851e2517"
-    sha256 cellar: :any,                 x86_64_linux:  "0feb3c0e64b8262930c228608a1185c9c2bccfb1583e4b9e544522b4ded46daf"
+    manifest_sha256 "07decb485d50c4bcb7c0470720d8f0c3b33ad816741f6cf85ad65a863645e72c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2aa7b0438902279bb09b661803ad439a88f58e03353cef17029551e4fab71dae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0964245cd25bb40071055e582befe0dd8825c580eb1126cc38fb0272c3609c59"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db642e3e095fb77a6bdb41ef63d68abc1a3596e7242156a6733d576efc6dbc86"
+    sha256 cellar: :any,                 arm64_linux:       "75128ee7a2612bea12e7b0a978b90e6fb3900e1b00a295594318ca2a791634c7"
+    sha256 cellar: :any,                 x86_64_linux:      "12eea37c955e385e9d48f6fa9f8537ce174d2885df230c90af59062b2caa6ccd"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "minijinja-cli")

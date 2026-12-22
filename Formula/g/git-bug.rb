@@ -1,33 +1,32 @@
 class GitBug < Formula
   desc "Distributed, offline-first bug tracker embedded in git, with bridges"
   homepage "https://github.com/git-bug/git-bug"
-  url "https://github.com/git-bug/git-bug/archive/refs/tags/v0.10.1.tar.gz"
-  sha256 "1b5cafa3d9918ce18c4674c93b83359e211def83e716d5841fa93c77b457e6c2"
+  url "https://github.com/git-bug/git-bug/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "d02f75b5ca4a6ab7d8cd0bf028cee8f090ccd7f07854b5edeb4953957b75e39a"
   license "GPL-3.0-or-later"
   head "https://github.com/git-bug/git-bug.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cec89cbb8556d9825da3d5211cfd8e8091387081f365c52cf505e98f5e7ca70d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "46a716e687114907ed936a8c22b5fa1ca9658eecb26a0537ec894f97ae2c4ca9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5744168a1453fba21ab2782333d4015f9cd9c1b9497ebc909d350af435da737c"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "a271df2167a6a767e15beb87eea6eed4245f09db052f3f61b1cd5136349709de"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d5bb614c77aca72bf32c5d2809befa82500f59fc5b603366d261cd83ac7f5762"
-    sha256 cellar: :any_skip_relocation, ventura:       "8721018faf434cc44ecad8440923d69c41886c780e8e10ac73942d8532696de1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0b84957c63e145ff5a12b5dac9cea8023ca7e7870f04f4ba92581a3811b11bd9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c614beca0af4af926599abdd8959820da8cb6621c7c4451ffaaef8cc00a9c268"
+    manifest_sha256 "67c0cbbbdaf9b8bdd89902a2b2147b5a1dee265aa16df3c999b85e32374ad960"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e030ba13cb1a832795785efc0b6aa180530c2d9b223e47ebfc0fcc7195fbcab6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "422c8a3590a58d4e50518c57bc5b5eb7b96dca2a96c77f54d4d5d3403dce2a7e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6eb59604588504f3af487aef7d0de8d02dc45f0747600c762371d7d99673f793"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "16d19bda2b72100b1b41c39250467961fb282b76b14e841efe7e813f8a42e2b4"
+    sha256 cellar: :any,                 x86_64_linux:      "dc04097b830375f0545e227e9b096715987e81fb5db85f4a8413215091af3e2b"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["GOBIN"] = bin
-    ldflags = %W[
-      -X github.com/git-bug/git-bug/commands.GitCommit="v#{tap.user}"
-      -X github.com/git-bug/git-bug/commands.GitLastTag="v#{version}"
-      -X github.com/git-bug/git-bug/commands.GitExactTag="v#{version}"
-    ]
     system "go", "generate"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.version=v#{version}")
 
     man1.install Dir["doc/man/*.1"]
     doc.install Dir["doc/md/*.md"]

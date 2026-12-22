@@ -3,29 +3,28 @@ class Gcovr < Formula
 
   desc "Reports from gcov test coverage program"
   homepage "https://gcovr.com/"
-  url "https://files.pythonhosted.org/packages/07/37/b4a87dff166dc0a5002e9d03fcb6ca8eeff048247b011b67f047e31122c9/gcovr-8.6.tar.gz"
-  sha256 "b2e7042abca9321cadbab8a06eb34d19f801b831557b28cdc30a029313de8b9e"
+  url "https://files.pythonhosted.org/packages/a5/57/9e3fca15e068b88914ee6d1c55a58159ef939bd478300b82b72d38fae886/gcovr-8.9.tar.gz"
+  sha256 "1f9edab3a07ba73ba31dde0c27f816cadb32fa5e7b7bde86ae72f7afdb8eaf00"
   license "BSD-3-Clause"
-  revision 2
   head "https://github.com/gcovr/gcovr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6265636e24087c0242e1f62f319fe862e8212f6605724bb089ee6f9478982462"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c91e85b8d3665cc865dbed4f86e6b125c0d510eebdfd65c8b894ac55bab4dd1e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "093f459d8b5c0c354933fb57054118eb3811b5fe2679e5e4cb85d6ae6c769632"
-    sha256 cellar: :any_skip_relocation, sonoma:        "47eddd0901cae25a5c021dc59274fe5aa9f747ae9492b497ae0c253f0fd9794a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6095be0359be4260dd5bf6df97b3c6f4e5537e9a4bd56378ec124505b5df61ae"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "09fba8ca9f888cc853b640d8d8d41a83ad74f59f25ea338b420586ae7c1513ce"
+    manifest_sha256 "d3065d7e62d407fb24a995724d12872e93c6d81b54044995c5259cd12e2d8a38"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5d26b5cc8e8c212256f4e62e8901ec2fb29061237eb71622c00469d37f4d205"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eebb7be4341730fedeb4366786a5b0cfdfdb2f72dfaf24f679ba41bb8d7152bb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75c640b02eac8b2fcf1b642e7c8b236c6dead98df6b6e87d9ff5ac0fea9600eb"
+    sha256 cellar: :any,                 arm64_linux:       "2c179fe802b67f28c61702aa2b628948bbfa331464cd41124c201a007d012d8a"
+    sha256 cellar: :any,                 x86_64_linux:      "f8462b5d6e8ff8ebb17eac834cb74840fc66f69f14e35a1d5e8955386a4a10d2"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "libxml2", since: :ventura
   uses_from_macos "libxslt"
 
   resource "colorlog" do
-    url "https://files.pythonhosted.org/packages/a2/61/f083b5ac52e505dfc1c624eafbf8c7589a0d7f32daa398d2e7590efa5fda/colorlog-6.10.1.tar.gz"
-    sha256 "eb4ae5cb65fe7fec7773c2306061a8e63e02efc2c72eba9d27b0fa23c94f1321"
+    url "https://files.pythonhosted.org/packages/8c/55/ba79756cb90c8d69d599d57785398ac87bba7b19c80e87f4e8a562197c93/colorlog-6.12.0.tar.gz"
+    sha256 "2a7924c1dadf18b22a0eb8b06d1c7b01d5341707ec1641eb6fcc4fde0c3e8e5f"
   end
 
   resource "jinja2" do
@@ -34,19 +33,21 @@ class Gcovr < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/28/30/9abc9e34c657c33834eaf6cd02124c61bdf5944d802aa48e69be8da3585d/lxml-6.1.0.tar.gz"
-    sha256 "bfd57d8008c4965709a919c3e9a98f76c2c7cb319086b3d26858250620023b13"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/c3/b2/bc9c9196916376152d655522fdcebac55e66de6603a76a02bca1b6414f6c/pygments-2.20.0.tar.gz"
-    sha256 "6757cd03768053ff99f3039c1a36d6c0aa0b263438fcab17520b30a303a82b5f"
+    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
+    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

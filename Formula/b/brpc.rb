@@ -1,49 +1,52 @@
 class Brpc < Formula
   desc "Better RPC framework"
   homepage "https://brpc.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=brpc/1.17.0/apache-brpc-1.17.0-src.tar.gz"
-  mirror "https://archive.apache.org/dist/brpc/1.17.0/apache-brpc-1.17.0-src.tar.gz"
-  sha256 "30fc544c74ef51419d262d279571c2c1b5db7dda1bc3bad893b1397d676fd02a"
+  url "https://www.apache.org/dyn/closer.lua?path=brpc/1.18.0/apache-brpc-1.18.0-src.tar.gz"
+  mirror "https://archive.apache.org/dist/brpc/1.18.0/apache-brpc-1.18.0-src.tar.gz"
+  sha256 "26497bb50a8e06c8ffe24f37325431b1ca72fffd447de6fa3eb0002db79c978a"
   license "Apache-2.0"
   revision 2
   head "https://github.com/apache/brpc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a4eb547d9d6da5e9472847dce64c946d0eaa5195c69071ddab7c015141804d6a"
-    sha256 cellar: :any, arm64_sequoia: "591cc9d48c09b7326aa3b578cc606e935cf2940f3e8563566b76efe690f366f3"
-    sha256 cellar: :any, arm64_sonoma:  "da3d12411529265a34ba6b1261ec47d40624bfa92b44e718311ec0646b6ded8b"
-    sha256 cellar: :any, sonoma:        "131974e33f8a7dd281d9b00e640616250368b2717f732ae284990ddaa3a5e61b"
-    sha256               arm64_linux:   "aa7b392fb1167f175f2499d715fa97f732abe8cc4b2fbdf599bc41b379789dc8"
-    sha256               x86_64_linux:  "da46c490dcb0cc9641405fd5af2ece725657adb15d317c4060a0e9b4832b2a2c"
+    manifest_sha256 "1556b116d73ed9d903ad922a3e34c1aaef79ee6429d45ebc90d32ed11579e6e0"
+    sha256 cellar: :any, arm64_golden_gate: "c8922fe4105c392c00155b4d8fe690f0af2ddf1d5d6b982bff787037fc70349d"
+    sha256 cellar: :any, arm64_tahoe:       "28c262be98408303b1d31d09bb1e8c677049ce9e51f00e64ca447cc4ab0d7acc"
+    sha256 cellar: :any, arm64_sequoia:     "56ee8b080ef0032dbf2c1e4d369ba52d676097d69cab45c25beb3271a9efe5d7"
+    sha256               arm64_linux:       "ffc6f13129dd701b6b9c91d55c70145acddc392acf6229ca24a17d3ae488e916"
+    sha256               x86_64_linux:      "4864fa194cfd992d74254677f5effa7471c1fd265926d7935b39a8d69caadadc"
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :test
   depends_on "abseil"
   depends_on "gflags"
   depends_on "leveldb"
-  depends_on "openssl@3"
-  depends_on "protobuf@33"
+  depends_on "openssl@4"
+  depends_on "protobuf"
 
-  on_linux do
-    depends_on "pkgconf" => :test
-  end
-
-  # Guard the Linux-only SO_BINDTODEVICE socket option, which is missing from the macOS 14 SDK
+  # Apply open PR to support Protobuf 37+
   patch do
-    url "https://github.com/apache/brpc/commit/d7fb5e33bc3b39a349eef619d7d6cacd623abf4c.patch?full_index=1"
-    sha256 "0d7d064dd77360995c643cc7e10b9bc42b04f5cccf33992160288e654e588098"
-    type :backport
-    resolves "https://github.com/apache/brpc/pull/3320"
+    url "https://github.com/apache/brpc/commit/09e18a276e15bf869e52d035a297033458a86126.patch?full_index=1"
+    sha256 "4286fb0ce2fc2b76e5cc698484c533d8956320cfcd20358d81777509ebf50eb5"
+    type :unofficial
+    resolves "https://github.com/apache/brpc/pull/3801"
   end
+
+  # Apply OpenSSL 4 fix from https://github.com/apache/brpc/pull/3616
+  patch :DATA
+
+  allow_network_access! :test
 
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       -DBUILD_SHARED_LIBS=ON
       -DBUILD_UNIT_TESTS=OFF
       -DDOWNLOAD_GTEST=OFF
       -DWITH_DEBUG_SYMBOLS=OFF
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
@@ -80,7 +83,7 @@ class Brpc < Formula
       }
     CPP
 
-    protobuf = Formula["protobuf@33"]
+    protobuf = Formula["protobuf"]
     flags = %W[
       -I#{include}
       -I#{protobuf.opt_include}
@@ -91,9 +94,28 @@ class Brpc < Formula
     ]
     # Work around for undefined reference to symbol
     # '_ZN4absl12lts_2024072212log_internal21CheckOpMessageBuilder7ForVar2Ev'
-    flags += shell_output("pkgconf --libs absl_log_internal_check_op").chomp.split if OS.linux?
+    flags += shell_output("pkgconf --libs absl_log_internal_check_op").chomp.split
 
     system ENV.cxx, "-std=gnu++17", "test.cpp", "-o", "test", *flags
     assert_equal "200", shell_output("./test")
   end
 end
+
+__END__
+diff --git a/src/brpc/details/ssl_helper.cpp b/src/brpc/details/ssl_helper.cpp
+index 1673db1d87..25ee4c6a83 100644
+--- a/src/brpc/details/ssl_helper.cpp
++++ b/src/brpc/details/ssl_helper.cpp
+@@ -287,10 +287,10 @@ void ExtractHostnames(X509* x, std::vector<std::string>* hostnames) {
+ #endif // SSL_CTRL_SET_TLSEXT_HOSTNAME 
+ 
+     int i = -1;
+-    X509_NAME* xname = X509_get_subject_name(x);
++    auto* xname = X509_get_subject_name(x);
+     while ((i = X509_NAME_get_index_by_NID(xname, NID_commonName, i)) != -1) {
+         char* str = nullptr;
+-        X509_NAME_ENTRY* entry = X509_NAME_get_entry(xname, i);
++        auto* entry = X509_NAME_get_entry(xname, i);
+         const int len = ASN1_STRING_to_UTF8((unsigned char**)&str, 
+                                             X509_NAME_ENTRY_get_data(entry));
+         if (len >= 0) {

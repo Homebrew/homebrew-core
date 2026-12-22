@@ -2,8 +2,8 @@ class Batt < Formula
   desc "Control and limit battery charging on Apple Silicon MacBooks"
   homepage "https://github.com/charlie0129/batt"
   url "https://github.com/charlie0129/batt.git",
-      tag:      "v0.8.0",
-      revision: "f25fef31ee247bbe81df468cb2523a8015c12f12"
+      tag:      "v0.10.0",
+      revision: "f92b26475274a0261eab536737a51177041aaf50"
   license "GPL-2.0-only"
   head "https://github.com/charlie0129/batt.git", branch: "master"
 
@@ -13,14 +13,21 @@ class Batt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c707d1a745bd58203718e50e4e587a7196529ab9c9f1203129f9c930c63a8d55"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8377932f77ea50bdf6b2637664b48006f1f2bc04464332c7b35f1133503ef22c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ad2aa81da082815acdd36d570f831947489e244086198e0893bb1b5ed8189c52"
+    manifest_sha256 "e30cda2daa0e214cd631ddef34cc52c68c881817cc3d7d06bec224a788249101"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "416a406ea1d2cbee93dd4d9e63826ec6246c2fb6499bdea6e853765734830eb9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "06f367dc07d1a7f0d795f83429e1dc2f7efeb135e1bffc59941cf5c31d5b372c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d9844dfd56fd9869400222390b88f6b07e4ec4fc060e0028f2bb63377ec62db"
   end
 
   depends_on "go" => :build
   depends_on arch: :arm64
   depends_on :macos
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # GOTAGS is set to disable built-in install/uninstall commands when building for Homebrew.

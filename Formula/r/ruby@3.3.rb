@@ -1,8 +1,8 @@
 class RubyAT33 < Formula
   desc "Powerful, clean, object-oriented scripting language"
   homepage "https://www.ruby-lang.org/"
-  url "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.12.tar.gz"
-  sha256 "b06d63beae271933033e27f0a389bc582a009e7845357d44365c39de525a051b"
+  url "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.gz"
+  sha256 "d0438ee291b0cacaf97c7a71df4c939d7f3265c8c2d1b8ffe27311f71fc680b0"
   license "Ruby"
 
   livecheck do
@@ -11,12 +11,12 @@ class RubyAT33 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "0a340019199aa1f9d303dd0f093461ab4f675ee97216dcd5ea11419754a9c6f7"
-    sha256 arm64_sequoia: "2356ca0b89aab03f334907657a16b115776b4aef143060cb5973809b2b5b6433"
-    sha256 arm64_sonoma:  "e954f713ad92da6a7be3a62ec0c5806b64edc7775f811aab439b823c1e08101e"
-    sha256 sonoma:        "128ad390731cf2122ff735097d5cf6e88373990142d396e78b8961310586f1ec"
-    sha256 arm64_linux:   "670caddd903b4a539a56feb104551cc6ae9800e3e4e068db99c95c932e90619f"
-    sha256 x86_64_linux:  "c932d9838da780f30e58e76ca6596bcbdc2e0e222f5cd35fe6afc1a0fac12efc"
+    manifest_sha256 "81583d4774caa865e1c1f8dda9eb5b79ec98435fe8468d648f6767767da0afad"
+    sha256 arm64_golden_gate: "a44519ed02eb7951a3588afd4117ad615a453bde0b7b60a9fad348d673b6e181"
+    sha256 arm64_tahoe:       "dd51224ead8a492ea1aa848c4b8b02e47f463e6865d3bacb8f3a93e06adecc22"
+    sha256 arm64_sequoia:     "6d92497c670d1908ee900faf7ca9d347fa7b17806193721dceda5707d05aca49"
+    sha256 arm64_linux:       "38656d797d6df97f02a0262130cd8a79abce06f61166d4cb8fcc1bf521a1c476"
+    sha256 x86_64_linux:      "d16517c6c80367739428a75e1c5156c9f5669d12d14d339a46eaf0352e728d04"
   end
 
   keg_only :versioned_formula
@@ -25,7 +25,7 @@ class RubyAT33 < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libyaml"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "gperf"
   uses_from_macos "libffi"
@@ -39,8 +39,8 @@ class RubyAT33 < Formula
   # The exception is Rubygem security fixes, which mandate updating this
   # formula & the versioned equivalents and bumping the revisions.
   resource "rubygems" do
-    url "https://rubygems.org/rubygems/rubygems-4.0.16.tgz"
-    sha256 "ea9c669526af82874f8f33f69bea1b6ddd99283756e598227a9a890035a5a06a"
+    url "https://rubygems.org/rubygems/rubygems-4.1.0.tgz"
+    sha256 "d0483e63c81c1f9c9c236ed4ec1bb0efd196e9aae858cdf4d309a0da51a82a2b"
 
     livecheck do
       url "https://rubygems.org/pages/download"
@@ -48,13 +48,17 @@ class RubyAT33 < Formula
     end
   end
 
+  allow_network_access! :test
+
   def api_version
-    "3.3.0"
+    "#{version.major.to_i}.#{version.minor.to_i}.0"
   end
 
   def rubygems_bindir
     HOMEBREW_PREFIX/"lib/ruby/gems/#{api_version}/bin"
   end
+
+  def openssl = dep("openssl").name
 
   def install
     # otherwise `gem` command breaks
@@ -65,7 +69,7 @@ class RubyAT33 < Formula
     #       https://github.com/Homebrew/brew/pull/12508
     inreplace "tool/mkconfig.rb", /^(\s+val = )'"\$\(SDKROOT\)"'\+/, "\\1"
 
-    paths = %w[libyaml openssl@3].map { |f| formula_opt_prefix(f) }
+    paths = ["libyaml", openssl].map { |f| formula_opt_prefix(f) }
     args = %W[
       --prefix=#{prefix}
       --enable-shared
@@ -131,11 +135,7 @@ class RubyAT33 < Formula
     # Customize rubygems to look/install in the global gem directory
     # instead of in the Cellar, making gems last across reinstalls
     config_file = lib/"ruby/#{api_version}/rubygems/defaults/operating_system.rb"
-    config_file.write rubygems_config
-  end
-
-  def rubygems_config
-    <<~RUBY
+    config_file.write <<~RUBY
       module Gem
         class << self
           alias :old_default_dir :default_dir

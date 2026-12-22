@@ -4,7 +4,8 @@ class OcamlFindlib < Formula
   url "https://github.com/ocaml/ocamlfind/archive/refs/tags/findlib-1.9.8.tar.gz"
   sha256 "d6899935ccabf67f067a9af3f3f88d94e310075d13c648fa03ff498769ce039d"
   license "MIT"
-  revision 4
+  revision 6
+  compatibility_version 1
 
   livecheck do
     url "https://opam.ocaml.org/packages/ocamlfind/"
@@ -12,17 +13,19 @@ class OcamlFindlib < Formula
   end
 
   bottle do
-    sha256               arm64_tahoe:   "9f0f9c46ea933433d03c7a579a25b1ecfbef128abc01bffd5e10861c03712405"
-    sha256               arm64_sequoia: "f7a6a3d6cd034e2d01c267763e332356895cec34098cdb4bcf17627b34ebc53f"
-    sha256               arm64_sonoma:  "00b7e1d07f8850abb0294ed39375dd287571f79f4efc7672baa88066e87a2684"
-    sha256 cellar: :any, sonoma:        "d311d75665995914aa4c149fe6a1e9b1c20780097c5b9799cc3716ccd68ad914"
-    sha256               arm64_linux:   "06d19ac00cd1f1f2207fa7f6fd74af28a94be2d7e822d61f16699ac1696c1d30"
-    sha256               x86_64_linux:  "7b9dd899788d362e7e5e252d2c9bf2218c416d631c5f6fb9de83de51bc9fd088"
+    manifest_sha256 "f27a5674230e46c4bf24188dfb61e825277a17c859e0f43344d36c0038d76ee4"
+    sha256 arm64_golden_gate: "e3095dec7164f19e001e68f0fcde7706ebdf0c948f62b49567b01d43a68f2c6a"
+    sha256 arm64_tahoe:       "c8059ed5d4c4be71c00cbc45523f849a5b20978fd26d169ca1a0d026b833254f"
+    sha256 arm64_sequoia:     "7d798db740a8f7e6a05f6b692efc4683ddbe29ca3604271eeb736e134006b7c6"
+    sha256 arm64_linux:       "af16f13fa51e2174469910fd63fad1e3af2b7e9c66168d65f2c75870c9244ca6"
+    sha256 x86_64_linux:      "8a2ed48080cb0894ee302826faf1d7c57d2f0fc0ded2599f82f68e2f4cd7d036"
   end
 
   depends_on "ocaml"
 
   uses_from_macos "m4" => :build
+
+  deny_network_access!
 
   def install
     # Specify HOMEBREW_PREFIX here so those are the values baked into the compile,

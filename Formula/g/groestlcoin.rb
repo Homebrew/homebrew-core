@@ -1,19 +1,19 @@
 class Groestlcoin < Formula
   desc "Decentralized, peer to peer payment network"
   homepage "https://www.groestlcoin.org/groestlcoin-core-wallet/"
-  url "https://github.com/Groestlcoin/groestlcoin/releases/download/v31.0/groestlcoin-31.0.tar.gz"
-  sha256 "9c8b3004f7ed640a24acdadccace49ea123feae66ba562ca967de4119f061be3"
+  url "https://github.com/Groestlcoin/groestlcoin/releases/download/v32.1/groestlcoin-32.1.tar.gz"
+  sha256 "aef409fecb3e6ed69bda4ae3405e0bd86a21e00f5092d6b05368a88917aa9b2b"
   license "MIT"
   revision 2
   head "https://github.com/groestlcoin/groestlcoin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "72c25e729c8a29d2c9a0ef1aafc1ce9b749d8a60bc8860d430c34ab6f638df4a"
-    sha256 cellar: :any, arm64_sequoia: "f4bb5e4c0a4ce081c458929747dffdb2caeaf4bbd0032dc8d2f4cb27391b9f1a"
-    sha256 cellar: :any, arm64_sonoma:  "516a4ea4ba41c9b41f07978521770b87369c6f84149d95357ae3d6e48c7b4911"
-    sha256 cellar: :any, sonoma:        "9a3851ed87772e9c373159bcdd6b7af60ea1cc70b4b43dd36835605eec8e3988"
-    sha256 cellar: :any, arm64_linux:   "93e90580b2930bc8333460a029ffccb27d40d532132462a974b47b8c66470cd7"
-    sha256 cellar: :any, x86_64_linux:  "0c3fba86dcc533a4b7742b9038b703de6a0f4438f58624ec573004e9fa8a18bb"
+    manifest_sha256 "6e630bb644412f0765104238c4de141aa3241afe24e6a344dbc6182b9ecae0a2"
+    sha256 cellar: :any, arm64_golden_gate: "1c614708a135e3200ec6161c2a4903aacee2785b62ca3edef6221742b55938ce"
+    sha256 cellar: :any, arm64_tahoe:       "0cdfd2d27db1f2ffbd7eb09bba01265ffd1708a4561552e06bfba9b577f2e781"
+    sha256 cellar: :any, arm64_sequoia:     "6a35507af364644cb22b9d0a5b81604c25aee558a707b864defb1118732889f7"
+    sha256 cellar: :any, arm64_linux:       "47dfd4515326f8a241b1fb6120cbc6a0c88687a07f9214063b073a78d00c2710"
+    sha256 cellar: :any, x86_64_linux:      "33c2ac062f2a34540364d1c43e3769f7469cb10fe1bd8548b2debccc6d214aa0"
   end
 
   depends_on "boost" => :build
@@ -25,10 +25,6 @@ class Groestlcoin < Formula
 
   uses_from_macos "sqlite"
 
-  on_macos do
-    depends_on macos: :big_sur
-  end
-
   on_linux do
     depends_on "util-linux" => :build # for `hexdump`
   end
@@ -37,6 +33,8 @@ class Groestlcoin < Formula
     version "7" # fails with GCC 7.x and earlier
     cause "Requires std::filesystem support"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DWITH_ZMQ=ON", *std_cmake_args

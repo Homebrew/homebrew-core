@@ -1,8 +1,8 @@
 class Nexttrace < Formula
   desc "Open source visual route tracking CLI tool"
   homepage "https://www.nxtrace.org/"
-  url "https://github.com/nxtrace/NTrace-core/archive/refs/tags/v1.7.3.tar.gz"
-  sha256 "b598e678dda47ac1c7d598bd39ac36089252ff773912abfdcb14ba3fffd2e1cf"
+  url "https://github.com/nxtrace/NTrace-core/archive/refs/tags/v1.7.7.tar.gz"
+  sha256 "64991e2dec33a55b8e88446189b2427180372bf3d5195415db65f1d5ccc8eacb"
   license "GPL-3.0-only"
   head "https://github.com/nxtrace/NTrace-core.git", branch: "main"
 
@@ -14,15 +14,21 @@ class Nexttrace < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bd033db30a430fac16d42da06c714a4961aef073d2a70dc0301c9b9718490d6d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0a8492778ee0b8baaee2962548b7a33702bad6b85fb7b8d9435cc2d6de8d7551"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3963868c368537c4d4443f22c7983ea63767e68b14421f3695c810c0662d860d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "727a9038c11d191d1d2ae9ad18adc6063dd7c6c9535074ce3dfc0065b695b613"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3816551f795a8544eaa8547b1165bb811665811c4809912fdc16ac31195ff8a6"
-    sha256 cellar: :any,                 x86_64_linux:  "5490dbae0637953d3442ee6072aa9498d59d7042b888fb1f58bc39493ac1e7e6"
+    manifest_sha256 "e10c4f7954c766504dcc2fbc9181b6fc80ec70704c38a3cc60b68acfcbbaf154"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9691707f80b09f0e6b759d8befe00a171c82bd17c374625ec8d77359863b941b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "03e1dcb11237d0921cd0b79471aa6acf1e280d2647170fbe478aab5996ed0d45"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "59ce98409643189867b3859f7c42d8a99386651502517bd214090870ebc0fcfc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "41520acbe74e5995599166bb01b4f52fa6c2ce1d2454df77bed7627e27f7d5d6"
+    sha256 cellar: :any,                 x86_64_linux:      "5296fd59674c13886322223790d0aa6a8f3ebc17d030002b839582e49d07e2d4"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

@@ -4,7 +4,7 @@ class VpnSlice < Formula
   desc "Vpnc-script replacement for easy and secure split-tunnel VPN setup"
   homepage "https://github.com/dlenski/vpn-slice"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
   head "https://github.com/dlenski/vpn-slice.git", branch: "master"
 
   stable do
@@ -21,26 +21,28 @@ class VpnSlice < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1ce45fcd3f9bed8b11fd2780ecf0ec7379c9ba89d8f79e692b0c71bb31dfde26"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dd141a705bff3a74746ba42047e6636530cd379ee7dbc3aab25977cd51a10e17"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "414c174578e03c9f89b096e4cac861119b9e29fcb9e68b44d02ebd9e1d911be9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "78fbe63be8429f0ab38427d75dd2ed511a578f89f5019d5a775a7acb4cc2784a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8778f4daae86d96a51e7aed7efd2de7b556cc1dd1e41246855278da5622056d4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e11db2b6fae77e64c63f5f9c3151a64d81a79db650bf5389e99dbeb406954734"
+    manifest_sha256 "7aa416dfcae679e37f06f41d633b68385dacde974d3dfb61c75a27e5ad54b6fd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4940f0aa2942c4528d2412daf1044b4efdc62bfe238bf0433a43eb1325d26081"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "14ab313adbf2086856f2012c43e4d2d2ec24e76b2bd0f851fb85579f1aa5a9d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "54e93c64876a671be0d2be9325b660ecc65c7a75433cd065ac32147784f2e95e"
+    sha256 cellar: :any,                 arm64_linux:       "7f9213fb3ab5f6ba1b0144b915b866b9eec45d59758a6e8ea871177eca697f7b"
+    sha256 cellar: :any,                 x86_64_linux:      "df52ad2c6a38d6241038286051d1cfee4d74d477f942a90a1a531521f1b7c106"
   end
 
-  depends_on "python@3.14"
+  depends_on "rust" => :build # dnspython > uv_build
+  depends_on "python@3.15"
 
   resource "dnspython" do
-    url "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz"
-    sha256 "181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f"
+    url "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz"
+    sha256 "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9"
   end
 
   resource "setproctitle" do
-    url "https://files.pythonhosted.org/packages/8d/48/49393a96a2eef1ab418b17475fb92b8fcfad83d099e678751b05472e69de/setproctitle-1.3.7.tar.gz"
-    sha256 "bc2bc917691c1537d5b9bca1468437176809c7e11e5694ca79a9ca12345dcb9e"
+    url "https://files.pythonhosted.org/packages/49/b0/6b8a516c5a9e9630bd5293db78314ac012f690305fe93beadea388626efb/setproctitle-1.3.8.tar.gz"
+    sha256 "cafe209d064a6efb88cb45a03e97981ff8832802b2b5d009dde0197a3b7b41c8"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -3,31 +3,26 @@ class Trino < Formula
 
   desc "Distributed SQL query engine for big data"
   homepage "https://trino.io"
-  url "https://search.maven.org/remotecontent?filepath=io/trino/trino-server/476/trino-server-476.tar.gz"
-  sha256 "cfd5accde17e8ebd251eeeb78aed1f490e77bb3a164d95a0f454bf8a7c1cbd3f"
+  url "https://github.com/trinodb/trino/releases/download/484/trino-server-484.tar.gz"
+  sha256 "4b2d05f2e52fcc156b2f137cabc886353e5dde782d12bf71e290ffc13463b81a"
   license "Apache-2.0"
 
-  livecheck do
-    url "https://search.maven.org/remotecontent?filepath=io/trino/trino-server/"
-    regex(%r{href=["']?v?(\d+(?:\.\d+)*)/?["' >]}i)
-  end
-
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ec736f795ac95764efc7be9505aed6c0aec627582e36c5b8e72142b2bacba08d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ec736f795ac95764efc7be9505aed6c0aec627582e36c5b8e72142b2bacba08d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ec736f795ac95764efc7be9505aed6c0aec627582e36c5b8e72142b2bacba08d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5c80298e351182358e20a726d986b05f0f814b5cefc63bd1fea48191d4e7d7a4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1ed73d00bd5967d64423e902cf1c4a95a98465f989f0b18e132449c1f596157c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "650f9396b6330b486eff57179aa12fb0db0c43051ee6dda4b48cb58fbe964ee1"
+    manifest_sha256 "378cf9ad4a587e33227d9e81612642e75a1a67569d5ad54079243d45e41f5039"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98dd750134ab167de0b3b8c8a46d700e90b18834baae19e2f5c823ec2404c924"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98dd750134ab167de0b3b8c8a46d700e90b18834baae19e2f5c823ec2404c924"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "98dd750134ab167de0b3b8c8a46d700e90b18834baae19e2f5c823ec2404c924"
+    sha256 cellar: :any,                 arm64_linux:       "28927a6147f02ca4a96852969da39eba6177c7cfce67ecf25c3f94f710a5bcaf"
+    sha256 cellar: :any,                 x86_64_linux:      "1587069d1a878dcc9006827f42045ba3c6af9397a12dff890867869cdfea8fc9"
   end
 
   depends_on "go" => :build
-  depends_on "openjdk"
+  # TODO: Try `openjdk` again once the `launcher` resource reaches 321, which adds JDK 27 flags
+  depends_on "openjdk@25"
 
   resource "trino-src" do
-    url "https://github.com/trinodb/trino/archive/refs/tags/476.tar.gz"
-    sha256 "5a288d90f02858131387a93e9c221bed77849073fb107e6cdf0a74945ee33cbe"
+    url "https://github.com/trinodb/trino/archive/refs/tags/484.tar.gz"
+    sha256 "265ffc9b88c4ca55c9b3704855aa69f5c65522bb51eec36bed8c4aab06d71f38"
 
     livecheck do
       formula :parent
@@ -35,8 +30,8 @@ class Trino < Formula
   end
 
   resource "trino-cli" do
-    url "https://search.maven.org/remotecontent?filepath=io/trino/trino-cli/476/trino-cli-476-executable.jar"
-    sha256 "fe4e9c7fb569cd67673afa1622945f6308e1e59bdb825419352b80887661757b"
+    url "https://github.com/trinodb/trino/releases/download/484/trino-cli-484"
+    sha256 "9a4dc15cf68af58e05165cbf0b5de20fbeb8af0f5280cb43568ac9001aef9b4e"
 
     livecheck do
       formula :parent
@@ -47,8 +42,8 @@ class Trino < Formula
   # getting airbase version at https://github.com/trinodb/trino/blob/#{version}/pom.xml#L8 and then
   # dep.launcher.version at https://github.com/airlift/airbase/blob/<airbase-version>/airbase/pom.xml#L225
   resource "launcher" do
-    url "https://github.com/airlift/launcher/archive/refs/tags/304.tar.gz"
-    sha256 "4afd1ed339c64bccab54421c01317665364a5e71dec20fb6b7b2f60281f1b344"
+    url "https://github.com/airlift/launcher/archive/refs/tags/321.tar.gz"
+    sha256 "53102119b3aaf09f74c8c1078ed41a0c22742f62dae0fef9d4c1f61231cb8c92"
 
     livecheck do
       url "https://raw.githubusercontent.com/trinodb/trino/refs/tags/#{LATEST_VERSION}/pom.xml"
@@ -71,6 +66,14 @@ class Trino < Formula
     on_linux do
       url "https://github.com/airlift/procname/archive/c75422ec5950861852570a90df56551991399d8c.tar.gz"
       sha256 "95b04f7525f041c1fa651af01dced18c4e9fb68684fb21a298684e56eee53f48"
+    end
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    resource("launcher").stage do
+      system "go", "mod", "download", "-C", "src/main/go"
     end
   end
 
@@ -98,13 +101,15 @@ class Trino < Formula
 
     libexec.install Dir["*"]
     libexec.install resource("trino-cli")
-    bin.write_jar_script libexec/"trino-cli-#{version}-executable.jar", "trino"
-    (bin/"trino-server").write_env_script libexec/"bin/launcher", Language::Java.overridable_java_home_env
+    bin.write_jar_script libexec/"trino-cli-#{version}", "trino", java_version: "25"
+    (bin/"trino-server").write_env_script libexec/"bin/launcher", Language::Java.overridable_java_home_env("25")
 
     resource("trino-src").stage do
       (libexec/"etc").install Dir["core/docker/default/etc/*"]
       inreplace libexec/"etc/node.properties", "docker", tap.user.downcase
       inreplace libexec/"etc/node.properties", "/data/trino", var/"trino/data"
+      # Docker-only default since 484; `HOSTNAME` is not exported to services, so let Trino generate one
+      inreplace libexec/"etc/node.properties", /^node\.id=.*\n/, ""
       inreplace libexec/"etc/jvm.config", %r{^-agentpath:/usr/lib/trino/bin/libjvmkill.so$\n}, ""
     end
 
@@ -131,13 +136,15 @@ class Trino < Formula
 
     ENV["CATALOG_MANAGEMENT"] = "static"
     port = free_port
+
     cp libexec/"etc/config.properties", testpath/"config.properties"
     inreplace testpath/"config.properties", "8080", port.to_s
+    (testpath/"config.properties").append_lines "http-server.http.port=#{port}"
+
     server = spawn bin/"trino-server", "run", "--verbose",
                                               "--data-dir", testpath,
                                               "--config", testpath/"config.properties"
     sleep 30
-    sleep 30 if OS.mac? && Hardware::CPU.intel?
 
     query = "SELECT state FROM system.runtime.nodes"
     output = shell_output("#{bin}/trino --debug --server localhost:#{port} --execute '#{query}'")

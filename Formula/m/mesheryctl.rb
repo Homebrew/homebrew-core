@@ -2,22 +2,29 @@ class Mesheryctl < Formula
   desc "Command-line utility for Meshery, the cloud native management plane"
   homepage "https://meshery.io"
   url "https://github.com/meshery/meshery.git",
-      tag:      "v1.0.69",
-      revision: "02aca406b840dd628fd762321865495802b7db28"
+      tag:      "v1.0.88",
+      revision: "a531bd5c6e20b9f816cae9c0f37f86ddefdfc26b"
   license "Apache-2.0"
   head "https://github.com/meshery/meshery.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5d6a3171cb2220833b212cf8c89ee6f86fb0a4469ca383a48ea967591126f7b4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "08bb24cc18e8476d00366e460ebc6f7bfccaea4743be7eac1336ed023b8009cd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ee1a490001952203b808af5ca935e039d3db6517079d91463366335196c9a09d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d9cc5fcd14be6a67d08980d989315b46ec67218199776fa1202ea5570e2d4128"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "439d6e69541ccee18dc6a7106f35368b980f0bc3e28fd1acf16bab16a8203298"
+    manifest_sha256 "46d5a96cb6661f7f380b5d004437a9a9116a858d1324949000f2143087266048"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5d8218d2fae2ff2a515e0a3254d4c02e4e19cecd6308e4a8f1b567fb7508ba0a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b9369887eaade7e1936db1aa5e3f8b5fa1e337c92cc0fe790229c906b0d463b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04c5f79842706595a53a1f16cb63cff6bb834121aad3f2dff623258cfeeb7f91"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "82301781f9e60dfca5bb2e01d12b2960825a6f8cc2da97b93f35b1c5e5883b41"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b2c5694aa6f25a342f3319baae8af2fe51dc35c7a85a66e0719417c51d6b4dd3"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0" if OS.linux?

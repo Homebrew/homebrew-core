@@ -1,23 +1,36 @@
 class OsctrlCli < Formula
   desc "Fast and efficient osquery management"
   homepage "https://osctrl.net"
-  url "https://github.com/jmpsec/osctrl/archive/refs/tags/v0.5.8.tar.gz"
-  sha256 "99fe3ad86f0c83214ce73b5450f47655056ee69549e843f7749f2ae4c9e4425b"
+  url "https://github.com/jmpsec/osctrl/archive/refs/tags/v0.7.2.tar.gz"
+  sha256 "9deeff1b36eec10719f7c076ece917e1cfbd50bbe8043a3aa73b0534821005cf"
   license "MIT"
   head "https://github.com/jmpsec/osctrl.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ead785d66eb4d0564c3f243a4b64f9d638bcac8d9945396f3995f257d6d47f49"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "20d54514d547793f9d196a8e0547841dac9fa45f70e7b5474fb6d11ad61e6985"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7bc02d0e411ae5424953ae53b287796f56b95066fe09dc824e3f4f514c3cbe5d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "77e921302a74d5bb261dc3e957d61c1fcae50e0f9b4a1ae4e1fdf2198d7cf05a"
-    sha256 cellar: :any,                 x86_64_linux:  "0e07ee0508fabab128dc31b9dd385f49d684ff35e4ed6adfd375d3927cd5b3c9"
+    manifest_sha256 "d529fdd7a414c2546f3169825b2f3f3769c72947c951e972bf51e142513320c8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab68b51fd5f7e556cc3a62cfe942093f8a2421fad885813b929fdc93741ebf5b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ea237da152f356ead4ae62ed3a230b8270ed7008616b8de39eff991a9257bab"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "da2055a112192f3f29fd2ff6e9f519d361ada3f37ca615cb2bf2fea61c82f381"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d08451055ab972a61bdcca2e9525c0fb767c65ab7c87e9a608b4983d11e398c9"
+    sha256 cellar: :any,                 x86_64_linux:      "be4d032b94b6599cd0bc9d94ff40b68ce5c7cc67ce991159119c2ac9d0e39c1f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args, "./cmd/cli"
+    commit = build.head? ? Utils.git_head : Utils::Git.get_tar_commit_id(cached_download)
+    ldflags = %W[
+      -X main.buildVersion=#{version}
+      -X main.buildCommit=#{commit}
+      -X main.buildDate=#{time.iso8601}
+    ]
+    system "go", "build", *std_go_args(ldflags:), "./cmd/cli"
   end
 
   test do

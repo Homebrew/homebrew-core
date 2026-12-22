@@ -7,8 +7,11 @@ class Asimov < Formula
   head "https://github.com/AsimovMac/asimov.git", branch: "main"
 
   bottle do
+    manifest_sha256 "6d29e44aaf34c0e3d06684c87bf9d8ab343dff5bae8b1abd004213cfe597857f"
     sha256 cellar: :any_skip_relocation, all: "752278f6104a90ad8a42ede78f72583c85494a3e2601269d0388425f7228b8fb"
   end
+
+  deny_network_access!
 
   def install
     bin.install "bin/asimov"

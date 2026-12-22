@@ -1,9 +1,9 @@
 class Mac < Formula
   desc "Monkey's Audio lossless codec"
   homepage "https://www.monkeysaudio.com"
-  url "https://monkeysaudio.com/files/MAC_1326_SDK.zip"
-  version "13.26"
-  sha256 "3fdb516db15cc754eb2db1d255e405a8142fbb115eccdf51b0fa07b84305b6ac"
+  url "https://monkeysaudio.com/files/MAC_1372_SDK.zip"
+  version "13.72"
+  sha256 "7a26ff8e54c402a71111373df125bd4cdf0a9aec55bae3dbebe593740d28760c"
   license "BSD-3-Clause"
 
   livecheck do
@@ -14,15 +14,17 @@ class Mac < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d133f4caebaad21de19d590d596a999506c68a22437d7554e2b8ac1f17c7fca7"
-    sha256 cellar: :any, arm64_sequoia: "1461a7f57002ee711b5aa92f09061228432550e8833a17da11abd98152c758ba"
-    sha256 cellar: :any, arm64_sonoma:  "de58c9e3a4bfb0f7be692be850dd89258ef1edf4cf080d4776189ecee5e01599"
-    sha256 cellar: :any, sonoma:        "e46600fa531eecb386df53953ae675a5839c38466c2795b09bec2bab090c30a7"
-    sha256 cellar: :any, arm64_linux:   "271e74692e012850073394e2c8617c673f0475b9bbd6dfae764edf3c37c7edd8"
-    sha256 cellar: :any, x86_64_linux:  "799d1be9ac089f167b9ee91c977bbe222a61d16c05edb1ddc34ffccc6fce9583"
+    manifest_sha256 "e1ef82c1eec371314e3ea2298a79e2af7bafde42ceeec1a43518e16512270484"
+    sha256 cellar: :any, arm64_golden_gate: "e70cc2647bc8bcec4a89b128da19b450d5542e3322b8e523ee0a5de60bd277de"
+    sha256 cellar: :any, arm64_tahoe:       "e959ac970afb603930037f5a05c037877658182a6cbc7a6b5bd71b36629fa6cb"
+    sha256 cellar: :any, arm64_sequoia:     "ea7e1e5423928f2f98a861f2781c80e226c8ee59fb1c67fd6950c411f9d90966"
+    sha256 cellar: :any, arm64_linux:       "ab84cb3b8e3f4178d90b29118a640fddda0e9ea21ab292ddfd441ede3eaca4ef"
+    sha256 cellar: :any, x86_64_linux:      "4cbd821b92a42b5e29227e4bd9b8832b06fab95aea0f2aa80a836bab9e064c55"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args

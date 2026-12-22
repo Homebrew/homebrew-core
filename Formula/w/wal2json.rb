@@ -1,9 +1,11 @@
 class Wal2json < Formula
   desc "Convert PostgreSQL changesets to JSON format"
   homepage "https://github.com/eulerto/wal2json"
-  url "https://github.com/eulerto/wal2json/archive/refs/tags/wal2json_2_6.tar.gz"
-  sha256 "18b4bdec28c74a8fc98a11c72de38378a760327ef8e5e42e975b0029eb96ba0d"
+  url "https://github.com/eulerto/wal2json/archive/refs/tags/wal2json_2_7.tar.gz"
+  sha256 "e6c12d02dc32e4d610dce33ee52ea85a54e12a563e79c4844508b6c061ff07a1"
   license "BSD-3-Clause"
+  revision 1
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -14,21 +16,22 @@ class Wal2json < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6df07eb3b4c76fd3a26aabbd3d9512f2018ca40991a213805b3d97a359e6bbea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0cd88f515f6d34e3aeb5ecbf7ef5a869639b032373512e8eb6d68b58e9b3b2af"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "79300555385707acce8e526b38f75d91445f7bf43ad8dcc4b3d51083edd29a82"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1bd372e6fe5bf4532c35eea95a8da392cca051f40fb43eb2721a6d8669375eb0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "98ff83a1fd6e9730c36c443fd57824831f83b48d426836a33e6a98e94b70647b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b73b0d8f8d95d485c6a5b8e9bc0ccf357292d8ca232ca6708cba79cb0875a7e9"
+    manifest_sha256 "8aa402943c288911e92dd7832180e272c1af818acdb70511d9ae946a9bd845a8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "637660a5479433b8b76554b99aa618c3dee922eb4f4345de7bb01d597dc0ccca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0c31107ebfb1aed013ee8f044677f674df810769ed3340ff8e7430a00f9fdfb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d02a290c0ca4e7365d0ab1baeb88638411355867420d2b1b96371df0c3399a95"
+    sha256 cellar: :any,                 arm64_linux:       "7803dc0009aa18030a3ab934248344cf589820de418e3dfdfb294d8f795f6e99"
+    sha256 cellar: :any,                 x86_64_linux:      "d68797eaa63ea645adeaf219402eb6f138895591982117db71a1944c3feefb05"
   end
 
-  depends_on "postgresql@17" => [:build, :test]
   depends_on "postgresql@18" => [:build, :test]
+  depends_on "postgresql@19" => [:build, :test]
 
   def postgresqls
-    deps.map(&:to_formula).sort_by(&:version).filter { |f| f.name.start_with?("postgresql@") }
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
+
+  allow_network_access! :test
 
   def install
     odie "Too many postgresql dependencies!" if postgresqls.count > 2
@@ -36,7 +39,7 @@ class Wal2json < Formula
     postgresqls.each do |postgresql|
       system "make", "install", "USE_PGXS=1",
                                 "PG_CONFIG=#{postgresql.opt_bin}/pg_config",
-                                "pkglibdir=#{lib/postgresql.name}"
+                                "pkglibdir=#{lib}/#{postgresql.name}"
       system "make", "clean"
     end
   end

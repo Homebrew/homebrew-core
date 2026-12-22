@@ -1,27 +1,27 @@
 class Noir < Formula
   desc "Attack surface detector that identifies endpoints by static analysis"
   homepage "https://owasp.org/www-project-noir/"
-  url "https://github.com/owasp-noir/noir/archive/refs/tags/v1.3.1.tar.gz"
-  sha256 "24a969227b9b5b8e3b9420ef00315761a9a91fd22936de52f1e94951c5016653"
+  url "https://github.com/owasp-noir/noir/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "50df85aeb8d191e8bd76b92478e89bc25e3247c285421634530fdb3a7f594337"
   license "MIT"
   head "https://github.com/owasp-noir/noir.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b482fc3e28690c78b329c725cdd9d366ff2d2c659384345b67734caec73c6f5a"
-    sha256 cellar: :any, arm64_sequoia: "e0a4365d097c186addafa20efbe78a2187c10bf6f95b611be5fb5d92685ff810"
-    sha256 cellar: :any, arm64_sonoma:  "73bdf965e689dcaa097aa8be938fc572bda07329257a8daa6fb56d278dbf9974"
-    sha256 cellar: :any, arm64_linux:   "8f9da9a00236c21fdc767f877fd113c3370e4183f8571b85b092c05d291d70d8"
-    sha256 cellar: :any, x86_64_linux:  "f2b0adefa70187c1d1fd5f674289f5de725acb40f7c2ee5896edb9984a3f6ac5"
+    manifest_sha256 "05ca01f505c12f765339e39a9d45a0258abea0e3092c621e8ee5a401a726066e"
+    sha256 cellar: :any, arm64_golden_gate: "ced06209a1b32eb42f65dc1ed6c2a2fa366311e998b88b85eacd0f57a22861e5"
+    sha256 cellar: :any, arm64_tahoe:       "499e3d579c817e898b52e11cf3eff7c5e265ced3cd11cbc7ace6be8c7e4784b2"
+    sha256 cellar: :any, arm64_sequoia:     "2f5c07f64d253cc9d5a366e1a385a1bddc4f322a30e79daa250b5d31331b2e26"
+    sha256 cellar: :any, arm64_linux:       "b63b56b01e4185b9f68caf173e4a3a87f040c0153d9949d8948ab166fdd25ab8"
+    sha256 cellar: :any, x86_64_linux:      "974bb3af0ad99cd510a328e1ae8087c8978429f03f69702380d58db22f6afacb"
   end
 
   depends_on "crystal" => :build
   depends_on "pkgconf" => :build
   depends_on "bdw-gc"
-  depends_on "libevent"
   depends_on "libyaml"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "libxml2"
@@ -30,8 +30,14 @@ class Noir < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "shards", "install", "--production", "--skip-postinstall"
+  end
+
   def install
-    system "shards", "build", "--production", "--release", "--no-debug"
+    system "shards", "build", *std_shards_args
     bin.install "bin/noir"
 
     generate_completions_from_executable(bin/"noir", "--generate-completion")

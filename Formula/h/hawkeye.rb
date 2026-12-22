@@ -1,19 +1,26 @@
 class Hawkeye < Formula
   desc "Simple license header checker and formatter, in multiple distribution forms"
   homepage "https://github.com/korandoru/hawkeye"
-  url "https://github.com/korandoru/hawkeye/archive/refs/tags/v7.0.1.tar.gz"
-  sha256 "7a6af78223142af97da040362be4e3b26c89fab19d5aa3a5fdfe68d43a469588"
+  url "https://github.com/korandoru/hawkeye/archive/refs/tags/v7.3.0.tar.gz"
+  sha256 "caa2bd8072e71f6871e7e93bd3072684f48fbebd85e1de0c48b86b143034ee98"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "829d78cf2732dbb894afe5e1bea3244084d7a85be257d70ddc1f2f71a9860e6e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "32673b875ac7de2aa974580fb8825ba0d8de73cf4e7c40664077e76ec7ffa9ec"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c8a3dc1e0986efe0496c66ae3366757bd64bc9f2b668f19d6abac93916937d44"
-    sha256 cellar: :any,                 arm64_linux:   "a030f53e7a328267d4d374166a73ec0aa6c572b39bde3d92376ea3f0b0487c24"
-    sha256 cellar: :any,                 x86_64_linux:  "ec03b7e063d217bcb1af54410a6706deffd400871cd3020fe9dac7d7594fbee6"
+    manifest_sha256 "038287b257d61bc42330835a2cbe1976ab189e79f4c341df1884848129e9d716"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "534535d47f2fbaecee8c68a36d91ec274b1ff72ee645443e91ffb37868433f24"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b94a8f5f78e803c25ecd6c1f465642d426fb19fb7b9d5e4fcc91bdcc42c18c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9f6dcd8bbf7a594cebae917697c2b2cdad3b36e5c4335fc7db7139c8fb4ab08f"
+    sha256 cellar: :any,                 arm64_linux:       "aee4e95cbc9965e2d365d0da6ebc1e89e14b65e1fd466845040a6635abefee52"
+    sha256 cellar: :any,                 x86_64_linux:      "04117018a32b97b4b1bdf262c972519b2654cc3a3ec312940d3273a2008fdf04"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "hawkeye")

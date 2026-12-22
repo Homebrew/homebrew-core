@@ -7,16 +7,18 @@ class Libmarpa < Formula
   head "https://github.com/jeffreykegler/libmarpa.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "5258cd212c7322f4c3641a3467e9d11e66dbb381d62b9a6861893e059af5d9a7"
-    sha256 cellar: :any,                 arm64_sequoia:  "34dbf51117d4ac3e153c94f33b9484b45456bef0acac4bf40b0b65a41c76a935"
-    sha256 cellar: :any,                 arm64_sonoma:   "fb4bb4ed2f54fe81cafed6f6a768edf2360cd0cf00f9e78be219848e968e5ebd"
-    sha256 cellar: :any,                 arm64_ventura:  "a355e4c22bf6dbc889cfb04bec4051d6c883007effc98812da80e342872c5021"
-    sha256 cellar: :any,                 arm64_monterey: "744cec05eae127e97a33db6d051d3f4d46dbadea13490f08038d774580c184ba"
-    sha256 cellar: :any,                 sonoma:         "3c91fed9728744bd505e5413ee5207eebef9afd50a0e9e1b194c931280901e24"
-    sha256 cellar: :any,                 ventura:        "861da7c3426ab3123f50b7c096862e330884ddfac787573ed73c1333e6b12f86"
-    sha256 cellar: :any,                 monterey:       "fc47bf5541ca2ecf4b1f12551d24cba28d54b80e9862d29c3e017a21379e877d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "ad8b523a175cad16e909acbef2ca89e68f1ea457c50e9994c9978f2b94958a7d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "b080d6a68a430f6436b88d04cfd25831f3f984c0131b571646adea928092bce8"
+    manifest_sha256 "230cbaf363c01bec0291703c883258d1f667f40b466a71185ee3bea92ba82458"
+    sha256 cellar: :any,                 arm64_golden_gate: "6994e2215e97b2ff66376f443bc8309ee41e41c22fea02301762477733fe3d0f"
+    sha256 cellar: :any,                 arm64_tahoe:       "5258cd212c7322f4c3641a3467e9d11e66dbb381d62b9a6861893e059af5d9a7"
+    sha256 cellar: :any,                 arm64_sequoia:     "34dbf51117d4ac3e153c94f33b9484b45456bef0acac4bf40b0b65a41c76a935"
+    sha256 cellar: :any,                 arm64_sonoma:      "fb4bb4ed2f54fe81cafed6f6a768edf2360cd0cf00f9e78be219848e968e5ebd"
+    sha256 cellar: :any,                 arm64_ventura:     "a355e4c22bf6dbc889cfb04bec4051d6c883007effc98812da80e342872c5021"
+    sha256 cellar: :any,                 arm64_monterey:    "744cec05eae127e97a33db6d051d3f4d46dbadea13490f08038d774580c184ba"
+    sha256 cellar: :any,                 sonoma:            "3c91fed9728744bd505e5413ee5207eebef9afd50a0e9e1b194c931280901e24"
+    sha256 cellar: :any,                 ventura:           "861da7c3426ab3123f50b7c096862e330884ddfac787573ed73c1333e6b12f86"
+    sha256 cellar: :any,                 monterey:          "fc47bf5541ca2ecf4b1f12551d24cba28d54b80e9862d29c3e017a21379e877d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ad8b523a175cad16e909acbef2ca89e68f1ea457c50e9994c9978f2b94958a7d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b080d6a68a430f6436b88d04cfd25831f3f984c0131b571646adea928092bce8"
   end
 
   depends_on "autoconf" => :build
@@ -25,6 +27,8 @@ class Libmarpa < Formula
   depends_on "libtool" => :build
   depends_on "texinfo" => :build
   depends_on "texlive" => :build
+
+  deny_network_access!
 
   def install
     ENV.deparallelize

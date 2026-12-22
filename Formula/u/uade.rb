@@ -24,14 +24,16 @@ class Uade < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "0f30d852e9fac327855a1871f8b00ffbb476b03d32162be3e7d690982eec541a"
-    sha256 arm64_sequoia: "bd88580d311132e6f8989d53759a3f4014c3bd2a799a4beeda45917443bd24b1"
-    sha256 arm64_sonoma:  "ebc44bdc2b0985767cfc0e758b626bdc7a4fd25d46fd131f9a345b49f1637170"
-    sha256 arm64_ventura: "dd63456268436dad18fad3257239338d9be764a2c65f66a116ec38dc9ad523c7"
-    sha256 sonoma:        "8efa9e1dc22e259d2608f0300414f326405fa336fa8bc7323a1894cc9eba424f"
-    sha256 ventura:       "c6c24f4dad586bede8ea9cb93103e5b7acdd4694503ffaa00bc66022022c2365"
-    sha256 arm64_linux:   "8057cf30b698dd3e7756646839dc75910047f24f7752149e565499f86eed29f0"
-    sha256 x86_64_linux:  "57119bf1df980db377ed2a47e16a386060756151ca74a3506bac17685834c4b9"
+    manifest_sha256 "c13685913d008749b02421f7c4f6477ad40995c6b92a47614bf0af8f7e9a52dd"
+    sha256 arm64_golden_gate: "1dd722fcc6f4630d00cda4934042ac82f6399d8f561f0be7b0256f5c1f4d4b70"
+    sha256 arm64_tahoe:       "0f30d852e9fac327855a1871f8b00ffbb476b03d32162be3e7d690982eec541a"
+    sha256 arm64_sequoia:     "bd88580d311132e6f8989d53759a3f4014c3bd2a799a4beeda45917443bd24b1"
+    sha256 arm64_sonoma:      "ebc44bdc2b0985767cfc0e758b626bdc7a4fd25d46fd131f9a345b49f1637170"
+    sha256 arm64_ventura:     "dd63456268436dad18fad3257239338d9be764a2c65f66a116ec38dc9ad523c7"
+    sha256 sonoma:            "8efa9e1dc22e259d2608f0300414f326405fa336fa8bc7323a1894cc9eba424f"
+    sha256 ventura:           "c6c24f4dad586bede8ea9cb93103e5b7acdd4694503ffaa00bc66022022c2365"
+    sha256 arm64_linux:       "8057cf30b698dd3e7756646839dc75910047f24f7752149e565499f86eed29f0"
+    sha256 x86_64_linux:      "57119bf1df980db377ed2a47e16a386060756151ca74a3506bac17685834c4b9"
   end
 
   head do
@@ -48,6 +50,8 @@ class Uade < Formula
 
   depends_on "pkgconf" => :build
   depends_on "libao"
+
+  deny_network_access!
 
   def install
     lib.mkdir # for libzakalwe

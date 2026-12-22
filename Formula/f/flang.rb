@@ -2,16 +2,15 @@ class Flang < Formula
   desc "LLVM Fortran Frontend"
   homepage "https://flang.llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 1
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.0/llvm-project-23.1.0.src.tar.xz"
-    sha256 "ab1f0e3ec52448c33e8782eaf0422504b87c7b016b22514653ee0d8fcee479ff"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+    sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
 
     resource "llvm_man_pages" do
-      url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.0/llvm_man_pages-23.1.0.tar.xz"
-      sha256 "4574585793ef218dd06ceac849381c981ffce653f342deb7b6db174ac57748a0"
+      url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm_man_pages-23.1.8.tar.xz"
+      sha256 "b52e577badb9114d8397054aaf1b2a62a9357c50c626c4c23197f8b7aa3d606f"
 
       livecheck do
         formula :parent
@@ -24,11 +23,12 @@ class Flang < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e94eb58a4ae39cb9a76cccb22bfae61f89f60e6bd1baf982052e7b673465680d"
-    sha256 cellar: :any, arm64_sequoia: "da64ba8181236d1c713760570970258f50dc87725cffe49f291498abc6cb0b7e"
-    sha256 cellar: :any, arm64_sonoma:  "41bb0533ff4e85319266f901b1efe4e75db0f29820f7aa19cd8128a75372e1c6"
-    sha256 cellar: :any, arm64_linux:   "6e66ff100fe3a8f0ced701c72d88f760754ffbdec3905eaab6bafb0addaf5818"
-    sha256 cellar: :any, x86_64_linux:  "07c9c1c0672b41bfb5e1065772c7bb8479263f06105be2860c9414d9b7cc9ad8"
+    manifest_sha256 "a11b0f1c7ed1f7a9a8943a49f702d4c52c95e9fd9b3be6fb3103888545843e4b"
+    sha256 cellar: :any, arm64_golden_gate: "37813b1db11c37d48ef86ebd5473e5d0ad42d2819145b62af632bfcea5673997"
+    sha256 cellar: :any, arm64_tahoe:       "ab0011a7e3e333de58e8c5fae38bdff8acf24223d54675bedb622ad4dfecf8d5"
+    sha256 cellar: :any, arm64_sequoia:     "3b24f20babe5075f30db1e9fe311d8edd41cdbdaead0a2082af9970fe426e6a2"
+    sha256 cellar: :any, arm64_linux:       "71d7a04f75c66dd00c46a60cb235cb868a58c229e77a45a3843f86b9c4be3899"
+    sha256 cellar: :any, x86_64_linux:      "b5afebf4c5d31c702da329a7354f2d32e060b3db12d54e5e177f4f94edde34b7"
   end
 
   depends_on "cmake" => :build
@@ -40,6 +40,8 @@ class Flang < Formula
   fails_with :gcc do
     cause "needs 2x or more memory to build: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=119705"
   end
+
+  deny_network_access!
 
   def install
     llvm = Formula["llvm"]
@@ -55,15 +57,14 @@ class Flang < Formula
       -DLLVM_ENABLE_LTO=ON
     ]
 
-    # LLVM_INSTALL_TOOLCHAIN_ONLY is to avoid shipping unnecessary libraries. Gentoo uses the same option.
-    # Fedora builds as part of full LLVM so manually removes files after install to achieve a similar result:
-    # https://src.fedoraproject.org/rpms/llvm/blob/821c6dcbd0d721d2c91e7c87bb4e483aaf1af715/f/llvm.spec#_2477-2523
+    # Libraries are static because `-DBUILD_SHARED_LIBS=ON` duplicated MLIR singletons and miscompiled (#301233).
+    # Add back `-DBUILD_SHARED_LIBS=ON` when this is fixed upstream:
+    # https://github.com/llvm/llvm-project/issues/219579
     flang_args = %W[
       -DCLANG_DIR=#{llvm.opt_lib}/cmake/clang
       -DFLANG_INCLUDE_TESTS=OFF
       -DFLANG_REPOSITORY_STRING=#{tap&.issues_url}
       -DFLANG_VENDOR=#{tap&.user}
-      -DLLVM_INSTALL_TOOLCHAIN_ONLY=ON
       -DLLVM_RAM_PER_COMPILE_JOB=5000
       -DLLVM_RAM_PER_LINK_JOB=10000
       -DLLVM_USE_SYMLINKS=ON
@@ -182,10 +183,28 @@ class Flang < Formula
 
     system bin/"flang", "-v", "runtimes.f90"
 
-    return if OS.linux?
-    return unless (etc/"clang").exist? # https://github.com/Homebrew/homebrew-test-bot/issues/805
+    (testpath/"plugin.cpp").write <<~CPP
+      #include "flang/Frontend/FrontendActions.h"
+      #include "flang/Frontend/FrontendPluginRegistry.h"
+      #include "flang/Parser/parse-tree.h"
+      #include "flang/Parser/parsing.h"
 
-    assert_match %r{^Configuration file: .*/etc/clang/.*\.cfg$}i,
-                 shell_output("#{bin}/flang --version")
+      using namespace Fortran::frontend;
+
+      struct CountUnits : PluginParseTreeAction {
+        void executeAction() override {
+          llvm::outs() << "units: " << getParsing().parseTree()->v.size() << "\\n";
+        }
+      };
+
+      static FrontendPluginRegistry::Add<CountUnits> X("count-units", "Count program units");
+    CPP
+
+    plugin = testpath/shared_library("plugin")
+    args = %W[-std=c++17 -shared -fPIC -DFLANG_LITTLE_ENDIAN=1 -I#{include} -I#{formula_opt_include("llvm")}]
+    args << "-Wl,-undefined,dynamic_lookup" if OS.mac?
+    system formula_opt_bin("llvm")/"clang++", *args, "plugin.cpp", "-o", plugin
+    output = shell_output("#{bin}/flang -fc1 -load #{plugin} -plugin count-units sqrt72.f90")
+    assert_equal "units: 2", output.strip
   end
 end

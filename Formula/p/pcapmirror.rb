@@ -1,17 +1,17 @@
 class Pcapmirror < Formula
   desc "Tool for capturing network traffic on remote host using TZSP or ERSPAN"
   homepage "https://git.freestone.net/cramer/pcapmirror"
-  url "https://git.freestone.net/cramer/pcapmirror/-/archive/0.6.1/pcapmirror-0.6.1.tar.gz"
-  sha256 "d5efbb9b8526b8b319f3040f6a7c9532c0ca9d862b1d21100e7fc8665d0bb638"
+  url "https://git.freestone.net/cramer/pcapmirror/-/archive/0.7.1/pcapmirror-0.7.1.tar.gz"
+  sha256 "b01b56d8515dbcdfb93e48bae171770747ba4772997e388adfc43397ff553232"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "16bc789f10ee4295caa87094965aa79ea94bd622ca90323aaa2edef273cb95a5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fe8180edeb967556b05996bf7dca34a88c504254df62ff0cc0e065d9fab931b9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3aa36ca74213168308a6ed326403c07296e0cf0857526af047c1056e187eb543"
-    sha256 cellar: :any_skip_relocation, sonoma:        "edc10b49130adeb581e4ff3b5c962b1374de3ccf416984fcca13cc5a2e2045ff"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "46ea8fd30ca7740102c048d9f9f5aecc3a80cc1a4938b6f2eb4f05471703fad5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b38420c8c3bfad8a5334c2d82d7ca1adf1897eb515e8a0710115d4c8dc3bbbaa"
+    manifest_sha256 "f378d93168ff0540379e954c2a2dc533c0545a679c88857ac02d6506ed49d4d2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "77f47da4783e995fe6b2773ba2098655c2a440da28d5022f6c6a9243c65ac26c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab6d79df326037bb047fe8cfc6dc549cb747f0f7188d23f1949796d5f42a2e4d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "771d61c56e1f6586f11cd438648d263170c45f210c11793f9ce35919204d4a60"
+    sha256 cellar: :any,                 arm64_linux:       "e234a695b640d5949c8ba15c515041fb4756ea8d964b13aaca74e1a26fc5cccf"
+    sha256 cellar: :any,                 x86_64_linux:      "98c43f5c76d5be2121a25ad07a33b55db98dbdb813c0f14e2f82188b7b5a40f4"
   end
 
   depends_on "make" => :build
@@ -20,6 +20,8 @@ class Pcapmirror < Formula
   on_linux do
     depends_on "libpcap"
   end
+
+  deny_network_access!
 
   def install
     bin.mkpath

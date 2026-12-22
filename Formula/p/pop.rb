@@ -6,15 +6,23 @@ class Pop < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "14e534422878d8bd5f21a115f639daaf9fe0b90f0b81fe8204fc481ec4b25463"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "14e534422878d8bd5f21a115f639daaf9fe0b90f0b81fe8204fc481ec4b25463"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "14e534422878d8bd5f21a115f639daaf9fe0b90f0b81fe8204fc481ec4b25463"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0ff5ac45ee5e933a2c2735a0ddfa214a49f2734b90a24655558db9a94774a375"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "759abf4c656a319cc362fa83cbaec47e3ba3d74036038bf92d120c25f4e53477"
-    sha256 cellar: :any,                 x86_64_linux:  "cb685c08066b7924e262f99c717e2531835a177cdbf84bc6f9dacb097a676b5b"
+    manifest_sha256 "193a51493484e7626a1787bb599131c495345548ca42a2c15394988646e2dc92"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d61534133d1051db43b4ae91b9dedf2948634ac22f8717a5500ceef8957384a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "14e534422878d8bd5f21a115f639daaf9fe0b90f0b81fe8204fc481ec4b25463"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "14e534422878d8bd5f21a115f639daaf9fe0b90f0b81fe8204fc481ec4b25463"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "14e534422878d8bd5f21a115f639daaf9fe0b90f0b81fe8204fc481ec4b25463"
+    sha256 cellar: :any_skip_relocation, sonoma:            "0ff5ac45ee5e933a2c2735a0ddfa214a49f2734b90a24655558db9a94774a375"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "759abf4c656a319cc362fa83cbaec47e3ba3d74036038bf92d120c25f4e53477"
+    sha256 cellar: :any,                 x86_64_linux:      "cb685c08066b7924e262f99c717e2531835a177cdbf84bc6f9dacb097a676b5b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")

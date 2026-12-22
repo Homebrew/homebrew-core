@@ -1,14 +1,16 @@
 class Umockdev < Formula
   desc "Mock hardware devices for creating unit tests and bug reporting"
   homepage "https://launchpad.net/umockdev"
-  url "https://github.com/martinpitt/umockdev/releases/download/0.19.8/umockdev-0.19.8.tar.xz"
-  sha256 "9d57c917a32dc696877ab525eb510971a8109899d5b92d986e7bac32573125b0"
+  url "https://github.com/martinpitt/umockdev/releases/download/0.20.0/umockdev-0.20.0.tar.xz"
+  sha256 "c6ea246c457d29d5892c6622bf4812737aee975153497f3462c572e61b0404be"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
   head "https://github.com/martinpitt/umockdev.git", branch: "main"
 
   bottle do
-    sha256 arm64_linux:  "901418a9f832b90119748768058adc1ed518df363ef66c1864a235a9bea91bd2"
-    sha256 x86_64_linux: "24f0649b55ef3d87baa248c47182d756f1a848eb28f7fb93e6b0431363cfd15d"
+    manifest_sha256 "4bb3f47bc93f50dc703086e16d2f23b362255af361bf4b3e781a81822174b3a8"
+    sha256 cellar: :any, arm64_linux:  "9a3cd07daa15874b01b833701f43c7627a04b303fd1998ff4833d0b917a11461"
+    sha256 cellar: :any, x86_64_linux: "b5f457cfb7fa6feebee62df0ec42300790aa3fdb2376cd3262266a9aa0356a64"
   end
 
   depends_on "gobject-introspection" => :build
@@ -21,6 +23,8 @@ class Umockdev < Formula
   depends_on "libpcap"
   depends_on :linux
   depends_on "systemd"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args
@@ -69,7 +73,7 @@ class Umockdev < Formula
       }
     C
 
-    ENV.append_path "PKG_CONFIG_PATH", Formula["systemd"].lib/"pkgconfig" if OS.linux?
+    ENV.append_path "PKG_CONFIG_PATH", formula_opt_lib("systemd")/"pkgconfig" if OS.linux?
     flags = shell_output("pkgconf --cflags --libs umockdev-1.0 libudev").chomp.split
     system ENV.cc, "test.c", "-o", "test", *flags
     system bin/"umockdev-wrapper", testpath/"test"

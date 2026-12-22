@@ -2,27 +2,34 @@ class Ffmate < Formula
   desc "FFmpeg automation layer"
   homepage "https://docs.ffmate.io"
   url "https://github.com/welovemedia/ffmate.git",
-      tag:      "2.0.18",
-      revision: "a420fb497cf131f97c875fadf35ed622bde5cc85"
+      tag:      "v2.3.0",
+      revision: "ba4ce41b316be38152ba25ab96842dd26917fe93"
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4f901c820ac104d4256c8d761f6f5bfec7b621b19327601c314f70e8551296f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ba198b85e92f28fceff9a8e5b2c9197f88600d7ec09b8b1a710152a388154b37"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5542bce0d6c403efd40a50640f013c964559ee83b54f5ceb6e134cb5e0293bc0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "df1a62ec4c813fd397ef41dbf05db9a6d635511e0631a992861491ec47d5cc1a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "31a81ab007e6ecb47a8fb319ad244c84b492173a0c96db789e510549cba3d5fb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8871f212b527926a2ff1308b60d9ad8c3ce5e3c47edd793e8614512b9011a0bc"
+    manifest_sha256 "8b4fb0ea111c62462319789fae58f22f20c01d43370d5fda19d6fd7961b6e283"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2edb80cef7975252c53cfd49d493cacdc87ff1290e5a73bdfecfcb2448c02e93"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "56ac0a34922868087745e71c143272179fb1fff88bb9a38ad337d0e1e302fb88"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a2d067ab0e2f5cafba6d8e81f6c2e9d10f61525055432a0e8b0a96b1936ac2d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3f3b4ec9d86f0ed5c93935328d5ff6240cc494b92f040d78d280a23166488d0d"
+    sha256 cellar: :any,                 x86_64_linux:      "7b282b9f4b4583454336fed6f7e6b7de55b6c8783eb1dfe7d3d57c98035d18b3"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "pnpm" => :build
 
-  def install
-    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+  allow_network_access! :test
 
+  def fetch
     system "pnpm", "with", "current", "--dir", "ui", "install", "--ignore-scripts"
+    system "go", "mod", "download"
+  end
+
+  def install
+    rm buildpath/".version"
+    (buildpath/".version").write version.to_s
+
     system "pnpm", "with", "current", "--dir", "ui", "run", "generate"
 
     ui_build_path = buildpath/"internal/controller/ui/ui-build"
@@ -35,8 +42,6 @@ class Ffmate < Formula
   end
 
   test do
-    require "json"
-
     port = free_port
     database = testpath/".ffmate/data.sqlite"
     (testpath/".ffmate").mkpath
@@ -58,18 +63,14 @@ class Ffmate < Formula
 
     ui = "http://localhost:#{port}/ui"
     api = "http://localhost:#{port}/api/v1"
-    pid = spawn bin/"ffmate", *args
 
-    begin
+    with_test_process(bin/"ffmate", *args) do
       sleep 2
-
       assert_match version.to_s, shell_output("curl -s #{api}/version")
       output = shell_output("curl -s -X POST #{api}/presets -H 'Content-Type: application/json' -d '#{preset}'")
       assert_match "uuid", output
       assert_match "Test Preset", shell_output("curl -s #{api}/presets")
       assert_match "<!DOCTYPE html>", shell_output("curl -s #{ui}/index.html")
-    ensure
-      Process.kill "TERM", pid
     end
   end
 end

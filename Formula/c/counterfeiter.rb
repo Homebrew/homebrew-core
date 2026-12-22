@@ -1,8 +1,8 @@
 class Counterfeiter < Formula
   desc "Tool for generating self-contained, type-safe test doubles in go"
   homepage "https://github.com/maxbrunsfeld/counterfeiter"
-  url "https://github.com/maxbrunsfeld/counterfeiter/archive/refs/tags/v6.12.2.tar.gz"
-  sha256 "094811ab5e8f9e64aa7f7cdf832b3a7c9042ada2f60ba79d7d3cadff6e65565d"
+  url "https://github.com/maxbrunsfeld/counterfeiter/archive/refs/tags/v6.14.0.tar.gz"
+  sha256 "dc0fcae6c854fd418ebe856018a490f5a5651aeb76aa6dd1736b0158ad9788f9"
   license "MIT"
   head "https://github.com/maxbrunsfeld/counterfeiter.git", branch: "main"
 
@@ -12,15 +12,21 @@ class Counterfeiter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9403500145d299f72c01219bc34bea7b3b3b55259a49153e7506a1df2e9c05a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9403500145d299f72c01219bc34bea7b3b3b55259a49153e7506a1df2e9c05a7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9403500145d299f72c01219bc34bea7b3b3b55259a49153e7506a1df2e9c05a7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0589dfe76ddd6beaf641ab65abe6fcacfaf42b99b2fa862d759def2f4a9db824"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7b903e92025b76299f7329c2a98945c948a4826b61d39ffed3f9ce4b469abd6a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c6814f0d168f88f12cb5e32189d934edc74effde1ec29f9ae580f97004201c34"
+    manifest_sha256 "590eb4696db2606dfbb550895ca7a8deb4af19604efcfea8690fc39f066fbee7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "032c7e2a9a3d3b3a1878b777089ec2458965ce2d63e926521635308770d19e6e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "032c7e2a9a3d3b3a1878b777089ec2458965ce2d63e926521635308770d19e6e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "032c7e2a9a3d3b3a1878b777089ec2458965ce2d63e926521635308770d19e6e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9fb4f6572ec31e385f80696db13a12c60df2d4e8c84318cbc2e4d23e502c5327"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ab32af241719554bd543adab51980f6d262978c3c168c9bfbe315c96669fce24"
   end
 
   depends_on "go"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

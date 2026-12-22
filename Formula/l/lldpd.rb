@@ -1,8 +1,8 @@
 class Lldpd < Formula
   desc "Implementation of IEEE 802.1ab (LLDP)"
   homepage "https://lldpd.github.io/"
-  url "https://media.luffy.cx/files/lldpd/lldpd-1.0.21.tar.gz"
-  sha256 "5b1b0106079a0785b55e1be45cec40b66b41779f3ee6f1a8d2dbd75d389df091"
+  url "https://media.bernat.ch/files/lldpd/lldpd-1.0.23.tar.gz"
+  sha256 "b65fc380e2063a3fb15555f413f192a63006f6fd0c81fd524e3a43851700c48b"
   license "ISC"
 
   livecheck do
@@ -11,12 +11,12 @@ class Lldpd < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "32667ecb07946f013f028a50c58fb79c5fa3d50064cf855b06413049c6b4b5cc"
-    sha256 arm64_sequoia: "45e89fcdccc4da7922243c2d8720f7ed9f814bc675e2b1ec06176a1c987e15a7"
-    sha256 arm64_sonoma:  "dd1fb5f76d760abd34f15922a5f248401f2ecbd536cae651e1cae14b84a8d457"
-    sha256 sonoma:        "68d8cf0453620eb9f8822c44e326a5ddfa2e96656e0208271a3b1d86cc6ffe50"
-    sha256 arm64_linux:   "cb61c0fe87c9adb22e961d4c70bdfa102733b7752cc0fcb924a41fd62280528f"
-    sha256 x86_64_linux:  "286581069fe7b41e790c6a3f79b732fd388a91e2d93d381ad5ade7b6d53fc43b"
+    manifest_sha256 "7cc807f1cdbe87ae933d530d2c57995470fab3b316837705e6eda1e5d1ac61aa"
+    sha256 arm64_golden_gate: "a6939ddbd23ca53ca3d3bd5fe6bb26b88cd5e4022bd445b967a643f7ed212fa9"
+    sha256 arm64_tahoe:       "9f71abb7d2b6582ed9de6267a79737660f809bbb1d824eec34da54d3b8a703be"
+    sha256 arm64_sequoia:     "7401b73ef06fea630c434b4824b48a96c2fa0343c2605bf45e0a8055a44a822e"
+    sha256 arm64_linux:       "6a807b6d37dc4c601f294a755f5f8ac73d93f82195106f7d83bc48591cc470df"
+    sha256 x86_64_linux:      "c8d08cedb3d25c851217fa421342733b4ee225ec3d5b0f388d7bb554986268d1"
   end
 
   depends_on "pkgconf" => :build
@@ -25,7 +25,11 @@ class Lldpd < Formula
 
   uses_from_macos "libxml2"
 
+  deny_network_access!
+
   def install
+    rm_r("libevent")
+
     args = %W[
       --sysconfdir=#{etc}
       --localstatedir=#{var}
@@ -49,5 +53,10 @@ class Lldpd < Formula
     run opt_sbin/"lldpd"
     keep_alive true
     require_root true
+  end
+
+  test do
+    output = shell_output("#{sbin}/lldpcli -u #{testpath}/lldpd.socket show neighbors 2>&1", 1)
+    assert_match "unable to connect to socket #{testpath}/lldpd.socket", output
   end
 end

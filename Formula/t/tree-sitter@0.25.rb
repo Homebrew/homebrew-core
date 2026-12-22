@@ -12,18 +12,22 @@ class TreeSitterAT025 < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "8768100aef39bb857dd027746285ab4de42f2e109b729823293ac651268a3405"
-    sha256 cellar: :any,                 arm64_sequoia: "e4fb44830a89485b29db99ef123987d4f7695d731b72151bd5e4ef9952e2d4f9"
-    sha256 cellar: :any,                 arm64_sonoma:  "fb13239c0da50c5d2383d99704b80449e86dead3f089698e34813eb958c33850"
-    sha256 cellar: :any,                 sonoma:        "9ec1aa4a91c20b0693207a95136afb902e11b27d152df2e484ec5cb2b27a69c3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "92c10305824b1813976f9ed542e9fee4e040fd093a396d7f03dd103b46f7c8bd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2755f015c219318a8c7173c338439c7431402e04690b17e4b6d2f255ab424c84"
+    manifest_sha256 "d7e253559b3b4d76120564ad995171cf014072bb99a75b4690fa14524ac1d3f6"
+    sha256 cellar: :any,                 arm64_golden_gate: "289f59ad395c8450e7496fa6cb564a380389d0684c76d7e74c359cd32f88f839"
+    sha256 cellar: :any,                 arm64_tahoe:       "8768100aef39bb857dd027746285ab4de42f2e109b729823293ac651268a3405"
+    sha256 cellar: :any,                 arm64_sequoia:     "e4fb44830a89485b29db99ef123987d4f7695d731b72151bd5e4ef9952e2d4f9"
+    sha256 cellar: :any,                 arm64_sonoma:      "fb13239c0da50c5d2383d99704b80449e86dead3f089698e34813eb958c33850"
+    sha256 cellar: :any,                 sonoma:            "9ec1aa4a91c20b0693207a95136afb902e11b27d152df2e484ec5cb2b27a69c3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "92c10305824b1813976f9ed542e9fee4e040fd093a396d7f03dd103b46f7c8bd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2755f015c219318a8c7173c338439c7431402e04690b17e4b6d2f255ab424c84"
   end
 
   keg_only :versioned_formula
 
   deprecate! date: "2026-08-31", because: :deprecated_upstream
   disable! date: "2027-08-31", because: :deprecated_upstream
+
+  deny_network_access!
 
   def install
     system "make", "install", "AMALGAMATED=1", "PREFIX=#{prefix}"

@@ -1,15 +1,18 @@
 class ImmichCli < Formula
   desc "Command-line interface for self-hosted photo manager Immich"
   homepage "https://immich.app/docs/features/command-line-interface"
-  url "https://registry.npmjs.org/@immich/cli/-/cli-3.1.0.tgz"
-  sha256 "dd4e317eae40a9f9cdb9a8de9191c6244c1d31d3c9853170c7126b7259a24067"
+  url "https://registry.npmjs.org/@immich/cli/-/cli-4.0.0.tgz"
+  sha256 "cec8385486e0ffec1075a6940f28bbd5b602afa0df0c659fbfff29de89423c69"
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "a34dcaa5c4f1c69387d5a395a780aa70814b3d3282dd16177ad5f758033642cc"
+    manifest_sha256 "1468824cd801ba5fe3cf39f7f097447940ecc1acae41f2daec04a1657357f2cb"
+    sha256 cellar: :any_skip_relocation, all: "6b4e293b1fa1597860438e8697fd4c2b16391baba184f601c205457481247e69"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

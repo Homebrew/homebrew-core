@@ -1,17 +1,17 @@
 class Step < Formula
   desc "Crypto and x509 Swiss-Army-Knife"
   homepage "https://smallstep.com"
-  url "https://github.com/smallstep/cli/releases/download/v0.30.6/step_0.30.6.tar.gz"
-  sha256 "cea2360b959320cbc81a21b0497bc40811ceb4e822ea77cb21f69507d5e5df08"
+  url "https://github.com/smallstep/cli/releases/download/v0.31.1/step_0.31.1.tar.gz"
+  sha256 "2219c279cda769071983e8b4456c1177bb8081c4f979652f234c8ed3b45ad58e"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ff20aaf7d984b3e4cda9ba37973eb95da5d0db52c4e1919cec5e1772ec85dea4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7c54566df5c2a4bf781cc748d60700351ecb6bbeabf372b772bd2e4777484eca"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "eaa14d11b61897733627120cf7788e6a363f4b225ab5755a440ab15de7df7c2b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "beb8ee61efe6fcd57df2a50bc7484f070ac017d7baca6a5ebf5348d68797ea4b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7ba5424c5a52e4715ddc6de246a11c4f8ffe67a497b09ffb6ed8063e764808e1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "40817050568237d5710c658bb0d31e5be8333b64a028daf1b88e12e029fd8f9f"
+    manifest_sha256 "0e22060244c0f37d9d4846b451c43ea49f0e936769dddb2a492f831f1e7222c1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69ddbd8cf35f268407c29600d5e2c0cfb0cd6eef0ee36f0c75657a053486553f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ef3fece1de56701f328a973b89a3026216958f99820bc940db8a91ef1efa12a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0af94ffea948fec4710bdf9c924a379badf781f40ec58c6096a90ad7da7402e5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6db477c21dfcc9cf63cc2349688b8bf916aba0b4c4d168780e01440152da82c1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c67f8a38f0dbf3655a3740f535d91629fe39986464b8bd4bedcd54c19cfea7de"
   end
 
   depends_on "go" => :build
@@ -20,6 +20,16 @@ class Step < Formula
   resource "certificates" do
     url "https://github.com/smallstep/certificates/releases/download/v0.30.2/step-ca_0.30.2.tar.gz"
     sha256 "944b205d5ba89f393cbdc09d68ab7ce485f5b44f44c28025d30508af956c1cba"
+  end
+
+  # `test do` block runs a local step-ca server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+    resource("certificates").stage do
+      system "go", "mod", "download"
+    end
   end
 
   def install
@@ -82,8 +92,7 @@ class Step < Formula
            "--provisioner-password-file", testpath/"password.txt", "--name",
            "homebrew-smallstep-test", "--provisioner", "brew"
 
-    pid = spawn bin/"step-ca", "--password-file", testpath/"password.txt", "#{steppath}/config/ca.json"
-    begin
+    with_test_process(bin/"step-ca", "--password-file", testpath/"password.txt", "#{steppath}/config/ca.json") do
       sleep 6
       assert_match(/^ok$/, shell_output("#{bin}/step ca health"))
 
@@ -101,9 +110,6 @@ class Step < Formula
       brew_crt_json = JSON.parse(shell_output("#{bin}/step certificate inspect --format json brew.crt"))
       assert_equal "CN=homebrew-smallstep-leaf", brew_crt_json["subject_dn"]
       assert_equal "O=homebrew-smallstep-test, CN=homebrew-smallstep-test Intermediate CA", brew_crt_json["issuer_dn"]
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

@@ -1,21 +1,27 @@
 class K0sctl < Formula
   desc "Bootstrapping and management tool for k0s clusters"
   homepage "https://github.com/k0sproject/k0sctl"
-  url "https://github.com/k0sproject/k0sctl/archive/refs/tags/v0.32.2.tar.gz"
-  sha256 "0df9d24cd7a04b039c31ed641983c41a8b23cd26e17288c9cda099f4f271ba54"
+  url "https://github.com/k0sproject/k0sctl/archive/refs/tags/v0.35.0.tar.gz"
+  sha256 "3080fb4740dd54e9343535cd78753811f10d37ce31173fd965b71340f74b7dcf"
   license "Apache-2.0"
   head "https://github.com/k0sproject/k0sctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "678e0a0ea9bbabdc8a06906213d3b61dae9b63a60343589e3368102cda21be9a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "678e0a0ea9bbabdc8a06906213d3b61dae9b63a60343589e3368102cda21be9a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "678e0a0ea9bbabdc8a06906213d3b61dae9b63a60343589e3368102cda21be9a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d7a7b00924d5b7323c0b6c0b6b6a32bb77b6dc923cb2f76a61313cd94fa01034"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ebd332187befd5ce1ebf664f8f1a37427d682292a09dca97b1eeedb91b78aaef"
-    sha256 cellar: :any,                 x86_64_linux:  "5a0073932947e6af0f354ccee5a9d37b67db5970a9502a863fb6397ba06a3fc5"
+    manifest_sha256 "cc65ec50fd5fe905fa5ba7e4a96f3880011bd9f2a435c3dfe605f24a1402a0bc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e611a56db33dc8664171ab9138c1010035800cc7c8b2796df822cfbeee0e69b8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e611a56db33dc8664171ab9138c1010035800cc7c8b2796df822cfbeee0e69b8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e611a56db33dc8664171ab9138c1010035800cc7c8b2796df822cfbeee0e69b8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fc6715b1b2a327c27f4aa80a18cc0ed40bb946faa9933bedf3f7bb74f75fd041"
+    sha256 cellar: :any,                 x86_64_linux:      "09f26551978c6f8d02c826d0af4bd1156b687a92d15f0cc29efbcd26e2f4233d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     inreplace "version/version.go", "Version = versioninfo.Version", "Version = \"v#{version}\"" if build.stable?

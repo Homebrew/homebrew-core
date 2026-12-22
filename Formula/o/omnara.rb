@@ -11,6 +11,7 @@ class Omnara < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "1fd65a41f392eb7a095ef8d1161b05d4fe78b0350ac923803faa638ef673479f"
     sha256 cellar: :any,                 arm64_tahoe:   "66c178aebb9467cbb059d6de2a65b0ab247619342b3488d382b5ad669fd5d013"
     sha256 cellar: :any,                 arm64_sequoia: "fd7f8ace7a470b3d6f7c2ebd1188030fe6136c80146b40afeed5762b76ee481b"
     sha256 cellar: :any,                 arm64_sonoma:  "91b496e396474ef5e2e7ddd8d4318b535453934406141067dfbb5a647e57278a"
@@ -21,7 +22,7 @@ class Omnara < Formula
 
   # https://github.com/omnara-ai/omnara
   deprecate! date: "2026-02-05", because: :repo_archived
-  disable! date: "2027-02-05", because: :repo_archived
+  disable! date: "2026-09-15", because: :repo_archived
 
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
@@ -469,12 +470,14 @@ class Omnara < Formula
     sha256 "ef66b4b2237024053c98bc86089fe30d240a3e368926566c7cc17e0c40edf5db"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     without = ["codex"]
     without += %w[jeepney secretstorage] unless OS.linux?
     virtualenv_install_with_resources(without:)
 
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3") if OS.linux?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
     resource("codex").stage do
       system "cargo", "install", *std_cargo_args(path: "codex-rs/cli", root: libexec)
     end

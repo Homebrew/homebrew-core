@@ -1,9 +1,10 @@
 class Groonga < Formula
   desc "Fulltext search engine and column store"
   homepage "https://groonga.org/"
-  url "https://github.com/groonga/groonga/releases/download/v16.1.0/groonga-16.1.0.tar.gz"
-  sha256 "e10370308607bc7b499f0ab880c4f97dd2ad89f85edcf1d2b534e301ae3fb7b3"
+  url "https://github.com/groonga/groonga/releases/download/v16.2.0/groonga-16.2.0.tar.gz"
+  sha256 "f5140ad3a75551e95b36bd1c14fe798cfef657b2c978d0912758b781fc279f1c"
   license "LGPL-2.1-or-later"
+  revision 1
   compatibility_version 1
   head "https://github.com/groonga/groonga.git", branch: "main"
 
@@ -13,11 +14,12 @@ class Groonga < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2f3a018707798707291e6c442cdda9d632d215f4e873ccbbfb54b67c23f32a6c"
-    sha256 arm64_sequoia: "c868a43320085353e5daedd4dbab7524474b0ec8b555852bc14463df8ce7456a"
-    sha256 arm64_sonoma:  "0ccab59bdd01b386c27cde0bfd99aadbe0f93ec3b167d74a09077e28b55cbe04"
-    sha256 arm64_linux:   "92646a0ba1b3bd54e8b6c14289dfe4730e0668bfb1f576fba0e352525178a6c7"
-    sha256 x86_64_linux:  "ae2c60423b79d54ba3ca54afc35ae239fc4d6ca27fa2fb66c0f62b1aa45b7c59"
+    manifest_sha256 "4a8550efeb059e7123cbd0ef258fca70cb13407488567ccdbf3a4d270744905c"
+    sha256 arm64_golden_gate: "b4de8d5635dbcf72109e30011608effa0a8acff8ebf32b4242d1aaeeafca5111"
+    sha256 arm64_tahoe:       "cde280e4c218897eb5f1d2e54d2a8c385d37c8b8a286e6f25a004cf7c3e691ad"
+    sha256 arm64_sequoia:     "757c4369b6cad530ab5f6c90beab3a410d1e05a3194b9427794817b7e22bc0be"
+    sha256 arm64_linux:       "493c7b2c577f040fa76077f63a3edef74c9e9f82a296e20210a38e7e6cb8a3ed"
+    sha256 x86_64_linux:      "81e7209a8eb0ad3e0e799d7f49a531269d62c73069de9be74308a6fff2c6bebc"
   end
 
   depends_on "cmake" => :build
@@ -41,13 +43,15 @@ class Groonga < Formula
   link_overwrite "lib/pkgconfig/groonga-normalizer-mysql.pc"
 
   resource "groonga-normalizer-mysql" do
-    url "https://github.com/groonga/groonga-normalizer-mysql/releases/download/v1.3.0/groonga-normalizer-mysql-1.3.0.tar.gz"
-    sha256 "693c24eff9ba95cd498ba28f8d5826843caec347b5aa6976e565e69535b44147"
+    url "https://github.com/groonga/groonga-normalizer-mysql/releases/download/v1.3.1/groonga-normalizer-mysql-1.3.1.tar.gz"
+    sha256 "b882436872068b68045e5081bc8ef849ae054a6e0c0973c43709561b087b8c72"
 
     livecheck do
       url :url
     end
   end
+
+  deny_network_access!
 
   def install
     # Removed bundled libraries but keep files needed by build scripts even when unused
@@ -55,9 +59,10 @@ class Groonga < Formula
 
     # Explicitly disable features to avoid opportunistic linkage from superenv CMAKE_PREFIX_PATH.
     # Also set FETCHCONTENT_FULLY_DISCONNECTED=ON to avoid fallback to fetching bundled copies.
+    functions_rpath = rpath(source: lib/"groonga/plugins/functions")
     args = %W[
       -DCMAKE_INSTALL_LOCALSTATEDIR=#{var}
-      -DCMAKE_INSTALL_RPATH=#{rpath};#{rpath(source: lib/"groonga/plugins/functions")}
+      -DCMAKE_INSTALL_RPATH=#{rpath};#{functions_rpath}
       -DCMAKE_INSTALL_SYSCONFDIR=#{etc}
       -DFETCHCONTENT_FULLY_DISCONNECTED=ON
       -DGRN_WITH_BASE64=no
@@ -86,7 +91,8 @@ class Groonga < Formula
     system "cmake", "--install", "_build"
 
     resource("groonga-normalizer-mysql").stage do
-      args = ["-DCMAKE_INSTALL_RPATH=#{rpath(source: lib/"groonga/plugins/normalizers")}"]
+      normalizers_rpath = rpath(source: lib/"groonga/plugins/normalizers")
+      args = ["-DCMAKE_INSTALL_RPATH=#{normalizers_rpath}"]
 
       system "cmake", "-S", ".", "-B", "_build", *args, *std_cmake_args
       system "cmake", "--build", "_build"

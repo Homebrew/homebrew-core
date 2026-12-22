@@ -1,21 +1,27 @@
 class Ocm < Formula
   desc "CLI for the Red Hat OpenShift Cluster Manager"
   homepage "https://www.openshift.com/"
-  url "https://github.com/openshift-online/ocm-cli/archive/refs/tags/v1.0.15.tar.gz"
-  sha256 "f8fea3b5ef66825646fb3adfeb8dbf0abb76fee3cc1a27f083d37280296bd31f"
+  url "https://github.com/openshift-online/ocm-cli/archive/refs/tags/v1.0.18.tar.gz"
+  sha256 "c4938dfe4680a1b065209df0202860a21d7d41df301978abe9ddd388db7d8a0b"
   license "Apache-2.0"
   head "https://github.com/openshift-online/ocm-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2a4fc99c64f3f269d5a192ccfb86ffca68dd0f4b3bd49333f6c036f8eace2736"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "72bccd73485ef9343d4aa9ae3e9bebe12f5f44e6f859b443b8284f52391693d5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "98f383e96cce429cbe762b6b007848e355b141cb04037e93d81efb3b75754d19"
-    sha256 cellar: :any_skip_relocation, sonoma:        "10d260c2c12e11a588f87bb420a69e583af2f9318cdaf26938ad84e3eba0c140"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b3310941e6ce644c3b4981a5bab1e5353ce333035dae96959229da97f914be62"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "76e29a051a81a63a7f0831f0d374e9951597f65dc0be217916d38015d703cdea"
+    manifest_sha256 "b295c33cfd32a5551380507fe64fd487a0f3109414a7dbb50ea5bdd3dbf5d187"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d1774fed847610f5d23a86ac9150e5e7c8fe6aa015ae70841a0683da91edf3a3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a2c0a448ea796f694620712a1695dca533bb2e2b015d9795052304451928ec62"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6255a550d8397694a2763bb31f8a0be6de82d53bc2134150fc5183a9e7341b8e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f06e1a5fff43e86d7c128d6d7b58841c5ced9e3bec975b6c962cccb967585649"
+    sha256 cellar: :any,                 x86_64_linux:      "3fe6aa4a3e15293e45112be6877e0282db0c829d84b3bf94b6b33fb85f9155d2"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/ocm"

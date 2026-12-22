@@ -1,19 +1,32 @@
 class Libimobiledevice < Formula
   desc "Library to communicate with iOS devices natively"
   homepage "https://www.libimobiledevice.org/"
-  url "https://github.com/libimobiledevice/libimobiledevice/releases/download/1.4.0/libimobiledevice-1.4.0.tar.bz2"
-  sha256 "23cc0077e221c7d991bd0eb02150a0d49199bcca1ddf059edccee9ffd914939d"
   license "LGPL-2.1-or-later"
+  revision 3
   compatibility_version 1
   head "https://github.com/libimobiledevice/libimobiledevice.git", branch: "master"
 
+  stable do
+    url "https://github.com/libimobiledevice/libimobiledevice/releases/download/1.4.0/libimobiledevice-1.4.0.tar.bz2"
+    sha256 "23cc0077e221c7d991bd0eb02150a0d49199bcca1ddf059edccee9ffd914939d"
+
+    # Backport fix for an unbounded memory leak in the ostrace code path.
+    # https://github.com/libimobiledevice/libimobiledevice/issues/1677
+    patch do
+      url "https://github.com/libimobiledevice/libimobiledevice/commit/5ca453f9e3950b1f24b51e4cdf255236e34254c4.patch?full_index=1"
+      sha256 "f77230cd1be4b483e0e0bc1273c25a273fb3845d7e65831f0b62d1a5f0f01a83"
+      type :backport
+      resolves "https://github.com/libimobiledevice/libimobiledevice/issues/1677"
+    end
+  end
+
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "57e9ce8270a268ce61766da57305ddf8adef5310556992f97534a0c6b8dc2112"
-    sha256 cellar: :any,                 arm64_sequoia: "17e3e2fa9618cfdc21a0e87c97ae8d1ffb02de19f88ef5cc886a0663b6c1b66c"
-    sha256 cellar: :any,                 arm64_sonoma:  "ac0a39864d542e1b5d248efe7ee1bbb5dc58a2739dd248ec987dc7b794ef9fd9"
-    sha256 cellar: :any,                 sonoma:        "aa40670dbbdadabc7f035fe2ea17da68a1dab8937a4f1c0429c0a7fd58c108f5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d54c686502da56b005f514e052d5d6f24242acc99236309da37854d573fd0206"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8d22c1f4fccc06261e4e1775f3d56864ddbe37ba3980b28b5d17898d74662307"
+    manifest_sha256 "585c39fc4808a579d866965f8594420ee7aa5158f35a2ef4cee6a6905e9dd5bd"
+    sha256 cellar: :any, arm64_golden_gate: "bc7cae16faf4ddedf0d6c75652bf0c82dd674fe96ed601917aaa3e70a714b549"
+    sha256 cellar: :any, arm64_tahoe:       "2d6452378134837c5948786665ae1084b73e26cc63ca7038775b8c8a63f0587e"
+    sha256 cellar: :any, arm64_sequoia:     "0dbe0bb370482fac0ab4198e5b0bf8b12dd81aebdfcd5bea9245987cf8054a9f"
+    sha256 cellar: :any, arm64_linux:       "4b58c01ae36e0a0ec96ed195ae542a3e495b3b4818b4940a8dfa4447a61ba02a"
+    sha256 cellar: :any, x86_64_linux:      "4ea9919dd1a53b560232ad9e9c8a955b4c6735dc2e24bcde616dc52342aec0df"
   end
 
   depends_on "autoconf" => :build
@@ -25,11 +38,13 @@ class Libimobiledevice < Formula
   depends_on "libtasn1"
   depends_on "libtatsu"
   depends_on "libusbmuxd"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "readline"
   end
+
+  deny_network_access!
 
   def install
     # As long as libplist builds without Cython bindings,

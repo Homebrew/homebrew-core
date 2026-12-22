@@ -4,11 +4,15 @@ class Uthash < Formula
   url "https://github.com/troydhanson/uthash/archive/refs/tags/v2.4.0.tar.gz"
   sha256 "387ba027946d7c64e9aa19cc53b2edcd714f8f9dca9fa8e3aaef17e0e8e3d736"
   license "BSD-1-Clause"
+  compatibility_version 1
   head "https://github.com/troydhanson/uthash.git", branch: "master"
 
   bottle do
+    manifest_sha256 "b47c4de75ab1f2e9544bd24c9a472221eb968edbc4533c175effee76ba9a301f"
     sha256 cellar: :any_skip_relocation, all: "5ccdd063c00f0d308b33f2ddecd943e15d4ee9bfbdd8ad1e1bad30a334aec8ec"
   end
+
+  deny_network_access!
 
   def install
     include.install buildpath.glob("src/*.h")

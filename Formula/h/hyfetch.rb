@@ -3,32 +3,34 @@ class Hyfetch < Formula
 
   desc "Fast, highly customisable system info script with LGBTQ+ pride flags"
   homepage "https://github.com/hykilpikonna/hyfetch"
-  url "https://files.pythonhosted.org/packages/69/a8/df23913bb5e6791f339ca477558e14d1a43a23ebe72336e80001e188179e/hyfetch-2.1.0.tar.gz"
-  sha256 "257eb5effcdd58bfaee9e7e6460e04c1fd5b5693385d6de1d32739085c44b4bf"
+  url "https://files.pythonhosted.org/packages/9a/2e/631d3a18c301573aa37b2ec2b212c7bac850bb0ae475f9875d69298901c8/hyfetch-2.1.1.tar.gz"
+  sha256 "3dbc5165eeb1790ff9abbc257f834ff9cc6b0f6edd57ea10fcdd2a691710bc20"
   license "MIT"
   head "https://github.com/hykilpikonna/hyfetch.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fb8481ea6441a5aa39f369b75088de5544067e0bf34ba06f25f594893359348b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "598322420d08901cfa2eb3ea2da014ea9e82e1f25a59253054514bd0900dec23"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "341fbab3798b23e6d2de5f100e9e8d6e854b29a577b21ca5eca641fb65d43c4d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9366343c6ab96f6fd4335dfad368b9e997c5265eb0204e99a866683509f8a86e"
-    sha256 cellar: :any,                 arm64_linux:   "da7e929d591c164c8c5addf38b0d6cd3c555343dfe55b59a2e9f895f55e58444"
-    sha256 cellar: :any,                 x86_64_linux:  "f68ee68af3617c677e8667c363e64d5877af8095f2d8f65e256aefa6fdbe426a"
+    manifest_sha256 "e087bb908556325a9ea84c22cd04738856a3b993e9201d1960a7bf5f93dcdcee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "328b50f6be9a86fcf9f8b91669d0d5567b20ca700613afb4a87178083622484f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7053413400ba74dbbb7558ceb66d6ff374e4099b36b76fd975824e2d79463ba4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec1d7f53cbb44dea71e4c32806bb4d9f1e7e138c21d9c3d8c1ec8007b7c980f4"
+    sha256 cellar: :any,                 arm64_linux:       "2ce70e608e92411b082f11f05b22b8be4e5dd8907bd216129e1362db1389903a"
+    sha256 cellar: :any,                 x86_64_linux:      "557ef73d0e2e844ebf32bd5e8457d1ba1a3e858208d8af8e9208341993af4d66"
   end
 
   depends_on "rust" => :build
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "prompt-toolkit" do
-    url "https://files.pythonhosted.org/packages/a1/96/06e01a7b38dce6fe1db213e061a4602dd6032a8a97ef6c1a862537732421/prompt_toolkit-3.0.52.tar.gz"
-    sha256 "28cde192929c8e7321de85de1ddbe736f1375148b02f2e17edd840042b1be855"
+    url "https://files.pythonhosted.org/packages/7d/ea/39b988c938f75cb75d7045b5c69f8bfed47ee2152c8837fb403de29d6fb8/prompt_toolkit-3.0.53.tar.gz"
+    sha256 "9ec8a0ad96d5c56148b3f914aa79c1564c3fde5d2e6b876e7bc327e353cf8fa6"
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/2c/ee/afaf0f85a9a18fe47a67f1e4422ed6cf1fe642f0ae0a2f81166231303c52/wcwidth-0.7.0.tar.gz"
-    sha256 "90e3a7ea092341c44b99562e75d09e4d5160fe7a3974c6fb842a101a95e7eed0"
+    url "https://files.pythonhosted.org/packages/ea/01/e5ac23733628a6bbb91913a765fcf55ee8070d8d991bc88fdaaf805052c7/wcwidth-0.9.4.tar.gz"
+    sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
   end
+
+  allow_network_access! :build
 
   def install
     # Install to `buildpath` first or else `virtualenv_install_with_resources` will overwrite it.

@@ -6,13 +6,21 @@ class Xcp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8ee39e8b353b40ba2151af5b8f932adf7dc639d25eaad39ffc74ac2f30b244ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e35121b99ba7d4c6c28fb4c223ba8a8d5d79a962ff133b867f35f1dae0fb597e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "63b7315b3c98df2101c4ae36d70a9b5aaf97458d3e766b6c9282732032a7179a"
+    manifest_sha256 "37223e4fa83c61a125a716a118f78140aebe6a83a39a3312e7c63014616ee8aa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f722a7a9bdaa2636b67d70317ae8e2894b0a756a259316b1eeaae2689304dca7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ee39e8b353b40ba2151af5b8f932adf7dc639d25eaad39ffc74ac2f30b244ef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e35121b99ba7d4c6c28fb4c223ba8a8d5d79a962ff133b867f35f1dae0fb597e"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "63b7315b3c98df2101c4ae36d70a9b5aaf97458d3e766b6c9282732032a7179a"
   end
 
   depends_on xcode: ["15.0", :build]
   depends_on :macos
+
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
   def install
     system "swift", "build", *std_swift_args

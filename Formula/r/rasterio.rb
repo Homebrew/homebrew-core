@@ -3,17 +3,18 @@ class Rasterio < Formula
 
   desc "Reads and writes geospatial raster datasets"
   homepage "https://rasterio.readthedocs.io/en/stable/"
-  url "https://files.pythonhosted.org/packages/1d/1a/ee73b447f1623a6bb6490af08d4bbed3fb6e38b0adc54553a0d244d4103a/rasterio-1.5.1.tar.gz"
-  sha256 "c1b6ae15f4ccad704f1fe8417da5c2250145c7bcdb91acb53833bf5aefdd9e48"
+  url "https://files.pythonhosted.org/packages/51/90/bd0a124e164f5fe776084c9731b43ab136b31281a18608e617cdb5f2be70/rasterio-1.5.2.tar.gz"
+  sha256 "e65a15b7bd22ce8f8ce8159856669dc9fafabf66cde6156e8f8e71d55abcd515"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7d2c360110f48c18138f42d686471f7e0dddbebed424d4bb7bd82a7826ba7fbe"
-    sha256 cellar: :any, arm64_sequoia: "ee9e03924950759ed47ad4907c73a5baf9172df087cce2a312efbeb134281571"
-    sha256 cellar: :any, arm64_sonoma:  "f9c5ddb3b4cc768bdef2626ea64a98c4121558244fe6a472ce8c75ed213d68f9"
-    sha256 cellar: :any, sonoma:        "b095affc6058ade8559aa842a106a00885f3b20ebe762b6d1c9e8e5e9bb4a1a1"
-    sha256               arm64_linux:   "27126bb3eff5b0acf5b62d901d26b405fb99ad86ae8f8ba5589b8d98b1aeb87f"
-    sha256               x86_64_linux:  "420b8722ac51c8a79a9dad9604533bace3903e3215aa6620719be3b340e70402"
+    rebuild 1
+    manifest_sha256 "761d3eb378ca2e6aeab310d7ed26ea26f1229877efdee5fc7e79b1af4a68e6eb"
+    sha256 cellar: :any, arm64_golden_gate: "de60db45f209fce6cf75514631ea76903b8275b561a018fc63bc1dabcb1ce277"
+    sha256 cellar: :any, arm64_tahoe:       "994f0dedeca6f9e441d56b1b7b191e736a7923392006ae9c70fc847d55fa4f0d"
+    sha256 cellar: :any, arm64_sequoia:     "91be3a8993cb05942c3921d96b5d66d4ae608ec39f9db7cd3c99ee0a0b046b51"
+    sha256 cellar: :any, arm64_linux:       "465191dec3c6aff205ffac5faae6cc03b167a848de54419ae6e0dcc0de822886"
+    sha256 cellar: :any, x86_64_linux:      "24f007355c3b4aea243790754e7e9d1c5d965da0578d8816d93205b0c09d267d"
   end
 
   depends_on "cmake" => :build
@@ -22,20 +23,19 @@ class Rasterio < Formula
   depends_on "certifi" => :no_linkage
   depends_on "gdal"
   depends_on "numpy"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   on_linux do
     depends_on "patchelf" => :build
   end
 
   conflicts_with "rio-terminal", because: "both install `rio` binaries"
-  conflicts_with cask: "rio", because: "both install `rio` binaries"
 
   pypi_packages exclude_packages: %w[certifi numpy]
 
   resource "affine" do
-    url "https://files.pythonhosted.org/packages/69/98/d2f0bb06385069e799fc7d2870d9e078cfa0fa396dc8a2b81227d0da08b9/affine-2.4.0.tar.gz"
-    sha256 "a24d818d6a836c131976d22f8c27b8d3ca32d0af64c1d8d29deb7bafa4da1eea"
+    url "https://files.pythonhosted.org/packages/63/e9/4a4480601992a529c5d0f406605f70ca59aeaef4a6f5ba8905cfde217d0b/affine-3.0.1.tar.gz"
+    sha256 "e1b3c38c5d4d3ef5024a182a6d1bf1e0c51ab221825781c741aeb4d0c079a7e2"
   end
 
   resource "attrs" do
@@ -44,14 +44,21 @@ class Rasterio < Formula
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/76/d4/81420972a676e8ffea40450d8c8c92943e7218a78fe9b64359836cc9876b/click-8.4.2.tar.gz"
-    sha256 "9a6cea6e60b17ebe0a44c5cc636d94f09bd66142c1cd7d8b4cd731c4917a15f6"
+    url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
+    sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
   end
 
   resource "pyparsing" do
-    url "https://files.pythonhosted.org/packages/f3/91/9c6ee907786a473bf81c5f53cf703ba0957b23ab84c264080fb5a450416f/pyparsing-3.3.2.tar.gz"
-    sha256 "c777f4d763f140633dcb6d8a3eda953bf7a214dc4eff598413c070bcdc117cbc"
+    url "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz"
+    sha256 "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36"
   end
+
+  resource "test_file", :test do
+    url "https://github.com/rasterio/rasterio/raw/refs/heads/main/tests/data/red.tif"
+    sha256 "faff88a7935f2993ad2a24f572bb73c4d1fa4c5159377f4d9742583ae7c4c52b"
+  end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
@@ -61,11 +68,6 @@ class Rasterio < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/rio --version")
-
-    resource "test_file" do
-      url "https://github.com/rasterio/rasterio/raw/refs/heads/main/tests/data/red.tif"
-      sha256 "faff88a7935f2993ad2a24f572bb73c4d1fa4c5159377f4d9742583ae7c4c52b"
-    end
 
     testpath.install resource("test_file")
 

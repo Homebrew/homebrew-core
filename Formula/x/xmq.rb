@@ -6,12 +6,14 @@ class Xmq < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "bdc20cb9f508992bee5fb53bbe862f264e56c98a8f5d6d0de0c0e889fe909527"
-    sha256 cellar: :any,                 arm64_sequoia: "1dc74dc83b9ce24f0d76916e4d3d23fd86abf1b5d19fda5775b16dec7f0a6cfc"
-    sha256 cellar: :any,                 arm64_sonoma:  "e2bcaa7333fcf926c8b649d0e5398cf00c8c8d7886162a26c38a240ad87dc999"
-    sha256 cellar: :any,                 sonoma:        "d38de2b4ed0217d7ebf53abdadbc1c9a61b7ba357ba42ecbd1c78f22f8741f37"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ea5266812b24443d965ae2b37d5d682b9b93a59e5be72fa4ed3673fa5d6e4e2f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4e1905dad96f7e4df997769d3224025cf6a5f238153d719dc9206535aac4e295"
+    manifest_sha256 "bd55627a91ff867abb3dc48c14f0e5dd053005610e2f5cdc129623895172cdf4"
+    sha256 cellar: :any,                 arm64_golden_gate: "95b3997453d56e323cea69d63d3ff71c609325ad04f1b22bae8a33e2d5f2ffb7"
+    sha256 cellar: :any,                 arm64_tahoe:       "bdc20cb9f508992bee5fb53bbe862f264e56c98a8f5d6d0de0c0e889fe909527"
+    sha256 cellar: :any,                 arm64_sequoia:     "1dc74dc83b9ce24f0d76916e4d3d23fd86abf1b5d19fda5775b16dec7f0a6cfc"
+    sha256 cellar: :any,                 arm64_sonoma:      "e2bcaa7333fcf926c8b649d0e5398cf00c8c8d7886162a26c38a240ad87dc999"
+    sha256 cellar: :any,                 sonoma:            "d38de2b4ed0217d7ebf53abdadbc1c9a61b7ba357ba42ecbd1c78f22f8741f37"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea5266812b24443d965ae2b37d5d682b9b93a59e5be72fa4ed3673fa5d6e4e2f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4e1905dad96f7e4df997769d3224025cf6a5f238153d719dc9206535aac4e295"
   end
 
   head do
@@ -30,6 +32,8 @@ class Xmq < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose" if build.head?

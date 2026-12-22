@@ -1,9 +1,9 @@
 class Krb5 < Formula
   desc "Network authentication protocol"
   homepage "https://web.mit.edu/kerberos/"
-  url "https://kerberos.org/dist/krb5/1.22/krb5-1.22.2.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/krb5-1.22.2.tar.gz"
-  sha256 "3243ffbc8ea4d4ac22ddc7dd2a1dc54c57874c40648b60ff97009763554eaf13"
+  url "https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/krb5-1.22.5.tar.gz"
+  sha256 "b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d"
   # From Fedora: https://src.fedoraproject.org/rpms/krb5/blob/rawhide/f/krb5.spec
   license all_of: [
     "BSD-2-Clause",
@@ -33,17 +33,17 @@ class Krb5 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2968bf9d040cd58eb2933ddf03cd004d1f9abe8b19bd7f028ea8666ad47714ab"
-    sha256 arm64_sequoia: "a9db2ba99f3e99279c4aac0277cdba955510d27f09bde6051b100e660c1a1c28"
-    sha256 arm64_sonoma:  "b63debb64f3b2d7875f0868e5cefbe3375ff635df7f0d1e4fc76f3716cdbb3a5"
-    sha256 sonoma:        "a4ab63ede148b1230e05c3002024e37d402ad3a18c98976d71a83920a879c462"
-    sha256 arm64_linux:   "1e75b209585cd4b2155eb8eebadaf3c4df5948981fecfaa5633a60e5918a78d7"
-    sha256 x86_64_linux:  "5c06477705002279f07de13c147866235a99abe1495ae4deb1eed805ec542245"
+    manifest_sha256 "2e9ca2590f17a1038a80c959ac5a083f16a01ec1b9cdb845806e044b4fb7658c"
+    sha256 arm64_golden_gate: "45cfb98bf25481e9b67c94a04d823e097fecb9c14f85d569c7c5ba2ae17189c6"
+    sha256 arm64_tahoe:       "a806b967d80a91ce6b17fcd2b80c98214f1f545b1f6802568a4563af80a6fbbc"
+    sha256 arm64_sequoia:     "3fb39dbbe0b81886b612c6db38fec7f8bef7c6b4dab84eb81411282d650f4af2"
+    sha256 arm64_linux:       "7ca4301faaa38647cd36f865077b1b84d09e611549990c3c2cb54cb22ae9ec1d"
+    sha256 x86_64_linux:      "392d9b33d45d67fb2f80368e6cb043f9e17acd0e42d5e4b40fbe29baf71a0ce6"
   end
 
   keg_only :provided_by_macos
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "bison" => :build
 
@@ -51,8 +51,16 @@ class Krb5 < Formula
     depends_on "keyutils"
   end
 
+  deny_network_access!
+
   def install
     cd "src" do
+      # OpenSSL 4.1 returns const pointers from X509_get_ext() and X509_get_subject_name().
+      inreplace "plugins/tls/k5tls/openssl.c" do |s|
+        s.sub! "    X509_EXTENSION *san_ext;", "    const X509_EXTENSION *san_ext;"
+        s.sub! "    X509_NAME *name;", "    const X509_NAME *name;"
+      end
+
       system "./configure", "--disable-nls",
                             "--disable-silent-rules",
                             "--without-system-verto",

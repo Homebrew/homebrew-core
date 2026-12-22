@@ -7,16 +7,18 @@ class Fibjs < Formula
   head "https://github.com/fibjs/fibjs.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "fd81ea326f8dd8bd3ed2c7fbcf7856d00b13d699d26f88d0baf34e07d9367207"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "f940f6107a3dd1035e68d8be72bd46d99d90a23cf254084572c5d005323babfe"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "4bf3d1703cf3e662ebf874d2cf05ccc2deb41ef2502d30344d20f80744441cb4"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "e1f5e64e73171ae6d553bd8552e17d3df8af6c69d6098c9c36819e463a20c70e"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "648b4f2a523f2bb94752aa9986562da94c04f3b66ae6bc11e7fc46c13d6a8a7c"
-    sha256 cellar: :any_skip_relocation, sonoma:         "db4327b9a6f16d42e8e568e635a84b4acc2726b3740a928221f1876707574a9e"
-    sha256 cellar: :any_skip_relocation, ventura:        "1cbe5e6746b9d0d30283d6fc587da0c9bb5d91b31b717e7563ab48e959c8e4cc"
-    sha256 cellar: :any_skip_relocation, monterey:       "bfd772e6c231fbc20044c6c72ded9e8ebab219e6e166778ee1c6341747415aef"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "3dfbb08919d6b3152be45d24e5267d0026db256b1936c08e49bb562ff9e76296"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "623b81dd27d99e33d98b905cd33a756b9b1f70a1ec3d2399370f1e48ba108f0d"
+    manifest_sha256 "8d01707b861c6ac8b1e8e8a1e5678d59f60d74c5f365edc5f82552ae84fec0ee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c12df8fecb417e91ea4510646a0c7425ef3144b997abd229de165baa9acab11b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fd81ea326f8dd8bd3ed2c7fbcf7856d00b13d699d26f88d0baf34e07d9367207"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f940f6107a3dd1035e68d8be72bd46d99d90a23cf254084572c5d005323babfe"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "4bf3d1703cf3e662ebf874d2cf05ccc2deb41ef2502d30344d20f80744441cb4"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "e1f5e64e73171ae6d553bd8552e17d3df8af6c69d6098c9c36819e463a20c70e"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "648b4f2a523f2bb94752aa9986562da94c04f3b66ae6bc11e7fc46c13d6a8a7c"
+    sha256 cellar: :any_skip_relocation, sonoma:            "db4327b9a6f16d42e8e568e635a84b4acc2726b3740a928221f1876707574a9e"
+    sha256 cellar: :any_skip_relocation, ventura:           "1cbe5e6746b9d0d30283d6fc587da0c9bb5d91b31b717e7563ab48e959c8e4cc"
+    sha256 cellar: :any_skip_relocation, monterey:          "bfd772e6c231fbc20044c6c72ded9e8ebab219e6e166778ee1c6341747415aef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3dfbb08919d6b3152be45d24e5267d0026db256b1936c08e49bb562ff9e76296"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "623b81dd27d99e33d98b905cd33a756b9b1f70a1ec3d2399370f1e48ba108f0d"
   end
 
   depends_on "cmake" => :build
@@ -34,6 +36,8 @@ class Fibjs < Formula
   fails_with :gcc do
     cause "Upstream does not support gcc."
   end
+
+  deny_network_access!
 
   def install
     # Fix to avoid fdopen() redefinition for vendored `zlib`

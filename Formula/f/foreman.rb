@@ -6,13 +6,9 @@ class Foreman < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c78c793e9a91e349838d6e2d36be7f599d8a0778b5c4ce8d4d3d6fb88c6c485f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c78c793e9a91e349838d6e2d36be7f599d8a0778b5c4ce8d4d3d6fb88c6c485f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c78c793e9a91e349838d6e2d36be7f599d8a0778b5c4ce8d4d3d6fb88c6c485f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c78c793e9a91e349838d6e2d36be7f599d8a0778b5c4ce8d4d3d6fb88c6c485f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "10202c8dbc359d723a3568da5b08773c19c49439999efe557a386ce96355ad3a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "10202c8dbc359d723a3568da5b08773c19c49439999efe557a386ce96355ad3a"
+    rebuild 2
+    manifest_sha256 "a9d839cc614d48c1e08432b97085366002139cc891cd58ce5cb003b51471fc5f"
+    sha256 cellar: :any_skip_relocation, all: "b24b3ca3e6d6c4cc8381a14953bb5b34d2c6e63f24884beb42242248720ddc1f"
   end
 
   depends_on "ruby"
@@ -23,6 +19,8 @@ class Foreman < Formula
     sha256 "8763e822ccb0f1d7bee88cde131b19a65606657b847cc7b7b4b82e772bcd8a3d"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
 
@@ -30,7 +28,9 @@ class Foreman < Formula
       system "gem", "install", r.cached_download, "--ignore-dependencies", "--no-document", "--install-dir", libexec
     end
     system "gem", "build", "#{name}.gemspec"
-    system "gem", "install", "--ignore-dependencies", "#{name}-#{version}.gem"
+    system "gem", "install", "--ignore-dependencies", "--no-document", "#{name}-#{version}.gem"
+    # Remove cached `.gem` archives whose gzip payloads differ across platform zlib implementations
+    rm_r libexec/"cache"
     bin.install libexec/"bin/#{name}"
     bin.env_script_all_files(libexec/"bin", GEM_HOME: ENV["GEM_HOME"])
     man1.install "man/foreman.1"

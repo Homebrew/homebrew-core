@@ -1,21 +1,27 @@
 class Tinyice < Formula
   desc "Modern, all-in-one Icecast-compatible audio/video streaming server"
   homepage "https://datanoisetv.github.io/tinyice/"
-  url "https://github.com/DatanoiseTV/tinyice/archive/refs/tags/v2.7.0.tar.gz"
-  sha256 "492d1bf7ccfa1f4b63f3a75a25878f8b008c07f17f620f7e378893b560f6aa93"
+  url "https://github.com/DatanoiseTV/tinyice/archive/refs/tags/v2.14.0.tar.gz"
+  sha256 "08fbac6f2018072137f63f765ce655aab9ab69b4fa2108f558ed5507c4f7b1cb"
   license "Apache-2.0"
   head "https://github.com/DatanoiseTV/tinyice.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "37cabb175b9fed77f78d7125c438d19e293730801212b609a799963c12e54e3b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "37cabb175b9fed77f78d7125c438d19e293730801212b609a799963c12e54e3b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "37cabb175b9fed77f78d7125c438d19e293730801212b609a799963c12e54e3b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0d6cde16e46b122f09117bfec56cc56f0206bd52cf69df6194833031ab57ffc7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9202bfd8325aa2217a1b0bf590a968dc9fee8ac84c45b04f83cab99e09bc8f1f"
-    sha256 cellar: :any,                 x86_64_linux:  "2cb54685efffca053953a2b4860a57ff617502e2b6456ee2425d5566ccf8b071"
+    manifest_sha256 "77107f1858dc2c6cdb24912b1526fb65804cbcdd1cc9a383cbfc2a7df688b439"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9f405d954012ea20f1077c721e24eac42a3cb631824a28b09979f2293ace703b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f405d954012ea20f1077c721e24eac42a3cb631824a28b09979f2293ace703b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9f405d954012ea20f1077c721e24eac42a3cb631824a28b09979f2293ace703b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "86e3b358266761c8eaa33fd480cf810e58c0e05267104a98db986ea9e5e0545b"
+    sha256 cellar: :any,                 x86_64_linux:      "8d25f47c9028b0fc7d44cac1b6d490c511df73b535f420382847a2b33559cc0e"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

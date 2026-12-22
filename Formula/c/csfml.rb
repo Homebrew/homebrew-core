@@ -7,16 +7,20 @@ class Csfml < Formula
   head "https://github.com/SFML/CSFML.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "079033bd42bdbbc6d32540f4cdd0d6d4edd734e2dd2b3b29221ca1302e8b88f6"
-    sha256 cellar: :any,                 arm64_sequoia: "5908757a15a2ce67c4c38c47fdcad0dbdd9ab3eb3b4b3f9cd82e94ad70028cfa"
-    sha256 cellar: :any,                 arm64_sonoma:  "8b6e300e881791159f17fc8f0408a1186098ff0c998c098f19ce04a8ced46fa6"
-    sha256 cellar: :any,                 sonoma:        "9edacf0a72a2a907a76ee25e8a05ef1a1ab9dcab14f31bbea0a93d319d882429"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "322b12666dc4b5c0f017f359146b95c6b8efa87a2c234ee9a22af3da326febba"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1e25efc33ea956ec8be19658b2b82b81cafcd1c971b493e25258b4f8bf4a42b2"
+    manifest_sha256 "ddaa1dc9ca323ba19b6a5c3bb87cd13c9df17f0ce19e6b17f44b276c05d5ad6d"
+    sha256 cellar: :any,                 arm64_golden_gate: "8715a530c20ad008e37ef48ef73f8ee0eaab18229175569aae3f7b34183c94a7"
+    sha256 cellar: :any,                 arm64_tahoe:       "079033bd42bdbbc6d32540f4cdd0d6d4edd734e2dd2b3b29221ca1302e8b88f6"
+    sha256 cellar: :any,                 arm64_sequoia:     "5908757a15a2ce67c4c38c47fdcad0dbdd9ab3eb3b4b3f9cd82e94ad70028cfa"
+    sha256 cellar: :any,                 arm64_sonoma:      "8b6e300e881791159f17fc8f0408a1186098ff0c998c098f19ce04a8ced46fa6"
+    sha256 cellar: :any,                 sonoma:            "9edacf0a72a2a907a76ee25e8a05ef1a1ab9dcab14f31bbea0a93d319d882429"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "322b12666dc4b5c0f017f359146b95c6b8efa87a2c234ee9a22af3da326febba"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1e25efc33ea956ec8be19658b2b82b81cafcd1c971b493e25258b4f8bf4a42b2"
   end
 
   depends_on "cmake" => :build
   depends_on "sfml"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
@@ -25,27 +29,20 @@ class Csfml < Formula
   end
 
   test do
-    (testpath/"test.cpp").write <<~CPP
-      #include <CSFML/Window/Window.h>
+    (testpath/"test.c").write <<~C
+      #include <CSFML/System/Clock.h>
+      #include <CSFML/System/Sleep.h>
 
-      int main()
+      int main(void)
       {
-          sfVideoMode m = {800, 600, 32};
-          sfWindow* w = sfWindow_create(m, "csfml", sfClose, sfWindowed, NULL);
-
-          while (sfWindow_isOpen(w))
-          {
-              sfEvent e;
-              sfWindow_pollEvent(w, &e);
-              sfWindow_close(w);
-          }
-
-          sfWindow_destroy(w);
-          return 0;
+          sfClock* clock = sfClock_create();
+          sfSleep(sfMilliseconds(10));
+          sfTime elapsed = sfClock_getElapsedTime(clock);
+          sfClock_destroy(clock);
+          return elapsed.microseconds >= 10000 ? 0 : 1;
       }
-    CPP
-    system ENV.cxx, "test.cpp", "-L#{lib}", "-lcsfml-window", "-o", "test"
-    # Disable this part of the test on Linux because display is not available.
-    system "./test" if OS.mac?
+    C
+    system ENV.cc, "test.c", "-L#{lib}", "-lcsfml-system", "-o", "test"
+    system "./test"
   end
 end

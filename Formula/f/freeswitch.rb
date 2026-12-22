@@ -1,14 +1,13 @@
 class Freeswitch < Formula
   desc "Telephony platform to route various communication protocols"
   homepage "https://freeswitch.org"
-  url "https://files.freeswitch.org/releases/freeswitch/freeswitch-1.11.3.-release.tar.gz"
-  version "1.11.3"
-  sha256 "e7cfeed1cfbcaea31a30f4d21b778a2fb56c8bd534fdc2a864cec91c3fa3fd79"
+  url "https://files.freeswitch.org/releases/freeswitch/freeswitch-1.11.5.-release.tar.gz"
+  version "1.11.5"
+  sha256 "dafd95e7b8cf390c82f7fcea7171e4b12da526fffe9c67489d88023f24418359"
   license all_of: [
     "MPL-1.1",
     "LGPL-2.1-only", # spandsp
   ]
-
   head "https://github.com/signalwire/freeswitch.git", branch: "master"
 
   livecheck do
@@ -17,11 +16,12 @@ class Freeswitch < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "9a09a3bfdbb424f15eea245c5f1819f26af2bde0e8000d3a10f57aa700da9297"
-    sha256 arm64_sequoia: "83c884f80736562c15d7bbbbe6861a7e1303cbb910a32dfea647e463703dbbe7"
-    sha256 arm64_sonoma:  "5a638db90d915f8e62ca24f938a6f2422a0e1fb4a6f8b21236062907eab3a7e8"
-    sha256 arm64_linux:   "139d5fdb2fd60b5c5bbbbbd611c8e4d4eae0224355f6d7cefc55f0b5ecd6d070"
-    sha256 x86_64_linux:  "0f64cac24482f7b431478b97eb1812724d85f0a2583b6213eeff3e932154283d"
+    manifest_sha256 "57b9c9b93dbdaecaf72e54a33c8d693ed14be5738a689c44dcf79aefb06445f8"
+    sha256 arm64_golden_gate: "853f1ca344b86ff7e14863528b5a2491745ec2db5927e865330ec9eeb4ee7bec"
+    sha256 arm64_tahoe:       "f08f90ae46db89c4dfe8af0866d9674ea00167933099fe4bbadf07a750d7a88f"
+    sha256 arm64_sequoia:     "ad2a5148f384f029e4a602f4296f287b94996b165e4d5255552701c7429d2ade"
+    sha256 arm64_linux:       "d71c7e6cd5b51894d2b89d0ceedb06d223f1a1446765333d1c3aba7dcbb7a307"
+    sha256 x86_64_linux:      "1c8554fd6625c00820fb8a4b1eebe27e7a6028eac5bf1f2453950937f00eb8a3"
   end
 
   depends_on "autoconf" => :build # for `spandsp`
@@ -33,13 +33,15 @@ class Freeswitch < Formula
   depends_on "jpeg-turbo"
   depends_on "ldns"
   depends_on "libks"
+  depends_on "libnatpmp"
   depends_on "libpng"
   depends_on "libpq"
   depends_on "libsndfile"
   depends_on "libtiff"
   depends_on "lua"
+  depends_on "miniupnpc"
   depends_on "opencore-amr"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "opus"
   depends_on "pcre2"
   depends_on "signalwire-client-c"
@@ -47,6 +49,7 @@ class Freeswitch < Formula
   depends_on "speex"
   depends_on "speexdsp"
   depends_on "sqlite"
+  depends_on "srtp"
 
   uses_from_macos "curl"
   uses_from_macos "libedit"
@@ -159,6 +162,8 @@ class Freeswitch < Formula
     sha256 "71b3f1492cd5ca3dacdaa7eb6b54f5d14e0e2267ae0a1df09a87ca93cfeb1401"
   end
 
+  deny_network_access!
+
   def install
     resource("spandsp").stage do
       system "autoreconf", "--force", "--install", "--verbose"
@@ -178,6 +183,10 @@ class Freeswitch < Formula
 
     # Workaround for opus_parse.h using true/false which are keywords in C23
     ENV.append "CFLAGS", "-std=gnu17" if DevelopmentTools.clang_build_version >= 1700
+
+    # Bundled libyuv builds its dotprod, i8mm, SVE and SME kernels with their own `-march`
+    # flags and selects them at runtime with its own CPU detection
+    ENV.runtime_cpu_detection if Hardware::CPU.arm?
 
     args = %W[
       --enable-shared

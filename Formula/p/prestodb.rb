@@ -3,8 +3,10 @@ class Prestodb < Formula
 
   desc "Distributed SQL query engine for big data"
   homepage "https://prestodb.io"
-  url "https://search.maven.org/remotecontent?filepath=com/facebook/presto/presto-server/0.299/presto-server-0.299.tar.gz"
-  sha256 "2e2cc76252d66a76c6de1d3110559f6378d48ba260e2d035f48af4533dfc1dee"
+  # Maven Central rate-limits this runtime artifact (HTTP 429), so use Google's mirror of it
+  url "https://maven-central.storage-download.googleapis.com/maven2/com/facebook/presto/presto-server/0.300/presto-server-0.300.tar.gz"
+  mirror "https://search.maven.org/remotecontent?filepath=com/facebook/presto/presto-server/0.300/presto-server-0.300.tar.gz"
+  sha256 "4235fe5e1484213132b19b4c26cfda1c6beab0d5b5358a11ee014e3fcbb2f5ac"
   license "Apache-2.0"
 
   # Upstream has said that we should check Maven for Presto version information
@@ -16,15 +18,16 @@ class Prestodb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "96c22750c1c36a7e04f87269adc3410294568368c0728663109c7bf74e98d82a"
+    manifest_sha256 "a3ddb154a9d2902062d9416aab9e7e10d24022a2788dacb44d78c20a28414124"
+    sha256 cellar: :any_skip_relocation, all: "81257ae1aedb37811384c1d42cbfe1d2e6b78946e7b91222a5452bbd35b39c7c"
   end
 
   depends_on "openjdk@17"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "presto-cli" do
-    url "https://github.com/prestodb/presto/releases/download/0.299/presto-cli-0.299-executable.jar"
-    sha256 "ede83181fc30ea5ef36ce07a295fe54d6b4300916e30898299a86fc4e01b9ec9"
+    url "https://github.com/prestodb/presto/releases/download/0.300/presto-cli-0.300-executable.jar"
+    sha256 "388127e1c7c6758949282b6168c4212a2120f5e159e1aa86a8947e69d534266b"
 
     livecheck do
       formula :parent
@@ -107,11 +110,16 @@ class Prestodb < Formula
 
     cp libexec/"etc/config.properties", config
     inreplace config, "8080", port.to_s
-    server = spawn bin/"presto-server", "--verbose", "--data-dir", testpath, "--config", config, "run"
-    sleep 60
-    assert_match "\"active\"", shell_output("#{bin}/presto --debug --server localhost:#{port} --execute '#{query}'")
-  ensure
-    Process.kill("TERM", server)
-    Process.wait server
+    output_log = testpath/"output.log"
+    with_test_process(bin/"presto-server", "--verbose", "--data-dir", testpath, "--config", config, "run",
+                      [:out, :err] => output_log.to_s) do
+      sleep 60
+      if OS.mac?
+        # Server doesn't properly start up in macOS sandbox so just check if initial startup logs show up
+        assert_match "com.facebook.presto.server.PrestoServer", output_log.read
+      else
+        assert_match '"active"', shell_output("#{bin}/presto --debug --server localhost:#{port} --execute '#{query}'")
+      end
+    end
   end
 end

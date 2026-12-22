@@ -8,13 +8,13 @@ class PhpAT81 < Formula
   license "PHP-3.01"
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "5ff7fd9f131a31f4687f4c94326d8b1a32a8fb2e9fe105347210318d75c54574"
-    sha256 arm64_sequoia: "8a6c91d23b7c081a89cdfb5de7f406e6602ab62df17b3c6c18175e1d761e4e62"
-    sha256 arm64_sonoma:  "f30bb2362d2624871040e87fe626a6b9403266e953195aed6f99cffb333eee1a"
-    sha256 sonoma:        "b67e28c6ecd1cdfacd93e38800b6932d5c26bce44944131a80e88e554d3db8e7"
-    sha256 arm64_linux:   "3303fd88f104755b8ed7afd47f64fd480697e53709b042e2e187fc178cd0e686"
-    sha256 x86_64_linux:  "90b8ea1e11381a9d967460cf44f9d15b5e1461af005aaf5e4c6334d4a96abd76"
+    rebuild 3
+    manifest_sha256 "8665644e45b8b715987cbb423ebfe0124a08d0563d8871bc40dd4f3e22acaef4"
+    sha256 arm64_golden_gate: "d2e04a9fab7395d83866c9ee7ec0d264627e3d99149078cb063778f8991a4f58"
+    sha256 arm64_tahoe:       "1298460d0d7fe449932e25e39c934f6fd90b7d03c28f268305b944e81b317bd4"
+    sha256 arm64_sequoia:     "2d20b0ab939507fb0dc7d5120561d2bb4703fdc4abaca49a54b2e29f3f327dce"
+    sha256 arm64_linux:       "c0b7491664cb39a9cc17f9920ae8659289a15e189fe792ab1a713a8cacd3725e"
+    sha256 x86_64_linux:      "355a8405fdbb018c10696ecfe3e28f3f7845162a4f499c3b1893a08d2949e375"
   end
 
   keg_only :versioned_formula
@@ -35,14 +35,14 @@ class PhpAT81 < Formula
   depends_on "freetds"
   depends_on "gd"
   depends_on "gmp"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "krb5"
   depends_on "libpq"
   depends_on "libsodium"
   depends_on "libzip"
   depends_on "oniguruma"
   depends_on "openldap"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "sqlite"
   depends_on "tidy-html5"
@@ -66,6 +66,16 @@ class PhpAT81 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Backport support for OpenSSL 4 from PHP 8.2 branch removing NEWS file
+  # https://github.com/php/php-src/commit/19255f4b784cedf6dd4bb21e97def348d335dd69
+  patch do
+    file "Patches/php/openssl4-8.1.34.diff"
+    type :backport
+  end
+
+  # Allow network access during `:postinstall` and `:test` phases
+  deny_network_access! :build
+
   def install
     # Backport fix for libxml2 >= 2.13
     # Ref: https://github.com/php/php-src/commit/67259e451d5d58b4842776c5696a66d74e157609
@@ -76,6 +86,9 @@ class PhpAT81 < Formula
     # Work around to support `icu4c` 75, which needs C++17.
     # Can remove if upstream backports support into PHP 8.1
     ENV["ICU_CXXFLAGS"] = "-std=c++17"
+
+    # Avoid C23 due to K&R declarations
+    ENV["ac_cv_prog_cc_c23"] = "no"
 
     # buildconf required due to system library linking bug patch
     system "./buildconf", "--force" if OS.mac?
@@ -221,7 +234,7 @@ class PhpAT81 < Formula
     orig_ext_dir = File.basename(extension_dir)
     inreplace bin/"php-config", lib/"php", prefix/"pecl"
 
-    openssl = Formula["openssl@3"]
+    openssl = Formula["openssl@4"]
     %w[development production].each do |mode|
       inreplace "php.ini-#{mode}" do |s|
         # Allow pecl to install outside of Cellar
@@ -312,6 +325,7 @@ class PhpAT81 < Formula
       ErrorLog "#{testpath}/httpd-error.log"
       ServerRoot "#{formula_opt_prefix("httpd")}"
       PidFile "#{testpath}/httpd.pid"
+      Mutex file:#{testpath} default
       LoadModule authz_core_module lib/httpd/modules/mod_authz_core.so
       LoadModule unixd_module lib/httpd/modules/mod_unixd.so
       LoadModule dir_module lib/httpd/modules/mod_dir.so
@@ -349,26 +363,15 @@ class PhpAT81 < Formula
       </FilesMatch>
     EOS
 
-    begin
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf"
+    with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
+    end
 
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
-      sleep 10
-      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      if pid
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      end
-      if fpm_pid
-        Process.kill("TERM", fpm_pid)
-        Process.wait(fpm_pid)
+    with_test_process(sbin/"php-fpm", "-y", "fpm.conf") do
+      with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf") do
+        sleep 10
+        assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
       end
     end
   end

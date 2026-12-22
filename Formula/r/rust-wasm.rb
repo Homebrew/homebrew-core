@@ -1,25 +1,26 @@
 class RustWasm < Formula
   desc "Rust standard library and sysroot for WebAssembly targets"
   homepage "https://www.rust-lang.org/"
-  url "https://static.rust-lang.org/dist/rustc-1.98.0-src.tar.gz"
-  sha256 "b226aef375ffbe9fbe2b85fde996b50716d59d55268e240d052396534b75e929"
+  url "https://static.rust-lang.org/dist/rustc-1.100.1-src.tar.gz"
+  sha256 "67a6e519b177b5f62cb3685a200527fc0fc685df40a33ca2017f14bafd6bf710"
   license any_of: ["Apache-2.0", "MIT"]
+  compatibility_version 1
 
   livecheck do
     formula "rust"
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f49381471219e7a274f2f017174826c7a66b70b81a90653e83a28d8a3f4df11e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f49381471219e7a274f2f017174826c7a66b70b81a90653e83a28d8a3f4df11e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f49381471219e7a274f2f017174826c7a66b70b81a90653e83a28d8a3f4df11e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1a78dd2e83962a88531f0cc2a159557a0a33f802a53b8f835a1736af1e97b997"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c30fea1650f7b85768b4cc9bdea400f63bb09f730ef87e1aaf388c9c4ad189b7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "14315e2a9195e641b21c676bdc89da562c0bbcebb3e02bee7eb6839de41ee79a"
+    manifest_sha256 "dc82040d8b1983733866ef48531ca705f2aee16e8be29f3b47263dff3250c48b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e032192f122a18cf76cdc72571fd4207f89128861030e7f39b0f09766e4c0a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e032192f122a18cf76cdc72571fd4207f89128861030e7f39b0f09766e4c0a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e032192f122a18cf76cdc72571fd4207f89128861030e7f39b0f09766e4c0a7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "429f5c598fb4950037676afd805c7212d8058fe2904f73409af487dd2e1ccb25"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b20ba89a314e549d691be68daa03d45f2af4478b94b1e82799367c285c3adc25"
   end
 
   depends_on "wasmtime" => :test
-  depends_on "lld@22"
+  depends_on "lld"
   depends_on "rust"
   depends_on "wasi-libc"
   depends_on "wasm-component-ld"
@@ -33,6 +34,8 @@ class RustWasm < Formula
       wasm32-wasip2
     ]
   end
+
+  deny_network_access!
 
   def install
     # `-Zbuild-std` compiles `std` from `rust`'s bundled source with the
@@ -84,7 +87,8 @@ class RustWasm < Formula
                       "-Zbuild-std=std,panic_abort"
 
       target_lib = lib/"rustlib"/target/"lib"
-      buildpath.glob("target/#{target}/release/deps/*.rlib").each do |rlib|
+      # Cargo 1.100 nests artifacts by build unit rather than in `deps`.
+      buildpath.glob("target/#{target}/release/**/*.rlib").each do |rlib|
         # Skip the stub crate itself; keep `std` and all of its dependencies.
         next if rlib.basename.to_s.start_with?("librust_wasm_stub")
 
@@ -105,14 +109,10 @@ class RustWasm < Formula
     end
 
     # Cargo configuration that selects this sysroot and the right wasm linker.
-    (pkgshare/"cargo-config.toml").write cargo_config
-  end
-
-  # Points cargo at this sysroot per target. `--sysroot` in per-target
-  # `rustflags` applies only when compiling for wasm, so host build scripts and
-  # proc-macros keep using `rust`'s own sysroot.
-  def cargo_config
-    <<~TOML
+    # Points cargo at this sysroot per target. `--sysroot` in per-target
+    # `rustflags` applies only when compiling for wasm, so host build scripts and
+    # proc-macros keep using `rust`'s own sysroot.
+    (pkgshare/"cargo-config.toml").write <<~TOML
       [target.wasm32-unknown-unknown]
       rustflags = ["--sysroot", "#{HOMEBREW_PREFIX}"]
       linker = "wasm-ld"
@@ -137,7 +137,6 @@ class RustWasm < Formula
   end
 
   test do
-    ENV.prepend_path "PATH", formula_opt_bin("lld@22")
     config = pkgshare/"cargo-config.toml"
 
     # wasm32-unknown-unknown has no OS or runtime, so just confirm we can link a

@@ -2,20 +2,27 @@ class GolangciLint < Formula
   desc "Fast linters runner for Go"
   homepage "https://golangci-lint.run/"
   url "https://github.com/golangci/golangci-lint.git",
-      tag:      "v2.13.2",
-      revision: "27774aaf853a4fd21f1dd5e69439459dc1b26e68"
+      tag:      "v2.16.0",
+      revision: "4142a21e995c290ebc506d2009f7d12be660f01d"
   license "GPL-3.0-only"
   head "https://github.com/golangci/golangci-lint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d6d8268249a9eefaea123dbe269464b19cf834743bdb495370b4e206f001efe0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "52448d09f496c1534ffc1faa358a5b214eee54336511ab2b16ea6abc93cb9c59"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c805cc8b3709c3696966b332baee7b67e0a4d9ff53aeca07da33e243442526c9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fcce0accab58567df66980bb7d52b2d22e5e6cc382c81fe9ccf9e847ce6e86d7"
-    sha256 cellar: :any,                 x86_64_linux:  "0373ceacafdae033b71c2c6fc18a31a59872b34d87871e07785416db649d52f5"
+    manifest_sha256 "ed1d3f9bfc27399e562840d23b7a7c7956bd55f92d1962fa54f4063db2841007"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d2c9d9eafb8048c72c3e33dba4de9023febe2c6f2631ba775932d9b1e5f6be11"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1373dafb14718bbdd2b1311b1c20cfa6aa7433abff9eaf0984279cbf90371336"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9ea7d79d5b875f85be7e373ef44fbede8956602ec7c9fb7300d9d0fd8c161791"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd58865c9a481c3acb737d04023cbe942f4952691a73565d186002b0d79bb7aa"
+    sha256 cellar: :any,                 x86_64_linux:      "d10fab7b6d9238a5e0e884c5ef5f2b43799fcda11efe5cc899002d9ec287a17e"
   end
 
   depends_on "go"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

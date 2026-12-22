@@ -1,16 +1,17 @@
 class Aide < Formula
   desc "File and directory integrity checker"
   homepage "https://aide.github.io/"
-  url "https://github.com/aide/aide/releases/download/v0.19.4/aide-0.19.4.tar.gz"
-  sha256 "47ab7c696f0745911479a41f90d7ad99d26536e186d66c4aad093bc72d20ff5f"
+  url "https://github.com/aide/aide/releases/download/v0.19.6/aide-0.19.6.tar.gz"
+  sha256 "8e7ac66ed002e79667edcbdc1ad6694f4b38a8926968367b9778919031091dbb"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c92b47bd4c7fddf3ba1851de455927000ea8719595cec515a768458d9601feed"
-    sha256 cellar: :any, arm64_sequoia: "dc9fd722372390254ee6f6ca4f1dc6c85f07749f64f0454e9e7b5e231c5677a6"
-    sha256 cellar: :any, arm64_sonoma:  "0ef7b9f6613c803f5d02f46dccfb8c4c1cb532366166315443a6db9ec3e9d87d"
-    sha256 cellar: :any, arm64_linux:   "8a3083c66f1d4b4a2a423a4dbd42a6244c74a190d87fdc8339255d341468c691"
-    sha256 cellar: :any, x86_64_linux:  "d41686af88dd8a9ecdff16e22ac7267bf79a460d7d3db8299d7e24eb9d5efd97"
+    manifest_sha256 "c86934cdf72ec3c1ae196b3be3fc5059cbb5d62127b423152de7916327a4e89c"
+    sha256 cellar: :any, arm64_golden_gate: "1f5ffad1ab8122ed1b2ade1a70cef6d353a50f05af78c19aba92a942f5894082"
+    sha256 cellar: :any, arm64_tahoe:       "395e40eb3a59d187ea01712d263cc20d04e18e7ddf330241c251dfde743af00e"
+    sha256 cellar: :any, arm64_sequoia:     "a051c5a3211b8cd1119285e854ebee58eb93d56b34abcd7729f9c16e639f26af"
+    sha256 cellar: :any, arm64_linux:       "c67099471dc7363fc2371a33095ea24da3e06a684c87ef656b34fac98e19fdf5"
+    sha256 cellar: :any, x86_64_linux:      "adaeda9b9363892e3aa0a264b9df8fa045b04b5dad57f8e8d8535e2f7db9fc1f"
   end
 
   head do
@@ -34,8 +35,6 @@ class Aide < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
-
-  conflicts_with cask: "aide-app"
 
   deny_network_access!
 

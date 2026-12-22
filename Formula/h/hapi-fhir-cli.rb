@@ -1,8 +1,8 @@
 class HapiFhirCli < Formula
   desc "Command-line interface for the HAPI FHIR library"
   homepage "https://hapifhir.io/"
-  url "https://github.com/hapifhir/hapi-fhir/releases/download/v8.12.0/hapi-fhir-8.12.0-cli.zip"
-  sha256 "80cad32b7680a81303329f2c65c56eb3f5989379193b67054ac8fce49a7891b9"
+  url "https://github.com/hapifhir/hapi-fhir/releases/download/v9.0.1/hapi-fhir-9.0.1-cli.zip"
+  sha256 "34a6fe219a6d2cb02b3fa201e3b1712eda9ea817c7dccecca21954c0c1e64b2e"
   license "Apache-2.0"
 
   # The "latest" release on GitHub is sometimes for an older major/minor, so we
@@ -16,10 +16,18 @@ class HapiFhirCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "9502233d13107397c7cb55061426a2dd8fa46ceea17cea0cb75560583b9b9728"
+    manifest_sha256 "f93cf4a7db60a7f34cc7abf490ede4ce2859483282611efcad7b91b9e9fcfe00"
+    sha256 cellar: :any_skip_relocation, all: "c6c7f40d7ddf9bb57d5261b823061e159ec94c6ff6f630124b0a6664fe3a251b"
   end
 
   depends_on "openjdk"
+
+  resource "homebrew-test_resource", :test do
+    url "https://github.com/hapifhir/hapi-fhir/raw/v5.4.0/hapi-fhir-structures-dstu3/src/test/resources/specimen-example.json"
+    sha256 "4eacf47eccec800ffd2ca23b704c70d71bc840aeb755912ffb8596562a0a0f5e"
+  end
+
+  deny_network_access!
 
   def install
     inreplace "hapi-fhir-cli", /SCRIPTDIR=(.*)/, "SCRIPTDIR=#{libexec}"
@@ -29,11 +37,6 @@ class HapiFhirCli < Formula
   end
 
   test do
-    resource "homebrew-test_resource" do
-      url "https://github.com/hapifhir/hapi-fhir/raw/v5.4.0/hapi-fhir-structures-dstu3/src/test/resources/specimen-example.json"
-      sha256 "4eacf47eccec800ffd2ca23b704c70d71bc840aeb755912ffb8596562a0a0f5e"
-    end
-
     testpath.install resource("homebrew-test_resource")
     system bin/"hapi-fhir-cli", "validate", "--file", "specimen-example.json",
            "--fhir-version", "dstu3"

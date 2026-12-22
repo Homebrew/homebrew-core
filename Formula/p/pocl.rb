@@ -4,6 +4,7 @@ class Pocl < Formula
   url "https://github.com/pocl/pocl/archive/refs/tags/v7.2.tar.gz"
   sha256 "7ddc01a7afcd49d4ec7fa9bf94df20852db44fcda629a9763086a8c541e5da1e"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/pocl/pocl.git", branch: "main"
 
   livecheck do
@@ -12,11 +13,13 @@ class Pocl < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "db8ffc6a44bff02e7f328a66ae573c5b98476ea6a1fbf3706c99d5f3f52bb7cc"
-    sha256 arm64_sequoia: "a58f0c781bcc66c136993c02254b0f9119dd98e28ebb2d53cc461eb684af7880"
-    sha256 arm64_sonoma:  "21e0d7b8e30c85b33f88e6d3a89f06207d35f6157417703579f2a0f22d82452d"
-    sha256 arm64_linux:   "517b477637c51b2580ed137acda85b1cc2f2d1cd8a1778f4b9fb15959cafd3ad"
-    sha256 x86_64_linux:  "f08cd82d6e967e73078d304701bf2d0ae0440715aaa7c0e83d203740a97984ba"
+    manifest_sha256 "f83ac402a75fae4edbaa16fcbaa911e4932e01d3f06d2f750c81177516c8b374"
+    sha256 arm64_golden_gate: "82dba1ab99489e8af1374ca5eb49a26a89fd95295909570c715f81bfd9065691"
+    sha256 arm64_tahoe:       "db8ffc6a44bff02e7f328a66ae573c5b98476ea6a1fbf3706c99d5f3f52bb7cc"
+    sha256 arm64_sequoia:     "a58f0c781bcc66c136993c02254b0f9119dd98e28ebb2d53cc461eb684af7880"
+    sha256 arm64_sonoma:      "21e0d7b8e30c85b33f88e6d3a89f06207d35f6157417703579f2a0f22d82452d"
+    sha256 arm64_linux:       "517b477637c51b2580ed137acda85b1cc2f2d1cd8a1778f4b9fb15959cafd3ad"
+    sha256 x86_64_linux:      "f08cd82d6e967e73078d304701bf2d0ae0440715aaa7c0e83d203740a97984ba"
   end
 
   depends_on "cmake" => :build
@@ -28,8 +31,10 @@ class Pocl < Formula
   uses_from_macos "python" => :build
 
   def llvm
-    deps.map(&:to_formula).find { |f| f.name.match?(/^llvm(@\d+)?$/) }
+    dep("llvm").to_formula
   end
+
+  deny_network_access!
 
   def install
     # Install the ICD into #{prefix}/etc rather than #{etc} as it contains the realpath

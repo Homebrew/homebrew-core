@@ -6,10 +6,13 @@ class Fgbio < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "67893eb8beb662c35fea32033045bceb2ccc17e807b42cb07e99bdc667c05432"
     sha256 cellar: :any_skip_relocation, all: "03ea7b7b280d63b143ab95aaeff84e80ba99915ff896017876b58d43047a56ff"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "fgbio-#{version}.jar"
@@ -22,7 +25,7 @@ class Fgbio < Formula
       AGCTTTTCATTCTGACTGCAACGGGCAATATGTCT
       ctgtgtggattaaaaaaagagtgtctgatagcagc
     EOS
-    cmd = "#{bin}/fgbio HardMaskFasta -i test.fasta -o /dev/stdout"
-    assert_match "AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN", shell_output(cmd)
+    assert_match "AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+                 shell_output("#{bin}/fgbio HardMaskFasta -i test.fasta -o /dev/stdout")
   end
 end

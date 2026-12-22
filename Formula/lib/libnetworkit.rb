@@ -1,21 +1,22 @@
 class Libnetworkit < Formula
   desc "NetworKit is an OS-toolkit for large-scale network analysis"
   homepage "https://networkit.github.io"
-  url "https://github.com/networkit/networkit/archive/refs/tags/11.2.1.tar.gz"
-  sha256 "969718847465937086728a884b5f143d7f36cfd3f6cdc04ef9ae4f64ba61b60c"
+  url "https://github.com/networkit/networkit/archive/refs/tags/11.3.tar.gz"
+  sha256 "5aa5813110438270e9bb83c73f597943c4c5bedd5a9634fdaf5f2052a0053ba4"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     formula "networkit"
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "77c3f853f13a533978f790671a938a0341ae8d77d02698d9d1d89efd51d8c45e"
-    sha256 cellar: :any,                 arm64_sequoia: "51c9d11342d2e0cd45b9ef5e2c7ff6834b6582398dec59ce37cafe91e1ccee27"
-    sha256 cellar: :any,                 arm64_sonoma:  "f50f9503044e1021d1d61169ecd04fe907148de0745b93e7cdb095c7d0308d3c"
-    sha256 cellar: :any,                 sonoma:        "a47488310d81eff3eac5596af4099e3585896d2828f1bdf51524b3d5bc8be76a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7369fce424d18d4e14a1125462f5bd8543fe2bbb1112b1699256f04f54f375d0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "47b4cb78951b041733d9d8f352e5fb4b7d48ab6747ad41ad05c31e9d25ffa150"
+    manifest_sha256 "12b8cf9ffd0e192a8f675dcfbbc2e756a00663933fafdce36b43c05bffd8286d"
+    sha256 cellar: :any, arm64_golden_gate: "b1c4aee8b66167207a5f62aee082bfaabfcb9e178f3e836e829af8f199391c2e"
+    sha256 cellar: :any, arm64_tahoe:       "bf10d3a4fe3552ca92ffdf6e790a6a7031179f18aa52e15b7899cb530a9e4edf"
+    sha256 cellar: :any, arm64_sequoia:     "e5f5148869a241cf86959f0a37f8cd3f12989d363c08ebb50f208e2ab12ce0dd"
+    sha256 cellar: :any, arm64_linux:       "ff30d644ee7dc57760d8017546933ed9437dd357e7d1e9b49354f161b4704fcc"
+    sha256 cellar: :any, x86_64_linux:      "a2e4f0d17af1c82ae577416e3d2a2b741c611ac8bbb5062c2532e815a065b3c7"
   end
 
   depends_on "cmake" => :build
@@ -26,7 +27,24 @@ class Libnetworkit < Formula
     depends_on "libomp"
   end
 
+  # Must match the `extlibs/dhb` submodule pinned by this release
+  resource "dhb" do
+    url "https://github.com/hu-macsy/dhb/archive/fb413abb5936ccf30d47e30a448cb8799c63b127.tar.gz"
+    version "fb413abb5936ccf30d47e30a448cb8799c63b127"
+    sha256 "3a0b726ce537359568cdf5e9ac73ff9606d7e6def1bf208a51d8f6971b3c0c2b"
+
+    livecheck do
+      url "https://api.github.com/repos/networkit/networkit/contents/extlibs/dhb?ref=#{LATEST_VERSION}"
+      strategy :json do |json|
+        json["sha"]
+      end
+    end
+  end
+
+  deny_network_access!
+
   def install
+    resource("dhb").stage buildpath/"extlibs/dhb"
     system "cmake", "-S", ".", "-B", "build",
                     "-DNETWORKIT_EXT_TLX=#{formula_opt_prefix("tlx")}",
                     "-DNETWORKIT_CXX_STANDARD=20",

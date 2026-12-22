@@ -1,9 +1,10 @@
 class Astyle < Formula
   desc "Source code beautifier for C, C++, C#, and Java"
   homepage "https://astyle.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.18.tar.bz2"
-  sha256 "d4fc433cfeacc952de295961bc8ae9eab722e08580baa6c1e8e7b39a7a2fbb48"
+  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.30.tar.bz2"
+  sha256 "0036c79b9ec127c2650a445d67e348eb37e4e2cc29a1f0daac6ec2cb7b1dc793"
   license "MIT"
+  compatibility_version 1
   head "https://svn.code.sf.net/p/astyle/code/trunk/AStyle"
 
   livecheck do
@@ -12,15 +13,17 @@ class Astyle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f44c126a208d5e6c1277c9c7722bd20fb9ae1da3e2781950487ed226c6a63a0e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e8a747bdb1accf93177d97ded09a1a7c23bf199a438b35a87b24c8cddd9367c0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d39d060d92601f73dcc25d3b1837ac41e5bc4b8f31471ad87e73c34a91f573f3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "648e3c6ca5ca7af567625bb1729e5575d06c47b1e0e56e7d6a8889844aa125bf"
-    sha256 cellar: :any,                 arm64_linux:   "70c6838fa6012874469d740318aeffb96891fc1d6b0ab961bef0b20d7241c176"
-    sha256 cellar: :any,                 x86_64_linux:  "89f81baf1877187103cb38dec4f9e7409ee35e843f3d31289c3716bc0f8fcaa5"
+    manifest_sha256 "c45693130a07e7907f6758b2b74e0a4a58141143f4e15877e16b4a34b5babfa2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6bcbdaa2ff4177303393461fb8dddd0af4da5692a9a3045ea56b28c8ecf23cf5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1f6d2b9efaf3edaa1b0478b82176005aca585c393e65259dec32f95d1ed3168c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d73d389b7be6c856d71ef277e14460c15e347819962a6368f6ce1ef6eb95db67"
+    sha256 cellar: :any,                 arm64_linux:       "f6fca0c777720704477b9a4806b86ef8c15e6c0dfb32e9346f318c838e9d6c71"
+    sha256 cellar: :any,                 x86_64_linux:      "cb9886ac90656cddc1990f8bf2d4579bf9f76ce87283c8204d06b3ce85f7d06d"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

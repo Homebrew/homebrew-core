@@ -4,14 +4,15 @@ class Mosh < Formula
   url "https://github.com/mobile-shell/mosh/releases/download/mosh-1.4.0/mosh-1.4.0.tar.gz"
   sha256 "872e4b134e5df29c8933dff12350785054d2fd2839b5ae6b5587b14db1465ddd"
   license "GPL-3.0-or-later"
-  revision 42
+  revision 44
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "44c97cce5f0eac560ba89239b6007efd62139d8860a2f1fff3997ffb21f80ef2"
-    sha256 cellar: :any, arm64_sequoia: "aae1d79721207a4d4018087b3fa3d8f8a9a865bf135138132314fe7b88d0d0e5"
-    sha256 cellar: :any, arm64_sonoma:  "0ed8bd15d11e3249977c35bd65309449344d527ad2eace83f60963b6defabd89"
-    sha256 cellar: :any, arm64_linux:   "62c9bf351e85e79f321a1b67562e12c853a0b2164cfd196743ef443c1ad2b985"
-    sha256 cellar: :any, x86_64_linux:  "660addff94e7d1bc09268819199d1a8fbda0081df33b2c57a46aa63f34bb7b98"
+    manifest_sha256 "56b72c72bd781bf64bec819948cd916a34518cd94fb1d65052dcae9cf477ebf7"
+    sha256 cellar: :any, arm64_golden_gate: "d0fcc07b055e8df3a795ddec6d61f1251f0ac49c1cc9f35e43194ec542a24f63"
+    sha256 cellar: :any, arm64_tahoe:       "3c53da8a929d02dcd9d01d9c775cd011cef39390eed9d50da8caf6002fff484e"
+    sha256 cellar: :any, arm64_sequoia:     "b7e7edb017b24a3eca9accd0bec23b904a6032b704b8d5e16f921f72f106d762"
+    sha256 cellar: :any, arm64_linux:       "a6e6b0e74b35598e7b3bfff612f4926ce6d489e38af8f849612751eb152be8c6"
+    sha256 cellar: :any, x86_64_linux:      "8a80d06d147e5b5015f99a40f65c04398b6b65bd69701ed02ed781df405c4a08"
   end
 
   head do
@@ -31,9 +32,11 @@ class Mosh < Formula
   end
 
   on_linux do
-    depends_on "openssl@3" # Uses CommonCrypto on macOS
+    depends_on "openssl@4" # Uses CommonCrypto on macOS
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # https://github.com/protocolbuffers/protobuf/issues/9947

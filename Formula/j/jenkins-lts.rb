@@ -1,8 +1,8 @@
 class JenkinsLts < Formula
   desc "Extendable open source continuous integration server"
   homepage "https://www.jenkins.io/"
-  url "https://get.jenkins.io/war-stable/2.568.3/jenkins.war"
-  sha256 "ccdbfdceade83489e34285a4d57c12134ffea0a09ca20062282e580cbfa5f09e"
+  url "https://get.jenkins.io/war-stable/2.580.3/jenkins.war"
+  sha256 "39f69dbd41d78b050183684f81e2eb581bf032ed1c529e5d8fa8884b5fd062e2"
   license "MIT"
 
   livecheck do
@@ -11,13 +11,16 @@ class JenkinsLts < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "039e36ae875be2fa7468b5fd9cb15f020daf10de1a0148276d1090b1c4f0eb9d"
+    manifest_sha256 "a3939e08a67b2026342886a41172a6388568f2803bfb124297dfc79eff33a604"
+    sha256 cellar: :any_skip_relocation, all: "1264588db925a4f3d62de092b7a222cc95275032ebd8383320a0d6c1bc3f8fbd"
   end
 
   depends_on "openjdk@21"
 
+  allow_network_access! :test
+
   def install
-    system "#{formula_opt_bin("openjdk@21")}/jar", "xvf", "jenkins.war"
+    system dep("openjdk").opt_bin/"jar", "xvf", "jenkins.war"
     libexec.install "jenkins.war", "WEB-INF/lib/cli-#{version}.jar"
     bin.write_jar_script libexec/"jenkins.war", "jenkins-lts", java_version: "21"
     bin.write_jar_script libexec/"cli-#{version}.jar", "jenkins-lts-cli", java_version: "21"
@@ -31,7 +34,7 @@ class JenkinsLts < Formula
 
   service do
     run [
-      formula_opt_bin("openjdk@21")/"java",
+      f.dep("openjdk").opt_bin/"java",
       "-Dmail.smtp.starttls.enable=true",
       "-jar",
       opt_libexec/"jenkins.war",
@@ -45,9 +48,9 @@ class JenkinsLts < Formula
     ENV.prepend "_JAVA_OPTIONS", "-Djava.io.tmpdir=#{testpath}"
 
     port = free_port
-    spawn bin/"jenkins-lts", "--httpPort=#{port}"
-
-    output = shell_output("curl --silent --retry 5 --retry-connrefused localhost:#{port}/")
-    assert_match(/Welcome to Jenkins!|Unlock Jenkins|Authentication required/, output)
+    with_test_process(bin/"jenkins-lts", "--httpPort=#{port}") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused localhost:#{port}/")
+      assert_match(/Welcome to Jenkins!|Unlock Jenkins|Authentication required/, output)
+    end
   end
 end

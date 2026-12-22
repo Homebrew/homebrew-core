@@ -1,17 +1,18 @@
 class Pixtuoid < Formula
   desc "Terminal pixel-art office for AI coding agents"
-  homepage "https://github.com/IvanWng97/pixtuoid"
-  url "https://github.com/IvanWng97/pixtuoid/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "48455b07618e4ea25f2cc46449950c4aec63b31f34d01adcb4bbc9e8e36ceff0"
+  homepage "https://github.com/pixtuoid/pixtuoid"
+  url "https://github.com/pixtuoid/pixtuoid/archive/refs/tags/v0.24.0.tar.gz"
+  sha256 "8b761c22c4639e53e0df3c439bc8c0d8e42e0bd1b78154df3eede7348bb67d6b"
   license "MIT"
-  head "https://github.com/IvanWng97/pixtuoid.git", branch: "main"
+  head "https://github.com/pixtuoid/pixtuoid.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "676b40d661440f980d03341c6e2625c0ad0465dbc7e68a39360de7569ecfb5f5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "93915b6c3dbb68ea266401d674b87a59b430e58d983cb6e72f3990a131364831"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b03594f1e5ad8eb5f85ba6654df8dd2690a6c2fe6fdac271345465e35eb8663e"
-    sha256 cellar: :any,                 arm64_linux:   "05c519ef803803fb215ec308aa2b830436c363ccdbfc66e02d1ed72bf462a681"
-    sha256 cellar: :any,                 x86_64_linux:  "464ece7a978914d4c8c6b88ebc4e2583587a76e587911e54b3c8db8c1cf146ff"
+    manifest_sha256 "d81053847f36597454262dafa2ff39e61916d692abbfe1c57b8b735310dabfcc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "422c11b58bc1aea59379925ea57685a4edaa232ed98d18fc468a75525b1027f2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e1a6248fbdb425f4881d91531c3c506a2e432bef323e00f22d3e93bd6393921"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5c9de81506fceec0200d9f32dd162c222da14f558312ad5e8f008ce75b0ce3e7"
+    sha256 cellar: :any,                 arm64_linux:       "76609e1aa64cccbaff1c78154ffa2b0768fed92c0ad48b0c410a48538c8525e8"
+    sha256 cellar: :any,                 x86_64_linux:      "2bffe0c12835f599f330ec8160b71cc9c310b5d318b3ff7beec1252919aa3610"
   end
 
   depends_on "pkgconf" => :build
@@ -21,10 +22,13 @@ class Pixtuoid < Formula
     depends_on "alsa-lib"
   end
 
-  def install
-    # Drop upstream's x86_64 Linux lld linker pin
-    rm ".cargo/config.toml"
+  deny_network_access!
 
+  def fetch
+    system "cargo", "fetch", "--locked", "--target", "host-tuple"
+  end
+
+  def install
     system "cargo", "install", *std_cargo_args(path: "crates/pixtuoid")
     system "cargo", "install", *std_cargo_args(path: "crates/pixtuoid-hook")
 
@@ -35,12 +39,8 @@ class Pixtuoid < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/pixtuoid --version")
 
-    system bin/"pixtuoid", "init-pack", testpath/"pack"
-    assert_match "OK: pack \"skeleton\"", shell_output("#{bin}/pixtuoid validate-pack #{testpath}/pack")
-
-    require "json"
-    connected = JSON.parse(shell_output("#{bin}/pixtuoid connect claude-code --json"))
-    assert_equal [{ "id" => "claude-code", "outcome" => "connected" }], connected
-    assert_match "pixtuoid-hook", (testpath/".claude/settings.json").read
+    # The test sandbox denies binding the default endpoint under /tmp
+    ENV["XDG_RUNTIME_DIR"] = testpath
+    assert_match "delivered a test event", shell_output("#{bin}/pixtuoid doctor")
   end
 end

@@ -2,26 +2,34 @@ class Sourcekitten < Formula
   desc "Framework and command-line tool for interacting with SourceKit"
   homepage "https://github.com/jpsim/SourceKitten"
   url "https://github.com/jpsim/SourceKitten.git",
-      tag:      "0.38.0",
-      revision: "821fc0eaa7c07fc98df1e9d3d43371cace697644"
+      tag:      "0.39.0",
+      revision: "1cde6e9fb78e64f9b9d38c4992cac4f071d7eb63"
   license "MIT"
   compatibility_version 1
   head "https://github.com/jpsim/SourceKitten.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b158fba55960f880a4dde1a9824d57ca3107d33080616be3ebdc2375f2026c64"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "988ca2e154bf0baeffc8558f75b72eaf273123c45f29fed462d0215fe30f50cb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c333a8003a872a1c2283faf947908f1fdb8282d0a5ad007ff59979a8f3edc415"
-    sha256 cellar: :any_skip_relocation, sonoma:        "3840fb11432051e881248cb0bc0186773b4f73176c279981915a21f2738866f9"
-    sha256                               arm64_linux:   "c23c6d5135a62d4cb1701813810e1e218131ab408877ce5cb20bc9217195d70b"
-    sha256                               x86_64_linux:  "c3cd592a6d2596a5f3ce0ed67ccd63498bcfd66f5ea4dace5fc163aef6a201b1"
+    manifest_sha256 "949fe13262893bd383022e366f1ded8bb40f1df2f9c75fa1f80544229a0eed84"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e15a7f54eb6a633cd4cf34ba15a2bfcf7e91bda5147b76ec473b04b24bc1284"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "034e8d5f425af20fab1f554f1e1501bbee64538ea0bcbc8d2304ff4b408a4f87"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d693907284b8d624882b9c18f6e743560b325b1d4b3d4e6dc809a04d234d5062"
+    sha256                               arm64_linux:       "dd176b113764b7672a3db4fa1180ae6ddff4a3dd85d9c71fcbbc312c1f3edaeb"
+    sha256                               x86_64_linux:      "080a088f3ae793a818323c7cb254f5cc2135fc778880404431f5ede438f20406"
   end
 
   uses_from_macos "swift"
 
   on_macos do
     depends_on xcode: ["14.0", :build]
-    depends_on xcode: "6.0"
+    depends_on xcode: "6.0" # does not support CLT sourcekitd.framework
+  end
+
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
   end
 
   def install

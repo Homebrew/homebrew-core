@@ -1,27 +1,32 @@
 class Croaring < Formula
   desc "Roaring bitmaps in C (and C++)"
   homepage "https://roaringbitmap.org"
-  url "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.1.1.tar.gz"
-  sha256 "baedea962cd8570487de4739fb09d265ae11afdb415a53caa867b2eabf86ec29"
+  url "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.7.1.tar.gz"
+  sha256 "3444171b1e924703074c86b2ff7de7f49ef9b860aca1b87b849d80bcf19d9468"
   license "Apache-2.0"
+  compatibility_version 5
   head "https://github.com/RoaringBitmap/CRoaring.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "dd25c20a4ac6df899e4788e3ef694eb58ef3a7df2713984efe31fdee71823229"
-    sha256 cellar: :any, arm64_sequoia: "8fe21616b3e65ba88aba22e9225da3fb833a2ba1a31b8e20dafff4a9d53c905e"
-    sha256 cellar: :any, arm64_sonoma:  "8f6cfe393211dfb00ef6e3b9dab2f0a25d69c5ffa93051c2b5bb1b0975cdb0df"
-    sha256 cellar: :any, arm64_linux:   "e175b48755b25e1a45a3558ef24fd492fcf5a0b6bf3d5255379a6911f7c40a1c"
-    sha256 cellar: :any, x86_64_linux:  "f6f9ba879ba84b5ff1baa515bbd5a7c3d259a30e4c47b32374c94f7a5ac02f10"
+    manifest_sha256 "79d557374f2ffabb520ad0bdef81ca8244de7396b1808a84a75b02fbbad03336"
+    sha256 cellar: :any, arm64_golden_gate: "2f44ff324648805de5bd4add0c778af06bf3f0afafc0cb3acb65e31f219a5710"
+    sha256 cellar: :any, arm64_tahoe:       "2da8e039b699326aa98bf2e3a573b99a493a1f9641e8966853e4e81024c22ac4"
+    sha256 cellar: :any, arm64_sequoia:     "75c6fa2abc899019f48f0429c95c7d5854b81fdca1c6ec8ad8d2f0dd41987ca0"
+    sha256 cellar: :any, arm64_linux:       "7750b302ebaa1a524addbb9f56cfccf26f10a018003e8447b13e3a442467aa4d"
+    sha256 cellar: :any, x86_64_linux:      "77a804dea5b79d2087f8f1dcc67f9009e60a2c208260fff362c871beb2a0a66e"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build",
-                    "-DENABLE_ROARING_TESTS=OFF",
-                    "-DROARING_BUILD_STATIC=OFF",
                     "-DBUILD_SHARED_LIBS=ON",
+                    "-DENABLE_ROARING_TESTS=OFF",
                     "-DROARING_BUILD_LTO=ON",
+                    "-DROARING_BUILD_STATIC=OFF",
+                    "-DROARING_USE_CPM=OFF",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

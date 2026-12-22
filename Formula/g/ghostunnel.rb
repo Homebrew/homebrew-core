@@ -1,21 +1,27 @@
 class Ghostunnel < Formula
   desc "Simple SSL/TLS proxy with mutual authentication"
   homepage "https://ghostunnel.dev/"
-  url "https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.11.3.tar.gz"
-  sha256 "3b7221a474d39cd56598a874d5d9b27b20ebb857c655899b5c6960ccfa3b6a30"
+  url "https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "10689c101dcbfc2acafac87754aa3fabfdc10ae68db97689826690ce4396b391"
   license "Apache-2.0"
   head "https://github.com/ghostunnel/ghostunnel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4d7156435b018d4c1589b0d6a88ab90c89447c99f06f2768c7ebbcc0ad9cdfc0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ad39cdca5d33ee2e750425871af0261aedc045203dda103d0c935803521035cc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f696c4182c2db6904823945fbcbcc03cc6d417f07ebabea8c875c938c9cb0caa"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c8a35e80671eaa28915049a85644e81ef4ee2ddf11089266efdeb8248ae37a2d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "54132df9e01178cac4bf8994120a0dfc05090c51d34e290040226dc04a800d8a"
-    sha256 cellar: :any,                 x86_64_linux:  "a79ade180fa57779b58c096974559ed0618198cb06223b2d1849a4ce2830d88f"
+    manifest_sha256 "bdd64b4acc3553c4a917165ca2c5d85d2f24009c5820f3ef9fb7e2a218e94c3e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c37637c761e4b9558f44fd309b883af3b192e91fb112579f4b422e6725cb3df6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f481ca7fc51300a636e77d26fb3965a143cbc47263db11e9ff4c175629253b93"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68ffb175c7145cb6213168f6a5e465104b0f3dd574396546fe6930e4a533a23c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b84c2f275a9a1d90cc0fba82d6d68ea090d3632b34be0e862703a9237ec6a59"
+    sha256 cellar: :any,                 x86_64_linux:      "2d1d2cb46b86513afbecc8417effc96001b9c7d32c138c470e9c6148904b5f72"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
@@ -26,12 +32,16 @@ class Ghostunnel < Formula
 
   test do
     port = free_port
-    fork do
-      exec bin/"ghostunnel", "client", "--listen=localhost:#{port}", "--target=localhost:4",
-        "--disable-authentication", "--shutdown-timeout=1s", "--connect-timeout=1s"
+    args = %W[
+      --listen=localhost:#{port}
+      --target=localhost:4
+      --disable-authentication
+      --shutdown-timeout=1s
+      --connect-timeout=1s
+    ]
+    with_test_process(bin/"ghostunnel", "client", *args) do
+      sleep 1
+      shell_output("curl -o /dev/null http://localhost:#{port}/", 56)
     end
-    sleep 1
-    sleep 2 if OS.mac? && Hardware::CPU.intel?
-    shell_output("curl -o /dev/null http://localhost:#{port}/", 56)
   end
 end

@@ -7,17 +7,25 @@ class ThreeBody < Formula
   head "https://github.com/rustq/3body-lang.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "80eaf013ad1372dff0e75a304e1a699669d19bed0d5eb9eaca11dc0563e647e7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b14b79b6374be096bc29c9e9f25a429c9330d1bbf42bb7228a5df22b038ccce4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "17906f40f4a7908537f9c3a96653a588c31d0b420bb10c7c3f98ab1a0b2a3020"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "393d8bf1e63c5818b19ffc7fddc4ed4d19fc6f727852e14a7f3406c6a2b995b5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0ea9365c8fb00a4cc63a309c4316bfb1b5978ea35505e0e3dcc7e8f4e3b62e7b"
-    sha256 cellar: :any_skip_relocation, ventura:       "3a011425102efc7f388625413dcb9456fdb494ce9f9e19c3da548ef6637977fd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c251fd07b1525f4cfa75465cc9dacad96dd2c5f0343ec9b4ccca6167c9f28d00"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b8ed8e8bf645ee93eef6d9ea9566286f8ecd54d46ebae8f2b854574edda7721e"
+    manifest_sha256 "bfa47c1c87dd8ba07981175fcff1641535250b907955ccc8076b87bfac00939a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bad03a01b072c8919641891c7460c51e8ddbbdb80f656ca93791f4e8a763e328"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "80eaf013ad1372dff0e75a304e1a699669d19bed0d5eb9eaca11dc0563e647e7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b14b79b6374be096bc29c9e9f25a429c9330d1bbf42bb7228a5df22b038ccce4"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "17906f40f4a7908537f9c3a96653a588c31d0b420bb10c7c3f98ab1a0b2a3020"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "393d8bf1e63c5818b19ffc7fddc4ed4d19fc6f727852e14a7f3406c6a2b995b5"
+    sha256 cellar: :any_skip_relocation, sonoma:            "0ea9365c8fb00a4cc63a309c4316bfb1b5978ea35505e0e3dcc7e8f4e3b62e7b"
+    sha256 cellar: :any_skip_relocation, ventura:           "3a011425102efc7f388625413dcb9456fdb494ce9f9e19c3da548ef6637977fd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c251fd07b1525f4cfa75465cc9dacad96dd2c5f0343ec9b4ccca6167c9f28d00"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b8ed8e8bf645ee93eef6d9ea9566286f8ecd54d46ebae8f2b854574edda7721e"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

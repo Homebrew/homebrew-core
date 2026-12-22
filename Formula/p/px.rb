@@ -10,15 +10,19 @@ class Px < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "43918037b490edfdf5a7522a5fb170a3aca0a9cad329a83590a5ecd596aa59be"
+    rebuild 1
+    manifest_sha256 "e160a0dba40e03adfcc1d3a003a475a49d278f20281d5e240e0e2b0dba633ca0"
+    sha256 cellar: :any_skip_relocation, all: "f6af2261c23ffcb1f1af3a80a3a7d8707307a3f91d4143b71fba4098ef171c59"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "lsof"
 
   conflicts_with "fpc", because: "both install `ptop` binaries"
   conflicts_with "pixie", because: "both install `px` binaries"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

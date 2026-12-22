@@ -1,17 +1,18 @@
 class Et < Formula
   desc "Remote terminal with IP roaming"
   homepage "https://mistertea.github.io/EternalTerminal/"
-  url "https://github.com/MisterTea/EternalTerminal/archive/refs/tags/et-v7.0.0.tar.gz"
-  sha256 "3580962861589c0b69efd6b385ff92ad8fdf688c91d1a0edc1a83278205e28e8"
+  url "https://github.com/MisterTea/EternalTerminal/archive/refs/tags/et-v7.1.1.tar.gz"
+  sha256 "7f5ab26f5cc18e66184d806648a2437c447b549ca106a7e6107f793435e39270"
   license "Apache-2.0"
-  revision 4
+  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c28c26b015d0b77d02bac6bae81d1299dba2e64e13ee023dfac43e171b7eae38"
-    sha256 cellar: :any, arm64_sequoia: "52fe4ba015f8de290ead5490592adc1011c203107cb5f1c58945cdb08d2379b0"
-    sha256 cellar: :any, arm64_sonoma:  "db84a5f9fa63b6137a05941dad5763ec4b48d5ef7d8b54ba0db957246e61a014"
-    sha256 cellar: :any, arm64_linux:   "13efc4e454b6b210d59a999485383344cf81042b047665f3f47b800bb6454144"
-    sha256 cellar: :any, x86_64_linux:  "288543ab52e1bd23bd5986f9f617ba611ff2ddb21bf88a2e7b98ced6cf4305b9"
+    manifest_sha256 "bf493d0cc4c4db5adadf615a7714025b87a1b605d3922186e7edfe1b87d729e5"
+    sha256 cellar: :any, arm64_golden_gate: "51cc94fdfd8ce8419fb1634f69593ecc9a16ee11771b908379efe1625fc6526d"
+    sha256 cellar: :any, arm64_tahoe:       "081e02a611a4357146c3069a70a5bd176772314554672620ed03a214bce3a95c"
+    sha256 cellar: :any, arm64_sequoia:     "49f856634d49d2bb5e328f8adb9f6abb46f08140c16e10b385b6187702396a81"
+    sha256 cellar: :any, arm64_linux:       "e8eb62d4f20aecc9e60424f7aa21fa879c4690533115d714ad357f686aca3b1a"
+    sha256 cellar: :any, x86_64_linux:      "aa04a43a25f11f048ecc127fea5323a2549ff591f91ea064af62a9e6a5b32355"
   end
 
   depends_on "cmake" => :build
@@ -23,8 +24,11 @@ class Et < Formula
 
   on_linux do
     depends_on "brotli"
+    depends_on "libunwind"
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     # https://github.com/protocolbuffers/protobuf/issues/9947
@@ -44,6 +48,9 @@ class Et < Formula
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
+    # Remove Windows-specific script
+    rm bin/"et1.cmd"
+
     etc.install "etc/et.cfg"
   end
 
@@ -57,13 +64,14 @@ class Et < Formula
   end
 
   test do
-    port = free_port
-    pid = fork do
-      exec bin/"etserver", "--port", port.to_s, "--logtostdout"
-    end
+    require "socket"
 
-    begin
-      require "socket"
+    # Avoid the default `$HOME/.local/share/etserver` fifo directory, whose
+    # ancestor checks open `/` for reading and fail inside the Linux sandbox.
+    serverfifo = testpath/"etserver.fifo"
+    port = free_port
+
+    with_test_process(bin/"etserver", "--port", port.to_s, "--serverfifo", serverfifo, "--logtostdout") do
       Timeout.timeout(60) do
         loop do
           TCPSocket.open("127.0.0.1", port).close
@@ -72,9 +80,6 @@ class Et < Formula
           sleep 1
         end
       end
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

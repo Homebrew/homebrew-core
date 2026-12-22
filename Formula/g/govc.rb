@@ -1,8 +1,8 @@
 class Govc < Formula
   desc "Command-line tool for VMware vSphere"
   homepage "https://github.com/vmware/govmomi/tree/main/govc"
-  url "https://github.com/vmware/govmomi/archive/refs/tags/v0.56.0.tar.gz"
-  sha256 "f8f6a90fb59ea6145701b3b2584aed8ce057bb9fcec85a5044e98d7b3bc7c575"
+  url "https://github.com/vmware/govmomi/archive/refs/tags/v0.56.2.tar.gz"
+  sha256 "0a5b002dbf1e396465a62d90ca75c77c9c170e02886dce3b32c9f7cdfb224972"
   license "Apache-2.0"
   head "https://github.com/vmware/govmomi.git", branch: "main"
 
@@ -15,15 +15,21 @@ class Govc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "98967d1c67dba21ca5a5641bffedf6ab46c655d76c32614ac342ca9c10a62edf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "98967d1c67dba21ca5a5641bffedf6ab46c655d76c32614ac342ca9c10a62edf"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "98967d1c67dba21ca5a5641bffedf6ab46c655d76c32614ac342ca9c10a62edf"
-    sha256 cellar: :any_skip_relocation, sonoma:        "25566019f616d1d44f37092c3e9055a7676e734576056a9651a0ec41d5ef8881"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b4a61da1c92a7a162c78996d4e272146b5fedbcf9f665824be3f93261f1f11f7"
-    sha256 cellar: :any,                 x86_64_linux:  "5a6ba08a307fd8cefaa5f161deb956a6783d62da2e8347f728e1cafad4d95ed3"
+    manifest_sha256 "c757156117c8e198313bd1f9a67d9145754615f2af08f7a96d522c87ae5471a3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "19bcebe8ae361f839a14f1993c29b1e495c757d96940b43a71184b4f7e8c792c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19bcebe8ae361f839a14f1993c29b1e495c757d96940b43a71184b4f7e8c792c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19bcebe8ae361f839a14f1993c29b1e495c757d96940b43a71184b4f7e8c792c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9a8d2ebb6a52570669038962fc7aa9cbe52ba59a854e356159989787de9ebfe2"
+    sha256 cellar: :any,                 x86_64_linux:      "85ad40938a22b2a138818b6586078f0fb6d8fa9e33778bf2fd4bd036f284ad8b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "govc"
+  end
 
   def install
     ldflags = %W[

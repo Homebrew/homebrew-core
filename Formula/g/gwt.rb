@@ -11,10 +11,13 @@ class Gwt < Formula
   end
 
   bottle do
+    manifest_sha256 "b731de46c20d15cc68cd6af9a7044029d0032d9c829522e8babdd3ec03ab13df"
     sha256 cellar: :any_skip_relocation, all: "d14dc605a4b0a4628bb6b2df67684e850e32f7fa02cf12c1da4559fcaeecc189"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     rm Dir["*.cmd"] # remove Windows cmd files

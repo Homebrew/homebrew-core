@@ -1,21 +1,28 @@
 class LazyTmux < Formula
   desc "Save all your tmux sessions and lazy restore them"
   homepage "https://lazy-tmux.xyz"
-  url "https://github.com/alchemmist/lazy-tmux/archive/refs/tags/v0.2.6.tar.gz"
-  sha256 "7636ba3e3a5fcd856c4e468728ed6c61384ab32553782f1a7ee45b08f3cb89c4"
+  url "https://github.com/alchemmist/lazy-tmux/archive/refs/tags/v0.3.8.tar.gz"
+  sha256 "345b7ef74acaf82ae1867be85c3055972c22cf3a49bc9cfd50d8f9f26a8141ea"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e1d258070ca59d33909a64e49ce8c91d2868251467a32bb5750cc46105f9ecce"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e1d258070ca59d33909a64e49ce8c91d2868251467a32bb5750cc46105f9ecce"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e1d258070ca59d33909a64e49ce8c91d2868251467a32bb5750cc46105f9ecce"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9ccac3c5ace98d4ec88b0e507e44f4fdc807157109c02b41c13ceab4af6b4501"
-    sha256 cellar: :any,                 x86_64_linux:  "22ac717cce861d15c87e58eba8df950a54a7494735b3395ddcd8209800aae928"
+    manifest_sha256 "769532e212641261a8dea5dc5f60b60d5682b47d96ef120a3f0aaf44191354c7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e307b3e694978608e804dc6e2c98c60b10245c89566d2688b4a3a2a40a1ad9f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e307b3e694978608e804dc6e2c98c60b10245c89566d2688b4a3a2a40a1ad9f9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e307b3e694978608e804dc6e2c98c60b10245c89566d2688b4a3a2a40a1ad9f9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a6b22f38002b79b708d85a5767fcd10e266859a2e10f0edc222f57612602d533"
+    sha256 cellar: :any,                 x86_64_linux:      "12d6b7f0645ebfa226f77022d1f31cc4ea5bf0aeda222da3e6c7cac1fa283a7b"
   end
 
   depends_on "go" => :build
 
   depends_on "tmux"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/lazy-tmux"

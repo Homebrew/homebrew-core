@@ -1,21 +1,27 @@
 class Oauth2Proxy < Formula
   desc "Reverse proxy for authenticating users via OAuth 2 providers"
   homepage "https://oauth2-proxy.github.io/oauth2-proxy/"
-  url "https://github.com/oauth2-proxy/oauth2-proxy/archive/refs/tags/v7.15.4.tar.gz"
-  sha256 "52e46276359e8e06cc53e9636f605784b9d6f21819c2592d07f9cf5c1eb78779"
+  url "https://github.com/oauth2-proxy/oauth2-proxy/archive/refs/tags/v7.15.6.tar.gz"
+  sha256 "7a24bf731e10d5db9149d7186576bc1286c5d084d3a9536ebece2e53b341b8a9"
   license "MIT"
   head "https://github.com/oauth2-proxy/oauth2-proxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7ee307e2f05a71c12e3e7bb5fa7db5f909c81405f420dd1af64cd86765b8899c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c9d5d69bd021ca707f9ffae951d8d654dd507bcf50987a32df8258b15f44e900"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "49cbec534a65a6a184ab1a92759c567bb65dd200836e47d934b307d9a32692ae"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4fe0956296d32e82dc037cf77a0814c3b729db55d64da747f65974a17dc403a9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4c9c0eea89a8290ff52dd268d75dddfe58da50a404b9dd80f2fec34beac066b3"
-    sha256 cellar: :any,                 x86_64_linux:  "7ffd275109ba2eaf2961a059714b709842c72426bf0c4d46e5e8028a43e554e6"
+    manifest_sha256 "744b049706cbc2fb4bda43013e81183c1fbf1c8d4f3e0cdd1e5cd7c4da0efb3b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84951f5ab6a4373dc786babcd8e6987ebc0d884213c9a75125fa13b3fe56b0dc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f9faa7cf7e2af650ac6cacd3bb83fff5f67716ecae50b11eab5841ae806308b5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ddd8652dadb906e4dec5adaed9d49b2678d6c2d1b33f258a4f414e21b7ab0cc5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d6840ee27781b1c3d8cff81b94fdb4b91d2d295d11924a01d50de46a85a819a4"
+    sha256 cellar: :any,                 x86_64_linux:      "809e44bebf0e82ed3fc24ac66defdcf6ae90bd314d61ba3d723a971d727ce91f"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=#{version}"
@@ -38,21 +44,16 @@ class Oauth2Proxy < Formula
     assert_match version.to_s, shell_output("#{bin}/oauth2-proxy --version")
 
     port = free_port
-    pid = spawn "#{bin}/oauth2-proxy",
-                "--client-id=testing",
-                "--client-secret=testing",
-                # Cookie secret must be 16, 24, or 32 bytes to create an AES cipher
-                "--cookie-secret=0b425616d665d89fb6ee917b7122b5bf",
-                "--http-address=127.0.0.1:#{port}",
-                "--upstream=file:///tmp",
-                "--email-domain=*"
-
-    begin
+    with_test_process("#{bin}/oauth2-proxy",
+                      "--client-id=testing",
+                      "--client-secret=testing",
+                      # Cookie secret must be 16, 24, or 32 bytes to create an AES cipher
+                      "--cookie-secret=0b425616d665d89fb6ee917b7122b5bf",
+                      "--http-address=127.0.0.1:#{port}",
+                      "--upstream=file:///tmp",
+                      "--email-domain=*") do
       output = shell_output("curl --silent --retry 5 --retry-connrefused http://127.0.0.1:#{port}")
       assert_match "<title>Sign In</title>", output
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

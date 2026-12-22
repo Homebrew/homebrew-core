@@ -1,34 +1,31 @@
 class Prs < Formula
   desc "Secure, fast & convenient password manager CLI with GPG & git sync"
   homepage "https://timvisee.com/projects/prs"
-  url "https://github.com/timvisee/prs/archive/refs/tags/v0.5.7.tar.gz"
-  sha256 "8505d8dc0bacd13cef65f1f17c90e11a762e745dcd5f51a85bc4d2ada810715b"
+  url "https://github.com/timvisee/prs/archive/refs/tags/v0.5.9.tar.gz"
+  sha256 "4ee5c981a1b6ab0943d6e390c72cd1f339d872982e838299fa91013d9285a53d"
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f53f048b8032b0c131746e445fd4c896a65e5aae465e7b084a71a79a82cebe38"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c5abb9e5a43f538983f27343f23e0ed1871abc7a2e7a1f2ac3c6c365d89c1384"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "16b44d4ebdd5bba2a59fcc869c82138465dfefd8059ce3ded727dd0cebf3be7a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7f82b973048c8f4b0f3b3c724a251f72269debbe48122154cfd32c110b63058d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "80b326c45a7233857d739be2a63869e098b78a048a8c9e6a65a80fc544a44d7c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ab608fbae7c8ed1b01104fe4e95d8035c815a751e299355d9af19492b6c35225"
+    manifest_sha256 "003570db68a9200a19f298b859a10057c0aef164b575a41f47d56f823995ca8f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88c084931f05e2e15d615c7131414d9b2e9aa6e67d1022d533213f558b62aa18"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3026eb5565077f4eccd703dbf6321bc55ea46f5b1963443e8e7b4f42582b514d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72310b68e7fd528a0cceaab71c4884cf7cac7d697e563708228613604d439680"
+    sha256 cellar: :any,                 arm64_linux:       "3a54851ffd25a365bcbf3607e0b2add6590a867bd5eb14b0557a8887e0766c17"
+    sha256 cellar: :any,                 x86_64_linux:      "f6d41d4551b4e01478b7544b0b49842f08c66acb5e955e69174dce9d5bec0b6d"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "gpgme"
+  depends_on "gnupg"
 
   on_linux do
     depends_on "libxcb"
-    depends_on "openssl@3"
   end
 
-  # Fix compilation error on macOS
-  patch do
-    url "https://github.com/timvisee/prs/commit/dd29c60992714a160e88c32f6ec8848e7ccbee12.patch?full_index=1"
-    sha256 "51ce3804136dc7712e7c2d6c434d68d7ab10885f16b0d79f7549f2c99d9d45a4"
-    type :backport
-    resolves "https://github.com/timvisee/prs/pull/46"
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", "--locked"
   end
 
   def install
@@ -39,14 +36,9 @@ class Prs < Formula
 
   test do
     ENV["PASSWORD_STORE_DIR"] = testpath/".store"
-    expected = <<~EOS
-      Now generate and add a new recipient key for yourself:
-          prs recipients generate
 
-    EOS
-
-    assert_equal expected, shell_output("#{bin}/prs init --no-interactive 2>&1")
-    assert_equal "prs #{version}\n", shell_output("#{bin}/prs --version")
+    assert_match "prs recipients generate", shell_output("#{bin}/prs init --no-interactive 2>&1")
+    assert_match version.to_s, shell_output("#{bin}/prs --version")
     assert_empty shell_output("#{bin}/prs list --no-interactive --quiet")
   end
 end

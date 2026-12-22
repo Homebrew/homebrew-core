@@ -7,8 +7,11 @@ class Liquidprompt < Formula
   head "https://github.com/liquidprompt/liquidprompt.git", branch: "master"
 
   bottle do
+    manifest_sha256 "e72a8d300fd5ff0c48507adb2afa3e9326887b846a89fcd623a6810500b35ade"
     sha256 cellar: :any_skip_relocation, all: "9d8b913cfb66a0e7470cc5696cc9d3afcf93d0143f714dbaeea9d408eb402e26"
   end
+
+  deny_network_access!
 
   def install
     share.install "liquidprompt"

@@ -1,21 +1,23 @@
 class Ytt < Formula
   desc "YAML templating tool that works on YAML structure instead of text"
   homepage "https://carvel.dev/ytt/"
-  url "https://github.com/carvel-dev/ytt/archive/refs/tags/v0.55.2.tar.gz"
-  sha256 "e36439c836b24a572f465c8404c53d65eecdca737a6d98e0d79d5e82babe1e4e"
+  url "https://github.com/carvel-dev/ytt/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "1501389183ba44046e55ae76b4d6b4bff9a162f0c74ddbafbfce7723930217af"
   license "Apache-2.0"
   head "https://github.com/carvel-dev/ytt.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "abf4b834dd9a9a35e3c081bee48ae17fa06b6aedf82bf96b21ebd192a33da518"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "abf4b834dd9a9a35e3c081bee48ae17fa06b6aedf82bf96b21ebd192a33da518"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "abf4b834dd9a9a35e3c081bee48ae17fa06b6aedf82bf96b21ebd192a33da518"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b78c7d96cc24c024a1837434f7e7260141f38fd634f7abb3633ca3b22b3b40ce"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9f527d2b7c87f083d7bd61ca887d5a2fc2cc37c772e5ee48fc9e357a8758f89e"
-    sha256 cellar: :any,                 x86_64_linux:  "53fea3af70d08529a2e8b7def3adee4057ad1626a9d28d333d4963410491a0bc"
+    manifest_sha256 "2166d6d99de5e7d320247bb55af3ba4573174a26944a2c80368a55eba555964a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed3eac89c8f22af057743593217a71e41048da6aac63b097518d3950f7611f1f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed3eac89c8f22af057743593217a71e41048da6aac63b097518d3950f7611f1f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed3eac89c8f22af057743593217a71e41048da6aac63b097518d3950f7611f1f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5450b0fe661ec257f8b415e7899a1c3d19b00d480ffb072086ded911f5143116"
+    sha256 cellar: :any,                 x86_64_linux:      "c79eb38e462840f93cb882c66199d46a4c53b2a18c07008a29bc0c60b7a20964"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     ldflags = "-X carvel.dev/ytt/pkg/version.Version=#{version}"

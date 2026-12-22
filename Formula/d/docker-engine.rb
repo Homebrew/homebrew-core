@@ -2,8 +2,8 @@ class DockerEngine < Formula
   desc "Pack, ship and run any application as a lightweight container (Daemon)"
   homepage "https://www.docker.com/"
   url "https://github.com/moby/moby.git",
-      tag:      "docker-v29.8.0",
-      revision: "3ce5872b7950c63ba2ffbc5123101019ff3e6682"
+      tag:      "docker-v29.10.2",
+      revision: "d47b4722349508a1cdad9fe684a649feedec33de"
   license "Apache-2.0"
   head "https://github.com/moby/moby.git", branch: "master"
 
@@ -13,8 +13,9 @@ class DockerEngine < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "2d8f6ae3ab0f2bacc34d128830928dffddcdc6ce20912a588124857a19a0795f"
-    sha256 cellar: :any,                 x86_64_linux: "57cf0333ac12aa0cd7a1307777cb48a7143ce6ebd9e59cd1996bf024deecbe6e"
+    manifest_sha256 "df7cb415b1242cf98e53c153d2591e88697119093e9bb6876d397aef30ec940d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "17cbc2bfb90bc9adcd898c2ed087ecb6b0a88c837f4fb1fd499f66cac42fc4ce"
+    sha256 cellar: :any,                 x86_64_linux: "4a49b8d223bb58964b354fb30f7bb5dfc6807806203e42bf09d68adfd9e9fa1e"
   end
 
   depends_on "go" => :build
@@ -26,12 +27,18 @@ class DockerEngine < Formula
   depends_on "runc"
   depends_on "tini"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -X github.com/moby/moby/v2/dockerversion.BuildTime=#{time.iso8601}
-      -X github.com/moby/moby/v2/dockerversion.GitCommit=#{Utils.git_short_head}
-      -X github.com/moby/moby/v2/dockerversion.Version=#{version}
-      -X "github.com/moby/moby/v2/dockerversion.PlatformName=Docker Engine - Community"
+    ldflags = [
+      "-X", "github.com/moby/moby/v2/dockerversion.BuildTime=#{time.iso8601}",
+      "-X", "github.com/moby/moby/v2/dockerversion.GitCommit=#{Utils.git_short_head}",
+      "-X", "github.com/moby/moby/v2/dockerversion.Version=#{version}",
+      "-X", "\"github.com/moby/moby/v2/dockerversion.PlatformName=Docker Engine - Community\""
     ]
 
     system "go", "build", *std_go_args(output: bin/"dockerd", ldflags:),

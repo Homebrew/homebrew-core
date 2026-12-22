@@ -1,23 +1,25 @@
 class Libnghttp3 < Formula
   desc "HTTP/3 library written in C"
   homepage "https://nghttp2.org/nghttp3/"
-  url "https://github.com/ngtcp2/nghttp3/releases/download/v1.18.0/nghttp3-1.18.0.tar.xz"
-  mirror "http://fresh-center.net/linux/www/nghttp3-1.18.0.tar.xz"
-  sha256 "aad782c23d3f01bd4bb52c8bac7a553b631ef8115fd1612703df6183449fef19"
+  url "https://github.com/ngtcp2/nghttp3/releases/download/v1.20.0/nghttp3-1.20.0.tar.xz"
+  mirror "http://fresh-center.net/linux/www/nghttp3-1.20.0.tar.xz"
+  sha256 "f1a1e398cf4351e9f9949165cb8e5051888762e1c69dc0b0d47deb348d1d7864"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ngtcp2/nghttp3.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "896929daeacaf435ed2a119156d648526ee7ab83394f50f207b5a4dda376025a"
-    sha256 cellar: :any, arm64_sequoia: "7d805c2219e1473377ac0d7b6ba6465d278ad016e71a535d9c89308c4e7f95fd"
-    sha256 cellar: :any, arm64_sonoma:  "47258af952ff526bd115d4c7973186487ba21cafbe2b4d48082be6309fc26781"
-    sha256 cellar: :any, sonoma:        "f7166812a06ced8bae92fa85019699d74084574149271030ba3cfbc329b6cbe0"
-    sha256 cellar: :any, arm64_linux:   "36ede951ed147d201e0012f6084fb41ef52f46731c111511b8ae2710996f1fd1"
-    sha256 cellar: :any, x86_64_linux:  "23d4c3f5d3b91b6fab9f77b66e96484ba9c389a88768e3d792037cbf2c46c2e4"
+    manifest_sha256 "126df2732f7f993f8a3d456f77a420335458ce1050695b7ea01ae9429ee6c6ca"
+    sha256 cellar: :any, arm64_golden_gate: "ef9861a8c5f4cbe11c0d4b876c3d73bcbffd2a65f2f253eea80f3c9bd9a30a37"
+    sha256 cellar: :any, arm64_tahoe:       "d5c366afdfb08dcd5566a5b041aa1ecf7899562623c61abc6c962099332995f8"
+    sha256 cellar: :any, arm64_sequoia:     "f2fe70154545c6324dcc2b42b6ae0247a63158b4fd0b66f05dd7f2a5d7deb33c"
+    sha256 cellar: :any, arm64_linux:       "778b4892d480fe988ef3c7b44a78ccbb643962db2bb0b5fbc54346585bdbfe8e"
+    sha256 cellar: :any, x86_64_linux:      "259548fdbdea17d92c3ef449bcddbd31eaedd8ac8bba35c877c79d0e8cb025ef"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DENABLE_LIB_ONLY=1", *std_cmake_args

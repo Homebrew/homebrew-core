@@ -1,8 +1,8 @@
 class Conserver < Formula
   desc "Allows multiple users to watch a serial console at the same time"
   homepage "https://www.conserver.com/"
-  url "https://github.com/bstansell/conserver/releases/download/v8.3.0/conserver-8.3.0.tar.gz"
-  sha256 "202b2ace3e14f36bca4de6ccd43cc962a99853c1d50799672ce0ffc5c02f8404"
+  url "https://github.com/bstansell/conserver/releases/download/v8.4.2/conserver-8.4.2.tar.gz"
+  sha256 "5cb66b607e4755c6d4ae59bf87d7ed6b79c08486d031c3d0f46f9460c3b3c23b"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class Conserver < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "b9639002703fb39131f766f5bf9b59fc92c223a8d561fca26888bdbe76878489"
-    sha256 cellar: :any, arm64_sequoia: "b867d5ec6b846f4ee3aab4f7f868d3dc4f2bd59cf10614821f014e4850b8fb5f"
-    sha256 cellar: :any, arm64_sonoma:  "2b2571375ab3f26724d08297c7e81a0baac22f2f6a2fe1ac6c1dde7bb8e73305"
-    sha256 cellar: :any, arm64_linux:   "52067bb40b928258fa727ee70b709e7f18a4dd76fbb36e24b80a1130f4a92d61"
-    sha256 cellar: :any, x86_64_linux:  "e5d6c2593f8aa2d43cb8b0db6288ad9445212e8eae4025264b1117e333514fbd"
+    manifest_sha256 "6d604ff405deaf6d0f3e761784df012c483733aeadfb5b9a138799b4ed69c2be"
+    sha256 cellar: :any, arm64_golden_gate: "d9d2eaa153c6498baeb6920d5f125064ebfd6dd379da51e997b8004310f71539"
+    sha256 cellar: :any, arm64_tahoe:       "c0e829d6182a32928e3d9411ec521f975b9ddef45ffe5505a99b9d04963f96d5"
+    sha256 cellar: :any, arm64_sequoia:     "f4e88f54141f16a03008d4f41cfa842a3a4fc4570c2e5e9c2cd71794ee9fc133"
+    sha256 cellar: :any, arm64_linux:       "bdfd25ee2c291e40e70150e412542d5308200ed5faf0eb6c14a68b3233a3bc51"
+    sha256 cellar: :any, x86_64_linux:      "7d51b618ca78c0936532b2376e72d5f1e9a611882dbc4a9747de5d59619636c6"
   end
 
   depends_on "openssl@4"
@@ -26,6 +26,8 @@ class Conserver < Formula
 
   conflicts_with "uffizzi", because: "both install `console` binaries"
 
+  deny_network_access!
+
   def install
     system "./configure", "--prefix=#{prefix}", "--with-openssl", "--with-ipv6", "--with-gssapi", "--with-striprealm"
     system "make"
@@ -33,9 +35,8 @@ class Conserver < Formula
   end
 
   test do
-    console = spawn bin/"console", "-n", "-p", "8000", "test"
-    sleep 1
-    Process.kill("TERM", console)
-    Process.wait(console)
+    with_test_process(bin/"console", "-n", "-p", "8000", "test") do
+      sleep 1
+    end
   end
 end

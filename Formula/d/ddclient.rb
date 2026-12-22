@@ -11,13 +11,9 @@ class Ddclient < Formula
   end
 
   bottle do
-    rebuild 3
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d963690c63fb5f28fe5729c3a98d43dc3822508658b4f5e9a335bd19b6956903"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d963690c63fb5f28fe5729c3a98d43dc3822508658b4f5e9a335bd19b6956903"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d963690c63fb5f28fe5729c3a98d43dc3822508658b4f5e9a335bd19b6956903"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fd6b4f96c529a8bd8540e0963f1e349bff91348e9f74bd52e78d1ec6f188ff1b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d963690c63fb5f28fe5729c3a98d43dc3822508658b4f5e9a335bd19b6956903"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d963690c63fb5f28fe5729c3a98d43dc3822508658b4f5e9a335bd19b6956903"
+    rebuild 4
+    manifest_sha256 "92642170966e5b73767ba7c8b2ad3193b0e08d94d745493cbed526726bb64c85"
+    sha256 cellar: :any_skip_relocation, all: "dd5a0ecc4036f9ed9f287ea1240f09cbc2bf2cfeb5d672069e3ea384465ceb9c"
   end
 
   head do
@@ -29,10 +25,17 @@ class Ddclient < Formula
 
   uses_from_macos "perl"
 
+  deny_network_access!
+
   def install
     system "./autogen" if build.head?
     system "./configure", "--sysconfdir=#{etc}", "--localstatedir=#{var}", "CURL=curl", *std_configure_args
     system "make", "install", "CURL=curl"
+
+    # Ensure uniform bottles across architectures
+    inreplace bin/"ddclient" do |s|
+      s.gsub!(%r{/(usr/local|opt/homebrew)}, HOMEBREW_PREFIX, audit_result: false)
+    end
 
     # Install sample files
     inreplace "sample-ddclient-wrapper.sh", "/etc/ddclient/", "#{pkgetc}/"
@@ -67,12 +70,8 @@ class Ddclient < Formula
   end
 
   test do
-    begin
-      pid = spawn bin/"ddclient", "-file", pkgetc/"ddclient.conf", "-debug", "-verbose", "-noquiet"
+    with_test_process(bin/"ddclient", "-file", pkgetc/"ddclient.conf", "-debug", "-verbose", "-noquiet") do
       sleep 1
-    ensure
-      Process.kill "TERM", pid
-      Process.wait
     end
     $CHILD_STATUS.success?
 

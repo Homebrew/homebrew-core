@@ -1,8 +1,8 @@
 class WildflyAs < Formula
   desc "Managed application runtime for building applications"
   homepage "https://www.wildfly.org/"
-  url "https://github.com/wildfly/wildfly/releases/download/41.0.1.Final/wildfly-41.0.1.Final.tar.gz"
-  sha256 "26e27908f5c720d53f24abb95f9575d04f580510e5d85fad513cda9ade8119c3"
+  url "https://github.com/wildfly/wildfly/releases/download/42.0.1.Final/wildfly-42.0.1.Final.tar.gz"
+  sha256 "c481c58b9e090fa34e3e06ebe5fea56b8dd2793fc7afc76757818b5e01a6cdc5"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,12 @@ class WildflyAs < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1be4ec3dd7a30b951c56f2492213ec0177a19d00f0280df59e4b4b2fdf197db2"
-    sha256 cellar: :any, arm64_sequoia: "8970dbbd8f37695aa89ed381e99f406f3f4c5775d8d1f0397ee6f83fe5665748"
-    sha256 cellar: :any, arm64_sonoma:  "1f0d1acbc28fba0728b283f835a1274f20631fd5866c2a4ed1b75f62af7a75ca"
-    sha256 cellar: :any, arm64_linux:   "70a648063bce17649824bf821e05d3e11f1106690ed0a4e81b58eb5ba7d7e9b1"
-    sha256 cellar: :any, x86_64_linux:  "39f14eb487557bfb284d71c619c89169eecae3be4c135a3379cc5443c98a8c39"
+    manifest_sha256 "d7e60c8ceba47b85b4291dcbaddbf2d7df6b1e36245763211cce9aff0533e111"
+    sha256 cellar: :any, arm64_golden_gate: "319abed16ca975a70e814b28d2898217106b41df47580e7540d54450a94ddf2a"
+    sha256 cellar: :any, arm64_tahoe:       "d18e490db9c6c94866136f2d54ddc590809b1f4e149409496860e8430b6df59a"
+    sha256 cellar: :any, arm64_sequoia:     "06b3229fc10aa2085492fd10c11fde321e086155bdd3779740019e68a72e5a80"
+    sha256 cellar: :any, arm64_linux:       "c797dfe491cd614b3a364166af0eb4f5578414ad454d75b20e1bfe261cc5bf96"
+    sha256 cellar: :any, x86_64_linux:      "1ef925052a6d25447ac3dc73e2a409bfebbd1ae46c1ebfbe7a08c89a41bd89d0"
   end
 
   depends_on "autoconf" => :build
@@ -42,8 +43,8 @@ class WildflyAs < Formula
   end
 
   resource "netty" do
-    url "https://github.com/netty/netty/archive/refs/tags/netty-4.1.137.Final.tar.gz"
-    sha256 "8638b624ecb6cc4122439f78f74f707da46197cfade615b0c88239af9fe74e43"
+    url "https://github.com/netty/netty/archive/refs/tags/netty-4.1.141.Final.tar.gz"
+    sha256 "b0385c1683cc738e978fdcae07b605c09ef49877d2dabecc02d70f5e5a12135c"
 
     livecheck do
       url "https://raw.githubusercontent.com/wildfly/wildfly/refs/tags/#{LATEST_VERSION}.Final/pom.xml"
@@ -74,6 +75,9 @@ class WildflyAs < Formula
     end
   end
 
+  # netty enforce-tools fails during build even after `mvn dependency:go-offline`
+  allow_network_access! [:build, :test]
+
   def build_artemis_native
     libdir = buildpath/"modules/system/layers/base/org/apache/activemq/artemis/journal/main/lib"
     on_macos do
@@ -92,8 +96,10 @@ class WildflyAs < Formula
     rm_r(libdir)
 
     resource("artemis-native").stage do
+      # Maven 3.10+ rejects a Maven coordinate as `parent.relativePath` and can't load enforcer 1.4.1
+      inreplace "pom.xml", "<relativePath>org.apache:apache</relativePath>", "<relativePath />"
       with_env(CMAKE_POLICY_VERSION_MINIMUM: "3.5") do
-        system "mvn", "compile", "-Pbare-metal"
+        system "mvn", "compile", "-Pbare-metal", "-Denforcer.skip=true"
         (libdir/"linux-#{arch}").install "target/output/lib/linux-#{arch}/#{libartemis}"
       end
     end
@@ -116,7 +122,8 @@ class WildflyAs < Formula
     # Make sure the install paths are correct
     netty_dir = buildpath/"modules/system/layers/base/io/netty"
     common_dir = netty_dir/"netty-transport-native-unix-common/main"
-    common_jar = "netty-transport-native-unix-common-#{resource("netty").version}.Final-#{os}-#{arch}.jar"
+    netty_version = resource("netty").version
+    common_jar = "netty-transport-native-unix-common-#{netty_version}.Final-#{os}-#{arch}.jar"
     native_dir = netty_dir/"netty-transport-native-#{io}/main/lib/META-INF/native"
     native_lib = "libnetty_transport_native_#{io}_#{arch}.#{ext}"
     odie "Unable to find #{common_jar} in #{common_dir}!" unless (common_dir/common_jar).exist?
@@ -127,12 +134,15 @@ class WildflyAs < Formula
     rm_r(netty_dir/"netty-transport-native-epoll/main/lib/META-INF/native")
 
     resource("netty").stage do
+      # netty lacks a `java27` profile, so JDK 27 falls back to unsupported `-source 1.6`
+      # PR ref: https://github.com/netty/netty/pull/18099
+      mvn_args = %w[-DskipTests -Pjava26]
       cd "transport-native-unix-common" do
-        system "mvn", "install", "-DskipTests"
+        system "mvn", "install", *mvn_args
         common_dir.install "target/#{common_jar}"
       end
       cd "transport-native-#{io}" do
-        system "mvn", "package", "-DskipTests"
+        system "mvn", "package", *mvn_args
         native_dir.install "target/classes/META-INF/native/#{native_lib}"
       end
     end
@@ -217,7 +227,6 @@ class WildflyAs < Formula
                                            "-Djboss.server.base.dir=#{testpath}/standalone"
     begin
       sleep 10
-      sleep 10 if Hardware::CPU.intel?
       system "curl", "-X", "GET", "localhost:#{port}/"
       output = shell_output("curl -s -X GET localhost:#{port}")
       assert_match "Welcome to WildFly", output

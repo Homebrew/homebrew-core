@@ -4,6 +4,7 @@ class FuseOverlayfs < Formula
   url "https://github.com/containers/fuse-overlayfs/archive/refs/tags/v1.18.tar.gz"
   sha256 "fdd1896c8de35a15eb14444d7880be81d635fcbbc4ad162d8bc3ccf5627aa8c7"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   # There can be a notable gap between when a version is tagged and a
   # corresponding release is created, so we check the "latest" release instead
@@ -14,6 +15,7 @@ class FuseOverlayfs < Formula
   end
 
   bottle do
+    manifest_sha256 "b407a587e695bcd86627eeb1e3d26d4e1df57123576b00654ed11297c8243353"
     sha256 cellar: :any, arm64_linux:  "07e98bb9c3567a01f235c2795f26ecd26527e74d7c028799d7f959d64b7fca7d"
     sha256 cellar: :any, x86_64_linux: "9716362ba6cf8a65ae245092aff2934a8690bf9841f1ba297046a3a53a9811d1"
   end
@@ -24,6 +26,8 @@ class FuseOverlayfs < Formula
 
   depends_on "libfuse"
   depends_on :linux
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"

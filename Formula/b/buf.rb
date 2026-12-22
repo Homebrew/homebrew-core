@@ -1,9 +1,10 @@
 class Buf < Formula
   desc "New way of working with Protocol Buffers"
   homepage "https://buf.build"
-  url "https://github.com/bufbuild/buf/archive/refs/tags/v1.72.0.tar.gz"
-  sha256 "52ee072d93e17adec529ca13dd701c0939b3a210a1c2803379007c7a830f502d"
+  url "https://github.com/bufbuild/buf/archive/refs/tags/v1.76.0.tar.gz"
+  sha256 "03f461d8e5a325bc67a86172994a8e9ec7de167a5aca0d256e4d72c314ee1f49"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/bufbuild/buf.git", branch: "main"
 
   # There can be a notable gap between when a version is tagged and a
@@ -15,15 +16,21 @@ class Buf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ca22259d329af2a6b332994cdde5e72bbd80e8125b5e3c88aec1eaba05d05ac1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca22259d329af2a6b332994cdde5e72bbd80e8125b5e3c88aec1eaba05d05ac1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ca22259d329af2a6b332994cdde5e72bbd80e8125b5e3c88aec1eaba05d05ac1"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9a96bea7663eb16764c6d272fb98e9d9aa1d6e131fa2693c559dab0efd4c8e63"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9d247ba475e5bf8ec9833a8cf81ec002fc48181936f76aa41396987e9fe39277"
-    sha256 cellar: :any,                 x86_64_linux:  "6ad4d9ad1c626925ab03d09eed884bb2fe481992ede40c9ec406162f539ac6a5"
+    manifest_sha256 "0486329c686a49ab4d498529df1375379166dbe83943e0b8ef2357a8075d82a3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbfa74c2aca9259bdf0026f28d1b9cbf8cfc3a042a0af109c2005e1a0aed392d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cbfa74c2aca9259bdf0026f28d1b9cbf8cfc3a042a0af109c2005e1a0aed392d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbfa74c2aca9259bdf0026f28d1b9cbf8cfc3a042a0af109c2005e1a0aed392d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e457db511b9e759015f774daee945cbc9f3cfb2a8446b375aa76564bec795be8"
+    sha256 cellar: :any,                 x86_64_linux:      "66913f2f5cf361c91bf926760dbf18bd77d1767e010060140a34f742aac8f514"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     %w[buf protoc-gen-buf-breaking protoc-gen-buf-lint].each do |name|

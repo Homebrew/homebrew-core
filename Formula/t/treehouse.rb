@@ -1,20 +1,26 @@
 class Treehouse < Formula
   desc "Manage worktrees without managing worktrees"
   homepage "https://github.com/kunchenguid/treehouse"
-  url "https://github.com/kunchenguid/treehouse/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "c8941c4df4e3193e7a27698d521f2f3d86b8cf399cd7ae8206395ee2920ce4de"
+  url "https://github.com/kunchenguid/treehouse/archive/refs/tags/v3.1.8.tar.gz"
+  sha256 "6b1585861e7e13d2c4bd4bcc3006cc2450ace13acb51177e4327e544bdbaa90a"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0402bccc6eeaae080e411eadc3e2c7811cf7bcd41c78e69b445a4182a41dec2f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "da33ee021cc6538dd6d8928e939e87de282fec6cac2762d5149a85915847ab75"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3356be9607a57db79d0165620adaf84656f1914703cf5fa5ba7a188b63822497"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fbc8368a498bd0bc0fecbdd65d0dfcaec6459fc5ebeaddde35800d9c29eae21c"
-    sha256 cellar: :any,                 x86_64_linux:  "f4f1cfdebecc68b3cd1100eee7b7bcb3d523fa23d41074afc9bce384fbbb74fc"
+    manifest_sha256 "95b49dd71b3e2994154115769331cf16d3553a5716918cb560252785a7540dbf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "03d451267356a38275df60567c5b8aeacf21de848aec05893de994766e20a089"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51587bac743fe37edf8cf82c57185d3db03328339fab7ea312dd2611e7e0ae30"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef6473d5578a0c76ef1a36ce4eb83f7ff538b22a3889eb2506e6c381eaf3ff50"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8bd551be495d32736d7c2a111d22f36057204b7197432d0ae0683e0f75254769"
+    sha256 cellar: :any,                 x86_64_linux:      "9d2732880fd2351babe8adc09d785e109023308d209c2ab34fb1ef0907ad8392"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # Homebrew manages upgrades, so compile out the self-update check

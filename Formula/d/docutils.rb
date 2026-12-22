@@ -3,15 +3,19 @@ class Docutils < Formula
 
   desc "Text processing system for reStructuredText"
   homepage "https://docutils.sourceforge.io"
-  url "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
-  sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
+  url "https://files.pythonhosted.org/packages/7b/23/ea3a45c92502f5ce03735e02bbd9ce2f140817a0768f728cfa7307f7acc5/docutils-0.23.2.tar.gz"
+  sha256 "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee"
   license all_of: [:public_domain, "BSD-2-Clause", "GPL-3.0-or-later", "Python-2.0"]
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "be033e828d91471d24cacdbf9ce040f3b889e123d4374b3dbc1148d27edf3739"
+    manifest_sha256 "3c0674f806b4c836922cbc73a9b50121e4db397855b228b4716afdbd1784afa7"
+    sha256 cellar: :any_skip_relocation, all: "f52a6ce0dad7175724f9e92943b0cbabc06f856fd21398b9e62f7475f4d9ac59"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

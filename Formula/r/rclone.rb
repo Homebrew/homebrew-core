@@ -1,21 +1,28 @@
 class Rclone < Formula
   desc "Rsync for cloud storage"
   homepage "https://rclone.org/"
-  url "https://github.com/rclone/rclone/archive/refs/tags/v1.75.1.tar.gz"
-  sha256 "fcc9351ab3976c73b4824cf7919f98f911f2442a606e2910fc2bd562111da220"
+  url "https://github.com/rclone/rclone/archive/refs/tags/v1.76.1.tar.gz"
+  sha256 "5fc4291ed3323bf39ea073b030b02afecf0b016d9e465b66d59f03781877cdaf"
   license "MIT"
   compatibility_version 1
   head "https://github.com/rclone/rclone.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "78f829e872a2cf2757f66502239928bcab3d7cb6fb8f0d16adfd201dfb52ff03"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c3699a7a9dbc929eb2982767e6f6c43adc25726ffd6586b99bd107eac83a748f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "69e48179feccb544567f5ff3b81c871fe6053189f91710b49c9312552f19d2f6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cc84378db8d922f9f0d932716676dc4c67e4452c827cf7d53f7e26285f10032c"
-    sha256 cellar: :any,                 x86_64_linux:  "15fbcca86cc4db10eafd1db3fa91d4678e060a70db453e9bdbeb108c72d0c873"
+    manifest_sha256 "4af7038db20801e8248f5d7e002b65c0da883d97d2daa2c42396ecfd0a1b4f0e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "352366ff0186d74b6b7c8b94f2bf831ab37806cf4f7f4bfdd0e06e707e4c35e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "105ae61ff11fefe5f879d2f06dbdf68165b58e698150784062d8e52b0318ee23"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21c6132356e276b12e3a1201d2d68f375b6c03bad2f72afcb1947686a2321478"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b615f3427e103a591bcc56f45a1839dc9393286e9a6b3513de8e5b0d78066b49"
+    sha256 cellar: :any,                 x86_64_linux:      "e5c7b44993ffd0ddfeea635ad38b7223e3cf368f65e47d4d3be8d3e0a0e5cb71"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/rclone/rclone/fs.Version=v#{version}]

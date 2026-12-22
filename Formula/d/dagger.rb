@@ -1,8 +1,8 @@
 class Dagger < Formula
   desc "Portable devkit for CI/CD pipelines"
   homepage "https://dagger.io"
-  url "https://github.com/dagger/dagger/archive/refs/tags/v0.21.9.tar.gz"
-  sha256 "652fffab225340df36ea4f65eded61628a9cf5f1dd2ac2f667aadaa5d84eb430"
+  url "https://github.com/dagger/dagger/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "f2f8e98d026cde83928ffd872ee221ef9453043625e392c308649365912fdc8d"
   license "Apache-2.0"
   head "https://github.com/dagger/dagger.git", branch: "main"
 
@@ -12,17 +12,22 @@ class Dagger < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c006567c0c30ac15fa2ae409dc9038e775193e180d1ae9ce2c5c72b2f7376723"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c006567c0c30ac15fa2ae409dc9038e775193e180d1ae9ce2c5c72b2f7376723"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c006567c0c30ac15fa2ae409dc9038e775193e180d1ae9ce2c5c72b2f7376723"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8af26bb659202fc0f636a248128080ae58d507f5eb82bc47e7146494cb2dc8ad"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "152fde54f74bfba2f50cf583263e309839d8fd73d6074a2a2a73dfbd7bc3f6b7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "010f907d51bbaa26e7d1ac8f1e10bb117532cb7f58c4406952f79ca795b23a47"
+    manifest_sha256 "bb7fd26dc213ec6bce3d5370ec5ee3490f86ba41ff28f631862847886c76465a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "73d2b7eff93025125c92a465cdb23e09e08dce3fe5754ebcce04a9d21f675dc5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73d2b7eff93025125c92a465cdb23e09e08dce3fe5754ebcce04a9d21f675dc5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73d2b7eff93025125c92a465cdb23e09e08dce3fe5754ebcce04a9d21f675dc5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "73744bf68d8da148bb0dcc0c6613a979ae8f13ee64a2ce2656263c36cef40338"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "63fd2284dab480f4a27e9e6c3370d716a135e07d90fe1d7421c65e7637920fc2"
   end
 
-  # TODO: switch back to `go` when x/net is bumped past v0.54.0 (broken with Go 1.27)
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
   depends_on "docker" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
@@ -38,9 +43,9 @@ class Dagger < Formula
   test do
     ENV["DOCKER_HOST"] = "unix://#{testpath}/invalid.sock"
 
-    assert_match "dagger v#{version}", shell_output("#{bin}/dagger version")
+    assert_match version.to_s, shell_output("#{bin}/dagger version")
 
     output = shell_output("#{bin}/dagger query brewtest 2>&1", 1)
-    assert_match "failed to connect to the docker API", output
+    assert_match "Dagger could not start the local engine using docker", output
   end
 end

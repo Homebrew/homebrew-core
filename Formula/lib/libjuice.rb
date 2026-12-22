@@ -1,21 +1,22 @@
 class Libjuice < Formula
   desc "UDP Interactive Connectivity Establishment (ICE) library"
   homepage "https://github.com/paullouisageneau/libjuice"
-  url "https://github.com/paullouisageneau/libjuice/archive/refs/tags/v1.7.3.tar.gz"
-  sha256 "86e075ca4732882746b6d5733ff1b6090f942e5750df58630b191b5f00f30010"
+  url "https://github.com/paullouisageneau/libjuice/archive/refs/tags/v1.7.6.tar.gz"
+  sha256 "eeff67ebd5c163e219d93dc1957ec0c60bf9d9e3df5fcf4e7560fdd71d4db062"
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9b280cf11c72a8ce83c81a533ae779c6cb695b680c50d5ffc3e9161bf3a44980"
-    sha256 cellar: :any, arm64_sequoia: "40a5b2578b1edfdae54968907408884612bfbaeeb4cde04158a66baf2fa42064"
-    sha256 cellar: :any, arm64_sonoma:  "aacc7afc57205c401eb2299c1bc90af9d8fca31277cc59f9b9a42a07efb05ae4"
-    sha256 cellar: :any, sonoma:        "954b4eb41b90d6138b0e0a3bb4956165397e87a8e688735c85bc1ddc32efdaf7"
-    sha256 cellar: :any, arm64_linux:   "adbea2a9be0c30c1cbf88fb8fd5dca22f49eaa31c6fd2c929b088c61c1a2dd30"
-    sha256 cellar: :any, x86_64_linux:  "a20cd988fa3b04410e7907c4e437dfbdc851bc4cc46e4c7d8a0c4ba446ee8471"
+    manifest_sha256 "d11f14c00f9c7592b8bd2457c56ca3d4c7aeef863bf4cd24356fd431843e1a97"
+    sha256 cellar: :any, arm64_golden_gate: "e47e5dab628f0d54965ebfd36cba37d0c801e5bd06641ca0cdca46be66170410"
+    sha256 cellar: :any, arm64_tahoe:       "f100210f6f2731daaf987cd70218cd3f9fa25588cd503df4b3e7f27f264890ab"
+    sha256 cellar: :any, arm64_sequoia:     "37ecdab16d2eda045c6e8b06ac3ddc257dd1491ed39eb029291cb0ddbaf20c81"
+    sha256 cellar: :any, arm64_linux:       "910a9fc310b2b3d85b1b948ede42af1d125a79c8c9e800d329a2559796846ffe"
+    sha256 cellar: :any, x86_64_linux:      "9cb92d9374c87df863b859dc4ff5f674c8fe68c78f5aba50257954ecb9e5f932"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
   def install
     system "cmake", "-S", ".", "-B", "build", "-DNO_TESTS=1", *std_cmake_args
     system "cmake", "--build", "build"
@@ -25,10 +26,12 @@ class Libjuice < Formula
   test do
     (testpath/"test.c").write <<~C
       #include <stdio.h>
+      #include <string.h>
       #include "juice/juice.h"
 
       int main() {
           juice_config_t config;
+          memset(&config, 0, sizeof(config));
 
           config.stun_server_host = "stun.l.google.com";
           config.stun_server_port = 19302;
@@ -41,6 +44,8 @@ class Libjuice < Formula
           config.cb_recv = NULL;
 
           juice_agent_t *agent = juice_create(&config);
+          if (agent == NULL)
+              return 1;
           printf("Successfully created a juice agent\\n");
 
           juice_destroy(agent);

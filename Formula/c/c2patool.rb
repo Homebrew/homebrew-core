@@ -1,31 +1,38 @@
 class C2patool < Formula
   desc "CLI for working with C2PA manifests and media assets"
   homepage "https://contentauthenticity.org"
-  url "https://github.com/contentauth/c2pa-rs/archive/refs/tags/c2patool-v0.27.20.tar.gz"
-  sha256 "5e05255ad8625467cf2cacc8b155938a7b40b596eb50326773d925864566d418"
+  url "https://github.com/contentauth/c2patool/archive/refs/tags/v0.29.1.tar.gz"
+  sha256 "8e84ba35f3c51bc76afcdaab136b5c5bddea08fc950cd1d0eb7af8e05e0dfc41"
   license any_of: ["Apache-2.0", "MIT"]
-  head "https://github.com/contentauth/c2pa-rs.git", branch: "main"
+  head "https://github.com/contentauth/c2patool.git", branch: "main"
 
   livecheck do
     url :stable
-    regex(/^c2patool[._-]v?(\d+(?:\.\d+)+)$/i)
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "59290e82dbad6d0ec023c537b99d19c3e4f98a5cd0aeb1e89eeb5e36dc1094c6"
-    sha256 cellar: :any, arm64_sequoia: "890e14b29d6f79beeffc709db7caa699419ac4785d88656775d187a749421496"
-    sha256 cellar: :any, arm64_sonoma:  "a2c67605051a3e073d2fae2e38733c7a432565e2f15295b701c9ca84f43c5b27"
-    sha256 cellar: :any, arm64_linux:   "a2dbc6479a0a35cbeb4cdccc1f3722fb830d49adc4c5cf0e4446032a36adc588"
-    sha256 cellar: :any, x86_64_linux:  "ec9c444fc58394f302431c6447d151354df0b6f27da5651b19ba5aee61e6af22"
+    manifest_sha256 "8727ee96a1e074497ee9580e8205765e217fc873f1ed02ac1d6c91dbca96e3ad"
+    sha256 cellar: :any, arm64_golden_gate: "77e32b5a740b0e3d1c96539ed85c566729f72e649496029c8718cfab1a1a42c5"
+    sha256 cellar: :any, arm64_tahoe:       "cb1c0a0737386513a0b897939940d04859211d4a9f2da2effeabd0edd55c33de"
+    sha256 cellar: :any, arm64_sequoia:     "7f5437196eedaf1fadcf95d3c779efebdf7bfa11095885b05dba39426b09ca0e"
+    sha256 cellar: :any, arm64_linux:       "fcb0c7268265f5a7aeb95f1b7a2cb96d31fdf07afff1a175b71f91b44ce469e5"
+    sha256 cellar: :any, x86_64_linux:      "36d3faeb0c2d1c543e31340878bd22691001bb5ed5e13b746fba4077fe94ba11"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
-    system "cargo", "install", *std_cargo_args(path: "cli")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
+    system "cargo", "install", *std_cargo_args
   end
 
   test do

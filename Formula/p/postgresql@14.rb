@@ -1,38 +1,33 @@
 class PostgresqlAT14 < Formula
   desc "Object-relational database system"
   homepage "https://www.postgresql.org/"
-  url "https://ftp.postgresql.org/pub/source/v14.24/postgresql-14.24.tar.bz2"
-  sha256 "a7fa7ed3d558172355f51406097a7bd4f6b473be80f311ef7cda96bf383d8897"
+  url "https://ftp.postgresql.org/pub/source/v14.25/postgresql-14.25.tar.bz2"
+  sha256 "09af980eb3a5d0a8ad7a34b95031b1988bbcd430c87700a62d6234c0ed97ae4c"
   license "PostgreSQL"
 
-  livecheck do
-    url "https://ftp.postgresql.org/pub/source/"
-    regex(%r{href=["']?v?(14(?:\.\d+)+)/?["' >]}i)
-  end
-
   bottle do
-    sha256 arm64_tahoe:   "8e7717ecebd0dc94bf7e109ee9193095bd53c9ba68c54f71f4ebb7479050d30a"
-    sha256 arm64_sequoia: "fa85e17006952656df354cf0b79621425c4cb730b861c6444b1534219da15a9e"
-    sha256 arm64_sonoma:  "f9daa68a9da56602b0a2fc53b29442f54c4c71879e9c1dbe7f92f06dee9a1f10"
-    sha256 sonoma:        "f7afb4270306ca7ffa3d22c8b0fe793e5482e8ef22e7dfc8d59a5f916566fbbc"
-    sha256 arm64_linux:   "899706aeff56d11431b2b6d87272f45378c1745647814dee3f4af4e9c7a69e98"
-    sha256 x86_64_linux:  "069f271a6ea2b2705e770ffaf8c695e6a85f8f9a3ea754318f99f2de7306afb7"
+    manifest_sha256 "94bfad1f7c8e3454764ee8a8d5b98724f7732b8192f54a926d39163c76bca7ef"
+    sha256 arm64_golden_gate: "cf94f2f017c73452d344292999128c43999d2f5bb2fd0fe6d08a9730fa7ddf4d"
+    sha256 arm64_tahoe:       "f7f90fe2dbed89be87146f68256044ac35e2baffc10eed12322d5e6f971d537a"
+    sha256 arm64_sequoia:     "712ac08614d28e980d7869afc39475958c9f434143212520b77594b8c51aff7b"
+    sha256 arm64_linux:       "d88a122cc49cc38bb50f7d1d3ccc39752c92d9f60982266e875f70b786f5a10b"
+    sha256 x86_64_linux:      "22ed6d4e38be470b69026d7a7b168b462ded51b601dd2fc542c35dee3b2850c4"
   end
 
   # deprecating one year before the last release,
   # see: https://www.postgresql.org/support/versioning/
   deprecate! date: "2025-11-12", because: :unsupported
-  disable! date: "2026-11-12", because: :unsupported
+  disable! date: "2026-11-30", because: :unsupported
 
   depends_on "pkgconf" => :build
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
 
   # GSSAPI provided by Kerberos.framework crashes when forked.
   # See https://github.com/Homebrew/homebrew-core/issues/47494.
   depends_on "krb5"
 
   depends_on "lz4"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "readline"
 
   uses_from_macos "libxml2"
@@ -46,10 +41,13 @@ class PostgresqlAT14 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
-    ENV.prepend "LDFLAGS", "-L#{formula_opt_lib("openssl@3")} -L#{formula_opt_lib("readline")}"
-    ENV.prepend "CPPFLAGS", "-I#{formula_opt_include("openssl@3")} -I#{formula_opt_include("readline")}"
+    openssl = dep("openssl")
+    ENV.prepend "LDFLAGS", "-L#{openssl.opt_lib} -L#{formula_opt_lib("readline")}"
+    ENV.prepend "CPPFLAGS", "-I#{openssl.opt_include} -I#{formula_opt_include("readline")}"
 
     args = %W[
       --disable-debug

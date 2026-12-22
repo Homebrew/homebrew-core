@@ -1,19 +1,22 @@
 class SnykCli < Formula
   desc "Scans and monitors projects for security vulnerabilities"
   homepage "https://snyk.io"
-  url "https://registry.npmjs.org/snyk/-/snyk-1.1307.0.tgz"
-  sha256 "590cf413e521f497b4dfa83654b88aaa5e43001ebfdd0df315620b0a5c682217"
+  url "https://registry.npmjs.org/snyk/-/snyk-1.1310.0.tgz"
+  sha256 "03704ce8eab401df2229d1ebcf2c0aa60c9f6af48e3a0c1df1ac1bf253dd50b4"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9dd8ca877822d889317f0a2883d348641bd20c58c54370ef3fccc48b69323a24"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9dd8ca877822d889317f0a2883d348641bd20c58c54370ef3fccc48b69323a24"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9dd8ca877822d889317f0a2883d348641bd20c58c54370ef3fccc48b69323a24"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8e3d1f48ce32d331863924cb9719b1c58fc046f0d328c68a8a38d957acce9789"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ffedc8b6f8729f256b01c419bc28b2380df7f8e9af1ad7018c1a5c19e4334d0e"
+    manifest_sha256 "ddd07af1817a02be0fe0230a4950a5dca141e1efed7d7451adcf6e1024ac042d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fdf8cd8bc4130e2dc500d67d9dbaedaf90009ee8eeaff7a75303beb14bc193bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fdf8cd8bc4130e2dc500d67d9dbaedaf90009ee8eeaff7a75303beb14bc193bc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fdf8cd8bc4130e2dc500d67d9dbaedaf90009ee8eeaff7a75303beb14bc193bc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d7b47ff947789a9595b81a10f621731e5820dcf220243670bba01c973d538aa2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "17434a81ee30c5c606ed12a620c89f353059c39bdcef41b43e525ca9dee93cd5"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     # Highly dependents on npm scripts to install wrapper bin files

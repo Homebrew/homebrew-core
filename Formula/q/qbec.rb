@@ -7,15 +7,23 @@ class Qbec < Formula
   head "https://github.com/splunk/qbec.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2554f9d1fa931882ae49e29490af56a0ef52a24305e426fa22f9f1f7f9b977dd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8386e40f10a43c4f5f253d341885c478a31e0e82f3f6ea8a613d4ffef4bf1a16"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3fd55f967bb4caa262f59cefa4095600bcadb09fea37900441d8b46b8498f3bc"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4c677a22dec7a23c9bb11a11a96caeb71f69e1fab58d245699ec573a85d44b4a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a56a2a25828cc22b26ce709d4e70ad00c96789226b62296fb5a1dd4aa5bea55b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9c0daa82ca05c7a2d95efdd69e54c3faf5aed54a0345269ad4a35abab3a18084"
+    manifest_sha256 "12b51cc3133f33768764a566589beb2bc87860f511b390e921c0faacb4b6db5f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9d475e1ac3d1c8bf9fa7019ceaf3aee5f2b48c10a1a2cddaf73ff0d8e7e5f48"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2554f9d1fa931882ae49e29490af56a0ef52a24305e426fa22f9f1f7f9b977dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8386e40f10a43c4f5f253d341885c478a31e0e82f3f6ea8a613d4ffef4bf1a16"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "3fd55f967bb4caa262f59cefa4095600bcadb09fea37900441d8b46b8498f3bc"
+    sha256 cellar: :any_skip_relocation, sonoma:            "4c677a22dec7a23c9bb11a11a96caeb71f69e1fab58d245699ec573a85d44b4a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a56a2a25828cc22b26ce709d4e70ad00c96789226b62296fb5a1dd4aa5bea55b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9c0daa82ca05c7a2d95efdd69e54c3faf5aed54a0345269ad4a35abab3a18084"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

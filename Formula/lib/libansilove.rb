@@ -1,23 +1,24 @@
 class Libansilove < Formula
   desc "Library for converting ANSI, ASCII, and other formats to PNG"
   homepage "https://www.ansilove.org"
-  url "https://github.com/ansilove/libansilove/releases/download/1.4.2/libansilove-1.4.2.tar.gz"
-  sha256 "8bd4d0775ff558aacfebd7e7e284baa96d781183bf767283bf8410f44a2e2434"
+  url "https://github.com/ansilove/libansilove/releases/download/1.4.7/libansilove-1.4.7.tar.gz"
+  sha256 "fa157859d394e0cddbd6199faa0bf477786c6ccbff1d4cb4d112ad0c23ff54d2"
   license "BSD-2-Clause"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "fc81ba49030d1ff262da56b77367d10a98ef1f677415349a0c81c80c052b2750"
-    sha256 cellar: :any,                 arm64_sequoia: "dfb18e4ee2a90aede28ee22f8b97de7eb9fa957b0619658788b4e562ba01391e"
-    sha256 cellar: :any,                 arm64_sonoma:  "a1cafdd2cb1445925addb324d92288e4f238905416d384571d9769641fc34034"
-    sha256 cellar: :any,                 arm64_ventura: "6dec1d8b0d8b0a0ad22327e1d0674bbc557c48999c2f92c6126636f7247475f4"
-    sha256 cellar: :any,                 sonoma:        "6e9222974a1c639e44e28db4d3c0e128a95dd0cf4fd7f85254ab649062ead51b"
-    sha256 cellar: :any,                 ventura:       "30ee13455efb6991e98ce76c3446a2010bf8ef20bb5c4dda3a6cc04100d865bf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "175358f696c2f5286e866f812b7890f15e30555fe5c12bd7eadeb4a8e050db35"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "464592e648d31ec4ade3ee710dde95d5059bec8c3fe47bb9881a05cf3b87d449"
+    manifest_sha256 "62a564d0acde7426fd27b09618e23f7c0912baa3041e26b04cb0e71da19ae180"
+    sha256 cellar: :any, arm64_golden_gate: "5b0fa8b80a099abb0c7e1fa680dd919e71ba6b75da045ab382f467ab2d90692c"
+    sha256 cellar: :any, arm64_tahoe:       "be696d858088181525addf4f616271f40194ef24a092997bf354a752370e26bb"
+    sha256 cellar: :any, arm64_sequoia:     "33a951f8739a1956bea8f154617322176db2d07d98a2f66c0bcc6641fa4c6d3c"
+    sha256 cellar: :any, arm64_linux:       "a119d2387e10a9a156d94cc08b7d5244d2318db45eb2f785d264e96199495988"
+    sha256 cellar: :any, x86_64_linux:      "c0b0f8aac4af2010b03a792956d3f7b50291f6f69e1dc5d7c682878dc8aa2b25"
   end
 
   depends_on "cmake" => :build
   depends_on "gd"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

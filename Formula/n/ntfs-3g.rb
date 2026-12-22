@@ -1,34 +1,33 @@
 class Ntfs3g < Formula
   desc "Read-write NTFS driver for FUSE"
   homepage "https://www.tuxera.com/community/open-source-ntfs-3g/"
-  url "https://tuxera.com/opensource/ntfs-3g_ntfsprogs-2026.7.7.tgz"
-  sha256 "d67b769025d32860549d35c2147e45024d172f81c540d750390ce3602c059dab"
+  # tuxera.com returns 403 to CI runners, so use the GitHub tag tarball instead
+  url "https://github.com/tuxera/ntfs-3g/archive/refs/tags/2026.12.17.tar.gz"
+  sha256 "ef5265214fb71bcd3afebc03f6b2da613431d15c6500c3135a2dcf45591e026a"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
-  compatibility_version 1
+  compatibility_version 4
+  head "https://github.com/tuxera/ntfs-3g.git", branch: "edge"
 
-  # GitHub release descriptions contain a link to the `stable` tarball.
   livecheck do
-    url :head
+    url :stable
     strategy :github_latest
   end
 
   bottle do
-    sha256 cellar: :any, arm64_linux:  "2250e32fd80e8f93821608aac9c319a5ef4acf4120baa540778a7c16e7719d7a"
-    sha256 cellar: :any, x86_64_linux: "6697249707794af972c247fa4352a7d996ef9c0be1da11a6a2d8d5e8950e57d0"
+    manifest_sha256 "c3660eec5e7097cceb297e944e384b8fef16c92db375d175d87663e1f94bd48e"
+    sha256 cellar: :any, arm64_linux:  "45dc33e3fc2525585665e831b04e85a9c95953c5a3499cdb3a371be17995b212"
+    sha256 cellar: :any, x86_64_linux: "60838b7be80a408d7701328696fb7210bfcca336082b1bd367bcda4538a3593c"
   end
 
-  head do
-    url "https://github.com/tuxera/ntfs-3g.git", branch: "edge"
-
-    depends_on "autoconf" => :build
-    depends_on "automake" => :build
-    depends_on "libgcrypt" => :build
-    depends_on "libtool" => :build
-  end
-
+  depends_on "autoconf" => :build
+  depends_on "automake" => :build
+  depends_on "libgcrypt" => :build
+  depends_on "libtool" => :build
   depends_on "pkgconf" => :build
   depends_on "coreutils" => :test
   depends_on :linux # on macOS, requires closed-source macFUSE
+
+  deny_network_access!
 
   def install
     # Using upstream-maintained libfuse-lite similar to Debian and Fedora
@@ -41,7 +40,7 @@ class Ntfs3g < Formula
       --disable-ldconfig
     ]
 
-    system "./autogen.sh" if build.head?
+    system "./autogen.sh"
     # Workaround for hardcoded /sbin
     inreplace Dir["{ntfsprogs,src}/Makefile.in"], "$(DESTDIR)/sbin/", "$(DESTDIR)#{sbin}/"
     system "./configure", *args, *std_configure_args
@@ -87,7 +86,7 @@ class Ntfs3g < Formula
   test do
     # create a small raw image, format and check it
     ntfs_raw = testpath/"ntfs.raw"
-    system Formula["coreutils"].libexec/"gnubin/truncate", "--size=10M", ntfs_raw
+    system formula_opt_libexec("coreutils")/"gnubin/truncate", "--size=10M", ntfs_raw
     ntfs_label_input = "Homebrew"
     system sbin/"mkntfs", "--force", "--fast", "--label", ntfs_label_input, ntfs_raw
     system bin/"ntfsfix", "--no-action", ntfs_raw

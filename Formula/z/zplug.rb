@@ -4,10 +4,11 @@ class Zplug < Formula
   url "https://github.com/zplug/zplug/archive/refs/tags/2.4.2.tar.gz"
   sha256 "82a51e8c388844acbfb64196623bede07eee2384f1fc30966eac880373aa9030"
   license "MIT"
-  head "https://github.com/zplug/zplug.git", branch: "master"
+  head "https://github.com/zplug/zplug.git", branch: "main"
 
   bottle do
     rebuild 1
+    manifest_sha256 "7be6148c28bbf0930b109e5288e7e73876f31965416d5f8346a71d5b1cd5aa93"
     sha256 cellar: :any_skip_relocation, all: "c99ea3312515bf7de844cbe43af641afebe319549ff5c8c719ccebff79810999"
   end
 

@@ -1,21 +1,28 @@
 class Zizmor < Formula
   desc "Find security issues in GitHub Actions setups"
   homepage "https://docs.zizmor.sh/"
-  url "https://github.com/zizmorcore/zizmor/archive/refs/tags/v1.30.0.tar.gz"
-  sha256 "7398a8a4895a7051d6654e1ee7aa6d680a69da5174aba69bf45b73d767329166"
+  url "https://github.com/zizmorcore/zizmor/archive/refs/tags/v1.33.1.tar.gz"
+  sha256 "a31b5fe6252d58fac123731de4690bad14740ef61fc98689c4e9c91ce87b5a2c"
   license "MIT"
   head "https://github.com/zizmorcore/zizmor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d55127e1281dde2253a562174f1ff30e131f8623f1c6a75c3f08a8d3612ca4dc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "90e7bb0e35a9e4585bcf5f6be54900d18c65b605b24b965a623a9632598c7dd2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a2fcf3f9ed3d11d225ffbf727ba7c3ee3ac15d63d9d7117a4a3b889681c7b032"
-    sha256 cellar: :any,                 arm64_linux:   "517d0b2ff28b7515f7ea35d4ebbbe1ea43b55c9d3032367597433ad7436d7226"
-    sha256 cellar: :any,                 x86_64_linux:  "4b631a24adb547c03334022cbf0db3d49a939e5e3da17cf9c21cf61a8faae3ea"
+    manifest_sha256 "f1a72380f2b387d16204dd0e3740565fc763cc9a09f2085436f6abfae4a12040"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db9cb37b917bf0a4fed5852e7b7464fe63c52c67373fd489a9644eddb276dd00"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83d66f8050f7ab8e72c482cb3bccacc152c931a6d93af71cfaa1d7695eac15e5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f3135d526c7d556972674bb5ea8985dacb90511768c6a3142e4cf0263a4c961b"
+    sha256 cellar: :any,                 arm64_linux:       "7069e03547c9456224751fb6a5d127cb4bf995399ac9679e47279bdd6588777d"
+    sha256 cellar: :any,                 x86_64_linux:      "19b5fe138d5359603d2f0d210fd8848ddf497043fb0098f60aa09a621323f8e7"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/zizmor")

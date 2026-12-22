@@ -14,6 +14,7 @@ class Luarocks < Formula
   end
 
   bottle do
+    manifest_sha256 "9549448563d8c385871d77962c89227928d55750755c0f8cd7879743f3c34311"
     sha256 cellar: :any_skip_relocation, all: "abbbde9415cb2d4597c28d88f0f1f3a391be714f6f8e546ba5f01259c11ae040"
   end
 
@@ -21,6 +22,8 @@ class Luarocks < Formula
   depends_on "lua"
 
   uses_from_macos "unzip"
+
+  allow_network_access! :test
 
   def install
     # Fix the lua config file missing issue for luarocks-admin build

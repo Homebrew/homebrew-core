@@ -1,8 +1,8 @@
 class FxAgent < Formula
   desc "Tiny, open, embeddable, native coding agent"
   homepage "https://fx.sh"
-  url "https://github.com/vercel-labs/fx/archive/refs/tags/v0.0.7.tar.gz"
-  sha256 "bcbf3850b8e3ebcc1e8728104eec76242dd43399fe0c08b625887b2a6673427f"
+  url "https://github.com/vercel-labs/fx/archive/refs/tags/v0.0.21.tar.gz"
+  sha256 "3baa242483d0d72d254450dd7f6ca2be00e7007d54fc5e6102c417763f714344"
   license "Apache-2.0"
   head "https://github.com/vercel-labs/fx.git", branch: "main"
 
@@ -12,11 +12,12 @@ class FxAgent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "acf3e43674bfaf1c845dc92353be2d0a19f5f8cf569eb297eedb42f0611576d5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f9151377e505f6f81fe2eb58399f59ebe855f6164ef02602c03a001371655b15"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "30564afb6ec67ab25c067d8c74c14d0864ab56d5cabd9a1a49f0805a77c0848f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f595820f1a3b288a21f293bc817216601c0fa9d2d83f976cc482d1a84f2682aa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "02c9db4c424939dbedf52e639c17cc86bede24c354288a5d4add2d9f3c297d13"
+    manifest_sha256 "0b7158f12547d349b965e509d19af8d15f4a7e228189f2d8a570483607e5c016"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a35aa7574382ae159a49d9b0cf0fff7cfd3a5ef68964505636b5b724b825ad6b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42bf9a93b3a733f3240def19d9e58fedcac8d5ae6882682d86b97ad82be5f4c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "18c303a9bb43e7a4c75da30399e55c32438434451069bca76d9d055114e7df94"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "151938fbf34b42c935422fe2e32c912cb57a3aedff19ef5004851b8085bce22d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cbc7d3dff66702cdb3720d5712a89571f7971c9f80dc94136d5989dd4a115e66"
   end
 
   depends_on "zig" => :build

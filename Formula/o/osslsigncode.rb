@@ -1,21 +1,26 @@
 class Osslsigncode < Formula
   desc "OpenSSL based Authenticode signing for PE/MSI/Java CAB files"
   homepage "https://github.com/mtrojnar/osslsigncode"
-  url "https://github.com/mtrojnar/osslsigncode/archive/refs/tags/2.14.tar.gz"
-  sha256 "0f033fd6069387d2e489fbd2187e62f624764eb8c2758ee94e3e793e5150b5c5"
+  url "https://github.com/mtrojnar/osslsigncode/archive/refs/tags/2.16.tar.gz"
+  sha256 "c8fce7cdb0f1643d98a6689cb3106fda8265f17014fd7912856c9473f9b141a7"
   license "GPL-3.0-or-later"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1e8c161cd879c9d87f0a9218a028b44f7bf00c5e8a603363397a09a08c201827"
-    sha256 cellar: :any, arm64_sequoia: "6950449c833a004f504efd4fcabf8b3d40457518d4b6054fa944c08ef010a218"
-    sha256 cellar: :any, arm64_sonoma:  "7adf7b711352a655d0cc88b9ab0947b687f9b5adc54dcf51fbf62c32814411a6"
-    sha256 cellar: :any, sonoma:        "027a4f1cf8bc305f6b540386911467314840d6ebcaba2c45024166776d04afa6"
-    sha256 cellar: :any, arm64_linux:   "9a627497cce7d5436637905ccaa3c5f40b853215051b19147d395f65209cc34f"
-    sha256 cellar: :any, x86_64_linux:  "4308aea9f197735e4bcfbe1d60e085b3de392b0fc9a906ea3ee36d753c550c58"
+    manifest_sha256 "dbfbcc44e5d7f699ac98bd2a99a30bf77ffbb06cf4df947d4bb5a3709e74606a"
+    sha256 cellar: :any, arm64_golden_gate: "2d9d1bcd279a494195c38dce1c3c2585cb8239f5da38a49cb2aa2fc35569e788"
+    sha256 cellar: :any, arm64_tahoe:       "91c6620c876665a0b56a703181e8abf1bd71dc882eae6a03bb893162b34b78df"
+    sha256 cellar: :any, arm64_sequoia:     "4f2440ddd206b5965ac9966a005049ea7fc26b720b8db344bd2a22fd892d77f8"
+    sha256 cellar: :any, arm64_linux:       "f1054b19cc4adaad8a2810c782709440bba87065fee999466266bd4e357b2689"
+    sha256 cellar: :any, x86_64_linux:      "afedd659d3f917faa012a5e4cab22cd732d3cbff29cc20921c8bd4a7beb62f3e"
   end
 
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "curl"
   uses_from_macos "python"
@@ -26,6 +31,8 @@ class Osslsigncode < Formula
 
   # Fix permission issue when installing bash completionn
   patch :DATA
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

@@ -13,15 +13,24 @@ class Uavs3d < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5981193421a0dc1a92b007040f29ecd6ea88f6bec231425efa025ac4c9b5bbe6"
-    sha256 cellar: :any, arm64_sequoia: "6bc8a367ecfc45dfdd775fdcc37bc548f48b513d6b238b4b35e40dfffb75669c"
-    sha256 cellar: :any, arm64_sonoma:  "06c9e8ed83571ae4b0da50ee7853a45c20794e5a410fe2b0aa507c30c2dee935"
-    sha256 cellar: :any, sonoma:        "58991fea395137141ef82f41434d1cd756da6ce86b2f8a4a93ba8cf7e0d3e0bc"
-    sha256 cellar: :any, arm64_linux:   "c3fb940a2341710257bcd352d25059c77db447be37ae53c3d8bee8c64e4e71a0"
-    sha256 cellar: :any, x86_64_linux:  "41817fe12f2803d550233a5950c1df6dc9813dbf93ff5c7561b955c2a7ff1383"
+    manifest_sha256 "1ce6340e6b21c8f042e1f8e06a81acc26075687e104dfdd530bc8ab4a93baa5e"
+    sha256 cellar: :any, arm64_golden_gate: "eda7fa1489cc168c2389312629f3b26c5676a14e0ecd8fdc4f5a705f5417960e"
+    sha256 cellar: :any, arm64_tahoe:       "5981193421a0dc1a92b007040f29ecd6ea88f6bec231425efa025ac4c9b5bbe6"
+    sha256 cellar: :any, arm64_sequoia:     "6bc8a367ecfc45dfdd775fdcc37bc548f48b513d6b238b4b35e40dfffb75669c"
+    sha256 cellar: :any, arm64_sonoma:      "06c9e8ed83571ae4b0da50ee7853a45c20794e5a410fe2b0aa507c30c2dee935"
+    sha256 cellar: :any, sonoma:            "58991fea395137141ef82f41434d1cd756da6ce86b2f8a4a93ba8cf7e0d3e0bc"
+    sha256 cellar: :any, arm64_linux:       "c3fb940a2341710257bcd352d25059c77db447be37ae53c3d8bee8c64e4e71a0"
+    sha256 cellar: :any, x86_64_linux:      "41817fe12f2803d550233a5950c1df6dc9813dbf93ff5c7561b955c2a7ff1383"
   end
 
   depends_on "cmake" => :build
+
+  resource "test", :test do
+    url "https://raw.githubusercontent.com/YupItzAfi/homebrew-testfiles/d4630db319b16e838473b141cd9da818d7ecee9a/AVS3/test.avs3"
+    sha256 "cb51f5d7ea8ada807121a1b812c1bbae64e2ffecea384efa3fda2468b519513c"
+  end
+
+  allow_network_access! :test
 
   def install
     # CMAKE_INSTALL_RPATH doesn't seem to work here. https://github.com/uavs3/uavs3d/issues/42
@@ -41,11 +50,6 @@ class Uavs3d < Formula
   end
 
   test do
-    resource "test" do
-      url "https://raw.githubusercontent.com/YupItzAfi/homebrew-testfiles/d4630db319b16e838473b141cd9da818d7ecee9a/AVS3/test.avs3"
-      sha256 "cb51f5d7ea8ada807121a1b812c1bbae64e2ffecea384efa3fda2468b519513c"
-    end
-
     testpath.install resource("test")
     system bin/"uavs3dec", "-i", "test.avs3", "-o", "output.yuv"
   end

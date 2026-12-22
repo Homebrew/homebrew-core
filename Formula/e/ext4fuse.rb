@@ -8,6 +8,7 @@ class Ext4fuse < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "c9a71492bb18b75dbc5e4008c1b7ad8210c16e9224f0fd8a53e4ae2627f1c06f"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "6c27df650bdd49ec2018751fae33ac6829329986f726c8c991dac341bad5e092"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "0f92633dbef2c93356457d0c0a45b16b5376ca739b20f7a3bc6e6f74298f1f7c"
   end
@@ -20,8 +21,18 @@ class Ext4fuse < Formula
   depends_on "libfuse@2"
   depends_on :linux # on macOS, requires closed-source macFUSE
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "ext4fuse"
+  end
+
+  test do
+    # Mounting requires FUSE, so check that the superblock is read and validated before mounting
+    (testpath/"test.img").write "\0" * 4096
+    (testpath/"mnt").mkpath
+    output = shell_output("#{bin}/ext4fuse test.img mnt 2>&1", 1)
+    assert_match "Partition doesn't contain EXT4 filesystem", output
   end
 end

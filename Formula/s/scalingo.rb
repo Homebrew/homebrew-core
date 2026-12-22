@@ -1,20 +1,26 @@
 class Scalingo < Formula
   desc "CLI for working with Scalingo's PaaS"
   homepage "https://doc.scalingo.com/cli"
-  url "https://github.com/Scalingo/cli/archive/refs/tags/1.48.0.tar.gz"
-  sha256 "3b37068b861edb16d8943148975729357c208143b315488ad30c35e0ab0a0dcf"
+  url "https://github.com/Scalingo/cli/archive/refs/tags/1.54.0.tar.gz"
+  sha256 "c5e113edcd273d3c5fd84c8114dff09ad3b4f7b7775cde1d74dec9ef7d30054e"
   license "BSD-4-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dd48bd7c71865f9501266b7d595e9fb89df7422ac6c6fb91e02c8b35301b80a8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dd48bd7c71865f9501266b7d595e9fb89df7422ac6c6fb91e02c8b35301b80a8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "dd48bd7c71865f9501266b7d595e9fb89df7422ac6c6fb91e02c8b35301b80a8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b3d96a4b443427666517605a855d76bd7c9390d161dad06b28c92c4f7e8dea23"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8ebc88b662f89b42a6a34143f4f2d6913bbfa01ae9c1ea50264628893eff8f7a"
-    sha256 cellar: :any,                 x86_64_linux:  "db3581eac102167bdae772c33b98623110b8b873b92cb291f407e4248491313b"
+    manifest_sha256 "65255021ef0eea6886fcc930ed67ffd87a1e4bb89639241b373718f4b1a33990"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "201bbb7a000f4dfda043e7807ede326fba78411942172a57201469aea88f7b54"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "201bbb7a000f4dfda043e7807ede326fba78411942172a57201469aea88f7b54"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "201bbb7a000f4dfda043e7807ede326fba78411942172a57201469aea88f7b54"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5346cbe95d96f3851c60f98f2439cc1149e3dee90eeaf8ced458600c4d70afeb"
+    sha256 cellar: :any,                 x86_64_linux:      "8f5be79f52822610275579ddc631ad1e2aa5893f792e54b83b5c766bc552c241"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "scalingo/main.go"

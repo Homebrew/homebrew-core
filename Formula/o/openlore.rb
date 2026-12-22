@@ -1,37 +1,30 @@
 class Openlore < Formula
   desc "Persistent architectural memory and structural cognition for AI coding agents"
   homepage "https://github.com/clay-good/OpenLore"
-  url "https://registry.npmjs.org/openlore/-/openlore-3.1.0.tgz"
-  sha256 "2c985d9576f3f2d13fe21fe16ae6d0cc7ab2cc5927317f0b08c69c8fb82a90f8"
+  url "https://registry.npmjs.org/openlore/-/openlore-3.11.0.tgz"
+  sha256 "96d1859d497fb1d2502dcd668b64eb0ae605f0677ec2b6e4dbdc99e844a52a32"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c5a085e2357ba2fd650296981282b7768bf34c69bf61cb1e912cd6cc1a1f8d74"
-    sha256 cellar: :any, arm64_sequoia: "fa43f5d0498fce81812b1a78d560489a0bee6711bffcc64f29cc13294d8203a7"
-    sha256 cellar: :any, arm64_sonoma:  "22e7f4650fc4c615865f019f646e6e5289d2feffa33001a75e51fafa189024a7"
-    sha256 cellar: :any, arm64_linux:   "6fbcaf419e301bc892cd26b981ef0632483b55ba84fd38dc8e40b074eade50ca"
-    sha256 cellar: :any, x86_64_linux:  "911723256557c10b6ec40818d42a9fd047fb2b996a32dd38c94dd3110fe9b9b6"
+    manifest_sha256 "6834568b2585cd004c95cc3017202a37369b2fa2f34911b07c1d44ee5593538a"
+    sha256 cellar: :any, arm64_golden_gate: "977004938d4f5bca57fe81b1c6f51ccf68e01b8c3a4de91a9f734415221138f2"
+    sha256 cellar: :any, arm64_tahoe:       "26b4dad2c7cf688bbb846f3b1961540f42745a82556ba9c76b9b1522f3dc8d90"
+    sha256 cellar: :any, arm64_sequoia:     "9efe4f7279f1c19255952349504f0d3b20e6543af19f1e7a7f042bace601b849"
+    sha256 cellar: :any, arm64_linux:       "a0d214cf043dac2ea566135887daad7d6188146d9da5f28f3aea38f6150547f9"
+    sha256 cellar: :any, x86_64_linux:      "9fd9d7ff8b3b509bd899217df94b75072b80ed53f096327989a2be917c967f5a"
   end
 
-  depends_on "c-ares"
-  depends_on "ca-certificates"
-  depends_on "hdrhistogram_c"
   depends_on "node"
-  depends_on "openssl@3"
-
-  uses_from_macos "libffi"
 
   on_macos do
     depends_on arch: :arm64 # missing `onnxruntime` prebuilt binaries
   end
 
-  on_linux do
-    depends_on "python@3.14" => :build # for `node-gyp`
-  end
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args
-    bin.install_symlink Dir["#{libexec}/bin/*"]
+    bin.install_symlink libexec.glob("bin/*")
 
     node_modules = libexec/"lib/node_modules/openlore/node_modules"
     os = OS.kernel_name.downcase
@@ -46,10 +39,10 @@ class Openlore < Formula
                   .each { |gyp| system "npm", "rebuild", gyp.parent.basename.to_s }
     end
 
-    # Keep only the native `onnxruntime-node` binaries
-    node_modules.glob("onnxruntime-node/bin/*/*")
+    # Keep only the native `onnxruntime-node` binaries, which `@lancedb/lancedb` also nests
+    node_modules.glob("**/onnxruntime-node/bin/*/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != os }
-    node_modules.glob("onnxruntime-node/bin/*/*/*")
+    node_modules.glob("**/onnxruntime-node/bin/*/*/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != arch }
 
     deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
@@ -66,7 +59,7 @@ class Openlore < Formula
 
     (testpath/"test.ts").write("function foo() { bar(); } function bar() {}")
     assert_match "Initialization Complete", shell_output("yes | #{bin}/openlore init")
-    assert_match "Ready for generation!", shell_output("#{bin}/openlore analyze")
+    assert_match "Index ready.", shell_output("#{bin}/openlore analyze")
     # call-graph nodes only appear when the native parser loaded
     assert_match "test.ts::foo", (testpath/".openlore/analysis/llm-context.json").read
   end

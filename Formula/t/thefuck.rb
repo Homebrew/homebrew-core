@@ -9,16 +9,16 @@ class Thefuck < Formula
   head "https://github.com/nvbn/thefuck.git", branch: "master"
 
   bottle do
-    rebuild 6
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a8c8342968e5cb7addf06da5c3cb5216f5877d52e90e5a819f2146b999403aad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "34112fed6a5db846c5960cd7d185eb164144366e6ecbfefc1680646bee3e3dee"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "44ab5752da80809b23b1fff941c13a7a6d93f7c10d15e7f891e5a7d114e5fdcc"
-    sha256 cellar: :any_skip_relocation, sonoma:        "059e916f07ed54e66733375ff6ca6c0343dc168f60cf9e0085ebe0e2461bea84"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "520de6b7f2774d67b759b1ce0ac86a2af9cafe1884bd540fd19896e69e5dd2b4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "22117e74d1dda01753469bae6e149044017c175ca03564825a929400a1bc61f5"
+    rebuild 8
+    manifest_sha256 "e4d649d98056ace890be0230308ce3bd25357add448958e85a25b1dc0d08ecb7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a99daa42e074a8a1ce9f9e07bd76a38e0ea6ac4e83f0fed9a2c4481b4cd28279"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70dacb5500f63b699d874e149ab38169c5359648edce7955622485d9928ad202"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1bfd68cb44cdd27fa479ef95923a8236cf5962cb42c706e74bb1db0f9146e7bc"
+    sha256 cellar: :any,                 arm64_linux:       "29e6d4e16eec2914ffc0f165f633bee0bf80329a59db64d790a33e1e6b4c1f01"
+    sha256 cellar: :any,                 x86_64_linux:      "50953f78846faef7ff66de11abbdb1ff7fe54314db1b950434b4152b31168a9f"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "colorama" do
     url "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz"
@@ -26,13 +26,13 @@ class Thefuck < Formula
   end
 
   resource "decorator" do
-    url "https://files.pythonhosted.org/packages/43/fa/6d96a0978d19e17b68d634497769987b16c8f4cd0a7a05048bec693caa6b/decorator-5.2.1.tar.gz"
-    sha256 "65f266143752f734b0a7cc83c46f4618af75b8c5911b00ccb61d0ac9b6da0360"
+    url "https://files.pythonhosted.org/packages/60/8b/32f9823da46cde7df2087faa08cd98d01b908f8dcab982cdba9c84e85355/decorator-5.3.1.tar.gz"
+    sha256 "4cbcdd55a6efadb9dbea26b858f4fb3264567b52d69ca0d25b721b553f60ea82"
   end
 
   resource "psutil" do
-    url "https://files.pythonhosted.org/packages/b3/31/4723d756b59344b643542936e37a31d1d3204bcdc42a7daa8ee9eb06fb50/psutil-7.1.0.tar.gz"
-    sha256 "655708b3c069387c8b77b072fc429a57d0e214221d01c0a772df7dfedcb3bcd2"
+    url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
+    sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
   end
 
   resource "pyte" do
@@ -46,8 +46,8 @@ class Thefuck < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/24/30/6b0809f4510673dc723187aeaf24c7f5459922d01e2f794277a3dfb90345/wcwidth-0.2.14.tar.gz"
-    sha256 "4d478375d31bc5395a3c55c40ccdf3354688364cd61c4f6adacaa9215d0b3605"
+    url "https://files.pythonhosted.org/packages/f0/b4/7830542634bb2d3e62aa3b586a72d5b3b6c91c3168929e7000ef3fed041d/wcwidth-0.9.2.tar.gz"
+    sha256 "ae0ef90b90f6af38b54f1fe6d58662ec33b3cb4b8391958a62416d654231727b"
   end
 
   # Drop distutils for 3.12
@@ -59,7 +59,11 @@ class Thefuck < Formula
   end
 
   # Drop imp for 3.12: https://github.com/nvbn/thefuck/commit/0420442e778dd7bc53bdbdb50278eea2c207dc74
+  # Drop the `setup.py` pip version check using `pkg_resources`, removed in setuptools 82
+  # https://github.com/nvbn/thefuck/pull/1555
   patch :DATA
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
@@ -94,6 +98,29 @@ class Thefuck < Formula
 end
 
 __END__
+diff --git a/setup.py b/setup.py
+--- a/setup.py
++++ b/setup.py
+@@ -1,19 +1,9 @@
+ #!/usr/bin/env python
+ from setuptools import setup, find_packages
+-import pkg_resources
+ import sys
+ import os
+ import fastentrypoints
+ 
+-
+-try:
+-    if int(pkg_resources.get_distribution("pip").version.split('.')[0]) < 6:
+-        print('pip older than 6.0 not supported, please upgrade pip with:\n\n'
+-              '    pip install -U pip')
+-        sys.exit(-1)
+-except pkg_resources.DistributionNotFound:
+-    pass
+-
+ if os.environ.get('CONVERT_README'):
+     import pypandoc
+ 
 diff --git a/thefuck/conf.py b/thefuck/conf.py
 index 27876ef47..611ec84b7 100644
 --- a/thefuck/conf.py

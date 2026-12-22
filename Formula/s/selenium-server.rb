@@ -1,8 +1,8 @@
 class SeleniumServer < Formula
   desc "Browser automation for testing purposes"
   homepage "https://www.selenium.dev/"
-  url "https://github.com/SeleniumHQ/selenium/releases/download/selenium-4.48.0/selenium-server-4.48.0.jar"
-  sha256 "c3119218bcd07b221622ffd57874519891718029358c85a2dccf506e17815cd7"
+  url "https://github.com/SeleniumHQ/selenium/releases/download/selenium-4.55.0/selenium-server-4.55.0.jar"
+  sha256 "ec21238002c2e41d2bdd8f5d04f26b42de2cc7e9ad33b1a29db188155fc45d9a"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,8 @@ class SeleniumServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "0bc38996587d2a98301b7642c2ef59fab7927b98baa53b8a6d345a2fb51db607"
+    manifest_sha256 "d7098785e692408c2bee16c0a64fdbf93fc2fbaf24ace8060efb9699c6c42ef4"
+    sha256 cellar: :any_skip_relocation, all: "41e940cc06db880d52895bb35f737c7fca61f3b803b27aba403bb25b5d492700"
   end
 
   depends_on "openjdk"
@@ -19,6 +20,8 @@ class SeleniumServer < Formula
   on_linux do
     depends_on arch: :x86_64 # org.openqa.selenium.grid.config.ConfigException: No drivers for arm64 Linux
   end
+
+  allow_network_access! :test
 
   def install
     libexec.install "selenium-server-#{version}.jar"

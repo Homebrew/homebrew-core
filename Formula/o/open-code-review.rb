@@ -1,20 +1,27 @@
 class OpenCodeReview < Formula
   desc "AI-powered code review tool with deterministic pipelines and an LLM agent"
-  homepage "https://github.com/alibaba/open-code-review"
-  url "https://github.com/alibaba/open-code-review/archive/refs/tags/v1.11.5.tar.gz"
-  sha256 "c52c33ab088b4e86295fc4dd7b3bc2bba5ec9e78af0a8527a8da2eb8b5e3c2aa"
+  homepage "https://open-codereview.ai"
+  url "https://github.com/alibaba/open-code-review/archive/refs/tags/v1.14.17.tar.gz"
+  sha256 "22935432845658a39e6c85dd93d1f0b8fb38dd9b9af20235fe3f2d1c93653f99"
   license "Apache-2.0"
   head "https://github.com/alibaba/open-code-review.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3e116fd7a392b8fa0f512f552d41d0f959a939ffb9c7681e5d09a7de97eafbd8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3e116fd7a392b8fa0f512f552d41d0f959a939ffb9c7681e5d09a7de97eafbd8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3e116fd7a392b8fa0f512f552d41d0f959a939ffb9c7681e5d09a7de97eafbd8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "32227790cfc10681ee85f4bb7677720b497e2f42ce84b0b949903999e0f2d60f"
-    sha256 cellar: :any,                 x86_64_linux:  "1f2f68fc149cf93fa7b9efe52b014e939ae197744b72a148bb64f0fedba1b5a3"
+    manifest_sha256 "002fb4fd01a4fc804f80648b931ac4073f3fb207370675c6c9b40472ea015b09"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fcdb86575f1afd88969ecbd0be48260d6de65b1faf219f8358af3fe4772812f2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fcdb86575f1afd88969ecbd0be48260d6de65b1faf219f8358af3fe4772812f2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fcdb86575f1afd88969ecbd0be48260d6de65b1faf219f8358af3fe4772812f2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "97325384c1ed0d58d611ffd59c977f532f2ae983e606d0971417dbcd6560494b"
+    sha256 cellar: :any,                 x86_64_linux:      "17174c22d217ea5ecaf837d237c5fa214149457d13c19d8ce5d5dbcc035dc4d8"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.Version=#{version}"

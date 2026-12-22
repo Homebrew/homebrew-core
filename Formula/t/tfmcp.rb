@@ -1,22 +1,28 @@
 class Tfmcp < Formula
   desc "Terraform Model Context Protocol (MCP) Tool"
   homepage "https://github.com/nwiizo/tfmcp"
-  url "https://github.com/nwiizo/tfmcp/archive/refs/tags/v0.2.2.tar.gz"
-  sha256 "93f88ccb7a24650a37b238970b045976ee6e5f8d2c48970c2d4793ffc692ce80"
+  url "https://github.com/nwiizo/tfmcp/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "fced10a94d11bc0e5794497204783b7a2cf438d0d764ad00ddd2ea91d6e62ffc"
   license "MIT"
   head "https://github.com/nwiizo/tfmcp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1e667b05fded7e73cf3c00bb745e841a7b5958d9b4b7f5995df07ca050b99aa8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f2e693fc0e5a20f234134173130a0f9f63252c1a0881a7f688dd59e25498813f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1e9e428d15255272a4d5b584beaef71a5f5f2b22be024c104105f4371bc37da0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c67777c5a67af4ed048b868130d0b00b8f3048cf66ba67c451559f14814b7b62"
-    sha256 cellar: :any,                 arm64_linux:   "503663e4be4a0743d3874fda90ca372eb47728cdaee2dc915d8d7f5e7b991563"
-    sha256 cellar: :any,                 x86_64_linux:  "392a4cb09a5cd4d52ae13218e36e03917322aa8da730a361cdd94b09570fd924"
+    manifest_sha256 "4d0e9b04f88302e52f7d2f40b3663dd07e5d3be84416b2e760216cf8ea96802b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40e9872ef26b293daddbc0858333a0d2167df26898378a7ed15aacb26569c8a6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "baa8a72023a029822df4b12ecfdc470a87dd01166ddaa989ad0697e5ba9d0300"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1ce527e26ad4046d7c471e7ed1489d602f52469b5c9d2ac95b71a3345f793c8"
+    sha256 cellar: :any,                 arm64_linux:       "6d2bb34682be8f8fffd8e38734a04e00f36711c89104f0124f180e9cea9d7ee6"
+    sha256 cellar: :any,                 x86_64_linux:      "9922da857e06d0a03b4d9202c6509f20b830fa7be32d8e4241477c99808bb61d"
   end
 
   depends_on "rust" => :build
   depends_on "opentofu" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

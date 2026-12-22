@@ -1,9 +1,10 @@
 class Pod2man < Formula
   desc "Perl documentation generator"
   homepage "https://www.eyrie.org/~eagle/software/podlators/"
-  url "https://archives.eyrie.org/software/perl/podlators-v6.1.0.tar.xz"
-  sha256 "6eb43a0fc8381969d5910f8c46ea11e8867e0862ff3c8a1ccda109894cb7de34"
+  url "https://archives.eyrie.org/software/perl/podlators-v6.1.1.tar.xz"
+  sha256 "a28027ac17848912ab2b14544fd457e28269e7b3f8423d72526556f9779b1807"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
+  compatibility_version 1
 
   livecheck do
     url "https://archives.eyrie.org/software/perl/"
@@ -11,20 +12,23 @@ class Pod2man < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "72f1352cd5fdf744fe9ceea9b3e5bc54bf57bc21f38675b563a23c6756b5dab4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "72f1352cd5fdf744fe9ceea9b3e5bc54bf57bc21f38675b563a23c6756b5dab4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "72f1352cd5fdf744fe9ceea9b3e5bc54bf57bc21f38675b563a23c6756b5dab4"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5c4d114fd203bdb437dafd54d3c9582d020ace5f9351b08076da0582ac922e28"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "106e94c77fc46f089b21b704f5bc173c583a2b18bece4997fb58a897b2e19d01"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "839cea97df94dfacac278c9bd5a99986c0aa99d119f018395b28bda572b066c1"
+    manifest_sha256 "47c1499c94b4123462a97b3a31376c37f76e555d9f7b35fe084f9ebb5682dda1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d208af3aedeb2139a4f1580f4115266e27849058c5aff53be2af97a98a8863c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3d208af3aedeb2139a4f1580f4115266e27849058c5aff53be2af97a98a8863c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d208af3aedeb2139a4f1580f4115266e27849058c5aff53be2af97a98a8863c"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "3d208af3aedeb2139a4f1580f4115266e27849058c5aff53be2af97a98a8863c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "10f3eae739afacfc36189ddf27a9c44b68f7debffe082588169796060cc762c7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6e10d72fb170c0c3863547e2d62c549b48a5cc4fedafb5ff97a2fac7b246f923"
   end
 
   keg_only "it conflicts with the pod2man that ships with Perl"
 
   resource "Pod::Simple" do
-    url "https://cpan.metacpan.org/authors/id/K/KH/KHW/Pod-Simple-3.45.tar.gz"
-    sha256 "8483bb95cd3e4307d66def092a3779f843af772482bfdc024e3e00d0c4db0cfa"
+    url "https://cpan.metacpan.org/authors/id/K/KH/KHW/Pod-Simple-3.48.tar.gz"
+    sha256 "3297cf3c078de9d8297942423ec6ab59e85e30dfb38b782242699e386727c63a"
   end
+
+  deny_network_access!
 
   def install
     resource("Pod::Simple").stage do

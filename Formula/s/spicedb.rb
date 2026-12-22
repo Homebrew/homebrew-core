@@ -1,21 +1,27 @@
 class Spicedb < Formula
   desc "Open Source, Google Zanzibar-inspired database"
   homepage "https://authzed.com/docs/spicedb/getting-started/discovering-spicedb"
-  url "https://github.com/authzed/spicedb/archive/refs/tags/v1.56.1.tar.gz"
-  sha256 "23b1af438a187e232333591684a0da26dd4b687d07f8a1777c5e22d9567d4712"
+  url "https://github.com/authzed/spicedb/archive/refs/tags/v1.58.0.tar.gz"
+  sha256 "587301c4d30b0c2892307b14b22a7465481864188e87f02a95d9728f4f4712a3"
   license "Apache-2.0"
   head "https://github.com/authzed/spicedb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3a785a39e00e8a09cd69d697497d84b083907a3bd1192bb8868a616944c12a66"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f1d7c609a292208370cab753a4735dfc6af062c06fd1b8875e4a2fe2532b577b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "14c137be894abeb9ed94e703db7976fdc0e86ab4782e29b4f62b127314c8f4d6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8f3862ae378dd82f7aadc88cf7e3bbc44f136fc511433d8ca06c40317af2ffa3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d7fb0e97e5baec5a6688559574300f15b3090e2323a28234ae9cdfb68276577b"
-    sha256 cellar: :any,                 x86_64_linux:  "d9396e4dc0a9a20b9004645f7d0b503320502dd50ceb6dbb3d2755b3c00796b4"
+    manifest_sha256 "0d1436a8e49bc148d57cf235ae0ece6d2bef23cc2e3fa37dd12630912d49ad30"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40e290cb0f7637ff4ee3d1a5e69ad960cb66bcea543842550675634c60ba40b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1df5df69ce2493eace7abff8befa1901e16bf24445e773ed8f235ed321af9bbc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2e981c4c62804bd6a96e4be169dad3eb8bc15ab7ef4950f4ab4fe2bd66c5864d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "47c69913b61042d759c16c97b24220b5f6b981e583d27021f54e9de41295a6ea"
+    sha256 cellar: :any,                 x86_64_linux:      "f19636ce92e845dc6cb8c81884a5b1bc057481fec1a19d459bdbd3113ccd11d0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/jzelinskie/cobrautil/v2.Version=#{version}"

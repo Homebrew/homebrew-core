@@ -1,17 +1,18 @@
 class AwsCHttp < Formula
   desc "C99 implementation of the HTTP/1.1 and HTTP/2 specifications"
   homepage "https://github.com/awslabs/aws-c-http"
-  url "https://github.com/awslabs/aws-c-http/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "ae992d9f24a88430cdd4b7538fab565e71faedb1f156f38d6a74f2a77269417f"
+  url "https://github.com/awslabs/aws-c-http/archive/refs/tags/v1.3.2.tar.gz"
+  sha256 "53ba85f1df94d885a84f65d2a4ead0d3a1a440844453168a60934cdeab0c3ac6"
   license "Apache-2.0"
-  compatibility_version 2
+  compatibility_version 5
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e793734edac0279ac45a94f671363553fa9ffdb44c1f8d34b575cc188267367a"
-    sha256 cellar: :any, arm64_sequoia: "9440f33fae0b00ee12eb6c925d1c543e209cb0990b3a1dcd638fd08934b57f59"
-    sha256 cellar: :any, arm64_sonoma:  "77b45ab0e61fdcfe2816c5852c877d9daceadc2743a48f5ef9c251ce608f596e"
-    sha256 cellar: :any, arm64_linux:   "a664c1d2bdf74a5cd60b010e28c9116a6d1130b6391f37965522bdf9254f499c"
-    sha256 cellar: :any, x86_64_linux:  "beb9558ddf4289a35d4b3f307d049c7da399f94634de0ef100661508d2546f8a"
+    manifest_sha256 "2237f38542d9b150ee7648ef09fd4cf00e2b979c1c33e1c90f5a4268067095ef"
+    sha256 cellar: :any, arm64_golden_gate: "3de34aaeee37b60e1badc303656ba44ff02911b2242a3137363da763aa20a8a1"
+    sha256 cellar: :any, arm64_tahoe:       "befd715f01d9a2f136dbc4505803ec7aec3803d1f00124b0e7f39b2af13163da"
+    sha256 cellar: :any, arm64_sequoia:     "9c515e3b8b034458b79ab70806024e6c61f9f231c3970a9f3f700c1a65602e25"
+    sha256 cellar: :any, arm64_linux:       "91d502d3e07a748dde08b0df19fd0de6d8bd540d619dcc8e8a0c4c5e28579c69"
+    sha256 cellar: :any, x86_64_linux:      "212bdaccb5fa0b566e3c2ba546f2e7f93aa398c4494137f65a26b2cc515c95bb"
   end
 
   depends_on "cmake" => :build
@@ -20,13 +21,14 @@ class AwsCHttp < Formula
   depends_on "aws-c-compression"
   depends_on "aws-c-io"
 
-  on_macos do
-    depends_on "openssl@3"
-    depends_on "s2n"
-  end
+  deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
+    args = ["-DBUILD_SHARED_LIBS=ON"]
+    # Avoid linkage to OpenSSL
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

@@ -4,6 +4,7 @@ class MsgpackCxx < Formula
   url "https://github.com/msgpack/msgpack-c/releases/download/cpp-9.0.0/msgpack-cxx-9.0.0.tar.gz"
   sha256 "303d3a7321aee65eb9450db8a6c973954e00af34b88ba0c0aca236bc50bfb8a9"
   license "BSL-1.0"
+  compatibility_version 1
   head "https://github.com/msgpack/msgpack-c.git", branch: "cpp_master"
 
   livecheck do
@@ -12,11 +13,14 @@ class MsgpackCxx < Formula
   end
 
   bottle do
+    manifest_sha256 "3e19c4f022cc95b92db2d676c2d9caae72ec2ce346cf35d7128d4890d2a44a25"
     sha256 cellar: :any_skip_relocation, all: "01cb7589dc70746dda9933c2ca5b02197b948771544bdb519b8c5f626fd72f7e"
   end
 
   depends_on "cmake" => :build
   depends_on "boost" => :no_linkage
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

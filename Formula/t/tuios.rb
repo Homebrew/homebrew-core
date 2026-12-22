@@ -1,21 +1,27 @@
 class Tuios < Formula
   desc "Terminal UI OS (Terminal Multiplexer)"
-  homepage "https://tuios.gaurav.zip/"
-  url "https://github.com/Gaurav-Gosain/tuios/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "a803c947890abf8f82f77f287eabe360d4f4aa25dc13059d4264d626a9771daf"
+  homepage "https://tuios.dev/"
+  url "https://github.com/Gaurav-Gosain/tuios/archive/refs/tags/v0.13.3.tar.gz"
+  sha256 "26ffb34240cc273eb7d0f3b6ee5a9a124c7c4a947f39fb22877ca2f93a539d73"
   license "MIT"
   head "https://github.com/Gaurav-Gosain/tuios.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "64de122fd3127a0c83185f1e4d66f8f29717df289b375eb5e58ceeb46e5c5297"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cba44afb9329f08a48807655cbedb099615ccf7068729feea99400bd970c75da"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7e8b027f0a14dc0c07b5da368c8101f2feda3933f75fc6d8ddcf5407f466f1e7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "bdd115292259ce60ace88523e0af90a1ede5545524f2cd564336f3236583bf5d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cc8991b8b7e057b2874b2f7aafe56a953dd5c7b9989d44e7cdc2c0a9f1c9b921"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fa59980e2b355dfb71c4c2f060e3ac268af74eaaec4da253ac65f1d0702ffd01"
+    manifest_sha256 "0fae788368ddb5efbfdafbd0a0f75ffcb21faad33a60442e73990483b1ce6a92"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f5c4ce89d00e42edf78401fcd6bc0fcd6ea6f7b8c423b864e429618cd603615"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "beffbd548dfc11b0e5ebbb420db9e5c720bf1367bdcf1656a6ea928e5dbd91ba"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f76cf206b307791d48638769e1b468839d03211249b65bedb4b8c11b0195f34b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b19265ef329dc75acb570d1a787cfec726cc4ccfaeaf0ac87bc49767784aa49b"
+    sha256 cellar: :any,                 x86_64_linux:      "105966aea7918bab73553ebb162e2e5ea630739cfcd0be7a2b747b3138320a6a"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/tuios"

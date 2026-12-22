@@ -7,10 +7,13 @@ class Sjk < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "d2d8dace6212d03e5dd6d64a7f3cb1d87a929605fe014466ccf8a15b9b99c43a"
     sha256 cellar: :any_skip_relocation, all: "14d24741238dcbbe71fa663ce2bc230b37cdd5dc0f06086d1020250b86ef71b4"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "sjk-plus-#{version}.jar"

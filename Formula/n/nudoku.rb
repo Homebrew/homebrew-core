@@ -7,12 +7,14 @@ class Nudoku < Formula
   head "https://github.com/jubalh/nudoku.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ad5f899cccffcae1ea64632d93816bd52e1ec79346e96c30aa5d86d352a84435"
-    sha256 cellar: :any, arm64_sequoia: "16659060412088ccd52223b102d5bf9b9fb7be3d8eb4d35ea2743ff0c8a26426"
-    sha256 cellar: :any, arm64_sonoma:  "b21ca3819fb5cdae160612d5ca559816a93c250f57fc0f0acdf020a6a7d18078"
-    sha256 cellar: :any, sonoma:        "430ec8b566d0da6670537a5c9b98be6317ef5fbbe4ed9c29aed54137b0f2660f"
-    sha256               arm64_linux:   "d417c25d0b62c00b32250c64a4d930568588eab0afe2449ce6afc558cee1b4a3"
-    sha256               x86_64_linux:  "2b5a3aae3e9dd97abdad33306c35278e3e9bfdf59d5f549644c2b64cb9f58ca1"
+    manifest_sha256 "bb7cfaf481955b5b864b01b37d6005575172f3fa4789001a2648d3a6285c8d11"
+    sha256 cellar: :any, arm64_golden_gate: "52a0e69fdee2fd017803b20721c60f64773709c7b474a393204ad77513e60a71"
+    sha256 cellar: :any, arm64_tahoe:       "ad5f899cccffcae1ea64632d93816bd52e1ec79346e96c30aa5d86d352a84435"
+    sha256 cellar: :any, arm64_sequoia:     "16659060412088ccd52223b102d5bf9b9fb7be3d8eb4d35ea2743ff0c8a26426"
+    sha256 cellar: :any, arm64_sonoma:      "b21ca3819fb5cdae160612d5ca559816a93c250f57fc0f0acdf020a6a7d18078"
+    sha256 cellar: :any, sonoma:            "430ec8b566d0da6670537a5c9b98be6317ef5fbbe4ed9c29aed54137b0f2660f"
+    sha256               arm64_linux:       "d417c25d0b62c00b32250c64a4d930568588eab0afe2449ce6afc558cee1b4a3"
+    sha256               x86_64_linux:      "2b5a3aae3e9dd97abdad33306c35278e3e9bfdf59d5f549644c2b64cb9f58ca1"
   end
 
   depends_on "autoconf" => :build
@@ -26,6 +28,8 @@ class Nudoku < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"

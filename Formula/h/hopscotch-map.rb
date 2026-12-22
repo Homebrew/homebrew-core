@@ -6,10 +6,13 @@ class HopscotchMap < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "87203901c996d1620358fb761c090b0886c01174410c9b3ee4d3b3d08bc741d5"
     sha256 cellar: :any_skip_relocation, all: "48f35372243c02af50dc2657574c9d10e2715401827b01f6996a08fb28650e00"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

@@ -2,18 +2,18 @@ class Pc6001vx < Formula
   desc "PC-6001 emulator"
   # http://eighttails.seesaa.net/ gives 405 error
   homepage "https://github.com/eighttails/PC6001VX"
-  url "https://eighttails.up.seesaa.net/bin/PC6001VX_4.4.0_src.tar.gz"
-  sha256 "d31716ba9d2d96de9c664ed5006391e834dae54dcda574f1cf0bf7d074866333"
+  url "https://eighttails.up.seesaa.net/bin/PC6001VX_4.6.0_src.tar.gz"
+  sha256 "a5d5961464064f899abc50ab41c6392f8488f62d9acd8dfd1aade2b27393fc24"
   license "LGPL-2.1-or-later"
   head "https://github.com/eighttails/PC6001VX.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5d8a5b0fe11cc49202f21b3775157241eb9e8080be0356ff6583820732a87e5a"
-    sha256 cellar: :any, arm64_sequoia: "9866b2886c96b9810cec0e760dc77cc33a75d66047b5d064c713bbd5ef9c6590"
-    sha256 cellar: :any, arm64_sonoma:  "eb922305b04df645bed37e336a35b945e8925727a08b74a27eff3735c4d8afe4"
-    sha256 cellar: :any, sonoma:        "8cb2be2cd3e2e63b55caddc5af7cec469086c4e882a9b0c04c37d51df768bc5b"
-    sha256 cellar: :any, arm64_linux:   "88f5c5c6105c6aec4f094fabd65c20a776762c9c5ef3a5a7333850d03c5d7675"
-    sha256 cellar: :any, x86_64_linux:  "65764ea2290d9a0d206bd7815f7d6d263e817932d4273eec5c03ab3293ddc7c1"
+    manifest_sha256 "cc60ed59dced1868137be42cf4538ab10ccd4edfe291317f8f26a1dc88955b70"
+    sha256 cellar: :any, arm64_golden_gate: "4eb97be7123af4388e7be76738fcd391c75f9934986b64bc0bb57f8b4bbf3564"
+    sha256 cellar: :any, arm64_tahoe:       "f58926515a888997481b36bae4a43ba78d3ba9ead362a8eb45310994b5ac2978"
+    sha256 cellar: :any, arm64_sequoia:     "35f1ce08ba615c14e59996e6a3c5a4d2cf752bb056e5f57825476c4b01dd6d08"
+    sha256 cellar: :any, arm64_linux:       "f8cb5a55a8883b7d9f300ba17c48db106398d6eca4079654257a67e0508f55e2"
+    sha256 cellar: :any, x86_64_linux:      "37e09f4688a673d7303c795e0eadc10e97d3d50c19fb4aa39ac55be7506cef76"
   end
 
   depends_on "cmake" => :build
@@ -21,6 +21,7 @@ class Pc6001vx < Formula
   depends_on "qttools" => :build
   depends_on "ffmpeg"
   depends_on "qtbase"
+  depends_on "qtdeclarative"
   depends_on "qtmultimedia"
   depends_on "sdl2-compat"
 
@@ -31,6 +32,8 @@ class Pc6001vx < Formula
   on_linux do
     depends_on "libx11"
   end
+
+  deny_network_access!
 
   def install
     # Upstream only guards the X11 probe against Android, but Qt exposes no
@@ -59,17 +62,15 @@ class Pc6001vx < Formula
 
     user_config_dir = testpath/".pc6001vx4"
     user_config_dir.mkpath
-    pid = spawn bin/"PC6001VX"
-    # the config tree is written on startup; Intel Macs need well over a minute,
-    # so allow plenty of time but stop waiting as soon as it appears
-    120.times do
-      break if (user_config_dir/"rom").exist?
+    with_test_process(bin/"PC6001VX") do
+      # the config tree is written on startup; Intel Macs need well over a minute,
+      # so allow plenty of time but stop waiting as soon as it appears
+      120.times do
+        break if (user_config_dir/"rom").exist?
 
-      sleep 1
+        sleep 1
+      end
+      assert_path_exists user_config_dir/"rom", "User config directory should exist"
     end
-    assert_path_exists user_config_dir/"rom", "User config directory should exist"
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
   end
 end

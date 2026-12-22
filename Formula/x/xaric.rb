@@ -1,8 +1,8 @@
 class Xaric < Formula
   desc "IRC client"
   homepage "https://xaric.org/"
-  url "https://xaric.org/software/xaric/releases/xaric-0.13.9.tar.gz"
-  sha256 "cb6c23fd20b9f54e663fff7cab22e8c11088319c95c90904175accf125d2fc11"
+  url "https://xaric.org/software/xaric/releases/xaric-0.13.10.tar.gz"
+  sha256 "8f270165f3b12cffb5bacf2dcdd507e2939bd4815936cf670a1fb68142b341b0"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,31 +11,26 @@ class Xaric < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 arm64_tahoe:   "28872c99390c2300d6378440d8e060f769ab078e46c9e94a71890b0889d0a409"
-    sha256 arm64_sequoia: "97f67bb569cb2956953e6b36fda5652e6102304962f9342bab5328d9e16a73ad"
-    sha256 arm64_sonoma:  "f85f7887576b2b971caab0247fc1e9dd7dc0c8ff3bd9df731564ae9a5cc3f7cf"
-    sha256 sonoma:        "01c3409aaf6f70234eb46227f93011a4304a5d0db483cc93699ed67b8314f1e1"
-    sha256 arm64_linux:   "4e5a4883340539ac88a7ab2fc160d92eaf49af6abef2fca8dd217e65d30afb90"
-    sha256 x86_64_linux:  "79f59d62efb2fe4cccee741c6a50431596985b700547d2ef333545ec087237ef"
+    manifest_sha256 "cb0ad49ae776665b9a05115d76dfc729841a3a2216ef5c8fdde01f0b400d7681"
+    sha256 arm64_golden_gate: "564cf4cde94b7e34c6d8a966efdcd34df89b9bd0687a64a88b63459f0744c183"
+    sha256 arm64_tahoe:       "e581c7b2ec029eda76b688009874961b5b81e854355f8fb30c4617dc1e1160c4"
+    sha256 arm64_sequoia:     "65349a2ed4d52d08f3aca03ac6c5b186c3bc86a78b79f894202a986b7ee1c7ae"
+    sha256 arm64_linux:       "b0159c15b6a20389c511fe65ee6e9e3e45e2adb6214a18da8d6ffdb2d35a7097"
+    sha256 x86_64_linux:      "03f1958f1f49aac09e320b0c8e022681039d25a3538ccbffc2a88d6e3256a29a"
   end
 
   depends_on "openssl@4"
 
   uses_from_macos "ncurses"
 
-  # Fix ODR violations
-  patch do
-    url "https://github.com/laeos/xaric/commit/3eae8e45003e416f418218e68a1055a0e0f0ac43.patch?full_index=1"
-    sha256 "5528ec8d2611bf25fa27762f11537e89d2707f10d136d0757a0a0d8778287a66"
-    type :backport
-  end
+  deny_network_access!
 
   def install
     # Workaround for newer Clang
     ENV.append_to_cflags "-Wno-implicit-int" if DevelopmentTools.clang_build_version >= 1403
 
-    system "./configure", "--with-openssl=#{formula_opt_prefix("openssl@4")}",
+    openssl_prefix = dep("openssl").opt_prefix
+    system "./configure", "--with-openssl=#{openssl_prefix}",
                           *std_configure_args
     system "make", "install"
   end

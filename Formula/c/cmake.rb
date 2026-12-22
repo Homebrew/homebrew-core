@@ -1,10 +1,10 @@
 class Cmake < Formula
   desc "Cross-platform make"
   homepage "https://www.cmake.org/"
-  url "https://github.com/Kitware/CMake/releases/download/v4.4.3/cmake-4.4.3.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/cmake-4.4.3.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.4.3.tar.gz"
-  sha256 "c46400618b4f1f2b43507f24fb22f3ae830c3416cf23b776e16e1d413aa892f0"
+  url "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/cmake-4.5.2.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.5.2.tar.gz"
+  sha256 "643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://gitlab.kitware.com/cmake/cmake.git", branch: "master"
@@ -18,23 +18,19 @@ class Cmake < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0a53d2312ce16641029e616591e15dd256258401b401f5663d9560fddf78fc25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "49b8b85daec411080b7cfaaaed84846d1e08c366ddb27b199e61ff21cf881646"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d50416765d0be66fba64b845e9198c9185a9b26a4baea54a50996c3a68b56238"
-    sha256 cellar: :any_skip_relocation, tahoe:         "9e321dc7e2f284ece5f048949ad98caeabc9c5fd853c90a1d2c930a33e0bf44e"
-    sha256 cellar: :any_skip_relocation, sequoia:       "0422f40c02b98e088ffe0a8f37c6b7efb24ed4f8832cb9efe0e53f97225e586f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f4176e173808ea4a59acb6182ec5bbb0be6fe3e452dbdfd0f8303a6377b13fee"
-    sha256 cellar: :any,                 arm64_linux:   "bc56c4bb2c45965103d613f962e9d0ec14989fc9355a908686cfe17532317bef"
-    sha256 cellar: :any,                 x86_64_linux:  "b37d85310c00b84eaaa62fa96d51251f6f59fba39e36495eab224f0b76909043"
+    manifest_sha256 "c40355297b0c5f6752f12aa5c5e077ae3f8ea22f8bcc7a034acae71580d4f39a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71d414bdfdafb704d85276f634f10edc1defbac7aaf565f73af42e0efc605f0b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f4f1f9180382cc194ab7c3e4e8c21ada80b865aef14bac01f92a869cf31abbf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9142ef47cef4ed28ac4ab22baa0171da755cd707e11336cc5a22378ee589fe83"
+    sha256 cellar: :any,                 arm64_linux:       "25690cce8597cb8ddc24e470e4e7874a4acf5b7b9c68757d35395dcef3bf7fd3"
+    sha256 cellar: :any,                 x86_64_linux:      "06e88a3dfcd36ee752b6486c2d1ad3fce3b47daef8e8c940c2c2614c1c94ee5a"
   end
 
   uses_from_macos "ncurses"
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
-
-  conflicts_with cask: "cmake-app"
 
   deny_network_access!
 

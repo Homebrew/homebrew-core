@@ -1,18 +1,18 @@
 class Zapp < Formula
   desc "Flash ZSA keyboards from your terminal"
   homepage "https://github.com/zsa/zapp"
-  url "https://github.com/zsa/zapp/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "bb11f5efcb240bbe9a97a2dde7121c548405527ffaf4a94d078b382268730bf6"
+  url "https://github.com/zsa/zapp/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "11bff3b1c7bfabc87ae77a9115585ce71ccc3fe7cda540d0bfed1146c96567cc"
   license "MIT"
   head "https://github.com/zsa/zapp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cf12b1917c4f687265a2580e843e32c4bc7bfb3e2c29ed6346b4ab589a8dec46"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "17f180e36973b4ea681b14cef37c86876ed79a3523dc1f04b6ac8ca5d36dbf6c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2e57e4d2c586450b0de0a96738dcdc280411574b9ee55047ea64631b6886376e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c2dd6eb80036e4aecf309c38a18475ac2d2ed931c96e4d8bb457f96c85a371c1"
-    sha256 cellar: :any,                 arm64_linux:   "c95f70065216867a13ea10d6da33f4e0de4e1a12fdd9bd0acdf818258bfccddf"
-    sha256 cellar: :any,                 x86_64_linux:  "7b33fbd7deea1277ea88ed009cd7e926d83d2f1a1f3fb0d0bc39fbe4d293d65b"
+    manifest_sha256 "ea91ac313af477c3a587bf8f2bb83dabbcf9a00c3145f03812fd6918532fa88b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd9ca8a0a86df99b184401cd529175c15a8a53617453b4023a8977391f0f96c7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51c26d90ae28f1ef0d79aced7f847d1f5a8de6d45a6f39a321ad559927345b74"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73874052d0334a587e3eaa885c057952790b9bb30c93fe6831f69ee984b0134e"
+    sha256 cellar: :any,                 arm64_linux:       "7df95873316ec569b628d385899c5f330f8b45c40fc7a377f25d7e84626dc188"
+    sha256 cellar: :any,                 x86_64_linux:      "02f8fc1092f6ed0139e95763da472071a50d62848fb995624e3410ad12971f28"
   end
 
   depends_on "rust" => :build
@@ -20,6 +20,12 @@ class Zapp < Formula
   on_linux do
     depends_on "pkgconf" => :build
     depends_on "systemd" # for libudev
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

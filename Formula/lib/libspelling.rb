@@ -1,18 +1,18 @@
 class Libspelling < Formula
   desc "Spellcheck library for GTK 4"
   homepage "https://gitlab.gnome.org/GNOME/libspelling"
-  url "https://gitlab.gnome.org/GNOME/libspelling/-/archive/0.4.10/libspelling-0.4.10.tar.bz2"
-  sha256 "d6388f3dc207269743ec920b14bb3be55ab4bd97a18e167b52a09cec0554dc2b"
+  url "https://gitlab.gnome.org/GNOME/libspelling/-/archive/0.4.11/libspelling-0.4.11.tar.bz2"
+  sha256 "304ff82faaeb0ba131765a819f2db8ba5655bdbadc78fea64c12033274acebec"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 arm64_tahoe:   "11153634aad81e3844d252f6d844a3959243360ff7a825594109d096512f6f97"
-    sha256 arm64_sequoia: "dd99e06b697f6c662c7146fd88bf1901db26abeb029390609b3a65cb0e53831d"
-    sha256 arm64_sonoma:  "f9cb94f36b4721f4ef8bd475783569a24140b41c2c96197bd68ba5bd145d4533"
-    sha256 sonoma:        "b2f39ab29923d2773c74bc2065abf8cfbb517a7c5eb4f52057e21f141f194882"
-    sha256 arm64_linux:   "6f9877ad8aa58cce8bfeb6c6cd4c7e7d0753afefcf3d428bd2a8d019f9c5180e"
-    sha256 x86_64_linux:  "547925f26bc3a232e3774dd75c229b3b155691982c3db5a3e9082dc88791ed74"
+    manifest_sha256 "d04403e218c9ce948c8f8ec7ef6957c1277cc28bda000c5a38c78d4fb13ff8fc"
+    sha256               arm64_golden_gate: "7ee514eeebb10157850cd04be5156b6fc51e29cef0a883f5e7589337b9e00efa"
+    sha256               arm64_tahoe:       "834242b29b778542bf45c68fc0e9e52f5083d39d116e0a69a3c12a507b5a9896"
+    sha256               arm64_sequoia:     "602be0b10d2e3fc888db00eb7d315df05585399ed9671b0812500c4f7d2341da"
+    sha256 cellar: :any, arm64_linux:       "553b79de5ee13d5689e3a7ef17693b06172b8e71860ce35a09cd649b21738b57"
+    sha256 cellar: :any, x86_64_linux:      "dca2abf8ddec5f34bb1f10f7e3553d08be4b29f773e501499f7611cba14a1152"
   end
 
   depends_on "gobject-introspection" => :build
@@ -25,7 +25,7 @@ class Libspelling < Formula
   depends_on "glib"
   depends_on "gtk4"
   depends_on "gtksourceview5"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "pango"
 
   on_macos do
@@ -39,6 +39,8 @@ class Libspelling < Formula
   on_linux do
     depends_on "sysprof"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Ddocs=false", "-Dsysprof=#{OS.linux?}", *std_meson_args

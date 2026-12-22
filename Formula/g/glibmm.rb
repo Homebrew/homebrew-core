@@ -1,18 +1,26 @@
 class Glibmm < Formula
   desc "C++ interface to glib"
   homepage "https://gtkmm.gnome.org/"
-  url "https://download.gnome.org/sources/glibmm/2.88/glibmm-2.88.1.tar.xz"
-  sha256 "c139f962b1575c8827cd39d1ac21b7a367be3bda1409c0c7e21a29090f371506"
+  url "https://download.gnome.org/sources/glibmm/2.90/glibmm-2.90.0.tar.xz"
+  sha256 "e2efa45643f16b9fea2d6299f2f403d672eaeacddf0ff7f8094e1af9b0f5980b"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
+  # This regex is intended to avoid the `Gnome` strategy's version filtering
+  # logic while maintaining the "even-numbered minor is stable" behavior, as
+  # minor versions >= 90 are still stable in this case.
+  livecheck do
+    url :stable
+    regex(/glibmm[._-]v?(\d+\.\d*[02468](?:\.\d+)*)\.t/i)
+  end
+
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1820b1d736061b49c2b659e70809dcc79acdc47d5229d58ec19fcf9081565d70"
-    sha256 cellar: :any, arm64_sequoia: "8123fe33bb48afcc1518f58f2d8f5d5432b34efa17bd47bcf12bc1849a00070d"
-    sha256 cellar: :any, arm64_sonoma:  "75665105fafb18f9b5b057cac75f853da291e2597d802f71fe5fc090a231a7bf"
-    sha256 cellar: :any, sonoma:        "72600139d4fec0a5a4a560cf5f677aa2d63b00e53ecc430baa9796a53d758a19"
-    sha256               arm64_linux:   "021fe24e5650a79bd327a012cccf84fd853d358e548ea135215fc1c346267f51"
-    sha256               x86_64_linux:  "1e8eee26d278df95a8a7b9a859bf2ed42319b2599c80dfc811d881fcf6f9d809"
+    manifest_sha256 "2a77095d9e31b210f09b77dec6bd31b0ae0398d65d477281fb71bbb061828760"
+    sha256 cellar: :any, arm64_golden_gate: "7ba4aedc30afd3dfd37ac7d3955e2c9ef8eacf4f006806349c309e604a2f15a0"
+    sha256 cellar: :any, arm64_tahoe:       "51649501dc86d69f57c88a5fceb479d0f007dd2e17d740cc714a82f111903ae2"
+    sha256 cellar: :any, arm64_sequoia:     "ed5d4e505aa436dde063d19fa2950fd7b796312472f94b4a70e70ae8e701cb15"
+    sha256 cellar: :any, arm64_linux:       "b8920ae679ca4d8650770ed434ad78cb7f0125f501f97eb07dc49e98d650d7a6"
+    sha256 cellar: :any, x86_64_linux:      "071c26d691365ae87ed42f7a151742a8dac576e798927ba8a8659ea1060c2a5c"
   end
 
   depends_on "meson" => :build
@@ -20,6 +28,8 @@ class Glibmm < Formula
   depends_on "pkgconf" => [:build, :test]
   depends_on "glib"
   depends_on "libsigc++"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dbuild-examples=false", *std_meson_args

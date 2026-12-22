@@ -4,14 +4,16 @@ class Libpeas < Formula
   url "https://download.gnome.org/sources/libpeas/2.2/libpeas-2.2.1.tar.xz"
   sha256 "589eca89b437006edf3755478df037c740a2a84cfa5d202dbad6095e828e2488"
   license "LGPL-2.1-or-later"
+  revision 2
+  compatibility_version 1
 
   bottle do
-    sha256 arm64_tahoe:   "25e90353ab4047dcdcd86f39a5250782ec85ce114e22ecd8e3f3ac774776c639"
-    sha256 arm64_sequoia: "eb3808c00abea9c9940066eef5e74e99e6f5eb6437dde1f77ec05349e9dc2883"
-    sha256 arm64_sonoma:  "5ede67a9e6ce599ff4ff84b6e1ea812c855e896b37c18525a3dadc9fd4b499a1"
-    sha256 sonoma:        "5f46e154e05f3c81023e0fa73e12a37fe5681dd886341889d0a67fa593d3ca8b"
-    sha256 arm64_linux:   "43c8a171cf58ee1a08460b6de1e5c62c6da8b5c9c4637358030bccbdad6db965"
-    sha256 x86_64_linux:  "0cc9daa94412c7c78a5538173c5cb2d6ae3b68bff551364e599739bef6db0c9d"
+    manifest_sha256 "462c07aed6284b2767fea1893a8c179cabcdaa47efb8b457889be360a328b6e2"
+    sha256 arm64_golden_gate: "89673f946c510b1d959d2e20212461961f7ffd76e070d3b45e7a2bf6b4053a3d"
+    sha256 arm64_tahoe:       "9441f8a9568cbfc562b0c65e9a4ecb88cac6e9cb6335e4896c608d80cfdb9704"
+    sha256 arm64_sequoia:     "3ce3c7be74bcfc806d5fbad7cd6a9782c59744c48d6847a97b35fcf453d11eed"
+    sha256 arm64_linux:       "bbc7d25e0ca0eb92277e334d2ef1dc80fccbf292bd7ff1d502c1e33c11ee06bd"
+    sha256 x86_64_linux:      "1e0b06e97a4c7aab7498bb8f3ea852a57203e2f95f31bf45d28fb18e88351dd4"
   end
 
   depends_on "meson" => :build
@@ -23,12 +25,14 @@ class Libpeas < Formula
   depends_on "gobject-introspection"
   depends_on "gtk+3"
   depends_on "pygobject3"
-  depends_on "python@3.14"
-  depends_on "spidermonkey"
+  depends_on "python@3.15"
+  depends_on "spidermonkey@140"
 
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     pyver = Language::Python.major_minor_version python3

@@ -1,63 +1,50 @@
 class Halide < Formula
   desc "Language for fast, portable data-parallel computation"
   homepage "https://halide-lang.org"
-  url "https://github.com/halide/Halide/archive/refs/tags/v21.0.0.tar.gz"
-  sha256 "aa6b6f5e89709ca6bc754ce72b8b13b2abce0d6b001cb2516b1c6f518f910141"
+  url "https://github.com/halide/Halide/archive/refs/tags/v22.1.0.tar.gz"
+  sha256 "35b59f91be6189645abf33078b1954740a434d97aaeaeaf5f15d162d86b74f6e"
   license "MIT"
-  revision 1
   head "https://github.com/halide/Halide.git", branch: "main"
 
   livecheck do
     url :stable
+    regex(/^v?(\d+(?:\.\d+)+(?:\.post\d+)?)$/i)
     strategy :github_latest
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "2971971113569192c7c113fc28e6e403037b5678aa1e18a4fdadbf198da94cd1"
-    sha256 cellar: :any,                 arm64_sequoia: "40779827ae67ed29c0cf27f0837e6a6d158d1352d3eee19f81d80cc24f2c6256"
-    sha256 cellar: :any,                 arm64_sonoma:  "cbc3e5f59f48c7360f53a841c14f9c90b364760be44eada0da13851053f0946f"
-    sha256 cellar: :any,                 sonoma:        "3d797396c4285b0123b7498d8fa794984c135b9e1b7985e7706ed927ec1fd4a3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5c69185c4c47845f19b7abc2be16eda2dfeba014a8ffcc357afce2ba44960339"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6731e04b241447c0e900d54b50d3d69429250d46b2384fd3a9601a520555a33e"
+    manifest_sha256 "36c15148e83223e06ebd74b758d9c8bb2abd6f5a587cf775202f69fedd860d2b"
+    sha256 cellar: :any, arm64_golden_gate: "4b68d3644ef118b686d0f998652dbbf8efe2fca832dbb6fc273422a2e65bba8b"
+    sha256 cellar: :any, arm64_tahoe:       "7ea4d3d40a0104a7517436cf9dd9d4cf9171789cc15c4e49eabc50782b427964"
+    sha256 cellar: :any, arm64_sequoia:     "4f57547b5ca43b2f63767b40a5607fa76926f8e6bcdeb7564d90cf066a11d8df"
+    sha256 cellar: :any, arm64_linux:       "a49d99d5630a087cac32cfa2e10b289e78c1956d37238675201ea0c3e0c3f131"
+    sha256 cellar: :any, x86_64_linux:      "bda661c3abef669234824acd20b17338fc484199690cdde414c81cbe0cb60fad"
   end
 
   depends_on "cmake" => :build
-  depends_on "pybind11" => :build
-  depends_on "flatbuffers"
-  depends_on "jpeg-turbo"
-  depends_on "libpng"
-  depends_on "lld@21"
-  depends_on "llvm@21"
-  depends_on "python@3.14"
-  depends_on "wabt"
+  depends_on "flatbuffers" => :build
+  depends_on "nanobind" => :build
+  depends_on "ninja" => :build
+  depends_on "python@3.15" => [:build, :test]
+  depends_on "lld"
+  depends_on "llvm"
+  depends_on "wabt" => :no_linkage
 
-  on_macos do
-    depends_on "openssl@3"
-  end
-
-  # Backport support for wabt 1.0.39
-  patch do
-    url "https://github.com/halide/Halide/commit/7d7f0b4422594296fed1d561a43dc262d163d2b8.patch?full_index=1"
-    sha256 "6b861e585ce4d71aec53b225562e078086ee310e8c6e7a052bf3fd53f03322ab"
-    type :backport
-    resolves "https://github.com/halide/Halide/pull/8923"
-  end
+  deny_network_access!
 
   def install
-    # Disable SVE feature as broken: https://github.com/halide/Halide/issues/8529
-    inreplace "src/Target.cpp", /^\s*initial_features.push_back\(Target::SVE/, "// \\0"
-
-    llvm = deps.map(&:to_formula).find { |f| f.name.match?(/^llvm(@\d+(\.\d+)*)?$/) }
+    llvm = dep("llvm").name
     site_packages = prefix/Language::Python.site_packages(python3)
     rpaths = [rpath, rpath(source: site_packages/"halide")]
-    rpaths << llvm.opt_lib.to_s if OS.linux?
+    rpaths << formula_opt_lib(llvm).to_s if OS.linux?
     args = [
       "-DCMAKE_INSTALL_RPATH=#{rpaths.join(";")}",
       "-DHalide_INSTALL_PYTHONDIR=#{site_packages}/halide",
       "-DHalide_LLVM_SHARED_LIBS=ON",
-      "-DHalide_USE_FETCHCONTENT=OFF",
-      "-DWITH_TESTS=NO",
+      "-DWITH_TESTS=OFF",
     ]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

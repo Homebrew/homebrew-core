@@ -1,21 +1,27 @@
 class Oasis < Formula
   desc "CLI for interacting with the Oasis Protocol network"
   homepage "https://github.com/oasisprotocol/cli"
-  url "https://github.com/oasisprotocol/cli/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "e0cc5e1ef00a9bcca76664da18b3dfd93c5173f996464032a6133c6fbde40600"
+  url "https://github.com/oasisprotocol/cli/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "1fee72beb20d41341061f1433294da1bb4476d390b6da88efecbbca8e43ae650"
   license "Apache-2.0"
   head "https://github.com/oasisprotocol/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2dab06470024c5ff0fcf810cc68b9336f5c33eb6fd7d4a931c27f33dec4c70f3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e69eb7e2bc3bc1f9287ef09aca340470ab7d02a1078637946c4bbc4a133a5b59"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b72e3973dcc8b8bbc5988572dec0f7cbc25198645f5696af1378bf354d61b9fd"
-    sha256 cellar: :any_skip_relocation, sonoma:        "af4a456109bf199fcfe4a2f718e805f6efd01deca1eb6eb40b3dd62cd31e1eff"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f060bd96164bb43191b075fdadf325192929dac28d56674d98a268522f1e7ac0"
-    sha256 cellar: :any,                 x86_64_linux:  "f0952e73a7802a2eb7114237bbc140755bc6606c4e66b9cfa6edbc9eef930467"
+    manifest_sha256 "6defcb68d19714ec12edf091e9b12d3feb1540bb91094d713b2c60aa358c1a79"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd1609595df6e4ea9dca1951365c4649f7d16dbdc73d21cf3440ff9153979c1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba1745b8af59b36920131a1f6db90753d0183d98b4ce64c702f67a715659927c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c731aa1c08bb0810c8694bcda069f84ee2d744bfd8d537687545f798a37b7c91"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4ee36175efc9c5dfc4107bddcf1d46cad030b05fe4e4820322097306695c5d04"
+    sha256 cellar: :any,                 x86_64_linux:      "add5323883ad55850b8fc4f54e8c9cae2e0626134b92905fa2a724df4a608dc2"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

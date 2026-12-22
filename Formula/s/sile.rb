@@ -4,16 +4,15 @@ class Sile < Formula
   url "https://github.com/sile-typesetter/sile/releases/download/v0.15.13/sile-0.15.13.tar.zst"
   sha256 "5e97c19651aff710687b93292d5361cb411652094bcc8c62c811c19f7a81464b"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "84311a8e0777cad0808ef2e936df25589c908410fdf80f8e59a336c07530eb0d"
-    sha256 cellar: :any,                 arm64_sequoia: "758458193f72b63e0404eb5475aeb44bdd6819942918e758e97dcb32bdc05090"
-    sha256 cellar: :any,                 arm64_sonoma:  "ad308a0c985244934ca559aab8ba718e217e72e4ad805504e6c8dc8c1037e458"
-    sha256 cellar: :any,                 sonoma:        "1fbd167ab091deeb57811129b2c31446acef25597accf72de9a1bf9efe8c55e6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4f05214a3fe6b2a84909859ab5484935dcba0045e3aff5bc5104e2a39f56eb4a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6074cb5bbd1485cbcda34b290269ed29990895d800d9458e7d8c814904b8ad11"
+    manifest_sha256 "722a96d6495f04e25475c6d37383272903bbfc396c5b90eac1af1f2bd87de94d"
+    sha256 cellar: :any, arm64_golden_gate: "6baa65b3fcb48d8828020ae75be7734b163b1f0963d042b8cc09d71bb9c58cc0"
+    sha256 cellar: :any, arm64_tahoe:       "4e0c9f6178705ed8f01a737897b6636ef16f8a8394c5664bf3fe51ffee476665"
+    sha256 cellar: :any, arm64_sequoia:     "f9ac136a135208e8efdaef97e73dfafd181358aeeeb492895014e49a3e38e4bd"
+    sha256 cellar: :any, arm64_linux:       "04f08617992212e660ef40372992b8e2a8c7271fd64e352565766b5b48c74d49"
+    sha256 cellar: :any, x86_64_linux:      "8092b516ded548fc5da6e997fa9291d50b4e066a986409f6c6d3be9419f5e3f9"
   end
 
   head do
@@ -30,11 +29,11 @@ class Sile < Formula
 
   depends_on "fontconfig"
   depends_on "harfbuzz"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libpng"
   depends_on "luajit"
   depends_on "luarocks"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "jq" => :build, since: :sequoia
   uses_from_macos "unzip" => :build
@@ -146,8 +145,11 @@ class Sile < Formula
     sha256 "fcfa781a72b9372c37ee20a5863f98e07112a88efea08c8b15631e911bc2b441"
   end
 
+  # `luarocks unpack` needs network access
+  allow_network_access! :build
+
   def install
-    lua = Formula["luajit"]
+    lua = "luajit"
     luaversion = "5.1"
     luapath = libexec/"vendor"
 
@@ -160,8 +162,8 @@ class Sile < Formula
     ENV["LUA_PATH"] = "#{paths.join(";")};;"
     ENV["LUA_CPATH"] = "#{luapath}/lib/lua/#{luaversion}/?.so;;"
 
-    ENV.prepend "CPPFLAGS", "-I#{lua.opt_include}/luajit-2.1"
-    ENV.prepend "LDFLAGS", "-L#{lua.opt_lib}"
+    ENV.prepend "CPPFLAGS", "-I#{formula_opt_include(lua)}/luajit-2.1"
+    ENV.prepend "LDFLAGS", "-L#{formula_opt_lib(lua)}"
 
     if OS.mac?
       zlib_dir = expat_dir = "#{MacOS.sdk_path}/usr"
@@ -170,12 +172,13 @@ class Sile < Formula
       expat_dir = formula_opt_prefix("expat")
     end
 
+    openssl_prefix = dep("openssl").opt_prefix
     luarocks_args = %W[
       ZLIB_DIR=#{zlib_dir}
       EXPAT_DIR=#{expat_dir}
-      OPENSSL_DIR=#{formula_opt_prefix("openssl@3")}
+      OPENSSL_DIR=#{openssl_prefix}
       --tree=#{luapath}
-      --lua-dir=#{lua.opt_prefix}
+      --lua-dir=#{formula_opt_prefix(lua)}
     ]
 
     resources.each do |r|
@@ -187,7 +190,7 @@ class Sile < Formula
       end
     end
 
-    configure_args = %w[
+    configure_args = %W[
       FCMATCH=true
       --disable-silent-rules
       --disable-static

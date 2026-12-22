@@ -1,20 +1,27 @@
 class Serie < Formula
   desc "Rich git commit graph in your terminal"
   homepage "https://lusingander.github.io/serie/"
-  url "https://github.com/lusingander/serie/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "701f2c916db7756e38d0eeac8337942dc6392a090d7c5f4235f06be643cab05c"
+  url "https://github.com/lusingander/serie/archive/refs/tags/v0.11.3.tar.gz"
+  sha256 "4ec71c5f97cc0b40ec93fca9f9ec16d4a19dc9a8bb8211abf27ccbb9fdf5554f"
   license "MIT"
   head "https://github.com/lusingander/serie.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7a8806ff2f256162896e9ebe637c4f27c8caec7dcf26aa560808457ab4eefcc8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "035719d277d038dbf1f8f2c2911cd85993031febc51c146f4a577453319e15b8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "87adf28d2cd7445ef08067ac8b099c1d9ecc4a352a30adc7acc1586d740b3997"
-    sha256 cellar: :any,                 arm64_linux:   "dacb89175b1648ccb90ba7a116cd16847504f2dde910df0109cb84168a56b56d"
-    sha256 cellar: :any,                 x86_64_linux:  "9b8e3af765d3f2aeea8e2fa207475a30c8be9bcc35be97512c2c492ac178d705"
+    manifest_sha256 "7fa46da65d40eb5853f84ee4b14135c3a8f982d725c64d6d1ff33f4e832749a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23871508b28d09c8dadc012a620a0dbee12719042758c3b184779cae6a62010c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "636e6d9a5ed767bcb13618995cbb3d56835f05d8f5b9acc8a14adcb8a5756bca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad8bc17d31ad3921222e9fbec082505fb0524d81cfb7fa61dab8b77e240f14e2"
+    sha256 cellar: :any,                 arm64_linux:       "9ccde156b5108dfb2ccc57c7c92c87b0a668a2bd8bdac79300565cfc7bbf0230"
+    sha256 cellar: :any,                 x86_64_linux:      "82cddd2a5cf766b507e759224511c2e0377118da94b208e144cc2f74d503ad6b"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -36,7 +43,6 @@ class Serie < Formula
         r.winsize = [80, 130]
       end
       sleep 1
-      sleep 2 if OS.mac? && Hardware::CPU.intel?
       assert_match "Initial commit", output_log.read
     ensure
       Process.kill("TERM", pid)

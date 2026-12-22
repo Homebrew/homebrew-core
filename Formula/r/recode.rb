@@ -1,19 +1,18 @@
 class Recode < Formula
   desc "Convert character set (charsets)"
   homepage "https://github.com/rrthomas/recode"
-  url "https://github.com/rrthomas/recode/releases/download/v3.7.15/recode-3.7.15.tar.gz"
-  sha256 "f590407fc51badb351973fc1333ee33111f05ec83a8f954fd8cf0c5e30439806"
+  url "https://github.com/rrthomas/recode/releases/download/v3.7.17/recode-3.7.17.tar.gz"
+  sha256 "1b0aebe7283b79ff46bc0a06ee21faf65b4d0b304632cbc855721c25583d8ea3"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "405e897606d94d94722132d288750bf0c609f9a545b88dbeee6a80882dfec1cb"
-    sha256 cellar: :any,                 arm64_sequoia: "ae73bc0697143ac801aa1e31b27be127877d06fa6a366d8fb899a3261bb8de5e"
-    sha256 cellar: :any,                 arm64_sonoma:  "8f613a6ea840f5097d52b38a046db4d0fda412b906a98e215375104e9fdbeb05"
-    sha256 cellar: :any,                 arm64_ventura: "18e154be855e36d7352b192f4a886cb461bd9580496b90100b2c3d8eb2b14297"
-    sha256 cellar: :any,                 sonoma:        "99fce903fbcf4b521eef4e7f9017f4cd11b772b5ae6eda8b85841a83b4d47436"
-    sha256 cellar: :any,                 ventura:       "ee4a5b927e4e1de464895aadc1a9b6d51bad94ac2617ef91fc49678fee7f6685"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ae507a89cd038723bbc75c818979f9519917eb3ad718ed0debb023130eedc571"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0863f449422de1753db9eec031492961cbbdb64e76b75211ed354b320cb96a0b"
+    manifest_sha256 "d9bb65ad1bbc6c8ede42941cce827e3c1b0e897f1ff81b465d59e907954cabfc"
+    sha256 cellar: :any, arm64_golden_gate: "5347c12db883be84b0b18df0895ef8bd1575d0c4a907c02d69c39d0d35fbc994"
+    sha256 cellar: :any, arm64_tahoe:       "c4371f38696b416718869824909e9935820d6e7b3008fea921757133ab3e8394"
+    sha256 cellar: :any, arm64_sequoia:     "6b7e9e184a490e5118ca6179dabf74239fc1ffb477dbb6eb8032c2cd298a2df5"
+    sha256 cellar: :any, arm64_linux:       "10d4082e00cc19ab5a7919f0b964f0c933b1727e47dda5ad08c3f5896736c732"
+    sha256 cellar: :any, x86_64_linux:      "d83b3cca77a6c5c7719a2fb6135f74a73f9cbd77404e5162044c85b6f3a6c736"
   end
 
   uses_from_macos "python" => :build
@@ -21,6 +20,8 @@ class Recode < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args

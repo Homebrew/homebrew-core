@@ -1,21 +1,28 @@
 class ViSql < Formula
   desc "Terminal UI for SQL databases"
   homepage "https://vi-sql.com"
-  url "https://github.com/kopecmaciej/vi-sql/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "17843619fd6a71a1ccc687b29f6603dde800eec0c688026e0cc6a36720f9bd6b"
+  url "https://github.com/kopecmaciej/vi-sql/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "97cb4db898f70f17488b601180e3c246aff494172c6282b5a5852c6f620c795f"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6a4f4a73c0c012004e1ce3685caf46b5d85dd3318924c359f46c02e280e84f80"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6a4f4a73c0c012004e1ce3685caf46b5d85dd3318924c359f46c02e280e84f80"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6a4f4a73c0c012004e1ce3685caf46b5d85dd3318924c359f46c02e280e84f80"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "dce5ed47b1f69f738c9944aaf2c863cb71f95b260a7a8342de8bff10f85167cb"
-    sha256 cellar: :any,                 x86_64_linux:  "95a1442bf0d42147f0a4b8db19aa10bc46b9087fa406c30df2a4291f2f207c46"
+    manifest_sha256 "4c00223300d428215e2f94c3b1a832e50071faa4e6288b93bd3ff97f4a89b12c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e19456d678a3c2e82ccd2298bda8bb6241638b8aac4e1d411dea8539369821b2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e19456d678a3c2e82ccd2298bda8bb6241638b8aac4e1d411dea8539369821b2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e19456d678a3c2e82ccd2298bda8bb6241638b8aac4e1d411dea8539369821b2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "99e420e0fc4e56a87c9d01cee176970ca3d1ebec10e70df86147a6cf9c8717a9"
+    sha256 cellar: :any,                 x86_64_linux:      "58b5818f06d46990add2fd2be44346d605d64cef4d48ea1fd399de6f5f9e63e3"
   end
 
   depends_on "go" => :build
 
   uses_from_macos "sqlite" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X github.com/kopecmaciej/vi-sql/internal/build.Version=#{version}")

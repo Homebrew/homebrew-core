@@ -1,19 +1,27 @@
 class Container < Formula
   desc "Create and run Linux containers using lightweight virtual machines"
   homepage "https://apple.github.io/container/documentation/"
-  url "https://github.com/apple/container/archive/refs/tags/1.3.1.tar.gz"
-  sha256 "a0c7c33f694f472ebf6d058ff67623f7dfc261092dd6feffaeb377dcd4a2b6af"
+  url "https://github.com/apple/container/archive/refs/tags/1.8.0.tar.gz"
+  sha256 "888c93c085adc9da5284508b7fac9a9b94b12db95d3def8e2bedcc609a339644"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/apple/container.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "ee3e3520cc489f05e1a1f413283f65a67a324517c5d4efd4a91edbf2aa172892"
+    manifest_sha256 "e3740959479c9cfec6232aa85eb5b21a708f438fa4ac4bda537d1dcaf494289b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cddad208475cdca2f303c9a5a9e562358327efcdba8a557b513ac5ee0ddd8a6f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8afb97868cdec0fceae536b81ef3a48d9968ca199dddc0604d1ce6c6e1e62a58"
   end
 
   depends_on xcode: ["26.0", :build]
   depends_on arch: :arm64
   depends_on macos: :tahoe
+
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
   def install
     if build.head?
@@ -36,16 +44,22 @@ class Container < Formula
 
     plugins = {
       "container-core-images"   => { source: "CoreImages",       entitlements: false },
+      "container-core-clusters" => { source: "CoreClusters",     entitlements: false },
+      "cluster-hoststore"       => { source: "ClusterHostStore", entitlements: false },
       "container-network-vmnet" => { source: "NetworkVMNet",     entitlements: true  },
       "container-runtime-linux" => { source: "RuntimeLinux",     entitlements: true  },
       "machine-apiserver"       => { source: "MachineAPIServer", entitlements: false,
-                                     resources: ["init", "create-user.sh"] },
-      "k8s"                     => { source: "K8s",              entitlements: false,
+                                     resources: ["init"] },
+      "cluster"                 => { source: "Cluster",          entitlements: false,
                                      resources: ["kindnet.yaml"] },
+      "build"                   => { source: "ContainerBuild",   entitlements: false,
+                                     binary: "container-build" },
+      "builder"                 => { source: "ContainerBuilder", entitlements: false,
+                                     binary: "container-builder" },
     }
     plugins.each do |bin_name, opts|
-      plugin_dir = libexec/"container-plugins/#{bin_name}"
-      (plugin_dir/"bin").install release_dir/bin_name
+      plugin_dir = libexec/"container/plugins/#{bin_name}"
+      (plugin_dir/"bin").install release_dir/(opts[:binary] || bin_name) => bin_name
       plugin_dir.install "Sources/Plugins/#{opts[:source]}/config.toml"
       opts[:resources]&.each do |resource|
         (plugin_dir/"resources").install "Sources/Plugins/#{opts[:source]}/Resources/#{resource}"
@@ -60,14 +74,9 @@ class Container < Formula
 
     generate_completions_from_executable bin/"container", "--generate-completion-script"
 
-    # Relocate the binaries under libexec and replace them in bin with shim
-    # wrappers. The CLI resolves its install root as the lexical grandparent
-    # of the running executable (see Sources/ContainerPlugin/InstallRoot.swift),
-    # so the binaries must live one directory below the keg root for the
-    # bundled plugins under libexec/container-plugins/ to be discovered.
-    # CONTAINER_INSTALL_ROOT is also exported by the wrappers for the code
-    # paths that honour the environment variable.
-    bin.env_script_all_files libexec, CONTAINER_INSTALL_ROOT: opt_prefix
+    # Upstream's third-party plugin dir (apple/container#1617), symlinked outside
+    # the keg so user-installed plugins survive upgrades.
+    libexec.install_symlink HOMEBREW_PREFIX/"libexec/container-plugins" => "container-plugins"
   end
 
   def codesign(*args)
@@ -79,6 +88,13 @@ class Container < Formula
   # Ref: https://github.com/apple/container/issues/551#issuecomment-3246928923
   post_install_steps do
     run "ensure-container-stopped.sh", args: ["-a"], base: :libexec
+
+    # container resolves its install root from the unresolved executable path,
+    # so plugins must live under the prefix when invoked via the linked bin.
+    mkdir_p "libexec/container-plugins", base: :homebrew_prefix
+    symlink "libexec/container", "libexec/container",
+            source_base: :opt_prefix, target_base: :homebrew_prefix,
+            overwrite: true, remove_on_uninstall: true
   end
 
   def caveats
@@ -86,6 +102,10 @@ class Container < Formula
       When starting container with `brew services`, no kernel is installed
       automatically. Install the recommended kernel before running containers:
         container system kernel set --recommended
+
+      Third-party CLI plugins live in:
+        #{HOMEBREW_PREFIX}/libexec/container-plugins
+      and persist across upgrades.
     EOS
   end
 

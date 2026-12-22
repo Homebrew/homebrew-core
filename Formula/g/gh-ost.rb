@@ -12,15 +12,23 @@ class GhOst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3a496a3e0a9205f7b1ff3dcae5b3d93a9096a730f9ffa3e39582530c48755bc7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3a496a3e0a9205f7b1ff3dcae5b3d93a9096a730f9ffa3e39582530c48755bc7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3a496a3e0a9205f7b1ff3dcae5b3d93a9096a730f9ffa3e39582530c48755bc7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7c3e89a7c234ec18f84b04f022f7f7673929bf2299e7976d5619e5cc30f5866b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f6637aec192abc4c548b758987fc5a720e0b1cbf41ed75658313be84c35aa281"
-    sha256 cellar: :any,                 x86_64_linux:  "bbf75af2770920850687a6a224ac64c65aca8a44736050455f76e25e3ff5c814"
+    manifest_sha256 "74c35e4df6e7b2b2a9990375f81f9713da5b2fca6c5d7222b4e9e2dc30647515"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71b20f8c4ee469cd5106c777fa36c5dba31f7800f767cb1ffd00918a0484ba7d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a496a3e0a9205f7b1ff3dcae5b3d93a9096a730f9ffa3e39582530c48755bc7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3a496a3e0a9205f7b1ff3dcae5b3d93a9096a730f9ffa3e39582530c48755bc7"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "3a496a3e0a9205f7b1ff3dcae5b3d93a9096a730f9ffa3e39582530c48755bc7"
+    sha256 cellar: :any_skip_relocation, sonoma:            "7c3e89a7c234ec18f84b04f022f7f7673929bf2299e7976d5619e5cc30f5866b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6637aec192abc4c548b758987fc5a720e0b1cbf41ed75658313be84c35aa281"
+    sha256 cellar: :any,                 x86_64_linux:      "bbf75af2770920850687a6a224ac64c65aca8a44736050455f76e25e3ff5c814"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.AppVersion=#{version} -X main.GitCommit=#{tap.user}"

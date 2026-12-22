@@ -1,21 +1,27 @@
 class Doppler < Formula
   desc "CLI for interacting with Doppler secrets and configuration"
   homepage "https://docs.doppler.com/docs"
-  url "https://github.com/DopplerHQ/cli/archive/refs/tags/3.76.5.tar.gz"
-  sha256 "e354474b8377c4deb91e70e2d8526fa245278e008d0ccd08b9df7c2ba625cdfb"
+  url "https://github.com/DopplerHQ/cli/archive/refs/tags/3.77.1.tar.gz"
+  sha256 "5e7aa448e81acb9b9d1d066117853c1ffdb38c417a5db01ed1c8e3fcdec83960"
   license "Apache-2.0"
   head "https://github.com/DopplerHQ/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "711ec548468e998d042ef311c09a77e68b81781019e8b629001320be7533b79d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "711ec548468e998d042ef311c09a77e68b81781019e8b629001320be7533b79d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "711ec548468e998d042ef311c09a77e68b81781019e8b629001320be7533b79d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "aa1e6d7d698ec03c5c901943c7e467ab958e9c3e243107f9b09ab3f359774e17"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5a65e099533c5692886415a249d3d864ec9099763790a2b5960fd5b6a79f1952"
-    sha256 cellar: :any,                 x86_64_linux:  "55948e3cf06dfc95c4370a2166b2046c1fd7225102846bb7088a1efe90fb3ae7"
+    manifest_sha256 "6c7258ff383d3c2348853880d5a6317aa28657390b6a522f675de572421a6452"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6321653be05af035fc0529b7b40f3386ff40056351a55c3b13b4ff5704f4d74e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6321653be05af035fc0529b7b40f3386ff40056351a55c3b13b4ff5704f4d74e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6321653be05af035fc0529b7b40f3386ff40056351a55c3b13b4ff5704f4d74e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cedeb366d9abbc29de6f483192a17a6d63532ac8f6859b5d6cc1f9d4e8f5cf73"
+    sha256 cellar: :any,                 x86_64_linux:      "cb705f42f491b39510cb122fc93c95f16a520096091c701c64ba33b5eae4edb0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/DopplerHQ/cli/pkg/version.ProgramVersion=dev-#{version}]

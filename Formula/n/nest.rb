@@ -1,8 +1,8 @@
 class Nest < Formula
   desc "Neural Simulation Tool (NEST) with Python3 bindings (PyNEST)"
   homepage "https://www.nest-simulator.org/"
-  url "https://github.com/nest/nest-simulator/archive/refs/tags/v3.10.tar.gz"
-  sha256 "fd4def89c109e19d50e4630ab56bb9ddd4f15bf0ef735070189f0a83e2416a55"
+  url "https://github.com/nest/nest-simulator/archive/refs/tags/v3.11.tar.gz"
+  sha256 "1124dd5cbbfb4c4523f73530131f66893d95a68321792ba2183de2d329bdcd61"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Nest < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "22e28550d2ade9e945536a8730ad9150fd46c9f69e4ae6c6d897757e5efcbd24"
-    sha256 arm64_sequoia: "8d5ed9d180ca7126016616c3cf0ff31009b2692b6c524b4dd900ef6e9fd70b26"
-    sha256 arm64_sonoma:  "0f36e77a6153f7dcb1cb5c51c939e1bafa148ccd1a096a305283bc3dc86ffde1"
-    sha256 sonoma:        "a51dc3b73e9f094a305a2e6e75c3503e13dcb94cd134ab996a21f5c0d5b3a9ad"
-    sha256 arm64_linux:   "486e4437cb5e5e910aa80c5ab5e768e9ef123a36f61d5161c824f4451a5f6822"
-    sha256 x86_64_linux:  "e68d65b7a442a6dbb459359ddd6e49877d3306d90a78910b1931c1cf93e4e275"
+    manifest_sha256 "6f78cc9b85e9619afdea75593dcc5f7316b8fd1d1b163ec8912d0a2071029c45"
+    sha256               arm64_golden_gate: "e84c4339b7b5b68529626e58e9cf5b1dff03f7c5b1aa941a1089ea997bee9f06"
+    sha256               arm64_tahoe:       "654fa910eb82d6e8e4a74f15f4bd8885d381f5ac5451c837fc865b3b0568d688"
+    sha256               arm64_sequoia:     "957402bd9c99f99c347a1fedfb9929e4512fd45660a01ce64e96973f8dbe5817"
+    sha256               arm64_linux:       "12297f19640628b5213407cdeea5780bd4643a4071ebdf404ea8c587cf61e3ff"
+    sha256 cellar: :any, x86_64_linux:      "231867628b59294ee1b1002b3cf033c73e249bb0a072df6b30f8e7f231477b16"
   end
 
   depends_on "cmake" => :build
@@ -24,24 +24,18 @@ class Nest < Formula
   depends_on "gsl"
   depends_on "libtool"
   depends_on "numpy"
-  depends_on "python@3.14"
-  depends_on "readline"
-
-  uses_from_macos "ncurses"
+  depends_on "python@3.15"
 
   on_macos do
     depends_on "libomp"
   end
 
-  def install
-    # Help FindReadline find macOS system ncurses library
-    args = if OS.mac? && (sdk_path = MacOS.sdk_path)
-      ["-DNCURSES_LIBRARY=#{sdk_path}/usr/lib/libncurses.tbd"]
-    else
-      []
-    end
+  deny_network_access!
 
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args, *args
+  def install
+    # Keep building without Boost and drop options newly rejected as unknown
+    system "cmake", "-S", ".", "-B", "build", "-Dwith-boost=OFF",
+                    *std_cmake_args.reject { |s| s["BUILD_TESTING"] || s["CCACHE_FOUND"] }
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
@@ -52,10 +46,10 @@ class Nest < Formula
 
   def caveats
     <<~EOS
-      The PyNEST bindings and its dependencies are installed with the python@3.14 formula.
+      The PyNEST bindings and its dependencies are installed with the python@#{Language::Python.major_minor_version python3} formula.
       If you want to use PyNEST, use the Python interpreter from this path:
 
-          #{Formula["python@3.14"].bin}
+          #{python3.dirname}
 
       You may want to add this to your PATH.
     EOS

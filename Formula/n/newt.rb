@@ -1,34 +1,50 @@
 class Newt < Formula
   desc "Library for color text mode, widget based user interfaces"
-  homepage "https://pagure.io/newt"
-  url "https://releases.pagure.org/newt/newt-0.52.25.tar.gz"
+  homepage "https://gitlab.com/newt-ui/newt"
+  url "https://gitlab.com/newt-ui/newt/-/releases/0.52.25/downloads/newt-0.52.25.tar.gz"
   sha256 "ef0ca9ee27850d1a5c863bb7ff9aa08096c9ed312ece9087b30f3a426828de82"
   license "LGPL-2.0-or-later"
-  revision 1
+  revision 2
+  compatibility_version 1
 
   livecheck do
-    url "https://releases.pagure.org/newt/"
-    regex(/href=.*?newt[._-]v?(\d+(?:\.\d+)+)\.t/i)
+    url :head
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "aa18d4ccbf4acef83986a3b12ba9a530ba02cf6b6c84d88865e2e838ce4288a8"
-    sha256 cellar: :any,                 arm64_sequoia: "0fa5a58b27113fbc099d7fde9a289fb4951ceeec4a05ea231d9cdaf3be1d0718"
-    sha256 cellar: :any,                 arm64_sonoma:  "ea2c081bd723fcca5ce9c754a795c59a8f9077e299b54eb310a955b6c261c33f"
-    sha256 cellar: :any,                 sonoma:        "2c60203dd3204211de30dc48baaf246fc11aaa7e653805b31bc381bdd650cc04"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "364d416e80eb3bd0c3b0985abcb98191445397cffa5cd3c5161626d3ee632990"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3b360a1c7abe35cfa3382b5ac27ec36d2a28264fd2c62285ecfbac2bd0fe12de"
+    rebuild 1
+    manifest_sha256 "ba2fe4c9f56d03e045ad5e4deee01ab85fba733aa32f02cb8a03dd13fa372c3e"
+    sha256 cellar: :any, arm64_golden_gate: "a9f3e8cd8dde3c9954293d474798f020a3b7866a4073c11da7042a3ca871dfc9"
+    sha256 cellar: :any, arm64_tahoe:       "d0a7c444dc42b1d60566ba9c09075e15d849c8ab98ac200bf4ca3a4935904879"
+    sha256 cellar: :any, arm64_sequoia:     "81ed2a2917d7b6f396b3d48045e230f7919aba2217ce03a415f5c4274578dd97"
+    sha256 cellar: :any, arm64_linux:       "8c9167131e2c674b91b09bdee6fd7c77ca86e389d298ce4955c146c903e2ac1d"
+    sha256 cellar: :any, x86_64_linux:      "0fae30604b71c713b41ac6f768dbd883c35e1ad7e76f1db0c82cc54d6e887fde"
   end
 
+  head do
+    url "https://gitlab.com/newt-ui/newt.git", branch: "master"
+
+    depends_on "autoconf" => :build
+
+    on_linux do
+      depends_on "gettext" => :build
+    end
+  end
+
+  depends_on "python@3.15" => [:build, :test]
   depends_on "popt"
-  depends_on "python@3.14"
   depends_on "s-lang"
 
   on_macos do
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
+    system "./autogen.sh" if build.head?
+
     inreplace "Makefile.in" do |s|
       if OS.mac?
         # name libraries correctly
@@ -47,7 +63,8 @@ class Newt < Formula
               (prefix/Language::Python.site_packages(python3)).to_s
     end
 
-    system "./configure", "--prefix=#{prefix}", "--without-tcl", "--with-python=#{python3}"
+    # The Makefile also uses the `--with-python` value as a build directory name, so it must not be a path
+    system "./configure", "--prefix=#{prefix}", "--without-tcl", "--with-python=#{python3.basename}"
     system "make", "install"
   end
 

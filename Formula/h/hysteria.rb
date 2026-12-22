@@ -1,21 +1,27 @@
 class Hysteria < Formula
   desc "Feature-packed proxy & relay tool optimized for lossy, unstable connections"
   homepage "https://hysteria.network/"
-  url "https://github.com/apernet/hysteria/archive/refs/tags/app/v2.12.2.tar.gz"
-  sha256 "8db04a112e73685a1e5916d5d4d3df3ed897dbabc3e639fda4880b7ca9a7d18e"
+  url "https://github.com/apernet/hysteria/archive/refs/tags/app/v2.14.1.tar.gz"
+  sha256 "c95abb8102b8830ea94ddb0f3c50479bfbb00bf167190b646dcfb08fd5f4f8e3"
   license "MIT"
   head "https://github.com/apernet/hysteria.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "96198a0789c732b710ccb76f09460e75b0bc7b9fa3a201e2411b2ffeb2f96f22"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "96198a0789c732b710ccb76f09460e75b0bc7b9fa3a201e2411b2ffeb2f96f22"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "96198a0789c732b710ccb76f09460e75b0bc7b9fa3a201e2411b2ffeb2f96f22"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9460173265af8924e06a30a98a824775a9980234acabea7b11f46fc9dd7442fd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c5c86915f4cc156fa46a053f5b5ccb865974f56c9a7b8987e4c438d1bf5a63fb"
-    sha256 cellar: :any,                 x86_64_linux:  "0a911acced4493696869621f004728df8e8e29bc7fc5cd26b66ce0c55f67961a"
+    manifest_sha256 "e639ebeca899d9960eef4ff69492aaef981cce5dff9ecac4385e068ef5dfaf9d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ffd798be3fac2dd5d8f63f0bf0c92e3f673f23e537e91d02ef3c7bd15114a0e5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eed5c961cb79937947de9f6be8b2781cdcdf2ffc57f7d3df61f00471912904a6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a84267ec7aa00f926ecdf9dc357210da9969c93f1089811e1f1abb78b204bbe"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0feb782a3800de3a44da1419a74d99daba9793c4f834f1e3f8dbc23e74178dc1"
+    sha256 cellar: :any,                 x86_64_linux:      "f1640f54e28fdc228cb1a7af145261c6d2dc752b1a430c476b2501238e3e6c26"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     pkg = "github.com/apernet/hysteria/app/v2/cmd"

@@ -2,15 +2,15 @@ class Rocq < Formula
   desc "Proof assistant for higher-order logic"
   homepage "https://rocq-prover.org/"
   license "LGPL-2.1-only"
-  compatibility_version 2
+  compatibility_version 4
 
   stable do
-    url "https://github.com/rocq-prover/rocq/releases/download/V9.2.0/rocq-9.2.0.tar.gz"
-    sha256 "a45280ab4fbaac7540b136a6b073b4a6db15739ec1e149bded43fa6f4fc25f20"
+    url "https://github.com/rocq-prover/rocq/releases/download/V9.3.1/rocq-9.3.1.tar.gz"
+    sha256 "2faee603cb93d283558ece301961d06ded0cb60cdb27d312b18e03d7002f53c3"
 
     resource "stdlib" do
-      url "https://github.com/rocq-prover/stdlib/releases/download/V9.1.0/stdlib-9.1.0.tar.gz"
-      sha256 "2d66421c52ed32719a15cb039c368e063c4d85f670e3d142f5eb7415fb427985"
+      url "https://github.com/rocq-prover/stdlib/releases/download/V9.2.0/stdlib-9.2.0.tar.gz"
+      sha256 "f2ee1cb0b9af3e7b20625f0e9ec4becb7a27bb453d53b9bc0ea3d67bc8b3142c"
     end
   end
 
@@ -20,12 +20,12 @@ class Rocq < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "2e2a4c16e90c21d3baa45352ff39df6bc934d643c5e9fecdddf9f4ee3483aecd"
-    sha256 arm64_sequoia: "4e5910bd59bf71c5b891591d1f7b039029cbef5415e73dc0bb4448923c403a8b"
-    sha256 arm64_sonoma:  "cab7ab2eff645985a0cfe97c53d99c17dac6bcc192d58f7ad5b38d2de5fee619"
-    sha256 sonoma:        "c1bd10138d7aa10292f4337e33cfc2721b045572738e8f69d77ac6a90e152f82"
-    sha256 arm64_linux:   "f9e9c8d1fef13ded0918f8ba02a9a04e319356bf19a88e50ff69c9e781d2455b"
-    sha256 x86_64_linux:  "61bfbed04999eaabaf499bf0c0f884bd16298300ddd0d692bc819d947f6a1fb3"
+    manifest_sha256 "0065639f07dd1bc5a118f3bb5e5a6826e76af31d81c0b3514fe0e7b80f19a109"
+    sha256 arm64_golden_gate: "622c9b6253a02421518e223554bffb951c842bccb80fe70342df5d54a3739f63"
+    sha256 arm64_tahoe:       "af54b771abdb10caf05f651b1dfe217f7e198ecea4500a3910433d5b8b6a0b83"
+    sha256 arm64_sequoia:     "00a91efe05f46ff2d99af207bb7719458dbbdb37fffe39f8551df3ab75c272dd"
+    sha256 arm64_linux:       "2b002ab6f12ccd5fcb716555b707e4f860242de7afcc47d71b355f9cdda7c7a1"
+    sha256 x86_64_linux:      "97ea927a482a49c73469127a0c287d3984ae7415ad9d5f1da3181baad0180551"
   end
 
   head do
@@ -45,6 +45,8 @@ class Rocq < Formula
   uses_from_macos "m4" => :build
   uses_from_macos "unzip" => :build
 
+  deny_network_access!
+
   def install
     # Work around for https://github.com/Homebrew/homebrew-test-bot/issues/805
     if ENV["HOMEBREW_GITHUB_ACTIONS"] && !(Formula["ocaml-findlib"].etc/"findlib.conf").exist?
@@ -54,13 +56,6 @@ class Rocq < Formula
     ENV.prepend_path "OCAMLPATH", formula_opt_lib("ocaml-findlib")/"ocaml"
 
     packages = %w[rocq-runtime coq-core rocq-core coqide-server]
-
-    # dune 3.24 deleted the `coq` language extension. The default (rule_gen)
-    # build doesn't use it (only the unused `dune.disabled` files do) and the
-    # `(coq ...)` env field only sets dev-profile flags, so drop both to keep
-    # building until a release adopts the Rocq build language.
-    inreplace "dune-project", /^\(using coq [\d.]+\)\n/, ""
-    inreplace "dune", /\n\s*\(coq \(flags :standard -w \+default\)\)\)/, ")"
 
     system "./configure", "-prefix", prefix,
                           "-libdir", HOMEBREW_PREFIX/"lib/ocaml/coq",
@@ -113,7 +108,7 @@ class Rocq < Formula
     ROCQ
     system bin/"rocq", "compile", testpath/"testing.v"
     # test ability to find plugin files
-    output = shell_output("#{Formula["ocaml-findlib"].bin}/ocamlfind query rocq-runtime.plugins.ltac")
+    output = shell_output("#{formula_opt_bin("ocaml-findlib")}/ocamlfind query rocq-runtime.plugins.ltac")
     assert_equal "#{HOMEBREW_PREFIX}/lib/ocaml/rocq-runtime/plugins/ltac", output.chomp
   end
 end

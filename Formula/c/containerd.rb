@@ -1,20 +1,28 @@
 class Containerd < Formula
   desc "Open and reliable container runtime"
   homepage "https://containerd.io"
-  url "https://github.com/containerd/containerd/archive/refs/tags/v2.3.5.tar.gz"
-  sha256 "a99a4dca98061064ff4cb35d27d1ec2345717e9108c822329fcec91dc72bff96"
+  url "https://github.com/containerd/containerd/archive/refs/tags/v2.4.3.tar.gz"
+  sha256 "8358a8a09b482f86dd16398503ec76841bb8ea9bc6facc3322d83a55fbd6dac4"
   license "Apache-2.0"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1cddde009e8c412b480ccf455fa3652e811bcbc63b0ffb4d50f30bd8e319d1a0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "083f8564098c41152e660da9fb41e057bb66d4c54be9c3ff158e87580b0fef71"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c8633fe93ef7919b81ce9793ce58a5493db8792b684fec3f7612a0da204eb086"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b6a5611daac5239995dd2f5746ae905cc95f96e6e9a5e519c472fef1f0774542"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1831bb7f96052a1775c0d82f46b9dba5f0c0fedc83b4fb34e74f1c5add9f375b"
+    manifest_sha256 "aaa148ddc90441246609c4d21071081a03970892d35e69af61d384b20ccb19e7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "472a8189b78e2c49380955c687145595c4b5d92bbde20529ae794526c89b5f31"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d508bc74a76d8739d9bb9b4d6cfe04399d2e77c62c266beaa0f3b8e3669fd85"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72bbdf6d8b27dd8dce5b3bd556e11961ff1a78655796b6297f504499b3a67d6b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca9230db970d5669c3e7fe959be253a41c0dbd94f1e1ae4fd8e439271debd2db"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d218742d30f9d3218099fc24446fc9aabb670cf5e3bb919e8c9e751a15b81644"
   end
 
   depends_on "go" => :build
   depends_on "go-md2man" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     args =["PREFIX=#{prefix}", "VERSION=#{version}", "REVISION="]

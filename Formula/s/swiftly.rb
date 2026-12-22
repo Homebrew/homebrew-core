@@ -2,9 +2,10 @@ class Swiftly < Formula
   desc "Swift toolchain installer and manager"
   homepage "https://github.com/swiftlang/swiftly"
   url "https://github.com/swiftlang/swiftly.git",
-      tag:      "1.1.3",
-      revision: "8e759540b22a1d58e592da96b7c1de058c360a8f"
+      tag:      "1.2.0",
+      revision: "fd76e26fe8ab7b6d5947a5fe1c33a34b760d39d8"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/swiftlang/swiftly.git", branch: "main"
 
   livecheck do
@@ -13,20 +14,18 @@ class Swiftly < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d58f5260ea47597dcd0dedb885538df6b96b4e1a54d55ff7ae8b0e988a92c5a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a531dc20b3ba718c037f3c6253c6d023278efa0d9788cb31b456c858712e2006"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9e4e765c65e0460d40d27848e7c7593d54ae2263993edf3dc106407b6d5eef70"
-    sha256 cellar: :any_skip_relocation, tahoe:         "33ee936143c5cdcb0e82c6a4dcf0b85ce450d083d415240d5898b9702325e65a"
-    sha256 cellar: :any_skip_relocation, sequoia:       "6679cf1df2de0f6ffaddaaea427d8ad0178ac0a855bc280c0b04417bf4aff016"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4397920617a5d54bb1cd921e200434191d24d823923bbed05406792bceb6d08a"
-    sha256                               arm64_linux:   "e19674db3979350e7f63e9a4f8d203b675ac50644788e60343e7c4674928637c"
-    sha256                               x86_64_linux:  "d0b771f75427955f9c7999313ed118bfb2b044838829d2abe0882cfca9e2f862"
+    manifest_sha256 "eb9d3b7f3d11a90738fd41405830455337eb1213cfff31f9ea3662f00c65906e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "09ece07976ecbceee230ad2471b0848d57ca98bbb4265539a175b838a4018636"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e09894c9e9173ccc97101c91b802f048abf1dd2fb66b7e3ab65868fc9f8e827"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb782b765678c5403708142c483e2b270c41a4c18147682c9955b977b41b09f7"
+    sha256                               arm64_linux:       "f980153090d9412e1855bcba30869670f72792faeec0ed385487a6457ca81806"
+    sha256                               x86_64_linux:      "f26c4f4b61622dc2d7e6f78bc8e061aec62d1c290dbedf1e6f951e214d267d79"
   end
 
-  uses_from_macos "swift" => :build, since: :sonoma # swift 5.10+
+  uses_from_macos "swift" => :build, since: :sequoia # swift 6.2+
 
-  on_sonoma :or_older do
-    depends_on xcode: ["15.0", :build]
+  on_sequoia :or_newer do
+    depends_on xcode: ["26.0", :build]
   end
 
   on_linux do
@@ -34,9 +33,22 @@ class Swiftly < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     args = %w[--product swiftly]
-    args += %W[-Xswiftc -I#{HOMEBREW_PREFIX}/include] if OS.linux?
+    if OS.linux?
+      # SwiftBuild bypasses Homebrew's linker shim, so pass library paths explicitly.
+      args += %W[
+        -Xswiftc -I#{HOMEBREW_PREFIX}/include
+        -Xlinker -L#{formula_opt_lib("zlib-ng-compat")}
+        -Xlinker -rpath -Xlinker #{HOMEBREW_PREFIX}/lib
+      ]
+    end
 
     system "swift", "build", *args, *std_swift_args
     bin.install ".build/release/swiftly"

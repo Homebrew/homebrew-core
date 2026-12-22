@@ -1,8 +1,8 @@
 class MediaInfo < Formula
   desc "Unified display of technical and tag data for audio/video"
   homepage "https://mediaarea.net/"
-  url "https://mediaarea.net/download/source/mediainfo/26.05/mediainfo_26.05.tar.xz"
-  sha256 "f852093f9050022d699606eeabb38b24da5523d0212fab64dc4e4d3e46b56de1"
+  url "https://mediaarea.net/download/source/mediainfo/26.12/mediainfo_26.12.tar.xz"
+  sha256 "d6861f5d30b3d55a57a08b1e194438c4a5e3f057320deaf88667ab78d2f481e2"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/MediaArea/MediaInfo.git", branch: "master"
@@ -13,12 +13,12 @@ class MediaInfo < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "6c8ff8a05ce2a9f56486abbe3d6a80e6b28e89223a771b11255b124a2fbc59cd"
-    sha256 cellar: :any,                 arm64_sequoia: "7fbe894ef603992a1fa932028573cc719bb34ae95e150a98b663a80bcf1fc809"
-    sha256 cellar: :any,                 arm64_sonoma:  "83c63a7dd5bc9bf71886b1e6871ef7120e391ad1ab40a1b806616e0d7a15d8ca"
-    sha256 cellar: :any,                 sonoma:        "d378495c8e13c2699edf453a6abdbb026959b251c0b9b2832a9bd985c300492b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bd5c791bf94ff44f3947837551a802b978781bba9d4859bb121443bbe8f2faf1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5a052945b587b0264c9598037935b714b4ee8704fb2149e465b328d17b5aed40"
+    manifest_sha256 "24ee7be2c9a7c2f68a7f5522eb49cbf782fa4de14f046d9be1f8bfa372e74187"
+    sha256 cellar: :any, arm64_golden_gate: "1d9165536a0acaa2e4eb0fc16405d673e9d1cb6cc3ca0aa5cabaefa0b04bffea"
+    sha256 cellar: :any, arm64_tahoe:       "d5393a89302052021afc26b546d61fad3ceecb84c51deb326b555d378f1baeea"
+    sha256 cellar: :any, arm64_sequoia:     "57ba24fe571f18268381fe93c96cc8ab0d11910f53d54923843cf890b5e912a5"
+    sha256 cellar: :any, arm64_linux:       "100f0a637d616c9744e4a46b650a7ad5cee014b404a86f1f37c9bd65a71f619b"
+    sha256 cellar: :any, x86_64_linux:      "b0b12479d86a2c39159fecc1c4c7ea0d14b0c1611e74d3fd2f28dc2d2a1a5f3f"
   end
 
   depends_on "autoconf" => :build
@@ -31,6 +31,8 @@ class MediaInfo < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     cd "Project/GNU/CLI" do

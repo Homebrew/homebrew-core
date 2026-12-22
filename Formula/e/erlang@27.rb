@@ -3,9 +3,10 @@ class ErlangAT27 < Formula
   homepage "https://www.erlang.org/"
   # Download tarball from GitHub; it is served faster than the official tarball.
   # Don't forget to update the documentation resource along with the url!
-  url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.17/otp_src_27.3.4.17.tar.gz"
-  sha256 "56857d4e78e411252d6a5489a7f9870cf239b14250097ce3ceef97601905a2a9"
+  url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.21/otp_src_27.3.4.21.tar.gz"
+  sha256 "4bb23047fde3ee05acf6c3285e71aca8a601d01f970a51cc09d92b216423e989"
   license "Apache-2.0"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -13,16 +14,17 @@ class ErlangAT27 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6e178cdffd24c6b4a2fd512d414e6b2553db06e4452d08007281020c78250ad6"
-    sha256 cellar: :any, arm64_sequoia: "26f73c343ee310c4ef4254229a9750cfee87e4a9f601832a099b293f07801854"
-    sha256 cellar: :any, arm64_sonoma:  "6524c860064d20d1b3be9ef4f6056a5787dc391318baffe974a1c54033bc8e4f"
-    sha256 cellar: :any, arm64_linux:   "3812dcc260274881509742ec16067e6cc437f8527940cbf03362928a9d68beeb"
-    sha256 cellar: :any, x86_64_linux:  "3bbba4e644d0cb8ad89a2f3ebfa470d00c424e87fca5859c2f87ff5569f55b82"
+    manifest_sha256 "449dc5d4ecb930ef654fb77f2825d6323d465f023b6f6ddfda1e701179e29b6b"
+    sha256 cellar: :any, arm64_golden_gate: "056c748fbbb64c604ee2ea17f4c2e05af54ea0a71a3506c52b54840918011b80"
+    sha256 cellar: :any, arm64_tahoe:       "49d2a351add810f1dff31a7e798c87de68c8a2b78ebfbe962689e40aec2cc385"
+    sha256 cellar: :any, arm64_sequoia:     "c86d70e2878302e33e7163457692fd8a6eda6342a5bf0735fee36bec3d75823f"
+    sha256 cellar: :any, arm64_linux:       "541a6a1094c8c9bd9d9eb82264a2880f485d94416d4d326b9a0a22741552b092"
+    sha256 cellar: :any, x86_64_linux:      "342f9597b4178de574d251eb8a1f61c41449e0936fa058318644d7950d9834e0"
   end
 
   keg_only :versioned_formula
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "unixodbc"
   depends_on "wxwidgets@3.2" # for GUI apps like observer
 
@@ -35,8 +37,8 @@ class ErlangAT27 < Formula
   end
 
   resource "html" do
-    url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.17/otp_doc_html_27.3.4.17.tar.gz"
-    sha256 "177c90ae44f4f494819c575d55238a5602cc1aff176ddbd16f6b4fbe797bfeec"
+    url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.21/otp_doc_html_27.3.4.21.tar.gz"
+    sha256 "3ee2f3c470b1f704e19a60ff403d95a31ceab4f91e0d885546b5aa27360623e4"
 
     livecheck do
       formula :parent
@@ -55,6 +57,8 @@ class ErlangAT27 < Formula
     end
   end
 
+  allow_network_access! :test
+
   def install
     ex_doc_url = (buildpath/"make/ex_doc_link").read.strip
     odie "`ex_doc` resource needs updating!" if ex_doc_url != resource("ex_doc").url
@@ -67,13 +71,14 @@ class ErlangAT27 < Formula
     # Do this if building from a checkout to generate configure
     system "./otp_build", "autoconf" unless File.exist? "configure"
 
-    wxwidgets = deps.find { |dep| dep.name.match?(/^wxwidgets(@\d+(\.\d+)*)?$/) }.to_formula
+    wxwidgets = dep("wxwidgets").to_formula
     wx_config = wxwidgets.opt_bin/"wx-config-#{wxwidgets.version.major_minor}"
 
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --enable-dynamic-ssl-lib
       --with-odbc=#{formula_opt_prefix("unixodbc")}
-      --with-ssl=#{formula_opt_prefix("openssl@3")}
+      --with-ssl=#{openssl_prefix}
       --without-javac
       --with-wx-config=#{wx_config}
     ]

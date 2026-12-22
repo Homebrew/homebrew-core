@@ -1,8 +1,8 @@
 class Grafana < Formula
   desc "Gorgeous metric visualizations and dashboards for timeseries databases"
   homepage "https://grafana.com"
-  url "https://github.com/grafana/grafana/archive/refs/tags/v13.2.1.tar.gz"
-  sha256 "4b410340987a5d8090d5b39d9312095b1009f20f2e27c9a50f65da6cf74a9962"
+  url "https://github.com/grafana/grafana/archive/refs/tags/v13.4.0.tar.gz"
+  sha256 "b1e8b23b2e5cfdc5979d122f305951803ae600c648f084f6d212461abe5d2b51"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/grafana.git", branch: "main"
 
@@ -12,16 +12,17 @@ class Grafana < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b05775651d636123367546cd375327f4fe24a2149a9ede255f404af67314ec7a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0c57d40dcca3ac5bd47040dd40f707637b2c36c13fdd2d95af421984a5515a46"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "13e1d70f7b868c54e37b0329925e9085c8049fa2884d9372f4f3af7c74a8c500"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "97c6d0cee6b827c86d69ee9c3428c1de605e9ab5f069f4c6383e6b51d99bb6f7"
-    sha256 cellar: :any,                 x86_64_linux:  "0df3037a5bc92e3bdb24abfc32aca3e9e6f88f7aaf80023bfc07e92550c696e6"
+    manifest_sha256 "c249fdff70442466b4620f812523be90ec56913993d125ba3827294dd885f149"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f67f5b90cfbc77f3e9be4cf8befe6418bdb763af2bb0c4be431b7a90131573c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "847c6b050b65cd841ef6401a3f2ee4e9fc0aa44a34a1c29500a09dbc4893c2f2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5af03ab6ec6877a61f0b573325dae7b23f59d8e3156fb6361da153b26df57ddf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ae7b11eea02b118bd2508f74653b1c1ea851b530f3b8bb1f77aab13fd71ea372"
+    sha256 cellar: :any,                 x86_64_linux:      "e407cf23a1e1747ea1c06e2d6c1d7584c115ca67fd48ad8fca8c588a9be585d5"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
-  depends_on "yarn" => :build
+  depends_on "pnpm" => :build
 
   uses_from_macos "python" => :build
 
@@ -29,6 +30,17 @@ class Grafana < Formula
     depends_on "fontconfig"
     depends_on "freetype"
     depends_on "zlib-ng-compat"
+  end
+
+  # `test do` block runs a local server
+  allow_network_access! :test
+
+  def fetch
+    ENV["NODE_OPTIONS"] = "--max-old-space-size=8000"
+    ENV["npm_config_build_from_source"] = "true"
+
+    system "go", "mod", "download"
+    system "pnpm", "with", "current", "fetch", "--ignore-scripts"
   end
 
   def install
@@ -40,13 +52,17 @@ class Grafana < Formula
     system "make", "gen-go"
     system "make", "build-backend"
 
-    system "yarn", "install", "--immutable"
-    system "yarn", "build"
+    # Avoid Nx daemon and plugin worker sockets, which the build sandbox blocks
+    ENV["NX_DAEMON"] = "false"
+    ENV["NX_ISOLATE_PLUGINS"] = "false"
+    system "pnpm", "--offline", "with", "current", "build"
 
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "amd64" : Hardware::CPU.arch.to_s
     bin.install buildpath/"bin"/os/arch/"grafana"
 
+    # Require an explicit configuration change to accept remote connections.
+    inreplace ["conf/defaults.ini", "conf/sample.ini"], "http_addr =", "http_addr = 127.0.0.1"
     cp "conf/sample.ini", "conf/grafana.ini.example"
     pkgetc.install "conf/sample.ini" => "grafana.ini"
     pkgetc.install "conf/grafana.ini.example"
@@ -75,13 +91,14 @@ class Grafana < Formula
 
     cp_r pkgshare.children, testpath
     port = free_port
-    pid = spawn bin/"grafana", "server", "--homepath", pkgshare,
-            "cfg:server.http_port=#{port}",
-            "cfg:default.paths.data=#{testpath}/data",
-            "cfg:log.mode=file"
-    sleep 30
-    assert_match "ok", shell_output("curl -fs http://localhost:#{port}/api/health")
-  ensure
-    Process.kill("TERM", pid)
+    with_test_process(bin/"grafana", "server", "--homepath", pkgshare,
+                      "cfg:server.http_port=#{port}",
+                      "cfg:default.paths.data=#{testpath}/data",
+                      "cfg:default.paths.logs=#{testpath}/log",
+                      "cfg:log.mode=file") do
+      sleep 30
+      assert_match "ok", shell_output("curl -fs http://localhost:#{port}/api/health")
+      assert_match "address=127.0.0.1:#{port}", (testpath/"log/grafana.log").read
+    end
   end
 end

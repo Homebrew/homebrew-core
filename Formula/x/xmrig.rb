@@ -1,8 +1,8 @@
 class Xmrig < Formula
   desc "Monero (XMR) CPU miner"
   homepage "https://xmrig.com/"
-  url "https://github.com/xmrig/xmrig/archive/refs/tags/v6.26.0.tar.gz"
-  sha256 "5005144e78571f26586410c2b2ede2b0c72afe22f97f1708ea24cfb253c3939b"
+  url "https://github.com/xmrig/xmrig/archive/refs/tags/v6.27.0.tar.gz"
+  sha256 "4cf0895edae1e32042c8c0103c4a9d1fa3b3a0bf8a81ce7733ad6539514b48f0"
   license "GPL-3.0-or-later"
   head "https://github.com/xmrig/xmrig.git", branch: "dev"
 
@@ -12,18 +12,20 @@ class Xmrig < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "692f6ffb157058a5aaa59129c0d89bc74092c983c3b6b3a01af358f6727feb2f"
-    sha256 cellar: :any,                 arm64_sequoia: "42d39fb1d004624f28b37d5b4b8c83346872bbdb6e3b377b4fcead6a1392d5f3"
-    sha256 cellar: :any,                 arm64_sonoma:  "f5cd258c8fb7cba3df39ee774010fc39a6eb3942a6f57e3e42aa19da9929aeb0"
-    sha256 cellar: :any,                 sonoma:        "174150b95684a5c1028b8e357b1ee237bd6a8f05fe0449272ced4890b052661d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "739a3ddf564aa207c96c05746aeed50a8b7dd9497adf9572e044984f2d5d52b7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "eb396eb41ae6942456d4aacef16ae8d0fb7a3e3b348e6406ec36f2cdd3dc8205"
+    manifest_sha256 "399bbc4d269a1b47a5cc932ca97b6158370d9924a6a72baa9607cf5917106455"
+    sha256 cellar: :any, arm64_golden_gate: "d7b0e0979d5724c65f87ac4fc6681188d637295ce18abccbef476c91abd647d6"
+    sha256 cellar: :any, arm64_tahoe:       "6f7f6d658e7d44d02ae660c50b9726da9d8f416f3388d02357e6bd694294f9d5"
+    sha256 cellar: :any, arm64_sequoia:     "dc7663cbff813e1d9f1969e6333a4863a012580e916964867d294d5aaf9c6936"
+    sha256 cellar: :any, arm64_linux:       "313894b2704cfcc72382a6028f88c8fd7bcb7f6fda1d47e3bb9977d2dd490863"
+    sha256 cellar: :any, x86_64_linux:      "f5256cc3e52e2fc7ed9b9db5566344af7601b24ad8825ee8cbeacd1665c66a6b"
   end
 
   depends_on "cmake" => :build
   depends_on "hwloc"
   depends_on "libuv"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  allow_network_access! :test
 
   def install
     # Use shared OpenSSL on macOS. In cmake/OpenSSL.cmake:

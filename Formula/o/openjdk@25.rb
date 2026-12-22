@@ -1,8 +1,8 @@
 class OpenjdkAT25 < Formula
   desc "Development kit for the Java programming language"
   homepage "https://openjdk.org/"
-  url "https://github.com/openjdk/jdk25u/archive/refs/tags/jdk-25.0.4.1-ga.tar.gz"
-  sha256 "1e5908f90d732e0ed3f737aac7603863c2cc157e464e036ac0accadb87af4391"
+  url "https://github.com/openjdk/jdk25u/archive/refs/tags/jdk-25.0.5.1-ga.tar.gz"
+  sha256 "b4a28f325bc5f38f87c13489a5825613bba78a0e55ebe4202a993e982c62922e"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class OpenjdkAT25 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c8213a28dbfae072498205cfe160a62e4cdcacd6f8f0b437cd7432e053f358c7"
-    sha256 cellar: :any, arm64_sequoia: "b677cf89896c762f1504c2ebff7b3356ce3d328fbe12dc5ef3f4788e7e9db0eb"
-    sha256 cellar: :any, arm64_sonoma:  "2ea2061a48c1becdb312229da028c4b4a0a576a272bf33f2011574ee4b868005"
-    sha256 cellar: :any, sonoma:        "8a89fe789e457c24a0c532e08e1dac46494feebf569ba274ad27405effddc12e"
-    sha256               arm64_linux:   "125aed54ff2195afb6b3e7f60f003dcbddf922600be2b39ac0a9399136901fb3"
-    sha256               x86_64_linux:  "6620d9ad7e34506d0e052c06dd9bc08561f07233028714e10903ab1020e1532a"
+    manifest_sha256 "034698dd60e165282d89e25f47dc4189063927ba55ec85cf96f883721e1c79a2"
+    sha256 cellar: :any, arm64_golden_gate: "096cc4ebdba3dcb78f084bf1b2f462cac495d46cd60b6be4b4f8a7d35c6bddfe"
+    sha256 cellar: :any, arm64_tahoe:       "35067910d9b2255378bc5919130f52c56fe387550ce32ca9f7ab035eaebc56b5"
+    sha256 cellar: :any, arm64_sequoia:     "e48c1a92f9433bdf5fee5c604cd8d6b1a4a1c8aad32a1ac9a42597528d89354e"
+    sha256               arm64_linux:       "5317a80f99ad65a5f418bc9c2eb3212d229215f54c3539bccec3c4382e082230"
+    sha256               x86_64_linux:      "3c97667d02720e0dcb55fa053506259ab749f4f807431657754663340eb58685"
   end
 
   keg_only :versioned_formula
@@ -78,6 +78,9 @@ class OpenjdkAT25 < Formula
       end
     end
   end
+
+  # uses local ports during build process
+  allow_network_access! :build
 
   def install
     boot_jdk = buildpath/"boot-jdk"

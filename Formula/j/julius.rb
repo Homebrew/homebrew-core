@@ -7,12 +7,14 @@ class Julius < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "b57b4070b691f3335a89ccbe7bc8160cf89ea13740554fe7bc139a44e27225fc"
-    sha256 cellar: :any,                 arm64_sequoia: "90626fdb7e40c9ddfb802d560b463a0a986cdc78ce9f3299560981784c7234c2"
-    sha256 cellar: :any,                 arm64_sonoma:  "5489d866714d1a191332dea80d20443dc097780a68ae3983883be5505f3406a1"
-    sha256 cellar: :any,                 sonoma:        "bd47f837c69920f2fe4149028757fe97a97f5790d9f33ab33a023ffbabc6e332"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b68ee6c4454bf90a201afdeb9877d96bcd69db13177ad1b16bfe8f598e53d18f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "96922bc16267b3d31de8ff17570f1d163af94fd268168470ef560587b2059511"
+    manifest_sha256 "bcc8eb8c1d94533653ace603ad07c381476b2360d7b5904c4af490f396a6f0fd"
+    sha256 cellar: :any,                 arm64_golden_gate: "658206c6190ae0f7aae3c08f44a8a1dae78040c81dc565cb45c7f2f2c3345307"
+    sha256 cellar: :any,                 arm64_tahoe:       "b57b4070b691f3335a89ccbe7bc8160cf89ea13740554fe7bc139a44e27225fc"
+    sha256 cellar: :any,                 arm64_sequoia:     "90626fdb7e40c9ddfb802d560b463a0a986cdc78ce9f3299560981784c7234c2"
+    sha256 cellar: :any,                 arm64_sonoma:      "5489d866714d1a191332dea80d20443dc097780a68ae3983883be5505f3406a1"
+    sha256 cellar: :any,                 sonoma:            "bd47f837c69920f2fe4149028757fe97a97f5790d9f33ab33a023ffbabc6e332"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b68ee6c4454bf90a201afdeb9877d96bcd69db13177ad1b16bfe8f598e53d18f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "96922bc16267b3d31de8ff17570f1d163af94fd268168470ef560587b2059511"
   end
 
   depends_on "libsndfile"
@@ -27,6 +29,8 @@ class Julius < Formula
   # https://github.com/julius-speech/julius/pull/184
   patch :DATA
 
+  deny_network_access!
+
   def install
     # Workaround for Xcode 15
     ENV.append_to_cflags "-Wno-incompatible-function-pointer-types" if DevelopmentTools.clang_build_version >= 1500
@@ -37,7 +41,7 @@ class Julius < Formula
 
     args = ["--disable-silent-rules", "--mandir=#{man}"]
     # Help old config scripts identify arm64 linux
-    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
     system "./configure", *args, *std_configure_args
     system "make"

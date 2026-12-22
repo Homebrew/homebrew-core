@@ -1,10 +1,11 @@
 class Xterm < Formula
   desc "Terminal emulator for the X Window System"
   homepage "https://invisible-island.net/xterm/"
-  url "https://invisible-mirror.net/archives/xterm/xterm-411.tgz"
-  mirror "https://deb.debian.org/debian/pool/main/x/xterm/xterm_411.orig.tar.gz"
-  sha256 "969be283670deadd66934865c4de6c5ab045e3a3facc2b228decf91a20d8c36c"
+  url "https://invisible-mirror.net/archives/xterm/xterm-414.tgz"
+  mirror "https://deb.debian.org/debian/pool/main/x/xterm/xterm_414.orig.tar.gz"
+  sha256 "1c51b31fa05e07cc4d9f18d72b1ceb5cb7bebb6575118f99e6fe2539467ad2b4"
   license all_of: ["X11", "HPND"]
+  compatibility_version 1
 
   livecheck do
     url "https://invisible-mirror.net/archives/xterm/"
@@ -12,12 +13,12 @@ class Xterm < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "e5e7f1d9766d3d68998f905f32ea072ecc3e421d3f751e8b5154e7f7c86d6f31"
-    sha256 arm64_sequoia: "5dd565028ba9c7cd23933a19ddf73cd642062fb1bef1dfedb5b78c711682c756"
-    sha256 arm64_sonoma:  "f8cff5dcf5084a404cd1cc5af487197142b8d93fb3b09a96fbdbc9a2a5eba6dc"
-    sha256 sonoma:        "f741af446258362271c29ee027386abf89efe0b2efa4078a18b973c1bca6e9e7"
-    sha256 arm64_linux:   "fa56ca77e6349081a6ff8e5277fd62bdcc32c7a86bb39a8d01e3597bb37c8e9a"
-    sha256 x86_64_linux:  "9a7801b7a49db67ad3ccc12bf5712f366ac27b0376788c00a2277f817d3c908f"
+    manifest_sha256 "3329d826488036eba5287dd4fe0b2c921d2c60bbe15d66ec688f3a430b8f6dd0"
+    sha256 arm64_golden_gate: "06bf78079c92ab37a758ca20b6a2832e00637cc8f32359757e39d126f9b758df"
+    sha256 arm64_tahoe:       "65be2e6fbccb22a22337c2e49c6442828dbdd20b451290fc1b75cd2d0680131d"
+    sha256 arm64_sequoia:     "d9c21e314ac3af8b376016e4c1f0288918229c390e1764928ff4c2fc4819a93e"
+    sha256 arm64_linux:       "4593b3c546e4c24eef682917232cc02ea1ef85f914ae5dc2478a1513132c7ad3"
+    sha256 x86_64_linux:      "254ed411e47f06e435c9928a8d66d1ebae9e3b619ed3357b7ad4d233b42ef122"
   end
 
   depends_on "pkgconf" => :build
@@ -34,6 +35,8 @@ class Xterm < Formula
   depends_on "libxt"
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args

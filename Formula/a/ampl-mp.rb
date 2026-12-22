@@ -1,8 +1,8 @@
 class AmplMp < Formula
   desc "Open-source library for mathematical programming"
   homepage "https://ampl.com/"
-  url "https://github.com/ampl/mp/archive/refs/tags/v4.1.0.tar.gz"
-  sha256 "c75274fe2ef8b61f67826267e3c2cb339021c62d724659ab89a5b63c3959067d"
+  url "https://github.com/ampl/mp/archive/refs/tags/v4.2.1.tar.gz"
+  sha256 "800c5f69a15f9e7bb543f429fcae02a917c1d9365e609a52ed80663b31a80cd9"
   license "MIT"
 
   livecheck do
@@ -11,22 +11,25 @@ class AmplMp < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "30101ed35bf353b25c5224e894becb501685e269097aa0877a9a4c286a6bd921"
-    sha256 cellar: :any,                 arm64_sequoia: "46d3b4c4c29281c043ee2206f12e45d5ee5dba76ca6408f30c94a6263ff02bd5"
-    sha256 cellar: :any,                 arm64_sonoma:  "000e6da1549a75a543cff02b98e31f777151bd9edca3d6908e06c7c11e2b3fbe"
-    sha256 cellar: :any,                 sonoma:        "fe02fb7f4695515aabb254a421a0f6033e859593769792ba37900eb2c43810d0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cb19ab7bf83a1e77ff0c031e42ae25e2ec352d323e458eba67d3d96dd77eb06a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fd14cb46a1706778ca2fe9d203ff74a90fb9c7d88dd8dd4eb3b3bb9dd53ced4a"
+    manifest_sha256 "6ba09fbfc9387e35dc2579f831a6f7e6d8ead0343ddcc6215190b88b7863b12c"
+    sha256 cellar: :any, arm64_golden_gate: "2694e480ea5f65152d17fb741aa6cae2095beeb7920ac5769d5744e2c1c0ba19"
+    sha256 cellar: :any, arm64_tahoe:       "edd7fd778c50bb9ba1c719fd00323f8560ff8e3adf0e3216a95215961117043f"
+    sha256 cellar: :any, arm64_sequoia:     "f000a45a16bf1a93b297689cc72879293db23e3928bad674fa1d4dcccda879f6"
+    sha256 cellar: :any, arm64_linux:       "6cb8595a71369176cefcf5e4131ec311e0984e0ab4578db23d92d89c6557bf76"
+    sha256 cellar: :any, x86_64_linux:      "f527f89fca9a3e455c435ddc76ec8e6a6009c009bbd30e0e99797691424aac22"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
+    executable_rpath = rpath(source: libexec/"bin")
     args = %W[
       -DAMPL_LIBRARY_DIR=#{libexec}/bin
       -DBUILD_SHARED_LIBS=ON
       -DBUILD_TESTS=OFF
-      -DCMAKE_INSTALL_RPATH=#{rpath};#{rpath(source: libexec/"bin")}
+      -DCMAKE_INSTALL_RPATH=#{rpath};#{executable_rpath}
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args

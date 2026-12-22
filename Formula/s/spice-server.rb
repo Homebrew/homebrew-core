@@ -4,17 +4,16 @@ class SpiceServer < Formula
   url "https://gitlab.freedesktop.org/-/project/62/uploads/54a0f9f5d1840e1ad8060cb560f3dde6/spice-0.16.0.tar.bz2"
   sha256 "0a6ec9528f05371261bbb2d46ff35e7b5c45ff89bb975a99af95a5f20ff4717d"
   license "LGPL-2.1-or-later"
-  revision 1
+  revision 2
   head "https://gitlab.freedesktop.org/spice/spice.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "07095428a0e9637309224c9dc6302a91caa37e2b22f8a678bf5c2a21d250b7ee"
-    sha256 cellar: :any,                 arm64_sequoia: "0f9f963c11eb9ee7b46b8a0bbf09d6bf41c5aed8f9efee35bfd8f79876c3fc48"
-    sha256 cellar: :any,                 arm64_sonoma:  "ca403a88aa347d491f11d11a909293a90ac40253200cadc91c6ec6f62e3a628e"
-    sha256 cellar: :any,                 sonoma:        "222e8fd73393fb53e9b48f137d4d68abc5be1c7d99dfdeb54f430ac31af2c2a2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "896f8baf333c39adb63fc0e59a7169a09e2b667d992d1d0ae305cdfa1703ecb3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e5a261c1f9a99a02795a3530791493d4992ca792c5f9ba30204149b47a0701df"
+    manifest_sha256 "100c6c571081999174c728eab6e0614deacb5f96dc1bcc105c6cfb9e873de392"
+    sha256 cellar: :any, arm64_golden_gate: "ee519d2b1a6707336149094a3c67985f2645c917af937939db333cd21a3b9c1e"
+    sha256 cellar: :any, arm64_tahoe:       "208555b9383d1016fde6343e6b92d2b5ca89928b7d743675198f921566cebc43"
+    sha256 cellar: :any, arm64_sequoia:     "853367dd10048ed383c9a3544996ff80d40988f19d5312de43d60d628fa3eaac"
+    sha256 cellar: :any, arm64_linux:       "687aa0dc9759407b83f0f256cacbf1b4806c706c955aa1ddca9aee97fb9924cf"
+    sha256 cellar: :any, x86_64_linux:      "aaca9b5de28152a0cb015cddd822fcdc1943372713b968399b7bd7b3c0b8bd8b"
   end
 
   depends_on "spice-protocol" => [:build, :test]
@@ -24,7 +23,7 @@ class SpiceServer < Formula
   depends_on "gstreamer"
   depends_on "jpeg-turbo"
   depends_on "lz4"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "opus"
   depends_on "orc"
   depends_on "pixman"
@@ -40,11 +39,16 @@ class SpiceServer < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       --sysconfdir=#{etc}
       --localstatedir=#{var}
     ]
+    # Avoid running gst-inspect-1.0 which stalls in macOS sandbox.
+    # GStreamer is still enabled when checks cannot run.
+    args << "ac_cv_path_GST_INSPECT_1_0=" if OS.mac?
 
     system "./configure", *args, *std_configure_args
     system "make"
@@ -61,6 +65,7 @@ class SpiceServer < Formula
           return 0;
       }
     C
+
     flags = shell_output("pkg-config --cflags --libs spice-server").chomp.split
     system ENV.cc, "test.c", *flags, "-o", "test"
 

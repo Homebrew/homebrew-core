@@ -1,11 +1,12 @@
 class Clojure < Formula
   desc "Dynamic, general-purpose programming language"
   homepage "https://clojure.org"
-  url "https://github.com/clojure/brew-install/releases/download/1.12.6.1673/clojure-tools-1.12.6.1673.tar.gz"
-  mirror "https://download.clojure.org/install/clojure-tools-1.12.6.1673.tar.gz"
-  sha256 "fe9194858e75d5af13c2e2aff92d710674d5bc5105f2b42f90a7d94d82ec023c"
+  url "https://github.com/clojure/brew-install/releases/download/1.12.8.1686/clojure-tools-1.12.8.1686.tar.gz"
+  mirror "https://download.clojure.org/install/clojure-tools-1.12.8.1686.tar.gz"
+  sha256 "0615476c9e4f36212169653b7023a9a9703133c32c98d386b187bfb0c8f8d059"
   license "EPL-1.0"
   version_scheme 1
+  compatibility_version 1
 
   livecheck do
     url "https://raw.githubusercontent.com/clojure/homebrew-tools/master/Formula/clojure.rb"
@@ -13,13 +14,16 @@ class Clojure < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "893e1fe8b5ea2a4edf542be6e5fab5e6539dacf0401c90da840881a36576aa85"
+    manifest_sha256 "90dd9288fd4f5f6f63dd019386ea2fedd4e9744160d552d0b3eb1746dd8ce20c"
+    sha256 cellar: :any_skip_relocation, all: "a2dcd1d0222f167ab350bf8d64fe16465c3df95044852e0ebb9e327660897a7e"
   end
 
   depends_on "openjdk"
   depends_on "rlwrap"
 
   uses_from_macos "ruby" => :build
+
+  allow_network_access! :test
 
   def install
     system "./install.sh", prefix

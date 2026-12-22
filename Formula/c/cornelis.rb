@@ -8,12 +8,14 @@ class Cornelis < Formula
 
   bottle do
     rebuild 2
-    sha256 cellar: :any, arm64_tahoe:   "823e1f7d48f7728b1938bfdc6f13d5d019eed5aea1dcaf0ffe76c0bf023b5c1d"
-    sha256 cellar: :any, arm64_sequoia: "4c512b4a244010948e8610c46841d572bbbb27c6e9240a1b755a42cabafcfb51"
-    sha256 cellar: :any, arm64_sonoma:  "c7646126bbcbc556b004d0a9d3ebd6339d6bdb5e2fdd05f290aa60dd24f1193e"
-    sha256 cellar: :any, sonoma:        "dea66e9e498f4fc6ef595c67b62c522361bccff0e9432e438c021ac4768e39f2"
-    sha256 cellar: :any, arm64_linux:   "8c6c596bab2944981e4a97e71ea42feedb60fbca35276e20cad140bfc3f6ffcd"
-    sha256 cellar: :any, x86_64_linux:  "9ddb0a476cd96d13c732d6e41464ca3308279ff2918aeb2dc88d2be38135447d"
+    manifest_sha256 "941c681af3285dadf2b9536be379cca3d680fdd38352314110edb7a12f8d9089"
+    sha256 cellar: :any, arm64_golden_gate: "ef9be5bb0bae4f7873bc5dd6e20ccec100eb7e60f46df7d62c206774d811c7b8"
+    sha256 cellar: :any, arm64_tahoe:       "823e1f7d48f7728b1938bfdc6f13d5d019eed5aea1dcaf0ffe76c0bf023b5c1d"
+    sha256 cellar: :any, arm64_sequoia:     "4c512b4a244010948e8610c46841d572bbbb27c6e9240a1b755a42cabafcfb51"
+    sha256 cellar: :any, arm64_sonoma:      "c7646126bbcbc556b004d0a9d3ebd6339d6bdb5e2fdd05f290aa60dd24f1193e"
+    sha256 cellar: :any, sonoma:            "dea66e9e498f4fc6ef595c67b62c522361bccff0e9432e438c021ac4768e39f2"
+    sha256 cellar: :any, arm64_linux:       "8c6c596bab2944981e4a97e71ea42feedb60fbca35276e20cad140bfc3f6ffcd"
+    sha256 cellar: :any, x86_64_linux:      "9ddb0a476cd96d13c732d6e41464ca3308279ff2918aeb2dc88d2be38135447d"
   end
 
   depends_on "cabal-install" => :build

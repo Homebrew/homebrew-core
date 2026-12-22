@@ -7,8 +7,11 @@ class DbVcs < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "cc8140ac8fb265dfc3dfe3234d1d6b0d744b75cfb4395cf17e1b13d21a608339"
     sha256 cellar: :any_skip_relocation, all: "babb3e6342f742d8b4ffa1773605d2c946d01c67829bcaaaa71b701781d99ddf"
   end
+
+  deny_network_access!
 
   def install
     libexec.install "db"

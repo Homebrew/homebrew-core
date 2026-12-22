@@ -1,9 +1,10 @@
 class Webkitgtk < Formula
   desc "GTK interface to WebKit"
   homepage "https://webkitgtk.org"
-  url "https://webkitgtk.org/releases/webkitgtk-2.52.6.tar.xz"
-  sha256 "179a2ea3f8f6edd4be7f31fdc55afc57bd0729f1fba648c61d4181539ac116fc"
+  url "https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz"
+  sha256 "006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url "https://webkitgtk.org/releases/"
@@ -11,17 +12,19 @@ class Webkitgtk < Formula
   end
 
   bottle do
-    sha256 arm64_linux:  "8fc4c719033499d238b82fec25bdf77f343d6f1e08f8a353df227e4bdda0635e"
-    sha256 x86_64_linux: "e9658205d7b4ecc1e97eed4659e4ae9c4ef491a0e53644e3b42d7ee1579958c2"
+    manifest_sha256 "82fed00a4d0beeccf2186d2f0d8eb9b0c2f45abbbfa732937cc5ec202fa037b0"
+    sha256 arm64_linux:  "8c5eb4d42f6b7939684594d8aca64a5de8f7b846f7341aa09924356885885497"
+    sha256 x86_64_linux: "84a7856179c4e12a222722650f1d5aed52d1dfed8b1e03a73b4c4f8a95282d12"
   end
 
   depends_on "cmake" => :build
   depends_on "gettext" => :build
   depends_on "gobject-introspection" => :build
   depends_on "gperf" => :build
+  depends_on "ninja" => :build
   depends_on "perl" => :build
   depends_on "pkgconf" => [:build, :test]
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "ruby" => :build
   depends_on "unifdef" => :build
   depends_on "at-spi2-core"
@@ -35,7 +38,7 @@ class Webkitgtk < Formula
   depends_on "gstreamer"
   depends_on "gtk+3"
   depends_on "harfbuzz"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "jpeg-turbo"
   depends_on "jpeg-xl"
   depends_on "libavif"
@@ -67,6 +70,8 @@ class Webkitgtk < Formula
   depends_on "wpebackend-fdo"
   depends_on "zlib-ng-compat"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DPORT=GTK
@@ -83,7 +88,7 @@ class Webkitgtk < Formula
       -DPython_EXECUTABLE=#{python3}
     ]
 
-    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", "-G", "Ninja", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

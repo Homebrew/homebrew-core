@@ -1,8 +1,8 @@
 class Tinymist < Formula
   desc "Services for Typst"
   homepage "https://myriad-dreamin.github.io/tinymist/"
-  url "https://github.com/Myriad-Dreamin/tinymist/archive/refs/tags/v0.15.4.tar.gz"
-  sha256 "5dfdc9b055e39d4e645d778747b0e24a3395afaeb835603bfba8db9286a552cb"
+  url "https://github.com/Myriad-Dreamin/tinymist/archive/refs/tags/v0.15.14.tar.gz"
+  sha256 "e6ed9d6482e73dac7a2c865ca4b1adc8e5e9d5249e23d5fd6fe0ef90bf48f852"
   license "Apache-2.0"
   head "https://github.com/Myriad-Dreamin/tinymist.git", branch: "main"
 
@@ -15,14 +15,18 @@ class Tinymist < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "26737b65e5af51501b1c24be2a52b39471209d1e177ce808c2808e17278de13a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7741900260c8bd58632fa9735cc014f98bf4fe618b8ba106100d2878c9daaf87"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c00756f4961983e62e594681e34728d0ce1f560bab73a5e0830619486efcd147"
-    sha256 cellar: :any,                 arm64_linux:   "ff313a3fd58d1e3855512928739682fbaa2c940757f4275b3ecc274cc5d0d1cd"
-    sha256 cellar: :any,                 x86_64_linux:  "aface4b71d60ff4af62bb3d59496ccce6f18ed197d2e57125379c78edd6fc163"
+    manifest_sha256 "f15a0dab8643568402ceff4c1acfd88f601667dc41df4ad9120b5c040c239f04"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eca2127682217b5ce94d64732af0071439d5bca02e2624d41e6051f8c43ab1fe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52f2ef1f4cf943a92f505e5aba1a153d22c4dc653098cb1a77558c5f29f0cd5e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "85934238a9aaff4ad57eb031a221b920f53aecefa3d111439b9e38afb00fbf42"
+    sha256 cellar: :any,                 arm64_linux:       "8f8cb015ccd55abdbd338015514877813512bcd09598363d91bc55d8c496b4bd"
+    sha256 cellar: :any,                 x86_64_linux:      "59f21bc141c909e33424d652af8e77614716bd50ad7f1facb9deda73634077cf"
   end
 
   depends_on "rust" => :build
+
+  # `tinymist` uses `cargo_metadata` in build script, which fetches `crates.io` data
+  allow_network_access! :build
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/tinymist-cli")

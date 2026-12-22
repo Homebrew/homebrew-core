@@ -1,20 +1,26 @@
 class ImessageExporter < Formula
   desc "Command-line tool to export and inspect local iMessage database"
   homepage "https://github.com/ReagentX/imessage-exporter"
-  url "https://github.com/ReagentX/imessage-exporter/archive/refs/tags/4.2.0.tar.gz"
-  sha256 "3b5edd3d3e5387c96c44bcfc5cb21702426d816339091d100323a6564c6962f0"
+  url "https://github.com/ReagentX/imessage-exporter/archive/refs/tags/5.0.1.tar.gz"
+  sha256 "4c1f3ce78b36547c68196a5d4557b1bdf6864e3cc542930b523938d71985a1a7"
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d73061b9f2c1e5141469e5db62f61a38ab947cf194c140981805dfc8188acf2b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8e5b42547e4fed80fb089954fcc09a40ad2120be3e135329d75f90693dc6aba8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "50bfda58d4f7e6f0f6e42a93a639b18a9379dbfdd369c45ac8005d679b2f6169"
-    sha256 cellar: :any_skip_relocation, sonoma:        "38675a4d99a31f22f8aaeb035afafbd078da6325b6272df3d8bed32f75a93e3c"
-    sha256 cellar: :any,                 arm64_linux:   "7399e3b6a6e2337eeef9d45f78719d19dba2df8e6ce913b06e55ef36d5ddf670"
-    sha256 cellar: :any,                 x86_64_linux:  "cb14d97ab80246b437302d1ea2ce9a47c9b42505d020cb367aa51d3f6e29010a"
+    manifest_sha256 "c7d04a6d99d335065a65b63d8765cab7f730ab56e58170385a63eb40c54db799"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c387d20eb047a541f114dcbc23bec32f7cf846b62b2d5bc803df3a745a5634fc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bca89660d3df455c6eddc0f2ca0a70f4b40cb2b7a5aeeaf22273be47c6ed6d71"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cfde0edfde7c933affebd47d94440092197ce2aa068606ca50a1738b112fcdbc"
+    sha256 cellar: :any,                 arm64_linux:       "01fe1303be39b21abb45e86ff2f1f1cc0c71035ec9e2406474dc19df2f1a2b8d"
+    sha256 cellar: :any,                 x86_64_linux:      "74dc16d6785c5924ae83e2d15a028d757c32b223b78a3452b9688edc69560e4d"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     # manifest set to 0.0.0 for some reason, matching upstream build behavior

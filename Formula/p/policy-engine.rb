@@ -1,21 +1,27 @@
 class PolicyEngine < Formula
   desc "Unified Policy Engine"
   homepage "https://github.com/snyk/policy-engine"
-  url "https://github.com/snyk/policy-engine/archive/refs/tags/v1.1.4.tar.gz"
-  sha256 "fbb133fc5eeec783f147b6abc7658faab4e3f697df5c49d0ecbf77ecb42f92f8"
+  url "https://github.com/snyk/policy-engine/archive/refs/tags/v1.1.9.tar.gz"
+  sha256 "a582969de0a55c411bd2cc3e49ede4129f9ade3d966b7640c5bc0978ca18b27e"
   license "Apache-2.0"
   head "https://github.com/snyk/policy-engine.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f20b6f93b48b346baa7f1408564fcc60cb8b79d98e6032798826cb2e32d7de46"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f20b6f93b48b346baa7f1408564fcc60cb8b79d98e6032798826cb2e32d7de46"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f20b6f93b48b346baa7f1408564fcc60cb8b79d98e6032798826cb2e32d7de46"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5df9371d84b177cb3f092d104c478479166b3d7e8483f04791b7e14b9a84ffd4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "88b4a1806b2fac092963000a3fa88321f5ecafeb56c3f3333f336ffc4b9d80f1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "cda1bc0e74c78999259e87c915304487ff2d3f29b4919f076f4f28bbc2ba549f"
+    manifest_sha256 "daa0aa8a2ad6244812319cf603906c4784a0632b7318d96a1e8212175283add8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7529266a00870cf0ddb8d015bcc36e93eae5b827d40d1cd20b8ad9571111f48a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7529266a00870cf0ddb8d015bcc36e93eae5b827d40d1cd20b8ad9571111f48a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7529266a00870cf0ddb8d015bcc36e93eae5b827d40d1cd20b8ad9571111f48a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "32bf44acbd1847aafed0a615baa99880aeaeb4895005d702bcccea21edfcdd32"
+    sha256 cellar: :any,                 x86_64_linux:      "969303e42a31bb9bbc0eec6e73ff1fc0d3c5256fe5135b7fc0a6bad782646998"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/snyk/policy-engine/pkg/version.Version=#{version}"

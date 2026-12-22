@@ -7,13 +7,15 @@ class Openslp < Formula
 
   bottle do
     rebuild 1
-    sha256 arm64_tahoe:   "03318a808866a33ea675a2520d6d889c9aa74f6817b9a30bed9bbc0cf4a6938d"
-    sha256 arm64_sequoia: "8ad62fa05cfa66977820ce7095c95f7f3f9573fe8c11565cc80adb9767bb3ae2"
-    sha256 arm64_sonoma:  "88497463ae4bc988432fe2ec15a032ee2f4ea3516d8915405a08256c265633ee"
-    sha256 sonoma:        "9f8b91c18c4a8e0738618531ad35f6068daa27cb6069362510622592113aada5"
-    sha256 ventura:       "517653bc27072c320f9159e57040c51d5ba0b4ea8b234bb5af9af55a9aea9f42"
-    sha256 arm64_linux:   "7f3de41c36959025ce20d867cfa90c065fba46d872b055d0b7c2a2e6a631b44d"
-    sha256 x86_64_linux:  "aa1988503f1e9688dfd80e0331392ab29a053e62197b60653e933ee1bc681efb"
+    manifest_sha256 "c02065d2c083185a09c47067a94beeb91354375c61197610342aac1125f3ea26"
+    sha256 arm64_golden_gate: "49ac73ddf88e8d725f7e0d56981afbd58b88558d6b226ea79a17ed8e43dc28cd"
+    sha256 arm64_tahoe:       "03318a808866a33ea675a2520d6d889c9aa74f6817b9a30bed9bbc0cf4a6938d"
+    sha256 arm64_sequoia:     "8ad62fa05cfa66977820ce7095c95f7f3f9573fe8c11565cc80adb9767bb3ae2"
+    sha256 arm64_sonoma:      "88497463ae4bc988432fe2ec15a032ee2f4ea3516d8915405a08256c265633ee"
+    sha256 sonoma:            "9f8b91c18c4a8e0738618531ad35f6068daa27cb6069362510622592113aada5"
+    sha256 ventura:           "517653bc27072c320f9159e57040c51d5ba0b4ea8b234bb5af9af55a9aea9f42"
+    sha256 arm64_linux:       "7f3de41c36959025ce20d867cfa90c065fba46d872b055d0b7c2a2e6a631b44d"
+    sha256 x86_64_linux:      "aa1988503f1e9688dfd80e0331392ab29a053e62197b60653e933ee1bc681efb"
   end
 
   # Last release on 2013-06-08 which has CVEs:
@@ -29,6 +31,8 @@ class Openslp < Formula
     file "Patches/libtool/configure-pre-0.4.2.418-big_sur.diff"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     # Workaround for arm64 macOS to use fallback global mutex as USE_APPLE_ATOMICS

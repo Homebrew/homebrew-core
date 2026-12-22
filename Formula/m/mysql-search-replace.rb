@@ -7,10 +7,13 @@ class MysqlSearchReplace < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "efd8d74bb4a7ad211a54367568e8ec2335e6d130646f19c161747b51b9601cdc"
     sha256 cellar: :any_skip_relocation, all: "83006f9192e3961c1251b9c11f255afe703ae3076598b2b148e211c18b6dba41"
   end
 
   depends_on "php"
+
+  deny_network_access!
 
   def install
     libexec.install "srdb.class.php"

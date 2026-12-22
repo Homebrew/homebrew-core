@@ -6,18 +6,20 @@ class Mp3check < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "7b728bb5db4fb551bba2fe2ca58a59ae28df476caa8457d4b9ee5d04811d77ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "5cd5050fc0ece72900fdee9f06144599fd519f2f62fa3ec3f8ed0af1e4805301"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "42c1f2ae16cad1568599d24fbf5ad30f8fab865e9c00dab2fc73eb32eba401d7"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "17d0d21d24eae65edccb72577dbc578d89d1660a7c95eda9c521c2ac27636f6a"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "ae74bb7b036881a560bb8de9ab44ef31cbdfc1d9c710fed0183de39c2fc5272f"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "c0c683cf446e72e17104142e290f2bf3fea6fd01fcf1534ba1c61c7d5a85bb05"
-    sha256 cellar: :any_skip_relocation, sonoma:         "5054f3206f9d33b896b7a7f17afd87494d8e8dfaf0e970a2cb53972dd2f2c31e"
-    sha256 cellar: :any_skip_relocation, ventura:        "8223c78bae026c58b1e0407a174a3614201b7bb909fcb8ad699973c61ba3406e"
-    sha256 cellar: :any_skip_relocation, monterey:       "f798432e9eae61bdf47178e912582b02d9482640375174d26714a59185e626db"
-    sha256 cellar: :any_skip_relocation, big_sur:        "943c98e4c93c300a781541927303207319ba030227a0e1dd123fd83abb782ad0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "8625b856fd021c64af2aac4b515ae9a8be25c0949231f6b7b24ba16b8df75b52"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "72769405fb206a5851bac35ea59bc0d4b7663c57a62cdc8bfa172fa21379130e"
+    manifest_sha256 "7561e131ea2458e74ba5d833e76494879e7c735f2128e22e777adaf5d91673b0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b60390fa5198adb9c61c0365f42d26f7dba3a3ab2290266bd46783b569d568f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b728bb5db4fb551bba2fe2ca58a59ae28df476caa8457d4b9ee5d04811d77ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5cd5050fc0ece72900fdee9f06144599fd519f2f62fa3ec3f8ed0af1e4805301"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "42c1f2ae16cad1568599d24fbf5ad30f8fab865e9c00dab2fc73eb32eba401d7"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "17d0d21d24eae65edccb72577dbc578d89d1660a7c95eda9c521c2ac27636f6a"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "ae74bb7b036881a560bb8de9ab44ef31cbdfc1d9c710fed0183de39c2fc5272f"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "c0c683cf446e72e17104142e290f2bf3fea6fd01fcf1534ba1c61c7d5a85bb05"
+    sha256 cellar: :any_skip_relocation, sonoma:            "5054f3206f9d33b896b7a7f17afd87494d8e8dfaf0e970a2cb53972dd2f2c31e"
+    sha256 cellar: :any_skip_relocation, ventura:           "8223c78bae026c58b1e0407a174a3614201b7bb909fcb8ad699973c61ba3406e"
+    sha256 cellar: :any_skip_relocation, monterey:          "f798432e9eae61bdf47178e912582b02d9482640375174d26714a59185e626db"
+    sha256 cellar: :any_skip_relocation, big_sur:           "943c98e4c93c300a781541927303207319ba030227a0e1dd123fd83abb782ad0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8625b856fd021c64af2aac4b515ae9a8be25c0949231f6b7b24ba16b8df75b52"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "72769405fb206a5851bac35ea59bc0d4b7663c57a62cdc8bfa172fa21379130e"
   end
 
   # Apply Debian patch to fix build with newer C++ standards
@@ -27,6 +29,8 @@ class Mp3check < Formula
     type :unofficial
     resolves "https://bugs.debian.org/925782"
   end
+
+  deny_network_access!
 
   def install
     ENV.deparallelize

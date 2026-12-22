@@ -5,14 +5,17 @@ class Tabixpp < Formula
   sha256 "c850299c3c495221818a85c9205c60185c8ed9468d5ec2ed034470bb852229dc"
   license "MIT"
   revision 1
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "c2c481a5e9c22baa108639438a9a73d383498d0740bc6737da4bbcb2c5baa50a"
-    sha256 cellar: :any,                 arm64_sequoia: "66dcd09bdde2e8848334ac572ef1cf5e893350a4476de5a7437aabd8d6795be3"
-    sha256 cellar: :any,                 arm64_sonoma:  "5ddca8d6a81ee2ce99ce56f9f3ae534e438ca10eaae1e845012ca009b2bf9d7d"
-    sha256 cellar: :any,                 sonoma:        "be2a81baac1d393b70c57ab6cb6570bfebe4b97bd02cd1c33e9adc9886d52497"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ea93a7029e5a870cf2182aa6f313683f8ea8b13bbb0e91e19818c374680784ca"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5eaf60a5353155dc333bc1ac5610b861275871aedb169b47d385fa0ee552caeb"
+    manifest_sha256 "8434addb05769ba808c552a0b7631fb8fe9fb660e1c9f1aa165f9a664706b213"
+    sha256 cellar: :any,                 arm64_golden_gate: "a175582af57dbc5b5fe66aa6646aa6a16b3d2c33ec4b02056056393c96cdbddb"
+    sha256 cellar: :any,                 arm64_tahoe:       "c2c481a5e9c22baa108639438a9a73d383498d0740bc6737da4bbcb2c5baa50a"
+    sha256 cellar: :any,                 arm64_sequoia:     "66dcd09bdde2e8848334ac572ef1cf5e893350a4476de5a7437aabd8d6795be3"
+    sha256 cellar: :any,                 arm64_sonoma:      "5ddca8d6a81ee2ce99ce56f9f3ae534e438ca10eaae1e845012ca009b2bf9d7d"
+    sha256 cellar: :any,                 sonoma:            "be2a81baac1d393b70c57ab6cb6570bfebe4b97bd02cd1c33e9adc9886d52497"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea93a7029e5a870cf2182aa6f313683f8ea8b13bbb0e91e19818c374680784ca"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5eaf60a5353155dc333bc1ac5610b861275871aedb169b47d385fa0ee552caeb"
   end
 
   depends_on "htslib"
@@ -25,6 +28,8 @@ class Tabixpp < Formula
     type :backport
     resolves "https://github.com/vcflib/tabixpp/pull/26"
   end
+
+  deny_network_access!
 
   def install
     htslib_include = formula_opt_include("htslib")

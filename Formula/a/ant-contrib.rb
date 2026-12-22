@@ -12,10 +12,13 @@ class AntContrib < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "7c1f27452453eee4d666c96878abce2bcc7fc8e850c723b0f629882478c0c823"
     sha256 cellar: :any_skip_relocation, all: "11f6456cf47128a33054e067467dd8186dfd6db33c85cf60bb8620e4a269fced"
   end
 
   depends_on "ant"
+
+  deny_network_access!
 
   def install
     (share/"ant").install "ant-contrib-1.0b3.jar"

@@ -1,8 +1,8 @@
 class Pumba < Formula
   desc "Chaos testing tool for Docker"
   homepage "https://github.com/alexei-led/pumba"
-  url "https://github.com/alexei-led/pumba/archive/refs/tags/1.2.1.tar.gz"
-  sha256 "1b4cebc76127d1557cf63a1aa8493506d434321bb55e2b09e65d4f88b8c5707e"
+  url "https://github.com/alexei-led/pumba/archive/refs/tags/1.6.0.tar.gz"
+  sha256 "acee6e33f0fcdf6bc24bbc3763933262def4c443804bd408ddded97a3856edf0"
   license "Apache-2.0"
   head "https://github.com/alexei-led/pumba.git", branch: "master"
 
@@ -12,15 +12,21 @@ class Pumba < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cff1960d49a0be15691339f89e8069d7820d769bf7420e9b5513247b670092b0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cff1960d49a0be15691339f89e8069d7820d769bf7420e9b5513247b670092b0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "cff1960d49a0be15691339f89e8069d7820d769bf7420e9b5513247b670092b0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "306c23343c0854f79b767ed66c55821d2fcf7b1f36de629c0a73e449b3c7de24"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "73142262c8323399cd361b28186cedc1530fbccf2763817b0d780d9336d2e570"
-    sha256 cellar: :any,                 x86_64_linux:  "7c45b4903a52abca7aae91ac96206365e9e1a05e4b371a4d2a6db95aea3b8cd6"
+    manifest_sha256 "b1e6f31ca9241d11de2647762a68a4491a06e092597d4cefb8eed20e8b5e683c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69086512c5f931766d9624947565707e0f57165138486f8e785c3b5f5e9504c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "69086512c5f931766d9624947565707e0f57165138486f8e785c3b5f5e9504c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69086512c5f931766d9624947565707e0f57165138486f8e785c3b5f5e9504c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2795491bc328c2679c1441a855f503505c5f51bc5e0c453262e981c40ed75935"
+    sha256 cellar: :any,                 x86_64_linux:      "aa208cbaf29f6a385437a50304add53914c6c4f14c8eda10aed8b364a0f41610"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd"

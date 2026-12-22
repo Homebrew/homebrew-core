@@ -1,24 +1,17 @@
 class BalenaCli < Formula
   desc "Command-line tool for interacting with the balenaCloud and balena API"
   homepage "https://docs.balena.io/reference/balena-cli/latest/"
-  url "https://registry.npmjs.org/balena-cli/-/balena-cli-25.2.6.tgz"
-  sha256 "ed446eb845831c9f3ac9cacd82faf8f82fc73300e8ed8bc9c756be8ca74f6118"
+  url "https://registry.npmjs.org/balena-cli/-/balena-cli-26.3.4.tgz"
+  sha256 "9c12f15e43fe4b3818cf9b389cdd9b8a9b9ce9367cd5b35a91ab9db4e6d3f404"
   license "Apache-2.0"
 
-  livecheck do
-    url "https://registry.npmjs.org/balena-cli/latest"
-    strategy :json do |json|
-      json["version"]
-    end
-  end
-
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9cbed214ac628793c53d6c583c4a19e9e0d3f0ec874f02d784429f3979186ead"
-    sha256 cellar: :any, arm64_sequoia: "9cbed214ac628793c53d6c583c4a19e9e0d3f0ec874f02d784429f3979186ead"
-    sha256 cellar: :any, arm64_sonoma:  "9cbed214ac628793c53d6c583c4a19e9e0d3f0ec874f02d784429f3979186ead"
-    sha256 cellar: :any, sonoma:        "349816da35ae442bc7108d590b6b1a8e812661f318ed5017a91604281b079892"
-    sha256 cellar: :any, arm64_linux:   "3e0d8fd83014686e3b09010ae5537183264df744d936da49f1f3dc3eccaee1dc"
-    sha256 cellar: :any, x86_64_linux:  "82e04044a449b6244b7764c5a62687d42a273f164e435714e178a3946527cc3b"
+    manifest_sha256 "c5e1d6a75a7017b2b456535eeccb9d3f1e9d24f1e6a3d59ebbe1fd5fd32170ac"
+    sha256 cellar: :any, arm64_golden_gate: "70da3eefb5eef629602145707334a59fdb868f692c717ad8eecd36ee313cb871"
+    sha256 cellar: :any, arm64_tahoe:       "70da3eefb5eef629602145707334a59fdb868f692c717ad8eecd36ee313cb871"
+    sha256 cellar: :any, arm64_sequoia:     "70da3eefb5eef629602145707334a59fdb868f692c717ad8eecd36ee313cb871"
+    sha256 cellar: :any, arm64_linux:       "54b24da5f4518a54b1cdbf3a5253b91605be66f35e48d66a258a59be41a3c521"
+    sha256 cellar: :any, x86_64_linux:      "d9692ee3c0c1a48b1aa4f5f3c34aee8b5a6cdb43d58281e33b7b3ee6d3c3c67e"
   end
 
   depends_on "go" => :build
@@ -29,6 +22,8 @@ class BalenaCli < Formula
     depends_on "systemd" # for libudev
     depends_on "xz" # for liblzma
   end
+
+  allow_network_access! :build
 
   def install
     ENV.deparallelize
@@ -46,6 +41,7 @@ class BalenaCli < Formula
     # Remove incompatible pre-built binaries
     os = OS.kernel_name.downcase
     modules = %w[
+      bare-buffer
       bare-fs
       bare-os
       bare-path

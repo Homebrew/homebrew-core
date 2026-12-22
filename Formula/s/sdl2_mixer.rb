@@ -4,6 +4,7 @@ class Sdl2Mixer < Formula
   url "https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.8.2/SDL2_mixer-2.8.2.tar.gz"
   sha256 "938dff531d00ace2296557a6599abe6f34599e2f34f0a4a08a397e2ccac8b8f7"
   license "Zlib"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,12 +12,14 @@ class Sdl2Mixer < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "b51467b14224893388dbda5a3154fcd29d63f02fb0810b2aa08844b51b77530e"
-    sha256 cellar: :any,                 arm64_sequoia: "c73b68187c3784df0ca2dfccb296db4b0e87c969dc80a32e27b13cbf79a146fb"
-    sha256 cellar: :any,                 arm64_sonoma:  "ad750989fe0eeceba6d243009c69b02ca9b9da25732d4d562da30d0859ff6a7c"
-    sha256 cellar: :any,                 sonoma:        "0991d538a75bde3e9adae424c2ffad5e75a2b486a435c54954c2a1e902f78109"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e95d2d530adf0c579f1de62a333acd261725e050d31e5f28883d7efc09d83df9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5db7991de483573122d63b0c503a1e7c660535f7e36864dc8e8ac0668b239d53"
+    manifest_sha256 "5d713da255ee68b21e67ca1b480c1d4a85d7cc108be598edd5d06063c63610b8"
+    sha256 cellar: :any,                 arm64_golden_gate: "81220799623bac0328e3e72ccfccdbd15bc119795260a94753c9646ac679b1db"
+    sha256 cellar: :any,                 arm64_tahoe:       "b51467b14224893388dbda5a3154fcd29d63f02fb0810b2aa08844b51b77530e"
+    sha256 cellar: :any,                 arm64_sequoia:     "c73b68187c3784df0ca2dfccb296db4b0e87c969dc80a32e27b13cbf79a146fb"
+    sha256 cellar: :any,                 arm64_sonoma:      "ad750989fe0eeceba6d243009c69b02ca9b9da25732d4d562da30d0859ff6a7c"
+    sha256 cellar: :any,                 sonoma:            "0991d538a75bde3e9adae424c2ffad5e75a2b486a435c54954c2a1e902f78109"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e95d2d530adf0c579f1de62a333acd261725e050d31e5f28883d7efc09d83df9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5db7991de483573122d63b0c503a1e7c660535f7e36864dc8e8ac0668b239d53"
   end
 
   head do
@@ -37,6 +40,8 @@ class Sdl2Mixer < Formula
   depends_on "opusfile"
   depends_on "sdl2-compat"
   depends_on "wavpack"
+
+  deny_network_access!
 
   def install
     inreplace "SDL2_mixer.pc.in", "@prefix@", HOMEBREW_PREFIX

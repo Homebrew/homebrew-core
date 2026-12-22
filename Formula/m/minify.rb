@@ -1,21 +1,27 @@
 class Minify < Formula
   desc "Minifier for HTML, CSS, JS, JSON, SVG, and XML"
   homepage "https://go.tacodewolff.nl/minify"
-  url "https://github.com/tdewolff/minify/archive/refs/tags/v2.24.17.tar.gz"
-  sha256 "f9abc4dfdf19f5079e81dae1790f7780e5a1cadc694d50007ed38ae7501b41d7"
+  url "https://github.com/tdewolff/minify/archive/refs/tags/v2.25.0.tar.gz"
+  sha256 "aa66127cd3dbc6cdda731ef7b39533671b0ef346631ddbf33ba6b56eea527088"
   license "MIT"
   head "https://github.com/tdewolff/minify.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "976488791bb1eb5056f121c4385ce96f09842bb3fc6315f6620554a747a7d2d1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "976488791bb1eb5056f121c4385ce96f09842bb3fc6315f6620554a747a7d2d1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "976488791bb1eb5056f121c4385ce96f09842bb3fc6315f6620554a747a7d2d1"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7fc338607ef381338781c98eb8a0d620fd849f42772364f59d320cb3fa540b01"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aea773af393b30e146bae19c99aea0cb6bae4c8dfa21bdfc743c05fbb8bf5d07"
-    sha256 cellar: :any,                 x86_64_linux:  "ed1c321d48c3e8f138fc8ea3b80d9ddeb62d97c9e2893f0647b6a43fcecf56ff"
+    manifest_sha256 "e8d10108421b2119607b30f6972b0a598d3a1c7cdf3f8804d245bc9c994bf957"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7225dc0aa1da97d5094630980d732b24351b1e151e239192f714e117d217f33d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7225dc0aa1da97d5094630980d732b24351b1e151e239192f714e117d217f33d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7225dc0aa1da97d5094630980d732b24351b1e151e239192f714e117d217f33d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a9b897c206ea7242023106fd5ae4955c988783064d3c26b4809fd436ac1cc2a5"
+    sha256 cellar: :any,                 x86_64_linux:      "fc3c05df71fd0525c846e78fa47148cc51ce998848895b0646162461b6e4b4ff"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/minify"

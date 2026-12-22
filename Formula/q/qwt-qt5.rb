@@ -10,16 +10,18 @@ class QwtQt5 < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "50d8256a3eed2810739b8e3ef00d8290ec2b70c526578063864b73540e09b897"
-    sha256 cellar: :any,                 arm64_sequoia:  "92b1dc9c4e182b760312b9b520cc45ae9a236566ec0183bc6eea6e92ab874651"
-    sha256 cellar: :any,                 arm64_sonoma:   "894d743586ad9e9dcbbb45f9448c6f2fc945aae526f50b2d17e2162b82527402"
-    sha256 cellar: :any,                 arm64_ventura:  "45d280f8c2f948576ed5648f386d99ca4dcefce046a47a07e16255f633a4e49d"
-    sha256 cellar: :any,                 arm64_monterey: "6ba637b0ba53bc6aa54b8373e125706946dcb0f4f0dfefe3a8927d15e52b5a26"
-    sha256 cellar: :any,                 sonoma:         "f99f4ba3c3aec0a92ee319b16bf8478258eecb4fedb0c635a9bbfdb605110adf"
-    sha256 cellar: :any,                 ventura:        "2ee3ad50be50bb89db51bc72219f66fde4cb89638bf0f65b39116ca223b26fb3"
-    sha256 cellar: :any,                 monterey:       "861ae528a6977db8f7588aa055849d5e45e4dbb36b596313ff76d33da4e56de5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "7499edc1cd2721d47889cdd38e30ebefdeb7137090e25eebd1f310a5f6a91cfa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "9a367f75f804b12fd9f2bd9706a47a0f67cd9862035448063e81d9e8ae1c620e"
+    manifest_sha256 "b2a614eeb4e970b0ac035e3334b400cffa524657f34d3012a085e14e2c50d057"
+    sha256 cellar: :any,                 arm64_golden_gate: "ffd1705a85f3abc9086b5d2b49699dc0e6de280cb4536644d51c2c130d52e4e4"
+    sha256 cellar: :any,                 arm64_tahoe:       "50d8256a3eed2810739b8e3ef00d8290ec2b70c526578063864b73540e09b897"
+    sha256 cellar: :any,                 arm64_sequoia:     "92b1dc9c4e182b760312b9b520cc45ae9a236566ec0183bc6eea6e92ab874651"
+    sha256 cellar: :any,                 arm64_sonoma:      "894d743586ad9e9dcbbb45f9448c6f2fc945aae526f50b2d17e2162b82527402"
+    sha256 cellar: :any,                 arm64_ventura:     "45d280f8c2f948576ed5648f386d99ca4dcefce046a47a07e16255f633a4e49d"
+    sha256 cellar: :any,                 arm64_monterey:    "6ba637b0ba53bc6aa54b8373e125706946dcb0f4f0dfefe3a8927d15e52b5a26"
+    sha256 cellar: :any,                 sonoma:            "f99f4ba3c3aec0a92ee319b16bf8478258eecb4fedb0c635a9bbfdb605110adf"
+    sha256 cellar: :any,                 ventura:           "2ee3ad50be50bb89db51bc72219f66fde4cb89638bf0f65b39116ca223b26fb3"
+    sha256 cellar: :any,                 monterey:          "861ae528a6977db8f7588aa055849d5e45e4dbb36b596313ff76d33da4e56de5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7499edc1cd2721d47889cdd38e30ebefdeb7137090e25eebd1f310a5f6a91cfa"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9a367f75f804b12fd9f2bd9706a47a0f67cd9862035448063e81d9e8ae1c620e"
   end
 
   keg_only "it conflicts with qwt"
@@ -32,6 +34,8 @@ class QwtQt5 < Formula
   # Update designer plugin linking back to qwt framework/lib after install
   # See: https://sourceforge.net/p/qwt/patches/45/
   patch :DATA
+
+  deny_network_access!
 
   def install
     inreplace "qwtconfig.pri" do |s|
@@ -52,7 +56,7 @@ class QwtQt5 < Formula
     end
     args << spec
 
-    qt5 = formula_opt_prefix("qt@5")
+    qt5 = dep("qt").opt_prefix
     system "#{qt5}/bin/qmake", *args
     system "make"
     system "make", "install"
@@ -66,24 +70,25 @@ class QwtQt5 < Formula
         return (curve1 == NULL);
       }
     CPP
+    qt = dep("qt")
     if OS.mac?
       system ENV.cxx, "test.cpp", "-o", "out",
         "-std=c++11",
         "-framework", "qwt", "-framework", "QtCore",
-        "-F#{lib}", "-F#{formula_opt_lib("qt@5")}",
+        "-F#{lib}", "-F#{qt.opt_lib}",
         "-I#{lib}/qwt.framework/Headers",
-        "-I#{formula_opt_lib("qt@5")}/QtCore.framework/Versions/5/Headers",
-        "-I#{formula_opt_lib("qt@5")}/QtGui.framework/Versions/5/Headers"
+        "-I#{qt.opt_lib}/QtCore.framework/Versions/5/Headers",
+        "-I#{qt.opt_lib}/QtGui.framework/Versions/5/Headers"
     else
       system ENV.cxx,
-        "-I#{formula_opt_include("qt@5")}",
-        "-I#{formula_opt_include("qt@5")}/QtCore",
-        "-I#{formula_opt_include("qt@5")}/QtGui",
+        "-I#{qt.opt_include}",
+        "-I#{qt.opt_include}/QtCore",
+        "-I#{qt.opt_include}/QtGui",
         "test.cpp",
         "-lqwt", "-lQt5Core", "-lQt5Gui",
-        "-L#{formula_opt_lib("qt@5")}",
+        "-L#{qt.opt_lib}",
         "-L#{lib}",
-        "-Wl,-rpath=#{formula_opt_lib("qt@5")}",
+        "-Wl,-rpath=#{qt.opt_lib}",
         "-Wl,-rpath=#{lib}",
         "-o", "out", "-std=c++11", "-fPIC"
     end

@@ -1,29 +1,32 @@
 class Libzim < Formula
   desc "Reference implementation of the ZIM specification"
   homepage "https://download.openzim.org/release/libzim/"
-  url "https://github.com/openzim/libzim/archive/refs/tags/9.8.2.tar.gz"
-  sha256 "38f8e2139a089f00196f288f52f2d0677a6becc218f380b54ca70b6f162398bd"
+  url "https://github.com/openzim/libzim/archive/refs/tags/9.9.1.tar.gz"
+  sha256 "e93e04278e0816bfc0e3c88575a1ec226d8e85f14b338fb12d3558f2b07a2f2d"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "71a53670c33594c27b97466972f43e6a44ee14b83f10b383b54f4a25ca5e70af"
-    sha256 cellar: :any, arm64_sequoia: "4f2304e9fdda5597b4c0b54b4ca8de80ea46d2f22f90f731d07e036f7e5ad606"
-    sha256 cellar: :any, arm64_sonoma:  "0582de4b08ce46e0af4e824f48df4e15ce80691c6366fbeb2760bcaa829266e4"
-    sha256 cellar: :any, sonoma:        "38078e1e029ff58954ae8aa1757a29279f221a80e8b97c3dabd3575e8f54f862"
-    sha256               arm64_linux:   "5249cd9c9155a9cc7a436919b31d196179ae82ef12be38c0576bba798cffa600"
-    sha256               x86_64_linux:  "4a57f4e1fac71920051beaaefeeee8e1adcdba63a44a0098dfdca1d79b99eb60"
+    manifest_sha256 "d78fecded04e314cba5a5601fc59a52e7d2f9d243763ca788eb8852aac9cff2e"
+    sha256 cellar: :any, arm64_golden_gate: "bf1b4300ec718e321295a612e6ebf5d95b5a43dd3b0c9008589b15f71b7bb7db"
+    sha256 cellar: :any, arm64_tahoe:       "b97f24fb5bce7e62025bd8f5d629c17aa96cdc3871b5df700ddc536b3676a630"
+    sha256 cellar: :any, arm64_sequoia:     "d6a70a2e0f20d3b135bd36fa8fcf0bb3808e075d57836ec2c0b36c26080f4545"
+    sha256 cellar: :any, arm64_linux:       "41d6533de282e2b482c82c76de4e9935d4ea7a5daf2111d16e1a93bec1872ff7"
+    sha256 cellar: :any, x86_64_linux:      "921f03ac6c30797b1a8a910feb81b8433ae73a663e277abeeb4def6466ec182f"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "xapian"
   depends_on "xz"
   depends_on "zstd"
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

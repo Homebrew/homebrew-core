@@ -12,12 +12,14 @@ class Djvulibre < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "5039f6f0f6a4487565d093e250ea699acb30308f85c828e098b53a454021d446"
-    sha256 arm64_sequoia: "d828e09fa7ba7c8b4e1c5df16ccd47129ab8b60e1e63953db28026cb73632c6c"
-    sha256 arm64_sonoma:  "0bd317798e13d3319d2836c08c2218b50285708f5c5d87fda0919b63fd9c4798"
-    sha256 sonoma:        "e0a0acf06178dd606b49dccfdf52c300700ac3319e96bb93ca7c8b1e7678484b"
-    sha256 arm64_linux:   "1327990b93502b056f917b818a957b7a7b34e981179d8c2d09ff37b81c009986"
-    sha256 x86_64_linux:  "ff0c780ed64168eec0fb1bd8111ed0ec7d06c1408336f8b0c066ad799591a3ff"
+    manifest_sha256 "a88a23ae2915a8618b864ebc2e26edeb7ba2f7e6c82bf2c5cdd3b41f80fbb4ce"
+    sha256 arm64_golden_gate: "865af34de7e83baecf892f7d7944f1b41a02e52dcf07b7658c0307109ef38e6a"
+    sha256 arm64_tahoe:       "5039f6f0f6a4487565d093e250ea699acb30308f85c828e098b53a454021d446"
+    sha256 arm64_sequoia:     "d828e09fa7ba7c8b4e1c5df16ccd47129ab8b60e1e63953db28026cb73632c6c"
+    sha256 arm64_sonoma:      "0bd317798e13d3319d2836c08c2218b50285708f5c5d87fda0919b63fd9c4798"
+    sha256 sonoma:            "e0a0acf06178dd606b49dccfdf52c300700ac3319e96bb93ca7c8b1e7678484b"
+    sha256 arm64_linux:       "1327990b93502b056f917b818a957b7a7b34e981179d8c2d09ff37b81c009986"
+    sha256 x86_64_linux:      "ff0c780ed64168eec0fb1bd8111ed0ec7d06c1408336f8b0c066ad799591a3ff"
   end
 
   depends_on "autoconf" => :build
@@ -25,6 +27,8 @@ class Djvulibre < Formula
   depends_on "libtool" => :build
   depends_on "jpeg-turbo"
   depends_on "libtiff"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh"

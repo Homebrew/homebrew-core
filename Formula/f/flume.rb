@@ -8,6 +8,7 @@ class Flume < Formula
   revision 1
 
   bottle do
+    manifest_sha256 "6d7ad46da00634307618b97b7c3cc1c9cb35d807db3215f32ecfe07d9b4603c7"
     sha256 cellar: :any_skip_relocation, all: "48db8221f283446a57987c14a36acd4cc21848c24ca31b00f45b59ed12bf3710"
   end
 
@@ -19,6 +20,8 @@ class Flume < Formula
 
   depends_on "hadoop"
   depends_on "openjdk@17"
+
+  deny_network_access!
 
   def install
     rm(Dir["bin/*.cmd", "bin/*.ps1"])

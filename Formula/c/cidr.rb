@@ -7,15 +7,23 @@ class Cidr < Formula
   head "https://github.com/bschaatsbergen/cidr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dcbc8cd8981394e22863784293723d4f498d4e99e7bd887303f627fd8800bcd0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dcbc8cd8981394e22863784293723d4f498d4e99e7bd887303f627fd8800bcd0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "dcbc8cd8981394e22863784293723d4f498d4e99e7bd887303f627fd8800bcd0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "69746c5df310b241ba471f7007baa62bd134d3b29e9ad6f84a0ae4b57a8a043b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bbc02e2c488fce47f5d8c777a0bb2691fc83f671bd8f3fa38fef07042e99ac7a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "88883882ac33253f400a15c6e38dccb0d502bef37985da5f0f3af8e0d3be53a5"
+    manifest_sha256 "43cd9a784ded466278a2b4c62021bb44dfe19019bf39cee38bce800ad537c94a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bd385f6feca1ee7f00cbfafd88f2895bd13c221a88929e8ef89fa40079b0b678"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dcbc8cd8981394e22863784293723d4f498d4e99e7bd887303f627fd8800bcd0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dcbc8cd8981394e22863784293723d4f498d4e99e7bd887303f627fd8800bcd0"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "dcbc8cd8981394e22863784293723d4f498d4e99e7bd887303f627fd8800bcd0"
+    sha256 cellar: :any_skip_relocation, sonoma:            "69746c5df310b241ba471f7007baa62bd134d3b29e9ad6f84a0ae4b57a8a043b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bbc02e2c488fce47f5d8c777a0bb2691fc83f671bd8f3fa38fef07042e99ac7a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "88883882ac33253f400a15c6e38dccb0d502bef37985da5f0f3af8e0d3be53a5"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"

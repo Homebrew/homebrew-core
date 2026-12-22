@@ -12,15 +12,23 @@ class SlothCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "190794921c6b77780f3d1df1d59b8facf7cdb24aa4efb54133fbf001ab5364cc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0490372823b434af5147a805555f4ffe2dc9c6ee35b388748babff749e4d70fd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "dadade0a24902bbbf7eae296a705fce580bfc6e81517e3b3d6404251e613b4d3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "abce79423a0c2b589184eea712492f143e1864670fb9a183cbf8329399dc0f82"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "10b3daadfc45e9666921b9ccf3441ec4b6adfbe02ec043b3495e2b574ca0514d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5c0194ac911679b52468285ad282f663908ec62bc823871d2b094b71141c1753"
+    manifest_sha256 "c6816bd587532c0152569bea26955872da09de64865c9a88abd5285c6ed42d3f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75cbdaf9cd6df6dc9659e6659c71d76276d3bd33bb4fedb582d897918910bd17"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "190794921c6b77780f3d1df1d59b8facf7cdb24aa4efb54133fbf001ab5364cc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0490372823b434af5147a805555f4ffe2dc9c6ee35b388748babff749e4d70fd"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "dadade0a24902bbbf7eae296a705fce580bfc6e81517e3b3d6404251e613b4d3"
+    sha256 cellar: :any_skip_relocation, sonoma:            "abce79423a0c2b589184eea712492f143e1864670fb9a183cbf8329399dc0f82"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "10b3daadfc45e9666921b9ccf3441ec4b6adfbe02ec043b3495e2b574ca0514d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5c0194ac911679b52468285ad282f663908ec62bc823871d2b094b71141c1753"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/slok/sloth/internal/info.Version=#{version}"

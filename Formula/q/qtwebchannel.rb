@@ -1,15 +1,14 @@
 class Qtwebchannel < Formula
   desc "Bridges the gap between Qt applications and HTML/JavaScript"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtwebchannel-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtwebchannel-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtwebchannel-everywhere-src-6.11.2.tar.xz"
-  sha256 "feb3149758bda887f0c292656194812dd2c227595badc8fbdeb2fb2311c5575f"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwebchannel-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtwebchannel-everywhere-src-6.12.1.tar.xz"
+  sha256 "1bbaf9a23f807f3d1dd749b85bd9c145e8ee9ca9361e00b2321897904209d09e"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtwebchannel.git", branch: "dev"
 
   livecheck do
@@ -17,11 +16,12 @@ class Qtwebchannel < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "76b540ed7ea0cab2e0544eedc9141443046e7ab0143c46e1bb46ad54ab45fcbc"
-    sha256 cellar: :any, arm64_sequoia: "d4c73037c6147cbe7cf9e7743b22f06f0a04a01823e69685daaeb6b94d95f983"
-    sha256 cellar: :any, arm64_sonoma:  "e2fa5a61ceee3c87db98b2408030512c74488e448da0c19b160d8319cffd66ee"
-    sha256 cellar: :any, arm64_linux:   "f2d060ed76be6b40920aa1aaed3ddf240c4c8a0060a0c15d3e6302eb1166c37c"
-    sha256 cellar: :any, x86_64_linux:  "d4153467376455377fdfd91574ba0d739d8d2346004f93bd92dd918362e661f0"
+    manifest_sha256 "dbf0c046375959810aa8f347baf95a389814407aff73782b262c1287fe2c1e68"
+    sha256 cellar: :any, arm64_golden_gate: "8707bb017b1550a2d52e506508e5dc1c72b61baade61e091f53002d82573f1c8"
+    sha256 cellar: :any, arm64_tahoe:       "daf20579f088dae1f960e49e0c0b92998cf8f153b6aedc8a682acdf449dee586"
+    sha256 cellar: :any, arm64_sequoia:     "e514feddbd2272a801696b064b4873efd6ca18749fd3f04dc7038567e30f0b9b"
+    sha256 cellar: :any, arm64_linux:       "54399fcbe29d7d5514636c083691df8a189d3fd0792676f4c6d3fdf3311781c7"
+    sha256 cellar: :any, x86_64_linux:      "cc3342bcdd8a7c434e7c0c3004f587e9fa6df811149a4b5110ac08b2f34f49e4"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -32,6 +32,8 @@ class Qtwebchannel < Formula
   depends_on "qtdeclarative"
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
@@ -92,7 +94,7 @@ class Qtwebchannel < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

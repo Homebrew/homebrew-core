@@ -12,13 +12,13 @@ class LlvmAT19 < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any,                 arm64_tahoe:   "28c7fece7d2ea7a8952f747f7d5d2c16f071eb9816f1cb3b052705121993142c"
-    sha256 cellar: :any,                 arm64_sequoia: "7c5f193a831e4296a73ae06d611be2bcbab357510bfb1110c2a124a7da2f9ff4"
-    sha256 cellar: :any,                 arm64_sonoma:  "37747f7b66d323ef07f18d471b928480a67ad93de8d5f7bdd3418367f1a8eac6"
-    sha256 cellar: :any,                 sonoma:        "7739d54a784eafaa3c7d76a112bbafdd16214e60a58e60bc9a41240d2b981577"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8ef18f97820ef8d630e7bebec7e429a8db87511e7e51e4432d1ec95967afb265"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "cdc5c9b0be11f6047a801b1bcc56e75d3047be1f91ade13965ffdadf077406a6"
+    rebuild 3
+    manifest_sha256 "141399f3cca44164461dba6eca0a0b199fab497008946f22cb815c4b758333fb"
+    sha256 cellar: :any, arm64_golden_gate: "e7865a7b30dcc44fd36a2e61259de7cb8d92e1a042ad7ff3ed8928a82b6cb64f"
+    sha256 cellar: :any, arm64_tahoe:       "1df57f91731116a5250d6272718c2095b2f9c652d080448f2290cc7551ef9845"
+    sha256 cellar: :any, arm64_sequoia:     "20101eea95e0f3d9aafdd715a8db02c4651f3a6ee1d7a4a3dc301c40199259ac"
+    sha256 cellar: :any, arm64_linux:       "be5d7b9eb469a3e22caed9a8c381e06332b0a68533bce7ce32e4c61fcdd1e400"
+    sha256 cellar: :any, x86_64_linux:      "1ea34f9a122ceddc0759a51415ff899490cfa458ec9497c6996cf824311fc5f1"
   end
 
   keg_only :versioned_formula
@@ -26,7 +26,7 @@ class LlvmAT19 < Formula
   # https://llvm.org/docs/GettingStarted.html#requirement
   depends_on "cmake" => :build
   depends_on "ninja" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "zstd"
 
   uses_from_macos "libedit"
@@ -62,9 +62,37 @@ class LlvmAT19 < Formula
     resolves "https://github.com/llvm/llvm-project/pull/111397"
   end
 
+  # Apply MacPorts backports of upstream commits needed to fix macOS 27
+  patch do
+    url "https://raw.githubusercontent.com/macports/macports-ports/437657215603f3ec4801195efa6b80e47b9faeab/lang/llvm-20/files/0140-llvm-no-cmp-spec.patch"
+    sha256 "65872f978b5c8c06b8821b327f3e998d521a0630bb4333bff44df5d55349b634"
+    type :backport
+    resolves "https://github.com/llvm/llvm-project/pull/160804"
+  end
+  patch do
+    url "https://raw.githubusercontent.com/macports/macports-ports/437657215603f3ec4801195efa6b80e47b9faeab/lang/llvm-20/files/0141-infinity_nan.patch"
+    sha256 "79331012c6a2ec6cac4b3c2d572cba5825f7f6559a10329730cf19c19c623c17"
+    type :backport
+    resolves "https://github.com/llvm/llvm-project/pull/164348"
+  end
+
+  # Backport commits for macOS 27 SDK
+  patch do
+    url "https://github.com/llvm/llvm-project/commit/477a65a051ce151895193f8dede1262fdc251132.patch?full_index=1"
+    sha256 "4bbdb4ab0eaefce2403fdfa96929026940f153f8e7421feba288cbc3dd8fe6e2"
+    type :backport
+  end
+  patch do
+    file "Patches/llvm/19.x-arm64e.x1-support.patch"
+    type :backport
+    resolves "https://github.com/llvm/llvm-project/pull/222721"
+  end
+
   def clang_config_file_dir
     etc/"clang"
   end
+
+  deny_network_access!
 
   def install
     # The clang bindings need a little help finding our libclang.
@@ -106,6 +134,7 @@ class LlvmAT19 < Formula
       -DLLVM_ENABLE_EH=ON
       -DLLVM_ENABLE_FFI=ON
       -DLLVM_ENABLE_RTTI=ON
+      -DLLVM_INCLUDE_BENCHMARKS=OFF
       -DLLVM_INCLUDE_DOCS=OFF
       -DLLVM_INCLUDE_TESTS=OFF
       -DLLVM_INSTALL_UTILS=ON
@@ -355,7 +384,8 @@ class LlvmAT19 < Formula
       # Testing Command Line Tools
       if OS.mac? && MacOS::CLT.installed?
         toolchain_path = "/Library/Developer/CommandLineTools"
-        cpp_base = (MacOS.version >= :big_sur) ? MacOS::CLT.sdk_path : toolchain_path
+        cpp_base = toolchain_path
+        cpp_base = MacOS::CLT.sdk_path if MacOS.version >= :big_sur
         system bin/"clang++", "-v",
                "--no-default-config",
                "-isysroot", MacOS::CLT.sdk_path,
@@ -393,7 +423,11 @@ class LlvmAT19 < Formula
 
       # Testing Xcode
       if OS.mac? && MacOS::Xcode.installed?
-        cpp_base = (MacOS::Xcode.version >= "12.5") ? MacOS::Xcode.sdk_path : MacOS::Xcode.toolchain_path
+        cpp_base = if MacOS::Xcode.version >= "12.5"
+          MacOS::Xcode.sdk_path
+        else
+          MacOS::Xcode.toolchain_path
+        end
         system bin/"clang++", "-v",
                "--no-default-config",
                "-isysroot", MacOS::Xcode.sdk_path,
@@ -411,7 +445,8 @@ class LlvmAT19 < Formula
 
       # link against installed libc++
       # related to https://github.com/Homebrew/legacy-homebrew/issues/47149
-      cxx_libdir = OS.mac? ? opt_lib/"c++" : opt_lib
+      cxx_libdir = opt_lib
+      cxx_libdir /= "c++" if OS.mac?
       system bin/"clang++", "-v",
              "-isystem", "#{opt_include}/c++/v1",
              "-std=c++11", "-stdlib=libc++", "test.cpp", "-o", "testlibc++",

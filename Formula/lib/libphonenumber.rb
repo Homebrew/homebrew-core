@@ -1,10 +1,9 @@
 class Libphonenumber < Formula
   desc "C++ Phone Number library by Google"
   homepage "https://github.com/google/libphonenumber"
-  url "https://github.com/google/libphonenumber/archive/refs/tags/v9.0.38.tar.gz"
-  sha256 "75e0a15fdc8fab9efc8a101d1d36ba3866c407889faae6c025e6aac58957da77"
+  url "https://github.com/google/libphonenumber/archive/refs/tags/v9.0.46.tar.gz"
+  sha256 "4b0bb4096b6b987af6acf2cd7a982307b865664ed32fa5431c07e682c234fa33"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,32 +11,27 @@ class Libphonenumber < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e98c20ef095bd7a924563868c6d8a5f04a5a2618853a03429da46cacff595bc4"
-    sha256 cellar: :any, arm64_sequoia: "3f62f94405b3c20e940c4f699d8f0fe89c53e2cf63376c9037bbfa60ffce4bd7"
-    sha256 cellar: :any, arm64_sonoma:  "eea740b0959c245de7798e84499b0b30bad2f8820253b59ca47e6ea92030f715"
-    sha256 cellar: :any, arm64_linux:   "ee7c23d92b4c44df1cb6febe82c320e4be5e66ff07e428d2c21392faa4889268"
-    sha256 cellar: :any, x86_64_linux:  "d75f4a572c71fdd681fc122020258100a64338fc7e6bda21d8d6f1722215c1aa"
+    manifest_sha256 "502c878058b9a806a6689ddaee5dacfcbc5ae01c8a3a87522170f53681a2fa3c"
+    sha256 cellar: :any, arm64_golden_gate: "e69f62d196fb2ec502dd35abeec9a5878d4d806422a47e621353971d081003b6"
+    sha256 cellar: :any, arm64_tahoe:       "74ad77082118cfd32a845b6439d0a6adcd61c9d7c56ce749751888cf8163b117"
+    sha256 cellar: :any, arm64_sequoia:     "d166599d19d60641a2bb4bb3fed34ec247517b552385cec4925476ea3ebbad22"
+    sha256 cellar: :any, arm64_linux:       "f09049d135a36446afa9eb45b1d8fc49526b9dd5b021c20319ab77539b67c0b0"
+    sha256 cellar: :any, x86_64_linux:      "0fb1dab842d8dc702d2efcddac3ec161e3f871e1bd2b64adb850db4d36539c42"
   end
 
   depends_on "cmake" => [:build, :test]
-  depends_on "openjdk" => :build
   depends_on "abseil"
-  depends_on "boost"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "protobuf"
 
-  # Fix build with Boost 1.89.0
-  patch do
-    url "https://github.com/google/libphonenumber/commit/72c1023fbf00fc48866acab05f6ccebcae7f3213.patch?full_index=1"
-    sha256 "6bce9d77b45f35a84ef39831bf2cca793b11aa7b92bd6d71000397d3176f0345"
-    type :unofficial
-    resolves "https://github.com/google/libphonenumber/pull/3903"
-  end
+  deny_network_access!
 
   def install
-    ENV.append_to_cflags "-Wno-sign-compare" # Avoid build failure on Linux.
     system "cmake", "-S", "cpp", "-B", "build",
                     "-DCMAKE_CXX_STANDARD=17", # keep in sync with C++ standard in abseil.rb
+                    "-DREGENERATE_METADATA=OFF",
+                    "-DUSE_BOOST=OFF",
+                    "-DUSE_STDMUTEX=ON",
                      *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
@@ -68,10 +62,9 @@ class Libphonenumber < Formula
     CPP
 
     (testpath/"CMakeLists.txt").write <<~CMAKE
-      cmake_minimum_required(VERSION 3.14)
+      cmake_minimum_required(VERSION 4.0)
       set(CMAKE_CXX_STANDARD 17)
       project(test LANGUAGES CXX)
-      find_package(Boost COMPONENTS date_time system thread)
       find_package(libphonenumber CONFIG REQUIRED)
       add_executable(test test.cpp)
       target_link_libraries(test libphonenumber::phonenumber-shared)

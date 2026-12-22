@@ -8,12 +8,14 @@ class LxiTools < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "5d9424421034893f420799c531a9732e9719d5f69798d656e40b155f276b9ff2"
-    sha256 cellar: :any, arm64_sequoia: "05e3f24a9480e787374399aff7fc7e544ce0722ff0ecf8f6dd02295f8a567da1"
-    sha256 cellar: :any, arm64_sonoma:  "bef05fe16efbfeaa41efefd2457d39175b25840cd163c9b93c2a5b7ed97c8b27"
-    sha256 cellar: :any, sonoma:        "9b441cf6d443718d7b74c6c67084d0693b4c5805e82a112ec502c2449e36ebe2"
-    sha256               arm64_linux:   "83b364ea61ccc15ee0dc5a2b35a9b740db3b396664e5cd42a9635dc139d72b2f"
-    sha256               x86_64_linux:  "3b5754ad16e9b2d57c95f78593f05fa0a9c10a53258895fa9bce169192720427"
+    manifest_sha256 "fb3ed1581d234159359035e9793ff2f1c6d8137247004779466a90616d4e7e07"
+    sha256 cellar: :any, arm64_golden_gate: "16c46a10aede4d39aca83941b371712952a3737964988e570054d73a71288ceb"
+    sha256 cellar: :any, arm64_tahoe:       "5d9424421034893f420799c531a9732e9719d5f69798d656e40b155f276b9ff2"
+    sha256 cellar: :any, arm64_sequoia:     "05e3f24a9480e787374399aff7fc7e544ce0722ff0ecf8f6dd02295f8a567da1"
+    sha256 cellar: :any, arm64_sonoma:      "bef05fe16efbfeaa41efefd2457d39175b25840cd163c9b93c2a5b7ed97c8b27"
+    sha256 cellar: :any, sonoma:            "9b441cf6d443718d7b74c6c67084d0693b4c5805e82a112ec502c2449e36ebe2"
+    sha256               arm64_linux:       "83b364ea61ccc15ee0dc5a2b35a9b740db3b396664e5cd42a9635dc139d72b2f"
+    sha256               x86_64_linux:      "3b5754ad16e9b2d57c95f78593f05fa0a9c10a53258895fa9bce169192720427"
   end
 
   depends_on "meson" => :build
@@ -36,6 +38,8 @@ class LxiTools < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     ENV["DESTDIR"] = "/"

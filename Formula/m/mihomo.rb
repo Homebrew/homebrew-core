@@ -1,21 +1,28 @@
 class Mihomo < Formula
   desc "Another rule-based tunnel in Go, formerly known as ClashMeta"
   homepage "https://wiki.metacubex.one"
-  url "https://github.com/MetaCubeX/mihomo/archive/refs/tags/v1.19.30.tar.gz"
-  sha256 "ee8a7107707e4bd485460139b1944e7be30016393783f2b4e928c14880c8ca8b"
+  url "https://github.com/MetaCubeX/mihomo/archive/refs/tags/v1.19.35.tar.gz"
+  sha256 "e12ba99db5c0d551c32d1701e86e06827942c2e87e675570cdcffacc08fa5647"
   license "GPL-3.0-or-later"
   head "https://github.com/MetaCubeX/mihomo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cd0ba3de15b3aa9732a3238add2836d8ac8b80aca7f87ec0ff975478db83274c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5749a3a555e8b201bba11d7964f3a9382cd608c0f58a00431bf6f15f67c61edc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "885562801fab408e7eb5f11ff71959bce60cb43522d7cd1a545b11ffa3c33afb"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cc22c33a08be679c36344ae1a7169da88e9bc90b902e9df9dc7ee1b8299d406a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3b3e4320c95fce0ae4f64491d586e136fb82b3747c2e8f0b1610a4c91c92172c"
-    sha256 cellar: :any,                 x86_64_linux:  "48e926948b13bc5f49a5417556a0a479007bf89186277a63a25307245ddfbbe9"
+    manifest_sha256 "d2a45948102c08558127bee312ce3a4463e1a865f150f0190fea970f19b060e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69ea635a71b952d7d91787d234346012c02fc343993bc20109c64b799e3ac6d9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc7b4b6fad9e6687ffbefb46be97c2cd194fa8bacd0d5f8fdbc838291555be98"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "277d03bcf9dec4dc30b38758b52dd9d1a0025935695066de14340043bd8a712a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f99a8a4c3e0202df983513dedf50c0df6a6055ad9e0f1a7593ba2915d9f36d6d"
+    sha256 cellar: :any,                 x86_64_linux:      "57f5498aa52aa2ad72bc1178b709459fa3c6aab569fbdf6b9281f5ae6f4c6524"
   end
 
   depends_on "go" => :build
+
+  # `test do` block binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

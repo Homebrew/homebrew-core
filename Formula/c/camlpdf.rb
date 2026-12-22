@@ -1,20 +1,24 @@
 class Camlpdf < Formula
   desc "OCaml library for reading, writing and modifying PDF files"
   homepage "https://github.com/johnwhitington/camlpdf"
-  url "https://github.com/johnwhitington/camlpdf/archive/refs/tags/v2.9.2.tar.gz"
-  sha256 "1885549dbb2e243b12d1b3752f443efc460400283ce318ec56fbe2f438a57ac8"
+  url "https://github.com/johnwhitington/camlpdf/archive/refs/tags/v2.9.4.tar.gz"
+  sha256 "7537e41ca837f0f0eeeee9b29b7a074cd566dbca8d5bad165b1bc3f3ef5745ec"
   license "LGPL-2.1-only" => { with: "OCaml-LGPL-linking-exception" }
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9030f89e39a806d39f5025e4936e8793770c1350dbfc6417c024d421b598c547"
-    sha256 cellar: :any, arm64_sequoia: "982b6fb5956daba2cca9d43a0aa1abef64380b44b7e0bc7569f748ebe62e9b63"
-    sha256 cellar: :any, arm64_sonoma:  "606903b74259c4df53e48ce6f46f5456eceb1d62b713d22f6cf850b626d20ef1"
-    sha256 cellar: :any, arm64_linux:   "cb16f9b8feb7097664683d452b6308f543461d078e79926658af759fd739d854"
-    sha256 cellar: :any, x86_64_linux:  "05b8080ddd834db231d480b6813674a7aa1469a3e146d4c215bdf056bf4ea63d"
+    manifest_sha256 "421b4fc327d653def68a2c8888c1c41ba8a9c491cf0677addfc0e13a05c1e1f0"
+    sha256 cellar: :any, arm64_golden_gate: "8bc6ba8989c40ad1b08b1605cb7a07a149b728aed42371ec9507f8635fe23b0d"
+    sha256 cellar: :any, arm64_tahoe:       "c0b0420b32080af825327a858f856b910323152d5cb12bed4860533084c37b32"
+    sha256 cellar: :any, arm64_sequoia:     "17a649bff475c32e2af07601960a19f0bcf4ffb5ac9a6707db5e234a9c994f79"
+    sha256 cellar: :any, arm64_linux:       "8c217ae82b231cbd44a6623fe6b5b24f40b968d4fa52cb66415782e4a2fd27cc"
+    sha256 cellar: :any, x86_64_linux:      "139fe9dd8f41edba50e0ac8753fc8c34bde01e3ec17de0077bac701331b94304"
   end
 
   depends_on "ocaml-findlib" => :build
   depends_on "ocaml"
+
+  deny_network_access!
 
   def install
     # For OCamlmakefile

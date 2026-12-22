@@ -7,12 +7,14 @@ class Shellinabox < Formula
 
   bottle do
     rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5e835eb13f39a9faebb3ebfcbbd26861145d379763e12c2b4da564bbd51d9641"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1a4e0703c4b49df806565798a59db8bf4fd002d98389f86d01da2fe0daf1ac3a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "30484bca2d739fd9b5dead9de77d8bdd65484613b31ecd9fe798a90094f19304"
-    sha256 cellar: :any_skip_relocation, sonoma:        "853138ede72687b12ea246000e969030ee9d11d78c1322998afe23a7d25b900e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ec1fc05a11419233743f5f28a4c9dc73c211dc87d38ee1dab883a31c238732d8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7e47c47a2d6c5823c34e7334aad14180490f59a0a46061eb075db027eb49a46b"
+    manifest_sha256 "e9ba5722781446416c43544684844a1fa757ee12e06f4fc8f26216d3a6701784"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5ea510a3cf1cb34a6fdb44081662fd974f01843f9a99601312604f4f88cedef4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e835eb13f39a9faebb3ebfcbbd26861145d379763e12c2b4da564bbd51d9641"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1a4e0703c4b49df806565798a59db8bf4fd002d98389f86d01da2fe0daf1ac3a"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "30484bca2d739fd9b5dead9de77d8bdd65484613b31ecd9fe798a90094f19304"
+    sha256 cellar: :any_skip_relocation, sonoma:            "853138ede72687b12ea246000e969030ee9d11d78c1322998afe23a7d25b900e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ec1fc05a11419233743f5f28a4c9dc73c211dc87d38ee1dab883a31c238732d8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7e47c47a2d6c5823c34e7334aad14180490f59a0a46061eb075db027eb49a46b"
   end
 
   depends_on "autoconf" => :build
@@ -30,6 +32,8 @@ class Shellinabox < Formula
     type :unofficial
     resolves "https://github.com/shellinabox/shellinabox/pull/467"
   end
+
+  allow_network_access! :test
 
   def install
     # Workaround for Xcode 14.3

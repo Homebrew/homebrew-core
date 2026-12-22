@@ -1,10 +1,10 @@
 class Pypy311 < Formula
   desc "Implementation of Python 3 in Python"
   homepage "https://pypy.org/"
-  url "https://downloads.python.org/pypy/pypy3.11-v7.3.23-src.tar.bz2"
-  sha256 "f15c9c41e03f3f7ecc25228c6c67427b8918f21ef2d694215994b1fade20f69b"
+  url "https://downloads.python.org/pypy/pypy3.11-v8.0.1-src.tar.gz"
+  sha256 "7e5f2801ee87d52fb4de096fb650bca4d5605cd8b5fe278dba5500019fa3739e"
   license "MIT"
-  revision 2
+  revision 1
 
   livecheck do
     url "https://downloads.python.org/pypy/"
@@ -12,13 +12,17 @@ class Pypy311 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3c1660e17d7360389844c21e0dd90e40f291c04efc569b0d64cf96e1b89b4110"
-    sha256 cellar: :any, arm64_sequoia: "c4e23b23ed712b028f95f63665c161812aa866a09106ff8fc9e6fe1fa0a15fe3"
-    sha256 cellar: :any, arm64_sonoma:  "3f599b8f7b09b417fc02650f91c0e1ce11a0973bd67c8492e3c6a87c0e2ff5be"
-    sha256 cellar: :any, sonoma:        "8079052ae3bf3c1487087f6525f7e9bbb3f4a3f70b711f1234230747a59c2c9e"
-    sha256 cellar: :any, arm64_linux:   "3fb7fd9c301e8b9c916fab38ddd222af014f219b7eddad00b8d81b5f1b36bb46"
-    sha256 cellar: :any, x86_64_linux:  "36d4e831a1ccbabe784a220bbbbef72e52484265c2ab4831a86dd87c43196b0c"
+    manifest_sha256 "5de9802a0e7818f8e840ba480fcbe0cc1370023a3ca577b9fa9a1b8b90b1a8e1"
+    sha256 cellar: :any, arm64_golden_gate: "cce75bf2734107abf87bfe133df028dae987af735d6c12b501a49495c11ac231"
+    sha256 cellar: :any, arm64_tahoe:       "b5fc3e54403505caa9f3d5d827446397302e20264812a033f654b580cd20cc11"
+    sha256 cellar: :any, arm64_sequoia:     "2b7280bff3bd81f11f2354cd7c0311c7637bdde9212b5a3138bc09dc4b3fbc3c"
+    sha256 cellar: :any, arm64_linux:       "e98aed8918189dd0b4f1ccea0bf4db3c3a50f5ea068d7dd6d4ea73653c181454"
+    sha256 cellar: :any, x86_64_linux:      "55f815f81197613477b4a5979a36035283ae25c7775981ace48de0a95d464e8f"
   end
+
+  # https://github.com/pypy/pypy/blob/main/pypy/doc/release-v8.0.1.rst
+  deprecate! date: "2026-10-02", because: "is planned for EOL in next release (8.0.1) and uses EOL Tcl/Tk 8.6"
+  disable! date: "2027-10-02", because: :unmaintained
 
   depends_on "pkgconf" => :build
   depends_on "gdbm"
@@ -36,15 +40,14 @@ class Pypy311 < Formula
     depends_on "zlib-ng-compat"
   end
 
-  link_overwrite "bin/pip_pypy3", "bin/pypy3", "lib/libpypy3-c.dylib", "lib/libpypy3-c.so"
   link_overwrite "lib/pypy3.11/site-packages/pip*", "lib/pypy3.11/site-packages/setuptools*"
 
   pypi_packages package_name:   "",
                 extra_packages: %w[flit-core pip setuptools wheel]
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/46/ef/34533186e76c526d9ec17a1ad9a10c7354cbfb20f51583cc36dfe4bdccd0/flit_core-4.0.2.tar.gz"
-    sha256 "b6929defd93884b584d7c87829e0e7b5c26ed6be17b0b873979019314aa841c8"
+    url "https://files.pythonhosted.org/packages/e7/91/add211b38c357bf1b94900b4f79c34661a92be65c0243d2b0a3393c5092d/flit_core-4.1.0.tar.gz"
+    sha256 "62e12b63ead8335b37f59fabb977c7167fe476dafb5e41785dfa8c9aff843bc6"
   end
 
   resource "packaging" do
@@ -53,8 +56,8 @@ class Pypy311 < Formula
   end
 
   resource "pip" do
-    url "https://files.pythonhosted.org/packages/ae/15/4500e320e6b101ec3b719ae85b697d9940b6cda672bc555bd6016fc60c6f/pip-26.2.1.tar.gz"
-    sha256 "f6ad667e89a1fe78046c8f13232b247200f5258d7828f3f7883d660878e0813f"
+    url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
+    sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
   end
 
   resource "setuptools" do
@@ -103,8 +106,6 @@ class Pypy311 < Formula
 
   def abi_version = stable.url[/pypy(\d+\.\d+)/, 1]
 
-  def newest_abi_version? = self == Formula["pypy3"]
-
   def site_packages(root) = root/"lib/pypy#{abi_version}/site-packages"
 
   # Where setuptools will install executable scripts
@@ -145,7 +146,7 @@ class Pypy311 < Formula
                                                    "--no-keep-debug",
                                                    "--no-make-portable"
     libexec.mkpath
-    system "tar", "-C", libexec.to_s, "--strip-components", "1", "-xf", "pypy3.tar.bz2"
+    system "tar", "-C", libexec.to_s, "--strip-components", "1", "-xf", "pypy3.tar.gz"
 
     # Prepare virtualenv for wheel
     common_pip_args = %w[
@@ -174,13 +175,15 @@ class Pypy311 < Formula
     end
 
     # Patch ensurepip to bootstrap our updated versions of setuptools/pip
+    setuptools_version = resource("setuptools").version
+    pip_version = resource("pip").version
     inreplace wheel_dir.parent/"__init__.py" do |s|
-      s.gsub!(/_SETUPTOOLS_VERSION = .*/, "_SETUPTOOLS_VERSION = \"#{resource("setuptools").version}\"")
-      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{resource("pip").version}\"")
+      s.gsub!(/_SETUPTOOLS_VERSION = .*/, "_SETUPTOOLS_VERSION = \"#{setuptools_version}\"")
+      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{pip_version}\"")
     end
 
     # Ensure that our new pip wheel is globally readable.
-    pip_wheel = wheel_dir/"pip-#{resource("pip").version}-py3-none-any.whl"
+    pip_wheel = wheel_dir/"pip-#{pip_version}-py3-none-any.whl"
     chmod "ugo+r", pip_wheel
 
     # Bootstrap initial install of pip.
@@ -196,7 +199,7 @@ class Pypy311 < Formula
            "--no-index",
            "--upgrade",
            "--isolated",
-           wheel_dir/"setuptools-#{resource("setuptools").version}-py3-none-any.whl",
+           wheel_dir/"setuptools-#{setuptools_version}-py3-none-any.whl",
            pip_wheel
 
     # Move original libexec/bin directory to allow preserving user-installed scripts.
@@ -219,7 +222,7 @@ class Pypy311 < Formula
     site_packages(prefix).parent.install libexec_site_packages
     libexec_site_packages.parent.install_symlink site_packages(HOMEBREW_PREFIX)
 
-    return unless newest_abi_version?
+    return if self != Formula["pypy3"]
 
     bin.install_symlink "pip_pypy#{abi_version}" => "pip_pypy3"
     bin.install_symlink "pypy#{abi_version}" => "pypy3"

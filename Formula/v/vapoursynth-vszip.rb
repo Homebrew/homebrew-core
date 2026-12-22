@@ -1,24 +1,27 @@
 class VapoursynthVszip < Formula
   desc "VapourSynth Zig Image Process"
   homepage "https://github.com/dnjulek/vapoursynth-zip"
-  url "https://files.pythonhosted.org/packages/3e/5e/3823f1c3ce492c3f0acca288501e67cbd1de4be317c436c71d5fdfdd81c9/vapoursynth_vszip-22.1.0.tar.gz"
-  sha256 "93c1aaf5867ad43e1f21b77418fa89b0b1ed2191d0c4bfb03a65c958826ed8c9"
+  url "https://files.pythonhosted.org/packages/73/15/da43c2789c6381fb98897617a7a9d9415b5fa4be198089e12900f7ee7d31/vapoursynth_vszip-24.0.0.tar.gz"
+  sha256 "b2d6157228d0e786a19ac9055814e6141841ffc2c7b42ac1858b0600fc4a69cb"
   license "MIT"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c58bcaec57e76ced6cacf902a173c0e2207b7e23519b5175a6e821c53811514c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3cee8e8d8cdf55f924693870924a639a385e77cef023b9b72303d58cb177239d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "af96d35ff7f6be981ea2252c2d0bb5805837ce2ded71fc2e5bd1129dcd7e5775"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b635e2e928c56f1b26c6e39f3a8f21cf68c105476feb843fd1cbe7776caa63a5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e5612911eefe0bb06ddc2668c0e8a5dcea9fe2e03dad5a8926619fb06b1125b7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "17c791c26b95a83720a51d55bb1c869215894a7ea0e5ebee271280ae37b17e9f"
+    manifest_sha256 "dad69a9be2e483d248f7db98ff93918767d6922c88a83a619c11e57fbae4b9a9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "42f59724273382f896d7155dce6a3dd689902a117bbf48e7b827e85814fe2fd8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e86fd962fa6e3e96da96cf9705b545f22305a97615f226d3681dd0cf540c33a0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ea57078ea20485dfa311d932aefc0a876152548cd37eb442dde40d02699030d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "506ca5e7265004b889e898e3288595f65ad2b38df5f7c11e743efdba90ac3059"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dc1e977b80b667927ddb8f70e2d2073ec7ee42d86249ce58ca1f5f7788502a13"
   end
 
   depends_on "zig" => :build
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "vapoursynth"
 
   preserve_rpath # skip unnecessary relocation for plugin which avoids headerpad errors
+
+  pypi_packages exclude_packages: "vapoursynth"
 
   deny_network_access!
 

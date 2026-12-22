@@ -4,18 +4,17 @@ class Unar < Formula
   url "https://github.com/MacPaw/XADMaster/archive/refs/tags/v1.10.8.tar.gz"
   sha256 "652953d7988b3c33f4f52b61c357afd1a7c2fc170e5e6e2219f4432b0c4cd39f"
   license "LGPL-2.1-or-later"
-  revision 7
+  revision 9
   compatibility_version 1
   head "https://github.com/MacPaw/XADMaster.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "0ef068932336d86ad68784341497223c5d17d6e56ed564a698d6686031ff97fa"
-    sha256 cellar: :any,                 arm64_sequoia: "e38bf30cf01db29aa27d0bf1b208009eb6d64547904f6923ef6994bb74e264c7"
-    sha256 cellar: :any,                 arm64_sonoma:  "5114acd866a2552989947614859b3cfd347c52cebc1d7ae4677824e9db94f56b"
-    sha256 cellar: :any,                 sonoma:        "0d686d8ad4563aab687d8a48578ccafde6bec7681939c280357ef02f14829f5d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "85565efda882c47c9abf8d29ad7da951ab88459bf5cabb179a21fecaeb46158c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "128ef931a133a2dba46f9bfacfe00d28830ec81adcea315d026159321fd1a79d"
+    manifest_sha256 "170111ac997d674cf25c8987c501c4b94325694acc6e201c08b3e3accb5cb43e"
+    sha256 cellar: :any, arm64_golden_gate: "d554026d4d7255c9924ba19120d5d3a41257cafee4fa833e54fdf90ef49203b3"
+    sha256 cellar: :any, arm64_tahoe:       "2b70e97081c5521c83cc570c539ed897a9422924070f98ed6d1fe864d774e548"
+    sha256 cellar: :any, arm64_sequoia:     "ff2239bf2f868bda2a8bea309550ac493d041879823661c550b44116945c6ed3"
+    sha256 cellar: :any, arm64_linux:       "e0b6de5ec7983c46c67f2a821560f61387f4bdacbb4f427bad1ee86b86df70a7"
+    sha256 cellar: :any, x86_64_linux:      "61f7ec03c25906dc8df250f556bc2da3e27374273ac254ca475213065d76edc5"
   end
 
   uses_from_macos "llvm" => :build
@@ -27,7 +26,7 @@ class Unar < Formula
 
   on_linux do
     depends_on "gnustep-base"
-    depends_on "icu4c@78"
+    depends_on "icu4c@79"
     depends_on "libobjc2"
     depends_on "wavpack"
     depends_on "zlib-ng-compat"
@@ -41,6 +40,8 @@ class Unar < Formula
     url "https://github.com/MacPaw/universal-detector/archive/refs/tags/1.1.tar.gz"
     sha256 "8e8532111d0163628eb828a60d67b53133afad3f710b1967e69d3b8eee28a811"
   end
+
+  deny_network_access!
 
   def install
     resource("universal-detector").stage buildpath/"../UniversalDetector"
@@ -58,7 +59,7 @@ class Unar < Formula
         arch = Hardware::CPU.arm? ? "arm64" : "x86_64"
         %w[XADMaster unar lsar].each do |target|
           xcodebuild "-target", target, "-project", "../XADMaster.xcodeproj",
-                     "SYMROOT=#{buildpath/"build"}", "-configuration", "Release",
+                     "SYMROOT=#{buildpath}/build", "-configuration", "Release",
                      "MACOSX_DEPLOYMENT_TARGET=#{MacOS.version}", "ARCHS=#{arch}", "ONLY_ACTIVE_ARCH=YES"
         end
 

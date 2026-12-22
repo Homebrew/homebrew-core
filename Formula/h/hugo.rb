@@ -1,8 +1,8 @@
 class Hugo < Formula
   desc "Configurable static site generator"
   homepage "https://gohugo.io/"
-  url "https://github.com/gohugoio/hugo/archive/refs/tags/v0.165.0.tar.gz"
-  sha256 "e9c1e7d8e6e09356cc56317fd01b7493d712692390b89b3d33810cfe1305650e"
+  url "https://github.com/gohugoio/hugo/archive/refs/tags/v0.172.4.tar.gz"
+  sha256 "c7ac8bb4cf818852e5fa9080c9d2d0baa64b58fa4dd8b1728094c1a83d6a79c8"
   license "Apache-2.0"
   head "https://github.com/gohugoio/hugo.git", branch: "master"
 
@@ -12,26 +12,31 @@ class Hugo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "38f208a800efd615fe615a6d8925d264909fecb28267ac5cbd21c89cf39fd55d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "db7e84d12b64abb26230695518a00e7cb9577fc53d3190a266b352876f587977"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "370fe497280ffe1c0e92a08c01a4abe4fec561808082c29f6e99d27227250f92"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0781f87539899a343da7d6030a29ac08bc6063e843d3ba7dd75bb2773603db9d"
-    sha256 cellar: :any,                 arm64_linux:   "e5a257be2eca8ba07bcfd6a260fc2b0445da0b5ab1aa3828caa293748ea7b772"
-    sha256 cellar: :any,                 x86_64_linux:  "6abd5139da56ac783f4f25eba12ed12b237ae49fa730ce6f8f3f7a80ac04f335"
+    manifest_sha256 "a84c9ffc86352c92a3aa4fc76f126eda3619eac367574481d36648ce93f23a01"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d0291a21bef6f57422e16aa971f16f5f5e342e17281214128ab3edccac9fdde4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0291a21bef6f57422e16aa971f16f5f5e342e17281214128ab3edccac9fdde4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0291a21bef6f57422e16aa971f16f5f5e342e17281214128ab3edccac9fdde4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "54e0aa71f30de4d8971f0ba81bb5f3fc9323e3233bbf5f7ab6bdcc17c3a0ccc2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2af0a2ada2b927376ebcb8ef086ac1dc6d457bf737724768272b14bec77428be"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    # Needs CGO (which is disabled by default on Linux Arm)
-    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+    ENV["CGO_ENABLED"] = "0"
 
     ldflags = %W[
       -X github.com/gohugoio/hugo/common/hugo.commitHash=#{tap.user}
       -X github.com/gohugoio/hugo/common/hugo.buildDate=#{time.iso8601}
       -X github.com/gohugoio/hugo/common/hugo.vendorInfo=#{tap.user}
     ]
-    tags = %w[extended withdeploy]
+    tags = %w[withdeploy]
     system "go", "build", *std_go_args(ldflags:, tags:)
 
     generate_completions_from_executable(bin/"hugo", shell_parameter_format: :cobra)

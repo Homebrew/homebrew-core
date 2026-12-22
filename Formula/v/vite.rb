@@ -1,20 +1,22 @@
 class Vite < Formula
   desc "Next generation frontend tooling. It's fast!"
   homepage "https://vitejs.dev/"
-  url "https://registry.npmjs.org/vite/-/vite-8.2.2.tgz"
-  sha256 "99df542e1d7267c0da524bdb216ebc32a4dfefc17f8fe830067b62a1042fbeb7"
+  url "https://registry.npmjs.org/vite/-/vite-8.4.4.tgz"
+  sha256 "8a387f5517df1a0252a493749654ebf5061f8f9704b8ad6578725c4896445146"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "b8a8c02330cb0bf3b8e4c61f1860b4422526a481ed2f56705e6e91d5db2cca1a"
-    sha256 cellar: :any,                 arm64_sequoia: "b8a8c02330cb0bf3b8e4c61f1860b4422526a481ed2f56705e6e91d5db2cca1a"
-    sha256 cellar: :any,                 arm64_sonoma:  "b8a8c02330cb0bf3b8e4c61f1860b4422526a481ed2f56705e6e91d5db2cca1a"
-    sha256 cellar: :any,                 sonoma:        "1c1a5ef3fab82d27182547a492de1e99c72f66f7b256ffe855ef3edaa980f560"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "459e31595a526be0752661dd71ece9955160f607f5486ef9fc583ca74a76ec27"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0a2fccfa00ccfa20a4f8f59bab644e724e697f8ddb6deaa8a61003ed686a0fb8"
+    manifest_sha256 "b8b6ed4330adf3ae4d85aeb5f3db5b658258ea981e5ffd921c150b2d51ca32a3"
+    sha256 cellar: :any,                 arm64_golden_gate: "b4178cffd2dbeb22c0be3bbadcb1b63f338cda3e5177c4dcf8bb867aa81c344f"
+    sha256 cellar: :any,                 arm64_tahoe:       "b4178cffd2dbeb22c0be3bbadcb1b63f338cda3e5177c4dcf8bb867aa81c344f"
+    sha256 cellar: :any,                 arm64_sequoia:     "b4178cffd2dbeb22c0be3bbadcb1b63f338cda3e5177c4dcf8bb867aa81c344f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1403234d924f529937ed548a176c32399ce9ceff94d5a44b1a7068f2d855797e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2cd6f09c529e58317ebbf7d02a9c2943bd02f5af5fd267fa175b8aaa60cedf85"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

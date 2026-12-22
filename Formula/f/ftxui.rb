@@ -7,15 +7,19 @@ class Ftxui < Formula
   head "https://github.com/ArthurSonzogni/FTXUI.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d7ba2853c0c1b554fe08a209722f0fe1744dc1b907477fc14a6158470207abc8"
-    sha256 cellar: :any, arm64_sequoia: "b9c336f9befa2aea3b617a8becf250f6fcdcbcf32a92b5bea0ceac2d28bafcac"
-    sha256 cellar: :any, arm64_sonoma:  "36a50ba613e22e368b87da49fae4986d9ec4937d3ca85c60ced35d31ce22bcb0"
-    sha256 cellar: :any, sonoma:        "25e58db7775bd02b7db74bf7e552e1aa74a6a6b84f7a43850fbcc8a5651dfc86"
-    sha256 cellar: :any, arm64_linux:   "4cea70fe9cec4a8701a94da2d81f97a7dbf14738ee56e3a1238d70a575e4bdb5"
-    sha256 cellar: :any, x86_64_linux:  "7fa7eecb23006402f9ce4dec901e011be9d56500f304aff751fe3c492deeff85"
+    manifest_sha256 "a3c4767b7b25c3697d53ed1ef9a265fcaee031fc8097739d680b1ca14e1f0280"
+    sha256 cellar: :any, arm64_golden_gate: "8ee0d5c02c2accc5d0666e915f0e1f1d0e28fd8b999a765739576483e027b1ec"
+    sha256 cellar: :any, arm64_tahoe:       "d7ba2853c0c1b554fe08a209722f0fe1744dc1b907477fc14a6158470207abc8"
+    sha256 cellar: :any, arm64_sequoia:     "b9c336f9befa2aea3b617a8becf250f6fcdcbcf32a92b5bea0ceac2d28bafcac"
+    sha256 cellar: :any, arm64_sonoma:      "36a50ba613e22e368b87da49fae4986d9ec4937d3ca85c60ced35d31ce22bcb0"
+    sha256 cellar: :any, sonoma:            "25e58db7775bd02b7db74bf7e552e1aa74a6a6b84f7a43850fbcc8a5651dfc86"
+    sha256 cellar: :any, arm64_linux:       "4cea70fe9cec4a8701a94da2d81f97a7dbf14738ee56e3a1238d70a575e4bdb5"
+    sha256 cellar: :any, x86_64_linux:      "7fa7eecb23006402f9ce4dec901e011be9d56500f304aff751fe3c492deeff85"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %W[

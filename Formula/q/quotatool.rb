@@ -7,11 +7,14 @@ class Quotatool < Formula
   license "GPL-2.0-or-later"
 
   bottle do
+    manifest_sha256 "333f94912267eff747824da1665190d8ef61bec27c4df30e3ed44c2a68acd29e"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "badbc7789884179f26f459091309b7684966888dbab9ae535a432c56379aebf4"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "d9915dfded9da0855dba04c841dc3c7c1ac33b94dfb68ce10dbcd18552f313b0"
   end
 
   depends_on :linux
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}"

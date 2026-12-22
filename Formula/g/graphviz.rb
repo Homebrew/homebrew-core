@@ -1,11 +1,11 @@
 class Graphviz < Formula
   desc "Graph visualization software from AT&T and Bell Labs"
   homepage "https://graphviz.org/"
-  url "https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/15.1.1/graphviz-15.1.1.tar.xz"
-  sha256 "afc7c28dd43d3639910f58820bdce7d89655aa9ac0a4961ac67ffcf77e6a9ac3"
+  url "https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/graphviz-16.1.2.tar.xz"
+  sha256 "9780938f03659e2effbbfbbaec94940108e794199b73196fa339ca911890e8c9"
   license "EPL-1.0"
   version_scheme 1
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url "https://graphviz.org/download/source/"
@@ -13,12 +13,12 @@ class Graphviz < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "19c0fafefc3e9732beb182d17baf39b83188f998ba450fb29db70b4671385e58"
-    sha256 arm64_sequoia: "537e91b292ad608e308e051de32158540a8254a655785665be939d85e90fa7f8"
-    sha256 arm64_sonoma:  "322d12799ff9a06979970e820d6c161c7f251746fc3b2c6930b2e566d69c48bf"
-    sha256 sonoma:        "99adaa05b653b77085ce3efac33c0974e863b1cfbcf738a24777b4c0d4f8ebcb"
-    sha256 arm64_linux:   "c3bf965a92f628e3a07fe7acf2cbbe94cf99e14dfa537a788afeb1c185948e8c"
-    sha256 x86_64_linux:  "716a6582df2b9211ff6f0f11a7758fd3639c69f452baee5caac895a2999c0ce9"
+    manifest_sha256 "6a0251cf23719dcca5307539c0dda1f7f78ecd7f6398a9e65a85a6a4fbe2570a"
+    sha256 arm64_golden_gate: "7321ae8d9beb275809a7f291ae992bba3b5c7c3f7981795870b2b6f5c215e8af"
+    sha256 arm64_tahoe:       "7ba1d8a29af2f4e7a9edd2bcb68cfd2f110dd4cf61c1f127b608f2ea1e2cdd0b"
+    sha256 arm64_sequoia:     "cba731adaa8b4e167f8ac3a07b84f593ec01e0daa6e8ea6aebb1dd712010530a"
+    sha256 arm64_linux:       "8d5bd268af48d29ff39773801a309edab91bf15c9ecaa49ecbc59c01c1f91aca"
+    sha256 x86_64_linux:      "d4e16fc9ceb2ed32b19516a805a925a0397557ff8bc96bd4645fbc37a0460a4e"
   end
 
   head do
@@ -55,6 +55,10 @@ class Graphviz < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  conflicts_with "gascity", because: "both install a `gc` binary"
+
+  deny_network_access!
 
   def install
     args = %w[

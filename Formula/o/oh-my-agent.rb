@@ -1,19 +1,22 @@
 class OhMyAgent < Formula
   desc "Portable multi-agent harness for .agents-based skills and workflows"
   homepage "https://firstfluke.com/oh-my-agent/"
-  url "https://registry.npmjs.org/oh-my-agent/-/oh-my-agent-13.2.1.tgz"
-  sha256 "67c075b75efad850d5776ac3477d58be90145d01f7ca69ea97fe3c66cb1c3f4d"
+  url "https://registry.npmjs.org/oh-my-agent/-/oh-my-agent-27.8.1.tgz"
+  sha256 "4bf4b241acf0fc2f693af476d20c78006f8aec7da45ab9b00001fe31c53954db"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "183b4bc5540748d1445691f775a209b3f791f8549903e6ad23178780ebaab17d"
-    sha256 cellar: :any, arm64_sequoia: "8fa089e3c04d0d1a935b14baf6e4fc35bc715efbbdfb39e9b1bf60b4032c3704"
-    sha256 cellar: :any, arm64_sonoma:  "ed9ddd435c90ba4028610a90d76077143374bb9a2c9fd19ef069dae3b38af499"
-    sha256 cellar: :any, arm64_linux:   "81974e2bd7d9663acd7e6b0fa2075a4d98d73960efa78b955c72d2ab7ea54e2b"
-    sha256 cellar: :any, x86_64_linux:  "3eabf1f060671adc5bbb561fa7d4f3fd85b83e1a7ad85d845e641b254c3a35ea"
+    manifest_sha256 "29d9801bc73e1e189a4287e87a589cbdb203a4cecac745569e2c7ac0e3215c1b"
+    sha256 cellar: :any, arm64_golden_gate: "55b23a846d59bf8b275282a4cdf80e0640f20fb2f8741521254f867da09f7507"
+    sha256 cellar: :any, arm64_tahoe:       "8ea3900ed4fc828a79c40b76c7b46f821ee7d7a278129afca8a0ba94f50fc651"
+    sha256 cellar: :any, arm64_sequoia:     "d895503d09837a4359d63e45fe8d42d157441492bb6bc3e8ed4d977ea034d3a9"
+    sha256 cellar: :any, arm64_linux:       "51da59740d8074c7df9e5faf6fe1104dd73a3a216ba65e96789dafdc7aa2e02d"
+    sha256 cellar: :any, x86_64_linux:      "c7ba871c1a5153c33b15b095547acc074e53489f90b9836871129bfd8b223086"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args
@@ -34,7 +37,7 @@ class OhMyAgent < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/oh-my-agent --version")
 
-    output = JSON.parse(shell_output("#{bin}/oh-my-agent memory:init --json"))
+    output = JSON.parse(shell_output("#{bin}/oh-my-agent memory init --json"))
     assert_empty output["updated"]
     assert_path_exists testpath/".agents/state/memories/orchestrator-session.md"
     assert_path_exists testpath/".agents/state/memories/task-board.md"

@@ -1,22 +1,44 @@
 class Juju < Formula
   desc "DevOps management tool"
   homepage "https://canonical.com/juju"
-  url "https://github.com/juju/juju/archive/refs/tags/v4.0.14.tar.gz"
-  sha256 "dd85e4297726c562fc6c693a0ee82aa9309e300d2be86f0dd16e47f99c9dd43d"
+  url "https://github.com/juju/juju/archive/refs/tags/v4.1.0.tar.gz"
+  sha256 "a398dfafe6a67cbf10b7de0ffe35d7db1e3e5851dffefbcf49aca2642ce6918e"
   license "AGPL-3.0-only"
   version_scheme 1
   head "https://github.com/juju/juju.git", branch: "main"
 
+  # Upstream releases can use a stable version format (e.g. 1.2.3) but be in an
+  # unstable channel like 1/candidate, 1.2/edge, etc., so we only match versions
+  # in a stable channel.
+  livecheck do
+    url "https://api.snapcraft.io/v2/snaps/info/juju?fields=version",
+        header: "Snap-Device-Series: 16"
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :json do |json, regex|
+      json["channel-map"]&.filter_map do |release|
+        next if release.dig("channel", "risk") != "stable"
+
+        release["version"]&.[](regex, 1)
+      end
+    end
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "110d05a82ea1b36fac170132a4e7dcbebf933d4032693e27696dc71b019c92ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1f1ab8c15953a0d1bd5a4f2de17962da0f0cdde6193159aa4dc0947fcd08f800"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f41c8ee86f6a92eb4cf64e08f472c5992066153a940ce0c92dac7d9e392e35b9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "433aec263eb4e26719f1020fe34dfc81dde8e41deec5c90908d4ec99d9fcf3aa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cd5c463b1f3709e2f3a0ea55558459ad2f2a17a67b31c1617ee002b2d54e97a6"
-    sha256 cellar: :any,                 x86_64_linux:  "88c8ff492e2fbb9af47bf2f0af1639b46968c056f83d9e0cd7db9a83688f1f68"
+    manifest_sha256 "8435708cdaf3f0a080dc12879232b9433d4b12c858c5e4f994b0183b1357a92f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b219e3f97b482895bd65545285b38447221039c3edcf7254d78a6f4e0ac34a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "666528a03234dcd858f007d5483563e1779d601a9077939a1505b667631f5642"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c5a1b1955b3bfa9a11bd12ed9fb857627b7b6436f304d6e50c4a16c04c2162bf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "19bc1ed89e4301435b8e88b768d477414bcd593eb86542d822b32e10edd25757"
+    sha256 cellar: :any,                 x86_64_linux:      "36f72aa0edd449ce26a5396c2e6a00d20152bdbe303075d70488b0dcb24e51b6"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/juju"

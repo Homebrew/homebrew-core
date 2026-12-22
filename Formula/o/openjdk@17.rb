@@ -1,8 +1,8 @@
 class OpenjdkAT17 < Formula
   desc "Development kit for the Java programming language"
   homepage "https://openjdk.org/"
-  url "https://github.com/openjdk/jdk17u/archive/refs/tags/jdk-17.0.20.1-ga.tar.gz"
-  sha256 "8e5f18f6f75a759fc9584c3c2f8c44a5737692f3ea348cc1f9e63704b9dd81ee"
+  url "https://github.com/openjdk/jdk17u/archive/refs/tags/jdk-17.0.21.1-ga.tar.gz"
+  sha256 "e25ed894ac1c20173e52435d56bc3d44030e7a468a9fd12d184a097e3ebde752"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
   compatibility_version 1
 
@@ -12,17 +12,17 @@ class OpenjdkAT17 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "574e7c7169103e68312a87af27a6ce27de8f473031a22fd5babd4eeebb195c81"
-    sha256 cellar: :any, arm64_sequoia: "96b8ced169f8234f67aa01adef2d89a111a93cb1bdba464cf1972df3578dfb79"
-    sha256 cellar: :any, arm64_sonoma:  "338ca05773a7a98670d26ca0475b238a02d888c65d643b727835265c873cb0bf"
-    sha256 cellar: :any, sonoma:        "61363ead3988dfcf77fb0b24683903e16df46706faba5f20f62752ad8221c621"
-    sha256               arm64_linux:   "20700602d7849f1d4f860cb503573217dde83a0e22a860ea2b5dcb62ce842728"
-    sha256               x86_64_linux:  "c4d7d14b912a175747502a41875e8c70a2c30975748f4f8c5ab00c1ba954810e"
+    manifest_sha256 "ae3de3eab377c990f64e7b0c860af22400545dea0a2cb49f9a1e8220c9dc374f"
+    sha256 cellar: :any, arm64_golden_gate: "943949234557d6fae3c2b534140f17301fdd002fc6bc4f84f53bf86d18a95d23"
+    sha256 cellar: :any, arm64_tahoe:       "29f6c323156ee1794dd038467dea7f715e23e9a5b80d0ba1e19166671b54b91f"
+    sha256 cellar: :any, arm64_sequoia:     "a59f3b66995c0f4bbcc1883398f189a1d8b5ba28233873ab8d119475f16f2458"
+    sha256               arm64_linux:       "dff859679ac5998fa9290b5df36d98f5e71b9a1fbd57219c1bdc93fce69e0473"
+    sha256               x86_64_linux:      "dc7f553824c13c55c41e1a15c80235e53635a5e68bfbb59748745ebb92604a85"
   end
 
   keg_only :versioned_formula
 
-  deprecate! date: "2026-09-30", because: :unmaintained
+  deprecate! date: "2027-09-30", because: :unmaintained
   disable! date: "2029-09-30", because: :unmaintained
 
   depends_on "autoconf" => :build
@@ -79,6 +79,9 @@ class OpenjdkAT17 < Formula
       end
     end
   end
+
+  # uses local ports during build process
+  allow_network_access! :build
 
   def install
     boot_jdk = buildpath/"boot-jdk"

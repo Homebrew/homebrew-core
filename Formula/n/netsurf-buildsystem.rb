@@ -4,6 +4,7 @@ class NetsurfBuildsystem < Formula
   url "https://download.netsurf-browser.org/libs/releases/buildsystem-1.10.tar.gz"
   sha256 "3d3e39d569e44677c4b179129bde614c65798e2b3e6253160239d1fd6eae4d79"
   license "MIT"
+  compatibility_version 1
   head "git://git.netsurf-browser.org/buildsystem.git", branch: "master"
 
   livecheck do
@@ -13,8 +14,11 @@ class NetsurfBuildsystem < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "db386c5448e886fa592c2e4902ba60cd90e9b75e158aadb3df0560502b701fa2"
     sha256 cellar: :any_skip_relocation, all: "7698443194711b12a21395fe67c378a2d9cb323ace8f590cfeb79ff730c2ed98"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"

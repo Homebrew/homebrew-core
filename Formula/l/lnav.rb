@@ -11,11 +11,13 @@ class Lnav < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0230034ee926967b39d28585f40cd63418e5f2f32b5ce9936ab636978a1f69e9"
-    sha256 cellar: :any, arm64_sequoia: "b9ec6ca5e69e3478371a592bf335a99244f1b039f8b718dc6a87667e93ed7f23"
-    sha256 cellar: :any, arm64_sonoma:  "f2fc7f1024bfbceb636be8c054e9a8dfadeb3125e1c6922905b261438b8ab6ef"
-    sha256 cellar: :any, arm64_linux:   "ce3466eb8d6c53a6470fcfb3b97b02656d58724dc0685522dbae572985df43d5"
-    sha256 cellar: :any, x86_64_linux:  "6a59543eba52b708612526699af3dd3542b242cb1d8ad77f30e9adae40051fef"
+    manifest_sha256 "0245464bfa9c1abb56bd76323ea6fe565f83c5e2c2df8c8354ac92aa78c48b57"
+    sha256 cellar: :any, arm64_golden_gate: "ef6f34d03e77becae352f1f75ec4721d1cac128e1f75e2a0bdde8747ca27a599"
+    sha256 cellar: :any, arm64_tahoe:       "0230034ee926967b39d28585f40cd63418e5f2f32b5ce9936ab636978a1f69e9"
+    sha256 cellar: :any, arm64_sequoia:     "b9ec6ca5e69e3478371a592bf335a99244f1b039f8b718dc6a87667e93ed7f23"
+    sha256 cellar: :any, arm64_sonoma:      "f2fc7f1024bfbceb636be8c054e9a8dfadeb3125e1c6922905b261438b8ab6ef"
+    sha256 cellar: :any, arm64_linux:       "ce3466eb8d6c53a6470fcfb3b97b02656d58724dc0685522dbae572985df43d5"
+    sha256 cellar: :any, x86_64_linux:      "6a59543eba52b708612526699af3dd3542b242cb1d8ad77f30e9adae40051fef"
   end
 
   head do
@@ -37,6 +39,14 @@ class Lnav < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    cd "src/third-party/lnav-rs-ext" do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
   end
 
   def install

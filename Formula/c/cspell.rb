@@ -1,15 +1,18 @@
 class Cspell < Formula
   desc "Spell checker for code"
   homepage "https://cspell.org"
-  url "https://registry.npmjs.org/cspell/-/cspell-10.2.2.tgz"
-  sha256 "9b6eecc54514eea5c5b0958abf63fd296efcce2747541c5216900a6b0ca33e3b"
+  url "https://registry.npmjs.org/cspell/-/cspell-10.7.0.tgz"
+  sha256 "a951529ef6f455f557d419989c190a65ca39e9428e542e4bc7cd580a38ccb2ac"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "22152a82b465ff4ac4f79f5a4ea1bfa1e625a77173663bbc03d8c3e0fc0cb6e6"
+    manifest_sha256 "9c314228c2fcd86892bec6d791f536610f8d3ede126ad29d507f32111928ce15"
+    sha256 cellar: :any_skip_relocation, all: "f7bfbbb4819869071e1347b13a1e6f52dc30a233e8587c59c132169896807146"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

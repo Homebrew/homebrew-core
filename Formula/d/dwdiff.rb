@@ -12,21 +12,24 @@ class Dwdiff < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "72db22b7bee1b3fbb618afb253f77a38a89d8f48dce43a05e4e43f00c33f49a1"
-    sha256 arm64_sequoia: "a0c989ceab85b65e504e45d4ce9168d2536a523a0aeb32c5ce252227e9b9fa73"
-    sha256 arm64_sonoma:  "562e9ff208d115ed67a234cefba424155674d4f8266f9eaf6c600fab69867a36"
-    sha256 sonoma:        "430674eaa122cd86c378f0e894868125b0608cac9c2b7e384e09f2334560c36f"
-    sha256 arm64_linux:   "9c01d60e8341d578e959b78c1c65d40a21770e70bbadd696b0ea9253446ea584"
-    sha256 x86_64_linux:  "c8bdedde5a536590f5ad26a0912ea0ae15f3f0c0bd605c5356193a3e5ef4eace"
+    rebuild 1
+    manifest_sha256 "d12343bc3c3738edb8a19d279fc065485c0bc85ceb3d3907676b088fabc2850e"
+    sha256 arm64_golden_gate: "a0d24f9d39d3fcc02d92974d7ce0a3311e8e8065faedfc50cdd06b4966f6b8f1"
+    sha256 arm64_tahoe:       "ed410b5ab3fb27bc8dc7751270ad50d5128fb84471400c3c61e7226f10f1e69e"
+    sha256 arm64_sequoia:     "e757347e5a6d1b1ce170d46415a23c96b919a16b054c2b0d7247314f249187b2"
+    sha256 arm64_linux:       "c75c475a47e16bb292ba1de66eb13717a7f457404a84ddaf4eb7f2f07f98a30e"
+    sha256 x86_64_linux:      "1e22e1d0698ff7f973ef12dfddc135e71ad1d9c6214b2c1af593ad8f2c690932"
   end
 
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
 
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     if OS.mac?

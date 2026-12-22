@@ -1,9 +1,10 @@
 class Sdl3Image < Formula
   desc "Library for loading images as SDL surfaces and textures"
   homepage "https://github.com/libsdl-org/SDL_image"
-  url "https://github.com/libsdl-org/SDL_image/releases/download/release-3.4.6/SDL3_image-3.4.6.tar.gz"
-  sha256 "d2e4637ae700f72e5196b8fbd749850ed2e5e1e09c5a5be8d06ff55aaccf3b01"
+  url "https://github.com/libsdl-org/SDL_image/releases/download/release-3.4.10/SDL3_image-3.4.10.tar.gz"
+  sha256 "081f583c499b34e0b573d84b7e13cdb6f74328eb35510e1a38504f22a20f7ebb"
   license "Zlib"
+  compatibility_version 1
   head "https://github.com/libsdl-org/SDL_image.git", branch: "main"
 
   livecheck do
@@ -12,11 +13,12 @@ class Sdl3Image < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6efcc3fde7c11ea176554ffd48dd3f6a98faf5639a4e193cdc77aef6752f7422"
-    sha256 cellar: :any, arm64_sequoia: "51b8ad27d2282716a7b7a3ecc20deb22f69aa2405d141caa8f17d3d5b21176d0"
-    sha256 cellar: :any, arm64_sonoma:  "aa80e4b7d4f8eff14475ce2546c82453580ae42569686e8597b2574c1e42d10a"
-    sha256 cellar: :any, arm64_linux:   "c701dcb61029cf0c5f01ddc07e4ef7387b22a81514da16c0305e20213e7befa1"
-    sha256 cellar: :any, x86_64_linux:  "039721d90e8dd34aa2540f505a96501ec5edfc2b910f3b891f93ca08f324ea57"
+    manifest_sha256 "96d3732ecddd54c8af4739bd72fa8e06a02063611ac60a87efe9cf5c35ce0fc8"
+    sha256 cellar: :any, arm64_golden_gate: "f09704590a25428c1d9397727bae9768f34b666210cfa5bcaefa73b9959193b4"
+    sha256 cellar: :any, arm64_tahoe:       "c4bbe62a895a69a9f1245e727faf9d8781901e4eb1857d84d62faa29fdaf93c3"
+    sha256 cellar: :any, arm64_sequoia:     "08990332c822a03d69eba0c97c65fbbc2af1fb878f67ddf4caa40d6f3c4d7a87"
+    sha256 cellar: :any, arm64_linux:       "a3128b1cfa03d436e3ea59e22039a0c56b8ad6cdb15a4b1929508db3a0477ba9"
+    sha256 cellar: :any, x86_64_linux:      "c9d0957e2d5873ae77bf8657c5fd166182d1b2e665378cb29f4ed45f2d8fde2d"
   end
 
   depends_on "cmake" => :build
@@ -30,6 +32,8 @@ class Sdl3Image < Formula
   depends_on "webp"
 
   uses_from_macos "perl" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".",

@@ -1,10 +1,11 @@
 class Openvpn < Formula
   desc "SSL/TLS VPN implementing OSI layer 2 or 3 secure network extension"
   homepage "https://openvpn.net/community/"
-  url "https://swupdate.openvpn.net/community/releases/openvpn-2.7.7.tar.gz"
-  mirror "https://build.openvpn.net/downloads/releases/openvpn-2.7.7.tar.gz"
-  sha256 "3ab8f48fd6c26d49ba2333a092433949afdb5c85c0e6a1ff265784fbc04a2463"
+  url "https://swupdate.openvpn.net/community/releases/openvpn-2.7.10.tar.gz"
+  mirror "https://build.openvpn.net/downloads/releases/openvpn-2.7.10.tar.gz"
+  sha256 "0584613ade97a5ab67bf3e7b99feaaf6a70d50f8a2600a66cc32ed2458d64d63"
   license "GPL-2.0-only" => { with: "openvpn-openssl-exception" }
+  compatibility_version 1
 
   livecheck do
     url "https://openvpn.net/community-downloads/"
@@ -12,17 +13,18 @@ class Openvpn < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "c1bae7c0655b006def4c74078bc9a810024771e2d51be47315a58fe13500e885"
-    sha256 arm64_sequoia: "2f10357d212ac3f726b12a396bc9c86db6fe49b12fbee49e536dd2c0f62bdbf6"
-    sha256 arm64_sonoma:  "60ed11ee38371bef178f5f0149e091faa49a2d26f46b5b0d6be540d8ecda63b0"
-    sha256 arm64_linux:   "e4a2533e6b352b2bb1898e75654d63e81ac79f3c9e7bd0970e1ee87003904cd5"
-    sha256 x86_64_linux:  "f1174cddd97eb11078ebb4195a361c9bfc8fc7f27dd71fc116eb9358c087e9a8"
+    manifest_sha256 "9271336208dd7d73bb98df3dfb17c336b45a0942c743727198fadfd10629560a"
+    sha256 arm64_golden_gate: "eccaa0e2ccf0f11b2fcec249fb3275b8c2ebd766e9114e7fda334367d9de10fd"
+    sha256 arm64_tahoe:       "c7b866645e66a09d319b145b5c93f7a36c4376d8ffc98513db4188a57e442409"
+    sha256 arm64_sequoia:     "6685ebf888aaddb9c991da0628fa24c2a4d23e76639a21a927ad704dd0f341bf"
+    sha256 arm64_linux:       "3891d64fe1abb459c171e607938b1d690ca48ba827e71418ef440d2fe571489b"
+    sha256 x86_64_linux:      "646b686fba6b1963c86b5279c832f6a328018d80246b67e40aef16219a043eac"
   end
 
   depends_on "pkgconf" => :build
   depends_on "lz4"
   depends_on "lzo"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pkcs11-helper"
 
   on_linux do
@@ -31,6 +33,8 @@ class Openvpn < Formula
     depends_on "linux-pam"
     depends_on "net-tools"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules",
@@ -45,9 +49,6 @@ class Openvpn < Formula
       end
     end
     system "make", "install"
-
-    inreplace "sample/sample-config-files/openvpn-startup.sh",
-              "/etc/openvpn", etc/"openvpn"
 
     (doc/"samples").install Dir["sample/sample-*"]
     (etc/"openvpn").install doc/"samples/sample-config-files/client.conf"

@@ -1,9 +1,9 @@
 class Readline < Formula
   desc "Library for command-line editing"
   homepage "https://tiswww.case.edu/php/chet/readline/rltop.html"
-  url "https://ftpmirror.gnu.org/gnu/readline/readline-8.3.tar.gz"
+  url "https://ftpmirror.gnu.org/readline/readline-8.3.tar.gz"
   mirror "https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz"
-  version "8.3.3"
+  version "8.3.6"
   sha256 "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
   license "GPL-3.0-or-later"
 
@@ -19,11 +19,14 @@ class Readline < Formula
     001 21f0a03106dbe697337cd25c70eb0edbaa2bdb6d595b45f83285cdd35bac84de
     002 e27364396ba9f6debf7cbaaf1a669e2b2854241ae07f7eca74ca8a8ba0c97472
     003 72dee13601ce38f6746eb15239999a7c56f8e1ff5eb1ec8153a1f213e4acdb29
+    004 1f189c4566aa35950964647b9ec3be1a821e42b86048129c63eb7f9d4d2f5a74
+    005 5481adbe161c9f6ba972c74db9e18c7aa351d3df3035cc4a673a1aa06247d1c6
+    006 4ebd261a608287796e171af0ea9af5a1e3122e46672accda2484b6698c47c1a4
   ]
 
   patch_checksum_pairs.each_slice(2) do |p, checksum|
     patch :p0 do
-      url "https://ftpmirror.gnu.org/gnu/readline/readline-8.3-patches/readline83-#{p}"
+      url "https://ftpmirror.gnu.org/readline/readline-8.3-patches/readline83-#{p}"
       mirror "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-#{p}"
       sha256 checksum
       type :cherry_pick
@@ -55,7 +58,7 @@ class Readline < Formula
 
       # Fetch the page for the patches directory
       patches_page = Homebrew::Livecheck::Strategy.page_content(
-        "https://ftpmirror.gnu.org/gnu/readline/#{patches_directory[1]}",
+        "https://ftpmirror.gnu.org/readline/#{patches_directory[1]}",
       )
       next versions if patches_page[:content].blank?
 
@@ -72,14 +75,12 @@ class Readline < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "1c6234c033c83ea742d50aa45fd60821947fa800d5cadecb0a1aa045564bb7d1"
-    sha256 cellar: :any,                 arm64_sequoia: "2e055f7b620fcbe1f809e850a23a68daa429edcf9b484b1967f9a49d89ebed8e"
-    sha256 cellar: :any,                 arm64_sonoma:  "15440b045b3e8294c8cbb819b32ba26520ce53b18bf947166a21a38e34662d84"
-    sha256 cellar: :any,                 tahoe:         "67a24889119e6429144cd15fb9b0dc8ae37cf272388605a5780bb734f8e6b093"
-    sha256 cellar: :any,                 sequoia:       "fd72a581442e1826e1386b8620e6ca5b75d858ded59d9fe60b9e0e9001675dc3"
-    sha256 cellar: :any,                 sonoma:        "614b89ff043bb59540c284dc696aedb1ffe30c4cc902d4e27b088ebaa3dc9312"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5cbd86f40534c4ef8b800e605408411bc6b047bf7c4f3911b2c020b1cfa39b89"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ea989e13a1df95ab899b8b1d35713def4330950259e7a48053fcd7967ee316b2"
+    manifest_sha256 "b4337ab57ca2fa76adfd0ad915c791ae930862fc1160018723fd97e3eb1a487b"
+    sha256 cellar: :any, arm64_golden_gate: "74b458562c5a589a612ebba8f8fc12f3ecbe083223eb4a368c723d88b26a454d"
+    sha256 cellar: :any, arm64_tahoe:       "15cdd69af824537192843db389cbfd2459b3797cf4f36c906f8f8ab617d7d59f"
+    sha256 cellar: :any, arm64_sequoia:     "461763fa21c050a59e5bbceedf67dcacf24e4aa4604490d73f0c9fa0f40e7fe5"
+    sha256 cellar: :any, arm64_linux:       "ba75518e6b5d5376aa56fe6754deaf9188cf5df9b24f5885dbf0baf8e27a5bbe"
+    sha256 cellar: :any, x86_64_linux:      "4edcc5d53fb104818fd0e642f18edaace69e60c24b5e892df2bd437670c32857"
   end
 
   keg_only :shadowed_by_macos, "macOS provides BSD libedit"

@@ -1,32 +1,38 @@
 class Rhit < Formula
   desc "Nginx log explorer"
   homepage "https://dystroy.org/rhit/"
-  url "https://github.com/Canop/rhit/archive/refs/tags/v2.0.4.tar.gz"
-  sha256 "3fe31159d6c32c90ec210e13285ae2e82a2b2cecd677c7bcd55363e90cd6103d"
+  url "https://github.com/Canop/rhit/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "8142e59412b84459f578ea64f130fe4dfc9766a58efd5ce5b02189f3e77b98f1"
   license "MIT"
   head "https://github.com/Canop/rhit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "41640d4eab9609fcca1400aafb160e29a169b2ed9e998bc18f8f744ce8628b5b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ae1251090b125845e64f46b9349f9f62458a37fef56999736b2bc21884daa942"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a0d1d72c29e09fb78f019f616794738234c95fa27f9017aff402651d81a0e2b8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a89ddcc212da6c1480439637b6eb132f71dbe2632de9088f89d5a5eae0aaebe0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6799083eb9f48ce147a17a0c759b9c823405a6844f2dc9200c87bd59f88e63c9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "51e27b0d43afd1bcde586fa8f4ab06a171764b98c385d6d8d7ec05eae03ef239"
+    manifest_sha256 "038dad0ec224d7d90841cb6355e3c6e0a4a888cb62409b397d2aa5574a3b53ce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6261d64820ad277dee129ef6418856b08454c58c2d36a36fc4bd7b2d5d44d93"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1198fd40f23c20bda065c003038237ad14852afd928865128ad247adf1191d8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11d26995cb518aecc49cf275603652ba8dd37301f13e76787db7dc8a955c0cae"
+    sha256 cellar: :any,                 arm64_linux:       "e43359783859efe2def953996d2f3f2561cacfc97add2c39403a2f9ba511664d"
+    sha256 cellar: :any,                 x86_64_linux:      "e8fa072cf7b5a5cb02a7648cf5557ade917a32c0f96f38dd489778de832fbd53"
   end
 
   depends_on "rust" => :build
+
+  resource "homebrew-testdata", :test do
+    url "https://raw.githubusercontent.com/Canop/rhit/c78d63b/test-data/access.log"
+    sha256 "e9ec07d6c7267ec326aa3f28a02a8140215c2c769ac2fe51b6294152644165eb"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
   end
 
   test do
-    resource "homebrew-testdata" do
-      url "https://raw.githubusercontent.com/Canop/rhit/c78d63b/test-data/access.log"
-      sha256 "e9ec07d6c7267ec326aa3f28a02a8140215c2c769ac2fe51b6294152644165eb"
-    end
-
     require "pty"
     require "io/console"
 

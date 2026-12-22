@@ -1,15 +1,14 @@
 class Qtspeech < Formula
   desc "Enables access to text-to-speech engines"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtspeech-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtspeech-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtspeech-everywhere-src-6.11.2.tar.xz"
-  sha256 "9c1d05dc9d710049f20a67680fc6b4293c9b584a90f04f4cf6cc36e758c5cb98"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtspeech-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtspeech-everywhere-src-6.12.1.tar.xz"
+  sha256 "9df7bab664597abf09d5f3a012a487545125e2a2f8b585681ccfd184d9eacdbd"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtspeech.git", branch: "dev"
 
   livecheck do
@@ -17,11 +16,12 @@ class Qtspeech < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5dcf29679b0649849a9d0db03df4373314ddc53f75d79c276b7007e4cf899bec"
-    sha256 cellar: :any, arm64_sequoia: "4cdc57d5962107d7f9d9cce3c9fa3cb1d5de4aa276e3f5bcbb5c88ee6a7008c4"
-    sha256 cellar: :any, arm64_sonoma:  "36f297b0786721191d00c7a45d6bdda2c80dcc326aca43af8bda072383802887"
-    sha256 cellar: :any, arm64_linux:   "2a4f907033c49eb256623960f9e8ed133f8281df8970bf5a5ddd8bea63d17615"
-    sha256 cellar: :any, x86_64_linux:  "936a21444af9c25632215b04d1d9e8543352eaa053ac30214ba2dc4e50336a4d"
+    manifest_sha256 "c183c6409f9691e9e9b78eba102f0fd43f58bca8485628ad2a14c799c36ce4a1"
+    sha256 cellar: :any, arm64_golden_gate: "7f2ea4d0c91e1fc4934948fb7711ee936d6291a7d17b508b1cde11ba4ac73565"
+    sha256 cellar: :any, arm64_tahoe:       "82f77b4fc8a5c725a23b696c01b93b2ff4ff5b6d3c13d38a7df66bae2d49bee8"
+    sha256 cellar: :any, arm64_sequoia:     "96653783ed89a20933fae59d33fa10d77dfe6c9191716fc3edd56c28eb5d7144"
+    sha256 cellar: :any, arm64_linux:       "f4bae12dbf0372b3ea8ee3a382712276c5f9f4e0470895e78153026a2b6cd48e"
+    sha256 cellar: :any, x86_64_linux:      "ef9cbe1e061ad0fe2c06f9d6c05faec67937b2c9b0cd8c58735d11898a6bdaa6"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -33,6 +33,8 @@ class Qtspeech < Formula
   depends_on "qtmultimedia"
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
@@ -84,7 +86,7 @@ class Qtspeech < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

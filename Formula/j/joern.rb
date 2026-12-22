@@ -1,23 +1,23 @@
 class Joern < Formula
   desc "Open-source code analysis platform based on code property graphs"
   homepage "https://joern.io/"
-  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.610.tar.gz"
-  sha256 "62316e1fdb85c768174958fb39bbd610a1f3e3ab57e6f0574b30632becd1a1f5"
+  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.716.tar.gz"
+  sha256 "c6892871f129b0801cbe0b0010ce21b2e0b13cd514983be3f240f2ea647b46f4"
   license "Apache-2.0"
 
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)+)$/i)
-    throttle 10
+    throttle days: 1
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "12395ba79fcc29a1fe23880ee8e33d3afa64d8d1b1f32a0b2732182009acbeae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2e7a57d3a5945b928f4a1c1fbdfc77023e63402ffbb9817b13c55944027b99df"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "02f020b21788b27b764ee927a7ee42447a021e2e1302b267955ce7c63a178cfb"
-    sha256 cellar: :any_skip_relocation, sonoma:        "369d055f2d5ee65784a33a9a61a8b21dfac17722ed8c02511b04227bcc879474"
-    sha256 cellar: :any,                 arm64_linux:   "5c0655d3ebe516e44166eae915acddd9e5bf91e08643ee7396ef31903b7d7c40"
-    sha256 cellar: :any,                 x86_64_linux:  "2c46f1b233dede6c20d0572dbc724bbb78801b3d05b1d4df7251d652acd8cbe5"
+    manifest_sha256 "c0c279bfddb5bc3edce5bd405a8e5d3fb125541b6133fbef7c98b0de79fafe4d"
+    sha256                               arm64_golden_gate: "405c9018ff94cd51f91ffcb8af78b532e64bef987e3be2a392e27f9e4e4e475d"
+    sha256                               arm64_tahoe:       "9e2cbb9ce92f01914ec1278842a164724bfe8fbf5370762de3453ec7e7e5b34f"
+    sha256                               arm64_sequoia:     "5bd8ce3a3e60329ad082d094bdf68a2b877ab8a7c2158bfc0837953a691ea2e1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "40466eb01c4a9ede14bb780c6958af5531908fee5f6a438f27fbb67d1f4f5067"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fe5e6a617feb05a64e1e4eec19599cb5f569e258bfd402ea5fe4e54f086e8135"
   end
 
   depends_on "sbt" => :build
@@ -30,9 +30,13 @@ class Joern < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    system "sbt", "stage"
+  deny_network_access!
 
+  def fetch
+    system "sbt", "--server", "stage"
+  end
+
+  def install
     cd "joern-cli/target/universal/stage" do
       rm(Dir["**/*.bat"])
       libexec.install Pathname.pwd.children
@@ -45,6 +49,9 @@ class Joern < Formula
     libexec.glob("frontends/*/bin/astgen/*").each do |f|
       f.unlink unless f.basename.to_s.end_with?(*astgen_suffix)
     end
+
+    # Special case for `SwiftAstGen`
+    deuniversalize_machos libexec/"frontends/swiftsrc2cpg/bin/astgen/SwiftAstGen-mac" if OS.mac?
 
     libexec.children.select { |f| f.file? && f.executable? }.each do |f|
       (bin/f.basename).write_env_script f, Language::Java.overridable_java_home_env("25")

@@ -1,21 +1,27 @@
 class Runme < Formula
   desc "Execute commands inside your runbooks, docs, and READMEs"
   homepage "https://runme.dev/"
-  url "https://github.com/runmedev/runme/archive/refs/tags/v3.17.5.tar.gz"
-  sha256 "d7c550e8e11fd5bb9533275885e92d2862eed5dee93c3c4f402860ed0e34ea28"
+  url "https://github.com/runmedev/runme/archive/refs/tags/v3.17.8.tar.gz"
+  sha256 "7b85f20325e7f98037b9a8182e729e01aa2aa2023b16e8dd11c95edc47adc129"
   license "Apache-2.0"
   head "https://github.com/runmedev/runme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9a04ba2e5832728b80961cd35a2ed6379f9f7f5fcd3a969eea17fd6e9037a3eb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2542d4a9fb82dc14fcb107d871f44273990b56adfd1d592fc5e068878b6f3660"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "39f4600a865dcd993035fdf2cec528b8d2161cef5516d005004cb2e3aba3cb5c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "73531e9931e4e2a3f448191ecb2c75a036b2b3f083bee1ddb73abb09a19703e4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "da897f6f2c6c756fa20119c1856eb1802838e14f56d5a01f6c67b474d00b5deb"
-    sha256 cellar: :any,                 x86_64_linux:  "018f0a7b5cd46c83d1dcc1eb7ff7826453d173184c906acdbc4e1b33995b6edf"
+    manifest_sha256 "e191bdefba9f386916f2dd14b9c488aa3c7e2bf3b33dbc6d54bf2c0f303f8c42"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c5732723d0eff86158b12eeecce54c5b445be531d8b91fa7c1239c0c7cc7a8cb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e953aaec32caae4385b21df76ead1eb211c4198e4e5fc824c791a5c25c1c77b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a68cb4c5dc5cb26661830b086261a42616f0032dbab31bdf104c95006cd0f723"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bfdb3784d857b3829e280aedcaa32217f31c62305a7617023cc0c3779573b750"
+    sha256 cellar: :any,                 x86_64_linux:      "207ecf078edae3ece71c8b64bba99b1ecd30a7164d87f1bce1ec78367c249c85"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

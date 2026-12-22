@@ -1,18 +1,19 @@
 class OpentelemetryCpp < Formula
   desc "OpenTelemetry C++ Client"
   homepage "https://opentelemetry.io/"
-  url "https://github.com/open-telemetry/opentelemetry-cpp/archive/refs/tags/v1.28.0.tar.gz"
-  sha256 "8c359919175d77c502515f5a783907d031cc6a172e44426dbe9bee3c1532201e"
+  url "https://github.com/open-telemetry/opentelemetry-cpp/archive/refs/tags/v1.30.0.tar.gz"
+  sha256 "85aae7a42d7b71d17e510ddebc85db622d9078cc6d29cf9fb7373014b063859f"
   license "Apache-2.0"
-  revision 5
+  revision 3
   head "https://github.com/open-telemetry/opentelemetry-cpp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "299038898b83b5fe0ada85a6eeec3b66fe6fbe2338b1d94ff73158b0929b5f95"
-    sha256 cellar: :any, arm64_sequoia: "e9a53929261957739a3957255571252e2273cd5815875b6ec14a64dabfb06d98"
-    sha256 cellar: :any, arm64_sonoma:  "31cb36358c44b5b3b196bb3d4abf698ca0df2adf9c3c85d892fd7290162f39f8"
-    sha256               arm64_linux:   "ae9f6944a19ff17e983385e7a49144532efb6075fa95c273a7412615a7b095f5"
-    sha256               x86_64_linux:  "8eecf3c26e35fff5d6847ec7b17447db71c6e6afee3e83de533bb27de3b0d3d2"
+    manifest_sha256 "a8159bb593bc16582733e64d2aa7f395023aafac04a13dff757a0a975651e6c2"
+    sha256 cellar: :any, arm64_golden_gate: "4c3ab4768e8cd524d0e7ffd9b27a571127a4c5ad95ccef9d8c4e61fdafac4bf5"
+    sha256 cellar: :any, arm64_tahoe:       "33019c1e25d3b05863066e5bf2f7dac930fdcb26f7fb11633d2bb5e56fa2b8eb"
+    sha256 cellar: :any, arm64_sequoia:     "6566998fb6cbab1f3d94b8fc3606c197d9185c1ffaac2b6ff15687ce9544452d"
+    sha256               arm64_linux:       "4b979c42c00c2de1e52c6637f725c5d28eb76ade7a22cfecc71faf9dc2562f68"
+    sha256               x86_64_linux:      "ff88e63e135500d2bdc719e56a29fed61274c2e523f88ff4c5dcef35a3e85275"
   end
 
   depends_on "cmake" => :build
@@ -24,41 +25,39 @@ class OpentelemetryCpp < Formula
 
   uses_from_macos "curl"
 
-  on_macos do
-    depends_on "c-ares"
-    depends_on "openssl@3"
-    depends_on "re2"
-  end
-
   fails_with :gcc do
     version "12"
     cause "fails handling PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED"
   end
 
   resource "opentelemetry-proto" do
-    url "https://github.com/open-telemetry/opentelemetry-proto/archive/refs/tags/v1.10.0.tar.gz"
-    sha256 "52c85df79badc45da7e6a8735e8090b05a961b0208756187e1492a40db2d1f5f"
+    url "https://github.com/open-telemetry/opentelemetry-proto/archive/refs/tags/v1.11.1.tar.gz"
+    sha256 "c0bdd2ff083665e0504a6574923ebe53c60c086ea11836c5aa543683f55a6c32"
   end
+
+  deny_network_access!
 
   def install
     (buildpath/"opentelemetry-proto").install resource("opentelemetry-proto")
 
-    ENV.append "LDFLAGS", "-Wl,-undefined,dynamic_lookup" if OS.mac?
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DBUILD_SHARED_LIBS=ON",
-                    "-DCMAKE_CXX_STANDARD=17", # Keep in sync with C++ standard in abseil.rb
-                    "-DCMAKE_INSTALL_RPATH=#{rpath}",
-                    "-DHOMEBREW_ALLOW_FETCHCONTENT=ON",
-                    "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
-                    "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS",
-                    "-DOTELCPP_PROTO_PATH=#{buildpath}/opentelemetry-proto",
-                    "-DWITH_BENCHMARK=OFF",
-                    "-DWITH_ELASTICSEARCH=ON",
-                    "-DWITH_EXAMPLES=OFF",
-                    "-DWITH_OTLP_GRPC=ON",
-                    "-DWITH_OTLP_HTTP=ON",
-                    "-DWITH_PROMETHEUS=ON",
-                    *std_cmake_args
+    args = [
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DCMAKE_CXX_STANDARD=17", # Keep in sync with C++ standard in abseil.rb
+      "-DCMAKE_INSTALL_RPATH=#{rpath}",
+      "-DHOMEBREW_ALLOW_FETCHCONTENT=ON",
+      "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
+      "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS",
+      "-DOTELCPP_PROTO_PATH=#{buildpath}/opentelemetry-proto",
+      "-DWITH_BENCHMARK=OFF",
+      "-DWITH_ELASTICSEARCH=ON",
+      "-DWITH_EXAMPLES=OFF",
+      "-DWITH_OTLP_GRPC=ON",
+      "-DWITH_OTLP_HTTP=ON",
+      "-DWITH_PROMETHEUS=ON",
+    ]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

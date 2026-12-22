@@ -1,20 +1,26 @@
 class Bento < Formula
   desc "Fancy stream processing made operationally mundane"
   homepage "https://warpstreamlabs.github.io/bento/"
-  url "https://github.com/warpstreamlabs/bento/archive/refs/tags/v1.21.1.tar.gz"
-  sha256 "e5ebf27d2571e931d607964545987a94d8decbe033e65d6896b6b4d8d87bd9ec"
+  url "https://github.com/warpstreamlabs/bento/archive/refs/tags/v1.23.0.tar.gz"
+  sha256 "af70b13c9a5d961b76fe6ad8ee85a05bbff6d9f8153cdaa1656d8455c33b2a8e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e6d824813b65138df40517192216a49153bdbc02eed996669c7744a37ee7033d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "60c43b5624cb187379340335f591d0f8c6458ce386268da37dcfa67baf3cd414"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "eb24f053509a1373c78bfb394dbb172915a8b88b320b1d17011a86867aa19912"
-    sha256 cellar: :any_skip_relocation, sonoma:        "6c950eadcc25a5fa81d495097ae427934646b3b03bed151ec2b51ce489a2c091"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "318220ca7940475baeeb83c398603d8a3f139ea72403a06511a9a5048fae0511"
-    sha256 cellar: :any,                 x86_64_linux:  "af59498c390dbe786f4ed547d0c10dbee53da4d55d44974227e5fa6f9233be55"
+    manifest_sha256 "e8cad746ff5fbe41c0bd6339160bf3077283dd705abcb21a499c8a7afd6ec744"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ff09b49f4b12af902436cda668c382fd0fd96c077d035c72f76101be92df058"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "676fda85308ee56df2ec2d8e26aa43ef63890a7eb0c017ac2e21962ad7c1c051"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dbc23c13f9b44ebdc16675a91be6c5d53dab81656485b789b62eeaec3fc82046"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7e7697a08d561eb709f176708d46cca345f8bb7b68662b442ed7cfd2cdcd2828"
+    sha256 cellar: :any,                 x86_64_linux:      "d894a2e3894f24534f8bc4470ad621a442942cede91dec3b4728ba82c4cea87c"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/warpstreamlabs/bento/internal/cli.Version=#{version} -X main.Version=#{version}"
@@ -36,7 +42,6 @@ class Bento < Formula
         stdout: {}
     YAML
 
-    output = shell_output("echo foobar | bento -c #{testpath}/config.yaml")
-    assert_match "FOOBAR", output
+    assert_match "FOOBAR", pipe_output("#{bin}/bento -c #{testpath}/config.yaml", "foobar", 0)
   end
 end

@@ -2,23 +2,30 @@ class Packetbeat < Formula
   desc "Lightweight Shipper for Network Data"
   homepage "https://www.elastic.co/products/beats/packetbeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.3",
-      revision: "05460763bc6067b3a4708bc80219092eba134988"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b39c6fbd3d796b367e263635f6806078a0a64250d2f406696707505ebad5bd22"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "edfa79786c4e4458056b8d1168bcb5d62f3245ff374e08eb470079ea1d587bda"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "06e6ea9c1d51151d9dfe4136d7ca4c379c0d757855aa9b393db5f1ed2c4d88a5"
-    sha256 cellar: :any,                 arm64_linux:   "21a32a286f859320e9bc6d1ae8d981a3388d0c51440cabc6480e0c9df8d0b60f"
-    sha256 cellar: :any,                 x86_64_linux:  "d18b6db4414abae4d0199b4274ed39b62ac4a8ed90f36d613c410ead3fa2a811"
+    manifest_sha256 "c0e5c8f41039d817a10960046f40750397afedbdc6d6d4b7087975ae47d4abeb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "77f7e416f3ec5b1bea335f7e1aba0b47dc7e4e43b374e3dcae9875003aade105"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f83b2539cb4c624dced2f076d696e6a673e718d11dcb9dd09b5b12346ad34b9a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8dd5b533c5fda05268827b2d4461bce08993df516e5d7c8c46a81ad27f8d516"
+    sha256 cellar: :any,                 arm64_linux:       "3267e9e944bd94a8233daaef66b30d2a42de1b366eebedec1ff098871d09c38e"
+    sha256 cellar: :any,                 x86_64_linux:      "8aa7414d0fab69bf56bd9e6498e35046b64266b1730909cd04fcf629e73d0a79"
   end
 
   depends_on "go" => :build
   depends_on "mage" => :build
 
   uses_from_macos "libpcap"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

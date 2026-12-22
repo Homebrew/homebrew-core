@@ -1,8 +1,8 @@
 class Omega < Formula
   desc "Packaged search engine for websites, built on top of Xapian"
   homepage "https://xapian.org/"
-  url "https://oligarchy.co.uk/xapian/2.1.0/xapian-omega-2.1.0.tar.xz"
-  sha256 "e3bcf29b5fcb790c28c3e90624ff9297a9a44914f0ba566cb3ee677a015097be"
+  url "https://oligarchy.co.uk/xapian/2.2.1/xapian-omega-2.2.1.tar.xz"
+  sha256 "a6206d8953183a451a337e4dcd46337a4e27e94d5b30e619b5da02df73265139"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Omega < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "e2b3b52aaadba60e2d93d5427a041141e73374762561a71ffb8ec3a25f9d22af"
-    sha256 arm64_sequoia: "8474283d13f96b17fa2c5bc4dad7f364328d5ff1bde47c31b07c3dde43d7038d"
-    sha256 arm64_sonoma:  "80fcec8ed3585e07f75fc4d24cb1ef43c1e2b339f5df8a946b447dc88bf20f71"
-    sha256 sonoma:        "59ca3d0da2e551b687ecc362f3098dff83edc6b9c92ffd3f905e9978e1a1587f"
-    sha256 arm64_linux:   "75cd197eb8d2420c12e2f0dad8318f7e282da2b1d6b65703563bb2b467ec2fcd"
-    sha256 x86_64_linux:  "4ee547af9b219fbee3571720d6ca51c57c821874ac47747f08102d3b3560d220"
+    manifest_sha256 "93dc1d4ea9afdca1c98f89f926bbb356e6feacd26af867394dc653a483006b12"
+    sha256 arm64_golden_gate: "19e2e2d3f7f56251ff7ecb236cc704acea8e3ef31c86cad9f233b3c8b2177db8"
+    sha256 arm64_tahoe:       "58b2046b7bf255c914f288d21523a5baf12650676341438edb18632d692a2472"
+    sha256 arm64_sequoia:     "8682a0a58f4b76fdb46721bf67f9eddf31a3fe0c82e48571418ce7137ebdc8af"
+    sha256 arm64_linux:       "765c98a376e9f8cd88870da7e34f3cf8a1ac4599fe648f5473536e6de159ae89"
+    sha256 x86_64_linux:      "46ecf567e075dd21498e409314deb87a0f49b81ef1a47dd6aebc23a12cc603d2"
   end
 
   depends_on "pkgconf" => :build
@@ -27,6 +27,8 @@ class Omega < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args

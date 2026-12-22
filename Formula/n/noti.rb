@@ -7,15 +7,19 @@ class Noti < Formula
   head "https://codeberg.org/roble/noti.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "593d9bd0ba1d76a703c4e3df96c307ce77298933e5cd599495cdb2217a962ba0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "593d9bd0ba1d76a703c4e3df96c307ce77298933e5cd599495cdb2217a962ba0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "593d9bd0ba1d76a703c4e3df96c307ce77298933e5cd599495cdb2217a962ba0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "924502ce53d355628d16ab324f3f11fe3cadd7c7ef965d852e7f42fee718766f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9921b9b6c7ffb236673b81ae83aa8401069e9676341312a287376331d0dda5da"
-    sha256 cellar: :any,                 x86_64_linux:  "590924c22fc852140b1d7806371dad64686469f0df0179cc34e0da81d32ab588"
+    manifest_sha256 "796a0570df7a216aded187d07a479c3c4a9a2c3a5af4e9ca50b5023842025422"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46cf9dcdeaaf7fa5489023fbe2e04bbd31f429a4a92e311e70f954e4a982bff4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "593d9bd0ba1d76a703c4e3df96c307ce77298933e5cd599495cdb2217a962ba0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "593d9bd0ba1d76a703c4e3df96c307ce77298933e5cd599495cdb2217a962ba0"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "593d9bd0ba1d76a703c4e3df96c307ce77298933e5cd599495cdb2217a962ba0"
+    sha256 cellar: :any_skip_relocation, sonoma:            "924502ce53d355628d16ab324f3f11fe3cadd7c7ef965d852e7f42fee718766f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9921b9b6c7ffb236673b81ae83aa8401069e9676341312a287376331d0dda5da"
+    sha256 cellar: :any,                 x86_64_linux:      "590924c22fc852140b1d7806371dad64686469f0df0179cc34e0da81d32ab588"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     ldflags = %W[-X codeberg.org/roble/noti/internal/command.Version=#{version}]

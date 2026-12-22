@@ -1,9 +1,9 @@
 class Sqldiff < Formula
   desc "Displays the differences between SQLite databases"
   homepage "https://www.sqlite.org/sqldiff.html"
-  url "https://www.sqlite.org/2026/sqlite-src-3530400.zip"
-  version "3.53.4"
-  sha256 "d18fa15aec74d8c17e1463f861095adc01b5ad190256acb4f91d22f0368d232b"
+  url "https://www.sqlite.org/2026/sqlite-src-3550000.zip"
+  version "3.55.0"
+  sha256 "253298b330bb5c78035db3334610b7aad3f03f92f6079a667ab22d58e3c91a8f"
   license "blessing"
 
   livecheck do
@@ -13,18 +13,18 @@ class Sqldiff < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b29ff5f2b5f8c7c891a559c8e3a76a930cbeeed75681edb951a36247aa9f504d"
-    sha256 cellar: :any, arm64_sequoia: "d483463ce3270b822df550dceed22843067f96af264aca84f563bd8b9559ed28"
-    sha256 cellar: :any, arm64_sonoma:  "f8f24bd21e56634d5c50de31c5b3b7ac2f8705e3200347dbad604cfcb5967043"
-    sha256 cellar: :any, tahoe:         "8b746d87c32a0b5dcd07d1918bd8d7308ab8696946ce0c3bd765377785e67ad7"
-    sha256 cellar: :any, sequoia:       "af6d4981604415449fba6f6a01bfcf9781edcf00d16c53128614e62d1da98b4b"
-    sha256 cellar: :any, sonoma:        "0355bfda28a6a3ee7515d44af4375ff98a6b875e0f8cf4f6d162f70ada679093"
-    sha256 cellar: :any, arm64_linux:   "0c73b193a430e610ddce5803cd25bf9a0314cfb42caedaef774ba3b891227fde"
-    sha256 cellar: :any, x86_64_linux:  "237139ce82ff651b0877370a885175d83c60d43ee00170ebec7e184d80fa3188"
+    manifest_sha256 "e4bfc9e004609de93914a45c0334c777d07aa386b31acba39ad929cb75f4ee64"
+    sha256 cellar: :any, arm64_golden_gate: "50acfa331f436133b9d17574719b746e507fc87009263736c07ebcee1efea553"
+    sha256 cellar: :any, arm64_tahoe:       "ca0e3fc4dfdb2931e6a86072101412fddf28db03b28aca894b2fe33b4372074e"
+    sha256 cellar: :any, arm64_sequoia:     "2fd419b0197d8f291a54f2dbaf7464a8bc702c82b64437f78ca66adb85774e12"
+    sha256 cellar: :any, arm64_linux:       "b290bbed04839ec1ea42e80025b4d0a9eefb1a5de96bcbca57281651c3e5a774"
+    sha256 cellar: :any, x86_64_linux:      "b41d378322aa56d9ae1a40dc8cf4e8b95a8c1d9180c66dee34f47fe387107743"
   end
 
   uses_from_macos "tcl-tk" => :build
   uses_from_macos "sqlite" => :test
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-debug", "--prefix=#{prefix}"

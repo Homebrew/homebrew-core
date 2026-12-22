@@ -4,12 +4,16 @@ class Any2fasta < Formula
   url "https://github.com/tseemann/any2fasta/archive/refs/tags/v0.8.1.tar.gz"
   sha256 "73f4f2c1eb0cb5525703a5368fe4b34ddd252e64af1f9c3aba2ba63d8f9723b6"
   license "GPL-3.0-only"
+  compatibility_version 1
 
   bottle do
+    manifest_sha256 "5e1aa5cfb9b6a22e7dc4163fa63ce3bc1f959a91715acf4e47696201ed234625"
     sha256 cellar: :any_skip_relocation, all: "bba7ed684a5d3c4472a5c4aa1bac8c7aadc293bf6e6e198a35ca094bfd867d28"
   end
 
   uses_from_macos "perl"
+
+  deny_network_access!
 
   def install
     bin.install "any2fasta"

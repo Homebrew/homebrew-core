@@ -9,11 +9,14 @@ class Supervisor < Formula
   head "https://github.com/Supervisor/supervisor.git", branch: "main"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, all: "9230f2d5ca368fe07907e906e02f3ef3aabee153d88e4d068587206a30a19b23"
+    rebuild 3
+    manifest_sha256 "a1b62e7d44ae4e73803d3618433191c76f921adf44b2bd3deba43867405c0948"
+    sha256 cellar: :any_skip_relocation, all: "d81f535e38854e5c83abc34e9400fd2cbc18119947e38cadd097e23f68a9fe72"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     inreplace buildpath/"supervisor/skel/sample.conf" do |s|
@@ -54,7 +57,6 @@ class Supervisor < Formula
     begin
       pid = spawn bin/"supervisord", "--nodaemon", "-c", "sd.ini"
       sleep 3
-      sleep 9 if OS.mac? && Hardware::CPU.intel?
       output = shell_output("#{bin}/supervisorctl -c sd.ini version")
       assert_match version.to_s, output
     ensure

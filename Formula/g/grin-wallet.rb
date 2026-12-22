@@ -1,17 +1,17 @@
 class GrinWallet < Formula
   desc "Official wallet for the cryptocurrency Grin"
   homepage "https://grin.mw"
-  url "https://github.com/mimblewimble/grin-wallet/archive/refs/tags/v5.5.0.tar.gz"
-  sha256 "faa8deebb693cd43d62f4c4c5c598294f7a136929d8dcea1c187656342cae01d"
+  url "https://github.com/mimblewimble/grin-wallet/archive/refs/tags/v5.5.1.tar.gz"
+  sha256 "a044c594c0492cc96b48e6f32080cfbd4e9154229647ed29f16ef5caed033208"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7b538547f8f353523ecd0f14e8741a886b614923904e923805c08fc970752bc3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "80f41829165e9bff9b75ba0d4e9d7ca576fd072c4dae92f73abc628af80814bd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0209739acdd0bf38a3618ab79325d4a13e017e62700f1d9c83a029134f91167a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "36a84297d88d46d57dcaf3348deeb07cfcd742168fc8a4c1596b387525787ccf"
-    sha256 cellar: :any,                 arm64_linux:   "7254284a98578b6bd886ffbb5b4969557564bfa9ca4a0c0b92f98cd24397cc80"
-    sha256 cellar: :any,                 x86_64_linux:  "f4b12c9dae570cce10873ffa6bc6091e41905fe025b0196e69f288177664e678"
+    manifest_sha256 "88262a7607a40f0c2070aabfde15336b02a04fb8bb6518f456d96c706f75110d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e01b91580dfec6677f10837ebc8f02c4684fbf7c849c3a1c9c2dabb3a701263"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c6e48938b1c77b6d37745316e794c1984c17b8ecce41809511d99541bc4ff52"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d20e01f799e91beb3b67305ccf6c82e169829fb98af5a5af2d72ef2c6fef68e"
+    sha256 cellar: :any,                 arm64_linux:       "c72edd8da323d10e186f60a1c53cc86e3038d4716237c93ddcd6660d18a7979c"
+    sha256 cellar: :any,                 x86_64_linux:      "fce81743dd97a483c75c3abc138379dbdb589cc42c4483367b35211b442abbeb"
   end
 
   depends_on "pkgconf" => :build
@@ -20,16 +20,22 @@ class GrinWallet < Formula
   uses_from_macos "llvm" => :build
 
   on_linux do
-    depends_on "openssl@3" # Uses Secure Transport on macOS
+    depends_on "openssl@4" # Uses Secure Transport on macOS
   end
 
   resource "grin" do
-    url "https://github.com/mimblewimble/grin/archive/refs/tags/v5.5.1.tar.gz"
-    sha256 "841a698986ff05768c6d7cdf2e59d44571533522fbcffdab0a0de01c8de1d4a3"
+    url "https://github.com/mimblewimble/grin/archive/refs/tags/v5.5.2.tar.gz"
+    sha256 "df68a9496db18f6f1e6e286a95ecdc5f3d25de38affe9872c650b4b004c1e2d3"
+  end
+
+  deny_network_access!
+
+  def fetch
+    resource("grin").stage buildpath/"grin"
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
-    resource("grin").stage buildpath/"grin"
     system "cargo", "install", *std_cargo_args
   end
 

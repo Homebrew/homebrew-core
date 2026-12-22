@@ -1,35 +1,33 @@
 class Maturin < Formula
   desc "Build and publish Rust crates as Python packages"
   homepage "https://github.com/PyO3/maturin"
-  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.15.0.tar.gz"
-  sha256 "623111bddb2d7f6f4ba2e64038f91f8b673bd6f95dd6fcbaf334b7af7789b48d"
+  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.16.0.tar.gz"
+  sha256 "b22d15b7dc4f27af50b831af0866bcd901bcce2433182c5b2f252dd420531c0d"
   license any_of: ["Apache-2.0", "MIT"]
+  compatibility_version 1
   head "https://github.com/PyO3/maturin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9aa56f19ab4091c46c9273e8109711fb83ff1e769f6b263a5381a2dd16bd2edb"
-    sha256 cellar: :any, arm64_sequoia: "a9488e045ca3d582951d19dd2deb6b4faa70cb6ece73c2b7edc155c2209988dd"
-    sha256 cellar: :any, arm64_sonoma:  "1a3448e5b1f40a07e387ed7d9188c1ad02bf71ab0bb096e4b5b801bb57e89721"
-    sha256 cellar: :any, sonoma:        "efd85533263473b7a4aacd5b1c79cfcfd55f5e4815be2aa1c8cd54795c1fcfb8"
-    sha256 cellar: :any, arm64_linux:   "e50c5f3cce47a28b1167be83eff27c02cf8a153eced7528b205867c20d865d5f"
-    sha256 cellar: :any, x86_64_linux:  "e9ae58b15640e93626929b6466cf04821aad37ea1eb83a603fc55c7d099a0bf8"
+    manifest_sha256 "e112f4b1dcc3dcb6c3cc269064acb93df217e4d1c2e12fdcda9338b447c157a5"
+    sha256 cellar: :any, arm64_golden_gate: "47518a23fcf2088986e099be71de79541b9be7eb0fad4c293cd655f6d91cea13"
+    sha256 cellar: :any, arm64_tahoe:       "40f95b534ebee4f9a7c4b6319cebfc7aa40c7defdacb9abcc89d37f352a9f1b2"
+    sha256 cellar: :any, arm64_sequoia:     "64f7c0cfe9297954a1d7b7a8a9f149a5719b7360a6d37b75a075201e591d411e"
+    sha256 cellar: :any, arm64_linux:       "024566cd51195d70510dbb0c45c5efb88b50ffc832c9c8fe403ac2fd6fc50620"
+    sha256 cellar: :any, x86_64_linux:      "964114a2c9bbbeffd950d1ea036957048bd6f1c3cb1eeb489a4bd3a61ab9d267"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => [:build, :test]
-  depends_on "python@3.14" => :test
+  depends_on "python@3.15" => :test
   depends_on "xz"
 
-  def install
-    # Work around an Xcode 15 linker issue which causes linkage against LLVM's
-    # libunwind due to it being present in a library search path.
-    if DevelopmentTools.clang_build_version >= 1500
-      ENV.remove "HOMEBREW_LIBRARY_PATHS",
-                 recursive_dependencies.find { |d| d.name.match?(/^llvm(@\d+)?$/) }
-                                       .to_formula
-                                       .opt_lib
-    end
+  deny_network_access!
 
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
     system "cargo", "install", *std_cargo_args
     generate_completions_from_executable(bin/"maturin", "completions")
 

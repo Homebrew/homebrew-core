@@ -1,22 +1,24 @@
 class Hiredis < Formula
   desc "Minimalistic client for Redis"
   homepage "https://github.com/redis/hiredis"
-  url "https://github.com/redis/hiredis/archive/refs/tags/v1.4.1.tar.gz"
-  sha256 "ca3180359a8b1275838a45415851f8cd5c411e27bdbf18f4823012e45507d2e4"
+  url "https://github.com/redis/hiredis/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "f5ec19151c0f4f15ca018c22b17b6f6739a672a4fc0c085b692aef69a154ebef"
   license "BSD-3-Clause"
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/redis/hiredis.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "42b0b6e7412063e9f18126ed8ffbca90a00dbe6f637e91bf18e0466a0662f318"
-    sha256 cellar: :any, arm64_sequoia: "744ba0aede8239ae120916df4089f6d573e7e7d10266b6a80a61c5a261021e3c"
-    sha256 cellar: :any, arm64_sonoma:  "4628795741e6ccedc6bbfa17f200b5b789d6178eb21536c5aa64a40be920242a"
-    sha256 cellar: :any, sonoma:        "b14620a2482fbb380412ace6d8f86a6632e359beed6ed22b5305ce0be77268b9"
-    sha256 cellar: :any, arm64_linux:   "983b187e988c1b5ebdba237d73b2990c6cf025ba95ec0f8933fb470705dcb18d"
-    sha256 cellar: :any, x86_64_linux:  "d6cc6c670dcb707ea52e8dddcf4208de99c111e620329ad79f76ad2adb677f10"
+    manifest_sha256 "4db0e6132055489b88a721df8a45a02c2e6a7b506869088312e41cc9dbb36d59"
+    sha256 cellar: :any, arm64_golden_gate: "3909d04c4db1e84ad6c0365d6748efe2d2d42a76c4bca41893c829e5bcbe1d07"
+    sha256 cellar: :any, arm64_tahoe:       "512e5b2b7330fdb6973d23b3ea528eac2c422a1b94ead8210d8b0e2805d390ab"
+    sha256 cellar: :any, arm64_sequoia:     "e198c1c0d5ac924a42f189ba584b79de70dcf29574d6063eface75b12fb4b2a0"
+    sha256 cellar: :any, arm64_linux:       "4a8352eb9f232532be77171f1019e70df5a63bf15f9ac1b1ed100afdc68f8736"
+    sha256 cellar: :any, x86_64_linux:      "089c198d7878c28c91a396b44b577da3735c01ee4f2a6972c7c72b38f1b59388"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}", "USE_SSL=1"

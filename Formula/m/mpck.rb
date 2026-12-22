@@ -1,8 +1,8 @@
 class Mpck < Formula
   desc "Check MP3 files for errors"
   homepage "https://checkmate.gissen.nl/"
-  url "https://checkmate.gissen.nl/checkmate-0.21.tar.gz"
-  sha256 "a27b4843ec06b069a46363836efda3e56e1daaf193a73a4da875e77f0945dd7a"
+  url "https://checkmate.gissen.nl/checkmate-0.22.tar.gz"
+  sha256 "104e5002c4796759c3fdbb987c531f82236bd622399e323b2a406c88ed82cad5"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,19 +11,15 @@ class Mpck < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "d2724946fd57b26d6af09556f4542e2eb04721e2f3043a0e8a38eed5144e0550"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "81d2d6e7ea068e0cc9f43913ca1e946efe3cadd19a6e89ee88a7b734dc800cee"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "9eeb22c03ef069272b7a17479aa9c88b3778fd6ffbd4b9196da8b1b68bcee68a"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "319209a5338628eebd83135c485ae2767ee55361437e420c8f3940d90de7ec6b"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "bad165fd261de0bdfe9c3a5cb0d91204cfc42bfccc9562de1086f16f0bfd3b2a"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "f963c58102f58169a5ea1d6264f3ea1093a62fd6461332d5e70d0e1ad9aa5d79"
-    sha256 cellar: :any_skip_relocation, sonoma:         "d1f6418aa6a0cbd47ef102d7c099fb9eebecafd8e5609594162d79a25efe9d5e"
-    sha256 cellar: :any_skip_relocation, ventura:        "531607b5301ef2e894c27cfd04f13eb435ad6eebb26213de07671809b20ddba3"
-    sha256 cellar: :any_skip_relocation, monterey:       "5eb5da1b3e78b8aba77f69dc5df1c596238a401da8b3bbd2c34f971d9b0d2874"
-    sha256 cellar: :any_skip_relocation, big_sur:        "215f2f66b6567409359c6a0f784702df9fcc2e0c86edcab52fc40f91b6911bb9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "22ac6376ab61a0f98ba1cec33f9fbe3af88ada272ebdcf90bc1ff2c345174496"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "0fcc623716e6209ba20e0e6211f90f96e2052b180282694d608677df4bdc72ed"
+    manifest_sha256 "d6c76f3d5d12c922c099363a2ca3680df635aaeeb4d48b29e428b20aafd8e13d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "79cfebd954e23769957b0f14e6832d7ef024b514d259f47b9f1fb3c49940083c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1998cfe1d10043a5304f0ca5d157fa43569569c7e0316f3b5f09bcf2f9ed1c7e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd158561858d161569f1d79edd398437c9424c9312ec59c8da588e23fb3c61eb"
+    sha256 cellar: :any,                 arm64_linux:       "e2905906761bca678f4ed082f5b4e4529f4530660b23ab951b36b27e3abf9ed9"
+    sha256 cellar: :any,                 x86_64_linux:      "d6f410b7db70ddfdd09e5aa2d49b1104913bf7c21efe761c8a680a431c80649e"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-dependency-tracking",

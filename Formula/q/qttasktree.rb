@@ -1,14 +1,14 @@
 class Qttasktree < Formula
   desc "General purpose library for asynchronous task execution"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qttasktree-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qttasktree-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qttasktree-everywhere-src-6.11.2.tar.xz"
-  sha256 "c0762992f01616a6cd15efea2658ace1984fb290723aab5406d813cd21c23ed8"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qttasktree-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qttasktree-everywhere-src-6.12.1.tar.xz"
+  sha256 "444dd860f83da3fadc69fd7d552307ee86f906ada46838c5b7538069784e7eef"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
+  compatibility_version 1
   head "https://code.qt.io/qt/qttasktree.git", branch: "dev"
 
   livecheck do
@@ -16,16 +16,19 @@ class Qttasktree < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0ef6b7fa3ac87a92cee1e9b0646b00a7d05ad67a383c2fa461bccfc9acfb31fe"
-    sha256 cellar: :any, arm64_sequoia: "660318894683481fa9200fbf20890bc7771feecd5eb3fcc3189d862a8a41fd68"
-    sha256 cellar: :any, arm64_sonoma:  "e6bbbfce2034a8b231b486ed2cef08e46bfe9111d1275c9e05aa13d2d57958ba"
-    sha256 cellar: :any, arm64_linux:   "2c617c682c6c5d0ca3b5d71174be10e815a2d19ac72ecada057cf59648fc5344"
-    sha256 cellar: :any, x86_64_linux:  "a3124e1a03dfb6634b86cae4fe8c46994d23bbfcbf88b9796043231dc194d56d"
+    manifest_sha256 "4378094cc5557400206ccbc5083581504c80a3c025aa2594cea8dbed64be287e"
+    sha256 cellar: :any, arm64_golden_gate: "7ecfb1bddfdd50e64f25f594fcb70558bcba52c198734bc55241e4b4d4f212cb"
+    sha256 cellar: :any, arm64_tahoe:       "e0e1c5d52d7e5b069a2e4fadbccf0590ca61f7506d3a1f2aa42a3f1902de7d62"
+    sha256 cellar: :any, arm64_sequoia:     "67050923311ad5f6e977886e5fc9b5803a5059bbdc13f7cff0d2ab2c5f5a52ec"
+    sha256 cellar: :any, arm64_linux:       "56110d38426a605af928f2e678a2c4713cd852fe2c258339bd2d4f6e3fe8bc89"
+    sha256 cellar: :any, x86_64_linux:      "0f640de962babcd7a2bc745ad2b2961700da758bf68aef47231eac52f13d97e4"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "ninja" => :build
   depends_on "qtbase"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]

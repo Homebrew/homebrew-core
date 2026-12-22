@@ -6,18 +6,22 @@ class Micropython < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "94590668f87b4e8c68591b0ebaefa7ec7aa739082a66abfc87327fb40e188046"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e753189ff0d5b5b8c23c5d586d466ea195ed0fd54c6ce396791d7da063c657d7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "be511518e1ed503262886c4ed7a50c712b722f0878bd5462ff4bc6d244c7cab8"
-    sha256 cellar: :any_skip_relocation, sequoia:       "a4c6635bd2a429043a64ff3416a03cd162c8513eaf45f1edf47d417ded3846b7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c478690e086c6e89447463ab23e7368cb6ef7a41f244dc32b696579289a6452f"
-    sha256 cellar: :any,                 arm64_linux:   "5c38fe5e92841b7e294bc1d17e1e37cd1279a3cd0a68215bd1c91b9dbf240831"
-    sha256 cellar: :any,                 x86_64_linux:  "7cf32cd611e2cad51408a2daaa974a105868f36e85a3e2c43706a7c6efc9d556"
+    manifest_sha256 "9432817a91f399bc162e854b34bcbb69a0edb4ecd5abedde735e1e1a8b7178e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6907d511cdd5e334bcc8e20e06fe661bac2c30607de06871de7b409ef12366a4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94590668f87b4e8c68591b0ebaefa7ec7aa739082a66abfc87327fb40e188046"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e753189ff0d5b5b8c23c5d586d466ea195ed0fd54c6ce396791d7da063c657d7"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "be511518e1ed503262886c4ed7a50c712b722f0878bd5462ff4bc6d244c7cab8"
+    sha256 cellar: :any_skip_relocation, sequoia:           "a4c6635bd2a429043a64ff3416a03cd162c8513eaf45f1edf47d417ded3846b7"
+    sha256 cellar: :any_skip_relocation, sonoma:            "c478690e086c6e89447463ab23e7368cb6ef7a41f244dc32b696579289a6452f"
+    sha256 cellar: :any,                 arm64_linux:       "5c38fe5e92841b7e294bc1d17e1e37cd1279a3cd0a68215bd1c91b9dbf240831"
+    sha256 cellar: :any,                 x86_64_linux:      "7cf32cd611e2cad51408a2daaa974a105868f36e85a3e2c43706a7c6efc9d556"
   end
 
   depends_on "pkgconf" => :build
   uses_from_macos "libffi"
   uses_from_macos "python" # Requires libffi v3 closure API
+
+  deny_network_access!
 
   def install
     system "make", "-C", "ports/unix", "install", "PREFIX=#{prefix}"

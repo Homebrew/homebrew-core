@@ -1,29 +1,29 @@
 class Vsearch < Formula
   desc "Versatile open-source tool for microbiome analysis"
   homepage "https://github.com/torognes/vsearch"
-  url "https://github.com/torognes/vsearch/archive/refs/tags/v2.31.0.tar.gz"
-  sha256 "fb6348fe38107cdcde6e3651913aa54eb8233fcd3379ab9e7fc936c090e05915"
+  url "https://github.com/torognes/vsearch/archive/refs/tags/v2.33.0.tar.gz"
+  sha256 "1addcc708eb9b2af3f841af20675541bc5ed0f7a3ed3512688bbf8769690a3cf"
   license any_of: ["BSD-2-Clause", "GPL-3.0-or-later"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8d8b9ab0f3fde61175c373245f0e87d9ca5d996f7c89e23123604f5e12dc59a4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8eca6b41c114b6f5caa08784fdacbc5e5b5fc4b260d714a3500d3af913304882"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "badaa33b7f2042eb49aec8e6555752dbc04d6b4cce4580410da57f5d173f094c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9593902fc009f2dc112f7f3233cbaa4ee7420aaa0b2826c011201748a6468dcc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "331d36a94997b9dc1ad271f5457878bb198279c480e1817145ed52765413ddfc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "50091454f90a2d9abe9135c52f104b5b88effe51c34335ea7e4a0f7f1361cfd1"
+    rebuild 1
+    manifest_sha256 "362ccbb273e7a841c812906be609f0b2d873fb9e5f9d1f7b5e715a7accaca661"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "19bc39c56f33c73f3cbbf16019c982ad0f558e646285409a897ab43e0ef986e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eef0461819fb96453fd7b77282db24368b63cd20992063652bd4d14b72666f30"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f4cc7bb494d881bac7c62c253a3def38d566d13cf0194db8d64acf92a072881b"
+    sha256 cellar: :any,                 arm64_linux:       "c9d4f32bb469884810765407375eebe0e6c6d0e9b98ffebb83799d27ff997d3a"
+    sha256 cellar: :any,                 x86_64_linux:      "cbc92861fe7e2af77c72af71dda9aa92348cadf55b670a528615728fb175b483"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
+  uses_from_macos "bzip2"
+  on_linux do
+    depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
 
   def install
-    system "./autogen.sh"
-    system "./configure", "--disable-dependency-tracking",
-                          "--disable-silent-rules",
-                          "--prefix=#{prefix}"
-    system "make"
-    system "make", "install"
+    system "make", "install", "PREFIX=#{prefix}"
   end
 
   test do
@@ -33,5 +33,13 @@ class Vsearch < Formula
     FASTA
     system bin/"vsearch", "--rereplicate", "test.fasta", "--output", "output.txt"
     assert_path_exists testpath/"output.txt"
+
+    system "gzip", "-k", "test.fasta"
+    system bin/"vsearch", "--fastx_uniques", "test.fasta.gz", "--fastaout", "uniques.fasta"
+    assert_match "AGCTTTTCATTCTGACTGCAACGG", (testpath/"uniques.fasta").read
+
+    system "bzip2", "-k", "test.fasta"
+    system bin/"vsearch", "--fastx_uniques", "test.fasta.bz2", "--fastaout", "uniques_bz2.fasta"
+    assert_match "AGCTTTTCATTCTGACTGCAACGG", (testpath/"uniques_bz2.fasta").read
   end
 end

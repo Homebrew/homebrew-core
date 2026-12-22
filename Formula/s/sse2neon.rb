@@ -4,13 +4,17 @@ class Sse2neon < Formula
   url "https://github.com/DLTcollab/sse2neon/archive/refs/tags/v1.9.1.tar.gz"
   sha256 "6b70e7cb8c5ce4641002b85deaafe97efdf9ade9b49884edeaf678b35f0e132f"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/DLTcollab/sse2neon.git", branch: "master"
 
   bottle do
+    manifest_sha256 "5a93dcd51b2bc2e3b1256088bcf95ec720a19d0c8c019137ee279ffc914bee93"
     sha256 cellar: :any_skip_relocation, all: "46cf8773ecb867115c8cdef988d4eb9a928e6f0c0e45cb5513b00603cab0bddd"
   end
 
   depends_on arch: :arm64
+
+  deny_network_access!
 
   def install
     (include/"sse2neon").install "sse2neon.h"

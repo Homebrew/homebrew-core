@@ -11,18 +11,20 @@ class Nsuds < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:    "6a85cd2409e3f89ef8578b377b849b1c04ebe32fded4bee64e5ce1961ad1440c"
-    sha256 arm64_sequoia:  "bd292cf994f5641b70cfd91b592bc8e82b9a9895d1c95c718ff0530a9b98668d"
-    sha256 arm64_sonoma:   "2a478277a19b9cfaf40f2b675cef9113b6db1d662468fdaf2e34c7d9200b5cb9"
-    sha256 arm64_ventura:  "3971aacb07fdd707ad1365f0a7b8b27ab1e694cec0aadac8b117d16639baf75d"
-    sha256 arm64_monterey: "711432e1f5a30ba46ddd772ed79b173a0091abbeb96792d10f25180ab2a763d2"
-    sha256 arm64_big_sur:  "983aff6a207bb1a4224ca713567000ccb578b108d6c358982654e2fcd59313d9"
-    sha256 sonoma:         "919378da9a48cb758e0e3e4fcd6abe39e81e04c369a77c868b33fbd78387408a"
-    sha256 ventura:        "f83642d920b2f5b8c053bf29acbcc582215568a0a646e5797f7026daa099342d"
-    sha256 monterey:       "2a9d8df67a2c0b7689a48960487bc7f240db19f321f492448c30608de7f59c2d"
-    sha256 big_sur:        "17ff896355ee4f8905783422f8e1dbb68b88d45ba1ca6cc46116c93ec35bc2ef"
-    sha256 arm64_linux:    "e38b08c1f769caeeca6deaca0f3a1c0d22364ad89f38973edd6dd3edc6bfc5b0"
-    sha256 x86_64_linux:   "bebff61d5efe0ebc66d905824e0316e2c2f46b0c48128855478271de5abb9bb0"
+    manifest_sha256 "92d3a11d1a117287581764da6d882ee1c48d9b7f8b6b078bb9e9268b1c3205e6"
+    sha256 arm64_golden_gate: "ccf028b31ada24dd377c831965fb40df89852fb4d9b0794668a111a14f9de805"
+    sha256 arm64_tahoe:       "6a85cd2409e3f89ef8578b377b849b1c04ebe32fded4bee64e5ce1961ad1440c"
+    sha256 arm64_sequoia:     "bd292cf994f5641b70cfd91b592bc8e82b9a9895d1c95c718ff0530a9b98668d"
+    sha256 arm64_sonoma:      "2a478277a19b9cfaf40f2b675cef9113b6db1d662468fdaf2e34c7d9200b5cb9"
+    sha256 arm64_ventura:     "3971aacb07fdd707ad1365f0a7b8b27ab1e694cec0aadac8b117d16639baf75d"
+    sha256 arm64_monterey:    "711432e1f5a30ba46ddd772ed79b173a0091abbeb96792d10f25180ab2a763d2"
+    sha256 arm64_big_sur:     "983aff6a207bb1a4224ca713567000ccb578b108d6c358982654e2fcd59313d9"
+    sha256 sonoma:            "919378da9a48cb758e0e3e4fcd6abe39e81e04c369a77c868b33fbd78387408a"
+    sha256 ventura:           "f83642d920b2f5b8c053bf29acbcc582215568a0a646e5797f7026daa099342d"
+    sha256 monterey:          "2a9d8df67a2c0b7689a48960487bc7f240db19f321f492448c30608de7f59c2d"
+    sha256 big_sur:           "17ff896355ee4f8905783422f8e1dbb68b88d45ba1ca6cc46116c93ec35bc2ef"
+    sha256 arm64_linux:       "e38b08c1f769caeeca6deaca0f3a1c0d22364ad89f38973edd6dd3edc6bfc5b0"
+    sha256 x86_64_linux:      "bebff61d5efe0ebc66d905824e0316e2c2f46b0c48128855478271de5abb9bb0"
   end
 
   head do
@@ -33,6 +35,8 @@ class Nsuds < Formula
   end
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     # Work around failure from GCC 10+ using default of `-fno-common`

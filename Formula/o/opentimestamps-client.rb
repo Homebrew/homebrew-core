@@ -3,28 +3,24 @@ class OpentimestampsClient < Formula
 
   desc "Create and verify OpenTimestamps proofs"
   homepage "https://opentimestamps.org"
-  url "https://files.pythonhosted.org/packages/3d/cb/15156c9bc8ab404e1fc2750a3b5aa4ecafccd632923776d61c875f116702/opentimestamps-client-0.7.2.tar.gz"
-  sha256 "083a08f59c3123682d6742cc57d3e229ed7b3397807638836efe3a949517accb"
+  url "https://files.pythonhosted.org/packages/53/d0/f4dafe2577576515fc7b55324c6404cb2008b584c1c7cc29343a2340b59d/opentimestamps_client-0.8.0.tar.gz"
+  sha256 "df8a25be1163bb46b410f6e43e0129ca18427d0d16d2890164a1fda7e5199d1c"
   license "LGPL-3.0-or-later"
-  revision 7
+  head "https://github.com/opentimestamps/opentimestamps-client.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "048842d698bcb718dd51f4aef325817a32411164da151a59fbb3b8f4d50d9f5b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ecfaf2cee26262d5d08dd5068f36e4d8d4e1d8d41fd13e56c5aa0aa7e5a4da4a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3d9824e5a6b54c2991ba0978354b8b416b95cbd0d7f4701852b0348172bb0218"
-    sha256 cellar: :any,                 arm64_linux:   "1ddf0186e4164f3f770fe7572dcb3357ac4f0eec21bcbeed1d7b45bd8ad76408"
-    sha256 cellar: :any,                 x86_64_linux:  "06310ffc31843a48aac9677124dc2dbcd97932764c21443b8c5d4043c2c0d57d"
+    manifest_sha256 "0465374af7b690cc0ea5192fe5ba563b1a227af88c304b9302c817708b0c855f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3dd60a953f8a5f63ee98b8bb6784c2bf17a44a7dc199f48a03f1d71876b007db"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7346c8ce085d1a05358ab09517df516bd57de3db3863a371c9ddeded1cec0c7b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8449fa8d7cc6e201e2e28a0fd8871c2da2dabbeb3a47507d23a5b7488c934646"
+    sha256 cellar: :any,                 arm64_linux:       "db8c8f05744477ef90fb66e7b70f0e39dd54f642205d7cc6ccdc1df6e924d954"
+    sha256 cellar: :any,                 x86_64_linux:      "7e445f137cc8216e3f66ea65f0d40dd46a00fe3ef03664ce0be982c348d52c59"
   end
 
   depends_on "certifi" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages exclude_packages: "certifi"
-
-  resource "appdirs" do
-    url "https://files.pythonhosted.org/packages/d7/d8/05696357e0311f5b5c316d7b95f46c669dd9c15aaeecbb48c7d0aeb88c40/appdirs-1.4.4.tar.gz"
-    sha256 "7d5d0167b2b1ba821647616af46a749d1c653740dd0d2415100fe26e27afdf41"
-  end
 
   resource "gitdb" do
     url "https://files.pythonhosted.org/packages/72/94/63b0fc47eb32792c7ba1fe1b694daec9a63620db1e313033d18140c2320a/gitdb-4.0.12.tar.gz"
@@ -32,18 +28,23 @@ class OpentimestampsClient < Formula
   end
 
   resource "gitpython" do
-    url "https://files.pythonhosted.org/packages/6f/61/3285044215fb596bf093e39ccb96ece0a1076a8ca57a61e069a6a33cdb1b/gitpython-3.1.61.tar.gz"
-    sha256 "f51c24d8c0f733a195447385f5774a5dfe8767f5acfd7994a33755644c6ecc95"
+    url "https://files.pythonhosted.org/packages/c0/ff/fee293f1ec3e1b64db6eb270e00964f29c086d769201474cedb8d1608930/gitpython-3.2.1.tar.gz"
+    sha256 "0f1229ec5c057bdabdeeda8bda4f17bda679ab33dbccc00f24e6a480553c8613"
   end
 
   resource "opentimestamps" do
-    url "https://files.pythonhosted.org/packages/fb/2a/5f19420091d137e5a4c49cbe3de1964a3741d3264bad5e0a528e54aaef15/opentimestamps-0.4.5.tar.gz"
-    sha256 "56726ccde97fb67f336a7f237ce36808e5593c3089d68d900b1c83d0ebf9dcfa"
+    url "https://files.pythonhosted.org/packages/f5/f3/d99d0fee5bbfe7a36c62b89067a0f802fb107bc5c7cd720912640c840a6f/opentimestamps-0.5.0.tar.gz"
+    sha256 "c38e20e3970b821273c827a14365d3f8542aad390f26f340091daf10d4d2e428"
+  end
+
+  resource "platformdirs" do
+    url "https://files.pythonhosted.org/packages/1a/43/8c4b5fe23f0e119cf4e1b16c2d16240ab9057cdbb138568c91d5a48abf81/platformdirs-4.13.6.tar.gz"
+    sha256 "211d176e24674b5895dedf9021c262bcf9fad008a70610bfb147d4a8d6d8fe1b"
   end
 
   resource "pycryptodomex" do
-    url "https://files.pythonhosted.org/packages/c9/85/e24bf90972a30b0fcd16c73009add1d7d7cd9140c2498a68252028899e41/pycryptodomex-3.23.0.tar.gz"
-    sha256 "71909758f010c82bc99b0abf4ea12012c98962fbf0583c2164f8b84533c2e4da"
+    url "https://files.pythonhosted.org/packages/f4/e7/50e72301e32acb73a314e663c2014e1ddefc019d5f434ff14ec89861d664/pycryptodomex-3.24.1.tar.gz"
+    sha256 "09081666ffc599976c0b8b29caf2cf82212c0f05bed233c8f8ed53e4f6e1d356"
   end
 
   resource "pysocks" do
@@ -61,6 +62,8 @@ class OpentimestampsClient < Formula
     sha256 "4d9debb8b99007ae47165abc08670bd74cb74b5227dda7f643eccc4e9eb5642c"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end
@@ -68,26 +71,14 @@ class OpentimestampsClient < Formula
   test do
     (testpath/"input.txt").write("homebrew test input")
 
-    system libexec/"bin/python3.14", "-c", <<~PYTHON
-      from opentimestamps.core.notary import PendingAttestation
-      from opentimestamps.core.op import OpSHA256
-      from opentimestamps.core.serialize import StreamSerializationContext
-      from opentimestamps.core.timestamp import DetachedTimestampFile
+    system bin/"ots", "stamp", "input.txt"
+    assert_path_exists testpath/"input.txt.ots"
 
-      with open("input.txt", "rb") as f:
-          detached = DetachedTimestampFile.from_fd(OpSHA256(), f)
-      detached.timestamp.attestations.add(PendingAttestation("https://calendar.example"))
-      with open("input.txt.ots", "wb") as out:
-          detached.serialize(StreamSerializationContext(out))
-    PYTHON
-
-    output = shell_output("#{bin}/ots --no-cache info input.txt.ots")
+    output = shell_output("#{bin}/ots info input.txt.ots")
     assert_match "File sha256 hash: d4de79205af8b0150c9cb0ea47d11c96bbc2236b89768a9a8d1028da8552994e", output
-    assert_match "PendingAttestation('https://calendar.example')", output
+    assert_match "PendingAttestation('https://btc.calendar.catallaxy.com')", output
 
-    expected = "Ignoring attestation from calendar https://calendar.example: Calendar not in whitelist"
-    verify_output = shell_output("#{bin}/ots --no-cache --no-default-whitelist \
-                                            verify -f input.txt input.txt.ots 2>&1", 1)
-    assert_match expected, verify_output
+    output = shell_output("#{bin}/ots --no-default-whitelist verify -f input.txt input.txt.ots 2>&1", 1)
+    assert_match "Ignoring attestation from calendar", output
   end
 end

@@ -7,17 +7,25 @@ class Mantra < Formula
   head "https://github.com/brosck/mantra.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "999c55a42a047937fb47e7f438f93041c3fcff6295ca273ef1fb812626fba325"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7b327b97eb7cd1bed9e3cbbb8523501568762c1ab23b3b6f96a1004574d250ea"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7b327b97eb7cd1bed9e3cbbb8523501568762c1ab23b3b6f96a1004574d250ea"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "7b327b97eb7cd1bed9e3cbbb8523501568762c1ab23b3b6f96a1004574d250ea"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ad0307f0e619dcdeb51cf5ae48aa906e7cb1d97133beb064e506ebc47cf4aa0f"
-    sha256 cellar: :any_skip_relocation, ventura:       "ad0307f0e619dcdeb51cf5ae48aa906e7cb1d97133beb064e506ebc47cf4aa0f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d80b6e994904283deff4964a708498d2123a11b703dd4b41ef419fe7dc884504"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8c37cc06e99d712dc61fcc3b708660da350183a0e3bb83bf1273c2c822ca324a"
+    manifest_sha256 "f119750865917af4df113b8914900b5944759c71097726831b18625f3c818e76"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de3ecd38ca268ca45f436f982924520e249406b4703558a0f2127714d99aff0e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "999c55a42a047937fb47e7f438f93041c3fcff6295ca273ef1fb812626fba325"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b327b97eb7cd1bed9e3cbbb8523501568762c1ab23b3b6f96a1004574d250ea"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7b327b97eb7cd1bed9e3cbbb8523501568762c1ab23b3b6f96a1004574d250ea"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "7b327b97eb7cd1bed9e3cbbb8523501568762c1ab23b3b6f96a1004574d250ea"
+    sha256 cellar: :any_skip_relocation, sonoma:            "ad0307f0e619dcdeb51cf5ae48aa906e7cb1d97133beb064e506ebc47cf4aa0f"
+    sha256 cellar: :any_skip_relocation, ventura:           "ad0307f0e619dcdeb51cf5ae48aa906e7cb1d97133beb064e506ebc47cf4aa0f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d80b6e994904283deff4964a708498d2123a11b703dd4b41ef419fe7dc884504"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8c37cc06e99d712dc61fcc3b708660da350183a0e3bb83bf1273c2c822ca324a"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

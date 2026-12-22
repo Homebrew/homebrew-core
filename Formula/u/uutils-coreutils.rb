@@ -1,8 +1,8 @@
 class UutilsCoreutils < Formula
   desc "Cross-platform Rust rewrite of the GNU coreutils"
-  homepage "https://uutils.github.io/coreutils/"
-  url "https://github.com/uutils/coreutils/archive/refs/tags/0.11.0.tar.gz"
-  sha256 "a47966117783bef18650cc724f1b1d061b717ac91a0feaabdd34910703cf70a4"
+  homepage "https://uutils.org/coreutils/"
+  url "https://github.com/uutils/coreutils/archive/refs/tags/0.13.0.tar.gz"
+  sha256 "5830c023555ea8e98505e8cfb09524d3097f427c5e58ef197a943e6cb73af9b0"
   license "MIT"
   head "https://github.com/uutils/coreutils.git", branch: "main"
 
@@ -12,15 +12,22 @@ class UutilsCoreutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1be42be4b24c8b26bf7fafd464671d21a14ad0a1bb452f06eb03bd1dcc94ff94"
-    sha256 cellar: :any, arm64_sequoia: "b70a34a29e55591472c59b74bb56093ba42c02504aca7488555fa2cadfa2f105"
-    sha256 cellar: :any, arm64_sonoma:  "12d799a82502002df1bf7ca9ab3e26f5a59bdf696ec024eeb1056ddce5d76380"
-    sha256 cellar: :any, arm64_linux:   "6fd365901b4b48ba97a91b3c7d19800cded910a1570b79c30445ee35a7b23675"
-    sha256 cellar: :any, x86_64_linux:  "55cb91bd524c38b57455e38c54b10b163291b59a0766f959fe6665a3dc9efa34"
+    manifest_sha256 "82c54c43be5e71db56200aa2ff7a8a965f053d086532da23ff0a6df9e6540181"
+    sha256 cellar: :any, arm64_golden_gate: "ec0229f0f6159952314f8e4d8953a2148acecb191f6abc2783f4cd2e5ae48e8a"
+    sha256 cellar: :any, arm64_tahoe:       "cbbf2c8955c24b37893913b8a037ac070d07d179d0cfbc0fbe2353cd84b5ad61"
+    sha256 cellar: :any, arm64_sequoia:     "6adccbb210018edafa8f98327941d187efbc6de164184bbe78976f96f7462f04"
+    sha256 cellar: :any, arm64_linux:       "d8c3f00f4d3c8c6b43b15c6839b853d693801da91cea8e382c4ddc4d7607cf3d"
+    sha256 cellar: :any, x86_64_linux:      "b94bcdfbe7393333996106267fc2662ec99ba083b4b96f1dd4baaad6c1631854"
   end
 
   depends_on "rust" => :build
   depends_on "sphinx-doc" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     man1.mkpath

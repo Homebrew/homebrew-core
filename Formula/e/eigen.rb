@@ -21,10 +21,13 @@ class Eigen < Formula
   end
 
   bottle do
+    manifest_sha256 "e320cc2ec7715e9c303ef11845c0877c2c22d863fd76fc79591fd50243f20654"
     sha256 cellar: :any_skip_relocation, all: "563e391400dc4eab1a9cf164c14082db589cd39d0546b454a8b4f7ec56237be6"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[

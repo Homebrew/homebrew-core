@@ -12,16 +12,18 @@ class Gtksourceviewmm3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "9b6d8f50cc16f92feecf432734adc4837246ba8f3fdb933b126393f6137dadc1"
-    sha256 cellar: :any,                 arm64_sequoia:  "8de9f30c9a139c912211e4766370c1b2a3b4f78150a4342f6242f56581ebf3bb"
-    sha256 cellar: :any,                 arm64_sonoma:   "dc3f50e8c5d192b4dc176878e95f4b7bf28d0a19e21c7c47b88f1c5905f64ebb"
-    sha256 cellar: :any,                 arm64_ventura:  "fa886fba1a65986e976859a1c9714b8892695850e6c8325dc534532f31536f0a"
-    sha256 cellar: :any,                 arm64_monterey: "9353790d382f15315725c82eb60364f0533d2cc4d3e7483abbc34ab4962f3688"
-    sha256 cellar: :any,                 sonoma:         "6d967d0889a430e64312a18afbae33554340938c8fae2a90ddd652cd2beb86cd"
-    sha256 cellar: :any,                 ventura:        "599a63e233b2cab4497e4266780a1c4a55616aeb6a8dfbdb7fa92c0f443720c6"
-    sha256 cellar: :any,                 monterey:       "e47d5fa75c9210450660bdd5bbb0ca206e90beba0a0954e49a7b7596e6bc5a42"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "b71c353cdef6b20cb4b871ad1ec98712271fe7f123d793917ca5738cbe0ce099"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "b6489e67344895dad8ef93a694a47c49fec20dc0735989355b11489cd85fbccd"
+    manifest_sha256 "1dafb2864c95baa6a97221916671ecd29b94a208f83042ca0ef9c1fd318e6f70"
+    sha256 cellar: :any,                 arm64_golden_gate: "cfd75c23b47e52cf7ca0a32d52b3a029d07c66e9a1fcb3472ae7f8baf4ac30c0"
+    sha256 cellar: :any,                 arm64_tahoe:       "9b6d8f50cc16f92feecf432734adc4837246ba8f3fdb933b126393f6137dadc1"
+    sha256 cellar: :any,                 arm64_sequoia:     "8de9f30c9a139c912211e4766370c1b2a3b4f78150a4342f6242f56581ebf3bb"
+    sha256 cellar: :any,                 arm64_sonoma:      "dc3f50e8c5d192b4dc176878e95f4b7bf28d0a19e21c7c47b88f1c5905f64ebb"
+    sha256 cellar: :any,                 arm64_ventura:     "fa886fba1a65986e976859a1c9714b8892695850e6c8325dc534532f31536f0a"
+    sha256 cellar: :any,                 arm64_monterey:    "9353790d382f15315725c82eb60364f0533d2cc4d3e7483abbc34ab4962f3688"
+    sha256 cellar: :any,                 sonoma:            "6d967d0889a430e64312a18afbae33554340938c8fae2a90ddd652cd2beb86cd"
+    sha256 cellar: :any,                 ventura:           "599a63e233b2cab4497e4266780a1c4a55616aeb6a8dfbdb7fa92c0f443720c6"
+    sha256 cellar: :any,                 monterey:          "e47d5fa75c9210450660bdd5bbb0ca206e90beba0a0954e49a7b7596e6bc5a42"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b71c353cdef6b20cb4b871ad1ec98712271fe7f123d793917ca5738cbe0ce099"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b6489e67344895dad8ef93a694a47c49fec20dc0735989355b11489cd85fbccd"
   end
 
   depends_on "pkgconf" => [:build, :test]
@@ -44,6 +46,8 @@ class Gtksourceviewmm3 < Formula
     depends_on "harfbuzz"
     depends_on "pango"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

@@ -1,8 +1,8 @@
 class Fetchmail < Formula
   desc "Client for fetching mail from POP, IMAP, ETRN or ODMR-capable servers"
   homepage "https://www.fetchmail.info/"
-  url "https://downloads.sourceforge.net/project/fetchmail/branch_6.6/fetchmail-6.6.7.tar.xz"
-  sha256 "bece8aaaa68e029eed9fd55fffd2adc7dd6cd5e9574d5bf92e2d9208bd97a881"
+  url "https://downloads.sourceforge.net/project/fetchmail/branch_6.6/fetchmail-6.6.10.tar.xz"
+  sha256 "f32f1ecfdb99a243b6f7fef5d1b5f5aeac2bb0a45ce0162552d6063db3b48073"
   license all_of: [
     "LGPL-2.1-or-later",
     "ISC",
@@ -17,20 +17,23 @@ class Fetchmail < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "184a225b972384b3c590832140a6953e6ab980be58bc98177bc7900e7750f7e9"
-    sha256 cellar: :any, arm64_sequoia: "e4f9117e236ba5608cef7d3f5c750da588025f19aece9144cfe13b5679c87e54"
-    sha256 cellar: :any, arm64_sonoma:  "14dc7d00848c892e6d8b5af31e4b3144a29979c1fcf7facce4dcfecf38cf4d35"
-    sha256               arm64_linux:   "b04b452658dfbc6e828f9087dcfe1105dd8697d387c939453f2774f7472e07be"
-    sha256               x86_64_linux:  "f05ce58cf6c07dc8db1cfce1efd59459e841879d6541b12400c563f8424c7a3e"
+    manifest_sha256 "01d302689aad8f580a3bf2e76169ce596537d1bb487111efa370e5e582f67ac0"
+    sha256 cellar: :any, arm64_golden_gate: "ce723917e9a8c9b2a80b1e4afedcc6fec2b8c00508aec0083c3453d215ebda7a"
+    sha256 cellar: :any, arm64_tahoe:       "239e8a9cb4f63a6a6047b9bfb91169074020342118113f1822797a169c1687a0"
+    sha256 cellar: :any, arm64_sequoia:     "ceae391e272427f2a4ea9b81f261dacc3af1835d5639f61ed17bd8079261f535"
+    sha256               arm64_linux:       "19aa73231cc5ace1d12028e461d5e419a07086a5c45d58ca261f0b4ce11a651a"
+    sha256               x86_64_linux:      "bf7a5f7a4ba4604b30d8255219f3e33a360de5db1f69597c96f5d49236532a9d"
   end
 
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
-    system "./configure", "--disable-dependency-tracking",
-                          "--prefix=#{prefix}",
-                          "--with-ssl=#{formula_opt_prefix("openssl@3")}"
+    openssl_prefix = dep("openssl").opt_prefix
+    system "./configure", "--with-ssl=#{openssl_prefix}",
+                          *std_configure_args
     system "make", "install"
   end
 

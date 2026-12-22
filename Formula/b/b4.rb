@@ -6,27 +6,29 @@ class B4 < Formula
   url "https://files.pythonhosted.org/packages/3b/89/70da0dcb6a75833a388aeb15aef12d859950793f8ce68faff757df97d1e3/b4-0.16.0.tar.gz"
   sha256 "071823a1e904508a6fd9aaf8cc2f9a92697e1dfa270000b4d1130015b56f4137"
   license "GPL-2.0-or-later"
+  revision 2
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9c99ebc9e8c3cc07cc9ab7c57115b1c4c572adaad772408fd54d2d8c511b1a6d"
-    sha256 cellar: :any, arm64_sequoia: "afd8552c95c1f88103d20f549627aac0d6051f0cf7deaf535ec005987695ad2d"
-    sha256 cellar: :any, arm64_sonoma:  "10b3ce2c3dda1f14b868d3dac290a20a042e036df6f08a995ebd24cdd38ab848"
-    sha256 cellar: :any, sonoma:        "eb3fda162a22598be3154f03e46c892bf12e35b3bcc3860481f547763f244e7b"
-    sha256 cellar: :any, arm64_linux:   "a01c335753eb1c64f0f0a1383964bd580e11862691169f817050d94e6a70f738"
-    sha256 cellar: :any, x86_64_linux:  "c32838bb2e3745c92fddb0afa6051d003ed16e9ba0cf20040fca5a9837853cdc"
+    manifest_sha256 "2e8ac844e9bf18704feae8950799372680a2a7770146fce10b581f9deb55c5aa"
+    sha256 cellar: :any, arm64_golden_gate: "dd072156124bc9c700880f10eb01623d9cc9b3c040712ae113cb53e7eea36a58"
+    sha256 cellar: :any, arm64_tahoe:       "c6853f7e1dd8a4ab8f80a129abdde3d4e0f6d1b6b4285d24d39adaa58e7a30cb"
+    sha256 cellar: :any, arm64_sequoia:     "38cd88716b99493139c95595682ed5b4d1701e251cdb1f2acd7d25b1756122af"
+    sha256 cellar: :any, arm64_linux:       "661b9bc7807292dcbbdf600ecd706a120a9006fee87b7310c1262f5d041fd12e"
+    sha256 cellar: :any, x86_64_linux:      "8aa1956af8a553cbbb53909017493e898b654908384fd0bfbf6d0c4095b79ca2"
   end
 
+  depends_on "rust" => :build # for `dnspython`
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "libgit2"
   depends_on "libsodium"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
-  pypi_packages exclude_packages: ["certifi", "cffi"]
+  pypi_packages exclude_packages: %w[certifi cffi]
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/bd/2a/23f34ec9d04624958e137efdc394888716353190e75f25dd22c7a2c7a8aa/charset_normalizer-3.4.9.tar.gz"
-    sha256 "673611bbd43f0810bec0b0f028ddeaaa501190339cac411f347ac76917c3ae7b"
+    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
+    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
   end
 
   resource "dkimpy" do
@@ -35,23 +37,23 @@ class B4 < Formula
   end
 
   resource "dnspython" do
-    url "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz"
-    sha256 "181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f"
+    url "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz"
+    sha256 "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9"
   end
 
   resource "ezgb" do
-    url "https://files.pythonhosted.org/packages/bd/35/b765be847cd02e6282d8374d7082f97eec8afa6ad40efdf8e22e27ff9004/ezgb-0.2.0.tar.gz"
-    sha256 "f758d883ad63efead5afe5a1b311d6adc9ddc22eb67c901d474cced32d66e2f5"
+    url "https://files.pythonhosted.org/packages/f3/d7/8c1134b28950ea6d8be91aa172717c6091639c59c5dee8f0d95e10e43cb9/ezgb-0.2.1.tar.gz"
+    sha256 "7837ec0606c6c7ad657ab2ccd4295c7f1efaa357b456e7993ff30f454bb7fe4f"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/cd/63/9496c57188a2ee585e0f1db071d75089a11e98aa86eb99d9d7618fc1edce/idna-3.18.tar.gz"
-    sha256 "ffb385a7e039654cef1ab9ef32c6fafe283c0c0467bba1d9029738ce4a14a848"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "liblore" do
-    url "https://files.pythonhosted.org/packages/fa/1c/977577255b58e57e0c11667e069f943a0cac1b8d74c65bc501e0649032bf/liblore-0.8.1.tar.gz"
-    sha256 "0499dc2f29973d3612d8c49855d891d24f69ef1c8899ad514e730f59cd33c513"
+    url "https://files.pythonhosted.org/packages/05/3e/6cfd7bc2a24f263ee4c2b0bdb242da27c8c04a9b6f432cf8c9282175a020/liblore-0.10.1.tar.gz"
+    sha256 "37e6d756d810c78351179c1a348361ef2966c1649711c1350ae7217e5497f248"
   end
 
   resource "patatt" do
@@ -60,8 +62,8 @@ class B4 < Formula
   end
 
   resource "pygit2" do
-    url "https://files.pythonhosted.org/packages/a6/44/415aa93422b4bfc21a6448acb7e16280d5f33a9a3fae38a384e37b046ae4/pygit2-1.19.3.tar.gz"
-    sha256 "a543e6d4ebb43825564935758dc234e770016fed673b84370d46ae9580558831"
+    url "https://files.pythonhosted.org/packages/6a/13/f61226355815c93a2aad4f70b0d5a4df54d043a963bc51e81146623424c2/pygit2-1.21.0.tar.gz"
+    sha256 "1e987fbef899d1bf12aecc10b33acc917d60266ca114428dfc260df4451a555f"
   end
 
   resource "pynacl" do
@@ -75,9 +77,11 @@ class B4 < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
@@ -86,12 +90,6 @@ class B4 < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/b4 --version")
 
-    ENV["GIT_CONFIG_GLOBAL"] = "#{testpath}/.gitconfig"
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Homebrew
-        email = foo@brew.sh
-    EOS
     assert_match "No thanks necessary.", shell_output("#{bin}/b4 ty 2>&1")
   end
 end

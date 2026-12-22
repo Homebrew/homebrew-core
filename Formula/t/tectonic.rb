@@ -4,6 +4,7 @@ class Tectonic < Formula
   url "https://github.com/tectonic-typesetting/tectonic/archive/refs/tags/tectonic@0.17.0.tar.gz"
   sha256 "30adda98f67dd5389844f6023adeeb54b5475c17a54b777900644468fbc9765d"
   license "MIT"
+  revision 1
   head "https://github.com/tectonic-typesetting/tectonic.git", branch: "master"
 
   # As of writing, only the tags starting with `tectonic@` are release versions.
@@ -15,12 +16,12 @@ class Tectonic < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ee7d67061132d36e8cc70e643698a95228fc7c798d6717f349f523a78782ac8f"
-    sha256 cellar: :any, arm64_sequoia: "6a82627d47f54e626c1db4bf1e0c217dc7cd8438c231f3bfd04ea19e50852466"
-    sha256 cellar: :any, arm64_sonoma:  "02eca8f626b8063a4d386654e9d4147df8abeb8abb0a33afa48118cf88104284"
-    sha256 cellar: :any, sonoma:        "b34a2b38838e4dcba6fb692d71ed8f4f87c6fe349425584a21377db1976cab7e"
-    sha256 cellar: :any, arm64_linux:   "4ebbf66c75acbe74cd38b0cc9f0643c8bc4e1441b0979853b752d3353f315484"
-    sha256 cellar: :any, x86_64_linux:  "b3b37f5506ed4d1bfbe9bd7662a2dfaf93a76a4b02c47033009b03b72e5da538"
+    manifest_sha256 "4623a866db427f10184ad01a3cf4212ba5264ad6255b4d10c9862967318771e2"
+    sha256 cellar: :any, arm64_golden_gate: "33c055a3a94b0b37f747dca29d57df64874fa874541c77ae889fdbde6ae37df6"
+    sha256 cellar: :any, arm64_tahoe:       "306cae677bbe62d270d3a774dc0311726619c08765782493755e61f32f9a1804"
+    sha256 cellar: :any, arm64_sequoia:     "b12e7b8260d56a20e726e7a17bd1b9d0df1497e08b4e389fd09c41d00ecd1cc7"
+    sha256 cellar: :any, arm64_linux:       "c5078e4c8e721b4f61c603f6c182b871dc5bc77d0733a4f02709e77c9f91f48a"
+    sha256 cellar: :any, x86_64_linux:      "68b31b599b77c5effd6eab4eaace8ccb4d6d4ad409fd830be985e978ee3a5296"
   end
 
   depends_on "pkgconf" => :build
@@ -28,13 +29,20 @@ class Tectonic < Formula
   depends_on "freetype"
   depends_on "graphite2"
   depends_on "harfbuzz"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libpng"
-  depends_on "openssl@3"
 
   on_linux do
     depends_on "fontconfig"
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
+  end
+
+  # `test do` block downloads a TeX bundle
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -42,7 +50,7 @@ class Tectonic < Formula
 
     # Ensure that the `openssl` crate picks up the intended library.
     # https://crates.io/crates/openssl#manual-configuration
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
 
     system "cargo", "install", *std_cargo_args(features: "external-harfbuzz")
     bin.install_symlink bin/"tectonic" => "nextonic"

@@ -4,23 +4,23 @@ class Apngasm < Formula
   url "https://github.com/apngasm/apngasm/archive/refs/tags/3.1.10.tar.gz"
   sha256 "8171e2c1d37ab231a2061320cb1e5d15cee37642e3ce78e8ab0b8dfc45b80f6c"
   license "Zlib"
-  revision 21
+  revision 22
   head "https://github.com/apngasm/apngasm.git", branch: "master"
 
   bottle do
-    sha256               arm64_tahoe:   "966855f1ea8c56efffe2742f7996faa2c1b0165cb67e8f5ada333858f0826cd0"
-    sha256               arm64_sequoia: "eb6d9b9fa2220ccd5124c488aff53476c7e407403ca2d9ab24cb0685ee6fa5ce"
-    sha256               arm64_sonoma:  "2e951e2aa77f5a23621a3f12b66a9394fdd1fde91f95085242258f3ede4f404e"
-    sha256               sonoma:        "94c80c1c85c7592e702d956dce574d59b0f7b77753ae6686d7df4656b1ba59cd"
-    sha256 cellar: :any, arm64_linux:   "c9bc56b58aaf0e09148c4461c6ee33d1d13fb764ac8faf79174793ae5c5d5cca"
-    sha256 cellar: :any, x86_64_linux:  "2b906b77e7a3188025b4a789768943305f6c17d30e79f16bd56d5a5804b78a12"
+    rebuild 1
+    manifest_sha256 "adf81920489cd011537b10d1d2e36ed1edda238de8df212356cd136a0ec058e3"
+    sha256 cellar: :any, arm64_golden_gate: "75b1327544e974d85649c29f0459eac6121f140741b07af0d6bd4c2082cf243a"
+    sha256 cellar: :any, arm64_tahoe:       "cad720aa3a4ebf3e2daf37a133b3210d9f93acf077eb83942c8667415e8c43d2"
+    sha256 cellar: :any, arm64_sequoia:     "c725e8e680b67caee6618cfcc39344fbc78d85fe7e766599ba7b708ac989bb57"
+    sha256 cellar: :any, arm64_linux:       "ae3457772e3ad32de6dfd7c1c6566dd011434762073025d02e825563227a3cd8"
+    sha256 cellar: :any, x86_64_linux:      "83682c2d412d224f02281b2b7ac9d0d724f696a68075c70ec8d3b0b30bf7b11d"
   end
 
   depends_on "cmake" => :build
   depends_on "boost"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libpng"
-  depends_on "lzlib"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -38,6 +38,8 @@ class Apngasm < Formula
     type :unofficial
     resolves "https://github.com/apngasm/apngasm/pull/111"
   end
+
+  deny_network_access!
 
   def install
     inreplace "cli/CMakeLists.txt", "${CMAKE_INSTALL_PREFIX}/man/man1",

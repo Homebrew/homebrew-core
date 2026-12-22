@@ -1,8 +1,8 @@
 class Yorkie < Formula
   desc "Document store for collaborative applications"
   homepage "https://yorkie.dev/"
-  url "https://github.com/yorkie-team/yorkie/archive/refs/tags/v0.7.19.tar.gz"
-  sha256 "f961402de37b0765c41c2cc5541d547eece09fbff8662345d7248c6c3de61729"
+  url "https://github.com/yorkie-team/yorkie/archive/refs/tags/v0.7.34.tar.gz"
+  sha256 "f5f90dff2510c665fea93978386ff3e8363a748ee04342f47393076f22231f45"
   license "Apache-2.0"
   head "https://github.com/yorkie-team/yorkie.git", branch: "main"
 
@@ -12,14 +12,21 @@ class Yorkie < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f184d2c65a08204b45508b1d351741b0f04ef53708c89ae0d93c8a69ba481808"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3815313ecb55b39ddb6ec3b10616da187c92954d271df35e5cf5bd3d22590f01"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c62fbe603ba30098e225d1e1613052f339bf0fd4e07951bba4a7d042897d5615"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "60a0579306d2cda25b11125b2591f2e42c16736e9af902f3d8afc7f365b8de8a"
-    sha256 cellar: :any,                 x86_64_linux:  "d4d936a541d9d9ac7d7e5d29ef72e49eca011203c98a04bb0e33d0c50bfa94e2"
+    manifest_sha256 "eafd7f2be590119603143c1c01e1b95676dd9b401b2a1379026c448a133b4323"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c48263f01e3c27e4aa39e44ffbd7946c184a6f8178de3bfe3bb69e097c9be8b2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1cb1f24013b1f34829c6dcb94bb9fe1598e59cdcda1c79e414d06c7f5063594b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51053e7c01dd7823fc2b347dcf8c66be522766691b8e98f7a4c75cb3960a6dc9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "23622f2bf8e6f625f969803c6d5a0de5f751b21d7668f7b867798e9f9df60910"
+    sha256 cellar: :any,                 x86_64_linux:      "eae3cbdd630adf4180777225f443b388ad1ccb3f73c32c2b7942b2360acab742"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

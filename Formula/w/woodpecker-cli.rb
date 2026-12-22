@@ -1,21 +1,23 @@
 class WoodpeckerCli < Formula
   desc "CLI client for the Woodpecker Continuous Integration server"
   homepage "https://woodpecker-ci.org/"
-  url "https://github.com/woodpecker-ci/woodpecker/releases/download/v3.18.0/woodpecker-src.tar.gz"
-  sha256 "a32586b68e3b078b79f62ca7c8175da93d6d65c9f5d6570e05cc414bcf6622d0"
+  url "https://github.com/woodpecker-ci/woodpecker/releases/download/v3.21.0/woodpecker-src.tar.gz"
+  sha256 "c0c9735af9270472f5241a2af80bc8f31d884f4b955c6a5956606ccfb15eb1af"
   license "Apache-2.0"
   head "https://github.com/woodpecker-ci/woodpecker.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "67766ad1d6d7fc814fbc22303c28927d995af8429e70c8ff7cb8f63a1774a424"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "67766ad1d6d7fc814fbc22303c28927d995af8429e70c8ff7cb8f63a1774a424"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "67766ad1d6d7fc814fbc22303c28927d995af8429e70c8ff7cb8f63a1774a424"
-    sha256 cellar: :any_skip_relocation, sonoma:        "481aebca5ac6ac39ade423cec8511f2fc57baba1faf0df2b194be1167c80ab21"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "523ef791000d15eb4acd757742c93999ce8da69fded29116533e53eec11f2820"
-    sha256 cellar: :any,                 x86_64_linux:  "4850bdfe9fba6b79f8109daa1926bf1963041bc2327091a8e8c8763151544170"
+    manifest_sha256 "0907a35962f153109938b6307e526b007b57cd2e50ffc2a2b73f4408de855ef4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b8e3b7c21065b9b9d2c2364b43ee141e3f92fed917b18b6d0d1bd769ab9c8d5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3b8e3b7c21065b9b9d2c2364b43ee141e3f92fed917b18b6d0d1bd769ab9c8d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3b8e3b7c21065b9b9d2c2364b43ee141e3f92fed917b18b6d0d1bd769ab9c8d5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5ef09e67ca9d93af6a5602bfc3712874068fd07afac84277f2ecca47b62c1d99"
+    sha256 cellar: :any,                 x86_64_linux:      "5e709dbf1d8ec38f247f1aaf14da5d434fc2fd99763abf3da34ec26935193c89"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     ldflags = "-X go.woodpecker-ci.org/woodpecker/v#{version.major}/version.Version=#{version}"

@@ -3,10 +3,10 @@ class Pytorch < Formula
 
   desc "Tensors and dynamic neural networks"
   homepage "https://pytorch.org/"
-  url "https://github.com/pytorch/pytorch/releases/download/v2.14.0/pytorch-v2.14.0.tar.gz"
-  sha256 "e4bc64b802db095a8a53e216e5aba168eba629b99dd397cfa44e72d9c84e7657"
+  url "https://github.com/pytorch/pytorch/releases/download/v2.16.0/pytorch-v2.16.0.tar.gz"
+  sha256 "946cc8ab1c15a156f9721e0e6a627fce099284cce883aefe8d152706dccbb098"
   license "BSD-3-Clause"
-  compatibility_version 3
+  compatibility_version 4
 
   livecheck do
     url :stable
@@ -14,16 +14,18 @@ class Pytorch < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "56aa8be02383a8152b1c9b70f72f68eabe0622437dadb463f06071e258a5a980"
-    sha256 cellar: :any, arm64_sequoia: "a4efdc4628a9f3ba6743438ec51ecf09af073b301bf720449397668f50216191"
-    sha256 cellar: :any, arm64_sonoma:  "b3a16db49c3c4858e49a3d15e5b1244316a001dac2c01bc69310ab714f8967c7"
-    sha256 cellar: :any, arm64_linux:   "44108e188510cba615f4c52fd013957d1d4d9f98b9bee1d345da8500b9ee013b"
-    sha256 cellar: :any, x86_64_linux:  "89a2b9c38896a23b39c70baa93446df320f3954d413fd7bc75fb1fdb6440f2f1"
+    manifest_sha256 "72e42196edd75803a9d363d4fde090df172cdb915f1274e59dba431146a12ee7"
+    sha256 cellar: :any, arm64_golden_gate: "a0d426ddfed00c95848a4b152a8f8507677a63ff99aee1d3aad356a079538385"
+    sha256 cellar: :any, arm64_tahoe:       "4bc4c5db5055ed6e3aed54f57cf39b2621c2df6011a71940732759ff21e0e655"
+    sha256 cellar: :any, arm64_sequoia:     "e998d0234ea62e778c96fe835ac0afa7114f28b9d4a7657bcab984dbc2127a36"
+    sha256 cellar: :any, arm64_linux:       "7b7950ce6edccf4f9e1e51f78f4b618fa0353e000d629ef9214d85a7e570c2b8"
+    sha256 cellar: :any, x86_64_linux:      "6ef6781fcb75ac656bdbda7092321222c9669107f8824faf1d10e63fc22dcf99"
   end
 
   depends_on "cmake" => :build
   depends_on "ninja" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
+  depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
   depends_on "abseil"
   depends_on "eigen"
   depends_on "libuv"
@@ -42,16 +44,19 @@ class Pytorch < Formula
 
   pypi_packages package_name:     "torch[opt-einsum]",
                 extra_packages:   %w[pyyaml packaging scikit-build-core six],
-                exclude_packages: %w[cuda-bindings numpy nvidia-cublas]
+                exclude_packages: %w[cuda-bindings cuda-toolkit numpy nvidia-cublas nvidia-cuda-cccl
+                                     nvidia-cuda-cupti nvidia-cuda-runtime nvidia-cudnn-cu13
+                                     nvidia-cufft nvidia-cufile nvidia-cusolver nvidia-cusparselt-cu13
+                                     nvidia-nccl-cu13 nvidia-nvshmem-cu13 nvidia-nvtx triton]
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/0a/a0/50c2c0ce5e74d7721bbb1b19a26ebd339aac5878553a6e35308c2f31f935/filelock-3.32.5.tar.gz"
-    sha256 "f6a6a28f743f9b95ce19db5abe0f376f75eb56517dff21e1a4751e2657d3e83d"
+    url "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz"
+    sha256 "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
   end
 
   resource "fsspec" do
-    url "https://files.pythonhosted.org/packages/00/78/f34251dadb8f3921264a1d9b8946f5e542014ee2614b285261b4e40e6775/fsspec-2026.7.0.tar.gz"
-    sha256 "c803c40f4cf860b49dea58ee3e1c33cb9c790520e233537e1340049f89b82a88"
+    url "https://files.pythonhosted.org/packages/77/cd/9be253869fc42e764de7f3dedd6969af7d44ff9c3375214a3442a6f3fc08/fsspec-2026.9.0.tar.gz"
+    sha256 "0f08147951c8cb31d844c3547d631053b127863b60be04cf06e121333ee0e2fe"
   end
 
   resource "jinja2" do
@@ -60,8 +65,8 @@ class Pytorch < Formula
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
   resource "mpmath" do
@@ -70,8 +75,8 @@ class Pytorch < Formula
   end
 
   resource "networkx" do
-    url "https://files.pythonhosted.org/packages/6a/51/63fe664f3908c97be9d2e4f1158eb633317598cfa6e1fc14af5383f17512/networkx-3.6.1.tar.gz"
-    sha256 "26b7c357accc0c8cde558ad486283728b65b6a95d85ee1cd66bafab4c8168509"
+    url "https://files.pythonhosted.org/packages/dc/76/3af777226b63a5e64a6b36b1ec5855c14e2b94a37096d4760e595fc43511/networkx-3.7.tar.gz"
+    sha256 "fd77a511bd90f39f3d016351345b52cf5319b813bdca01de3f755d3cca62e96a"
   end
 
   resource "opt-einsum" do
@@ -80,8 +85,8 @@ class Pytorch < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pathspec" do
@@ -90,18 +95,18 @@ class Pytorch < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "scikit-build-core" do
-    url "https://files.pythonhosted.org/packages/8d/7c/0f69b0c7150ce4bcee78c199fe3b7e03a6e01578451bd5d5d1a58beb32f9/scikit_build_core-1.0.3.tar.gz"
-    sha256 "a4d7a05978ee37975c37743510c8991e2debce7ef83afb0a07c0c576fd4f16e8"
+    url "https://files.pythonhosted.org/packages/b2/d8/34a4c4eb35f7be68332f420a7b0db252d9c7bfe2bd395a02f321c7f3e338/scikit_build_core-1.2.0.tar.gz"
+    sha256 "03ee1bc2e82c238fa175a805444f9d1587e0e36fd55243b14486c970d8601826"
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz"
-    sha256 "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
   resource "six" do
@@ -119,17 +124,9 @@ class Pytorch < Formula
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
 
-  # A Metal 4 toolchain with an older SDK trips the MPP include, which is only version-gated
-  patch do
-    url "https://github.com/pytorch/pytorch/commit/938bf9785f38e2b2b21879713ae94625aec4787e.patch?full_index=1"
-    sha256 "a89a1f1ac61776832e31865295fe388edf19bbf93be3dbff3a9910fe70cbdec3"
-    type :unofficial
-    resolves "https://github.com/pytorch/pytorch/pull/196104"
-  end
-
   def install
     # Avoid building AVX512 code
-    inreplace "cmake/Modules/FindAVX.cmake", /^CHECK_SSE\(CXX "AVX512"/, "#\\0"
+    inreplace "cmake/Modules/FindAVX.cmake", /^ *CHECK_SSE\(CXX "AVX512"/, "#\\0"
 
     # Avoid bundling libomp
     inreplace "cmake/PostBuildSteps.cmake", "if(APPLE AND BUILD_PYTHON AND USE_OPENMP AND OpenMP_FOUND)", "if(FALSE)"

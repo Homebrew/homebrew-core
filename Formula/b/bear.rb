@@ -1,17 +1,18 @@
 class Bear < Formula
   desc "Generate compilation database for clang tooling"
   homepage "https://github.com/rizsotto/Bear"
-  url "https://github.com/rizsotto/Bear/archive/refs/tags/4.2.2.tar.gz"
-  sha256 "9f9d0236bf0751cb4f5d747c077697f396546ba1ad8653c2e9b7192ea47df14a"
+  url "https://github.com/rizsotto/Bear/archive/refs/tags/4.3.1.tar.gz"
+  sha256 "1d52c381e4b21f78f59c79d9732cae7df65d60c516e418cd193fb6516404a103"
   license "GPL-3.0-or-later"
   head "https://github.com/rizsotto/Bear.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d9dc45bb5c7eff6eee31605eefee286ba5d9a1240fc758a72da81ea0e0e7170c"
-    sha256 cellar: :any, arm64_sequoia: "9d13c377975426b6b530f3b8f09afc0e4b4bf628e1443489f69257ea9b1d93ca"
-    sha256 cellar: :any, arm64_sonoma:  "0e218fccdf4bc62ef814fd8eaa0021ae52a27927798e831e5489c23b0bfd8229"
-    sha256 cellar: :any, arm64_linux:   "f144db41fa0559506091621e1ceb429aad9ee7dc93f945b84e9029da11aa90b3"
-    sha256 cellar: :any, x86_64_linux:  "1078d725e00e6dd2530ddae37ed4e8af0bd221ab3944170f26d8d3cd3ce9e48c"
+    manifest_sha256 "c06c56bf16839abd1231365327bee7a099439f1367fb4a6ed860658a8629d0c7"
+    sha256 cellar: :any, arm64_golden_gate: "8eb79b813d5556702aeb7b2605b14c94142792b77c7eae255b1742c4c2370c06"
+    sha256 cellar: :any, arm64_tahoe:       "bd737ce14e70d653be30e30954c8cb391d2283a310236b6ac1fbd134422dfe6b"
+    sha256 cellar: :any, arm64_sequoia:     "c197d1eb445cd75337e9a2f1e66e809ccb470b7ad9b1f491fd66978e2a51596a"
+    sha256 cellar: :any, arm64_linux:       "e23371dc2910861b890c14aad3b636388a71e5070bcc4e85f7af9128e55f0934"
+    sha256 cellar: :any, x86_64_linux:      "e8d4fadcbb341ef95ebf815290bd58007b70835c359869b7e29e11a56887ab2b"
   end
 
   depends_on "pkgconf" => :build
@@ -20,6 +21,12 @@ class Bear < Formula
   on_linux do
     depends_on "lld" => :build
     depends_on "llvm" => :test
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

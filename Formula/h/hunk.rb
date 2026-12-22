@@ -1,8 +1,8 @@
 class Hunk < Formula
   desc "Review-first terminal diff viewer for agent-authored changesets"
   homepage "https://hunk.dev/"
-  url "https://github.com/modem-dev/hunk/archive/refs/tags/v0.21.1.tar.gz"
-  sha256 "47a7fc82112e334fcc592d7b3bf43a9a5822f933655db6547bc98446392fb2be"
+  url "https://github.com/modem-dev/hunk/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "d8348c4ccbf4f71d520decfd7e8e9c4432bb5702c73ea8f8f7e869e654520a99"
   license "MIT"
   head "https://github.com/modem-dev/hunk.git", branch: "main"
 
@@ -12,28 +12,29 @@ class Hunk < Formula
   end
 
   bottle do
-    sha256                               arm64_tahoe:   "6d985f3bd2909b2b949514c552396864147ab3ef9ea5a5b4b63fe2179bbc351e"
-    sha256                               arm64_sequoia: "6d985f3bd2909b2b949514c552396864147ab3ef9ea5a5b4b63fe2179bbc351e"
-    sha256                               arm64_sonoma:  "6d985f3bd2909b2b949514c552396864147ab3ef9ea5a5b4b63fe2179bbc351e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c33eb23e749ccf4c95b49ec8b7a7da8b677c5878dbab6c6be3a766033532ebb9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b9726f0c1e3f63fccfbc0a5ce3445642afa273aa6095aa0babf4aff329fb9fae"
+    manifest_sha256 "89db6446d80c4834fa6f5145c5f1ee76b92214379b1309b2e248b14bdbf61380"
+    sha256 arm64_golden_gate: "0052db833dbbda928f9f42a663bf4bdd2f76a321a74f97e6ff21e4b5b0f6db10"
+    sha256 arm64_tahoe:       "f52902c4679c2382b9bf0d868336bf2761f8afdd4448ff41031ad11641ca369a"
+    sha256 arm64_sequoia:     "177bd3f0d9e677c3c175d6dd8bb6216ae415221c4291e8dd6c7d6dfaa54c5874"
+    sha256 arm64_linux:       "0e33f5b4f4fce53d76eb6827b0d9ea7a0dee6129a0f5c7be4913dab9eba1096d"
+    sha256 x86_64_linux:      "95eb03153f0d38eab894232a8e9eed19e71f85c05fc6d29817c62de76d321fa2"
   end
 
   depends_on "bun" => :build
-  depends_on "node" => :build
+
+  on_linux do
+    depends_on "icu4c@79"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "bun", "install", "--frozen-lockfile", "--ignore-scripts"
+  end
 
   def install
-    # --ignore-scripts skips simple-git-hooks postinstall (fails on extracted tarball, not a git repo)
-    # and bun's postinstall (needed by bun build --compile), so we re-run bun's postinstall manually
-    system "bun", "install", "--frozen-lockfile", "--ignore-scripts"
-    Dir.chdir("node_modules/bun") { system "node", "install.js" }
-
-    # Build the standalone binary (bun build --compile embeds the Bun runtime)
-    system "bun", "run", "build:bin"
-
-    # Install the compiled binary and bundled skills
-    libexec.install "dist/hunk" => "hunk"
-    libexec.install "skills"
+    system "bun", "run", "build:bin", "--runtime-executable", formula_opt_bin("bun")/"bun"
+    libexec.install "dist/hunk", "dist/skills"
     (bin/"hunk").write_env_script libexec/"hunk", HUNK_INSTALL_SOURCE: "homebrew"
   end
 

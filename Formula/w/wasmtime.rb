@@ -2,9 +2,10 @@ class Wasmtime < Formula
   desc "Standalone JIT-style runtime for WebAssembly, using Cranelift"
   homepage "https://wasmtime.dev/"
   url "https://github.com/bytecodealliance/wasmtime.git",
-      tag:      "v48.0.1",
-      revision: "7bac2c2775808aaec5d4aa5627a5e447b51102cf"
+      tag:      "v52.0.0",
+      revision: "78604e5c0d89dbd6eabf7cf79b190cd653a470fd"
   license "Apache-2.0" => { with: "LLVM-exception" }
+  compatibility_version 1
   head "https://github.com/bytecodealliance/wasmtime.git", branch: "main"
 
   # Upstream maintains multiple major versions and the "latest" release may be
@@ -16,16 +17,22 @@ class Wasmtime < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1b54717324767524f6644ccc638a157cb719fd83c9d9ddb94bda3c5e8db2e2ee"
-    sha256 cellar: :any, arm64_sequoia: "88b3dfc511b51887256c775f6ad40b8c00db4c86d9eef427a419284dc882248a"
-    sha256 cellar: :any, arm64_sonoma:  "75b72ee67d7be4e59e5dcbc316235cb2d80fb4ee91ad2236c22297bbb0760f30"
-    sha256 cellar: :any, sonoma:        "9284aa0ae63476c3d820b10d2d6b48bb87b881eb744ae141b70e706c4dfc5646"
-    sha256 cellar: :any, arm64_linux:   "e4ce59dab10e537268d5cb0504aa47b2b151281e28b7fea4a163068c3a4f9991"
-    sha256 cellar: :any, x86_64_linux:  "eecccbd313c7cbb90b1c2417f33b82650ba4b45a85b0296102178170c2439b32"
+    manifest_sha256 "34c81008fe15f4a9639ed1cadea221d6660052c233daed59b0aed1cc72ed09a0"
+    sha256 cellar: :any, arm64_golden_gate: "655be4d522c45288cd10d7164e170ab182acd41e36d27bfaecf63dbf06b37abb"
+    sha256 cellar: :any, arm64_tahoe:       "8d5cc342d550ae96ce11807ae8ce73bdce122a264114be01e5a76f3681de1880"
+    sha256 cellar: :any, arm64_sequoia:     "ef491aa3ad3e0b89905b8eb4096e5f2aebda19b96b3753bcc1385d49dc94234e"
+    sha256 cellar: :any, arm64_linux:       "1647e5d26f841428f39a50350804f58d2f53d658ee7b5b328a451d5533090fc9"
+    sha256 cellar: :any, x86_64_linux:      "62969d795245357a9c32f506eac6c689d282c563b34d3a3c4b0fb582077b8de7"
   end
 
   depends_on "cmake" => :build
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args, "--profile=fastest-runtime"
@@ -41,7 +48,7 @@ class Wasmtime < Formula
     wasm = ["0061736d0100000001070160027f7f017f030201000707010373756d00000a09010700200020016a0b"].pack("H*")
     (testpath/"sum.wasm").write(wasm)
     assert_equal "3\n",
-      shell_output("#{bin}/wasmtime --invoke sum #{testpath/"sum.wasm"} 1 2")
+      shell_output("#{bin}/wasmtime --invoke sum #{testpath}/sum.wasm 1 2")
 
     (testpath/"hello.wat").write <<~WASM
       (module

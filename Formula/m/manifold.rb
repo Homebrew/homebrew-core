@@ -1,22 +1,24 @@
 class Manifold < Formula
   desc "Geometry library for topological robustness"
   homepage "https://github.com/elalish/manifold"
-  url "https://github.com/elalish/manifold/releases/download/v3.5.2/manifold-3.5.2.tar.gz"
-  sha256 "ce5f4d87877daca99a910d0af73c028f2a36b9288dd2bf3cd1cecf8faff9f7c8"
+  url "https://github.com/elalish/manifold/releases/download/v4.0.0/manifold-4.0.0.tar.gz"
+  sha256 "97d9086a644211ae4baca6e4e4fd48ad4aea0450c8e704f058a98b6350457da2"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "97f2f54cdcf1c6c6daa46a85a09b656637b9b482db7e1eb022590afbf30c1352"
-    sha256 cellar: :any, arm64_sequoia: "76e8797ff294edc0a00b42023ba57471a65427cd360c3b5cd38eaa18028a3988"
-    sha256 cellar: :any, arm64_sonoma:  "decc0db1b57f6e7e47c0acf6fe1d25fc8953ca54ac4b8fb1f5c710ce1040b92a"
-    sha256 cellar: :any, sonoma:        "db85c2d71b21e800244c993d1c446dbb244b998d0324a3e2989d29454c539137"
-    sha256 cellar: :any, arm64_linux:   "fdffe58a01bae0ddcb2347b18a2bbb4f41167047b4650fb864e498cb1ee6d14b"
-    sha256 cellar: :any, x86_64_linux:  "4c9a4e13614861e1005501b178a00c0f8a37ea3bb45870a084f182ed7948847d"
+    manifest_sha256 "b5bcee11b9234d424d77431e3ce11afb44fbbdb12a2a94be2a31ab5e7d4aaff3"
+    sha256 cellar: :any, arm64_golden_gate: "d16f1c8c82abcd82de1147c6d281b84c3948ce9567ab437952fd7ded873f7adc"
+    sha256 cellar: :any, arm64_tahoe:       "209132c1dbda4cd5b0c0b44192879ea0b4ff947fbeacc6a6b2837974073bc3e8"
+    sha256 cellar: :any, arm64_sequoia:     "9c96f565e50e16844dbc1bae38fa771a0319767475c66e293dd7f14b89607136"
+    sha256 cellar: :any, arm64_linux:       "5632a1a10aa8c31110f348c138a03f6e34bf4f80b2fbc5752029dd762b175fe5"
+    sha256 cellar: :any, x86_64_linux:      "0c3a073e9f21eb2486f4a15dd4cb982ee477c1ebf60e05d2b1c23176035143c0"
   end
 
   depends_on "cmake" => :build
   depends_on "clipper2"
   depends_on "tbb"
+
+  deny_network_access!
 
   def install
     args = %w[

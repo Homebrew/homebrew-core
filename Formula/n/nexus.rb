@@ -2,8 +2,8 @@ class Nexus < Formula
   desc "Repository manager for binary software components"
   homepage "https://www.sonatype.com/"
   url "https://github.com/sonatype/nexus-public.git",
-      tag:      "release-3.96.0-09",
-      revision: "3864d782ba6fa207d390ea66571fd523c6245e4e"
+      tag:      "release-3.98.1-01",
+      revision: "d6bddd21d997af4593fd73e8a1863b26365daf28"
   license "EPL-1.0"
 
   # As of writing, upstream is publishing both v2 and v3 releases. The "latest"
@@ -15,11 +15,12 @@ class Nexus < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2ef3388fbb87a7e2c6376b20015e5e66cf42d6ce2a3299eec253034e55dc02e9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b649366e22dea07d76aacc954920a1a2699f36d2a4677f449fe2cf7e1d72a85f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "02ca159b3c2877042136333769d51d12e5adf9a8c08579c72fcd0308f0062a84"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "895db937ae8624a038e67ad6c19f764cb5f3866e4d033858c42ea7f5f7867add"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f5300bf2c46ed40fae0794ab670ba04318cfa0889dd990030027590ae54c49db"
+    manifest_sha256 "0246bf9a47001d266dbe4aafc897fd28e691d6d8c5696d5eed226e806a2b81e5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99c82dc24f743a5f6c3dffca0d63db617a3687d148f3ac0587f1371b60ba7e04"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92e4f21ddd50ba67c101a253a66cee866dacee776bd8b2f6d45367a2c0d37914"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "279a22b391223af89b97b01a9fe8b062da72fbed417f1892636032d57509acd3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2290127e09a30a8c72e03a7e26ade9fc22189f628b106391539d440fb47e2db1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "48a06fb5743f78ec1d07231c596f0f4b27b9cd33ad9841277eb4974394e06324"
   end
 
   depends_on "maven" => :build
@@ -34,6 +35,9 @@ class Nexus < Formula
   # 3. Add NoopRecoveryModeService to avoid recovery mode that is implemented by private module.
   # 4. Add NoopRepositoryMetricsService to satisfy DI in OSS-only build.
   patch :DATA
+
+  # Failed running `mvn dependency:go-offline` to fetch dependencies
+  allow_network_access! [:build, :test]
 
   def install
     # Workaround build error: Couldn't find package "@sonatype/nexus-ui-plugin@workspace:*"
@@ -84,7 +88,6 @@ class Nexus < Formula
     (testpath/"data/etc/nexus.properties").write "application-port=#{port}"
     pid = spawn({ "NEXUS_KARAF_DATA" => testpath/"data" }, bin/"nexus", "server")
     sleep 50
-    sleep 50 if OS.mac? && Hardware::CPU.intel?
     assert_match "<title>Sonatype Nexus Repository</title>", shell_output("curl --silent --fail http://localhost:#{port}")
   ensure
     Process.kill "TERM", pid

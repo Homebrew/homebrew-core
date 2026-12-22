@@ -5,6 +5,7 @@ class LlvmAT22 < Formula
   sha256 "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -12,12 +13,13 @@ class LlvmAT22 < Formula
   end
 
   bottle do
-    sha256               arm64_tahoe:   "25c3eb544ec9c7d127c652f4a05dffe6820c38d00bf1493fffc0281fb450245c"
-    sha256               arm64_sequoia: "fdf8af7b6a66548f0a6a0e8c2e253198f094a8d35dfd91ed2718448b5321cc61"
-    sha256               arm64_sonoma:  "e970188c03ce29a4e8adcad5e61b5df6182939d8725c7e97d15ee37073614959"
-    sha256 cellar: :any, sonoma:        "7532f55fe6277c80b610036b41c53e547c76416e118bad15e5731b877786ba96"
-    sha256 cellar: :any, arm64_linux:   "e72b0df8106b8e65928f3b464771abe4981a4d3b05f7d2cfbc46cee471a851aa"
-    sha256 cellar: :any, x86_64_linux:  "2277ba3b8ea295ee15e50b8057ef1161c7bec8b309117c215ed8e7e8cfe823ac"
+    rebuild 3
+    manifest_sha256 "aa74939144033b03bee7b2d18a2fbb0f73cab8eb5200424b8442211c933f8d1e"
+    sha256               arm64_golden_gate: "32e35983ae6beb784c946e102f65cd2d361769469643c526409b7d63030a53ee"
+    sha256               arm64_tahoe:       "c115c8e72a294c14a8d6df324ae6441a4b9aa854f5724d61f7f2bc012698fad7"
+    sha256               arm64_sequoia:     "ef30cfb83459becc660e3ed83c851fdc6c6c9cf7f57e04fb431d2ce732c2c128"
+    sha256 cellar: :any, arm64_linux:       "cb5f6c3116153c2855eb1142cf9d40c6c5370a393cb9b6cd47bc3a3aff1fb3ae"
+    sha256 cellar: :any, x86_64_linux:      "bb067a2202b8ef52070a4e6ac6f725d27f859fa3c0f445eb915cffbddd4dbb84"
   end
 
   keg_only :versioned_formula
@@ -25,7 +27,7 @@ class LlvmAT22 < Formula
   # https://llvm.org/docs/GettingStarted.html#requirement
   depends_on "cmake" => :build
   depends_on "ninja" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "zstd"
 
   uses_from_macos "libedit"
@@ -39,15 +41,36 @@ class LlvmAT22 < Formula
 
   # Fix triple config loading for clang-cl
   patch do
-    url "https://github.com/llvm/llvm-project/compare/1381ad497b9a6d3da630cbef53cbfa9ddf117bb6...40a8c7c0ff3f688b690e4c74db734de67f0f89e9.diff"
-    sha256 "f6dafd762737eb79761ab7ef814a9fc802ec4bb8d20f46691f07178053b0eb36"
+    file "Patches/llvm/pull-111397.diff"
     type :unofficial
     resolves "https://github.com/llvm/llvm-project/pull/111397"
+  end
+
+  # Backport fixes for macOS 27
+  patch do
+    url "https://github.com/llvm/llvm-project/commit/18c1cbce6874a7341f357014befb66d4c11a04a9.patch?full_index=1"
+    sha256 "e2d7fc13d39948e8d957f386fb8081abdda50f76ba61d4fa9ecdfcd3556423e3"
+    type :backport
+    resolves "https://github.com/llvm/llvm-project/pull/203680"
+  end
+  patch do
+    url "https://github.com/llvm/llvm-project/commit/6e562169fd026e26124fe4e2e435d3a4c522ffe2.patch?full_index=1"
+    sha256 "8091d44d10ad585052fbb13669095b8a804bc00681b3df4ff32dc37c48784e47"
+    type :backport
+    resolves "https://github.com/llvm/llvm-project/pull/205044"
+  end
+  patch do
+    url "https://github.com/llvm/llvm-project/commit/b8007a8e4020b8bca2b12e941660e10bf5bf6716.patch?full_index=1"
+    sha256 "e41e300eb6f5cca9172ab344e572c3fb24f0d05885ae23dd7cb4f9c2528839f7"
+    type :backport
+    resolves "https://github.com/llvm/llvm-project/pull/222721"
   end
 
   def clang_config_file_dir
     etc/"clang"
   end
+
+  deny_network_access!
 
   def install
     # The clang bindings need a little help finding keg-only libclang.
@@ -347,7 +370,8 @@ class LlvmAT22 < Formula
       # Testing Command Line Tools
       if OS.mac? && MacOS::CLT.installed?
         toolchain_path = "/Library/Developer/CommandLineTools"
-        cpp_base = (MacOS.version >= :big_sur) ? MacOS::CLT.sdk_path : toolchain_path
+        cpp_base = toolchain_path
+        cpp_base = MacOS::CLT.sdk_path if MacOS.version >= :big_sur
         system bin/"clang++", "-v",
                "--no-default-config",
                "-isysroot", MacOS::CLT.sdk_path,
@@ -385,7 +409,11 @@ class LlvmAT22 < Formula
 
       # Testing Xcode
       if OS.mac? && MacOS::Xcode.installed?
-        cpp_base = (MacOS::Xcode.version >= "12.5") ? MacOS::Xcode.sdk_path : MacOS::Xcode.toolchain_path
+        cpp_base = if MacOS::Xcode.version >= "12.5"
+          MacOS::Xcode.sdk_path
+        else
+          MacOS::Xcode.toolchain_path
+        end
         system bin/"clang++", "-v",
                "--no-default-config",
                "-isysroot", MacOS::Xcode.sdk_path,
@@ -403,7 +431,8 @@ class LlvmAT22 < Formula
 
       # link against installed libc++
       # related to https://github.com/Homebrew/legacy-homebrew/issues/47149
-      cxx_libdir = OS.mac? ? opt_lib/"c++" : opt_lib
+      cxx_libdir = opt_lib
+      cxx_libdir /= "c++" if OS.mac?
       system bin/"clang++", "-v",
              "-isystem", "#{opt_include}/c++/v1",
              "-std=c++11", "-stdlib=libc++", "test.cpp", "-o", "testlibc++",

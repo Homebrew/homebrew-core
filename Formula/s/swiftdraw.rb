@@ -1,18 +1,18 @@
 class Swiftdraw < Formula
   desc "Convert SVG into PDF, PNG, JPEG or SF Symbol"
   homepage "https://github.com/swhitty/SwiftDraw"
-  url "https://github.com/swhitty/SwiftDraw/archive/refs/tags/0.29.0.tar.gz"
-  sha256 "ef7e15f62101c58551493a501476192e8342332549c6def40fa2b2cf59d074a0"
+  url "https://github.com/swhitty/SwiftDraw/archive/refs/tags/0.31.0.tar.gz"
+  sha256 "e65abde54599ee1f2f82d358b37e7c9424527573c4ba324b1ec52d00e623cb6c"
   license "Zlib"
   head "https://github.com/swhitty/SwiftDraw.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cf5dab41f48ea90e1892b34e78c1a14cbfd207592d35b497d529a2b5fb1a6468"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4ae269f6fbad37593730b06001e6a4d3407a18646f1bcb46dbfb40ec5279c945"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "53a7001e6da249eedfe271877f41e5fc1bf2957642c59886a0912c4d10d6deed"
-    sha256 cellar: :any_skip_relocation, sonoma:        "be3626e5e775c8e9dee723ad2da9886063b9e12bf46e036494b208e8eaaf0293"
-    sha256 cellar: :any,                 arm64_linux:   "a876d753899483adc64e2d9369e66067848ae24712bd7239406d2f6a31540661"
-    sha256 cellar: :any,                 x86_64_linux:  "d164245b4a6fd50222425868be2d7943ecec4e0ffbb8794b6cda3f1dc1aca9b0"
+    manifest_sha256 "de66022786f6b9095e6144d8e15fd179f73b653ad8f7ade335357c32530bdb1d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7dd3fea325a7db10ba1386992c116a58babf932b74f78c1ef5b4446531d699b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "215f5b37cdb1e68c4657a19cef780a522fddc7b9a0a38754fc4694412e03d382"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34afadfce33c540d3bde09516a5b6a1aeca986c6f1c75120e61393937e0871a5"
+    sha256 cellar: :any,                 arm64_linux:       "019b749cd7315b55bf7365986eb072ac679caed38cfc9af431004b9d50f53db5"
+    sha256 cellar: :any,                 x86_64_linux:      "3ae5d67fcae519213fdeb50c06e2cdbf4de3c48a0bd56592bf2f9b6c036c326f"
   end
 
   uses_from_macos "swift" => :build
@@ -22,8 +22,22 @@ class Swiftdraw < Formula
     depends_on xcode: ["16.0", :build]
   end
 
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
-    system "swift", "build", *std_swift_args
+    args = std_swift_args
+    if OS.linux?
+      # Swift 6.4+ bypasses Homebrew's linker shim.
+      args += ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
+              ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
+    end
+    system "swift", "build", *args
     bin.install ".build/release/swiftdrawcli" => "swiftdraw"
   end
 

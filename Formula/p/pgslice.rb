@@ -6,15 +6,17 @@ class Pgslice < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "11819b8c5a090be57c1d7122e5fc3462159fb7190e1ca5610f7e7eb637f7bebe"
-    sha256 cellar: :any,                 arm64_sequoia: "8f8dba8973d4a01f2fe35dec6df26d676f87078d7ca8ea3d709a3c2166eedcf2"
-    sha256 cellar: :any,                 arm64_sonoma:  "35e77ea0148bd8ffd8f0d5116af8fb842dd20a2178f95e45ca01e0b2c7724217"
-    sha256 cellar: :any,                 sonoma:        "9fb2970a1336b2488378de8c6e291a5c63d7468b7c4635895ba96d89e8a6e6be"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "78b9262b02cb4a3124062fa362d07bbadfb86110c4c00a7b081a20d43a2f070d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8416b778ccc3f5aa00631ddfc2f76957efd54b39fc22273edadf9c461a9892c5"
+    manifest_sha256 "6d3dc4b4be45d97de9e10c4050446f4462a250ad10b8734412eb456a128435d6"
+    sha256 cellar: :any,                 arm64_golden_gate: "94d04e1bf056a172dd0386bdc0cd13d2abce8079fbc7b01a56aa5dec0f5c6796"
+    sha256 cellar: :any,                 arm64_tahoe:       "11819b8c5a090be57c1d7122e5fc3462159fb7190e1ca5610f7e7eb637f7bebe"
+    sha256 cellar: :any,                 arm64_sequoia:     "8f8dba8973d4a01f2fe35dec6df26d676f87078d7ca8ea3d709a3c2166eedcf2"
+    sha256 cellar: :any,                 arm64_sonoma:      "35e77ea0148bd8ffd8f0d5116af8fb842dd20a2178f95e45ca01e0b2c7724217"
+    sha256 cellar: :any,                 sonoma:            "9fb2970a1336b2488378de8c6e291a5c63d7468b7c4635895ba96d89e8a6e6be"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "78b9262b02cb4a3124062fa362d07bbadfb86110c4c00a7b081a20d43a2f070d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8416b778ccc3f5aa00631ddfc2f76957efd54b39fc22273edadf9c461a9892c5"
   end
 
-  depends_on "postgresql@18" => :test
+  depends_on "postgresql@19" => :test
   depends_on "libpq"
   depends_on "ruby"
 
@@ -36,12 +38,13 @@ class Pgslice < Formula
     sha256 "e93fcafc69b8a934fe1e6146121fa35430efa8b4a4047c4893764067036f18e9"
   end
 
+  allow_network_access! :test
+
   def install
     ENV["GEM_HOME"] = libexec
     ENV["PG_CONFIG"] = formula_opt_bin("libpq")/"pg_config"
 
     resources.each do |r|
-      r.fetch
       system "gem", "install", r.cached_download, "--ignore-dependencies",
              "--no-document", "--install-dir", libexec
     end
@@ -55,23 +58,19 @@ class Pgslice < Formula
 
   test do
     ENV["LC_ALL"] = "C"
+    ENV["PGDATA"] = testpath/"test"
 
-    postgresql = Formula["postgresql@18"]
-    pg_ctl = postgresql.opt_bin/"pg_ctl"
+    pg_ctl = formula_opt_bin("postgresql@19")/"pg_ctl"
     port = free_port
 
-    system pg_ctl, "initdb", "-D", testpath/"test"
-    (testpath/"test/postgresql.conf").write <<~CONF, mode: "a+"
-      port = #{port}
-    CONF
-    system pg_ctl, "start", "-D", testpath/"test", "-l", testpath/"log"
+    system pg_ctl, "initdb", "--options=-c port=#{port}"
+    system pg_ctl, "start", "--log=#{testpath}/log"
 
-    begin
-      ENV["PGSLICE_URL"] = "postgres://localhost:#{port}/postgres"
+    with_env(PGSLICE_URL: "postgres://localhost:#{port}/postgres") do
       output = shell_output("#{bin}/pgslice prep users created_at day 2>&1", 1)
       assert_match "Table not found", output
     ensure
-      system pg_ctl, "stop", "-D", testpath/"test"
+      system pg_ctl, "stop"
     end
   end
 end

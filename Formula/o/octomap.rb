@@ -1,28 +1,32 @@
 class Octomap < Formula
   desc "Efficient probabilistic 3D mapping framework based on octrees"
   homepage "https://octomap.github.io/"
-  url "https://github.com/OctoMap/octomap/archive/refs/tags/v1.10.0.tar.gz"
-  sha256 "8da2576ec6a0993e8900db7f91083be8682d8397a7be0752c85d1b7dd1b8e992"
+  url "https://github.com/OctoMap/octomap/archive/refs/tags/v2.0.1.tar.gz"
+  sha256 "b3bbadf9ee9f05792d08f626dd0e784489fdad662eb2fbf311683241706bf60f"
   license "BSD-3-Clause"
+  compatibility_version 2
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "f538d4ca1ff6befd6b3f0e3dd2388a1265b302d379047be9d9ad8e57f18e5cbf"
-    sha256 cellar: :any,                 arm64_sequoia:  "429f4b461e548ab14d2eecd4c1599bceb2791956ef53e98c0f7814b242d799d0"
-    sha256 cellar: :any,                 arm64_sonoma:   "808dfdfdf000b3da4f5223c77d5520bdb5078cc867bd98c2c27f9c1351c30e2f"
-    sha256 cellar: :any,                 arm64_ventura:  "908e29c2a7423b82e4ce8cbe612595f1ab57a3e0e481d70caca34c0cbd77951a"
-    sha256 cellar: :any,                 arm64_monterey: "420b3e35f3bd06f4eb1b33af0f3c85ef21666b1c1ba8946b8c6b89508133bb1e"
-    sha256 cellar: :any,                 sonoma:         "7d6b02432d6144a747ca089b0b5bf3c873162373b4239b550bdfaf64968f027d"
-    sha256 cellar: :any,                 ventura:        "c23f61388fadeb444fa809c33f35f24546ccaede8b5f30d52f1e676d0a65341d"
-    sha256 cellar: :any,                 monterey:       "65c3b7a193ce7eec45b4aa579776df10a6fe6981d542a013d177d75d51cd7f48"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "523d6db6329bdbb4d6ed11dd3334643c0cf8d4e61f20bec4e39bef09955d8f72"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "6c9e829f1df5f7f11c58e4477884ac1ba082590820b0cd00e361ba02effc6b50"
+    manifest_sha256 "c82cee1251c14b51d02c24137b9d162ffcb45ffda035ccb3184c312198872cfd"
+    sha256 cellar: :any, arm64_golden_gate: "ff93f09cbd57bb6d6117f039c8f1ca0cd3276cdd41e466d5e5d51c95a986bc77"
+    sha256 cellar: :any, arm64_tahoe:       "2c814f701f0627a1f583f246795d37b860b568f1fbe77a16177cf815ffc1adc1"
+    sha256 cellar: :any, arm64_sequoia:     "eee58994823474b95b50bf772a94ef9a2059a4edaf4361f9096eaafa292f9ceb"
+    sha256 cellar: :any, arm64_linux:       "6ac30323959943b4563822b995782571639c6f65a83c96c95f61a86f13273a5a"
+    sha256 cellar: :any, x86_64_linux:      "df56717a1cf4202be47303582b6a9d258562fbc905d1a7d68b03cb38c6a6dc06"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
 
+  deny_network_access!
+
   def install
-    system "cmake", "-S", "octomap", "-B", "build", *std_cmake_args
+    args = %W[
+      -DBUILD_SHARED_LIBS=ON
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+    ]
+
+    system "cmake", "-S", "octomap", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

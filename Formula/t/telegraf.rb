@@ -1,8 +1,8 @@
 class Telegraf < Formula
   desc "Plugin-driven server agent for collecting & reporting metrics"
   homepage "https://www.influxdata.com/time-series-platform/telegraf/"
-  url "https://github.com/influxdata/telegraf/archive/refs/tags/v1.39.3.tar.gz"
-  sha256 "13b4186fac9a9d29858c532b73efc41e0a1ac8ce93a615b59d5a6e589e71ab2f"
+  url "https://github.com/influxdata/telegraf/archive/refs/tags/v1.41.0.tar.gz"
+  sha256 "8146fbfcff3a00c7031fa6f2a6cc94288d719d86fe70c717d5c7c66f2a69c5f8"
   license "MIT"
   head "https://github.com/influxdata/telegraf.git", branch: "master"
 
@@ -12,15 +12,21 @@ class Telegraf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "671843fb120e3426c119f621b4dc3adb261cf82071ebea36e7934c206c8fdc59"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7b4ad063600a26f0b643e5b2673e9e111ba9dc77e154ad7c4db032f46cf80f5b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "88b79a1bd4b03f986e3f6b35af0f319c657f9a580eca9df0b06342f4faeca674"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a1139a1b3a520fee1c9b41fb5777e3b28f11fe3ed8e31d05f7a6ea9f4a6d903d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a4d1ff6d2c3fa2e07afb7b4eea567d34781625ad4bccbd3db014ade2ff7950bb"
-    sha256 cellar: :any,                 x86_64_linux:  "6543a2e48d8ae74732450f55622b92dbd06a5f33151dfd0b14a25d45ff7717c7"
+    manifest_sha256 "9b78e49e161d776b985d74dada250ad2e88d2eea16cae6d1546fc124a22d80fb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "141b787794509f3869419a0aec8ce2890e6c64ae9aad81c852a4eeb5c018786f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "509e50b9d094384b9c174f05e7c72cfdf1f4d649a1c315e19a787bec29bb7752"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ab5a9f17e64a1b07a7ad98020c2a457e5223f28de08d408fcd4b93962a2dd5f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a2e03213dfece3d81ed0314a037ef9f77e71e6ce412651e0051400e0503594d1"
+    sha256 cellar: :any,                 x86_64_linux:      "49fbd31233020e5e1646a313d4734f5d3436f3b31e9302551d4ea9641d27a963"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     build_version = build.head? ? "0.0.0-#{version}" : version

@@ -1,29 +1,30 @@
 class Surelog < Formula
   desc "SystemVerilog Pre-processor, parser, elaborator, UHDM compiler"
   homepage "https://github.com/chipsalliance/Surelog"
-  url "https://github.com/chipsalliance/Surelog/archive/refs/tags/v1.87.tar.gz"
-  sha256 "5d3895ebaa08890db858988143264e2bc84c1dc6d36344628dc9f4a2aee2027b"
+  url "https://github.com/chipsalliance/Surelog/archive/refs/tags/v2.3.tar.gz"
+  sha256 "3db07c84a93269431fe66a385ead45ba318317046acd0d1bcc2b247934276ea6"
   license "Apache-2.0"
   head "https://github.com/chipsalliance/Surelog.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "547b3f5a886b3dcc10d263a695f2152995c537de2216e8395b4c43e8ad26a35c"
-    sha256 cellar: :any, arm64_sequoia: "de8bb0dc0784c3ef42a0722424bc6adcb82bb05224a2829d8d7191661b1481c1"
-    sha256 cellar: :any, arm64_sonoma:  "6fb741dd920be55b4406225fe0b09be7c5d3ed1b9c0a486ea59d9da5fc7b66ef"
-    sha256 cellar: :any, sonoma:        "f1fd02f85390a41a18e256426a2a413d54835b446120942ec205eb258494714c"
-    sha256 cellar: :any, arm64_linux:   "e1cc82bbb403c7151ae60ccae58bb734938a01c50426756abc23b9b86a9a3b8f"
-    sha256 cellar: :any, x86_64_linux:  "a4a163f552028171132efe8e46165bb09113d615f307d457df4176098b24d5ca"
+    manifest_sha256 "a266bc7f12e16cea291d645967bcd95e2e2daed951a37cd49a51382070ab65d9"
+    sha256 cellar: :any, arm64_golden_gate: "ff9ddd2351e7ece316e1918ba1eafcc8aad704dcb1f6dfd3291a995dd3c6cfb6"
+    sha256 cellar: :any, arm64_tahoe:       "e64319cb867294079570a6c48744be2be3d62d02a04e078fe18d609358bc3bb9"
+    sha256 cellar: :any, arm64_sequoia:     "2a58c79e5ef65f5eb66a79504369e73fbc6c05af85a44eadce0d10c2f2907988"
+    sha256 cellar: :any, arm64_linux:       "130366d22bbb2aa1983c79efdda3d51a03d8584596775e510267b2ca1921fb4d"
+    sha256 cellar: :any, x86_64_linux:      "2a6b650696a212bcecc48633f1bdff8c8ca5d3f4b41b5ade0c72ecc13584579a"
   end
 
   depends_on "antlr" => :build
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
   depends_on "openjdk" => :build
-  depends_on "python@3.14" => :build
   depends_on "pkgconf" => :test
   depends_on "antlr4-cpp-runtime"
   depends_on "capnp"
   depends_on "uhdm"
+
+  uses_from_macos "python" => :build
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -31,17 +32,19 @@ class Surelog < Formula
 
   conflicts_with "open-babel", because: "both install `roundtrip` binaries"
 
+  deny_network_access!
+
   def install
     antlr = Formula["antlr"]
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DANTLR_JAR_LOCATION=#{antlr.opt_prefix}/antlr-#{antlr.version}-complete.jar",
-                    "-DBUILD_SHARED_LIBS=ON",
-                    "-DCMAKE_INSTALL_RPATH=#{rpath}",
-                    "-DPython3_EXECUTABLE=#{python3}",
-                    "-DSURELOG_BUILD_TESTS=OFF",
-                    "-DSURELOG_USE_HOST_ALL=ON",
-                    "-DSURELOG_WITH_ZLIB=ON",
-                    *std_cmake_args
+    args = %W[
+      -DANTLR_JAR_LOCATION=#{antlr.opt_prefix}/antlr-#{antlr.version}-complete.jar
+      -DBUILD_SHARED_LIBS=ON
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DSURELOG_BUILD_TESTS=OFF
+      -DSURELOG_USE_HOST_ALL=ON
+      -DSURELOG_WITH_ZLIB=ON
+    ]
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

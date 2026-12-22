@@ -2,21 +2,28 @@ class Metricbeat < Formula
   desc "Collect metrics from your systems and services"
   homepage "https://www.elastic.co/beats/metricbeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.3",
-      revision: "05460763bc6067b3a4708bc80219092eba134988"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6d30c02174e65c5c1fc1cf8e6190669e031bab9d68b15b644bf079ddf1f1955e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c256664f152a68fef3647caa1d3795d5cb0c6d722bb48a4b61c7fc0c9b6d7154"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "140ee98302f7a233c0fb508e2fe9f180170b09a68f3611cebdf29466dffa0864"
-    sha256 cellar: :any,                 arm64_linux:   "5ed8bf20cc4f88a33f4655e17d2554408f5536c8638b663e5ed8cb2cce5616cf"
-    sha256 cellar: :any,                 x86_64_linux:  "9c479994abeef64d3ee14d7104e58620d3b7d094ffd4ef4eda0eceb23b2a02fa"
+    manifest_sha256 "905c158942ae2310226254f121e5334a939d4d780684041efe1b0dfc3996153d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e769f4fddf1f0d224433311a7c3dad03549f36a8e321ef5b1536c86345dcb83d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "89a0498944aaa7278041b122e5b60b24daa8df242641c3ff10f92ca1decf66dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "76b84933605ba0bf0fb0204bd6d449bcf67db6055b91cafbe43ce8110da963f2"
+    sha256 cellar: :any,                 arm64_linux:       "3c6020edefff9bde1188d7b0d9f74f2f31692c7f8ce7339a0a81af2e5e75a890"
+    sha256 cellar: :any,                 x86_64_linux:      "02058dbc213cce22def3fa2b81829e2a65059224e6fb17a36dd6772825b514c6"
   end
 
   depends_on "go" => :build
   depends_on "mage" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
@@ -70,19 +77,16 @@ class Metricbeat < Formula
     (testpath/"logs").mkpath
     (testpath/"data").mkpath
 
-    pid = spawn bin/"metricbeat", "--path.config", testpath/"config", "--path.data", testpath/"data"
+    with_test_process(bin/"metricbeat", "--path.config", testpath/"config", "--path.data", testpath/"data") do
+      sleep 15
 
-    sleep 15
+      output = JSON.parse((testpath/"data/meta.json").read)
+      assert_includes output, "first_start"
 
-    output = JSON.parse((testpath/"data/meta.json").read)
-    assert_includes output, "first_start"
-
-    (testpath/"data").glob("metricbeat-*.ndjson") do |file|
-      s = JSON.parse(file.read.lines.first.chomp)
-      assert_match "metricbeat", s["@metadata"]["beat"]
+      (testpath/"data").glob("metricbeat-*.ndjson") do |file|
+        s = JSON.parse(file.read.lines.first.chomp)
+        assert_match "metricbeat", s["@metadata"]["beat"]
+      end
     end
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
   end
 end

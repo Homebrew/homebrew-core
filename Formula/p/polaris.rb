@@ -1,21 +1,27 @@
 class Polaris < Formula
   desc "Validation of best practices in your Kubernetes clusters"
   homepage "https://www.fairwinds.com/polaris"
-  url "https://github.com/FairwindsOps/polaris/archive/refs/tags/v10.2.2.tar.gz"
-  sha256 "7a5620c1cf2d0f3800b15390d29cf3dbcfff6bed2ecaeb63baa75f4b4be0153b"
+  url "https://github.com/FairwindsOps/polaris/archive/refs/tags/v10.2.9.tar.gz"
+  sha256 "63568e58cc5aff9dd8fc731f0b1f856454f3be03079dceaafa3a55d617db2f3e"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/polaris.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dc6e6dc38d0d1a7e440bcee3ef651a7632f7cde833b28486543265a2fba16518"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e947cc4f79927b4afe4961634aa340123f3b8bb0c6a31b4ef07a6e75a1a93b1c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "52dcc4f2b89acaf18b766f86ac1a8fe363c065bad09bdcb64c3a8bf3dac808f2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "956e5c31fb7ccc74512e131811642bdc7c8f5b0b9d80d2332eafaf1b98b6b3e9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b540fd93e2ada0d086557cf39fa539ef8602e7208eee9974ca5c6e8233f1c3de"
-    sha256 cellar: :any,                 x86_64_linux:  "f2adde68e36fba5883829401913e7e9210f0093461dca986270bf09a1ca01e1b"
+    manifest_sha256 "6dc493a51462b1183757dc159d3af7713fb63dc0a55a741b1320e76bc7bbbb72"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1b6dab8647cb23fa18c72b8f24154f21eb44cfef737de661e063edc4cb25963"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c5880a14bfa4eabd306daf832e24fabc31666c5b6594784b30d9f12bcf3aaf8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c25c84ff57d714f04a603c10e4c2335149aee1a8de265f86e4e5d33353996595"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b429159b7c2e98db7191c9379acb36580159e4b2f7269328d4fa88205d20518f"
+    sha256 cellar: :any,                 x86_64_linux:      "b60ca407c5e8a9b787ef2df39f9fefd488c3bd9a6182c4d36af9922c2a170e5d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.Version=#{version} -X main.Commit=#{tap.user}"

@@ -7,17 +7,25 @@ class Ali < Formula
   head "https://github.com/nakabonne/ali.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "624cc8b3f6325523929329a805679aa2673e4661be3a1fce71e01e0e44b6b50a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "624cc8b3f6325523929329a805679aa2673e4661be3a1fce71e01e0e44b6b50a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "624cc8b3f6325523929329a805679aa2673e4661be3a1fce71e01e0e44b6b50a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c1da05b48801e6f5c3a531247c8324d4a64511163160cfc13fdf04d1563bff29"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "863149c4dcf2dae9d28782408691036e9ff7751d35a1972269c2e23e699a173a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7432b8c57f6c2b8db945d82dcc6904496eb17424e7de280cd01ef7339d731b72"
+    manifest_sha256 "773db762e19ad7a5e4815d9645b76441413c47d78145050ce675bec16e0df4f6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7223659a6c32314368d88f0801a70bee055eb7ec8450aa5418af0c0c5bbfbac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "624cc8b3f6325523929329a805679aa2673e4661be3a1fce71e01e0e44b6b50a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "624cc8b3f6325523929329a805679aa2673e4661be3a1fce71e01e0e44b6b50a"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "624cc8b3f6325523929329a805679aa2673e4661be3a1fce71e01e0e44b6b50a"
+    sha256 cellar: :any_skip_relocation, sonoma:            "c1da05b48801e6f5c3a531247c8324d4a64511163160cfc13fdf04d1563bff29"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "863149c4dcf2dae9d28782408691036e9ff7751d35a1972269c2e23e699a173a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7432b8c57f6c2b8db945d82dcc6904496eb17424e7de280cd01ef7339d731b72"
   end
 
   depends_on "go" => :build
 
   conflicts_with "nmh", because: "both install `ali` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser)

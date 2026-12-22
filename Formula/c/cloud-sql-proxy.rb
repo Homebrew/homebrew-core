@@ -1,20 +1,27 @@
 class CloudSqlProxy < Formula
   desc "Utility for connecting securely to your Cloud SQL instances"
   homepage "https://github.com/GoogleCloudPlatform/cloud-sql-proxy"
-  url "https://github.com/GoogleCloudPlatform/cloud-sql-proxy/archive/refs/tags/v2.25.4.tar.gz"
-  sha256 "81efc0efbb2604681aafa8af7b697bdae65392eedae1936f6d1065e55dc4e543"
+  url "https://github.com/GoogleCloudPlatform/cloud-sql-proxy/archive/refs/tags/v2.28.3.tar.gz"
+  sha256 "badb2859a320b0da4d700f623260d4685744c4ce6992f8fd6e7ab67933293aba"
   license "Apache-2.0"
   head "https://github.com/GoogleCloudPlatform/cloud-sql-proxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4c2d75774948a72d84836f889e1bbfdab69bf057cd2c8eb57c40fae19fdbc2d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "64e4a2f94991d62b2c2e8e133472b0e9ad0c87117eb5d467a6d73691d9696d5b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c52dc7415e7b9e290c5be2fcd13429a1698220c9f4984030c7e30dae42b1370a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1ac674c19c362238e2a1515b979940f25d319d77304a8b9cf9f34f4ca35971ff"
-    sha256 cellar: :any,                 x86_64_linux:  "dcaf7ee02b4d878b36e16a75fbb6d195c81134a26c31c7e5e53badbb2d520254"
+    manifest_sha256 "b3361f118b8a49c02a68946ba513036bdf47f8df0282bb3933d7782102411f71"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "116607c215c1325cdecf5d6ee0aa5702d70047b22d32100f68bd4fbec83e2011"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "448b5a092b14c61ecdd67c47d2169454e08545c3bac775887435599ac2ef6fbb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c5698be23603a4041799ce29ff8c265398dbbe41a5e0ae4a9ceab4f77a1d9cc3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "37d70377d331e3fc34a6ab904c7756ee3e454e85dabee8632573205f2c6e1950"
+    sha256 cellar: :any,                 x86_64_linux:      "931de17d5851c02bf2d7afd97287763256e6bd77fc3ee384d9505973bce5c811"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

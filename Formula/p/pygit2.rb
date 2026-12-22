@@ -1,51 +1,48 @@
 class Pygit2 < Formula
   desc "Bindings to the libgit2 shared library"
   homepage "https://www.pygit2.org/"
-  url "https://files.pythonhosted.org/packages/f1/54/9273c78efd3d570091af585bdeb68a46089e80602dafe11989cca40c6d0f/pygit2-1.20.0.tar.gz"
-  sha256 "7253735629c22fff412a72c48c204b19c206fda9fcb01e51113d9689194cb1cf"
+  url "https://files.pythonhosted.org/packages/bc/98/7bdc6cb5417cd3a0781140d8284d10ac5d81a74733e0df0e1f4db8866eb1/pygit2-1.21.1.tar.gz"
+  sha256 "b83b81c05b2aa9552ed0a8d5a5d1c23f6e5526c2cae1478846718bd1fa35433a"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
   compatibility_version 1
   head "https://github.com/libgit2/pygit2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "014b443ecfadb43fea1f8be1e2d192d90ff6ac22f254c4fe70f116d48ba11370"
-    sha256 cellar: :any, arm64_sequoia: "5aae17d0cb36ba04cd2fe7ca4284c8ef9555fcc529c0de091fb2c9b9d39101d7"
-    sha256 cellar: :any, arm64_sonoma:  "cbc2582c691dc88e8f25fb42325f0d9eb86ee3166f0dcdfc96eba83941793d41"
-    sha256 cellar: :any, sonoma:        "933d7b2dc5bb69dfb6570bdb5d5eafe18a668eeb646bd27c0eb380ebde0df69a"
-    sha256 cellar: :any, arm64_linux:   "285e4f9e42ad8a76b6d2c88901c4d8b6aaa6b6256ef0f0bfbd69d9c7537f3daf"
-    sha256 cellar: :any, x86_64_linux:  "f01f8e53269c2e436a399e7b9e13d60272ebc5bdd0b86b8a74750992a533a9e5"
+    manifest_sha256 "91b206181e596e58a1d0e4e656db2090b62bdeb0b85134d0b66c26a51cab7bd6"
+    sha256 cellar: :any, arm64_golden_gate: "fb44dde5203955f300c7b8d8d2ba8d2a8150015f67a17be4d0c9ed51eb546718"
+    sha256 cellar: :any, arm64_tahoe:       "6813fe41cf55a1c0e109ef7284cff809f62cecef83ebf6bccf5eba2693f7cffb"
+    sha256 cellar: :any, arm64_sequoia:     "eaaf8b7e4bc0772cd470c2aed73fbed16982b47fd65c0cd77179d7d46389dc31"
+    sha256 cellar: :any, arm64_linux:       "fb66b8358744a9187f6dc2da59828bc03b6d1a378ec6c2f15b1d4df93841ccfc"
+    sha256 cellar: :any, x86_64_linux:      "fd62aabd50a0cf086a1922d3ed0d97f02bf7cedbc3da4e4aad1d07105b3da800"
   end
 
-  depends_on "python@3.13" => [:build, :test]
+  depends_on "python-setuptools" => :build
   depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "cffi"
   depends_on "libgit2"
 
   pypi_packages exclude_packages: %w[cffi pycparser]
 
-  def pythons
-    deps.map(&:to_formula)
-        .select { |f| f.name.start_with?("python@") }
-        .map { |f| f.opt_libexec/"bin/python" }
-  end
+  deny_network_access!
 
   def install
-    pythons.each do |python3|
-      system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+    python3_interpreters.each do |python3|
+      system python3, "-m", "pip", "install", *std_pip_args, "."
     end
   end
 
   test do
     assert_empty resources, "This formula should not have any resources!"
 
-    pythons.each do |python3|
+    python3_interpreters.each do |python3|
       pyversion = Language::Python.major_minor_version(python3).to_s
 
       (testpath/pyversion/"hello.txt").write "Hello, pygit2."
       mkdir pyversion do
         system python3, "-c", <<~PYTHON
           import pygit2
-          repo = pygit2.init_repository('#{testpath/pyversion}', False) # git init
+          repo = pygit2.init_repository('#{testpath}/#{pyversion}', False) # git init
 
           index = repo.index
           index.add('hello.txt')

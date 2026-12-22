@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - master
     paths:
       - .github/workflows/scheduled.yml
   schedule:
@@ -41,7 +40,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           core: true
           cask: false
@@ -102,6 +101,7 @@ jobs:
     needs: create_matrix
     name: "Online check: ${{ matrix.name }}"
     env:
+      HOMEBREW_DEVELOPER: 1
       HOMEBREW_GITHUB_API_TOKEN: "${{ github.token }}"
       GH_TOKEN: "${{ github.token }}"
       FORMULA: ${{ matrix.name }}
@@ -112,7 +112,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           core: true
           cask: false
@@ -125,7 +125,11 @@ jobs:
 
       - name: Install Homebrew subversion if needed for downloading sources
         run: |
-          if comm -23 <(brew deps --include-implicit --direct "$FORMULA" | sort) <(brew deps --direct "$FORMULA" | sort) | grep -Fqx subversion; then
+          if grep -Fqx subversion < <(
+            comm -23 \
+              <(brew deps --include-implicit --direct "$FORMULA" | sort) \
+              <(brew deps --direct "$FORMULA" | sort)
+          ); then
             brew install subversion
           fi
 
@@ -143,7 +147,9 @@ jobs:
       - name: Check formula for missing sources.
         id: fetch
         if: always() && steps.archived.conclusion != 'failure'
-        run: brew fetch --build-from-source "$FORMULA"
+        run: |
+          if [[ "$FORMULA" == portable-* ]]; then export HOMEBREW_NO_INSTALL_FROM_API=1; fi
+          brew fetch --build-from-source "$FORMULA"
 
       - name: Report fetch issues
         if: failure() && steps.fetch.conclusion == 'failure'

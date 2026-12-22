@@ -1,16 +1,17 @@
 class Yamlresume < Formula
   desc "Resumes as code in YAML"
   homepage "https://github.com/yamlresume/yamlresume"
-  url "https://registry.npmjs.org/yamlresume/-/yamlresume-0.16.0.tgz"
-  sha256 "7bf8c9a0beb540e80ba82f7c0208b4f4c542198d3ee03466d7ca1ca4474593de"
+  url "https://registry.npmjs.org/yamlresume/-/yamlresume-0.20.0.tgz"
+  sha256 "d4304eb17e2c409bd01940b975670831dee3690258f0302f15ed84e3889e5a69"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1b6fffb8ab997cbf76c3f04aad92a32fa4a282ab3f106cca23f0cae242d79c4e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c59523c37c93f54158734694161d56c4a0b8289b02458f0e4e63b7d827ecde4d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "de424f91443f8e2abb08531f3478d42f078908a0fbba6dcb3beb76be980a3b62"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e34b02294db4bbeaeb1eb5e0743b0797c2f6430df7c59514265caf22e91ca0fe"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e34b02294db4bbeaeb1eb5e0743b0797c2f6430df7c59514265caf22e91ca0fe"
+    manifest_sha256 "84e0daf25ed674e02584de01f609eb30cd1b9bcf8bfda63cac93183996f62a7e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd0ce9e1a6938c1fa9562f1b3c77b1fb3c75d36294f1455f8304da224f5adba7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fbb45b910fa55721d2bcf1fef7256c0911b6e89ef662faeb2fe3ad87c959f6e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45edada50dd05d443315de8abde04b3dae24728c928a764947e1fa94d9432788"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "01b536d570e54e48ab0692d120a44201a9475c65f2d1dcb5a6d85e98450a0b29"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "01b536d570e54e48ab0692d120a44201a9475c65f2d1dcb5a6d85e98450a0b29"
   end
 
   depends_on "node"
@@ -18,6 +19,8 @@ class Yamlresume < Formula
   on_linux do
     depends_on "fontconfig" # for font-list to run fc-list
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

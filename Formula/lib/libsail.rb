@@ -1,20 +1,21 @@
 class Libsail < Formula
   desc "Missing small and fast image decoding library for humans (not for machines)"
   homepage "https://sail.software"
-  url "https://github.com/HappySeaFox/sail/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "fe2673d76e8088084447f388b94b4639f060afec4fab4e080e493049fbb24bf2"
+  url "https://github.com/HappySeaFox/sail/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "d248055481e51807ff8e692529008042e728a6547e8e061a4247e0e55e8360f4"
   license "MIT"
 
   bottle do
-    sha256 arm64_tahoe:   "20018ea206df90952f10fe6f7c1dfe74d511f72c96f7c121a48cc8f6f09afeda"
-    sha256 arm64_sequoia: "2f0c53bba24210b6538c230cc56cf3d572deaa7f6f1cb9ba56dfef8f9429cf9c"
-    sha256 arm64_sonoma:  "bfcdd061d1396eee46c6af77f01d16ac34df92b300c286cb2940b4b0291b76e6"
-    sha256 arm64_linux:   "cebe786a2b86dc33f1f59c613f5a93704d54c4fab76a1942411440a4a80e96a4"
-    sha256 x86_64_linux:  "31485079381c2cf8f584f5b7bd5c4ab48aeecf20bbafb9e3452df38193074b3d"
+    manifest_sha256 "d1de3eef0b80a275bd57abd53ebf94cd4c8728f22263386a3fec9a671a266514"
+    sha256 arm64_golden_gate: "5d9234aa13a9ae3af643f6cc3e651fe02ec40913f80bf059bb5c0108e58a1ce0"
+    sha256 arm64_tahoe:       "c1811b00c767ac93d55ef94c9aa7d90b596b667a7e71071157a02805220e01ab"
+    sha256 arm64_sequoia:     "7ff5ba41dd881cc9cacff7ea2031241647279369d59d12a9b958d0a3d6e4db0a"
+    sha256 arm64_linux:       "caba9cf7345fa612e8ca64d4aed17af7951f37a7f8e70e0016633ae638849074"
+    sha256 x86_64_linux:      "2266fe20959e65742b99d47f5e711cdccde3ed6330bbf6896016e14dca11a01a"
   end
 
   depends_on "cmake" => :build
-  depends_on "pkgconf" => [:build, :test]
+  depends_on "pkgconf" => :build
   depends_on "ffmpeg" # for `libavutil`
   depends_on "giflib"
   depends_on "imath"
@@ -36,9 +37,12 @@ class Libsail < Formula
     depends_on "xz"
   end
 
+  deny_network_access!
+
   def install
+    codecs_rpath = rpath(source: lib/"sail/codecs")
     args = %W[
-      -DCMAKE_INSTALL_RPATH=#{rpath};#{rpath(source: lib/"sail/codecs")}
+      -DCMAKE_INSTALL_RPATH=#{rpath};#{codecs_rpath}
       -DSAIL_BUILD_EXAMPLES=OFF
     ]
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
@@ -66,9 +70,7 @@ class Libsail < Formula
       }
     C
 
-    flags = shell_output("#{formula_opt_bin("pkgconf")}/pkgconf --cflags --libs sail").strip.split
-
-    system ENV.cc, "test.c", "-o", "test", *flags
+    system ENV.cc, "test.c", "-o", "test", "-I#{include}/sail", "-L#{lib}", "-lsail", "-lsail-common"
     system "./test", test_fixtures("test.jpg")
   end
 end

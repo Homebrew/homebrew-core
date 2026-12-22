@@ -6,6 +6,7 @@ class Tcpkali < Formula
   license "BSD-2-Clause"
 
   bottle do
+    manifest_sha256 "69aa40b66ba9fed3c762bc09ee6b856a9693b1e3c464e0c35aa1a7cd9251080c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "b35b2a69212122e9fe05744632f7e9d4fb424881dc430216559df87f797d4239"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "d3356d233dace7efe54b216d5ba97ed31a4ad7e800bb94ad5bc078dcdda8e7a0"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "e39e3dddac6717a918e86cb86f552ccc71c2a828b361599083a0d36fa3e79780"
@@ -26,12 +27,14 @@ class Tcpkali < Formula
   uses_from_macos "bison" => :build
   uses_from_macos "ncurses"
 
+  allow_network_access! [:build, :test]
+
   def install
     args = []
     if OS.linux?
       inreplace "src/tcpkali_syslimits.c", "<sys/sysctl.h>", "<linux/sysctl.h>"
       # Help old config scripts identify arm64 linux
-      args << "--build=aarch64-unknown-linux-gnu" if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      args << "--build=aarch64-unknown-linux-gnu" if Hardware::CPU.arm64?
     end
 
     system "./configure", *args, *std_configure_args

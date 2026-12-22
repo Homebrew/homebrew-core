@@ -11,18 +11,20 @@ class Prodigal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "53b753a4ebac8132ae38ba5c35f9c5466ea322b76bb87d4b408a11ace114ae9f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "0586dd1f22c8cdb1ed73c2eefc20f80ff3ad711cfb16e2f72ca7f72798161f51"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "7dfefaef30d736f08630c536dc66bfe2608c36793dde08eea5b3d13d3d7ff76f"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "a790b0ef414bf71bd6382b1e7e2acee149988003a3def80085c4ae555e436ed0"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "bcf9c5deb46b542d95f4bcca4f4f947d60fee5138b76eab5018b61eb6f86279d"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "abcf0f632ae6187b7b29e2ebd9680717c3678d3e2694b87840591a0f51d4db09"
-    sha256 cellar: :any_skip_relocation, sonoma:         "4430b671ce9d701a63214ed2f557cdd60ff9cf0809de53f494cc8709705cfd5a"
-    sha256 cellar: :any_skip_relocation, ventura:        "8b27c484b78ade21719983f96701441033f3c8bc409f12db3678a4da740b108e"
-    sha256 cellar: :any_skip_relocation, monterey:       "19a6b172b25f41612c11427cb12b19cca27580935c756ac5337c9bce27e3b4a5"
-    sha256 cellar: :any_skip_relocation, big_sur:        "5f61811f05bc3e784428dd1ece760e6375f2624b103393e1809ece54659d440c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "82c184c80fe91b972ed50eccdbc1c80e99438d577f9a8decbe2083ae15a09b5f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "9974eaeb5029133abe08d54412f419ea1159eda1dba47a6c89ee661e865285b2"
+    manifest_sha256 "c023854c49b3be072aad60676e3feb5257d63c0afacbe0344b6cc8901b7638e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3a5b2e66e2033bc2d82f19257122ce3bbc79f26787ebd6296b62773aa3916fca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53b753a4ebac8132ae38ba5c35f9c5466ea322b76bb87d4b408a11ace114ae9f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0586dd1f22c8cdb1ed73c2eefc20f80ff3ad711cfb16e2f72ca7f72798161f51"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7dfefaef30d736f08630c536dc66bfe2608c36793dde08eea5b3d13d3d7ff76f"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "a790b0ef414bf71bd6382b1e7e2acee149988003a3def80085c4ae555e436ed0"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "bcf9c5deb46b542d95f4bcca4f4f947d60fee5138b76eab5018b61eb6f86279d"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "abcf0f632ae6187b7b29e2ebd9680717c3678d3e2694b87840591a0f51d4db09"
+    sha256 cellar: :any_skip_relocation, sonoma:            "4430b671ce9d701a63214ed2f557cdd60ff9cf0809de53f494cc8709705cfd5a"
+    sha256 cellar: :any_skip_relocation, ventura:           "8b27c484b78ade21719983f96701441033f3c8bc409f12db3678a4da740b108e"
+    sha256 cellar: :any_skip_relocation, monterey:          "19a6b172b25f41612c11427cb12b19cca27580935c756ac5337c9bce27e3b4a5"
+    sha256 cellar: :any_skip_relocation, big_sur:           "5f61811f05bc3e784428dd1ece760e6375f2624b103393e1809ece54659d440c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "82c184c80fe91b972ed50eccdbc1c80e99438d577f9a8decbe2083ae15a09b5f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9974eaeb5029133abe08d54412f419ea1159eda1dba47a6c89ee661e865285b2"
   end
 
   # Prodigal will have incorrect output if compiled with certain compilers.
@@ -40,6 +42,8 @@ class Prodigal < Formula
 
   # Avoid undefined behavior accessing array at index -1
   patch :DATA
+
+  deny_network_access!
 
   def install
     system "make", "install", "INSTALLDIR=#{bin}"

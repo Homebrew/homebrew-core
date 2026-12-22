@@ -1,33 +1,29 @@
 class Libcue < Formula
   desc "Cue sheet parser library for C"
   homepage "https://github.com/lipnitsk/libcue"
-  url "https://github.com/lipnitsk/libcue/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "cc1b3a65c60bd88b77a1ddd1574042d83cf7cc32b85fe9481c99613359eb7cfe"
+  url "https://github.com/lipnitsk/libcue/archive/refs/tags/v2.4.4.tar.gz"
+  sha256 "d972a35ef525c2d8aacc6d8dd47ac9379d9abf8166cdae93b2e385f287476918"
   license "GPL-2.0-only"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "f874bb169fb510eac8614949b467eec60f3eb77a9f82e9d80b2356298265fc26"
-    sha256 cellar: :any,                 arm64_sequoia:  "a981b4ff3dfc99ea87cd08ec0caef79fc30b4bed4255841555fcbc3a02454b86"
-    sha256 cellar: :any,                 arm64_sonoma:   "82934a84b7755323aef43356f8239523839e05e42005233046994d33376ef104"
-    sha256 cellar: :any,                 arm64_ventura:  "a5037a18c0f6d957a866a5e897ed52b07121f5484a0dad00725566d17dc7ff8c"
-    sha256 cellar: :any,                 arm64_monterey: "668a55590220069e7b7711d37ff033aa36102a27cacd715bfabd0699bd3c2a22"
-    sha256 cellar: :any,                 sonoma:         "0f391c7328b30c5e10263e59f1f313f9d5898a47fec936530b233734bdda5e24"
-    sha256 cellar: :any,                 ventura:        "924e97f8e5171a7bfa973ad1032983ed58f99c610c691a4bfddbaaeab8b2b358"
-    sha256 cellar: :any,                 monterey:       "799c04b2053d44ef0be1bea0b458612e8bde94f2dd6bd1165acb558b09a46267"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "3474394b89c9462d00db5ce4d0c0bf90de7fe657256288a4600cf90f21c78b2e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "981c06a396357ab4014a50e803216c936cd5d6f3da3befa199a5e6926ad3b42a"
+    manifest_sha256 "e4eada7ccaa7058e4c5c5c6c2e55be0543aeec5a3d38c8eb1a946225d9be4d4b"
+    sha256 cellar: :any, arm64_golden_gate: "34a0260e2abd44f4bbc2363a56f0a1788600fccd5b323019063a5df2140adee9"
+    sha256 cellar: :any, arm64_tahoe:       "2387f929652ddb9563d9b50b6f64d63edbc2557fa361dab357d2872ca89cb9c0"
+    sha256 cellar: :any, arm64_sequoia:     "9b1e9717ce696c4371e3990d44cba85d39b247bf2d4899283fe6f8a0c12aa6aa"
+    sha256 cellar: :any, arm64_linux:       "843d287df589b434a40d196972be6225b1a7ea74785077b321ed512674f6b7d4"
+    sha256 cellar: :any, x86_64_linux:      "edaf4b16bc74651435c139bff9b3afdf64013e591091ccfa19fbb8882e31b808"
   end
 
+  depends_on "bison" => :build # Needs bison 2.4+
   depends_on "cmake" => :build
 
-  uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
 
+  deny_network_access!
+
   def install
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DBUILD_SHARED_LIBS=ON",
-                    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
-                    *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 

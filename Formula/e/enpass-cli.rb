@@ -1,21 +1,27 @@
 class EnpassCli < Formula
   desc "Enpass command-line client"
   homepage "https://github.com/hazcod/enpass-cli"
-  url "https://github.com/hazcod/enpass-cli/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "c53922b4a4d6df280a13605b720a52ee6a465aa831f5c666564e1912b1690c7d"
+  url "https://github.com/hazcod/enpass-cli/archive/refs/tags/v1.14.1.tar.gz"
+  sha256 "674d0ec15481703962eff2aa69e243ae2cd003048f862344bf925c28d7ed8f3f"
   license "MIT"
   head "https://github.com/hazcod/enpass-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ef015dbaf66347da6767f11bfdb24128482cc87b2313c5267653ad73ffd6da9e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8800fa45a4b6989337e52b0b57f3c6f75664aaa01840f2f379d5b2a314d8d605"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "4768816d11644ab5c6a6cd64e8d97bbcfd0409a7caf06ebc213cd08c408b7835"
-    sha256 cellar: :any_skip_relocation, sonoma:        "3943f4dc781997b07c503ee3833dce713003c1a6c12a3659e23f9bf11fed499b"
-    sha256 cellar: :any,                 arm64_linux:   "f0aff1f75c1f1a2f573265f1df322359ee7882f5ee8748ba65074f3b73b571ea"
-    sha256 cellar: :any,                 x86_64_linux:  "a4e8bba6aca520bdee33d65f17d40a09715ceaff1c28998f21df4e263d613c81"
+    manifest_sha256 "ae2f7c92ffcbefbed21a47dcf1babc2d8a37582a8dce874da71622702ac945e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a375d30cafba65e9b79703aa433917a784b0ac61366516c1ce0babfaf81c3914"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02d53ac1384605a8a36ab338f0af5ce36f43f4fcae82e99f27da398ea71ebecb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e18c6896fda816a53d59f48739a134d37931cc1bcf58447ae720f30e57a025c"
+    sha256 cellar: :any,                 arm64_linux:       "19224a412234e9d7fe0c51bb167d44997def39d0bd6b442ce9c687548e78ed91"
+    sha256 cellar: :any,                 x86_64_linux:      "cd21525870632503bcbc274b4c3b33da20eb4c107bd2c624121361ce2fd7be64"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1"

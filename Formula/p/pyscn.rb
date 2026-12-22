@@ -1,20 +1,27 @@
 class Pyscn < Formula
   desc "Intelligent Python Code Quality Analyzer"
   homepage "https://ludo-technologies.github.io/pyscn/"
-  url "https://github.com/ludo-technologies/pyscn/archive/refs/tags/v1.30.1.tar.gz"
-  sha256 "5dfbac870b92817022d746fd9f200b48c066f3420899691b8b9fb90060e80838"
+  url "https://github.com/ludo-technologies/pyscn/archive/refs/tags/v1.34.0.tar.gz"
+  sha256 "114ff77ba9d628adc1fc2dd7b8d3521b2363d0c9cf8a405a6519a87193160e4b"
   license "MIT"
   head "https://github.com/ludo-technologies/pyscn.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b3ad812678f8216bbbe995cc682140b825c095b7e6159ef4a0aa95faa11a8fe8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4ff7ce9f15e05513bf85812be1fd315caa898bb3e3c1b03164243b478cfaa46b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b8abe8dce3f898bad2ac8eeb2da146fb22ce6ad6a4b534535d27cb58270ad0eb"
-    sha256 cellar: :any,                 arm64_linux:   "6a430a3c81ee0d4f0b211b06f6fd5ddcbb91bf685ef5adfb0950478f20212e3b"
-    sha256 cellar: :any,                 x86_64_linux:  "fb2bfac5f6c892cf6ba9071fd92f1424779e30ffcf94c43d317cef521137bad2"
+    manifest_sha256 "60bb380156a9907f81c35aa5d4713e385629772dc57056a77af13ad2fffdfd29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ca6da4e89f96c8678648d8abbabae060dfb30dd730cbd23353009fe20ae9cd7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "28ede7f3855b4185e7363f52774e8f66b54e6a9678fd0058fc865cc495e98341"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08bb82324bffcd171be5d7a36a6fbed5cde1b6fa6f82e8e3e658acb1e7a4c8e6"
+    sha256 cellar: :any,                 arm64_linux:       "52e3497382c4689b685b44912da26b043f5746d351c785116284bd327f234bc7"
+    sha256 cellar: :any,                 x86_64_linux:      "78031f5fff98aa71bece62979e58219211cf836b5e71bec78db05da44aa5a501"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1"
@@ -40,6 +47,6 @@ class Pyscn < Formula
     PY
 
     output = shell_output("#{bin}/pyscn analyze #{testpath}/test.py 2>&1")
-    assert_match "Health Score: 97/100 (Grade: A)", output
+    assert_match "Health Score: 100/100 (Grade: A)", output
   end
 end

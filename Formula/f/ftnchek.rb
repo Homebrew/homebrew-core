@@ -11,16 +11,18 @@ class Ftnchek < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "51bc89f67465eed6818e10244d47118c0710024a7d27223df320dce824035774"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "b24d6d02b408a6348e92e426db421e6026f8fe8d7a0b6bc3b7ed11928ed3b1bd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "d616372988e0f0ffee9a0c7353615c8a2da497963a9e5705624699c06ea53600"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "4eeca07e31edb1263e84863a38235058aecf081441f3cdae761cf556a634551f"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "d03c3735c56846ed42d9011ca800162519134c8965724ebc1e7862412bb3a17e"
-    sha256 cellar: :any_skip_relocation, sonoma:         "f8079667f5a436173c2d7c7bb80551edad62853f0a2ee50d09cb6c3144072ade"
-    sha256 cellar: :any_skip_relocation, ventura:        "87decd2c40db4d011c535284a764010635d20a9d788f11864539e2de3d4a39f4"
-    sha256 cellar: :any_skip_relocation, monterey:       "7441b8a93f776b65a216b1f897527d002c070cddbdda7b28cdd3fe57c931cd76"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "cef69e1ad1770f524bc1b9ad957c69c5c2384a488f5d12f239b604ab50bb4cbf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "b2183ef638b6941d2ae9916e3f7047f5a3599d4c54df8576e722874b7b8240fc"
+    manifest_sha256 "468cf8d23699688700961810518c0281d7e61ce9aa6b9f6f5f8ed0ff133d8094"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a9d6593fa1558380ca96eb929c3fde75e546529e5c697e0430d1095644e99ce1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51bc89f67465eed6818e10244d47118c0710024a7d27223df320dce824035774"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b24d6d02b408a6348e92e426db421e6026f8fe8d7a0b6bc3b7ed11928ed3b1bd"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d616372988e0f0ffee9a0c7353615c8a2da497963a9e5705624699c06ea53600"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "4eeca07e31edb1263e84863a38235058aecf081441f3cdae761cf556a634551f"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "d03c3735c56846ed42d9011ca800162519134c8965724ebc1e7862412bb3a17e"
+    sha256 cellar: :any_skip_relocation, sonoma:            "f8079667f5a436173c2d7c7bb80551edad62853f0a2ee50d09cb6c3144072ade"
+    sha256 cellar: :any_skip_relocation, ventura:           "87decd2c40db4d011c535284a764010635d20a9d788f11864539e2de3d4a39f4"
+    sha256 cellar: :any_skip_relocation, monterey:          "7441b8a93f776b65a216b1f897527d002c070cddbdda7b28cdd3fe57c931cd76"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cef69e1ad1770f524bc1b9ad957c69c5c2384a488f5d12f239b604ab50bb4cbf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b2183ef638b6941d2ae9916e3f7047f5a3599d4c54df8576e722874b7b8240fc"
   end
 
   depends_on "autoconf" => :build
@@ -30,6 +32,8 @@ class Ftnchek < Formula
   on_system :linux, macos: :ventura_or_newer do
     depends_on "groff" => :build
   end
+
+  deny_network_access!
 
   def install
     # Fix outdated host platform detection (use x86_64 and aarch64 instead

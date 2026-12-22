@@ -1,10 +1,9 @@
 class QtPerconaServer < Formula
   desc "Qt SQL Database Driver"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  sha256 "5b2e00eccaf5a4d8c14134ffa0ea8dfd0a35ae1ffc7f8d87fa4305a1ed23cf22"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  sha256 "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only", "LGPL-3.0-only"]
 
   livecheck do
@@ -12,11 +11,12 @@ class QtPerconaServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "f929cb6a71b55b4ef4c6f0d68cc72dbb518389c7645bbd2aa91c3e3c59ce6745"
-    sha256 cellar: :any, arm64_sequoia: "2c5adcaef8e55a4d411bbda794b948d95e83d4789630f86be77267eee7b1cc05"
-    sha256 cellar: :any, arm64_sonoma:  "7f1bc24101dc15ff482732c1b6d9b9fc40d61706b0837070960f4a5170f86eed"
-    sha256 cellar: :any, arm64_linux:   "dfbf66d3bd7143899119133942018bad6232242dc74c6274bae2c3aa8ec0c4f1"
-    sha256 cellar: :any, x86_64_linux:  "a1a8d81354613707b32a5e7595ebe5304883af2fb666c2e9622e8f49cf3db591"
+    manifest_sha256 "f40912034ed1043e165b378975e2f9d6c54ac2b79b11357c67dbaf581487b41b"
+    sha256 cellar: :any, arm64_golden_gate: "63c9ee2a87871ba0347447d7609690b343bfed3ab294ab0fae71e0007b6e8d70"
+    sha256 cellar: :any, arm64_tahoe:       "bcd8be9db3aa38206958a028af6066f39b90988dd6e41f457c70cac06896a5dc"
+    sha256 cellar: :any, arm64_sequoia:     "17ff4cecb308d4fb229b73552013ee310b2405b0be3836ad5b091b0c1a17bed4"
+    sha256 cellar: :any, arm64_linux:       "36a5ec85d03573734b0549904795e1d002b78d7eb2816a7e5243f6287c256997"
+    sha256 cellar: :any, x86_64_linux:      "6e97095f32dd8be40a27a75ced966c20897cd10d73834d4b32b4486577bc4d16"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -27,6 +27,8 @@ class QtPerconaServer < Formula
 
   conflicts_with "qt-mysql", "qt-mariadb", because: "both install the same binaries"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DCMAKE_STAGING_PREFIX=#{prefix}
@@ -36,10 +38,11 @@ class QtPerconaServer < Formula
       -DFEATURE_sql_odbc=OFF
       -DFEATURE_sql_psql=OFF
       -DFEATURE_sql_sqlite=OFF
-      -DMySQL_LIBRARY=#{formula_opt_lib("percona-server")/shared_library("libperconaserverclient")}
+      -DMySQL_LIBRARY=#{formula_opt_lib("percona-server")}/#{shared_library("libperconaserverclient")}
       -DQT_GENERATE_SBOM=OFF
     ]
     args << "-DQT_NO_APPLE_SDK_AND_XCODE_CHECK=ON" if OS.mac?
+    args << "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" if OS.linux?
 
     system "cmake", "-S", "src/plugins/sqldrivers", "-B", "build", "-G", "Ninja", *args, *std_cmake_args
     system "cmake", "--build", "build"

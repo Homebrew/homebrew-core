@@ -1,19 +1,18 @@
 class Nixfmt < Formula
   desc "Command-line tool to format Nix language code"
   homepage "https://github.com/NixOS/nixfmt"
-  url "https://github.com/NixOS/nixfmt/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "adc9a3174fe18333b6de5829f4b663a2736d6d78450e1f19270fc994b38a49aa"
+  url "https://github.com/NixOS/nixfmt/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "614827e269ece8055904241675f691b47f5c6468604264412c4fec2ca92d3474"
   license "MPL-2.0"
   head "https://github.com/NixOS/nixfmt.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "4bc09a889be21bf50d21f90c065343ce9abff3a16dc8bc557081d8c4dbe2a602"
-    sha256 cellar: :any, arm64_sequoia: "2f1714d3e95253b5db0e7e1e5e94726bfc31c91a503bc6261a116a89718b4cbd"
-    sha256 cellar: :any, arm64_sonoma:  "af3e982c8b8ebc1b5474ca52df344372890769e7224905b1610ae4b54a0a25dd"
-    sha256 cellar: :any, sonoma:        "d01d0fc1833770942c10b5172ce7a2d1b2f66bebce73894dd39a87959435bebd"
-    sha256 cellar: :any, arm64_linux:   "d312a7c5343d059110ad5c2cd53665ca6251a193bbefb638acb6b39fd9f28b88"
-    sha256 cellar: :any, x86_64_linux:  "bbab822b83c7aa333ad74c8b9965dfeb8f1eda3fd7fa30415ba097a435e849aa"
+    manifest_sha256 "d1f66ff51e3d59b9242689f56c5d9af70fba5fd8316c3216f33d4567595f803b"
+    sha256 cellar: :any, arm64_golden_gate: "460e32c76bd3980229c081e9ab5978a62665a75e47169003673be1a0b3833c38"
+    sha256 cellar: :any, arm64_tahoe:       "f2bc27a6028ced72ce3c017931fa619175eccfce5c34e2d35b71e030e3e35140"
+    sha256 cellar: :any, arm64_sequoia:     "46e7efed8d5f8ede09cf847f026dc7608ffbdea6b58c5b9e07b68b3fbe31813f"
+    sha256 cellar: :any, arm64_linux:       "8013f77d820a6647214be0042789f615cbf822128961e6b58c32a2284ccec23d"
+    sha256 cellar: :any, x86_64_linux:      "9163b4c9f0283e565d60593ff3b16ce798c411761ef83e717c58d2316a462929"
   end
 
   depends_on "cabal-install" => :build
@@ -23,8 +22,14 @@ class Nixfmt < Formula
 
   uses_from_macos "libffi"
 
-  def install
+  deny_network_access!
+
+  def fetch
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *std_cabal_v2_args
   end
 

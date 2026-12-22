@@ -7,6 +7,7 @@ class Atop < Formula
   head "https://github.com/Atoptool/atop.git", branch: "master"
 
   bottle do
+    manifest_sha256 "d731c779cef6e039598763a966cbd0670536aa8b961e2cfc289d3c1f7d6af07e"
     sha256 cellar: :any, arm64_linux:  "79f0e3d6905ef3ad32afd3884550bc1abc65722b4a49dcc1672f5545fe46596b"
     sha256 cellar: :any, x86_64_linux: "362c4b0dd3c636214e20c1b0b74bde7449d4d9a6b4648251b07e7ca1209cbc86"
   end
@@ -17,20 +18,16 @@ class Atop < Formula
   depends_on "ncurses"
   depends_on "zlib-ng-compat"
 
+  deny_network_access!
+
   def install
-    inreplace "version.h", /"$/, "-#{Utils.git_short_head}\"", global: false if build.head?
-    # As this project does not use configure, we have to configure manually:
-    ENV["BINPATH"] = bin.to_s
-    ENV["SBINPATH"] = bin.to_s
-    ENV["MAN1PATH"] = man1.to_s
-    ENV["MAN5PATH"] = man5.to_s
-    ENV["MAN8PATH"] = man8.to_s
-    ENV["DEFPATH"] = "prev"
-    ENV["LOGPATH"] = "prev"
-    # It would try to install some files suid, which is not good for users:
-    inreplace "Makefile", "chmod", "true"
-    # RPM and Debian packages do not use the Makefile for users, but it ensures we forget nothing:
-    system "make", "-e", "genericinstall"
+    system "make", "genericinstall", "BINPATH=#{bin}",
+                                     "SBINPATH=#{bin}",
+                                     "MAN1PATH=#{man1}",
+                                     "MAN5PATH=#{man5}",
+                                     "MAN8PATH=#{man8}",
+                                     "DEFPATH=prev",
+                                     "LOGPATH=prev"
   end
 
   test do

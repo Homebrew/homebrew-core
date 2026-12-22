@@ -2,24 +2,32 @@ class Odin < Formula
   desc "Programming language with focus on simplicity, performance and modern systems"
   homepage "https://odin-lang.org/"
   url "https://github.com/odin-lang/Odin.git",
-      tag:      "dev-2026-09",
-      revision: "a2fb372b76e81ef31fbbc8a2cf2b4fdf5ac6c924"
-  version "2026-09"
+      tag:      "dev-2026-12",
+      revision: "709b1cf510c95f4890976aae2f57e06e2efde230"
+  version "2026-12"
   license "Zlib"
+  compatibility_version 1
   head "https://github.com/odin-lang/Odin.git", branch: "master"
 
   bottle do
-    sha256               arm64_tahoe:   "27516d28b8c00915019e107500a86066387dc1f1b1b5a54244b0e05692c313f7"
-    sha256               arm64_sequoia: "446689cc6f3f288367fe9088f5c5eb987b8a6ed0f89170965b72543c894380f2"
-    sha256               arm64_sonoma:  "85d7e50a0b30758ba6de1307228c21e6290c524fce46f43da1bd1ce97ae86db1"
-    sha256 cellar: :any, arm64_linux:   "8f0d7dac4c01b1ecd8ee4847379ce66007862f6c42a943a9efc214498b54e967"
-    sha256 cellar: :any, x86_64_linux:  "0b4e9a3133626cc01c6aa153afd22d5671e9b4f627979287d4b863f31bd03c99"
+    manifest_sha256 "1994615253b717ba1ddfd51979484e62860c0201ea79bed5d232facf6aea4817"
+    sha256               arm64_golden_gate: "d6e09efd72fec2dd26f6dbb2626a2f7e6d1fd974c9d5aa948d87a51496ba9317"
+    sha256               arm64_tahoe:       "eab16ec0b3e453648f84fd34299696995b238274275a16d82dab350f67b1ec62"
+    sha256               arm64_sequoia:     "990a1d0353bba4d46dc0b52166564bc51e45df18ae6ba18dcc9d21c3a739309e"
+    sha256 cellar: :any, arm64_linux:       "cb096e246dd1cd8815f27885bdd2e9aeba6cb888ed679ca7af0f7414323a265c"
+    sha256 cellar: :any, x86_64_linux:      "aff9f5b117fdcd9c5032af43a048f391717ed9b89a6587fbf9a1d2d853b45789"
   end
 
   depends_on "glfw" => :no_linkage
   depends_on "lld@22"
-  depends_on "llvm@22"
+  depends_on "llvm@22" # TODO: LLVM 23 - https://github.com/odin-lang/Odin/pull/7491
   depends_on "raylib"
+
+  on_linux do
+    # Upstream stopped shipping prebuilt Linux raygui libs and links `system:raygui` instead,
+    # so link the libraygui compiled from the header-only `raygui` resource below, as on macOS.
+    patch :DATA
+  end
 
   fails_with :gcc do
     cause "requires Clang"
@@ -30,8 +38,10 @@ class Odin < Formula
     sha256 "0f194c4a5e837c0930aca0b6315db45d00f76fa0052d841eea94598d390c39d6"
   end
 
+  deny_network_access!
+
   def install
-    llvm = deps.map(&:to_formula).find { |f| f.name.match?(/^llvm(@\d+(\.\d+)*)?$/) }
+    llvm = dep("llvm")
     ENV["LLVM_CONFIG"] = (llvm.opt_bin/"llvm-config").to_s
     ENV.append "LDFLAGS", "-Wl,-rpath,#{llvm.opt_lib}" if OS.linux?
 
@@ -70,11 +80,14 @@ class Odin < Formula
     end
 
     ln_s raylib.lib/"libraylib.a", vendor/raylib_dir/"libraylib.a"
-    ln_s raylib.lib/shared_library("libraylib", "6.0.0"),
-         vendor/raylib_dir/shared_library("libraylib", "600")
+    ln_s raylib.lib/shared_library("libraylib"), vendor/raylib_dir/shared_library("libraylib", "620")
 
     raygui_dir = vendor/(OS.mac? ? "macos" : "linux")
-    raygui_name = (OS.mac? && Hardware::CPU.arm?) ? "libraygui-arm64" : "libraygui"
+    raygui_name = if OS.mac? && Hardware::CPU.arm?
+      "libraygui-arm64"
+    else
+      "libraygui"
+    end
 
     resource("raygui").stage do
       cp "src/raygui.h", "src/raygui.c"
@@ -184,3 +197,19 @@ class Odin < Formula
     system bin/"odin", "run", "glfw.odin", "-file", "-define:GLFW_SHARED=false"
   end
 end
+
+__END__
+--- a/vendor/raylib/raygui.odin
++++ b/vendor/raylib/raygui.odin
+@@ -10,8 +10,9 @@
+ 		"windows/rayguidll.lib" when RAYGUI_SHARED else "windows/raygui.lib",
+ 	}
+ } else when ODIN_OS == .Linux  {
+-	// No raygui libs are shipped for Linux: they depend on the glibc of the machine that builds them.
+-	foreign import lib "system:raygui"
++	foreign import lib {
++		"linux/libraygui.so" when RAYGUI_SHARED else "linux/libraygui.a",
++	}
+ } else when ODIN_OS == .Darwin {
+ 	when ODIN_ARCH == .arm64 {
+ 		foreign import lib {

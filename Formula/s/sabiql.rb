@@ -1,20 +1,20 @@
 class Sabiql < Formula
   desc "Fast, safe-by-design, driverless, Vim-first DB TUI with ER diagrams"
   homepage "https://github.com/riii111/sabiql"
-  url "https://github.com/riii111/sabiql/archive/refs/tags/v3.0.1.tar.gz"
-  sha256 "745738d629b618f7f02190c176a89cebec29bfd3dd3877ebc12cda5223e8672d"
+  url "https://github.com/riii111/sabiql/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "5082190589f30d834c3afb858f7ae9a17d38c86a2280d55b0899fa5b2203fbe3"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "81e0796b675dcd06e3468a587b2daf2ac1f33d000da3eb687be6cc16199e5d68"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9be62b9b06b79cbd510197964bac174c6398c96a4f14c443669a6a1064f0fd82"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bb8b969ae276640a7fd4162d69889097a5f3c9e8ee179deeeae74104da7675bd"
-    sha256 cellar: :any,                 arm64_linux:   "ce6016a6e24f92c123b29b080ca1cfbc3a2a7f9a7c57cb4ee5517c7e8add2ec5"
-    sha256 cellar: :any,                 x86_64_linux:  "626f8e2ee7106c3e47ccedd1af8bf062a8356654e8b511416278989d73cabd28"
+    manifest_sha256 "c26b416b57b55ac5651689db8ea96be8963cfaa6c1e756be27053609dcd56807"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9baa8e960f6bd46d4bc9f7e743f77d5a4cffba4512f8905e392ab42ae0185f74"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "392b4f5ae6fb230a46fe1231458f5e5d98d5185972630179d90ef6b7430bca69"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "af076e5e368424fb86361642e123fb027dd2df1d2f399aa96cfbaa60819f69d8"
+    sha256 cellar: :any,                 arm64_linux:       "37063e33290f9c5daaa027a1368d47b0afac343f7c8ad98ec4bc663e93544254"
+    sha256 cellar: :any,                 x86_64_linux:      "955016edab0220b09da7d7b43a6bde3ecc36dd5ea924eee726e6bdd1d84b833f"
   end
 
   depends_on "rust" => :build
-  depends_on "graphviz"
 
   uses_from_macos "sqlite"
 
@@ -31,6 +31,7 @@ class Sabiql < Formula
   def caveats
     <<~EOS
       PostgreSQL and MySQL support require psql or mysql in PATH.
+      ER diagram export requires Graphviz in PATH.
     EOS
   end
 

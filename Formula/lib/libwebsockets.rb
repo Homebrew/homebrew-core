@@ -1,10 +1,10 @@
 class Libwebsockets < Formula
   desc "C websockets server library"
   homepage "https://github.com/warmcat/libwebsockets"
-  url "https://github.com/warmcat/libwebsockets/archive/refs/tags/v5.0.0.tar.gz"
-  sha256 "f853c6582101cfcee3a5a9e28ae92ab19d9735c5f31f0bb2e9794b5106123962"
+  url "https://github.com/warmcat/libwebsockets/archive/refs/tags/v5.1.0.tar.gz"
+  sha256 "9acbba00aaa9e6178ae09c6f920d95449b527c1417e81d2cdd4103bc6d64d13f"
   license "MIT"
-  compatibility_version 6
+  compatibility_version 7
   head "https://github.com/warmcat/libwebsockets.git", branch: "main"
 
   livecheck do
@@ -13,21 +13,24 @@ class Libwebsockets < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "40b60bda9bcf364bf97f2be5cc4aebb33ef6875b8d066901c1922edab2b2f9ad"
-    sha256 arm64_sequoia: "0dfd541e9c92c8fc34d553e716d9323172b38d7ef84013aec7e080d6d5f2c07e"
-    sha256 arm64_sonoma:  "0eb5268dabac072732b82fa7337c2a3cd16ee040e1bc6bc1bdaa896441518a00"
-    sha256 sonoma:        "fa294c0cfaee7c634c72f2b9102cd15b54ee2b6de19e7982fc8e617555c31e14"
-    sha256 arm64_linux:   "924c9a44f52a6ad16b40f376922687308c90cad4302d26e1a3ba2080736b9707"
-    sha256 x86_64_linux:  "bb3c0a4b41d41a3b89c7ca9f6b77377a810d6910e48df5a13f4d3b079353443e"
+    manifest_sha256 "8a3169165b88e01d52a13d925c6f9fe0eb2080bbc9aeaf2f6d38fddd48170bc5"
+    sha256 arm64_golden_gate: "e74adf9d584a856321f9f296b4247274592c23c954a3168998c8f8bfc1932df1"
+    sha256 arm64_tahoe:       "df4de90c24f08b522aebdd1b3925f15815b15dfa62150612244a1e48d4254cb4"
+    sha256 arm64_sequoia:     "7d7fc8c203694dc167b40a796165369591e3efd20b0384f071d3210a6eb53221"
+    sha256 arm64_linux:       "c4fad3ec1de3566338bf010684fad27cdb9554b2e9c5db82fe1dcaa8aa3afdc6"
+    sha256 x86_64_linux:      "8628fddb347df584b5a31baa7c0395a2d7377fbdeb32a81dc923c642dbb8dfa5"
   end
 
   depends_on "cmake" => :build
   depends_on "libevent"
   depends_on "libuv"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     # HTTP/3 forces the GnuTLS backend from 5.0.0 onwards, which ttyd cannot build against.
+    openssl_prefix = dep("openssl").opt_prefix
     system "cmake", "-S", ".", "-B", "build",
                     "-DLWS_IPV6=ON",
                     "-DLWS_WITH_HTTP2=ON",
@@ -36,6 +39,7 @@ class Libwebsockets < Formula
                     "-DLWS_WITH_LIBUV=ON",
                     "-DLWS_WITHOUT_TESTAPPS=ON",
                     "-DLWS_UNIX_SOCK=ON",
+                    "-DOPENSSL_ROOT_DIR=#{openssl_prefix}",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
@@ -56,7 +60,8 @@ class Libwebsockets < Formula
         return 0;
       }
     C
-    system ENV.cc, "test.c", "-I#{formula_opt_prefix("openssl@3")}/include",
+    openssl_prefix = dep("openssl").opt_prefix
+    system ENV.cc, "test.c", "-I#{openssl_prefix}/include",
                    "-L#{lib}", "-lwebsockets", "-o", "test"
     system "./test"
   end

@@ -12,12 +12,14 @@ class Sc68 < Formula
 
   bottle do
     rebuild 1
-    sha256 arm64_tahoe:   "53d85d767390195f2981d328f9454b5df20000eedb86dba469cb3c2283f44362"
-    sha256 arm64_sequoia: "4b0cd49f4b77db5e2de07e8aff83a53f15f14f4e7a28586586211f2e6684fbf8"
-    sha256 arm64_sonoma:  "2a2374981d613d8e2bb05b955db6910030262245d1b869ba473752cdb4eb78b2"
-    sha256 sonoma:        "ac28932ddb06977f5433011fc5ccb445f8e224e04450937c526d87602fd75e3e"
-    sha256 arm64_linux:   "e84036f32f6d2611c303b5a94a6dfded890325f32be9136a29a1cb6f07bc7bf2"
-    sha256 x86_64_linux:  "a0a017e21ee44eb366f596f25060e63bff20d4b591845b6e933dddf6eda65c8c"
+    manifest_sha256 "caa51a5fd7d5034c93c44eaf139dec17925ea603025468aa867512f27939eb9e"
+    sha256 arm64_golden_gate: "6f9e93e22d5100786d11f44c87eb3539802c925fea6fd8eabc18ad91f16db720"
+    sha256 arm64_tahoe:       "53d85d767390195f2981d328f9454b5df20000eedb86dba469cb3c2283f44362"
+    sha256 arm64_sequoia:     "4b0cd49f4b77db5e2de07e8aff83a53f15f14f4e7a28586586211f2e6684fbf8"
+    sha256 arm64_sonoma:      "2a2374981d613d8e2bb05b955db6910030262245d1b869ba473752cdb4eb78b2"
+    sha256 sonoma:            "ac28932ddb06977f5433011fc5ccb445f8e224e04450937c526d87602fd75e3e"
+    sha256 arm64_linux:       "e84036f32f6d2611c303b5a94a6dfded890325f32be9136a29a1cb6f07bc7bf2"
+    sha256 x86_64_linux:      "a0a017e21ee44eb366f596f25060e63bff20d4b591845b6e933dddf6eda65c8c"
   end
 
   head do
@@ -34,6 +36,8 @@ class Sc68 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     if build.head?
       system "tools/svn-bootstrap.sh"
@@ -46,7 +50,7 @@ class Sc68 < Formula
 
     args = ["--mandir=#{man}", "--infodir=#{info}"]
     # Help old config scripts identify arm64 linux
-    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
     system "./configure", *args, *std_configure_args
     system "make", "install"

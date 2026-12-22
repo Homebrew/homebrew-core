@@ -9,22 +9,20 @@ class GitRevise < Formula
   head "https://github.com/mystor/git-revise.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "3e1ae84726cd469773545306d82f51ede22cf7fe406b05f811fb59404012276c"
+    rebuild 1
+    manifest_sha256 "dfd168665ca8a2f8fc808aca114bd7e2cd298083772ffe9585ca84ecca01cb5c"
+    sha256 cellar: :any_skip_relocation, all: "dc10cbf6cb8d8d8367f0fc3d213d455352044ab5cf5a9c3bb7dbfac988618ca5"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
   end
 
   test do
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = J. Random Tester
-        email = test@example.com
-    EOS
-
     system "git", "init"
     (testpath/"test").write "foo"
     system "git", "add", "test"

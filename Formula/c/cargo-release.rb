@@ -1,24 +1,30 @@
 class CargoRelease < Formula
   desc "Cargo subcommand `release`: everything about releasing a rust crate"
   homepage "https://github.com/crate-ci/cargo-release"
-  url "https://github.com/crate-ci/cargo-release/archive/refs/tags/v1.1.5.tar.gz"
-  sha256 "6d02028b9b1525ad6890a792854ad6e74c2a7cd791f118c442293538ae6bbf8d"
+  url "https://github.com/crate-ci/cargo-release/archive/refs/tags/v1.1.7.tar.gz"
+  sha256 "7ab7319bc32972954e1c71314ce32f4b475d4819df26aac9a829b36aebf54f84"
   license any_of: ["Apache-2.0", "MIT"]
-  head "https://github.com/crate-ci/cargo-release.git", branch: "master"
+  head "https://github.com/crate-ci/cargo-release.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e8143b3b07f8a3db22aa5c9f41626a9407683c2279307f3b54452588633453c2"
-    sha256 cellar: :any, arm64_sequoia: "c67179f0c3287daa8b30816c17db24a97d86cc54ad375b6d8698d3fe1caa7987"
-    sha256 cellar: :any, arm64_sonoma:  "f907623a89a752758a85aa0d618e4fc8a22c9ba4530ada1edda4a4fcd534fb63"
-    sha256 cellar: :any, sonoma:        "8cd9a7eac06dc602d82238a0a30f34fa3facb880a043afacda76270b2b66b285"
-    sha256 cellar: :any, arm64_linux:   "6fd38b5892f5375026aa7709e229ddf89fffb6d6bceb179e2c757f64be3d3fbf"
-    sha256 cellar: :any, x86_64_linux:  "d7e30f0990b38b86522c2d0462a8f5fe5022472cbd168d23b56c1eb8d73c4765"
+    manifest_sha256 "b0cc4cb54d3b959cbc09b497de2ca9b75967912226ad79141b5486919934d099"
+    sha256 cellar: :any, arm64_golden_gate: "af056fcde5d30e8ccc9102e83d828197adcc6ac289af857f1e12494d1148e6a3"
+    sha256 cellar: :any, arm64_tahoe:       "bffa531c2bba6bc31234cef9f58c8cfa42503828f4d076fea3cf2d38908ebef6"
+    sha256 cellar: :any, arm64_sequoia:     "1082d9b1e57b001cffecc70bcdbb8635450b735920b83337e60a20d0127a69ec"
+    sha256 cellar: :any, arm64_linux:       "a525563f4d5c180bbb50be7b1d5075060fb91459c026c49a388cfb674587c4b9"
+    sha256 cellar: :any, x86_64_linux:      "3363223d8728f33cb394c3c726620593dee5f1c491b751790f49b862c8470b58"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
   depends_on "libgit2"
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
@@ -31,7 +37,7 @@ class CargoRelease < Formula
 
     # Show that we can use a different toolchain than the one provided by the `rust` formula.
     # https://github.com/Homebrew/homebrew-core/pull/134074#pullrequestreview-1484979359
-    ENV.prepend_path "PATH", Formula["rustup"].bin
+    ENV.prepend_path "PATH", formula_opt_bin("rustup")
     system "rustup", "set", "profile", "minimal"
     system "rustup", "default", "beta"
 

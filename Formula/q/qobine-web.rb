@@ -1,23 +1,34 @@
 class QobineWeb < Formula
   desc "Server and web based player for Qobuz"
   homepage "https://github.com/SofusA/qobine"
-  url "https://github.com/sofusA/qobine/archive/refs/tags/v2026-07-31.tar.gz"
-  sha256 "702b0ceb99a4c5ceb702dc0ff79360d87e37a1ba5699b2af549d1be7649e80d2"
   license "GPL-3.0-only"
   head "https://github.com/sofusa/qobine.git", branch: "main"
 
+  stable do
+    url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-12-03.tar.gz"
+    sha256 "6f74b4731ff3f374c2a0521c31dc835f0beac74f1bd204f402fec5bc298455fb"
+
+    # Fix broken `Cargo.lock`
+    patch do
+      url "https://github.com/SofusA/qobine/commit/868a0e9bd3955a581bc6704afa685d4faf54aaa8.patch?full_index=1"
+      sha256 "f8eecf5383781036d9eee8c7111f09228b3be53bcd020633da09ed9f45d787c3"
+      type :backport
+    end
+  end
+
   livecheck do
     url :stable
+    regex(/^v?(\d+(?:[._-]\d+)+)$/i)
     strategy :github_latest
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1512fa5e84b9fd39cb8d8da7a5da0faa489ce0565a9614ca5e8082ef6abcfa3c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "57bdb2a3c3e980237f3ee32eb6dd244caf0f4eeb29f7191b18ded6068a90a4fd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9596276f804a901851204f6ff83b729c21f92ef147d98f8bd59ab6c482e1a914"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ad4721477988dc75a72913507245ad278bf879126ab3fdfda8e6a36a5517dbfe"
-    sha256 cellar: :any,                 arm64_linux:   "d9f945f42f08b69986c05392e2795bd51512b027f1b64fa7318c39081d0ec87f"
-    sha256 cellar: :any,                 x86_64_linux:  "5a6e98a656aaffd158393c11b2acabda6e394fbfdd7445dfd59c3ff5d6d0cea4"
+    manifest_sha256 "12b52512ad762dc3f5d7e1f9f4e123e6668ec7b6b43c56e053ffd2d3af0ffe88"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7eab8e3ba710f924a1984d733d868ae08afab13a89486aac6623e97a51cb447b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a07539de01db3f517de7d11c3ea7baedd8d55670f81fda4a667243793cc97f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "279a075460c91862712b3427368b3f25a049105b100f9ce0e20263f508899be1"
+    sha256 cellar: :any,                 arm64_linux:       "6c37937d689d5d4058c60e80a91f360d998a0dd6b6c7e89c823255435233d3f7"
+    sha256 cellar: :any,                 x86_64_linux:      "9957c438da31c312b52ed942d6573e64f0b32aa6e5c86a8047a9e3aff6a49b4c"
   end
 
   depends_on "pkgconf" => :build
@@ -26,6 +37,13 @@ class QobineWeb < Formula
   on_linux do
     depends_on "alsa-lib"
     depends_on "openssl@4"
+    depends_on "pipewire"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -34,6 +52,6 @@ class QobineWeb < Formula
 
   test do
     _, stdout, = Open3.popen2("#{bin}/qobine-web login")
-    assert_match "Login to Qobuz in browser...", stdout.gets("\n")
+    assert_match "Login to Qobuz in browser...", stdout.gets("Login to Qobuz in browser...")
   end
 end

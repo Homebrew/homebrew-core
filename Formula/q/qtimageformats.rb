@@ -1,10 +1,9 @@
 class Qtimageformats < Formula
   desc "Plugins for additional image formats: TIFF, MNG, TGA, WBMP"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtimageformats-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtimageformats-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtimageformats-everywhere-src-6.11.2.tar.xz"
-  sha256 "cecd8900f34b6550076309bc94f62f828008b633a4239e0a08c86788f41001f8"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz"
+  sha256 "20a40732228cf0734c5b2335d4a816c1cab97dcdcc6d13073c0b1065e1c6c608"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
@@ -17,23 +16,27 @@ class Qtimageformats < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a02105982f1256b050dc4efa5d34d788ba44d2fcf764e617c0f26c5295ce3099"
-    sha256 cellar: :any, arm64_sequoia: "7f3940e679dd2d382564496f36ae0ec1eac8d7e91c1cbc55bf7bbd24895a140a"
-    sha256 cellar: :any, arm64_sonoma:  "6739d65d475052a8c77781efd3329fd0c0d956196252306c397b6ace0c475033"
-    sha256 cellar: :any, arm64_linux:   "b87f2769f8fcef5287df77b39ea6d6cc6234598cd4a20a4a2d1bcb7e942d1fe3"
-    sha256 cellar: :any, x86_64_linux:  "80cf10a9cf640df6ca95df4ec096383d7711a0a34c5bcacfbaf7aeb93ba9f618"
+    manifest_sha256 "53848b42c02b3f1074e3ae9944c0851d7e66b136f7975e194f3b2bbf498c5780"
+    sha256 cellar: :any, arm64_golden_gate: "def18dd1ef267d8f93ec3fcf3b6b85947ce3518150ef5ac0041ff4390dc61f3f"
+    sha256 cellar: :any, arm64_tahoe:       "83078cd81d87e909c5ec06b79cc30cec45d688c47d0ec038b9af434c1768469a"
+    sha256 cellar: :any, arm64_sequoia:     "e360a485a0c9f56a72d26878cfa7b7c0a117ea59255b695c75402f716f5cdef5"
+    sha256 cellar: :any, arm64_linux:       "c4474809d06cf4cfa78d66a666cff61c5a98e2880750e881c58372e674a51f13"
+    sha256 cellar: :any, x86_64_linux:      "328d79b33ea1191da5b27230df1e95b6f18339c3a8bce505605b13fc78b8618a"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "ninja" => :build
   depends_on "pkgconf" => :test
 
-  depends_on "jasper"
-  depends_on "jpeg-turbo"
-  depends_on "libmng"
   depends_on "libtiff"
   depends_on "qtbase"
   depends_on "webp"
+
+  on_linux do
+    depends_on "jasper"
+  end
+
+  deny_network_access!
 
   def install
     rm_r("src/3rdparty")
@@ -43,7 +46,11 @@ class Qtimageformats < Formula
       -DFEATURE_system_tiff=ON
       -DFEATURE_system_webp=ON
     ]
-    args << "-DQT_NO_APPLE_SDK_AND_XCODE_CHECK=ON" if OS.mac?
+    args << if OS.mac?
+      "-DQT_NO_APPLE_SDK_AND_XCODE_CHECK=ON"
+    else
+      "-DFEATURE_jasper=ON" # macOS can use Apple ImageIO Framework instead
+    end
 
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja",
                     *args, *std_cmake_args(install_prefix: HOMEBREW_PREFIX, find_framework: "FIRST")
@@ -78,9 +85,13 @@ class Qtimageformats < Formula
 
       int main(void) {
         const auto &list = QImageReader::supportedImageFormats();
-        for(const char* fmt : {"icns", "jp2", "tga", "tif", "tiff", "wbmp", "webp"}) {
-          Q_ASSERT(list.contains(fmt));
-        }
+        Q_ASSERT(list.contains("icns"));
+        Q_ASSERT(list.contains("jp2"));
+        Q_ASSERT(list.contains("tga"));
+        Q_ASSERT(list.contains("tif"));
+        Q_ASSERT(list.contains("tiff"));
+        Q_ASSERT(list.contains("wbmp"));
+        Q_ASSERT(list.contains("webp"));
       #ifdef __APPLE__
         Q_ASSERT(list.contains("heic"));
         Q_ASSERT(list.contains("heif"));
@@ -90,7 +101,7 @@ class Qtimageformats < Formula
     CPP
 
     ENV["LC_ALL"] = "en_US.UTF-8"
-    ENV["QT_QPA_PLATFORM"] = "minimal" if OS.linux? && ENV["HOMEBREW_GITHUB_ACTIONS"]
+    ENV["QT_QPA_PLATFORM"] = "minimal"
 
     system "cmake", "-S", ".", "-B", "cmake"
     system "cmake", "--build", "cmake"
@@ -98,7 +109,7 @@ class Qtimageformats < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

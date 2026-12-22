@@ -1,8 +1,8 @@
 class Geeqie < Formula
   desc "Lightweight Gtk+ based image viewer"
   homepage "https://www.geeqie.org/"
-  url "https://github.com/BestImageViewer/geeqie/releases/download/v3.1/geeqie-3.1.tar.xz"
-  sha256 "ca550826e30fee9d6ccfc621ddd0e4c430d440f51cdfcbebe623cedfe64fd805"
+  url "https://github.com/BestImageViewer/geeqie/releases/download/v3.6/geeqie-3.6.tar.xz"
+  sha256 "55a8cb2b528483be4b03501b31372c62c67701e64bdf401bfff6bba56e97fb71"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Geeqie < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1ac7a7e716b5c1f253ac8ce8c1329fe69e6eca7fba4acc69d515afc135e70c1b"
-    sha256 cellar: :any, arm64_sequoia: "aa1092c0b0859252bd374eaccfa40f6bea4341dcf56f287fd631bb62b3a296e3"
-    sha256 cellar: :any, arm64_sonoma:  "a563501590477fbc2565b62da57f005b9025519954e48c9a1c1019a90b6ddd08"
-    sha256 cellar: :any, sonoma:        "f7942ef6f84f8c7e401306647d926a093f888a4e04ac71d666ddd96edfa25e8f"
-    sha256               arm64_linux:   "db14107c08e880841f29222f9864666461cc6c3b7f35fcf74575061f3db54954"
-    sha256               x86_64_linux:  "fb44ac9dcf9764a5fa85a234176118e9c5bd60bff3ae37ddfbe4770c78d58f66"
+    manifest_sha256 "bbe6bfdf4e00f925276f974569e9e95e902fc3d692b6f053a6f2a0eaf9544a00"
+    sha256 cellar: :any, arm64_golden_gate: "9515f8bd34751e61429eeb435e8e1b73fc3d5dce581d7345780fa378e16134eb"
+    sha256 cellar: :any, arm64_tahoe:       "8434891788c59ac77abba784502cd57fe7395caf9fa0482dbca812b95a45e485"
+    sha256 cellar: :any, arm64_sequoia:     "542a1cbded3fc1c0100c2417854e7877280a2ebb89ad30c50289cc49bfb21dac"
+    sha256 cellar: :any, arm64_linux:       "829565feb93a3126346c738f50db52b1311ef3f0e44b3495b7cbe3d2fc9ad5a2"
+    sha256 cellar: :any, x86_64_linux:      "8ce8de65beb4904031d555fbac5aa471a1ed5d1da43904278f732878bac4e094"
   end
 
   depends_on "gettext" => :build
@@ -28,6 +28,7 @@ class Geeqie < Formula
   depends_on "cairo"
   depends_on "djvulibre"
   depends_on "exiv2"
+  depends_on "ffmpeg"
   depends_on "ffmpegthumbnailer"
   depends_on "gdk-pixbuf"
   depends_on "glib"
@@ -61,8 +62,11 @@ class Geeqie < Formula
     depends_on "xorg-server" => :test
   end
 
+  deny_network_access!
+
   def install
-    args = %w[-Dlua=disabled -Dyelp-build=disabled]
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{HOMEBREW_PREFIX}/lib" if OS.linux?
+    args = %w[-Dlua=disabled]
     system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
@@ -73,7 +77,7 @@ class Geeqie < Formula
     return if OS.linux? && ENV["HOMEBREW_GITHUB_ACTIONS"]
 
     cmd = "#{bin}/geeqie --version"
-    cmd = "#{Formula["xorg-server"].bin}/xvfb-run #{cmd}" if OS.linux? && ENV.exclude?("DISPLAY")
+    cmd = "#{formula_opt_bin("xorg-server")}/xvfb-run #{cmd}" if OS.linux? && ENV.exclude?("DISPLAY")
     assert_match version.to_s, shell_output(cmd)
   end
 end

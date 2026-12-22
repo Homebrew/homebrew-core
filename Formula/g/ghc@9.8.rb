@@ -17,6 +17,7 @@ class GhcAT98 < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "bc78d85e77dfecadb3040745cae3a6e027390280d7b7a112832bcaf1864724aa"
     sha256 cellar: :any,                 arm64_tahoe:   "9480b6b54cbcaf29cd4ad8cae23cdb03bad48485186926d66685c40c90771fcf"
     sha256 cellar: :any,                 arm64_sequoia: "489d55cbc7c039f9f97aaeb74ac050735ab3218739ed41805ef1b7a714d06e1a"
     sha256 cellar: :any,                 arm64_sonoma:  "9ad0baffde0368e14afb9c9f01373c05842e5a30f4094064e4deb9e8e67192f1"
@@ -28,7 +29,7 @@ class GhcAT98 < Formula
   keg_only :versioned_formula
 
   deprecate! date: "2026-06-08", because: :versioned_formula
-  disable! date: "2027-06-08", because: :versioned_formula
+  disable! date: "2026-12-08", because: :versioned_formula
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
@@ -38,6 +39,10 @@ class GhcAT98 < Formula
 
   uses_from_macos "m4" => :build
   uses_from_macos "ncurses"
+
+  on_macos do
+    depends_on maximum_macos: [:tahoe, :build] # needs -ld_classic
+  end
 
   on_linux do
     depends_on "gmp" => :build
@@ -96,6 +101,8 @@ class GhcAT98 < Formula
     sha256 "f7e921f7096c97bd4e63ac488186a132eb0cc508d04f0c5a99e9ded51bf16b25"
     type :backport
   end
+
+  allow_network_access! :build
 
   def install
     # ENV.cc and ENV.cxx return specific compiler versions on Ubuntu, e.g.

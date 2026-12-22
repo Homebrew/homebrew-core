@@ -1,16 +1,17 @@
 class Lmod < Formula
   desc "Lua-based environment modules system to modify PATH variable"
   homepage "https://lmod.readthedocs.io"
-  url "https://github.com/TACC/Lmod/archive/refs/tags/9.3.3.tar.gz"
-  sha256 "b9f3f4bf517e84f9dbf08e9b0421d185e587385c96d13cf1aca3ada06d4f5b68"
+  url "https://github.com/TACC/Lmod/archive/refs/tags/9.5.1.tar.gz"
+  sha256 "cbbadec6ac27c2de37550297c7532027f22f6ebcf4692766b8a26239ecaa5a72"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "16aa5379728b912d65d6b3872b4dc12dc88248b8dfbb4bfe87d0968dbffd15dc"
-    sha256 cellar: :any, arm64_sequoia: "54cfeeb705d13daa2e63e29cb506a6f5916dfbdfe8da5ea51d9ba06ef80ab0e0"
-    sha256 cellar: :any, arm64_sonoma:  "4d5c38ec94b5f59bca0bda0f5c8332fa7d0e7f036bd0382004c6fb2228fbcf6d"
-    sha256 cellar: :any, arm64_linux:   "ddd885b704239622a55e152cbca096b734d2f22a3a9c0eddc8a948799211980f"
-    sha256 cellar: :any, x86_64_linux:  "d9f0be5464557421045bd07d4f4ecad0410635afc4352f57ad50a9278fd3aac8"
+    manifest_sha256 "2bc51213e88e784477bb5974bf4cd129beb1933eebb9b4d152fcc32242699431"
+    sha256 cellar: :any, arm64_golden_gate: "ab82ea8d0c59c7aac26d97459ce1036dd45f1d7c1b77f7cb856c4b7d98a5e112"
+    sha256 cellar: :any, arm64_tahoe:       "749c581a884b1d7ad9eda9e015d08d02910a44f54910d4643ddecad514ff253e"
+    sha256 cellar: :any, arm64_sequoia:     "2faddefd87907bde08d05975d65cca2ee198e6cc23f4dc478fe06bdd015b0978"
+    sha256 cellar: :any, arm64_linux:       "6f2d284694ade7e63f2d581b0785e285ec814db714eeec43ea89577c550e9d32"
+    sha256 cellar: :any, x86_64_linux:      "f7b2d4a4e81fa68c5716ffb7693fc5ca863c62893737605f74ccf1686a62f69b"
   end
 
   depends_on "luarocks" => :build
@@ -35,13 +36,25 @@ class Lmod < Formula
     sha256 "1142c1876e999b3e28d1c236bf21ffd9b023018e336ac25120fb5373aade1450"
   end
 
-  resource "luaposix" do
-    url "https://github.com/luaposix/luaposix/archive/refs/tags/v36.3.tar.gz"
-    sha256 "82cd9a96c41a4a3205c050206f0564ff4456f773a8f9ffc9235ff8f1907ca5e6"
+  resource "luarocks-build-luke" do
+    url "https://luarocks.org/manifests/gvvaughan/luarocks-build-luke-0.3.2-1.src.rock"
+    sha256 "ef71604849fd59e2e5d2749ba7f3281b80facadd3fc12094603d561517691331"
   end
 
+  resource "std.normalize" do
+    url "https://luarocks.org/manifests/gvvaughan/std.normalize-5.1-1.src.rock"
+    sha256 "da55fe69804ee7d1bbae0d37c345f4db9f8f315a758b3b52dd6b6d75ad427353"
+  end
+
+  resource "luaposix" do
+    url "https://github.com/luaposix/luaposix/archive/refs/tags/v39.tar.gz"
+    sha256 "4b7adce5bae6f02523bc6efb6e0c778a2f42cd555f48391f8c8c070f6f408709"
+  end
+
+  deny_network_access!
+
   def install
-    lua = Formula["lua"]
+    lua = dep("lua").to_formula
     luaversion = lua.version.major_minor
     luapath = libexec/"vendor"
     ENV["LUA_PATH"] = "?.lua;" \
@@ -49,19 +62,14 @@ class Lmod < Formula
                       "#{luapath}/share/lua/#{luaversion}/?/init.lua;;"
     ENV["LUA_CPATH"] = "#{luapath}/lib/lua/#{luaversion}/?.so;;"
 
+    args = ["--tree=#{luapath}", "--lua-dir=#{lua.opt_prefix}"]
     resources.each do |r|
       r.stage do
-        # Arch Linux, Debian and Fedora have packaged luaposix 36.3 for Lua 5.5 without code changes.
-        # They don't use luarocks dependency resolver so end up ignoring the Lua constraint.
-        # - https://gitlab.archlinux.org/archlinux/packaging/packages/lua-posix/-/commit/bc724ec92dc18e6496593b58561bae8742cd4fd4
-        # - https://salsa.debian.org/lua-team/lua-posix/-/commit/b1bd0ec25be0599fbdf7b50fc2442b6874f2e51e
-        # - https://src.fedoraproject.org/rpms/lua-posix/c/faa875d881a18fac9b9b277bac4bc72fdeca4624
-        #
-        # TODO: Remove following when luaposix increases Lua upper bound. Upstream is still
-        # waiting on test dependencies: https://github.com/luaposix/luaposix/issues/394
-        inreplace "luaposix-36.3-1.rockspec", "'lua >= 5.1, < 5.5'", "'lua >= 5.1, < 5.6'" if r.name == "luaposix"
-
-        system "luarocks", "make", "--tree=#{luapath}", "--lua-dir=#{lua.opt_prefix}"
+        if r.url.end_with?(".rock")
+          system "luarocks", "build", *args, Dir["*.rock"].first
+        else
+          system "luarocks", "make", *args
+        end
       end
     end
 
@@ -89,13 +97,13 @@ class Lmod < Formula
   end
 
   test do
-    sh_init = "#{prefix}/init/sh"
+    sh_init = prefix/"init/sh"
 
-    (testpath/"lmodtest.sh").write <<~SHELL
+    (testpath/"lmodtest.sh").write <<~SH
       #!/bin/sh
       . #{sh_init}
       module list
-    SHELL
+    SH
 
     assert_match "No modules loaded", shell_output("sh #{testpath}/lmodtest.sh 2>&1")
 

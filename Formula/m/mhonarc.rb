@@ -8,10 +8,13 @@ class Mhonarc < Formula
   head "https://github.com/sympa-community/mhonarc.git", branch: "master"
 
   bottle do
+    manifest_sha256 "df025a1ac2e1fbbe08adc66c4734a2ccf91f568aa3b80427b892a65d71030c02"
     sha256 cellar: :any_skip_relocation, all: "b2c159025091e4f1295a217f11f50ec17c9de97c008803cb7de410c963c08db6"
   end
 
   depends_on "perl"
+
+  deny_network_access!
 
   def install
     # Using Perl's `installprefix` rather than `prefix` allows install.me to use

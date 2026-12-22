@@ -1,28 +1,28 @@
 class Dartaotruntime < Formula
   desc "Command-line tool for running AOT-compiled snapshots of Dart code"
   homepage "https://dart.dev/tools/dartaotruntime"
-  # NOTE: Using a placeholder file because the build source is fetched by gclient
-  url "https://raw.githubusercontent.com/dart-lang/sdk/refs/tags/3.13.3/README.md"
-  sha256 "ff4301ec8e5c1259c5778c4abc947e303308cd31af30acd55575f5ca7ed6f405"
+  url "https://github.com/dart-lang/sdk.git",
+      tag:      "3.14.4",
+      revision: "d3a238dfe09ec01d7a421364e6bca21e8d677ad3"
   license "BSD-3-Clause"
-  compatibility_version 3
+  compatibility_version 4
 
   livecheck do
     formula "dart-sdk"
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b0e21ad57e0491e917f117354c1bff8e0345c376c9a779a096dfea2971e5de08"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "42565d6f9921a9e73696604a5b647844ede0bf70ab5671a68a96a03e5edcd304"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c1178046abb5d237a996a46b9d5b6c8a8c7f664ef47c8b2a00d154743f6e5098"
-    sha256 cellar: :any,                 arm64_linux:   "ba53af411766a662ff11ac741c120244171aae0ec99d5f27af0c9093f2de33d7"
-    sha256 cellar: :any,                 x86_64_linux:  "03cf434734cae78167eb787fe4c94f8673692f998c990d17d7c41ac06c60cf5c"
+    manifest_sha256 "867ef4add8761b1d3eb0e99fedd0142b0607b8b5564c99b2da482f6e658417a3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e44ea35bfcd7c321de9542e4bb5d07166e858a17d4e1360df180991c0b0d8e3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "72b1f4ddbd74e1960baf0aec2b560e781d457b4d6ad00f6892b40f84f64a329b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ab70353309368fe0ccfc83a3f720eb80123d25b523e97abe24b4ef73d222018"
+    sha256 cellar: :any,                 arm64_linux:       "6b259b402bf51a37eb76bca8652003e8b601c1c1abdd35f04e82dd6277b71af0"
+    sha256 cellar: :any,                 x86_64_linux:      "17723b9cb8939efca4b038b8f458a42f1c4747210ac10a6f001849e8af545004"
   end
 
   depends_on "ninja" => :build
   depends_on "dart-sdk" => :test
 
-  uses_from_macos "curl" => :build
   uses_from_macos "python" => :build
   uses_from_macos "xz" => :build
 
@@ -33,8 +33,8 @@ class Dartaotruntime < Formula
   # always pull the latest commit from https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main
   resource "depot-tools" do
     url "https://chromium.googlesource.com/chromium/tools/depot_tools.git",
-        revision: "cb70c994a656601dc6a0d423f49ff57503bd70bc"
-    version "cb70c994a656601dc6a0d423f49ff57503bd70bc"
+        revision: "85d0a225084de9575bd1ae560bd94f313c6dc4db"
+    version "85d0a225084de9575bd1ae560bd94f313c6dc4db"
 
     livecheck do
       url "https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main?format=JSON"
@@ -42,14 +42,21 @@ class Dartaotruntime < Formula
     end
   end
 
-  def install
-    resource("depot-tools").stage(buildpath/"depot-tools")
+  allow_network_access! :test
+
+  def fetch
+    (buildpath/"sdk-src").install buildpath.children
+    (buildpath/"depot-tools").install resource("depot-tools")
+    mv "sdk-src", "sdk"
+
     ENV["DEPOT_TOOLS_UPDATE"] = "0"
     ENV.append_path "PATH", buildpath/"depot-tools"
 
-    system "gclient", "config", "--name", "sdk", "https://dart.googlesource.com/sdk.git@#{version}"
+    system "gclient", "config", "--name", "sdk", "file://#{buildpath}/sdk"
     system "gclient", "sync", "--no-history"
+  end
 
+  def install
     cd "sdk" do
       arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
       out = OS.mac? ? "xcodebuild" : "out"
@@ -60,7 +67,7 @@ class Dartaotruntime < Formula
   end
 
   test do
-    dart = Formula["dart-sdk"].bin/"dart"
+    dart = formula_opt_bin("dart-sdk")/"dart"
     system dart, "create", "dart-test"
     cd "dart-test" do
       system dart, "compile", "aot-snapshot", "bin/dart_test.dart"

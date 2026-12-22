@@ -1,8 +1,8 @@
 class ChainloopCli < Formula
   desc "CLI for interacting with Chainloop"
   homepage "https://docs.chainloop.dev"
-  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.108.4.tar.gz"
-  sha256 "eb0af277c7428c2fa74a7816c3a543ae3329c9562bfc68e4b574e7355b5d6512"
+  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.142.3.tar.gz"
+  sha256 "ec457d0173f1b3eb8c67cf9c510237b378e1b5830aa62a33623b863772f8f0be"
   license "Apache-2.0"
   head "https://github.com/chainloop-dev/chainloop.git", branch: "main"
 
@@ -12,14 +12,21 @@ class ChainloopCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0365c5c5df37848d8dc9a35b64e88788bd27215531770ae53a13672f7326f1e4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0365c5c5df37848d8dc9a35b64e88788bd27215531770ae53a13672f7326f1e4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0365c5c5df37848d8dc9a35b64e88788bd27215531770ae53a13672f7326f1e4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5420e0c6fe5f5e2ef3c74253f6e4d5630ef2a1c68d4bada45fe333555f5f5b6e"
-    sha256 cellar: :any,                 x86_64_linux:  "fa3b1af4e98b8b91e403c9f694a5e6b2d9d4ac835d92bacbda63ea3c5fe06985"
+    manifest_sha256 "3d695cc109286f8347f4719d0882a35349000eacd182694d1dd8bc419d1199f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0126bda6b2a1e2723f3c55fd6da5845946d5eb3ee8cabf621df7ebe80f3de579"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0126bda6b2a1e2723f3c55fd6da5845946d5eb3ee8cabf621df7ebe80f3de579"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0126bda6b2a1e2723f3c55fd6da5845946d5eb3ee8cabf621df7ebe80f3de579"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1801ec6874017e42a15a184c1e7cf574ab059ccbc0fdcf8a72872092120ed617"
+    sha256 cellar: :any,                 x86_64_linux:      "9db4fd7cca909844be8da205ceed734afc0c18d16a17caf3dccc59a4fbb7de26"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

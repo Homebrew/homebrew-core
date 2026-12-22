@@ -8,12 +8,14 @@ class Tgif < Formula
 
   bottle do
     rebuild 1
-    sha256 arm64_tahoe:   "ba92789379368bb14652f941fc7381ef677fc5bd0b6dea2232d9b85dd4df22b4"
-    sha256 arm64_sequoia: "e16a6b3637b10969037815ca5ef81f56259eeca43f92c033f089c52a72caa8c8"
-    sha256 arm64_sonoma:  "93858fbcefcdcd39a3ed95339305109d26694d195948cfa04ac148e23deddcaa"
-    sha256 sonoma:        "c79d27017a0486db3a1692e69327ef73776236a97d2bf60d4538f9e8499ef969"
-    sha256 arm64_linux:   "1ee763ee877d11815044afc3074b8fc732034e1cfd21f0df361463099cc485a9"
-    sha256 x86_64_linux:  "212c0490a0803881d8206c697ec41e7b11b9da6cf564c97d5915df75f2430e2e"
+    manifest_sha256 "c4d7440ea5c45ee7458b21f54cf82e64e8f6350971a12fb2b96c97649bef60df"
+    sha256 arm64_golden_gate: "105eec615ad5c9fde1a68ec83295862b91ced298505d4c537fb66c15ee05c814"
+    sha256 arm64_tahoe:       "ba92789379368bb14652f941fc7381ef677fc5bd0b6dea2232d9b85dd4df22b4"
+    sha256 arm64_sequoia:     "e16a6b3637b10969037815ca5ef81f56259eeca43f92c033f089c52a72caa8c8"
+    sha256 arm64_sonoma:      "93858fbcefcdcd39a3ed95339305109d26694d195948cfa04ac148e23deddcaa"
+    sha256 sonoma:            "c79d27017a0486db3a1692e69327ef73776236a97d2bf60d4538f9e8499ef969"
+    sha256 arm64_linux:       "1ee763ee877d11815044afc3074b8fc732034e1cfd21f0df361463099cc485a9"
+    sha256 x86_64_linux:      "212c0490a0803881d8206c697ec41e7b11b9da6cf564c97d5915df75f2430e2e"
   end
 
   depends_on "libice"
@@ -31,6 +33,8 @@ class Tgif < Formula
   # patch sent upstream to the author email (bill.cheng@usc.edu)
   # fixes the -Wimplicit-function-declaration error on Sonoma
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Workaround for newer Clang

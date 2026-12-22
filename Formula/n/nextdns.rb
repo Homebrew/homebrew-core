@@ -1,8 +1,8 @@
 class Nextdns < Formula
   desc "CLI for NextDNS's DNS-over-HTTPS (DoH)"
   homepage "https://nextdns.io"
-  url "https://github.com/nextdns/nextdns/archive/refs/tags/v1.47.3.tar.gz"
-  sha256 "73a57ff41074d32a7707b751da36c0a618edc6d2b41ddf61ca565222448f567b"
+  url "https://github.com/nextdns/nextdns/archive/refs/tags/v1.50.2.tar.gz"
+  sha256 "46ab8b64c36bb1db8fe6cd3b6ded9fbbd2af7c3ab4960c01e566ff2969fe97ee"
   license "MIT"
   head "https://github.com/nextdns/nextdns.git", branch: "master"
 
@@ -12,15 +12,21 @@ class Nextdns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "014bc8b37811f6bc5827936cd4feda6ffcf0fa563d198fb0be2248103ad262a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ac0d0c58752f5b475ea139c3446d3c38746f7b7825ffd1242fa79e4d0f4a085a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "16174e0a63ffa8467741da34813bce6beacca3e474cccd8dfe2c991021f60021"
-    sha256 cellar: :any_skip_relocation, sonoma:        "532df804d80b99bb2af239319aa012329056b836cd21ffd17fb21daa33115ca3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7c0321ff4398c2474b71b737976b25b85af487f7e55e333f52b76df41dcdd2f5"
-    sha256 cellar: :any,                 x86_64_linux:  "e9157dc82c5316d0412345a47d8e750c366cf5fa79dbffa6cb1cf7f6f68f6e8d"
+    manifest_sha256 "fdff4d0106f80d71ff4d601075643e28cf515efa348f9914ac2be617c87bc8a1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2daf3f9593a8622cee095e2f0686a09a3206749a2bebbefc615226787f2a025e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41269034e2b8263f1e3185ee3f0bc8010fb85f8c8694cb97be396fecd96d8295"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4b1c922b306a564759d0256bf459d19f8b93a26c73d49a2c2a313315f8476253"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "186ab7e24f8d6ce927cdc05ba1319846d495fede498c278c260a30b04983fe50"
+    sha256 cellar: :any,                 x86_64_linux:      "e2dc92fde1f0d15fc25e9d8ea475bf23648f4fae317e8f41ada41d5426df33b0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

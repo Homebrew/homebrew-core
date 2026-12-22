@@ -7,6 +7,7 @@ class TerraformLandscape < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "02cc18e41edebba022797315abffa6b713852b43fc280be8b04d20b69e1ba818"
     sha256 cellar: :any_skip_relocation, all: "6e403181c8828200717e99f9c86505f294c787db63060d1a356b4d95bff92f62"
   end
 
@@ -42,10 +43,11 @@ class TerraformLandscape < Formula
     sha256 "102e13adf065fc916eae60b9539a76101902a56e4283c847468eaea9c2c72719"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
     resources.each do |r|
-      r.fetch
       system "gem", "install", r.cached_download, "--no-document",
                     "--ignore-dependencies", "--install-dir", libexec
     end

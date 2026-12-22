@@ -1,20 +1,26 @@
 class MercuryCli < Formula
   desc "CLI interface for Mercury banking"
   homepage "https://github.com/MercuryTechnologies/mercury-cli"
-  url "https://github.com/MercuryTechnologies/mercury-cli/archive/refs/tags/v0.11.8.tar.gz"
-  sha256 "954c4e088ea7d714abd215efeafc2161218bc5e5952ab8de30ae8701befcf801"
+  url "https://github.com/MercuryTechnologies/mercury-cli/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "785497f62727e552921eba4fe7346f87b244b990312888aa0b03c2308cde1b06"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a796ec164885030d8dbaebd2ece71ec9339c9f45d2b60dfcb4d0089ac113a0d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a796ec164885030d8dbaebd2ece71ec9339c9f45d2b60dfcb4d0089ac113a0d3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a796ec164885030d8dbaebd2ece71ec9339c9f45d2b60dfcb4d0089ac113a0d3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "999b03b6f69adf280a19a6e6901464759df17ed0f55659fdfcad317766abab5a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f9528a0e94169eea9c1096ac2fb3d3ab894683c96fe9302a9ef04687e990d654"
-    sha256 cellar: :any,                 x86_64_linux:  "42500e43d3efcd32b33c0e127205e1087c4e3242991cc95ac79bc02455c4e1ca"
+    manifest_sha256 "7c379e38f66fc0d176b808fd7e529272725a68b9652f2bc707ab8f5e6cdc7162"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a54d1296eba3c4548de2f8f01dd9092670a4019debf706405048d4a5f557586f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a54d1296eba3c4548de2f8f01dd9092670a4019debf706405048d4a5f557586f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a54d1296eba3c4548de2f8f01dd9092670a4019debf706405048d4a5f557586f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7d45b3e3636b39f337dbff3ecf9289198825faeaf45e82ae5273cb42ced51e21"
+    sha256 cellar: :any,                 x86_64_linux:      "7ffcc5e3e3d22779763f699579db8e3b96c13cd656590b013e50c283f3018094"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(output: bin/"mercury"), "./cmd/mercury"

@@ -7,10 +7,13 @@ class Json5 < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "dd172f2fa5c64d3bd6067dfbf442ef064da9a457baf1dd29838b6a7da98b70c3"
     sha256 cellar: :any_skip_relocation, all: "549882eb4bc333f0952050c2578e929cf4d653d3834467aa364ef0b07f4133d3"
   end
 
   depends_on "node"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

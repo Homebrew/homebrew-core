@@ -4,18 +4,22 @@ class Overdrive < Formula
   url "https://github.com/chbrown/overdrive/archive/refs/tags/2.4.1.tar.gz"
   sha256 "accc3ec4dab889f6bc003970be102ca7c85290b6516f71c8394e61946fb28860"
   license "MIT"
+  revision 1
   head "https://github.com/chbrown/overdrive.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "2ea3e686b4157fced49eab3f6bbf5b467140e7d07f130a810902a5bf940aca0e"
+    manifest_sha256 "c8299051d420830a44b1ee8bddb1de013ff3b63774ed2652346ab1213e081f79"
+    sha256 cellar: :any_skip_relocation, all: "ab5d25c52a5f1232a16850e14242e3eb762fc026ac72fa4e4687e63ad954e138"
   end
 
   uses_from_macos "libxml2" # for xmllint
+  uses_from_macos "openssl" # for openssl (non keg-only)
 
   on_linux do
-    depends_on "openssl@3" # for openssl (non keg-only)
     depends_on "util-linux" # for uuidgen
   end
+
+  deny_network_access!
 
   def install
     bin.install "overdrive.sh" => "overdrive"

@@ -1,16 +1,19 @@
 class Pure < Formula
   desc "Pretty, minimal and fast ZSH prompt"
   homepage "https://github.com/sindresorhus/pure"
-  url "https://github.com/sindresorhus/pure/archive/refs/tags/v1.28.3.tar.gz"
-  sha256 "738b523c59823083de490b3eb6c1116fc45c342e6b32a7d3cf05fdd0f8aa75a8"
+  url "https://github.com/sindresorhus/pure/archive/refs/tags/v1.28.5.tar.gz"
+  sha256 "616fcbdf0076dd5aeff5bdfd975ffa9d8ffa38926434fe2c6dcf481e545f278e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "ec101dc81a2e4d597a592c434efa427835739771f39c1b83f67e66b9b39993bf"
+    manifest_sha256 "7b3dc329ba42ec07e90ff61f5be122e49d11bdd8bcf72252f70128cb28bf3634"
+    sha256 cellar: :any_skip_relocation, all: "0fe39b3b575a6139d8f295e80d8ed92ecfcf3a30b742d320a2b10d84b5e17ce0"
   end
 
   depends_on "zsh" => :test
   depends_on "zsh-async"
+
+  deny_network_access!
 
   def install
     zsh_function.install "pure.zsh" => "prompt_pure_setup"

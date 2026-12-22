@@ -7,11 +7,14 @@ class Hive < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "1e5e04b2ce8cce81a9b06e81aa3bdf84e07d3e2d1442ec928dda0de9e05ce177"
     sha256 cellar: :any_skip_relocation, all: "c0aa6492035555c2d378c5cf93bc5aab63f8d38b99b49cd2fe2ce8c2fa411c19"
   end
 
   depends_on "hadoop"
   depends_on "openjdk@21"
+
+  deny_network_access!
 
   def install
     libexec.install %w[bin conf examples hcatalog lib scripts]
@@ -26,7 +29,7 @@ class Hive < Formula
       next if file.directory?
 
       (bin/file.basename).write_env_script file,
-        JAVA_HOME:   formula_opt_prefix("openjdk@21"),
+        JAVA_HOME:   dep("openjdk").opt_prefix,
         HADOOP_HOME: "${HADOOP_HOME:-#{formula_opt_libexec("hadoop")}}",
         HIVE_HOME:   libexec
     end

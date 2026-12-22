@@ -1,9 +1,10 @@
 class Binaryen < Formula
   desc "Compiler infrastructure and toolchain library for WebAssembly"
   homepage "https://webassembly.org/"
-  url "https://github.com/WebAssembly/binaryen/archive/refs/tags/version_132.tar.gz"
-  sha256 "ede5e20f2f5148641bad31ceaef3c1fd4de4fb63b2d7b5081c605ba475483f6b"
+  url "https://github.com/WebAssembly/binaryen/archive/refs/tags/version_134.tar.gz"
+  sha256 "009e0f68a5a9a688f56c78e0af1610b47cfb7439d7e2eee7791deb63c8eddbcd"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/WebAssembly/binaryen.git", branch: "main"
 
   livecheck do
@@ -12,15 +13,17 @@ class Binaryen < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8fa307a56219d5020e0121442027d4d1830a140fa5b3df01871f19522bea5c61"
-    sha256 cellar: :any, arm64_sequoia: "5396f0b840a9a596a83ddfee9fe292dd8e4462f75139759b9334c6df5a55fe15"
-    sha256 cellar: :any, arm64_sonoma:  "b615593153dc386584f60cddb59f57bff8b2afd9bc50ea5dba7a9a40541d4178"
-    sha256 cellar: :any, sonoma:        "6a235ff87bd895ef5d39b82b63c84879d3a98e640f2d29e6281e6a97dfd8311e"
-    sha256 cellar: :any, arm64_linux:   "8d201c5cc262c946c237c5e326d2c3ea334c8d590ad4e4e7816524d437df7ce4"
-    sha256 cellar: :any, x86_64_linux:  "a38a54e6d7321a7af8fa4109ff59874add0efc9e0d0fcc9124eefb2f828299c2"
+    manifest_sha256 "a9badb4b3ec82c0332e0243e82d4f68c227639870dbc3763f52d9ec0e7eb11fc"
+    sha256 cellar: :any, arm64_golden_gate: "d2e517fddf20873cfbece21b33868a6453b6cbec4b6576919603ec84eafda4fe"
+    sha256 cellar: :any, arm64_tahoe:       "7bea0f280649767e3cfef1da0615bdf21f3dcc9a8ba5130abe024a5c7ce11eb7"
+    sha256 cellar: :any, arm64_sequoia:     "50a0db23ecdfc177c7ea8d3fc7a58400fd1e6335766481fc095bb9923862969b"
+    sha256 cellar: :any, arm64_linux:       "96f1d673df15fe38b6ab8afa6ade10f48331c21b6fa184d767ef3a6c2ff5f482"
+    sha256 cellar: :any, x86_64_linux:      "20417622eaaac66ed7b29385be8bc947b37f5845af007473d84322e4bc339efa"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_TESTS=false", *std_cmake_args

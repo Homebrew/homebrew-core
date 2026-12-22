@@ -1,8 +1,8 @@
 class Kumactl < Formula
   desc "Kuma control plane command-line utility"
   homepage "https://kuma.io/"
-  url "https://github.com/kumahq/kuma/archive/refs/tags/v2.14.4.tar.gz"
-  sha256 "a7669804aa41eebb1f23e9c1d25f740b758ac1b1aafc1fc2e08b6a6a47e208b2"
+  url "https://github.com/kumahq/kuma/archive/refs/tags/v3.0.1.tar.gz"
+  sha256 "42873f8cea085979efe544472e561235c32055be822684b97959f5fb162fde64"
   license "Apache-2.0"
   head "https://github.com/kumahq/kuma.git", branch: "master"
 
@@ -12,20 +12,27 @@ class Kumactl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "21dad164e64b668c6c0aaac0936cbe71bf2f8077474d9f237f2464ee5d5b0c77"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6b2af81cf838943537ec924856974b6c8168190cab93fcf520e57f5856c613ea"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8b9a7d7dc14544fedf0944d2e869ca2476ac42210cec93d4af6cd9c608d7573f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0cc6e55bffcfe8f95e011fb7508dc1880c35bcd75fb3de2f00858c8190c76fe3"
-    sha256 cellar: :any,                 x86_64_linux:  "c5da0c1fccd604b479ccbb999eaf803cdce7ed35a2507e036c239ac00ebd8880"
+    manifest_sha256 "8fa1bb7a9bf8b63e149fb1d2fdd67789c2826d872de1b32657b9f8c444e39973"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5043e6eb5b50475b148c18f0e0da260f6378144a26b2bc862fb2855526c062b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7afb90baaad3357939c5fe2593d8814c9bd7763c084706f21f27bd008738e3d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "91811f15bf8d43d7cdd1f4554cd98239dcd387d69330a38cdf11125262a6ea0c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e7057c7522c5d1374d44e1beccb50b82a3b5191b9f0cd64f1c3d081366cfcff9"
+    sha256 cellar: :any,                 x86_64_linux:      "f4ad8867ae82f2a2c6f00f82d45156133d715060334fe7c3a0877381435997ad"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -X github.com/kumahq/kuma/v2/pkg/version.version=#{version}
-      -X github.com/kumahq/kuma/v2/pkg/version.gitTag=#{version}
-      -X github.com/kumahq/kuma/v2/pkg/version.buildDate=#{time.strftime("%F")}
+      -X github.com/kumahq/kuma/v#{version.major}/pkg/version.version=#{version}
+      -X github.com/kumahq/kuma/v#{version.major}/pkg/version.gitTag=#{version}
+      -X github.com/kumahq/kuma/v#{version.major}/pkg/version.buildDate=#{time.strftime("%F")}
     ]
 
     system "go", "build", *std_go_args(ldflags:), "./app/kumactl"

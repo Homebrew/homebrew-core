@@ -2,7 +2,7 @@ class Ola < Formula
   desc "Open Lighting Architecture for lighting control information"
   homepage "https://www.openlighting.org/ola/"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 17
+  revision 19
   head "https://github.com/OpenLightingProject/ola.git", branch: "master"
 
   stable do
@@ -26,11 +26,12 @@ class Ola < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "399c1074073ae0e5899feac4e24606b8562cf31bd1d259f17a982398116c1217"
-    sha256 arm64_sequoia: "416d752ab67bf9c0a392d98ca21a39e0bd7d32f4452c5bc091c3ca09b58761c4"
-    sha256 arm64_sonoma:  "896b1db26f7652cd41408abf5f9d3b254d52fc744829dc7825f3d0a2105944ee"
-    sha256 arm64_linux:   "5a4e18359e6326fd1b6dbaf65523da165a0d06a7c776490153c43c73b4c679c5"
-    sha256 x86_64_linux:  "1a3d1798e320809dfd8d4de6aa5e9b4fe1e67f294b33886cee56478ed06daa98"
+    manifest_sha256 "6b6fa444b6f8b8fc5600c4b0fa9546320f4794b088edba64ad74e48f97fa41ba"
+    sha256 arm64_golden_gate: "9be948ef6b5d44b71d0ffdbab2809a1bc716a81790072a21bf9036d0bdea4191"
+    sha256 arm64_tahoe:       "02b660d2954b38845b57296722acb0f338e446cfb6f92dab70d6322100c78ab9"
+    sha256 arm64_sequoia:     "e1c908f5480ff07c94cb59967fe9200437b3b9b9bbd12b569891cb298ddc3ed9"
+    sha256 arm64_linux:       "2f259cd641a5c06dd66ddb51cbe35aca4877a5127ea212497b2d4a196fd9937f"
+    sha256 x86_64_linux:      "eef20fcafce9373d686311ccb11d3d7dc6e4e5d1a4e457e4efb94198f049b17e"
   end
 
   depends_on "autoconf" => :build
@@ -73,6 +74,17 @@ class Ola < Formula
     type :unofficial
     resolves "https://github.com/OpenLightingProject/ola/pull/1984"
   end
+
+  # Apply open PR to fix issues seen with newer Apple Clang
+  patch do
+    url "https://github.com/OpenLightingProject/ola/commit/e7ab77cc07071e97263a81315c8e554ab4e96e7d.patch?full_index=1"
+    sha256 "55fb61744e57e87c7da954d968712129296f916c0c2e5b0e12e7afecd3c68982"
+    type :unofficial
+    resolves "https://github.com/OpenLightingProject/ola/pull/2077"
+  end
+
+  # For `make check`
+  allow_network_access! :build
 
   def install
     # Workaround to build with newer Protobuf due to Abseil C++ standard

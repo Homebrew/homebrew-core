@@ -1,24 +1,30 @@
 class CargoDist < Formula
   desc "Tool for building final distributable artifacts and uploading them to an archive"
   homepage "https://axodotdev.github.io/cargo-dist/"
-  url "https://github.com/axodotdev/cargo-dist/archive/refs/tags/v0.32.0.tar.gz"
-  sha256 "e248d3ab9cc6889494bf84879edbcc91cdd5783857c28c06c3f310d351f6fee5"
+  url "https://github.com/axodotdev/cargo-dist/archive/refs/tags/v0.34.0.tar.gz"
+  sha256 "3bf0351c118f8f601a985c35f442ab7564eb4979bd9f8a6b6ef88bedf5d37675"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/axodotdev/cargo-dist.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e9401724938bd5512130da6cf035d9dbc1159909e0a0c7872451cd3a9465fbca"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a091968e10e4121fb767a523e6118992e4dacff1064c42d4273025f24dd3171d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6215878416dc1bc4d857f1b99272e16fadec6e35da426b676ac12c1d85fe2b27"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4eef0b330f1333ec8396b1ace84b3ea1c9bf157c9045403fcde78409d2231d22"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a712b4f417c131c6b1f765b79dad18479f3e7b36d694ef09f2ca021cc1c4085f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e2fbd9fa55f545a1ba6f50edafd9966545c7bf04032eed8e616fdc67caeff42a"
+    manifest_sha256 "87e679200bdca8f7a80fa2ba5dd98e021a309842af7e4ef8a86fd8ffdf0724b8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d2d497bc7b33d10a90db7c137e86d8e1989ce8c49c3fcd4faf409d8f52aad1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "25d7cb5606cee145bed9b88d7ebd3a2eb90a0a57a23845054533bdfa8030fbc2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e80a4e7fde668266311c6ac95d5deb904c374a4082b952161439e3fb1fad737f"
+    sha256 cellar: :any,                 arm64_linux:       "4fa15a99d6bf32fe86f5a231be2521e9c92d8644c199e66c4587665980d0b297"
+    sha256 cellar: :any,                 x86_64_linux:      "24ac37068faa4b2e5f65a3073e9033fcd0b003f7d628a034efac0e5de3b575a2"
   end
 
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
   conflicts_with "nmh", because: "both install `dist` binaries"
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "cargo-dist")
@@ -27,7 +33,7 @@ class CargoDist < Formula
   test do
     # Show that we can use a different toolchain than the one provided by the `rust` formula.
     # https://github.com/Homebrew/homebrew-core/pull/134074#pullrequestreview-1484979359
-    ENV.prepend_path "PATH", Formula["rustup"].bin
+    ENV.prepend_path "PATH", formula_opt_bin("rustup")
     system "rustup", "set", "profile", "minimal"
     system "rustup", "default", "beta"
 

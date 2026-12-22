@@ -1,23 +1,24 @@
 class PlinkNg < Formula
   desc "Whole-genome association analysis toolset (PLINK 2.0)"
   homepage "https://www.cog-genomics.org/plink/2.0/"
-  url "https://github.com/chrchang/plink-ng/archive/refs/tags/v2.0.0-a.7.4.tar.gz"
-  version "2.0.0-a.7.4"
-  sha256 "370b8c6127deb5231b72a581f7869409db7fa314ef66e7b96553f621fdbe61a1"
+  url "https://github.com/chrchang/plink-ng/archive/refs/tags/v2.0.0-b.1.6.tar.gz"
+  version "2.0.0-b.1.6"
+  sha256 "04e38fb1f0f8dbca7d69f828aad9dfcdd6dab5e4e2e675471744640ee9f10218"
   license all_of: ["GPL-3.0-or-later", "LGPL-3.0-or-later"]
   head "https://github.com/chrchang/plink-ng.git", branch: "master"
 
   livecheck do
     url :stable
-    regex(/^v?(\d+(?:\.\d+)+-a\.\d+(?:\.\d+)*)$/i)
+    regex(/^v?(\d+(?:\.\d+)+-[ab]\.\d+(?:\.\d+)*)$/i)
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "2c938bae3db2ac57b0a02c473b4e84c2446f9d47c4def1511d44bfc47a90e56e"
-    sha256 cellar: :any, arm64_sequoia: "cebf9949bfed2c74805e614b72a50f6d8ecefbe0f11dff0ee4501a9004d8f870"
-    sha256 cellar: :any, arm64_sonoma:  "7de1a595536c9622e00c172c30f922bb689e35b826f4cc13f76b4883ea04d1d8"
-    sha256 cellar: :any, arm64_linux:   "62eae50f924b04b6dd3b363b15c7983cd6a787faed7d77e63de80ba090c2ae85"
-    sha256 cellar: :any, x86_64_linux:  "a103ff4f1dcb3fb17ba7593336dd9148183803aea72c31ce11429b1116ec8662"
+    manifest_sha256 "bf42eb9076bae414f59c372b7929358c89ec382a388cc2d4e0344244cbd1f6db"
+    sha256 cellar: :any, arm64_golden_gate: "a7c60ea5d3beff08e2e6019ef1a1d18e29456fb079fec33a9ac27826f4c4c8c4"
+    sha256 cellar: :any, arm64_tahoe:       "8b229c5b70095b930d7ecc8e3a56a17b6d8c6c5433ec6f064e4fa1f9f2e5110e"
+    sha256 cellar: :any, arm64_sequoia:     "0b2d7e426406e19798cd017bcc234dc6581a68083adc92d26883768050d92bb6"
+    sha256 cellar: :any, arm64_linux:       "bf333eb65921ce1dc57afcffceaf0f249d2c8e8db4f16631336625d6a5217a5f"
+    sha256 cellar: :any, x86_64_linux:      "51edf000c0752c2bc560d85c6dd99b4fb28376daf2f1b5e1ddb25c8cfcba27cd"
   end
 
   depends_on "zstd"
@@ -27,12 +28,14 @@ class PlinkNg < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     cd "2.0/build_dynamic" do
       # Link against zstd rather than the bundled copy.
       args = ["STATIC_ZSTD="]
       # OpenBLAS ships LAPACK and LAPACKE, so a single -lopenblas is enough.
-      args << "BLASFLAGS=-L#{formula_opt_lib("openblas")} -lopenblas" if OS.linux?
+      args += ["BLASFLAGS=-L#{formula_opt_lib("openblas")}", "BLASLIBS=-lopenblas"] if OS.linux?
 
       system "make", *args
       bin.install "plink2", "pgen_compress"
@@ -52,8 +55,8 @@ class PlinkNg < Formula
     system bin/"plink2", "--pfile", "dummy", "--make-bed", "--out", "binary"
     assert_path_exists testpath/"binary.bed"
 
-    # --pca goes through the BLAS/LAPACK backend.
-    system bin/"plink2", "--pfile", "dummy", "--pca", "2", "--out", "pca"
+    # --pca goes through the BLAS/LAPACK backend; it needs rare variants filtered.
+    system bin/"plink2", "--pfile", "dummy", "--maf", "0.05", "--pca", "2", "--out", "pca"
     assert_equal 2, (testpath/"pca.eigenval").read.lines.count
   end
 end

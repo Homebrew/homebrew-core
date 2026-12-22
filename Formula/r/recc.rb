@@ -1,17 +1,18 @@
 class Recc < Formula
   desc "Remote Execution Caching Compiler"
   homepage "https://buildgrid.gitlab.io/recc"
-  url "https://gitlab.com/BuildGrid/buildbox/buildbox/-/archive/1.4.23/buildbox-1.4.23.tar.gz"
-  sha256 "daa1bb21f3740675faaff7c268f2761e64ea84a9fa91d969594baad8ff7eb605"
+  url "https://gitlab.com/BuildGrid/buildbox/buildbox/-/archive/1.4.37/buildbox-1.4.37.tar.gz"
+  sha256 "aafd569070c50da24b8d64a04c63116e383a391a892d518d54e799985914ab6d"
   license "Apache-2.0"
   head "https://gitlab.com/BuildGrid/buildbox/buildbox.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "c8d83c970e7a99cb9f0bdcf428490aa5a4008cdc02ec6b57ecd2bf7af9444bd0"
-    sha256 arm64_sequoia: "c4a87b0b94700fbadf17cf039ec51ab97abedebb7d3a4ccc9d19b83affc3266d"
-    sha256 arm64_sonoma:  "547a1f9a76a86a7b7d4c054b7e26eb9d247e690bdf4e3e035f0ef387426df317"
-    sha256 arm64_linux:   "fbf03fd73049d906bb897e6b27ebb117c25efaaf1992bcdddf37950a22233bca"
-    sha256 x86_64_linux:  "ec1f0615bd7e5dc14513386d96fbf6bb1f8e4a01b9c911ca2b05110631abf64d"
+    manifest_sha256 "336fe7c70637ee4dab9819bd23d885b6843a00ec41814f4060c528598f8e6381"
+    sha256 arm64_golden_gate: "4939f31e5b3b8e12e42812dca5d7b884b5e4ef1f99940e454044cdd3d4bd87ae"
+    sha256 arm64_tahoe:       "8814cb1296131e387b2f1f0463ef3bba50af2ab07f9f1d6db6ba70458cac2298"
+    sha256 arm64_sequoia:     "a569e45567c3d791aa8701a8a7bda9ab7174179aed3707a31d7d2cde526b9bbe"
+    sha256 arm64_linux:       "ff0fc6e1c7618c0b78e54047473b6ac04411939c8e346a7360916b1eaaf57ec4"
+    sha256 x86_64_linux:      "99e8a4e3e9285bdeb1fda5d994689db3de5b99079ac5afdb8cfd0955c749f5f5"
   end
 
   depends_on "cmake" => :build
@@ -20,11 +21,9 @@ class Recc < Formula
   depends_on "pkgconf" => :build
   depends_on "tomlplusplus" => :build
   depends_on "abseil"
-  depends_on "c-ares"
   depends_on "grpc"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "protobuf"
-  depends_on "re2"
 
   uses_from_macos "curl"
 
@@ -35,8 +34,9 @@ class Recc < Formula
   on_linux do
     depends_on "pkgconf" => :build
     depends_on "util-linux"
-    depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     buildbox_cmake_args = %W[
@@ -59,6 +59,8 @@ class Recc < Formula
       -DWORKER=OFF
       -DRECC_CONFIG_PREFIX_DIR=#{etc}
     ]
+    buildbox_cmake_args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+
     system "cmake", "-S", ".", "-B", "build", *buildbox_cmake_args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

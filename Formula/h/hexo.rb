@@ -7,10 +7,13 @@ class Hexo < Formula
   head "https://github.com/hexojs/hexo.git", branch: "master"
 
   bottle do
+    manifest_sha256 "906cf1520c55a7a59969d4cfe947cf64be77b51c26212de1547d95e5ca987ccc"
     sha256 cellar: :any_skip_relocation, all: "7f0acb92d2031af07571b7cb9693a3639729a7cc2e89e60876acbb13ed3b4158"
   end
 
   depends_on "node"
+
+  allow_network_access!
 
   def install
     mkdir_p libexec/"lib"

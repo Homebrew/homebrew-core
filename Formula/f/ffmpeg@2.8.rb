@@ -7,7 +7,7 @@ class FfmpegAT28 < Formula
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  revision 8
+  revision 10
 
   livecheck do
     url "https://ffmpeg.org/olddownload.html"
@@ -15,12 +15,12 @@ class FfmpegAT28 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "bae260c1a31f316dd652f4303f8432c48fc204e24d4d43991dc87b05cc60499d"
-    sha256 arm64_sequoia: "4c4d7e61422afc7d4124be058dd4d9eabbcbb8c0412eb4ad5fd7a4cbbf9bcdc0"
-    sha256 arm64_sonoma:  "5094bd37d69bab6ade913ff8663081a7969ce23db6d72753eba941f338c7114a"
-    sha256 sonoma:        "32e4419502dac2f59cfe8c7b82506f00f152fab55c395bf0a0506ed2c464569e"
-    sha256 arm64_linux:   "7ed56e8b454a70d760824309e9a2241fa3fe29e0f750c8d18aec6c28af6ba028"
-    sha256 x86_64_linux:  "5b447d92a974d1a3fb96e0f0b2ac9761906de6d47d15b2f1834992b74670e44f"
+    manifest_sha256 "48b9c8c7511345238f06b64ea9998472e921d0e93a99763044b7ca42aef7f47e"
+    sha256 arm64_golden_gate: "4d74529afedb16225fbd50156a16f07da3b86fed8ab02ac961f6fef75cedc98f"
+    sha256 arm64_tahoe:       "459d813e048fda4bd2f664905071e88440853f1bc67463896cf8979ccbf48115"
+    sha256 arm64_sequoia:     "6c02546b4e6504b8480006bf2a2831fb3b9143d7c819e5d481030bee218ab5d6"
+    sha256 arm64_linux:       "4b21b48ec72693343b072d8a8504b480352b3813fb81097c61aa032e8213b73d"
+    sha256 x86_64_linux:      "035c430f7bceb8d2b80a8ca68fc7c606f927bac4dfc43fc4fb51f1255f6c28fc"
   end
 
   keg_only :versioned_formula
@@ -49,7 +49,7 @@ class FfmpegAT28 < Formula
   depends_on "libvorbis"
   depends_on "libvpx"
   depends_on "opencore-amr"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "opus"
   depends_on "rtmpdump"
   depends_on "sdl12-compat"
@@ -67,6 +67,15 @@ class FfmpegAT28 < Formula
     depends_on "alsa-lib"
     depends_on "zlib-ng-compat"
   end
+
+  # Backport fix for newer binutils
+  patch do
+    url "https://github.com/FFmpeg/FFmpeg/commit/effadce6c756247ea8bae32dc13bb3e6f464f0eb.patch?full_index=1"
+    sha256 "9800c708313da78d537b61cfb750762bb8ad006ca9335b1724dbbca5669f5b24"
+    type :backport
+  end
+
+  deny_network_access!
 
   def install
     # Work-around for build issue with Xcode 15.3

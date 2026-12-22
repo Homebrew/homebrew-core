@@ -3,9 +3,10 @@ require File.expand_path("../../Abstract/portable-formula", __dir__)
 class PortableOpenssl < PortableFormula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-4.0.2/openssl-4.0.2.tar.gz"
-  sha256 "736b467530f916737b7031310ccb21d8218c6229e61e8e160cd1d3458cd543a8"
+  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz"
+  sha256 "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
   license "Apache-2.0"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -26,8 +27,8 @@ class PortableOpenssl < PortableFormula
 
   resource "cacert" do
     # https://curl.se/docs/caextract.html
-    url "https://curl.se/ca/cacert-2026-08-13.pem"
-    sha256 "f66dff1bdf8f96060b8177976f8b7d9254bc89bc4db933d769f7384d28480bc9"
+    url "https://curl.se/ca/cacert-2026-12-03.pem"
+    sha256 "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12"
 
     livecheck do
       url "https://curl.se/docs/caextract.html"
@@ -76,6 +77,13 @@ class PortableOpenssl < PortableFormula
     # We therefore need to set the certificate path at runtime via an environment variable.
     # We however don't want to touch _other_ OpenSSL usages, so we change the variable name to differ.
     inreplace "include/internal/common.h", "\"SSL_CERT_FILE\"", "\"PORTABLE_RUBY_SSL_CERT_FILE\""
+
+    # Fix build with older glibc, where `strncmp` is a function-like macro
+    # and so cannot take two of its arguments from the `RESP` macro.
+    # Issue ref: https://github.com/openssl/openssl/issues/34131
+    inreplace "test/http_test.c",
+              "strncmp(sent + i, RESP(KEEP_ALIVE_HDR))",
+              "strncmp(sent + i, KEEP_ALIVE_HDR, sizeof(KEEP_ALIVE_HDR) - 1)"
 
     openssldir.mkpath
     system "perl", "./Configure", *(configure_args + arch_args)

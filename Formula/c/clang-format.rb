@@ -1,8 +1,8 @@
 class ClangFormat < Formula
   desc "Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript"
   homepage "https://clang.llvm.org/docs/ClangFormat.html"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.0/llvm-project-23.1.0.src.tar.xz"
-  sha256 "ab1f0e3ec52448c33e8782eaf0422504b87c7b016b22514653ee0d8fcee479ff"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+  sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
   version_scheme 1
@@ -15,12 +15,12 @@ class ClangFormat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5f3ee8c0073e95ecc7cb476cf0e4eb2647834696d0dd1e38985519f137a949b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "405b6f1e49b216b494f32039ac2001da55ee1dd0676581a370b7c3b6d19f0464"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e7dbf6aed2a4146ef7e74f5c6051bbd2cfbcabc28e124b323559d5e60db3e16a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5d5474a0d2bd14c2e373dcec910417e8ff3893b685d4e1f671a3a0104c74ddbe"
-    sha256 cellar: :any,                 arm64_linux:   "fb48f8de58ca5dfd77d452f16d758eb0796ad0a5796b23805c9a0dc5cc386e3d"
-    sha256 cellar: :any,                 x86_64_linux:  "adfa85df9733e646a626c4710d03f5f38cd7330439ad5a5b235449b918baed1e"
+    manifest_sha256 "89dfc5b434693335216d9b1e1834f5fe9bb87f064f87ed9b2866710cd230db3d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "653207b4c81b754e41f4960b86f7bf9e7fb57e2b00f8393a3264d5c4b007bae5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a208e4eb10b8893546d93bd3521616c4e10f333062e3f3a3043cf09a7806bdc1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8917098a9da3ff92e857334b58bb684b3abff94c0c75a58a9588d255b9d70e2f"
+    sha256 cellar: :any,                 arm64_linux:       "734723b4265a8cfe2ce8b35fb9722bfed3508ae86c4d0f73ddcda7802ddf663b"
+    sha256 cellar: :any,                 x86_64_linux:      "06d3408ad68e28a64de9395b198c72358c4bc15db087fa1229439110d67d24f6"
   end
 
   depends_on "cmake" => :build
@@ -30,6 +30,8 @@ class ClangFormat < Formula
   on_linux do
     keg_only "it conflicts with llvm"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", "llvm", "-B", "build",

@@ -6,16 +6,19 @@ class Atomicparsley < Formula
   sha256 "5bc9ac931a637ced65543094fa02f50dde74daae6c8800a63805719d65e5145e"
   license "GPL-2.0-or-later"
   version_scheme 1
+  compatibility_version 1
   head "https://github.com/wez/atomicparsley.git", branch: "master"
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "70e708c09ef763d61b8bba8195426c515a20408adbb3addb3c9e96316ad6f769"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "09957d7903f650b1f90891fe07b25109750396b1879ecc93427cef1d141a512d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ec3992fb93db9d6927cc5261cadb7b4e03f3802136c0c5fefefa0ac96fe934b5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5c590c6fdb51209e2b36b6bf290d72215cf768c6816da58f483021af4c8df5c0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "598edb090c4b9222ca0ebb0f6514acf735f9311e8fc03f3afcb0eb8a92210a3d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "05df26f40020528cbc1df0b9338257fd3bb2b2085c125985015be4b276e59b01"
+    manifest_sha256 "c80a180420a968287535e8c313dbb8641557ae2899724b3582f318aafd58fc01"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f280a009d0fec1a5463a33edd069f79d3e963dd4b9968e6c0ee42df5af6c4058"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70e708c09ef763d61b8bba8195426c515a20408adbb3addb3c9e96316ad6f769"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "09957d7903f650b1f90891fe07b25109750396b1879ecc93427cef1d141a512d"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ec3992fb93db9d6927cc5261cadb7b4e03f3802136c0c5fefefa0ac96fe934b5"
+    sha256 cellar: :any_skip_relocation, sonoma:            "5c590c6fdb51209e2b36b6bf290d72215cf768c6816da58f483021af4c8df5c0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "598edb090c4b9222ca0ebb0f6514acf735f9311e8fc03f3afcb0eb8a92210a3d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "05df26f40020528cbc1df0b9338257fd3bb2b2085c125985015be4b276e59b01"
   end
 
   depends_on "cmake" => :build
@@ -23,6 +26,8 @@ class Atomicparsley < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

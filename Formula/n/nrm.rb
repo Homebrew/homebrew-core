@@ -7,10 +7,13 @@ class Nrm < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "ed2c2176fcb415434c8dea1f70cb954b67c48ebf54755511c2e72c522720180a"
     sha256 cellar: :any_skip_relocation, all: "fe1e778553efe4a3562c5a800617a7c112c075961c42f1d7b0cd84f7884c5aa7"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -7,6 +7,7 @@ class ZshFSyH < Formula
   head "https://github.com/z-shell/F-Sy-H.git", branch: "main"
 
   bottle do
+    manifest_sha256 "601c11484773a734884a56d89a5deb8b044e4cfbf9cb850a69586a7febfe8992"
     sha256 cellar: :any_skip_relocation, all: "6f111e49b0f927b08af4194279c39a9191cd8ba6738fe8392fed01f4bb41bd47"
   end
 

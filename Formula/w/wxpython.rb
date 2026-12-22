@@ -1,17 +1,17 @@
 class Wxpython < Formula
   desc "Python bindings for wxWidgets"
   homepage "https://www.wxpython.org/"
-  url "https://files.pythonhosted.org/packages/3d/dd/026f6286f8beefcdd9551ad2e05b4e3edb45e638cdc067db211c53c950ce/wxpython-4.3.1.tar.gz"
-  sha256 "4e3a95b63175be8e10f0662de506a36d8cc6cb86ecc5b30ae880c8dafb34a0cd"
+  url "https://files.pythonhosted.org/packages/1d/2c/d37d8283387cf3a288300b7c5e2e84e754e4c6a91b6ff221591b5497baac/wxpython-4.4.0.tar.gz"
+  sha256 "0495b4b2cbcf575c3e623ad8953118521a8df7a4e277111055936a331b0a5983"
   license "LGPL-2.0-or-later" => { with: "WxWindows-exception-3.1" }
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5959abf9051bc6e3b58611bbbb2a9661180fd629b3208be9f7eb027dfbba7084"
-    sha256 cellar: :any, arm64_sequoia: "49736a27d51fe1746a6a48a23afcc0e5856f84a8eaeba51c255d471ba6214b4b"
-    sha256 cellar: :any, arm64_sonoma:  "d8ae9530fb20c86e77773dba1beb7887600f37603a5ae92be293d4b4916b42b3"
-    sha256 cellar: :any, sonoma:        "bfbb387d2f21f1cb4f5e589ca73e040914c04be752ca204870e015d3ea41e6fc"
-    sha256               arm64_linux:   "9a4c43dfef170d50b1e3f4679264d7a9f485ebee5f946ed5f463993bd8b7180a"
-    sha256               x86_64_linux:  "8ad63c8a655e368e6daeb8c26dceab15fe739b43e7042755b0d663485b5ccd84"
+    manifest_sha256 "e4552ae796eac0a07a849e5164e3ea22a7fc2b0b091cc5b0918690e334b16ffd"
+    sha256 cellar: :any, arm64_golden_gate: "a453f53b06fa495bb9f67b7da1f2cf02ea564f0c3bff8560956f02d4723e7d12"
+    sha256 cellar: :any, arm64_tahoe:       "cd7a0e85be69cc8017e8c9fe198c836e17932e1463ccac8eaabf0404402d901b"
+    sha256 cellar: :any, arm64_sequoia:     "d3863878461beddde0ca835f53028022895e28ee7a7d6934d40d8d5c9f9be53a"
+    sha256               arm64_linux:       "fa4a22c1b9ce831b76a6031c01c6b8c0dcf262c13741a068f721c94bb83e0014"
+    sha256               x86_64_linux:      "6a4bf848112a7af5b9eaa4a3cfae95c29f1068541d90d6d3576e14d20c165934"
   end
 
   depends_on "cython" => :build
@@ -20,7 +20,7 @@ class Wxpython < Formula
   depends_on "sip" => :build
   depends_on "numpy"
   depends_on "pillow"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "wxwidgets"
 
   on_linux do
@@ -34,15 +34,17 @@ class Wxpython < Formula
   # and reports it as an attribute, so `constexpr` members get a setter and fail to build.
   patch :DATA
 
+  deny_network_access!
+
   def install
-    wxwidgets = deps.find { |dep| dep.name.match?(/^wxwidgets(@\d+(\.\d+)*)?$/) }.to_formula
+    wxwidgets = dep("wxwidgets").to_formula
     wx_config = wxwidgets.opt_bin/"wx-config-#{wxwidgets.version.major_minor}"
     ENV["WX_CONFIG"] = wx_config.to_s
 
-    ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages(python)
+    ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages(python3)
     ENV.cxx11
     ENV["DOXYGEN"] = formula_opt_bin("doxygen")/"doxygen"
-    system python3, "-u", "build.py", "dox", "touch", "etg", "sip", "build_py",
+    system python3, "-u", "build_wxpy.py", "dox", "touch", "etg", "sip", "build_py",
                    "--release",
                    "--use_syswx",
                    "--prefix=#{prefix}",

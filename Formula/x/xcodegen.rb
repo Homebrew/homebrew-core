@@ -1,23 +1,31 @@
 class Xcodegen < Formula
   desc "Generate your Xcode project from a spec file and your folder structure"
   homepage "https://github.com/yonaskolb/XcodeGen"
-  url "https://github.com/yonaskolb/XcodeGen/archive/refs/tags/2.46.0.tar.gz"
-  sha256 "c83c7bd70255b0ddf4116dadce16bdf0e5939165b43a544e124de294ec84aa27"
+  url "https://github.com/yonaskolb/XcodeGen/archive/refs/tags/2.49.1.tar.gz"
+  sha256 "191adae3226625dffb78ffbad8a5cab4c974ece70e204e70ce9597b7e6258a8a"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/yonaskolb/XcodeGen.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "69a3584c1c9118cd37e45565b8679e1c84663e783e720c68e85ef6000a52c870"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0f06608766b94ca4ca5eb380ff38abfa908015f05c7f0eef41f22ac2a97c4288"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e23b1e8501ad0276d810f41d195ad30787e55634e845c039d4ce015491455dba"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d0e021076a96894c2d48a51003e99ab4885130f69ea922a67de8bef3062c5a50"
+    manifest_sha256 "c85cca5d2175e2531f7bf74c8a804c6bd931145473cc85f5b63ea53c9f62ed3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ddb4a526bcecce56489d315d8931a2cfa90c70fb9770ff553ce12411b665036"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "48098dd30491f87dee619129028383d1cc2cd203bb21c7e97d12715a32a77062"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "118005d5942cea9a1cb625c01ee0e87754592c226edff01b82f0bd6903c07b98"
   end
 
   depends_on xcode: ["15.3", :build]
   depends_on :macos
 
   uses_from_macos "swift"
+
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
   def install
     system "swift", "build", *std_swift_args

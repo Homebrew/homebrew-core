@@ -1,9 +1,10 @@
 class Nano < Formula
   desc "Free (GNU) replacement for the Pico text editor"
   homepage "https://www.nano-editor.org/"
-  url "https://www.nano-editor.org/dist/v9/nano-9.2.tar.xz"
-  sha256 "05ecb99247b782e8a5b3a25ed4101dd034b0236902f7449bc9795b717642f7e9"
+  url "https://www.nano-editor.org/dist/v9/nano-9.4.tar.xz"
+  sha256 "f3b688f50d7458cd6cfcea1200a8dad7405fe92da7036200eb7ecf42480c99be"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url "https://www.nano-editor.org/download.php"
@@ -11,12 +12,12 @@ class Nano < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "24cf2e6f138405f03f4c2046d0f58834ce7053173a6dea804ccbd68ac8431832"
-    sha256 arm64_sequoia: "5588644e4e2f679372054e2517908ef55c27dd0ba6576cb2ad0b23fb3e35fce5"
-    sha256 arm64_sonoma:  "dbd94f5a2b070ac8c28c0595164ea032d5f5182f9c679196845cac26b8782e0b"
-    sha256 sonoma:        "17ce193c79cd948b1aa49f995827047bf4e431ff58b3e192ab78959ce6581fa1"
-    sha256 arm64_linux:   "c48b12b15a0874080dd90bab4beee81ec7eb677dbd4452c1729ba66d8d3be28f"
-    sha256 x86_64_linux:  "2bd358680b8e96ebb1d3a8c4353612a4123ecd63aea7018eb3e1399457095549"
+    manifest_sha256 "2b0273199626fdaccd4ca33d21e8afc55e0129ac18a23bbd0b239582a430f322"
+    sha256 arm64_golden_gate: "98ecf5bf6c253ffb196afa1d2d339e1e4eca6f1b185c2243cd5d5492a6980e93"
+    sha256 arm64_tahoe:       "87e35cea140dcc16bed4876aba641920c8fee2491f5664ba6286410b7ba1b332"
+    sha256 arm64_sequoia:     "7a854c68f7480f71053554de355285b3d8176450981df17991081986987fde96"
+    sha256 arm64_linux:       "6ca0391d6e2455b7c0159b561fc2a3456d36a320a76541e1d74aa41348ebea6a"
+    sha256 x86_64_linux:      "b345c16e8f0b728008d948c10412d596c6bbccaa4fa2050c71b115cd07c55c35"
   end
 
   head do
@@ -42,6 +43,8 @@ class Nano < Formula
   on_linux do
     depends_on "libmagic"
   end
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?

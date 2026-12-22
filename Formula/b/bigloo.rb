@@ -1,8 +1,8 @@
 class Bigloo < Formula
   desc "Scheme implementation with object system, C, and Java interfaces"
   homepage "https://www-sop.inria.fr/indes/fp/Bigloo/"
-  url "https://www-sop.inria.fr/indes/fp/Bigloo/download/bigloo-4.7a.tar.gz"
-  sha256 "4425c37f499e2df1a7be3334ae8520fd76214733d9d9fe97b2fba71d1c4cf63b"
+  url "https://www-sop.inria.fr/indes/fp/Bigloo/download/bigloo-4.7b.tar.gz"
+  sha256 "06271cc3da5c164d7fb4a5dc29c442f13d4f4b48319e63c40f8bfa12dc39f22c"
   license "GPL-2.0-or-later"
   head "https://github.com/manuel-serrano/bigloo.git", branch: "master"
 
@@ -12,12 +12,13 @@ class Bigloo < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "11f7b488d0a97682bdd9a21520fb44c86b68c35d9b07654732a9805cab999ae0"
-    sha256 arm64_sequoia: "590f9170ba36f83430d2ed9fdb2f043ef66ae237baa567842721a72de09bd997"
-    sha256 arm64_sonoma:  "bb9b651b527caa4736a17ae09e98b56b48a1654b741d59ed3075826389e86963"
-    sha256 sonoma:        "80c07844cddc69479f05e9344afaf486f82c0dc67e0149e9300c66a79f3d14c4"
-    sha256 arm64_linux:   "45843491137d0e4d47f649464784636973f2f784f01577fd5134130a332d6db6"
-    sha256 x86_64_linux:  "5431a4fb5ad2aba6aa3fb7d8d695df6a5544e5f4b5acef5a00b602abda9fe026"
+    rebuild 1
+    manifest_sha256 "513b19e1cc3fbf3bf2088b48fbbc70297cc54be4c78f0d984370a6e3b3c614e9"
+    sha256 arm64_golden_gate: "d4a98348d2651cdb124603b9032418875b906dfc443f206abbe38dd8c9a40f7e"
+    sha256 arm64_tahoe:       "a75e58d36fd68cac86fc79db90752199ba7cb5726c033441b0242a0635d7e135"
+    sha256 arm64_sequoia:     "b9d60b1a1aafabfc1ade5ff39f9a2a87b6fc1aff1809ad331d92a9938ec9dbf5"
+    sha256 arm64_linux:       "c53fb3352cd374d23be5286bbc00f3b254f8233412fc8a51a60fc22edcaf369d"
+    sha256 x86_64_linux:      "c808ccc3d85e2544761b7723959a76b0e1052d99ae1be40e31a10daf709ac040"
   end
 
   depends_on "autoconf" => :build
@@ -26,27 +27,46 @@ class Bigloo < Formula
   depends_on "pkgconf" => :build
 
   depends_on "bdw-gc"
-  depends_on "gmp"
   depends_on "libunistring"
   depends_on "libuv"
-  depends_on "openjdk"
-  depends_on "openssl@3"
+  # configure runs `java -noverify`, which JDK 27 removed
+  # https://github.com/manuel-serrano/bigloo/pull/157
+  depends_on "openjdk@25"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "sqlite"
 
+  uses_from_macos "zip" => :build
+
   on_linux do
     depends_on "alsa-lib"
+    depends_on "gmp"
   end
+
+  deny_network_access!
 
   def install
     # Force bigloo not to use vendored libraries
-    inreplace "configure", /(^\s+custom\w+)=yes$/, "\\1=no"
+    inreplace "configure", /(^\s+custom\w+)=yes(;?)$/, "\\1=no\\2"
+    rm_r(%w[
+      gc
+      gmp
+      libbacktrace
+      libunistring
+      libuv
+      pcre
+      pcre2
+    ])
 
-    # configure doesn't respect --mandir or MANDIR
-    inreplace "configure", "$prefix/man/man1", "$prefix/share/man/man1"
+    openssl = dep("openssl")
+    ENV.append_to_cflags "-I#{openssl.opt_include}"
+    ENV.append "LDFLAGS", "-L#{openssl.opt_lib}"
 
-    # configure doesn't respect --infodir or INFODIR
-    inreplace "configure", "$prefix/info", "$prefix/share/info"
+    # These need to be passed after --prefix
+    install_args = %W[
+      --infodir=#{info}
+      --mandir=#{man}
+    ]
 
     args = %w[
       --customgc=no
@@ -58,6 +78,9 @@ class Bigloo < Formula
       --disable-flac
       --jvm=yes
     ]
+    # Record the keg-only JDK so the JVM backend does not depend on `PATH`
+    openjdk_bin = dep("openjdk").opt_bin
+    args << "--javaprefix=#{openjdk_bin}"
 
     if OS.mac?
       args << "--os-macosx"
@@ -66,7 +89,9 @@ class Bigloo < Formula
       args << "--disable-libbacktrace"
     end
 
-    system "./configure", *args, *std_configure_args
+    # configure reads the Java version from the first line of `javac -version`, which `_JAVA_OPTIONS` pushes down
+    with_env(_JAVA_OPTIONS: nil) { system "./configure", *args, *std_configure_args, *install_args }
+    ENV.deparallelize
     system "make"
     system "make", "install"
 

@@ -2,18 +2,18 @@ class Stanc3 < Formula
   desc "Stan transpiler"
   homepage "https://github.com/stan-dev/stanc3"
   url "https://github.com/stan-dev/stanc3.git",
-      tag:      "v2.39.0",
-      revision: "739471362446086911f1d6472c19ae0749c366ea"
+      tag:      "v2.40.0",
+      revision: "d58446e631b02cacc5355e373defc6092a684554"
   license "BSD-3-Clause"
-  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "801baa07706b72c4d489abdff6ed987b71be14c85caa878fe4ba196c42ab3f21"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8b1807dcba8574e4eadd96d6e25e894560125921a103ef3a09c534dac80593a2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e3e42a84e539e4a08369f282f2ddb9fca1bec5ea1cb89c705f70eaf6e327bd42"
-    sha256 cellar: :any_skip_relocation, sonoma:        "77703df7b945ecbe94f40cd97d5ef4b0fa491110a16f4c7db2457d3bf56ee19e"
-    sha256                               arm64_linux:   "f896cb1a403c1ead0df52f40637511b7dd6ea94dad519af28029a68aa5a8762e"
-    sha256                               x86_64_linux:  "5d1a3c2fa48e2069cd36174d384fe74b92c5acc79bb7f1eb583e89723bf618d6"
+    rebuild 2
+    manifest_sha256 "c1d3102249c9ed4aa077cbf885057ec0ea10a93ae10b54da9d75916ce6b98bca"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8362ae6dd79629b93881fdbc40a4703ca5cad38465677f52fb55f7107faf8f6d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "688c52bc95aa7193e6e7bf88735e2744f3d5e19a457b5a4f28f467f34e14c030"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f9a0e754136b9f6377f4b8e9f4c328cfff3e6b20c39b8bf4b5a05df5b59b50d5"
+    sha256                               arm64_linux:       "8ce8ffa68f0223ffcd047f88dec02f4710915ef5a53ae4988f7732847335fd51"
+    sha256                               x86_64_linux:      "cc823a4d9674fd493e389edea82d8f8a4a4120bcee68537e27eb08320264970f"
   end
 
   depends_on "ocaml" => :build
@@ -21,7 +21,7 @@ class Stanc3 < Formula
 
   uses_from_macos "unzip" => :build
 
-  resource "homebrew-testfile" do
+  resource "homebrew-testfile", :test do
     url "https://raw.githubusercontent.com/stan-dev/stanc3/2e833ac746a36cdde11b7041fe3a1771dec92ba6/test/integration/good/algebra_solver_good.stan"
     sha256 "44e66f05cc7be4d0e0a942b3de03aed1a2c2abd93dbd5607542051d9d6ae2a0b"
   end
@@ -29,19 +29,15 @@ class Stanc3 < Formula
   deny_network_access!
 
   def fetch
-    # Workaround to build with OCaml 5.5.0
-    inreplace "stanc.opam" do |s|
-      s.gsub! '"ocaml" {= "4.14.1"}', '"ocaml" {>= "4.14.1"}'
-      s.gsub! '"core" {= "v0.16.1"}', '"core" {= "v0.17.2"}'
-      s.gsub! '"ppx_deriving" {= "5.2.1"}', '"ppx_deriving" {= "6.1.1"}'
-    end
-
     system "opam", "init", "--compiler=ocaml-system", "--disable-sandboxing", "--no-setup"
-    system "opam", "install", ".", "--deps-only", "--download-only"
+    # Dune 3.25 fails on the parser: https://github.com/ocaml/dune/issues/17030
+    system "opam", "pin", "add", "--no-action", "dune", "3.24.2"
+    # Upstream pins an exact OCaml version, so build against ours instead
+    system "opam", "install", ".", "--deps-only", "--download-only", "--ignore-constraints-on=ocaml"
   end
 
   def install
-    system "opam", "install", ".", "--deps-only"
+    system "opam", "install", ".", "--deps-only", "--ignore-constraints-on=ocaml"
     system "opam", "exec", "--", "dune", "subst"
     system "opam", "exec", "--", "dune", "build", "@install"
 
@@ -54,6 +50,6 @@ class Stanc3 < Formula
     system bin/"stanc", "algebra_solver_good.stan"
     assert_path_exists testpath/"algebra_solver_good.hpp"
 
-    assert_match "stanc3 v#{version}", shell_output("#{bin}/stanc --version")
+    assert_match version.to_s, shell_output("#{bin}/stanc --version")
   end
 end

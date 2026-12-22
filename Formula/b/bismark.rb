@@ -1,23 +1,36 @@
 class Bismark < Formula
   desc "Bisulfite read mapper and methylation caller"
   homepage "https://github.com/FelixKrueger/Bismark"
-  url "https://github.com/FelixKrueger/Bismark/archive/refs/tags/bismark-rust-v3.1.0.tar.gz"
-  sha256 "638d7b068031b23fca9c3b3ca5a6b0db675a4da9d48975420fa642b584b5e411"
+  url "https://github.com/FelixKrueger/Bismark/archive/refs/tags/bismark-rust-v3.6.0.tar.gz"
+  sha256 "98dc84c27167fd749f98cf461109aa6cf1341554a0be0dd9d46b89dcf165ad7c"
   license "GPL-3.0-only"
   head "https://github.com/FelixKrueger/Bismark.git", branch: "master"
 
+  livecheck do
+    url :stable
+    regex(/^bismark-rust-v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "293fda0368b8b74019e9999819cd01eaa624b4acec7394e590cb4ba8af0ac1d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d9ef6da69cbacb0b255dbae4b26a2a360c47862da106b45ec1a80fe3322686fd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ef1a51e4e571ea64730c9c5d57cafe3c245d49ed42f8bdee14a1338e7ac5234a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2831e88732c534227cde21ca650ba6b6522948b30dd522d52c6786e3ef0c1e1e"
-    sha256 cellar: :any,                 arm64_linux:   "ebd1d990d2b691b3f5fa28fa47432d93cc93bb6f845731a168e9ddf564f26e58"
-    sha256 cellar: :any,                 x86_64_linux:  "d235111cdfe3f691965eabe31f6cee0a0442fa1d6145da3be3f6aa7ad02c0824"
+    manifest_sha256 "1344a9ae2d24ea70351147ae9de91fff8bc71748547a20b0c2311f28f5ae9e3d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "592f9fc422436137bb26273aa36bf7b0851e041f901a5adedeeda720a91245c3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba5f61620432375f5dfec8588cd59fcfa391375cc74a932d631b43ca4d132ee5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7afa7542066861d3fb58bc727320fc73f7e06ef9dc69370918ebf29ab3456095"
+    sha256 cellar: :any,                 arm64_linux:       "cb632bd993687f2985e8a5eea5f2c5ef6b55a8e543fd928d0c123a597145c43f"
+    sha256 cellar: :any,                 x86_64_linux:      "6959c73042ce633eed3a698dde4606880bca09f6b902420220e10f83f461252e"
   end
 
   depends_on "rust" => :build
   depends_on "bowtie2"
   depends_on "minimap2"
+
+  deny_network_access!
+
+  def fetch
+    cd "rust" do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "rust/bismark")

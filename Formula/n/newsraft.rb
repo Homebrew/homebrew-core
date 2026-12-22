@@ -1,32 +1,30 @@
 class Newsraft < Formula
   desc "Terminal feed reader"
   homepage "https://codeberg.org/newsraft/newsraft"
-  url "https://codeberg.org/newsraft/newsraft/archive/newsraft-0.37.tar.gz"
-  sha256 "725fdbf4c14d87eb7e926aebd9b116f540dca812bea02e73078070156d986ad4"
+  url "https://codeberg.org/newsraft/newsraft/archive/newsraft-0.38.tar.gz"
+  sha256 "60da202448e104687c429a6d7b227ec7d038f7b906001dda594c78847efcc378"
   license "ISC"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3c085a1531896f6539db6f83e6bd691187933d105f2706866b4873eecc693e90"
-    sha256 cellar: :any, arm64_sequoia: "2742670f0ccd78da167aee8a3bb54d31fde6da625a6a4918ea5accea745c47e2"
-    sha256 cellar: :any, arm64_sonoma:  "e0d7d367e2050be474a00b29ada76a7488836a1ad7ebd1245a73a886b894065e"
-    sha256 cellar: :any, sonoma:        "e88480402758470672d11ed32ac885d47e63cbd1d859f0f66d0af8e2ae549f12"
-    sha256 cellar: :any, arm64_linux:   "449cfc643d7f9dc8f350c5dee1e6833422057cb1a955de213e11602d5da4747f"
-    sha256 cellar: :any, x86_64_linux:  "ffcdf22a4e0616b5d88321e3ed9592510414333b4b5bb0de6d9334a14f6b11dd"
+    rebuild 1
+    manifest_sha256 "cce91d787e6f89d65015d8c6cfcc67ffd1db5499339d24449e9bcdcf824f426b"
+    sha256 cellar: :any, arm64_golden_gate: "439f6a32b802e819a793c6527b696a8b6acea958f375d6965a28f2ff3f9b81b9"
+    sha256 cellar: :any, arm64_tahoe:       "50a1d1e0a9b550eacc3217e18b09ce3bbadd8f79b287dd4bd3a1a6b6662e71a2"
+    sha256 cellar: :any, arm64_sequoia:     "e6ea6e3ff50c294750d26c43eeec6f53249f69ef66923c27dcf38fc83e7cfa90"
+    sha256 cellar: :any, arm64_linux:       "acac3d159d460d70e9e0fdf7f221641caecf70fb54f31a44033a8eff38d94c9f"
+    sha256 cellar: :any, x86_64_linux:      "6d9a9449e232052f208023ace8c7830f6bf60b3330bd3f121fce0b24d2b25700"
   end
 
-  depends_on "scdoc" => :build
   depends_on "gumbo-parser"
 
   uses_from_macos "curl"
   uses_from_macos "expat"
   uses_from_macos "sqlite"
 
-  def install
-    # On macOS `_XOPEN_SOURCE` masks cfmakeraw() / SIGWINCH; override FEATURECFLAGS.
-    featureflags = "-D_DEFAULT_SOURCE -D_BSD_SOURCE"
-    featureflags << " -D_DARWIN_C_SOURCE" if OS.mac?
+  deny_network_access!
 
-    system "make", "FEATURECFLAGS=#{featureflags}"
+  def install
+    system "make"
     system "make", "install", "PREFIX=#{prefix}"
   end
 
@@ -38,5 +36,10 @@ class Newsraft < Formula
 
     system "#{bin}/newsraft -l test 2>&1 || :"
     assert_match "[INFO] Okay... Here we go", File.read("test")
+
+    (testpath/"feeds").write <<~BASH
+      $(echo '{"items":[{"date_modified":"2000-01-01T00:00:00"}]}')
+    BASH
+    system bin/"newsraft", "-f", "feeds", "-d", ":memory:", "-e", "reload-all"
   end
 end

@@ -1,9 +1,9 @@
 class Libopenmpt < Formula
   desc "Software library to decode tracked music files"
   homepage "https://lib.openmpt.org/libopenmpt/"
-  url "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.9+release.autotools.tar.gz"
-  version "0.8.9"
-  sha256 "d7ce84fd05d686c4bcf66af40eae857afa371442db60eeda3f874bd6cf6fc318"
+  url "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.11+release.autotools.tar.gz"
+  version "0.8.11"
+  sha256 "8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class Libopenmpt < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7fa95901574c63a2e4863d37577db90f1caa20fd23268bb60a304146152007a7"
-    sha256 cellar: :any, arm64_sequoia: "b35d010368d620a701419a6f3a3c668c8e6c5d937ae8a683652610b5a75e318c"
-    sha256 cellar: :any, arm64_sonoma:  "628cf4d4ececb7dbb49d5a99f39661a7c2a5a00899dff8470d982cabe65c468e"
-    sha256 cellar: :any, sonoma:        "977b0cbf8014f9e371f96272342a004a1358352e2aaed547f18959bbd1a7b4cc"
-    sha256 cellar: :any, arm64_linux:   "82b02cf0fb7452ad246a2a2e682ca52dc90ef80a2ca338d659feb6d182c6b31d"
-    sha256 cellar: :any, x86_64_linux:  "c2173a50782078aff526c0fc51cf1a35599f78dd3239fa322814621251f0ec31"
+    manifest_sha256 "e2aff60502387aeaaaec7f18c8f89621899152d6a39b4b556f08fc9a9692d161"
+    sha256 cellar: :any, arm64_golden_gate: "e1a49d5ed3c7025aca384834572cc7d8e6a89b0489426a11e065e9415fac34ee"
+    sha256 cellar: :any, arm64_tahoe:       "346c980598f5b03d743cb000cb0709d9172dfa0f7e2e6e9f139df030b0c3e908"
+    sha256 cellar: :any, arm64_sequoia:     "69766ff8b13b5a0ed764093a233a94c4fe9c5d0a79cdf1b8b088dac8f1d30772"
+    sha256 cellar: :any, arm64_linux:       "41542d298ac7f27ef0db87122611c1ec9760fa264646436df488ce878bd830e9"
+    sha256 cellar: :any, x86_64_linux:      "14bba2529bef291591b15854f6336f039f69448dddd18257be4176c904262c30"
   end
 
   depends_on "pkgconf" => :build
@@ -35,6 +35,13 @@ class Libopenmpt < Formula
     depends_on "zlib-ng-compat"
   end
 
+  resource "homebrew-mystique.s3m", :test do
+    url "https://api.modarchive.org/downloads.php?moduleid=54144#mystique.s3m"
+    sha256 "e9a3a679e1c513e1d661b3093350ae3e35b065530d6ececc0a96e98d3ffffaf4"
+  end
+
+  deny_network_access!
+
   def install
     system "./configure", "--disable-silent-rules",
                           *std_configure_args
@@ -43,11 +50,6 @@ class Libopenmpt < Formula
   end
 
   test do
-    resource "homebrew-mystique.s3m" do
-      url "https://api.modarchive.org/downloads.php?moduleid=54144#mystique.s3m"
-      sha256 "e9a3a679e1c513e1d661b3093350ae3e35b065530d6ececc0a96e98d3ffffaf4"
-    end
-
     resource("homebrew-mystique.s3m").stage do
       output = shell_output("#{bin}/openmpt123 --probe mystique.s3m")
       assert_match "Success", output

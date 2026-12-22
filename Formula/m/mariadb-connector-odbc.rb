@@ -1,9 +1,9 @@
 class MariadbConnectorOdbc < Formula
   desc "Database driver using the industry standard ODBC API"
   homepage "https://mariadb.org/download/?tab=connector&prod=connector-odbc"
-  url "https://archive.mariadb.org/connector-odbc-3.2.9/mariadb-connector-odbc-3.2.9-src.tar.gz"
-  mirror "https://fossies.org/linux/misc/mariadb-connector-odbc-3.2.9-src.tar.gz/"
-  sha256 "5062f491f7189ba32352a9834777886dfbc64a107bb0e2e50921dd6ae2bd18ad"
+  url "https://archive.mariadb.org/connector-odbc-3.2.11/mariadb-connector-odbc-3.2.11-src.tar.gz"
+  mirror "https://fossies.org/linux/misc/mariadb-connector-odbc-3.2.11-src.tar.gz/"
+  sha256 "73a0510996fe8709b553c13baf3f70a658ffa9135ca076c275b67d0f1a19f213"
   license "LGPL-2.1-or-later"
 
   livecheck do
@@ -18,36 +18,27 @@ class MariadbConnectorOdbc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "09f87fd4c0502b249fd72332f2fbe85a2b9184ae189ccff1f9a1b1ff78f6b845"
-    sha256 cellar: :any, arm64_sequoia: "ffd0a58eba76d4434319d170602256cb2c18b5d1182306a712320f45a711f8bc"
-    sha256 cellar: :any, arm64_sonoma:  "bf33a22cb5e79a66f74ca08f2387801e20c343fc16789c2a46a502ebbfd56179"
-    sha256 cellar: :any, sonoma:        "616d424ae62016620e3d9116f7c208eaf250227ada9cc247ead3e8214a799e2d"
-    sha256 cellar: :any, arm64_linux:   "0335130359241a3724615c13e6790c07298557c1b972b4ada44cd3e788b923d6"
-    sha256 cellar: :any, x86_64_linux:  "678b773b91fe9df520e42e1b27cc958234a927ab778bc2ba56a30079946dc556"
+    manifest_sha256 "d57f279401224682babcf8528b5b30da775a6b9739c309ab4093952965ed387e"
+    sha256 cellar: :any, arm64_golden_gate: "5e5fec4e94ab1a5782edda6a7ca083b94b8764f8130c94621e80c95dbfd080d8"
+    sha256 cellar: :any, arm64_tahoe:       "eb1f42e650000044b3b767ed18302b7489fb4d0b79b7500146d097f02fb95491"
+    sha256 cellar: :any, arm64_sequoia:     "8d868d0fae3161f704b9c53416b942c4a86bab9724d6f091fb6f2b0c220b420c"
+    sha256 cellar: :any, arm64_linux:       "b529472ea035a7faab822d7bdb2f08f9f78baba8b2bc1e5d9131b41e50cbdbd2"
+    sha256 cellar: :any, x86_64_linux:      "6a1a21a7cad2c11070e335b65db1a0cacf80d108f9a1cf469526014a3a7e1c06"
   end
 
   depends_on "cmake" => :build
   depends_on "mariadb-connector-c"
-  depends_on "openssl@3"
   depends_on "unixodbc"
+
+  deny_network_access!
 
   def install
     ENV.append_to_cflags "-I#{formula_opt_include("mariadb-connector-c")}/mariadb"
-    ENV.append "LDFLAGS", "-L#{formula_opt_lib("mariadb-connector-c")}/mariadb"
-    ENV.append "LDFLAGS", "-Wl,-rpath,#{formula_opt_lib("mariadb-connector-c")}/mariadb" if OS.linux?
-    args = [
-      "-DMARIADB_LINK_DYNAMIC=1",
-      "-DWITH_SSL=OPENSSL",
-      "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}",
-      "-DWITH_IODBC=0",
-      "-DICONV_INCLUDE_DIR=/usr/include",
+    args = %w[
+      -DMARIADB_LINK_DYNAMIC=ON
+      -DWITH_IODBC=OFF
+      -DWITH_SSL=OPENSSL
     ]
-
-    if OS.mac?
-      # Workaround 3.1.11 issues finding system's built-in -liconv
-      # See https://jira.mariadb.org/browse/ODBC-299
-      args << "-DICONV_LIBRARIES=#{MacOS.sdk_path}/usr/lib/libiconv.tbd"
-    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
 

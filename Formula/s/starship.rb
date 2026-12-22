@@ -1,18 +1,18 @@
 class Starship < Formula
   desc "Cross-shell prompt for astronauts"
   homepage "https://starship.rs/"
-  url "https://github.com/starship/starship/archive/refs/tags/v1.26.0.tar.gz"
-  sha256 "8c95e8a6c596b29ac192104eae00dd991e8c8fd66083fd2b34d6b223a5803a59"
+  url "https://github.com/starship/starship/archive/refs/tags/v1.28.1.tar.gz"
+  sha256 "5594f98715739cd399f5ffccedafe1ae3b159985d8bcd6cbc73ccf7e1b2c2c34"
   license "ISC"
   head "https://github.com/starship/starship.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "03bf72371780986602090f39f79f00f1128b869208c1104ef48f33a3f2cead8d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "017f6dceb462c623b3b9f8ba9b1a892d82309147399eb6ddfd6c5f08ad4c935a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2ba11703b70f71d1fc1dc30c5ed3f3f522b9ec621c0f50a1ef0287da72d6650d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fa69d2c0402500321035bb6d1f54205c5c64c2a40e8abb98e0f297e42cca2ad3"
-    sha256 cellar: :any,                 arm64_linux:   "74c2fdb6e9bcb1e4c0642a87828d27b61aa9aece643fb99bdb9b2e6faaadcfe5"
-    sha256 cellar: :any,                 x86_64_linux:  "92af67c387b7a2433fcbad26f9ca6ee7791bbdfe4e62c170f5ac0a143118da41"
+    manifest_sha256 "40aee4ce6522c53c6fe0cabeb2da48ed4d6de6336cf170c52b77558261089ebd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6c42a1ae43b3904146099507a20e718b738b7737daaff49f82d86e736c3c11a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3370fc5f43fcc996d65f17c488b2d77000ca6445a0e61013ee160f325f11d06f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b607cb377f9acc4864aaf364cd5e17419510553a86737f556a1fd52e67536048"
+    sha256 cellar: :any,                 arm64_linux:       "fe40748ffb33e77d2015fa18020ca9e38570aa3fc6c346b7c4a1415458a7a45f"
+    sha256 cellar: :any,                 x86_64_linux:      "b80db4cb4723845ce7fb98abce43c33121fc1827ae52c26c84ee553e3d3924f9"
   end
 
   depends_on "cmake" => :build
@@ -22,6 +22,12 @@ class Starship < Formula
   on_linux do
     depends_on "dbus"
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

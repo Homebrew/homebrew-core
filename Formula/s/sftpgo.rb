@@ -1,20 +1,31 @@
 class Sftpgo < Formula
   desc "Fully featured SFTP server with optional HTTP/S, FTP/S and WebDAV support"
   homepage "https://sftpgo.com/"
-  url "https://github.com/drakkan/sftpgo/releases/download/v2.7.5/sftpgo_v2.7.5_src_with_deps.tar.xz"
-  sha256 "2c7eb3a01c6a2dc67d13408302428a056032e42d57bbb74ba92ac24f68f35aff"
+  url "https://github.com/drakkan/sftpgo/releases/download/v2.8.0/sftpgo_v2.8.0_src_with_deps.tar.xz"
+  sha256 "413835f3e5b5f3b8ef86b6c0ae9cbc5a8127e5ed12d1fdad5e6bd5a7e8b8ace3"
   license "AGPL-3.0-only"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 arm64_tahoe:   "607f9998c1da9a53ac0fadc8a446b9f67c13b3fdbec7f89e18e50f9d4aff9426"
-    sha256 arm64_sequoia: "11da1147e3bdbf666efb6a72330329f1f5536ef85ea5d4e18d567dd8d9a8edf6"
-    sha256 arm64_sonoma:  "f35001f697e3a90747043687ee5225fa761553bac23f35d44bebcad20bba755a"
-    sha256 sonoma:        "4d7ab634713e677e161a760b47273d9d4c071665da2ab953eb909026c9d6e8d2"
-    sha256 arm64_linux:   "5ec906426ccb8cd02a3201fd86abe773a8e49cf85aa98d39c9b990daafd12f5f"
-    sha256 x86_64_linux:  "edb38eb39c753b69796c9d82387c222f2f3ef241017d76fc5bb5afa72cbf5a98"
+    manifest_sha256 "fbebcf1803c60eef6ab66f3a68d0d30fc313973ce5c25afd476939608e03a9a3"
+    sha256 arm64_golden_gate: "60e55e6af6d7430109f288eee29310214637c771446bb8cac1b6252f63abb3bf"
+    sha256 arm64_tahoe:       "dc472f6f576a01ab436041527d020a03ab2a9d319bd6f2fa7c9be41dc67a9610"
+    sha256 arm64_sequoia:     "3cabcbd9da9052901b4c8c637a1385fda9ad2df5ef28a7f55d6efd3ef492780f"
+    sha256 arm64_linux:       "21d965613b705008a90ed776775f4adab5672cbde72c7f2c19d9c4e29b3b7a7f"
+    sha256 x86_64_linux:      "2f9c506ad6704e5d89794a0ae390237f7438e2e51c572e0334d4b507e6e18583"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
@@ -73,13 +84,10 @@ class Sftpgo < Formula
     ENV["SFTPGO_SFTPD__BINDINGS__0__ADDRESS"] = "127.0.0.1"
     ENV["SFTPGO_SFTPD__HOST_KEYS"] = "#{testpath}/id_ecdsa,#{testpath}/id_ed25519"
     ENV["SFTPGO_LOG_FILE_PATH"] = ""
-    pid = spawn bin/"sftpgo", "serve", "--config-file", "#{pkgetc}/sftpgo.json"
-
-    sleep 5
-    assert_match expected_output, shell_output("curl -s 127.0.0.1:#{http_port}/healthz")
-    system "ssh-keyscan", "-p", sftp_port.to_s, "127.0.0.1"
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+    with_test_process(bin/"sftpgo", "serve", "--config-file", "#{pkgetc}/sftpgo.json") do
+      sleep 5
+      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{http_port}/healthz")
+      system "ssh-keyscan", "-p", sftp_port.to_s, "127.0.0.1"
+    end
   end
 end

@@ -1,8 +1,8 @@
 class Aspectj < Formula
   desc "Aspect-oriented programming for Java"
   homepage "https://eclipse.dev/aspectj/"
-  url "https://github.com/eclipse-aspectj/aspectj/releases/download/V1_9_25_1/aspectj-1.9.25.1.jar"
-  sha256 "c1209b5b0f561422b2a906e5af765954231b8530ee0c5d91c6267cc34f6f9034"
+  url "https://github.com/eclipse-aspectj/aspectj/releases/download/V1_9_27/aspectj-1.9.27.jar"
+  sha256 "903dd70ddf2ea2ac81efa29a2fbd5ed47d76af711557fc289f4664c77cbf1cab"
   license "EPL-2.0"
 
   livecheck do
@@ -17,19 +17,21 @@ class Aspectj < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9c09914feef8da7857dfb8c9be43e7f50c46ca782d7bdb590a1126e95243b91c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "23cd98455d550e53b70e559b2ca3e43bed5d7bff0d9567155e56576d148ef549"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5d62738ef87457eec9bc3476fefa11e7960cf19bf58d6708cda9cfcc5d293a12"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c929a1ab5004dd2627c2735a2074a263be0e6f85b28b2484ff210faee7429e19"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "839fa3722ae5f6fce7105e0920dc3438b491a18bdf61759e4d2ec6e508727f2a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "94eac9e44a68ca55a717ba53ac02745d962d4d5c9d88cca780988bbefb55610d"
+    manifest_sha256 "6f66a40e3c8a6ba50b0595a9276689a69c20430393049e1bdb3b4933e33463f9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d70e4f59ccaafeffa77427411e24b89925c396c67dbbe9328f1c089c8e92ac8a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae28a75f1f27bff6a4306655002263f8474d91065966b44665d02baf167ff8ef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae28a75f1f27bff6a4306655002263f8474d91065966b44665d02baf167ff8ef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9214a3c82901e5737f168a3e0b1d351e10f2a9f21d482e6fe75d24d816b71dd9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a4a1f36203a12cb62fd25bfefd43be31f75f8845e73d17b3e771371be6245d68"
   end
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     mkdir_p "#{libexec}/#{name}"
-    system "#{Formula["openjdk"].bin}/java", "-jar", "#{name}-#{version}.jar", "-to", "#{libexec}/#{name}"
+    system formula_opt_bin("openjdk")/"java", "-jar", "#{name}-#{version}.jar", "-to", "#{libexec}/#{name}"
     bin.install Dir["#{libexec}/#{name}/bin/*"]
     bin.env_script_all_files libexec/"#{name}/bin", Language::Java.overridable_java_home_env
     chmod 0555, Dir["#{libexec}/#{name}/bin/*"] # avoid 0777

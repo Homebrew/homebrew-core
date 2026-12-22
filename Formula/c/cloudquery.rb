@@ -1,8 +1,8 @@
 class Cloudquery < Formula
   desc "Data movement tool to sync data from any source to any destination"
   homepage "https://www.cloudquery.io"
-  url "https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.42.2.tar.gz"
-  sha256 "26fa091509597cb51b1feed91540962f17df9cc13aa2d41e2f2f4a9042e7c8ea"
+  url "https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.52.1.tar.gz"
+  sha256 "13fc1c37a0c7483ee15390c704377a05d0bcf9f7719586be599f741c00d71dc8"
   license "MPL-2.0"
   head "https://github.com/cloudquery/cloudquery.git", branch: "main"
 
@@ -12,14 +12,21 @@ class Cloudquery < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e7763e368852bc0d4199a25228af87edc4541e98856457b2d41507b0df81aa62"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e7763e368852bc0d4199a25228af87edc4541e98856457b2d41507b0df81aa62"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e7763e368852bc0d4199a25228af87edc4541e98856457b2d41507b0df81aa62"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d1692db3d11979f9bad3f262dbf450c4cad0ba71631e6aaec0820077bcdb5ff0"
-    sha256 cellar: :any,                 x86_64_linux:  "ebf00951d454930a9e4cfae90955f1176bf0d9ab63cfa1b9142ca426c7382f6a"
+    manifest_sha256 "cd5ad00d94dd89afd3620ce7a176277d7185b9e44b39e4e9eb3956a34c3c1898"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1d4233e8132d8834d47dbb1e37fe92ae9bcfcf503cf650ff9f9bb15e1efbea4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c1d4233e8132d8834d47dbb1e37fe92ae9bcfcf503cf650ff9f9bb15e1efbea4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c1d4233e8132d8834d47dbb1e37fe92ae9bcfcf503cf650ff9f9bb15e1efbea4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f94dca7ae637a6ee2e6c59aabdd3e2d9700f08302177c45897d86bb27793cdf"
+    sha256 cellar: :any,                 x86_64_linux:      "80e22e07a2c2647cb946f825a0ad7247b08075a6f750f398ed932a75936fc030"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download", "-C", "cli"
+  end
 
   def install
     cd "cli" do

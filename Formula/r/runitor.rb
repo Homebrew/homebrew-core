@@ -12,17 +12,25 @@ class Runitor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "16b11e9362646966797e2658e3cb248bf62a4fb18993bd77cb221ceca82a7770"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5126ca445a8d5515158165a2de556eba26e2371ea5bcf18d4c6b6cd382781f1c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5126ca445a8d5515158165a2de556eba26e2371ea5bcf18d4c6b6cd382781f1c"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "5126ca445a8d5515158165a2de556eba26e2371ea5bcf18d4c6b6cd382781f1c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0effd12000e9ee680cabca8c05a25dc33df6dd0816d6c5337f22eb7e4b2c4e89"
-    sha256 cellar: :any_skip_relocation, ventura:       "0effd12000e9ee680cabca8c05a25dc33df6dd0816d6c5337f22eb7e4b2c4e89"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "07e21132d3392dee21baf84f985077d200e6c68004a44f342a94ec9c15bff883"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "385c34c59826cd643af53842d7517eab4a8315aa21705a7e7ce58cba0782eaf1"
+    manifest_sha256 "8801e727f7216e493a89e3b9d26c122535c3591b94f5fbdd913c931efb292413"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1855dfd307d6f72334d87b6d2cb348eb2da1ea0dcfbcadd66bed213e6e7363e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "16b11e9362646966797e2658e3cb248bf62a4fb18993bd77cb221ceca82a7770"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5126ca445a8d5515158165a2de556eba26e2371ea5bcf18d4c6b6cd382781f1c"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "5126ca445a8d5515158165a2de556eba26e2371ea5bcf18d4c6b6cd382781f1c"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "5126ca445a8d5515158165a2de556eba26e2371ea5bcf18d4c6b6cd382781f1c"
+    sha256 cellar: :any_skip_relocation, sonoma:            "0effd12000e9ee680cabca8c05a25dc33df6dd0816d6c5337f22eb7e4b2c4e89"
+    sha256 cellar: :any_skip_relocation, ventura:           "0effd12000e9ee680cabca8c05a25dc33df6dd0816d6c5337f22eb7e4b2c4e89"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "07e21132d3392dee21baf84f985077d200e6c68004a44f342a94ec9c15bff883"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "385c34c59826cd643af53842d7517eab4a8315aa21705a7e7ce58cba0782eaf1"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/runitor"

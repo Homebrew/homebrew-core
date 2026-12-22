@@ -1,19 +1,18 @@
 class Muon < Formula
   desc "Meson-compatible build system"
   homepage "https://muon.build"
-  url "https://git.sr.ht/~lattis/muon/archive/0.6.0.tar.gz"
-  sha256 "5300e58c4b4d43e3026856004c79d746075aaa9d9e66d76ba9f32ce249495b81"
+  url "https://git.sr.ht/~lattis/muon/archive/0.7.1.tar.gz"
+  sha256 "967a99ade648a850807d5637c80d55043ded34556e9dcbfec8736d6de52f96c5"
   license "GPL-3.0-only"
-  revision 1
   head "https://git.sr.ht/~lattis/muon", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9bce6352af4d970a3b54f28a21601f5348a15a564d5e7533c2ee1fcac824573a"
-    sha256 cellar: :any, arm64_sequoia: "19129ebd38d6de26680e50a50aa89535456ac8b1b2fa45c99114849541292f2b"
-    sha256 cellar: :any, arm64_sonoma:  "a6c7d5852da7a68dafb411b8c8e87e651151eb1bfbd35cefd4ce0a3750a0d13c"
-    sha256 cellar: :any, sonoma:        "38d553b4ccd78ae8c5f46aef7a36f4262771b3e4a7642a57bdc72ca8402714e7"
-    sha256               arm64_linux:   "40dce766e246b6c82ebd7980f023919acf99e33d84a55fde0c2fe1597f0e8570"
-    sha256               x86_64_linux:  "ca66c70c23f9b9f31826d84de3bd608e7c6ee576695f9249b35ad3b33a189464"
+    manifest_sha256 "690dea364fe48d6c95427480ec3822457e490977e55d4ef6727adfd4ee4ac151"
+    sha256 cellar: :any, arm64_golden_gate: "608de2f0b59f4f90f53bcb672f80fc5ef667c765fccd5fbd3b5757560c7270fe"
+    sha256 cellar: :any, arm64_tahoe:       "6a06d19a10745b5542c47fa256e1a4e2aad1ac463f26c934cd725a88e33ac100"
+    sha256 cellar: :any, arm64_sequoia:     "59f7bd9f474e181add4df42cb1f1aea5f47034a3efc9d2430945e8e01b07b525"
+    sha256 cellar: :any, arm64_linux:       "c65de661c70bcece4a36074d5d4813e19e015f5d5e18faf983c444b554695f50"
+    sha256 cellar: :any, x86_64_linux:      "19192c0d609d75bb852b84a33dca8e555f1a65200463595eacbcdd9d78daa49f"
   end
 
   depends_on "meson" => :build
@@ -24,10 +23,7 @@ class Muon < Formula
 
   uses_from_macos "curl"
 
-  # Build against the libpkgconf 3.0.0 API (pkgconf_client_init args; tuple_find -> variable_eval_name)
-  # https://lists.sr.ht/~lattis/muon/patches/70538
-  # https://todo.sr.ht/~lattis/muon/145
-  patch :DATA
+  deny_network_access!
 
   def install
     args = %w[
@@ -66,35 +62,3 @@ class Muon < Formula
     assert_equal "hi", shell_output("build/hello").chomp
   end
 end
-
-__END__
-diff --git a/src/external/pkgconfig_libpkgconf.c b/src/external/pkgconfig_libpkgconf.c
-index ee4697fe..c58c3cdf 100644
---- a/src/external/pkgconfig_libpkgconf.c
-+++ b/src/external/pkgconfig_libpkgconf.c
-@@ -40,7 +40,11 @@ muon_pkgconf_init(struct workspace *wk, struct pkgconf_client *c, enum machine_k
- {
- 	TracyCZoneAutoS;
- 	c->personality = pkgconf_cross_personality_default();
--	pkgconf_client_init(&c->client, error_handler, NULL, c->personality);
-+	pkgconf_client_init(&c->client, error_handler, NULL, c->personality
-+#if defined(LIBPKGCONF_VERSION) && LIBPKGCONF_VERSION >= 20991
-+		, NULL, NULL
-+#endif
-+	);
-
- 	struct obj_array *pkg_config_path;
- 	{
-@@ -263,7 +267,11 @@ apply_variable(pkgconf_client_t *client, pkgconf_pkg_t *world, void *_ctx, int m
- 	pkgconf_pkg_t *pkg = dep->match;
-
- 	if (pkg != NULL) {
-+#if defined(LIBPKGCONF_VERSION) && LIBPKGCONF_VERSION >= 20995
-+		var = pkgconf_variable_eval_name(client, &pkg->vars, ctx->var);
-+#else
- 		var = pkgconf_tuple_find(client, &pkg->vars, ctx->var);
-+#endif
- 		if (var != NULL) {
- 			*ctx->res = make_str(ctx->wk, var);
- 			found = true;
-

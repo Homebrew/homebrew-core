@@ -1,21 +1,27 @@
 class Upterm < Formula
   desc "Instant terminal sharing"
   homepage "https://upterm.dev"
-  url "https://github.com/owenthereal/upterm/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "263ef7af78f8fd0c6f480204b435ac4269b5baf04626c73ae92521b0c061a642"
+  url "https://github.com/owenthereal/upterm/archive/refs/tags/v0.41.1.tar.gz"
+  sha256 "f5d5cc664b2859e67cb6437206daebee28b14b4a22be8fa3991e9a8c809b291d"
   license "Apache-2.0"
   head "https://github.com/owenthereal/upterm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5bbf90b05ccf41009779c7798f4afe9e9b7a8c65ea245170c74da1833df984f1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "de54de15b763907b158d9b0a1abc13192de0c7e7b4b39335620e9319ce0c3ea0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5bf828853e7714e8cde042fbc8ad9ab8a0aeda9455c4fd9a26333782a2bc4edc"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8ff935dbc0911bf38813fbb29aded3bca052fe7953b5bf6303a4793e859201f3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3210c8019d8fb81110343513b59ceca5652996e57f00de277a9a1024e6a0fc2f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0170f7e15a1ce265ac40afcd3375a5dfcb8b28f044791fbd8ca10b1e67d39f73"
+    manifest_sha256 "72801f29df5a82eb2ecbd7eefb3a5185b9496bae34de35a8a78461ea76d14e08"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d6dfdd19c29b968c5bb58eb022eb81cfde33f778f1a3337fdb24787a3aff6a9c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c759623c5b837db67a7437c07100d2d8701fbbc3f106dba471e7539fbadab9c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6252f27b825d0de37ecde1bf7f901e22766e72b5205de63f0fa76bb0f388981e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fd84bfb75e3f11339e21957457722045aafe6a8cb02a2cf73b97197167b8c364"
+    sha256 cellar: :any,                 x86_64_linux:      "b377d628ae59ae340953bf73a5c8123e95c554a397790e4a9d33ec5d276524f1"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

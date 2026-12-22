@@ -1,8 +1,8 @@
 class Buildkit < Formula
   desc "Concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit"
   homepage "https://github.com/moby/buildkit"
-  url "https://github.com/moby/buildkit/archive/refs/tags/v0.33.0.tar.gz"
-  sha256 "c365476e1b10e27a2ab809e3a7a6dcd0647a60fa6e8917799b894d4127af7306"
+  url "https://github.com/moby/buildkit/archive/refs/tags/v0.35.2.tar.gz"
+  sha256 "7912de3a25c79658ce09e48fdc54da27b46d4c118b7d1290b90c0b2e6b932c45"
   license "Apache-2.0"
   head "https://github.com/moby/buildkit.git", branch: "master"
 
@@ -15,14 +15,17 @@ class Buildkit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ca2eca5d1ea6c115a1494155f842b92dfe744bdda681f4311b46f99e25a8e753"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca2eca5d1ea6c115a1494155f842b92dfe744bdda681f4311b46f99e25a8e753"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ca2eca5d1ea6c115a1494155f842b92dfe744bdda681f4311b46f99e25a8e753"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cadc0c70cef2471e1e27eba8106c7a69853ea8d71d7ecc621609abf4dea708ad"
-    sha256 cellar: :any,                 x86_64_linux:  "3a80704b804aae9cee4426a02eafd58bb9264dd96d89e914a0ae56d47a0009a4"
+    manifest_sha256 "04784c328d6ae0a98e562bc3e2b9aa1e2c9391af16b31e667700149848e7c588"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "775860feefe0570ac9e63bfb7ca4997267a11db5f2d7afa39729222dc48a02be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "775860feefe0570ac9e63bfb7ca4997267a11db5f2d7afa39729222dc48a02be"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "775860feefe0570ac9e63bfb7ca4997267a11db5f2d7afa39729222dc48a02be"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9a8d63a3cb0e471fcecefc56fadbb121ade0bc73c76fd8e7eace9cda83fe4e4e"
+    sha256 cellar: :any,                 x86_64_linux:      "798c87e37f68914b9bcdfb1f663d88ed44f766540e24cf38933b1e8bb823fba7"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     revision = build.head? ? Utils.git_short_head : tap.user

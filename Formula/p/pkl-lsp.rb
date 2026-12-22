@@ -1,8 +1,8 @@
 class PklLsp < Formula
   desc "Language server for Pkl"
   homepage "https://pkl-lang.org/lsp/current/index.html"
-  url "https://github.com/apple/pkl-lsp/releases/download/0.8.0/pkl-lsp-0.8.0.jar"
-  sha256 "06f9de45a21aa7a16bf5c052513521f98793cd9c57036b9368fcad799e96a8ff"
+  url "https://github.com/apple/pkl-lsp/releases/download/0.10.0/pkl-lsp-0.10.0.jar"
+  sha256 "389d2b906cf00473c07ead77cc2ebef092cad8445f27c33d25a664fcc5310fd2"
   license "Apache-2.0"
 
   livecheck do
@@ -11,10 +11,13 @@ class PklLsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "2f3103d3aaea1f14614ff9984f513ff8e0c49a7d25238720e89b32f7c165ce27"
+    manifest_sha256 "6b9452f48fe1208e7955a7810d08b280f59abd192866c42e4bad6bd96f24e90e"
+    sha256 cellar: :any_skip_relocation, all: "12314f09107a25fae81f91051e0f9d6bafe31dc9cabb941230f31b5cc172bc0c"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "pkl-lsp-#{version}.jar" => "pkl-lsp.jar"
@@ -42,7 +45,6 @@ class PklLsp < Formula
       stdin.write "Content-Length: #{json.size}\r\n\r\n#{json}"
       stdin.close
       sleep 1
-      sleep 2 if OS.mac? && Hardware::CPU.intel?
       Process.kill("TERM", w.pid)
       assert_match(/^Content-Length: \d+/i, stdout.readline)
     end

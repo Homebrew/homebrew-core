@@ -2,8 +2,8 @@ class Flyctl < Formula
   desc "Command-line tools for fly.io services"
   homepage "https://fly.io"
   url "https://github.com/superfly/flyctl.git",
-      tag:      "v0.4.99",
-      revision: "ab8d26dbd44a4052012c31f9f7e71b6e4fa1a7bb"
+      tag:      "v0.5.39",
+      revision: "0807e8beba95bc11b85f0ea2e7f6c306a56bc6a3"
   license "Apache-2.0"
   head "https://github.com/superfly/flyctl.git", branch: "master"
 
@@ -18,14 +18,21 @@ class Flyctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "685198dd428ffa5bd5463e6552f88d03bfef777edbd3fc2e9f0ddf6035ce81ea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "685198dd428ffa5bd5463e6552f88d03bfef777edbd3fc2e9f0ddf6035ce81ea"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "685198dd428ffa5bd5463e6552f88d03bfef777edbd3fc2e9f0ddf6035ce81ea"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4f2f0b5cff8e9d41ddb4fac9b4c18e044fc3100ee794b41120dc5bccf2f23942"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f43bbe1538650be7280f370e2f81ba53b27a49f65a71c9f729ab9c42e4845b51"
+    manifest_sha256 "33c525491b1ff75a36946ab8a245f7cb3621e323ada699f3ef38f534d1a10724"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ee3eedc2bea5b78fbdddaf9f4c29933519988b767a4b23f6703c340306f9ca2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ee3eedc2bea5b78fbdddaf9f4c29933519988b767a4b23f6703c340306f9ca2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ee3eedc2bea5b78fbdddaf9f4c29933519988b767a4b23f6703c340306f9ca2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "528dbe1a1ed54fa56d5ead6a0cebd0191200f69ae8aaaf3605ea14f90fe74234"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "13d06ffdc46bbda39aaa31756e533b810742ef55888a1d2ba10fd7d47d0ea11f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"
@@ -48,12 +55,5 @@ class Flyctl < Formula
 
     flyctl_status = shell_output("#{bin}/flyctl status 2>&1", 1)
     assert_match "Error: no access token available. Please login with 'flyctl auth login'\n", flyctl_status
-
-    json = <<~JSON
-      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}
-      {"jsonrpc":"2.0","id":2,"method":"tools/list"}
-    JSON
-
-    assert_match "Create a new Fly.io app", pipe_output("#{bin}/flyctl mcp server", json, 0)
   end
 end

@@ -3,8 +3,12 @@ class OpencvAT4 < Formula
   homepage "https://opencv.org/"
   url "https://github.com/opencv/opencv/archive/refs/tags/4.14.0.tar.gz"
   sha256 "ee8fb9b30eb60850431b4656447080e3737b56e45719c92b67f245950609f86e"
-  license "Apache-2.0"
-  revision 7
+  license all_of: [
+    "Apache-2.0",
+    "BSD-3-Clause", # modules/xfeatures2d/src/kaze/, 3rdparty/ittnotify/, ...
+    "MIT",          # modules/gapi/src/3rdparty/vasot
+  ]
+  revision 16
   compatibility_version 2
 
   livecheck do
@@ -13,11 +17,12 @@ class OpencvAT4 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "66d864706dea684765b03e343d7b1078df4262e1e13495c2c13b8e9804ab5736"
-    sha256 arm64_sequoia: "208b95703416fa73e420999125e10d42758542ce52c603a6ae8340651a16c037"
-    sha256 arm64_sonoma:  "01480c467ae49c4ce67244aa38672fae9019ea0a68bf9d1ebc9df3792307d3b8"
-    sha256 arm64_linux:   "dbfe81ec5bb437e3e419ca2d5dd30064055184e6e7ce1366883d85d181473982"
-    sha256 x86_64_linux:  "ddbac244c404d7f02854e3a4fc77e63e6fcecdb16ab777621265c79aae95b093"
+    manifest_sha256 "1c9d2e9a5f0cab18bd5621a83280c5c4eee452c28efee1013a95475f9d7fc236"
+    sha256 arm64_golden_gate: "deee9960dc7897c0ff6427318a39af0418789dca473bc52644e8412139de055b"
+    sha256 arm64_tahoe:       "73c0b455658dd40a640a91d25219b8b7368ab2ea77891a6a089de3202accdfda"
+    sha256 arm64_sequoia:     "33ca76d9b9e248a30bff7c19ab57401a8797ccaaa9c81b0e799f684696afc5b0"
+    sha256 arm64_linux:       "e7cd62d13b0e155a5aa672957ba77119f2739879a69cd9c9843ae4cdacf215b9"
+    sha256 x86_64_linux:      "27945e863bb4afa09e6196c5e7d097b2c45c25a75f7ac238d598b1fc8ce19973"
   end
 
   keg_only :versioned_formula
@@ -25,6 +30,7 @@ class OpencvAT4 < Formula
   deprecate! date: "2026-10-09", because: :unsupported
   disable! date: "2027-07-09", because: :unsupported
 
+  depends_on "ade" => :build
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "python-setuptools" => :build
@@ -37,10 +43,9 @@ class OpencvAT4 < Formula
   depends_on "glog"
   depends_on "harfbuzz"
   depends_on "jpeg-turbo"
-  depends_on "jsoncpp"
   depends_on "libpng"
   depends_on "libtiff"
-  depends_on "numpy"
+  depends_on "numpy" => :no_linkage
   depends_on "openblas"
   depends_on "openexr"
   depends_on "openjpeg"
@@ -52,17 +57,12 @@ class OpencvAT4 < Formula
   depends_on "vtk"
   depends_on "webp"
 
-  on_macos do
-    depends_on "glew"
-    depends_on "imath"
-    depends_on "libarchive"
-  end
-
   on_linux do
     depends_on "cairo"
     depends_on "gdk-pixbuf"
     depends_on "glib"
     depends_on "gtk+3"
+    depends_on "jsoncpp"
     depends_on "zlib-ng-compat"
   end
 
@@ -72,6 +72,68 @@ class OpencvAT4 < Formula
 
     livecheck do
       formula :parent
+    end
+
+    # Backport missing iostream include
+    patch do
+      url "https://github.com/opencv/opencv_contrib/commit/b57ddd9c3fa4873bc6832c74155b0054779b0c1f.patch?full_index=1"
+      sha256 "83c5e812d5786a700cb4f0db02264a16140e5f3ee426e03bf789298d43b102ec"
+      type :backport
+    end
+  end
+
+  # ARM-only but not using on_arm block so that autobump can update resource
+  resource "kleidicv" do
+    url "https://gitlab.arm.com/kleidi/kleidicv/-/archive/26.03/kleidicv-26.03.tar.gz"
+    sha256 "1bb4078fd215565f3906c33f76a00e7b843328965230d765afcd0d51141c434f"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/opencv/opencv/refs/tags/#{LATEST_VERSION}/hal/kleidicv/kleidicv.cmake"
+      regex(/KLEIDICV_SRC_COMMIT "(\d+(?:\.\d+)+)"/i)
+    end
+  end
+
+  resource "wechat_qrcode" do
+    url "https://github.com/WeChatCV/opencv_3rdparty/archive/a8b69ccc738421293254aec5ddb38bd523503252.tar.gz"
+    version "a8b69ccc738421293254aec5ddb38bd523503252"
+    sha256 "7a16ad6ca511c620c2a4cbef2c7cf1ff5c31bd530ac7b43ee2ea8481683df20a"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/opencv/opencv_contrib/refs/tags/#{LATEST_VERSION}/modules/wechat_qrcode/CMakeLists.txt"
+      regex(/wechat_qrcode_commit_hash "(\h+)"/i)
+    end
+  end
+
+  resource "xfeatures2d/boostdesc" do
+    url "https://github.com/opencv/opencv_3rdparty/archive/34e4206aef44d50e6bbcd0ab06354b52e7466d26.tar.gz"
+    version "34e4206aef44d50e6bbcd0ab06354b52e7466d26"
+    sha256 "d93c783cdf799da7e4a9209d169390424c4c198c1c9b5eeb78ffc890afe5f332"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/opencv/opencv_contrib/refs/tags/#{LATEST_VERSION}/modules/xfeatures2d/cmake/download_boostdesc.cmake"
+      regex(/OPENCV_3RDPARTY_COMMIT "(\h+)"/i)
+    end
+  end
+
+  resource "xfeatures2d/vgg" do
+    url "https://github.com/opencv/opencv_3rdparty/archive/fccf7cd6a4b12079f73bbfb21745f9babcd4eb1d.tar.gz"
+    version "fccf7cd6a4b12079f73bbfb21745f9babcd4eb1d"
+    sha256 "e9abccbabcace092e5424073168cc86d422585d15d25569f01fb6503b109e0e1"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/opencv/opencv_contrib/refs/tags/#{LATEST_VERSION}/modules/xfeatures2d/cmake/download_vgg.cmake"
+      regex(/OPENCV_3RDPARTY_COMMIT "(\h+)"/i)
+    end
+  end
+
+  resource "face_landmark_model.dat" do
+    url "https://raw.githubusercontent.com/opencv/opencv_3rdparty/8afa57abc8229d611c4937165d20e2a2d9fc5a12/face_landmark_model.dat"
+    version "8afa57abc8229d611c4937165d20e2a2d9fc5a12"
+    sha256 "eeab592db2861a6c94d592a48456cf59945d31483ce94a6bc4d3a4e318049ba3"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/opencv/opencv_contrib/refs/tags/#{LATEST_VERSION}/modules/face/CMakeLists.txt"
+      regex(/__commit_hash "(\h+)"/i)
     end
   end
 
@@ -90,8 +152,16 @@ class OpencvAT4 < Formula
     resolves "https://github.com/opencv/opencv/pull/29662"
   end
 
+  deny_network_access!
+
   def install
     resource("contrib").stage buildpath/"opencv_contrib"
+    %w[build_shared build_static].each do |builddir|
+      resource("wechat_qrcode").stage buildpath/builddir/"downloads/wechat_qrcode"
+      resource("xfeatures2d/boostdesc").stage buildpath/builddir/"downloads/xfeatures2d"
+      resource("xfeatures2d/vgg").stage buildpath/builddir/"downloads/xfeatures2d"
+      resource("face_landmark_model.dat").stage buildpath/builddir/"share/opencv#{version.major}/testdata/cv/face"
+    end
 
     # Avoid Accelerate.framework
     ENV["OpenBLAS_HOME"] = formula_opt_prefix("openblas")
@@ -99,15 +169,6 @@ class OpencvAT4 < Formula
     # Remove bundled libraries to make sure formula dependencies are used
     libdirs = %w[ffmpeg libjasper libjpeg libjpeg-turbo libpng libtiff libwebp openexr openjpeg protobuf tbb zlib]
     libdirs.each { |l| rm_r(buildpath/"3rdparty"/l) }
-
-    # VTK 9.6 stopped transitively including <iostream>;
-    # viz uses std::cout/endl directly.
-    # PR refs: https://github.com/opencv/opencv_contrib/pull/4085
-    inreplace "opencv_contrib/modules/viz/src/vtk/vtkVizInteractorStyle.cpp" do |s|
-      s.sub! '#include "../precomp.hpp"', "#include <iostream>\n\\0"
-      s.gsub!(/^(\s*)cout (<<.* )endl;$/, "\\1std::cout \\2std::endl;")
-    end
-    inreplace "opencv_contrib/modules/viz/src/widget.cpp", '#include "precomp.hpp"', "#include <iostream>\n\\0"
 
     args = %W[
       -DCMAKE_CXX_STANDARD=17
@@ -132,6 +193,7 @@ class OpencvAT4 < Formula
       -DOPENCV_GENERATE_PKGCONFIG=ON
       -DPROTOBUF_UPDATE_FILES=ON
       -DWITH_1394=OFF
+      -DWITH_AVIF=OFF
       -DWITH_CUDA=OFF
       -DWITH_EIGEN=ON
       -DWITH_FFMPEG=ON
@@ -147,11 +209,18 @@ class OpencvAT4 < Formula
       -DBUILD_opencv_python2=OFF
       -DBUILD_opencv_python3=ON
       -DPYTHON3_EXECUTABLE=#{python3}
+      -Dade_DIR=#{Formula["ade"].opt_pkgshare}
     ]
+
+    # Requires closed-source, pre-built Intel IPP library
+    args << "-DWITH_IPP=OFF"
 
     args += if OS.mac?
       # Requires closed-source, pre-built Orbbec SDK on macOS
-      ["-DWITH_OBSENSOR=OFF"]
+      %w[
+        -DWITH_OBSENSOR=OFF
+        -DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs
+      ]
     else
       # Disable precompiled headers and force opencv to use brewed libraries on Linux
       %W[
@@ -162,24 +231,21 @@ class OpencvAT4 < Formula
         -DOPENEXR_ILMTHREAD_LIBRARY=#{formula_opt_lib("openexr")}/libIlmThread.so
         -DPNG_LIBRARY=#{formula_opt_lib("libpng")}/libpng.so
         -DPROTOBUF_LIBRARY=#{formula_opt_lib("protobuf")}/libprotobuf.so
-        -DPROTOBUF_INCLUDE_DIR=#{Formula["protobuf"].include}
-        -DPROTOBUF_PROTOC_EXECUTABLE=#{Formula["protobuf"].bin}/protoc
+        -DPROTOBUF_INCLUDE_DIR=#{formula_opt_include("protobuf")}
+        -DPROTOBUF_PROTOC_EXECUTABLE=#{formula_opt_bin("protobuf")}/protoc
         -DTIFF_LIBRARY=#{formula_opt_lib("libtiff")}/libtiff.so
         -DWITH_V4L=OFF
         -DZLIB_LIBRARY=#{formula_opt_lib("zlib-ng-compat")}/libz.so
       ]
     end
 
+    if Hardware::CPU.arm64?
+      resource("kleidicv").stage buildpath/"kleidicv"
+      args << "-DKLEIDICV_SOURCE_PATH=#{buildpath}/kleidicv"
+    end
+
     # Ref: https://github.com/opencv/opencv/wiki/CPU-optimizations-build-options
     ENV.runtime_cpu_detection
-    if Hardware::CPU.intel? && build.bottle?
-      cpu_baseline = if OS.mac? && MacOS.version.requires_sse42?
-        "SSE4_2"
-      else
-        "SSSE3"
-      end
-      args += %W[-DCPU_BASELINE=#{cpu_baseline} -DCPU_BASELINE_REQUIRE=#{cpu_baseline}]
-    end
 
     system "cmake", "-S", ".", "-B", "build_shared", *args, *std_cmake_args
     inreplace "build_shared/modules/core/version_string.inc", "#{Superenv.shims_path}/", ""
@@ -214,9 +280,6 @@ class OpencvAT4 < Formula
     system ENV.cxx, "-std=c++17", "test.cpp", "-I#{include}/opencv4", "-o", "test",
                     "-L#{lib}", "-lopencv_core", "-lopencv_imgcodecs"
     assert_equal version.to_s, shell_output("./test").strip
-
-    # The test below seems to time out on Intel macOS.
-    return if OS.mac? && Hardware::CPU.intel?
 
     ENV.prepend_path "PYTHONPATH", prefix/Language::Python.site_packages(python3)
     output = shell_output("#{python3} -c 'import cv2; print(cv2.__version__)'")

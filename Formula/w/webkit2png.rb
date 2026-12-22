@@ -6,6 +6,7 @@ class Webkit2png < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "5c91de8ebd1a2844cda581d5e5bbd6af170d2a4c85151665ea2b9bcefcaf623f"
     sha256 cellar: :any_skip_relocation, all: "ad209d841f88f9b5d3a969e2493d853237c89234bd09dfc3d1aa2106832d2d7d"
   end
 
@@ -15,6 +16,8 @@ class Webkit2png < Formula
 
   # Requires Quartz, as well as other potentially Mac-only libraries
   depends_on :macos
+
+  allow_network_access! [:build, :test]
 
   def install
     bin.install "webkit2png"

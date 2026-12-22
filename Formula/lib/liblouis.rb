@@ -1,16 +1,17 @@
 class Liblouis < Formula
   desc "Open-source braille translator and back-translator"
   homepage "https://liblouis.io"
-  url "https://github.com/liblouis/liblouis/releases/download/v3.39.0/liblouis-3.39.0.tar.gz"
-  sha256 "629fa8cb0dfd9ad457c5bf47a42f0953b673e62c8ad6b1d03ddc4e2bd20008f1"
+  url "https://github.com/liblouis/liblouis/releases/download/v3.40.0/liblouis-3.40.0.tar.gz"
+  sha256 "0527738de38be935dca6e9e0031d4700a07cb4ccf6e078939f330268bd482231"
   license all_of: ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
 
   bottle do
-    sha256 arm64_tahoe:   "b99fbc2a714f4bf4ae6134c435b32c97fdea1627b05d5082ac4f9d6dbbb59f34"
-    sha256 arm64_sequoia: "da450da46bcdb7204c6e676040ce131693b0b3be5511d7a3d32e0a276b81e24d"
-    sha256 arm64_sonoma:  "61b92d0ffac7be262e53a384cb860dea7b9a74e6694d58f840a70d4675fa57f7"
-    sha256 arm64_linux:   "33b61832c6af5ddd32ebc59c0fba8d8dc9fce9cf6908e4640aa258820af4f11c"
-    sha256 x86_64_linux:  "7585b2fa29646e82af2a0e3b2e31e52aefab31f74b7ff333c508c5a47e32de74"
+    manifest_sha256 "002f70721d7b16747ce57da29479a4d0d25ecc8555148e9021225cd15c1a7a98"
+    sha256 arm64_golden_gate: "74b4c76c1531bd25e392b93297dcaad6cf9c3b3c60e0c7c384a1c20b9b503704"
+    sha256 arm64_tahoe:       "d5b9ab117e98d25ee4001326b9c5eaaafd1b990d976001e7554a4e681a8f6fc4"
+    sha256 arm64_sequoia:     "b27c80f0c5568daf7c2025776cc0af58d77ed6ea5a209408870921bade5852fc"
+    sha256 arm64_linux:       "d025eb933f3ecb0460abe5f8e53c6fb6dfb80b8d90c4e0532d1b1aa331b112a6"
+    sha256 x86_64_linux:      "8040b6e97ef52bf4a24d98c3c4202a9c39f4f7a44e5fbeb1cecf921028bd3b14"
   end
 
   head do
@@ -23,9 +24,12 @@ class Liblouis < Formula
 
   depends_on "help2man" => :build
   depends_on "pkgconf" => :build
-  depends_on "python@3.14"
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15"
 
   uses_from_macos "m4"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?
@@ -33,7 +37,7 @@ class Liblouis < Formula
     system "make"
     system "make", "check"
     system "make", "install"
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "./python"
+    system python3, "-m", "pip", "install", *std_pip_args, "./python"
     (prefix/"tools").install bin/"lou_maketable", bin/"lou_maketable.d"
   end
 

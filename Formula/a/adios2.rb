@@ -1,8 +1,8 @@
 class Adios2 < Formula
   desc "Next generation of ADIOS developed in the Exascale Computing Program"
   homepage "https://adios2.readthedocs.io"
-  url "https://github.com/ornladios/ADIOS2/archive/refs/tags/v2.12.1.tar.gz"
-  sha256 "71edd8f721448311852122fca8d83ae497b43846e5bfcdfd275dc06bb7f3d0c5"
+  url "https://github.com/ornladios/ADIOS2/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "fd228dcab305ae2ec40787a2196da799b608a579b4d9cc623e35b7fdf81c9336"
   license "Apache-2.0"
   head "https://github.com/ornladios/ADIOS2.git", branch: "master"
 
@@ -12,14 +12,15 @@ class Adios2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "264adbac2b0515a18279cc09c2564f506d124b4972ba4c2ece22414c9d6d3577"
-    sha256 cellar: :any,                 arm64_sequoia: "a40d806dc776c0a71daf37be4489c58d4515b6f78f6e7104f1dbbf3a9093070e"
-    sha256 cellar: :any,                 arm64_sonoma:  "970a0cf1cbf813bb8e24674b92ea06cdc9403df71d0edd97d0156067fec93d8a"
-    sha256 cellar: :any,                 sonoma:        "d39e90c524ab681ab22c2c67a832d2649d4d845874a935c8ca21d080a67bf250"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fa59f68ddc63cd454ee9187efa912e39f2c1dc749ac1fa8e103dc3e625d2166f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "bbb723202b8917802c16657a1233a27c257178dbd5bbbc71b6067f498c4d7d5e"
+    manifest_sha256 "b2aa673f36d634f68de5dc27371b81f38e2a05965bae17a7dbeddbd2b97e01f5"
+    sha256 cellar: :any, arm64_golden_gate: "06220cff37d53daaff26f4a22bfa93d359cd6888369f23d7445af05da94b7a8e"
+    sha256 cellar: :any, arm64_tahoe:       "4f3e6d04abf733d45fd9e42a8584b07c5fd256418df5ca0598c1c63aed995323"
+    sha256 cellar: :any, arm64_sequoia:     "a7e67baa8f9b304e1ee36560a5b1fd377e07e82565e0adba3de0b9c11249c62d"
+    sha256 cellar: :any, arm64_linux:       "b4c02f727e18062b905f606a64ad6f9d4e641639cb0810a919e22ba4ac836de9"
+    sha256 cellar: :any, x86_64_linux:      "32c121bd6703f1461f0a0c004ce5db1c189a78ac6a30c5210d8d32288ad516ee"
   end
 
+  depends_on "cli11" => :build
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
   depends_on "pybind11" => :build
@@ -32,9 +33,9 @@ class Adios2 < Formula
   depends_on "nanobind"
   depends_on "numpy"
   depends_on "open-mpi"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pugixml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "sqlite"
   depends_on "yaml-cpp"
   depends_on "zeromq"
@@ -88,7 +89,7 @@ class Adios2 < Formula
       -DCMAKE_DISABLE_FIND_PACKAGE_LibFFI=TRUE
       -DCMAKE_DISABLE_FIND_PACKAGE_NVSTREAM=TRUE
       -DPython_EXECUTABLE=#{python3}
-      -DCMAKE_INSTALL_PYTHONDIR=#{prefix/Language::Python.site_packages(python3)}
+      -DCMAKE_INSTALL_PYTHONDIR=#{prefix}/#{Language::Python.site_packages(python3)}
       -DADIOS2_BUILD_TESTING=OFF
       -DADIOS2_BUILD_EXAMPLES=OFF
       -DADIOS2_USE_EXTERNAL_DEPENDENCIES=ON

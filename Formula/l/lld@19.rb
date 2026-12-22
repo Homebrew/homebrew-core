@@ -5,6 +5,7 @@ class LldAT19 < Formula
   sha256 "82401fea7b79d0078043f7598b835284d6650a75b93e64b6f761ea7b63097501"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
+  compatibility_version 1
 
   livecheck do
     skip "No longer developed or maintained"
@@ -12,12 +13,14 @@ class LldAT19 < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "9ddd9901b7878ee213380fac1b20ea3623f69071bda4d78582762434604c21d6"
-    sha256 cellar: :any,                 arm64_sequoia: "91bf5d8928c18a461e1b3223513526b176194a7873597eaf21298aee1fc1510a"
-    sha256 cellar: :any,                 arm64_sonoma:  "58080e6765d2bb2177de344b622f7084a1d0897a6925888a561cac99f34113f5"
-    sha256 cellar: :any,                 sonoma:        "363576465702b57491a005d7ba9a12aa03b147810bfd8ef3ae563d608427a00d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d3245e8959335acaadec464c1a92d26416c5d9a4b0bb9ea7f3d9b7e28569ed84"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7e1a6298d29b4b92b99d00c31e753d77ad3a9f4a70b7e27efc5fc37407723405"
+    manifest_sha256 "a21d4adf96ec0e437b67abd2f046386ee65d3dc333b62bc4a904539a2c1dd895"
+    sha256 cellar: :any,                 arm64_golden_gate: "66194715013e326b9985c0a437772a37e62145567d3894636ee2fabc5fa896eb"
+    sha256 cellar: :any,                 arm64_tahoe:       "9ddd9901b7878ee213380fac1b20ea3623f69071bda4d78582762434604c21d6"
+    sha256 cellar: :any,                 arm64_sequoia:     "91bf5d8928c18a461e1b3223513526b176194a7873597eaf21298aee1fc1510a"
+    sha256 cellar: :any,                 arm64_sonoma:      "58080e6765d2bb2177de344b622f7084a1d0897a6925888a561cac99f34113f5"
+    sha256 cellar: :any,                 sonoma:            "363576465702b57491a005d7ba9a12aa03b147810bfd8ef3ae563d608427a00d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d3245e8959335acaadec464c1a92d26416c5d9a4b0bb9ea7f3d9b7e28569ed84"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7e1a6298d29b4b92b99d00c31e753d77ad3a9f4a70b7e27efc5fc37407723405"
   end
 
   keg_only :versioned_formula
@@ -30,9 +33,11 @@ class LldAT19 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     rpaths = [rpath]
-    rpaths << formula_opt_lib("llvm@19").to_s if OS.linux?
+    rpaths << dep("llvm").opt_lib.to_s if OS.linux?
 
     system "cmake", "-S", "lld", "-B", "build",
                     "-DBUILD_SHARED_LIBS=ON",

@@ -1,12 +1,13 @@
 class FfmpegAT8 < Formula
   desc "Play, record, convert, and stream select audio and video codecs"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz"
-  sha256 "464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c"
+  url "https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz"
+  sha256 "8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url "https://ffmpeg.org/download.html"
@@ -14,11 +15,12 @@ class FfmpegAT8 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "c571b15555a2e0416bea6d33c6515347071e0e4b81ce5b75bec4c83606fd0fef"
-    sha256 arm64_sequoia: "a4291ecb5da3e8a936117f64d1fb6b26cbf8d342c97fadcffe49036c28b2e7de"
-    sha256 arm64_sonoma:  "52d4b4896b3b96465e8deb6075de667e0258430b1bf5d6ba2715051007ec4b56"
-    sha256 arm64_linux:   "a90bd5c6109eaedd3a72e66db04abc8dfb99c42fca01993813b27c30ef93912b"
-    sha256 x86_64_linux:  "a364024c4dc9ed4d7851af70a60a75483fe8a3d7e0919282c67c2cbf83d32b84"
+    manifest_sha256 "36b7dfffe7c8eed6a4eb9651c860563c401a911b0a382599b40c3f776f8f9880"
+    sha256 arm64_golden_gate: "c0f4e1027490d9079c0c0c85d0c18eb052e5daf4dffbf1e59227520d6f8ac64e"
+    sha256 arm64_tahoe:       "b644e884fc4f264a453c773af2cdece93fe21bbb641febd016fb89d3bb98a3e3"
+    sha256 arm64_sequoia:     "42c3fa76954aed8a2536d531c796ec96eed1ef6153c61fab0d4bbf6fe17b30fd"
+    sha256 arm64_linux:       "0e3d53a74b01ae176c2d836b1975c5f54edaeb454057e25a4f51b384313adeb5"
+    sha256 x86_64_linux:      "99f80f513238d45b664791959d0ba0ab0aa122125abaebc8d800a06a5d9c2d1b"
   end
 
   keg_only :versioned_formula
@@ -34,7 +36,7 @@ class FfmpegAT8 < Formula
   depends_on "lame"
   depends_on "libvmaf" # dependent: ab-av1
   depends_on "libvpx"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "opus"
   depends_on "sdl2-compat"
   depends_on "svt-av1"
@@ -82,6 +84,10 @@ class FfmpegAT8 < Formula
       --enable-libx265
       --enable-openssl
     ]
+
+    # Avoid opportunistic linkage to libraries installed for other formulae
+    args << "--disable-xlib"
+    args += %w[--disable-libxcb --disable-lzma] if OS.mac?
 
     # Needs corefoundation, coremedia, corevideo
     args += %w[--enable-videotoolbox --enable-audiotoolbox] if OS.mac?

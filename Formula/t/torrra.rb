@@ -3,33 +3,30 @@ class Torrra < Formula
 
   desc "Find and download torrents without leaving your CLI"
   homepage "https://torrra.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/16/0a/5f3bd73167c694317f13aa926ba93a3f3702d3beb9f0594c0008926950cd/torrra-2.5.0.tar.gz"
-  sha256 "308ac08c5ce71feb1f370140e53f1a1b9cd3b7d9bda6d7495719f379d8bc3742"
+  url "https://files.pythonhosted.org/packages/9d/c6/b4cfa31a61bd4e4e1755f7471b6390f45352d2b921d54681dd5ae31b3b1e/torrra-2.6.1.tar.gz"
+  sha256 "ee802e9480dea9f296a26ff44aab777445426a004612606f2c842f3a85af3843"
   license "MIT"
   head "https://github.com/stabldev/torrra.git", branch: "main"
 
   # FIXME: Fails with "Could not find a version that satisfies the requirement libtorrent".
-  # This can be removed when libtorrent publishes a release with Python 3.14 wheels or an sdist.
+  # This can be removed when libtorrent publishes a release with Python 3.15 wheels or an sdist.
   # A temporary workaround to bump version is to resolve resources with Python 3.13.
   no_autobump! because: "`update-python-resources` cannot determine dependencies"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "20c75cd1b7ed9984518f8015949132ee3e303af9fcbee08cfa760b5a4d42ca96"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "20c75cd1b7ed9984518f8015949132ee3e303af9fcbee08cfa760b5a4d42ca96"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "20c75cd1b7ed9984518f8015949132ee3e303af9fcbee08cfa760b5a4d42ca96"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c9c07bcf20a00ca244ad4ffb6b5dbcdba5279aa8485e97c0218e2f1c200b0cb9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "20c75cd1b7ed9984518f8015949132ee3e303af9fcbee08cfa760b5a4d42ca96"
+    manifest_sha256 "96bb0489affa9c035d8c37c72acc86722c91afee79e2269751147fd9da335169"
+    sha256 cellar: :any_skip_relocation, all: "acbcc39969a7c42c92cc449118bad1050cc324f98690d1d74fadcfb4779a7609"
   end
 
   depends_on "certifi" => :no_linkage
   depends_on "libtorrent-rasterbar" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages exclude_packages: %w[certifi libtorrent libtorrent-windows-dll]
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/61/cc/a381afa6efea9f496eff839d4a6a1aed3bfafc7b3ab4b0d1b243a12573dd/anyio-4.14.2.tar.gz"
-    sha256 "cfa139f3ed1a23ee8f88a145ddb5ac7605b8bbfd8592baacd7ce3d8bb4313c7f"
+    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
+    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
   end
 
   resource "click" do
@@ -58,13 +55,13 @@ class Torrra < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/5f/f7/abb373e5757eaec4b922b92f97ec8d6d7e057cf06778247604fbc4e7c3f3/idna-3.19.tar.gz"
-    sha256 "5e0811a4383b21dc5838069f801c4fb62113b7447663d2530d2bd6e77b49bf15"
+    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
   end
 
   resource "linkify-it-py" do
-    url "https://files.pythonhosted.org/packages/53/3e/79f35b8c31a1881893b7e62be80b2573f06e38db47c33065749293ee1b97/linkify_it_py-2.1.1.tar.gz"
-    sha256 "a78f40fee177eb912e9d2375074108378523c38d3fde5d3ee804f465b6cfbfee"
+    url "https://files.pythonhosted.org/packages/45/98/7a1a5f31fd5c7ba93e963b168e244b8e3dd705b3d2a718e3c3307583bf57/linkify_it_py-2.2.0.tar.gz"
+    sha256 "907acd2d17ac1fbb9ddb62c8957ccbd6158cac602231a15c3b0cd1e215f03cee"
   end
 
   resource "markdown-it-py" do
@@ -82,9 +79,14 @@ class Torrra < Formula
     sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
   end
 
+  resource "packaging" do
+    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
+    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+  end
+
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/ea/06/cf1564dcc2e2261c8c8c6c05628dc8b418943bdae2a4e58640ceb2f770fa/platformdirs-4.11.5.tar.gz"
-    sha256 "e8b31f4f8bcbbedef91a6b57a706255e4f148d2a4e01648382a0a47342539173"
+    url "https://files.pythonhosted.org/packages/9a/6e/886dc7c9d21e2d95aceb696f1e31271742033aeef3661f6e9c8921493592/platformdirs-4.14.3.tar.gz"
+    sha256 "021add1ab113483edbcd4694f5fbb2d688b893ea30d35e1155bb371cf4be0be8"
   end
 
   resource "pygments" do
@@ -112,12 +114,10 @@ class Torrra < Formula
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
 
-  resource "uc-micro-py" do
-    url "https://files.pythonhosted.org/packages/78/67/9a363818028526e2d4579334460df777115bdec1bb77c08f9db88f6389f2/uc_micro_py-2.0.0.tar.gz"
-    sha256 "c53691e495c8db60e16ffc4861a35469b0ba0821fe409a8a7a0a71864d33a811"
-  end
+  allow_network_access! :build
 
   def install
+    inreplace "pyproject.toml", 'requires-python = ">=3.10,<3.14"', 'requires-python = ">=3.10"'
     virtualenv_install_with_resources
 
     generate_completions_from_executable(bin/"torrra", shell_parameter_format: :click)

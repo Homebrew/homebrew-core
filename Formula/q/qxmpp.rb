@@ -1,22 +1,22 @@
 class Qxmpp < Formula
   desc "Cross-platform C++ XMPP client and server library"
   homepage "https://invent.kde.org/libraries/qxmpp"
-  url "https://invent.kde.org/libraries/qxmpp/-/archive/v1.16.3/qxmpp-v1.16.3.tar.bz2"
-  sha256 "8a9833b8e991736584f46b2f70a7c0252366f69846a263fbc2db723628385cad"
+  url "https://invent.kde.org/libraries/qxmpp/-/archive/v1.17.2/qxmpp-v1.17.2.tar.bz2"
+  sha256 "810aefa4f6c5f64ab5f2e169d89d2a84b2c7c4cd52fe353b4afa366a23abe0bc"
   license "LGPL-2.1-or-later"
-  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "2bf56db80726cde0f650024143022d1056b478db8dddc2b1c142070272e5cc75"
-    sha256 cellar: :any, arm64_sequoia: "a8d4b84e843c0ba32b2e23b9c47abcb6e8f2548a6181cf77338a487b3a759262"
-    sha256 cellar: :any, arm64_sonoma:  "dd6e6e560d2f48412bfc7e2f69b006f821a40d367d4c03deb3594f374c610a39"
-    sha256 cellar: :any, arm64_linux:   "8e6debf0d0c5ed3bc3d990fa9c9d451c570ff70cbf7ace7ea692b6cae2e1f662"
-    sha256 cellar: :any, x86_64_linux:  "05a6379521d5b41d48bf596a5067f691a5ca041a9284ea4b47af2402a78cd99c"
+    manifest_sha256 "d31c16349a518326f70b830aaf6dbe6932be5ef3e70e75897411fa5a155839a3"
+    sha256 cellar: :any, arm64_golden_gate: "1eaa50568977f306197bf1d376baff881c74f8d6f1a6eb7caa1caf0f855da4e2"
+    sha256 cellar: :any, arm64_tahoe:       "ed9afe14573f3f3104ce5ef43595175fa37028e746e141598cddf1f9dce3bd47"
+    sha256 cellar: :any, arm64_sequoia:     "5373331d3539268cf328e16dc1faec4fcddc9c41221c735a4f91bc02347b9c63"
+    sha256 cellar: :any, arm64_linux:       "d5ec7bcc010d075c32a8754b712b64e9b283967fae71e4e4f79176320be93770"
+    sha256 cellar: :any, x86_64_linux:      "25720720b06e0644145edb892e61162288356a171bc470f02091d42e7450e639"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "qtbase"
 
   on_macos do
@@ -32,6 +32,8 @@ class Qxmpp < Formula
     version "13"
     cause "Requires C++20 and GCC 13 crashes with ICE"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_DOCUMENTATION=OFF", *std_cmake_args
@@ -62,7 +64,7 @@ class Qxmpp < Formula
       }
     CPP
 
-    system Formula["qtbase"].bin/"qmake", "test.pro"
+    system formula_opt_bin("qtbase")/"qmake", "test.pro"
     system "make"
     assert_path_exists testpath/"test", "test output file does not exist!"
     system "./test"

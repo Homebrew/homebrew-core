@@ -1,8 +1,8 @@
 class Depot < Formula
   desc "Build your Docker images in the cloud"
   homepage "https://depot.dev/"
-  url "https://github.com/depot/cli/archive/refs/tags/v2.102.7.tar.gz"
-  sha256 "9697ebe4cb50d7e25528ec54ea212a32a7a1da734fdb48a77c7c3a7ec92f3559"
+  url "https://github.com/depot/cli/archive/refs/tags/v2.103.54.tar.gz"
+  sha256 "ff7ef30cfa8138f7137c254fa2d2e324f6ce9ae4fd24320c699f109c6fdf60f5"
   license "MIT"
   head "https://github.com/depot/cli.git", branch: "main"
 
@@ -14,22 +14,20 @@ class Depot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5404ab6cff2858fd8ddf8d543e228e0f8eb6bd8b169d1d5b1cc417c7910f036e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5404ab6cff2858fd8ddf8d543e228e0f8eb6bd8b169d1d5b1cc417c7910f036e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5404ab6cff2858fd8ddf8d543e228e0f8eb6bd8b169d1d5b1cc417c7910f036e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "148c27f0f20056f0eee66d1c1defc54a9190ced17a8dd36fc5ffd7bcd73eff7a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "dbb4c9a1c1be83d2549be685a90180ad99b423586573e05ff3e378390c233ebf"
-    sha256 cellar: :any,                 x86_64_linux:  "8c61cb4e8cde3d5dc02f1932dc90fff4eba8a6c72a4869fb90d27d80232cf2bc"
+    manifest_sha256 "efe9134bdde96ae061db1760e794264fa9ea92676d29f37ad02a811a6c90b2ba"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ed36d048918faad616b62fbbe2f0f39706e3d9e490491a4ed7c9baa2f3b67ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ed36d048918faad616b62fbbe2f0f39706e3d9e490491a4ed7c9baa2f3b67ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8ed36d048918faad616b62fbbe2f0f39706e3d9e490491a4ed7c9baa2f3b67ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb96a0deb9938b59916e71aee704d600cc5c24a7dfa76f30600b6bc2383a04df"
+    sha256 cellar: :any,                 x86_64_linux:      "33960de7532c93e6985d7ee6b3ef4d9e1163788d67fa52f7efaa8d9b882a4a4a"
   end
 
   depends_on "go" => :build
 
-  # Fix linking on Linux arm64 with Go 1.27, which rejects cpuid 2.0.4's linkname to `runtime.sched_getaffinity`.
-  patch do
-    url "https://github.com/depot/cli/commit/627f8a6dfad7e7f2f33c774d3aa22af9884f0ebb.patch?full_index=1"
-    sha256 "bffa3eaea34bebeeb3c27fb9ed326137b8824a1ded170eeeb2cdd91c30dd48ac"
-    type :unofficial
-    resolves "https://github.com/depot/cli/pull/570"
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install

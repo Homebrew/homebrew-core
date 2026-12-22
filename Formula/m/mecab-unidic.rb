@@ -1,8 +1,7 @@
 class MecabUnidic < Formula
   desc "Morphological analyzer for MeCab"
   homepage "https://clrd.ninjal.ac.jp/unidic/en/"
-  url "https://mirrors.dotsrc.org/osdn/unidic/58338/unidic-mecab-2.1.2_src.zip"
-  mirror "https://clrd.ninjal.ac.jp/unidic_archive/cwj/2.1.2/unidic-mecab-2.1.2_src.zip"
+  url "https://clrd.ninjal.ac.jp/unidic_archive/cwj/2.1.2/unidic-mecab-2.1.2_src.zip"
   sha256 "6cce98269214ce7de6159f61a25ffc5b436375c098cc86d6aa98c0605cbf90d4"
   license any_of: ["GPL-2.0-only", "LGPL-2.1-only", "BSD-3-Clause"]
 
@@ -13,12 +12,15 @@ class MecabUnidic < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "774d28e81b28f9ee58e885db2388a8a6a0de96616eafda1eddc08c0b0b927512"
     sha256 cellar: :any_skip_relocation, all: "41360acf4a7845341e5aa6b3dbd168c083797ad7931f5eb3bd4b40730b02276b"
   end
 
   depends_on "mecab"
 
   link_overwrite "lib/mecab/dic"
+
+  deny_network_access!
 
   def install
     system "./configure", "--with-dicdir=#{lib}/mecab/dic/unidic", *std_configure_args

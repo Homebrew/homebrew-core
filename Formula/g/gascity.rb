@@ -1,29 +1,42 @@
 class Gascity < Formula
   desc "Orchestration-builder SDK for multi-agent coding workflows"
   homepage "https://github.com/gastownhall/gascity"
-  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.4.1.tar.gz"
-  sha256 "2444a9ef08501b41eb20e5f7ad7dc84776d48f29b192e7a9fcd87409bcac9852"
+  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.5.3.tar.gz"
+  sha256 "0a89d242d2bdf55628788f875b4b449a2bbf3127d7ba319070357df0e9ec5660"
   license "MIT"
   head "https://github.com/gastownhall/gascity.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256                               arm64_tahoe:   "5cae02492a44f9445375783cf4b464dfe9be4b879dfafc9ddaf2e4081d17f58e"
-    sha256                               arm64_sequoia: "2c9502118c6fc2f02a1d99313e498a2fd9f4b1be2becf4e314e2c669b197db7d"
-    sha256                               arm64_sonoma:  "e4ad1852ae48555613a3adfd9c244546c165713fa5dc92bef00a6daf81c1bf7c"
-    sha256 cellar: :any,                 sonoma:        "3db59f1eda3fc6a4afdad0d57dfad9e4fe1350a0af12546733e8af985ea25d4f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "93022130a0451a6b15898e0d567d2cf109926b579fa31bf0095ab68fe5d26289"
-    sha256 cellar: :any,                 x86_64_linux:  "c9746af0a20800cba8632d3438c2f4a1a3f1b37c5cee54ed361f260543e3ee25"
+    manifest_sha256 "d9b2d7d66db54a184f9c8fa08515b2cbe105b97882defe15368d9504ee37582c"
+    sha256                               arm64_golden_gate: "432024ded78cfe8976a882db6bae000790faadcfe14f7b18647fbe5cf5090847"
+    sha256                               arm64_tahoe:       "7903468326f2fb1b8bab9e11b1cab234189b54b235c7dfdd6a4d21977b0f2826"
+    sha256                               arm64_sequoia:     "8d85b38d830543b83c818dc97ebc9be3aabd7ce7dd4ec70ca1edf4ee9d05d604"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "79aa862dd4d8cdf12ee11c05f5e564b0dc0794a1f75cdcd5ccfd12b8f4945097"
+    sha256 cellar: :any,                 x86_64_linux:      "5d63002141ef8014ea3b6e2987bf3493fe976ea743eeffef0bbf60190191da18"
   end
 
   depends_on "go" => :build
   depends_on "beads"
   depends_on "dolt"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "jq"
   depends_on "tmux"
 
   on_macos do
     depends_on "flock"
+  end
+
+  conflicts_with "graphviz", because: "both install a `gc` binary"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install

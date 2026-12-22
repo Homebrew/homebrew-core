@@ -2,18 +2,19 @@ class ChartTesting < Formula
   desc "Testing and linting Helm charts"
   homepage "https://github.com/helm/chart-testing"
   url "https://github.com/helm/chart-testing.git",
-      tag:      "v3.14.0",
-      revision: "2651b49048950c5473b1f533c900d17614bc6aa0"
+      tag:      "v3.15.0",
+      revision: "c65afcebd6649d48179fc8b30db34fa9b1459cce"
   license "Apache-2.0"
   head "https://github.com/helm/chart-testing.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1df796ab13d24fd7f6a786393a10807fd0e783d4b47ab4a4e9de1c11ded7245"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c1df796ab13d24fd7f6a786393a10807fd0e783d4b47ab4a4e9de1c11ded7245"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c1df796ab13d24fd7f6a786393a10807fd0e783d4b47ab4a4e9de1c11ded7245"
-    sha256 cellar: :any_skip_relocation, sonoma:        "83e6618ea266830c8b9968f7e6b6ac17ee3490210627753528cc46389aa2a4a0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "92c94595c95d8aa4d96cfce81c4baa6d018e3a6ffba221de525cdd31d1b43f3b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ebc6e33ee4183e77342abc7a8ce58eb172d8ca344f12c833adef315f01b5fcad"
+    rebuild 1
+    manifest_sha256 "886a4c9145343ed2fffa10250b7ec68b1ea11ffe9f0dc87c57fb01926bcac9d9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3640c66db8a97f6080b7aed6c978420dd17a5ce469f1fee1cc6130b993e56e41"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3640c66db8a97f6080b7aed6c978420dd17a5ce469f1fee1cc6130b993e56e41"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3640c66db8a97f6080b7aed6c978420dd17a5ce469f1fee1cc6130b993e56e41"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e5942ce78b0dc4d2e85fb91beb42adcbf064094b817a8d8ba8ac9dcb22e89f83"
+    sha256 cellar: :any,                 x86_64_linux:      "9f5ee609f468254243f251003196bc389b4568595a20c5bf0d5585581511edd6"
   end
 
   depends_on "go" => :build
@@ -22,6 +23,12 @@ class ChartTesting < Formula
   depends_on "yamale"
 
   conflicts_with "coreos-ct", because: "both install `ct` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # Fix default search path for configuration files, needed for ARM
@@ -33,6 +40,7 @@ class ChartTesting < Formula
     ]
     system "go", "build", *std_go_args(ldflags:, output: bin/"ct"), "./ct"
     etc.install "etc" => "ct"
+    generate_completions_from_executable(bin/"ct", shell_parameter_format: :cobra)
   end
 
   test do

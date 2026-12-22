@@ -1,20 +1,26 @@
 class Monocle < Formula
   desc "See through all BGP data with a monocle"
   homepage "https://github.com/bgpkit/monocle"
-  url "https://github.com/bgpkit/monocle/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "0c0253533ab4a99cdc0fb825b6390ace9eb7f4fb27e6bc23d151ef98b630422b"
+  url "https://github.com/bgpkit/monocle/archive/refs/tags/v1.6.3.tar.gz"
+  sha256 "7ee855768e074f92f276a446d500568d00646c5bed0bec89d1141948f2902653"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0cbba5d48c749142396af5c6abed524450035fdab8c20a6163d06c5c488026d4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f6ea5e134bafb723e61e5ed755d92904f282babef35f48f5ca6c36752112aa38"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3ce6c631522449e27955bbb7526d9e54fb428c13aefcbb6d6f848ec6aef1ba58"
-    sha256 cellar: :any_skip_relocation, sonoma:        "59ba05cab8ea7e825a73354adf35810c5f4d4e769a5fbdc9dbf3e6c0060e2505"
-    sha256 cellar: :any,                 arm64_linux:   "275dc8a64e9ea6577787498227258fbdb2139960099753a8ae0613d3e2264d38"
-    sha256 cellar: :any,                 x86_64_linux:  "4f63743098962b3a36660112556f4343d9a3a8d8841a231cc8e95428074dcd36"
+    manifest_sha256 "b200c5ccaf1a04545639de97ba614ba8add9220c9f6460afef7e621830229be5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b41e824da85329da24cf668d48471ef797edefa79222f27466ab4e68c6fc88fc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b3f28a7c670a27a1ab3889cb04dadc0b13484ccbcb307a9445b4418976803997"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b881ba77d77817344ea810762ae3b10b786edb1d74c8c2ecc2d7d99c92540011"
+    sha256 cellar: :any,                 arm64_linux:       "75486ffac4c50250eb105f1cf40471b9cb6a8998ca7deeb485279e050066034b"
+    sha256 cellar: :any,                 x86_64_linux:      "2064e95a4a6178fda0deeb7f2595827f9ff68663a5385bc5d50f43735c0af93f"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

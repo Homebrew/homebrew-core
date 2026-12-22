@@ -1,18 +1,19 @@
 class Reshape < Formula
   desc "Easy-to-use, zero-downtime schema migration tool for Postgres"
   homepage "https://github.com/fabianlindfors/reshape"
-  url "https://github.com/fabianlindfors/reshape/archive/refs/tags/v0.9.3.tar.gz"
-  sha256 "8aed2b35a3581d2249c4742139817bd8ef2a5a9da14603809f8c2c295ee8955c"
+  url "https://static.crates.io/crates/reshape/reshape-0.11.2.crate"
+  sha256 "17c0680e957ab12c43da0c55741ca7c1dd1003b20216ca7f84ca1d3aff57391c"
   license "MIT"
   head "https://github.com/fabianlindfors/reshape.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c203009b980f8c06426f6978fe9751021cbd089d8d967eef234c9336a3500272"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "030c28b5464966e01e356aeba771aa2b1ac7b9e38dbb86df09b360c7b1e86c1f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "247d4e47c6d3a015a610c5a5c5dc5d58b8de9ffb2cf993a9772e877358edb248"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2633615accb3a463e71e6c2ecd57c0d595648b2874b93b372200a16108844d84"
-    sha256 cellar: :any,                 arm64_linux:   "8b824b84cb3db4ff4c70202becc99c3fddbca92cabf2e51efe94af48b8db91eb"
-    sha256 cellar: :any,                 x86_64_linux:  "9842a8eada35cd96f084b5c3e46ff84e6085034d3b6eb77e6d0847d2d4aa9600"
+    rebuild 1
+    manifest_sha256 "650d6ab9473bee5e42f003b112219cdf76f2e2e617995cab4e0f111d1454caad"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "919a72c78fec6d8aeecbd0c2eb836a957dd18ed6b7bcb12db06f420e4b4e59b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "051c88ed0a4bf73cf812a04ea754fc8ea9838c8ecd26e305f57552ef06a93b7c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7fe005ae39d7393fe28fc3fb9e659f352f96bec9c33af198397ba80aae2b8f1"
+    sha256 cellar: :any,                 arm64_linux:       "88ae091a68d41d958d288b4333462514883454241f605ed14f6c95d421194f8d"
+    sha256 cellar: :any,                 x86_64_linux:      "4f70aeaf0bf835eb149294d5d8c3d6368526597ced08d273ef9b873d31e81496"
   end
 
   depends_on "pkgconf" => :build
@@ -24,8 +25,15 @@ class Reshape < Formula
     depends_on "openssl@4"
   end
 
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "generate-lockfile" if build.head?
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
     system "cargo", "install", *std_cargo_args
   end
 

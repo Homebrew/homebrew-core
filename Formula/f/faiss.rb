@@ -1,9 +1,10 @@
 class Faiss < Formula
   desc "Efficient similarity search and clustering of dense vectors"
   homepage "https://faiss.ai"
-  url "https://github.com/facebookresearch/faiss/archive/refs/tags/v1.15.0.tar.gz"
-  sha256 "0b94bf4b17229b28a8a6686d7637ce93de4ef25f6308040184675befad9d9332"
+  url "https://github.com/facebookresearch/faiss/archive/refs/tags/v1.16.1.tar.gz"
+  sha256 "a52b76b2648c129c0d771ec281d5e3c9ecb8e91ea27b4169ec6845e748557d6d"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,12 +12,12 @@ class Faiss < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d3129c9328ac3acc6ae33f8ea4b75664bcc2a5f7f3dbf49d24448a33262140f8"
-    sha256 cellar: :any, arm64_sequoia: "59c34003b7bdc97dcc638f77c0a2cee986ae213401dc1c151cfe943398a4640b"
-    sha256 cellar: :any, arm64_sonoma:  "4e9329e25a667101321c82de634fe2bed82b23d000bfa9e6a0e9d267b1bd65b4"
-    sha256 cellar: :any, sonoma:        "3f982cafc35b059c70e5fcdc3509783f10b824ddac5cfd0611e38dfd6c7a2129"
-    sha256 cellar: :any, arm64_linux:   "ce669c56b43f1f48258debd8db683088e39b8f2f06f6159cc3ab7f5b89aabc5d"
-    sha256 cellar: :any, x86_64_linux:  "c942810f55d6d847b3666dcd6a1c2a5643fbf345b1f3f95c10714b9f29da3404"
+    manifest_sha256 "0fa8d9e60b7c6a29bda693ad26a4a9653e0118035ca1ddc49228e092e5c1c2cd"
+    sha256 cellar: :any, arm64_golden_gate: "9bce01ac6c21d21034e18e154bdf3974526278688a8e559a86adfc53a5f501b3"
+    sha256 cellar: :any, arm64_tahoe:       "1367eeb32f06b5b35f5624fa54b55aae1d41129922c0fbf1871c5d61d32ec9a0"
+    sha256 cellar: :any, arm64_sequoia:     "fd420265628ffcac1d9d081472fcadc67512eeeb6f5166205d29eae4e7d85ff2"
+    sha256 cellar: :any, arm64_linux:       "8c35b884b3c34b05d5df511d04ffcb5316c4d556ad16ab22b2e30195df5a7544"
+    sha256 cellar: :any, x86_64_linux:      "b784887888fdd32a355599b49abd0d4e00d210537f1f137a435ba4bd16801caf"
   end
 
   depends_on "cmake" => :build
@@ -25,6 +26,8 @@ class Faiss < Formula
   on_macos do
     depends_on "libomp"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

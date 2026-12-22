@@ -1,8 +1,8 @@
 class Rofi < Formula
   desc "Window switcher, application launcher and dmenu replacement"
   homepage "https://davatorium.github.io/rofi/"
-  url "https://github.com/davatorium/rofi/releases/download/2.0.0/rofi-2.0.0.tar.gz"
-  sha256 "f81659b175306ff487e35d88d6b36128e85a793bfb56b64fa22c62eb54c4abd0"
+  url "https://github.com/davatorium/rofi/releases/download/2.1.2/rofi-2.1.2.tar.gz"
+  sha256 "f5321c8babb2c6cbecd133549f33fbeb62aa3051d8c191d62a2fa748f25d75d7"
   license "MIT"
   head "https://github.com/davatorium/rofi.git", branch: "next"
 
@@ -12,14 +12,12 @@ class Rofi < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "56cf0ce09c7e1c24b44a42074ce27963461dc6f1494a231d67878607cc4445da"
-    sha256 arm64_sequoia: "d0b9f23ea3e63509aaa2dd9bf00c033973ead42dc9e3a4f25c3d62726195ec66"
-    sha256 arm64_sonoma:  "0fd77e4788c2add3bc3b4b9ff0ccd525c18ee084da1aa236ed788e0ba4c89e33"
-    sha256 arm64_ventura: "d428713688ec3c0966f0ad16c465bb683db9fa66690ff1b906694b63963d5fbd"
-    sha256 sonoma:        "9b93ea8da34ccd6ba683b62e20d354377704b272e5f288fc09e786d549a027f2"
-    sha256 ventura:       "4fece57aedd09cdb2b7c65ddcd55f42eecb446570ba26d58d46416ed39b99c05"
-    sha256 arm64_linux:   "481b5771288fe8bdda79947b5662d8660b3db1d497259bcf251954d3a9ec000d"
-    sha256 x86_64_linux:  "fcfbd2f40d45b02ada2b790949354a4b17382edd6fb84a16815f57045e1e6793"
+    manifest_sha256 "524112e2a2d463612862b91b06af39669e406da5afc7ae2c0bc0a51c7f9955d9"
+    sha256 arm64_golden_gate: "33a8e17263b05a45dec5c6f05e0ba29c839a4accc4046a5ecbc7f7b47f549aba"
+    sha256 arm64_tahoe:       "5d8c3dfdcbdc43b286b686d3a723a4b51e623f7337397de0d77fe85039a9c9f3"
+    sha256 arm64_sequoia:     "eeb142846b323af2ba2ef117a5751f0b74970614b454d7095b2a04948d8f551d"
+    sha256 arm64_linux:       "8278faf80fadc721b1eae871ba95cebcd5fb0218b248e35e38260924accc0e0e"
+    sha256 x86_64_linux:      "2bb3b4e345ee45c83a4f5ab2a26ac19fc7c18ad9ca0aa70a3f32928cd33a98ad"
   end
 
   depends_on "bison" => :build
@@ -42,6 +40,8 @@ class Rofi < Formula
 
   uses_from_macos "flex" => :build
 
+  allow_network_access! :test
+
   def install
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
@@ -49,7 +49,16 @@ class Rofi < Formula
   end
 
   test do
-    # rofi is a GUI application
-    assert_match "Version: #{version}", shell_output("#{bin}/rofi -v")
+    IO.pipe do |read_io, write_io|
+      with_test_process(formula_opt_bin("xorg-server")/"Xvfb",
+                        "-displayfd", write_io.fileno.to_s, "-nolisten", "unix", "-listen", "tcp",
+                        write_io => write_io) do
+        write_io.close
+        ENV["DISPLAY"] = "127.0.0.1:#{read_io.gets.strip}"
+
+        output = pipe_output("#{bin}/rofi -no-config -dmenu -filter brew -dump", "homebrew\nother\nbrew test\n")
+        assert_equal "homebrew\nbrew test\n", output
+      end
+    end
   end
 end

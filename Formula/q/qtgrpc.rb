@@ -1,10 +1,9 @@
 class Qtgrpc < Formula
   desc "Provides support for communicating with gRPC services"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtgrpc-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtgrpc-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtgrpc-everywhere-src-6.11.2.tar.xz"
-  sha256 "44414617f0058ff34965fa852027bfcc7e4f71eefca8cd4406c96af22c64ad93"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtgrpc-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtgrpc-everywhere-src-6.12.1.tar.xz"
+  sha256 "b68068b0b60924dde6199950ff0f813feb93f7df62a1f2c854e63dbb6b509f67"
   license all_of: [
     "GPL-3.0-only", # QtGrpc
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] }, # QtProtobuf
@@ -20,11 +19,12 @@ class Qtgrpc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "79e9cfc012bf51f951071bfba1b549e6db7fe059476ec436d54b7c4a002b3e19"
-    sha256 cellar: :any, arm64_sequoia: "9aa5494bc6651e00519b7115d87ab8a15c1a1ccd2e733079d55e26b5f8938f39"
-    sha256 cellar: :any, arm64_sonoma:  "093f2477f4bc367a71ffffbe7503252a5362df25b6396fcca9be17e0fdd7db0e"
-    sha256 cellar: :any, arm64_linux:   "93b0a82523c49d6255ae9a2f42a90bdde0ab35378e390694c73d1b4ca262fb5f"
-    sha256 cellar: :any, x86_64_linux:  "ebcf1da93822da27667f3c28fb950f7d6a33bff460271882686b022ef139bd06"
+    manifest_sha256 "6d81414158e9d602e4177374cc6da5c418d6a6cea66c0bb0c330e6c789366fc2"
+    sha256 cellar: :any, arm64_golden_gate: "6578419c63f697ca765bddb9acd47b393713fd60057a7dc430bfc321508429dc"
+    sha256 cellar: :any, arm64_tahoe:       "908ef78a1c172aa03f8ee863e29a900b9e9dacdb300398b99c4dbd92796a7274"
+    sha256 cellar: :any, arm64_sequoia:     "3e32026c8f4bc9a48f5f13d2ec3bc2c4d0c9e71dd5c08fa9da078fa81ed1075a"
+    sha256 cellar: :any, arm64_linux:       "7684c7221447a417afc1f8f352fbaa59e8252215fb7de50f5ee8700831417f75"
+    sha256 cellar: :any, x86_64_linux:      "26dcb8a894225ba2a929bf76187ba5f0fe783c72699e2ca05f7552698da92ef0"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -35,6 +35,12 @@ class Qtgrpc < Formula
   depends_on "protobuf"
   depends_on "qtbase"
   depends_on "qtdeclarative"
+
+  on_linux do
+    depends_on "zlib-ng-compat"
+  end
+
+  allow_network_access! :test
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]

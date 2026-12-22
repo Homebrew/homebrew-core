@@ -1,8 +1,8 @@
 class Libclc < Formula
   desc "Implementation of the library requirements of the OpenCL C programming language"
   homepage "https://libclc.llvm.org/"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.0/llvm-project-23.1.0.src.tar.xz"
-  sha256 "ab1f0e3ec52448c33e8782eaf0422504b87c7b016b22514653ee0d8fcee479ff"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+  sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 1
 
@@ -12,16 +12,19 @@ class Libclc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7e44b6f6b9068aff1cdb19f2b081864f3abae5549a2d342000d31d12680848f0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b5eb494ce128bcb046bcd0a3201359458cb84f167a4588072531c354bb3ac19f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8d57e2acc89ab56c3caadf12467cc1cf9958f8b2903e876099a7f6c25fcbb260"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8c20c30b1d3249dd94c55da1ed3c6da44cfb269e54f6e24534816ff1ddf853ab"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "957733cfe37485dcace943cb3ec74f0dd24735f962c47e5d03b4942790887c43"
+    manifest_sha256 "20d11e3bdc5bc87fe5b72dae4b0f9c6bad22bc0ec068870e4865a4753eacc5f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0378e6f578174ca6025c41e04b15961aafe01e3a5f3669ccfb9be91c114050ae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0378e6f578174ca6025c41e04b15961aafe01e3a5f3669ccfb9be91c114050ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64386e1408fd33a9aa5d4e01d0ea79d31d109efcff04e0a3561f4ca78b64c23e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "87cc66eb5a75bc3723554adbca8d4bf93d70744f102e74cfe670b80d0f339040"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "664e82f71ec9ba42247f19e290a7139a52d270562fc7784e1cc16f7b22bf187f"
   end
 
   depends_on "cmake" => :build
   depends_on "llvm" => [:build, :test]
   depends_on "spirv-llvm-translator" => :build
+
+  deny_network_access!
 
   def install
     targets = %w[
@@ -42,6 +45,15 @@ class Libclc < Formula
       system "cmake", "--build", builddir
       system "cmake", "--install", builddir
     end
+
+    # Restore a minimal pkgconfig file needed by Mesa
+    (share/"pkgconfig/libclc.pc").write <<~PC
+      libexecdir=#{opt_share}/clc
+
+      Name: libclc
+      Description: Library requirements of the OpenCL C programming language
+      Version: #{version}
+    PC
   end
 
   test do

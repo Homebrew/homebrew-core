@@ -3,9 +3,11 @@ class Libewf < Formula
   homepage "https://github.com/libyal/libewf"
   # The main libewf repository is currently "experimental".
   # See discussions in this issue: https://github.com/libyal/libewf/issues/127
-  url "https://github.com/libyal/libewf-legacy/releases/download/20140816/libewf-20140816.tar.gz"
-  sha256 "6b2d078fb3861679ba83942fea51e9e6029c37ec2ea0c37f5744256d6f7025a9"
+  url "https://github.com/libyal/libewf-legacy/releases/download/20140817/libewf-20140817.tar.gz"
+  sha256 "6dbbefe68e913243dc000b9daaf59f293e33c2340024f7dfb144f1ad90b06544"
   license "LGPL-3.0-or-later"
+  revision 1
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -14,17 +16,17 @@ class Libewf < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "ec8c3c0ffa57df2d43c53a5065ef5f1b40a4623c530a2e29f20fbd99c22df90f"
-    sha256 cellar: :any,                 arm64_sequoia: "6869e95d17a26169a28afe5bf0f53db15a9f845d33353648488cd7f9cf1e0f6e"
-    sha256 cellar: :any,                 arm64_sonoma:  "09be901af33844926f5c24a55652e11288f32dcdc63981de7bdc85dfb183238c"
-    sha256 cellar: :any,                 sonoma:        "1b2e461e480ef015de567fd9f9916601cd5229755c6910b13c856c0ef0676d41"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "841da9d3b3197875feffc6ee142edb398a9389f8675d1fdc38310088bfef67e1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2f52e9116f349a9f1889a7b006dac88b00e54d80cf908afa81d351f3d84951e4"
+    manifest_sha256 "c20b0f074d5d8372a555fd728af55163e8bf9bbe1cfcd26fd260f929c57a4fb5"
+    sha256 cellar: :any, arm64_golden_gate: "2d62fc084f4de25b3fe1a8384bcc0fcc4b6e086e65e2e60db752894442ae8847"
+    sha256 cellar: :any, arm64_tahoe:       "f6077d81c5adc0bf4c458538df465ba3a5ea24ae1738ff050e17ec9156cb6af6"
+    sha256 cellar: :any, arm64_sequoia:     "7aad689fe7db2f0b8c0aa27e8a27462ed202e2460a1b3d3576ba41033474041a"
+    sha256 cellar: :any, arm64_linux:       "b2cbd0b66dcbda5e67ae8a6ea785e2acdbbfc59b5ef837d65e4881e2cdce7eb7"
+    sha256 cellar: :any, x86_64_linux:      "621222b6c182d17739b1c956d8d6b53c5a65a9192c91e63d0dd6466c3a228d52"
   end
 
   head do
     url "https://github.com/libyal/libewf.git", branch: "main"
+
     depends_on "autoconf" => :build
     depends_on "automake" => :build
     depends_on "gettext" => :build
@@ -32,13 +34,15 @@ class Libewf < Formula
   end
 
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "bzip2"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     if build.head?

@@ -1,8 +1,8 @@
 class Murex < Formula
   desc "Bash-like shell designed for greater command-line productivity and safer scripts"
   homepage "https://murex.rocks"
-  url "https://github.com/lmorg/murex/archive/refs/tags/v7.2.1001.tar.gz"
-  sha256 "264a1b3ffca3fce8d8c1b0757e0498dc544fd5388694c405c6e4e42c6f87a82c"
+  url "https://github.com/lmorg/murex/archive/refs/tags/v7.4.2002.tar.gz"
+  sha256 "b3b1b79d89e2ab74bd15f3632a1878a4c958e2a0db272852834095e57f8644e4"
   license "GPL-2.0-only"
   head "https://github.com/lmorg/murex.git", branch: "master"
 
@@ -12,15 +12,21 @@ class Murex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c3193c6beaeec3c1fe73f4248f0a805441fc01887da904b9c8f7c240dd1230bf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c3193c6beaeec3c1fe73f4248f0a805441fc01887da904b9c8f7c240dd1230bf"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c3193c6beaeec3c1fe73f4248f0a805441fc01887da904b9c8f7c240dd1230bf"
-    sha256 cellar: :any_skip_relocation, sonoma:        "29d298fbd80b86cbdc2c095152d0395363c624e0a13dee033026506f2c21f108"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5f832eb214eb64fd60640fec5889c3b4458b0d68c1ef05616aa3889f315f29d2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8c08cad92194f238c4f3e5e7176a395a1cf74de294ea03aac04e2ddc29176319"
+    manifest_sha256 "55c025cfecde0852699aae8e37ce0c420ece64b4eb48c320d828fbc401ac2798"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70b0e1f1b5fd20835c230a918c0784d3747a929fefeba1f2b88a190c1d1a6790"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70b0e1f1b5fd20835c230a918c0784d3747a929fefeba1f2b88a190c1d1a6790"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70b0e1f1b5fd20835c230a918c0784d3747a929fefeba1f2b88a190c1d1a6790"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ec357e1414526fc06d6162134bb0fb0d6c1dd79ef6d5e3c5db06be0828e918c0"
+    sha256 cellar: :any,                 x86_64_linux:      "4ba6b242550ff3cad8b4abcb4c9353d7448f8336de2ddede479c7cf428eae40d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

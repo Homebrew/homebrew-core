@@ -5,18 +5,27 @@ class Mage < Formula
       tag:      "v1.17.2",
       revision: "0953947c1673fd745a51c032aadeb3c63f9f3368"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/magefile/mage.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c4bd5e578716ac74dd900c27728e12cabea8c7b52d505d5aa6e542530357d128"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c4bd5e578716ac74dd900c27728e12cabea8c7b52d505d5aa6e542530357d128"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c4bd5e578716ac74dd900c27728e12cabea8c7b52d505d5aa6e542530357d128"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9e8357d038724c1ede8ef3b453ac4f88afad14cb47fc5e1392b9f1821b274493"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f3f6e766bccf62f9bf72a9b75aa0fd79d3538c39b2377e8a8164e35c4db49a41"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "43d22223bcf08c76baa8481e3f7e77d77e66980de21067b1e2a9a6e4f9114ccb"
+    manifest_sha256 "95648d3b6135aab2f4d64abbb1cfc75b02a35e4500ee66cf4049b4ad3646c2e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d29b5d303223b80a9b7f5cfd3cf784cf64e46ef0c0b1b5713108c02a6fd19f10"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4bd5e578716ac74dd900c27728e12cabea8c7b52d505d5aa6e542530357d128"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4bd5e578716ac74dd900c27728e12cabea8c7b52d505d5aa6e542530357d128"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "c4bd5e578716ac74dd900c27728e12cabea8c7b52d505d5aa6e542530357d128"
+    sha256 cellar: :any_skip_relocation, sonoma:            "9e8357d038724c1ede8ef3b453ac4f88afad14cb47fc5e1392b9f1821b274493"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f3f6e766bccf62f9bf72a9b75aa0fd79d3538c39b2377e8a8164e35c4db49a41"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "43d22223bcf08c76baa8481e3f7e77d77e66980de21067b1e2a9a6e4f9114ccb"
   end
 
   depends_on "go"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

@@ -1,19 +1,17 @@
 class Rmlint < Formula
   desc "Extremely fast tool to remove dupes and other lint from your filesystem"
   homepage "https://rmlint.readthedocs.io/en/master/"
-  url "https://github.com/sahib/rmlint/archive/refs/tags/v2.10.3.tar.gz"
-  sha256 "8ffdbd5d09d15c8717ae55497e90d6fa46f085b45ac1056f2727076da180c33e"
+  url "https://github.com/sahib/rmlint/archive/refs/tags/v2.11.0.tar.gz"
+  sha256 "e7a20caf7f0162791f947a89931de76750daadd72be7719477278f3e949f00df"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "0d90cd13c8a94f6fc34bbdbf82ae92ce390a501cb7719eed1c3e5ba7e5a17311"
-    sha256 cellar: :any,                 arm64_sequoia: "271ea48a158868357536e3dfff58e0707e33f2ce3a14a8040b25ac08b6434474"
-    sha256 cellar: :any,                 arm64_sonoma:  "b2d780f8713b5f8e9979f38f4fa9cfa831cbd65b2e1a206d8e760606335b2e78"
-    sha256 cellar: :any,                 arm64_ventura: "ade2340e57e28b4693f73a4eb919f17bf1a18d39ab268f0ae51d984bf0cfeced"
-    sha256 cellar: :any,                 sonoma:        "bfc2a7bbbd018d9fa63b6dc5fcdc312e6811bd713a465da66b9a81f1ae03f72e"
-    sha256 cellar: :any,                 ventura:       "c6a8d12e5c6c75922cb42ebcacfc59b9d659328cd05b566a9ea3b262aed5b79b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e7bbe7f7dd26aa3ca9a053570ab919cf162b723ae2f92fd1e90e98e22a54afdd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0e9369f955ae09325e3c66a511024ea6dd65cb6c5bcca1cba03b7ad3fecc8cfb"
+    manifest_sha256 "2c594b1271ec8c1824c16ec563988747809a2290edc17830862e92c5344b93e2"
+    sha256 cellar: :any, arm64_golden_gate: "331ef960fb7ed5264bd9d46e6fe842e55954fcb3041070dcb66d26fa8a901a55"
+    sha256 cellar: :any, arm64_tahoe:       "07f50ddbf1af0b241e62ec1e6c30015d1c795dcb57ea611f6fe7dbe1169e8112"
+    sha256 cellar: :any, arm64_sequoia:     "db7662a9bb848c8d6d188fc2ef83f542647d26e35f77d942798303638b548b12"
+    sha256 cellar: :any, arm64_linux:       "d0870c56ae57abb9f574ff7d1942bebfd496b8e50c0f742dfe152dde92f0162c"
+    sha256 cellar: :any, x86_64_linux:      "1b168c4c73c3ee1ce1f35494e8f8d8f7d47f36a35c8b65959f2d77a4162cbf79"
   end
 
   depends_on "gettext" => :build
@@ -32,6 +30,8 @@ class Rmlint < Formula
     depends_on "util-linux"
   end
 
+  deny_network_access!
+
   def install
     if OS.linux?
       ENV.append_to_cflags "-I#{formula_opt_include("util-linux")}"
@@ -42,15 +42,22 @@ class Rmlint < Formula
       ENV.append "LDFLAGS", "-Wl,-rpath=#{formula_opt_lib("util-linux")}"
     end
 
-    system "scons", "config"
-    system "scons"
+    system "scons", "--without-gui"
     bin.install "rmlint"
     man1.install "docs/_build/man/rmlint.1"
   end
 
   test do
-    (testpath/"1.txt").write("1")
-    (testpath/"2.txt").write("1")
-    assert_match "# Duplicate(s):", shell_output(bin/"rmlint")
+    assert_match version.to_s, shell_output("#{bin}/rmlint --version 2>&1")
+
+    files = testpath/"files"
+    files.mkpath
+    (files/"first.txt").write("duplicate")
+    (files/"second.txt").write("duplicate")
+    (files/"unique.txt").write("unique")
+    output = shell_output("#{bin}/rmlint -T df -o json:stdout #{files}")
+    duplicates = JSON.parse(output)[1...-1]
+    assert_equal %w[first.txt second.txt].map { |name| (files/name).to_s }.sort,
+                 duplicates.map { |entry| entry.fetch("path") }.sort
   end
 end

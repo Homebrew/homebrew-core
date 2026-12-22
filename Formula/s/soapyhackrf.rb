@@ -1,26 +1,24 @@
 class Soapyhackrf < Formula
   desc "SoapySDR HackRF module"
   homepage "https://github.com/pothosware/SoapyHackRF/wiki"
-  url "https://github.com/pothosware/SoapyHackRF/archive/refs/tags/soapy-hackrf-0.3.4.tar.gz"
-  sha256 "c7a1b8aee7af9d9e11e42aa436eae8508f19775cdc8bc52e565a5d7f2e2e43ed"
+  url "https://github.com/pothosware/SoapyHackRF/archive/refs/tags/soapy-hackrf-0.3.6.tar.gz"
+  sha256 "7bdecb65074f0c30af707234fbb970687626d4b6e1768592325aa706ae46e572"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "9c90ca14cff4f27d529309b308ab277e65d808dc90500641162c395784efbb9e"
-    sha256 cellar: :any,                 arm64_sequoia:  "8be1e7bcc5b9e130dab78d35843ae04e015dd65417fa15fc61206303605aaed4"
-    sha256 cellar: :any,                 arm64_sonoma:   "d4adb509c27bb07ce14004434db28bb1061139cc012b7e7eb02a696807057204"
-    sha256 cellar: :any,                 arm64_ventura:  "c05011b63cf35c0c0b4ab594809e4445f89850573ca8c47137078972c995ac2d"
-    sha256 cellar: :any,                 arm64_monterey: "3506a45c3e3d8efaf558f72dd8d2f748f1e386878cb451ae4d2fd39ddc4873f9"
-    sha256 cellar: :any,                 sonoma:         "0e13b5a64f3a5038879c929a4108ac9d5d9c2804b7e949816a4645d9edfbcdef"
-    sha256 cellar: :any,                 ventura:        "04e3a1b7d8dd0b7c27dd2c4f20846c88783922e8cdbdcd4da12768ade7af6373"
-    sha256 cellar: :any,                 monterey:       "8d1e0b4696c0af821c08789a1dc354628c8a9afdf4752842fb99fd364c6778e3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "aac2cfd5a931da22b6fa5bff2e99982da69875261ff6f2b5106f45b233294dbf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "f8112b3fa519d4f5c319c0dfc36fff70131a54e39616bdf9378ed4625f142374"
+    manifest_sha256 "a33404df46502be3ab4b4633ceed6d8055549290661a56809bd46dbfc3f42f7f"
+    sha256 cellar: :any, arm64_golden_gate: "1fbcc99160d7219dc96156926415df3d6a159b37d1201d691b9bdb0cff19aec0"
+    sha256 cellar: :any, arm64_tahoe:       "68bdf01229a87f5ec021931df385772da1e30fb70a98cf5b47cd34d551d5db4b"
+    sha256 cellar: :any, arm64_sequoia:     "c667a5ad50c012d56cb279f63ddf3c9e750c5ad92ae4be6f7b225cfe53d53af0"
+    sha256 cellar: :any, arm64_linux:       "200822fa2a81f3579fca9ac37c1fe1f1a99bfb018ece21da7e73a609fe8ce566"
+    sha256 cellar: :any, x86_64_linux:      "0597917c4513c87aa1c1c3f62dcecc681ceb7a65c5f34f094208f40f0122c3a7"
   end
 
   depends_on "cmake" => :build
   depends_on "hackrf"
   depends_on "soapysdr"
+
+  deny_network_access!
 
   def install
     # Workaround to build with CMake 4
@@ -31,7 +29,7 @@ class Soapyhackrf < Formula
   end
 
   test do
-    output = shell_output("#{Formula["soapysdr"].bin}/SoapySDRUtil --check=hackrf")
+    output = shell_output("#{formula_opt_bin("soapysdr")}/SoapySDRUtil --check=hackrf")
     assert_match "Checking driver 'hackrf'... PRESENT", output
   end
 end

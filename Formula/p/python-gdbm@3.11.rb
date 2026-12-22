@@ -1,8 +1,8 @@
 class PythonGdbmAT311 < Formula
   desc "Python interface to gdbm"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.11.16/Python-3.11.16.tgz"
-  sha256 "6c0bd76ab0ec7d94ed400b1497f01ac6c7751c8822615ee0855a3eb2d893ea76"
+  url "https://www.python.org/ftp/python/3.11.18/Python-3.11.18.tgz"
+  sha256 "5f62711b12470fd435f83f1451c1b1ef4a179aebc715c716874b0967567d814e"
   license "Python-2.0"
 
   livecheck do
@@ -10,13 +10,12 @@ class PythonGdbmAT311 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3f4770b297554d1c56ecad45f3ab52c89e15c980542bfe49724d732971ea27cc"
-    sha256 cellar: :any, arm64_sequoia: "03371e003c7743c2cf7eea1015c468daa6c2f3ea797dfe15ff790cbced5520a5"
-    sha256 cellar: :any, arm64_sonoma:  "8df9c38a3b70c4e77e850468191f5eb97065ed01ee811b6a985c72b969e78b49"
-    sha256 cellar: :any, sequoia:       "4491411ee065136c722506611c5624d22a6e37cff6ee32948854350d0e24261d"
-    sha256 cellar: :any, sonoma:        "5b7b630703553f7f62b43803ef2c595b013717806bcc00860230de224ae54e57"
-    sha256               arm64_linux:   "87b98b5412a45ee79ab384c2a91d0e6d0ed7bb97c935f01a9ecd4fa3338973fa"
-    sha256               x86_64_linux:  "03fc1e9e9cdc07d7abb28e1e0b2b027b9dbbf64ed0aff95cbc9efb0b8288b973"
+    manifest_sha256 "1e675d179a97ca04319d1e69796acfba1c88c5f11d1360bd03454a1c98d9052e"
+    sha256 cellar: :any, arm64_golden_gate: "8c2078841d3287b715f58c375df9ac5b14dd0d94ed4b1de000432683b6edbe8b"
+    sha256 cellar: :any, arm64_tahoe:       "19583da8acc066c817702c2840c97f65355407502086c6fccba5a20e0d19497a"
+    sha256 cellar: :any, arm64_sequoia:     "c7f4bd4a3a53adab21116d901ad8a98fd55b3c0ee6d84e82de7af9d67da41407"
+    sha256               arm64_linux:       "df89d2cb71ac3084800419d560ace1ca3768d88a10919ac81c60c4c6ffc64109"
+    sha256               x86_64_linux:      "1a542ee0b0207b149a7e35410455037d40722daaccf4d1fe786e2bc55837c39e"
   end
 
   # https://devguide.python.org/versions/#versions
@@ -25,6 +24,8 @@ class PythonGdbmAT311 < Formula
 
   depends_on "gdbm"
   depends_on "python@3.11"
+
+  deny_network_access!
 
   def install
     cd "Modules" do

@@ -1,8 +1,8 @@
 class Garnet < Formula
   desc "High-performance cache-store"
   homepage "https://microsoft.github.io/garnet/"
-  url "https://github.com/microsoft/garnet/archive/refs/tags/v2.1.5.tar.gz"
-  sha256 "b5108754d0c5d4ba48409b662c3cb8958d5a276eb93a51b6635a8828529c0153"
+  url "https://github.com/microsoft/garnet/archive/refs/tags/v2.2.15.tar.gz"
+  sha256 "d6368eda8bd1342a1daa21dc2df8831250d5f8ae47fef04426b61498767469e2"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Garnet < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "feae010a83a886539e9fcb5b14ab38c99d76010385e680c410b160e5f386ed81"
-    sha256 cellar: :any, arm64_sequoia: "d3b3888b993d0b362c995ebe1b2568e5f0ee4bc08638b47684216776e4b4b2d8"
-    sha256 cellar: :any, arm64_sonoma:  "d15d6a797101ede51dcd1b24cabaaffc491314d3ce9a091f6a11b32e851cbe2a"
-    sha256 cellar: :any, sonoma:        "d2f25273a5f7134b46bfed905a8ec262d430218472b08a6568d4e6e9f9effd98"
-    sha256 cellar: :any, arm64_linux:   "fa98ab6a7e0fad6bbff461cca2773f1c7dfa353b123a0948debe1fec71d85517"
-    sha256 cellar: :any, x86_64_linux:  "66152302e73a49625e7793dccc69f17f158750fcf9ac59f24482875d96151eb6"
+    manifest_sha256 "bb9487cc1d02eef0619823a5ab317c270bf357f2c0c2171c3e422905699feafc"
+    sha256 cellar: :any, arm64_golden_gate: "abc6f9a9787d9c3b4b8737a01fa302359b6e494afd83d485c9c326b0a1dce8b9"
+    sha256 cellar: :any, arm64_tahoe:       "92aabb4da56f95a124f48e130ba8c01b7a3bf47fc0413fcd75a8f0f00000095b"
+    sha256 cellar: :any, arm64_sequoia:     "52b91f4ca92419e44dc810fe4b5d33f9fb5676184052c78213b8b457ee899b0d"
+    sha256 cellar: :any, arm64_linux:       "c41cbb04f82bf532f5ad20ce1cc4a03facf447c5b057286a21d2ff8a474d6598"
+    sha256 cellar: :any, x86_64_linux:      "567bbed29c0d321ed2f0a3d3e82b5580603818048bc186e0c1f4dc016b2c952b"
   end
 
   depends_on "rust" => :build
@@ -29,7 +29,28 @@ class Garnet < Formula
     depends_on "libaio"
   end
 
+  allow_network_access! :test
+
+  def dotnet = dep("dotnet").to_formula
+
+  def fetch
+    # .NET named mutexes need `XDG_RUNTIME_DIR` (or `USER`) on Linux, which build containers may lack
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+
+    # Restore the same framework and single-file analyzer dependencies used by publish.
+    system "dotnet", "restore", "main/GarnetServer/GarnetServer.csproj",
+                                "--use-current-runtime",
+                                "-p:TargetFrameworks=net#{dotnet.version.major_minor}",
+                                "-p:PublishSingleFile=true"
+    cd "libs/native/bftree-garnet" do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
+
   def install
+    # .NET named mutexes need `XDG_RUNTIME_DIR` (or `USER`) on Linux, which build containers may lack
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+
     # Ignore dotnet version specification and use homebrew one
     rm "global.json"
 
@@ -37,7 +58,8 @@ class Garnet < Formula
     rm_r Dir["libs/native/bftree-garnet/runtimes/*"]
 
     # The device csproj ships every prebuilt runtime it finds, so drop the ones we can't use
-    native_rid = ("linux-#{Hardware::CPU.arm? ? "arm64" : "x64"}" if OS.linux?)
+    target_arch = Hardware::CPU.arm? ? "arm64" : "x64"
+    native_rid = ("linux-#{target_arch}" if OS.linux?)
     device_runtimes = buildpath/"libs/storage/Tsavorite/cs/src/core/Device/runtimes"
     device_runtimes.each_child { |rid| rm_r(rid) if rid.basename.to_s != native_rid }
 
@@ -54,7 +76,6 @@ class Garnet < Formula
       end
     end
 
-    dotnet = Formula["dotnet"]
     # .NET 10 flags IL3000 here even though Garnet falls back to AppContext.BaseDirectory.
     args = %W[
       --configuration Release
@@ -62,6 +83,7 @@ class Garnet < Formula
       --output #{libexec}
       --no-self-contained
       --use-current-runtime
+      -p:TargetFrameworks=net#{dotnet.version.major_minor}
       -p:PublishSingleFile=true
       -p:WarningsNotAsErrors=IL3000
       -p:EnableSourceLink=false
@@ -78,13 +100,15 @@ class Garnet < Formula
   end
 
   test do
-    port = free_port
-    fork do
-      exec bin/"GarnetServer", "--port", port.to_s
-    end
-    sleep 3
+    # The sandbox denies FSEvents, so .NET's config file watcher would hang
+    ENV["DOTNET_USE_POLLING_FILE_WATCHER"] = "1" if OS.mac?
 
-    output = shell_output("#{formula_opt_bin("valkey")}/valkey-cli -h 127.0.0.1 -p #{port} ping")
-    assert_equal "PONG", output.strip
+    port = free_port
+    with_test_process(bin/"GarnetServer", "--port", port.to_s) do
+      sleep 3
+
+      output = shell_output("#{formula_opt_bin("valkey")}/valkey-cli -h 127.0.0.1 -p #{port} ping")
+      assert_equal "PONG", output.strip
+    end
   end
 end

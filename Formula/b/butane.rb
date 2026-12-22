@@ -1,10 +1,10 @@
 class Butane < Formula
   desc "Translates human-readable Butane Configs into machine-readable Ignition Configs"
   homepage "https://coreos.github.io/butane/"
-  url "https://github.com/coreos/butane/archive/refs/tags/v0.29.0.tar.gz"
-  sha256 "fb53732f08479a8057f60e7d7535e3717ecd013e362d65f474272b44374e0f97"
+  url "https://github.com/coreos/ignition/archive/refs/tags/v2.28.0.tar.gz"
+  sha256 "a2ff1a2aafc1a54fedd535487c4b0cf2afad5945a788edfb85140420a1f772de"
   license "Apache-2.0"
-  head "https://github.com/coreos/butane.git", branch: "main"
+  head "https://github.com/coreos/ignition.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,19 +12,25 @@ class Butane < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0549fb450694816c1f3fcecca3d00127d92253719b540042aeb11ee283135f3d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0549fb450694816c1f3fcecca3d00127d92253719b540042aeb11ee283135f3d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0549fb450694816c1f3fcecca3d00127d92253719b540042aeb11ee283135f3d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "89790f467b35bc6555229963bd47490681916a8a7e1345031c2edd30bb0957c6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f55259e0be9b61d2b2aeaea83e4a41505fffadeb111e51e3f735e65a8938011a"
-    sha256 cellar: :any,                 x86_64_linux:  "de5d57fe6a501ebb9a1f28d01d718f2bc0d5bc94c527c1e37caba3f6ca808e9b"
+    manifest_sha256 "3909dfe9913f822083c8c599e7a15c22c44e8469c0f041b573315ca41fe4972f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6fa01310a34c27563015629b237b79be4ae16150149779d2605bd09346f03950"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6fa01310a34c27563015629b237b79be4ae16150149779d2605bd09346f03950"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6fa01310a34c27563015629b237b79be4ae16150149779d2605bd09346f03950"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d6d41c21df5b794b7e7f8a097f0977ceaf64049a9416168f98eb575bdbfb3936"
+    sha256 cellar: :any,                 x86_64_linux:      "991c898d2691bfb062728e420231fb523fa4593dcfef4767c120b0ef2a3f2dbf"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", "-mod=vendor",
-      *std_go_args(ldflags: "-w -X github.com/coreos/butane/internal/version.Raw=#{version}"), "internal/main.go"
+    ldflags = "-X github.com/coreos/ignition/v2/butane/internal/version.Raw=#{version}"
+    system "go", "build", *std_go_args(ldflags:), "./butane/internal"
   end
 
   test do

@@ -1,26 +1,32 @@
 class Folderify < Formula
   desc "Generate pixel-perfect macOS folder icons in the native style"
   homepage "https://github.com/lgarron/folderify"
-  url "https://github.com/lgarron/folderify/archive/refs/tags/v4.1.3.tar.gz"
-  sha256 "3a50b66b888754047931969d9a1fb84178406b638c183a387a58deb48529776a"
+  url "https://github.com/lgarron/folderify/archive/refs/tags/v4.1.4.tar.gz"
+  sha256 "4fbf770168a540dd39ea07d8c5670a065d54c6f458f113af748e0f1d9cc1e538"
   license "MIT"
   head "https://github.com/lgarron/folderify.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bb1bc0263bc8da3aa0bd69a2665c5aabb9b423b333f52a1249597e0911e96eb8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "714a45038bc2eea879d55859ce88e300076ad684eda9638893fbac1a3d2e3e3d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "de5899d2af9dd54842d8b682299ee00c30ad4c9f0e0ce85540323956f83c99cb"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d6df8796639c101a2eda752ebc75c50a5fffbd6bf42b416a9966fc58dc856f5d"
+    manifest_sha256 "fbc8bd7c9adc4626a3500bd4e3bdee4698283513457d7eae4f555d0e62561bc3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f568abdc99247b1f104cc10ae711e9770b14b6dbe5fc7ca4594e4fb12ecf501f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bdb07ccc35e7209d53f814db5399ec83d054edd9e452200c3e7a79903613986d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f55b2f56f04b8eebebe263748a5c64ca5f5c132d025b099b6cc83195c26d84db"
   end
 
   depends_on "rust" => :build
   depends_on "imagemagick"
   depends_on :macos
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
 
-    generate_completions_from_executable(bin/"folderify", "--completions")
+    generate_completions_from_executable(bin/"folderify", shell_parameter_format: "--completions=")
   end
 
   test do
@@ -31,9 +37,8 @@ class Folderify < Formula
       </svg>
     EOS
 
-    # folderify applies the test icon to a folder
-    system bin/"folderify", "test.svg", testpath.to_s
-    # Tests for the presence of the file icon
-    assert_path_exists testpath/"Icon\r"
+    # Stop at the iconset: `iconutil` needs LaunchServices, which the sandbox denies
+    system bin/"folderify", "test.svg", "--output-iconset", testpath/"test.iconset", "--no-progress"
+    assert_predicate testpath/"test.iconset/icon_512x512.png", :size?
   end
 end

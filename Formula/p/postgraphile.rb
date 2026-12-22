@@ -1,16 +1,19 @@
 class Postgraphile < Formula
   desc "GraphQL schema created by reflection over a PostgreSQL schema"
   homepage "https://www.graphile.org/postgraphile/"
-  url "https://registry.npmjs.org/postgraphile/-/postgraphile-5.1.5.tgz"
-  sha256 "4396f2de8482b3b31d90074c12b4804ba40d5b49ee8a7b32380a889953aa9bb9"
+  url "https://registry.npmjs.org/postgraphile/-/postgraphile-5.3.0.tgz"
+  sha256 "6c97c9105123f1f5c983bb86539609a16d08fd518e61274859d98b4c4f92416c"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "b9dfda85997743e3a4dc89ea998f57c784ef6b9c29700df83d75e51f13aab50c"
+    manifest_sha256 "33f8a8daa5d337bf7bcd0c97314b28d49952ffc859a6b88cc2824f1a2495649b"
+    sha256 cellar: :any_skip_relocation, all: "dd0b66d2dcd9a9b98515ec5e6dfa840fd62f2740bb1804ad342e798f257af694"
   end
 
-  depends_on "postgresql@18" => :test
+  depends_on "postgresql@19" => :test
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args
@@ -20,25 +23,30 @@ class Postgraphile < Formula
   test do
     ENV["LC_ALL"] = "C"
     ENV["GRAPHILE_ENV"] = "development"
-    assert_match "postgraphile", shell_output("#{bin}/postgraphile --help")
+    ENV["PGDATA"] = testpath/"test"
+    ENV["PGHOST"] = testpath.to_s
+    ENV["PGPORT"] = free_port.to_s
+    pg_bin = dep("postgresql").opt_bin
+    pg_ctl = pg_bin/"pg_ctl"
 
-    pg_bin = formula_opt_bin("postgresql@18")
-    system pg_bin/"initdb", "-D", testpath/"test"
-    pid = spawn("#{pg_bin}/postgres", "-D", testpath/"test")
+    assert_match version.to_s, shell_output("#{bin}/postgraphile --version")
 
+    system pg_ctl, "initdb", "--options=-c unix_socket_directories=#{testpath}"
+    system pg_ctl, "start", "--log=#{testpath}/log"
     begin
-      sleep 2
-      system pg_bin/"createdb", "test"
+      system pg_bin/"createdb", "mydb"
 
-      preset = libexec/"lib/node_modules/postgraphile/dist/presets/amber.js"
-      graphite_pid = spawn bin/"postgraphile", "-c", "postgres:///test", "--preset", preset
-      sleep 3
+      preset = "postgraphile/presets/amber"
+      port = free_port.to_s
+      query = { query: "{ __typename }" }.to_json
+      with_test_process(bin/"postgraphile", "--connection", "postgres:///mydb", "--preset", preset, "--port", port) do
+        output = shell_output("curl --silent --show-error --fail --retry 5 --retry-connrefused --retry-delay 1 " \
+                              "--header 'Content-Type: application/json' --data '#{query}' " \
+                              "http://localhost:#{port}/graphql")
+        assert_equal "Query", JSON.parse(output).dig("data", "__typename")
+      end
     ensure
-      Process.kill("TERM", graphite_pid)
-      Process.wait(graphite_pid)
+      system pg_ctl, "stop"
     end
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
   end
 end

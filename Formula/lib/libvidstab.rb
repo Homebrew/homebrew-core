@@ -7,16 +7,20 @@ class Libvidstab < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e6808d2f543809c806b81c690719b23c14c177cbb0cb1f42c27d559b4cb1b172"
-    sha256 cellar: :any, arm64_sequoia: "1499410c829a5312dd38682273c2778295491d91432d4b7eb6cb6e52250c35f4"
-    sha256 cellar: :any, arm64_sonoma:  "2710a74f31a3b2cfa1e5db6ceacbbc671c4d3cbf1aba56f135e77be10b0c6f19"
-    sha256 cellar: :any, sonoma:        "347ebfc7f8708d4180ca0451befc27c9d7d3253c300743798eeeeb28e0af8348"
-    sha256 cellar: :any, arm64_linux:   "5e7a3fa37aa34043a2e47f20866fb350f83b8be9b33832e8fd680edc554e9ac6"
-    sha256 cellar: :any, x86_64_linux:  "f49c718bd54a5616ffd54f43e1da65a74c0795fc16ad0fdb6aaa9168f0e10938"
+    manifest_sha256 "0c534f371278f4f5041c07e78520e10182fdbf028d416c09721f47c333ee17b2"
+    sha256 cellar: :any, arm64_golden_gate: "a4b99b5baace2001cb296d0d88ccdf5722285f1a94e20ef406b89e729df3a009"
+    sha256 cellar: :any, arm64_tahoe:       "e6808d2f543809c806b81c690719b23c14c177cbb0cb1f42c27d559b4cb1b172"
+    sha256 cellar: :any, arm64_sequoia:     "1499410c829a5312dd38682273c2778295491d91432d4b7eb6cb6e52250c35f4"
+    sha256 cellar: :any, arm64_sonoma:      "2710a74f31a3b2cfa1e5db6ceacbbc671c4d3cbf1aba56f135e77be10b0c6f19"
+    sha256 cellar: :any, sonoma:            "347ebfc7f8708d4180ca0451befc27c9d7d3253c300743798eeeeb28e0af8348"
+    sha256 cellar: :any, arm64_linux:       "5e7a3fa37aa34043a2e47f20866fb350f83b8be9b33832e8fd680edc554e9ac6"
+    sha256 cellar: :any, x86_64_linux:      "f49c718bd54a5616ffd54f43e1da65a74c0795fc16ad0fdb6aaa9168f0e10938"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     args = %w[

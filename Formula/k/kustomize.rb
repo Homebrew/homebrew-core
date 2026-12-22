@@ -1,9 +1,10 @@
 class Kustomize < Formula
   desc "Template-free customization of Kubernetes YAML manifests"
   homepage "https://github.com/kubernetes-sigs/kustomize"
-  url "https://github.com/kubernetes-sigs/kustomize/archive/refs/tags/kustomize/v5.8.1.tar.gz"
-  sha256 "4ea5a974c46ad6efcde4fd9c339ab1bd278a80b6872dda2d1a366936e4638475"
+  url "https://github.com/kubernetes-sigs/kustomize/archive/refs/tags/kustomize/v5.8.3.tar.gz"
+  sha256 "c823ae7b7e1461d82dfe7e592823796c6a98d9633cdbe33c64508b65c9911a57"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/kubernetes-sigs/kustomize.git", branch: "master"
 
   livecheck do
@@ -12,15 +13,21 @@ class Kustomize < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2ccbddce9b9a74b5117932a76fe8a196c58d81deadfa90e160c1e8fcbc076d16"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1c4ad95901cff98eddc678ac7b33dd4067de2f4f7a10903b73dd646afd3d4935"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f0a293154bd4ec5cc58c684ac0e3eda80e6b7d17d1a29476099d1fa76310fea9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2f0e0ebfaa6965bedfbc6d7cc46165f045ce5ccec5c420b70091766aee4bf4fd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "53e8e30f0150ab2641f5ff89d4cf42222b234887fb684bb998273034145c8bdb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "99e8592d6db38d12c0b2af3daccfb446ecec021b98e7cc99728988bc4d904beb"
+    manifest_sha256 "11bde7086a9b24d8303d24a7b906af62f6410decd5232f11f5aac2cc78b2cf44"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e96fd546500f78195434828a7736984fe29ec4078693567d0902ccc504b391ae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee947456549691e4612d646628c1f8210462b0c5abc9059c507703cdb4c644f6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "12046a80d3bb5e552e033d1467910f7262b1b7178fd78f63d4e6ca1e9016ebfa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bef7ce77cb76a6a5e0dc9ef50e4c270cfce3cfd7b1329d5618f9634136be5412"
+    sha256 cellar: :any,                 x86_64_linux:      "ace2f619f01d53eefdfc2cbfdecb96d155e5bc67748162639bd15344a6a28815"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

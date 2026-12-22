@@ -3,20 +3,10 @@ class CoreLightning < Formula
 
   desc "Lightning Network implementation focusing on spec compliance and performance"
   homepage "https://github.com/ElementsProject/lightning"
+  url "https://github.com/ElementsProject/lightning/releases/download/v26.12.1/clightning-v26.12.1.zip"
+  sha256 "3e6e5b140a00dcdfe8f9665501d5bb1104d1e3b8d702837b5ee899ee4f786830"
   license "MIT"
   head "https://github.com/ElementsProject/lightning.git", branch: "master"
-
-  stable do
-    url "https://github.com/ElementsProject/lightning/releases/download/v26.06.6/clightning-v26.06.6.zip"
-    sha256 "71911fcc35e4ab246ebc7d4531cacf2bc3816069d96798dc8f7a73b403207ced"
-
-    patch do
-      url "https://github.com/ElementsProject/lightning/commit/d384750883216e7e19e01779d06bc36295380296.patch?full_index=1"
-      sha256 "4f5c972865a57de11a420e319584710f821e68c908d861e40ed5b741b0bffa6e"
-      type :backport
-      resolves "https://github.com/ElementsProject/lightning/pull/9072"
-    end
-  end
 
   # Upstream releases may have an embargo period between when the release is
   # published and the source zip is provided, so we have to check multiple
@@ -39,12 +29,12 @@ class CoreLightning < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "d22919fbf39f56ed10f3e7e0b2bd9875d50cf0478486990a75f795fdfe352565"
-    sha256 arm64_sequoia: "ba5aef17070679e1452d9db51e5a3bd56d5844f787728d6c4529a7be9ceaafb7"
-    sha256 arm64_sonoma:  "32c7d03ba66c1b65e396a3e6e9f6198724f1f9638e6d49921eed3e5b5cc46efc"
-    sha256 sonoma:        "9983aa3cefd7ce398b2beb08b2651e4a81941450d5dc85776852540632fd3d37"
-    sha256 arm64_linux:   "4121c6bf7c338823ad087c9d3020c756449c0d122643bcbc011e9f16f38adaed"
-    sha256 x86_64_linux:  "b3b09fffa069e086ca8e22196631c2281d600c168b6b12935767a6aa2fb6dcf3"
+    manifest_sha256 "67c2efb82e78dd012a3f8bfa9d1836472f28837890dbe0f91715fcb053b6b194"
+    sha256 arm64_golden_gate: "31148ec07b8610f7cb818c03faed1639e54f76755bf7b98509d7d31abde12b5b"
+    sha256 arm64_tahoe:       "7bb64acb253237c533433dc52502ede918321c29a07a5bfa25ae656d4e0dfae4"
+    sha256 arm64_sequoia:     "c0ae420c97b553ab69110880441f5584944e69f8bf2193a081df4268d0e324b4"
+    sha256 arm64_linux:       "a12aed8aad5250abce055e060524d1e9f745b8e7807dc4a842cf96c0043df426"
+    sha256 x86_64_linux:      "83c18243274953dfc31f43842e5fbd2303e4b3c6d63f229a322458a130a3429e"
   end
 
   depends_on "autoconf" => :build
@@ -54,7 +44,7 @@ class CoreLightning < Formula
   depends_on "lowdown" => :build
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "rust" => :build
   depends_on "uv" => :build
   depends_on "bitcoin"
@@ -66,6 +56,7 @@ class CoreLightning < Formula
 
   on_macos do
     depends_on "gnu-sed" => :build
+    depends_on "make" => :build # grouped targets (`&:`) need GNU Make 4.3+
   end
 
   on_linux do
@@ -76,27 +67,34 @@ class CoreLightning < Formula
                 extra_packages: ["mako", "setuptools"]
 
   resource "mako" do
-    url "https://files.pythonhosted.org/packages/00/62/791b31e69ae182791ec67f04850f2f062716bbd205483d63a215f3e062d3/mako-1.3.12.tar.gz"
-    sha256 "9f778e93289bd410bb35daadeb4fc66d95a746f0b75777b942088b7fd7af550a"
+    url "https://files.pythonhosted.org/packages/5a/09/e07c4b5579a79f4b16f8d4f29f6c54514ac787c4ad506b8c4f28a0e6b0bf/mako-1.4.3.tar.gz"
+    sha256 "cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a"
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/34/26/f5d29e25ffdb535afef2d35cdb55b325298f96debd670da4c325e08d70f4/setuptools-83.0.0.tar.gz"
-    sha256 "025bccbbf0fa05b6192bc64ae1e7b16e001fd6d6d4d5de03c97b1c1ade523bef"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
     venv.pip_install resources
     ENV.prepend_path "PATH", venv.root/"bin"
-    ENV.prepend_path "PATH", Formula["gnu-sed"].libexec/"gnubin" if OS.mac?
+    ENV["PYTHON"] = python3
+    if OS.mac?
+      ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("make")/"gnubin"
+    end
 
-    system "./configure", "--prefix=#{prefix}"
+    # Avoid `uv run` syncing the workspace, whose test deps lack wheels for our Python
+    system "./configure", "--prefix=#{prefix}", "PYTEST="
     system "make", "install"
 
     rm_r Dir["#{bin}/*.dSYM"]

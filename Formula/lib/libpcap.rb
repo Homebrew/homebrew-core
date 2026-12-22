@@ -1,8 +1,8 @@
 class Libpcap < Formula
   desc "Portable library for network traffic capture"
   homepage "https://www.tcpdump.org/"
-  url "https://www.tcpdump.org/release/libpcap-1.10.6.tar.gz"
-  sha256 "872dd11337fe1ab02ad9d4fee047c9da244d695c6ddf34e2ebb733efd4ed8aa9"
+  url "https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz"
+  sha256 "7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/the-tcpdump-group/libpcap.git", branch: "master"
@@ -13,18 +13,20 @@ class Libpcap < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "44f99c79e779b384423fc1177cd66cf1abadd9b3f4c8c51bd55f1843e95d6b1c"
-    sha256 cellar: :any,                 arm64_sequoia: "bb2a05ed47e0c6fc8305d5c60bbd711ada65f4cc39382d0277b4a310d7698508"
-    sha256 cellar: :any,                 arm64_sonoma:  "53e536f706ce763391ddd4b81cbdafe952dca8b32108539a6a7fe3abb10e871d"
-    sha256 cellar: :any,                 sonoma:        "7f39af412e6e3508a96c3daa45c1b4e2b83dc7b3e6126ad3512942e448138777"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "15596854dbfac794c2b5632077365596557cf4b66aea9dd222ef8bf9f901ca17"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "53b6667dfeb90b91b051a6ad7adcb97714c95b2196a2d155fc1ea79b5cbb09cd"
+    manifest_sha256 "1512c8251f5666d60a33737f42d35119029e903a404e9e6d2d318859c4708ca6"
+    sha256 cellar: :any, arm64_golden_gate: "6b8ed6d22569377dceea80ac982aa73af4f22b3df209025126f5ff726a5861af"
+    sha256 cellar: :any, arm64_tahoe:       "1caacb542aaa5a0206ad44c3485284756375a9b180c19bc7916f5f622c395874"
+    sha256 cellar: :any, arm64_sequoia:     "08fecce605ad219eaf3c3193ec2f607964de79de782794d8efa3ee9d04068a74"
+    sha256 cellar: :any, arm64_linux:       "c681e19e50fb74303f3f9a5414546cdb5fb72a1574352e4e6379a47a475d2e71"
+    sha256 cellar: :any, x86_64_linux:      "0adfa9c6eaf5bc634bcd66ceed632d1722af2219ce4826071e6321eea5f15255"
   end
 
   keg_only :provided_by_macos
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
+
+  deny_network_access!
 
   def install
     # Exclude unrecognized options

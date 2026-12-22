@@ -1,26 +1,26 @@
 class Libetpan < Formula
   desc "Portable mail library handling several protocols"
   homepage "https://www.etpan.org/libetpan.html"
-  url "https://github.com/dinhvh/libetpan/archive/refs/tags/1.10.1.tar.gz"
-  sha256 "87bacdc62661a2a7aa5fe9f1f28d2f7c7a53256633ac5129903916c59f80c4c2"
+  url "https://github.com/dinhvh/libetpan/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "a1bb4bde2791f09ff7ded771ec37584663e6af59e6e64a88dd86e98133cb1238"
   license "BSD-3-Clause"
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/dinhvh/libetpan.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7d45c5e4ad86f299c6ce0d66f4abbf970c8a1cb40d6788bb22a5e684a22ba28e"
-    sha256 cellar: :any, arm64_sequoia: "f0c7a9dc8202d2a608fc1498111ca6734f841dc39d9510d0754585e9b219b033"
-    sha256 cellar: :any, arm64_sonoma:  "99f5b95a2432b732f1422ff5ef45004589eb82762e75b98489a091f1ce7a402e"
-    sha256 cellar: :any, sonoma:        "0eb588f25e71265e87938f709a5f1940b9419699d419952e40869bb152054d31"
-    sha256 cellar: :any, arm64_linux:   "9cece4a93d0d34b081eee3941d51f0f044a2df21b04a9322c4d4d8e874e63190"
-    sha256 cellar: :any, x86_64_linux:  "efa0be8eae32c23f04482fe8dfee6b403b7b5eeb21e0560304a136d41b39a365"
+    manifest_sha256 "71bd39a162a2fc7945d3683abc57a44541b46729bc31b2f7bc074b61587043fd"
+    sha256 cellar: :any, arm64_golden_gate: "f54cb00f9dc9aad2869255dc52313706cb6556fdf1dc29a2c059489df5861fb5"
+    sha256 cellar: :any, arm64_tahoe:       "1495a0ea86e30d9c7e9d26783df0fe0f2e61ce2063863d018a397fedea79110b"
+    sha256 cellar: :any, arm64_sequoia:     "d1070fccadc0ee59eaf8d81bfd6fd5945788820973ecdc939b1b68db5f4be6ee"
+    sha256 cellar: :any, arm64_linux:       "997df26776a862d30b813a7ba9e5eb785c7f087cfc0bb17cfdbdb711c4abdff2"
+    sha256 cellar: :any, x86_64_linux:      "aa4a1db7b3c4f8fe1d173b53074612d11bb19edfe57e540073a70a099d582dac"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "cyrus-sasl"
 
@@ -28,16 +28,9 @@ class Libetpan < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    # autoconf 2.71+ probes -std=gnu23 first on modern compilers, which rejects K&R. Force gnu17.
-    ENV.append "CFLAGS", "-std=gnu17"
-
-    if OS.mac?
-      # Keep macOS-native TLS (CFNetwork/Security) compiled in.
-      ENV.append "CPPFLAGS", "-DHAVE_CFNETWORK=1"
-      ENV.append "LDFLAGS", "-framework CoreFoundation -framework CoreServices -framework Security"
-    end
-
     system "./autogen.sh", "--disable-db", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end

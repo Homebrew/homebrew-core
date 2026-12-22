@@ -2,9 +2,9 @@
 class Macvim < Formula
   desc "GUI for vim, made for macOS"
   homepage "https://macvim.org"
-  url "https://github.com/macvim-dev/macvim/archive/refs/tags/release-183.tar.gz"
-  version "9.2.0321"
-  sha256 "72de6be82087cd4db8d7b5b27ee079fe80d504f12b53065d68d29366fc7025f1"
+  url "https://github.com/macvim-dev/macvim/archive/refs/tags/release-184.tar.gz"
+  version "9.2.1252"
+  sha256 "af1467e2d4c360bb8934815ac31259918f25f32b4787aaf9955443f14dc58bbd"
   license "Vim"
   head "https://github.com/macvim-dev/macvim.git", branch: "master"
 
@@ -25,25 +25,28 @@ class Macvim < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any, arm64_tahoe:   "2b2a3fe2ca28159e6e2e45d7b6b413962eb48b5af5bab525647dedab90424c1f"
-    sha256 cellar: :any, arm64_sequoia: "40dce5fd57b7807b619d470ba2b29174b9a1304b1ada74fde52c7cf6641203d3"
-    sha256 cellar: :any, arm64_sonoma:  "605d066f99fbaf8429d6fd8566c393e1d1ddc76cae9d34321095a5b7915c3b39"
-    sha256 cellar: :any, sonoma:        "9d4129483f68301a48fa2ecb2a2e5716807658dbeec5d2145416c3897b4425b6"
+    rebuild 1
+    manifest_sha256 "5c119afc71ad5ab3698f12c5aacc5788d8d384af818f3769cad2354b4fb3f6e9"
+    sha256 cellar: :any, arm64_golden_gate: "f2f13a2bb108ffe8e8281820d2e2b9ac641489a8aded2352d9f892cf536185ab"
+    sha256 cellar: :any, arm64_tahoe:       "16a84d9edbeedbf55e50b12d90223a1fad4c22409efca5343b445774a578b94a"
+    sha256 cellar: :any, arm64_sequoia:     "a93738f621fd00bea932038d17aed2acbfeb34a8d2f078e5c2e456590de630bd"
   end
 
   depends_on "gettext" => :build
   depends_on "libsodium" => :build
+  depends_on "pixman" => :build
+  depends_on "pkgconf" => :build
   depends_on xcode: :build # for xcodebuild
   depends_on "cscope"
   depends_on "lua"
   depends_on :macos
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "ruby"
 
   conflicts_with "ex-vi", because: "both install `vi` and `view` binaries"
   conflicts_with "vim", "vim-classic", because: "both install vi* binaries"
-  conflicts_with cask: "macvim-app"
+
+  deny_network_access!
 
   def install
     # We don't want the deployment target to include the minor version on Big Sur and newer.
@@ -56,13 +59,13 @@ class Macvim < Formula
                           "--enable-rubyinterp",
                           "--enable-tclinterp",
                           "--enable-terminal",
+                          "--enable-pixman",
                           "--with-tlib=ncurses",
                           "--with-compiledby=Homebrew",
                           "--with-local-dir=#{HOMEBREW_PREFIX}",
                           "--enable-cscope",
                           "--enable-luainterp",
                           "--with-lua-prefix=#{formula_opt_prefix("lua")}",
-                          "--enable-luainterp",
                           "--enable-python3interp",
                           "--disable-sparkle",
                           "--with-macarchs=#{Hardware::CPU.arch}"
@@ -102,12 +105,15 @@ class Macvim < Formula
                  shell_output("codesign --verify --deep --strict --verbose=2 #{prefix}/MacVim.app 2>&1")
 
     output = shell_output("#{bin}/mvim --version")
-    assert_match "+ruby", output
-    assert_match "+gettext", output
-    assert_match "+sodium", output
+    features = output.split
+    assert_includes features, "+gettext"
+    assert_includes features, "+image"
+    assert_includes features, "+image_popup"
+    assert_includes features, "+ruby"
+    assert_includes features, "+sodium"
 
     # Simple test to check if MacVim was linked to Homebrew's Python 3
-    py3_exec_prefix = shell_output("#{formula_opt_libexec("python@3.14")}/bin/python-config --exec-prefix")
+    py3_exec_prefix = shell_output("#{python3}-config --exec-prefix")
     assert_match py3_exec_prefix.chomp, output
     (testpath/"commands.vim").write <<~VIM
       :python3 import vim; vim.current.buffer[0] = 'hello python3'

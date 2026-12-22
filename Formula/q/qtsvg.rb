@@ -1,15 +1,14 @@
 class Qtsvg < Formula
   desc "Classes for displaying the contents of SVG files"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtsvg-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtsvg-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtsvg-everywhere-src-6.11.2.tar.xz"
-  sha256 "d594337feca84c26fb67fe87b85e6a5c12fda404b611d905f9d138210c311876"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtsvg-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtsvg-everywhere-src-6.12.1.tar.xz"
+  sha256 "6a7157a9a0556a129ae6582c7fbe57a0d6c0b83083cfcbd38d5d4a93b30c46e1"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtsvg.git", branch: "dev"
 
   livecheck do
@@ -17,11 +16,12 @@ class Qtsvg < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "abd651fdf753ef854ca99ed77456a31092491559b080e212aad2705f698b2730"
-    sha256 cellar: :any, arm64_sequoia: "0933d3315651fb72c797d77d5b7b5292b653a96dfdb101fde57471c0b53a0c7c"
-    sha256 cellar: :any, arm64_sonoma:  "928f98adaa4660af6a91a7fbf5aadeed75da92e0fcd22e30c7c3a70e757b95e7"
-    sha256 cellar: :any, arm64_linux:   "27cf7e11a580582f590e1b0941221f989673f1dc161119577e9eef0999796d11"
-    sha256 cellar: :any, x86_64_linux:  "d14bc1241648ffb57e16355ade34e13217cea3bf17483af2d2d1e22d4a0efc94"
+    manifest_sha256 "d7622c850793425b528316ca963e5773f8873e117e6d26349bc0998a69a2ab11"
+    sha256 cellar: :any, arm64_golden_gate: "b8a9d513bad07e0a488a3c5a4cb39b716e50db246a37b2aa9f48976bf9159006"
+    sha256 cellar: :any, arm64_tahoe:       "098ead6d141523f131664829fd28902ac5007ab30a93e672ea0c96b990d7e396"
+    sha256 cellar: :any, arm64_sequoia:     "be3d646dbaf44f87987cc2fa5bf6f04368578d1cb324589e6ca935f7101848db"
+    sha256 cellar: :any, arm64_linux:       "d027b18a92b44bf5a1c7ee6ed6f77361c8431ad48ca11f20ada3b94cc5651aad"
+    sha256 cellar: :any, x86_64_linux:      "5460dbfbff86e47f312d62fe6fe1064ed5862d32c46ef383ab05575b9df7aa49"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -35,6 +35,8 @@ class Qtsvg < Formula
   end
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
@@ -90,7 +92,7 @@ class Qtsvg < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

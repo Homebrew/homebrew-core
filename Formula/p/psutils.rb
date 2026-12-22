@@ -3,38 +3,41 @@ class Psutils < Formula
 
   desc "Utilities for manipulating PostScript documents"
   homepage "https://github.com/rrthomas/psutils"
-  url "https://files.pythonhosted.org/packages/d3/d9/033d800f92c3d89aa93b5ebf35991599d91005fc2e9ed69b22b149d52432/psutils-3.3.16.tar.gz"
-  sha256 "d259da9bc95395fe9761b289333e83866ecbf2d43ee844e74a14a3f74ff2808b"
+  url "https://files.pythonhosted.org/packages/c0/c6/e0c7b1b9f7dc724d1c19ed607a21a6b8dbb3db8d30198bbee82d9bdbc773/psutils-3.3.18.tar.gz"
+  sha256 "919009e207d0620897a564af64f1f4b598764afd2900f3a3facfdd219f06739b"
   license "GPL-3.0-or-later"
-  revision 2
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "7eb55116ab314fbfc73c84accd7876eeab4e21154f8da49789030a8cd0961e7f"
+    manifest_sha256 "3c68e93b2c3af4678012b2cedf57a678e0078a8b842af31924bce48631674b1e"
+    sha256 cellar: :any_skip_relocation, all: "0ec40d30eeeba1e0e47666918b7e14a334e14ed26428b11c3fa897c21b3498a2"
   end
 
   depends_on "libpaper"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "puremagic" do
-    url "https://files.pythonhosted.org/packages/24/74/ce5987ab9b8aec4ced06e2723ebb604205c9eb58abdad91453da93166380/puremagic-2.2.0.tar.gz"
-    sha256 "eb4bddf07c177c4b434554b92165b67449f5a51e152b976202d6254498810eef"
+    url "https://files.pythonhosted.org/packages/a7/8d/4d60110e23f445e2dc106340f9bd5f422bb6c540f4fb21086d3ee44b52ab/puremagic-2.3.0.tar.gz"
+    sha256 "b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640"
   end
 
   resource "pypdf" do
-    url "https://files.pythonhosted.org/packages/44/66/54212e75406afd9f3e933d0dda23072f6aecc55c5a273077dc2e0b028b23/pypdf-6.16.2.tar.gz"
-    sha256 "595647f6191de6f402cfde1d0c455d6cbccbd509aac32b34783009c032de5d6e"
+    url "https://files.pythonhosted.org/packages/e5/d0/f3a47dbd3f5b0cb678f4b58f0ee38e44eb168b0a9f0e1b462fa946be5a43/pypdf-7.3.1.tar.gz"
+    sha256 "b4ff1c72c540a8491e7bab197e34eb4f21db5d92e4c962a66b1cf4abf336e234"
   end
+
+  resource "homebrew-test-ps", :test do
+    url "https://raw.githubusercontent.com/rrthomas/psutils/e00061c21e114d80fbd5073a4509164f3799cc24/tests/test-files/psbook/3/expected.ps"
+    sha256 "bf3f1b708c3e6a70d0f28af55b3b511d2528b98c2a1537674439565cecf0aed6"
+  end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
   end
 
   test do
-    resource "homebrew-test-ps" do
-      url "https://raw.githubusercontent.com/rrthomas/psutils/e00061c21e114d80fbd5073a4509164f3799cc24/tests/test-files/psbook/3/expected.ps"
-      sha256 "bf3f1b708c3e6a70d0f28af55b3b511d2528b98c2a1537674439565cecf0aed6"
-    end
     resource("homebrew-test-ps").stage testpath
 
     expected_psbook_output = "[4] [1] [2] [3] \nWrote 4 pages\n"

@@ -38,14 +38,16 @@ class Moc < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "bac52905e18eff309f2c6ba4077a3008f1ca2f449055406f511767d881b3545a"
-    sha256 arm64_sequoia: "0c9fa6831440aa41b25064c9f2d93e9827f0d4f1ea0f2e1184def14041366d1b"
-    sha256 arm64_sonoma:  "f9698a87a21e1695cfc81523056a86d2a08b3ecb013b978c46b0584a2cff566e"
-    sha256 arm64_ventura: "5494731a8b584382705cf06e159d10c42fd869150ab605cf4a096b2112e61d65"
-    sha256 sonoma:        "4c15f75d82b37a05b79efddabd6e670076d94570d4e25a0e72a17cf72ed82d1c"
-    sha256 ventura:       "f8def0f81c78bf06d1add5d086418a0522cd207cdb3ee177d5aad5b2f3ef0c26"
-    sha256 arm64_linux:   "9a554bdfd055b86a978fff7d54467fcf43261c4e88c149a5f3e81bb736447074"
-    sha256 x86_64_linux:  "a62b0dee94dd77f8368039d0e86b76282df94055c16cca501dcdd8ae719251f6"
+    manifest_sha256 "c2cbcb4ebbc18a6e0575bd603c3a0c742923da66d0cf1e8736dcbff6529a8983"
+    sha256 arm64_golden_gate: "6f1bf217e7e316c2d5f70fe684066aa0c488e870129245387b209d5dbaae2780"
+    sha256 arm64_tahoe:       "bac52905e18eff309f2c6ba4077a3008f1ca2f449055406f511767d881b3545a"
+    sha256 arm64_sequoia:     "0c9fa6831440aa41b25064c9f2d93e9827f0d4f1ea0f2e1184def14041366d1b"
+    sha256 arm64_sonoma:      "f9698a87a21e1695cfc81523056a86d2a08b3ecb013b978c46b0584a2cff566e"
+    sha256 arm64_ventura:     "5494731a8b584382705cf06e159d10c42fd869150ab605cf4a096b2112e61d65"
+    sha256 sonoma:            "4c15f75d82b37a05b79efddabd6e670076d94570d4e25a0e72a17cf72ed82d1c"
+    sha256 ventura:           "f8def0f81c78bf06d1add5d086418a0522cd207cdb3ee177d5aad5b2f3ef0c26"
+    sha256 arm64_linux:       "9a554bdfd055b86a978fff7d54467fcf43261c4e88c149a5f3e81bb736447074"
+    sha256 x86_64_linux:      "a62b0dee94dd77f8368039d0e86b76282df94055c16cca501dcdd8ae719251f6"
   end
 
   head do
@@ -80,6 +82,8 @@ class Moc < Formula
   on_linux do
     depends_on "alsa-lib"
   end
+
+  deny_network_access!
 
   def install
     # macOS iconv implementation is slightly broken since Sonoma.

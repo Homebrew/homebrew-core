@@ -1,21 +1,27 @@
 class Carapace < Formula
   desc "Multi-shell multi-command argument completer"
   homepage "https://carapace.sh"
-  url "https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.7.3.tar.gz"
-  sha256 "6e5b778538653bc3ee8b65fbc74028a6edf022ca85179bedea71882699662e89"
+  url "https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.6.tar.gz"
+  sha256 "0bdaf311fdabb40795a32941100d8442a63ac7a90be7a545fb2105c0c52f246d"
   license "MIT"
   head "https://github.com/carapace-sh/carapace-bin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c59e2aeefbf4ac44f21f3321d99a025b7e59faf4618df49bb8545e446d4037c5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c59e2aeefbf4ac44f21f3321d99a025b7e59faf4618df49bb8545e446d4037c5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c59e2aeefbf4ac44f21f3321d99a025b7e59faf4618df49bb8545e446d4037c5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8ad9b80444652a9f2577217d0311b617664f29967cbf39992f48da7fe057ad66"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "984c4f70c63832197c3b8e636cf73409eef1c01837cafb885287313ac29a3261"
-    sha256 cellar: :any,                 x86_64_linux:  "19dd8373d4bc767e738e060a127d0891662d4ffcea59a393e715fc37124e76d4"
+    manifest_sha256 "361e24736cd97dc2a6e13b6f4aa5d81db3de470ae38586cb70df5a72916f8811"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bab2cd24b27e7d3a2e70a2acbceb54cf3828dc54a7eecc36917bb1685b14a02"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bab2cd24b27e7d3a2e70a2acbceb54cf3828dc54a7eecc36917bb1685b14a02"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5bab2cd24b27e7d3a2e70a2acbceb54cf3828dc54a7eecc36917bb1685b14a02"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "16797d8e8927faa2f0dbadacc068d090d0c96f902181ed24963fb62329df9718"
+    sha256 cellar: :any,                 x86_64_linux:      "d2b9a14ae30882af6299e47c40360506585008c1acf3c529416d706249a0b9fb"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "generate", "./..."

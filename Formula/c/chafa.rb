@@ -1,8 +1,8 @@
 class Chafa < Formula
   desc "Versatile and fast Unicode/ASCII/ANSI graphics renderer"
   homepage "https://hpjansson.org/chafa/"
-  url "https://hpjansson.org/chafa/releases/chafa-1.18.2.tar.xz"
-  sha256 "0b8d9ba9f347e8b6c0c71878217c9b0e478b4a42aa4babea0bf20840567239c2"
+  url "https://hpjansson.org/chafa/releases/chafa-1.18.3.tar.xz"
+  sha256 "fb995ef21dce6c73dd0dd454ba3e0f7fac08e053ea16060a2e5ce69a3746ee27"
   license "LGPL-3.0-or-later"
   revision 1
   compatibility_version 1
@@ -13,12 +13,12 @@ class Chafa < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "50845c434e04dd24ba094b154dbafddf73254170614149c35eeee937da69fb83"
-    sha256 cellar: :any, arm64_sequoia: "7a1afcb60ca9729a97a000130f3368115aa7f8fd2386671ce32c5a7f76104021"
-    sha256 cellar: :any, arm64_sonoma:  "b0d8646c0955ec9efd2f8be4a651521624c88f91d3ac789913717cd694f2351f"
-    sha256 cellar: :any, sonoma:        "9e76a9ec0ebf6fdaeaa75859a7a8a4da97e17efdb12e58111f1d35bd6ec518ba"
-    sha256 cellar: :any, arm64_linux:   "c98df6a020fa9c5decf7cdb558b075b3ab1a6673e9911e04f1765cd2e009d59f"
-    sha256 cellar: :any, x86_64_linux:  "aaa303f5ab0b3b6c4afe51a50e6f91f23d2886f1c7a89e7211c419bac83254a9"
+    manifest_sha256 "f407dec4ff3aeb668118292e1d33394dc85ecb013d5cca72a74a08ea82541b14"
+    sha256 cellar: :any, arm64_golden_gate: "6aeb3a346d23942bfc95e7842083383922329bcb4e278b8e0a72c584e3c6b5e7"
+    sha256 cellar: :any, arm64_tahoe:       "ed19e393a53d7ec520b2069025f0aa81c96748406bcec2459b84692fc246bdf6"
+    sha256 cellar: :any, arm64_sequoia:     "10f0a5ecd32eeda9d686c8e95e8d7879e310ff82b49ebd8bfa0c599f90551d15"
+    sha256 cellar: :any, arm64_linux:       "c12794fcb731df0de6b65fe1e8d1bce817b35d91b28c640e4245583e4958fd08"
+    sha256 cellar: :any, x86_64_linux:      "8b3f78baca160275b6b154b185c9714a9cb14d6d4c5340e43967b93876f6a849"
   end
 
   head do
@@ -43,6 +43,8 @@ class Chafa < Formula
     depends_on "gdk-pixbuf"
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     with_env(NOCONFIGURE: "1") { system "./autogen.sh" } if build.head?

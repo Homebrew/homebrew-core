@@ -1,25 +1,32 @@
 class Ttl < Formula
   desc "Modern traceroute/mtr-style TUI with hop stats and ASN/geo enrichment"
   homepage "https://github.com/lance0/ttl"
-  url "https://github.com/lance0/ttl/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "4264dffa137a2eb1b8347aeaec08aa9fdc931b17dfaf71e31183e7c02a58a2e6"
+  url "https://github.com/lance0/ttl/archive/refs/tags/v0.27.2.tar.gz"
+  sha256 "8e14952e2e1de73a2fd58a717aed6549a952ae10aa270f4aee1e8d12a252d581"
   license "MIT"
 
   head "https://github.com/lance0/ttl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "068910111641e62250c297f4f8fd33cc6d0f87ca046bdb8eec5fb13abcd038b5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6954c9892557e85d05b2787abd980fa2e54582372c89978712ef29ff2c996524"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ff53954a563f175db3a819cce787b835785bb39db1b519301aa07d816f5a2251"
-    sha256 cellar: :any_skip_relocation, sonoma:        "3fa8f811b6a171f6427f2e565448dfd5dc3a9a83a5c59308d1b6a2bcaf75fee7"
-    sha256 cellar: :any,                 arm64_linux:   "b23a93e9d83f0d7ac0819c88186d6780ed921da0474af26a3b07af810b18bd9d"
-    sha256 cellar: :any,                 x86_64_linux:  "e4606c1c71c5b443491f650fcbcf80fb5ac71ee2f1798b5975ddb3e5ca62b469"
+    manifest_sha256 "4924a5b062905a2d211e61139fa092d0a051cd754ed6338cf60ab26a3ac2b130"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "080c959d7883454bf0032ffea2848274b2dafe3cfa39276b258ac995d564780b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "87a6a232fd546c3e43bf33379426542f050359a571c2a49faea8a9f533dd084b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dcfe59908c6e9a8de1e20eb3a44f72fa4ff4beec7ee4f0d694d8bf6deed57deb"
+    sha256 cellar: :any,                 arm64_linux:       "c13507034b92fa6503d04a3916739e7f5ea490ee90927b63fa76aaf250ac32e6"
+    sha256 cellar: :any,                 x86_64_linux:      "d31fbc230a693a3f43ced0bd6dfe39e9f078c3aa83e39d6b864a8149f52c48f0"
   end
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
+    generate_completions_from_executable(bin/"ttl", shell_parameter_format: "--completions=")
   end
 
   test do

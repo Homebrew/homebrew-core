@@ -8,14 +8,16 @@ class Ffmpeg2theora < Formula
   head "https://gitlab.xiph.org/xiph/ffmpeg2theora.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "42c00e60ebc22a03002de781c194a5bb837e0528fa92c32f89dd65a60c375757"
-    sha256 cellar: :any,                 arm64_sequoia: "f80e6c1cf50dee0a7bc77cd75c58c10814972804cad86dc8c9167e03d6f1fa0b"
-    sha256 cellar: :any,                 arm64_sonoma:  "bb6bc8a440306ed6db8686afaed5733dc4044ca647343c81875c3e4089e9d218"
-    sha256 cellar: :any,                 arm64_ventura: "66a8239374c87df7e683e03192bb818a207b9f8cea5e7ebefe6d7e51d6e91d40"
-    sha256 cellar: :any,                 sonoma:        "c9af8b3a5b08e30151a56e2a58356d27ff7f37cf6418f622d0024d02ff7077ff"
-    sha256 cellar: :any,                 ventura:       "032d3f203c4ae3ef2da43b4e16702586a081f101ae719ac211698df4039c922c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f691b49ee844e7e946caf574c177c1e9389f9714aa18b3289d1b02337bace8b5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "af084dab0150730e9197bd8c8d3ba09eb0aef171742918f257aabead5b5a664e"
+    manifest_sha256 "daeaca8b104ca056664c2846e36e3bc47a5f8792bab1e6f01babb4ac66461718"
+    sha256 cellar: :any,                 arm64_golden_gate: "4ddcd34618c97c723107e06a25cac8622b43c6fc5fd602083ce2a9d5f95e616c"
+    sha256 cellar: :any,                 arm64_tahoe:       "42c00e60ebc22a03002de781c194a5bb837e0528fa92c32f89dd65a60c375757"
+    sha256 cellar: :any,                 arm64_sequoia:     "f80e6c1cf50dee0a7bc77cd75c58c10814972804cad86dc8c9167e03d6f1fa0b"
+    sha256 cellar: :any,                 arm64_sonoma:      "bb6bc8a440306ed6db8686afaed5733dc4044ca647343c81875c3e4089e9d218"
+    sha256 cellar: :any,                 arm64_ventura:     "66a8239374c87df7e683e03192bb818a207b9f8cea5e7ebefe6d7e51d6e91d40"
+    sha256 cellar: :any,                 sonoma:            "c9af8b3a5b08e30151a56e2a58356d27ff7f37cf6418f622d0024d02ff7077ff"
+    sha256 cellar: :any,                 ventura:           "032d3f203c4ae3ef2da43b4e16702586a081f101ae719ac211698df4039c922c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f691b49ee844e7e946caf574c177c1e9389f9714aa18b3289d1b02337bace8b5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "af084dab0150730e9197bd8c8d3ba09eb0aef171742918f257aabead5b5a664e"
   end
 
   # Last release on 2016-01-09. We use patches from Debian but Bullseye will
@@ -47,6 +49,8 @@ class Ffmpeg2theora < Formula
     resolves "https://bugs.debian.org/768674"
   end
 
+  deny_network_access!
+
   def install
     # Fix unrecognized "PRId64" format specifier
     inreplace "src/theorautils.c", "#include <limits.h>", "#include <limits.h>\n#include <inttypes.h>"
@@ -58,7 +62,8 @@ class Ffmpeg2theora < Formula
     if OS.mac?
       args << "APPEND_LINKFLAGS=-headerpad_max_install_names"
     else
-      rpaths = "-Wl,-rpath,#{HOMEBREW_PREFIX}/lib -Wl,-rpath,#{formula_opt_lib("ffmpeg@4")}"
+      ffmpeg_lib = dep("ffmpeg").opt_lib
+      rpaths = "-Wl,-rpath,#{HOMEBREW_PREFIX}/lib -Wl,-rpath,#{ffmpeg_lib}"
       args << "APPEND_LINKFLAGS=#{rpaths}"
     end
     system "scons", "install", *args

@@ -1,33 +1,28 @@
 class PythonAT310 < Formula
   desc "Interpreted, interactive, object-oriented programming language"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.10.21/Python-3.10.21.tgz"
-  sha256 "f276987f06270ae6c1fb4da620bd105edf78c31368c2f7e85e6c1d51c560b04b"
+  url "https://www.python.org/ftp/python/3.10.22/Python-3.10.22.tgz"
+  sha256 "9448b34d16f8e3db0964ac3ed9fb283197747543c2c021f283ffd2c8b7287357"
   license "Python-2.0"
+  revision 1
   compatibility_version 1
 
-  livecheck do
-    url "https://www.python.org/downloads/source/"
-    regex(%r{href=.*?/Python[._-]v?(3\.10(?:\.\d+)*)\.t}i)
-  end
-
   bottle do
-    sha256 arm64_tahoe:   "8504eaa9a4b4cf052c1c1620e88fb6ceae15868a34a7b5e04785d79f33b34db7"
-    sha256 arm64_sequoia: "88daade5b0e3e3c2d52502fa88d83f9d63b635c25d4d75e91d8b272933add252"
-    sha256 arm64_sonoma:  "63e4a7a2eeb97ec66beba93be7f3fd24e065daa5900ad166e7b8521e23f15ae8"
-    sha256 sequoia:       "1a1580395c24ae740dac208faa6a3b6329106732cd108a93128ae106497b1401"
-    sha256 sonoma:        "f8392affff160948f4282b65c4dc34dec295c911ac7a0708e768375938e2d715"
-    sha256 arm64_linux:   "8766e2d78a83f379aa6dd695426cc5a1705b7a6f026e72b39886a2b39ea66e52"
-    sha256 x86_64_linux:  "d5a0e35333527cb6d80d9f61ed8d746f68c9c304f2a69188cc328a147a1a4b98"
+    manifest_sha256 "bed7f080f03aa4a013479284baa93d026b55eaed222b362ae13be98d881a060c"
+    sha256 arm64_golden_gate: "3e0cc28d77d7099b06b9b92cafaa18aad1dbdc71f941b28e26f3b5200edae535"
+    sha256 arm64_tahoe:       "937976ef51396eb7259ea45a3df2439df3a5bdc81f6f1c95072411f3c5875c21"
+    sha256 arm64_sequoia:     "e16f7daed7561cfba57dcfc7537f97b28c55d655bbf17bb0a1f2a134c53494a3"
+    sha256 arm64_linux:       "ea417eab3c836c1d6a06c0208aeabec7426aca434f374e203393bb27a3dae8dd"
+    sha256 x86_64_linux:      "84a79862cddeb137aaae260f851668dd5b40153c836316879391407c1467bd22"
   end
 
   # setuptools remembers the build flags python is built with and uses them to
   # build packages later. Xcode-only systems need different flags.
   pour_bottle? only_if: :clt_installed
 
-  # https://devguide.python.org/versions/#versions
-  deprecate! date: "2026-10-15", because: :deprecated_upstream
-  disable! date: "2027-10-15", because: :deprecated_upstream
+  # https://devguide.python.org/versions/#unsupported-versions
+  deprecate! date: "2026-10-01", because: :deprecated_upstream
+  disable! date: "2027-10-01", because: :deprecated_upstream
 
   depends_on "pkgconf" => :build
   depends_on "gdbm"
@@ -54,8 +49,8 @@ class PythonAT310 < Formula
 
   # Always update to latest release
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/46/ef/34533186e76c526d9ec17a1ad9a10c7354cbfb20f51583cc36dfe4bdccd0/flit_core-4.0.2.tar.gz"
-    sha256 "b6929defd93884b584d7c87829e0e7b5c26ed6be17b0b873979019314aa841c8"
+    url "https://files.pythonhosted.org/packages/e7/91/add211b38c357bf1b94900b4f79c34661a92be65c0243d2b0a3393c5092d/flit_core-4.1.0.tar.gz"
+    sha256 "62e12b63ead8335b37f59fabb977c7167fe476dafb5e41785dfa8c9aff843bc6"
   end
 
   resource "packaging" do
@@ -64,8 +59,8 @@ class PythonAT310 < Formula
   end
 
   resource "pip" do
-    url "https://files.pythonhosted.org/packages/ae/15/4500e320e6b101ec3b719ae85b697d9940b6cda672bc555bd6016fc60c6f/pip-26.2.1.tar.gz"
-    sha256 "f6ad667e89a1fe78046c8f13232b247200f5258d7828f3f7883d660878e0813f"
+    url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
+    sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
   end
 
   resource "setuptools" do
@@ -94,6 +89,8 @@ class PythonAT310 < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def lib_cellar
     on_macos do
       return frameworks/"Python.framework/Versions"/version.major_minor/"lib/python#{version.major_minor}"
@@ -101,10 +98,6 @@ class PythonAT310 < Formula
     on_linux do
       return lib/"python#{version.major_minor}"
     end
-  end
-
-  def site_packages_cellar
-    lib_cellar/"site-packages"
   end
 
   # The HOMEBREW_PREFIX location of site-packages.
@@ -132,6 +125,7 @@ class PythonAT310 < Formula
     # these flags because they want one build that will work across many macOS
     # releases. Homebrew is not so constrained because the bottling
     # infrastructure specializes for each macOS major release.
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --prefix=#{prefix}
       --enable-ipv6
@@ -139,7 +133,7 @@ class PythonAT310 < Formula
       --datadir=#{share}
       --without-ensurepip
       --enable-loadable-sqlite-extensions
-      --with-openssl=#{formula_opt_prefix("openssl@3")}
+      --with-openssl=#{openssl_prefix}
       --with-dbmliborder=gdbm:ndbm
       --enable-optimizations
       --with-system-expat
@@ -184,7 +178,7 @@ class PythonAT310 < Formula
     # superenv makes cc always find includes/libs!
     inreplace "setup.py",
       /do_readline = self.compiler.find_library_file\(self.lib_dirs,\s*readline_lib\)/,
-      "do_readline = '#{formula_opt_lib("readline")/shared_library("libhistory")}'"
+      "do_readline = '#{formula_opt_lib("readline")}/#{shared_library("libhistory")}'"
 
     inreplace "setup.py" do |s|
       s.gsub! "sqlite_setup_debug = False", "sqlite_setup_debug = True"
@@ -206,8 +200,9 @@ class PythonAT310 < Formula
     # even if homebrew is not a /usr/local/lib. Try this with:
     # `brew install enchant && pip install pyenchant`
     inreplace "./Lib/ctypes/macholib/dyld.py" do |f|
+      openssl_lib = dep("openssl").opt_lib
       f.gsub! "DEFAULT_LIBRARY_FALLBACK = [",
-              "DEFAULT_LIBRARY_FALLBACK = [ '#{HOMEBREW_PREFIX}/lib', '#{formula_opt_lib("openssl@3")}',"
+              "DEFAULT_LIBRARY_FALLBACK = [ '#{HOMEBREW_PREFIX}/lib', '#{openssl_lib}',"
       f.gsub! "DEFAULT_FRAMEWORK_FALLBACK = [", "DEFAULT_FRAMEWORK_FALLBACK = [ '#{HOMEBREW_PREFIX}/Frameworks',"
     end
 
@@ -279,7 +274,7 @@ class PythonAT310 < Formula
     end
 
     # Remove the site-packages that Python created in its Cellar.
-    rm_r(site_packages_cellar)
+    rm_r(lib_cellar/"site-packages")
 
     # Prepare a wheel of wheel to install later.
     common_pip_args = %w[
@@ -314,8 +309,10 @@ class PythonAT310 < Formula
 
     # Patch ensurepip to bootstrap our updated versions of setuptools/pip
     inreplace lib_cellar/"ensurepip/__init__.py" do |s|
-      s.gsub!(/_SETUPTOOLS_VERSION = .*/, "_SETUPTOOLS_VERSION = \"#{resource("setuptools").version}\"")
-      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{resource("pip").version}\"")
+      setuptools_version = resource("setuptools").version
+      s.gsub!(/_SETUPTOOLS_VERSION = .*/, "_SETUPTOOLS_VERSION = \"#{setuptools_version}\"")
+      pip_version = resource("pip").version
+      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{pip_version}\"")
     end
 
     # Write out sitecustomize.py

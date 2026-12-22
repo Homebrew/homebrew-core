@@ -1,17 +1,17 @@
 class Kfr < Formula
   desc "Fast, modern C++ DSP framework"
   homepage "https://www.kfrlib.com/"
-  url "https://github.com/kfrlib/kfr/archive/refs/tags/7.1.0.tar.gz"
-  sha256 "9ca43ee8f0d7b166c92f06d20953d2a753774c4237b2721bea366115811dff64"
+  url "https://github.com/kfrlib/kfr/archive/refs/tags/7.3.0.tar.gz"
+  sha256 "4341bb0876816869a4d590ddcc9a21f5100510760f27c969a27fdf20a4afbd1f"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "f8c0e575d71338be7f1dc85558cca4839ae8881d1c47cbc0c911ce2e099d0e10"
-    sha256 cellar: :any,                 arm64_sequoia: "edea10b7dda7aa1faa2df0a8c2e9c120619099d6ae120937a4683a2d45a6065f"
-    sha256 cellar: :any,                 arm64_sonoma:  "a0b2530179442951d697cd7dec0d9ae8de395787e275947cf0bb636f589f7eff"
-    sha256 cellar: :any,                 sonoma:        "8046d3d9c76ca7c1cd0a728aa41804ad9f90d1910fffba6ac4bac9da4c464348"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f171b125283cf0b0e8c0e091a667cb506650fee41bd9e61c8c723f0470951e6e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "846fedfb8e6c84c1a7915efe85ae15fbf788187051c8a6c76c99a4ddf8628397"
+    manifest_sha256 "543083a9bc4829cf79aa1af56e5ffb88fe4e38e5aeaa6c84636fc52305eb8d47"
+    sha256 cellar: :any,                 arm64_golden_gate: "70fa46a1f96ceb5bd46fe6f6e261ad29092ca40ef92f44be28cb6cb8327a9e85"
+    sha256 cellar: :any,                 arm64_tahoe:       "1d948d9243452e815b91df0d4f3a9460446a546d6b5c6382eedf23afcf4b7467"
+    sha256 cellar: :any,                 arm64_sequoia:     "02d84e3bef42d1846fa708c0ca18e50b9c899a66f0cd342652f35be7c135f0b4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "83ae13a92bbad5fe27236fc3312e5561a03222f3019f8d5daa740aee9090b618"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3a730e8e56d74d5390efae00a764107d981e89a7817f95ed53bd028d6b412777"
   end
 
   depends_on "boost" => :build
@@ -28,10 +28,14 @@ class Kfr < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     args = ["-DKFR_USE_BOOST=ON"]
     # C API requires some clang extensions.
-    args << "-DKFR_ENABLE_CAPI_BUILD=ON" if ENV.compiler == :clang
+    if ENV.compiler == :clang
+      args += ["-DKFR_ENABLE_CAPI_BUILD=ON", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"]
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

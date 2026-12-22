@@ -1,18 +1,18 @@
 class GuileFibers < Formula
   desc "Concurrent ML-like concurrency for Guile"
   homepage "https://codeberg.org/guile/fibers"
-  url "https://codeberg.org/guile/fibers/archive/v1.4.3.tar.gz"
-  sha256 "fd055e9cee7ec11f7d9a6009e5387c002e99beb9fa9d2da3eab1b4da92b5be91"
+  url "https://codeberg.org/guile/fibers/archive/v2.0.2.tar.gz"
+  sha256 "2c21515efcc64c23e7ea477cc7b727f4cdfd5e5467167c22b4b4cc3f0a88a46d"
   license "LGPL-3.0-or-later"
+  compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "d7820b2b6dbae6c3db7b2d4491faa37bc2acc0678d9c6166da50cf3d7fa8d32e"
-    sha256 arm64_sequoia: "296b5b70e909c339aa4e415bbb577976b45e14f1c04fe065ef888ba59d7f2d25"
-    sha256 arm64_sonoma:  "91386472691afd79272cc8ab3b4531caedcc265dc50e31b6a6dee0bfd7a60c1c"
-    sha256 sonoma:        "539cc161f1176fb5912e5d2f8ba01319d74a74145b1b0fc99b5bf29cc112b7e6"
-    sha256 arm64_linux:   "d0d723de5bacf5f31c01c24e8ba3709538bd9eca797e152a7dce35ec23f9b0e8"
-    sha256 x86_64_linux:  "0dbce87520b4f7f50ef10b2b4aed5f4607d2ca5e1bec164b3e8e46bcb17a6d6c"
+    manifest_sha256 "1487ea380568fd9174e3fda9d7e7fce074e7eac82f32ce9ca02e9c283d7960e8"
+    sha256 arm64_golden_gate: "7e7c0fba917cae247f8b273ed598b020dced7ce17e9645c532bc9ab6c64f95ea"
+    sha256 arm64_tahoe:       "6e40125fd1411f160649c028692f8e6057e398fd7c966ad70ca36c8c57d3e0d2"
+    sha256 arm64_sequoia:     "2933dc24b9ac60bb6f4c3cc36abaf26387b00f789b89449520f677324d5004af"
+    sha256 arm64_linux:       "f5da6e8e992b1ae85f1b5bdd89906cf75f5f6a6ac9aa11068147c04cf6404abe"
+    sha256 x86_64_linux:      "203c8ee8ec518efdc3aa59d9816b6b352a7cb60ac73b195764f6adcc6df33a51"
   end
 
   depends_on "autoconf" => :build
@@ -27,6 +27,8 @@ class GuileFibers < Formula
   on_system :linux, macos: :ventura_or_newer do
     depends_on "texinfo" => :build
   end
+
+  deny_network_access!
 
   def install
     system "./autogen.sh"

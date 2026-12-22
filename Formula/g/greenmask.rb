@@ -1,8 +1,8 @@
 class Greenmask < Formula
   desc "PostgreSQL dump and obfuscation tool"
   homepage "https://www.greenmask.io/"
-  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.2.23.tar.gz"
-  sha256 "f951d9d349497b669cb438141d5c4671d632d4bf29ea710f48cdc633289ebd6d"
+  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "dcfbee027094c058fcc9af114d5814e9f7e716888078a641d7731600d741ff9c"
   license "Apache-2.0"
   head "https://github.com/GreenmaskIO/greenmask.git", branch: "main"
 
@@ -12,15 +12,21 @@ class Greenmask < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fc72c2cef0359080e79c3ce727852430df16f4cc23d00f95480e84c5a04f83ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fc72c2cef0359080e79c3ce727852430df16f4cc23d00f95480e84c5a04f83ee"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fc72c2cef0359080e79c3ce727852430df16f4cc23d00f95480e84c5a04f83ee"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8ac4aebe53c9af3ca63ba274be9505f6fd37a4e74066eb85fee83e77c40a3369"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8b54fd753ad573adbb01f813b4c7728b1eb77a251afce6fbeb88073f48c76be9"
-    sha256 cellar: :any,                 x86_64_linux:  "5a20bb35ca0105564a1aee82a0e8eb86e0655493d1f95e72f92a65e1e53939ea"
+    manifest_sha256 "9b4fe37fdd3ec3227795918bfc4bc160165bfd8149388115b98533f2bfedb734"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e510f6b874a717dfb01855616520db56c305d8d2537e34969a3cd0e56153264"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4e510f6b874a717dfb01855616520db56c305d8d2537e34969a3cd0e56153264"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4e510f6b874a717dfb01855616520db56c305d8d2537e34969a3cd0e56153264"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "756b46f6e7c2bef446182ba2f01c6deaed1b21f2c1a9ea77f5805fb0aa8c2680"
+    sha256 cellar: :any,                 x86_64_linux:      "6749e1c2cd2648bd15236843a3ee655a7a3110f08aa203b5c1b6a66a99648a9b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/greenmaskio/greenmask/cmd/greenmask/cmd.Version=#{version}"

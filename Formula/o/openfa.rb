@@ -6,19 +6,23 @@ class Openfa < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "e09325d56359bc60015dde514da142c8dafa405b278ad12b37d61aa9b9a50097"
-    sha256 cellar: :any,                 arm64_sequoia:  "c0ba14a0c9fb154470b308670c6c8a6ea0115fe4c12aa402380cbbf0987c2252"
-    sha256 cellar: :any,                 arm64_sonoma:   "385c6e6ec553fa81f6fc118cdcd561508bec55a0217605c40a7de1a6359ca8ee"
-    sha256 cellar: :any,                 arm64_ventura:  "2bd63161a16bdf0b591420b4c7dcfac615fa2ed25192385923934719e2cbd2d5"
-    sha256 cellar: :any,                 arm64_monterey: "d4431b5f7b7b599fd0d53231a000a57392c71a8e77b245474cde88f15931ecfd"
-    sha256 cellar: :any,                 sonoma:         "bfb27bf06051d8696fc549715df202bca591628a127b317184f81cca64082cd9"
-    sha256 cellar: :any,                 ventura:        "fb63e4e4c4340190d0354f95da2ddb9e7bfbc1a968a373a8946976290ddb0a5d"
-    sha256 cellar: :any,                 monterey:       "90af0108825d0187e45ffa9703e803747c015d2a70617b3fc367f4342dd9f5d7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "40d42069bba5856f56b9f3ac7eaeab0e0137012139bb3281d2659314d3de59bd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "eab4f9ca29a3d57234580cdc61c2fbe34c4493702db0517f3f3f0a6938bb6f03"
+    manifest_sha256 "6f5d5fedaeda3291d780c874d2fb9b88e7c5ca6843a08aceb269098b1281398d"
+    sha256 cellar: :any,                 arm64_golden_gate: "dd78e57308d0bc7fa286f68d43ea1dc773f78076c206d49920420140548c9e3d"
+    sha256 cellar: :any,                 arm64_tahoe:       "e09325d56359bc60015dde514da142c8dafa405b278ad12b37d61aa9b9a50097"
+    sha256 cellar: :any,                 arm64_sequoia:     "c0ba14a0c9fb154470b308670c6c8a6ea0115fe4c12aa402380cbbf0987c2252"
+    sha256 cellar: :any,                 arm64_sonoma:      "385c6e6ec553fa81f6fc118cdcd561508bec55a0217605c40a7de1a6359ca8ee"
+    sha256 cellar: :any,                 arm64_ventura:     "2bd63161a16bdf0b591420b4c7dcfac615fa2ed25192385923934719e2cbd2d5"
+    sha256 cellar: :any,                 arm64_monterey:    "d4431b5f7b7b599fd0d53231a000a57392c71a8e77b245474cde88f15931ecfd"
+    sha256 cellar: :any,                 sonoma:            "bfb27bf06051d8696fc549715df202bca591628a127b317184f81cca64082cd9"
+    sha256 cellar: :any,                 ventura:           "fb63e4e4c4340190d0354f95da2ddb9e7bfbc1a968a373a8946976290ddb0a5d"
+    sha256 cellar: :any,                 monterey:          "90af0108825d0187e45ffa9703e803747c015d2a70617b3fc367f4342dd9f5d7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "40d42069bba5856f56b9f3ac7eaeab0e0137012139bb3281d2659314d3de59bd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "eab4f9ca29a3d57234580cdc61c2fbe34c4493702db0517f3f3f0a6938bb6f03"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %W[

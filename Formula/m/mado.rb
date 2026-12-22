@@ -1,21 +1,27 @@
 class Mado < Formula
   desc "Fast Markdown linter written in Rust"
   homepage "https://github.com/akiomik/mado"
-  url "https://github.com/akiomik/mado/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "4105c55801a160563603f22362ea787aa6db316ab7d8dcc19f11ad3242d6283f"
+  url "https://github.com/akiomik/mado/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "55e3c611a5096f7085e9d439c4ba91b8a8d749de6cd313ba09771d84f484607a"
   license "Apache-2.0"
   head "https://github.com/akiomik/mado.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "448837f4ac64e4722e37bf28b6bf3f5f333e3f68e5557765c366309cc523b546"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2b99bf4e55b934184f5f319d4616e2ef703f604e5f9307e783c1bf95481b9338"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "93236546d7581e3b7c266dfe2908fe572c1b1dbbdc0dbafec8fcb1467c3fb42b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9844e9042f98bb74cc7c304e961cceb0094c7926b4a6fff2fbb67e2364ebd996"
-    sha256 cellar: :any,                 arm64_linux:   "1288541806f7c6661fc14c2c69a3906806915976f2c6bcb733423c3f761db90a"
-    sha256 cellar: :any,                 x86_64_linux:  "78a233d748d0cf2fc848329b016def1b4eecc22721b24959cd0e0712f2c57632"
+    manifest_sha256 "8b69dfa4cc434121fd58089aa7918ffdae716b0a9c1170a2da7b322a57e1b522"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "43d3e42cc1f5c331a18ef310c62ff243d2cea6c93e4bdedd52d8731bcb6ff9e2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b4ab0157e03de32712356af74ed9e451c36f9621c60ee6f070ff1e31221c5fe0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3183576fde63bb42114e780b77cf4ae8fd1e7b509ca02e1c1cc3ac10cf8d0e2"
+    sha256 cellar: :any,                 arm64_linux:       "53dd3bf9c81fa304291d03febe3c78af3cc163771b7bfb45c0c19787445975c5"
+    sha256 cellar: :any,                 x86_64_linux:      "ec2df4bebd2130e730da224fbcfdafde3a481663383edaedee56f5a6d043f342"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

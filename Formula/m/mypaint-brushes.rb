@@ -7,6 +7,7 @@ class MypaintBrushes < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "96c29d7f0566f6a56f67ec15063e93478725c4b19c9c90831e6cf0a8c208e362"
     sha256 cellar: :any_skip_relocation, all: "c919364f08de423bd1b2e8c674b76e277adebee4157b49c75dfdf38d84777878"
   end
 
@@ -14,6 +15,8 @@ class MypaintBrushes < Formula
   depends_on "automake" => :build
 
   depends_on "libmypaint"
+
+  deny_network_access!
 
   def install
     ENV["ACLOCAL"] = "aclocal"

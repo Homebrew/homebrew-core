@@ -1,9 +1,9 @@
 class Druid < Formula
   desc "High-performance, column-oriented, distributed data store"
   homepage "https://druid.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=druid/37.0.0/apache-druid-37.0.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/druid/37.0.0/apache-druid-37.0.0-bin.tar.gz"
-  sha256 "c5e602be6ef435643bf5f58271353925798c818c23d79aac07766338c9ca0dd0"
+  url "https://www.apache.org/dyn/closer.lua?path=druid/39.0.0/apache-druid-39.0.0-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/druid/39.0.0/apache-druid-39.0.0-bin.tar.gz"
+  sha256 "219fa33ea9eaf2f8e745de8f5bfba3e630152cb78ff763f8690e935edef90516"
   license "Apache-2.0"
 
   livecheck do
@@ -12,12 +12,12 @@ class Druid < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "9fe3c62596bcc83a6b6dc02a9f919a9bee5bd6b603149bfa6decb120a9135d0f"
+    manifest_sha256 "e432c66dd534c1cadbcb26b511cf74f834b7509b559dd8cc9caf4e7c03295a12"
+    sha256 cellar: :any_skip_relocation, all: "72ad52abb73c276b34fc9cbbfa78d3e7361eba572f60a4ddc6b5d17995ab3861"
   end
 
   depends_on "zookeeper" => :test
-  depends_on "openjdk@21" # JDK 25: https://github.com/apache/druid/commit/77d258c011bbc0c9019bd8c9eaf49359051c9a3a
+  depends_on "openjdk"
 
   # check https://github.com/apache/druid/blob/master/docs/development/extensions-core/mysql.md#install-mysql-connectorj
   # for mysql-connector-java version compatibility
@@ -26,6 +26,8 @@ class Druid < Formula
     url "https://search.maven.org/remotecontent?filepath=com/mysql/mysql-connector-j/8.2.0/mysql-connector-j-8.2.0.jar"
     sha256 "06f14fbd664d0e382347489e66495ca27ab7e6c2e1d9969a496931736197465f"
   end
+
+  allow_network_access! :test
 
   def install
     rm_r "quickstart/tutorial"
@@ -55,7 +57,7 @@ class Druid < Formula
     end
 
     bin.install Dir["#{libexec}/bin/*.sh"]
-    bin.env_script_all_files libexec/"bin", Language::Java.overridable_java_home_env("21")
+    bin.env_script_all_files libexec/"bin", Language::Java.overridable_java_home_env
 
     Pathname.glob("#{bin}/*.sh") do |file|
       mv file, bin/"druid-#{file.basename}"

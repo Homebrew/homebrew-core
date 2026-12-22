@@ -1,15 +1,14 @@
 class Qtcharts < Formula
   desc "UI Components for displaying visually pleasing charts"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtcharts-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtcharts-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtcharts-everywhere-src-6.11.2.tar.xz"
-  sha256 "5069e53b81d125509e937c6379cba6d664c562d5a1e5ed28dd383690d4b6fb29"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtcharts-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtcharts-everywhere-src-6.12.1.tar.xz"
+  sha256 "ba7ef1ec8fcd1b70d0a0d39d31924009b146ebc38db92b657a39387e33c2cd07"
   license all_of: [
     "GPL-3.0-only",
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtcharts.git", branch: "dev"
 
   livecheck do
@@ -17,11 +16,12 @@ class Qtcharts < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "55cd21d5aabb9054bc4b5b4c636e11673ae5b64e4c64c30c7b5d451aab896894"
-    sha256 cellar: :any, arm64_sequoia: "5b9e76246c981f27b5d95ece260b29cc564f0199b1facf350fd8548dd215c4ef"
-    sha256 cellar: :any, arm64_sonoma:  "35c7a54bbe9f1a5983e9b399d238b0279f59c5f42c910ba4a90744745a3a121e"
-    sha256 cellar: :any, arm64_linux:   "741cc18c6980e9932e7506dcd760c9291e21a58c2ffad743bf04bfdf86f53ea0"
-    sha256 cellar: :any, x86_64_linux:  "3733598b81ec52a7a804b547b95f537809fd6aa92e0fd31a46430d08e38197b8"
+    manifest_sha256 "ad9010b31080d1bb347e0272634e9505d946d74a06d80452f6a72f04c6151fdb"
+    sha256 cellar: :any, arm64_golden_gate: "0573adf34f75b3482d37ee06ce3f64ece256da5eda226d76ec9c5b8125e0a868"
+    sha256 cellar: :any, arm64_tahoe:       "3ac078a401efae6acbd0d9bca0f9e5bf94397e519d8d5c224cbd6c6973dd6744"
+    sha256 cellar: :any, arm64_sequoia:     "9ce7ad025d4b75f89cda390d4b2a779799069a4d9f3640a98aa27d8fec4b1069"
+    sha256 cellar: :any, arm64_linux:       "6a6a62121d938dad97b26c133e36bc5f9d25ea7c3ead6d19ce9dd3b6f35fa3e2"
+    sha256 cellar: :any, x86_64_linux:      "b225f150ec582d95896da9a7ed6f907c9e3e5fbf4c093a1e44b4c84cec2b224d"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -32,6 +32,8 @@ class Qtcharts < Formula
   depends_on "qtdeclarative"
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
@@ -87,7 +89,7 @@ class Qtcharts < Formula
 
     ENV.delete "CPATH" if OS.mac?
     mkdir "qmake" do
-      system Formula["qtbase"].bin/"qmake", testpath/"test.pro"
+      system formula_opt_bin("qtbase")/"qmake", testpath/"test.pro"
       system "make"
       system "./test"
     end

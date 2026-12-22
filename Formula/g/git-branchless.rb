@@ -15,17 +15,25 @@ class GitBranchless < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "6db1aa3be0b7592f43ac6299f692eac25a4349547a9da09ada163f70077c1300"
-    sha256 cellar: :any,                 arm64_sequoia: "9736ec159cdd66b33d628dd478c794aa71ca02dcbce4e60c3f8573cce5e0806c"
-    sha256 cellar: :any,                 arm64_sonoma:  "de8a939e6538efb45e5faf5efaf9d19e941ab10ffa887b8359d8df4569d673d6"
-    sha256 cellar: :any,                 sonoma:        "e3900581eb750c9477782a0fee98cc9d14494c0b2a1fe3993cc0c6882f2a8ec1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c7d971b1fa0766e5a78a5195f97cb7817f27484f927947a4b35ebbde3ecf6800"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3e812626fe3aa2ee348f55d251c424a4761cf5fe275fa0e195cf3ff96830b4d6"
+    manifest_sha256 "5a6bacbc2844a5ab209fb26eb30b5348fd338fa7b745e53e9001c4b3e81cd3e7"
+    sha256 cellar: :any,                 arm64_golden_gate: "ca32788a3dd2248968ac5a99032cfcee691b291473299fd797b601c57b9dd6aa"
+    sha256 cellar: :any,                 arm64_tahoe:       "6db1aa3be0b7592f43ac6299f692eac25a4349547a9da09ada163f70077c1300"
+    sha256 cellar: :any,                 arm64_sequoia:     "9736ec159cdd66b33d628dd478c794aa71ca02dcbce4e60c3f8573cce5e0806c"
+    sha256 cellar: :any,                 arm64_sonoma:      "de8a939e6538efb45e5faf5efaf9d19e941ab10ffa887b8359d8df4569d673d6"
+    sha256 cellar: :any,                 sonoma:            "e3900581eb750c9477782a0fee98cc9d14494c0b2a1fe3993cc0c6882f2a8ec1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c7d971b1fa0766e5a78a5195f97cb7817f27484f927947a4b35ebbde3ecf6800"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3e812626fe3aa2ee348f55d251c424a4761cf5fe275fa0e195cf3ff96830b4d6"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"

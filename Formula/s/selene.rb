@@ -1,21 +1,27 @@
 class Selene < Formula
   desc "Blazing-fast modern Lua linter"
   homepage "https://kampfkarren.github.io/selene"
-  url "https://github.com/Kampfkarren/selene/archive/refs/tags/0.31.0.tar.gz"
-  sha256 "fa3ef29ce2b698714b7dac6b27ea7b19feaeccf016b0f5e6f328113702be6f04"
+  url "https://github.com/Kampfkarren/selene/archive/refs/tags/0.33.0.tar.gz"
+  sha256 "918ec607f0c11023139f67b4d96185233cfc23430841697db9f54c76ad8c9355"
   license "MPL-2.0"
   head "https://github.com/Kampfkarren/selene.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b73065a755a7eef418d9bbbb92dac08ea94a15a26ea3781a6489bb825fa377a9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bf8b1710c4e344f06bfea50d01b65e8bd07b0669ebeb130051897877364a2200"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "15140ae5031819405b6caddfb4c321141b518ee1b60a0bfdf6254b99494b58ca"
-    sha256 cellar: :any_skip_relocation, sonoma:        "300cc89f5b528fa8d00454fdd1af6e24549ae3404a18279506e5e6ef9cd2a5d1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b21f563d0d08bb8a0e3137566f6950572402de941f2cdb8d714ccbffcfb85de4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b2568ba65ea7d979468569eb4c1da83b851ffe6ce22c22a064462be5f50404b2"
+    manifest_sha256 "40f7fa480f9df79ad15c1e3fce1c3fe40b07bd59a650ddf92ec250fb82dea000"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69b3dd13650ec07466387370616409240df847f673545b5abf5754dbc3e05a84"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "860e5759a047458ff9c855be9a843531969f7724c5a5864994777d99e2a0391c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2d9d356e96d61444c6356bbdb1dc29b4bfbb41fedcf3243ccbaa7c2ce2b1f71"
+    sha256 cellar: :any,                 arm64_linux:       "c1460c7a7db61352d1ca1bc21e5538361d46c0ca7d861b8f3180ca46ecd230c3"
+    sha256 cellar: :any,                 x86_64_linux:      "73ec4e5726a798556d03b42d7f9b72a3858887ca56cfbfbe17f822e151b4048f"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "selene")

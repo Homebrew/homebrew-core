@@ -1,21 +1,27 @@
 class Lazyjournal < Formula
   desc "TUI for logs from journalctl, file system, Docker, Podman and Kubernetes pods"
   homepage "https://github.com/Lifailon/lazyjournal"
-  url "https://github.com/Lifailon/lazyjournal/archive/refs/tags/0.8.6.tar.gz"
-  sha256 "5798b65c98ec00f32cf43e79b31568896084881adb3afc9e7cda3482baad3183"
+  url "https://github.com/Lifailon/lazyjournal/archive/refs/tags/0.8.9.tar.gz"
+  sha256 "3390fdee6cd5739c926d70e2348c54bff909c7dd7b963142173d5150935b1874"
   license "MIT"
   head "https://github.com/Lifailon/lazyjournal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fc3854e1d56aaf15091d83f1f8a9b89f0f2f173aa703c6dd09794b256e575438"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fc3854e1d56aaf15091d83f1f8a9b89f0f2f173aa703c6dd09794b256e575438"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fc3854e1d56aaf15091d83f1f8a9b89f0f2f173aa703c6dd09794b256e575438"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1d0c07938cc6b7494b391866cd19bb5c4ed517606d6a94838ad512f313c16d08"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "67560e02468fd739c3ef8afca68140791224cf227688e209a5c198f058367601"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b98e4072660bf9c11098e923546706cde607e9ddc7eb1939e41123469ef2f0e7"
+    manifest_sha256 "1b28d96bf1300166033e495df67933fcbdceb4d25659b07cc1357527a44c5d0f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c1b5a1a1c2284bda014bc6e1374f17f5745293a9c5fcc81621ec1506081a050a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7178f9f5dc245341dd2635bf78019d06d08d866f0ac7ba90f6c7275f211b4fde"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"

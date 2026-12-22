@@ -1,17 +1,18 @@
 class Adrs < Formula
   desc "Architectural Decision Record tool in Rust"
   homepage "https://joshrotenberg.com/adrs/"
-  url "https://github.com/joshrotenberg/adrs/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "f8c66465ba16f8f28f5123c59a365b5b08ebb02ef6918e1e9c003bd822989bd9"
+  url "https://github.com/joshrotenberg/adrs/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "b7ff69f896bc7673c902555003a8dce2b230e5dad2522ef195ab052b7dbaaa8f"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/joshrotenberg/adrs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ea2c0f491539b3b2af9d2dd7f13c5966566ac916f61518a4ae424eb73fcb79f0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "20aa317e45b40c32168842ef9125a3720e5432066f157a51992403c8dff8cd6a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a08a1893db70f4958c138f1d119d82daafc7d5c391b5ff7f99785f3591b07edc"
-    sha256 cellar: :any,                 arm64_linux:   "560007d9abbbe8a85c5980122d58eaa69d45be0982f0dad2a1a6796c886dd453"
-    sha256 cellar: :any,                 x86_64_linux:  "8039eb4148b671acda2e31f37302166ceba9521f725ea046476efbd31acdc94a"
+    manifest_sha256 "c23d74c81b22d171d5c9958afa9ddcf74a145e1495259312f828dcf79953a72f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f5849a882a678043479420acab69c3c37ea1c6bd1f98b5aa8b0bfd98cbd0ee9a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c531799a82ba0088322703aaa0ab437d1842328e71820af9d9c81e9142bc97c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b7afc8aae8a9c57f1e0073ed767c941717a351af9d71e0c4b7a252d2f5c8907"
+    sha256 cellar: :any,                 arm64_linux:       "77b3d55ef9b6945259c9861215425a8b80315db6659d2dc38f747c0fd9ee3990"
+    sha256 cellar: :any,                 x86_64_linux:      "448672188dca6f81d96f597e08ad5d15544b14818b9abd23c0896ab97750edd6"
   end
 
   depends_on "rust" => :build
@@ -19,7 +20,7 @@ class Adrs < Formula
   deny_network_access!
 
   def fetch
-    system "cargo", "fetch", "--locked", "--target", "host-tuple"
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

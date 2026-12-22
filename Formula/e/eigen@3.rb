@@ -10,6 +10,7 @@ class EigenAT3 < Formula
     "Minpack",       # LevenbergMarquardt
     "LGPL-2.1-only", # IterativeSolvers
   ]
+  compatibility_version 1
 
   livecheck do
     url "https://gitlab.com/api/v4/projects/libeigen%2Feigen/releases"
@@ -20,12 +21,15 @@ class EigenAT3 < Formula
   end
 
   bottle do
+    manifest_sha256 "ae79f8f7ee4604bde7ed7032abe2e4cef491165f1d7e81b7d4b949041ff7c753"
     sha256 cellar: :any_skip_relocation, all: "213fb8af2b98a2329bb16d3e3ed14e657af1ba01ac48c2c59613f465158196d0"
   end
 
   keg_only :versioned_formula
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[

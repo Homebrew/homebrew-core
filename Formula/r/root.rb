@@ -1,35 +1,26 @@
 class Root < Formula
   desc "Analyzing petabytes of data, scientifically"
-  homepage "https://root.cern"
+  homepage "https://github.com/root-project/root"
+  url "https://github.com/root-project/root/releases/download/v6-42-00/root_v6.42.00.source.tar.gz"
+  sha256 "9649ad16d5773bd05199eb5e3cca1580847a30c959e3e68c3717b471c154c4b2"
   license "LGPL-2.1-or-later"
   head "https://github.com/root-project/root.git", branch: "master"
 
-  stable do
-    url "https://root.cern/download/root_v6.40.04.source.tar.gz"
-    sha256 "44ada253b1935d34b6801222232d50731fe7c5e3cbcfab47734c85031cfbe4d3"
-
-    # Backport fix for PyROOT to use macOS libffi
-    patch do
-      url "https://github.com/root-project/root/commit/b2212ae8abdeb01eaed633b7ed243a72763f939d.patch?full_index=1"
-      sha256 "9839dd1bc50635643fb4c8d69a52b60f7f8e2ae6721a8c57388eb860f3d48d91"
-      type :backport
-    end
-  end
-
   livecheck do
-    url "https://root.cern/install/all_releases/"
-    regex(%r{Release\s+v?(\d+(?:[./]\d*[02468])+)[ >]}i)
-    strategy :page_match do |page, regex|
-      page.scan(regex).map { |match| match[0].tr("/", ".") }
+    url :head
+    regex(/^v?(\d+-\d*[02468]-\d*[02468])$/i)
+    strategy :git do |tags, regex|
+      tags.filter_map { |tag| tag[regex, 1]&.tr("-", ".") }
     end
   end
 
   bottle do
-    sha256 arm64_tahoe:   "94f7b838a7bdee3f23883db98e663ef0b71f55391236768e0a1cf10ed59b8e7b"
-    sha256 arm64_sequoia: "ae3ec829f8fa27a74261ea9cd4d51de122b72b70504b22bf36f4da500682391a"
-    sha256 arm64_sonoma:  "08f0018a99450e24b3e9bd266cd23fd2b390984c1e33afe12a4d2cc90e51cb18"
-    sha256 arm64_linux:   "3770a1310450cb190cce9b7ac519fe63030c64af91992bc4bc2841b8657659cc"
-    sha256 x86_64_linux:  "1ce144359de1568f340f297ff91068efb1684129b40a6b61c6732f6ffe22ecd4"
+    manifest_sha256 "dc77c6e2e9f475e317640787ee191203a46f5be090d9e0eb2a6d8d051b640bff"
+    sha256 arm64_golden_gate: "8dcb60d86809f034627b260032a735e0901b8b7eb4b6265827aaad9119e10a85"
+    sha256 arm64_tahoe:       "c87d87a1b5ffb2b8e9d95ca297a92237081ee10a0ba5703d218b658813d82369"
+    sha256 arm64_sequoia:     "f4faf5924b0fb03c02f58189517a11f2f890ab0b8ae3f9ce0633f25c96baa7ce"
+    sha256 arm64_linux:       "dc154a6b99100dcf87525b6802e15c35ef640ede13e637e522a4a23506449951"
+    sha256 x86_64_linux:      "807c5d6b81129a019af5817207b525d3b1494a619c37db05d2a5f7ea8f690f32"
   end
 
   depends_on "cmake" => :build
@@ -53,9 +44,9 @@ class Root < Formula
   depends_on "nlohmann-json" => :no_linkage
   depends_on "numpy" # for tmva
   depends_on "openblas"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "sqlite"
   depends_on "tbb"
   depends_on "unuran"
@@ -87,13 +78,6 @@ class Root < Formula
   skip_clean "bin"
 
   def install
-    # Skip modification of CLING_OSX_SYSROOT to the unversioned SDK path
-    # Related: https://github.com/Homebrew/homebrew-core/issues/135714
-    # Related: https://github.com/root-project/cling/issues/457
-    if OS.mac? && MacOS.version > :ventura
-      inreplace "interpreter/cling/lib/Interpreter/CMakeLists.txt", '"MacOSX[.0-9]+\.sdk"', '"SKIP"'
-    end
-
     args = %W[
       -DCLING_CXX_PATH=clang++
       -DCMAKE_CXX_STANDARD=20

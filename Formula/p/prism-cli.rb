@@ -6,10 +6,13 @@ class PrismCli < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "4e45b6a626c2dfb7c676391dad8ddbef965e01109878e24c4788cf0da3705893"
     sha256 cellar: :any_skip_relocation, all: "babed443a850d3e503927c4a436c1532e9ba5cfbd18bde500bb1f233ae8f1883"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args(ignore_scripts: false)
@@ -18,16 +21,15 @@ class PrismCli < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"prism", "mock", "--port", port.to_s, "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/refs/tags/3.1.1/examples/v3.0/petstore.yaml"
+    with_test_process(
+      bin/"prism", "mock", "--port", port.to_s,
+      "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/refs/tags/3.1.1/examples/v3.0/petstore.yaml"
+    ) do
+      sleep 10
 
-    sleep 10
-    sleep 15 if OS.mac? && Hardware::CPU.intel?
+      system "curl", "http://127.0.0.1:#{port}/pets"
 
-    system "curl", "http://127.0.0.1:#{port}/pets"
-
-    assert_match version.to_s, shell_output("#{bin}/prism --version")
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      assert_match version.to_s, shell_output("#{bin}/prism --version")
+    end
   end
 end

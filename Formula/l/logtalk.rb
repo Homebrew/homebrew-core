@@ -1,9 +1,9 @@
 class Logtalk < Formula
   desc "Declarative object-oriented logic programming language"
   homepage "https://logtalk.org/"
-  url "https://github.com/LogtalkDotOrg/logtalk3/archive/refs/tags/lgt31010stable.tar.gz"
-  version "3.101.0"
-  sha256 "72a2bf4c9950751c6b9708e551962db593b46ad29dec53ab27b6871e917fd47b"
+  url "https://github.com/LogtalkDotOrg/logtalk3/archive/refs/tags/lgt31040stable.tar.gz"
+  version "3.104.0"
+  sha256 "ba338c2682f7deb6d06a8444e293472234762ec00213b7b1de019d97c6e40842"
   license "Apache-2.0"
   head "https://github.com/LogtalkDotOrg/logtalk3.git", branch: "master"
 
@@ -15,15 +15,17 @@ class Logtalk < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8cefd9ad94e7416ed55da199b957f1a0acc3a0f1bef70cd76214c2d2acb50c77"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "901044885db93980f69ee7a841eac73badfd9b5bd6c73acba05a3a37b6daa5ad"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fb91d31aa8cab4025422b16d0d3a8db111ac101feb05826eaa9a2f4f619e7803"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0396056130077b95bb92816a72bc413171444ef1de977da362602b6d3be8e27a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c3a4f312d28404bfaf3c8c7bb3535db381c975079105297b2aa4c224cf68cf44"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b6dc04ceaa7c698cc9c8b8a9ea27f3197aecebdafecfe87990b4600b5855079a"
+    manifest_sha256 "05730e43b34b4fdf992df62e57faca131e49b85a39667ca402d5a6d884298078"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5c71daa4f6ded5c861a71c126977651868f45d6f94a76d7ed43ffacb4f7dff80"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f24b5fadf4fe760f00136fb0fe5f571ffb412c47fed66c64824c2b5f5cf2ae38"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7a00ef27758025455dd7976fe76d4173c89a768750c5510deba2dd45934442c5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f65d50cdcbb53400a9c849917703a626b3e54d2f77f8f1182fdc211f0becbd8e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d5a26406a77152cc9f6f0a56ead9b7c9d44df577eaa0910bb15bdc8662361df0"
   end
 
   depends_on "gnu-prolog"
+
+  deny_network_access!
 
   def install
     system "./scripts/install.sh", "-p", prefix

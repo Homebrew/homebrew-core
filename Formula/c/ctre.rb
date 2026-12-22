@@ -11,10 +11,13 @@ class Ctre < Formula
   end
 
   bottle do
+    manifest_sha256 "e432cf94be0ffc3ae25523495f168a64afdad97d3213a8ad329a2e7932175ff6"
     sha256 cellar: :any_skip_relocation, all: "27bbec85b0afe0bf5ff53c9b1850c7ffaab5d58cd4c7e421c70a954d62526b1c"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

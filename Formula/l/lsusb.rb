@@ -7,12 +7,15 @@ class Lsusb < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "9e16e13babb17ba56bf8e5dfe7dd9a6700d4ed5f7756b2c70d02e69e8f7ae73f"
     sha256 cellar: :any_skip_relocation, all: "2bb1064f475b6066dde9e1ad55789b66bbc7335765f22ccd7e5961d20af59508"
   end
 
   depends_on :macos
 
   conflicts_with "lsusb-laniksj", "usbutils", because: "both provide an `lsusb` binary"
+
+  deny_network_access!
 
   def install
     bin.install "lsusb"

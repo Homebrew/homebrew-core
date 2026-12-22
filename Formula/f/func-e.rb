@@ -7,12 +7,14 @@ class FuncE < Formula
   head "https://github.com/tetratelabs/func-e.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e1922acc4a11707ba15c59d23f70c60ebdce816d7cfb22cc37f3e13b57c39836"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f0887b976f48018004c035c1a9b620c488698e1316f90ef6b2ef3a78001b999b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "58e046169e62c807df7b7d6adbb2ddabbe3bfba00a0df01eab7d20f5b9f6e4f2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5352a8248748dc4e3fd73f69f82ed7d3cf07efdcd3f6afd6a9032443b674af70"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f9678a633abf0a74c10eeb6b4d9d4b70d6b3e2a09e7886471efb0b8a5e481ce4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "78beeadb22202bb8909f90c60b1422c732658e395ba5f61f5dce68ba071adee8"
+    manifest_sha256 "36d427211ee44e54d07331641bfeba02ad41dfabb60f72515717f15f3269ba4e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "55a7aa1b3d169222ff9b9824630cdb6e1b871076f9011b09299fd3d5e081447c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e1922acc4a11707ba15c59d23f70c60ebdce816d7cfb22cc37f3e13b57c39836"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f0887b976f48018004c035c1a9b620c488698e1316f90ef6b2ef3a78001b999b"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "58e046169e62c807df7b7d6adbb2ddabbe3bfba00a0df01eab7d20f5b9f6e4f2"
+    sha256 cellar: :any_skip_relocation, sonoma:            "5352a8248748dc4e3fd73f69f82ed7d3cf07efdcd3f6afd6a9032443b674af70"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f9678a633abf0a74c10eeb6b4d9d4b70d6b3e2a09e7886471efb0b8a5e481ce4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "78beeadb22202bb8909f90c60b1422c732658e395ba5f61f5dce68ba071adee8"
   end
 
   depends_on "go" => :build
@@ -21,6 +23,12 @@ class FuncE < Formula
     # archive-envoy does not support macos-11
     # https://github.com/Homebrew/homebrew-core/pull/119899#issuecomment-1374663837
     depends_on macos: :monterey
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install

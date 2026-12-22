@@ -6,18 +6,18 @@ class AdrViewer < Formula
   url "https://files.pythonhosted.org/packages/1b/72/0f787da38d0f9d69c06b31d8f412735ed4fad383edd7f7d2286f4fc7b5b0/adr_viewer-1.4.0.tar.gz"
   sha256 "9a2f02a9feb3a6d03d055dd8599b20d34126f8e755b4b4ee1a353ecbbd590cef"
   license "MIT"
-  revision 6
+  revision 8
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "152ad9b0751d066f89191be23d6292cdfd9dd892d64074f509697329e550757d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c8429f4d6db6d40ad61add9e0bf1033735b4d2cda769e528708a024c45e65d2e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f585a716bffc66ff9fe6e96aa692e05485fd70bcc590326cb6be40c3ac6059a7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2ab4cf5120f5ad48331844075457672fba7acc9b49ce5f4299f1c6739967100c"
-    sha256 cellar: :any,                 arm64_linux:   "69d8faa722ff32fff16a0b2fd6d9c875bf1251535dfb6874f86e13c43c3a5537"
-    sha256 cellar: :any,                 x86_64_linux:  "5893cba966f2ba67a474d57f204bb69c484306333171f06db047641219738236"
+    manifest_sha256 "ae80972d20a2f3a7e4ac7dc7fd7d0bbbabb044084c0e13e9802028880b60e2e6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9c7dd7b39d030d47e8b60cf129b36eda9222db3571fd29ce5d99c5cf9966bc04"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0723fdc0c58e5f0332c5f88b5e9a6b8a747b444e85b54a3b5fe73b3db4b14ce7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83b9194259570a51ac4e2c5137753932aecc30d89d28885d7ff3659b995338c5"
+    sha256 cellar: :any,                 arm64_linux:       "c6c921dbd030772367ab575d2c2341acc036fea28f7ea1b6498143755e315f26"
+    sha256 cellar: :any,                 x86_64_linux:      "3bf6a71b8fa789f8a53046dd208229ae592343e8722c2228e5401f6718d04b73"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "beautifulsoup4" do
     url "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz"
@@ -35,8 +35,8 @@ class AdrViewer < Formula
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/76/d4/81420972a676e8ffea40450d8c8c92943e7218a78fe9b64359836cc9876b/click-8.4.2.tar.gz"
-    sha256 "9a6cea6e60b17ebe0a44c5cc636d94f09bd66142c1cd7d8b4cd731c4917a15f6"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "jinja2" do
@@ -45,18 +45,18 @@ class AdrViewer < Formula
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
   resource "mistune" do
-    url "https://files.pythonhosted.org/packages/7b/a5/2dab368d6950e6808904dec98f54c7e726ee7be4a0c6afe00e6e011bd52d/mistune-3.3.3.tar.gz"
-    sha256 "c4c6c0c840b8637a2e9b8b6d607eb7c8f00888bf14c754409bcd339e848c2477"
+    url "https://files.pythonhosted.org/packages/96/eb/749a4e69bf7396e751ae37444abe997eff2254e695a8095b84d1c89c1181/mistune-3.4.0.tar.gz"
+    sha256 "2eaf7952af928ca8d33b779762effc1da517b62c6ad85ec8ca957e3b07b9782a"
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/47/2c/0a5f6f8ee0d5589e48c7640213ed5175d52cf540a06725b628cc1a45d6ce/soupsieve-2.8.4.tar.gz"
-    sha256 "e121fd02e975c695e4e9e8774a5ee35d74714b59307868dcc5319ad2d9e3328e"
+    url "https://files.pythonhosted.org/packages/95/48/21a393ff731b8f928fa4f8176f9a7ceba2252ee60a5149f25b45c292aa5c/soupsieve-4.1.tar.gz"
+    sha256 "ca9abf7126667010d8f6e9b39bfc1bc3b23c8aed9bcb0f54a754dde969bb8aab"
   end
 
   resource "typing-extensions" do
@@ -66,7 +66,7 @@ class AdrViewer < Formula
 
   # Although the virtualenv_install_with_resources uses the package resources listed above,
   # pip still needs to fetch the project's chosen build system via the network.
-  deny_network_access! [:postinstall, :test]
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

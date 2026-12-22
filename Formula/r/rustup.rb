@@ -1,30 +1,42 @@
 class Rustup < Formula
   desc "Rust toolchain installer"
   homepage "https://rust-lang.github.io/rustup/"
-  url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.1.tar.gz"
-  sha256 "00f79a02275fd0252be6928d7a44f96bfba706a0cc47a0c85557aa4a875d1181"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/rust-lang/rustup.git", branch: "main"
 
+  stable do
+    # TODO: Remove curl when release has following:
+    # https://github.com/rust-lang/rustup/commit/747057342d4616d6cd2cda6b00826c0ebdd0e671
+    url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.4.tar.gz"
+    sha256 "8a0b6c3eba8712fc93e94f451c6c468e8d3af0422706d8c62e13d0c5dcfa558c"
+    uses_from_macos "curl"
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "964b345d066613eb1fc70c174c101505361db44d206e0e53adc5d05a45fccd94"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "86a5e25e13d485d49880a059a436a6f295d03d1538c7a8801c61615651c23c07"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "76b66db2b3dd40b7e3f8c609e40179bfceaae90e9304b827fed61899c329a1e2"
-    sha256 cellar: :any,                 arm64_linux:   "ecbda8ac95f9a8f6588f0f215808e130c2f32dfee677c5d6b41e0585f70c6580"
-    sha256 cellar: :any,                 x86_64_linux:  "cdc068158d4d273168c914b9cf6cdba97b223718d3ee03babb8278ae7771a6fb"
+    manifest_sha256 "6b1a008043dce1b9df6130350b898b21e1be17d30ebc4ec82f64dbebfb2a4ade"
+    sha256 cellar: :any, arm64_golden_gate: "d2219bb26dc64bda8f5cd376a5982d8c104d2d2481612badff11110ab50f02e0"
+    sha256 cellar: :any, arm64_tahoe:       "f139152a752c60c690a5023ef7dca72df4769ce668b3e4275d6824cea26fc2ef"
+    sha256 cellar: :any, arm64_sequoia:     "ea8c8d085e4306b28ada33c178e584ee5d643282ced63e3fd36d1e68bb5c5b5f"
+    sha256 cellar: :any, arm64_linux:       "dc88164dea8edc1143ec1749875d9944058a343d1aa33219ed3e9e508289c7ac"
+    sha256 cellar: :any, x86_64_linux:      "a2f0d18b2fbac602713235f7b04438da65dbf9a02d0819eee628f6ec6dc40be7"
   end
 
   keg_only "it conflicts with rust"
 
+  depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  uses_from_macos "curl"
-  uses_from_macos "xz"
+  depends_on "xz"
 
   on_linux do
-    depends_on "pkgconf" => :build
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  # Test downloads a Rust toolchain
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

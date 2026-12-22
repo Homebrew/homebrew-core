@@ -4,6 +4,7 @@ class Immer < Formula
   url "https://github.com/arximboldi/immer/archive/refs/tags/v0.9.1.tar.gz"
   sha256 "b18b92ba60ec3186dc36ef671d3c2ae542cbb63eb6dc0e258476c6111a67c971"
   license "BSL-1.0"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,11 +12,14 @@ class Immer < Formula
   end
 
   bottle do
+    manifest_sha256 "c6e347e64e082def6e822dfa97390ba02eaa7458e1a8ef99669286e652ba8703"
     sha256 cellar: :any_skip_relocation, all: "9e8fb22791b14e5ff097df3c481289d5e87c31f5eb97f54c7e84fac00d93fbf1"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+
+  deny_network_access!
 
   def install
     args = %w[

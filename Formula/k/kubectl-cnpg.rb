@@ -2,21 +2,27 @@ class KubectlCnpg < Formula
   desc "CloudNativePG plugin for kubectl"
   homepage "https://cloudnative-pg.io/"
   url "https://github.com/cloudnative-pg/cloudnative-pg.git",
-      tag:      "v1.30.0",
-      revision: "4b5e244a7d031f67e025c83c1555e7726ecbbfa1"
+      tag:      "v1.31.0",
+      revision: "54fbfc4b2140883a972342df6242966cdf62049e"
   license "Apache-2.0"
   head "https://github.com/cloudnative-pg/cloudnative-pg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c3d851e9c702d01d26d9eafc8f27228face0d85222cf9857d62fdf847dbae2ed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "704de512ab1ccc428982363bf159f08357bece9c42e42eb2d2b2c8094a695fb1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "da76c0b031442f3a338473f030b48a241963a7adf83eca26d5c864b2df80329a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "82ba554323b5252b43fd32f79a86ce1a9259916fd2ddcd0962f2a1e2e32fc170"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fa158a9bd1b3baf0a17be94bc2bc5b19e6083b2c2d4c6b6e427298e40fa39d94"
-    sha256 cellar: :any,                 x86_64_linux:  "6b425af985eeb98c57917e78d4db13a8cd893f6138d42104a14cf209fd1b938e"
+    manifest_sha256 "15104b2b5dce50ec3b98ffac6be6203f8e09d0cee09a7d301d9b5bb32c7c74ba"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "42c5c94a32889ab391147b05795fb9fbbb6a8d94c1bdc65508b9cf717a656d27"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "222588a20d852f5fecb856356f2dc43c8ad0d57d967271e3fb58113482056dea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1dca49409c30c9a06c16103fb26eafd8e66100e807b14ff4713f2ad66d6a10f7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "685f9c3a57086660649d0c0578f153d6dfed904de3f141eae8270fc82d59082b"
+    sha256 cellar: :any,                 x86_64_linux:      "5b93613b3fb59f34f806afaa6ffa60b9a5580a3382889e9b6a5886050c6cebc5"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

@@ -6,17 +6,21 @@ class Xwininfo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "30ecba9a7aab38f96ee651c7dce3a36ce5c1c5ef95230f2605033011681b6df8"
-    sha256 cellar: :any, arm64_sequoia: "f7c9008f5ecd9f185b8cdab3e16632d6fee865eb5cbe75349e2dc5678182bc87"
-    sha256 cellar: :any, arm64_sonoma:  "60394d6aa87198d8da6e2d6caedf881198b54b7f8eb5310f36c3a04acbb3c6b3"
-    sha256 cellar: :any, sonoma:        "835c106a7f39313570ced36067323ecbf7fb2b1fae1e5c12d23fbf26019ce35a"
-    sha256 cellar: :any, arm64_linux:   "5be03ddf54cb855a15dcd654f4a61616ce3bd45942b79a115b940d82fc21a0cb"
-    sha256 cellar: :any, x86_64_linux:  "a1c62f812fec8653a4f43f4f1f4d10037c66723264b1d1abcea48da13cf05729"
+    manifest_sha256 "0b81757bdf7d8344ef757d3820ab3070d2c603e752b71ed5f337e28cc64b859e"
+    sha256 cellar: :any, arm64_golden_gate: "6eae697d3e65ab13f8f61e7de903f12ba2a9595b8f4016bb181935772d701fb6"
+    sha256 cellar: :any, arm64_tahoe:       "30ecba9a7aab38f96ee651c7dce3a36ce5c1c5ef95230f2605033011681b6df8"
+    sha256 cellar: :any, arm64_sequoia:     "f7c9008f5ecd9f185b8cdab3e16632d6fee865eb5cbe75349e2dc5678182bc87"
+    sha256 cellar: :any, arm64_sonoma:      "60394d6aa87198d8da6e2d6caedf881198b54b7f8eb5310f36c3a04acbb3c6b3"
+    sha256 cellar: :any, sonoma:            "835c106a7f39313570ced36067323ecbf7fb2b1fae1e5c12d23fbf26019ce35a"
+    sha256 cellar: :any, arm64_linux:       "5be03ddf54cb855a15dcd654f4a61616ce3bd45942b79a115b940d82fc21a0cb"
+    sha256 cellar: :any, x86_64_linux:      "a1c62f812fec8653a4f43f4f1f4d10037c66723264b1d1abcea48da13cf05729"
   end
 
   depends_on "pkgconf" => :build
   depends_on "libx11"
   depends_on "libxcb"
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args

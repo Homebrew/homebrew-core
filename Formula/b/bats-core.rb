@@ -4,6 +4,7 @@ class BatsCore < Formula
   url "https://github.com/bats-core/bats-core/archive/refs/tags/v1.14.0.tar.gz"
   sha256 "bb537b70b15b732f6d8827dd6578e3d8ce166636ce1f18ea9a074184fcce9177"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,8 +12,11 @@ class BatsCore < Formula
   end
 
   bottle do
+    manifest_sha256 "b215de8e4ecbd88f7f464d2176337f298e7386b412ca79a0a8b90cd03ed57173"
     sha256 cellar: :any_skip_relocation, all: "3ba6d697b92936bcf8730f783b6c49c13666e2d286ec7e7300d58c0dc35ac502"
   end
+
+  deny_network_access!
 
   def install
     system "./install.sh", prefix

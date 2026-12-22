@@ -7,6 +7,7 @@ class Levant < Formula
   head "https://github.com/hashicorp/levant.git", branch: "main"
 
   bottle do
+    manifest_sha256 "8122901d47acd1d6019d82b5def5e21607cf6982e10cb3e14ffb86e6c3646ce3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cb81bbf1ee7ccd3049ba2bc72a14b98875486cdbd4c265af23d6742e7130e88c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia: "0c69cd2cf967901c3d86200eefb085070fcbee97867ab84ea8631ccf97d9aafe"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0c69cd2cf967901c3d86200eefb085070fcbee97867ab84ea8631ccf97d9aafe"
@@ -21,6 +22,12 @@ class Levant < Formula
   disable! date: "2026-06-27", because: :repo_archived, replacement_formula: "nomad-pack"
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

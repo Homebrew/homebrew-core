@@ -1,8 +1,8 @@
 class GoenvAT2 < Formula
   desc "Go version management"
   homepage "https://github.com/go-nv/goenv"
-  url "https://github.com/go-nv/goenv/archive/refs/tags/2.2.45.tar.gz"
-  sha256 "72b621c107352ac9f223406ca304861cb2e2c6c380818eae00a8ad9085916139"
+  url "https://github.com/go-nv/goenv/archive/refs/tags/2.2.49.tar.gz"
+  sha256 "0a0f05086d066e1054d02ac35bd497c94a0274753d0810259d7b7cab413a3221"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,8 @@ class GoenvAT2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "c3a21a8ca2607d0078d3a508709f78f31baaf9234b892eafe40b2c4f291b8c3f"
+    manifest_sha256 "66663c5d681456c4b45d833718e0521cb28943ca2e6ab994db5e7409487ebd59"
+    sha256 cellar: :any_skip_relocation, all: "bf68f9afc10eae62576fa07957fbb28cbd2f2e1162056e8a29191e6ddee4c1a5"
   end
 
   keg_only :versioned_formula
@@ -21,6 +22,8 @@ class GoenvAT2 < Formula
 
   # End-of-support on 2028-12-31: https://github.com/go-nv/goenv/pull/525
   disable! date: "2028-12-31", because: :unmaintained
+
+  deny_network_access!
 
   def install
     inreplace_files = [

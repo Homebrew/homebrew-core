@@ -1,8 +1,10 @@
 class Simutrans < Formula
   desc "Transport simulator"
   homepage "https://www.simutrans.com/"
-  url "svn://servers.simutrans.org/simutrans/trunk/", revision: "11993"
-  version "124.5"
+  # Use git checkout to generate revision.h
+  url "https://github.com/simutrans/simutrans.git",
+      tag:      "125.0.1",
+      revision: "40bbb12894793cc7c6ae5c93f31a16e7e7707627"
   license "Artistic-1.0"
   head "https://github.com/simutrans/simutrans.git", branch: "master"
 
@@ -17,12 +19,13 @@ class Simutrans < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9416e74ce4f562883c0ff06baaded29fd451a1287d1547823581f55cc1626742"
-    sha256 cellar: :any, arm64_sequoia: "a6cd38e5e313c1cce8d93316f2fdd573752df936ee0587e272d80578156e2271"
-    sha256 cellar: :any, arm64_sonoma:  "d0208918d7fb9691c3d04ecd169e3ae54e017b1455c84dca9f45ea07ec919729"
-    sha256 cellar: :any, sonoma:        "a023cf4bbea6b5ca1eb15ba383c35ea3ab06d610edaea99e52ad74a0199482ac"
-    sha256 cellar: :any, arm64_linux:   "2c73684b77cc59a82487de4e1b03f5a7c2696f483065b395cfcc33a961411ba1"
-    sha256 cellar: :any, x86_64_linux:  "407b04e50236fb72b705df2ef9583618155c0d8dc452e7825ec43d4087674d9f"
+    rebuild 1
+    manifest_sha256 "f93303400e810c2387acc143e398ff38b8089a890dc7ad7ae315cec619ccb271"
+    sha256 cellar: :any, arm64_golden_gate: "01d701f58d3ec3c72a6773c4276f5ec27dbf82f8b2260e3d478b75ae3ff9bee7"
+    sha256 cellar: :any, arm64_tahoe:       "561675654ffbc32e23a3077d1db7fc01a93bd4b7a83beb3638e16917a67fa414"
+    sha256 cellar: :any, arm64_sequoia:     "1bfca9fd70b6e7eb7b6d45b0dae06102938feefa62a19d6303b27b94ab1d1454"
+    sha256 cellar: :any, arm64_linux:       "dafdad86c6d683a20b4d2a63ff0f3fa09241b9b50be27780f8ca6076ba22046d"
+    sha256 cellar: :any, x86_64_linux:      "6654684b7e160822533957e4ac262dca4ee2ab9580e796996fb6772eb791ed8f"
   end
 
   depends_on "cmake" => :build
@@ -35,7 +38,6 @@ class Simutrans < Formula
   depends_on "sdl2-compat"
   depends_on "zstd"
 
-  uses_from_macos "unzip" => :build
   uses_from_macos "bzip2"
   uses_from_macos "curl"
 
@@ -44,25 +46,25 @@ class Simutrans < Formula
   end
 
   resource "pak64" do
-    url "https://downloads.sourceforge.net/project/simutrans/pak64/124-4/simupak64-124-4.zip"
-    sha256 "edc6f9ca8d94af7bfcc9628ce1e7ddf468b07118cde0a50a8b5d0d30c22218ee"
+    url "https://downloads.sourceforge.net/project/simutrans/pak64/125-0/simupak64-125-0.zip"
+    sha256 "850108b76505ca306822b88c22a1829c7102a6c9d7390c057f533ba70d9ecdad"
   end
+
   resource "soundfont" do
     url "https://src.fedoraproject.org/repo/pkgs/PersonalCopy-Lite-soundfont/PCLite.sf2/629732b7552c12a8fae5b046d306273a/PCLite.sf2"
     sha256 "ba3304ec0980e07f5a9de2cfad3e45763630cbc15c7e958c32ce06aa9aefd375"
   end
 
-  def install
-    # These translations are dynamically generated.
-    system "./tools/get_lang_files.sh"
+  deny_network_access!
 
-    system "cmake", "-B", "build", "-S", ".", "-DSIMUTRANS_USE_REVISION=#{stable.specs[:revision]}", *std_cmake_args
+  def install
+    system "cmake", "-B", "build", "-S", ".", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--build", "build", "--target", "makeobj"
     system "cmake", "--build", "build", "--target", "nettool"
 
     simutrans_path = OS.mac? ? "simutrans/simutrans.app/Contents/MacOS" : "simutrans"
-    libexec.install "build/#{simutrans_path}/simutrans" => "simutrans"
+    libexec.install "build/#{simutrans_path}/simutrans"
     libexec.install Dir["simutrans/*"]
     bin.write_exec_script libexec/"simutrans"
     bin.install "build/src/makeobj/makeobj"
@@ -74,5 +76,6 @@ class Simutrans < Formula
 
   test do
     system bin/"simutrans", "--help"
+    assert_path_exists libexec/"text/en.tab"
   end
 end

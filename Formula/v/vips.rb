@@ -1,8 +1,8 @@
 class Vips < Formula
   desc "Image processing library"
   homepage "https://github.com/libvips/libvips"
-  url "https://github.com/libvips/libvips/releases/download/v8.18.6/vips-8.18.6.tar.xz"
-  sha256 "3c41e1d5458081bfa4a5bc54e116c46259c75c6760a18027764555632b9dda3e"
+  url "https://github.com/libvips/libvips/releases/download/v8.19.0/vips-8.19.0.tar.xz"
+  sha256 "a2eb91459bd12bbe25c5a76e186efb410f56291bec4b8939a40f80228c153464"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Vips < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "69af04769a0dd5cf7386016b04eef03a7107e816c7f93820d2099750ccaa8daa"
-    sha256 arm64_sequoia: "b5bdcf55c288c927c28b04c0ef458f9b0dd5c893b2f32790bb13f0fbbcfb0f35"
-    sha256 arm64_sonoma:  "c90f28c77af726a405a86221632ab39f2b3ae7501c5d1f09ecc93d8e875fbbfb"
-    sha256 sonoma:        "688f5a49c4ad2bdf6163c68f09f32d0952cf824609e1d112354f218ba90fd217"
-    sha256 arm64_linux:   "15e4cb2301337d68b0c96f38d7c2d6bd53ddf640ad4b73681168b6f4911f21ea"
-    sha256 x86_64_linux:  "dc206591b6287eea7c24b693b64ac88f63edc9de47637bdd3c68c48b84b9c30f"
+    manifest_sha256 "624a7006a683df49bf78c8ea296254b5674894de084cf2551c87a0df85a31670"
+    sha256 arm64_golden_gate: "d46b18299368605590142ba347097192b826b1a61206fa30cb0e543c618ed900"
+    sha256 arm64_tahoe:       "ff3929a3c8b66bea90d068a0f6b03d6cc35082f573873b772728836d7cb28090"
+    sha256 arm64_sequoia:     "6d298f3b5eee9c239ecd6bdf4bb2e16b74affc8aad95df1f90c31958d6c48a6f"
+    sha256 arm64_linux:       "196654e0613fa3522cca7bb5ba2c17ba95dd8c3ae5770301a4ce30695b9f1a7c"
+    sha256 x86_64_linux:      "9bffdc17fa4423f88e70f3251f630642b567a956b7aac10fe5bb68776738b47f"
   end
 
   depends_on "gettext" => :build
@@ -64,6 +64,8 @@ class Vips < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # mozjpeg needs to appear before libjpeg, otherwise it's not used
     ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("mozjpeg")/"pkgconfig"
@@ -71,17 +73,6 @@ class Vips < Formula
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
-
-    if OS.mac?
-      # `pkg-config --libs vips` includes libarchive, but that package is
-      # keg-only so it needs to look for the pkgconfig file in libarchive's opt
-      # path.
-      libarchive = formula_opt_prefix("libarchive")
-      inreplace [lib/"pkgconfig/vips.pc", lib/"pkgconfig/vips-cpp.pc"] do |s|
-        s.gsub!(/^Requires\.private:(.*)\blibarchive\b(.*?)(,.*)?$/,
-                "Requires.private:\\1#{libarchive}/lib/pkgconfig/libarchive.pc\\3")
-      end
-    end
   end
 
   test do
@@ -96,9 +87,5 @@ class Vips < Formula
     # [palette] requires libimagequant, vips warns if it's not present
     cmd = "#{bin}/vips copy #{test_fixtures("test.png")} #{testpath}/test.png[palette] 2>&1"
     assert_empty shell_output(cmd)
-
-    # Make sure `pkg-config` can parse `vips.pc` and `vips-cpp.pc` after the `inreplace`.
-    system "pkgconf", "--print-errors", "vips"
-    system "pkgconf", "--print-errors", "vips-cpp"
   end
 end

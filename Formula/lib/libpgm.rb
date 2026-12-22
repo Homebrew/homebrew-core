@@ -21,18 +21,20 @@ class Libpgm < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "d78bfc9ac9873ac2b3756155e86e9df6fca639872048aed76446856e08635588"
-    sha256 cellar: :any,                 arm64_sequoia:  "0f2266ecabc1128e3a70ff8e31864e6cd556bd20b66cc2c74fd32011b2646dc4"
-    sha256 cellar: :any,                 arm64_sonoma:   "6764decaa99670740309808e8be1ac3d75dbb9b8b8f8037d10c6dbe2932e0290"
-    sha256 cellar: :any,                 arm64_ventura:  "27bb9366ecfabb4dafc81a54a1b7c39259cfcad13337a63c18a55ea0de26f2d5"
-    sha256 cellar: :any,                 arm64_monterey: "8461b86788d5f5d6b6240ca78169bc120dd05fc753dcf052403537f5bd173382"
-    sha256 cellar: :any,                 arm64_big_sur:  "350aa74e762a89d01bd49237b95bb92bb97b213da951f72d5d8febe372c636da"
-    sha256 cellar: :any,                 sonoma:         "a439be588514dae60781db58923be9b42dbd6e29c7ce2acfe44e81f13e291f8c"
-    sha256 cellar: :any,                 ventura:        "4b1dc1f1e98ea4d6bbf9c47f069baec6521a9b35753044cdc2d5f1066ddd82f4"
-    sha256 cellar: :any,                 monterey:       "6c5d4b6c58e5afb6c32f4b8681b5065dbc6c8920b505d14dd1dc49479411e56a"
-    sha256 cellar: :any,                 big_sur:        "f5679fa01ad2590b57001a261b8eeffef2daf437021d75564fea4603ce348f68"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "9def3024f67a4c2b91300eaeb65829f0ffa47652c47118354f96b1f82fdfe149"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "e5ceaf537037fb5918336027ab1ec0ab5484ca2230a58d6ba2b72569a416e9ed"
+    manifest_sha256 "6e2636e2d479bc48b8dbc2f70f0993d8522a68eca06ebc169e5fc27cf46be8a5"
+    sha256 cellar: :any,                 arm64_golden_gate: "113b59c69ed9e2a066498229dc0c6e200e5fdc2b59c7210aae8d4d4efb08769a"
+    sha256 cellar: :any,                 arm64_tahoe:       "d78bfc9ac9873ac2b3756155e86e9df6fca639872048aed76446856e08635588"
+    sha256 cellar: :any,                 arm64_sequoia:     "0f2266ecabc1128e3a70ff8e31864e6cd556bd20b66cc2c74fd32011b2646dc4"
+    sha256 cellar: :any,                 arm64_sonoma:      "6764decaa99670740309808e8be1ac3d75dbb9b8b8f8037d10c6dbe2932e0290"
+    sha256 cellar: :any,                 arm64_ventura:     "27bb9366ecfabb4dafc81a54a1b7c39259cfcad13337a63c18a55ea0de26f2d5"
+    sha256 cellar: :any,                 arm64_monterey:    "8461b86788d5f5d6b6240ca78169bc120dd05fc753dcf052403537f5bd173382"
+    sha256 cellar: :any,                 arm64_big_sur:     "350aa74e762a89d01bd49237b95bb92bb97b213da951f72d5d8febe372c636da"
+    sha256 cellar: :any,                 sonoma:            "a439be588514dae60781db58923be9b42dbd6e29c7ce2acfe44e81f13e291f8c"
+    sha256 cellar: :any,                 ventura:           "4b1dc1f1e98ea4d6bbf9c47f069baec6521a9b35753044cdc2d5f1066ddd82f4"
+    sha256 cellar: :any,                 monterey:          "6c5d4b6c58e5afb6c32f4b8681b5065dbc6c8920b505d14dd1dc49479411e56a"
+    sha256 cellar: :any,                 big_sur:           "f5679fa01ad2590b57001a261b8eeffef2daf437021d75564fea4603ce348f68"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9def3024f67a4c2b91300eaeb65829f0ffa47652c47118354f96b1f82fdfe149"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e5ceaf537037fb5918336027ab1ec0ab5484ca2230a58d6ba2b72569a416e9ed"
   end
 
   depends_on "autoconf" => :build
@@ -40,6 +42,8 @@ class Libpgm < Formula
   depends_on "libtool" => :build
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     workdir = build.stable? ? "openpgm/pgm" : "pgm"

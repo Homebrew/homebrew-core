@@ -1,17 +1,19 @@
 class AwsCS3 < Formula
   desc "C99 library implementation for communicating with the S3 service"
   homepage "https://github.com/awslabs/aws-c-s3"
-  url "https://github.com/awslabs/aws-c-s3/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "3b76d8ff35201a892a5e9a9c523d1f4d05381b3132d4e60728c634efae142f12"
+  url "https://github.com/awslabs/aws-c-s3/archive/refs/tags/v1.5.3.tar.gz"
+  sha256 "9069da9247ccc121e04af3681e95650d76e358643320e3e94da67046a5d17131"
   license "Apache-2.0"
-  compatibility_version 2
+  revision 1
+  compatibility_version 8
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d293b861353dd625315706b3cd437409199ad0a106e9c6928065904754460b56"
-    sha256 cellar: :any, arm64_sequoia: "c6beb67e1d4e4acc19c036d4f2503a917c3343180a47ce182e5fe92b14bc0f53"
-    sha256 cellar: :any, arm64_sonoma:  "207ebd3570e877e0de5e7125a0b5d1e05877b21b684d160740fdf12beaeb11a9"
-    sha256 cellar: :any, arm64_linux:   "928fc45639dee1fdfcf9e594215d7be4a87c47fd2e62c9219497fff2bd99b4dd"
-    sha256 cellar: :any, x86_64_linux:  "589b8873ef8d137110052ae89d01c2c92a69cbc56d5e9f035b5fb5db464a54df"
+    manifest_sha256 "d67e1190f27792e5299272ff0f54f5f5f0d42d38a149703040115ab342b40533"
+    sha256 cellar: :any, arm64_golden_gate: "bb0fd21fe94a319f2156d2ec75559f5ca2d50fd079cbd18e9b785cbb0c1b7ece"
+    sha256 cellar: :any, arm64_tahoe:       "cd6f01109d81f0ec3b70aa5644be322f775e66c364e8ca809f28f555add75c60"
+    sha256 cellar: :any, arm64_sequoia:     "b8990709e4cf9f42653ffecfe20b71ae00ea01553eba24b40df99982ffd89086"
+    sha256 cellar: :any, arm64_linux:       "9443cb72421df3a8cbdc5d8dcf5d93f0e99e6c25ddaa922fec09d0eda497a320"
+    sha256 cellar: :any, x86_64_linux:      "996479ee28f3c223c66eb352a9772461acff9b79c5876f1c6c8d75f5fb603963"
   end
 
   depends_on "cmake" => :build
@@ -21,6 +23,8 @@ class AwsCS3 < Formula
   depends_on "aws-c-http"
   depends_on "aws-c-io"
   depends_on "aws-checksums"
+
+  deny_network_access!
 
   def install
     args = ["-DBUILD_SHARED_LIBS=ON"]

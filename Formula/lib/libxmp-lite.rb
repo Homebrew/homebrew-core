@@ -1,18 +1,20 @@
 class LibxmpLite < Formula
   desc "Lite libxmp"
   homepage "https://xmp.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/xmp/libxmp/4.7.2/libxmp-lite-4.7.2.tar.gz"
-  sha256 "bace7f53248a2cd5adcf77f9402a8858fc0fec05f4e6d6436e3d2a28d68f640e"
+  url "https://downloads.sourceforge.net/project/xmp/libxmp/4.7.4/libxmp-lite-4.7.4.tar.gz"
+  sha256 "d4b6108b6e8c7ecc106403bc4bab28fb46686867a7b5247567371ad557634c12"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "69a587fda4a04a06dfed5e026f14f48bcb91275bdf5b4d18ff97514f30d6574e"
-    sha256 cellar: :any, arm64_sequoia: "5f3d1a92d9d63b5936ea5fd3b1138ef561f4ee586ff88ec5fd4541082f15dce3"
-    sha256 cellar: :any, arm64_sonoma:  "65ddf29ef96c71813f80fc94bcd3695e171598a4e67a71bc02eca5ece323699d"
-    sha256 cellar: :any, sonoma:        "792dfd93e728b4a401c52be678a2601dc7c3afdff668286e96204691997f14d6"
-    sha256 cellar: :any, arm64_linux:   "23d04f6793275f054d3b287ab161fbe50ee5099c95e3c8fa04300ba996a13ade"
-    sha256 cellar: :any, x86_64_linux:  "7dab9c9bd74dd37bfafba15146c3a9475fb7d53357e0f0e31d782a7942b5681c"
+    manifest_sha256 "447ac96d0496996f088f904e19fd1135d3346cf26db736cb6c52ee2fcdfbe88e"
+    sha256 cellar: :any, arm64_golden_gate: "5d04a6e0fd381f5fcfc00ba9a948ee7daeb66330081eb3078945a92c749d4054"
+    sha256 cellar: :any, arm64_tahoe:       "15856a8ed1651eb79386889ca0320d7f191a7a5bfff5864fa66f79674a53d3d6"
+    sha256 cellar: :any, arm64_sequoia:     "11b31446f7870e3d525f13308d30ee468d92fe451f3d6e6be468e8d8ae8cf0ea"
+    sha256 cellar: :any, arm64_linux:       "981228ea2ed0d3649add7c7e5248af7242f36f022d60a167e9f40d258430b879"
+    sha256 cellar: :any, x86_64_linux:      "aaa7543a5fd3e96675a2ce2f1d488936e6f7cc6a5e4568a4e80942751fbd396a"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

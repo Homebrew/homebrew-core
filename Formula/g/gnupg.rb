@@ -1,9 +1,10 @@
 class Gnupg < Formula
   desc "GNU Privacy Guard (OpenPGP)"
   homepage "https://gnupg.org/"
-  url "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.22.tar.bz2"
-  sha256 "96e27b020ad26510388e06f5f07f3f70a4ed8916ee995f1b72b7a024e6d9d87e"
+  url "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2"
+  sha256 "bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039"
   license "GPL-3.0-or-later"
+  revision 2
   compatibility_version 1
 
   # GnuPG usually indicates stable releases with an even-numbered minor but
@@ -18,11 +19,12 @@ class Gnupg < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "93e1f884f52a02bee2534197415bc6ae8f690cf426363645284f122e4d7657e1"
-    sha256 arm64_sequoia: "d9737d49051c12194278028414469280afc2981372f003767ae71d0954021846"
-    sha256 arm64_sonoma:  "6a1b533241434a607d74ce237f264808c3bd66174beb0490a38e8dcaaa1a4d23"
-    sha256 arm64_linux:   "a913f28d5411a1923181ab8254ca3cdb3044413518f094ad0a9168fff9ec0a2a"
-    sha256 x86_64_linux:  "928ffc7dd2b7ee94ca6045e6862e20c28471d67fdb1ef10caf12d66ffa6f589f"
+    manifest_sha256 "9b82eb98bc2822c86af090606221dc9a73f777318f2add7e6c88576bacbf1b3b"
+    sha256 arm64_golden_gate: "4dd0c4b42ab790842c5bb2640869b33cc2c9f65defe7c2c17ce635de2bc66ccf"
+    sha256 arm64_tahoe:       "0595db3544e4e50044e50a89bbcba49fb7a6683680f0e32d4396e5ded6adb38b"
+    sha256 arm64_sequoia:     "c3dab418882cd4ab135ac1b6f8eab866844da8402cd6308a629fe3556ab3fd10"
+    sha256 arm64_linux:       "5b60a8e3e05ff1e75819a6ea0b45f178bafc3569d18eaf76c5a9af4be74c8e72"
+    sha256 x86_64_linux:      "af163816f9a585a08b73a5528def370eadb49e391549db84c8705b68373287ba"
   end
 
   depends_on "pkgconf" => :build
@@ -48,14 +50,35 @@ class Gnupg < Formula
     depends_on "zlib-ng-compat"
   end
 
-  conflicts_with cask: "gpg-suite"
-  conflicts_with cask: "gpg-suite-no-mail"
-  conflicts_with cask: "gpg-suite-pinentry"
-  conflicts_with cask: "gpg-suite@nightly"
+  # Fix import of unprotected ECDH secret keys, a regression in 2.5.23
+  patch do
+    url "https://github.com/gpg/gnupg/commit/42386bcf8861f04c1bdec5cbb139a03da83d8ef9.patch?full_index=1"
+    sha256 "93817449be3f93dcade3d79960e33e72959f54f95ff6108f22176bef28111f2b"
+    type :backport
+    resolves "https://dev.gnupg.org/T8469"
+  end
+
+  patch do
+    url "https://github.com/gpg/gnupg/commit/5523cec6913bcbd1a374d183899a6f298d2c0e32.patch?full_index=1"
+    sha256 "0a0acd2f7f25723f3f84ec5c4ecf03b786d73ca61c48487d4d00c0559be89d66"
+    type :backport
+    resolves "https://dev.gnupg.org/T8469"
+  end
+
+  patch do
+    url "https://github.com/gpg/gnupg/commit/50680d54eae927e577cc2c2f17c8c3f09b4d52d8.patch?full_index=1"
+    sha256 "c792da8992bd802e2f8b28befd1e222bf4661945ea887cf8cfb92e667742f932"
+    type :backport
+  end
+
+  deny_network_access!
 
   def install
     libusb = Formula["libusb"]
     ENV.append "CPPFLAGS", "-I#{libusb.opt_include}/libusb-#{libusb.version.major_minor}"
+
+    # gpgscm otherwise hard-codes /tmp on Unix.
+    inreplace "tests/gpgscm/tests.scm", "(get-temp-path)", '(getenv "TMPDIR")'
 
     mkdir "build" do
       system "../configure", "--disable-silent-rules",

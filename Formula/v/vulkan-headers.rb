@@ -1,8 +1,8 @@
 class VulkanHeaders < Formula
   desc "Vulkan Header files and API registry"
   homepage "https://www.vulkan.org/"
-  url "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz"
-  sha256 "e87dce08116151f6b6d7de6b6faf41498e87e6cf848ff16fa3bd5402190ad4a3"
+  url "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "e5c30210ffe513138552c12f5e3cc98224c9982df6ed93a4b7c76e7a8524ac1e"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/Vulkan-Headers.git", branch: "main"
@@ -13,21 +13,20 @@ class VulkanHeaders < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0fb1c2646ada6cef155a0f358f901f460c778842508ebf42bd1fc853fc8d8525"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0fb1c2646ada6cef155a0f358f901f460c778842508ebf42bd1fc853fc8d8525"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0fb1c2646ada6cef155a0f358f901f460c778842508ebf42bd1fc853fc8d8525"
-    sha256 cellar: :any_skip_relocation, tahoe:         "d6fd30c40b9637003108d90c1de3b929b2e0c6f4eb99d463a4b5484680a9cf47"
-    sha256 cellar: :any_skip_relocation, sequoia:       "d6fd30c40b9637003108d90c1de3b929b2e0c6f4eb99d463a4b5484680a9cf47"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d6fd30c40b9637003108d90c1de3b929b2e0c6f4eb99d463a4b5484680a9cf47"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d6fd30c40b9637003108d90c1de3b929b2e0c6f4eb99d463a4b5484680a9cf47"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d6fd30c40b9637003108d90c1de3b929b2e0c6f4eb99d463a4b5484680a9cf47"
+    manifest_sha256 "2ea2ec1ddc7320be296e63b1826f146acc893ff82601d2590e5f024c51ce3850"
+    sha256 cellar: :any_skip_relocation, all: "d8a051e013b3801dbe4dc861b3a701bbd602e922f154350aced59d094f106559"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--install", "build"
+
+    # Build an `:all` bottle
+    inreplace include/"vulkan/vulkan.hpp", "/opt/homebrew", HOMEBREW_PREFIX
   end
 
   test do

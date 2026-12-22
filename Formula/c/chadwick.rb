@@ -1,8 +1,8 @@
 class Chadwick < Formula
   desc "Tools for manipulating baseball data"
   homepage "https://chadwick.readthedocs.io"
-  url "https://github.com/chadwickbureau/chadwick/releases/download/v0.10.0/chadwick-0.10.0.tar.gz"
-  sha256 "a4128934286edf5f9938923aad2000f7549dcccfb3b3f149a417534ef7eb29e9"
+  url "https://github.com/chadwickbureau/chadwick/releases/download/v0.12.0/chadwick-0.12.0.tar.gz"
+  sha256 "6e825827eaf877052b36eb1faf9329dd9ea95b4585d929266c15a2eeb3fc082b"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,15 +11,15 @@ class Chadwick < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "a25e4a468f0a8202822cbed14f6b357e9bb08d39ac2ab2b6440b76a1a5fbd468"
-    sha256 cellar: :any,                 arm64_sequoia: "7f2f912f0bd0d1e01b9c5c79756c1871ee38ca5db5867eb00a8b329a964c6e4a"
-    sha256 cellar: :any,                 arm64_sonoma:  "b4995539e3c7049d6d714ddcc248caaca634d951bac7276e5c39b3bdb6a5efa7"
-    sha256 cellar: :any,                 arm64_ventura: "47081e4a3818a66fccc361021b5f240dbd8b35dc262a0a952e4d669f8c6963a6"
-    sha256 cellar: :any,                 sonoma:        "674fb89cebb20d3c283cd3ebf3adf86349ceffcb0257aba582ad5f542505fc46"
-    sha256 cellar: :any,                 ventura:       "8065fe16594fa33d3a306ee0ce5fec37b948736f322ee9be2e8ff273db8d0feb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "98e955a622c79cad9c246dd9889bc67ea5d24175599c788b7f2b510d44aaab5f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "29fda27d9cbc2fbf9caef380fe3d1a950d4586b8826f0ceed226b71cf6fbfaa9"
+    manifest_sha256 "de24a929582b224aef1b04b8a8b8e60bf1cc9d56738e4225871234c7726d2492"
+    sha256 cellar: :any, arm64_golden_gate: "6c281976c50da7a2edc4567af3c412e103888c1c3c8b83a0c237976a8fd81f93"
+    sha256 cellar: :any, arm64_tahoe:       "b9712423090584375e12bbb813b85c10af06eb59ee6c315ab9a73f4581cd59a5"
+    sha256 cellar: :any, arm64_sequoia:     "fdd643884c1474792e243a9282f27138986c4e6e8b54208658b8f79da3e64c26"
+    sha256 cellar: :any, arm64_linux:       "7b23fa51d2c04b34f2be2d161254dc4185479e14b6444129106fb9ae3e665310"
+    sha256 cellar: :any, x86_64_linux:      "649fd12c867ae8df1ed54a02b11849e193179931734ca42debb6b9e7f7103a4b"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}", "--disable-debug", "--disable-dependency-tracking"
@@ -117,7 +117,7 @@ class Chadwick < Formula
     EOS
 
     # check chadwick's standard output
-    exec_str = "#{bin}/cwbox -X -q -i #{attr[:game_id]} -y #{date_y} #{evn_file}"
+    exec_str = "#{bin}/cwbox -X -Q -i #{attr[:game_id]} -y #{date_y} #{evn_file}"
     out = shell_output(exec_str.sub("-X", ""))
     assert_match "Game of #{date_m_d_y} -- #{attr[:visitor_city]} at #{attr[:home_city]}", out
 

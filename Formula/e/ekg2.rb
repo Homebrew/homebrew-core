@@ -31,6 +31,7 @@ class Ekg2 < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "384b9ff4652dcfe01b34a370130c2e446ec135553946957aad8786d6e3012258"
     sha256 arm64_tahoe:    "a7cbb93dd8788ed190854be1563c1643bda0e79d4373f095ef76811c37f1fff7"
     sha256 arm64_sequoia:  "093e0e759abe9e253507d69e7a3008e5384ab7726caed5e008ef668d0a88703e"
     sha256 arm64_sonoma:   "dd46d5621d18a8186375e940e644acba80e3be9b4a94ac5a4d517d3b4f90dd6f"
@@ -69,6 +70,8 @@ class Ekg2 < Formula
   depends_on "openssl@3"
   depends_on "readline"
 
+  allow_network_access! [:build, :test]
+
   def install
     # Workaround for Xcode 15
     if DevelopmentTools.clang_build_version >= 1500
@@ -92,7 +95,7 @@ class Ekg2 < Formula
       # Newer ncurses has opaque structures so old plugin code no longer works
       args << "--without-ncurses"
       # Help old config scripts identify arm64 linux
-      args << "--build=aarch64-unknown-linux-gnu" if Hardware::CPU.arm? && Hardware::CPU.is_64_bit? && build.stable?
+      args << "--build=aarch64-unknown-linux-gnu" if Hardware::CPU.arm64? && build.stable?
     end
 
     configure = build.head? ? "./autogen.sh" : "./configure"

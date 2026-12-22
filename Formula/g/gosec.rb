@@ -1,20 +1,28 @@
 class Gosec < Formula
   desc "Golang security checker"
   homepage "https://securego.io/"
-  url "https://github.com/securego/gosec/archive/refs/tags/v2.29.0.tar.gz"
-  sha256 "083422c2d64f311062e7fe36ff1bd22c98b029f0a4d69f3e81fd0a4724139092"
+  url "https://github.com/securego/gosec/archive/refs/tags/v2.31.0.tar.gz"
+  sha256 "76d4ee34702b4ed7a26c834d0cbde7879d0c4e38403d37ac91d78a41ee45bb3b"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/securego/gosec.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "be25ab6fcd58473a9bc26a4f68a65bd228cfa1ec3a83b4fe38b95ff73acd0ee2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "be25ab6fcd58473a9bc26a4f68a65bd228cfa1ec3a83b4fe38b95ff73acd0ee2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "be25ab6fcd58473a9bc26a4f68a65bd228cfa1ec3a83b4fe38b95ff73acd0ee2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "062ff973e1d1506215dddf65d8333604d472446fd35c39a12c264b9b91f772e2"
-    sha256 cellar: :any,                 x86_64_linux:  "e8fe3c5bebdd5739f6a3307150967f890e7f3a4d7cdbc0b3aead2f21ae2d7920"
+    manifest_sha256 "827bcbc1bd817a306d6f874e199983ede66e0c6672f94d023a24e51c873033af"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0df1158613bd133622b29725d3d5d580de490e8048d0b2d1d4649a4af8ef79ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0df1158613bd133622b29725d3d5d580de490e8048d0b2d1d4649a4af8ef79ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0df1158613bd133622b29725d3d5d580de490e8048d0b2d1d4649a4af8ef79ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "598e6c5c9ca328540d607c7acfb6a171c9aa13da81f58b4e56182525eb54fb5b"
+    sha256 cellar: :any,                 x86_64_linux:      "24c2bfcabd0ec83e22cf710e482002a2697248154d94563c965ce4d36d806f69"
   end
 
   depends_on "go"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.Version=#{version} -X main.GitTag= -X main.BuildDate=#{time.iso8601}"

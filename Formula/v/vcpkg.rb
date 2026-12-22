@@ -1,8 +1,8 @@
 class Vcpkg < Formula
   desc "C++ Library Manager"
   homepage "https://github.com/microsoft/vcpkg"
-  url "https://github.com/microsoft/vcpkg-tool/archive/refs/tags/2026-07-27.tar.gz"
-  sha256 "cb2ac34ab85008876004b0817c0a82c96f773ce3aaedb9c35e8ebb523ef1754b"
+  url "https://github.com/microsoft/vcpkg-tool/archive/refs/tags/2026-11-30.tar.gz"
+  sha256 "dea8c63a8c1f98c7b5b7518349316cb72401f0364a12be574c930abb6a8afb5f"
   license "MIT"
   head "https://github.com/microsoft/vcpkg-tool.git", branch: "main"
 
@@ -20,12 +20,12 @@ class Vcpkg < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b429fb1abe840da46a9366149b7d3336f65e7b2a4a37e5d4695095e8b92a560b"
-    sha256 cellar: :any, arm64_sequoia: "a7bf29257f3981012765a8b86c8afdf6b897467bb03d86493f90520e989b9246"
-    sha256 cellar: :any, arm64_sonoma:  "8a97cd11abddff70f8b5363ae87472e1c1e15d7bd74610fbff062b52e8252f7e"
-    sha256 cellar: :any, sonoma:        "17b680f59b3c21b3377b2c7b6059897f3cc5b7ca17beb0f69439b8114856cb35"
-    sha256 cellar: :any, arm64_linux:   "256b2d557844524da68a8b2e088f76bed5e4e8038564f299d7cfb58811146008"
-    sha256 cellar: :any, x86_64_linux:  "e75bcb94c99cd72a1e1db5046d41dd4df027e0eac12d0e775eb8478ff2feb514"
+    manifest_sha256 "749ac29f33c6cc7f1d0cadcf397c4a8b1baa1f9bb5946d1a54ecd3f81a3ae0c9"
+    sha256 cellar: :any, arm64_golden_gate: "5fcd4620632e92eedc4bba46d13562d47bd525bf47ea0fddb36682aaa05b3e63"
+    sha256 cellar: :any, arm64_tahoe:       "ea8575f24852120b6abd9639cb5ce4a9843220a72e4812e55150f39f671ee746"
+    sha256 cellar: :any, arm64_sequoia:     "f19487503957d688d5263cb2b4cad2624cd4e02e461ada42f9d080d25b851b87"
+    sha256 cellar: :any, arm64_linux:       "1adcdc36a096b725e9287d13645d43d9d1f8f99ed84428b2ceb8a6cc3c251de2"
+    sha256 cellar: :any, x86_64_linux:      "3b74db97482bfe3d4b0baa7c33e4ac7d520b266c8cece2b6c129ea1b018a7bac"
   end
 
   depends_on "cmake" => :build
@@ -34,6 +34,8 @@ class Vcpkg < Formula
   depends_on "ninja" # This will install its own copy at runtime if one isn't found.
 
   uses_from_macos "curl"
+
+  deny_network_access!
 
   def install
     # Improve error message when user fails to set `VCPKG_ROOT`.

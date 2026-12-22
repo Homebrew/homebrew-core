@@ -1,8 +1,8 @@
 class KosliCli < Formula
   desc "CLI for managing Kosli"
   homepage "https://docs.kosli.com"
-  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.39.2.tar.gz"
-  sha256 "8b77573044d032a6df1c051bcbacc044b198fd9b0c64e8f43a34179cbf81167d"
+  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.66.0.tar.gz"
+  sha256 "e9603282ef252f69a7ec10c99d82b932ee7a2d6a6990a56589405b224766d2f0"
   license "MIT"
   head "https://github.com/kosli-dev/cli.git", branch: "main"
 
@@ -12,14 +12,21 @@ class KosliCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "32d8bffe5eb155ff5c46d739bec5e8775212160442ab15e98e1f03b343ee543d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a23f6a13f1aff60db79aa379b6fe5799486e020be0bb1711f4ef85e0a45c2364"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "88d26044ea2fd4741c251c2d9ade595d21960a4d175a53f3bd129ad57d3d7ef2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a626c7ff6424fef4822a2e3589ec6a61ad981e0a132124f548d371cf3b3759bb"
-    sha256 cellar: :any,                 x86_64_linux:  "26148d5ac07c7b877828ff7272488d16a6b8d346719e1ac6a86bb166c2047052"
+    manifest_sha256 "ad1b29bab1d24180543a855c2a460d23ef5178e88b73b8421d6443a0a64ebc3b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5748e4d7c3951f2b11df3fa28d5e93f1d5e2b38cdbea7d1b84f641195b82b0fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93f03d27ff9f1954e87476815526117dea1dd3b9143a6a495b254f170f4e1324"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d122ce9929c5783bfdadef588ed498b6a349168c000074c04849c809a10286d1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "39afef2d95636115ca07567d5ea853fa060b369ee5c8edcdb4b1d252c37be3aa"
+    sha256 cellar: :any,                 x86_64_linux:      "35344fc0c3fe40583240d993e39824b53a1b349830adf38478ed832511c5e8ce"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

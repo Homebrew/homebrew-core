@@ -1,21 +1,27 @@
 class Gf < Formula
   desc "App development framework of Golang"
   homepage "https://goframe.org"
-  url "https://github.com/gogf/gf/archive/refs/tags/v2.10.3.tar.gz"
-  sha256 "548e000382e013d853b8b3e360aa48e5bd23689a3a2eb3946d6f0b17e8339c5e"
+  url "https://github.com/gogf/gf/archive/refs/tags/v2.10.7.tar.gz"
+  sha256 "8be2a944762b0ed682a6dff94d73d54e7d618a7770accd4dbfa573caf3a9eee6"
   license "MIT"
   head "https://github.com/gogf/gf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0e0edcfe00304ec595cf09c87a682f17b342efb1f44665fdb12badd168b1048b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0e0edcfe00304ec595cf09c87a682f17b342efb1f44665fdb12badd168b1048b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0e0edcfe00304ec595cf09c87a682f17b342efb1f44665fdb12badd168b1048b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "65792664b36a7a413988eed11b20195f96df59e7419dc6a9382f1781fd2f9b64"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1acc10058b0bc46874f1446064e9d36c6c05d3764cb3ecb99fc072cee683913d"
-    sha256 cellar: :any,                 x86_64_linux:  "7250a6238833281939ed4270d2cd93fa7f4d5d7b37fa09f236fb59bd50d1cb68"
+    manifest_sha256 "f846da89bd0aac729622cd0f80cd76dcd40dee4d219ee6866ac04353666d5e92"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0103b50e0ae719b40ef17a1bede4957802ed01514d16f083f1411425c0b02b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a0103b50e0ae719b40ef17a1bede4957802ed01514d16f083f1411425c0b02b6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a0103b50e0ae719b40ef17a1bede4957802ed01514d16f083f1411425c0b02b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1837c074498aa2bad2790bc4a9d759dea705cff1e833947f02e26eb5ba860db5"
+    sha256 cellar: :any,                 x86_64_linux:      "9c429a5504ffcdca3ea8a8533ed8b4a3d3337f2aa5eff9000e45588e68062fb6"
   end
 
   depends_on "go" => [:build, :test]
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "cmd/gf"
+  end
 
   def install
     cd "cmd/gf" do

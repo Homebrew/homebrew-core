@@ -4,17 +4,16 @@ class Libusbmuxd < Formula
   url "https://github.com/libimobiledevice/libusbmuxd/releases/download/2.1.1/libusbmuxd-2.1.1.tar.bz2"
   sha256 "5546f1aba1c3d1812c2b47d976312d00547d1044b84b6a461323c621f396efce"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "be1c5b8ab89996815b0c7b39a613396665cc3946a15edcac5c0d39dc099c5aa7"
-    sha256 cellar: :any,                 arm64_sequoia: "f8255f91e52d9854b2aec30297e8038c2154ff3cb59f64b0cc8006cb301f143c"
-    sha256 cellar: :any,                 arm64_sonoma:  "b3dfe62a2e25c35da59e32db101d490974d93a1a6ed30755bb4380a7d947a63e"
-    sha256 cellar: :any,                 arm64_ventura: "da3ade8614bf17b6d7415bcaca5d567c78e72e0c170e2f0bb386a77169964a23"
-    sha256 cellar: :any,                 sonoma:        "f20787b876fc3b9c8412d92ac2adaeb3dc2526155d327b0118534bb06c208079"
-    sha256 cellar: :any,                 ventura:       "eff1c068df54d65b5fc16bfee3aa8f6a556574c4ccbb3d9c56ee91efd12c639a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7ec20326419ca71e8bb1d5b0fbc545f9b9028592a16f257e55ab6bc02772296b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4b2a58d873fa065eb1e3940d7f45f4f16781a90dd188f880368d50aac172a850"
+    manifest_sha256 "a0f1d7cc3a73c57f41c873acb05744184f6b11468641d0256191cc058c71ee9b"
+    sha256 cellar: :any, arm64_golden_gate: "2839eb617eca09b376f3ca95de69418a682f9a726fbc99d0b4186ce3449c6434"
+    sha256 cellar: :any, arm64_tahoe:       "cd4e39092e81fef19d844c344b4c27f1be39002e4fe9e37a981e1ccb362e3d08"
+    sha256 cellar: :any, arm64_sequoia:     "16b44e022f024205a1eb1421829f3f60ed845f6c2c64d6f02eaa2372585abb25"
+    sha256 cellar: :any, arm64_linux:       "4f8b3df9782cce8f8ca82a35ad43db8b0a033bafd0b72268b9edcf17d3891e77"
+    sha256 cellar: :any, x86_64_linux:      "abc7d2a5420a7bc40d934cfd30058f3187814b11c5eb8dd955bc3c730ed6a74a"
   end
 
   head do
@@ -28,6 +27,8 @@ class Libusbmuxd < Formula
   depends_on "pkgconf" => :build
   depends_on "libimobiledevice-glue"
   depends_on "libplist"
+
+  allow_network_access! :test
 
   def install
     configure = build.head? ? "./autogen.sh" : "./configure"

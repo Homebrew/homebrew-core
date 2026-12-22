@@ -12,6 +12,7 @@ class Apgdiff < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "20cd8fc74eab8951beb8bccdddb1a212925a400d9ac8891ccd2398ffcb834ffd"
     sha256 cellar: :any_skip_relocation, all: "0ec6832a82b7a0fa10bc3e009c8a85f07439dcc0f94fe9e8e05509c52abe3719"
   end
 

@@ -7,10 +7,13 @@ class GitMob < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "22e03243c8bd5879433650b950707f4a2cb769c9699236d956794b5c4d3c7887"
     sha256 cellar: :any_skip_relocation, all: "e1d543c5bd84b8924a1ca7a6a9e840998f2178e56f76272e4ff39c21ac6e31a6"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -1,21 +1,23 @@
 class Libcbor < Formula
   desc "CBOR protocol implementation for C and others"
   homepage "https://github.com/PJK/libcbor"
-  url "https://github.com/PJK/libcbor/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "a8c1516e741562cf95aa4479c64916c3d4d2623e24fdc35e414e2320e7300aae"
+  url "https://github.com/PJK/libcbor/archive/refs/tags/v0.15.2.tar.gz"
+  sha256 "e11834e757f856d28a4a576611cf6fc3c8cdbcc8be0398900bebe700dbf17008"
   license "MIT"
-  compatibility_version 2
+  compatibility_version 3
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "b0a83d57d590f7d6ecf8589e0796a0ff3c08d9f3fd0f82349d5cf92d1cf4cb73"
-    sha256 cellar: :any,                 arm64_sequoia: "90ad93678b0065b521b482896d8c4f07e8274c80ee0fdcd8bc7334506e578ec6"
-    sha256 cellar: :any,                 arm64_sonoma:  "a1f3c5e389d8e6804c813783c0326dace6295b025b54373b77e828f8660eaae9"
-    sha256 cellar: :any,                 sonoma:        "d96512eea5afa2988783b04385f0eeba4b625c9bbf160e4bb3efa06c72d1d5fc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3a8784ee0cb9a8dfac1a2b7444571f8a621537932eb9bcfe1b0d65df31109007"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c423643a3235f88959c0730450de47a6cd9d3a1005bcc00a6cb3f5ede22f45c4"
+    manifest_sha256 "9a65879c132dc567a2d644107aea33bfc583d0d45930c677fcc277da37c542af"
+    sha256 cellar: :any, arm64_golden_gate: "ccffa2724f2b8358634699a4ce6fc0b6d265fa6241ab71a4886775f985541121"
+    sha256 cellar: :any, arm64_tahoe:       "c4c4c07a5ec5f9d568f479d21b63675074f5d2b40a27d5a4142320588de35f1c"
+    sha256 cellar: :any, arm64_sequoia:     "629e2cc2ea52973c02e04f3ca64d322cb8de3c527822163605b3ae092ce79fae"
+    sha256 cellar: :any, arm64_linux:       "c57ae654d30dab3bfdd796f8a2b86251a1afbc57fdb1d03c5ed2d50b0db82ad5"
+    sha256 cellar: :any, x86_64_linux:      "17f85b60ec9b7f8510db73c60dc66910f5dc4f1223da9f931e584da85f721c43"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[

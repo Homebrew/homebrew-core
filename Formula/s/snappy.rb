@@ -1,21 +1,19 @@
 class Snappy < Formula
   desc "Compression/decompression library aiming for high speed"
   homepage "https://google.github.io/snappy/"
-  url "https://github.com/google/snappy/archive/refs/tags/1.2.2.tar.gz"
-  sha256 "90f74bc1fbf78a6c56b3c4a082a05103b3a56bb17bca1a27e052ea11723292dc"
+  url "https://github.com/google/snappy/archive/refs/tags/1.3.1.tar.gz"
+  sha256 "893f708a0bf4b5529d555ffcee390e940e932fcf90261f682604475a76cd0247"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/google/snappy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "e735754860a1b086bf31814117dff6eaee6a1d9f26e8de33ee9d75f1decc770b"
-    sha256 cellar: :any,                 arm64_sequoia: "326d8c9a73e0990a43fefe96d2e29355fcd6f42906710017bd1a3baf4401bb33"
-    sha256 cellar: :any,                 arm64_sonoma:  "28b0702ed678a35c6d03cb4d91f975e17b3b5af7480418f3c82f46365e55533d"
-    sha256 cellar: :any,                 arm64_ventura: "9e4594baee5654ab46bf4542d4e1867c6a6700cc11948ee7f496a7a681a1fd28"
-    sha256 cellar: :any,                 sonoma:        "47444cd920b4f3232d1d77f51ead8a18e0a77fb5b154bff7c024bf17d700d273"
-    sha256 cellar: :any,                 ventura:       "026d656d0beaf42781437e7fe70012b18eb73f16db024f7e46f35891e2e8a1b1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c2d7ecfa6475c2ad07a45025ad99940c75bf03c7b3772850d830a3dd571ff09c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "462767a5fd6f73305aa7fd232bc5119e96491ad17222092d8b532fe2616ca24e"
+    manifest_sha256 "cd6ccc9883d32cf0b41f04e7ae3bc43bb5aedab10512275a0cc32c22272a3b08"
+    sha256 cellar: :any, arm64_golden_gate: "7f20ac629eaf9a34a0e4d0e1fe60a933d42ececf3d956988fa8b24916e467c85"
+    sha256 cellar: :any, arm64_tahoe:       "11f6a15644bc2dece119e6d0cf912e702ed5355ec706409a57bb8d482ff022b0"
+    sha256 cellar: :any, arm64_sequoia:     "0b5ff66b47727b8af0cc62797ff3bd88632be5a6de6d03786a706114d8883488"
+    sha256 cellar: :any, arm64_linux:       "10c3b695f1253505788952dcd0fe7fdbb81d6b16e2ae5906ac8bf765aa9de69b"
+    sha256 cellar: :any, x86_64_linux:      "0c8c71cc1a07999d9ee6761178c594cae7d7e7519de4cb4f870b76a27210fdf3"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +22,8 @@ class Snappy < Formula
   # Fix issue where `snappy` setting -fno-rtti causes build issues on `folly`
   # `folly` issue ref: https://github.com/facebook/folly/issues/1583
   patch :DATA
+
+  deny_network_access!
 
   def install
     args = %w[
@@ -66,21 +66,21 @@ end
 
 __END__
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index cd71a47..ef040d1 100644
+index 1cab614..bd065a9 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -51,10 +51,6 @@ if(MSVC)
-   string(REGEX REPLACE "/EH[a-z]+" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+@@ -57,10 +57,6 @@ if(MSVC)
    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /EHs-c-")
    add_definitions(-D_HAS_EXCEPTIONS=0)
--
+
 -  # Disable RTTI.
 -  string(REGEX REPLACE "/GR" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 -  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /GR-")
- else(MSVC)
-   # Use -Wall for clang and gcc.
-   if(NOT CMAKE_CXX_FLAGS MATCHES "-Wall")
-@@ -81,10 +77,6 @@ else(MSVC)
+-
+   # Support static MSVC runtime when building static library.
+   option(SNAPPY_MSVC_STATIC_RUNTIME "Link to static MSVC runtime (/MT or /MTd)" OFF)
+   if(SNAPPY_MSVC_STATIC_RUNTIME)
+@@ -101,10 +97,6 @@ else(MSVC)
    # Disable C++ exceptions.
    string(REGEX REPLACE "-fexceptions" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-exceptions")

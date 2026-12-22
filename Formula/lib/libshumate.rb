@@ -1,8 +1,8 @@
 class Libshumate < Formula
   desc "Shumate is a GTK toolkit providing widgets for embedded maps"
   homepage "https://gitlab.gnome.org/GNOME/libshumate"
-  url "https://download.gnome.org/sources/libshumate/1.6/libshumate-1.6.3.tar.xz"
-  sha256 "fd15c91396dcd82fce3021648541aa891e71a6bddeffc03d38597580a7da8ca1"
+  url "https://download.gnome.org/sources/libshumate/1.7/libshumate-1.7.1.tar.xz"
+  sha256 "5316878f7d6a2124d8d53bdd3a34b3656f1c2337b2082aa59ed667969c0bd8f4"
   license "LGPL-2.1-or-later"
 
   # libshumate doesn't use GNOME's "even-numbered minor is stable" version
@@ -14,12 +14,12 @@ class Libshumate < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ad058c5cdbc65db7df6fb4c40e8e535b9a0d7c07fa626135b6293f6b9b1aacf2"
-    sha256 cellar: :any, arm64_sequoia: "d4a85eb10aa6ec31a2bbf141887ef42b2f7bf8a6381bc150c558f1ecd82c0d33"
-    sha256 cellar: :any, arm64_sonoma:  "1b25d7b884f34b13285e48d81a831b917e04883296a29c8208aec7e8242e783f"
-    sha256 cellar: :any, sonoma:        "ac2ff829afe54ce7db56a37a6a511ca16ee7e39db40cfaf010b504c9ed73cb0b"
-    sha256               arm64_linux:   "3bd1f4df8649ca2596720f6e189e9f01722c4392cafd7041df429e731890907a"
-    sha256               x86_64_linux:  "a8097c1a723cd865625c72677197e028fadde7b6a43fccd44a20d68618bf0f51"
+    manifest_sha256 "980f2090723ab1d7553a205593181809fc26b0acf6ebc6ef90e1b9c81c22682a"
+    sha256 cellar: :any, arm64_golden_gate: "185e41404190bd42e541f3f4b490fbb6f8416cd7358f7d80eb2a7eaf18b717e9"
+    sha256 cellar: :any, arm64_tahoe:       "733e9b53ea39a2614319d542133430e74e058dfad7c986739d0094ea41ef4ae9"
+    sha256 cellar: :any, arm64_sequoia:     "d028244dc93b6f950f2dabb687f0cc30d43f68b764285d0526b5e67a5f5220a3"
+    sha256 cellar: :any, arm64_linux:       "495bd905661a6ceb5bff1705c8333466db4cb69a7860b36418cfc9786ebe711a"
+    sha256 cellar: :any, x86_64_linux:      "bace4befb9977235ec86c7914c42356c69ab62f52267496f2705ee7f6a97c40f"
   end
 
   depends_on "gettext" => :build
@@ -45,6 +45,8 @@ class Libshumate < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dgtk_doc=false", *std_meson_args

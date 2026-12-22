@@ -11,11 +11,13 @@ class Toml11 < Formula
   end
 
   bottle do
+    manifest_sha256 "37c21a5c5041c0f4cebf3f3d9ee33a7741ed735e496d1df04156adb95c962dfd"
     sha256 cellar: :any_skip_relocation, all: "4b7ee42a48906e90cc3f54ef70b943bdc34edec94917f745f2e2dee74d75802e"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_CXX_STANDARD=11",
                                               *std_cmake_args

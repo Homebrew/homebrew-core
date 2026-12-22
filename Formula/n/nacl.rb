@@ -16,12 +16,14 @@ class Nacl < Formula
 
   bottle do
     rebuild 4
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c9e39e851dc41943d39fafb01f3040d14d11d4dba1cccdb9693bc0f2fed67297"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a885034a1e0e2c2a021508bee8ee850bb7b0db0bf6c185b3f884293d39b7796c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b62b27bd435d9a76504a88b02a457780e48e7948401cc27a5320d583fec1a3ef"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7992b33222396efd6755e4253b8b1ae70907e2196c2c204765957c1d6afdfc23"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "41db87747bf6e0eea1fa8d48c14a24f58879ab7b397cfe03df118f841108e2af"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7bf782f00a46dfd9e8afef68c75d977504de8a5410a4d044ebd54f428245deb5"
+    manifest_sha256 "1ce31ed8e374ab83f84dde9d55560fb58f4535f834f2f298f43372002239366a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3aa3f746329430fae857c3f765afe47e4cba61382a4f7a1af69098e5aec567d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9e39e851dc41943d39fafb01f3040d14d11d4dba1cccdb9693bc0f2fed67297"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a885034a1e0e2c2a021508bee8ee850bb7b0db0bf6c185b3f884293d39b7796c"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b62b27bd435d9a76504a88b02a457780e48e7948401cc27a5320d583fec1a3ef"
+    sha256 cellar: :any_skip_relocation, sonoma:            "7992b33222396efd6755e4253b8b1ae70907e2196c2c204765957c1d6afdfc23"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "41db87747bf6e0eea1fa8d48c14a24f58879ab7b397cfe03df118f841108e2af"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7bf782f00a46dfd9e8afef68c75d977504de8a5410a4d044ebd54f428245deb5"
   end
 
   depends_on "libcpucycles"
@@ -34,6 +36,8 @@ class Nacl < Formula
           "patches/0100-cpucycles-disable-build.patch"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     # Print the build to stdout rather than the default logfile.

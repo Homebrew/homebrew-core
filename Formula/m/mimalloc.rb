@@ -1,9 +1,10 @@
 class Mimalloc < Formula
   desc "Compact general purpose allocator"
   homepage "https://github.com/microsoft/mimalloc"
-  url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.5.1.tar.gz"
-  sha256 "2602daad9b64b213a8835dee6fadda96d2081c0171bfcd3fb2db39bdc669d6b3"
+  url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.2.tar.gz"
+  sha256 "17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,14 +12,17 @@ class Mimalloc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "04061b0c7ebb7bc76c7e95d55ad2a6981ff22920f7886145c6b79588a6bc61ab"
-    sha256 cellar: :any, arm64_sequoia: "bfd557dd21291ac97a557a2d7463c88b2e530683176a6afae51e4d518fd9fb8c"
-    sha256 cellar: :any, arm64_sonoma:  "9f69376d4aa1f14ee26670227a2b7c51c1d1665d3bb5b3f99dc4a8232c0afd29"
-    sha256 cellar: :any, arm64_linux:   "22005789b957987724f84502a38b200e8a7425142d48781d58679c8563feb201"
-    sha256 cellar: :any, x86_64_linux:  "2c4f507d7d80e544f93d25ee850a0bf027f368d68aeb111d34f2406106c10cf6"
+    manifest_sha256 "9312d8dc3272089e6871d320ee27c0cac7ecab3292b03e4d276c14ef1a917364"
+    sha256 cellar: :any, arm64_golden_gate: "c06417f33667b010903b28993791cf033c93c3e04990a7ff6bb4ed8d0c06e673"
+    sha256 cellar: :any, arm64_tahoe:       "43ee7f52cb820e10ebb5f343f7a9c1aeb303d69666aae2dc9fe7bc3af207e015"
+    sha256 cellar: :any, arm64_sequoia:     "74ca6e1191501bd34319769865bc67962ca393799f5d5f56037f216c72c310ee"
+    sha256 cellar: :any, arm64_linux:       "12dd664ea5e25f7c408036d54728c9029335dee7900b9847f8067f1e4a0e8f14"
+    sha256 cellar: :any, x86_64_linux:      "dd9df99a714cf5b980c5e9bb5c5c59a67eaa500ff7074783d653ec5573a903bc"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DMI_INSTALL_TOPLEVEL=ON", *std_cmake_args
@@ -30,6 +34,6 @@ class Mimalloc < Formula
   test do
     cp pkgshare/"test/main.c", testpath
     system ENV.cc, "main.c", "-L#{lib}", "-lmimalloc", "-o", "test"
-    assert_match(/pages\s+peak\s+total\s+current\s+block\s+total/, shell_output("./test 2>&1"))
+    assert_match(/blocks\s+peak\s+total\s+current\s+block\s+total/, shell_output("./test 2>&1"))
   end
 end

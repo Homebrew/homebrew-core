@@ -4,12 +4,12 @@ class Dmd < Formula
   license "BSL-1.0"
 
   stable do
-    url "https://github.com/dlang/dmd/archive/refs/tags/v2.113.0.tar.gz"
-    sha256 "2d1d39388c2afa72859d22aec1f005a969163b9463a5e0e6743ac187aedb4c8d"
+    url "https://github.com/dlang/dmd/archive/refs/tags/v2.114.0.tar.gz"
+    sha256 "54f1a8528dba28eebe7d2b69c19ebf76410a03432655a0713d2a1d7acb78fab0"
 
     resource "phobos" do
-      url "https://github.com/dlang/phobos/archive/refs/tags/v2.113.0.tar.gz"
-      sha256 "df0c7cf6b162debade3921b424546be94ae9e1e6c3940283587016454853353a"
+      url "https://github.com/dlang/phobos/archive/refs/tags/v2.114.0.tar.gz"
+      sha256 "c02e654d57059547d3ccc41b4e2bb8d0ba0fad4604c67632259983bcdfdffdaf"
 
       livecheck do
         formula :parent
@@ -23,8 +23,8 @@ class Dmd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, sonoma:       "faed91bc46031d13aa176b5b329126f11991fe1b2d3be14af5769959c78a9e99"
-    sha256                               x86_64_linux: "c6b0c28384360b83fa9be4cc523e433eb07abbd70e69da38083a41fc07784b2f"
+    manifest_sha256 "619a43e6a33d2fa6e34b0313672759e1c18d98d61df051bf0ca8d6fddb6b6966"
+    sha256 x86_64_linux: "d5c219e279810bea09eab40787f9d6fee321d965545eb2687c2ec2b3ac309c97"
   end
 
   head do
@@ -44,6 +44,8 @@ class Dmd < Formula
     deprecate! date: "2025-09-25", because: "is unsupported, https://docs.brew.sh/Support-Tiers#future-macos-support"
     disable! date: "2026-09-25", because: "is unsupported, https://docs.brew.sh/Support-Tiers#future-macos-support"
   end
+
+  deny_network_access!
 
   def install
     odie "phobos resource needs to be updated" if build.stable? && version != resource("phobos").version

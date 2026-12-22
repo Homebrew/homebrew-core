@@ -19,6 +19,7 @@ class Zshdb < Formula
   end
 
   bottle do
+    manifest_sha256 "5e594720c33516c178f55918e6880ad6a3b0175e83f2a4d59a5617df90d7d4bf"
     sha256 cellar: :any_skip_relocation, all: "642ce820ac874107e1e57211b1ddc3b34df5da556da39706cdd5fb8f3bee9c26"
   end
 

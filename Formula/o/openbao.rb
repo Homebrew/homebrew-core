@@ -2,8 +2,8 @@ class Openbao < Formula
   desc "Provides a software solution to manage, store, and distribute sensitive data"
   homepage "https://openbao.org/"
   url "https://github.com/openbao/openbao.git",
-      tag:      "v2.6.2",
-      revision: "dd9c19c37a878cf4a81b18efb8d6f0599c7da923"
+      tag:      "v2.7.4",
+      revision: "d4c90227aed1b223f313500d5aaccef7c39fdc3f"
   license "MPL-2.0"
   head "https://github.com/openbao/openbao.git", branch: "main"
 
@@ -13,34 +13,50 @@ class Openbao < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d0104caeb286c38a7a9f920f9c93e21ec542274fe35fb1618f921fcd52fde4b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7c83911684793c99ce8192304aa6f60ea9741a398bf9e9e51d5623b5ce556797"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f7ef2a38eed42d7a5cc6ec6bda937b8e0edc12dbb313a587d7da92f3b0a7018a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d3d56fe3db5327332c44833c7ad657bd26a79f5d1ea96e0bcae283e5261a33aa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bb438ff14b3e20ce2d3dfc66f810f76af0f437a762e8398749dbb24f0761c552"
-    sha256 cellar: :any,                 x86_64_linux:  "888e53f7fa454054b602a0872cbb8993d5398f71aa9b49b7b5cd8a6c997317ad"
+    manifest_sha256 "ff6952a8f785291ee7b888b3aa251b01607d9d6754f02ae49b3d53e5bf916eee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "991a4e02e704442095a7e8af96495b72fbf4d890cd4c665e9e6d302adc35eba0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dee4c0238f79969489bc2c7de8ae56eb4bceead95298f8acac9d4572ddbd2fc5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61dd829f7f39c9f1308c25f0c3c387e3cd3b75374b6db61dc6c739d25a2b2c7e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "209bb4d44a4031168d0599f23c1f7605ce62258c08dcaa3963378cb122fc7551"
+    sha256 cellar: :any,                 x86_64_linux:      "f508099a5c25edaf3c94ae312e76fbbbcb8c2986757ffc13add2b3a452b67899"
   end
 
   depends_on "go" => :build
-  depends_on "node@22" => :build # failed to build with node 23, https://github.com/openbao/openbao/issues/731
-  depends_on "pnpm" => :build
+  depends_on "node" => :build
+  depends_on "pnpm@10" => :build
 
   conflicts_with "bao", because: "both install `bao` binaries"
 
-  def install
-    # Build ui assets
+  # `test do` block runs a local server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
     cd "ui" do
-      ENV.prepend_path "PATH", formula_opt_libexec("node@22")/"bin" # for pnpm
       # Prevent pnpm from downloading another copy due to `packageManager` field
+      # TODO: pnpm 11+ needs pmOnFail rather than managePackageManagerVersions or `pnpm with current`
       (buildpath/"ui/pnpm-workspace.yaml").append_lines "managePackageManagerVersions: false"
       system "pnpm", "install", "--frozen-lockfile"
-      system "pnpm", "build"
+    end
+  end
+
+  def install
+    # Build ui assets
+    # FIXME: Poyfill to restore `util.isRegExp` for node 23+: https://github.com/openbao/openbao/issues/731
+    polyfill = <<~JS.chomp.gsub("\n", "; ")
+      import u from 'util'
+      u.isRegExp ??= v => Object.prototype.toString.call(v) === '[object RegExp]'
+    JS
+    ENV["NODE_OPTIONS"] = "--import \"data:text/javascript,#{polyfill}\""
+
+    cd "ui" do
+      system "pnpm", "--offline", "build"
     end
 
     ldflags = %W[
-      -X github.com/openbao/openbao/version.fullVersion=#{version}
-      -X github.com/openbao/openbao/version.GitCommit=#{Utils.git_head}
-      -X github.com/openbao/openbao/version.BuildDate=#{time.iso8601}
+      -X github.com/openbao/openbao/v2/internal/version.fullVersion=#{version}
+      -X github.com/openbao/openbao/v2/internal/version.GitCommit=#{Utils.git_head}
+      -X github.com/openbao/openbao/v2/internal/version.CommitDate=#{time.iso8601}
     ]
     tags = %w[testonly ui]
     system "go", "build", *std_go_args(ldflags:, tags:, output: bin/"bao")
@@ -55,17 +71,18 @@ class Openbao < Formula
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/bao version")
+
     addr = "127.0.0.1:#{free_port}"
     ENV["VAULT_DEV_LISTEN_ADDRESS"] = addr
     ENV["VAULT_ADDR"] = "http://#{addr}"
 
-    pid = spawn bin/"bao", "server", "-dev"
-    sleep 5
-    system bin/"bao", "status"
+    with_test_process(bin/"bao", "server", "-dev") do
+      sleep 5
+      system bin/"bao", "status"
 
-    # Check the ui was properly embedded
-    assert_match "User-agent", shell_output("curl #{addr}/robots.txt")
-  ensure
-    Process.kill("TERM", pid)
+      # Check the ui was properly embedded
+      assert_match "User-agent", shell_output("curl #{addr}/robots.txt")
+    end
   end
 end

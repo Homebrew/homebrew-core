@@ -4,6 +4,7 @@ class Fig2dev < Formula
   url "https://downloads.sourceforge.net/project/mcj/fig2dev-3.2.9a.tar.xz"
   sha256 "61e185393176852f03b901b3b05b19fbc5ad8258ff142f3da6e70b1b83513326"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -12,12 +13,14 @@ class Fig2dev < Formula
 
   bottle do
     rebuild 1
-    sha256 arm64_tahoe:   "24dd6f6aa035586bd4c43d727b1329b822da452a0f64005a9defa12f2fa0faed"
-    sha256 arm64_sequoia: "3d512815be04dc846c43c7545cc14789388a7840c79e8ad32a577c8c684d4e8e"
-    sha256 arm64_sonoma:  "d0d35f3dab34be63355f01fa4ab890e2717aefb06f9746743e1643bf3bcba6b2"
-    sha256 sonoma:        "f5c02dd6fc06b3a6a1c4ba2bf18092557333e0c71c44d07d096f5b55351a545a"
-    sha256 arm64_linux:   "283acf4bd2ad10d9129183b890593d493f10fbefc264ea7c1976ae3acd7a931e"
-    sha256 x86_64_linux:  "33f3779d09912197a0591a8e94c6c8906726982c38cf7f9adbe0ec3222ab8d66"
+    manifest_sha256 "27da1225f7cdb0b418c51328bca655ad8898f1a33a70449a7e411060cabce851"
+    sha256 arm64_golden_gate: "b3fcb7b562e1b2977c6b2d98b576f6392ca547e41c618a54ae3d39432e5c740e"
+    sha256 arm64_tahoe:       "24dd6f6aa035586bd4c43d727b1329b822da452a0f64005a9defa12f2fa0faed"
+    sha256 arm64_sequoia:     "3d512815be04dc846c43c7545cc14789388a7840c79e8ad32a577c8c684d4e8e"
+    sha256 arm64_sonoma:      "d0d35f3dab34be63355f01fa4ab890e2717aefb06f9746743e1643bf3bcba6b2"
+    sha256 sonoma:            "f5c02dd6fc06b3a6a1c4ba2bf18092557333e0c71c44d07d096f5b55351a545a"
+    sha256 arm64_linux:       "283acf4bd2ad10d9129183b890593d493f10fbefc264ea7c1976ae3acd7a931e"
+    sha256 x86_64_linux:      "33f3779d09912197a0591a8e94c6c8906726982c38cf7f9adbe0ec3222ab8d66"
   end
 
   depends_on "ghostscript"
@@ -27,6 +30,8 @@ class Fig2dev < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--enable-transfig",

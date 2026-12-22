@@ -6,22 +6,25 @@ class Livereload < Formula
   url "https://files.pythonhosted.org/packages/43/6e/f2748665839812a9bbe5c75d3f983edbf3ab05fa5cd2f7c2f36fffdf65bd/livereload-2.7.1.tar.gz"
   sha256 "3d9bf7c05673df06e32bea23b494b8d36ca6d10f7d5c3c8a6989608c09c986a9"
   license "BSD-3-Clause"
-  revision 3
+  revision 6
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ec6c9fd4d7ef5093292693ee0eef02af4fdd7b57266437d53bf72aa301bf6f71"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9c1e1ca7e1c9ba6c14572b8ec7d1eb251e57649de9812d52a2b9d828726b8aef"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fd0afb7bfc39900d5119ea183def872433a59e49d03f709b35fb7e9742ea2faa"
-    sha256 cellar: :any,                 arm64_linux:   "b01ff5c68d8b3d2eee54c5f62e564c63c0af62c542e81e9a7e6416ae31632c06"
-    sha256 cellar: :any,                 x86_64_linux:  "777f1b568dc8dcd30623e147700b8f2acec750ffe982476435f0c37103de39ea"
+    manifest_sha256 "c7a53a26520a167c2106c068e08669ea50b97410fd3e225233975fc3e90dfeb2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c43fed11713b63b6b1623afa3c37966887c350fd407a92a973de08915d1675fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6815a9ba63b9fb99bf14ad6a384136bd52f85bdc7db43e7ab26b4a4049d165aa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8aee6a8be384a7968701ef910c17dbcfef2013a3643c9bb5ede9995fb65eb3b0"
+    sha256 cellar: :any,                 arm64_linux:       "6dd710d30b2ad23471e2cd9d6cd2a43fe6fd564c96c4592a8b243683cd8e2ccc"
+    sha256 cellar: :any,                 x86_64_linux:      "01fd68c88747f1bd1a59285e7f566d66c6d6ca0eaa2fca01347166a0b952422b"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "tornado" do
-    url "https://files.pythonhosted.org/packages/10/d3/343e5bb989d6515b1646cf3d40135d73f3d5e45339bded401b56cdac24dd/tornado-6.5.8.tar.gz"
-    sha256 "9452e1b208a8bd771e2cb1f2ff564985b9b214bdebbe622793e1799e0a6bd23f"
+    url "https://files.pythonhosted.org/packages/64/2b/8ff2b41620cbba0eeb0862fed21dcaa5a2ad36c6dd9bb465f9ff7a147be2/tornado-6.6.1.tar.gz"
+    sha256 "28e6311402af59c8b02e3fa0f5e7d8eb465b25081381803b127d97e6a4395d5a"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources
@@ -33,15 +36,10 @@ class Livereload < Formula
     HTML
 
     port = free_port
-    pid = spawn bin/"livereload", testpath, "--port=#{port}"
-
-    begin
+    with_test_process(bin/"livereload", testpath, "--port=#{port}") do
       sleep 5
       output = shell_output("curl --retry 5 --retry-connrefused -s http://localhost:#{port}/index.html")
       assert_match "<h1>Hello, world!</h1>", output
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

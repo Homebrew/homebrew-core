@@ -1,21 +1,29 @@
 class Qqqa < Formula
   desc "Fast, stateless LLM for your shell: qq answers; qa runs commands"
   homepage "https://github.com/iagooar/qqqa"
-  url "https://github.com/iagooar/qqqa/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "1a47852ade8175570c3b0f6358a2850be4281ffa9511e14cc4240420e4d02a75"
+  url "https://github.com/iagooar/qqqa/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "b7360c786ed2dba34426d1dde44d669f17570fd5f2205392eaa8d2e789cf6a3c"
   license "MIT"
   head "https://github.com/iagooar/qqqa.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8312340e34624f23b3671566cb746d62693388516dbc63440e98eb462d92d942"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4078a12a421c9cc8275b7edacefb8b376692bbc1f6e190b2319aaae78e9cd596"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6391ece35a7f749e952e186c2f07dc1a3cfacabbdbb347ecaf838aee84394da6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e930ac79c9748feb95d46f0b9c6fd230c4b83827d971b0e290accc7640c36f49"
-    sha256 cellar: :any,                 arm64_linux:   "990d54cdf9e96d1397e0475830f3a205448ea6496acc495ad8cb44727805024b"
-    sha256 cellar: :any,                 x86_64_linux:  "1983e792d64fd1b766e56f0ee300743ed55dbd293f1279b8045cd4377fb189a7"
+    manifest_sha256 "92d6ae786553f56168e9f6343cc465d6bc98e7060490d6813ce77409e9aab556"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "301de9c3d5cd100268b535f98017100ddeccffbad22b48402249ac9b08d231e7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "465127bbe5e08e26b9ce1e561a6139e81b3f107299aca1a083923fbb245d1291"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "58adde921b57437b9092344b008902f22ab456a0cb778b43152c7c926abc65ab"
+    sha256 cellar: :any,                 arm64_linux:       "ee18c3d6a902fa8c665e294c285917cd142061bdd5345d8c573e0bdbfeeba725"
+    sha256 cellar: :any,                 x86_64_linux:      "990b175b655da9fe1d1b78fb02a9d4b159440bad9059abc44a5cbe0f71f7485b"
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    # `Cargo.lock` is ignored
+    system "cargo", "generate-lockfile"
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

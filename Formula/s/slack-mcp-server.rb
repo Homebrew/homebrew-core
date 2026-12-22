@@ -7,15 +7,23 @@ class SlackMcpServer < Formula
   head "https://github.com/korotovsky/slack-mcp-server.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "15e366083bce32ec803d35696e78194e86ae63dba5feb887c7f401bce88b50b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "15e366083bce32ec803d35696e78194e86ae63dba5feb887c7f401bce88b50b1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "15e366083bce32ec803d35696e78194e86ae63dba5feb887c7f401bce88b50b1"
-    sha256 cellar: :any_skip_relocation, sonoma:        "793d25b798febe652e174a21738a0ec3e0ee9efe289b0c6eaac415d3ba92ecd8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9f2faa5acbdb0475681164cc2e986b268ee66796c78a7f1c4fc472bcfc6c3257"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e4420b5c9bf2461ad14b153eab81b039f407d1ec97a98db8916aaf3c81233c52"
+    manifest_sha256 "d5b0cd517b899cda0d23915dea2e23c26e42998e171a3f6d16910a7673d82dcb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "20a9fe26d6af273089c36170825eb0efe5799e1e5c1f001b4110b792a2836a4a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "15e366083bce32ec803d35696e78194e86ae63dba5feb887c7f401bce88b50b1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15e366083bce32ec803d35696e78194e86ae63dba5feb887c7f401bce88b50b1"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "15e366083bce32ec803d35696e78194e86ae63dba5feb887c7f401bce88b50b1"
+    sha256 cellar: :any_skip_relocation, sonoma:            "793d25b798febe652e174a21738a0ec3e0ee9efe289b0c6eaac415d3ba92ecd8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9f2faa5acbdb0475681164cc2e986b268ee66796c78a7f1c4fc472bcfc6c3257"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e4420b5c9bf2461ad14b153eab81b039f407d1ec97a98db8916aaf3c81233c52"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/slack-mcp-server"

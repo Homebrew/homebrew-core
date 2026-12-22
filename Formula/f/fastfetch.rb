@@ -1,8 +1,8 @@
 class Fastfetch < Formula
   desc "Like neofetch, but much faster because written mostly in C"
   homepage "https://github.com/fastfetch-cli/fastfetch"
-  url "https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/2.68.1.tar.gz"
-  sha256 "c268cfcd230cc7ed5447fb34ed21bf4977315c7104356a39388b6ba784ad11b0"
+  url "https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/2.73.1.tar.gz"
+  sha256 "56c00419319b5d5ea33c927da7977c08fcbf52e4a330d83cbd146d653482d71e"
   license "MIT"
   head "https://github.com/fastfetch-cli/fastfetch.git", branch: "dev"
 
@@ -12,11 +12,12 @@ class Fastfetch < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "99fd46c476db8f075fcca7a4fa69cd006d6451a1fa9b02eba4ffb344554b3afd"
-    sha256 arm64_sequoia: "a39aa723e08ddf320fb635bb727d29c9499e5c13f2db90ed46622bdcfc44726d"
-    sha256 arm64_sonoma:  "205920720fae86214e22fafc55304dd0d70522e6d13dd091174710d7ffb4304d"
-    sha256 arm64_linux:   "cf6fce382f93cf60750904ae33f57116787a5ba9e4ad89ef16107858ecd247a7"
-    sha256 x86_64_linux:  "c6890cba58c7c5992fe222789982e30282ae399a842dcbf9d1a3130bd4f05ed1"
+    manifest_sha256 "a96170ae1f0d6c6493d2b65091c3312c0e353ec7276216baef4a016981707642"
+    sha256 arm64_golden_gate: "2ec04837879ec34bf331529e1792851b799d16c92b3696d19ed4fe3f83b1da19"
+    sha256 arm64_tahoe:       "419057cf93c9c2d639bc1ceabd4dc74c716ace5b655f0a47d6553d1723e84080"
+    sha256 arm64_sequoia:     "0baa6347ff9b1ef7fd33b037cfb8c0ba969ee0fb9ff694b3b61dda32e18c6a32"
+    sha256 arm64_linux:       "93ade2dea97253869a8155ccadd679e6f26bc3ed82d4afc7ee96bf8b59c0fe22"
+    sha256 x86_64_linux:      "daf5c061d664314fd06d08d1f2c3b1c31e003e8fdb687c74aad6912f7cbe2864"
   end
 
   depends_on "chafa" => :build
@@ -25,7 +26,7 @@ class Fastfetch < Formula
   depends_on "imagemagick" => :build
   depends_on "lua" => :build
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "vulkan-loader" => :build
   depends_on "yyjson"
 
@@ -44,6 +45,7 @@ class Fastfetch < Formula
     depends_on "libxcb" => :build
     depends_on "libxrandr" => :build
     depends_on "mesa" => :build
+    depends_on "opencl-headers" => :build
     depends_on "opencl-icd-loader" => :build
     depends_on "pulseaudio" => :build
     depends_on "rpm" => :build
@@ -55,6 +57,8 @@ class Fastfetch < Formula
     build 1700
     cause "Requires C23 auto type inference"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

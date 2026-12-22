@@ -1,23 +1,29 @@
 class Naabu < Formula
   desc "Fast port scanner"
   homepage "https://docs.projectdiscovery.io/tools/naabu/overview"
-  url "https://github.com/projectdiscovery/naabu/archive/refs/tags/v2.6.1.tar.gz"
-  sha256 "2bf03345fd3d640624a07c6e255470a342d1e6a7c071d748c57eeb0d40955a8c"
+  url "https://github.com/projectdiscovery/naabu/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "8cb095524a70f4d53ec9446aa240725e203b5a295f378952a4ab52a86adf5a4f"
   license "MIT"
   head "https://github.com/projectdiscovery/naabu.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cbf766fce35ac41662dc411ee2496a9a42721b976aa77b22cd445a76a634802a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "91fbf8c55a0baddeab213d308a593a020b534aa58164671a6a0894ce7cba4051"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "37a395e052309d1df92dbee21f836469efff85e4f98f1bde3e391d082e6f7d36"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5a5ea0285fe0d48a52039f76d01270152ce2a5b7cf2d0d6ab1ce91c3759a5f27"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f102f91947ac3574de90d599c390e9646bd25d8b078f4aaa10fff02d7c28844f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "bd7889b5172442a61c75c07d8e21f53cb63132ef70424fd5280cfae2671213ef"
+    manifest_sha256 "72c5c24e37642e74c1b7a9e6b00b9bcbbf50a533964ffe256b29e1cf21a0382c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "531915f166350f04cb16ee16350a1954556c05c25d6ef1e7e764a647a4ba59bf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e72af13df4ab310f80c7ba20bcf84236dd3c5d10c3b8823a644b23d66e1846b8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39401cb43789d8b20eb3285c54eec4230a84cda90909586dbd28039e816672b6"
+    sha256 cellar: :any,                 arm64_linux:       "8fe349a0a499967465e49e043f54ec074e130113f0a6c232977a279321b44195"
+    sha256 cellar: :any,                 x86_64_linux:      "3b2b09eeecc945d2cb9ba95548897a0aaf9667ec86e043fe2d4257387cbf2e7a"
   end
 
   depends_on "go" => :build
 
   uses_from_macos "libpcap"
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?

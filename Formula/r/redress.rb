@@ -1,8 +1,8 @@
 class Redress < Formula
   desc "Tool for analyzing stripped Go binaries compiled with the Go compiler"
   homepage "https://github.com/goretk/redress"
-  url "https://github.com/goretk/redress/archive/refs/tags/v1.2.83.tar.gz"
-  sha256 "e5bbc8730a1735ac241fda67eedf4fb070cc0192dc196e1ff0955e33f3b79f18"
+  url "https://github.com/goretk/redress/archive/refs/tags/v1.2.109.tar.gz"
+  sha256 "1a9b06aa6421687c449e381c48176197a636493e41c63a60887d8f2ec1dcd124"
   license "AGPL-3.0-only"
   head "https://github.com/goretk/redress.git", branch: "develop"
 
@@ -12,14 +12,21 @@ class Redress < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5845c7d101f3178a9e465b5a0ed92a9bc27e43b87e3f08a47a52963586b032e2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d5ac74c4c65fb31ad1b1c0e1ab1fa52a242944de817b46aa936131f035eed064"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "06f1562113fbe19fc7a9bbb2decf045ddfe877889a7886db3545641c07bafdba"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "77074db015b19a3045199422c2a9bad0caf9e855a0f36c9e926ce7a4d0da3115"
-    sha256 cellar: :any,                 x86_64_linux:  "d0efa0e23ae8f9e64eaf3ec734ed4453e368323ac8d717dbc08a1764f507a027"
+    manifest_sha256 "bafc01235c6f10b4b5967f362f84dfa0ed41b9194af8222921abcfe0240975d3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b87409f5b7f820fe73b156b1f2d0630ffa32952f2dff85c7101e3e753a16d5b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e686e2c2e2293a702fe9f704c7943992fef3c59fea200745ef683a194e022806"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b35bf7491b7e312dd09b41215a444e6672d157018035e2637880cdc0a2eafe80"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "354f42b23637d65f2e7b5e4a86df442f97eadfa5555cc989d012530a58aa239a"
+    sha256 cellar: :any,                 x86_64_linux:      "a1b245eb7f4820499c73a64390c6ca882b03e4fa022333121d6a112c6e037856"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # https://github.com/goretk/redress/blob/develop/Makefile#L11-L14

@@ -1,26 +1,30 @@
 class Zlint < Formula
   desc "X.509 Certificate Linter focused on Web PKI standards and requirements"
   homepage "https://zmap.io/"
-  url "https://github.com/zmap/zlint/archive/refs/tags/v3.7.1.tar.gz"
-  sha256 "90b501bafd7533fc0831643ddd6d595751f8d0a1403d0bf0201a2a18da712eb8"
+  url "https://github.com/zmap/zlint/archive/refs/tags/v3.7.4.tar.gz"
+  sha256 "5dede61fd8ee0b4a0387528587769f7353f8fd46d45a235af76719e403fcd0a9"
   license "Apache-2.0"
   head "https://github.com/zmap/zlint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5dc0f61552d33bac3b5181bdb7d43a04e603bbc84e895fd474a513f730332ffa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5dc0f61552d33bac3b5181bdb7d43a04e603bbc84e895fd474a513f730332ffa"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5dc0f61552d33bac3b5181bdb7d43a04e603bbc84e895fd474a513f730332ffa"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ccaaef0a3d695c7c99f6359fb97ec6bafa91e728463ba086a864088d34ae67ff"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "26bc9975cd6c4fcc5368fd69138aef01a885265a42c4770ed6328c1eb2cea779"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c5a16d321aafcd9ae1aa26ba851c4caf7c74132aa271242e6e3c49ce56f7f322"
+    manifest_sha256 "97f4742142b4e6872b8b1971dbfd0f0053720293a6b4166bab36ad8e6b2c8958"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ee3c648609f90d9a0afeb9530be6f657645b93a89885c3c8c0c60fa9b3c67866"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee3c648609f90d9a0afeb9530be6f657645b93a89885c3c8c0c60fa9b3c67866"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee3c648609f90d9a0afeb9530be6f657645b93a89885c3c8c0c60fa9b3c67866"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "639ad6f5f7dfaa0ffc249d306de6bda8ac2753268559784cc081103db509510d"
+    sha256 cellar: :any,                 x86_64_linux:      "e42b5f5843532164d0db4332006ef958aeec75cb5e69888f78a7bd3e2ac60358"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "v3"
+  end
+
   def install
-    cd "v3" do
-      system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/zlint"
-    end
+    system "go", "build", "-C", "v3", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/zlint"
   end
 
   test do

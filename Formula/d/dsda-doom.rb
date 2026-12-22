@@ -1,10 +1,9 @@
 class DsdaDoom < Formula
   desc "Fork of prboom+ with a focus on speedrunning"
   homepage "https://github.com/kraflab/dsda-doom"
-  url "https://github.com/kraflab/dsda-doom/archive/refs/tags/v0.29.4.tar.gz"
-  sha256 "f866db79381862080718668f582b0f358811a016db17680e507abb9250afbea5"
+  url "https://github.com/kraflab/dsda-doom/archive/refs/tags/v0.30.2.tar.gz"
+  sha256 "702fa19d03bc386f02b0126f7042888c320baa6a293ce2b5793877efc34c8076"
   license "GPL-2.0-only"
-  revision 1
   head "https://github.com/kraflab/dsda-doom.git", branch: "master"
 
   livecheck do
@@ -13,13 +12,12 @@ class DsdaDoom < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 arm64_tahoe:   "15c0a32900bbf971c5b7758a03cc4b61a2f0db53c5ff254e631e0b2cfe9f8f06"
-    sha256 arm64_sequoia: "689d26af598ac1a327a18d6883252e5534815db0ecca891284b4937ec4b374b2"
-    sha256 arm64_sonoma:  "0a324c2ff0906654bac84e2f9da9ee7a546f9d877ff42ba161cfd3ab5153a515"
-    sha256 sonoma:        "1652649499a950c253f5c67c07025947a5e38bb775113ce1788c91a4dca0087e"
-    sha256 arm64_linux:   "f23bd0d5da42072a33111733dc060f3c840e5702912099ceb3190d8743577407"
-    sha256 x86_64_linux:  "8f4ea27fb97d991806bf690ff9cc756979824672dd7b3f3184bedf28a4663923"
+    manifest_sha256 "4bfba54299ad535c1d17783ca668be088ea23e282c315100dd0225687e27fd5d"
+    sha256 arm64_golden_gate: "b8b562f8c053ec88e9a1c84d366239b8d879c41c32c44466a07d8155f1c4c4de"
+    sha256 arm64_tahoe:       "ca6b0b76e95ce634d6f0f758650271bb5afab5e6d8a24b241474bb830aadfefd"
+    sha256 arm64_sequoia:     "84a71df699809e4b7d011ae6c0434154ccca51484322a02f417add2e44cc5241"
+    sha256 arm64_linux:       "bda0c1360714e0e98d89308befca53e366efd4359705e599b56a9f4747bc5e40"
+    sha256 x86_64_linux:      "65f20c02493399c59af987b770ad88685f193ce7f7952eebde202dca6762e1a8"
   end
 
   depends_on "cmake" => :build
@@ -45,6 +43,8 @@ class DsdaDoom < Formula
   def doomwaddir(root)
     root/"share/games/doom"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", "prboom2", "-B", "build",

@@ -9,13 +9,16 @@ class FortranLanguageServer < Formula
   head "https://github.com/hansec/fortran-language-server.git", branch: "master"
 
   bottle do
-    rebuild 6
-    sha256 cellar: :any_skip_relocation, all: "85706cff2dc6e9aa31a471a87a2b387f41d4d0abc306b7c5546a50979f1c5dd7"
+    rebuild 7
+    manifest_sha256 "d9856600e47c1fe04ccf9ff4052df114ea9569c9895a3a403fc82504970d3bf8"
+    sha256 cellar: :any_skip_relocation, all: "1b328874faa138df2de1e76ad733fa0917ca34c80b619dc13e219da3748d3c99"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   conflicts_with "fortls", because: "both install `fortls` binaries"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

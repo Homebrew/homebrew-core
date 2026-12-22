@@ -1,26 +1,33 @@
 class Near < Formula
   desc "Human-friendly console utility for interacting with NEAR Protocol"
   homepage "https://near.cli.rs"
-  url "https://github.com/near/near-cli-rs/archive/refs/tags/v0.30.1.tar.gz"
-  sha256 "57e1249856b70b3cf6562becc618602d3c1a1f3aca98e7d909f33dfdb85e5439"
+  url "https://github.com/near/near-cli-rs/archive/refs/tags/v0.32.0.tar.gz"
+  sha256 "3db5562599e8df3df4f8de8e007391bdb7b2327501213846efc8a9a53afcf4c3"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "332a038e6b64dc6dc0ccbd7c7b66963efa438586d6992bb89c490c71ec887cbd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ab6f16759a48ccc1fdd7d64cf24ddfa4d3141dfe8d4ceaa330ef61e0380526e9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fa781dd0b819eb09697223139d428292efb99689e01b57cf23fc2a00aaf29c3f"
-    sha256 cellar: :any,                 arm64_linux:   "fb8d9ea745c1e2785dc4fdb59a3f171c2fc97cf24b4c6e1574c04143d714d86a"
-    sha256 cellar: :any,                 x86_64_linux:  "333aaab37b92dbd710cdef9ce7f8a86a3d50841d1b2f32710f3b29042ba92224"
+    manifest_sha256 "a536207392ccd4387004665c6f113e729bb8bc39139b4526a02b52ebb356e677"
+    sha256 cellar: :any, arm64_golden_gate: "2582790dbcceccda3525bc57d207f29858f2bf9fe2f45ab7dceaa8cb32f0645c"
+    sha256 cellar: :any, arm64_tahoe:       "7c3446af32288547a1c4bb0e70910b9a70e6db2e0a6f67a7ca3d0ea33280d23e"
+    sha256 cellar: :any, arm64_sequoia:     "d5a9ef4cdf6a5abfcb0a4a1a1e9f899833035a8d302a317e5f5d451c96170c59"
+    sha256 cellar: :any, arm64_linux:       "3a06dd0ff0ffb6bdfa62d53a9c523fde181791610a5c147742e336aa153b3671"
+    sha256 cellar: :any, x86_64_linux:      "820e4354fdfbf0e8aa58b6200374c0282ea6c2a4b278b72b4622b81e2ef23c22"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "systemd"
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

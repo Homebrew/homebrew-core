@@ -1,24 +1,31 @@
 class Gat < Formula
   desc "Cat alternative written in Go"
   homepage "https://github.com/koki-develop/gat"
-  url "https://github.com/koki-develop/gat/archive/refs/tags/v0.30.2.tar.gz"
-  sha256 "47e4c84f898fe0022f0add0fcd1649a1b77c0b6c452b4e022645523fb1955f57"
+  url "https://github.com/koki-develop/gat/archive/refs/tags/v0.32.0.tar.gz"
+  sha256 "be95ce5d07d23b036b48a600467aa4d1f67894bcbde414fb720daae749609f46"
   license "MIT"
   head "https://github.com/koki-develop/gat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "75abc4d9b60e3d3955b9e3d24b481cd2a33d342f85ca9b9f8e5239ed912a4be6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "75abc4d9b60e3d3955b9e3d24b481cd2a33d342f85ca9b9f8e5239ed912a4be6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "75abc4d9b60e3d3955b9e3d24b481cd2a33d342f85ca9b9f8e5239ed912a4be6"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2362abb3f9b54e1f3a05688ce749b8097da19919bddceaf458d8c83d23008ec2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "400f6bb4eaf14a4427376ec9952f7555cc96eba27dac33262b16cf02c222172b"
-    sha256 cellar: :any,                 x86_64_linux:  "b89182c4997bcd94b54271d03268722d6a5ae05954a63ec2a92968d6802c1b44"
+    manifest_sha256 "4742af7b4bf50f1f90cace0bce280883298102df6124555cab865aa4f961e541"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "35cee61de2f8f587cc0971726089bb91b1c8f55b687e9bc7c4312ee5257b6467"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "35cee61de2f8f587cc0971726089bb91b1c8f55b687e9bc7c4312ee5257b6467"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35cee61de2f8f587cc0971726089bb91b1c8f55b687e9bc7c4312ee5257b6467"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6c8dc787871731f6f0e91fe4c6e052f624aeea0617e21ab196c8492833872ad"
+    sha256 cellar: :any,                 x86_64_linux:      "948eb5c56b7412fc909c8572dcd2afd037f2afae33b7133b52e4335e342a437f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "go", "build", *std_go_args(ldflags: "-X github.com/koki-develop/gat/cmd.version=v#{version}")
+    generate_completions_from_executable(bin/"gat", shell_parameter_format: :cobra)
   end
 
   test do

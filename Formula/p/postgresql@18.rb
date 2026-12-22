@@ -1,8 +1,8 @@
 class PostgresqlAT18 < Formula
   desc "Object-relational database system"
   homepage "https://www.postgresql.org/"
-  url "https://ftp.postgresql.org/pub/source/v18.6/postgresql-18.6.tar.bz2"
-  sha256 "555610c24d53e4316da5b7d3fc25c279d96856d5e0e23ee308c328c5fa881d9f"
+  url "https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2"
+  sha256 "441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd"
   license "PostgreSQL"
 
   livecheck do
@@ -11,12 +11,12 @@ class PostgresqlAT18 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "01bed50e337f559e3818e6ece88a6f3f7a0e550eb833e62df56ad7d8cdca71f6"
-    sha256 arm64_sequoia: "e4198d57ab3743928847184a294339921a450a39a14c32d09b32fe2b494a8304"
-    sha256 arm64_sonoma:  "7305bae0536d2eb69c73e8539272511e19afde052700fd55baaa7365ee1e1648"
-    sha256 sonoma:        "3d6375c9f23f3904465f26e99eed103f13568abf6aa42b5f4fc703b5b183c99e"
-    sha256 arm64_linux:   "09f349c59243be46d36d3f41a2dcf37d7679eb94a10d90b867efa0d0c5ad10af"
-    sha256 x86_64_linux:  "9bc83832f2724c1318364921e24bdd00487b2b850b8c573def2f33ba2109bc53"
+    manifest_sha256 "f5d2d9a655ba1e0550f6e78642b2e1f7e841849adbe48469d336495ed6360ae8"
+    sha256 arm64_golden_gate: "50d1ee512ef7b30ff5faa6f4fd4d76bca286f34bfbab23b0b8a929651e2fff4f"
+    sha256 arm64_tahoe:       "72bb84ae1958f25cfdec65e4add6688429b910bb6553aed7449403bf1b5aca87"
+    sha256 arm64_sequoia:     "676ca37df51e026d0f20ae2f9670c6f3d8065360df0581f7b412385afda276ed"
+    sha256 arm64_linux:       "40652304e464e0cf2969c46658f55a63f2e5db1e82ca6460c52a2a0efdc4544c"
+    sha256 x86_64_linux:      "ce282ca33797ccd7fac6bbb453edb39acacd18dc7a817cc4ad21830feb94f3b7"
   end
 
   keg_only :versioned_formula
@@ -29,12 +29,12 @@ class PostgresqlAT18 < Formula
   depends_on "docbook-xsl" => :build
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   # GSSAPI provided by Kerberos.framework crashes when forked.
   # See https://github.com/Homebrew/homebrew-core/issues/47494.
   depends_on "krb5"
   depends_on "lz4"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "readline"
   depends_on "zstd"
 
@@ -56,6 +56,10 @@ class PostgresqlAT18 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def openssl = dep("openssl").name
+
   def install
     # Modify Makefile to link macOS binaries using Cellar path. Otherwise, binaries are linked
     # using #{HOMEBREW_PREFIX}/lib path set during ./configure, which will cause audit failures
@@ -65,14 +69,16 @@ class PostgresqlAT18 < Formula
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
     ENV.runtime_cpu_detection
     ENV.delete "PKG_CONFIG_LIBDIR"
-    ENV.prepend "LDFLAGS", "-L#{formula_opt_lib("openssl@3")} -L#{formula_opt_lib("readline")}"
-    ENV.prepend "CPPFLAGS", "-I#{formula_opt_include("openssl@3")} -I#{formula_opt_include("readline")}"
+
+    flag_libs = [openssl, "readline"]
 
     # Fix 'libintl.h' file not found for extensions
     # Update config to fix `error: could not find function 'gss_store_cred_into' required for GSSAPI`
-    if OS.mac?
-      ENV.prepend "LDFLAGS", "-L#{formula_opt_lib("gettext")} -L#{formula_opt_lib("krb5")}"
-      ENV.prepend "CPPFLAGS", "-I#{formula_opt_include("gettext")} -I#{formula_opt_include("krb5")}"
+    flag_libs += ["gettext", "krb5"] if OS.mac?
+
+    flag_libs.each do |l|
+      ENV.prepend "LDFLAGS", "-L#{formula_opt_lib(l)}"
+      ENV.prepend "CPPFLAGS", "-I#{formula_opt_include(l)}"
     end
 
     args = %W[
@@ -144,13 +150,18 @@ class PostgresqlAT18 < Formula
 
       When uninstalling, some dead symlinks are left behind so you may want to run:
         brew cleanup --prune-prefix
+
+      If the service fails to start with a "postmaster.pid" lock file error after
+      an unclean shutdown, and no postgres is running, remove the stale file:
+        rm #{postgresql_datadir}/postmaster.pid
     EOS
   end
 
   service do
     run [opt_bin/"postgres", "-D", f.postgresql_datadir]
     environment_variables LC_ALL: "en_US.UTF-8"
-    keep_alive true
+    # Not `true`: a stale `postmaster.pid` makes `postgres` exit 1, which would restart forever
+    keep_alive crashed: true
     log_path f.postgresql_log_path
     error_log_path f.postgresql_log_path
     stop_timeout 120

@@ -1,8 +1,8 @@
 class Feluda < Formula
   desc "Detect license usage restrictions in your project"
   homepage "https://github.com/anistark/feluda"
-  url "https://github.com/anistark/feluda/archive/refs/tags/v1.16.0.tar.gz"
-  sha256 "3a5bb932b07a7f9e8433fb61ee5e8a7cea8648e35d5d58001a77261f6b42e917"
+  url "https://github.com/anistark/feluda/archive/refs/tags/v1.18.0.tar.gz"
+  sha256 "c66576852092def1c1fa8161a3fab53a59c6e1ae8242958e6e208bed132c493d"
   license "MIT"
   head "https://github.com/anistark/feluda.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Feluda < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "24b45110ba49ce61728bd9a6cdcbac2891debd3b7ddc176c2f4f93ac4e2a114a"
-    sha256 cellar: :any, arm64_sequoia: "f5a31c5fe52eac0075ed53e994752838dba8d9b2b699880604894e8fd76bdd2c"
-    sha256 cellar: :any, arm64_sonoma:  "bf5dbe9b74fc166acf2f639f02b7a2f2ab34a472e7b25a4c6616f4f0ed8ae603"
-    sha256 cellar: :any, sonoma:        "bf4b63689a3f5725ee2f1dec4f28cc95a109e7a182aa56fb15a1d96e60d41620"
-    sha256 cellar: :any, arm64_linux:   "474e4dce4532d40a7f59c802e2be03d5d48dfbe303d176c7d625694e771ce1f3"
-    sha256 cellar: :any, x86_64_linux:  "216d7d3ceb826964ef28cb3ecea8d58be9eb043cf8558680b3744397fb796b22"
+    manifest_sha256 "5409b6344c211811819e6c9606fc571f8e0da35cbd27c41e536af6f9202d7f3d"
+    sha256 cellar: :any, arm64_golden_gate: "dbe15da30f855a8551317ee53a07674b706ae3f2fb3897c378798d453b66c05c"
+    sha256 cellar: :any, arm64_tahoe:       "d1905151681b909e3d60d720e93fced95036ed852aae4b91b50e7b73b5052048"
+    sha256 cellar: :any, arm64_sequoia:     "0a90d3b7fa0842ad9635cc709f2d2fe0504b578ca4e35b5f50b04b2eaa967b51"
+    sha256 cellar: :any, arm64_linux:       "6e1e2ec5a3f299a49cbf046c3323a766198e30803a81c1656899b5a941e3198e"
+    sha256 cellar: :any, x86_64_linux:      "c9e2ae4cd44845bbada15f67625e0b2c43b2da318ff2405a6e3c18462bea604a"
   end
 
   depends_on "pkgconf" => :build
@@ -31,8 +31,14 @@ class Feluda < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     system "cargo", "install", *std_cargo_args
   end
 

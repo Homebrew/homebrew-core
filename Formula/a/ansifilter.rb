@@ -1,8 +1,8 @@
 class Ansifilter < Formula
   desc "Strip or convert ANSI codes into HTML, (La)Tex, RTF, or BBCode"
   homepage "http://andre-simon.de/doku/ansifilter/en/ansifilter.php"
-  url "https://gitlab.com/saalen/ansifilter/-/archive/2.23/ansifilter-2.23.tar.bz2"
-  sha256 "ff9efcfe8623593a54cd7bec2499711ec2a49a425ab50c61f2148c6d7450d525"
+  url "https://gitlab.com/saalen/ansifilter/-/archive/2.25/ansifilter-2.25.tar.bz2"
+  sha256 "0983063e7897014105c6e6f9b86bfd465578facf9f8ddb63909d55bdb5285604"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,13 +11,15 @@ class Ansifilter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "df4619471e2f831a7964c67ed54c85640697d9d482347c7619fb235a265dd674"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5530b0be66b1bcf431848fa05c96c0a1ca46a9e57053c4a5ef525e0fa1450b7e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "23c823ac7ac45f9235d468a4e4c91017f8f49705f08249f969bfbfff04dbe684"
-    sha256 cellar: :any_skip_relocation, sonoma:        "db931624878ee3e4acd1efccedb770035c90bfdf209d9cb8654f0abeb0aadf98"
-    sha256 cellar: :any,                 arm64_linux:   "01f4a5303e79fa2756a3a3f5945cf25db9b12b9a245c434dac8ff92cd32bb44d"
-    sha256 cellar: :any,                 x86_64_linux:  "393a1cdaf31a9a74d34e9e8b92dd3de3066d90b0b84afb2a0c297195b737039e"
+    manifest_sha256 "5ebbf69c2308a72f48a2efc7fe1b55b1f9dd49efd60df04dc3ed7f05d4035528"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "153912bc8747409a5d97bdb52cd5b264a7017d3542539d3780ea6321115f131d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1610c184dd194b87efc2e0573c1eb46e20ffff2702c4bfed58b19135514b3edc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1255bc3b7d32805fbcaea7c95a346459231263d841a4827d993c50a71b46e1ba"
+    sha256 cellar: :any,                 arm64_linux:       "62253b12960a8c99aa5e732295efd97d4aa042a9381e6f1a3d6cac5f50b3eb90"
+    sha256 cellar: :any,                 x86_64_linux:      "97ab207d7ad57fa8ea647579cdfec3b14947eca4a9901a02e279fbbbdb0cf3a5"
   end
+
+  deny_network_access!
 
   def install
     system "make", "PREFIX=#{prefix}"

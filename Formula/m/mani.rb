@@ -1,21 +1,27 @@
 class Mani < Formula
   desc "CLI tool to help you manage repositories"
   homepage "https://manicli.com"
-  url "https://github.com/alajmo/mani/archive/refs/tags/v0.32.1.tar.gz"
-  sha256 "7b061b6606aeb3b024d14009d9028c30b0b56d8d8d4078b39c8d87db696bde1b"
+  url "https://github.com/alajmo/mani/archive/refs/tags/v0.36.0.tar.gz"
+  sha256 "932914d80945976fe6e33f00391ecd0da95ecc4618feb44a1c5166d68e107fe9"
   license "MIT"
   head "https://github.com/alajmo/mani.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e336167638d0959a709f181cc49df2291513cb39c3695eae0fafec647ec796ba"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e336167638d0959a709f181cc49df2291513cb39c3695eae0fafec647ec796ba"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e336167638d0959a709f181cc49df2291513cb39c3695eae0fafec647ec796ba"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2d0acfa8235e756111d56b4458d8c6e3464679c86bc1f404cc819b18bf11f6c3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1666c0236bda8ecbe6488698b97c7208b02bfc50223f6c24fbfde5b270c7c7bc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "03277410ed2ad6bcd485125b3a8bbbc43cbe9b3a60c5d392f837d2b4c3b7a0ec"
+    manifest_sha256 "6475ab2ffb0c80b783666b536f81bce7c0fffa0f0e6591a50a2291b7c3db6066"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86d9c2e95273442bb241801b1cf35913f4da1253b0184b1e378def7839243f9b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "86d9c2e95273442bb241801b1cf35913f4da1253b0184b1e378def7839243f9b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "86d9c2e95273442bb241801b1cf35913f4da1253b0184b1e378def7839243f9b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "27ebba8c245a3a6ac3166833ed1f45eea0462fed6ee69cba1f23116893b5e983"
+    sha256 cellar: :any,                 x86_64_linux:      "941555fa20b4eadaddcf8b2392ebd6b4c3eae153eb57452697a389cfdf9a2074"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

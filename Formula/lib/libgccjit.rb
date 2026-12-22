@@ -5,7 +5,7 @@ class Libgccjit < Formula
   head "https://gcc.gnu.org/git/gcc.git", branch: "master"
 
   stable do
-    url "https://ftpmirror.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.xz"
+    url "https://ftpmirror.gnu.org/gcc/gcc-16.2.0/gcc-16.2.0.tar.xz"
     mirror "https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.xz"
     sha256 "e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e"
 
@@ -23,14 +23,16 @@ class Libgccjit < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "92e3a44e340eec005d2c8b369bde2a70e38db3e6faca802531045f951002a1ee"
-    sha256 arm64_sequoia: "ebc0baa7092cbac69594436379007335a8228c813fb99224d69aba72787f088b"
-    sha256 arm64_sonoma:  "85fd73681a32498448d22d8aa74a33ff04387eb2711e6ed116a87cf06e565573"
-    sha256 tahoe:         "00bbe775ee78a09cebe0bc15a01b5132a414af45c14943d2f09861d570fd9e9b"
-    sha256 sequoia:       "74f541a27b4ac0820c9718cba1a78f458a09fb55442c3ce8795671cec931b96a"
-    sha256 sonoma:        "e56737c614ca8481a73de1de333cf2b2b72e1f0ad931bccfd2fa2370c4b660b9"
-    sha256 arm64_linux:   "20f37027cabf6d3d9a6ede11b3e8ebbcf7802f687e65674135e26ff3344499d5"
-    sha256 x86_64_linux:  "3a6a4159265a032abe8d0714304f8f1d37e35171c9390f2e4c36fbae3c57c856"
+    manifest_sha256 "6fab337263f05f6f22535e2a5eeb11b9ee9933befc31d152b6f06bba35939b42"
+    sha256 arm64_golden_gate: "2b095d6457628bf70521ff418fd9f1d3f92d7cc763c5dad7d44ec242a5fabca0"
+    sha256 arm64_tahoe:       "92e3a44e340eec005d2c8b369bde2a70e38db3e6faca802531045f951002a1ee"
+    sha256 arm64_sequoia:     "ebc0baa7092cbac69594436379007335a8228c813fb99224d69aba72787f088b"
+    sha256 arm64_sonoma:      "85fd73681a32498448d22d8aa74a33ff04387eb2711e6ed116a87cf06e565573"
+    sha256 tahoe:             "00bbe775ee78a09cebe0bc15a01b5132a414af45c14943d2f09861d570fd9e9b"
+    sha256 sequoia:           "74f541a27b4ac0820c9718cba1a78f458a09fb55442c3ce8795671cec931b96a"
+    sha256 sonoma:            "e56737c614ca8481a73de1de333cf2b2b72e1f0ad931bccfd2fa2370c4b660b9"
+    sha256 arm64_linux:       "20f37027cabf6d3d9a6ede11b3e8ebbcf7802f687e65674135e26ff3344499d5"
+    sha256 x86_64_linux:      "3a6a4159265a032abe8d0714304f8f1d37e35171c9390f2e4c36fbae3c57c856"
   end
 
   # The bottles are built on systems with the CLT installed, and do not work
@@ -54,6 +56,8 @@ class Libgccjit < Formula
     depends_on "binutils"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # GCC will suffer build errors if forced to use a particular linker.
@@ -97,7 +101,8 @@ class Libgccjit < Formula
 
       # Fix linkage with `libgcc_s.1.1`. See: https://github.com/orgs/Homebrew/discussions/5364
       if Hardware::CPU.intel?
-        ldflags << "-Wl,-rpath,#{rpath(source: lib/"gcc/current", target: formula_opt_lib("gcc")/"gcc/current")}"
+        gcc_rpath = rpath(source: lib/"gcc/current", target: formula_opt_lib("gcc")/"gcc/current")
+        ldflags << "-Wl,-rpath,#{gcc_rpath}"
       end
 
       make_args = %W[BOOT_LDFLAGS=#{ldflags.join(" ")}]

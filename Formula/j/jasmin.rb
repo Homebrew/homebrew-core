@@ -8,10 +8,13 @@ class Jasmin < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "9a4c45384dd33fd6fe3fd5057e0971659cd49dbc582b2822560d1e58eaa6c157"
     sha256 cellar: :any_skip_relocation, all: "5ca0d0e4caaf51963cbbc63ffa2b3b2506737c8c0cc8a2773acb76f185221b11"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     # Remove Windows scripts
@@ -40,6 +43,6 @@ class Jasmin < Formula
       .end method
     EOS
     system bin/"jasmin", testpath/"test.j"
-    assert_equal "Hello Homebrew\n", shell_output("#{Formula["openjdk"].bin}/java HomebrewTest")
+    assert_equal "Hello Homebrew\n", shell_output("#{formula_opt_bin("openjdk")}/java HomebrewTest")
   end
 end

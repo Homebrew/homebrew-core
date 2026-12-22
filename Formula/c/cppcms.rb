@@ -3,22 +3,22 @@ class Cppcms < Formula
 
   desc "Free High Performance Web Development Framework"
   homepage "http://cppcms.com/wikipp/en/page/main"
-  url "https://github.com/artyom-beilis/cppcms/archive/refs/tags/v2.0.1.tar.gz"
-  sha256 "4a7a2217b3fa59384650912a7000e016c308b4fa986a3d2562002691e5a9d6e7"
+  url "https://github.com/artyom-beilis/cppcms/archive/refs/tags/v2.0.3.tar.gz"
+  sha256 "ac5813db4b4adf88413d7703224d40af181e760302ce10f2758bf03f461d6286"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "78fd3c8d81ce0b0feb720b7da8db1ebfdf00670dd7d4c133bfe22a2cfa2049a1"
-    sha256 cellar: :any,                 arm64_sequoia: "1ca0e2347ea05bdd0d8d91e38d2e5e48e0452ec14ff25751ae2665c36859b491"
-    sha256 cellar: :any,                 arm64_sonoma:  "5407fbfe3aaccbc61545b918f41d98529d51e5666de00146d4e73e01cd68cb2e"
-    sha256 cellar: :any,                 sonoma:        "509c45a58217091401a6afc4ab929fe65f6ece4e2db7268f0252842016cf1998"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c93be15dcdb0cbf3ae83438c373f8fb407545a6622de1827d5fa4da934eac5b9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "086440ca1c958fb8a70d99ab91e81b56809e836f831b6959a0d24eac7a92d66b"
+    manifest_sha256 "d5c734a887b61e9024058ece729a1b4ee96c3ed6cf9d218bad6c501a3a4b21e1"
+    sha256 cellar: :any, arm64_golden_gate: "df2d4cc6aa0e93db253e40a143f3bca99829fdf2e3987c06f36d4d1789f3631e"
+    sha256 cellar: :any, arm64_tahoe:       "5164c0ea43ee6a6f15a626096dd2c8dbb528a8db785c6a33159216f990cdff90"
+    sha256 cellar: :any, arm64_sequoia:     "de105c378dd003f64f0ff7133e518623551f7c8851e197dcb5e12c73c1b95105"
+    sha256 cellar: :any, arm64_linux:       "722c11ec09a0fb01fff7a286296b01f985116ae5825c6a6445d8836f75372f30"
+    sha256 cellar: :any, x86_64_linux:      "77e18e9a8fda3ae24e04a4e8c9722dafa32b97e364f6e8bf5814f1504943c4b3"
   end
 
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+  depends_on "pcre2"
 
   uses_from_macos "python"
 
@@ -26,13 +26,7 @@ class Cppcms < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Backport support for CMake 4
-  patch do
-    url "https://github.com/artyom-beilis/cppcms/commit/92164714273bddfc032d930d3d89f78428110939.patch?full_index=1"
-    sha256 "7934a74f9b39d2108944895f826d960ee34d4b88f52f2482a683f15d395fd74a"
-    type :backport
-    resolves "https://github.com/artyom-beilis/cppcms/pull/106"
-  end
+  allow_network_access! :test
 
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "bin/cppcms_tmpl_cc"
@@ -40,7 +34,6 @@ class Cppcms < Formula
     system "cmake", "-S", ".", "-B", "build",
                     "-DCMAKE_CXX_STANDARD=11",
                     "-DCMAKE_INSTALL_RPATH=#{rpath}",
-                    "-DDISABLE_PCRE=ON",
                     "-DPYTHON=#{which("python3")}",
                     *std_cmake_args
     system "cmake", "--build", "build"
@@ -106,13 +99,9 @@ class Cppcms < Formula
       }
     JSON
     system ENV.cxx, "hello.cpp", "-std=c++11", "-L#{lib}", "-lcppcms", "-o", "hello"
-    pid = spawn "./hello", "-c", "config.json"
-
-    begin
+    with_test_process("./hello", "-c", "config.json") do
       sleep 5 # grace time for server start
       assert_match "Hello World", shell_output("curl http://127.0.0.1:#{port}/hello")
-    ensure
-      Process.kill "SIGTERM", pid
     end
   end
 end

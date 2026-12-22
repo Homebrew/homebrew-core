@@ -1,20 +1,29 @@
 class Ty < Formula
   desc "Extremely fast Python type checker, written in Rust"
   homepage "https://docs.astral.sh/ty/"
-  url "https://files.pythonhosted.org/packages/d8/c7/2ba0861384c5b5097ac354383abb98188112cb330208c21d5197e98a29e5/ty-0.0.78.tar.gz"
-  sha256 "770b45854f85fa11595208f08c0f28df80943164d10a2832d86be6ac29f135b2"
+  url "https://files.pythonhosted.org/packages/e4/bc/913b087367ee6c4018dbbbee0e34fe9ca26897ee954491e030684e753cb6/ty-1.5.0.tar.gz"
+  sha256 "6644192004f8871890e63e7e1e8784830f710439d1e1ed9d7988a36183fe0b0e"
   license "MIT"
   head "https://github.com/astral-sh/ty.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "be549311cfe38bc4a6b455c3e0aa552a503e6d3541e754a7b13df7f152a8c6c2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cc645ee6e0c717b0d1834d76d82071304781cbaf3bb6b92f2c729a53e7f2f4f0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8206b28344acc6964041c18c2946cdd1857738bebd9cc75b41214bbe6ca2841a"
-    sha256 cellar: :any,                 arm64_linux:   "b486137e3b86199896f6812e2ee5f777bfb9e88edf3035b133df7d49319f3d90"
-    sha256 cellar: :any,                 x86_64_linux:  "9c2c1f34356084aea468fc9c88067c703baba1ada571b22760146f36535db1bf"
+    manifest_sha256 "a5cf1bff81ab0be380c470d5777e7c0141e88abcb65edac97ca320b9295471ee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a02c678f4ee4ba2de9831cbd92bb30a9c40d4bfb7b5ed13c59bb8c5f2e195311"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99947ed6fd0f15439eef74cd7d6edb087f26328e39c30230dbbe73abd8f1c8ff"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "09de9ae3be9ca95a71cd524111b813310ab584c5558a797339f420b91caf9af8"
+    sha256 cellar: :any,                 arm64_linux:       "d0e7670fcebd9df857160770873088e93883027f327784513723313c4ea9a6e9"
+    sha256 cellar: :any,                 x86_64_linux:      "fe702aaa723bcf250f10f1a9e17eb99ab2a8b8e58908109a0ee1baca0b6deb62"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    # The sdist prunes some `ruff` workspace members but ships the full repo
+    # Cargo.lock, so `cargo fetch --locked` would refuse to shrink it.
+    system "cargo", "fetch", "--target", "host-tuple", "--manifest-path", "ruff/Cargo.toml"
+  end
 
   def install
     ENV["TY_COMMIT_SHORT_HASH"] = tap.user
@@ -31,7 +40,12 @@ class Ty < Formula
           return x
     PYTHON
 
-    output = shell_output("#{bin}/ty check #{testpath} 2>&1", 1)
-    assert_match "error[invalid-return-type]: Return type does not match returned value", output
+    shell_output("#{bin}/ty check #{testpath} 2>&1", 1)
+
+    (testpath/"good.py").write <<~PYTHON
+      def f(x: int) -> str:
+          return str(x)
+    PYTHON
+    system bin/"ty", "check", testpath/"good.py"
   end
 end

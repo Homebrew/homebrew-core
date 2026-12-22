@@ -1,29 +1,37 @@
 class Pixlet < Formula
   desc "App runtime and UX toolkit for pixel-based apps"
   homepage "https://github.com/tronbyt/pixlet"
-  url "https://github.com/tronbyt/pixlet/archive/refs/tags/v0.53.1.tar.gz"
-  sha256 "35ba194885d5348b38f1bfad107dd9dafb3f835a227f1354d9e030658b135216"
+  url "https://github.com/tronbyt/pixlet/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "1867e867efe7442c52e9a05363a2cedfa537a23dd9411cf4644b48f1ef5bb7b7"
   license "Apache-2.0"
   head "https://github.com/tronbyt/pixlet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5111ba7966eb4a82fefdd85c16bf29867fa56fdcf4fc48303052756638d19d34"
-    sha256 cellar: :any, arm64_sequoia: "66db1abf90c3b052f46f73acc50bb475c8962c24a127e5568c4c853087e0105d"
-    sha256 cellar: :any, arm64_sonoma:  "03a31f36ad81ad44bf13b332ea96c3c5f9eababe32ebcc6d15b0e540a6a22583"
-    sha256 cellar: :any, sonoma:        "53b29bb12264d85880b63e1b8e420913622604167ad88b242c5585e874253485"
-    sha256 cellar: :any, arm64_linux:   "ea933088a1ec05dbc044270b34ed633e83b628264eea1a11f0e48a99a1d12447"
-    sha256 cellar: :any, x86_64_linux:  "1b8145ab62580fbb12e5fbdcc2b92d1762cd53ee760055aca5eb5b98b8977617"
+    manifest_sha256 "fe45481cf0866ceb6a25f78d5706d3def13dfd884fcb466fa5b586b5bfe55ae6"
+    sha256 cellar: :any, arm64_golden_gate: "f4aa7c82d469e6513496e8fb0c1ae0d2eca7ef92539e6ce74a25e4cae85f41a1"
+    sha256 cellar: :any, arm64_tahoe:       "fc5c427a0ed6d08206553ed8f4ec121cc02b3f010c4e83349cee5cef15ba0fd7"
+    sha256 cellar: :any, arm64_sequoia:     "1315c69baf07144f56d8e94e618a6e75fe06f06e4b4cee4d15673ade6bf436d7"
+    sha256 cellar: :any, arm64_linux:       "2ad042eeff96466e42d8a45989ecf7d1dd96b526b26ede01ec0823d95f52f187"
+    sha256 cellar: :any, x86_64_linux:      "36213ee9e20e5376b5d794af783bfd3e21bb33e0c1cc7321fd438e0583a09956"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "webp"
 
+  deny_network_access!
+
+  def fetch
+    cd "frontend" do
+      system "npm", "install", *std_npm_args(prefix: false)
+    end
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     cd "frontend" do
-      system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build"
     end
 

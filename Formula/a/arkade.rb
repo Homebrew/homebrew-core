@@ -1,8 +1,8 @@
 class Arkade < Formula
   desc "Open Source Kubernetes Marketplace"
   homepage "https://blog.alexellis.io/kubernetes-marketplace-two-year-update/"
-  url "https://github.com/alexellis/arkade/archive/refs/tags/0.11.126.tar.gz"
-  sha256 "53693acc51c48d23f199c1447973f0710976aa44e97b0a46d7123fd47213158b"
+  url "https://github.com/alexellis/arkade/archive/refs/tags/0.12.3.tar.gz"
+  sha256 "9508475aa14ea78ed2d7159113e54d4d9318f4031a848d52c8633680548c11d2"
   license "MIT"
   head "https://github.com/alexellis/arkade.git", branch: "master"
 
@@ -12,14 +12,21 @@ class Arkade < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a7d4a55d411e37d9aaf01aaa695247ae2884d1d1dea20647120b267e0b3b9b94"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a7d4a55d411e37d9aaf01aaa695247ae2884d1d1dea20647120b267e0b3b9b94"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a7d4a55d411e37d9aaf01aaa695247ae2884d1d1dea20647120b267e0b3b9b94"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fea41f3504dd65808c57e03c3271e1c2f973de6998cf97bd488b4aa52f7333c0"
-    sha256 cellar: :any,                 x86_64_linux:  "11f89ed69752db63d5833d7794ccd0338d24b3187dfbb7a7ef6015b8e990a73b"
+    manifest_sha256 "9cb0b9aec642f4e4cb01677bdd57370ea686dc9aa974c7a2b7c7ec49ae1edab5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f592d52106a11621564c9705bbf547b1e7258a757a8456074916416d447c09b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f592d52106a11621564c9705bbf547b1e7258a757a8456074916416d447c09b9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f592d52106a11621564c9705bbf547b1e7258a757a8456074916416d447c09b9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9e7be50d7eab2178807628f94bc0a560d8e06667141874556a533a947bdc5195"
+    sha256 cellar: :any,                 x86_64_linux:      "2c09f9a31265aa0e1cbeeb93ff34873978191c9c4aa1c3fb7021530db49684db"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

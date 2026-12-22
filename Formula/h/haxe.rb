@@ -15,18 +15,22 @@ class Haxe < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e3e44a1008fad87b7dacd36c12af42b2e47effdf570f41f5545a1fc5b98cf692"
-    sha256 cellar: :any, arm64_sequoia: "ead9a4b59aa64ed4672abe196cb614f42631bdee3e17db26123b6585220cfd97"
-    sha256 cellar: :any, arm64_sonoma:  "30cf377cb3bdd57d83dceda64f11706e310c5ef9305f4a9e43fde00a9d52be59"
-    sha256 cellar: :any, sonoma:        "b8aae356d6eddbbc15e8f503c1ad09cf535ac8b83d599f9f9735cb3a60e7d9a5"
-    sha256               arm64_linux:   "0db5ab6a769a2ce06028522bc826b5e76d76b07768d400203cac487e6c635556"
-    sha256               x86_64_linux:  "eee285b19a15c09532b6eec072ac2d501e7c6ccdea0e1df8e3ecf3e1758769ec"
+    manifest_sha256 "286584c1ff64b2146c39aef3f18feed2df7ded52004688cf3808bfc5593121bf"
+    sha256 cellar: :any, arm64_golden_gate: "d7f7fc04c41690749214482096dd1d65c92e58ac0f803db6cab4c784d466f400"
+    sha256 cellar: :any, arm64_tahoe:       "e3e44a1008fad87b7dacd36c12af42b2e47effdf570f41f5545a1fc5b98cf692"
+    sha256 cellar: :any, arm64_sequoia:     "ead9a4b59aa64ed4672abe196cb614f42631bdee3e17db26123b6585220cfd97"
+    sha256 cellar: :any, arm64_sonoma:      "30cf377cb3bdd57d83dceda64f11706e310c5ef9305f4a9e43fde00a9d52be59"
+    sha256 cellar: :any, sonoma:            "b8aae356d6eddbbc15e8f503c1ad09cf535ac8b83d599f9f9735cb3a60e7d9a5"
+    sha256               arm64_linux:       "0db5ab6a769a2ce06028522bc826b5e76d76b07768d400203cac487e6c635556"
+    sha256               x86_64_linux:      "eee285b19a15c09532b6eec072ac2d501e7c6ccdea0e1df8e3ecf3e1758769ec"
   end
+
+  deprecate! date: "2027-03-31", because: "needs EOL `mbedtls@3`"
 
   depends_on "ocaml" => :build
   depends_on "opam" => :build
   depends_on "pkgconf" => :build
-  depends_on "mbedtls@3"
+  depends_on "mbedtls@3" # TODO: https://github.com/HaxeFoundation/haxe/issues/13255
   depends_on "neko"
   depends_on "pcre2"
 
@@ -35,13 +39,15 @@ class Haxe < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Unable to run dune within sandbox
+  allow_network_access! :build
+
   def install
     # Workaround for OCaml >= 5.4 until next release. This only drops upper bound added for Windows.
     # https://github.com/HaxeFoundation/haxe/commit/034178b97ba0d7a97e0230ecf76b5872c4b3c197
     inreplace "haxe.opam", '"dune" {>= "1.11" & < "3.16"}', '"dune" {>= "1.11"}' if build.stable?
 
     ENV["OPAMROOT"] = opamroot = buildpath/".opam"
-    ENV["OPAMYES"] = "1"
     ENV["ADD_REVISION"] = "1" if build.head?
 
     system "opam", "init", "--compiler=ocaml-system", "--disable-sandboxing", "--no-setup"
@@ -51,7 +57,7 @@ class Haxe < Formula
     # https://github.com/ocaml/opam-repository/issues/16406
     ENV.prepend_path "CAML_LD_LIBRARY_PATH", opamroot/"ocaml-system/lib/stublibs"
 
-    system "opam", "install", ".", "--deps-only", "--no-depexts"
+    system "opam", "install", ".", "--deps-only"
 
     # Build requires targets to be built in specific order
     ENV.deparallelize { system "opam", "exec", "--", "make" }
@@ -88,6 +94,6 @@ class Haxe < Formula
     else
       "node out.js"
     end
-    assert_equal "Hello world!", shell_output(cmd).strip
+    assert_match "Hello world!", shell_output(cmd)
   end
 end

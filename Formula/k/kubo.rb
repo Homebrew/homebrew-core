@@ -1,8 +1,8 @@
 class Kubo < Formula
   desc "Peer-to-peer hypermedia protocol"
   homepage "https://docs.ipfs.tech/how-to/command-line-quick-start/"
-  url "https://github.com/ipfs/kubo/releases/download/v0.43.0/kubo-source.tar.gz"
-  sha256 "bcffc5ed921d395903375e8fa04f0e88f14fff16c2c4046ae84cb2bab03d8456"
+  url "https://github.com/ipfs/kubo/releases/download/v0.43.2/kubo-source.tar.gz"
+  sha256 "ac09ffea8d5e38903f8e96b3b8de63b6dd915c982718084f0079ae7a45785acc"
   license all_of: [
     "MIT",
     any_of: ["MIT", "Apache-2.0"],
@@ -15,16 +15,21 @@ class Kubo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1674591bcb5f30f69d6498efc7a335ca4ca0944cbb5104c17712e7353640b395"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "38c66cf6700971b96902c845376e2d16f2413e9f352441cac035355d8bfea01f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d8e386abef0c02d1444c16319074bb9039090b7090960f89e51241bbb3454aae"
-    sha256 cellar: :any_skip_relocation, sonoma:        "96a6ec96d19bd14b050773fdfd6a0a6abfc59e408538de17a3b0f1caf23622f9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0c2f61002989cbb3760c58cd1e1de8abdd309b694c4afc6648eab2941e4f5f8b"
-    sha256 cellar: :any,                 x86_64_linux:  "85c792f90c9d268ab9243198dc7b9b3e4d749c83b2f8c45e5c9388415ab4218a"
+    manifest_sha256 "17c48a6abbbea3dd0d29947d37cdd36555e51a9aae7c0524b4cc57245ca1da6b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b237e79ed92edba760ed7d52a9161946a13ecf00ed2c1e382cdae36b13f69797"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c05f79df05c60205b036a4da78b88ca9cc88148e3b22c88a7d39ecd8b069c76c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "76b1571da9780eb1562669786beae41ae75d30404c718b0a47a54f7c99dccb30"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "60d3a067ffc92a27389ba808a1bea05cd9703a145afa1d5efe000acae8fa6c00"
+    sha256 cellar: :any,                 x86_64_linux:      "9c0448be958311b1bd7b13b4b87b5e36bcd060d4fc3a48ad18750f5e44203261"
   end
 
-  # TODO: unpin go@1.26 when kubo supports go 1.27
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/ipfs/kubo.CurrentCommit=#{tap.user}"

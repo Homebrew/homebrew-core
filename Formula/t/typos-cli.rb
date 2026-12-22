@@ -1,8 +1,8 @@
 class TyposCli < Formula
   desc "Source code spell checker"
   homepage "https://github.com/crate-ci/typos"
-  url "https://github.com/crate-ci/typos/archive/refs/tags/v1.50.1.tar.gz"
-  sha256 "871533d5d4be599db158a2644b80da1b5e67d8793a19cf0d5635541f3ef3225a"
+  url "https://github.com/crate-ci/typos/archive/refs/tags/v1.53.0.tar.gz"
+  sha256 "ff47281e0ca32edd8489910d5e34c74236b65ccb271acc5f92c7d32eff8012a4"
   license any_of: ["Apache-2.0", "MIT"]
 
   livecheck do
@@ -11,14 +11,21 @@ class TyposCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "851e914ca2637b06fd828f7b95da921c5ef91bed34ba1b3be4ad0f61a5759a1d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7a96a51a5dd64fe4ebeb6d81e0cc7dda5b56ba72ab82ab38e841ea6441f34fc5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "50cd51d265d076157dc267cf02749f0aa62001293b819c702f0348b41742a8f3"
-    sha256 cellar: :any,                 arm64_linux:   "a308b7ded25351dcc464fbb0bb88994c9cc4ee8a56f07a915289a0fba67ac0eb"
-    sha256 cellar: :any,                 x86_64_linux:  "e350e1bb532cb57a9ddd3dddf70e9f3dd2000f91f54ace11e15acd264970048b"
+    manifest_sha256 "630682d1ae01bdd59bb8e4e7ded337d31392a6bdb716762658e55e63a038b0bf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a59b4b8b506f79ee20162d651db2f4c71aa53e20818d935f6f9d8b6dc5a173ef"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec466231ff8e95f0efd66f90b1aee285c7eac7d2221f832db9f65aa993cdbe27"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed4063f8e15ff1310fc899a607b020cf6c6088097fd9373c9051bcb7c8406d68"
+    sha256 cellar: :any,                 arm64_linux:       "2bc286dce5eda62eae31d17e00e82af5511a1ebd067c1626632d25de06da1621"
+    sha256 cellar: :any,                 x86_64_linux:      "5d7741624fdec92afdfc71f6f361e1b8ed2c7e46c3ecd103bb74b835363b2e4c"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/typos-cli")

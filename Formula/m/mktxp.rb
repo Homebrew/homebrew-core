@@ -3,21 +3,21 @@ class Mktxp < Formula
 
   desc "Prometheus Exporter for Mikrotik RouterOS devices"
   homepage "https://github.com/akpw/mktxp"
-  url "https://files.pythonhosted.org/packages/27/c6/cb2ff652ad6610ff29f61cf9f89fc4cae7f6fc48f54aa18ae25ac2b7334a/mktxp-1.2.20.tar.gz"
-  sha256 "6b8c5d77f7a248f89ff4f0de5175e187e8ec9417387a149f302f4cfc10a43299"
+  url "https://files.pythonhosted.org/packages/71/0e/391f243be2553d2ac5f14c455d316a888b74590e77ea3329d86c8b1bd314/mktxp-2.2.0.tar.gz"
+  sha256 "71b8d9a6f7c8c1ec977590bfb6fff54a65aaf6ef8f3569a8d83c8e30455f877d"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a320f66b10c9284ca40917a5b459611a454256f71c116dd53e32ac2ace844901"
-    sha256 cellar: :any, arm64_sequoia: "db72bcea5adcd630e3a076843c342d5641feba9b5ec3baf14f534125d93ee8b8"
-    sha256 cellar: :any, arm64_sonoma:  "f315cd26cefb04323c7f0ab009b87d39b0f60d9cb57b29b9f2b9e08306af88cf"
-    sha256 cellar: :any, sonoma:        "43afb8fd7d5cec2b82dd73099c52b95e0d1418b5176d109f57891ad4a08ba60c"
-    sha256 cellar: :any, arm64_linux:   "58f8f94874968b24935053d3efc303e35b690656e3fcf10eb6361c49f22db91f"
-    sha256 cellar: :any, x86_64_linux:  "1e31becd2aa9c7ed8dd962885e3a19142dc7b2e4a1d74543f50c670a87f233b0"
+    manifest_sha256 "39c72d7419058a0a018a9de516948b7795fda9a6c6a86d54cc5c85d119791e8d"
+    sha256 cellar: :any, arm64_golden_gate: "418a4dae1b11393d96e52751cfdcea0a7b868c31b6e5b10990d2a7c0024e4903"
+    sha256 cellar: :any, arm64_tahoe:       "b0732662b148957d72d4b5fafabd6577fa9a37f7bb78b1494484046a4bc081c6"
+    sha256 cellar: :any, arm64_sequoia:     "6d4a908effdf03cc245af8a6165b6133c6fca8de382035389745df230c4ec820"
+    sha256 cellar: :any, arm64_linux:       "99c038d5f685b62d8fbec480de1d4b6ab6dfa8fd2e92460ac63b967ae6143a37"
+    sha256 cellar: :any, x86_64_linux:      "aff4c866d57f05b5874a05f26eacea889904f1fec0388acd69ea7e4722f9fd1c"
   end
 
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "configobj" do
     url "https://files.pythonhosted.org/packages/f5/c4/c7f9e41bc2e5f8eeae4a08a01c91b2aea3dfab40a3e14b25e87e7db8d501/configobj-5.0.9.tar.gz"
@@ -25,23 +25,23 @@ class Mktxp < Formula
   end
 
   resource "humanize" do
-    url "https://files.pythonhosted.org/packages/0a/ea/13a1ef3c12d12662905801495283530251918b70d62d368f1d2e0272c70d/humanize-4.16.0.tar.gz"
-    sha256 "7dc2244a2f84a4bfb1d36c37bac80cd78e35cdc5c119206d87b018e1445f3a3f"
+    url "https://files.pythonhosted.org/packages/d0/a7/5391f6db94bf16289ca63ce2632eef2eba7b9991e701016ac66f04539d47/humanize-4.17.0.tar.gz"
+    sha256 "1d6a36c453dbfbb3f0b34601d2e0b4ce5d48d780305cd45714843f0068fde6ac"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "prometheus-client" do
-    url "https://files.pythonhosted.org/packages/52/73/f1334c29c2af4cd9dba6c7817e61b611bd0215e2eb5565c6064a4de18802/prometheus_client-0.26.0.tar.gz"
-    sha256 "04a91bcf94e2cf74a44a1a874d651a2e853ed354b6e822f3b7487751465d5c2b"
+    url "https://files.pythonhosted.org/packages/1d/30/09679b96a81c4a2e908013d5a55fbbcfa053879bc7d921a79242a1fcefa0/prometheus_client-0.27.0.tar.gz"
+    sha256 "31d444c2b0ede36066a749b48b81cd7ef7f9243a0b3a8a13834f1dd51ffb78d0"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "routeros-api" do
@@ -55,14 +55,16 @@ class Mktxp < Formula
   end
 
   resource "texttable" do
-    url "https://files.pythonhosted.org/packages/1c/dc/0aff23d6036a4d3bf4f1d8c8204c5c79c4437e25e0ae94ffe4bbb55ee3c2/texttable-1.7.0.tar.gz"
-    sha256 "2d2068fb55115807d3ac77a4ca68fa48803e84ebb0ee2340f858107a36522638"
+    url "https://files.pythonhosted.org/packages/ba/5a/14653a5a28c66a984bce5bdceae61543b92c8d656e85b073ce3d38f6ee5f/texttable-1.7.5.tar.gz"
+    sha256 "e6f02c0b32912b8537f64a7e12cf49cd6c32b98751e952f49f842260d0792ed9"
   end
 
   resource "waitress" do
     url "https://files.pythonhosted.org/packages/bf/cb/04ddb054f45faa306a230769e868c28b8065ea196891f09004ebace5b184/waitress-3.0.2.tar.gz"
     sha256 "682aaaf2af0c44ada4abfb70ded36393f0e307f4ab9456a215ce0020baefc31f"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

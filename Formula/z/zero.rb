@@ -1,18 +1,18 @@
 class Zero < Formula
   desc "Terminal coding agent you own"
-  homepage "https://zero.gitlawb.com/"
-  url "https://github.com/Gitlawb/zero/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "5ceef2a00c1ba3a50e564f25c079d2cab7ebda4984761122a5e45b7aa45b4342"
+  homepage "https://zero.twigpine.com/"
+  url "https://github.com/Twigpine/zero/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "0a4627c78c2f11b626dfb205bd7977b9a00fa04f07d8df670ebe9d6c0f8bb3d8"
   license "MIT"
-  head "https://github.com/Gitlawb/zero.git", branch: "main"
+  head "https://github.com/Twigpine/zero.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "799246fc0f2a1db9fdfa888654bce463ad1ffbe0c45fda6927f0c1fdecd8881a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "799246fc0f2a1db9fdfa888654bce463ad1ffbe0c45fda6927f0c1fdecd8881a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "799246fc0f2a1db9fdfa888654bce463ad1ffbe0c45fda6927f0c1fdecd8881a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "77ceed32553bdc61a0aeab8e1f7ad7fcd68cb53b15fddc84d7da8cdaf36a690e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e6341741e994e1b1130d0d525b45f91acdabd9f77e7fd8dfed0d0f8d3bcdfde8"
-    sha256 cellar: :any,                 x86_64_linux:  "b1c1c2fa3892f6b6d49a4d765361fa483696f82cc8ff51a8dd1095b49ba1c6e9"
+    manifest_sha256 "0aec451aa502a694892269088882bdedc9829382b1b57507050f7991ae1760de"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cea39ab4da2815a45e72890c4bfb6e8ddb2d08dc99a05a36d953882aef29686c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cea39ab4da2815a45e72890c4bfb6e8ddb2d08dc99a05a36d953882aef29686c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cea39ab4da2815a45e72890c4bfb6e8ddb2d08dc99a05a36d953882aef29686c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2d72e77a048654193442303255e71bc32d9855366b441eeaf4868d384a04c4f4"
+    sha256 cellar: :any,                 x86_64_linux:      "e55568d57d833bde6276f969d1b01fb09512241ca11a95d49d8a00c4df837cc9"
   end
 
   depends_on "go" => :build
@@ -24,7 +24,7 @@ class Zero < Formula
   end
 
   def install
-    ldflags = %W[-X github.com/Gitlawb/zero/internal/cli.version=#{version}]
+    ldflags = %W[-X github.com/Twigpine/zero/internal/cli.version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/zero"
   end
 

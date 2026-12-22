@@ -1,20 +1,27 @@
 class JustLsp < Formula
   desc "Language server for just"
   homepage "https://github.com/terror/just-lsp"
-  url "https://github.com/terror/just-lsp/archive/refs/tags/0.7.1.tar.gz"
-  sha256 "c8d88cdeca4e585020a2e9e3ec6620d794b7f71887cff1ba15ae420496eec6fc"
+  url "https://github.com/terror/just-lsp/archive/refs/tags/0.13.1.tar.gz"
+  sha256 "8666a14a2b382c64e4fac9fe1d7cf4338fc456b2ce28194efea423f454572e2a"
   license "CC0-1.0"
   head "https://github.com/terror/just-lsp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dd671925cf305b9d470fa87dcc6d6f06c93fed64b0d77743defa4f98f2b227f3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e3e8829c8b98691d700b08e7e4ac6c4cbccdd9f86ee2a600f5aef3c376d26ae8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "34cf5bdc21cdae5d6d15cc360e4b0ad4bf84496a07f2f916b4b6c9753659bd0b"
-    sha256 cellar: :any,                 arm64_linux:   "c7b544ca797ad693a3cb8c19b03e0fdf182648a4dcca42f19be325cf233902a1"
-    sha256 cellar: :any,                 x86_64_linux:  "b61b5fe5c584f6b6acf35c6d7dfe28eca2b2c498bec22af1f459c026dce3b024"
+    manifest_sha256 "a02e5e863cd2fc0d11f35f0076b52c59ed5f4e3581b5a5e161fcdb325df55f66"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "184320c9dfbe37f55e0d389acc0796539571be9ed04585530c55c7b087a48970"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ebf5693e8db715bca5f6507fc85fe11969bcf8d15b9cbc0435b34cb06d20c8de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83a28fb780eab3e024dafb0b00113ad96616a90082506c27555e2701367b1645"
+    sha256 cellar: :any,                 arm64_linux:       "4588f98ea99f3c480ee62b4848ecc748c1d73e286ba483be6263a23b51ad7174"
+    sha256 cellar: :any,                 x86_64_linux:      "846d29eed3fb44e19d6a59540626ccfa4b901c473251b7a5f0007a11fc64629e"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

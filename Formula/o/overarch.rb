@@ -1,12 +1,13 @@
 class Overarch < Formula
   desc "Data driven description of software architecture"
   homepage "https://github.com/soulspace-org/overarch"
-  url "https://github.com/soulspace-org/overarch/releases/download/v0.42.0/overarch.jar"
-  sha256 "ee488782cbb2d976a606a93ecdb9f6957d3d6f0f5a652b380d4932ec7a0d8877"
+  url "https://github.com/soulspace-org/overarch/releases/download/v0.44.0/overarch.jar"
+  sha256 "d229d1aeed53004c25229d886ae30c94c476904fa88500ea2e516b5268d3e877"
   license "EPL-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "d395422b4f735b011157be377cb88b48649a668a2d4b514f1dfc3e0d9e690e34"
+    manifest_sha256 "fa619544953c3512d3d6d4f1ff405aa5d0db513cb2c0c4ff6560ad8191befdc9"
+    sha256 cellar: :any_skip_relocation, all: "3d092859cb5a0f3f1e43726ba3ce95b2f1926920ac5c7aa402dffbcdec71aa23"
   end
 
   head do
@@ -16,9 +17,17 @@ class Overarch < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    system "lein", "deps"
+  end
+
   def install
     if build.head?
-      system "lein", "uberjar"
+      system "lein", "-o", "uberjar"
       jar = "target/overarch.jar"
     else
       jar = "overarch.jar"

@@ -2,8 +2,8 @@ class Asymptote < Formula
   desc "Powerful descriptive vector graphics language"
   homepage "https://asymptote.sourceforge.io"
   # Keep version in sync with manual below
-  url "https://downloads.sourceforge.net/project/asymptote/3.14/asymptote-3.14.src.tgz"
-  sha256 "491d5e87299d48976b193beaac2621ee76c9b2058a597b332dc455962d82de97"
+  url "https://downloads.sourceforge.net/project/asymptote/3.16/asymptote-3.16.src.tgz"
+  sha256 "3755e8f3776a3d494354964ba0109203eece417ccd8ac8f5479932514cb30e1b"
   license "LGPL-3.0-only"
 
   livecheck do
@@ -12,11 +12,12 @@ class Asymptote < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "0dce045541fd4669ddb683988d9f413dccfc2cabd0e6c0d394260068ddd1c108"
-    sha256 arm64_sequoia: "98daf9029759d98c3ed6e081483d9a1ba3ce43cf995a957e9e07f09b9f2a3642"
-    sha256 arm64_sonoma:  "c72515a775d6206feb4f877fd665757d4062b7794049233c00814db8111a4e65"
-    sha256 arm64_linux:   "4d40b2b891f9bd92b70aa3b9201db55eccf5e920ff7df5d186152e667c119d2b"
-    sha256 x86_64_linux:  "22ed9897a0aa8b0e7b9de3136246c18ee8aa5eb6d7c9c99e83742de3bcce0a5d"
+    manifest_sha256 "ea6b55f60bfe697b2cc14a2d6c1aec54dc5d6e6ca37825e465207a2fed77a3f2"
+    sha256 arm64_golden_gate: "15f2e324377f4f3c8cf2ccdf645a2fc1df4e4ae836c21a01592e242b25f83760"
+    sha256 arm64_tahoe:       "cc599f37c6eedeee835f0ac1778faae4483f7b755e2c1eaf5668f8e374877372"
+    sha256 arm64_sequoia:     "b7d28ddb24746f7a1733f09a1fbb6d27f3bb4f75deac0cf6f95a39ced47de009"
+    sha256 arm64_linux:       "f7a39373b7c72b7e0d1404782ddbe735aa5e42b6a6ec9869779fe738b1dc095e"
+    sha256 x86_64_linux:      "3ad371288a96f51ec82f04169353123fd7eac5bff42dc02b36710634f71d5988"
   end
 
   depends_on "cmake" => :build
@@ -50,13 +51,15 @@ class Asymptote < Formula
   end
 
   resource "manual" do
-    url "https://downloads.sourceforge.net/project/asymptote/3.14/asymptote.pdf"
-    sha256 "1a25e2064899c8fd2582ca9d37198c2817d8b57f635426420ea6b0b8bd753ff3"
+    url "https://downloads.sourceforge.net/project/asymptote/3.16/asymptote.pdf"
+    sha256 "ea1f2a5af6963da29cf77aa52b1280e29396fe2c9fda11a4cd4049440f3bbf82"
 
     livecheck do
       formula :parent
     end
   end
+
+  deny_network_access!
 
   def install
     odie "manual resource needs to be updated" if version != resource("manual").version
@@ -70,7 +73,7 @@ class Asymptote < Formula
     # Also workaround to override bundled bdw-gc. Upstream is not willing to add configure option.
     # Ref: https://github.com/vectorgraphics/asymptote/issues/521#issuecomment-2644549764
     touch "doc/asy-latex.pdf"
-    system "make", "install-asy", "GCLIB=#{formula_opt_lib("bdw-gc")/shared_library("libgc")}"
+    system "make", "install-asy", "GCLIB=#{formula_opt_lib("bdw-gc")}/#{shared_library("libgc")}"
 
     doc.install resource("manual")
     elisp.install_symlink pkgshare.glob("*.el")

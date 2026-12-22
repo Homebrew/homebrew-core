@@ -1,18 +1,18 @@
 class Futhark < Formula
   desc "Data-parallel functional programming language"
   homepage "https://futhark-lang.org/"
-  url "https://github.com/diku-dk/futhark/archive/refs/tags/v0.27.1.tar.gz"
-  sha256 "f9f1f3658790ed99ac4e3d9af30d6eb195effeb242c9d58bb925a3c37f6c0af8"
+  url "https://github.com/diku-dk/futhark/archive/refs/tags/v0.30.1.tar.gz"
+  sha256 "ba508f6e703722cd8c6d1b92e17f37ac14cfb2d2597177c0bb300c2a12beb608"
   license "ISC"
   head "https://github.com/diku-dk/futhark.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "dcb62c642d030bbe03597a2b03f6392430acbfe78f06a97fabf00b4568e7cf1b"
-    sha256 cellar: :any, arm64_sequoia: "ed34e3d0aa1769273fc1dd713c243a141a5f204117f2d5ab375847b4b2034396"
-    sha256 cellar: :any, arm64_sonoma:  "92f4fa03b9d3036e8f6109872431c16c7efb2efb829b0f977bc869f399643224"
-    sha256 cellar: :any, sonoma:        "97793b05bd640e0c1a5877b5fa590e5d7affc9c6e7848ffff3bcaf1d37e94a7f"
-    sha256 cellar: :any, arm64_linux:   "5b5edcc1caa0c44977daa2550e7088394afd47d74c596fd091b232a84e76ca34"
-    sha256 cellar: :any, x86_64_linux:  "cd0764603d9c5ec90a1a4aef56b09520300ccfda9962c3c46e856db413a65cbc"
+    manifest_sha256 "73544e887ec7fc24cd44cf8b59f47ce168476e89cc67b6739965adb437df9b02"
+    sha256 cellar: :any, arm64_golden_gate: "3bfdf67c9d538ff61faa9b78b052dd1c87c65e9ab78ee91adf293c8703ec1363"
+    sha256 cellar: :any, arm64_tahoe:       "2852478e52b96e300f71131dd35af92425ac1a9ff219e84b7d552d3ab9ec5370"
+    sha256 cellar: :any, arm64_sequoia:     "26b50b3efea564760b6b839aeae0f4d239af6bf675089d906380c3eef022aa94"
+    sha256 cellar: :any, arm64_linux:       "33ac628755aa6ce55b92e768dc501bb7776a23b0e9e01e7fd44535a81dea71fc"
+    sha256 cellar: :any, x86_64_linux:      "f7fabb2d98fe679f44ddec225f9c040dad9445119a97e17477717a98b0113649"
   end
 
   depends_on "cabal-install" => :build
@@ -27,8 +27,14 @@ class Futhark < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *std_cabal_v2_args
 
     system "make", "-C", "docs", "man"

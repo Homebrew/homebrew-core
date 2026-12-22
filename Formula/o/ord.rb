@@ -1,30 +1,36 @@
 class Ord < Formula
   desc "Index, block explorer, and command-line wallet"
   homepage "https://ordinals.com/"
-  url "https://github.com/ordinals/ord/archive/refs/tags/0.29.0.tar.gz"
-  sha256 "94e86c8202d3fb660f494d33b79017d3226baa9d8f3a2e3147ced90189beede1"
+  url "https://github.com/ordinals/ord/archive/refs/tags/0.29.2.tar.gz"
+  sha256 "2b6f9d1e3d6ea57d7f2f13316cb1a0e2727366d2202d26198ae188ed7b70500b"
   license "CC0-1.0"
   head "https://github.com/ordinals/ord.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d35339233d919601b1d7abe6ea2455f2a9201ce092cd8e0e2225d56b9c28e505"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ba148605d7bf20f3f861278b5f806e11f5b94e003cd04c705016c22ef4e7ffec"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "824e2496fd8cec22959cb9ae9d24365b4e0865c801196ae1c54de608af343b06"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0c2ed1be55e863d71d4e94e1c98727986f6c90ba96393fdca3ee6d62bca8c8c3"
-    sha256 cellar: :any,                 arm64_linux:   "16c524b9d649a999fd0c70482495772275eb9bf095d995f9ea8c44574b3e4722"
-    sha256 cellar: :any,                 x86_64_linux:  "a3b38a01ac412c3a6dfc354ff54dc85da094871324189f981736504afbe855ec"
+    manifest_sha256 "645893a8aa4db98c6cc452d3dc678fa42f7b8f92ea2ce4ef2ffad1086fe789bd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4daed86440f21d840755a65ed4e328443e854f65c1df07f1cfcc35bb24559af7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2debcfe1714242d775964fd596d37001df6028f2ebf48438afd5590a3570c6c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57ed367cb23158f70375e26404ae38a7c123d054a64d89dbf74a66684ba72315"
+    sha256 cellar: :any,                 arm64_linux:       "a7e79491b296fb6ffcdcdca5197c5b275e9ce575c5aeaab180f99ea7f38451fe"
+    sha256 cellar: :any,                 x86_64_linux:      "70cd6ecc3370776077e881a5acb06c0004442552ff417e97a982cf27566c3158"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
 
     system "cargo", "install", *std_cargo_args
   end

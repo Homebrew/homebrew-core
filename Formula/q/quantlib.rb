@@ -1,17 +1,17 @@
 class Quantlib < Formula
   desc "Library for quantitative finance"
   homepage "https://www.quantlib.org/"
-  url "https://github.com/lballabio/QuantLib/releases/download/v1.43/QuantLib-1.43.tar.gz"
-  sha256 "b41206ccc4ba39b5e86bdc940d51138222b352f79d2c6fc68649f9c9bbe58701"
+  url "https://github.com/lballabio/QuantLib/releases/download/v1.44.1/QuantLib-1.44.1.tar.gz"
+  sha256 "ae17481c28c6e44b699419e19a0d03367500aa899b1fe164e3631d1f782591f7"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ea1cde8f958e5a5a7e821f57b1bbde543ae67f82bc722d190f90c76c0dfba688"
-    sha256 cellar: :any, arm64_sequoia: "0d27c612bfc6c9d7c785618c2c8e39f08868cfadf5960ef1dba06c24003f4bb7"
-    sha256 cellar: :any, arm64_sonoma:  "3bb2c3afc1adc316caa109344733ecca5e0a60989293ab4ceb7777439a6a1e27"
-    sha256 cellar: :any, sonoma:        "32e6e2f47d78019b61028bdc5b5a2076b704fdf74f30394bb6ac2a3f5fbfb869"
-    sha256 cellar: :any, arm64_linux:   "8878588f1c55bb4e9917f50b88d91b13ee39f9d489b047da3069bd731fe63959"
-    sha256 cellar: :any, x86_64_linux:  "4b962f2ec6fe7aa0ff1ec23b0827885012997932e4665acfa07ec67e91400921"
+    manifest_sha256 "decc93f05c10901a4eb132eb152656383ebe0958c48831aed35a398dadd452fd"
+    sha256 cellar: :any, arm64_golden_gate: "cc7dc639ea1367220612c82208892caedada990062e7d74365138c57ac802a11"
+    sha256 cellar: :any, arm64_tahoe:       "b5ea705e0985a459ad61e2b630e82175f808db8031861f7ea43e6b3365c02dba"
+    sha256 cellar: :any, arm64_sequoia:     "aafa9285a429d9194986f25f71bd0044bdbeb8a6657bc6283264a56f9676e8ed"
+    sha256 cellar: :any, arm64_linux:       "0dbdece9d243301b96d2bdbf97ffda936fa465d5eccb49cdf2074c9d6e27ec3e"
+    sha256 cellar: :any, x86_64_linux:      "e9faf349c6c38a0c3d3093c70f872abfe477c12edb59bdfcf717ebd2f6386033"
   end
 
   head do
@@ -22,7 +22,9 @@ class Quantlib < Formula
     depends_on "libtool" => :build
   end
 
-  depends_on "boost"
+  depends_on "boost" => :no_linkage
+
+  deny_network_access!
 
   def install
     ENV.cxx11

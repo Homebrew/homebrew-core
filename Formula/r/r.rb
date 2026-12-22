@@ -1,8 +1,8 @@
 class R < Formula
   desc "Software environment for statistical computing"
   homepage "https://www.r-project.org/"
-  url "https://cran.r-project.org/src/base/R-4/R-4.6.1.tar.gz"
-  sha256 "4da6e61d2c0aac5f14a2e7e432cb5fcc269efe83da4293050ba7f03dff4e2cf4"
+  url "https://cran.r-project.org/src/base/R-4/R-4.6.2.tar.gz"
+  sha256 "c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00"
   license "GPL-2.0-or-later"
   compatibility_version 2
 
@@ -12,13 +12,12 @@ class R < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "9988668901294ee3eefd6325be843f96b63ef7f8918369b0024f86d877c6c769"
-    sha256 arm64_sequoia: "ab3224798fc03b929e513d99e9a208510679086eba8f6fb4939f069dd4246986"
-    sha256 arm64_sonoma:  "3724e1c5aae8d69fb6f86aa79a81f68fa06a0d7f03ce5d60f292deb4b2c1066f"
-    sha256 sonoma:        "0dbef0d950a3b0557ec31d1a6cf9f91f0d0733fcdf69d1eaec010a63fa12f065"
-    sha256 arm64_linux:   "b90626d421cbb10b992733a2dd312c14d080fd8ae152a2bab5c5f68e06b4c998"
-    sha256 x86_64_linux:  "995603a66a19ab87432f828ff40dbdfa8127cf878e659e718aa657473d067b4e"
+    manifest_sha256 "2ee47c3f2a06fcd74844ebe16d08afb813d54d181c8bec8450edc350ff988258"
+    sha256 arm64_golden_gate: "cf990e2739ad2d52c02563a3016b70423489733c35eddd6432c333393c947b2e"
+    sha256 arm64_tahoe:       "cf6f4ae138301d670a64a1d73e663cb6efeab416c2590878d0c74f7a4be0368b"
+    sha256 arm64_sequoia:     "693465d972470df591d0badb722aa2d647519dc38000973a1bec8ce20cfa3ab9"
+    sha256 arm64_linux:       "b8c4dc4642336ac31c6ae35847f2ff20c71e6cc4e88d808144f26c965d2a3f25"
+    sha256 x86_64_linux:      "aac2321bae195fb93c24e4395f3d79b99940948d82a3e6363359b06a8ce6e714"
   end
 
   depends_on "pkgconf" => :build
@@ -38,6 +37,7 @@ class R < Formula
   uses_from_macos "curl"
 
   on_macos do
+    depends_on "brotli"
     depends_on "fontconfig"
     depends_on "freetype"
     depends_on "gettext"
@@ -51,7 +51,7 @@ class R < Formula
 
   on_linux do
     depends_on "glib"
-    depends_on "icu4c@78"
+    depends_on "icu4c@79"
     depends_on "libtirpc"
     depends_on "libxt"
     depends_on "pango"
@@ -61,6 +61,8 @@ class R < Formula
   # needed to preserve executable permissions on files without shebangs
   skip_clean "lib/R/bin", "lib/R/doc"
   skip_clean "lib/R/site-library"
+
+  allow_network_access! :test
 
   def install
     # `configure` doesn't like curl 8+, but convince it that everything is ok.
@@ -100,7 +102,7 @@ class R < Formula
     end
 
     # Help CRAN packages find gettext and readline
-    ["gettext", "readline", "xz"].each do |f|
+    %w[gettext readline xz].each do |f|
       ENV.append "CPPFLAGS", "-I#{formula_opt_include(f)}"
       ENV.append "LDFLAGS", "-L#{formula_opt_lib(f)}"
     end

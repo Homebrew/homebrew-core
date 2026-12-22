@@ -2,6 +2,7 @@ class Fstrm < Formula
   desc "Frame Streams implementation in C"
   homepage "https://github.com/farsightsec/fstrm"
   license "MIT"
+  compatibility_version 1
 
   stable do
     url "https://dl.farsightsecurity.com/dist/fstrm/fstrm-0.6.1.tar.gz"
@@ -20,18 +21,20 @@ class Fstrm < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "7b3467f8c2db26584cb092d8d9c4fe769f459d6a015c7f935d335a885c996697"
-    sha256 cellar: :any,                 arm64_sequoia:  "d33b95ae03b379e72f20439898cb8c87f896d2994783778803c7701d92a57998"
-    sha256 cellar: :any,                 arm64_sonoma:   "b016547f64c4a39ea5c551314def723180ee3de352008aaf09d77eb2b76bd8d2"
-    sha256 cellar: :any,                 arm64_ventura:  "ebb6daed2a3a732ef21027362600e71790574221dddfc45c7926fa31ac51d41f"
-    sha256 cellar: :any,                 arm64_monterey: "9a6bc2f1e46b05c45ea8f0925f08781d22604e8bc5a77357ccd29f2d90070ca3"
-    sha256 cellar: :any,                 arm64_big_sur:  "409e20e264b28337487a22ff762e8f7d1b4dc81bea1cd131c6d673a978d94e2f"
-    sha256 cellar: :any,                 sonoma:         "57b1b65ca1b36c9f8148ad93acef81a17f1f638db752176beb53fb3aa0e34459"
-    sha256 cellar: :any,                 ventura:        "2ce57432abdc248382c8d9c333455c1c8dfbfc1f00958a66e0fe9772acd7f891"
-    sha256 cellar: :any,                 monterey:       "1e8daf8e57af116ffdcf7ada7a945181d3ef35d955f1631a8ed4e2c27ac8ebcb"
-    sha256 cellar: :any,                 big_sur:        "32c20ee504e029088d36ee45177137411beed0aaaac76ce287810cec71d3eea9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "6b511dcdd149db9a62c58e4fc0cfb79c2c72defb16a5bad62d5295beb601a5e0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "7a1db14f84679ffb80882a5a00b733e671f82242d2a338ce485e180b4f40f1a0"
+    manifest_sha256 "0e471bd9847c24796617782933d1ba481e399ce07faf9ae62a84507b75caa3bc"
+    sha256 cellar: :any,                 arm64_golden_gate: "ec644c36850d8d3e1e0d6dc668744333fec8972d8adef2fbbf95972da1b901f7"
+    sha256 cellar: :any,                 arm64_tahoe:       "7b3467f8c2db26584cb092d8d9c4fe769f459d6a015c7f935d335a885c996697"
+    sha256 cellar: :any,                 arm64_sequoia:     "d33b95ae03b379e72f20439898cb8c87f896d2994783778803c7701d92a57998"
+    sha256 cellar: :any,                 arm64_sonoma:      "b016547f64c4a39ea5c551314def723180ee3de352008aaf09d77eb2b76bd8d2"
+    sha256 cellar: :any,                 arm64_ventura:     "ebb6daed2a3a732ef21027362600e71790574221dddfc45c7926fa31ac51d41f"
+    sha256 cellar: :any,                 arm64_monterey:    "9a6bc2f1e46b05c45ea8f0925f08781d22604e8bc5a77357ccd29f2d90070ca3"
+    sha256 cellar: :any,                 arm64_big_sur:     "409e20e264b28337487a22ff762e8f7d1b4dc81bea1cd131c6d673a978d94e2f"
+    sha256 cellar: :any,                 sonoma:            "57b1b65ca1b36c9f8148ad93acef81a17f1f638db752176beb53fb3aa0e34459"
+    sha256 cellar: :any,                 ventura:           "2ce57432abdc248382c8d9c333455c1c8dfbfc1f00958a66e0fe9772acd7f891"
+    sha256 cellar: :any,                 monterey:          "1e8daf8e57af116ffdcf7ada7a945181d3ef35d955f1631a8ed4e2c27ac8ebcb"
+    sha256 cellar: :any,                 big_sur:           "32c20ee504e029088d36ee45177137411beed0aaaac76ce287810cec71d3eea9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6b511dcdd149db9a62c58e4fc0cfb79c2c72defb16a5bad62d5295beb601a5e0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7a1db14f84679ffb80882a5a00b733e671f82242d2a338ce485e180b4f40f1a0"
   end
 
   head do
@@ -45,6 +48,8 @@ class Fstrm < Formula
   depends_on "pkgconf" => :build
   depends_on "libevent"
 
+  allow_network_access! :test
+
   def install
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
     system "./configure", "--disable-silent-rules", *std_configure_args
@@ -52,12 +57,10 @@ class Fstrm < Formula
   end
 
   test do
-    job = spawn bin/"fstrm_capture", "-t", "protobuf:dnstap.Dnstap",
-                                     "-u", "dnstap.sock", "-w", "capture.fstrm", "-dddd"
-    sleep 2
-
-    system bin/"fstrm_dump", "capture.fstrm"
-  ensure
-    Process.kill("TERM", job)
+    args = %w[-t protobuf:dnstap.Dnstap -u dnstap.sock -w capture.fstrm -dddd]
+    with_test_process(bin/"fstrm_capture", *args) do
+      sleep 2
+      system bin/"fstrm_dump", "capture.fstrm"
+    end
   end
 end

@@ -1,22 +1,20 @@
 class Coreutils < Formula
   desc "GNU File, Shell, and Text utilities"
   homepage "https://www.gnu.org/software/coreutils/"
-  url "https://ftpmirror.gnu.org/gnu/coreutils/coreutils-9.11.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/coreutils/coreutils-9.11.tar.xz"
-  sha256 "394024eda0a5955217ceda9cd1201e65dc8fa3aa29c2951135a49521d57c3cc3"
+  url "https://ftpmirror.gnu.org/coreutils/coreutils-9.12.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz"
+  sha256 "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
   license "GPL-3.0-or-later"
+  revision 1
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "1d83338bdaa5e88791ee93827c7c3300e53ebec1f49a7457ea2423c738640f09"
-    sha256 arm64_sequoia: "ca348f4f13dd894e18d144376c089f284ceaa6057ddb3ef619c21854ffe676dd"
-    sha256 arm64_sonoma:  "2e43c4567c18397e01cbc420b9b3517f1e7413eb06a6f8035e2b9e66d533483e"
-    sha256 tahoe:         "977efb0a453a9925357946303a3c65082ebc0730f909fbda4a1cda8fcbbc8ba5"
-    sha256 sequoia:       "dc73c410c602bd1a311d70d3ba5a196d768ff0c89c64dd9db0635b8df52249f2"
-    sha256 sonoma:        "db6408fe1fba42dd98d6bfa1743c3428eacaf86ff8908dc10364c64b2c192490"
-    sha256 arm64_linux:   "687d582969ecd08dcaf9c495aa68322125f3c43492917af8c2f1537afae2a2e1"
-    sha256 x86_64_linux:  "a8b81719a9e729f94c5396e88a943d7cec9ccc5c9abf926e6ff7860948e25aee"
+    manifest_sha256 "53036d0aab593271b1a6e975040d0f02d612b929232703de9e0e2a81650c04cd"
+    sha256 arm64_golden_gate: "3230dfda5ec735db8f69a113518a68f8f375f929178cab7c69f618c2606aae9d"
+    sha256 arm64_tahoe:       "38e01cd05410c44aa21fac5ae1700164771cd2028a9e1506f07a743b53a7b73d"
+    sha256 arm64_sequoia:     "c845a8ad8933ec45614e331e4f861862a4766a716ea7c13ee102e50a056c7792"
+    sha256 arm64_linux:       "51e6c759ba3872c59a82610c429bfa343926c48e7f4296bb6a1a23b863545ea2"
+    sha256 x86_64_linux:      "4a261303ec2ac867e77e32b156306fb9f27781a4a5cce754d4e9f249882a00db"
   end
 
   head do
@@ -26,13 +24,17 @@ class Coreutils < Formula
     depends_on "automake" => :build
     depends_on "bison" => :build
     depends_on "gettext" => :build
-    depends_on "texinfo" => :build
     depends_on "wget" => :build
     depends_on "xz" => :build
   end
 
+  depends_on "texinfo" => :build
   depends_on "gmp"
   uses_from_macos "gperf" => :build
+
+  on_macos do
+    depends_on "openssl@4"
+  end
 
   on_sonoma :or_older do
     conflicts_with "md5sha1sum", because: "both install `md5sum` and `sha1sum` binaries"
@@ -52,6 +54,17 @@ class Coreutils < Formula
     %w[dir dircolors vdir]
   end
 
+  # GNU coreutils-9.12 added quoting to 'env' and 'printenv'. This has caused
+  # some unforeseen issues in some invocations. Use a patch from upstream which
+  # only quotes when standard output is not a terminal. See the following
+  # mailing list discussion:
+  # https://lists.gnu.org/archive/html/coreutils/2026-09/msg00061.html
+  patch do
+    url "https://github.com/coreutils/coreutils/commit/782a1e5bc2090212273bb731dceee2cc2a071e54.patch?full_index=1"
+    sha256 "d93cf338341d9418522a637e3c99c4211a25a967d0cffd2f036fd18871f15e35"
+    type :backport
+  end
+
   deny_network_access!
 
   def install
@@ -63,6 +76,12 @@ class Coreutils < Formula
       --with-libgmp
       --without-selinux
     ]
+
+    if OS.mac?
+      openssl = dep("openssl")
+      ENV.append "CPPFLAGS", "-I#{openssl.opt_include}"
+      ENV.append "LDFLAGS", "-L#{openssl.opt_lib}"
+    end
 
     system "./configure", *args, *std_configure_args
     system "make", "install"

@@ -1,10 +1,10 @@
 class Beast < Formula
   desc "Bayesian Evolutionary Analysis Sampling Trees"
   homepage "https://beast.community/"
-  url "https://github.com/beast-dev/beast-mcmc/archive/refs/tags/v10.5.0.tar.gz"
-  sha256 "6287ebbe85e65e44f421b7e9ec3fd17d9a736ff909dfa3b4ab6b1b1fd361b52b"
+  url "https://github.com/beast-dev/beast-mcmc/archive/refs/tags/v10.6.0.tar.gz"
+  sha256 "1b012f15d90438a532950e5156ba495f763157478edd46853b763ac53a0831af"
   license "LGPL-2.1-or-later"
-  head "https://github.com/beast-dev/beast-mcmc.git", branch: "master"
+  head "https://github.com/beast-dev/beast-mcmc.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,29 +12,29 @@ class Beast < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b107a5edd728816ef7165865357969675e088181f19e83c6a9a2b5ce2e116312"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4d872467d67eaf343cf3f19f857dcadf1801081fde1b0def66a5c5e6c1de0e12"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e172d94ce8e6d5e1f4e71d96e3badd35a781f7de4a35ec9f3547ebecfb1ea821"
-    sha256 cellar: :any_skip_relocation, sonoma:        "271c25efad35403b8c49c6caa31c6a21a2f486624ea0f5203174691a6dfaa613"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "63b7d3b4fe5dc9a4468424a86832701ea99c690481040dc444d832528b6680f8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7ac4f0df6c90dd7dddd0b19757f1c1ad14462b253743d09cafb94f6b20367b65"
+    manifest_sha256 "b7df3131b8b8452acbac1e632e66a94b019c8399e85093b9de8adba3e4c34dfd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b01984684bec8c75f9f340b3316742ce2749c1134c5bfd44e32fae12888d1b48"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "852287f0b7c92e35e11319fab8d0d52d298bb27fcb4a6c562e5b6c85611a014b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63cfce71d6837a9a31d27471b8b8c9be64be2aebd355f9ebefebe989aa41d445"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "73371051eaf4191dd96937212f4e4ab907ee5c9b44c1b635fff8e7d39c06eeba"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "45ef71fa01bca5bceeae0208a58fbd97163f437efb7e3c1206e9666d3d11a272"
   end
 
   depends_on "ant" => :build
   depends_on "beagle"
-  depends_on "openjdk@25"
+  depends_on "openjdk"
 
   deny_network_access!
 
   def install
-    ENV["JAVA_HOME"] = Language::Java.java_home("25")
-    system "ant", "linux"
+    ENV["JAVA_HOME"] = Language::Java.java_home
+    system "ant"
+    system "ant", "package-linux", "-f", "build_release.xml"
     libexec.install Dir["release/Linux/BEAST_X_v*/*"]
     pkgshare.install_symlink libexec/"examples"
     bin.install Dir[libexec/"bin/*"]
 
-    env = Language::Java.overridable_java_home_env("25")
+    env = Language::Java.overridable_java_home_env
     env["PATH"] = "${JAVA_HOME}/bin:${PATH}" if OS.linux?
     bin.env_script_all_files libexec/"bin", env
     inreplace libexec/"bin/beast", "/usr/local", HOMEBREW_PREFIX
@@ -47,18 +47,16 @@ class Beast < Formula
     inreplace "testUCRelaxedClockLogNormal.xml", 'chainLength="10000000"',
                                                  'chainLength="100000"'
 
-    # OpenCL is not supported on virtualized arm64 macOS and causes all beast commands to fail
-    if OS.mac? && Hardware::CPU.arm? && Hardware::CPU.virtualized?
-      output = shell_output("#{bin}/beast testUCRelaxedClockLogNormal.xml 2>&1", 255)
-      assert_match "OpenCL error: CL_INVALID_VALUE", output
-      return
-    end
-
     system bin/"beast", "testUCRelaxedClockLogNormal.xml"
 
-    %w[ops log trees].each do |ext|
-      output = "testUCRelaxedClockLogNormal." + ext
-      assert_path_exists testpath/output, "Failed to create #{output}"
+    samples = (testpath/"testUCRelaxedClockLogNormal.log").read.lines.reject { |line| line.start_with?("#") }
+    columns = samples.shift.split
+    result = columns.zip(samples.last.split).to_h
+    assert_equal "100000", result.fetch("state")
+    %w[posterior prior likelihood].each do |statistic|
+      assert Float(result.fetch(statistic)).finite?, "Non-finite #{statistic}"
     end
+    assert_in_delta Float(result.fetch("prior")) + Float(result.fetch("likelihood")),
+                    Float(result.fetch("posterior")), 1e-5
   end
 end

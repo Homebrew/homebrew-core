@@ -1,8 +1,8 @@
 class Xgo < Formula
   desc "AI-native programming language that integrates software engineering"
   homepage "https://xgo.dev/"
-  url "https://github.com/goplus/xgo/archive/refs/tags/v1.7.5.tar.gz"
-  sha256 "aceb20c547645016b4feb33b7e32de79267f4796a0f26832d5b89e7329724afb"
+  url "https://github.com/goplus/xgo/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "f32d699348a7f549787941506060f9e217c160d4f0db683bde24866df2e4a9ff"
   license "Apache-2.0"
   head "https://github.com/goplus/xgo.git", branch: "main"
 
@@ -12,15 +12,23 @@ class Xgo < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "0a006c221de1b63e4e48fd0c93d54179c27bf14564a38e8f287a3eb4db406d21"
-    sha256 arm64_sequoia: "0a006c221de1b63e4e48fd0c93d54179c27bf14564a38e8f287a3eb4db406d21"
-    sha256 arm64_sonoma:  "0a006c221de1b63e4e48fd0c93d54179c27bf14564a38e8f287a3eb4db406d21"
-    sha256 sonoma:        "996f11ba46e98229ad0af218246941442aadf3009de31e3216dcb39294a9cf8f"
-    sha256 arm64_linux:   "13876585999db200c48d057e48fb2c899e0f927d65a6a323a88934d47df711c1"
-    sha256 x86_64_linux:  "d82b76666a996113c29ee2ed4933e2fa5d90a6a4112d888028b88ebf303de600"
+    manifest_sha256 "8b5d4d0eaf77d4968df6a113078c63b49ace0230fd860a0c4c6c361b405d9c32"
+    sha256 arm64_golden_gate: "d543f9354bef593b320c521b027c74798747eac5bae9359b39ef34a29b47b21c"
+    sha256 arm64_tahoe:       "d543f9354bef593b320c521b027c74798747eac5bae9359b39ef34a29b47b21c"
+    sha256 arm64_sequoia:     "d543f9354bef593b320c521b027c74798747eac5bae9359b39ef34a29b47b21c"
+    sha256 arm64_linux:       "839fcdc4e66e5d0e811e6a7437a88036b869fc8971283de2e18390393d3bc42e"
+    sha256 x86_64_linux:      "724e48ada069250018fd3745d07e282f65a1e145e644947ecdb8543c4d181fd5"
   end
 
   depends_on "go"
+
+  deny_network_access!
+
+  def fetch
+    cd "cmd" do
+      system "go", "mod", "download"
+    end
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"
@@ -31,7 +39,9 @@ class Xgo < Formula
       -X github.com/goplus/xgo/env.defaultXGoRoot=#{libexec}
     ]
 
-    system "go", "build", *std_go_args(ldflags:, output: libexec/"bin/xgo"), "./cmd/xgo"
+    cd "cmd" do
+      system "go", "build", *std_go_args(ldflags:, output: libexec/"bin/xgo"), "./xgo"
+    end
 
     # gop is a symlink to xgo
     (libexec/"bin").install_symlink "xgo" => "gop"

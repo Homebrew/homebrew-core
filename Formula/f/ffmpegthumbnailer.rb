@@ -1,17 +1,19 @@
 class Ffmpegthumbnailer < Formula
   desc "Create thumbnails for your video files"
   homepage "https://github.com/dirkvdb/ffmpegthumbnailer"
-  url "https://github.com/dirkvdb/ffmpegthumbnailer/archive/refs/tags/v2.3.1.tar.gz"
-  sha256 "0691647dc054179c358794c643a0968f796d23c015d02283e6ce2cf4173d2e0a"
+  url "https://github.com/dirkvdb/ffmpegthumbnailer/archive/refs/tags/v2.4.2.tar.gz"
+  sha256 "56816a9e3f9fc2a86d37cbc970933f826937ddc4e48733748085ca72ffa776d6"
   license "GPL-2.0-or-later"
+  compatibility_version 1
   head "https://github.com/dirkvdb/ffmpegthumbnailer.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6fdc3033c32654fb6a6bd59bd206f4c965644e3671d09accd03890426f87dc2d"
-    sha256 cellar: :any, arm64_sequoia: "d14eb0c87ec7de12c91f47ff64ab5bc2173543352e25e8c165b7d7dc0320ce0d"
-    sha256 cellar: :any, arm64_sonoma:  "735269f986f912b1f1758fc291289b507edf07f36e5b99beb75e5b63acf2b32e"
-    sha256 cellar: :any, arm64_linux:   "b0825d8022c19995b9fe98e7b465b55dcefa11441de1b57b9d6c9171eb3040d7"
-    sha256 cellar: :any, x86_64_linux:  "ca28956efd0d6b2bc39f247417f3ee99a12c2be34055360afd28a552a0eed6b4"
+    manifest_sha256 "7bc2888d52705e5cafa4c2a36f71e808e4dda86d61e123aede87cad3c405cdac"
+    sha256 cellar: :any, arm64_golden_gate: "44ac2bd1a2ec8b9ef5735bb584d6e04e7b7818bde0504297bc05eab7f924d3d6"
+    sha256 cellar: :any, arm64_tahoe:       "7d65e981eb6264d0bedf3d2074a4237592584965338c96b8ad0caaef1f4973f5"
+    sha256 cellar: :any, arm64_sequoia:     "591a4c5834c966eebbe9169314522427c2eaccfcf2c3f63c9b2ef4836ff8276b"
+    sha256 cellar: :any, arm64_linux:       "e3fb44f5c0cc272abf81d8da91521f5cf3ade8925c4ae2894d2ec80b9f396bad"
+    sha256 cellar: :any, x86_64_linux:      "bd0df36ba23d5cdfc11efb0452b0ced7386f1acb01ad6ab5cb25dc21d0562961"
   end
 
   depends_on "cmake" => :build
@@ -19,6 +21,8 @@ class Ffmpegthumbnailer < Formula
   depends_on "ffmpeg"
   depends_on "jpeg-turbo"
   depends_on "libpng"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

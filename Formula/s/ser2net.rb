@@ -1,8 +1,8 @@
 class Ser2net < Formula
   desc "Allow network connections to serial ports"
   homepage "https://ser2net.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/ser2net/ser2net/ser2net-4.6.8.tar.gz"
-  sha256 "e651adcc4cc0d0ceaa36e5997dab9ea7f8aea732b4c87ba6018d2dcc88fbe8e3"
+  url "https://downloads.sourceforge.net/project/ser2net/ser2net/ser2net-4.6.11.tar.gz"
+  sha256 "0d941b70b1f52e51f0bf32c346acb211feb4bdbee9bf55001371779a16266539"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,12 +11,12 @@ class Ser2net < Formula
   end
 
   bottle do
-    sha256               arm64_tahoe:   "3c214f961d732a82ac62fe977dde82c7912de54d826b1e23990fc035572f4e02"
-    sha256               arm64_sequoia: "fd7227618e0430537da799a8e4dae00cd08c880aba27dfaf727f5df16d6faf39"
-    sha256               arm64_sonoma:  "9850a09ea9910b84cb9879ab4b7df9d77ca1e76b4315a7d863ea6ea8c303cf02"
-    sha256 cellar: :any, sonoma:        "ba8e0b026ac4be7f8e6db552172841afda4d5f4d14e75bc513b42d5ac97dd883"
-    sha256               arm64_linux:   "bbe0fa0064edb0b44ecec3d77ef667880961eadd37b10183f0f7b3d309b3622b"
-    sha256               x86_64_linux:  "29357f49e5e690898ace616231506a8dbfa9972d2f60385d67767f2170a371cc"
+    manifest_sha256 "7820584588de5d0465965c6fa00b504e0890f714ad92c144c3139d78fd5dd92a"
+    sha256 arm64_golden_gate: "6522f40f7f057ff6416cf295790b2292b5cab191aec53681c4de32e00a8fdad1"
+    sha256 arm64_tahoe:       "b2eb742f92ea3afbb60a30329731f3c6251e6b51574d64a92cce36b37341c70d"
+    sha256 arm64_sequoia:     "7cd42bc261bb1c861a4d5dc5dbc59a369d706cf74da472207d56f974459a94a7"
+    sha256 arm64_linux:       "249ddd8ab637384b22ec10d95c52459bf4092609da1bac9e2f33f03e3bf8dfb1"
+    sha256 x86_64_linux:      "610bb32b38896ca180dd5363aa94edd770e9558debf3b19a5d10092e45ed1f5f"
   end
 
   depends_on "gensio"
@@ -26,6 +26,8 @@ class Ser2net < Formula
   on_linux do
     depends_on "linux-pam"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--sysconfdir=#{etc}",

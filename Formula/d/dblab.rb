@@ -1,20 +1,27 @@
 class Dblab < Formula
   desc "Database client every command-line junkie deserves"
   homepage "https://dblab.app/"
-  url "https://github.com/danvergara/dblab/archive/refs/tags/v0.49.0.tar.gz"
-  sha256 "3119b20eb8b2a3bfc5ecbcbe20cbc84fa3990d18a011ea5a76ec9b2233fa3147"
+  url "https://github.com/danvergara/dblab/archive/refs/tags/v0.55.3.tar.gz"
+  sha256 "525bbfa80bf3a19584bb3850ba1cbd6ab13c89a3e893b3f760e04b9e5ee385ba"
   license "MIT"
   head "https://github.com/danvergara/dblab.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1a53aabd6a9b4f2406023dd3da1da568dbe5c92620262a8a0627e64e6c85b901"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1a53aabd6a9b4f2406023dd3da1da568dbe5c92620262a8a0627e64e6c85b901"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1a53aabd6a9b4f2406023dd3da1da568dbe5c92620262a8a0627e64e6c85b901"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "965af29539887b49a67df2d1b91b3d2cdcdf3f91694451e0ebe3c2a625294cae"
-    sha256 cellar: :any,                 x86_64_linux:  "da557124f0d31ee8d29a19551ce0bc64ddeaae0bdb7186b9cca1e23a5bfe5e79"
+    manifest_sha256 "b30203f7d4c8ae3f260cc96f5a6b7b1a6738e8d8dbb3dc83f4584caeadd7475c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "74c31d2dbd84b05df21f4c6bd41c22d6bb7a893bf0ecf239c74e010deb244662"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74c31d2dbd84b05df21f4c6bd41c22d6bb7a893bf0ecf239c74e010deb244662"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "74c31d2dbd84b05df21f4c6bd41c22d6bb7a893bf0ecf239c74e010deb244662"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f29a4d576ca1d62dec7ea54bcd66fa977d9031b6affeed0e55488581221927f6"
+    sha256 cellar: :any,                 x86_64_linux:      "134fa2d36138e7fdc96cd242d16ebb4a939dfc273443ed86b641b2aaa72bb9a1"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")

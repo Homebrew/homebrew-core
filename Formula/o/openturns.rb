@@ -1,19 +1,19 @@
 class Openturns < Formula
   desc "Probabilistic modelling and uncertainty quantification library"
   homepage "https://github.com/openturns/openturns"
-  url "https://github.com/openturns/openturns/archive/refs/tags/v1.27.3.tar.gz"
-  sha256 "6cd10e65682a09a5c8f7b40e3b4926d64fc93dcdff19c0e432ec843886cc1bc2"
+  url "https://github.com/openturns/openturns/archive/refs/tags/v1.28.tar.gz"
+  sha256 "8d81ed39004c06b7d5e628daca545a09e4f6b04f790ce33acd4146473b61e1fa"
   license "LGPL-3.0-or-later"
+  revision 1
   head "https://github.com/openturns/openturns.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "2f150a1b12c631f1d86abf83327222c98410292d937f35d4f38404be16cd0c0e"
-    sha256 arm64_sequoia: "ba3391c01827910522fca5736530d941911dacde3d870178e9cb2b7e144e6802"
-    sha256 arm64_sonoma:  "a284e8de20f151f73c7ca8e0e2a94bc6bcaf211b1a8e13dba02415383ebed5fa"
-    sha256 sonoma:        "62828cc8463fa2a7409bcfa9ca5deac8b927bb8c51124df23ce0ed1b4fd62435"
-    sha256 arm64_linux:   "510dd85645562892344ab26d036cabf02e5d4bf7e95c6affc7ac606ea49804dc"
-    sha256 x86_64_linux:  "a5c2832548ef87987705919b55382328f649b5b3332c66da834edf75d125a132"
+    manifest_sha256 "b15c2b1a4df4cf5ba32bc9d5346ec29eb8a71cee2b1afa04537f6d330f190b1c"
+    sha256 arm64_golden_gate: "0ffee060b3afd1532b361a773c2c91d60280c71d1c73d5f90346d18eef83e81b"
+    sha256 arm64_tahoe:       "17a15089d910c575ceb34661c9e11a5cfb84179b68329998abe5a3ca8ee11f16"
+    sha256 arm64_sequoia:     "0f96ce26d9d39faa1ec79b91bcd92fb461fd3fc1fa79e4be8337eadc51308012"
+    sha256 arm64_linux:       "eb3f8708109f4d01220253a42032e77509ba8220388da5aa7df9ada3e8d081e2"
+    sha256 x86_64_linux:      "a0359e9d3957d36bb2fb999023618928bc2a5aa70a5aef1f104693de0161d84a"
   end
 
   depends_on "boost" => :build
@@ -42,6 +42,8 @@ class Openturns < Formula
     depends_on "openblas"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DBUILD_PYTHON=OFF
@@ -49,7 +51,8 @@ class Openturns < Formula
       -DCMAKE_UNITY_BUILD_BATCH_SIZE=32
     ]
 
-    args << "-DBLA_VENDOR=#{OS.mac? ? "Apple" : "OpenBLAS"}"
+    blas_vendor = OS.mac? ? "Apple" : "OpenBLAS"
+    args << "-DBLA_VENDOR=#{blas_vendor}"
     args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args

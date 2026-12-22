@@ -1,41 +1,18 @@
 class Perbase < Formula
   desc "Fast and correct perbase BAM/CRAM analysis"
   homepage "https://github.com/sstadick/perbase"
+  url "https://github.com/sstadick/perbase/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "cd52449ef7ae4762effb577527a2f604f4ec20536b3550105104543535985949"
   license "MIT"
   head "https://github.com/sstadick/perbase.git", branch: "master"
 
-  stable do
-    url "https://github.com/sstadick/perbase/archive/refs/tags/v1.4.0.tar.gz"
-    sha256 "fc0d08964950381969a1cf12e1e1e39eb8edde26794b8d653e7d80b08180fc43"
-
-    uses_from_macos "xz" => :build
-    uses_from_macos "curl"
-
-    on_linux do
-      depends_on "zlib-ng-compat"
-    end
-
-    # Resource to avoid building bundled curl, xz and zlib-ng
-    # Issue ref: https://github.com/rust-bio/hts-sys/issues/23
-    resource "hts-sys" do
-      url "https://static.crates.io/crates/hts-sys/hts-sys-2.2.0.crate"
-      sha256 "e38d7f1c121cd22aa214cb4dadd4277dc5447391eac518b899b29ba6356fbbb2"
-
-      livecheck do
-        url "https://raw.githubusercontent.com/sstadick/perbase/refs/tags/v#{LATEST_VERSION}/Cargo.lock"
-        regex(/name = "hts-sys"\nversion = "(\d+(?:\.\d+)+)"/i)
-      end
-    end
-  end
-
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "db301d59e5776cf75acdcd7d68d003d8079214e14e0ff919f7762def827a6404"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c9eb5021cc0e1b266849709483bcb0e19cf92ef262e2e3efe46e1d460801ed4a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "48e46a4060863bfb3ac7d4949e549e49fc0dd8952a2fa46ee2ea7db0f80bcae1"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e4221dcf8ff76d7104dd2facef196f88ded3ca23240fd7a8ec674c1ca07f2b2a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bed582fbd2dac3de2d846a82b1bb543b1a745f2c741709715e84ebbbab1e417b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ad1e22315efecbf08511298c1e24a6b48c489ad3a1ee7006ee287e2d23caffe5"
+    manifest_sha256 "13557d428950a2887fd8ed062d6a5b4fa686781e514e9a26d94c961f0a10d4b4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "740472180a309e41e7783ea1a76acacaac2f251d637c5da7c2e1dc397c4efa64"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3625d6f7852bf15c3621948bbcd77c5d7a32b3b7e0a43a11efacff3aedc67b8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "399f25725f74e47913e2cd73d8bc37572c3739eff8e6f6cb9af579c123f0d4c5"
+    sha256 cellar: :any,                 arm64_linux:       "80d11bb1187a0d1a508ab327d2548d69e687c32dcd2ea7bfc4a0370434df828e"
+    sha256 cellar: :any,                 x86_64_linux:      "363a70a57f3e3f421663d937bcc1a6580517b7b09cfac18b936c04ab5f045dda"
   end
 
   depends_on "cmake" => :build
@@ -43,35 +20,48 @@ class Perbase < Formula
   depends_on "rust" => :build
   depends_on "bamtools" => :test
 
-  uses_from_macos "bzip2"
-  uses_from_macos "llvm" # for `libclang`
+  uses_from_macos "llvm" => :build
 
   on_linux do
-    depends_on "openssl@3" # need to build `openssl-sys`
+    depends_on "zlib-ng-compat"
+  end
+
+  # Resource to avoid building bundled libraries
+  # Issue ref: https://github.com/rust-bio/hts-sys/issues/23
+  resource "hts-sys" do
+    url "https://static.crates.io/crates/hts-sys/hts-sys-2.2.1.crate"
+    sha256 "fc7e68eb880b02c80cfb41e8dc7904062a3ea7e27b7c4556e88d648dd2f038da"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/sstadick/perbase/refs/tags/v#{LATEST_VERSION}/Cargo.lock"
+      regex(/name = "hts-sys"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    # Workaround to support newer LLVM
+    hts_sys_version = File.read("Cargo.lock")[/name = "hts-sys"\nversion = "(\d+(?:\.\d+)+)/i, 1]
+    odie "Remove `cargo update`!" if build.stable? && Version.new(hts_sys_version) >= "2.2.1"
+    system "cargo", "update", "hts-sys", "--precise", resource("hts-sys").version.to_s
+
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm") if OS.linux?
 
-    if build.stable?
-      # TODO: remove this check when bump-formula-pr can automatically update resources
-      hts_sys_version = File.read("Cargo.lock")[/name = "hts-sys"\nversion = "(\d+(?:\.\d+)+)"/i, 1]
-      odie "Resource `hts-sys` version needs to be updated!" if resource("hts-sys").version != hts_sys_version
+    # Workaround to disable building bundled zlib-ng in "gzp -> flate2"
+    inreplace "Cargo.toml",
+              /^(gzp = )("[\d.]+")$/,
+              '\1{ version = \2, default-features = false, features = ["deflate_zlib", "libdeflate"] }'
 
-      # Workaround to disable building bundled zlib-ng in "gzp -> flate2"
-      inreplace "Cargo.toml",
-                /^(gzp = )("[\d.]+")$/,
-                '\1{ version = \2, default-features = false, features = ["deflate_zlib", "libdeflate"] }'
-
-      # Workaround to disable building bundled curl, xz and zlib-ng in "rust-htslib -> hts-sys"
-      resource("hts-sys").stage(buildpath/"hts-sys")
-      inreplace "hts-sys/Cargo.toml" do |s|
-        s.gsub!(/^features = \[\s*"static-curl",\s*"static-ssl",/, "features = [")
-        s.gsub!(/^features = \[\s*"static"\s*\]$/, "")
-        s.gsub!(/^features = \[\s*"zlib-ng",\s*"static",\s*\]$/, "")
-      end
-      args = %w[--config patch.crates-io.hts-sys.path="hts-sys"]
-    end
+    # Workaround to disable building bundled zlib-ng in "rust-htslib -> hts-sys".
+    # Other bundled libraries are already disabled via "default-features = false"
+    resource("hts-sys").stage(buildpath/"hts-sys")
+    inreplace "hts-sys/Cargo.toml", /^features = \[\s*"zlib-ng",\s*"static",\s*\]$/, ""
+    args = %w[--config patch.crates-io.hts-sys.path="hts-sys"]
 
     system "cargo", "install", *args, *std_cargo_args
     pkgshare.install "test"

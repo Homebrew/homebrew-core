@@ -12,6 +12,7 @@ class Libdrm < Formula
   end
 
   bottle do
+    manifest_sha256 "e859499635da9d72f758fef0c21d9b7daa52fcb30f8bf8b3a3bc414d2c9e8946"
     sha256 arm64_linux:  "fba5a1874a97e7adb5d40ed5ef06c78bbd51a98af552969236185d10b94f51a9"
     sha256 x86_64_linux: "15bdbc03878918cd5e42e73d3c9f27872981de5ba955372dac71344e0ceeb7e5"
   end
@@ -22,6 +23,8 @@ class Libdrm < Formula
   depends_on "pkgconf" => :build
   depends_on "libpciaccess"
   depends_on :linux
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dcairo-tests=disabled", "-Dvalgrind=disabled", *std_meson_args

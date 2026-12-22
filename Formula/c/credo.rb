@@ -6,22 +6,28 @@ class Credo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f4f03983a52bfb2685befc67359c58fe72e89494a138a7958a80de8dc236d327"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "37378aca16a01f33c71c2a1cf5ae810f2988dfac5aa920c916614d34b63afcee"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "41aef431478b7d37fb76857b4061d053ebafd34d5b906ff89495695df2fbdd11"
-    sha256 cellar: :any_skip_relocation, sonoma:        "42811b551a0aaa0f3bc0d14b2c92e5f324bd7df9a6a15887ca3ecd314e0d8880"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d46a695ed4be43bc7fe66c60c3e028965f1b786d13887dc8ebe9ea87a72b368d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9485206192d9b19d1de67610b147c9c89a4b095ea40338c16b868000528f9075"
+    manifest_sha256 "1da73a979d6b952c6f094e594c8592c46cfa79114496f04eb59e4414e84bdbe1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c3a6aa0cae7638b760484fa7eeadf6235c32e42235267e1fb14779d1bbd5fb8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f4f03983a52bfb2685befc67359c58fe72e89494a138a7958a80de8dc236d327"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37378aca16a01f33c71c2a1cf5ae810f2988dfac5aa920c916614d34b63afcee"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "41aef431478b7d37fb76857b4061d053ebafd34d5b906ff89495695df2fbdd11"
+    sha256 cellar: :any_skip_relocation, sonoma:            "42811b551a0aaa0f3bc0d14b2c92e5f324bd7df9a6a15887ca3ecd314e0d8880"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d46a695ed4be43bc7fe66c60c3e028965f1b786d13887dc8ebe9ea87a72b368d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9485206192d9b19d1de67610b147c9c89a4b095ea40338c16b868000528f9075"
   end
 
   depends_on "elixir"
 
+  deny_network_access!
+
+  def fetch
+    system "mix", "deps.get", "--only", "prod"
+  end
+
   def install
     ENV["MIX_ENV"] = "prod"
-    ENV["MIX_HOME"] = buildpath/".mix"
-    ENV["HEX_HOME"] = buildpath/".hex"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
 
-    system "mix", "deps.get", "--only", "prod"
     system "mix", "compile"
     system "mix", "escript.build"
 

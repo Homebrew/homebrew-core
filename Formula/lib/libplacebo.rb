@@ -3,31 +3,34 @@ class Libplacebo < Formula
 
   desc "Reusable library for GPU-accelerated image/video processing primitives"
   homepage "https://code.videolan.org/videolan/libplacebo"
-  url "https://code.videolan.org/videolan/libplacebo/-/archive/v7.360.1/libplacebo-v7.360.1.tar.bz2"
-  sha256 "937aa5eeea596798b3274d362de2e3bd32bc537a66d149dd85043349c74dffb6"
+  url "https://code.videolan.org/videolan/libplacebo/-/archive/v7.387.0/libplacebo-v7.387.0.tar.bz2"
+  sha256 "14ceeeb14d1c08fcdb1a782a06129da11f842c6fddbf3a43c1c4061406ad03d2"
   license "LGPL-2.1-or-later"
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.videolan.org/videolan/libplacebo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "6575f7e22f75c946f5c831d2ff130b89aa275a2cdd4dbe7a0204590513b87b25"
-    sha256 cellar: :any, arm64_sequoia: "1fd6531a9de50d0121d1ff4ec67163dfb1dcb8c682d96c6587b960f04be0fe34"
-    sha256 cellar: :any, arm64_sonoma:  "8b89e9ee2c276bded52d69bbfc3b645625c975e9edc3ba93873c18d661ef241c"
-    sha256 cellar: :any, sonoma:        "a6a5f1fefe34a81d3fde35cdab8481899afc47b90efff12b912b0b1675f90861"
-    sha256               arm64_linux:   "b87acf6094dc3a89d9a942259ae453fec22a770aa3fab05dba2e3c2c71702558"
-    sha256               x86_64_linux:  "145b3ac56e39a1a925671872f5ec1176c568d518c643cf689ae66f33494d43b7"
+    manifest_sha256 "2c47ea830a9446d35f4752bc87ce179a774a5c003d8e9ca2f7e4657993057efe"
+    sha256 cellar: :any, arm64_golden_gate: "0e9ea5b942841c88eb8941ea2a38a5cafddd7a1210a482adf18196db40bd99f3"
+    sha256 cellar: :any, arm64_tahoe:       "ef19764cff218aade9c8cfadb88c9899efaac51c701b756cadb83d79164a8ce9"
+    sha256 cellar: :any, arm64_sequoia:     "a96048b194f3423ef6fc5c888fa349ea70979fb3135719b8c5290889ff6e44cd"
+    sha256 cellar: :any, arm64_linux:       "fc08a0bf041c5aa11c06a8e0802448f0f96292b372a45a41b9426f3ff5dec0bf"
+    sha256 cellar: :any, x86_64_linux:      "894e1ba117e487d7edabdd5b1e05a6ce38f07efbd39859c2c3239214b2adc864"
   end
 
   depends_on "fast_float" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "vulkan-headers" => :build
 
   depends_on "little-cms2"
   depends_on "shaderc"
   depends_on "vulkan-loader"
+
+  pypi_packages package_name:   "",
+                extra_packages: %w[glad2 jinja2]
 
   resource "glad2" do
     url "https://files.pythonhosted.org/packages/6e/5a/d62b24fe1c7c2f34e15c2aa4418a5327a8550fdc272999a59e0dddebc3ee/glad2-2.0.8.tar.gz"
@@ -40,9 +43,11 @@ class Libplacebo < Formula
   end
 
   resource "markupsafe" do
-    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
-    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+    url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
+    sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
+
+  allow_network_access! :build
 
   def install
     resources.each do |r|

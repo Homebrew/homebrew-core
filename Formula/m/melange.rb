@@ -1,8 +1,8 @@
 class Melange < Formula
   desc "Build APKs from source code"
   homepage "https://github.com/chainguard-dev/melange"
-  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.59.4.tar.gz"
-  sha256 "5dcfbd36e8629a5e66dc56b281a32bd4187b7f41149ae041a427b461a7131e4c"
+  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.67.0.tar.gz"
+  sha256 "4b8adfa45530e217437f68c073a6eca9049a4a82d95a2e15c55a0444cca7e753"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/melange.git", branch: "main"
 
@@ -12,14 +12,21 @@ class Melange < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f2116dd0282c780c04b3eb3ed337213d9ad5a932416c1d531c132ad87356fd39"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b3b75ffc78f61a8b0030cbd35f810ae285836f7959067f78eb22229aee19f4bd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "59cddfa34e8a9942c56ff93a2d29d786e5902bf27fa8fe45ab1d53247898488a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "994c85066ca3d7071217113b41631ef7b3ffa6c5632d9b4b79c4252aef68d5e2"
-    sha256 cellar: :any,                 x86_64_linux:  "49da6ecd41ad1da3981ce80c3a9db5fbc95c3dd895beea602f39e7ab2ccdf5b6"
+    manifest_sha256 "9a4a086f683534a1945e394fa0c6a4b2886c0916e41870d89b46a42e8e07cf44"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b6709b29eba81383b55494daddf9e6989864215e73f5629203efcf2414985e7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a39bcd907fab022f6423451719d9ab2fce5830e344f7fe98a562fc390636b6c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7ce1b90067745946d04776a850bf9bda86e9b3628d76c2d71f01d685050e6308"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "86f033672b08b9e15092c231e73fe6eef76641e0f79735e67fb55b4be38b46a7"
+    sha256 cellar: :any,                 x86_64_linux:      "cf469bcf455bba9f6f03aff42ae82094c6e30087bd31993a92863a23a0d2e8b8"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

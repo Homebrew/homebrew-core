@@ -8,8 +8,11 @@ class Bork < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "1ded2d6dee10c703be7cef5c821692cadf9b53de2700d831a1a144866e0aa4f6"
     sha256 cellar: :any_skip_relocation, all: "16ffe8fc8e92fb6b7a8563cf610e9ebef39bb4123b8c092087aba936df7ed44b"
   end
+
+  deny_network_access!
 
   def install
     man1.install "docs/bork.1"

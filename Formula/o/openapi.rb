@@ -1,21 +1,27 @@
 class Openapi < Formula
   desc "CLI tools for working with OpenAPI, Arazzo and Overlay specifications"
   homepage "https://www.speakeasy.com"
-  url "https://github.com/speakeasy-api/openapi/archive/refs/tags/v1.25.1.tar.gz"
-  sha256 "114bc52eb1087ff99bba8a6900d35c24543b9feecf5db42798df3813f9de51af"
+  url "https://github.com/speakeasy-api/openapi/archive/refs/tags/v1.28.1.tar.gz"
+  sha256 "be475890b4c86448225f81ddade8870329db16a6f2fd9164361fd6d55968860c"
   license "MIT"
   head "https://github.com/speakeasy-api/openapi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "91837ee2e43c8a13dda8b9fc480caa4bbea8fac0db6901297af7702428573939"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "91837ee2e43c8a13dda8b9fc480caa4bbea8fac0db6901297af7702428573939"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "91837ee2e43c8a13dda8b9fc480caa4bbea8fac0db6901297af7702428573939"
-    sha256 cellar: :any_skip_relocation, sonoma:        "03a38268210808559e6a6438b270ac6cc3bee37ab768e269b5d303e71c526eb9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "42b5434052f4f1eb8f114e6b716f3422da443cca1cc888e944fbecf5edd0f1a0"
-    sha256 cellar: :any,                 x86_64_linux:  "3a968c2b66351619c4a7bb7f294b9a1582fddce41ac165bd4bcd8625d84e420e"
+    manifest_sha256 "cd8c6b96c8dbbf311276d89c8cf8a171acaaabfdb805c2d08fc04ae4b730de51"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "302db710e32fb3f346dba707131dbcc1454ff35edd1ef9a250ce4eb0247fdf9b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "302db710e32fb3f346dba707131dbcc1454ff35edd1ef9a250ce4eb0247fdf9b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "302db710e32fb3f346dba707131dbcc1454ff35edd1ef9a250ce4eb0247fdf9b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b1b1697de16f582c4c4cdde8463327e1a05d4242a9dac51e20a499cb0faa3fef"
+    sha256 cellar: :any,                 x86_64_linux:      "9d1820fae7c28f1a0234487e9716c788c6d1c330373f150ce8871f59bb1e1cac"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/openapi"

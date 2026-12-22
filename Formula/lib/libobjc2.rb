@@ -4,8 +4,10 @@ class Libobjc2 < Formula
   url "https://github.com/gnustep/libobjc2/archive/refs/tags/v2.3.tar.gz"
   sha256 "5ead2276b42a534ac40437ce53b2231320b985539dc325453d93874be8d92869"
   license "MIT"
+  compatibility_version 1
 
   bottle do
+    manifest_sha256 "1a2db6a55f0801ea173a92f8d4b1a77728fcdc850abc39513b3597ce1ce58568"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "f3555edab456c1bc62c1d549893f3bf913382b7e3b8ab56b367d3d3d4ce212b9"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "c6d20fc9b954bab4b841f4249bf92440214685726aa61033b866791898b4e8d1"
   end
@@ -23,6 +25,8 @@ class Libobjc2 < Formula
   fails_with :gcc do
     cause "GCC Objective-C support is insufficient"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

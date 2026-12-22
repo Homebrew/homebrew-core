@@ -12,15 +12,23 @@ class SbomUtility < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f007f8c7f74412af69ca172963772a13d642e1781f8952374236cab1e7d727e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f007f8c7f74412af69ca172963772a13d642e1781f8952374236cab1e7d727e0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f007f8c7f74412af69ca172963772a13d642e1781f8952374236cab1e7d727e0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "5043e026f2fa13387e65c0cb95395558dd8c401e2b6407767862939ac40b50b0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7fa869c09216f41a2f034933ec94ad9dac9fe4283a44792b127670810ec70a90"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3dffa5b515f5f05d9001f3a5111148cb41f4816c5412abee43c9da1cb0fa356a"
+    manifest_sha256 "ac502e75fb52b30e49fd2e573ccc67e30839268804ba9d600e23171596a7a876"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d62991b662189d14662a87e297629fb663c454adcd6a365ff6935c0bd83d7f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f007f8c7f74412af69ca172963772a13d642e1781f8952374236cab1e7d727e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f007f8c7f74412af69ca172963772a13d642e1781f8952374236cab1e7d727e0"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "f007f8c7f74412af69ca172963772a13d642e1781f8952374236cab1e7d727e0"
+    sha256 cellar: :any_skip_relocation, sonoma:            "5043e026f2fa13387e65c0cb95395558dd8c401e2b6407767862939ac40b50b0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7fa869c09216f41a2f034933ec94ad9dac9fe4283a44792b127670810ec70a90"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3dffa5b515f5f05d9001f3a5111148cb41f4816c5412abee43c9da1cb0fa356a"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"

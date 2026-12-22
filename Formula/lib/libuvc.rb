@@ -1,29 +1,25 @@
 class Libuvc < Formula
   desc "Cross-platform library for USB video devices"
   homepage "https://libuvc.github.io/"
-  url "https://github.com/libuvc/libuvc/archive/refs/tags/v0.0.7.tar.gz"
-  sha256 "7c6ba79723ad5d0ccdfbe6cadcfbd03f9f75b701d7ba96631eb1fd929a86ee72"
+  url "https://github.com/libuvc/libuvc/archive/refs/tags/v0.0.10.tar.gz"
+  sha256 "a6ca56ce8688be5d593951476faf2e11a4e07d260ebd59596e7fd561ed8d7345"
   license "BSD-3-Clause"
   head "https://github.com/libuvc/libuvc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "f150b5d95ecef260fb7c6c2741fa52d102f8e9bd1712af32ebaf1785ec87dd39"
-    sha256 cellar: :any,                 arm64_sequoia:  "94deef8d9e60b29d70cc1348b58cade333270747562c2ea151dcad2893757a84"
-    sha256 cellar: :any,                 arm64_sonoma:   "fdde8f75b100e1b5c4880eade6ae2e1df144236a26a6757b59f935feadf45283"
-    sha256 cellar: :any,                 arm64_ventura:  "6708c80f52e02d433eb7bc74ff598b8c6cc4a7963fb70f3757252abe94b021be"
-    sha256 cellar: :any,                 arm64_monterey: "ad6af8f029ad6050565a30a2215b2e0a831d1acc0927cc032ba7b25754aa788b"
-    sha256 cellar: :any,                 arm64_big_sur:  "110f3c38356127a1109273f022bedb51c4ee5a7df8845c4940db9a203a131627"
-    sha256 cellar: :any,                 sonoma:         "71d65586d7c9129e23704c7ac10b5641c5705f357dd658f9e975865fac47d7a1"
-    sha256 cellar: :any,                 ventura:        "3463a43797458c0e8d63446c9b54c2e8df213ca290f5a8bc08e3a071e7dad884"
-    sha256 cellar: :any,                 monterey:       "e4dd5f0473e5f0f3a4d2b78f6b2b6fa556436055ef8a3d68d176a5b3afd3ca11"
-    sha256 cellar: :any,                 big_sur:        "d974f8a7c94e5c106fa9c8bff6f85c0237ee1396d3dc672969d2279840cc0fac"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "def3a9096bee642658354acfd0d061a84a5d7f5560334c4564a7f0fb608cb35c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "e5adfe4cf8c0151495c6d82c4a1efba89a92a8d43e3d32803d6c88d015e894cf"
+    manifest_sha256 "b6bf12684b20aeb076be01187813446dfc0242f4cc132f7245c9e8223932ba77"
+    sha256 cellar: :any, arm64_golden_gate: "ee156e54959dc9918abcb0a967e43882c97f202dcb337db06ee23134bb3f1d38"
+    sha256 cellar: :any, arm64_tahoe:       "004707b86d050a2251b35cd493328d990bef9d215ccbfb5cca94bb52b02fa1dc"
+    sha256 cellar: :any, arm64_sequoia:     "c67f5fba6633280d988d662d9a3defe581fe9fbc1206e1126b84593bbc83e333"
+    sha256 cellar: :any, arm64_linux:       "af30a1d670eaa5c446d9b3a95433c2f138509057188fec5fa4be3c2767281fda"
+    sha256 cellar: :any, x86_64_linux:      "25659624bd0e470bd79be4d1c0eb22a4d2fbeba71548f80d664486df94353ec7"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "libusb"
+
+  deny_network_access!
 
   def install
     # Workaround to build with CMake 4

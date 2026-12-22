@@ -1,47 +1,46 @@
 class Gdb < Formula
   desc "GNU debugger"
   homepage "https://www.gnu.org/software/gdb/"
-  url "https://ftpmirror.gnu.org/gnu/gdb/gdb-17.2.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/gdb/gdb-17.2.tar.xz"
-  sha256 "1c036c0d72e4b3d1fb5c94c88632add6f9d76f4d7c4d2ea793c12a9f19a3228c"
+  url "https://ftpmirror.gnu.org/gdb/gdb-18.1.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/gdb/gdb-18.1.tar.xz"
+  sha256 "cd9fc3fe2b47743840e42c1592d3d87f8302eb18639c0b8b4ba0898002e2348f"
   license "GPL-3.0-or-later"
+  revision 1
   compatibility_version 1
   head "https://sourceware.org/git/binutils-gdb.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "12341ca6f6b31162ec70586e0772257dae2fa2840a4081efd30af0c604379db7"
-    sha256 arm64_sequoia: "2feabbafc0fa519392852f4c683ac1f2ec77bfb206b8759c5d58a65aceca0a37"
-    sha256 arm64_sonoma:  "751ed85d1945ff8fd0892fda21fd0dd38a70138cb5ed8fda5c822ab90bacb6b1"
-    sha256 sonoma:        "c4ca53440086795fdb0ea5eb8609f278c412962259e4f02c0a27feb3d1151354"
-    sha256 arm64_linux:   "2c2b33885fd81a54aedf65f3783bca5b1ace11dff3824c6a738ccd2b0a5facfe"
-    sha256 x86_64_linux:  "1cd209394e560c53f14c50407459f242f1095e440fcff1bc4b456cac9aad8f8b"
+    manifest_sha256 "bdbc79f6d47b0c47b5be01d21b53fe627a0c28f15b18a2c13fc830d736f434f9"
+    sha256 arm64_golden_gate: "8dee7b8cc7eee80d35988b2ae17291083b8fd951209cb4f60afc9a4cfa8d3ceb"
+    sha256 arm64_tahoe:       "c616c89bff1382d9481cb51f8e3737f91684f7b9efd184eae0f4fc71749e6f7f"
+    sha256 arm64_sequoia:     "5ef8f3a5486ae4343d5ed0993d6a3b30f2b12899bdf94c73e522011528e6e097"
+    sha256 arm64_linux:       "4d9ed2a1b243b7b634b5170235cf8ee05a74f9f8718ea0014ce9d6c56e98fc86"
+    sha256 x86_64_linux:      "06dacef657717e6ee286ef592c41d618a25ad31637f5dcb3b5e86af3bb1efcd4"
   end
 
   depends_on "pkgconf" => :build
+  depends_on "texinfo" => :build
   depends_on "gmp"
   depends_on "mpfr"
-  depends_on "ncurses" # https://github.com/Homebrew/homebrew-core/issues/224294
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "readline"
   depends_on "xz" # required for lzma support
   depends_on "zstd"
 
   uses_from_macos "expat", since: :sequoia # minimum macOS due to python
-
-  # Workaround for https://github.com/Homebrew/brew/issues/19315
-  on_sequoia :or_newer do
-    on_intel do
-      depends_on "expat"
-    end
-  end
-
-  on_system :linux, macos: :ventura_or_newer do
-    depends_on "texinfo" => :build
-  end
+  uses_from_macos "ncurses"
 
   on_linux do
     depends_on "guile"
     depends_on "zlib-ng-compat"
+  end
+
+  # Work around `mvwaddstr` and `mvwaddnstr` in macOS ncurses writing nothing,
+  # which leaves TUI windows such as `layout regs` empty
+  patch do
+    file "Patches/gdb/macos-system-ncurses.patch"
+    type :unofficial
+    resolves "https://github.com/Homebrew/homebrew-core/issues/224294"
   end
 
   def install

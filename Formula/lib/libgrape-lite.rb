@@ -5,15 +5,21 @@ class LibgrapeLite < Formula
   sha256 "77b7f08ad10b26ec7e6f60bf90ab8281208758702a9e8d9dd00b1cd6f5560f39"
   license "Apache-2.0"
   revision 2
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "627453323fe0db452b85a864ca0173ee52fe9dbd8a5a34741c02afd885caf611"
-    sha256 cellar: :any,                 arm64_sequoia: "917d4cb3fd061144c28cd909922f6da05fdde433eba392b1686f4eb31b4d9b06"
-    sha256 cellar: :any,                 arm64_sonoma:  "48cf053978bdf705c4ea11eeaf8935a250ff53d46d04f67af71594de8e150a07"
-    sha256 cellar: :any,                 sonoma:        "6f2280e3c1b484230d53a631b45c2085379f5e1519e89a937b4b22041421f5bd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6f3c3bf46a28ebda8692ad43bde5af326cd2a93c28ad5e5ebf71bc8b24b1e0fe"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "958b7eb7dc114040a3275bc9be6c668c5529a31705810d330cfcab8f46ee3f18"
+    manifest_sha256 "ffc410f676dab2c1e934825ee287550d9b49ebcbc18591a987f0dbdc7e8681fa"
+    sha256 cellar: :any,                 arm64_golden_gate: "13b8b639b989ae3806b550d9646ead847a7b0ba79fcd07fe45f991d473f13b38"
+    sha256 cellar: :any,                 arm64_tahoe:       "627453323fe0db452b85a864ca0173ee52fe9dbd8a5a34741c02afd885caf611"
+    sha256 cellar: :any,                 arm64_sequoia:     "917d4cb3fd061144c28cd909922f6da05fdde433eba392b1686f4eb31b4d9b06"
+    sha256 cellar: :any,                 arm64_sonoma:      "48cf053978bdf705c4ea11eeaf8935a250ff53d46d04f67af71594de8e150a07"
+    sha256 cellar: :any,                 sonoma:            "6f2280e3c1b484230d53a631b45c2085379f5e1519e89a937b4b22041421f5bd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6f3c3bf46a28ebda8692ad43bde5af326cd2a93c28ad5e5ebf71bc8b24b1e0fe"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "958b7eb7dc114040a3275bc9be6c668c5529a31705810d330cfcab8f46ee3f18"
   end
+
+  deprecate! date: "2026-11-21", because: :unmaintained
+  disable! date: "2027-05-21", because: :unmaintained
 
   depends_on "cmake" => [:build, :test]
   depends_on "gflags"
@@ -27,6 +33,8 @@ class LibgrapeLite < Formula
     type :unofficial
     resolves "https://github.com/alibaba/libgrape-lite/pull/181"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", *std_cmake_args

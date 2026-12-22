@@ -1,8 +1,8 @@
 class SignalCli < Formula
   desc "CLI and dbus interface for WhisperSystems/libsignal-service-java"
   homepage "https://github.com/AsamK/signal-cli"
-  url "https://github.com/AsamK/signal-cli/archive/refs/tags/v0.14.7.tar.gz"
-  sha256 "08b56db45109e351c8f41bd73e05bcb1e29bae9c51783d51b8c3c4996ac83a7b"
+  url "https://github.com/AsamK/signal-cli/archive/refs/tags/v0.14.11.tar.gz"
+  sha256 "91759ebe52801aa4d891c7dda1b4f66e44db5bf30313533aa39c4bcea7ad0b63"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,11 +11,12 @@ class SignalCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e3ce340f5a05132a27e42f7dd152d1a7613739ff93eaacb278845af46934495a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4de95d88bdcfa1f475d19db09804e777a244111fb2597000c55fc214ad9c73a6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "4a85b23ce3a18673a206dd47c1bdeafb986a686385258b01d2992117e6ca648c"
-    sha256                               arm64_linux:   "1e08d35808c020a77bf25be7689efac65640fc2acbdb0c5e639402b8238e9b23"
-    sha256                               x86_64_linux:  "952a0de34ddadf04208d389b6fd25bfff70a91a1a9fd6414fda2508ae8a321e5"
+    manifest_sha256 "878f76d03a8b63dc866c71ef6e54e65566214ae8de0a3258c70a5e7ebe58ad8e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "58f6391425bfd7e0694f30a320b58e0c061b79d34d02b81aceeb63db6dc8e645"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a33d77618d6b53c096f3afb3df75fcf6cdc76dcc6a6e526daa2de94766759d6b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ce7f5f2540826a19bf3819bbf63904038d8dfe31a183d78e22d8c3cdc83024c8"
+    sha256                               arm64_linux:       "04b66e756bf2d25ff1a3400d40a8445eea4b437ae385a30f6a02b797c5bcfbf0"
+    sha256                               x86_64_linux:      "18560154bde7f9576abe54d74192fa7638bd762adcd6239420a363e1a3f3df2a"
   end
 
   depends_on "asciidoc" => :build
@@ -24,11 +25,11 @@ class SignalCli < Formula
   depends_on "graalvm" => :build
   depends_on "gradle" => :build
   depends_on "protobuf" => :build
+  depends_on "python@3.15" => :build
   depends_on "rust" => :build
 
   uses_from_macos "libxslt" => :build
   uses_from_macos "llvm" => :build # For `libclang`, used by `boring-sys` crate
-  uses_from_macos "python" => :build
   uses_from_macos "zip" => :build
 
   on_linux do
@@ -36,14 +37,17 @@ class SignalCli < Formula
   end
 
   resource "libsignal-client" do
-    url "https://github.com/signalapp/libsignal/archive/refs/tags/v0.99.1.tar.gz"
-    sha256 "c6d92f2bc37902b7269fb9aac451e1047a87a812a9b7c37ba8a489ab6c6cd206"
+    url "https://github.com/signalapp/libsignal/archive/refs/tags/v0.108.8.tar.gz"
+    sha256 "d8b7aa94d158ee962b0bef9daed22a6f5d508a2626485405a5eef342956ebc39"
 
     livecheck do
       url "https://raw.githubusercontent.com/AsamK/signal-cli/refs/tags/v#{LATEST_VERSION}/libsignal-version"
       regex(/^v?(\d+(?:\.\d+)+)$/i)
     end
   end
+
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! [:build, :test]
 
   def install
     ENV["JAVA_HOME"] = if OS.mac?

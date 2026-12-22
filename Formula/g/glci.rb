@@ -1,28 +1,30 @@
 class Glci < Formula
   desc "Run GitLab CI/CD pipelines locally"
   homepage "https://gitlab.com/gitlab-org/ci-cd/runner-tools/glci"
-  url "https://gitlab.com/gitlab-org/ci-cd/runner-tools/glci/-/archive/v0.7.0/glci-v0.7.0.tar.gz"
-  sha256 "350367daf09af8da22b0d4376222bc004c43b372151d6206b3ce717857c15d62"
+  url "https://gitlab.com/gitlab-org/ci-cd/runner-tools/glci/-/archive/v0.9.0/glci-v0.9.0.tar.gz"
+  sha256 "fc9a1637fa368e921d9dc32c133cbe1c9335406ab5be7b3e98dafd986cb43e05"
   license "MIT"
   head "https://gitlab.com/gitlab-org/ci-cd/runner-tools/glci.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8d1f5670f585498e4a420a2fc85c973d59ce8ba036954f630447287a00d8a115"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8d1f5670f585498e4a420a2fc85c973d59ce8ba036954f630447287a00d8a115"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8d1f5670f585498e4a420a2fc85c973d59ce8ba036954f630447287a00d8a115"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f695ba8e6e82746d09316131b6f62a27670afbe7701b5ac94ee7e4fc13dd4542"
-    sha256 cellar: :any,                 x86_64_linux:  "3fef0c83ec9697ab4f1b25545b4cfd345ecb00c47a007dfd37b92c6f68a41346"
+    manifest_sha256 "44f6d00078fbeea5a615d03476a5828c2c9635b2998005bdd59f30fb255b837c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f0f621c8de4075cf515f95083610104585901fd2666f19d2185c920c4b9caa2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f0f621c8de4075cf515f95083610104585901fd2666f19d2185c920c4b9caa2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2f0f621c8de4075cf515f95083610104585901fd2666f19d2185c920c4b9caa2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ad9cf46cd450abf5172158d11cb2b305d14dfa3f9ee733d64d840e8d45149e68"
+    sha256 cellar: :any,                 x86_64_linux:      "c66c919c16454aa309439c4b765751d85b82a2121d77d55483294fd409c68620"
   end
 
   depends_on "go" => :build
 
-  deny_network_access! [:postinstall, :test]
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
-    ldflags = %W[
-      -X gitlab.com/gitlab-org/ci-cd/runner-tools/glci/pkg/version.Commit=#{tap&.user || "homebrew"}
-    ]
-    system "go", "build", *std_go_args(ldflags:), "./cmd/glci"
+    system "go", "build", *std_go_args, "./cmd/glci"
     generate_completions_from_executable(bin/"glci", "completion")
   end
 
@@ -41,6 +43,6 @@ class Glci < Formula
     YAML
     assert_match "test-job", shell_output("#{bin}/glci jobs")
     assert_match "test-job", shell_output("#{bin}/glci show --plain")
-    assert_match tap&.user || "homebrew", shell_output("#{bin}/glci version 2>&1")
+    assert_match "v#{version}", shell_output("#{bin}/glci version 2>&1")
   end
 end

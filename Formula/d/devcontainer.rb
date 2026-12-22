@@ -1,15 +1,18 @@
 class Devcontainer < Formula
   desc "Reference implementation for the Development Containers specification"
   homepage "https://containers.dev"
-  url "https://registry.npmjs.org/@devcontainers/cli/-/cli-0.89.0.tgz"
-  sha256 "49c7d71d40058f89e1fd8b019a193ed4215b7fc773c0f6273f7032a46cd33f4b"
+  url "https://registry.npmjs.org/@devcontainers/cli/-/cli-0.93.0.tgz"
+  sha256 "96000b6035ba7052213827f7ee0cefa30fb29531f7485384dfe7b1da3d5556d9"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e4f9e7e3aaa7e3554226407638d20b605d0e1d3c1b6a0497d9d77e75d6615303"
+    manifest_sha256 "df060591356d42b5c1ae163397ee892dd4cf821f728233c65e2b225119c0869a"
+    sha256 cellar: :any_skip_relocation, all: "054eafda26fd41a134f66046bd0df6af221fa06a30eeb520d5a190d1971bb451"
   end
 
   depends_on "node"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

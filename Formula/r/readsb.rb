@@ -1,17 +1,17 @@
 class Readsb < Formula
   desc "ADS-B decoder swiss knife"
   homepage "https://github.com/wiedehopf/readsb"
-  url "https://github.com/wiedehopf/readsb/archive/refs/tags/v3.16.16.tar.gz"
-  sha256 "33831b2718cf6b70f981e5a6e7d1412a25d6519f3047a99b3d203d7d713eecd6"
+  url "https://github.com/wiedehopf/readsb/archive/refs/tags/v3.16.22.tar.gz"
+  sha256 "52b29556674c69cdf54893c7c8445b82cbd423bcc1d08144c39117af2ab92810"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "346df9e91e771b7eaabb9c322a532b83f3e441417aa15a77236e12139aa7639c"
-    sha256 cellar: :any, arm64_sequoia: "3271582d402f0fede340dfff99e13f09d969125eb0d0ab195044b752aa66b11c"
-    sha256 cellar: :any, arm64_sonoma:  "27a08e51193bfa457db807eba040133107e9229642fb77af830dd692c370cbdf"
-    sha256 cellar: :any, sonoma:        "1fefbc8ae9bac0879e919bfa7a8a8aa66b69d7c9e00f0934e9bc54a03d3bd917"
-    sha256 cellar: :any, arm64_linux:   "ac9f7fb2d1471c3decf4232d6543841b0ed4ec0596c6863ce18be440a47200b1"
-    sha256 cellar: :any, x86_64_linux:  "dfde880221013eb9ad93c82ba8ec62bacc665e0ba293c40a6014a853f016bc66"
+    manifest_sha256 "9846c9a097badf85b440eb29870903e0cba4bf113947b399e0d7c71da296be39"
+    sha256 cellar: :any, arm64_golden_gate: "8da4cd495f58575d18324b9a8aa50fd18aa25d52fbf02d03e34bfd652dc4ce1c"
+    sha256 cellar: :any, arm64_tahoe:       "4bd91218cc03b35352e39bf08edeac015efe5b6d78940f6a5e722b37c01c7cc9"
+    sha256 cellar: :any, arm64_sequoia:     "bfe4773d2ed6298cd48db4a25b9fe627d83d05b1a2f695cac713f5c7c7c3cc88"
+    sha256 cellar: :any, arm64_linux:       "5169d788855d71528f58478f1c5a84ea18a5627752a6a65a6bb9dd66c8e819c9"
+    sha256 cellar: :any, x86_64_linux:      "11a25ef0fb60a106ff417df14c00245eff48bcc50c1a7c99a9e68f17de788b04"
   end
 
   depends_on "pkgconf" => :build
@@ -27,6 +27,8 @@ class Readsb < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     ENV["RTLSDR"] = "yes"

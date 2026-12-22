@@ -1,17 +1,18 @@
 class Hunspell < Formula
   desc "Spell checker and morphological analyzer"
   homepage "https://hunspell.github.io"
-  url "https://github.com/hunspell/hunspell/releases/download/v1.7.3/hunspell-1.7.3.tar.gz"
-  sha256 "433274dac0619cb00c2e18b43a3dd3a9d50da5b5613fa9b5c21781e35dd76bc1"
+  url "https://github.com/hunspell/hunspell/releases/download/v1.7.6/hunspell-1.7.6.tar.gz"
+  sha256 "9c650ace31d4d8cc1da925a9507c3de1d50f1a54857af2f72429f517d5d53467"
   license any_of: ["MPL-1.1", "GPL-2.0-or-later", "LGPL-2.1-or-later"]
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "503e2e2d4928cbe8a5423b5ec26025fe60f31bdeecb6e9769562a169d4de9073"
-    sha256 cellar: :any,                 arm64_sequoia: "3451e2496f485ce24b516a73ede197f309566310c9bc3bb5ace06990097af14d"
-    sha256 cellar: :any,                 arm64_sonoma:  "5bc2814195ba15c75ba9ff3d133cf67c2e9274a8ddb5d4ca239acae77a354a8f"
-    sha256 cellar: :any,                 sonoma:        "f9e25acf39a97417f787b787f8c871484a3e97ae21941f4680fff26c5984dc27"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "90da5726acbdd84fe613c115e9e2ba452e5cd662e635f3dfee5a2fc1bc052e1d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "75d9ba5107a1726e8e2efe5273fa8332865fad6e5d6074db95f9d62fd01ca566"
+    manifest_sha256 "66ae66c3542809e6d9607a5fd459f99957d1886cda740624aa67bbe8bb6c2f52"
+    sha256 cellar: :any, arm64_golden_gate: "758f13e3e0cc168aec0e5d6145bd49607333a623cdf8c044a7794a4d153a9d66"
+    sha256 cellar: :any, arm64_tahoe:       "4d78ed9081b45b43e45abc361025acdf66eaa57b74825bf05a40196f0f145e08"
+    sha256 cellar: :any, arm64_sequoia:     "7fc71825c85bea935f4d3a365159543c40370c6211d7e5bb861a5de6511b1876"
+    sha256 cellar: :any, arm64_linux:       "6a78313bef94624260679982838a00603b681217dea27dd98e3eff4ae393121d"
+    sha256 cellar: :any, x86_64_linux:      "c953719ff9347151f38d3374bec68646700e5526e0ef1a6350a9f48079312235"
   end
 
   depends_on "gettext" => :build
@@ -27,6 +28,8 @@ class Hunspell < Formula
   conflicts_with "freeling", because: "both install 'analyze' binary"
 
   skip_clean "share/hunspell"
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules",

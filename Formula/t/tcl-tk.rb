@@ -1,11 +1,11 @@
 class TclTk < Formula
   desc "Tool Command Language"
   homepage "https://www.tcl-lang.org"
-  url "https://downloads.sourceforge.net/project/tcl/Tcl/9.0.4/tcl9.0.4-src.tar.gz"
-  mirror "https://fossies.org/linux/misc/tcl9.0.4-src.tar.gz"
-  sha256 "d0aed49230bc02a65c1e0229e65f34590a4b037ec40d546f32573b467f7551ea"
+  url "https://downloads.sourceforge.net/project/tcl/Tcl/9.1.0/tcl9.1.0-src.tar.gz"
+  mirror "https://fossies.org/linux/misc/tcl9.1.0-src.tar.gz"
+  sha256 "536c45543f64d6eb11832d97ba3494aacff046fbc5040273bd55258d0e448ff1"
   license "TCL"
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url :stable
@@ -13,22 +13,25 @@ class TclTk < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "5f827b236bad97d36743a3abfa75f746f998ccf4d6cf46e55b4ad167cccf14d6"
-    sha256 arm64_sequoia: "337f7db2e9c5b41a61cde887db2d02fe6293f76eedf81502783014b9922bef1e"
-    sha256 arm64_sonoma:  "83ece1e2a0f3d17e5ba0ed2d01203f357d25d008fcc1e3902c99e7200d652ea3"
-    sha256 sonoma:        "7814be4fc08ee90045ad3f6f1758982ab441f31bee964ddb876f6a5c6c6c8790"
-    sha256 arm64_linux:   "410d31028279d7a1d30dc73d4f6b012d54d837ab71cb6dadd1484932b7568b3b"
-    sha256 x86_64_linux:  "bb4f5dc50224e0e6ef9da8fd743964cf26dc43edaf9702c728272f8c839ed0b1"
+    manifest_sha256 "301c511663eda412c8c24329958b1216fb615ecd970fcee63a648236db4fec5a"
+    sha256 arm64_golden_gate: "e9dcfc12059b2fee336ef75e8b0c1d206d7a11f28e7548a16380e6f0f6651021"
+    sha256 arm64_tahoe:       "f6e3459c6d92274911c795f794e5cbae42be7f8d0a69a3b399eced8482ab6fb3"
+    sha256 arm64_sequoia:     "efe600abce3a5ea633349a78b04930a026f64ea2093943e1c45d47c0204b2232"
+    sha256 arm64_linux:       "c9838590fc6e10a10efd572ef90261fc7f534a43545240785cae59f518687d8d"
+    sha256 x86_64_linux:      "924b1b2be4276d84a569f25bd14f9e3c1b594a02386118155c507ff98fb2779c"
   end
 
   depends_on "libtommath"
-  depends_on "openssl@3"
 
   on_linux do
     depends_on "freetype" => :build
     depends_on "pkgconf" => :build
+    depends_on "fontconfig"
+    depends_on "harfbuzz"
     depends_on "libx11"
     depends_on "libxext"
+    depends_on "libxft"
+    depends_on "libxrender"
     depends_on "zlib-ng-compat"
   end
 
@@ -55,20 +58,10 @@ class TclTk < Formula
     end
   end
 
-  resource "tcltls" do
-    url "https://core.tcl-lang.org/tcltls/uv/tcltls-2.0-src.tar.gz"
-    sha256 "f1fa46067984c4096976f04f131fdea54c07ba45ce2b03a0697a0ea801e3a23a"
-
-    livecheck do
-      url "https://core.tcl-lang.org/tcltls/wiki/Download"
-      regex(/href=.*?tcltls[._-]v?(\d+(?:\.\d+)+)(?:[._-]src)?\.t/i)
-    end
-  end
-
   resource "tk" do
-    url "https://downloads.sourceforge.net/project/tcl/Tcl/9.0.4/tk9.0.4-src.tar.gz"
-    mirror "https://fossies.org/linux/misc/tk9.0.4-src.tar.gz"
-    sha256 "d7a146d2917eb8b5cc95276dbf0e3d03c7464d2b19c1675357857c989301dbb4"
+    url "https://downloads.sourceforge.net/project/tcl/Tcl/9.1.0/tk9.1.0-src.tar.gz"
+    mirror "https://fossies.org/linux/misc/tk9.1.0-src.tar.gz"
+    sha256 "772ce7a97c07c2db4c957c93af7ab4dff4bd3037772836b6afbcd0974023b3d6"
 
     livecheck do
       formula :parent
@@ -92,6 +85,8 @@ class TclTk < Formula
       end
     end
   end
+
+  deny_network_access!
 
   def install
     odie "tk resource needs to be updated" if version != resource("tk").version
@@ -148,16 +143,6 @@ class TclTk < Formula
       ln_s "#{lib}/tcllibc/macosx-x86_64-clang", "#{lib}/tcllibc/macosx-x86_64" if OS.mac?
     end
 
-    resource("tcltls").stage do
-      system "./configure", "--with-openssl-dir=#{formula_opt_prefix("openssl@3")}",
-                            "--prefix=#{prefix}",
-                            "--with-tcl=#{lib}",
-                            "--with-tclinclude=#{include}/tcl-tk",
-                            "--includedir=#{include}/tcl-tk",
-                            "--mandir=#{man}"
-      system "make", "install"
-    end
-
     resource("itk4").stage do
       itcl_dir = lib.glob("itcl*").last
       # Workaround to build non-release tarball by using TEA files from itcl
@@ -186,10 +171,16 @@ class TclTk < Formula
   def caveats
     <<~EOS
       The sqlite3_analyzer binary is in the `sqlite-analyzer` formula.
+      TclTLS extension is now in the `tcltls` formula.
     EOS
   end
 
   test do
+    if OS.mac?
+      ENV["CFFIXED_USER_HOME"] = testpath
+      (testpath/"Library/Caches").mkpath
+    end
+
     assert_match "#{HOMEBREW_PREFIX}/lib", pipe_output("#{bin}/tclsh", "puts $auto_path\n")
     assert_equal "honk", pipe_output("#{bin}/tclsh", "puts honk\n").chomp
 

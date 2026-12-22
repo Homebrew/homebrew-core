@@ -1,8 +1,8 @@
 class Ghalint < Formula
   desc "GitHub Actions linter"
   homepage "https://github.com/suzuki-shunsuke/ghalint"
-  url "https://github.com/suzuki-shunsuke/ghalint/archive/refs/tags/v1.5.6.tar.gz"
-  sha256 "1188047b654a86390d49b776153c1a7b3eddde30ebcc0d024dfab9585785b02b"
+  url "https://github.com/suzuki-shunsuke/ghalint/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "937ff5e7d975a3f2630be79e339258eae9fea1d2a42ff9845e0fc67f9ef18d6b"
   license "MIT"
   head "https://github.com/suzuki-shunsuke/ghalint.git", branch: "main"
 
@@ -12,15 +12,21 @@ class Ghalint < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dc6245ebb383c63ad0be81107c0a6d6082bd049c8733a488ce7f8750fca1a087"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dc6245ebb383c63ad0be81107c0a6d6082bd049c8733a488ce7f8750fca1a087"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "dc6245ebb383c63ad0be81107c0a6d6082bd049c8733a488ce7f8750fca1a087"
-    sha256 cellar: :any_skip_relocation, sonoma:        "fa7695f943362c7bc2c992a4193116a24b4b067eb95748118e4ddb6e4239ba6c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e3ae564117778a881047c0bc57755a117a6e6666e9d63d0a2c1964528f755605"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "92b02ec283b1788992a002e459295dc3c6303f3c3b8f60d1206537c2aefe5bee"
+    manifest_sha256 "a4b35012283157999b8499a962c2085fab6e5defec58db30c40266d33fad7c01"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "560814b4fbcc5a4fad30663658cd85cf9147095afa155a63f63d5f3f7f09259e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "560814b4fbcc5a4fad30663658cd85cf9147095afa155a63f63d5f3f7f09259e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "560814b4fbcc5a4fad30663658cd85cf9147095afa155a63f63d5f3f7f09259e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6795dff625a04bd70ba64b0a4f0714c8b3ab22b24bd597a28cc24d5645f50db6"
+    sha256 cellar: :any,                 x86_64_linux:      "365c76e78d5e346bbd4e5950b441fd486a306d860d62a4e85bf5733719a5f36c"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"

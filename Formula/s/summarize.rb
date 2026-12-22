@@ -1,19 +1,22 @@
 class Summarize < Formula
   desc "Multi-modal AI tool to extract and summarize content"
   homepage "https://summarize.sh"
-  url "https://registry.npmjs.org/@steipete/summarize/-/summarize-0.21.11.tgz"
-  sha256 "7f713e2ce97b1567edfad61dfa0b5df1625f7d561e6bbd927d41b35d6ba19ae6"
+  url "https://registry.npmjs.org/@steipete/summarize/-/summarize-0.29.1.tgz"
+  sha256 "44a811d2ab6ebee74ea5031ecbd29f69f2f72c64b051e2f4861e529d2453e86f"
   license "MIT"
   head "https://github.com/steipete/summarize.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "f6cd5841916ad4e858cd16288659c9bf75c150ea25db2296160421a32b644ea7"
+    manifest_sha256 "c7b47d94649f39b53d7a3b49721cebb261d7ad330387c65e5296f213a9cb6cae"
+    sha256 cellar: :any_skip_relocation, all: "3f41f207ededa426174a06ce39cf2b89940f11ac549f94439e3ca1902818d3c7"
   end
 
   depends_on "ffmpeg"
   depends_on "node"
   depends_on "tesseract"
   depends_on "yt-dlp"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

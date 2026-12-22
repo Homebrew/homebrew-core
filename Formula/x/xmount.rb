@@ -7,6 +7,7 @@ class Xmount < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "6b8e1ed689015e6fb08b24f7dadabf3f054f72d7a803e0ef23f2d0b9fb7aff57"
     sha256 arm64_linux:  "8d3444a83f6d79aa7b8034a4bcc93a3d2711b7209911ce0fd3b733011b94d2da"
     sha256 x86_64_linux: "fe78cd0d0609e30fa63acce7871b03734181cb931948485158b70b687082a1c8"
   end
@@ -18,6 +19,8 @@ class Xmount < Formula
   depends_on "libfuse"
   depends_on :linux # on macOS, requires closed-source macFUSE
   depends_on "zlib-ng-compat"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", *std_cmake_args

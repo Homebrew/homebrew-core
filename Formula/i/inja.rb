@@ -7,11 +7,14 @@ class Inja < Formula
   head "https://github.com/pantor/inja.git", branch: "main"
 
   bottle do
+    manifest_sha256 "407747dcc1b1bd1eb9cae25498e0a55d3d929f98911a11a23ebc53dbb493a5c8"
     sha256 cellar: :any_skip_relocation, all: "231ca1e3911473b3cad187701813504adcb75628d382b7bb80f08f481728315f"
   end
 
   depends_on "cmake" => :build
   depends_on "nlohmann-json"
+
+  deny_network_access!
 
   def install
     args = %w[

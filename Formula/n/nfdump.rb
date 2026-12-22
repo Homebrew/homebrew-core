@@ -1,18 +1,19 @@
 class Nfdump < Formula
   desc "Tools to collect and process netflow data on the command-line"
   homepage "https://github.com/phaag/nfdump"
-  url "https://github.com/phaag/nfdump/archive/refs/tags/v1.7.8.tar.gz"
-  sha256 "d9b881f7e3ecde281c1116e8330ae612d0e5adcd0e952f401b2045c6446a1232"
+  url "https://github.com/phaag/nfdump/archive/refs/tags/v1.7.10.tar.gz"
+  sha256 "9a1bc84eb484c7383eea3b48ad2abe5b9ffe7e90aab3fda7055aa3f64be0cc29"
   license "BSD-3-Clause"
   head "https://github.com/phaag/nfdump.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "e5d6b64b0cbecaa2cc585e8f387dc9194d02fe6991cf310c35c3d6dd54df3bcd"
-    sha256 cellar: :any,                 arm64_sequoia: "5ca8bd4545874a70900fd98e5696b129b46de6b0d54ea98c65c5777e5ec69d8a"
-    sha256 cellar: :any,                 arm64_sonoma:  "53da326cac8cc89db21970ce35d800a0ff6ab6f2d8888b70d16573e7a9c4cab8"
-    sha256 cellar: :any,                 sonoma:        "b08e1cfd6b72f2a75784bf3dd69688c6ab4614520631d62627267ae1ececf325"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "83ad503a74619c003a0ca0e045d94c2393aaf07c1aa6222dc6834249df04acb9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5fbf3db1dbea03ecd41ccecc432f93b12bac05585f40590a99f27e2fbf20150f"
+    rebuild 1
+    manifest_sha256 "094ae23ab703c2256ddbf1f530600a41b54d7213a4172a36d919679caffbdc89"
+    sha256 cellar: :any, arm64_golden_gate: "e503d3f84145d4f523be259654eb0aebc9259a36c9c7880d743dc2f987d2e38f"
+    sha256 cellar: :any, arm64_tahoe:       "8af6ec9421617e7dfb41fd2a8dcddc9221221896cd96b4bd09a2ba6e06efb2a4"
+    sha256 cellar: :any, arm64_sequoia:     "d929d7c54ab4f3f60b5959e3ffd9fb45675ede6741ec323f36126889d6ac8df5"
+    sha256 cellar: :any, arm64_linux:       "79b9079e2ee58183189bb647f56d5195e475b8123a631c72f84c1317b5470f32"
+    sha256 cellar: :any, x86_64_linux:      "76f14a3855d1205cc9be006866a7ed53d4dcb9b7313a9e3f724e83bee408ab14"
   end
 
   depends_on "autoconf" => :build
@@ -29,7 +30,13 @@ class Nfdump < Formula
     depends_on "libbsd"
   end
 
+  allow_network_access! :test
+
   def install
+    # FIXME: the macOS 27 SDK `fts.h` includes `<fts_compat.h>`, which resolves to the bundled
+    # `src/libnffile/fts_compat.h` instead, so build the bundled fts implementation there
+    ENV["ac_cv_header_fts_h"] = "no" if OS.mac? && MacOS.version >= :golden_gate
+
     system "./autogen.sh"
     system "./configure", "--enable-readpcap", "LEXLIB=", *std_configure_args
     system "make", "install"

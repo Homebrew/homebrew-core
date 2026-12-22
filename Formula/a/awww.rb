@@ -6,6 +6,7 @@ class Awww < Formula
   license "GPL-3.0-only"
 
   bottle do
+    manifest_sha256 "be814b467c4f3a098189e94c468e1aaaa8adeb650a7db5b41dce83e4690a7c0d"
     sha256 cellar: :any, arm64_linux:  "0f7a20bc3a33eb692f2efed463cac9e10d998d61d2a761573578703ae790d66b"
     sha256 cellar: :any, x86_64_linux: "8bffa733e52162073e1dce735235170c3b7960d93b954f31c439e9d88b83795f"
   end
@@ -17,6 +18,12 @@ class Awww < Formula
   depends_on "lz4"
   depends_on "wayland"
   depends_on "wayland-protocols"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "client")

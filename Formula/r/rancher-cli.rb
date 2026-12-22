@@ -1,8 +1,8 @@
 class RancherCli < Formula
   desc "Unified tool to manage your Rancher server"
   homepage "https://github.com/rancher/cli"
-  url "https://github.com/rancher/cli/archive/refs/tags/v2.15.1.tar.gz"
-  sha256 "99a9a459c2e366944d0fbc238b63077582b807b1cc5cb568653dacf13236b934"
+  url "https://github.com/rancher/cli/archive/refs/tags/v2.16.1.tar.gz"
+  sha256 "19f0b01d1d421bae7568e0b49a055fa3d676946eda4a62e52efef75beac6891b"
   license "Apache-2.0"
   head "https://github.com/rancher/cli.git", branch: "main"
 
@@ -15,14 +15,21 @@ class RancherCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "388b0727343e1da266bf8e2286e1783d29b89fc2edd7d9830dcbc03a5db52db5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3084525cc424ce77ed85b2d9a7001463c6e6b4c7744c30e7dcac840150223be0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a58759dbe1691e82955cf7959323b053351862ad8a355a76e0bdc717409a54bc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5314cfe75ddc555a05a93786c27c623583205b1e61f3a3710046103dfcd9b063"
-    sha256 cellar: :any,                 x86_64_linux:  "7bee5b23bc5527c15901c90e2e1cea2a017b7297b674265633fa84ff451f7e65"
+    manifest_sha256 "69b5f770a70aeb3d7e8d14324e46f19b78eaee025211b40d0834a77ce974544c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b6a871e3123537ecf8f29ebc9b209fb155bbf83d1cb9991ffb70eecdc1249cb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a06706f840837f95b0273f0b3848b1ec827abd60cd5a91d548481da098f0677d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "adff47c18271424648fa9a461a35e3c4a0b7d383291e7ea18d5f011d1c6ad19f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b489f768975d5b72c53671b740de4acaf49df014c9daa58b8011b3018769e1b2"
+    sha256 cellar: :any,                 x86_64_linux:      "f67b9a1b2ba757a11c45f9a9d773d7529f6b808c6250f7df2a50f13bc8449314"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.VERSION=#{version}", output: bin/"rancher")

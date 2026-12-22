@@ -1,20 +1,23 @@
 class Jhipster < Formula
   desc "Generate, develop and deploy Spring Boot + Angular/React applications"
   homepage "https://www.jhipster.tech/"
-  url "https://registry.npmjs.org/generator-jhipster/-/generator-jhipster-9.3.0.tgz"
-  sha256 "d827aced52b59e50573c4c2f5d24a0bd6d875e1f0b4942c1437f4f1c9da6c412"
+  url "https://registry.npmjs.org/generator-jhipster/-/generator-jhipster-9.5.0.tgz"
+  sha256 "64dcdae805fe39194b735f9dc14a5f4f8094a4e15c2d9d8c63bcd3619efb6fae"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "da539c1fa54eb73f1524e1b16ab3bc993927a42e4cf0593882c8cf966254ba74"
-    sha256 cellar: :any,                 arm64_sequoia: "da539c1fa54eb73f1524e1b16ab3bc993927a42e4cf0593882c8cf966254ba74"
-    sha256 cellar: :any,                 arm64_sonoma:  "da539c1fa54eb73f1524e1b16ab3bc993927a42e4cf0593882c8cf966254ba74"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c232e2a27fd279ac144bd9070670f8d70d2d55bd91402e36e4e7e1bafa5d08ee"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ef37dbc6cea836c7bcfe14d2cee71d38bf730ca7b13e3dcdd43fde2136ac6a2a"
+    manifest_sha256 "62af082b65f724ad5df69c5c23632cd995e6c737a2052615fedc3e95654c3e99"
+    sha256 cellar: :any,                 arm64_golden_gate: "5eb4e6e9fed211ac451ff0876ad528945997e752ea2996bbd88b1302432b83ef"
+    sha256 cellar: :any,                 arm64_tahoe:       "5eb4e6e9fed211ac451ff0876ad528945997e752ea2996bbd88b1302432b83ef"
+    sha256 cellar: :any,                 arm64_sequoia:     "5eb4e6e9fed211ac451ff0876ad528945997e752ea2996bbd88b1302432b83ef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dc7955dfd2eb00316207b590338a3211c73ac95f74caaba2f56580878459496c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d869e66b2203d295e6f685a80de66421073e29dd73756f6ff477342d067df0a6"
   end
 
   depends_on "node"
   depends_on "openjdk"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

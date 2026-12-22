@@ -1,8 +1,8 @@
 class I2p < Formula
   desc "Anonymous overlay network - a network within a network"
   homepage "https://geti2p.net"
-  url "https://github.com/i2p/i2p.i2p/archive/refs/tags/i2p-2.13.0.tar.gz"
-  sha256 "1ee645fe313f582f5b605f3e6e8587e952e8fbc9cd7489f0cd93fb68b2b53524"
+  url "https://github.com/i2p/i2p.i2p/archive/refs/tags/i2p-2.14.1.tar.gz"
+  sha256 "3db7a3fea2103fd79caf074d7608dfe83c5a026dff746282892805ad51ab7eaf"
   license :cannot_represent
 
   livecheck do
@@ -11,12 +11,12 @@ class I2p < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b9a640a2b009ff563a5098c51471c0681bd65eed2aac2d268078f236fe2c20a3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "139bc46c7051ee5c39deade64b89903727028175a40b2e92ccb69836cbef987b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "00bfae76bd558ffc637a2087bfddd46169decfa84499b8fb14f87439f0a2b4f2"
-    sha256 cellar: :any_skip_relocation, sonoma:        "cb9c41ff72b84952e996e7346dc50b649f9362f19d82f16f5ea16eff50de2458"
-    sha256 cellar: :any,                 arm64_linux:   "e8a493f7fd779bb26428d075295b5888d98d9cb6c4890f85474193f9de841ca6"
-    sha256 cellar: :any,                 x86_64_linux:  "2a677f937979daf5f00241aca7aa77d31bf8aaee0769a01e7349a5d1f40bf664"
+    manifest_sha256 "f801da3a99fe0405c7a0fda9c33e8ab5a15075f0b7bf443ca10f36d5f2bbf6b4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "793e798ff3a1ecb9b8ed8614db769b2e81f5c938c2f065dc161d6d3d202a1ae8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "00794a527eacd50af812e3b7eca0843a11e00559e950137cf87c767e56af1560"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1a2cca3beb80acd9de2ae5f4a3e1f4e2ba13b836d3876890bfee19068059c3d9"
+    sha256 cellar: :any,                 arm64_linux:       "83a09bc79380d3d7663575489ae2edbedff410481ebf8c9b0476a48b23eff9f1"
+    sha256 cellar: :any,                 x86_64_linux:      "a0d2fdc73661c8a47636b7750f22434eed69c06170160934c9d67a324794db09"
   end
 
   depends_on "ant" => :build

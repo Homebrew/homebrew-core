@@ -13,15 +13,27 @@ class Socat < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0b4a8646ec47193f827860cd0c2254b18e96bfaa88fa08fcffc9a08394d6ba81"
-    sha256 cellar: :any, arm64_sequoia: "7d6705023258039de58e71b4eae4343443dcc47ce151c25385f90542c24588be"
-    sha256 cellar: :any, arm64_sonoma:  "b9e5c820a3038987f99e4381c30473ae915a9d0039bc706bc29ebd4089ab837e"
-    sha256 cellar: :any, sonoma:        "918748776fd6d2be50f4982251544048a6e64f9e3c13b577f35530a14077c40f"
-    sha256 cellar: :any, arm64_linux:   "e3587d33ea8c68ad45babcfcb4b15ec291345d3c9eb4138dd807449722822474"
-    sha256 cellar: :any, x86_64_linux:  "70e101e17362a4f49ea45c3bc72ddb05f90b04824b3ae7ce5fec08de758a9e45"
+    rebuild 1
+    manifest_sha256 "8b76cd3f8f6bd29a624cdd93bcc01c314ef313a83bfd8048601c9105c7aa42e7"
+    sha256 cellar: :any, arm64_golden_gate: "8216d9bb5ee04d0c8c8099711a81846dbd5b90e8b012ba9be3205a5e4cd3be6d"
+    sha256 cellar: :any, arm64_tahoe:       "f59f7e2df3f1428f970cd4d7c260f316ff1378895319a6de915836d27eaf7ead"
+    sha256 cellar: :any, arm64_sequoia:     "31d9e7870de62e53e7735298a2f1757581053ddc78fddab97eec0a53097b999e"
+    sha256 cellar: :any, arm64_linux:       "fdb97fc1cb97cb27468ef27e9174aaa9a773200944917d1e73639256194014ba"
+    sha256 cellar: :any, x86_64_linux:      "f65c3124803b8f92bc474a82009327ed5420794cc82d0bccce827d065f94b909"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  # Apply Fedora patch to support OpenSSL 4.0. Same change is used by Debian
+  # (10-Use-OpenSSL-ASN1_STRING-accessor-functions-instead-o.patch)
+  patch do
+    url "https://src.fedoraproject.org/rpms/socat/raw/c0b6576097257ad24cd6f72948bada8bca9a588c/f/socat-1.8.1.0-openssl4.patch"
+    sha256 "66258fb1b1f65236ad8da8cbfb689485356423e7f280dc8e524dc012c11a5687"
+    type :unofficial
+  end
+
+  # Test connects to a remote host
+  allow_network_access! :test
 
   def install
     # NOTE: readline must be disabled as the license is incompatible with GPL-2.0-only,

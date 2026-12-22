@@ -1,8 +1,8 @@
 class Gperftools < Formula
   desc "Multi-threaded malloc() and performance analysis tools"
   homepage "https://github.com/gperftools/gperftools"
-  url "https://github.com/gperftools/gperftools/releases/download/gperftools-2.18.1/gperftools-2.18.1.tar.gz"
-  sha256 "d18d919175f9e4d740ace6b52f0f4f91284160c454e91b36ffd6456282a02206"
+  url "https://github.com/gperftools/gperftools/releases/download/gperftools-2.19.3/gperftools-2.19.3.tar.gz"
+  sha256 "7c8112efa6f7afb51d3ef0f4d5f307f16e8acd670bc63a88abf8260775d3eead"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class Gperftools < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "441be19e92f18df04aacfbe09dffe235c9bf8b070c5d5e3f8db6611c9890c23d"
-    sha256 cellar: :any,                 arm64_sequoia: "8cc759dba8cf08fe71fd36cf585b6a626bd22bd41718c26616eefa665443b383"
-    sha256 cellar: :any,                 arm64_sonoma:  "5dc611bd687d0b5b3ddadf2f200edcedad5d95b6f07d45324bb782e62d57d750"
-    sha256 cellar: :any,                 sonoma:        "96980b401d0332ec875685001597fee2a37006f40bd1e92d55bf53fa315c62bb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f6cf2911544eb57a83f4baeaf71e7b5e9b905af8c31d73461306cdf3bf5a728f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2dafaf048a2e362d06592fa527fba49a22eefa29f66c60edb14a10e9edbf0876"
+    manifest_sha256 "4f0f46578ff2bcee68b0e5be193d36043f3b7e9738a2a97f3a85e01b1cb74486"
+    sha256 cellar: :any, arm64_golden_gate: "057c3bd0bcd5c262a0ef5cac163de4972775a0f7c01788f62b332cff232371fa"
+    sha256 cellar: :any, arm64_tahoe:       "477269987e0cadd0b37c189417cb03068b81b39c0caef3ef8bdca9a7cff5d90f"
+    sha256 cellar: :any, arm64_sequoia:     "752546c6762d3f6bc3cd54946a25ca737738d31a8bbcf41557fecc05eb541a5a"
+    sha256 cellar: :any, arm64_linux:       "add4396d928ecf50f6bdf12d1861c0d9d40c94dc51d6db82ab1719ccfe8d9565"
+    sha256 cellar: :any, x86_64_linux:      "2a0de312c40194661384c021b40f37b023801224ef6d77604e1e306c8f4b352e"
   end
 
   head do
@@ -36,6 +36,8 @@ class Gperftools < Formula
     # https://github.com/gperftools/gperftools/blob/master/INSTALL
     depends_on "libunwind"
   end
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose" if build.head?

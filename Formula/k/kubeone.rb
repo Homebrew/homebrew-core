@@ -1,21 +1,27 @@
 class Kubeone < Formula
   desc "Automate cluster operations on all your environments"
   homepage "https://kubeone.io"
-  url "https://github.com/kubermatic/kubeone/archive/refs/tags/v1.14.3.tar.gz"
-  sha256 "24af68b7971592c95c67517d129098d2a1332bb88d64f8f1d180d07e5e4c1e8c"
+  url "https://github.com/kubermatic/kubeone/archive/refs/tags/v1.15.2.tar.gz"
+  sha256 "4d93eecdc77de36b7754df6980cc83d11d85965ab160526ed6592a3fd45b71e1"
   license "Apache-2.0"
   head "https://github.com/kubermatic/kubeone.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3addb3af6f2574921dc5f7124903c657e622177c5f39f8a27d0ccf7fb5eef147"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "22625a9730f22f1e4f6b4eb3838bd800575b61721edc1ddc37ae790d209d1a34"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "78053b6af184a209f4f6bcf466c1502a27b7eff3c660dd46b4623fd81ffac1f5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2cace3b1670b7a1502dc0672e5a25e17ab4c811328adde5c34f1549926388671"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ab3b3b23ebe81ebb7de82b06515d209cb671c0af31468be4033ffd9d7592c555"
-    sha256 cellar: :any,                 x86_64_linux:  "d1f1f0aa0fb03b50c413756f8804f7137fa88f86b7cfea7bdd50145935759dbb"
+    manifest_sha256 "964bcbe39dbaf918f2c4c05943865145877186fa5c4fc6c20514918c84c48ecd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c878068373dea920ff2f35c19af0af0f886f9920ddc4d0bf92cad1b43418812c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f86d51cefef2e8fbdd4d65271c5da250cb590c55a0c44edb0594e6c42896f93d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a27d6e1f462ee9de1b12ad6b26e23dd79377f01335904b61fe6fb525fc03c4ae"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "479ed7705721d6eeb496e515fc5337ca78b6e46b3e52c0924b80cb8a299303e7"
+    sha256 cellar: :any,                 x86_64_linux:      "c46bd315ef30dc10a6ffe7741f41a41a9b247cd5deee02ebe27a158c5f17dddc"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

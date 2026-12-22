@@ -1,26 +1,39 @@
 class Lxc < Formula
   desc "CLI client for interacting with LXD"
   homepage "https://ubuntu.com/lxd"
-  url "https://github.com/canonical/lxd/releases/download/lxd-6.9/lxd-6.9.tar.gz"
-  sha256 "c13dff67aa400d3cc4ef3a20344a500fa691263132ad9de843c5485caffe47dd"
+  url "https://github.com/canonical/lxd/archive/refs/tags/lxd-6.10.2.tar.gz"
+  sha256 "f30115cfa52e80c0129934da4bf37a7ad778528dd0fc1ddefaf4d111ff455d8e"
   license "AGPL-3.0-only"
+  compatibility_version 1
   head "https://github.com/canonical/lxd.git", branch: "main"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check releases instead of the Git
+  # tags. Upstream maintains multiple major/minor versions and the "latest"
+  # release may be for an older version, so we have to check multiple releases
+  # to identify the highest version.
   livecheck do
     url :stable
     regex(/^lxd-(\d+(?:\.\d+)+)$/i)
+    strategy :github_releases
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4495ea86693be3b3ac67a0be849e3d58b8fcb296d70a7f761b422a4335fb0e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a4495ea86693be3b3ac67a0be849e3d58b8fcb296d70a7f761b422a4335fb0e0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a4495ea86693be3b3ac67a0be849e3d58b8fcb296d70a7f761b422a4335fb0e0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "62dd6f409cf51a7643a0e1f3dedb29ea81e19ef91c32ef3284e1c840b0a0d2f5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "10ea2d97e1ae268002f154eaf3f49adf0d92958082934883a33e541f7f3e61f8"
-    sha256 cellar: :any,                 x86_64_linux:  "0dd6909ebb198e505c036430d9c86c9bfc1248b06329584439059c03257ec3ff"
+    manifest_sha256 "3e945e7adb62a4017e189a312dd9ce99ed2a6cea32015f69b06ed1915d8f9d8d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d8079f7dd8a84daa0e65880b49b23836bb7466374ce97364031c7e684d50826"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4d8079f7dd8a84daa0e65880b49b23836bb7466374ce97364031c7e684d50826"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4d8079f7dd8a84daa0e65880b49b23836bb7466374ce97364031c7e684d50826"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a4c38873af93fff3512d3680a432775a42dc84417776ac9648399baf1b10490f"
+    sha256 cellar: :any,                 x86_64_linux:      "1a9cd54b9133bee897517920fc3ba493eddea408cfa2f8e3d5026a622e982822"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./lxc"

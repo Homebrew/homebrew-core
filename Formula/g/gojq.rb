@@ -2,21 +2,27 @@ class Gojq < Formula
   desc "Pure Go implementation of jq"
   homepage "https://github.com/itchyny/gojq"
   url "https://github.com/itchyny/gojq.git",
-      tag:      "v0.12.19",
-      revision: "b7ebffbfc038677520df0bae4c8c2d877f88ffea"
+      tag:      "v0.12.21",
+      revision: "d12562d5df5ce08fad7b6389861dd3fd9d50d5db"
   license "MIT"
   head "https://github.com/itchyny/gojq.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8de3e810c66fed0188b58bef39125979ba6c4caf159401c8e2972efc340b76d7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8de3e810c66fed0188b58bef39125979ba6c4caf159401c8e2972efc340b76d7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8de3e810c66fed0188b58bef39125979ba6c4caf159401c8e2972efc340b76d7"
-    sha256 cellar: :any_skip_relocation, sonoma:        "47394fe55df1ddf2d82ba5c0a598c6639efa44c7888ed121db3667359a5cfe45"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1f24d5472b589c533aa56b8b10dd906d8d8ec5b0afc04c919074065b06b70608"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "710783baeebc1b41002428920e1f460c70cd8df53af3c1e47c030d3d291d1daf"
+    manifest_sha256 "7a430962178f3bba026a96821352e447f442f7065142c3ac49d39224f0452837"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7cadc5f6990fc3686a95aaec657a658565b47e34d828410b5a31c96bdc5474f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7cadc5f6990fc3686a95aaec657a658565b47e34d828410b5a31c96bdc5474f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cadc5f6990fc3686a95aaec657a658565b47e34d828410b5a31c96bdc5474f5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e7d4ee033fe3fbc972dd34310062a62cfd529090b7ebb89440a395ac6482c65f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8726f9adec2f9c3d31dd6ac159ae75069309c38fe4df0faca24615d224c317b8"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     revision = Utils.git_short_head

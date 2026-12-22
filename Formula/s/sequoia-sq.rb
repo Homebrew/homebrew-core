@@ -1,30 +1,25 @@
 class SequoiaSq < Formula
   desc "Sequoia-PGP command-line tool"
   homepage "https://sequoia-pgp.org"
-  url "https://gitlab.com/sequoia-pgp/sequoia-sq/-/archive/v1.4.0/sequoia-sq-v1.4.0.tar.gz"
-  sha256 "c856bfb0f0c94a1b8f4b72a04a6eff1e1d3d24c377cb0b1e495688e9aad8467a"
+  url "https://static.crates.io/crates/sequoia-sq/sequoia-sq-1.5.1.crate"
+  sha256 "4595a9049928871805149af80f27311fa7c735e3dfe53c91f738e04cddf195f1"
   license "LGPL-2.0-or-later"
   head "https://gitlab.com/sequoia-pgp/sequoia-sq.git", branch: "main"
 
-  livecheck do
-    url :stable
-    regex(/^v?(\d+(?:\.\d+)+)$/i)
-  end
-
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "e9e61d139b48df4a934d57d48e4cdb18d6e524204121ce04018a9aa7a2cb6fc5"
-    sha256 cellar: :any, arm64_sequoia: "04acde3c23daadeeea490a1a1165597720c25afab32ad5d167b04455800b8ac4"
-    sha256 cellar: :any, arm64_sonoma:  "13cbe320497f9f9540034e69d0afc7398a315f488b547f32aef83caf8e343f32"
-    sha256 cellar: :any, sonoma:        "190655e0e1e9f7367ebb1d9c066b559096355a84718d7676e3a61c1d4f8f1f0e"
-    sha256 cellar: :any, arm64_linux:   "94ba7de7db749cb3be45e591deff4ca4646a77099fd0f499770c35ea7e31b2cd"
-    sha256 cellar: :any, x86_64_linux:  "cecce68199801ece553c7ff977e6d676565b8509baed406af51922aa5de70260"
+    manifest_sha256 "bc3d598277173ac018d419689fdbb40062e3ba589af87bbb739a63dfd28566c2"
+    sha256 cellar: :any, arm64_golden_gate: "677a97d0480c29692bde9b13e3d29163340367e6e12eecad0627070f4f806bc4"
+    sha256 cellar: :any, arm64_tahoe:       "909e63eb01c02904e843d8e576848f37db6776787dbdce202d89ebb6a3930856"
+    sha256 cellar: :any, arm64_sequoia:     "76f0c91b25416971d230fbc1801e25804b0c58f6662e9b2a1d9d5751ec3ee16e"
+    sha256 cellar: :any, arm64_linux:       "266949aeec97d223a7fea756266a8335cd471cbb73f9ad5ab286e0046a272945"
+    sha256 cellar: :any, x86_64_linux:      "23e1de71887707e6289636c2c30df819c444b613acf8f1c4ad4c3fdfb6ea0943"
   end
 
   depends_on "capnp" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "llvm" => :build
   uses_from_macos "bzip2"
@@ -32,11 +27,18 @@ class SequoiaSq < Formula
 
   conflicts_with "sq", "squirrel-lang", because: "both install `sq` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     ENV["ASSET_OUT_DIR"] = buildpath
 
-    system "cargo", "install", "--no-default-features", *std_cargo_args(features: "crypto-openssl")
+    path = build.head? ? "tool" : "."
+    system "cargo", "install", "--no-default-features", *std_cargo_args(features: "crypto-openssl", path:)
     man1.install Dir["man-pages/*.1"]
 
     bash_completion.install "shell-completions/sq.bash" => "sq"

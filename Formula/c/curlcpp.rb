@@ -7,14 +7,16 @@ class Curlcpp < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "fe8f2d32c516113abdc6caa797a8d42f11ca2aa9fbb618043ec76cbbab0749a1"
-    sha256 cellar: :any,                 arm64_sequoia: "c436767f9b31dfaf4bcb0b173c8a05c338954f2cfe310cc6a5a4b0abd07f19e1"
-    sha256 cellar: :any,                 arm64_sonoma:  "cf6ac3204eff880beee1d8e79aad0fcff5df2a9a9c7599b969a313892ea0d579"
-    sha256 cellar: :any,                 arm64_ventura: "fc4bb565327be35db477f5c94e99ac541107af06b9139a42484aba7f631c00b2"
-    sha256 cellar: :any,                 sonoma:        "38e40220123c5b9ffde970e0ba30d802b54caef5782019935677f597829ec37a"
-    sha256 cellar: :any,                 ventura:       "5676d84a6ce7dc9f2a65f19cb8752ca24f5f974c27d315e421b7ca1e82bdcdbe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "15859545f41a80de5e299a010837b61f5c9b6cd77f9433ab595061009f932737"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c7b8f28ef1d8782146a24e1687c1044b5f10149c721b098bf4514f8186b9649d"
+    manifest_sha256 "a7630dd4c7681ef1b37453b1792eb603db78834b37d0e936932c403b875fa759"
+    sha256 cellar: :any,                 arm64_golden_gate: "5600048467266c261c46186a32e102feab79c76a07038a98536fe09965548828"
+    sha256 cellar: :any,                 arm64_tahoe:       "fe8f2d32c516113abdc6caa797a8d42f11ca2aa9fbb618043ec76cbbab0749a1"
+    sha256 cellar: :any,                 arm64_sequoia:     "c436767f9b31dfaf4bcb0b173c8a05c338954f2cfe310cc6a5a4b0abd07f19e1"
+    sha256 cellar: :any,                 arm64_sonoma:      "cf6ac3204eff880beee1d8e79aad0fcff5df2a9a9c7599b969a313892ea0d579"
+    sha256 cellar: :any,                 arm64_ventura:     "fc4bb565327be35db477f5c94e99ac541107af06b9139a42484aba7f631c00b2"
+    sha256 cellar: :any,                 sonoma:            "38e40220123c5b9ffde970e0ba30d802b54caef5782019935677f597829ec37a"
+    sha256 cellar: :any,                 ventura:           "5676d84a6ce7dc9f2a65f19cb8752ca24f5f974c27d315e421b7ca1e82bdcdbe"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "15859545f41a80de5e299a010837b61f5c9b6cd77f9433ab595061009f932737"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c7b8f28ef1d8782146a24e1687c1044b5f10149c721b098bf4514f8186b9649d"
   end
 
   depends_on "cmake" => :build
@@ -30,6 +32,8 @@ class Curlcpp < Formula
       resolves "https://github.com/JosephP91/curlcpp/pull/159"
     end
   end
+
+  allow_network_access! :test
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=SHARED", *std_cmake_args

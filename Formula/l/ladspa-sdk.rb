@@ -4,6 +4,7 @@ class LadspaSdk < Formula
   url "https://www.ladspa.org/download/ladspa_sdk_1.17.tgz"
   sha256 "27d24f279e4b81bd17ecbdcc38e4c42991bb388826c0b200067ce0eb59d3da5b"
   license "LGPL-2.1-only"
+  compatibility_version 1
 
   livecheck do
     url "https://www.ladspa.org/download/index.html"
@@ -12,12 +13,15 @@ class LadspaSdk < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "5c5c6a4bb88cdbd61159e8550a982a139fa1f1d72f331a9706f79e65d8b1eb2b"
     sha256 arm64_linux:  "c040c53ca46e36809ad0b9729b4fc3381d9ffb665bf9deb81726d27bb847170c"
     sha256 x86_64_linux: "f05cf54a06c2c0e50295cd52f63f5fc096a5812470e0a3248c790c228cd5db8f"
   end
 
   depends_on "libsndfile"
   depends_on :linux
+
+  deny_network_access!
 
   def install
     args = %W[

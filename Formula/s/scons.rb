@@ -6,12 +6,17 @@ class Scons < Formula
   url "https://files.pythonhosted.org/packages/42/b9/b7a5c88f348a0c34594d88100872c55fa1cae863ccb222c1c438341b5503/scons-4.11.1.tar.gz"
   sha256 "4210d1a80a62e986029208117991b6347ccaaaab37b67463a3ff31ee065dc487"
   license "MIT"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "85d173cb38af6698fda85e039969b97217ca2fb97ca4ec0411cc0737965586ed"
+    rebuild 1
+    manifest_sha256 "4ca2345b434f4998caa79882c45013e978a541a314b008f3dfe9175657d7a208"
+    sha256 cellar: :any_skip_relocation, all: "9002a5fbf5eac0ced22cebe209678f1ba8ac8a9b108ae8464f827a9c322e2ca2"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

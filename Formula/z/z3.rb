@@ -1,10 +1,10 @@
 class Z3 < Formula
   desc "High-performance theorem prover"
   homepage "https://github.com/Z3Prover/z3"
-  url "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.1.0.tar.gz"
-  sha256 "c433e1add0431c5edf1644bd9951c40588024d2d288f0e4215e5fcb6e3b4277d"
+  url "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.5.0.tar.gz"
+  sha256 "9de78863789c12a2ff50e6498634aee51590b022593cddbf03c5b645c53c9ff2"
   license "MIT"
-  compatibility_version 4
+  compatibility_version 7
   head "https://github.com/Z3Prover/z3.git", branch: "master"
 
   livecheck do
@@ -14,18 +14,18 @@ class Z3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5968f6ca3a4c4f2b12e4711b9ca7556fa65a82937f1af7a2a210456ab754adb7"
-    sha256 cellar: :any, arm64_sequoia: "7012e78ff0eb81f292949f7992afa7a64388c950151f3435fb4fed4e6926db39"
-    sha256 cellar: :any, arm64_sonoma:  "36ccc33c5688b5cd5fc08e16ecc769959b3a64095673a8c51e6fe7df6b9f4c9c"
-    sha256 cellar: :any, sonoma:        "c425f32bab80691b5f38e709fbe2c66de6cec21c393128829eab1b80bd0d98c1"
-    sha256 cellar: :any, arm64_linux:   "531a1a0d7fa7aefce9e8ea3311ebd64b1a2d3738997db2311c1afb5aa249debc"
-    sha256 cellar: :any, x86_64_linux:  "910d6637017f0fcef428944738466811290a242d34932b4253c2b2d222482b1f"
+    manifest_sha256 "40dedc4f1d5f1d6c729177547b7fcb732a48d8d24056e44aade7d46c2128a21d"
+    sha256 cellar: :any, arm64_golden_gate: "3f701b128694e43b8470d3214d48656055521c99f36c27921e179387e1d7053e"
+    sha256 cellar: :any, arm64_tahoe:       "09411c294eee312bdb0344e2cfce2496f3e7033755811edde68ddd6295672662"
+    sha256 cellar: :any, arm64_sequoia:     "9d81b4530fdd9a5c98cd0874f992f960fecc1408c2f367784b6ac513706d2326"
+    sha256 cellar: :any, arm64_linux:       "cda485742d609b711df8d358450043c5bc054417c1cc87e6ff34e0f7bcbaa8fe"
+    sha256 cellar: :any, x86_64_linux:      "047b780652ebb32e12b5e384945343145f00af789cea376df4048a5bf8924875"
   end
 
   depends_on "cmake" => :build
   # Has Python bindings but are supplementary to the main library
   # which does not need Python.
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
 
   # The following macOS conditional should be the inverse of LLVM's Z3 conditional
   on_ventura :or_older do

@@ -1,29 +1,37 @@
 class Zola < Formula
   desc "Fast static site generator in a single binary with everything built-in"
   homepage "https://www.getzola.org/"
-  url "https://github.com/getzola/zola/archive/refs/tags/v0.23.4.tar.gz"
-  sha256 "b8eb945dbafe1e73f1601c215ef1563b9b0a25097576ba48f646db8d75568e40"
+  url "https://github.com/getzola/zola/archive/refs/tags/v0.23.6.tar.gz"
+  sha256 "193db594222cd9c1097387ce17272cbbe672c3a894c263f6f4c436a7fedb379f"
   license "EUPL-1.2"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b107633dcee407e0b88cab7b663f6abf8062448f238e4407918ddae882ba641a"
-    sha256 cellar: :any, arm64_sequoia: "e4179ad07943b7259c087fea1236045443514aae652475c54a1eba9b7a13be6f"
-    sha256 cellar: :any, arm64_sonoma:  "cf6afb21f6dfa11137322899c5017b5b579b95294be71fef816c9c37c816c123"
-    sha256 cellar: :any, sonoma:        "5fc35fbbaf45c462b2c52e5eebe830af6a1c8b498127f276825c47bdc5d6d294"
-    sha256 cellar: :any, arm64_linux:   "f05951a7defe4afe529eeb75ffe9f027907a6f43970b2000786da8a67ac5256d"
-    sha256 cellar: :any, x86_64_linux:  "eaf2128bafeeb4e3fedde18ca57f4c4c884e1b84f297583b1644a969883e40ff"
+    rebuild 1
+    manifest_sha256 "bdcc61b95d1a1a1d945ec1607331a4a1dd550ebd135e99240715b82e5e6f43af"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "25a358005824b7a80415cf9db563ef19ed7586b35a641030c0b847a613c8b854"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "62df16c7c0498224e9627eea2cc45377f9340f01e7dbd9c4e96ddc647e720f74"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c3dac8098282cb1aa5c6c2f54725e6c77f0158fc4c22a85201864aa85c23e6f"
+    sha256 cellar: :any,                 arm64_linux:       "0dfc5cace092436085a47d97070c9df3e87ffc6e902bba925393bab4370e5888"
+    sha256 cellar: :any,                 x86_64_linux:      "9d028f5c1607a75666f6975f7ae2236a72b90e2c646727ddbd8abb600ebaf22e"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "oniguruma" # for onig_sys
 
-  on_linux do
-    depends_on "openssl@3" # Uses Secure Transport on macOS
+  deny_network_access!
+
+  def fetch
+    # Bump `giallo` which depends on deprecated `oniguruma`
+    # upstream commit: https://github.com/getzola/zola/commit/88deaf202b3aca0073c7094d604bf8ee1831becf
+    odie "Remove `giallo` workaround" if version > "0.23.6"
+    inreplace "Cargo.toml", 'giallo = {version = "0.5", features = ["dump"]}',
+                            'giallo = {version = "0.6", features = ["dump"]}'
+    system "cargo", "generate-lockfile"
+
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
-    ENV["RUSTONIG_SYSTEM_LIBONIG"] = "1"
     system "cargo", "install", *std_cargo_args
 
     generate_completions_from_executable(bin/"zola", "completion")

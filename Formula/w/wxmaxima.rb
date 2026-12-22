@@ -1,8 +1,8 @@
 class Wxmaxima < Formula
   desc "Cross platform GUI for Maxima"
   homepage "https://wxmaxima-developers.github.io/wxmaxima/"
-  url "https://github.com/wxMaxima-developers/wxmaxima/archive/refs/tags/Version-26.08.0.tar.gz"
-  sha256 "7524487ddf858eaba8d9e4d0fc2062bdb1d177b21183e5adfa78fc27929e57ce"
+  url "https://github.com/wxMaxima-developers/wxmaxima/archive/refs/tags/Version-26.12.1.tar.gz"
+  sha256 "eb3b4bd1e5c93c2b225b80bb8fde8acc1f8c41837d6c2d8c4ee20ffea93718a6"
   license "GPL-2.0-or-later"
   head "https://github.com/wxMaxima-developers/wxmaxima.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Wxmaxima < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "745e4c3b793ea1085d6d77d39923246d606a626470830b761e4826119d1b7e83"
-    sha256 arm64_sequoia: "f8f20af7e35443b1942c78c3bf2ba722b2a641b5476581be1b0dc03f6ab0dbf6"
-    sha256 arm64_sonoma:  "f7f073994c2bf377c9e28d44cc88017d6e42b5ef5e9c3bf0463675a281bb4563"
-    sha256 sonoma:        "0b810e7ca896a5fbb86073ec79441535fedaf9da8cc6844d15b3609c197fe82c"
-    sha256 arm64_linux:   "d62872047b3a8f09b7fc18f4dbb41a9c64be75e1f0a1f28b1fd10ab73694f02d"
-    sha256 x86_64_linux:  "3b589010ec149d95d83d88f82afb87564c31596494610b3ba4c547463a6fcfef"
+    manifest_sha256 "0fcceed48094ae1ae888c25118db646d6b7c6f380100229aa83c79e67b4dbdc8"
+    sha256 arm64_golden_gate: "e8205a5005bd0380023ee757c7c41f4281eef180e1e2907465b8b54cfd50f702"
+    sha256 arm64_tahoe:       "ac8696c567a145d38b411a95158c841c0e75ee48100c6c8fdd343fc9cb41a6ed"
+    sha256 arm64_sequoia:     "c81a32c39e57a6b2d7c2d2de68541bce98faec4a8ada8133fec4eac743ec41c3"
+    sha256 arm64_linux:       "e721f60905a4634e34797ef92d5787eb0a7ad60e83ac43e2b2b5d839cdcefe13"
+    sha256 x86_64_linux:      "c070db15224a61a81f5edc6ff9ec9ce1dce4a72bf4503611509e63f1a36b252e"
   end
 
   depends_on "cmake" => :build
@@ -46,12 +46,11 @@ class Wxmaxima < Formula
     EOS
   end
 
+  deny_network_access!
+
   def install
     # Disable CMake fixup_bundle to prevent copying dylibs
     inreplace "src/CMakeLists.txt", "fixup_bundle(", "# \\0"
-
-    # We don't build wxWidgets with wxWebRequest; guard the upstream caller.
-    inreplace "src/wxMaxima.cpp", "#if wxCHECK_VERSION(3, 1, 5)", "\\0 && wxUSE_WEBREQUEST"
 
     # https://github.com/wxMaxima-developers/wxmaxima/blob/main/Compiling.md#wxwidgets-isnt-found
     args = OS.mac? ? [] : ["-DWXM_DISABLE_WEBVIEW=ON"]
@@ -59,7 +58,7 @@ class Wxmaxima < Formula
     system "cmake", "-S", ".", "-B", "build-wxm", "-G", "Ninja", *args, *std_cmake_args
     system "cmake", "--build", "build-wxm"
     system "cmake", "--install", "build-wxm"
-    bash_completion.install "data/wxmaxima"
+    bash_completion.install (share/"bash-completion/completions").children
 
     return unless OS.mac?
 
@@ -79,9 +78,22 @@ class Wxmaxima < Formula
   end
 
   test do
-    wxmaxima = "#{bin}/wxmaxima"
-    wxmaxima = "#{Formula["xorg-server"].bin}/xvfb-run #{wxmaxima}" if OS.linux? && ENV.exclude?("DISPLAY")
-    assert_match "wxMaxima #{version}", shell_output("#{wxmaxima} --version 2>&1").chomp
-    assert_match "extra Maxima arguments", shell_output("#{wxmaxima} --help 2>&1", 1)
+    # Cannot run any useful test within macOS sandbox
+    wxmaxima = bin/"wxmaxima"
+    assert_path_exists wxmaxima
+    return if OS.mac?
+
+    IO.pipe do |read_io, write_io|
+      pid = spawn(formula_opt_bin("xorg-server")/"Xvfb", "-displayfd", write_io.fileno.to_s, write_io => write_io)
+      write_io.close
+      ENV["DISPLAY"] = ":#{read_io.read.strip}"
+      assert_match "wxMaxima #{version}", shell_output("#{wxmaxima} --version 2>&1").chomp
+      assert_match "extra Maxima arguments", shell_output("#{wxmaxima} --help 2>&1", 1)
+    ensure
+      if pid
+        Process.kill "TERM", pid
+        Process.wait pid
+      end
+    end
   end
 end

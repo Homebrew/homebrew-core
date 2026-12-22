@@ -11,6 +11,7 @@ class ZshLovers < Formula
   end
 
   bottle do
+    manifest_sha256 "3be3202b14f0ddd997dc4bf37cf445627dbd79b47a12c46a27cbc43f6f96231a"
     sha256 cellar: :any_skip_relocation, all: "78b619a87a59fb167481f7dbca50c19e8f09048faa3a09359d54345b4f503652"
   end
 

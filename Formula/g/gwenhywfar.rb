@@ -1,9 +1,10 @@
 class Gwenhywfar < Formula
   desc "Utility library required by aqbanking and related software"
   homepage "https://www.aquamaniac.de/rdm/projects/gwenhywfar"
-  url "https://www.aquamaniac.de/rdm/attachments/download/630/gwenhywfar-5.14.1.tar.gz"
-  sha256 "8916feaa99cb954f963f2cba8dd2dffe57cacf7f284daf00eab071aad6fe2ab3"
+  url "https://www.aquamaniac.de/rdm/attachments/download/664/gwenhywfar-5.14.4.tar.gz"
+  sha256 "55bad83e73e91446b1bfb931a7d0988d963072631be3f29957a5d4dc9b31e0cf"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
 
   livecheck do
     url "https://www.aquamaniac.de/rdm/projects/gwenhywfar/files"
@@ -13,12 +14,12 @@ class Gwenhywfar < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 arm64_tahoe:   "0064b8768502f583fd8ca6efb644af7b4951e36157f6f88951d7d8d617e98db2"
-    sha256 arm64_sequoia: "00562b743c4f8dad11ce5746934cad1ecd89d7c7794fb1b1536f8735be528210"
-    sha256 arm64_sonoma:  "f48b5464707113f0ea72a518904a46cf6967904ab82e7ceaa5f0084a03aef71a"
-    sha256 sonoma:        "d248c00aca75c6333b9edfd2d89f0e33f4d49835d53dd1f95ed723741751ff4c"
-    sha256 arm64_linux:   "6f5f7d2f098ca5b058b487c890bb4691921f0d9bed0cc86f74944ac60b02545e"
-    sha256 x86_64_linux:  "8141ecaa807eefbcc2e17f6989c4025788aae4f3111b8d83b40e04abfb19813f"
+    manifest_sha256 "804ed8358b5ff2b63d81270dbffd113605a11b0fb61c28bc18eab5cea1db4a5e"
+    sha256 arm64_golden_gate: "cfbe6e62a17071fce5540e2bbc2ad0b2b697f7ee1c8b2c33a65e5b39513da434"
+    sha256 arm64_tahoe:       "190807d994003112ea563b1362a2f38a76db7dac0a8a236f61785eecc2655df2"
+    sha256 arm64_sequoia:     "dfff70d53735882e0af8a5509738196a2a2c4958922ed6714ef600ef7a5bd801"
+    sha256 arm64_linux:       "cd419b2b210d9c5eb88180f89cc935e10db3e7ef01d4500331a421df02354acf"
+    sha256 x86_64_linux:      "51790f1f02bd224d73e972e46c007c89fe7447c03dc28170bedcbbec107511db"
   end
 
   depends_on "gettext" => :build
@@ -26,7 +27,7 @@ class Gwenhywfar < Formula
   depends_on "gnutls"
   depends_on "libgcrypt"
   depends_on "libgpg-error"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pkgconf" # gwenhywfar-config needs pkg-config for execution
   depends_on "qtbase"
 
@@ -38,6 +39,8 @@ class Gwenhywfar < Formula
 
   # Fix endianness handling for macos builds, emailed upstream about this patch
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Fix compile with newer Clang

@@ -1,8 +1,8 @@
 class Haproxy < Formula
   desc "Reliable, high performance TCP/HTTP load balancer"
   homepage "https://www.haproxy.org/"
-  url "https://www.haproxy.org/download/3.4/src/haproxy-3.4.4.tar.gz"
-  sha256 "b0c5053c4d46840ecdee3925736fe9a3de6472559b43c69183d70e593d9133df"
+  url "https://www.haproxy.org/download/3.5/src/haproxy-3.5.1.tar.gz"
+  sha256 "a3913d802e364dfe6be7d4ccea4b52960167b5a7060933a262b904b39242ec9f"
   license "GPL-2.0-or-later" => { with: "openvpn-openssl-exception" }
 
   livecheck do
@@ -11,14 +11,15 @@ class Haproxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a22c5be32a4674da61bbf13bf465d9b89a38e08e3282d5ac335cb16da1d4ad4b"
-    sha256 cellar: :any, arm64_sequoia: "5fa7462b8ea2f6d0dd9f1555a050d70fee6a2ad9ec2dec3e9ec00424aa1ecda1"
-    sha256 cellar: :any, arm64_sonoma:  "1ee9c94889c0d3c00d9e1addd5d4dcdf28d1f898dd337e40c17ba6db69b0092d"
-    sha256 cellar: :any, arm64_linux:   "57d656d0e364420709a64d5b399359d9d003ae16872c6660c7f6ca14bfb4580a"
-    sha256 cellar: :any, x86_64_linux:  "08b9aa1e60dd2212f7fc21eda32d6f3d3c7081fc1ab9021e4db29ebe8381d58a"
+    manifest_sha256 "f683d1a6562dece3d5a3ab1627011e577429e82d0db63b717bcabe2e04602e2a"
+    sha256 cellar: :any, arm64_golden_gate: "688bf7d3d4c026a547bcd9bff8837054a50fec4af1979119f3c7c8e7bcbe5fda"
+    sha256 cellar: :any, arm64_tahoe:       "1c287db80de147b5d0b2df78e0c977b420356126e6401fb7b645345ac500b0c4"
+    sha256 cellar: :any, arm64_sequoia:     "cbda34dfb54b746a23e1b25f772f9c6c9455263c2a25e6812427959f283432a4"
+    sha256 cellar: :any, arm64_linux:       "1e5d8bfbb0ea4f702fd6656514c8f8e5471f94ffb5b4eb009a2d219d2db48762"
+    sha256 cellar: :any, x86_64_linux:      "d27944d483b43376f8c4d327ff70897dd3e767a280af1733c6d0dbabac27ae78"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "libxcrypt"
@@ -26,6 +27,8 @@ class Haproxy < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %w[

@@ -1,21 +1,27 @@
 class Miller < Formula
   desc "Like sed, awk, cut, join & sort for name-indexed data such as CSV"
   homepage "https://github.com/johnkerl/miller"
-  url "https://github.com/johnkerl/miller/releases/download/v6.21.0/miller-6.21.0.tar.gz"
-  sha256 "d05b6edb506c16d448e9c66308b0169c80c93e0f3f2ef6ad248d22520684990f"
+  url "https://github.com/johnkerl/miller/releases/download/v6.25.0/miller-6.25.0.tar.gz"
+  sha256 "5b99a70cec396189c90b3dd7bf5b123fa3c52253b8a7cb78f2f868981996cca5"
   license "BSD-2-Clause"
   head "https://github.com/johnkerl/miller.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3887ac6b342f53eaa8c92f8a51e96e8ffadf3b2df11979e5addb31b5a25a9502"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b4be4e1b6ef9dee802b72ba1f397d57bba85e4cdd1f4b9b5d3a2328e206353d6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3915388a6c1334b285898a9dff8df2359ecf801baf40027fb67def6de803ccc4"
-    sha256 cellar: :any_skip_relocation, sonoma:        "36a9e686fcd4c2f54d604a37fc70316e1800e7b743dc81a4a5a55942da6cf4c5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c11495d2c6c448791a7adcdce76482e6d08e6ea7fead526a8edd41a41d34475e"
-    sha256 cellar: :any,                 x86_64_linux:  "92472be416628948acb0e2627976a29680d0222b69f4b62f2d673a5395e1a105"
+    manifest_sha256 "2dfcf8b06dbdd4574bf6a3e0d8a67b4dd2cc8476ab88c746d6c23477423282a0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "81a7fb7ad12c97651ab475d9b223b5edba66d66262897292f06231e91b392f3a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a89d0f62773e92d56862791a40502f8a6eb0af48b0a931d6c27ee3fc4e556358"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7202091aec6337458d07e7947e51a9291acd3c39080827b3edca168c217e735b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "27f369c4b5d55b0ab031e32aa6686639808702c043867a6bce01e7acec548fa6"
+    sha256 cellar: :any,                 x86_64_linux:      "4e935f841f10417855c5c51079a404ba447d8a79bf280ed1e53df08560f894a3"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "./configure", "--prefix=#{prefix}"

@@ -5,6 +5,7 @@ class Yuicompressor < Formula
   sha256 "3243fd79cb68cc61a5278a8ff67a0ad6a2d825c36464594b66900ad8426a6a6e"
   license "BSD-3-Clause"
   revision 1
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -13,10 +14,13 @@ class Yuicompressor < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "d95271ea535999b2186f405f50157b6a8d118d5e21521224350e862cc0309ee4"
     sha256 cellar: :any_skip_relocation, all: "85fa9d1169b77f59259088ebe086f6611f7d14b87216c4e3ed0090f3c04f34cd"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "yuicompressor-#{version}.jar"

@@ -4,7 +4,7 @@ class Wimlib < Formula
   url "https://wimlib.net/downloads/wimlib-1.14.5.tar.gz"
   sha256 "84221a3abd5b91228f15f8e6065c335a336237b5738197b75bf419eea561a194"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 4
 
   livecheck do
     url "https://wimlib.net/downloads/"
@@ -12,12 +12,12 @@ class Wimlib < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "77c03b228096892b70699b1eaf11ef1ce85d5803667331b29df0eb6f57d2421a"
-    sha256 cellar: :any, arm64_sequoia: "b3f5eab7475ed4a0aecec1197c0843c7e9c83ee77f7e7d6adc19c2c538d047e4"
-    sha256 cellar: :any, arm64_sonoma:  "82219b7fee13ddda4b299b30d64b3db2e9d0a67f9aec84c6ba6364b7f8cb9f33"
-    sha256 cellar: :any, sonoma:        "284d78f65dabe067d5aae734fa3eb27a2e0c527e07ef4c972650e1b8b36c3541"
-    sha256 cellar: :any, arm64_linux:   "edcf4ca1d66dfff2a979a9aa1019cead51fc86eba1327659fb80a374543910c2"
-    sha256 cellar: :any, x86_64_linux:  "182cacc7e7f132b7df8b7b894068b2d215f391a255de9fdbb5266c313b4c4ea7"
+    manifest_sha256 "067c98d293e0686da3f6decc809e987e2e04ae5f7930bd0c04653509fdf7dabf"
+    sha256 cellar: :any, arm64_golden_gate: "9d2731073bb69924b924592f344bf61bbc757888a7573faf5687ad6cf528da5d"
+    sha256 cellar: :any, arm64_tahoe:       "f997fd3e2319156056aa39ef0ace27864389243b32b34437f62df99455d9dcd5"
+    sha256 cellar: :any, arm64_sequoia:     "4be129d71302fe555ce10513ae20e18c638aa4e349766e698ca93976b10f3615"
+    sha256 cellar: :any, arm64_linux:       "c611e30cec1a1d15a9e0a5bfc09dd2c87f70d47a11ecf393af3f4d3ddff31006"
+    sha256 cellar: :any, x86_64_linux:      "fa3310d2dc0ba881b7af1fc0623746df73253e8c7520bbaf347554d28dec3f2b"
   end
 
   depends_on "pkgconf" => :build
@@ -26,6 +26,8 @@ class Wimlib < Formula
     depends_on "libfuse"
     depends_on "ntfs-3g"
   end
+
+  deny_network_access!
 
   def install
     args = %w[--disable-silent-rules]

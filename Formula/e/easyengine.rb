@@ -1,17 +1,17 @@
 class Easyengine < Formula
   desc "Command-line control panel to manage WordPress sites"
   homepage "https://easyengine.io/"
-  url "https://github.com/EasyEngine/easyengine/releases/download/v4.12.0/easyengine.phar"
-  sha256 "867bf82e1b583a807b1d1efa3a7cb40abc789d7a1a193397eb6d4a3301307aac"
+  url "https://github.com/EasyEngine/easyengine/releases/download/v4.16.1/easyengine.phar"
+  sha256 "8ecf5676eceea2f084b8535ff583e9b0fd92ec441733ea6609220d83ee34486d"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f37ec3f1ccd11901ea14f64a5b00762174880c36c319d6bd4d66f3844dd0273"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9f37ec3f1ccd11901ea14f64a5b00762174880c36c319d6bd4d66f3844dd0273"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9f37ec3f1ccd11901ea14f64a5b00762174880c36c319d6bd4d66f3844dd0273"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8bcca14b0293f51b8e43f59f0acf3475d7db93b93091b808a3cc9f3a7acb63b3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8bcca14b0293f51b8e43f59f0acf3475d7db93b93091b808a3cc9f3a7acb63b3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8bcca14b0293f51b8e43f59f0acf3475d7db93b93091b808a3cc9f3a7acb63b3"
+    manifest_sha256 "b8a95ce601801cfd91c5cf1f60460341e2b51c86a7a34d62eb61590b19ec4982"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29ae569dd298d4fba1c7ace986f9f78adf584d5c6740108e9d1d8424b5e5b183"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29ae569dd298d4fba1c7ace986f9f78adf584d5c6740108e9d1d8424b5e5b183"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "29ae569dd298d4fba1c7ace986f9f78adf584d5c6740108e9d1d8424b5e5b183"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e6c128cdc820481b6994aa2d5fe30f44cf763e7b95f0f5517d62566f8aba55a6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e6c128cdc820481b6994aa2d5fe30f44cf763e7b95f0f5517d62566f8aba55a6"
   end
 
   depends_on "dnsmasq"
@@ -23,6 +23,8 @@ class Easyengine < Formula
       pour_bottle? only_if: :default_prefix
     end
   end
+
+  deny_network_access!
 
   def install
     bin.install "easyengine.phar" => "ee"

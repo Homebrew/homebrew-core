@@ -1,22 +1,23 @@
 class Blueutil < Formula
   desc "Get/set bluetooth power and discoverable state"
   homepage "https://github.com/toy/blueutil"
-  url "https://github.com/toy/blueutil/archive/refs/tags/v2.13.0.tar.gz"
-  sha256 "d6beba603ab6638f72d9966aed33343f35cac441fc48a81c04fd532c844f170d"
+  url "https://github.com/toy/blueutil/archive/refs/tags/v2.14.0.tar.gz"
+  sha256 "8749883d52be4630c0b557656a487432050cc6e5d125f60d5b1efe646797d152"
   license "MIT"
   head "https://github.com/toy/blueutil.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c31d3a14d7db9bebfd0bc6db63cc175189c6bb715891a6f5b0bd4618f06f06b7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2d1d787bfda0fa2f1ed869851341fed5aec241e9910d49cf68d2fc45fb63b497"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6cbfdc8b46cdde4d61bbf221aa5a434e9320d30df95e930f0365d38709eab349"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "23f8456a3b7b9cce7e3f34b60ffa75727b58d772e552af3e0f7aea4627524daa"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2cff703f1c4f5826686dc1c948187a94b9130f9f367ec53fb765a193c953b602"
-    sha256 cellar: :any_skip_relocation, ventura:       "ca2cecb2e1d3c5138a89baff635c957a43f9bf019ad598d7b6c149f95f26a5cf"
+    manifest_sha256 "bedb7b75de49789b5147b419063d91ac33daf6aa80f33b5b870ff764d5327bfb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3e16d16825d3530b20a6609a20ba191c9c8abc65e52b7559addddbf76c63885"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b43fdbbf7e85765fc4413660e2293a44272415a3a0a1db182b659ce0a59e63de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "099043f1271741184a9cc4c17c77efcb87fdb936285ada725e6383205ff7edf3"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "34023bd362aeb9a5e4c6b1f0cbfec913bbef22d429e70220f7666c1b31db0303"
   end
 
   depends_on xcode: :build
   depends_on :macos
+
+  deny_network_access!
 
   def install
     # Set to build with SDK=macosx10.6, but it doesn't actually need 10.6

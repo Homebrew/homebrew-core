@@ -1,20 +1,27 @@
 class B4n < Formula
   desc "Terminal user interface (TUI) for Kubernetes API written in Rust"
   homepage "https://github.com/fioletoven/b4n"
-  url "https://github.com/fioletoven/b4n/archive/refs/tags/v0.5.7.tar.gz"
-  sha256 "4cd40d6bc08e69a880c924c290af90ad59b48211797dc8dc9daa586c362a2e90"
+  url "https://github.com/fioletoven/b4n/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "71b156e3cc42f0f07804e7ba956805e0fda0e92b6b5e2ccade9bbb37100e6916"
   license "MIT"
   head "https://github.com/fioletoven/b4n.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0fc8fbbb891dbdb72330e1de46d358848fafbf3ba014d67aa0fbeef67959b345"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "01b39d277c6dcb63b22e09f35f670484123da57c30eb807a2510b07cc9792d89"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0245557a655c9e8c2997c9591b1011ef2b4f156248a446002421d50380e4ea49"
-    sha256 cellar: :any,                 arm64_linux:   "fe1cc82f26eec4a44a77b3430577cde53cfc0b9931b70c50e3d428a7fd19fdc4"
-    sha256 cellar: :any,                 x86_64_linux:  "ed4f898c000499c4c400908cab1d7f2e02fce40d3b5cc2021423823e5a38a23e"
+    manifest_sha256 "38002fb5aa876ac40c8399da16e406ec14388efcff8a2044a5f90d3113826049"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f26be3e67de54ba88208997a18cdd3df66aa7bc5e94e9bcebc01cb8ced08d0cc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4635dc831031fb8ef436a129248ad88edad69a57e7b45518be908081afe6c6f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "18c2f4aeb9ba21c4c1d6fb0329b2646b5db4955e25ed9fb938532c1670577ad2"
+    sha256 cellar: :any,                 arm64_linux:       "c61d2aa9a7a3938f82d83c28f2eea249d57e0ba540f5d8561590ab4b567a8204"
+    sha256 cellar: :any,                 x86_64_linux:      "c6fed1b8e00f17ef06448a7ed0bfed63b52ddbe87b5e80e5c1e5c7c493078f64"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

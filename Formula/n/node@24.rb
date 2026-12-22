@@ -1,9 +1,10 @@
 class NodeAT24 < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v24.20.0/node-v24.20.0.tar.xz"
-  sha256 "2732fc3f588dd335cd6779c06864f7cd424bb1b5ff9a1743059a66c54f9ca4a1"
+  url "https://nodejs.org/dist/v24.24.0/node-v24.24.0.tar.xz"
+  sha256 "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd"
   license "MIT"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,31 +13,32 @@ class NodeAT24 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "743cd83a5fb64482e3674e399adde8584aea95def674bdcaf42ee7d12ed5fce6"
-    sha256 arm64_sequoia: "cffdebd98f59221fa87bdb3372fd0528a19aada4301feae110fc97cd3da0cf4c"
-    sha256 arm64_sonoma:  "e501bacb16749659da66ca589ab4a224cf2322f5cd0645f1ec3d44bef38daf6e"
-    sha256 sonoma:        "20a93dc7b38c4e4d9513eb84cfb87a59159902b7eb64089293451c91202d5ab2"
-    sha256 arm64_linux:   "ed89df1e02a83373b378946182d6acddfefb3c98aab5f869ca083722438ea732"
-    sha256 x86_64_linux:  "2e96492517028bb7a2db7d48d4dbe26a572fc27228aa92c3827ca26641b2a603"
+    manifest_sha256 "26f199a58ef262117f35bbeb7f424c52c1cf078e2ae91cb55640f71c5c53dd11"
+    sha256 arm64_golden_gate: "4ecfa1b41921966ee0c6381621f084d9f0088902e97379cfde203a18127551cc"
+    sha256 arm64_tahoe:       "62c7bd6b017f2fe261df7c359a9e860bc979f604446e0d548c73642fd2906fe9"
+    sha256 arm64_sequoia:     "98b6287511f32699c92ecc748b53fa979a595fee32aef57d94740a5c1f67e8bc"
+    sha256 arm64_linux:       "c91e6bba9f4fd027b944df923af8f089c0dee25eed973a04761cc4fd94819341"
+    sha256 x86_64_linux:      "900d64bef4c22db2f31434f0ed4941e1e8560606b999909fca08048e7d05ccee"
   end
 
   keg_only :versioned_formula
 
   # https://github.com/nodejs/release#release-schedule
-  # disable! date: "2028-04-30", because: :unsupported
-  deprecate! date: "2027-04-30", because: :unsupported
+  # Deprecation set 6 months before EOL and disable date set 6 months after EOL
+  deprecate! date: "2027-10-30", because: "is in maintenance and will be end-of-life on 2028-04-30"
+  disable! date: "2028-10-30", because: :unsupported
 
   depends_on "pkgconf" => :build
   depends_on "python@3.13" => :build
   depends_on "brotli"
   depends_on "c-ares"
   depends_on "hdrhistogram_c"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libnghttp2"
   depends_on "libnghttp3"
   depends_on "libngtcp2"
   depends_on "libuv"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "simdjson"
   depends_on "sqlite" # Fails with macOS sqlite.
   depends_on "uvwasi"
@@ -65,15 +67,27 @@ class NodeAT24 < Formula
     cause "needs GCC 12 or newer"
   end
 
+  # https://github.com/v8/v8/commit/f607706154eabc4a949628a88b38dbe95cd2274c
+  patch do
+    file "Patches/node/icu4c-79.patch"
+    directory "deps/v8"
+    type :unofficial # cherry-picked from V8 but not in node yet
+  end
+
+  allow_network_access! :test
+
   def install
     # make sure subprocesses spawned by make are using our Python 3
     ENV["PYTHON"] = python3
+    # simdjson 5 `key_selector` uses `throw` in consteval, which clang <= 20 rejects with -fno-exceptions
+    ENV.append "CXXFLAGS", "-DSIMDJSON_CONCEPT_DISABLED"
 
     # Ensure Homebrew deps are used
     %w[brotli icu-small nghttp2 ngtcp2 simdjson sqlite uvwasi zstd].each do |dep|
       rm_r buildpath/"deps"/dep
     end
 
+    openssl = dep("openssl")
     args = %W[
       --prefix=#{prefix}
       --with-intl=system-icu
@@ -91,30 +105,30 @@ class NodeAT24 < Formula
       --shared-uvwasi
       --shared-zlib
       --shared-zstd
-      --shared-brotli-includes=#{Formula["brotli"].include}
-      --shared-brotli-libpath=#{Formula["brotli"].lib}
-      --shared-cares-includes=#{Formula["c-ares"].include}
-      --shared-cares-libpath=#{Formula["c-ares"].lib}
-      --shared-hdr-histogram-includes=#{Formula["hdrhistogram_c"].include}
-      --shared-hdr-histogram-libpath=#{Formula["hdrhistogram_c"].lib}
-      --shared-libuv-includes=#{Formula["libuv"].include}
-      --shared-libuv-libpath=#{Formula["libuv"].lib}
-      --shared-nghttp2-includes=#{Formula["libnghttp2"].include}
-      --shared-nghttp2-libpath=#{Formula["libnghttp2"].lib}
-      --shared-nghttp3-includes=#{Formula["libnghttp3"].include}
-      --shared-nghttp3-libpath=#{Formula["libnghttp3"].lib}
-      --shared-ngtcp2-includes=#{Formula["libngtcp2"].include}
-      --shared-ngtcp2-libpath=#{Formula["libngtcp2"].lib}
-      --shared-openssl-includes=#{Formula["openssl@3"].include}
-      --shared-openssl-libpath=#{Formula["openssl@3"].lib}
-      --shared-simdjson-includes=#{Formula["simdjson"].include}
-      --shared-simdjson-libpath=#{Formula["simdjson"].lib}
-      --shared-sqlite-includes=#{Formula["sqlite"].include}
-      --shared-sqlite-libpath=#{Formula["sqlite"].lib}
-      --shared-uvwasi-includes=#{Formula["uvwasi"].include}/uvwasi
-      --shared-uvwasi-libpath=#{Formula["uvwasi"].lib}
-      --shared-zstd-includes=#{Formula["zstd"].include}
-      --shared-zstd-libpath=#{Formula["zstd"].lib}
+      --shared-brotli-includes=#{formula_opt_include("brotli")}
+      --shared-brotli-libpath=#{formula_opt_lib("brotli")}
+      --shared-cares-includes=#{formula_opt_include("c-ares")}
+      --shared-cares-libpath=#{formula_opt_lib("c-ares")}
+      --shared-hdr-histogram-includes=#{formula_opt_include("hdrhistogram_c")}
+      --shared-hdr-histogram-libpath=#{formula_opt_lib("hdrhistogram_c")}
+      --shared-libuv-includes=#{formula_opt_include("libuv")}
+      --shared-libuv-libpath=#{formula_opt_lib("libuv")}
+      --shared-nghttp2-includes=#{formula_opt_include("libnghttp2")}
+      --shared-nghttp2-libpath=#{formula_opt_lib("libnghttp2")}
+      --shared-nghttp3-includes=#{formula_opt_include("libnghttp3")}
+      --shared-nghttp3-libpath=#{formula_opt_lib("libnghttp3")}
+      --shared-ngtcp2-includes=#{formula_opt_include("libngtcp2")}
+      --shared-ngtcp2-libpath=#{formula_opt_lib("libngtcp2")}
+      --shared-openssl-includes=#{openssl.opt_include}
+      --shared-openssl-libpath=#{openssl.opt_lib}
+      --shared-simdjson-includes=#{formula_opt_include("simdjson")}
+      --shared-simdjson-libpath=#{formula_opt_lib("simdjson")}
+      --shared-sqlite-includes=#{formula_opt_include("sqlite")}
+      --shared-sqlite-libpath=#{formula_opt_lib("sqlite")}
+      --shared-uvwasi-includes=#{formula_opt_include("uvwasi")}/uvwasi
+      --shared-uvwasi-libpath=#{formula_opt_lib("uvwasi")}
+      --shared-zstd-includes=#{formula_opt_include("zstd")}
+      --shared-zstd-libpath=#{formula_opt_lib("zstd")}
       --openssl-use-def-ca-store
     ]
 

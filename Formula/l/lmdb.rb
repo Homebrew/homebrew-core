@@ -1,8 +1,9 @@
 class Lmdb < Formula
   desc "Lightning memory-mapped database: key-value data store"
   homepage "https://www.symas.com/lmdb.php"
-  url "https://git.openldap.org/openldap/openldap/-/archive/LMDB_1.0.1/openldap-LMDB_1.0.1.tar.bz2"
-  sha256 "1ae17f11ebdeb0d69e53416bb6e0a7479a7d3d5b5ca443a474bff5b5f886a348"
+  url "https://git.openldap.org/openldap/openldap/-/archive/LMDB_1.0.4/openldap-LMDB_1.0.4.tar.bz2"
+  mirror "https://ftp2.osuosl.org/pub/blfs/conglomeration/LMDB/openldap-LMDB_1.0.4.tar.bz2"
+  sha256 "844c2417d258d4a525fa8072631e597366d819427d4f4a3ba949cba0b908fc3e"
   license "OLDAP-2.8"
   version_scheme 1
   compatibility_version 1
@@ -14,15 +15,17 @@ class Lmdb < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "4e63ac4f1ee1a664b39877162ea66cba4761fccb868fad984bec7c3282218414"
-    sha256 cellar: :any, arm64_sequoia: "2e0d8aadbabf97148fe9c572a87add07e02d52c61669c848205b54feb2e6bc80"
-    sha256 cellar: :any, arm64_sonoma:  "9f5d865c6622999ad3b99dad56197ea5b4c01fb6bd80231ecd784b01355d7900"
-    sha256 cellar: :any, sonoma:        "472ac24635bef354ee174db475f0cfd6c7aed98f6aaad1692e78de4e0e2fa026"
-    sha256 cellar: :any, arm64_linux:   "8232f467c13a8c6ee225081d8f44c842f1ba2aab4dbf9ace3733d6509a44d04d"
-    sha256 cellar: :any, x86_64_linux:  "f0b73e63e3954123ffea927bd082d1c30f5caf44e289eb870f931ae4aca84ad0"
+    manifest_sha256 "785250ca626ee26a096dfef60e14bea12d0f7d1c7595d6fd9f53f8c6d5cae19c"
+    sha256 cellar: :any, arm64_golden_gate: "ad0ca4903beec482644cd667eecc75f4bdd509a45093f49631856c28c7fa3a65"
+    sha256 cellar: :any, arm64_tahoe:       "3cdc7105a482e91ca92549fef002c40a021afe6c60e4f09414ad3f64fc0430c9"
+    sha256 cellar: :any, arm64_sequoia:     "4878a8057e2ec8d74aaad8b82a90e5caab03db9cd308c60af1601814b26d71fc"
+    sha256 cellar: :any, arm64_linux:       "ec2ba68b9d96b3c0e257b222ef2ff0c4b575b08af919d947745aff2801d1b3c1"
+    sha256 cellar: :any, x86_64_linux:      "3e757a532201c260b340692d720658395aa0193f11fb78ddebbf0cb88696704f"
   end
 
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     cd "libraries/liblmdb" do
@@ -36,12 +39,7 @@ class Lmdb < Formula
       system "make", "install", *args, "prefix=#{prefix}"
     end
 
-    (lib/"pkgconfig/lmdb.pc").write pc_file
-    (lib/"pkgconfig").install_symlink "lmdb.pc" => "liblmdb.pc"
-  end
-
-  def pc_file
-    <<~PC
+    (lib/"pkgconfig/lmdb.pc").write <<~PC
       prefix=#{opt_prefix}
       exec_prefix=${prefix}
       libdir=${prefix}/lib
@@ -54,6 +52,7 @@ class Lmdb < Formula
       Libs: -L${libdir} -llmdb
       Cflags: -I${includedir}
     PC
+    (lib/"pkgconfig").install_symlink "lmdb.pc" => "liblmdb.pc"
   end
 
   test do

@@ -6,21 +6,21 @@ class Ccm < Formula
   url "https://files.pythonhosted.org/packages/f1/12/091e82033d53b3802e1ead6b16045c5ecfb03374f8586a4ae4673a914c1a/ccm-3.1.5.tar.gz"
   sha256 "f07cc0a37116d2ce1b96c0d467f792668aa25835c73beb61639fa50a1954326c"
   license "Apache-2.0"
-  revision 6
+  revision 7
   head "https://github.com/apache/cassandra-ccm.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "67b755e68216edfdcbe945e3644c4a5cbab93b4f7b6f8cdc0a66dcb6955717bc"
-    sha256 cellar: :any, arm64_sequoia: "891677994e9c63ddcf5b86405b86d8dfcce0b0c7a4c35857cb344dd23a29921d"
-    sha256 cellar: :any, arm64_sonoma:  "3891e530c85afeedbc5b09a4186744102c06ab98aab885fe4f28106a2ea0b8da"
-    sha256 cellar: :any, sonoma:        "465c9976007d204f33c9877c66ea5380311604f6429c3ad444c5633482bbd9a1"
-    sha256 cellar: :any, arm64_linux:   "a6dc7168ca471aa9a9f069d7e7eccfff655ccf31d4971bd194eaddd639a9b60e"
-    sha256 cellar: :any, x86_64_linux:  "229e27e99a7ab2d46e2b87de628f52095a68cb5f08dcd0b66ff3ba775e10251f"
+    manifest_sha256 "aa0bc67247cdd48be60ea74c85c785ce067a2d6952530b5859f64f306521e7ee"
+    sha256 cellar: :any, arm64_golden_gate: "d1439ee18b4c4e0af62d20c8d9709d5f60d5579d307701d5352ad1d07f7458b3"
+    sha256 cellar: :any, arm64_tahoe:       "397938735aaab4d961fec58eea4bdfa26b68d55389495bef2af62e676dbf1631"
+    sha256 cellar: :any, arm64_sequoia:     "c1a724c99f52ec87adcad0e91adf36bf983a2e8d4f7a5afa29227846cc51cb1c"
+    sha256 cellar: :any, arm64_linux:       "68f9b06ccf90333ebcf6b4acb16bd9488d60bd0559258bafa61ae3e63437ad21"
+    sha256 cellar: :any, x86_64_linux:      "2245ca836007487cf59e8a5df38c400d1858b9e014619669b308248df9514e24"
   end
 
   depends_on "libev"
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages extra_packages: ["cassandra-driver", "setuptools"]
 
@@ -30,13 +30,13 @@ class Ccm < Formula
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/76/d4/81420972a676e8ffea40450d8c8c92943e7218a78fe9b64359836cc9876b/click-8.4.2.tar.gz"
-    sha256 "9a6cea6e60b17ebe0a44c5cc636d94f09bd66142c1cd7d8b4cd731c4917a15f6"
+    url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
+    sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
   end
 
   resource "deprecated" do
-    url "https://files.pythonhosted.org/packages/49/85/12f0a49a7c4ffb70572b6c2ef13c90c88fd190debda93b23f026b25f9634/deprecated-1.3.1.tar.gz"
-    sha256 "b1b50e0ff0c1fddaa5708a2c6b0a6588bb09b892825ab2b214ac9ea9d92a5223"
+    url "https://files.pythonhosted.org/packages/f7/9c/16649913bf14c73e0a9453782e148362ff2657067deff6aa9c7ebcddcc31/deprecated-3.0.0.tar.gz"
+    sha256 "16850204d3a1e6bb0acd06bff48d96e8b0a0d25d1c52f71705405a0f4894192d"
   end
 
   resource "geomet" do
@@ -50,8 +50,8 @@ class Ccm < Formula
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/34/26/f5d29e25ffdb535afef2d35cdb55b325298f96debd670da4c325e08d70f4/setuptools-83.0.0.tar.gz"
-    sha256 "025bccbbf0fa05b6192bc64ae1e7b16e001fd6d6d4d5de03c97b1c1ade523bef"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
   resource "six" do
@@ -60,13 +60,15 @@ class Ccm < Formula
   end
 
   resource "wrapt" do
-    url "https://files.pythonhosted.org/packages/fe/a4/282c8e64300a59fc834518a54bf0afabb4ff9218b5fa76958b450459a844/wrapt-2.2.2.tar.gz"
-    sha256 "0788e321027c999bf221b667bd4a54aaefd1a36283749a860ac3eb77daed0302"
+    url "https://files.pythonhosted.org/packages/04/22/89e2f3bdae5cb34e0cab0cd86d7172dbf418de4b46c9b17b9c7a560dfa44/wrapt-2.5.1.tar.gz"
+    sha256 "f595bb0185aab3e9dc31950c95d914f56ea8278810c3b928f3426e12ed6d27bc"
   end
 
   # Drop `pkg_resources`, removed in setuptools 81+; backport of upstream
   # https://github.com/apache/cassandra-ccm/commit/0b19c8eef37d
   patch :DATA
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

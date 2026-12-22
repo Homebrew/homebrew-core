@@ -1,16 +1,18 @@
 class Wuppiefuzz < Formula
   desc "Coverage-guided REST API fuzzer developed on top of LibAFL"
   homepage "https://github.com/TNO-S3/WuppieFuzz"
-  url "https://github.com/TNO-S3/WuppieFuzz/releases/download/v1.7.1/source.tar.gz"
-  sha256 "93e3c143b90d552a2620211b866176cedfea58d263bf75331f2da550a55996f3"
+  url "https://github.com/TNO-S3/WuppieFuzz/releases/download/v1.8.1/source.tar.gz"
+  sha256 "2b16baf2344f23cbcbbcdb3f1546c838c99ea76634c691d3cace2e6542014d38"
   license "Apache-2.0"
+  revision 2
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9c262ae160c959c3a173a1cdac5e8cc8dff007d76b2c9dec36bc18d6b0ffc933"
-    sha256 cellar: :any, arm64_sequoia: "5027f7c0331bf2f97d6ad18807862a9fef576718524fce430cc94afe05b375a6"
-    sha256 cellar: :any, arm64_sonoma:  "fd84fcf149222b32a825730a697d969e152e1837a83288041ae82fe2c6a28aa4"
-    sha256 cellar: :any, arm64_linux:   "30dd3db10fa7bb455866d9c55540b84534f5115f5503558c1192425028c8bfda"
-    sha256 cellar: :any, x86_64_linux:  "bac2b56b09e4d0357d4b02e9265c6df2febea55021bda69a3b04352c4a86919a"
+    manifest_sha256 "2342498a7b61810c637a5c1faeca8e1e846c91954454b76a62c0f95b7625bc92"
+    sha256 cellar: :any, arm64_golden_gate: "96c55153d46f1d950aaab93d213fe81e1ba84a63bf8bde74853df7e2e8bd4b53"
+    sha256 cellar: :any, arm64_tahoe:       "826a4b1b7939662a2af8559e5a1b589c9026e4243a6e8fbaac395fd5e6ee5bf4"
+    sha256 cellar: :any, arm64_sequoia:     "0e4f7c9f4fb7f31389a437af71ec8cda2f2affa4cc79bcd56235d9e8e4062054"
+    sha256 cellar: :any, arm64_linux:       "f22285903ecf8ef0eb9f659f89318ca415c6861a396d3c55a75bd5894e53d52c"
+    sha256 cellar: :any, x86_64_linux:      "e2dbeac2713953daf58057f3ba9a10c3f78ea5f8d6a7a3df99a3c4971b4405c5"
   end
 
   depends_on "cmake" => :build
@@ -23,6 +25,13 @@ class Wuppiefuzz < Formula
 
   on_linux do
     depends_on "openssl@4" => :build
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+    system "cargo", "metadata", "--locked", "--format-version=1"
   end
 
   def install
@@ -40,6 +49,6 @@ class Wuppiefuzz < Formula
     YAML
 
     output = shell_output("#{bin}/wuppiefuzz fuzz openapi.yaml 2>&1", 1)
-    assert_match "Error: Error parsing OpenAPI-file at openapi.yaml", output
+    assert_match "Error: Could not extract server URL from API spec", output
   end
 end

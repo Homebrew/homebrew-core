@@ -1,20 +1,20 @@
 class Superhtml < Formula
   desc "HTML Language Server & Templating Language Library"
   homepage "https://github.com/kristoff-it/superhtml"
-  url "https://github.com/kristoff-it/superhtml/archive/refs/tags/v0.6.2.tar.gz"
-  sha256 "431d7189501e1b2e8da53c3ca8d6e7f1c642b523f3715c21cb8bfd2f8eef3971"
+  url "https://github.com/kristoff-it/superhtml/archive/refs/tags/v0.7.1.tar.gz"
+  sha256 "a5092f06540749eb7e29025651e8f9c59819b6e8a574f7a13ebccb01243c2a32"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6ecdeda20aba3c932e654ce1a7ad91174f5084cc83633c5d9cd6f1390daee912"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8012a4daf05ee0ddbb51d09172fadeb4fe23b21cadeed03a42c1663964bd52dc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bae9719b4bb4567edaf1678911be594bfdc8d537996bb723f300c3fb0f2aad93"
-    sha256 cellar: :any_skip_relocation, sonoma:        "f41742a7a7b61ce1e6bf019e897ae0b3f0076215353a8af4b7f53750533593f6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b468973d40b401cf79782c7b85cf42696046c5064797af71a24de169e5b33d58"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8874ee426039b691bb1faffd504ba20c22be4501f249d0bf8f84f2f46c636f5f"
+    manifest_sha256 "ce001d0a848091539ae059990807ab8ea6e8d9eddcb00da3091f63c812680210"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6f732d36799b5cf8266aa082a4068b42394e343be5adccf62b18153caba76aa9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1012d715d16b4ee40dec42a806c81cfa4ee95abde83b96c51fb24d1e4ce02f8f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5b1825c82f70d7eabfe05296d6ed53fed4ac06cdcf367da3af50fb90b9c55be3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ddba2ecc25ab24ad140dfea8e3bb6dbe62853c747c786c26accce1e69423a9d1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "31a6d7a3b3df3b5538e4f384a9fac0254ac60cb3878cdef455bb3b13deec9bd6"
   end
 
-  depends_on "zig@0.15" => :build # Blocked until Zig 0.17 is available which 0.7.0+ uses
+  depends_on "zig" => :build
 
   deny_network_access!
 

@@ -1,22 +1,24 @@
 class Bazel < Formula
   desc "Google's own build tool"
   homepage "https://bazel.build/"
-  url "https://github.com/bazelbuild/bazel/releases/download/9.2.0/bazel-9.2.0-dist.zip"
-  sha256 "81af02b33128ec1922c6b60212df3fb6150baa96bb33d32ffa020e5fed47fefc"
+  url "https://github.com/bazelbuild/bazel/releases/download/9.4.0/bazel-9.4.0-dist.zip"
+  sha256 "56d5b5ed0f5a3d7abbc4260d011b08fed3f2f48f1e61682cde0630d4cb313bd3"
   license "Apache-2.0"
+  compatibility_version 1
 
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_latest
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1be141bc2abcf1989c825c947acb1d698a744f499f0d0c5bd2e74cd7cca2872c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3c9696a38207a3244871b73bfd7c2970b03db736274e88ebef943a3518e8097c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "79a596df28659fd1a84ba5ed614398cfd01e24b22fcd71628f7c7307e449e7c3"
-    sha256 cellar: :any_skip_relocation, sonoma:        "726ef537561c5a89299326dddb8837df010a8f04cb9f75fa5220bfb20d64075e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "95404562cc7fef7f0d4cd4e6e2f70ef17378f41e8bb33306afb1495d06eb4c26"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "aab7bcd2bbecb6cf420a75c8661b0d9952c6ae793663a8fe61784174e1a8e064"
+    manifest_sha256 "0cd22592df20d2e7e6ac6a3d1bfe5cce8d757b5825f2afceb5b5db7fb4032f9b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0479ecbe9f740730592b282fff57e46c96eb18bca293e496e4358c1c90c7fe98"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf606f1d14ec66f4ab8aa3f977795cb5e47c009ddf824d474b4313bcb97dc16b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aaf7705bf2834a561aa7600594f79651737f47694bed9af38fdb6cdc9c4e50a0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "54a8189446e66e2ee75f6ebe17d40029762acaa944e664a5a0042cae5d254742"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1f9c2682bd476f6dd1826dcecf92fd9542197ad20b24ececda822fd3c20769d3"
   end
 
   depends_on "openjdk@21"
@@ -39,6 +41,8 @@ class Bazel < Formula
 
   conflicts_with "bazelisk", because: "Bazelisk replaces the bazel binary"
 
+  allow_network_access! :test
+
   def bazel_real
     libexec/"bin/bazel-real"
   end
@@ -51,6 +55,9 @@ class Bazel < Formula
     ENV["BAZEL_WRKDIR"] = buildpath/"work"
     # Force Bazel to use brewed OpenJDK and PATH
     extra_bazel_args = %w[--tool_java_runtime_version=local_jdk --action_env=PATH --host_action_env=PATH --isatty=no]
+    extra_bazel_args << "--macos_minimum_os=#{MacOS.version}" if OS.mac?
+    # Bootstrap skips .bazelrc, which disables apple_support's layering_check that grpc fails
+    extra_bazel_args << "--repo_env=APPLE_SUPPORT_LAYERING_CHECK_BETA=0" if OS.mac?
     ENV.merge! java_home_env.transform_keys(&:to_s)
     # Bazel clears environment variables which breaks superenv shims
     ENV.remove "PATH", Superenv.shims_path
@@ -67,31 +74,34 @@ class Bazel < Formula
       extra_bazel_args << "--linkopt=-Wl,--dynamic-linker=#{ENV["HOMEBREW_DYNAMIC_LINKER"]}"
     end
 
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       extra_bazel_args << "--linkopt=-fuse-ld=lld"
       extra_bazel_args << "--host_linkopt=-fuse-ld=lld"
     end
 
     ENV["EXTRA_BAZEL_ARGS"] = extra_bazel_args.join(" ")
 
+    # FIXME: The `brew test` sandbox blocks notifyd, so the test-only memory pressure notification aborts the server.
+    # Remove once the sandbox allows `com.apple.system.notification_center`.
+    inreplace "src/main/native/darwin/system_memory_pressure_jni.cc",
+              "BAZEL_CHECK_EQ(status, NOTIFY_STATUS_OK);", "(void)status;"
+
     (buildpath/"sources").install buildpath.children
 
     cd "sources" do
       system "./compile.sh"
-      system "./output/bazel", "--output_user_root=#{buildpath}/output_user_root",
-                               "build",
-                               *extra_bazel_args,
-                               "scripts:bash_completion",
-                               "scripts:fish_completion"
+
+      generate_completions_from_executable("./output/bazel", "--batch", "help", "completion", shells: [:bash])
+      with_env(PYTHONPATH: "third_party/py/abseil") do
+        system "python3", "scripts/generate_fish_completion.py", "--bazel=output/bazel", "--output=bazel.fish"
+      end
+      fish_completion.install "bazel.fish"
+      zsh_completion.install "scripts/zsh_completion/_bazel"
 
       bin.install "scripts/packages/bazel.sh" => "bazel"
       ln_s bazel_real, bin/"bazel-#{version}"
       (libexec/"bin").install "output/bazel" => "bazel-real"
       bin.env_script_all_files libexec/"bin", java_home_env
-
-      bash_completion.install "bazel-bin/scripts/bazel-complete.bash" => "bazel"
-      zsh_completion.install "scripts/zsh_completion/_bazel"
-      fish_completion.install "bazel-bin/scripts/bazel.fish"
     end
 
     # Workaround to avoid breaking the zip-appended `bazel-real` binary.

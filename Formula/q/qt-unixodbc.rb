@@ -1,10 +1,9 @@
 class QtUnixodbc < Formula
   desc "Qt SQL Database Driver"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  mirror "https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz"
-  sha256 "5b2e00eccaf5a4d8c14134ffa0ea8dfd0a35ae1ffc7f8d87fa4305a1ed23cf22"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  sha256 "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only", "LGPL-3.0-only"]
 
   livecheck do
@@ -12,11 +11,12 @@ class QtUnixodbc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9178d1c7d1d02c8efd81f4a19d4fe1afcd2569c7187d78b54eb86b4912558f68"
-    sha256 cellar: :any, arm64_sequoia: "d7b6b8f9061ed8944d9d0d8b4d410f66c95aa2723d75e831f5ce5efdb10bf21e"
-    sha256 cellar: :any, arm64_sonoma:  "7be512705c9bc6282e44bece9cc0a0d792787505246828f9954e49048131f93f"
-    sha256 cellar: :any, arm64_linux:   "e288989f367c05b8652e0ece907aae80a03da94833695beb7e3e93573118b581"
-    sha256 cellar: :any, x86_64_linux:  "a8d388ab59d65fb8f440552f780357184bcb80abee0b543793499ebd9315ad3d"
+    manifest_sha256 "fe7215f9cb80af713bce1091262e4123a9646f05543487bcd4f1b4be9d41afff"
+    sha256 cellar: :any, arm64_golden_gate: "09d2c1a51ad76a5100e1fd792d1c134ef285a07b5ba90e7beb165af773fb98a8"
+    sha256 cellar: :any, arm64_tahoe:       "45fbfe1212486a775bf1a6017552567c5cce8a38a136d44906b6b4ad73608ea7"
+    sha256 cellar: :any, arm64_sequoia:     "ecf3a1abca1df9d9b1db1beffe7b971edd42826f5487f9f91a7713868908c281"
+    sha256 cellar: :any, arm64_linux:       "43ebeb94206494644e0851df59cfd56769f933b07dbce3d0947858d818b1fc4a"
+    sha256 cellar: :any, x86_64_linux:      "46e1eabbffc29fd6bfea7f33ae6e750edbf45bbd0819f518ad1ce1f3202cc39c"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -26,6 +26,8 @@ class QtUnixodbc < Formula
   depends_on "unixodbc"
 
   conflicts_with "qt-libiodbc", because: "both install the same binaries"
+
+  deny_network_access!
 
   def install
     args = %w[

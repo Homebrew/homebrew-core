@@ -1,28 +1,34 @@
 class SqlxCli < Formula
   desc "Command-line utility for SQLx, the Rust SQL toolkit"
   homepage "https://github.com/transact-rs/sqlx"
-  url "https://github.com/transact-rs/sqlx/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "48eaacc9a800af48c35713d300bc0de0c1e04b84c810b25de1007806fa1d718c"
+  url "https://static.crates.io/crates/sqlx-cli/sqlx-cli-0.9.1.crate"
+  sha256 "7e99f14841a9fe8e5650ccda3dd7607f1f22c33af86b17b4872488a2146bcdfe"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6905b7820d20f88b03711327e7e59993617712ccb58c4830d8001287920ed30f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3c1071d2d59a75b0bd8400e573e97b6feb386d828753ccc7bd1ee091237114de"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7c0d09f42e2219e0b8fcc1773b0fffaa7e54f11a7acf70459a3d7a8a794b1350"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2007fb6ba0a9ed1022a5da2e5d047f2a5c16dc2cf3ee8d9524ef083c7299757b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "30bcecee4ef0036459fb2c26c0aa200d35ad13662fec6332fb95aad37931d426"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b505c3d6f5b2815c2507087836eeaf1f8d2e1e4f674ef66f8b434c0db7ff9a30"
+    manifest_sha256 "3a320c8c20b3a10e5ed23ed331bd92144f792756338b744b785c9eb3f44da4fa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5cfea7b7a8e929a3443d1494248ef6ea4a5bea113ada91918700f6a3eaf0e65c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5eb5578d51a6ddfd552a2e52262c08eb6bb42b638ee6f946f38508c1dbf776f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec84e292a78702a703276ba0d79c73ad24d5451d817e54c43375583192d452fd"
+    sha256 cellar: :any,                 arm64_linux:       "ce250ffeb35d1e2ef4962aa6f7daf525ba590ef8a854346ec477cceeac05e50a"
+    sha256 cellar: :any,                 x86_64_linux:      "a0c2dda0c5e4136716e851ef0251c213e50dfd9ab286cd23cc2a6e6b7c85469e"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "sqlx-cli")
+    system "cargo", "install", *std_cargo_args
 
     generate_completions_from_executable(bin/"sqlx", "completions")
   end

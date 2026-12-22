@@ -12,33 +12,52 @@ class Xidel < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "893ce6750b83aacf15da84dc44f535f5c5d748bbf34042a89338d0648eeabf0a"
-    sha256 cellar: :any,                 arm64_sequoia: "d4c138e8f96841a078760a66d77c550851edb5b53821581b525fbbd422c07e74"
-    sha256 cellar: :any,                 arm64_sonoma:  "4216a3bfbff62a9c4be411d277a01eefd54c1b0654d253830dcce54a116c5392"
-    sha256 cellar: :any,                 sonoma:        "aee924c40e2005e7144f90b9d3c1ef77c85dc992af3f53b110d47a01fc3715fe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "788625993895701af031f238eee640ba17e88aa2e4db6336c05c265852c16375"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "269d8d4872005910434489a6f980e3b6ec646863ff5d763108ec664acbb52b30"
+    rebuild 2
+    manifest_sha256 "d6f645a2f1339b033b25191c0a2a5b7a0a6e6996ee78917ea7b8a52ef34ecb0c"
+    sha256 cellar: :any, arm64_golden_gate: "029f9419d1acc8764f8333a9b8b895516a5cec4ea60e946567a9e120fb12f818"
+    sha256 cellar: :any, arm64_tahoe:       "029f9419d1acc8764f8333a9b8b895516a5cec4ea60e946567a9e120fb12f818"
+    sha256 cellar: :any, arm64_sequoia:     "a7259ee840036877eaef62e7c671e3e5ee0b7c6573a4da8349ae992ceb9b4d5e"
+    sha256 cellar: :any, arm64_linux:       "f86f3f315d5369a816aece18caf547bc94575f2793c770ff97628c113126cc65"
+    sha256 cellar: :any, x86_64_linux:      "3ef112b61d3450d82ddb46b20ce9f760098e44d7dad09906e56162a887e55058"
   end
 
   head do
     url "https://github.com/benibela/xidel.git", branch: "master"
-    resource("flre") { url "https://github.com/benibela/flre.git", branch: "master" }
-    resource("internettools") { url "https://github.com/benibela/internettools.git", branch: "master" }
-    resource("pasdblstrutils") { url "https://github.com/BeRo1985/pasdblstrutils.git", branch: "master" }
-    resource("rcmdline") { url "https://github.com/benibela/rcmdline.git", branch: "master" }
-    resource("synapse") { url "https://svn.code.sf.net/p/synalist/code/synapse/40/" }
+
+    # https://github.com/benibela/xidel/blob/master/.github/download-dependencies.sh
+    resource "flre" do
+      url "https://github.com/benibela/flre.git", branch: "master"
+    end
+    resource "internettools" do
+      url "https://github.com/benibela/internettools.git", branch: "master"
+    end
+    resource "pasdblstrutils" do
+      url "https://github.com/BeRo1985/pasdblstrutils.git", branch: "master"
+    end
+    resource "rcmdline" do
+      url "https://github.com/benibela/rcmdline.git", branch: "master"
+    end
+    resource "synapse" do
+      url "https://github.com/benibela/ararat-synapse.git", branch: "master"
+    end
   end
 
   depends_on "fpc" => :build
   depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     resources.each do |r|
       r.stage buildpath/"import"/r.name
     end
 
+    # fpc 3.2.4 renamed `TStringHelper` to `TAnsiStringHelper`
+    # PR ref: https://github.com/benibela/internettools/pull/35
+    inreplace "components/pascal/data/bbutils.pas", "(TStringHelper)", "(TAnsiStringHelper)" if build.stable?
     cd "programs/internet/xidel" if build.stable?
-    inreplace "build.sh", "$fpc ", "$fpc -k-rpath -k#{sh_quote formula_opt_lib("openssl@4").to_s} "
+    openssl_lib = sh_quote dep("openssl").opt_lib.to_s
+    inreplace "build.sh", "$fpc ", "$fpc -k-rpath -k#{openssl_lib} "
     system "./build.sh"
     bin.install "xidel"
     man1.install "meta/xidel.1"

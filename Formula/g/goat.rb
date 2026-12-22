@@ -1,30 +1,36 @@
 class Goat < Formula
   desc "General purpose AT Protocol CLI in Go"
   homepage "https://github.com/bluesky-social/goat"
-  url "https://github.com/bluesky-social/goat.git",
-      tag:      "v0.2.4",
-      revision: "f80010584f9bedd7d0e0a0100814e28e887f1cbc"
+  url "https://github.com/bluesky-social/goat/archive/refs/tags/v0.2.11.tar.gz"
+  sha256 "b0eff04c3e9073596d34c8ba2be88e9a4397aeb831ec15aec6610ffec31a6cf0"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "50bb8bab2bd28c8c33cf87da5b342dc52c8d61dcb6b49d169fb42cd7d4a29178"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7e7148ac2ed663ebac316b1ddc731b7446d793ef736c8de90eaa24fda24c575d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e7fbb4cfc90539740e362f83946d1ae9af85656c298176010e0d785244be8dae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f967b674999f0dd7bef48cd2f99bc19b2195911e6ce5bd4bb9e9e85761a0e24b"
-    sha256 cellar: :any,                 x86_64_linux:  "3018a61e3bd4fe2230ad363d71407c41f6ec87983e643f5b592e924b6e48f85f"
+    manifest_sha256 "24f523215479c9219258a5ec9449061e538fea49e0a98abc0735786ad9438d2c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e60486f8c9337c23c82c4673c9ae128b0040ae0ebb65be7de72c186e3ecd5088"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8ff77aff4b191a8e6b756b8a989adb1864dd54368aeace5cc829b9766b597c5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b21232cf1355b9f448bc3fd221939fc7c24957de3aca89df62e2777e5a48e2c8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f39523bfbf766ece6d2f409eae9e7bd18bd730e22a672cc4a0c2e1d7894f03fe"
+    sha256 cellar: :any,                 x86_64_linux:      "1b7f189d5c73bbc3065c5e4e156487b6885ed7331bef4242449d1b222a1a086b"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/goat --version")
 
     output = shell_output("#{bin}/goat get at://atproto.com/app.bsky.actor.profile/self")
-    assert_match "Social networking technology created by Bluesky.", output
+    assert_match "\"$type\": \"app.bsky.actor.profile\"", output
     assert_match "\"displayName\": \"AT Protocol Developers\"", output
   end
 end

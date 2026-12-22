@@ -1,8 +1,8 @@
 class Tanka < Formula
   desc "Flexible, reusable and concise configuration for Kubernetes using Jsonnet"
   homepage "https://tanka.dev"
-  url "https://github.com/grafana/tanka/archive/refs/tags/v0.39.0.tar.gz"
-  sha256 "9cf01cae4bdf45a8bf6474418dbc6556adc8eff9a4608c593068190993649c90"
+  url "https://github.com/grafana/tanka/archive/refs/tags/v0.40.2.tar.gz"
+  sha256 "8c9c710f446ce1e5c0cd8a76a2bf54854e5a487dc5216c1565a2f8f8a58d6dad"
   license "Apache-2.0"
   head "https://github.com/grafana/tanka.git", branch: "main"
 
@@ -12,16 +12,22 @@ class Tanka < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "499f2cd3facfe8e4375d80c89686b163cb17841a6853349792b1c50cb5f5a21d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "499f2cd3facfe8e4375d80c89686b163cb17841a6853349792b1c50cb5f5a21d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "499f2cd3facfe8e4375d80c89686b163cb17841a6853349792b1c50cb5f5a21d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e2e52abf7d02b92ccfd68383f72ea2256397231cd95335d3ea97cf0b3ab7edc2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5daaa0d089b8c1d77f1fecbfe4e89b8854590f267418ceb68131b46422d1becd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2c9c5b6ee866fd9e6ec87266a405815f2a1d62741346fcb54b2bde01709bb580"
+    manifest_sha256 "9e13beb1c26ae06a8e55a0ec189d887c3a16f9193f3b66f743798e9b6bcdbe24"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71e3856dc2fe88150a82631428a2fd3164304cdd5c5c0d15f435a35ac56ee795"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71e3856dc2fe88150a82631428a2fd3164304cdd5c5c0d15f435a35ac56ee795"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71e3856dc2fe88150a82631428a2fd3164304cdd5c5c0d15f435a35ac56ee795"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8fa5fc46672281d7dbee5b33a79f005bbdcc6df23bc14312ee98168bedda54eb"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ddfde7c08628e754e60b058dc6381f89ab3ae7dc8dcc3f2c86ffa40acadd1cb7"
   end
 
   depends_on "go" => :build
   depends_on "kubernetes-cli"
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"

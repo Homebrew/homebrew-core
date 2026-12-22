@@ -11,12 +11,14 @@ class Girara < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0d9959fc9b718f52108608d374bed4231e99ebb539eca0ab531ef767c29c6b79"
-    sha256 cellar: :any, arm64_sequoia: "a96b96abc4486ba56ea0ef1d2a8d8be75af2c39b2775c2aa9d9cff14040cf252"
-    sha256 cellar: :any, arm64_sonoma:  "c14607b4d9ebdcb9a505b1223898b6eaf4ea064ed536c29b1ca32cea8ce0d88f"
-    sha256 cellar: :any, sonoma:        "732f6dd51d16e04e7405caf0debf639ff981ed0cd3ff76b385d92acb2bdc5a8e"
-    sha256               arm64_linux:   "fa4b25e6c5f26b9fef2662a7c48fb52f9bb36b03af7ed54c835e90ee5c6a96c6"
-    sha256               x86_64_linux:  "231cd63fbf4116e533b19652f8774e0206c7ead4fa767109eddb42c1dd559ea7"
+    manifest_sha256 "f433ce33388e2af088f389b894e97c8e70479ced718e0ebadef9cafc3e7dfb4c"
+    sha256 cellar: :any, arm64_golden_gate: "a105cab3439bbed8b458705f983fc1d7a1243facf6b60ae1feff045121bee67f"
+    sha256 cellar: :any, arm64_tahoe:       "0d9959fc9b718f52108608d374bed4231e99ebb539eca0ab531ef767c29c6b79"
+    sha256 cellar: :any, arm64_sequoia:     "a96b96abc4486ba56ea0ef1d2a8d8be75af2c39b2775c2aa9d9cff14040cf252"
+    sha256 cellar: :any, arm64_sonoma:      "c14607b4d9ebdcb9a505b1223898b6eaf4ea064ed536c29b1ca32cea8ce0d88f"
+    sha256 cellar: :any, sonoma:            "732f6dd51d16e04e7405caf0debf639ff981ed0cd3ff76b385d92acb2bdc5a8e"
+    sha256               arm64_linux:       "fa4b25e6c5f26b9fef2662a7c48fb52f9bb36b03af7ed54c835e90ee5c6a96c6"
+    sha256               x86_64_linux:      "231cd63fbf4116e533b19652f8774e0206c7ead4fa767109eddb42c1dd559ea7"
   end
 
   depends_on "meson" => :build
@@ -24,6 +26,8 @@ class Girara < Formula
   depends_on "pkgconf" => [:build, :test]
 
   depends_on "glib"
+
+  deny_network_access!
 
   def install
     # Upstream defaults to c_std=c23, which GCC 13 (CI) rejects; c17 is equivalent here.

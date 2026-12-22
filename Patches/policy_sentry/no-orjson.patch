@@ -1,0 +1,26 @@
+diff --git a/policy_sentry/shared/iam_data.py b/policy_sentry/shared/iam_data.py
+index 1450197bcab586e453d19f8ac7fcad7af811bc6b..a641f7057884045d598733df8b2157cc68c74068 100644
+--- a/policy_sentry/shared/iam_data.py
++++ b/policy_sentry/shared/iam_data.py
+@@ -7,7 +7,7 @@ import gc
+ import logging
+ from typing import Any, cast
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from policy_sentry.shared.constants import (
+     DATASTORE_FILE_PATH,
+diff --git a/policy_sentry/util/policy_files.py b/policy_sentry/util/policy_files.py
+index fb868813f984bf9045d370fade5370e4794868b4..57bc506e7df635a3f7d1566d28d663e95a1f351f 100644
+--- a/policy_sentry/util/policy_files.py
++++ b/policy_sentry/util/policy_files.py
+@@ -6,7 +6,7 @@ import logging
+ from pathlib import Path
+ from typing import Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from policy_sentry.querying.actions import get_action_data
+ 

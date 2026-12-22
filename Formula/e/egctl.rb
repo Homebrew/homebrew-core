@@ -1,17 +1,18 @@
 class Egctl < Formula
   desc "Command-line utility for operating Envoy Gateway"
   homepage "https://gateway.envoyproxy.io/"
-  url "https://github.com/envoyproxy/gateway/archive/refs/tags/v1.9.1.tar.gz"
-  sha256 "158d8a2d49376e9f4b273b983a33b10df4c123947552c8a928cd1077876d853f"
+  url "https://github.com/envoyproxy/gateway/archive/refs/tags/v1.10.1.tar.gz"
+  sha256 "d06aa7e5fc7bbffd6489b4e7570bcee829c9daafded787ba7156f9dbc95f2c1c"
   license "Apache-2.0"
   head "https://github.com/envoyproxy/gateway.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ff80cda9bcd22dc207e7d531fee96ad549ba25b0cea8b9b72ca7b6dc8766c92c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3e30bdd629ed0c17c8f19e719de2bb891dce89891aaeb3df2e221a4ea2ec02be"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fc950a1d232654afc5bace5f8f35117c6b89b03976d4ccfbb490cfe115dcb4b0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "384028e6463964b0491d39354cc9feb0dcbf4d4df91e5b1834277911341badc9"
-    sha256 cellar: :any,                 x86_64_linux:  "155daa542df8e63c7afe9279eb0d2a07d9c7847a4533a0eb8d4c2600fcccebd8"
+    manifest_sha256 "1244fb87f6b27a80ea3d96002d0fbb068717cea228aca68d37e5cfd4298b1bb7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab933314e6cbab0d66f9ef8af71235546f4d86e2a455eb43e8155caaf8e38576"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e8fc2398afd5dcf8b2da43e7741d51eebce52b53d62e0fc4bbde55e7f70dd35b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b3532ff14b9074cf9a49766ff4be9e6b96070e628081ea7522ea304364a4e5b3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b810d2be6e26f31b88d7ac19ddf0592a4cf5be9ed6cbd1a468e2865bb94855e4"
+    sha256 cellar: :any,                 x86_64_linux:      "ad8df1403097b491b6e89a91a603399fe94d0a3e48ebf72213ce18a79c3b11bb"
   end
 
   depends_on "go" => :build
@@ -20,6 +21,12 @@ class Egctl < Formula
     on_intel do
       depends_on "btrfs-progs" => :build
     end
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install

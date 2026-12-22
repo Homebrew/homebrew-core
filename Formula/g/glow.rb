@@ -1,26 +1,34 @@
 class Glow < Formula
   desc "Render markdown on the CLI"
   homepage "https://github.com/charmbracelet/glow"
-  url "https://github.com/charmbracelet/glow/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "18df6f3c09157021366b8c702b5badba405d37dbb42f132353eb50c1b0d3f464"
+  url "https://github.com/charmbracelet/glow/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "84e681f919fdbc0d004d4b8bf04bf9ea270de849763f324220264f97ce98e4d6"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7c98cc5916747344f2d89f9c0c0900398992e2c85866c600ee5543df4276728a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7c98cc5916747344f2d89f9c0c0900398992e2c85866c600ee5543df4276728a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7c98cc5916747344f2d89f9c0c0900398992e2c85866c600ee5543df4276728a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "928a487495eb5f657b320be84189f8d5b61f3494e738189975fe559ea66a9a69"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fc9c51318c1e09e23649f5025d46302fd4b2b2f7cd09765515b2320834b76aaf"
-    sha256 cellar: :any,                 x86_64_linux:  "f3ac00f52053e69fc281dbdb52cd9339fa1a25cca1e139f4dfabdf6d298d2037"
+    rebuild 1
+    manifest_sha256 "3eb478bba54e5b70d09a09a9baf074e0bba742999413bdd708347aa7a2991ccf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e6fa0c33cbcfbe3c654adb87e00f6924652757dc880fcec485f3d90fd5c1d20"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f01309c8f9dfc763c21b4cd76c58f8cba8d2dbb770c5c0c3365e3b148d15891"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a18236759960519c902c0fa37f3619dd91b10f6e416c606226ded42f0c56f9c1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4d3565eb36b843f19054325236de50d33e35e21febf9f6b0fe1874e2144cdb8f"
+    sha256 cellar: :any,                 x86_64_linux:      "82f073cebab2063844f5eca759d0dde3284896aae3b45dd7f50f69f3e8664b8a"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
 
     generate_completions_from_executable(bin/"glow", shell_parameter_format: :cobra)
+    (man1/"glow.1").write Utils.safe_popen_read(bin/"glow", "man")
   end
 
   test do

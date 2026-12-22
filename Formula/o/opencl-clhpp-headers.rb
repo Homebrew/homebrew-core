@@ -4,9 +4,11 @@ class OpenclClhppHeaders < Formula
   url "https://github.com/KhronosGroup/OpenCL-CLHPP/archive/refs/tags/v2026.05.29.tar.gz"
   sha256 "fafb4fd202d113992c009d46e6358e70076167e62a5baeb377fe813033a2655e"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/KhronosGroup/OpenCL-CLHPP.git", branch: "main"
 
   bottle do
+    manifest_sha256 "57561a56fa2fb9b207ac73e83f71a00d5ffe2e0d92e095834831ac4cc02f8b39"
     sha256 cellar: :any_skip_relocation, all: "18397e5be17e6421fb8a654666530d31d2b94916b2f877ecf0f8ba2828f9ef69"
   end
 
@@ -14,6 +16,8 @@ class OpenclClhppHeaders < Formula
 
   depends_on "cmake" => :build
   depends_on "opencl-headers"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",
@@ -28,6 +32,6 @@ class OpenclClhppHeaders < Formula
     (testpath/"test.cpp").write <<~CPP
       #include <CL/opencl.hpp>
     CPP
-    system ENV.cxx, "-std=c++11", "test.cpp", "-c", "-I#{include}", "-I#{Formula["opencl-headers"].include}"
+    system ENV.cxx, "-std=c++11", "test.cpp", "-c", "-I#{include}", "-I#{formula_opt_include("opencl-headers")}"
   end
 end

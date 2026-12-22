@@ -4,15 +4,16 @@ class Ideviceinstaller < Formula
   url "https://github.com/libimobiledevice/ideviceinstaller/releases/download/1.2.0/ideviceinstaller-1.2.0.tar.bz2"
   sha256 "26115288e50d003bbb7d23c05441c54ea69b255974303bfd44fef6943e042f94"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/libimobiledevice/ideviceinstaller.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "40252ee42c978cd9772f4722a842d6df4c740bdc75016bc12a43d048177cbd9e"
-    sha256 cellar: :any,                 arm64_sequoia: "86009ba2f98d2f62f1ecf06050ec1bae498563cc798ef8145523683ac0610a9b"
-    sha256 cellar: :any,                 arm64_sonoma:  "b0b1ee1e1e2b51f9f26bdc5734850a520caf8d492dd6ba1f3ad89d230a379142"
-    sha256 cellar: :any,                 sonoma:        "b499a23005d13e350b43f4e72fe58c2ce52656d998c8dc5f8477a7ab28a4d05d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fb0bf7d7b34adb781f9228da0f456d54624f8c8bf3a7689931a391d6735fe69d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2f9ad95e575560317e3e1dd048d120baab443565b20338c41f070bced2b4d25f"
+    manifest_sha256 "79528eab96eab180b7bd52e7a4ebb218811a72a154d7adde7dc514b82425e4bb"
+    sha256 cellar: :any, arm64_golden_gate: "783a52cd63a8bd83da70629412867b42951c032ab636a3e30c1623c3d9c6d68c"
+    sha256 cellar: :any, arm64_tahoe:       "cba84b18352c707bb4534a221338c05b19a24998de67e3320c8d175c185ddbb4"
+    sha256 cellar: :any, arm64_sequoia:     "2f2b9109bfa4982df1cd3e130ba6db7ff539a9c943811b33145b3638effb78f2"
+    sha256 cellar: :any, arm64_linux:       "0595c695d0ba36875661388078864451a7c5afbd6acb680384b1442bc75b7bd0"
+    sha256 cellar: :any, x86_64_linux:      "8390ecac85f7899e901d45f2acd5bf23fb6660bc6f5d04db02d81af89f53c76d"
   end
 
   depends_on "autoconf" => :build
@@ -22,6 +23,8 @@ class Ideviceinstaller < Formula
   depends_on "libimobiledevice"
   depends_on "libplist"
   depends_on "libzip"
+
+  deny_network_access!
 
   def install
     configure = build.head? ? "./autogen.sh" : "./configure"

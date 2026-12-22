@@ -12,21 +12,29 @@ class Smap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "fcac3c34ff7362e78d5674837d531780a9b3b0bd54b54b0172f5dd47ba523f9a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "76fbb860e3293a917a8c0ea81e911cda57c0af6cb4e8cd89afb5c5063e45676f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "162d821d45208c377855150781facff0c083300805aff8b02303def6c0f107f8"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "bd92aa17be58afaa0bc14baaabe80da512f7e636ed061be0bd7fb52600ce6d6b"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "57729ea50b7670d200da18b69699d0d2c220d37b70e36a56a63347e226883df9"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "8cd6b9fa7d42798c226cea37ded2518da2056cb809964fd3cd202f83f68b70a6"
-    sha256 cellar: :any_skip_relocation, sonoma:         "234f22ca3979ed3d55dcce4b355d23e428799b341d851699bae284cb5ab71aa8"
-    sha256 cellar: :any_skip_relocation, ventura:        "6e731e48708f38b78db86630f22e16963b992a26dc2263eb53605cd880692f29"
-    sha256 cellar: :any_skip_relocation, monterey:       "86e023078f8974a87f8173e0f6c7698d864f1461b606726c8a04e6d6102cfdc3"
-    sha256 cellar: :any_skip_relocation, big_sur:        "78f76525efa1961a7d73524596f9b1d1b6c561dd4878394db3ea256c396e4bf0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "f5e586b583ee24c689e583cc8cdc55f442f48e80e3a21d0a2fbc5ee09a2a0206"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "dce4831163ced243814deed0371518cf969ebb55aedd74bdba4933dd30aef60b"
+    manifest_sha256 "d9323a7e7e0d3ad724fb00b30fc52fdfae3ea95fa7b4afd67c1eba8f0aa02988"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4c94224e87530f4917ef79ecf6dcba22cb117780b0c9ede85570fd02d217ba76"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fcac3c34ff7362e78d5674837d531780a9b3b0bd54b54b0172f5dd47ba523f9a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "76fbb860e3293a917a8c0ea81e911cda57c0af6cb4e8cd89afb5c5063e45676f"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "162d821d45208c377855150781facff0c083300805aff8b02303def6c0f107f8"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "bd92aa17be58afaa0bc14baaabe80da512f7e636ed061be0bd7fb52600ce6d6b"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "57729ea50b7670d200da18b69699d0d2c220d37b70e36a56a63347e226883df9"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "8cd6b9fa7d42798c226cea37ded2518da2056cb809964fd3cd202f83f68b70a6"
+    sha256 cellar: :any_skip_relocation, sonoma:            "234f22ca3979ed3d55dcce4b355d23e428799b341d851699bae284cb5ab71aa8"
+    sha256 cellar: :any_skip_relocation, ventura:           "6e731e48708f38b78db86630f22e16963b992a26dc2263eb53605cd880692f29"
+    sha256 cellar: :any_skip_relocation, monterey:          "86e023078f8974a87f8173e0f6c7698d864f1461b606726c8a04e6d6102cfdc3"
+    sha256 cellar: :any_skip_relocation, big_sur:           "78f76525efa1961a7d73524596f9b1d1b6c561dd4878394db3ea256c396e4bf0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f5e586b583ee24c689e583cc8cdc55f442f48e80e3a21d0a2fbc5ee09a2a0206"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dce4831163ced243814deed0371518cf969ebb55aedd74bdba4933dd30aef60b"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/smap"

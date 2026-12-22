@@ -4,27 +4,30 @@ class Libfido2 < Formula
   url "https://github.com/Yubico/libfido2/archive/refs/tags/1.17.0.tar.gz"
   sha256 "ace062d14a482ff9325410ff63d06c8b5fe87e79ebc18dda07add2bc0188c77f"
   license "BSD-2-Clause"
+  revision 2
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "3e0df39436ee2a482eca7566c22e04ad96a076af7e4ba3bf94e7f600d7da0203"
-    sha256 cellar: :any,                 arm64_sequoia: "1ae5fb9238e2e24b5c980f5ee80a7e6360695ed9bfb634a9650a76ba1de78d06"
-    sha256 cellar: :any,                 arm64_sonoma:  "c401ede66a7b0accb44e6fa381bf137188c810fc6124b791cc6534dd24790cc7"
-    sha256 cellar: :any,                 sonoma:        "5a6ffc55ffc19bd62ebf9e4182e0b39376d290ed71ccfa20f2bea4ce58cce2c3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "31bf79664d64bfefdf1bbf7ca09172ea48711eb6417857fffbdec3b13397be90"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "cdad5bf5869d7ce4151ca98c45e4f84ea55f555c1bf2e03dd5eb73210d49f6e9"
+    manifest_sha256 "0cc245ff86be12f8f03ac1129020a1b6e38c04beae5350a5cdec44211692ece6"
+    sha256 cellar: :any, arm64_golden_gate: "6407a5715cc67b0c0acf715ba34c8c15001e6f2b49959477ccf4dc08d4c27020"
+    sha256 cellar: :any, arm64_tahoe:       "9612687aaa341d338f0f71a18a45e5399ecb2a5cd04664ee0f9e04dcc9460aab"
+    sha256 cellar: :any, arm64_sequoia:     "cd56a071ed3cca968ac12a94cd8f9e9b73ded9a53f68a9439c1173e8c3fd6212"
+    sha256 cellar: :any, arm64_linux:       "af3ca0a6bd18489865e7a492011917fb913baa90cafd2a07d48917b1c8b0cd5c"
+    sha256 cellar: :any, x86_64_linux:      "7c3b0fc7503c444499d5ebdd2584512ef2a93d3e4f5193fd0211394109510afb"
   end
 
   depends_on "cmake" => :build
   depends_on "mandoc" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "libcbor"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "systemd" # for libudev
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = OS.linux? ? ["-DUDEV_RULES_DIR=#{lib}/udev/rules.d"] : []

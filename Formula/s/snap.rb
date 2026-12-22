@@ -1,9 +1,10 @@
 class Snap < Formula
   desc "Tool to work with .snap files"
   homepage "https://snapcraft.io/"
-  url "https://github.com/canonical/snapd/releases/download/2.77/snapd_2.77.vendor.tar.xz"
-  sha256 "e74fc1a761f8ac1b80f2df0e634f14f729ee5cee17b7724619d6b1c5be52d264"
+  url "https://github.com/canonical/snapd/releases/download/2.78/snapd_2.78.vendor.tar.xz"
+  sha256 "197d5e5870ae7f3681276cea37339d5ee528ddfaf47f53509f858fdad46e4aed"
   license "GPL-3.0-only"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,15 +12,23 @@ class Snap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "71fac7969d5748b5d9698be9c0b27b26cbde53a44796ace7d6cde72ce244cf6d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "71fac7969d5748b5d9698be9c0b27b26cbde53a44796ace7d6cde72ce244cf6d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "71fac7969d5748b5d9698be9c0b27b26cbde53a44796ace7d6cde72ce244cf6d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4ac3f7d654c6fac685f88445a8b41a1c014bb17c7517ff4f75f9002aca06036b"
-    sha256 cellar: :any,                 x86_64_linux:  "4f299e48a5ff0599dd8dcb7e1ad77d1363961f252dddf1f509c52d909a0ee562"
+    manifest_sha256 "ae7b2b43607bd1c3f72dedf6871c6902b671c44edd76d22a6c29b5429d62d204"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "112d74d57a132f26cc59d79dde3d0692c011c6f30730c54749f4623cd0a4980d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "112d74d57a132f26cc59d79dde3d0692c011c6f30730c54749f4623cd0a4980d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "112d74d57a132f26cc59d79dde3d0692c011c6f30730c54749f4623cd0a4980d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7642a16c28ab449a9994175f6fa1955ba0d85a950d609385ac293ba6c04fe35b"
+    sha256 cellar: :any,                 x86_64_linux:      "6a6843b0b9758a1dbf2d0e08adc27cefa332dcd999af79f90f5e18437b5d6532"
   end
 
   depends_on "go" => :build
   depends_on "squashfs"
+
+  deny_network_access!
+
+  def fetch
+    work_dir = File.directory?("snapd-#{version}") ? "snapd-#{version}" : "."
+    system "go", "mod", "download", "-C", work_dir
+  end
 
   def install
     # 2.77's vendor tarball wraps the source in an extra directory, unlike the packing scripts

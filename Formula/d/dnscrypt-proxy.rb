@@ -1,8 +1,8 @@
 class DnscryptProxy < Formula
   desc "Secure communications between a client and a DNS resolver"
   homepage "https://dnscrypt.info"
-  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.18.tar.gz"
-  sha256 "9b810d862ba07c383cc0b8f9f7f1f2ca8f74a02f849d818c4c4d37cc21a7dfa6"
+  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.22.tar.gz"
+  sha256 "3ac00a25fa45aeebd67bc9f748c33d650f66e2e1d4ab1b568c0e1e18dac7a75c"
   license "ISC"
   head "https://github.com/DNSCrypt/dnscrypt-proxy.git", branch: "master"
 
@@ -12,15 +12,21 @@ class DnscryptProxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fa94a5704f3a0e916610c37c1bb155a950c23bf7f890fb2b67db363a31726764"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fa94a5704f3a0e916610c37c1bb155a950c23bf7f890fb2b67db363a31726764"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fa94a5704f3a0e916610c37c1bb155a950c23bf7f890fb2b67db363a31726764"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e36a6a74f7bea3305fc6d3173b6921637017e4f77ba9eb3464f80983e39f778b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e8114f1087895df88454540d43507aeae301c8b156da0ad81f9b76cd4af07d42"
-    sha256 cellar: :any,                 x86_64_linux:  "1f8798cee558bee552c5c6e4dec0b6af15eb5a01d30fa09a990efb628833b2db"
+    manifest_sha256 "dee0d355b56cd86088b14429280913b35047d7dece0ba4c887355a5182e99a94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6d2b2eb2beea7984e348c300e61e442e359bbfce1d13cc9d5c4c16103dccf258"
+    sha256 cellar: :any,                 x86_64_linux:      "8e111000176733a870eb1281a92bd41175996b438b1e803aa72ffbaefcc03222"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download", "-C", "dnscrypt-proxy"
+  end
 
   def install
     cd "dnscrypt-proxy" do

@@ -1,8 +1,8 @@
 class Liblerc < Formula
   desc "Esri LERC library (Limited Error Raster Compression)"
   homepage "https://github.com/Esri/lerc"
-  url "https://github.com/Esri/lerc/archive/refs/tags/v4.2.0.tar.gz"
-  sha256 "a1fb593ed1fcb5b38800caf3c4454f872745202e961d00d745e53d81447e17c9"
+  url "https://github.com/Esri/lerc/archive/refs/tags/v4.3.1.tar.gz"
+  sha256 "38daedd29f8ad4648fe7176a5a0a846b6b9472d26ada08c626dde899cece0806"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -12,15 +12,17 @@ class Liblerc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c4bbbcc51f83f769162c44d936642d7c239200f6029e7aed3fe1960d8793a16d"
-    sha256 cellar: :any, arm64_sequoia: "7b63dddb160e026085a8e5d44387c30c213b4e13e7ff06398db8cfe833e8584f"
-    sha256 cellar: :any, arm64_sonoma:  "28d3a0920443b66baf1f6b17df4ba352169d506198e8f483e4d887e92479ab2c"
-    sha256 cellar: :any, sonoma:        "e46b255b2eb7e1463ee166fcee7dc45da3b78c325f5020506c4f90e39e76e863"
-    sha256 cellar: :any, arm64_linux:   "9f8118de7abee212c290b4f5047aaa0f9168fc4714b92af95cdb78c0041d88f8"
-    sha256 cellar: :any, x86_64_linux:  "3e74e8b4392767d770d87f8547a974aadac9beda1ac20a30d9407370688df4a4"
+    manifest_sha256 "7e56356b95060d4dfc53c52268c4f1211a514408caf3163bd8414fff6c3a6caa"
+    sha256 cellar: :any, arm64_golden_gate: "a9d9127b6878770e0142a713bfeebf58b7aa07f8eaabb1a98259454dedfefa4d"
+    sha256 cellar: :any, arm64_tahoe:       "2ed389212ab061acd501e8fcf6a056578c705a3a8a2b874a1c2718d5d540bcfd"
+    sha256 cellar: :any, arm64_sequoia:     "88f967270be38ffd5d04c36f76066d7cabf81fd694c94131b1886192d45b334f"
+    sha256 cellar: :any, arm64_linux:       "74fe3ee059223e3a0243e6f6e4976ed90bb7a869eddf633a11e7225b2b1ddd30"
+    sha256 cellar: :any, x86_64_linux:      "7f51fa8e9e05cbc57da83e3aae71e0a5699104afa9e43ac76b755e0d8f0bf4ca"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

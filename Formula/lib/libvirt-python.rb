@@ -1,9 +1,10 @@
 class LibvirtPython < Formula
   desc "Libvirt virtualization API python binding"
   homepage "https://www.libvirt.org/"
-  url "https://download.libvirt.org/python/libvirt_python-12.7.0.tar.gz"
-  sha256 "03a6800a3cc7657267e2516f579ce95c93d6351182caf03f92a49556685bf8bf"
+  url "https://download.libvirt.org/python/libvirt_python-12.10.0.tar.gz"
+  sha256 "a9ba640a820cc13ec76c6136375e15db624dbf9980acb45a823f05a7a9fb15f3"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
 
   livecheck do
     url "https://download.libvirt.org/python/"
@@ -11,39 +12,39 @@ class LibvirtPython < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "9ac69f031a374ef3eaffe7e601c1b238e4bd93671a667d15160f5f6bcd168125"
-    sha256 cellar: :any, arm64_sequoia: "1b0f537518716e657ecd9d01770f20743bc76058d4d9fb3830536970ca6fe6f0"
-    sha256 cellar: :any, arm64_sonoma:  "42a99c27f3d2c4bf46412a8ec8ed4574dd6011022174f322fbe862e7ec9a049a"
-    sha256 cellar: :any, arm64_linux:   "ecdc8eca1aa97220a98ac92c0b7384ee2510e762f2f1748f602b2c9608532e77"
-    sha256 cellar: :any, x86_64_linux:  "80c4ecfddf32d56d644696a6118ca40c96e109594452ee110dde19235161d035"
+    manifest_sha256 "1af00d8458f3d080a00fbc37e5eb3bb0d481735f82594a629ca642ce29d6f498"
+    sha256 cellar: :any, arm64_golden_gate: "56283cd2e200d498a453d9057be96288329d086a226241689a6e7e87924042aa"
+    sha256 cellar: :any, arm64_tahoe:       "e30cd3c7040660855905b5e0ab45ee97625a32edb2d43a00105d5431c49dafa5"
+    sha256 cellar: :any, arm64_sequoia:     "40cd98d3c0177c0bee2edbed953ed97044d96f5a7661948ab9b465c1d8af6573"
+    sha256 cellar: :any, arm64_linux:       "98d3502edff39d7a854f6c35785fa4661c68fc49e439762c7f505aa8b59676aa"
+    sha256 cellar: :any, x86_64_linux:      "dacfdd30e3049872ccbb2b8089d907c9e52d5a8c55faa376d3ada71cc3ada01c"
   end
 
   depends_on "pkgconf" => :build
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "libvirt"
-  depends_on "python@3.14"
 
-  def pythons
-    deps.map(&:to_formula)
-        .select { |f| f.name.match?(/^python@\d\.\d+$/) }
-        .map { |f| f.opt_libexec/"bin/python" }
-  end
+  deny_network_access!
 
   def install
-    pythons.each do |python|
-      system python, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+    python3_interpreters.each do |python|
+      system python, "-m", "pip", "install", *std_pip_args, "."
     end
   end
 
   test do
-    pythons.each do |python|
-      system python, "-c",
-             <<~PYTHON
-               import libvirt
+    (testpath/"test.py").write <<~PYTHON
+      import libvirt
 
-               with libvirt.open('test:///default') as conn:
-                   if libvirt.virGetLastError() is not None:
-                       raise SystemError("Failed to open a test connection")
-             PYTHON
+      with libvirt.open('test:///default') as conn:
+        if libvirt.virGetLastError() is not None:
+          raise SystemError("Failed to open a test connection")
+    PYTHON
+
+    python3_interpreters.each do |python|
+      system python, "test.py"
     end
   end
 end

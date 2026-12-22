@@ -1,8 +1,8 @@
 class Cherrytree < Formula
   desc "Hierarchical note taking application featuring rich text and syntax highlighting"
   homepage "https://www.giuspen.com/cherrytree/"
-  url "https://www.giuspen.com/software/cherrytree_1.7.2.tar.xz"
-  sha256 "848c0478f8aa4ec2e932ed00ee6c6618f21b197bbd7fea1bafdd8456468d7d45"
+  url "https://github.com/giuspen/cherrytree/releases/download/v1.7.4/cherrytree_1.7.4.tar.xz"
+  sha256 "4aa60e79cda47135c85402320d06d8102b94ee393d362bb04c571fcaff0457b4"
   license "GPL-3.0-or-later"
   head "https://github.com/giuspen/cherrytree.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Cherrytree < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "49d5769c0a164ba52e64bcb2ab9a5448decb329972b238ba950250b0f7be83b9"
-    sha256 arm64_sequoia: "a0864abe2ee6110860f9b31a27022ef1cbc954dc36908a605166e5a4a49b7b17"
-    sha256 arm64_sonoma:  "d0965f7bba7327416466a8301c72faf31407a9a476a48043b05bfa611668f19f"
-    sha256 sonoma:        "11b38164bb6732582833d1ecac1b04e867d447e474a1eca188b0d4e7d1a5e0a5"
-    sha256 arm64_linux:   "84bb7155d669b2120732f14ee4ef1015f03c5ca2a15ddaa5a4c33a1a162f960c"
-    sha256 x86_64_linux:  "05486de470eb57a991494b5f689a82ba8a8f79395f9968d679574d7b3a11d9df"
+    manifest_sha256 "d4898fa8804d5d537a4be443d05bdbd69d82d32e32e7efebbc215752713cad91"
+    sha256 arm64_golden_gate: "fc92df88414257a042297dc6c8a9c51f3bdb4c47f64e053f9e69d0c71e0618b0"
+    sha256 arm64_tahoe:       "fb3949d8b254fe061abe484d7ff3c5527581afefec73356df496d25dceed134d"
+    sha256 arm64_sequoia:     "96fbeb8250714b1e6c78bc5592e35910cf371833fd012fe4472e41d0d1e18152"
+    sha256 arm64_linux:       "1bec2ed7fa705c2cfd5903290772268475f63d7a6e89bcb350b2285280f7436d"
+    sha256 x86_64_linux:      "a356214ff8212534a920f76da641a5ba2d2ac3dbf553f70cabc89f856d279a28"
   end
 
   depends_on "cmake" => :build
@@ -57,12 +57,10 @@ class Cherrytree < Formula
     depends_on "gettext"
   end
 
-  def install
-    # Link libxml2 directly: cherrytree uses its C API but CMake only links libxml++
-    ENV.append "LDFLAGS", "-Wl,--no-as-needed" if OS.linux?
-    ENV.append "LDFLAGS", "-lxml2"
+  deny_network_access!
 
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+  def install
+    system "cmake", "-S", ".", "-B", "build", "-DWITH_LIBXMLPP5=ON", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

@@ -1,10 +1,9 @@
 class Efl < Formula
   desc "Enlightenment Foundation Libraries"
   homepage "https://www.enlightenment.org"
-  url "https://download.enlightenment.org/rel/libs/efl/efl-1.28.1.tar.xz"
-  sha256 "84cf6145f9cc82bfff690005be24392c8f3c52f8e00ff04d8eea371429c09424"
+  url "https://download.enlightenment.org/rel/libs/efl/efl-1.29.0.tar.xz"
+  sha256 "248bc76141f2b8b006ccba9e0bb2cb46cbcb1be4181a1cf2728187f778853654"
   license all_of: ["GPL-2.0-only", "LGPL-2.1-only", "BSD-2-Clause", "FTL", "zlib-acknowledgement"]
-  revision 3
 
   livecheck do
     url "https://download.enlightenment.org/rel/libs/efl/"
@@ -12,13 +11,12 @@ class Efl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "d2242b482406cdda474ae53894167b08f0c9e0345fdc50b6ad3b0891fd49d4dc"
-    sha256 arm64_sequoia: "37327b3f19bb2e83606a6181581b525b8b921c458f8338c4a42032096d8665fe"
-    sha256 arm64_sonoma:  "e4bc6b982f812f73f1a72a33d2cd44cb0e2d1e8151e5f4e80fc2f69dffdb5f7e"
-    sha256 sonoma:        "c69495ceac0e9dcf5986ebdd1908da0052fe628a005338e65d392422936f7d41"
-    sha256 arm64_linux:   "602cdcf9532c25b04eb3fe1467e3b3b8a9a4529961ac6c3d631a64fdb702a15b"
-    sha256 x86_64_linux:  "27a691839e076fe9bd8b88aa671e44d4d80c07991205e0cb4bd791eb05b9e4b5"
+    manifest_sha256 "da4c9f516da50a67a90f1bd4d520e41a95b0e58dd3a90243945f096087325d83"
+    sha256 arm64_golden_gate: "dc4103c6c07e0aa7d98a760407124148c7e11573db0bab26b14f64655425a1f7"
+    sha256 arm64_tahoe:       "02b4765b2d84f0b9c921c86754140ddc204d1fbdbabe32bade328d3a283661a3"
+    sha256 arm64_sequoia:     "fb7e94400484464d6258c55231fe7ee188de9fbf710fa68a9f0b483fa9d5ed65"
+    sha256 arm64_linux:       "3cd90d3cd15576fb436f2553a025a4c1b4abd84c915847fd358438a7f71206e0"
+    sha256 x86_64_linux:      "32cd21c2d78fd8fbf118b1ce96a846508fd931b2f25b30e9a55c1fcfa18e9291"
   end
 
   depends_on "meson" => :build
@@ -45,7 +43,7 @@ class Efl < Formula
   depends_on "luajit"
   depends_on "lz4"
   depends_on "openjpeg"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "poppler"
   depends_on "pulseaudio"
   depends_on "shared-mime-info"
@@ -61,26 +59,10 @@ class Efl < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Fix conflicting bool definition.
-  patch do
-    url "https://git.enlightenment.org/enlightenment/efl/commit/0fcaf460c4a33eb54a51b9d8cb38321603019529.patch"
-    sha256 "45492dcea5141814763ed17ac22b068aa74bb165e40afa0fc6cef72af5632335"
-    type :backport
-    resolves "https://git.enlightenment.org/enlightenment/efl/issues/84"
-  end
-  patch do
-    url "https://git.enlightenment.org/enlightenment/efl/commit/628c40cce2de0a18818b40615d3351b0c9e9b889.patch"
-    sha256 "13823eb598c2dd81c0a3f143a5b043d0163e8d3b843e397ec4666302943b56d9"
-    type :backport
-  end
+  # Fix build on macOS where OpenGL headers lack `glGetShaderPrecisionFormat`
+  patch :DATA
 
-  # Remove LuaJIT 2.0 linker args -pagezero_size and -image_base
-  # to fix ARM build using LuaJIT 2.1+
-  patch do
-    url "https://git.enlightenment.org/enlightenment/efl/commit/0c4f145ca20905d53cca75b5d2ccc15e4261483d.patch"
-    sha256 "376cddafab12d167abb055d23c140cb8b780bda0f1e93b4704999b4acb46da51"
-    type :backport
-  end
+  deny_network_access!
 
   def install
     args = %w[
@@ -94,6 +76,7 @@ class Efl < Formula
       -Dlibmount=false
       -Dopengl=full
       -Dphysics=true
+      -Dpipewire=false
       -Dsystemd=false
       -Dv4l2=false
       -Dx11=false
@@ -102,7 +85,7 @@ class Efl < Formula
     args << "-Dcocoa=true" if OS.mac?
 
     # Install in our Cellar - not dbus's
-    inreplace "dbus-services/meson.build", "dep.get_pkgconfig_variable('session_bus_services_dir')",
+    inreplace "dbus-services/meson.build", "dep.get_variable(pkgconfig : 'session_bus_services_dir')",
                                            "'#{share}/dbus-1/services'"
 
     system "meson", "setup", "build", *args, *std_meson_args
@@ -119,3 +102,21 @@ class Efl < Formula
     system bin/"eet", "-V"
   end
 end
+__END__
+--- a/src/modules/evas/engines/gl_generic/evas_ector_gl_span_shader.c
++++ b/src/modules/evas/engines/gl_generic/evas_ector_gl_span_shader.c
+@@ -291,8 +291,14 @@ _span_fragment_highp_supported(void)
+ 
+    if (_span_fs_highp >= 0) return _span_fs_highp;
+ 
++#ifdef GL_HIGH_FLOAT
+    glGetShaderPrecisionFormat(GL_FRAGMENT_SHADER, GL_HIGH_FLOAT,
+                               range, &precision);
++#else
++   // macOS's legacy GL headers lack the ES2 precision query, and desktop GL
++   // always supports fragment highp.
++   range[0] = range[1] = precision = 1;
++#endif
+    _span_fs_highp = ((range[0] != 0) || (range[1] != 0) || (precision != 0)) ? 1 : 0;
+    if (!_span_fs_highp)
+      INF("span shader: fragment highp unsupported, falling back to mediump");

@@ -1,18 +1,18 @@
 class Tmuxinator < Formula
   desc "Manage complex tmux sessions easily"
   homepage "https://github.com/tmuxinator/tmuxinator"
-  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.1.tar.gz"
-  sha256 "090589171e15f92d00b544c4f7fd23cf042468d813204e25951ebf45f6057548"
+  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.3.tar.gz"
+  sha256 "b96f1824ac05e9f7f21cdd01415257123cf47427d1ab6d3bbdd3a3ace6b0e804"
   license "MIT"
   head "https://github.com/tmuxinator/tmuxinator.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9465d1b308bdca3a11efe97cbd4c0e29e8053b76b943e4abfb1d4dc1ab3900d0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9465d1b308bdca3a11efe97cbd4c0e29e8053b76b943e4abfb1d4dc1ab3900d0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9465d1b308bdca3a11efe97cbd4c0e29e8053b76b943e4abfb1d4dc1ab3900d0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9465d1b308bdca3a11efe97cbd4c0e29e8053b76b943e4abfb1d4dc1ab3900d0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b08d319c7d8cfa1ebc81f5df7dfd0daa779dc8a7b21dbfa3913ee26d3c32189b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b08d319c7d8cfa1ebc81f5df7dfd0daa779dc8a7b21dbfa3913ee26d3c32189b"
+    manifest_sha256 "c1a65fe212596b37b3eaa4dcca754de6c6884d80850e1eaa4b62bec71606b1ac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85d25a33c68873fdd2b91a2b2a9e18963fe1a028e92560278b374b1450359038"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "85d25a33c68873fdd2b91a2b2a9e18963fe1a028e92560278b374b1450359038"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "85d25a33c68873fdd2b91a2b2a9e18963fe1a028e92560278b374b1450359038"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4ec0f837c19c7f0d8909235f7673c885a40858da04a52928400fad2bdacedea6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4ec0f837c19c7f0d8909235f7673c885a40858da04a52928400fad2bdacedea6"
   end
 
   depends_on "ruby"
@@ -29,10 +29,11 @@ class Tmuxinator < Formula
     sha256 "a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
     resources.each do |r|
-      r.fetch
       system "gem", "install", r.cached_download, "--ignore-dependencies",
              "--no-document", "--install-dir", libexec
     end

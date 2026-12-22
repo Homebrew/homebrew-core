@@ -1,22 +1,24 @@
 class Fwup < Formula
   desc "Configurable embedded Linux firmware update creator and runner"
   homepage "https://github.com/fwup-home/fwup"
-  url "https://github.com/fwup-home/fwup/releases/download/v1.16.0/fwup-1.16.0.tar.gz"
-  sha256 "a07b79268247ecee134a916ab928914be2a4ecbac0bc5e5f19212ec36ecb5c21"
+  url "https://github.com/fwup-home/fwup/releases/download/v1.17.2/fwup-1.17.2.tar.gz"
+  sha256 "6363e2b613593c1c678c2de9d4b0e48014351059a602480c8119b6af02312fc6"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "6889435df5cb6061040ca6b6378fed61db3cbd2e788612bf2a1b0378bf52ae36"
-    sha256 cellar: :any,                 arm64_sequoia: "bf97603e599df41655e6815fe756278347f90c143d8e3c1be7e274cd437b9d06"
-    sha256 cellar: :any,                 arm64_sonoma:  "3b8fa9c33117cce4004f7ced5613b5dd7fac92d441e1bb1e628f73e698fd2943"
-    sha256 cellar: :any,                 sonoma:        "f0f7bb2c63e78f15bc9de214c18b7d1f6adb62c5975c156fbc79e9e350c14b9e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fbdf90c835d9d352a73c6144fa8b13f2c2956e60376faac2bbbf13f8d52230fb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "39c560ce6ce9cb60effd7b9da4807b0ef394747de3314ab3b514d4c5dc216b76"
+    manifest_sha256 "43d1693f163988ecf1e18bb49d5e8ea6576fe3244c9b7da9c17a7e4b477d917f"
+    sha256 cellar: :any, arm64_golden_gate: "89d0d0c85f872a08ac118985cc46021aa60f74d942714ef32bc2e08a800cae54"
+    sha256 cellar: :any, arm64_tahoe:       "9a372f347134c2acb63f0414c83c2f0b5e4b7e2a4adf1959bd9d2f6341faab9c"
+    sha256 cellar: :any, arm64_sequoia:     "f5486fa3790b2faf71f840114fdc5d46e26457032b095285b4571d2d4f4bfc06"
+    sha256 cellar: :any, arm64_linux:       "d9e7839f40aaac0921d15e7dbdfc1ca1385fe52c2d89e8a7a7695fd10c9075c6"
+    sha256 cellar: :any, x86_64_linux:      "e6b1ad4c6082a461c17f1f7f7e27313255548e760a30243f6eb8d20fdc6dd53b"
   end
 
   depends_on "pkgconf" => :build
   depends_on "confuse"
   depends_on "libarchive"
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

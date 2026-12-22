@@ -1,47 +1,35 @@
 class Instead < Formula
   desc "Interpreter of simple text adventures"
   homepage "https://instead.hugeping.ru/"
-  url "https://github.com/instead-hub/instead/archive/refs/tags/3.5.2.tar.gz"
-  sha256 "589f80cbac9edf51b29d86e1528b9e72c576129fa5c95f1bac3e5bb25c210cf3"
+  url "https://github.com/instead-hub/instead/releases/download/3.6.1/instead_3.6.1.tar.gz"
+  sha256 "6b3a52d25acf1d912c88d010552bc860bd90f056fed33dc25ed71be4db4e1223"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "c2466f19712599960fdf617de00a5c87e31419ce1ab9e83a28fc67ea433a0956"
-    sha256 arm64_sequoia: "a30498f22007194b3d1fde6afb2b2e3ad5a5cef5a7a763f477c26cc625a44fba"
-    sha256 arm64_sonoma:  "631b5131f25ddaf10acbf42922cddf3996561d00e53ec60eafb2f782683a6834"
-    sha256 sonoma:        "055fa879171dbd50e4234937229b42b16073c1bd4e85ea0be5287735f30eb4b3"
-    sha256 arm64_linux:   "37c0dbb0fad67fe9883639294c3b63c150900e8d7af0d36277c021f10af1c8b3"
-    sha256 x86_64_linux:  "e188ffae06055d161cb807e5a814a2fe2a60604964436b2e4efd835d7e68b747"
+    manifest_sha256 "64a979382679bc4478896b8e3a0ca972c6c9a97ea50b6cef2e56862d144e0b81"
+    sha256 arm64_golden_gate: "3d6a39fd9a943a282c39189aa47598ac38ee57f691a3d87c83ddf4c31adceb9c"
+    sha256 arm64_tahoe:       "207313c89f4616991b490f2133b6e2c4785f531936bfc3c19b8db5e48a207418"
+    sha256 arm64_sequoia:     "7b95a364dd29ba200e15b08ea42450b3b1565d2563976619a380e6a77d4f7dfd"
+    sha256 arm64_linux:       "ff4bd8eb0de197475a1b068aa5d0c08a58e0590667e387f2dbda1e28af82e938"
+    sha256 x86_64_linux:      "42f936e14193b1d2a2130f115116b09b6c13ae26b3f978decb913ad57486d15c"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
-  depends_on "gdk-pixbuf"
-  depends_on "glib"
-  depends_on "gtk+3"
   depends_on "luajit"
-  depends_on "sdl2-compat"
-  depends_on "sdl2_image"
-  depends_on "sdl2_mixer"
-  depends_on "sdl2_ttf"
-
-  on_macos do
-    depends_on "at-spi2-core"
-    depends_on "cairo"
-    depends_on "gettext"
-    depends_on "harfbuzz"
-    depends_on "pango"
-  end
+  depends_on "sdl3"
+  depends_on "sdl3_image"
+  depends_on "sdl3_mixer"
+  depends_on "sdl3_ttf"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build",
-                    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
-                    "-DWITH_GTK2=OFF",
                     "-DWITH_LUAJIT=ON",
                     *std_cmake_args
     system "cmake", "--build", "build"
@@ -49,6 +37,6 @@ class Instead < Formula
   end
 
   test do
-    assert_match "INSTEAD #{version} ", shell_output("#{bin}/instead -h 2>&1")
+    assert_match version.to_s, shell_output("#{bin}/instead -h 2>&1")
   end
 end

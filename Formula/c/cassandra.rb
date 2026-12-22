@@ -13,11 +13,13 @@ class Cassandra < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "37de0df52ed2e121f2c8b8a835350ffc7b59fe6d85ad1633c5d4249acc54a29c"
-    sha256 cellar: :any, arm64_sequoia: "ee2e2beccc4ca2cb7323a1333bda7e081d1caf732503f2dc3c07a3fa35d6ae60"
-    sha256 cellar: :any, arm64_sonoma:  "ea91ba7f14db53c15154457c86c6cdd56889ce9a96eae61d572f427edecfa307"
-    sha256 cellar: :any, arm64_linux:   "c1a52caf133cae5d1f035891d2e4f9ee894e6cd5a33e1f786ab582da09069e3f"
-    sha256 cellar: :any, x86_64_linux:  "04c7e985396162fca47816da345a4fe3a7aea9fa673d3fe86563ed0c427a9c5e"
+    manifest_sha256 "4c09812dd8c04b0098992616301eccad46fe024dcceb6a09a2c9113eb8608c73"
+    sha256 cellar: :any, arm64_golden_gate: "6b7840959d2d05f86d28ed4ab7599deb9acca6a39ad31d66099e55c714ec75fd"
+    sha256 cellar: :any, arm64_tahoe:       "37de0df52ed2e121f2c8b8a835350ffc7b59fe6d85ad1633c5d4249acc54a29c"
+    sha256 cellar: :any, arm64_sequoia:     "ee2e2beccc4ca2cb7323a1333bda7e081d1caf732503f2dc3c07a3fa35d6ae60"
+    sha256 cellar: :any, arm64_sonoma:      "ea91ba7f14db53c15154457c86c6cdd56889ce9a96eae61d572f427edecfa307"
+    sha256 cellar: :any, arm64_linux:       "c1a52caf133cae5d1f035891d2e4f9ee894e6cd5a33e1f786ab582da09069e3f"
+    sha256 cellar: :any, x86_64_linux:      "04c7e985396162fca47816da345a4fe3a7aea9fa673d3fe86563ed0c427a9c5e"
   end
 
   depends_on "libev"
@@ -59,6 +61,8 @@ class Cassandra < Formula
     sha256 "681a2d0eefd721998f90642762b8e75c2159ec531b20ad5e437245ea7b06a107"
   end
 
+  allow_network_access! :build
+
   def install
     (var/"log/cassandra").mkpath
 
@@ -86,8 +90,9 @@ class Cassandra < Formula
       s.gsub! "cassandra_storagedir=\"$CASSANDRA_HOME/data\"",
               "cassandra_storagedir=\"#{var}/lib/cassandra\""
 
+      java_home = Language::Java.overridable_java_home_env("17")[:JAVA_HOME]
       s.gsub! "#JAVA_HOME=/usr/local/jdk6",
-              "JAVA_HOME=#{Language::Java.overridable_java_home_env("17")[:JAVA_HOME]}"
+              "JAVA_HOME=#{java_home}"
     end
 
     rm Dir["bin/*.bat", "bin/*.ps1"]

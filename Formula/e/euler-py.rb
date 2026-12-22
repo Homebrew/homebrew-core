@@ -21,16 +21,20 @@ class EulerPy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "1f0b353fae5f2356901a0d33ae8c994f35194bc1a23acd06397b6458e892231c"
+    rebuild 1
+    manifest_sha256 "f629f57c3b3e8436377d5a35bf84f25c02a91809827084169c7a62fed82d70fa"
+    sha256 cellar: :any_skip_relocation, all: "312c6131b3f8915132ccc76a74083c142034b90924665e6b4add191739d866fb"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   # Manually updated
   resource "click" do
     url "https://files.pythonhosted.org/packages/76/d4/81420972a676e8ffea40450d8c8c92943e7218a78fe9b64359836cc9876b/click-8.4.2.tar.gz"
     sha256 "9a6cea6e60b17ebe0a44c5cc636d94f09bd66142c1cd7d8b4cd731c4917a15f6"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

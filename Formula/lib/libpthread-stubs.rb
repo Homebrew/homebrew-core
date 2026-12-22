@@ -6,11 +6,14 @@ class LibpthreadStubs < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "303b8c21fc1b9322b6bd8f24e75a4e53a1c331d09b4f6271f75eba743d119819"
+    rebuild 2
+    manifest_sha256 "75639e01021a1f9662a733231365107de9d84ef51f6bbc6ebdfdb3160fa0fe5d"
+    sha256 cellar: :any_skip_relocation, all: "1d085ebfa893354c02fb1a3c37dc6a5b16c8ecc8ba1fcfdf618be7068123c0ed"
   end
 
-  depends_on "pkgconf"
+  depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

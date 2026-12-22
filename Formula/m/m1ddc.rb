@@ -1,21 +1,22 @@
 class M1ddc < Formula
   desc "Control external displays (USB-C/DisplayPort Alt Mode) using DDC/CI on M1 Macs"
   homepage "https://github.com/waydabber/m1ddc"
-  url "https://github.com/waydabber/m1ddc/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "d633c06502e650108bb2f581b5db25d2592955fa9a57de7feeae3ed7710c59ca"
+  url "https://github.com/waydabber/m1ddc/archive/refs/tags/v1.3.4.tar.gz"
+  sha256 "180f9d922fb41e5cf8334ab7902232110c4a31006094425393bbfbb7647d038b"
   license "MIT"
   head "https://github.com/waydabber/m1ddc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "27dcf5e58af8b5e29fd6b2799e9d28798e945af2805bff47ed0be2ab3469d1f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "6c98df1f1bf1c0eda16a07f70a9c2dc539762b08bd0fc1801b38dead4dc96373"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "15f255dfd3bffa355ed5cea88646a647a7cd889070a71f8de30e2f77da35f74e"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "fd4b3c88cd24a1992cb6eb8fa0c82edc301ef5831de19416cc5691c758b4b03d"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "8d0636faa4400e20f160adba62245a506f7c087c6f047b9c2f03ce1db4f3863f"
+    manifest_sha256 "8278f82db70431652d1e7e0a6c141782e825cd61394630c2f4b1d097788721e3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c3942c00014d573408a5118ad7a54997ed16f034b8abd8a3105aa4193d881b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c63f1d81b017555698fe488a7d7899eaadc8db51b4a135a4bee4ab95a75ac459"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4eb8628e29bab322d6cbc2c73a9f1de90f0cd2b0fe099ad1585fcf2eb8966809"
   end
 
   depends_on arch: :arm64
   depends_on macos: :monterey
+
+  deny_network_access!
 
   def install
     system "make"
@@ -24,7 +25,7 @@ class M1ddc < Formula
 
   test do
     # Ensure helptext is rendered
-    assert_includes shell_output("#{bin}/m1ddc help", 1), "Controls volume, luminance"
+    assert_includes shell_output("#{bin}/m1ddc help", 1), "Control an external display over DDC/CI"
 
     # Attempt getting maximum luminance (usually 100),
     # will return code 1 if a screen can't be found (e.g., in CI)

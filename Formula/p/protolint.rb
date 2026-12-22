@@ -1,21 +1,27 @@
 class Protolint < Formula
   desc "Pluggable linter and fixer to enforce Protocol Buffer style and conventions"
   homepage "https://github.com/yoheimuta/protolint"
-  url "https://github.com/yoheimuta/protolint/archive/refs/tags/v0.57.0.tar.gz"
-  sha256 "c6bf097168e965dd32554830a4f8a87da6ab0e8902adcf12a3507009e3686e7a"
+  url "https://github.com/yoheimuta/protolint/archive/refs/tags/v0.60.0.tar.gz"
+  sha256 "2bac32cf2569b4f411f0525d5acf3d7c2b629aab81850ca28a297c9337fca59a"
   license "MIT"
   head "https://github.com/yoheimuta/protolint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e0559a82734f9650e758873da7961db7d6e0641b1e419b2b8bac0782b6d32a03"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e0559a82734f9650e758873da7961db7d6e0641b1e419b2b8bac0782b6d32a03"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e0559a82734f9650e758873da7961db7d6e0641b1e419b2b8bac0782b6d32a03"
-    sha256 cellar: :any_skip_relocation, sonoma:        "06c39203942571a2443918910823661b51242edc913150696df911e48bf0fb5b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1f53b31df68da617b457cf1a55f703660bad17aabe6a7c5006b0dde8809134cf"
-    sha256 cellar: :any,                 x86_64_linux:  "3f48e9221c8c7002332e239c4ae10ee9677dbb9792be757b2476cb17e4cf419d"
+    manifest_sha256 "8f009b98d8ed4b5f038e88d14423ee497be2ee65390e036dad19280fe5b96e95"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "57c835a13dd9ba35bd56ae0b09b2ad6fe43e4038a16e60f553c0d16954d9f575"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "57c835a13dd9ba35bd56ae0b09b2ad6fe43e4038a16e60f553c0d16954d9f575"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57c835a13dd9ba35bd56ae0b09b2ad6fe43e4038a16e60f553c0d16954d9f575"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9172e097364589d7817de10632719c77d3de0cdf006818aed46e6c025309cbb7"
+    sha256 cellar: :any,                 x86_64_linux:      "5176f8e4f6b5b2eb04d9ae39c1b41c4977f7030cc967e02e7ad4064e12521b07"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     protolint_ldflags = %W[

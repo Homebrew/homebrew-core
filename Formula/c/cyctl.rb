@@ -7,17 +7,25 @@ class Cyctl < Formula
   head "https://github.com/cyclops-ui/cyclops.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f07fdf29bb7e364b84535e67758c692c44763a245bdb63eb718135d16ee79188"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a91093fae1c86d9f72483bd78e6b3d24257276cfc656ae5d62637616e301024c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a91093fae1c86d9f72483bd78e6b3d24257276cfc656ae5d62637616e301024c"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "a91093fae1c86d9f72483bd78e6b3d24257276cfc656ae5d62637616e301024c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "19a8bf0780b4bec03bda21046b752f0ee013089ea7b6f988b0a4ad0c914cf6ee"
-    sha256 cellar: :any_skip_relocation, ventura:       "19a8bf0780b4bec03bda21046b752f0ee013089ea7b6f988b0a4ad0c914cf6ee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "763911aa14516e73ccd145994385626fe1fba341bf34b3cf974a9d98fdc2b016"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5c0f445325ef4060e628b0ee17b4204e6263846f482632163913e45aac934ecd"
+    manifest_sha256 "e84e9173beaca849c5a1d51c8a3db700cb87ecfeeacc43e8e8d23b694371f379"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f24e0860f5050148f3240daedf921790b2edb4a6cd077ecfc9d92ef3f3b26ba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f07fdf29bb7e364b84535e67758c692c44763a245bdb63eb718135d16ee79188"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a91093fae1c86d9f72483bd78e6b3d24257276cfc656ae5d62637616e301024c"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "a91093fae1c86d9f72483bd78e6b3d24257276cfc656ae5d62637616e301024c"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "a91093fae1c86d9f72483bd78e6b3d24257276cfc656ae5d62637616e301024c"
+    sha256 cellar: :any_skip_relocation, sonoma:            "19a8bf0780b4bec03bda21046b752f0ee013089ea7b6f988b0a4ad0c914cf6ee"
+    sha256 cellar: :any_skip_relocation, ventura:           "19a8bf0780b4bec03bda21046b752f0ee013089ea7b6f988b0a4ad0c914cf6ee"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "763911aa14516e73ccd145994385626fe1fba341bf34b3cf974a9d98fdc2b016"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5c0f445325ef4060e628b0ee17b4204e6263846f482632163913e45aac934ecd"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download", "-C", "cyctl"
+  end
 
   def install
     cd "cyctl" do

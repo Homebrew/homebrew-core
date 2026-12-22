@@ -1,29 +1,25 @@
 class Libcerf < Formula
   desc "Numeric library for complex error functions"
   homepage "https://jugit.fz-juelich.de/mlz/lib/cerf"
-  url "https://jugit.fz-juelich.de/mlz/lib/cerf/-/archive/v3.3/cerf-v3.3.tar.bz2"
-  sha256 "ea9ec1e114227d7d90dbf7985c8801d8ac00e2b696a45dd1058b40e80f283882"
+  url "https://jugit.fz-juelich.de/mlz/lib/cerf/-/archive/v3.10/cerf-v3.10.tar.bz2"
+  sha256 "f9e0576c3daaa88c546595ce01a402b2df4e372264a7032001321e71c3e9ae69"
   license "MIT"
   version_scheme 1
   compatibility_version 1
   head "https://jugit.fz-juelich.de/mlz/lib/cerf.git", branch: "main"
 
-  livecheck do
-    url "https://jugit.fz-juelich.de/api/v4/projects/269/releases"
-    regex(/libcerf[._-]v?((?!2\.0)\d+(?:\.\d+)+)/i)
-  end
-
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "9a900691ec484b5b208be703da7a5f9035c89c7a075b3a4bad56fbe5ab4e96f1"
-    sha256 cellar: :any, arm64_sequoia: "b7ff62cbac27ee100bb1fc7f0eaac9d4c3d0f9ec42b61db74e6ac365888b6539"
-    sha256 cellar: :any, arm64_sonoma:  "fa67893d311bf0ab0bb33b6c9e9db123665469451745e94a7b2ac8528c30b23f"
-    sha256 cellar: :any, sonoma:        "a7f380e212f00145f031f37500d46679bd5d153d39b6d09c50a11db8af1c47dd"
-    sha256 cellar: :any, arm64_linux:   "3ac71eb77e20d7bc5884e93179ef635e9391775fcef01cf80264850c6b4338db"
-    sha256 cellar: :any, x86_64_linux:  "9456b1c6425be1138bc4546603cd569415bb4d2b09d02467920e0a4deb1646c6"
+    manifest_sha256 "125558b0ee078fb661d495c3d80cccd955815006eee63e2578fdfcde1c6a8c03"
+    sha256 cellar: :any, arm64_golden_gate: "26ff700471fd6cecd19e2e90b4151810eee6ca9ff8f4ee28a353812f8a03e0ca"
+    sha256 cellar: :any, arm64_tahoe:       "5de9f712086cf526acabfd397923b29fd810afcd1b34a0d767280d55e3ae7aef"
+    sha256 cellar: :any, arm64_sequoia:     "208c380fe6a5f40e59532a8e69e80f9c93acbf7d6b3ff6d53de7463ece048b9a"
+    sha256 cellar: :any, arm64_linux:       "bef7c9d8c982c42c4a321f35b23f8515822eb9b37d06bd768a66814b385c1c03"
+    sha256 cellar: :any, x86_64_linux:      "e0a7792ebf35bcdde13be838758bc188c0413a87fb58ba90ce8b30e9caea2dc5"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

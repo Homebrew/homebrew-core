@@ -13,14 +13,16 @@ class Vsftpd < Formula
 
   bottle do
     rebuild 2
-    sha256 arm64_tahoe:   "01dbfae43456eddf9dda1082d584faffbc1375610626a5b2c6229ae3fdbd13f2"
-    sha256 arm64_sequoia: "d878a9c0483cf81228a5301cf5768e613271d731fbf2affa778a475bcea57a09"
-    sha256 arm64_sonoma:  "7547e5fa4936a51a84b4e016545b8088199e1f92fc7299f8619b6b3f5b7ba5bf"
-    sha256 arm64_ventura: "7e015b54e1995a19395d9802116f3f7d0895818260c1aeddd793ca2b2da806aa"
-    sha256 sonoma:        "63fafab3ad2cc9aa1c22643d6b923292a58b0872abbc774fb028b0d79f3febe6"
-    sha256 ventura:       "ac39611af47fe2cb0fa24462a75d835016c9edca1a5904ee112886e223fcc0b8"
-    sha256 arm64_linux:   "a7e48ecdd12b194050395cc3532a82bcc3724a4d19d0f5e43cb0cc62723f3440"
-    sha256 x86_64_linux:  "4443fcbe19aa4dd49e55a9c5fcd7e3c069a07320a4c86b9d252c4020ba7614ee"
+    manifest_sha256 "6f0cb050bdd5f39b81d9ad97e19af5ff72542e7ae9726ff94db93497a7d12fe5"
+    sha256 arm64_golden_gate: "77fae53ef293a981797e8fbd17506c886a1397659a3976598143b089fc3663c9"
+    sha256 arm64_tahoe:       "01dbfae43456eddf9dda1082d584faffbc1375610626a5b2c6229ae3fdbd13f2"
+    sha256 arm64_sequoia:     "d878a9c0483cf81228a5301cf5768e613271d731fbf2affa778a475bcea57a09"
+    sha256 arm64_sonoma:      "7547e5fa4936a51a84b4e016545b8088199e1f92fc7299f8619b6b3f5b7ba5bf"
+    sha256 arm64_ventura:     "7e015b54e1995a19395d9802116f3f7d0895818260c1aeddd793ca2b2da806aa"
+    sha256 sonoma:            "63fafab3ad2cc9aa1c22643d6b923292a58b0872abbc774fb028b0d79f3febe6"
+    sha256 ventura:           "ac39611af47fe2cb0fa24462a75d835016c9edca1a5904ee112886e223fcc0b8"
+    sha256 arm64_linux:       "a7e48ecdd12b194050395cc3532a82bcc3724a4d19d0f5e43cb0cc62723f3440"
+    sha256 x86_64_linux:      "4443fcbe19aa4dd49e55a9c5fcd7e3c069a07320a4c86b9d252c4020ba7614ee"
   end
 
   uses_from_macos "perl" => :build
@@ -45,6 +47,8 @@ class Vsftpd < Formula
     type :unofficial
     resolves "https://github.com/djarosz/vsftpd/issues/3"
   end
+
+  deny_network_access!
 
   def install
     inreplace "defs.h", "/etc/vsftpd.conf", "#{etc}/vsftpd.conf"

@@ -1,17 +1,18 @@
 class BudgetTracker < Formula
   desc "Feature rich TUI budget tracker app"
   homepage "https://github.com/Feromond/budget-tracker-tui"
-  url "https://github.com/Feromond/budget-tracker-tui/archive/refs/tags/v1.5.2.tar.gz"
-  sha256 "7d97021b93dc1299976a1059ebb0b78453148095987eda9453ea2aa2146134e4"
+  url "https://github.com/Feromond/budget-tracker-tui/archive/refs/tags/v1.8.2.tar.gz"
+  sha256 "df466ea2906f8bce1bc8d7e7b9b75b177da65f83bee30df7af6a664a37231b4f"
   license "GPL-3.0-only"
   head "https://github.com/Feromond/budget-tracker-tui.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "89cdcf0f6e1003d90f71cbf3176885afb3e7f8ea7152def8f36cf33f69263f2a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ee557f0989f9156b80497ef9faf5d93e87fd3f98e192f9ab0f9d3f2c47828482"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2168ac075d19d9ce3c4bac7290e8d0bdb602d743a5efbfc25136e9b3905f9f44"
-    sha256 cellar: :any,                 arm64_linux:   "8e04cd3c141117a9ad0be6774d201783f8ffde0d8035006b3bf43e1bf62c0445"
-    sha256 cellar: :any,                 x86_64_linux:  "8e5fb315fbd8b9998e4e02fbbee8494cc127b7ebb294c7f61df57293610005c5"
+    manifest_sha256 "c55de36b148b548b0b2a1bb7c8f3ed45e6dd187917dfd39138b1ee0c510ccef0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e6a5564d3a58f9dd01b4f96837b3b482f9beff6a3b38f4d40802f8a781cf2af"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8ebb32eed3c535e517cd372e8aeb2deae78260e5ebeacf7bc278f98509cb873"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae3913b6e167a0cc6119df9e60f19756e8fce999d84dd67aaa804a7996c80e9d"
+    sha256 cellar: :any,                 arm64_linux:       "49c910bb008a3899037f4ee1501cb922216c6f442109433044691e479edcd2b6"
+    sha256 cellar: :any,                 x86_64_linux:      "8285b4a660c4938eccadb514b0159092cc9aa9e6164ae313b2ce3a83a872bae3"
   end
 
   depends_on "rust" => :build

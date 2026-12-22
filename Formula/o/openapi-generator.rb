@@ -1,8 +1,8 @@
 class OpenapiGenerator < Formula
   desc "Generate clients, server & docs from an OpenAPI spec (v2, v3)"
   homepage "https://openapi-generator.tech/"
-  url "https://search.maven.org/remotecontent?filepath=org/openapitools/openapi-generator-cli/7.25.0/openapi-generator-cli-7.25.0.jar"
-  sha256 "41ce4f6b07f196676439d710759fa1ced7a08066d06ff1bf314681470289efae"
+  url "https://search.maven.org/remotecontent?filepath=org/openapitools/openapi-generator-cli/7.28.0/openapi-generator-cli-7.28.0.jar"
+  sha256 "5790e99b92fb0d3c423aebe524222fbb7b835e7088bafcc4f241f93f73845b00"
   license "Apache-2.0"
 
   livecheck do
@@ -11,20 +11,30 @@ class OpenapiGenerator < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "a87ef0c871848e7e5a534a8b7724f7e1b0cf4f3ec9307fabb74e9d2e8121dfe8"
+    manifest_sha256 "54f856385263cb7a21bf912fbfe437f7bbe08345a2d84e68083d53d58e8ccc50"
+    sha256 cellar: :any_skip_relocation, all: "cb7c6b73702d2cbf2e29fd84d2289a4ecca551e3e48b4216077112c9643a5faf"
   end
 
   head do
     url "https://github.com/OpenAPITools/openapi-generator.git", branch: "master"
 
     depends_on "maven" => :build
+    depends_on "openjdk@25" => :build
   end
 
   depends_on "openjdk"
 
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    ENV["JAVA_HOME"] = Language::Java.java_home("25")
+    system "mvn", "clean", "package", "-Dmaven.javadoc.skip=true", "-DskipTests"
+  end
+
   def install
     if build.head?
-      system "mvn", "clean", "package", "-Dmaven.javadoc.skip=true"
       libexec.install "modules/openapi-generator-cli/target/openapi-generator-cli.jar"
     else
       libexec.install "openapi-generator-cli-#{version}.jar" => "openapi-generator-cli.jar"

@@ -1,21 +1,32 @@
 class Mmdbctl < Formula
   desc "MMDB file management CLI supporting various operations on MMDB database files"
   homepage "https://github.com/ipinfo/mmdbctl"
-  url "https://github.com/ipinfo/mmdbctl/archive/refs/tags/mmdbctl-1.4.10.tar.gz"
-  sha256 "1588afaabface10b05a27e624b35a4113a19bd5888747fcc8505ca21b8d44149"
+  url "https://github.com/ipinfo/mmdbctl/archive/refs/tags/mmdbctl-1.5.3.tar.gz"
+  sha256 "2928e3c4c1210e04bf4069d719c81fa13eed923763957f5c3922f702fbf2d5f9"
   license "Apache-2.0"
   head "https://github.com/ipinfo/mmdbctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f7dedc0c03e9c296fab2820798814ad936a3e5f324652ebef365cccc2655cce9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f7dedc0c03e9c296fab2820798814ad936a3e5f324652ebef365cccc2655cce9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f7dedc0c03e9c296fab2820798814ad936a3e5f324652ebef365cccc2655cce9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "35fe73d2a1e19b6da5f20c9ff0e85fdbc2e0ad706372e769aea0afdac4eb63cc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "efae1a85d5e64015e9b17a6d9054f63596b4b4eed2e9dfa999874f42148f82f4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "60f326af4ab45e42920dc85ddbc4693d13f01047d675bdfad0415cccecbd5290"
+    manifest_sha256 "46eba73fb8ab5282e3b505ac437cfbd711ead835aa88ea558d0805e299e84ffe"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bb3c7b9b3847287e8bf65859d86e9c2d64f0dc43ded1296a2c45f483ebc7702e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bb3c7b9b3847287e8bf65859d86e9c2d64f0dc43ded1296a2c45f483ebc7702e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bb3c7b9b3847287e8bf65859d86e9c2d64f0dc43ded1296a2c45f483ebc7702e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "12cda76234e53dd669c0811d47a05ee924c864f4f2b128b915355136f4bf03a9"
+    sha256 cellar: :any,                 x86_64_linux:      "9908c060fa4ee9bae8c078e74ca44a942262277fa68a34813d9dbcbc4259e781"
   end
 
   depends_on "go" => :build
+
+  resource "test.mmdb", :test do
+    url "https://raw.githubusercontent.com/maxmind/MaxMind-DB/02de12f89048db626d04f8865c6fc76eac9a7a6b/test-data/GeoIP2-City-Test.mmdb"
+    sha256 "df1eb8e048d3b2561f477cd27f7d642fc25a24767395071d782ae927036818a0"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
@@ -24,11 +35,6 @@ class Mmdbctl < Formula
   end
 
   test do
-    resource "test.mmdb" do
-      url "https://raw.githubusercontent.com/maxmind/MaxMind-DB/02de12f89048db626d04f8865c6fc76eac9a7a6b/test-data/GeoIP2-City-Test.mmdb"
-      sha256 "df1eb8e048d3b2561f477cd27f7d642fc25a24767395071d782ae927036818a0"
-    end
-
     testpath.install resource("test.mmdb")
 
     system bin/"mmdbctl", "verify", testpath/"GeoIP2-City-Test.mmdb"

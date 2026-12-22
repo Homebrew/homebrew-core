@@ -12,12 +12,13 @@ class Librespot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f29922e551c58ca9314a8866308fbc55681b5917d2ec6e9a329a9b7efe79647"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f5c09746c4526ff5846d9a0560ee3cc1d021573937f34e898376b5d724cc6b55"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0c138bad37d6e3807668aad515b08b3f4cc45f2c7a720df700c80bd5599bbf38"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a837315473b98774a6a1411853646c5c819d836f21153cf4d5eabd327ab3f6c2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3333c791b5881eced0fb758e2a8d4e861d55aaa7c9c91e09df0183bc7aa68737"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fadc5ec56dc24bac05ceacc76486ab8326d4c3f6a5f4513a791bc80fa6bdbd0a"
+    rebuild 2
+    manifest_sha256 "d2f83b0366b4aec0844a33e8bac8d22efd1ea1df4ffa1e4e2e2721d1d1346b34"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28bb8d675fe59691e4bee6f1a31b682e68fe5252411ccfc5b710d434bcd4bfe1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7132ecdab43ddbf1ed6c0c79401fd335a20390c02b377b6d58cac6a81fec67d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6146c0048e5addc89d937d7fec449f236f3cdea6252fff2231d493ccabcfdd5c"
+    sha256 cellar: :any,                 arm64_linux:       "78c24f6d6dd8e20207594ab8369be6dc78e3154962285e04adb7c3906d626b78"
+    sha256 cellar: :any,                 x86_64_linux:      "09046ff6ee7383df138b0d20c0516b87e4147f653aaae393f3cde09f749a357b"
   end
 
   depends_on "pkgconf" => :build
@@ -25,14 +26,33 @@ class Librespot < Formula
 
   on_linux do
     depends_on "alsa-lib"
-    depends_on "avahi"
+    depends_on "openssl@4"
+  end
+
+  # Apply open PR to update openssl and openssl-sys for OpenSSL 4
+  patch do
+    url "https://github.com/librespot-org/librespot/commit/5ceaa54fcfca8ebe522e3463fb110dd49dade846.patch?full_index=1"
+    sha256 "3cd869925d498406c83878e55e6f26fc59b51554f8550b10f85bacf9168be9d8"
+    type :unofficial
+    resolves "https://github.com/librespot-org/librespot/pull/1707"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
-    ENV["COREAUDIO_SDK_PATH"] = MacOS.sdk_path.to_s if OS.mac?
+    if OS.mac?
+      ENV["COREAUDIO_SDK_PATH"] = MacOS.sdk_path.to_s
+      args = %w[--no-default-features]
+      # We use `with-dns-sd` on macOS since system Bonjour can be used.
+      # Linux requires Avahi which isn't well maintained so better to use libmdns.
+      features = %w[native-tls rodio-backend with-dns-sd]
+    end
 
-    features = %w[rodio-backend with-dns-sd rustls-tls-native-roots]
-    system "cargo", "install", "--no-default-features", *std_cargo_args(features:)
+    system "cargo", "install", *args, *std_cargo_args(features:)
   end
 
   test do

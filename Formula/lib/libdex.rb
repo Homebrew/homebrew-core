@@ -1,9 +1,10 @@
 class Libdex < Formula
   desc "Future-based programming for GLib-based applications"
   homepage "https://gitlab.gnome.org/GNOME/libdex"
-  url "https://gitlab.gnome.org/GNOME/libdex/-/archive/1.0.0/libdex-1.0.0.tar.gz"
-  sha256 "b36185e2a51f7b605b67dbea889ee5a487009b10c4ffe4ee57f740e3b746e39c"
+  url "https://gitlab.gnome.org/GNOME/libdex/-/archive/1.2.1/libdex-1.2.1.tar.gz"
+  sha256 "9e74577d7293683df0fbebc135d2c2a00d76f04eca0a10cb464c6880e047134b"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/libdex.git", branch: "main"
 
   # We restrict matching to versions with an even-numbered minor version number,
@@ -15,14 +16,12 @@ class Libdex < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d74ef293c9daa90394d446acd3fb1342b15fecb7d4485e60d0216949c03877d7"
-    sha256 cellar: :any, arm64_sequoia: "6dd4afc7846c52e350c3592125feb9fe4dfb3b1436a76dc1a467fb0702783f85"
-    sha256 cellar: :any, arm64_sonoma:  "ccc42ce047c0f21b6834a26030b3fab14a562acf829fb3d2213eccaa6537d308"
-    sha256 cellar: :any, arm64_ventura: "5e7acdc4b9ba579acc34ef3bcddd9effa7321e687de33481194e752736e3802f"
-    sha256 cellar: :any, sonoma:        "e8c5f95abe69182953f873dd4be613052a7c5b765ef010fe772e8e7aeec84671"
-    sha256 cellar: :any, ventura:       "51b465184e5cc40d83bfe964f93c3e0962061abc8cb905abc580d83a51955f16"
-    sha256               arm64_linux:   "080cb4dad9402929fbd9a6120e0fea64886ca33cbb076eb01b7af53a50634a85"
-    sha256               x86_64_linux:  "c324d8bb769ca8a7efa4543c69dd6587813b53b66719b14e49598fb5ecb6747f"
+    manifest_sha256 "37000fc9ed4d7d01c04f2c002243aefa0974228955a2bae2b91237fe0c6370c6"
+    sha256 cellar: :any, arm64_golden_gate: "6d8fb6254c7d3dc1862519ff9c6cb35ba9f81edbbc3891d43d528870d23ba0cf"
+    sha256 cellar: :any, arm64_tahoe:       "694d3502c8b672418b1b01deae6dd1b0a6239a2fe1025c9923c8e5aeabca4ce4"
+    sha256 cellar: :any, arm64_sequoia:     "5186f89cbd5883cb190f968d0a427e6a162ef5faa64265b8ca9470008d8742b9"
+    sha256 cellar: :any, arm64_linux:       "45e27754c2d13c41c6d4fdcc457992bcc7fb1d488ef6cc2e09d96910abbc9ae2"
+    sha256 cellar: :any, x86_64_linux:      "a792c22349297fa1573daf4a1a1583d224d15639869300fe31b89bad4d42fcda"
   end
 
   depends_on "gobject-introspection" => :build
@@ -31,6 +30,8 @@ class Libdex < Formula
   depends_on "pkgconf" => [:build, :test]
   depends_on "vala" => :build # for vapigen
   depends_on "glib"
+
+  deny_network_access!
 
   def install
     args = %w[

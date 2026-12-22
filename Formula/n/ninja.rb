@@ -13,17 +13,19 @@ class Ninja < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d311d593a271d255b4fd6337f8ef394f825b73aa77f7ebd51236ff850cf85033"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "700fe3bd75ca15b2778454947a215334a71997dcf92a3b644bfeb06f79c2508e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e137aa475dd45d513d0076971afb5f33314eb992ce27d868793ee5c54555cdcd"
-    sha256 cellar: :any_skip_relocation, tahoe:         "158b6f8679eca7ea16e76aecddd42465e2bdc44512c4d9fdab579b50fe3c7301"
-    sha256 cellar: :any_skip_relocation, sequoia:       "52f936327d0ee780ae639db82cdc96b13a7ed8a4e778b3c3d53e3335899b0b2a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "42222a304bd2a7d74e0af1479932821f4edb8855af4d0a89e2c0841e9a807b7c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cb6ac675ebb7a42d4dc01de374378df60f83f076211d5d35c0880da3babf40bf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5b3072c3b1944cb010705840243e7590cb1105445dfdcaf90de543b3dc06b545"
+    rebuild 1
+    manifest_sha256 "ef03818bb51a8874a867568eab8557afcf8b264ec481a0651fc8d6203483ca40"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "efc5badad160831eb4bbdfd252a9cc9184e0fa901968b72e6e4f93f67a4c2057"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7bb261a70d9337d765956329580e10f16a0d1ea4eef5a106db39c9e1f8917f00"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2c07378c1ccb6cfde4bc2e12877c9f365b31c62ddc4ec631421cb80e3a7e1f11"
+    sha256 cellar: :any,                 arm64_linux:       "eff57ad5bb5055d8a76e10950ae9440203b3d902e17f6c5aa0a41d4ffaa15d52"
+    sha256 cellar: :any,                 x86_64_linux:      "e924537f9c4efbf55741478c15af88fd38b6a014cc6d124f0dbdabd52611f482"
   end
 
   uses_from_macos "python" => [:build, :test]
+
+  # runs a server in the test
+  allow_network_access! :test
 
   def install
     system "python3", "configure.py", "--bootstrap", "--verbose", "--with-python=python3"
@@ -46,7 +48,9 @@ class Ninja < Formula
     NINJA
     system bin/"ninja", "-t", "targets"
     port = free_port
-    spawn bin/"ninja", "-t", "browse", "--port=#{port}", "--hostname=127.0.0.1", "--no-browser", "foo.o"
-    assert_match "foo.c", shell_output("curl --silent --retry 5 --retry-connrefused http://127.0.0.1:#{port}?foo.o")
+    with_test_process(bin/"ninja", "-t", "browse", "--port=#{port}", "--hostname=127.0.0.1",
+                      "--no-browser", "foo.o") do
+      assert_match "foo.c", shell_output("curl --silent --retry 5 --retry-connrefused http://127.0.0.1:#{port}?foo.o")
+    end
   end
 end

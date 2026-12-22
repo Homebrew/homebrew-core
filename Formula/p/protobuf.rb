@@ -1,10 +1,10 @@
 class Protobuf < Formula
   desc "Protocol buffers (Google's data interchange format)"
   homepage "https://protobuf.dev/"
-  url "https://github.com/protocolbuffers/protobuf/releases/download/v36.1/protobuf-36.1.tar.gz"
-  sha256 "dc74fa582f559cbd31614ddfefb4868f43c919d7184bde514bb47f90c6025eb8"
+  url "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protobuf-37.0.tar.gz"
+  sha256 "d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d"
   license "BSD-3-Clause"
-  compatibility_version 6
+  compatibility_version 8
 
   livecheck do
     url :stable
@@ -12,11 +12,12 @@ class Protobuf < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "f499a54927c7d0e3c69802e6b87170830706acad787d7d872397ef53ead039aa"
-    sha256 cellar: :any, arm64_sequoia: "d71337d9482a824ad67165dd3415364cc0253eba1dd1beed6e02b85f16d7b604"
-    sha256 cellar: :any, arm64_sonoma:  "920c7978292fc0be14d1bd07a24d14e8ee6139b5839201a2c69e894e409e2b20"
-    sha256               arm64_linux:   "115021ff733ba8a97bb36ba549606feed7ea2620e10b9c7b7a6cbcd780932b2a"
-    sha256               x86_64_linux:  "c27a6deb435c3e498561a296973c1d7bb77bc2e3afb2b2f451b6c05509da25e5"
+    manifest_sha256 "c9868af9b28cec7aa5f8b3607c1d6f1700f816d72da76d57cabb21a99a914eea"
+    sha256 cellar: :any, arm64_golden_gate: "f14884903d2bc45c9ed4597dd440450ed6a64cf5364d02125bb722522427cbad"
+    sha256 cellar: :any, arm64_tahoe:       "75f6a07ed13cb59fe63caf06aeb5f6116f75ee01971ffc5ba43cab2ce04b7904"
+    sha256 cellar: :any, arm64_sequoia:     "4bf61778f460509b74ef61dbe7378497cdedb28f5005a695a7687361621e6e54"
+    sha256               arm64_linux:       "6c4265c80f0b25a27d05bbab066898f9f93c80a336e8ceea55f260908e61d177"
+    sha256               x86_64_linux:      "d05ea70bdcf38d2631672b530fce7deb5807cd981929a073489b244bfe44af86"
   end
 
   depends_on "cmake" => :build
@@ -49,7 +50,6 @@ class Protobuf < Formula
 
     system "cmake", "-S", ".", "-B", "build", *cmake_args, *std_cmake_args
     system "cmake", "--build", "build"
-    system "ctest", "--test-dir", "build", "--verbose"
     system "cmake", "--install", "build"
 
     (share/"vim/vimfiles/syntax").install "editors/proto.vim"

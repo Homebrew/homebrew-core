@@ -1,9 +1,10 @@
 class Magics < Formula
   desc "ECMWF's meteorological plotting software"
   homepage "https://confluence.ecmwf.int/display/MAGP/Magics"
-  url "https://confluence.ecmwf.int/download/attachments/3473464/Magics-4.16.0-Source.tar.gz"
-  sha256 "b5cf365e10e43abbb2e0b14db8e8d8db90486031f6c0de24b0b01c17a0197cf5"
+  url "https://confluence.ecmwf.int/download/attachments/3473464/Magics-4.17.1-Source.tar.gz"
+  sha256 "a0119c54c812b34a7b190ebf39c546bf523ede6c985e85ff3d41074b11f35598"
   license "Apache-2.0"
+  compatibility_version 1
 
   livecheck do
     url "https://confluence.ecmwf.int/display/MAGP/Releases"
@@ -11,12 +12,12 @@ class Magics < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "d97dd29284c76815166bc14455cb3cb8e632c0e0baa506715dce9a648cb1dd9e"
-    sha256 arm64_sequoia: "3a44777454a3ed970b418a318828f1617aee0b863b3e88d5b00cd85f23cd0a4d"
-    sha256 arm64_sonoma:  "20b9f86a68b2df6407de5262d460c300b44fa19e622c9f8a153e1e2b2b6bc339"
-    sha256 sonoma:        "903a82a21a78ad2fbf7189fefd109e9363a7b6689ec55f6460814964b7d4f399"
-    sha256 arm64_linux:   "eccc585bf2056c1bf6483375a1519520fde37c534ebd1678082ecec54ae7eaa2"
-    sha256 x86_64_linux:  "e8ee8092b3c51fd47df8d62ed2929caca696eaca01e9c4696ef41ab26ac9d271"
+    manifest_sha256 "c29fa053c4744f880e6b6af6467835af7d9241e87b9d77c7ea1cb33313acac37"
+    sha256 arm64_golden_gate: "d9737c2e7d04839c1996eac86958d1a9bd39e3649a2f197cf913b77df0f1ef99"
+    sha256 arm64_tahoe:       "cd5a2ccfa9e68d8293eca06d86e51d3841b44803f9da2914090009292e86610b"
+    sha256 arm64_sequoia:     "c9b9a446d0d896390ebe374c377405855062445f3e1e63f58b8c03b52a1d499a"
+    sha256 arm64_linux:       "871f81372e1de4ff6832d65178016db2fb57e5e5d1e7fbc2c7a6031ce72b2dcd"
+    sha256 x86_64_linux:      "1505704aac2628905cbe29bcf44bce60ccb48d5a2c76087cfb66a585cc8cb7cf"
   end
 
   depends_on "cmake" => :build
@@ -36,10 +37,14 @@ class Magics < Formula
     depends_on "harfbuzz"
   end
 
+  deny_network_access!
+
   def install
+    # Use --define-prefix to avoid saving Cellar paths in CMake config
     args = %w[
       -DENABLE_METVIEW=ON
       -DENABLE_TESTS=OFF
+      -DPKG_CONFIG_ARGN=--define-prefix
     ]
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

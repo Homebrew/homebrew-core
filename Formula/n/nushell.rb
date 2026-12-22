@@ -1,8 +1,8 @@
 class Nushell < Formula
   desc "Modern shell for the GitHub era"
   homepage "https://www.nushell.sh"
-  url "https://github.com/nushell/nushell/archive/refs/tags/0.115.1.tar.gz"
-  sha256 "06df93281a0f858019d09ea6cf821b19a7cd9017cdfb9e898cfe8dd4bd8101c2"
+  url "https://github.com/nushell/nushell/archive/refs/tags/0.118.0.tar.gz"
+  sha256 "0f9513a044e75503b6b34302f12812886d95d260febd4e0c2bbff0060bfb544b"
   license "MIT"
   head "https://github.com/nushell/nushell.git", branch: "main"
 
@@ -13,17 +13,17 @@ class Nushell < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7f678dfd862086ff6128b88dc81408627182bea32af9760922c901f33801507f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8ee47a2bf7b7cf524b3d1efb16f98218aee0e7202db44971a799b0580c8af1dd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fba8d351459ae7d1087fbac9e60d76ce8dee32ca1c1dea55c500e80df5c83416"
-    sha256 cellar: :any_skip_relocation, sonoma:        "619eeee5c683cb390c7f7341544c1689de6b99d5fea3fb352e7fdadea996842b"
-    sha256 cellar: :any,                 arm64_linux:   "b51ec5cf71f930dd3ac9cb0a75039a240cc79310ba65e77948c4005523fd9cd1"
-    sha256 cellar: :any,                 x86_64_linux:  "5d781a13a8866c7ee34fb9277da469154b0dfd2977ada6024e7431a5417827fa"
+    manifest_sha256 "57e309e3cd9063ce123a4cb905719f50bd30cdd5ecca9002bd2f35343717654d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d92000474d465af1be280ffde69eabe0abe63f2ca9c009af75d1cfc0e007be64"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1646c8533dfbfcf33f344fb3f66178a5fb5b6b340f9357a4a68477fb0e3293f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c269f8f5bec80bf201c782daf569964ed57bf49f33b7ef1121ab08ce3e21851"
+    sha256 cellar: :any,                 arm64_linux:       "1a61a91c7ce3f8227a6fcf18738df48b72359ea5c467bc104a29dbb4c27e4bd5"
+    sha256 cellar: :any,                 x86_64_linux:      "a54cddd1f93ebad641a965d2ad1341e1c249f2a0aa789ca8bf4ac558299222c0"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "curl"
 
@@ -32,6 +32,12 @@ class Nushell < Formula
     depends_on "libx11"
     depends_on "libxcb"
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

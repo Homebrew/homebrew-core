@@ -1,9 +1,10 @@
 class PnpmAT10 < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://registry.npmjs.org/pnpm/-/pnpm-10.34.5.tgz"
-  sha256 "ccb5c479cab1b00621325bfe7d4c9a8a8031e7a525d7249e275ecbec81b08db2"
+  url "https://registry.npmjs.org/pnpm/-/pnpm-10.34.10.tgz"
+  sha256 "e1e379211d52c551571212c14ec5def5de6634ca3833e522088ae0ef9b796bc9"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url "https://registry.npmjs.org/pnpm/latest-10"
@@ -13,17 +14,23 @@ class PnpmAT10 < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "35da6766500f72d05bf91959b63d084a25f27033ddecfb54d46d45820580cee0"
-    sha256 cellar: :any,                 arm64_sequoia: "024eb99f33594ece6933b896179e28120a61e0112c8eb696e775f066c3c5d90a"
-    sha256 cellar: :any,                 arm64_sonoma:  "024eb99f33594ece6933b896179e28120a61e0112c8eb696e775f066c3c5d90a"
-    sha256 cellar: :any,                 sonoma:        "42120517ebb98f344cda03e06b79bb539f29753f5d789de0abd2cceb1cdd926d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "60cda998763d2d2e30c62f99a3f39b92583e1cbdafe8fd5fc6f7270e8493f541"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "60cda998763d2d2e30c62f99a3f39b92583e1cbdafe8fd5fc6f7270e8493f541"
+    manifest_sha256 "d82af5366adf1d48aa1f8cea6aba59dc548190e0e9a718886337165c179053cc"
+    sha256 cellar: :any,                 arm64_golden_gate: "2b4687314cbb697c76c69819b6d801b1fdaa3e1382cd22a61c7fea0f8154ab1c"
+    sha256 cellar: :any,                 arm64_tahoe:       "2b4687314cbb697c76c69819b6d801b1fdaa3e1382cd22a61c7fea0f8154ab1c"
+    sha256 cellar: :any,                 arm64_sequoia:     "2b4687314cbb697c76c69819b6d801b1fdaa3e1382cd22a61c7fea0f8154ab1c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0d74a57ab818e41d9c9acd1dd33d07efe6488c845f7ea503d5edfe9932cb53c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c0d74a57ab818e41d9c9acd1dd33d07efe6488c845f7ea503d5edfe9932cb53c"
   end
 
   keg_only :versioned_formula
 
+  # https://github.com/pnpm/pnpm/blob/main/SECURITY.md
+  deprecate! date: "2027-04-30", because: :unsupported
+  disable! date: "2028-04-30", because: :unsupported
+
   depends_on "node" => [:build, :test]
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

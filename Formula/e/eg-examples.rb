@@ -8,16 +8,21 @@ class EgExamples < Formula
   license "MIT"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, all: "da37695bd2e546b5078212271f95cc9999a12ea2c3bc0830c864cb47d585fdb8"
+    rebuild 3
+    manifest_sha256 "8a039712eb2885f4a1e7980e3bfcd522df7e55801b504548f0ecccc0ca2eb03f"
+    sha256 cellar: :any_skip_relocation, all: "cb81851daf9392a718d867de6024ff0a40a1b3642d4b027338b01e37226a4c03"
   end
 
-  depends_on "python@3.14"
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15"
 
   conflicts_with "eg", because: "both install `eg` binaries"
 
+  deny_network_access!
+
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   test do

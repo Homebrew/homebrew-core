@@ -6,10 +6,13 @@ class Perlnavigator < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "f6c6b8350cd077545986e54b1975d0febcddd31ff14e454e3d5664e0490025d7"
     sha256 cellar: :any_skip_relocation, all: "e34b1d6b98969c6760f25f6978609183c2bba021c46e44fee2c70b003df94f7b"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

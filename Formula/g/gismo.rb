@@ -1,10 +1,10 @@
 class Gismo < Formula
   desc "C++ library for isogeometric analysis (IGA)"
   homepage "https://gismo.github.io"
-  url "https://github.com/gismo/gismo/archive/refs/tags/v25.07.0.tar.gz"
-  sha256 "6d20f0b43ed80d3bf34fcabdac10a6bed6afbb314239dcbd0495a362a87aca9a"
+  url "https://github.com/gismo/gismo/archive/refs/tags/v26.09.1.tar.gz"
+  sha256 "b7fe43911333594fa70a3d361c1a91185a7dd5bcdc4c777f2c3158d263bd06b3"
   license "MPL-2.0"
-  head "https://github.com/gismo/gismo.git", branch: "stable"
+  head "https://github.com/gismo/gismo.git", branch: "dev"
 
   # There can be a notable gap between when a version is tagged and a
   # corresponding release is created, so we check the "latest" release instead
@@ -15,13 +15,12 @@ class Gismo < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "fd7006fc0945d60cb2d347a09f019f801c1527730b40730165c06ae76a88c842"
-    sha256 cellar: :any,                 arm64_sequoia: "300458041bc09d87f28ef16f0071c0cc1b0024b87cda3da9c9ef65640c92019d"
-    sha256 cellar: :any,                 arm64_sonoma:  "12eea2c988fcbdf05ca9dfeefbe47febab751e7c0fc6d7c90d79149f60bf90eb"
-    sha256 cellar: :any,                 sonoma:        "ba784d2ae9dcca467f6d9e861669791ff1ec1fe366e5427da632c9af96ba5bdd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "71a85158fdc809bceb5bee05754ffa396d4b25c6d4899138121b29447f559656"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0a427d0bff623017d3cd0d7572ef898df0a0bef277788019c08a0a7c89a1a294"
+    manifest_sha256 "85b59d7577f4a2e31873cf45ee62163d1e145b28d57c22bd14e80711f3570622"
+    sha256 cellar: :any, arm64_golden_gate: "0fc9e2caaa67be684a5c604ca0eff778e3600fe430a45daf57b71dc5c003f6c6"
+    sha256 cellar: :any, arm64_tahoe:       "1723782762e310320c4e4c51eda4cdb5e74dface9a43c31ea507d87d8fc27d0a"
+    sha256 cellar: :any, arm64_sequoia:     "cab0008e05fb0a32c66cd3e6e6813962e3093c15358cc45b5f85481a3d27f919"
+    sha256 cellar: :any, arm64_linux:       "34589de63f17415a36c8abed1be8dda7f5234586ca23791ab901c52b29468b52"
+    sha256 cellar: :any, x86_64_linux:      "9cc994f12f279e08a3eda157d6e3e8fb73953ef4674051b162e6c843834fd562"
   end
 
   depends_on "cmake" => :build
@@ -36,6 +35,8 @@ class Gismo < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

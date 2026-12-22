@@ -8,12 +8,14 @@ class DistillCli < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ac672b591b503f34365dad97812bcc6a1a9e4d08bc588902869bc81bb9b7f3f8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "04f4b2d4fc79a2c3dd51985720064ed2d45fdeb0c8eebe82ebcb396546690d2f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ebb99840e22f2c89819782c9994198ec0b8565c4ae700bef9d2d35f366e2be08"
-    sha256 cellar: :any_skip_relocation, sonoma:        "b3d345fd35fa7fea18d1b3e74deb80d2ff9110074e0169a1aaeffb2e6a2c463d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5d43e9799ba33aaa78b3736a5ed5e92560033760125f750b9076d1176f2c9907"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1fbefbf8904d128204acd246885dc6a184d38e5b3e56f42bf2df135a1ea4e4b0"
+    manifest_sha256 "aa4ef1c0c9c959933cfb9131107d421f7f159e72d52ca3ad060e2f95d9172f21"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "271abd61ad4853ee6abe203e1831fe8e2539884b7ac7ba834c279b78d7935a83"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac672b591b503f34365dad97812bcc6a1a9e4d08bc588902869bc81bb9b7f3f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04f4b2d4fc79a2c3dd51985720064ed2d45fdeb0c8eebe82ebcb396546690d2f"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ebb99840e22f2c89819782c9994198ec0b8565c4ae700bef9d2d35f366e2be08"
+    sha256 cellar: :any_skip_relocation, sonoma:            "b3d345fd35fa7fea18d1b3e74deb80d2ff9110074e0169a1aaeffb2e6a2c463d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5d43e9799ba33aaa78b3736a5ed5e92560033760125f750b9076d1176f2c9907"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1fbefbf8904d128204acd246885dc6a184d38e5b3e56f42bf2df135a1ea4e4b0"
   end
 
   depends_on "pkgconf" => :build
@@ -23,8 +25,16 @@ class DistillCli < Formula
     depends_on "openssl@4"
   end
 
+  deny_network_access!
+
+  def fetch
+    # `Cargo.lock` is ignored
+    system "cargo", "generate-lockfile"
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
     system "cargo", "install", *std_cargo_args
   end
 

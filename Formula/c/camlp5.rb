@@ -1,10 +1,10 @@
 class Camlp5 < Formula
   desc "Preprocessor and pretty-printer for OCaml"
   homepage "https://camlp5.github.io/"
-  url "https://github.com/camlp5/camlp5/archive/refs/tags/8.05.02.tar.gz"
-  sha256 "ceceb2377563f5483738090b614447536daa4cea119dc768a0659543727b4497"
+  url "https://github.com/camlp5/camlp5/archive/refs/tags/8.05.04.tar.gz"
+  sha256 "bb82054e68bdb6343736a7ec0c29964341b3a3cb6c183b21479bbe4fb9d8dd45"
   license "BSD-3-Clause"
-  revision 1
+  compatibility_version 1
   head "https://github.com/camlp5/camlp5.git", branch: "master"
 
   livecheck do
@@ -13,12 +13,12 @@ class Camlp5 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "9ac60f2db3fc615ee4fd7a2591cb6cd7bb3321d81da3139b0ec5f5f7ea625fe1"
-    sha256 arm64_sequoia: "ffb24d02bac2b1336041222944c6d1fd1c95caca4540c28967dc56d5ac81f6e7"
-    sha256 arm64_sonoma:  "1308d85b166e1f2f154dc33bcf4cf97d633d173b705df1ccb6aee46c0a7b8ef9"
-    sha256 sonoma:        "511cf316d1d30bb852548a95152c3496316a96782ae7b4cb8f684493c6702031"
-    sha256 arm64_linux:   "78026db22a64aa78e38b5cd40052b8410bab95bb2fe351f942b3dd25c3c79bc5"
-    sha256 x86_64_linux:  "04757edece0276a8f12e6e9488ff102386e611cc64a4da417357b0429602bfaf"
+    manifest_sha256 "8c8add55bc6df05cb4a0baacb8d201a98d419f7411d8158566666db6dd2337b2"
+    sha256 arm64_golden_gate: "6771dc7b70f5289a0a8fa81a55bbe9782b7ece975de3ddf5de026e375140d05d"
+    sha256 arm64_tahoe:       "843f00c1252c768ba1fd87f581e7ef1874f07af6e66c43e43cf560957678ff19"
+    sha256 arm64_sequoia:     "fe8c2a8c46beca27c0605b2a30e204dc611f9842f41453cfbc9f3181edd79222"
+    sha256 arm64_linux:       "68b3ed0ac70d117275dd5c6ee43d03c596df14c28dd3e8b5c0a337862648fa41"
+    sha256 x86_64_linux:      "c484f61bce9e981a355a2e87f0d916c71fda11a9f2cba2130f8ce6f2df00a695"
   end
 
   depends_on "ocaml-findlib" => :build
@@ -29,6 +29,9 @@ class Camlp5 < Formula
   depends_on "pcre2"
 
   uses_from_macos "m4" => :build
+
+  # Bootstrapping Dune fails with "Error: bind(): Operation not permitted"
+  allow_network_access! :build
 
   def install
     ENV["OPAMROOT"] = opamroot = buildpath/".opam"

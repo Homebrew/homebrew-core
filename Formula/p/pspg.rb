@@ -1,24 +1,26 @@
 class Pspg < Formula
   desc "Unix pager optimized for psql"
   homepage "https://github.com/okbob/pspg"
-  url "https://github.com/okbob/pspg/archive/refs/tags/5.8.16.tar.gz"
-  sha256 "3dcfb810cc6675cac6e3ea53775a6f819e0e12e0d2bde8122e3136b740f38ae5"
+  url "https://github.com/okbob/pspg/archive/refs/tags/5.9.2.tar.gz"
+  sha256 "f86494dfef4f8d8961ea663a746d17dc3aed5fdf8cc79a566423d3b81a1ab857"
   license "BSD-2-Clause"
   head "https://github.com/okbob/pspg.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "8dd9ef474eaf5c99b2119f4a49fbdefd42fc8cfed43d87d37cf6913fdc3707e0"
-    sha256 cellar: :any,                 arm64_sequoia: "ddfc22db81961ba59d8bd6e4a3e930694f513f0e9d82822633b620df1677afe5"
-    sha256 cellar: :any,                 arm64_sonoma:  "d4bc31a1f509fcf4d95d237ab38ca0ddf41135336d3b4712c686df9204001fce"
-    sha256 cellar: :any,                 sonoma:        "ae834e0bd0ef320b448797dc3f5ef5c8106c08ba1834cbcc2eb5ec0af75a3a80"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6afc64962efc19340ebc106abcf81994edfed6c1dd84d9e631e7c020222178ee"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f18b85a40c801269b01cfcef69ccac84a09e910585e67a1040b48d4191904ca5"
+    manifest_sha256 "42493f6a4252a3968d05b288d24a63558bc330cf9bc9934a28f368431218444a"
+    sha256 cellar: :any, arm64_golden_gate: "6e38442ed6719f2da63bd4910ba22473633c1aece02e19c17b636feadbd9d1ff"
+    sha256 cellar: :any, arm64_tahoe:       "2659cffde4a04e623e3ac330ad7f10c143ff60086c75f968c167bb5756ad0433"
+    sha256 cellar: :any, arm64_sequoia:     "f80384dcaafe685ca0a0ea847755f24c5357251e9ad12df44d0fc66b5a6ddc5a"
+    sha256 cellar: :any, arm64_linux:       "94e081093fa23a4932d09580eb8794076f06ffb5b29671d9bcaed02e1f02b839"
+    sha256 cellar: :any, x86_64_linux:      "e2c65cfd7bb892354155e46cbf28e545d0673687e470d2b4ff7b62fd27c00c21"
   end
 
   depends_on "pkgconf" => :build
   depends_on "libpq"
   depends_on "ncurses"
   depends_on "readline"
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-debug",

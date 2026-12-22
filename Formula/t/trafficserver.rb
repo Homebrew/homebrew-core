@@ -1,19 +1,19 @@
 class Trafficserver < Formula
   desc "HTTP/1.1 and HTTP/2 compliant caching proxy server"
   homepage "https://trafficserver.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=trafficserver/trafficserver-10.2.0.tar.bz2"
-  mirror "https://archive.apache.org/dist/trafficserver/trafficserver-10.2.0.tar.bz2"
-  sha256 "bef171a7d064794e05ec7559e46d3e07c3ae6487a4647987fcc4f1cc5a82cec6"
+  url "https://www.apache.org/dyn/closer.lua?path=trafficserver/trafficserver-10.2.2.tar.bz2"
+  mirror "https://archive.apache.org/dist/trafficserver/trafficserver-10.2.2.tar.bz2"
+  sha256 "f4be2b5cd49d50414d520e64b4aa6695a1d5be3ab9f1c115d1bc88c78afabe9d"
   license "Apache-2.0"
   head "https://github.com/apache/trafficserver.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "222cef46458d0e878da6222aafe39c7a4881dd00809bc942b54f3953ae43591b"
-    sha256 arm64_sequoia: "9d413646a83fccdaec1430ca3dcc5e16e38c3a4c0eba847a6c67660bc9a3250b"
-    sha256 arm64_sonoma:  "b7a45470f429ff9e5f3db378ace87015f5e52bbedc58aaf80ec254898735a4b5"
-    sha256 sonoma:        "71ea596e4bf516b17c5973924946a90036aacabf44aba60eda48400ccf784d1e"
-    sha256 arm64_linux:   "79362c1a8db814b1abc10b05dbcb64bb2c4601a68f99a028eadc1699f269a65c"
-    sha256 x86_64_linux:  "970571f59da125b11c8f0d3cb694e5f8140faa1fb666ecd1112d5341168f8d34"
+    manifest_sha256 "3005406720f8f795b711ec15d3d45b67815bca83052427a58002034413081273"
+    sha256 arm64_golden_gate: "0dd8d6fba304141c1e5f31a4c72759f561d4e7ee4f8a78d195337adc0320cc6a"
+    sha256 arm64_tahoe:       "7178f2cdb1de3b1c281e0c05576228d6220355779af5b6682567e88908c02d77"
+    sha256 arm64_sequoia:     "8e15ceb0259463848276d833a8948e08e1022b999ff3b0ebd2432705d9f8e599"
+    sha256 arm64_linux:       "65df406ae310331b58e139b5464b19d16cc237071c0cbe54affeb30d6e710c99"
+    sha256 x86_64_linux:      "084936905a1869bb3d6274ef3f37429aeeeec933efb433d0ce5ca2dfd57be18e"
   end
 
   depends_on "cmake" => :build
@@ -26,14 +26,13 @@ class Trafficserver < Formula
   depends_on "libmaxminddb"
   depends_on "luajit"
   depends_on "nuraft"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "xz"
   depends_on "yaml-cpp"
   depends_on "zstd"
 
   uses_from_macos "flex" => :build
-  uses_from_macos "curl"
   uses_from_macos "ncurses"
 
   on_linux do
@@ -41,6 +40,8 @@ class Trafficserver < Formula
     depends_on "libunwind"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

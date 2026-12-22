@@ -1,27 +1,36 @@
 class Frpc < Formula
   desc "Client app of fast reverse proxy to expose a local server to the internet"
   homepage "https://github.com/fatedier/frp"
-  url "https://github.com/fatedier/frp/archive/refs/tags/v0.71.0.tar.gz"
-  sha256 "1dd367d6d822a7fce1d3012fce0a6e778bc90c454e2c7baa0eb1e6de6054c61b"
+  url "https://github.com/fatedier/frp/archive/refs/tags/v0.72.1.tar.gz"
+  sha256 "9fcf620b4c56e2e6d5249ac771aa663cd41008c0de0dc63dbc24a3f891a48de1"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/fatedier/frp.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "66d2ce8f4127355b95f3d373ef2b01fcd76a43cb61ed3c181e220d34440b08e5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "66d2ce8f4127355b95f3d373ef2b01fcd76a43cb61ed3c181e220d34440b08e5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "66d2ce8f4127355b95f3d373ef2b01fcd76a43cb61ed3c181e220d34440b08e5"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a9deaa949b155ea66b0e7067f73d8df19e55a8ec73158bbcd06613f2dd7196f8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "17313ae519e7783f3c589f275b93f3b129637e582d0e6cf3552c253dd86054db"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "34b13757fc1a888d1199b3b741a44010752de0cd10f1dd05c5a4fb27bd21cbec"
+    manifest_sha256 "20f5c815aa7aadce4e4c41d778881183c9138dafc1be9299c3add556f49636ca"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24a0547c95d4878884fbeb6e6108dba7ce31149ad89e0d8ddd8fa68c8b5aa811"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24a0547c95d4878884fbeb6e6108dba7ce31149ad89e0d8ddd8fa68c8b5aa811"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24a0547c95d4878884fbeb6e6108dba7ce31149ad89e0d8ddd8fa68c8b5aa811"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c51fe2f43cb38f4df83e1e2069a81f90ca1727921c08ee216f497e0877c00bf1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3c494a787f80f915414103a9d42c3326e81de622f94a8997a989b958de746001"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
 
-  def install
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
     cd "web/frpc" do
       system "npm", "install", *std_npm_args(prefix: false)
-      system "npm", "run", "build-only"
+    end
+  end
+
+  def install
+    cd "web/frpc" do
+      system "npm", "--offline", "run", "build-only"
     end
 
     ENV["CGO_ENABLED"] = "0"

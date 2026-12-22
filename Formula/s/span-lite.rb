@@ -4,14 +4,17 @@ class SpanLite < Formula
   url "https://github.com/nonstd-lite/span-lite/archive/refs/tags/v0.11.0.tar.gz"
   sha256 "ef4e028e18ff21044da4b4641ca1bc8a2e2d656e2028322876c0e1b9b6904f9d"
   license "BSL-1.0"
+  compatibility_version 1
   head "https://github.com/nonstd-lite/span-lite.git", branch: "master"
 
   bottle do
+    manifest_sha256 "0f8a0b112d9f08044a4e5620429bfc805193918d2b4539bbdfc6be1ec89e33e1"
     sha256 cellar: :any_skip_relocation, all: "389279742b198d8b61719e3ade77c246d03e44e0b7635a77b5fc6f569162199f"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
   def install
     system "cmake", "-S", ".", "-B", "build", "-DSPAN_LITE_OPT_BUILD_TESTS=OFF", *std_cmake_args
     system "cmake", "--install", "build"

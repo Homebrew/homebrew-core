@@ -4,6 +4,7 @@ class Gambit < Formula
   url "https://github.com/gambitproject/gambit/releases/download/v16.7.0/gambit-16.7.0.tar.gz"
   sha256 "35a2d7df4f8181cb216ce9a2b10ca820724768d8c69787a608a4a2725a745278"
   license all_of: ["GPL-2.0-or-later", "Zlib"]
+  revision 2
 
   livecheck do
     url :stable
@@ -11,18 +12,21 @@ class Gambit < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "0727eb839f30f8bc978b7deed309c23c7bff1be758f5acaa17c3ea79c76e9ca7"
-    sha256 cellar: :any, arm64_sequoia: "c309326124d22ee43aef98998f01a8804c1a2c1ee5372bbee66d93c17dc9dd62"
-    sha256 cellar: :any, arm64_sonoma:  "1e7fe6989b942d49e6cedffcede4e32eb982bf5f6eb01264ca832c7037e4e8f4"
-    sha256 cellar: :any, sonoma:        "ffd11bbd944404a6a9f3a2d2f06df897ea72ae30c46f1b856012a0fbd2532b87"
-    sha256 cellar: :any, arm64_linux:   "53f7dfdff2e9bdc1d53d30b03f00e822bc3995900f53530bdcd73130c16ed858"
-    sha256 cellar: :any, x86_64_linux:  "695ba8a45f1c897a7c3c913e7c26cbad9e254c1ad88a76915c4d5db845dd19de"
+    manifest_sha256 "cb7b00294564a5fc29a84c675fc7ef9c2349edbf35a89c74433e712394b702a3"
+    sha256 cellar: :any, arm64_golden_gate: "328cf0fca238abb6531e64d4469c556b906e6ae4898d79db540d7909e20c597a"
+    sha256 cellar: :any, arm64_tahoe:       "b7f4f23a9caf98011d4c5b35e962505b8126a8cd5a974ff7b04d53003203e379"
+    sha256 cellar: :any, arm64_sequoia:     "338422417725ed37d2153a304b1d80eb3de7a969182c8326f0cc31ece13a7851"
+    sha256 cellar: :any, arm64_linux:       "87d33d2b3bed2e2abf44e9caf0d8957b60899a9a2153a23238cd3e1e52407e1b"
+    sha256 cellar: :any, x86_64_linux:      "910b32c3e094afd2503e9afe13429172fa3d8f9946b8b0447f02f2ebc32b9e40"
   end
 
   depends_on "wxwidgets"
 
+  deny_network_access!
+
+  def wxwidgets = dep("wxwidgets").to_formula
+
   def install
-    wxwidgets = deps.find { |dep| dep.name.match?(/^wxwidgets(@\d+(\.\d+)*)?$/) }.to_formula
     wx_config = wxwidgets.opt_bin/"wx-config-#{wxwidgets.version.major_minor}"
     system "./configure", "--disable-silent-rules",
                           "--with-wx-config=#{wx_config}",

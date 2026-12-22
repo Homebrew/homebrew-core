@@ -8,16 +8,25 @@ class Lspmux < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f6b268e66689a372808bdd6f377c76ca5ab66b7fea7952d9769babf50e96fe0d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1a5820e425d62ac80fdca33bafec1d9dfabb210534d23be782a51032d129e84e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6179b5dce04784dbf17453fa430b689a2a0847d824b0bda507d86db199205239"
-    sha256 cellar: :any_skip_relocation, sonoma:        "24990bb9a334b6327a23db0292983ba8d58a535c54df0d35a098ec519cff5551"
-    sha256 cellar: :any,                 arm64_linux:   "58afbc06899b1680222ee6ca9cf286f38c3005897d63a392c1b40645bdf6a5ed"
-    sha256 cellar: :any,                 x86_64_linux:  "7ea6fe0e8e7e4e0bb918ea9dcdf20a14844df4299a63ab437ecb20bfc5391c51"
+    manifest_sha256 "9ac60229ea0e7af4b3d633d0d40920701c1122bf49d7e72906307004821b6d94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "279fe596c19fcd82a323008a0a2b35618bf7011331749281e3288d3eff0de54e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6b268e66689a372808bdd6f377c76ca5ab66b7fea7952d9769babf50e96fe0d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1a5820e425d62ac80fdca33bafec1d9dfabb210534d23be782a51032d129e84e"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "6179b5dce04784dbf17453fa430b689a2a0847d824b0bda507d86db199205239"
+    sha256 cellar: :any_skip_relocation, sonoma:            "24990bb9a334b6327a23db0292983ba8d58a535c54df0d35a098ec519cff5551"
+    sha256 cellar: :any,                 arm64_linux:       "58afbc06899b1680222ee6ca9cf286f38c3005897d63a392c1b40645bdf6a5ed"
+    sha256 cellar: :any,                 x86_64_linux:      "7ea6fe0e8e7e4e0bb918ea9dcdf20a14844df4299a63ab437ecb20bfc5391c51"
   end
 
   depends_on "rust" => :build
   depends_on "rust-analyzer"
+
+  # The test connects an LSP client to a local TCP server.
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -80,13 +89,9 @@ class Lspmux < Formula
 
     output = /Content-Length: \d+\r\n\r\n/
 
-    begin
-      pid = spawn bin/"lspmux", "server"
+    with_test_process(bin/"lspmux", "server") do
       sleep 5
       assert_match output, pipe_output(bin/"lspmux", input, 0)
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

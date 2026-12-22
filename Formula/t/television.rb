@@ -7,17 +7,25 @@ class Television < Formula
   head "https://github.com/alexpasmantier/television.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "846928fc409711e871efb4e1fc1806a58983a9e229d55dd1a2af7b1ea3226035"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "477fd29521ab2ee4db2074ca9a64be5383c964130ae25a3cabc0b283735131d6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "767df4edb496c67c1235bbc04bb3ccca6415947db3614dc4798103913da95a5b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "eae2098d2767f3e4a84fbb597e0b58c0b3ad1f5434a24a8b8a6bfc7e2188ff45"
-    sha256 cellar: :any,                 arm64_linux:   "af35feed5bcd6089735541def201f47ebe2dc06e83e0777dd4528604f5f07769"
-    sha256 cellar: :any,                 x86_64_linux:  "f4d7bf69ef545b58d58363c109d89de81d6a23faec26169d9365688768a94561"
+    manifest_sha256 "17695e21e811f7a45678df246d7877c761d580a7331e4625b7e741e7a4497fcb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "83553000eff71ba294fc41cf88f3e16498f6ceefc35dc5e95b2ca2a1eddc4c43"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "846928fc409711e871efb4e1fc1806a58983a9e229d55dd1a2af7b1ea3226035"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "477fd29521ab2ee4db2074ca9a64be5383c964130ae25a3cabc0b283735131d6"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "767df4edb496c67c1235bbc04bb3ccca6415947db3614dc4798103913da95a5b"
+    sha256 cellar: :any_skip_relocation, sonoma:            "eae2098d2767f3e4a84fbb597e0b58c0b3ad1f5434a24a8b8a6bfc7e2188ff45"
+    sha256 cellar: :any,                 arm64_linux:       "af35feed5bcd6089735541def201f47ebe2dc06e83e0777dd4528604f5f07769"
+    sha256 cellar: :any,                 x86_64_linux:      "f4d7bf69ef545b58d58363c109d89de81d6a23faec26169d9365688768a94561"
   end
 
   depends_on "rust" => :build
 
   conflicts_with "tidy-viewer", because: "both install `tv` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

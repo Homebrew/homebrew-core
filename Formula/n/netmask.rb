@@ -7,12 +7,14 @@ class Netmask < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "cb0530aeaef1e274a3e3457b498d583424b9558fbb4647b20ff0d5020a46cb55"
-    sha256 cellar: :any,                 arm64_sequoia: "378d351713f5eea2019eaea0b601dc206a9dd6a0a3235dd77d450e908876f2b7"
-    sha256 cellar: :any,                 arm64_sonoma:  "d4229b7337b45ee6950de060d01bf4dcaf0d4588152e3e8a765e5b0cae9119fb"
-    sha256 cellar: :any,                 sonoma:        "62421d9e2ff7f4a5f547531b580132eb1732d8d9aa5df3fdcb644e8b170b6a8b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a1fc97a92cfc5d50e0a561fd8744b6a3050ea1f42acc152eca977514ae3e6750"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "cc66aefa5400e4501b5b66157e684899d3790074ae8fc4b163edd957d931c7ba"
+    manifest_sha256 "3c460209b2cf1696bbb8ac6bafc003c3d141610f765ec9d6161229dbeb9a53ab"
+    sha256 cellar: :any,                 arm64_golden_gate: "5fafdc35e8f9c69f5822ea7a20a2213e4092adb2bb87e4534e22d247faaf708d"
+    sha256 cellar: :any,                 arm64_tahoe:       "cb0530aeaef1e274a3e3457b498d583424b9558fbb4647b20ff0d5020a46cb55"
+    sha256 cellar: :any,                 arm64_sequoia:     "378d351713f5eea2019eaea0b601dc206a9dd6a0a3235dd77d450e908876f2b7"
+    sha256 cellar: :any,                 arm64_sonoma:      "d4229b7337b45ee6950de060d01bf4dcaf0d4588152e3e8a765e5b0cae9119fb"
+    sha256 cellar: :any,                 sonoma:            "62421d9e2ff7f4a5f547531b580132eb1732d8d9aa5df3fdcb644e8b170b6a8b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a1fc97a92cfc5d50e0a561fd8744b6a3050ea1f42acc152eca977514ae3e6750"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cc66aefa5400e4501b5b66157e684899d3790074ae8fc4b163edd957d931c7ba"
   end
 
   depends_on "pkgconf" => :build
@@ -22,6 +24,8 @@ class Netmask < Formula
   on_system :linux, macos: :ventura_or_newer do
     depends_on "texinfo" => :build
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

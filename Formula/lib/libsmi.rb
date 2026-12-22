@@ -1,10 +1,12 @@
 class Libsmi < Formula
   desc "Library to Access SMI MIB Information"
   homepage "https://www.ibr.cs.tu-bs.de/projects/libsmi/"
-  url "https://www.ibr.cs.tu-bs.de/projects/libsmi/download/libsmi-0.5.0.tar.gz"
-  mirror "https://www.mirrorservice.org/sites/distfiles.macports.org/libsmi/libsmi-0.5.0.tar.gz"
+  # Use mirror here as `https://www.ibr.cs.tu-bs.de/projects/libsmi/download/libsmi-0.5.0.tar.gz`
+  # does not have stable checksum (i.e. it changes every time we try to download it)
+  url "https://www.mirrorservice.org/sites/distfiles.macports.org/libsmi/libsmi-0.5.0.tar.gz"
   sha256 "f21accdadb1bb328ea3f8a13fc34d715baac6e2db66065898346322c725754d3"
   license all_of: ["TCL", "BSD-3-Clause", "Beerware"]
+  compatibility_version 1
 
   livecheck do
     url "https://www.ibr.cs.tu-bs.de/projects/libsmi/download/"
@@ -12,19 +14,13 @@ class Libsmi < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256               arm64_tahoe:    "4374c77eab2941ebb0d71538c6ebd82e9c4e39a0273fb64b7962f2357d7703b5"
-    sha256               arm64_sequoia:  "87f549d798e971b862119e43a800b4e647a9e9dd9eab7c6effe0a17277da3acb"
-    sha256               arm64_sonoma:   "338426ca6bd52ced087751e568d7711a5e7fd1bcc6490bb89983bf3dde016749"
-    sha256               arm64_ventura:  "5d7aab3f390daeca40fef88271d3bd76c3ba2cf0fa1ad2866f2adf58d20eb6c2"
-    sha256               arm64_monterey: "c53376c22e3acb2770cfa6eca3ae698dd5386a8be8ebe4099a47a8fcd73104ae"
-    sha256 cellar: :any, arm64_big_sur:  "608287866cf55d742ebe601ff14e984f39a3e7b11374d461b4dc3e5a41854ca6"
-    sha256               sonoma:         "bfcdbba78e4b03098907e36e11e66d2437951ff5de5e5c7a7c4d06fffb38bb5d"
-    sha256               ventura:        "7e3436eefafddcd7d4d8fd9de4a4cc751d61c84403bcbe5ea9c2d3b0ec741995"
-    sha256               monterey:       "2ef53a0a8b4eb430786f8196c18ab14352968c9377c693d11c44c44df05f1865"
-    sha256 cellar: :any, big_sur:        "5c3ea572911edc5c6beb54b78e34d840dc458d6b0b5f465298fd0fe673f117be"
-    sha256               arm64_linux:    "f6d7e9c6409c712b8a8c414ba1ce204963a50731e659c748e8c24993fa175569"
-    sha256               x86_64_linux:   "7c1d475b1062dec302c4022771cbed447f00923a404a1ea131b79796f44d07f5"
+    rebuild 3
+    manifest_sha256 "e2ca098a8ffc58161b8366b4a00dd94b89d70e78613150c9f36764e438cc840e"
+    sha256 arm64_golden_gate: "faf7c58c617d0c080e8d1c9885fb7e0f75e4d6520fe6dbd573b7b25c51a8ebdb"
+    sha256 arm64_tahoe:       "e1082c2409875802d0f39358520e3936b8f02b283203cb6bd50aff0d94fa2511"
+    sha256 arm64_sequoia:     "6e30b645bf5eeb0a1b912b806b43210f5946ba59e350650cfa872b5d34baeb1b"
+    sha256 arm64_linux:       "6f23251957bd0b79d0fc5cb9c48c033d2949084dc7fd8c62da33c01ab8c2395c"
+    sha256 x86_64_linux:      "85a0483f3179a3ad68448425b4b3dd7642cf617c1f1ce22473f5bd69427459b2"
   end
 
   # Regenerate `configure` to avoid `-flat_namespace` bug.
@@ -33,9 +29,13 @@ class Libsmi < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
 
+  deny_network_access!
+
   def install
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
+    # C23 makes `()` mean `(void)`, breaking the K&R-style parser prototypes
+    ENV.append_to_cflags "-std=gnu17"
 
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--disable-debug", "--disable-dependency-tracking",

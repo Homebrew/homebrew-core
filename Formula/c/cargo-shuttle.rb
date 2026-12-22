@@ -7,6 +7,7 @@ class CargoShuttle < Formula
   head "https://github.com/shuttle-hq/shuttle.git", branch: "main"
 
   bottle do
+    manifest_sha256 "f803de19c0cc2cfb9e10a6ef55ee6242f905699bd4381f6153626c61c0a77cf8"
     sha256 cellar: :any,                 arm64_tahoe:   "53893034e05f07ba1cbe232d50113a1a05d9a5b94e6cc0726cfa59442c643a4b"
     sha256 cellar: :any,                 arm64_sequoia: "c14bb2636101ce21da96496b34b948ea128387f28f87b5c33a02c7f7d61065b0"
     sha256 cellar: :any,                 arm64_sonoma:  "f348b0f5d6241bff629bc68e2bb802f18cc94abf4fed1256249e7da0575ac771"
@@ -26,6 +27,12 @@ class CargoShuttle < Formula
   uses_from_macos "bzip2"
 
   conflicts_with "shuttle-cli", because: "both install `shuttle` binaries"
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"

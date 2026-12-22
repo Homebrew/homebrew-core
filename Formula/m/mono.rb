@@ -13,13 +13,13 @@ class Mono < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 arm64_tahoe:   "2859f9fc32324373e145969a201a90621c1443001d454d8b0c48ce349356f725"
-    sha256 arm64_sequoia: "ada6e9683f3e1c9c4f0dc372680250252cfca61ac77c1f8f6299ad3b8452cfd8"
-    sha256 arm64_sonoma:  "66ab0b66299f71ab5f37ad15ac0282b7628af0e9daf210df43120118cb4bc8e4"
-    sha256 sonoma:        "42ea1aab95e1cdb360e600e2ef1d0b868a91fa8aba7d0d1e6d437d7388b39d3d"
-    sha256 arm64_linux:   "bf35bf67b10fa9755014d6efb0bbe5b882309675846ffce33bf2c9fc824e7453"
-    sha256 x86_64_linux:  "a2671d691010f3649f86ef822be69121d1bcb7071f1c04b1959d4b05a4ad7a96"
+    rebuild 4
+    manifest_sha256 "468f46cf71f3d5423d8a94d9c07be9c5bc5cdce988fea0e53a3ecfff50f96425"
+    sha256 arm64_golden_gate: "710ad3032ee9493e961458001dfb503eb161bb274514b0712d57c241e9a5e528"
+    sha256 arm64_tahoe:       "f5ea5ba70d06035e98457f490a33ac2e5e287c7fee8e788df009e6698702ed97"
+    sha256 arm64_sequoia:     "8a45ead0f2fb2e11f539178f69c96f2a6957c06823125d400bdd7faa04dfc27f"
+    sha256 arm64_linux:       "f24075baf414741460536dd1da9d1eb19285daa5aca034dd7d1e12de7714a3f5"
+    sha256 x86_64_linux:      "872a93b5529f12e089f5711ac6fb255c0da9cd69117c2c54b78fcd60cf95842f"
   end
 
   depends_on "autoconf" => :build
@@ -28,10 +28,9 @@ class Mono < Formula
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "python@3.14"
-
   uses_from_macos "unzip" => :build
   uses_from_macos "krb5"
+  uses_from_macos "python"
 
   on_macos do
     if DevelopmentTools.clang_build_version >= 1600
@@ -53,8 +52,6 @@ class Mono < Formula
   end
 
   conflicts_with "xsd", because: "both install `xsd` binaries"
-  conflicts_with cask: "mono-mdk"
-  conflicts_with cask: "mono-mdk-for-visual-studio"
   conflicts_with "chicken", because: "both install `csc`, `csi` binaries"
   conflicts_with "pedump", because: "both install `pedump` binaries"
 
@@ -64,6 +61,8 @@ class Mono < Formula
 
   link_overwrite "lib/mono"
   link_overwrite "lib/cli"
+
+  deny_network_access!
 
   def install
     # Replace hardcoded /usr/share directory. Paths like /usr/share/.mono,

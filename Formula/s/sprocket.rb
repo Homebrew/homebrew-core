@@ -1,8 +1,8 @@
 class Sprocket < Formula
   desc "Bioinformatics workflow engine built on the Workflow Description Language (WDL)"
   homepage "https://sprocket.bio"
-  url "https://github.com/stjude-rust-labs/sprocket/archive/refs/tags/v0.30.1.tar.gz"
-  sha256 "f0c425502ef2330cd90f386012b20d2c5e6bcc4e80ae89ee1c5d419bee3c2fbf"
+  url "https://github.com/stjude-rust-labs/sprocket/archive/refs/tags/v0.35.0.tar.gz"
+  sha256 "8cee0b120f809adb760af7b9fe7a0c371f519327af53aa936b0717c548ca5c25"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/stjude-rust-labs/sprocket.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Sprocket < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "bbb9c68f649c64c6f47e9c9c88c766b0455982d7fd0834968e3c7eaebbd14edc"
-    sha256 cellar: :any, arm64_sequoia: "8daf37530f9fd357b528a9d1c048b8b0e7e8c3c3510cc4f8342b691d41ad66e2"
-    sha256 cellar: :any, arm64_sonoma:  "78b92a09932ee4734960ba41ee65011936b8bc2a7d5e22cb9462b14135f56afc"
-    sha256 cellar: :any, arm64_linux:   "00b316bdd51c9da5aaf60f519ed90a04b7d874a1677f43d5e47c10a971851083"
-    sha256 cellar: :any, x86_64_linux:  "3192560b2f257f319d94174d89e96b0a12777a489949fcf4231f9c66c7ad8ee3"
+    manifest_sha256 "7cad89215e286430cae7ca5cf5fc5d74e108919c34eba65da1d0aa4afe821c6b"
+    sha256 cellar: :any, arm64_golden_gate: "90da295b122ff6793d008e2d339e78a44b0e423f4f293c69f9961defa65f7082"
+    sha256 cellar: :any, arm64_tahoe:       "299842e9a9905a6a763a5b5aca189ed09fbfc6b56ceed3506005278975831852"
+    sha256 cellar: :any, arm64_sequoia:     "b16b8a753e4fad73c207efcc6e00f075f1b27f9af5176d8ffa3bf05533daf1a9"
+    sha256 cellar: :any, arm64_linux:       "e99c05846a0a63d4f1d35f0bfecee77bf72f00e867596cc7696291aa430d9454"
+    sha256 cellar: :any, x86_64_linux:      "f642f3f5c6ae0c199dd643f6f5b0308b2dc85f5d38b9b551aadf973e0c9dc4d7"
   end
 
   depends_on "pkgconf" => :build
@@ -25,6 +26,12 @@ class Sprocket < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

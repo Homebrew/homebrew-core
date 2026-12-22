@@ -1,25 +1,26 @@
 class Zuban < Formula
   desc "Python language server and type checker, written in Rust"
   homepage "https://zubanls.com/"
-  url "https://github.com/zubanls/zuban/archive/refs/tags/v0.9.3.tar.gz"
-  sha256 "c5dcbadf3ee569c85c8481e785200270f7203d79a6c30617256bd55bb412f983"
+  url "https://github.com/zubanls/zuban/archive/refs/tags/v0.11.2.tar.gz"
+  sha256 "6e4a95cdb22d1653cffc6f9ae38f287edfc190f2cc9a0f994539efb17b1b0ced"
   license "AGPL-3.0-only"
   head "https://github.com/zubanls/zuban.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6767da00199fd3b44bdb76f3ff74b9146857d5141201a458dda03dfe6da28463"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c6b12b1d8f0afec99267b0f648c76886c306dcc3ae6b2476683708f50a0691fd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b1051333e2a447da354ec6523a8af52e5251995f9bab5f32b3bc2e6c346d5561"
-    sha256 cellar: :any,                 arm64_linux:   "942b3cfa000bc593c2d4385e54b924c10c5830ab4fb6255d9920de457ae2640f"
-    sha256 cellar: :any,                 x86_64_linux:  "46fcc5467d1cdc7c0a6d40a9468ff066b2d8b0d6bc26ebe7622ecb13442e81ee"
+    manifest_sha256 "a060fd51cbc7220dcbe1712b7a0f5cecd79f2733b6184184f8189ab9e6980dbd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53ae9a8f59875ceef3aadc0de7a6548e0600f5521fd0462d1eaeb0abd58b9f83"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cc3640fb2cbfba8e7f36d166fdca020e641331d828d070398094692eb1621c0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a6671e5dcde17f6a3c1446c91f6f2cf7a589783ab5f682977d833732e66b064"
+    sha256 cellar: :any,                 arm64_linux:       "fcee924de1f243f785988d622e3cf66b26dec7c59c351f746b31e763c9b9b40c"
+    sha256 cellar: :any,                 x86_64_linux:      "3e994cccc9a428d9d61a7a58a07a1e147ef13fc5129089ad69c0e345925dc459"
   end
 
   depends_on "rust" => :build
 
   resource "typeshed" do
-    url "https://github.com/python/typeshed/archive/aaefc85a95431045b0726b297d0ad1f4786ba1e2.tar.gz"
-    version "aaefc85a95431045b0726b297d0ad1f4786ba1e2"
-    sha256 "46980e94b26f9653d50ac6d1fc3d5a5f58fc90bb3f1b6517d9ca51ec381a71ae"
+    url "https://github.com/python/typeshed/archive/bfb82380a8688a981897d923a90f5d210623081c.tar.gz"
+    version "bfb82380a8688a981897d923a90f5d210623081c"
+    sha256 "d2c8796875fdd6dc16f8d0afa043ca602340a99ec159878d0c455433bac20ecf"
 
     livecheck do
       url "https://api.github.com/repos/zubanls/zuban/contents/third_party/typeshed?ref=v#{LATEST_VERSION}"
@@ -27,6 +28,12 @@ class Zuban < Formula
         json["sha"]
       end
     end
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

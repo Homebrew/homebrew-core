@@ -1,8 +1,8 @@
 class Corsixth < Formula
   desc "Open source clone of Theme Hospital"
   homepage "https://github.com/CorsixTH/CorsixTH"
-  url "https://github.com/CorsixTH/CorsixTH/archive/refs/tags/v0.70.1.tar.gz"
-  sha256 "b3a37b09f168f30600d305314f5a823d3af10bf407074e9a837e0e85acfe9ba3"
+  url "https://github.com/CorsixTH/CorsixTH/archive/refs/tags/v0.70.3.tar.gz"
+  sha256 "83bb446923f161f42cc0ff6de7fa47f4fb23c455973c40e0b5708d91193b1ed8"
   license "MIT"
   head "https://github.com/CorsixTH/CorsixTH.git", branch: "master"
 
@@ -15,11 +15,12 @@ class Corsixth < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "7557dd28cec742e975a8d12022ea6b21a4083bf538dee279968e728badc80c0f"
-    sha256 arm64_sequoia: "e1c89b5f871313c7b3f646de6c5a6cd75cc2e7719af0a8c74a885a4705bfc421"
-    sha256 arm64_sonoma:  "d5f9cf90b301b0a1f87eb15a49d9dbc7303f70e9d9c988ed4be21ecdc618e4e0"
-    sha256 arm64_linux:   "1693d2b4220b7dfa9d62ec6dae6657aeee3d860c29adc267a7d1335af1068fc1"
-    sha256 x86_64_linux:  "bfd93732ee7667445750e9a0579a7c934abcc6ad7495b62223bd598c40fb4f39"
+    manifest_sha256 "54cd6d1eb9f42a2def9f2f81c1bc47004c96655e4c8208026b6ac9e4ca638604"
+    sha256 arm64_golden_gate: "ffa8183fcbf6dde5cdfcfd5159450310493004f2f9ea53f9c40fe6906cba830b"
+    sha256 arm64_tahoe:       "9e7e67bf20a753e7fe06a0adc875a1be446fd7c25e80eb12e3358d93db5c4a2d"
+    sha256 arm64_sequoia:     "17e8b42e4ffb995f5bfaed76e63239df6621d9432d14e452d5bccd4288d38047"
+    sha256 arm64_linux:       "98b4c5ca2df8dd35527c20330c021e29eb7748f3bbf34c8cb0ad5197cc97a681"
+    sha256 x86_64_linux:      "8384768b6e8977d6ec8701f72ef59e6afb621be69fb227a0c373b6bc8bf3dd85"
   end
 
   depends_on "cmake" => :build
@@ -65,10 +66,14 @@ class Corsixth < Formula
       end
     end
 
-    datadir = OS.mac? ? prefix/"CorsixTH.app/Contents/Resources/" : pkgshare
+    datadir = if OS.mac?
+      prefix/"CorsixTH.app/Contents/Resources/"
+    else
+      pkgshare
+    end
     args = std_cmake_args + %W[
       -DLUA_INCLUDE_DIR=#{lua.opt_include}/lua
-      -DLUA_LIBRARY=#{lua.opt_lib/shared_library("liblua")}
+      -DLUA_LIBRARY=#{lua.opt_lib}/#{shared_library("liblua")}
       -DLUA_PROGRAM_PATH=#{lua.opt_bin}/lua
       -DCORSIX_TH_DATADIR=#{datadir}
     ]
@@ -94,7 +99,11 @@ class Corsixth < Formula
     end
 
     lua_env = { LUA_PATH: ENV["LUA_PATH"], LUA_CPATH: ENV["LUA_CPATH"] }
-    bin_path = OS.mac? ? prefix/"CorsixTH.app/Contents/MacOS/CorsixTH" : libexec/"bin/corsix-th"
+    bin_path = if OS.mac?
+      prefix/"CorsixTH.app/Contents/MacOS/CorsixTH"
+    else
+      libexec/"bin/corsix-th"
+    end
     (bin/"CorsixTH").write_env_script(bin_path, lua_env)
   end
 
@@ -107,7 +116,6 @@ class Corsixth < Formula
 
     PTY.spawn(bin/"CorsixTH") do |r, _w, pid|
       sleep 30
-      sleep 30 if OS.mac? && Hardware::CPU.intel?
       Process.kill "KILL", pid
 
       output = ""

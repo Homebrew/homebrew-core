@@ -1,8 +1,8 @@
 class Vfox < Formula
   desc "Version manager with support for Java, Node.js, Flutter, .NET & more"
   homepage "https://vfox.dev/"
-  url "https://github.com/version-fox/vfox/archive/refs/tags/v1.0.11.tar.gz"
-  sha256 "a201d35eec1465bf571f80ea65c27c74c61e2a5ce96c97b5f0e45f2dbfa86a34"
+  url "https://github.com/version-fox/vfox/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "c4fff681a533705b3bbf7f3a4423b57db66c8efdf5f7ff6f2567186fb99dbae5"
   license "Apache-2.0"
   head "https://github.com/version-fox/vfox.git", branch: "main"
 
@@ -12,15 +12,21 @@ class Vfox < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "69890410a3bd1bf0a3713d051080834b75e9f0d7a6c8820a9050890dd65a9276"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "db62c1d48fc63366b538503c0547031b8b672c05a2572efb2d24797c7c173f22"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "45541f695d69baa81859eecbeaa6a656e6b4e59382f3bceab8093add0d232bac"
-    sha256 cellar: :any_skip_relocation, sonoma:        "50d89f00234675b47ea92536ec0435791d43f74a72361460557a0bdf0fe5281b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7124f73212f71bc4e8427914cb82c66eb30e6bad5e75116b7b43bc49957fa4ed"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fa64805f938b39440fcba1a3e564c863e10b1d2d71846cc59ce85533c24891bf"
+    manifest_sha256 "3b2cf1882d2db1a1440008402fbd198b5f338fb42096da58cf9faf999a18bcea"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "179d5c0498fc1e962eef8e020a3ecfd698798a3e52f1ad4026308739f50a509c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "179f3758fa4e619c9b4621366d5a3a3ad2439cf4b394306a7ee3efdcc2f5352f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e75bd63368d825ebc5b56fb5a3b5d8e66d04fb60a317ab872b4377adfc96fcb0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e7c6ee3738708e906ed1248430d832448fa89cc1a1c79d2ad9686e7c7fbcc4d5"
+    sha256 cellar: :any,                 x86_64_linux:      "13d22e82683b817460b1cd1ab6d0a3e69d1f5fd022580e26ad13088c7328d6e5"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

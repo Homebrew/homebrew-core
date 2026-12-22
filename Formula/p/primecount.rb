@@ -1,25 +1,24 @@
 class Primecount < Formula
   desc "Fast prime counting function program and C/C++ library"
   homepage "https://github.com/kimwalisch/primecount"
-  url "https://github.com/kimwalisch/primecount/archive/refs/tags/v8.7.tar.gz"
-  sha256 "5a19eccca337da9e1cc629f2a223890af08987bc21771b9e860e28d823006be3"
+  url "https://github.com/kimwalisch/primecount/archive/refs/tags/v9.1.tar.gz"
+  sha256 "3f0935f74933acaab2ca06e58f8af6cff2e7dc3cc221db0ff5ad6ad9c83f64b1"
   license "BSD-2-Clause"
+  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "ffe716151403d7609bc171bd844d6c5563475e1ed9f92ee584239168a514e5aa"
-    sha256 cellar: :any, arm64_sequoia: "204a970a56ce4f7415935e9e909493d374bbba8e1a2a798d0767f562ff56540f"
-    sha256 cellar: :any, arm64_sonoma:  "bbf128e4f5f5411df300168940cca92bd0515a168b842b1b5bb9d73cfb329eba"
-    sha256 cellar: :any, sonoma:        "949c46cc910ddfa2cd2f96ffb65b4aa8f0b5224b325be9d0752e3b01cd97a96b"
-    sha256 cellar: :any, arm64_linux:   "388d905c0a75c17332d87c14f7745271ef15e5520c3645af14643ba811ec043f"
-    sha256 cellar: :any, x86_64_linux:  "8aa3f814bb295dc0ff609d50d2bb308139f40157706d6697a47991e5856045b5"
+    manifest_sha256 "83eaf6f20e5edcb6f1747d3e52d7a19475a5a084337ff7935bd1e3461165e77e"
+    sha256 cellar: :any, arm64_golden_gate: "bc4ddf3498c9c4a39d93ac0d3ce9cb99dca2a9946e6cb36f3419d72b2eb1becb"
+    sha256 cellar: :any, arm64_tahoe:       "a2341fd02cee22c4e5459bb50aceba0f305670c1fb696cdf2102cad583f82455"
+    sha256 cellar: :any, arm64_sequoia:     "9744f2b491cb5c9eeb74cf26f09e284878ccb84212564d9314526215e747cab0"
+    sha256 cellar: :any, arm64_linux:       "ba46a23c9cc7afe9bc9087fde1aba0035233918a44d8ec056da21511c038c284"
+    sha256 cellar: :any, x86_64_linux:      "59127d0c3a55faf56b33db8ff3b1ba8b16e492f07159454da97d301a34783e00"
   end
 
   depends_on "cmake" => :build
   depends_on "primesieve"
 
-  on_macos do
-    depends_on "libomp"
-  end
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON",

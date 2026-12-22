@@ -3,28 +3,29 @@ class Aerleon < Formula
 
   desc "Generate firewall configs for multiple firewall platforms"
   homepage "https://aerleon.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/65/db/570b7174e40919b131ec3cef0fc373e39213b39398c8adb032a41c99f249/aerleon-1.17.0.tar.gz"
-  sha256 "debb66a0749c3c24df8ba27a3be09b87a70fdc023eb0da4e8a7f20c036f995ea"
+  url "https://files.pythonhosted.org/packages/32/fb/4c4c1efe07861f45fd6a06e67f9c5756663ff8c72fafda2ebaa7a71d0bd5/aerleon-1.18.0.tar.gz"
+  sha256 "dcfcbefd62b39a6412912760b95360f5bd67239b4077f542c9095f36e419e341"
   license "Apache-2.0"
   head "https://github.com/aerleon/aerleon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "fa27c7b1c55891f4dc0fc7a7cfef0395a8f10fed362e10c764eb6335ebb58c4c"
-    sha256 cellar: :any, arm64_sequoia: "e5b47a5b21cd6697bf290544505de6d2208504357d708ed419208aadca389e98"
-    sha256 cellar: :any, arm64_sonoma:  "1ac6386bfe9e639f3dba8b77b67d8cd98284933e892028451d028b24b11e4af9"
-    sha256 cellar: :any, sonoma:        "a1765b10e67da0d4f486bf75b9756db9c149f7d6816f4cc0c3a0e6bad81e059e"
-    sha256 cellar: :any, arm64_linux:   "895e7d90e7287c61980c3242040beee1b89d8559767ca501fa7c7d5769361b1a"
-    sha256 cellar: :any, x86_64_linux:  "c8212ba221906cc8b01780cd7864abcef807adae420922404aec23f5430fec9e"
+    rebuild 1
+    manifest_sha256 "32321506b6767f69d206d9e54e423fa517b44b1e5b4fcbfde1ae30e3a0828adc"
+    sha256 cellar: :any, arm64_golden_gate: "82b6072b7119e80184baf11f8bd1f54bdb52904869c54b227f6387c23276e3db"
+    sha256 cellar: :any, arm64_tahoe:       "d03ec72cd6b33e50a9ed9ba406f9668d39f6ef4682369e229576e4042d49084f"
+    sha256 cellar: :any, arm64_sequoia:     "32f390d55ae2bbf6cf3414350acecd2951cd60dcb352533de5a1f59bba65a3dd"
+    sha256 cellar: :any, arm64_linux:       "54116f0362403bd122a09ed85b0fbf45f32413930e46117ad5b8f8c7ab2f1dcd"
+    sha256 cellar: :any, x86_64_linux:      "593ea26e2dbc7410db8aaa4ba620621ade3af20df41ec5dcc09215ffdab07be1"
   end
 
   depends_on "libyaml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   conflicts_with "cgrep", because: "both install `cgrep` binaries"
 
   resource "absl-py" do
-    url "https://files.pythonhosted.org/packages/64/c7/8de93764ad66968d19329a7e0c147a2bb3c7054c554d4a119111b8f9440f/absl_py-2.4.0.tar.gz"
-    sha256 "8c6af82722b35cf71e0f4d1d47dcaebfff286e27110a99fc359349b247dfb5d4"
+    url "https://files.pythonhosted.org/packages/1f/1d/58e2b5a6e4d703ccb2a029943d665974cb3d5a4fb2b3e3675dd03a9df10e/absl_py-2.5.1.tar.gz"
+    sha256 "286e71c82c1a38e75bbcf185f9b37d0305ad7786535107cb49bf4df9ff2e1f95"
   end
 
   resource "pyyaml" do
@@ -39,7 +40,7 @@ class Aerleon < Formula
 
   # Although the virtualenv_install_with_resources uses the package resources listed above,
   # pip still needs to fetch the project's chosen build system via the network.
-  deny_network_access! [:postinstall]
+  deny_network_access! :postinstall
 
   def install
     virtualenv_install_with_resources

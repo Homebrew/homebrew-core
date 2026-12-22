@@ -1,22 +1,28 @@
 class CargoShear < Formula
   desc "Detect and remove unused dependencies from `Cargo.toml` in Rust projects"
   homepage "https://github.com/Boshen/cargo-shear"
-  url "https://github.com/Boshen/cargo-shear/archive/refs/tags/v1.13.4.tar.gz"
-  sha256 "93016cfddda03e3862f2d25c63f7c18a100edbbda4df0f4bca1584a6b5a01394"
+  url "https://github.com/Boshen/cargo-shear/archive/refs/tags/v1.14.1.tar.gz"
+  sha256 "8cedddd7f8ebfea46fa7369a89f6be2905c4bbb9c9430a1057df9d048e9548be"
   license "MIT"
   head "https://github.com/Boshen/cargo-shear.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d8c6946d51bde74ffbe441073a1d2a6b732b5a179a74593703072eb29a017391"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b8df819ba03aac3f2d791f307beac1d4612a0af37132716b6ce1218e5e8b86a7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "9fdd1396f60bd0a49f988435946a3c41105db7d0079e211820db5524472db3a9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "965f1147bfb5f3111289dfcc9004366a29985f79c033b5be685b0825bf7e749f"
-    sha256 cellar: :any,                 arm64_linux:   "c49dfe03cf94d021718f02df4f1346b85a68721e9b660eb806acd4ff30f4b619"
-    sha256 cellar: :any,                 x86_64_linux:  "55fedd67a8c48bb8a36b87222890f8fdf02d368ec7fcb54c0de82238c87b94d0"
+    manifest_sha256 "7b2366bfe7e4ffac0d581441b8b7e3b8edb439c90b83cced951de811e7b15d2e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b72443821c8288e4e12cae5ac2448b8b7988d4c66232fe54a02a62f3a596c1e3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4e81ef3e948cf57ed49201fc33629ea6ec455109fe762373a9d54e583272db2d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc92e7709cac8c2dc19f4278c5aa4db3e181f08bb829f6fb247f2b30c8080cfb"
+    sha256 cellar: :any,                 arm64_linux:       "e35592f2c062b0310e0a8403bdd536fa6ca2ee7d0b2bbbd0763aed2d63fb0307"
+    sha256 cellar: :any,                 x86_64_linux:      "7f1254bb9403016332b0e2a8d9bf90048ca4c5f957f3e90391d9e00297c61c27"
   end
 
   depends_on "rust" => :build
   depends_on "rustup" => :test
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -25,7 +31,7 @@ class CargoShear < Formula
   test do
     # Show that we can use a different toolchain than the one provided by the `rust` formula.
     # https://github.com/Homebrew/homebrew-core/pull/134074#pullrequestreview-1484979359
-    ENV.prepend_path "PATH", Formula["rustup"].bin
+    ENV.prepend_path "PATH", formula_opt_bin("rustup")
     system "rustup", "set", "profile", "minimal"
     system "rustup", "default", "beta"
 

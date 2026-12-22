@@ -1,22 +1,24 @@
 class Rsync < Formula
   desc "Utility that provides fast incremental file transfer"
   homepage "https://rsync.samba.org/"
-  url "https://github.com/RsyncProject/rsync/releases/download/v3.5.0/rsync-3.5.0.tar.gz"
-  mirror "https://rsync.samba.org/ftp/rsync/rsync-3.5.0.tar.gz"
-  sha256 "c7ffd1ef653e99540f661e47cb00b7f9cad1ee6b972399b16f93d672656e0d33"
+  url "https://github.com/RsyncProject/rsync/releases/download/v3.5.2/rsync-3.5.2.tar.gz"
+  mirror "https://rsync.samba.org/ftp/rsync/rsync-3.5.2.tar.gz"
+  sha256 "a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "267a8d2a1869759a804c85fbbb952cc6e928abf84f8d7bba15310212d9926eb1"
-    sha256 cellar: :any, arm64_sequoia: "58ecba02ba9759f536d3e0a2ac410b8b1a63f0752452fd6a71b57db98cf06c36"
-    sha256 cellar: :any, arm64_sonoma:  "abc49c88d924db85ebc70ccf41ae5f0d978e6a5a85fa7ef9b334a280e08825bb"
-    sha256 cellar: :any, sonoma:        "833347d4aadf2b3f1d2d5f104a7344170f481c6e957ee95cbda1bc41a05d736f"
-    sha256 cellar: :any, arm64_linux:   "afae3006ae0d7daf2e68345cd2273987937bc6702c679145bd71108b816817c2"
-    sha256 cellar: :any, x86_64_linux:  "b2f066bc10fc9ce26805f9792f12ea78c651cfbf8c0364d480610ee3d90c5ccb"
+    manifest_sha256 "c1bdc2029c8fa830d683dabdbe82a94cfdc65614696e8a5bb795b242ada58121"
+    sha256 cellar: :any, arm64_golden_gate: "1c0313039284937a72b2e44e40286a6feaa5bf8716e72a10715977113d3195b3"
+    sha256 cellar: :any, arm64_tahoe:       "f8626ce976d60f1e87cf3399d25344859a98a0bacdf28b9fd3db2ac64a0f9f9e"
+    sha256 cellar: :any, arm64_sequoia:     "3f7f5f7187f553064968ca84e685d18c78b4e9234f081ecf4a21ae799adc62b3"
+    sha256 cellar: :any, arm64_linux:       "73f795714ec7ca9873cbad34d11acd0040cfbfaa3157d941e2b8e2e8f3c7766d"
+    sha256 cellar: :any, x86_64_linux:      "8499e94370d38687576613c3db7f3f7129540a526857cf5ba0e06dc30864c185"
   end
 
+  depends_on "libidn2"
   depends_on "lz4"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "popt"
   depends_on "xxhash"
   depends_on "zstd"
@@ -25,13 +27,7 @@ class Rsync < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Fix Linux sandbox compatibility
-  patch do
-    url "https://github.com/RsyncProject/rsync/commit/56e37eae666c7b0a52d29e9d1fb27325aaa8acf0.patch?full_index=1"
-    sha256 "3bb2d6096b7fc2dcf550af022f32c00cf8fa186ad84596c574ddac29c38e23fb"
-    type :unofficial
-    resolves "https://github.com/RsyncProject/rsync/pull/1052"
-  end
+  deny_network_access!
 
   def install
     args = %W[
@@ -51,8 +47,8 @@ class Rsync < Formula
     mkdir "a"
     mkdir "b"
 
-    ["foo\n", "bar\n", "baz\n"].map.with_index do |s, i|
-      (testpath/"a/#{i + 1}.txt").write s
+    ["foo\n", "bar\n", "baz\n"].each.with_index(1) do |s, index|
+      (testpath/"a/#{index}.txt").write s
     end
 
     system bin/"rsync", "-artv", testpath/"a/", testpath/"b/"

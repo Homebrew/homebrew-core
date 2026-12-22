@@ -3,8 +3,8 @@ class Kubescape < Formula
   homepage "https://kubescape.io"
   # Use GitHub repo URL because the version for the build will be automatically fetched from git.
   url "https://github.com/kubescape/kubescape.git",
-      tag:      "v4.0.13",
-      revision: "79734b8bcad5ba4265cd4046a4e42e218adadf8b"
+      tag:      "v4.0.23",
+      revision: "343cf6ad466cadaa1b004f7327feb90c3107c7ee"
   license "Apache-2.0"
   head "https://github.com/kubescape/kubescape.git", branch: "master"
 
@@ -14,14 +14,22 @@ class Kubescape < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "98a200549a8df942b8b0f3ea2e95e54591b3260aef74e9010aa618c8191f2742"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c5c93ce304cb0db7775c1d0c0de56f4e1103ea6fc1ef829b633bba022a7587d9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "83f0e46830ad95de36945e85fd0397ba97c1db0ad580abcc67e4a2a46cba2ded"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3ec9888d8cc424f4765c013039275fc4b577db035c0ae186fdf5273d6cc6dde9"
-    sha256 cellar: :any,                 x86_64_linux:  "acd5080e274e7112b7dba58fc0a96cda2f15fa9871d3c8bffabdde971a46b3cc"
+    manifest_sha256 "de61bc98398adfa76c17a4a84e3fc70273c9a61d7748e22000461459a0eba521"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23a180610b63a469ec31844d1686983cba1e74c018a37c18cdad912d5e56d07e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f7053d8ee6ee18911ccd250d1b591ce47a19964e62535b5987e737c5c1b38010"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e08da5eb071a1b2a12c6bd28c014f40ed834ae7d7b48ca330262f71a8f1199c9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "142fcf71036dc0b6b2732b8896afc0793e056b38dad440b7a8a1ab0c06679994"
+    sha256 cellar: :any,                 x86_64_linux:      "7c853d2364a3657996ca460e9659d32036d411c0ca061f461a29966a800f94ad"
   end
 
   depends_on "go" => :build
+
+  # `test do` block downloads framework artifacts and scans a remote URL
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser)

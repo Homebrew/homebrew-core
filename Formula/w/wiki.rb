@@ -7,6 +7,7 @@ class Wiki < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "b2e2366157eba87b5f79590950aa264275ea329b769669ab84ad7b420bd717f6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "599b6bc13279811f7950b1ac2a170292f250aef8b5d3917254163b516984278c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia: "599b6bc13279811f7950b1ac2a170292f250aef8b5d3917254163b516984278c"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:  "599b6bc13279811f7950b1ac2a170292f250aef8b5d3917254163b516984278c"
@@ -22,6 +23,12 @@ class Wiki < Formula
 
   # Add a User-Agent header to requests to avoid an error
   patch :DATA
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/wiki"

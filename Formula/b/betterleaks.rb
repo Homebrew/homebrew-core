@@ -1,27 +1,31 @@
 class Betterleaks < Formula
   desc "Secrets scanner built for configurability and speed"
   homepage "https://betterleaks.com"
-  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v1.8.1.tar.gz"
-  sha256 "eaaee7fca6342d68fc23d2bc8ebdd5446b4c3d94674bfdbae53110327d1d8591"
+  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v2.0.3.tar.gz"
+  sha256 "ed864ac46d9a660fdc2e5d1c71887aff337cf69fce283bd60ad8321ce46963e5"
   license "MIT"
   head "https://github.com/betterleaks/betterleaks.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e22caac9e1e60675dbb53f66d6ad240ba9eb59c44499aa675df02ee0dc294434"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e22caac9e1e60675dbb53f66d6ad240ba9eb59c44499aa675df02ee0dc294434"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e22caac9e1e60675dbb53f66d6ad240ba9eb59c44499aa675df02ee0dc294434"
-    sha256 cellar: :any_skip_relocation, sonoma:        "753a5a0a89790cd8bba03a5467997c827d298b5c1cb5c9f9ebaa4f88148d7d51"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "173406088967a29a8a357df353e83e9c02e09820a09303fec4c6cf7f2cdbad5d"
-    sha256 cellar: :any,                 x86_64_linux:  "b1afbc548371322d80273f863e5d0ca0ebd2f6577ea6a2a28d30d93397d4c74a"
+    manifest_sha256 "f5ce12749acdd9546384160d80db9bf85f8eaec20dd44b376353eb3648727d29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f956f7fd1744200d05b29fbce86d41ba9fc99f85d64ac6f712ea1add08724695"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f956f7fd1744200d05b29fbce86d41ba9fc99f85d64ac6f712ea1add08724695"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f956f7fd1744200d05b29fbce86d41ba9fc99f85d64ac6f712ea1add08724695"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0b87c0b506cfb7b399e27630d9703d04a9016f2ffd64e9d0ad51b516919a14b8"
+    sha256 cellar: :any,                 x86_64_linux:      "b4271449399971f4f11d8a84858f7aeaff0d278a16ccab7ea0bca2045adf4f79"
   end
 
   depends_on "go" => :build
 
-  def install
-    ldflags = "-X github.com/betterleaks/betterleaks/version.Version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+  deny_network_access!
 
-    generate_completions_from_executable(bin/"betterleaks", shell_parameter_format: :cobra)
+  def fetch
+    system "go", "mod", "download"
+  end
+
+  def install
+    ldflags = "-X github.com/betterleaks/betterleaks/v2/version.Version=#{version}"
+    system "go", "build", *std_go_args(ldflags:)
   end
 
   test do
@@ -39,15 +43,15 @@ class Betterleaks < Formula
 
     report = testpath/"report.json"
     output = shell_output(
-      "#{bin}/betterleaks dir --no-banner --log-level error " \
+      "#{bin}/betterleaks fs --silent --log-level error " \
       "--config #{testpath}/betterleaks.toml " \
-      "--report-format json --report-path #{report} #{testpath}/secrets.txt 2>&1",
+      "--output #{report} #{testpath}/secrets.txt 2>&1",
       1,
     )
     assert_empty output
 
-    findings = JSON.parse(report.read)
+    findings = JSON.parse(report.read)["findings"]
     assert_equal 1, findings.length
-    assert_equal "custom-secret", findings.first["RuleID"]
+    assert_equal "custom-secret", findings.first["rule_id"]
   end
 end

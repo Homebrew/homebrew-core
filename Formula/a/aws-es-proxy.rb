@@ -7,18 +7,20 @@ class AwsEsProxy < Formula
   head "https://github.com/abutaha/aws-es-proxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "ae88a4d6f9708c3dfdebe1473f65c6b1063b79e526f99fd7cb0cfef999dbf431"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "c0415a87ec2804d034902df0cd3ada2a5085706236e2b73f68c45dbf99fdd1e6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "b120ad6ea167aba79f5bf38cb52a67efc6611adcb8fbae3b75207e1a04f9ea64"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "b2b1415650725652e3282217d2c09464410645b225f954101259df3827b4a135"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "b2b1415650725652e3282217d2c09464410645b225f954101259df3827b4a135"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "b2b1415650725652e3282217d2c09464410645b225f954101259df3827b4a135"
-    sha256 cellar: :any_skip_relocation, sonoma:         "7ea23d1d458a4ef45083c46678463884d07f2dd0fdfc47296698a9ee41d5cc35"
-    sha256 cellar: :any_skip_relocation, ventura:        "ca006b5fff25e619563f739d83881a461d0c763c9501d144b355da1940075468"
-    sha256 cellar: :any_skip_relocation, monterey:       "ca006b5fff25e619563f739d83881a461d0c763c9501d144b355da1940075468"
-    sha256 cellar: :any_skip_relocation, big_sur:        "ca006b5fff25e619563f739d83881a461d0c763c9501d144b355da1940075468"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "17fb4900682979bce53761826f3a8e1f9bd091fa851f19cfb5aa8d034e0adb52"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "11d0bf2df2385efb683589d960858d194c89ba11db563faebc76d6405f07c078"
+    manifest_sha256 "c910c0e8c4077e58da878d5c89d4c5ebbce4bc3f27b66a456833d70493298ee0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d66d88b73ef5bb7823ceb74517411c45ba6ab70660092b476c6eb31ddc61d15"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae88a4d6f9708c3dfdebe1473f65c6b1063b79e526f99fd7cb0cfef999dbf431"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0415a87ec2804d034902df0cd3ada2a5085706236e2b73f68c45dbf99fdd1e6"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b120ad6ea167aba79f5bf38cb52a67efc6611adcb8fbae3b75207e1a04f9ea64"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "b2b1415650725652e3282217d2c09464410645b225f954101259df3827b4a135"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "b2b1415650725652e3282217d2c09464410645b225f954101259df3827b4a135"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "b2b1415650725652e3282217d2c09464410645b225f954101259df3827b4a135"
+    sha256 cellar: :any_skip_relocation, sonoma:            "7ea23d1d458a4ef45083c46678463884d07f2dd0fdfc47296698a9ee41d5cc35"
+    sha256 cellar: :any_skip_relocation, ventura:           "ca006b5fff25e619563f739d83881a461d0c763c9501d144b355da1940075468"
+    sha256 cellar: :any_skip_relocation, monterey:          "ca006b5fff25e619563f739d83881a461d0c763c9501d144b355da1940075468"
+    sha256 cellar: :any_skip_relocation, big_sur:           "ca006b5fff25e619563f739d83881a461d0c763c9501d144b355da1940075468"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "17fb4900682979bce53761826f3a8e1f9bd091fa851f19cfb5aa8d034e0adb52"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "11d0bf2df2385efb683589d960858d194c89ba11db563faebc76d6405f07c078"
   end
 
   depends_on "go" => :build
@@ -28,6 +30,12 @@ class AwsEsProxy < Formula
     url "https://github.com/abutaha/aws-es-proxy/commit/5a40bd821e26ce7b6827327f25b22854a07b8880.patch?full_index=1"
     sha256 "b604cf8d51d3d325bd9810feb54f7bb1a1a7a226cada71a08dd93c5a76ffc15f"
     type :backport
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
@@ -47,14 +55,10 @@ class AwsEsProxy < Formula
     address = "127.0.0.1:#{free_port}"
     endpoint = "https://dummy-host.eu-west-1.es.amazonaws.com"
 
-    pid = spawn bin/"aws-es-proxy", "-listen=#{address}", "-endpoint=#{endpoint}"
-    begin
+    with_test_process(bin/"aws-es-proxy", "-listen=#{address}", "-endpoint=#{endpoint}") do
       sleep 2
       output = shell_output("curl --silent #{address}")
       assert_match "Failed to sign", output
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

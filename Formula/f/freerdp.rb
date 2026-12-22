@@ -1,17 +1,18 @@
 class Freerdp < Formula
   desc "X11 implementation of the Remote Desktop Protocol (RDP)"
   homepage "https://www.freerdp.com/"
-  url "https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.31.1.tar.gz"
-  sha256 "254de9fe176758e9787347469fb310523782f03c61130508b51b266e374eb6c1"
+  url "https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.35.0.tar.gz"
+  sha256 "9434c15d96864f2e5693750bf87093c1fba29f89476d4bb61a5702d5955938f8"
   license "Apache-2.0"
   head "https://github.com/FreeRDP/FreeRDP.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "82be9db1eb6e4dc3f7d7c5e7dd36ab62884f3539de5fbb77c71210be47d03086"
-    sha256 arm64_sequoia: "941126064f3c53142e6b75dd3d2aec022cf8d893eb3361dade1e0cfb3ca05021"
-    sha256 arm64_sonoma:  "e31b3b6eaae2eebedc07d2699869f7b04250ac354662ecdaf11dcd4871ac055f"
-    sha256 arm64_linux:   "7a1ee1f28ace353aa145fb77e735bc614e8ac9cf92a6c79853b74075d415939c"
-    sha256 x86_64_linux:  "279fa76e241811fc431ae4a6957623e032e4e24c19469b0912b82be72c3fdaa5"
+    manifest_sha256 "4fbed7bbadc21828ce64d743f290227477322d20bdc7769687fd2b91aef4880a"
+    sha256 arm64_golden_gate: "df507d57fb2de9f2a5ac8ee36a75fbfd6203152c7516e691e691148106abe68f"
+    sha256 arm64_tahoe:       "1e94d1a024c944ecd114fd6c16a3739ac45b0639f0ad9ce2878820e6953b1cb3"
+    sha256 arm64_sequoia:     "45a4c589fe285229c65b8d042a818e1b0ee1a69565c3dbcd948c4df16077612f"
+    sha256 arm64_linux:       "36f756143cc18a17e6265e0f3d85ea22ad272e6be4df28e2d35134b496763850"
+    sha256 x86_64_linux:      "d3d23599625e9726038ecfb13a1702303832d526c45eed5d57d44e1d48b9b991"
   end
 
   depends_on "cmake" => :build
@@ -31,7 +32,7 @@ class Freerdp < Formula
   depends_on "libxrandr"
   depends_on "libxrender"
   depends_on "libxv"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "sdl3"
   depends_on "sdl3_ttf"
   depends_on "uriparser"
@@ -41,13 +42,16 @@ class Freerdp < Formula
   on_linux do
     depends_on "alsa-lib"
     depends_on "glib"
-    depends_on "icu4c@78"
+    depends_on "icu4c@79"
     depends_on "krb5"
     depends_on "libfuse"
+    depends_on "pulseaudio"
     depends_on "systemd"
     depends_on "wayland"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

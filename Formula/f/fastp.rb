@@ -1,23 +1,25 @@
 class Fastp < Formula
   desc "Ultra-fast all-in-one FASTQ preprocessor"
   homepage "https://github.com/OpenGene/fastp"
-  url "https://github.com/OpenGene/fastp/archive/refs/tags/v1.3.6.tar.gz"
-  sha256 "4a282e9bbcbce849cd4ed3527e59469ad2cf7cf8d3cbe99debabaca985030946"
+  url "https://github.com/OpenGene/fastp/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "28c0537e9d1f32f5a5c404562e6a282bf373b034a4c3a3610d9aa31d6429b550"
   license "MIT"
   head "https://github.com/OpenGene/fastp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "1685662000bd184abe5e274ec8aa355a03890ede9f9a0b8a280390c9fbe9c009"
-    sha256 cellar: :any, arm64_sequoia: "797768d8868a4043d250ce81f681ceac27e749cce81441b65f927db34d845ddd"
-    sha256 cellar: :any, arm64_sonoma:  "9a8b67b288f51a3d922983a02c3edea3dd96445fd1e691995db59de5319310a8"
-    sha256 cellar: :any, sonoma:        "e9ddab50814c79ef775bb2b434fe041e6f1f919d1cd14384a680a7d7ff349636"
-    sha256 cellar: :any, arm64_linux:   "982fa1d19a7b307e34c37b2dde1c475d3d4096f15fcdcc991f1e127ee2b0eaf0"
-    sha256 cellar: :any, x86_64_linux:  "85d747cea64b1a7d52a9a5d1a3b54389928f2122fcb011276ec82d578236d079"
+    manifest_sha256 "f08bb3ee35d8c46ed26f6aeee37901fd1f40910fbcd64c3095868e3cc2fa57d0"
+    sha256 cellar: :any, arm64_golden_gate: "7b18c03f4b78f860f7a59a04898a97faf07a32c9380c286dcdac0648768c0ec5"
+    sha256 cellar: :any, arm64_tahoe:       "995312e7f01fa658e4d2c4d29c0350819fc48d2bcd00a37a51c82c867fab4f55"
+    sha256 cellar: :any, arm64_sequoia:     "fe550341fb5db9415ef784843397dbe04f26459ba5d14c2707f5bcb3bc30581b"
+    sha256 cellar: :any, arm64_linux:       "c68f24192b8fe96ad6a239682aa88c518794dff09539e22e740d1edca7c0b937"
+    sha256 cellar: :any, x86_64_linux:      "2c5c87a9f9aa944f14f022ee4eabe31f0ce0bb030448887a6d09cfbb46fe675b"
   end
 
   depends_on "highway"
   depends_on "isa-l"
   depends_on "libdeflate"
+
+  deny_network_access!
 
   def install
     mkdir prefix/"bin"

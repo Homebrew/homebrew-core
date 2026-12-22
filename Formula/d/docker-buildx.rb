@@ -1,20 +1,27 @@
 class DockerBuildx < Formula
   desc "Docker CLI plugin for extended build capabilities with BuildKit"
   homepage "https://docs.docker.com/buildx/working-with-buildx/"
-  url "https://github.com/docker/buildx/archive/refs/tags/v0.37.0.tar.gz"
-  sha256 "c6e3efdfb9778d9ef69e005ea43abc3041511f088760c927637e3cf6be7cb410"
+  url "https://github.com/docker/buildx/archive/refs/tags/v0.39.1.tar.gz"
+  sha256 "ccb549da4ec19317a04e68c9a3603553503743b8deee0e0613e0cb06c87ed6bc"
   license "Apache-2.0"
   head "https://github.com/docker/buildx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d2332be4cecb7fafdd24e914e3eba2f5175016acc355d3db6c45e963b2861131"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d2332be4cecb7fafdd24e914e3eba2f5175016acc355d3db6c45e963b2861131"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d2332be4cecb7fafdd24e914e3eba2f5175016acc355d3db6c45e963b2861131"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e8f3f78369a237b44bb3752a282f7c06e0690abf0ef2736e5fb25291dc71d555"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f091de8cf036f82d9235438be7c046bf67cdc7a70a81fd6ee3dd793a365ed284"
+    manifest_sha256 "d6cc52c9b27d5f78723fa777a012575fae261896144af014783fa56394e20f8b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bd90636bf0b17fd072f0aee114ebc8bde6e8ef76ea1b8b7bc6859117ed97a207"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bd90636bf0b17fd072f0aee114ebc8bde6e8ef76ea1b8b7bc6859117ed97a207"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bd90636bf0b17fd072f0aee114ebc8bde6e8ef76ea1b8b7bc6859117ed97a207"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dfee57450ba56e155212a38f94052c11f79908ee98d90b3bbf58978a946c9431"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3e14c71bc5a57448022287b238f908b3d7c494a047a342d9bb2b937fe2e12205"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"

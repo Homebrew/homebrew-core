@@ -11,10 +11,13 @@ class Detekt < Formula
   end
 
   bottle do
+    manifest_sha256 "e2cdb722a2af1691fd098ce168dbd800da752e906f154caba77f970b92f8da4d"
     sha256 cellar: :any_skip_relocation, all: "37152acb3b7195f62c6e972c3deb2d8423a59f907e1e3452a94628c6e4023ea0"
   end
 
   depends_on "openjdk@21"
+
+  deny_network_access!
 
   def install
     libexec.install "detekt-cli-#{version}-all.jar"

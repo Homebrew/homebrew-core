@@ -4,6 +4,7 @@ class MariadbAT106 < Formula
   url "https://archive.mariadb.org/mariadb-10.6.28/source/mariadb-10.6.28.tar.gz"
   sha256 "13d9330f3120c739757b215a3220a9c9e2ddf3c3c1b8beff5cd43942868f3d72"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url "https://downloads.mariadb.org/rest-api/mariadb/all-releases/?olderReleases=false"
@@ -18,12 +19,13 @@ class MariadbAT106 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "471e4a478644b18ed523abe8aece3cd5772eb8ca773dcffe0a05bebe12c73c0a"
-    sha256 arm64_sequoia: "0109bf421a2cf5bc6fc1ca1a08ee4c8aeb374ee11daf9f20abef6a0b36f502a6"
-    sha256 arm64_sonoma:  "a03c29b40f789e271cfac556bba422a52cc774d103b310b95029c3fd571916b6"
-    sha256 sonoma:        "262ab92bdd8193966c01221f5bf0304dca0701e16ccabf20b0b7893b52382a16"
-    sha256 arm64_linux:   "ea9aedf3657d21bd344709c3d2a62a952bede94311f23b979f44ae79fec01dbf"
-    sha256 x86_64_linux:  "d33179d1b909fb23f311f1f7691a74f7878fe5a83a32995efee66d8a9e0e03e6"
+    rebuild 1
+    manifest_sha256 "1f1e2f660d06e4de4db07e9bb0c2bc5ffdc695e47d1e1bc4fbe46ad56cd70843"
+    sha256 arm64_golden_gate: "07a3364401fc451a627db1d64a094e9aa10838e9265ad6b2428e8a6ae78874fc"
+    sha256 arm64_tahoe:       "c9a4be125d5d6af86a1589a39ef030a5a2f3674bd6e5154e35b22ec3859ae0f3"
+    sha256 arm64_sequoia:     "bdfd99a99b97605f6c16f2a98e4923845f4d4aedd901a63426d248da5df2b9f3"
+    sha256 arm64_linux:       "8fe4cba22e0e1cda8f8801d866ece79efc33d0edb92730eb238ee058ca5016de"
+    sha256 x86_64_linux:      "394ba1fd46bac7a8abdaadd016221d46879d0c028aa87817cbf023f56e59aa18"
   end
 
   keg_only :versioned_formula
@@ -39,7 +41,7 @@ class MariadbAT106 < Formula
   depends_on "groonga"
   depends_on "lz4"
   depends_on "lzo"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "xz"
   depends_on "zstd"
@@ -56,6 +58,16 @@ class MariadbAT106 < Formula
     depends_on "linux-pam"
     depends_on "zlib-ng-compat"
   end
+
+  # Backport for OpenSSL 4
+  patch do
+    url "https://github.com/MariaDB/server/commit/fb641b0cd1810e7d148d6b4d70f915c06c2c0f9e.patch?full_index=1"
+    sha256 "bfc517ae33842539d9c8d02b6336476cb339b73b80c12dd2b5f873953228ef7e"
+    type :backport
+    resolves "https://github.com/MariaDB/server/pull/5652"
+  end
+
+  allow_network_access! :test
 
   def install
     ENV.runtime_cpu_detection

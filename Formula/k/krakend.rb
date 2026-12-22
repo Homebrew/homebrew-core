@@ -1,32 +1,40 @@
 class Krakend < Formula
   desc "Ultra-High performance API Gateway built in Go"
   homepage "https://www.krakend.io/"
-  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v2.13.10.tar.gz"
-  sha256 "d380fd4f88cbf0a67d4b71b0728bf34faa67d3386db070985bb7239825edcefe"
+  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.7.tar.gz"
+  sha256 "6050d17af00c2c11207eeb7ab8bc430e9c82366144d055ee590b69327b11b3a4"
   license "Apache-2.0"
   head "https://github.com/krakend/krakend-ce.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c46f75b051284155a78fb6d16c08b06eb68562c036b08b74407b38e85ffab6bd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dab5f0b020a9aec4a3e5840b46133838765c4e3461dda5f66424cc5c53b180bf"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "73785b0447acb059717cf3907f10eb30dbe4493163ea625e09021b2005136520"
-    sha256 cellar: :any_skip_relocation, sonoma:        "10f3fa4d8527cdefd7786fcbd49b749e98c940c369fb8b3f1787cb602df60f40"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9a244483d85a2019f38c6421594ab53a19cb16d980d5acb73ebf32afb47091de"
-    sha256 cellar: :any,                 x86_64_linux:  "db359f5f8fd01e82b9c3e74066553ec461d118ff55413cdb1fcdf921a3bf943d"
+    manifest_sha256 "1a70d41ad11a8ac575ae99cecc73dda47b82ed100c381f8c71d1a2cf7983ac13"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "45f088dbda77a4a22a261f9a16456c513f81bd8c8383dd08b8cb8f5129677252"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e0343940168bab3f577184f986c32ae8dabb4c199eb4e0ba5cd9b350d629cd5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "46c912577551e0da96de9d6de4113df839d0038ecb89b72599bcf5d238684a5f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "32d6c30b055143c3f26496c39a5bb7942747487099a35d20be2a8148704e95b1"
+    sha256 cellar: :any,                 x86_64_linux:      "89e39f1aa76f7c24617663eea08791227becc6460c41e65d5c85ae04b3f874e0"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -X github.com/krakendio/krakend-ce/v2/pkg.Version=#{version}
-      -X github.com/luraproject/lura/v2/core.KrakendVersion=#{version}
+      -X github.com/krakend/krakend-ce/v3/pkg.Version=#{version}
+      -X github.com/luraproject/lura/v3/core.KrakendVersion=#{version}
     ]
 
     system "go", "build", *std_go_args(ldflags:), "./cmd/krakend-ce"
   end
 
   test do
+    assert_match "KrakenD Version: #{version}", shell_output("#{bin}/krakend version 2>&1")
+
     (testpath/"krakend_unsupported_version.json").write <<~JSON
       {
         "version": 2,
@@ -45,7 +53,7 @@ class Krakend < Formula
 
     (testpath/"krakend_bad_file.json").write <<~JSON
       {
-        "version": 3,
+        "version": 4,
         "bad": file
       }
     JSON
@@ -54,7 +62,7 @@ class Krakend < Formula
 
     (testpath/"krakend.json").write <<~JSON
       {
-        "version": 3,
+        "version": 4,
         "extra_config": {
           "telemetry/logging": {
             "level": "WARNING",

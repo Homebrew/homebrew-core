@@ -1,20 +1,21 @@
 class TechnitiumDns < Formula
   desc "Self host a DNS server for privacy & security"
   homepage "https://technitium.com/dns/"
-  url "https://github.com/TechnitiumSoftware/DnsServer/archive/refs/tags/v15.4.0.tar.gz"
-  sha256 "07930c2f1d6ac40d18bd73ac897cc49c8bc1effdfe0819e56910e06a53dd41b1"
+  url "https://github.com/TechnitiumSoftware/DnsServer/archive/refs/tags/v15.6.2.tar.gz"
+  sha256 "7fe162a7c1db828ca3ce0d754e9739118e5d666ddac526d2302509b47c3d513b"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1f9589bb845e20fe1656aa2f5497cfc6c38c7e8afac99e43e35e97a2e1e094d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7ac6b266bc1b4049133a31fe2dc740c6c4fb78790c4c0c9c86177251b56fc342"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "0e6be35d3f857eefd16c05243ae0477cc563c1c7c4032807734f2bddc5259217"
-    sha256 cellar: :any_skip_relocation, sonoma:        "dd1e87cc0bcf3e8d38de1973058325cb731ced1fad42abe97551a6c536f50191"
-    sha256 cellar: :any,                 arm64_linux:   "2d4c052c18c61fd0e4084d0c737a47639ae0f443d72a3ffe71a919eb8f38ab8c"
-    sha256 cellar: :any,                 x86_64_linux:  "9d865328dc5a00d9194c26dabbdb5c0fe610bb40e5c738688a5c09ee267c81f0"
+    manifest_sha256 "5f8f1ce1e1a66c761abc085faf188497c5b1844f5d4c4021def3ef9cc1a8b880"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4be24dbac555c64e093b5b11290345bd7bcfea328f15e71235156df8a0a79ea1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "795ae9a3c226db9e86a9c07735ae2194564029ce45a51cd30f0fedae4b5594e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "022cc5ed39c4baf2f9eb3fa3956f18150eb8ce11e7d9e31580bf5ceed0a20f9a"
+    sha256 cellar: :any,                 arm64_linux:       "25cf616eb714a8a0d12ce5bca3e6cabb77521008758293b9ec39b4b8b846d735"
+    sha256 cellar: :any,                 x86_64_linux:      "a9d1349246f0413886f1f78e53817d567c6fe8f97648f0ccfc2fac556052006e"
   end
 
-  depends_on "dotnet"
+  depends_on "dotnet@10"
   depends_on "libmsquic"
   depends_on "technitium-library"
 
@@ -22,10 +23,20 @@ class TechnitiumDns < Formula
     depends_on "bind" => :test # for `dig`
   end
 
+  allow_network_access! :test
+
+  def dotnet = dep("dotnet").to_formula
+
+  def fetch
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+    system "dotnet", "restore", "DnsServerApp/DnsServerApp.csproj", "--use-current-runtime",
+           "-p:TargetFrameworks=net#{dotnet.version.major_minor}"
+  end
+
   def install
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
+    ENV["XDG_RUNTIME_DIR"] = buildpath
 
-    dotnet = Formula["dotnet"]
     args = %W[
       --configuration Release
       --framework net#{dotnet.version.major_minor}
@@ -40,12 +51,12 @@ class TechnitiumDns < Formula
               audit_result: false
     system "dotnet", "publish", "DnsServerApp/DnsServerApp.csproj", *args
 
-    (bin/"technitium-dns").write <<~SHELL
+    (bin/"technitium-dns").write <<~BASH
       #!/bin/bash
       export DYLD_FALLBACK_LIBRARY_PATH=#{formula_opt_lib("libmsquic")}
       export DOTNET_ROOT=#{dotnet.opt_libexec}
       exec #{dotnet.opt_libexec}/dotnet #{libexec}/DnsServerApp.dll #{etc}/technitium-dns "$@"
-    SHELL
+    BASH
   end
 
   service do
@@ -58,7 +69,10 @@ class TechnitiumDns < Formula
   end
 
   test do
-    dotnet = Formula["dotnet"]
+    # The sandbox denies FSEvents, so .NET's config file watcher would hang
+    ENV["DOTNET_USE_POLLING_FILE_WATCHER"] = "1" if OS.mac?
+    ENV["XDG_RUNTIME_DIR"] = testpath
+
     # Start the DNS server
     require "pty"
     dns_cmd = "#{dotnet.opt_libexec}/dotnet #{libexec}/DnsServerApp.dll #{testpath}"
@@ -66,7 +80,7 @@ class TechnitiumDns < Formula
       # Give the server time to start
       sleep 2
       # Use `dig` to resolve "localhost"
-      assert_match "Server was started successfully", r.gets
+      assert_match "was started successfully", r.gets
       output = shell_output("dig @127.0.0.1 localhost +tcp 2>&1")
       assert_match "ANSWER SECTION", output
       assert_match "localhost.", output

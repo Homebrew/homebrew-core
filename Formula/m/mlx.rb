@@ -3,13 +3,13 @@ class Mlx < Formula
 
   desc "Array framework for Apple silicon"
   homepage "https://ml-explore.github.io/mlx/build/html/index.html"
-  url "https://github.com/ml-explore/mlx/archive/refs/tags/v0.32.1.tar.gz"
-  sha256 "34fe1ec0e6baf886eee16c9a1d4c7bd26bbe74fe051225f0eb88a982fc9d2494"
+  url "https://github.com/ml-explore/mlx/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "b554c53c568487047f1bb69b00b06921d11678aec0a8b8069981293760ad9498"
   license all_of: [
     "MIT", # main license
     "Apache-2.0", # metal-cpp resource
   ]
-  compatibility_version 5
+  compatibility_version 9
   head "https://github.com/ml-explore/mlx.git", branch: "main"
 
   livecheck do
@@ -18,9 +18,10 @@ class Mlx < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "5077bbcacc880777a11e7c1288e8ba4f1a392b559b57ed4effb5add2b67877f1"
-    sha256 cellar: :any, arm64_sequoia: "5eb3cc2571ebca454931f6048202a8cda40eec62f2a89e69b1c6cdb6956c9af8"
-    sha256 cellar: :any, arm64_sonoma:  "1de4af659278713837dea58652d15845b7da04750e54c73c70500ac6ad2ed592"
+    manifest_sha256 "b549ab85b0c77a8b0419faa262addbedb6279f6ef6d1566c6f330985b7a0560a"
+    sha256 cellar: :any, arm64_golden_gate: "378b70717678875ff7b99c2dbe2bea854883ce0a1c7e346ecf5e79c3e3cd38dd"
+    sha256 cellar: :any, arm64_tahoe:       "dfd308a9ea1c50bbd9050c70ffd031b6ec3e4c094bf32438633e0370cb843d5f"
+    sha256 cellar: :any, arm64_sequoia:     "3978255cd4ee17c9bcbf577809a14f03fa9866918f2031fe5adb32d2ca585969"
   end
 
   depends_on "cmake" => :build
@@ -32,15 +33,13 @@ class Mlx < Formula
   depends_on xcode: ["15.0", :build] # for metal
   depends_on arch: :arm64
   depends_on macos: :sonoma
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   # https://github.com/ml-explore/mlx/blob/v#{version}/CMakeLists.txt
   # Included in not_a_binary_url_prefix_allowlist.json
   resource "metal-cpp" do
-    on_arm do
-      url "https://developer.apple.com/metal/cpp/files/metal-cpp_26.zip"
-      sha256 "4df3c078b9aadcb516212e9cb03004cbc5ce9a3e9c068fa3144d021db585a3a4"
-    end
+    url "https://developer.apple.com/metal/cpp/files/metal-cpp_26.zip"
+    sha256 "4df3c078b9aadcb516212e9cb03004cbc5ce9a3e9c068fa3144d021db585a3a4"
   end
 
   # Update to GIT_TAG at https://github.com/ml-explore/mlx/blob/v#{version}/mlx/io/CMakeLists.txt
@@ -49,9 +48,12 @@ class Mlx < Formula
     sha256 "9e30bc1eb82cc2231150d39ce37dcdd6f844d6994fba18da83fc537a487ba86f"
   end
 
+  deny_network_access!
+
   def install
     ENV.append_to_cflags "-I#{formula_opt_include("nlohmann-json")}/nlohmann"
     (buildpath/"gguflib").install resource("gguflib")
+    (buildpath/"metal_cpp").install resource("metal-cpp")
 
     mlx_python_dir = prefix/Language::Python.site_packages(python3)/"mlx"
 
@@ -66,17 +68,12 @@ class Mlx < Formula
       -DCMAKE_INSTALL_RPATH=#{rpath}
       -DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS
       -DFETCHCONTENT_SOURCE_DIR_GGUFLIB=#{buildpath}/gguflib
+      -DFETCHCONTENT_SOURCE_DIR_METAL_CPP=#{buildpath}/metal_cpp
     ]
-    args << if Hardware::CPU.arm?
-      (buildpath/"metal_cpp").install resource("metal-cpp")
-      "-DFETCHCONTENT_SOURCE_DIR_METAL_CPP=#{buildpath}/metal_cpp"
-    else
-      "-DMLX_ENABLE_X64_MAC=ON"
-    end
 
     ENV["CMAKE_ARGS"] = (args + std_cmake_args).join(" ")
     ENV[build.head? ? "DEV_RELEASE" : "PYPI_RELEASE"] = "1"
-    ENV["MACOSX_DEPLOYMENT_TARGET"] = "#{MacOS.version.major}.#{MacOS.version.minor.to_i}"
+    ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version.to_s
 
     system python3, "-m", "pip", "install", *std_pip_args, "."
   end

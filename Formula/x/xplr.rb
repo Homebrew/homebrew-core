@@ -1,23 +1,29 @@
 class Xplr < Formula
   desc "Hackable, minimal, fast TUI file explorer"
   homepage "https://xplr.dev"
-  url "https://github.com/sayanarijit/xplr/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "6f63a3394ad330cc80648448924d8c6dd848514707228d869ff27e35562804ff"
+  url "https://github.com/sayanarijit/xplr/archive/refs/tags/v1.2.2.tar.gz"
+  sha256 "25029a01d5c849cede183ec7bccc6c8bdb4e68c8070d573b288169671dc3ee3e"
   license "MIT"
   head "https://github.com/sayanarijit/xplr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3d1e313aef234ea5747bb149eccb2aaff676f27ef4c945455c334185103240e7"
-    sha256 cellar: :any, arm64_sequoia: "d2bdeb506ec05cd636e6ab2c9f1f01cb0b1f7bc7cd101179c0ca159766a139c3"
-    sha256 cellar: :any, arm64_sonoma:  "f1999d17311b9254f14b7bfa6baa48fffda5dc5dfc09d36a6edfc1fb2f75e5ed"
-    sha256 cellar: :any, sonoma:        "7a2306b2f0ff06a99b014da3888dbea01dda241dc3b9d3bcc7473260b8d5476f"
-    sha256 cellar: :any, arm64_linux:   "107a95f684327d775436f363e5620fb47821a439d5c448132ce56f5443db4abc"
-    sha256 cellar: :any, x86_64_linux:  "1b91f970fd1acb2e70e4f2f9cf386a2b775a820a77fa7845815ab925a9460dc1"
+    manifest_sha256 "126b38212d2b133ed9c5a87b9dd42098317cc90173af991f85db3eec06bca414"
+    sha256 cellar: :any, arm64_golden_gate: "c49b4cf0cd872bdcf451a12eede23634f338f1f6ebd72f6f4ec933c548780e00"
+    sha256 cellar: :any, arm64_tahoe:       "92895a7d0f1891b03c1b346156b53ff6c2ca571dbfee47a607424290eabb0b59"
+    sha256 cellar: :any, arm64_sequoia:     "fc30d537eb34fad2c3716bd78109d1bbf7a8734e2eb59cd3492e3dbf8b34aa52"
+    sha256 cellar: :any, arm64_linux:       "a5e2ad47c5a58f7826ec2af8aea1a2cdbf7050b3b13332981d69ea7ba437ad1f"
+    sha256 cellar: :any, x86_64_linux:      "26b3866701e1006078cc8b512e7f1a21422ee9c19851337c8240ad9b6508c5a6"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "luajit"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", "--no-default-features", *std_cargo_args

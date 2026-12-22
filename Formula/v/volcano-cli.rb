@@ -1,20 +1,27 @@
 class VolcanoCli < Formula
   desc "CLI for Volcano, Cloud Native Batch System"
   homepage "https://volcano.sh"
-  url "https://github.com/volcano-sh/volcano/archive/refs/tags/v1.15.2.tar.gz"
-  sha256 "047a2b05dc4a263e06b6debc5eeffb78cc8c782d71c1d3a7b30a0714b9927acd"
+  url "https://github.com/volcano-sh/volcano/archive/refs/tags/v1.16.1.tar.gz"
+  sha256 "80326f033d3713904ac5076473106a51f46a510a0ab08739ca21127110717daa"
   license "Apache-2.0"
   head "https://github.com/volcano-sh/volcano.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c8ed7e197d008959cd3ebf0455eca8f35345e3c3e1bdf102746ad401094ffce0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5035763ecb4e7cfae00f665729f092cd7fec132d3fa465b64a180809b67efa86"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6fdd66c6126b09caf8ec8cf3ab608615a31ff4a53330dfae0e9627a00bf416cf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "93682ba0188d07e2b76e9f570d6abfd15394941efabd07c627ba28337161eefa"
-    sha256 cellar: :any,                 x86_64_linux:  "65fe3400d1c3d9fc84915cec5cbc6693bf5c33eb555377fef9ff4e429e504072"
+    manifest_sha256 "5a4eedeb439bda45cd9a1fd11b8eac06dbd8a7c36ebe80957ddd633e1b450819"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaa6e7a5e5ec8f73f755e9668d76d4e6b72ed7470d419288497651efa4478054"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e68c6ef993b9854fd7fe24a8b4e2d6da08d78576389c41c33e5c6b3d83e30a34"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7a020105d9b45bbb845978472c263f1bc8df341abf2d0f28069f85116640eb65"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b8b9a2a286af93563b71f90b786a3c804570c59ff63a36071e1917d96c928b35"
+    sha256 cellar: :any,                 x86_64_linux:      "ecf32821730d3008c06f0131d66ec6f0bdeab333b87ab5f7068aacbbb846e255"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

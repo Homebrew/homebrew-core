@@ -12,14 +12,16 @@ class Tractorgen < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "81c1cbe1001cfa689511d5c002fdf3a4f619fa0973a3c86b376e34ef5bedfe4c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e2bedfd7170837438de7a29894660b3ae2e9c885167792ef3521a19e419c9e91"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "139afef5c6ba8b491a2365fa5df36592c3e5ff42f68891af662713f086779237"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "8d231cca23211331c6edbdd485855ff0ca9cbf8f302cd3717b501b5057f710c8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2276a12b428001802e9b1c2fa9921260adf74219eb55e1595c249f3c2e1c288b"
-    sha256 cellar: :any_skip_relocation, ventura:       "ba42862bdd4dd45376fa17c8ba2121a30d4161f700780a53bfd9f6fc8077c40c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "69199dd0c7cdbb707559f20a2cd85e9532ccceac3640496bc7807e38cfc099f6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f332d2d3f6b3f7f4ce26f3bce0b598b44fec0e173fef2bec1bad5843b6b9744f"
+    manifest_sha256 "81c7dad0263e66a22dfdab8833de0d4fa9ff9627e2923e1364b0793718f689c6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c285d1fba09fc473bdd92d6d8c8dc47fc0cb51056ae714dcd2d604d6b73ee81d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "81c1cbe1001cfa689511d5c002fdf3a4f619fa0973a3c86b376e34ef5bedfe4c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2bedfd7170837438de7a29894660b3ae2e9c885167792ef3521a19e419c9e91"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "139afef5c6ba8b491a2365fa5df36592c3e5ff42f68891af662713f086779237"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "8d231cca23211331c6edbdd485855ff0ca9cbf8f302cd3717b501b5057f710c8"
+    sha256 cellar: :any_skip_relocation, sonoma:            "2276a12b428001802e9b1c2fa9921260adf74219eb55e1595c249f3c2e1c288b"
+    sha256 cellar: :any_skip_relocation, ventura:           "ba42862bdd4dd45376fa17c8ba2121a30d4161f700780a53bfd9f6fc8077c40c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "69199dd0c7cdbb707559f20a2cd85e9532ccceac3640496bc7807e38cfc099f6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f332d2d3f6b3f7f4ce26f3bce0b598b44fec0e173fef2bec1bad5843b6b9744f"
   end
 
   # Backport fix for error: call to undeclared function 'atoi'
@@ -28,6 +30,8 @@ class Tractorgen < Formula
     sha256 "1848b797ec759c1dfe97fe42cb20f5316b08b7b710fd1dba19b7443879af8dfb"
     type :backport
   end
+
+  deny_network_access!
 
   def install
     # Workaround for Xcode 14.3. Alternatively could autoreconf but that requires additional dependencies.

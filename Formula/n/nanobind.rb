@@ -1,18 +1,23 @@
 class Nanobind < Formula
   desc "Tiny and efficient C++/Python bindings"
   homepage "https://github.com/wjakob/nanobind"
-  url "https://github.com/wjakob/nanobind/archive/refs/tags/v3.0.1.tar.gz"
-  sha256 "34ded7cf2292f08a92c45490a095e76334a57751bbae03a8c83241803bf19623"
+  url "https://github.com/wjakob/nanobind/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "39659890a112e84e7263e4a263c71dd2621f866f7a4386ce95ef410e6c0e5c2f"
   license "BSD-3-Clause"
+  revision 1
+  compatibility_version 1
   head "https://github.com/wjakob/nanobind.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "6e66edba3ea32389ec657159fad239f90841ebd2a72b9edd5ad811b29d1c9082"
+    manifest_sha256 "785cdfa9a38bdfd5c6c28c14072b2e514394849183db6f4b4ec1ed786a21fa17"
+    sha256 cellar: :any_skip_relocation, all: "41268df3f484c7c677093cd884e87f126837552113b74ae14b209dd860c2bfce"
   end
 
   depends_on "cmake" => [:build, :test]
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "robin-map" => :no_linkage
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",
@@ -70,7 +75,7 @@ class Nanobind < Formula
     end
 
     ENV.delete("CMAKE_PREFIX_PATH")
-    prefix_path_dirs = deps.filter_map { |dep| dep.to_formula.opt_prefix if !dep.build? || dep.test? }
+    prefix_path_dirs = deps.filter_map { |dep| dep.opt_prefix if !dep.build? || dep.test? }
     cmake_find_args = %W[
       -DCMAKE_MAKE_PROGRAM=make
       -DCMAKE_C_COMPILER=#{ENV.cc}

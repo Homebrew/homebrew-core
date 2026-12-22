@@ -6,10 +6,27 @@ class Topgit < Formula
   license "GPL-2.0-only"
 
   bottle do
+    manifest_sha256 "820328df15201d3acecf5493f3a089d525252a0de7f746e863a0242e8b588c1c"
     sha256 cellar: :any_skip_relocation, all: "00f58e04cdec33f5f8b5a141443aeba8fd6ceb94bc43b834954dbd40eda37e73"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "prefix=#{prefix}"
+  end
+
+  test do
+    ENV["EDITOR"] = "true"
+    system "git", "init", "--initial-branch=main"
+    system "git", "config", "user.name", "BrewTestBot"
+    system "git", "config", "user.email", "brew@test.bot"
+    (testpath/"file").write "hello\n"
+    system "git", "add", "file"
+    system "git", "commit", "-m", "Initial commit"
+
+    system bin/"tg", "--no-pager", "create", "-m", "t/feature: add feature", "t/feature", "main"
+    assert_equal "main", (testpath/".topdeps").read.strip
+    assert_match "Subject: [PATCH] t/feature", (testpath/".topmsg").read
   end
 end

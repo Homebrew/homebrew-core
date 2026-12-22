@@ -1,20 +1,27 @@
 class Falcoctl < Formula
   desc "CLI tool for working with Falco and its ecosystem components"
   homepage "https://github.com/falcosecurity/falcoctl"
-  url "https://github.com/falcosecurity/falcoctl/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "aba711ad4b8e3095bba0f647811dcbbabe998218a38dd14cf132799e84537187"
+  url "https://github.com/falcosecurity/falcoctl/archive/refs/tags/v0.14.3.tar.gz"
+  sha256 "c9cf5bc0959e282a178ef2adbf96eb42532a6bf47569f74a923411df334606ca"
   license "Apache-2.0"
   head "https://github.com/falcosecurity/falcoctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6973e6e610d7f46a4ab85813a8617ef0029d490ecfd3abd81e24c218603030ba"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d2ae9ea05ac4174f6fc53ac683c5895d46e508cbd6f5f75b792e85497e7d82c1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3b0c99086452e19e39ce25043594e0c593921b7e5b2296fe7c77ffe130ea2be4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e8fb08dfa1ef441e327221098d361b57cb90b8e31c74b134554579f3d1e0be4e"
-    sha256 cellar: :any,                 x86_64_linux:  "7267e7e50d653703ba5fc2f96b96e46a301197ba4e67957be883c5bf87f4e2c0"
+    manifest_sha256 "f0d5dcd3d03a4f6279f415ccb85fb7e5e1b777d987925cf98afb02a983d5e06b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0744e56b024fb92e89925d4e10031dbbcd299cc28c253a6d67ca564daf76af69"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ffe85cfee40b9950209a31eea3b744d535553f51207df03186299816921aa21e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7387c8f93b980b48fc7b49792c0a8be9948ac963bc5069f314bd09ea26accb40"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ee336256998066832dfc6fa13e6cc95f1c8d5187b2233fea8c7caf7f005b6231"
+    sha256 cellar: :any,                 x86_64_linux:      "89aa850b1f37e1fa129faac65a7efff9f4758c1769f7861360b3b02938c21254"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     pkg = "github.com/falcosecurity/falcoctl/cmd/version"

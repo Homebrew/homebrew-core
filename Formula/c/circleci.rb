@@ -3,8 +3,8 @@ class Circleci < Formula
   homepage "https://cli.circleci.com"
   # Updates should be pushed no more frequently than once per week.
   url "https://github.com/CircleCI-Public/circleci-cli.git",
-      tag:      "v1.0.49592",
-      revision: "5f1ba58d804609ab81292ad3ee58edf25bac90fa"
+      tag:      "v1.23.0",
+      revision: "0acdbe2d3fdbb802d2f7099fd26daef64215857a"
   license "MIT"
   head "https://github.com/CircleCI-Public/circleci-cli.git", branch: "main"
 
@@ -14,14 +14,21 @@ class Circleci < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "930274197c51357a44f17f26b69670e77e0f378cc02cb62788235d714d802def"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c3ec85a084cca75b64f8ef9a2133dfcd5a5134c866440d872f2a376384f88db6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d44b513f8e044cbccb59eaf353aa5e1d94f10b5594ddaf748015a40aa205327c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "68c35163965366a4e0edec16f96e2a9309edbbe3686fe4a4babdafa79ba5087c"
-    sha256 cellar: :any,                 x86_64_linux:  "93b70de50c74e19e9d19d3329f32bc3b35ee2711283599509076fe1478be6ae8"
+    manifest_sha256 "c2c42bfdc51b6355465345a2cd1c75b3432d472006c5f43a17cfdce8208a284b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "794977e5f1bb3ca83219f0f399feeb1de8f7ce98b1871b1f1520a22e0b65af85"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ab7fdc4affeabcf71bdfdc0f9943629ce4863f2ab995119a5af813325020c21"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "91ded5e3bf7b587651902d9d435bc7ee0e9a9b14b04db48ba32bd5a4b7f77e3e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "942c6907be1f6ca1561ac57ed2f2e5bef7d0e74698ece1a9e963d18931cda043"
+    sha256 cellar: :any,                 x86_64_linux:      "b4236a980ff3820e4516a279e205446c3126d8c681645dd94ccec57e7900204f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version}"

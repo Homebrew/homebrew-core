@@ -4,12 +4,16 @@ class Doctest < Formula
   url "https://github.com/doctest/doctest/archive/refs/tags/v2.5.3.tar.gz"
   sha256 "174ebc4e769928959614789c5b4e9c3d0a0f81a62bb608756b127bfebfb21331"
   license "MIT"
+  compatibility_version 1
 
   bottle do
+    manifest_sha256 "d496be327df4a72a300c313310701caca119ae0cb6b2004a913fd571380cdd37"
     sha256 cellar: :any_skip_relocation, all: "30a480dee0a16e08b071549d936a0bb62b6e370dcd26c831d1a91071778afd0d"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DDOCTEST_WITH_TESTS=OFF", *std_cmake_args

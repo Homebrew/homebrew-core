@@ -4,7 +4,7 @@ class Coal < Formula
   url "https://github.com/coal-library/coal/releases/download/v3.0.4/coal-3.0.4.tar.gz"
   sha256 "0a9091aa281f51b9513f11aae39758a6188bca63010524f36b3bdc566381ca4a"
   license "BSD-2-Clause"
-  revision 1
+  revision 3
   compatibility_version 2
   head "https://github.com/coal-library/coal.git", branch: "devel"
 
@@ -14,12 +14,12 @@ class Coal < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "495cdffb94bd2ade436176c1bd351c3c4fc78db6ecab39870efa080322253f24"
-    sha256 cellar: :any, arm64_sequoia: "6b5394dc00cd7799e76ff788967d781bf5df4b9218e3fbb773e2be967eeadce8"
-    sha256 cellar: :any, arm64_sonoma:  "09cb242a343665a4dd26e03bad28d2f2aa5d030b1ec05c713feb52983a252e46"
-    sha256 cellar: :any, sonoma:        "1c2fbb8235fae840e539ed6e5e4f4e408f3429a280869b63a2fe0354323d1b8b"
-    sha256 cellar: :any, arm64_linux:   "02bb279ea8edf73cd667d3d4fecfe038ed5f9418da1d960230e0f9e54ac50f59"
-    sha256 cellar: :any, x86_64_linux:  "c7bb161695df442bfe9bbb3612c3753e9aaf086e160b4da4771d1474149c8a23"
+    manifest_sha256 "114655778dbc94d75d5de75876548deecb80a85d37ff4a20757df7bb70985096"
+    sha256 cellar: :any, arm64_golden_gate: "f1dade4205910ef0486c65613a4ac4a0a65e7559d02320c9b6ca9ab1545c77ee"
+    sha256 cellar: :any, arm64_tahoe:       "e896f2db34c07fd5e8068da02275b5061c2b032e3572dc4d7177f6621fbb9309"
+    sha256 cellar: :any, arm64_sequoia:     "d90ba638503e0e7bfc50030347a89bcd6b12902a6f0efe4383b6868f6c5794e2"
+    sha256 cellar: :any, arm64_linux:       "c836308dafbd3414427034cd132d65f3127688e85be95f176e39bb50e6238e71"
+    sha256 cellar: :any, x86_64_linux:      "aebe31571367eabb9855167eada5a173d875f39eb3e84b04871607d4cd852fb1"
   end
 
   depends_on "cmake" => :build
@@ -31,11 +31,16 @@ class Coal < Formula
   depends_on "eigen"
   depends_on "eigenpy"
   depends_on "octomap"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  deny_network_access!
 
   def install
     ENV.prepend_path "PYTHONPATH", formula_opt_prefix("eigenpy")/Language::Python.site_packages(python3)
     ENV.prepend_path "Eigen3_DIR", Formula["eigen"].opt_share/"eigen3/cmake"
+
+    # FIXME: octomap 2 only accepts 2.0.x version requests, so drop the 1.8 minimum until coal supports octomap 2
+    inreplace "CMakeLists.txt", "ADD_PROJECT_DEPENDENCY(octomap 1.8.0 ", "ADD_PROJECT_DEPENDENCY(octomap "
 
     # enable backward compatibility with hpp-fcl
     args = %W[

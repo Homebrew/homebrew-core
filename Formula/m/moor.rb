@@ -1,25 +1,29 @@
 class Moor < Formula
   desc "Nice to use pager for humans"
   homepage "https://github.com/walles/moor"
-  url "https://github.com/walles/moor/archive/refs/tags/v2.18.0.tar.gz"
-  sha256 "b6b0fddc4d3eb622af3181fa52343705387d017d59114d564cd540a11a0f3f0e"
+  url "https://github.com/walles/moor/archive/refs/tags/v2.20.0.tar.gz"
+  sha256 "7d15978d4502d3e86b7ccd0da05ee45c77af9d9f7352515341ceeb22d4177443"
   license "BSD-2-Clause"
   head "https://github.com/walles/moor.git", branch: "master"
 
-  no_autobump! because: :bumped_by_upstream
-
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c780ae7871183aec61d7c2ea9b20c21f792dd6fc2847b412785060cf0be151b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c780ae7871183aec61d7c2ea9b20c21f792dd6fc2847b412785060cf0be151b1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c780ae7871183aec61d7c2ea9b20c21f792dd6fc2847b412785060cf0be151b1"
-    sha256 cellar: :any_skip_relocation, sonoma:        "bc8330118c635a89d3a08b02c4b55900d5ef676fae3958391e063a23a402a6c3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5117cf428e13492a9bd478344e8bf69b81b76097c0feacb724e7bf67ae2947e5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3bc241d9c109d83f1d386ab8584d40765b5c8a7c7afe3c5c0d58c284765c0401"
+    manifest_sha256 "d8814742e5388111604b97c9973f27fcd5d7e5272e645dd1dc985c8ad7f55211"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d41c5b5f4c20d1bfb5d8bc5bca5fbf08bf50695caf9539641e9df6f3d89dc213"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d41c5b5f4c20d1bfb5d8bc5bca5fbf08bf50695caf9539641e9df6f3d89dc213"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d41c5b5f4c20d1bfb5d8bc5bca5fbf08bf50695caf9539641e9df6f3d89dc213"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b293d6e67f2d5b6b55b26da9a3568c4abfe062f9bc9bbc7ca8ef44f74ff15a87"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "40fa4c3ea79a4472be257ce4779ddeeefa9bab8b914ced3bae47f31fc5de3e00"
   end
 
   depends_on "go" => :build
 
   conflicts_with "moarvm", "rakudo-star", because: "both install `moar` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.versionString=v#{version}"

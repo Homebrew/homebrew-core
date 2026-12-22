@@ -1,21 +1,27 @@
 class ApiLinter < Formula
   desc "Linter for APIs defined in protocol buffers"
   homepage "https://linter.aip.dev/"
-  url "https://github.com/googleapis/api-linter/archive/refs/tags/v2.3.1.tar.gz"
-  sha256 "cf07583fea93604b91a9f08a32bb6ee471d2db5177e20d1bf2ca99e8ad8dde1d"
+  url "https://github.com/googleapis/api-linter/archive/refs/tags/v2.4.1.tar.gz"
+  sha256 "253dc16eac247991b2c27d37e044bba2f1c4040da4a20fc3e82af4e800149b91"
   license "Apache-2.0"
   head "https://github.com/googleapis/api-linter.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "328756fe4d2ff20c13a96dad25f9356dbe61aacc55fbeec48f093019d1937c07"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "328756fe4d2ff20c13a96dad25f9356dbe61aacc55fbeec48f093019d1937c07"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "328756fe4d2ff20c13a96dad25f9356dbe61aacc55fbeec48f093019d1937c07"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c42e49f0368dbaa76b0e702555d7e1d78047ceda97e79f4783d218e9a7c37b18"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a339d47c51dd685c3775ffdb657b58a7b801ba3dfd22f48a8f54f3e307193183"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "188b2c1c7081f2b5e6922719847612829f694fca8901c792a6b2edafe5e48689"
+    manifest_sha256 "41e03d613904e8a312c355f86c0a76911562eae7053f002b6bd79378c57c107c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3bf773f270fde947e63ece734b57f2c3c99242811fd0178d2a5a71a4dcc6eeee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3bf773f270fde947e63ece734b57f2c3c99242811fd0178d2a5a71a4dcc6eeee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3bf773f270fde947e63ece734b57f2c3c99242811fd0178d2a5a71a4dcc6eeee"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d813043005ee132d46d0209099b88636d7910a639279a20153996f5f34f7d008"
+    sha256 cellar: :any,                 x86_64_linux:      "6293affdf27f684f2d3dded3bfb4fea7054ec73e802443e74b67309b001a0b62"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/api-linter"

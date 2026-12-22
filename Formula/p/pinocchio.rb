@@ -4,7 +4,7 @@ class Pinocchio < Formula
   url "https://github.com/stack-of-tasks/pinocchio/releases/download/v4.1.0/pinocchio-4.1.0.tar.gz"
   sha256 "b2ac9575bd4f38e0584e0d61586a95de1aeaa17c6877e31e99f1d4b913d602d8"
   license "BSD-2-Clause"
-  revision 1
+  revision 3
   head "https://github.com/stack-of-tasks/pinocchio.git", branch: "devel"
 
   livecheck do
@@ -13,17 +13,18 @@ class Pinocchio < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d7947a10fa1f2686a9863a2ecbc06842546821ea5d4d029dbd6caa4a02f6b9f3"
-    sha256 cellar: :any, arm64_sequoia: "334f6aef182583b90310e8811b2c0c6a34a9459684bf392ffc513016470950c2"
-    sha256 cellar: :any, arm64_sonoma:  "d2ab116299290cd6fb5812670425263e70074b6f8418c39c41131e87ccbf9991"
-    sha256 cellar: :any, sonoma:        "462915c60ccb1f2e1c74aee084964665daef0359c1ea2b0bdb99cb9267697cd3"
-    sha256 cellar: :any, arm64_linux:   "4218b2339ec4a2504caa409c6dc0bc81f78474452a4aed11ccb7b00fdaab00de"
-    sha256 cellar: :any, x86_64_linux:  "ec8d25fd09bbbe01f8f19084648ff3ac89f42cdacc782c490d4770003d77f0fa"
+    manifest_sha256 "c2e4b20204f09f55f3e08fea786e04d47600bc3e2addf6e686cf0a6246deae6b"
+    sha256 cellar: :any, arm64_golden_gate: "6c68bc17289d1d659da6d37ece49b3f43c65db9d545836b623a6f9dbd7badfbb"
+    sha256 cellar: :any, arm64_tahoe:       "0d3c472b96d608d83933d21220b01988fdfd52fe63210f024db73eadd1c4583a"
+    sha256 cellar: :any, arm64_sequoia:     "fec6a5bea47e501623550afb723672f8836c30f351ac58e0b3665bd10d46a342"
+    sha256 cellar: :any, arm64_linux:       "cbcba26b9fb1372e35d8455ea8c2a4ee496066cfd3eae3e43db6bb2059ac9000"
+    sha256 cellar: :any, x86_64_linux:      "7b7fa42170cc63d1201971e5a5e611f6088d669cd3d4708421e2582bef14adab"
   end
 
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "pkgconf" => :build
+  depends_on "pybind11" => :build
 
   depends_on "boost"
   depends_on "boost-python3"
@@ -31,7 +32,7 @@ class Pinocchio < Formula
   depends_on "console_bridge"
   depends_on "eigen"
   depends_on "eigenpy"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "urdfdom"
 
   on_macos do
@@ -41,6 +42,8 @@ class Pinocchio < Formula
   # Allow building with Boost 1.92.0. Can be dropped once upstream replaces Boost.Python with nanobind
   # Ref: https://github.com/stack-of-tasks/pinocchio/pull/2873
   patch :DATA
+
+  deny_network_access!
 
   def install
     if build.head?

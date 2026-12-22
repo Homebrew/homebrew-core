@@ -4,16 +4,19 @@ class Srecord < Formula
   url "https://downloads.sourceforge.net/project/srecord/srecord/1.65/srecord-1.65.0-Source.tar.gz"
   sha256 "81c3d07cf15ce50441f43a82cefd0ac32767c535b5291bcc41bd2311d1337644"
   license all_of: ["GPL-3.0-or-later", "LGPL-3.0-or-later"]
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "054d26597b7a4c444cf94c279055aeac127939f40ca58928ccc5a0295c6312d5"
-    sha256 cellar: :any,                 arm64_sequoia: "fe9526b920ca097bcc3662d2647c08cfc54a4625a87b2f3a453a4e5f8ad7d23e"
-    sha256 cellar: :any,                 arm64_sonoma:  "c84c3f38127465b4d953e34c18f4b3a5b5a54d0f7432473da85a3ca12656530b"
-    sha256 cellar: :any,                 arm64_ventura: "8f5734f732be90260ca85621e38461ceb88968f318e5c2fc82c7234c2ea2bc99"
-    sha256 cellar: :any,                 sonoma:        "9ccbe261cc839da5b1a89ab3b3bf6db279882ef890c1ad21d2b07b7e2fefafd1"
-    sha256 cellar: :any,                 ventura:       "a2bb8ac18cfe099403652f3615826e1166f4f162039f566badd4ff4f93668495"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d56e983fa5e6f74619ff7bd022480f75a8d01d01b560590a01a254fa62b1621f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "930fcefc508d48b013cb7ca445f470176eb0c88f8786a961a4218ca325c1e9ed"
+    manifest_sha256 "72ce7bcc8b9a7214216c73079a9ae00158704f6e874c31ae1829565e3ff1ce70"
+    sha256 cellar: :any,                 arm64_golden_gate: "e780bada8c7c0817f9750775c7c2c0ec4619e82ed57378de44f0fb510266406a"
+    sha256 cellar: :any,                 arm64_tahoe:       "054d26597b7a4c444cf94c279055aeac127939f40ca58928ccc5a0295c6312d5"
+    sha256 cellar: :any,                 arm64_sequoia:     "fe9526b920ca097bcc3662d2647c08cfc54a4625a87b2f3a453a4e5f8ad7d23e"
+    sha256 cellar: :any,                 arm64_sonoma:      "c84c3f38127465b4d953e34c18f4b3a5b5a54d0f7432473da85a3ca12656530b"
+    sha256 cellar: :any,                 arm64_ventura:     "8f5734f732be90260ca85621e38461ceb88968f318e5c2fc82c7234c2ea2bc99"
+    sha256 cellar: :any,                 sonoma:            "9ccbe261cc839da5b1a89ab3b3bf6db279882ef890c1ad21d2b07b7e2fefafd1"
+    sha256 cellar: :any,                 ventura:           "a2bb8ac18cfe099403652f3615826e1166f4f162039f566badd4ff4f93668495"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d56e983fa5e6f74619ff7bd022480f75a8d01d01b560590a01a254fa62b1621f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "930fcefc508d48b013cb7ca445f470176eb0c88f8786a961a4218ca325c1e9ed"
   end
 
   depends_on "cmake" => :build
@@ -41,6 +44,8 @@ class Srecord < Formula
     type :unofficial
     resolves "https://github.com/sierrafoxtrot/srecord/issues/29"
   end
+
+  deny_network_access!
 
   def install
     # Issue ref: https://github.com/sierrafoxtrot/srecord/issues/65

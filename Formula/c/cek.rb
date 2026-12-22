@@ -1,25 +1,33 @@
 class Cek < Formula
   desc "Explore the (overlay) filesystem and layers of OCI container images"
   homepage "https://github.com/bschaatsbergen/cek"
-  url "https://github.com/bschaatsbergen/cek/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "df9c569279cccd4edd8d99fe334568ce141331dc4ab1aa77bffa3ae0d849bf94"
+  url "https://github.com/bschaatsbergen/cek/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "df2e264e15b7e5d2d72146090300ad6833801213e552a55c9079449d8b8a71d8"
   license "MIT"
   head "https://github.com/bschaatsbergen/cek.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fbdff3f7de472e4566a8b4d5b52d8dad6dab459f38adba09fe29958650738fec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fbdff3f7de472e4566a8b4d5b52d8dad6dab459f38adba09fe29958650738fec"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fbdff3f7de472e4566a8b4d5b52d8dad6dab459f38adba09fe29958650738fec"
-    sha256 cellar: :any_skip_relocation, sonoma:        "0b70dbb71e41cfdc5c1850901a8fde575a3fc914f19936afca9399bab054474e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4d99a71a392f0d75ab253671d04b5bbb033466a205c403f84b44cdf122ae5967"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "cb5a90842490b3753de41eaccb5cb00989aaf88b4d7545abaf53960c47cc4d7c"
+    rebuild 1
+    manifest_sha256 "d23f735f372d1a86814f0bf531c8541866193a97968571062ce21b8010848f54"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4b10010fdce4faa68f989566361610541d90f81c5719029820344dc43d619280"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4b10010fdce4faa68f989566361610541d90f81c5719029820344dc43d619280"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4b10010fdce4faa68f989566361610541d90f81c5719029820344dc43d619280"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e3cf706c12e49fd12f6d7c3c6a710fcfe5e636db04e5abe8c249501d3d5ab772"
+    sha256 cellar: :any,                 x86_64_linux:      "0c22acf4525cb49c49ccfed04345aa89badb63ffb627ec7f7e3f0b4d3964ac19"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[-X github.com/bschaatsbergen/cek/version.Version=#{version}]
     system "go", "build", *std_go_args(ldflags:)
+    generate_completions_from_executable(bin/"cek", shell_parameter_format: :cobra)
   end
 
   test do

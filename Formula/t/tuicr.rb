@@ -1,22 +1,29 @@
 class Tuicr < Formula
   desc "Code review TUI with vim keybindings"
   homepage "https://tuicr.dev/"
-  url "https://github.com/agavra/tuicr/archive/refs/tags/v0.25.0.tar.gz"
-  sha256 "e7553c629d89c3fae2845a21bddf365cc542e0d2f2eed01e2fb5ad7017bd81fc"
+  url "https://github.com/agavra/tuicr/archive/refs/tags/v0.31.0.tar.gz"
+  sha256 "5f0e9873d950d749ef6e5ac01a64736f81642d1fbd36a2c4d40941885a5621e0"
   license "MIT"
   head "https://github.com/agavra/tuicr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "d6248867ad4e83f5adca328819cd88248107e874081e984e37972bab1a978d97"
-    sha256 cellar: :any, arm64_sequoia: "847dd95fea49500baf6924ed809592c87290c660fa28252416a34af76d893d84"
-    sha256 cellar: :any, arm64_sonoma:  "fbf743e8f5da7883bf75e5249a7cc5eae47e182c26221316fccd7238385856fd"
-    sha256 cellar: :any, arm64_linux:   "6afe55a819eab05e9d73594f7865c4a0394349c79f685e3d56ae0308e1c76e57"
-    sha256 cellar: :any, x86_64_linux:  "266c5563a85baa5677cde3597550691ddd14cd129ca4c23ef19243000830987e"
+    manifest_sha256 "98026a80f603f7111f124b316078eceee62fc4abde673efd66db09dcc85c1083"
+    sha256 cellar: :any, arm64_golden_gate: "e44d94b48bd4f333b42d64ca1991dd48a0a75a6ac0c0821d8a4d8ebfd4d62606"
+    sha256 cellar: :any, arm64_tahoe:       "0d1ba9ebed6e95e8fde089a5e3cbc3e1d64a79ef4a226c738952f68ea95b0b27"
+    sha256 cellar: :any, arm64_sequoia:     "c29cf319a4fe0f18e3a93e801e3e9ef17ecdc46552f347fc0a4ec398099845c8"
+    sha256 cellar: :any, arm64_linux:       "aa13965fcd9eed4a355cccdecd14a04dcacdae4f8dbf9127591332efe46939f5"
+    sha256 cellar: :any, x86_64_linux:      "5be4f74d18dcd82d495d612a4d2fbe7111f6fabfa1a6fedf10baeb6ffd984173"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

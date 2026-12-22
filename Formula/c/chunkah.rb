@@ -1,24 +1,31 @@
 class Chunkah < Formula
   desc "OCI building tool for content-based layers"
   homepage "https://github.com/coreos/chunkah"
-  url "https://github.com/coreos/chunkah/releases/download/v0.6.0/chunkah-0.6.0.tar.gz"
-  sha256 "de9c4905225cc30270c734c7aa6f27b870e188fb38013f35a144250008a1c90d"
+  url "https://github.com/coreos/chunkah/releases/download/v0.7.1/chunkah-0.7.1.tar.gz"
+  sha256 "12c0101532e4c65cd63244f28ed801296df9d0a7302e3646026387f684fb690b"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_linux:  "e376f86e27788248fdf2d2527b59cd84c7c4fc716e0696cadbdc7d186cfa70f6"
-    sha256 cellar: :any, x86_64_linux: "0d3206b3438d99534cec5dd854fafc982d1a3fff5ee41aef177eb9c4a0cadf37"
+    manifest_sha256 "553692d2f78bdb626ad72b417a4c42d5ce0afdb1e3d83c301055080a1b4ff8dc"
+    sha256 cellar: :any, arm64_linux:  "bb2e690abe032ce9f4304f09b1987f2d1d58599fed0989393be7e878b6e69cf3"
+    sha256 cellar: :any, x86_64_linux: "d41200d95a1884d4dc2a73db3bdaa4fd336fe48f63b76fab8301d5ad24445652"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on :linux
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "zlib-ng-compat"
 
-  resource "homebrew-test-rootfs" do
-    url "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.4-x86_64.tar.gz"
-    sha256 "85498865362aa7ebececa0d725a2f2e4db7ac4e4b2850b8df21645afa0d03ee3"
+  resource "homebrew-test-rootfs", :test do
+    url "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86_64/alpine-minirootfs-3.24.2-x86_64.tar.gz"
+    sha256 "c5ca053cfe1d85c5b96dff8b9bc57045f7f184a30ffb6b65776409ca90388677"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

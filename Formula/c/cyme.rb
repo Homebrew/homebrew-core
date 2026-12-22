@@ -1,24 +1,36 @@
 class Cyme < Formula
   desc "List system USB buses and devices"
   homepage "https://github.com/tuna-f1sh/cyme"
-  url "https://github.com/tuna-f1sh/cyme/archive/refs/tags/v3.0.1.tar.gz"
-  sha256 "1d0f712d39f5d747f900829b6b9cccbfa943637b4c14d60e8a6a505162174c82"
+  url "https://github.com/tuna-f1sh/cyme/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "7056d9f38fcbf506e9a0c3159e17c5b2ac27f134d17791d159e14903a1e12afd"
   license "GPL-3.0-or-later"
   head "https://github.com/tuna-f1sh/cyme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1cc05bde0b3821753aeea827c615de39751c352f95f1a8efbd6df99709936a76"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2da52e6135880f44c37c189ed96598c90d0bd85788068651091c9ba47694e181"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "bc345525751acb619d78cbe4506b1e5d9d83b8da3942fabfebc8bc0a123d3e56"
-    sha256 cellar: :any_skip_relocation, sonoma:        "7dfe0d7db63f71537976e9b2a06fbc9f740f84f2405880d9fd718b5501a4a494"
-    sha256 cellar: :any,                 arm64_linux:   "ca5e1a1f079ed227f7c376c65603d4df03326bff11b770ca33f0cd2d3ea17c47"
-    sha256 cellar: :any,                 x86_64_linux:  "9ff3f86ba6c3a73e4b51efd512a6a448b6564efe8fe3701b63af38950743fabd"
+    manifest_sha256 "df02df890995b0617497d70f573d71e8780ed0388316e98a814adb65ff13c761"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "272107146a8596827dce64c8f99cbd24af317a3d7b61e57741b3e55c24fec429"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "da8c143865d24bbc0be2496d16551f6557c809798ec1742d1825f28644d24cb8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97baadd96c4e7464c536b594c12ae7fc724a2d6c70374a906ae4c997eec92bb1"
+    sha256 cellar: :any,                 arm64_linux:       "8dfa6518fbd68736907009620fb5278284369015542ab7f310e338cd5a7435c2"
+    sha256 cellar: :any,                 x86_64_linux:      "8f24b6d7d10a6b56230a58501e8148cc4edaceb77451c7878f8aff25f252f672"
   end
 
   depends_on "rust" => :build
 
   on_linux do
     depends_on "umockdev" => :test
+
+    # Mock USB devices using example from umockdev
+    resource "homebrew-usbkbd.umockdev", :test do
+      url "https://raw.githubusercontent.com/martinpitt/umockdev/1b58d24fb78e8297f2b0e96abb99fcbee7f37784/devices/input/usbkbd.umockdev"
+      sha256 "cc7d5b277531630dbe7d93a74d24ff13f7740c5f96f6933b3ba8d1db54e25b7a"
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -34,14 +46,9 @@ class Cyme < Formula
     assert_includes output, "buses"
 
     if OS.linux?
-      # Mock USB devices using example from umockdev
-      resource "usbkbd.umockdev" do
-        url "https://raw.githubusercontent.com/martinpitt/umockdev/1b58d24fb78e8297f2b0e96abb99fcbee7f37784/devices/input/usbkbd.umockdev"
-        sha256 "cc7d5b277531630dbe7d93a74d24ff13f7740c5f96f6933b3ba8d1db54e25b7a"
-      end
-      resource("usbkbd.umockdev").stage(testpath)
+      resource("homebrew-usbkbd.umockdev").stage(testpath)
 
-      umockdev_run = "#{Formula["umockdev"].bin}/umockdev-run --device usbkbd.umockdev"
+      umockdev_run = "#{formula_opt_bin("umockdev")}/umockdev-run --device usbkbd.umockdev"
       assert_equal <<~EOS, shell_output("#{umockdev_run} -- #{bin}/cyme --no-padding --tree")
         ● 1-0 EHCI Host Controller Linux 3.10.0-2-generic ehci_hcd -
         └──⊛    1   2 0x8087 0x0020 Integrated Rate Matching Hub - usb

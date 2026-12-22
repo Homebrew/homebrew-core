@@ -1,8 +1,8 @@
 class Rabbitmq < Formula
   desc "Messaging and streaming broker"
   homepage "https://www.rabbitmq.com"
-  url "https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.3.5/rabbitmq-server-generic-unix-4.3.5.tar.xz"
-  sha256 "0b961bc6ae544c6a3411e7f1616bc2eb2dc5cc4f70a03b2131a19f9e833dbd5e"
+  url "https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.4.2/rabbitmq-server-generic-unix-4.4.2.tar.xz"
+  sha256 "0760d7f6e6701efce0cd2dd54a74eb17676b82934247b46cf674137c98d99280"
   license "MPL-2.0"
 
   livecheck do
@@ -12,12 +12,15 @@ class Rabbitmq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "c4d057c911448707785b27338f74864979992ea0d92e781ef34db23624dd96a7"
+    manifest_sha256 "c66be85f70f1bc415c0fb072d5f634a07b0313678f8aa49767a718eee4b0bd11"
+    sha256 cellar: :any_skip_relocation, all: "daccfdd443c3c065d19971f925ad6c69de733fdbdf5484d58d254af020712ab4"
   end
 
-  depends_on "erlang@28"
+  depends_on "erlang"
 
   uses_from_macos "python" => :build
+
+  allow_network_access! :test
 
   def install
     # Install the base files
@@ -27,11 +30,11 @@ class Rabbitmq < Formula
     (var/"lib/rabbitmq").mkpath
 
     # Correct SYS_PREFIX for things like rabbitmq-plugins
-    erlang = Formula["erlang@28"]
     inreplace sbin/"rabbitmq-defaults" do |s|
+      start_clean = dep("erlang").opt_lib/"erlang/bin/start_clean"
       s.gsub! "SYS_PREFIX=${RABBITMQ_HOME}", "SYS_PREFIX=#{HOMEBREW_PREFIX}"
-      s.gsub! "CLEAN_BOOT_FILE=start_clean", "CLEAN_BOOT_FILE=#{erlang.opt_lib/"erlang/bin/start_clean"}"
-      s.gsub! "SASL_BOOT_FILE=start_sasl", "SASL_BOOT_FILE=#{erlang.opt_lib/"erlang/bin/start_clean"}"
+      s.gsub! "CLEAN_BOOT_FILE=start_clean", "CLEAN_BOOT_FILE=#{start_clean}"
+      s.gsub! "SASL_BOOT_FILE=start_sasl", "SASL_BOOT_FILE=#{start_clean}"
     end
 
     # Set RABBITMQ_HOME in rabbitmq-env
@@ -41,7 +44,13 @@ class Rabbitmq < Formula
 
     # Create the rabbitmq-env.conf file
     rabbitmq_env_conf = etc/"rabbitmq/rabbitmq-env.conf"
-    rabbitmq_env_conf.write rabbitmq_env unless rabbitmq_env_conf.exist?
+    rabbitmq_env_conf.write <<~ENV unless rabbitmq_env_conf.exist?
+      CONFIG_FILE=#{etc}/rabbitmq/rabbitmq
+      NODE_IP_ADDRESS=127.0.0.1
+      NODENAME=rabbit@localhost
+      RABBITMQ_LOG_BASE=#{var}/log/rabbitmq
+      PLUGINS_DIR="#{opt_prefix}/plugins:#{HOMEBREW_PREFIX}/share/rabbitmq/plugins"
+    ENV
 
     # Enable plugins - management web UI; STOMP, MQTT, AMQP 1.0 protocols
     enabled_plugins_path = etc/"rabbitmq/enabled_plugins"
@@ -49,26 +58,12 @@ class Rabbitmq < Formula
       enabled_plugins_path.write "[rabbitmq_management,rabbitmq_stomp,rabbitmq_amqp1_0," \
                                  "rabbitmq_mqtt,rabbitmq_stream]."
     end
-
-    # Help find versioned Erlang executables
-    # TODO: Remove with unversioned erlang
-    sbin.env_script_all_files(libexec, PATH: "#{erlang.opt_bin}:${PATH}")
   end
 
   def caveats
     <<~EOS
       Management UI: http://localhost:15672
       Homebrew-specific docs: https://rabbitmq.com/install-homebrew.html
-    EOS
-  end
-
-  def rabbitmq_env
-    <<~EOS
-      CONFIG_FILE=#{etc}/rabbitmq/rabbitmq
-      NODE_IP_ADDRESS=127.0.0.1
-      NODENAME=rabbit@localhost
-      RABBITMQ_LOG_BASE=#{var}/log/rabbitmq
-      PLUGINS_DIR="#{opt_prefix}/plugins:#{HOMEBREW_PREFIX}/share/rabbitmq/plugins"
     EOS
   end
 
@@ -90,12 +85,10 @@ class Rabbitmq < Formula
       mqtt.listeners.tcp.default=#{mqtt_port}
     CONF
 
-    pid = spawn sbin/"rabbitmq-server"
-    system sbin/"rabbitmq-diagnostics", "wait", "--pid", pid
-    system sbin/"rabbitmqctl", "status"
-    system sbin/"rabbitmqctl", "stop"
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+    with_test_process(sbin/"rabbitmq-server") do |pid|
+      system sbin/"rabbitmq-diagnostics", "wait", "--pid", pid
+      system sbin/"rabbitmqctl", "status"
+      system sbin/"rabbitmqctl", "stop"
+    end
   end
 end

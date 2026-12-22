@@ -1,15 +1,28 @@
 class CyclonedxNpm < Formula
   desc "Creates CycloneDX Software Bill of Materials (SBOM) from npm projects"
   homepage "https://github.com/CycloneDX/cyclonedx-node-npm"
-  url "https://registry.npmjs.org/@cyclonedx/cyclonedx-npm/-/cyclonedx-npm-6.0.1.tgz"
-  sha256 "569c41869fbd969d6bd435fec2a0e035c7e442d4a8dad323e32b9baa80e1d9e7"
+  url "https://registry.npmjs.org/@cyclonedx/cyclonedx-npm/-/cyclonedx-npm-7.0.1.tgz"
+  sha256 "a2c52873f41c5edf1372db994d66de5641674156a0ad4c16e095641c408f6310"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "85639e6aab1a8a541a58b9bfdd9c9ef97e885e6e218e2f16a80f42971d43441d"
+    manifest_sha256 "b163a79c53b0202f50c9de08b4e01a5a9e0d7f8b553fba703e40b352d0be74ba"
+    sha256 cellar: :any_skip_relocation, all: "d5377c6571ed4e5a7f278eb2b9cdf944c300ca0aa525bf0695fe9e41aea2429b"
   end
 
   depends_on "node"
+
+  resource "homebrew-package.json", :test do
+    url "https://raw.githubusercontent.com/CycloneDX/cyclonedx-node-npm/43bf9e7e176c4eb3c2d648a5c462f0bf7f401c89/demo/package-integrity/project/package.json"
+    sha256 "2de23dea5663204981638ff9eb4815092fbc34ba93397469be957a306ce6fb24"
+  end
+
+  resource "homebrew-package-lock.json", :test do
+    url "https://raw.githubusercontent.com/CycloneDX/cyclonedx-node-npm/43bf9e7e176c4eb3c2d648a5c462f0bf7f401c89/demo/package-integrity/project/package-lock.json"
+    sha256 "f7570777484bc3f03041264dbe6e9c8ca46b02a55187cda849f3e338aa627d4a"
+  end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args
@@ -19,14 +32,6 @@ class CyclonedxNpm < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/cyclonedx-npm --version")
 
-    resource "homebrew-package.json" do
-      url "https://raw.githubusercontent.com/CycloneDX/cyclonedx-node-npm/43bf9e7e176c4eb3c2d648a5c462f0bf7f401c89/demo/package-integrity/project/package.json"
-      sha256 "2de23dea5663204981638ff9eb4815092fbc34ba93397469be957a306ce6fb24"
-    end
-    resource "homebrew-package-lock.json" do
-      url "https://raw.githubusercontent.com/CycloneDX/cyclonedx-node-npm/43bf9e7e176c4eb3c2d648a5c462f0bf7f401c89/demo/package-integrity/project/package-lock.json"
-      sha256 "f7570777484bc3f03041264dbe6e9c8ca46b02a55187cda849f3e338aa627d4a"
-    end
     testpath.install resource("homebrew-package.json"), resource("homebrew-package-lock.json")
 
     system bin/"cyclonedx-npm", "--package-lock-only", "-o", "sbom.json"

@@ -8,12 +8,15 @@ class Emojify < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "2eb98bea68e41624ccbf9c2f7c379055115ede1197a5b58234d18b737e32ae9d"
     sha256 cellar: :any_skip_relocation, all: "753bd40adda1ec6d8ee6f762d3cc4abc79d64150b19ae8e56024d97dfcb9b062"
   end
 
   on_macos do
     depends_on "bash"
   end
+
+  deny_network_access!
 
   def install
     bin.install "emojify"

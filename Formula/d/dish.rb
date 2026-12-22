@@ -8,17 +8,25 @@ class Dish < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "02c49400cdaa68fd9d904442a95e3e8cc14b12d1ff63c7e990be9d1b3f22a06a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "19198cee1c3db608abf9fd1ac9481db5a4468f620a4cf7e74bb5034dafd90cca"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "19198cee1c3db608abf9fd1ac9481db5a4468f620a4cf7e74bb5034dafd90cca"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "19198cee1c3db608abf9fd1ac9481db5a4468f620a4cf7e74bb5034dafd90cca"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9bb4679a8537a8fe7f7c305273573950a648e2378ada306bdc9d5e0b86297948"
-    sha256 cellar: :any_skip_relocation, ventura:       "9bb4679a8537a8fe7f7c305273573950a648e2378ada306bdc9d5e0b86297948"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5af1f11ccfbc8b4ec42a4537d8e40426b366bd04eaa40c470aaedd0910158466"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "edbcb986db8daaacaad96da7f82e9bdfd1efac3a7d50a4df42fbeaa9cc385042"
+    manifest_sha256 "12d334f0aa8edb52cb004601b7f0afd27d6d2e11dd13dcf846f85393642c41bf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "22f042b71a36a5a2c9bbc60bef7d05c212860a2384d4ef2ef9ba0df1299ae7ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02c49400cdaa68fd9d904442a95e3e8cc14b12d1ff63c7e990be9d1b3f22a06a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19198cee1c3db608abf9fd1ac9481db5a4468f620a4cf7e74bb5034dafd90cca"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "19198cee1c3db608abf9fd1ac9481db5a4468f620a4cf7e74bb5034dafd90cca"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "19198cee1c3db608abf9fd1ac9481db5a4468f620a4cf7e74bb5034dafd90cca"
+    sha256 cellar: :any_skip_relocation, sonoma:            "9bb4679a8537a8fe7f7c305273573950a648e2378ada306bdc9d5e0b86297948"
+    sha256 cellar: :any_skip_relocation, ventura:           "9bb4679a8537a8fe7f7c305273573950a648e2378ada306bdc9d5e0b86297948"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5af1f11ccfbc8b4ec42a4537d8e40426b366bd04eaa40c470aaedd0910158466"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "edbcb986db8daaacaad96da7f82e9bdfd1efac3a7d50a4df42fbeaa9cc385042"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./cmd/dish"

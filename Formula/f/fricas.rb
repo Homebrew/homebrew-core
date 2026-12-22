@@ -1,18 +1,18 @@
 class Fricas < Formula
   desc "Advanced computer algebra system"
   homepage "https://fricas.github.io"
-  url "https://github.com/fricas/fricas/archive/refs/tags/1.3.13.tar.gz"
-  sha256 "7ae03c0f566c4b2bbbd6da1b02965e2a5492b1b8e4f8f2f1d1329c72d44e42a2"
+  url "https://github.com/fricas/fricas/releases/download/1.4.0/fricas-1.4.0-full.tar.bz2"
+  sha256 "e113c721aaba673226d0806076a12ec82c07562c2954479443047d4264172514"
   license "BSD-3-Clause"
-  revision 7
-  head "https://github.com/fricas/fricas.git", branch: "master"
+  revision 2
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "4757c100ed2611239c2c89853953cfcf391fd8b0f48809191161188d36c1e29c"
-    sha256 cellar: :any, arm64_sequoia: "391057131522b1f068d42bd873a1f3c576e3eb0a60ab621cb50571ba42cd28ba"
-    sha256 cellar: :any, arm64_sonoma:  "5bdae2eec1d1453b6c76bada3e786ae317edc1b9ce15c62b46fc174650930be5"
-    sha256 cellar: :any, arm64_linux:   "0e874a862d5680153400acd1bf1588dfac8dc4a93e07e827c07fb5c1656d9126"
-    sha256 cellar: :any, x86_64_linux:  "32efb07bb5e6c56cffcb8b3fbcb7b42493e2c2784efb3110ac6ca897205bf9d6"
+    manifest_sha256 "b6a150bf011020cf9109ec78fb65d7b8818e74a30ab6bfbd6f02bd0c049362d1"
+    sha256 cellar: :any, arm64_golden_gate: "3190bd494c72564670997fb5e8dbcc3a45b52ed3703784281320e8d7ece637e6"
+    sha256 cellar: :any, arm64_tahoe:       "1ee180fd59d71d3e580ff9c68e0a05c43b7aaaf72b89fd66c52a53b3a18c2088"
+    sha256 cellar: :any, arm64_sequoia:     "e5c2e0224d9cbb1a7262ab3ccf67b4596e85b2bec6cf7bbe1a79e826a14fcf6c"
+    sha256 cellar: :any, arm64_linux:       "14b68ae072a6d578b24ea0b089a8767af725e43c9eeafaa42cf108d4f753c65a"
+    sha256 cellar: :any, x86_64_linux:      "712f6c222ba2096e94e153a3d99b7c5e4435180b0352e1084e6adb47bb39bf81"
   end
 
   depends_on "gmp"
@@ -26,11 +26,13 @@ class Fricas < Formula
   depends_on "sbcl"
   depends_on "zstd"
 
+  deny_network_access!
+
   def install
-    args = [
-      "--with-lisp=sbcl",
-      "--enable-lisp-core",
-      "--enable-gmp",
+    args = %w[
+      --with-lisp=sbcl
+      --enable-lisp-core
+      --enable-gmp
     ]
 
     mkdir "build" do

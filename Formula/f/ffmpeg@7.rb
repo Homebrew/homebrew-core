@@ -1,13 +1,13 @@
 class FfmpegAT7 < Formula
   desc "Play, record, convert, and stream audio and video"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-7.1.5.tar.xz"
-  sha256 "de668509caf9e35e3cd162473441fdb29538c6d96ed080292b3cf9e6fc5d558f"
+  url "https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz"
+  sha256 "d1406dea139dba8b99409d78222272fe25fe30cc5dad7e11c70874f45e4ed17f"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  revision 3
+  revision 1
 
   livecheck do
     url "https://ffmpeg.org/download.html"
@@ -15,12 +15,12 @@ class FfmpegAT7 < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "d749053ce58efb23f6aecf53cc923523561c3a32a1fb2e5ccd690b4b7fb8f240"
-    sha256 arm64_sequoia: "406fff85c8de693aebb92cbcce3830d538dc912e63a65dd39e9c023f49823dc1"
-    sha256 arm64_sonoma:  "173d2c9d8793a78a0e19a6135fd8e3ca2cc13f7c9d915506a7f30373df6d86ae"
-    sha256 sonoma:        "4c4b49b30121f9cfe00ea53f3a503da382095f540077b5cd4e8d43190789124e"
-    sha256 arm64_linux:   "630000657febcda4d66320f5d8fb03719ef6d4cda4bcd8c4ada7261d08028ab6"
-    sha256 x86_64_linux:  "ab03a467a44d08eb910c35e7f192f4402748017ef6bf47a94cb5ba29a53b6704"
+    manifest_sha256 "e5ab58b9870b627bd3d375d873703dd724b4a5ab187f84fe884a9e7675f04cad"
+    sha256 arm64_golden_gate: "e18e8b74ded1da78b9e49788961f4e0b0ab7904cf226d5729d9c314b820344f2"
+    sha256 arm64_tahoe:       "caa3b548cad1436c69938f2af810863c1f6c6685dbc6b0b803588fed75b060e8"
+    sha256 arm64_sequoia:     "cf57f1b1536cfad3caeb2d8eb55c9385083c328a76572d905dfab670605ec909"
+    sha256 arm64_linux:       "0bffd70c32726d7c65cbfdbd860d420be3659fc1283d6e084a215076b4f79006"
+    sha256 x86_64_linux:      "7a0f98b97b40d6945dbb36dd1f12a2609a885f61422e0ee793ef18163423c99e"
   end
 
   keg_only :versioned_formula
@@ -86,6 +86,8 @@ class FfmpegAT7 < Formula
   on_intel do
     depends_on "nasm" => :build
   end
+
+  deny_network_access!
 
   def install
     # The new linker leads to duplicate symbol issue https://github.com/homebrew-ffmpeg/homebrew-ffmpeg/issues/140

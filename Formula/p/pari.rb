@@ -1,8 +1,8 @@
 class Pari < Formula
   desc "Computer algebra system designed for fast computations in number theory"
   homepage "https://pari.math.u-bordeaux.fr/"
-  url "https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.17.4.tar.gz"
-  sha256 "02651d99c391007d384b3fadbc20abc6916b77036f9e496c99e9ce8688ca4b53"
+  url "https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.19.1.tar.gz"
+  sha256 "419553b11ff8c3ecb8e9031b7d91d7cee003a5d721e685fcb499565c96fe2943"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -12,18 +12,18 @@ class Pari < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "4a86a32a47d544444b4d6bd72bbc39e9231c748d0be5b85883f49fb6985bb65c"
-    sha256 arm64_sequoia: "a4d89db11849cd0dc9949330b4216955516ea3d3fe4b3688d78019923fa0e71b"
-    sha256 arm64_sonoma:  "e101dd4185f5d3b5951c2993ecc412f8004a525b97850851e61e885a66b2b8e9"
-    sha256 tahoe:         "393167d1ddd79f88f11ad0e60231d8755e724e713b72bffe09c1a21ad35647cf"
-    sha256 sequoia:       "caecf47acfe7ed16dd0317a45d39eaf86796498c13655959f5601bbd80e2ff1b"
-    sha256 sonoma:        "f5255fa7875d040651679e22907d00cd19e7967a82407f9f2f28aea77f308f92"
-    sha256 arm64_linux:   "403a9888502eabf27e2af4d60faefdb9aa645643074e4be48620004ce503c328"
-    sha256 x86_64_linux:  "3b0eac8b485db142627ed66b9b1517ddbda868651e11e2b3a1ed106f5e0bee1c"
+    manifest_sha256 "23accd7d5b0ba1d185f922cb29727205e4f25385e3618f8e18a2bca733cad514"
+    sha256 arm64_golden_gate: "a03865fe7af505f8c0160920f78f19aea5fde67dc582e748f3649668014b02c7"
+    sha256 arm64_tahoe:       "623ae5e33125fae3d5ee61504964333961bbf00add579dec9cff08d9a009750b"
+    sha256 arm64_sequoia:     "d9d1cd586b3499a1bc8750745487e90f3bbe1a4ce98d1fca0dc156e2c891c438"
+    sha256 arm64_linux:       "907cd39b53b8e598587893c20ed97da3cdea9f2026102e2223ea7c87bf3d4f99"
+    sha256 x86_64_linux:      "ed1a87e02b58bfd4329dc6c35238f5281ff460a3a4dda85049c1e3599ea14ee9"
   end
 
   depends_on "gmp"
   depends_on "readline"
+
+  deny_network_access!
 
   def install
     # Work around for optimization bug causing corrupted last_tmp_file

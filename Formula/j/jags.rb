@@ -1,8 +1,8 @@
 class Jags < Formula
   desc "Just Another Gibbs Sampler for Bayesian MCMC simulation"
   homepage "https://mcmc-jags.sourceforge.io"
-  url "https://downloads.sourceforge.net/project/mcmc-jags/JAGS/5.x/Source/JAGS-5.0.0.tar.gz"
-  sha256 "64fcd4883b8a8ee907722f49366cc9f277477a0647ada61356f17568f84ffff8"
+  url "https://downloads.sourceforge.net/project/mcmc-jags/JAGS/5.x/Source/JAGS-5.0.3.tar.gz"
+  sha256 "008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,17 +11,19 @@ class Jags < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "031acca06681a15654d1e92e4cbae86bda74afdf7bca008bbba477e9891b1e16"
-    sha256 cellar: :any, arm64_sequoia: "dada1c0551217fb5a2350025aebcb39a0f614f111bd8e790f52171f8e8b771c8"
-    sha256 cellar: :any, arm64_sonoma:  "e06b69576431f91a3c5019969775c85b1edc42ae8810bc60c9b3be1cc3166aea"
-    sha256 cellar: :any, sonoma:        "b2baa11013a652ea6589d7090f7bc1f0c3076b14aebc60f6c8dd0b75c243382b"
-    sha256 cellar: :any, arm64_linux:   "eda1429c3030a4b4b5c2d09abe0a0dabcfabec545d780e96efa9562054825094"
-    sha256 cellar: :any, x86_64_linux:  "6979dfcf2e6fe33b3728bb2ec145fff22a4a28431241c85a7fcbf638e2d79b33"
+    manifest_sha256 "10b6c5e61cf74bc55513291f810f661bc3d5892d111a8f95de0e0cfd002189e2"
+    sha256 cellar: :any, arm64_golden_gate: "9092c6714700f6238a7badd8749cf4761711a5eb3afb5fad60b3208215d4c539"
+    sha256 cellar: :any, arm64_tahoe:       "7bca1d966617b3cab8837b65668b20fda1d2f78eadaf6ec488ac40f8b9810db2"
+    sha256 cellar: :any, arm64_sequoia:     "7915d60842612b5ce718c1431f64fb881bcb289f4ef9336fdff8fa9e3e2f67ec"
+    sha256 cellar: :any, arm64_linux:       "4dea572fee8026df9f7b1849408f637054b94e1352b6fd71ef096009eefcbf8a"
+    sha256 cellar: :any, x86_64_linux:      "795742bf1ef162043f20fdd79531788acba0cbf0109fa339e5be4915e4303770"
   end
 
   depends_on "pkgconf" => :build
   depends_on "gcc"
   depends_on "openblas"
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args

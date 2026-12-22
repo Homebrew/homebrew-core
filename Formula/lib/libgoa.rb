@@ -4,6 +4,7 @@ class Libgoa < Formula
   url "https://download.gnome.org/sources/gnome-online-accounts/3.58/gnome-online-accounts-3.58.1.tar.xz"
   sha256 "9ec1900cc51409c2067c07c828c10be06fe3bf68d2999bb72d7d5ed325ed9bbc"
   license "LGPL-2.0-or-later"
+  compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/gnome-online-accounts.git", branch: "master"
 
   livecheck do
@@ -11,12 +12,14 @@ class Libgoa < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "17106a0d2deae6786612b0c40bcee1d22a156179417314cd8a4d249f1f02bbe3"
-    sha256 cellar: :any, arm64_sequoia: "a3c65593935f0041c93a4b0682e19f2fd0223bcb008f8396fa7911ba60727c8e"
-    sha256 cellar: :any, arm64_sonoma:  "15c94abbbf824c560d7fcf81358d591bea5316312e0ee7ce372d7f751293a6cb"
-    sha256 cellar: :any, sonoma:        "dbf3b5e0c2ad4ca481aaf8ca49a0a074fa5441ee670eb7a03c0d77ca26f8ab86"
-    sha256               arm64_linux:   "6d40f07d27e14741b7b5e60893278fc3b95f6df93726ecb8074bd351fd8ad05d"
-    sha256               x86_64_linux:  "60542266cbd51558098b9417a22d093a3909d143b64da8415f2c9e996e5c25c4"
+    manifest_sha256 "3444a53ea3619d72f54f5951d3318ce30eb710843601c096ce1d7a2b2e6bda27"
+    sha256 cellar: :any, arm64_golden_gate: "5210c49e98e9ea1e07c4eb5eda136b5769409cc460a64c6e1f330abd4e464fb6"
+    sha256 cellar: :any, arm64_tahoe:       "17106a0d2deae6786612b0c40bcee1d22a156179417314cd8a4d249f1f02bbe3"
+    sha256 cellar: :any, arm64_sequoia:     "a3c65593935f0041c93a4b0682e19f2fd0223bcb008f8396fa7911ba60727c8e"
+    sha256 cellar: :any, arm64_sonoma:      "15c94abbbf824c560d7fcf81358d591bea5316312e0ee7ce372d7f751293a6cb"
+    sha256 cellar: :any, sonoma:            "dbf3b5e0c2ad4ca481aaf8ca49a0a074fa5441ee670eb7a03c0d77ca26f8ab86"
+    sha256               arm64_linux:       "6d40f07d27e14741b7b5e60893278fc3b95f6df93726ecb8074bd351fd8ad05d"
+    sha256               x86_64_linux:      "60542266cbd51558098b9417a22d093a3909d143b64da8415f2c9e996e5c25c4"
   end
 
   depends_on "dbus" => [:build, :test]
@@ -36,6 +39,8 @@ class Libgoa < Formula
   on_linux do
     depends_on "gettext" => :build
   end
+
+  deny_network_access!
 
   def install
     ENV["DESTDIR"] = "/"
@@ -103,12 +108,10 @@ class Libgoa < Formula
 
     ENV["XDG_DATA_DIRS"] = testpath # avoid loading system dbus services
     ENV["DBUS_SESSION_BUS_ADDRESS"] = address = "unix:path=#{testpath}/bus"
-    pid = spawn(Formula["dbus"].bin/"dbus-daemon", "--session", "--nofork", "--address=#{address}")
-    sleep 2
-    system ENV.cc, "test.c", "-o", "test", *shell_output("pkgconf --cflags --libs goa-1.0").chomp.split
-    system "./test"
-  ensure
-    Process.kill "TERM", pid
-    Process.wait pid
+    with_test_process(formula_opt_bin("dbus")/"dbus-daemon", "--session", "--nofork", "--address=#{address}") do
+      sleep 2
+      system ENV.cc, "test.c", "-o", "test", *shell_output("pkgconf --cflags --libs goa-1.0").chomp.split
+      system "./test"
+    end
   end
 end

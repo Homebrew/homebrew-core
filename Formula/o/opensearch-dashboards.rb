@@ -3,8 +3,8 @@ class OpensearchDashboards < Formula
   homepage "https://docs.opensearch.org/latest/dashboards/"
   # Build fails if not a git repository
   url "https://github.com/opensearch-project/OpenSearch-Dashboards.git",
-      tag:      "3.8.0",
-      revision: "aa72a9818a045ad4e290a5eb9be59e025b90634d"
+      tag:      "3.10.0",
+      revision: "73911ce80af1364fa32301e220ec34910a58c0d3"
   license "Apache-2.0"
 
   livecheck do
@@ -13,13 +13,15 @@ class OpensearchDashboards < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "105a7e00de200c30b5aecc55187eb153babe4afdf029a6661d6b82303c09a23d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "105a7e00de200c30b5aecc55187eb153babe4afdf029a6661d6b82303c09a23d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "105a7e00de200c30b5aecc55187eb153babe4afdf029a6661d6b82303c09a23d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "ee21abd38e1505837c08e109de761fb1968186224269f8dcfb3ec5b4c5e62413"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4ee91ce73af6bfeaae384067bfa10cf00b1c55f6f0cb86374cfcb143313ab60b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5b923566fd977afe7d39955c8e84fe4140db2f95f54c90415d2d901a525be743"
+    manifest_sha256 "32c4252ed53033cb805162b0a83b49dc0b1cfda094f8e3ac010ee3dcf4d23711"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24db4de0aa17ebf6d1253738c26cc81ec5363bc4623474a5e68db178d622616c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24db4de0aa17ebf6d1253738c26cc81ec5363bc4623474a5e68db178d622616c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24db4de0aa17ebf6d1253738c26cc81ec5363bc4623474a5e68db178d622616c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "89766e51e270e5555127e5ad132a64bd4465427038d4f493bbff9b2d80c9f811"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a7231e35439c92aa3a2f5129487f091d14ed2925ef8bdd6567a2aee44b9a3492"
   end
+
+  deprecate! date: "2026-10-28", because: "needs deprecated `node@22`"
 
   depends_on "yarn" => :build
   depends_on "opensearch" => :test
@@ -28,16 +30,22 @@ class OpensearchDashboards < Formula
   # - Do not download node and discard all actions related to this node
   patch :DATA
 
-  def install
+  allow_network_access! :test
+
+  def fetch
     system "yarn", "osd", "bootstrap"
+  end
+
+  def install
     system "node", "scripts/build", "--release", "--skip-os-packages", "--skip-archives", "--skip-node-download"
 
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
     cd "build/opensearch-dashboards-#{version}-#{os}-#{arch}" do
+      node_bin = dep("node").opt_bin
       inreplace "bin/use_node",
                 /NODE=".+"/,
-                "NODE=\"#{formula_opt_bin("node@22")}/node\""
+                "NODE=\"#{node_bin}/node\""
 
       inreplace "config/opensearch_dashboards.yml",
                 /#\s*pid\.file: .+$/,
@@ -78,40 +86,34 @@ class OpensearchDashboards < Formula
     os_port = free_port
     (testpath/"data").mkdir
     (testpath/"logs").mkdir
-    os_pid = spawn Formula["opensearch"].bin/"opensearch", "-Ehttp.port=#{os_port}",
-                                                           "-Epath.data=#{testpath}/data",
-                                                           "-Epath.logs=#{testpath}/logs"
+    with_test_process(formula_opt_bin("opensearch")/"opensearch", "-Ehttp.port=#{os_port}",
+                      "-Epath.data=#{testpath}/data", "-Epath.logs=#{testpath}/logs") do
+      (testpath/"config.yml").write <<~YAML
+        server.host: "127.0.0.1"
+        path.data: #{testpath}/data
+        opensearch.hosts: ["http://127.0.0.1:#{os_port}"]
+      YAML
 
-    (testpath/"config.yml").write <<~YAML
-      server.host: "127.0.0.1"
-      path.data: #{testpath}/data
-      opensearch.hosts: ["http://127.0.0.1:#{os_port}"]
-    YAML
+      osd_port = free_port
+      with_test_process(bin/"opensearch-dashboards", "-p", osd_port.to_s, "-c", testpath/"config.yml") do
+        output = nil
 
-    osd_port = free_port
-    osd_pid = spawn bin/"opensearch-dashboards", "-p", osd_port.to_s, "-c", testpath/"config.yml"
+        max_attempts = 100
+        attempt = 0
 
-    output = nil
+        loop do
+          attempt += 1
+          break if attempt > max_attempts
 
-    max_attempts = 100
-    attempt = 0
+          sleep 3
 
-    loop do
-      attempt += 1
-      break if attempt > max_attempts
+          output = Utils.popen_read("curl", "--location", "--silent", "127.0.0.1:#{osd_port}")
+          break if output.present? && output != "OpenSearch Dashboards server is not ready yet"
+        end
 
-      sleep 3
-
-      output = Utils.popen_read("curl", "--location", "--silent", "127.0.0.1:#{osd_port}")
-      break if output.present? && output != "OpenSearch Dashboards server is not ready yet"
+        assert_includes output, "<title>OpenSearch Dashboards</title>"
+      end
     end
-
-    assert_includes output, "<title>OpenSearch Dashboards</title>"
-  ensure
-    Process.kill("TERM", osd_pid)
-    Process.wait(osd_pid)
-    Process.kill("TERM", os_pid)
-    Process.wait(os_pid)
   end
 end
 

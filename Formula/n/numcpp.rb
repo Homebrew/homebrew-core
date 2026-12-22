@@ -1,17 +1,20 @@
 class Numcpp < Formula
   desc "C++ implementation of the Python Numpy library"
   homepage "https://dpilger26.github.io/NumCpp"
-  url "https://github.com/dpilger26/NumCpp/archive/refs/tags/Version_2.16.1.tar.gz"
-  sha256 "e543049b267ce6bc28463e45db3eaefa4e7c0944c89d709df515736bfef807b4"
+  url "https://github.com/dpilger26/NumCpp/archive/refs/tags/Version_2.18.0.tar.gz"
+  sha256 "41af597c563ad1d094a21cb6c8147ff75ce8dc1ee0a9f829c704c0fd2388b180"
   license "MIT"
   head "https://github.com/dpilger26/NumCpp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "f23815b665eae65f08b30363689724f4b729489dd78ce1a30248ad6cc22aa6ed"
+    manifest_sha256 "982453e9ab9fab9e744194174dd4f490fc6f7f518678b015c7151cac04a4bc72"
+    sha256 cellar: :any_skip_relocation, all: "b898008a21d765e5da50b4090cd789fe2004d60f2785c379e5bc4d3067e8c8f6"
   end
 
   depends_on "cmake" => :build
-  depends_on "boost"
+  depends_on "boost" => :no_linkage
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

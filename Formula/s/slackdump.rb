@@ -1,21 +1,27 @@
 class Slackdump < Formula
   desc "Export Slack data without admin privileges"
   homepage "https://github.com/rusq/slackdump"
-  url "https://github.com/rusq/slackdump/archive/refs/tags/v4.4.4.tar.gz"
-  sha256 "14edec13c1b462574ff06dfe548294b76031049a75b4e709ea29411dacb19b4c"
+  url "https://github.com/rusq/slackdump/archive/refs/tags/v4.6.1.tar.gz"
+  sha256 "2f6b5973443aec86f151806c0cb3cbfedea4a83b77567e7c19b2b3ba36eb817c"
   license "AGPL-3.0-only"
   head "https://github.com/rusq/slackdump.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "94f002a462afadfcec856d768d7139d27f364ef9d58231bb369bba3fbfd9e4fa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "94f002a462afadfcec856d768d7139d27f364ef9d58231bb369bba3fbfd9e4fa"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "94f002a462afadfcec856d768d7139d27f364ef9d58231bb369bba3fbfd9e4fa"
-    sha256 cellar: :any_skip_relocation, sonoma:        "df3317b260b170051692aec61658c9bca140f4f6ff32a3f675d00088849388ec"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "af8013415385e8a9600b1212b0a3d04a414041cc749129a541cec2d8ba332ff9"
-    sha256 cellar: :any,                 x86_64_linux:  "4542a5de1084a536541ba71ba3555ebcd3020620ab389ba39f51110b0cb08109"
+    manifest_sha256 "bb354a6626b2302e4e37218edf27ae0e461e50ede363d3042af067a56b06ce0f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "034d538117d39c042cade1b8f638fdf54d901e9918490315b2883c047533aa59"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "034d538117d39c042cade1b8f638fdf54d901e9918490315b2883c047533aa59"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "034d538117d39c042cade1b8f638fdf54d901e9918490315b2883c047533aa59"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea84f7dca0c23596d658cc433ce19ff65cac95fe6529157500a42fc30bdff545"
+    sha256 cellar: :any,                 x86_64_linux:      "be4018e0db34772b59df182ef1604eeff35ef908fd12def673123f2df964926c"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main.version=#{version} -X main.date=#{time.iso8601} -X main.commit=#{tap.user}"

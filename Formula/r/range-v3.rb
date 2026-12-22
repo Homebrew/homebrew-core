@@ -4,13 +4,25 @@ class RangeV3 < Formula
   url "https://github.com/ericniebler/range-v3/archive/refs/tags/0.12.0.tar.gz"
   sha256 "015adb2300a98edfceaf0725beec3337f542af4915cec4d0b89fa0886f4ba9cb"
   license "BSL-1.0"
+  compatibility_version 1
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, all: "2fdd480cc63593645c0cc98d62a3607bd22600df59de39e7425bd3f89bd69c82"
+    rebuild 3
+    manifest_sha256 "805974caa275aae3995a120ba4eb23fdd8b138be3486bb3a2a35a60f116dc8c9"
+    sha256 cellar: :any_skip_relocation, all: "6e8ed329dcadb543381b45e5fac6994216dd9240da78df421272e3a9672c5182"
   end
 
   depends_on "cmake" => :build
+
+  # Drop the std forward declarations that clash with libc++ 22 (macOS 27 SDK)
+  patch do
+    url "https://github.com/ericniebler/range-v3/commit/54fca7092f21bb5f06bf25bc0d99a8f58142a14b.patch?full_index=1"
+    sha256 "9fa907eaea528c547afd4643fa6e15131a6c827281b18628878794e9cc929414"
+    type :unofficial
+    resolves "https://github.com/ericniebler/range-v3/pull/1863"
+  end
+
+  deny_network_access!
 
   def install
     args = %w[

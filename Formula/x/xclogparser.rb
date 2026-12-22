@@ -1,17 +1,17 @@
 class Xclogparser < Formula
   desc "Tool to parse the SLF serialization format used by Xcode"
   homepage "https://github.com/MobileNativeFoundation/XCLogParser"
-  url "https://github.com/MobileNativeFoundation/XCLogParser/archive/refs/tags/v0.2.49.tar.gz"
-  sha256 "7b4870794236b061c363fd4b28e7e5a121661ea2c75fc1e92a7a53506b00a58e"
+  url "https://github.com/MobileNativeFoundation/XCLogParser/archive/refs/tags/v0.2.50.tar.gz"
+  sha256 "60604c09937b24c0f7da20b15749ef028870b489e6d846e108f825a265f969ce"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ed2998409a0b1f0363ca8639676ea0e71b16e50c60b3bb5fd4e2814c9ae11332"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "05df83f062ed38c2b0704327da31ccf4266244fa64c78c5ad69814277249cc41"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e76998bb0350fb114f70dadbb8862c00f8f0fd0e7a9ba371031a231c1fdd531e"
-    sha256 cellar: :any_skip_relocation, sonoma:        "efbc51a1a4268f574a9cbf5ed8b80ec90deb79e277210191b2abff34698a9a18"
-    sha256                               arm64_linux:   "4d9f966510b9b91a9458360c11aec9d8e471ab36e97ac5a587f98fdf41e1b18b"
-    sha256                               x86_64_linux:  "0670849f06a3fbdcc3ac6bcadd760ee43e9319e1d71aa9e15a102d83cb3ffba7"
+    manifest_sha256 "f7f6f024c23743899899a007b88147bc41632cd3f30ce0b322ab3f7cc1aa6e86"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7ba5d571c43da427646d3fa96040306e2f77de9e1abe0e7be6a334b9e869dabe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2421eb83c5d32b86b451a600cbccf5369953d1e7bd020df77369ff4142e38efb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6df028fd0d5fb6a9f0cc32b141d30e66af196ee64af63e0b63a4c551a2c9df11"
+    sha256                               arm64_linux:       "6b06a6bbf9d2734d45cffde2a4611987798891c92f14a794ff1d3a18d8909b05"
+    sha256                               x86_64_linux:      "2155f9e7d01d30bdf57160f874b16909302bbbfcb7d80d20ed0dec162ca7f616"
   end
 
   uses_from_macos "swift"
@@ -27,8 +27,28 @@ class Xclogparser < Formula
     patch :DATA
   end
 
+  resource "homebrew-test_log", :test do
+    url "https://github.com/chenrui333/github-action-test/releases/download/2024.04.14/test.xcactivitylog"
+    sha256 "3ac25e3160e867cc2f4bdeb06043ff951d8f54418d877a9dd7ad858c09cfa017"
+  end
+
+  # `test do` block downloads a test fixture resource
+  allow_network_access! :test
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
-    system "swift", "build", *std_swift_args
+    # FIXME: need to update brew as Swift 6.4.0+ doesn't use ld shim anymore
+    if OS.linux?
+      args = ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
+             ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
+    end
+
+    system "swift", "build", *args, *std_swift_args
     bin.install ".build/release/xclogparser"
     generate_completions_from_executable(bin/"xclogparser", "--generate-completion-script")
   end
@@ -38,11 +58,6 @@ class Xclogparser < Formula
 
     # skip tests for linux build and sequoia macos build due to the test file issue
     return if OS.linux? || (OS.mac? && MacOS.version == :sequoia)
-
-    resource "homebrew-test_log" do
-      url "https://github.com/chenrui333/github-action-test/releases/download/2024.04.14/test.xcactivitylog"
-      sha256 "3ac25e3160e867cc2f4bdeb06043ff951d8f54418d877a9dd7ad858c09cfa017"
-    end
 
     resource("homebrew-test_log").stage(testpath)
     output = shell_output("#{bin}/xclogparser dump --file #{testpath}/test.xcactivitylog")

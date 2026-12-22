@@ -6,10 +6,13 @@ class BlueprintCompiler < Formula
   url "https://download.gnome.org/sources/blueprint-compiler/0.22/blueprint-compiler-0.22.2.tar.xz"
   sha256 "231d72efbac931c235ac3e022fe94982095c20d88721d9a8dcf60152f2017e07"
   license "LGPL-3.0-or-later"
+  compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/blueprint-compiler.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "8fd88bad67d09958f8a488b9d7dc6b8c1968aad3ed5a8914f30ba277f53e10ac"
+    rebuild 1
+    manifest_sha256 "ea53e184f6fa508046d248cb242e70adc2b2d523dba9c38df75b7aaecd038f4b"
+    sha256 cellar: :any_skip_relocation, all: "1c48e4394e5fa23d8c7a3cc52bc27c482e6292fa8181f6aff9929be37ba4a543"
   end
 
   depends_on "meson" => :build
@@ -17,7 +20,9 @@ class BlueprintCompiler < Formula
 
   depends_on "gtk4"
   depends_on "pygobject3"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  deny_network_access!
 
   def install
     venv = virtualenv_create(libexec, python3)

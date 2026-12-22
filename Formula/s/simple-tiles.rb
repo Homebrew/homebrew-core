@@ -8,12 +8,14 @@ class SimpleTiles < Formula
   head "https://github.com/propublica/simple-tiles.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "edf9216d53cb586423cea902e868c01eed41bfc9af3950ca633d96b39bb080a1"
-    sha256 cellar: :any,                 arm64_sequoia: "9e7509c6008ad30c1ada39a3f2cae499811cb550812d139fce8e05113c694234"
-    sha256 cellar: :any,                 arm64_sonoma:  "9e671db842033323cdc4760112fb6a9f70d0aa7256087c1b6a2eb5489c43544b"
-    sha256 cellar: :any,                 sonoma:        "a348fe567a5c1f94f8f9558789c7b94e98f9df8af3d4e4614588ce502e2867c7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d506fade6312fae86ee06ba9689f395cd7d0fd9b701e517b6a688eb2c5f41d32"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d39541f12962113b3c9f93d8d3c652adf3aa2f68550a2f9e0a0a4645cd5b765c"
+    manifest_sha256 "4d838c8e1dfcd50e57b1dd4003c2c839d91344aaf7cde26072cd9936b93d5dde"
+    sha256 cellar: :any,                 arm64_golden_gate: "67590eaf823116de987ad8832522a7bcb1bec26418363a9fed65b3cb3e64edce"
+    sha256 cellar: :any,                 arm64_tahoe:       "edf9216d53cb586423cea902e868c01eed41bfc9af3950ca633d96b39bb080a1"
+    sha256 cellar: :any,                 arm64_sequoia:     "9e7509c6008ad30c1ada39a3f2cae499811cb550812d139fce8e05113c694234"
+    sha256 cellar: :any,                 arm64_sonoma:      "9e671db842033323cdc4760112fb6a9f70d0aa7256087c1b6a2eb5489c43544b"
+    sha256 cellar: :any,                 sonoma:            "a348fe567a5c1f94f8f9558789c7b94e98f9df8af3d4e4614588ce502e2867c7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d506fade6312fae86ee06ba9689f395cd7d0fd9b701e517b6a688eb2c5f41d32"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d39541f12962113b3c9f93d8d3c652adf3aa2f68550a2f9e0a0a4645cd5b765c"
   end
 
   depends_on "pkgconf" => [:build, :test]
@@ -44,11 +46,12 @@ class SimpleTiles < Formula
     resolves "https://github.com/propublica/simple-tiles/pull/24"
   end
 
+  deny_network_access!
+
   def install
-    python3 = "python3"
     buildpath.install resource("waf")
-    system python3, "./waf", "configure", "--prefix=#{prefix}"
-    system python3, "./waf", "install"
+    system "python3", "./waf", "configure", "--prefix=#{prefix}", "--libdir=#{lib}"
+    system "python3", "./waf", "install"
   end
 
   test do

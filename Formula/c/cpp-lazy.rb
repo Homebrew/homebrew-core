@@ -7,12 +7,15 @@ class CppLazy < Formula
   head "https://github.com/Kaaserne/cpp-lazy.git", branch: "master"
 
   bottle do
+    manifest_sha256 "d3eed6fbf58e40b1d3670b9b4da090c1828a3f96ff0a811a4763234083d12473"
     sha256 cellar: :any_skip_relocation, all: "a6189f64f50809a62082509f85a970ade5984a5b7c4ef229aece0cf8e3f9b23b"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
   depends_on "fmt"
+
+  deny_network_access!
 
   def install
     args = %w[

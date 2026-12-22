@@ -6,19 +6,21 @@ class Graphviz2drawio < Formula
   url "https://files.pythonhosted.org/packages/ac/5e/c83be8d5beed742079976c2b2bd75f3505166e0ef5aa2ffe67cbced0a94a/graphviz2drawio-1.2.0.tar.gz"
   sha256 "75a4775dd975c932ff7e2bfa49cc5ec6c8f1dffe77a3b5b56d40ae3850af692b"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "fe47e62410931ff639ee09b7217977faf5881f6f3839ed0a698e4b0fc3fda32e"
-    sha256 cellar: :any, arm64_sequoia: "05a4299f0717bab0a538793f0f9dceff150244943649d5400ef84a24e09b809c"
-    sha256 cellar: :any, arm64_sonoma:  "b477129a226b94a0c9fd04a261593c0d269b86b4c384290121214a99a35eab25"
-    sha256 cellar: :any, sonoma:        "3df7a2684d5d7e10ad11a9a1a83ecae879844b2493aaa5a35f92d5070e718a65"
-    sha256 cellar: :any, arm64_linux:   "4b0869d6fb0d504dd997b4f231515019b1e09a4d2cee83728b08d798e06b23c4"
-    sha256 cellar: :any, x86_64_linux:  "613681b5b56f2a81bd780c540822edcc43ead926b7e1bffe9277b41d29bcefb7"
+    rebuild 1
+    manifest_sha256 "b2d49af552bc8c65504724552a16096146fdfdccfdad7170ddb5d2a588e8431a"
+    sha256 cellar: :any, arm64_golden_gate: "49f7844247d564318b3fcfb31fb67116a79f0efae17318889d5d77aa43c59b9d"
+    sha256 cellar: :any, arm64_tahoe:       "621009f437e1b4249c4586c858ff1aa6e958cff04b966b46a09c52a894c9cb59"
+    sha256 cellar: :any, arm64_sequoia:     "82ed2505d04133f3714dda02d2f4b28a79c7103f4cd654a7e5b05eacbb184c1f"
+    sha256 cellar: :any, arm64_linux:       "3a7947a538b4d60a4dd5ec4ce3da01c4c421ebaa8ecb0d930edc3f953ebbb090"
+    sha256 cellar: :any, x86_64_linux:      "0e44fa02f94f61b0d0e57746f1fdb8de88931e421b693fa5080e26b5ecbd0a5a"
   end
 
   depends_on "rust" => :build
   depends_on "graphviz"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "puremagic" do
     url "https://files.pythonhosted.org/packages/24/74/ce5987ab9b8aec4ced06e2723ebb604205c9eb58abdad91453da93166380/puremagic-2.2.0.tar.gz"
@@ -26,14 +28,16 @@ class Graphviz2drawio < Formula
   end
 
   resource "pygraphviz" do
-    url "https://files.pythonhosted.org/packages/4f/03/14ba7e94e2a9107324b5435052a34c92df2637274343c26aa44361626b01/pygraphviz-2.0.tar.gz"
-    sha256 "7cc6cfff4bfa6c1bf389cbbf72f5995a717c69de69c18763544c04b41181f59e"
+    url "https://files.pythonhosted.org/packages/01/f7/a82e7f47573168960ce7e2a6c937a084a14d58599fe2a48ea3cde8ca555b/pygraphviz-2.0.3.tar.gz"
+    sha256 "e46818608638959ceabec66a36d2efc1d60b790a845f29705e403feecc7ee0c0"
   end
 
   resource "svg-path" do
     url "https://files.pythonhosted.org/packages/33/a0/4983cdedf62c3a1dd42b698813312fc51dd159983333fce9ec4189cd83a9/svg.path-6.3.tar.gz"
     sha256 "e937740a316a7fec86acd217ab6226e112f51328078524126bb7ea9dbe7b1ade"
   end
+
+  allow_network_access! :build
 
   def install
     # Work around pygraphviz source-build discovery and runtime paths for nonstandard prefixes.

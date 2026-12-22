@@ -1,8 +1,8 @@
 class Netatalk < Formula
   desc "File server for Macs, compliant with Apple Filing Protocol (AFP)"
   homepage "https://netatalk.io"
-  url "https://github.com/Netatalk/netatalk/releases/download/netatalk-4-5-1/netatalk-4.5.1.tar.xz"
-  sha256 "f091de10b0c40996ebf7d6502cf947cfd87dfe1a7e62f9d96013225573938524"
+  url "https://github.com/Netatalk/netatalk/releases/download/netatalk-4-6-2/netatalk-4.6.2.tar.xz"
+  sha256 "4384768e6f3cdc714fc2069a93647be33cb41c786d3d617783e758dce7bb87ad"
   license all_of: [
     "GPL-2.0-or-later",
 
@@ -20,12 +20,12 @@ class Netatalk < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 arm64_tahoe:   "79282f97575727d3dc810dc4fa5e82731f8e75aee663f4da727aea69262c034f"
-    sha256 arm64_sequoia: "dfc0b161d7da35b0fab02d3d6120bc1958cae43514c3cdc352b688fbb4d8c08a"
-    sha256 arm64_sonoma:  "5e108feb158ad350824175f547b15a7b3a3702f93031dae6cce91ad7b97cb7e3"
-    sha256 sonoma:        "d2763c8b029a43395688f3f67af6d626f4ab81821e5ccecfd5577f9ba867eb59"
-    sha256 arm64_linux:   "48517c99de56b9dfe2cfd30fc7214ab886b03bae3610638fb2d4c530a2ca403e"
-    sha256 x86_64_linux:  "8f0197f5d21f264645081158083ced7d4f98d692cb39c925f0cbf60f4fec8abf"
+    manifest_sha256 "096f6c1b254a685a058deef741e3c788b9c05165bcd4e626abc22d74af5eab55"
+    sha256 arm64_golden_gate: "37d98613ecc26f6612b2e3752eefb5f70240c207b521b9c97dc6bbd748bb6b7e"
+    sha256 arm64_tahoe:       "e2f98d8c77cfd47b940eb67e6504b6be18d15f24a389c14408413010686880a2"
+    sha256 arm64_sequoia:     "a862e9c736c27ca989af9d9025bbdecde85360786bd06c0ac2fa2bcabf9377d3"
+    sha256 arm64_linux:       "afd635adf423348334f744250a20b5e1ba6304b239933b6e965fffee089f3603"
+    sha256 x86_64_linux:      "ecbcef4af023215b86a2a06bd21d696c11da63d4816a461c0876bfc9825c17cd"
   end
 
   depends_on "cmark-gfm" => :build
@@ -55,16 +55,19 @@ class Netatalk < Formula
     depends_on "linux-pam"
   end
 
+  allow_network_access! :test
+
   def install
     inreplace "distrib/initscripts/macos.netatalk.in", "@sbindir@", opt_sbin
     inreplace "distrib/initscripts/macos.netatalk.plist.in", "@bindir@", opt_bin
     inreplace "distrib/initscripts/macos.netatalk.plist.in", "@sbindir@", opt_sbin
     inreplace "distrib/initscripts/systemd.netatalk.service.in", "@sbindir@", opt_sbin
-    bdb5_rpath = rpath(target: formula_opt_lib("berkeley-db@5"))
+    bdb5_rpath = rpath(target: dep("berkeley-db").opt_lib)
     ENV.append "LDFLAGS", "-Wl,-rpath,#{bdb5_rpath}" if OS.linux?
+    berkeley_db_prefix = dep("berkeley-db").opt_prefix
     args = [
       "-Dwith-appletalk=#{OS.linux?}", # macOS doesn't have an AppleTalk stack
-      "-Dwith-bdb-path=#{formula_opt_prefix("berkeley-db@5")}",
+      "-Dwith-bdb-path=#{berkeley_db_prefix}",
       "-Dwith-cups-libdir-path=#{libexec}",
       "-Dwith-cups-pap-backend=#{OS.linux?}",
       "-Dwith-docs=man,readmes,html_manual",
@@ -108,7 +111,8 @@ class Netatalk < Formula
   end
 
   test do
-    pidfile = var/"run/netatalk#{".pid" if OS.mac?}"
+    pid_suffix = ".pid" if OS.mac?
+    pidfile = var/"run/netatalk#{pid_suffix}"
     port = free_port
     (testpath/"afp.conf").write <<~CONF
       [Global]

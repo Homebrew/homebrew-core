@@ -12,11 +12,14 @@ class Markdown < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "70ddf0bc5d4df78614764dd83a3b8fedcab3f74e3282aa2be73b541ab23d12e5"
     sha256 cellar: :any_skip_relocation, all: "ba5a95424267c48417d20a1ca2a253366c9741d7d2dcbe71fd7715c1babd1b8a"
   end
 
   conflicts_with "discount", because: "both install `markdown` binaries"
   conflicts_with "multimarkdown", because: "both install `markdown` binaries"
+
+  deny_network_access!
 
   def install
     bin.install "Markdown.pl" => "markdown"

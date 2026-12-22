@@ -1,26 +1,29 @@
 class Seam < Formula
   desc "Command-line interface (CLI) for interacting and developing with the Seam API"
   homepage "https://github.com/seamapi/cli"
-  url "https://registry.npmjs.org/@seamapi/cli/-/cli-0.40.0.tgz"
-  sha256 "de11c3a41ba0f69695d5d26f37c57d43a9d1028fbec5b3ef3f0ef0c31f126c1f"
+  url "https://registry.npmjs.org/@seamapi/cli/-/cli-0.70.0.tgz"
+  sha256 "c62ea6208bed00d9117112fcba909cd13ce085e107ce1d56b1def8bbb199de1c"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4bacf2246052ecd5da2116d8b02dda7bc3cd74b5001481143303738207cefbac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5f25196a6809da144d81c7bcc7206f251a1ef42ac110b6d45756c66d55ebcad3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2c65605e36ea5bdcb234f37167c9295a52095c63d7c9cc558c8ea224bf3c91fa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c37d4cba222de736fcc15ef62159a436917f51398ee64105355d806a2c03b1b5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "273de5dc532f9c815c056050e3567c0a1e2c3c9e4ac3fb06fa9802c235e7c1e2"
+    rebuild 1
+    manifest_sha256 "c7fad27250aa30292e84f39a51a9aaab91ed8be1afa9e970a25cfc517ed81e14"
+    sha256 cellar: :any_skip_relocation, all: "37aded1400702712ec8fc0cd8968f2e0c2264181c84c8b1f078ebae983fead53"
   end
 
   depends_on "node"
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Optional dependencies include `@anthropic-ai` packages
     # which uses proprietary license.
-    (libexec/"seam").install buildpath.children
+    system "npm", "install", "--omit=optional", "--omit=dev", "--legacy-peer-deps", *std_npm_args(prefix: false)
+  end
+
+  def install
+    (libexec/"seam").install Dir["*"] # exclude .brew_home
     cd libexec/"seam" do
-      system "npm", "install", "--omit=optional", "--omit=dev", "--legacy-peer-deps", *std_npm_args(prefix: false)
       with_env(npm_config_prefix: libexec) do
         system "npm", "link"
       end

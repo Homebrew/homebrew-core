@@ -1,25 +1,33 @@
 class Dagu < Formula
   desc "Lightweight and powerful workflow engine"
   homepage "https://dagu.sh"
-  url "https://github.com/dagucloud/dagu/archive/refs/tags/v2.16.2.tar.gz"
-  sha256 "1e347da60b33cd93b87ea7a6fb22aaeab9644c4452a3445ab21ec192bd25c055"
+  url "https://github.com/dagucloud/dagu/archive/refs/tags/v2.31.1.tar.gz"
+  sha256 "879b5f9071f43a15d10379f5ebe65df3ecde88fd220ab92b49d2a81538c715e1"
   license "GPL-3.0-only"
   head "https://github.com/dagucloud/dagu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "eddfa42925feec8563960ba4fae7a3132e43d63a37f05eeb8bb52f56cb700b88"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8a398b3a4e812ac5222b29167dc5966501bbe33c996ab1518849dae495690536"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "59f2b285bd0980fddfd2597c1f4746c23ecf497df2e819addf4917a0e1d0debb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5a22079eb66a68e289864e92f824a6b671a956db5db37827ebcfa0c8ab2c1595"
-    sha256 cellar: :any,                 x86_64_linux:  "6d32cac2552067f62fc1610b1f0bf6dba9f76e14c7b24852b63d77aa6e501d0e"
+    manifest_sha256 "046e226834b145fe0c4af4f40bbac58687eb53e8a6896179092b80c746646103"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ab5c23c730b6f70f1cc1a63e176332d891eeae3fb9cb58eeaa219033cad3d73"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1bd22e62e8dacb903356ceee7b2331b0e0dd15fd680e504356040038b3959911"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53a55d27e4dceecdc6d89f36126b068d7dc005a66007fb5afb3c39243cb70881"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6c31588129658d65ff3d3c22fd562a6ba2bd557516473ff9e7b5c538059b0ece"
+    sha256 cellar: :any,                 x86_64_linux:      "cb4692bebfd01901d9beb0d8e596fc59e502a177757134c7dd9ff539c10ed419"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "pnpm" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "pnpm", "with", "current", "--dir", "ui", "fetch", "--ignore-scripts"
+    system "go", "mod", "download"
+  end
+
   def install
-    system "pnpm", "with", "current", "--dir", "ui", "install", "--frozen-lockfile", "--ignore-scripts"
+    system "pnpm", "--offline", "with", "current", "--dir", "ui", "install", "--frozen-lockfile", "--ignore-scripts"
     system "pnpm", "with", "current", "--dir", "ui", "run", "build"
     (buildpath/"internal/service/frontend/assets").install (buildpath/"ui/dist").children
 
@@ -30,6 +38,7 @@ class Dagu < Formula
   service do
     run [opt_bin/"dagu", "start-all"]
     keep_alive true
+    environment_variables PATH: std_service_path_env
     error_log_path var/"log/dagu.log"
     log_path var/"log/dagu.log"
     working_dir var

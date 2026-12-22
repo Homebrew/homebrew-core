@@ -1,10 +1,9 @@
 class Kyua < Formula
   desc "Testing framework for infrastructure software"
   homepage "https://github.com/freebsd/kyua"
-  url "https://github.com/freebsd/kyua/releases/download/kyua-0.14.1/kyua-0.14.1.tar.gz"
-  sha256 "3caf30a7e316f4f21c32e1c419ec80371fe113e3eed10ba1db9e6efc7ee15ecb"
+  url "https://github.com/freebsd/kyua/releases/download/kyua-0.16.0/kyua-0.16.0.tar.gz"
+  sha256 "5f9ba0f070cd357dbc4371585c3b7533bd95da4a7a2436fd1e09f6d15ce19bf1"
   license "BSD-3-Clause"
-  revision 1
   head "https://github.com/freebsd/kyua.git", branch: "master"
 
   livecheck do
@@ -13,12 +12,12 @@ class Kyua < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "df0a26d9a6b340e9503b8fb2f5bd49a1612fafb68a16f2046f0157a3945ba394"
-    sha256 arm64_sequoia: "9b7a4d39f2619978508b4aaca8e298fd2d7b3571ad20616c8742b27e1526f9dc"
-    sha256 arm64_sonoma:  "2960aa79f59cfe291e1d58f60bb7d7d76fc73d076c2167015e1950001e828c70"
-    sha256 sonoma:        "9b8c73b9b4cdf1a3c8c7706e81f598df30944a4b67a28492920a82b14456c92c"
-    sha256 arm64_linux:   "e239437e15b41ff4af492f36a66ff06e7630112d0bb7828a89685cb3c1948273"
-    sha256 x86_64_linux:  "3a8e53115d5afe1d92d1d9db3c3468cc4755c38b869b24530e5d92fae670d5e2"
+    manifest_sha256 "e41597cadc0cb377b3ecbc350a2bf668e9e5c6b531d04b8cb8d6aaf034b0d010"
+    sha256 arm64_golden_gate: "023e0107c801a01430114fcb6f234515ba2e997fe7c02364e2a1c2e568466d19"
+    sha256 arm64_tahoe:       "f7368196cbdd09a90f83d3aa339826300f4b570a95c884e14e32bb1aa0458400"
+    sha256 arm64_sequoia:     "b5f2b37d24631bdb6512637f9a9bfe1cb457f0b013b3c552938dc6295e525a91"
+    sha256 arm64_linux:       "e12c43fbaf89def4ebf4b3851efc5f47c74a08cbbaa5ee0c2d1e18cbfb9a9110"
+    sha256 x86_64_linux:      "87620454be19bd8ea2901a0477b3bb87d1148b9f0ddac73bf3ce175ef7528873"
   end
 
   depends_on "pkgconf" => [:build, :test]
@@ -27,6 +26,8 @@ class Kyua < Formula
   depends_on "lutok"
 
   uses_from_macos "sqlite"
+
+  deny_network_access!
 
   def install
     ENV.append "CPPFLAGS", "-I#{formula_opt_include("lua")}/lua"
@@ -41,7 +42,7 @@ class Kyua < Formula
 
   test do
     kyuafile = testpath/"Kyuafile"
-    kyuafile.write <<~EOF
+    kyuafile.write <<~KYUA
       syntax(2)
 
       test_suite("sanity_check")
@@ -49,10 +50,10 @@ class Kyua < Formula
       atf_test_program{name="atf_test"}
       plain_test_program{name="plain_test"}
       tap_test_program{name="tap_test"}
-    EOF
+    KYUA
 
     atf_test_c = testpath/"atf_test.c"
-    atf_test_c.write <<~EOF
+    atf_test_c.write <<~C
       #include <atf-c.h>
 
       ATF_TC_WITHOUT_HEAD(tc1);
@@ -68,25 +69,25 @@ class Kyua < Formula
 
         return atf_no_error();
       }
-    EOF
+    C
 
     flags = shell_output("pkgconf --cflags --libs atf-c").chomp.split
     system ENV.cc, atf_test_c, "-o", "atf_test", *flags
 
     plain_test = testpath/"plain_test"
-    plain_test.write <<~EOF
+    plain_test.write <<~SH
       #!/bin/sh
       echo "this is a plain test that always passes"
-    EOF
+    SH
     plain_test.chmod(0555)
 
     tap_test = testpath/"tap_test"
-    tap_test.write <<~EOF
+    tap_test.write <<~SH
       #!/bin/sh
       echo "1..2"
       echo "ok 1"
       echo "not ok 2 # SKIP: demonstrates that not ok + SKIP => does not fail"
-    EOF
+    SH
     tap_test.chmod(0555)
 
     system bin/"kyua", "test", "-k", kyuafile

@@ -8,6 +8,7 @@ class Cortexso < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "913b18be772abd5b9b9ee7d74e6c4cff8e61359814dc2d0a55274d60baeb1799"
     sha256                               arm64_tahoe:   "7c1735405ae8b08c0d395345a7ae8121a1e1669c955674a352352c54b981cadb"
     sha256                               arm64_sequoia: "fade5cc5bf426b17bf2f05dcd3e00d1973abff9916fdca7c1083f330a5354538"
     sha256                               arm64_sonoma:  "0c1084a5601dfc13ccd2aed4ab3ffbf0d3784f739e9b814ab6e22fda00a7ed1b"
@@ -32,6 +33,8 @@ class Cortexso < Formula
 
   conflicts_with "cortex", because: "both install `cortex` binaries"
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", "--sqlite=#{formula_opt_prefix("sqlite")}", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
@@ -48,7 +51,6 @@ class Cortexso < Formula
     port = free_port
     pid = fork { exec bin/"cortex", "serve", "--port", port.to_s }
     sleep 10
-    sleep 10 if OS.mac? && Hardware::CPU.intel?
     begin
       assert_match "OK", shell_output("curl -s localhost:#{port}/v1/health")
     ensure

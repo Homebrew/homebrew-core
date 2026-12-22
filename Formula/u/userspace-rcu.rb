@@ -1,8 +1,8 @@
 class UserspaceRcu < Formula
   desc "Library for userspace RCU (read-copy-update)"
   homepage "https://liburcu.org"
-  url "https://lttng.org/files/urcu/userspace-rcu-0.15.6.tar.bz2"
-  sha256 "850b192096eb11ebf2c70e8f97bc7da7479ee41da1bebeb44e3986908bac414f"
+  url "https://lttng.org/files/urcu/userspace-rcu-0.15.7.tar.bz2"
+  sha256 "2556b83adc0f9b3ac8024e613e17d014d04c4c49110604ce55fcb14eae32edd3"
   license all_of: ["LGPL-2.1-or-later", "MIT"]
   compatibility_version 1
 
@@ -12,13 +12,15 @@ class UserspaceRcu < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "97c106090ca81cb3e86be9ea95d52cb8a91b6652e5c4e4049a4ec06d66f05d07"
-    sha256 cellar: :any,                 arm64_sequoia: "665d47e0ef64f5c3b29bc9788501ff9fbdae84d489bb3cbde5965140759a1b3e"
-    sha256 cellar: :any,                 arm64_sonoma:  "0cf9cd46e22eb9b4002522f4dda0bfc92f6290901b13d97d033654d7151fa1b7"
-    sha256 cellar: :any,                 sonoma:        "7a6692c07a9ab4ec2d9061def09dc3ddb0170702be741b4e563c00e9285df6c6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a7ba41748b5ed3ee19e34487067d2708cb80aa5050daacd24259c2f38fa31448"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e0ed3d7bc023151f2d4d73c30d3e3b1dc0a49ebd853c752233d8b1032e49e696"
+    manifest_sha256 "ffad94f04cb0b00a5f428c965adbff7e5cb8791120d9ffc3331c536c5953aa9b"
+    sha256 cellar: :any, arm64_golden_gate: "68b34be21a66be2be09b09cf39dce0f85bc05be306093f1aded8190b3bd71b94"
+    sha256 cellar: :any, arm64_tahoe:       "a112628bb9224bd25d2485aa60a61280930b5667da277078726d4fe19972e067"
+    sha256 cellar: :any, arm64_sequoia:     "dbd1786c178ec2720fdedef306099c333843cfdb6971672711e9e38650bb3dd0"
+    sha256 cellar: :any, arm64_linux:       "75add8419e6127b41c9f16a910172bd0ae3a4c39a71353204736a613ee57d9df"
+    sha256 cellar: :any, x86_64_linux:      "e6740da2ad7f0accaa6992605ed6c5db2120d4be237fe54195fd9f278ed81800"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args.reject { |s| s["disable-debug"] }

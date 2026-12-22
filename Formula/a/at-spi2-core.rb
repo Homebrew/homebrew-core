@@ -1,18 +1,18 @@
 class AtSpi2Core < Formula
   desc "Protocol definitions and daemon for D-Bus at-spi"
   homepage "https://www.freedesktop.org/wiki/Accessibility/AT-SPI2/"
-  url "https://download.gnome.org/sources/at-spi2-core/2.60/at-spi2-core-2.60.6.tar.xz"
-  sha256 "a89b64a8b217a8042bdf0e35cbfab629ceee35640dba75df578afde9aa789d57"
+  url "https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-2.62.2.tar.xz"
+  sha256 "7ce81820ddf873b8d930177e0790f730f60d22d8e0acee9ba8f75d8202598de3"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 arm64_tahoe:   "c65850aef234f7d72e37e1cf9cf7daafb736d664fc739cae63bf4ccbfcfcaa41"
-    sha256 arm64_sequoia: "9d352a5a9a3438b100dbc3ff5005ec8439b6410d881ab981cc430a16fb0b62aa"
-    sha256 arm64_sonoma:  "270753f5a42f888473b8fac04b25417c86aec1d1f8065eff2fe8b514162c6c7c"
-    sha256 sonoma:        "599324fcb027bc06256e063f0cb2d3dc6b5d6059bc26d5dfef09f0d35483eccd"
-    sha256 arm64_linux:   "35dbe842b9101c0b189e1b8b2edde9efd45da9e0ab99c0d696bad876e23862df"
-    sha256 x86_64_linux:  "82fd9a718fcc1d4edbae46ca95234b76bbbcbe26dd76dbe62099bb86127e11ea"
+    manifest_sha256 "b9eef613e3c46af50115ffd617cde07cbc039e83d1857ba08870d1f9935d6a22"
+    sha256 arm64_golden_gate: "2baf25833b4a1aef8f7e82953d9ced5f5d81821687a7b606e71465ab8bf6c0cf"
+    sha256 arm64_tahoe:       "6b0c4afc09fb7ee0d3eb915f9c529e16bd3d2761f3bad70680a73ad7aae29d6c"
+    sha256 arm64_sequoia:     "74f5f3b01e5c4e1ee0dd30db7d1aebb5d12b361bc8ee55faeedb0a0bc1611efe"
+    sha256 arm64_linux:       "dd60c62e9f0e4cdef72e1b962280e4b691c0ae3f121eb37cc1fd7591ddde7c34"
+    sha256 x86_64_linux:      "4116a265f5e31e62964bc2eb7e8c89e7d821847e4d9e1857504457728660ea20"
   end
 
   depends_on "gettext" => :build
@@ -33,6 +33,8 @@ class AtSpi2Core < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

@@ -1,9 +1,9 @@
 class Proftpd < Formula
   desc "Highly configurable GPL-licensed FTP server software"
   homepage "http://www.proftpd.org/"
-  url "https://github.com/proftpd/proftpd/archive/refs/tags/v1.3.9d.tar.gz"
-  version "1.3.9d"
-  sha256 "68b094b1c57c775ad00ef469e9a87783dbbf31a85f98f48faf60becc2e84e4ec"
+  url "https://github.com/proftpd/proftpd/archive/refs/tags/v1.3.9g.tar.gz"
+  version "1.3.9g"
+  sha256 "4ffe82920d07cc5ab3ff06759c04471e48ff2d33927695ef29afb39094b91bf5"
   license "GPL-2.0-or-later"
 
   # Proftpd uses an incrementing letter after the numeric version for
@@ -16,12 +16,12 @@ class Proftpd < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "b8ea38cc378fe88efacdfc5d60bfd464688f8786998c46346da80dc9ab79f2db"
-    sha256 arm64_sequoia: "c9f09a9d1f4b9a8bc19232184e06cef8c2168aa46fd7141aa2984aa4db7293ac"
-    sha256 arm64_sonoma:  "2b154e2f05adc0f926d2c55d4e801858240f311159190e7bf43a705907642de3"
-    sha256 sonoma:        "83270a21221a36d2e9d07e17268f3bef06e0dec27c4c07ca064ad13707777935"
-    sha256 arm64_linux:   "74ec79dd63a01e2efc723e881750fe275eaab901a68f369005f097756f192e31"
-    sha256 x86_64_linux:  "4e4593fe9bc9e4f0481b7934416feafd2f23295877e2827f5c85d959ca487719"
+    manifest_sha256 "37e06fdea4525526dc13b8d85eed459e3b1f51d76c447be76e8bdbdb43aa58bb"
+    sha256 arm64_golden_gate: "8a5f3c49788eaa32a307796af75abced13683af1fe586586769f59b84f5c66d4"
+    sha256 arm64_tahoe:       "ce3d21607f70ab02c3eadc8691853aefe82d6bd21d953651121a11580e811941"
+    sha256 arm64_sequoia:     "ad1bfdeddb0371d22dd4a0b112db7204ae254601e362328875b4e7a9cc2dc263"
+    sha256 arm64_linux:       "3a70bd2b3a670991e7c1739cf6da7b6eb79c1d1043568a5bad9c1427bd5e8033"
+    sha256 x86_64_linux:      "3ee765d2f6b9805db82a9291973b4d285796975a3c4820a8a2e6870ece058bd0"
   end
 
   depends_on "inetutils" => :test
@@ -31,6 +31,8 @@ class Proftpd < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  allow_network_access! :test
 
   def install
     install_user = ENV["USER"]

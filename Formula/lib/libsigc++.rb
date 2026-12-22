@@ -12,18 +12,22 @@ class Libsigcxx < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "3540ac35660c59de1ea778b022c71db48bd21fe533d3707fb45a947d24852b1b"
-    sha256 cellar: :any,                 arm64_sequoia: "0cc8533f02b5d8fafb85f22079c71cbdcb768bb92c5d8a0f12e03b01096ca36d"
-    sha256 cellar: :any,                 arm64_sonoma:  "00137c00f53be1b785d9ecbfdb05419ecfb65cfdc4b7a56fe68df7c98a5c18d0"
-    sha256 cellar: :any,                 sonoma:        "bf21d21308351da66080726b55e34755d2841ef1a3d9cd83c93224c13660032d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e202755e73e0652ec61a24af7010b2be577a5ac7f3f1cfaa41bc5b09c62ba0e5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "611fb934eca5a1773b1874eba5cc214b7bc7a19ca64800a2edfbb42b55db232e"
+    manifest_sha256 "1f9404f913f1876cf299152e5cec0f6c5cff56aaaa0743f7bc2d1145cecd54ee"
+    sha256 cellar: :any,                 arm64_golden_gate: "70589043b1ea67eddbab78fc071c6a052cfe72b79e9150deb6930e03878f4227"
+    sha256 cellar: :any,                 arm64_tahoe:       "3540ac35660c59de1ea778b022c71db48bd21fe533d3707fb45a947d24852b1b"
+    sha256 cellar: :any,                 arm64_sequoia:     "0cc8533f02b5d8fafb85f22079c71cbdcb768bb92c5d8a0f12e03b01096ca36d"
+    sha256 cellar: :any,                 arm64_sonoma:      "00137c00f53be1b785d9ecbfdb05419ecfb65cfdc4b7a56fe68df7c98a5c18d0"
+    sha256 cellar: :any,                 sonoma:            "bf21d21308351da66080726b55e34755d2841ef1a3d9cd83c93224c13660032d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e202755e73e0652ec61a24af7010b2be577a5ac7f3f1cfaa41bc5b09c62ba0e5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "611fb934eca5a1773b1874eba5cc214b7bc7a19ca64800a2edfbb42b55db232e"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
 
   uses_from_macos "m4" => :build
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dbuild-examples=false", "-Dbuild-tests=false", *std_meson_args

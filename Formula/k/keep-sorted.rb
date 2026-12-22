@@ -2,21 +2,27 @@ class KeepSorted < Formula
   desc "Language-agnostic formatter that sorts selected lines"
   homepage "https://github.com/google/keep-sorted"
   url "https://github.com/google/keep-sorted.git",
-      tag:      "v0.10.0",
-      revision: "b225c42a9a8f480d760cf967d1e3a839060b242c"
+      tag:      "v0.12.0",
+      revision: "2073fa43223dc41f12a10a024ea7f4295e0ae6cb"
   license "Apache-2.0"
   head "https://github.com/google/keep-sorted.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e73cead4020f516df5365f487ac3fea00594e851f3ae2028d679021aaa077f92"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e73cead4020f516df5365f487ac3fea00594e851f3ae2028d679021aaa077f92"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e73cead4020f516df5365f487ac3fea00594e851f3ae2028d679021aaa077f92"
-    sha256 cellar: :any_skip_relocation, sonoma:        "07f17558b3d20115d036b6f8526686e3049bb8b4b5e312a25a3d21976b3f393f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6038d02b048fd38fbbe0000527f6ba5410f67981a8d19a4bcf3ac1ceb943d201"
-    sha256 cellar: :any,                 x86_64_linux:  "317e395968dd3dd01cf7d4dc52a13b00a9e6608fae47542de3762a2beede12dc"
+    manifest_sha256 "f146231763e0a3f7e83a3b0e261aa62bd036533fecbe468b4713c0b521c449a1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "454aafcdfe0112ccbd37b8cb8e006a67045bc608b2fa44af5c13fad91e97d1dc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "454aafcdfe0112ccbd37b8cb8e006a67045bc608b2fa44af5c13fad91e97d1dc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "454aafcdfe0112ccbd37b8cb8e006a67045bc608b2fa44af5c13fad91e97d1dc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2b8b9658519fe0018b2a42c182fe3f1efd2c3465659e123a627e93062b469f83"
+    sha256 cellar: :any,                 x86_64_linux:      "8e96c83025ff30e1163843b31bfbe458ad7512f23184aae8fd26b6cf929e44b7"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

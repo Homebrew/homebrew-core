@@ -1,10 +1,10 @@
 class Vtk < Formula
   desc "Toolkit for 3D computer graphics, image processing, and visualization"
   homepage "https://www.vtk.org/"
-  url "https://www.vtk.org/files/release/9.7/VTK-9.7.0.tar.gz"
-  sha256 "affdb7a15ec34ee0174407f911ab70b646c7af01161818bbab4e1160b7eff720"
+  url "https://www.vtk.org/files/release/9.7/VTK-9.7.3.tar.gz"
+  sha256 "2077156a0464382b36e88cf105e8ac82117ac65ea7dc317c05e70480a28df27d"
   license "BSD-3-Clause"
-  compatibility_version 4
+  compatibility_version 5
   head "https://gitlab.kitware.com/vtk/vtk.git", branch: "master"
 
   livecheck do
@@ -13,22 +13,25 @@ class Vtk < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "80194316cbfc7986913ea6a69a46529322ba1dc0543e5d4ac3f39773b50f6e67"
-    sha256 cellar: :any, arm64_sequoia: "397b7a541ec513f3cb2f41474320b06a8ec3fac8121b349cf5a729c8de858e58"
-    sha256 cellar: :any, arm64_sonoma:  "67ba7684409eb1d2f77d15dc819a44e9edbc92c267cee308f461c6f0a6fe8a04"
-    sha256 cellar: :any, arm64_linux:   "e5974d3038b7cf18929f9701eb4b88aaa8765b62b6758f5a164408a62ccf2ba6"
-    sha256 cellar: :any, x86_64_linux:  "e202fef116ae131d60ed5afad83feec343c4315ef22bd019af8f1033f47dead4"
+    manifest_sha256 "72a6c3f7da7ca24334874a1dc84bc54d673e97114c7c0eacb2a9a79512fb0e92"
+    sha256 cellar: :any, arm64_golden_gate: "cbb96f14a1c3cc8f374c8b9d8fad9f17bc30a85351676fc2ed792184e7b998af"
+    sha256 cellar: :any, arm64_tahoe:       "0bd7525d23ead34293100ddd7edf4b41158f37de468833c267b6cd0881bde83a"
+    sha256 cellar: :any, arm64_sequoia:     "6b713a715dc6f8e636821e58b6e4e24cd7ef4d6e3cb1e96c9db545308ae658fe"
+    sha256 cellar: :any, arm64_linux:       "ed10d32af5a592052b15cb44a1e887bc95b0a61c7a6b3d226bee858b8595f58e"
+    sha256 cellar: :any, x86_64_linux:      "e7e0d944496643b57c5de114f2f549e495e79cec521c6c2de2c5f2db7254678f"
   end
 
   depends_on "cmake" => [:build, :test]
+  depends_on "eigen" => :build
+  depends_on "utf8cpp" => :build
   depends_on "pyqt" => :test
-  depends_on "boost"
+  depends_on "boost" => :no_linkage
   depends_on "cgns"
-  depends_on "double-conversion"
-  depends_on "eigen"
+  depends_on "fast_float" => :no_linkage
+  depends_on "fmt"
   depends_on "fontconfig"
   depends_on "freetype"
+  depends_on "gl2ps"
   depends_on "hdf5"
   depends_on "jpeg-turbo"
   depends_on "jsoncpp"
@@ -38,25 +41,25 @@ class Vtk < Formula
   depends_on "libtiff"
   depends_on "lz4"
   depends_on "netcdf"
-  depends_on "nlohmann-json"
+  depends_on "nlohmann-json" => :no_linkage
   depends_on "proj"
   depends_on "pugixml"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "qtbase"
   depends_on "qtdeclarative"
+  depends_on "scnlib"
   depends_on "sqlite"
   depends_on "theora"
-  depends_on "utf8cpp"
+  depends_on "verdict"
   depends_on "xz"
 
   uses_from_macos "expat", since: :sequoia
   uses_from_macos "libxml2"
 
   on_linux do
-    depends_on "gl2ps"
-    depends_on "libx11"
-    depends_on "libxcursor"
-    depends_on "mesa"
+    depends_on "libx11" => :no_linkage # dlopen by vtkX11Functions
+    depends_on "libxcursor" => :no_linkage # dlopen by vtkX11Functions
+    depends_on "mesa" => :no_linkage # dlopen by vtkglad
     depends_on "zlib-ng-compat"
   end
 
@@ -69,52 +72,32 @@ class Vtk < Formula
     resolves "https://gitlab.kitware.com/vtk/vtk/-/work_items/20014"
   end
 
-  def install
-    qml_plugin_dir = lib/"qml/VTK.#{version.major_minor}"
-    vtkmodules_dir = prefix/Language::Python.site_packages(python3)/"vtkmodules"
-    rpaths = [rpath, rpath(source: qml_plugin_dir), rpath(source: vtkmodules_dir)]
+  deny_network_access!
 
+  def install
+    vtkmodules_dir = prefix/Language::Python.site_packages(python3)/"vtkmodules"
+    rpaths = [rpath, rpath(source: vtkmodules_dir)]
+
+    # TODO: remove when VTK accepts fast_float 9, which its `SameMajorVersion` config rejects for 8.0.0
+    inreplace "ThirdParty/fast_float/CMakeLists.txt", "\n    VERSION \"8.0.0\"\n", "\n"
+
+    # Using bundled pegtl for 3.x API
     args = %W[
-      -DBUILD_SHARED_LIBS:BOOL=ON
-      -DCMAKE_INSTALL_RPATH:STRING=#{rpaths.join(";")}
-      -DCMAKE_DISABLE_FIND_PACKAGE_ICU:BOOL=ON
-      -DCMAKE_CXX_STANDARD=14
-      -DVTK_IGNORE_CMAKE_CXX11_CHECKS=ON
-      -DVTK_WRAP_PYTHON:BOOL=ON
-      -DVTK_PYTHON_VERSION:STRING=3
-      -DVTK_LEGACY_REMOVE:BOOL=ON
-      -DVTK_MODULE_ENABLE_VTK_InfovisBoost:STRING=YES
-      -DVTK_MODULE_ENABLE_VTK_InfovisBoostGraphAlgorithms:STRING=YES
-      -DVTK_MODULE_ENABLE_VTK_RenderingFreeTypeFontConfig:STRING=YES
-      -DVTK_MODULE_USE_EXTERNAL_VTK_cgns:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_doubleconversion:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_eigen:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_expat:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_freetype:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_hdf5:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_jpeg:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_jsoncpp:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_libharu:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_libproj:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_libxml2:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_lz4:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_lzma:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_netcdf:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_nlohmannjson:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_ogg:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_png:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_pugixml:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_sqlite:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_theora:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_tiff:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_utf8:BOOL=ON
-      -DVTK_MODULE_USE_EXTERNAL_VTK_zlib:BOOL=ON
-      -DPython3_EXECUTABLE:FILEPATH=#{python3}
-      -DVTK_GROUP_ENABLE_Qt:STRING=YES
-      -DVTK_QT_VERSION:STRING=6
+      -DBUILD_SHARED_LIBS=ON
+      -DCMAKE_INSTALL_RPATH=#{rpaths.join(";")}
+      -DPython3_EXECUTABLE=#{python3}
+      -DVTK_GROUP_ENABLE_Qt=YES
+      -DVTK_MODULE_ENABLE_VTK_InfovisBoost=YES
+      -DVTK_MODULE_ENABLE_VTK_InfovisBoostGraphAlgorithms=YES
+      -DVTK_MODULE_ENABLE_VTK_RenderingFreeTypeFontConfig=YES
+      -DVTK_MODULE_USE_EXTERNAL_VTK_exprtk=OFF
+      -DVTK_MODULE_USE_EXTERNAL_VTK_ioss=OFF
+      -DVTK_MODULE_USE_EXTERNAL_VTK_pegtl=OFF
+      -DVTK_MODULE_USE_EXTERNAL_VTK_token=OFF
+      -DVTK_USE_EXTERNAL=ON
+      -DVTK_VERSIONED_INSTALL=OFF
+      -DVTK_WRAP_PYTHON=ON
     ]
-    # External gl2ps causes failure linking to macOS OpenGL.framework
-    args << "-DVTK_MODULE_USE_EXTERNAL_VTK_gl2ps:BOOL=ON" unless OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
@@ -122,7 +105,7 @@ class Vtk < Formula
   end
 
   test do
-    vtk_dir = lib/"cmake/vtk-#{version.major_minor}"
+    vtk_dir = lib/"cmake/vtk"
     vtk_cmake_module = vtk_dir/"VTK-vtk-module-find-packages.cmake"
     assert_match Formula["boost"].version.major_minor_patch.to_s, vtk_cmake_module.read,
                  "VTK needs to be rebuilt against Boost!"

@@ -7,15 +7,26 @@ class Filebrowser < Formula
   head "https://github.com/filebrowser/filebrowser.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8789bd5961b8beb37f046a7adb9b17bd273d54f2207ad059cf30f660fc273028"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c055be1423a5a17e9877f6cb7d43f0a83adce33761f6e57b319c64020e04fba5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "46a7e990c3ea079ca1c181b17dd3c810552a2c08d8a49b465b7899ad9b92541f"
-    sha256 cellar: :any_skip_relocation, sonoma:        "19ab0bb605b587c78696d2a59d6d1b9300f65da1392c30b1ef6918458336e4a3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "639a8f3c6ab1e304030542e019c80a5d15f7d38fb872af02b10fd96e897a823e"
-    sha256 cellar: :any,                 x86_64_linux:  "6977f455d22496075ddc355d6b8dc41cb4c16afcfd938c16953c60432379b138"
+    manifest_sha256 "3d7390ea325538d0a0032ec17572dcf1340e7581bc6b45ad2ec65ac7943e123b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fad797c2f580c6ec91b61d5f5c224648c7902c3b7262b96a014f6ae6661f6040"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8789bd5961b8beb37f046a7adb9b17bd273d54f2207ad059cf30f660fc273028"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c055be1423a5a17e9877f6cb7d43f0a83adce33761f6e57b319c64020e04fba5"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "46a7e990c3ea079ca1c181b17dd3c810552a2c08d8a49b465b7899ad9b92541f"
+    sha256 cellar: :any_skip_relocation, sonoma:            "19ab0bb605b587c78696d2a59d6d1b9300f65da1392c30b1ef6918458336e4a3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "639a8f3c6ab1e304030542e019c80a5d15f7d38fb872af02b10fd96e897a823e"
+    sha256 cellar: :any,                 x86_64_linux:      "6977f455d22496075ddc355d6b8dc41cb4c16afcfd938c16953c60432379b138"
   end
 
+  deprecate! date: "2026-11-02", because: :repo_archived
+  disable! date: "2027-05-02", because: :repo_archived
+
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

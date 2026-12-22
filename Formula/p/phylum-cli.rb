@@ -8,12 +8,14 @@ class PhylumCli < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a5c41404363af5e2bb318cad8f06e8cd609343c3b4efaeca80516e070c5b26b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "953504f633a2d23202b0e33a9ba472be2b6a181c9c2987998b4e3eb3de1028e8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ff9f5c763d8accf8b1b12d99de451c6ac96d5bbdef58853f91fc4668c476e741"
-    sha256 cellar: :any_skip_relocation, sonoma:        "3bd8a1e2cb8065e893c93345403ef305ee324629f02269268325899f15101d46"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b5b7d147df44d98eae7c21b1eb90a6529a81209a11b197068c8da2172da8bd8c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "feac0ee8c27d884b9a2f4a04a1c240878b498abb40b0d050329b42b69a6d5bb0"
+    manifest_sha256 "22f50ee9aeb7ceff550d86f3820834bb8544cb70dd0258af9fbbef166ee95518"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5dceeb00592791ac487c2e268f73392b3bbf6c3aad79fd8497055c73eb74ca94"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5c41404363af5e2bb318cad8f06e8cd609343c3b4efaeca80516e070c5b26b6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "953504f633a2d23202b0e33a9ba472be2b6a181c9c2987998b4e3eb3de1028e8"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ff9f5c763d8accf8b1b12d99de451c6ac96d5bbdef58853f91fc4668c476e741"
+    sha256 cellar: :any_skip_relocation, sonoma:            "3bd8a1e2cb8065e893c93345403ef305ee324629f02269268325899f15101d46"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b5b7d147df44d98eae7c21b1eb90a6529a81209a11b197068c8da2172da8bd8c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "feac0ee8c27d884b9a2f4a04a1c240878b498abb40b0d050329b42b69a6d5bb0"
   end
 
   depends_on "protobuf" => :build
@@ -21,6 +23,12 @@ class PhylumCli < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

@@ -1,10 +1,11 @@
 class Librsvg < Formula
   desc "Library to render SVG files using Cairo"
   homepage "https://wiki.gnome.org/Projects/LibRsvg"
-  url "https://download.gnome.org/sources/librsvg/2.62/librsvg-2.62.3.tar.xz"
-  sha256 "7eb449b2722a768021356f66dfee3202c229b54ed4e6a70ce40c090e97ff16f2"
+  url "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.5.tar.xz"
+  sha256 "66c5f04477d5a7b12da2d14fc7d7f4773b43ad3db77746d97d5d4c53c9858b2d"
   license "LGPL-2.1-or-later"
   compatibility_version 1
+  head "https://gitlab.gnome.org/GNOME/librsvg.git", branch: "main"
 
   # librsvg doesn't use GNOME's "even-numbered minor is stable" version scheme.
   # This regex matches any version that doesn't have a 90+ patch version, as
@@ -15,13 +16,12 @@ class Librsvg < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "b8769a1f5e583a204f5ce8117510aed7983c30e9ba44409ed4808b9a3c0c70a6"
-    sha256 cellar: :any, arm64_sequoia: "101cf33b59bc629301de8539436c0577442904f7bcfdc800b8509638cea7ba17"
-    sha256 cellar: :any, arm64_sonoma:  "dfe5a2c9438be2c376b1ad0ce70c2153f29c889281ecffd9d2f90f685e74b51f"
-    sha256 cellar: :any, sonoma:        "97314d25a6d6e15df1c1e941a0810b16350c331ff3ab94c0226e4e17af91fce4"
-    sha256               arm64_linux:   "d71f9f3fe751631b0862dda045b97910e963e271b6322020486a07893fcfae84"
-    sha256               x86_64_linux:  "db841e68b4e089e86c34d8d4bd8f56a8f3e5189052ebfd3bdead7216bb7ef251"
+    manifest_sha256 "36f75e8740cb83909aa2353e4927f76d8b44ad4d3c8b978b31c586fc52010bbb"
+    sha256 cellar: :any, arm64_golden_gate: "e382db3a9f20903575ca1631583a430c76fdf85294c886e453985f69c4023324"
+    sha256 cellar: :any, arm64_tahoe:       "ecb88f33c2e88536dc8d980655270c42826df05273271a844c9ab866b6d86bd1"
+    sha256 cellar: :any, arm64_sequoia:     "56650ad19a086d9a6d4a6e0f5fb9ef08fe88de46832a48a4321a1b1a9ac6d3ec"
+    sha256 cellar: :any, arm64_linux:       "3870d808fc226f491285a7930789f0513c488a80d20c06d9133fc834c3d812d8"
+    sha256 cellar: :any, x86_64_linux:      "a898179652518e6f4837a40ff92daa24fa312b5f393fc67bd6309456d8222277"
   end
 
   depends_on "cargo-c" => :build
@@ -45,6 +45,12 @@ class Librsvg < Formula
     depends_on "libpng"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     gdk_pixbuf_moduledir = formula_opt_lib("gdk-pixbuf").glob("gdk-pixbuf-*/*/loaders").fetch(0)
     gdk_pixbuf_moduledir = prefix/gdk_pixbuf_moduledir.relative_path_from(formula_opt_prefix("gdk-pixbuf"))
@@ -52,6 +58,9 @@ class Librsvg < Formula
     # Set `RPATH` since `cargo-c` doesn't seem to.
     rpath_flags = [rpath, rpath(source: gdk_pixbuf_moduledir)].map { |rp| "-rpath,#{rp}" }
     ENV.append_to_rustflags "--codegen link-args=-Wl,#{rpath_flags.join(",")}" if OS.mac?
+
+    # Stop meson from dropping `HOMEBREW_PREFIX/lib` from the library `RPATH`
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{HOMEBREW_PREFIX}/lib" if OS.linux?
 
     # disable updating gdk-pixbuf cache, we will do this manually in post_install
     # https://github.com/Homebrew/homebrew/issues/40833

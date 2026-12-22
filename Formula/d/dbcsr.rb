@@ -1,18 +1,18 @@
 class Dbcsr < Formula
   desc "Distributed Block Compressed Sparse Row matrix library"
   homepage "https://cp2k.github.io/dbcsr/"
-  url "https://github.com/cp2k/dbcsr/releases/download/v2.10.0/dbcsr-2.10.0.tar.gz"
-  sha256 "3d897220fbb4498215331efad6905eb7744881b4cf04eb5c5fb4db7c48a56ef9"
+  url "https://github.com/cp2k/dbcsr/releases/download/v2.11.1/dbcsr-2.11.1.tar.gz"
+  sha256 "ad936ea6cb2276fbe97463d40b2424f4b0dddd1494f0c85c90657e867db50a65"
   license "GPL-2.0-or-later"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "c5798454cbb086db2eb403c97e99e4ca0e1ad983cc681af0e79b27ed2acbd2b9"
-    sha256 cellar: :any, arm64_sequoia: "b1c5d55767155b2079b91757aa030e8ff1c80afe2e7ab6dcaa34fd472c6bb1b6"
-    sha256 cellar: :any, arm64_sonoma:  "9d6310a8cb87492dee2e34d86d174d46d219a19873d62fe483ecbcf5572b98b6"
-    sha256 cellar: :any, sonoma:        "a43110decec753e33f4c1ee54d0f5d27b08e61c43e75aaf5d3d76e41a3ac76ca"
-    sha256 cellar: :any, arm64_linux:   "637d0f8cb9bd89c311c1c3715ba6cff6d9476e7e870eba5caef96ad35fac1d31"
-    sha256 cellar: :any, x86_64_linux:  "8ccb25d53cd0fc7d0c6758a4271cd2f75994ab6f10ad288303c6e30ed49faf6a"
+    manifest_sha256 "665ef39d9bec4e96d5d66b6387c8c2ba59435264af6ca8fa7744ce9d2b2c755d"
+    sha256 cellar: :any, arm64_golden_gate: "8471fc81468156e61dce8fdff322b3e6365a13f3633ef8639193b7df6e43578f"
+    sha256 cellar: :any, arm64_tahoe:       "3da383b4ef871dd46794abad94dc2489c8ea711069fbdc03d83f7b9761d87362"
+    sha256 cellar: :any, arm64_sequoia:     "7c52ca89e8b65af9bec85c8abd9c753bc3ceede9f1f69c2eafec08749685a1c1"
+    sha256 cellar: :any, arm64_linux:       "e75d3e1e949709679cdec13d70b35f77c5ae41ae3fbaaa801b324c36e5b28c0d"
+    sha256 cellar: :any, x86_64_linux:      "9c1af54491186f671535e8bb66376f5180e6fee7cab7919288f84fffcc5ee953"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -26,6 +26,8 @@ class Dbcsr < Formula
   on_macos do
     depends_on "libomp"
   end
+
+  allow_network_access! :test
 
   def install
     rm_r("tools/build_utils/fypp")

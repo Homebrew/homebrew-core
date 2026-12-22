@@ -4,6 +4,7 @@ class LibnetfilterConntrack < Formula
   url "https://www.netfilter.org/pub/libnetfilter_conntrack/libnetfilter_conntrack-1.1.1.tar.xz"
   sha256 "769d3eaf57fa4fbdb05dd12873b6cb9a5be7844d8937e222b647381d44284820"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url "https://www.netfilter.org/projects/libnetfilter_conntrack/downloads.html"
@@ -11,6 +12,7 @@ class LibnetfilterConntrack < Formula
   end
 
   bottle do
+    manifest_sha256 "ce3bab1087eb4583ecdde2433fab7746baf2074d0e643207f0d8a2f82390e19a"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "0c7acb47bfd4c7e21ee0d3d6454b387d8b74d13bd6fbbaf375ad85b405d3d132"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "af64ee07b344180676533bdd4b495741cf69afd3fd483c166e8d672cc414692e"
   end
@@ -19,6 +21,8 @@ class LibnetfilterConntrack < Formula
   depends_on "libmnl"
   depends_on "libnfnetlink"
   depends_on :linux
+
+  allow_network_access! :test
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args

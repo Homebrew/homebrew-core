@@ -1,10 +1,10 @@
 class OpenjdkAT8 < Formula
   desc "Development kit for the Java programming language"
   homepage "https://openjdk.org/"
-  url "https://github.com/openjdk/jdk8u/archive/refs/tags/jdk8u504-ga.tar.gz"
-  version "1.8.0-504"
+  url "https://github.com/openjdk/jdk8u/archive/refs/tags/jdk8u514-ga.tar.gz"
+  version "1.8.0-514"
   BUILD_NUMBER = "b01".freeze # Please update when a new GA release is available: https://wiki.openjdk.org/spaces/jdk8u/overview
-  sha256 "406a990606b3452485b1554d0b9463fa0ef8e34c70cd1033b54ff12dd9a2f611"
+  sha256 "99c43515f340937220fc99a99b43201809b7534b7821c41ce620a80fe2a07494"
   license "GPL-2.0-only"
 
   livecheck do
@@ -16,9 +16,9 @@ class OpenjdkAT8 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, sonoma:       "9db7c964ce0197b0b549a60888557737249bbd40a0622f9db38b7fa400050a9f"
-    sha256 cellar: :any, arm64_linux:  "e405a769ee7379ec5cfb4486de0942742a2dbf68098b85eaad1487c03da0007f"
-    sha256 cellar: :any, x86_64_linux: "588a7eeb97558af07b9d1443c0a543b35adb2332c8fff60eeb88a380ffea2bf9"
+    manifest_sha256 "89c263b5bd6b467bfbd9729a2fdb5ec9cba99db002194f25e55e3d09adda6fea"
+    sha256 cellar: :any, arm64_linux:  "a331826710d913c73a14714bbb6d4e07d4f1ef1806833940b0decd226dffcf5d"
+    sha256 cellar: :any, x86_64_linux: "501eff7c7fe494c77abc2a3760ae53defb8e48f67f82443445cb4a3eb238402b"
   end
 
   keg_only :versioned_formula
@@ -97,6 +97,9 @@ class OpenjdkAT8 < Formula
     type :unofficial
   end
   patch :p0, :DATA
+
+  # uses local ports during build process
+  allow_network_access! :build
 
   def install
     _, _, update = version.to_s.rpartition("-")

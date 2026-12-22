@@ -1,8 +1,8 @@
 class SuiteSparse < Formula
   desc "Suite of Sparse Matrix Software"
   homepage "https://people.engr.tamu.edu/davis/suitesparse.html"
-  url "https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/refs/tags/v7.14.0.tar.gz"
-  sha256 "c552c4b4bb7d0978796e57263a73295bca0c6b41ad137b45b4f264cfe9300fcb"
+  url "https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/refs/tags/v7.14.1.tar.gz"
+  sha256 "81e560e1f74546df139edb765b3f5bc865866da23062312ffe8fd821063c8397"
   license all_of: [
     "BSD-3-Clause",
     "LGPL-2.1-or-later",
@@ -19,26 +19,26 @@ class SuiteSparse < Formula
   end
 
   bottle do
-    sha256               arm64_tahoe:   "a3b1dfaacedb759181afb0ad110c359a89b5c705f107a6d65243998e515b6cfe"
-    sha256               arm64_sequoia: "57526f091043632c65fbcb851e716f6dc9febe7d81a81e044f1c1c6d16d4bb14"
-    sha256               arm64_sonoma:  "4e1d912df4f1b2bae2c72b3f729f398b50e5593d24e10c070a3fdc5a3d08681e"
-    sha256               sonoma:        "fdce115afffbd2eb6b871a6227a243d307fc5e340526f439aae3c93a899de5c7"
-    sha256 cellar: :any, arm64_linux:   "ecafb6094f68b500f8bba9694e46432e8ef35334f2f7327df8557db3142c0ea0"
-    sha256 cellar: :any, x86_64_linux:  "ebd703e7cb6a1e7af5704a0bc40020e67059f0989c8bb094b60e733f6f75b14f"
+    rebuild 1
+    manifest_sha256 "f934abd7079e87eefb86ba37db04f405e261382e7da237e21af4f39ef4405ea9"
+    sha256               arm64_golden_gate: "3687826825b545464078a37d460a688d755a0de50b5a8d44cf32761d3b7a3053"
+    sha256               arm64_tahoe:       "24fd62080d97f076644e233dde12b587a2ec1e0078ffd515dc391c82c96e7cc7"
+    sha256               arm64_sequoia:     "40786ce8e8f632b4536bfd9970d4a3ff5f476cc79e482702875e982001b27d4b"
+    sha256 cellar: :any, arm64_linux:       "968b1b4e76b0377ece9888becfd3b3abd8d19e6777eee5e50b34d7f089b78f13"
+    sha256 cellar: :any, x86_64_linux:      "a31d90920987265a2621624b15a831d33ea4ac7eb68288c0397cef30dc3fa1cb"
   end
 
   depends_on "cmake" => :build
   depends_on "gcc" # for gfortran
   depends_on "gmp"
   depends_on "mpfr"
+  depends_on "openblas"
 
   on_macos do
     depends_on "libomp"
   end
 
-  on_linux do
-    depends_on "openblas"
-  end
+  deny_network_access!
 
   def install
     # CMake FortranCInterface_VERIFY fails with LTO on Linux due to different GCC and GFortran versions

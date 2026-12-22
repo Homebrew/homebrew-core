@@ -1,17 +1,18 @@
 class Upx < Formula
   desc "Compress/expand executable files"
   homepage "https://upx.github.io/"
-  url "https://github.com/upx/upx/releases/download/v5.2.1/upx-5.2.1-src.tar.xz"
-  sha256 "a7d457be4ef942e46844ee8f301206b111394cbcbde3599747a6904c54ff116b"
+  url "https://github.com/upx/upx/releases/download/v5.3.1/upx-5.3.1-src.tar.xz"
+  sha256 "ece4a0cbbe9b6584de2e39d0d887b3ecdfd1648d5ad8e20266485a76de09c28a"
   license "GPL-2.0-or-later"
   head "https://github.com/upx/upx.git", branch: "devel"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dde87ba555dc9b24e4c337093235109f7781df57dcd42af79286eb0ff30a795a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7a1af9f665fb5da5e75ee81fbf95fa457547f0e5c2026e9b23ecad032950001f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a9e1325f4b2c8cadf6b21e5d01527f335c7219748bda8dcf2ec1531ae5b2e386"
-    sha256 cellar: :any,                 arm64_linux:   "3111006a975d93984ffc297256581bea3911802022b6f41822ceda31d91907c4"
-    sha256 cellar: :any,                 x86_64_linux:  "272032481c3420582258ab2681d61a8f0c6ac99d17c0c02374a1d72a67c161b3"
+    manifest_sha256 "dcfe5404b852864f61765fe5642104a4f620b46d0e61086516eab291c82797e2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "05ba4b8d1f7cd2a086a2a040286030869908f4abc91ea2d6d33069dff185ce06"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fe0b409ae9aca68b7444bb564f9fa4ad6370fcd4ba85dabc8e304b474bcf6b57"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "050444ba5db9f251f4caa2f37e4113a926d08cf958e939d6c7c356dcc9708189"
+    sha256 cellar: :any,                 arm64_linux:       "e9a4a532dbd7305bbb9a1c6112bae91b10218ddef6c8c0f47d3c98b26b363bbd"
+    sha256 cellar: :any,                 x86_64_linux:      "beae33c02c9a859fe4023d974785db478bdbce6954eb5ba0300cb4aad16387e0"
   end
 
   depends_on "cmake" => :build
@@ -20,6 +21,8 @@ class Upx < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

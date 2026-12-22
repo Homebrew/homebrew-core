@@ -1,21 +1,26 @@
 class GitPages < Formula
   desc "Scalable static site server for Git forges"
   homepage "https://codeberg.org/git-pages/git-pages"
-  url "https://codeberg.org/git-pages/git-pages/releases/download/v0.9.1/git-pages-src.zip"
-  sha256 "f9c71aa5be211cbd7e03637ec7455e124e05e5cabb040f09e05e188358c2ea00"
+  url "https://codeberg.org/git-pages/git-pages/releases/download/v0.10.2/git-pages-src.zip"
+  sha256 "bfbb4cd1e5481a051cc513ad1c0a1e9e6220f2403fe9f1311cd1207404aeed3d"
   license "0BSD"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "47884eb988b8c1f9f67b31f70019edb23cf062464f3f24decbab3033aaee5181"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "61dc595ab2e2c4ee6c9499e4c141563ecabd4b704822c16b485617572e7cb082"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b0a5bc464ffe4131cbaef9b9114994b1932023fdef5c09ef959dadea84af3a38"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2ca54050c1ce211edaf0cdee3bdd645dae7e06dfc48e5e552bffaa26e9f447d4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4570a841130d38a14b786237304933149a547aa519d74280ac1c2c06640cda18"
-    sha256 cellar: :any,                 x86_64_linux:  "c2804e9c8cebc738376f632c73cb9f85dc58a38a1d0435f2ad6838c778cf74ff"
+    manifest_sha256 "3504559272172c63f25fc059630cc03f68b976e3d89ba83ccfc45468b93724b2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "717c370e16c4efe09430e51cd36f88c817182040eb687568aa6f65d491298f0a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f5160ebff8ff66dfd775a0df289088f8438d6dbb2c9855653ec85f3a2c52bdeb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a3346850520b2df6657e39d99a4abc9a1eedea8181c52559cf136bb24aecf82d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3de65f0cbec5e0f657719e2214e02f5cf938f68a0b91029997a014e4b714f20d"
+    sha256 cellar: :any,                 x86_64_linux:      "2cff6a7e94b7850e264d3848c8b2bfbc0d188018b07018df9d1e9c7f2d3fc37d"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
@@ -32,12 +37,12 @@ class GitPages < Formula
 
     ENV["PAGES_INSECURE"] = "1"
 
-    spawn bin/"git-pages"
+    with_test_process(bin/"git-pages") do
+      sleep 2
+      system "curl", "http://127.0.0.1:#{port}", "-X", "PUT", "-d", "https://codeberg.org/git-pages/git-pages.git"
 
-    sleep 2
-    system "curl", "http://127.0.0.1:#{port}", "-X", "PUT", "-d", "https://codeberg.org/git-pages/git-pages.git"
-
-    sleep 2
-    assert_equal "It works!\n", shell_output("curl http://127.0.0.1:#{port}")
+      sleep 2
+      assert_equal "It works!\n", shell_output("curl http://127.0.0.1:#{port}")
+    end
   end
 end

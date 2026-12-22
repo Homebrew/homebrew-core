@@ -1,8 +1,8 @@
 class Dnscontrol < Formula
   desc "Synchronize your DNS to multiple providers from a simple DSL"
   homepage "https://dnscontrol.org/"
-  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.0.3.tar.gz"
-  sha256 "a5a9d5949f3bbbd738a714e51d0fecc15fc0446601ff852cceb142a593aee0cd"
+  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.13.0.tar.gz"
+  sha256 "e08efc1338f3221fdd0cea8aad6f5c9d6859379093200046d2607c127dd6fec7"
   license "MIT"
   version_scheme 1
   head "https://github.com/DNSControl/dnscontrol.git", branch: "main"
@@ -16,14 +16,21 @@ class Dnscontrol < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3d35e959829f4602f2d9ef5e6189da5b029ec46e3583584fdc559aa46176c24a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e9d1cb38c961f9fe1823392d8e61a44c0628872e2ab1df9c07f688c5eeca7777"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c217faf501b4a6356a656838ee814da59d97235ba1d5169d078a627644d74e44"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "45338af3f642d7fedf67077da62ecdf8e4e9049cb1be6493e9c7907fe98f2060"
-    sha256 cellar: :any,                 x86_64_linux:  "a2360a9ec568352a65db17c920bf25b3d251a0776b91f8abb7624622bc105910"
+    manifest_sha256 "b1d4c7bbc253cd80a957254b93cfede8752fe7ce9e5a0209c282d64d40f87239"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a4421bf79649aa6db41a616f60d4e5469d767602fbebceb7ce26aacb0d5ad586"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d02602eb359227807e126e2a2fbff059c8e97fbb4fb33060226beb85457f9fd7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bce2f8010358ced7faf9b91fa20c6f54d24510fe3f23e55bf1ecfbbf52f8446f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c8b27b58840246837a647bb7d70b9305a31e2230c97b39411d554790d08f3d5d"
+    sha256 cellar: :any,                 x86_64_linux:      "0d4a88e2f6b76c4ae346680012b6a801a89ccda4f73c060264d68b1d9c7042aa"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/DNSControl/dnscontrol/v#{version.major}/pkg/version.version=#{version}]

@@ -12,15 +12,23 @@ class ImmichGo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ffb24c673722ada9e0aeb7c771a2c088ad54c7980d59083de38d3d1e1edd65c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ffb24c673722ada9e0aeb7c771a2c088ad54c7980d59083de38d3d1e1edd65c9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ffb24c673722ada9e0aeb7c771a2c088ad54c7980d59083de38d3d1e1edd65c9"
-    sha256 cellar: :any_skip_relocation, sonoma:        "36d8ce999b1bcabc12e8b82dd3d447949d5c44759a7cd34a2018092ec6cc9ee5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "084b77b1f63518f4ef40e0f5f872b1fc2914765e8011618cb7abf48fec624f64"
-    sha256 cellar: :any,                 x86_64_linux:  "f3b8aceb220fbd5b6b0d2efc3b6b0401aa35cfac7ac074a56e713d2ebda4f181"
+    manifest_sha256 "bb8281a1f0efee866d2f12512e6f0d8d8213a1b90d3481c6b6817ce627f4af45"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c240c2e78c6095d67c7004e1a25dca816c81d5209a502cfc06ca51e6f41c61c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ffb24c673722ada9e0aeb7c771a2c088ad54c7980d59083de38d3d1e1edd65c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ffb24c673722ada9e0aeb7c771a2c088ad54c7980d59083de38d3d1e1edd65c9"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ffb24c673722ada9e0aeb7c771a2c088ad54c7980d59083de38d3d1e1edd65c9"
+    sha256 cellar: :any_skip_relocation, sonoma:            "36d8ce999b1bcabc12e8b82dd3d447949d5c44759a7cd34a2018092ec6cc9ee5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "084b77b1f63518f4ef40e0f5f872b1fc2914765e8011618cb7abf48fec624f64"
+    sha256 cellar: :any,                 x86_64_linux:      "f3b8aceb220fbd5b6b0d2efc3b6b0401aa35cfac7ac074a56e713d2ebda4f181"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/simulot/immich-go/app.Version=#{version}"

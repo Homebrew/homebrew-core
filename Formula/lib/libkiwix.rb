@@ -1,25 +1,24 @@
 class Libkiwix < Formula
   desc "Common code base for all Kiwix ports"
   homepage "https://github.com/kiwix/libkiwix"
-  url "https://github.com/kiwix/libkiwix/archive/refs/tags/14.2.1.tar.gz"
-  sha256 "cff1eb06d62ab42e1720a49f473b7d9364f02ee77a8a455c9adb26db419e0fff"
+  url "https://github.com/kiwix/libkiwix/archive/refs/tags/15.0.0.tar.gz"
+  sha256 "52bb7558f8988eaf5e9bffe63068ab573221c8cafe551e39d12e66c25f0dd373"
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "1a163b339857896a25e7ca137ea5b89b9e694b373504ff96e4c0ce54571cb415"
-    sha256 cellar: :any, arm64_sequoia: "39923d9fa6b7814243a0f16bde23b4748f8a22d6700b1b3e60a522e603bd2a53"
-    sha256 cellar: :any, arm64_sonoma:  "f1459f38b2a666ee732745d1b3f721387effe6eabac795d9032787268f29255a"
-    sha256 cellar: :any, sonoma:        "36b65cfdc8f4a14eec5306166e155ad619ae44daa3fe82d55294978fd7e0b221"
-    sha256               arm64_linux:   "7136c54709fc11a9c35aa4ad5ca1935eb99decbb4cbc534ab09ce9a9d0935378"
-    sha256               x86_64_linux:  "6757a377743d2dd7fc5a7a51872dad662f04e2448d5ad313a2e46bf883f44024"
+    manifest_sha256 "ed552a8a962ae0dedcb6597e669655c1fe6978b60542e15c23f8777105f7994d"
+    sha256 cellar: :any, arm64_golden_gate: "7ae4d66a3dcb7b3916f394313893637eff9d32ed92c784b2655ae19f0bde5fcf"
+    sha256 cellar: :any, arm64_tahoe:       "d7cb6e659751e2e9d39cdf2fd23f47c437d65df462d1c1b1e643d77f6eb570f4"
+    sha256 cellar: :any, arm64_sequoia:     "2eea7c0f74088a2e17e0e2765a7c7f32fb3481b05f0fdf661e8d17fb450eef26"
+    sha256 cellar: :any, arm64_linux:       "55e48d63be939e58005bb520f5495607824355eec60423a60345f20d2b40d40d"
+    sha256 cellar: :any, x86_64_linux:      "e6e9de82fe25a7eab75c51a82b27a5743db72ac86b1e3e6179ff2e49aca357bd"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libmicrohttpd"
   depends_on "libzim"
   depends_on "pugixml"
@@ -38,6 +37,8 @@ class Libkiwix < Formula
     sha256 "acd66359feb4318b421f9574cfc5a511133a77d916d0b13c7caa3783c0bfe167"
   end
 
+  deny_network_access!
+
   def install
     resource("mustache").stage do
       (buildpath/"mustache").install "mustache.hpp"
@@ -45,7 +46,7 @@ class Libkiwix < Formula
 
     ENV.append_to_cflags "-I#{buildpath}/mustache"
 
-    system "meson", "setup", "build", *std_meson_args
+    system "meson", "setup", "build", "-Dwerror=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end
@@ -64,26 +65,22 @@ class Libkiwix < Formula
         auto lib = kiwix::Library::create();
         if (lib->getBookCount(true, true) != 0) return 1;
 
-        // Parse a library XML string and verify book metadata is stored correctly
-        const std::string xml = R"(
-          <library version="1.0">
-            <book id="test-id-001"
-                  path="test.zim"
-                  url="https://example.com/test.zim"
-                  title="Test Book Title"
-                  language="eng"
-                  creator="Test Creator"
-                  publisher="Test Publisher"
-                  date="2024-01-01"
-                  name="test_zim"
-                  articleCount="42"
-                  mediaCount="5"
-                  size="1024">
-            </book>
-          </library>)";
+        // Parse an OPDS feed and verify book metadata is stored correctly
+        const std::string opds = R"(
+          <feed xmlns="http://www.w3.org/2005/Atom">
+            <entry>
+              <id>urn:uuid:test-id-001</id>
+              <title>Test Book Title</title>
+              <name>test_zim</name>
+              <language>eng</language>
+              <author><name>Test Creator</name></author>
+              <articleCount>42</articleCount>
+              <link rel="http://opds-spec.org/acquisition/open-access" href="https://example.com/test.zim" />
+            </entry>
+          </feed>)";
 
         kiwix::Manager manager(lib);
-        if (!manager.readXml(xml, true, "", true)) return 1;
+        if (!manager.readOpds(opds, "")) return 1;
         if (lib->getBookCount(true, true) != 1) return 1;
 
         kiwix::Book book = lib->getBookByIdThreadSafe("test-id-001");
@@ -96,7 +93,7 @@ class Libkiwix < Formula
       }
     CPP
 
-    icu4c = Formula["icu4c@78"]
+    icu4c = Formula["icu4c@79"]
     system ENV.cxx, "test.cpp", "-std=c++17", "-o", "test", "-I#{include}", "-I#{icu4c.opt_include}",
                     "-L#{lib}", "-L#{icu4c.opt_lib}", "-lkiwix"
 

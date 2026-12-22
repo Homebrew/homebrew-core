@@ -1,9 +1,9 @@
 class Spidermonkey < Formula
   desc "JavaScript-C Engine"
   homepage "https://spidermonkey.dev"
-  url "https://archive.mozilla.org/pub/firefox/releases/140.15.0esr/source/firefox-140.15.0esr.source.tar.xz"
-  version "140.15.0"
-  sha256 "358bb03c550f95172f1e31694e4287da3411560df91e931cb25210efdf90e524"
+  url "https://archive.mozilla.org/pub/firefox/releases/153.9.0esr/source/firefox-153.9.0esr.source.tar.xz"
+  version "153.9.0"
+  sha256 "ddfc6ee6a3c1ee1af70630a09e1273325dfaec3de3ee42dd56e0c5397b04fd56"
   license "MPL-2.0"
   compatibility_version 1
   head "https://hg.mozilla.org/mozilla-central", using: :hg
@@ -16,18 +16,19 @@ class Spidermonkey < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "63988f16dae980764e907c8d148a31d806b498f72b06b64778ec5c2f316f789c"
-    sha256 cellar: :any, arm64_sequoia: "42d82a7079cbe5321001d90eeb26bfe98f9b007f02e0207cfeae4f7fb843bc35"
-    sha256 cellar: :any, arm64_sonoma:  "ebbebdd9bb9a24caedea935b3eb39a3c76efc8257caea9f6b49936f1d10fa444"
-    sha256               arm64_linux:   "27787fd83fa8cf79c3a505cc73274c719e03931b11353fdf5de22d60e66fe4c6"
-    sha256               x86_64_linux:  "02f360861cf02f95e13a074716f8748d4ebf12654ffd5f004a9082f4b8d6c576"
+    manifest_sha256 "f0f6f0f7585fd265149987132def43fd6dcff05d1a61ced21f1f22df7a34ff22"
+    sha256 cellar: :any, arm64_golden_gate: "dc76343c8e5f786af553b2e0e857f429a9f3fd917a01fd6c51e1850c251ef949"
+    sha256 cellar: :any, arm64_tahoe:       "aaad1352f5c42178b5628b5cc77e5268d59d76dd9de432b312d2c87773269e64"
+    sha256 cellar: :any, arm64_sequoia:     "40283bede7a23961d908641bb6355817545fbe033ed14e5a3f9869e7cd55bc28"
+    sha256               arm64_linux:       "18ad4e7db91447140e7c287268f77df782118aed7ad2359a46b1a5405b88e25b"
+    sha256               x86_64_linux:      "5d92138a3084aba8f057633699f09bf51ec569b0ce6aeb7d772322d727f3a92b"
   end
 
   depends_on "cbindgen" => :build
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "rust" => :build
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "nspr"
   depends_on "readline"
 
@@ -72,35 +73,9 @@ class Spidermonkey < Formula
     resolves "https://bugzilla.mozilla.org/show_bug.cgi?id=1973994"
   end
 
-  # Backport support for Python 3.14
-  patch do
-    url "https://github.com/mozilla-firefox/firefox/commit/d497aa4f770ca02f6083e93b94996a8fe32c2ff4.patch?full_index=1"
-    sha256 "026f91a56cd60907a87c62dd4143eac8300d6fc7433b94888229c632a43c34bf"
-    type :backport
-    resolves "https://bugzilla.mozilla.org/show_bug.cgi?id=1969769"
-  end
-
-  # Fix Rust target detection for OpenEmbedded Linux.
-  # TODO: Check resolution in https://bugzilla.mozilla.org/show_bug.cgi?id=2068494
-  # Fixes:
-  # checking for rust host triplet...
-  # ERROR: Don't know how to translate x86_64-pc-linux-gnu for rustc
-  patch :DATA
-
   def install
     ENV.runtime_cpu_detection
     ENV.O3 if DevelopmentTools.clang_build_version >= 1500 # lld doesn't support -Os
-
-    # Vendored encoding_rs 0.8.35 fails to build with rust 1.95 (Mask::select moved
-    # to a trait method). Use cargo's `[patch.crates-io]` to redirect to the upstream
-    # commit that fixes it (https://github.com/hsivonen/encoding_rs/pull/130).
-    File.open(".cargo/config.toml.in", "a") do |f|
-      f.puts <<~TOML
-
-        [patch.crates-io]
-        encoding_rs = { git = "https://github.com/hsivonen/encoding_rs", rev = "dc06d71cb14390433bcd5a78975cbe7a29e47333" }
-      TOML
-    end
 
     if OS.mac?
       inreplace "build/moz.configure/toolchain.configure" do |s|
@@ -111,28 +86,32 @@ class Spidermonkey < Formula
       end
     end
 
-    mkdir "brew-build" do
-      args = %W[
-        --prefix=#{prefix}
-        --enable-hardening
-        --enable-optimize
-        --enable-readline
-        --enable-release
-        --enable-rust-simd
-        --enable-shared-js
-        --disable-bootstrap
-        --disable-debug
-        --disable-jemalloc
-        --with-intl-api
-        --with-system-icu
-        --with-system-nspr
-        --with-system-zlib
-      ]
+    # https://firefox-source-docs.mozilla.org/js/build.html
+    ENV["MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE"] = "none"
+    ENV["MOZCONFIG"] = mozconfig = buildpath/"mozconfig"
+    mozconfig.write <<~EOS
+      # Build the JS shell and shared library
+      ac_add_options --enable-project=js
+      ac_add_options --enable-shared-js
+      ac_add_options --prefix=#{prefix}
 
-      system "../js/src/configure", *args
-      ENV.deparallelize { system "make" }
-      system "make", "install"
-    end
+      # Features, optimisations, etc.
+      ac_add_options --disable-bootstrap
+      ac_add_options --disable-debug
+      ac_add_options --disable-jemalloc
+      ac_add_options --enable-hardening
+      ac_add_options --enable-optimize
+      ac_add_options --enable-readline
+      ac_add_options --enable-release
+      ac_add_options --enable-rust-simd
+      ac_add_options --with-intl-api
+      ac_add_options --with-system-icu
+      ac_add_options --with-system-nspr
+      ac_add_options --with-system-zlib
+    EOS
+
+    system "./mach", "build"
+    system "./mach", "install"
 
     rm(lib/"libjs_static.ajs")
 
@@ -140,9 +119,8 @@ class Spidermonkey < Formula
     bin.install_symlink "js#{version.major}" => "js"
 
     # Avoid writing nspr's versioned Cellar path in js*-config
-    inreplace bin/"js#{version.major}-config",
-              Formula["nspr"].prefix.realpath,
-              formula_opt_prefix("nspr")
+    nspr_prefix = formula_opt_prefix("nspr")
+    inreplace bin/"js#{version.major}-config", nspr_prefix.realpath, nspr_prefix
   end
 
   test do
@@ -152,36 +130,3 @@ class Spidermonkey < Formula
     assert_equal "hello", shell_output("#{bin}/js #{path}").strip
   end
 end
-
-__END__
-diff --git a/build/moz.configure/rust.configure b/build/moz.configure/rust.configure
---- a/build/moz.configure/rust.configure
-+++ b/build/moz.configure/rust.configure
-@@ -410,7 +410,14 @@ def detect_rustc_target(
-             return narrowed[0].rust_target
-
--        # Finally, see if the vendor can be used to disambiguate.
--        narrowed = [c for c in candidates if c.target.vendor == host_or_target.vendor]
-+        # Finally, see if the vendor can be used to disambiguate. Autoconf uses
-+        # "pc" where Rust uses "unknown" for generic targets.
-+        vendor_aliases = {"unknown": ("pc",)}
-+        narrowed = [
-+            c
-+            for c in candidates
-+            if c.target.vendor == host_or_target.vendor
-+            or host_or_target.vendor in vendor_aliases.get(c.target.vendor, ())
-+        ]
-         if len(narrowed) == 1:
-             return narrowed[0].rust_target
-
-diff --git a/python/mozbuild/mozbuild/test/configure/test_toolchain_configure.py b/python/mozbuild/mozbuild/test/configure/test_toolchain_configure.py
---- a/python/mozbuild/mozbuild/test/configure/test_toolchain_configure.py
-+++ b/python/mozbuild/mozbuild/test/configure/test_toolchain_configure.py
-@@ -1881,6 +1881,7 @@ def gen_invoke_rustc(version, rustup_wrapper=False):
-                 "x86_64-fortanix-unknown-sgx",
-                 "x86_64-fuchsia",
-                 "x86_64-linux-android",
-+                "x86_64-oe-linux-gnu",
-                 "x86_64-pc-nto-qnx710",
-                 "x86_64-pc-solaris",
-                 "x86_64-pc-windows-gnu",

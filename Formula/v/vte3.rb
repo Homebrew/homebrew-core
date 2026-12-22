@@ -1,19 +1,19 @@
 class Vte3 < Formula
   desc "Terminal emulator widget used by GNOME terminal"
   homepage "https://wiki.gnome.org/Apps/Terminal/VTE"
-  url "https://download.gnome.org/sources/vte/0.84/vte-0.84.1.tar.xz"
-  sha256 "aca1caa8478aebcdbb1d67897fb3511eb7601debae6810e16a15b6fa25f31ac8"
+  url "https://download.gnome.org/sources/vte/0.84/vte-0.84.3.tar.xz"
+  sha256 "eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d"
   license "LGPL-2.0-or-later"
   revision 1
   compatibility_version 1
 
   bottle do
-    sha256 arm64_tahoe:   "248d1049a6a3575a169de7a8dec106879bd17469ad23c7d36fd0ba23eeced75f"
-    sha256 arm64_sequoia: "e9b68c5c927bf676bcb49eff5a0c7df93928cd5239d56e2199f294727d61cd66"
-    sha256 arm64_sonoma:  "68ba7eb19399dc7e938bbbdde11e3033fc3f1cfa499456619c2feab968324421"
-    sha256 sonoma:        "d446f562a18f69ba755b4b57d95b79cb959263e7ef0a56799c92232fdb8ffa82"
-    sha256 arm64_linux:   "b64df1c672df535241644922208d379b3cd31cf29eadaca6e74080fb5989c24b"
-    sha256 x86_64_linux:  "24f5df0e9ad79cdebc13a80f8bf1605552e4a3cd2b8976024b5b2d6e92e882a2"
+    manifest_sha256 "76a3e4d66bc473b23214815deb84f3323ea61857e5f80f0bf61f3ed001713c43"
+    sha256 arm64_golden_gate: "85cb1c4f27577cbe1b06643275c7a527115af87a7692aa84abd17e9c30e54c60"
+    sha256 arm64_tahoe:       "0efc6fe179ebffd0808fd8b4dd08e9e1b214a5a9ffb47d3561da7cc57d90b9c8"
+    sha256 arm64_sequoia:     "7ce429bd534279a14084498f8c231761bda26a6a3768c70a55e70c53a33ddca6"
+    sha256 arm64_linux:       "c74b370d7623bb0df6fc2133fc9ade82cc1ecd5d233f830dc872da73ec55a537"
+    sha256 x86_64_linux:      "e06ed7092ea450beaa9d4d2bc5c6eeaaa5eb122ee5b5496748961374cf51f040"
   end
 
   depends_on "fast_float" => :build
@@ -33,7 +33,7 @@ class Vte3 < Formula
   depends_on "graphene"
   depends_on "gtk+3"
   depends_on "gtk4"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "lz4"
   depends_on "pango"
   depends_on "pcre2"
@@ -61,6 +61,8 @@ class Vte3 < Formula
     version "13"
     cause "Requires C++23 std::out_ptr"
   end
+
+  deny_network_access!
 
   def install
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"

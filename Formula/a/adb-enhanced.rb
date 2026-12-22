@@ -3,20 +3,21 @@ class AdbEnhanced < Formula
 
   desc "Swiss-army knife for Android testing and development"
   homepage "https://ashishb.net/tech/introducing-adb-enhanced-a-swiss-army-knife-for-android-development/"
-  url "https://files.pythonhosted.org/packages/4b/4f/4dcfc75d66d3c9c8c5cb5fc4c41b371074a7a646f64e271fd847947b2278/adb_enhanced-2.11.0.tar.gz"
-  sha256 "d93693f8156d4a86233c0b9a23e63efa54501556b783c2d87482c467ac1837d6"
+  url "https://files.pythonhosted.org/packages/15/98/64a9e67f5917396f5165861f7860690d0192dc3b392a70db00274d3d961a/adb_enhanced-2.12.0.tar.gz"
+  sha256 "d477de8246c27e0308eeee952a5768a5844ff5c8a027d62ea40fbeb9e57e3ab4"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6d00176927b96d547a6579739834f8925e3ab4132eb898631f996bbf8c26dcdc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f79edf6fa8a861ec1f19192e5f1d715ac8ad36ada265e6f49c0345b660635d35"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f284de36dc8dcd26df93a18b13d231ce59f9c66a2027fd6f5927a33112d87910"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d57ab3c3312007e97c629899ba51f2ddd8bbcb9d90269943521856f6abea04df"
-    sha256 cellar: :any,                 arm64_linux:   "5af0f291acf2fd43f30390911da70e9431b2346b7ad0464a9f44dd040fea6659"
-    sha256 cellar: :any,                 x86_64_linux:  "46ef7a3f5b7ef7b11bbdcd839c6bd5e3bec82436309203abe61145890e530898"
+    rebuild 1
+    manifest_sha256 "86641090e30a9cd2359aa81e69d306ab309fcbac34a50d23d8c7109ab3f361f1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "483ae064e1044b73fe4076051e261e85332cb745a29f9be3561d2ebbcbee4bd2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "828e688eda04f785d63146b9a2862b08150e1905412c3ac7d7547df5bcb30667"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5411a417913761684367ee2ab03c8b9c71d5286cb29c4c7581246cd0f6e81b08"
+    sha256 cellar: :any,                 arm64_linux:       "57d61f392815522628dab768f27ef72e56e02db926124bcae1ad7e00e405a5e4"
+    sha256 cellar: :any,                 x86_64_linux:      "11ddbadaf4cfb6db7a8a4e760dec0f0facea60f8a7f9451c9e1d2a4473f0a8fe"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "docopt" do
     url "https://files.pythonhosted.org/packages/a2/55/8f8cab2afd404cf578136ef2cc5dfb50baa1761b68c9da1fb1e4eed343c9/docopt-0.6.2.tar.gz"
@@ -30,7 +31,7 @@ class AdbEnhanced < Formula
 
   # Although the virtualenv_install_with_resources uses the package resources listed above,
   # pip still needs to fetch the project's chosen build system via the network.
-  deny_network_access! [:postinstall, :test]
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

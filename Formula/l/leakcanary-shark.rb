@@ -6,10 +6,18 @@ class LeakcanaryShark < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "e3521abdff3f8e4169d7222e3bb38eab9a1d065be899acc362850464b7e73056"
     sha256 cellar: :any_skip_relocation, all: "0cebacc85e3f690e603a7f298e342d248c5ed6068da7edff8cfac07d4c59ab43"
   end
 
   depends_on "openjdk"
+
+  resource "homebrew-sample_hprof", :test do
+    url "https://github.com/square/leakcanary/raw/v2.6/shark-android/src/test/resources/leak_asynctask_m.hprof"
+    sha256 "7575158108b701e0f7233bc208decc243e173c75357bf0be9231a1dcb5b212ab"
+  end
+
+  deny_network_access!
 
   def install
     # Remove Windows scripts
@@ -20,11 +28,6 @@ class LeakcanaryShark < Formula
   end
 
   test do
-    resource "homebrew-sample_hprof" do
-      url "https://github.com/square/leakcanary/raw/v2.6/shark-android/src/test/resources/leak_asynctask_m.hprof"
-      sha256 "7575158108b701e0f7233bc208decc243e173c75357bf0be9231a1dcb5b212ab"
-    end
-
     testpath.install resource("homebrew-sample_hprof")
     assert_match "1 APPLICATION LEAKS",
                  shell_output("#{bin}/shark-cli --hprof ./leak_asynctask_m.hprof analyze").strip

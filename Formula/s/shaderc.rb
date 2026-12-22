@@ -2,55 +2,56 @@ class Shaderc < Formula
   desc "Collection of tools, libraries, and tests for Vulkan shader compilation"
   homepage "https://github.com/google/shaderc"
   license "Apache-2.0"
+  compatibility_version 1
 
   stable do
-    url "https://github.com/google/shaderc/archive/refs/tags/v2026.3.tar.gz"
-    sha256 "ee493ccf1b3038b4ef2fe024664c5eb2dc4bcc1f6b05b33e3909de0e19c81024"
+    url "https://github.com/google/shaderc/archive/refs/tags/v2026.5.tar.gz"
+    sha256 "3fc77a44b18ab866009575675fb0cfd0c2953677d78d78e99b787f898c8b0d4b"
 
     resource "glslang" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/glslang.git",
-          revision: "168d452a4f460d24b588fed08477a81c44ee27a1"
-      version "168d452a4f460d24b588fed08477a81c44ee27a1"
+          revision: "d1af4663be4afac702c852479b233a93272165b9"
+      version "d1af4663be4afac702c852479b233a93272165b9"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
-        regex(/["']glslang_revision["']:\s*["']([0-9a-f]+)["']/i)
+        regex(/["']glslang_revision["']:\s*["'](\h+)["']/i)
       end
     end
 
     resource "spirv-headers" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/SPIRV-Headers.git",
-          revision: "29981f65241605e08b0ede4cfeb999fe3b723c6a"
-      version "29981f65241605e08b0ede4cfeb999fe3b723c6a"
+          revision: "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
+      version "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
-        regex(/["']spirv_headers_revision["']:\s*["']([0-9a-f]+)["']/i)
+        regex(/["']spirv_headers_revision["']:\s*["'](\h+)["']/i)
       end
     end
 
     resource "spirv-tools" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/SPIRV-Tools.git",
-          revision: "b707790a898e44038547df54580022fc1cf89c3d"
-      version "b707790a898e44038547df54580022fc1cf89c3d"
+          revision: "bae21b0eccf2959ae63addd37723403a30eb1070"
+      version "bae21b0eccf2959ae63addd37723403a30eb1070"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
-        regex(/["']spirv_tools_revision["']:\s*["']([0-9a-f]+)["']/i)
+        regex(/["']spirv_tools_revision["']:\s*["'](\h+)["']/i)
       end
     end
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "7040868fd148b36391a8be834c7d4ab8b9d3920256fd4a56c5cc78ef5276f3ee"
-    sha256 cellar: :any, arm64_sequoia: "3219fb7fb97e2dc3802876ec60e54dca44087e67baa7b41931362836c1caf55a"
-    sha256 cellar: :any, arm64_sonoma:  "4606ca8a9125ff47f9c62737c21772a8dd6796801c9418b16e8b757ac335cf3e"
-    sha256 cellar: :any, sonoma:        "56086be512d92867582d5a72558cc524cab54f6c32a95df6606caedd007d79b0"
-    sha256 cellar: :any, arm64_linux:   "48744e766e773a7d4c82d887cea10dc8e06554bb2d0015bf708e9c9c2fd3ebd5"
-    sha256 cellar: :any, x86_64_linux:  "e50d0d6295ad438e3f122127952bc7f1f76474d68dedc259ca8a8b5e94f0e1e9"
+    manifest_sha256 "b8416ded5dbe21054003c3223298c119703cbb39cac44e456f04da238df2f80a"
+    sha256 cellar: :any, arm64_golden_gate: "c5e698726ddd1d198bed0bb98629a368d806734807693cbdb6a4442e44013249"
+    sha256 cellar: :any, arm64_tahoe:       "4779bec027f8999f8809b0b5e9ffef6f9828e732edf3f3dc9e175db6a55a237a"
+    sha256 cellar: :any, arm64_sequoia:     "30d5ab5629449818562e3b09e75e545978a2111ec7074e3b9fc3af2e44a89d62"
+    sha256 cellar: :any, arm64_linux:       "c159abd6ffd984748184f02860f9bf3758d84b4c1af0d1cd560c2762fb519d00"
+    sha256 cellar: :any, x86_64_linux:      "e20a788ddde11316b348aa619e19581b203e393e8be0123647699667c397e66d"
   end
 
   head do
@@ -72,6 +73,8 @@ class Shaderc < Formula
   depends_on "cmake" => :build
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     resources.each do |res|

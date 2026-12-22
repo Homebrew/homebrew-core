@@ -1,20 +1,27 @@
 class Gup < Formula
   desc "Update binaries installed by go install"
   homepage "https://github.com/nao1215/gup"
-  url "https://github.com/nao1215/gup/archive/refs/tags/v1.9.1.tar.gz"
-  sha256 "bcfaa2db60f353b99939532b7464e1e9707b1594bad225a35a52f6b9a5f6d7be"
+  url "https://github.com/nao1215/gup/archive/refs/tags/v1.12.2.tar.gz"
+  sha256 "55931754310b05f7437726d345c224aca6ab2f6fa2fe1630f6f3bcbaed19f300"
   license "Apache-2.0"
   head "https://github.com/nao1215/gup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6b16165c453a1cf2b4295799916d8abdab2d847cdb6334d420f4998c6f923249"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6b16165c453a1cf2b4295799916d8abdab2d847cdb6334d420f4998c6f923249"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "6b16165c453a1cf2b4295799916d8abdab2d847cdb6334d420f4998c6f923249"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8b73b6929c6bd5abbdcd663b5a1bc51731c7cef7209d9f69c35b6dc404e06715"
-    sha256 cellar: :any,                 x86_64_linux:  "8d4c773991a2f95201489921650809c95eb028bcdda4cd6ed23e88a0ac80299c"
+    manifest_sha256 "91b1f575e07ee1b723689fcf7aeafa53bb41d9f3b940999fb364ee57c9091f3e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aa8573c806b0f1e4984294d792adf249c871ec25421deea7e5de7bbbba5bd86c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f4f661082e60c498892fa0831a2f3112734136906daff62bc77996a0b75c6adf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "da247d339f7bb5dc6fa7fa07b5c9cb1c16a4919cdbd9b00d0654b58539a771f0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f881589df07401fc771ba50cc2185fc79b204b8211efc16837e764e2a21fa1fc"
+    sha256 cellar: :any,                 x86_64_linux:      "1b21940ebf1df8a988abcf85695db1ef43cca4aa5c753ca2eb0a68798a11adfa"
   end
 
   depends_on "go"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X github.com/nao1215/gup/internal/cmdinfo.Version=v#{version}"

@@ -1,20 +1,23 @@
 class Likec4 < Formula
   desc "Architecture modeling tool with live diagrams from code"
   homepage "https://likec4.dev"
-  url "https://registry.npmjs.org/likec4/-/likec4-1.59.3.tgz"
-  sha256 "ff913ce287267a3435758ebc32e5aea10578746240fcc1d34fa367869c175a2e"
+  url "https://registry.npmjs.org/likec4/-/likec4-1.62.0.tgz"
+  sha256 "e243ed78b153133fbdf2067be2d04bdbfd6e4b926e8be26f36da943e7121fc30"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "6598b2c46264e941477e604499080ff1f38a594ab25709b4837025a6fccc4fd0"
-    sha256 cellar: :any,                 arm64_sequoia: "6598b2c46264e941477e604499080ff1f38a594ab25709b4837025a6fccc4fd0"
-    sha256 cellar: :any,                 arm64_sonoma:  "6598b2c46264e941477e604499080ff1f38a594ab25709b4837025a6fccc4fd0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f523f22b41632f3679f5b0c5bea970ab09b569db5215559ad3bfe1a0846d607c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "654873dcc4a30ef897973823328a03c8c313d543b486a25a8ba9fc8a42225032"
+    manifest_sha256 "29a7e5baa7549b02b823e4868bab985b6578242069927b73094fce6d3b2738b6"
+    sha256 cellar: :any,                 arm64_golden_gate: "f0320f11f043ee9d9be9d051d373e5ff624d04692ce2bf567bf96c6b7d981c59"
+    sha256 cellar: :any,                 arm64_tahoe:       "f0320f11f043ee9d9be9d051d373e5ff624d04692ce2bf567bf96c6b7d981c59"
+    sha256 cellar: :any,                 arm64_sequoia:     "f0320f11f043ee9d9be9d051d373e5ff624d04692ce2bf567bf96c6b7d981c59"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f972e9c5ab72b970dcfbec7ca37b1929b463784c20ffed6b22c71a6a398211f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d2f8ca2c3100f4380918e162bb31351686717af9fb0bbf20385a3a26ad836717"
   end
 
   depends_on "graphviz"
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

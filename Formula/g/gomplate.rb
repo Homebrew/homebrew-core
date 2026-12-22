@@ -1,8 +1,8 @@
 class Gomplate < Formula
   desc "Command-line Golang template processor"
   homepage "https://gomplate.ca/"
-  url "https://github.com/hairyhenderson/gomplate/archive/refs/tags/v5.2.0.tar.gz"
-  sha256 "fb08872f54f776863a30adcd58dce0437529d0e6a468839d107803bbff1d0b23"
+  url "https://github.com/hairyhenderson/gomplate/archive/refs/tags/v5.3.2.tar.gz"
+  sha256 "f38076957cc5f086a8a79cd595c4d4326ff6b6019c0e6de2392b987a61d4a61f"
   license "MIT"
   head "https://github.com/hairyhenderson/gomplate.git", branch: "main"
 
@@ -12,19 +12,25 @@ class Gomplate < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dae55e481fddcb3061a57c06a811cb96e19d834fbfb266a771aa405770b0e848"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2b9a43e55f2cd1262f4a88e382c60995cc592bcd02a9b186593e2d2d2fac6dbb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "66c78605986e1e271d4d3bdbfd5751a26f7d5c3451d108cd8597ae51f529534a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "86e3848d04ccab8b7bbb8ff4f06caa0db4095ad6db9af9c7af8c27b8b25833bb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f838a801831f98711045834053845c247dcf96760b75f4e366e2cf8d0949a322"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0ea170a4986806c104a4f7151c3253f16bc46a812a5ea6c1d75389377ddcb8e2"
+    manifest_sha256 "c172a463dd1790a12fd2cbff0cb576befa6487cbafbf6b1b2a347b322c74e464"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "408316f961e237ad607dbda1c1ee3145e2804397ee535f60e6bf5786ff037711"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82ea906d1c17c6907efb372d4474579af05d44fbace724e1caa08d5c98355521"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "67afcf28149cd8f416923073e4570e346a86bc1fa37a2a4d668728247fff13da"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a14fa005dd4491f9e86920dd698e5bf18d00c2121d07aeef4a2f83cc3dbb7efc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "81edb584a96e66cfce3864d45b5cab158ec600dd29444419b88beeacd67ba145"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "make", "build", "VERSION=#{version}"
-    bin.install "bin/gomplate" => "gomplate"
+    bin.install "bin/gomplate"
     generate_completions_from_executable(bin/"gomplate", shell_parameter_format: :cobra)
   end
 

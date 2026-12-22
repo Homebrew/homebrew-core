@@ -4,23 +4,26 @@ class Liblcf < Formula
   url "https://easyrpg.org/downloads/player/0.8.1/liblcf-0.8.1.tar.xz"
   sha256 "e827b265702cf7d9f4af24b8c10df2c608ac70754ef7468e34836201ff172273"
   license "MIT"
-  revision 1
+  revision 2
+  compatibility_version 1
   head "https://github.com/EasyRPG/liblcf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "c70e1c25f43bd1afb5cded83eeea2c881255af73ea1fcbc9b997d598418b455f"
-    sha256 cellar: :any,                 arm64_sequoia: "6a2722660c5d96461a555e686202a7a9b10199434a81418e87fae39b94832da3"
-    sha256 cellar: :any,                 arm64_sonoma:  "083c35e52b98fab1615961b3328d1a9a023bb074fd0337b0266f9f6fbb412ad9"
-    sha256 cellar: :any,                 sonoma:        "b5f3a2a51b789a81455b7619889327260a3b7c3a624a6d39ff72df566e6a1089"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "12c761ee5225d3f19c5b16dc98851daa031eb0f554d297866879ab9415b276a6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e17a85a805ff92cbd72063eb5a5d724f894938fcdf8a0ccbf996016c4f926715"
+    manifest_sha256 "5eeb5f90ed5d0a241dc45a4f763e6063e98a4cac692403488f76dac45b3cd9cc"
+    sha256 cellar: :any, arm64_golden_gate: "cfa7265ad02447a6e381dd7565e4f50235e61454771f5328af862515693b9384"
+    sha256 cellar: :any, arm64_tahoe:       "8d03fd474505ff1154e6d85b1c66134dc3578ef81010475253764f3da7e6305b"
+    sha256 cellar: :any, arm64_sequoia:     "b3044c38bc74dcd8126e52d44d8ac5f7210eb3cd3cc67fe53bf07d6cbd3408c7"
+    sha256 cellar: :any, arm64_linux:       "ae65923c3407a2db89adefb82d534ca00e0a49ff591a551d73aca54177997c6a"
+    sha256 cellar: :any, x86_64_linux:      "79f5d4b294c566931f16e1d0ae4491ceddcdbc49ad71dff7f41fbb51cd25fe81"
   end
 
   depends_on "cmake" => :build
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "inih"
 
   uses_from_macos "expat"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

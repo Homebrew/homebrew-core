@@ -1,6 +1,4 @@
 class Spades < Formula
-  include Language::Python::Shebang
-
   desc "De novo genome sequence assembly"
   homepage "https://ablab.github.io/spades/"
   url "https://github.com/ablab/spades/releases/download/v4.3.0/SPAdes-4.3.0.tar.gz"
@@ -14,22 +12,25 @@ class Spades < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "bdf15913e69de45277657602d31a5137582d99df0356e0f814b12eab9f1d65e8"
-    sha256 cellar: :any, arm64_sequoia: "7c9c3ec945f3782af3e992a316679e343c4fe38dcb3b761a0da30614c145edab"
-    sha256 cellar: :any, arm64_sonoma:  "84af7394f22ced50172d792c4b4edbd19ce2d78f530fe2747400804a78baa586"
-    sha256 cellar: :any, sonoma:        "1013ee0e0487a8df50f53b1ec4ee12b5b1e966355da68f1e0673f6ec4033cf4e"
-    sha256 cellar: :any, arm64_linux:   "e49853f710c9f5eda53e227c76249c1bad24be496f91da4fb6398493b5980f1a"
-    sha256 cellar: :any, x86_64_linux:  "f5424a99aa7f201e5114b940c56c5f112c071b1eecbb4169ae39b626866603a1"
+    rebuild 2
+    manifest_sha256 "54de61a7b6e208f739df61ba7f5579e2371eaf14483943543f42f8a1e396ee4a"
+    sha256 cellar: :any, arm64_golden_gate: "bc023cc6a6e515dd2e5b5335c6c13279895b52008a1ae5d58682eb4ed6599be4"
+    sha256 cellar: :any, arm64_tahoe:       "23f74bb027e00eb1c5bf5bb12a71f9ea4228257f0d980e7f462d16db686b4324"
+    sha256 cellar: :any, arm64_sequoia:     "64032958f2f0b98b745dbee488462fcfdca052272174d35928e5a16810b3c531"
+    sha256 cellar: :any, arm64_linux:       "e3cb82ef812c93aac69829c1fe953dedb870a5bef711dd3ef962e77a60d36f0e"
+    sha256 cellar: :any, x86_64_linux:      "4381febf9c5cd6ad5f280e647a8c55966b88911b5e536a9b66d9b4d90c96d397"
   end
 
   depends_on "cmake" => :build
-  depends_on "python@3.14"
 
   uses_from_macos "bzip2" => :build
+  uses_from_macos "python"
 
   on_macos do
     depends_on "libomp"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", "src", "-B", "build", *std_cmake_args
@@ -40,7 +41,6 @@ class Spades < Formula
     end
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
-    rewrite_shebang detected_python_shebang, *bin.children
   end
 
   test do

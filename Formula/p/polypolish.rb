@@ -7,15 +7,23 @@ class Polypolish < Formula
   head "https://github.com/rrwick/Polypolish.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "724a91cf5a5c643e6e0819b1687b43f4f25a1af38c3c436333b3c4b4e6cabccd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b7918f4245759e261e3d4d18bdf806bbcb33e6c4e80273e73c432d5f138fa060"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "68610b6f5c691726bb9078465ab96f0b29368712896c586a4a0a0a8dc1ae90ac"
-    sha256 cellar: :any_skip_relocation, sonoma:        "caceac9f5ad554a14137c1195308563578e89cbc978eed1a7d13de7875759636"
-    sha256 cellar: :any,                 arm64_linux:   "b8ecdc28a784dc720786176e2750a81fe0e1d33bca54391604d98c7db799f10a"
-    sha256 cellar: :any,                 x86_64_linux:  "a98d659d9bad3917ee3fe7447d246107e58ec51c73ee879b21c4fac90fdb45e5"
+    manifest_sha256 "d0020c2aca2a2f7b74235e106866c6911e1eff21d28f40a8c4f3cb2f4943b076"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bb35466ab6962f6f83ee3bab4a39702ebba4b9b56432bdda1eac5cf28cc836df"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "724a91cf5a5c643e6e0819b1687b43f4f25a1af38c3c436333b3c4b4e6cabccd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7918f4245759e261e3d4d18bdf806bbcb33e6c4e80273e73c432d5f138fa060"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "68610b6f5c691726bb9078465ab96f0b29368712896c586a4a0a0a8dc1ae90ac"
+    sha256 cellar: :any_skip_relocation, sonoma:            "caceac9f5ad554a14137c1195308563578e89cbc978eed1a7d13de7875759636"
+    sha256 cellar: :any,                 arm64_linux:       "b8ecdc28a784dc720786176e2750a81fe0e1d33bca54391604d98c7db799f10a"
+    sha256 cellar: :any,                 x86_64_linux:      "a98d659d9bad3917ee3fe7447d246107e58ec51c73ee879b21c4fac90fdb45e5"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

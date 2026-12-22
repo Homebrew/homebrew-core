@@ -8,12 +8,14 @@ class Amp < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e68d39d4763586359bea02f2ac21612dd8c0a0fb6030bd02981c5d5f57ce8a24"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "434286f4bc1df2e76c8396ab3e72e63d78482aabe5e7fd6bcfb1b5c2ea750873"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fb8df298bd237bb41f7aa836be081fcfd3e772179c207773628b77737854b3a0"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e80a76fa14710e2778d4ffade1dacaec64957c00196b41f578839ea570d1df75"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "401144f0dfe99ea1f3e498417b000aedfcb165f5cd75346cee3e287263f0c709"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "12cefdab22a6ef3ada34249fcda4837d5fccfe7c20f2816945f2298b1e68c2e4"
+    manifest_sha256 "1b5ea8af11f0e4e3e289bc2ddcf3634174c35598ff779e4ce57cd5ebff1b3fd0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9c4247ca3f34ccf3711a926f8e3e04381f7e88618ec72fdcd06584ef1b5176fc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e68d39d4763586359bea02f2ac21612dd8c0a0fb6030bd02981c5d5f57ce8a24"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "434286f4bc1df2e76c8396ab3e72e63d78482aabe5e7fd6bcfb1b5c2ea750873"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "fb8df298bd237bb41f7aa836be081fcfd3e772179c207773628b77737854b3a0"
+    sha256 cellar: :any_skip_relocation, sonoma:            "e80a76fa14710e2778d4ffade1dacaec64957c00196b41f578839ea570d1df75"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "401144f0dfe99ea1f3e498417b000aedfcb165f5cd75346cee3e287263f0c709"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "12cefdab22a6ef3ada34249fcda4837d5fccfe7c20f2816945f2298b1e68c2e4"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +26,12 @@ class Amp < Formula
   on_linux do
     depends_on "libxcb"
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

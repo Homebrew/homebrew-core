@@ -1,25 +1,12 @@
 class LdidProcursus < Formula
   desc "Put real or fake signatures in a Mach-O binary"
   homepage "https://github.com/ProcursusTeam/ldid"
+  url "https://github.com/ProcursusTeam/ldid/archive/refs/tags/v2.1.5-procursus8.tar.gz"
+  version "2.1.5-procursus8"
+  sha256 "d8034f4c76c1d042e5e6984c79c5da5a0fb4c08e8d2fb20b3691ffa39d377000"
   license "AGPL-3.0-or-later"
-  revision 2
+  compatibility_version 1
   head "https://github.com/ProcursusTeam/ldid.git", branch: "master"
-
-  stable do
-    version "2.1.5-procursus7"
-    url "https://github.com/ProcursusTeam/ldid.git",
-        tag:      "v2.1.5-procursus7",
-        revision: "aaf8f23d7975ecdb8e77e3a8f22253e0a2352cef"
-
-    patch do
-      # Fix memory issues with various entitlements, remove in next release
-      # See ProcursusTeam/ldid#34 and ProcursusTeam/ldid#14 for more info
-      url "https://github.com/ProcursusTeam/ldid/commit/f38a095aa0cc721c40050cb074116c153608a11b.patch?full_index=1"
-      sha256 "848caded901d4686444aec79cdae550832cfd3633b2090ad92cd3dd8aa6e98cf"
-      type :backport
-      resolves "https://github.com/ProcursusTeam/ldid/pull/34"
-    end
-  end
 
   livecheck do
     url :stable
@@ -27,21 +14,21 @@ class LdidProcursus < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "55c501cd347ca47bb11659cb01050f8a48423c205737c2108f3bc46a19b27afc"
-    sha256 cellar: :any,                 arm64_sequoia: "ab86601fb7c96f9099bf3d9b0634bd347de629fa7de675086efafc732c5e07ee"
-    sha256 cellar: :any,                 arm64_sonoma:  "2caaa28ed7a37de86484d25e95c81190b1856472ddaff524b10cb98e69ced503"
-    sha256 cellar: :any,                 arm64_ventura: "bca4374f9d61c9b1185cfce5d40350672f17c6e2239f9a475ab84688a356df72"
-    sha256 cellar: :any,                 sonoma:        "d588f650e0f38f7837ee7d4cda733442b0ef723e5d7664a5cd6d9b8e808d6cb4"
-    sha256 cellar: :any,                 ventura:       "ab39755f672f5634c6555ae6822dae83813a50c1205a37774beb2e35d0552122"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3a581a508009e4854e8790a0f246baaac0ec570945e331fc6aac65ab4a1a9a81"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8277afbe297f7153901815514ad120e29b9ca67b891287c4ee133868d43b84f7"
+    manifest_sha256 "83f04a12ef08897a94196ce28453a0d9d44b91a42589e256eef9679394970a3b"
+    sha256 cellar: :any, arm64_golden_gate: "7fc86491ac3977da934d01c17c6ce6d9da098ce0e6134bbef40421e21649d2cf"
+    sha256 cellar: :any, arm64_tahoe:       "6c553b7a6d90b4da13987433251744f0db14ae1ad70310725cdd1cc774288d71"
+    sha256 cellar: :any, arm64_sequoia:     "3f23496c0812e6e9defc561b8cf2c887136e410086d37c237f58221dddd2c781"
+    sha256 cellar: :any, arm64_linux:       "6424070b6b0d7c63ced664bb2a512edbf7648a67fddae7025885db954d06b598"
+    sha256 cellar: :any, x86_64_linux:      "2fa0009adc5ebb3c5a69a5b39bbabb8f7947bad5a9d15f2a8fd452a4eee3b429"
   end
 
   depends_on "pkgconf" => :build
   depends_on "libplist"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   conflicts_with "ldid", because: "ldid installs a conflicting ldid binary"
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"
@@ -63,8 +50,9 @@ class LdidProcursus < Formula
       </dict>
       </plist>
     XML
-    cp test_fixtures("mach/a.out"), testpath
-    system bin/"ldid", "-Stest.xml", "a.out"
-    assert_match (testpath/"test.xml").read, shell_output("#{bin}/ldid -arch x86_64 -e a.out")
+    cp test_fixtures("mach/fat.dylib"), testpath
+    system bin/"ldid", "-Stest.xml", "fat.dylib"
+    assert_match (testpath/"test.xml").read, shell_output("#{bin}/ldid -arch x86_64 -e fat.dylib")
+    assert_match version.to_s, shell_output("#{bin}/ldid 2>&1")
   end
 end

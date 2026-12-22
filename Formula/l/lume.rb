@@ -1,8 +1,8 @@
 class Lume < Formula
   desc "Create and manage Apple Silicon-native virtual machines"
   homepage "https://cua.ai"
-  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.5.3.tar.gz"
-  sha256 "4585ebc2b492bfa839ae6b2d1a18c1dac6eded6e0c54a9d42885956962233a8c"
+  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.20.0.tar.gz"
+  sha256 "dcdd4a0ce71dbb3fc114e80e870c7e141d77c33f070f6254f910160f31707eed"
   license "MIT"
   version_scheme 1
   head "https://github.com/trycua/cua.git", branch: "main"
@@ -13,8 +13,10 @@ class Lume < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ab0d9458b6da654116d7ce851e35fe6234a5915fa08c8935fb3c5d84c34c2173"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "40ff1b2f1821475bdb08905364ade2feeb909adb929b60cb0864e21d1e0710dd"
+    manifest_sha256 "ac08e77f74ae8db3d889c047edfc016fbb9a05fabf8165732b10cfe6d8bd8497"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0573a7f2e1232ff400aa10e4609f838e6805d40e240daaec8aba98131803316f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be1e075f6f0ed0bd8d58940797ac3089634f84d342db233c6aa7b494724a095f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b291f279b0c9344395c80d831fb850fb0d3b68e441d188a947363539427a7238"
   end
 
   depends_on xcode: ["16.0", :build]
@@ -46,8 +48,7 @@ class Lume < Formula
     output = shell_output("#{bin}/lume setup does-not-exist --unattended tahoe 2>&1", 1)
     assert_match "Virtual machine not found", output
 
-    # Test ipsw command
-    assert_match "Found latest IPSW URL", shell_output("#{bin}/lume ipsw")
+    assert_match "No virtual machines found", shell_output("#{bin}/lume ls")
 
     # Test management HTTP server
     port = free_port

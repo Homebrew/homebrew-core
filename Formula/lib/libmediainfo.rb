@@ -1,8 +1,8 @@
 class Libmediainfo < Formula
   desc "Shared library for mediainfo"
   homepage "https://mediaarea.net/en/MediaInfo"
-  url "https://mediaarea.net/download/source/libmediainfo/26.05/libmediainfo_26.05.tar.xz"
-  sha256 "c08b2d87b2fb5edb4526c2a8a317eb1f2cff44807e4631a037ca9f9a1d455054"
+  url "https://mediaarea.net/download/source/libmediainfo/26.12/libmediainfo_26.12.tar.xz"
+  sha256 "9d240c8b55fa5581eab8ef7422dfa60d380c55f2503c793fb453bb6b2a88413a"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/MediaArea/MediaInfoLib.git", branch: "master"
@@ -13,17 +13,18 @@ class Libmediainfo < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "40bfb74ab59661516204cad038fb34443c637e91782b55ed8425bdc23770c5e5"
-    sha256 cellar: :any,                 arm64_sequoia: "a4aea5ab66ae1ed64e7afb9ec347002280f02b63fde5001d09e7c86b3a267a8a"
-    sha256 cellar: :any,                 arm64_sonoma:  "34cf18c0b6ec0fb800573013d3325fba7ed035cee7d253df22e6679f86b48f41"
-    sha256 cellar: :any,                 sonoma:        "d1272778c486c622bd29aef8567147b9eba3d5d3666f8a5f45bf64425724295c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3c9196fc51986b6d2b13b7f78faaf613c141b0fb2e29ea57180f46ba3ac2fb6a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c4420e7bafe9e97662cfb4dcaa97bdc1a2ae57954d74c31c64ec91bd5f5f00dd"
+    manifest_sha256 "1bf8f5d1e41dec5bae6a4ae2198a9daf46a4e01dd1e5b40bd033cfd6284ad568"
+    sha256               arm64_golden_gate: "06f216c6a136b931663444651385f2ec350bf5ca1c6ac4a31e4614535f18b249"
+    sha256               arm64_tahoe:       "74737947dad21c088edbe2b70ce5cf3e27e913f7f6de482d298c403ff91813eb"
+    sha256               arm64_sequoia:     "7d8363738f806c5331567d1a3715fa122094178a4244ed0ae2f6ee4de884660f"
+    sha256 cellar: :any, arm64_linux:       "4dc5cf50f224e5cd90121d46dc89b3c7f3c9c728ff983f6a60c289ff311896cd"
+    sha256 cellar: :any, x86_64_linux:      "0f89c7544be559a90e563363934e1f4e6cb0c0858e742adea4c366723164a049"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
 
+  depends_on "brotli"
   depends_on "libmms"
   depends_on "libzen"
 
@@ -39,13 +40,7 @@ class Libmediainfo < Formula
   link_overwrite "lib/pkgconfig/libmediainfo.pc"
   link_overwrite "lib/libmediainfo.*"
 
-  # Fix build with c++23 capable compilers with older stdlib. Remove with the next release.
-  patch do
-    url "https://github.com/MediaArea/MediaInfoLib/commit/f90c003eef186c41f8929e4ff5da86861835c1a8.patch?full_index=1"
-    sha256 "4a1ad20304c638e8cbd91b9246df8a1bd979104df516b3d5bda749164270230e"
-    type :backport
-    resolves "https://github.com/MediaArea/MediaInfoLib/pull/2624"
-  end
+  deny_network_access!
 
   def install
     system "cmake", "-S", "Project/CMake", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args

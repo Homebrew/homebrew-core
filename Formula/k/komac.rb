@@ -1,26 +1,37 @@
 class Komac < Formula
   desc "Community Manifest Creator for Windows Package Manager (WinGet)"
   homepage "https://github.com/russellbanks/Komac"
-  url "https://github.com/russellbanks/Komac/archive/refs/tags/v2.16.0.tar.gz"
-  sha256 "a88eb12956091e2e5bd9b15184a4efc953c037346fe66f81d2553c08b9e81da4"
+  url "https://github.com/russellbanks/Komac/archive/refs/tags/v2.17.2.tar.gz"
+  sha256 "389603a10151eceb5a424aea8339e39911111bcf385f90b140fea56275d47297"
   license "GPL-3.0-or-later"
   head "https://github.com/russellbanks/Komac.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "73b35bb2d85e740a8601845dfa23958bd12d6d6d0b85831665e11e2ae8b63b9e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "35e910178255d87137e43f4f7d71396982e9b8c930b40a777ec2f382b66caf23"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "92eb2c50aad8a8a812245f5118f71ed5a8e8f28b04ead558f60439ca755f2575"
-    sha256 cellar: :any_skip_relocation, sonoma:        "70d1b06a7ecbda682281841b977f16c1b9d81d838f4280c4734374a902dc0825"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "295c4d298fedffa4ff7f6becf30607c6b5651ee5b892309e9e13f033144653f2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "362ef26a8e39f78324a3020a0bf4e446c52a60c70d22e7eb6b1191f10e83d618"
+    manifest_sha256 "2475db2dd5eb1778a017a655a16e44f925fc7e9c92b08ffa24ce6906e2c89d03"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86dcf382b51d75c27fa966263eace30814c7cb9ef32afb6229f49b40b849308c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7df747656b1c5b2c20f51c982e30bf36dca7e0917a39f86284ac3ebbb044890d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "255c4d7fe632388ad7bbf115500289d223c882650e08d42ac0ec2a3ece96e867"
+    sha256 cellar: :any,                 arm64_linux:       "9ecc00f3d52258ed9afe9cbbb08f3694f35fa547e84aae17c0c0a19ce5789146"
+    sha256 cellar: :any,                 x86_64_linux:      "426ac339b23584c95760d8782fdd352be14c79221c5d4c64e19d9e14e1b96676"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
+  end
+
+  resource "testdata", :test do
+    url "https://github.com/russellbanks/Komac/releases/download/v2.13.0/komac-setup-2.13.0-x86_64-pc-windows-msvc.exe"
+    sha256 "32c460e6d29903396f92f7b44dee1f9ac57f15d5c882d306e9af19fc7828842c"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -29,14 +40,8 @@ class Komac < Formula
   end
 
   test do
-    resource "testdata" do
-      url "https://github.com/russellbanks/Komac/releases/download/v2.13.0/komac-setup-2.13.0-x86_64-pc-windows-msvc.exe"
-      sha256 "32c460e6d29903396f92f7b44dee1f9ac57f15d5c882d306e9af19fc7828842c"
-    end
-
-    resource("testdata").stage do
-      assert_match "DisplayVersion: 2.13.0",
-shell_output("#{bin}/komac analyse komac-setup-2.13.0-x86_64-pc-windows-msvc.exe")
-    end
+    resource("testdata").stage(testpath)
+    output = shell_output("#{bin}/komac analyse komac-setup-2.13.0-x86_64-pc-windows-msvc.exe")
+    assert_match "DisplayVersion: 2.13.0", output
   end
 end

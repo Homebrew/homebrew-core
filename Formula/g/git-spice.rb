@@ -1,8 +1,8 @@
 class GitSpice < Formula
   desc "Manage stacked Git branches"
   homepage "https://abhinav.github.io/git-spice/"
-  url "https://github.com/abhinav/git-spice/archive/refs/tags/v0.31.2.tar.gz"
-  sha256 "4ffeceee75f4c8a0c1aad15d723c61faadc8ef5d845b1c6222670308a8230986"
+  url "https://github.com/abhinav/git-spice/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "a14e45062a068aba6228dabaa94ffcd907ec522587d1ca2222a391d3cd545705"
   license "GPL-3.0-or-later"
   head "https://github.com/abhinav/git-spice.git", branch: "main"
 
@@ -14,15 +14,21 @@ class GitSpice < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "eb8551ca6936bdbc4bc94129769d24211e96e5a1e630df5ac6e52fc8e2405e8b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eb8551ca6936bdbc4bc94129769d24211e96e5a1e630df5ac6e52fc8e2405e8b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "eb8551ca6936bdbc4bc94129769d24211e96e5a1e630df5ac6e52fc8e2405e8b"
-    sha256 cellar: :any_skip_relocation, sonoma:        "34f5db2d63506b75bfb2c56aba8dae2efbcb3e66fdfdb2b21ac9683612708bc3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d1b6307e89a5f71197c1d568be0b455a76693c460fb113a1c35db94c770d6755"
-    sha256 cellar: :any,                 x86_64_linux:  "7ec2e4b7d6d4cc5b75e5c36b42d352ac049f1fe37cd35fcd1be28b723f7cb7d1"
+    manifest_sha256 "92d23446dc3b8cf0643600207f3545ecfa6ab2db6a66fd6f8900caae3f3954a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "731c4a4fd9d507881ae09d1296622da18a199f9c94b1ad61a43a5b937f7032cc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "731c4a4fd9d507881ae09d1296622da18a199f9c94b1ad61a43a5b937f7032cc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "731c4a4fd9d507881ae09d1296622da18a199f9c94b1ad61a43a5b937f7032cc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e4509faf1f4cb04ef626471e88a5d25e21dcdde9dddd563ffb6cbe0934b87d32"
+    sha256 cellar: :any,                 x86_64_linux:      "3742536a1d6b6e0d487a590a919a47cdcdb46dcfdd719e6703a263bf6cc2dc2b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = "-X main._version=#{version}"

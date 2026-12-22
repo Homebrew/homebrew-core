@@ -1,8 +1,8 @@
 class Mise < Formula
   desc "Polyglot runtime manager (asdf rust clone)"
   homepage "https://mise.jdx.dev/"
-  url "https://github.com/jdx/mise/archive/refs/tags/v2026.9.1.tar.gz"
-  sha256 "a438ab1357196c996f6f2c15682ab4143ff4e474c05c6d731923b52d5fc25d73"
+  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.15.tar.gz"
+  sha256 "1296a2f49d9c621df1868aa7ab176d8b71cecbce1e6d2ff149dade51bc9b843d"
   license "MIT"
   head "https://github.com/jdx/mise.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Mise < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "877b0cd78b89ff73e1a07eb92cae0ff7682bce96a39af1bd2a5603f42a87faed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "27bcbf283bf225934cdee99ed5bf592d7aca5b87cc79ce99e26011b11af7cd96"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ba352c94a8627b18283581a099c4b9092078cc5671599ac3b9e06639330156cb"
-    sha256 cellar: :any,                 arm64_linux:   "d9f74f49a9c564d8ba1f59acaeb05d54d07f91b67669350e7c15f461b3de4fe5"
-    sha256 cellar: :any,                 x86_64_linux:  "183329b850bd5ebbe20aca35e35cb8cedea40228fc46ed16a5a7681fa4c2179a"
+    manifest_sha256 "a5e5787fc35aa2f39f14d635275dfe5fcfaaefcc7488ac7ecc997cf9a860f6db"
+    sha256               arm64_golden_gate: "17218527c1ceb2684d3be2c8793ea33d190c6f8cf35ea2580097d4614c527267"
+    sha256               arm64_tahoe:       "e7a8c1fccbc036c1488edc21c7e725e0d9b5b58a09dd06637d0f97c4301f7de6"
+    sha256               arm64_sequoia:     "4eaf9f876061edf604bd59b6331f58ea3d7715257813d58d9e287f91ca9c890d"
+    sha256 cellar: :any, arm64_linux:       "bebbbfd9d793cc6d9476252e2905323014686f19510e06432c2c60e3567fb33b"
+    sha256 cellar: :any, x86_64_linux:      "e8633e20453ca205925a70a4bda2bd6178cf9c9e76b24b84940fddd5710c3c7d"
   end
 
   depends_on "cmake" => :build
@@ -27,7 +28,7 @@ class Mise < Formula
   uses_from_macos "bzip2"
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   # downloads crates during install and binaries in the test
@@ -35,7 +36,7 @@ class Mise < Formula
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
 
     system "cargo", "install", *std_cargo_args
     man1.install "man/man1/mise.1"

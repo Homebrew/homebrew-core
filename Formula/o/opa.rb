@@ -1,20 +1,27 @@
 class Opa < Formula
   desc "Open source, general-purpose policy engine"
   homepage "https://www.openpolicyagent.org"
-  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.20.2.tar.gz"
-  sha256 "3689adff37794f117989a0e57f55f49eb4bcf6872560368cad14624d4fd4ca88"
+  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.23.3.tar.gz"
+  sha256 "7bb693a6243252a5ebc02fa3e1e96defc4a53a4f2e2d17fdeec4241b5a21d0e8"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/opa.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b55b3d9549ee2b96808ccda3d514f639034493015d9af2da45f3c7f1329de90a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca3194c75bef725ff3d49e5dfc09c58ff9bb63d00e1eaf96a62531c598513bf3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5c87d497e9f924d5821909640629211bd12dbbfb4c770aa75a5c5498207ba82b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fbf3afa62105c7fa71507a699588d440ddce67d0f203d76d1a932d0e2ca1b0bb"
-    sha256 cellar: :any,                 x86_64_linux:  "5d0f778b7a36275c55c90b4a977db28db6b71499e0489bc7d4dd6aed42f5e61d"
+    manifest_sha256 "e9e9bbda492c56f2e4455ff548d85a797485732390ad4ba4ec03dd66bafe6fe1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0700f1e5da3f6a0fb4589c3cf9207da889f3b8fdc3b7bd93d0c1a2f26c74562a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83a26d9611f542b1bb269741af6dc5750b044e1e5d4037ce7227c1e90e25cd7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8262bf83ad0f47437b55f277bbbe11e05fdaf48e44b5ece8da09170f171dae18"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2594cada5b75c0061f52f745b079b4add015d2deb46a8255408d9d656314c0fb"
+    sha256 cellar: :any,                 x86_64_linux:      "3ef012a6aebe02a11910018ea294174fdd805309517e9055fa8f717c9cc6dc38"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/open-policy-agent/opa/version.Version=#{version}]

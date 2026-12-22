@@ -1,20 +1,32 @@
 class WgslAnalyzer < Formula
   desc "Language server implementation for WGSL and WESL"
   homepage "https://wgsl-analyzer.github.io"
-  url "https://github.com/wgsl-analyzer/wgsl-analyzer/archive/refs/tags/2026-04-26.tar.gz"
-  sha256 "ac422ae9615bef7f41992eedcc0aeffde80cead438c2913ee254bbbefaed0511"
+  url "https://github.com/wgsl-analyzer/wgsl-analyzer/archive/refs/tags/2026-11-02.tar.gz"
+  sha256 "0ef0ec3f9a2cc4dc90bb6323b3b851e7d287895304cd8aaa95bd1c39ac1d1b23"
   license any_of: ["Apache-2.0", "MIT"]
 
+  livecheck do
+    url :stable
+    regex(/v?(\d+(:?[._-]\d+)+)/i)
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "04bf199a21fc13f544db18475328738dd876fd13cf43c6a0403dd1692b6cbfb5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a4ad72a0f22c366f5ebddd6e10165e7cb4d2b2f7e075fd52c5226a6abea4ccff"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3bfbfeb776b318186072d7c3a4cf36a0f3c58e1399eb0052aa297cbec992c45d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "1a937a93b03395cb02c9e4b10a9e786f7caa4e630637143be509159e08ce3762"
-    sha256 cellar: :any,                 arm64_linux:   "c398c8d3a5cb8d8e9424c67f8380191eda9350f9b8962ce035ffdd82928b9761"
-    sha256 cellar: :any,                 x86_64_linux:  "17bfdab7ef126b99b0fda29dd1ea3222fab2f683720358e444862aa33a7911a2"
+    manifest_sha256 "db9e303a929f32dcb0c8c84368d60ac8f7862987cb128bf702e534364680aad5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "65eacdcf243b6b59c9fd268022a08399f437d88a5eafbbc50eb27ad768a790f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8319716bdbb1731b13a2fb0e5899643b7a69d1905acd9c5d6002baac57d0fc0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "694720f7476e036c6865ef72cdca653f1a0acc2eea92b88a401bd25bb2397345"
+    sha256 cellar: :any,                 arm64_linux:       "9e7762d79037ae6b39816e383d5176e84a09e7b682a32d9eed0637199a49cac6"
+    sha256 cellar: :any,                 x86_64_linux:      "e14a20b6f99d626142571c2d502fe56be777ad025a58380cd3db606fbe350f89"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/wgsl-analyzer")

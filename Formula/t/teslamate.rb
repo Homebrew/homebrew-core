@@ -1,24 +1,24 @@
 class Teslamate < Formula
   desc "Self-hosted data logger for your Tesla"
   homepage "https://docs.teslamate.org"
-  url "https://github.com/teslamate-org/teslamate/archive/refs/tags/v4.2.0.tar.gz"
-  sha256 "423a138df210e2c26748c1d4321667920c2c5e71385d5da75c9f90309ec8990d"
+  url "https://github.com/teslamate-org/teslamate/archive/refs/tags/v4.5.0.tar.gz"
+  sha256 "1f928cfeb788f0451fca80fd53e7e57afce882e479392cec0dd034aa6f2ce610"
   license "AGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "41cffdfed0efd57429b6f1d85b02f116083db51cabcd2cf2f9395c148527cab1"
-    sha256 cellar: :any, arm64_sequoia: "85cf442c05824866a7f6ba68da517f097d7e32ab65009ca663b1dd5b53273dc2"
-    sha256 cellar: :any, arm64_sonoma:  "5e80b78e00f9d0df21d40602f0717bb838a984ef13421ce8ba5de2dfd8794fac"
-    sha256 cellar: :any, sonoma:        "6463005c633cc797fb02dd95a994449f0822c3b561bb763c94b091715dae9bd9"
-    sha256 cellar: :any, arm64_linux:   "7d22150814d89449e3e239a3fc1c4feecfa19f982af0966863fdab7b47998197"
-    sha256 cellar: :any, x86_64_linux:  "6b94a2abdae7b276d1c04c9f547687632f5feaf846b2be9e39b24c7cd9a5fd9c"
+    manifest_sha256 "33f62667686903fbcfc1ec2c4c34887aa42aeea9c288644b5992f1cd05f3e3e0"
+    sha256 cellar: :any, arm64_golden_gate: "0899d0dc63b15f12c67cad629b1a69bba04809fe47faa0e7c4aa935508899b64"
+    sha256 cellar: :any, arm64_tahoe:       "4e90bff20f1097562212b80f121deb2f4affbc3cd5ffa97388d22fee145a7258"
+    sha256 cellar: :any, arm64_sequoia:     "dcb6cd9cda8498b5137daa705c6887d1d3bf511c789346370e47f7430240b8d2"
+    sha256 cellar: :any, arm64_linux:       "bc95e769e055e66c1bea1c5c6e41e7a48852f0820b08dc5b03c893f5ab510eca"
+    sha256 cellar: :any, x86_64_linux:      "52ec83566b717988a3b6b7e4ea468aa47d3ce28419c68de8560f951d9b5e4768"
   end
 
   depends_on "elixir" => :build
   depends_on "erlang" => :build
   depends_on "node" => :build
-  depends_on "postgresql@18" => :test
-  depends_on "openssl@3"
+  depends_on "postgresql@19" => :test
+  depends_on "openssl@4"
 
   uses_from_macos "ncurses"
 
@@ -26,22 +26,31 @@ class Teslamate < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # See https://docs.teslamate.org/docs/installation/debian/
-    system "mix", "local.hex", "--force"
-    system "mix", "local.rebar", "--force"
-    system "mix", "deps.get", "--only", "prod"
-    system "npm", "install", "--prefix", "./assets", *std_npm_args(prefix: false)
-    system "npm", "run", "deploy", "--prefix", "./assets"
+  allow_network_access! :test
 
-    with_env("MIX_ENV" => "prod") do
+  def fetch
+    cd "elixir" do
+      system "mix", "local.hex", "--force"
+      system "mix", "local.rebar", "--force"
+      system "mix", "deps.get", "--only", "prod"
+      system "npm", "install", "--prefix", "./assets", *std_npm_args(prefix: false)
+    end
+  end
+
+  def install
+    ENV["MIX_ENV"] = "prod"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
+
+    # See https://docs.teslamate.org/docs/installation/unsupported/debian
+    cd "elixir" do
+      system "npm", "run", "deploy", "--prefix", "./assets"
       system "mix", "do", "phx.digest,", "release", "--overwrite"
+      libexec.install Dir["_build/prod/rel/teslamate/*"]
     end
 
-    touch buildpath/"teslamate.env"
+    touch "teslamate.env"
     etc.install "teslamate.env"
-    libexec.install Dir["_build/prod/rel/teslamate/*"]
-    bin.install_symlink Dir["#{libexec}/bin/teslamate"]
+    bin.install_symlink libexec/"bin/teslamate"
 
     # Corresponds to https://github.com/teslamate-org/teslamate/blob/main/entrypoint.sh
     (bin/"teslamate_brew_services").write <<~BASH
@@ -51,6 +60,11 @@ class Teslamate < Formula
       #{bin}/teslamate eval "TeslaMate.Release.migrate"
       exec #{bin}/teslamate start
     BASH
+
+    # Use brewed ca-certificates PEM file instead of the bundled copy
+    cacerts = libexec.glob("lib/castore-*/priv/cacerts.pem").fetch(0)
+    rm cacerts
+    cacerts.make_relative_symlink Formula["openssl@4"].pkgetc/"cert.pem"
   end
 
   service do
@@ -65,7 +79,7 @@ class Teslamate < Formula
     ENV["LC_ALL"] = "C"
 
     pg_port = free_port
-    pg_bin = formula_opt_bin("postgresql@18")
+    pg_bin = dep("postgresql").opt_bin
     pg_ctl = pg_bin/"pg_ctl"
     datadir = testpath/"postgres"
     system pg_ctl, "init", "-D", datadir

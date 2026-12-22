@@ -1,21 +1,27 @@
 class Neo4jMcp < Formula
   desc "Neo4j official Model Context Protocol server for AI tools"
   homepage "https://neo4j.com/docs/mcp/current/"
-  url "https://github.com/neo4j/mcp/archive/refs/tags/v1.5.3.tar.gz"
-  sha256 "d18cdbd894a03fa97b66927d7fac0ec4feed927b882ad31654690809fadc6a84"
+  url "https://github.com/neo4j/mcp/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "fdbee836d0df8a474e94ba8f363ee452c09f60f8cc1b6faac081814b96985c25"
   license "GPL-3.0-or-later"
   head "https://github.com/neo4j/mcp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "22c7bb38f07c8913a9dc28276bbcfc61a1e3084109458ab1d1b6823d04b28e17"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "22c7bb38f07c8913a9dc28276bbcfc61a1e3084109458ab1d1b6823d04b28e17"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "22c7bb38f07c8913a9dc28276bbcfc61a1e3084109458ab1d1b6823d04b28e17"
-    sha256 cellar: :any_skip_relocation, sonoma:        "2cf5659f82d45bb553a228b35a1e5b67a636150d122ff5daf920243eb5b9711d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "15c9253bc34a0ce891071ddc908dddc5c8f9af76e47a451f902c926e0e5aea72"
-    sha256 cellar: :any,                 x86_64_linux:  "cf60cd45d22eb566178875b2a1020d550e733b7fd5af3126131c233200038bc1"
+    manifest_sha256 "8d8b64eaf30977bdf2d2f1a743be35c279e69cb921bb46495dfada9a839df54b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28c0cb3c77dac12326dae438f3bc61f880198e758c70f1c98c97fc7fcd3bce5c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "28c0cb3c77dac12326dae438f3bc61f880198e758c70f1c98c97fc7fcd3bce5c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "28c0cb3c77dac12326dae438f3bc61f880198e758c70f1c98c97fc7fcd3bce5c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "de330f0587ca3671564e9a62cf07cfc12622f87d50d309e3effc2682edc37e51"
+    sha256 cellar: :any,                 x86_64_linux:      "8653162ea27edb5a78fd0872886246ba3e30c17026f20d1a715d0596040f7450"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=v#{version}"), "./cmd/neo4j-mcp"

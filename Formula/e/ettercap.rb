@@ -1,18 +1,18 @@
 class Ettercap < Formula
   desc "Multipurpose sniffer/interceptor/logger for switched LAN"
   homepage "https://ettercap.github.io/ettercap/"
-  url "https://github.com/Ettercap/ettercap/archive/refs/tags/v0.8.4.1.tar.gz"
-  sha256 "210a535138772ee67f5946ef61efe3bba31413d0f241a11d953fb553cacbbacd"
+  url "https://github.com/Ettercap/ettercap/archive/refs/tags/v0.8.5.2.tar.gz"
+  sha256 "748f91ae3b4d4eaf4fecd220542796b8be19589221c53f68c7a3c72c1a3222ab"
   license "GPL-2.0-or-later"
   head "https://github.com/Ettercap/ettercap.git", branch: "master"
 
   bottle do
-    sha256 arm64_tahoe:   "683a1e70a4ed420180dc80604f60bc2f1862f0f37db7fd315c6ed0a98c427ea2"
-    sha256 arm64_sequoia: "4d89d3266fc1456c361809c437ddd63efbd2b22f4f843cb7f6a0930cce0e418c"
-    sha256 arm64_sonoma:  "57b7ba0a951d2d150bc15e4c550dea9d72d8b8185950b9ad8771c16f23bde0be"
-    sha256 sonoma:        "71e45b355ab2fcd63cfd1d50797908832d2d0a75a6da4b68076eaf8e1b671d0b"
-    sha256 arm64_linux:   "8b73234cc878c74b1c948428238c7d5db228d4c445f25bb732b657ca8853e7ff"
-    sha256 x86_64_linux:  "5c052b9cfffeb2a6ab032ff9903575894dadefc364b8dcb1090d28d34ec4648c"
+    manifest_sha256 "5ff2650ef75106a6a2bac0fbcb49f9b53ef2f813b915d499965bf604235b3f0a"
+    sha256 arm64_golden_gate: "94fde49a647d5c290599892ea329d1ce027a5de8f0049f3641e0dd10d972a423"
+    sha256 arm64_tahoe:       "ccc5a8a01f77738e5083c53a540526fe129dd8644bb7ad20ead42cdd3884daca"
+    sha256 arm64_sequoia:     "d76c6e32c35b21507fc465279b7d3abaefa2bc99a2747996f2b1370650b05199"
+    sha256 arm64_linux:       "a461ca5058e660930a9b1dd144710af95cb0b6f7b9a0bfca5a1bbe2211b0baa9"
+    sha256 x86_64_linux:      "5dd76aac647750eafe85d3876d077159102044171d1d3f36270fc16bb8a0f649"
   end
 
   depends_on "cmake" => :build
@@ -22,7 +22,7 @@ class Ettercap < Formula
   depends_on "libmaxminddb"
   depends_on "libnet"
   depends_on "ncurses"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "bison" => :build
@@ -41,10 +41,13 @@ class Ettercap < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
+    plugin_rpath = rpath(source: lib/"ettercap")
     args = %W[
       -DBUNDLED_LIBS=OFF
-      -DCMAKE_INSTALL_RPATH=#{rpath};#{rpath(source: lib/"ettercap")}
+      -DCMAKE_INSTALL_RPATH=#{rpath};#{plugin_rpath}
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5
       -DENABLE_CURSES=ON
       -DENABLE_GTK=ON

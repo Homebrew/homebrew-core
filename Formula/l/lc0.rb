@@ -7,21 +7,20 @@ class Lc0 < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9af0c3404413f7d61bdabebed5b36f18cd46d38d67435add1737ea07c0c09849"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d26534ed3db2d70eeb6b02f404defdfa04bc3a402437d2fc334bdac71baff11e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "4210f76c40249e7e81c682f80edb881bbba6e6e9508d484e4fb4649ac45b42df"
-    sha256 cellar: :any_skip_relocation, tahoe:         "0864f484b7eec673ec082e6979c258db9e33243def5d23b9d003ff3d7877a42c"
-    sha256 cellar: :any_skip_relocation, sonoma:        "685a0fcf141311b503520396025e4296f9f3656582d030e854667ac07d5d4bd4"
-    sha256                               arm64_linux:   "01f90bf4ae497e1a3c8de9db65a7a85f3d3366e056eff269d2f6b0497fcda731"
-    sha256                               x86_64_linux:  "a37761e31c707318e6c92cb6b7c11567e3e1e925146270f86ec344fa0b038419"
+    rebuild 3
+    manifest_sha256 "a18323d08b430990bd24b55667240c58d651cb9ec2c39035891ebc30e4c24869"
+    sha256 cellar: :any, arm64_golden_gate: "456e619ec26252405dedbe7c52f66c28041d475c8173a5a5383335e2f08edefc"
+    sha256 cellar: :any, arm64_tahoe:       "dfcf8d16915ecb78df02f9e6a15cabb0801ca06f6f9a50d6215d6e888c0cfdbb"
+    sha256 cellar: :any, arm64_sequoia:     "768e77df598501dc4a9e5101e1257af280581ae125f88d013cda854a45c7ca2a"
+    sha256 cellar: :any, arm64_linux:       "b1648ad8f0c1d89f0c6096ad7c073c7a42c7cd76b1a9f86a62a27dabef2e0c01"
+    sha256 cellar: :any, x86_64_linux:      "1a93866bbecf3dc8dedea5c51bc9028e0743bbb0a68648a40a72930da9d2b221"
   end
 
-  depends_on "cmake" => :build
+  depends_on "eigen" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "eigen"
+  depends_on "abseil"
 
   uses_from_macos "python" => :build # required to compile .pb files
 
@@ -33,9 +32,18 @@ class Lc0 < Formula
   # We use "753723" network with 15 blocks x 192 filters (from release notes)
   # Downloaded from https://training.lczero.org/networks/?show_all=0
   resource "network" do
-    url "https://training.lczero.org/get_network?sha=3e3444370b9fe413244fdc79671a490e19b93d3cca1669710ffeac890493d198", using: :nounzip
+    url "https://storage.lczero.org/files/networks/3e3444370b9fe413244fdc79671a490e19b93d3cca1669710ffeac890493d198", using: :nounzip
     sha256 "ca9a751e614cc753cb38aee247972558cf4dc9d82c5d9e13f2f1f464e350ec23"
   end
+
+  # Cherry-pick commit to unbundle Abseil
+  patch do
+    file "Patches/lc0/system-abseil.diff"
+    type :cherry_pick
+    resolves "https://github.com/LeelaChessZero/lc0/pull/2248"
+  end
+
+  deny_network_access!
 
   def install
     ENV.append_to_cflags "-I#{formula_opt_include("eigen")}/eigen3"

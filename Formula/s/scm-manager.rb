@@ -1,8 +1,8 @@
 class ScmManager < Formula
   desc "Manage Git, Mercurial, and Subversion repos over HTTP"
   homepage "https://www.scm-manager.org"
-  url "https://packages.scm-manager.org/repository/releases/sonia/scm/packaging/unix/3.12.1/unix-3.12.1.tar.gz"
-  sha256 "08807903ee797bc76ad2aecd8f5369f0677ea413376c0685ceea9093ef96348d"
+  url "https://packages.scm-manager.org/repository/releases/sonia/scm/packaging/unix/3.12.6/unix-3.12.6.tar.gz"
+  sha256 "7a57db86af23c6b38c0e50ee7cdf26d3d7d89cabf4a3c6115b0efd23c9ef5364"
   license all_of: ["Apache-2.0", "MIT"]
 
   livecheck do
@@ -11,11 +11,14 @@ class ScmManager < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "4a5261a31df5130384f3ce7c4155b86a81f4a0df28360f96f635de9161e8dcf3"
+    manifest_sha256 "9c75382c9b6d473f937faef7bebfcd1922062711f75e3f343c04bab882c48d42"
+    sha256 cellar: :any_skip_relocation, all: "174620610429cdb888eec8506ca2faea81ebf160e4db6e4bcfb01ea6d097259d"
   end
 
   depends_on "jsvc"
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     # Replace pre-built `jsvc` with formula to add Apple Silicon support

@@ -1,22 +1,23 @@
 class Ahoy < Formula
   desc "Creates self documenting CLI programs from commands in YAML files"
   homepage "https://ahoy-cli.github.io/"
-  url "https://github.com/ahoy-cli/ahoy/archive/refs/tags/v3.0.1.tar.gz"
-  sha256 "ed4d3b48784668dc48b81243125dbdeabecaab784b5e1c20f1608cacf83dc4ce"
+  url "https://github.com/ahoy-cli/ahoy/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "d61d685c5a45d5a832f59e83888aa8976128ddd65ca32e9edff6c35b53fbf9d2"
   license "MIT"
   head "https://github.com/ahoy-cli/ahoy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cfec4320a87043cb68e06c916110ae8d5da264259cf6c9f950c8afb0e1790644"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cfec4320a87043cb68e06c916110ae8d5da264259cf6c9f950c8afb0e1790644"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "cfec4320a87043cb68e06c916110ae8d5da264259cf6c9f950c8afb0e1790644"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "74e509a00183d99a75a3495a7d18497bf6d8c8781d8e15c599bc33f6ec91e512"
-    sha256 cellar: :any,                 x86_64_linux:  "2be13b1292133e38d8d21ab8f29484399bb1ebcf61145ea23d17b9f5e3cad862"
+    manifest_sha256 "be607e5ea9aa038d074ac92ac47b7533b50cd59639f42d6dbaad36529ce20e38"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd59067a40084a8cce80d9e84303996289bce2ef16ab5c0fb53c7fe3a14e3d60"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fd59067a40084a8cce80d9e84303996289bce2ef16ab5c0fb53c7fe3a14e3d60"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd59067a40084a8cce80d9e84303996289bce2ef16ab5c0fb53c7fe3a14e3d60"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bbeb83ac3ed6f3e3ef5d7afcbc7301fe9df18a82fffc69187693af7375023902"
+    sha256 cellar: :any,                 x86_64_linux:      "685b1ae69398c31d8dcee2455710acf5180dd910ddce531bbe2de265c7ea7f35"
   end
 
   depends_on "go" => :build
 
-  deny_network_access! [:postinstall, :test]
+  deny_network_access!
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}-homebrew")

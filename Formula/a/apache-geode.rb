@@ -1,17 +1,22 @@
 class ApacheGeode < Formula
   desc "In-memory Data Grid for fast transactional data processing"
   homepage "https://geode.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=geode/2.0.2/apache-geode-2.0.2.tgz"
-  mirror "https://archive.apache.org/dist/geode/2.0.2/apache-geode-2.0.2.tgz"
-  mirror "https://downloads.apache.org/geode/2.0.2/apache-geode-2.0.2.tgz"
-  sha256 "a1a875d5df88d80ae2953def1b0811ee8a466010a5b897682356740bdf19bb7c"
+  url "https://www.apache.org/dyn/closer.lua?path=geode/2.0.4/apache-geode-2.0.4.tgz"
+  mirror "https://archive.apache.org/dist/geode/2.0.4/apache-geode-2.0.4.tgz"
+  mirror "https://downloads.apache.org/geode/2.0.4/apache-geode-2.0.4.tgz"
+  sha256 "00b56b41a35726eac2ca0273b0a761a613e96552329a5c43afc97915da91366e"
   license "Apache-2.0"
 
+  no_autobump! because: :bumped_by_upstream
+
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e41164b7cec8d07f262d3b39cccc2910f73e7762973b0c3de300d9dc15600b94"
+    manifest_sha256 "8aba085e889c4bc64e094035df381f21e47862a83f0ae99f5a1faa1265b580fe"
+    sha256 cellar: :any_skip_relocation, all: "94faa093cb161701dc0f8f4d8f22f5a7fcbd351e8109c9d82a1ac9040744aa69"
   end
 
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     rm("bin/gfsh.bat")

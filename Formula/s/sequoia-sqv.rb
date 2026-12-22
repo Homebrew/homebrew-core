@@ -1,29 +1,37 @@
 class SequoiaSqv < Formula
   desc "Simple OpenPGP signature verification program"
   homepage "https://sequoia-pgp.org/"
-  url "https://gitlab.com/sequoia-pgp/sequoia-sqv/-/archive/v1.5.0/sequoia-sqv-v1.5.0.tar.bz2"
-  sha256 "695749c7b8dc006c0d5ade1830bf6263453eff8211d1e18402f6686327124800"
+  url "https://gitlab.com/sequoia-pgp/sequoia-sqv/-/archive/v1.6.0/sequoia-sqv-v1.6.0.tar.bz2"
+  sha256 "79c8d9fa918dab2aa8a8b432608e8bae7e58df230ed528c748ffd6b9081280dd"
   license "LGPL-2.0-or-later"
+  compatibility_version 1
   head "https://gitlab.com/sequoia-pgp/sequoia-sqv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3ea889ab5ab37e22d8f432bfbe0057d0e01e89659995f514bd0a118af31495b1"
-    sha256 cellar: :any, arm64_sequoia: "87912a68b3dd4307bcf61b2af41679a248b91cd39f6bb050bd347a298d66e805"
-    sha256 cellar: :any, arm64_sonoma:  "f56d097deb461baf37bedacd0b2afb0ee23ba8f4d1229b12a7dbdf7fc164a04b"
-    sha256 cellar: :any, sonoma:        "2fcddfb42c6c83daa1f0d845c35084926507b8ccdedd9c7689a5079dd16e2cd5"
-    sha256 cellar: :any, arm64_linux:   "8ae453705f3a164ce38fd8733a857d770b16e8ae2b28aaf3d075df988b586652"
-    sha256 cellar: :any, x86_64_linux:  "d5eb5a4f73054fb8d4f215ba3767d87adc351394e832d8cab10ac9fb68bfb6d1"
+    manifest_sha256 "59a26237be6a5702b0b76180a839a67f22f4e9a5b242dcf2830ee6563314bd51"
+    sha256 cellar: :any, arm64_golden_gate: "ed185eb0bb5b8119193955e326a043bae2d897032b34aa2a1f4f39d86f52df33"
+    sha256 cellar: :any, arm64_tahoe:       "e4cfa68d0e23506ef35026e7656c4063e50fdb4e063b501368e04c2368fa285c"
+    sha256 cellar: :any, arm64_sequoia:     "53352b7d65f659005d3da60e35984ab4dcc3bfe49ce89dafab91e4dea0a3ec09"
+    sha256 cellar: :any, arm64_linux:       "9e460e49f006db0b23947505eed0551e362cbe70e107e792dfec14e359b6ecd6"
+    sha256 cellar: :any, x86_64_linux:      "c6a061e31395edcda1b3ca6a2668c1e391a8d0d3499dac5a8b182d9158506a03"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "llvm" => :build # for libclang (bindgen)
 
+  # Test needs to fetch stable tarball
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     ENV["ASSET_OUT_DIR"] = buildpath
     system "cargo", "install", "--no-default-features", *std_cargo_args(features: "crypto-openssl")
 

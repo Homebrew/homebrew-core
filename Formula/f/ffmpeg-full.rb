@@ -1,8 +1,8 @@
 class FfmpegFull < Formula
   desc "Play, record, convert, and stream many audio and video codecs"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-9.0.1.tar.xz"
-  sha256 "cf38e0e28c7e5605942c4a77755349b0145804a397af37eb1fb4c77cb237f635"
+  url "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz"
+  sha256 "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
@@ -15,12 +15,12 @@ class FfmpegFull < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "4e281c5770f8fb5d8354ac82eec967155b95f70a49de85f2c6f63ff8b934ac7d"
-    sha256 arm64_sequoia: "84785c5d016434fdc036a7dea309e0cfef872de4bd7e86e428aa36b3cb280a72"
-    sha256 arm64_sonoma:  "a12d53f94b4e386a94b444ac5116671aed70f9fc732c779368fe1e98311beb42"
-    sha256 sonoma:        "62800379836fe9eaf3c4575bd3182ddcd9b6d5680840ddb4274994c2208d303b"
-    sha256 arm64_linux:   "7983d99392057dfa17f1fb143a3c6a672e0d663b99bc19ab7912a58f5aad3217"
-    sha256 x86_64_linux:  "b9f307fa6fde35433ae7915aea050e0a18c21117c995a447bc2519458055822d"
+    manifest_sha256 "3e1cccddfd5965111bbe28342413b9f8880dc3f853f468cb18f034988a875ce5"
+    sha256 arm64_golden_gate: "0ce842f2f92b8636a2dd55da14dd040c48a354d975fedbaf9128db3a037a05f7"
+    sha256 arm64_tahoe:       "e07501f16094bc37fa672a178c02183528d16632f168c4ec02c2cf9aa004647d"
+    sha256 arm64_sequoia:     "48297ed1575aab624a9eea842cbe1b7b9e4c20603059bd92f8b6083a6ef39301"
+    sha256 arm64_linux:       "d967364d7de7de3a095a5c40be09ac5baeb39e00203b9a882d5726574c44e4dc"
+    sha256 x86_64_linux:      "fc565ebb9dd99b3bf33edaaaac233de68bab0ccccc4576aaa4a96ca21ccf1d76"
   end
 
   keg_only :versioned_formula
@@ -63,7 +63,7 @@ class FfmpegFull < Formula
   depends_on "tesseract"
   depends_on "theora"
   depends_on "webp"
-  depends_on "whisper-cpp"
+  depends_on "whisper.cpp"
   depends_on "x264"
   depends_on "x265"
   depends_on "xvid"
@@ -90,6 +90,8 @@ class FfmpegFull < Formula
   on_intel do
     depends_on "nasm" => :build
   end
+
+  deny_network_access!
 
   def install
     # The new linker leads to duplicate symbol issue https://github.com/homebrew-ffmpeg/homebrew-ffmpeg/issues/140

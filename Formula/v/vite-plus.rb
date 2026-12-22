@@ -1,30 +1,32 @@
 class VitePlus < Formula
   desc "Unified toolchain and entry point for web development"
   homepage "https://viteplus.dev"
-  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v0.2.8.tar.gz"
-  sha256 "c07ae8f828039fae32b791abcfc8f1d1b769024a2ae5c04bdc2946e8318615f4"
+  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.11.1.tar.gz"
+  sha256 "45492facc6b43d99adf6ad549eb6bd2b49345ee3b72bce61a4612608fadddbc8"
   license "MIT"
   head "https://github.com/voidzero-dev/vite-plus.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "99716ea8004a3354555d8229338bdf6e63bf716b7394aa1c3362fab38c387dbc"
-    sha256 cellar: :any, arm64_sequoia: "b4bd3f5bd3860f5bf98c37b01d20c119d10675a661fcdd09b0f79388e07dbe61"
-    sha256 cellar: :any, arm64_sonoma:  "f2f6cd7d12453a522af7656e549a82833853faead9496760bd2c84f84e025818"
-    sha256 cellar: :any, sonoma:        "20c758acda38fd8aa79a91177449d38b0e25a6951ea89f9a4ac8fdcf994e6b3a"
-    sha256               arm64_linux:   "471e07626a24417b3ee4c003e7e0e0a1008336882efb7fb8dcbfc0da8069cecb"
-    sha256               x86_64_linux:  "ef78536f37dd64b97b879831c5023ea7507a4e944b453b37a924e9a31df6941e"
+    manifest_sha256 "e6d348be3f10de04297999cbf3f9cafff4662adc726d6a7e270cf5ead41575ff"
+    sha256 cellar: :any, arm64_golden_gate: "e95626480a917583914ca6fa93a2b716df6f5b69978f2c60519afb79204f6175"
+    sha256 cellar: :any, arm64_tahoe:       "448496c29b020746acafd8c22af80924e97fca4725f72662585d5aa20fcc8e51"
+    sha256 cellar: :any, arm64_sequoia:     "80f68a73aa5bdc4179111261fb278401be42d440489c3f7bd6885868dcb0e304"
+    sha256 cellar: :any, arm64_linux:       "1818352b1bfa765f7b0079536dc65e6c9ff989efd811aa8396a6b69e5e48eaca"
+    sha256 cellar: :any, x86_64_linux:      "1f6009d7130c0c8321603dc8d6e6f4481b2d50a4a77ce872bd9f1170f0d25233"
   end
 
   depends_on "cmake" => :build
   depends_on "just" => :build
+  depends_on "pkgconf" => :build
   depends_on "pnpm" => :build
-  depends_on "rustup" => :build # TODO: try to restore stable rust: https://github.com/voidzero-dev/vite-task/commit/db99ba4d5d33323cc9e7b329f11bdea0610fbc7f
+  depends_on "rust" => :build
   depends_on "node"
+  depends_on "sqlite"
 
   resource "rolldown" do
     url "https://github.com/rolldown/rolldown.git",
-        revision: "872b98ac7476eb7d5892a2913e4ba010d124c6ac"
-    version "872b98ac7476eb7d5892a2913e4ba010d124c6ac"
+        revision: "c2591e1ce0bcc1ec828fbdbbba338429e0c7b2c7"
+    version "c2591e1ce0bcc1ec828fbdbbba338429e0c7b2c7"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -36,8 +38,8 @@ class VitePlus < Formula
 
   resource "vite" do
     url "https://github.com/vitejs/vite.git",
-        revision: "fa79f9ab699f9a22a6f9b50f3d247be6b51f684d"
-    version "fa79f9ab699f9a22a6f9b50f3d247be6b51f684d"
+        revision: "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
+    version "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -47,20 +49,64 @@ class VitePlus < Formula
     end
   end
 
+  resource "oxc-node" do
+    url "https://github.com/oxc-project/oxc-node.git",
+        revision: "41c81c3d543446724507d60415b98d5bc137e8db"
+    version "41c81c3d543446724507d60415b98d5bc137e8db"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
+      strategy :json do |json|
+        json.dig("oxc-node", "hash")
+      end
+    end
+  end
+
+  # FIXME: fspy build downloads prebuilds for oils-for-unix and uutils-coreutils
+  # https://github.com/voidzero-dev/vite-task/blob/main/crates/fspy/build.rs
+  allow_network_access! [:build, :test]
+
   def install
     resource("rolldown").stage buildpath/"rolldown"
     resource("vite").stage buildpath/"vite"
+    resource("oxc-node").stage buildpath/"oxc-node"
 
-    ENV["NPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS"] = "false"
+    # Apply Vite+'s branding and config patches to the staged Vite source, as upstream `sync-remote` does
+    system "node", "packages/tools/src/index.ts", "brand-vite"
+
+    ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
+    ENV["RUSTC_BOOTSTRAP"] = "1" # workaround to build with stable rust
+
+    # Build with Homebrew pnpm. The staged resources pin their own versions too
+    %w[package.json rolldown/package.json vite/package.json].each do |file|
+      package_json = buildpath/file
+      package_json.atomic_write(JSON.pretty_generate(JSON.parse(package_json.read).except("packageManager")))
+    end
+
+    # Point the vendored oxc-node at the workspace's oxc version, as upstream CI does
+    system "node", "packages/tools/src/patch-oxc-node.ts"
+
+    # Align the staged Vite's Vitest versions with the lockfile, as upstream CI does
+    system "node", "packages/tools/src/vendored-vitest.ts"
+
+    # Vite patches only build-time dependencies, which the production deploy below omits
+    (buildpath/"pnpm-workspace.yaml").append_lines "allowUnusedPatches: true"
 
     system "just", "build"
-    system "cargo", "install", *std_cargo_args(path: "crates/vite_global_cli")
+    system "cargo", "install", *std_cargo_args(path: "crates/vp_global_cli")
 
+    # pnpm 12.23+ rejects the lockfile's `workspace:` override links in legacy deploy
+    # (ERR_PNPM_LOCAL_SUBDEP_NOT_ALLOWED), so resolve the deployed dependencies afresh
     system "pnpm", "--filter=vite-plus", "deploy", "--prod", "--legacy", "--no-optional",
-           prefix/"node_modules/vite-plus"
+           "--config.lockfile=false", prefix/"node_modules/vite-plus"
     node_modules = prefix/"node_modules/vite-plus/node_modules"
-    rm_r node_modules.glob(".pnpm/*/node_modules/*/prebuilds/{darwin,ios}-x64*")
-    rm_r node_modules.glob(".pnpm/fsevents@*/node_modules/fsevents")
+    # Remove incompatible pre-built `bare-*` binaries. Recurse as `deploy --legacy` writes
+    # both the legacy `<name>@<version>` and the current `@/<name>/<version>/<hash>` layouts
+    os = OS.kernel_name.downcase
+    arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
+    node_modules.glob(".pnpm/**/prebuilds/*")
+                .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
+    rm_r node_modules.glob(".pnpm/**/node_modules/fsevents")
 
     # Symlink vp to vpr and vpx. These are detected at runtime by argv[0]
     bin.install_symlink bin/"vp" => "vpr"
@@ -73,13 +119,17 @@ class VitePlus < Formula
   end
 
   test do
+    # Use Homebrew node and skip the first-run setup prompt, which stops `vp` on the test PTY
+    ENV["VP_NODE_MANAGER"] = "no"
+
     assert_match version.to_s, shell_output("#{bin}/vp --version")
 
-    system bin/"vp", "create", "vite:application", "--no-interactive", "--directory", "test-app"
+    # `vp` calls `tcsetattr` on a tty stdin, which stops it with SIGTTOU on the test PTY
+    system "#{bin}/vp create vite:application --no-interactive --directory test-app < /dev/null"
     assert_path_exists testpath/"test-app/package.json"
 
     cd testpath/"test-app" do
-      output = shell_output("#{bin}/vp fmt")
+      output = shell_output("#{bin}/vp fmt < /dev/null")
       assert_match "Finished", output
     end
   end

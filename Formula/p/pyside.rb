@@ -1,9 +1,9 @@
 class Pyside < Formula
   desc "Official Python bindings for Qt"
   homepage "https://wiki.qt.io/Qt_for_Python"
-  url "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.11.2-src/pyside-setup-everywhere-src-6.11.2.tar.xz"
-  mirror "https://cdimage.debian.org/mirror/qt.io/qtproject/official_releases/QtForPython/pyside6/PySide6-6.11.2-src/pyside-setup-everywhere-src-6.11.2.tar.xz"
-  sha256 "cba47efbaad1bedd529725cbc14e21f156c7a19366f07b3edfbb076ffd7afdf8"
+  url "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz"
+  mirror "https://cdimage.debian.org/mirror/qt.io/qtproject/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz"
+  sha256 "0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300"
   # NOTE: We omit some licenses even though they are in SPDX-License-Identifier or LICENSES/ directory:
   # 1. LicenseRef-Qt-Commercial is removed from "OR" options as non-free
   # 2. GFDL-1.3-no-invariants-only is only used by not installed docs, e.g. sources/{pyside6,shiboken6}/doc
@@ -13,7 +13,7 @@ class Pyside < Formula
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } },
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
   ]
-  revision 1
+  compatibility_version 1
 
   livecheck do
     url "https://download.qt.io/official_releases/QtForPython/pyside6/"
@@ -21,11 +21,12 @@ class Pyside < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "b7dcb58efb3226e80b4dad6f9a476660b65ddbbd6e69a01fa798a84640b71dba"
-    sha256 cellar: :any, arm64_sequoia: "05226fca68c99f43432c745a116e6a827c026604552623e7f0d4f6afbc4baf3f"
-    sha256 cellar: :any, arm64_sonoma:  "80a8f86deca23c5a2a1e79e42046f02d0e7e17cf47594446e95be2631063aaa3"
-    sha256 cellar: :any, arm64_linux:   "d57644558b0c8a9af2be24f66117568fb1c4ec1c7c86eca7ca7fd052d8b69626"
-    sha256 cellar: :any, x86_64_linux:  "4741e75b22fb2e9d4837653baabb73914003f8a1b2bd375501f9881c7f46341d"
+    manifest_sha256 "df044b2462a9c3acc15f3f0820f3d7246cd6b7e6550f4baf51a251b24547e111"
+    sha256 cellar: :any, arm64_golden_gate: "950419af70aa162707d910df0a8b1f0d9c6f8e7c3ddf1c50fa2b493486b73a4b"
+    sha256 cellar: :any, arm64_tahoe:       "235ecb564aa9d7c69f9d1951c011f792aa012ed3da23260de0dd127344839866"
+    sha256 cellar: :any, arm64_sequoia:     "093cfb9b92833125611dfd7329c0d5496ab980dd9192795b69d6c69533f1412c"
+    sha256 cellar: :any, arm64_linux:       "7af8aa5c8711c78bbbcbf406b1a000424c5dfdba5b728c40b3f3e1b6e62f6460"
+    sha256 cellar: :any, x86_64_linux:      "5c1ac34d0cc48848d8640609a4a826450f5d0dae8d785ae851e0212d95bc3b79"
   end
 
   depends_on "cmake" => :build
@@ -35,7 +36,7 @@ class Pyside < Formula
   depends_on "pkgconf" => :test
 
   depends_on "llvm"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "qt3d"
   depends_on "qtbase"
   depends_on "qtcanvaspainter"
@@ -77,6 +78,8 @@ class Pyside < Formula
     depends_on "mesa"
   end
 
+  deny_network_access!
+
   def install
     ENV.append_path "PYTHONPATH", buildpath/"build/sources"
 
@@ -88,20 +91,25 @@ class Pyside < Formula
               "${shiboken_include_dirs}:#{extra_include_dirs.join(":")}"
 
     # Install python scripts into pkgshare rather than bin
-    inreplace "sources/pyside-tools/CMakeLists.txt", "DESTINATION bin", "DESTINATION #{pkgshare}"
+    inreplace "sources/pyside-tools/cmake/PySideToolsHelpers.cmake", "DESTINATION bin", "DESTINATION #{pkgshare}"
+    inreplace "sources/pyside-tools/CMakeLists.txt" do |s|
+      s.gsub! "DESTINATION bin", "DESTINATION #{pkgshare}"
+      s.gsub! "\"bin/deploy_lib/android\"", "\"#{pkgshare}/deploy_lib/android\""
+    end
 
     # Avoid shim reference
     inreplace "sources/shiboken6_generator/ApiExtractor/CMakeLists.txt", "${CMAKE_CXX_COMPILER}", ENV.cxx
 
     shiboken6_module = prefix/Language::Python.site_packages(python3)/"shiboken6"
 
+    limited_api = OS.mac? ? "yes" : "no"
     system "cmake", "-S", ".", "-B", "build",
                     "-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,#{rpath(source: shiboken6_module)}",
                     "-DPython_EXECUTABLE=#{python3}",
                     "-DBUILD_TESTS=OFF",
                     "-DNO_QT_TOOLS=yes",
                     # Limited API (maybe combined with keg relocation) breaks the Linux bottle
-                    "-DFORCE_LIMITED_API=#{OS.mac? ? "yes" : "no"}",
+                    "-DFORCE_LIMITED_API=#{limited_api}",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

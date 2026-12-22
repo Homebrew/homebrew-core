@@ -1,21 +1,27 @@
 class ConsulTemplate < Formula
   desc "Generic template rendering and notifications with Consul"
   homepage "https://github.com/hashicorp/consul-template"
-  url "https://github.com/hashicorp/consul-template/archive/refs/tags/v0.42.1.tar.gz"
-  sha256 "def64b66c47dd38d98e37bfa1b571584ed9ab5f98be0dce09304c68b7ac966eb"
+  url "https://github.com/hashicorp/consul-template/archive/refs/tags/v0.43.1.tar.gz"
+  sha256 "97c588a368c49e0478a65337a65b97031affb8a718446a4486759c1d3da6202d"
   license "MPL-2.0"
   head "https://github.com/hashicorp/consul-template.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "02da24d920a13464b0142d8ef17df9d4e75e112afc50a611500b130e6b8bb164"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "02da24d920a13464b0142d8ef17df9d4e75e112afc50a611500b130e6b8bb164"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "02da24d920a13464b0142d8ef17df9d4e75e112afc50a611500b130e6b8bb164"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e038887669083dc2a0f7268c84d20d016ba640215a22b6f6fd5f8aaff82f6701"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eb718561d35e494246dcf5543235b4a8aa9900d54309854b9237b66f7c905dfd"
-    sha256 cellar: :any,                 x86_64_linux:  "87e62e697cb123d62e2d81b28eb20e9bf28bd691d069660c2408567bace3a79a"
+    manifest_sha256 "1269368dacbcdcbf236f600cd18928404fa8f03ba3fc49922e09b970f00a9188"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "659d54df60521806c2406c3952526a5572dc5e90afd78e8f09f38e2966dffcea"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "659d54df60521806c2406c3952526a5572dc5e90afd78e8f09f38e2966dffcea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "659d54df60521806c2406c3952526a5572dc5e90afd78e8f09f38e2966dffcea"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "41541071e076a83c1b671b9310352439622002e4310feafd0ad7c647f0ed927d"
+    sha256 cellar: :any,                 x86_64_linux:      "97110ad07aec01c9c974dfb6cc03edfb2179a91513e5ca9936d08106894a5cb6"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     project = "github.com/hashicorp/consul-template"

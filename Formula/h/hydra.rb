@@ -1,24 +1,27 @@
 class Hydra < Formula
   desc "Network logon cracker which supports many services"
   homepage "https://github.com/vanhauser-thc/thc-hydra"
-  url "https://github.com/vanhauser-thc/thc-hydra/archive/refs/tags/v9.7.tar.gz"
-  sha256 "8dbe11e5858b8c1aab7bd670bc39a3483accd09e147d3dd981fe11a7fa0d10de"
+  url "https://github.com/vanhauser-thc/thc-hydra/archive/refs/tags/v9.9.tar.gz"
+  sha256 "aa0cac9797a745f38dc2ba580f00af7c695d46b9cf1ced6a1ae8e62ccd999f0d"
   license "AGPL-3.0-only"
   head "https://github.com/vanhauser-thc/thc-hydra.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "a12d39fc54c39d3ce32ed87e5628c318cb35598e53b9452f31d946d31bb51566"
-    sha256 cellar: :any, arm64_sequoia: "39027bba058948d1f26a768b5aa462bd9e72ea329e7b8722aac7e3365ed1e723"
-    sha256 cellar: :any, arm64_sonoma:  "370b0703a0221729a6da9bea96f1fc8c31b39365359e193f03177f32d974aac4"
-    sha256 cellar: :any, sonoma:        "4adc5e6a609e89cdec94e302c956b4e3eb5f05ae8b23654083342e34ca771e1f"
-    sha256 cellar: :any, arm64_linux:   "6d030ea28a0c59bf8453b3084f5c3f641f0798b50cae2e24a8dc425aa73299e1"
-    sha256 cellar: :any, x86_64_linux:  "081e245a7a3a7d46acbcbff41c7f4df66f1ab85f503b7136db5d6e49864ffc19"
+    manifest_sha256 "fd1f80bfb6fd87f0c4e29928c96432e130ce8a1abe38edc902b848637ebaa528"
+    sha256 cellar: :any, arm64_golden_gate: "83a0cd0f77a09238a89762b89018570651c793353024246a5877c9a1d215378d"
+    sha256 cellar: :any, arm64_tahoe:       "af750d49a27b259639ada9b434f72e7971bebab5773771a1bc49331b8ead5119"
+    sha256 cellar: :any, arm64_sequoia:     "2933c0a752e290b8272ab76307f239f1319372908e08501c00275efcd1944406"
+    sha256 cellar: :any, arm64_linux:       "8534107ca265fafc40ab8554c817c19b87bda0a44aa48379c34a9ba0303591bc"
+    sha256 cellar: :any, x86_64_linux:      "1ee47a2677e1bc6e9a328f0f2a9b3228ddafa17c3d8199177b4e42d382cbff39"
   end
+
+  deprecate! date: "2026-12-12", because: :repo_archived
+  disable! date: "2027-12-12", because: :repo_archived
 
   depends_on "pkgconf" => :build
   depends_on "libssh"
   depends_on "mariadb-connector-c"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "ncurses"
@@ -28,6 +31,8 @@ class Hydra < Formula
   end
 
   conflicts_with "ory-hydra", because: "both install `hydra` binaries"
+
+  allow_network_access! :test
 
   def install
     # macOS auto-detects Homebrew library paths but not the system curses headers;
@@ -40,15 +45,15 @@ class Hydra < Formula
       }
     else
       {
-        "CRYPTO_PATH"  => formula_opt_lib("openssl@3"),
+        "CRYPTO_PATH"  => dep("openssl").opt_lib,
         "CURSES_PATH"  => formula_opt_lib("ncurses"),
         "CURSES_IPATH" => formula_opt_include("ncurses"),
         "MYSQL_PATH"   => formula_opt_lib("mariadb-connector-c"),
         "MYSQL_IPATH"  => "#{formula_opt_include("mariadb-connector-c")}/mariadb",
         "PCRE_PATH"    => formula_opt_lib("pcre2"),
         "PCRE_IPATH"   => formula_opt_include("pcre2"),
-        "SSL_PATH"     => formula_opt_lib("openssl@3"),
-        "SSL_IPATH"    => formula_opt_include("openssl@3"),
+        "SSL_PATH"     => dep("openssl").opt_lib,
+        "SSL_IPATH"    => dep("openssl").opt_include,
         "SSH_PATH"     => formula_opt_lib("libssh"),
         "SSH_IPATH"    => formula_opt_include("libssh"),
         "SSLNEW"       => "YES",

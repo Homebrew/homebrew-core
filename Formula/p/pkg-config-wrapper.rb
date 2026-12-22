@@ -1,9 +1,10 @@
 class PkgConfigWrapper < Formula
   desc "Easier way to include C code in your Go program"
   homepage "https://github.com/influxdata/pkg-config"
-  url "https://github.com/influxdata/pkg-config/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "769deabe12733224eaebbfff3b5a9d69491b0158bdf58bbbbc7089326d33a9c8"
+  url "https://github.com/influxdata/pkg-config/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "c23dc2db950ed7938d6f528ca265a9c09ebbdad74e59b90cb66ecb93fc299ab2"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/influxdata/pkg-config.git", branch: "master"
 
   livecheck do
@@ -12,18 +13,22 @@ class PkgConfigWrapper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "38db4194e6c73d61d01365e344422ad23e3ab1384d61bef30aaf75db5db3de73"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5433945b3eb446dabe6a51967215e163fc075721d1fa308d08a851d1a1ef909a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5433945b3eb446dabe6a51967215e163fc075721d1fa308d08a851d1a1ef909a"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "5433945b3eb446dabe6a51967215e163fc075721d1fa308d08a851d1a1ef909a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a1c1fb8986bc47a941874b3e3c42c915bc59266952ed06f621d948c33141d89a"
-    sha256 cellar: :any_skip_relocation, ventura:       "a1c1fb8986bc47a941874b3e3c42c915bc59266952ed06f621d948c33141d89a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fe16f70242ebb3d1a235d15aa2cdb4225352b5bedb28e82a06ff1b122fab3f9e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ea8df3f7ff08e285a8e1a05b6bcf7baf24978719522b67f3dfaf3b9d4cdc8847"
+    manifest_sha256 "012eae50345c5d32b054136432f7b2430b0c065bef906df0e4760b88ac5614e2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaa5fece3f6bf6d26e25c19178cb1db07edc5100e00455fb3b591cc1084f59ca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eaa5fece3f6bf6d26e25c19178cb1db07edc5100e00455fb3b591cc1084f59ca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eaa5fece3f6bf6d26e25c19178cb1db07edc5100e00455fb3b591cc1084f59ca"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "34de32c08738176d1ec712dd8a898f747795b3337cc88f8307417e030f38d2b9"
+    sha256 cellar: :any,                 x86_64_linux:      "43eded48fd8a82fc90dec35152403ddf5dbda86ebc61f94f7e7f3dbdf8477faa"
   end
 
   depends_on "go" => :build
   depends_on "pkgconf"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

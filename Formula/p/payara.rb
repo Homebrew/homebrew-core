@@ -1,8 +1,8 @@
 class Payara < Formula
   desc "Java EE application server forked from GlassFish"
   homepage "https://www.payara.fish"
-  url "https://search.maven.org/remotecontent?filepath=fish/payara/distributions/payara/7.2026.8/payara-7.2026.8.zip"
-  sha256 "8d43ff25ef02d697fdc647f5352f473575b7d6f247d37411b5d892308531c68b"
+  url "https://search.maven.org/remotecontent?filepath=fish/payara/distributions/payara/7.2026.12/payara-7.2026.12.zip"
+  sha256 "7f647549864e2cfdd53f5dc1b24073600801f14d02845059382ec616d1ce80aa"
   license any_of: [
     "CDDL-1.1",
     { "GPL-2.0-only" => { with: "Classpath-exception-2.0" } },
@@ -14,13 +14,16 @@ class Payara < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "eacd98175aec3bf43b910b4b0e1b9c61b7085e96ea940cffc3bff9bb28cdaa75"
+    manifest_sha256 "379014bd36d19979576389639efaa291fdf4cfbcbda2c6fbc08cac8245e83867"
+    sha256 cellar: :any_skip_relocation, all: "4c0586e55920652f0e08145cf6230777c344cfc3af4bf17211d82f47cb7454fa"
   end
 
   depends_on :macos # The test fails on Linux.
   depends_on "openjdk"
 
   conflicts_with "glassfish", because: "both install the same scripts"
+
+  deny_network_access!
 
   def install
     # Remove Windows scripts

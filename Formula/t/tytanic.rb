@@ -7,12 +7,14 @@ class Tytanic < Formula
   head "https://github.com/typst-community/tytanic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9a143b2ac2140381bbff172b216a4ae8fd3bd46622858dd833d04fd55869bbfa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0c52a116b804e44b808bf762c80b0a725f32ff437526e34c9561bbaf8128610a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d693bb6f2c6329063a431f20ddab37cadaffaeb725eb3a0015d0f10aa3c2677d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "8e1a4b7526872328d7ccbec74d61d514a67169d09428afa834746ed4b8ca68df"
-    sha256 cellar: :any,                 arm64_linux:   "06d7d392f2352782b919ba3c88c3e746552d565803e19707515b90d24c3152d4"
-    sha256 cellar: :any,                 x86_64_linux:  "a87461b1030948f5d2df34bc88b138727d1b1ae15dbb06e89545d12a9f9833c2"
+    manifest_sha256 "ad0659724d2df9d3caf1b4a632ac3e2bb0f9ca33ccf51be7e7ab91706c38a9ac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4ff8b983a4032f3c42bb1e35b8b1562654c32529e59d7b46d3280a15725a906"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a143b2ac2140381bbff172b216a4ae8fd3bd46622858dd833d04fd55869bbfa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c52a116b804e44b808bf762c80b0a725f32ff437526e34c9561bbaf8128610a"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d693bb6f2c6329063a431f20ddab37cadaffaeb725eb3a0015d0f10aa3c2677d"
+    sha256 cellar: :any_skip_relocation, sonoma:            "8e1a4b7526872328d7ccbec74d61d514a67169d09428afa834746ed4b8ca68df"
+    sha256 cellar: :any,                 arm64_linux:       "06d7d392f2352782b919ba3c88c3e746552d565803e19707515b90d24c3152d4"
+    sha256 cellar: :any,                 x86_64_linux:      "a87461b1030948f5d2df34bc88b138727d1b1ae15dbb06e89545d12a9f9833c2"
   end
 
   depends_on "pkgconf" => :build
@@ -20,6 +22,12 @@ class Tytanic < Formula
 
   on_linux do
     depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install

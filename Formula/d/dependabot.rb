@@ -1,21 +1,27 @@
 class Dependabot < Formula
   desc "Tool for testing and debugging Dependabot update jobs"
   homepage "https://github.com/dependabot/cli"
-  url "https://github.com/dependabot/cli/archive/refs/tags/v1.92.0.tar.gz"
-  sha256 "11a6cbbb69b75428a0abcd85f7e118c87ba18b2d00cc56b3dcf52379e0f54ca3"
+  url "https://github.com/dependabot/cli/archive/refs/tags/v1.99.0.tar.gz"
+  sha256 "63e13e2d3dec5c50bbf962f844d524cd043602b6dfcf5acce9f6de87285dc267"
   license "MIT"
   head "https://github.com/dependabot/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "277bcf1556bcb32cd8784d4655bc97de003684fa60e714eeb76802b1649e1a35"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "277bcf1556bcb32cd8784d4655bc97de003684fa60e714eeb76802b1649e1a35"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "277bcf1556bcb32cd8784d4655bc97de003684fa60e714eeb76802b1649e1a35"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a1897ce062452d6ebe4e3ed6686e089f57e01ee0ac180147cb24201dfdf1a1f1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "de69c6ad8668a1e6c262e6c430ab1e4ad7c3ae0d739a32ee48d8362acd71a5e0"
-    sha256 cellar: :any,                 x86_64_linux:  "19d776c916bb5dfdb0f22d246d5a3dc4c2646d90a3404fd16b9236466dafc9b0"
+    manifest_sha256 "c260456f87771b56580a98ec97bf4c00ed07fe5c5ccac3b2b83b872761c9d92b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7fc05be7e9918b9973a4db0594a185593c5580251ba4da19af844ad4ef1121f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7fc05be7e9918b9973a4db0594a185593c5580251ba4da19af844ad4ef1121f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7fc05be7e9918b9973a4db0594a185593c5580251ba4da19af844ad4ef1121f7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5225474ea017e90c723a1e31d916772222cd09239c30139d6e859231b8f44968"
+    sha256 cellar: :any,                 x86_64_linux:      "a649e462a697dff5fe98efa53b23ea93c39883a05884bb4ff25e799ac9ec906a"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/dependabot/cli/cmd/dependabot/internal/cmd.version=#{version}]

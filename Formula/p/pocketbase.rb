@@ -1,24 +1,36 @@
 class Pocketbase < Formula
   desc "Open source backend for your next project in 1 file"
   homepage "https://pocketbase.io/"
-  url "https://github.com/pocketbase/pocketbase/archive/refs/tags/v0.40.2.tar.gz"
-  sha256 "30e9277ad6a5783697b4e15756299c2c60c6b39feba79455c92d1d6979e8ff00"
+  url "https://ganigeorgiev.com/api/git/pocketbase/pocketbase/archive?rev=refs/tags/v0.43.0"
+  sha256 "3802293fc86c5527ae105780c7e52fa3234405b120cfc1f7abe3170a70230b5f"
   license "MIT"
 
+  livecheck do
+    url "https://ganigeorgiev.com/api/git/pocketbase/pocketbase/refs"
+    regex(%r{refs/tags/v?(\d+(?:\.\d+)+)"}i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2f740482e5499bd359e07d344f7543a78adbbbc2a0e718d524f8a031b3acae28"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2f740482e5499bd359e07d344f7543a78adbbbc2a0e718d524f8a031b3acae28"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2f740482e5499bd359e07d344f7543a78adbbbc2a0e718d524f8a031b3acae28"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e22be727888e1ac79907243a0724e8580549572e6f65f5f879faee76cfae88f5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "762ce3a7d4bd6b6c77cb2feedc460069e9ae88047095e40aa3962108eeecec43"
+    manifest_sha256 "2a33b97e81de665a1f0124c65530f8952f5ca99044d42cb42bd679acc0fadfd0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6668ffde605a269067cfe7ac3e0a1b78ed95d5b73f9f6c367b43bcd35e4d9438"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6668ffde605a269067cfe7ac3e0a1b78ed95d5b73f9f6c367b43bcd35e4d9438"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6668ffde605a269067cfe7ac3e0a1b78ed95d5b73f9f6c367b43bcd35e4d9438"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "407a83998f6b563a1d5aa2e175bc331f1ded1467e8b89451e6e520117a2c408e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f4899860e7292b5a47d9673e7f678b5c4346f738e65f9091cce1925a11eb9fc9"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
 
-    system "go", "build", *std_go_args(ldflags: "-X github.com/pocketbase/pocketbase.Version=#{version}"), "./examples/base"
+    system "go", "build", *std_go_args(ldflags: "-X ganigeorgiev.com/pocketbase/pocketbase.Version=#{version}"), "./examples/base"
   end
 
   test do

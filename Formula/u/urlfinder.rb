@@ -7,15 +7,23 @@ class Urlfinder < Formula
   head "https://github.com/pingc0y/URLFinder.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e090b38146d744327eaa9f3920c4f19d73f8a8850944a2d2c1ceff4207de8442"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e090b38146d744327eaa9f3920c4f19d73f8a8850944a2d2c1ceff4207de8442"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e090b38146d744327eaa9f3920c4f19d73f8a8850944a2d2c1ceff4207de8442"
-    sha256 cellar: :any_skip_relocation, sonoma:        "9cf8a4338d2bd56a5a599ecf7c127e9f1a2bcbb21ebd5d41d819de3832b5ecf6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "938e1d36c376a9f22d844c8049a1d28a72079f69a8fac7ee5bdbb6907ed37a2b"
-    sha256 cellar: :any,                 x86_64_linux:  "a0bd44cee95f05f2080fe7ec0a24c6d7f7591a6dd2ea6424ba5ea6a593670924"
+    manifest_sha256 "c5879033073b0af4c586bcd3f702d1c79002909b2b5401281ae7d4c3f85a1936"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0ec12ec58a7946d7a31bbd76e647effa1d460ae01fa52d504063540a5513c470"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e090b38146d744327eaa9f3920c4f19d73f8a8850944a2d2c1ceff4207de8442"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e090b38146d744327eaa9f3920c4f19d73f8a8850944a2d2c1ceff4207de8442"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "e090b38146d744327eaa9f3920c4f19d73f8a8850944a2d2c1ceff4207de8442"
+    sha256 cellar: :any_skip_relocation, sonoma:            "9cf8a4338d2bd56a5a599ecf7c127e9f1a2bcbb21ebd5d41d819de3832b5ecf6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "938e1d36c376a9f22d844c8049a1d28a72079f69a8fac7ee5bdbb6907ed37a2b"
+    sha256 cellar: :any,                 x86_64_linux:      "a0bd44cee95f05f2080fe7ec0a24c6d7f7591a6dd2ea6424ba5ea6a593670924"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

@@ -1,8 +1,8 @@
 class Coturn < Formula
   desc "Free open source implementation of TURN and STUN Server"
   homepage "https://github.com/coturn/coturn"
-  url "https://github.com/coturn/coturn/archive/refs/tags/4.17.2.tar.gz"
-  sha256 "645a1beaeeba2684139d9b342d30320ac57a415577b6356dad9df20025cf5315"
+  url "https://github.com/coturn/coturn/archive/refs/tags/4.19.2.tar.gz"
+  sha256 "2c80e4dffd0eb410951ba469f5cf8bd9b4a0658afc72d816f5c519c0c988d75c"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,25 +11,28 @@ class Coturn < Formula
   end
 
   bottle do
-    sha256               arm64_tahoe:   "a10c093d03a416a56bae9263b6d6893c789e318a727d417a273e7d5114c9f145"
-    sha256               arm64_sequoia: "4c60869d1258268bce5a08fcc6b1c8fcbbb0d16d92ed6105aaf8729e6cd0d9e9"
-    sha256               arm64_sonoma:  "88786774d6c275a9549805c07d18a1a0124a1cf0413596ef0f26cffe2c48c352"
-    sha256 cellar: :any, sonoma:        "ffc01cb8524b0edf21112c82357c68f30b7f54ed7b5bbb5f75a2aca3588bf5ce"
-    sha256               arm64_linux:   "224a402b1649fa4df1948cf1c795037f0a0f6e871da1f4b367e107cc0f33468f"
-    sha256               x86_64_linux:  "686dbfd99af8c408c17f5d03b96aecb374c7f5e04ecd930246308ed4695029f9"
+    manifest_sha256 "6fd105ba7e4add8d35637e5affa80c937dee473911c48cf4f6e6e2242b28cb9e"
+    sha256 arm64_golden_gate: "382858b794737f8ca159c4ea3685cd83ec69367a9281cea4dac30ba37012a2cf"
+    sha256 arm64_tahoe:       "7dbe6c2b8f06f074beec4322e65f38fb5ebc85ef09276c3b45498bb129e414f9"
+    sha256 arm64_sequoia:     "868c6a3dd7923e64f8aa44aa8dd77669c0f47cdc32d332c1cfd72981e3f60524"
+    sha256 arm64_linux:       "74ada9eab70f6dcdb2f9c22c85ff459b262d8618acc016e65c736a4e48bd95a1"
+    sha256 x86_64_linux:      "781f5489062daf3c12d13a994e0b568b1badc931d095782c267607cb4f7cb672"
   end
 
   depends_on "pkgconf" => :build
   depends_on "hiredis"
   depends_on "libevent"
   depends_on "libpq"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "sqlite"
 
+  deny_network_access!
+
   def install
-    ENV["SSL_CFLAGS"] = "-I#{formula_opt_include("openssl@3")}"
-    ENV["SSL_LIBS"] = "-L#{formula_opt_lib("openssl@3")} -lssl -lcrypto"
+    openssl = dep("openssl")
+    ENV["SSL_CFLAGS"] = "-I#{openssl.opt_include}"
+    ENV["SSL_LIBS"] = "-L#{openssl.opt_lib} -lssl -lcrypto"
     system "./configure", "--disable-silent-rules",
                           "--mandir=#{man}",
                           "--localstatedir=#{var}",

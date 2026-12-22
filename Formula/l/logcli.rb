@@ -1,8 +1,8 @@
 class Logcli < Formula
   desc "Run LogQL queries against a Loki server"
   homepage "https://grafana.com/oss/loki"
-  url "https://github.com/grafana/loki/archive/refs/tags/v3.7.7.tar.gz"
-  sha256 "e2e8863c15ad97a4649a6f0795d549a8977e44f4413e2b001e6eb0c12c22eb9c"
+  url "https://github.com/grafana/loki/archive/refs/tags/v3.7.11.tar.gz"
+  sha256 "f4aba5fa2867d60e77f08b0d9e7d65bfae79502bb85c8b56aa22206b2d3cc3d8"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/loki.git", branch: "main"
 
@@ -11,15 +11,28 @@ class Logcli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4b684ea41575dfcd24408d5e31def521be4aef604ceae8120aba7f482c7c2d60"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dbe3979cb8530c6c914c7d892a2530faaeab8523d8d60f0faf2deae3796a2e04"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3450cba9e453a6978d86fe44dc4b973f427384477f7a1b284b1fd014223b55b8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "162ee00d38cd7b3cc161488b66cea64e53dd8845d422a25799824d3ca316eece"
-    sha256 cellar: :any,                 x86_64_linux:  "1d55b28c1f9207d3cac3afbb8282891612c4c538e07db16b184dd294e01c6203"
+    manifest_sha256 "95b0490831fc5c4c3c970db800ae56d3834135e4ac015e91fc5cc60bbde04293"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5bbd72adfa3c2f69beaa3aada6af031ecc0dd937295ed267178e188b4aa8961"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b79e71854c142c2782a47ef39bd434fecb4379c4b7d55d37d582f4fa0c4a23a8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d6675992ee6f89e79bc7eb296b5393e66c610201aac04adb4ec85bcaf9570d8d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0c33029aa7f066e2e1e494312a9bf7c4397b5411e8bfe1c66c8732d29dc299f1"
+    sha256 cellar: :any,                 x86_64_linux:      "40c57f3295dc05a52c023863f0b21db101a029b841696bb63e620456546fb657"
   end
 
   depends_on "go" => :build
   depends_on "loki" => :test
+
+  resource "homebrew-testdata", :test do
+    url "https://raw.githubusercontent.com/grafana/loki/5c8542036609f157fee45da7efafbba72308e829/cmd/loki/loki-local-config.yaml"
+    sha256 "14557cd65634314d4eec22cf1bac212f3281854156f669b61b17f2784c895ab1"
+  end
+
+  # `test do` block runs a local loki server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
@@ -38,11 +51,6 @@ class Logcli < Formula
   end
 
   test do
-    resource "homebrew-testdata" do
-      url "https://raw.githubusercontent.com/grafana/loki/5c8542036609f157fee45da7efafbba72308e829/cmd/loki/loki-local-config.yaml"
-      sha256 "14557cd65634314d4eec22cf1bac212f3281854156f669b61b17f2784c895ab1"
-    end
-
     port = free_port
 
     testpath.install resource("homebrew-testdata")
@@ -51,9 +59,10 @@ class Logcli < Formula
       s.gsub! "/tmp", testpath
     end
 
-    spawn Formula["loki"].bin/"loki", "-config.file=loki-local-config.yaml"
-    sleep 3
+    with_test_process(formula_opt_bin("loki")/"loki", "-config.file=loki-local-config.yaml") do
+      sleep 3
 
-    assert_empty shell_output("#{bin}/logcli --addr=http://localhost:#{port} labels")
+      assert_empty shell_output("#{bin}/logcli --addr=http://localhost:#{port} labels")
+    end
   end
 end

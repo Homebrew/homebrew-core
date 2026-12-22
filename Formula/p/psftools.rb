@@ -18,18 +18,20 @@ class Psftools < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "06f275a8b9d1fe1537d8456c91ee2e58b90d514bfc721f2d89a4ef1f56f6f17d"
-    sha256 cellar: :any,                 arm64_sequoia:  "12640a4b3994e97fca6c888cdd660d554598bf8bcbb308ceeb9b84215e7d8fb3"
-    sha256 cellar: :any,                 arm64_sonoma:   "7b3c2ecfcbac182eeb598a944eb04ae8506330cd0ae1b058a96679f52dad028b"
-    sha256 cellar: :any,                 arm64_ventura:  "6d1a0f368538d9943d29048cc34f0db13a9df55d2c100f831dd2a66f987fa32d"
-    sha256 cellar: :any,                 arm64_monterey: "1142f7422c522acca28091e7e522e384d00ea96148a74ac67bef674c59f44325"
-    sha256 cellar: :any,                 arm64_big_sur:  "474daee5c218ce90013ce498fa84dc5486bfdd1ff736535a87bd618fa72f3da9"
-    sha256 cellar: :any,                 sonoma:         "782668ee44ce5af9aecca5d3333653b27970ee7599677ca66a23ad73765e7bdb"
-    sha256 cellar: :any,                 ventura:        "99749cecc8e45fe27e56b6d7ab1a8fa17e2486566a065b62f850779d166ae625"
-    sha256 cellar: :any,                 monterey:       "cdb289bf8f4b4e86d1145bfbea21cf5ec091c758cfa1f3902fa636a934dbc55b"
-    sha256 cellar: :any,                 big_sur:        "42056401c680e3a2372f2b16c78936b6e06c1cb3f8125f1a7c0fff8d23372de9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "cbf0f067b25985fc24add1230dded4b7d54680dcc2d1f4764afc1d5e762ed28f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "c750eb92e19169c1bb81129ab8ce270963e9168500b7c59d59d8bb7fc68ee7b4"
+    manifest_sha256 "e36e169cf096f4683b52b295b3b9ccbb9e64d0d19afd1a4826d2521987072dda"
+    sha256 cellar: :any,                 arm64_golden_gate: "51c2d2905c1a46e48872f972091d1e312afe755864c8d31256b86341a982e79b"
+    sha256 cellar: :any,                 arm64_tahoe:       "06f275a8b9d1fe1537d8456c91ee2e58b90d514bfc721f2d89a4ef1f56f6f17d"
+    sha256 cellar: :any,                 arm64_sequoia:     "12640a4b3994e97fca6c888cdd660d554598bf8bcbb308ceeb9b84215e7d8fb3"
+    sha256 cellar: :any,                 arm64_sonoma:      "7b3c2ecfcbac182eeb598a944eb04ae8506330cd0ae1b058a96679f52dad028b"
+    sha256 cellar: :any,                 arm64_ventura:     "6d1a0f368538d9943d29048cc34f0db13a9df55d2c100f831dd2a66f987fa32d"
+    sha256 cellar: :any,                 arm64_monterey:    "1142f7422c522acca28091e7e522e384d00ea96148a74ac67bef674c59f44325"
+    sha256 cellar: :any,                 arm64_big_sur:     "474daee5c218ce90013ce498fa84dc5486bfdd1ff736535a87bd618fa72f3da9"
+    sha256 cellar: :any,                 sonoma:            "782668ee44ce5af9aecca5d3333653b27970ee7599677ca66a23ad73765e7bdb"
+    sha256 cellar: :any,                 ventura:           "99749cecc8e45fe27e56b6d7ab1a8fa17e2486566a065b62f850779d166ae625"
+    sha256 cellar: :any,                 monterey:          "cdb289bf8f4b4e86d1145bfbea21cf5ec091c758cfa1f3902fa636a934dbc55b"
+    sha256 cellar: :any,                 big_sur:           "42056401c680e3a2372f2b16c78936b6e06c1cb3f8125f1a7c0fff8d23372de9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cbf0f067b25985fc24add1230dded4b7d54680dcc2d1f4764afc1d5e762ed28f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c750eb92e19169c1bb81129ab8ce270963e9168500b7c59d59d8bb7fc68ee7b4"
   end
 
   # The `autoconf` dependency originates from 54cfae502ee4
@@ -41,10 +43,12 @@ class Psftools < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
 
-  resource "pc8x8font" do
+  resource "pc8x8font", :test do
     url "https://www.zone38.net/font/pc8x8.zip"
     sha256 "13a17d57276e9ef5d9617b2d97aa0246cec9b2d4716e31b77d0708d54e5b978f"
   end
+
+  deny_network_access!
 
   def install
     # Regenerate `configure` to fix `-flat_namespace`.

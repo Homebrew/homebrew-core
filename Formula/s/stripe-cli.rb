@@ -1,19 +1,32 @@
 class StripeCli < Formula
   desc "Command-line tool for Stripe"
   homepage "https://docs.stripe.com/stripe-cli"
-  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.50.10.tar.gz"
-  sha256 "1dc53563d513575d614a038b38dbdbc04a057ccdde4af6ae281269e9c45c7581"
+  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.57.0.tar.gz"
+  sha256 "c86036da6d18a2b0b5fef6612c24c02c4525162fbf956e4c3ed213083bd666d9"
   license "Apache-2.0"
 
+  # Upstream creates releases as pre-releases before promoting them
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "611b886e0ab597220cdd748ad5a656507942f2824891cc3d7a0ca76cacb80f26"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "611b886e0ab597220cdd748ad5a656507942f2824891cc3d7a0ca76cacb80f26"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "611b886e0ab597220cdd748ad5a656507942f2824891cc3d7a0ca76cacb80f26"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "965e7717b30da6baf21f5cbd6abe13413ae42ece9ac579d82a94547335203b4a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "855828fb22535205d0a32b31100ee534c32762e210d8cd5071e953978fa4e9b7"
+    manifest_sha256 "f0f974479ca9dac10dd42409537fa9ab8fb969b5c447c1927b7f2678b7c89802"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ed4b6462b00595f3e49aee3b53b3aba6d3e07fa4a533e770a974ceeb711f6c9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ed4b6462b00595f3e49aee3b53b3aba6d3e07fa4a533e770a974ceeb711f6c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1ed4b6462b00595f3e49aee3b53b3aba6d3e07fa4a533e770a974ceeb711f6c9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "16faba01ec1ee43e3d6463fa35fba2f571d0d150466d7a41c2b0c2368e6453f6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f3f14fff8f84563fa3346307c82e9c48d803c0597166d3b32ffbd45b51d66da8"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # See configuration in `.goreleaser` directory

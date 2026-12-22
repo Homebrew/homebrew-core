@@ -1,19 +1,26 @@
 class NetworkDoctor < Formula
   desc "Network troubleshooting TUI"
   homepage "https://github.com/heymaikol/network-doctor/"
-  url "https://github.com/heymaikol/network-doctor/archive/refs/tags/v1.16.1.tar.gz"
-  sha256 "7593def330e7d4dfcb24eb44c451f4e078269e8738ad89e3d84c7031945eeae8"
+  url "https://github.com/heymaikol/network-doctor/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "88846e8dd12e48c90009997b5a65168683d6ae63da73ae9da1b1f0ab4c1e5566"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2e774aeabe6c839386d13ad602620d475ec98167741ce55165a9d1ef5471e016"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2e774aeabe6c839386d13ad602620d475ec98167741ce55165a9d1ef5471e016"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2e774aeabe6c839386d13ad602620d475ec98167741ce55165a9d1ef5471e016"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aaf69cf10b40ebaece9ea82bcbf8f907655181627c64000128ecb2832ec700ba"
-    sha256 cellar: :any,                 x86_64_linux:  "ba7490214ecc5be91a6277a16c4b647eb4d11509c57a897b9394cc4af14cba61"
+    manifest_sha256 "90631225afa02ba802ff48c69446ce6380a8742062b732788d1dd1eeeaf80663"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b13864ad4ab0657859bdf3f4ad5b3384002e8deb8cd69a37b2c3f2889a0ba46b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b13864ad4ab0657859bdf3f4ad5b3384002e8deb8cd69a37b2c3f2889a0ba46b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b13864ad4ab0657859bdf3f4ad5b3384002e8deb8cd69a37b2c3f2889a0ba46b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "23238dce44bd84659a2394a51fa9e9deb645791417e4d1f78612496b1115baf2"
+    sha256 cellar: :any,                 x86_64_linux:      "15e07ca6956c3f4c4e9996e731b86a63a19da28e57abb12e08dd0bfb86d3d420"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", output: bin/"netdoc")

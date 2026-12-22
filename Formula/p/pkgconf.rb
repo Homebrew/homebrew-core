@@ -1,12 +1,12 @@
 class Pkgconf < Formula
   desc "Package compiler and linker metadata toolkit"
   homepage "https://github.com/pkgconf/pkgconf"
-  url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.7.tar.xz"
-  mirror "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.7/pkgconf-3.0.7.tar.xz"
-  mirror "http://fresh-center.net/linux/misc/pkgconf-3.0.7.tar.xz"
-  sha256 "c926ff491cbd9a331a589160811bd97ab1749b4d5198a519338f2cdfabe6940a"
+  url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz"
+  mirror "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.11/pkgconf-3.0.11.tar.xz"
+  mirror "http://fresh-center.net/linux/misc/pkgconf-3.0.11.tar.xz"
+  sha256 "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4"
   license "ISC"
-  compatibility_version 2
+  compatibility_version 3
 
   livecheck do
     url "https://distfiles.ariadne.space/pkgconf/"
@@ -14,11 +14,12 @@ class Pkgconf < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "338c66b0d559ed78c2f77c038e141cd7b0060d6fcdf80affd1034509e8ab180c"
-    sha256 arm64_sequoia: "3394224fbc510e07acb45f3ad41d62857cfefe2394e8f71ca2e976b59864d5e6"
-    sha256 arm64_sonoma:  "e066c26946cd5f27212a6e03e1745d27feba8aa0d0d0547ce36c793abb55d8ff"
-    sha256 arm64_linux:   "801bdc18fd03a143979e2cc987730019307966420604aea19d46d6020ae7c81d"
-    sha256 x86_64_linux:  "8aacaf8f20d4c277d425163f3c8e9e5df6611f05cb0c32a8ec1069917efd5ffe"
+    manifest_sha256 "a35104386c4bcfeb76972cad38a16c9db69e94b31daaa029e9b1fd6e4c2c87df"
+    sha256 arm64_golden_gate: "f5da9ea7e060cd8a7d06e31bdb76dbf74e5d46d77b6657d0573ba1d548216d33"
+    sha256 arm64_tahoe:       "84d9b76f2382bca438590bb86a0e1d464147ec70d0bc9a20c25b665c29535aa3"
+    sha256 arm64_sequoia:     "984325551072d74b5c32e4c0a48464250612eaf835c39f8b23425fbaf7d3cbc1"
+    sha256 arm64_linux:       "1d8dc2d266572d5491b094de900891372681eb9a58b58d1dc4871fe6da145010"
+    sha256 x86_64_linux:      "4657c8c704d846d6b2a0b7e3a7d44513c7f9fe22721debe1a6292b02226f7c62"
   end
 
   head do
@@ -26,16 +27,15 @@ class Pkgconf < Formula
 
     # Using a resource to avoiding dependency tree from brew `meson` or `muon`.
     # The version should align to available HTTP mirror rather than latest.
-    # TODO: check on mirrors in future if better alternatives are available.
     resource "muon" do
-      url "https://muon.build/releases/v0.6.0/muon-v0.6.0.tar.gz"
-      mirror "https://pkg.freebsd.org/ports-distfiles/muon/0.6.0/muon-v0.6.0.tar.gz"
-      mirror "http://pkg.freebsd.org/ports-distfiles/muon/0.6.0/muon-v0.6.0.tar.gz"
-      sha256 "90a8428bc2178c59b9f7ddd1cb1cc6355f4df0c3ac023f7eefd159ae4f054024"
+      url "https://dl.muon.build/v0.7.1/muon-v0.7.1.tar.gz"
+      mirror "https://distfiles.alpinelinux.org/distfiles/edge/muon-v0.7.1.tar.gz"
+      mirror "http://distfiles.alpinelinux.org/distfiles/edge/muon-v0.7.1.tar.gz"
+      sha256 "956b5a74f7852ec4c57a11825dac79052da878da78f507bee1a0ef955053fbbb"
 
       livecheck do
-        url "https://raw.githubusercontent.com/freebsd/freebsd-ports/refs/heads/main/devel/muon/distinfo"
-        regex(/muon[._-]v?(\d+(?:\.\d+)+)\.t/i)
+        url "https://gitlab.alpinelinux.org/alpine/aports/-/raw/master/main/muon/APKBUILD"
+        regex(/^pkgver=v?(\d+(?:\.\d+)+)$/i)
       end
     end
   end
@@ -57,6 +57,7 @@ class Pkgconf < Formula
       ["#{HOMEBREW_LIBRARY}/Homebrew/os/linux/pkgconfig"]
     end
 
+    sdk_root = MacOS.sdk_path if OS.mac?
     if build.head?
       # Autotools build is planned for removal in pkgconf 3.1
       resource("muon").stage do
@@ -70,7 +71,7 @@ class Pkgconf < Formula
 
       args = %W[
         -Dwith-pkg-config-dir=#{pc_path.uniq.join(File::PATH_SEPARATOR)}
-        -Dwith-system-includedir=#{MacOS.sdk_path if OS.mac?}/usr/include
+        -Dwith-system-includedir=#{sdk_root}/usr/include
         -Dwith-system-libdir=/usr/lib
       ]
 
@@ -81,7 +82,7 @@ class Pkgconf < Formula
       args = %W[
         --disable-silent-rules
         --with-pkg-config-dir=#{pc_path.uniq.join(File::PATH_SEPARATOR)}
-        --with-system-includedir=#{MacOS.sdk_path if OS.mac?}/usr/include
+        --with-system-includedir=#{sdk_root}/usr/include
         --with-system-libdir=/usr/lib
       ]
 

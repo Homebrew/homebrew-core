@@ -6,12 +6,19 @@ class Bluetuith < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "63511175f6cd412d6297a0667873c5cfd20a1b41f96d4b8d89d9f079dc8c2bea"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "15579f6700793d2fc4c27a173cd839c994790a7a6e592f6a7ea9ed1fa9c03f93"
     sha256 cellar: :any,                 x86_64_linux: "53b21734919392d56bea9aa92cb1f546148e17176949445c56431564d49fc093"
   end
 
   depends_on "go" => :build
   depends_on :linux
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

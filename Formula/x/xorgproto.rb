@@ -1,8 +1,8 @@
 class Xorgproto < Formula
   desc "X.Org: Protocol Headers"
   homepage "https://www.x.org/"
-  url "https://xorg.freedesktop.org/archive/individual/proto/xorgproto-2025.1.tar.gz"
-  sha256 "d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256"
+  url "https://xorg.freedesktop.org/archive/individual/proto/xorgproto-2026.1.tar.gz"
+  sha256 "7fa90e48cbaca6bc4c99d176e88c5c147ab0ed42358e14a0869ee9c8a610ae7e"
   license "MIT"
   compatibility_version 1
 
@@ -12,16 +12,18 @@ class Xorgproto < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c65163b3daadd9160d9e2ba92f0541800577833c6b06b50c10aab69c1ce38f25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c65163b3daadd9160d9e2ba92f0541800577833c6b06b50c10aab69c1ce38f25"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c65163b3daadd9160d9e2ba92f0541800577833c6b06b50c10aab69c1ce38f25"
-    sha256 cellar: :any_skip_relocation, sonoma:        "c65163b3daadd9160d9e2ba92f0541800577833c6b06b50c10aab69c1ce38f25"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "22b221145e4420b8d0444ff4699d93726fc20c63ec1c789b41acf35075174a6d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "22b221145e4420b8d0444ff4699d93726fc20c63ec1c789b41acf35075174a6d"
+    manifest_sha256 "d41bce11451a71fed864ac7c91addba4111cf5a2a7b9bfe301e57b2c75087ac4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8327b24ee8a0d4b3cd9dfb6d49eb20a80484c0f25535be6e726d1b908f444514"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8327b24ee8a0d4b3cd9dfb6d49eb20a80484c0f25535be6e726d1b908f444514"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8327b24ee8a0d4b3cd9dfb6d49eb20a80484c0f25535be6e726d1b908f444514"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "14bbb72aa9d9a989ea94f21ca6b31f3f40b1fe337438bf1e9b5b318eb3131899"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "14bbb72aa9d9a989ea94f21ca6b31f3f40b1fe337438bf1e9b5b318eb3131899"
   end
 
   depends_on "pkgconf" => [:build, :test]
   depends_on "util-macros" => :build
+
+  deny_network_access!
 
   def install
     args = %W[

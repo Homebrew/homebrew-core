@@ -1,9 +1,10 @@
 class PgPartman < Formula
   desc "Partition management extension for PostgreSQL"
   homepage "https://github.com/pgpartman/pg_partman"
-  url "https://github.com/pgpartman/pg_partman/archive/refs/tags/v5.5.0.tar.gz"
-  sha256 "a3f100ae871677f0012579f58542c174900297f664a4ad2be0256e7ee5e33502"
+  url "https://github.com/pgpartman/pg_partman/archive/refs/tags/v5.5.1.tar.gz"
+  sha256 "03671eb27a0dc0056a3eacf1435c0e2651dfb4d32d235fb3075e066106f68a9b"
   license "PostgreSQL"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,20 +12,22 @@ class PgPartman < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "18c89267abe429d31fa63d1f9920959dd428e8492690afe562f7ec8edcac0da5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a657498e05914cbabd51e078a3b9bab7a16b04e14731d2b765bb10fe96c16c66"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3dd3be1c8ad300fe3437f7b6099626f453974d8d8a575ecdf8f430f546b5d952"
-    sha256 cellar: :any_skip_relocation, sonoma:        "6cf572b39ee7866988e601eb2741ccd9ee90fe883fb2dfd413d6d4aea6e20ea9"
-    sha256 cellar: :any,                 arm64_linux:   "fe379b2bf29971be8bd12d4ce1945017075f37adb2184686cb9adf0a1a9220f9"
-    sha256 cellar: :any,                 x86_64_linux:  "355e53753f0b773ae2d447069fd227d50d6640279c17b4f3ece9bb8561b9373c"
+    manifest_sha256 "34b7ac45ddb77555594e69bb0c7831abb3e692957203526a5d88b93b3c09a141"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "328d5ec2bbc08b85120f17786ff7c25940017a01679262b42ebf4d8a6a94356c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e88e9c496e5599357cb7be11765f66e909997aadc6cfa4510a229a91cc93ca1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "28c43fe6246433804f677034bbab7bba14ebc19aa23d8ccff2008fef71ebb91f"
+    sha256 cellar: :any,                 arm64_linux:       "d941b2b985b66b94887e561260c05c6f2032c83ef26d26233de357ce1a958b44"
+    sha256 cellar: :any,                 x86_64_linux:      "10dd8d1e3f7e6eb2ffa2dd8e1b5df4df0e9372dfcbfb0e0404a3cd24d36f522f"
   end
 
-  depends_on "postgresql@17" => [:build, :test]
   depends_on "postgresql@18" => [:build, :test]
+  depends_on "postgresql@19" => [:build, :test]
 
   def postgresqls
-    deps.map(&:to_formula).sort_by(&:version).filter { |f| f.name.start_with?("postgresql@") }
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
+
+  allow_network_access! :test
 
   def install
     odie "Too many postgresql dependencies!" if postgresqls.count > 2
@@ -35,8 +38,8 @@ class PgPartman < Formula
       system "make"
       system "make", "install", "bindir=#{bin}",
                                 "docdir=#{doc}",
-                                "datadir=#{share/postgresql.name}",
-                                "pkglibdir=#{lib/postgresql.name}"
+                                "datadir=#{share}/#{postgresql.name}",
+                                "pkglibdir=#{lib}/#{postgresql.name}"
       system "make", "clean"
     end
   end
@@ -54,10 +57,11 @@ class PgPartman < Formula
 
         shared_preload_libraries = 'pg_partman_bgw'
         port = #{port}
+        unix_socket_directories = '#{testpath}'
       EOS
       system pg_ctl, "start", "-D", datadir, "-l", testpath/"log-#{postgresql.name}"
       begin
-        system psql, "-p", port.to_s, "-c", "CREATE EXTENSION \"pg_partman\";", "postgres"
+        system psql, "-h", testpath, "-p", port.to_s, "-c", "CREATE EXTENSION \"pg_partman\";", "postgres"
       ensure
         system pg_ctl, "stop", "-D", datadir
       end

@@ -1,19 +1,26 @@
 class Arf < Formula
   desc "Modern R console with syntax highlighting and fuzzy search"
   homepage "https://github.com/eitsupi/arf"
-  url "https://github.com/eitsupi/arf/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "cc745c4a2411c9eee3eaeef31c70f7ebed75e28277624b95d602ac8efc068f93"
+  url "https://github.com/eitsupi/arf/archive/refs/tags/v0.7.4.tar.gz"
+  sha256 "07ab37d598942d7085635b2edf9d8f2de14c2050b56dee83d59647d0c35cc2d4"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4c6fee3a60418689a75375d5e46397c63d3e4e6b905be816844323444a90ea12"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eb6001a1eff7057bdd93be6c91558138d30072ad0fce5d7e5f55131a57373650"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "692484921f626ee7cee73d9c1e7338076d36b888afedb12672bc3b1c93376e95"
-    sha256 cellar: :any,                 arm64_linux:   "d7a7d8292246b79e1b0aa93ca63d77e8e9275435a75ecf54330e6bc8533890b8"
-    sha256 cellar: :any,                 x86_64_linux:  "dbe08b6597f200795d7750f518bcb89da09c20755fc04c3bc8d7a3ff0084d52d"
+    manifest_sha256 "b3a2087b35fa397202c3ea41e1c0b5f17bc0918ed7728b2247fc533932c14af9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27169927f7b8ebd8bb3b0a0d7aa974f672192ef691002e846b2cdd2685487809"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc5ccdbfae552cbb013e275adc06fa7a9c4770151e7db5b658081af05e4d7601"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6267cb2bfedf472aecde92ab7f3bcdf127889fb2ee51e8c870a66b9eda09ef0b"
+    sha256 cellar: :any,                 arm64_linux:       "f9d4d710b01fce098d7a6a8558af8e9ce07185b9c3ed058d893036b6a17e880e"
+    sha256 cellar: :any,                 x86_64_linux:      "abef457eabea950b6af7daea483799fdd2ae71821a8e4cc29c812065472029bc"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/arf-console")

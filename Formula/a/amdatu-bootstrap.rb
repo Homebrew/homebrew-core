@@ -10,6 +10,7 @@ class AmdatuBootstrap < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "ed19829025d07aec3fb7e4d1e8be5b6329d36ee5701c17ca9b33e78edbfb4310"
     sha256 cellar: :any_skip_relocation, all: "0094a50b87c8bf6f25f9fc0e68bcb95a2c46923a240eb83210748a280ee8cd27"
   end
 
@@ -25,6 +26,8 @@ class AmdatuBootstrap < Formula
   on_macos do
     depends_on arch: :x86_64 # openjdk@8 is not supported on ARM
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     env = Language::Java.java_home_env("1.8")

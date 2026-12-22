@@ -6,23 +6,26 @@ class Daemonize < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:    "44f7c8ffc66e91dd8390c9918dfac5d913fb1ff3099a5e29965b49e6c4560c21"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "ac1001a5e4588bc098b708492cf6c90fe91b88ae7c28be94038fa25d1d15aaea"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:   "36f15dfa0b033d4e984a19e769caae8a42a3e4facf10d87f54f68ec275ae10ce"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:  "fd11e888912a0afdfac36c26b95f4d27b7aafaa2ce3ac41c14388683f9027df0"
-    sha256 cellar: :any_skip_relocation, arm64_monterey: "2b4a5d09904220ebd65f8fb46dc9ff521fe01fd024a80d1fbcf587ff5324e21f"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:  "49b53c082bc201f7dcfe760c727b7f748ce6306fcdbf656d1609384dc75e52fc"
-    sha256 cellar: :any_skip_relocation, sonoma:         "150530a6f011ca60ce9ed72707c51d2a31c2260e7b4540afbed8c35bc718c765"
-    sha256 cellar: :any_skip_relocation, ventura:        "d271ade4fea6639e817bb38815fde49a53e006a5b51a60f4d0b54fb08e07337d"
-    sha256 cellar: :any_skip_relocation, monterey:       "4c32da9480f4d9f48e28390f9201c7667dfabbb874f5acd4e7af28b04de2e748"
-    sha256 cellar: :any_skip_relocation, big_sur:        "a9dc01cd71295518a9477676bee344b3f3f25d5725777635c0c708d8dc7fdde0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "5f2837cbc66d881b57213af108138f2b18bc05a5ade76c9ae7ce5dc4ca515781"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "ccae89928e0e598a4b36e6077c509bb4a36020519b4aa49aa3bd58b42de2a3ce"
+    manifest_sha256 "a7bef41655194e9a5683c18c4febdb5bdf1d1417ea98413ddcc9445a924e0d1a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21ba383b8880498d33f8d851c14762e394a2e977b88b9669d02193846e4e0137"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44f7c8ffc66e91dd8390c9918dfac5d913fb1ff3099a5e29965b49e6c4560c21"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac1001a5e4588bc098b708492cf6c90fe91b88ae7c28be94038fa25d1d15aaea"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "36f15dfa0b033d4e984a19e769caae8a42a3e4facf10d87f54f68ec275ae10ce"
+    sha256 cellar: :any_skip_relocation, arm64_ventura:     "fd11e888912a0afdfac36c26b95f4d27b7aafaa2ce3ac41c14388683f9027df0"
+    sha256 cellar: :any_skip_relocation, arm64_monterey:    "2b4a5d09904220ebd65f8fb46dc9ff521fe01fd024a80d1fbcf587ff5324e21f"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "49b53c082bc201f7dcfe760c727b7f748ce6306fcdbf656d1609384dc75e52fc"
+    sha256 cellar: :any_skip_relocation, sonoma:            "150530a6f011ca60ce9ed72707c51d2a31c2260e7b4540afbed8c35bc718c765"
+    sha256 cellar: :any_skip_relocation, ventura:           "d271ade4fea6639e817bb38815fde49a53e006a5b51a60f4d0b54fb08e07337d"
+    sha256 cellar: :any_skip_relocation, monterey:          "4c32da9480f4d9f48e28390f9201c7667dfabbb874f5acd4e7af28b04de2e748"
+    sha256 cellar: :any_skip_relocation, big_sur:           "a9dc01cd71295518a9477676bee344b3f3f25d5725777635c0c708d8dc7fdde0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f2837cbc66d881b57213af108138f2b18bc05a5ade76c9ae7ce5dc4ca515781"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ccae89928e0e598a4b36e6077c509bb4a36020519b4aa49aa3bd58b42de2a3ce"
   end
 
+  deny_network_access!
+
   def install
-    system "./configure", "--disable-debug", "--disable-dependency-tracking",
-                          "--prefix=#{prefix}"
+    system "./configure", *std_configure_args
     system "make"
     system "make", "install"
   end

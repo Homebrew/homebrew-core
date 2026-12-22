@@ -1,21 +1,27 @@
 class Difftastic < Formula
   desc "Diff that understands syntax"
   homepage "https://difftastic.wilfred.me.uk/"
-  url "https://github.com/Wilfred/difftastic/archive/refs/tags/0.70.0.tar.gz"
-  sha256 "4f89fdce7f58eb0521c14c14a7f76144dab5aa01400b332dd8710b550d32dc4c"
+  url "https://github.com/Wilfred/difftastic/archive/refs/tags/0.72.0.tar.gz"
+  sha256 "ed8e2d59d44d62289b17c9d241e469bd72565fadf13c260676fc7a23bc28a844"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ad1ca4686d476b7b6783c03b052cd73cc3edd97f9172c14c89415a4a8a3de2dc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f9f3d560214fb3f4277953bab812a0c8ad3ea699dc8a1aa347c8910e78af8664"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3dcfdc526d9aefd9eff45f6dd8045634ab2f0eceaa9dcd84aacb655030a87c1a"
-    sha256 cellar: :any_skip_relocation, sonoma:        "a61e10e46ce5797caf1b66f62594803d45f853a0c9a5c1dbe26c9e979b549b11"
-    sha256 cellar: :any,                 arm64_linux:   "8bbd7298a69e44335666033f15bef61fcbc7f2cef6b4d7152b1d3535475b3012"
-    sha256 cellar: :any,                 x86_64_linux:  "3b80591fc994c67efa94403f93451e13deb8737af999f636ec05f3ca52e1c5aa"
+    manifest_sha256 "d67f9fd2ae1ea54aa8a35fb390bc14f3807c6b0c5ea0d4b293980c284b5473e8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "723b703f2dd8d40a55b8d25b4281d03910afeadc999e894564e10325629b601e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9693c05f15d218cac89059bf485fb18184042794d6b11970c285b1baa18ccbc7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee1042381b293f2e1f013399651970efa781d06830238df8b01f3a63ff8dd2d1"
+    sha256 cellar: :any,                 arm64_linux:       "37022c7048f3db689bc71ee0f47e286da757c390cbb9cb336e017345cfc5229f"
+    sha256 cellar: :any,                 x86_64_linux:      "198745b464c6af1e417e5ae3eb30152792980593a396e5ae36fc1eb156188ede"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args

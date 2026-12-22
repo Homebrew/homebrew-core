@@ -2,19 +2,24 @@ class Ponyc < Formula
   desc "Object-oriented, actor-model, capabilities-secure programming language"
   homepage "https://www.ponylang.io/"
   url "https://github.com/ponylang/ponyc.git",
-      tag:      "0.70.1",
-      revision: "02933d6977e8dc471e0f45cd769e16836a5a5d36"
+      tag:      "0.78.2",
+      revision: "c7a0a0462802c5a1cc2b368a791551e1c0bb1e29"
   license "BSD-2-Clause"
+  compatibility_version 1
 
   bottle do
-    sha256               arm64_tahoe:   "ceae94f2d966857087ededabf65d60e5d8fb65fe996ec61465c65aa36f3c2b7e"
-    sha256               arm64_sequoia: "186155650da106b5160e931d9656f9b62d37170dbc5c532ae44986d238463ac6"
-    sha256               arm64_sonoma:  "41438fc8a1e101b0d6ad29b7f50f8e8945b287c29f7f607ca426f988c97f0f4f"
-    sha256 cellar: :any, arm64_linux:   "d16027bc1fc05dee004b792b97dc1cd14fc8ebad9d11aa0a37b2571834f890de"
-    sha256 cellar: :any, x86_64_linux:  "446847a9ed7e6d2beee490df27c7a22e3e35d42d61cf983d68df4d9bc7838efc"
+    manifest_sha256 "74dd4171986d86cb706c196c7742acd283127ff1ba914f7b73e86564ca099206"
+    sha256               arm64_golden_gate: "f8ed420f3a3688e23723b50da9ed26176566866a39e7abc6a333db661e7b85f8"
+    sha256               arm64_tahoe:       "3464e1e4f077cbef757fac8b76b317c6f41bce4b606b1fd2b428cc454a63fdd6"
+    sha256               arm64_sequoia:     "c3a65ae727d36a26f96e15b47536c17a19a5c78c816b11ae10b1c3e185bf6828"
+    sha256 cellar: :any, arm64_linux:       "b832e1ba4c9ad3ae6b02ff8e7ec48fec6ca77b77d4fb47f490ebfdfe5f3e9b66"
+    sha256 cellar: :any, x86_64_linux:      "b528a106877244ec70595d245e17fe93a54f91fe6dca4a51e6059ba46d8519db"
   end
 
   depends_on "cmake" => :build
+  depends_on "google-benchmark" => :build
+  depends_on "googletest" => :build
+  depends_on "openssl@4"
 
   uses_from_macos "python" => :build
 
@@ -22,21 +27,27 @@ class Ponyc < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     pic_args = []
     if OS.linux?
       inreplace "CMakeLists.txt", "PONY_COMPILER=\"${CMAKE_C_COMPILER}\"", "PONY_COMPILER=\"#{ENV.cc}\""
-      inreplace "lib/CMakeLists.txt", "-DBENCHMARK_ENABLE_WERROR=OFF ", "\\0-DHAVE_CXX_FLAG_WTHREAD_SAFETY=OFF "
       # aarch64's small-model GOT overflows with the default -fpic
       pic_args << "-DPONY_PIC_FLAG=-fPIC"
     end
+
+    # Use formulae instead of the tarballs `lib/CMakeLists.txt` downloads at build time
+    inreplace "lib/CMakeLists.txt", /^ExternalProject_Add\((?:gbenchmark|googletest)$.*?^\)$/m, ""
 
     # Build the vendored LLVM that the main configure step links against
     system "cmake", "-DJOBS=#{ENV.make_jobs}", *pic_args, "-P", "lib/build-libs.cmake"
 
     # ponyc requires a lowercase build type (it doubles as the output dir name)
     cmake_args = std_cmake_args.map { |arg| arg.sub("-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_BUILD_TYPE=release") }
-    system "cmake", "-S", ".", "-B", "build/build_release", *pic_args, *cmake_args
+    system "cmake", "-S", ".", "-B", "build/build_release", *pic_args, *cmake_args,
+                    "-DGTest_DIR=#{formula_opt_lib("googletest")}/cmake/GTest",
+                    "-Dbenchmark_DIR=#{formula_opt_lib("google-benchmark")}/cmake/benchmark"
     system "cmake", "--build", "build/build_release"
     system "cmake", "--install", "build/build_release"
   end

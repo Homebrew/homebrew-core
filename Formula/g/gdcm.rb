@@ -4,6 +4,8 @@ class Gdcm < Formula
   url "https://github.com/malaterre/GDCM/archive/refs/tags/v3.2.7.tar.gz"
   sha256 "b7b17b70c009677cf244cc7837b88386441e097f8861fdeee83aa27d1bc1b090"
   license "BSD-3-Clause"
+  revision 1
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,32 +13,43 @@ class Gdcm < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "bb7110e11d4e7c1d7f614c8ad7da32b4f1f90b1afbb1860ce1811221e51865fc"
-    sha256 arm64_sequoia: "74d82c7260d1f6d03e298891fe004fa5145e23451130b252a28a5473831d60ef"
-    sha256 arm64_sonoma:  "70c76b98defcc468b53080743ac9f4e8f2aa7bb36111079e9c90245641329962"
-    sha256 sonoma:        "59f56f12a04cdbcaf9826cbfa31b4105fc46d105f86b11916455fa7dc91b3868"
-    sha256 arm64_linux:   "8eb41d0fb29b597045ec4b6d960eafff25925a16940fabab977473ff45e16578"
-    sha256 x86_64_linux:  "60fb81d093a1278e132389ccf12cf83ef3eff114ac3016c2dbc92fcae792a109"
+    rebuild 1
+    manifest_sha256 "8636d408c11f21b12c8284e43e21fe9559ffbe38bed6aa015a79071f35b32566"
+    sha256 arm64_golden_gate: "99b7e963bb2c5d1130f510467cab8b281ee944dd499c25046fe11accb9aafce5"
+    sha256 arm64_tahoe:       "4f418fe7041cd0575970c66fb70504b1244a1ef0c66ee27a84cfe670b789fcbe"
+    sha256 arm64_sequoia:     "69de185dd736947607d0862a9c0ce03a17d72b28a888e18ea3ab7f5ef8db129f"
+    sha256 arm64_linux:       "193d94dc1ff0e45394c72938335fdbc858da901496dd67a2906ebfc98d2e5eae"
+    sha256 x86_64_linux:      "3ac46a9e66373c0898640a60ef5f93d30d6be52cfd3481d73fe7151436093008"
   end
 
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "python@3.14" => [:build, :test] # for bindings, avoid runtime dependency due to `expat`
+  depends_on "python@3.15" => [:build, :test] # for bindings, avoid runtime dependency due to `expat`
   depends_on "swig" => :build
   depends_on "charls"
   depends_on "json-c"
   depends_on "openjpeg"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "expat"
   uses_from_macos "libxml2"
 
   on_linux do
-    depends_on "python@3.14"
+    depends_on "python@3.15"
     depends_on "util-linux" # for libuuid
     depends_on "zlib-ng-compat"
   end
+
+  # Fix build with SWIG 4.5.0+ which removed Python 2 compatibility macros
+  patch do
+    url "https://github.com/malaterre/GDCM/commit/5ebde0b55256142fbfe1b86f010109144ed35251.patch?full_index=1"
+    sha256 "40165c0b18539f9b68956fd1cb17dd7566b4282472facf843c32c1f28fe6d792"
+    type :unofficial
+    resolves "https://github.com/malaterre/GDCM/pull/232"
+  end
+
+  deny_network_access!
 
   def install
     xy = Language::Python.major_minor_version python3

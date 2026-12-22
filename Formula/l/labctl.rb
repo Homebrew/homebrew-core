@@ -1,19 +1,26 @@
 class Labctl < Formula
   desc "CLI tool for interacting with iximiuz labs and playgrounds"
   homepage "https://labs.iximiuz.com/playgrounds"
-  url "https://github.com/iximiuz/labctl/archive/refs/tags/v0.1.111.tar.gz"
-  sha256 "05b69c00563ae1b325b041ce2d1f5c00e06c71561d9fe13eb968b03fba07597a"
+  url "https://github.com/iximiuz/labctl/archive/refs/tags/v0.1.126.tar.gz"
+  sha256 "c4b1706ae119bc0c0b4074174140168c648f94f41d1972e67f7eb9e33cb30f4e"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "541836f5c171a0554951114382576affe7539c3eb61bacdd2c3bd8c874efdf68"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "541836f5c171a0554951114382576affe7539c3eb61bacdd2c3bd8c874efdf68"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "541836f5c171a0554951114382576affe7539c3eb61bacdd2c3bd8c874efdf68"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "637f3a075b7595f2e01625fb4705addec28fde5738b26329f2049c60cd185545"
-    sha256 cellar: :any,                 x86_64_linux:  "f0f4bde017e42775262520efa7a50b382662191e20fe0be39e6f373aba33620a"
+    manifest_sha256 "7f692a9a8513b1c8d2b4bd5af4c5c01b0f12fe89ed160e53334832b1474c2fbd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "67a52539bf3226302c12e0e5084ac2683c06d2a05cc3c52b25c28e42084fa32b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "67a52539bf3226302c12e0e5084ac2683c06d2a05cc3c52b25c28e42084fa32b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "67a52539bf3226302c12e0e5084ac2683c06d2a05cc3c52b25c28e42084fa32b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "13c580a3cf4c1cfb15265375155455fa5e43ffe4811d4c9f75ee7e2143ebee12"
+    sha256 cellar: :any,                 x86_64_linux:      "93e2710481826a9248faa2469c0992c7ec2bfe1a1f0678ac4510dcf19800929b"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

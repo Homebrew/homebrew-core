@@ -1,25 +1,33 @@
 class Autobrr < Formula
   desc "Modern, easy to use download automation for torrents and usenet"
   homepage "https://autobrr.com/"
-  url "https://github.com/autobrr/autobrr/archive/refs/tags/v1.85.0.tar.gz"
-  sha256 "b6a397553036d7a7b0d1d6e26425098f5f55db0cfee2029a386180e9bb8ce272"
+  url "https://github.com/autobrr/autobrr/archive/refs/tags/v1.94.0.tar.gz"
+  sha256 "9b28b037ad05505d626c534048c252d6e85edb0d1513d425e129e74d851fb05d"
   license "GPL-2.0-or-later"
   head "https://github.com/autobrr/autobrr.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d3a94d66b2ff371de58f37b45ed6804ae28128a14ef535fbe26a277572dc0f54"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9461c2080a0db1dd3f1a4f31ddc62f8e169c00bdfd5948abec1de0d5c057f677"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "ec0c472952699604e5f1efbbc31a15e00554e17594e3824a3c58b555efa75618"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fa90b7c88d24e024fe84c466317d53133c69ddb647e87092c8ac4ad73fe279d8"
-    sha256 cellar: :any,                 x86_64_linux:  "f020ccfd5ddc4840852b0934acbd9fee6310427f3d66d934716e1b3624d35343"
+    manifest_sha256 "6109b4a4bf509f7f6f3581f8f18a912af1dd48249db8e2170b7cebf007bbd5bf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a832d1756beeff2fda213be775ee2813ab900c04ae95902d4bb9ddf4efaecda3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "08cf86933d74159008756dec5231e1dd0a7db130ad30c8d03ffc180291dfcb23"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "494fe09e0c2198d7d8cca9f2b9d485924f5a93ce7cec9b96ba85ed230f876fe8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "22e446707c469e9446167c6408d5ba7ff4b78fc2cbdb1a30719b5d3646947d06"
+    sha256 cellar: :any,                 x86_64_linux:      "927c820fee49a8bc7dd94e38e4e4b654327cb86eb940c330346c577cdce5878b"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "pnpm" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "pnpm", "with", "current", "--dir", "web", "fetch"
+    system "go", "mod", "download"
+  end
+
   def install
-    system "pnpm", "with", "current", "--dir", "web", "install"
+    system "pnpm", "--offline", "with", "current", "--dir", "web", "install", "--frozen-lockfile"
     system "pnpm", "with", "current", "--dir", "web", "run", "build"
 
     system "go", "build", *std_go_args(output: bin/"autobrr", ldflags: :goreleaser), "./cmd/autobrr"
@@ -47,13 +55,9 @@ class Autobrr < Formula
       sessionSecret = "secret-session-key"
     TOML
 
-    pid = spawn bin/"autobrr", "--config", testpath/""
-    begin
+    with_test_process(bin/"autobrr", "--config", testpath/"") do
       sleep 4
       system "curl", "-s", "--fail", "http://127.0.0.1:#{port}/api/healthz/liveness"
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

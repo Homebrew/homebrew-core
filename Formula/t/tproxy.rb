@@ -7,15 +7,23 @@ class Tproxy < Formula
   head "https://github.com/kevwan/tproxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7ab25a051fc746628c60b3112afe09dd6acd27da5e6abdba9c899bcf726bea0d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7ab25a051fc746628c60b3112afe09dd6acd27da5e6abdba9c899bcf726bea0d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "7ab25a051fc746628c60b3112afe09dd6acd27da5e6abdba9c899bcf726bea0d"
-    sha256 cellar: :any_skip_relocation, sonoma:        "14fc2adcdc0bc52e12e3a3a76abd49b182ff8a71efe1e87bb8cd632cfc6096a3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1d1ba9e470cf6a647f83c94cb2a4d34c27d2463d2e94993a248b3a2cd3f57537"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "aa2b5079962182fcbf0d691a8f57d5271a9a6daacf256b88e984b42938cbcc33"
+    manifest_sha256 "695d7b99e9fbefff943f6998560eafd7cbeadea8ffed0a78b5c23381233b953c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "03d24049fdcf8bcae6b928bd7b2bcf4952713ddae9aa9cb1bf8753f498870779"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7ab25a051fc746628c60b3112afe09dd6acd27da5e6abdba9c899bcf726bea0d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7ab25a051fc746628c60b3112afe09dd6acd27da5e6abdba9c899bcf726bea0d"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7ab25a051fc746628c60b3112afe09dd6acd27da5e6abdba9c899bcf726bea0d"
+    sha256 cellar: :any_skip_relocation, sonoma:            "14fc2adcdc0bc52e12e3a3a76abd49b182ff8a71efe1e87bb8cd632cfc6096a3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1d1ba9e470cf6a647f83c94cb2a4d34c27d2463d2e94993a248b3a2cd3f57537"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "aa2b5079962182fcbf0d691a8f57d5271a9a6daacf256b88e984b42938cbcc33"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

@@ -7,12 +7,14 @@ class Mikutter < Formula
   head "git://mikutter.hachune.net/mikutter.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "7490c04f633cb2be02befd113c2808f4157c64d8e4916d84c2c8db1f531a4c2e"
-    sha256 cellar: :any,                 arm64_sequoia: "6d80163010cc21ea16cac7c096b33a687c2616e6fbe6bba46b00aed1ff5b0819"
-    sha256 cellar: :any,                 arm64_sonoma:  "06fc511c670b0568aee83aae0cf53fcb6be315352eaf2812a4583db75a99747b"
-    sha256 cellar: :any,                 sonoma:        "64d58bcd68598dac0653ba362eb283ac2379cc07ccf4c460971788e679085ecc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5ff0a19b16293983110f8b9af06464a1aecf6322c185981a72a168e6184cd5fa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4bdc4b967cf1ae1fc24f59b9407a11b36b1cc9c53768015fad2f6625c4a686ed"
+    manifest_sha256 "9cc0eb7c0873e764d157a9de69f6f953346cbce2c001a772d5b7a6272d9bca09"
+    sha256 cellar: :any,                 arm64_golden_gate: "6a499ea9a2fe473f16789cf449aa8de5368627e14df997e6a8675a542d1a57af"
+    sha256 cellar: :any,                 arm64_tahoe:       "7490c04f633cb2be02befd113c2808f4157c64d8e4916d84c2c8db1f531a4c2e"
+    sha256 cellar: :any,                 arm64_sequoia:     "6d80163010cc21ea16cac7c096b33a687c2616e6fbe6bba46b00aed1ff5b0819"
+    sha256 cellar: :any,                 arm64_sonoma:      "06fc511c670b0568aee83aae0cf53fcb6be315352eaf2812a4583db75a99747b"
+    sha256 cellar: :any,                 sonoma:            "64d58bcd68598dac0653ba362eb283ac2379cc07ccf4c460971788e679085ecc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5ff0a19b16293983110f8b9af06464a1aecf6322c185981a72a168e6184cd5fa"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4bdc4b967cf1ae1fc24f59b9407a11b36b1cc9c53768015fad2f6625c4a686ed"
   end
 
   depends_on "at-spi2-core"
@@ -235,11 +237,17 @@ class Mikutter < Formula
     sha256 "891fa1de2cdccad5f9e03936569c3c15d413d8c6658e2edfe439d9386d169b62"
   end
 
-  # This is annoying - if the gemfile lists test group gems at all,
-  # even if we've explicitly requested to install without them,
-  # bundle install --cache will fail because it can't find those gems.
-  # Handle this by modifying the gemfile to remove these gems.
-  def gemfile_remove_test!
+  def install
+    (lib/"mikutter/vendor").mkpath
+    (buildpath/"vendor/cache").mkpath
+    resources.each do |r|
+      r.unpack buildpath/"vendor/cache"
+    end
+
+    # This is annoying - if the gemfile lists test group gems at all,
+    # even if we've explicitly requested to install without them,
+    # bundle install --cache will fail because it can't find those gems.
+    # Handle this by modifying the gemfile to remove these gems.
     gemfile_lines = []
     test_group = false
     File.read("Gemfile").each_line do |line|
@@ -269,16 +277,6 @@ class Mikutter < Formula
       # Unmarked dependency of atk
       gemfile.puts "gem 'rake','>= 13.0.1'"
     end
-  end
-
-  def install
-    (lib/"mikutter/vendor").mkpath
-    (buildpath/"vendor/cache").mkpath
-    resources.each do |r|
-      r.unpack buildpath/"vendor/cache"
-    end
-
-    gemfile_remove_test!
     # mikutter's plugin Gemfile hard-pins gtk3 4.2.1, so Bundler will ignore
     # the updated vendored ruby-gnome resources unless we rewrite that pin.
     inreplace "plugin/gtk3/Gemfile", "'4.2.1'", "'4.3.6'"

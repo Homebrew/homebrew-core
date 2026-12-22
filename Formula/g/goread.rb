@@ -8,15 +8,23 @@ class Goread < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c3f2abcbf279010d6288ba9103f6f06e98f06293bd5b175fd047e4529cdfc644"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c3f2abcbf279010d6288ba9103f6f06e98f06293bd5b175fd047e4529cdfc644"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c3f2abcbf279010d6288ba9103f6f06e98f06293bd5b175fd047e4529cdfc644"
-    sha256 cellar: :any_skip_relocation, sonoma:        "872638c548cd01fdfac5d2067ffe292c69f4de26daf2e3082c03be0ce6317341"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8135fd745a08cb6fcc5c594068d20f4473f825f000ab5d3dfb073fd3be9f143a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "aff2dfdb38dc38094eda152368a17a74174e146cb1bd7709ba11ec28ea26550b"
+    manifest_sha256 "939c6c3ea25b6e97da2418ca5ccc8aa85d75de697f4e5294c6ada677e984204a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da54d63cfb0ced8a1125abdc1267716cd046ce3341fbb173ce0fe1c08d552c80"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c3f2abcbf279010d6288ba9103f6f06e98f06293bd5b175fd047e4529cdfc644"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3f2abcbf279010d6288ba9103f6f06e98f06293bd5b175fd047e4529cdfc644"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "c3f2abcbf279010d6288ba9103f6f06e98f06293bd5b175fd047e4529cdfc644"
+    sha256 cellar: :any_skip_relocation, sonoma:            "872638c548cd01fdfac5d2067ffe292c69f4de26daf2e3082c03be0ce6317341"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8135fd745a08cb6fcc5c594068d20f4473f825f000ab5d3dfb073fd3be9f143a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "aff2dfdb38dc38094eda152368a17a74174e146cb1bd7709ba11ec28ea26550b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args

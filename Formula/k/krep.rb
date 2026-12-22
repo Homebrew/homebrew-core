@@ -1,17 +1,20 @@
 class Krep < Formula
   desc "High-Performance String Search Utility"
   homepage "https://github.com/davidesantangelo/krep"
-  url "https://github.com/davidesantangelo/krep/archive/refs/tags/v3.0.2.tar.gz"
-  sha256 "5aa957278bf6c0a1c30b8bfcc481f92ba338d8c93d7d2e3c233581a7055d3b86"
+  url "https://github.com/davidesantangelo/krep/archive/refs/tags/v4.0.0.tar.gz"
+  sha256 "475b6e831c3288544e2fc116011c9d951bf97559a41d3caf7eb9d014488d305d"
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5fe5ffeb093d39bda9c3cb87d2587360339d87ecb531185f20baa4ce5db3be5c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a39cf4de45c620de07034572c78f1934fe794475a01fcc4ab71f807360bf116d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "4d31de5c8f147befe119c16e027ab4b193005bdf1fd53952e8aadea895e31e6a"
-    sha256 cellar: :any,                 arm64_linux:   "9b112852d7f0ae5c137f12cff68052b57e70d745f92f8b4fd24e757d8ef26156"
-    sha256 cellar: :any,                 x86_64_linux:  "cf7caa5f26f14d0d6c875193f6d8743a95ae49a5a8da886be67c5a59b81e4d19"
+    manifest_sha256 "d7aed33a5621e646e52eedd1ca2c9dc028178298ca0c7b389bd3fe6e2a0e463b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68c8f71fdc17242bcff590b5098682170e35e73583f5fad7a98384b569ff17c3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "649369f6cf7d613a655f558126e92b1177a991c7c5ffa36184d11279f25ba9f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "921e17795a2244ee68321df38bae8c05fb750fa3b02356ec89e292142f4b92ae"
+    sha256 cellar: :any,                 arm64_linux:       "985cb4442f3264afe2f9179c15c6464d4e6d42a8e12e18613cc5808ac612e1a8"
+    sha256 cellar: :any,                 x86_64_linux:      "ccbd41de40c9127eefecfb0e59901668c1fd1b7ece97b9ac85f60a973af11d05"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"

@@ -1,9 +1,9 @@
 class Freetype < Formula
   desc "Software library to render fonts"
   homepage "https://www.freetype.org/"
-  url "https://downloads.sourceforge.net/project/freetype/freetype2/2.14.3/freetype-2.14.3.tar.xz"
-  mirror "https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz"
-  sha256 "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f"
+  url "https://downloads.sourceforge.net/project/freetype/freetype2/2.15.0/freetype-2.15.0.tar.xz"
+  mirror "https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz"
+  sha256 "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5"
   license "FTL"
   compatibility_version 1
 
@@ -13,15 +13,17 @@ class Freetype < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "449e22351da81ba5c8c398f87c295decac6b396bd6fab54becbb3d18800b62d1"
-    sha256 cellar: :any,                 arm64_sequoia: "905d44c655367754329e9fcc67630c71c03c527f5ee0d9c89794b21e9708b172"
-    sha256 cellar: :any,                 arm64_sonoma:  "4aeceab2c37d3685dd0de24b737f07c33a1098eaf757eb24d8d8bbe6ed68d02d"
-    sha256 cellar: :any,                 sonoma:        "c266877a4676016b189131c87355f3e9be0d5e0edbe3a464b5b6ef039945f199"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "65a5b757dc5949a7d0bcbd86f3ecfc9571b2baca626846d73d214932d0240083"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4dfd17e1b578e43e2200b48b3b6745e18280df3ce9c9504f365f1bcc8fe8869e"
+    rebuild 1
+    manifest_sha256 "c4660b556540e0b7051c6b91de6c80e2b18607c3d7327d481e2b15bbf5cf66c4"
+    sha256 cellar: :any, arm64_golden_gate: "14bc1768b07e0c28391877d3ead21f66f76fd70fea699ad996a693c01a5f660f"
+    sha256 cellar: :any, arm64_tahoe:       "ebd689edade12b47b19101a31ee018dc6c156b0f4fb2f852741c0c44fbf99fd0"
+    sha256 cellar: :any, arm64_sequoia:     "74ee3577ff475f019e379070f89dca205e9d90742fe18623722ea455482a4d05"
+    sha256 cellar: :any, arm64_linux:       "ba8302f77365b87d28b3863f220b18a008dea8b99056d130696f62f0df861b1d"
+    sha256 cellar: :any, x86_64_linux:      "5d26870c73d88cba6bb55b200d4156a9eb24c8ad4ef9cff547cf0da65163a2f9"
   end
 
   depends_on "pkgconf" => :build
+  depends_on "brotli"
   depends_on "libpng"
 
   uses_from_macos "bzip2"
@@ -30,13 +32,19 @@ class Freetype < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
+    # Avoid enabling macOS 15.4+ hvf feature for bottle compatibility
+    ENV["ac_cv_header_hvf_Scaler_h"] = "no" if OS.mac? && MacOS.version <= :sequoia
+
     # This file will be installed to bindir, so we want to avoid embedding the
     # absolute path to the pkg-config shim.
     inreplace "builds/unix/freetype-config.in", "%PKG_CONFIG%", "pkg-config"
 
     system "./configure", "--prefix=#{prefix}",
                           "--enable-freetype-config",
+                          "--with-brotli",
                           "--without-harfbuzz"
     system "make"
     system "make", "install"

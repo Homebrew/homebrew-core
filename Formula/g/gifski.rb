@@ -7,12 +7,14 @@ class Gifski < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "bc0bc2dede2d44b3bede26fd615733f25ef2faf753df1bd584b1a8e4f993319c"
-    sha256 cellar: :any, arm64_sequoia: "720ae663ede6ce14847b83b39b78c46b032690f2c0901b9e5a400b6fd6bb5b99"
-    sha256 cellar: :any, arm64_sonoma:  "bfbd908781264d7c636aa8dc28266e121a959cfda846cda0236df8cf0767d971"
-    sha256 cellar: :any, sonoma:        "582305eb69a2c23ee259a7d0577ffbabf1106f64c08c8d5070847391784e83a5"
-    sha256 cellar: :any, arm64_linux:   "bda5317bbe2e7b9954cb42ca69323a87b88b5075b500c0ec1a321cec10ba13b2"
-    sha256 cellar: :any, x86_64_linux:  "2627c4d25359ac5fb50bd5dc2cbc1bc7e8865059d97cd400a4072cd6f149b8ac"
+    manifest_sha256 "1c1cf2d84e3c0ef51e667c8e7715467f7a013dc28787accbad4f977de20ae867"
+    sha256 cellar: :any, arm64_golden_gate: "8aea11250f33c38379b099786c919d52c94ef014bc0f49606ef9b7f91844ccc3"
+    sha256 cellar: :any, arm64_tahoe:       "bc0bc2dede2d44b3bede26fd615733f25ef2faf753df1bd584b1a8e4f993319c"
+    sha256 cellar: :any, arm64_sequoia:     "720ae663ede6ce14847b83b39b78c46b032690f2c0901b9e5a400b6fd6bb5b99"
+    sha256 cellar: :any, arm64_sonoma:      "bfbd908781264d7c636aa8dc28266e121a959cfda846cda0236df8cf0767d971"
+    sha256 cellar: :any, sonoma:            "582305eb69a2c23ee259a7d0577ffbabf1106f64c08c8d5070847391784e83a5"
+    sha256 cellar: :any, arm64_linux:       "bda5317bbe2e7b9954cb42ca69323a87b88b5075b500c0ec1a321cec10ba13b2"
+    sha256 cellar: :any, x86_64_linux:      "2627c4d25359ac5fb50bd5dc2cbc1bc7e8865059d97cd400a4072cd6f149b8ac"
   end
 
   depends_on "pkgconf" => :build
@@ -33,6 +35,12 @@ class Gifski < Formula
   # https://github.com/zmwangx/rust-ffmpeg/commit/926f2d4c48c755b0bdd8352c87a65ae912246753
   # https://github.com/zmwangx/rust-ffmpeg-sys/commit/aff42027f62c61a95d025b714c582cfb75ed4e92
   patch :DATA
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(features: "video")

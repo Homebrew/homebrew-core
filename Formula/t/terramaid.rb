@@ -9,6 +9,7 @@ class Terramaid < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
+    manifest_sha256 "633cf723831967caf450d252e34c7fa1bd1f231e8491fb41418f45014bef83c6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5deb74301c7852a0a2f3f694bd59b45eef093d121936aa907cdedf0569be19b7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia: "5deb74301c7852a0a2f3f694bd59b45eef093d121936aa907cdedf0569be19b7"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5deb74301c7852a0a2f3f694bd59b45eef093d121936aa907cdedf0569be19b7"
@@ -19,10 +20,12 @@ class Terramaid < Formula
 
   # https://github.com/RoseSecurity/Terramaid/issues/565
   deprecate! date: "2026-07-04", because: :checksum_mismatch
-  disable! date: "2027-07-04", because: :deprecated_upstream
+  disable! date: "2027-01-04", because: :checksum_mismatch
 
   depends_on "go" => [:build, :test]
   depends_on "opentofu" => :test
+
+  allow_network_access! [:build, :test]
 
   def install
     ldflags = "-X github.com/RoseSecurity/terramaid/cmd.Version=#{version}"

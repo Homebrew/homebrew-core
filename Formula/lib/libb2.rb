@@ -7,24 +7,28 @@ class Libb2 < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:    "4c161a089a39249a589b88d39f57998c6a2183426647ce886708861774b001eb"
-    sha256 cellar: :any,                 arm64_sequoia:  "cc4304b760722128b914944f85788795f1f02de3072d1fd8e921b836b508776f"
-    sha256 cellar: :any,                 arm64_sonoma:   "52cef2730b3520e99f75f1478f2b953dc46e362a8dbf90f2c6a9028b47bbb8bd"
-    sha256 cellar: :any,                 arm64_ventura:  "6c9ffaf08fde8879febf2998a289d6e9bfa505ed29cdf5f4c41d52a632c11f1e"
-    sha256 cellar: :any,                 arm64_monterey: "fa45f83dfa716f0f69bb395eeb3016c9cc3223c975b64bed5544304e0eb4cd2c"
-    sha256 cellar: :any,                 arm64_big_sur:  "7713b483f3474a3531c5830bbc8de7ad1903989e55e5da3ff5bfd85e87c5c045"
-    sha256 cellar: :any,                 sonoma:         "747d5e721f9fae99dbc96b9091a4e9f237919f812723d24965846523782b7381"
-    sha256 cellar: :any,                 ventura:        "cc245560dda3edceb402702f3066f6aeb5c526e93dbb2a1e06bc02139d6154c2"
-    sha256 cellar: :any,                 monterey:       "f526645f4114ef85c577d611383bb7e0acdc2697719caa73cd8677260b516a25"
-    sha256 cellar: :any,                 big_sur:        "7e21b980288ef9449cb44a4b2d33a0d0772b0482165c9ee5f12d42b71b357bc0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "7f8a1caf5720effd14148816a8f1fef82f164f3122848b41fa9eb1674ebbaa02"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "4e12bfdb9ca31174e1f644bd68f89f7de0354b7661569b59cde6c8a6de2d8a24"
+    manifest_sha256 "cdb1e279a069f51ee8a9d5cf31b577f3806852855a743fd4cc2970d604f2132f"
+    sha256 cellar: :any,                 arm64_golden_gate: "b129b1449d32b734bff99c505443981e301110ee1073131544102354acdd659f"
+    sha256 cellar: :any,                 arm64_tahoe:       "4c161a089a39249a589b88d39f57998c6a2183426647ce886708861774b001eb"
+    sha256 cellar: :any,                 arm64_sequoia:     "cc4304b760722128b914944f85788795f1f02de3072d1fd8e921b836b508776f"
+    sha256 cellar: :any,                 arm64_sonoma:      "52cef2730b3520e99f75f1478f2b953dc46e362a8dbf90f2c6a9028b47bbb8bd"
+    sha256 cellar: :any,                 arm64_ventura:     "6c9ffaf08fde8879febf2998a289d6e9bfa505ed29cdf5f4c41d52a632c11f1e"
+    sha256 cellar: :any,                 arm64_monterey:    "fa45f83dfa716f0f69bb395eeb3016c9cc3223c975b64bed5544304e0eb4cd2c"
+    sha256 cellar: :any,                 arm64_big_sur:     "7713b483f3474a3531c5830bbc8de7ad1903989e55e5da3ff5bfd85e87c5c045"
+    sha256 cellar: :any,                 sonoma:            "747d5e721f9fae99dbc96b9091a4e9f237919f812723d24965846523782b7381"
+    sha256 cellar: :any,                 ventura:           "cc245560dda3edceb402702f3066f6aeb5c526e93dbb2a1e06bc02139d6154c2"
+    sha256 cellar: :any,                 monterey:          "f526645f4114ef85c577d611383bb7e0acdc2697719caa73cd8677260b516a25"
+    sha256 cellar: :any,                 big_sur:           "7e21b980288ef9449cb44a4b2d33a0d0772b0482165c9ee5f12d42b71b357bc0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7f8a1caf5720effd14148816a8f1fef82f164f3122848b41fa9eb1674ebbaa02"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4e12bfdb9ca31174e1f644bd68f89f7de0354b7661569b59cde6c8a6de2d8a24"
   end
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
     file "Patches/libtool/configure-big_sur.diff"
   end
+
+  deny_network_access!
 
   def install
     # SSE detection is broken on arm64 macos

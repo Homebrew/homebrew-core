@@ -7,12 +7,14 @@ class PythonAT39 < Formula
 
   bottle do
     rebuild 1
-    sha256 arm64_tahoe:   "5dacd6c96b01ab87a5ea6112b9d90185ebaea6057d8fce7b8f4abc435a767830"
-    sha256 arm64_sequoia: "86e3f3b3e6661968121763e16e65af98631914c9fed3b6776313baae75910623"
-    sha256 arm64_sonoma:  "36ca5f187ed46be8f27b1607eeb5620c563a3deddd28f86daab972a136d274a4"
-    sha256 sonoma:        "1a1b49850f0a2ee6b9307f5edaf78a7b2bbd1f2303e7ac520cb6e9a5be236ea0"
-    sha256 arm64_linux:   "2f1119b3d9943ba00b4ff9057c9adc7312a3f7335f7743113990daa372023480"
-    sha256 x86_64_linux:  "90706d3e2fd0e65744c40d489e707adb4edace78859a1376f40705cd2999be68"
+    manifest_sha256 "968188d2064868db958155a520ede20f12c7382e5c43fbc3487d269710a7e9b4"
+    sha256 arm64_golden_gate: "0e13914f9a25f392b03a7ee0397937b283a617c74a9daff2661dd0e847b19928"
+    sha256 arm64_tahoe:       "5dacd6c96b01ab87a5ea6112b9d90185ebaea6057d8fce7b8f4abc435a767830"
+    sha256 arm64_sequoia:     "86e3f3b3e6661968121763e16e65af98631914c9fed3b6776313baae75910623"
+    sha256 arm64_sonoma:      "36ca5f187ed46be8f27b1607eeb5620c563a3deddd28f86daab972a136d274a4"
+    sha256 sonoma:            "1a1b49850f0a2ee6b9307f5edaf78a7b2bbd1f2303e7ac520cb6e9a5be236ea0"
+    sha256 arm64_linux:       "2f1119b3d9943ba00b4ff9057c9adc7312a3f7335f7743113990daa372023480"
+    sha256 x86_64_linux:      "90706d3e2fd0e65744c40d489e707adb4edace78859a1376f40705cd2999be68"
   end
 
   # setuptools remembers the build flags python is built with and uses them to
@@ -84,10 +86,6 @@ class PythonAT39 < Formula
     end
   end
 
-  def site_packages_cellar
-    lib_cellar/"site-packages"
-  end
-
   # The HOMEBREW_PREFIX location of site-packages.
   def site_packages
     HOMEBREW_PREFIX/"lib/python#{version.major_minor}/site-packages"
@@ -96,6 +94,8 @@ class PythonAT39 < Formula
   def python3
     bin/"python#{version.major_minor}"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     # Unset these so that installing pip and setuptools puts them where we want
@@ -113,6 +113,7 @@ class PythonAT39 < Formula
     # these flags because they want one build that will work across many macOS
     # releases. Homebrew is not so constrained because the bottling
     # infrastructure specializes for each macOS major release.
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --prefix=#{prefix}
       --enable-ipv6
@@ -120,7 +121,7 @@ class PythonAT39 < Formula
       --datadir=#{share}
       --without-ensurepip
       --enable-loadable-sqlite-extensions
-      --with-openssl=#{formula_opt_prefix("openssl@3")}
+      --with-openssl=#{openssl_prefix}
       --with-dbmliborder=gdbm:ndbm
       --enable-optimizations
       --with-lto
@@ -162,7 +163,7 @@ class PythonAT39 < Formula
     # superenv makes cc always find includes/libs!
     inreplace "setup.py",
       "do_readline = self.compiler.find_library_file(self.lib_dirs, 'readline')",
-      "do_readline = '#{formula_opt_lib("readline")/shared_library("libhistory")}'"
+      "do_readline = '#{formula_opt_lib("readline")}/#{shared_library("libhistory")}'"
 
     inreplace "setup.py" do |s|
       s.gsub! "sqlite_setup_debug = False", "sqlite_setup_debug = True"
@@ -184,8 +185,9 @@ class PythonAT39 < Formula
     # even if homebrew is not a /usr/local/lib. Try this with:
     # `brew install enchant && pip install pyenchant`
     inreplace "./Lib/ctypes/macholib/dyld.py" do |f|
+      openssl_lib = dep("openssl").opt_lib
       f.gsub! "DEFAULT_LIBRARY_FALLBACK = [",
-              "DEFAULT_LIBRARY_FALLBACK = [ '#{HOMEBREW_PREFIX}/lib', '#{formula_opt_lib("openssl@3")}',"
+              "DEFAULT_LIBRARY_FALLBACK = [ '#{HOMEBREW_PREFIX}/lib', '#{openssl_lib}',"
       f.gsub! "DEFAULT_FRAMEWORK_FALLBACK = [", "DEFAULT_FRAMEWORK_FALLBACK = [ '#{HOMEBREW_PREFIX}/Frameworks',"
     end
 
@@ -257,7 +259,7 @@ class PythonAT39 < Formula
     end
 
     # Remove the site-packages that Python created in its Cellar.
-    rm_r(site_packages_cellar)
+    rm_r(lib_cellar/"site-packages")
 
     # Prepare a wheel of wheel to install later.
     common_pip_args = %w[
@@ -292,8 +294,10 @@ class PythonAT39 < Formula
 
     # Patch ensurepip to bootstrap our updated versions of setuptools/pip
     inreplace lib_cellar/"ensurepip/__init__.py" do |s|
-      s.gsub!(/_SETUPTOOLS_VERSION = .*/, "_SETUPTOOLS_VERSION = \"#{resource("setuptools").version}\"")
-      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{resource("pip").version}\"")
+      setuptools_version = resource("setuptools").version
+      s.gsub!(/_SETUPTOOLS_VERSION = .*/, "_SETUPTOOLS_VERSION = \"#{setuptools_version}\"")
+      pip_version = resource("pip").version
+      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{pip_version}\"")
     end
 
     # Write out sitecustomize.py

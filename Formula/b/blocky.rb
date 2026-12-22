@@ -1,20 +1,32 @@
 class Blocky < Formula
   desc "Fast and lightweight DNS proxy as ad-blocker for local network"
   homepage "https://0xerr0r.github.io/blocky/"
-  url "https://github.com/0xerr0r/blocky/archive/refs/tags/v0.35.0.tar.gz"
-  sha256 "c5874e2790aa21def45dd0ed9bd932ef2666ad412839f307c93c6a1bd94c20f5"
+  url "https://github.com/0xerr0r/blocky/archive/refs/tags/v0.38.0.tar.gz"
+  sha256 "0cfe92a06572bdd8cdd0c13e513b026ea0ca697768b7ed2ba9b0628359813f14"
   license "Apache-2.0"
   head "https://github.com/0xerr0r/blocky.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "848f5db3e8bb9b092ceb70a54c18782c9e93cf3a175ca7c22c1b69f91c6b1294"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "982bd9e09928052eff17574347e0b4de06738a582cadc72976f49b5c0feca7f9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "283c1448096f484f6ac928230f5ab25526425c9a19e27e1a32f1f8878b2c484b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2798e956392d97be889f1697594b9de95a40ce05afbb01a7e892874e328975e1"
-    sha256 cellar: :any,                 x86_64_linux:  "8de25d4b23c7bd815b7200f7587b4796ae58c8023af2555402bd56442d40faf9"
+    manifest_sha256 "2f288a2f110e0e66b26fe99f4d536bfda75c973c1991720144721cc1ea3e654c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b38973486866b5a8f5bd4b8cfc316ff7ad1214d7010b2f5ce6f83d610e9f6f3e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47ccd2cfb2a1298285a3407a61544db5414ce1951ed62ad8c500ff303f7d1bbc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0518245c392700c1b5b853f350539023bf3b1f75812e39d34dd9479928dbb6c3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "440c4c3db089b9b82118129bf73eac6f63b96de64fa1b1a0c5c63c226e54256b"
+    sha256 cellar: :any,                 x86_64_linux:      "04173d02f2dea0869d30be23343644fcebbb9a4083d6b7eefc1c195fe68aa7d0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[

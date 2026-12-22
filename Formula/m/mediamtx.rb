@@ -3,23 +3,31 @@ class Mediamtx < Formula
   homepage "https://mediamtx.org"
   # need to use the tag to generate the version info
   url "https://github.com/bluenviron/mediamtx.git",
-      tag:      "v1.21.0",
-      revision: "2c6727904fbf233615de74a6c54a9b94dbf6025d"
+      tag:      "v1.23.0",
+      revision: "0127b6324b581efb6d3400dcd800b7c94b012a31"
   license "MIT"
   head "https://github.com/bluenviron/mediamtx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e5c2bddcc1cb25b4e239147054e83312958fa674243a5b0e488e79aba6cb0559"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e5c2bddcc1cb25b4e239147054e83312958fa674243a5b0e488e79aba6cb0559"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "e5c2bddcc1cb25b4e239147054e83312958fa674243a5b0e488e79aba6cb0559"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "cb3cb875de337dba5149ca3cc846e684cb007c74d1c16c0b8580f2eace66435d"
-    sha256 cellar: :any,                 x86_64_linux:  "38bb579aad8529bf38edddafa3ba19a4fb9126c3708e7e15b3dba9f105e8785b"
+    manifest_sha256 "71fe5e863ef1a722b941f72007ecedb7a11b48452b97015203553a082b1ea565"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70d1364ba3687cec561dc66a559e4a715e7b2f621edec6640b8ba5480c94c15e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70d1364ba3687cec561dc66a559e4a715e7b2f621edec6640b8ba5480c94c15e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70d1364ba3687cec561dc66a559e4a715e7b2f621edec6640b8ba5480c94c15e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "290d90c178d04ad20630c8713dded9a72d64baf8ec957b4705e36e72b4de3f7a"
+    sha256 cellar: :any,                 x86_64_linux:      "023239074b8c48aef08c6be3aa6882588d135b6ff0802e0f8556e862e2cddc9d"
   end
 
   depends_on "go" => :build
 
-  def install
+  # `test do` block queries the API of a local mediamtx server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
     system "go", "generate", "./..."
+  end
+
+  def install
     system "go", "build", *std_go_args
 
     # Install default config

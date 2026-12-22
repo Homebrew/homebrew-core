@@ -1,9 +1,9 @@
 class Proj < Formula
   desc "Cartographic Projections Library"
   homepage "https://proj.org/"
-  url "https://github.com/OSGeo/PROJ/releases/download/9.8.1/proj-9.8.1.tar.gz"
-  mirror "https://download.osgeo.org/proj/proj-9.8.1.tar.gz"
-  sha256 "af5b731c145c1d13c4e3b4eeb7d167e94e845e440f71e3496b4ed8dae0291960"
+  url "https://github.com/OSGeo/PROJ/releases/download/9.9.1/proj-9.9.1.tar.gz"
+  mirror "https://download.osgeo.org/proj/proj-9.9.1.tar.gz"
+  sha256 "26b62002f5ab5c8b0ea77172b7dcff32e01a69b080e473f3a3b8bf2de5e23fc6"
   license "MIT"
   compatibility_version 1
   head "https://github.com/OSGeo/proj.git", branch: "master"
@@ -14,12 +14,12 @@ class Proj < Formula
   end
 
   bottle do
-    sha256 arm64_tahoe:   "c532d0adc3fdc96268bab9406be54069c26476eb5b8cecb8f748d5df4d1978da"
-    sha256 arm64_sequoia: "ec5842c5c5660dccf23487fd8f70e892f91e37107e9feb849b731b3044022cf6"
-    sha256 arm64_sonoma:  "628b330cac12775231d22bd1978606e10e47dcb8c53f570901d122e5077f3d90"
-    sha256 sonoma:        "9b66a3600a992e790a90dee9baa9e6cd18ddb35caf6460ad4f59a8e105aa0706"
-    sha256 arm64_linux:   "3774b7278555c3d2d39a73f05d08bea617fc08427f62d3a6231dd48764053f4c"
-    sha256 x86_64_linux:  "fa40fef6883cfb3b098a98a7630ffe26a131e4b6996291bb8c1b873b4393ea72"
+    manifest_sha256 "9068d33eb5219b3bfa4e906c49e1c7d822318d1017610838b39d618896bdce81"
+    sha256 arm64_golden_gate: "7cee244920611713cdb937f547278474ade6746d0e16c6c275a19c845a5d0c76"
+    sha256 arm64_tahoe:       "cfe584ae867076b7339a28d73e1d1aa17382076fdd65d0641d2ad38ae63cb88c"
+    sha256 arm64_sequoia:     "48a113925ce4d4a4b712f998685fced78cb4868c479560ad937587b0ba37dbad"
+    sha256 arm64_linux:       "f9f15166b41f43e2115e3125965301ebda830ba3709d633427a2e3b3a935297f"
+    sha256 x86_64_linux:      "a4860e6a584ec0e327665e72255dd08c1db88759d695fc7280c2cb882217b046"
   end
 
   depends_on "cmake" => :build
@@ -36,15 +36,17 @@ class Proj < Formula
 
   # The datum grid files are required to support datum shifting
   resource "proj-data" do
-    url "https://github.com/OSGeo/PROJ-data/releases/download/1.24.0/proj-data-1.24.zip"
-    mirror "https://download.osgeo.org/proj/proj-data-1.24.zip"
-    sha256 "08617c38078c56ba0df67c760bdf7253141ba5c6749898afe7e779ab14a08271"
+    url "https://github.com/OSGeo/PROJ-data/releases/download/1.26.0/proj-data-1.26.zip"
+    mirror "https://download.osgeo.org/proj/proj-data-1.26.zip"
+    sha256 "e7f4bdd9bb5a0eece9fff9cb1459192304df515054ac18a6ffae1072c1eb8533"
 
     livecheck do
       url "https://download.osgeo.org/proj/"
       regex(/href=.*?proj-data[._-]v?(\d+(?:\.\d+)+)\.zip/i)
     end
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args, "-DCMAKE_INSTALL_RPATH=#{rpath}"

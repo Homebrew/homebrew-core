@@ -4,10 +4,10 @@ class Wolfssl < Formula
   # Git checkout automatically enables extra hardening flags
   # Ref: https://github.com/wolfSSL/wolfssl/blob/master/m4/ax_harden_compiler_flags.m4#L71
   url "https://github.com/wolfSSL/wolfssl.git",
-      tag:      "v5.9.2-stable",
-      revision: "ac01707f552c611fbd135cc723b2682b3e7f80f2"
+      tag:      "v5.9.6-stable",
+      revision: "e45c9bb894c69176b7c1b8c45aa04fbe258a3370"
   license "GPL-3.0-or-later"
-  compatibility_version 1
+  compatibility_version 3
   head "https://github.com/wolfSSL/wolfssl.git", branch: "master"
 
   livecheck do
@@ -17,17 +17,19 @@ class Wolfssl < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "92851dd6eb8e88140f5749104c1e5264f5af8bf597c8d35d44dd27bb5c327f29"
-    sha256 cellar: :any, arm64_sequoia: "862ebf92fdf078505b5d88eedc329cc95ddd72072b93dd6ca9944ddc2e26c15b"
-    sha256 cellar: :any, arm64_sonoma:  "4ca7786140c7c3147b7fdd403a8862ea85cd9c40ca5b515c266e104085eb7044"
-    sha256 cellar: :any, sonoma:        "b8f6e4be279f6d7eca0bd5d21a7a4d9ffd5e0d069fc3cd11d75861676b4f719e"
-    sha256 cellar: :any, arm64_linux:   "d2530699eb54a17fb16538600911c76009cae5a0197e99cebcb3961a2ecae995"
-    sha256 cellar: :any, x86_64_linux:  "80946a9f3733d3cbdea19d95b6e64f5b91c8322e0a72b22a24d8dc9282470b4f"
+    manifest_sha256 "3fcda2ff9246d64cb40a4ebeb82e2fa2d36435881169d60ae55eaac417a35ac5"
+    sha256 cellar: :any, arm64_golden_gate: "b87b4f1750199d6a43529679be7ab308a63849ef8a77bfc3b9fd2b85ca645e04"
+    sha256 cellar: :any, arm64_tahoe:       "f2c9378cec18eb6972ad790710cb7d8306f853ecb3419d62e0fe51f667ff03fb"
+    sha256 cellar: :any, arm64_sequoia:     "8d1f631f5bfee27b53bcc521edc8b13f3169fdf43d443d1ea5291417d4f2546a"
+    sha256 cellar: :any, arm64_linux:       "513a5d4bab6df1005cfc87f2235069fa0f5bed01a6373b93f8db54b95444cdfd"
+    sha256 cellar: :any, x86_64_linux:      "1b418479bcd18fb93210d92079b19d1a8ca553d10b5ad087e0ff6f32dcad90f0"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
+
+  deny_network_access!
 
   def install
     args = %W[

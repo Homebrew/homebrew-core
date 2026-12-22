@@ -1,9 +1,10 @@
 class Iccdev < Formula
   desc "Developer tools for interacting with and manipulating ICC profiles"
   homepage "https://github.com/InternationalColorConsortium/iccDEV"
-  url "https://github.com/InternationalColorConsortium/iccDEV/archive/refs/tags/v2.3.2.3.tar.gz"
-  sha256 "0748d2759b5c010efa84faf1820d9743f88adf79f4d3dc740651a7b579517e62"
+  url "https://github.com/InternationalColorConsortium/iccDEV/archive/refs/tags/v2.4.2.6.tar.gz"
+  sha256 "78b05fe86a3bdf2dbacf9453a20f81e9ccac8f278d767a6e3e38efbbe8a4bb1e"
   license "BSD-3-Clause"
+  revision 1
 
   # Skip `wasm-` tags
   livecheck do
@@ -12,12 +13,12 @@ class Iccdev < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "917b5909f944246b9e9093eaf5f6a124f1708d7fc334036b6c4ac37eadf43e4a"
-    sha256 cellar: :any, arm64_sequoia: "202a8c00a26690ed456723e05c812b2b4fc94bcaffab645c3967b6d3931b245f"
-    sha256 cellar: :any, arm64_sonoma:  "79d49ab254744b22ee1ef3bc679bcd5714b35ca44559614352f939bebb53bdc3"
-    sha256 cellar: :any, sonoma:        "57d4dd57501bec9075f035d11c855c042cd415a27769e2d17a429a4d4b4948d3"
-    sha256 cellar: :any, arm64_linux:   "b231cfb681f280049f9d7e1749976274272de6ed9b00f1eb88ad9a7aff67899a"
-    sha256 cellar: :any, x86_64_linux:  "b4d5d14c0c706f716a68261520cea6e22eb1145ee1105277760b057716d36d02"
+    manifest_sha256 "12cee25a9fcf5c28459d94de682dfe9d241e7577d030e518daef7bea1e5ee899"
+    sha256 cellar: :any, arm64_golden_gate: "0c3e5ea801d3708720d2e5b059d6396b7c33dcbdd231dc3e7e8c1d7815faef51"
+    sha256 cellar: :any, arm64_tahoe:       "3eb4da64c7e2d4bb46c3d98de45dd3adf5eafdbd0c72fedd9ec327f24a9db022"
+    sha256 cellar: :any, arm64_sequoia:     "97a8e1224c02969886528a476853d61f9cb600e6e8d683d5ba1abb77c30eae56"
+    sha256 cellar: :any, arm64_linux:       "749bce4b5df9b5e5a18b68cf73e9508e3e02d7984740d0bac4243b75df7c9996"
+    sha256 cellar: :any, x86_64_linux:      "dbca7b36aeedf299fa435afd4b534f1530d4c731ecda4b2464a671fbc2f4b16c"
   end
 
   depends_on "cmake" => :build
@@ -32,6 +33,8 @@ class Iccdev < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

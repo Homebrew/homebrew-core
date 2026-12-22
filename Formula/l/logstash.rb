@@ -1,8 +1,8 @@
 class Logstash < Formula
   desc "Tool for managing events and logs"
   homepage "https://www.elastic.co/products/logstash"
-  url "https://github.com/elastic/logstash/archive/refs/tags/v9.5.3.tar.gz"
-  sha256 "86ef7810bb4bdb57677072b396efa1d0d7a835751cba297822ccc282b3bfa070"
+  url "https://github.com/elastic/logstash/archive/refs/tags/v9.6.0.tar.gz"
+  sha256 "ce24c276c17440e77d0942819a3bd1692050d7ba3aa37d7edae96282d8a73728"
   license "Apache-2.0"
   version_scheme 1
   head "https://github.com/elastic/logstash.git", branch: "main"
@@ -13,17 +13,20 @@ class Logstash < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d6c3ae6df18b7d3f6f2b47d0839faeb454f93b8d1289403604786263697e82c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0ed8800736f38a8f7fa2f8d67b7457e4964c5a0d2535ffca6675fd00d66310bb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "72b44cb1ff39472b96a4f829ab362c7ec8c81423873b0f9b35216e0364b4675e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "10a1e1bfda962fbff656f6d33f04a054a246c8177c35e7355fd49e5de01708ae"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "429306da240c9c4b591e7246b95dd1d6434620dd4cbde58fabc6b5eb59faaff1"
+    manifest_sha256 "aeddfd06b974af3048359ffc49c336c60dca531767de39b13f1ad383451f2275"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "136640471d8d9e4256da3cd15bc636c4f0b162788f5b55bcdbe3ebb4a640a6bb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee39134c081cadc1fa424e1b914458f74d107d9dcc5e3f8564e587ba112012c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e81bd7cbbf515dc1b16a57be025a5e595de183552b3b98227eaf7dfe5ac69c5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1ab7215166f9cbfc1520dcccb7a544ebcf6bffd91246f213895add4a3c662774"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d4bfc73b63b51ccf2639b6d2449d558d95f659f83f523dfb5ed590b528402010"
   end
 
   depends_on "gradle@8" => :build # gradle 9 support issue, https://github.com/elastic/logstash/issues/16641
   depends_on "openjdk@21"
 
   uses_from_macos "ruby" => :build
+
+  allow_network_access! [:build, :test]
 
   def install
     # remove non open source files
@@ -33,6 +36,8 @@ class Logstash < Formula
               'apply from: "${projectDir}/x-pack/distributions/internal/observabilitySRE/build-ext.gradle"',
               ""
     ENV["OSS"] = "true"
+    # Unset superenv's forced `ruby` platform: logstash-core is java-only, so JRuby's Bundler cannot resolve it
+    ENV.delete "BUNDLE_FORCE_RUBY_PLATFORM"
 
     # Ensure Logstash core jars are built for the no-JDK artifact.
     system "gradle", "bootstrap"

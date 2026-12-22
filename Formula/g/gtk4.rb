@@ -1,8 +1,8 @@
 class Gtk4 < Formula
   desc "Toolkit for creating graphical user interfaces"
   homepage "https://gtk.org/"
-  url "https://download.gnome.org/sources/gtk/4.22/gtk-4.22.4.tar.xz"
-  sha256 "51bd9f60c7d23a665a556c7364c21fb2e4e282566b3e7e092455e8f910330893"
+  url "https://download.gnome.org/sources/gtk/4.24/gtk-4.24.2.tar.xz"
+  sha256 "05561abc25d1b1400136bf79ab68830cb4b053d1922ae97e551b3f19755bf3cb"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/gtk.git", branch: "main"
@@ -13,13 +13,12 @@ class Gtk4 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "a94ac6fd1d2be90bf6ec253ab513421b37a27fca1b37b167ae483eedf7298998"
-    sha256 arm64_sequoia: "3664803b3abc282ba6226df952cf07d46f5f7f0c62be302cac03a0f69d22270b"
-    sha256 arm64_sonoma:  "4f743664c8da8222805293fd4e57e9de829fd271401da04bf232ad86ebba63e1"
-    sha256 sonoma:        "feac21bdf3f9625e7ee42e7e2398ad4c07a37c0b3d976aab6365ad4c0d5aaf17"
-    sha256 arm64_linux:   "02d0eefc90a863e4bac1cf32ea5f9392597da49efcecdacac8e27faeabc78830"
-    sha256 x86_64_linux:  "f16a8f7dea7cb1e0d9f17ee1d67fefa3867f50ba72e0fc31aef5581e70baa0df"
+    manifest_sha256 "07a4586b6060e9c1dc36d7d984c34888baa91446929c9b90e6ae89ffca357279"
+    sha256 arm64_golden_gate: "ac84f292cfe34edaea2c71f6fe1d5db8a35d8c977c4d2d739d3a7ddc31a95cc9"
+    sha256 arm64_tahoe:       "23bd4f24e87cb8570d7eebace333c63d15657edb9daa19f62bdd3470dc9628bf"
+    sha256 arm64_sequoia:     "7fabebf916e8e6c2db85ab180c048f816c0f1d88c225c3212081f4b8a7f1b769"
+    sha256 arm64_linux:       "b11b3c0c20bb5ef2006a7d57d505b11b1886f8b0d7b8b5bca487afa356f37a82"
+    sha256 x86_64_linux:      "2a566109e30a675e7d56c339f7dbf37b075a2503368a729b011a335029fbb0cc"
   end
 
   depends_on "dart-sass" => :build
@@ -66,6 +65,8 @@ class Gtk4 < Formula
     depends_on "libxrandr"
     depends_on "wayland"
   end
+
+  deny_network_access!
 
   def install
     # Replace deprecated `sassc` with `sass` in the meson build file

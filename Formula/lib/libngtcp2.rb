@@ -1,24 +1,26 @@
 class Libngtcp2 < Formula
   desc "IETF QUIC protocol implementation"
   homepage "https://nghttp2.org/ngtcp2/"
-  url "https://github.com/ngtcp2/ngtcp2/releases/download/v1.25.0/ngtcp2-1.25.0.tar.xz"
-  mirror "http://fresh-center.net/linux/www/ngtcp2-1.25.0.tar.xz"
-  sha256 "2a34d2484ba17847a5d11965704e9dd0fac4c6d8efc75ffe1ec7de66d8c6b6fb"
+  url "https://github.com/ngtcp2/ngtcp2/releases/download/v1.27.0/ngtcp2-1.27.0.tar.xz"
+  mirror "http://fresh-center.net/linux/www/ngtcp2-1.27.0.tar.xz"
+  sha256 "47a45831928b84f6829834326820b25ecc5728a4971dd1b0cbd7dd4aed99c4d7"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ngtcp2/ngtcp2.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "301e7664d107756e42c21a981628ef09fa9a9b86731286deba8e0ccbce89fb54"
-    sha256 cellar: :any, arm64_sequoia: "863fe84438291c89a972d647eee6d6099620b7c77039e6d84d704076e25de21c"
-    sha256 cellar: :any, arm64_sonoma:  "a5f12e89e3c5727186d96a097a8fd49669fe1e4536138ab42be25a6a0ecf2c30"
-    sha256 cellar: :any, sonoma:        "2b09d593d53fdd5cc33c964196a25cf335d0ad6dfe97d7786a2094f3606a3d31"
-    sha256 cellar: :any, arm64_linux:   "a9335ca272b9a50e7fc9ba789e120cd522885d9b3b9267446488a41623c30414"
-    sha256 cellar: :any, x86_64_linux:  "6c5b43b89a08020041b734e63d6c7048e151726a8f9072e58ae677fb21e615e3"
+    manifest_sha256 "4ca7e800137183b4087155cd004056558b6be2ed2a83b24bee753c6c662b24b9"
+    sha256 cellar: :any, arm64_golden_gate: "d871c69556e462111204cd5a5bae172c13f00086b6eaf72554b43fa9568d4c59"
+    sha256 cellar: :any, arm64_tahoe:       "9eed74eb2ec8e441c2fb6eb90f7e7d8ae4cdcd017b7aca4bb59772e6967a8d3f"
+    sha256 cellar: :any, arm64_sequoia:     "d142dc20bf977d5549c7872ae310273823840a34c7f8a049b3d1bd9e35ea752a"
+    sha256 cellar: :any, arm64_linux:       "d10bec1dbb226faa641ef507a5861c411912290973bf78023818b1dccd709a25"
+    sha256 cellar: :any, x86_64_linux:      "74588aaf8f86277069d9e314d3460db1e08e92962517b2b9ef78cedd77fbe627"
   end
 
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args

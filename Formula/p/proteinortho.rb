@@ -1,29 +1,52 @@
 class Proteinortho < Formula
   desc "Detecting orthologous genes within different species"
   homepage "https://gitlab.com/paulklemm_PHD/proteinortho"
-  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.6/proteinortho-v6.3.6.tar.gz"
-  sha256 "2e41c9698bb7eaacdde242233e3a1643b429587d4b458577ecc5be2e752a2be5"
+  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.9/proteinortho-v6.3.9.tar.gz"
+  sha256 "baa8a6aa0de0e79b9c4d85cfed6ca855cbd785b800fb0b48124f79cb2373e4ea"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "91f55f765f3656a53a7b3a1725c7998f282544133755ed3eab45df72a28e59eb"
-    sha256 cellar: :any,                 arm64_sequoia: "4006d9977aa6a7393f902a01fc9a229258c075f04a6f4bae1167c513f4182dd7"
-    sha256 cellar: :any,                 arm64_sonoma:  "7cbff76f79a4ccc38517c9c839a7398fa09d3be50040619eb0b5cac6d555d376"
-    sha256 cellar: :any,                 arm64_ventura: "14bc4553c7280b330912079c579c06d33a7a2f14d51469638d583088909ed8d5"
-    sha256 cellar: :any,                 sonoma:        "43fec91bde54c6e2dd98c7638b186f1154994e36333f0bb4d996f5b283341f9c"
-    sha256 cellar: :any,                 ventura:       "619a56ae341233fc034ad5108375991c3ad44ce35a8d17b072c73b95d126c76e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "34176fe378a8eecdb6c09cd40bf4c92344fb528cb60f0b95e5123e8e70e6d4cb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0b51d536e573f48acbf32d863ed493217e2d9cda3be9c810e1cd0d9301cf87d9"
+    manifest_sha256 "94088044db3d75a5ccae21155180a2e0a352f0de8f47f00e9edd52449a02866b"
+    sha256 cellar: :any, arm64_golden_gate: "fffa2fcd7d5636b03cad64684fd80854ece2b2a14c8ac126284a8af31d576be1"
+    sha256 cellar: :any, arm64_tahoe:       "dbddb7d47c3d20d78e5bac6c4e6c9e580f7981048a8c94a06855b0fbdd574ac5"
+    sha256 cellar: :any, arm64_sequoia:     "abd7f02b9b569c192b9c848a9e3c4c389f8e88e1980d03bd3ca2e3fd9bfb5b28"
+    sha256 cellar: :any, arm64_linux:       "97ac9991a1d80d840c67087df875bd67276e90340b1a34d25a1917adbb887c2c"
+    sha256 cellar: :any, x86_64_linux:      "72920f7066093bc440263a9b85b5614e63188cb7d65f5986ca28594415362d3e"
   end
 
   depends_on "diamond"
   depends_on "openblas"
 
+  uses_from_macos "perl"
+
   on_macos do
     depends_on "libomp"
   end
 
+  resource "DBI" do
+    url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz"
+    sha256 "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0"
+  end
+
+  resource "DBD::SQLite" do
+    url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.79.tar.gz"
+    sha256 "dce3f4b6959992ed8af971042832e736172a0a4e6101e6b98435dca03a36fc2f"
+  end
+
+  deny_network_access!
+
   def install
+    ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
+
+    resources.each do |r|
+      r.stage do
+        system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}",
+                       "INSTALLMAN1DIR=none", "INSTALLMAN3DIR=none"
+        system "make"
+        system "make", "install"
+      end
+    end
+
     ENV.cxx11
 
     # Enable OpenMP
@@ -34,11 +57,19 @@ class Proteinortho < Formula
 
     bin.mkpath
     system "make", "install", "PREFIX=#{bin}"
+
+    # Make the bundled perl modules (DBI/DBD::SQLite) available at runtime
+    libexec_perl5 = libexec/"lib/perl5"
+    ([bin/"proteinortho"] + Dir[bin/"*.pl"]).each do |script|
+      inreplace script, /\A#!.*$/, "\\0\nuse lib #{libexec_perl5.to_s.dump};"
+    end
+
     doc.install "manual.html"
     pkgshare.install "test"
   end
 
   test do
+    system "perl", "-I#{libexec}/lib/perl5", "-MDBI", "-MDBD::SQLite", "-e", "1"
     system bin/"proteinortho", "-test"
     system bin/"proteinortho_clustering", "-test"
 

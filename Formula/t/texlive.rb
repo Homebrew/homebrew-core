@@ -8,6 +8,7 @@ class Texlive < Formula
   mirror "https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2026/texlive-20260301-source.tar.xz"
   sha256 "cb120d314d3ceb23ac608af17ddd2c623afcf02331f400a0f25eead5b8ac1d70"
   license :cannot_represent
+  revision 3
   compatibility_version 1
   head "https://github.com/TeX-Live/texlive-source.git", branch: "trunk"
 
@@ -36,12 +37,12 @@ class Texlive < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 arm64_tahoe:   "107a9d90dadaa539a2b81965d616c213b85884e3ac11b664590cd7499d75aa3d"
-    sha256 arm64_sequoia: "f95f28f08b5ad97dabcc0ff674a2ba2628cd28a9cb72e4479028057a63afb82d"
-    sha256 arm64_sonoma:  "d0ec9ff9f399284628612edf2dffd3d962272d380216a5425d16faf28086919d"
-    sha256 sonoma:        "457d840d2e97cea5f8a11e46adc9ade67c3e197b54875889033638b143222508"
-    sha256 arm64_linux:   "f04609a0e06b0385278649da3408e8229296ef12d481d32632f564b20d3f94cc"
-    sha256 x86_64_linux:  "4ab2674e0c636ab1cd8c8428ebcac12509976bd881f83853d08310aaab23cf33"
+    manifest_sha256 "d35b46a56ff4cb18e52630fc6f33e2346e8eb5c4413ed2837b91b431ade20630"
+    sha256 arm64_golden_gate: "4394bb142b9cb8e05708228a5c21e425cbf74427328420ce553241df6893e814"
+    sha256 arm64_tahoe:       "e9dd7a6d98b2bbbc239eed82b6a3a8174e7b007569cbaf609a1ca00758f245f4"
+    sha256 arm64_sequoia:     "892d54c876ae8ead0923cada788757e6d1c3a9f09e15a05b09a1c48c57b0958a"
+    sha256 arm64_linux:       "cfe7b62337e2e0023b846217a16294e6f2f98a2f235ba0cbd2176506bed3a6a1"
+    sha256 x86_64_linux:      "d6ea7c43229edba186d71779c8e6014e38dd3dd8de54baf56731e90be1a677c7"
   end
 
   depends_on "pkgconf" => :build
@@ -54,7 +55,7 @@ class Texlive < Formula
   depends_on "gmp"
   depends_on "graphite2"
   depends_on "harfbuzz"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "jpeg-turbo"
   depends_on "libpng"
   depends_on "libx11"
@@ -63,12 +64,12 @@ class Texlive < Formula
   depends_on "luajit"
   depends_on "mpfr"
   depends_on "openjdk"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "perl"
   depends_on "pixman"
   depends_on "potrace"
   depends_on "pstoedit"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "tcl-tk"
 
   uses_from_macos "ncurses"
@@ -92,6 +93,7 @@ class Texlive < Formula
   conflicts_with "lcdf-typetools", because: "both install a `cfftot1` executable"
   conflicts_with "ht", because: "both install `ht` binaries"
   conflicts_with "opendetex", because: "both install `detex` binaries"
+  conflicts_with "texres", because: "both install `lualatex`, `pdflatex`, `xelatex` binaries"
   conflicts_with "weave", because: "both install a `weave` binary"
 
   resource "texlive-extra" do
@@ -313,13 +315,21 @@ class Texlive < Formula
   end
 
   resource "Mozilla::CA" do
-    url "https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20250602.tar.gz"
-    sha256 "adeac0752440b2da094e8036bab6c857e22172457658868f5ac364f0c7b35481"
+    url "https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261020.tar.gz"
+    sha256 "1aeed97a463389e582e085e82de03ae0bffae74d46cf8ee4c511341e5508c21d"
   end
 
   resource "Net::SSLeay" do
-    url "https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-1.94.tar.gz"
-    sha256 "9d7be8a56d1bedda05c425306cc504ba134307e0c09bda4a788c98744ebcd95d"
+    url "https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-1.96.tar.gz"
+    sha256 "ab213691685fb2a576c669cbc8d9266f8165a31563ad15b7c4030b94adfc0753"
+
+    # Backport support for OpenSSL 4.0
+    patch do
+      url "https://github.com/radiator-software/p5-net-ssleay/commit/a55abab4a33b040fbd56cc18fde6c257af2928e2.patch?full_index=1"
+      sha256 "dd0fab47cfb05393ba1124f0b3fcbdf43cb346212ca145beed5aa8af9dfbd12d"
+      type :backport
+      resolves "https://github.com/radiator-software/p5-net-ssleay/pull/553"
+    end
   end
 
   resource "IO::Socket::SSL" do
@@ -338,18 +348,28 @@ class Texlive < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/b0/77/a5b8c569bf593b0140bde72ea885a803b82086995367bf2037de0159d924/pygments-2.19.2.tar.gz"
-    sha256 "636cb2477cec7f8952536970bc533bc43743542f70392ae026374600add5b887"
+    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
+    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+  end
+
+  deny_network_access!
+
+  def fetch
+    resource("pygments").stage do
+      pip_args = std_pip_args(prefix: false, build_isolation: true) - %w[--ignore-installed --no-compile]
+      system python3, "-m", "pip", "wheel", "--wheel-dir=#{buildpath}/wheels", *pip_args, "."
+    end
   end
 
   def install
+    pygments_version = resource("pygments").version
     venv = virtualenv_create(libexec, python3)
-    venv.pip_install resource("pygments")
+    venv.pip_install buildpath/"wheels/pygments-#{pygments_version}-py3-none-any.whl"
 
     # Install Perl resources
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
     ENV["PERL_MM_USE_DEFAULT"] = "1"
-    ENV["OPENSSL_PREFIX"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_PREFIX"] = dep("openssl").opt_prefix
 
     tex_resources = %w[texlive-extra install-tl texlive-texmf]
 
@@ -379,20 +399,25 @@ class Texlive < Formula
     end
 
     resource("install-tl").stage do
-      cd "tlpkg" do
-        (share/"tlpkg").install "installer"
-        (share/"tlpkg").install "tltcl"
-      end
+      # Clean unused files
+      rm_r("tlpkg/installer/wget")
+      rm_r("tlpkg/installer/xz")
+
+      (share/"tlpkg").install "tlpkg/installer"
+      (share/"tlpkg").install "tlpkg/tltcl"
     end
 
-    resource("texlive-texmf").stage do
+    # We manually extract the resource to reduce total disk space needed.
+    # Tarball is ~5GB and a full unpack is ~9GB with half being docs we discard.
+    mkdir "texlive-texmf" do
+      system "tar", "--exclude=texmf-dist/doc",
+                    "--extract",
+                    "--file", resource("texlive-texmf").cached_download,
+                    "--strip-components", "1"
       share.install "texmf-dist"
+      # Make sure doc is removed to account for different tar implementations/versions
+      rm_r(share/"texmf-dist/doc") if (share/"texmf-dist/doc").exist?
     end
-
-    # Clean unused files
-    rm_r(share/"texmf-dist/doc")
-    rm_r(share/"tlpkg/installer/wget")
-    rm_r(share/"tlpkg/installer/xz")
 
     # Set up config files to use the correct path for the TeXLive root
     inreplace buildpath/"texk/kpathsea/texmf.cnf",

@@ -4,9 +4,11 @@ class ZshAsync < Formula
   url "https://github.com/mafredri/zsh-async/archive/refs/tags/v1.8.6.tar.gz"
   sha256 "0f2778cb882b73471569b016bbfa6d9d75572bff40dc7f25ac50b3a8dc94ef47"
   license "MIT"
+  compatibility_version 1
 
   bottle do
     rebuild 1
+    manifest_sha256 "37ffb5a41918be0b53b14f71237ceeb7099c9bf0491ea4aeef0bb1ee9c6995a2"
     sha256 cellar: :any_skip_relocation, all: "d743c80fa4ea6850e397fc6a987f826dc7ed1503c038c5ef9e799fb0ce620b40"
   end
 

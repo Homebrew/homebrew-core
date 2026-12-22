@@ -1,19 +1,18 @@
 class Libsoup < Formula
   desc "HTTP client/server library for GNOME"
   homepage "https://wiki.gnome.org/Projects/libsoup"
-  url "https://download.gnome.org/sources/libsoup/3.6/libsoup-3.6.6.tar.xz"
-  sha256 "51ed0ae06f9d5a40f401ff459e2e5f652f9a510b7730e1359ee66d14d4872740"
+  url "https://download.gnome.org/sources/libsoup/3.8/libsoup-3.8.2.tar.xz"
+  sha256 "9e15633566bf262f052a7cd5b873538df83477b966ac5c7ca9705b2d0bad9570"
   license "LGPL-2.0-or-later"
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "5f72f9159dbbe2d66fe9fe9b2dedeacba280390f50d10ff337b35d2343fedf0c"
-    sha256 arm64_sequoia: "85f9669848a5936194b531c35fdbc011ad26b856b235ea0aab0386153694cadc"
-    sha256 arm64_sonoma:  "1b11895e9bc1ae1cb472689c9fdeec59e306adaa9d572bd5bc60529c0cb82d75"
-    sha256 sonoma:        "6829a788855e2989eaa02a3f3cd96f043a8902729d045c9f36f620653c7ef5fd"
-    sha256 arm64_linux:   "f90f3792a0ace929f8b719754fa5fac11cb8fa1677f1e64dd50083bc007ed7a6"
-    sha256 x86_64_linux:  "7ebfdb0452d9fb68b33bc374afe63441ce9ee387f5b666342a617f1074bbf128"
+    manifest_sha256 "654194ef785077871d3eace49dad3d201c5c7f4585fa6c71e9c5c2a3fe94d7bd"
+    sha256               arm64_golden_gate: "87b50879a63e0aa927da2ed6e7b3e27ae48101fc099e1038c0defdf0accc92b5"
+    sha256               arm64_tahoe:       "a86a905cb776ad1ab9dcd5d806cdeb16867221a6b4ba33f4c4692c4afe79d5fe"
+    sha256               arm64_sequoia:     "61ae75b78967914e4aaf73902088b0fdde886115d7361c06462fa7aa79852e6c"
+    sha256 cellar: :any, arm64_linux:       "2a481451770113a69e3918e2d0bfa450539f7a13dcd3897fa50473d1d3db7893"
+    sha256 cellar: :any, x86_64_linux:      "fd54adaa1110569bfa79076fce470b26e8ada4e1af9206d4f820071ce1e0100f"
   end
 
   depends_on "gobject-introspection" => :build
@@ -27,6 +26,7 @@ class Libsoup < Formula
   depends_on "libnghttp2"
   depends_on "libpsl"
   depends_on "sqlite"
+  depends_on "zstd"
 
   uses_from_macos "python" => :build
   uses_from_macos "krb5"
@@ -39,6 +39,8 @@ class Libsoup < Formula
     depends_on "brotli"
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     system "meson", "setup", "build", *std_meson_args

@@ -1,8 +1,8 @@
 class PythonGdbmAT314 < Formula
   desc "Python interface to gdbm"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.14.7/Python-3.14.7.tgz"
-  sha256 "62859805f6fdf25e2bcbf3fa3217801e1996887ca33e6a2af80674bdfa2dbe07"
+  url "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz"
+  sha256 "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
   license "Python-2.0"
 
   livecheck do
@@ -10,21 +10,23 @@ class PythonGdbmAT314 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "cfa4a35b8185f6d6aac665c31d7d4443c9b70d1bfa069d67b62bfbc832f7b5b2"
-    sha256 cellar: :any, arm64_sequoia: "a72d540d92a824a79c6880a3c42ec96c05698a156f359938b7b3824b5f9a3966"
-    sha256 cellar: :any, arm64_sonoma:  "3d0ea0c6a3b7ee0f07abbc6b87c202a4874eab2e2f29f3e31047b5538a52216f"
-    sha256 cellar: :any, sequoia:       "458877666f5a936477782ac095567d2309634acf0450fb2e4847931394ba6b7e"
-    sha256 cellar: :any, sonoma:        "078a8697cbfe479ccf08a71b2f4c32919f1e6ddb7a399e3507502d7865796298"
-    sha256               arm64_linux:   "104bd630593b62f3dcaf188ee4c3ef01c606f70ad6d5907a3ea3c3e81bd20d02"
-    sha256               x86_64_linux:  "607c4def398790d015119e46d035f6e7f5ca1190e95734df503844c35735700f"
+    manifest_sha256 "c365ac879b4afa5db0aa275b1922e05ead57431f0c1f4f356497ffb4546eb486"
+    sha256 cellar: :any, arm64_golden_gate: "7a7dbae62589762a14925d3c1996de2341bba9b4c39432ac3f7e4335d4815c39"
+    sha256 cellar: :any, arm64_tahoe:       "a1dc03ad8de5440475a620737e9b4728b61f7f34c140a1ea5c928e3a691eea4e"
+    sha256 cellar: :any, arm64_sequoia:     "2fa61106e2b7c6aef89c06fd2ed252a35519b6c6e8649dfe2dd233455cd6efcd"
+    sha256               arm64_linux:       "c40011b03d9e0d0c907ea8acb1fba7c5de5325fe662444068f8d462c355ef827"
+    sha256               x86_64_linux:      "635f72cce52b5d8a75a186da9a83f0aa648890be8f26c8beed464063f5d2eee5"
   end
 
   # https://devguide.python.org/versions/#versions
   deprecate! date: "2030-11-01", because: :deprecated_upstream
   disable! date: "2031-11-01", because: :deprecated_upstream
 
+  depends_on "python-setuptools" => :build
   depends_on "gdbm"
   depends_on "python@3.14"
+
+  deny_network_access!
 
   def install
     xy = Language::Python.major_minor_version python3
@@ -61,8 +63,7 @@ class PythonGdbmAT314 < Formula
       extra-compile-args = ["-DUSE_GDBM_COMPAT", "-DHAVE_GDBM_DASH_NDBM_H"]
     TOML
 
-    system python3, "-m", "pip", "install", *std_pip_args(prefix: false, build_isolation: true),
-                                            "--target=#{libexec}", "./Modules"
+    system python3, "-m", "pip", "install", *std_pip_args(prefix: false), "--target=#{libexec}", "./Modules"
     rm_r libexec.glob("*.dist-info")
   end
 

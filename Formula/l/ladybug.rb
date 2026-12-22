@@ -1,8 +1,8 @@
 class Ladybug < Formula
   desc "Embedded graph database built for query speed and scalability"
   homepage "https://ladybugdb.com/"
-  url "https://github.com/LadybugDB/ladybug/archive/refs/tags/v0.20.2.tar.gz"
-  sha256 "c4dc6844479a799247f0cdf749522bb7597b78a97b90dbde0706601b207c928f"
+  url "https://github.com/LadybugDB/ladybug/archive/refs/tags/v0.24.0.tar.gz"
+  sha256 "eb31483156f1e402df3e8ce4508ba29eadf1436c581acd041a3f026b550d8df7"
   license "MIT"
 
   # There can be a notable gap between when a version is tagged and a
@@ -14,11 +14,12 @@ class Ladybug < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "520a0de76435832a11633a1ef6b8fb88ae4d6e375e5f49e8bbb2759a445fba90"
-    sha256 cellar: :any, arm64_sequoia: "a67663c6e22dc85853a5e7c5a726cd8b89255c0676ee483bf7adb2051202ecf1"
-    sha256 cellar: :any, arm64_sonoma:  "6f92b650cfcc8241ce4ea4c2949ce5885674559c1fbe4890269e4b1d3ce9bd7d"
-    sha256 cellar: :any, arm64_linux:   "f4e1de849f0a3ba8fb708e25dcf1428f5db7fc8532c867b1f1aa8cac36ec41ee"
-    sha256 cellar: :any, x86_64_linux:  "942549c5ed70cc58614e47bcc2f428a05b0a627f61ff8d52dcb4dd37d5dcd2ca"
+    manifest_sha256 "ed5dee174d8b4c0137dc46547e95c9922d4db99fe4765ae57b4f6778ba592856"
+    sha256 cellar: :any, arm64_golden_gate: "88f9e2c77fd5303cbb705ccada6a08eb08a5116ec0943256249250ad3b929f79"
+    sha256 cellar: :any, arm64_tahoe:       "47721a266e8107c0cfd84185e1d852efe235279ce8cef1784899de5346be529d"
+    sha256 cellar: :any, arm64_sequoia:     "c609680e9701998c3ab895f9e9523a9ae783bd04c9a8b3144082c9d388f8b088"
+    sha256 cellar: :any, arm64_linux:       "861950b60c45a7534b4d8bd7d5b2324dfa17f9ee2e3d00a87fb8e087ecbbb553"
+    sha256 cellar: :any, x86_64_linux:      "aeea664bdf18eb7950bcba01682f9a2b11fd2409442b50b828fa23984c5ddd8e"
   end
 
   depends_on "cmake" => :build
@@ -40,7 +41,12 @@ class Ladybug < Formula
     cause "Requires C++20 std::format, https://gcc.gnu.org/gcc-13/changes.html#libstdcxx"
   end
 
+  deny_network_access!
+
   def install
+    # Upstream pins OpenSSL 3 only for their CI `-Werror` and wheel packaging, while the code supports OpenSSL 4
+    inreplace "CMakeLists.txt", 'if (NOT CMAKE_MATCH_1 STREQUAL "3")', "if (CMAKE_MATCH_1 LESS 3)"
+
     args = %W[-DCMAKE_INSTALL_RPATH=#{rpath}]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args

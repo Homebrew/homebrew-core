@@ -1,9 +1,10 @@
 class RubyAT34 < Formula
   desc "Powerful, clean, object-oriented scripting language"
   homepage "https://www.ruby-lang.org/"
-  url "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.10.tar.gz"
-  sha256 "ecee2d072a14f2d14347dd56dfd8fe5c3130abf5117bfaacbda0f4ef9cc429ec"
+  url "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz"
+  sha256 "d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a"
   license "Ruby"
+  compatibility_version 1
 
   livecheck do
     url "https://www.ruby-lang.org/en/downloads/releases/"
@@ -11,13 +12,12 @@ class RubyAT34 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "65bef4e095e90fe491394673e5ba08107e3719621f09a271cd791699ae62d70c"
-    sha256 arm64_sequoia: "b7e8376697932898b02f941e817807578b1a7390da11d4d0384adf2d1bed2fee"
-    sha256 arm64_sonoma:  "ffd35b48a286ec986c9a9f0a05205c438b6d4447556174089d47e641f6f9ce22"
-    sha256 sonoma:        "a2357c44241be30cd28a4c33833fcd1b6ae209c7a3b74a4adbe6bd97e664ff1e"
-    sha256 arm64_linux:   "4e820ed2b0c652229a52333be8557f422ce4898f38e66cff1e842a339ef64178"
-    sha256 x86_64_linux:  "aaceb4ae9d15d102bc8197e50008c260680ae97ccc394e59e90d3911bdada33d"
+    manifest_sha256 "3ce4c1c578af224f0253f9eb585ee07f952c9142dfa2533decec9da8fbb02377"
+    sha256 arm64_golden_gate: "9dde7c232336b11b6958d10ed98e6488e969be718ce49135770fb3116166c9a7"
+    sha256 arm64_tahoe:       "f04341646b014b6ec65633b754eadd415a436c860ffe7fe69fac9723db03ec05"
+    sha256 arm64_sequoia:     "6147cec61a99720b93147f4b4efa522ee72ac59ad832271da50e4a92c0652dcb"
+    sha256 arm64_linux:       "a3d13bb863acc499663ecb14b1e039011f99b81202d8c3a16ac2089e553c4093"
+    sha256 x86_64_linux:      "4c65903c58b0d3a15d90440e93ad5542235cc586c29e81b26c5bd2651d15d71b"
   end
 
   keg_only :versioned_formula
@@ -26,7 +26,7 @@ class RubyAT34 < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libyaml"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "gperf"
   uses_from_macos "libffi"
@@ -40,8 +40,8 @@ class RubyAT34 < Formula
   # The exception is Rubygem security fixes, which mandate updating this
   # formula & the versioned equivalents and bumping the revisions.
   resource "rubygems" do
-    url "https://rubygems.org/rubygems/rubygems-4.0.15.tgz"
-    sha256 "ec63459a0746d6e33804c0d6cbbcd1bcc6359f44fcada267b0f489cc84083687"
+    url "https://rubygems.org/rubygems/rubygems-4.1.0.tgz"
+    sha256 "d0483e63c81c1f9c9c236ed4ec1bb0efd196e9aae858cdf4d309a0da51a82a2b"
 
     livecheck do
       url "https://rubygems.org/pages/download"
@@ -49,9 +49,7 @@ class RubyAT34 < Formula
     end
   end
 
-  def determine_api_version
-    Utils.safe_popen_read(bin/"ruby", "-e", "print Gem.ruby_api_version")
-  end
+  allow_network_access! :test
 
   def api_version
     "#{version.major.to_i}.#{version.minor.to_i}.0"
@@ -60,6 +58,8 @@ class RubyAT34 < Formula
   def rubygems_bindir
     HOMEBREW_PREFIX/"lib/ruby/gems/#{api_version}/bin"
   end
+
+  def openssl = dep("openssl").name
 
   def install
     # otherwise `gem` command breaks
@@ -70,7 +70,7 @@ class RubyAT34 < Formula
     #       https://github.com/Homebrew/brew/pull/12508
     inreplace "tool/mkconfig.rb", /^(\s+val = )'"\$\(SDKROOT\)"'\+/, "\\1"
 
-    paths = %w[libyaml openssl@3].map { |f| formula_opt_prefix(f) }
+    paths = ["libyaml", openssl].map { |f| formula_opt_prefix(f) }
     args = %W[
       --prefix=#{prefix}
       --enable-shared
@@ -138,11 +138,7 @@ class RubyAT34 < Formula
     # Customize rubygems to look/install in the global gem directory
     # instead of in the Cellar, making gems last across reinstalls
     config_file = lib/"ruby/#{api_version}/rubygems/defaults/operating_system.rb"
-    config_file.write rubygems_config
-  end
-
-  def rubygems_config
-    <<~RUBY
+    config_file.write <<~RUBY
       module Gem
         class << self
           alias :old_default_dir :default_dir
@@ -227,7 +223,7 @@ class RubyAT34 < Formula
     hello_text = shell_output("#{bin}/ruby -e 'puts :hello'")
     assert_equal "hello\n", hello_text
 
-    assert_equal api_version, determine_api_version
+    assert_equal api_version, Utils.safe_popen_read(bin/"ruby", "-e", "print Gem.ruby_api_version")
 
     ENV["GEM_HOME"] = testpath
     system bin/"gem", "install", "json"

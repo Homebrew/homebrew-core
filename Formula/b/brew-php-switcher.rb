@@ -7,10 +7,13 @@ class BrewPhpSwitcher < Formula
   head "https://github.com/philcook/brew-php-switcher.git", branch: "master"
 
   bottle do
+    manifest_sha256 "61b2165069779331ddfa6e45867dbda6fab4f7b6ac53bf17689d1971a94277b7"
     sha256 cellar: :any_skip_relocation, all: "e41fbf1a76ac7c925c36ece1c26a597245e89a4c9444b3a145a1e6c054042dc0"
   end
 
   depends_on "php" => :test
+
+  deny_network_access!
 
   def install
     bin.install "phpswitch.sh"

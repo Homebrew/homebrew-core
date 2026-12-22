@@ -1,8 +1,8 @@
 class Varnish < Formula
   desc "High-performance HTTP accelerator"
   homepage "https://www.varnish-cache.org/"
-  url "https://github.com/varnish/varnish/releases/download/varnish-9.0.3/varnish-9.0.3.tar.gz"
-  sha256 "2aac11dd95329b0cea148d478168b3ccc6fe45fab38160c440159386403b69fd"
+  url "https://github.com/varnish/varnish/releases/download/varnish-9.1.1/varnish-9.1.1.tar.gz"
+  sha256 "4e8fa30ba1533798a6e1eff5a9dc0ea2217e3c28b11e83f4db6b65cfbb6c463c"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,25 +11,27 @@ class Varnish < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_tahoe:   "4b155b95d54d1219d675c68e74678e74a41832c38f5599520ed1b8e8a5c174d3"
-    sha256 arm64_sequoia: "e2777c2eebc9ebfa75ac21b38e97f9849cf56d1ba0dc094539c92a6342e8f386"
-    sha256 arm64_sonoma:  "39920fb27511634853cf75b455acd11fd758c0eb9f9d2581a38b18fbb3010459"
-    sha256 sonoma:        "60428bf227dcffc1ec13a1e5c98abf1147b1f0eca4a5a62ae6ee6dfd501a5066"
-    sha256 arm64_linux:   "cd6a933aefd04c2160203f85113a6d6698b967aa2a1d1ebdeed069d20c0ebd55"
-    sha256 x86_64_linux:  "8a4241f6aea15847b0bbbb4bc0b76ad9240d2e3259c52105727406da9cc92c15"
+    manifest_sha256 "b035cb6e6bf51c7ec4f341a5a013c126d9c147d4b1e09d9fd972cbd67a5226f6"
+    sha256 arm64_golden_gate: "89ad3cba79468d2e39ddc418fcd1e888046d8ffe9fe3ae5ffa76a942daeb8de9"
+    sha256 arm64_tahoe:       "dd70752032846231db58048cafbcfca0a203fd1eec78ab011fdcbf61477ceb66"
+    sha256 arm64_sequoia:     "e6c65789c41ed7fbf0f6e68c3ea324e19961e463eb2cc2aac33e69aa8ffc7c58"
+    sha256 arm64_linux:       "711e20f42bd9e96435fb8a5e3653e0bc689eae65983c255bb7d8043614d07295"
+    sha256 x86_64_linux:      "aaf33664e68721b866836e2b2f26b3c30df5b4e873043ce52f8c2207ee41a0ed"
   end
 
   depends_on "docutils" => :build
   depends_on "graphviz" => :build
   depends_on "pkgconf" => :build
   depends_on "sphinx-doc" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "python" => :build
   uses_from_macos "libedit"
   uses_from_macos "ncurses"
+
+  # Both `:build` and `:test` phases need network access
+  deny_network_access! :postinstall
 
   def install
     system "./configure", "--localstatedir=#{var}", *std_configure_args
@@ -92,6 +94,7 @@ class Varnish < Formula
       testpath/"m00027.vtc",
       testpath/"m00048.vtc",
       testpath/"m00049.vtc",
+      testpath/"m00050.vtc",
       testpath/"m00054.vtc",
       testpath/"m00053.vtc",
       testpath/"m00051.vtc",
@@ -99,11 +102,11 @@ class Varnish < Formula
       testpath/"m00059.vtc",
       testpath/"m00060.vtc",
       testpath/"m00061.vtc",
+      testpath/"m00062.vtc",
     ]
-    tests = testpath.glob("[bmu]*.vtc") - timeout_tests - debug_tests
-    # -j: run the tests (using up to half the cores available)
-    # -q: only report test failures
+    tests = testpath.glob("[bm]*.vtc") - timeout_tests - debug_tests
+    # -j: run the tests on all cores as most of their time is spent waiting
     # varnishtest will exit early if a test fails (use -k to continue and find all failures)
-    system bin/"varnishtest", "-j", [Hardware::CPU.cores / 2, 1].max, "-q", *tests
+    system bin/"varnishtest", "-j", Hardware::CPU.cores, *tests
   end
 end

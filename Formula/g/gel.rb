@@ -9,6 +9,7 @@ class Gel < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "cb6b7ca2664374ff651bb76f56ddc1ff1c2517680e79c1d3e63d8389ccff92c7"
     sha256 cellar: :any_skip_relocation, all: "898572d813d48ead8bc112c19eab9964c5ba560062fe57e40f138840a35ee5da"
   end
 
@@ -19,6 +20,8 @@ class Gel < Formula
   depends_on "ronn" => :build
 
   uses_from_macos "ruby"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "rake", "man"

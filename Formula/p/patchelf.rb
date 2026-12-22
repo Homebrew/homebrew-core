@@ -1,9 +1,10 @@
 class Patchelf < Formula
   desc "Modify dynamic ELF executables"
   homepage "https://github.com/NixOS/patchelf"
-  url "https://github.com/NixOS/patchelf/releases/download/0.19.1/patchelf-0.19.1.tar.bz2"
-  sha256 "2cce01de93653829f6ab68a20c2ec275e1c00a946110704a27e928d2e6e88716"
+  url "https://github.com/NixOS/patchelf/releases/download/0.19.3/patchelf-0.19.3.tar.bz2"
+  sha256 "20dbe23e9dbc4ad769078a867ad002c04297a069ff93c95fb72242dd55d4dd6f"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,12 +12,12 @@ class Patchelf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2a41565145aaa4788879d5365668103f20b0a4d59d4dbd418cbca854d43e50cd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f53818518b304c220b5df5cbc15f40ee7ced3e9e5e4d926b0e48cc08d693467d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "88cc917662318f3890f42ec3836920f0ab725d9fbd1655974299e6efbcec5473"
-    sha256 cellar: :any_skip_relocation, sonoma:        "e549b8d24de2dc84f1c4dfd72bd747a3a2db611adcbfe5466dcd0f10908b9dbc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d687a86b519f90ba73aeef58582937596d8dd7f2eec1698df06d050fe0485998"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8e881ea72d3338780974e10cac8b614c8f099c3ffd99713bd68fb1e7aeae50ce"
+    manifest_sha256 "d3627bab46dcd76320f50fd3fd9322e3c7160b3a1ae3c1baaded99562e687150"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f785866740a9c4010ce961214e5fd8734be9369d06d1282adb75da699322799"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f5adbf0b87fc96a767414bbed42dd2dac926d6a6340a9148f50835ba727b6660"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ce4c7e8ae70eb6dca9823a6682be92d3a9caa5d9f0a105991e021b00092f553a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "94c77e6b38123091609f83bdc2d47533335c915d31d935f44c18a85ef7208bab"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6cc97c2a1de234017bcd54cb3d12ae95b36e3b5be9a0dfb6b5b276879ca7d9cc"
   end
 
   head do
@@ -25,6 +26,8 @@ class Patchelf < Formula
     depends_on "autoconf" => :build
     depends_on "automake" => :build
   end
+
+  deny_network_access!
 
   def install
     if OS.linux?

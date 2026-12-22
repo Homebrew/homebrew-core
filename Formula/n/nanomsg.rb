@@ -1,9 +1,10 @@
 class Nanomsg < Formula
   desc "Socket library in C"
   homepage "https://nanomsg.org/"
-  url "https://github.com/nanomsg/nanomsg/archive/refs/tags/1.2.4.tar.gz"
-  sha256 "be255a26452400a6ff79039e1c76592694bc602e7b1e0c40a64b841ba0e434ed"
+  url "https://github.com/nanomsg/nanomsg/archive/refs/tags/1.3.0.tar.gz"
+  sha256 "acf65c0ef312f431aa3c4cb114326781c999ec0c977067f3a1f0c81b5ec8710f"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/nanomsg/nanomsg.git", branch: "master"
 
   livecheck do
@@ -12,15 +13,17 @@ class Nanomsg < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "50c6516a86030cbd91d73602d7d0d6f6128fda0402350e726dd7325e72ea1360"
-    sha256 cellar: :any, arm64_sequoia: "de0df18a43425a6207735394523dd5db76786c8be145b4b94a2c13eea7292e91"
-    sha256 cellar: :any, arm64_sonoma:  "ea96ba83b9e1f442fe84c397b20e1135c80fd2d79b50073af2c6f2ca161cbe50"
-    sha256 cellar: :any, sonoma:        "f979caeeda756a5555f7d490214026c675ef9f630d99a7fc48484252f9c64db4"
-    sha256 cellar: :any, arm64_linux:   "7b3139cada267ee03c2b867d9f9f11213275fec0f399ade09a88ca0dd271e178"
-    sha256 cellar: :any, x86_64_linux:  "7470de366576351a9d17e99df46cbba2bdd4d1a042203486debf44b4c9431505"
+    manifest_sha256 "a2f81d29bc52ac7870ea6d3decea8e680cd2a450e1f9fa061254ddb254bd5be8"
+    sha256 cellar: :any, arm64_golden_gate: "118a329cf8fa7ba1413d3b4e56da306b43403110eb0a1ab0ce5234272b69756a"
+    sha256 cellar: :any, arm64_tahoe:       "28d2002dd4f7bab3b2046c2f01c9005329de6a175f2d78aaad73aa777b78e9dc"
+    sha256 cellar: :any, arm64_sequoia:     "4b1f8eb7f0c574600f37d1e9b712bb68e00922a9d957e726cae2369e0bb65289"
+    sha256 cellar: :any, arm64_linux:       "4b86a05b539399bd42b1c5a9278a048f52effe05f8d6712b430d47f4673564b5"
+    sha256 cellar: :any, x86_64_linux:      "bca470fa3dc0ff0013b3ea2630750601ca30381bddce692a17d8dc31476462df"
   end
 
   depends_on "cmake" => :build
+
+  allow_network_access! :test
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
@@ -30,9 +33,10 @@ class Nanomsg < Formula
 
   test do
     bind = "tcp://127.0.0.1:#{free_port}"
-    spawn bin/"nanocat", "--rep", "--bind", bind, "--format", "ascii", "--data", "home"
-    sleep 2
-    output = shell_output("#{bin}/nanocat --req --connect #{bind} --format ascii --data brew")
-    assert_match "home", output
+    with_test_process(bin/"nanocat", "--rep", "--bind", bind, "--format", "ascii", "--data", "home") do
+      sleep 2
+      output = shell_output("#{bin}/nanocat --req --connect #{bind} --format ascii --data brew")
+      assert_match "home", output
+    end
   end
 end

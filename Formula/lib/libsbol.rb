@@ -7,14 +7,16 @@ class Libsbol < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "e1691af94f34be58995e9226038f9c446fc50a2f8222825df323085c1a7200a9"
-    sha256 cellar: :any,                 arm64_sequoia: "b09a89a225eb9340d711c26788bc531b1ca5e3f37fc7be1dcc1419124210fd7f"
-    sha256 cellar: :any,                 arm64_sonoma:  "751b7e6d933a55e321f83d57b1bd7a9035530bba45ff8e30e497ff52a539d359"
-    sha256 cellar: :any,                 arm64_ventura: "82dca670a8ca74e4f974727a4b895a2664dbf74601a79e59c657fa1fbfd8f546"
-    sha256 cellar: :any,                 sonoma:        "ee16f7b504002ebc4845c479d3b6abf3858deabc1ff9f0671b100f7a58c85af4"
-    sha256 cellar: :any,                 ventura:       "34f6fef82f97d5be5834994ce870e42a643b3334e9b4c0539b7a922edcdc7e6a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e6c5e5965c77dd8dc497af89ddbc8fea4542ccd551c57422967d19a42a8b87e0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2ef4f70407b40a1c4791f08309df2075a15cac5a038f0085ecfa23ff0d460258"
+    manifest_sha256 "39ca00df8f8d452e05d7d5dfae0d8f8fcd329524a5ee23921364afa4a313d7b7"
+    sha256 cellar: :any,                 arm64_golden_gate: "cdff0ce143567a42269cf8d42f5e51b7d1f056266719fa17521f65e97137ad8c"
+    sha256 cellar: :any,                 arm64_tahoe:       "e1691af94f34be58995e9226038f9c446fc50a2f8222825df323085c1a7200a9"
+    sha256 cellar: :any,                 arm64_sequoia:     "b09a89a225eb9340d711c26788bc531b1ca5e3f37fc7be1dcc1419124210fd7f"
+    sha256 cellar: :any,                 arm64_sonoma:      "751b7e6d933a55e321f83d57b1bd7a9035530bba45ff8e30e497ff52a539d359"
+    sha256 cellar: :any,                 arm64_ventura:     "82dca670a8ca74e4f974727a4b895a2664dbf74601a79e59c657fa1fbfd8f546"
+    sha256 cellar: :any,                 sonoma:            "ee16f7b504002ebc4845c479d3b6abf3858deabc1ff9f0671b100f7a58c85af4"
+    sha256 cellar: :any,                 ventura:           "34f6fef82f97d5be5834994ce870e42a643b3334e9b4c0539b7a922edcdc7e6a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e6c5e5965c77dd8dc497af89ddbc8fea4542ccd551c57422967d19a42a8b87e0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2ef4f70407b40a1c4791f08309df2075a15cac5a038f0085ecfa23ff0d460258"
   end
 
   # Last release on 2019-07-06
@@ -40,6 +42,8 @@ class Libsbol < Formula
   fails_with :llvm_clang do
     cause "include/sbol/property.h:135:71: error: member access into incomplete type 'SBOLObject'"
   end
+
+  allow_network_access! :test
 
   def install
     if ENV.compiler == :clang && DevelopmentTools.clang_build_version >= 1700

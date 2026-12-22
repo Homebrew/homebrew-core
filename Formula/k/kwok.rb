@@ -7,16 +7,25 @@ class Kwok < Formula
   head "https://github.com/kubernetes-sigs/kwok.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "420e35fbbd71f2f9e1da1f0de80749516abf71b8672a0fadd850f097ec65f851"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d78bef0f7271b0483309997c9a475f2ed0f26024b50e7f975b930bfdac983e92"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "8d355b9230776cd0912e0d0089115b1491c532613fc1f3c69bec91ccc19410b8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "94a5c0a65312699048aeb5cb1699791237da18950da5a7c5ba5e8556e1831c38"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fffaebcb815d11677ad32fbf8e8535696a020a86ed3e7c27fbe521c44405202e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d2972416b9cc071a38241938990d93cb77a99e612627494699b495cf7ab8db34"
+    manifest_sha256 "38b58709409058830c7f1151210d41f12a7d0ec284b58b24976bad67fbc82ac2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6bcf9baceeb0b952fbc9821078e6bd9dc7272f5b2aa8b98c4f9ebd11a6a36a71"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "420e35fbbd71f2f9e1da1f0de80749516abf71b8672a0fadd850f097ec65f851"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d78bef0f7271b0483309997c9a475f2ed0f26024b50e7f975b930bfdac983e92"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "8d355b9230776cd0912e0d0089115b1491c532613fc1f3c69bec91ccc19410b8"
+    sha256 cellar: :any_skip_relocation, sonoma:            "94a5c0a65312699048aeb5cb1699791237da18950da5a7c5ba5e8556e1831c38"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fffaebcb815d11677ad32fbf8e8535696a020a86ed3e7c27fbe521c44405202e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d2972416b9cc071a38241938990d93cb77a99e612627494699b495cf7ab8db34"
   end
 
   depends_on "go" => :build
   depends_on "docker" => :test
+
+  # Test creates a cluster, which downloads its components
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "build", "VERSION=v#{version}"

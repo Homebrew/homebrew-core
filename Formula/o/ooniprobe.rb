@@ -1,8 +1,8 @@
 class Ooniprobe < Formula
   desc "Network interference detection tool"
   homepage "https://ooni.org/"
-  url "https://github.com/ooni/probe-cli/archive/refs/tags/v3.30.0.tar.gz"
-  sha256 "8ddd7bf5f831e635dada1f8eca2db688f8da9c37e06deed03fa94826d943315b"
+  url "https://github.com/ooni/probe-cli/archive/refs/tags/v3.32.0.tar.gz"
+  sha256 "cd32c17fdf543f627c7eae8b9475d1606bb18b83850206e7ee9261e11a1ad23c"
   license "GPL-3.0-or-later"
   head "https://github.com/ooni/probe-cli.git", branch: "master"
 
@@ -12,21 +12,52 @@ class Ooniprobe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a1d6c03e7ba0affc399243f340b20c0555dbbfe8d35e542460a7c41107012d0e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "55d44d5ac9bd171ad7bce1d4c6f4bd95ddf99983785021d9f9f5935457b6ca40"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "85b4f3c189b5fd9260caf7453dda0a665f0f2f02baf96655aefcaa9ad2102965"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d47276550ae910ef4e4f793b7bbd54299735022ee9d45035c4a2975454daa044"
-    sha256 cellar: :any,                 arm64_linux:   "bbd61c6d9c457821126a7f66af165b8d8ea6301fb5e82a9ab27f3761382425dd"
-    sha256 cellar: :any,                 x86_64_linux:  "a41dbe1e8452e136482caf9f1597369120ae09c01e08fa35e5644257ac022663"
+    manifest_sha256 "7b6d310478bb0fd17357ebb446e53175a1dd453a62e7c4cef0349b9fbfcca355"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9847fb3e0e0850cc5b3194a9d7859fe08bbbae7a8f7e2df9058136a347def30"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4c5345018a8a128d02dc8c8f9cc3ecd8837693fd60457df4e639e64dac0eb875"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bcfeeba4c7dc0079b048bdfcc4443d99efc7fe09e7973292accfbb4bd132f372"
+    sha256 cellar: :any,                 arm64_linux:       "93f331856f3cc124950a47e04e2fbd4b327f3d4d62113eb13c38aba9d04f7546"
+    sha256 cellar: :any,                 x86_64_linux:      "564c8b0b1fabbb0199a8093be18a9bc1a26253f28b028a101a22315820e40bc5"
   end
 
+  depends_on "cmake" => :build # for boring-sys2
   depends_on "go" => :build
+  depends_on "rust" => :build
   depends_on "tor"
+
+  uses_from_macos "llvm" => :build
+
+  resource "ooniprobe-rs" do
+    url "https://github.com/ooni/ooniprobe-rs/archive/refs/tags/v0.1.9.tar.gz"
+    sha256 "fa71b05eaa729fd7b995362c23691986d700145e09b96ff72975b9e0847f1575"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/ooni/probe-cli/refs/tags/v#{LATEST_VERSION}/internal/cmd/buildtool/userauth.go"
+      regex(/userauthVersion = "(\d+(?:\.\d+)+)"/i)
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    resource("ooniprobe-rs").stage("ooniprobe-rs")
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "ooniprobe-rs/Cargo.toml"
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1"
+    ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version.to_s if OS.mac?
 
-    system "make", "userauth"
+    # See https://github.com/ooni/probe-cli/blob/master/internal/cmd/buildtool/userauth.go
+    cd "ooniprobe-rs" do
+      os = OS.mac? ? "macos" : OS.kernel_name.downcase
+      arch = Hardware::CPU.arm64? ? "aarch64" : Hardware::CPU.arch.to_s
+      cargo_args = std_cargo_args.reject { |arg| arg["--root"] || arg["--path"] }
+      system "cargo", "build", "--lib", "--package", "ooniprobe-passport", "--release", *cargo_args
+      (buildpath/"internal/userauth/lib"/os/arch).install "target/release/libpassport.a"
+      system "make", "ffi-header", "STATICLIB_DIR=#{buildpath}/internal/userauth/lib"
+    end
 
     system "go", "build", *std_go_args, "./cmd/ooniprobe"
     (var/"ooniprobe").mkpath

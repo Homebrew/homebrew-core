@@ -1,20 +1,26 @@
 class Stylua < Formula
   desc "Opinionated Lua code formatter"
   homepage "https://github.com/JohnnyMorganz/StyLua"
-  url "https://github.com/JohnnyMorganz/StyLua/archive/refs/tags/v2.5.2.tar.gz"
-  sha256 "26a220c7bf3a8f50d12b76c952fc4569a1162e2d002440faac3344a3634db4f2"
+  url "https://github.com/JohnnyMorganz/StyLua/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "27018cb66367994629a1c223af3ecaec43ca284e0c82bf27f8b8b4c92075e2f0"
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "abfa6ba1c8d10940ecbe87fc4aa1844cdc66fbb5dd082e11ada8a5094f064761"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7c234e07172b905f7ee03e5f980cd1fb13f8e019812a91789a53ad122029f52c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c964397a87f55ad52c735b2af8625d8ad3f1bf1d7c0f94cb51ea5826bd5ae5cc"
-    sha256 cellar: :any_skip_relocation, sonoma:        "4249bd2b79a3babc81fab28d1f5625a40e6aeb85cc7515ebdf4b552047da43a2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4b0af7f4beda203887b50ee0ed24ee9b7f99a582846f47841b67887d42f6c80e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8feb3786e46fa56e32eb627e3989e31c6e15bfa2dd25916d88196704ee38768d"
+    manifest_sha256 "d307f22620e8a234ac1cfc13a2ab3f46d4f471089a7de5b59bf4ec2d081e5267"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "baeab389629e91e3a98e90fe32385d93252958348a623067d5ac7e56d19244c8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "baeed4fa75f7c84b1312a6a207b5c64fbee6daa4b18467147a996766e3e2900c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3655cf7c7bfd9635a67d35f8c5bcfbe888604bd2c99c048a305b3878f3cc563"
+    sha256 cellar: :any,                 arm64_linux:       "af0e891ce49b609add7e04f1ad97c5ea93a93006023c0a4583e50ccec6bd9125"
+    sha256 cellar: :any,                 x86_64_linux:      "34aad837966395fd57d7a90f5bcf11cdd4871b979eeaaa0177b4712535f90a58"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", "--all-features", *std_cargo_args

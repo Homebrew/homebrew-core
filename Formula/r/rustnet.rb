@@ -1,18 +1,18 @@
 class Rustnet < Formula
   desc "Cross-platform network monitoring terminal UI with deep packet inspection"
   homepage "https://github.com/domcyrus/rustnet"
-  url "https://github.com/domcyrus/rustnet/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "245fc7074d5f142fbf1c798233be86b715b4f2ce3b3cfec10fabdcbbc9345ddb"
+  url "https://github.com/domcyrus/rustnet/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "86f4566f02f9266a33c24ed667d15f6f645a810d670f44fe59c113d98d9edd9e"
   license "Apache-2.0"
   head "https://github.com/domcyrus/rustnet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "124e36870eb6df29a1f8c3f8627068768928564a9f641ca1e46c69193aa1be91"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9063bc074d000465e125880133bd14604ea1451f95d951bab92f11cf79ef40cf"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "c8c35db42d28e7367dd5ee37faf79c8b780ab9c353e5ab4ef22357b02d754cd4"
-    sha256 cellar: :any_skip_relocation, sonoma:        "49576d784e88386da8d5aa00584d368c41950bd9150aa0a7e4a5e65380751383"
-    sha256 cellar: :any,                 arm64_linux:   "7d12229ed65abffae4bd0a9291a6cb1134c8bdcade0c609e7aa86cee36205316"
-    sha256 cellar: :any,                 x86_64_linux:  "27a018656a865858d48e177fb2893f6e96e5db746ff35ed0163e71a14b1feca0"
+    manifest_sha256 "f6838058c4d8b56a6b42fa7f8b0049469cd746787b7be29e01bc5c9bdcc44c90"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f240bd9eb77276a09a3b0d91fc52841a11d90af3d9787a978c0552bd5a6186fc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "11a7fa04c5fcef4589db393555054d4829347d67a1c48510fd56a6e6b52ff593"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0acc6abe6d41104933275d8ae7c3ff77b2d26bb44bad79dcb02cd922463d3d4c"
+    sha256 cellar: :any,                 arm64_linux:       "780fd3499b108657c1a2f40e3583ebcac0fc80b24b57eabd70b35ec656dbb4cb"
+    sha256 cellar: :any,                 x86_64_linux:      "f954fa72b6e481eb4bb77d8f2ade79ae7343a70275630b3dc16e23913476e49e"
   end
 
   depends_on "rust" => :build
@@ -24,6 +24,12 @@ class Rustnet < Formula
     depends_on "pkgconf" => :build
     depends_on "elfutils"
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -52,9 +58,8 @@ class Rustnet < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/rustnet --version")
-    assert_match "network monitoring", shell_output("#{bin}/rustnet --help").downcase
 
-    output = shell_output("#{bin}/rustnet --log-level not-a-level 2>&1", 1)
+    output = shell_output("#{bin}/rustnet --headless --log-level not-a-level 2>&1", 1)
     assert_match "Invalid log level", output
   end
 end

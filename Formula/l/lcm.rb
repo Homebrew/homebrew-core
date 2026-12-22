@@ -1,10 +1,9 @@
 class Lcm < Formula
   desc "Libraries and tools for message passing and data marshalling"
   homepage "https://lcm-proj.github.io/"
-  url "https://github.com/lcm-proj/lcm/archive/refs/tags/v1.5.2.tar.gz"
-  sha256 "d443261619080f1c0693237b2019436988e1b2b2ba5fc09a49bf23769e1796de"
+  url "https://github.com/lcm-proj/lcm/archive/refs/tags/v1.5.3.tar.gz"
+  sha256 "f7e693d50e229e37de00387ac8ab9228e16559dd57bddd155c4b5ca1c233834e"
   license "LGPL-2.1-or-later"
-  revision 1
   head "https://github.com/lcm-proj/lcm.git", branch: "master"
 
   livecheck do
@@ -13,21 +12,24 @@ class Lcm < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_tahoe:   "67786ac0f37fa1fd51a11d36eac2c7a15e8d9374f3bf402539455cab4a04e3d4"
-    sha256 cellar: :any,                 arm64_sequoia: "44b5288a4c51bf6c703cdeb518934b993ef424593590b12247cb51da83df8daf"
-    sha256 cellar: :any,                 arm64_sonoma:  "3c098c947859fa7af78056c13507cdb50f6da1fe5a66c3d1ef5e2bac26e5dfbb"
-    sha256 cellar: :any,                 sonoma:        "0538d2bfe93470a2d9faf159a225adf8ec196f79f54af777236996341ad1aec8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f2f6a5cc8b26cc546f7c02c6004f7309dcfeb4d8fbbfacd40fa29b4e766b19bb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c7867fc41099802b39b1ffcb7c70733c7d0dd99f22bbd0a719bb26ecde5ebb93"
+    rebuild 1
+    manifest_sha256 "5ab31ac05b4cafeb4850feec591670c7574154fea781497e021ba319e36a4a9d"
+    sha256 cellar: :any, arm64_golden_gate: "a4b82373bd377999a9537419740b1b02dae0d88c347d0720a58c569921048b19"
+    sha256 cellar: :any, arm64_tahoe:       "65b1c63c675361c7e252186707f76d727bb36d217d8706be82548f3b84fe7282"
+    sha256 cellar: :any, arm64_sequoia:     "0e574aa5562e4abbc55678ff1115be182bdca2cb8404d470d6912e154e6efbcf"
+    sha256 cellar: :any, arm64_linux:       "88ca6f6d4a040cd20e1f272d44fd59ee2cc626677be21905cfece13bd4bf99fb"
+    sha256 cellar: :any, x86_64_linux:      "b76547e3157396c1cef0c177e6ee112f7d3b0ae0d17e4981bd3febd168f272aa"
   end
 
   depends_on "cmake" => :build
+
   depends_on "pkgconf" => :build
   depends_on "glib"
   depends_on "lua"
   depends_on "openjdk"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
+  deny_network_access!
   def install
     # Adding RPATH in #{lib}/lua/X.Y/lcm.so and some #{bin}/*.
     lua_lib = lib/"lua"/Formula["lua"].version.major_minor

@@ -1,18 +1,15 @@
 class Cpm < Formula
   desc "Fast CPAN module installer"
   homepage "https://metacpan.org/pod/CPM"
-  url "https://cpan.metacpan.org/authors/id/S/SK/SKAJI/App-cpm-v1.1.5.tar.gz"
-  sha256 "bdb75f82f7d4a8a90971c674a980eefc95577196ebde2a2799b9ad37445f9912"
+  url "https://cpan.metacpan.org/authors/id/S/SK/SKAJI/App-cpm-v1.1.7.tar.gz"
+  sha256 "34e4809ad6726a1aa32ce66ec5209d6d7319c4ea46ac24e4b3a5d221478c30cd"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
   head "https://github.com/skaji/cpm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5fe9bc6d152897dcbfe7d4b56845003868a28e305c71ba022daedc1daadf3baf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5fe9bc6d152897dcbfe7d4b56845003868a28e305c71ba022daedc1daadf3baf"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5fe9bc6d152897dcbfe7d4b56845003868a28e305c71ba022daedc1daadf3baf"
-    sha256 cellar: :any_skip_relocation, sonoma:        "541c62a0a68c236e2be46d480981deb78eb1f70905913df74e7111a55917c913"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "eea28ebeb389a98ece0ed5eea960cc4aa0984a8f513fdb12562459d0e75957a1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8c0cfa75ce6ca34652866594b3b944e0b1bbabb4b70f26b1860a8580551dc688"
+    rebuild 1
+    manifest_sha256 "23c17a1d805489bb1f7c1c5e7bfa969b9bf4bf355984dbd5d6ae84857e5ea99d"
+    sha256 cellar: :any_skip_relocation, all: "63abd5e0e20e2f9bddf53ac0d0031b166d118c1f14ecdf402cf75fec9026b0c7"
   end
 
   depends_on "perl"
@@ -150,8 +147,8 @@ class Cpm < Formula
   end
 
   resource "URI" do
-    url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.35.tar.gz"
-    sha256 "89648964ce5ae006726951f42f718576fbefe9e98a41bd2212d57386163092d2"
+    url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.40.tar.gz"
+    sha256 "ef5d2ef099a1a24a6e83ffe543de73337805d3d39c00b84fa205d725ad1a1b63"
   end
 
   resource "Win32::ShellQuote" do
@@ -160,14 +157,16 @@ class Cpm < Formula
   end
 
   resource "YAML::PP" do
-    url "https://cpan.metacpan.org/authors/id/T/TI/TINITA/YAML-PP-v0.41.0.tar.gz"
-    sha256 "3ddfb2bdd2e7ef2d949dbd8ffb51439164c84d22bff615e47dbd8ea48ba75cae"
+    url "https://cpan.metacpan.org/authors/id/T/TI/TINITA/YAML-PP-v0.43.0.tar.gz"
+    sha256 "f4a2a6d22b32a31e418debcbd04b843ba0997f9dea0fcc1f96b08b2f2ebcb2e7"
   end
 
   resource "local::lib" do
     url "https://cpan.metacpan.org/authors/id/H/HA/HAARG/local-lib-2.000029.tar.gz"
     sha256 "8df87a10c14c8e909c5b47c5701e4b8187d519e5251e87c80709b02bb33efdd7"
   end
+
+  allow_network_access! :test
 
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
@@ -184,26 +183,32 @@ class Cpm < Formula
       r.stage do
         next if build_pl.include? r.name
 
-        system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}"
+        system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}",
+                                      "INSTALLMAN1DIR=none",
+                                      "INSTALLMAN3DIR=none",
+                                      "NO_PACKLIST=1",
+                                      "NO_PERLLOCAL=1"
         system "make", "install"
       end
     end
 
     build_pl.each do |name|
       resource(name).stage do
-        system "perl", "Build.PL", "--install_base", libexec
+        system "perl", "Build.PL", "--create_packlist=0",
+                                   "--install_base", libexec,
+                                   "--install_path", "libdoc=none"
         system "./Build"
         system "./Build", "install"
       end
     end
 
-    system "perl", "Build.PL", "--install_base", libexec
+    system "perl", "Build.PL", "--create_packlist=0",
+                               "--install_base", libexec,
+                               "--install_path", "bindoc=#{man1}",
+                               "--install_path", "libdoc=#{man3}"
     system "./Build"
     system "./Build", "install"
-
     (bin/"cpm").write_env_script("#{libexec}/bin/cpm", PERL5LIB: ENV["PERL5LIB"])
-    man1.install_symlink libexec/"man/man1/cpm.1"
-    man3.install_symlink Dir[libexec/"man/man3/App::cpm*"].reject { |f| File.empty?(f) }
   end
 
   test do

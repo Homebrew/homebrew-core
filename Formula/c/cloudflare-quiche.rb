@@ -2,8 +2,8 @@ class CloudflareQuiche < Formula
   desc "Savoury implementation of the QUIC transport protocol and HTTP/3"
   homepage "https://docs.quic.tech/quiche/"
   url "https://github.com/cloudflare/quiche.git",
-      tag:      "0.29.3",
-      revision: "55886df3be579579207104c8e645825b6347a209"
+      tag:      "0.30.2",
+      revision: "39247d722b59b470723cc4dad51ed2bad9f63d46"
   license "BSD-2-Clause"
   head "https://github.com/cloudflare/quiche.git", branch: "master"
 
@@ -13,12 +13,12 @@ class CloudflareQuiche < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3ab6bff012a2e2193d30e5b8b54d04b5eea7388820c26aa6da87211cf8b69f90"
-    sha256 cellar: :any, arm64_sequoia: "f0081d3e1d456d15aa0bc3b9d56d21ab3a56242dc11f74cf60687163ce2d259d"
-    sha256 cellar: :any, arm64_sonoma:  "3569f2d7dafee62ea8f556cd716a9267831d308a2f5e51d45e52b0edff4edc89"
-    sha256 cellar: :any, sonoma:        "9fa84c7899f5c11116449e48ab011f28951b64c3c66caabed2465e7b77409218"
-    sha256 cellar: :any, arm64_linux:   "e69a1368b2e9826ffa0b499171b356febc2cdd94ce73de4d031abaa38749f966"
-    sha256 cellar: :any, x86_64_linux:  "b30ebb2fc9cfb15d619925f2927dcee1cb726b9d82ec01aec86191d988fb3f4d"
+    manifest_sha256 "cb8a382d7eefa6f3c92fa9b1167be389ffbdc388cd48b7610a1c9662896341e0"
+    sha256 cellar: :any, arm64_golden_gate: "6804d8150f78d5c910eed2c1b5412d739866c99c78615c66b14957c01ff6bcab"
+    sha256 cellar: :any, arm64_tahoe:       "2b608748c2ec8f2ee133b425882a880f86fca5bfacb728600faeb7b2d5810198"
+    sha256 cellar: :any, arm64_sequoia:     "ccfae4d7f48d4f9acf562d6120ce125b76857ab473bd4cf60218048e9aaf33fa"
+    sha256 cellar: :any, arm64_linux:       "e290da58b9e2abb13cc08b899d8f236a327431e47e6f7b75f657ac4dbaa49365"
+    sha256 cellar: :any, x86_64_linux:      "11b96591504d07d1153edadec931e8b6e8beee088bf67a1ef089f379e7454885"
   end
 
   depends_on "cmake" => :build
@@ -27,6 +27,14 @@ class CloudflareQuiche < Formula
   depends_on "fontconfig"
 
   uses_from_macos "llvm" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    # `Cargo.lock` files are ignored
+    system "cargo", "generate-lockfile"
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "apps")

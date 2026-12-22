@@ -1,20 +1,27 @@
 class Cloudflared < Formula
   desc "Cloudflare Tunnel client (formerly Argo Tunnel)"
   homepage "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/"
-  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.8.3.tar.gz"
-  sha256 "04cd85af52c2c012f08212c878b4c403eadf410865f2356a80f361d475d2fc92"
+  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.2.tar.gz"
+  sha256 "e3d378cd68010c3f911b9ca33b3b3ea434de21ad5b0863ed5ceecaa311247a4a"
   license "Apache-2.0"
   head "https://github.com/cloudflare/cloudflared.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f1fd77b17a95cc14bec6a2c44725da454705a120d91654b990290e6cbcd2ca0f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4a5cd7966bf8ead25a4111f1a9acdaff451fe3edd856bc25812e9e59d6653f61"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "eaeb9f88daf2e978197831a1067531e068ff32e9366a248fcda3e9dac79bbe5d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6f369ecda8d2d4f01c6cce9ff428e1fdec99c38233a7a6a793f71d9f2fa1ab99"
-    sha256 cellar: :any,                 x86_64_linux:  "aacf25bf0e0ed4d021a9aa23f903b797ac89b4ec2d1d784e0b82036c001bd782"
+    manifest_sha256 "0f44a591e0905dbe5b8dffab7e9a4ea8cf73d250bdd7b07064b0b36696e3dc08"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7a287782b539caf77af84561cd79574045a8c6024a6db51a94a28c9165a5832"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61e004b967a549a67c03e0f9b56a9ad2c08b9ba49c9d3863fff70e4e5b3da03e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e654c76b8148ef66aa58dbd4a779f16fe294f77c72d7d19e793c2829752c501b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dd3644fbc711f09245df00ecc5ad22e0819a02db9abb89d698f505ecdf4d7a1b"
+    sha256 cellar: :any,                 x86_64_linux:      "ded7bdb5a02ce4c5d8551897650bca7a8957f3219e02081a5012cd57de664e5c"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # We avoid using the `Makefile` to ensure usage of our own `go` toolchain.

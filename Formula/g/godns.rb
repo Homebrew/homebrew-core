@@ -1,29 +1,35 @@
 class Godns < Formula
   desc "Dynamic DNS client with multiple providers support"
   homepage "https://github.com/TimothyYe/godns"
-  url "https://github.com/TimothyYe/godns/archive/refs/tags/v3.4.3.tar.gz"
-  sha256 "0a38ffd19b39371d9e28970679d74b4c04f8476a2f19ea8966a0b9767248f63e"
+  url "https://github.com/TimothyYe/godns/archive/refs/tags/v3.4.8.tar.gz"
+  sha256 "a24bbc944d8f328b28ee83e6e61571eaae1150292f04fe4ccffb4be97fbec3d7"
   license "Apache-2.0"
   head "https://github.com/TimothyYe/godns.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a96eb3f4ba53abfe06213c7393f67cce73114aa8d7a01679db49ff07a1fb1068"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a96eb3f4ba53abfe06213c7393f67cce73114aa8d7a01679db49ff07a1fb1068"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a96eb3f4ba53abfe06213c7393f67cce73114aa8d7a01679db49ff07a1fb1068"
-    sha256 cellar: :any_skip_relocation, sonoma:        "adb38660cad7d491e2b6923dc27a1443bea36a8cd46a9c43c4a71f678614979b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d58e3919a788ab173dea659d142c2d33d5dca3f0a5dfaa1a4cce89cc687643a0"
-    sha256 cellar: :any,                 x86_64_linux:  "ee6bd27283c1db163028a8eec9c4fd2071ee82402da54d5ce1685c5e692ee9c3"
+    manifest_sha256 "de001e6f00da36e04fde83df3a5fdb23b5e9b8aa98fe256721cfb23335135614"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe03868f2cf5b42f55a442346631e1c5adf5bdc05448121c293b7cd6d967d0de"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fe03868f2cf5b42f55a442346631e1c5adf5bdc05448121c293b7cd6d967d0de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fe03868f2cf5b42f55a442346631e1c5adf5bdc05448121c293b7cd6d967d0de"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "488f2caf7f7492ef1d529ca4a4a07e865dc69d6ef0ced65dff84c2fc9d06633c"
+    sha256 cellar: :any,                 x86_64_linux:      "380c79046c5a2ba62448eaa016dcefd50ea748718372d91a73c6ec7ab5324421"
   end
 
   depends_on "go" => :build
 
   resource "web" do
-    url "https://github.com/TimothyYe/godns/releases/download/v3.4.3/godns-web-v3.4.3.zip"
-    sha256 "4e845347cf580e8c25350423c8c28003bc2ab3c978a80eb8c336c9861e70d0a6"
+    url "https://github.com/TimothyYe/godns/releases/download/v3.4.8/godns-web-v3.4.8.zip"
+    sha256 "5923a81f15ead1a8d305182570af5f84c4d1ae8eceac2714f861e90a82dc0549"
 
     livecheck do
       formula :parent
     end
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install

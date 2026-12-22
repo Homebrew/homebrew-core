@@ -1,18 +1,23 @@
 class ZxingCpp < Formula
   desc "Multi-format barcode image processing library written in C++"
   homepage "https://github.com/zxing-cpp/zxing-cpp"
-  url "https://github.com/zxing-cpp/zxing-cpp/releases/download/v3.1.1/zxing-cpp-3.1.1.tar.gz"
-  sha256 "c3c02c29c0b519de7bd4e25b376e606e87f0761befd1282815642a2246613d14"
+  url "https://github.com/zxing-cpp/zxing-cpp/releases/download/v3.2.2/zxing-cpp-3.2.2.tar.gz"
+  sha256 "b862b3207e482f9259be0f9bde70c009e632969d0caf35807143c80153182dfb"
   license "Apache-2.0"
   head "https://github.com/zxing-cpp/zxing-cpp.git", branch: "master"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "3795a6d9898fa8ef01980dc62af5663ea9c5095bd4632030ca912740aa70ee5d"
-    sha256 cellar: :any, arm64_sequoia: "292f6fc70f5ffc2d7d92c22f211d3a0d78784760b59bd430e80f60f15ee38b7d"
-    sha256 cellar: :any, arm64_sonoma:  "7d236370587c353fc70e88d7967cb3529ee4d5c44d2ddb439d9609e69068ff34"
-    sha256 cellar: :any, sonoma:        "56c38ea9e718f8564f98baeeb3209411c5db1100608936bac2231aa03bf0d3c5"
-    sha256 cellar: :any, arm64_linux:   "528829b770cfe30f3b05704fd8f541fd36206b9dc9918451e0fe4209a1ad31fa"
-    sha256 cellar: :any, x86_64_linux:  "12434a21e3211b17cf5d7825a10e05e60d6d28d198476ecaf29dcbdb036e2f36"
+    manifest_sha256 "95086ff058a962eae528454f77870ec7a5b36e82784ad0e7d398f2cf08f00a17"
+    sha256 cellar: :any, arm64_golden_gate: "994dd63f1a21eb218419c135ed834308ab58b11b5071005d1b1c415bbdc72aba"
+    sha256 cellar: :any, arm64_tahoe:       "b68ffe168ec58ebc90f94608f07391cddfc1c044b1c32255fe935924e42b2579"
+    sha256 cellar: :any, arm64_sequoia:     "7c132f182780ff4d5324c8b22b3b5e5b0ecf228cddf2d1419f41f93ace2582e5"
+    sha256 cellar: :any, arm64_linux:       "1156b208f34dcd12f3d0b1415258db062eb6affb115e66ff0e427c077b33db42"
+    sha256 cellar: :any, x86_64_linux:      "33738570ded7ac4090e792ab174252aea99bab4d0e7356e31e241f4ea3a84afa"
   end
 
   depends_on "cmake" => :build

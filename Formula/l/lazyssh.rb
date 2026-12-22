@@ -7,15 +7,23 @@ class Lazyssh < Formula
   head "https://github.com/Adembc/lazyssh.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3b9e98e23b086b317416d036013ed8651e58aa1de3876fa42b444bbec0439ee8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3b9e98e23b086b317416d036013ed8651e58aa1de3876fa42b444bbec0439ee8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3b9e98e23b086b317416d036013ed8651e58aa1de3876fa42b444bbec0439ee8"
-    sha256 cellar: :any_skip_relocation, sonoma:        "d5d24b067f952f013bb592732dafdf1a365d97e74d69bd6fcdb2b4feb256dd37"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4704398e7e214b922e0bf252f3c909bc09010210fe236bb06de27853066f845a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "10895dcda0b9e2f93fe3b21a24eccfb22667fd9b03d36a2fb7983613e2967355"
+    manifest_sha256 "d77477224e66ed6a1d4f708871e5bcf6b8cc8dfbdd00fed9b7d635e6096d21df"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b123005eec6584ae8f49295526684527af292a306e9f90ee6b90e954d1023312"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3b9e98e23b086b317416d036013ed8651e58aa1de3876fa42b444bbec0439ee8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3b9e98e23b086b317416d036013ed8651e58aa1de3876fa42b444bbec0439ee8"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "3b9e98e23b086b317416d036013ed8651e58aa1de3876fa42b444bbec0439ee8"
+    sha256 cellar: :any_skip_relocation, sonoma:            "d5d24b067f952f013bb592732dafdf1a365d97e74d69bd6fcdb2b4feb256dd37"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4704398e7e214b922e0bf252f3c909bc09010210fe236bb06de27853066f845a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "10895dcda0b9e2f93fe3b21a24eccfb22667fd9b03d36a2fb7983613e2967355"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # The commit variable only displays 7 characters, so we can't use #{tap.user} or "Homebrew".

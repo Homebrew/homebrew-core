@@ -1,26 +1,23 @@
 class GccAT9 < Formula
   desc "GNU compiler collection"
   homepage "https://gcc.gnu.org/"
-  url "https://ftpmirror.gnu.org/gnu/gcc/gcc-9.5.0/gcc-9.5.0.tar.xz"
+  url "https://ftpmirror.gnu.org/gcc/gcc-9.5.0/gcc-9.5.0.tar.xz"
   mirror "https://ftp.gnu.org/gnu/gcc/gcc-9.5.0/gcc-9.5.0.tar.xz"
   sha256 "27769f64ef1d4cd5e2be8682c0c93f9887983e6cfd1a927ce5a0a2915a95cf8f"
   license "GPL-3.0-or-later" => { with: "GCC-exception-3.1" }
 
-  # https://gcc.gnu.org/gcc-9/
-  livecheck do
-    skip "No longer developed or maintained"
-  end
-
   bottle do
-    sha256                               monterey:     "9aa22339b3002ae9b3bde3ed9034238d80b07cff4a5c3c60f3f3653f52c55ce3"
-    sha256                               big_sur:      "ea000947da4131b653f137e3e275c061b34d7faa6b961896ecabc3717009df32"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "1f64298822307229b75f242408db959d2013ca23f9da2579519234e95380e97c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "b42b21daea2631464b36bdb47c6fe99ed6f14e0fab563c89857d13b1466f4b40"
+    rebuild 1
+    manifest_sha256 "e9fa9bf026ab2db96035ca3b2c54de4e7d6b896ae97335a4b9fcdd10dcec9419"
+    sha256 cellar: :any, arm64_linux:  "97f317b057338084a5b800abfda932794d4769071a84aef25f8f25f160c6b932"
+    sha256 cellar: :any, x86_64_linux: "f2b66fe6a1edc0875a220df28f492e73424e5d4f84fbe09eaacb6518bb8b6885"
   end
 
   # The bottles are built on systems with the CLT installed, and do not work
   # out of the box on Xcode-only systems due to an incorrect sysroot.
   pour_bottle? only_if: :clt_installed
+
+  disable! date: "2027-04-30", because: :unsupported
 
   depends_on "gmp"
   depends_on "isl"
@@ -30,10 +27,6 @@ class GccAT9 < Formula
   on_macos do
     depends_on maximum_macos: [:monterey, :build]
     depends_on arch: :x86_64
-    # Align dates to remove Intel macOS support with brew
-    # https://docs.brew.sh/Support-Tiers#future-macos-support
-    deprecate! date: "2025-09-18", because: :unsupported
-    disable! date: "2026-09-18", because: :unsupported
   end
 
   on_linux do
@@ -44,6 +37,8 @@ class GccAT9 < Formula
   def version_suffix
     version.major.to_s
   end
+
+  deny_network_access!
 
   def install
     # GCC will suffer build errors if forced to use a particular linker.
@@ -126,7 +121,7 @@ class GccAT9 < Formula
     # Handle conflicts between GCC formulae and avoid interfering
     # with system compilers.
     # Rename man7.
-    Dir.glob(man7/"*.7") { |file| add_suffix file, version_suffix }
+    man7.glob("*.7") { |file| file.rename file.sub_ext("-#{version_suffix}.7") }
     # Even when we disable building info pages some are still installed.
     rm_r(info)
 
@@ -137,13 +132,6 @@ class GccAT9 < Formula
 
   post_install_steps do
     configure_gcc_runtime
-  end
-
-  def add_suffix(file, suffix)
-    dir = File.dirname(file)
-    ext = File.extname(file)
-    base = File.basename(file, ext)
-    File.rename file, "#{dir}/#{base}-#{suffix}#{ext}"
   end
 
   test do

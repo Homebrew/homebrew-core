@@ -1,48 +1,36 @@
 class Libxo < Formula
   desc "Allows an application to generate text, XML, JSON, and HTML output"
   homepage "https://juniper.github.io/libxo/libxo-manual.html"
-  url "https://github.com/Juniper/libxo/releases/download/2.0.0/libxo-2.0.0.tar.gz"
-  sha256 "982de1877309dd9d57f4cabf2c8bbf42c1c15dc402cd8586ab1e4eabaea298eb"
+  url "https://github.com/Juniper/libxo/releases/download/2.3.0/libxo-2.3.0.tar.gz"
+  sha256 "f688acfbad07ba14826871437b0431bc0425d5732457013af5aff07236810f65"
   license "BSD-2-Clause"
 
   bottle do
-    sha256 arm64_tahoe:   "953e91c12c927736357428136d2403b1e2d610e1d3e8fd557fd7878759d18aa4"
-    sha256 arm64_sequoia: "c8250f122d0d6741448070f5c0eccd4beecf5a6b1315a4acc1bceb6be3f92588"
-    sha256 arm64_sonoma:  "be39da316cca8f97ef0c4c226dd6b4c56a03393bd3ba1b33c1d92d71846d89ba"
-    sha256 sonoma:        "764b52990cd9477f2e6c0e6665270a2d6b2528b8b5ce5053f9d734e1f23eb4c3"
-    sha256 arm64_linux:   "ee547be31bd6316d94d32176ee7c6d0ab7664f628c328338f3282e5e8a631986"
-    sha256 x86_64_linux:  "39d3eea6c0f848ddf09757a8a79113bd8d1b116315208018899b4d15f212f06f"
+    manifest_sha256 "94fc84d1b98c1facbbf761a78211f0ed8f6f16bfd7c5db997c9e8fdc3cc7c45c"
+    sha256 arm64_golden_gate: "993d69ecea33c90ce8ca56bbc59e0dcaa7c5621dc9e7303da30a6cd5bf264803"
+    sha256 arm64_tahoe:       "3c5fdbc2f23f278007e9e68f41750c77c4ed86875768c1e563103fe2d1471568"
+    sha256 arm64_sequoia:     "78ef1247dfcdaade32b8c7eef1fc9275da1a332b1cd6f38d3850c4632a8c3607"
+    sha256 arm64_linux:       "e1b98119fbe8ae0b60e9825d7c760156bb6728330a14c1de8a6fc76da11fecc9"
+    sha256 x86_64_linux:      "4b509b71b671a369211275a8b3fc3e69c872460c772eb487cd5ccd7a7db98d24"
   end
 
+  depends_on "byacc" => :build # the XPath parser needs byacc, not bison
   depends_on "libtool" => :build
   depends_on "gettext"
 
-  on_linux do
-    # The XPath parser is generated with byacc-only options (`-P`, `-s`); the
-    # `yacc` on Linux is bison, which rejects them.
-    # Upstream fix: https://github.com/Juniper/libxo/pull/116
-    depends_on "byacc" => :build
+  # Only include `bsd/string.h` in the gettext test when configure found it
+  patch do
+    url "https://github.com/Juniper/libxo/commit/dc0017cb7cea89363a27721f6ab4593305167b61.patch?full_index=1"
+    sha256 "37f0bf7e9e01a94f185dbd59af3785688eaf4267bf4b8a76d92b1cbe6cfc5413"
+    type :unofficial
+    resolves "https://github.com/Juniper/libxo/pull/119"
   end
 
+  deny_network_access!
+
   def install
-    # `bool` is used as an identifier, which C23 no longer allows
-    ENV["ac_cv_prog_cc_c23"] = "no"
     # Nothing uses libcrypto, but finding it adds -lcrypto to every link
     ENV["ac_cv_lib_crypto_MD5_Init"] = "no"
-
-    # libxo uses `bool` as an identifier; GCC 15+ defaults to C23 where it is a
-    # keyword, and `ac_cv_prog_cc_c23=no` only stops configure adding `-std=c23`.
-    # Upstream fix: https://github.com/Juniper/libxo/pull/116
-    ENV.append_to_cflags "-std=gnu17" if OS.linux?
-
-    # glibc provides gettext in libc and ships no `libintl`, so the `-lintl`
-    # detection fails and the (ungated) msgfmt check aborts. Make it non-fatal;
-    # libxo then builds without gettext, as it did before 2.0.0.
-    # Upstream fix: https://github.com/Juniper/libxo/pull/116
-    if OS.linux?
-      inreplace "configure", 'as_fn_error $? "\"could not find msgfmt tool\"',
-                             ': $? "\"could not find msgfmt tool\"'
-    end
 
     # configure only looks for gettext in /usr, /opt/local and /usr/local
     system "./configure", "--disable-debug",
@@ -51,15 +39,9 @@ class Libxo < Formula
                           "--with-gettext=#{formula_opt_prefix("gettext")}",
                           "--prefix=#{prefix}"
 
-    # The generated `xo_xpath.tab.h` has no ordered prerequisite on the objects
-    # that include it, which races under parallel make.
-    # Upstream fix: https://github.com/Juniper/libxo/pull/116
-    ENV.deparallelize
-
     # glibc 2.38+ has `strlcpy` but does not declare it, so libxo leaves it
     # undefined in `libxo.so`; resolve it at load time (keeping the `-ldl` the
     # Makefile sets). Not needed on macOS, where `strlcpy` is in libc.
-    # Upstream fix: https://github.com/Juniper/libxo/pull/116
     if OS.linux?
       system "make", "install", "LDFLAGS=-ldl -Wl,--allow-shlib-undefined"
     else

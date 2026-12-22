@@ -1,17 +1,17 @@
 class Rpl < Formula
   desc "Text replacement utility"
   homepage "https://github.com/rrthomas/rpl"
-  url "https://github.com/rrthomas/rpl/releases/download/v2.1.0/rpl-2.1.0.tar.gz"
-  sha256 "478d3c4c0a3b8ce3b7a1f7c6e576adb4a6a6e9d898ef6673994aac6d61ca7988"
+  url "https://github.com/rrthomas/rpl/releases/download/v2.1.2/rpl-2.1.2.tar.gz"
+  sha256 "7994ef8663a51779ab1fb3a730cf2ae6cda81cc905b6db9ae0e858f63cb8b3e1"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_tahoe:   "8ecf751ed038cfcb047990b67f499b2ad4463cc0140f320a8237d44a8c69fcc6"
-    sha256 cellar: :any, arm64_sequoia: "d1657696a2ff7db8d5ed76327473de914cb1eff1f6b3732bd3097f831c675444"
-    sha256 cellar: :any, arm64_sonoma:  "2416e1bfd3cfd0ad7e53db57f746d97e6ec07018e3706425f177133e87857a89"
-    sha256 cellar: :any, sonoma:        "0d06113c84c876308821d1d82d9f59242754b7418b41234ba77dff703d583aa8"
-    sha256 cellar: :any, arm64_linux:   "596a3d6a1cce526af5265bd320d9ed9912dd7418035603ffceba0afae6fea253"
-    sha256 cellar: :any, x86_64_linux:  "e5e77b94d63e31657b7f82df99ac37727018f3a53f83b6b5daed66897e7b87f0"
+    manifest_sha256 "d9b8aa6027d242e5765baec6b68cfa85f139267371337047f71cfabd43404357"
+    sha256 cellar: :any, arm64_golden_gate: "698786e815561b07c7cb3f2af12b7fd255fdc78f4ed7860b7e52b8b8e8d02b44"
+    sha256 cellar: :any, arm64_tahoe:       "78f96d5d14af1194b4bfdc24d06d03698a8c94952d0c5bd2900d3522fc9d80a2"
+    sha256 cellar: :any, arm64_sequoia:     "6ac0ebd923df28be08cbd2278b91979f8118c01ab8b0d34446cdd8cdab6092b6"
+    sha256 cellar: :any, arm64_linux:       "69cb6b065c427702e5a329a494ad74c1fe21fb0e535d93256b33afe46268ec3e"
+    sha256 cellar: :any, x86_64_linux:      "34282ca2c648a99bd56fd8af6d94f00dbf21534ad9e9cbbcaf33ed4990dc686b"
   end
 
   depends_on "help2man" => :build
@@ -23,6 +23,8 @@ class Rpl < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args
