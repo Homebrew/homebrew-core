@@ -1,8 +1,8 @@
 class Tombi < Formula
   desc "TOML formatter, linter and language server"
   homepage "https://github.com/tombi-toml/tombi"
-  url "https://github.com/tombi-toml/tombi/archive/refs/tags/v1.12.1.tar.gz"
-  sha256 "b589683cb55ee7162ac424bcc0f9d1c74084fc9959eca8864d58c33897575312"
+  url "https://github.com/tombi-toml/tombi/archive/refs/tags/v1.12.2.tar.gz"
+  sha256 "97ef5aad05f356c1317c29ab47e2c74fb2c4dc0088d12f3104f9e3565bd79a43"
   license "MIT"
   head "https://github.com/tombi-toml/tombi.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Tombi < Formula
   end
 
   bottle do
-    manifest_sha256 "d3625483c7b81a08bfb7386e0dce35424c550a62a18f34f6b3f6af0e7bab5e47"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "44787b7d3a64258d776fe6d41a1ca6b8088acf32df60a61ae08a59c9b5037ffc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "444e840a1569e400d5a718afd1e4c40e9581eca60df1ddc25310b27ff4ea32d8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d4b2aa78ceea34319ec6ef472ed2c1e54043faa52b4a667fc130dde0fd627ce"
-    sha256 cellar: :any,                 arm64_linux:       "6725c9ab7db541c65e20d818c91b77601129bc5ffdc041d24a48adc56d033dcc"
-    sha256 cellar: :any,                 x86_64_linux:      "1f82578af251d6e47f31a4da8a9db8367c3c7eef4e90fda746f667e3b06d5036"
+    manifest_sha256 "cfd041e49b1181cce58cb4044e88f15e7dccf32aba54c093ae106df621fbe267"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "25148e70809f312a960ae4ecb42bb28799e112a8af430983c3577f56b580e736"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "157ccdb5fb8940a775ead9e471f4aea1d8bf8b8cc9c7f9c1f7a20dd505327bc0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c71c792d2e5f70cf5be323e95420e80d367beb09fe881f87633e3ebdba1874c1"
+    sha256 cellar: :any,                 arm64_linux:       "5ca8d6c8038e1d551332e2a890a416b3e1dc0c90bfd301703e9384bd783486d4"
+    sha256 cellar: :any,                 x86_64_linux:      "4d252a1371002dc54f4730bd423c7cbf424b3a1ccc3f2b27403a7b2eefbfb549"
   end
 
   depends_on "rust" => :build
