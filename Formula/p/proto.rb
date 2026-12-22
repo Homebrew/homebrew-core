@@ -12,12 +12,12 @@ class Proto < Formula
   end
 
   bottle do
-    manifest_sha256 "4ead7bc0bd84e46fdba999fac5c3b39c45f4aff9fce9743b35d9bb328e1ac1cb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33a345e667dcd63f1f4d198f37678f7353697e9b69366e26f3133eb4c3e112af"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d113e6d338bfd3afee365f2fa81d23b9d53f7b64a9f73c83da3045e6cb58bd6a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "406af6bd04bb3e9995376cc32cf46086fc4a4eca1cbe296eeae24bec668f9bc0"
-    sha256 cellar: :any,                 arm64_linux:       "ba0b379aef507fadea85d6ce09286b171184d7d9305737d14ff44b55c16bf2aa"
-    sha256 cellar: :any,                 x86_64_linux:      "a1da2e6bf1f2a5749901233a32404e42666ae0c54cacd18736d65bc9922a4416"
+    manifest_sha256 "adc943f92122dd90e087f196bd315806daec604b29bdf4597087ad7115064527"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b16ebfb7fa7951107b09aa6158992ffaede4f0960379ccd5d89d0d2f6b07d58f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5972990a18379597e5f654118776c28a9961a4f0645575333a4d699f5812157a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32aa06a1e3bbe77bc00555f80c05ce084ea54c7e6a64bd4e4225bda931246d2e"
+    sha256 cellar: :any,                 arm64_linux:       "8f6e3c81f229803b04bace1cf6a1369522383b32fd26cb3652b54d6d378333af"
+    sha256 cellar: :any,                 x86_64_linux:      "da6322986993fc3ee102286fca91cc3080845df0937444d865cca9cdcda8cfd2"
   end
 
   depends_on "pkgconf" => :build
