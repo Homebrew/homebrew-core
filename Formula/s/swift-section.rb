@@ -24,6 +24,12 @@ class SwiftSection < Formula
 
   uses_from_macos "swift" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "swift", "build", "--product", "swift-section", *std_swift_args
     bin.install ".build/release/swift-section"
