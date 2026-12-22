@@ -1,8 +1,8 @@
 class Openapv < Formula
   desc "Open Advanced Professional Video Codec"
   homepage "https://github.com/AcademySoftwareFoundation/openapv"
-  url "https://github.com/AcademySoftwareFoundation/openapv/archive/refs/tags/v1.1.3.0.tar.gz"
-  sha256 "38f841ce44e80c40b682a5323b4f3ebc6e339b6071965bc1c705a17d46ab2fc8"
+  url "https://github.com/AcademySoftwareFoundation/openapv/archive/refs/tags/v1.1.4.0.tar.gz"
+  sha256 "77ce3bf07f067926ca039596cd3d08b84cd3e114f05bde31a1c6e4e7fd729453"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class Openapv < Formula
   end
 
   bottle do
-    manifest_sha256 "ddbcdf530ff495df24a7b7625d2192530f708e4e3ce61c863526660bf27ac637"
-    sha256 cellar: :any, arm64_golden_gate: "2a8715fd76c564d029a4ac0295481b6d412ad22d371e9017905d34eb9877f807"
-    sha256 cellar: :any, arm64_tahoe:       "2a11f2037eb3ae23d34b1b7d3bb8d35a1926b06f2dc4f7a3ed46a6f0027db52c"
-    sha256 cellar: :any, arm64_sequoia:     "c6e5d28d52c6ba6514ab78fa5e2041c5bdd6c3d25ffa0db15cf22729142cfd75"
-    sha256 cellar: :any, arm64_linux:       "669736bc07bf97ad792f0fae3144087aa201547d46455eab62cf03349e12d115"
-    sha256 cellar: :any, x86_64_linux:      "4595fa9445d051da79dfff9cbc7aef24f1682e4846c0f996e7e83372f6976eb5"
+    manifest_sha256 "7618a22f1f18fad8b9e6363d73c27fae41b0b4bbe19b0ec6c88cc79fa7550f1b"
+    sha256 cellar: :any, arm64_golden_gate: "3e7db8bcbcb891cf860c5d614033569a09cf1084964fca4132fcc622c0fd2d50"
+    sha256 cellar: :any, arm64_tahoe:       "219dd78758203e37f142e99b1c0773f929aa3d9f5c1a730b092b1f7a28e58d49"
+    sha256 cellar: :any, arm64_sequoia:     "a7cd91f22399836c9d7adcc45a41a4f329aeaf20fb114fa7987dc7986a77d3c5"
+    sha256 cellar: :any, arm64_linux:       "4b19e3107cace65049113d1d7ae1fd721e2045b7df4bea81731624ba97d21ce1"
+    sha256 cellar: :any, x86_64_linux:      "6fa795d2610b280edeb1837e006ae6ce33fa4cafe41f8b65e8ed46b377c54fa0"
   end
 
   depends_on "cmake" => :build
