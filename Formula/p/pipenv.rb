@@ -3,18 +3,18 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/9a/ef/d8cbb1edc7eab4ddc6551a96ca560e888c8d4d71ba57bfbe1a2cf6df03a0/pipenv-2026.14.2.tar.gz"
-  sha256 "48967b558a57273751676aefccd60c2f4b2ffc1fc29986fe3485165583126659"
+  url "https://files.pythonhosted.org/packages/30/f5/512284ee3ba554f0cfb680934a3e67114143125ba732278401bade6882dd/pipenv-2026.14.3.tar.gz"
+  sha256 "a7e9b8ba9b55fe9d930b1b72d652da7835cc531f168327c1707fda396a70ecf1"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e3cda626a56b0d993ae9df5996f488a650ea7509b801a6c8b7ab6ded26d18308"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "877a5df5de913cd21d123e3e2bb3293b12741459666155239d999eff911bd4bb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "877a5df5de913cd21d123e3e2bb3293b12741459666155239d999eff911bd4bb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "877a5df5de913cd21d123e3e2bb3293b12741459666155239d999eff911bd4bb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6fb75a94b71ffe785d8e178877ae979931fb9d0e65bc2092427c2b927a08e03e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6fb75a94b71ffe785d8e178877ae979931fb9d0e65bc2092427c2b927a08e03e"
+    manifest_sha256 "bc47768656946cc0428f7c13878ab397941486b3b5b88816f92b135b953d7d55"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "957eb6db2e1d51f128729e0dcc089d52e35a59652e4318cb2d1e471f7dfa852f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "957eb6db2e1d51f128729e0dcc089d52e35a59652e4318cb2d1e471f7dfa852f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "957eb6db2e1d51f128729e0dcc089d52e35a59652e4318cb2d1e471f7dfa852f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "30133f38cafd9a6f2a7a3afc9790c4908d02344c82a8b35c8f6ff09046283c52"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "30133f38cafd9a6f2a7a3afc9790c4908d02344c82a8b35c8f6ff09046283c52"
   end
 
   depends_on "rust" => :build # for filelock
@@ -25,8 +25,8 @@ class Pipenv < Formula
                 exclude_packages: "certifi"
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
-    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
+    url "https://files.pythonhosted.org/packages/81/49/ed5eda857def796df933e7f09e44af15f585408f5baa80fe0415197ff751/argcomplete-3.9.3.tar.gz"
+    sha256 "4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"
   end
 
   resource "distlib" do
