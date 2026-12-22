@@ -1,8 +1,8 @@
 class Kew < Formula
   desc "Command-line music player"
   homepage "https://github.com/ravachol/kew"
-  url "https://github.com/ravachol/kew/archive/refs/tags/v4.4.5.tar.gz"
-  sha256 "c7f4e0a7b0936ba950b6859e7825cd8cd6b204f1a1650ace4d4aeba93ce842c0"
+  url "https://github.com/ravachol/kew/archive/refs/tags/v4.4.6.tar.gz"
+  sha256 "5414e7798b92813e50797d3f5fa952cb342a76aaf368178a7c57b45f453d279e"
   license "GPL-2.0-or-later"
   head "https://github.com/ravachol/kew.git", branch: "main"
 
