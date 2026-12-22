@@ -3,8 +3,8 @@ class Cycode < Formula
 
   desc "Boost security in your dev lifecycle via SAST, SCA, Secrets & IaC scanning"
   homepage "https://github.com/cycodehq/cycode-cli"
-  url "https://files.pythonhosted.org/packages/3f/bc/03bcd9c1f08db59866b0ff614fc878e33c41109b2f0d887ca61e81f2baba/cycode-3.29.0.tar.gz"
-  sha256 "d89532e5539e6dffa9fb8673771f098630a5eb641a05e4e424774769813ff843"
+  url "https://files.pythonhosted.org/packages/86/8c/bb9f4ef8c589bb1f252ba4759b0b778fc956518262446924fb6c758fb1ce/cycode-3.29.1.tar.gz"
+  sha256 "b207dbe3a7192b9f92d84d8565fb000351d091dd46054fca0a02c3c20f41b24a"
   license "MIT"
   head "https://github.com/cycodehq/cycode-cli.git", branch: "main"
 
