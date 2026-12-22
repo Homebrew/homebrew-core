@@ -35,6 +35,17 @@ class Sleuthkit < Formula
 
   conflicts_with "ffind", because: "both install a `ffind` executable"
 
+  deny_network_access!
+
+  def fetch
+    cd "bindings/java" do
+      system "ant", "retrieve-deps"
+    end
+    cd "case-uco/java" do
+      system "ant", "get-ivy-dependencies"
+    end
+  end
+
   def install
     ENV["JAVA_HOME"] = java_home = Language::Java.java_home
     # https://github.com/sleuthkit/sleuthkit/blob/develop/docs/README_Java.md#macos
@@ -42,7 +53,10 @@ class Sleuthkit < Formula
     # https://github.com/sleuthkit/sleuthkit/issues/3216
     ENV.deparallelize
 
-    system "./configure", "--disable-silent-rules", "--enable-java", *std_configure_args
+    ENV.append "ANT_ARGS", "-Ddefault-jar-location=#{share}/java"
+    (share/"java").mkpath
+
+    system "./configure", "--disable-silent-rules", "--enable-java", "--enable-offline", *std_configure_args
     system "make", "install"
   end
 
