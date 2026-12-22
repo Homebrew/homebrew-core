@@ -1,8 +1,8 @@
 class Renovate < Formula
   desc "Automated dependency updates. Flexible so you don't need to be"
   homepage "https://github.com/renovatebot/renovate"
-  url "https://registry.npmjs.org/renovate/-/renovate-45.44.0.tgz"
-  sha256 "367fb3a7e74f89451137b5ca1adddbc96638420c01362bcae4aa9ba14b691be4"
+  url "https://registry.npmjs.org/renovate/-/renovate-45.44.5.tgz"
+  sha256 "a0aac4460f9c25455a28ffe0e57eddc75fa6cce0baceb7be4f720e8888256fdb"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -10,12 +10,12 @@ class Renovate < Formula
   end
 
   bottle do
-    manifest_sha256 "f1f36a3cb464a896c1bf93802c8e5c5b786b765227e7808240392d93fc3c62c4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d1ae9606febf4bcb0b0d1850c34c2735f713de5dc486eb62f69d051b586b7f3e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1ae9606febf4bcb0b0d1850c34c2735f713de5dc486eb62f69d051b586b7f3e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d1ae9606febf4bcb0b0d1850c34c2735f713de5dc486eb62f69d051b586b7f3e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "958ff91127dea922a80e541b0ad2b595b6ddd4f23d3093915ffdc7418c99614c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "958ff91127dea922a80e541b0ad2b595b6ddd4f23d3093915ffdc7418c99614c"
+    manifest_sha256 "eb26a6f7466416b78d2a91a916c62cee51f9329820de64c3be3298524bf6ab88"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d16b2e03d0356dbdb894399814764075a0648903fe4bf8866867a206cdd70ce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0d16b2e03d0356dbdb894399814764075a0648903fe4bf8866867a206cdd70ce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d16b2e03d0356dbdb894399814764075a0648903fe4bf8866867a206cdd70ce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e43c96b4ea691c2da34777c3e1c634a62fee455129e3bc597a29fc5ebd1bcea4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e43c96b4ea691c2da34777c3e1c634a62fee455129e3bc597a29fc5ebd1bcea4"
   end
 
   depends_on "node"
