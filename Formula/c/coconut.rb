@@ -5,17 +5,17 @@ class Coconut < Formula
   # https://coconut-lang.org/ is not reachable
   # TODO: report to the upstream
   homepage "https://github.com/evhub/coconut"
-  url "https://files.pythonhosted.org/packages/6b/57/2177267c8d1831b110b513bf0309dd0904e452ef4bcb867c12d21004078c/coconut-3.3.1.tar.gz"
-  sha256 "13957977ca66dc669fa852a588aa7a28e68fa64470f47d59e456f512939e57dd"
+  url "https://files.pythonhosted.org/packages/e5/7e/caa41d9861ff5dcdcc9aa1c46f8aad8caa888f74badf0c1ca364771fdf45/coconut-3.4.0.tar.gz"
+  sha256 "f7d92a0f832b664c8cde46ad92e84aa378989b5105cbdbcf8fb6a45f98e14c39"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "4ff4a47b744857b2bd147ab7b18f3a6c6872e87a882c7ef63c088584b67952b4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85cf6500c318bedf445d561bd63231295fe457163b52b72bb7cd6a6e5f302a4f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0156bda94af78dc1d3dd4da72867bd06b040c25661366141e5b8bbc1cc34a2b7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93852f619e794a8e08b4ca6c66b6d736302356a2c6dfdcd5bd50fe8d81c1b908"
-    sha256 cellar: :any,                 arm64_linux:       "124e787c9db37fea5e93eb57d7742c40f5cd0e00b68235b0b8ba88daa697710b"
-    sha256 cellar: :any,                 x86_64_linux:      "c9bedace3dcd4e8831724b1c25a297d29d6b05af9b85f20db2d34fa35393107e"
+    manifest_sha256 "9b8f5360045102b18a5f5324cd3e2fd0ce5674c71aac8c4ab29fa3915882eed7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3cf2680871d7a5b1b63c4379f974a13814b306d9a8d99d3079caf70d5a76349"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2cab41493e6ceb2230ccf6aff13b083cf002a39949509fb05024a970dc166a6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b788c5c51cff33e7f23445df2d3d995d30855445a5e1fcff031cfa8306c05e4"
+    sha256 cellar: :any,                 arm64_linux:       "ac2410cf31e83dbc85f27c642fb837ad330023884c74df82ff63f85b9770a620"
+    sha256 cellar: :any,                 x86_64_linux:      "43818f403eeec37c28fbf1e9259cc812a31f73a29b2e12499ea8548da92dd40c"
   end
 
   depends_on "python@3.15"
@@ -31,13 +31,13 @@ class Coconut < Formula
   end
 
   resource "cpyparsing" do
-    url "https://files.pythonhosted.org/packages/15/15/4f0a5ddce57656b21fbd3b4423ee83df22cf07499623cdee97ce56f3ff9d/cpyparsing-2.4.7.2.4.4.tar.gz"
-    sha256 "3729ae7ad7e36338353638cd947580b25010f7646ca8b8e8d5f5c565771e4ac7"
+    url "https://files.pythonhosted.org/packages/e1/12/8954826475b900101a43ad3413a53b2669ccd76c3a524d2b84e0709de0c4/cpyparsing-2.4.7.2.5.2.tar.gz"
+    sha256 "ad0628b7a0727afab832a94dd9cdbe0861740dc3feb8dafc65ad12242dff4427"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "prompt-toolkit" do
@@ -71,8 +71,8 @@ class Coconut < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
-    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   allow_network_access! :build
