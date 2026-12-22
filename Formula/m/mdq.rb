@@ -1,8 +1,8 @@
 class Mdq < Formula
   desc "Like jq but for Markdown"
   homepage "https://github.com/yshavit/mdq"
-  url "https://github.com/yshavit/mdq/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "81d6ecb8602930483c234cc3a4242f8c66e82d93010114062b394d46f7c464ef"
+  url "https://github.com/yshavit/mdq/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "2af0ddfb06b8809705293d5271c99b7d520881fc26c1b5534ba90f4ef97ffd46"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/yshavit/mdq.git", branch: "main"
 
