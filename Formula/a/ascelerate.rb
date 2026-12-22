@@ -1,8 +1,8 @@
 class Ascelerate < Formula
   desc "Command-line tool for the App Store Connect API"
   homepage "https://ascelerate.dev"
-  url "https://github.com/keremerkan/ascelerate/archive/refs/tags/v0.38.0.tar.gz"
-  sha256 "89ac8e661dbbeee61aec3a9d9c0ae972988bb630a5bdef9a0bd6dc19eadbf438"
+  url "https://github.com/keremerkan/ascelerate/archive/refs/tags/v0.39.0.tar.gz"
+  sha256 "c0ce2afa5491a82f9e838aa3978bf55a12d5c5c1c61508a6f9428325763f6f0c"
   license "MIT"
   head "https://github.com/keremerkan/ascelerate.git", branch: "main"
 
