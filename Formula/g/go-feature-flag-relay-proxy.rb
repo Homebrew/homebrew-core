@@ -1,18 +1,18 @@
 class GoFeatureFlagRelayProxy < Formula
   desc "Stand alone server to run GO Feature Flag"
   homepage "https://gofeatureflag.org"
-  url "https://github.com/thomaspoignant/go-feature-flag/archive/refs/tags/v1.59.1.tar.gz"
-  sha256 "d7f92043b71ceafdc11aa34c0fc6e1fd29e7702f42f7f157af51818d4b0583fe"
+  url "https://github.com/thomaspoignant/go-feature-flag/archive/refs/tags/v1.60.0.tar.gz"
+  sha256 "ec1dd3663d958f46a6b8253b8e4fe0eebcaf311aecf2a9d96a1b1d24adb6540b"
   license "MIT"
   head "https://github.com/thomaspoignant/go-feature-flag.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1fdd5c5f9f411c40bd9e73694469a7f1ec19482394a06131779e077f77c8bfb3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10937d0e963113866f1de0634d3fd69404946afb89da9a26a4afb6cc7ed01e1c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "977b7b67a46f59c3881b49c25988c65580845a96f4644fcd92fa5ddfe4758515"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ebb55a3d9450255935724946cc005dccb67eb3317285a42946867507b8d76e62"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8ee5a131d3204e0f17f9e56bbfc89c8a66486e60f33d79c9538da12041c07c19"
-    sha256 cellar: :any,                 x86_64_linux:      "a1b543eb10c91df34d33d2155fe4ef5821057edaec7760825595b52ab080abbf"
+    manifest_sha256 "e5e99436b1035b743b11572c71d0e1ade54a07bfcf31ba1d1fad17c64634efdd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c2872fd9f3b4f3de16ee526233efe395a18de8b64cc10c096102f0c583d8964"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8f4dc082d045beb79eb6933e6022cf3a713e6c298c6e956dfffa636400b629d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "86f06685df2e878f084de1f92179683b537bca9c26016fc1e6da16a5fdd45072"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "42b9bd1ebccbd909c972afcfd2c372f80c5d76e68be8eaeddf2f33d80a31e435"
+    sha256 cellar: :any,                 x86_64_linux:      "17af539a4adb46ed1ba3cef1fa91112e50c083b914b919928ca1be3a2844b877"
   end
 
   depends_on "go" => :build
