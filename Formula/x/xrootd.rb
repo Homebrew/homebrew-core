@@ -1,8 +1,8 @@
 class Xrootd < Formula
   desc "High performance, scalable, fault-tolerant access to data"
   homepage "https://xrootd.org/"
-  url "https://github.com/xrootd/xrootd/releases/download/v6.2.2/xrootd-6.2.2.tar.gz"
-  sha256 "8dfee49a75d7a30b7597c69d2f72c35c91be730a68b33e8a544e64d707aca207"
+  url "https://github.com/xrootd/xrootd/releases/download/v6.2.3/xrootd-6.2.3.tar.gz"
+  sha256 "72451cc978e40c1c91c43b900b46d15d685211a3d84c61476e737bb8a416258d"
   license "LGPL-3.0-or-later"
   compatibility_version 1
   head "https://github.com/xrootd/xrootd.git", branch: "master"
