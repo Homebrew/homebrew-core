@@ -1,8 +1,8 @@
 class Zabbix < Formula
   desc "Availability and monitoring solution"
   homepage "https://www.zabbix.com/"
-  url "https://cdn.zabbix.com/zabbix/sources/stable/8.0/zabbix-8.0.0.tar.gz"
-  sha256 "55469ac599fd1443370ecf4288655d4d62109ad3a686711c4f3e0d428338ca77"
+  url "https://cdn.zabbix.com/zabbix/sources/stable/8.0/zabbix-8.0.1.tar.gz"
+  sha256 "0e4f5255ea8b7a46898e066d4eb0b4b8c32709de6ac4d60584085b748e953d23"
   license "AGPL-3.0-only"
   head "https://github.com/zabbix/zabbix.git", branch: "master"
 
