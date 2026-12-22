@@ -23,8 +23,6 @@ class SpidermonkeyAT140 < Formula
     sha256               x86_64_linux:      "045e0e43c4fc81546b4e266c87551b9b406dcf10519ff2987c5ef83ac1f27df4"
   end
 
-  keg_only :versioned_formula
-
   depends_on "cbindgen" => :build
   depends_on "pkgconf" => :build
   depends_on "python@3.15" => :build
@@ -89,20 +87,11 @@ class SpidermonkeyAT140 < Formula
   # ERROR: Don't know how to translate x86_64-pc-linux-gnu for rustc
   patch :DATA
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
     ENV.O3 if DevelopmentTools.clang_build_version >= 1500 # lld doesn't support -Os
-
-    # Vendored encoding_rs 0.8.35 fails to build with rust 1.95 (Mask::select moved
-    # to a trait method). Use cargo's `[patch.crates-io]` to redirect to the upstream
-    # commit that fixes it (https://github.com/hsivonen/encoding_rs/pull/130).
-    File.open(".cargo/config.toml.in", "a") do |f|
-      f.puts <<~TOML
-
-        [patch.crates-io]
-        encoding_rs = { git = "https://github.com/hsivonen/encoding_rs", rev = "dc06d71cb14390433bcd5a78975cbe7a29e47333" }
-      TOML
-    end
 
     if OS.mac?
       inreplace "build/moz.configure/toolchain.configure" do |s|

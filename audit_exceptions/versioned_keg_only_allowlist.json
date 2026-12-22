@@ -44,5 +44,6 @@
   "python-tk@3.13",
   "python-tk@3.14",
   "python-tk@3.15",
+  "spidermonkey@140",
   "wxwidgets@3.2"
 ]
