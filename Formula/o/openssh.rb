@@ -22,6 +22,14 @@ class Openssh < Formula
     sha256 x86_64_linux:      "576afcac1eb216303c1a3170c5492e3e04d597a9ed920374d9e371d2d2ab997d"
   end
 
+  head do
+    url "https://github.com/openssh/openssh-portable.git", branch: "master"
+
+    depends_on "autoconf" => :build
+    depends_on "automake" => :build
+    depends_on "libtool" => :build
+  end
+
   # Please don't resubmit the keychain patch option. It will never be accepted.
   # https://archive.is/hSB6d#10%25
 
@@ -51,6 +59,8 @@ class Openssh < Formula
   def install
     ENV.append "CPPFLAGS", "-D__APPLE_SANDBOX_NAMED_EXTERNAL__" if OS.mac?
 
+    system "autoreconf", "--force", "--install", "--verbose" if build.head?
+
     openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --sysconfdir=#{etc}/ssh
@@ -66,6 +76,10 @@ class Openssh < Formula
 
     system "./configure", *args, *std_configure_args
     system "make"
+
+    # Don't hardcode Cellar paths in configuration files
+    inreplace "sshd_config.out", prefix, opt_prefix
+
     ENV.deparallelize
     system "make", "install-nokeys"
 
@@ -76,9 +90,6 @@ class Openssh < Formula
 
     buildpath.install resource("com.openssh.sshd.sb")
     (etc/"ssh").install "com.openssh.sshd.sb" => "org.openssh.sshd.sb"
-
-    # Don't hardcode Cellar paths in configuration files
-    inreplace etc/"ssh/sshd_config", prefix, opt_prefix
   end
 
   post_install_steps do
