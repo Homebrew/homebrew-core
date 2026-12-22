@@ -6,15 +6,15 @@ class TrezorAgent < Formula
   url "https://files.pythonhosted.org/packages/d9/b1/e533c417259dc112a067226d4c95cb772d7c090b696a61a065e1e41429d6/trezor_agent-0.13.0.tar.gz"
   sha256 "f3324a7c5708db0e40682e272720f5d9e9dac7b62281ee740ee7825e6a23e8ff"
   license "LGPL-3.0-only"
-  revision 5
+  revision 6
 
   bottle do
-    manifest_sha256 "b660591e7e052ccfbe8544e485d0892c48346d2d92e1677b7aac13702d7fed59"
-    sha256 cellar: :any, arm64_golden_gate: "7166da3a3bc622a3a3e9065bbb0780983b9b246e4faaa2fa98b251ee4dd25a3e"
-    sha256 cellar: :any, arm64_tahoe:       "32b8a773f3da33c82c4c6ec1b7df0745ffa349cc87c4be6fd944f8dbe01344c6"
-    sha256 cellar: :any, arm64_sequoia:     "c12d55b3002e18babe47c5c7507c77ba5c3156a4dd6dd33e1ed85a86ffaff77e"
-    sha256 cellar: :any, arm64_linux:       "b434faa705c1c505c4ae667ce8850cd3717fd6252b04a82e4370c963aa0634fa"
-    sha256 cellar: :any, x86_64_linux:      "8d68be4bb5a7ddca651e23d41f9f2deaf224081a9c2b6b00685b0e30af4d0fc9"
+    manifest_sha256 "c81004d2bfe946ffa316b567663fe3454c15e5c4af955a6476a4d790b521543a"
+    sha256 cellar: :any, arm64_golden_gate: "96ba5b1ef7ba27808b6ce8771f88a91e1b376cd70b0204e7e7c869ea3cda044c"
+    sha256 cellar: :any, arm64_tahoe:       "f5c2b1baa4ac782c8830841320fa6bad0b4e63f5113c29a5c773a3d53a158b3f"
+    sha256 cellar: :any, arm64_sequoia:     "3a3e5b17838d5235e78909366eaf686ee0863e35c5384f71216fc1c24a8c7c3d"
+    sha256 cellar: :any, arm64_linux:       "0473dd795326019820f495a28ae1fccb5c499da50baea6e994c11c28df4421fb"
+    sha256 cellar: :any, x86_64_linux:      "5d67cb12958c7052375f1282b29ecc921a84f5e1f5802728db31c1524b157450"
   end
 
   depends_on "pkgconf" => :build # for hidapi resource
@@ -65,18 +65,18 @@ class TrezorAgent < Formula
   end
 
   resource "docutils" do
-    url "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
-    sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
+    url "https://files.pythonhosted.org/packages/7b/23/ea3a45c92502f5ce03735e02bbd9ce2f140817a0768f728cfa7307f7acc5/docutils-0.23.2.tar.gz"
+    sha256 "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee"
   end
 
   resource "hidapi" do
-    url "https://files.pythonhosted.org/packages/74/f6/caad9ed701fbb9223eb9e0b41a5514390769b4cb3084a2704ab69e9df0fe/hidapi-0.15.0.tar.gz"
-    sha256 "ecbc265cbe8b7b88755f421e0ba25f084091ec550c2b90ff9e8ddd4fcd540311"
+    url "https://files.pythonhosted.org/packages/c0/9a/ee9ba032dd4461652ed0e4b58db9da04a6747f79a5841a0c0fc5ae1def67/hidapi-0.16.0.tar.gz"
+    sha256 "b5c05863d2beacd47a859b2ea161852e5b7e08ef18430fe8f305ec5283132cdc"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jaraco-classes" do
@@ -140,8 +140,8 @@ class TrezorAgent < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pymsgbox" do
@@ -170,8 +170,8 @@ class TrezorAgent < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
-    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
+    url "https://files.pythonhosted.org/packages/bd/06/bef2db55012e56fc92c0fa9dd29feb5f2af4936a0e171c54d30949ff47ce/semver-3.2.2.tar.gz"
+    sha256 "ac792a1e542488942e6f13c86a5357c32aa2563a7c5f40b05fd5ff6ef6049dc1"
   end
 
   resource "shamir-mnemonic" do
@@ -200,8 +200,8 @@ class TrezorAgent < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "wheel" do
