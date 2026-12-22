@@ -1,8 +1,8 @@
 class Xcinfo < Formula
   desc "Tool to get information about and install available Xcode versions"
   homepage "https://github.com/XcodeReleasesOrg/xcinfo"
-  url "https://github.com/XcodeReleasesOrg/xcinfo/archive/refs/tags/2.1.0.tar.gz"
-  sha256 "4e40836ceaff4a3f96c15244fc18be8fcaed1ca55f769fcec53b4ace354cf21d"
+  url "https://github.com/XcodeReleasesOrg/xcinfo/archive/refs/tags/3.0.0.tar.gz"
+  sha256 "00706f8cb69c36db3e3d99b10d2520adbbd046a63e568e91c9b8461ce84e1337"
   license "LGPL-3.0-only"
   head "https://github.com/XcodeReleasesOrg/xcinfo.git", branch: "master"
 
