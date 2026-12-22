@@ -3,19 +3,18 @@ class Pymupdf < Formula
 
   desc "Python bindings for the PDF toolkit and renderer MuPDF"
   homepage "https://pymupdf.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/a9/c5/25a5e7d63224bece0196207ab3e8f300abcd079051a79447be370d387e02/pymupdf-2.2.tar.gz"
-  sha256 "593ad37f814496e359dea5c4d7532856842988bf35320cb3e25d03e9438ae236"
+  url "https://files.pythonhosted.org/packages/55/d5/4e1626771ae35ac35e5b26672fbd1e599b7aac6d57697136bc0336bbd61d/pymupdf-2.3.tar.gz"
+  sha256 "607f9569ee023828625fe97fe3e2529a111a9e82841b33f3398acfa742cfca87"
   license "AGPL-3.0-only"
-  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "621a046ab0d2226bb7bab80dca420e9ef313c254d8d1031dd6e25e24b21beaf0"
-    sha256 cellar: :any, arm64_golden_gate: "30525f7999fa45cb0b084ea108259503af893480abb2a23ca6619f6c5d991632"
-    sha256 cellar: :any, arm64_tahoe:       "dc4bb5fc7f9abbc6ad62f3992e65bdcfb2c97c7a3a868c4b8a80cee0aecbff14"
-    sha256 cellar: :any, arm64_sequoia:     "548bdd5bdbe7e7969644d2d55aa9b4269cc0a659bfaa7fa8b3350ad8ea223e04"
-    sha256 cellar: :any, arm64_linux:       "7168655450732c3d4d2d4eb94a8d497421679901b50b5a0fd7bb31f614c4f46c"
-    sha256 cellar: :any, x86_64_linux:      "84ae47ef79ea360d8246aa1529f245dab16bdfb31f89c01ebe85c9f4741b491f"
+    manifest_sha256 "155adbea8b444197e3949be0b7fbc1fd24bb42c405af12f0e3f3cdf24367cdd5"
+    sha256 cellar: :any, arm64_golden_gate: "d8c8681761e59666783970fb78f0dca1aff623c1e4b7411167588dce8d2349fa"
+    sha256 cellar: :any, arm64_tahoe:       "2d1f0e83845613b4044cd99cb1b6a71e4a236d6f3b6a1f9630ac37f42d395b70"
+    sha256 cellar: :any, arm64_sequoia:     "a2b7e45a95518171264061f0457e103e4b97d2f5844e6c0db99e4c43b7fa1165"
+    sha256 cellar: :any, arm64_linux:       "8ae04a2bb61ec6cef9bbd1db87ec637a15831cb865fc19701dbc3f5449d14dab"
+    sha256 cellar: :any, x86_64_linux:      "0f9937c59086de0bce0ba7d6e7c00ae51ee5feb2798fd6643ae39307862a07e1"
   end
 
   depends_on "freetype" => :build
