@@ -29,6 +29,11 @@ class Irrtoolset < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "b03e7fcf28c8481e33209b35b08bac6d1293240ea1f7d71714c3bce19ee98b88"
   end
 
+  # Upstream recommends `bgpq4` as a replacement
+  # https://github.com/irrtoolset/irrtoolset/blob/master/README.md#summary
+  deprecate! date: "2026-12-22", because: :repo_archived, replacement_formula: "bgpq4"
+  disable! date: "2027-12-22", because: :repo_archived, replacement_formula: "bgpq4"
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "bison" => :build # Uses newer syntax than system Bison supports
