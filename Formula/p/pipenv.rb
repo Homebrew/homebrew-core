@@ -3,8 +3,8 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/9a/ef/d8cbb1edc7eab4ddc6551a96ca560e888c8d4d71ba57bfbe1a2cf6df03a0/pipenv-2026.14.2.tar.gz"
-  sha256 "48967b558a57273751676aefccd60c2f4b2ffc1fc29986fe3485165583126659"
+  url "https://files.pythonhosted.org/packages/30/f5/512284ee3ba554f0cfb680934a3e67114143125ba732278401bade6882dd/pipenv-2026.14.3.tar.gz"
+  sha256 "a7e9b8ba9b55fe9d930b1b72d652da7835cc531f168327c1707fda396a70ecf1"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
@@ -25,8 +25,8 @@ class Pipenv < Formula
                 exclude_packages: "certifi"
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
-    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
+    url "https://files.pythonhosted.org/packages/81/49/ed5eda857def796df933e7f09e44af15f585408f5baa80fe0415197ff751/argcomplete-3.9.3.tar.gz"
+    sha256 "4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"
   end
 
   resource "distlib" do
