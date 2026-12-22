@@ -1,8 +1,8 @@
 class Autobrr < Formula
   desc "Modern, easy to use download automation for torrents and usenet"
   homepage "https://autobrr.com/"
-  url "https://github.com/autobrr/autobrr/archive/refs/tags/v1.93.0.tar.gz"
-  sha256 "06a09730066f1aaea260df215bc64e646d703ec2be99fe6c808f235ec40739ae"
+  url "https://github.com/autobrr/autobrr/archive/refs/tags/v1.94.0.tar.gz"
+  sha256 "9b28b037ad05505d626c534048c252d6e85edb0d1513d425e129e74d851fb05d"
   license "GPL-2.0-or-later"
   head "https://github.com/autobrr/autobrr.git", branch: "develop"
 
