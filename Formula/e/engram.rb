@@ -1,8 +1,8 @@
 class Engram < Formula
   desc "Persistent memory system for AI coding agents"
   homepage "https://engram.gentlemanprogramming.com/"
-  url "https://github.com/Gentleman-Programming/engram/archive/refs/tags/v3.8.0.tar.gz"
-  sha256 "2e319bf81fef8733310bb224be4131f0d617538b8587d191c94b5a9c99513973"
+  url "https://github.com/Gentleman-Programming/engram/archive/refs/tags/v3.9.0.tar.gz"
+  sha256 "c51d5a1bfd2873d05c1f632914c9c382c0e62b583b738f1aa61060256693ee97"
   license "MIT"
   head "https://github.com/Gentleman-Programming/engram.git", branch: "main"
 
