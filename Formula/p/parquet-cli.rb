@@ -21,6 +21,8 @@ class ParquetCli < Formula
   # https://issues.apache.org/jira/browse/HADOOP-19212
   depends_on "openjdk@21"
 
+  allow_network_access! :build
+
   def install
     cd "parquet-cli" do
       system "mvn", "clean", "package", "-DskipTests=true"
