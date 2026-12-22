@@ -1,8 +1,8 @@
 class PodmanTui < Formula
   desc "Podman Terminal User Interface"
   homepage "https://github.com/containers/podman-tui"
-  url "https://github.com/containers/podman-tui/archive/refs/tags/v1.11.3.tar.gz"
-  sha256 "55c7dd30cf106995361bfeb55d1f74f20d8a603a7cbbd3a03a4a8cdcc35aa6da"
+  url "https://github.com/containers/podman-tui/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "4663b2f026f8adccf95fb6ed72562078f86c1f8799322083de06e94f871aa7d2"
   license "Apache-2.0"
   head "https://github.com/containers/podman-tui.git", branch: "main"
 
