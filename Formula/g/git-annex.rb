@@ -1,8 +1,8 @@
 class GitAnnex < Formula
   desc "Manage files with git without checking in file contents"
   homepage "https://git-annex.branchable.com/"
-  url "https://hackage.haskell.org/package/git-annex-10.20261215/git-annex-10.20261215.tar.gz"
-  sha256 "0b09dff6c1d42f053042501fb41f15d26e4fc55e10f92adb2a6875fdedd2b7bf"
+  url "https://hackage.haskell.org/package/git-annex-10.20261221/git-annex-10.20261221.tar.gz"
+  sha256 "b51989bf0acb43a919e333dccadabb8ff8e439bd9a71f8ab31188805c8c5373c"
   license all_of: ["AGPL-3.0-or-later", "BSD-2-Clause", "BSD-3-Clause",
                    "GPL-2.0-only", "GPL-3.0-or-later", "MIT"]
   compatibility_version 1
@@ -14,12 +14,12 @@ class GitAnnex < Formula
   end
 
   bottle do
-    manifest_sha256 "fd015557d4aaf98107262cb0244acd9aa75b4a1d024e251c004da230016d60bf"
-    sha256 cellar: :any, arm64_golden_gate: "97bec30a41816af3c5800a8829e1427415e2bc89ae1ee79992c8b9e9dee61545"
-    sha256 cellar: :any, arm64_tahoe:       "eba2034558cd135ab216271bfb967a384f98dfe1d1716d4222acc1851f2af17b"
-    sha256 cellar: :any, arm64_sequoia:     "5c0ee00124e1f8982fdb3756d9a82dcca42f959a292525eae5994cb216f83c70"
-    sha256 cellar: :any, arm64_linux:       "5a246badcfe9d58f675d745d1c440c6fdfb23ac02414ad97cb486d2c0174a0bf"
-    sha256 cellar: :any, x86_64_linux:      "a240fc65b052f9b0198b2caf6a24fa057a21e1ed07398e7b49965d91925945d6"
+    manifest_sha256 "a3f893f7a816b3c5d8a8d4547b08718dd03ce1f13d54a124c9780e7f028a19ee"
+    sha256 cellar: :any, arm64_golden_gate: "d63d0308f4e593974eb97b7854faf957ecd6ff2f90739f670a41c73e7d2dc58b"
+    sha256 cellar: :any, arm64_tahoe:       "8f6cef39bf403d56bd066667a1dc201e6e65a10c4b5d4cd19b1e91f227a13164"
+    sha256 cellar: :any, arm64_sequoia:     "3d490b1605edab90184fc0a35bfc46a906e3d58ab9f48fe744eadeded13e4e29"
+    sha256 cellar: :any, arm64_linux:       "4fb921da9b1547bf8f104a2d33fab7c7f3fe510a93ef8dc8ce58fc198643c28c"
+    sha256 cellar: :any, x86_64_linux:      "105f2a0b2abf3f48b57d72b8adc73c91fdc669879715bd87116043f7cdef88a0"
   end
 
   depends_on "cabal-install" => :build
