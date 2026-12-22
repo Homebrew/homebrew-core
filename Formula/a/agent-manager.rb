@@ -1,8 +1,8 @@
 class AgentManager < Formula
   desc "Run Claude Code, Codex, OpenCode and other AI coding agents in tmux"
   homepage "https://agent-manager.dev/"
-  url "https://github.com/YoanWai/agent-manager/archive/refs/tags/v0.50.0.tar.gz"
-  sha256 "5a1ba8f72ccefc0ccb03a0a19db1f9e9c20c9374f848d14d73035f45e5258c86"
+  url "https://github.com/YoanWai/agent-manager/archive/refs/tags/v0.51.0.tar.gz"
+  sha256 "21acbaedde334e92fa840b26bbd372474a9f2116d894e7fc77d4de578a589bf4"
   license "Apache-2.0"
   head "https://github.com/YoanWai/agent-manager.git", branch: "main"
 
