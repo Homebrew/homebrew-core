@@ -1,18 +1,18 @@
 class ClaudeCarbon < Formula
   desc "Estimate the carbon footprint of Claude Code sessions"
   homepage "https://github.com/gwittebolle/claude-carbon"
-  url "https://github.com/gwittebolle/claude-carbon/archive/refs/tags/v1.26.0.tar.gz"
-  sha256 "3d68e3a3ab9303fe4ffd186204736e4d98467629518a307cbe847a8631f6064f"
+  url "https://github.com/gwittebolle/claude-carbon/archive/refs/tags/v1.27.0.tar.gz"
+  sha256 "febb05f33d57644f12c4f585f8de21a80212c2eb0a7e88176d48669dc99a20ca"
   license "MIT"
   head "https://github.com/gwittebolle/claude-carbon.git", branch: "main"
 
   bottle do
-    manifest_sha256 "004d22ce5abaa3c1aae902c799225595e6a2a0282cae5374f388f8c253bdcfe0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b2171d4a825cd032288219e200ce040955c671670ae54322e719e231915e5f2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3b2171d4a825cd032288219e200ce040955c671670ae54322e719e231915e5f2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3b2171d4a825cd032288219e200ce040955c671670ae54322e719e231915e5f2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d30ae52ea20f34bff141914468c188de99780d6784c3b9be0cba6b96ae54c00f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d30ae52ea20f34bff141914468c188de99780d6784c3b9be0cba6b96ae54c00f"
+    manifest_sha256 "713bbc8f19d8ea576ed17da1930a06cc97bed89ea89ea72aad95762d21769977"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0acab12b9b328923a6e106792693cd086e56441c3b5ce3507739b26fa1fca429"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0acab12b9b328923a6e106792693cd086e56441c3b5ce3507739b26fa1fca429"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0acab12b9b328923a6e106792693cd086e56441c3b5ce3507739b26fa1fca429"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "008d457f76b8acd951075c6278439853c75804cac7f330ac9f5ccd1f07096966"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "008d457f76b8acd951075c6278439853c75804cac7f330ac9f5ccd1f07096966"
   end
 
   uses_from_macos "jq", since: :sequoia
