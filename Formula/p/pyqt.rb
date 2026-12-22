@@ -7,12 +7,12 @@ class Pyqt < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "33482dc6e509d533dd8a5c7b06f924b2d5fa63ef21a1c50204fbf3a2cf154531"
-    sha256 cellar: :any, arm64_golden_gate: "ebbaf635f04ee0d982073b74ff93df0ec66c70c2609226b2bdf93f99a0c5b474"
-    sha256 cellar: :any, arm64_tahoe:       "26c1908f1bbc5e0cb6aa641cead0e037ee011a6cd0836714548457a41bb6a8ba"
-    sha256 cellar: :any, arm64_sequoia:     "206b7eb0aebd7ce610639f90ead792a61eafe5cbaeef2dd88edba3aa52a4ef5d"
-    sha256 cellar: :any, arm64_linux:       "6f0c03d219e25d4c8937782d5c20ff8fbd49df53fd116c8fafb4905f382f29a5"
-    sha256 cellar: :any, x86_64_linux:      "3a8a12c3798999423437b685dce3114c0bfcc3f6441117b91b3f9710ef355763"
+    manifest_sha256 "7a0ffbc3b267fd4726206b6decffe0c7ba65579552644fa48b3e5695972d6203"
+    sha256 cellar: :any, arm64_golden_gate: "9e626cf5fd9cad2410d58867c679f8d6a204cf748aaaf8a58dec3a65eb36de4b"
+    sha256 cellar: :any, arm64_tahoe:       "5319ef47c9648093c3bc5fad8cc0653372ea497398ca8d6bedc58ea7ae0cf33a"
+    sha256 cellar: :any, arm64_sequoia:     "52f037779e20e84df0e76fc892803fdd3aebb5b1ff72955fbf7defd21a227bbe"
+    sha256 cellar: :any, arm64_linux:       "1c0b210e9d8cc58410a1a3daaa1e69ce9398c62a8fa899db7b6b989120c050cb"
+    sha256 cellar: :any, x86_64_linux:      "80bfa784c83d57b4945418bf7edaaced9b1f647585718ec209192fef11c42ddc"
   end
 
   depends_on "pyqt-builder" => :build
