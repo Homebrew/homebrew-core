@@ -1,17 +1,17 @@
 class KimiCode < Formula
   desc "AI coding agent for your terminal"
   homepage "https://moonshotai.github.io/kimi-code/"
-  url "https://registry.npmjs.org/@moonshot-ai/kimi-code/-/kimi-code-2.10.1.tgz"
-  sha256 "ad75ded64dd595c6fa35ce6db3c2cccd2f43abf10ce34860d13971817b27fe90"
+  url "https://registry.npmjs.org/@moonshot-ai/kimi-code/-/kimi-code-2.10.2.tgz"
+  sha256 "700165bd75c38c446584e496ab9aa0ed122e92d7dcfdd72ed255a30c0d2f1828"
   license "MIT"
 
   bottle do
-    manifest_sha256 "d6984aebf8aab82934bb0b474961e7fbf767c78b84fe2a0e5e31982575edf206"
-    sha256 cellar: :any, arm64_golden_gate: "8dbf725f2c68e54f12dbcb80137e5c2ceca1bc1841c8604b4aa698c5ccc6d51f"
-    sha256 cellar: :any, arm64_tahoe:       "8dbf725f2c68e54f12dbcb80137e5c2ceca1bc1841c8604b4aa698c5ccc6d51f"
-    sha256 cellar: :any, arm64_sequoia:     "8dbf725f2c68e54f12dbcb80137e5c2ceca1bc1841c8604b4aa698c5ccc6d51f"
-    sha256 cellar: :any, arm64_linux:       "df0f8308510695afcd4fa8604043c64b1c72437fbc9a4fca9b209d33994772f9"
-    sha256 cellar: :any, x86_64_linux:      "eb23febde259c22b2805b109705b314d06bee4b7564ffe1045ea62a2d834d370"
+    manifest_sha256 "590d9f2d40766e3f1cc817ce222175fa23fd522c4b9b89f239163c71db243335"
+    sha256 cellar: :any, arm64_golden_gate: "26e785f73bc9429964828fb52bcc291e72147982140b94dc3740f6d4f6f80b2b"
+    sha256 cellar: :any, arm64_tahoe:       "26e785f73bc9429964828fb52bcc291e72147982140b94dc3740f6d4f6f80b2b"
+    sha256 cellar: :any, arm64_sequoia:     "26e785f73bc9429964828fb52bcc291e72147982140b94dc3740f6d4f6f80b2b"
+    sha256 cellar: :any, arm64_linux:       "17738431d6927ca93888c9602900e66cbe255ba6196500742ade5587e2b92f4f"
+    sha256 cellar: :any, x86_64_linux:      "184c0c4b5c2943f9d060e7637bc826ecc9c345833c64de83593724ebf87fc55e"
   end
 
   depends_on "node"
