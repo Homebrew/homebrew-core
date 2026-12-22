@@ -1,9 +1,9 @@
 class OpenshiftCli < Formula
   desc "OpenShift command-line interface tools"
   homepage "https://www.openshift.com/"
-  url "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.4/openshift-client-src.tar.gz"
+  url "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.5/openshift-client-src.tar.gz"
   # This project employs synchronized versioning so the sha256 may not change on version bumps
-  sha256 "6acdaff67c91809f3b6bcd79d60b1c9cc658454b1ffd94420af47891e067763d"
+  sha256 "856e523435f5e9336a5ea1015c31650d52c757fe9f525e2cc516c5655e8a5084"
   license "Apache-2.0"
   head "https://github.com/openshift/oc.git", shallow: false, branch: "main"
 
@@ -13,12 +13,12 @@ class OpenshiftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "7b47aa21cd232e709f38d63dfc144d81afb8c761feb6dde00a7ff91a0a6f1cb5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d16f57a0e08ff31179e85967f9c95ad2a7bcea3684e3f16dc78a0111a1e80f33"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7255c87849fe2e2937a50f6ac5df2589405a2fb362b719385f496675e56d680"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2cc3408eb37e865c935c65828bfd52af7a941592ea98bc05c66ac9ac14d0f52"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d027a30b49ef1e5044c0fe41796592eb8846937acf4d54dcef0d51cc1079112a"
-    sha256 cellar: :any,                 x86_64_linux:      "2ec7c1219502c690dcae03e3d5e6360e86bfc1fca3aff2cede93f159e06c353b"
+    manifest_sha256 "56d5053b067856b94e6b48803a45f7c4e3f8a0654a6a000db1743e47caee5b36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82eba3e2b60b44d87de9d4f91ebfbe2b877bd44a85d5111166605030a22a2254"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a26b40e2f947c5ac1990d8218d8b41fc38014b6e165d6f08d868bdad1d4c834"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d23e2accbcefc847459226a922500f82760130f65d22bead7684c824bde6226f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8ece0b1614dab4c81ed026959193b661f4f89a5218c3320bcb1304ef110fa3c0"
+    sha256 cellar: :any,                 x86_64_linux:      "9e329519bbe99eeabbad31a38dd227ab65d99763a6b5bc815b795cfee6830908"
   end
 
   depends_on "go" => :build
