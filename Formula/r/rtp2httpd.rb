@@ -7,12 +7,12 @@ class Rtp2httpd < Formula
   head "https://github.com/stackia/rtp2httpd.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5eb68974598080a53465b0dac3faf875f008dde0887538fcb0dc0cc693e19e83"
-    sha256 arm64_golden_gate: "0a5c8ccf2c236d874fbc2ee7aa978e45aa860667acab10521ff2270542f369c3"
-    sha256 arm64_tahoe:       "82e40d2fe11c5350bfee687493453e116af38e840d524561476b7bf7084605ee"
-    sha256 arm64_sequoia:     "d9e1f4b04ed160d2fb45adc74cabf0bf0c2520a731fa624276cb64d1e863c440"
-    sha256 arm64_linux:       "ebba26587104316ef99fe165bef108e800960a0451b307b462150654cba1d511"
-    sha256 x86_64_linux:      "1cbf9541b3c0b895db6bf24b9ce1944d87fd6eb26d904eae4d5627e3cd551001"
+    manifest_sha256 "f8594723c21537fcca824b9c02fa24a38bf395040e92227adf39ba8ed7af43be"
+    sha256 arm64_golden_gate: "38e06af0f4051bef08fbf5e9514a4c0c3d531d553c02cfa78b341b43ac8747fa"
+    sha256 arm64_tahoe:       "3adb56a1f1bcb676dcd96285f5194c669f2f71dcf921d48c8c01ffeb0d77f5cd"
+    sha256 arm64_sequoia:     "e47c117f4b60363159d8185fb692d23e144293e0c0c47906e79478220f752a63"
+    sha256 arm64_linux:       "0643af503cd17183558ae42444d0f7f1cee6a9b691b7b55b35da514934f7efea"
+    sha256 x86_64_linux:      "fb2d1d89e7d7ab872cb6a2ca772096c7439d283d508b30ea1af01596f83f27c7"
   end
 
   depends_on "cmake" => :build
