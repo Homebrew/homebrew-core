@@ -9,13 +9,12 @@ class Pelican < Formula
   revision 3
 
   bottle do
-    rebuild 1
-    manifest_sha256 "f4cb0234c4571fddfb26eaafe4ae71c1793771bd11475a38dd7f93272de59b07"
-    sha256 cellar: :any, arm64_golden_gate: "e4d4b234a114e63ac7918f18c23c817c9a6061f3ed342b4ff162e68ecdc23d5b"
-    sha256 cellar: :any, arm64_tahoe:       "2b256eeecbffe79c2402b59de863d0fc6aea32c53e4aa3b24e9ef9dbce3a7d04"
-    sha256 cellar: :any, arm64_sequoia:     "d68daee02086b1576fd7c06e5638dd420109def37f5fba8817e153251c9dcaca"
-    sha256 cellar: :any, arm64_linux:       "0a6e032b84fa365d5879ab943feef2c9cbf7b3be8c52403e77abc199f6a810da"
-    sha256 cellar: :any, x86_64_linux:      "94079716f3a461d29022ffecd7c44458897709d21290d5527b216b88d04c0905"
+    manifest_sha256 "771bf89c4a623bceee43a1421cf070ed8a41cdcbe50ab1a6583018a94ffc5f23"
+    sha256 cellar: :any, arm64_golden_gate: "542f1f40757b45c1765933fbf311af4082917821cfd2c1be5ac390236c016661"
+    sha256 cellar: :any, arm64_tahoe:       "b7fb9b05ac0fe1553c5abc908d3a33a0fdac8f766094ff34787d71a1cd8185b4"
+    sha256 cellar: :any, arm64_sequoia:     "f49b90ddee3bc0b45fd1870b74baf472fc785f7768907ab1e8d05573387e4bca"
+    sha256 cellar: :any, arm64_linux:       "b7756c8f8ca263d6069eff57c8c6536c9bbb148e27d20c84c314f428d03d27aa"
+    sha256 cellar: :any, x86_64_linux:      "53da94b7d488a2c044c631646a3c5d3dbc88902a76bd2d06e1f3694aca3c7db4"
   end
 
   depends_on "rust" => :build # for `watchfiles`
