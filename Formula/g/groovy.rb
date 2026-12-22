@@ -11,8 +11,8 @@ class Groovy < Formula
   end
 
   bottle do
-    manifest_sha256 "4538eaf74d7084a2122517ac65c0d48bf56c16a9e58c21060c99eedb2c4b7c4d"
-    sha256 cellar: :any_skip_relocation, all: "dc9b6c807b4ee0c0285f0df4469e864d6ec45b317e05469160b19f0712a319d5"
+    manifest_sha256 "701ff7d6e63200e9675f24a1764705779f6e36e4f93bc995fde13ba8cab53879"
+    sha256 cellar: :any_skip_relocation, all: "4b23ddc119a0d9ecd5d9ea795122122472e9a49532dc26860e4a95c583ddac41"
   end
 
   depends_on "openjdk"
