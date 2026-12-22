@@ -1,17 +1,17 @@
 class Snapraid < Formula
   desc "Backup program for disk arrays"
   homepage "https://www.snapraid.it/"
-  url "https://github.com/amadvance/snapraid/releases/download/v15.2/snapraid-15.2.tar.gz"
-  sha256 "0740169f66c506c29846a5aef57d2b11ffe5c354c5bb0ba260f2b5f328f985c5"
+  url "https://github.com/amadvance/snapraid/releases/download/v15.3/snapraid-15.3.tar.gz"
+  sha256 "2844cbfa7838dc9546ce7349820b56b4b17581d38844e899e4799a0f3abb4431"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "ee6b54b212efd1d21e84faa2a3e1a6ee6fc50ba405755bb346f3a6051a5a20c8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f64ea3fac81ce492afc84f9f11908b13d2ee840264b7fad60c2dfceb8422843"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5061ccc0b54119eafca236e7d785d6862eb414ac6354f843ae369e6864cc34c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ffa9f5a29ede49280602d252896d5508a9897be65914d8c82631e8e6f639e039"
-    sha256 cellar: :any,                 arm64_linux:       "60283ee633221dcd64c1e3b3e74f9d2f358fa2e84fb04be15737ab8db415a3b0"
-    sha256 cellar: :any,                 x86_64_linux:      "5e2ddeb564d2ad1f0f75039816278098ec984e463c3fbba3ff46c7ade1c44cc2"
+    manifest_sha256 "1e984de6330d64ea74f2561aed4911ab9e25ef8a2beab683ca26b6efa7257961"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca171a91dfd9fa884008e7effccaa1b84dc48ea9e0146eba917b94220ac241de"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "acf49f0933c4c725d4ac707ad11aa1d6abf1d252f641a42a780cb384b4c23d48"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63f28685bdda6c40fe4d141d4a7e977325e7130df4edb87866b08a41740109f4"
+    sha256 cellar: :any,                 arm64_linux:       "04532f6326d477cec59322847334f3ff30181ed0c8e491bf331786fcbfbb999f"
+    sha256 cellar: :any,                 x86_64_linux:      "b411241692ffcfd45337f5f1cf386b09dbc1b147495a80e1388bdf6fc7806194"
   end
 
   head do
