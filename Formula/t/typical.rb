@@ -6,12 +6,13 @@ class Typical < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ddaa22dde0c2deacbe9799ce0e5473dcefea547856a307f2f47624f821987abf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f520fb021dd8c7ec9f2c0c3474574766368ab9397b977a33899d8589e239bda8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a227feb341ad7cef255147c7712b4e529c9eb4fdefcd4235d7c3bff74596dfd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "62362548541c1493571c37904212c4a9e8528d9457ddc875fe47c3910adc3d9a"
-    sha256 cellar: :any,                 arm64_linux:       "f7c1676d157649bf09b5feefa968ee08a77691577a13151e7a3e6153c6b8c545"
-    sha256 cellar: :any,                 x86_64_linux:      "2ea232bd56805f60cd190c2489984ed28a2018d81de7b3ebfc848f8e13c38491"
+    rebuild 1
+    manifest_sha256 "de52e24ab2d5827f24cdec5b8cd729bb7ae83c7ed5b1d7eba0b63effc66dd928"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "35f4b32655d9304e5190e0fd096edbd83873b1eb2c8f413998e0005f47c6f449"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2799dcf72b281c4b558746bf2f0ce5da152690e3746913f92ca90c8396186919"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7e714dd738b825bcd03bdc30ebe1633ce6c45b2ec741743a2b4bea5934371177"
+    sha256 cellar: :any,                 arm64_linux:       "979f640a0f69b1bd12b01419edfcc7cae70d2ffc6312a583f11a597cfbd7aa5a"
+    sha256 cellar: :any,                 x86_64_linux:      "94899bcd157d7a55c17b26eb414bfd968361fa19217e40d8811c138de2bbbf3a"
   end
 
   depends_on "rust" => :build
@@ -24,6 +25,7 @@ class Typical < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/typical.1"
   end
 
   test do
