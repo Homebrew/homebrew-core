@@ -9,13 +9,12 @@ class Esbonio < Formula
   revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7be92819a47aad376168b96de9194bf6340194d3a2ddeb96ee96ebe1f3b49a96"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "278831a9f7ef18b32165461987eb4293d9ae26e6933c152e976774a4314506e9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4de7dff017cf56b5463b1fa7a2ab744eea8c9e45df515dd74fcb738c5eae903f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "183da30c35fba7960d5aae46e549fa85ddf5578223d1667b830293982f388fb6"
-    sha256 cellar: :any,                 arm64_linux:       "dbaa8ed7b88b739f3fb1ffb9ba55d113364b7b77e56bcbb96233c699b8a6f148"
-    sha256 cellar: :any,                 x86_64_linux:      "94fe365da023c42d0882f9026f48ec00e3f0b84ab92824a652f1499a1e88fab8"
+    manifest_sha256 "c5ba9d4beae7f5d792dc172737cc4c0bb26004b90fe9cab463c5c629bdc42763"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "425d39d856378c4162a604f48a5713bd59c155377e0211f9f96926b4f821529a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "67ddf711d540b159c9647170d4f2c3fec3dc70ce51cd5c69979e3b63894567dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4981c1b2884db8cff5a273dd3965604053b2a1fe48ccb4cb15be8c3aaab0b1fe"
+    sha256 cellar: :any,                 arm64_linux:       "57ce5e5f078dd6bcd218d1e8ad68cd51932beebff616b01e162142316c50accd"
+    sha256 cellar: :any,                 x86_64_linux:      "e3c31f5596835765c0a4c4ab9b79a2a1b351c47e1b3a17ee0cd206ea7ac3ddd7"
   end
 
   depends_on "rust" => :build # for platformdirs > python-sbom-backend > uv_build > maturin
