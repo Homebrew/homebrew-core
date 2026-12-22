@@ -8,12 +8,12 @@ class Pylint < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "fcaf6b0d75508be4464a52587c3c79362e756eb93a8d21693d6794c2d8ab4a58"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52f508f3dc29fefbe84e2386d496218f328307cc5b43097a509179869f67e227"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52f508f3dc29fefbe84e2386d496218f328307cc5b43097a509179869f67e227"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52f508f3dc29fefbe84e2386d496218f328307cc5b43097a509179869f67e227"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "03ea32bbbe1c2bc37135342fb0d8f1e2fd7169d6d5cc187cbb4c27f61cdf3a02"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "03ea32bbbe1c2bc37135342fb0d8f1e2fd7169d6d5cc187cbb4c27f61cdf3a02"
+    manifest_sha256 "2c67f94ca1dc0fe3e90a968f0e95f96da833de392d891f29941d556608b61769"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe4487e396538b9138cb0f49935239a7d2f4b6c9f22a52c46fda1967b056067e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fe4487e396538b9138cb0f49935239a7d2f4b6c9f22a52c46fda1967b056067e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fe4487e396538b9138cb0f49935239a7d2f4b6c9f22a52c46fda1967b056067e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "230c78e4e9c4f4c176717a6d67f6ab17e5a591b6be3186eb7edfbe84a3257291"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "230c78e4e9c4f4c176717a6d67f6ab17e5a591b6be3186eb7edfbe84a3257291"
   end
 
   depends_on "rust" => :build # for `isort`
