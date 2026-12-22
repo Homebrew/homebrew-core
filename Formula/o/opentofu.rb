@@ -1,8 +1,8 @@
 class Opentofu < Formula
   desc "Drop-in replacement for Terraform. Infrastructure as Code Tool"
   homepage "https://opentofu.org/"
-  url "https://github.com/opentofu/opentofu/archive/refs/tags/v1.13.12.tar.gz"
-  sha256 "f50b8eeb3b017477484ca6de1b628a0a031dac70a0b7ce585cde81c480ce2b3c"
+  url "https://github.com/opentofu/opentofu/archive/refs/tags/v1.13.13.tar.gz"
+  sha256 "a2c28128e38dabc5f0bf9c3de4ae02128cc9cf9be47b041ecfcc77b1d48e35b7"
   license "MPL-2.0"
   compatibility_version 1
   head "https://github.com/opentofu/opentofu.git", branch: "main"
