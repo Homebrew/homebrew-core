@@ -1,8 +1,8 @@
 class Xray < Formula
   desc "Platform for building proxies to bypass network restrictions"
   homepage "https://xtls.github.io/"
-  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.11.9.tar.gz"
-  sha256 "d5a47bed1b85e1cdfe3cb2f88a02e2db7144f0f8bee541d20b84fafa8fdf6c8d"
+  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.12.22.tar.gz"
+  sha256 "afc60fed6a42fe60e9206ebf29a3137a84367ab7df68c9e99dee5acbd8e9152f"
   license all_of: ["MPL-2.0", "CC-BY-SA-4.0"]
   head "https://github.com/XTLS/Xray-core.git", branch: "main"
 
@@ -12,20 +12,20 @@ class Xray < Formula
   end
 
   bottle do
-    manifest_sha256 "e19078af3a35d3bddced4e73737346290705bc26e36a1c379f62c034e16f7865"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a8c10206281cc0843d67f694c3c1ca381ed160444c1a422a031235e93ada0d6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a8c10206281cc0843d67f694c3c1ca381ed160444c1a422a031235e93ada0d6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a8c10206281cc0843d67f694c3c1ca381ed160444c1a422a031235e93ada0d6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7d94fab621dc45557871d9f34f9fbec3caa6bcb3f4d20bd99a07938da06b4735"
-    sha256 cellar: :any,                 x86_64_linux:      "2baa19a52a058aef57419dddafc59a8f75e9fb237feb5f81d4778e006a996bf8"
+    manifest_sha256 "7cadbb4085e25a455fef7ce30359ea8b124dab1c1017e9cd55edd5502ef6817c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e4b3bf8b60a312b0026db233bb5483f7a8b02f7802081e9d15e10f306dc3cf81"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e4b3bf8b60a312b0026db233bb5483f7a8b02f7802081e9d15e10f306dc3cf81"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e4b3bf8b60a312b0026db233bb5483f7a8b02f7802081e9d15e10f306dc3cf81"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "20579adb6c9fdf8d22a9de45eace1e6c1ac8a5f0d19c4f7b78a60654fcfb1d80"
+    sha256 cellar: :any,                 x86_64_linux:      "95cfe61865a8d58df68a9daf41ef5c5bff22ddd1403ca06800f6aadc5c0cc4be"
   end
 
   depends_on "go" => :build
 
   resource "geoip" do
-    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261108215333/geoip-lite.dat"
-    version "20261108215333"
-    sha256 "283119b5c7679d3cc9a750e1b6da693ecfd42e5d5036b57f0c2d0505f76e36f4"
+    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261222001533/geoip-lite.dat"
+    version "20261222001533"
+    sha256 "0e5380f9386523be10408024796895cf020c723f5983beb16776ea6db697ed6a"
 
     livecheck do
       url :url
@@ -33,9 +33,9 @@ class Xray < Formula
   end
 
   resource "geosite" do
-    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261108215333/geosite.dat"
-    version "20261108215333"
-    sha256 "daaae9760ab5e687845817967257a6e9883d42ac9c09f4b774a32bd5cb39b4d7"
+    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261222001533/geosite.dat"
+    version "20261222001533"
+    sha256 "4abb2103fb786456108124e82271ea99ca6f9dd109937f33e7181da614f295ba"
 
     livecheck do
       url :url
@@ -44,8 +44,8 @@ class Xray < Formula
 
   resource "example_config" do
     # borrow v2ray example config
-    url "https://raw.githubusercontent.com/v2fly/v2ray-core/v5.56.0/release/config/config.json"
-    sha256 "15a66415d72df4cd77fcd037121f36604db244dcfa7d45d82a0c33de065c6a87"
+    url "https://raw.githubusercontent.com/v2fly/v2ray-core/v5.57.2/release/config/config.json"
+    sha256 "53b8028f525e728e1a5ee5a58854081701779e5b6c174a345458a9ffbf8524fe"
 
     livecheck do
       url "https://github.com/v2fly/v2ray-core.git"
