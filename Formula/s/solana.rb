@@ -28,6 +28,12 @@ class Solana < Formula
 
   uses_from_macos "bzip2"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     # Work around librocksdb-sys build failure with Apple libclang, "Library not loaded: @rpath/libclang.dylib"
     ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm").to_s if OS.mac?
@@ -43,10 +49,7 @@ class Solana < Formula
       validator
       watchtower
     ]
-    bins_dcou = %w[
-      ledger-tool
-    ]
-    (bins + bins_dcou).each do |bin|
+    bins.each do |bin|
       system "cargo", "install", "--no-default-features", *std_cargo_args(path: bin)
     end
 
