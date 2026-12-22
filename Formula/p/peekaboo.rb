@@ -2,8 +2,8 @@ class Peekaboo < Formula
   desc "macOS screen capture, accessibility inspection and UI automation"
   homepage "https://peekaboo.sh/"
   url "https://github.com/openclaw/Peekaboo.git",
-      tag:      "v4.10.0",
-      revision: "c409a8f6adf99a142af54cf6bfe11172d2fc7855"
+      tag:      "v4.11.0",
+      revision: "52002faaa63269a2a7a7d2347c752c5d1164c301"
   license "MIT"
   head "https://github.com/openclaw/Peekaboo.git", branch: "main"
 
