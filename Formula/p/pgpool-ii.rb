@@ -1,8 +1,8 @@
 class PgpoolIi < Formula
   desc "PostgreSQL connection pool server"
   homepage "https://www.pgpool.net/mediawiki/index.php/Main_Page"
-  url "https://www.pgpool.net/source/pgpool-II-4.7.4.tar.gz"
-  sha256 "72de1c034332c70de29a10c43100031798864c418f5a33160919cb65e2695d9e"
+  url "https://www.pgpool.net/source/pgpool-II-4.8.0.tar.gz"
+  sha256 "e8e600eba39b08eee8331a2f1f040a45da9d3b90fd9c01d76d36e5498f795395"
   license all_of: ["HPND", "ISC"] # ISC is only for src/utils/strlcpy.c
 
   livecheck do
