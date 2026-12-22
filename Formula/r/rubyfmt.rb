@@ -1,8 +1,8 @@
 class Rubyfmt < Formula
   desc "Ruby autoformatter"
   homepage "https://forge.external.talenet.org/fable/rubyfmt"
-  url "https://forge.external.talenet.org/fable/rubyfmt/archive/v0.15.0.tar.gz"
-  sha256 "461bd404269e319966d92f0d4e11d93430e0ca2175f61551263e958bac50659d"
+  url "https://forge.external.talenet.org/fable/rubyfmt/archive/v1.0.0.tar.gz"
+  sha256 "a8855aa0617aca6bf0ff4790defc9a37a2285cae39e1d5a5bcec6e06ec5ad51e"
   license "MIT"
   head "https://forge.external.talenet.org/fable/rubyfmt.git", branch: "trunk"
 
@@ -16,12 +16,12 @@ class Rubyfmt < Formula
   end
 
   bottle do
-    manifest_sha256 "f54e4b04ef1d497982abe9105a5fdc1f84901acba79c7afb565dfc0486f120aa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed73ee0876faa0f21e7e5a04107f3337d43817b8e331778def870ab38cd5bc5f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2805da573d5f50dd7ee538a88e757c59b7546245b2b040548c644fb406e0e366"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d7b1f1f214f703c90bfd132bb90135a68546ab13b727c31e3981b35d454c68f1"
-    sha256 cellar: :any,                 arm64_linux:       "cfac2aeeba5417a5038e0069e0e791be8653b28c4a63e1e1795249da60171847"
-    sha256 cellar: :any,                 x86_64_linux:      "863e40a8ec2635f021f6d1980fd7ceb643bdfe0cf7279459aaea49da7428a42f"
+    manifest_sha256 "8d1df98e3c874a1dfa92cdf3ba9920f71944558ef9afbbf63fe2298c12639f99"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69e68e1ddfc46e2d156df6b468e453864932c7f896712d81bfd17e9a46f0f95a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "660b95e4249edb3c06a55d9010769a33970ff8519404ba59ddf711b4d78d99c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bde10b8a968ded7b0531e589ab219ac50ebb30035dcfc58f642e940da4442732"
+    sha256 cellar: :any,                 arm64_linux:       "88e84d8f008c9b9e727281172def010db5aede49ed7b1e18f77ba3a3aa0988c5"
+    sha256 cellar: :any,                 x86_64_linux:      "001a1a9b3dad3ebff1b9e0f00432f25d713f2d1f259554f6862f5266a5a6958f"
   end
 
   depends_on "rust" => :build
