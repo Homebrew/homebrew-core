@@ -1,6 +1,6 @@
 class Tldx < Formula
-  desc "Domain Availability Research Tool"
-  homepage "https://brandonyoung.dev/blog/introducing-tldx/"
+  desc "Generate domain names from keywords and check their availability"
+  homepage "https://tldx.brandonyoung.dev"
   url "https://github.com/brandonyoungdev/tldx/archive/refs/tags/v1.7.0.tar.gz"
   sha256 "e9094b82beb0c9c7580f937886c8433fcf43f63287156b1fa9a445f9249b849d"
   license "Apache-2.0"
