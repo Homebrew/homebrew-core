@@ -1,8 +1,8 @@
 class Xfr < Formula
   desc "Modern network bandwidth testing with TUI"
   homepage "https://github.com/lance0/xfr"
-  url "https://github.com/lance0/xfr/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "7e7829ddcc08d5c023b805b5f5d1fcdf710b9092c5a97683b6e339d62ef0bfb2"
+  url "https://github.com/lance0/xfr/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "c849e97321dcf0538f3eebba04a275b95f7a70c35c6557f8cdb9d0f86481ea3b"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/lance0/xfr.git", branch: "master"
 
