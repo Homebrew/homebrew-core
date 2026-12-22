@@ -1,8 +1,8 @@
 class Ppsspp < Formula
   desc "PlayStation Portable emulator"
   homepage "https://ppsspp.org/"
-  url "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/ppsspp-2.0.1.tar.xz"
-  sha256 "a06ddc7820e0a411bfd55eef87a2a9d5508a1d01aec70b4825e361fc87b0e196"
+  url "https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/ppsspp-2.0.2.tar.xz"
+  sha256 "e3d26045861453796908c3319fef7e2ffd55ebe8af269b8dfc903f1206849462"
   license all_of: ["GPL-2.0-or-later", "BSD-3-Clause"]
   head "https://github.com/hrydgard/ppsspp.git", branch: "master"
 
