@@ -6,22 +6,24 @@ class Seam < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "40563eeb70d64e3fa7ee9b83aee7f2783ae341e213300a81a7f80cfe0f9582e6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca5a76e401f5caa10dace0ce0825c2a2c1c97f47179d45fa6daf8cd7bb097479"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc13660b60a91ff2b19d955036f41988d163f5fdf94ae85658cc199e101bc43c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "482f342bb91dd0e85dc5efdd31e26c4837eacd705ede090b5183568e30286110"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d7a75e2996a3a8b681e53d06f86e672ee19154dcc67df112b7fa03d0135f6d13"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "409012f01911a7b55ae85ad2503f49bf664c05627adc25dcce6d4478e6745b87"
+    rebuild 1
+    manifest_sha256 "c7fad27250aa30292e84f39a51a9aaab91ed8be1afa9e970a25cfc517ed81e14"
+    sha256 cellar: :any_skip_relocation, all: "37aded1400702712ec8fc0cd8968f2e0c2264181c84c8b1f078ebae983fead53"
   end
 
   depends_on "node"
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Optional dependencies include `@anthropic-ai` packages
     # which uses proprietary license.
-    (libexec/"seam").install buildpath.children
+    system "npm", "install", "--omit=optional", "--omit=dev", "--legacy-peer-deps", *std_npm_args(prefix: false)
+  end
+
+  def install
+    (libexec/"seam").install Dir["*"] # exclude .brew_home
     cd libexec/"seam" do
-      system "npm", "install", "--omit=optional", "--omit=dev", "--legacy-peer-deps", *std_npm_args(prefix: false)
       with_env(npm_config_prefix: libexec) do
         system "npm", "link"
       end
