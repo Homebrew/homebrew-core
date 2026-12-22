@@ -4,6 +4,7 @@ class Ryelang < Formula
   url "https://github.com/refaktor/rye/archive/refs/tags/v0.2.87.tar.gz"
   sha256 "fddd98ca722f6ad3eab0198e0526b61c71c194b8624d059bc298ba45e6050aa0"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/refaktor/rye.git", branch: "main"
 
   livecheck do
@@ -31,7 +32,7 @@ class Ryelang < Formula
   end
 
   def install
-    ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
+    ENV["CGO_ENABLED"] = "0"
 
     ldflags = %W[-X github.com/refaktor/rye/runner.Version=#{version}]
 
