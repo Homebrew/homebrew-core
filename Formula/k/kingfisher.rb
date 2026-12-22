@@ -7,12 +7,12 @@ class Kingfisher < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "00221f00c19a658893290b5bf6fce540bfa63ad7e0bb51028971722bb0d92471"
-    sha256 cellar: :any, arm64_golden_gate: "177ab1bed2b864d73be99f63a44d01fb479363131da6ea3bdfaf61c3975888d1"
-    sha256 cellar: :any, arm64_tahoe:       "2de23b09a413e0c9a36b3c27c93f3a6d678e190a5112804808dae644ae30b942"
-    sha256 cellar: :any, arm64_sequoia:     "5dbc12e8bae4f78baab6f3db2df80944bcae50e7462df78a01c8a19a8a62c003"
-    sha256 cellar: :any, arm64_linux:       "c1fbc244a7423f925f3f3086000ea0b402bed8624f752d81d31ee34b65c4e4c1"
-    sha256 cellar: :any, x86_64_linux:      "beccef7b0c48a064069baf4d40b1da1f350dbc8b4eb46e4e0d47d3d69a562e98"
+    manifest_sha256 "dbb515b23e3fd304748afa0cb70a1d918c368f29003ec21d49380380246e8e84"
+    sha256 cellar: :any, arm64_golden_gate: "ad6580ac47d743e93d2670cbf3d28d787d2d491453d7e67b163166cc47b5fa1b"
+    sha256 cellar: :any, arm64_tahoe:       "219ea8f7f62a7ee3e926482232c9b287e04f52a063dea6533588fd05f35c1fbb"
+    sha256 cellar: :any, arm64_sequoia:     "f3a58ca2cb86cc82e8aaa60138121f0f1eee6fadddbd7ffe53211d01a0dbe2db"
+    sha256 cellar: :any, arm64_linux:       "cb1473466ea52aab4838064658f4d117fb1dfa38d95c8a84fbcc3c99654a467d"
+    sha256 cellar: :any, x86_64_linux:      "fbb2f858c3f8894e491a5f66a66ba00f796e552bc76d69100e7f4c3bc06889fe"
   end
 
   depends_on "pkgconf" => :build
