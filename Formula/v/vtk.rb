@@ -1,10 +1,9 @@
 class Vtk < Formula
   desc "Toolkit for 3D computer graphics, image processing, and visualization"
   homepage "https://www.vtk.org/"
-  url "https://www.vtk.org/files/release/9.7/VTK-9.7.2.tar.gz"
-  sha256 "fecef55df5caec6298ce190024060a90ce3bb515033c0f18968b9ab5c12bf796"
+  url "https://www.vtk.org/files/release/9.7/VTK-9.7.3.tar.gz"
+  sha256 "2077156a0464382b36e88cf105e8ac82117ac65ea7dc317c05e70480a28df27d"
   license "BSD-3-Clause"
-  revision 2
   compatibility_version 5
   head "https://gitlab.kitware.com/vtk/vtk.git", branch: "master"
 
@@ -14,12 +13,12 @@ class Vtk < Formula
   end
 
   bottle do
-    manifest_sha256 "8567b8c6b3a38771839e7f392c63011eeac89fc6fad958b0ac3b5626b227290b"
-    sha256 cellar: :any, arm64_golden_gate: "249c00093ba8eadb2010fa9019385ef932d531ead7975b78b0606f054fe0bc47"
-    sha256 cellar: :any, arm64_tahoe:       "ba221363512e2702f22f248d685a891b1566ea314f375f36548405720cefb524"
-    sha256 cellar: :any, arm64_sequoia:     "4a50042400e92e315c9a09993f975c7cfd99c54e89810721135c3838e3650204"
-    sha256 cellar: :any, arm64_linux:       "32434d4145c7e491726db3d0aa1294e94c1512c564177c76472aa7e27a7f8c6e"
-    sha256 cellar: :any, x86_64_linux:      "078c676f439e6e9f3d07df5b295fa52726d522e2c0a598474496591ed5abba9c"
+    manifest_sha256 "72a6c3f7da7ca24334874a1dc84bc54d673e97114c7c0eacb2a9a79512fb0e92"
+    sha256 cellar: :any, arm64_golden_gate: "cbb96f14a1c3cc8f374c8b9d8fad9f17bc30a85351676fc2ed792184e7b998af"
+    sha256 cellar: :any, arm64_tahoe:       "0bd7525d23ead34293100ddd7edf4b41158f37de468833c267b6cd0881bde83a"
+    sha256 cellar: :any, arm64_sequoia:     "6b713a715dc6f8e636821e58b6e4e24cd7ef4d6e3cb1e96c9db545308ae658fe"
+    sha256 cellar: :any, arm64_linux:       "ed10d32af5a592052b15cb44a1e887bc95b0a61c7a6b3d226bee858b8595f58e"
+    sha256 cellar: :any, x86_64_linux:      "e7e0d944496643b57c5de114f2f549e495e79cec521c6c2de2c5f2db7254678f"
   end
 
   depends_on "cmake" => [:build, :test]
