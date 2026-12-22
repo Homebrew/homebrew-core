@@ -1,8 +1,8 @@
 class Fish < Formula
   desc "User-friendly command-line shell for UNIX-like operating systems"
   homepage "https://fishshell.com"
-  url "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.tar.xz"
-  sha256 "20998a25f73217ddcc19f499055fd587e9912d1ad6e7109120fbcf2871f0b98c"
+  url "https://github.com/fish-shell/fish-shell/releases/download/4.10.0/fish-4.10.0.tar.xz"
+  sha256 "bb9e3147840f6160f0e45c495981ae78409e699df1f99df81f93f0b408482e98"
   license "GPL-2.0-only"
   compatibility_version 1
   head "https://github.com/fish-shell/fish-shell.git", branch: "master"
@@ -13,27 +13,18 @@ class Fish < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "96b1ed77f26f209c38541fc337752689a251163a19736fb77b2462e54faf870d"
-    sha256 cellar: :any, arm64_golden_gate: "fff30eb9cfc4c346addafecbd79a361078c5fc3ac3a1145336f116aa1f2dcad3"
-    sha256 cellar: :any, arm64_tahoe:       "9ba271b9578b67538c408c488680b31d9e9c4cc55e2b00970913bd9b7bf91f89"
-    sha256 cellar: :any, arm64_sequoia:     "e0b4f919892ab14edfb938750f65ef688e1613fae672d7f1fcaeaa6db5478a1e"
-    sha256 cellar: :any, arm64_linux:       "af68b390a09718effdc4d2ac1a835375749416cb80b6d363495fbe96f942fa12"
-    sha256 cellar: :any, x86_64_linux:      "679fdd4401aea3b419d4991dc7c78d30ee23a2a681864e6edc09738896641822"
+    manifest_sha256 "fee66cc1909440ebd4ef9e076f980d0b566f7df0a74c99711bd3c5a42a10835d"
+    sha256 cellar: :any, arm64_golden_gate: "064476fc0042d25de8ee76b1a64aea75126a9b5751159510350575815e45b229"
+    sha256 cellar: :any, arm64_tahoe:       "7e30a16a68d9d5acd7e3dae997f85281fda8643578c139fff4c8814a4555d3f9"
+    sha256 cellar: :any, arm64_sequoia:     "f43923b1d1254dd780b25b8cf82606ee41dc2c3b1b637d291b79cae05d1d87d8"
+    sha256 cellar: :any, arm64_linux:       "ca814f21a712b3fddca7858713dc2de875878a1971dce0eef15332656acd1fe8"
+    sha256 cellar: :any, x86_64_linux:      "161808b548eff09bf934f955bf3ade83c2dae7b82eaa62701b808ebdd01513c3"
   end
 
   depends_on "cmake" => :build
   depends_on "rust" => :build
   depends_on "sphinx-doc" => :build
   depends_on "pcre2"
-
-  # Fix inline install code parsing with CMake 4.5.
-  patch do
-    url "https://github.com/chenrui333/fish-shell/commit/33502c2cc0c38ccfea820dbe364858273ef70fa8.patch?full_index=1"
-    sha256 "63f6db1de990fec0d60dcb8b1365c96fa09dd39e40fd649e33358373ec3474f6"
-    type :unofficial
-    resolves "https://github.com/fish-shell/fish-shell/pull/13097"
-  end
 
   deny_network_access!
 
