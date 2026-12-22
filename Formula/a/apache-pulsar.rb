@@ -1,9 +1,9 @@
 class ApachePulsar < Formula
   desc "Cloud-native distributed messaging and streaming platform"
   homepage "https://pulsar.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=pulsar/pulsar-5.0.1/apache-pulsar-5.0.1-src.tar.gz"
-  mirror "https://archive.apache.org/dist/pulsar/pulsar-5.0.1/apache-pulsar-5.0.1-src.tar.gz"
-  sha256 "687e2670dfb71ad10fd9972957de7426e4596a095b08781364950c4aa3fcafde"
+  url "https://www.apache.org/dyn/closer.lua?path=pulsar/pulsar-5.0.2/apache-pulsar-5.0.2-src.tar.gz"
+  mirror "https://archive.apache.org/dist/pulsar/pulsar-5.0.2/apache-pulsar-5.0.2-src.tar.gz"
+  sha256 "076edc25708abed2eb29a894ac9531b4b731d384384ae13212f50efa47b0ab1b"
   license "Apache-2.0"
   head "https://github.com/apache/pulsar.git", branch: "master"
 
