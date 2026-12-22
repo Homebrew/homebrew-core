@@ -1,18 +1,18 @@
 class Pyqt < Formula
   desc "Python bindings for v6 of Qt"
   homepage "https://www.riverbankcomputing.com/software/pyqt/intro"
-  url "https://files.pythonhosted.org/packages/61/5f/39d2cf3eabc36006a5c87df6e1ed34928025b4a1768d752859bf404ec341/pyqt6-6.12.1.tar.gz"
-  sha256 "17bb18b3ae953ab54b23026291ecea2579b028597b56c281a752c8ed66dd1a58"
+  url "https://files.pythonhosted.org/packages/7d/3a/3292d889d083f3edc9604d1a3d9c9b8d418239657c81eb93d55922cc0ae3/pyqt6-6.12.2.tar.gz"
+  sha256 "204397b3bdb604f675f196701136891aad757484945b76a69d6545819d07c903"
   license "GPL-3.0-only"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "33482dc6e509d533dd8a5c7b06f924b2d5fa63ef21a1c50204fbf3a2cf154531"
-    sha256 cellar: :any, arm64_golden_gate: "ebbaf635f04ee0d982073b74ff93df0ec66c70c2609226b2bdf93f99a0c5b474"
-    sha256 cellar: :any, arm64_tahoe:       "26c1908f1bbc5e0cb6aa641cead0e037ee011a6cd0836714548457a41bb6a8ba"
-    sha256 cellar: :any, arm64_sequoia:     "206b7eb0aebd7ce610639f90ead792a61eafe5cbaeef2dd88edba3aa52a4ef5d"
-    sha256 cellar: :any, arm64_linux:       "6f0c03d219e25d4c8937782d5c20ff8fbd49df53fd116c8fafb4905f382f29a5"
-    sha256 cellar: :any, x86_64_linux:      "3a8a12c3798999423437b685dce3114c0bfcc3f6441117b91b3f9710ef355763"
+    manifest_sha256 "7a0ffbc3b267fd4726206b6decffe0c7ba65579552644fa48b3e5695972d6203"
+    sha256 cellar: :any, arm64_golden_gate: "9e626cf5fd9cad2410d58867c679f8d6a204cf748aaaf8a58dec3a65eb36de4b"
+    sha256 cellar: :any, arm64_tahoe:       "5319ef47c9648093c3bc5fad8cc0653372ea497398ca8d6bedc58ea7ae0cf33a"
+    sha256 cellar: :any, arm64_sequoia:     "52f037779e20e84df0e76fc892803fdd3aebb5b1ff72955fbf7defd21a227bbe"
+    sha256 cellar: :any, arm64_linux:       "1c0b210e9d8cc58410a1a3daaa1e69ce9398c62a8fa899db7b6b989120c050cb"
+    sha256 cellar: :any, x86_64_linux:      "80bfa784c83d57b4945418bf7edaaced9b1f647585718ec209192fef11c42ddc"
   end
 
   depends_on "pyqt-builder" => :build
@@ -74,8 +74,8 @@ class Pyqt < Formula
   end
 
   resource "pyqt6-sip" do
-    url "https://files.pythonhosted.org/packages/03/da/164fe6759acbd04c4523a9471c4d11f4b3c744182cb7bbd87faf249ce172/pyqt6_sip-13.13.1.tar.gz"
-    sha256 "83c3c9cb93b6c631af7048084fb0f234b610a01edbf9b2b44c4ee4bda4197efe"
+    url "https://files.pythonhosted.org/packages/b3/7d/a0793b5d2c3554f2b746c8d48af9eefe8fcb97ed5f6c77f9aa66073eb601/pyqt6_sip-13.13.2.tar.gz"
+    sha256 "a71f0dee08c8a89399bb7c1573de04a54a8c72eeef14cc21385b8a3c11976efa"
   end
 
   resource "pyqt6-webengine" do
