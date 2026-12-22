@@ -1,8 +1,8 @@
 class CargoChef < Formula
   desc "Cargo subcommand to speed up Rust Docker builds using Docker layer caching"
   homepage "https://github.com/LukeMathWalker/cargo-chef"
-  url "https://github.com/LukeMathWalker/cargo-chef/archive/refs/tags/v0.1.78.tar.gz"
-  sha256 "994607ada64cd0f03881996d4d07b93077ac181a7751599748ac6a0af703d869"
+  url "https://github.com/LukeMathWalker/cargo-chef/archive/refs/tags/v0.1.79.tar.gz"
+  sha256 "61096f71ddb0318a0001addd1a221ce532d7d0ae99e03aa4f817a24b42cc07e7"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
