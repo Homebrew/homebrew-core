@@ -1,8 +1,8 @@
 class Deno < Formula
   desc "Secure runtime for JavaScript and TypeScript"
   homepage "https://deno.com/"
-  url "https://github.com/denoland/deno/releases/download/v2.9.9/deno_src.tar.gz"
-  sha256 "c48174b9df60e734a2748b8c3b12d2302b26ab83675b2d1a7f1d79ac1b9edf01"
+  url "https://github.com/denoland/deno/releases/download/v2.9.10/deno_src.tar.gz"
+  sha256 "f8ab66f54dd4f559e97223da758146e2a6223adc69cefa340f2345db7d345110"
   license "MIT"
   compatibility_version 1
   head "https://github.com/denoland/deno.git", branch: "main"
