@@ -1,8 +1,8 @@
 class Asc < Formula
   desc "Fast, lightweight CLI for App Store Connect"
   homepage "https://asccli.sh"
-  url "https://github.com/rorkai/App-Store-Connect-CLI/archive/refs/tags/7.21.4.tar.gz"
-  sha256 "2324a14e1528851cf8dbe4d1a79dd6f92558a0df678d3439d11e867d96cf6d01"
+  url "https://github.com/rorkai/App-Store-Connect-CLI/archive/refs/tags/7.21.5.tar.gz"
+  sha256 "e8fcc721050f6d9393387e54cf456a57b94c8ab0d56e3247aab6981f31d1bee4"
   license "MIT"
   head "https://github.com/rorkai/App-Store-Connect-CLI.git", branch: "main"
 
