@@ -15,12 +15,12 @@ class OhMyPosh < Formula
   end
 
   bottle do
-    manifest_sha256 "9ed487cdec8d72d0df7ccde833eb58dba29f8667dce90cae20005ae95e9913fc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8dfcced5f66a0564beead3958a79cf1d6fde58b7620d459ca2c9d6eb1a1c1c8e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40522bc8f65a70197a7eb279308b4cd84b525b081fd17684e7861d197c8c2c74"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81c365654569e525443a603058083b5803c5136ca071da4459be0fc36ddca644"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dc2285978b13c42d4b3fb1ac16656e306ec35fe1f03b2142cc7440ca44d67cc8"
-    sha256 cellar: :any,                 x86_64_linux:      "8a5c0d8d7c0dc746c4f4b7eec84c4c2171f7025c0016b70ef40f9bbaa8667ae0"
+    manifest_sha256 "eece5789f8c04cb1468771704a495975728f0f411e1d1e25fc2eb3d3242a2901"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1897b53ee1b228839eeb890b3e32591fc0ddefde12dd60d265bdf97b0f6bdf57"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3779b5a13bcc922ebdc810994212a41335c67f1dc63c3e1136879dc79c4127a8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5fe240663a227ebd0355d9837176a48d9ff5eb84056dfd8478c2ae0c2c8d1402"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "15071f564a358f6ed6daa35b7e4b135782304a6b44809428cf278fa6c2e15ae6"
+    sha256 cellar: :any,                 x86_64_linux:      "f64a38b468cfc3bb95ce06b05057cc6dbf4c5e11b78f0d12c26cbf1cef938f41"
   end
 
   depends_on "go" => :build
