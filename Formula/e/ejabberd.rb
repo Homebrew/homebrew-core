@@ -1,8 +1,8 @@
 class Ejabberd < Formula
   desc "XMPP application server"
   homepage "https://www.ejabberd.im"
-  url "https://github.com/processone/ejabberd/archive/refs/tags/26.09.tar.gz"
-  sha256 "2853a0ccafc0343ba47a3a848267fd9971c521d594a29c4caa8114bc511f10ab"
+  url "https://github.com/processone/ejabberd/archive/refs/tags/26.12.tar.gz"
+  sha256 "9944fa2dcecbd6802ccd775d624292bfb0941be397984e7c41c21fdb5ff1eb62"
   license "GPL-2.0-or-later"
   head "https://github.com/processone/ejabberd.git", branch: "master"
 
@@ -15,13 +15,12 @@ class Ejabberd < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "55ff03a7474128f837ea6b1342985e4a1226b8cee5222fc560808d2fa5a3aaa1"
-    sha256 cellar: :any, arm64_golden_gate: "b87da71b6087fc4d6e0f14529d5e2ace6e084bce4b2034eb53f9768055feaea0"
-    sha256 cellar: :any, arm64_tahoe:       "f443eaca963223e2bb4a4e2606ef1d6dae495bd8fcbaa1422221f92a0c073af8"
-    sha256 cellar: :any, arm64_sequoia:     "5e503a2872ac7ba226147af4f6cf59d9ee268715090535f61c5b2d29f8a84b8d"
-    sha256 cellar: :any, arm64_linux:       "18d250117501102ce3024f68afa15db5c2f393d5a6aa430ba9878785846f4f41"
-    sha256 cellar: :any, x86_64_linux:      "753d24b45df736f9e4787bae75aadd9d608f13b14142dc54ac4cd1c5d0aa82c4"
+    manifest_sha256 "907f37fdf834f907037a26d1e457c9dbfd50960f58891ae9d863ad6562d8720e"
+    sha256 cellar: :any, arm64_golden_gate: "a861d935fe1b66dac6834da2ae1e52dc3c2fcdb8b26141ee8efbb4a98e225b85"
+    sha256 cellar: :any, arm64_tahoe:       "11a5d49a43e6bc07db0e53fdb83e1130a353d948f876e7071e73e0153f216af9"
+    sha256 cellar: :any, arm64_sequoia:     "f5eb02499a04e03d19e68b99db4b228675592c0956066b5e90a1cd94ba16f319"
+    sha256 cellar: :any, arm64_linux:       "99e825324fe6ea19a6f3a185752bc17b28be4fbd386fe066d86bf964546aa0c8"
+    sha256 cellar: :any, x86_64_linux:      "8b6b52a46e9c72bd8f532e8449a8bf1ef9601d17b540201d1b835aadaf2ee444"
   end
 
   depends_on "autoconf" => :build
