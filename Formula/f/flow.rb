@@ -1,8 +1,8 @@
 class Flow < Formula
   desc "Static type checker for JavaScript"
   homepage "https://flow.org/"
-  url "https://github.com/meta/flow/archive/refs/tags/v0.350.0.tar.gz"
-  sha256 "450705d576c19ccab59c2f7db38df8abe0480e96212d5263c1654d55cdfb79a5"
+  url "https://github.com/meta/flow/archive/refs/tags/v0.351.0.tar.gz"
+  sha256 "2bdfd8f4e4eca37bde8a0c6c875d385ef366d7b81d159c926b17c4ab88f8489f"
   license "MIT"
   head "https://github.com/meta/flow.git", branch: "main"
 
@@ -23,13 +23,13 @@ class Flow < Formula
 
   def fetch
     # TODO: Try removing generate-lockfile in next release. cargo fails with current Cargo.lock.
-    system "cargo", "generate-lockfile", "--manifest-path", "rust_port/crates/flow_cli/Cargo.toml"
-    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "rust_port/crates/flow_cli/Cargo.toml"
+    system "cargo", "generate-lockfile"
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     ENV["RUSTC_BOOTSTRAP"] = "1"
-    system "cargo", "install", *std_cargo_args(path: "rust_port/crates/flow_cli")
+    system "cargo", "install", *std_cargo_args(path: "crates/flow_cli")
 
     # Resulting binary name is `flow_cli` but in the release artifacts it is renamed to `flow`
     # https://github.com/meta/flow/blob/main/.github/workflows/build_and_test.yml
