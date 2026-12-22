@@ -1,18 +1,18 @@
 class VapoursynthVszip < Formula
   desc "VapourSynth Zig Image Process"
   homepage "https://github.com/dnjulek/vapoursynth-zip"
-  url "https://files.pythonhosted.org/packages/73/15/da43c2789c6381fb98897617a7a9d9415b5fa4be198089e12900f7ee7d31/vapoursynth_vszip-24.0.0.tar.gz"
-  sha256 "b2d6157228d0e786a19ac9055814e6141841ffc2c7b42ac1858b0600fc4a69cb"
+  url "https://files.pythonhosted.org/packages/93/6d/300c235696442d78bf7a646b265992474f09c7011fbd151fb00902c348e5/vapoursynth_vszip-25.0.0.tar.gz"
+  sha256 "3137f34211adcce91845a92d54f84249adad2e668e9366d9fb382b267242114a"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "dad69a9be2e483d248f7db98ff93918767d6922c88a83a619c11e57fbae4b9a9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "42f59724273382f896d7155dce6a3dd689902a117bbf48e7b827e85814fe2fd8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e86fd962fa6e3e96da96cf9705b545f22305a97615f226d3681dd0cf540c33a0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ea57078ea20485dfa311d932aefc0a876152548cd37eb442dde40d02699030d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "506ca5e7265004b889e898e3288595f65ad2b38df5f7c11e743efdba90ac3059"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dc1e977b80b667927ddb8f70e2d2073ec7ee42d86249ce58ca1f5f7788502a13"
+    manifest_sha256 "6b0f8a2185d12f40f4c9ec50bee65e5e50ca23100353cd106a42c396e1ccf06a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "149c9ecbc561baca61bda410dcbd6bcf0c09dfc71577992338aa1e97251dca62"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfa7dc52b8b234552c5b84c8ad623e48c309b29dfd37e6dffe00e1b35b4416b0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "766abdd446747673f8eac303e7a711030312f1d045d96939944f81399122d216"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0b66b95547336ca1aaad3e9991295f59c62adddb7e190fae57467905e0d0157"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0f7952186ed2e1e5efdd2080cf159c354ea3269c5adf73adcc73d092d1ffa260"
   end
 
   depends_on "zig" => :build
@@ -26,7 +26,7 @@ class VapoursynthVszip < Formula
   deny_network_access!
 
   def fetch
-    system "zig", "build", "--fetch"
+    system "zig", "build", "--fetch=all"
   end
 
   def install
