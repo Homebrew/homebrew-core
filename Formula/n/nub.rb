@@ -1,8 +1,8 @@
 class Nub < Formula
   desc "Fast TypeScript runtime and package manager that augments Node"
   homepage "https://nubjs.com"
-  url "https://github.com/nubjs/nub/archive/refs/tags/v0.11.5.tar.gz"
-  sha256 "d0e1423248128b7d813b083a975afb01e2875c56c8bbc821846cff65196c868a"
+  url "https://github.com/nubjs/nub/archive/refs/tags/v0.11.6.tar.gz"
+  sha256 "1a7231e7dbf75f531a94692ad2749a5d33934ebe09be6375df6cd822ae7eb59f"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Nub < Formula
   end
 
   bottle do
-    manifest_sha256 "a8a9960b09cf50e0f1e079d28235299b8b66a6ebe330dcfb8297dbe2f7b767b0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbf403f68d7346fc7874bbda9b7613b6002cf2a076bda7cfb830bb3842baf133"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "160b9767e912cee3b6f13de6945d2e2d093597599196815dfc747e052f3e603f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a5cee257d51b7f4c5bd89e0e09b5226dd409d7f8dc2564e67bcb7dc7d8c6d11"
-    sha256 cellar: :any,                 arm64_linux:       "bf1a0e2373ef93afdca6947774297b2490a68974d601de83ead23dfd2acd10b0"
-    sha256 cellar: :any,                 x86_64_linux:      "fa4bf08c67f8f949a365ea544c23c5b5183228d052f6ef6947e251093aa784c6"
+    manifest_sha256 "797c2d59f227555d2b9feab57bb429ab84a9fa2d92879c1bced41ed365d608f5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf4424227c2a9e2b61eda3a1344565e51e91d61555f8aafb52d69e274cfeff01"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f5113f4bcd6401639201510144f40702319ba52250cbe7a9768cfb10a8d4fb19"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "49f0fb163578dee07e3289e9f2c05f6b106b4bca82e494228155e651181c3b74"
+    sha256 cellar: :any,                 arm64_linux:       "de92c6472b00c4b0673b06e10fe532797f23c1fb334ebe2dd9bcb992fb71ad5b"
+    sha256 cellar: :any,                 x86_64_linux:      "3fc04753ea3ec45d36bf4ec606df7de14b40a693ed62b7eaf27932daa5633e3a"
   end
 
   depends_on "cmake" => :build
