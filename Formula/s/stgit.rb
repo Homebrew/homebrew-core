@@ -6,6 +6,11 @@ class Stgit < Formula
   license "GPL-2.0-only"
   head "https://github.com/stacked-git/stgit.git", branch: "master"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "053686861465b69b8b9ecb9cf2228e11af779f9907681a95c793d602bc720589"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cdb5375d03fcf49f6d04a19489ba6319027312ae15bfc035f84a322194d6867e"
