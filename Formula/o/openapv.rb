@@ -1,8 +1,8 @@
 class Openapv < Formula
   desc "Open Advanced Professional Video Codec"
   homepage "https://github.com/AcademySoftwareFoundation/openapv"
-  url "https://github.com/AcademySoftwareFoundation/openapv/archive/refs/tags/v1.1.3.0.tar.gz"
-  sha256 "38f841ce44e80c40b682a5323b4f3ebc6e339b6071965bc1c705a17d46ab2fc8"
+  url "https://github.com/AcademySoftwareFoundation/openapv/archive/refs/tags/v1.1.4.0.tar.gz"
+  sha256 "77ce3bf07f067926ca039596cd3d08b84cd3e114f05bde31a1c6e4e7fd729453"
   license "BSD-3-Clause"
 
   livecheck do
