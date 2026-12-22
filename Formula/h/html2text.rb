@@ -1,8 +1,8 @@
 class Html2text < Formula
   desc "Advanced HTML-to-text converter"
   homepage "https://gitlab.com/grobian/html2text"
-  url "https://gitlab.com/-/project/48313341/uploads/8526650dd42218b3493ce7ca0a3eeb1e/html2text-2.4.0.tar.gz"
-  sha256 "9d0a7174cacbb3f050b60facd8cba6e138944ec5020b16d1cee70cf91a59f132"
+  url "https://gitlab.com/grobian/html2text/-/archive/v2.5.0/html2text-v2.5.0.tar.gz"
+  sha256 "763b55c5a10cba36e2fefb47f6e88acb214ef942b983e56ad6bd9ca50ed46d2b"
   license "GPL-2.0-or-later"
   head "https://gitlab.com/grobian/html2text.git", branch: "master"
 
@@ -16,6 +16,10 @@ class Html2text < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "4a4a2f5b2a38d767681fdba41f5e8e2e5b8aa761cacde154c4b025af77be193f"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "023827730941513938e30fbcd440c0ee215b76abb7a2ac194cb4a56b26dec816"
   end
+
+  depends_on "bison" => :build # System's bison is too old
+
+  uses_from_macos "flex" => :build
 
   deny_network_access!
 
