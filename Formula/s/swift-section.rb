@@ -12,9 +12,9 @@ class SwiftSection < Formula
   end
 
   bottle do
-    manifest_sha256 "13410838630d0bdec420bd47049c56f1d29ffec354f05b738c13b50b53d19bae"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68839ec62eff61c99e6e63117360ecc71d59cdc844e65c088329f0b028e70d51"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51745bcd535398ce4a5de749b10b690c0c06370dbca5815eec126176d5feceb5"
+    manifest_sha256 "70f127ada44ba41871d9f786757ea23a7f819343ac20a040085fc0327240a618"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3bdba8cac44907d71a634e1434e628477b2ae601ac177fc3c77501b468a046d3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e43bcbb6b357acae7a4f2a336f00717ff7244727d9bd1119bfaacdcc3052b4c"
   end
 
   # The Package.swift file requires Swift 6.2 or later.
