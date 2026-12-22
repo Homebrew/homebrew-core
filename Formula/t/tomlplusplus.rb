@@ -1,8 +1,8 @@
 class Tomlplusplus < Formula
   desc "Header-only TOML config file parser and serializer for C++17"
   homepage "https://marzer.github.io/tomlplusplus/"
-  url "https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.1.tar.gz"
-  sha256 "4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b"
+  url "https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.2.tar.gz"
+  sha256 "d1fda591467cdf06f61ccf977cafca726c23a383445cbf3c41c1ba2457d6af17"
   license "MIT"
   compatibility_version 2
   head "https://github.com/marzer/tomlplusplus.git", branch: "master"
