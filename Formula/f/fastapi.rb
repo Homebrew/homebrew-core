@@ -3,17 +3,17 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/10/90/26e35edac22d795c259f9c54dc97c28a08b53ec03c35225bfc5426974341/fastapi-0.168.3.tar.gz"
-  sha256 "cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02"
+  url "https://files.pythonhosted.org/packages/22/6c/d99381b3fdd5762e1bde4242d4a1e104be4c5914f0f1d2acd841febc50ab/fastapi-0.168.4.tar.gz"
+  sha256 "20f79c987662b83fffef28c71b4893335f5019638e05ab99d9da7c836bed107a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "4b79f211f7dee811163e7a7706118b3cc0b045bcb6b22685e99ba43c10816eef"
-    sha256 cellar: :any, arm64_golden_gate: "eeb6e595e31829ed34ee8ee0ad11819192badbb91e60ed5326a346f3d1b49b1d"
-    sha256 cellar: :any, arm64_tahoe:       "b88badabd90b5adfca79326f0204ea5c4208d1d34c25a98d48f814725b3a99da"
-    sha256 cellar: :any, arm64_sequoia:     "41ee1eae592c2f7b1b156008a0c9c5be6ea25f306c59bb9c337d1ccfce25f8f0"
-    sha256 cellar: :any, arm64_linux:       "1b4f6298f24329ff3ef0b74b24706227c3dd1c6ac4482a1591694496c5b283d5"
-    sha256 cellar: :any, x86_64_linux:      "631b9efc5f5ed91f08154dd8a220029099b5ed6436459005805e76a7860c359f"
+    manifest_sha256 "60568eb8339aa5519f10da8e716edcfa39f31c2717b0132f81d730ef30b56a32"
+    sha256 cellar: :any, arm64_golden_gate: "3a48c8b44c4e04b95edb6030c707e2b28fcd91c0c657837540579d8549f9978e"
+    sha256 cellar: :any, arm64_tahoe:       "c63075ebc316cabba925d59444cbffdba14f7ae5d0d965da799d49f087d2f382"
+    sha256 cellar: :any, arm64_sequoia:     "52d7ff1f617f44f6ab2199a7b08292752d1b1285bb0e46ecefc93995ac7ef96e"
+    sha256 cellar: :any, arm64_linux:       "ca877349fa1f8187061335a4a3939d6032081a39f1becbeab93fa2d7f29d6b82"
+    sha256 cellar: :any, x86_64_linux:      "4a9fb7625db4773aedb3b6d3b93c2d6fde1928487a495b8b7a072e6a9c1b6e5a"
   end
 
   depends_on "rust" => :build # for annotated-doc
@@ -181,8 +181,8 @@ class Fastapi < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
-    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
+    url "https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz"
+    sha256 "31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019"
   end
 
   resource "pydantic-extra-types" do
@@ -206,8 +206,8 @@ class Fastapi < Formula
   end
 
   resource "python-multipart" do
-    url "https://files.pythonhosted.org/packages/a1/e5/e7515a770824d83f30ac7cc805b22dc9b9967d3e79b24c37c4beb1184f68/python_multipart-0.0.36.tar.gz"
-    sha256 "3468d7e9f2d72ccd7d649b99318df3253de0b4c67f2a6db83fd5f40a01d63dcd"
+    url "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz"
+    sha256 "fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808"
   end
 
   resource "pyyaml" do
@@ -246,8 +246,8 @@ class Fastapi < Formula
   end
 
   resource "starlette" do
-    url "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
-    sha256 "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
+    url "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz"
+    sha256 "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
   end
 
   resource "truststore" do
@@ -256,8 +256,8 @@ class Fastapi < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/5f/3a/745090a9aa5928b932e875fb706eda9f957f9455d60c114400e9a23fbc02/typer-0.29.4.tar.gz"
-    sha256 "e28fb5e6b0c64359149bd670a79d3b3bd201136613ea94c85ef84c6c86e17ce6"
+    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
+    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
   end
 
   resource "urllib3" do
