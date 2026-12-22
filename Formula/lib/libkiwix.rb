@@ -6,12 +6,12 @@ class Libkiwix < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "d910dc3c8f3555cd7ce03d10bff1df2d68a465267fb5c627c1e13ee2abcfb7eb"
-    sha256 cellar: :any, arm64_golden_gate: "3e1d04dffbd54f59317d6da825cd0d61f59c212fde33a53e8bae3576bfc78d1c"
-    sha256 cellar: :any, arm64_tahoe:       "f32925d681d9b06efcc3294fc75589aecf814500c111f3fa734b7f05f6fc2934"
-    sha256 cellar: :any, arm64_sequoia:     "930af927b39e421dca7198e4321af5c1ab046ccd2153b7149231f828d0033ffd"
-    sha256 cellar: :any, arm64_linux:       "6d08d70889893f69ed0ce636bd4f6d96ff48fcab00cd08fda2dc87206d3206ac"
-    sha256 cellar: :any, x86_64_linux:      "790ec4d64537b29fde3d13bfed4f39d7833812602536600c6aa5c478d11ded64"
+    manifest_sha256 "ed552a8a962ae0dedcb6597e669655c1fe6978b60542e15c23f8777105f7994d"
+    sha256 cellar: :any, arm64_golden_gate: "7ae4d66a3dcb7b3916f394313893637eff9d32ed92c784b2655ae19f0bde5fcf"
+    sha256 cellar: :any, arm64_tahoe:       "d7cb6e659751e2e9d39cdf2fd23f47c437d65df462d1c1b1e643d77f6eb570f4"
+    sha256 cellar: :any, arm64_sequoia:     "2eea7c0f74088a2e17e0e2765a7c7f32fb3481b05f0fdf661e8d17fb450eef26"
+    sha256 cellar: :any, arm64_linux:       "55e48d63be939e58005bb520f5495607824355eec60423a60345f20d2b40d40d"
+    sha256 cellar: :any, x86_64_linux:      "e6e9de82fe25a7eab75c51a82b27a5743db72ac86b1e3e6179ff2e49aca357bd"
   end
 
   depends_on "meson" => :build
