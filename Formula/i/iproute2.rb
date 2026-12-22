@@ -12,9 +12,9 @@ class Iproute2 < Formula
   end
 
   bottle do
-    manifest_sha256 "909f9adf1efebfff7d500ae0b9735bea7109fd0dc6228189af6f449d193b258e"
-    sha256 cellar: :any, arm64_linux:  "3a07fa282664b8a4dc5190d718a4ac442b4df29ba399f57dd3366970b00dc560"
-    sha256 cellar: :any, x86_64_linux: "704f7f29943ba15814b06593c3c7e70cf27465f1582b13b9420fcc3a9b56dc2c"
+    manifest_sha256 "402c48235b60cad238bcf0133147575adc81cea140af0437566d4d14ad71085b"
+    sha256 cellar: :any, arm64_linux:  "195df61f3f754dbf9a5d5ab0b4856873042c59caa4bf7380c604a6a5330f39f2"
+    sha256 cellar: :any, x86_64_linux: "40a78a82132067d3b70e5d6e9cecee4516097a73c3db6e44d83e9e50a7588b55"
   end
 
   depends_on "bison" => :build
