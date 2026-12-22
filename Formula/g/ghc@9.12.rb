@@ -15,12 +15,12 @@ class GhcAT912 < Formula
   end
 
   bottle do
-    manifest_sha256 "7a082805aacb371d66f77a888947515027511160ef63024e6b8f496d7067707d"
-    sha256 cellar: :any, arm64_golden_gate: "e2c23f3f66da5105a223973127cccbc7c390026dd82f8a312aaad25916b3a48b"
-    sha256 cellar: :any, arm64_tahoe:       "b77c10e1ebf331a8a90c022f1eb3578c18c9f841fc736e47f50ca51f98da51b9"
-    sha256 cellar: :any, arm64_sequoia:     "1611dc3f9cfb311161482efad812660eda84fd14cf0c30e482c02c28730a0fe9"
-    sha256               arm64_linux:       "8629b6af9428b10fa30d79c772b4c8170e5f02c83448b8704d1b6ca8a199186c"
-    sha256               x86_64_linux:      "99e0f11fa78962b4003b2d55ce52fe5c54c15e102e4c811f78d15c0994e7f978"
+    manifest_sha256 "7fa8f78c836397cb1e643737b19501466d4327cc3f96354b1f0a87a3ebbad911"
+    sha256 cellar: :any, arm64_golden_gate: "5816e5ce27919e89f0a8be87b251b77ab9379ce49f720d209d4b224086748eb1"
+    sha256 cellar: :any, arm64_tahoe:       "8648b9f53187543191302f60f8eeb7eaa5d3dd5d550e5fbd32038739c725a475"
+    sha256 cellar: :any, arm64_sequoia:     "29fd27a65ba2dda94327b239ba0f0ac5be37827f53f2fafccb18e99b6d4f98ad"
+    sha256               arm64_linux:       "ad441ad538d68b1883a13703fbc1488ef12f12319fc021a2a5e5c16c1af1a8f6"
+    sha256               x86_64_linux:      "bfe04b8f641d54456060050cd79484b85516a4a27cf8a8d97e2a3d2dbf618bc0"
   end
 
   keg_only :versioned_formula
