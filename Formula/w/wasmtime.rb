@@ -2,8 +2,8 @@ class Wasmtime < Formula
   desc "Standalone JIT-style runtime for WebAssembly, using Cranelift"
   homepage "https://wasmtime.dev/"
   url "https://github.com/bytecodealliance/wasmtime.git",
-      tag:      "v52.0.0",
-      revision: "78604e5c0d89dbd6eabf7cf79b190cd653a470fd"
+      tag:      "v52.0.1",
+      revision: "f2806c6e85233af950703a0b7df4a804458563ed"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 1
   head "https://github.com/bytecodealliance/wasmtime.git", branch: "main"
