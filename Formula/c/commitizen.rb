@@ -3,8 +3,8 @@ class Commitizen < Formula
 
   desc "Defines a standard way of committing rules and communicating it"
   homepage "https://commitizen-tools.github.io/commitizen/"
-  url "https://files.pythonhosted.org/packages/91/dc/c2854b1e0fd62cae14f79ab478e8f212308508347807a9953c7f9bb56ad5/commitizen-4.20.5.tar.gz"
-  sha256 "18231276395f24feb40c76d438493cbf8e33d1dfcf2f182af5b09eb705e1fc94"
+  url "https://files.pythonhosted.org/packages/94/4a/0e8afb78ef3ad484470170d0b6c4101da822c8219cceeb685e496da827e3/commitizen-4.20.6.tar.gz"
+  sha256 "a1870eb4354ae8bce445e47dfb845be298696a766380e1b635f91c61ca0b03d7"
   license "MIT"
   head "https://github.com/commitizen-tools/commitizen.git", branch: "master"
 
