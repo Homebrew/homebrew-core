@@ -1,8 +1,8 @@
 class Near < Formula
   desc "Human-friendly console utility for interacting with NEAR Protocol"
   homepage "https://near.cli.rs"
-  url "https://github.com/near/near-cli-rs/archive/refs/tags/v0.32.0.tar.gz"
-  sha256 "3db5562599e8df3df4f8de8e007391bdb7b2327501213846efc8a9a53afcf4c3"
+  url "https://github.com/near/near-cli-rs/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "e5ceea4659f55749e7d063d9286dafd8ffdc0a98570049f6ae3bbc92d88fd45c"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
