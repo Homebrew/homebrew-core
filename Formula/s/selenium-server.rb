@@ -21,6 +21,8 @@ class SeleniumServer < Formula
     depends_on arch: :x86_64 # org.openqa.selenium.grid.config.ConfigException: No drivers for arm64 Linux
   end
 
+  allow_network_access! :test
+
   def install
     libexec.install "selenium-server-#{version}.jar"
     bin.write_jar_script libexec/"selenium-server-#{version}.jar", "selenium-server"
