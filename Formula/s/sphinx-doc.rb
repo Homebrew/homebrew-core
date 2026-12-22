@@ -11,12 +11,12 @@ class SphinxDoc < Formula
   head "https://github.com/sphinx-doc/sphinx.git", branch: "master"
 
   bottle do
-    manifest_sha256 "acffc74f3f3b5fb9c5527e39185eacff07af857ca4c8e4c519592963e5d258c1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f64c9383acf03dcfea724f2d41b984afb622cac65427dbe31a973f6f1dd62ce"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f100fe7fe707ba4b8b9b72db24feab67d1732dbd2ae106c029768278cb3d379"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c36688c0a70497f75a9289b92cd4a0213118de94b407eb95b9eb912832a9aed6"
-    sha256 cellar: :any,                 arm64_linux:       "709e51ce5d3bb3b6f8b14f1b05647a75302063a48ef991dcc474ed61ceeab58a"
-    sha256 cellar: :any,                 x86_64_linux:      "c2f57c70902484c2af17724758024f42ed7a00e7b8711d89077f8f60719f935f"
+    manifest_sha256 "ab76766cdb381308dbb7ee3408ea969403925e3f7eda781fb6440ea292ab0b54"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe0b08874f25c96f490b3f9f20419981fad8a2b9732085bba88bc8d1b34c63f1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "efa29f7412f5c3b69ae00b2c02da151657af607cc3ffdd0e1e11d949b2e44524"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bd6575db67f1c9617a99703960e2a7ac073ac544ff4c1bce6284126a7f2f2aa4"
+    sha256 cellar: :any,                 arm64_linux:       "e9b078482368ea982a1bc6b5cccff96a3b35012071985d5760c0307ca0f53ccd"
+    sha256 cellar: :any,                 x86_64_linux:      "e3e60b9f4d1f16f5b16694aacd7f446bf66ce6d1e44af66412a550a146b5e785"
   end
 
   depends_on "certifi"
