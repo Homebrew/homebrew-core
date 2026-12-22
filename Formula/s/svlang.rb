@@ -1,10 +1,9 @@
 class Svlang < Formula
   desc "SystemVerilog compiler and language services"
   homepage "https://sv-lang.com/"
-  url "https://github.com/MikePopoloski/slang/archive/refs/tags/v12.2.tar.gz"
-  sha256 "29c8dee801e489e10f84ebc8a65b641bbcee18614fd183223b35e85c2461b6ab"
+  url "https://github.com/MikePopoloski/slang/archive/refs/tags/v12.3.tar.gz"
+  sha256 "73d938971bfd8bd08c536077540ce8077250c39185c9b724663cf959990ac071"
   license "MIT"
-  revision 1
   head "https://github.com/MikePopoloski/slang.git", branch: "master"
 
   bottle do
