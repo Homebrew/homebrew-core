@@ -11,12 +11,12 @@ class ShibbolethSp < Formula
   end
 
   bottle do
-    manifest_sha256 "c39ae33cc7e25616e8e4a5b165f57f8c0bf673e85237b353b87d75f53863df99"
-    sha256 arm64_golden_gate: "627edc5ffb14ff1ed7fb40ddabb89dd3bd738e906100f324dc9d1bd29d7b14ce"
-    sha256 arm64_tahoe:       "01c638d28bd5fd7c4fe767d08c632388725e08135e45d8961a53fb2abd45619e"
-    sha256 arm64_sequoia:     "c2f7d467ddafde78822df11df5d5bd96dbe8bed1988780bf9eacfe0299ca7f7e"
-    sha256 arm64_linux:       "c01a94ac46504987e5a702c614c7c22436d16a300c033770c018ff19545773ab"
-    sha256 x86_64_linux:      "5522fc097662d52bbb1714946e30652fdfe29b44211bdfb52227f0a1fa68c3df"
+    manifest_sha256 "dea9109915add8cb371f5cf5cdbd7df65eb73b63782709600e49834473dc40dc"
+    sha256 arm64_golden_gate: "fd14038b78affd239e7e6d720727047bc982a9ce74690aaa32915aad140f34f5"
+    sha256 arm64_tahoe:       "fac796c36c6d379b56d3471d9f55b6a7b814b05898d2f5eefd097d4a6072429b"
+    sha256 arm64_sequoia:     "ee854568b66e2f4397874b6cd989cbeb728d04644f156696541812a59bfcd3f1"
+    sha256 arm64_linux:       "25a871ea05ce53796dbbc62ab30a785a7cb458b3a31319d5030449ab7806e749"
+    sha256 x86_64_linux:      "d0494eab08da0b0701e92287dd823275af6273351a035706f82d869276f4194d"
   end
 
   depends_on "pkgconf" => :build
