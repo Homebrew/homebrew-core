@@ -3,20 +3,20 @@ class Vsview < Formula
 
   desc "Next-generation VapourSynth previewer"
   homepage "https://jaded-encoding-thaumaturgy.github.io/vs-view/"
-  url "https://files.pythonhosted.org/packages/50/bb/e59ffee3e8c35db4ceb8fb0aed2284161afb0f5cc658d7ab74cdb3ed5cf7/vsview-0.17.0.tar.gz"
-  sha256 "8684b0275b9843f3852c5eb554d4e2fc1c1ef0cd38c2d1235492420ba0ebdd0e"
+  url "https://files.pythonhosted.org/packages/8b/ee/a333404182a8a607724a99b96251fc75db0a1d28f11dd29fe925c16e973b/vsview-0.17.1.tar.gz"
+  sha256 "a9cf08d5beddd06f5760d34c56f93bffe2e8dad0d6e61278ce2f7ba8c5335264"
   license all_of: [
     "EUPL-1.2",
     all_of: ["MIT", "Apache-2.0", "ISC", "OFL-1.1"], # src/vsview/assets/
   ]
 
   bottle do
-    manifest_sha256 "4f1074b2d50360a3b5341a2f2c97203ebe67dd9763b72cee4f448c09cf91bc36"
-    sha256 cellar: :any, arm64_golden_gate: "4905e286a01893105a7dd941e4d388bf525a2e826e12ad1820609b9a66b7ad72"
-    sha256 cellar: :any, arm64_tahoe:       "2e44626ef3cc35d38c4df89cfa42c57e90c251f02ec55b68b33a2ee1a4fdf4ab"
-    sha256 cellar: :any, arm64_sequoia:     "e5ca7b7ccf9b75779a8471d60a2e465008b3068d45d3e17b9eb3be1d5a723668"
-    sha256 cellar: :any, arm64_linux:       "74274478235f824b43f2d51c7f2783714dc06635255935ba2cea9c479d50d23a"
-    sha256 cellar: :any, x86_64_linux:      "a4383347560d58cc21de41abd10b8f9d9e8c57b3d7b9135cd59b5f43ec0db418"
+    manifest_sha256 "2bf21af533941c39203326edbdf1f847e3b13270f6189079f4141f3642d07e54"
+    sha256 cellar: :any, arm64_golden_gate: "9de3473ef0c4178c4f35436875b737220d1bb72c3f8d9cc28da2b0c159869ec0"
+    sha256 cellar: :any, arm64_tahoe:       "bb191cc3f30443efe651f37fcac2ede4012ca2aa8141ea444d99bb674014108e"
+    sha256 cellar: :any, arm64_sequoia:     "04cca5bc50e41cb202e738177a0c29ed8255cf69c0bd4e3ca002ae293d376c9a"
+    sha256 cellar: :any, arm64_linux:       "2b32d0bc4583a88efe49ed04f0609a56bce490a57114d893864458ebe4e2de68"
+    sha256 cellar: :any, x86_64_linux:      "38f69752a911ac52c3a7c35e4825cbb58e3923c3f2661ede65a31c2af42e2f8d"
   end
 
   depends_on "cmake" => :build
