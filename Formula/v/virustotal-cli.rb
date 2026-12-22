@@ -1,8 +1,8 @@
 class VirustotalCli < Formula
   desc "Command-line interface for VirusTotal"
   homepage "https://virustotal.github.io/vt-cli/"
-  url "https://github.com/VirusTotal/vt-cli/archive/refs/tags/1.3.1.tar.gz"
-  sha256 "3d95ddab1da71ee769ec65e3ed087994fc837d2d234f9c2640c669c8ce8c7d7a"
+  url "https://github.com/VirusTotal/vt-cli/archive/refs/tags/1.4.0.tar.gz"
+  sha256 "bd56f13a506a40e1f6786f2c1f545e362c4b91da417b374b50e5561499996b3f"
   license "Apache-2.0"
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
@@ -14,14 +14,12 @@ class VirustotalCli < Formula
   end
 
   bottle do
-    manifest_sha256 "81f3a228925de6f13f420e172452c4e78b26596f23858e2fde9f84e390ab5e35"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3573c16a23f1da8019d493af98f8ac49c291e8688a19fc888fec0c11c6d793df"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10ef27865e7e8562a51b369f9a7c7bfa1dde9378572212fade7521e8c55f1228"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10ef27865e7e8562a51b369f9a7c7bfa1dde9378572212fade7521e8c55f1228"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "10ef27865e7e8562a51b369f9a7c7bfa1dde9378572212fade7521e8c55f1228"
-    sha256 cellar: :any_skip_relocation, sonoma:            "59630cb95ca9ecba9b80553e8ce864c0c45fb2d61536539a904c7795b9030be9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6bae4d7cac0aabba3f96ae4b89ea0d1f07ddd8c3a0ba6af6d0789042262cf1bf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c5f8e1d61eae35ef4ccb11098c5cba6c4f93a35a7900af8d66bb7feef00cbb52"
+    manifest_sha256 "46e513e43b53cbbb40e6c5eceba7cae9b7fccc59b1e5cff79559fe879d590c74"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e42b8a1048e7ece62c49c14ae277295f077d3453dc27d9f1cf6f852d1f412f5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e42b8a1048e7ece62c49c14ae277295f077d3453dc27d9f1cf6f852d1f412f5e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e42b8a1048e7ece62c49c14ae277295f077d3453dc27d9f1cf6f852d1f412f5e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c08764f73e0ec4b2c4f987164b6dd05077451d71e0c33934821e4e6f3d80c196"
+    sha256 cellar: :any,                 x86_64_linux:      "3cfc217de4741c76bb4421a4bfe80c94b4532e7f6a49c10128b79c33f7d61500"
   end
 
   depends_on "go" => :build
