@@ -3,10 +3,9 @@ class Pymupdf < Formula
 
   desc "Python bindings for the PDF toolkit and renderer MuPDF"
   homepage "https://pymupdf.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/a9/c5/25a5e7d63224bece0196207ab3e8f300abcd079051a79447be370d387e02/pymupdf-2.2.tar.gz"
-  sha256 "593ad37f814496e359dea5c4d7532856842988bf35320cb3e25d03e9438ae236"
+  url "https://files.pythonhosted.org/packages/55/d5/4e1626771ae35ac35e5b26672fbd1e599b7aac6d57697136bc0336bbd61d/pymupdf-2.3.tar.gz"
+  sha256 "607f9569ee023828625fe97fe3e2529a111a9e82841b33f3398acfa742cfca87"
   license "AGPL-3.0-only"
-  revision 1
   compatibility_version 1
 
   bottle do
