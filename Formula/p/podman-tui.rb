@@ -9,13 +9,12 @@ class PodmanTui < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "1a49fd34d163c9443e20c32b2c2604326ff9fd174c3fd5cf560a4253f4b0be8c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d81002f5595efd25aab4539662c23117eeb9ce6cc6c34fd798184e03b8180220"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d81002f5595efd25aab4539662c23117eeb9ce6cc6c34fd798184e03b8180220"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d81002f5595efd25aab4539662c23117eeb9ce6cc6c34fd798184e03b8180220"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d81002f5595efd25aab4539662c23117eeb9ce6cc6c34fd798184e03b8180220"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3fe4c655b8778e59db48e6b090ed9d5665ebf3746073ce7eec70a66b4f40be08"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bb09f18685d4f87349f9f04b9a989d70c993bc5c4314514a74f33ec75784594f"
+    manifest_sha256 "2b6b12016432da410ccbcec16ba3b15ec4592fa9d2c0acafe4331ac44e696f7c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28b4b45049a6d58ec2c46130c7bcd9f6ad9277bbdf2f517506295609ad1f9ba4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "28b4b45049a6d58ec2c46130c7bcd9f6ad9277bbdf2f517506295609ad1f9ba4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "28b4b45049a6d58ec2c46130c7bcd9f6ad9277bbdf2f517506295609ad1f9ba4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7028ea24dffe15b7f4d11e3a9ae8277c4fbcb25ff0e12f4c06c92c6a2c6092f2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ba9f5a7865d50936091153e1ad060472fe7cd5db40cef510d18ad69bab494c7e"
   end
 
   depends_on "go" => :build
