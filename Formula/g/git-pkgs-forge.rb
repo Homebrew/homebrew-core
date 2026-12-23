@@ -1,8 +1,8 @@
 class GitPkgsForge < Formula
   desc "Go library and CLI for working with git forges"
   homepage "https://github.com/git-pkgs/forge"
-  url "https://github.com/git-pkgs/forge/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "eb3b7ba99ed4e459aa10df347bb95f782106062816833a157a3c2f62a96a4d20"
+  url "https://github.com/git-pkgs/forge/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "f2e11aa71109423b132be2b3a3bc51a63b3364db6e62640a365c27e5785b9136"
   license "MIT"
   head "https://github.com/git-pkgs/forge.git", branch: "main"
 
