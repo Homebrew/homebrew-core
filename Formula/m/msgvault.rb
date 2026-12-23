@@ -1,8 +1,8 @@
 class Msgvault < Formula
   desc "Archive a lifetime of email and chat with offline search and analytics"
   homepage "https://github.com/kenn-io/msgvault"
-  url "https://github.com/kenn-io/msgvault/archive/refs/tags/v0.28.0.tar.gz"
-  sha256 "b23779a4df0f56fd1a311a84280649618dcfb0e81037ddf4920985d362b3f7b7"
+  url "https://github.com/kenn-io/msgvault/archive/refs/tags/v0.29.0.tar.gz"
+  sha256 "13bd6b7fcba99cd610ed919e86e37858a6b771128572332de13adabede1c48a9"
   license "MIT"
   head "https://github.com/kenn-io/msgvault.git", branch: "main"
 
