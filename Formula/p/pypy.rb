@@ -91,6 +91,8 @@ class Pypy < Formula
     resolves "https://github.com/pypy/pypy/issues/3538"
   end
 
+  deny_network_access!
+
   # Where setuptools will install executable scripts
   def scripts_folder = HOMEBREW_PREFIX/"share/pypy"
 
