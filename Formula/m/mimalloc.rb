@@ -1,8 +1,8 @@
 class Mimalloc < Formula
   desc "Compact general purpose allocator"
   homepage "https://github.com/microsoft/mimalloc"
-  url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.2.tar.gz"
-  sha256 "17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb"
+  url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.3.tar.gz"
+  sha256 "c588f4c202a6e009258125f163b4964a435aa2c9abc0f158de2a7c8d2682e684"
   license "MIT"
   compatibility_version 1
 
