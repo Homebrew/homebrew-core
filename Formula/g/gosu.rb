@@ -25,6 +25,9 @@ class Gosu < Formula
   # JDK 13+ TreeVisitor stubs upstream left disabled.
   patch :DATA
 
+  # Unable to get `mvn dependency:go-offline` to fetch dependencies needed by `mvn package`.
+  allow_network_access! :build
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("17")
 
