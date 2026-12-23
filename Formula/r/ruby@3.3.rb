@@ -4,6 +4,7 @@ class RubyAT33 < Formula
   url "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.gz"
   sha256 "d0438ee291b0cacaf97c7a71df4c939d7f3265c8c2d1b8ffe27311f71fc680b0"
   license "Ruby"
+  revision 1
 
   livecheck do
     url "https://www.ruby-lang.org/en/downloads/"
@@ -39,8 +40,8 @@ class RubyAT33 < Formula
   # The exception is Rubygem security fixes, which mandate updating this
   # formula & the versioned equivalents and bumping the revisions.
   resource "rubygems" do
-    url "https://rubygems.org/rubygems/rubygems-4.1.0.tgz"
-    sha256 "d0483e63c81c1f9c9c236ed4ec1bb0efd196e9aae858cdf4d309a0da51a82a2b"
+    url "https://rubygems.org/rubygems/rubygems-4.1.4.tgz"
+    sha256 "0d022d772dc5c11ca702043ced60fe47261c0040fd0cbc7c01ce136bb1192246"
 
     livecheck do
       url "https://rubygems.org/pages/download"
