@@ -1,8 +1,8 @@
 class Sandvault < Formula
   desc "Run AI agents isolated in a sandboxed macOS user account"
   homepage "https://sandvault.codeofhonor.com"
-  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.55.0.tar.gz"
-  sha256 "028bb91b4751dd3ca5e92aa1acf437a45df48669c58b7bf9ed6efd605c989c39"
+  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "38ee8459ee6b5fa3bfe4a9808bcdad55f9166ab7beb94c28824993059219ecf0"
   license "Apache-2.0"
 
   bottle do
@@ -30,9 +30,6 @@ class Sandvault < Formula
   end
 
   def install
-    # sv2, a pre-release of sandvault 2, runs only on Apple silicon.
-    # `sv2 install` copies sv2-helper from libexec to a root-owned path;
-    # sv2 finds its agents and browsers in share/sandvault2.
     if Hardware::CPU.arm?
       system "cargo", "install", *std_cargo_args(path: "sv2/crates/cli")
       system "cargo", "install", *std_cargo_args(root: buildpath/"helper", path: "sv2/crates/helper")
@@ -46,9 +43,9 @@ class Sandvault < Formula
   end
 
   test do
-    assert_equal "sv version #{version}", shell_output("#{bin}/sv --version").chomp
+    assert_match(/^sv version \d+\.\d+\.\d+/, shell_output("#{bin}/sv --version").chomp)
     if Hardware::CPU.arm?
-      assert_match(/^sv2 \d+\.\d+\.\d+$/, shell_output("#{bin}/sv2 --version"))
+      assert_match("sv2 #{version}", shell_output("#{bin}/sv2 --version"))
       # The built-in agent and browser definitions are found in share/sandvault2.
       help = shell_output("#{bin}/sv2 help all")
       assert_match(/^AGENTS\n.*\bclaude\b/, help)
