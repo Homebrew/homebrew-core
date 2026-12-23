@@ -1,8 +1,8 @@
 class Libxc < Formula
   desc "Library of exchange and correlation functionals for codes"
   homepage "https://libxc.gitlab.io/"
-  url "https://gitlab.com/libxc/libxc/-/archive/7.2.1/libxc-7.2.1.tar.bz2"
-  sha256 "fc85672f1bc617152075732e64590fc5120526d726a4aa9b6b8489a341783455"
+  url "https://gitlab.com/libxc/libxc/-/archive/7.2.2/libxc-7.2.2.tar.bz2"
+  sha256 "7d9fc75332ffa9684f1fcfcaf2315086d20300fc9de49a86dcc4766dea158d1c"
   license "MPL-2.0"
   compatibility_version 1
 
