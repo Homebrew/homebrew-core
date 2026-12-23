@@ -1,8 +1,8 @@
 class Pkgx < Formula
   desc "Standalone binary that can run anything"
   homepage "https://pkgx.sh"
-  url "https://github.com/pkgxdev/pkgx/archive/refs/tags/v2.11.1.tar.gz"
-  sha256 "553019a0f9e67111568a6a193bcd63281e6252982d9a1d3835f1f0bc65313a0b"
+  url "https://github.com/pkgxdev/pkgx/archive/refs/tags/v2.11.2.tar.gz"
+  sha256 "46ea0ed27510dd52cb77a457a59cbbc9a360e5ec6db8673ef55cce93a22522d9"
   license "Apache-2.0"
   head "https://github.com/pkgxdev/pkgx.git", branch: "main"
 
