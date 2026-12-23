@@ -1,8 +1,8 @@
 class Syswatch < Formula
   desc "Cross-platform system diagnostics TUI"
   homepage "https://www.netwatchlabs.com/labs/syswatch"
-  url "https://github.com/matthart1983/syswatch/archive/refs/tags/v0.14.7.tar.gz"
-  sha256 "92d55a6f50d5ac1ceca8c4b0a1b70962b50f25e193ccdef2a20e67aa11c17415"
+  url "https://github.com/matthart1983/syswatch/archive/refs/tags/v0.14.8.tar.gz"
+  sha256 "44e168ef4eb5d11ea550ae7957fbade1068cbf2a978939ddd0f28f03847f8415"
   license "MIT"
   head "https://github.com/matthart1983/syswatch.git", branch: "main"
 
