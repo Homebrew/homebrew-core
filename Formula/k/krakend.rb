@@ -1,18 +1,18 @@
 class Krakend < Formula
   desc "Ultra-High performance API Gateway built in Go"
   homepage "https://www.krakend.io/"
-  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.7.tar.gz"
-  sha256 "6050d17af00c2c11207eeb7ab8bc430e9c82366144d055ee590b69327b11b3a4"
+  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.8.tar.gz"
+  sha256 "705094755b0715039b8b459e771377cd9c2c05656d432dbf32b902d1cfc69e95"
   license "Apache-2.0"
   head "https://github.com/krakend/krakend-ce.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1a70d41ad11a8ac575ae99cecc73dda47b82ed100c381f8c71d1a2cf7983ac13"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "45f088dbda77a4a22a261f9a16456c513f81bd8c8383dd08b8cb8f5129677252"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e0343940168bab3f577184f986c32ae8dabb4c199eb4e0ba5cd9b350d629cd5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "46c912577551e0da96de9d6de4113df839d0038ecb89b72599bcf5d238684a5f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "32d6c30b055143c3f26496c39a5bb7942747487099a35d20be2a8148704e95b1"
-    sha256 cellar: :any,                 x86_64_linux:      "89e39f1aa76f7c24617663eea08791227becc6460c41e65d5c85ae04b3f874e0"
+    manifest_sha256 "58a87a59b7986d1c2492d1681aa0810e03b7b90b9309f029945b98531412b225"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "465b6ed39b63f618abeaa3e3e33a9e1cf74d98030ab715b2f342d3b3dfa6c7b3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8be66803191afb16706e919b82634dea1658ea3b6bd9a658f90031569a72408"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "79e0adfb56c30cbdd2b859e6eca2addc54cf9cd492caca6bbe237b84281feea4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e2de16cd36d7ceffd0f0dd44683d1a282da0ba21be26bd53a198e4076b12413a"
+    sha256 cellar: :any,                 x86_64_linux:      "5f66e8599b84bd797bea272e82e785dc10fd843d5d374043ab150764a71caabd"
   end
 
   depends_on "go" => :build
