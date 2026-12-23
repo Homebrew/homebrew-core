@@ -1,18 +1,18 @@
 class FoxgloveCli < Formula
   desc "Foxglove command-line tool"
   homepage "https://github.com/foxglove/foxglove-cli"
-  url "https://github.com/foxglove/foxglove-cli/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "2c6295a593ba1714e9e75ba3c48820fb526e951ce63d64ec4d0de0ce6f45122f"
+  url "https://github.com/foxglove/foxglove-cli/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "e2f732f5620886fed9fc829cdac8f5b62dfe7a17fd8ac23e00e6025c81c3980f"
   license "MIT"
   head "https://github.com/foxglove/foxglove-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "deb98ef1688f8bf70c86db0ef19881629845b021e40f83fe7bed23c87fffb021"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "daa9744a7b505ae4a0fe303b72a7aea9e36b578e2bb0b77a7ce64dcd96c63226"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b13379f71ac6329c84401208061143dcf2531ea1e67786760e02ae30ea137f2c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd6897436fd20037dface40fd0a3e160ff3247d1f6e1dd162130c073447e871e"
-    sha256 cellar: :any,                 arm64_linux:       "2abff9a56e361a7fb8c161f3c07217071ffa8b27fc725224ea5df1f2200393a9"
-    sha256 cellar: :any,                 x86_64_linux:      "ab5587cf40a6b76e99fac0d0b4dca422e3b46d9bd32b44623fa89af78905dbd8"
+    manifest_sha256 "e82df30f91cc6cee0bcfa7207ebaf12cf062eb8ee604e861c7fe0bf19ec62a84"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab4fbe98117c84d63a5e1f6e5161a808199be8455b357a3eb6ee47eb9b0fed39"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1bb7488a8bf1dbb41e780d871ebeca5405263b0620f0b7aa62ef0557b16b496"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4eeee415d848bfb05fb4b4a7acde0a65e06add1939fca69cd13af88461b6d5a0"
+    sha256 cellar: :any,                 arm64_linux:       "d282d20e804c858f9845d99e4c71b74ae445aa52f25bcba788502acaaa562c1b"
+    sha256 cellar: :any,                 x86_64_linux:      "329eebec46700610cbd83ffb645ade602d1843494d8edd4e7c411e6f7eed2dd9"
   end
 
   depends_on "rust" => :build
