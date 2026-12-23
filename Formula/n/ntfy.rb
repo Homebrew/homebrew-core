@@ -1,18 +1,18 @@
 class Ntfy < Formula
   desc "Send push notifications to your phone or desktop via PUT/POST"
   homepage "https://ntfy.sh/"
-  url "https://github.com/binwiederhier/ntfy/archive/refs/tags/v2.38.4.tar.gz"
-  sha256 "c88ac398d05fcd89b25f20a139935b57d4256ff3d284eb3e9661145b942dba96"
+  url "https://github.com/binwiederhier/ntfy/archive/refs/tags/v2.39.0.tar.gz"
+  sha256 "6d811e503c773ad39033c3086b2a0a172aafcc0c2f028e77fff30d5cd1e8d524"
   license any_of: ["Apache-2.0", "GPL-2.0-only"]
   head "https://github.com/binwiederhier/ntfy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "282c40779979c85597529b6ee76220c7047773f0ba8468428907288b292783d7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f1faa62a3b2959433c67fd0eb19b29b9c3292d942f7c8ad1436ae292a012a4d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f1faa62a3b2959433c67fd0eb19b29b9c3292d942f7c8ad1436ae292a012a4d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f1faa62a3b2959433c67fd0eb19b29b9c3292d942f7c8ad1436ae292a012a4d"
-    sha256 cellar: :any,                 arm64_linux:       "5737d0db587a85b1ff4c7b16537635638f397c53bf2dc4fc734008b6c5513abe"
-    sha256 cellar: :any,                 x86_64_linux:      "8b9f872dfe6599b848d8a7054163ab7cf6e80ef2496daaddd18c1e870b890c42"
+    manifest_sha256 "f5023ff3b836dfea68be607bce8245c9a81dc337c055926373c13a11a07b7a32"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8b516f0f568ade33e5e77f6ea517cf1a492e5b43c6949a1f78868983f016385"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e8b516f0f568ade33e5e77f6ea517cf1a492e5b43c6949a1f78868983f016385"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8b516f0f568ade33e5e77f6ea517cf1a492e5b43c6949a1f78868983f016385"
+    sha256 cellar: :any,                 arm64_linux:       "804b5ce469f984931117cc21b733c00f7d3191bca804283bf093d87df2e2e336"
+    sha256 cellar: :any,                 x86_64_linux:      "bf8d787f1218f3c1ead1c004953ee8c72136ac41e614c8c1929cabdb92ac9f26"
   end
 
   depends_on "go" => :build
