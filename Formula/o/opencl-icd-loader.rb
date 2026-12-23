@@ -1,8 +1,8 @@
 class OpenclIcdLoader < Formula
   desc "OpenCL Installable Client Driver (ICD) Loader"
   homepage "https://www.khronos.org/registry/OpenCL/"
-  url "https://github.com/KhronosGroup/OpenCL-ICD-Loader/archive/refs/tags/v2026.05.29.tar.gz"
-  sha256 "48fd0c5181db7cd046f4f731d5955694892e10998d49d09ee0d997e7e04fd939"
+  url "https://github.com/KhronosGroup/OpenCL-ICD-Loader/archive/refs/tags/v2026.12.21.tar.gz"
+  sha256 "0fa722b38637df38b38bb7298bdc3b23c24c78adcf7d0db2112f77d1675c84c1"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/OpenCL-ICD-Loader.git", branch: "main"
