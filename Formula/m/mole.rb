@@ -1,8 +1,8 @@
 class Mole < Formula
   desc "Deep clean and optimize your Mac"
   homepage "https://mole.fit"
-  url "https://github.com/tw93/Mole/archive/refs/tags/V1.77.0.tar.gz"
-  sha256 "c930163dd266ba2f9d368ec287237d48eba7fb37b56102e72c2e7861bcdbcee5"
+  url "https://github.com/tw93/Mole/archive/refs/tags/V1.78.0.tar.gz"
+  sha256 "8dbf6321e74842f24182c0e9d161e84a2790640a0a7e27caa0860b30c9c50351"
   license "GPL-3.0-or-later"
   head "https://github.com/tw93/Mole.git", branch: "main"
 
@@ -15,10 +15,10 @@ class Mole < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "db49beef1fd66e41aa4c78f47ddb3063f5aa5c9b194324b426a76d5542b17780"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "283d58910587862ded62549cd9c0e5d1068d7cebbab8d06ee2be4531b61a948b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b5d731443604d961da76ed304d45cfe47f7d4da0999962e53f77f28b9f4e3748"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "01c7055bbd7d5bef24c73ba5d844aa8377dafbec3acc49ec8486f4909ae9e1f0"
+    manifest_sha256 "f96fec2b8cfbe872a925550d9983e3a9c58a1e57e86d7d3300511e47dce116d7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9339d1e395bd5334516ca2be54685f55872e84196f33acd8a88183593fa1aa51"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3267f8590ac245f86122fef87eb05eeb8f9124c3e507c53e10cf0cf5461640a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2ab1d158ce1851ada7fe825321f074b7a541cffd2e41fd683a8fe61202daeda"
   end
 
   depends_on "go" => :build
