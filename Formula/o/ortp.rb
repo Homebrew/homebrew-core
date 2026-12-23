@@ -1,18 +1,18 @@
 class Ortp < Formula
   desc "Real-time transport protocol (RTP, RFC3550) library"
   homepage "https://linphone.org/"
-  url "https://gitlab.linphone.org/BC/public/linphone-sdk/-/archive/5.5.51/linphone-sdk-5.5.51.tar.bz2"
-  sha256 "ca59b8557a1e5d9f2ec799bd1ce329d70c6b3e334fb9d41d32040f68508c63dc"
+  url "https://gitlab.linphone.org/BC/public/linphone-sdk/-/archive/5.5.52/linphone-sdk-5.5.52.tar.bz2"
+  sha256 "5954b69944d6847ccb91520b2d1833aee99389c676d7a3b5ad23555829527ea2"
   license all_of: ["AGPL-3.0-or-later", "GPL-3.0-or-later"]
   head "https://gitlab.linphone.org/BC/public/linphone-sdk.git", branch: "master"
 
   bottle do
-    manifest_sha256 "34424875e16737a8fc1e61cb340d46e1b552fb85dfebb7ccbbf1d06b301de363"
-    sha256 cellar: :any, arm64_golden_gate: "2b0e372cbc00e220ca498877f6a9d24158f61c04767e86aed9eb0ae1fdac2c4c"
-    sha256 cellar: :any, arm64_tahoe:       "ac6d96b547c0ba65c86423e8d25ac4723129752a22c1af79786375dec24deebf"
-    sha256 cellar: :any, arm64_sequoia:     "e0a5c8ec2c781c3a6723749f6d37862bedfc87bf47bb0014eebe013e62e21c23"
-    sha256 cellar: :any, arm64_linux:       "208d56cc0314eadbdd02f33cb73e0ba2f5b93942c040a65db028b879c71c07ce"
-    sha256 cellar: :any, x86_64_linux:      "c428b4016bee53c234375a85a9ec043c40974f8e3864059a448f2a9028ed53d7"
+    manifest_sha256 "8e937f207d38b2fe3a14517c74c93a764b250f1defe0ea235be2548dfe9a010a"
+    sha256 cellar: :any, arm64_golden_gate: "e65863ecdcd21c2b09e364630f307760c66da88db2b8d5fd3a024a2a7b354c14"
+    sha256 cellar: :any, arm64_tahoe:       "d0076243e9765671f7344e118241024e78c84b7ac6a1cbc5ed24a8a138d16c76"
+    sha256 cellar: :any, arm64_sequoia:     "0274c77d27d82a2f4598c94db7417630e32db6b150d7594ecbdfd292eced1760"
+    sha256 cellar: :any, arm64_linux:       "39de47c3ca798732bcab4ec9f86f652b6c82b244bc644eeabf9ba6957e91102a"
+    sha256 cellar: :any, x86_64_linux:      "67d2511aa7657b4e479f2a24b14d9ed63061adf731142f332923092e6d889a5c"
   end
 
   depends_on "cmake" => :build
