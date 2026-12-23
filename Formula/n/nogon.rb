@@ -1,8 +1,8 @@
 class Nogon < Formula
   desc "Self-hosted search engine for your browsing history"
   homepage "https://nogon.eu/"
-  url "https://github.com/asciimoo/nogon/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "e78fe5fb2d8c612f06104605aa234c8840eab0f14146829757706b59258c0154"
+  url "https://github.com/asciimoo/nogon/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "caabb15349dc06a6c9e4ddc8cd0a5605851ea4eacb15835797a0c57be17eaf5c"
   license "AGPL-3.0-or-later"
   head "https://github.com/asciimoo/nogon.git", branch: "master"
 
