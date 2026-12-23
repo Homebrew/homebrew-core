@@ -46,15 +46,13 @@ class Corsixth < Formula
     sha256 "1142c1876e999b3e28d1c236bf21ffd9b023018e336ac25120fb5373aade1450"
   end
 
-  # Make sure I point to the right version!
-  def lua
-    Formula["lua"]
-  end
+  deny_network_access!
 
   def install
     ENV["TARGET_BUILD_DIR"] = "."
     ENV["FULL_PRODUCT_NAME"] = "CorsixTH.app"
 
+    lua = dep("lua").to_formula
     luapath = libexec/"vendor"
     # Append `;;` to keep default search path.
     ENV["LUA_PATH"] = luapath/"share/lua"/lua.version.major_minor/"?.lua;;"
@@ -111,7 +109,7 @@ class Corsixth < Formula
     if OS.mac?
       require "utils/linkage"
       app = prefix/"CorsixTH.app/Contents/MacOS/CorsixTH"
-      assert Utils.binary_linked_to_library?(app, lua.opt_lib/"liblua.dylib"), "No linkage with lua!"
+      assert Utils.binary_linked_to_library?(app, dep("lua").opt_lib/"liblua.dylib"), "No linkage with lua!"
     end
 
     PTY.spawn(bin/"CorsixTH") do |r, _w, pid|
