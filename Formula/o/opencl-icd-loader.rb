@@ -1,21 +1,19 @@
 class OpenclIcdLoader < Formula
   desc "OpenCL Installable Client Driver (ICD) Loader"
   homepage "https://www.khronos.org/registry/OpenCL/"
-  url "https://github.com/KhronosGroup/OpenCL-ICD-Loader/archive/refs/tags/v2026.05.29.tar.gz"
-  sha256 "48fd0c5181db7cd046f4f731d5955694892e10998d49d09ee0d997e7e04fd939"
+  url "https://github.com/KhronosGroup/OpenCL-ICD-Loader/archive/refs/tags/v2026.12.21.tar.gz"
+  sha256 "0fa722b38637df38b38bb7298bdc3b23c24c78adcf7d0db2112f77d1675c84c1"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/OpenCL-ICD-Loader.git", branch: "main"
 
   bottle do
-    manifest_sha256 "982011b96980bf655e642b9f9400aedec41306adcbcdf0ffbccc74c1237435f0"
-    sha256 cellar: :any, arm64_golden_gate: "eb8d9b99642022084963c094c4a89af7cd803156b74d115202d437be3833f98f"
-    sha256 cellar: :any, arm64_tahoe:       "2d2a4ed934a51e67d4493ed4374899cd31364226da96ef2f3536617e3ef02c5e"
-    sha256 cellar: :any, arm64_sequoia:     "ea1f4e95d01b5d33fea1cc5f684d0ec5665541b1f4516c9b757f748487bc0747"
-    sha256 cellar: :any, arm64_sonoma:      "2625c3a431893fef61d01e9c257ff948cf6e9e9edf4e29ad848a42f4e50569db"
-    sha256 cellar: :any, sonoma:            "dc181fc89234bff0e83d1c5950311469775509d867af78b510bcebb188a924b2"
-    sha256 cellar: :any, arm64_linux:       "a6433253e785c424eebf9ded1fcb8143ac68e6f8c8fb62de4f65f620ff3b4c08"
-    sha256 cellar: :any, x86_64_linux:      "c5f353a7341bca44b809c415e87a10c3ef4987e9e53841c40b7c8aca87e120c1"
+    manifest_sha256 "2073bc352a678bd5687a50137db1f8c39ea2efeea3cb110fd38ca2abe4d73380"
+    sha256 cellar: :any, arm64_golden_gate: "73bb22b79f2241a6a51fc7525a12f773b6157e1923836640a68584ae9c945282"
+    sha256 cellar: :any, arm64_tahoe:       "6a363a9047e8377bd2ccf20ce652724a68cd843f09440dc584802008f3458edc"
+    sha256 cellar: :any, arm64_sequoia:     "9227043e5f807b2edbe51d5c533b917a5ba3d869c6786af19b65be4892e4af43"
+    sha256 cellar: :any, arm64_linux:       "67450b46fa912a8bdcba4df44b86e5484b21af9ac4fd61c0d42310d1cc8a184a"
+    sha256 cellar: :any, x86_64_linux:      "e8fe6e9e9d7e261676eb4ef13d5cf55d2a538bb6c4fd12a4f408ef7994dd42b4"
   end
 
   keg_only :shadowed_by_macos, "macOS provides OpenCL.framework"
