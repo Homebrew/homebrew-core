@@ -1,8 +1,8 @@
 class Monocle < Formula
   desc "See through all BGP data with a monocle"
   homepage "https://github.com/bgpkit/monocle"
-  url "https://github.com/bgpkit/monocle/archive/refs/tags/v1.6.3.tar.gz"
-  sha256 "7ee855768e074f92f276a446d500568d00646c5bed0bec89d1141948f2902653"
+  url "https://github.com/bgpkit/monocle/archive/refs/tags/v1.6.4.tar.gz"
+  sha256 "a6780aa230ffb97b9ec5500694d0adf7e7d16306d235a86bdc1b51e44027d3c0"
   license "MIT"
 
   bottle do
