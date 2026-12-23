@@ -1,18 +1,18 @@
 class AwsCHttp < Formula
   desc "C99 implementation of the HTTP/1.1 and HTTP/2 specifications"
   homepage "https://github.com/awslabs/aws-c-http"
-  url "https://github.com/awslabs/aws-c-http/archive/refs/tags/v1.3.2.tar.gz"
-  sha256 "53ba85f1df94d885a84f65d2a4ead0d3a1a440844453168a60934cdeab0c3ac6"
+  url "https://github.com/awslabs/aws-c-http/archive/refs/tags/v1.3.3.tar.gz"
+  sha256 "2baec3b99d0154b2e9d40ae41d823e518b2ae0196268a6644e6b95a04d5da8d7"
   license "Apache-2.0"
   compatibility_version 5
 
   bottle do
-    manifest_sha256 "2237f38542d9b150ee7648ef09fd4cf00e2b979c1c33e1c90f5a4268067095ef"
-    sha256 cellar: :any, arm64_golden_gate: "3de34aaeee37b60e1badc303656ba44ff02911b2242a3137363da763aa20a8a1"
-    sha256 cellar: :any, arm64_tahoe:       "befd715f01d9a2f136dbc4505803ec7aec3803d1f00124b0e7f39b2af13163da"
-    sha256 cellar: :any, arm64_sequoia:     "9c515e3b8b034458b79ab70806024e6c61f9f231c3970a9f3f700c1a65602e25"
-    sha256 cellar: :any, arm64_linux:       "91d502d3e07a748dde08b0df19fd0de6d8bd540d619dcc8e8a0c4c5e28579c69"
-    sha256 cellar: :any, x86_64_linux:      "212bdaccb5fa0b566e3c2ba546f2e7f93aa398c4494137f65a26b2cc515c95bb"
+    manifest_sha256 "3b32b05aec0c6da456448e97dc7f603c3467921fb89acdc1890e39abe21ea05f"
+    sha256 cellar: :any, arm64_golden_gate: "e3bb09244dc683aae78cd0f3a0a7344a8136de6a3b91ed8caafccc135a668869"
+    sha256 cellar: :any, arm64_tahoe:       "a80eced57e84d77f2ba427385869186a3e3c9db43400708c3f8eeb801d30af4f"
+    sha256 cellar: :any, arm64_sequoia:     "221cf0cd0950a6236393d04a09ac3e74530b172bf313188af71816a74b768c8b"
+    sha256 cellar: :any, arm64_linux:       "96279e8b2c3b8e70ac8f1d3a44ad1fc492aadef57a29b17f26c5e24a6c96f1d6"
+    sha256 cellar: :any, x86_64_linux:      "4f4706f170d28489ab02aa2149c8ed1a5bc6e10e9edab02fcc809a68dc51b8df"
   end
 
   depends_on "cmake" => :build
