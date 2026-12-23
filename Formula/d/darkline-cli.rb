@@ -1,8 +1,8 @@
 class DarklineCli < Formula
   desc "Command-line tools for PDFs"
   homepage "https://anoma.ly/darkline/"
-  url "https://github.com/anomalyco/darkline/archive/refs/tags/v1.5.8.tar.gz"
-  sha256 "a816aaa1d260d454a2bff28e75cbefb167bb951279a9b63ae2ea77ac6f64c5b7"
+  url "https://github.com/anomalyco/darkline/archive/refs/tags/v1.5.9.tar.gz"
+  sha256 "d12615c7e4e5d66f18320567c6987cf2e3561d8c211eb2de106762cd52b790fd"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/anomalyco/darkline.git", branch: "dev"
 
