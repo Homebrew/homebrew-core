@@ -1,8 +1,8 @@
 class Autotrace < Formula
   desc "Convert bitmap to vector graphics"
   homepage "https://autotrace.sourceforge.net/"
-  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.40.1.tar.gz"
-  sha256 "ee302e9debc516571c9ff2bc60d8c9d7e7830e9f8b9099ce8b25ac1e3fef0df3"
+  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.50.0.tar.gz"
+  sha256 "7637ab581952d2075adb53eb36676de010e4c4198641897e206868dc775d6a24"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   head "https://github.com/autotrace/autotrace.git", branch: "master"
 
@@ -48,6 +48,7 @@ class Autotrace < Formula
 
   on_linux do
     depends_on "perl-xml-parser" => :build
+    depends_on "zlib-ng-compat"
   end
 
   deny_network_access!
