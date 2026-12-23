@@ -1,14 +1,13 @@
 class Spark < Formula
   desc "Sparklines for the shell"
   homepage "https://zachholman.com/spark/"
-  url "https://github.com/holman/spark/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "a81c1bc538ce8e011f62264fe6f33d28042ff431b510a6359040dc77403ebab6"
+  url "https://github.com/holman/spark/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "d82aaa9eabe5f04cb87b08ed3116b56a8ab6f0394ca28fdb02f5165639a39cb8"
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8a9c69fe4cdbbf9b2409a93b985f5c0bdc0086787c13069f5a7f2f2f91921734"
-    sha256 cellar: :any_skip_relocation, all: "538b171dbbf8740d4bd1ead547ed1928f3fc03d6846fd9ab1cc4a6c37707d09c"
+    manifest_sha256 "423a878627b8290f69b37bfdf6b11d2d1dad26c4a23d2035e13028512c03916d"
+    sha256 cellar: :any_skip_relocation, all: "8aec63d76d10df94a37c721743cb97060bb5fea40bfa0149f36961565241bfa0"
   end
 
   deny_network_access!
