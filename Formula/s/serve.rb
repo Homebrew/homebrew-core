@@ -7,14 +7,12 @@ class Serve < Formula
   head "https://github.com/syntaqx/serve.git", branch: "main"
 
   bottle do
-    manifest_sha256 "05b8ecefd2a3cd375f3ef25d5aa7b781e058cdb7697e542fb5db8428af653a41"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0e47f72e2d61a65084cb2a21dca26272c98e431bc16a7894b620b28c8d17382"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "694f3d62a09a475cf463575e41216c883f1d5f45868bf20f0389fb14f7279e88"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "694f3d62a09a475cf463575e41216c883f1d5f45868bf20f0389fb14f7279e88"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "694f3d62a09a475cf463575e41216c883f1d5f45868bf20f0389fb14f7279e88"
-    sha256 cellar: :any_skip_relocation, sonoma:            "01a2d98989415ff686e625532b5f4401e7ca6c2ea3a38688242b5cf349d5831c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d360ec4b4bfb4027d7a4136e9d57c856876926aa044f572e55e845f1beaa1411"
-    sha256 cellar: :any,                 x86_64_linux:      "95348d7e86d96da32c05c7e3c781727b4f7fbb4a868e30af2de5137b590e73c2"
+    manifest_sha256 "fb7ae05a6b14debc6fdf9cf558532b5d7ed1f00c6db9719cd77c25ff9a00a14d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8cfbe98655ce583c22330a7560c109e182dd22532a988eabe74f9351fcf83691"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8cfbe98655ce583c22330a7560c109e182dd22532a988eabe74f9351fcf83691"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8cfbe98655ce583c22330a7560c109e182dd22532a988eabe74f9351fcf83691"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "71cf933f9e07470e989e8a9898d71eb0926ba0e202bae4df1fd86986b638ce5f"
+    sha256 cellar: :any,                 x86_64_linux:      "e66820ab79078e0cb265c74ed1e5219bc9efa413d0e30e6d75014ec543e65597"
   end
 
   depends_on "go" => :build
