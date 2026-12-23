@@ -1,10 +1,9 @@
 class Liblcf < Formula
   desc "Library for RPG Maker 2000/2003 games data"
   homepage "https://easyrpg.org/"
-  url "https://easyrpg.org/downloads/player/0.8.1/liblcf-0.8.1.tar.xz"
-  sha256 "e827b265702cf7d9f4af24b8c10df2c608ac70754ef7468e34836201ff172273"
+  url "https://easyrpg.org/downloads/player/0.8.2/liblcf-0.8.2.tar.xz"
+  sha256 "af7c0c9c17fdaffce183da0bf151a52e5e3b649be85c738bab0aa138b09e1453"
   license "MIT"
-  revision 2
   compatibility_version 1
   head "https://github.com/EasyRPG/liblcf.git", branch: "master"
 
