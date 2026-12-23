@@ -1,8 +1,8 @@
 class Shiki < Formula
   desc "Beautiful yet powerful syntax highlighter"
   homepage "https://shiki.style/"
-  url "https://registry.npmjs.org/@shikijs/cli/-/cli-4.7.0.tgz"
-  sha256 "fc66e47210f6878fc47769ca353a78f3e202b91c1fa2e3d05952c0f4079ddb50"
+  url "https://registry.npmjs.org/@shikijs/cli/-/cli-4.8.1.tgz"
+  sha256 "4a08636ffe2358d62af5cfe0240b6607300f6f8cc7e5edca99fa155e4b300f2a"
   license "MIT"
 
   bottle do
