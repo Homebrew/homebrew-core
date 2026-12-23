@@ -1,8 +1,8 @@
 class Zvbi < Formula
   desc "Vertical Blanking Interval (VBI) decoding library"
   homepage "https://github.com/zapping-vbi/zvbi"
-  url "https://github.com/zapping-vbi/zvbi/archive/refs/tags/v0.2.46.tar.gz"
-  sha256 "817a26118e2654155ee761cd39414885986a4315fdb6617af5314090ddfffd10"
+  url "https://github.com/zapping-vbi/zvbi/archive/refs/tags/v0.2.47.tar.gz"
+  sha256 "e993da38cd10519e0f04b9b2d7ea39893078cc17459684b4fa01d8d19fff883a"
   license "GPL-2.0-or-later"
   head "https://github.com/zapping-vbi/zvbi.git", branch: "main"
 
