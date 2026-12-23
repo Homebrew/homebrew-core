@@ -1,8 +1,8 @@
 class Stgit < Formula
   desc "Manage Git commits as a stack of patches"
   homepage "https://stacked-git.github.io"
-  url "https://github.com/stacked-git/stgit/releases/download/v2.7.0/stgit-2.7.0.tar.gz"
-  sha256 "180a60734935e66bab10d524a367e602bfb3b73c8ab720c4bcdd4b2dcb64004d"
+  url "https://github.com/stacked-git/stgit/releases/download/v2.7.1/stgit-2.7.1.tar.gz"
+  sha256 "f793d1bb09f2c4183bcf0380bb2ef8fc4d62fe5a10bf29e440ce4993336a75ef"
   license "GPL-2.0-only"
   head "https://github.com/stacked-git/stgit.git", branch: "master"
 
