@@ -1,8 +1,8 @@
 class LeetcodeCli < Formula
   desc "May the code be with you"
   homepage "https://github.com/clearloop/leetcode-cli"
-  url "https://github.com/clearloop/leetcode-cli/archive/refs/tags/v0.5.5.tar.gz"
-  sha256 "52bc5bac21dc52a0d498c8b817f9e04c7267ba9febb08d4ed0a158e91893d6cf"
+  url "https://github.com/clearloop/leetcode-cli/archive/refs/tags/v0.5.7.tar.gz"
+  sha256 "7525ca32997a29fce0e27a6a707d6e67e06b9d069b73795b7e34c5ba9f598f90"
   license "MIT"
   head "https://github.com/clearloop/leetcode-cli.git", branch: "main"
 
