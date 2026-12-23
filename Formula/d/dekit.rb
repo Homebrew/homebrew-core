@@ -1,18 +1,18 @@
 class Dekit < Formula
   desc "Process manager for dev and prod"
   homepage "https://dekit.run"
-  url "https://github.com/pvolok/dekit/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "4b49b714cf96fc54ee4834456ce39e90134e5a2c04e98bd34b2109e466cb38a7"
+  url "https://github.com/pvolok/dekit/archive/refs/tags/v0.12.1.tar.gz"
+  sha256 "b2ee76d7d0f1deedec7be9b08381def818996617398813f8fa3be8cfc7983190"
   license "MIT"
   head "https://github.com/pvolok/dekit.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9d62919b1a4e7619a0b6e8b8fa01b5242e230046a9664ab72af030860ce181f0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acb884bed2bf75b1b9f9271144f756dbabfc58c3f41091beb15c4a353bbd3a96"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f54d10d9fee1403577b235d0e74c2640472babfe28d3f068c432d7d565df23f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0bbdee69757a7204469800629bfc6c56fa4083146e29ecd27b52ab0e89edd732"
-    sha256 cellar: :any,                 arm64_linux:       "306fb841976cecd7b669a32699e77c04de27f94d82656d8cc017a54c89cfbdea"
-    sha256 cellar: :any,                 x86_64_linux:      "9a0846d2095c7a7346d7aed5d872593530aefaac30ec558b7b5b57e4be14a501"
+    manifest_sha256 "53433115c871db2981ae312a5a9cf8a0082dbab1185c34ca855552192152383d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75ca4d837c837d27986df3cece96ce83bb26ef7cd9d0928906d4d6562b78f7cc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e27351ea213de834f47e20d291505870ddec01db6c17393ae39a4edd34470ca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a994046adede1712ef93f9a9e2d786a5d8d499062a488fd681e0768d49b8fb26"
+    sha256 cellar: :any,                 arm64_linux:       "72edecb92509b8211bcaaefdf9fdfa8be8d142f463a096d1021a90ab33c049db"
+    sha256 cellar: :any,                 x86_64_linux:      "c22fa389cd63e1a96609cadc62310f5b896af89e14d18ecb55a3725d91630e2b"
   end
 
   depends_on "rust" => :build
