@@ -1,8 +1,8 @@
 class Zero < Formula
   desc "Terminal coding agent you own"
   homepage "https://zero.twigpine.com/"
-  url "https://github.com/Twigpine/zero/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "0a4627c78c2f11b626dfb205bd7977b9a00fa04f07d8df670ebe9d6c0f8bb3d8"
+  url "https://github.com/Twigpine/zero/archive/refs/tags/v0.15.1.tar.gz"
+  sha256 "b5d373c11a7f6a122b8a975218e8b28bf81a11e8d273be6897b749bbd6f0f0c0"
   license "MIT"
   head "https://github.com/Twigpine/zero.git", branch: "main"
 
