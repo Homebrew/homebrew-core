@@ -1,18 +1,18 @@
 class Mbt < Formula
   desc "Multi-Target Application (MTA) build tool for Cloud Applications"
   homepage "https://sap.github.io/cloud-mta-build-tool"
-  url "https://github.com/SAP/cloud-mta-build-tool/archive/refs/tags/v1.2.74.tar.gz"
-  sha256 "5058e0108212edc59888c2f70a9871db216b3a648547c5894b456fd8561b762a"
+  url "https://github.com/SAP/cloud-mta-build-tool/archive/refs/tags/v1.2.75.tar.gz"
+  sha256 "eca3ed43f7280032b9037b315fb113e1ad99146f08781956687285cd0de20e7a"
   license "Apache-2.0"
   head "https://github.com/SAP/cloud-mta-build-tool.git", branch: "master"
 
   bottle do
-    manifest_sha256 "60fd67cd4dd3725908c93f578eb8e728f2d9b09992838fbd56d30571a07637a0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7dd0dbe47efdaf5feaacec98865ed74e3f3efaf62ec1e02ce6e3a0164e28b5cc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7dd0dbe47efdaf5feaacec98865ed74e3f3efaf62ec1e02ce6e3a0164e28b5cc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7dd0dbe47efdaf5feaacec98865ed74e3f3efaf62ec1e02ce6e3a0164e28b5cc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c857eb1251a73171b2e26486a5e30ea40075cf140c263f2477fded8d9d3daadd"
-    sha256 cellar: :any,                 x86_64_linux:      "fd5db8521c4c8b68405aece19ba6ea40bcf112b9a4cd86935ce44bcd7e350ec4"
+    manifest_sha256 "71b40ff85008ac7e76fe0cd0c4ec70ddacef2e1756f98760d964e9a6c25dc8d1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2ef736c1a5e75f9dbb3094df0116bdb3cf3380f5619bc01b64fa35e0d9e4437"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2ef736c1a5e75f9dbb3094df0116bdb3cf3380f5619bc01b64fa35e0d9e4437"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2ef736c1a5e75f9dbb3094df0116bdb3cf3380f5619bc01b64fa35e0d9e4437"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c12767514311dd53aa313604641aac52064544d6e585d5ad018d792ba115a660"
+    sha256 cellar: :any,                 x86_64_linux:      "7db59dbf4fa7c17169d91c3a96db29c1d8fc4c9663796944283f83822d7cef28"
   end
 
   depends_on "go" => :build
