@@ -3,8 +3,8 @@ class Linecast < Formula
 
   desc "Weather, tides, the sun, the moon, and maps, drawn for the terminal"
   homepage "https://github.com/ashuttl/linecast"
-  url "https://files.pythonhosted.org/packages/39/ad/0c8a3c6032a12d2690529b4911da58ff67083e62f1982183d200913fd915/linecast-2.15.0.tar.gz"
-  sha256 "cddb3cf5ef77374bc1b46a6ec021276bc2d2bfe5f4f5a36186f7b84b85074c90"
+  url "https://files.pythonhosted.org/packages/65/45/cb6a179c17e7910a4373a5592cd666d5518126c5239b55fd1567fac325c9/linecast-2.15.1.tar.gz"
+  sha256 "99942e432fda7546c8a35e2c452d75db41549e6b74cf884283bbf44bf9d56015"
   license "MIT"
 
   bottle do
