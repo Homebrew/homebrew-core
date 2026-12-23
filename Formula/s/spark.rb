@@ -1,8 +1,8 @@
 class Spark < Formula
   desc "Sparklines for the shell"
   homepage "https://zachholman.com/spark/"
-  url "https://github.com/holman/spark/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "a81c1bc538ce8e011f62264fe6f33d28042ff431b510a6359040dc77403ebab6"
+  url "https://github.com/holman/spark/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "d82aaa9eabe5f04cb87b08ed3116b56a8ab6f0394ca28fdb02f5165639a39cb8"
   license "MIT"
 
   bottle do
