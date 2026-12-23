@@ -1,10 +1,9 @@
 class Postgis < Formula
   desc "Adds support for geographic objects to PostgreSQL"
   homepage "https://postgis.net/"
-  url "https://download.osgeo.org/postgis/source/postgis-3.7.0.tar.gz"
-  sha256 "832bbf50f2b6f57fab053bc9676b3bfe641e5bf966cdcb28c7926f8d4b3c5e04"
+  url "https://download.osgeo.org/postgis/source/postgis-3.7.1.tar.gz"
+  sha256 "2ea6a877939b9c9dcaad640d588f47e3e691b65df2159bfea55d5c910a213aad"
   license "GPL-2.0-or-later"
-  revision 1
   compatibility_version 2
 
   livecheck do
