@@ -1,8 +1,8 @@
 class Kubevpn < Formula
   desc "Offers a Cloud-Native Dev Environment that connects to your K8s cluster network"
   homepage "https://www.kubevpn.dev"
-  url "https://github.com/kubenetworks/kubevpn/archive/refs/tags/v2.14.0.tar.gz"
-  sha256 "624553dd4599fb7b78e19d7c82fd6fa970c7b96fb15668418a217fef19364ad7"
+  url "https://github.com/kubenetworks/kubevpn/archive/refs/tags/v2.14.1.tar.gz"
+  sha256 "78f8942e080a63cf9aaaa8756b125b858f48b692178266acc8bfb3466642860e"
   license "MIT"
   head "https://github.com/kubenetworks/kubevpn.git", branch: "master"
 
