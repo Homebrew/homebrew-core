@@ -7,12 +7,12 @@ class Zellij < Formula
   head "https://github.com/zellij-org/zellij.git", branch: "main"
 
   bottle do
-    manifest_sha256 "da9e74987f339262b3c619e668517d2eec80b428b64c5ffbc944fc3a4990ae59"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "669a0f13a411e37c041d881bd0b9c539d0d0c3dd39a31adb3c7d60e45c1ebb0f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d4425d2be6ac9bfd1d430ac66206c8ac2dc07279bd75a64b5e599a243051ca20"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ca96161d925e132f3e319dc73d787a32f00ccb1846262ad209d0607a885b250e"
-    sha256 cellar: :any,                 arm64_linux:       "18cd60e697c4748430ff30a4de1fc81f0945a8e9694ed336d6081979c897b580"
-    sha256 cellar: :any,                 x86_64_linux:      "45ba5683f68de058135dd3e2d18cf05a55ac98b90e54e7130a21498f2f9f1f5f"
+    manifest_sha256 "293712e08d60c47b5dd9e8ce6eedf332aa806b9dfddc373007f92cbe8a859e5c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "084811f7c0207518f17b15547403b3e678159a06e3a2062faad6e078e346c82c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40f42d5144d2702fe2fa548d9e423a6227b08d731733cedf26154dfdba3b5a66"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "09dde3c6cbaf6131951acada77ba8341c83403ef97917307640c69c674204ff7"
+    sha256 cellar: :any,                 arm64_linux:       "c1c6a1f8fc189e2a04c3f7ae2ee64de8b87aa93dfc49edaae9d986a3ff05688c"
+    sha256 cellar: :any,                 x86_64_linux:      "44789d2991c6c6df0812c7481f6c599fc4782d589b0136d6e432a678a928f88c"
   end
 
   depends_on "rust" => :build
