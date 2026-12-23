@@ -1,8 +1,8 @@
 class Bettercap < Formula
   desc "Swiss army knife for network attacks and monitoring"
   homepage "https://www.bettercap.org/"
-  url "https://github.com/bettercap/bettercap/archive/refs/tags/v2.42.0.tar.gz"
-  sha256 "cdcce5b68b426c286b0b6aa1aabd2c84f6e891dd3b6e441d4a61de07ccf653a3"
+  url "https://github.com/bettercap/bettercap/archive/refs/tags/v2.43.0.tar.gz"
+  sha256 "c1772beb2c1ec22b697d344a88d8247263a2f9df8396167000e4c9c98495ead5"
   license "GPL-3.0-only"
   head "https://github.com/bettercap/bettercap.git", branch: "master"
 
