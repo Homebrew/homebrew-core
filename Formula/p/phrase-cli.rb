@@ -13,12 +13,12 @@ class PhraseCli < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "4c6bf1d9b9d3206022952243c1de8d1e419c6a1866dfaf29811c9a265dc81648"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7613928bd0d53c6fa132ca6fdc38bc5a717c7d493bc8681f909e81d0f644a85"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c7613928bd0d53c6fa132ca6fdc38bc5a717c7d493bc8681f909e81d0f644a85"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c7613928bd0d53c6fa132ca6fdc38bc5a717c7d493bc8681f909e81d0f644a85"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f3b75789252de80f8cf43057c3a99b567508b1751148fa89bc4f572fc8591d9b"
-    sha256 cellar: :any,                 x86_64_linux:      "fa53b3b162cc1a6786eb46927b7e6eeba7fad42ec5ff32a4cf3c6c9e120a25fe"
+    manifest_sha256 "4b574bdc12b2fa9e3454e43a8986c126596d3d27b24f3f8fe352b7f6e6a11efa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "02952044204a0b147279d506ba07dc91335147a0b2d4fa5df0fc38912395fc09"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02952044204a0b147279d506ba07dc91335147a0b2d4fa5df0fc38912395fc09"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02952044204a0b147279d506ba07dc91335147a0b2d4fa5df0fc38912395fc09"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a7e01ecbe18c9603be74218fe55a3078630dfabc4d0f1096ac3043b848c70e6"
+    sha256 cellar: :any,                 x86_64_linux:      "7861efd2a69a083d0ab017f175a3fb703d5a27f10c5c8a71a25d7c84d26730e0"
   end
 
   depends_on "go" => :build
