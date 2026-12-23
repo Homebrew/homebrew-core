@@ -7,12 +7,12 @@ class Kubevpn < Formula
   head "https://github.com/kubenetworks/kubevpn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9468fb268d2db0572c72d33027e7ff96c236784732d6fc829bf2bb4538100fe9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "66eb6e3a3208bf2a3939d9a397c0101eb455181aa87aab10afe7e41cfceac7f0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60ef263c5234dfe2143371c7ea959d7433fc595115c11f693d25a477d1dc825c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bd77be76fcc6bd95b3c635ea89de4f9556c0b573862a77ab95ec8c8d6f55d6ff"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ee722c6eee73fe6c0c17bd1c18c4ced404ecaa7212e706b408266cb10840f23c"
-    sha256 cellar: :any,                 x86_64_linux:      "26c186e585edcb8ee99c35e527af74e49c47bc59bff83343320feb5960cf5ae6"
+    manifest_sha256 "ecfbba463efc88da299645a2546e14fcef8dbb8f9d7a46b7e1f7577fdf6beb9b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da85dadfce670a19217b369dbfbecc72c548b41ead88ba4847a55333613e0967"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0067706046ef5ca8df59bf925a45573f79429fe51476e35b2239b7270a12f125"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c2547540e4c840a91ccbf7ba470af8a65137165324ee029b63678d2e5badd7c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2613f738f1298f406e63b8816757dffa41647afce54132cae7d38a0665f63b48"
+    sha256 cellar: :any,                 x86_64_linux:      "69df159de78e604c504951ce572e0f24097c2131a88865e9b1c4d32fb1685ecd"
   end
 
   depends_on "go" => :build
