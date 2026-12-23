@@ -1,18 +1,18 @@
 class Render < Formula
   desc "Command-line interface for Render"
   homepage "https://render.com/docs/cli"
-  url "https://github.com/render-oss/cli/archive/refs/tags/v2.46.0.tar.gz"
-  sha256 "bc7a8c3191486b31e3ee4cad1dd5ba5a393b58d774c9d39dc100fd8c96700b10"
+  url "https://github.com/render-oss/cli/archive/refs/tags/v2.46.1.tar.gz"
+  sha256 "3b1c92b8c1860e76b3b787970c646c287eedc01fdddaba5f677b6d1b9afeb654"
   license "Apache-2.0"
   head "https://github.com/render-oss/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2f7e2796883aa1ca224eefe1ab3bb7ace94e4d576f2fbe4b5fd43f2ff02de1fc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d64c60842775f2bfcee5cb2ec489285741c2509ca2a8e7a9cfea638c87073e0c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d64c60842775f2bfcee5cb2ec489285741c2509ca2a8e7a9cfea638c87073e0c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d64c60842775f2bfcee5cb2ec489285741c2509ca2a8e7a9cfea638c87073e0c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a03e5092372ac87af9a94a73afd076886a5413d2af446cb38fece6ae2761f677"
-    sha256 cellar: :any,                 x86_64_linux:      "53fcf141b9b9f3b8c7ce0be75969716f368fdfad6676889ca3dfabdac261edec"
+    manifest_sha256 "ae023f7303e8b07601e58e79d33619232e333bd531e4d2dc4e4baa4ce5edf0c2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d20aa9320b44e2a234d2a760b7878a1cfdac55979c1e69bc42749e1ea085dfac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d20aa9320b44e2a234d2a760b7878a1cfdac55979c1e69bc42749e1ea085dfac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d20aa9320b44e2a234d2a760b7878a1cfdac55979c1e69bc42749e1ea085dfac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4aa78a07d2dc532ac8e9a73aecb34ea4b81162d20de04c04929173cf6f3898e5"
+    sha256 cellar: :any,                 x86_64_linux:      "383ddc50b2fc6604e6c87faffa348a3add348d7b4ea7833bcb274a944be16803"
   end
 
   depends_on "go" => :build
