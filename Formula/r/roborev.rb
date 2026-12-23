@@ -1,8 +1,8 @@
 class Roborev < Formula
   desc "Background code review with AI agents"
   homepage "https://roborev.io"
-  url "https://github.com/kenn-io/roborev/releases/download/v0.79.0/roborev_0.79.0_source.tar.gz"
-  sha256 "a3d448eeef1dff39ccd6801ef299956594fee1b8fe417478f05b08cc6816ecc9"
+  url "https://github.com/kenn-io/roborev/releases/download/v0.80.0/roborev_0.80.0_source.tar.gz"
+  sha256 "bf3fa34c37943cb583f689b76b75c4e5b4ac8c867e81cde1045df642bf4d3b5d"
   license "MIT"
 
   bottle do
