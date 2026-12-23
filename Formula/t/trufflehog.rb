@@ -1,19 +1,19 @@
 class Trufflehog < Formula
   desc "Find and verify credentials"
   homepage "https://trufflesecurity.com/"
-  url "https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v3.100.2.tar.gz"
-  sha256 "5cf1bee631053886f1c7d31efcbd589a211e3f2a0563a7094b0de478427ba743"
+  url "https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v3.101.0.tar.gz"
+  sha256 "385e2aeebe2200d6f5fa4b9a4a04361dc6d7b97c96a3c33461479da142f4f6c1"
   # upstream license ask, https://github.com/trufflesecurity/trufflehog/issues/1446
   license "AGPL-3.0-only"
   head "https://github.com/trufflesecurity/trufflehog.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f6363a59c5b5376ecf5b8f8e2f0d1f783aaafeb7cc3107cf790872fc8c079041"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f9e6ab08b2d9d49a162ba94af9bacba227891581cfb8c6d22a3f4ddfe63cb7f0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6906999c8a9976cca30345495bd7e56b48a4ff87a8d4cc6ad08e3440def21d13"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e3ebefdfac553d0513729165076ed31ce47b5d68a9bcee22a71b5f7f10a8eef"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8ee6937bd9c1e9309d848d2e40ae23d420ac1b4e4d92ea7a675d8c862a735a09"
-    sha256 cellar: :any,                 x86_64_linux:      "7b1056cf0f5a414e91b63686523db7230b138e8376836356bb8da1c5aa4c35d2"
+    manifest_sha256 "b1eb279dfe38bd01d3ca3fc8e9550b571034ae798cc36d50e446f927b7e1f224"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c80ca45a360409ce5485e1415b54950555c6bf72829c7fb19d8c776bd6631ce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "977e1c9be6c828f1e51d2323257221d31a4c87eb5293d92eacfd8c675c361cc1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3770f350413b6ca3e5426e99c26b81365880a7467e72665b2e97d09053a49e2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8cd61e76132194402646503080a36867ea0420652e84395f275c6d744426f054"
+    sha256 cellar: :any,                 x86_64_linux:      "07fdc1a3312154e6cd567571d3230ef88c0c02cf5e5ab5e97ae342b267b3436a"
   end
 
   depends_on "go" => :build
