@@ -52,6 +52,8 @@ class Polynote < Formula
     end
   end
 
+  allow_network_access! :test
+
   def install
     pip_install_prefix = libexec/"vendor"
     java_version = Formula["openjdk"].version.major.to_s
