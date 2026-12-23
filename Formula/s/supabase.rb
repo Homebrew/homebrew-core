@@ -1,8 +1,8 @@
 class Supabase < Formula
   desc "Postgres development platform"
   homepage "https://supabase.com/docs/reference/cli/about"
-  url "https://github.com/supabase/cli/archive/refs/tags/v3.7.0.tar.gz"
-  sha256 "55daaf7a77a0b325d102528996b5f41ea3aa32387eaad0caeda26662987b6061"
+  url "https://github.com/supabase/cli/archive/refs/tags/v3.8.0.tar.gz"
+  sha256 "4bd7d738dc8e23a5bfd470c2ee79083b1c78c1323de1414b1f3f4feb3c4568cb"
   license "MIT"
   head "https://github.com/supabase/cli.git", branch: "develop"
 
@@ -12,12 +12,12 @@ class Supabase < Formula
   end
 
   bottle do
-    manifest_sha256 "874faccea0653b7bce6ebee8f8235eb521b8ad440e55a58abebcbfd12760b03b"
-    sha256 arm64_golden_gate: "8dd41497ded5cd48e34a297d2d7a2bdc3756e73afe1ac7380502eebb9a2716dc"
-    sha256 arm64_tahoe:       "beefa91130642823c27f9f675ec577126273887340f4a8b545bef51d98a1e426"
-    sha256 arm64_sequoia:     "990195e7b7ae3f0d29e0caf77275ff25b4b23f98288e1d3151ebf5b956b93b65"
-    sha256 arm64_linux:       "879912e25c198ec8361d22ffd481419df1e09efc3bc73bdb3a5aea790d1ebb10"
-    sha256 x86_64_linux:      "ad8ba575418fb5f0581d7ea904cacc90e5207a17c38928a7904c41ef4ef478ab"
+    manifest_sha256 "19dd71c85ad1e0322fbffa272f084881192141bff36500c9e9306fa614f0841a"
+    sha256 arm64_golden_gate: "958ea2c69cb613a0f173d545a0dd0a934af29331dcbc54cf392bab8a90ed75d4"
+    sha256 arm64_tahoe:       "20ffbd5717982d5efbefc090c16d0b44fdb0b12f90ed0af166ad810bec2ed19a"
+    sha256 arm64_sequoia:     "056836db6cff200ad81b1f19289a0e7f06b34c2003a6cbbb58399ea134fc1311"
+    sha256 arm64_linux:       "dc703b6fd20b7759f4c47524281990420b889c5fc42b2d563649ad6b2c997fc5"
+    sha256 x86_64_linux:      "385775c1cc917daa1003de5f0c9fa0a922a5025f3b7deb76b1f4b586c4380f6b"
   end
 
   depends_on "bun" => :build
