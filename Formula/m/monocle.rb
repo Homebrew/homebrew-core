@@ -1,17 +1,17 @@
 class Monocle < Formula
   desc "See through all BGP data with a monocle"
   homepage "https://github.com/bgpkit/monocle"
-  url "https://github.com/bgpkit/monocle/archive/refs/tags/v1.6.3.tar.gz"
-  sha256 "7ee855768e074f92f276a446d500568d00646c5bed0bec89d1141948f2902653"
+  url "https://github.com/bgpkit/monocle/archive/refs/tags/v1.6.4.tar.gz"
+  sha256 "a6780aa230ffb97b9ec5500694d0adf7e7d16306d235a86bdc1b51e44027d3c0"
   license "MIT"
 
   bottle do
-    manifest_sha256 "b200c5ccaf1a04545639de97ba614ba8add9220c9f6460afef7e621830229be5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b41e824da85329da24cf668d48471ef797edefa79222f27466ab4e68c6fc88fc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b3f28a7c670a27a1ab3889cb04dadc0b13484ccbcb307a9445b4418976803997"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b881ba77d77817344ea810762ae3b10b786edb1d74c8c2ecc2d7d99c92540011"
-    sha256 cellar: :any,                 arm64_linux:       "75486ffac4c50250eb105f1cf40471b9cb6a8998ca7deeb485279e050066034b"
-    sha256 cellar: :any,                 x86_64_linux:      "2064e95a4a6178fda0deeb7f2595827f9ff68663a5385bc5d50f43735c0af93f"
+    manifest_sha256 "634277e7de320c356f841cf406a21cd60c3743ff2a7a2a93bed7f251e3d24544"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eb25255cdb31dfc23c0be82e78f6fb15b31f173e5ac4e7f3c388e35a2792cf64"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a2e482b8f6a57c2e4bad2a6c434c20f8593d88f023a0549463d31b0aad3af8c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bb2479d8ab8d257b4fd09a2674f5352f1680917300c4917050eb3058f3ca84d5"
+    sha256 cellar: :any,                 arm64_linux:       "afaa1c7f6b1acbafee1bd8f26050bd72caf63c4b4609d786e9195377f4a1cdc6"
+    sha256 cellar: :any,                 x86_64_linux:      "3610d0334ec50c994763cb0aeeca0f7a0af1dd89e112d369d4968b39fa4c9f61"
   end
 
   depends_on "rust" => :build
