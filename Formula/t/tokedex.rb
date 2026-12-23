@@ -1,13 +1,13 @@
 class Tokedex < Formula
   desc "Administrative CLI for self-hosted Tokedex LLM gateways"
   homepage "https://tokedex.artificialanalysis.ai/"
-  url "https://registry.npmjs.org/@tokedex/cli/-/cli-0.1.12.tgz"
-  sha256 "60082d48d49932ddd7d30754016d9d96bfc30b2490e8baab79cf9b61a36bf2ce"
+  url "https://registry.npmjs.org/@tokedex/cli/-/cli-0.1.13.tgz"
+  sha256 "1241589a1f19c7ebf887c2bb060cfbeba5f97c3f38141cc0a41da5e856293518"
   license "MIT"
 
   bottle do
-    manifest_sha256 "b3078db42bb7459f827487b3b7c6d2a0028682c1db5c548abcbf3421569a4969"
-    sha256 cellar: :any_skip_relocation, all: "4ba13f821f374cf205065e63f0fab266c8494b727a8e07fae08baab5d54a75a9"
+    manifest_sha256 "14fdf93f3bbad64eebf9c5d5ec8b0540e16978a67347bdb186453e4add0f9787"
+    sha256 cellar: :any_skip_relocation, all: "c5afdb98e1dde6e50a0a925661afacf6295ca8076c7d6087b8a4ec01469095a6"
   end
 
   depends_on "node"
