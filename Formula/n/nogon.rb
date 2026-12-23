@@ -1,18 +1,18 @@
 class Nogon < Formula
   desc "Self-hosted search engine for your browsing history"
   homepage "https://nogon.eu/"
-  url "https://github.com/asciimoo/nogon/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "e78fe5fb2d8c612f06104605aa234c8840eab0f14146829757706b59258c0154"
+  url "https://github.com/asciimoo/nogon/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "caabb15349dc06a6c9e4ddc8cd0a5605851ea4eacb15835797a0c57be17eaf5c"
   license "AGPL-3.0-or-later"
   head "https://github.com/asciimoo/nogon.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a6d472fdda511aa9422e17af5c3bb1ad8fddbcad6a4f2cc39210d774af3acc69"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d411f56c2de4af05e385f52dfc90fa9a37fc070e9b6ee567b04536c4b8007b1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d8f2ceb64a548d6c950105cf46ebf1c314d7e657804e815568d4b01c510a857"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b670b30cba3b8500bfa14a7282414d42d7a58b06fcfd565641b33f184654375"
-    sha256 cellar: :any,                 arm64_linux:       "49b5b4f166c902ba71f4158020fadc46d189c9accea944d5d0631498acdde82a"
-    sha256 cellar: :any,                 x86_64_linux:      "cc2ef6a58827021cd0f45229a94e7b7733ec4b500104476873e7e9b14e6c091d"
+    manifest_sha256 "68100c27eb6fc87a63996de2722e3f6d93d642cb5b04402b513f41024e75810f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f733025cdf7a605fde1c67a6c6c63258d253593bc91a64d206866839f3fbc9db"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "318bb6053cb33b9469a8bbd83e9acbe82971c22d12f0a261c7e1d565bfb5a026"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19d0b059802e083e66600f5b3b3d44f16d9f38ce6764addcfbd0c57f00ebcad0"
+    sha256 cellar: :any,                 arm64_linux:       "d9de4e0d2075f2b28fe164b4e5f89329a4a6863a847b3a65556e931236a68b1f"
+    sha256 cellar: :any,                 x86_64_linux:      "3cda338b6b27c0f157538ebdf7eb1484878faec70858aca942cfca07144fba2c"
   end
 
   depends_on "go" => :build
