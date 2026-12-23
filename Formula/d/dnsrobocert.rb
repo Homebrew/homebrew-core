@@ -10,12 +10,12 @@ class Dnsrobocert < Formula
   head "https://github.com/adferrand/dnsrobocert.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e20c7da10ec2bb3f920d8d70d8f30f60357f8e75732ddf55d9b917445ec480ca"
-    sha256 cellar: :any, arm64_golden_gate: "539f7e1873c4c21836bfb1ec7b56236b1554c0b587cc1ae406316c34dca14c35"
-    sha256 cellar: :any, arm64_tahoe:       "0e4fe31b4927e63753e087d370340813e62be2e2df7d3e885765ba7acbbb0b30"
-    sha256 cellar: :any, arm64_sequoia:     "c453577f3f78424f67596291246dd3ae3e10704ddffe27aecc7dd2e76ee7ba40"
-    sha256 cellar: :any, arm64_linux:       "14ebf55f0069f7e3ce9d3b53b5978a5d846dac59194f4d6dce46822aff5c6922"
-    sha256 cellar: :any, x86_64_linux:      "1692746ba685ddcd767a1f0f54328b4532b8688d18559fa91ef9d429d7debae0"
+    manifest_sha256 "8d20b4092b4a68afa05bf1cf221d4ae6e100eeaa4d05a911b3c684d6c830362f"
+    sha256 cellar: :any, arm64_golden_gate: "62492dc02f8d9072b708413ea90789cae6cc213971bf87753a87eac9e6ebb835"
+    sha256 cellar: :any, arm64_tahoe:       "b049b148bca7161cb49ccd54d490fa2f16a09be332ab793df4fba9877230778f"
+    sha256 cellar: :any, arm64_sequoia:     "a02fefe3b088bf0e9fc7caa9c4518f9754bfcd33ebf4a57166aec9fed028ca5c"
+    sha256 cellar: :any, arm64_linux:       "32ae00583b133cddb4558c3837a91baacb634569a95353569760969cc5d510c7"
+    sha256 cellar: :any, x86_64_linux:      "31f47243876fca417d9068dfbe78e6be48c5e174f648317926c09cf6eb5b90e4"
   end
 
   depends_on "rust" => :build
