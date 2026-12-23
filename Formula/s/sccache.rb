@@ -1,8 +1,8 @@
 class Sccache < Formula
   desc "Used as a compiler wrapper and avoids compilation when possible"
   homepage "https://github.com/mozilla/sccache"
-  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "0ae6beb0d06d5816b2057edbb16febc497c55109859a8642b8549e2422a26d6c"
+  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "a4c1584c65c705f4b574f05a401a5a4321e95b5e40ad690f48ca489a41f85458"
   license "Apache-2.0"
   head "https://github.com/mozilla/sccache.git", branch: "main"
 
