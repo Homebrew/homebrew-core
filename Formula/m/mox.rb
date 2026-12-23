@@ -1,8 +1,8 @@
 class Mox < Formula
   desc "Modern full-featured open source secure mail server"
   homepage "https://www.xmox.nl"
-  url "https://github.com/mjl-/mox/archive/refs/tags/v0.0.17.tar.gz"
-  sha256 "22f0d7deeaef6e8bae21f98e37ebcff7d18499591638b89eff484eb7fd06ea37"
+  url "https://github.com/mjl-/mox/archive/refs/tags/v0.0.18.tar.gz"
+  sha256 "7ea47e9025b616cc8155de853a9de0156df1e115205d61f74c9a38c331bc82d4"
   license "MIT"
   head "https://github.com/mjl-/mox.git", branch: "main"
 
