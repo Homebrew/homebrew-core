@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/aa/03/d1cd1d9ec240d6c6069232d297cb29b5773c323453c2c3cd5b34a5ae4f62/flexget-3.22.23.tar.gz"
-  sha256 "680573f3bd707a579e4e6f4a7b1f379f816389f0373f67e6dff5f51605a0d758"
+  url "https://files.pythonhosted.org/packages/a2/ad/c8bc78f9fcd0c2188229eb72bb1fe31336bae166e60ec440ab31f00a769e/flexget-3.22.24.tar.gz"
+  sha256 "e511acbe7ef886fbcb6e828995e6231e92a2f782e7ffa1434df5a8454225677e"
   license "MIT"
 
   bottle do
-    manifest_sha256 "5c3c56af46a40c5c9ab488f8e0fdbada83c30915ee7cc364fcf27a6e4e6df046"
-    sha256 cellar: :any, arm64_golden_gate: "379b83182f388e5641b5886c165460ae2ac24658f1c20922ba28d3c70a267b7a"
-    sha256 cellar: :any, arm64_tahoe:       "700333b4bd9ae67cb72ff504a701247927eb410b1731fd105a61ec3cde6bbe14"
-    sha256 cellar: :any, arm64_sequoia:     "942fa839fc3d94f64397354eae883780762627bb7f4b6136ba49ed0552ce2d7d"
-    sha256 cellar: :any, arm64_linux:       "b5736dd18260c7f00e27eb03c47a15889bb82b8bf012d48fecda8200ff578c21"
-    sha256 cellar: :any, x86_64_linux:      "249e81035a32021e9b0743813018231fd93632972e966cfaee30192e3eb6ba12"
+    manifest_sha256 "2ed72d5a831806f042c1641ebfdb47656eb06bdcf611a75cb3afc310e6d2fa42"
+    sha256 cellar: :any, arm64_golden_gate: "179230f8c765e3c32370309f1c400c0b204cad56f2ba132efc3de4ae9adf7f2a"
+    sha256 cellar: :any, arm64_tahoe:       "7a4f2b1428882343048bd2f67abdeeab7615f605b608e671e81114151da8e221"
+    sha256 cellar: :any, arm64_sequoia:     "625f60b47692d3dc62be90ab326179d777588cf8a6f2f7adbff117f46b4e94cd"
+    sha256 cellar: :any, arm64_linux:       "b28aca5ecdece4d1dbf9188c742326cbd2573e872f535499d214d15be297729a"
+    sha256 cellar: :any, x86_64_linux:      "3c8e2537e5f10e7b3d167fd1df51cd0a9ded65f656fde32d7501354808e8c821"
   end
 
   depends_on "rust" => :build
@@ -44,8 +44,8 @@ class Flexget < Formula
   end
 
   resource "apscheduler" do
-    url "https://files.pythonhosted.org/packages/8c/6b/eeff360196bb20b312c9e762a820fd1b2c6d809466c755ef57863478e454/apscheduler-3.11.3.tar.gz"
-    sha256 "cd2fcc9330039a81a5893472ad49facf23a6d5604cbe1d918c835c6de7834d5a"
+    url "https://files.pythonhosted.org/packages/9a/3d/963e2e1cbda552fe468cf4cf4012d2578b284329b97d1cd8689afdb13636/apscheduler-3.11.4.tar.gz"
+    sha256 "057fc1520780346156f980dfb74e67ac37a447f09ae0502d0acf814b2d157ed8"
   end
 
   resource "attrs" do
@@ -104,8 +104,8 @@ class Flexget < Formula
   end
 
   resource "feedparser-sgmllib" do
-    url "https://files.pythonhosted.org/packages/da/df/38596299216e5c22d60ed7f97902bb2bc72cfb95f732400f4fa976fd2e62/feedparser_sgmllib-2.1.0.tar.gz"
-    sha256 "61facf2918c4389b5b00714f76c5e03431ffcd94cd1f51d657edd6cd7c396579"
+    url "https://files.pythonhosted.org/packages/9a/5c/1f9673805e0bc05b9e2fb8efbf4e55a7b506bab571709e08d2f04db138a0/feedparser_sgmllib-2.2.0.tar.gz"
+    sha256 "531a9eb2ad4d91e4a7bfebd1bdfbba7d46b72ee54a787d55cc435cdc2c459545"
   end
 
   resource "flask" do
@@ -220,8 +220,8 @@ class Flexget < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "markupsafe" do
@@ -345,8 +345,8 @@ class Flexget < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz"
-    sha256 "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
+    url "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz"
+    sha256 "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290"
   end
 
   resource "sqlalchemy" do
@@ -365,8 +365,8 @@ class Flexget < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
-    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
+    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
+    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
   end
 
   resource "typer-slim" do
