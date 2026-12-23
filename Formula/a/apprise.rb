@@ -8,19 +8,22 @@ class Apprise < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "7837a17a94803a59eb6b954707e067257f8576243873a8554c74226bca90afd6"
-    sha256 cellar: :any, arm64_golden_gate: "59a592a3461809b735712199dc95b6eb5e1eb2f48e7afc1a5abf764a890d65f1"
-    sha256 cellar: :any, arm64_tahoe:       "a7f3652b2d01a07a66aab84be38ebfc1ac0fc51c7c76c503ba9dfcebae23e226"
-    sha256 cellar: :any, arm64_sequoia:     "d8dbe31aede131050c9a1f3614c093258b44e47ef2269fa604c9934b689f130f"
-    sha256 cellar: :any, arm64_linux:       "f74c49eb7e48485e09ff0d76c150baac1248e800851c33c592c2fe39850fe155"
-    sha256 cellar: :any, x86_64_linux:      "52ede8127965ccd0dd9a093fe546ff2a8e1b59b6b74b8a48202405844df6b7c5"
+    rebuild 1
+    manifest_sha256 "90e3361fb6c65fd7fc82b9b068365f3c42a50f24badc245d26c4403f47107985"
+    sha256 cellar: :any, arm64_golden_gate: "fc6a6d55d5292c9db9737cd61c10ffc530e12bd6911dee156fa347e8fa087dcc"
+    sha256 cellar: :any, arm64_tahoe:       "98f72bcc32cf9e7eacc549fd9fe7d1e2ee5977ad3b1fff2aae31a0aa40f32674"
+    sha256 cellar: :any, arm64_sequoia:     "8fd80b8d365a644f39632ff80502553623c6115c987602d17dc5f507731b15f2"
+    sha256 cellar: :any, arm64_linux:       "abec28e115f75019fa42111f475f302d216325beeb2100c49114109511005b92"
+    sha256 cellar: :any, x86_64_linux:      "ed2e2c28ec126afba7317bc89291a16f7495ce946767d18fc8b2964eb2acf6c0"
   end
 
+  depends_on "pkgconf" => :build
   depends_on "certifi"
+  depends_on "hidapi"
   depends_on "libyaml"
   depends_on "python@3.15"
 
-  pypi_packages exclude_packages: "certifi"
+  pypi_packages extra_packages: "hidapi", exclude_packages: "certifi"
 
   resource "charset-normalizer" do
     url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
@@ -30,6 +33,11 @@ class Apprise < Formula
   resource "click" do
     url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
     sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
+  end
+
+  resource "hidapi" do
+    url "https://files.pythonhosted.org/packages/c0/9a/ee9ba032dd4461652ed0e4b58db9da04a6747f79a5841a0c0fc5ae1def67/hidapi-0.16.0.tar.gz"
+    sha256 "b5c05863d2beacd47a859b2ea161852e5b7e08ef18430fe8f305ec5283132cdc"
   end
 
   resource "idna" do
@@ -70,12 +78,16 @@ class Apprise < Formula
   allow_network_access! :build
 
   def install
+    ENV["HIDAPI_SYSTEM_HIDAPI"] = ENV["HIDAPI_WITH_LIBUSB"] = "1"
     virtualenv_install_with_resources
 
     generate_completions_from_executable(bin/"apprise", shell_parameter_format: :click)
   end
 
   test do
+    # Check that the blink(1) plugin is enabled without requiring USB hardware.
+    assert_match "blink1://", shell_output("#{bin}/apprise --details")
+
     # Setup a custom notifier that can be passed in as a plugin
     file = testpath/"brewtest_notifier.py"
     file.write <<~PYTHON
