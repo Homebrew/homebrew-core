@@ -1,8 +1,8 @@
 class SingBox < Formula
   desc "Universal proxy platform"
   homepage "https://sing-box.sagernet.org"
-  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.10.tar.gz"
-  sha256 "c7c296e8fd4dea034a05faf1e6b745bf7fb3575558fdf8c76924e9113a8b7056"
+  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.11.tar.gz"
+  sha256 "908c737fe93e1c30c68ab3603cb0967db2b29f87027c072ca5fc26ca607336be"
   license "GPL-3.0-or-later"
   head "https://github.com/SagerNet/sing-box.git", branch: "testing"
 
@@ -32,13 +32,26 @@ class SingBox < Formula
 
   resource "cronet-go" do
     # Using git checkout for submodules
+    # Upstream pins a commit on the force-pushed `go` branch, so use the `main` commit it was built from
     url "https://github.com/sagernet/cronet-go.git",
-        revision: "ccefd17767e7b91299e0d54a6b1bb0468cf9173f"
-    version "ccefd17767e7b91299e0d54a6b1bb0468cf9173f"
+        revision: "e265295f7be0bc2209ec36078028667e6b9c217e"
+    version "e265295f7be0bc2209ec36078028667e6b9c217e"
 
     livecheck do
       url "https://raw.githubusercontent.com/SagerNet/sing-box/v#{LATEST_VERSION}/.github/CRONET_GO_VERSION"
       regex(/^\h+$/i)
+      strategy :page_match do |page, regex|
+        go_branch_commit = page[regex]
+        next if go_branch_commit.blank?
+
+        commits_url = "https://api.github.com/repos/sagernet/cronet-go/commits?sha=#{go_branch_commit}&per_page=5"
+        commits_page = Homebrew::Livecheck::Strategy.page_content(commits_url)[:content]
+        next if commits_page.blank?
+
+        JSON.parse(commits_page).each_cons(2).filter_map do |commit, parent|
+          parent["sha"] if commit.dig("commit", "message").start_with?("Build from ")
+        end
+      end
     end
 
     # Avoid downloading pre-built Clang. Based on Arch Linux patch, which is based on nixpkgs patch
