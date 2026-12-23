@@ -1,8 +1,8 @@
 class Skills < Formula
   desc "Open agent skills ecosystem"
   homepage "https://skills.sh"
-  url "https://registry.npmjs.org/skills/-/skills-1.12.1.tgz"
-  sha256 "0318773a846e48ed3acd8b545525d47244ed47be882900191dcb7337315bbc40"
+  url "https://registry.npmjs.org/skills/-/skills-1.12.2.tgz"
+  sha256 "36871b01fd75c733250bab6741e575e3afd9f19dbbb3c1cc398eaeff475e72ec"
   license "MIT"
 
   bottle do
