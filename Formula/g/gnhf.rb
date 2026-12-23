@@ -6,8 +6,8 @@ class Gnhf < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3ce1f1849c8d92e32598b2bb9d87dd57e6a5f0d86c116cfbed2b68b33796d23a"
-    sha256 cellar: :any_skip_relocation, all: "67c73974151cc91419c88cfd0b2fa02679a7153827354cafe2816fdff9c02a52"
+    manifest_sha256 "6c0adea5f1e4eb9883d440f47737fead522cf69ccca22acaa719baaf95f5cf47"
+    sha256 cellar: :any_skip_relocation, all: "5af55a70e22cf5517f8773943958ddde02308dbdf9eec0fce61cdfb580a4694f"
   end
 
   depends_on "node"
