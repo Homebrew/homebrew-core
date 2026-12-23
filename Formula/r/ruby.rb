@@ -2,6 +2,7 @@ class Ruby < Formula
   desc "Powerful, clean, object-oriented scripting language"
   homepage "https://www.ruby-lang.org/"
   license "Ruby"
+  revision 1
   compatibility_version 1
 
   stable do
@@ -13,8 +14,8 @@ class Ruby < Formula
     # The exception is Rubygem security fixes, which mandate updating this
     # formula & the versioned equivalents and bumping the revisions.
     resource "rubygems" do
-      url "https://rubygems.org/rubygems/rubygems-4.1.0.tgz"
-      sha256 "d0483e63c81c1f9c9c236ed4ec1bb0efd196e9aae858cdf4d309a0da51a82a2b"
+      url "https://rubygems.org/rubygems/rubygems-4.1.4.tgz"
+      sha256 "0d022d772dc5c11ca702043ced60fe47261c0040fd0cbc7c01ce136bb1192246"
 
       livecheck do
         url "https://rubygems.org/pages/download"
