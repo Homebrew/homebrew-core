@@ -1,8 +1,8 @@
 class Atmos < Formula
   desc "Universal Tool for DevOps and Cloud Automation"
   homepage "https://atmos.tools"
-  url "https://github.com/cloudposse/atmos/archive/refs/tags/v1.235.1.tar.gz"
-  sha256 "87754eaa32d7de8e1b9e3ef60d902a01960b82aa1ff68aa0f390c4713bb4f09d"
+  url "https://github.com/cloudposse/atmos/archive/refs/tags/v1.236.0.tar.gz"
+  sha256 "03ae6a3c56b0c7c4d2371f8d5ad7c4a068d6b456363e8c575a59a523ca28b19b"
   license "Apache-2.0"
   head "https://github.com/cloudposse/atmos.git", branch: "main"
 
