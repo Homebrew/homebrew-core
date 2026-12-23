@@ -6,12 +6,12 @@ class Rulesync < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "14f846a8d145cea10790555d24913bd640ec326cc1c609d9fd8d7e9ead08d091"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c47e9d163f4e611283d387cbacee7716f6b927a5fd188a1b79f67d5f59928cdd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c47e9d163f4e611283d387cbacee7716f6b927a5fd188a1b79f67d5f59928cdd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c47e9d163f4e611283d387cbacee7716f6b927a5fd188a1b79f67d5f59928cdd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "54b8f1d7f009845fa19c4574b017d73cff424bba6b4ce0ae5f566e4c5523cfea"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "54b8f1d7f009845fa19c4574b017d73cff424bba6b4ce0ae5f566e4c5523cfea"
+    manifest_sha256 "ed6845051737be68ec5e4d58f620f513eb73a28ea94b73af805cd26759702e12"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b29200d58f4679a5aa49558071293f6d0a15b6d1c63a3043d9bc9e91a739a0aa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b29200d58f4679a5aa49558071293f6d0a15b6d1c63a3043d9bc9e91a739a0aa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b29200d58f4679a5aa49558071293f6d0a15b6d1c63a3043d9bc9e91a739a0aa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3a8bc8deb4c67ff2f018a83c763cc4e1338842ef886bb59c87e3fcb360ede7b2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3a8bc8deb4c67ff2f018a83c763cc4e1338842ef886bb59c87e3fcb360ede7b2"
   end
 
   depends_on "node"
