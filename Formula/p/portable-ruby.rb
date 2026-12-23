@@ -7,7 +7,7 @@ class PortableRuby < PortableFormula
   sha256 "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1"
   license "Ruby"
 
-  # This regex restricts matching to versions other than X.Y.0.
+  # Skip X.Y.0 to avoid regressions in the first release of a new Ruby series.
   livecheck do
     formula "ruby"
     regex(/href=.*?ruby[._-]v?(\d+\.\d+\.(?:(?!0)\d+)(?:\.\d+)*)\.t/i)
