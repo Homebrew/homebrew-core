@@ -1,20 +1,18 @@
 class Sqlc < Formula
   desc "Generate type safe Go from SQL"
   homepage "https://sqlc.dev/"
-  url "https://github.com/sqlc-dev/sqlc/archive/refs/tags/v1.31.1.tar.gz"
-  sha256 "de82593a200e4130dc2a0413a808f93fc30fdc7b5ecd402913ed08a8fea06c4a"
+  url "https://github.com/sqlc-dev/sqlc/archive/refs/tags/v1.32.0.tar.gz"
+  sha256 "a3957e66ea9e34dc7fe51cd1aa758d2cc2082e4cf97ef495f0d55d564b854f63"
   license "MIT"
   head "https://github.com/sqlc-dev/sqlc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0a5eadbb4f452a07c868897b7620fa9ba70bcb581dd81f15ca3930fc84eab347"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "78f736352babde9dd5207f4519d8333ec64719458d30eb07073c4f585cf2e2c7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02eec610db40876f35ccf86fc6839ef01dd3a516f862461199fd962e036dbf68"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "515840fb2acc0ff9482d3c726d7b308efc046776d3df75d46354b0c9af114f7d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "e219dbb7f0baf6cb74e1a256ccb3df5477d9332792094f025c682a500c96cbfc"
-    sha256 cellar: :any_skip_relocation, sonoma:            "8ca42e56eb0106560b866db7f92f462d4f14b0dc89dda0a6ca3f650d1850976a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2303ea67c6c1c2bae0fb6f251abee01e82f32be511b6acbad660f38c4ebea861"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b903545185bc743eff0378cae1744a133d675ad295b333997fd602948851512b"
+    manifest_sha256 "bcfbfbff70d206df757e3a50eb86fb2257c627c7c315984d68ecbca5c6656452"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e18ffcd348c5712568442091392a0aaf5030231f1a3e21eb1d27f7bc06e1e164"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e18ffcd348c5712568442091392a0aaf5030231f1a3e21eb1d27f7bc06e1e164"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e18ffcd348c5712568442091392a0aaf5030231f1a3e21eb1d27f7bc06e1e164"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "20399e338c49391724f51dfa634160592ab1ca1c2963d41e33b4a0e22fec981d"
+    sha256 cellar: :any,                 x86_64_linux:      "cb22465586db3ca0438b6827feaeed5caf92a43bc39868fd811a69d147d6d39d"
   end
 
   depends_on "go" => :build
