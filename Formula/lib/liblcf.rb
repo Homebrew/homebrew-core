@@ -1,20 +1,19 @@
 class Liblcf < Formula
   desc "Library for RPG Maker 2000/2003 games data"
   homepage "https://easyrpg.org/"
-  url "https://easyrpg.org/downloads/player/0.8.1/liblcf-0.8.1.tar.xz"
-  sha256 "e827b265702cf7d9f4af24b8c10df2c608ac70754ef7468e34836201ff172273"
+  url "https://easyrpg.org/downloads/player/0.8.2/liblcf-0.8.2.tar.xz"
+  sha256 "af7c0c9c17fdaffce183da0bf151a52e5e3b649be85c738bab0aa138b09e1453"
   license "MIT"
-  revision 2
   compatibility_version 1
   head "https://github.com/EasyRPG/liblcf.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5eeb5f90ed5d0a241dc45a4f763e6063e98a4cac692403488f76dac45b3cd9cc"
-    sha256 cellar: :any, arm64_golden_gate: "cfa7265ad02447a6e381dd7565e4f50235e61454771f5328af862515693b9384"
-    sha256 cellar: :any, arm64_tahoe:       "8d03fd474505ff1154e6d85b1c66134dc3578ef81010475253764f3da7e6305b"
-    sha256 cellar: :any, arm64_sequoia:     "b3044c38bc74dcd8126e52d44d8ac5f7210eb3cd3cc67fe53bf07d6cbd3408c7"
-    sha256 cellar: :any, arm64_linux:       "ae65923c3407a2db89adefb82d534ca00e0a49ff591a551d73aca54177997c6a"
-    sha256 cellar: :any, x86_64_linux:      "79f5d4b294c566931f16e1d0ae4491ceddcdbc49ad71dff7f41fbb51cd25fe81"
+    manifest_sha256 "f38a29f3317998e4b6fe4f01175a422d1887c0537329c9947f96016d57a1c4d4"
+    sha256 cellar: :any, arm64_golden_gate: "a0d1517289b556a0771c48ea733a17d34ea0390941028b4c005313cdc05d1961"
+    sha256 cellar: :any, arm64_tahoe:       "d05b5c4fbe115fe4e619e5f24d98c9da8e9ed4f9800817bf71a98126b6854e17"
+    sha256 cellar: :any, arm64_sequoia:     "e86836b9bcf836f6a6ea605ae11486eff2eb50f0bc955b62229f95741824513b"
+    sha256 cellar: :any, arm64_linux:       "51245e82425d072e6dda9cd58a48ddfc17e3ce60292e6831a524f9b0eab24069"
+    sha256 cellar: :any, x86_64_linux:      "2aef70d502e33eee12056ec8f8a135376baba3721088973e5048b673ac2f5edf"
   end
 
   depends_on "cmake" => :build
