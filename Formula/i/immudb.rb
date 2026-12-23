@@ -1,8 +1,8 @@
 class Immudb < Formula
   desc "Lightweight, high-speed immutable database"
   homepage "https://immudb.io/"
-  url "https://github.com/codenotary/immudb/archive/refs/tags/v1.12.4.tar.gz"
-  sha256 "5733ad290e42cedfbec212dbf740954f50aca41e530bb879b42d38814ebbc2ae"
+  url "https://github.com/codenotary/immudb/archive/refs/tags/v1.12.5.tar.gz"
+  sha256 "fd480c7533fbc3871ca0e3707c903bfde9b654a23f610178251e9f984f646bf1"
   license "Apache-2.0"
   head "https://github.com/codenotary/immudb.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Immudb < Formula
   end
 
   bottle do
-    manifest_sha256 "dcc0608a89f76dbc8c1594a9a9ab294c6ea1f458c12c52c09943b15641eb7ddd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1b37261b4bb91da0a5fb674be4d5f07d4493372b99e1b957773de269fa6cb571"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2e50a23b086555241dc96c36d6d5b25f2066242c6d3a94b043e95948021308d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e1078a0f7e1645b0e08807e75b38f47c08623523c2eaf863dad70e84c8fe8fd0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0ec10e2e336a0ef18d3d8438bee90cd26de9c4cc1c64b206f3a747ba7d121a2c"
-    sha256 cellar: :any,                 x86_64_linux:      "e8c05d141ecf40d0c3079119eafc129012e5ee5ed776e605eef76197cbd4fcf9"
+    manifest_sha256 "669801e1837cef725283bdd7d6c07083f4d8c727328b158fca723ca45d07408d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30a152d61d3d01e0e7c02bc638fe3df2c5db96e0e1b60a5d0980cb4c71caa59b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "07c36868c4394c6b56d7f14151ad7a2cab936d143bb13658823f1db2884eaa5f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6bbb7ff019873728b66872ddcdcf5eefb08afb4e9d4ce60801616f3798f20fbb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "01d79e9de6d6941c5843eb1ec70e90d3462b639f47552fb6236e6b0412910ad6"
+    sha256 cellar: :any,                 x86_64_linux:      "766b4dd21469ae2c18022dc503581da72cce2d9e38b09afbf15ae97ed88cfcee"
   end
 
   depends_on "go" => :build
