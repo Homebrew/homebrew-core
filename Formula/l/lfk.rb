@@ -1,8 +1,8 @@
 class Lfk < Formula
   desc "Terminal user interface for navigating and managing Kubernetes clusters"
   homepage "https://github.com/janosmiko/lfk"
-  url "https://github.com/janosmiko/lfk/archive/refs/tags/v0.19.29.tar.gz"
-  sha256 "19f435087a90551cbe2368296d6fd9c091ae96a0753e58c28503fedb73ea66b8"
+  url "https://github.com/janosmiko/lfk/archive/refs/tags/v0.19.30.tar.gz"
+  sha256 "e0c9d1634ba0aa10d52f1694e4347f45f9b766a94d0508662a2b4ed06ae5d1e5"
   license "Apache-2.0"
 
   bottle do
