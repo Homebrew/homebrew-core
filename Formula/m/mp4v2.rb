@@ -1,8 +1,8 @@
 class Mp4v2 < Formula
   desc "Read, create, and modify MP4 files"
   homepage "https://mp4v2.org"
-  url "https://github.com/enzo1982/mp4v2/releases/download/v2.1.3/mp4v2-2.1.3.tar.bz2"
-  sha256 "033185c17bf3c5fdd94020c95f8325be2e5356558e3913c3d6547a85dd61f7f1"
+  url "https://github.com/enzo1982/mp4v2/releases/download/v2.1.4/mp4v2-2.1.4.tar.bz2"
+  sha256 "f4c74e7f3118122e989c6b1f2f34811f6bec86a578a6471428a78b2fb40ed877"
   license "MPL-1.1"
 
   bottle do
@@ -22,12 +22,9 @@ class Mp4v2 < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "529cebb9ec595d2834e29ff7be7a29150453be53b55a1269284992cd8c35de06"
   end
 
-  conflicts_with "bento4", because: "both install `mp4extract` and `mp4info` binaries"
+  depends_on "pkgconf" => :build
 
-  # Fix -flat_namespace being used on Big Sur and later.
-  patch do
-    file "Patches/libtool/configure-big_sur.diff"
-  end
+  conflicts_with "bento4", because: "both install `mp4extract` and `mp4info` binaries"
 
   deny_network_access!
 
