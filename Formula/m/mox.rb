@@ -1,20 +1,18 @@
 class Mox < Formula
   desc "Modern full-featured open source secure mail server"
   homepage "https://www.xmox.nl"
-  url "https://github.com/mjl-/mox/archive/refs/tags/v0.0.17.tar.gz"
-  sha256 "22f0d7deeaef6e8bae21f98e37ebcff7d18499591638b89eff484eb7fd06ea37"
+  url "https://github.com/mjl-/mox/archive/refs/tags/v0.0.18.tar.gz"
+  sha256 "7ea47e9025b616cc8155de853a9de0156df1e115205d61f74c9a38c331bc82d4"
   license "MIT"
   head "https://github.com/mjl-/mox.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6eba737e7a8a3d212334c68138a8dd20b42e5074c132f7f5e3a3bdbf706a0d73"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bb57797cae2e7e24b77390e7b91aac46a835607a0fd1020ca40a8cfdb9cd5e92"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1f62ca254136ed301088842bd441431f0be5468c5249f8833bbb13ae3aaf8492"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1f62ca254136ed301088842bd441431f0be5468c5249f8833bbb13ae3aaf8492"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "1f62ca254136ed301088842bd441431f0be5468c5249f8833bbb13ae3aaf8492"
-    sha256 cellar: :any_skip_relocation, sonoma:            "d3a66604f45756b09db380b98f631faaaf17cbecea41b53152ec5c5f9ef2bb12"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cf52625e34f2ddae1242f9a66285fd68473963a9bacc3ed65637c4de36f2d351"
-    sha256 cellar: :any,                 x86_64_linux:      "515de7fb7748ba442ba86cedca71fb4df66bbb5830961c205203ce33b366288e"
+    manifest_sha256 "a07f6387d9f09bfd2283db0c4eb3e1d0681c4a7baf76c294d60dad233be8b3da"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db57d0217086a61be0e97b5061de5a7872cc3c2945b66184a81f48587e7b8116"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db57d0217086a61be0e97b5061de5a7872cc3c2945b66184a81f48587e7b8116"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db57d0217086a61be0e97b5061de5a7872cc3c2945b66184a81f48587e7b8116"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c627d59e47ce8ee0eeb3fc8cd958a3d524775f57283c71086447a21c4dda273c"
+    sha256 cellar: :any,                 x86_64_linux:      "41baa78cdf20c44339b29eb6efc8f19e5ce7952dea00e4bada76353fd55a9503"
   end
 
   depends_on "go" => :build
