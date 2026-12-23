@@ -1,8 +1,8 @@
 class Wxmaxima < Formula
   desc "Cross platform GUI for Maxima"
   homepage "https://wxmaxima-developers.github.io/wxmaxima/"
-  url "https://github.com/wxMaxima-developers/wxmaxima/archive/refs/tags/Version-26.12.1.tar.gz"
-  sha256 "eb3b4bd1e5c93c2b225b80bb8fde8acc1f8c41837d6c2d8c4ee20ffea93718a6"
+  url "https://github.com/wxMaxima-developers/wxmaxima/archive/refs/tags/Version-26.12.2.tar.gz"
+  sha256 "2d5d0b9b2dfe04c144a90cbd5cc873fdab3b6d69ae503e6152f83343111892f9"
   license "GPL-2.0-or-later"
   head "https://github.com/wxMaxima-developers/wxmaxima.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Wxmaxima < Formula
   end
 
   bottle do
-    manifest_sha256 "0fcceed48094ae1ae888c25118db646d6b7c6f380100229aa83c79e67b4dbdc8"
-    sha256 arm64_golden_gate: "e8205a5005bd0380023ee757c7c41f4281eef180e1e2907465b8b54cfd50f702"
-    sha256 arm64_tahoe:       "ac8696c567a145d38b411a95158c841c0e75ee48100c6c8fdd343fc9cb41a6ed"
-    sha256 arm64_sequoia:     "c81a32c39e57a6b2d7c2d2de68541bce98faec4a8ada8133fec4eac743ec41c3"
-    sha256 arm64_linux:       "e721f60905a4634e34797ef92d5787eb0a7ad60e83ac43e2b2b5d839cdcefe13"
-    sha256 x86_64_linux:      "c070db15224a61a81f5edc6ff9ec9ce1dce4a72bf4503611509e63f1a36b252e"
+    manifest_sha256 "21a293b409f91dd947cd60e39b81fed74d5a6fa1b27d85e95aca1ed188e28af5"
+    sha256 arm64_golden_gate: "6e523e500f495b7468f9f6b257b212ec03e2d0b72224a67aa367f7229ae2150c"
+    sha256 arm64_tahoe:       "afe3f4da8e6b220f315afd9eb1799e7c6cf4bb40ac18ab224dcf197b3a91b501"
+    sha256 arm64_sequoia:     "4c9e42692f5570360a442536cabab217a5441794f7e3ac08e2e161b00b93b0fc"
+    sha256 arm64_linux:       "43a8ddeae367cf86f653370cf0fc0f2d3e10f865fd060080434a1d51a3028862"
+    sha256 x86_64_linux:      "eadde118e88decce2d4985c5fcac5efe769e0016e877efbe61bd4c275bd57d25"
   end
 
   depends_on "cmake" => :build
