@@ -1,8 +1,8 @@
 class Chainsaw < Formula
   desc "Rapidly Search and Hunt through Windows Forensic Artefacts"
   homepage "https://github.com/WithSecureLabs/chainsaw"
-  url "https://github.com/WithSecureLabs/chainsaw/archive/refs/tags/v2.18.1.tar.gz"
-  sha256 "68b9abf1037ab0460554cfc3fa1d2d79505204fa2fea2b2b0547e39d5a99603e"
+  url "https://github.com/WithSecureLabs/chainsaw/archive/refs/tags/v2.18.3.tar.gz"
+  sha256 "cdf769825e6309f6af10a0b19175c8e723ead1118c43970c0bb0af3776c20044"
   license "GPL-3.0-only"
   head "https://github.com/WithSecureLabs/chainsaw.git", branch: "master"
 
