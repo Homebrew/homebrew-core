@@ -6,12 +6,12 @@ class Evince < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "e3febe820a67a2517f0256bd7cb1b3e2b8e550ba9e373bf9b279c068ddba0046"
-    sha256 arm64_golden_gate: "85220e3bb5296a77bc6c5a7409d20385f6e5adbd6cb945694ef7758dc57b114d"
-    sha256 arm64_tahoe:       "2d526c6e97fea6dfe17f8034a18c0311612bf11d79a9abe4f28fbf0c9696af39"
-    sha256 arm64_sequoia:     "3817b4d41c5b8fe2d7c9c092aa2ebfb587ab2351843aab8ae3dcd786f1bfc82e"
-    sha256 arm64_linux:       "6420463fdaf22f4aaf176928b4d67e22649b780f2f8e28ca4eb5b9b3a13973ab"
-    sha256 x86_64_linux:      "f27194fa67d2850914b6a6409e945654e02c6ce81508764af5a629a603b911ff"
+    manifest_sha256 "5bc46b3acf2536a500e1cf2e87f3cdcc86b975b0cba1c71ab0f8b5f05112c5f0"
+    sha256 arm64_golden_gate: "07cdd99eb74cc5c8595bf7cf434398ba092a530fe4c4727777410f13617ec111"
+    sha256 arm64_tahoe:       "5235793b68b8603ac8d3a8a86d85ed20f988bd89dbbd225296a6e9d7bf5d2be9"
+    sha256 arm64_sequoia:     "570f6c257a770a98b10b059dc836c8746c5f48e88615c37da7f26d667fb3d5e4"
+    sha256 arm64_linux:       "34c0ce0e1ed712fb1f4cc5290168e28944759240ff467e7d50f8d12e85169081"
+    sha256 x86_64_linux:      "4ff849073a7b6407ec7aea6e076070ff82e0bdde92322fff23689b910c86c3f0"
   end
 
   depends_on "desktop-file-utils" => :build # for update-desktop-database
