@@ -1,17 +1,17 @@
 class Fvm < Formula
   desc "Manage Flutter SDK versions per project"
   homepage "https://fvm.app"
-  url "https://github.com/leoafarias/fvm/archive/refs/tags/4.3.3.tar.gz"
-  sha256 "1329a9920ed1fefebf36d5a3ff4d1de2ebf26b7021c6dec2ba455a8f7c55a57d"
+  url "https://github.com/leoafarias/fvm/archive/refs/tags/4.4.0.tar.gz"
+  sha256 "979d9267fc83abe5417f96707af81c13193db44b4b84596d5ee347e846ebf421"
   license "MIT"
 
   bottle do
-    manifest_sha256 "03aca880813e6a90280048a3eab2ef3d17239338f3294c88b63b0ab124b1f270"
-    sha256 cellar: :any,                 arm64_golden_gate: "a891ea105b35df051d91c6eb281fbe40dc113afb840cc5fde808f3a0771a2de5"
-    sha256 cellar: :any,                 arm64_tahoe:       "5909469f06bc0d5d945f4153dd78246e50ec94a9308d298dc4363920034f2168"
-    sha256 cellar: :any,                 arm64_sequoia:     "768f62f4793d5e3c43825aabed33a95a9240f4b9080a085b90b30145827a2a83"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "823e067e58d2c54636e78066a695ab70da597f39a9455e8201aeb2fa5013d293"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6bb6087b544dd0d8346405b6d4e3477c73547a4f00924628ccc7c4a5a722bcd8"
+    manifest_sha256 "3b52b9a2fb654bcc7b3a2a4cd95ec856f1317fb7428cc8bf7a9d5ceeed0fe7d6"
+    sha256 cellar: :any,                 arm64_golden_gate: "90ace10ba3d55fcb079a222dc4a92be64d4f4656dfbf375138e6dc2e99a703f8"
+    sha256 cellar: :any,                 arm64_tahoe:       "61be051be994014d13a80b64b6657414229a77f9fa6459494bed37a8dc7950fb"
+    sha256 cellar: :any,                 arm64_sequoia:     "fe44cda20a82ea780706477b92824347522f10904d0a2076af8a2a8ef41ccac6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4d742be5593d30f84377afbadb8fc5f5900bf0627ae347b4c8ac3a95f222c117"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e8788d06ad48580be2b1882aceb94f985d031d52c8222e8f475bca103da1524b"
   end
 
   depends_on "dart-sdk" => :build
