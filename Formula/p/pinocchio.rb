@@ -1,10 +1,9 @@
 class Pinocchio < Formula
   desc "Efficient and fast C++ library implementing Rigid Body Dynamics algorithms"
   homepage "https://stack-of-tasks.github.io/pinocchio"
-  url "https://github.com/stack-of-tasks/pinocchio/releases/download/v4.1.0/pinocchio-4.1.0.tar.gz"
-  sha256 "b2ac9575bd4f38e0584e0d61586a95de1aeaa17c6877e31e99f1d4b913d602d8"
+  url "https://github.com/stack-of-tasks/pinocchio/releases/download/v4.2.0/pinocchio-4.2.0.tar.gz"
+  sha256 "2c365a54e800238c8696fd95a7f9a336dd409f1fb418e16817add7842e0b7afe"
   license "BSD-2-Clause"
-  revision 3
   head "https://github.com/stack-of-tasks/pinocchio.git", branch: "devel"
 
   livecheck do
@@ -13,12 +12,12 @@ class Pinocchio < Formula
   end
 
   bottle do
-    manifest_sha256 "c2e4b20204f09f55f3e08fea786e04d47600bc3e2addf6e686cf0a6246deae6b"
-    sha256 cellar: :any, arm64_golden_gate: "6c68bc17289d1d659da6d37ece49b3f43c65db9d545836b623a6f9dbd7badfbb"
-    sha256 cellar: :any, arm64_tahoe:       "0d3c472b96d608d83933d21220b01988fdfd52fe63210f024db73eadd1c4583a"
-    sha256 cellar: :any, arm64_sequoia:     "fec6a5bea47e501623550afb723672f8836c30f351ac58e0b3665bd10d46a342"
-    sha256 cellar: :any, arm64_linux:       "cbcba26b9fb1372e35d8455ea8c2a4ee496066cfd3eae3e43db6bb2059ac9000"
-    sha256 cellar: :any, x86_64_linux:      "7b7fa42170cc63d1201971e5a5e611f6088d669cd3d4708421e2582bef14adab"
+    manifest_sha256 "2b0daf77b41b5659eb68dad6148404cadf7a2cd14a25681d7a2c891901703df0"
+    sha256 cellar: :any, arm64_golden_gate: "ae19d29f29caa714b412744f5ae695bfa0fd310ff98183aa00209a29590f9724"
+    sha256 cellar: :any, arm64_tahoe:       "00ac42f1c4282eef52cf31b224607ce745f8fac13b9ab609dc1e15c1b2e16c52"
+    sha256 cellar: :any, arm64_sequoia:     "acd40374929a6444623533dc38f89b8eed0c5684b1091594c3a6d747cbe1929f"
+    sha256 cellar: :any, arm64_linux:       "25e32502176cff32a6b780cac7627df2daf9587077d355a684345ad5540025c5"
+    sha256 cellar: :any, x86_64_linux:      "c5e96640dc17bbfde110dafd63a18f549c848305a8aa7754e03666b3f7feb36f"
   end
 
   depends_on "cmake" => :build
