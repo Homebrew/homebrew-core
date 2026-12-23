@@ -6,8 +6,8 @@ class Shiki < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "26793b3be04521a69f5752de7e79bacc8f37e5f05b87ab4f902e98331f1367d2"
-    sha256 cellar: :any_skip_relocation, all: "7d0113acb05d3cbb70763ed30fab5214af85e7dede7274df9b04f8dbf95ea530"
+    manifest_sha256 "9f42ef0657ecc6d2d796146d2143526ec2e0f8a942ec932cf70e92089b0ebefd"
+    sha256 cellar: :any_skip_relocation, all: "efcc818a7238a9d1195cdfa1eaf3dcb85b9bde25e4082bd6a155ad8b515eeef5"
   end
 
   depends_on "node"
