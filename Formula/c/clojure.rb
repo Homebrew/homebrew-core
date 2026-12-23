@@ -14,8 +14,8 @@ class Clojure < Formula
   end
 
   bottle do
-    manifest_sha256 "90dd9288fd4f5f6f63dd019386ea2fedd4e9744160d552d0b3eb1746dd8ce20c"
-    sha256 cellar: :any_skip_relocation, all: "a2dcd1d0222f167ab350bf8d64fe16465c3df95044852e0ebb9e327660897a7e"
+    manifest_sha256 "9f2b5938550ba4eff822a1cde18a9c52019b6be7d900878180d30ae534ee636b"
+    sha256 cellar: :any_skip_relocation, all: "498dbe5b0e260f11dacbd7ef31ff9388bec345d15fc077dec16c387eb56c2a1d"
   end
 
   depends_on "openjdk"
