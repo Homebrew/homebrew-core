@@ -3,8 +3,8 @@ class Bittensor < Formula
 
   desc "SDK and command-line tool for the Bittensor network"
   homepage "https://subtensor.vercel.app/"
-  url "https://files.pythonhosted.org/packages/79/47/a52cde1942b520ff00b6bf0c1fb8d87fb2e6320799275efd93bd2bbaf361/bittensor-11.3.15.tar.gz"
-  sha256 "91a6bc98c20638ea595581d8f319f2910e6700741ab9b23b2d9c8be11e5d018a"
+  url "https://files.pythonhosted.org/packages/20/b2/5b1f7d1d85697047a0d92e1437858bd1de24b7eedcc472d91473923e1d4b/bittensor-11.3.16.tar.gz"
+  sha256 "9c375879dd78bcb2e324a4753620c006b112251edff18b5d3c36cf0ec6c94db4"
   license "Apache-2.0"
 
   bottle do
@@ -37,8 +37,8 @@ class Bittensor < Formula
   end
 
   resource "bittensor-core" do
-    url "https://files.pythonhosted.org/packages/ec/d4/2d47d843108d0b2ac12c266d39d56d4a90fe3b1b2914f61280a3f1af7890/bittensor_core-0.1.22.tar.gz"
-    sha256 "bcbcd3cb4d49e602e9f74cb84f1cfef6b6fdcd75a64a9768c2d8d47039d5c2d4"
+    url "https://files.pythonhosted.org/packages/a1/24/b9435d7394b975a78753d74279a87e5568df3d02cec3f7d39837682435a8/bittensor_core-0.1.23.tar.gz"
+    sha256 "3db8465d8eac1ac8f154ba4b310dd34781491b9f723f7497dcd18090d5ab978a"
   end
 
   resource "ckzg" do
