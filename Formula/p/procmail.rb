@@ -28,11 +28,14 @@ class Procmail < Formula
     resolves "https://github.com/BuGlessRB/procmail/pull/7"
   end
 
+  deny_network_access!
+
   def install
     # avoid issue from case-insensitive filesystem
     mv "INSTALL", "INSTALL.txt" if OS.mac?
 
-    system "make", "install", "BASENAME=#{prefix}", "MANDIR=#{man}", "LOCKINGTEST=1"
+    # Use `/dev/null` as stdin since the build prompts for a mailer if none is found
+    system "make install BASENAME=#{prefix} MANDIR=#{man} LOCKINGTEST=1 < /dev/null"
   end
 
   test do
