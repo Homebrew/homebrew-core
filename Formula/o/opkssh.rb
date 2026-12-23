@@ -1,18 +1,18 @@
 class Opkssh < Formula
   desc "Enables SSH to be used with OpenID Connect"
   homepage "https://eprint.iacr.org/2023/296"
-  url "https://github.com/openpubkey/opkssh/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "3cd05f22e2ed2293b28c3223d1482502ce14b9e5e12ef5d54b68855566cfb33e"
+  url "https://github.com/openpubkey/opkssh/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "ae5e4a80624bd9bf92cef340d4d6e7dfdb19d8e9004b333948a3af77ab3e9707"
   license "Apache-2.0"
   head "https://github.com/openpubkey/opkssh.git", branch: "main"
 
   bottle do
-    manifest_sha256 "34b36133738166387eb66a7719040a906cefb2cd9b49e74f56b0ad8e3304b96b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d08fb6876cd0621504b1c88e67e00a4a2de5e50b903232cb16ae01ec01863176"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d08fb6876cd0621504b1c88e67e00a4a2de5e50b903232cb16ae01ec01863176"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d08fb6876cd0621504b1c88e67e00a4a2de5e50b903232cb16ae01ec01863176"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9e6ae416e4b81b101648059e527ad0e7a87ff50d3bd83b88840981c2905a0253"
-    sha256 cellar: :any,                 x86_64_linux:      "7d095e4155157293a1e0720710386607851142dbbe886bef488da8679218eec2"
+    manifest_sha256 "c16216f0b269340e89ac52926a8dce64d8a142ff633af077b12203546da78309"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cdb4e4bb841e9b91317f8f03bf61e58c95af5af873a0de2eb85ae8ae4fbc12e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cdb4e4bb841e9b91317f8f03bf61e58c95af5af873a0de2eb85ae8ae4fbc12e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cdb4e4bb841e9b91317f8f03bf61e58c95af5af873a0de2eb85ae8ae4fbc12e0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "75367aa261858007ffe31603aa5c0ff6e7bb204f6cff0bfe64da9f8eecf765c7"
+    sha256 cellar: :any,                 x86_64_linux:      "6ca0cc03a4654ed1dc491be9a11f7159543ee12b3587faf00afbd8b4d33bfb9d"
   end
 
   depends_on "go" => :build
