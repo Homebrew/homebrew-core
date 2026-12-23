@@ -1,8 +1,8 @@
 class Ip2location < Formula
   desc "C library and CLI to geolocate IP addresses"
   homepage "https://github.com/ip2location/IP2Location-C-Library"
-  url "https://github.com/ip2location/IP2Location-C-Library/archive/refs/tags/8.7.0.tar.gz"
-  sha256 "0c196016c281f685cb428011d4703360bca8a805f4efa777eb1bd29c8295d196"
+  url "https://github.com/ip2location/IP2Location-C-Library/archive/refs/tags/8.7.1.tar.gz"
+  sha256 "f03ae60590d5d4358696fb1b7c31ab3ed48262d4d964e642dbb96a40fa83d24c"
   license "MIT"
   head "https://github.com/ip2location/IP2Location-C-Library.git", branch: "master"
 
@@ -26,9 +26,6 @@ class Ip2location < Formula
   allow_network_access! :test
 
   def install
-    # TODO: remove in the next release
-    inreplace "Makefile.am", "ip2location_LDADD=-lrt", "ip2location_LDADD=" if OS.mac?
-
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", *std_configure_args, "--disable-silent-rules"
     system "make"
