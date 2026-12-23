@@ -17,21 +17,45 @@ class Cbmc < Formula
     sha256 cellar: :any,                 x86_64_linux:      "a188dfd31e82ab5dc7ae792f08bbdbb99317e7dd22102fb286c10e886489a256"
   end
 
+  depends_on "cadical" => :build
   depends_on "cmake" => :build
   depends_on "maven" => :build
   depends_on "openjdk@21" => :build
   depends_on "rust" => :build
+  depends_on "minisat"
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
 
-  def install
-    # Fixes: *** No rule to make target 'bin/goto-gcc',
-    # needed by '/tmp/cbmc-20240525-215493-ru4krx/regression/goto-gcc/archives/libour_archive.a'.  Stop.
-    ENV.deparallelize
+  # Apply open PR to build with brew minisat
+  patch do
+    url "https://github.com/diffblue/cbmc/commit/11bd126b3704fdc5ed71ca3f17ade721fe694228.patch?full_index=1"
+    sha256 "070fee34c38d5571a8e2c0d70d2782d630cc776d77de1337b16f08f4b8144080"
+    type :unofficial
+    resolves "https://github.com/diffblue/cbmc/pull/9870"
+  end
+
+  deny_network_access!
+
+  def fetch
     ENV["JAVA_HOME"] = dep("openjdk").opt_prefix
 
-    system "cmake", "-S", ".", "-B", "build", "-Dsat_impl=minisat2;cadical", *std_cmake_args
+    # `mvn dependency:go-offline` didn't work so running mvn commands with network access
+    cd "jbmc/lib/java-models-library" do
+      system "mvn", "-Dmaven.test.skip=true", "package"
+    end
+    cd "jbmc/regression" do
+      system "mvn", "-Dmaven.test.skip=true", "package"
+    end
+  end
+
+  def install
+    ENV["JAVA_HOME"] = dep("openjdk").opt_prefix
+
+    system "cmake", "-S", ".", "-B", "build",
+           "-DCMAKE_C_COMPILER=#{ENV.cc}", # upstream will bypass shim if unset
+           "-Dsat_impl=system-minisat2;system-cadical",
+           *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
