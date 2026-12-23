@@ -1,8 +1,8 @@
 class Talosctl < Formula
   desc "CLI for out-of-band management of Kubernetes nodes created by Talos"
   homepage "https://www.talos.dev/"
-  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.9.tar.gz"
-  sha256 "889dde38a8756ba035614a3aba468ec4b00a6684a020e6c6e96cbc9f3c1feb30"
+  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.15.0.tar.gz"
+  sha256 "e46e99c0a0ddb67d4b8de98a67cf6f5fcfd4a194bd457620784d88ee559e4968"
   license "MPL-2.0"
   head "https://github.com/siderolabs/talos.git", branch: "main"
 
