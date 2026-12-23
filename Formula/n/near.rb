@@ -6,12 +6,12 @@ class Near < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    manifest_sha256 "a536207392ccd4387004665c6f113e729bb8bc39139b4526a02b52ebb356e677"
-    sha256 cellar: :any, arm64_golden_gate: "2582790dbcceccda3525bc57d207f29858f2bf9fe2f45ab7dceaa8cb32f0645c"
-    sha256 cellar: :any, arm64_tahoe:       "7c3446af32288547a1c4bb0e70910b9a70e6db2e0a6f67a7ca3d0ea33280d23e"
-    sha256 cellar: :any, arm64_sequoia:     "d5a9ef4cdf6a5abfcb0a4a1a1e9f899833035a8d302a317e5f5d451c96170c59"
-    sha256 cellar: :any, arm64_linux:       "3a06dd0ff0ffb6bdfa62d53a9c523fde181791610a5c147742e336aa153b3671"
-    sha256 cellar: :any, x86_64_linux:      "820e4354fdfbf0e8aa58b6200374c0282ea6c2a4b278b72b4622b81e2ef23c22"
+    manifest_sha256 "5db7367a3118d4ed4395a26b79b27544a3e0270b9099d3273f15cc0f5b3dd7b9"
+    sha256 cellar: :any, arm64_golden_gate: "d1975f7a645338dab757103b9fcb10d9743ce42730801735d5f4817ab8c8b62c"
+    sha256 cellar: :any, arm64_tahoe:       "d3d03912cfb95a9f9add398b49c0e05f89279064b2bc9c36bd44d66add1b4d7e"
+    sha256 cellar: :any, arm64_sequoia:     "40d7cc7af7c45df5b886e1cbafb7be8c269809e70e044a096d78f3367654f640"
+    sha256 cellar: :any, arm64_linux:       "4556194ac023524abe323a08bfc17994fff87704426b00928538375d05f8b7b1"
+    sha256 cellar: :any, x86_64_linux:      "d6b49caa370ce2ae290e1fdd7589e483ac7ac5e57550ee59be37d6a091e889d5"
   end
 
   depends_on "cmake" => :build
