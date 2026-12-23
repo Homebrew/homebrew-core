@@ -1,20 +1,18 @@
 class Ip2location < Formula
   desc "C library and CLI to geolocate IP addresses"
   homepage "https://github.com/ip2location/IP2Location-C-Library"
-  url "https://github.com/ip2location/IP2Location-C-Library/archive/refs/tags/8.7.0.tar.gz"
-  sha256 "0c196016c281f685cb428011d4703360bca8a805f4efa777eb1bd29c8295d196"
+  url "https://github.com/ip2location/IP2Location-C-Library/archive/refs/tags/8.7.1.tar.gz"
+  sha256 "f03ae60590d5d4358696fb1b7c31ab3ed48262d4d964e642dbb96a40fa83d24c"
   license "MIT"
   head "https://github.com/ip2location/IP2Location-C-Library.git", branch: "master"
 
   bottle do
-    manifest_sha256 "da0256e435a9e337a983a72bbdff8fef09f6bd819969ea75c35e06d7a9d0cfb4"
-    sha256 cellar: :any, arm64_golden_gate: "51f9db00beda092a6eaeaff29b9d4b44ccefe1cd59c7848045d7ece79bb913c1"
-    sha256 cellar: :any, arm64_tahoe:       "645d9e5100cc2503df2d30a60497a9ef9e9678ead559a8db93241d908ec903ab"
-    sha256 cellar: :any, arm64_sequoia:     "081f753903b049dd40c63d0696d9e76e05b9f507d53d1e8deb0a29b17813b7bb"
-    sha256 cellar: :any, arm64_sonoma:      "ab7e1b231f2e33494b70475927dc8215c6d489241417db1e40ef8f976ba62aec"
-    sha256 cellar: :any, sonoma:            "614f3d7c6e4362d683a2ab3d55ad06394ae5a158a4be8680c5204bc0ed06ee5e"
-    sha256 cellar: :any, arm64_linux:       "811afd87cffff71e56ff314adec68dec44bd079e192ea36eebf8c9eb62610f0c"
-    sha256 cellar: :any, x86_64_linux:      "3259d8bdf5369bacb44a615063c1398f6b1bf37db97a332cd7d5adafc32ffbe8"
+    manifest_sha256 "3853d5fe799d7535635054bb234fd2f63422c2e94231f3ad6979e37a8f7ac93f"
+    sha256 cellar: :any, arm64_golden_gate: "0d0548ee9a5b8cae84357bfda0267f67b68fceec0de8de348085e534014b66f1"
+    sha256 cellar: :any, arm64_tahoe:       "fb09b9f3944fd4e3f7c8e30a03bb819e49c4ef8f6004f267aa175c05c243bac3"
+    sha256 cellar: :any, arm64_sequoia:     "bb02bf81fb291f05cc01e202abcb4c76ea8618ec2adb8363fae53898b9414596"
+    sha256 cellar: :any, arm64_linux:       "9dc0a259f16da1b80f6baf55922b1647d0c161a803d6b6f0ee0eb00c99e12c5a"
+    sha256 cellar: :any, x86_64_linux:      "434dfdab6931028d3bbbb117ed470dafc3a6d1f95be210188c694e56a2074ee6"
   end
 
   depends_on "autoconf" => :build
@@ -26,9 +24,6 @@ class Ip2location < Formula
   allow_network_access! :test
 
   def install
-    # TODO: remove in the next release
-    inreplace "Makefile.am", "ip2location_LDADD=-lrt", "ip2location_LDADD=" if OS.mac?
-
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", *std_configure_args, "--disable-silent-rules"
     system "make"
