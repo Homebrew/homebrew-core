@@ -32,6 +32,8 @@ class Glyph < Formula
     depends_on maximum_macos: [:sequoia, :build] # TODO: remove with Zig 0.15+
   end
 
+  allow_network_access! :build
+
   def install
     system "zig", "build", *std_zig_args
   end
