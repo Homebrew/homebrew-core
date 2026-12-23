@@ -221,7 +221,7 @@ class Blint < Formula
     end
   end
 
-  deny_network_access! :test
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources without: %w[apsw lief]
