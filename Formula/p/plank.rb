@@ -41,6 +41,12 @@ class Plank < Formula
     resolves "https://github.com/pinterest/plank/pull/301"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
