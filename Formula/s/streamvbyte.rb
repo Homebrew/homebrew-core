@@ -1,8 +1,8 @@
 class Streamvbyte < Formula
   desc "Fast integer compression in C"
   homepage "https://fast-pack.github.io/streamvbyte/"
-  url "https://github.com/fast-pack/streamvbyte/archive/refs/tags/v3.3.1.tar.gz"
-  sha256 "a27470a28eb32b1cbb51726732503b17cc913f302bc2ad304d26c17e73bda5b9"
+  url "https://github.com/fast-pack/streamvbyte/archive/refs/tags/v3.3.2.tar.gz"
+  sha256 "c072f50586f247beaf6bd9c577f36dee7417a0157cbe0a1f03903a963ccc4c5d"
   license "Apache-2.0"
   head "https://github.com/fast-pack/streamvbyte.git", branch: "master"
 
