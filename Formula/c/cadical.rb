@@ -4,6 +4,7 @@ class Cadical < Formula
   url "https://github.com/arminbiere/cadical/archive/refs/tags/rel-3.1.1.tar.gz"
   sha256 "dad0837f6b49d6ede0f4f50fa91df4dee3b7a217ba069a23f16304916f99cdee"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url :stable
