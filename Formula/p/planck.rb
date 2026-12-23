@@ -52,6 +52,8 @@ class Planck < Formula
   # TODO: Upstream this.
   patch :DATA
 
+  allow_network_access! :build
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home
 
