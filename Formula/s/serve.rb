@@ -1,8 +1,8 @@
 class Serve < Formula
   desc "Static http server anywhere you need one"
   homepage "https://github.com/syntaqx/serve"
-  url "https://github.com/syntaqx/serve/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "636223c5b9d9af83601ad82be5dd8788bd35b58160f4420a899e00fc82e7618d"
+  url "https://github.com/syntaqx/serve/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "8da2d79669d54cf8c19abda2ec6ab831255881d18ae672619f498cf20379c888"
   license "MIT"
   head "https://github.com/syntaqx/serve.git", branch: "main"
 
