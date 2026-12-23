@@ -35,6 +35,8 @@ class Cdktf < Formula
     build 1699
   end
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args(ignore_scripts: false)
     bin.install_symlink libexec.glob("bin/*")
