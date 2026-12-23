@@ -233,7 +233,7 @@ class Hoppr < Formula
     sha256 "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
   end
 
-  deny_network_access! :test
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

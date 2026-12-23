@@ -127,7 +127,7 @@ class KnotResolver < Formula
     sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
 
-  deny_network_access! :test
+  allow_network_access! :build
 
   def install
     args = %W[

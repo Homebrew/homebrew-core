@@ -301,7 +301,7 @@ class DepScan < Formula
     sha256 "078be839bc1458dfcbe8557d08898e514ce119d9e3409eb6e0c0b22caeb28069"
   end
 
-  deny_network_access! :test
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources without: "apsw"
