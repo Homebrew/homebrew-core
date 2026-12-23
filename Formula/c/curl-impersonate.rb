@@ -3,8 +3,8 @@ class CurlImpersonate < Formula
 
   desc "Curl build that makes HTTP requests look like they came from a real browser"
   homepage "https://curl-impersonate.readthedocs.io/"
-  url "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v2.4.2.tar.gz"
-  sha256 "9f8343a4f43f552e25bfbaee609d1d84257aec47ead58828667fd0eaa88d9bd7"
+  url "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v2.5.0.tar.gz"
+  sha256 "8f00750a7c5c5e552a43d02821c5559a9eead8e83255650365fc04e8a0caf98d"
   license all_of: [
     "MIT",
     "Apache-2.0",
@@ -137,8 +137,8 @@ class CurlImpersonate < Formula
   end
 
   resource "curl-cffi", :test do
-    url "https://files.pythonhosted.org/packages/96/4c/69074f9797d83a5401b3c6bc58c5de5aad6d1a085d0497b87a093a152e87/curl_cffi-0.17.0.tar.gz"
-    sha256 "31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c"
+    url "https://files.pythonhosted.org/packages/f9/9f/6768cb0e1d4925ae3e6414d55bbe0292d8bdbf48168f49da79c8a0b36d83/curl_cffi-0.17.1.tar.gz"
+    sha256 "ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254"
 
     livecheck do
       url :url
