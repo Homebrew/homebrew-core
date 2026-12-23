@@ -9,9 +9,8 @@ class Pygments < Formula
   head "https://github.com/pygments/pygments.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "9d03dc07e336ea082bf485637ab1b05aeba7c3d410c24033650d79ca68596156"
-    sha256 cellar: :any_skip_relocation, all: "e4580f74601ac607744e6a6a57705175f3baf4eeed61e69d623085091ff2f269"
+    manifest_sha256 "6b53e14664cf1635a24bbfb0a20593359dc3713fe332b07341c90626f69787a6"
+    sha256 cellar: :any_skip_relocation, all: "3b70583b4e13952215d652f282de7f541b1706324dbc050b7d7d326f05ea7047"
   end
 
   depends_on "python@3.15"
