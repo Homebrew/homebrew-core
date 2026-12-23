@@ -1,8 +1,8 @@
 class SbomTools < Formula
   desc "SBOM multi-tool: diff, quality, compliance, vulnerability tracking, VEXes, etc."
   homepage "https://sbom.tools"
-  url "https://github.com/sbom-tool/sbom-tools/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "249607a385ae5feeb91637c047827480983b6580fd56cdbeae605de0640b9582"
+  url "https://github.com/sbom-tool/sbom-tools/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "938a550846b86778eb4d2255da79f794c14cece28f7e438f4da481c024dc121b"
   license "MIT"
   head "https://github.com/sbom-tool/sbom-tools.git", branch: "main"
 
@@ -58,7 +58,7 @@ class SbomTools < Formula
     JSON
 
     output = shell_output("#{bin}/sbom-tools diff old.cdx.json new.cdx.json --fail-on-vuln --output=json", 2)
-    expected_component_diff = { "added" => 1, "removed" => 0, "modified" => 1 }
+    expected_component_diff = { "added" => 1, "removed" => 0, "modified" => 1, "renamed" => 0 }
     assert_equal expected_component_diff, JSON.parse(output)["summary"]["components"]
     assert_equal 1, JSON.parse(output)["summary"]["vulnerabilities"]["introduced"]
 
