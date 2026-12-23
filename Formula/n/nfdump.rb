@@ -1,8 +1,8 @@
 class Nfdump < Formula
   desc "Tools to collect and process netflow data on the command-line"
   homepage "https://github.com/phaag/nfdump"
-  url "https://github.com/phaag/nfdump/archive/refs/tags/v1.7.11.tar.gz"
-  sha256 "38bb51aa94b5c92025746757d80613386f0143237230297e744f85db7b1adbdc"
+  url "https://github.com/phaag/nfdump/archive/refs/tags/v1.8.1.tar.gz"
+  sha256 "99693a604015587c2dc38422f32338299b6fa3286d424b5d7610367d6f69180b"
   license "BSD-3-Clause"
   head "https://github.com/phaag/nfdump.git", branch: "master"
 
@@ -19,6 +19,7 @@ class Nfdump < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
+  depends_on "pcre2"
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
@@ -32,10 +33,6 @@ class Nfdump < Formula
   allow_network_access! :test
 
   def install
-    # FIXME: the macOS 27 SDK `fts.h` includes `<fts_compat.h>`, which resolves to the bundled
-    # `src/libnffile/fts_compat.h` instead, so build the bundled fts implementation there
-    ENV["ac_cv_header_fts_h"] = "no" if OS.mac? && MacOS.version >= :golden_gate
-
     system "./autogen.sh"
     system "./configure", "--enable-readpcap", "LEXLIB=", *std_configure_args
     system "make", "install"
