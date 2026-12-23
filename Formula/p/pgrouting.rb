@@ -1,8 +1,8 @@
 class Pgrouting < Formula
   desc "Provides geospatial routing for PostGIS/PostgreSQL database"
   homepage "https://pgrouting.org/"
-  url "https://github.com/pgRouting/pgrouting/releases/download/v4.0.3/pgrouting-4.0.3.tar.gz"
-  sha256 "1cbf127cc3d73a7244ccc6ce1c47afb464e14628495ae3da1f9326f957351317"
+  url "https://github.com/pgRouting/pgrouting/releases/download/v4.1.0/pgrouting-4.1.0.tar.gz"
+  sha256 "76b9afc0c0536192d6f2a7e2944c16a68686e9c4522fbe65fcb06ed1b7e487c1"
   license "GPL-2.0-or-later"
   compatibility_version 1
   head "https://github.com/pgRouting/pgrouting.git", branch: "develop"
