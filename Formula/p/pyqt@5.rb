@@ -20,6 +20,7 @@ class PyqtAT5 < Formula
   disable! date: "2027-05-19", because: "is for end-of-life Qt 5"
 
   depends_on "pyqt-builder" => :build
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
   depends_on "qt@5"
 
@@ -68,6 +69,8 @@ class PyqtAT5 < Formula
     resolves "https://bugs.debian.org/1144994"
   end
 
+  deny_network_access!
+
   def install
     sip_install = formula_opt_libexec("pyqt-builder")/"bin/sip-install"
     site_packages = prefix/Language::Python.site_packages(python3)
@@ -81,7 +84,7 @@ class PyqtAT5 < Formula
     system sip_install, *args
 
     resource("pyqt5-sip").stage do
-      system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+      system python3, "-m", "pip", "install", *std_pip_args, "."
     end
 
     resources.each do |r|
