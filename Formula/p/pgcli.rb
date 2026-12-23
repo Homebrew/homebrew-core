@@ -9,13 +9,12 @@ class Pgcli < Formula
   revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "164d2bcf94c1deab6081d2f9d8c6c38bf4a16f3ed087163f5dc88bfb261e0dd7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0a1e4963f8c8f87bf9ffb0ddfbbd9fa856650d77df38bc6132fdebdba7c3b15"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b15fcb4a3367e0b2aceeab086e5d3590f7af3d6064157be94f655f20c3c866ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f85c3033bab150e4b4112c74615aa7c7e84fddd88e7f459f0a2c4d78a3d0a78e"
-    sha256 cellar: :any,                 arm64_linux:       "252b700aacff1e62e2580e725b5a40fb659eb7862c1c37d1a9dc7ac808cb0a3f"
-    sha256 cellar: :any,                 x86_64_linux:      "eb4430d36e883d9d1277c9fd72dafdd80c908aeb94d9d811647600ffb91bef6f"
+    manifest_sha256 "c3ccfc43c51e2f17fcca08434c1dcf4aca8c231183894159c1445afcf3798040"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4a9756e2f3f17db1d071b92274cb0dca6809676c3666f3b5c0260a68405d08f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e25df516b7a2bbad229d4e18e78c06cd91c1446f8dd53677254f1fc5770554f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "471c18ee48cdf22e3e2c44d1ff0b93e5df789204db3b61e3c923cf60d5e0374d"
+    sha256 cellar: :any,                 arm64_linux:       "57a70e6f28256cf7e22ffb969a0289651e25332010ecb5f98e71572e96c65a3a"
+    sha256 cellar: :any,                 x86_64_linux:      "a356ac578c5277190fdc88db4eb0a56f6962a93f9b4153ad81b77017368e54fd"
   end
 
   depends_on "libpq"
