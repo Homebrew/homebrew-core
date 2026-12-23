@@ -28,19 +28,26 @@ class Promptfoo < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
+    resource("libsql-js").stage do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
     # NOTE: We need to disable optional dependencies to avoid proprietary @anthropic-ai/claude-agent-sdk;
     # however, npm global install seems to ignore `--omit` flags. To work around this, we perform a local
     # install and then symlink it using `brew link`.
-    (libexec/"promptfoo").install buildpath.children
-    cd libexec/"promptfoo" do
-      system "npm", "install", "--omit=dev", "--omit=optional", *std_npm_args(prefix: false)
+    system "npm", "install", "--omit=dev", "--omit=optional", *std_npm_args(prefix: false)
+  end
 
+  def install
+    (libexec/"promptfoo").install(buildpath.children - [Pathname(Dir.home)])
+    cd libexec/"promptfoo" do
       resource("libsql-js").stage do
         ENV.append_to_rustflags "--cfg tokio_unstable"
         system "cargo", "build", "--lib", "--release"
 
-        arch = Hardware::CPU.arm? ? "arm64" : "x64"
+        arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
         libsql_target = OS.mac? ? "darwin-#{arch}" : "linux-#{arch}-gnu"
         binding_dir = libexec/"promptfoo/node_modules/@libsql/#{libsql_target}"
 
