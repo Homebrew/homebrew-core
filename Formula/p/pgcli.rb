@@ -6,28 +6,28 @@ class Pgcli < Formula
   url "https://files.pythonhosted.org/packages/3e/bd/66e94c76c8e3e52d9194eec079ab2b7a253896e6b1422d0c726094955299/pgcli-4.7.1.tar.gz"
   sha256 "195d00ae994c89d43ed8e570ddfa0a9fb6105e6b783dfc1eb6cea9b326dc3346"
   license "BSD-3-Clause"
+  revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "164d2bcf94c1deab6081d2f9d8c6c38bf4a16f3ed087163f5dc88bfb261e0dd7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0a1e4963f8c8f87bf9ffb0ddfbbd9fa856650d77df38bc6132fdebdba7c3b15"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b15fcb4a3367e0b2aceeab086e5d3590f7af3d6064157be94f655f20c3c866ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f85c3033bab150e4b4112c74615aa7c7e84fddd88e7f459f0a2c4d78a3d0a78e"
-    sha256 cellar: :any,                 arm64_linux:       "252b700aacff1e62e2580e725b5a40fb659eb7862c1c37d1a9dc7ac808cb0a3f"
-    sha256 cellar: :any,                 x86_64_linux:      "eb4430d36e883d9d1277c9fd72dafdd80c908aeb94d9d811647600ffb91bef6f"
+    manifest_sha256 "c3ccfc43c51e2f17fcca08434c1dcf4aca8c231183894159c1445afcf3798040"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4a9756e2f3f17db1d071b92274cb0dca6809676c3666f3b5c0260a68405d08f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e25df516b7a2bbad229d4e18e78c06cd91c1446f8dd53677254f1fc5770554f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "471c18ee48cdf22e3e2c44d1ff0b93e5df789204db3b61e3c923cf60d5e0374d"
+    sha256 cellar: :any,                 arm64_linux:       "57a70e6f28256cf7e22ffb969a0289651e25332010ecb5f98e71572e96c65a3a"
+    sha256 cellar: :any,                 x86_64_linux:      "a356ac578c5277190fdc88db4eb0a56f6962a93f9b4153ad81b77017368e54fd"
   end
 
   depends_on "libpq"
   depends_on "python@3.15"
 
   resource "cli-helpers" do
-    url "https://files.pythonhosted.org/packages/3f/de/278f4885fcd03661ab9b69dba9fc745c27d820858dbc06e427057899dcf5/cli_helpers-2.15.1.tar.gz"
-    sha256 "e9c0826dda2855745eb63b3fd8e33b6ac8881188f2ba91e51a516ed833fc0cb8"
+    url "https://files.pythonhosted.org/packages/e1/92/b102963bb05785dfb836d68d055693a0ac888c6b5a694aa39d69c4ec4e51/cli_helpers-2.16.0.tar.gz"
+    sha256 "0031705ca2771e9eeb0043c0cd0e2a3ac2e23120b3ab8325db6aab2ada52aa74"
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
-    sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "configobj" do
@@ -46,8 +46,8 @@ class Pgcli < Formula
   end
 
   resource "psycopg" do
-    url "https://files.pythonhosted.org/packages/76/26/3ea4ca5eaea1c0debcdf7ee7c1613fbe721dc27a03c461c0817ffd8a0601/psycopg-3.3.6.tar.gz"
-    sha256 "c081f2250df751a943036e42db6df4571c66cd0aabe8291a7a506512b12007d2"
+    url "https://files.pythonhosted.org/packages/ec/4b/efb6c1e76188dac8eae5cf0f097eac7fc0af28691225bb673e3a19804a30/psycopg-3.3.10.tar.gz"
+    sha256 "29583a16c32c3472839df753e4297ce1b02511b3b0204d7f8e90c53de6a1d972"
   end
 
   resource "pygments" do
@@ -61,8 +61,8 @@ class Pgcli < Formula
   end
 
   resource "sqlparse" do
-    url "https://files.pythonhosted.org/packages/5f/d3/3f06a1006f2261d1342aefb3c71eed02f5d4ca5bdbecd86ebc12ad38306e/sqlparse-0.6.0.tar.gz"
-    sha256 "113c35c75365ab9cc9c7231d68c6428fb11c085fc8e9eb1ad659b7ddbf6cd2b9"
+    url "https://files.pythonhosted.org/packages/7e/e0/361c764ea58cc1a75f7b4b424a74b08449db8bfa5e9199c7275999fdd1b9/sqlparse-0.6.1.tar.gz"
+    sha256 "ca722573f848ff2d30e40ea30f53a104b7dea7635ea9285891263eb2c58fb6e7"
   end
 
   resource "tabulate" do
@@ -71,13 +71,13 @@ class Pgcli < Formula
   end
 
   resource "tzlocal" do
-    url "https://files.pythonhosted.org/packages/81/5b/879b2f932adfa7a053c360d50bc896c977fa6426109185f7c12ebdd0cb9d/tzlocal-5.4.4.tar.gz"
-    sha256 "8dbb8660838688a7b6ba4fed31d18dedf842afb4d47ca050d6d891c2c15f3be4"
+    url "https://files.pythonhosted.org/packages/d8/89/2bd035df331499589fc92e59375c17c6cea6a500453b2c5f6a6ec9572825/tzlocal-5.4.5.tar.gz"
+    sha256 "ba976898bad27945178c9ca25c222c19e322b30c10342b9f40b46714f70d2d5f"
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/f0/b4/7830542634bb2d3e62aa3b586a72d5b3b6c91c3168929e7000ef3fed041d/wcwidth-0.9.2.tar.gz"
-    sha256 "ae0ef90b90f6af38b54f1fe6d58662ec33b3cb4b8391958a62416d654231727b"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   allow_network_access! :build
