@@ -1,8 +1,8 @@
 class Ethereum < Formula
   desc "Official Go implementation of the Ethereum protocol"
   homepage "https://geth.ethereum.org/"
-  url "https://github.com/ethereum/go-ethereum/archive/refs/tags/v1.17.11.tar.gz"
-  sha256 "01e6eca1495911838b4af64ba99facfa0245206d5c4e61425c5189178ad53610"
+  url "https://github.com/ethereum/go-ethereum/archive/refs/tags/v1.17.12.tar.gz"
+  sha256 "250a92761097c82f183c1663d2c65656a13445b8e444dcbd0933db29f7c39896"
   license "LGPL-3.0-or-later"
   head "https://github.com/ethereum/go-ethereum.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Ethereum < Formula
   end
 
   bottle do
-    manifest_sha256 "8ecabf5eb0596d9099ac3897624f75d0d2cfb566e48db8ad51a996f87254cc4f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60108ce4e59a30a035b5bb7441671d336833bb5bed97d1db1fae1ac9608a7c1e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e5adbbfea4ef790a83403dfcac57c43832a80fd8d18a4e35d2ac98a9e85938b3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3370bbe71c7a636a7925e7871056a33e9d2ccabe54c6a9223b74d5837a99b4e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f8238db8efbac63cb9824b2c171fcfe5ce1daced2f45b444acb3643f3d782298"
-    sha256 cellar: :any,                 x86_64_linux:      "b513a3cc5ac40d1c50adab054fcf856c4f52abec727b44dbdae788db75d5b663"
+    manifest_sha256 "9c33e6f8db0c1a6bcb6d97340aa7cc3fa85fdd8e59710ba2d53133c695f6fa57"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "36899221d05a12e35ffb37433f7737a28f53ed09d2a43693eea122f8bb0b5c5d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40ed37bf7e5ae62c6ff48f4e93915200ddaf02763bca9c254065ac9eff090705"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1db1c2bfdec8858c6f18bfead60e8a68af0b7b867693d1d074e8dc711d0122e5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dac7f9ef417c6b464f7e97da399bdc724f67394d437e0ddfd3cc514b5ac4fd98"
+    sha256 cellar: :any,                 x86_64_linux:      "62bb461f0ec496163602a38ef8a0efaaf13eb892d70e02f817b865bb36ecabad"
   end
 
   depends_on "go" => :build
