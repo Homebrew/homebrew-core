@@ -1,10 +1,9 @@
 class EasyrpgPlayer < Formula
   desc "RPG Maker 2000/2003 games interpreter"
   homepage "https://easyrpg.org/"
-  url "https://easyrpg.org/downloads/player/0.8.1.1/easyrpg-player-0.8.1.1.tar.xz"
-  sha256 "52ab46efdc5253a5ef08d3eee49c84d5c5cbb770929f28a08681fe01e5279bb2"
+  url "https://easyrpg.org/downloads/player/0.8.2/easyrpg-player-0.8.2.tar.xz"
+  sha256 "9e5177fe74aee1a128a1c3d7e647611d504967ede1300968ec69d6396fbbfe36"
   license "GPL-3.0-or-later"
-  revision 3
 
   livecheck do
     url "https://easyrpg.org/player/downloads/"
@@ -34,7 +33,7 @@ class EasyrpgPlayer < Formula
   depends_on "libxmp"
   depends_on "mpg123"
   depends_on "pixman"
-  depends_on "sdl2-compat"
+  depends_on "sdl3"
   depends_on "speexdsp"
 
   uses_from_macos "expat"
