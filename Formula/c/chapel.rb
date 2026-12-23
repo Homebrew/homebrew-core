@@ -42,6 +42,8 @@ class Chapel < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # Always detect Python used as dependency rather than needing aliased Python formula
     inreplace "util/config/find-python.sh", /^(for cmd in )(python3 )/, "\\1#{python3.basename} \\2"
