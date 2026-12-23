@@ -70,6 +70,9 @@ class Graalvm < Formula
     end
   end
 
+  # uses local ports during build process
+  allow_network_access! :build
+
   def install
     boot_jdk = Language::Java.java_home("25")
     java_options = ENV.delete("_JAVA_OPTIONS")
