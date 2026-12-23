@@ -1,27 +1,39 @@
 class Lume < Formula
   desc "Create and manage Apple Silicon-native virtual machines"
   homepage "https://cua.ai"
-  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.20.0.tar.gz"
-  sha256 "dcdd4a0ce71dbb3fc114e80e870c7e141d77c33f070f6254f910160f31707eed"
+  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.11.4.tar.gz"
+  sha256 "dc6d587942ca99b0b85a12144f5b274d887b44c81f3a66f3a7553cc293ce079b"
   license "MIT"
-  version_scheme 1
+  version_scheme 2
   head "https://github.com/trycua/cua.git", branch: "main"
 
+  # Upstream has a track record of creating and deleting incorrect git tags
+  # (e.g. lume-v0.19.0 and lume-v0.20.0) so we instead track the release-please
+  # managed "versionAuthorityFile". An automated release commit is created like:
+  # https://github.com/trycua/cua/commit/4c39ae238c804ebc5bbca50c5c24c48ab2716226
   livecheck do
-    url :stable
-    regex(/^(?:lume[._-])?v?(\d+(?:\.\d+)+)$/i)
+    url "https://raw.githubusercontent.com/trycua/cua/refs/heads/main/libs/lume/VERSION"
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
-    manifest_sha256 "ac08e77f74ae8db3d889c047edfc016fbb9a05fabf8165732b10cfe6d8bd8497"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0573a7f2e1232ff400aa10e4609f838e6805d40e240daaec8aba98131803316f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be1e075f6f0ed0bd8d58940797ac3089634f84d342db233c6aa7b494724a095f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b291f279b0c9344395c80d831fb850fb0d3b68e441d188a947363539427a7238"
+    manifest_sha256 "037dbf23148121afd77a559c542a388ac8827c46aa02b88b40d53cae72066eb0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a230d341e5aa6d5cb15827ec299543d13ffcfa66aacef49191f51a29214a3468"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "252539e112fe42dd7b110777dc11b6e28c769e4a2108bd96e3a7e83e53ecfc03"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d9d37c8e5b5875e71e7a306e6ea4fc4ff6136af425437edf0a1195fd9bfa8d3"
   end
 
   depends_on xcode: ["16.0", :build]
   depends_on arch: :arm64 # For Swift 6.0
   depends_on macos: :sequoia # Swift 6 actor isolation requires macOS 15 SDK
+
+  allow_network_access! :test
+
+  def fetch
+    cd "libs/lume" do
+      system "swift", "package", "resolve", "--disable-sandbox"
+    end
+  end
 
   def install
     cd "libs/lume" do
@@ -43,6 +55,8 @@ class Lume < Formula
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/lume --version")
+
     # `setup --unattended` loads presets from `lume_lume.bundle`.
     # It should fail because the VM doesn't exist, not crash on missing resources.
     output = shell_output("#{bin}/lume setup does-not-exist --unattended tahoe 2>&1", 1)
@@ -52,13 +66,10 @@ class Lume < Formula
 
     # Test management HTTP server
     port = free_port
-    pid = spawn bin/"lume", "serve", "--port", port.to_s
-    sleep 5
-    begin
+    with_test_process(bin/"lume", "serve", "--port", port.to_s) do
+      sleep 5
       # Serves 404 Not found if no machines created
       assert_match %r{^HTTP/\d(.\d)? (200|404)}, shell_output("curl -si localhost:#{port}/lume").lines.first
-    ensure
-      Process.kill "SIGTERM", pid
     end
   end
 end
