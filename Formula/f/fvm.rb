@@ -1,8 +1,8 @@
 class Fvm < Formula
   desc "Manage Flutter SDK versions per project"
   homepage "https://fvm.app"
-  url "https://github.com/leoafarias/fvm/archive/refs/tags/4.3.3.tar.gz"
-  sha256 "1329a9920ed1fefebf36d5a3ff4d1de2ebf26b7021c6dec2ba455a8f7c55a57d"
+  url "https://github.com/leoafarias/fvm/archive/refs/tags/4.4.0.tar.gz"
+  sha256 "979d9267fc83abe5417f96707af81c13193db44b4b84596d5ee347e846ebf421"
   license "MIT"
 
   bottle do
