@@ -201,6 +201,9 @@ class Glibc < Formula
     type :backport
   end
 
+  # Unittests like resolv/tst-resolv* fail without network access
+  allow_network_access! :build
+
   def install
     # Automatic bootstrapping is only supported for x86_64 and aarch64.
     if (Hardware::CPU.intel? || Hardware::CPU.arm?) && Hardware::CPU.is_64_bit?
@@ -293,8 +296,8 @@ class Glibc < Formula
                     "\\10x#{length_hex}"
         end
 
-        # Avoid Intel CI runner timeout on tst-malloc-too-large-malloc-hugetlb2
-        ENV["TIMEOUTFACTOR"] = "4" if Hardware::CPU.intel?
+        # Avoid CI runner timeout on tst-malloc-too-large-malloc-hugetlb2
+        ENV["TIMEOUTFACTOR"] = "4"
 
         # Workaround to skip test failures seen when running in sandbox
         xfail_tests = %w[
