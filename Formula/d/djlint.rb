@@ -9,12 +9,12 @@ class Djlint < Formula
   head "https://github.com/djlint/djLint.git", branch: "master"
 
   bottle do
-    manifest_sha256 "32bbc4b3ae910bbeddb6feab350840b645602e9eec246bea32a413fb432a2b64"
-    sha256 cellar: :any, arm64_golden_gate: "ba7f25ee201f1c0b54eaf5541ca9842141bbe81fc6a5d3fb765778158cd5c481"
-    sha256 cellar: :any, arm64_tahoe:       "2e84593c78aa604360f27223efc13cda5b1d2684f5c2469ba8364de81a268e3e"
-    sha256 cellar: :any, arm64_sequoia:     "25c424ac61e12dec0a588766636e27475ac58bdeceb3663d5fcaed4ac36fa593"
-    sha256 cellar: :any, arm64_linux:       "3bab453ad1c0ed8ee0fecd303fc34324dd126c9d1ab750703b245ab744fb7a50"
-    sha256 cellar: :any, x86_64_linux:      "b5d7be5717e99468ac41fe3bf820909d3267613ae9c6180ef15b32ea7979b597"
+    manifest_sha256 "e1094eb72d600e9e02d2371eff36fb9e1950b29c9a188e15030ea158cb6f5ce4"
+    sha256 cellar: :any, arm64_golden_gate: "499de4d3a65c1b35b0ccdde180ee47ef81051df75d10cfd9b9697482e7b65e5c"
+    sha256 cellar: :any, arm64_tahoe:       "1c49dc76e234804bd0571a04c61ab97838ca94907b5224c6d885bba2cfd64d0c"
+    sha256 cellar: :any, arm64_sequoia:     "4aa68ff4d842ccb043c463515754d3b3fe981c615c1359d884d5cc25ac7ef632"
+    sha256 cellar: :any, arm64_linux:       "6ca7b6996b012ff240c916e7d517c7dfbd43fc094877e7101452eb662b93fb67"
+    sha256 cellar: :any, x86_64_linux:      "898de82a20eb2f2acaded3e67727e0876b6022724482849d0581131511ebe296"
   end
 
   depends_on "libyaml"
