@@ -6,9 +6,13 @@ class GitNumber < Formula
   license "ISC"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "4443eda19c268102c9af64721ce3ad66103c1882c2047398dd956cbee41a42d5"
-    sha256 cellar: :any_skip_relocation, all: "f006192cf61d5d3c178201835e847dff5c2c351578d90f183f7ef7363d1a1255"
+    rebuild 2
+    manifest_sha256 "fe4dbe388156ec9f22652ba88ffccf74c17e07194e1cebb6ca37e704640c125c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aae30d5f0e1fcc0dd9609fed1aaf84111371ff6a49abd0a6caefcccbbf417c1d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aae30d5f0e1fcc0dd9609fed1aaf84111371ff6a49abd0a6caefcccbbf417c1d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aae30d5f0e1fcc0dd9609fed1aaf84111371ff6a49abd0a6caefcccbbf417c1d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "71733590e705465ee4fc37be798f35306d74baf6c4ca705d940085f5d74a3878"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "71733590e705465ee4fc37be798f35306d74baf6c4ca705d940085f5d74a3878"
   end
 
   # Fix for main branch name in tests
