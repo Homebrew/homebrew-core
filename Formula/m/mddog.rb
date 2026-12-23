@@ -1,8 +1,8 @@
 class Mddog < Formula
   desc "GitHub-style terminal Markdown viewer with big headings, diagrams, and math"
   homepage "https://github.com/qu8n/mddog"
-  url "https://github.com/qu8n/mddog/archive/refs/tags/v2.0.1.tar.gz"
-  sha256 "c37d30e76fa588823f4a1c6a4ae388e3c54b1b3b78b5aaffb3cfd177b29d2ac0"
+  url "https://github.com/qu8n/mddog/archive/refs/tags/v2.0.2.tar.gz"
+  sha256 "2766634c92125b4df38958cf1180370160e430d2b3fae779268860c80852c619"
   license "MIT"
   head "https://github.com/qu8n/mddog.git", branch: "main"
 
