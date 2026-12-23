@@ -1,15 +1,15 @@
 class Nerdctl < Formula
   desc "ContaiNERD CTL - Docker-compatible CLI for containerd"
   homepage "https://github.com/containerd/nerdctl"
-  url "https://github.com/containerd/nerdctl/archive/refs/tags/v2.4.4.tar.gz"
-  sha256 "f023b3ea04dabbfe6d865487729fde26c01d0d59a02d675275921412eadc3961"
+  url "https://github.com/containerd/nerdctl/archive/refs/tags/v2.4.5.tar.gz"
+  sha256 "1157930ec7738f56ad149a012a29b44dbd8a8fe6edd960e65f641a5d79966682"
   license "Apache-2.0"
   head "https://github.com/containerd/nerdctl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a84ddadc1f0a0139744291091a576a61247de63a4307c29a73e9ccbb3934c04d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "7b2dae9aa975d29acbbda6cb2904befcbe4d32662f03ff342e807cb9db4938ac"
-    sha256 cellar: :any,                 x86_64_linux: "40064d277518e9b90f47b40e8b17de70b97668a7a39c163d9675023e2d2baa9a"
+    manifest_sha256 "9413decbb825c427f184812e8a4ea4d4d446aa6c969cccba1f3b767bf59b5ce3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "07a5bcd9e8bf45f636c73d56cb592f238e109e9dc23b5d9b0063ff9e6e2cad33"
+    sha256 cellar: :any,                 x86_64_linux: "24b7e3125b1c726b267fb069634728b53afef906db237ca781b41ca2312efc45"
   end
 
   depends_on "go" => :build
