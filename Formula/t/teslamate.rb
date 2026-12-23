@@ -1,8 +1,8 @@
 class Teslamate < Formula
   desc "Self-hosted data logger for your Tesla"
   homepage "https://docs.teslamate.org"
-  url "https://github.com/teslamate-org/teslamate/archive/refs/tags/v4.5.0.tar.gz"
-  sha256 "1f928cfeb788f0451fca80fd53e7e57afce882e479392cec0dd034aa6f2ce610"
+  url "https://github.com/teslamate-org/teslamate/archive/refs/tags/v4.6.0.tar.gz"
+  sha256 "49094c34c9c583af844edff53fa20c62a6f12fcdba3dd34ad7357dd7f547da01"
   license "AGPL-3.0-or-later"
 
   bottle do
