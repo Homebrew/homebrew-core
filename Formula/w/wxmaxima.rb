@@ -1,8 +1,8 @@
 class Wxmaxima < Formula
   desc "Cross platform GUI for Maxima"
   homepage "https://wxmaxima-developers.github.io/wxmaxima/"
-  url "https://github.com/wxMaxima-developers/wxmaxima/archive/refs/tags/Version-26.12.1.tar.gz"
-  sha256 "eb3b4bd1e5c93c2b225b80bb8fde8acc1f8c41837d6c2d8c4ee20ffea93718a6"
+  url "https://github.com/wxMaxima-developers/wxmaxima/archive/refs/tags/Version-26.12.2.tar.gz"
+  sha256 "2d5d0b9b2dfe04c144a90cbd5cc873fdab3b6d69ae503e6152f83343111892f9"
   license "GPL-2.0-or-later"
   head "https://github.com/wxMaxima-developers/wxmaxima.git", branch: "main"
 
