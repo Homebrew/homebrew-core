@@ -1,19 +1,18 @@
 class Nfdump < Formula
   desc "Tools to collect and process netflow data on the command-line"
   homepage "https://github.com/phaag/nfdump"
-  url "https://github.com/phaag/nfdump/archive/refs/tags/v1.7.10.tar.gz"
-  sha256 "9a1bc84eb484c7383eea3b48ad2abe5b9ffe7e90aab3fda7055aa3f64be0cc29"
+  url "https://github.com/phaag/nfdump/archive/refs/tags/v1.7.11.tar.gz"
+  sha256 "38bb51aa94b5c92025746757d80613386f0143237230297e744f85db7b1adbdc"
   license "BSD-3-Clause"
   head "https://github.com/phaag/nfdump.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "094ae23ab703c2256ddbf1f530600a41b54d7213a4172a36d919679caffbdc89"
-    sha256 cellar: :any, arm64_golden_gate: "e503d3f84145d4f523be259654eb0aebc9259a36c9c7880d743dc2f987d2e38f"
-    sha256 cellar: :any, arm64_tahoe:       "8af6ec9421617e7dfb41fd2a8dcddc9221221896cd96b4bd09a2ba6e06efb2a4"
-    sha256 cellar: :any, arm64_sequoia:     "d929d7c54ab4f3f60b5959e3ffd9fb45675ede6741ec323f36126889d6ac8df5"
-    sha256 cellar: :any, arm64_linux:       "79b9079e2ee58183189bb647f56d5195e475b8123a631c72f84c1317b5470f32"
-    sha256 cellar: :any, x86_64_linux:      "76f14a3855d1205cc9be006866a7ed53d4dcb9b7313a9e3f724e83bee408ab14"
+    manifest_sha256 "fe40221209b9e0f4d1c73c141545208ab413075fdde36a8af01c1f5b05fbe17b"
+    sha256 cellar: :any, arm64_golden_gate: "adabc18bc19d207285a486474c7a909335e1c6afab65fa5c7adee26cc3c441c8"
+    sha256 cellar: :any, arm64_tahoe:       "b1744a35d8d69617fb3b0aa21df8c2e85a088d293b239a3ebac45a92f7085728"
+    sha256 cellar: :any, arm64_sequoia:     "f83a9e6bcadc5eb905d60bbc8eb2867832ab1ccb4c95aa4ba57049e719652820"
+    sha256 cellar: :any, arm64_linux:       "2bc81367a4db7f01ea8f601912f48bf33bea56478feda13aa438993c2278c44c"
+    sha256 cellar: :any, x86_64_linux:      "a620816243e003fa6c561efc5549d209cb6ffb30d014d0b289ef8708fbe312fe"
   end
 
   depends_on "autoconf" => :build
