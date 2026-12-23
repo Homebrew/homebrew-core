@@ -2,6 +2,7 @@ class Ruby < Formula
   desc "Powerful, clean, object-oriented scripting language"
   homepage "https://www.ruby-lang.org/"
   license "Ruby"
+  revision 1
   compatibility_version 1
 
   stable do
@@ -13,8 +14,8 @@ class Ruby < Formula
     # The exception is Rubygem security fixes, which mandate updating this
     # formula & the versioned equivalents and bumping the revisions.
     resource "rubygems" do
-      url "https://rubygems.org/rubygems/rubygems-4.1.0.tgz"
-      sha256 "d0483e63c81c1f9c9c236ed4ec1bb0efd196e9aae858cdf4d309a0da51a82a2b"
+      url "https://rubygems.org/rubygems/rubygems-4.1.4.tgz"
+      sha256 "0d022d772dc5c11ca702043ced60fe47261c0040fd0cbc7c01ce136bb1192246"
 
       livecheck do
         url "https://rubygems.org/pages/download"
@@ -29,12 +30,12 @@ class Ruby < Formula
   end
 
   bottle do
-    manifest_sha256 "67d9a88367ba5a4875d88e856c5c9fffa2fbeb53967e73ccf7e0d99796864e70"
-    sha256 arm64_golden_gate: "3fce03a6413b497c4c53bdd72138b83e5d142dbe32f4b59a10f5e1cdc739f5f3"
-    sha256 arm64_tahoe:       "e916067f925e9a3d4c84761f7adc51630d425b8679486923d59adcc5537b57b2"
-    sha256 arm64_sequoia:     "af69ccdbf9562f12659f8a950fb23ed643ccd3aadacafa92fee965ec0280f740"
-    sha256 arm64_linux:       "2d35222cc842e18006a3fd04a081b792e87d61f1bb16f06cb466e420e3480e85"
-    sha256 x86_64_linux:      "d679b71d100ca6ce8ee9cb37c34bc181e034a4ce6b1863d907e3727813244324"
+    manifest_sha256 "165fff8c86b380ac8a8416fff881e2544f9829999ccceb0de1eaff1faee4ac43"
+    sha256 arm64_golden_gate: "d3faceed902033ab658e1e46ac6e389b5ce0ee348a2f808d68aab0a729d9bfcb"
+    sha256 arm64_tahoe:       "5325a1d30e750f7a9433f8cf8438ca0f215559fa747f5627db04a28d54ac0d7f"
+    sha256 arm64_sequoia:     "23646ed1af7f82d7a7ef40a6fcc7985a818ae5e7162797f3ab98e5eb93984b5f"
+    sha256 arm64_linux:       "cfa86553fb0f91a1f39ef90cd39e23cf0c35e5385feb570f14cd9312f4f407ec"
+    sha256 x86_64_linux:      "306633a7695cfde6f056425d77e04aace4c8e687419e9f92a1838056da654d18"
   end
 
   head do
