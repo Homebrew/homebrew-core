@@ -37,11 +37,17 @@ class Periphery < Formula
     end
   end
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     libindexstore_dir = OS.mac? ? clt_lib_directory : "#{formula_opt_libexec("swift")}/lib"
     args = ["-Xlinker", "-rpath", "-Xlinker", libindexstore_dir]
 
-    system "swift", "build", "--product", "periphery", *args, *std_swift_args
+    system "swift", "build", "--build-system", "native", "--product", "periphery", *args, *std_swift_args
     bin.install ".build/release/periphery"
 
     generate_completions_from_executable(bin/"periphery", "--generate-completion-script")
