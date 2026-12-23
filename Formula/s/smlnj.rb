@@ -1,8 +1,8 @@
 class Smlnj < Formula
   desc "Compiler and programming system for Standard ML"
   homepage "https://www.smlnj.org/"
-  url "https://smlnj.org/dist/working/2026.3/smlnj-arm64-unix-2026.3.tgz"
-  sha256 "7d5826317a8be3a0b347cf4001d5354b9dfdc319f80c26e2c21f265de55154e1"
+  url "https://smlnj.org/dist/working/2026.4/smlnj-arm64-unix-2026.4.tgz"
+  sha256 "7acaf428958636c5f825cf77dde3bbc178fa32fde61c7f3e407ba5dbbaf9b8cd"
   license "BSD-3-Clause"
   head "https://github.com/smlnj/smlnj.git", branch: "main"
 
@@ -32,12 +32,12 @@ class Smlnj < Formula
 
   resource "bootarchive" do
     on_arm do
-      url "https://smlnj.org/dist/working/2026.3/boot.arm64-unix.tgz", using: :nounzip
-      sha256 "e782533a44720f7aa88f01f92f5871882fc40a6cd503d38702f6fa0016635bba"
+      url "https://smlnj.org/dist/working/2026.4/boot.arm64-unix.tgz", using: :nounzip
+      sha256 "c6de8a2f375fe28d177c191d8116096ee2586f204916b3f97e44265cac189656"
     end
     on_intel do
-      url "https://smlnj.org/dist/working/2026.3/boot.amd64-unix.tgz", using: :nounzip
-      sha256 "4da5be10150f649c797c8feb643fd10f6e756d2da659dfbeaf6e12c00011a294"
+      url "https://smlnj.org/dist/working/2026.4/boot.amd64-unix.tgz", using: :nounzip
+      sha256 "3b11da28b0afb27613fd114a37127857b8b56cbfba238fdeb54c448a7d1860c5"
     end
   end
 
