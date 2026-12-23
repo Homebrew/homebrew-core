@@ -1,8 +1,8 @@
 class Deepline < Formula
   desc "CLI for Deepline data enrichment and durable plays"
   homepage "https://code.deepline.com"
-  url "https://registry.npmjs.org/deepline/-/deepline-0.4.151.tgz"
-  sha256 "06c3d5d5cde4c133bc3775e59d579d689ee6a475cfcd7fc7590eed7a2de5ac3e"
+  url "https://registry.npmjs.org/deepline/-/deepline-0.4.167.tgz"
+  sha256 "9a08a99853f3df63de00d19a2a02f889b575895c1990b50699b4cb789ee2308a"
   license "MIT"
 
   livecheck do
