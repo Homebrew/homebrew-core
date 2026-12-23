@@ -13,12 +13,12 @@ class RubyAT34 < Formula
   end
 
   bottle do
-    manifest_sha256 "3ce4c1c578af224f0253f9eb585ee07f952c9142dfa2533decec9da8fbb02377"
-    sha256 arm64_golden_gate: "9dde7c232336b11b6958d10ed98e6488e969be718ce49135770fb3116166c9a7"
-    sha256 arm64_tahoe:       "f04341646b014b6ec65633b754eadd415a436c860ffe7fe69fac9723db03ec05"
-    sha256 arm64_sequoia:     "6147cec61a99720b93147f4b4efa522ee72ac59ad832271da50e4a92c0652dcb"
-    sha256 arm64_linux:       "a3d13bb863acc499663ecb14b1e039011f99b81202d8c3a16ac2089e553c4093"
-    sha256 x86_64_linux:      "4c65903c58b0d3a15d90440e93ad5542235cc586c29e81b26c5bd2651d15d71b"
+    manifest_sha256 "49faaffc4b91dd5c5bffb04d13ad65cafc11afcf5e4ca93bfb43971b830c26cc"
+    sha256 arm64_golden_gate: "417c1bdd1bcbacadec3183c2f76d93f08cd12c3565d230a399a61a519ff7c318"
+    sha256 arm64_tahoe:       "47cc6986e2975c0eb7a2deb8d46dc97d973069003afcd5717a79a1f71daafa28"
+    sha256 arm64_sequoia:     "7b996cca0347cc5cc84d5a82d954b287a8d56968f65dd2a100b1b4daf40d7b36"
+    sha256 arm64_linux:       "547a6cc81c84cdcf07d2cb453cf6ccfbf0884ecf71be4cf26c985c76ec1391c8"
+    sha256 x86_64_linux:      "72b5bd068f824ffe8c08e6d768e22d26de6bec31f6d275c0e33d2a5408a475fa"
   end
 
   keg_only :versioned_formula
