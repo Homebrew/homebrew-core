@@ -9,12 +9,12 @@ class CodecovCli < Formula
   head "https://github.com/codecov/codecov-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fd711351b2604e079df8b9a55327a552a51d98478166b146f082a02be14b2a64"
-    sha256 cellar: :any, arm64_golden_gate: "be39a692b3532dd6916f0fe7d7818eb96db4b894cee6215257d3de6911216bbb"
-    sha256 cellar: :any, arm64_tahoe:       "7275d21d76a057e7bbde21764739c56eefe0e37bb7b18b51600e65dde2ecee8d"
-    sha256 cellar: :any, arm64_sequoia:     "676f8c0815bf63119e0feb666c5131d66fcc2cba469127acb8cd72225a36a45e"
-    sha256 cellar: :any, arm64_linux:       "6609005450b7a72cd19669bffb4ee0393df578e6a4c1898a3ece4e591206aeb7"
-    sha256 cellar: :any, x86_64_linux:      "756d48462d90aa5abe13a6bd06db1a69b839b730237823fadde2ec3f19ab8aa6"
+    manifest_sha256 "3163b3791bcdffa6d3bec6ae3629593d6bb9cb8b2e0317344615b0ae5d750a13"
+    sha256 cellar: :any, arm64_golden_gate: "da6eb033d590797b0e2508771ddbcd2034f208747c33f37784d38b991fb7161d"
+    sha256 cellar: :any, arm64_tahoe:       "68f920bb9b75b8b6a42b5c67b39c5a74ca4a24438d8aa84f97629a5a5b537caf"
+    sha256 cellar: :any, arm64_sequoia:     "e188b53d7abbea7d63ed4797f61a5e486d5f48aa714a1be4504a896564026cb4"
+    sha256 cellar: :any, arm64_linux:       "4df982603b0f6d5ec73b300640d2557592226c60594ecb278cd5ad00ccbfb228"
+    sha256 cellar: :any, x86_64_linux:      "c54395a415689bfcbd4c332ab348ee0a6384953da975b4646aaa121ca67fed39"
   end
 
   depends_on "rust" => :build
