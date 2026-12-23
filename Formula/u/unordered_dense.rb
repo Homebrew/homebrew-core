@@ -11,8 +11,8 @@ class UnorderedDense < Formula
   end
 
   bottle do
-    manifest_sha256 "d14e0805bba245017857412e6b82a62b251ccff02ce72fd51e1cf1c33cc81099"
-    sha256 cellar: :any_skip_relocation, all: "a42c93b54b4a28af2b73435f360c7143728a966afd96195030ee2bba58eecee7"
+    manifest_sha256 "a9ba977fa68155f115f1929b37e794b771c82387ea9e74d3f216965745af2891"
+    sha256 cellar: :any_skip_relocation, all: "5a2575f2545f16cc61509006082aed884ad98cde7c771be96c124d12b8e9a03e"
   end
 
   depends_on "cmake" => :build
