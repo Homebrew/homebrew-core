@@ -25,19 +25,14 @@ class Crowdin < Formula
     depends_on "icu4c@79"
   end
 
-  deny_network_access! :test
+  deny_network_access!
+
+  def fetch
+    system "bun", "install", "--frozen-lockfile", "--ignore-scripts"
+  end
 
   def install
-    if OS.linux?
-      bun_icu = Formula["bun"].dep("icu4c").to_formula
-      icu = dep("icu4c").to_formula
-
-      odie "Update icu4c dependency!" if bun_icu.name != icu.name
-    end
-
-    system "bun", "install", "--frozen-lockfile", "--ignore-scripts"
     system "bun", "run", "build"
-
     bin.install "dist/crowdin"
   end
 
