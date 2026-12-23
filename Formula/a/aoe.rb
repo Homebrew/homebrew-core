@@ -1,8 +1,8 @@
 class Aoe < Formula
   desc "Terminal session manager for AI coding agents"
   homepage "https://github.com/agent-of-empires/agent-of-empires"
-  url "https://github.com/agent-of-empires/agent-of-empires/archive/refs/tags/v1.30.0.tar.gz"
-  sha256 "0b18b373ead07632d6b7dc54b7df91de6601857648513355cfb91c1c72d556aa"
+  url "https://github.com/agent-of-empires/agent-of-empires/archive/refs/tags/v1.31.0.tar.gz"
+  sha256 "8ab18693f004c6562d2bd80181169510cccd7b6e6a15bbfdd8cd7ccd49042791"
   license "MIT"
   head "https://github.com/agent-of-empires/agent-of-empires.git", branch: "main"
 
