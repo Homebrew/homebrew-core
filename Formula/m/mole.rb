@@ -1,8 +1,8 @@
 class Mole < Formula
   desc "Deep clean and optimize your Mac"
   homepage "https://mole.fit"
-  url "https://github.com/tw93/Mole/archive/refs/tags/V1.77.0.tar.gz"
-  sha256 "c930163dd266ba2f9d368ec287237d48eba7fb37b56102e72c2e7861bcdbcee5"
+  url "https://github.com/tw93/Mole/archive/refs/tags/V1.78.0.tar.gz"
+  sha256 "8dbf6321e74842f24182c0e9d161e84a2790640a0a7e27caa0860b30c9c50351"
   license "GPL-3.0-or-later"
   head "https://github.com/tw93/Mole.git", branch: "main"
 
