@@ -1,8 +1,8 @@
 class Blocky < Formula
   desc "Fast and lightweight DNS proxy as ad-blocker for local network"
   homepage "https://0xerr0r.github.io/blocky/"
-  url "https://github.com/0xerr0r/blocky/archive/refs/tags/v0.38.0.tar.gz"
-  sha256 "0cfe92a06572bdd8cdd0c13e513b026ea0ca697768b7ed2ba9b0628359813f14"
+  url "https://github.com/0xerr0r/blocky/archive/refs/tags/v0.39.0.tar.gz"
+  sha256 "84acd99bbc2badbdadf075974dda4d3f9ecd3cd1253cd93bd31a8e4d8b6ba36e"
   license "Apache-2.0"
   head "https://github.com/0xerr0r/blocky.git", branch: "main"
 
