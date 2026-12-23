@@ -1,8 +1,8 @@
 class OpenclHeaders < Formula
   desc "C language header files for the OpenCL API"
   homepage "https://www.khronos.org/registry/OpenCL/"
-  url "https://github.com/KhronosGroup/OpenCL-Headers/archive/refs/tags/v2026.05.29.tar.gz"
-  sha256 "d9e6c48357de5002da11ce45de600e0c3ffe6ab4f628a3b9fe2b38603161658a"
+  url "https://github.com/KhronosGroup/OpenCL-Headers/archive/refs/tags/v2026.12.21.tar.gz"
+  sha256 "b9772a73e67dec655af06ba7f19c6b34f6f6b67f379728b5a44cf07e39eb2184"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/OpenCL-Headers.git", branch: "main"
