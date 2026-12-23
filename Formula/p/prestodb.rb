@@ -34,6 +34,8 @@ class Prestodb < Formula
     end
   end
 
+  allow_network_access! :test
+
   def install
     java_version = "17"
     odie "presto-cli resource needs to be updated" if version != resource("presto-cli").version
