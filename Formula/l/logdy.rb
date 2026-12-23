@@ -1,8 +1,8 @@
 class Logdy < Formula
   desc "Web based real-time log viewer"
   homepage "https://logdy.dev"
-  url "https://github.com/logdyhq/logdy-core/archive/refs/tags/v0.20.2.tar.gz"
-  sha256 "62cf900f36a76c211cd7eef48aee9fe1a867208457dbafff62f5b3da0e16f477"
+  url "https://github.com/logdyhq/logdy-core/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "9e5c157bc4e2f50beed2af45ef5769ec5aba6478ca38ee20121597c2b5057dba"
   license "Apache-2.0"
   head "https://github.com/logdyhq/logdy-core.git", branch: "main"
 
