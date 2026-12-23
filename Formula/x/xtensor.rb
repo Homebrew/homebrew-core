@@ -1,8 +1,8 @@
 class Xtensor < Formula
   desc "Multi-dimensional arrays with broadcasting and lazy computing"
   homepage "https://xtensor.readthedocs.io/en/latest/"
-  url "https://github.com/xtensor-stack/xtensor/archive/refs/tags/0.27.2.tar.gz"
-  sha256 "4421d2f710c5817bc8864f952edb5ffdd8202c31681c4f26b49a0e4197ac6d70"
+  url "https://github.com/xtensor-stack/xtensor/archive/refs/tags/0.28.0.tar.gz"
+  sha256 "f8e47e376dc6d7ab7f8d4df93a326d887085668dc8a23adddfe6b3debf8498fb"
   license "BSD-3-Clause"
 
   bottle do
