@@ -1,18 +1,18 @@
 class GitPkgsBrief < Formula
   desc "Tool that detects and reports a project's toolchain, configuration, and more"
   homepage "https://github.com/git-pkgs/brief"
-  url "https://github.com/git-pkgs/brief/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "add24630e3259d00c69a0aadd5cd4f6d72496bcec161c5d4e64b738d4a6dd20c"
+  url "https://github.com/git-pkgs/brief/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "f9a0cc15ffbcca14bb4d0024ce478ef90560ce43dd41e69a38315ca79b50de12"
   license "MIT"
   head "https://github.com/git-pkgs/brief.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e447fbe9038b5bb2a298eca12ba468f4759833a1d4c04a5894d4ee03e1f62deb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "65870be58c23282f5c11b5a1cfd2e42d5f7433ff79110a1ac7405ae835891143"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "65870be58c23282f5c11b5a1cfd2e42d5f7433ff79110a1ac7405ae835891143"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "65870be58c23282f5c11b5a1cfd2e42d5f7433ff79110a1ac7405ae835891143"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b56f11b7fb65a2a4034e6bc8114823861081acf5ca1a11ae2849f25cd48965e"
-    sha256 cellar: :any,                 x86_64_linux:      "b397e6b604e076324ed95411107a3c2af74517b4852ac914fe2c02c6a5d3a4cc"
+    manifest_sha256 "9d7c05a779d4be01bceaa69d40d145a1d40c6fe3d8481094506f797bee9dbce6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6154023aafc9e0c2bb3411e2a986707a6dd415dbefddd1b5b5e9354baf1183f6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6154023aafc9e0c2bb3411e2a986707a6dd415dbefddd1b5b5e9354baf1183f6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6154023aafc9e0c2bb3411e2a986707a6dd415dbefddd1b5b5e9354baf1183f6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ce5396a65af94b7b87d2803f147d771fe2a8266d05793df3a028f83507cb57a3"
+    sha256 cellar: :any,                 x86_64_linux:      "ee3278e278eac405da35d9825e285e34512fbd06a467309708ce841d543ed42b"
   end
 
   depends_on "go" => :build
