@@ -8,6 +8,15 @@ class Hisat2 < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/DaehwanKimLab/hisat2.git", branch: "master"
 
+  bottle do
+    manifest_sha256 "498998c7337c0277be100a9e602e9340a768f71defb5f3f3e3004317852169ee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "614df058b1e66dd7596e44fe916569a1ed85ea8fa47f37dd38b72687410a1433"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f14e4b7a5d535c5f200fa8ba0a90a202fe914246c1b7b3e4492137908b46eecd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6b16690a0a82a37ff5404903e2599d579a45a724e1d9e7d17753c01e887d9b22"
+    sha256 cellar: :any,                 arm64_linux:       "2666909448a9ab600cbd84cf69af00e3e5fe77d5fbf8e351e98b48ab026350e7"
+    sha256 cellar: :any,                 x86_64_linux:      "5717939faafe63fbb13dca63ac95fa479074f4ed9410c548f09f595402bde771"
+  end
+
   depends_on "python@3.15"
 
   def install
