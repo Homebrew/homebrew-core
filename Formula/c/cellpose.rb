@@ -9,12 +9,12 @@ class Cellpose < Formula
   head "https://github.com/MouseLand/cellpose.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d60c93378224e96cfbf885dc1b5001d562ded7d78a1ac53526f658bdf98eed0c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2433696b247e1250707c1a33c53a4f8896bdf5a5a911baf74b7a3505062b401"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20bd8234e4d0d50e3cfde93f68efc194f681fcdf926e8ef1ecabbee083e2a7ba"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "adabc3ab263295b0b00e4fb2d83a89058473a1c17a939c33b8c3479f565ba6f3"
-    sha256                               arm64_linux:       "eba826abe031d8a449415afb908a1e899abfc8c6dcd6d2e32162cd9ed7f4defa"
-    sha256                               x86_64_linux:      "668f5c4a519c0d1dd186405ecd6811177f31167a23cb614406ebc5255f88483c"
+    manifest_sha256 "e2de80822ba990d91e4dd242c825e4d40546b22edf2ac738005623fc54b3eb05"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6058bf4039dc10ce1749220a5ce462b2279c252dc9a58b17f6b3adbb31ad9dba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d393214823a45ec95b18b53a450c6e0edfb304c1454106669dc969d58bb9ada"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c1d4c0359b9447a398e02d9888929d6db5c3c67077ba78a98c101703ec71b8fe"
+    sha256 cellar: :any,                 arm64_linux:       "7125a78f08a587a24d0af56c6502d8cb37c7c60561b5714e3d9aaa1cd16d20c4"
+    sha256 cellar: :any,                 x86_64_linux:      "665a951adf55ad88a791cc6f4b4bb2f21ea031970298587788b7f57acd6d255e"
   end
 
   depends_on "meson" => :build
