@@ -1,8 +1,8 @@
 class FastFloat < Formula
   desc "Fast and exact implementation of the C++ from_chars functions for number types"
   homepage "https://fastfloat.github.io/fast_float/"
-  url "https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.1.tar.gz"
-  sha256 "d17f29096a4a05562eff5f9480deac1173ba860c39c44e46e974de7536a5ae8c"
+  url "https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.2.tar.gz"
+  sha256 "9626c2e310e0ae2f96efb971ccfa612c92fe9a3a4b13620098bf95feaf9b25a6"
   license "Apache-2.0"
   compatibility_version 2
   head "https://github.com/fastfloat/fast_float.git", branch: "main"
