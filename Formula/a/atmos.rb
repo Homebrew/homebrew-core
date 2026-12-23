@@ -1,8 +1,8 @@
 class Atmos < Formula
   desc "Universal Tool for DevOps and Cloud Automation"
   homepage "https://atmos.tools"
-  url "https://github.com/cloudposse/atmos/archive/refs/tags/v1.235.1.tar.gz"
-  sha256 "87754eaa32d7de8e1b9e3ef60d902a01960b82aa1ff68aa0f390c4713bb4f09d"
+  url "https://github.com/cloudposse/atmos/archive/refs/tags/v1.236.0.tar.gz"
+  sha256 "03ae6a3c56b0c7c4d2371f8d5ad7c4a068d6b456363e8c575a59a523ca28b19b"
   license "Apache-2.0"
   head "https://github.com/cloudposse/atmos.git", branch: "main"
 
@@ -14,12 +14,12 @@ class Atmos < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "18631a5430682bb6ab48805f962d7c234b24720770199457526354aa7e497f75"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd51147e41c1369af68f1939500e6acac6cf91b6c0c2f8d6a9562e9920d99f22"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bd3b80d712a6772ac1cfbc9b3936301d2b1ffaa6716737d4b605c596b7e9dfd1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a53cfff10fc2270435a3e72cdf3b10269712e21f5ace20400094d5bd16e305fa"
-    sha256 cellar: :any,                 arm64_linux:       "d4f8df460498daef46a37cc8a72cd006e712dff2230ace470492d77236af054f"
-    sha256 cellar: :any,                 x86_64_linux:      "2498acd5d824dcaf30c2ea6512af31be3569c55496356f0362f5829b09e9ce0a"
+    manifest_sha256 "6c3a63e70cc961443c78c70f8d520e6f9ef7d05620a0eb1f235ab545c5ac1b11"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bd19b122e4395a35ffdb24721ea4b0056e5ab632e3a7f73e38acd993f227a92"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "287eb71d9f36207611dfbdf0750eb1508e8c5a65f45324e69fc98dfd8188cb43"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e61643cf9130a4fff1c9d04eb66cc7dac2ad32ae2f72b04c8d3ae1a5ffe3d190"
+    sha256 cellar: :any,                 arm64_linux:       "6c153c9a5877906384e541d86c1d5d2e57407c3b02691ee1f873debff5ecba9c"
+    sha256 cellar: :any,                 x86_64_linux:      "a1e7805f38a73bef8a254eaa565bc55e29a6f5bfc11695cc4f1511822743f56d"
   end
 
   depends_on "go" => :build
