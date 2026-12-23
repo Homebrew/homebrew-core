@@ -35,8 +35,52 @@ class Luacheck < Formula
 
   uses_from_macos "unzip" => :build
 
+  resource "argparse" do
+    url "https://luarocks.org/manifests/argparse/argparse-0.7.2-1.src.rock"
+    sha256 "c122a25224876e93bd380ceb51af28cd8a72296e098b2eed4f06d85f54f1a0b4"
+
+    livecheck do
+      url "https://luarocks.org/manifests/argparse/manifest.json"
+      regex(/^v?(\d+(?:\.\d+)+(?:-\d+)?)$/i)
+      strategy :json do |json, regex|
+        json.dig("repository", "argparse")&.keys&.filter_map do |key|
+          key[regex, 1]
+        end
+      end
+    end
+  end
+
+  resource "luafilesystem" do
+    url "https://luarocks.org/manifests/hisham/luafilesystem-1.9.0-1.src.rock"
+    sha256 "3de68d619f6ad95a27f4728814375447d921305194b7050dee6199057c31282f"
+
+    livecheck do
+      url "https://luarocks.org/manifests/hisham/manifest.json"
+      regex(/^v?(\d+(?:\.\d+)+(?:-\d+)?)$/i)
+      strategy :json do |json, regex|
+        json.dig("repository", "luafilesystem")&.keys&.filter_map do |key|
+          key[regex, 1]
+        end
+      end
+    end
+  end
+
+  deny_network_access!
+
   def install
-    system "luarocks", "make", "--tree=#{libexec}", "--local", "--lua-dir=#{formula_opt_prefix("lua")}"
+    args = %W[
+      --tree=#{libexec}
+      --lua-dir=#{formula_opt_prefix("lua")}
+    ]
+
+    resources.each do |r|
+      r.stage do
+        system "luarocks", "build", *args, Dir["*.rock"].first
+      end
+    end
+
+    args << "rockspecs/luacheck-#{version}-1.rockspec" if build.stable?
+    system "luarocks", "make", *args
     bin.install_symlink libexec.glob("bin/*")
   end
 
