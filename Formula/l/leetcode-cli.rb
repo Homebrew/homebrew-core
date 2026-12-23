@@ -1,8 +1,8 @@
 class LeetcodeCli < Formula
   desc "May the code be with you"
   homepage "https://github.com/clearloop/leetcode-cli"
-  url "https://github.com/clearloop/leetcode-cli/archive/refs/tags/v0.5.5.tar.gz"
-  sha256 "52bc5bac21dc52a0d498c8b817f9e04c7267ba9febb08d4ed0a158e91893d6cf"
+  url "https://github.com/clearloop/leetcode-cli/archive/refs/tags/v0.5.7.tar.gz"
+  sha256 "2e59d1579d5ed7305569b67d3716bfc34400d3dbbcabe789fe8db6f649bfde38"
   license "MIT"
   head "https://github.com/clearloop/leetcode-cli.git", branch: "main"
 
@@ -24,8 +24,7 @@ class LeetcodeCli < Formula
 
   uses_from_macos "sqlite"
 
-  # The test downloads the problem list from LeetCode.
-  allow_network_access! :test
+  deny_network_access!
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
@@ -42,6 +41,6 @@ class LeetcodeCli < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/leetcode --version")
-    assert_match "[INFO  leetcode_cli::config] Generate root dir", shell_output("#{bin}/leetcode list 2>&1")
+    assert_match "[INFO  leetcode_cli::config] Generate root dir", shell_output("#{bin}/leetcode list 2>&1", 1)
   end
 end
