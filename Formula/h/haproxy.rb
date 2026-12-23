@@ -1,8 +1,8 @@
 class Haproxy < Formula
   desc "Reliable, high performance TCP/HTTP load balancer"
   homepage "https://www.haproxy.org/"
-  url "https://www.haproxy.org/download/3.5/src/haproxy-3.5.1.tar.gz"
-  sha256 "a3913d802e364dfe6be7d4ccea4b52960167b5a7060933a262b904b39242ec9f"
+  url "https://www.haproxy.org/download/3.5/src/haproxy-3.5.2.tar.gz"
+  sha256 "c20a9f99784f39ca0f198df0220db84ce6be2c80bed7d4cd17c5401c8992b9ea"
   license "GPL-2.0-or-later" => { with: "openvpn-openssl-exception" }
 
   livecheck do
