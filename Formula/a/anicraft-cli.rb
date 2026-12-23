@@ -11,6 +11,15 @@ class AnicraftCli < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    manifest_sha256 "0ca0efd4a7f8c7fb4b4424a2de72d76e1448a1df544a7e74345a6719092b76b2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b511dfa84ed64ba18889e9a16be523fdd16b8bb5556afc642dcb6b9e904290a1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "15616ffa76c6eb52eddec4d72f6a951981173b096f41ee173ff3d2943c6a8a39"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d9cd46b8974e7699f515ccfe726c3406a2f92a3afd65c27a3a6b8545b1a5e509"
+    sha256 cellar: :any,                 arm64_linux:       "4d4a2231c9f0b15137f881f42f204809cac6885b052082ef1344d59a5fbf2520"
+    sha256 cellar: :any,                 x86_64_linux:      "7d6c72f523fb254b4bc89a9c4edfd2e16cf4c644921aec7b596289fcd3c57912"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
