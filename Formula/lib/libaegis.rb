@@ -1,17 +1,17 @@
 class Libaegis < Formula
   desc "Portable C implementations of the AEGIS family of encryption algorithms"
   homepage "https://github.com/aegis-aead/libaegis"
-  url "https://github.com/aegis-aead/libaegis/archive/refs/tags/0.10.7.tar.gz"
-  sha256 "0c64e1addcfb6297d2dcfaba083c76cd041ff9bf63306498ab2a57b6011e8cb9"
+  url "https://github.com/aegis-aead/libaegis/archive/refs/tags/0.10.8.tar.gz"
+  sha256 "e56d26abf40f37ea09a4735cac5b48ec17bdcc4d3e78c06adbe903155e5daf70"
   license "MIT"
 
   bottle do
-    manifest_sha256 "adaa13d79517e5eec82a664c1db65fffd0725f3be10872688bf849142b6bb5ba"
-    sha256 cellar: :any, arm64_golden_gate: "dc4fe27e728f04ca93a5a781e846f73ed8b7572b4e8fcb4273455c34c7f6826a"
-    sha256 cellar: :any, arm64_tahoe:       "c59c43ad6fd7d1aac73412d9cf382916a3904b26d48903b2456e51cc19296de0"
-    sha256 cellar: :any, arm64_sequoia:     "681b3b703a09efee168e1a541f1c1191ebd9d4767c2720b6e00e564012b7d960"
-    sha256 cellar: :any, arm64_linux:       "9352bdb9cee0fa158745cd36b455f392d06a560ea5fae821dee0eb3fb8187714"
-    sha256 cellar: :any, x86_64_linux:      "e42af2a777c22f9815288dfe45dd58bda4e47a4f54d63fb07a7ba62d45bf5ba2"
+    manifest_sha256 "61261900ee6d99b5dbe75833a8e054f4112355c85e8a8fc142a0fe6b6cd6680f"
+    sha256 cellar: :any, arm64_golden_gate: "29a0e1ca8f5b175237294b09464c56b71b59212f643df80b46edfd418c076a66"
+    sha256 cellar: :any, arm64_tahoe:       "11275d31a64dae2d5c6238d614f94286f90d8090effb2e07ca0b872dde69f973"
+    sha256 cellar: :any, arm64_sequoia:     "3f5499fb1247233deabbf7168c43bcbd815f4b190421833f5758c9d43b85fc38"
+    sha256 cellar: :any, arm64_linux:       "6749237e4713aaa821d47bce6d493422bc877d4c89d4f073cb31ad7f2f8abe0e"
+    sha256 cellar: :any, x86_64_linux:      "039002f9d7b578479a8a355a02403942604924bc6a25750e4d50249ebaea7184"
   end
 
   depends_on "cmake" => :build
