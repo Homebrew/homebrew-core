@@ -1,8 +1,8 @@
 class FoxgloveCli < Formula
   desc "Foxglove command-line tool"
   homepage "https://github.com/foxglove/foxglove-cli"
-  url "https://github.com/foxglove/foxglove-cli/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "2c6295a593ba1714e9e75ba3c48820fb526e951ce63d64ec4d0de0ce6f45122f"
+  url "https://github.com/foxglove/foxglove-cli/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "e2f732f5620886fed9fc829cdac8f5b62dfe7a17fd8ac23e00e6025c81c3980f"
   license "MIT"
   head "https://github.com/foxglove/foxglove-cli.git", branch: "main"
 
