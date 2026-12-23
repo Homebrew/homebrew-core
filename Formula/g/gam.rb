@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.57.02.tar.gz"
-  sha256 "13b04bff87b291f1f723dd5a76cd2f13b8515b75fc06634ce07dfe516ff5efc5"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.57.03.tar.gz"
+  sha256 "1efcb63460c997213777fb75f85aa06c9ed8afe7993da385e8fe6e0e9f0c309b"
   license "Apache-2.0"
 
   livecheck do
@@ -126,8 +126,8 @@ class Gam < Formula
   end
 
   resource "hyperframe" do
-    url "https://files.pythonhosted.org/packages/90/be/9d9fb776e6789acec43efbc0b22b311fc5390397712d1c55ed4036dbd4b2/hyperframe-6.2.0.tar.gz"
-    sha256 "80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f"
+    url "https://files.pythonhosted.org/packages/e1/6c/ff793f5b8bc5e8548f83a26ef776df7490610cd7a6d0678319b3d6aa4e7b/hyperframe-6.2.1.tar.gz"
+    sha256 "658cb6ca4f0e58c48650f696e47f77cb4245c717f0ecb26b07eb6adabdc6f12f"
   end
 
   resource "idna" do
