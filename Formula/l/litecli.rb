@@ -9,13 +9,12 @@ class Litecli < Formula
   revision 5
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ae7c52ab26c91bfb0b922af157b5f3bf000567d70b8f390dae2d0e628d40adb5"
-    sha256 cellar: :any, arm64_golden_gate: "4dacff3b229de9b5d8406699488acd1b9a6a162f0e0ebe89235d6ba5448653ae"
-    sha256 cellar: :any, arm64_tahoe:       "9138a0f607efe957d171b7df883ff49e3ae8e9dd80332c2993a03b43c7140beb"
-    sha256 cellar: :any, arm64_sequoia:     "8b0e2e860c1d570571b6a82b22b34eea3a63330ecb179bf6cb90b8f6e135f226"
-    sha256 cellar: :any, arm64_linux:       "120ca128fd514c9249e6d2b4b2cc494fd1a13cf0697f48a1f10f286e4a98059c"
-    sha256 cellar: :any, x86_64_linux:      "395c316139d47b84af053a4d312ae64ddb0fab9bc54db2d2586a0aa91e0c51ba"
+    manifest_sha256 "d267f16aa271401905f7ff583646eb7441ccb195aac46232957e2f8a25b8102f"
+    sha256 cellar: :any, arm64_golden_gate: "6192268813754b0888cf75b982f414e70606d9c5f27257fe8c940b5e28201015"
+    sha256 cellar: :any, arm64_tahoe:       "8e727757496344c74bb51251002cb7edab7f07bf4884d4f00fbcac35487a7212"
+    sha256 cellar: :any, arm64_sequoia:     "49af5f477c7ef10c311a59b8f0169f319849b617dadc3dfb48effe6d137b9f40"
+    sha256 cellar: :any, arm64_linux:       "460e6263524644dd67bd0ac47510201843968b068f8fe3aef232b5847a204b60"
+    sha256 cellar: :any, x86_64_linux:      "1c4127a3c6bae4f97d0c6b19b85d7638aa1fc8abd7c7332d8c24ed722bf4ed19"
   end
 
   depends_on "rust" => :build # for jiter
