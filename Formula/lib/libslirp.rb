@@ -1,8 +1,8 @@
 class Libslirp < Formula
   desc "General purpose TCP-IP emulator"
   homepage "https://gitlab.freedesktop.org/slirp/libslirp"
-  url "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.8/libslirp-v4.9.8.tar.gz"
-  sha256 "8e6419aba575d9b35a188ae3c1f2c4ba5140469100823561122bd890e5b94bae"
+  url "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.9/libslirp-v4.9.9.tar.gz"
+  sha256 "687025a9920bbb2ac22359b7fba0a29f445d2707d40e3177b1c4609f5cadf2e3"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Libslirp < Formula
   end
 
   bottle do
-    manifest_sha256 "b88dac555f6c145499141c808de193d097534db441c9f5a2e15753025d7fb93e"
-    sha256 cellar: :any, arm64_golden_gate: "bb0662251728f4cac29972e3b945fb5b4fa3e7107a4de9d6e4b0e532e69da041"
-    sha256 cellar: :any, arm64_tahoe:       "9e791fd4060dc2788a3da7f205d2b79fb10f9c5fa42b828345e77226e2d638e8"
-    sha256 cellar: :any, arm64_sequoia:     "a0ff32fc144e61121d82b7851596ee72fd2aac2582a750b838013333bafc0f9e"
-    sha256 cellar: :any, arm64_linux:       "78dd5b6101bc34b7d2d78c306f9facce0f4a3b1df42ca520e97d40581b228680"
-    sha256 cellar: :any, x86_64_linux:      "061126ece5347abd4d2d383ba5f3c25ac20c5a89b5d668ab7992c3e94e33b4a7"
+    manifest_sha256 "3a31f875e30b06ae0de7a778cd0fef8d49bb332464f26678e06257f8910bef26"
+    sha256 cellar: :any, arm64_golden_gate: "ed45f0c181e22a88b5563fe10a84eca6fb90fa72f54c2057d32bb51dbb2132a0"
+    sha256 cellar: :any, arm64_tahoe:       "513fd80a895a1a0e4198db1cb174bc3e93f76338a01a98302eb06fc3d0663d8d"
+    sha256 cellar: :any, arm64_sequoia:     "3d43e8dcfde37a344d59125d92ef9edb5e9cdd922691753ff5f3d7d3702af07a"
+    sha256 cellar: :any, arm64_linux:       "0ee41d622c6221816f11a36a467f702088cf76fcd211b0d253e99e4e25474efe"
+    sha256 cellar: :any, x86_64_linux:      "0dc3b979de1e45f44e11d53fea6e4185d049fb91826a7d5f87cb4a2c2e526d7a"
   end
 
   depends_on "meson" => :build
