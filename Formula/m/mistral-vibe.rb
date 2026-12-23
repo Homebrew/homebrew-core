@@ -3,8 +3,8 @@ class MistralVibe < Formula
 
   desc "Minimal CLI coding agent"
   homepage "https://github.com/mistralai/mistral-vibe"
-  url "https://files.pythonhosted.org/packages/16/64/02673555b1266ff002a360685b929d696edf5abba776e20ef0027bb37f93/mistral_vibe-3.2.7.tar.gz"
-  sha256 "fb3cc1da79a6ca8ae2f099e131db9fda016b8c2586356ddec5148f382b8ac96b"
+  url "https://files.pythonhosted.org/packages/6c/85/f10596c2454d26fda214c06a6daec6651da3fc7e873b13a20a14c0f1ae93/mistral_vibe-3.2.8.tar.gz"
+  sha256 "d27e6c7e27e4853429acaa3d4d6f933d4eb965414e82ca1b15b44540c7d59ab7"
   license "Apache-2.0"
   head "https://github.com/mistralai/mistral-vibe.git", branch: "main"
 
@@ -238,8 +238,8 @@ class MistralVibe < Formula
   end
 
   resource "mistralai-vibe-harness" do
-    url "https://files.pythonhosted.org/packages/dc/26/aec2d47fc7003926c383f8e80b325ec3dca434c3ab428c7eeab0130140e0/mistralai_vibe_harness-0.1.49.tar.gz"
-    sha256 "2b210e8e9d2239d48d10d6896d71822ed64eeb7419ef79141c5059344a08924d"
+    url "https://files.pythonhosted.org/packages/b9/d3/d0f7801396f4d80d6dd9e5b2e44c952e3ac8f35019188414ba1723cc6fc9/mistralai_vibe_harness-0.1.53.tar.gz"
+    sha256 "50fc18af97924df8e37f22695167c569b5b5c38d254f6e5d9166a0f53fddcdad"
   end
 
   resource "more-itertools" do
