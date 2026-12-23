@@ -7,8 +7,8 @@ class Vnu < Formula
   version_scheme 1
 
   bottle do
-    manifest_sha256 "e5693e4aa724c655c8382749c58b7cdb468cf947348d1ecdba6b728338def653"
-    sha256 cellar: :any_skip_relocation, all: "4a5393f5e218f438160ffa4c9ba66ffbd40797faff46a0e2f1632a25f53a29ff"
+    manifest_sha256 "0df58ffe27814df16f437819166996b42f80e15db1e18b484972c957781848db"
+    sha256 cellar: :any_skip_relocation, all: "cf5f851c60e37f4bb8562ff566904ca1194a882c3d1c452cced7a062ea412d29"
   end
 
   depends_on "openjdk"
