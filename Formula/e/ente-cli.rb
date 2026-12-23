@@ -1,8 +1,8 @@
 class EnteCli < Formula
   desc "Utility for exporting data from Ente and decrypt the export from Ente Auth"
   homepage "https://ente.com/help/cli/"
-  url "https://github.com/ente/ente/archive/refs/tags/ente-cli-v0.4.9.tar.gz"
-  sha256 "1df18f126dffe133044830a4f3549e0b7ba822f5a3b573b258c08a1355427abe"
+  url "https://github.com/ente/ente/archive/refs/tags/ente-cli-v0.4.10.tar.gz"
+  sha256 "7be01e713a2f7fae4359653f4803ca0af13616c5940aac5b84001cfcb63aab7e"
   license "AGPL-3.0-only"
   head "https://github.com/ente/ente.git", branch: "main"
 
