@@ -1,8 +1,8 @@
 class GitPkgsBrief < Formula
   desc "Tool that detects and reports a project's toolchain, configuration, and more"
   homepage "https://github.com/git-pkgs/brief"
-  url "https://github.com/git-pkgs/brief/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "add24630e3259d00c69a0aadd5cd4f6d72496bcec161c5d4e64b738d4a6dd20c"
+  url "https://github.com/git-pkgs/brief/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "f9a0cc15ffbcca14bb4d0024ce478ef90560ce43dd41e69a38315ca79b50de12"
   license "MIT"
   head "https://github.com/git-pkgs/brief.git", branch: "main"
 
