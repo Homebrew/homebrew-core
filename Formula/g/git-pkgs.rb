@@ -7,12 +7,12 @@ class GitPkgs < Formula
   head "https://github.com/git-pkgs/git-pkgs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9db59022d5dd126087f11df1743a86b3d8ef0faf1cb87c3cedaf452f4ae5ae0d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c8a3d0c480cc8553f9516f55994db008876b602bff4494c1d61a8eb41fbe7752"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8a3d0c480cc8553f9516f55994db008876b602bff4494c1d61a8eb41fbe7752"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c8a3d0c480cc8553f9516f55994db008876b602bff4494c1d61a8eb41fbe7752"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "449f8868d964f527769ebc218fe4f91dc763e2a498f0c1e13554bfb75c1129b0"
-    sha256 cellar: :any,                 x86_64_linux:      "28cd7bbbe25f295cdc3f2855133b79580b780f39a6e25af67b7e5bd0ce1934c5"
+    manifest_sha256 "ae5a6a8d70aafb40d1b15159a98fcd24d99998e05dd9c094b0a083722b4cbeef"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e3aaed52269be1b08ed276475a83718f12c9df8b798d82864c0623e3b1fc3199"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3aaed52269be1b08ed276475a83718f12c9df8b798d82864c0623e3b1fc3199"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3aaed52269be1b08ed276475a83718f12c9df8b798d82864c0623e3b1fc3199"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dad1bc1725a5a6ecade884506b3c2d690876143f9d36114672cb47ed2270fcee"
+    sha256 cellar: :any,                 x86_64_linux:      "0ab00f6b1567e8485b5b825c38b8fb7513f78cf9593b9f71e9900ea92d122d19"
   end
 
   depends_on "go" => :build
