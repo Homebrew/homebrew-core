@@ -1,13 +1,13 @@
 class Bashunit < Formula
   desc "Simple testing library for bash scripts"
   homepage "https://bashunit.typeddevs.com"
-  url "https://github.com/TypedDevs/bashunit/releases/download/0.53.0/bashunit"
-  sha256 "21661108a5d7a396c16ffb74af14c43affcc18d7f68cd0fb3d8768559cc2d690"
+  url "https://github.com/TypedDevs/bashunit/releases/download/0.54.0/bashunit"
+  sha256 "54e0eb27f45a8d5feb694f3479dc67a227a7432d8bf1dba92c3abbfb14e9756f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "e0afef508e23ee5125c836e0d097418e8f29d9a3e31e7a148a54969046082547"
-    sha256 cellar: :any_skip_relocation, all: "a148cf32b76ca43de82060970edc752ca54491157c51425f630fc2dc08ba3298"
+    manifest_sha256 "b7e02f5638dee20db5383a5c9de22a15b17a091ed53aaaa2e0e406d359b5398d"
+    sha256 cellar: :any_skip_relocation, all: "e42177411586dc6e14df4d66d82c75ac772d0e3e2ef06a809444882abe01213a"
   end
 
   deny_network_access!
