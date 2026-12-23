@@ -58,7 +58,7 @@ class SbomTools < Formula
     JSON
 
     output = shell_output("#{bin}/sbom-tools diff old.cdx.json new.cdx.json --fail-on-vuln --output=json", 2)
-    expected_component_diff = { "added" => 1, "removed" => 0, "modified" => 1 }
+    expected_component_diff = { "added" => 1, "removed" => 0, "modified" => 1, "renamed" => 0 }
     assert_equal expected_component_diff, JSON.parse(output)["summary"]["components"]
     assert_equal 1, JSON.parse(output)["summary"]["vulnerabilities"]["introduced"]
 
