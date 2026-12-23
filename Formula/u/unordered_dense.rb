@@ -1,8 +1,8 @@
 class UnorderedDense < Formula
   desc "Hashmap and hashset based on robin-hood backward shift deletion"
   homepage "https://github.com/martinus/unordered_dense"
-  url "https://github.com/martinus/unordered_dense/archive/refs/tags/v5.4.0.tar.gz"
-  sha256 "76748ef4b3386fa6df5afc3433984bcc37582de7bced8ffbf5f6de04252efb98"
+  url "https://github.com/martinus/unordered_dense/archive/refs/tags/v5.5.0.tar.gz"
+  sha256 "12ce4229a1efd4cac2c542ad85c3d67b611bfdbdee7a66be289ca688d94d734f"
   license "MIT"
 
   livecheck do
@@ -11,8 +11,8 @@ class UnorderedDense < Formula
   end
 
   bottle do
-    manifest_sha256 "d14e0805bba245017857412e6b82a62b251ccff02ce72fd51e1cf1c33cc81099"
-    sha256 cellar: :any_skip_relocation, all: "a42c93b54b4a28af2b73435f360c7143728a966afd96195030ee2bba58eecee7"
+    manifest_sha256 "a9ba977fa68155f115f1929b37e794b771c82387ea9e74d3f216965745af2891"
+    sha256 cellar: :any_skip_relocation, all: "5a2575f2545f16cc61509006082aed884ad98cde7c771be96c124d12b8e9a03e"
   end
 
   depends_on "cmake" => :build
