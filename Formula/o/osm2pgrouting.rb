@@ -1,10 +1,9 @@
 class Osm2pgrouting < Formula
   desc "Import OSM data into pgRouting database"
   homepage "https://pgrouting.org/docs/tools/osm2pgrouting.html"
-  url "https://github.com/pgRouting/osm2pgrouting/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "3d3042aa0dd30930d27801c9833ebfbe16eba0ab0e5d6277636ce17b157f2a0f"
+  url "https://github.com/pgRouting/osm2pgrouting/archive/refs/tags/v3.0.1.tar.gz"
+  sha256 "cb65b8f917efb91033e9121414d962527ec5cb2eafc2a6d18a9aee221f7362f6"
   license "GPL-2.0-or-later"
-  revision 3
   head "https://github.com/pgRouting/osm2pgrouting.git", branch: "develop"
 
   bottle do
@@ -26,14 +25,6 @@ class Osm2pgrouting < Formula
   depends_on "postgis"
 
   uses_from_macos "expat", since: :sequoia
-
-  # Support newer libpqxx
-  patch do
-    url "https://github.com/pgRouting/osm2pgrouting/commit/7622f12b7e6d9e290315609503d090534c2c7df8.patch?full_index=1"
-    sha256 "1ce55a33162d7784443d3fb14f8f2238a8080c1dd5af25a6af7d75a2a4770708"
-    type :unofficial
-    resolves "https://github.com/pgRouting/osm2pgrouting/pull/328"
-  end
 
   deny_network_access!
 
