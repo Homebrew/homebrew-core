@@ -1,8 +1,8 @@
 class WordcraftCli < Formula
   desc "Headless WordCraft CLI and MCP server to convert, inspect and script documents"
   homepage "https://getartcraft.com/apps/wordcraft"
-  url "https://github.com/storytold/wordcraft/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "6d7a035b9cee94366cb95ff28b22de73c1cd53304bbfa6a3d65da93f8d378ec8"
+  url "https://github.com/storytold/wordcraft/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "6563f30aaec6217a75fa24cd7bfc0acd34342e018314669985aa91a6d03b8d98"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/wordcraft.git", branch: "main"
 
