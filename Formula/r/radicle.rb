@@ -1,8 +1,8 @@
 class Radicle < Formula
   desc "Sovereign code forge built on Git"
   homepage "https://radicle.xyz"
-  url "https://files.radicle.xyz/releases/latest/heartwood-1.10.3.tar.gz"
-  sha256 "011bd76d05328438f6c53a06f8952f1ef03fb4dc9ad47adb00190361cd1fd364"
+  url "https://files.radicle.xyz/releases/latest/heartwood-1.11.0.tar.gz"
+  sha256 "0691f4b0f2596e6ad4e821096d32bbabaf2b0a9ab462527a57f0f73de0b6fa3d"
   license all_of: ["MIT", "Apache-2.0"]
 
   livecheck do
@@ -24,6 +24,7 @@ class Radicle < Formula
 
   depends_on "asciidoctor" => :build
   depends_on "rust" => :build
+  depends_on "git" # Needs at least git 2.47.0
 
   on_linux do
     depends_on "openssh"
