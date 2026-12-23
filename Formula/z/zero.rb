@@ -1,18 +1,18 @@
 class Zero < Formula
   desc "Terminal coding agent you own"
   homepage "https://zero.twigpine.com/"
-  url "https://github.com/Twigpine/zero/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "0a4627c78c2f11b626dfb205bd7977b9a00fa04f07d8df670ebe9d6c0f8bb3d8"
+  url "https://github.com/Twigpine/zero/archive/refs/tags/v0.15.1.tar.gz"
+  sha256 "b5d373c11a7f6a122b8a975218e8b28bf81a11e8d273be6897b749bbd6f0f0c0"
   license "MIT"
   head "https://github.com/Twigpine/zero.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0aec451aa502a694892269088882bdedc9829382b1b57507050f7991ae1760de"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cea39ab4da2815a45e72890c4bfb6e8ddb2d08dc99a05a36d953882aef29686c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cea39ab4da2815a45e72890c4bfb6e8ddb2d08dc99a05a36d953882aef29686c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cea39ab4da2815a45e72890c4bfb6e8ddb2d08dc99a05a36d953882aef29686c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2d72e77a048654193442303255e71bc32d9855366b441eeaf4868d384a04c4f4"
-    sha256 cellar: :any,                 x86_64_linux:      "e55568d57d833bde6276f969d1b01fb09512241ca11a95d49d8a00c4df837cc9"
+    manifest_sha256 "136f80ac6422793e456f24eef618959dd6a3477a805ceba623d5ecbbe36916ee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9e030a64b4df053e34933b33bad2b63667ef284d9c72a96a86b9f128f0eaef5d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e030a64b4df053e34933b33bad2b63667ef284d9c72a96a86b9f128f0eaef5d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9e030a64b4df053e34933b33bad2b63667ef284d9c72a96a86b9f128f0eaef5d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f09507910c95448fc6772dd087cea6cf85b8b91861859e42b8dc32492f381ff"
+    sha256 cellar: :any,                 x86_64_linux:      "5f39678e9e14b2c7458d2c81ac1c59eeeaaafef7f478bb63e655535b823f5c81"
   end
 
   depends_on "go" => :build
