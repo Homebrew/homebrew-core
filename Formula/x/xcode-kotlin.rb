@@ -1,8 +1,8 @@
 class XcodeKotlin < Formula
   desc "Kotlin Native Xcode Plugin"
   homepage "https://touchlab.co/xcodekotlin"
-  url "https://github.com/touchlab/xcode-kotlin/archive/refs/tags/2.2.2.tar.gz"
-  sha256 "551f3f450f4fcfbddb01134e8ca666ef26a0a6144b88a654070c1ac31b064a99"
+  url "https://github.com/touchlab/xcode-kotlin/archive/refs/tags/2.2.3.tar.gz"
+  sha256 "c9c778592b625ab6212030337bb86d4905d1331fe9f1b1e8c434a62824d3e224"
   license "Apache-2.0"
   head "https://github.com/touchlab/xcode-kotlin.git", branch: "main"
 
