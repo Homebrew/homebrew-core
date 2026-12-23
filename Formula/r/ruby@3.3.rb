@@ -4,6 +4,7 @@ class RubyAT33 < Formula
   url "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.gz"
   sha256 "d0438ee291b0cacaf97c7a71df4c939d7f3265c8c2d1b8ffe27311f71fc680b0"
   license "Ruby"
+  revision 1
 
   livecheck do
     url "https://www.ruby-lang.org/en/downloads/"
@@ -11,12 +12,12 @@ class RubyAT33 < Formula
   end
 
   bottle do
-    manifest_sha256 "81583d4774caa865e1c1f8dda9eb5b79ec98435fe8468d648f6767767da0afad"
-    sha256 arm64_golden_gate: "a44519ed02eb7951a3588afd4117ad615a453bde0b7b60a9fad348d673b6e181"
-    sha256 arm64_tahoe:       "dd51224ead8a492ea1aa848c4b8b02e47f463e6865d3bacb8f3a93e06adecc22"
-    sha256 arm64_sequoia:     "6d92497c670d1908ee900faf7ca9d347fa7b17806193721dceda5707d05aca49"
-    sha256 arm64_linux:       "38656d797d6df97f02a0262130cd8a79abce06f61166d4cb8fcc1bf521a1c476"
-    sha256 x86_64_linux:      "d16517c6c80367739428a75e1c5156c9f5669d12d14d339a46eaf0352e728d04"
+    manifest_sha256 "257fbf4bc41011236db19ec5efad945afc73eb2888cf38a00ec270dfce970efd"
+    sha256 arm64_golden_gate: "d19668aafea8ab47e073310c319ab84ea3bee7afdfd9a7d3eb828aa25113ab65"
+    sha256 arm64_tahoe:       "ca64821e6570f8823134086e1bea1062eb37489b838eb82ea7d5657c072efdad"
+    sha256 arm64_sequoia:     "6e10ad4771f32017998bdb88d4502f8997d09b59d6ae091cf7b9f0bfd511cb59"
+    sha256 arm64_linux:       "6ce8b7b0e93fb251ed0f866c9c9e0b0a1cbc2d65f1ab973fbabdb59654d01b62"
+    sha256 x86_64_linux:      "adc08ceb4917e5e2bc8082647ed1370ef81fc3516f6e64c935f44ada1d4421d0"
   end
 
   keg_only :versioned_formula
@@ -39,8 +40,8 @@ class RubyAT33 < Formula
   # The exception is Rubygem security fixes, which mandate updating this
   # formula & the versioned equivalents and bumping the revisions.
   resource "rubygems" do
-    url "https://rubygems.org/rubygems/rubygems-4.1.0.tgz"
-    sha256 "d0483e63c81c1f9c9c236ed4ec1bb0efd196e9aae858cdf4d309a0da51a82a2b"
+    url "https://rubygems.org/rubygems/rubygems-4.1.4.tgz"
+    sha256 "0d022d772dc5c11ca702043ced60fe47261c0040fd0cbc7c01ce136bb1192246"
 
     livecheck do
       url "https://rubygems.org/pages/download"
