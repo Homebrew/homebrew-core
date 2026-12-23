@@ -4,6 +4,7 @@ class RubyAT32 < Formula
   url "https://cache.ruby-lang.org/pub/ruby/3.2/ruby-3.2.11.tar.gz"
   sha256 "b3eeabd6636f334531db3ffdc3229eb05e524740e6c84fdc043720573cf2f8b2"
   license "Ruby"
+  revision 1
 
   livecheck do
     url "https://www.ruby-lang.org/en/downloads/"
@@ -11,15 +12,12 @@ class RubyAT32 < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "dbd6a26353121d31f0e335ea4d9557cf43484c3e85e3c204f14d0c25d524797e"
-    sha256 arm64_golden_gate: "83dd99f4cc09c2e9333d5262cccdae7ab05877459811bbc2644a5da8a75d0363"
-    sha256 arm64_tahoe:       "779e20d3ac0ef4c7ecc61a230193845ffa45d4c073731558dc1c1474c4893b21"
-    sha256 arm64_sequoia:     "f717713eb2b6b7717cc943d7382e2a74e08dc7245eaaa8a675a1dd56708e9a36"
-    sha256 arm64_sonoma:      "affa0aa007084a41f3d5cacdd970c80c8416ad2603a221e7c465405dd2015570"
-    sha256 sonoma:            "869bd98a5ffdbfa780402bc6d820b2721042e48819ac23eeded11e51e1a9112d"
-    sha256 arm64_linux:       "f9e53461b33d9fdb69bc720b9151efc16e56ba692459e2fefa4123e5dae5b0b1"
-    sha256 x86_64_linux:      "a2ddc76f58672ddbbf3a5f6a4c61649e3aefca1e2268998e4718b5088af700c1"
+    manifest_sha256 "4f2cf34c76f55c66cd47e800e57bb50d414abf604215b07bc3981e567f077280"
+    sha256 arm64_golden_gate: "6e5a95e2d5a52fbccaa351c0c160e568355b927fa451a1949f204caf345cd444"
+    sha256 arm64_tahoe:       "049f578cf62674ae2510edd29ceca4957b4114b4d8e69657405d7fdde2a26e78"
+    sha256 arm64_sequoia:     "0527dfafae7ecc5ccfb7840a2a5bb2ab3375ff90238b8225b5f574b752f0dd0c"
+    sha256 arm64_linux:       "8abe86f8d61361cf71e2756275a297567229c0f752990fccebf346007a302d6c"
+    sha256 x86_64_linux:      "306b6dd5fc1086084e2e9d8e43eb4c82a2f0afc34523aabab8ca9843d44a7da5"
   end
 
   keg_only :versioned_formula
@@ -49,8 +47,8 @@ class RubyAT32 < Formula
   # The exception is Rubygem security fixes, which mandate updating this
   # formula & the versioned equivalents and bumping the revisions.
   resource "rubygems" do
-    url "https://rubygems.org/rubygems/rubygems-4.0.9.tgz"
-    sha256 "39b1e2c878946e420116c3c26e4e708c0ddbdf7cd4a13c48dd0fc0774c7add8d"
+    url "https://rubygems.org/rubygems/rubygems-4.0.26.tgz"
+    sha256 "e818240a1f7ba0dce067c0c0535e601377fe4f54e8c5fcdafbe82c2f4a554c85"
 
     livecheck do
       url "https://rubygems.org/pages/download"
