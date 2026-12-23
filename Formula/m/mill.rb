@@ -12,8 +12,8 @@ class Mill < Formula
   end
 
   bottle do
-    manifest_sha256 "1e8954f2538d7c221be373c2182c8ad169707f4f6bce4117ea8d7abb5784c6d0"
-    sha256 cellar: :any_skip_relocation, all: "b90dad2391f8a7bf0be52e1d8898e05fd9c28ba3c94a178ccd097c33e36b54a9"
+    manifest_sha256 "af1b2049f5bf2c59e0dcc4cd15ce3afb74c21bc96f11af88b47e82e66b136e4f"
+    sha256 cellar: :any_skip_relocation, all: "952e1a4271b021478f34328ae37512fb5a1516e1ff79509e12fb113963c6a6c1"
   end
 
   depends_on "openjdk"
