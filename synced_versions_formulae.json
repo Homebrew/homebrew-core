@@ -8,6 +8,7 @@
     "m68k-elf-binutils",
     "mips-linux-gnu-binutils",
     "mipsel-linux-gnu-binutils",
+    "powerpc-elf-binutils",
     "riscv64-elf-binutils",
     "x86_64-elf-binutils",
     "x86_64-linux-gnu-binutils"
