@@ -1,8 +1,8 @@
 class Tokedex < Formula
   desc "Administrative CLI for self-hosted Tokedex LLM gateways"
   homepage "https://tokedex.artificialanalysis.ai/"
-  url "https://registry.npmjs.org/@tokedex/cli/-/cli-0.1.12.tgz"
-  sha256 "60082d48d49932ddd7d30754016d9d96bfc30b2490e8baab79cf9b61a36bf2ce"
+  url "https://registry.npmjs.org/@tokedex/cli/-/cli-0.1.13.tgz"
+  sha256 "1241589a1f19c7ebf887c2bb060cfbeba5f97c3f38141cc0a41da5e856293518"
   license "MIT"
 
   bottle do
