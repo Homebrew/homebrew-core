@@ -22,6 +22,14 @@ class Ckan < Formula
 
   depends_on "dotnet@10"
 
+  deny_network_access!
+
+  def fetch
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+    system "dotnet", "restore", "Cmdline/CKAN-cmdline.csproj", "--use-current-runtime"
+    system "sh", "build.sh", "Generate-GlobalAssemblyVersionInfo"
+  end
+
   def install
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
     # .NET's user-scoped named mutexes need a writable runtime directory on Linux.
@@ -30,6 +38,7 @@ class Ckan < Formula
     dotnet = dep("dotnet").to_formula
     args = %W[
       --configuration Release
+      --disable-build-servers
       --framework net#{dotnet.version.major_minor}
       --no-self-contained
       --output #{libexec}
