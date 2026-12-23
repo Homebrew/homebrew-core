@@ -1,19 +1,19 @@
 class ApachePulsar < Formula
   desc "Cloud-native distributed messaging and streaming platform"
   homepage "https://pulsar.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=pulsar/pulsar-5.0.1/apache-pulsar-5.0.1-src.tar.gz"
-  mirror "https://archive.apache.org/dist/pulsar/pulsar-5.0.1/apache-pulsar-5.0.1-src.tar.gz"
-  sha256 "687e2670dfb71ad10fd9972957de7426e4596a095b08781364950c4aa3fcafde"
+  url "https://www.apache.org/dyn/closer.lua?path=pulsar/pulsar-5.0.2/apache-pulsar-5.0.2-src.tar.gz"
+  mirror "https://archive.apache.org/dist/pulsar/pulsar-5.0.2/apache-pulsar-5.0.2-src.tar.gz"
+  sha256 "076edc25708abed2eb29a894ac9531b4b731d384384ae13212f50efa47b0ab1b"
   license "Apache-2.0"
   head "https://github.com/apache/pulsar.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6439070996ea5057c5a138fb9a10675a080275fe2608aa429aa11be41f01d78b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "055caa7795442f432aa9fc10a06d4165659c5fe05a78dfb41dfbc9490a89fecc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "055caa7795442f432aa9fc10a06d4165659c5fe05a78dfb41dfbc9490a89fecc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "055caa7795442f432aa9fc10a06d4165659c5fe05a78dfb41dfbc9490a89fecc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "01e7b60f61ad34c7c1cbf299bd5b0d938a48137772c57d48e54ae0f752abb7ec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "01e7b60f61ad34c7c1cbf299bd5b0d938a48137772c57d48e54ae0f752abb7ec"
+    manifest_sha256 "a488248f35b2db9456b54d161622af408a207f924237c24cbb3a697aae8bc4a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4ce6429223e55e1c8d26f8fe39ee1615b3c731fafd4d4b61f6d67ce92d2cf2ad"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4ce6429223e55e1c8d26f8fe39ee1615b3c731fafd4d4b61f6d67ce92d2cf2ad"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4ce6429223e55e1c8d26f8fe39ee1615b3c731fafd4d4b61f6d67ce92d2cf2ad"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "257c3d4433295a401f6d60a923bc3a15b31d88d08ae7dee8ab6b82aaa6ebc531"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "257c3d4433295a401f6d60a923bc3a15b31d88d08ae7dee8ab6b82aaa6ebc531"
   end
 
   depends_on "gradle" => :build
