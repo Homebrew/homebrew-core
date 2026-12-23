@@ -1,8 +1,8 @@
 class Kagent < Formula
   desc "Kubernetes native framework for building AI agents"
   homepage "https://kagent.dev"
-  url "https://github.com/kagent-dev/kagent/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "0985e7cc498190763657e2247a44facf6287bc83cb13c4c4e23a460f8100bfcf"
+  url "https://github.com/kagent-dev/kagent/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "8c839ba748983477bd35ecc078f9f17f947288cb362b797f0c65d861ed58a71e"
   license "Apache-2.0"
   head "https://github.com/kagent-dev/kagent.git", branch: "main"
 
