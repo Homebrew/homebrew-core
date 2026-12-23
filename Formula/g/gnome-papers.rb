@@ -54,12 +54,21 @@ class GnomePapers < Formula
     sha256 "9fac4cf9ac688f067ee38ddddcf9f237d4f6adf29601672e4ef1765c63997880"
   end
 
+  deny_network_access!
+
+  def fetch
+    # Build overrides the CARGO_HOME so need to use same directory for caching
+    ENV["CARGO_HOME"] = buildpath/"build/cargo-home"
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
+    ENV["CARGO_NET_OFFLINE"] = "true"
     ENV["DESTDIR"] = "/"
 
     if OS.mac?
       # https://github.com/gettext-rs/gettext-rs/tree/master/gettext-sys#environment-variables
-      ENV["GETTEXT_DIR"] = Formula["gettext"].prefix.to_s
+      ENV["GETTEXT_DIR"] = formula_opt_prefix("gettext")
 
       ENV.append_to_rustflags "--codegen link-args=-Wl,-rpath,#{rpath}"
     end
