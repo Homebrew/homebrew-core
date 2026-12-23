@@ -12,12 +12,12 @@ class Flowrs < Formula
   end
 
   bottle do
-    manifest_sha256 "bf7f1fac92736fac029e346fa8d5ed34722d5d3ca4239785b784c5c5cd12bd1d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de214cd72d78f87eb29b9f7cd9575607b4d2f6f983ac594fc15c9361469daf86"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9c5b296cced143a4e335254ea33150740c2ce343200dac5b1e405c071a231b80"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf5cc9d710fc64289bda6cf25f7529fd2ec0b2e0b75e466c707172cf4a8d629e"
-    sha256 cellar: :any,                 arm64_linux:       "6085c78bc0f1077ceb7dde6900a25fc07fc67937ef7bddb8e6731ce239556456"
-    sha256 cellar: :any,                 x86_64_linux:      "8791adf9cb03431050a603a81f686004948ba9e7ce35bf827e66f069653327d5"
+    manifest_sha256 "b985d5f08d9098d04477c6300d78cd2a26e35f209852ac34b028e1534f144ffc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fde1c80d2a4f9cb56febf6c52a98809f60d697c937a7cca43c69347cf0c37c2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c63c45fbacf0195fc8c8902b865bac6d8cf8c73dbb4b64771576c3757b7323f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6bc611be2cb070dfcb594999bdc2816c9b8b1bd815ca8f1eab8a9de380d8f79f"
+    sha256 cellar: :any,                 arm64_linux:       "2aa15efa2dd9ed6fdea15bf01459835539c89625437692239f148ac56b2e9224"
+    sha256 cellar: :any,                 x86_64_linux:      "9af6e2fea49123393b5220e233f09afb810f620493308b2ce8d3966515bbbe89"
   end
 
   depends_on "pkgconf" => :build
