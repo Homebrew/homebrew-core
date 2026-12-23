@@ -1,8 +1,8 @@
 class OpenclClhppHeaders < Formula
   desc "C++ language header files for the OpenCL API"
   homepage "https://www.khronos.org/registry/OpenCL/"
-  url "https://github.com/KhronosGroup/OpenCL-CLHPP/archive/refs/tags/v2026.05.29.tar.gz"
-  sha256 "fafb4fd202d113992c009d46e6358e70076167e62a5baeb377fe813033a2655e"
+  url "https://github.com/KhronosGroup/OpenCL-CLHPP/archive/refs/tags/v2026.12.21.tar.gz"
+  sha256 "188f7dce0c5d1392252a50eb49ab878852a367029c0d78af4129c99584b19a5c"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/OpenCL-CLHPP.git", branch: "main"
