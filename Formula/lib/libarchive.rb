@@ -1,8 +1,8 @@
 class Libarchive < Formula
   desc "Multi-format archive and compression library"
   homepage "https://www.libarchive.org"
-  url "https://www.libarchive.org/downloads/libarchive-3.8.11.tar.xz"
-  sha256 "a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2"
+  url "https://www.libarchive.org/downloads/libarchive-3.8.12.tar.xz"
+  sha256 "eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950"
   license "BSD-2-Clause"
   compatibility_version 1
 
@@ -12,13 +12,12 @@ class Libarchive < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "669cced76c57d773acf6a11c6ef04c2257be5fcbca7488b9eb4ebeb6db33f4c1"
-    sha256 cellar: :any, arm64_golden_gate: "80ad35d8783fa7650af7f21d58473d6a9eaa1b9939de5d2da2c916b9e9d92f30"
-    sha256 cellar: :any, arm64_tahoe:       "ae94cc6cd4ecd7bed1cc80889b704806eba9d43c6e9afefc7f5ce7191f64ee92"
-    sha256 cellar: :any, arm64_sequoia:     "93fd0ff4cb92c465817383520120baae8d404fb1c97e7bd1c48ed2d23687ab4e"
-    sha256 cellar: :any, arm64_linux:       "fa164450c9f8f5d97e5293c232a91526a20f1cbc81d3851665ef1c8dbabf962e"
-    sha256 cellar: :any, x86_64_linux:      "36c26b84101e382d1e7035423167ab1e4584b68085782a14c1d3c346bdbbb502"
+    manifest_sha256 "7e8fa8d66d8915d22783e19496d51104b6bad7e37729e12ee035cd88c8c56cc4"
+    sha256 cellar: :any, arm64_golden_gate: "69a4f22be2d029b37129a498a8495591d6f824a2d054cff916ca258b5958864a"
+    sha256 cellar: :any, arm64_tahoe:       "379d4f53bf19690086713d4cf7d84c6efddcbe2e9ec8729d0aa1d8fe50f6cf25"
+    sha256 cellar: :any, arm64_sequoia:     "59dd5c6f3b2a0db25c166150046d517b1c64ea8c7d46c7929a2f1b067ea6febb"
+    sha256 cellar: :any, arm64_linux:       "a5377c114c58c0b639188ea5d2ff25f0495d938156b5d4aba96901e8242150c8"
+    sha256 cellar: :any, x86_64_linux:      "a66c07e9d28cb955a1d91b1066ccd140202457f731dccf98fd0e61f2378b3485"
   end
 
   keg_only :provided_by_macos
