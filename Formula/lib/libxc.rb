@@ -1,18 +1,18 @@
 class Libxc < Formula
   desc "Library of exchange and correlation functionals for codes"
   homepage "https://libxc.gitlab.io/"
-  url "https://gitlab.com/libxc/libxc/-/archive/7.2.1/libxc-7.2.1.tar.bz2"
-  sha256 "fc85672f1bc617152075732e64590fc5120526d726a4aa9b6b8489a341783455"
+  url "https://gitlab.com/libxc/libxc/-/archive/7.2.2/libxc-7.2.2.tar.bz2"
+  sha256 "7d9fc75332ffa9684f1fcfcaf2315086d20300fc9de49a86dcc4766dea158d1c"
   license "MPL-2.0"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "04494548b8bbf3983604f2f4fa5bbd7b813a5c1201db7fb0d5428f2b6c3db1ee"
-    sha256 cellar: :any, arm64_golden_gate: "66fddf0698d80e1bdfa62eda7b9d7c377d40a41eecdacbc6dfd1e906acb898e4"
-    sha256 cellar: :any, arm64_tahoe:       "8a4ab7201f0ae719f656727cbd86bc591f6f218b14fb34e15622cf3b5b35e913"
-    sha256 cellar: :any, arm64_sequoia:     "39a3fd9421d6f7d6790031c6b86237968305ac27d6e690152158db73e93ba962"
-    sha256 cellar: :any, arm64_linux:       "94a11db8be650ff4169cac227f596123bf0515ed85f732aaba1d90e4e1b1b4f5"
-    sha256 cellar: :any, x86_64_linux:      "b461144e9881271487d743ee10010dc8296af2640a5a6ad6eda509ac5dece92a"
+    manifest_sha256 "0998cf5242fd7f01a49db7d9f07c7ad4f22bae529927879482c4f1d6e341007f"
+    sha256 cellar: :any, arm64_golden_gate: "8a7c03392f25d38efc2b5edca91d160f5de1ad9970b2f7da0d87da1333677588"
+    sha256 cellar: :any, arm64_tahoe:       "b5ad17db15dd51ae758a72540cfd93db7b3a2101f1fd1c1e6f789d71fc1cbc9d"
+    sha256 cellar: :any, arm64_sequoia:     "73695c95fa788d69099994a77501c08e6074cf6c7da9b941895e77a0c37dd428"
+    sha256 cellar: :any, arm64_linux:       "b8df154994a0326bbda2c70f8943231d862484db5289d6ced7c22415d078f3ec"
+    sha256 cellar: :any, x86_64_linux:      "18e38ba275b441b8ac3ff5eb84f698b1bb010f27d63863324f33b17db4190c0d"
   end
 
   depends_on "cmake" => [:build, :test]
