@@ -1,8 +1,8 @@
 class DockerAgent < Formula
   desc "Agent Builder and Runtime by Docker Engineering"
   homepage "https://docker.github.io/docker-agent/"
-  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.172.0.tar.gz"
-  sha256 "098372a44fb5401127900fd386424d3e078e4ea3fd71d7f0741e614d76b8fc4b"
+  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.174.0.tar.gz"
+  sha256 "c82f4458829d1a23cf7d6832a47d4a8791a1b17404904774c8b515400f5d88bf"
   license "Apache-2.0"
   head "https://github.com/docker/docker-agent.git", branch: "main"
 
