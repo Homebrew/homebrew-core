@@ -1,8 +1,8 @@
 class Mill < Formula
   desc "Fast, scalable JVM build tool"
   homepage "https://mill-build.org/"
-  url "https://search.maven.org/remotecontent?filepath=com/lihaoyi/mill-dist/1.4.1/mill-dist-1.4.1.exe"
-  sha256 "8f35933b3734c5591504bbb239feec5830904fc1f5a397cdeac972fe377a0855"
+  url "https://search.maven.org/remotecontent?filepath=com/lihaoyi/mill-dist/1.4.2/mill-dist-1.4.2.exe"
+  sha256 "f24e9f8e7024b3bdd63207935d9b0de8abf94e987eafb6f0c825d5969187f648"
   license "MIT"
   compatibility_version 1
 
