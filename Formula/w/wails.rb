@@ -1,8 +1,8 @@
 class Wails < Formula
   desc "Create beautiful applications using Go"
   homepage "https://wails.io"
-  url "https://github.com/wailsapp/wails/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "d98866b5f7a2e2378a3cc5ca76422bcef27d669bbe1dd5792a35db2589262e1f"
+  url "https://github.com/wailsapp/wails/archive/refs/tags/v3.2.0.tar.gz"
+  sha256 "85e008bcdd95e19ab0ce71ce6a0dd97a7850aa9ff403e3a0efd6f8cd8c0e8786"
   license "MIT"
   head "https://github.com/wailsapp/wails.git", branch: "master"
 
