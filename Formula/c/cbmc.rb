@@ -7,31 +7,54 @@ class Cbmc < Formula
   license "BSD-4-Clause"
 
   bottle do
-    manifest_sha256 "8561f7e1b879ba908ee6d45e3daaf32491d6fff9e4e4101e57d6d6fc4eaaeec1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31704258ba763a6450388869283a9b4efbc518bbea07979be2031b983f248804"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3fb094c69d4a877d89c3471c0c0adff0526220261e593f7ffb6f13d4224129f8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5e988a02557886e4e11dee46c3726a2f3d4ba709a58cbf363cca5ee700d5afd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "4717be1732386e1b7958ce6f83e0d8043a77e30feab747cf8179230c4696dd82"
-    sha256 cellar: :any_skip_relocation, sonoma:            "24f77ab6ee97f3b4685a1538c2264f2c7b887f1315ba8b96f4a7f8a3a45f73c2"
-    sha256 cellar: :any,                 arm64_linux:       "2aa5c8b901344d36371aa94a80ec0bd31b0387424f4e7e12a85773ac20b6c184"
-    sha256 cellar: :any,                 x86_64_linux:      "a188dfd31e82ab5dc7ae792f08bbdbb99317e7dd22102fb286c10e886489a256"
+    rebuild 1
+    manifest_sha256 "1c07eb814dc3fb717adc6f1efc57b386dc49f09b1cd375a9ea9ec381fdaae729"
+    sha256 cellar: :any, arm64_golden_gate: "20d38a72fe8c736391948ce7e49ce404482785583df044fced51ff9dab67c2b5"
+    sha256 cellar: :any, arm64_tahoe:       "5115e8a09b1ba1777227054889e95b971543775c67954ddf2a7a714a87cf3340"
+    sha256 cellar: :any, arm64_sequoia:     "3a1acba234ec52a331eb0d3c151e92c557f9b0a574e1e8ef0fa2b4ff5fcefa55"
+    sha256 cellar: :any, arm64_linux:       "0a7da6e0168eb59a50976cbb955d86d5b63e9fc06d382c513beed2a2632698f9"
+    sha256 cellar: :any, x86_64_linux:      "e17a75ac402bbb1de5b428c1b6267a1c3003c68ee334d0c5923128f1ccd04091"
   end
 
+  depends_on "cadical" => :build
   depends_on "cmake" => :build
   depends_on "maven" => :build
   depends_on "openjdk@21" => :build
   depends_on "rust" => :build
+  depends_on "minisat"
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
 
-  def install
-    # Fixes: *** No rule to make target 'bin/goto-gcc',
-    # needed by '/tmp/cbmc-20240525-215493-ru4krx/regression/goto-gcc/archives/libour_archive.a'.  Stop.
-    ENV.deparallelize
+  # Apply open PR to build with brew minisat
+  patch do
+    url "https://github.com/diffblue/cbmc/commit/11bd126b3704fdc5ed71ca3f17ade721fe694228.patch?full_index=1"
+    sha256 "070fee34c38d5571a8e2c0d70d2782d630cc776d77de1337b16f08f4b8144080"
+    type :unofficial
+    resolves "https://github.com/diffblue/cbmc/pull/9870"
+  end
+
+  deny_network_access!
+
+  def fetch
     ENV["JAVA_HOME"] = dep("openjdk").opt_prefix
 
-    system "cmake", "-S", ".", "-B", "build", "-Dsat_impl=minisat2;cadical", *std_cmake_args
+    # `mvn dependency:go-offline` didn't work so running mvn commands with network access
+    cd "jbmc/lib/java-models-library" do
+      system "mvn", "-Dmaven.test.skip=true", "package"
+    end
+    cd "jbmc/regression" do
+      system "mvn", "-Dmaven.test.skip=true", "package"
+    end
+  end
+
+  def install
+    ENV["JAVA_HOME"] = dep("openjdk").opt_prefix
+
+    system "cmake", "-S", ".", "-B", "build",
+           "-DCMAKE_C_COMPILER=#{ENV.cc}", # upstream will bypass shim if unset
+           "-Dsat_impl=system-minisat2;system-cadical",
+           *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
