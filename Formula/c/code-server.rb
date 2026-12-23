@@ -24,8 +24,11 @@ class CodeServer < Formula
   # https://github.com/microsoft/vscode/commit/98f15b55eaa9ec24b60cad2905d53f721ad67357
   # https://github.com/github/copilot-cli/blob/main/LICENSE.md
   # https://github.com/github/copilot-cli/issues/19#issuecomment-3335871033
-  deprecate! date: "2026-04-11", because: "uses non-FOSS @github/copilot since 4.113.0"
-  disable! date: "2027-04-11", because: "uses non-FOSS @github/copilot since 4.113.0"
+  #
+  # Non-FOSS @github/copilot was used in 4.113.0, newer versions use non-FOSS @vscode/copilot-api and
+  # closed source @microsoft/copilot-sdk-* (private https://github.com/github/copilot-agent-runtime)
+  deprecate! date: "2026-04-11", because: "uses non-FOSS copilot packages since 4.113.0"
+  disable! date: "2027-04-11", because: "uses non-FOSS copilot packages since 4.113.0"
 
   depends_on "pkgconf" => :build
   depends_on "node@22"
@@ -37,6 +40,8 @@ class CodeServer < Formula
     depends_on "libx11"
     depends_on "libxkbfile"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     odie "Do not upgrade to 4.113.0 or newer!" if version >= "4.113.0"
