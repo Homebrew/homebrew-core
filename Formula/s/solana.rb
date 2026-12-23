@@ -12,12 +12,12 @@ class Solana < Formula
   end
 
   bottle do
-    manifest_sha256 "739052053a2c24d3c616f60cae10063b88d1eb1b4e5300457b2b648ccb5a8fc3"
-    sha256 cellar: :any, arm64_golden_gate: "e65eb8231134dda83e09548961fa605eb502e3ccd19699f115b673aa7fdd1091"
-    sha256 cellar: :any, arm64_tahoe:       "a3b2488d630fff21e5e898c3063b32576e0931b5c4c8fa3279b6a7597232ad41"
-    sha256 cellar: :any, arm64_sequoia:     "8547d5eb0f98387ebbf1ac1a07a46b258db0b47b14a9fb792d01c578b6c23ea3"
-    sha256 cellar: :any, arm64_linux:       "4a17e532a8de51cc9b5ef28fce0275cba12986b33cd41c10c1fcb908a9dacc57"
-    sha256 cellar: :any, x86_64_linux:      "6a5f4a4d65fccd814a2f01c727aa85d7af1dd876b39f9783743294d870fa7ad1"
+    manifest_sha256 "c6a4e96a83115318c7a8a569346cb6ae5f333b45265e46715103d5ef55d9a797"
+    sha256 cellar: :any, arm64_golden_gate: "ffb638a1fd20d496890f7cd693a7076c74ee1cc729a0d682f8b1e58e54c00fde"
+    sha256 cellar: :any, arm64_tahoe:       "17e11a6bd442b9e95bcdb802d30a795623e6728858b894c7e83f8811adb8ece5"
+    sha256 cellar: :any, arm64_sequoia:     "676edfa5082a7ab9b71896eb5002a0e5fbdb4401318ac00162260b3baae81bfa"
+    sha256 cellar: :any, arm64_linux:       "bc92940956c6cb9b0786f1b9b84c730cf2e380a9e176def32eb2da894e6a52e2"
+    sha256 cellar: :any, x86_64_linux:      "a95f37d6f491400155f34fd2dba1403cbd406a8213c9eb74e4cdf0b5a632f54a"
   end
 
   depends_on "llvm" => :build # for libclang
