@@ -1,9 +1,9 @@
 class Clojure < Formula
   desc "Dynamic, general-purpose programming language"
   homepage "https://clojure.org"
-  url "https://github.com/clojure/brew-install/releases/download/1.12.8.1686/clojure-tools-1.12.8.1686.tar.gz"
-  mirror "https://download.clojure.org/install/clojure-tools-1.12.8.1686.tar.gz"
-  sha256 "0615476c9e4f36212169653b7023a9a9703133c32c98d386b187bfb0c8f8d059"
+  url "https://github.com/clojure/brew-install/releases/download/1.12.8.1691/clojure-tools-1.12.8.1691.tar.gz"
+  mirror "https://download.clojure.org/install/clojure-tools-1.12.8.1691.tar.gz"
+  sha256 "73ca623357c1c55f1859b6e57bda9470d54589e406a82cbea378f3b1605c6316"
   license "EPL-1.0"
   version_scheme 1
   compatibility_version 1
@@ -14,8 +14,8 @@ class Clojure < Formula
   end
 
   bottle do
-    manifest_sha256 "90dd9288fd4f5f6f63dd019386ea2fedd4e9744160d552d0b3eb1746dd8ce20c"
-    sha256 cellar: :any_skip_relocation, all: "a2dcd1d0222f167ab350bf8d64fe16465c3df95044852e0ebb9e327660897a7e"
+    manifest_sha256 "9f2b5938550ba4eff822a1cde18a9c52019b6be7d900878180d30ae534ee636b"
+    sha256 cellar: :any_skip_relocation, all: "498dbe5b0e260f11dacbd7ef31ff9388bec345d15fc077dec16c387eb56c2a1d"
   end
 
   depends_on "openjdk"
