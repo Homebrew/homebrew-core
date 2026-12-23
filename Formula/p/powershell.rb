@@ -23,13 +23,14 @@ class Powershell < Formula
 
   depends_on "dotnet"
 
-  # Backport System.Net.Http.WinHttpHandler 11.0.1 bump from
+  # Fix build: `dotnet restore` fails with NU1902 because NuGet flags
+  # System.Net.Http.WinHttpHandler 11.0.0. Backport the 11.0.1 bump from
   # https://github.com/PowerShell/PowerShell/commit/7875353be05ac2f6538c0283b017a6e801cb7e6f
   # Remove in v7.7.2: https://github.com/PowerShell/PowerShell/issues/28637
+  # No `resolves` because GHSA-8965-ccpx-x224 only affects Windows.
   patch do
     file "Patches/powershell/GHSA-8965-ccpx-x224.patch"
     type :backport
-    resolves "GHSA-8965-ccpx-x224"
   end
 
   def install
