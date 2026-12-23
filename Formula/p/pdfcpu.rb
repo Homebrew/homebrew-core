@@ -11,12 +11,13 @@ class Pdfcpu < Formula
   end
 
   bottle do
-    manifest_sha256 "835d9bdbb1d3bd52defb5d420d9367814cb744bd91f687bffa6b1edd750579f7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d0d57692e77c6b626c1fd3096d7ec10dc995732793641c2d75dac72f76ff353b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0d57692e77c6b626c1fd3096d7ec10dc995732793641c2d75dac72f76ff353b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0d57692e77c6b626c1fd3096d7ec10dc995732793641c2d75dac72f76ff353b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b66fbecbc66cf4280de42688a12788138d85a0d61a8dd90a91971cd837a67da1"
-    sha256 cellar: :any,                 x86_64_linux:      "19cc3fdf8c7d927f6454dd4b2aa849e513623ddbd3cd3e77ba09c897b5429809"
+    rebuild 1
+    manifest_sha256 "9c0cff933ab415b1964bc06e1042aced8e2918fcffaacf960a4f370ecce21d28"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6cf18e0bb2a0729ec65f85fa7ffacde8d90ef707c2892f6b30a1d20df132cc34"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cf18e0bb2a0729ec65f85fa7ffacde8d90ef707c2892f6b30a1d20df132cc34"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6cf18e0bb2a0729ec65f85fa7ffacde8d90ef707c2892f6b30a1d20df132cc34"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4db35030644330a23c40e7c79134fbc4140340b4e31614bd100fc7422a30c92f"
+    sha256 cellar: :any,                 x86_64_linux:      "3bfbacfd7cbdabd91231afbdf4b35a5d553a0118e86345328fdcebfef391f4af"
   end
 
   depends_on "go" => :build
@@ -35,6 +36,7 @@ class Pdfcpu < Formula
       -X main.date=#{time.iso8601}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/pdfcpu"
+    generate_completions_from_executable(bin/"pdfcpu", shell_parameter_format: :cobra)
   end
 
   test do
