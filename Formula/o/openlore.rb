@@ -1,17 +1,17 @@
 class Openlore < Formula
   desc "Persistent architectural memory and structural cognition for AI coding agents"
   homepage "https://github.com/clay-good/OpenLore"
-  url "https://registry.npmjs.org/openlore/-/openlore-3.11.0.tgz"
-  sha256 "96d1859d497fb1d2502dcd668b64eb0ae605f0677ec2b6e4dbdc99e844a52a32"
+  url "https://registry.npmjs.org/openlore/-/openlore-3.11.1.tgz"
+  sha256 "9e6aaa590191ae5d342231bbddac3d0683c94c9cbbdf8c279acff314588bb21c"
   license "MIT"
 
   bottle do
-    manifest_sha256 "6834568b2585cd004c95cc3017202a37369b2fa2f34911b07c1d44ee5593538a"
-    sha256 cellar: :any, arm64_golden_gate: "977004938d4f5bca57fe81b1c6f51ccf68e01b8c3a4de91a9f734415221138f2"
-    sha256 cellar: :any, arm64_tahoe:       "26b4dad2c7cf688bbb846f3b1961540f42745a82556ba9c76b9b1522f3dc8d90"
-    sha256 cellar: :any, arm64_sequoia:     "9efe4f7279f1c19255952349504f0d3b20e6543af19f1e7a7f042bace601b849"
-    sha256 cellar: :any, arm64_linux:       "a0d214cf043dac2ea566135887daad7d6188146d9da5f28f3aea38f6150547f9"
-    sha256 cellar: :any, x86_64_linux:      "9fd9d7ff8b3b509bd899217df94b75072b80ed53f096327989a2be917c967f5a"
+    manifest_sha256 "da5731355a0e74a9a79f4be1ae690c60055153876208c47100fca51194a1d463"
+    sha256 cellar: :any, arm64_golden_gate: "5e251efd0f730b0008ff5612e1f7afaae1a4427d485b791d85c9cc2dbfb238a4"
+    sha256 cellar: :any, arm64_tahoe:       "942120f2b408a62ed4b74ee2bf0bae85b3a3ef72028332bbf99d92b746a43dc5"
+    sha256 cellar: :any, arm64_sequoia:     "e17bbf803c1c8c36d19a58112f653dc84b31a47fa64fbce323ebd7127cc0ce62"
+    sha256 cellar: :any, arm64_linux:       "3459a1c68a7b4170381f9680e2adcbd6b2916f631ad23d6a277d154af39fc4cd"
+    sha256 cellar: :any, x86_64_linux:      "088646fcfd481a588c208ae2c026f1c7dd522e4e1f8441fc25df6cb85145c089"
   end
 
   depends_on "node"
