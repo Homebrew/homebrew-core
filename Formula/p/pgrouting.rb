@@ -1,8 +1,8 @@
 class Pgrouting < Formula
   desc "Provides geospatial routing for PostGIS/PostgreSQL database"
   homepage "https://pgrouting.org/"
-  url "https://github.com/pgRouting/pgrouting/releases/download/v4.0.3/pgrouting-4.0.3.tar.gz"
-  sha256 "1cbf127cc3d73a7244ccc6ce1c47afb464e14628495ae3da1f9326f957351317"
+  url "https://github.com/pgRouting/pgrouting/releases/download/v4.1.0/pgrouting-4.1.0.tar.gz"
+  sha256 "76b9afc0c0536192d6f2a7e2944c16a68686e9c4522fbe65fcb06ed1b7e487c1"
   license "GPL-2.0-or-later"
   compatibility_version 1
   head "https://github.com/pgRouting/pgrouting.git", branch: "develop"
@@ -13,12 +13,12 @@ class Pgrouting < Formula
   end
 
   bottle do
-    manifest_sha256 "1cd4ab21769082dfc638bfd3b457b8dc073587af8e6ab68beb1e18caa4da36cc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64ccbeaa43ef1a508503504c435bcd40a6e1dc1771caa3d7a6029fbc3dc145c6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43d54eb8008dfb8a990ec697c7b824f0782ae6e52ced2396f1d0b99b88197cf1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "185551421bc2bdcda2e816b90820fac668f2396d66a23fc1de746b600d8d3e2c"
-    sha256 cellar: :any,                 arm64_linux:       "b06ea750f3a41629be2ca62f66954e0cfc77cf2f3387bc2cb168111e26beccfc"
-    sha256 cellar: :any,                 x86_64_linux:      "2795256ba4e1798e25a5d2ed54adf0dae2082e154c19dbc3f1d8e262f73a6345"
+    manifest_sha256 "c2e2c8b2d843d1d44913ca04c4e4c12504b3f03369105d2fad5a31649893c168"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4fcb66b3741bbbac1d404d90103d83d5eb139d548739596fa23ec96e20159a57"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd333eed3e04986f02b7fb0a174dc8c8f6591c19ba577aa884fdd20271f654dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83735f6797a9a5c5b84613b7ae1b89411e98693fcdbcf4f1b27c4035855af407"
+    sha256 cellar: :any,                 arm64_linux:       "209c88dc0d86fc24c1266de6375f15809e1c4b56c29d50e2b96bb3a34564e1c1"
+    sha256 cellar: :any,                 x86_64_linux:      "b60b22b575e6078456a2b4e3c00ba83fdf5a83ec25dc7fd389ed536d91fbae3b"
   end
 
   depends_on "boost" => :build
