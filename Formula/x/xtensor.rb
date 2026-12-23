@@ -1,13 +1,13 @@
 class Xtensor < Formula
   desc "Multi-dimensional arrays with broadcasting and lazy computing"
   homepage "https://xtensor.readthedocs.io/en/latest/"
-  url "https://github.com/xtensor-stack/xtensor/archive/refs/tags/0.27.2.tar.gz"
-  sha256 "4421d2f710c5817bc8864f952edb5ffdd8202c31681c4f26b49a0e4197ac6d70"
+  url "https://github.com/xtensor-stack/xtensor/archive/refs/tags/0.28.0.tar.gz"
+  sha256 "f8e47e376dc6d7ab7f8d4df93a326d887085668dc8a23adddfe6b3debf8498fb"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "f65ad39a070cbbda62baa89b8d8850067fad422e3892ec7b0c6fe1dc06f0f300"
-    sha256 cellar: :any_skip_relocation, all: "e9e663ab72cc432d95d61cb76e2c062ca1d86a40fe1120cdb92cd22a4623928b"
+    manifest_sha256 "5c184ecc4f651f3c30aa9874ed4fec8ae1a931dd1c0f7d29058c5d3a9692f755"
+    sha256 cellar: :any_skip_relocation, all: "3f909ed6e6907bd51b850a74bc01c61c5fa36d4fee2e73fc0d290fe19cf3e2a2"
   end
 
   depends_on "cmake" => :build
