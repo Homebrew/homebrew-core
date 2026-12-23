@@ -1,10 +1,9 @@
 class Pinocchio < Formula
   desc "Efficient and fast C++ library implementing Rigid Body Dynamics algorithms"
   homepage "https://stack-of-tasks.github.io/pinocchio"
-  url "https://github.com/stack-of-tasks/pinocchio/releases/download/v4.1.0/pinocchio-4.1.0.tar.gz"
-  sha256 "b2ac9575bd4f38e0584e0d61586a95de1aeaa17c6877e31e99f1d4b913d602d8"
+  url "https://github.com/stack-of-tasks/pinocchio/releases/download/v4.2.0/pinocchio-4.2.0.tar.gz"
+  sha256 "2c365a54e800238c8696fd95a7f9a336dd409f1fb418e16817add7842e0b7afe"
   license "BSD-2-Clause"
-  revision 3
   head "https://github.com/stack-of-tasks/pinocchio.git", branch: "devel"
 
   livecheck do
