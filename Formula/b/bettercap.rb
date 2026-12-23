@@ -1,18 +1,18 @@
 class Bettercap < Formula
   desc "Swiss army knife for network attacks and monitoring"
   homepage "https://www.bettercap.org/"
-  url "https://github.com/bettercap/bettercap/archive/refs/tags/v2.42.0.tar.gz"
-  sha256 "cdcce5b68b426c286b0b6aa1aabd2c84f6e891dd3b6e441d4a61de07ccf653a3"
+  url "https://github.com/bettercap/bettercap/archive/refs/tags/v2.43.0.tar.gz"
+  sha256 "c1772beb2c1ec22b697d344a88d8247263a2f9df8396167000e4c9c98495ead5"
   license "GPL-3.0-only"
   head "https://github.com/bettercap/bettercap.git", branch: "master"
 
   bottle do
-    manifest_sha256 "39b701d95ea5acf7cd3ae420d2b198861e4703a681ca8dea00d0b54dea806fca"
-    sha256 cellar: :any, arm64_golden_gate: "706483dbc0e1bbebe564de4f159812cd72f3f794a5eec4a164cd5342bda0c9a8"
-    sha256 cellar: :any, arm64_tahoe:       "2d6084eb7e421172f44c9206ee938886106710b040614720c8119829b230c059"
-    sha256 cellar: :any, arm64_sequoia:     "56cdb6f133975e2571e5cae18fe989a1f728a05966cf698be1e662f8113cfefd"
-    sha256 cellar: :any, arm64_linux:       "0bfb044dc2d4719d3a500df194e2ac184f958f26f74fa59550c30e3d9a779b14"
-    sha256 cellar: :any, x86_64_linux:      "722fcac485f99d4280b90240c647eda156a3a77fc0a66c25b4c512305cffebb1"
+    manifest_sha256 "cc8607f2bfb7d59bf2eeab9c0df101233dcb619bf34db91b8a88b995acfac0b8"
+    sha256 cellar: :any, arm64_golden_gate: "78188313dae0ed6b5556870869178ef82aa873da882956dc374a5da996c4b3dc"
+    sha256 cellar: :any, arm64_tahoe:       "672ad49cb76703f95a118648426f249350628a91db30c12a0d5fa59b50df88a1"
+    sha256 cellar: :any, arm64_sequoia:     "103f1bf2454bec09ba37b1316fc91ff57a18601a0c84b104347f03e062c018f8"
+    sha256 cellar: :any, arm64_linux:       "35293dd6c7d557962e9a7a917255573cbd1020328168d489cadce960b873b9e5"
+    sha256 cellar: :any, x86_64_linux:      "bd7fbbefb14a99a575955550ba5cdbc2c94a31bc6f3662c7b08cc0fd65fa8f05"
   end
 
   depends_on "go" => :build
