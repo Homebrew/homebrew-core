@@ -1,18 +1,18 @@
 class Syswatch < Formula
   desc "Cross-platform system diagnostics TUI"
   homepage "https://www.netwatchlabs.com/labs/syswatch"
-  url "https://github.com/matthart1983/syswatch/archive/refs/tags/v0.14.7.tar.gz"
-  sha256 "92d55a6f50d5ac1ceca8c4b0a1b70962b50f25e193ccdef2a20e67aa11c17415"
+  url "https://github.com/matthart1983/syswatch/archive/refs/tags/v0.14.8.tar.gz"
+  sha256 "44e168ef4eb5d11ea550ae7957fbade1068cbf2a978939ddd0f28f03847f8415"
   license "MIT"
   head "https://github.com/matthart1983/syswatch.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c7ef773e29e26b5d6741f9708f52ca9bbed8aced3ccaf71b503d4db4cfb8f135"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "820f557a3c39591a070b52dd49ff4e193c9b0aab62fc0451b8d78f12e3130e43"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "348499d65d57d3482aa0ff5ae94ef6545f18eb8025dcbacba764441d124afdc7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d8ffe49a51fd2e13b8272c9ee96eebe90320f48190442ae6838f9fba0503e6b"
-    sha256 cellar: :any,                 arm64_linux:       "f9693b4d224d01c3b4b78836b5bd864d7a724b0d4c4b04f4230c97768f558ecf"
-    sha256 cellar: :any,                 x86_64_linux:      "512db4c688a1622449bab8650736eee17f6b2a1a1f2f97b9761e9e1da8cc233b"
+    manifest_sha256 "dbd412bc611ab6f4b53ea94a67a6c8844a9dc8ad74283ee87826696f22416798"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a46b26ea50cddba5fb403b1f5d24e5ff1e5e9fd0692605eb87210a1c0767422a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4e2b340ea724d35c29e5107d42217530e48ec29d16e3d47f138bdb763f688d8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ec9d8e606cd2f637b00e4723bd70e604d2e2d9506ad43022b5b951b819a0dfe"
+    sha256 cellar: :any,                 arm64_linux:       "743341cf0664ccd31f2f3c74b82624f8e9efc3a163d52f60c2b475b93aedd53f"
+    sha256 cellar: :any,                 x86_64_linux:      "c90f59ec197d6f8be07b960ea289e583751166ebc0ddc55ffe44863cbd086731"
   end
 
   depends_on "rust" => :build
