@@ -71,6 +71,8 @@ class GraphTool < Formula
     sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
 
+  deny_network_access!
+
   def install
     venv = virtualenv_create(libexec, python3)
     resource("zstandard").stage do
