@@ -34,7 +34,11 @@ class ClangFormatAT11 < Formula
     sha256 "0a8288f065d1f57cb6d96da4d2965cbea32edc572aa972e466e954d17148558b"
   end
 
+  deny_network_access!
+
   def install
+    ENV.append "CXXFLAGS", "-include cstdint" if OS.linux?
+
     (buildpath/"tools/clang").install resource("clang")
 
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", *std_cmake_args
