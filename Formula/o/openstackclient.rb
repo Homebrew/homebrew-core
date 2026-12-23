@@ -3,17 +3,17 @@ class Openstackclient < Formula
 
   desc "Command-line client for OpenStack"
   homepage "https://openstack.org"
-  url "https://files.pythonhosted.org/packages/19/29/6710f4a4b62dd96736d5dc1f6e38686aa0681ae5a448865612555357c837/python_openstackclient-10.7.0.tar.gz"
-  sha256 "91e13a6851459921feab9762ddf5dc697cad344f88b36d61a22140a3713e6291"
+  url "https://files.pythonhosted.org/packages/fe/1c/80b064559952bc9f75db816ef1b72cc476c67571572400faa531775175b0/python_openstackclient-10.8.0.tar.gz"
+  sha256 "ac1c455b3b73a207801058d24fdb145e160cdaaee528c3a28532986c57a65064"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "ceca793d46739c3d0b1e6ad6b7123101b9c8118892859315dc2f3bfeea0104cf"
-    sha256 cellar: :any, arm64_golden_gate: "a7c350a720dc919244571c046f24bb03f59206f3ac81b940859ee6faed725c97"
-    sha256 cellar: :any, arm64_tahoe:       "c8f2cccc2242bc5a087c342ac4711acd7a2e879f33feffed550615fcdbd1d01c"
-    sha256 cellar: :any, arm64_sequoia:     "3d8b17733ae01cd1453efe0ba77517bbb21c6d729c340ecb2b805df0477e3cd5"
-    sha256 cellar: :any, arm64_linux:       "ca18a3f55351d852cc4faf38a0fa5e78fb18f34c16e2ff1a74a9f23c70f7a1b7"
-    sha256 cellar: :any, x86_64_linux:      "b4b182bb1018c39cc3bba9f4802cbd8990795dc08570a7158871a41f9e36224c"
+    manifest_sha256 "aac402501127a7f79e517030817ce3f9235613632348e81205b97eba53cfedc9"
+    sha256 cellar: :any, arm64_golden_gate: "188a300a696579645683ac559f8be3ffcfbeb140932d401c42610bc88cfc8441"
+    sha256 cellar: :any, arm64_tahoe:       "27150bf16dee380845666436e43baa42c49b23f83dae73a783c2f898c7e4c311"
+    sha256 cellar: :any, arm64_sequoia:     "8c8ad330d7e87db3f91df9a9fec41063d13b4d70d82ec395dedb0e7a62ee1118"
+    sha256 cellar: :any, arm64_linux:       "6fd0542d682e1146c55a96c0524fd2473baa826120a6d5da5cdde654bae0ca83"
+    sha256 cellar: :any, x86_64_linux:      "ee37054696af1f70ccd5fa29c569f2f26f5b934998ad557d61c1b0c43dcca07f"
   end
 
   depends_on "certifi" => :no_linkage
@@ -50,8 +50,8 @@ class Openstackclient < Formula
   end
 
   resource "cmd2" do
-    url "https://files.pythonhosted.org/packages/79/36/ae4f8fe6314ae40ad28206e14c25aac1eb60f056589273cb6d4e11f986c8/cmd2-4.4.3.tar.gz"
-    sha256 "6153a28f9b019f31c8fc784b18489edade5852609c913cf5fa36d179bd581a63"
+    url "https://files.pythonhosted.org/packages/00/0b/a4d14e60309321b144441b1526266743522ced032972693bbc430bf7275e/cmd2-4.4.5.tar.gz"
+    sha256 "b521aaf09b3c46c7eabfb4208369aa27f5d8c8cf819b0b830427b78f53ac7d0e"
   end
 
   resource "debtcollector" do
@@ -70,8 +70,8 @@ class Openstackclient < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "iso8601" do
@@ -105,13 +105,13 @@ class Openstackclient < Formula
   end
 
   resource "jsonpatch" do
-    url "https://files.pythonhosted.org/packages/9c/b5/0236966b8a3d5b9bf147ea81932c0cd59358a77497bdb95d137e5ee3f080/jsonpatch-1.48.tar.gz"
-    sha256 "81e9a03754137a1201d9b534ddd599cc0eb5983fe941bce238dc8a76e442bb94"
+    url "https://files.pythonhosted.org/packages/39/ae/1d5af7d1a2ba1a9be989cada1bcf7789f5ddb7689899861c57518964e474/jsonpatch-1.49.tar.gz"
+    sha256 "6cda5c2a85f8be92056a05122e57aedfe5e7580ff9e0c62624071cd5f45465cb"
   end
 
   resource "jsonpath-ng" do
-    url "https://files.pythonhosted.org/packages/ca/15/bfb28139fc18edbc8a360aff4bd98be981065410eeabdf10b8d3ea8f982f/jsonpath_ng-1.16.0.tar.gz"
-    sha256 "a81066736e00d47d0c2b5c510d12b78d09b40fd1ec954e7beff1954a55606099"
+    url "https://files.pythonhosted.org/packages/ad/cc/b4243831f3198f07f20a31342a78a21f8160d740b44886b63c0e8d55395c/jsonpath_ng-1.18.0.tar.gz"
+    sha256 "ea3d8ccfa32f16061d78faaae4a159078817a11be64ddd46481f4ff36d2b5be4"
   end
 
   resource "jsonpointer" do
@@ -140,8 +140,8 @@ class Openstackclient < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
@@ -165,8 +165,8 @@ class Openstackclient < Formula
   end
 
   resource "openstacksdk" do
-    url "https://files.pythonhosted.org/packages/3f/9c/dd3ea500bfbad807ccd9fe508dda83c88f0de5eac27fcb24966f6993eac8/openstacksdk-4.26.0.tar.gz"
-    sha256 "ab89b8a378af9ba74de87cf37c3f48219cdf4bf0189638a638eb0bd844888b0d"
+    url "https://files.pythonhosted.org/packages/bc/c2/3f13394bb5fbc4b27af73cc1614f95d79f3ed52c8a5722fc80f4681a953a/openstacksdk-4.27.0.tar.gz"
+    sha256 "b21cba1bd7d2981c7b18d7fc7d57b2e74d23ed3a6deea6d31a871336adef3b8d"
   end
 
   resource "os-service-types" do
@@ -210,8 +210,8 @@ class Openstackclient < Formula
   end
 
   resource "oslo-utils" do
-    url "https://files.pythonhosted.org/packages/35/25/74f0b7f1d28d96953b3c9e39026f94e9bac59dcb3a0322675de2b29c2acb/oslo_utils-10.3.0.tar.gz"
-    sha256 "25f4d339b42c497eae08dc0a5b8727c22cba39f2a62fbf84923d24efcc0ce738"
+    url "https://files.pythonhosted.org/packages/58/9e/0a8d2723f91efccb2cd8dc17a047ad6c9829c22d2c1f5b6e983e0be1a898/oslo_utils-10.4.0.tar.gz"
+    sha256 "ef1a10dcb700eb009c507895961602196e1648c537d792b00eca477ec0479b46"
   end
 
   resource "packaging" do
@@ -225,8 +225,8 @@ class Openstackclient < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "prettytable" do
@@ -245,18 +245,18 @@ class Openstackclient < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyopenssl" do
-    url "https://files.pythonhosted.org/packages/3f/e8/7325d258199b159eb2c03fe32107533e2832e70e63f4fb88a6aa00023201/pyopenssl-26.4.0.tar.gz"
-    sha256 "28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7"
+    url "https://files.pythonhosted.org/packages/ae/f8/288355ae9e0b7e21b600807009cc3494bc90234c643b75c400ec51e9060a/pyopenssl-26.5.1.tar.gz"
+    sha256 "390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa"
   end
 
   resource "pyparsing" do
-    url "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz"
-    sha256 "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36"
+    url "https://files.pythonhosted.org/packages/c7/e0/19c8f1e51bdf2c0d288cf7a626aaec489fe1f523510b9a2844bbbc36b74e/pyparsing-3.3.4.tar.gz"
+    sha256 "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
   end
 
   resource "pyperclip" do
@@ -335,8 +335,8 @@ class Openstackclient < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "referencing" do
@@ -390,8 +390,8 @@ class Openstackclient < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "warlock" do
@@ -400,8 +400,8 @@ class Openstackclient < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
-    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   resource "wrapt" do
