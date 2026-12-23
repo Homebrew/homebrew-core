@@ -33,6 +33,15 @@ class GitNumber < Formula
     type :backport
   end
 
+  # Fix `eq_or_diff` in tests with newer Perl, remove with next release
+  patch do
+    url "https://github.com/holygeek/git-number/commit/2e3283bc52f4c8f603374420390f7a58edc1ecbd.patch?full_index=1"
+    sha256 "74668a0d82bd71e5bf743366c2798f5fcbbd7b1151222decad4732433c9c781a"
+    type :backport
+  end
+
+  deny_network_access!
+
   def install
     system "make", "test"
     system "make", "prefix=#{prefix}", "install"
