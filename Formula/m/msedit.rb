@@ -1,19 +1,17 @@
 class Msedit < Formula
   desc "Simple text editor with clickable interface"
   homepage "https://github.com/microsoft/edit"
-  url "https://github.com/microsoft/edit/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "f35da309c5f3d92b10e5c4b2267e4d5e29d809b2aa460e80326b11f7feba72a5"
+  url "https://github.com/microsoft/edit/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "fc67be6f84c0fbc864610195ed8c96f806cc47836edfd0e1205a743fc7ecbd3c"
   license "MIT"
 
   bottle do
-    manifest_sha256 "2adb809f9934b904d49c3de751ba9502aeb4de7c3e6e17cf2b426fa2b1e0e372"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b6e0f368c0704f360ae13f9d55823d5b87f9c54429547d49d7b5713f9c818e51"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e53e7fda41c9669f4d7c785352edd9b93b2257c1219b4ee3600eafd4133c7d2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43f68f519638f1ed15f065e7d64ab430719fe6a0d6eb079a40f712e61241caff"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "57b1a88073cfd839d44753664d27b2136354b4e0133bdc012629821ef2c365d0"
-    sha256 cellar: :any_skip_relocation, sonoma:            "8e967b1a1ac73c7785e2aef74051c6af6bfd04a7e59f0b3ef1e6954804c53699"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e9c65558ba93a129afafc88465df0b48b2450cce879e1abe131ed45a6a015d2b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "74d042709b9bff1f75811558cd6cb5a8a442d2126cf1edbc559467c6b7cd3abf"
+    manifest_sha256 "cd0f151b9d6d1c63adeee0d76f819765256cbe806dd0046e345093c6c68a274a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aa5cdeb75f1855135b7786bbc9955137f7aa311987990f4688396492af35d43d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0534a1a5d8a0fbbc49e781aae9de53e21bb48a6e897686f2c219bbbe136580fb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "705e8bf9ffccb872265aa844cff4a3eefa80e20ec6970eb5ec9f142dbf0b1d93"
+    sha256 cellar: :any,                 arm64_linux:       "65c1b8aa771b98fe1743e8a4d2cd7ef9909193895d0b92734f1862118c8783c7"
+    sha256 cellar: :any,                 x86_64_linux:      "8c2ae62b3eb9e253f3655e76478bd6572ec0f3d265a4af0061ab04ba8fffc6cc"
   end
 
   depends_on "rust" => :build
