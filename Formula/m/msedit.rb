@@ -1,8 +1,8 @@
 class Msedit < Formula
   desc "Simple text editor with clickable interface"
   homepage "https://github.com/microsoft/edit"
-  url "https://github.com/microsoft/edit/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "f35da309c5f3d92b10e5c4b2267e4d5e29d809b2aa460e80326b11f7feba72a5"
+  url "https://github.com/microsoft/edit/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "fc67be6f84c0fbc864610195ed8c96f806cc47836edfd0e1205a743fc7ecbd3c"
   license "MIT"
 
   bottle do
