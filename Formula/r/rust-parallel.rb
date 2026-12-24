@@ -6,12 +6,12 @@ class RustParallel < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "e4c221cc81bdb23bfd3f95846e2d17cc2365f314a8e628c9cb41ae26e3570424"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8648a4101c9d393c8994c25e9f430d13dd3b8002d986d1f9fee4fb74378722f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53c858bb80c5497e8c7e9bd76682d2682fc81a2ecad3c9ba7fe6dba3fbe32cbf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dae65a88bcbccfad497de607dc65e46034fd918841fcda74e1946c19f60855e1"
-    sha256 cellar: :any,                 arm64_linux:       "a24d7462ea269556a73881774e61071431825c466bb584e65a794cc0d227fbd2"
-    sha256 cellar: :any,                 x86_64_linux:      "2c0eca2b7722a0f6ecca2143b0bada3631dc35e2ba7b8fcb9e2feee09de7a1ed"
+    manifest_sha256 "c04cb9bacb6636f21fac54f45d7cae6dd3c43fc3eab668dc39d4d171882187f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75fbdac68ba3ea3d4cb5647819ecb57536cbb4dec6c0a22e4846a203d55bd09b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d39ae77baefc856b728d556cb11f50bc1eb9c1a50cfdf192b69d352692c68572"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b3e838b00b31ceb5902ea590408e08b6ec98bc71700b2c4f35e842e826204bb2"
+    sha256 cellar: :any,                 arm64_linux:       "141802f578a73c4e70d60c48e2a167a3a5621e3f1386055d821078b34a3814b7"
+    sha256 cellar: :any,                 x86_64_linux:      "2283e6dacc511641e6ba49ac97e86b76f5db2b2fd153f0ce7938dca10386a934"
   end
 
   depends_on "rust" => :build
