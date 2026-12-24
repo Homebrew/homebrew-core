@@ -1,18 +1,18 @@
 class Zvbi < Formula
   desc "Vertical Blanking Interval (VBI) decoding library"
   homepage "https://github.com/zapping-vbi/zvbi"
-  url "https://github.com/zapping-vbi/zvbi/archive/refs/tags/v0.2.46.tar.gz"
-  sha256 "817a26118e2654155ee761cd39414885986a4315fdb6617af5314090ddfffd10"
+  url "https://github.com/zapping-vbi/zvbi/archive/refs/tags/v0.2.47.tar.gz"
+  sha256 "e993da38cd10519e0f04b9b2d7ea39893078cc17459684b4fa01d8d19fff883a"
   license "GPL-2.0-or-later"
   head "https://github.com/zapping-vbi/zvbi.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8fe7c011bd76d6d8df3b7f8486c91fd1b46b5c65d57f31f5297e9e3c66e545aa"
-    sha256 arm64_golden_gate: "155d876fb904681a9a95ab7072c341ae82a0425320078664fe6e95726b21799f"
-    sha256 arm64_tahoe:       "d2bec4ffa3e7835411ec1661dd92ddedacb5b49b2b4aa3537657ff00507d90fb"
-    sha256 arm64_sequoia:     "dd3f630afe948a740915195ef9836aee07893cf1a4e21a8f34939eb372b65697"
-    sha256 arm64_linux:       "63772cf6df5e65fb32d0f3682b924ac4cc28f54f6a6034fd8e8ffa8c6b274a2a"
-    sha256 x86_64_linux:      "055ae4e06020a7103ee3bdcb28a70839900f746516c51f7b0b67c2b0f33bee8f"
+    manifest_sha256 "5a3c4ece92ae640062c45a8c77a09470e21b6ae287ad6e4a0c60f81d0beb3760"
+    sha256 cellar: :any, arm64_golden_gate: "dc7a694a29ba60cc23526692cb7b0de37172456bf4d3691adf2782c3bc134763"
+    sha256 cellar: :any, arm64_tahoe:       "f79e40135eff8254730ed59a350c148789610da04c282676a49ba150fa785296"
+    sha256 cellar: :any, arm64_sequoia:     "e318ab279993109aee0bf6d5a7e1db119a2b6c395152c572fc9e634dabc8105f"
+    sha256               arm64_linux:       "b42c46aa7621db632150ecc0e5f25ff85e32a8203b75020aa24b9d1a54a0e5e8"
+    sha256               x86_64_linux:      "22b4ebdad8a9d9db662c89d433acf1d1e3e04668326ec8bec4303423a5dc9ebf"
   end
 
   depends_on "autoconf" => :build
