@@ -7,14 +7,13 @@ class Mikutter < Formula
   head "git://mikutter.hachune.net/mikutter.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9cc0eb7c0873e764d157a9de69f6f953346cbce2c001a772d5b7a6272d9bca09"
-    sha256 cellar: :any,                 arm64_golden_gate: "6a499ea9a2fe473f16789cf449aa8de5368627e14df997e6a8675a542d1a57af"
-    sha256 cellar: :any,                 arm64_tahoe:       "7490c04f633cb2be02befd113c2808f4157c64d8e4916d84c2c8db1f531a4c2e"
-    sha256 cellar: :any,                 arm64_sequoia:     "6d80163010cc21ea16cac7c096b33a687c2616e6fbe6bba46b00aed1ff5b0819"
-    sha256 cellar: :any,                 arm64_sonoma:      "06fc511c670b0568aee83aae0cf53fcb6be315352eaf2812a4583db75a99747b"
-    sha256 cellar: :any,                 sonoma:            "64d58bcd68598dac0653ba362eb283ac2379cc07ccf4c460971788e679085ecc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5ff0a19b16293983110f8b9af06464a1aecf6322c185981a72a168e6184cd5fa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4bdc4b967cf1ae1fc24f59b9407a11b36b1cc9c53768015fad2f6625c4a686ed"
+    rebuild 1
+    manifest_sha256 "1520ba91e0211d69e97a6f09428c630fc545c2fdb43ec3a4d4be6aa7cfcbb506"
+    sha256 cellar: :any, arm64_golden_gate: "afda4b960351f54b82d5e8479f816bc572da5a9441f5d2a7e3e97e18fd377777"
+    sha256 cellar: :any, arm64_tahoe:       "48ad1a4d269c44b5502f47489d19fdf0d76290587acefd54f1ef9fd20cf99cc9"
+    sha256 cellar: :any, arm64_sequoia:     "cb73645d3c84fb1582ac65b531c6eb93c643a794dd1f7c2baba1bead7e46ca34"
+    sha256 cellar: :any, arm64_linux:       "07af8a73126699d818c020304e5cc2653f53d54318a90264f88021cc78f953cd"
+    sha256 cellar: :any, x86_64_linux:      "ab952a6ffcb37dc769343a0f8ac4aa28cbc7a12ef37ee67b90318c034507baa3"
   end
 
   depends_on "at-spi2-core"
@@ -46,8 +45,8 @@ class Mikutter < Formula
   # Keep the ruby-gnome stack in sync.
 
   resource "addressable" do
-    url "https://rubygems.org/downloads/addressable-2.8.6.gem"
-    sha256 "798f6af3556641a7619bad1dce04cdb6eb44b0216a991b0396ea7339276f2b47"
+    url "https://rubygems.org/downloads/addressable-2.9.2.gem"
+    sha256 "9117c7e7d6ee07230e75ce41fb9401ae55354dc654fcd0e862ba41d539e9a610"
   end
 
   resource "atk" do
@@ -56,8 +55,8 @@ class Mikutter < Formula
   end
 
   resource "cairo" do
-    url "https://rubygems.org/downloads/cairo-1.17.13.gem"
-    sha256 "8ca44023747de6c290e71657c4b826f500dc2996ec78759719c28a25757c05a9"
+    url "https://rubygems.org/downloads/cairo-1.18.5.gem"
+    sha256 "e57356141c91748061b10260e185735bd6e2288ab81ab300a6de3adfa270a623"
   end
 
   resource "cairo-gobject" do
@@ -81,13 +80,13 @@ class Mikutter < Formula
   end
 
   resource "fiddle" do
-    url "https://rubygems.org/downloads/fiddle-1.1.6.gem"
-    sha256 "79e8d909e602d979434cf9fccfa6e729cb16432bb00e39c7596abe6bee1249ab"
+    url "https://rubygems.org/downloads/fiddle-1.1.9.gem"
+    sha256 "1caf25cf1d98005b30de44dc6a5f9db7b3bc599e880a30596b9ecdc1376904e2"
   end
 
   resource "forwardable" do
-    url "https://rubygems.org/downloads/forwardable-1.3.3.gem"
-    sha256 "f17df4bd6afa6f46a003217023fe5716ef88ce261f5c4cf0edbdeed6470cafac"
+    url "https://rubygems.org/downloads/forwardable-1.4.0.gem"
+    sha256 "f1cd40cc9812937980e1c76f1aa053660990a7c9b6a98fc37d945468afcce838"
   end
 
   resource "gdk3" do
@@ -126,8 +125,8 @@ class Mikutter < Formula
   end
 
   resource "httpclient" do
-    url "https://rubygems.org/downloads/httpclient-2.8.3.gem"
-    sha256 "2951e4991214464c3e92107e46438527d23048e634f3aee91c719e0bdfaebda6"
+    url "https://rubygems.org/downloads/httpclient-2.11.0.gem"
+    sha256 "9ebadb93fa2815f1916932546db49dc03e85902af04deb2c4a6ddf7bbd54ea89"
   end
 
   resource "instance_storage" do
@@ -136,23 +135,18 @@ class Mikutter < Formula
   end
 
   resource "json" do
-    url "https://rubygems.org/gems/json-2.9.1.gem"
-    sha256 "d2bdef4644052fad91c1785d48263756fe32fcac08b96a20bb15840e96550d11"
+    url "https://rubygems.org/gems/json-3.3.2.gem"
+    sha256 "c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759"
   end
 
   resource "locale" do
-    url "https://rubygems.org/downloads/locale-2.1.4.gem"
-    sha256 "522f9973ef3eee64aac9bca06d21db2fba675fa3d2cf61d21f42d1ca18a9f780"
+    url "https://rubygems.org/downloads/locale-2.1.5.gem"
+    sha256 "1c6803e8aa6bdb2c29e91945d095050601bf6d58474993575adf6f3b89b32ef4"
   end
 
   resource "matrix" do
-    url "https://rubygems.org/downloads/matrix-0.4.2.gem"
-    sha256 "71083ccbd67a14a43bfa78d3e4dc0f4b503b9cc18e5b4b1d686dc0f9ef7c4cc0"
-  end
-
-  resource "observer" do
-    url "https://rubygems.org/downloads/observer-0.1.2.gem"
-    sha256 "d8a3107131ba661138d748e7be3dbafc0d82e732fffba9fccb3d7829880950ac"
+    url "https://rubygems.org/downloads/matrix-0.4.3.gem"
+    sha256 "a0d5ab7ddcc1973ff690ab361b67f359acbb16958d1dc072b8b956a286564c5b"
   end
 
   resource "memoist" do
@@ -160,15 +154,19 @@ class Mikutter < Formula
     sha256 "a52c53a3f25b5875151670b2f3fd44388633486dc0f09f9a7150ead1e3bf3c45"
   end
 
-  # needed by nokogiri
   resource "mini_portile2" do
-    url "https://rubygems.org/downloads/mini_portile2-2.8.5.gem"
-    sha256 "7a37db8ae758086c3c3ac3a59c036704d331e965d5e106635e4a42d6e66089ce"
+    url "https://rubygems.org/downloads/mini_portile2-2.8.9.gem"
+    sha256 "0cd7c7f824e010c072e33f68bc02d85a00aeb6fce05bb4819c03dfd3c140c289"
   end
 
   resource "moneta" do
     url "https://rubygems.org/downloads/moneta-1.6.0.gem"
     sha256 "73f4dfc690399b3e5093d36f3a07c2b2dc174e414fa8e14bd90ab82b2d9644c0"
+  end
+
+  resource "mutex_m" do
+    url "https://rubygems.org/downloads/mutex_m-0.3.0.gem"
+    sha256 "cfcb04ac16b69c4813777022fdceda24e9f798e48092a2b817eb4c0a782b0751"
   end
 
   resource "native-package-installer" do
@@ -177,8 +175,13 @@ class Mikutter < Formula
   end
 
   resource "nokogiri" do
-    url "https://rubygems.org/downloads/nokogiri-1.16.3.gem"
-    sha256 "498aa253ccd5b89a0fa5c4c82b346d22176fc865f4a12ef8da642064d1d3e248"
+    url "https://rubygems.org/downloads/nokogiri-1.19.8.gem"
+    sha256 "b0ad8493e2cadfa57aa0491661e163290e1620666d696b3ef046e1cf8e9c3f00"
+  end
+
+  resource "observer" do
+    url "https://rubygems.org/downloads/observer-0.1.2.gem"
+    sha256 "d8a3107131ba661138d748e7be3dbafc0d82e732fffba9fccb3d7829880950ac"
   end
 
   resource "pango" do
@@ -187,8 +190,8 @@ class Mikutter < Formula
   end
 
   resource "pkg-config" do
-    url "https://rubygems.org/downloads/pkg-config-1.5.6.gem"
-    sha256 "ca2b5afd09e580112f759e29c88bc033c6f226efd53d54924e5b101e8a3d9113"
+    url "https://rubygems.org/downloads/pkg-config-1.6.8.gem"
+    sha256 "7045fa6e185929fa7329f39c6fac934b0df70d643f3e0954c4a2e592355ea2e8"
   end
 
   resource "pluggaloid" do
@@ -197,29 +200,28 @@ class Mikutter < Formula
   end
 
   resource "prime" do
-    url "https://rubygems.org/downloads/prime-0.1.2.gem"
-    sha256 "d4e956cadfaf04de036dc7dc74f95bf6a285a62cc509b28b7a66b245d19fe3a4"
+    url "https://rubygems.org/downloads/prime-0.1.4.gem"
+    sha256 "4d755ebf7c2994a6f3a3fee0d072063be3fff2d4042ebff6cd5eebd4747a225e"
   end
 
   resource "public_suffix" do
-    url "https://rubygems.org/downloads/public_suffix-5.0.4.gem"
-    sha256 "35cd648e0d21d06b8dce9331d19619538d1d898ba6d56a6f2258409d2526d1ae"
+    url "https://rubygems.org/downloads/public_suffix-7.1.0.gem"
+    sha256 "065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9"
   end
 
   resource "racc" do
-    url "https://rubygems.org/downloads/racc-1.7.3.gem"
-    sha256 "b785ab8a30ec43bce073c51dbbe791fd27000f68d1c996c95da98bf685316905"
+    url "https://rubygems.org/downloads/racc-1.8.1.gem"
+    sha256 "4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f"
   end
 
-  # needed by atk
   resource "rake" do
-    url "https://rubygems.org/downloads/rake-13.1.0.gem"
-    sha256 "be6a3e1aa7f66e6c65fa57555234eb75ce4cf4ada077658449207205474199c6"
+    url "https://rubygems.org/downloads/rake-13.4.2.gem"
+    sha256 "cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701"
   end
 
   resource "red-colors" do
-    url "https://rubygems.org/downloads/red-colors-0.4.0.gem"
-    sha256 "2356eba0782ca6c44caa47645fbf942a2b16d85905c35c6e3f80d5ff0c04929a"
+    url "https://rubygems.org/downloads/red-colors-0.5.0.gem"
+    sha256 "0a33f603d1843035fe467485ba4461022e3b5a2de9a0f0371e7cc0939b99ad19"
   end
 
   resource "singleton" do
@@ -236,6 +238,8 @@ class Mikutter < Formula
     url "https://rubygems.org/downloads/typed-array-0.1.2.gem"
     sha256 "891fa1de2cdccad5f9e03936569c3c15d413d8c6658e2edfe439d9386d169b62"
   end
+
+  deny_network_access!
 
   def install
     (lib/"mikutter/vendor").mkpath
@@ -272,17 +276,13 @@ class Mikutter < Formula
       end
     end
 
-    File.open("Gemfile", "w") do |gemfile|
-      gemfile.puts gemfile_lines.join("\n")
-      # Unmarked dependency of atk
-      gemfile.puts "gem 'rake','>= 13.0.1'"
-    end
+    (buildpath/"Gemfile").atomic_write "#{gemfile_lines.join("\n")}\n"
     # mikutter's plugin Gemfile hard-pins gtk3 4.2.1, so Bundler will ignore
     # the updated vendored ruby-gnome resources unless we rewrite that pin.
     inreplace "plugin/gtk3/Gemfile", "'4.2.1'", "'4.3.6'"
     system "bundle", "config", "build.nokogiri", "--use-system-libraries"
     system "bundle", "config", "set", "--local", "path", "#{lib}/mikutter/vendor"
-    system "bundle", "install"
+    system "bundle", "install", "--local"
 
     rm_r("vendor")
     (lib/"mikutter").install "plugin"
