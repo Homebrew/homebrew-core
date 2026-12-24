@@ -9,12 +9,12 @@ class Gdown < Formula
   head "https://github.com/wkentaro/gdown.git", branch: "main"
 
   bottle do
-    manifest_sha256 "19756aa3e1f21e80671461eb2df6023f22f641139143bad0b2de8fb87e2203e2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d39093bed8060f024b7128c8df50c3775dbd78ea4fb4da35f69492ce01effe53"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d39093bed8060f024b7128c8df50c3775dbd78ea4fb4da35f69492ce01effe53"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d39093bed8060f024b7128c8df50c3775dbd78ea4fb4da35f69492ce01effe53"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "81527bf94c53b38fcbebed3dde07a8e903f20c8de858b3415c2351a56c98e3c7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "81527bf94c53b38fcbebed3dde07a8e903f20c8de858b3415c2351a56c98e3c7"
+    manifest_sha256 "b23e0cf77445f4f6b4fdf4a5d6e5c73cbefdab7364a35ff807f3ddb0f3240f8c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2562dad251fbc046919773d415814d2eb6959c44984addff3cdd1992129a78f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2562dad251fbc046919773d415814d2eb6959c44984addff3cdd1992129a78f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2562dad251fbc046919773d415814d2eb6959c44984addff3cdd1992129a78f5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5ff3a9f750edd5cbe161259c305e55eb082b9291e4881184001c18d046be6736"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5ff3a9f750edd5cbe161259c305e55eb082b9291e4881184001c18d046be6736"
   end
 
   depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
