@@ -1,8 +1,8 @@
 class Hugo < Formula
   desc "Configurable static site generator"
   homepage "https://gohugo.io/"
-  url "https://github.com/gohugoio/hugo/archive/refs/tags/v0.173.0.tar.gz"
-  sha256 "96d0f4033d872e4deda03d7a1dca73b130332f65a74e38cbb1ef327be5dd1f2d"
+  url "https://github.com/gohugoio/hugo/archive/refs/tags/v0.173.1.tar.gz"
+  sha256 "24622a8315d0d328ce27656cfa542e7afadb33e9d268230e111d3a1cbf1fae59"
   license "Apache-2.0"
   head "https://github.com/gohugoio/hugo.git", branch: "master"
 
