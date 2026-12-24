@@ -1,8 +1,8 @@
 class Mmark < Formula
   desc "Powerful markdown processor in Go geared towards the IETF"
   homepage "https://github.com/mmarkdown/mmark"
-  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.52.tar.gz"
-  sha256 "1426ebd52fb93af3837db9ed699c550366b69d60642b13e03d9edb96db21856f"
+  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.53.tar.gz"
+  sha256 "c963436ee332bf8d4f5a1563ea287a8222b5bb3727ecb6e53372540edfd4637c"
   license "BSD-2-Clause"
   head "https://github.com/mmarkdown/mmark.git", branch: "master"
 
@@ -15,12 +15,12 @@ class Mmark < Formula
   end
 
   bottle do
-    manifest_sha256 "8901bed38e79407b466d4e41dcb65981c187b3c7d89a756fb3e64b1f8d932036"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad90a22eef17a1d116260ae82698fbea5e4bbe3aa8e8bebe111a2c0f10923480"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad90a22eef17a1d116260ae82698fbea5e4bbe3aa8e8bebe111a2c0f10923480"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad90a22eef17a1d116260ae82698fbea5e4bbe3aa8e8bebe111a2c0f10923480"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1e20687452a6b1236dcdfb33b581a42bf6183cb372ad7e0b71fcda942ea039bc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "eb3399bca10dcafd5c4b342c055adcc183938687ee4db2fb70f903945b374fc1"
+    manifest_sha256 "50248f5d4df37477337a179dea95af52ce1f6b0ec97de80ac6aab576c689b23c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e7291e51947cf6d59cb37bd0940168d926021b69c7209ce7ba9382f8bcec0ce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e7291e51947cf6d59cb37bd0940168d926021b69c7209ce7ba9382f8bcec0ce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e7291e51947cf6d59cb37bd0940168d926021b69c7209ce7ba9382f8bcec0ce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "96ef35bccc385743d0875659d23cbd631c3d892aedb649d08e3628be9e469d73"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1b5272d0f3314eede8670edc7f5079142426029029ab32539e893756c9b44c69"
   end
 
   depends_on "go" => :build
