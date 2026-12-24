@@ -1,9 +1,9 @@
 class Passt < Formula
   desc "User-mode networking daemons for virtual machines and namespaces"
   homepage "https://passt.top/passt/about/"
-  url "https://passt.top/passt/snapshot/passt-2026_12_04.a39d958.tar.xz"
-  version "2026_12_04.a39d958"
-  sha256 "664e4c8dc7fddf7acc250685eeb39ab0fc4c9d4e3ea2ab135ec226f5d0864a50"
+  url "https://passt.top/passt/snapshot/passt-2026_12_23.4f22a85.tar.xz"
+  version "2026_12_23.4f22a85"
+  sha256 "2698ffd31210ebb101cfcae26b548b1de7f0876fc1c9b3926ccfd8c7d4624362"
   license all_of: ["GPL-2.0-or-later", "BSD-3-Clause"]
   compatibility_version 1
   head "git://passt.top/passt", branch: "master"
