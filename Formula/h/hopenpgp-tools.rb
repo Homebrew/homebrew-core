@@ -1,8 +1,8 @@
 class HopenpgpTools < Formula
   desc "Command-line tools for OpenPGP-related operations"
   homepage "https://hackage.haskell.org/package/hopenpgp-tools"
-  url "https://hackage.haskell.org/package/hopenpgp-tools-0.26.7/hopenpgp-tools-0.26.7.tar.gz"
-  sha256 "652197822f9ad53d4745c777753107e3982df275592a31a884afdb5fa10a5380"
+  url "https://hackage.haskell.org/package/hopenpgp-tools-0.27.0/hopenpgp-tools-0.27.0.tar.gz"
+  sha256 "35fea1d6f53f5d01efaf6884b6abae829b92c43055cc54e6e194ec55fbba920a"
   license "AGPL-3.0-or-later"
   head "https://salsa.debian.org/clint/hOpenPGP.git", branch: "main"
 
@@ -64,7 +64,7 @@ class HopenpgpTools < Formula
 
   test do
     message = "Hello world"
-    testing_key = shell_output("#{bin}/hop generate-key --profile=rfc4880 'Testing <testing@foo.bar>'")
+    testing_key = shell_output("#{bin}/hop generate-key --profile=experimental-p521 'Testing <testing@foo.bar>'")
     testing_cert = pipe_output("#{bin}/hop extract-cert", testing_key, 0)
     (testpath/"testing.key").write testing_key
     (testpath/"testing.cert").write testing_cert
