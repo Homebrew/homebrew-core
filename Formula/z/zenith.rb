@@ -1,8 +1,8 @@
 class Zenith < Formula
   desc "In terminal graphical metrics for your *nix system"
   homepage "https://github.com/bvaisvil/zenith/"
-  url "https://github.com/bvaisvil/zenith/archive/refs/tags/0.15.1.tar.gz"
-  sha256 "ffa3412c19e99f9ef691f86e4f9b1a342add2b0504bb3ea7f0b57daa17e4b731"
+  url "https://github.com/bvaisvil/zenith/archive/refs/tags/0.15.2.tar.gz"
+  sha256 "3e0d0a83f9f13d50dbdad325aa9614c14e8208c188d80c3979afcec249daee81"
   license "MIT"
   version_scheme 1
   head "https://github.com/bvaisvil/zenith.git", branch: "master"
