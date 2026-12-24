@@ -1,8 +1,8 @@
 class Nickel < Formula
   desc "Better configuration for less"
   homepage "https://nickel-lang.org/"
-  url "https://github.com/nickel-lang/nickel/archive/refs/tags/1.18.0.tar.gz"
-  sha256 "ddcac13684c1fc174a45e0e179ff4ef9433eb08f08bbf4b386dc722cf64ab2d5"
+  url "https://github.com/nickel-lang/nickel/archive/refs/tags/1.19.0.tar.gz"
+  sha256 "0217961804fe514c1fd2fb4bb4811a4ea750a571184271dfe682258961eaa02f"
   license "MIT"
   head "https://github.com/nickel-lang/nickel.git", branch: "master"
 
