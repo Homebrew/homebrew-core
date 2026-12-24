@@ -15,6 +15,9 @@ class Goresym < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "e207f00b56e1857d48d80ae680db6d6b2b1958fc10749de1b61bbc589d008155"
   end
 
+  deprecate! date: "2026-12-24", because: :repo_archived
+  disable! date: "2027-12-24", because: :repo_archived
+
   # TODO: unpin go@1.26 when goresym supports go 1.27
   # ref: https://github.com/mandiant/GoReSym/issues/90
   depends_on "go@1.26" => :build
