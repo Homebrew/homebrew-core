@@ -1,18 +1,18 @@
 class Ipapatch < Formula
   desc "CLI tool to patch iOS IPA files and their plugins"
   homepage "https://github.com/asdfzxcvbn/ipapatch"
-  url "https://github.com/asdfzxcvbn/ipapatch/archive/refs/tags/v2.1.4.tar.gz"
-  sha256 "027ff6ebfdb14db7f7a3dc62eef01b15265ad9655c1f41bd1f9c027a166434b4"
+  url "https://github.com/asdfzxcvbn/ipapatch/archive/refs/tags/v2.1.5.tar.gz"
+  sha256 "f7d84f1379ce4f56cf56518f09905853ab00d1b4bfe2eeadb444a060d799a77f"
   license "MIT"
   head "https://github.com/asdfzxcvbn/ipapatch.git", branch: "main"
 
   bottle do
-    manifest_sha256 "71b9967d9dbd2b15df8a12fa5ea49d150018a1e230e1e0465f83a65bcad45090"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21c67d0ddac49b50b044b7c45fa2d29bea4cc4e8b476e7b113337b32ea757635"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c0be6f7d32daea25cfe18624e6d21af003a9a29fc636d1e695f5223729e46c3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f3aa4662c13a7eb68c667d5b4872e5ada584afda7623d30e3ade74f7812f4181"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "db0f8c737a116ac750499b5d11633bf3821a407634d89cd4c49a566598620242"
-    sha256 cellar: :any,                 x86_64_linux:      "838016ac146e6c282ec27340a05b96d3de405a97b8e9be8f65208f4170011f4b"
+    manifest_sha256 "8a9c8875a96e827fd09608771e40c2e9be4fe07ae7a7f24af88203ce2d25e195"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fa7452f28ec413a258d82f2c8be9ab9d7b637d81fa55a824a7f56a0c335734a4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f9765b13b91c0f7431ed135be36ec31e0f8c80b2202111e2f8d5ddeaf475316d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "878cb64d1f4bb5563b15c47d6d6394c7c07780a4304e1a9af1b3039e196fc75b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cdb7177ece6ec9d3bc2361c0f484ea6866fada77093b6bbc6ab01b473a9b2223"
+    sha256 cellar: :any,                 x86_64_linux:      "c0d912cb2924b4bf107ade1d6c96874042096089b2a06b8ef2a63c67e0e16f11"
   end
 
   depends_on "go" => :build
