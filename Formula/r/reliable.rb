@@ -1,8 +1,8 @@
 class Reliable < Formula
   desc "Simple packet acknowledgement system for UDP-based protocols"
   homepage "https://github.com/mas-bandwidth/reliable"
-  url "https://github.com/mas-bandwidth/reliable/archive/refs/tags/v1.4.6.tar.gz"
-  sha256 "7c4a0750d64748f69cb1b05ebaf44e3037914b91bab622ac36ac90d0c2c271f5"
+  url "https://github.com/mas-bandwidth/reliable/archive/refs/tags/v1.4.7.tar.gz"
+  sha256 "e07854e8926fbb5d29d7798f0b59dee065d36d6432d0529ed9cfb0b7291c78ca"
   license "BSD-3-Clause"
   compatibility_version 1
 
