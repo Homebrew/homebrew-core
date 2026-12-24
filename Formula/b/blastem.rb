@@ -48,6 +48,8 @@ class Blastem < Formula
     sha256 "c84b2de1cbb87831795fe64a85c5d9a7002a766e3a7c30b0a2d7d5e99d878f49"
   end
 
+  deny_network_access!
+
   def install
     resource("vasm").stage do
       system "make", "CPU=m68k", "SYNTAX=mot"
