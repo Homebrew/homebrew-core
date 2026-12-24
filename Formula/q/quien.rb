@@ -6,14 +6,13 @@ class Quien < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "6e4e6545802aea57e30286e1db2a2d561d2fc343b7eefa427af73797ebf7a7f8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b036d1ad1027960f69d0a6e1fb2dc88f7e93de724aa48d6cca6a35975bfc27d3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b28b9ec48f4cacf36536d308bcd2fc3fd7fbe53f90b192f1e1e87de407fe1a64"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b28b9ec48f4cacf36536d308bcd2fc3fd7fbe53f90b192f1e1e87de407fe1a64"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b28b9ec48f4cacf36536d308bcd2fc3fd7fbe53f90b192f1e1e87de407fe1a64"
-    sha256 cellar: :any_skip_relocation, sonoma:            "7981d981302069d69296469a07f8e68bd5de60062f20c19786fa142d1d07c6c8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c530c8d14bbaab32a9165ab691aa79b7be5bcd94262c10a77b3aee0097d215d"
-    sha256 cellar: :any,                 x86_64_linux:      "3e78d26c5655431a493d535bf81351fefe38b028790b66d74a4497916247b6f9"
+    rebuild 1
+    manifest_sha256 "edc166c6f82bd1147c6b04c0b98d28649e58ba03b4ab4be0ffc755490e4fb67d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e40b074508e337a543d52dc951b629b00f24116b0f6f8b9ef9064185ba61bd62"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e40b074508e337a543d52dc951b629b00f24116b0f6f8b9ef9064185ba61bd62"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e40b074508e337a543d52dc951b629b00f24116b0f6f8b9ef9064185ba61bd62"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8c2fe6985ce0366beb44b182d0f82bfb4af8cd7bc9bc9b9e2bd60fd1b1aaaa80"
+    sha256 cellar: :any,                 x86_64_linux:      "70378c34f30e4afe93addc42bd4358a32d78bfe4372becfddf20ccecd342ab0e"
   end
 
   depends_on "go" => :build
@@ -26,6 +25,7 @@ class Quien < Formula
 
   def install
     system "go", "build", *std_go_args
+    generate_completions_from_executable(bin/"quien", shell_parameter_format: :cobra)
   end
 
   test do
