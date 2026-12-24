@@ -3,20 +3,20 @@ class KeeperCommander < Formula
 
   desc "Command-line and SDK interface to Keeper Password Manager"
   homepage "https://docs.keeper.io/en/privileged-access-manager/commander-cli/overview"
-  url "https://files.pythonhosted.org/packages/6e/7c/918369685b20f48a32527c8bf687f8d087f82b2e9d20bca260b938e680fe/keepercommander-18.2.0.tar.gz"
-  sha256 "7de13b08daac7d040d2bb812dd4f02c27bbd2e800a81c09a9d28b0a56dc1149e"
+  url "https://files.pythonhosted.org/packages/08/a6/4bf175408edd56b399088de73ad35795f247b84db4d5ea1edc96f8dc673e/keepercommander-18.2.1.tar.gz"
+  sha256 "93e72ba26f8a756da04f972df7bac59282cce0503d7932ba45ef511d4b092ff8"
   license "MIT"
   head "https://github.com/Keeper-Security/Commander.git", branch: "master"
 
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "a76ffc6d618379c081cab5ac6f90de59a550b3aa4ab759ceec38141ee30dce47"
-    sha256 cellar: :any, arm64_golden_gate: "9e45e1740f318e334a5d36a1c53dc8dc9e3d4b74a06cb1c6d3932e9c07c1f75c"
-    sha256 cellar: :any, arm64_tahoe:       "89582a5013daad27b82a003f5e62edbc7e78582417f384323e395c6b758659ab"
-    sha256 cellar: :any, arm64_sequoia:     "02e56d0dea0052f71863832c98b7cb6cff41780dc0992b2deddc6b6fba1d937b"
-    sha256 cellar: :any, arm64_linux:       "f6e34c7ca67318257b7017ab885a12fb741f0171c41e5386587351a834a0ea0e"
-    sha256 cellar: :any, x86_64_linux:      "2f86b2372aea0a817f53f253a125c1c9ec531a339fd4f367f56db5a2c781e685"
+    manifest_sha256 "445382c68ca0f9ebf158221c45a6b3b6c69cfa129e62693ed35eb740896ae436"
+    sha256 cellar: :any, arm64_golden_gate: "1d2237e6b9c4d3e1de183c9a41a51bcffa1b4e0256963523fd130897bcf23773"
+    sha256 cellar: :any, arm64_tahoe:       "d4d60b538356cf7a7cdacdd8d6f3bf9efff6bf6bb24a5ee5fdc6200c1601716c"
+    sha256 cellar: :any, arm64_sequoia:     "1231fbd3f25f7160bd4b3c4107af01b15aa55564fe61410fb1f09a00306752c6"
+    sha256 cellar: :any, arm64_linux:       "cee7eac322b129409baefb0415a782375a3c0557c1c8447224847bf13fc559ae"
+    sha256 cellar: :any, x86_64_linux:      "bbe0a7ac27c5ac5e3b8fc2a24685667c65fd02fb920cafd90f5df71d2b8c6c7f"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -162,8 +162,8 @@ class KeeperCommander < Formula
   end
 
   resource "linkify-it-py" do
-    url "https://files.pythonhosted.org/packages/3a/21/aeafa270264c3669b0b65014e56c23780b8c00f038af8db5f8a4ce0ac185/linkify_it_py-2.2.2.tar.gz"
-    sha256 "974aaec3a48b5045aa8f3416aeb0b8f54a39582216a8ec761e0bd2f67b090286"
+    url "https://files.pythonhosted.org/packages/eb/8a/96f4a7347bf753e2b383d4b6234ad3a913549015472884c85ff3705b6663/linkify_it_py-2.2.3.tar.gz"
+    sha256 "a0b0f5a80780d0898e414976c3f1aebba64247f2cdcefaa3f9565a8e1af7a767"
   end
 
   resource "markdown-it-py" do
@@ -227,8 +227,8 @@ class KeeperCommander < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyngrok" do
