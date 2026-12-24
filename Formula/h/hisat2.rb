@@ -24,6 +24,8 @@ class Hisat2 < Formula
 
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
     system "make"
     # Reject images so the glob does not pick up HISAT2*.png on
