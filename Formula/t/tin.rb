@@ -2,9 +2,9 @@ class Tin < Formula
   desc "Threaded, NNTP-, and spool-based UseNet newsreader"
   homepage "http://www.tin.org"
   # https://www.tin.org/mirrors.html
-  url "ftp://ftp.tin.org/pub/news/clients/tin/v2.6/tin-2.6.6.tar.xz"
-  mirror "https://sunsite.icm.edu.pl/pub/unix/news/tin/v2.6/tin-2.6.6.tar.xz"
-  sha256 "bf8a2ed051bc33d0bfce8bf2163ac80691c91ab3bbe380dce764481f0aae6338"
+  url "ftp://ftp.tin.org/pub/news/clients/tin/v2.6/tin-2.6.7.tar.xz"
+  mirror "https://sunsite.icm.edu.pl/pub/unix/news/tin/v2.6/tin-2.6.7.tar.xz"
+  sha256 "bfb87eed1f44b814e798921ef99ba02b532dc38c8ee313f4b8ec7274311fbc5f"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,14 +13,12 @@ class Tin < Formula
   end
 
   bottle do
-    manifest_sha256 "7b89cb353a2b30a3759bb1ce5f095ff59e05e6bf55485d7323d0b73e9a0dea13"
-    sha256               arm64_golden_gate: "0147d629fbba5edc645df0a3f912282a0f7be121b0c5a6a081890c110fa04a74"
-    sha256               arm64_tahoe:       "1e53cebb5c99bc1f13b9b9590fc9ccfd7e33b8bbcd46ab6c807fc36295d84a77"
-    sha256               arm64_sequoia:     "d8d5a7b775fecfaeb97fdece2f059f409b7480f0a91112c49aeb772cdd8430d1"
-    sha256               arm64_sonoma:      "5790b69677cb75e61db5042acab9155528e7d2f01e4c34fae15edd55d3b89532"
-    sha256               sonoma:            "cfce01383930442ad7b49ee9a876cb4057c2f10bab8bfddac4a83d7cb040651c"
-    sha256 cellar: :any, arm64_linux:       "be34926c521936f41c8f19c92390e35a1a638ce7c17d4377b3790c6773785d8a"
-    sha256 cellar: :any, x86_64_linux:      "d293199a9b2094581c28b0660be1e60c4b9342c578484668cf060a70ac7431c9"
+    manifest_sha256 "ef0eafba9067998626217d787d7388e5f681369267f1fec751ab0187ff7ab793"
+    sha256               arm64_golden_gate: "4ecc07fc96ba2efaca70a00e210242df18a9fea16107d095a277e742524b3e3a"
+    sha256               arm64_tahoe:       "77f7a05bfacab72c55269807e3fa2fe8515c1616b22464de28b34ae6f1bed846"
+    sha256               arm64_sequoia:     "fa09fcf565d924faa9cf60632992e80f14c09a7e272f2a04a6f68265d7e869c4"
+    sha256 cellar: :any, arm64_linux:       "306dddbf403232130e4ec43f1ef5bbe568c66655eb3a683ecdea73f108cb98a3"
+    sha256 cellar: :any, x86_64_linux:      "b415d34e05bd67187ba91275784f14a8da59eec1f465844610056668a5f4ff7d"
   end
 
   depends_on "pcre2"
