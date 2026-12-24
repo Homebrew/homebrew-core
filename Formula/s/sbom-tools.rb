@@ -1,18 +1,18 @@
 class SbomTools < Formula
   desc "SBOM multi-tool: diff, quality, compliance, vulnerability tracking, VEXes, etc."
   homepage "https://sbom.tools"
-  url "https://github.com/sbom-tool/sbom-tools/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "249607a385ae5feeb91637c047827480983b6580fd56cdbeae605de0640b9582"
+  url "https://github.com/sbom-tool/sbom-tools/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "938a550846b86778eb4d2255da79f794c14cece28f7e438f4da481c024dc121b"
   license "MIT"
   head "https://github.com/sbom-tool/sbom-tools.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a40d6fc4a09e89e0d1c1cb0791bf68987cbca4ab90abbf113144e8879109d19a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ec4f93834feef291420ce786cbfd3c2bd979ae3b1dc26b9d24042efcaf66ee43"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "16e47546e1be8f788f880c17c01eb4b7b655d7f2f89c98879966a496fe20fafa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd262e5b19b4c73ce402c345afa08047348f4c5ac5b2f5647a5a2b9f37712448"
-    sha256 cellar: :any,                 arm64_linux:       "9dbcbc3101387e29e3f85f8d3c20fb2a95dd1d7f7a32a99aa9bc2215343aaa52"
-    sha256 cellar: :any,                 x86_64_linux:      "54756796bc4accc036e6c067de800792c85b94212a332e06c1f6b234ef62ba47"
+    manifest_sha256 "39d59fe883e222cfc1761a7e394076d8d636cce919f31e7a7c9e1d55b26cc535"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2382a8eb5aa8d4875cbaf0c462e6fd4a868fdae204ed3e4b0a44ef1c22f0288d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4995da18c5e127ef374769fa4a5a7ce8f0d9fd3947517ce3d269d3eaa04546a1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e66c0f343b4dcd1fa6be9bc046d301863200b0f3e129fc8227ca14b444b3aea"
+    sha256 cellar: :any,                 arm64_linux:       "de8569a1732ee5e60fe6fe78b4414c86728afd12aa85ac6b344b2f4d43e319c9"
+    sha256 cellar: :any,                 x86_64_linux:      "fbfd16d36e6e1e3f9c6b26e0c49669f4d4535da40596ed9c0dbdf63e62e7384e"
   end
 
   depends_on "rust" => :build
@@ -58,7 +58,7 @@ class SbomTools < Formula
     JSON
 
     output = shell_output("#{bin}/sbom-tools diff old.cdx.json new.cdx.json --fail-on-vuln --output=json", 2)
-    expected_component_diff = { "added" => 1, "removed" => 0, "modified" => 1 }
+    expected_component_diff = { "added" => 1, "removed" => 0, "modified" => 1, "renamed" => 0 }
     assert_equal expected_component_diff, JSON.parse(output)["summary"]["components"]
     assert_equal 1, JSON.parse(output)["summary"]["vulnerabilities"]["introduced"]
 
