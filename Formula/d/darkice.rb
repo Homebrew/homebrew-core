@@ -11,12 +11,12 @@ class Darkice < Formula
   end
 
   bottle do
-    manifest_sha256 "bfdd5ffa2a726f5b3d58e3db91b7979ed32472f9f19ad3ecd9eca6b97d040399"
-    sha256 cellar: :any, arm64_golden_gate: "3e2ad7ac7851fe290c44dc0ddd56e5cc10fbe1b97a29cde85b9b524506624947"
-    sha256 cellar: :any, arm64_tahoe:       "97caade664f97a8c060a7a73d77ff6dfa85b3ec238236057fd8ec181b8efebbf"
-    sha256 cellar: :any, arm64_sequoia:     "0441a7852c8c5eee8c632d6e914951751bcd745200cc17c92ac0f7a5ded5d1fe"
-    sha256 cellar: :any, arm64_linux:       "c6d36958c48b40c4a7fc12efa6e593208ad93866a0dd9940c1fa82125d4a8753"
-    sha256 cellar: :any, x86_64_linux:      "483b6169faca771fb387d6d51afdd95428b20ee6b5ab89507c803976e54c5d4d"
+    manifest_sha256 "e325fa728f905e87bdcc7a6d9d70708398b7f39c697cfb0c3940ab76a75e50a2"
+    sha256 cellar: :any, arm64_golden_gate: "a2f6c63f8135f54f2f31a92c0dcfc98db5be947f4638fa7c023c3bfef4483a17"
+    sha256 cellar: :any, arm64_tahoe:       "ad9d89cb5900ea007e57d3e643f192c5b815292fe410489fd94d120750000817"
+    sha256 cellar: :any, arm64_sequoia:     "e32e73e07b9923948f1f61f6aad08d9615fe9114864e71bea9333224288b2b85"
+    sha256 cellar: :any, arm64_linux:       "a36764d5d30b4f075864e6dac6011d5da5b0e409744d7ae2104d8b4857e768be"
+    sha256 cellar: :any, x86_64_linux:      "6f8e534b49ba57f9d0a393dbebf9f2f2c223c0c1c282e5393f8613a33fab3711"
   end
 
   depends_on "pkgconf" => :build
