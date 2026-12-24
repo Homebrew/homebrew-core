@@ -1,8 +1,8 @@
 class Mold < Formula
   desc "Modern Linker"
   homepage "https://github.com/rui314/mold"
-  url "https://github.com/rui314/mold/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "1dee837e227b0c3f2661def602ef8ddc0b889ae5b1d28c1ddec5f29e08e5ceb5"
+  url "https://github.com/rui314/mold/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "316190e9f5cb3d022f530fd745da2f969d6fcbdc922c7fbd25416f0e608fb399"
   license "MIT"
   head "https://github.com/rui314/mold.git", branch: "main"
 
@@ -23,13 +23,16 @@ class Mold < Formula
     sha256 cellar: :any,                 x86_64_linux:      "7de8c9ae501d39f5e454e07543ecd6b4925b426730e03b648a5a79c638e43717"
   end
 
-  depends_on "rust" => :build
+  on_macos do
+    depends_on "rust" => [:build, :test]
+  end
 
   on_linux do
+    depends_on "rust" => :build
     depends_on "zlib-ng-compat"
 
     # Some arch-aarch64-* tests depend on Clang. For instance:
-    # https://github.com/rui314/mold/blob/v3.0.0/tests/arch-aarch64-tlsle-ldst.sh#L121
+    # https://github.com/rui314/mold/blob/v3.1.0/tests/elf/arch-aarch64-tlsle-ldst.sh#L121
     on_arm do
       depends_on "llvm" => :test
     end
@@ -42,15 +45,20 @@ class Mold < Formula
   end
 
   def install
-    ENV["MOLD_LIBDIR"] = opt_lib
-    system "cargo", "install", *std_cargo_args(path: "cli")
+    # Keep Homebrew's search paths out of the embedded `mold-wrapper.so`.
+    if !OS.mac? && (rpaths = ENV.delete("HOMEBREW_RPATH_PATHS"))
+      ENV.append_to_rustflags "-C link-arg=-Wl,-rpath,#{rpaths}"
+    end
 
-    # https://github.com/rui314/mold/blob/main/install-mold.sh
-    (lib/"mold").install "target/release/mold-wrapper.so" if OS.linux?
-    man1.install "docs/mold.1"
-    bin.install_symlink bin/"mold" => "ld.mold"
-    (libexec/"mold").install_symlink bin/"mold" => "ld"
-    man1.install_symlink man1/"mold.1" => "ld.mold.1"
+    system "cargo", "install", *std_cargo_args(path: "cli")
+    with_env(
+      PREFIX:     prefix,
+      LIBEXECDIR: libexec,
+      MANDIR:     man,
+      DOCDIR:     doc,
+    ) do
+      system "./install-mold.sh"
+    end
 
     pkgshare.install "tests"
   end
@@ -66,41 +74,38 @@ class Mold < Formula
     else odie "unexpected compiler"
     end
 
-    extra_flags = %w[-fPIE -pie]
-    extra_flags += %w[--target=x86_64-unknown-linux-gnu -nostdlib] unless OS.linux?
+    system ENV.cc, linker_flag, "test.c"
+    system "./a.out"
 
-    system ENV.cc, linker_flag, *extra_flags, "test.c"
-    if OS.linux?
-      system "./a.out"
+    if OS.mac?
+      # Avoid mixing macOS and iOS Simulator SDK headers.
+      ENV.delete "CPATH"
+
+      ENV["mold"] = bin/"ld64.mold"
+
+      tests = pkgshare.glob("tests/macho/*.sh")
+      # The full test suite may not finish within five minutes on older macOS
+      # versions, so we select a representative subset instead.
+      patterns = %w[
+        adhoc-codesign archive dead-strip dylib framework
+        hello lto objc rpath rust
+      ]
+      tests.select! do |t|
+        patterns.any? { |p| t.basename.to_s.include?(p) }
+      end
     else
-      assert_match "ELF 64-bit LSB pie executable, x86-64", shell_output("file a.out")
+      # The ELF tests invoke ./mold directly or select the linker with -B.
+      %w[mold ld].each { |name| ln_s bin/"mold", testpath/name }
+
+      arch = Hardware::CPU.arch.to_s
+      arch = "aarch64" if arch == "arm64"
+      tests = pkgshare.glob("tests/elf/*.sh")
+      tests.reject! do |t|
+        name = t.basename.to_s
+        name.start_with?("arch-") && !name.start_with?("arch-#{arch}-")
+      end
     end
 
-    return unless OS.linux?
-
-    cp_r pkgshare/"tests", testpath
-
-    # Remove non-native tests.
-    arch = Hardware::CPU.arch.to_s
-    arch = "aarch64" if arch == "arm64"
-    testpath.glob("tests/arch-*.sh")
-            .reject { |f| f.basename(".sh").to_s.match?(/^arch-#{arch}-/) }
-            .each(&:unlink)
-
-    inreplace testpath.glob("tests/*.sh") do |s|
-      s.gsub!(%r{(\./|`pwd`/|\$PWD/)?mold-wrapper}, lib/"mold/mold-wrapper", audit_result: false)
-      s.gsub!(%r{(\.|`pwd`|\$PWD)/mold}, bin/"mold", audit_result: false)
-      s.gsub!(/-B(\.|`pwd`|\$PWD)/, "-B#{libexec}/mold", audit_result: false)
-    end
-
-    # The `inreplace` rules above do not work well on this test. To avoid adding
-    # too much complexity to the regex rules, it is manually tested below
-    # instead.
-    (testpath/"tests/mold-wrapper2.sh").unlink
-    assert_match "mold-wrapper.so",
-      shell_output("#{bin}/mold -run bash -c 'echo $LD_PRELOAD'")
-
-    # Run the remaining tests.
-    testpath.glob("tests/*.sh").each { |t| system "bash", t }
+    tests.each { |t| system "bash", t }
   end
 end
