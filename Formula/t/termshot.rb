@@ -6,14 +6,13 @@ class Termshot < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f3a703d61419b4e665217c65c508d07600875d7b57806052f92deedc4ffaed01"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "173ecdf0e37df689651b2c6282a841e12bf806583eb946ffed94fe9dc8958d27"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9e84923bf4300c54e04efee620db1bde1ea367dcc0f2dfafba0c46b92dbaa4a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9e84923bf4300c54e04efee620db1bde1ea367dcc0f2dfafba0c46b92dbaa4a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "e9e84923bf4300c54e04efee620db1bde1ea367dcc0f2dfafba0c46b92dbaa4a"
-    sha256 cellar: :any_skip_relocation, sonoma:            "788fe895144017fafd44bb3df8973655f6ce930f28f814e677a06d9c2fd76c99"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e7a5aa03dfbc7a006bf75306ef8439d46d2f127437fee9498c0ab364234efe5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e3d0eb5a80ad7724cc0f400cf54403ecd7a0fd7cb5a3ca11442465b3eb83352a"
+    rebuild 1
+    manifest_sha256 "48f18ce6c42fdfcc945a9ba93844a09f52aff45a796e183d2b7e2cb8ea983da2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2715875532b6df8bff48b9e3d92f91f15d7e06bc95878bc5d642bb08328d715"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a2715875532b6df8bff48b9e3d92f91f15d7e06bc95878bc5d642bb08328d715"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a2715875532b6df8bff48b9e3d92f91f15d7e06bc95878bc5d642bb08328d715"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5c03fc098871f408eaed7018e2d03fc656bc1e4bc2265fd33136aec312b618ef"
+    sha256 cellar: :any,                 x86_64_linux:      "66ce00769b63a53a7dfeb472fb2b375c971bb45277ffb6c2c4eddc2c8e09accb"
   end
 
   depends_on "go" => :build
@@ -27,6 +26,7 @@ class Termshot < Formula
   def install
     ldflags = %W[-X github.com/homeport/termshot/internal/cmd.version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/termshot"
+    generate_completions_from_executable(bin/"termshot", shell_parameter_format: :cobra)
   end
 
   test do
