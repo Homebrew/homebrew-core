@@ -1,8 +1,8 @@
 class ZshPatina < Formula
   desc "Blazingly fast Zsh syntax highlighter"
   homepage "https://github.com/michel-kraemer/zsh-patina"
-  url "https://github.com/michel-kraemer/zsh-patina/archive/refs/tags/1.12.0.tar.gz"
-  sha256 "fb9e04ac4d10c0a5e136bf51d84a756367615a1864de16d272379dc07901fff6"
+  url "https://github.com/michel-kraemer/zsh-patina/archive/refs/tags/1.13.0.tar.gz"
+  sha256 "dd833f3ef505161bc04e470556e11b61bd990ca227489d27edc0099902726ef9"
   license "MIT"
   head "https://github.com/michel-kraemer/zsh-patina.git", branch: "main"
 
