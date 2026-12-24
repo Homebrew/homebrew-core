@@ -1,8 +1,8 @@
 class Doltgres < Formula
   desc "Dolt for Postgres"
   homepage "https://github.com/dolthub/doltgresql"
-  url "https://github.com/dolthub/doltgresql/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "5f49f6fc3cc6374593a4009959fc965d12eb4819dfd8a82ec87d8755aa2b18b2"
+  url "https://github.com/dolthub/doltgresql/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "ceb927fdbbe07f5800f4effb87c4c3b8a87da38dcbf2e1b842886233b8ef73c0"
   license "Apache-2.0"
   head "https://github.com/dolthub/doltgresql.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Doltgres < Formula
   end
 
   bottle do
-    manifest_sha256 "c110b946d3282843fd1863ebf9d2c73c45a0bf1714d094c6abd2bb245f9b497b"
-    sha256 cellar: :any, arm64_golden_gate: "cb0d6c95db67d77d4b10dbec6d8f3ef93db78279a9e2128da12c4ea7a2da3873"
-    sha256 cellar: :any, arm64_tahoe:       "f8e028d5d41871924bd4f299c49a4a57c93b66a6145db01616be7e34d55cb4ed"
-    sha256 cellar: :any, arm64_sequoia:     "5562efef56b1a73871c1631cc4fedbf4eafda584343c013d00df807cc1b5e520"
-    sha256 cellar: :any, arm64_linux:       "e1179f4e9621051e59190043e2f3df8fd1a3130d7a76d07df6babd59f9115234"
-    sha256 cellar: :any, x86_64_linux:      "9c9e641e164c2225bc4ff5fd2eb9e008467bf80daa94318561b721f22ee6f448"
+    manifest_sha256 "c01350e4f9a841205cc9ed2f1ecc8cf5d5d871db9e34cd50199afca66171d09d"
+    sha256 cellar: :any, arm64_golden_gate: "c44ae3c9444039a1be3552d80871983ad2a529ad0f704521659dfc96ab451ccd"
+    sha256 cellar: :any, arm64_tahoe:       "1c8ccb4dc254a519b4675d5acb2ddd13ea5e27332be24cf6cb78e4c6c0c121b0"
+    sha256 cellar: :any, arm64_sequoia:     "9e1f02cb67271f2cb3de3190b7c5e553872e942a67842bafe32c19697fcd0527"
+    sha256 cellar: :any, arm64_linux:       "36fd205f83502d321b80cc6722f6ac1fa35403cedabb608937b1f91a538ec5d0"
+    sha256 cellar: :any, x86_64_linux:      "f2f5292a8655460a7322229da38f46ece6dbd88062af4c9172ca54d8ab8e5c8f"
   end
 
   depends_on "go" => :build
