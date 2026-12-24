@@ -3,8 +3,8 @@ class Bittensor < Formula
 
   desc "SDK and command-line tool for the Bittensor network"
   homepage "https://subtensor.vercel.app/"
-  url "https://files.pythonhosted.org/packages/20/b2/5b1f7d1d85697047a0d92e1437858bd1de24b7eedcc472d91473923e1d4b/bittensor-11.3.16.tar.gz"
-  sha256 "9c375879dd78bcb2e324a4753620c006b112251edff18b5d3c36cf0ec6c94db4"
+  url "https://files.pythonhosted.org/packages/c9/11/b2c5f6a5beb027936700737828245e18f4ed58e7480310f75e8ca0cd8b00/bittensor-11.3.17.tar.gz"
+  sha256 "e8e29a44fd729ab54dfd0b5173a4ba673968f7c0b4076c93e99dff149eae6fe0"
   license "Apache-2.0"
 
   bottle do
@@ -37,8 +37,8 @@ class Bittensor < Formula
   end
 
   resource "bittensor-core" do
-    url "https://files.pythonhosted.org/packages/a1/24/b9435d7394b975a78753d74279a87e5568df3d02cec3f7d39837682435a8/bittensor_core-0.1.23.tar.gz"
-    sha256 "3db8465d8eac1ac8f154ba4b310dd34781491b9f723f7497dcd18090d5ab978a"
+    url "https://files.pythonhosted.org/packages/5e/4a/30f8ee942eb55bef410ab010b5f09ce711d19c7a7337c340a1f94dfd5b49/bittensor_core-0.1.24.tar.gz"
+    sha256 "586db32039dbe46b49be81b56086d3d402b3c7793bd07a713ab45def88e623c3"
   end
 
   resource "ckzg" do
@@ -117,8 +117,8 @@ class Bittensor < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyyaml" do
