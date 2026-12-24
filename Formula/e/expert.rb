@@ -1,8 +1,8 @@
 class Expert < Formula
   desc "Official Elixir Language Server Protocol implementation"
   homepage "https://expert-lsp.org"
-  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.6.tar.gz"
-  sha256 "3610c1ff33abd3b706a8b90689fb3ae16d817fbf75409a70a31f29291ebd504e"
+  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.7.tar.gz"
+  sha256 "742f0253518a956be95d612181f7925cd125c894d8969f713fc80471c6c81bf6"
   license "Apache-2.0"
   head "https://github.com/expert-lsp/expert.git", branch: "main"
 
@@ -37,11 +37,6 @@ class Expert < Formula
   def install
     ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
     system "just", "install", "--prefix=#{prefix}"
-
-    # Use brewed ca-certificates PEM file instead of the bundled copy
-    cacerts = libexec.glob("expert/lib/*/priv/engine_source/apps/engine/deps/castore/priv/cacerts.pem").fetch(0)
-    rm cacerts
-    cacerts.make_relative_symlink Formula["openssl@4"].pkgetc/"cert.pem"
   end
 
   test do
