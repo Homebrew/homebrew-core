@@ -1,20 +1,19 @@
 class Coreutils < Formula
   desc "GNU File, Shell, and Text utilities"
   homepage "https://www.gnu.org/software/coreutils/"
-  url "https://ftpmirror.gnu.org/coreutils/coreutils-9.12.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz"
-  sha256 "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
+  url "https://ftpmirror.gnu.org/coreutils/coreutils-9.13.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz"
+  sha256 "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9"
   license "GPL-3.0-or-later"
-  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "53036d0aab593271b1a6e975040d0f02d612b929232703de9e0e2a81650c04cd"
-    sha256 arm64_golden_gate: "3230dfda5ec735db8f69a113518a68f8f375f929178cab7c69f618c2606aae9d"
-    sha256 arm64_tahoe:       "38e01cd05410c44aa21fac5ae1700164771cd2028a9e1506f07a743b53a7b73d"
-    sha256 arm64_sequoia:     "c845a8ad8933ec45614e331e4f861862a4766a716ea7c13ee102e50a056c7792"
-    sha256 arm64_linux:       "51e6c759ba3872c59a82610c429bfa343926c48e7f4296bb6a1a23b863545ea2"
-    sha256 x86_64_linux:      "4a261303ec2ac867e77e32b156306fb9f27781a4a5cce754d4e9f249882a00db"
+    manifest_sha256 "b8d00e5810728dfc8a0a8bff44ffb61c3a9fce8585a00c29a0e86dd62df4b7ac"
+    sha256 arm64_golden_gate: "3626196400717f0d79433fb2adb7f0e222392abaaf8fe6695d2d8c2ee3a5412d"
+    sha256 arm64_tahoe:       "87097060c0d7efb71427c7fbcde94c37b37590bcaf3c7ebb51e50818bcd2596d"
+    sha256 arm64_sequoia:     "dc102476d12a38edea4be40347f64e317680ba921b39f89d2eb668f74023c3b2"
+    sha256 arm64_linux:       "3e60e7401cc583bcfba53dea33a81fadcf25bff3851642d62e5d3d5b5e629f6d"
+    sha256 x86_64_linux:      "5bcb2e334c05c84004a3902e4789c17deca3dbfd6684f23cdcc454788e8ee425"
   end
 
   head do
@@ -52,17 +51,6 @@ class Coreutils < Formula
   # https://github.com/Homebrew/homebrew-core/pull/36494
   def breaks_macos_users
     %w[dir dircolors vdir]
-  end
-
-  # GNU coreutils-9.12 added quoting to 'env' and 'printenv'. This has caused
-  # some unforeseen issues in some invocations. Use a patch from upstream which
-  # only quotes when standard output is not a terminal. See the following
-  # mailing list discussion:
-  # https://lists.gnu.org/archive/html/coreutils/2026-09/msg00061.html
-  patch do
-    url "https://github.com/coreutils/coreutils/commit/782a1e5bc2090212273bb731dceee2cc2a071e54.patch?full_index=1"
-    sha256 "d93cf338341d9418522a637e3c99c4211a25a967d0cffd2f036fd18871f15e35"
-    type :backport
   end
 
   deny_network_access!
