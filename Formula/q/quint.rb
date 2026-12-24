@@ -1,8 +1,8 @@
 class Quint < Formula
   desc "Core tool for the Quint specification language"
   homepage "https://quint-lang.org"
-  url "https://registry.npmjs.org/@informalsystems/quint/-/quint-0.35.0.tgz"
-  sha256 "138ca6a9447bf485675e986c44388d1ba0bf06d9b7791023214faf4d63ceed7e"
+  url "https://registry.npmjs.org/@informalsystems/quint/-/quint-0.35.1.tgz"
+  sha256 "67280b5b6146db616885c38247a4fca7e1262d20f300879ee02c64d9df13a362"
   license "Apache-2.0"
 
   bottle do
