@@ -7,12 +7,12 @@ class Eleventy < Formula
   head "https://github.com/11ty/eleventy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e70a2cdd04e2753939e04c008e2520ee604ad1135e88a5c0b7e3682308f8d8de"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f02e15084980c11ec300406f294a6b2eb63bcc4110558a036ef4b9995bd24ac7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f02e15084980c11ec300406f294a6b2eb63bcc4110558a036ef4b9995bd24ac7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f02e15084980c11ec300406f294a6b2eb63bcc4110558a036ef4b9995bd24ac7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "046c7437fdacdac85801a69e59ec5f7b33bc434d17f4080fb98a2c78d5666e15"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "046c7437fdacdac85801a69e59ec5f7b33bc434d17f4080fb98a2c78d5666e15"
+    manifest_sha256 "c6ad1f46b1278e06b1b3f03fa0f01cf253f77ea75653bb34e5430453c22cf02f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b20b9153236e137cef6fe5fff59dd232ca8003d1e0077ccbc49cf7b902299bda"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b20b9153236e137cef6fe5fff59dd232ca8003d1e0077ccbc49cf7b902299bda"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b20b9153236e137cef6fe5fff59dd232ca8003d1e0077ccbc49cf7b902299bda"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "81bbdef21bfa2daf521a69addb0f95ef7ebb96a266e95e180c7c032e2517560f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "81bbdef21bfa2daf521a69addb0f95ef7ebb96a266e95e180c7c032e2517560f"
   end
 
   depends_on "node"
