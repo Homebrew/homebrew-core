@@ -1,8 +1,8 @@
 class Renovate < Formula
   desc "Automated dependency updates. Flexible so you don't need to be"
   homepage "https://github.com/renovatebot/renovate"
-  url "https://registry.npmjs.org/renovate/-/renovate-45.47.4.tgz"
-  sha256 "2969257c3ac6aa93e80cc79000d9500c9b7eef511545ca20e7ceb386267df2fe"
+  url "https://registry.npmjs.org/renovate/-/renovate-45.49.5.tgz"
+  sha256 "184405b70d9421aa76ff679e8c35aa8eeec4b6cc4d2b7520f3f28a9409116b43"
   license "AGPL-3.0-only"
 
   livecheck do
