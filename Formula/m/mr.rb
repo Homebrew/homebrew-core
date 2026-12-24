@@ -7,9 +7,8 @@ class Mr < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "c2ceba3ae67ef0ca983f55b824308fc4de5201c525aa51a091f32393b08b3788"
-    sha256 cellar: :any_skip_relocation, all: "4013ab94225c8eafc1aa48b1b9b18220a7051eb8da0b98798b8dc99fd0266730"
+    manifest_sha256 "5f109b9ee198c1c70782f4997746734a1e53197bccb8d917680beca9fe19304a"
+    sha256 cellar: :any_skip_relocation, all: "ad0c86e33c47f6c98fb42d4ee1ae7dcd81deeb341c6864927f3be6fbc04c948d"
   end
 
   # Use brewed pod2man to ensure consistent output between platforms
