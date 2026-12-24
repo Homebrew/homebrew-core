@@ -1,8 +1,8 @@
 class Coder < Formula
   desc "Tool for provisioning self-hosted development environments with Terraform"
   homepage "https://coder.com"
-  url "https://github.com/coder/coder/archive/refs/tags/v2.39.8.tar.gz"
-  sha256 "e1d46440a7d026a3fed2d75224eadbd19669a2a0a9015169992842195a4b3b46"
+  url "https://github.com/coder/coder/archive/refs/tags/v2.39.9.tar.gz"
+  sha256 "85b245048aaa3999726b6ce6675c78210c1ffd7d191eae01469fae1c803f517e"
   license "AGPL-3.0-only"
   head "https://github.com/coder/coder.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Coder < Formula
   end
 
   bottle do
-    manifest_sha256 "ed3b28e49cc6c34321bc0449273351802e7f0cef8df5badc73f5d67928526859"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24fe111c5101a2f957973bfe6998041e815da34dd4e7eff020b621f03ff64976"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1b8381935ab7e1e237b725fabaf60fe5d98defe86442c0c1b684bbc29eece38e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4edf322df6a866638d8a98b8cc2225a124d2ac76f80b3f5a77b88577d2d87e7c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6f9935729d3239960c9938a349d251aee76454def36fa430ae0f2eda3131a27a"
-    sha256 cellar: :any,                 x86_64_linux:      "28ac274266347318c9149e50879084143dd65dbad4ca5caa11ae93a72ee9c121"
+    manifest_sha256 "c4487194dee548237c142d21b940de42058d66474cf6a38e812a95f9a5afc08c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6054412cdd351cc608e0354044b3b660d28516cb7487de3086525b517c73ab0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c05c009c3e85255b73d9eb5aa5cfc5297a7678173802f1e73a034a5df3412895"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e6c7598e7e2d7ed12105671d5fa562c372518910df2e29a911c0dffd069ade8c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c2756549cfba6985d9f58fa50a82884b0bf7d042359b066035114411faca6f70"
+    sha256 cellar: :any,                 x86_64_linux:      "56f6956d22e0fd944de2fa3ae520c77f3d0cc41144fee708f580c314f118ba40"
   end
 
   # TODO: unpin go@1.26 when coder supports go 1.27
