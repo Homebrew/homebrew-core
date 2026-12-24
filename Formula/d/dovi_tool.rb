@@ -1,8 +1,8 @@
 class DoviTool < Formula
   desc "CLI tool for Dolby Vision metadata on video streams"
   homepage "https://github.com/quietvoid/dovi_tool/"
-  url "https://github.com/quietvoid/dovi_tool/archive/refs/tags/2.3.4.tar.gz"
-  sha256 "15b5cb68b3598e51ca968316443c9fb9597b6230e9d692cb4e641d54505a97ec"
+  url "https://github.com/quietvoid/dovi_tool/archive/refs/tags/2.3.5.tar.gz"
+  sha256 "5061e55adf40437fb0ea476c525c515b944df395921efc7f167f7a17d7ac3d0e"
   license "MIT"
   compatibility_version 1
   head "https://github.com/quietvoid/dovi_tool.git", branch: "main"
