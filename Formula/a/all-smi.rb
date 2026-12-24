@@ -1,8 +1,8 @@
 class AllSmi < Formula
   desc "GPU monitoring tool for NVIDIA/Jetson/Apple Silicon/Tenstorrent"
   homepage "https://github.com/lablup/all-smi"
-  url "https://github.com/lablup/all-smi/archive/refs/tags/v0.31.1.tar.gz"
-  sha256 "d9149c774e9b3e6598d35dc3c6b2c3e231f651f710f1344bde00b6266fe4c42f"
+  url "https://github.com/lablup/all-smi/archive/refs/tags/v0.31.2.tar.gz"
+  sha256 "3f935a05f1b7d7a620ff7faa2647b18c5e75f83e854fc03923e8955c1a936819"
   license "Apache-2.0"
   head "https://github.com/lablup/all-smi.git", branch: "main"
 
@@ -15,12 +15,12 @@ class AllSmi < Formula
   end
 
   bottle do
-    manifest_sha256 "acdc1610daaf6d0f5c28c73293cb741a567076f4b898ddb778aec2a537033afc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bddeeb2d99066971c7e2a14ea5278e348ba35893bdee778ddb4646fb0a6f38fe"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6a145f6b67689f55fd0e4085735acd80bae8586e0a2dbfad841825d0fdf8fc0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17c72929669e64f9c0632c5b0616847ae73cf52248fa3f660b8946835e1d7a4d"
-    sha256 cellar: :any,                 arm64_linux:       "926fd524d2e429b9907b52ccd55b44c9e916d31fd061538df1afb987563d86db"
-    sha256 cellar: :any,                 x86_64_linux:      "238da93546dc64c2a98e7a92c7024ee96138250aff8669109e3a4049afc1767c"
+    manifest_sha256 "0b5e46c3d31150351bc9598e0d51fdc619f575201a380442dd9f14f3e9c9ef58"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b1b2702be7dded2edcdd20b9084ae0e26d993e77be2f730a4f8f4072052cf5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "245757fced6a64a7adf2db709731cece9249040ae5c0837d384710c693fb94dc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7dda3291d9ff175d886f53db851d30e0e840c28dbf5467ff7a0c027a649a1ad1"
+    sha256 cellar: :any,                 arm64_linux:       "e5e71c3c9b7c9d8346f1f6303e2eef8096b7f5734f1e9b6301c01aaa8968a943"
+    sha256 cellar: :any,                 x86_64_linux:      "26d7b5df1c987e0611e16ccbd81a8a4f03e23d17ed872f7bf958fc081a0fe3f8"
   end
 
   depends_on "rust" => :build
