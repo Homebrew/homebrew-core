@@ -1,18 +1,18 @@
 class Tgrep < Formula
   desc "Trigram-indexed grep for fast regex search in large codebases"
   homepage "https://github.com/microsoft/tgrep"
-  url "https://github.com/microsoft/tgrep/archive/refs/tags/v1.3.3.tar.gz"
-  sha256 "0c752653af67b440dd1220a706f1fc163e08b9c835c00c814f2a5516f9f61de3"
+  url "https://github.com/microsoft/tgrep/archive/refs/tags/v1.3.4.tar.gz"
+  sha256 "e12eaae1c42410533da3ddcfe45c2cab5d9d2f4092801a065e40831eccdf5e83"
   license "MIT"
   head "https://github.com/microsoft/tgrep.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1f1282cd9275b640323ef0f18978a3c1a59e5126c997257d1d2f22d14455f185"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7693ccf9b0e5ef6b0306e35ba3fc01dbcb8189db586afe1d1b7488c60e32abd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b7fca95590ae46d67191eec6e960ba2b69951bdd4721894ddd4b0bcd5852bf0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "861dc6ca63be453f9cb197fc3f52b1a2a50594ec9dfc730dd9e975eeb8059403"
-    sha256 cellar: :any,                 arm64_linux:       "f34dbdb86f9e19601cd34765d64525c3ec06e8f57e9cff43770cb8f4dc457f39"
-    sha256 cellar: :any,                 x86_64_linux:      "867c19a53188e924b203e9995373f016de9cff7edc77c31567bd365e7734dcbd"
+    manifest_sha256 "a4bd4bded05afe294f396519ad01d8da764ddbc01a45c31df33f71844d913079"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a74e99eb8305ff76c9f1dbb396ad2abfbc56eb68c2baeb50ab86cf20cb6ae762"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9ff0c7e84e2409b9e153d026d2c6305ac6c5ab7da2274afbbafc62e6cce7f7f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e7e38569b145cb6f18ee03027d4b79314b32e8e60ccb9093e88f4d56a9ccec9"
+    sha256 cellar: :any,                 arm64_linux:       "098ef50b153ef6c88a7cd0840393ae6d8f4c369f42d038afa283cdfa2c67d1b8"
+    sha256 cellar: :any,                 x86_64_linux:      "99f440c49ef57ac86d8bb1a1c6ec0465a528717b4f3c4ed58721cb9b0827415a"
   end
 
   depends_on "rust" => :build
