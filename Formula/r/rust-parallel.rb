@@ -1,8 +1,8 @@
 class RustParallel < Formula
   desc "Run commands in parallel with Rust's Tokio framework"
   homepage "https://github.com/aaronriekenberg/rust-parallel"
-  url "https://github.com/aaronriekenberg/rust-parallel/archive/refs/tags/v1.25.1.tar.gz"
-  sha256 "a47dc1809c96b0316d2d717481fc84a88e8b0f00b90bcb8ec37c876014c453fc"
+  url "https://github.com/aaronriekenberg/rust-parallel/archive/refs/tags/v1.26.0.tar.gz"
+  sha256 "c79d2b25f147c52ab34e095268224f502d6a98169b6524441613f370d1ddd77f"
   license "MIT"
 
   bottle do
