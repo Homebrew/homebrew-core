@@ -1,8 +1,8 @@
 class Hledger < Formula
   desc "Easy plain text accounting with command-line, terminal and web UIs"
   homepage "https://hledger.org/"
-  url "https://github.com/simonmichael/hledger/archive/refs/tags/2.0.tar.gz"
-  sha256 "577fd10ed72edc9bef94b4f4beb4ea636fd7c8a8f002b2d655d542b7ce662d78"
+  url "https://github.com/simonmichael/hledger/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "e13ead02e23980405a097f67534353a4b04d1ecf9ba3b0a0d1c2bb328b1eed70"
   license "GPL-3.0-or-later"
   head "https://github.com/simonmichael/hledger.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Hledger < Formula
   end
 
   bottle do
-    manifest_sha256 "68b69bc4fb140da48bf6f92c0daee9b836738e844b91e8d31243e20920002be3"
-    sha256 cellar: :any, arm64_golden_gate: "f634fe3302226778a81a93978a05c11f7db13013bd309b0f211c326bd0e8e1f5"
-    sha256 cellar: :any, arm64_tahoe:       "53f6f194fa805b44555b79c157f4fd2d9b6873589d512a1fc95368f9b2cd80cf"
-    sha256 cellar: :any, arm64_sequoia:     "07cfa78e58272b07664bb6997c2eba05a14ccb0dd993b488df45ea18835401d2"
-    sha256 cellar: :any, arm64_linux:       "e5a160d05aa710fdf9674f66ff79f68a1339246c7e717cf66af821ce027f7de2"
-    sha256 cellar: :any, x86_64_linux:      "75709d9573919735f14b35583ef3b9f0f5796c245ba2f06fc5cdfded8307f9df"
+    manifest_sha256 "bca904d16b06ecf6e045236a80bad86c342898d156fc6c24ad316a94aaa6ffc9"
+    sha256 cellar: :any, arm64_golden_gate: "20364670a7a7ba02abc712c0fec62d69169993a75a2d238d69da7aab2a5e39af"
+    sha256 cellar: :any, arm64_tahoe:       "6e19afd53e792eed4d94f5eb8f6da6b5127fa58092718a3fb0327a9790562da1"
+    sha256 cellar: :any, arm64_sequoia:     "fd0d69f5bfb8571ad1e6580786e37d21be97ab5ca6c668bdef3dc73c5848ecf8"
+    sha256 cellar: :any, arm64_linux:       "447302324b9657b0f3660c9c7cc1a525912ed2de55e819649e97a8c45c851ebe"
+    sha256 cellar: :any, x86_64_linux:      "bc96405a30f6c26c39910c5ab1b2ec46eeb4125573310d3e50413333c5cca753"
   end
 
   depends_on "ghc" => :build
