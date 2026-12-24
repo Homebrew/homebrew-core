@@ -1,8 +1,8 @@
 class VitePlus < Formula
   desc "Unified toolchain and entry point for web development"
   homepage "https://viteplus.dev"
-  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.11.1.tar.gz"
-  sha256 "45492facc6b43d99adf6ad549eb6bd2b49345ee3b72bce61a4612608fadddbc8"
+  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "1917e31c00add4918a56d9c502c29f36d9af2aa67edfeafce91fbfee7cf8dbc8"
   license "MIT"
   head "https://github.com/voidzero-dev/vite-plus.git", branch: "main"
 
@@ -38,8 +38,8 @@ class VitePlus < Formula
 
   resource "vite" do
     url "https://github.com/vitejs/vite.git",
-        revision: "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
-    version "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
+        revision: "1fe551f1c791a0495f9a32ad041f88d9a4680203"
+    version "1fe551f1c791a0495f9a32ad041f88d9a4680203"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -51,8 +51,8 @@ class VitePlus < Formula
 
   resource "oxc-node" do
     url "https://github.com/oxc-project/oxc-node.git",
-        revision: "41c81c3d543446724507d60415b98d5bc137e8db"
-    version "41c81c3d543446724507d60415b98d5bc137e8db"
+        revision: "2792491121db09ba654cfa9b764eeb640e00826a"
+    version "2792491121db09ba654cfa9b764eeb640e00826a"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
