@@ -8,12 +8,12 @@ class Coreutils < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "53036d0aab593271b1a6e975040d0f02d612b929232703de9e0e2a81650c04cd"
-    sha256 arm64_golden_gate: "3230dfda5ec735db8f69a113518a68f8f375f929178cab7c69f618c2606aae9d"
-    sha256 arm64_tahoe:       "38e01cd05410c44aa21fac5ae1700164771cd2028a9e1506f07a743b53a7b73d"
-    sha256 arm64_sequoia:     "c845a8ad8933ec45614e331e4f861862a4766a716ea7c13ee102e50a056c7792"
-    sha256 arm64_linux:       "51e6c759ba3872c59a82610c429bfa343926c48e7f4296bb6a1a23b863545ea2"
-    sha256 x86_64_linux:      "4a261303ec2ac867e77e32b156306fb9f27781a4a5cce754d4e9f249882a00db"
+    manifest_sha256 "b8d00e5810728dfc8a0a8bff44ffb61c3a9fce8585a00c29a0e86dd62df4b7ac"
+    sha256 arm64_golden_gate: "3626196400717f0d79433fb2adb7f0e222392abaaf8fe6695d2d8c2ee3a5412d"
+    sha256 arm64_tahoe:       "87097060c0d7efb71427c7fbcde94c37b37590bcaf3c7ebb51e50818bcd2596d"
+    sha256 arm64_sequoia:     "dc102476d12a38edea4be40347f64e317680ba921b39f89d2eb668f74023c3b2"
+    sha256 arm64_linux:       "3e60e7401cc583bcfba53dea33a81fadcf25bff3851642d62e5d3d5b5e629f6d"
+    sha256 x86_64_linux:      "5bcb2e334c05c84004a3902e4789c17deca3dbfd6684f23cdcc454788e8ee425"
   end
 
   head do
