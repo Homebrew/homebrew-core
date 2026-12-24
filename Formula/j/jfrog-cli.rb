@@ -15,12 +15,12 @@ class JfrogCli < Formula
   end
 
   bottle do
-    manifest_sha256 "13f4c56c1cace3e7bbed9bc66615c372dd747494041fda637d556f0d56587ec9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a142515a8ac2ee450ae67d53fcd41974602ba4de507c42b69a8be0fdf7f6e345"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a142515a8ac2ee450ae67d53fcd41974602ba4de507c42b69a8be0fdf7f6e345"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a142515a8ac2ee450ae67d53fcd41974602ba4de507c42b69a8be0fdf7f6e345"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c70a167ed740e140e2b3ab7baa8d5521d600674f55f1828d61752911d53aa2d6"
-    sha256 cellar: :any,                 x86_64_linux:      "38a74746b5258560b1886a8c15d5b19164a4fe04ee4ece91f7d7725990c4c3d8"
+    manifest_sha256 "76d85031b0ffccbee1ef29d50ee51f7adc1a5f2fb6e2cce885de074e2d35648e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d63b27aabd46778df7b299119633074a2d9dc1fcf828dbdab1dc0118593289e9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d63b27aabd46778df7b299119633074a2d9dc1fcf828dbdab1dc0118593289e9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d63b27aabd46778df7b299119633074a2d9dc1fcf828dbdab1dc0118593289e9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b067268685d766b8bb407dc764ffd99e95e01544a4c28c20af99a8754284c9e"
+    sha256 cellar: :any,                 x86_64_linux:      "e2a5157e7b5dd671b41d0286dddcf2c3fd7b505cce7629bc024f966c5088a66f"
   end
 
   depends_on "go" => :build
