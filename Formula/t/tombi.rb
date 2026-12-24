@@ -1,8 +1,8 @@
 class Tombi < Formula
   desc "TOML formatter, linter and language server"
   homepage "https://github.com/tombi-toml/tombi"
-  url "https://github.com/tombi-toml/tombi/archive/refs/tags/v1.12.3.tar.gz"
-  sha256 "7d301d3fd9a39b806a88f2b96100a0899935ef68126595c3b3f42538e3c5ceac"
+  url "https://github.com/tombi-toml/tombi/archive/refs/tags/v1.12.4.tar.gz"
+  sha256 "03bcbf1c304a0578426da4353774a31c6b6002e07175df61f042cda69d7d7fcc"
   license "MIT"
   head "https://github.com/tombi-toml/tombi.git", branch: "main"
 
