@@ -1,21 +1,18 @@
 class Sfcgal < Formula
   desc "C++ wrapper library around CGAL"
   homepage "https://sfcgal.gitlab.io/SFCGAL/"
-  url "https://gitlab.com/sfcgal/SFCGAL/-/archive/v2.3.0/SFCGAL-v2.3.0.tar.gz"
-  sha256 "5f6aa1838e5ae31523ebf410cde0240b7a88d7e062b7ffff945e4fae2aaba0fa"
+  url "https://gitlab.com/sfcgal/SFCGAL/-/archive/v2.3.1/SFCGAL-v2.3.1.tar.gz"
+  sha256 "b71cff531cf3a500e56e90d7102cb6c60c940952d7de9a5fbd6b813d16584389"
   license "LGPL-2.0-or-later"
-  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "33ba046c60f516166c1059a52a53ec4aebb5cb4ae656bd0b593916c226c6aded"
-    sha256 cellar: :any, arm64_golden_gate: "2074a64bbff4044ce3a5077b638fa2e850cbc6db25b19e7c46a61980dae1036a"
-    sha256 cellar: :any, arm64_tahoe:       "db74c9aca42ddbe59b08e178673d939fe9f8a6ad5b6c88fa3f091fa31beeb30c"
-    sha256 cellar: :any, arm64_sequoia:     "5025298f7c948a1032271d10dab015ca661a2142573c005cfe89958c8d6f8454"
-    sha256 cellar: :any, arm64_sonoma:      "a4b5d99028fbc0ce19aa4bbff6166c3472f5ec53e0e2b22747ca14b2535e9bd9"
-    sha256 cellar: :any, sonoma:            "98d28a19be0ab74b4e81f3a32be12f392cb6a9dd995418a6a9a750b62f7f29b2"
-    sha256 cellar: :any, arm64_linux:       "218dfcd3098a775a7308c5e6054ff31a1453b93bab71a82c3a151f12db53cb2a"
-    sha256 cellar: :any, x86_64_linux:      "631f71a2b0cb80fa65a9f222ddff8cde1bb9096ee0b5df4cc765131e845414be"
+    manifest_sha256 "2f691fd795714632c56e3435a8c14646d8fcc89c95ce8734dafb009fd8dc4f95"
+    sha256 cellar: :any, arm64_golden_gate: "07c6e98fc3f88ecc7a5d3ca566d3a15c0a3a09a90903e02bc9cebf603d3eeaff"
+    sha256 cellar: :any, arm64_tahoe:       "bffcf652d672f94ec23122eb279b8e7714a2d4be1c2871d785bac7544e8e3b32"
+    sha256 cellar: :any, arm64_sequoia:     "4c8149263e76b819a0bac1e70830d8becc6a8edbba77cbe3f49937712ec75238"
+    sha256 cellar: :any, arm64_linux:       "bf4a91b39d49e4a7361933f2f992fde65e911fd9e4e5c838b9a0e87fe51c8e28"
+    sha256 cellar: :any, x86_64_linux:      "3f4aa9be158a4aa5a31e3332a290bb9b3b3a100025b504c27fb9429d1e16d813"
   end
 
   depends_on "cmake" => :build
