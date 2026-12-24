@@ -7,12 +7,12 @@ class Tfsort < Formula
   head "https://github.com/AlexNabokikh/tfsort.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b5111387e72cc9436b84aad03ca80ce6fb0405b2b0c71a288560e387ba03ea7a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de5251b6a93495470952bfdeb5cca5089c38a228c3407b21eb3ee61757f965c6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de5251b6a93495470952bfdeb5cca5089c38a228c3407b21eb3ee61757f965c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de5251b6a93495470952bfdeb5cca5089c38a228c3407b21eb3ee61757f965c6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1d96c8b4174f1c0df829d0222599201a3702d199441ced54202aedf7d308da25"
-    sha256 cellar: :any,                 x86_64_linux:      "026af88ad09b5451ffe19f5a99a7163eeb60c681502fa100b9f8fa00ca9fcafb"
+    manifest_sha256 "b874a338c884cd1c5c198ba8de6fc6367833cb70330ba503924b18bbd620be7a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "091eaa42871a806e4426436e48687b611e35a774c9ae8c2ecfcfd0a7bfe30525"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "091eaa42871a806e4426436e48687b611e35a774c9ae8c2ecfcfd0a7bfe30525"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "091eaa42871a806e4426436e48687b611e35a774c9ae8c2ecfcfd0a7bfe30525"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "45f9a9d67bff87b658f876ca0f0b7889138ba06972b311d98783280c8f3b479b"
+    sha256 cellar: :any,                 x86_64_linux:      "be951f841237edd01f13a0df3ae15f2a90219ab0cfdf9cadee8bd00e7744ce16"
   end
 
   depends_on "go" => :build
