@@ -7,12 +7,13 @@ class Msgvault < Formula
   head "https://github.com/kenn-io/msgvault.git", branch: "main"
 
   bottle do
-    manifest_sha256 "86f0989953d6c09bb1964eebdff06f40b178cf9375c174ff0da584018f8a14cc"
-    sha256 cellar: :any, arm64_golden_gate: "4a568842a745e47c727ca9feea59b9400316c60ccb4229e7f0472f460e7ad7d4"
-    sha256 cellar: :any, arm64_tahoe:       "0ac8976dc0b9d7b88786488d4f83708c960559a3b79741981d4fed42983f2920"
-    sha256 cellar: :any, arm64_sequoia:     "ccb1decd38bba3657fd4debfd9a91f7c89989710829c7eb45631f90ef06ccd99"
-    sha256 cellar: :any, arm64_linux:       "264d2d64cfe87fd938c84358473fb1b7e5ac14e94acc35457607b771232372eb"
-    sha256 cellar: :any, x86_64_linux:      "2465b1ac3774d0bc0e8c0fbb81925f519cb2b0bba43b85b2a8bb7d05dcdc508a"
+    rebuild 1
+    manifest_sha256 "2aaa618dc0d1403c5f08c1fb9e3e7717e892513b3c2347bd01bc007ea11f3e21"
+    sha256 cellar: :any, arm64_golden_gate: "f202a77b1a9bb6719fb8f7df58f5d7cff8e3ccc9c93f7cd6a4cb0f2abf422948"
+    sha256 cellar: :any, arm64_tahoe:       "fcbd3a82de1c762f1be3fca36e09a68b601f9cab9330e4c6b9f416a84d8543ac"
+    sha256 cellar: :any, arm64_sequoia:     "d0db06b4d9ae373f3b92992ee239583281eca49137c72d75805d9a2347beeaa8"
+    sha256 cellar: :any, arm64_linux:       "aed94beb1ee5a776d20d68d36ffbf9cc4988e773fa66657d4340a3b67888b8ee"
+    sha256 cellar: :any, x86_64_linux:      "83e76e2e902f78dea1fe91da4c74e881e8797e07a0c060ec9225339dceef8281"
   end
 
   depends_on "bun" => :build
