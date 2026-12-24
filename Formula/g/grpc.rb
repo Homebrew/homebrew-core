@@ -2,6 +2,7 @@ class Grpc < Formula
   desc "Next generation open source RPC library and framework"
   homepage "https://grpc.io/"
   license "Apache-2.0"
+  revision 1
   compatibility_version 8
   head "https://github.com/grpc/grpc.git", branch: "master"
 
@@ -35,12 +36,12 @@ class Grpc < Formula
   end
 
   bottle do
-    manifest_sha256 "b3d976dba3da15decab7bcbac9cc6a3708731884e4074c5165306ff92118ed19"
-    sha256 cellar: :any, arm64_golden_gate: "ffca07d69a07e6d71864145527fa21a909bf7bccf74900302ede0e958f741bac"
-    sha256 cellar: :any, arm64_tahoe:       "27a76b93cacf604cf0fe3af7d1050463f0e2947dc7c78653da29e65266567188"
-    sha256 cellar: :any, arm64_sequoia:     "75ecef8191fedbfac4bca89f7b5850556e445649b899aa71d258af251a80dcf5"
-    sha256               arm64_linux:       "8be1e1350a3f79a52165680d98c3aae7e39ccbdedd46921225c6c34671632877"
-    sha256               x86_64_linux:      "2c5afdfd66c9776423a60e84729bcc3f3b8a1b43aee91b86f92a54fdaded721b"
+    manifest_sha256 "cb07702e79294e14b75bb6a171fdbd460c7e2eaa7080f99ce7bc3a1a1990e01a"
+    sha256 cellar: :any, arm64_golden_gate: "a6694b971f50d0fdb2f0eaab9c0b8a63e4f81b06e25de0273313e5560ed0525c"
+    sha256 cellar: :any, arm64_tahoe:       "c7f53fc93b8132909ca3a29e1477e33b84a67dc33c5e0d05db870104968f161f"
+    sha256 cellar: :any, arm64_sequoia:     "c0fecc59526962a3be617c1e4894368503df8c091edf2377958b896da0e91d1a"
+    sha256               arm64_linux:       "264e08f0cc369d356ead8c1448c2f5ab4b045ee5092fdf45832228ec8f6a7f7b"
+    sha256               x86_64_linux:      "7414641a87554e154f8c3897faa5746e79b3234ecc2f1863c9313806db95c1c3"
   end
 
   depends_on "cmake" => :build

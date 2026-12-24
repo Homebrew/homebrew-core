@@ -9,6 +9,7 @@ class Katago < Formula
     "MIT",
     "CC0-1.0", # g170 resources
   ]
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -17,12 +18,12 @@ class Katago < Formula
   end
 
   bottle do
-    manifest_sha256 "b797bf8d4fa27af1a6934d67f17f151a02afda12c0b46d7a47bbed606801b807"
-    sha256 cellar: :any, arm64_golden_gate: "b7b0a72fa515871dbcb871f43cf9f6f9311e63705b97fc3c1bf3dae257503987"
-    sha256 cellar: :any, arm64_tahoe:       "8a48b4ffad1e724bdf96d1604a4dfa26aeccf2a47922144fff0bc177220401eb"
-    sha256 cellar: :any, arm64_sequoia:     "74b50b31fa72937e7adad86c03e8cce120d4e9ab2b17c0af0fcc57098a86526b"
-    sha256 cellar: :any, arm64_linux:       "f1649f6b123cb9e4e717efde6c63ff12b5155e2a1b518745ecba160aed69ac97"
-    sha256 cellar: :any, x86_64_linux:      "3934958489c85387cf5c3685855f94e95d645e8b361ab6b910fe3f9534a6b93d"
+    manifest_sha256 "9686c1db6ac687bc5b1e8a6e6643238d44c8477cc2799a364bd4c72943d92e25"
+    sha256 cellar: :any, arm64_golden_gate: "3074df778977cdf62353c2d33076045c79c3a0df08f01c78e3095c6d1cc4b3b3"
+    sha256 cellar: :any, arm64_tahoe:       "2c2254e5a81543afed7bec9e2ccf1d8f1fa087b6037d62402adc7c8ecd658fba"
+    sha256 cellar: :any, arm64_sequoia:     "bde2d2ab4f8378a29f8b43225c483cb03cca9530c8a2eeb9d76aa98866734af3"
+    sha256 cellar: :any, arm64_linux:       "a5c713ea2cd4d13d6a29dcfe0709d8e638b39777db591fa5a98301c9c584b575"
+    sha256 cellar: :any, x86_64_linux:      "ea07f196d8a03d59c3d9c88fbd7fbf2367e0bdfb9f6a86de56910160e7fe18ac"
   end
 
   depends_on "cmake" => :build

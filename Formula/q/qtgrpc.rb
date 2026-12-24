@@ -10,7 +10,7 @@ class Qtgrpc < Formula
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # qtgrpcgen; qtprotobufgen
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
+  revision 2
   compatibility_version 1
   head "https://code.qt.io/qt/qtgrpc.git", branch: "dev"
 
@@ -19,12 +19,12 @@ class Qtgrpc < Formula
   end
 
   bottle do
-    manifest_sha256 "6d81414158e9d602e4177374cc6da5c418d6a6cea66c0bb0c330e6c789366fc2"
-    sha256 cellar: :any, arm64_golden_gate: "6578419c63f697ca765bddb9acd47b393713fd60057a7dc430bfc321508429dc"
-    sha256 cellar: :any, arm64_tahoe:       "908ef78a1c172aa03f8ee863e29a900b9e9dacdb300398b99c4dbd92796a7274"
-    sha256 cellar: :any, arm64_sequoia:     "3e32026c8f4bc9a48f5f13d2ec3bc2c4d0c9e71dd5c08fa9da078fa81ed1075a"
-    sha256 cellar: :any, arm64_linux:       "7684c7221447a417afc1f8f352fbaa59e8252215fb7de50f5ee8700831417f75"
-    sha256 cellar: :any, x86_64_linux:      "26dcb8a894225ba2a929bf76187ba5f0fe783c72699e2ca05f7552698da92ef0"
+    manifest_sha256 "c34691352aae64f4f4e2f70f62f9f1a336529eee7cc90a8e2987324ff11c6b97"
+    sha256 cellar: :any, arm64_golden_gate: "608d50bc6ddd77ff3ba51cef02d5bd9d588ad25fe1ac43652f9dca48bded4f45"
+    sha256 cellar: :any, arm64_tahoe:       "5c18fbf7e354d711fd543435208be5fbae9a1dd13ac331ce6d3a0e3d7a796c57"
+    sha256 cellar: :any, arm64_sequoia:     "0955ac678789835c647f3f076ccc134c5698abf84ad79b6c60ed079ec705a1d5"
+    sha256 cellar: :any, arm64_linux:       "b660fb390588c529cff7a117bf5d0451f5e3278de244bf5f8f6df336d79ebbaa"
+    sha256 cellar: :any, x86_64_linux:      "8bb07f7c1841cb4e3024fb4cd02a43e9acef03ad76316315574ac809941a8dba"
   end
 
   depends_on "cmake" => [:build, :test]

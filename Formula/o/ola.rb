@@ -2,7 +2,7 @@ class Ola < Formula
   desc "Open Lighting Architecture for lighting control information"
   homepage "https://www.openlighting.org/ola/"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 19
+  revision 20
   head "https://github.com/OpenLightingProject/ola.git", branch: "master"
 
   stable do
@@ -26,12 +26,12 @@ class Ola < Formula
   end
 
   bottle do
-    manifest_sha256 "6b6fa444b6f8b8fc5600c4b0fa9546320f4794b088edba64ad74e48f97fa41ba"
-    sha256 arm64_golden_gate: "9be948ef6b5d44b71d0ffdbab2809a1bc716a81790072a21bf9036d0bdea4191"
-    sha256 arm64_tahoe:       "02b660d2954b38845b57296722acb0f338e446cfb6f92dab70d6322100c78ab9"
-    sha256 arm64_sequoia:     "e1c908f5480ff07c94cb59967fe9200437b3b9b9bbd12b569891cb298ddc3ed9"
-    sha256 arm64_linux:       "2f259cd641a5c06dd66ddb51cbe35aca4877a5127ea212497b2d4a196fd9937f"
-    sha256 x86_64_linux:      "eef20fcafce9373d686311ccb11d3d7dc6e4e5d1a4e457e4efb94198f049b17e"
+    manifest_sha256 "bc9c17b4f0e690535ff1ec3e15228f06af8e401971654f3c77bbf0385c7171fd"
+    sha256 arm64_golden_gate: "7a2c482935681b6f4f147d2402ed6357221bdb4fab9d9546f21c560268ac4c15"
+    sha256 arm64_tahoe:       "f89bb69b0cbc2a5d7047b13eb82f5c5f4892275b832e11a17537d678e7e62b73"
+    sha256 arm64_sequoia:     "6b0c88218b9612dd4c0327cffbdf46133e5e0f2a2f59bc5f123fff6c679515e3"
+    sha256 arm64_linux:       "61ff641dead5cfc6fdfa4d7c9fb7fcb1120652306afee9b72200a908cc15f2ec"
+    sha256 x86_64_linux:      "add3f1b0b5a8f29ec9f0e9a3a230a3a098df4e8c30c1ea7bc1ecca8ce6228d0b"
   end
 
   depends_on "autoconf" => :build

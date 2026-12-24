@@ -4,15 +4,15 @@ class EtcdCppApiv3 < Formula
   url "https://github.com/etcd-cpp-apiv3/etcd-cpp-apiv3/archive/refs/tags/v0.15.4.tar.gz"
   sha256 "4516ecfa420826088c187efd42dad249367ca94ea6cdfc24e3030c3cf47af7b4"
   license "BSD-3-Clause"
-  revision 57
+  revision 58
 
   bottle do
-    manifest_sha256 "afc8a00a898dbc9100c43c5f4f6d79a3eccec4ea417b11a25ef7999c3bdd9fc5"
-    sha256 cellar: :any, arm64_golden_gate: "49b3371e0f5d63cdb293677cb0968fba2590bdf288a03e3b741cd76b9f13a3d3"
-    sha256 cellar: :any, arm64_tahoe:       "41b810ce8d7024aa5a22c5bb412e35c992eaff1d10ac0240f79d01fe5ffc7213"
-    sha256 cellar: :any, arm64_sequoia:     "2bd48ebf2bb8a81a4aec1815f013aff5e6a67a106596f22e692e866e1511f7ed"
-    sha256               arm64_linux:       "c6bc95f9042baffb81e69b2fbebbe0cd7d51ec764948d94036cbe5360afe6756"
-    sha256               x86_64_linux:      "3971f5ac1f0066f86689ef9c17dd6805560b10affe868bba12189d22d74a7a41"
+    manifest_sha256 "328fbe57e4d968e71a9e22ecae6ca85fc936d61dd2cb232f6caa623f27bd1052"
+    sha256 cellar: :any, arm64_golden_gate: "ecb2de63865c192c231a7da4b9fd21dedd9edd0d43c9a59d4490587fdbf015cb"
+    sha256 cellar: :any, arm64_tahoe:       "9b41bf05027de96b6515288334def9d30def632cba08787ecfdab3129c9e8bb6"
+    sha256 cellar: :any, arm64_sequoia:     "a0bd1d3d066a2497b35590af2eb5c7bcce85eeadb718885fc7856719351aa283"
+    sha256               arm64_linux:       "12ddceafdcf42d8b872a81166b214591a30f5442e3536d7312a58d8a5cdedafe"
+    sha256               x86_64_linux:      "c5d3d4cbc692d081f5020fd85af2f1f583567bdeae2706211839dafbf2fd8b8f"
   end
 
   deprecate! date: "2026-06-12", because: "needs deprecated cpprestsdk"

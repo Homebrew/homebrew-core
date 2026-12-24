@@ -1,10 +1,10 @@
 class Protobuf < Formula
   desc "Protocol buffers (Google's data interchange format)"
   homepage "https://protobuf.dev/"
-  url "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protobuf-37.0.tar.gz"
-  sha256 "d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d"
+  url "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protobuf-37.1.tar.gz"
+  sha256 "860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61"
   license "BSD-3-Clause"
-  compatibility_version 8
+  compatibility_version 9
 
   livecheck do
     url :stable
@@ -12,12 +12,12 @@ class Protobuf < Formula
   end
 
   bottle do
-    manifest_sha256 "c9868af9b28cec7aa5f8b3607c1d6f1700f816d72da76d57cabb21a99a914eea"
-    sha256 cellar: :any, arm64_golden_gate: "f14884903d2bc45c9ed4597dd440450ed6a64cf5364d02125bb722522427cbad"
-    sha256 cellar: :any, arm64_tahoe:       "75f6a07ed13cb59fe63caf06aeb5f6116f75ee01971ffc5ba43cab2ce04b7904"
-    sha256 cellar: :any, arm64_sequoia:     "4bf61778f460509b74ef61dbe7378497cdedb28f5005a695a7687361621e6e54"
-    sha256               arm64_linux:       "6c4265c80f0b25a27d05bbab066898f9f93c80a336e8ceea55f260908e61d177"
-    sha256               x86_64_linux:      "d05ea70bdcf38d2631672b530fce7deb5807cd981929a073489b244bfe44af86"
+    manifest_sha256 "4785babe71494865600a12f3e6059330872db68cf4b5234438023da7ac79e768"
+    sha256 cellar: :any, arm64_golden_gate: "75c14aa482eab830d447570875c313d4677b14a464d9bc6f4802e7d49100c82b"
+    sha256 cellar: :any, arm64_tahoe:       "406d6fc1e7c6ab7352af24187abf5e18fa3173bc1c7d671d90f8fa11a8be87f4"
+    sha256 cellar: :any, arm64_sequoia:     "0147e50c7ac70e259acc6dd342c5c8009651dda3ca7786d49bad24bb7da9ef1a"
+    sha256               arm64_linux:       "38500372e0daa2e31afa2c7d19c32c820d6ba0ae41ecac520fc4ad34605fd299"
+    sha256               x86_64_linux:      "ac12007260fc2c9dc586fecb85438ac6cd96ddf799cdeb0c7eb0fd7f3d6c3ee3"
   end
 
   depends_on "cmake" => :build

@@ -4,16 +4,16 @@ class Ncnn < Formula
   url "https://github.com/Tencent/ncnn/archive/refs/tags/20261020.tar.gz"
   sha256 "968d8d8e65ccadc803322f8238736176e0f9c929fcf484895f58a63e6b227127"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   head "https://github.com/Tencent/ncnn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9a589a9d212a3fcfb17fbdb4db0cd1c817c5e049face1bd8c4a81aa91703834f"
-    sha256 cellar: :any, arm64_golden_gate: "4340fa41e3aa5e50effe215df7d8dbc4e3464f492545dc928c5c9ad8e9f1898b"
-    sha256 cellar: :any, arm64_tahoe:       "dde55697e63eb31083760a5733e5883895c9ba3709d77ae0127226df24f33c0a"
-    sha256 cellar: :any, arm64_sequoia:     "a195c8a2a0392b4617d0bb77704873ff5bd2c2032d55c80dc3a764ac6a21a860"
-    sha256               arm64_linux:       "4f80ac73b1fe1ac22e4b22feace976f161f827aebcda8cc3609916c39b28305c"
-    sha256               x86_64_linux:      "b577d2c5f31d3d82d0b19e2621f3df6a4b4eb99a89d809c24cb342a624da320e"
+    manifest_sha256 "669f23e98e96d9d17be425ba2d8dd1e20fce8bf9686eb6f1260ea84f30635a3f"
+    sha256 cellar: :any, arm64_golden_gate: "567f922424ebeeba4f86d53de8b5d814112996b9512ca11e34bb3206b0025d55"
+    sha256 cellar: :any, arm64_tahoe:       "16b700c7e7ffced08629cd96d822919ed85b7188e9d5de708b294f9be86940a1"
+    sha256 cellar: :any, arm64_sequoia:     "3c77c08dd856fd4c50c3ffd37ace1fa98834911282150d3ab9af453b838c06ba"
+    sha256               arm64_linux:       "6ead4df9867f1b615755687e92b50eb4ac91f19ccc05406250c05c56ac94b5c9"
+    sha256               x86_64_linux:      "d433776bc5cbecd3251c1650bf0ff89fc13c5e8040d8d7912be308794e6adad1"
   end
 
   depends_on "cmake" => :build

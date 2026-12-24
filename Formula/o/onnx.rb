@@ -4,15 +4,16 @@ class Onnx < Formula
   url "https://github.com/onnx/onnx/archive/refs/tags/v1.24.0.tar.gz"
   sha256 "d3ff16e69f07de9ee1447a219cf13a8a7bc20037dacf96426c22f62d2bd2eb7f"
   license "Apache-2.0"
+  revision 1
   compatibility_version 2
 
   bottle do
-    manifest_sha256 "d1532dc9bf9ea48fd0d127f7525a6f7017f3cb9ee7c2f2457e8989dfbfc73fd3"
-    sha256 cellar: :any, arm64_golden_gate: "f3618d84211ed75c4b46a2e76541a1162ec64a56d78beeb6e754792b66380c78"
-    sha256 cellar: :any, arm64_tahoe:       "c1ca0b206acfd8a104c3d18f5622f358fa4ad0d4531a6cd2e86b4d9a372005e7"
-    sha256 cellar: :any, arm64_sequoia:     "6dfb514d0d1e2226bad47c2c4e49ad03549bab0cc634e5c33d0590319324221c"
-    sha256 cellar: :any, arm64_linux:       "90dbafd59e9ff7a19c06975e8dd55565f100fda46b6c1430e3aa72056d2da878"
-    sha256 cellar: :any, x86_64_linux:      "21987c220ea3ab92fd5d58de6a830c77de717bb3c90ffde56da9018c1929aa37"
+    manifest_sha256 "01f0318b8b314b4ac2443c40269c95ddfd55eb36a7bfb578be1355b69eb2f630"
+    sha256 cellar: :any, arm64_golden_gate: "8a9befc5fb5ee01fae2c3033ab3668ad5e2924e2d1855a689a7e0c0ca66cd088"
+    sha256 cellar: :any, arm64_tahoe:       "ce8d557abb5a8f478c36928c8043be40aab713b70f3289a40ae510466c575b83"
+    sha256 cellar: :any, arm64_sequoia:     "398f507920186d8f5532d8ef838dff9bbc5aa6d7bb507a914ecc5a68715984d9"
+    sha256 cellar: :any, arm64_linux:       "f96484e0460d3827a1a9ec80b214a8b35e66164d1d3bc3c7d05f5488e0682c1d"
+    sha256 cellar: :any, x86_64_linux:      "7f5baae4462362e9effc11f1f1269b58493d4c491db5259d61b847880b97b313"
   end
 
   depends_on "cmake" => [:build, :test]

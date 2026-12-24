@@ -4,7 +4,7 @@ class Netdata < Formula
   url "https://github.com/netdata/netdata/releases/download/v2.13.1/netdata-v2.13.1.tar.gz"
   sha256 "324f459aca8e9d7112c13c17aa8621d7b8f68d68016cf2840c13d3468859d869"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
 
   livecheck do
     url :stable
@@ -13,12 +13,12 @@ class Netdata < Formula
   end
 
   bottle do
-    manifest_sha256 "c665aec8693f29ddf38094488fbf39764909fd0e5c4d361031538b7e3ff19d6b"
-    sha256 arm64_golden_gate: "0bc4d6a992186a7b071d1ad2807352ff2cb43e7b383b45f1cb4ae783183ddfce"
-    sha256 arm64_tahoe:       "3072fdf56f585159716afa123ef2434599cf9a6aa21a353e34b0b7708cde0ad8"
-    sha256 arm64_sequoia:     "73ac340d2d92416489bd25abe8a6c2779ce38d923443926cc466c147f5118f80"
-    sha256 arm64_linux:       "7d02cc73a97427f63f60adda34d846480a3e79267515f04c6cdba1e1e9677f20"
-    sha256 x86_64_linux:      "5f169431a4839dd78beb142ec13c2289ddd72b22e9e4f707bdc487b4bb81f5e4"
+    manifest_sha256 "03d87037892e1a06f7f2a4c9f09cce68dd9db88fd80ec92c771c162757924c2f"
+    sha256 arm64_golden_gate: "889dbf851f6e9f4b868219e1212252deefcf8fec260fefb2f40679e833e64150"
+    sha256 arm64_tahoe:       "7fe65c5121ed84a7102e93ef41bc545e16095dd1ecd1593e75098a28996d4d99"
+    sha256 arm64_sequoia:     "fe2bd0b5e426edfd2cb943f270f50c30b122b9be4d7d360c09a1144094266bd5"
+    sha256 arm64_linux:       "c5d137298adccc40d13eaad44bb95d429f08179851efaa861dd1f47e222e6356"
+    sha256 x86_64_linux:      "fa316dff900cd85e58ccd753967973852dbedd680a4fd24eb4cb76785395fb9b"
   end
 
   depends_on "cmake" => :build

@@ -5,6 +5,7 @@ class Mavsdk < Formula
       tag:      "v4.6.0",
       revision: "8c7704961265a4b6d53323ff1667d888fb18a5ac"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url :stable
@@ -12,12 +13,12 @@ class Mavsdk < Formula
   end
 
   bottle do
-    manifest_sha256 "f05654acc2a510f1aca24820e00ed5a224e21f2eb28197d121f4d6e7a1e98a60"
-    sha256 cellar: :any, arm64_golden_gate: "9e48321c19f3a79690a3a39a0a3659f00bea43ab327acfa6504264806907eaf7"
-    sha256 cellar: :any, arm64_tahoe:       "49b1f0f891d9e1b0b069979d996ecb2f531bb3c5b355fecd97b847db09ba213e"
-    sha256 cellar: :any, arm64_sequoia:     "5d7cf72ef1cab5ad467272741b099bdf4e5889e146237484f3c7e1ed87f8c12d"
-    sha256               arm64_linux:       "f7ca75dc4b033fc6bb08fdf8f0713aafecf081d5e9c0affc21e181d9777a63ba"
-    sha256               x86_64_linux:      "38352a0ed18f9c49ef2579741b7e5e728454d940184e1c0d4286d3b18604414e"
+    manifest_sha256 "ee55d72006f1366e3f47c189a12a24a01ae026fbd2a2adbbd35002615f2695bb"
+    sha256 cellar: :any, arm64_golden_gate: "656463ae3dc07025b954fc6ff82faeac1e97c8cb66145aaa8d62e6512067da0c"
+    sha256 cellar: :any, arm64_tahoe:       "ad80975e7e96a3099dac449415a586cd67a57b909a71e4b8f843aeb57f0bf219"
+    sha256 cellar: :any, arm64_sequoia:     "ac641f26c1559f86f33bebcd041a9c83c12c478990ea47b2bd0292bda6f8624c"
+    sha256               arm64_linux:       "383ea1086acfe81a12b0d6bbc4d44e4792ae6d5f37ce65b349aa57a14828c1e6"
+    sha256               x86_64_linux:      "8aa3c598b7ce6725e7013bc1b60a98c0a069973f4e50e9fa32e3c4a1062c2da2"
   end
 
   depends_on "asio" => :build

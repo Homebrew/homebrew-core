@@ -5,16 +5,16 @@ class Brpc < Formula
   mirror "https://archive.apache.org/dist/brpc/1.18.0/apache-brpc-1.18.0-src.tar.gz"
   sha256 "26497bb50a8e06c8ffe24f37325431b1ca72fffd447de6fa3eb0002db79c978a"
   license "Apache-2.0"
-  revision 2
+  revision 3
   head "https://github.com/apache/brpc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1556b116d73ed9d903ad922a3e34c1aaef79ee6429d45ebc90d32ed11579e6e0"
-    sha256 cellar: :any, arm64_golden_gate: "c8922fe4105c392c00155b4d8fe690f0af2ddf1d5d6b982bff787037fc70349d"
-    sha256 cellar: :any, arm64_tahoe:       "28c262be98408303b1d31d09bb1e8c677049ce9e51f00e64ca447cc4ab0d7acc"
-    sha256 cellar: :any, arm64_sequoia:     "56ee8b080ef0032dbf2c1e4d369ba52d676097d69cab45c25beb3271a9efe5d7"
-    sha256               arm64_linux:       "ffc6f13129dd701b6b9c91d55c70145acddc392acf6229ca24a17d3ae488e916"
-    sha256               x86_64_linux:      "4864fa194cfd992d74254677f5effa7471c1fd265926d7935b39a8d69caadadc"
+    manifest_sha256 "8530fc0665723c745bcce3068f91a9100e48f81eac7a5f509a787839b859d2a0"
+    sha256 cellar: :any, arm64_golden_gate: "6ef4cfbed340aa808ea27387579c41cea7bf07c3836b49df9ab0d961687f48c2"
+    sha256 cellar: :any, arm64_tahoe:       "fb43117e7118f84f3661af1b7eaf3233ab32c9b652b55bca32a3770a1df7a23b"
+    sha256 cellar: :any, arm64_sequoia:     "b96e6ae0e259771b37fc74db1a2b852b092c819425f9955f52164d43559274bd"
+    sha256               arm64_linux:       "6b0cfd5ba5756e7b7156a8701b6a1164178ee6a0391279957987e1d28b3b3a06"
+    sha256               x86_64_linux:      "085b7caeece77aa2edb561c3cc1a7c725e418635bc3de74cff3ef2619575cd00"
   end
 
   depends_on "cmake" => :build

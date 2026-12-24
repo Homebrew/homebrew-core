@@ -4,7 +4,7 @@ class ProtocGenGrpcWeb < Formula
   url "https://github.com/grpc/grpc-web/archive/refs/tags/2.1.1.tar.gz"
   sha256 "7766763275c6bf99115c9b535aaa3c507566847d47ea72a1f70da7fe427a98d3"
   license "Apache-2.0"
-  revision 3
+  revision 4
 
   livecheck do
     url :stable
@@ -12,12 +12,12 @@ class ProtocGenGrpcWeb < Formula
   end
 
   bottle do
-    manifest_sha256 "5701a545263a1e69d94e546377a84a0ec178fa5c2386a6159422932ccc392bcd"
-    sha256 cellar: :any, arm64_golden_gate: "e34daeba9626a5e67c7594b41439606e43cce479faed540aa8453fe3e342de34"
-    sha256 cellar: :any, arm64_tahoe:       "235b9f5af00cd7a47f855d2a14795ef5d7f32b3b27a6e605317a24b3b26d1a17"
-    sha256 cellar: :any, arm64_sequoia:     "36eaab718758eb1811fd7ff9619edbb19a3519b829dcfe4908ecdfed3b57e3a8"
-    sha256 cellar: :any, arm64_linux:       "3d609158b2b4a15910070f6adc02569a0dcf9c43b7ab46268e580855f3d9c4f2"
-    sha256 cellar: :any, x86_64_linux:      "6bb20c7eee29c428192384171899b643e1c7bd86dd155e3dd70003cdd864b8fa"
+    manifest_sha256 "c51fe5df6933d8d34cc1a6542477d17d7f55bf0cc269cb0a62670e65f28d8505"
+    sha256 cellar: :any, arm64_golden_gate: "6e39122a80501203662bdd54efd4812db3153e434c42503001ce9d099fb847c7"
+    sha256 cellar: :any, arm64_tahoe:       "15c50a00e8541ece75828c62e6a4401992ccffc3085a76023bcd204356c4a2cd"
+    sha256 cellar: :any, arm64_sequoia:     "958e66765d9a4511e23f645dc5823f0c647d8873f49339627773dd91315b8f9f"
+    sha256 cellar: :any, arm64_linux:       "90d6cd7fd79d5ae33f576758ec4e2ce783639f8c7f5ac23686e43555cd02b76d"
+    sha256 cellar: :any, x86_64_linux:      "370bb8fb80b5528fae78c6db749f41d239d1594499bca0fe783338fe4cfd4ef9"
   end
 
   depends_on "cmake" => :build

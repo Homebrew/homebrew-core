@@ -4,17 +4,17 @@ class ProtocGenJs < Formula
   url "https://github.com/protocolbuffers/protobuf-javascript/archive/refs/tags/v4.0.3.tar.gz"
   sha256 "43ea40481e7b5efdeccf4a0926226b0bd4f61386cdb819a55ce55f5828e32025"
   license "BSD-3-Clause"
-  revision 2
+  revision 3
   compatibility_version 1
   head "https://github.com/protocolbuffers/protobuf-javascript.git", branch: "main"
 
   bottle do
-    manifest_sha256 "467584622d9a283e4e3eef3b7a6eb48469f3969d12dceab61fa030e2f778e511"
-    sha256 cellar: :any, arm64_golden_gate: "7454f1280907547048f974f6a71b3c497f9480f564012f48128e7af7416692b8"
-    sha256 cellar: :any, arm64_tahoe:       "68fac4ec7da920e898f98c874924011406c3fef1e6d0cae6157b79dc1a93d7de"
-    sha256 cellar: :any, arm64_sequoia:     "d34eac1b788b1e2e33625bdb9ec6ee5b21d222bc132c17eb20b2b38df73882e8"
-    sha256 cellar: :any, arm64_linux:       "575a61b88d402d656e017ae2acd6dbb315f2fbd2d98ed379b3b01d8df3885246"
-    sha256 cellar: :any, x86_64_linux:      "82c083050e4d2a0cf88564124884a8d4419607c5946d2b974c9578e9c3454003"
+    manifest_sha256 "2c2acf0f51611578d5000a129a7a4ca6c76e2d3ce5ef832a2a908f1eac6d1a86"
+    sha256 cellar: :any, arm64_golden_gate: "d027f9f5b90c99e93727818ddc77facfe0ae6794f1a2d3c39e5414135442a2b6"
+    sha256 cellar: :any, arm64_tahoe:       "0ee7ef9a4b55991372d4ca80f000df1f48847500d09434fd3da0ce29144ef141"
+    sha256 cellar: :any, arm64_sequoia:     "777d20fc4df2f09da14dc3d52b436e83958d0685921028adb2dd65f6a903fea3"
+    sha256 cellar: :any, arm64_linux:       "375cbf1eb6f987ca761a0fdcb3ee45e492b1bbb51f0446263ce8f2974184d0cf"
+    sha256 cellar: :any, x86_64_linux:      "40ff9f535f0c6c130e36982195a2e2495503f5a77d540775b9f1a469f3e90ecc"
   end
 
   depends_on "pkgconf" => :build

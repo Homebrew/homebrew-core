@@ -4,7 +4,7 @@ class PerconaServerAT84 < Formula
   url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/source/tarball/percona-server-8.4.13-13.tar.gz"
   sha256 "e69c12d5a59d528234a94df1e730691cba28cededf114c2c8ba3a67e1168ec9a"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
 
   livecheck do
     url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
@@ -22,12 +22,12 @@ class PerconaServerAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "3d58a35ec4b0322155645b769f65470ba300f7815a9da4b510bb2a7374050400"
-    sha256 arm64_golden_gate: "59d6159a6e147c2ba099647bd64b7411a9cc20126b463cff94dd93d23f85e870"
-    sha256 arm64_tahoe:       "ac225d45a3e862e0aff628aeeb47ad5e7a5dad25e60092013272538032a8e0f7"
-    sha256 arm64_sequoia:     "74774865a4aec82db362b9541404a8f4f186381c2e7a0664591f6894d90c55fa"
-    sha256 arm64_linux:       "55284ec2ac0c32244a0edc1d29feadcb4022d69ea34f1064a01d4319b130edc9"
-    sha256 x86_64_linux:      "2b3aff2a7adc6c362665b23fd9c9b2d4a65761141af849057b5f1cd82a4bc4f7"
+    manifest_sha256 "685645969ceb24f40e1981dbda4de9035c516d04322e9edcafeefb0a28904b0f"
+    sha256 arm64_golden_gate: "e0c9783f6fe4fdf81bda530002704d5ec4484b3b3ce18d3ec39bd116ba5866ae"
+    sha256 arm64_tahoe:       "4d77d78507e131dea79144f430a6d14bca703616c2ad8546af322445225eb597"
+    sha256 arm64_sequoia:     "9c426841527c3107cc748eb118b7ddb978606226eb16f8bb854624ab438d1590"
+    sha256 arm64_linux:       "04c990fb7623f96b02fc46e7d7a2310fdbdc83700ce0cfd82809e5d504600184"
+    sha256 x86_64_linux:      "6a8f48a8d133e2a14d6fd9e135c5b2d3207714825d531c3a53e5c6f1e1600f1b"
   end
 
   keg_only :versioned_formula
