@@ -7,14 +7,13 @@ class Mikutter < Formula
   head "git://mikutter.hachune.net/mikutter.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9cc0eb7c0873e764d157a9de69f6f953346cbce2c001a772d5b7a6272d9bca09"
-    sha256 cellar: :any,                 arm64_golden_gate: "6a499ea9a2fe473f16789cf449aa8de5368627e14df997e6a8675a542d1a57af"
-    sha256 cellar: :any,                 arm64_tahoe:       "7490c04f633cb2be02befd113c2808f4157c64d8e4916d84c2c8db1f531a4c2e"
-    sha256 cellar: :any,                 arm64_sequoia:     "6d80163010cc21ea16cac7c096b33a687c2616e6fbe6bba46b00aed1ff5b0819"
-    sha256 cellar: :any,                 arm64_sonoma:      "06fc511c670b0568aee83aae0cf53fcb6be315352eaf2812a4583db75a99747b"
-    sha256 cellar: :any,                 sonoma:            "64d58bcd68598dac0653ba362eb283ac2379cc07ccf4c460971788e679085ecc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5ff0a19b16293983110f8b9af06464a1aecf6322c185981a72a168e6184cd5fa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4bdc4b967cf1ae1fc24f59b9407a11b36b1cc9c53768015fad2f6625c4a686ed"
+    rebuild 1
+    manifest_sha256 "1520ba91e0211d69e97a6f09428c630fc545c2fdb43ec3a4d4be6aa7cfcbb506"
+    sha256 cellar: :any, arm64_golden_gate: "afda4b960351f54b82d5e8479f816bc572da5a9441f5d2a7e3e97e18fd377777"
+    sha256 cellar: :any, arm64_tahoe:       "48ad1a4d269c44b5502f47489d19fdf0d76290587acefd54f1ef9fd20cf99cc9"
+    sha256 cellar: :any, arm64_sequoia:     "cb73645d3c84fb1582ac65b531c6eb93c643a794dd1f7c2baba1bead7e46ca34"
+    sha256 cellar: :any, arm64_linux:       "07af8a73126699d818c020304e5cc2653f53d54318a90264f88021cc78f953cd"
+    sha256 cellar: :any, x86_64_linux:      "ab952a6ffcb37dc769343a0f8ac4aa28cbc7a12ef37ee67b90318c034507baa3"
   end
 
   depends_on "at-spi2-core"
