@@ -1,8 +1,8 @@
 class Skip < Formula
   desc "Tool for building Swift apps for Android"
   homepage "https://skip.dev"
-  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.27.tar.gz"
-  sha256 "5ce4d6d9fb58dff70f5e320bab283ae4af83d33da4ba36602943544481c298ac"
+  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.29.tar.gz"
+  sha256 "5d7d2e2550cce1e35525b9d0c2189fb318d1e7db4a4f167735ccb963bbc78d24"
   license "Apache-2.0" => { with: "Swift-exception" }
   head "https://github.com/skiptools/skip.git", branch: "main"
 
@@ -41,11 +41,8 @@ class Skip < Formula
   end
 
   def install
-    # FIXME: need to update brew as Swift 6.4.0+ doesn't use ld shim anymore
-    if OS.linux?
-      args = ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
-             ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
-    end
+    # Swift Build bypasses our compiler and linker shims, so use the native build system.
+    args = %w[--build-system native --static-swift-stdlib -Xswiftc -use-ld=ld] if OS.linux?
 
     system "swift", "build", "--package-path", "skipstone", "--product", "SkipRunner", *args, *std_swift_args
     bin.install "skipstone/.build/release/SkipRunner" => "skip"
