@@ -1,8 +1,8 @@
 class Lima < Formula
   desc "Linux virtual machines"
   homepage "https://lima-vm.io/"
-  url "https://github.com/lima-vm/lima/archive/refs/tags/v2.3.1.tar.gz"
-  sha256 "5749c82356f6e6daedd1490b56ec74351df724789ba81c80eaee5b2e0e96bb99"
+  url "https://github.com/lima-vm/lima/archive/refs/tags/v2.3.2.tar.gz"
+  sha256 "cf526bf8ae3d2afbbdbfe919ac60f0bdefff4b865de193ab2ccccb3a8be4ca14"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/lima-vm/lima.git", branch: "master"
