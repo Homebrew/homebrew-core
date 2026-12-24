@@ -33,7 +33,9 @@ class Powershell < Formula
     type :backport
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     dotnet = dep("dotnet").to_formula
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
     ENV["DOTNET_CLI_HOME"] = buildpath
@@ -42,7 +44,6 @@ class Powershell < Formula
     ENV["DOTNET_ROOT"] = dotnet.opt_libexec
     inreplace "global.json", /"version": "\d.*"/, "\"version\": \"#{dotnet.version}\""
 
-    target_framework = "net#{dotnet.version.major_minor}"
     dotnet_sources = [
       "--source", "https://api.nuget.org/v3/index.json"
     ]
@@ -53,13 +54,37 @@ class Powershell < Formula
       --nologo
       --property:WarningsNotAsErrors=NU1903
     ]
-    dotnet_publish_flags = %W[
+
+    system "dotnet", "restore", "PowerShell.sln", *dotnet_restore_flags, *dotnet_sources
+    %w[
+      src/ResGen/ResGen.csproj
+      src/TypeCatalogGen/TypeCatalogGen.csproj
+      src/powershell-unix/powershell-unix.csproj
+      src/Modules/PSGalleryModules.csproj
+    ].each do |project|
+      system "dotnet", "restore", project, *dotnet_restore_flags
+    end
+  end
+
+  def install
+    dotnet = dep("dotnet").to_formula
+    ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
+    ENV["DOTNET_CLI_HOME"] = buildpath
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+    ENV["NUGET_PACKAGES"] = buildpath/".nuget/packages"
+    ENV["DOTNET_ROOT"] = dotnet.opt_libexec
+
+    target_framework = "net#{dotnet.version.major_minor}"
+    dotnet_flags = %W[
+      --configuration Release
+      --framework #{target_framework}
+      --no-restore
+    ]
+    dotnet_publish_flags = dotnet_flags + %W[
       --disable-build-servers
       --nologo
-      -c Release
       --no-self-contained
       --use-current-runtime
-      -f #{target_framework}
       --property:PublishReadyToRun=false
       --property:GenerateFullPaths=true
       --property:ErrorOnDuplicatePublishOutputFiles=false
@@ -67,15 +92,10 @@ class Powershell < Formula
       --property:ReleaseTag=#{version}
       --property:WarningsNotAsErrors=NU1903
     ]
-    dotnet_run_flags = %W[
-      --framework #{target_framework}
-      -c Release
-    ]
-    system "dotnet", "restore", "PowerShell.sln", *dotnet_restore_flags, *dotnet_sources
 
     cd "src/ResGen" do
       # Adding framework option to force out version
-      system "dotnet", "run", *dotnet_run_flags
+      system "dotnet", "run", *dotnet_flags
     end
 
     # Build the dummy project https://github.com/PowerShell/PowerShell/blob/v7.5.4/build.psm1#L2572-L2589
@@ -104,7 +124,7 @@ class Powershell < Formula
            "src/Microsoft.PowerShell.SDK/Microsoft.PowerShell.SDK.csproj", *dotnet_msbuild_flags
 
     cd "src/TypeCatalogGen" do
-      system "dotnet", "run", *dotnet_run_flags,
+      system "dotnet", "run", *dotnet_flags,
              "../System.Management.Automation/CoreCLR/CorePsTypeCatalog.cs", inc_file
     end
 
