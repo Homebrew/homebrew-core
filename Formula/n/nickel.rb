@@ -1,8 +1,8 @@
 class Nickel < Formula
   desc "Better configuration for less"
   homepage "https://nickel-lang.org/"
-  url "https://github.com/nickel-lang/nickel/archive/refs/tags/1.18.0.tar.gz"
-  sha256 "ddcac13684c1fc174a45e0e179ff4ef9433eb08f08bbf4b386dc722cf64ab2d5"
+  url "https://github.com/nickel-lang/nickel/archive/refs/tags/1.19.0.tar.gz"
+  sha256 "0217961804fe514c1fd2fb4bb4811a4ea750a571184271dfe682258961eaa02f"
   license "MIT"
   head "https://github.com/nickel-lang/nickel.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Nickel < Formula
   end
 
   bottle do
-    manifest_sha256 "0411a5b7f7b48ca2e157eb2e59d543f7667606f4ec005313d892c0d776499542"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b652400ef82c68c03fad36128e1bf4f361e2f9006190fdfb9c60ca99af3c85f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50096729e16d9b3a11bf1b4da3493a23f1f63723a7b7004716a55db64d58172c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "989e1583ec8154a4a95987e9cf6ec0d1461f22c89d6b7f77f28b1e33f569dcbb"
-    sha256 cellar: :any,                 arm64_linux:       "2461c4e8d4c8d2f64e48012323062509f9a30b4ec5efb733374c90d61f3873a2"
-    sha256 cellar: :any,                 x86_64_linux:      "1b8d31421926d564e4646216f7cdff30f5933369d061201e0aa46afcf96f4dae"
+    manifest_sha256 "e3c7551891c884490fd3fa8f0f44866b750d4dff627ef1fea0dd604d7d68d2b3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2df9c10b41f3b3764894dcfc0292a00a9661bc59bb160dbcc2a2c97cadb57cc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "413d8450001829d5349b170c654b79847ef32cc3150f5c057fb7dc5fedca3503"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cefded1ceba6df6d14ca4e4a4751bfb2057c70ba2c0b79eb4d5374e167ac6cc0"
+    sha256 cellar: :any,                 arm64_linux:       "e2157ecab3b07a4e5caef1296e4af919356ce0d3091cc12c2f679ffaa918e9ac"
+    sha256 cellar: :any,                 x86_64_linux:      "7ec38320126b1a4d913e706a077a16b1e6ebefef390aa289ea7889dc9c101c2c"
   end
 
   depends_on "rust" => :build
