@@ -1,18 +1,17 @@
 class Killport < Formula
   desc "Command-line tool to kill processes listening on a specific port"
   homepage "https://github.com/jkfran/killport"
-  url "https://github.com/jkfran/killport/archive/refs/tags/v2.0.2.tar.gz"
-  sha256 "01c30e5a213582daf829332aa8bf96f41404f6871e58d85f5a5af53f454d8127"
+  url "https://github.com/jkfran/killport/archive/refs/tags/v2.0.3.tar.gz"
+  sha256 "ab3cc605e30b09ad8f95b5ccb3fd01fe8c5c35db16f5c684821311dbeabd9e12"
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "66536d6be50a0e41fef5709d434ee447e4215eff0a43c340a38aa933deb1cb7a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "142091cbd4e78d882a92e60b344ed972f076b3611ff467d6446ca437f44554d1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30dbe52794f770ef89a8f8433defca5f5e84129e204586472f391aa810df1d28"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "435effe94181bc0bd64f1e05ca9183746f8d43db84582c16d64f7e02469fbcdd"
-    sha256 cellar: :any,                 arm64_linux:       "5e17868192b3e2e182c1e61e82995d72d7021809ce22aef1449d08eefd150309"
-    sha256 cellar: :any,                 x86_64_linux:      "92b07fdb159ad9278951005942d877e25e4708547b32500dc8e4c7a495da74be"
+    manifest_sha256 "1bf564b14ace3f5c2024af40871c69eb3126c715d0c4612cda75009827691fe2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "20a28f7b1a56549015b1a9fbd2f7eab35902c3013d26e0f35724e26d9fa0a237"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a62a568d39400a4bb2209c925a44eaccb8ea699e1d83108adb5bf45c62f78f75"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61b1848872b536a55075c4b203e9ea4125d5b8abb1d7de844e3f1cca4dfd87ef"
+    sha256 cellar: :any,                 arm64_linux:       "8f1d503aed794d75728b0a2dbdd935c59864361b0af90b3cfd413b93452ff615"
+    sha256 cellar: :any,                 x86_64_linux:      "8eed3968903359c52a850ad835f461f270b79dec15fcdf85266f2468f9e21b4b"
   end
 
   depends_on "rust" => :build
