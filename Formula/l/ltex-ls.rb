@@ -26,6 +26,8 @@ class LtexLs < Formula
   # Do not bump, 25+ is not working with an error: java.lang.IllegalArgumentException: 25
   depends_on "openjdk@21"
 
+  allow_network_access! [:build, :test]
+
   def install
     # Fix build with `openjdk` 20.
     # Reported upstream at https://github.com/valentjn/ltex-ls/issues/244.
