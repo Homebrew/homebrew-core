@@ -178,6 +178,7 @@ jobs:
     outputs:
       runners: ${{steps.determine-runners.outputs.runners}}
       runners_present: ${{steps.determine-runners.outputs.runners_present}}
+      release_cooldown_now: ${{steps.release-cooldown.outputs.now}}
     env:
       HOMEBREW_LINUX_SELF_HOSTED: ${{needs.setup_tests.outputs.linux-self-hosted}}
       HOMEBREW_MACOS_LONG_TIMEOUT: ${{needs.setup_tests.outputs.long-timeout}}
@@ -190,6 +191,11 @@ jobs:
         with:
           core: true
           cask: false
+
+      # Share one time between all jobs so every bottle resolves the same dependency versions.
+      - name: Pin release cooldown time
+        id: release-cooldown
+        run: echo "now=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
       - name: Determine runners to use for tests job
         id: determine-runners
@@ -217,6 +223,7 @@ jobs:
       GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
       HOMEBREW_GITHUB_API_TOKEN: ${{secrets.GITHUB_TOKEN}}
       BOTTLES_DIR: ${{matrix.workdir || github.workspace}}/bottles
+      HOMEBREW_RELEASE_COOLDOWN_NOW: ${{needs.setup_runners.outputs.release_cooldown_now}}
     steps:
       - name: Pre-test steps
         uses: Homebrew/actions/pre-build@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
