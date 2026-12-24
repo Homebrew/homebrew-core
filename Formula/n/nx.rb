@@ -1,8 +1,8 @@
 class Nx < Formula
   desc "Smart, Fast and Extensible Build System"
   homepage "https://nx.dev"
-  url "https://registry.npmjs.org/nx/-/nx-24.1.1.tgz"
-  sha256 "7167f90e881990a4cf0ffe898e29937d43b1f0e0b69af0d2455f35a89aab2a40"
+  url "https://registry.npmjs.org/nx/-/nx-24.2.1.tgz"
+  sha256 "ab1a6f590c71a445752e7ad38309d742bc0366356e80dd0b2b895fff1385f1a4"
   license "MIT"
   version_scheme 1
 
@@ -17,11 +17,20 @@ class Nx < Formula
 
   depends_on "node"
 
+  preserve_rpath
+
   allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    return unless OS.mac?
+
+    # Keep only the native slice and a short dylib ID, as the header has no room for a relocated one.
+    fstrace = libexec.glob("lib/node_modules/nx/node_modules/@nx/nx-darwin-*/fstrace.darwin.dylib").fetch(0)
+    deuniversalize_machos fstrace
+    change_dylib_id fstrace, "@rpath/#{fstrace.basename}"
   end
 
   test do
