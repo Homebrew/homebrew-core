@@ -1,15 +1,15 @@
 class Sandvault < Formula
   desc "Run AI agents isolated in a sandboxed macOS user account"
   homepage "https://sandvault.codeofhonor.com"
-  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.55.0.tar.gz"
-  sha256 "028bb91b4751dd3ca5e92aa1acf437a45df48669c58b7bf9ed6efd605c989c39"
+  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "38ee8459ee6b5fa3bfe4a9808bcdad55f9166ab7beb94c28824993059219ecf0"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "365bba73e0be8d2bbd13cbc18e8a9d6b592e78e772a87a4c0b6f404c03f3e2d7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8423b6951b30453863506498802151fa4af36fece864f9f122d4af5380958eb6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98ea8fdcfde6ead711c18e7c0c8c8375820bf0a383146746077ce49ce6785740"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "911dba27c5df5a27272f570d54e6b73a2f2fdce83b34ae05229e2667905566f8"
+    manifest_sha256 "582742f6982f0eaa69af837852198620b46804e0e04e79e8fd8420a45673442d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c42e0ddb6c6d4cc22de3c105e006ac9f95c7ee2d11c8264a2e8a9b06eeacc2f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ae2c3a6dd483baa724852d1e470924a0ea22b73907bb6aea31967c3e962d5f2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1f376e75816ef8fb8b5e8a4c6b218fe9c59540b06eb3b760f9c029b857174aa8"
   end
 
   depends_on :macos
@@ -30,9 +30,6 @@ class Sandvault < Formula
   end
 
   def install
-    # sv2, a pre-release of sandvault 2, runs only on Apple silicon.
-    # `sv2 install` copies sv2-helper from libexec to a root-owned path;
-    # sv2 finds its agents and browsers in share/sandvault2.
     if Hardware::CPU.arm?
       system "cargo", "install", *std_cargo_args(path: "sv2/crates/cli")
       system "cargo", "install", *std_cargo_args(root: buildpath/"helper", path: "sv2/crates/helper")
@@ -46,9 +43,9 @@ class Sandvault < Formula
   end
 
   test do
-    assert_equal "sv version #{version}", shell_output("#{bin}/sv --version").chomp
+    assert_match(/^sv version \d+\.\d+\.\d+/, shell_output("#{bin}/sv --version").chomp)
     if Hardware::CPU.arm?
-      assert_match(/^sv2 \d+\.\d+\.\d+$/, shell_output("#{bin}/sv2 --version"))
+      assert_match("sv2 #{version}", shell_output("#{bin}/sv2 --version"))
       # The built-in agent and browser definitions are found in share/sandvault2.
       help = shell_output("#{bin}/sv2 help all")
       assert_match(/^AGENTS\n.*\bclaude\b/, help)
