@@ -26,6 +26,7 @@ class Quien < Formula
 
   def install
     system "go", "build", *std_go_args
+    generate_completions_from_executable(bin/"quien", shell_parameter_format: :cobra)
   end
 
   test do
