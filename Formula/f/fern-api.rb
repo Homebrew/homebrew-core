@@ -1,8 +1,8 @@
 class FernApi < Formula
   desc "Stripe-level SDKs and Docs for your API"
   homepage "https://buildwithfern.com/"
-  url "https://registry.npmjs.org/fern-api/-/fern-api-5.257.0.tgz"
-  sha256 "97b6a76d05bb9c8b7ae2d2063c8987e2d356dfcaa9d0f4b54f1c78ce220879d4"
+  url "https://registry.npmjs.org/fern-api/-/fern-api-5.258.0.tgz"
+  sha256 "87706795bfa596511679738261fa5d4689e2514ef5aac07fbc9dacccf878499c"
   license "Apache-2.0"
 
   livecheck do
@@ -10,12 +10,12 @@ class FernApi < Formula
   end
 
   bottle do
-    manifest_sha256 "24465659da504f7d65979f39f65d30ad670b88b3f773b186e4c7e7396ddbfa0f"
-    sha256 cellar: :any,                 arm64_golden_gate: "cbb0eca0c7e1bd6fe39efbdb417549d904f538b84422a76e8c3087760b3eb356"
-    sha256 cellar: :any,                 arm64_tahoe:       "cbb0eca0c7e1bd6fe39efbdb417549d904f538b84422a76e8c3087760b3eb356"
-    sha256 cellar: :any,                 arm64_sequoia:     "cbb0eca0c7e1bd6fe39efbdb417549d904f538b84422a76e8c3087760b3eb356"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "495ee446d97c515b6224c161346f83a089bb4e5f939773faf81b0dc19c08cf8a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4ff81e5780840b291f1af69e8af095e470625a256dd9034195e6c97179e2cb60"
+    manifest_sha256 "986ccf29d6acc8e3113e1334b4887372d880761d290801443f9b7b040dda0ca1"
+    sha256 cellar: :any,                 arm64_golden_gate: "e0d58652ff18270a9dbffddc0cca67361feb49e20439789de6318d7f10425e55"
+    sha256 cellar: :any,                 arm64_tahoe:       "e0d58652ff18270a9dbffddc0cca67361feb49e20439789de6318d7f10425e55"
+    sha256 cellar: :any,                 arm64_sequoia:     "e0d58652ff18270a9dbffddc0cca67361feb49e20439789de6318d7f10425e55"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1739de601d6f390f038f0dc4c6072530c81612d4d73e7770b7f9dea8778aaaa9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fa5f6dd625d8dfccf20abc6f344da5ff769820ca7162d54c513929827fe1a9e9"
   end
 
   depends_on "node"
