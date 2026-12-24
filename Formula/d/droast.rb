@@ -1,17 +1,17 @@
 class Droast < Formula
   desc "Opinionated Dockerfile linter"
   homepage "https://ewry.net/droast-dockerfile-linter/"
-  url "https://github.com/immanuwell/dockerfile-roast/archive/refs/tags/1.9.0.tar.gz"
-  sha256 "824bc37ee1792e40db5fc524a56440c5e65975fdc62870f2f0e59a5126fe18dc"
+  url "https://github.com/immanuwell/dockerfile-roast/archive/refs/tags/1.10.0.tar.gz"
+  sha256 "78e6128f029542e5609796d1539f1a451f9ccf39fb8a5023ccc0990f91407d79"
   license "MIT"
 
   bottle do
-    manifest_sha256 "b16ee6da56fff33e38baf0ae4c3ecf3cda4bea0630028f67443fd3f1ff8ba49c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d54214d2810afddf5f6d9e3548181d01b6eb1a43aed010a51e5c205e5a37ac23"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a934d28d14311f7ddbf8934647d78fe7a93dc03e66cfb82e332216e664ab74bc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93dfdf100db7defc7ec806ef130ab367d733d7c43f309cbe1e4d03e55895852d"
-    sha256 cellar: :any,                 arm64_linux:       "c1c254feda374cbd31b60b760b3de8df386249abbae839ece00164f9b97af14d"
-    sha256 cellar: :any,                 x86_64_linux:      "b92587b017aa74652da785f69923fb1512736656713f2164eacbd7ec4b266fb3"
+    manifest_sha256 "b1c2b0ed9aa9b1141ad09ba505b255cfc8b4d293bc249489abed5db4e9e0bd8d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "966ea41d503db1aba1b42ac45e88d85e204b8156500fbae163236e6e75b715bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c7c3abeebd7f0f2a52af89929f3538605523e5645cb3fc9918ca4b1323bd746"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aba667c0ea38bf19acc98f0e72ef3221b214379ef4d126deb9a46d55833c45d4"
+    sha256 cellar: :any,                 arm64_linux:       "964d64cf5490cba6b7f9ff5b1e5706fb3bbd153fb0789844bb183961a38e5e72"
+    sha256 cellar: :any,                 x86_64_linux:      "11b5af87c241a5c571fbd3b383664dc9b2b60ffd8a6063c1447aad08df1752ba"
   end
 
   depends_on "rust" => :build
