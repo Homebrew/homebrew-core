@@ -3,17 +3,17 @@ class ConfluenceMarkdownExporter < Formula
 
   desc "Export Atlassian Confluence pages as Markdown files"
   homepage "https://github.com/Spenhouet/confluence-markdown-exporter"
-  url "https://files.pythonhosted.org/packages/94/ad/d065dc9cd036b9b13a4829f6b399063223c0cec386a44691bc29bb99ce4a/confluence_markdown_exporter-5.10.0.tar.gz"
-  sha256 "08c85caf406037ea6adf3e949853596aefdae29149d3aa12e132d16a97f63c40"
+  url "https://files.pythonhosted.org/packages/73/1d/e87b6acd380acb9170992a4d9a0128964a4c130f7e25b30c9a14301a760c/confluence_markdown_exporter-5.10.1.tar.gz"
+  sha256 "89675195154fe12ba7d87bd167ff82f59eaf671a0c0b603a2cd430a7f86f91fb"
   license "MIT"
 
   bottle do
-    manifest_sha256 "16e61b8a599493da2bd3333f457ca118abb2a05ceabbac25057f00ca64a864f6"
-    sha256 cellar: :any, arm64_golden_gate: "527784b24950ae96bdfa05aafb49eb80a04684f70b2698578520e9dd3143fb4f"
-    sha256 cellar: :any, arm64_tahoe:       "64ef4921f2c7668214fb4152249081ca60653197178ad21c5517e45390cca9d1"
-    sha256 cellar: :any, arm64_sequoia:     "2dbc409a27f9f7a9115fae8cb907ba86826469ffd10d610ef333202d82c01342"
-    sha256 cellar: :any, arm64_linux:       "153e47e60e078097da4f2bb6223aa0504dfdb5e1569416d5d881e63cd283a602"
-    sha256 cellar: :any, x86_64_linux:      "704e9d60d7c0004147bfa48ccda47d7d5e96a8d423e66b1acc169bf03bc27342"
+    manifest_sha256 "c71de581f2b17fe44b953db0c0fa28076ab5505d469683cd10df75c01358b8cd"
+    sha256 cellar: :any, arm64_golden_gate: "6a62340e51b9bab8b6e6e9d8d014d216ff6e47de773fb22a90ae066f1fe796b8"
+    sha256 cellar: :any, arm64_tahoe:       "53912b5af69e9280ef5e8f26acb140406b43ec9f8008369cb0d6a267a28b08ad"
+    sha256 cellar: :any, arm64_sequoia:     "8027749131e8f3b690a5e9df4aba27945bcef0c8da75bce14d758aabe3cb756d"
+    sha256 cellar: :any, arm64_linux:       "132119106df49aae5ad5120e808976b48f352c8664588bf26b245302c363b71a"
+    sha256 cellar: :any, x86_64_linux:      "a979c3bda1ab1bc3fc13fe2c0352cb4ecb97a88ef5d365b1661fefd34f2e4383"
   end
 
   depends_on "certifi" => :no_linkage
