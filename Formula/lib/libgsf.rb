@@ -1,8 +1,8 @@
 class Libgsf < Formula
   desc "I/O abstraction library for dealing with structured file formats"
   homepage "https://gitlab.gnome.org/GNOME/libgsf"
-  url "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.61.tar.xz"
-  sha256 "59698b8fdf3db2dae03bb492826168dd9073ff762ccc11e980306aabe97087aa"
+  url "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.62.tar.xz"
+  sha256 "2d6fa7887b7081e0391af6532c23c9cbb6d4ab10ee8bfe7f7ee503668dcc6de5"
   license "LGPL-2.1-only"
   compatibility_version 1
 
