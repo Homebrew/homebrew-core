@@ -31,6 +31,7 @@ class Upterm < Formula
 
     %w[upterm uptermd].each do |cmd|
       system "go", "build", *std_go_args(output: bin/cmd, ldflags:), "./cmd/#{cmd}"
+      generate_completions_from_executable(bin/cmd, shell_parameter_format: :cobra)
     end
   end
 
