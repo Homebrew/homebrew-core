@@ -35,6 +35,7 @@ class Whosthere < Formula
 
     ldflags << "-X main.commitStr=#{Utils.git_short_head}" if build.head?
     system "go", "build", *std_go_args(ldflags: ldflags)
+    generate_completions_from_executable(bin/"whosthere", shell_parameter_format: :cobra)
   end
 
   test do
