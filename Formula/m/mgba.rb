@@ -1,16 +1,10 @@
 class Mgba < Formula
   desc "Game Boy Advance emulator"
   homepage "https://mgba.io/"
+  url "https://github.com/mgba-emu/mgba/archive/refs/tags/0.11.0.tar.gz"
+  sha256 "0aa766c19087ae34ad23d85889e540c80a459f9de49ea1b76efee160bbb7aadf"
   license "MPL-2.0"
-  revision 2
-
-  stable do
-    url "https://github.com/mgba-emu/mgba/archive/refs/tags/0.10.5.tar.gz"
-    sha256 "91d6fbd32abcbdf030d58d3f562de25ebbc9d56040d513ff8e5c19bee9dacf14"
-
-    depends_on "qt@5"
-    depends_on "sdl2-compat"
-  end
+  head "https://github.com/mgba-emu/mgba.git", branch: "master"
 
   livecheck do
     url :stable
@@ -28,31 +22,23 @@ class Mgba < Formula
     sha256 x86_64_linux:      "222d1ca423303f2566862188a3ad8cfbf5494b812e6191b0c7ccccc7b8555e84"
   end
 
-  head do
-    url "https://github.com/mgba-emu/mgba.git", branch: "master"
-
-    depends_on "qttools" => :build
-    depends_on "freetype"
-    depends_on "qtbase"
-    depends_on "qtmultimedia"
-    depends_on "sdl3"
-  end
-
-  # Can undeprecate if new release with Qt 6 support is available.
-  deprecate! date: "2026-05-19", because: "needs end-of-life Qt 5"
-  disable! date: "2027-05-19", because: "needs end-of-life Qt 5"
-
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+  depends_on "qttools" => :build
 
   depends_on "ffmpeg"
+  depends_on "freetype"
+  depends_on "json-c"
   depends_on "libepoxy"
   depends_on "libpng"
   depends_on "libzip"
   depends_on "lua"
-  depends_on "sqlite"
+  depends_on "qtbase"
+  depends_on "qtmultimedia"
+  depends_on "sdl3"
 
   uses_from_macos "libedit"
+  uses_from_macos "sqlite"
 
   on_macos do
     # https://github.com/mgba-emu/mgba/issues/3129
@@ -65,27 +51,14 @@ class Mgba < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    args = []
-    # TODO: Remove minimum policy in 0.11. Upstream commit doesn't cleanly apply
-    # https://github.com/mgba-emu/mgba/commit/e95b81f1f7b95161fbda81fa5e931e3bcb193ccf
-    args << "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" if build.stable?
-    # https://github.com/mgba-emu/mgba/issues/3115
-    args << "-DUSE_DISCORD_RPC=OFF" if OS.linux?
+    # Disable CMake fixup_bundle to prevent copying dylibs into app bundle
+    inreplace "src/platform/qt/CMakeLists.txt", "fixup_bundle(", "# \\0"
 
-    inreplace "src/platform/qt/CMakeLists.txt" do |s|
-      # Disable CMake fixup_bundle to prevent copying dylibs into app bundle
-      s.gsub! "fixup_bundle(", "# \\0"
-      # Install .app bundle into prefix, not prefix/Applications
-      s.gsub! "Applications", "."
-    end
-
-    # Fix OpenGL linking on macOS.
-    if OS.mac? && build.stable?
-      inreplace "CMakeLists.txt",
-                "list(APPEND DEPENDENCY_LIB ${EPOXY_LIBRARIES})",
-                'list(APPEND DEPENDENCY_LIB ${EPOXY_LIBRARIES} "-framework OpenGL")'
-    end
+    args = ["-DDISTBUILD=ON"]
+    args << "-DSKIP_GIT=ON" if build.stable?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
@@ -93,16 +66,15 @@ class Mgba < Formula
 
     # Replace SDL frontend binary with a script for running Qt frontend
     # -DBUILD_SDL=OFF would be easier, but disable joystick support in Qt frontend
-    rm bin/"mgba"
     if OS.mac?
-      bin.write_exec_script "#{prefix}/mGBA.app/Contents/MacOS/mGBA"
-    else
-      mv bin/"mgba-qt", bin/"mGBA"
+      rm bin/"mgba"
+      bin.write_exec_script prefix/"mGBA.app/Contents/MacOS/mGBA"
     end
   end
 
   test do
     # mGBA opens a GUI with other commands, so we can only check the version
-    assert_match version.to_s, shell_output("#{bin}/mGBA --version")
+    mgba = OS.mac? ? "mGBA" : "mgba-qt"
+    assert_match version.to_s, shell_output("#{bin}/#{mgba} --version")
   end
 end
