@@ -8,12 +8,12 @@ class Copier < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "adf45553c3402f43ab9ccd0a025712b745a07529554c92f55ecf2224ff677082"
-    sha256 cellar: :any, arm64_golden_gate: "264774d30e5ca6ba028a39fc50ee435023b5ace9d58d7b2c846f009e05dbb5c1"
-    sha256 cellar: :any, arm64_tahoe:       "7f904086013db8bfb694258ef9acedb7ba0e308a70c6c57f53b77022a921f9c6"
-    sha256 cellar: :any, arm64_sequoia:     "f393c982943c5d312fd214174f538907577886d3b1f507897c607f096bfd1226"
-    sha256 cellar: :any, arm64_linux:       "decb869b8f7c3131fc9696bdc85ffcf6216234718d8021a975320c0cac4ce9c8"
-    sha256 cellar: :any, x86_64_linux:      "073dffbbb2fca62092949003d39742daa6e02e37985026f8ff5f731594c4cf18"
+    manifest_sha256 "b510b83ba21428a74d8c87b21bd16ee9332d2eeceaa8322f9eb7aa714c841c6f"
+    sha256 cellar: :any, arm64_golden_gate: "23292dc196a6d52ef93c10182031bbfbfb28980f19a903eb11583ea9750ed35f"
+    sha256 cellar: :any, arm64_tahoe:       "5df818f4345b1a3d36ee59297d34929bdfd362316f3f02b684e643b81c244124"
+    sha256 cellar: :any, arm64_sequoia:     "eb0299b47e5d586fd923724727a79a9f7f9192123c51a93d1f270f98b4ae7c98"
+    sha256 cellar: :any, arm64_linux:       "28d13d194afba76853327fce071ee4a097973c96cf4061742ab7b77d1213559c"
+    sha256 cellar: :any, x86_64_linux:      "a8a627ed1b46f4f7f388271b831cf8c95706700a331400f835b545d4e18f2514"
   end
 
   depends_on "libyaml"
