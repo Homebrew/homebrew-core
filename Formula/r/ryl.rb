@@ -1,8 +1,8 @@
 class Ryl < Formula
   desc "Fast YAML linter and formatter written in Rust"
   homepage "https://ryl-docs.pages.dev"
-  url "https://github.com/owenlamont/ryl/archive/refs/tags/v0.30.1.tar.gz"
-  sha256 "91eca1ba45b2694cb0f499e1962329b2cd32a7a4227c6d71cc7e4ef1669853dd"
+  url "https://github.com/owenlamont/ryl/archive/refs/tags/v0.31.0.tar.gz"
+  sha256 "8634083cf8f198c9e9cc1a7d46873823f190f4d3eb35037996c75624c4f5b15e"
   license "MIT"
 
   bottle do
