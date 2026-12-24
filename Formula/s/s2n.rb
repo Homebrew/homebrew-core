@@ -1,8 +1,8 @@
 class S2n < Formula
   desc "Implementation of the TLS/SSL protocols"
   homepage "https://aws.github.io/s2n-tls/usage-guide/"
-  url "https://github.com/aws/s2n-tls/archive/refs/tags/v1.7.16.tar.gz"
-  sha256 "2e67f618d42bb03c9b96ce6caf071efbba48359bb9c9d65fe1d7ccb3ec301185"
+  url "https://github.com/aws/s2n-tls/archive/refs/tags/v1.7.17.tar.gz"
+  sha256 "43602b6acdbb4b5670e80f19411c7384fbc8b1d4048727f9ed24e50767d557fc"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/aws/s2n-tls.git", branch: "main"
@@ -13,12 +13,12 @@ class S2n < Formula
   end
 
   bottle do
-    manifest_sha256 "90f0b7268653137cceba9dbb564e5f70bfe8966a94219c9efb23bc9831fc1c24"
-    sha256 cellar: :any, arm64_golden_gate: "cdc3b09ba360555115abb18faed9685b372b830b901a535419d313be97659bb9"
-    sha256 cellar: :any, arm64_tahoe:       "95a190b7c6c1d6a0b1123e1aaa45bb9412c5be0f4e66321529d82e68750fc9b5"
-    sha256 cellar: :any, arm64_sequoia:     "d1752442ac904635bf3d74c61f5ae1a3404859b560c856e74102424d9d335b05"
-    sha256 cellar: :any, arm64_linux:       "3709f004b3ff211c7e6a33dc4c4072f3a4133f04645fe7549b4fbbf9b9014742"
-    sha256 cellar: :any, x86_64_linux:      "096f8c13dcd27e38ec822e2b2154fb0f7580ed007f407be45470e1963125f0e0"
+    manifest_sha256 "40ad96bab5eb3a2db277b9218efb786bfddaf1ee019e6869a24b017ef767e5d0"
+    sha256 cellar: :any, arm64_golden_gate: "d5ad403dfd9c1f48a727ead45a14aab02d60d0da1fa63d8b73b4fb029a1f3809"
+    sha256 cellar: :any, arm64_tahoe:       "0faac540b8756789fbc9b9af3d14d22eaf5eea48199eaa5eae663adbf1cb5d7d"
+    sha256 cellar: :any, arm64_sequoia:     "138ae66da20b922fa3d553d010f050a5f88b143c0eb9f3f27b4c1c97ccc47286"
+    sha256 cellar: :any, arm64_linux:       "9c6acb8e1c0ecf27448ec43b860db8fb28eb8737f64ba7b5725128b2c2c7de7a"
+    sha256 cellar: :any, x86_64_linux:      "4dca89e560f93f8eaf6436a5ad86ce7231bc925aa2d7b39734fde952f02e9ea6"
   end
 
   depends_on "cmake" => :build
