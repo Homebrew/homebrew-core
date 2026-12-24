@@ -1,18 +1,18 @@
 class HopenpgpTools < Formula
   desc "Command-line tools for OpenPGP-related operations"
   homepage "https://hackage.haskell.org/package/hopenpgp-tools"
-  url "https://hackage.haskell.org/package/hopenpgp-tools-0.26.7/hopenpgp-tools-0.26.7.tar.gz"
-  sha256 "652197822f9ad53d4745c777753107e3982df275592a31a884afdb5fa10a5380"
+  url "https://hackage.haskell.org/package/hopenpgp-tools-0.27.0/hopenpgp-tools-0.27.0.tar.gz"
+  sha256 "35fea1d6f53f5d01efaf6884b6abae829b92c43055cc54e6e194ec55fbba920a"
   license "AGPL-3.0-or-later"
   head "https://salsa.debian.org/clint/hOpenPGP.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6704f5a6af198a58839b8bfebd55001b49422c8e22c3589dcace5c54aebe4005"
-    sha256 cellar: :any, arm64_golden_gate: "9e8f63f21446b67037e34d58c3687c38e3a24ca62613a9d8eee931836d7035b4"
-    sha256 cellar: :any, arm64_tahoe:       "908748e46cfd10101d7029b571ceed91317016718ccb67e206061a8af7f1bad8"
-    sha256 cellar: :any, arm64_sequoia:     "742050d49a7fb040ce3ef2c66714b97f767747f20385b90434c00baf4daa1f63"
-    sha256 cellar: :any, arm64_linux:       "bf71e2eb5e775887b3bf4877be9fae8c1364e25d941d66bb3d3b0b80b751bde7"
-    sha256 cellar: :any, x86_64_linux:      "4e938ca1f3bbf7437d8d64e796e2dfd1785c81e8d19b12b6cf5362e23cb68c6b"
+    manifest_sha256 "16ec1174c826475f7eadeacd32fbbbe1775dc082e24b0f3917a6aa1a0c600d97"
+    sha256 cellar: :any, arm64_golden_gate: "407ac1aebe28a17f1667a5d0a52a42558096a6a7f8770d9a54655859a57bf2f1"
+    sha256 cellar: :any, arm64_tahoe:       "cf78d69919ff3e87caadd8a246462dea1b16e984a8b464e2a928e20f1967a7a1"
+    sha256 cellar: :any, arm64_sequoia:     "0fff3fe97d547fa211751fe0836e5ca1dbb0d9255233c6f94c881cb0cc58db2b"
+    sha256 cellar: :any, arm64_linux:       "9d34221e5e56ae5d42dde3b294a69854ab0f289b51e6d88bf6b03b4caf49207a"
+    sha256 cellar: :any, x86_64_linux:      "4b22c7c4b0ab0d323a1326180accce25a7e6abfb263475477d966fad12a2138d"
   end
 
   depends_on "cabal-install" => :build
@@ -64,7 +64,7 @@ class HopenpgpTools < Formula
 
   test do
     message = "Hello world"
-    testing_key = shell_output("#{bin}/hop generate-key --profile=rfc4880 'Testing <testing@foo.bar>'")
+    testing_key = shell_output("#{bin}/hop generate-key --profile=experimental-p521 'Testing <testing@foo.bar>'")
     testing_cert = pipe_output("#{bin}/hop extract-cert", testing_key, 0)
     (testpath/"testing.key").write testing_key
     (testpath/"testing.cert").write testing_cert
