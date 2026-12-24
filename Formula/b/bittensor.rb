@@ -3,17 +3,17 @@ class Bittensor < Formula
 
   desc "SDK and command-line tool for the Bittensor network"
   homepage "https://subtensor.vercel.app/"
-  url "https://files.pythonhosted.org/packages/20/b2/5b1f7d1d85697047a0d92e1437858bd1de24b7eedcc472d91473923e1d4b/bittensor-11.3.16.tar.gz"
-  sha256 "9c375879dd78bcb2e324a4753620c006b112251edff18b5d3c36cf0ec6c94db4"
+  url "https://files.pythonhosted.org/packages/c9/11/b2c5f6a5beb027936700737828245e18f4ed58e7480310f75e8ca0cd8b00/bittensor-11.3.17.tar.gz"
+  sha256 "e8e29a44fd729ab54dfd0b5173a4ba673968f7c0b4076c93e99dff149eae6fe0"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "af7e98860e1e445631f33a86b01d2722d2aa556ff0fdc2a9b0059203a29053df"
-    sha256 cellar: :any, arm64_golden_gate: "9acc258a938595bccdf582b3552354394bd6e18dd6999a27f95ddb7cc62c6a6e"
-    sha256 cellar: :any, arm64_tahoe:       "652cd95528f6b3952ce51359e2b166e7f12031ed9d916a397a4a6aa49a6cb04b"
-    sha256 cellar: :any, arm64_sequoia:     "f7b3811dd85abee4b903f098b3afb5ec376bb134390bbfe65fadbf5cb1bc705f"
-    sha256 cellar: :any, arm64_linux:       "a21316582db76cd3ad007b311f423f5866bd7c98882c9e87400b0a869b11fba1"
-    sha256 cellar: :any, x86_64_linux:      "420ee18cac15a3f9d245bca83ed417b4196ebcd504cfa6411cbbfc3f6aeef9b5"
+    manifest_sha256 "5007d136e8ebcf524db1840f1aa5cc21c6a2a6b32202fdcccba9f8f6f8703475"
+    sha256 cellar: :any, arm64_golden_gate: "0b7b3f12a6843d5aec372bd2464609a6023a5b2fbedd817797ef0cb4a049a816"
+    sha256 cellar: :any, arm64_tahoe:       "d7dc8c1f1ee8f93e7be68de49e973025e3b552fdba7c8fca72d127f5cb3b7cc4"
+    sha256 cellar: :any, arm64_sequoia:     "4da55bf3bc1f8a4e24ea0ea8c23b2fde091947935b903021672ccf9b5626f4dd"
+    sha256 cellar: :any, arm64_linux:       "b8305d6110b092539d9a83cc42ace41c4288a6bf4cafc7fff10e841e1698cea2"
+    sha256 cellar: :any, x86_64_linux:      "5b75de12c05beb140eb690938fcf10c77e615d89f31ade8fd2177c51fde02693"
   end
 
   depends_on "rust" => :build # for bittensor-core
@@ -37,8 +37,8 @@ class Bittensor < Formula
   end
 
   resource "bittensor-core" do
-    url "https://files.pythonhosted.org/packages/a1/24/b9435d7394b975a78753d74279a87e5568df3d02cec3f7d39837682435a8/bittensor_core-0.1.23.tar.gz"
-    sha256 "3db8465d8eac1ac8f154ba4b310dd34781491b9f723f7497dcd18090d5ab978a"
+    url "https://files.pythonhosted.org/packages/5e/4a/30f8ee942eb55bef410ab010b5f09ce711d19c7a7337c340a1f94dfd5b49/bittensor_core-0.1.24.tar.gz"
+    sha256 "586db32039dbe46b49be81b56086d3d402b3c7793bd07a713ab45def88e623c3"
   end
 
   resource "ckzg" do
@@ -117,8 +117,8 @@ class Bittensor < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyyaml" do
