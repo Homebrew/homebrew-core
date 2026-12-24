@@ -6,9 +6,8 @@ class Seam < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "c7fad27250aa30292e84f39a51a9aaab91ed8be1afa9e970a25cfc517ed81e14"
-    sha256 cellar: :any_skip_relocation, all: "37aded1400702712ec8fc0cd8968f2e0c2264181c84c8b1f078ebae983fead53"
+    manifest_sha256 "7401ec242ffa395f768ca1ee09ef28f6fba9bae7fd99cd78ddbdfea5c05c064c"
+    sha256 cellar: :any_skip_relocation, all: "4070a51131ba2303dda63647b29432495d620b7c043aa7285f783a2ac9c00758"
   end
 
   depends_on "node"
