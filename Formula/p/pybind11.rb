@@ -25,6 +25,8 @@ class Pybind11 < Formula
     deps(/\Apython@3\.\d+\z/).map(&:to_formula)
   end
 
+  allow_network_access! :build
+
   def install
     # Install /include and /share/cmake to the global location
     system "cmake", "-S", ".", "-B", "build", "-DPYBIND11_TEST=OFF", "-DPYBIND11_NOPYTHON=ON", *std_cmake_args
