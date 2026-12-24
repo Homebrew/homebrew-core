@@ -8,6 +8,11 @@ class Hisat2 < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/DaehwanKimLab/hisat2.git", branch: "master"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "498998c7337c0277be100a9e602e9340a768f71defb5f3f3e3004317852169ee"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "614df058b1e66dd7596e44fe916569a1ed85ea8fa47f37dd38b72687410a1433"
