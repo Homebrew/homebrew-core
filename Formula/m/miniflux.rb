@@ -1,17 +1,17 @@
 class Miniflux < Formula
   desc "Minimalist and opinionated feed reader"
   homepage "https://miniflux.app"
-  url "https://github.com/miniflux/v2/archive/refs/tags/2.3.6.tar.gz"
-  sha256 "b1d3d1d800402cfe2d9d2d20a037d6c7ff16301f747c0a117f3f12008d71eefc"
+  url "https://github.com/miniflux/v2/archive/refs/tags/2.3.7.tar.gz"
+  sha256 "8268876c7ee669a36eb7b5fd5734d73fbb67924c71790350f78b13e1ad375483"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "3063a7874a3620d2f6576323fd0f3e20c26535907464c2181a85ffef7df0c4d9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5476334c90b99a73ec3f4d18dd840d6008b7284064b639d1a84457ac71ab0d7b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "88af44eaa3d17126554f307139e0a21de51923081ab22a1a4546ff66cac08af3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6d79916238c4822fc0142f8e64569b889d6b70ba8a840811909d00f38320659"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e525b1dce361e1ca9dc2c5e4d3886c0d80c91f6d899e147533a643a9f8dd4ca"
-    sha256 cellar: :any,                 x86_64_linux:      "d09cd9bc5a62b352cd97b6cfd9c7fc572bb5bdf8f4220d61fc19a3fa2254ac49"
+    manifest_sha256 "a6a6c53a9448111465df1ee2b0af895b2e7f6e8e1a738ea14227470b690285e5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f02865d350f9e78f9b935ac7e1a29d7b97b76dbc7639ead7958624e29b81a17a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "63e8588b7921bbe6314ad8a027dcda4bb2b9b40ac3abaeac0f43131b463926f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "094c04755d997f3cc3bd97fee4be70b6ac8260c20d8bade41262a6c84e3e1076"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f23650517789658e7350d0bb3594f272607410ba79cac9cf33d743f3e7dbb3c8"
+    sha256 cellar: :any,                 x86_64_linux:      "4fd6cc80b3d811f6221bff8180af99eabca3237277a664ce726e0a7969956c62"
   end
 
   depends_on "go" => :build
