@@ -3,8 +3,8 @@ class ConfluenceMarkdownExporter < Formula
 
   desc "Export Atlassian Confluence pages as Markdown files"
   homepage "https://github.com/Spenhouet/confluence-markdown-exporter"
-  url "https://files.pythonhosted.org/packages/94/ad/d065dc9cd036b9b13a4829f6b399063223c0cec386a44691bc29bb99ce4a/confluence_markdown_exporter-5.10.0.tar.gz"
-  sha256 "08c85caf406037ea6adf3e949853596aefdae29149d3aa12e132d16a97f63c40"
+  url "https://files.pythonhosted.org/packages/73/1d/e87b6acd380acb9170992a4d9a0128964a4c130f7e25b30c9a14301a760c/confluence_markdown_exporter-5.10.1.tar.gz"
+  sha256 "89675195154fe12ba7d87bd167ff82f59eaf671a0c0b603a2cd430a7f86f91fb"
   license "MIT"
 
   bottle do
