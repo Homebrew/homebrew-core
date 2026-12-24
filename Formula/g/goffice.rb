@@ -1,8 +1,8 @@
 class Goffice < Formula
   desc "Gnumeric spreadsheet program"
   homepage "https://gitlab.gnome.org/GNOME/goffice"
-  url "https://download.gnome.org/sources/goffice/0.10/goffice-0.10.62.tar.xz"
-  sha256 "500eaff50628faa75adb3cd560236a4db498d9e7c52c036b78fa9a57f21805b3"
+  url "https://download.gnome.org/sources/goffice/0.10/goffice-0.10.63.tar.xz"
+  sha256 "ccadf51f861084571c2d3507a0d0ece45a399bfeae4a6cad8201ee1c0ebf2cce"
   license any_of: ["GPL-3.0-only", "GPL-2.0-only"]
   compatibility_version 1
 
