@@ -1,8 +1,8 @@
 class AirtableMcpServer < Formula
   desc "MCP Server for Airtable"
   homepage "https://github.com/domdomegg/airtable-mcp-server"
-  url "https://registry.npmjs.org/airtable-mcp-server/-/airtable-mcp-server-1.14.0.tgz"
-  sha256 "8ab37fe6ed7504d6bcf9026d524ce6e09995916e91a5dc997768a9fcdeb54c87"
+  url "https://registry.npmjs.org/airtable-mcp-server/-/airtable-mcp-server-2.0.0.tgz"
+  sha256 "ad814482a523645bffc7be60e62afb9c940f6c35c9548f2c403644b8a54750ad"
   license "MIT"
 
   bottle do
