@@ -1,8 +1,8 @@
 class Psalm < Formula
   desc "PHP Static Analysis Tool"
   homepage "https://psalm.dev"
-  url "https://github.com/vimeo/psalm/releases/download/7.49.0/psalm.phar"
-  sha256 "52d13bafb44483d9e10f290e70171753c6cc1784ec9c9d66f02b421b55a71243"
+  url "https://github.com/vimeo/psalm/releases/download/7.50.0/psalm.phar"
+  sha256 "430e5c8dd45c1ede09b8607fb8c2137805c84e6b09fd9e724181ca177bb2e534"
   license "MIT"
 
   livecheck do
