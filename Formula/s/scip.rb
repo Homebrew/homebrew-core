@@ -1,8 +1,8 @@
 class Scip < Formula
   desc "Solver for mixed integer programming and mixed integer nonlinear programming"
   homepage "https://scipopt.org", browsed: "2026-09-18"
-  url "https://scipopt.org/download/release/scip-10.1.0.tgz"
-  sha256 "fe8cfd15a03970ef45156ed56c6a4382485bd095e0e99cf7d7db87cdf8d47304"
+  url "https://scipopt.org/download/release/scip-10.1.1.tgz"
+  sha256 "2c60a7dda949daa2245cc94cbd3bc3cd670d47bf19246262371fe16dfb8d635e"
   license all_of: [
     "Apache-2.0",
     "EPL-1.0", # cppad
