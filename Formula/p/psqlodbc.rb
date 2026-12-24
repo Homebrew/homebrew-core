@@ -1,8 +1,8 @@
 class Psqlodbc < Formula
   desc "Official PostgreSQL ODBC driver"
   homepage "https://odbc.postgresql.org"
-  url "https://github.com/postgresql-interfaces/psqlodbc/archive/refs/tags/REL-18_00_0009.tar.gz"
-  sha256 "4e1260fec82882fb1bc66a473d70fb34efaa80a46a16ca63f0bd26741e5d9e89"
+  url "https://github.com/postgresql-interfaces/psqlodbc/archive/refs/tags/REL-18_00_0010.tar.gz"
+  sha256 "474f95c8a2bc306e770f54af3cf1e7a3de1c73023a4b8543b99a8c0eb55b931f"
   license "LGPL-2.0-or-later"
   head "https://github.com/postgresql-interfaces/psqlodbc.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Psqlodbc < Formula
   end
 
   bottle do
-    manifest_sha256 "38cbf93bade1073b3c3507dd424eaafaad74d9b701aa0502b96ea41f83f9c834"
-    sha256 cellar: :any, arm64_golden_gate: "868134c7a995baadac63170d66eb153a8b8cc7a77014a3d91af627432d22ed14"
-    sha256 cellar: :any, arm64_tahoe:       "01dd3f85e0fd04898f13b47b7eb3eb5ed0c5173f4a47a7e3b5961d2cf2a16407"
-    sha256 cellar: :any, arm64_sequoia:     "43a5748cf3f49fe054b9e201b8bfb49f7dd055b302b4ff601e048af28412e76e"
-    sha256 cellar: :any, arm64_linux:       "702ec74bf87caf91dd1219a19182099b7f6cdccdc5ee9a9310271699ba52925d"
-    sha256 cellar: :any, x86_64_linux:      "9ca50ec8bd528362f547ca959ee98520d20ff725b16f7de0a64d7ba693df5da0"
+    manifest_sha256 "8394aa8619eb743b8c371e13bef8dfb84d6b75bc77ebe3a11675a2027963cfef"
+    sha256 cellar: :any, arm64_golden_gate: "f9fab4ec28d6e24ec82ba8dbd0faa4a6329db351a7f4b337599e32ab41ba4ddb"
+    sha256 cellar: :any, arm64_tahoe:       "9f8cc115674c394ab21a4a537653cc7217eec0741ac4336a8dc4a82a80899c9f"
+    sha256 cellar: :any, arm64_sequoia:     "ecdab3138b129928e878406f0828edcc03614fb204f46285d0862afe437653f4"
+    sha256 cellar: :any, arm64_linux:       "c6c22280eaaa8dd02b6dde8a2b0987e17d011bed22449e310387c251d1643c89"
+    sha256 cellar: :any, x86_64_linux:      "b56a4474faa52bb574ff228286d21e4fec0217dfedc3fd9026dcf49b16a7d925"
   end
 
   depends_on "autoconf" => :build
