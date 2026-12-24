@@ -1,8 +1,8 @@
 class InotifyTools < Formula
   desc "C library and command-line programs providing a simple interface to inotify"
   homepage "https://github.com/inotify-tools/inotify-tools"
-  url "https://github.com/inotify-tools/inotify-tools/archive/refs/tags/4.26.310.tar.gz"
-  sha256 "725e5e1b3ff74de749c565ac82ca5885da1cce0a57c74ed155d5eba291c5cc15"
+  url "https://github.com/inotify-tools/inotify-tools/archive/refs/tags/4.26.312.tar.gz"
+  sha256 "dd453abe72ed31075f0212237211b5f1600aebe54d551e48d9ee2924fe1ebbe3"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
