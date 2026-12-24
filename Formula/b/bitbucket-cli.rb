@@ -1,8 +1,8 @@
 class BitbucketCli < Formula
   desc "CLI for Bitbucket Cloud and Data Center"
   homepage "https://github.com/avivsinai/bitbucket-cli"
-  url "https://github.com/avivsinai/bitbucket-cli/archive/refs/tags/v0.44.0.tar.gz"
-  sha256 "8d5e64560004c4a79b0a927031529b38bb16c639c0c9ed4e56c0247591651d67"
+  url "https://github.com/avivsinai/bitbucket-cli/archive/refs/tags/v0.45.0.tar.gz"
+  sha256 "90da728100873429a844a0d0d6e39ca0ae1bc74be9cc3ac3e03ab306d295a3f3"
   license "MIT"
   head "https://github.com/avivsinai/bitbucket-cli.git", branch: "master"
 
