@@ -1,8 +1,8 @@
 class Gnumeric < Formula
   desc "GNOME Spreadsheet Application"
   homepage "https://projects.gnome.org/gnumeric/"
-  url "https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.62.tar.xz"
-  sha256 "89331121321b9bad72d37af5a6d13a0a636f0fbb0880f0ea1f2cf8b7ab9ae631"
+  url "https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.63.tar.xz"
+  sha256 "235dd9961635f9f8d378cfbf53cf63c28090639cf5b6aa9e06fd52a6def1eeb4"
   license any_of: ["GPL-3.0-only", "GPL-2.0-only"]
 
   bottle do
