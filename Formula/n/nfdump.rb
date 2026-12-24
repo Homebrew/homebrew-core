@@ -7,12 +7,12 @@ class Nfdump < Formula
   head "https://github.com/phaag/nfdump.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fe40221209b9e0f4d1c73c141545208ab413075fdde36a8af01c1f5b05fbe17b"
-    sha256 cellar: :any, arm64_golden_gate: "adabc18bc19d207285a486474c7a909335e1c6afab65fa5c7adee26cc3c441c8"
-    sha256 cellar: :any, arm64_tahoe:       "b1744a35d8d69617fb3b0aa21df8c2e85a088d293b239a3ebac45a92f7085728"
-    sha256 cellar: :any, arm64_sequoia:     "f83a9e6bcadc5eb905d60bbc8eb2867832ab1ccb4c95aa4ba57049e719652820"
-    sha256 cellar: :any, arm64_linux:       "2bc81367a4db7f01ea8f601912f48bf33bea56478feda13aa438993c2278c44c"
-    sha256 cellar: :any, x86_64_linux:      "a620816243e003fa6c561efc5549d209cb6ffb30d014d0b289ef8708fbe312fe"
+    manifest_sha256 "fbf9927398047a0ef2021beae5b4d2c903197a6269e42cfd72a63d2afa3e261e"
+    sha256 arm64_golden_gate: "c403d550658b6867bf2aa3230244697fd597382202fe57a163df940e733f3edf"
+    sha256 arm64_tahoe:       "d07fdc6a5f6d813d1ab671d1c2f13fb10014fff9af319b3b46ed410610c080c8"
+    sha256 arm64_sequoia:     "c17497d383ed646701383dd7b7ab280e523668e1d532dd0c613110bb2b9fb6d8"
+    sha256 arm64_linux:       "042aa0ab00993ea57d870f7e6035d6b3470d3f0fda8b27b9ab6ca834f26df7fd"
+    sha256 x86_64_linux:      "9673ff1ae743c97358148fc91faa294ccddfe1b4ec9a822beaad17409ac19694"
   end
 
   depends_on "autoconf" => :build
