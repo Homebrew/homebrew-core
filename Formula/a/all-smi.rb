@@ -1,8 +1,8 @@
 class AllSmi < Formula
   desc "GPU monitoring tool for NVIDIA/Jetson/Apple Silicon/Tenstorrent"
   homepage "https://github.com/lablup/all-smi"
-  url "https://github.com/lablup/all-smi/archive/refs/tags/v0.31.0.tar.gz"
-  sha256 "f57fb2cfada9c0593cc8e1cca80295e0bd0e66abee580ae96f9716277cfd5c93"
+  url "https://github.com/lablup/all-smi/archive/refs/tags/v0.31.1.tar.gz"
+  sha256 "d9149c774e9b3e6598d35dc3c6b2c3e231f651f710f1344bde00b6266fe4c42f"
   license "Apache-2.0"
   head "https://github.com/lablup/all-smi.git", branch: "main"
 
