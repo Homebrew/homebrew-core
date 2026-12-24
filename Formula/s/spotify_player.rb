@@ -1,8 +1,8 @@
 class SpotifyPlayer < Formula
   desc "Command driven spotify player"
   homepage "https://github.com/aome510/spotify-player"
-  url "https://github.com/aome510/spotify-player/archive/refs/tags/v0.25.2.tar.gz"
-  sha256 "60cc7cd60f66729039c0a48b134d8032c14817c88210d420722ad08340ad15cc"
+  url "https://github.com/aome510/spotify-player/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "f37eabc15f4de58496eab010939121ab4d9fc81b5f675f2173ca09c5d18eb264"
   license "MIT"
   head "https://github.com/aome510/spotify-player.git", branch: "master"
 
