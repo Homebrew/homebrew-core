@@ -1,8 +1,8 @@
 class Hdf5Mpi < Formula
   desc "File format designed to store large amounts of data"
   homepage "https://www.hdfgroup.org/solutions/hdf5/"
-  url "https://github.com/HDFGroup/hdf5/releases/download/2.3.0/hdf5-2.3.0.tar.gz"
-  sha256 "cd462ef0578927ae75f9e010a806b0dd28f19152db2abf6919cb94f9d5b9b8b0"
+  url "https://github.com/HDFGroup/hdf5/releases/download/2.3.1/hdf5-2.3.1.tar.gz"
+  sha256 "83775fe2e37f50d49ad4b18a60a86158fe2641b2473cb209206f8da042aa86bc"
   license "BSD-3-Clause"
   version_scheme 1
   compatibility_version 1
@@ -12,12 +12,12 @@ class Hdf5Mpi < Formula
   end
 
   bottle do
-    manifest_sha256 "7883843a316bdef36c2811a71a2566ab802284065ebe0881a500dd5bb4929d03"
-    sha256 cellar: :any, arm64_golden_gate: "d8286312ff6868766a3eb44b6e4ca5f875f4b2615dadd3c294243192159b4bc8"
-    sha256 cellar: :any, arm64_tahoe:       "1a6afc6dad63c3542623cfd1c80bf84d6e822be7f9be2f176bda9f33f40bc5b9"
-    sha256 cellar: :any, arm64_sequoia:     "faa59df2afaa78f7bf5b5e55957875cc1fec12a33bde0c9fdf57eb157e79f968"
-    sha256 cellar: :any, arm64_linux:       "5a769a53d4c463fddedeb17516f240d48fd6cb32406e7e0799fe8a0c372026c1"
-    sha256 cellar: :any, x86_64_linux:      "5efe48612ceda0792b7119254afb197a5c84d68f901eb1efb355ea489815d4ee"
+    manifest_sha256 "120200cce16560acdb1fd05c51dce1d77cd907aab4858a2ee9dc519b51d3abd3"
+    sha256 cellar: :any, arm64_golden_gate: "1f2102a8d1722237f46db269114bdbee2a1ad7a353eaeeb50b647043714e2297"
+    sha256 cellar: :any, arm64_tahoe:       "bffdd3e82f00fd10707fed0a50034615eac8eea7760650b8bf2e8f5d94656777"
+    sha256 cellar: :any, arm64_sequoia:     "2a9bf6de6d9493f0b16dfd97dd400f86c92ad6f323b82fc1d5b352ac3dae9af7"
+    sha256 cellar: :any, arm64_linux:       "aa99d2e4482f82d1eed5cba70b920a939c816eb30f45236b924327f7019aadd8"
+    sha256 cellar: :any, x86_64_linux:      "55e475730443b913489582af2b9252856b9d240510310b822b68dc632ddc21a3"
   end
 
   depends_on "cmake" => :build
