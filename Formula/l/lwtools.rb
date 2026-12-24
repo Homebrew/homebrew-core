@@ -19,6 +19,8 @@ class Lwtools < Formula
   deprecate! date: "2026-09-18", because: :checksum_mismatch
   disable! date: "2027-09-18", because: :checksum_mismatch
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "install", "PREFIX=#{prefix}"

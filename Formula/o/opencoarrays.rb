@@ -19,6 +19,8 @@ class Opencoarrays < Formula
   depends_on "gcc@14"
   depends_on "open-mpi"
 
+  allow_network_access! :test
+
   def install
     # OpenCoarrays blocks building with Open MPI and GFortran 15+.
     # We don't support MPICH dependency as a single MPI is needed across formulae

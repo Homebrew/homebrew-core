@@ -29,6 +29,12 @@ class SbomTool < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "dotnet", "restore", "src/Microsoft.Sbom.Tool/Microsoft.Sbom.Tool.csproj", "--use-current-runtime"
+  end
+
   def install
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "true"
 
@@ -36,6 +42,7 @@ class SbomTool < Formula
     args = %W[
       --configuration Release
       --framework net#{dotnet.version.major_minor}
+      --no-restore
       --no-self-contained
       --output #{libexec}
       --use-current-runtime
