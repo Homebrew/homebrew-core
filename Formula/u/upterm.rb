@@ -7,12 +7,13 @@ class Upterm < Formula
   head "https://github.com/owenthereal/upterm.git", branch: "master"
 
   bottle do
-    manifest_sha256 "72801f29df5a82eb2ecbd7eefb3a5185b9496bae34de35a8a78461ea76d14e08"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d6dfdd19c29b968c5bb58eb022eb81cfde33f778f1a3337fdb24787a3aff6a9c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c759623c5b837db67a7437c07100d2d8701fbbc3f106dba471e7539fbadab9c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6252f27b825d0de37ecde1bf7f901e22766e72b5205de63f0fa76bb0f388981e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fd84bfb75e3f11339e21957457722045aafe6a8cb02a2cf73b97197167b8c364"
-    sha256 cellar: :any,                 x86_64_linux:      "b377d628ae59ae340953bf73a5c8123e95c554a397790e4a9d33ec5d276524f1"
+    rebuild 1
+    manifest_sha256 "5efbdcf0e485d1f699d4950c76be52c054481177769008c5f2f9ef3550f2208f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31e5d7254df8fc93ab01bb243b2ae8d73da7931b98de9e2c15f77c7a11480b3d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c2e3e2f412b4ca5a14bf8b94367e03b4662446c7d43566c5b52027e533364355"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e4ef95f9fddd361ccf37d1b457e5c3e1a2d75018943086c1b35085d21a02271d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb6aee5ee31a0ccd443f6ad15552ff7bae2891b74a9e94718a99b1139bd782f1"
+    sha256 cellar: :any,                 x86_64_linux:      "1cfc644521a694d0876165ac09214419ca1e3d8e6c5818d1c93f8abee7936b84"
   end
 
   depends_on "go" => :build
@@ -31,6 +32,7 @@ class Upterm < Formula
 
     %w[upterm uptermd].each do |cmd|
       system "go", "build", *std_go_args(output: bin/cmd, ldflags:), "./cmd/#{cmd}"
+      generate_completions_from_executable(bin/cmd, shell_parameter_format: :cobra)
     end
   end
 
