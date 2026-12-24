@@ -1,13 +1,13 @@
 class Quicktype < Formula
   desc "Generate types and converters from JSON, Schema, and GraphQL"
   homepage "https://app.quicktype.io"
-  url "https://registry.npmjs.org/quicktype/-/quicktype-26.0.0.tgz"
-  sha256 "55de624945e4f04fcc6d64c3ed6fcf2d1d6accd958e13c028deed8118b310c16"
+  url "https://registry.npmjs.org/quicktype/-/quicktype-26.1.0.tgz"
+  sha256 "e5746b19eff431f74984527feda03d6a098fff5ef958147830b0bdd173d84768"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "411e1df2c9cde5497537f59d3af03ed01be80b092deb5900b99c3140ed6faa6d"
-    sha256 cellar: :any_skip_relocation, all: "eed280e7365d282b5441b951336fe330eccc59d91f377df5bb394e64b08bdadb"
+    manifest_sha256 "1bd9f654a6be82e85d0977e07080c686713b0d8a1a22a1d9812cc48994d18eb2"
+    sha256 cellar: :any_skip_relocation, all: "da10a7feb739d25064c04c1c83edf5702ba4eacd5290592d27d6373570a5dcd2"
   end
 
   depends_on "node"
