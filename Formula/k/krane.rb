@@ -14,12 +14,13 @@ class Krane < Formula
     sha256 cellar: :any, x86_64_linux:      "e3a14b671f12f9d95db087db90dacc89587799fcf8b7ac2807c469e38b2b21ff"
   end
 
+  depends_on "ejson"
   depends_on "kubernetes-cli"
   depends_on "ruby"
 
   uses_from_macos "libffi"
 
-  # List with `gem install --explain krane -v #{version}`
+  # List with `gem install --cooldown 1 --explain krane -v #{version}`
   # https://rubygems.org/gems/krane/versions/#{version}/dependencies
 
   resource "thor" do
@@ -282,13 +283,12 @@ class Krane < Formula
       end
     end
 
-    system "gem", "install", cached_download,
-      "--no-document", "--install-dir", libexec, "--ignore-dependencies"
+    system "gem", "install", cached_download, "--no-document", "--install-dir", libexec, "--ignore-dependencies"
+    (bin/"krane").write_env_script libexec/"bin/krane", GEM_HOME: ENV["GEM_HOME"]
 
     # Remove vendored prebuilt binaries (Homebrew policy: no vendored binaries)
+    # ejson gem will still find ejson from PATH
     rm_r(libexec.glob("gems/ejson-*/build"))
-
-    (bin/"krane").write_env_script libexec/"bin/krane", GEM_HOME: ENV["GEM_HOME"]
 
     # Remove mkmf.log files to avoid shims references
     rm Dir["#{libexec}/extensions/*/*/*/mkmf.log"]
