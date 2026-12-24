@@ -11,12 +11,13 @@ class Whosthere < Formula
   end
 
   bottle do
-    manifest_sha256 "d98b1703df2c5b1131c286ee2272de513b0686663326ad2370091f98972ad1e6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "36275c0ef5c5591103b816b7113993651e8f131db4206437a9ed090927a75abc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "36275c0ef5c5591103b816b7113993651e8f131db4206437a9ed090927a75abc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36275c0ef5c5591103b816b7113993651e8f131db4206437a9ed090927a75abc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cef4ed6489e9aaa4b52d8437e38bad33c500e4139ba01ba030eefaa50d748215"
-    sha256 cellar: :any,                 x86_64_linux:      "777712d5c49f0dbf6f4c93cca4b250533ef215a8e776418c21de7f7493f4ed20"
+    rebuild 1
+    manifest_sha256 "03a7037c8fa8faf8ea00e01a54a30290b2dfca558efe9078756d6f097519d25f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "121096b48614faf3b95cb9f05e970600a6b904d01115cf3c00ae227441a285ad"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "121096b48614faf3b95cb9f05e970600a6b904d01115cf3c00ae227441a285ad"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "121096b48614faf3b95cb9f05e970600a6b904d01115cf3c00ae227441a285ad"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c5b529bbf6c5c27d559e0dd81a2ef48428772f49b12c848bad4ad6c3d5373e63"
+    sha256 cellar: :any,                 x86_64_linux:      "8430ecb85124aed3aa05b48949de6764a54913072958248fe380ffae821316ff"
   end
 
   depends_on "go" => :build
@@ -35,6 +36,7 @@ class Whosthere < Formula
 
     ldflags << "-X main.commitStr=#{Utils.git_short_head}" if build.head?
     system "go", "build", *std_go_args(ldflags: ldflags)
+    generate_completions_from_executable(bin/"whosthere", shell_parameter_format: :cobra)
   end
 
   test do
