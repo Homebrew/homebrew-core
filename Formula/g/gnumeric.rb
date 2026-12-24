@@ -1,17 +1,17 @@
 class Gnumeric < Formula
   desc "GNOME Spreadsheet Application"
   homepage "https://projects.gnome.org/gnumeric/"
-  url "https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.62.tar.xz"
-  sha256 "89331121321b9bad72d37af5a6d13a0a636f0fbb0880f0ea1f2cf8b7ab9ae631"
+  url "https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.63.tar.xz"
+  sha256 "235dd9961635f9f8d378cfbf53cf63c28090639cf5b6aa9e06fd52a6def1eeb4"
   license any_of: ["GPL-3.0-only", "GPL-2.0-only"]
 
   bottle do
-    manifest_sha256 "f260b29a917046a9bfa2e117f86292257b1ff06d9cbce05e7cdd5be5822448f3"
-    sha256               arm64_golden_gate: "fa1cddbde5d32c56f9b5b40dfe610a5e6bb43aebba8b493823a2295a7d2a4983"
-    sha256               arm64_tahoe:       "d52dd5b83933ebf27018a2dbf28ef48692b1df0be7bb5f091725a64da534191b"
-    sha256               arm64_sequoia:     "2541e9e5802d4c9fbef1435cc100807773798b281a5d6c1a9fba688a90554bbe"
-    sha256               arm64_linux:       "acd2be380d54b5a0a9b5be434daa1a9c58c24c275e2cafa228777a542a5b9160"
-    sha256 cellar: :any, x86_64_linux:      "cd89ec8174d66d7eeaa79a9d3c4b693b12f571ada27f831d314ec42881678395"
+    manifest_sha256 "6f147a7fc24e7a263522b5eeb976ce944f7d6a49cbdf3229473f195db5523a25"
+    sha256               arm64_golden_gate: "4e1168de5779c7ab7b93ea14e40bf4d8a44fde7ee3bab4b30961cea2f8309b42"
+    sha256               arm64_tahoe:       "287056d84ce3faee83ab6cd8cabd667ac3e85e8037c4b16c89138987ba916756"
+    sha256               arm64_sequoia:     "e07c144569c40d2ff81e1eaca0d02b235b7983527720a0e90c05bd83b104789d"
+    sha256               arm64_linux:       "275271451296e6bb560e868d5bf90a5bb11fbbd6716992a8aeeb0e62b34ce925"
+    sha256 cellar: :any, x86_64_linux:      "a2861bdfb42f5c22b8078ae03cad4f1717a4ea3d632e649e7ae52d25f1e7a25a"
   end
 
   depends_on "gettext" => :build
