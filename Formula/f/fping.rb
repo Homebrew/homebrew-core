@@ -1,8 +1,8 @@
 class Fping < Formula
   desc "Scriptable ping program for checking if multiple hosts are up"
   homepage "https://fping.org/"
-  url "https://fping.org/dist/fping-5.5.tar.gz"
-  sha256 "15c4e32b6c55ff105bafe03e8c91c7ca1b2eda31bf9a7127326bb87887ee18fe"
+  url "https://fping.org/dist/fping-5.6.tar.gz"
+  sha256 "fb5a15e1ad5ce8f287383d985ba18818c83d2460c7a5df4f65b2362300035d93"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,14 +12,12 @@ class Fping < Formula
   end
 
   bottle do
-    manifest_sha256 "3b877f7c1119a89e37dcc8865d8aea5de230bf98a198cb98da27084b2bad1bbe"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6601f6f1140f6c5db76fd37d5e02368e9786f2239f70f417875a01533fbef694"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8e132e94c41b8dcf3149faf3356beece440bc4f5b804e723e9f7ee9cb14817d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbe25f1d45b4b018ed308fd986f26211a00cf32c205ebc5c46ebcafdc546e352"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "251479f09a0b2ef3cf58fcd6a7144d0b33baf68f1555f2a6dcdcfea4b1e3eaef"
-    sha256 cellar: :any_skip_relocation, sonoma:            "f126c58d92896bc945c83969b8ee25e7ec5aee3b2480eb836f6c036a550f7c54"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7df0fdc7745faf467a98549da150873dc5c944cf5a3deb49c64972d5a0eda5b7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2cc39f11322e6922333f12d26b85a755520ff205f4214b9602bb7062d79b7673"
+    manifest_sha256 "c7cc8c44bee6dc12d8c54f2788f4c717a763b0887f17d77396211ec5c6fcfe18"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9eedc8649137ed174ee35203323266f820252dd24de1cac8312c2e2ccfb3db6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e88971707ed4accf58b2fc58320c6ac50ef9c00ab61777480d8c64620349a638"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bdfde14a6a2027fce889628a0807c3b4f9b0b3b52b374b666bc63d937a6754a2"
+    sha256 cellar: :any,                 arm64_linux:       "a136e8179187c630350cfdb42b362a110aafed434732f6666726cf594d9849ba"
+    sha256 cellar: :any,                 x86_64_linux:      "d158f42ca5f0a41990505a29a1feacd4575044408338128524cc3bb35ee1cc07"
   end
 
   head do
