@@ -1,8 +1,8 @@
 class Miniflux < Formula
   desc "Minimalist and opinionated feed reader"
   homepage "https://miniflux.app"
-  url "https://github.com/miniflux/v2/archive/refs/tags/2.3.6.tar.gz"
-  sha256 "b1d3d1d800402cfe2d9d2d20a037d6c7ff16301f747c0a117f3f12008d71eefc"
+  url "https://github.com/miniflux/v2/archive/refs/tags/2.3.7.tar.gz"
+  sha256 "8268876c7ee669a36eb7b5fd5734d73fbb67924c71790350f78b13e1ad375483"
   license "Apache-2.0"
 
   bottle do
