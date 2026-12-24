@@ -1,18 +1,18 @@
 class VitePlus < Formula
   desc "Unified toolchain and entry point for web development"
   homepage "https://viteplus.dev"
-  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.11.1.tar.gz"
-  sha256 "45492facc6b43d99adf6ad549eb6bd2b49345ee3b72bce61a4612608fadddbc8"
+  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "1917e31c00add4918a56d9c502c29f36d9af2aa67edfeafce91fbfee7cf8dbc8"
   license "MIT"
   head "https://github.com/voidzero-dev/vite-plus.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e6d348be3f10de04297999cbf3f9cafff4662adc726d6a7e270cf5ead41575ff"
-    sha256 cellar: :any, arm64_golden_gate: "e95626480a917583914ca6fa93a2b716df6f5b69978f2c60519afb79204f6175"
-    sha256 cellar: :any, arm64_tahoe:       "448496c29b020746acafd8c22af80924e97fca4725f72662585d5aa20fcc8e51"
-    sha256 cellar: :any, arm64_sequoia:     "80f68a73aa5bdc4179111261fb278401be42d440489c3f7bd6885868dcb0e304"
-    sha256 cellar: :any, arm64_linux:       "1818352b1bfa765f7b0079536dc65e6c9ff989efd811aa8396a6b69e5e48eaca"
-    sha256 cellar: :any, x86_64_linux:      "1f6009d7130c0c8321603dc8d6e6f4481b2d50a4a77ce872bd9f1170f0d25233"
+    manifest_sha256 "c9422575772e00e0813a7c836d7d4ff11fb0052785faf61079f273b9720e7abd"
+    sha256 cellar: :any, arm64_golden_gate: "69b1ad21306bba7a3b499ecc963f2653fc53bf1fad49071dba68f09779bb897e"
+    sha256 cellar: :any, arm64_tahoe:       "4aa4f5c8ae13540eefba99b40af26c34ad1f64ee2b5638a1b8f491b2b2f4f78c"
+    sha256 cellar: :any, arm64_sequoia:     "f97df25f487c001f18158fc473ddd39e0817789c461a88741e20962a477430eb"
+    sha256 cellar: :any, arm64_linux:       "300ec1941f767b1dde148247e1207eb15b0812083372110dc5f35bd0c6ba6aab"
+    sha256 cellar: :any, x86_64_linux:      "fc190c056d974005e0ef1fb2dcf789d3c8dc99fd1a42ecc5686c853f649768fb"
   end
 
   depends_on "cmake" => :build
@@ -38,8 +38,8 @@ class VitePlus < Formula
 
   resource "vite" do
     url "https://github.com/vitejs/vite.git",
-        revision: "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
-    version "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
+        revision: "1fe551f1c791a0495f9a32ad041f88d9a4680203"
+    version "1fe551f1c791a0495f9a32ad041f88d9a4680203"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -51,8 +51,8 @@ class VitePlus < Formula
 
   resource "oxc-node" do
     url "https://github.com/oxc-project/oxc-node.git",
-        revision: "41c81c3d543446724507d60415b98d5bc137e8db"
-    version "41c81c3d543446724507d60415b98d5bc137e8db"
+        revision: "2792491121db09ba654cfa9b764eeb640e00826a"
+    version "2792491121db09ba654cfa9b764eeb640e00826a"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
