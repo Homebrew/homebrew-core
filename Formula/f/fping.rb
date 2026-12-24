@@ -1,8 +1,8 @@
 class Fping < Formula
   desc "Scriptable ping program for checking if multiple hosts are up"
   homepage "https://fping.org/"
-  url "https://fping.org/dist/fping-5.5.tar.gz"
-  sha256 "15c4e32b6c55ff105bafe03e8c91c7ca1b2eda31bf9a7127326bb87887ee18fe"
+  url "https://fping.org/dist/fping-5.6.tar.gz"
+  sha256 "fb5a15e1ad5ce8f287383d985ba18818c83d2460c7a5df4f65b2362300035d93"
   license "BSD-3-Clause"
   compatibility_version 1
 
