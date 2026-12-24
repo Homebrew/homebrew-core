@@ -1,8 +1,8 @@
 class DoviTool < Formula
   desc "CLI tool for Dolby Vision metadata on video streams"
   homepage "https://github.com/quietvoid/dovi_tool/"
-  url "https://github.com/quietvoid/dovi_tool/archive/refs/tags/2.3.4.tar.gz"
-  sha256 "15b5cb68b3598e51ca968316443c9fb9597b6230e9d692cb4e641d54505a97ec"
+  url "https://github.com/quietvoid/dovi_tool/archive/refs/tags/2.3.5.tar.gz"
+  sha256 "5061e55adf40437fb0ea476c525c515b944df395921efc7f167f7a17d7ac3d0e"
   license "MIT"
   compatibility_version 1
   head "https://github.com/quietvoid/dovi_tool.git", branch: "main"
@@ -13,13 +13,12 @@ class DoviTool < Formula
   end
 
   bottle do
-    manifest_sha256 "d427da514ed7e9f3e112d3b8498b49213d208775c43dc53d1f91baa73489aa0b"
-    sha256 cellar: :any, arm64_golden_gate: "a2187370de11d987d11b0fbdea569f83235458327707c573c82d36d58274f0cc"
-    sha256 cellar: :any, arm64_tahoe:       "b267ed3e0c71c3238d2bc2f6ff21a8f386a1fcbddb0bbe1e57b64d2b51d8cadf"
-    sha256 cellar: :any, arm64_sequoia:     "85000a231b6b50d62f70305c66597a7a3631f3fe433848592a9a53536952ec2d"
-    sha256 cellar: :any, arm64_sonoma:      "2107ac0e245aeac9b63d5fd93109bed5754d45151a77e906b83d970e4e009a24"
-    sha256 cellar: :any, arm64_linux:       "f81cdea66cc1f8c368ae591769fbafeb4438cc36518a8b8020e426547827f0f1"
-    sha256 cellar: :any, x86_64_linux:      "3527a4301886aa03bf1ff55d0cb6fdf03869d63cd90357731c6e596b58732674"
+    manifest_sha256 "dd0d58ddef080c3b34b0fda8e72b6452718f7afa4e5c6a8402aa14be8e754386"
+    sha256 cellar: :any, arm64_golden_gate: "01cfc950262febc201056d6bc74b44211271f93c6822de20a7151f5b6ac0ca8a"
+    sha256 cellar: :any, arm64_tahoe:       "a8f329736c4844d3a8eb5a5a6babdfb8e21b261f3b0032b557ee196ea16d6438"
+    sha256 cellar: :any, arm64_sequoia:     "cce543e24b31d2a4335309835bcce58e48debaa17435bd05dc00bde3a82069ff"
+    sha256 cellar: :any, arm64_linux:       "cd9e520aab0a6fa9f4ace992082f2fc90c532cdd9db98b1fa695f3a46d361fc8"
+    sha256 cellar: :any, x86_64_linux:      "d61b62eaaf58547d8dec87ff85eb8cbdcaf895b30bcf1e4913e5c9a537d28fe7"
   end
 
   depends_on "cargo-c" => :build
