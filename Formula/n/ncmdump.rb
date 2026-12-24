@@ -1,18 +1,18 @@
 class Ncmdump < Formula
   desc "Convert Netease Cloud Music ncm files to mp3/flac files"
   homepage "https://github.com/taurusxin/ncmdump"
-  url "https://github.com/taurusxin/ncmdump/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "300eafe4a420ed0fb8ac4a4a9416ee3d595459b106871834230b919202a834a6"
+  url "https://github.com/taurusxin/ncmdump/archive/refs/tags/v2.0.1.tar.gz"
+  sha256 "67edd1183eafec96ca84ddbfebbbf91e3687052b0697fdca4ec86627bb5e9b0d"
   license "MIT"
   head "https://github.com/taurusxin/ncmdump.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5a52c2fb3109c37e12ef125b1d3f710da1309f114651e18856e72df1419442a7"
-    sha256 cellar: :any, arm64_golden_gate: "3e653b08331dd0e61fb1609e394de344f32121590c8003d1d7696abfab4fbb89"
-    sha256 cellar: :any, arm64_tahoe:       "ee683b90fefb2f274288c2d0f023bc3753c658d9e36132b6582f06db5aa3bfcd"
-    sha256 cellar: :any, arm64_sequoia:     "bb47c6691143d7991d91b4ef18527804b69560cba7e5b686561615ad5f10b91f"
-    sha256 cellar: :any, arm64_linux:       "8aef15cbf97207c4a4ff924b01c31d5bf481d739f2aeeff4aa127206140178b2"
-    sha256 cellar: :any, x86_64_linux:      "332ff8fd085a5224f01d6babdb13ddef741e90a3c2832c7a96832775160174ec"
+    manifest_sha256 "6b43f3ff7a91707a36e7aaa2bd43dec618dcc85fc3a542d865794d8f0374c9f8"
+    sha256 cellar: :any, arm64_golden_gate: "ebf51a2701c3c521eb8e26f4744369854c54ee6f036846d300d84ab53c18e0fa"
+    sha256 cellar: :any, arm64_tahoe:       "2433a61b7d95afd3a0323dac079ccc8242903938018e7f214100c4a5cdbc03c7"
+    sha256 cellar: :any, arm64_sequoia:     "5fb1fb9039b2129d0ac2298899f59f2eed2517dedc25ba79022d51d038f71df2"
+    sha256 cellar: :any, arm64_linux:       "cbda2fffb1f52fbe8f07927d71fb74a6ec8957b3f6d2cbdb956017a041c815a6"
+    sha256 cellar: :any, x86_64_linux:      "b35ba25b8e7cc8b88fe0fae354098dec153072c06bad66ce8f90c387a5ccb81e"
   end
 
   depends_on "cmake" => :build
