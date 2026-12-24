@@ -109,6 +109,38 @@ class Rust < Formula
   # These used to belong in `rustfmt`.
   link_overwrite "bin/cargo-fmt", "bin/git-rustfmt", "bin/rustfmt", "bin/rustfmt-*"
 
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    system "./x.py", "vendor"
+
+    # These follow the instructions output by `x.py vendor` to use the vendored packages
+    # https://github.com/rust-lang/rust/blob/1.100.1/src/bootstrap/src/core/build_steps/vendor.rs#L83-L87
+    (buildpath/".cargo").mkpath
+    (buildpath/".cargo/config.toml").write <<~TOML
+      [source.crates-io]
+      replace-with = "vendored-sources"
+
+      [source."git+https://github.com/rust-lang/team"]
+      git = "https://github.com/rust-lang/team"
+      replace-with = "vendored-sources"
+
+      [source.vendored-sources]
+      directory = "vendor"
+    TOML
+
+    (buildpath/"library/.cargo").mkpath
+    (buildpath/"library/.cargo/config.toml").write <<~TOML
+      [source.crates-io]
+      replace-with = "vendored-sources"
+
+      [source.vendored-sources]
+      directory = "vendor"
+    TOML
+  end
+
   def install
     # Ensure that the `openssl` crate picks up the intended library.
     # https://docs.rs/openssl/latest/openssl/#manual
