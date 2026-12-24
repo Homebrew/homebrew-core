@@ -6,8 +6,8 @@ class SupabaseMcpServer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "40ff59dad3b03e5e8071ee338a32530cfb87a79dc67f5ab9cf6e07f1e204aedc"
-    sha256 cellar: :any_skip_relocation, all: "834aebf02975ed07935119343dce63e4ac0fffd92e5a55810a82298f47517ba8"
+    manifest_sha256 "18c046ea502e958e382545a07ea4dd3c1b55eef29c5198d9aa8faca8560eddbb"
+    sha256 cellar: :any_skip_relocation, all: "47fe203a1c21e5200583ab6287118a164cf817140f5964add3e18fdf395a3906"
   end
 
   depends_on "node"
