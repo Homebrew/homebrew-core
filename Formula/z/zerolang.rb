@@ -1,8 +1,8 @@
 class Zerolang < Formula
   desc "AI-native machine-code development system"
   homepage "https://zerolang.ai/"
-  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "2d120ea1f4812929ea76cb6bb6401eb7fae95e2d2d06bcec3a0938174838b5c9"
+  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.18.2.tar.gz"
+  sha256 "908633dd894ff33f8ed8fceba5a5a8af5a8ae5a5c635b261c1f4018767c41754"
   license "Apache-2.0"
   head "https://github.com/vercel-labs/zerolang.git", branch: "main"
 
@@ -26,10 +26,12 @@ class Zerolang < Formula
 
   def install
     libexec.install "catalog", "package.json", "src"
-    (bin/"zero").write_env_script formula_opt_bin("node")/"node", libexec/"src/cli.ts", {}
+    # The bundled catalog is rejected as untrusted when the Cellar is group-writable unless set explicitly
+    (bin/"zero").write_env_script formula_opt_bin("node")/"node", libexec/"src/cli.ts",
+                                  ZERO_CATALOG_DIR: "${ZERO_CATALOG_DIR:-#{libexec}/catalog}"
 
-    # The isolated guest helper that runs leaves only supports x86-64 Linux
-    if OS.linux? && Hardware::CPU.intel?
+    # The isolated guest helper that runs leaves only supports Linux
+    if OS.linux?
       system ENV.cc, "-std=c11", "-O2", "-o", "guest-exec", "native/guest-exec.c"
       (libexec/"dist").install "guest-exec"
     end
