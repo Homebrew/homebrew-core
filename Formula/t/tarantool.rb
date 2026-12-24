@@ -1,8 +1,8 @@
 class Tarantool < Formula
   desc "In-memory database and Lua application server"
   homepage "https://tarantool.org/"
-  url "https://hb.bizmrg.com/tarantool_repo/sources/tarantool-3.9.0.tar.gz"
-  sha256 "32d8ec8489b7f7bb2b22d89b801039334c53462046998aa019588ec8ee03419b"
+  url "https://hb.bizmrg.com/tarantool_repo/sources/tarantool-3.10.0.tar.gz"
+  sha256 "64fd4dc2289f56cc9176d88495798d6c408b3dc657f107518cbc6d3b09331f2a"
   license "BSD-2-Clause"
   version_scheme 1
   head "https://github.com/tarantool/tarantool.git", branch: "master"
@@ -15,13 +15,12 @@ class Tarantool < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "cfa55a24028fd2c5604d4d44be11e144e60b80dcf2d44ff525166b7f0ce39fd5"
-    sha256 cellar: :any, arm64_golden_gate: "7143c4768e56c2684c4b411e95275f1219c9a36591eabb90b463f36423ddcb30"
-    sha256 cellar: :any, arm64_tahoe:       "8f421865e0b33270bb256237588ad2e613534d1dbe68c3c36aaf37db52264707"
-    sha256 cellar: :any, arm64_sequoia:     "fff57df07b6e55a996dff5a1f326241811f1f8ffd84ac654cc02c51c67d14c9d"
-    sha256 cellar: :any, arm64_linux:       "31fbb64a25d6fdfc7cb910d64dcb9815760511e4d10204f1c1b17db3cbfcf7c6"
-    sha256 cellar: :any, x86_64_linux:      "1fa0f9ddb73432aff8ea63b08767b0bcddc772b3e30368be70804b2a52b46f19"
+    manifest_sha256 "0e5d81a1f48f6eaa1dc293c2962dac83495d6d2eb1c2c318fda16f5f5dc947f5"
+    sha256 cellar: :any, arm64_golden_gate: "0407b6ee7e1034aaec0b930bac114cad41c679681c83b5540fa3db6b6b2f43a4"
+    sha256 cellar: :any, arm64_tahoe:       "ccd4f97e5c56f531b0a44454b04cbda724418fc9512d76c9cd638e151c8f2167"
+    sha256 cellar: :any, arm64_sequoia:     "d3568b04b78943ec0fb9e171dfbfecffb446f0f4e64be24b538a7ccbda5282f1"
+    sha256 cellar: :any, arm64_linux:       "9f5a7d51cf98822ebeaa2d28a65b23e4a168ff7be7431f3032e818a465f70a41"
+    sha256 cellar: :any, x86_64_linux:      "b71543a066728807da5487acd4d1290f48bceddba85ebf4f1f0fb8407718295c"
   end
 
   depends_on "cmake" => :build
