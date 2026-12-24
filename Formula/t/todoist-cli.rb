@@ -1,8 +1,8 @@
 class TodoistCli < Formula
   desc "Official command-line interface for Todoist"
   homepage "https://github.com/todoist/todoist-cli"
-  url "https://registry.npmjs.org/@todoist/cli/-/cli-8.0.4.tgz"
-  sha256 "35d8b4c4377c1589aed9d3844be3971d31d4ddc35550602e70460925540220fd"
+  url "https://registry.npmjs.org/@todoist/cli/-/cli-8.1.0.tgz"
+  sha256 "d8252c54db7b3d25a8401992a8c3de354628da8cec93ffe644974086138254cf"
   license "MIT"
 
   bottle do
