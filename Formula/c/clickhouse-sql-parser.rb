@@ -1,18 +1,18 @@
 class ClickhouseSqlParser < Formula
   desc "Writing clickhouse sql parser in pure Go"
   homepage "https://github.com/AfterShip/clickhouse-sql-parser"
-  url "https://github.com/AfterShip/clickhouse-sql-parser/archive/refs/tags/v0.5.7.tar.gz"
-  sha256 "342b64a3a74333a6c711531c7d6cff3d7bfa225f8d04103e51884faf2d14e38b"
+  url "https://github.com/AfterShip/clickhouse-sql-parser/archive/refs/tags/v0.5.8.tar.gz"
+  sha256 "649b7bb0dc5e62aa00030f040fc4931a9cf6698f3170acc7c0a624440dd20fdf"
   license "MIT"
   head "https://github.com/AfterShip/clickhouse-sql-parser.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4474b0a6c8257ed1663415a8d65298ed9337eeb6cd19d72398a7447fddca15f4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b000bb3f6dba44f7fd9dea47ab629bd852d03fb781d3af36278319026eedf1d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b000bb3f6dba44f7fd9dea47ab629bd852d03fb781d3af36278319026eedf1d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b000bb3f6dba44f7fd9dea47ab629bd852d03fb781d3af36278319026eedf1d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "173d4552d89e22584feec34c01836678f2084c3a478dfd8310861f96d918f43e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d8a77831b2e6dc04d4e48bbf1e5dc1725b5a334a92ec865d9a4ea7528d5c5d2f"
+    manifest_sha256 "3bf49447d52ae0f11090c42d48a6f16da6a29810617578dcf812f3665b292de0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b0d92eecbadec6a2dc3dc034d00ca402a1c782d5d1ec02d38c67266de7020b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0b0d92eecbadec6a2dc3dc034d00ca402a1c782d5d1ec02d38c67266de7020b5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b0d92eecbadec6a2dc3dc034d00ca402a1c782d5d1ec02d38c67266de7020b5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0decf86a7f6ed1ad7083dc28674e9207cf273eb8e56d28f26a18518ad69d65db"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d749fb511608de85f2aab7edb7ab6734fde58275a32677bfb0deb6a83106c420"
   end
 
   depends_on "go" => :build
