@@ -7,12 +7,13 @@ class Tfsort < Formula
   head "https://github.com/AlexNabokikh/tfsort.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b874a338c884cd1c5c198ba8de6fc6367833cb70330ba503924b18bbd620be7a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "091eaa42871a806e4426436e48687b611e35a774c9ae8c2ecfcfd0a7bfe30525"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "091eaa42871a806e4426436e48687b611e35a774c9ae8c2ecfcfd0a7bfe30525"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "091eaa42871a806e4426436e48687b611e35a774c9ae8c2ecfcfd0a7bfe30525"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "45f9a9d67bff87b658f876ca0f0b7889138ba06972b311d98783280c8f3b479b"
-    sha256 cellar: :any,                 x86_64_linux:      "be951f841237edd01f13a0df3ae15f2a90219ab0cfdf9cadee8bd00e7744ce16"
+    rebuild 1
+    manifest_sha256 "5b41ed4379d105edcc52f63152d6997bbac3a3c434bb233848258efe1aa1439f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "05daa972aa2e079e84dce16c405d74e702b788d28bfd22e1ce2e4f74d9c2e4e8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05daa972aa2e079e84dce16c405d74e702b788d28bfd22e1ce2e4f74d9c2e4e8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "05daa972aa2e079e84dce16c405d74e702b788d28bfd22e1ce2e4f74d9c2e4e8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "919f3a4b4d0d7ba6040c925ec9557d55fa97245c8486fbf1a2ee50da7fdff234"
+    sha256 cellar: :any,                 x86_64_linux:      "0f47e1f78b6915409b9327b8e38b3d15b0b97ca5bb60ba4dbf0f25ade6fb922c"
   end
 
   depends_on "go" => :build
@@ -26,6 +27,7 @@ class Tfsort < Formula
   def install
     ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
     system "go", "build", *std_go_args(ldflags:)
+    generate_completions_from_executable(bin/"tfsort", shell_parameter_format: :cobra)
 
     # install testdata
     pkgshare.install "internal/hclsort/testdata"
