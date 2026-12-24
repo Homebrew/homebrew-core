@@ -1,8 +1,8 @@
 class Ladybug < Formula
   desc "Embedded graph database built for query speed and scalability"
   homepage "https://ladybugdb.com/"
-  url "https://github.com/LadybugDB/ladybug/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "eb31483156f1e402df3e8ce4508ba29eadf1436c581acd041a3f026b550d8df7"
+  url "https://github.com/LadybugDB/ladybug/archive/refs/tags/v0.24.1.tar.gz"
+  sha256 "86f6f1e0ac73d263f6c3aaa42de88a6a6eceff35109e4f23b7426f3b8dc47679"
   license "MIT"
 
   # There can be a notable gap between when a version is tagged and a
@@ -14,12 +14,12 @@ class Ladybug < Formula
   end
 
   bottle do
-    manifest_sha256 "ed5dee174d8b4c0137dc46547e95c9922d4db99fe4765ae57b4f6778ba592856"
-    sha256 cellar: :any, arm64_golden_gate: "88f9e2c77fd5303cbb705ccada6a08eb08a5116ec0943256249250ad3b929f79"
-    sha256 cellar: :any, arm64_tahoe:       "47721a266e8107c0cfd84185e1d852efe235279ce8cef1784899de5346be529d"
-    sha256 cellar: :any, arm64_sequoia:     "c609680e9701998c3ab895f9e9523a9ae783bd04c9a8b3144082c9d388f8b088"
-    sha256 cellar: :any, arm64_linux:       "861950b60c45a7534b4d8bd7d5b2324dfa17f9ee2e3d00a87fb8e087ecbbb553"
-    sha256 cellar: :any, x86_64_linux:      "aeea664bdf18eb7950bcba01682f9a2b11fd2409442b50b828fa23984c5ddd8e"
+    manifest_sha256 "61eabfa9586257102f53d12733fccd930e9abdbe08c6428256376e7c870759e4"
+    sha256 cellar: :any, arm64_golden_gate: "b1d4f23bcf7ae7277487c5e3e6b9b45ddc0d69b68e04c63a7bf46f0739e7e3dd"
+    sha256 cellar: :any, arm64_tahoe:       "bbb4c09541c7a9015e174a7d15eeb60487a42056070357e177783e9babb11cc7"
+    sha256 cellar: :any, arm64_sequoia:     "204f43558391b0f719c0e2403e50abe9481df2677dcc169ec5fe74092a136712"
+    sha256 cellar: :any, arm64_linux:       "3016c282298a085832a8fc46113b502ade454f39bc142fcbe6caa9489ef52947"
+    sha256 cellar: :any, x86_64_linux:      "ab0cb98fd639c18902628cc6662a4c3fd745379cf7f04dc5117a8bc8d954740f"
   end
 
   depends_on "cmake" => :build
