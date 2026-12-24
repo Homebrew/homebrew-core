@@ -1,19 +1,19 @@
 class QuickjsNg < Formula
   desc "QuickJS, the Next Generation: a mighty JavaScript engine"
   homepage "https://quickjs-ng.github.io/quickjs/"
-  url "https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "28bcd89aa3683fd2a946537e5ce3f11cc46b5cbf3383c7561aaef3df5ff9f1dd"
+  url "https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "99e20b45dc75293abad3a795957de1a5302e16bdbc707c93550aaf20c9891baf"
   license "MIT"
   compatibility_version 1
   head "https://github.com/quickjs-ng/quickjs.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1f37b7dccddd98f4954a22f679a8f4fe880e6b8d605847d9ed271ce698fce428"
-    sha256 cellar: :any, arm64_golden_gate: "3548576e9dc7d1902a7eceb38e5064308e29d064f107b81440f6d1110dc58605"
-    sha256 cellar: :any, arm64_tahoe:       "fd7674dfed0b220af4314c5019c6269cafb24b9a1c5e0eae564b5fefafb27737"
-    sha256 cellar: :any, arm64_sequoia:     "afe831ce1bf92ee1be4e11bc028525f36f6892e0d231a67996144fda7377f8b0"
-    sha256 cellar: :any, arm64_linux:       "240705ce6d46ccb28d01a1fb2daf4897ade201e229d160c1d391401fbc77cf68"
-    sha256 cellar: :any, x86_64_linux:      "71d104947d327da1c9975df38b6d25bb9fa3b224669386c3294e78aa84e799aa"
+    manifest_sha256 "d111cd88b3a987776b508440d6661f245c5e5f6c81e126130e9c33e307f17288"
+    sha256 cellar: :any, arm64_golden_gate: "ffa8e58c01868783002b13870b3646524d237b8926e5d224b6869ff8cbb51636"
+    sha256 cellar: :any, arm64_tahoe:       "e1b7743ebc0902fc7d8a5bd1ed71b682c093e77121ab3c040f6bc5082b556f93"
+    sha256 cellar: :any, arm64_sequoia:     "bbda12b303546e96d4bdcecedfab6bbd35964307ec70d4a261741caaaf236dd0"
+    sha256 cellar: :any, arm64_linux:       "6bb9396df6108c163c0bdd658958d70dcb78702455e26f73e9dd463cd129b119"
+    sha256 cellar: :any, x86_64_linux:      "e1b5c6d6ff9831d14e87d883aaa97b1e66506feb0f8e1049fcbc5af9509dfecc"
   end
 
   depends_on "cmake" => :build
