@@ -7,12 +7,12 @@ class SingBox < Formula
   head "https://github.com/SagerNet/sing-box.git", branch: "testing"
 
   bottle do
-    manifest_sha256 "2c07ec5fb93e0d0511975d0312eba210129b76beefa79af079aad37a8910eb94"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bae6c973be9e92d37078cf70d79df82126c4f47c02aabc76a1d145a5d2cb0f1b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de0b7b1bce31fc5eb8597f9e302fe0d203e033ec546e8a38339e3d76ff3a0ec2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a848c593100d48030b4946e9d6c74bdd053af6fd654cfdcefbddd2834ee4f60"
-    sha256 cellar: :any,                 arm64_linux:       "65ebf4fd9f2bd5a8f4af5cc13017fa7a359b16f721b0b24b8c78b247a97a5bef"
-    sha256 cellar: :any,                 x86_64_linux:      "6dbc6ae2031f477bf440368d8a1871dbfcb95ceec1206cada30c02a0a2eda963"
+    manifest_sha256 "e4828558fc1aeca1125ac73b513b0a76ee9385658ba81959fe28e7d7161a07cd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "90aa01080e22a58e188c553429db59571af1d3a257ce55343dd1a3abac851f2e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "643a630efbce8224b11cd798469f6c26e8b8119e216e9d5ec009dca6fa30fa77"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a278465022ab3256774b0c4a8f080c4c0b92e13fb48686e6bdb5b2a07d520a3"
+    sha256 cellar: :any,                 arm64_linux:       "6928e10003b29b41a010482f9cc104251d0dfaf2d089bff4e2f516ab5623052b"
+    sha256 cellar: :any,                 x86_64_linux:      "741ebf280554f88c5c8fa63419a964bc0cf94b0d8fec387a629302f6643af8ac"
   end
 
   # TODO: unpin go@1.26 when sing-box supports go 1.27
