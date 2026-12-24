@@ -2,9 +2,9 @@ class Tin < Formula
   desc "Threaded, NNTP-, and spool-based UseNet newsreader"
   homepage "http://www.tin.org"
   # https://www.tin.org/mirrors.html
-  url "ftp://ftp.tin.org/pub/news/clients/tin/v2.6/tin-2.6.6.tar.xz"
-  mirror "https://sunsite.icm.edu.pl/pub/unix/news/tin/v2.6/tin-2.6.6.tar.xz"
-  sha256 "bf8a2ed051bc33d0bfce8bf2163ac80691c91ab3bbe380dce764481f0aae6338"
+  url "ftp://ftp.tin.org/pub/news/clients/tin/v2.6/tin-2.6.7.tar.xz"
+  mirror "https://sunsite.icm.edu.pl/pub/unix/news/tin/v2.6/tin-2.6.7.tar.xz"
+  sha256 "bfb87eed1f44b814e798921ef99ba02b532dc38c8ee313f4b8ec7274311fbc5f"
   license "BSD-3-Clause"
 
   livecheck do
