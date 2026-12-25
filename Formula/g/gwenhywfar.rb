@@ -1,8 +1,8 @@
 class Gwenhywfar < Formula
   desc "Utility library required by aqbanking and related software"
   homepage "https://www.aquamaniac.de/rdm/projects/gwenhywfar"
-  url "https://www.aquamaniac.de/rdm/attachments/download/664/gwenhywfar-5.14.4.tar.gz"
-  sha256 "55bad83e73e91446b1bfb931a7d0988d963072631be3f29957a5d4dc9b31e0cf"
+  url "https://www.aquamaniac.de/rdm/attachments/download/672/gwenhywfar-5.14.6.tar.gz"
+  sha256 "eb33c2843eeeac4885458bb6c94f7d456fc6919e9cc225bff848f43998a1d6d5"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
