@@ -1,10 +1,9 @@
 class Crystalline < Formula
   desc "Language Server Protocol implementation for Crystal"
   homepage "https://github.com/elbywan/crystalline"
-  url "https://github.com/elbywan/crystalline/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "8693e91c0f2afa9afa66885aa2bbdc971e539ff95e3d89b2f5d499d07acad02d"
+  url "https://github.com/elbywan/crystalline/archive/refs/tags/v0.20.1.tar.gz"
+  sha256 "3c33d1008663510e35bf249ab54cf410ce47b10c1d33a2c99f9fc5d9f99a3629"
   license "MIT"
-  revision 1
 
   bottle do
     rebuild 2
@@ -29,13 +28,6 @@ class Crystalline < Formula
   end
 
   def install
-    # Exit at the end of input instead of retrying forever
-    # Remove when crystalline uses an `lsp` shard release with this fix
-    inreplace "lib/lsp/src/server.cr" do |s|
-      s.gsub! "content_length = uninitialized Int32", "content_length : Int32? = nil"
-      s.gsub! "break if (header = io.gets).nil?", "raise IO::EOFError.new if (header = io.gets).nil?"
-    end
-
     system "crystal", "build", "./src/crystalline.cr",
       "--release", "--no-debug",
       "-Dpreview_mt",
