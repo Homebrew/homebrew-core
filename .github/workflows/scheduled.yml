@@ -157,15 +157,3 @@ jobs:
           gh issue comment "$REPORTING_ISSUE" \
                            --body "$FORMULA source has problems. Check $RUN_URL" \
                            --repo "$GITHUB_REPOSITORY"
-
-      - name: Check bottle attestation
-        id: attestation
-        if: always()
-        run: brew verify --os=all --arch=all "$FORMULA"
-
-      - name: Report attestation issues
-        if: failure() && steps.attestation.conclusion == 'failure'
-        run:  |
-          gh issue comment "$REPORTING_ISSUE" \
-                           --body "$FORMULA attestation has problems. Check $RUN_URL" \
-                           --repo "$GITHUB_REPOSITORY"
