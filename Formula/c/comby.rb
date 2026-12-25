@@ -1,8 +1,8 @@
 class Comby < Formula
   desc "Tool for changing code across many languages"
   homepage "https://comby.dev"
-  url "https://github.com/comby-tools/comby/archive/refs/tags/1.9.0.tar.gz"
-  sha256 "6fb001c43af58daefe8b4ad6a36bd9c5166da78358765fcb0433445894319682"
+  url "https://github.com/comby-tools/comby/archive/refs/tags/1.9.1.tar.gz"
+  sha256 "f4974c863ccb23f4e88b7741c8e9baa7df371439ccffcb1d441cc8c9e8441210"
   license "Apache-2.0"
 
   bottle do
