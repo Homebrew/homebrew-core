@@ -1,8 +1,8 @@
 class WasmBindgen < Formula
   desc "Facilitating high-level interactions between Wasm modules and JavaScript"
   homepage "https://wasm-bindgen.github.io/wasm-bindgen/"
-  url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.130.crate"
-  sha256 "c37f6904387d19a319525c74af274c73912f3871c35555aa49f3ea64ebb2fc7a"
+  url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.131.crate"
+  sha256 "cc6df67c66b7f5a9a0194f1568fae92b9f74c6e405e2da12c083616d4f13a6fc"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/wasm-bindgen/wasm-bindgen.git", branch: "main"
 
