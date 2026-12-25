@@ -46,6 +46,7 @@ class Colima < Formula
   service do
     run [opt_bin/"colima", "start", "-f"]
     keep_alive successful_exit: true
+    stop_timeout 60
     environment_variables PATH: std_service_path_env
     error_log_path var/"log/colima.log"
     log_path var/"log/colima.log"
