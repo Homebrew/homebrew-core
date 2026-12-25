@@ -1,8 +1,8 @@
 class Io < Formula
   desc "Small prototype-based programming language"
-  homepage "http://iolanguage.com/"
-  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.12.15.tar.gz"
-  sha256 "db06a51523e62993c13156fddb5d9612079ce5768ce1f6cf016fe3f569deb68f"
+  homepage "https://iolanguage.org/"
+  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.12.24.tar.gz"
+  sha256 "9e589682d3817249ee75540efb4abf95b7d9dbf37109122bfea4ff3027c75c22"
   license "BSD-3-Clause"
 
   bottle do
@@ -37,14 +37,6 @@ class Io < Formula
 
   def install
     resource("parson").stage buildpath/"deps/parson"
-
-    # IOASSERT returns an IoObject, not the UArray these two functions return.
-    inreplace "libs/iovm/source/IoObject.c", "IOASSERT(ISSEQ(seq), CSTRING(slotName));", <<~C.chomp
-      if (!ISSEQ(seq)) {
-          IoState_error_(IOSTATE, m, "Io Assertion '%s'", CSTRING(slotName));
-          return NULL;
-      }
-    C
 
     cc = %W[
       #{formula_opt_bin("llvm")}/clang
