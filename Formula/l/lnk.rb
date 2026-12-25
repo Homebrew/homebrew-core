@@ -1,8 +1,8 @@
 class Lnk < Formula
   desc "Git-native dotfiles management that doesn't suck"
   homepage "https://github.com/yarlson/lnk"
-  url "https://github.com/yarlson/lnk/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "2cbc8f994b7888d2d384a1ed34e1fd73477e1c73b9a05f638d2ad940c6c458ae"
+  url "https://github.com/yarlson/lnk/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "cece6c445c68e82b40bb57acb3f7323e0ee6e992394ba0b20026e89c4dd1920a"
   license "MIT"
 
   bottle do
