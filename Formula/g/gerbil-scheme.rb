@@ -1,8 +1,8 @@
 class GerbilScheme < Formula
   desc "Opinionated dialect of Scheme designed for Systems Programming"
   homepage "https://cons.io"
-  url "https://github.com/mighty-gerbils/gerbil/archive/refs/tags/v0.18.2.tar.gz"
-  sha256 "8e4cdefea8d75feea4d5df33cc90b37dc5e8d6ab03b7b4b7eb749ae7d9ff739e"
+  url "https://github.com/mighty-gerbils/gerbil/archive/refs/tags/v0.19.tar.gz"
+  sha256 "efb1550422df3924b9b2f0f4ff38768b2e9ecc0e39c38dbfeb507ddd59192dba"
   license any_of: ["LGPL-2.1-or-later", "Apache-2.0"]
 
   livecheck do
@@ -40,9 +40,19 @@ class GerbilScheme < Formula
     cause "gambit-scheme is built with GCC"
   end
 
+  resource "gambit" do
+    url "https://github.com/gambit/gambit/archive/refs/tags/v4.9.8.tar.gz"
+    sha256 "0ec19b755dbda6c540e9e60b7235d801f26f40c2f211ddfb729b756218bcc873"
+
+    livecheck do
+      formula "gambit-scheme"
+    end
+  end
+
   deny_network_access!
 
   def install
+    (buildpath/"src/gambit").install resource("gambit")
     ENV["GERBIL_VERSION"] = "v#{version}"
     system "./configure", "--prefix=#{prefix}", "--enable-march="
     ENV.deparallelize
