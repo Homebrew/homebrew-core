@@ -1,8 +1,8 @@
 class Valijson < Formula
   desc "Header-only C++ library for JSON Schema validation"
   homepage "https://github.com/tristanpenman/valijson"
-  url "https://github.com/tristanpenman/valijson/archive/refs/tags/v1.1.5.tar.gz"
-  sha256 "49019c677d7290d8ba9c3f3978a76a96f5325dbd4a637de8a5a825a8c92c7ecb"
+  url "https://github.com/tristanpenman/valijson/archive/refs/tags/v1.1.6.tar.gz"
+  sha256 "9e1c810dff99fb856a1355ba01e827e14598a2faf058335de6b528060ba93e2c"
   license "BSD-2-Clause"
   compatibility_version 1
 
