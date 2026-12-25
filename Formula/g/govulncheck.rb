@@ -6,6 +6,7 @@ class Govulncheck < Formula
       tag:      "v1.11.0",
       revision: "039e9e7ff8de846d324f0c5d818718b35cb10194"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
   head "https://github.com/golang/vuln.git", branch: "master"
 

@@ -1,11 +1,11 @@
 class Go < Formula
   desc "Open source programming language to build simple/reliable/efficient software"
   homepage "https://go.dev/"
-  url "https://go.dev/dl/go1.27.5.src.tar.gz"
-  mirror "https://fossies.org/linux/misc/go1.27.5.src.tar.gz"
-  sha256 "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779"
+  url "https://go.dev/dl/go1.28rc1.src.tar.gz"
+  mirror "https://fossies.org/linux/misc/go1.28rc1.src.tar.gz"
+  sha256 "5a3034baa92b62f89165c62094a346343438bf57eb6938ef60767835da2dddc2"
   license "BSD-3-Clause"
-  compatibility_version 15
+  compatibility_version 16
   head "https://go.googlesource.com/go.git", branch: "master"
 
   livecheck do
@@ -37,13 +37,15 @@ class Go < Formula
   # Don't update this unless this version cannot bootstrap the new version.
   resource "gobootstrap" do
     checksums = {
-      "darwin-arm64" => "f282d882c3353485e2fc6c634606d85caf36e855167d59b996dbeae19fa7629a",
-      "darwin-amd64" => "6cc6549b06725220b342b740497ffd24e0ebdcef75781a77931ca199f46ad781",
-      "linux-arm64"  => "74d97be1cc3a474129590c67ebf748a96e72d9f3a2b6fef3ed3275de591d49b3",
-      "linux-amd64"  => "1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730",
+      "darwin-arm64" => "8b4ad658d0e26c675a8ea1577dd19720e0abaa71d1b74745fb780e271889674d",
+      "darwin-amd64" => "2fe7122cfcb50fd1e41e804402900c9ff142bd00aa9e4ffaa0de4f0340b0b5e6",
+      "linux-arm64"  => "f9d17b1a3568a74cf5ff519f43de64dd6b90460fb0fc875324b3df8aba991428",
+      "linux-amd64"  => "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f",
     }
 
-    version "1.24.13"
+    # Every even version bumps bootstrap to the previous even version
+    # https://github.com/golang/go/issues/77341
+    version "1.26.12"
 
     on_arm do
       on_macos do
