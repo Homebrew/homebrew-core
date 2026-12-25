@@ -1,8 +1,8 @@
 class Macmon < Formula
   desc "Sudoless performance monitoring for Apple Silicon processors"
   homepage "https://github.com/vladkens/macmon"
-  url "https://github.com/vladkens/macmon/archive/refs/tags/v0.12.3.tar.gz"
-  sha256 "f0603dbd50be820b4faad2bd7d91825420160887920273fed19e43c777bfb1b3"
+  url "https://github.com/vladkens/macmon/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "662b9e6f5af261bf0551451452f323c26ce2465b78c6fca8cdf8a88fcc947166"
   license "MIT"
   head "https://github.com/vladkens/macmon.git", branch: "main"
 
