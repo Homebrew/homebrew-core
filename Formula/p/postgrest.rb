@@ -1,8 +1,8 @@
 class Postgrest < Formula
   desc "Serves a fully RESTful API from any existing PostgreSQL database"
   homepage "https://github.com/PostgREST/postgrest"
-  url "https://github.com/PostgREST/postgrest/archive/refs/tags/v16.8.tar.gz"
-  sha256 "892403ed2f61cfa4bf457fcd0ad8ec399f5b89cdf18109ad6f9b092a2416053d"
+  url "https://github.com/PostgREST/postgrest/archive/refs/tags/v18.0.tar.gz"
+  sha256 "354b4a24a0a0a468a26fed588a91d5ff468941375c3e83e295fb74f7b94d8c85"
   license "MIT"
   head "https://github.com/PostgREST/postgrest.git", branch: "main"
 
@@ -22,7 +22,8 @@ class Postgrest < Formula
   end
 
   depends_on "cabal-install" => :build
-  depends_on "ghc@9.12" => :build
+  depends_on "ghc" => :build
+  depends_on "botan"
   depends_on "gmp"
   depends_on "libpq"
 
