@@ -1,10 +1,9 @@
 class XmlrpcC < Formula
   desc "Lightweight RPC library (based on XML and HTTP)"
   homepage "https://xmlrpc-c.sourceforge.io/"
-  url "https://downloads.sourceforge.net/project/xmlrpc-c/Xmlrpc-c%20Super%20Stable/1.64.04/xmlrpc-c-1.64.04.tgz"
-  sha256 "509c3a3bffb77c81e2c364175ac70b95b799e5b695cc37d4bf833ec28fdfe0b6"
+  url "https://downloads.sourceforge.net/project/xmlrpc-c/Xmlrpc-c%20Super%20Stable/1.64.05/xmlrpc-c-1.64.05.tgz"
+  sha256 "8ff3a586a6b2192240c991d397be9e234ecafcf670130c33a4546766d262b157"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
 
   bottle do
