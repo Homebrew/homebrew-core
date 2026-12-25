@@ -1,8 +1,8 @@
 class Tbls < Formula
   desc "CI-Friendly tool to document a database"
   homepage "https://github.com/k1LoW/tbls"
-  url "https://github.com/k1LoW/tbls/archive/refs/tags/v1.97.0.tar.gz"
-  sha256 "089d556bd7deb95516fba814063f01d4f35091665addcfedf05281c87b0cf145"
+  url "https://github.com/k1LoW/tbls/archive/refs/tags/v1.98.0.tar.gz"
+  sha256 "c905901730a5f4b6b76e10bf71e1c3260018cfb47b7aa470eea319fd23db38ef"
   license "MIT"
   head "https://github.com/k1LoW/tbls.git", branch: "main"
 
