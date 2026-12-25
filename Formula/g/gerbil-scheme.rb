@@ -1,8 +1,9 @@
 class GerbilScheme < Formula
   desc "Opinionated dialect of Scheme designed for Systems Programming"
   homepage "https://cons.io"
-  url "https://github.com/mighty-gerbils/gerbil/archive/refs/tags/v0.18.2.tar.gz"
-  sha256 "8e4cdefea8d75feea4d5df33cc90b37dc5e8d6ab03b7b4b7eb749ae7d9ff739e"
+  # The GitHub tag archive omits the patched Gambit submodule needed to build.
+  url "https://github.com/mighty-gerbils/gerbil/releases/download/v0.19/gerbil-v0.19.tar.gz"
+  sha256 "be3a05dca0c354d45171256ae23c87b23911a350b17f1ee8fe0cca1e74a592de"
   license any_of: ["LGPL-2.1-or-later", "Apache-2.0"]
 
   livecheck do
@@ -43,8 +44,7 @@ class GerbilScheme < Formula
   deny_network_access!
 
   def install
-    ENV["GERBIL_VERSION"] = "v#{version}"
-    system "./configure", "--prefix=#{prefix}", "--enable-march="
+    system "./configure", "--prefix=#{prefix}", "--version-string=v#{version}", "--enable-march="
     ENV.deparallelize
     system "make"
     system "make", "install"
