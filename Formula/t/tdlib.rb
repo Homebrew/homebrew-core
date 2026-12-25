@@ -1,8 +1,8 @@
 class Tdlib < Formula
   desc "Cross-platform library for building Telegram clients"
   homepage "https://core.telegram.org/tdlib"
-  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.71.tar.gz"
-  sha256 "ca92c4f7f984ca2105c7870d13cee5855a3f935a3d46c081ed9fd8a417d1c1ae"
+  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.72.tar.gz"
+  sha256 "a985e5dff9303878abcac9262beedcdc3061e5c03bcdcc452f5545b97ab29eab"
   license "BSL-1.0"
   head "https://github.com/tdlib/td.git", branch: "master"
 
