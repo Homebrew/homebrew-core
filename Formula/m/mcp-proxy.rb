@@ -3,8 +3,8 @@ class McpProxy < Formula
 
   desc "Bridge between Streamable HTTP and stdio MCP transports"
   homepage "https://github.com/sparfenyuk/mcp-proxy"
-  url "https://files.pythonhosted.org/packages/39/0f/8abd54aea61e43a9e39b30a1317caffae35cc0ca07ebb47108be02625da2/mcp_proxy-0.15.3.tar.gz"
-  sha256 "74371fff11462ad516d536dbb18e2363c600ddeb343a84b66968259bbe5f43a3"
+  url "https://files.pythonhosted.org/packages/47/3d/aad5ac964a375d6fa7fa0f0622872da981217f070c1ad7912909f285636b/mcp_proxy-0.15.4.tar.gz"
+  sha256 "9c2d5ead6e286e5b3991b0cce5c3715b678a699e435e0ce625539acabc4dd348"
   license "MIT"
 
   bottle do
