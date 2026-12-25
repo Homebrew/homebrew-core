@@ -20,6 +20,7 @@ class Mesa < Formula
     { "GPL-1.0-or-later" => { with: "Linux-syscall-note" } }, # include/drm-uapi/sync_file.h
     { "GPL-2.0-only" => { with: "Linux-syscall-note" } }, # include/drm-uapi/{d3dkmthk.h,dma-buf.h,etnaviv_drm.h}
   ]
+  revision 1
   compatibility_version 1
   head "https://gitlab.freedesktop.org/mesa/mesa.git", branch: "main"
 
@@ -75,6 +76,7 @@ class Mesa < Formula
     depends_on "wayland-protocols" => :build
 
     depends_on "libdrm"
+    depends_on "libglvnd"
     depends_on "libxml2" # not used on macOS
     depends_on "libxshmfence"
     depends_on "libxxf86vm"
@@ -236,5 +238,14 @@ class Mesa < Formula
     %w[glxgears.c gl_wrap.h].each { |r| resource(r).stage(testpath) }
     flags = shell_output("pkgconf --cflags --libs gl x11 xext").chomp.split
     system ENV.cc, "glxgears.c", "-o", "gears", *flags, "-lm"
+
+    (testpath/"test.vert").write <<~GLSL
+      #version 110
+      void main() {
+          gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
+      }
+    GLSL
+    expected = "expression vec4 * (var_ref gl_ModelViewProjectionMatrix) (var_ref gl_Vertex)"
+    assert_match expected, shell_output("#{bin}/glsl_compiler --version 110 --dump-hir test.vert")
   end
 end
