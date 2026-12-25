@@ -1,8 +1,8 @@
 class KubectlRadar < Formula
   desc "Missing open-source Kubernetes UI with a built-in MCP server for AI agents"
   homepage "https://radarhq.io"
-  url "https://github.com/skyhook-io/radar/archive/refs/tags/v1.24.2.tar.gz"
-  sha256 "1331565d08243c920d7a3c40306ae4439fef1fd841bc9deeeee33a0bdd3d519a"
+  url "https://github.com/skyhook-io/radar/archive/refs/tags/v1.25.0.tar.gz"
+  sha256 "1769db179ac595604b1db50a54a3015a9b5f28acafaea2ec52e743ceaaf26647"
   license "Apache-2.0"
 
   livecheck do
