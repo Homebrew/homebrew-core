@@ -1,8 +1,8 @@
 class LibtorrentRakshasa < Formula
   desc "BitTorrent library with a focus on high performance"
   homepage "https://github.com/rakshasa/libtorrent"
-  url "https://github.com/rakshasa/libtorrent/archive/refs/tags/v0.16.31.tar.gz"
-  sha256 "d679ca5bc3566adb1c12a96e800a23a173223e297e9b484f7184a0d341ae3ce4"
+  url "https://github.com/rakshasa/libtorrent/archive/refs/tags/v0.16.32.tar.gz"
+  sha256 "a49cbb1178dbfbceebbefb49a7a9a9a0eeef805b29d05513222c24d9652e2cab"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
