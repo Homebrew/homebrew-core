@@ -1,8 +1,8 @@
 class Feluda < Formula
   desc "Detect license usage restrictions in your project"
   homepage "https://github.com/anistark/feluda"
-  url "https://github.com/anistark/feluda/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "c66576852092def1c1fa8161a3fab53a59c6e1ae8242958e6e208bed132c493d"
+  url "https://github.com/anistark/feluda/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "d2f1a5e008ae485c94b92a4ac3e6b9b2bc4a9118efc458fabffca39e07292d8b"
   license "MIT"
   head "https://github.com/anistark/feluda.git", branch: "main"
 
