@@ -1,8 +1,8 @@
 class Rgbds < Formula
   desc "Rednex GameBoy Development System"
   homepage "https://rgbds.gbdev.io"
-  url "https://github.com/gbdev/rgbds/archive/refs/tags/v1.0.4.tar.gz"
-  sha256 "8608aa597bed638f37af6d1cc0752d5e1e02c549f28e3c887fb3e7326cc06351"
+  url "https://github.com/gbdev/rgbds/archive/refs/tags/v1.0.5.tar.gz"
+  sha256 "740a67aa89c127f5c282b80f38fcc047cdcd3c43142f50793b431e33984652c4"
   license "MIT"
   head "https://github.com/gbdev/rgbds.git", branch: "master"
 
