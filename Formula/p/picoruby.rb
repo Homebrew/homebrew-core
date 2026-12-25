@@ -2,8 +2,8 @@ class Picoruby < Formula
   desc "Smallest Ruby implementation for microcontrollers"
   homepage "https://picoruby.org"
   url "https://github.com/picoruby/picoruby.git",
-      tag:      "4.0.5",
-      revision: "604666ec366bd9c597756e3d671bfa4c378f165d"
+      tag:      "4.1.0",
+      revision: "09dbb9d040f47916896aae265a44b62241381e14"
   license "MIT"
   head "https://github.com/picoruby/picoruby.git", branch: "master"
 
