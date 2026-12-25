@@ -1,8 +1,8 @@
 class Getparty < Formula
   desc "Multi-part HTTP download manager"
   homepage "https://github.com/vbauerster/getparty"
-  url "https://github.com/vbauerster/getparty/archive/refs/tags/v1.29.3.tar.gz"
-  sha256 "7e210c639810d3fd983bbd7382374636940de37b8dd9473e239e2ae30b0e8001"
+  url "https://github.com/vbauerster/getparty/archive/refs/tags/v1.29.4.tar.gz"
+  sha256 "0ffd40c0fd425a1cac3b8988da1bbd18eba8e4961d93a1c4814922ec341108f3"
   license "BSD-3-Clause"
   head "https://github.com/vbauerster/getparty.git", branch: "master"
 
