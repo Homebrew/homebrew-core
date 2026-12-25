@@ -3,8 +3,8 @@ class Darnit < Formula
 
   desc "MCP server and CLI for declarative compliance auditing of software projects"
   homepage "https://github.com/darnitdevorg/darnit"
-  url "https://files.pythonhosted.org/packages/a5/48/766133cac670c6048d1e12ae9c6eff07ef0dd91a341277496a213f7ead4a/darnit_mcp-0.1.1.tar.gz"
-  sha256 "82ab48d08cde8030fe09799dccacd57a7130eb0f8e255ef5c0ee32a69c3b6586"
+  url "https://files.pythonhosted.org/packages/b3/8c/76fffd423b29d5eebdc4207bd45b78ed20f1b2e284add9b75f7a841ca74d/darnit_mcp-0.2.0.tar.gz"
+  sha256 "19dee3d78dcfe5bd1fad60dd9610e4fd5fe42a990afbce1f47dbaa5161fae994"
   license "Apache-2.0"
 
   bottle do
@@ -39,8 +39,8 @@ class Darnit < Formula
   ]
 
   resource "anthropic" do
-    url "https://files.pythonhosted.org/packages/e6/44/5c48d9632b65c716ad35d096a079766c2a3729cb5021f6cfdcc0276ae2c5/anthropic-2.22.0.tar.gz"
-    sha256 "333df25d6a10e8aae62fd132ebe2571b2eba141cd13d451c588e2743d60031c4"
+    url "https://files.pythonhosted.org/packages/31/94/a4b57d2f5cf40b4c63b06320da3e382cd7c663b1ebcbdc572916ee46b5cb/anthropic-2.25.0.tar.gz"
+    sha256 "9e0c638dd9a94676220197762e23d85757c2e176e58100b8a3d46d1e99dcd6b5"
   end
 
   resource "anyio" do
@@ -58,29 +58,39 @@ class Darnit < Formula
     sha256 "3eb0a619e8df0f338d0430cda01427a742e77e3c433a1c7c3ebd409cd804c45a"
   end
 
+  resource "charset-normalizer" do
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
+  end
+
   resource "click" do
     url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
     sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
+  resource "darnit-amber" do
+    url "https://files.pythonhosted.org/packages/9c/9c/71e792ef262967723f2fecdcb0ad6d9c0998df4ad491e23ea2b41b3e3746/darnit_amber-0.2.0.tar.gz"
+    sha256 "3de91466d886912bc16313000a3507d89f12bfe5f59763fc05231b0094fc8ef3"
+  end
+
   resource "darnit-baseline" do
-    url "https://files.pythonhosted.org/packages/4e/3c/d0659acb94f8dfcae368a7ab597585338faaf6802899fc602a179ec01c05/darnit_baseline-0.1.1.tar.gz"
-    sha256 "423c7e3fe68a2c5ea7c59f7e6a1fcd46938beeb3566b71d19c48e9f6c5e90193"
+    url "https://files.pythonhosted.org/packages/67/87/28252ec1f2964d1848d8783269175b24104a0674e7f73b5140c655f79747/darnit_baseline-0.2.0.tar.gz"
+    sha256 "77999c5a352cd4963f7db45c044c6fce03bb48c9cb4bc7ef4732bbc30fe78e67"
   end
 
   resource "darnit-core" do
-    url "https://files.pythonhosted.org/packages/9e/6b/a7ec97e6417571ed946f11b5bf6a62ff063d6335f0f53e12f8b424a047ca/darnit_core-0.1.1.tar.gz"
-    sha256 "9ef81d65b388ba1e85db8f2632b239dd719db74a48cb7b0ed0d0bd1a0fbafbd7"
+    url "https://files.pythonhosted.org/packages/66/97/5614d4bc9e3ad50e0b4b0562865dfb06f503b3fb0d20ee3c1fda5a6a917a/darnit_core-0.2.0.tar.gz"
+    sha256 "c7aca8ed51ea69a303bc1e3c8f81db7b16d5e4f1d53a43cd49c1dc145db693bb"
   end
 
   resource "darnit-gittuf" do
-    url "https://files.pythonhosted.org/packages/cf/fa/754ae98ff315ef09dc04101e0aa3a00e741fabb51644bdc389bb6103d0ae/darnit_gittuf-0.1.1.tar.gz"
-    sha256 "d8a6f319aa6266798fc9e12679f3ad5b78b1005e60bc3e953a9960ee454cbce7"
+    url "https://files.pythonhosted.org/packages/bf/d2/7749123734da192a10cd8932e3e9490d59257a264a53d2bafd0cebaea82e/darnit_gittuf-0.2.0.tar.gz"
+    sha256 "13d6157c475bc83cc836c5c6a38907979b3b0475b72b4431752bf0bf82ccf4ed"
   end
 
   resource "darnit-reproducibility" do
-    url "https://files.pythonhosted.org/packages/71/09/16bba141893f95f0ff6b0381b181fb17cfa45c78b7f3bfe322817f400eee/darnit_reproducibility-0.1.1.tar.gz"
-    sha256 "69b9c2e17cc0cf196c9aae03f9a317847254922fa8a646dd0db60358a323cba6"
+    url "https://files.pythonhosted.org/packages/5b/82/328a337210b78d20ccbf27338bcd589cc9b95a416e99cc377ae9e143d977/darnit_reproducibility-0.2.0.tar.gz"
+    sha256 "e5aaba4086a0d3e68f6520debe2982ab131391a930d5ecb25c2c4796f67e5408"
   end
 
   resource "dnspython" do
@@ -99,8 +109,8 @@ class Darnit < Formula
   end
 
   resource "genai-prices" do
-    url "https://files.pythonhosted.org/packages/b6/77/b3350463b7127569c6462fdcbcac384d17ffa3663c1be64a71cf43065ef5/genai_prices-0.4.0.tar.gz"
-    sha256 "acf76956122ddb79c9e6a0fc4991955f79fe083b9cc4ba0f083b2af264744024"
+    url "https://files.pythonhosted.org/packages/2b/f5/0eff10cc379be35940b1ff315521f82d079577b0274a0431c52e70f1f78e/genai_prices-0.4.1.tar.gz"
+    sha256 "e4e439fce1134014e2737fd0d56d9db77a7c4978248fc75ce711921d40d480ba"
   end
 
   resource "google-re2" do
@@ -109,8 +119,8 @@ class Darnit < Formula
   end
 
   resource "griffelib" do
-    url "https://files.pythonhosted.org/packages/36/e2/0f5d8ed08766bc6dcd3eebf5a6623d83cbca33a6e4c90aef57156ce745ad/griffelib-2.4.1.tar.gz"
-    sha256 "40c028dd2e623f464423f0e11e3c553158f1cf4f1368239a370534d73e1407ff"
+    url "https://files.pythonhosted.org/packages/ca/bc/221710187cb9739b178bf3638bbe74928cde13bb95bd974d47eb162e6428/griffelib-2.5.0.tar.gz"
+    sha256 "9b920dc4da5bcd5bd14b34a8bc5e757ac43f2b03e580836aaf393210fcec6375"
   end
 
   resource "h11" do
@@ -124,8 +134,8 @@ class Darnit < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
-    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
+    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
+    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
   end
 
   resource "httpx" do
@@ -139,8 +149,13 @@ class Darnit < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
-    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
+    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
+    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
+  end
+
+  resource "id" do
+    url "https://files.pythonhosted.org/packages/6d/04/c2156091427636080787aac190019dc64096e56a23b7364d3c1764ee3a06/id-1.6.1.tar.gz"
+    sha256 "d0732d624fb46fd4e7bc4e5152f00214450953b9e772c182c1c22964def1a069"
   end
 
   resource "idna" do
@@ -179,8 +194,13 @@ class Darnit < Formula
   end
 
   resource "logfire-api" do
-    url "https://files.pythonhosted.org/packages/a5/96/f88ca441df428d281080c4840afe4817c443c3bb59486b79daa3c1e8575d/logfire_api-6.2.0.tar.gz"
-    sha256 "f4583a9c818fc4638a53d43c2de8f8850eeac897272db674548db14775db97ea"
+    url "https://files.pythonhosted.org/packages/aa/19/f4244b34c1d71b8d8d1af6d5b1f31cdca4cd375fc98d8e9cdd153fe54470/logfire_api-6.3.0.tar.gz"
+    sha256 "5605b2f6a7271f3436e4397736aa65ebff8f260fec09a7b9e062b6c4b714cc4e"
+  end
+
+  resource "markdown-it-py" do
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "markupsafe" do
@@ -191,6 +211,16 @@ class Darnit < Formula
   resource "mcp" do
     url "https://files.pythonhosted.org/packages/ba/93/0142dc84a666daf8ad51a34268f34c12fd6fda4f3810c4be2504eecc8212/mcp-1.30.0.tar.gz"
     sha256 "445414625fce5c295faa505bb11bacece661ab6f4028d57c935db57820b7a3e4"
+  end
+
+  resource "mdurl" do
+    url "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz"
+    sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
+  end
+
+  resource "openai" do
+    url "https://files.pythonhosted.org/packages/b5/6e/ef3676470109552dd10d01c767ac68cb1cdcf8cef4c0ec08509b9920d43c/openai-3.76.1.tar.gz"
+    sha256 "04d08c01d7ed55cee7adb92476b4832f17f153e361acd8c7beb7f719cde89201"
   end
 
   resource "opentelemetry-api" do
@@ -208,19 +238,29 @@ class Darnit < Formula
     sha256 "9aceb5b24e9f55381df08187397e88546b5ba82f698b741cbf1a05c5e2369116"
   end
 
+  resource "platformdirs" do
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
+  end
+
   resource "pydantic-ai-slim" do
-    url "https://files.pythonhosted.org/packages/c7/7e/dd7b065fd90fd1bf3c2a5a3be1657dfdddadc7dc7822f7ca6eeddff49d09/pydantic_ai_slim-2.82.0.tar.gz"
-    sha256 "be9bc7c12e41fdd7c80e3f2fe97de7a6c808c6d9e8bb4550635f933d1e80a878"
+    url "https://files.pythonhosted.org/packages/0f/dc/609ab0c41a2c33dd4698484410897d9412d82c063afb4a56b7c0f335da32/pydantic_ai_slim-2.84.0.tar.gz"
+    sha256 "4207244c0dd502b7119f932ce43035ce1b2dffbdf613f1332385fe74410ae8a7"
   end
 
   resource "pydantic-graph" do
-    url "https://files.pythonhosted.org/packages/2b/47/8d7d966bf91a081040929e628d4d81738eba392c3ee036ec668d5829ba2f/pydantic_graph-2.82.0.tar.gz"
-    sha256 "6da1233719e07bb2c37f522a3602cc5524d6c7f88d9b4e451b769ece475a8204"
+    url "https://files.pythonhosted.org/packages/75/0b/d41edea6fe2c00c2e3820384aba5b2c06fa8bf06ab3629650d5bfafaff4a/pydantic_graph-2.84.0.tar.gz"
+    sha256 "e4d833c4206e65aa948062d3ea739d22dd7002394133582c2fb24e1f928d02ca"
   end
 
   resource "pydantic-settings" do
     url "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz"
     sha256 "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508"
+  end
+
+  resource "pygments" do
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyjwt" do
@@ -239,8 +279,8 @@ class Darnit < Formula
   end
 
   resource "python-multipart" do
-    url "https://files.pythonhosted.org/packages/a1/e5/e7515a770824d83f30ac7cc805b22dc9b9967d3e79b24c37c4beb1184f68/python_multipart-0.0.36.tar.gz"
-    sha256 "3468d7e9f2d72ccd7d649b99318df3253de0b4c67f2a6db83fd5f40a01d63dcd"
+    url "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz"
+    sha256 "fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808"
   end
 
   resource "pyyaml" do
@@ -253,9 +293,54 @@ class Darnit < Formula
     sha256 "44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8"
   end
 
+  resource "regex" do
+    url "https://files.pythonhosted.org/packages/07/c4/4f9c38260e34c1c27d95a58e3a9df2e8a5718aa97a9d909e9bedcb134219/regex-2026.12.23.tar.gz"
+    sha256 "eb23d2a9bb8380da2fd1020325c225f4d1131e748e965fce793b84b6b002fbbd"
+  end
+
+  resource "requests" do
+    url "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz"
+    sha256 "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed"
+  end
+
+  resource "rfc3161-client" do
+    url "https://files.pythonhosted.org/packages/56/53/e2f526fb6957023180c928448e2dd71b03b35038c315aed2d12d9a77c3af/rfc3161_client-1.0.9.tar.gz"
+    sha256 "66997415086d2c6e5d57a2d315157b32a9c3f4f1312877ca8eb55e2e0ddf8ce4"
+  end
+
+  resource "rfc8785" do
+    url "https://files.pythonhosted.org/packages/ef/2f/fa1d2e740c490191b572d33dbca5daa180cb423c24396b856f5886371d8b/rfc8785-0.1.4.tar.gz"
+    sha256 "e545841329fe0eee4f6a3b44e7034343100c12b4ec566dc06ca9735681deb4da"
+  end
+
+  resource "rich" do
+    url "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz"
+    sha256 "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36"
+  end
+
   resource "ruamel-yaml" do
     url "https://files.pythonhosted.org/packages/c7/3b/ebda527b56beb90cb7652cb1c7e4f91f48649fbcd8d2eb2fb6e77cd3329b/ruamel_yaml-0.19.1.tar.gz"
     sha256 "53eb66cd27849eff968ebf8f0bf61f46cdac2da1d1f3576dd4ccee9b25c31993"
+  end
+
+  resource "securesystemslib" do
+    url "https://files.pythonhosted.org/packages/6c/b7/68ce74b4c3ab753c2de907d035a4102b4510729393184af3c7bdfee04d18/securesystemslib-1.6.0.tar.gz"
+    sha256 "b16e07c32bb41174c2ee2fb18f478ebe0d52e0e7c1fb085ce89c990452a35977"
+  end
+
+  resource "sigstore" do
+    url "https://files.pythonhosted.org/packages/11/10/349d460d275dccade8d5aa29e15290a7febb0c0bdeab8f2cd9d0ee61d9db/sigstore-4.6.0.tar.gz"
+    sha256 "dc9a7bd0e35ee381a6f70281f520f858d12b34a997c023f7dec835c0095a5067"
+  end
+
+  resource "sigstore-models" do
+    url "https://files.pythonhosted.org/packages/c6/ed/5c0ff809f90b19f4e971e17c1ed11f4df60082c6010b32a82054087e91e0/sigstore_models-0.0.6.tar.gz"
+    sha256 "c766c09470c2a7e8a4a333c893f07e2001c56a3ff1757b1a246119f53169a849"
+  end
+
+  resource "sigstore-rekor-types" do
+    url "https://files.pythonhosted.org/packages/b4/54/102e772445c5e849b826fbdcd44eb9ad7b3d10fda17b08964658ec7027dc/sigstore_rekor_types-0.0.18.tar.gz"
+    sha256 "19aef25433218ebf9975a1e8b523cc84aaf3cd395ad39a30523b083ea7917ec5"
   end
 
   resource "sniffio" do
@@ -269,8 +354,13 @@ class Darnit < Formula
   end
 
   resource "starlette" do
-    url "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
-    sha256 "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
+    url "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz"
+    sha256 "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
+  end
+
+  resource "tiktoken" do
+    url "https://files.pythonhosted.org/packages/66/62/167a842aa0429d45f5e797354fd4343a96f6043d67d0513c675c7b8d36e6/tiktoken-0.14.0.tar.gz"
+    sha256 "231dec90efcdccf1b565a1416107736f1e09b1a08fe736ef9d6363e626d03874"
   end
 
   resource "truststore" do
@@ -278,9 +368,19 @@ class Darnit < Formula
     sha256 "30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd"
   end
 
+  resource "tuf" do
+    url "https://files.pythonhosted.org/packages/9c/dd/52e7390cbac308e6b1cfe6be9bc3a96fe26326d5893cc297a52bb72792a9/tuf-7.0.1.tar.gz"
+    sha256 "5ada1db78da3518fa851e28588f4b2249b8662a28ae528f54afa2a1de541fb31"
+  end
+
   resource "tzdata" do
     url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
     sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
+  end
+
+  resource "urllib3" do
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "uvicorn" do
