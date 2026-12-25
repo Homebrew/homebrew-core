@@ -1,8 +1,8 @@
 class Cryptominisat < Formula
   desc "Advanced SAT solver"
   homepage "https://www.msoos.org/cryptominisat5/"
-  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.19.0.tar.gz"
-  sha256 "9e12f90a18bfd883a5c574b015f0706f3af448b5847ad4f41aa2f70f101d26bd"
+  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.20.0.tar.gz"
+  sha256 "545d93be557b3e4712fb2a2a0cf5ccba40d64421de7b2c1ea41f34efe26a7fc9"
   # Everything that's needed to run/build/install/link the system is MIT licensed. This allows
   # easy distribution and running of the system everywhere.
   license "MIT"
@@ -33,9 +33,9 @@ class Cryptominisat < Formula
 
   # Currently using revision in flake.lock
   resource "cadical" do
-    url "https://github.com/meelgroup/cadical/archive/c3fa517de47e7089cd80b491397cd333b1938302.tar.gz"
-    version "c3fa517de47e7089cd80b491397cd333b1938302"
-    sha256 "d780b28c82f631aae161ba47814dbceefb52270a1e6996c1b80caf8924b5f430"
+    url "https://github.com/meelgroup/cadical/archive/d1e3f416dbe0680bdfc2eaa5327071e74d83e4d8.tar.gz"
+    version "d1e3f416dbe0680bdfc2eaa5327071e74d83e4d8"
+    sha256 "87e407ccc2a97a69e2319e2f17476821287deb10679ce43d3dbd9ffafcf4d40f"
 
     livecheck do
       url "https://raw.githubusercontent.com/msoos/cryptominisat/refs/tags/release/v#{LATEST_VERSION}/flake.lock"
@@ -47,9 +47,9 @@ class Cryptominisat < Formula
 
   # Currently using revision in flake.lock
   resource "cadiback" do
-    url "https://github.com/meelgroup/cadiback/archive/a214a0e5ef5de1274489cefae5598662160768e4.tar.gz"
-    version "a214a0e5ef5de1274489cefae5598662160768e4"
-    sha256 "c4169e0701111eaf7667461dd7796f8b9d868dc3148abfbd325d033dcd7b93ce"
+    url "https://github.com/meelgroup/cadiback/archive/04333fb56ddaf5b1f257134678665ae33bdaf4cf.tar.gz"
+    version "04333fb56ddaf5b1f257134678665ae33bdaf4cf"
+    sha256 "967d3cc99bbc95e5b62922225db4ca7f91d14b918e04689dd254be6cfa321a14"
 
     livecheck do
       url "https://raw.githubusercontent.com/msoos/cryptominisat/refs/tags/release/v#{LATEST_VERSION}/flake.lock"
@@ -63,11 +63,11 @@ class Cryptominisat < Formula
 
   def install
     # fix audit failure with `lib/libcryptominisat5.5.7.dylib`
-    inreplace "src/GitSHA1.cpp.in", "@CMAKE_CXX_COMPILER@", ENV.cxx
+    inreplace "src/GitSHA1.cpp.in", "@CMAKE_CXX_COMPILER_ID@ @CMAKE_CXX_COMPILER_VERSION@", ENV.cxx
 
     # Build static libraries as these are only installed into `buildpath` to link into cryptominisat
     resource("cadical").stage do
-      inreplace "src/cadical_gitsha1.cpp.in", "@CMAKE_CXX_COMPILER@", ENV.cxx
+      inreplace "src/cadical_gitsha1.cpp.in", "@CMAKE_CXX_COMPILER_ID@ @CMAKE_CXX_COMPILER_VERSION@", ENV.cxx
 
       args = ["-DBUILD_SHARED_LIBS=OFF"]
       system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args(install_prefix: buildpath/"cadical")
@@ -76,7 +76,8 @@ class Cryptominisat < Formula
     end
 
     resource("cadiback").stage do
-      inreplace "CMakeLists.txt", 'set(CADIBACK_BUILD "${CMAKE_CXX_COMPILER}")', "set(CADIBACK_BUILD \"#{ENV.cxx}\")"
+      inreplace "CMakeLists.txt", 'set(CADIBACK_BUILD "${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")',
+                                  "set(CADIBACK_BUILD \"#{ENV.cxx}\")"
 
       args = ["-DBUILD_SHARED_LIBS=OFF", "-Dcadical_DIR=#{buildpath}/cadical"]
       system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args(install_prefix: buildpath/"cadiback")
