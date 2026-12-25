@@ -1,8 +1,8 @@
 class Par2 < Formula
   desc "Parchive: Parity Archive Volume Set for data recovery"
   homepage "https://parchive.github.io"
-  url "https://github.com/Parchive/par2cmdline/releases/download/v2.0.0/par2cmdline-2.0.0.tar.bz2"
-  sha256 "93b8403d6304bcfbfe5bc5a619099496bfe3510c48b73dae6c26127eeaa91cbb"
+  url "https://github.com/Parchive/par2cmdline/releases/download/v2.1.0/par2cmdline-2.1.0.tar.bz2"
+  sha256 "da77176599501ab889d9609488872e51e998634186803212679eb6c6b281b360"
   license "GPL-2.0-or-later"
   head "https://github.com/Parchive/par2cmdline.git", branch: "master"
 
