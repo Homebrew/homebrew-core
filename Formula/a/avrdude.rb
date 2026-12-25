@@ -4,6 +4,7 @@ class Avrdude < Formula
   url "https://github.com/avrdudes/avrdude/archive/refs/tags/v8.3.tar.gz"
   sha256 "6c6fe3606f2ef331e502fb9c1d418ba09eb9705e811efbe18259025a9787ee3d"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/avrdudes/avrdude.git", branch: "main"
 
   bottle do
@@ -18,6 +19,7 @@ class Avrdude < Formula
   depends_on "cmake" => :build
   depends_on "hidapi"
   depends_on "libftdi"
+  depends_on "libserialport"
   depends_on "libusb"
   depends_on "libusb-compat"
 
