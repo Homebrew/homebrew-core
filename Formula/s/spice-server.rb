@@ -1,7 +1,7 @@
 class SpiceServer < Formula
   desc "Implements the server side of the SPICE protocol"
   homepage "https://www.spice-space.org/"
-  url "https://gitlab.freedesktop.org/-/project/62/uploads/54a0f9f5d1840e1ad8060cb560f3dde6/spice-0.16.0.tar.bz2"
+  url "https://www.spice-space.org/download/releases/spice-server/spice-0.16.0.tar.bz2"
   sha256 "0a6ec9528f05371261bbb2d46ff35e7b5c45ff89bb975a99af95a5f20ff4717d"
   license "LGPL-2.1-or-later"
   revision 2
