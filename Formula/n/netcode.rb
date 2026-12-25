@@ -1,8 +1,8 @@
 class Netcode < Formula
   desc "Secure client/server protocol for multiplayer games built on top of UDP"
   homepage "https://github.com/mas-bandwidth/netcode"
-  url "https://github.com/mas-bandwidth/netcode/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "77399eff996ffd43f8c7bf496d7b51aa6dfc76a57055812505ef7610e554a1c5"
+  url "https://github.com/mas-bandwidth/netcode/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "95d167676f50e647560a1589c67532729ef14f423a646b46bbf7b928230eb3c9"
   license "BSD-3-Clause"
   compatibility_version 1
 
