@@ -1,8 +1,8 @@
 class Youtubedr < Formula
   desc "Download Youtube Video in Golang"
   homepage "https://github.com/kkdai/youtube"
-  url "https://github.com/kkdai/youtube/archive/refs/tags/v2.10.8.tar.gz"
-  sha256 "14ea78ee215a017e8cffa85b3de34f69063c9619ae13eb0154229a67362b03ab"
+  url "https://github.com/kkdai/youtube/archive/refs/tags/v2.11.0.tar.gz"
+  sha256 "eb993f1c41ac99c980a94e60b2082db5185cf6ffb0b305290ea1c16145f0c97d"
   license "MIT"
 
   bottle do
