@@ -1,18 +1,18 @@
 class Octobuild < Formula
   desc "Compiler cache for Unreal Engine"
   homepage "https://github.com/octobuild/octobuild"
-  url "https://github.com/octobuild/octobuild/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "ff6c54184351fb03e1997c59db98eec705a5cea2969d72d220f50110d4c34853"
+  url "https://github.com/octobuild/octobuild/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "14ef737a77ec643ffebb98ac2401e8eec323ec8a587b6f1bc7a1072a67c2b81d"
   license "MIT"
   head "https://github.com/octobuild/octobuild.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c257489a053c951cd76d93989d60b92ced3ec13f830781ffe653e623baf1c0f6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "795fa73f3a6b09f2d31291259713b08c65a1fb344946a9ebe08fe8adc6692b7f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "774070041d50dfd51c7187e8af49ac255094d0bc5f8a429390e634e7276ca54a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bcead0bf62c999991c870bf8c0f4b5fdf8dc1125c4eef7723c47344a4bd37a65"
-    sha256 cellar: :any,                 arm64_linux:       "3f689aa09c5d00a20255c293eae7504ae204dcd3be27941096962244e66c3dc4"
-    sha256 cellar: :any,                 x86_64_linux:      "df99225d6e9d5ce8bf1eb23cf05c7f673ec59c0f91e66d934c01661983705fdc"
+    manifest_sha256 "93932c11cf494f73a4b26507bd78f261d87c13eea9dbd98a19c20a470cf18f1d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "987bf38ce058b58f5495db88ea42dd62e1b3d0a13d6b2aaf1aac9e863547aa69"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94c347fed276bf76b1e45896fe4f7e2f748b19bc2c09d07c90f6677221c94fce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c12da077a1bc2f78b962ead763c236904e1bf7490b2f0196df8a4f53a15f927"
+    sha256 cellar: :any,                 arm64_linux:       "6d97af39dc9c8ab5eaef27ca7c1247e1aec589b2eed3cab6467c2e5d6c2bdc2f"
+    sha256 cellar: :any,                 x86_64_linux:      "7c2524b4455086c65159fc217ef2ef139d4ab7e83f7f254886c0695a86ca87ab"
   end
 
   depends_on "pkgconf" => :build
