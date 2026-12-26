@@ -8,12 +8,12 @@ class Nox < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "4b1aa58d94fe60bc02feb6b63a774576e224a6a95c73f5e869add5c6875fab99"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a795290838962b2a95496985d7faa9f1f341f1963820317cede7323903465835"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a795290838962b2a95496985d7faa9f1f341f1963820317cede7323903465835"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a795290838962b2a95496985d7faa9f1f341f1963820317cede7323903465835"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e49d5bcfa5a2014359448530e432d376241c1e700e34c1652d63f69dc2ca4fe1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e49d5bcfa5a2014359448530e432d376241c1e700e34c1652d63f69dc2ca4fe1"
+    manifest_sha256 "fc2c2c0e42f89708e3c1c66cadd0aa52b5492f26640726219eae1ee41d15e6b7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9dbb93794dacf78925da9f3e01472eeae0386dd6389e4c8f8cdc0c1cef00b31d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9dbb93794dacf78925da9f3e01472eeae0386dd6389e4c8f8cdc0c1cef00b31d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9dbb93794dacf78925da9f3e01472eeae0386dd6389e4c8f8cdc0c1cef00b31d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a384118ead1e3b77a429162365923e4f5138248cb15d1092de7b3745c19bd8de"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a384118ead1e3b77a429162365923e4f5138248cb15d1092de7b3745c19bd8de"
   end
 
   depends_on "certifi" => :no_linkage
