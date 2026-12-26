@@ -1,8 +1,8 @@
 class Loc < Formula
   desc "Count lines of code quickly"
   homepage "https://github.com/cgag/loc"
-  url "https://github.com/cgag/loc/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "1e8403fd9a3832007f28fb389593cd6a572f719cd95d85619e7bbcf3dbea18e5"
+  url "https://github.com/cgag/loc/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "6f8cc9d430087275ad2a4debaeab72e93b3ffaf3a4b451b819d12be09666c3a6"
   license "MIT"
 
   bottle do
