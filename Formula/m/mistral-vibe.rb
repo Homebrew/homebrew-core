@@ -3,8 +3,8 @@ class MistralVibe < Formula
 
   desc "Minimal CLI coding agent"
   homepage "https://github.com/mistralai/mistral-vibe"
-  url "https://files.pythonhosted.org/packages/6c/85/f10596c2454d26fda214c06a6daec6651da3fc7e873b13a20a14c0f1ae93/mistral_vibe-3.2.8.tar.gz"
-  sha256 "d27e6c7e27e4853429acaa3d4d6f933d4eb965414e82ca1b15b44540c7d59ab7"
+  url "https://files.pythonhosted.org/packages/90/0b/550ad8003785b4af55e360e74786a6c444c627c2eaff84df8adcbaceebc2/mistral_vibe-3.2.9.tar.gz"
+  sha256 "63f09c2f7cb3d36fe88c08b5ff61f4afc341f04d4f0fa350af3f6067ad7c2049"
   license "Apache-2.0"
   head "https://github.com/mistralai/mistral-vibe.git", branch: "main"
 
