@@ -12,8 +12,9 @@ class CaCertificates < Formula
   end
 
   bottle do
-    manifest_sha256 "5d8582d72223c74d488d07e5b952a04ef38a726d832700827951fd8d8ece7d5d"
-    sha256 cellar: :any_skip_relocation, all: "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
+    rebuild 1
+    manifest_sha256 "e2d0b9e7777e9d6b7db45cc8f6268f0f26e450b1f032618206073839351609af"
+    sha256 cellar: :any_skip_relocation, all: "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b"
   end
 
   deny_network_access!
@@ -52,9 +53,9 @@ class CaCertificates < Formula
       # Build beside the destination so the final rename cannot expose a partial bundle.
       work_dir="$(mktemp -d "${destination_dir}/.ca-certificates.XXXXXX")"
       trap 'rm -rf "$work_dir"' EXIT
-      fingerprints_file="$work_dir/fingerprints"
       bundle_file="$work_dir/cert.pem"
-      : >"$fingerprints_file"
+      fingerprints=""
+      worker_count=8
       : >"$bundle_file"
 
       # Split concatenated PEM bundles so each certificate can be validated independently.
@@ -79,56 +80,66 @@ class CaCertificates < Formula
         ' "$input_file"
       }
 
-      # Track fingerprints while appending to discard malformed and duplicate certificates.
-      append_unique_certificate() {
+      # Record the fingerprint and public key hash of a valid certificate beside it.
+      inspect_certificate() {
         local certificate_file="$1"
         local openssl_command="$2"
-        local fingerprint spki_hash
-        fingerprint="$("$openssl_command" x509 -inform pem -fingerprint -sha256 -noout \
-          <"$certificate_file" 2>/dev/null)" || return 0
-        grep -Fqx "$fingerprint" "$fingerprints_file" && return
-
-        # Exclude AAA Certificate Services and the emSign G3 roots by their public keys.
-        spki_hash="$("$openssl_command" x509 -inform pem -pubkey -noout <"$certificate_file" 2>/dev/null |
-          "$openssl_command" pkey -pubin -outform der 2>/dev/null |
+        local purpose="$3"
+        local arguments=(-inform pem -noout -fingerprint -sha256 -pubkey)
+        local details fingerprint spki_hash
+        # Keychain certificates must also be unexpired and trusted for server TLS.
+        [[ -n "$purpose" ]] && arguments+=(-purpose -checkend 0)
+        details="$("$openssl_command" x509 "${arguments[@]}" <"$certificate_file" 2>/dev/null)" || return 0
+        if [[ -n "$purpose" ]]; then
+          [[ "$details" == *"SSL server CA : Yes"* ]] || return 0
+          /usr/bin/security verify-cert -l -L -c "$certificate_file" -p "$purpose" -R offline &>/dev/null || return 0
+        fi
+        [[ "$details" =~ [Ff]ingerprint=([0-9A-F:]+) ]] || return 0
+        fingerprint="${BASH_REMATCH[1]}"
+        spki_hash="$(printf '%s\n' "$details" | "$openssl_command" pkey -pubin -outform der 2>/dev/null |
           "$openssl_command" dgst -sha256 -r)" || return 0
-        case "${spki_hash%% *}" in
-          @EXCLUDED_SPKI_HASHES@) return 0 ;;
-        esac
-
-        printf '%s\n' "$fingerprint" >>"$fingerprints_file"
-        cat "$certificate_file" >>"$bundle_file"
-        printf '\n' >>"$bundle_file"
+        printf '%s %s\n' "${spki_hash%% *}" "$fingerprint" >"$certificate_file.details"
       }
 
-      # Append every valid, unique certificate from a PEM bundle.
+      # Append the valid, unique certificates from a PEM bundle in their original order.
       append_bundle() {
         local input_file="$1"
         local output_dir="$2"
         local openssl_command="$3"
-        local certificate_file
+        local purpose="${4-}"
+        local certificate_file spki_hash fingerprint
         split_certificates "$input_file" "$output_dir"
-        for certificate_file in "$output_dir"/*.pem; do
-          append_unique_certificate "$certificate_file" "$openssl_command"
+        local certificate_files=("$output_dir"/*.pem)
+        local workers=() worker index
+        for ((worker = 0; worker < worker_count; worker++)); do
+          for ((index = worker; index < ${#certificate_files[@]}; index += worker_count)); do
+            inspect_certificate "${certificate_files[index]}" "$openssl_command" "$purpose"
+          done &
+          workers+=("$!")
         done
+        for worker in "${workers[@]}"; do
+          wait "$worker"
+        done
+        for certificate_file in "$output_dir"/*.pem; do
+          [[ -f "$certificate_file.details" ]] || continue
+          read -r spki_hash fingerprint <"$certificate_file.details"
+          [[ "$fingerprints" == *"$fingerprint"* ]] && continue
+          # Exclude AAA Certificate Services and the emSign G3 roots by their public keys.
+          case "$spki_hash" in
+            @EXCLUDED_SPKI_HASHES@) continue ;;
+          esac
+          fingerprints+="$fingerprint"$'\n'
+          cat "$certificate_file"
+          printf '\n'
+        done >>"$bundle_file"
       }
 
       # Include only unexpired keychain certificates trusted for server TLS.
       append_keychain() {
         local keychain="$1"
         local purpose="$2"
-        local output_dir="$work_dir/keychain-$purpose"
-        local certificate_file
         /usr/bin/security find-certificate -a -p "$keychain" >"$work_dir/keychain.pem"
-        split_certificates "$work_dir/keychain.pem" "$output_dir"
-        for certificate_file in "$output_dir"/*.pem; do
-          /usr/bin/openssl x509 -inform pem -checkend 0 -noout <"$certificate_file" &>/dev/null || continue
-          /usr/bin/openssl x509 -inform pem -purpose -noout <"$certificate_file" 2>/dev/null |
-            grep -Fq "SSL server CA : Yes" || continue
-          /usr/bin/security verify-cert -l -L -c "$certificate_file" -p "$purpose" -R offline &>/dev/null ||
-            continue
-          append_unique_certificate "$certificate_file" /usr/bin/openssl
-        done
+        append_bundle "$work_dir/keychain.pem" "$work_dir/keychain-$purpose" /usr/bin/openssl "$purpose"
       }
 
       if [[ "$(uname -s)" == "Darwin" ]]; then
