@@ -1,0 +1,14 @@
+Formula/f/fud-ai.rb
+  h_9df9c32c3f321d 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "acb90529038836e3dd3bc136ab7969b4e19a7837",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
