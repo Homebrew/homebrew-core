@@ -18,8 +18,6 @@ class Ed < Formula
     sha256 cellar: :any,                 x86_64_linux:      "9a6a6501a78591e720edb182f23871dbd4221321a497b50754b518356ce5c1d2"
   end
 
-  keg_only :provided_by_macos
-
   deny_network_access!
 
   def install
