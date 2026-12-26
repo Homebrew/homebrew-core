@@ -1,8 +1,8 @@
 class Mdds < Formula
   desc "Multi-dimensional data structure and indexing algorithm"
   homepage "https://gitlab.com/mdds/mdds"
-  url "https://gitlab.com/api/v4/projects/mdds%2Fmdds/packages/generic/source/4.0.0/mdds-4.0.0.tar.bz2"
-  sha256 "4b04787c31c706ca1f3bd5a24e186b41f78ce772dfd22feb26737369ef522502"
+  url "https://gitlab.com/api/v4/projects/mdds%2Fmdds/packages/generic/source/4.1.0/mdds-4.1.0.tar.bz2"
+  sha256 "37fbacc8f824e5a18db6d4e1075067f5b15d197c772a56598b3e5b961632c532"
   license "MIT"
   compatibility_version 1
 
