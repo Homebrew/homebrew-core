@@ -9,12 +9,12 @@ class Glances < Formula
   head "https://github.com/nicolargo/glances.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "32a36e93f4ba88d9ae287f951e9125c48bc53cd9031ae9f8b4bcf32c23e2f717"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc1016817682ee49028d2561ce51201ef6f5bf7e7e5530bafa2099aab6b1f9c7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "36d34437a7bbb341d5d35e7c8f2bbcdd1cdcdeb2f5ae488ba221b18f4ba2ae42"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "27419cd9442338ac2c6c69e3247ef6594f383d2afb4b6c499defed3eec7d28a6"
-    sha256 cellar: :any,                 arm64_linux:       "fe1bb775bd299866f9064abccff7fe1632482a034a5cda6202d4101d671bda25"
-    sha256 cellar: :any,                 x86_64_linux:      "0f245cb60ac88a8b37c581da6b98ebd259ce17dc27601335b85947088c18f0a9"
+    manifest_sha256 "98e916edd83a209fa16ee441daacaa7a1ca9400d406031655132d4bd472e4c2c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6798c3631fb5df0471863fcbe18a75196f31642136d96b3d4be8d28fcad5e78"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91825bffbf69edc6e599be7dc68f68770ca18c87f7410600f58648e704330fcd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa4633490f2b35f173f511f43e14ee49fd2f183b656e6235a0fb9d645c2b0235"
+    sha256 cellar: :any,                 arm64_linux:       "65fe6c3d7106050608e49819f4c7391425c0d5d307163405320e1d09d1eca2ca"
+    sha256 cellar: :any,                 x86_64_linux:      "c6b1d50ce1d4985c2f0d8c54af7d8ec803238b0db8079534a82dd73acc75d5cb"
   end
 
   depends_on "rust" => :build # for annotated-docs
