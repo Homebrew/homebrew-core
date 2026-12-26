@@ -6,6 +6,7 @@ class Powershell < Formula
       revision: "abbce1456961d285e94183bc2e0a243a5cf3fa79"
   license "MIT"
   revision 1
+  compatibility_version 1
 
   livecheck do
     url :stable
