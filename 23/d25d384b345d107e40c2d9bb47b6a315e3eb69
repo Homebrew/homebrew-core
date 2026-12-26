@@ -1,0 +1,14 @@
+Formula/y/youplot.rb
+  h_9df9c32c3f321d 32-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23d25d384b345d107e40c2d9bb47b6a315e3eb69",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
