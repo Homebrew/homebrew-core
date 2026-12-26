@@ -13,12 +13,12 @@ class ImagemagickFull < Formula
   end
 
   bottle do
-    manifest_sha256 "f9ef474f80e4e92bbb6afe12950a945c1c9b4fb119c03ee0a69931ebdab2651c"
-    sha256 arm64_golden_gate: "f4dd9940f7a596d8358c93736efe52835c0c24e78ebc8850608fc562527172f4"
-    sha256 arm64_tahoe:       "d67a1c8ec96883e843155098da6ef539e63b95c3b5539ce8505b7e4be569b8b5"
-    sha256 arm64_sequoia:     "ed07527760f586aff94e01e9ae95f3f707c0f13e9ad27ae354904ab29194b3ac"
-    sha256 arm64_linux:       "f66614f04efbb4d759968e270a0f41a701fe318a18a77c5c4c16d11520087a52"
-    sha256 x86_64_linux:      "8b284c400d472b32fa0e115aa12df798e33b6cd72376fef72352b7a02dcd7ca3"
+    manifest_sha256 "1567accb43343a6687bf7b89c9fc6b0243e0d33fb546b534fcb146119611097e"
+    sha256 arm64_golden_gate: "27a36a5d0c99c77188cc06f21362aa2c327c8795b03c701ff2e74cdccd60d87a"
+    sha256 arm64_tahoe:       "59c517c340e21dcb48fd24c791e54ee9085399df3726efa8b4e36a68100bfe38"
+    sha256 arm64_sequoia:     "42b61537669dc5a63a0c28f356241f25b5de5e610f97b38f7f363ad7685866aa"
+    sha256 arm64_linux:       "8950b0f241a737d94cedd510fc089df7c180c5ffeb03973d7a3066560965b494"
+    sha256 x86_64_linux:      "bed0a58647f12db8badacf2c9eb8e3b6c3f45ecd12d7e9bb3c5e8c1b7ec53784"
   end
 
   keg_only :versioned_formula
