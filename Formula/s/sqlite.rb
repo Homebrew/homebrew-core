@@ -5,6 +5,7 @@ class Sqlite < Formula
   version "3.55.0"
   sha256 "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
   license "blessing"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -33,6 +34,10 @@ class Sqlite < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Backport https://github.com/sqlite/sqlite/commit/3504ed01978e059f6cdc1610d91e6ce77b59cd2b
+  # The release tarball contains the amalgamated sqlite3.c.
+  patch :DATA
 
   deny_network_access!
 
@@ -88,5 +93,29 @@ class Sqlite < Formula
 
     names = pipe_output(bin/"sqlite3", school, 0).strip.split("\n")
     assert_equal %w[Sue Tim Bob], names
+
+    fts = <<~SQL
+      create virtual table docs using fts5(content);
+      insert into docs values ('Homebrew security');
+      select highlight(docs, 0, '[', ']') from docs where docs match 'Homebrew';
+    SQL
+    assert_equal "[Homebrew] security", pipe_output(bin/"sqlite3", fts, 0).strip
   end
 end
+
+__END__
+--- a/sqlite3.c
++++ b/sqlite3.c
+@@ -270187,7 +270187,11 @@
+   iCsrId = sqlite3_value_int64(argv[0]);
+
+   pCsr = fts5CursorFromCsrid(pAux->pGlobal, iCsrId);
+-  if( pCsr==0 || (pCsr->ePlan==0 || pCsr->ePlan==FTS5_PLAN_SPECIAL) ){
++  if( pCsr==0
++   || pCsr->ePlan==0
++   || pCsr->ePlan==FTS5_PLAN_SPECIAL
++   || CsrFlagTest(pCsr, FTS5CSR_EOF)
++  ){
+     fts5ResultError(context, "no such cursor: %lld", iCsrId);
+   }else{
+     sqlite3_vtab *pTab = pCsr->base.pVtab;
