@@ -1,19 +1,19 @@
 class Fzf < Formula
   desc "Command-line fuzzy finder written in Go"
   homepage "https://junegunn.github.io/fzf/"
-  url "https://github.com/junegunn/fzf/archive/refs/tags/v0.76.0.tar.gz"
-  sha256 "9e2d0314b6c580c56a64c23cafa652a61df43ca6682b8dcdc8f03187f452a811"
+  url "https://github.com/junegunn/fzf/archive/refs/tags/v0.77.0.tar.gz"
+  sha256 "80f2bf5b5f26ce39958de421f7c757a4ec1b42c365de037349b0acc101449f12"
   license "MIT"
   compatibility_version 1
   head "https://github.com/junegunn/fzf.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7743ae94b2f5234576e909c0cc0f7b9a976a3de2817ca73046b5d0d2e298e7ff"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "adcce72e6db2c6f34ae0cb1bdb0e6a9e0c98a00cacc9c392dc6c098f8525e19d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "adcce72e6db2c6f34ae0cb1bdb0e6a9e0c98a00cacc9c392dc6c098f8525e19d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "adcce72e6db2c6f34ae0cb1bdb0e6a9e0c98a00cacc9c392dc6c098f8525e19d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c765feda3dfeaf7900387cce9bff1fa67f4cf7c33a983fe676917cfc13ac6c8b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "19cd4ae51c978130fe924916eedaa3a04389bda86b6141df610a028096f48900"
+    manifest_sha256 "753277509edd3e47c0f3ed47d777c102ea191abe688c472baf683cd27df96ee0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9d6a7bd15b739ca08fe7a0f539981cc9ac9d82f1e14e86814a2c76d7e978ac0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9d6a7bd15b739ca08fe7a0f539981cc9ac9d82f1e14e86814a2c76d7e978ac0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9d6a7bd15b739ca08fe7a0f539981cc9ac9d82f1e14e86814a2c76d7e978ac0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "badd041ae38ff47ee23f472c661697eb61b3302e4926d2705571337310d5137f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "56ead383e6e2c9ac327988993aca299dcd77a54e2c2ff5ad54b42d541c7ecceb"
   end
 
   depends_on "go" => :build
