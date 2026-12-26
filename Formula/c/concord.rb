@@ -6,12 +6,12 @@ class Concord < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "4cf4f619c1b1a6ad86519afd5f917ef121089ca477c980b7663765c48a937335"
-    sha256 cellar: :any, arm64_golden_gate: "91de0677658b641aeb3d75c7ac36dc7dc021afcf5776300f38fbb0102614169d"
-    sha256 cellar: :any, arm64_tahoe:       "d8a8dae1d1b589919b0d7ae5b80399239edd02b046b3cf910653ca5bb34b3abb"
-    sha256 cellar: :any, arm64_sequoia:     "e9d2ce4e0d34b8050f590c60947717664cd89381a8985a8a6026377d04ec4734"
-    sha256 cellar: :any, arm64_linux:       "15102352fb1ececcc9481a7f652dadd96d3fa419ef8b367c31d4d86c0ca6a301"
-    sha256 cellar: :any, x86_64_linux:      "d789d28b0fb95d4c2e9589b454c72a0f61e198422a110f5f39e8e929fb70d450"
+    manifest_sha256 "91975d6a602b5aee400db76d39aac7111e4b3fce2c7ea911ab25f9afdb27fef2"
+    sha256 cellar: :any, arm64_golden_gate: "41427bccfd2e4c03d368403496e4ec384414927ac2bf554f111068b4c9d758e7"
+    sha256 cellar: :any, arm64_tahoe:       "032b53003996e5f9538a957642fb15a4285be4028faea7173f7fe963c868da30"
+    sha256 cellar: :any, arm64_sequoia:     "c20f829ab820e27ca95ebab1b0381fa7a6fbaf4649f184748dc9fb3f6c7b2fe5"
+    sha256 cellar: :any, arm64_linux:       "fc2f4d9d623ab045385fee5fd97af815848dfebef5ef8bff4dc70848dc9300ad"
+    sha256 cellar: :any, x86_64_linux:      "292fcdaff8e5b04b62ff13e008f28d086468b58d192d73f68767b03e51e59a61"
   end
 
   depends_on "cmake" => :build
