@@ -25,6 +25,7 @@ class Tsshd < Formula
 
   def install
     system "go", "build", *std_go_args, "./cmd/tsshd"
+    man1.install "tsshd.1"
   end
 
   test do
