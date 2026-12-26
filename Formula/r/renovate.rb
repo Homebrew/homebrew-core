@@ -10,12 +10,12 @@ class Renovate < Formula
   end
 
   bottle do
-    manifest_sha256 "5b2423dfaf582ef2fd3585387bfd6dde547f4bf44d8f740614f32d687fc746fb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "01d747caf46f9a069f8218e4da0437da4c1f3abd6df90be37e21bf6045fa705d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "01d747caf46f9a069f8218e4da0437da4c1f3abd6df90be37e21bf6045fa705d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "01d747caf46f9a069f8218e4da0437da4c1f3abd6df90be37e21bf6045fa705d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "85eda84d54b2885ac8c4f29bb5e4513533f9c62ce97580dc88fe2ed1a1df4464"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "85eda84d54b2885ac8c4f29bb5e4513533f9c62ce97580dc88fe2ed1a1df4464"
+    manifest_sha256 "e626b0f3bae986f753a57c28883858734988e79248f38238b6dc2c4789f4c403"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d72f0fc434639015b9acf82907a0c385d3bad7506bf77e9931bcdaef5398220d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d72f0fc434639015b9acf82907a0c385d3bad7506bf77e9931bcdaef5398220d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d72f0fc434639015b9acf82907a0c385d3bad7506bf77e9931bcdaef5398220d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3ea702faea31a0e719fee37d8b57e6b88c27f724b68d366f3748208d16f7de06"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3ea702faea31a0e719fee37d8b57e6b88c27f724b68d366f3748208d16f7de06"
   end
 
   depends_on "node"
