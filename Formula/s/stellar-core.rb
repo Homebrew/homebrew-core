@@ -45,20 +45,19 @@ class StellarCore < Formula
     cause "Requires C++17 filesystem"
   end
 
-  def install
-    # remove toolchain selection
-    inreplace "src/Makefile.am", "cargo +$(RUST_TOOLCHAIN_CHANNEL)", "cargo"
+  resource "cxxbridge-cmd" do
+    url "https://static.crates.io/crates/cxxbridge-cmd/cxxbridge-cmd-1.0.68.crate"
+    sha256 "08bf87cef93c3987aab9316b83fbf041a9a6fd19d0e08b0e9deb79321a58f766"
 
-    # GCC 13+ no longer transitively includes <cstdint>, which the vendored
-    # `libmedida` sources rely on for `uint64_t`. Force-include it.
-    # https://github.com/stellar/medida/pull/34
-    ENV.append "CXXFLAGS", "-include cstdint" if OS.linux?
+    livecheck do
+      url "https://raw.githubusercontent.com/stellar/stellar-core/refs/tags/v#{LATEST_VERSION}/src/Makefile.am"
+      regex(/\s+cxxbridge-cmd\s+--version\s+(\d+(?:\.\d+)+)/i)
+    end
+  end
 
-    system "./autogen.sh"
-    system "./configure", "--disable-silent-rules",
-                          "--enable-postgres",
-                          *std_configure_args.reject { |s| s["--disable-debug"] }
+  deny_network_access!
 
+  def fetch
     # The p21-p26 soroban host submodules lock `ethnum` 1.5.0, which fails on
     # current Rust: it transmutes `()` into the now-non-zero-sized
     # `TryFromIntError` (rustc E0512). 1.5.3 replaces that with a safe
@@ -75,6 +74,28 @@ class StellarCore < Formula
       next unless expect.read.include?("ethnum v1.5.0")
 
       inreplace expect, "ethnum v1.5.0", "ethnum v1.5.3"
+    end
+
+    system "cargo", "fetch", *std_cargo_fetch_args
+    Dir["src/rust/soroban/p*/Cargo.toml"].each do |manifest|
+      system "cargo", "fetch", "--locked", "--manifest-path", manifest
+    end
+    resource("cxxbridge-cmd").stage do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
+
+  def install
+    # remove toolchain selection
+    inreplace "src/Makefile.am", "cargo +$(RUST_TOOLCHAIN_CHANNEL)", "cargo"
+
+    system "./autogen.sh"
+    system "./configure", "--disable-silent-rules",
+                          "--enable-postgres",
+                          *std_configure_args.reject { |s| s["--disable-debug"] }
+
+    resource("cxxbridge-cmd").stage do
+      system "cargo", "install", *std_cargo_args(root: buildpath/"src/rust")
     end
 
     system "make", "install"
