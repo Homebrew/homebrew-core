@@ -3,14 +3,14 @@ class PythonMarkdown < Formula
 
   desc "Python implementation of Markdown"
   homepage "https://python-markdown.github.io"
-  url "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz"
-  sha256 "c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"
+  url "https://files.pythonhosted.org/packages/5e/95/13b149762bf89b86124cb1938b248dcc7419b6bd0fedc4383704d61fac75/markdown-3.11.5.tar.gz"
+  sha256 "83f67474e06186dd2e60ff10c324dcdb90342479a83d9d16413b39ab3e4899d8"
   license "BSD-3-Clause"
   head "https://github.com/Python-Markdown/markdown.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b0698a943694da6b695296d197e0fc0507fe5015e316adbd5d578a0f128ec454"
-    sha256 cellar: :any_skip_relocation, all: "0a3daf78b54ec07de8d4f2459f8a8d9a0ba7b2165ce1f51b8fd5f18263e2971f"
+    manifest_sha256 "f56b9d4c22d38e319199d964b5b882f7c9d15be4de491b66090dc3f2bb401302"
+    sha256 cellar: :any_skip_relocation, all: "956da60f563d9c7b5b4a9c5298b38d6003240c922b3df8332e3926950e53c3c4"
   end
 
   depends_on "python@3.15"
