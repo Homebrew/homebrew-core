@@ -12,6 +12,15 @@ class SvtAv2 < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    manifest_sha256 "1b5e8b7f8091f1a42117bdd49ccf79d460fcf011faca2f042d4062f17b9f88e5"
+    sha256 cellar: :any, arm64_golden_gate: "831b257b5577928ceaa492979bf7937de3885d1a32819711e6d790f594adbf2a"
+    sha256 cellar: :any, arm64_tahoe:       "332f4739793e1d1e190562be62abc3bbbfdc4d9e3ac15251294842721b9e81cd"
+    sha256 cellar: :any, arm64_sequoia:     "efd39988f7f298345fbe7a8167a80ee5bb3496a2c5eeb4f039914734ecc4560a"
+    sha256 cellar: :any, arm64_linux:       "ce0b31c5f1d04f70ceab58bc8debfc3a29a8556cad9647147667d701a04105da"
+    sha256 cellar: :any, x86_64_linux:      "ec44932b3d3e33b7719cd14e68ea14350c9894d7563b6ae5a125d7ace00c0462"
+  end
+
   depends_on "cmake" => :build
 
   on_intel do
