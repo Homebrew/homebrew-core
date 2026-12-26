@@ -8,8 +8,8 @@ class RubyBuild < Formula
   head "https://github.com/rbenv/ruby-build.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b57b16699edf0460d96a1792af90cebb46766902b44b6014d5ce53a79db69572"
-    sha256 cellar: :any_skip_relocation, all: "6b9b99032c9fd465801a02a6c49bea888b88a96220faa2354a512ad7b6370207"
+    manifest_sha256 "dd7bf9da591b3dd7f6b9a33c37572f4e05db730f57c7cff79fb917c45950ae3c"
+    sha256 cellar: :any_skip_relocation, all: "857a1d83c8464f6792be794d1add3f7590b38ccb6af4198489b1bcf5e2446731"
   end
 
   depends_on "autoconf"
