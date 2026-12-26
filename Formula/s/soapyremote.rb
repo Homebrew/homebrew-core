@@ -1,8 +1,8 @@
 class Soapyremote < Formula
   desc "Use any Soapy SDR remotely"
   homepage "https://github.com/pothosware/SoapyRemote/wiki"
-  url "https://github.com/pothosware/SoapyRemote/archive/refs/tags/soapy-remote-0.5.4.tar.gz"
-  sha256 "7109077f9f64c530c26604d2f30437d4403d6133df50e600c3c7e022a622521c"
+  url "https://github.com/pothosware/SoapyRemote/archive/refs/tags/soapy-remote-0.5.5.tar.gz"
+  sha256 "aa6e63893fb608e640f1c9053e6d1f1307a02c19e4ecca9f274f28b3b87fa15a"
   license "BSL-1.0"
 
   bottle do
