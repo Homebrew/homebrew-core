@@ -1,8 +1,8 @@
 class DdnsGo < Formula
   desc "Simple and easy-to-use DDNS"
   homepage "https://github.com/jeessy2/ddns-go"
-  url "https://github.com/jeessy2/ddns-go/archive/refs/tags/v6.18.4.tar.gz"
-  sha256 "3046555999762598b722eaeb6f57e5f0b0e82d90af48bb05c354b514e174be44"
+  url "https://github.com/jeessy2/ddns-go/archive/refs/tags/v6.18.5.tar.gz"
+  sha256 "28546a6434b9ad75b3e60788dfcc06671f17e03e0b3f5e0a54379bc6630c3916"
   license "MIT"
   head "https://github.com/jeessy2/ddns-go.git", branch: "master"
 
