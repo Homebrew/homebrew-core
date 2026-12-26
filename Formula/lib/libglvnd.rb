@@ -1,0 +1,73 @@
+class Libglvnd < Formula
+  desc "GL Vendor-Neutral Dispatch library"
+  homepage "https://gitlab.freedesktop.org/glvnd/libglvnd"
+  url "https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v1.7.1/libglvnd-v1.7.1.tar.bz2"
+  sha256 "a5bf26f16ca07af2241a19e4852f073c6fcda182966ed6d18a80f3cc0806faad"
+  # Main license is close to "MIT-Khronos-old" but rather than 3rd paragraph states:
+  # "Any additions, deletions, or changes to the original source files
+  #  must be clearly indicated in accompanying documentation."
+  license all_of: [
+    :cannot_represent,
+    "MIT",          # X.Org, Mesa, cJSON
+    "BSD-1-Clause", # uthash
+  ]
+  compatibility_version 1
+
+  depends_on "libxext" => :build
+  depends_on "meson" => :build
+  depends_on "ninja" => :build
+  depends_on "pkgconf" => [:build, :test]
+  depends_on "xorgproto" => :build
+  depends_on "libx11"
+  depends_on :linux
+
+  skip_clean "share/glvnd/egl_vendor.d"
+
+  # These used to be provided by `mesa`
+  link_overwrite "include/EGL/*", "include/GL/*", "include/GLES/*",
+                 "include/GLES2/*", "include/GLES3/*", "include/KHR/*"
+  link_overwrite "lib/libEGL.so*", "lib/libGL.so*", "lib/libGLESv1_CM.so*", "lib/libGLESv2.so*"
+  link_overwrite "lib/pkgconfig/egl.pc", "lib/pkgconfig/gl.pc", "lib/pkgconfig/glesv1_cm.pc",
+                 "lib/pkgconfig/glesv2.pc", "lib/pkgconfig/glx.pc"
+
+  resource "glxgears.c", :test do
+    url "https://gitlab.freedesktop.org/mesa/demos/-/raw/mesa-demos-9.0.0/src/xdemos/glxgears.c"
+    sha256 "344a03aff01708350d90603fd6b841bccd295157670f519b459bbf3874acf847"
+
+    livecheck do
+      url "https://gitlab.freedesktop.org/mesa/demos.git"
+    end
+  end
+
+  resource "gl_wrap.h", :test do
+    url "https://gitlab.freedesktop.org/mesa/demos/-/raw/mesa-demos-9.0.0/src/util/gl_wrap.h"
+    sha256 "41f5a84f8f5abe8ea2a21caebf5ff31094a46953a83a738a19e21c010c433c88"
+
+    livecheck do
+      url "https://gitlab.freedesktop.org/mesa/demos.git"
+    end
+  end
+
+  deny_network_access!
+
+  def install
+    system "meson", "setup", "build", "-Dsysconfdir=#{etc}", *std_meson_args
+    system "meson", "compile", "-C", "build", "--verbose"
+    system "meson", "install", "-C", "build"
+
+    inreplace lib.glob("pkgconfig/*.pc"), prefix.realpath, opt_prefix
+
+    # Find EGL ICDs installed by other formulae, e.g. Mesa
+    (share/"glvnd").install_symlink HOMEBREW_PREFIX/"share/glvnd/egl_vendor.d"
+
+    # Workaround to allow brew to record binary_relocation_files as directory needs to exist
+    (prefix/"etc/glvnd/egl_vendor.d").mkpath
+    touch prefix/"etc/glvnd/egl_vendor.d/.keepme"
+  end
+
+  test do
+    %w[glxgears.c gl_wrap.h].each { |r| resource(r).stage(testpath) }
+    flags = shell_output("pkgconf --cflags --libs gl x11").chomp.split
+    system ENV.cc, "glxgears.c", "-o", "gears", *flags, "-lm"
+  end
+end
