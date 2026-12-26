@@ -68,6 +68,10 @@ class Riscv64ElfGdb < Formula
       --with-zstd
     ]
 
+    # Fix `target sim` aborting because macOS `sed` rejects a script used in the build
+    # https://sourceware.org/bugzilla/show_bug.cgi?id=35187
+    inreplace "sim/Makefile.in", ";p}'", ";p;}'"
+
     mkdir "build" do
       system "../configure", *args, *std_configure_args
       ENV.deparallelize # Error: common/version.c-stamp.tmp: No such file or directory
@@ -80,8 +84,13 @@ class Riscv64ElfGdb < Formula
 
   test do
     (testpath/"test.c").write "void _start(void) {}"
-    system formula_opt_bin("riscv64-elf-gcc")/"riscv64-elf-gcc", "-g", "-nostdlib", "test.c"
+    # The simulator stops at compressed instructions, which `rv64g` leaves out
+    system formula_opt_bin("riscv64-elf-gcc")/"riscv64-elf-gcc", "-march=rv64g", "-g", "-nostdlib", "test.c"
     assert_match "Symbol \"_start\" is a function at address 0x",
           shell_output("#{bin}/riscv64-elf-gdb -batch -ex 'info address _start' a.out")
+
+    # Resuming from a breakpoint aborts if the simulator was built without its modules
+    system bin/"riscv64-elf-gdb", "-batch", "-ex", "target sim", "-ex", "load", "-ex", "break _start",
+                                "-ex", "run", "-ex", "stepi", "a.out"
   end
 end

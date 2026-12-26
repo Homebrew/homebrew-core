@@ -68,6 +68,10 @@ class Aarch64ElfGdb < Formula
       --with-zstd
     ]
 
+    # Fix missing `target sim` options because macOS `sed` rejects a script used in the build
+    # https://sourceware.org/bugzilla/show_bug.cgi?id=35187
+    inreplace "sim/Makefile.in", ";p}'", ";p;}'"
+
     mkdir "build" do
       system "../configure", *args, *std_configure_args
       ENV.deparallelize # Error: common/version.c-stamp.tmp: No such file or directory
@@ -83,5 +87,8 @@ class Aarch64ElfGdb < Formula
     system "#{formula_opt_bin("aarch64-elf-gcc")}/aarch64-elf-gcc", "-g", "-nostdlib", "test.c"
     assert_match "Symbol \"_start\" is a function at address 0x",
           shell_output("#{bin}/aarch64-elf-gdb -batch -ex 'info address _start' a.out")
+
+    # Options are rejected if the simulator was built without its modules
+    system bin/"aarch64-elf-gdb", "-batch", "-ex", "target sim --trace-insn", "a.out"
   end
 end
