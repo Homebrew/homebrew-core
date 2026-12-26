@@ -1,17 +1,17 @@
 class Genext2fs < Formula
   desc "Generates an ext2 filesystem as a normal (non-root) user"
   homepage "https://genext2fs.sourceforge.net/"
-  url "https://github.com/bestouff/genext2fs/archive/refs/tags/v1.7.4.tar.gz"
-  sha256 "9c14b4152b904606705023065f5a7b3905a53609da39badbf12e9038c20b2aa5"
+  url "https://github.com/bestouff/genext2fs/archive/refs/tags/v1.7.5.tar.gz"
+  sha256 "cd7f7b0ca0fb8c6c95a108721a4d332a531478da4764940165becbe2004826d5"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "de15c8a1c2233c1ed70256438ff5859ad7391d7cbe246040dc6a0468ebfcb426"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "817eabe12179abb13a1c60eba2458b532ac9306430477ec78a3963051fa2816a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "32c6540195ea2b5eec5c5b6504893e36ec9db587a35e90bd413c22347c519320"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52018fa26305157c1fd3d711097bb6e6f6a19bd67e4e9fd3c852c48ce6467337"
-    sha256 cellar: :any,                 arm64_linux:       "5bc0bac1b47a78651afeaaa44d7d0eef594883d64016af8442f53d9fad04dfbc"
-    sha256 cellar: :any,                 x86_64_linux:      "e5bc095f740c08fd717e3da1b507cd1af43240a88abf4aacb5ce20bf745f3db5"
+    manifest_sha256 "a67764b7b60e7b3bcd69fb9939b861590bc66f77eb0e5c5c11db38449e3aac54"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d628204dc7676d480d42ce5761ada431d39eaaaac1c4f426704fe9fe4ffab8e8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c88885b0045547a16db18120dd14c42715a49e2e52a528a55204e86287de594a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd792abc333ece579e3585c4974d09564ed50f1844c276388ca21571ae110f35"
+    sha256 cellar: :any,                 arm64_linux:       "6b17e05c082710689f69ef35b4a4b9fc74059137e4c4559328d030eea7f9cd95"
+    sha256 cellar: :any,                 x86_64_linux:      "0b67e9b41a39ac85f9f6839dcdaf076baf05d6ed1f98ddd8f31d5147cb07f45f"
   end
 
   depends_on "autoconf" => :build
