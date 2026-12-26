@@ -1,8 +1,8 @@
 class Pgbadger < Formula
   desc "Log analyzer for PostgreSQL"
   homepage "https://pgbadger.darold.net/"
-  url "https://github.com/darold/pgbadger/archive/refs/tags/v13.4.tar.gz"
-  sha256 "1f8fb78dab6ed424b4b101420c64a132c1980e86abfc9e1ce3036e4abb061d3e"
+  url "https://github.com/darold/pgbadger/archive/refs/tags/v14.0.tar.gz"
+  sha256 "c09eef8a06e46c858e63e442b9d7b2219cfb79991c97d2a62f12cb29fff91467"
   license "PostgreSQL"
   head "https://github.com/darold/pgbadger.git", branch: "master"
 
