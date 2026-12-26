@@ -1,8 +1,8 @@
 class Dagu < Formula
   desc "Lightweight and powerful workflow engine"
   homepage "https://dagu.sh"
-  url "https://github.com/dagucloud/dagu/archive/refs/tags/v2.31.1.tar.gz"
-  sha256 "879b5f9071f43a15d10379f5ebe65df3ecde88fd220ab92b49d2a81538c715e1"
+  url "https://github.com/dagucloud/dagu/archive/refs/tags/v2.32.0.tar.gz"
+  sha256 "bee035ee4e6e47c25929477ccf8c8c9fbf3e547970b9e6a3044f2919c5775af3"
   license "GPL-3.0-only"
   head "https://github.com/dagucloud/dagu.git", branch: "main"
 
