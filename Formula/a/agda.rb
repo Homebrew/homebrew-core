@@ -4,7 +4,7 @@ class Agda < Formula
   # agda2hs.cabal specifies BSD-3-Clause but it installs an MIT LICENSE file.
   # Everything else specifies MIT license and installs corresponding file.
   license all_of: ["MIT", "BSD-3-Clause"]
-  revision 1
+  revision 2
   compatibility_version 1
 
   stable do
@@ -30,7 +30,7 @@ class Agda < Formula
       url "https://github.com/agda/cubical.git",
           # Current commit as of the release of Agda 2.9.0 support; replace this revision with an
           # actually tagged one as soon as a suitably compatible released version of the library exists
-          revision: "8f0a71b3b3c2435cd1f579328314ae10233b1308"
+          revision: "572f1801e267b8af86db27929bbfbcb572484eb7"
     end
 
     resource "categories" do
@@ -47,8 +47,8 @@ class Agda < Formula
     end
 
     resource "agda-language-server" do
-      url "https://github.com/agda/agda-language-server/archive/refs/tags/v11.tar.gz"
-      sha256 "df653578bfcd7b8ce46a60dc56cbbd66ac929d8d00c7aaabf8cc8a9b17e4855e"
+      url "https://github.com/agda/agda-language-server/archive/refs/tags/v12.tar.gz"
+      sha256 "3e1d33485ccd2c1a5211a261e90e54ef4ae02d88a649a3cc7bab9d80e74660fe"
     end
   end
 
