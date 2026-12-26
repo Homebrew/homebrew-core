@@ -1,18 +1,18 @@
 class BwmNg < Formula
   desc "Console-based live network and disk I/O bandwidth monitor"
   homepage "https://www.gropp.org/?id=projects&sub=bwm-ng"
-  url "https://github.com/vgropp/bwm-ng/archive/refs/tags/v0.7.tar.gz"
-  sha256 "f87a16e6f2dbafd806b7b83cf426199653b82bc36581b36d199f83065e060d97"
+  url "https://github.com/vgropp/bwm-ng/archive/refs/tags/v0.7.1.tar.gz"
+  sha256 "ba2a3e997339f06fae51b3fd298b54cbdcb65aaf648a0ccc092a9978dc8c9e03"
   license "GPL-2.0-or-later"
   head "https://github.com/vgropp/bwm-ng.git", branch: "main"
 
   bottle do
-    manifest_sha256 "789af77a52626815ccb43d231746cdbe759e8f123802265868a713047763ef8d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6a87ab0c9eec51463ba3936da1cc3928c315bcb7b5895e9614cdc468e9abd499"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a73af01058be51b5a892b71a8aa71a559890627ec2c0e804967e8c846ff537fc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1bb611bf5ddf82d14f73b00ba43aae7e17653bb7165fb7519f7f917d75786143"
-    sha256 cellar: :any,                 arm64_linux:       "016434edcc08804ab64ad873021c82880a5466b181a7f513a633c4c15e6567b6"
-    sha256 cellar: :any,                 x86_64_linux:      "34a251c6cedab2b1e7e3e3817519213a953b58d26056629341fb77a10beb8b70"
+    manifest_sha256 "7fe8b2531bf1a56b5ce35663c3e14acd2e696bfcbad197164bb10e6e15418062"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ab7b11ff9c3667c3e7f5d00934258862a3e87f825b3d748b82f3570b0feadd0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba5c5bf84c6a2e0b41113267905f508dc94d95e4e4751206687245dd1dab0ee1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70d1c696f03a95c47b5f324e086ddbe1f607200d245ca97339ecd1c76c746f81"
+    sha256 cellar: :any,                 arm64_linux:       "fd7abf923403e4fbce6500eff7196f1851eb0201ef2fb3e984823ae2deb64fb5"
+    sha256 cellar: :any,                 x86_64_linux:      "08db21495c361c79ef3b1e74d89982f4db3a7c6a830e0ee4aad892802ad67daa"
   end
 
   depends_on "autoconf" => :build
