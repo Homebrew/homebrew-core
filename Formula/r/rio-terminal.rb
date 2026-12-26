@@ -1,8 +1,8 @@
 class RioTerminal < Formula
   desc "Hardware-accelerated GPU terminal emulator powered by WebGPU"
   homepage "https://rioterm.com/"
-  url "https://github.com/raphamorim/rio/archive/refs/tags/v0.5.32.tar.gz"
-  sha256 "04e276bc5613a79cb2826a7fe5439c6a6b4bde8560bfd674d79beb5de61a75ac"
+  url "https://github.com/raphamorim/rio/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "becb1a4a7df789f6786d61034214569f0bb575f4bb04b99090213751f71f0693"
   license "MIT"
   head "https://github.com/raphamorim/rio.git", branch: "main"
 
