@@ -1,16 +1,10 @@
 class Vice < Formula
   desc "Versatile Commodore Emulator"
   homepage "https://sourceforge.net/projects/vice-emu/"
+  url "https://downloads.sourceforge.net/project/vice-emu/releases/vice-3.11.tar.gz"
+  sha256 "e1a01e74b277e651b18a15a51d9a9c635bc976ce76ce678ca0009a1739250c96"
   license "GPL-2.0-or-later"
   head "https://svn.code.sf.net/p/vice-emu/code/trunk/vice"
-
-  stable do
-    url "https://downloads.sourceforge.net/project/vice-emu/releases/vice-3.10.tar.gz"
-    sha256 "8e5bac18cbcb9f192380ad3ef881f8790f5b75c41d7b3da65d831985d864d6d1"
-
-    # Backport of https://sourceforge.net/p/vice-emu/code/46032/
-    patch :DATA
-  end
 
   livecheck do
     url :stable
@@ -94,15 +88,3 @@ class Vice < Formula
     assert_match "Initializing chip model", output
   end
 end
-
-__END__
---- a/src/arch/shared/macOS-launcher.c
-+++ b/src/arch/shared/macOS-launcher.c
-@@ -26,6 +26,7 @@
- #include <unistd.h>
- #include <libgen.h>
- #include <limits.h>
-+#include <mach-o/dyld.h>
- 
- int main(int argc, char *argv[])
- {
