@@ -1,10 +1,9 @@
 class MinimalRacket < Formula
   desc "Modern programming language in the Lisp/Scheme family"
   homepage "https://racket-lang.org/"
-  url "https://mirror.racket-lang.org/installers/9.3/racket-minimal-9.3-src.tgz"
-  sha256 "19bdc4f9507737e7f4a11b6411d184683c336b5942d0700ddaf2f4c54d639146"
+  url "https://mirror.racket-lang.org/installers/9.4/racket-minimal-9.4-src.tgz"
+  sha256 "2e6d2297a300c960a63001999dfb6a88300d8fc6f75e4a31e469c35a706a3cf3"
   license any_of: ["MIT", "Apache-2.0"]
-  revision 1
 
   # File links on the download page are created using JavaScript, so we parse
   # the filename from a string in an object. We match the version from the
@@ -16,12 +15,12 @@ class MinimalRacket < Formula
   end
 
   bottle do
-    manifest_sha256 "449ae3d2244c255b587b1cf3336fe39086a6c779a0c32c4af6e2ba47cc0a2cbc"
-    sha256 arm64_golden_gate: "b2348768dd8bf3c68b2d0809d00ba96c282db1bffd28e9f48ded2229cd17ce3d"
-    sha256 arm64_tahoe:       "3479008f05780ee8b5512897c73df988f1744dc88ca782fe94c23fa1346b0e33"
-    sha256 arm64_sequoia:     "ac8f242e9b8601b3c4b2a89314f2bb24c7d73b8d58071ab739c6e7f97d2548bc"
-    sha256 arm64_linux:       "2e77bed0516c7e8eea6d00163eb203d4c8579d5b1ed1f1136e341674a370a5c9"
-    sha256 x86_64_linux:      "cc96c4abe7aa7ac827300c53e6645456f8812c5f6cad78f5ec0285f9d07e5282"
+    manifest_sha256 "35c6151ec32f811d93a0fe09dbccdbf5717bd166d89b37cb2bc92e1a0850bb74"
+    sha256 arm64_golden_gate: "0c5a5224fe49c0a10e01b2d9afa30e321a509ea4d89227243eb2d36e6572bf9d"
+    sha256 arm64_tahoe:       "4e93e2c8a4e6703816c4f08cd99901a28d6ae45813c9096f7378d9db0327c487"
+    sha256 arm64_sequoia:     "d0d36b0752d0a6fabb0984612d761b401b9987f687c2d3ed04cddae02ce603f2"
+    sha256 arm64_linux:       "536b341896a1eaf9d7f7bd4a3cb86678f158efc5f887e3903edc936226fc78c5"
+    sha256 x86_64_linux:      "5205a6ceb7e5ec0b70e7872b7c2c9312fb2d7beaa13736cb884127a0e560c7fd"
   end
 
   depends_on "openssl@4"
