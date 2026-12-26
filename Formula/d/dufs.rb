@@ -1,8 +1,8 @@
 class Dufs < Formula
   desc "Static file server"
   homepage "https://github.com/sigoden/dufs"
-  url "https://github.com/sigoden/dufs/archive/refs/tags/v0.48.0.tar.gz"
-  sha256 "c13a4df0ad3aa08929a40fc9538885694e75963fe8a84281ff0acf0fe517eafe"
+  url "https://github.com/sigoden/dufs/archive/refs/tags/v0.49.0.tar.gz"
+  sha256 "9efc7aeb1ac218141b2a2c08bd13e474c56bc3cef3eddc53644a93b56b6bc6ed"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
