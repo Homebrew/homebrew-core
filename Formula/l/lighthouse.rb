@@ -1,8 +1,8 @@
 class Lighthouse < Formula
   desc "Rust Ethereum 2.0 Client"
   homepage "https://lighthouse.sigmaprime.io/"
-  url "https://github.com/sigp/lighthouse/archive/refs/tags/v8.3.3.tar.gz"
-  sha256 "f0e693996e08bf3dc738bc96be76751140906b8e0cb3ac0215e5a3a95ce01c0c"
+  url "https://github.com/sigp/lighthouse/archive/refs/tags/v9.0.0.tar.gz"
+  sha256 "44545007ea7f0c550abae5010fc55594184a0860b91849777c7ecdbd7196151a"
   license "Apache-2.0"
 
   livecheck do
