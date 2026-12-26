@@ -1,10 +1,9 @@
 class Pivy < Formula
   desc "Python bindings to coin3d"
   homepage "https://github.com/coin3d/pivy"
-  url "https://github.com/coin3d/pivy/archive/refs/tags/0.6.11.tar.gz"
-  sha256 "78f79bd7d1ce7e8140ceba4b1220136ea1f14b4403b1e463c59fa892feed961e"
+  url "https://github.com/coin3d/pivy/archive/refs/tags/0.6.12.tar.gz"
+  sha256 "1b1d7108cda96dd685c652eeb3c879b51ab0ec0d92ab061955c458e61863be6c"
   license "ISC"
-  revision 1
   head "https://github.com/coin3d/pivy.git", branch: "master"
 
   bottle do
@@ -22,18 +21,6 @@ class Pivy < Formula
   depends_on "pyside"
   depends_on "python@3.15"
   depends_on "qtbase"
-
-  # Apply FreeCAD fork's fixes for newer Swig. Part of https://github.com/coin3d/pivy/pull/149
-  patch do
-    url "https://github.com/coin3d/pivy/commit/7040f5b8e2a04a23e2bc3eb07844ee5fb87564a7.patch?full_index=1"
-    sha256 "3e45d484a86dba35b0635259816e7e16b8aebd737130f683eacdadedc92d4b9b"
-    type :unofficial
-  end
-  patch do
-    url "https://github.com/coin3d/pivy/commit/92c11bab021395a589819b3e31c36417128d5f77.patch?full_index=1"
-    sha256 "3c3223ccf98481b6af802aa282c288aa66083080ec7f9989c567c96f1b7ee450"
-    type :unofficial
-  end
 
   deny_network_access!
 
