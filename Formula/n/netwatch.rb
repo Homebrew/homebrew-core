@@ -1,8 +1,8 @@
 class Netwatch < Formula
   desc "Cross-platform realtime network diagnostics TUI"
   homepage "https://www.netwatchlabs.com/labs/netwatch"
-  url "https://github.com/matthart1983/netwatch/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "aafff3b8e81433510421ab19d15df308df7c5979d01120d64d3c17eee7cefa25"
+  url "https://github.com/matthart1983/netwatch/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "f0f4feae03aea22cf4a1d55b6c8d0d175d3bcf89c6c4774d3418856ee5be3577"
   license "MIT"
 
   bottle do
