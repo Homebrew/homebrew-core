@@ -1,10 +1,9 @@
 class Pivy < Formula
   desc "Python bindings to coin3d"
   homepage "https://github.com/coin3d/pivy"
-  url "https://github.com/coin3d/pivy/archive/refs/tags/0.6.11.tar.gz"
-  sha256 "78f79bd7d1ce7e8140ceba4b1220136ea1f14b4403b1e463c59fa892feed961e"
+  url "https://github.com/coin3d/pivy/archive/refs/tags/0.6.12.tar.gz"
+  sha256 "1b1d7108cda96dd685c652eeb3c879b51ab0ec0d92ab061955c458e61863be6c"
   license "ISC"
-  revision 1
   head "https://github.com/coin3d/pivy.git", branch: "master"
 
   bottle do
