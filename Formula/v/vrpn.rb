@@ -2,8 +2,8 @@ class Vrpn < Formula
   desc "Virtual reality peripheral network"
   homepage "https://github.com/vrpn/vrpn/wiki"
   # Avoid git checkout which pulls in bundled libraries as submodules
-  url "https://github.com/vrpn/vrpn/archive/refs/tags/v07.40.tar.gz"
-  sha256 "1c53e5365ea108d414e52784fc59b71afc828a92aa43e053000b42e21c153a2d"
+  url "https://github.com/vrpn/vrpn/archive/refs/tags/v07.42.tar.gz"
+  sha256 "88be558f01d4d82d470a58030a1dc0a3301fc8126d4ec4c32ad9573d9d9f5203"
   license "BSL-1.0"
   head "https://github.com/vrpn/vrpn.git", branch: "master"
 
