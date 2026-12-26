@@ -2,9 +2,9 @@ class Odin < Formula
   desc "Programming language with focus on simplicity, performance and modern systems"
   homepage "https://odin-lang.org/"
   url "https://github.com/odin-lang/Odin.git",
-      tag:      "dev-2026-12",
-      revision: "709b1cf510c95f4890976aae2f57e06e2efde230"
-  version "2026-12"
+      tag:      "dev-2026-12a",
+      revision: "0cb00f88951f916d16aa08739f4550b7a975e555"
+  version "2026-12a"
   license "Zlib"
   compatibility_version 1
   head "https://github.com/odin-lang/Odin.git", branch: "master"
