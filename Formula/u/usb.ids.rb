@@ -1,8 +1,8 @@
 class UsbIds < Formula
   desc "Repository of vendor, device, subsystem and device class IDs used in USB devices"
   homepage "http://www.linux-usb.org/usb-ids.html"
-  url "https://deb.debian.org/debian/pool/main/u/usb.ids/usb.ids_2026.11.25.orig.tar.xz"
-  sha256 "0d23319eec09c457a80786dd2f0728113238fbd08682a9e722dd48ce13a02bcd"
+  url "https://deb.debian.org/debian/pool/main/u/usb.ids/usb.ids_2026.12.25.orig.tar.xz"
+  sha256 "52a4b46687daae6b6ae8db10d192e40483b88aea0f577a830c9456ef0478f2d0"
   license any_of: ["GPL-2.0-or-later", "BSD-3-Clause"]
   compatibility_version 1
 
@@ -12,8 +12,8 @@ class UsbIds < Formula
   end
 
   bottle do
-    manifest_sha256 "6a4333ff49cadafb8effbdd8b25fb022f4f3c94d7c26df46b7acefda370b62a4"
-    sha256 cellar: :any_skip_relocation, all: "ff5a989ae95954f0e88395677498ab436be9913051f627ef709a8b6594bcf0a5"
+    manifest_sha256 "e78beae7fad2493cb7447d2640e423a5a9f6dbbc869a219212f7f553d09f92b8"
+    sha256 cellar: :any_skip_relocation, all: "f2610a7a037732741f0174b282aa33935553b486233bce884cc5740bf423684c"
   end
 
   deny_network_access!
