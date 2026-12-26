@@ -1,8 +1,8 @@
 class Ktea < Formula
   desc "Kafka TUI client"
   homepage "https://github.com/jonas-grgt/ktea"
-  url "https://github.com/jonas-grgt/ktea/archive/refs/tags/v0.9.2.tar.gz"
-  sha256 "ecf0eeadfc95aae9c1d812d4f52841dc8d5370cad72101cd33f5cf4d827acb3f"
+  url "https://github.com/jonas-grgt/ktea/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "abe79f6768fd47fa37be94755d1bccc8fbd4242866300e8dff22098cffc37fdb"
   license "Apache-2.0"
   head "https://github.com/jonas-grgt/ktea.git", branch: "main"
 
