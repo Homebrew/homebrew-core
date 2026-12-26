@@ -9,12 +9,12 @@ class MistralVibe < Formula
   head "https://github.com/mistralai/mistral-vibe.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7746407b3658259134818f609b8dcd68bbddfe0d40e032d4d265496f44b0dc93"
-    sha256 cellar: :any, arm64_golden_gate: "13b3a58c7f5851179587faa1e134e61b8e11e0e5f4faed4f59c53a802189d583"
-    sha256 cellar: :any, arm64_tahoe:       "3ba85a53378cad69917356c5bbf2f7357beb126870b960fe3ff17798a45a205c"
-    sha256 cellar: :any, arm64_sequoia:     "0cd8230a5e3a1fcbeda734c50f9e19c1dbfe0e3c5c8e1e9d8d15d1dc5074938e"
-    sha256 cellar: :any, arm64_linux:       "87bea20ade82498ee1108c71486c8001c6d596585bfc83b2e6a533d0db855d22"
-    sha256 cellar: :any, x86_64_linux:      "1cc465e558f7a4483386fb9a49352da0401a56cd3daad9b3ae9ea0b99ca7b87e"
+    manifest_sha256 "5b8df2d82646f2269e31fcc1f073161bc85e19ca0e768470a3d907da34e3afb0"
+    sha256 cellar: :any, arm64_golden_gate: "3cf923d5180ff2414cc15d685cd69aa3a85fea005201a0facf706776d284c802"
+    sha256 cellar: :any, arm64_tahoe:       "95685582d71ddf6a1eb107fba9f13a88ebf2f91707ab37966768166b2076d5f1"
+    sha256 cellar: :any, arm64_sequoia:     "9dd6e6c46d1edb1f6dbddf6f28ead81f70e3efaa148795a36dd73d3b1098d38a"
+    sha256 cellar: :any, arm64_linux:       "d87a610ab07ec9d81651efa0648b3ef0bad12638a663f5fb00912cc55913f62e"
+    sha256 cellar: :any, x86_64_linux:      "27aba73dbc10b12f2834757e273c6c94f3115cd292ec8452788a670c377cb3fc"
   end
 
   depends_on "pkgconf" => :build
