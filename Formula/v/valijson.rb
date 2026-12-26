@@ -7,8 +7,8 @@ class Valijson < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "11384b319b7553490b3a33dac3029ae84e3a9c8f48c71f340f32772d2f524002"
-    sha256 cellar: :any_skip_relocation, all: "33fe5a38f5fd406b971f2116607f33a705b41377ce314448e142d3a29ca92aa5"
+    manifest_sha256 "cccec3b9dbc76aefd9cd1b009a4fbfbbf1875aec0468e9f35d9f0697e17daffe"
+    sha256 cellar: :any_skip_relocation, all: "84e569d6413d91d1aeebff9973ad4d520b801a03a495e270524ac8294deecc08"
   end
 
   depends_on "cmake" => :build
