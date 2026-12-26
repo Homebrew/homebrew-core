@@ -14,7 +14,9 @@ class PiCodingAgent < Formula
     sha256 cellar: :any,                 x86_64_linux:      "f8004826771c01e080ac19925c17f4ed43a58b764a222664b3850b508572073a"
   end
 
+  depends_on "fd"
   depends_on "node"
+  depends_on "ripgrep"
 
   on_linux do
     depends_on "libxcb"
