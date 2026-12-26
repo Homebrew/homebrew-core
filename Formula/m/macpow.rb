@@ -1,8 +1,8 @@
 class Macpow < Formula
   desc "Real-time power consumption monitor for Apple Silicon Macs"
   homepage "https://github.com/k06a/macpow"
-  url "https://github.com/k06a/macpow/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "5afdf2cb96497eb7f6adbb2f6ee69e32654a0482db0bf6dd79bd6c73331c445d"
+  url "https://github.com/k06a/macpow/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "0b11e7a64b12a616ef99ba88ff1a045a473b0430a42ce865560c4d3a9ace6efb"
   license "MIT"
   head "https://github.com/k06a/macpow.git", branch: "main"
 
