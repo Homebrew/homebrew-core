@@ -1,0 +1,14 @@
+Formula/v/vcfexpress.rb
+  h_9df9c32c3f321d 2,4-5,26-56,66-69,84-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23741d026e4a386135388d9d59dde6367d9c6720",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
