@@ -1,8 +1,8 @@
 class Dnglab < Formula
   desc "Camera RAW to DNG file format converter"
   homepage "https://github.com/dnglab/dnglab"
-  url "https://github.com/dnglab/dnglab/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "432b8ac8f553289e06c0d78b37ae6f9546e80b736ef879f2ee66b66345590c4d"
+  url "https://github.com/dnglab/dnglab/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "b538d1d31448f06560923fbd42e661aa13d9b607885f24c5819cf8198bc84c21"
   license "LGPL-2.1-only"
 
   bottle do
@@ -26,11 +26,11 @@ class Dnglab < Formula
   def install
     system "cargo", "install", *std_cargo_args(path: "bin/dnglab")
 
-    bash_completion.install "bin/dnglab/completions/dnglab.bash"
-    fish_completion.install "bin/dnglab/completions/dnglab.fish"
-    zsh_completion.install "bin/dnglab/completions/_dnglab"
+    generate_completions_from_executable(bin/"dnglab", "completions")
 
-    man1.install Dir["bin/dnglab/manpages/*.1"]
+    system "cargo", "run", "--jobs", ENV.make_jobs.to_s, "--locked", "--release",
+           "--package", "dnglab-mangen", "--", "manpages"
+    man1.install Dir["manpages/*.1"]
   end
 
   test do
