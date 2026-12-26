@@ -2,8 +2,8 @@ class Flagd < Formula
   desc "Feature flag daemon with a Unix philosophy"
   homepage "https://flagd.dev"
   url "https://github.com/open-feature/flagd.git",
-      tag:      "flagd/v0.19.0",
-      revision: "11037220611eab982261d2348b13147b4450b562"
+      tag:      "flagd/v0.20.0",
+      revision: "bce8a60faec800a8e8c569f05a4c6561297abfbb"
   license "Apache-2.0"
   head "https://github.com/open-feature/flagd.git", branch: "main"
 
