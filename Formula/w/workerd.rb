@@ -1,8 +1,8 @@
 class Workerd < Formula
   desc "JavaScript and WebAssembly runtime for Cloudflare Workers"
   homepage "https://github.com/cloudflare/workerd"
-  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261217.1.tar.gz"
-  sha256 "e9d35dbb9cc94337454ed28ece947aba77368981c28c77771b109231dcec33ee"
+  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261223.1.tar.gz"
+  sha256 "cf61a2b79fd908035c3607c7d978a2c9b96f69b9efbfcaf5783bf2a25a236752"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/cloudflare/workerd.git", branch: "main"
