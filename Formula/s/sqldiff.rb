@@ -21,23 +21,35 @@ class Sqldiff < Formula
     sha256 cellar: :any, x86_64_linux:      "b41d378322aa56d9ae1a40dc8cf4e8b95a8c1d9180c66dee34f47fe387107743"
   end
 
-  uses_from_macos "tcl-tk" => :build
-  uses_from_macos "sqlite" => :test
+  depends_on "sqlite"
 
   deny_network_access!
 
   def install
-    system "./configure", "--disable-debug", "--prefix=#{prefix}"
-    system "make", "sqldiff"
+    # Override libsqlite3.DLL as Homebrew-specific workaround to split build across formulae
+    system "./configure", "--disable-debug", "--dynlink-tools", "--prefix=#{prefix}"
+    system "make", "sqldiff", "libsqlite3.DLL="
     bin.install "sqldiff"
   end
 
   test do
     dbpath = testpath/"test.sqlite"
-    sqlpath = testpath/"test.sql"
-    sqlpath.write "create table test (name text);"
-    system "sqlite3 #{dbpath} < #{sqlpath}"
-    assert_equal "test: 0 changes, 0 inserts, 0 deletes, 0 unchanged",
+    dbpath_old = testpath/"test-old.sqlite"
+    create_sql = <<~SQL
+      CREATE TABLE students (name text, age integer);
+      INSERT INTO students(rowid,name,age) VALUES(1,'Bob',14);
+    SQL
+    insert_sql = <<~SQL
+      INSERT INTO students(rowid,name,age) VALUES(2,'Sue',12);
+      INSERT INTO students(rowid,name,age) VALUES(3,'Tim',13);
+    SQL
+
+    pipe_output("sqlite3 #{dbpath}", create_sql, 0)
+    cp dbpath, dbpath_old
+    pipe_output("sqlite3 #{dbpath}", insert_sql, 0)
+
+    assert_equal insert_sql, shell_output("#{bin}/sqldiff #{dbpath_old} #{dbpath}")
+    assert_equal "students: 0 changes, 0 inserts, 0 deletes, 3 unchanged",
                  shell_output("#{bin}/sqldiff --summary #{dbpath} #{dbpath}").strip
   end
 end
