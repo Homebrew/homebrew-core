@@ -1,8 +1,6 @@
 class Netatalk < Formula
   desc "File server for Macs, compliant with Apple Filing Protocol (AFP)"
   homepage "https://netatalk.io"
-  url "https://github.com/Netatalk/netatalk/releases/download/netatalk-4-6-2/netatalk-4.6.2.tar.xz"
-  sha256 "4384768e6f3cdc714fc2069a93647be33cb41c786d3d617783e758dce7bb87ad"
   license all_of: [
     "GPL-2.0-or-later",
 
@@ -16,6 +14,13 @@ class Netatalk < Formula
     "LGPL-2.1-or-later", # bin/nad/ftw.*
   ]
   head "https://github.com/Netatalk/netatalk.git", branch: "main"
+
+  stable do
+    url "https://github.com/Netatalk/netatalk/releases/download/netatalk-4-6-2/netatalk-4.6.2.tar.xz"
+    sha256 "4384768e6f3cdc714fc2069a93647be33cb41c786d3d617783e758dce7bb87ad"
+
+    depends_on "berkeley-db@5" # macOS bdb library lacks DBC type etc.
+  end
 
   no_autobump! because: :incompatible_version_format
 
@@ -33,7 +38,6 @@ class Netatalk < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "berkeley-db@5" # macOS bdb library lacks DBC type etc.
   depends_on "bstring"
   depends_on "cracklib"
   depends_on "iniparser"
@@ -62,12 +66,9 @@ class Netatalk < Formula
     inreplace "distrib/initscripts/macos.netatalk.plist.in", "@bindir@", opt_bin
     inreplace "distrib/initscripts/macos.netatalk.plist.in", "@sbindir@", opt_sbin
     inreplace "distrib/initscripts/systemd.netatalk.service.in", "@sbindir@", opt_sbin
-    bdb5_rpath = rpath(target: dep("berkeley-db").opt_lib)
-    ENV.append "LDFLAGS", "-Wl,-rpath,#{bdb5_rpath}" if OS.linux?
-    berkeley_db_prefix = dep("berkeley-db").opt_prefix
+
     args = [
       "-Dwith-appletalk=#{OS.linux?}", # macOS doesn't have an AppleTalk stack
-      "-Dwith-bdb-path=#{berkeley_db_prefix}",
       "-Dwith-cups-libdir-path=#{libexec}",
       "-Dwith-cups-pap-backend=#{OS.linux?}",
       "-Dwith-docs=man,readmes,html_manual",
@@ -82,6 +83,12 @@ class Netatalk < Formula
       "-Dwith-statedir-path=#{var}",
       "-Dwith-testsuite=true",
     ]
+    if build.stable?
+      bdb5_rpath = rpath(target: dep("berkeley-db").opt_lib)
+      ENV.append "LDFLAGS", "-Wl,-rpath,#{bdb5_rpath}" if OS.linux?
+      berkeley_db_prefix = dep("berkeley-db").opt_prefix
+      args << "-Dwith-bdb-path=#{berkeley_db_prefix}"
+    end
 
     system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
