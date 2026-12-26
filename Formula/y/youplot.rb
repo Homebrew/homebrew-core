@@ -1,8 +1,8 @@
 class Youplot < Formula
   desc "Command-line tool that draw plots on the terminal"
   homepage "https://github.com/red-data-tools/YouPlot/"
-  url "https://github.com/red-data-tools/YouPlot/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "2d17a58a5faf684d5df1008d373caed796a88f880dab1d36023bacae97096180"
+  url "https://github.com/red-data-tools/YouPlot/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "fc03eb077f77405d4a9a834b1f5ab526a67ab3dc57e37684a10b3a971ca21397"
   license "MIT"
 
   bottle do
@@ -29,8 +29,8 @@ class Youplot < Formula
   end
 
   resource "csv" do
-    url "https://rubygems.org/downloads/csv-3.3.0.gem"
-    sha256 "0bbd1defdc31134abefed027a639b3723c2753862150f4c3ee61cab71b20d67d"
+    url "https://rubygems.org/downloads/csv-3.3.5.gem"
+    sha256 "6e5134ac3383ef728b7f02725d9872934f523cb40b961479f69cf3afa6c8e73f"
   end
 
   deny_network_access!
