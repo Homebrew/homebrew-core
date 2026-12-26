@@ -1,8 +1,8 @@
 class Planetiler < Formula
   desc "Flexible tool to build planet-scale vector tilesets from OpenStreetMap data fast"
   homepage "https://github.com/onthegomap/planetiler"
-  url "https://github.com/onthegomap/planetiler/archive/refs/tags/v0.11.2.tar.gz"
-  sha256 "90a779783d4c55d64c25f534ff4024482ab299d336e5db5949836b026ff02fc4"
+  url "https://github.com/onthegomap/planetiler/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "5879d21783aca23c1a057bfc721f833359371cb36028afe85c4dacc75fd66407"
   license "Apache-2.0"
 
   livecheck do
@@ -25,9 +25,9 @@ class Planetiler < Formula
 
   # Git submodules pinned to what this planetiler release points to
   resource "planetiler-openmaptiles" do
-    url "https://github.com/openmaptiles/planetiler-openmaptiles/archive/af9ee965723a85bdbc61e3712d55d4250f5de68a.tar.gz"
-    version "af9ee965723a85bdbc61e3712d55d4250f5de68a"
-    sha256 "971fe59feea209d3df87ed91d372d348e08b44627060430aab18ddea05903211"
+    url "https://github.com/openmaptiles/planetiler-openmaptiles/archive/b78e40edd2fbd6ec7e50c451baa86993f9fea273.tar.gz"
+    version "b78e40edd2fbd6ec7e50c451baa86993f9fea273"
+    sha256 "295e4678adec0182163a0882ddb20a329fbd09a1f6ee39ebb7562de6f6d4f63b"
 
     livecheck do
       url "https://api.github.com/repos/onthegomap/planetiler/contents/planetiler-openmaptiles?ref=v#{LATEST_VERSION}"
