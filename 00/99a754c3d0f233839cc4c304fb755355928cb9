@@ -1,0 +1,14 @@
+Formula/p/postgrest.rb
+  h_9df9c32c3f321d 4-5,25-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0099a754c3d0f233839cc4c304fb755355928cb9",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
