@@ -15,12 +15,12 @@ class Mmark < Formula
   end
 
   bottle do
-    manifest_sha256 "50248f5d4df37477337a179dea95af52ce1f6b0ec97de80ac6aab576c689b23c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e7291e51947cf6d59cb37bd0940168d926021b69c7209ce7ba9382f8bcec0ce"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e7291e51947cf6d59cb37bd0940168d926021b69c7209ce7ba9382f8bcec0ce"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e7291e51947cf6d59cb37bd0940168d926021b69c7209ce7ba9382f8bcec0ce"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "96ef35bccc385743d0875659d23cbd631c3d892aedb649d08e3628be9e469d73"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1b5272d0f3314eede8670edc7f5079142426029029ab32539e893756c9b44c69"
+    manifest_sha256 "8caba28ac6c3d9b652eb0eb03c6af1577829f30f5ed3ce183810dd2cbcf6b778"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "466d4dceff2acd0ec1bc4f542cbbc2baa5444dc9302b170319af70c5a26a16bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "466d4dceff2acd0ec1bc4f542cbbc2baa5444dc9302b170319af70c5a26a16bc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "466d4dceff2acd0ec1bc4f542cbbc2baa5444dc9302b170319af70c5a26a16bc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "13e9796b2f8aaa8391e6628c6d05df5a5f1cc585877e83a8bec45efb76260b9f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c61a96d106dd3efb2acc5b4c3d058dfc7d1bddadf2b731cca651bd8e067b64c6"
   end
 
   depends_on "go" => :build
