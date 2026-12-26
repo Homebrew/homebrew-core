@@ -2,7 +2,7 @@ class CargoClone < Formula
   desc "Cargo subcommand to fetch the source code of a Rust crate"
   homepage "https://github.com/JanLikar/cargo-clone"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 1
+  revision 2
   head "https://github.com/JanLikar/cargo-clone.git", branch: "master"
 
   stable do
@@ -26,7 +26,7 @@ class CargoClone < Formula
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libssh2"
   depends_on "openssl@4"
 
@@ -66,6 +66,7 @@ class CargoClone < Formula
     assert_path_exists "git2/Cargo.lock"
 
     dylibs = [
+      dep("libgit2").opt_lib/shared_library("libgit2"),
       dep("openssl").opt_lib/shared_library("libcrypto"),
       dep("openssl").opt_lib/shared_library("libssl"),
     ]

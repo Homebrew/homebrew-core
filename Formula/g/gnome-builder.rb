@@ -4,6 +4,7 @@ class GnomeBuilder < Formula
   url "https://download.gnome.org/sources/gnome-builder/50/gnome-builder-50.0.tar.xz"
   sha256 "46d54fd13f4f4bdb6eed7d004b499d0b6d9a76a6fafc68ad16c389953fd92f46"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://gitlab.gnome.org/GNOME/gnome-builder.git", branch: "main"
 
   bottle do
@@ -34,8 +35,8 @@ class GnomeBuilder < Formula
   depends_on "jsonrpc-glib"
   depends_on "libadwaita"
   depends_on "libdex"
-  depends_on "libgit2"
   depends_on "libgit2-glib"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libpanel"
   depends_on "libpeas"
   depends_on "libspelling"

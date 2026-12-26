@@ -4,6 +4,7 @@ class TomlBombadil < Formula
   url "https://github.com/oknozor/toml-bombadil/archive/refs/tags/4.2.0.tar.gz"
   sha256 "b911678642a1229908dfeabbdd7f799354346c0e37f3ac999277655e01b6f229"
   license "MIT"
+  revision 1
   head "https://github.com/oknozor/toml-bombadil.git", branch: "main"
 
   bottle do
@@ -18,7 +19,7 @@ class TomlBombadil < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libssh2"
   depends_on "openssl@4"
 

@@ -4,6 +4,7 @@ class Yek < Formula
   url "https://github.com/mohsen1/yek/archive/refs/tags/v0.26.0.tar.gz"
   sha256 "1010f804ac6e535e0b626d6e4d947dde707d0d972398ab200e966c7f922378f4"
   license "MIT"
+  revision 1
   head "https://github.com/mohsen1/yek.git", branch: "main"
 
   livecheck do
@@ -22,7 +23,7 @@ class Yek < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libssh2"
   depends_on "openssl@4"
 

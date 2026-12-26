@@ -4,6 +4,7 @@ class Gittype < Formula
   url "https://github.com/unhappychoice/gittype/archive/refs/tags/v0.10.5.tar.gz"
   sha256 "2b9930fd295842ab753e56fe39a544cb2fbc00afe631b749795960b8ad6d888e"
   license "MIT"
+  revision 1
   head "https://github.com/unhappychoice/gittype.git", branch: "main"
 
   bottle do
@@ -18,7 +19,7 @@ class Gittype < Formula
   depends_on "openssl@4" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
 
   uses_from_macos "sqlite"
 

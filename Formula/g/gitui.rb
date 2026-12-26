@@ -4,6 +4,7 @@ class Gitui < Formula
   url "https://github.com/gitui-org/gitui/archive/refs/tags/v0.28.1.tar.gz"
   sha256 "0400cbf59605490b5fb8779f9af41fa4d7a1bb748093ca0e13156a5dff31c7aa"
   license "MIT"
+  revision 1
   head "https://github.com/gitui-org/gitui.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
@@ -20,7 +21,7 @@ class Gitui < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libssh2"
   depends_on "openssl@4"
 
@@ -90,8 +91,8 @@ class Gitui < Formula
     assert_match "Sha: 9c2a31846c417d8775a346ceaf38e77b710d3aab", screenlog
 
     linked_libraries = [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
       formula_opt_lib("libssh2")/shared_library("libssh2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
       dep("openssl").opt_lib/shared_library("libssl"),
     ]
     linked_libraries.each do |library|

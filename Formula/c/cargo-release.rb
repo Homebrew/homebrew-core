@@ -4,6 +4,7 @@ class CargoRelease < Formula
   url "https://github.com/crate-ci/cargo-release/archive/refs/tags/v1.1.7.tar.gz"
   sha256 "7ab7319bc32972954e1c71314ce32f4b475d4819df26aac9a829b36aebf54f84"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/crate-ci/cargo-release.git", branch: "main"
 
   bottle do
@@ -18,7 +19,7 @@ class CargoRelease < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
 
   allow_network_access! :test
 
@@ -47,7 +48,7 @@ class CargoRelease < Formula
     end
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"cargo-release", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."

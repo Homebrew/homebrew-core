@@ -4,6 +4,7 @@ class Tenere < Formula
   url "https://github.com/pythops/tenere/archive/refs/tags/v0.11.3.tar.gz"
   sha256 "3605fcdff3dbd5d153ed6126e98274994bd00ed83a2a1f5587058d75797257a8"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
     rebuild 2
@@ -19,7 +20,7 @@ class Tenere < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "oniguruma"
 
   on_linux do

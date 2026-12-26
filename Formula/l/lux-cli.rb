@@ -4,6 +4,7 @@ class LuxCli < Formula
   url "https://github.com/lumen-oss/lux/archive/refs/tags/v0.55.10.tar.gz"
   sha256 "6636da68d35b8d3b49757c1d63f7371533dbe3d0703e3295c07b06f8f831f435"
   license "LGPL-3.0-or-later"
+  revision 1
   head "https://github.com/lumen-oss/lux.git", branch: "main"
 
   livecheck do
@@ -23,7 +24,7 @@ class LuxCli < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "gpgme"
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libgpg-error"
   depends_on "libssh2"
   depends_on "openssl@4"
@@ -59,8 +60,8 @@ class LuxCli < Formula
 
     require "utils/linkage"
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
       formula_opt_lib("gpgme")/shared_library("libgpgme"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
       dep("openssl").opt_lib/shared_library("libssl"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"lx", library),

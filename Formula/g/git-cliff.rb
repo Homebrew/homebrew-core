@@ -4,6 +4,7 @@ class GitCliff < Formula
   url "https://github.com/orhun/git-cliff/archive/refs/tags/v2.14.2.tar.gz"
   sha256 "fbbb1f8ade8e9affeaacd632bedc94ac898fb726516f2f5a86d1bfba947635f4"
   license all_of: ["Apache-2.0", "MIT"]
+  revision 1
 
   bottle do
     manifest_sha256 "1438744d18ac03c4e5a88d6e3301a2a09073e0fff3b962ae551515e0d8851f9b"
@@ -16,7 +17,7 @@ class GitCliff < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
 
   deny_network_access!
 
@@ -63,7 +64,7 @@ class GitCliff < Formula
     MARKDOWN
 
     require "utils/linkage"
-    library = formula_opt_lib("libgit2")/shared_library("libgit2")
+    library = dep("libgit2").opt_lib/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"git-cliff", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
