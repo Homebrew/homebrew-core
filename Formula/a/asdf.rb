@@ -1,8 +1,8 @@
 class Asdf < Formula
   desc "Extendable version manager with support for Ruby, Node.js, Erlang & more"
   homepage "https://asdf-vm.com/"
-  url "https://github.com/asdf-vm/asdf/archive/refs/tags/v0.20.2.tar.gz"
-  sha256 "29f5b702f532f345270e2f7bb8b01ea07dbc6892e34ec8c97a180002794684e3"
+  url "https://github.com/asdf-vm/asdf/archive/refs/tags/v0.20.3.tar.gz"
+  sha256 "acb63c6caacff74d6047b3baf3ebdd6b7678922ffc39d2f7bb51a67d04f289fa"
   license "MIT"
   head "https://github.com/asdf-vm/asdf.git", branch: "master"
 
