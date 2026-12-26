@@ -1,8 +1,8 @@
 class LunarDate < Formula
   desc "Chinese lunar date library"
   homepage "https://github.com/yetist/lunar-date"
-  url "https://github.com/yetist/lunar-date/releases/download/v3.2.0/lunar-date-3.2.0.tar.xz"
-  sha256 "2d24263803c0d8ed90c7d68bb7f69a481441f0b3ed89b5a29ea704dea86a4580"
+  url "https://github.com/yetist/lunar-date/releases/download/v3.3.0/lunar-date-3.3.0.tar.xz"
+  sha256 "61e4bf03ea990cc2dde15c8ce39cb05a5d4cf2fc01d94adad7d7655e93ec5b2e"
   license "LGPL-2.1-or-later"
 
   bottle do
@@ -40,9 +40,10 @@ class LunarDate < Formula
   end
 
   test do
-    pkgconf_flags = Utils.safe_popen_read("pkgconf", "--cflags", "--libs", "lunar-date-3.0", "glib-2.0").chomp.split
+    pkgconf_flags = shell_output("pkgconf --cflags --libs lunar-date-3.0 gobject-2.0").chomp.split
     system ENV.cc, pkgshare/"tests/testing.c", *pkgconf_flags,
                    "-I#{include}/lunar-date-3.0/lunar-date",
+                   "-DTEST_LOCALEDIR=\"#{share}/locale\"",
                    "-L#{lib}", "-o", "testing"
     assert_match "End of date tests", shell_output("#{testpath}/testing")
   end
