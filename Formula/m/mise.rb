@@ -1,8 +1,8 @@
 class Mise < Formula
   desc "Polyglot runtime manager (asdf rust clone)"
   homepage "https://mise.jdx.dev/"
-  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.16.tar.gz"
-  sha256 "63d295a3e3670b19f9c985054a438808a146bc2d0dbf54b5410b5bad8b0b0482"
+  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.17.tar.gz"
+  sha256 "5d1323e746f74cdf68f497cff6c2bee266ae9b68405adb120e0ac618e6606795"
   license "MIT"
   head "https://github.com/jdx/mise.git", branch: "main"
 
