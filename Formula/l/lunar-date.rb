@@ -1,8 +1,8 @@
 class LunarDate < Formula
   desc "Chinese lunar date library"
   homepage "https://github.com/yetist/lunar-date"
-  url "https://github.com/yetist/lunar-date/releases/download/v3.2.0/lunar-date-3.2.0.tar.xz"
-  sha256 "2d24263803c0d8ed90c7d68bb7f69a481441f0b3ed89b5a29ea704dea86a4580"
+  url "https://github.com/yetist/lunar-date/releases/download/v3.3.0/lunar-date-3.3.0.tar.xz"
+  sha256 "61e4bf03ea990cc2dde15c8ce39cb05a5d4cf2fc01d94adad7d7655e93ec5b2e"
   license "LGPL-2.1-or-later"
 
   bottle do
