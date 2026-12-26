@@ -7,12 +7,12 @@ class RpdsPy < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "80668513c736cca992c529a695ebe6b6a82d40058d5f76a610c50e52892b46cc"
-    sha256 cellar: :any, arm64_golden_gate: "a154a5dfe03e74b4c9e234b03857192b03d6481ed8778cdb10153520cdf71eb0"
-    sha256 cellar: :any, arm64_tahoe:       "cda0d16b742cbd255f000cec01112f8355b1dcd38d5b8258559867c0e69e4922"
-    sha256 cellar: :any, arm64_sequoia:     "7d5a8f7549ab54ef273b015bdb5c954f06854f2b15f42eba37a715023ed3d63d"
-    sha256 cellar: :any, arm64_linux:       "81a8d22e6e5b2ae6e6d1a3be6c2ff199ea67b54f00b8ad273ae8e1f920c529c6"
-    sha256 cellar: :any, x86_64_linux:      "1110f82cf16b2b59f14a609975a8ed0d96bbdf15db592427aab441437b6e979d"
+    manifest_sha256 "d4ec92f930884be75559eaf12d47a9c98735b760a082943976badb23704cab21"
+    sha256 cellar: :any, arm64_golden_gate: "a6d661d6dc8cf2d800e1183531ce085234f3cbaaec327eece5c2fa32d466cca6"
+    sha256 cellar: :any, arm64_tahoe:       "084f18026139dd312f0db446a04c92929cbc62f5c0670721266b63a419edfedf"
+    sha256 cellar: :any, arm64_sequoia:     "a0682ee095b031dd23fc58e830e900aad4dd70e058ed7c8f3db548779bc11acf"
+    sha256 cellar: :any, arm64_linux:       "995d585bcdded4787c28a0a4ec8a6784544ab3db8eea8c7aa240903f5e1f2b03"
+    sha256 cellar: :any, x86_64_linux:      "b9d408595526b1259844e2352f2bf07760f464898a5d4363ca4333a308c6a4d4"
   end
 
   depends_on "maturin" => :build
