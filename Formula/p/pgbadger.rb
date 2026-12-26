@@ -7,12 +7,12 @@ class Pgbadger < Formula
   head "https://github.com/darold/pgbadger.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cd73489749a9afef9ea18bd38f804a9c76a0e9c9178247308725131705a7e45f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c652dc308fea5275d3bfb2e1ee84588029f04f8a58f9550bef63039d2fb8ddd1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c652dc308fea5275d3bfb2e1ee84588029f04f8a58f9550bef63039d2fb8ddd1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c652dc308fea5275d3bfb2e1ee84588029f04f8a58f9550bef63039d2fb8ddd1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0bf50fd27c0773ac85494f16075644cb5178ddb9f696bcfdaa59f5729f8fe761"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0bf50fd27c0773ac85494f16075644cb5178ddb9f696bcfdaa59f5729f8fe761"
+    manifest_sha256 "19eea1d397485c9c0c01bcf87b9d0d9592cab22039526def89c761b312b2b6f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "687350ab84ce06321732e20a7355cc3d4dc4c6dbd06d6e6c582dd58856e39c07"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "687350ab84ce06321732e20a7355cc3d4dc4c6dbd06d6e6c582dd58856e39c07"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "687350ab84ce06321732e20a7355cc3d4dc4c6dbd06d6e6c582dd58856e39c07"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4d3dc9468666d40262a9267dce6fdc5e926f80af95293872dd64d2bf14b3725a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4d3dc9468666d40262a9267dce6fdc5e926f80af95293872dd64d2bf14b3725a"
   end
 
   deny_network_access!
