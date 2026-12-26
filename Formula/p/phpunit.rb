@@ -1,8 +1,8 @@
 class Phpunit < Formula
   desc "Programmer-oriented testing framework for PHP"
   homepage "https://phpunit.de"
-  url "https://phar.phpunit.de/phpunit-13.5.5.phar"
-  sha256 "69f5fc6e83f10f9e157f052264e6d2693b27f9b9ea1e0102c27e7ea15c620cb8"
+  url "https://phar.phpunit.de/phpunit-13.5.6.phar"
+  sha256 "c5b768fc9f98ab1d02415ee7738a349e19804b4dcb384905e2e4243987f539b6"
   license "BSD-3-Clause"
 
   livecheck do
