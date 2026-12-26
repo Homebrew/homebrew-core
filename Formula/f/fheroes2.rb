@@ -1,8 +1,8 @@
 class Fheroes2 < Formula
   desc "Recreation of the Heroes of Might and Magic II game engine"
   homepage "https://ihhub.github.io/fheroes2/"
-  url "https://github.com/ihhub/fheroes2/archive/refs/tags/1.1.18.tar.gz"
-  sha256 "5ea493f0120962d52ea042ba2f0593417a9643d16102445c2eb6ffc4ada0b4a5"
+  url "https://github.com/ihhub/fheroes2/archive/refs/tags/1.1.19.tar.gz"
+  sha256 "885e24941e11fd36fcd876757e07819bb8eac66e2b6ac4dccce76f7b8d277edb"
   license "GPL-2.0-or-later"
   head "https://github.com/ihhub/fheroes2.git", branch: "master"
 
