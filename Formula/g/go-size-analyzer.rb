@@ -1,8 +1,8 @@
 class GoSizeAnalyzer < Formula
   desc "Analyzing the dependencies in compiled Golang binaries"
   homepage "https://gsa.zxilly.dev/"
-  url "https://github.com/Zxilly/go-size-analyzer/archive/refs/tags/v1.15.0.tar.gz"
-  sha256 "6a1f942df8d6f320cd0ed39467a5a2b1975e18eb55b882ce55f0edeb28b88fa1"
+  url "https://github.com/Zxilly/go-size-analyzer/archive/refs/tags/v1.16.0.tar.gz"
+  sha256 "c0f52b96f5cafa4c0b4c34e3fafb805add14ef00a568d65392cd8d1fb6e5e019"
   license "AGPL-3.0-only"
   head "https://github.com/Zxilly/go-size-analyzer.git", branch: "master"
 
