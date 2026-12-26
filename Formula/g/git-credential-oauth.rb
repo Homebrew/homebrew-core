@@ -1,18 +1,18 @@
 class GitCredentialOauth < Formula
   desc "Git credential helper that authenticates in browser using OAuth"
   homepage "https://github.com/hickford/git-credential-oauth"
-  url "https://github.com/hickford/git-credential-oauth/archive/refs/tags/v0.18.1.tar.gz"
-  sha256 "4d361ed2537ed8f5aac101bcb184a386798afd5cb21df9615bfd020802052ba9"
+  url "https://github.com/hickford/git-credential-oauth/archive/refs/tags/v0.18.2.tar.gz"
+  sha256 "84361ecd968fe27eb06c7072416eaac4ece51f423712d06586c6c330b4d3160c"
   license "Apache-2.0"
   head "https://github.com/hickford/git-credential-oauth.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a7d5ed1232e87e93020910fe75a5c67e5b9290a4788428c26742df2882f43fbf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "67031ddbbab7890be470f2599933124d662c6a0f09b03473f1079ebeb75b1201"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "67031ddbbab7890be470f2599933124d662c6a0f09b03473f1079ebeb75b1201"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "67031ddbbab7890be470f2599933124d662c6a0f09b03473f1079ebeb75b1201"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "14faa4d7ba350b9d28e14e1f27382dd9429f029d58073cb73afa63ae62cbfb1c"
-    sha256 cellar: :any,                 x86_64_linux:      "af2badbb6e7aa4cb318f835e16cd42f93cb3b1c88c072d60e204477da9408449"
+    manifest_sha256 "269edef2e76eaa0db3943aff8663c8ed484868b44620762a0fcdc61c87ccebc9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ae00d7d0a7611647822cd8a39f3210d1947f875e397ad35ce298af62044c5490"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae00d7d0a7611647822cd8a39f3210d1947f875e397ad35ce298af62044c5490"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae00d7d0a7611647822cd8a39f3210d1947f875e397ad35ce298af62044c5490"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "105d7f2a9efc6952e1b5b961b24cb000195cdd2aefdc05637b4fa35e911e1ca5"
+    sha256 cellar: :any,                 x86_64_linux:      "34d3ea53555a41c04aacdd160a1eed03876d8916622f42ec37ac6cdc7700c1b5"
   end
 
   depends_on "go" => :build
