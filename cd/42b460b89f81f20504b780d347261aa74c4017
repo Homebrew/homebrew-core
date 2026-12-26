@@ -3,7 +3,7 @@ Formula/k/ku.rb
 ---
 {
   "schema_version": "authorship/3.0.0",
-  "git_ai_version": "1.7.5",
+  "git_ai_version": "1.7.8",
   "base_commit_sha": "cd42b460b89f81f20504b780d347261aa74c4017",
   "prompts": {},
   "humans": {
