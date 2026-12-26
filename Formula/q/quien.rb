@@ -24,13 +24,15 @@ class Quien < Formula
   end
 
   def install
-    system "go", "build", *std_go_args
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
     generate_completions_from_executable(bin/"quien", shell_parameter_format: :cobra)
   end
 
   test do
     require "expect"
     require "pty"
+
+    assert_match version.to_s, shell_output("#{bin}/quien --version")
 
     PTY.spawn(bin/"quien", "google.com") do |r, w, pid|
       r.expect "Org *Google LLC"
