@@ -13,12 +13,12 @@ class ImagemagickAT6 < Formula
   end
 
   bottle do
-    manifest_sha256 "bc97d1f727fc533a766a980ce8a3911419ffe7e07400226852528ff968c7a3af"
-    sha256 arm64_golden_gate: "bee73f1c6d877a1a74bcfd2e06a04c53a34bc47a2d735d8647a8c3b3ebb7701e"
-    sha256 arm64_tahoe:       "4e6033e6d9aa14705ba261223d01be83805f59af4cf82a83b633a6fd0dea2a5b"
-    sha256 arm64_sequoia:     "7f6184eca0d5c45d6bd322af858fdbac868b60220835594c5653687d83630005"
-    sha256 arm64_linux:       "44c6a3a75d4a3431cf57c5029699792c64133f17f91953ba7b00dde454c27786"
-    sha256 x86_64_linux:      "ff0f946d32ff5ae611cfff9f28126df5cace60b00591546813c980bcc82b806b"
+    manifest_sha256 "f71187b02ed905d8039aa7fef9c2ac6e2f5cbbb6557bd23f13aab9ea4616d251"
+    sha256 arm64_golden_gate: "4b22f82cf6d1524224eb12dd4a8b0be3a9cbab530d1c47351ddb2f1d3283f35a"
+    sha256 arm64_tahoe:       "d476eb6f42684145479c8f739a09c742fa6ec390556610212efeb6267e5847be"
+    sha256 arm64_sequoia:     "f62224c947e2ed4e835e47258ea77d4b46012a49528ac18526e931367c340294"
+    sha256 arm64_linux:       "f60018df1dea9df94f068ff16c703af03890e2f2912c81051b9939ea19c4db13"
+    sha256 x86_64_linux:      "c2dcce9d910acf5389e9771b65bf714d5d0c2c8160bb452f72b9643eccc5867e"
   end
 
   keg_only :versioned_formula
