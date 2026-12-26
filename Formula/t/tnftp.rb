@@ -30,6 +30,7 @@ class Tnftp < Formula
   uses_from_macos "libedit"
   uses_from_macos "ncurses"
 
+  # TODO: Remove after next release in syntax-only PR
   conflicts_with "inetutils", because: "both install `ftp' binaries"
 
   allow_network_access! :test
@@ -42,8 +43,13 @@ class Tnftp < Formula
     system "make", "install"
 
     # Add compatibility symlinks as we used to manually install as `ftp`
+    odie "Remove ftp symlink and caveat!" if version > "20260211"
     bin.install_symlink "tnftp" => "ftp"
     man1.install_symlink "tnftp.1" => "ftp.1"
+  end
+
+  def caveats
+    "`ftp` compatibility symlink will be removed in the next release. Use `tnftp` instead."
   end
 
   test do
