@@ -1,8 +1,8 @@
 class Fheroes2 < Formula
   desc "Recreation of the Heroes of Might and Magic II game engine"
   homepage "https://ihhub.github.io/fheroes2/"
-  url "https://github.com/ihhub/fheroes2/archive/refs/tags/1.1.18.tar.gz"
-  sha256 "5ea493f0120962d52ea042ba2f0593417a9643d16102445c2eb6ffc4ada0b4a5"
+  url "https://github.com/ihhub/fheroes2/archive/refs/tags/1.1.19.tar.gz"
+  sha256 "885e24941e11fd36fcd876757e07819bb8eac66e2b6ac4dccce76f7b8d277edb"
   license "GPL-2.0-or-later"
   head "https://github.com/ihhub/fheroes2.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Fheroes2 < Formula
   end
 
   bottle do
-    manifest_sha256 "1af6164b45dcaf3e2463eee0862ad6d72c0a333805cedb1945d8c6667bea7a6b"
-    sha256 cellar: :any, arm64_golden_gate: "979a0550b236b29a76b703deaf4f6ac57d5cab5cf552e33f5aad1ca16f96fd3f"
-    sha256 cellar: :any, arm64_tahoe:       "1d106935e8d78fd6cf547df6d61b2c8c52517d010299610528d2bac1a70e59cb"
-    sha256 cellar: :any, arm64_sequoia:     "965575020e258e941605f223279cda81bea985cf7c1b27236b5811a58fa59755"
-    sha256               arm64_linux:       "82c1c7f71dcc36111504a03b8ee139192a83c0dcb1de5a690dba1bc2a29a9183"
-    sha256               x86_64_linux:      "f217c3471f81c5da9f2740f6d9ed34525abb66b82d2940a41469f8760dcd2e08"
+    manifest_sha256 "fbd3c4ad127b11e69f77d041dfcfffee47b3c8b8dc7ee75dcb5c05694ba8c619"
+    sha256 cellar: :any, arm64_golden_gate: "b79e927467f1b46d9fd3a482928e1b3da93fdee63716f79c5db589a605d553d2"
+    sha256 cellar: :any, arm64_tahoe:       "da7e177a770d109bd4848445080304abcf6a1d96cc1fc6f741f203b513546fa9"
+    sha256 cellar: :any, arm64_sequoia:     "082e798176381d165e2b660aa34e19840cc970fb01a01d82a36688dda135bc15"
+    sha256               arm64_linux:       "8cfdb4727b9fa90b68975399a16f7afe9cd8e501f8397e35d90c7bf64156bb2b"
+    sha256               x86_64_linux:      "d24722a7bc9be261818a7d3121a0dd7d7df7647650ab235b7a1fc33ecbfc871f"
   end
 
   depends_on "cmake" => :build
