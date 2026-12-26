@@ -1,8 +1,8 @@
 class Evernote2md < Formula
   desc "Convert Evernote .enex file to Markdown"
   homepage "https://github.com/wormi4ok/evernote2md"
-  url "https://github.com/wormi4ok/evernote2md/archive/refs/tags/v0.23.1.tar.gz"
-  sha256 "803313cf37aaec8adcbd714128ffb9242796173b849de7a51ded3e6220ff895c"
+  url "https://github.com/wormi4ok/evernote2md/archive/refs/tags/v0.23.2.tar.gz"
+  sha256 "beb01b825880d24acc7726fb9d1ae1d6fd2a413b077cd83782572b02ae41b950"
   license "MIT"
   head "https://github.com/wormi4ok/evernote2md.git", branch: "master"
 
