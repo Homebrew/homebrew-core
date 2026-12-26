@@ -9,8 +9,8 @@ class PythonMarkdown < Formula
   head "https://github.com/Python-Markdown/markdown.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b0698a943694da6b695296d197e0fc0507fe5015e316adbd5d578a0f128ec454"
-    sha256 cellar: :any_skip_relocation, all: "0a3daf78b54ec07de8d4f2459f8a8d9a0ba7b2165ce1f51b8fd5f18263e2971f"
+    manifest_sha256 "f56b9d4c22d38e319199d964b5b882f7c9d15be4de491b66090dc3f2bb401302"
+    sha256 cellar: :any_skip_relocation, all: "956da60f563d9c7b5b4a9c5298b38d6003240c922b3df8332e3926950e53c3c4"
   end
 
   depends_on "python@3.15"
