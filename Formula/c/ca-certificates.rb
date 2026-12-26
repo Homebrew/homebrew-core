@@ -12,8 +12,9 @@ class CaCertificates < Formula
   end
 
   bottle do
-    manifest_sha256 "5d8582d72223c74d488d07e5b952a04ef38a726d832700827951fd8d8ece7d5d"
-    sha256 cellar: :any_skip_relocation, all: "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
+    rebuild 1
+    manifest_sha256 "e2d0b9e7777e9d6b7db45cc8f6268f0f26e450b1f032618206073839351609af"
+    sha256 cellar: :any_skip_relocation, all: "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b"
   end
 
   deny_network_access!
