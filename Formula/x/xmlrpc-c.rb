@@ -1,19 +1,18 @@
 class XmlrpcC < Formula
   desc "Lightweight RPC library (based on XML and HTTP)"
   homepage "https://xmlrpc-c.sourceforge.io/"
-  url "https://downloads.sourceforge.net/project/xmlrpc-c/Xmlrpc-c%20Super%20Stable/1.64.04/xmlrpc-c-1.64.04.tgz"
-  sha256 "509c3a3bffb77c81e2c364175ac70b95b799e5b695cc37d4bf833ec28fdfe0b6"
+  url "https://downloads.sourceforge.net/project/xmlrpc-c/Xmlrpc-c%20Super%20Stable/1.64.05/xmlrpc-c-1.64.05.tgz"
+  sha256 "8ff3a586a6b2192240c991d397be9e234ecafcf670130c33a4546766d262b157"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "54342aea77573cec91a6911ab6209b68acb3c919120cc978b270ac1b4b31b077"
-    sha256 cellar: :any, arm64_golden_gate: "320d56ff6025d45887470bee950ecfb5cdfda6f7739cefd2b6845e3de7ae3ae1"
-    sha256 cellar: :any, arm64_tahoe:       "e6b25a7720dd3c8f45f6d0e39d0e571b6e07af1a63a1b88ef50af33c56f147b5"
-    sha256 cellar: :any, arm64_sequoia:     "5cad13b02fa09ff044cc43d72f4f19a6893799d9b28b14df5eb724b82bfdfac4"
-    sha256 cellar: :any, arm64_linux:       "a03eb071175741b250d64748c13d226b2affbc19809ba29c39a967107ddf28bb"
-    sha256 cellar: :any, x86_64_linux:      "6a5262279f39aa1051f03f4ec43526aee049a5ff93f1062332fa6c13dfd1dad9"
+    manifest_sha256 "13a01b762dae2da1a4b31183437f6165a263d1ac6fd56dbbf108054aec9fddf9"
+    sha256 cellar: :any, arm64_golden_gate: "5b72789d8779800112813febc9ed283e114f19e18ffdca297e80be8292f5f07d"
+    sha256 cellar: :any, arm64_tahoe:       "0929b9cb8e6d495d9a8ab189ba9b1238ef195de50d44c1e34fb75f97145f7aca"
+    sha256 cellar: :any, arm64_sequoia:     "83a575f110721ad360a3baf2b2c0ad3551b80b9615604410440c0db548b39d01"
+    sha256 cellar: :any, arm64_linux:       "48fdb131a8d56840624c564757401defded8bfccd8345f8e43d60e942d22b506"
+    sha256 cellar: :any, x86_64_linux:      "d707c780b20766cb0b5f94018d78231f42a4ca19bb3ac51ba43e5d8071ef2715"
   end
 
   depends_on "pkgconf" => :build
