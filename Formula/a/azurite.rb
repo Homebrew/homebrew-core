@@ -12,10 +12,14 @@ class Azurite < Formula
 
   depends_on "node"
 
-  allow_network_access! [:build, :test]
+  allow_network_access! :test
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
 
   def install
-    system "npm", "install", *std_npm_args
+    system "npm", "install", "--offline", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
   end
 

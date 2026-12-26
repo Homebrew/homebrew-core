@@ -17,7 +17,11 @@ class CodexAcp < Formula
 
   depends_on "node"
 
-  allow_network_access! :build
+  deny_network_access!
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
 
   def install
     system "npm", "install", *std_npm_args

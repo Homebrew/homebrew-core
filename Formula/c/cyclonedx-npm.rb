@@ -22,7 +22,11 @@ class CyclonedxNpm < Formula
     sha256 "f7570777484bc3f03041264dbe6e9c8ca46b02a55187cda849f3e338aa627d4a"
   end
 
-  allow_network_access! :build
+  deny_network_access!
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
 
   def install
     system "npm", "install", *std_npm_args
