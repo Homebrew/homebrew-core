@@ -1,8 +1,8 @@
 class Tsshd < Formula
   desc "UDP-based SSH server with roaming support"
   homepage "https://trzsz.github.io/tsshd"
-  url "https://github.com/trzsz/tsshd/archive/refs/tags/v0.1.11.tar.gz"
-  sha256 "60319f03c32f63edab931ea95abbd515f34d82fe2cd961e633eae8a609d8beea"
+  url "https://github.com/trzsz/tsshd/archive/refs/tags/v0.1.12.tar.gz"
+  sha256 "4d5d915a9ce834d0beff677e54b40a25a5743394f63567ee13fbe165d44a6383"
   license "MIT"
 
   bottle do
