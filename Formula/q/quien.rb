@@ -6,13 +6,13 @@ class Quien < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "edc166c6f82bd1147c6b04c0b98d28649e58ba03b4ab4be0ffc755490e4fb67d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e40b074508e337a543d52dc951b629b00f24116b0f6f8b9ef9064185ba61bd62"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e40b074508e337a543d52dc951b629b00f24116b0f6f8b9ef9064185ba61bd62"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e40b074508e337a543d52dc951b629b00f24116b0f6f8b9ef9064185ba61bd62"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8c2fe6985ce0366beb44b182d0f82bfb4af8cd7bc9bc9b9e2bd60fd1b1aaaa80"
-    sha256 cellar: :any,                 x86_64_linux:      "70378c34f30e4afe93addc42bd4358a32d78bfe4372becfddf20ccecd342ab0e"
+    rebuild 2
+    manifest_sha256 "e788ee3bfa27e5b40f713eed96f1880ae4838ef349e0df030505a4bab31448ed"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59111a22fe1ff6b8241c2d14b6498d349134963d7beb07bcf464aef59503eb04"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "59111a22fe1ff6b8241c2d14b6498d349134963d7beb07bcf464aef59503eb04"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "59111a22fe1ff6b8241c2d14b6498d349134963d7beb07bcf464aef59503eb04"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca5259259e57bc984a12a98bd76523442b70884e3171dbf8acf34aac3b118042"
+    sha256 cellar: :any,                 x86_64_linux:      "c98dc1fa99d760f9fc61e96067543202f0f72b5520282f4b8dc69ececcfd2eb8"
   end
 
   depends_on "go" => :build
@@ -24,13 +24,15 @@ class Quien < Formula
   end
 
   def install
-    system "go", "build", *std_go_args
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
     generate_completions_from_executable(bin/"quien", shell_parameter_format: :cobra)
   end
 
   test do
     require "expect"
     require "pty"
+
+    assert_match version.to_s, shell_output("#{bin}/quien --version")
 
     PTY.spawn(bin/"quien", "google.com") do |r, w, pid|
       r.expect "Org *Google LLC"
