@@ -2,8 +2,8 @@ class Dcd < Formula
   desc "Auto-complete program for the D programming language"
   homepage "https://github.com/dlang-community/DCD"
   url "https://github.com/dlang-community/DCD.git",
-      tag:      "v0.19.5",
-      revision: "9eebe552b9cb294585e00e0dc033025e95e8a12e"
+      tag:      "v0.19.6",
+      revision: "48d671d79b718389373a7d456f66b93a2c129e9b"
   license "GPL-3.0-or-later"
   head "https://github.com/dlang-community/dcd.git", branch: "master"
 
