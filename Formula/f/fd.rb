@@ -4,6 +4,7 @@ class Fd < Formula
   url "https://github.com/sharkdp/fd/archive/refs/tags/v10.5.2.tar.gz"
   sha256 "8991b6504cac33c00528050622dfe3f2a0db1be1a6faf99f69b46d1a8f737dc5"
   license any_of: ["Apache-2.0", "MIT"]
+  compatibility_version 1
   head "https://github.com/sharkdp/fd.git", branch: "master"
 
   bottle do
