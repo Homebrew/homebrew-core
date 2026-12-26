@@ -1,8 +1,8 @@
 class Feluda < Formula
   desc "Detect license usage restrictions in your project"
   homepage "https://github.com/anistark/feluda"
-  url "https://github.com/anistark/feluda/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "c66576852092def1c1fa8161a3fab53a59c6e1ae8242958e6e208bed132c493d"
+  url "https://github.com/anistark/feluda/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "d2f1a5e008ae485c94b92a4ac3e6b9b2bc4a9118efc458fabffca39e07292d8b"
   license "MIT"
   head "https://github.com/anistark/feluda.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Feluda < Formula
   end
 
   bottle do
-    manifest_sha256 "5409b6344c211811819e6c9606fc571f8e0da35cbd27c41e536af6f9202d7f3d"
-    sha256 cellar: :any, arm64_golden_gate: "dbe15da30f855a8551317ee53a07674b706ae3f2fb3897c378798d453b66c05c"
-    sha256 cellar: :any, arm64_tahoe:       "d1905151681b909e3d60d720e93fced95036ed852aae4b91b50e7b73b5052048"
-    sha256 cellar: :any, arm64_sequoia:     "0a90d3b7fa0842ad9635cc709f2d2fe0504b578ca4e35b5f50b04b2eaa967b51"
-    sha256 cellar: :any, arm64_linux:       "6e1e2ec5a3f299a49cbf046c3323a766198e30803a81c1656899b5a941e3198e"
-    sha256 cellar: :any, x86_64_linux:      "c9e2ae4cd44845bbada15f67625e0b2c43b2da318ff2405a6e3c18462bea604a"
+    manifest_sha256 "99db661140663c98045ab5b26cc28d813116e573ec72de514644a276c145ba6d"
+    sha256 cellar: :any, arm64_golden_gate: "acf7739af67c5f93d44ffd6f1f39ffbce3f34bdfda75d73fe196bf681f120b33"
+    sha256 cellar: :any, arm64_tahoe:       "9d0ead4c0c57c45de1884b2a9af71e183e1f46d8f73bb83a54b219db44b887e4"
+    sha256 cellar: :any, arm64_sequoia:     "52047723786071671a6f6e2ae1a7cb06cb5f29d244d6756592d45ad19e0150ed"
+    sha256 cellar: :any, arm64_linux:       "c6f69f46338dcb1d770e3ed9e00de7cb021e1345f5154a14301d8964fbfcdb50"
+    sha256 cellar: :any, x86_64_linux:      "b01f7571b23377befea84feb7df66146f090951285359013731e543c17b5b049"
   end
 
   depends_on "pkgconf" => :build
