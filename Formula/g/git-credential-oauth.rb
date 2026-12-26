@@ -1,8 +1,8 @@
 class GitCredentialOauth < Formula
   desc "Git credential helper that authenticates in browser using OAuth"
   homepage "https://github.com/hickford/git-credential-oauth"
-  url "https://github.com/hickford/git-credential-oauth/archive/refs/tags/v0.18.1.tar.gz"
-  sha256 "4d361ed2537ed8f5aac101bcb184a386798afd5cb21df9615bfd020802052ba9"
+  url "https://github.com/hickford/git-credential-oauth/archive/refs/tags/v0.18.2.tar.gz"
+  sha256 "84361ecd968fe27eb06c7072416eaac4ece51f423712d06586c6c330b4d3160c"
   license "Apache-2.0"
   head "https://github.com/hickford/git-credential-oauth.git", branch: "main"
 
