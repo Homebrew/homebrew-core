@@ -2,18 +2,18 @@ class Vrpn < Formula
   desc "Virtual reality peripheral network"
   homepage "https://github.com/vrpn/vrpn/wiki"
   # Avoid git checkout which pulls in bundled libraries as submodules
-  url "https://github.com/vrpn/vrpn/archive/refs/tags/v07.40.tar.gz"
-  sha256 "1c53e5365ea108d414e52784fc59b71afc828a92aa43e053000b42e21c153a2d"
+  url "https://github.com/vrpn/vrpn/archive/refs/tags/v07.42.tar.gz"
+  sha256 "88be558f01d4d82d470a58030a1dc0a3301fc8126d4ec4c32ad9573d9d9f5203"
   license "BSL-1.0"
   head "https://github.com/vrpn/vrpn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a69861a664851b7bfeaf85c444ec43c920edb51b4a430ba373acc772fa79169c"
-    sha256 cellar: :any, arm64_golden_gate: "8176db78eed204e99ca22d38bf66b1f7af46863d7870ea2c2f9cec4d13554e3c"
-    sha256 cellar: :any, arm64_tahoe:       "9c2fc2e04a103dab5f8c82e4213e0517124d0e1860ce908bd8945df243004e38"
-    sha256 cellar: :any, arm64_sequoia:     "1db4766ffbec8e6cd783d98c382cc2f2827e0c816ca9a6abf46e17c0c9a38fab"
-    sha256 cellar: :any, arm64_linux:       "389fc416a7d5b0560d36a990ad67c7c0d215ddb44661b88b77958f794b22d27f"
-    sha256 cellar: :any, x86_64_linux:      "5aa55d111d9c1f6a54b479754c174f553768c77590a3f6ea83041e217038755b"
+    manifest_sha256 "b380b914edece5114afc05e3d82201dabab80f762c443e0677d7f258f4628c2f"
+    sha256 cellar: :any, arm64_golden_gate: "aac3dd685af24de197d08753663083649c02ca7e859e05340e3e914c90dc0d3f"
+    sha256 cellar: :any, arm64_tahoe:       "4cbbbea3fc7436cb1549dcd9d43c0a894efc0ad33e9dfaeb213ecbe7bfd54ad6"
+    sha256 cellar: :any, arm64_sequoia:     "aea9ab2d271b342c3c934d0f72418ff45ea6f3a2698979e87f0d006aec49e53e"
+    sha256 cellar: :any, arm64_linux:       "18382652388708fcdce841a6bc4332ebde62a5d599690ae7aac5a580adc7ab04"
+    sha256 cellar: :any, x86_64_linux:      "bd73758cfe530e6185082cd3f824e4313729052f437aee78bea62ceeb039e4c7"
   end
 
   depends_on "cmake" => :build
