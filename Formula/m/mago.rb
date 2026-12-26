@@ -6,12 +6,12 @@ class Mago < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    manifest_sha256 "40abe64f04cf161a83a7e07eba1b8d1878367c99d2aca6a175c83a1e9e40c238"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7290722d6ceef4d17d59a6ff60930a2fbcec03116405d1b2e35a7117a8f0e285"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a9ca56bf5dc48c993f1ea58c7a89d869c9d429e334ee91e0323b690f44b2967"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc743272f0fa8af80321bff4801f8cbefef5da6312974ff0d34f3fbec67356e1"
-    sha256 cellar: :any,                 arm64_linux:       "5aea095bb688b4ba076ec8d3bd713d3475f0023d62a0688ecb49589475328ec9"
-    sha256 cellar: :any,                 x86_64_linux:      "ad07fb8d5058603279e2384988592ad01da020cd662d1ff1f979f161f791e160"
+    manifest_sha256 "666157b2985353cdb1adb2d1e3a775f34a3e6c873be66641b8a835a6c807133b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c87072f7e5724742a5bde7f181570e5d300a97e7e5f22f6bbfe234f43a58c5d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae005a558e6e843413fea5deb0f4749f97eb36da1d693d84215e50cdfa6aec5b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1253235973d4af7ed3318ee7d4950f9df2b513b737ba971d12f6c8a9f17c57df"
+    sha256 cellar: :any,                 arm64_linux:       "cec9de698d2004c9cd4f3088bfefcc6f61c97608c0bfdfa0bff45dc1cfb66de7"
+    sha256 cellar: :any,                 x86_64_linux:      "85bb3adc1084f37b887b8108d9248f20ed17f8f43e70def9b07af13d7f69dc90"
   end
 
   depends_on "pkgconf" => :build
