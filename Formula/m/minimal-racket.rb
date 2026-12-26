@@ -1,10 +1,9 @@
 class MinimalRacket < Formula
   desc "Modern programming language in the Lisp/Scheme family"
   homepage "https://racket-lang.org/"
-  url "https://mirror.racket-lang.org/installers/9.3/racket-minimal-9.3-src.tgz"
-  sha256 "19bdc4f9507737e7f4a11b6411d184683c336b5942d0700ddaf2f4c54d639146"
+  url "https://mirror.racket-lang.org/installers/9.4/racket-minimal-9.4-src.tgz"
+  sha256 "2e6d2297a300c960a63001999dfb6a88300d8fc6f75e4a31e469c35a706a3cf3"
   license any_of: ["MIT", "Apache-2.0"]
-  revision 1
 
   # File links on the download page are created using JavaScript, so we parse
   # the filename from a string in an object. We match the version from the
