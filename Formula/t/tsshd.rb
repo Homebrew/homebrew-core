@@ -1,17 +1,17 @@
 class Tsshd < Formula
   desc "UDP-based SSH server with roaming support"
   homepage "https://trzsz.github.io/tsshd"
-  url "https://github.com/trzsz/tsshd/archive/refs/tags/v0.1.11.tar.gz"
-  sha256 "60319f03c32f63edab931ea95abbd515f34d82fe2cd961e633eae8a609d8beea"
+  url "https://github.com/trzsz/tsshd/archive/refs/tags/v0.1.12.tar.gz"
+  sha256 "4d5d915a9ce834d0beff677e54b40a25a5743394f63567ee13fbe165d44a6383"
   license "MIT"
 
   bottle do
-    manifest_sha256 "cbcc7480e3eae43608f7b66288234ec46751542dbb512ad253934b18dd27f2af"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acf91f65451a59ae2f0f46386261206fac63146a014605aa0fc04092f6dbe4d3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "acf91f65451a59ae2f0f46386261206fac63146a014605aa0fc04092f6dbe4d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "acf91f65451a59ae2f0f46386261206fac63146a014605aa0fc04092f6dbe4d3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bf83af76392488d10d0f180a12eb493b0ed1d98775a25cc2726c817997050b32"
-    sha256 cellar: :any,                 x86_64_linux:      "599a0b4292e403f381eda0c34dd27f68f27be0767488f1b40e77dec51e80307d"
+    manifest_sha256 "88c02ba04095522868005990b30031c9e97e871086da97ddd5c3a6aa6eb67a22"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "96102b02b8d1adc612d75854c2078446c2ca019a38de26722d261c1ad50cacfd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96102b02b8d1adc612d75854c2078446c2ca019a38de26722d261c1ad50cacfd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "96102b02b8d1adc612d75854c2078446c2ca019a38de26722d261c1ad50cacfd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cdf0684c1c265a67f6b29a05c24e37f3084b60f4f3e675317bf3baff6cf6cc8c"
+    sha256 cellar: :any,                 x86_64_linux:      "6f208a697ebefc67128f3cc43fa07eac647194a97c4c4f9cfe1706dc3af9e1ff"
   end
 
   depends_on "go" => :build
