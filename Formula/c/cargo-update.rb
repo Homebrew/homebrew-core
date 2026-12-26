@@ -7,12 +7,12 @@ class CargoUpdate < Formula
   head "https://github.com/nabijaczleweli/cargo-update.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d4bf59bfe31eb317743a0b236360bec9b484382831c690fce7354bcbdee51fc6"
-    sha256 cellar: :any, arm64_golden_gate: "9ca7e8aa97f4dce96c2414f788eebbf9b757d7e9b1a0de503e32072fe7019df6"
-    sha256 cellar: :any, arm64_tahoe:       "75b7bc64c1db22a7c6023e38e0e8c612adf904acaf53b22ea27008a1b3fb83ef"
-    sha256 cellar: :any, arm64_sequoia:     "18e02b737f72a0a303dcda0da844a64f8c3f6bdfa99baeddec8e9110a07a1e30"
-    sha256 cellar: :any, arm64_linux:       "4f57df75fd3a9358b7ac715e115cf12526e402db7b7a4c4e35478be69f778358"
-    sha256 cellar: :any, x86_64_linux:      "f47dc2666f7e4e1af349d7eba34df41589b13f04ed6273185e7f3ac630ed3e13"
+    manifest_sha256 "881d43d1b381271350f33bee37423e1e735966ebf4a967dcd0352e3ee2b3fc40"
+    sha256 cellar: :any, arm64_golden_gate: "ffc28dfaa4f4669391b1aba9e975ffb1cddcef3f653e03ea1b4086d9584d47b3"
+    sha256 cellar: :any, arm64_tahoe:       "fa582db7b91e18871287563f7370f7789588bb1e6f3238672d32c38d728a0559"
+    sha256 cellar: :any, arm64_sequoia:     "5c76e9776b97655e5ccace0dead4af11706cdcc17b1163ae9bc19ff0fd56fbe0"
+    sha256 cellar: :any, arm64_linux:       "3f6e43f5bd88774cfa78268b74d41b88b81d1ce87e44d3538f394590a0da5aff"
+    sha256 cellar: :any, x86_64_linux:      "45cbd20a999b4a87914f934f5490c9993fa2263fe93be95c727a63d2d0122f2e"
   end
 
   depends_on "pkgconf" => :build
