@@ -1,8 +1,8 @@
 class AtomicQueue < Formula
   desc "C++14 lock-free queues"
   homepage "https://max0x7ba.github.io/atomic_queue/html/benchmarks.html"
-  url "https://github.com/max0x7ba/atomic_queue/archive/refs/tags/v1.9.4.tar.gz"
-  sha256 "fecfa9ca12fc203e40fd967c2bfa8033f77d0bde0e3b21c8ca5f5f9eeeabe022"
+  url "https://github.com/max0x7ba/atomic_queue/archive/refs/tags/v1.9.5.tar.gz"
+  sha256 "8844504a72c8c11ff645a12f0696a8d3bc47202f5f06b555195355f4ca0e429a"
   license "MIT"
 
   bottle do
