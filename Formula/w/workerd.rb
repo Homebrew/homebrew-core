@@ -1,8 +1,8 @@
 class Workerd < Formula
   desc "JavaScript and WebAssembly runtime for Cloudflare Workers"
   homepage "https://github.com/cloudflare/workerd"
-  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261217.1.tar.gz"
-  sha256 "e9d35dbb9cc94337454ed28ece947aba77368981c28c77771b109231dcec33ee"
+  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261223.1.tar.gz"
+  sha256 "cf61a2b79fd908035c3607c7d978a2c9b96f69b9efbfcaf5783bf2a25a236752"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/cloudflare/workerd.git", branch: "main"
@@ -25,6 +25,10 @@ class Workerd < Formula
   depends_on "python@3.14" => :build
   depends_on "tcl-tk" => :build
 
+  on_macos do
+    depends_on macos: :tahoe # upstream only supports building with Xcode 27
+  end
+
   on_linux do
     depends_on "lld" => :build
     depends_on "llvm" => :build
@@ -45,17 +49,27 @@ class Workerd < Formula
       # Build with Homebrew's LLVM, lld and the host's C library instead of a downloaded LLVM
       # release and Chromium's Debian sysroot.
       inreplace "build/deps/llvm.MODULE.bazel" do |s|
-        s.gsub!(/llvm_version = "[^"]+",/, <<~STARLARK.chomp)
+        s.gsub!("llvm_version = LLVM_VERSION,", <<~STARLARK.chomp)
           llvm_version = "#{Formula["llvm"].version}",
               linker = {"": "#{formula_opt_bin("lld")}/ld.lld"},
         STARLARK
         s.gsub!(/^llvm\.sysroot\(\n.*?^\)\n/m, "")
-        s.gsub! ', "llvm_linux_x86_64_llvm"', ""
+        s.gsub!(/, "llvm_linux_\w+_llvm"/, "")
       end
       (buildpath/"build/deps/llvm.MODULE.bazel").append_lines <<~STARLARK
         llvm.toolchain_root(name = "llvm_linux_x86_64", path = "#{formula_opt_prefix("llvm")}")
         llvm.toolchain_root(name = "llvm_linux_aarch64", path = "#{formula_opt_prefix("llvm")}")
       STARLARK
+
+      # Generate the BoringSSL bindings with Homebrew's libclang and the host's headers too.
+      inreplace "build/deps/rust.MODULE.bazel" do |s|
+        s.gsub!(/^crate\.annotation_select\(\n.*?^\)\n/m, "")
+        s.gsub!(/^    "(?:llvm|sysroot)_linux_\w+",\n/, "")
+        s.gsub! '"BORING_BSSL_NO_LINK": "1",', <<~STARLARK.chomp
+          "BORING_BSSL_NO_LINK": "1",
+                  "LIBCLANG_PATH": "#{formula_opt_lib("llvm")}",
+        STARLARK
+      end
     end
 
     # Homebrew's Bazel reports a different version string from upstream's, which changes module
