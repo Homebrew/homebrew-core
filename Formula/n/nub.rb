@@ -1,8 +1,8 @@
 class Nub < Formula
   desc "Fast TypeScript runtime and package manager that augments Node"
   homepage "https://nubjs.com"
-  url "https://github.com/nubjs/nub/archive/refs/tags/v0.11.8.tar.gz"
-  sha256 "23d980c402d52c65369c4ef2b5db0c482ae546421d6c7f0f8e46ae8aa8fd06c0"
+  url "https://github.com/nubjs/nub/archive/refs/tags/v0.11.9.tar.gz"
+  sha256 "7f668de5df049f8e2eb776f92cf02bba252206fc5f2cda467be37441f9b20a6b"
   license "MIT"
 
   livecheck do
