@@ -5,6 +5,7 @@ class Tnftpd < Formula
   mirror "https://www.mirrorservice.org/sites/ftp.netbsd.org/pub/NetBSD/misc/tnftp/tnftpd-20231001.tar.gz"
   sha256 "24a51bd2e5818ddb8c2479df9c8175a78dd8a5ef49ee3ab09f5f39c35069826e"
   license all_of: ["BSD-2-Clause", "BSD-3-Clause", "ISC"]
+  revision 1
 
   livecheck do
     url :homepage
@@ -32,28 +33,32 @@ class Tnftpd < Formula
   deny_network_access!
 
   def install
-    system "./configure", "--prefix=#{prefix}"
-    system "make"
+    # NetBSD uses libexec rather than sbin but Homebrew has non-standard usage of libexec
+    system "./configure", "--libexecdir=#{sbin}", "--sysconfdir=#{etc}", *std_configure_args
+    system "make", "install"
 
-    sbin.install "src/tnftpd" => "ftpd"
-    man8.install "src/tnftpd.man" => "ftpd.8"
-    man5.install "src/ftpusers.man" => "ftpusers.5"
-    man5.install "src/ftpd.conf.man" => "ftpd.conf.5"
     etc.install "examples/ftpd.conf"
     etc.install "examples/ftpusers"
+
+    # Temporary compatibility symlinks to be removed in next release
+    odie "Remove ftpd symlink and caveat!" if version > "20231001"
+    sbin.install_symlink "tnftpd" => "ftpd"
+    man8.install_symlink "tnftpd.8" => "ftpd.8"
   end
 
   def caveats
     <<~EOS
       You may need super-user privileges to run this program properly. See the man
       page for more details.
+
+      "ftpd" command will be replaced by "tnftpd" in next release.
     EOS
   end
 
   test do
     # running a whole server, connecting, and so forth is a bit clunky and hard
     # to write properly so...
-    expected = OS.mac? ? "ftpd: illegal option -- x" : "ftpd: invalid option -- 'x'"
-    assert_match expected, shell_output("#{sbin}/ftpd -x 2>&1", 1)
+    expected = OS.mac? ? "tnftpd: illegal option -- x" : "tnftpd: invalid option -- 'x'"
+    assert_match expected, shell_output("#{sbin}/tnftpd -x 2>&1", 1)
   end
 end
