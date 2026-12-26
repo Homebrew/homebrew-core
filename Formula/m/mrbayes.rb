@@ -1,14 +1,14 @@
 class Mrbayes < Formula
   desc "Bayesian inference of phylogenies and evolutionary models"
   homepage "https://nbisweden.github.io/MrBayes/"
-  url "https://github.com/NBISweden/MrBayes/archive/refs/tags/v3.2.9.tar.gz"
-  sha256 "03d86cbf6ef52336d3dc6d7cd73cde415bb368bba6994f0586b47083426ac17c"
+  url "https://github.com/NBISweden/MrBayes/archive/refs/tags/v3.2.10.tar.gz"
+  sha256 "09cfab9898ae6c8e0976add7745db14b13a07110080a9f56d892a49493121193"
   license "GPL-3.0-or-later"
   head "https://github.com/NBISweden/MrBayes.git", branch: "develop"
 
   livecheck do
-    url "https://nbisweden.github.io/MrBayes/download.html"
-    regex(%r{href=\s*.*?/NBISweden/MrBayes/archive/v?(\d+(?:\.\d+)+[a-z]?)\.t}i)
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+[a-z]?)$/i)
   end
 
   bottle do
@@ -23,14 +23,12 @@ class Mrbayes < Formula
   depends_on "pkgconf" => :build
   depends_on "beagle"
   depends_on "open-mpi"
+  depends_on "readline"
 
   deny_network_access!
 
   def install
-    args = [
-      "--with-mpi=yes",
-      "--with-beagle=#{formula_opt_prefix("beagle")}",
-    ]
+    args = ["--with-beagle=#{formula_opt_prefix("beagle")}"]
     if Hardware::CPU.intel?
       args << "--disable-avx"
       # There is no argument to override AX_EXT SIMD auto-detection, which is done in
@@ -43,21 +41,45 @@ class Mrbayes < Formula
       args << "ax_cv_have_avx_os_support_ext=no"
       args << "ax_cv_have_avx512_os_support_ext=no"
     end
-    system "./configure", *args, *std_configure_args
+
+    # MrBayes can't use Readline together with MPI, so build a second program
+    mkdir "mpi" do
+      system "../configure", "--with-mpi=yes", *args, *std_configure_args
+      system "make"
+      bin.install "src/mb" => "mb-mpi"
+    end
+
+    system "./configure", "--with-mpi=no", "--with-readline=yes", *args, *std_configure_args
     system "make", "install"
 
     doc.install share/"examples/mrbayes" => "examples"
   end
 
+  def caveats
+    <<~EOS
+      To run MrBayes in parallel using MPI, use "mb-mpi":
+        mpirun -np 4 mb-mpi
+      The program "mb" is built without MPI.
+    EOS
+  end
+
   test do
-    beagle_output = pipe_output(bin/"mb", "showbeagle\nquit\n")
-    assert_match "Available resources reported by beagle library:", beagle_output
-    assert_match "Resource 0:", beagle_output
+    assert_match(/^Features:.* Beagle readline$/, shell_output("#{bin}/mb -v"))
+    assert_match(/^Features:.* Beagle MPI$/, shell_output("#{bin}/mb-mpi -v"))
 
     cp doc/"examples/primates.nex", testpath
-    cmd = "mcmc ngen = 5000; sump; sumt;"
-    cmd = "set usebeagle=yes beagledevice=cpu;" + cmd
+    cmd = "set usebeagle=yes beagledevice=cpu; mcmc ngen = 5000; sump; sumt;"
     inreplace "primates.nex", "end;", cmd + "\n\nend;"
-    system bin/"mb", "primates.nex"
+
+    ["mb", "mb-mpi"].each do |program|
+      beagle_output = pipe_output(bin/program, "showbeagle\nquit\n")
+      assert_match "Available resources reported by beagle library:", beagle_output
+      assert_match "Resource 0:", beagle_output
+
+      mkdir program do
+        cp testpath/"primates.nex", "."
+        system bin/program, "primates.nex"
+      end
+    end
   end
 end
