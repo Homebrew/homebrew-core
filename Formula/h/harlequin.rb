@@ -6,6 +6,7 @@ class Harlequin < Formula
   url "https://files.pythonhosted.org/packages/06/ab/8042af82e03ee1152792ac04e81124da66659283166c04dc712854987274/harlequin-2.18.0.tar.gz"
   sha256 "8b2797c945dbd5d96279eb9ac5028464d4d0b870f5d7beea7309309ccee802fd"
   license "MIT"
+  revision 1
   head "https://github.com/tconbeer/harlequin.git", branch: "main"
 
   bottle do
