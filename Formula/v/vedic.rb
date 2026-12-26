@@ -1,8 +1,8 @@
 class Vedic < Formula
   desc "Simple Sanskrit programming language"
   homepage "https://vedic-lang.github.io/"
-  url "https://github.com/vedic-lang/vedic/archive/refs/tags/v3.1.1.tar.gz"
-  sha256 "e38cafdd1961e626c853c074a17ad7ab1ca646128dbdc793bbac91b2436b4eb8"
+  url "https://github.com/vedic-lang/vedic/archive/refs/tags/v3.1.2.tar.gz"
+  sha256 "44172b0e441d890ec5dbc699b4e929f13db411d61f88734ddcb16e1dbfe51d84"
   license "MIT"
   head "https://github.com/vedic-lang/vedic.git", branch: "main"
 
