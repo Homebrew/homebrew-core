@@ -1,8 +1,8 @@
 class Serialize < Formula
   desc "Single-header bitpacking serializer for C++ aimed at game networking"
   homepage "https://github.com/mas-bandwidth/serialize"
-  url "https://github.com/mas-bandwidth/serialize/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "1da0781178dc36717165ac658c10696c37a4efd5fdfbefebcd08351214456cd5"
+  url "https://github.com/mas-bandwidth/serialize/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "0712c7a86513d74f06b8c9cde8303ef6d46765b774f6e16e35af9e6ceaa4eb82"
   license "BSD-3-Clause"
   compatibility_version 1
 
