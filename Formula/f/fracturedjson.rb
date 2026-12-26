@@ -1,10 +1,9 @@
 class Fracturedjson < Formula
   desc "JSON formatter that produces highly readable but fairly compact output"
   homepage "https://github.com/j-brooke/FracturedJson"
-  url "https://github.com/j-brooke/FracturedJson/archive/refs/tags/cli-v1.1.0.tar.gz"
-  sha256 "0b6efec044f5c7d738f837124cdf5fc9d3b94864be8a9b07c2de8ffe22e2235a"
+  url "https://github.com/j-brooke/FracturedJson/archive/refs/tags/cli-v1.1.1.tar.gz"
+  sha256 "ac5da2b2b55aa40f4911587c5d855e91eba7189d2351482de411eef03ab524da"
   license "MIT"
-  revision 1
 
   livecheck do
     url :stable
