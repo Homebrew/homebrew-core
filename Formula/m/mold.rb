@@ -15,12 +15,12 @@ class Mold < Formula
   end
 
   bottle do
-    manifest_sha256 "e168ceaa80d268977acc6cca1ffac2c30e439d01b5c208a332c41c5535f47f0d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d650eeb42f0dc200cab6b45134fa59f4445f27208842c8961b6a70d8f2bec84b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8f01cf08c344876a3ae42209d875f3f4f7f6c13d1484e7edaa25184e2f4321e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "701bf9b883b67b4b0bd3b795ee37db04f2ecb2e3dc532275927772a4b1443a58"
-    sha256 cellar: :any,                 arm64_linux:       "444c4f996635d6365ddec4c6f5e89e5a541f9719c8d2f5bf2eff6e0034433662"
-    sha256 cellar: :any,                 x86_64_linux:      "7de8c9ae501d39f5e454e07543ecd6b4925b426730e03b648a5a79c638e43717"
+    manifest_sha256 "862764d6f5f47c3631bc7c8bf0d696735a5e8145ac7a014ef88acfaa8656bf7d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af6ce7a0c87d684dc7974b84a7a814cc137254b52d441383bca7d8227faf1a30"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b120d45cc992a80f2aa69b0b4263dbcdc84305da40cf58541ee87702bdce30e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8abedcc3d6ae3e415508e296b3f2025789e17dbe3b95bad79f7c6becb816b2f"
+    sha256 cellar: :any,                 arm64_linux:       "285bebddb6e5aefebe1dd7fcedd95d65a199850eec457b1be8045bdaf0a4db46"
+    sha256 cellar: :any,                 x86_64_linux:      "2edebafd292ea0d8f6f7efbf4f861c3ad2c3e8204ef3978dd043c35649e91fdb"
   end
 
   on_macos do
