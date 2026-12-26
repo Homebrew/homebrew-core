@@ -36,8 +36,8 @@ class Gdcm < Formula
   uses_from_macos "libxml2"
 
   on_linux do
+    depends_on "libuuid"
     depends_on "python@3.15"
-    depends_on "util-linux" # for libuuid
     depends_on "zlib-ng-compat"
   end
 
