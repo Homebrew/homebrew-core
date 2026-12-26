@@ -419,15 +419,38 @@ class Flexget < Formula
     sha256 "70392c0fff39459d7f55d0211151401e79e76fcc6e2c22b61add62900359c7c1"
   end
 
+  resource "webui-v1" do
+    url "https://github.com/Flexget/Flexget/releases/download/v3.0.6/webui_v1.zip"
+    sha256 "c9416e2e3f28bb222ec6da5aa67f0ad34bdd0418647de0c3dcdeb1dd5ea29533"
+
+    livecheck do
+      skip "No longer updated"
+    end
+  end
+
+  resource "webui-v2" do
+    url "https://github.com/Flexget/webui/releases/download/2.0.29/dist.zip"
+    sha256 "e6c65b0af8b0ccb54ad401e2e53861058845759cedd99c67bd3e554e665b1964"
+
+    livecheck do
+      url :url
+      strategy :github_latest
+    end
+  end
+
   allow_network_access! :build
 
   def install
-    ENV["BUNDLE_WEBUI"] = "true"
+    ENV["BUNDLE_WEBUI_MODE"] = "local"
     ENV["IMPERSONATE_BUILD_DIR"] = formula_opt_lib("curl-impersonate")
     ENV["IMPERSONATE_LINK_TYPE"] = "dynamic"
     # `pendulum` builds a PyO3 extension through maturin.
     ENV.append_to_rustflags "-C link-arg=-Wl,-undefined,dynamic_lookup" if OS.mac?
-    virtualenv_install_with_resources
+
+    resource("webui-v1").stage buildpath/"flexget/ui/v1/app"
+    resource("webui-v2").stage buildpath/"flexget/ui/v2/dist"
+
+    virtualenv_install_with_resources without: %w[webui-v1 webui-v2]
   end
 
   service do
@@ -451,8 +474,12 @@ class Flexget < Formula
     YAML
     system bin/"flexget", "-c", testpath/"config.yml", "check"
 
+    site_packages = libexec/Language::Python.site_packages(python3)
+    assert_path_exists site_packages/"flexget/ui/v1/app/app.html"
+    assert_path_exists site_packages/"flexget/ui/v2/dist/index.html"
+
     require "utils/linkage"
-    curl_cffi = (libexec/Language::Python.site_packages(python3)).glob("curl_cffi/_wrapper.abi3-*.so").first
+    curl_cffi = site_packages.glob("curl_cffi/_wrapper.abi3-*.so").first
     curl_impersonate = formula_opt_lib("curl-impersonate")/shared_library("libcurl-impersonate")
     assert Utils.binary_linked_to_library?(curl_cffi, curl_impersonate), "Missing linkage to curl-impersonate!"
   end
