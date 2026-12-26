@@ -1,8 +1,8 @@
 class TrzszSsh < Formula
   desc "Highly OpenSSH-compatible client with extended features"
   homepage "https://trzsz.github.io/tssh"
-  url "https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.29.tar.gz"
-  sha256 "4408da4e7b3b716114524d3ea21964bed7f336227bf80d2012b5b5c7827b4cbf"
+  url "https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.30.tar.gz"
+  sha256 "4304a0a3614b746690fdd2d33caff79d15729faf7fcf6c806680fd7e83f038be"
   license "MIT"
 
   bottle do
