@@ -6,12 +6,12 @@ class LazyTmux < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "315b54ecbabf3ff37653606b800be7bbc8409dabc6683f7570a15180a5c3d459"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10444b17ca0c8764f2807b84d549e52bd732a6cff09e012c6c22c8ad011830f9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10444b17ca0c8764f2807b84d549e52bd732a6cff09e012c6c22c8ad011830f9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10444b17ca0c8764f2807b84d549e52bd732a6cff09e012c6c22c8ad011830f9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a19f60424596720d70d71b2c9f5e6467b974e2f4adf771cb8f86e4a5b0a2624d"
-    sha256 cellar: :any,                 x86_64_linux:      "20fff844c81af148b8a70ffa93cc7a14074d6081602acbc64a24df7bcfe71cf5"
+    manifest_sha256 "6a4c22d8d59929b225b8d09513d1a8e0406572d5f086295bc369bee9363d185d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "00d9d5f80be3ec8f97a148bc5da603522973b0a3efa1e5410113c44ef63359c7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "00d9d5f80be3ec8f97a148bc5da603522973b0a3efa1e5410113c44ef63359c7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "00d9d5f80be3ec8f97a148bc5da603522973b0a3efa1e5410113c44ef63359c7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "79817b968b6bd3f57d3e60ae9cece204282f0dbbb60704059d39ca6d9275ec21"
+    sha256 cellar: :any,                 x86_64_linux:      "3cdd2c692566a51defacbf02330f09d43c49e55e5c8eff4134ec6e41788b3713"
   end
 
   depends_on "go" => :build
