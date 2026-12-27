@@ -1,21 +1,18 @@
 class LeetcodeCli < Formula
   desc "May the code be with you"
   homepage "https://github.com/clearloop/leetcode-cli"
-  url "https://github.com/clearloop/leetcode-cli/archive/refs/tags/v0.5.5.tar.gz"
-  sha256 "52bc5bac21dc52a0d498c8b817f9e04c7267ba9febb08d4ed0a158e91893d6cf"
+  url "https://github.com/clearloop/leetcode-cli/archive/refs/tags/v0.5.7.tar.gz"
+  sha256 "2e59d1579d5ed7305569b67d3716bfc34400d3dbbcabe789fe8db6f649bfde38"
   license "MIT"
   head "https://github.com/clearloop/leetcode-cli.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ba533890c52d43f34eb602d6dcf2cdbd9dfdf17238dd9674154f10da40f80659"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "999f2ba2df65348c2cdd045a12a13c2269884a0bcd8be92d7e911aefcb102714"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3181907993e5b87ccaa625d9432561dc02c844ba1df3eec71a8ee1ead47b0cb7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f2c4b7e80ba8bc455fc2fc4355081cfe5d8f8576e76d383d3c92d24708e3a44"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "813ce29f2e10fb14eafc63afc0fa73eef63911b091bbe2becad1ee9aca7d2725"
-    sha256 cellar: :any_skip_relocation, sonoma:            "03158a6ea9c503825788c6c236c35f2f24fe3a54db8d4b2ea53c8c29e9e4a94e"
-    sha256 cellar: :any,                 arm64_linux:       "b7537396bc808fe67a01bdbb467e7be56c09b8a7af03aa8b3760a5e96d23dbf2"
-    sha256 cellar: :any,                 x86_64_linux:      "6d81ad3d3200763b069fcfc2b452792eed482bb33669e046fabf58f5227ecc0a"
+    manifest_sha256 "d09360902d3236f3a09bfd74539dc82af9101ca5ecefb47b3cc29e13c1bd6127"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8689f466789bd6221120db635deb328aa6bb862efdefc137dba21d77b6cb9f6e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e953d89bd3ecdfdf45e74743181d029a8685623c939657c2630183aaa8a0c435"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2c782f01c0f80839ed2e8ef62bc3fa37dc97afd78eaf94f02dd0136ad1507f19"
+    sha256 cellar: :any,                 arm64_linux:       "cc8a11a8c7135aa84c7a154edddba0af16d937d9cb4c7d87350e1b9df0b8add7"
+    sha256 cellar: :any,                 x86_64_linux:      "8c42c8d83f2a72257c4ed6afc6e8a5bde7d2cd0e27832e9576ca5ceda1cd2773"
   end
 
   depends_on "pkgconf" => :build
@@ -24,8 +21,7 @@ class LeetcodeCli < Formula
 
   uses_from_macos "sqlite"
 
-  # The test downloads the problem list from LeetCode.
-  allow_network_access! :test
+  deny_network_access!
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
@@ -42,6 +38,6 @@ class LeetcodeCli < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/leetcode --version")
-    assert_match "[INFO  leetcode_cli::config] Generate root dir", shell_output("#{bin}/leetcode list 2>&1")
+    assert_match "[INFO  leetcode_cli::config] Generate root dir", shell_output("#{bin}/leetcode list 2>&1", 1)
   end
 end
