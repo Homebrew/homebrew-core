@@ -8,12 +8,12 @@ class Usage < Formula
   head "https://github.com/jdx/usage.git", branch: "main"
 
   bottle do
-    manifest_sha256 "65e910fb00b078d754f5576aa2e54c5347b04434b942fc8c798646b6626fc4cb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86f6b101e6232a381b8b2a5e97cb1d9fa25e54c2774b41b40ef16a48d35b669d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d329d04f427f263f89d0f9d39eb88b638f285896617907958b6c93de533abff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "230bfd629207ecb67d888ea01f6b712190923a5985752b4bfcc8db51bc24480d"
-    sha256 cellar: :any,                 arm64_linux:       "2ba7b075b76724f13ca6e59a369b564f0a42dcb7b3cced34c427db93ae5ef85d"
-    sha256 cellar: :any,                 x86_64_linux:      "4b03d3ed9022029e2c15bd0a7cc4b6ba94f3e2246ddde4f12363572d121ad909"
+    manifest_sha256 "20bde922eecba5c74b06a903afe00b8a5d36030533b58f81bee9b53ba65991a0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c334789986e8eab9f7da0774a95fefeb146977d8440a60f89e03a1276d4d318"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad7cb753d2c0df56673b523e8f058275caf41d3c0e3991f49b04fb2b1260bed0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7f48708fc4b9f80e3288bd3b09fc3456ccdba2aeeb288688cd70f16edde7ef1"
+    sha256 cellar: :any,                 arm64_linux:       "b6a0ac18bbc5e318af6d03e2f69d5b4e0d5105b9737c54520b0fe6e9597f9798"
+    sha256 cellar: :any,                 x86_64_linux:      "43d8f50ef86c05940ba0a5e7c5d8368cba66c165812cc703a872d052c6339b21"
   end
 
   depends_on "rust" => :build
