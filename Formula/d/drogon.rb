@@ -26,7 +26,7 @@ class Drogon < Formula
   uses_from_macos "sqlite"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
   end
 
@@ -34,7 +34,7 @@ class Drogon < Formula
 
   def install
     args = ["-DBUILD_SHARED_LIBS=ON", "-DCMAKE_INSTALL_RPATH=#{rpath}"]
-    args << "-DUUID_DIR=#{formula_opt_prefix("util-linux")}" if OS.linux?
+    args << "-DUUID_DIR=#{formula_opt_prefix("libuuid")}" if OS.linux?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
