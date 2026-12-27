@@ -55,7 +55,7 @@ class Freeswitch < Formula
   uses_from_macos "libedit"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   on_intel do
