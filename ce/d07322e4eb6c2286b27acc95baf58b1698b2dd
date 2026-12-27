@@ -1,0 +1,14 @@
+Formula/g/gptme.rb
+  h_9df9c32c3f321d 6-7,135-136,244-248,304-324,326-327
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ced07322e4eb6c2286b27acc95baf58b1698b2dd",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
