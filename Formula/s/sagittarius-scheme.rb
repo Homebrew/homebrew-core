@@ -1,8 +1,8 @@
 class SagittariusScheme < Formula
   desc "Free Scheme implementation supporting R6RS and R7RS"
   homepage "https://github.com/ktakashi/sagittarius-scheme"
-  url "https://github.com/ktakashi/sagittarius-scheme/releases/download/v0.9.15/sagittarius-0.9.15.tar.gz"
-  sha256 "945f1cf4b4bba4973e996f460e3ade9844314772ce9dc0b29ca51abc5bdaa1b1"
+  url "https://github.com/ktakashi/sagittarius-scheme/releases/download/v0.9.16/sagittarius-0.9.16.tar.gz"
+  sha256 "8c434ae522bf36446b263a6c3020264df3cfe0a1cdea4301d8268e00d4202fa1"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,13 +11,12 @@ class SagittariusScheme < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "52533d365deef86f383b5c8c434dc273f316dbafed7d0b9b87f398ae8de795f5"
-    sha256 cellar: :any, arm64_golden_gate: "7baeaf662a002b37223853b74db5e93d1f94b8e7ceffdc00008e796d7f198ee4"
-    sha256 cellar: :any, arm64_tahoe:       "272d5089d181b13dbf4aeffe4ad3560ecf96cc7184df76c451109d5f393d8676"
-    sha256 cellar: :any, arm64_sequoia:     "412ebad082c2d968dade069d7a40f8048ca397d04373a9a24b3e20b237a1439b"
-    sha256 cellar: :any, arm64_linux:       "3bada512c4187f602c78b79f971c6dc16e5f807bf6cb7562d27a6ce34c16bbe1"
-    sha256 cellar: :any, x86_64_linux:      "a9eec431f1fae56d9c9900fbcf5abef96f044960449b4353b047f2332b36829d"
+    manifest_sha256 "2bf373e87947c68e11d76bf66d64473a3697915754119bcf54f5370815516c8b"
+    sha256 cellar: :any, arm64_golden_gate: "156ff132ec3c4affba29f402d75979a06a7c9113cc323b0d676581297a4201ed"
+    sha256 cellar: :any, arm64_tahoe:       "a1e78190d3b248eae9256cdd7b64125907df34a669cb886fb3be3770ffb0d37e"
+    sha256 cellar: :any, arm64_sequoia:     "446c5fcfb697e1e33b7406e7d207eb8c55b27bb2f16d0534564a7c3982d31a11"
+    sha256 cellar: :any, arm64_linux:       "84c0388e32b1970868f36e8682546c5ae62191e912a1242156f4a56839508378"
+    sha256 cellar: :any, x86_64_linux:      "9594793f0e763006e1492bc74e79dc4027a0608c2282404df4c963e592029e94"
   end
 
   depends_on "cmake" => :build
