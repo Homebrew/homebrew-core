@@ -1,8 +1,8 @@
 class Obscura < Formula
   desc "Headless browser for AI agents and web scraping"
   homepage "https://obscura.sh"
-  url "https://github.com/h4ckf0r0day/obscura/archive/refs/tags/v0.2.9.tar.gz"
-  sha256 "f822b65002a5633bffd06f9668440017867f36c59c215943b27f9bab4a365af4"
+  url "https://github.com/h4ckf0r0day/obscura/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "4747ea48e31bfe3d045de710065159452225a414efbe340a7fcdc32719b3bf65"
   license "Apache-2.0"
 
   bottle do
