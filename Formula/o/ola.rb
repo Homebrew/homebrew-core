@@ -44,7 +44,7 @@ class Ola < Formula
   depends_on "liblo"
   depends_on "libmicrohttpd"
   depends_on "libusb"
-  depends_on "numpy"
+  depends_on "numpy" => :no_linkage
   depends_on "protobuf"
 
   uses_from_macos "bison" => :build
@@ -58,7 +58,7 @@ class Ola < Formula
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   # Apply open PR to support Protobuf 22+ API
