@@ -1,8 +1,8 @@
 class Skip < Formula
   desc "Tool for building Swift apps for Android"
   homepage "https://skip.dev"
-  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.27.tar.gz"
-  sha256 "5ce4d6d9fb58dff70f5e320bab283ae4af83d33da4ba36602943544481c298ac"
+  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.29.tar.gz"
+  sha256 "5d7d2e2550cce1e35525b9d0c2189fb318d1e7db4a4f167735ccb963bbc78d24"
   license "Apache-2.0" => { with: "Swift-exception" }
   head "https://github.com/skiptools/skip.git", branch: "main"
 
