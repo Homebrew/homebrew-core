@@ -1,8 +1,8 @@
 class Nub < Formula
   desc "Fast TypeScript runtime and package manager that augments Node"
   homepage "https://nubjs.com"
-  url "https://github.com/nubjs/nub/archive/refs/tags/v0.11.8.tar.gz"
-  sha256 "23d980c402d52c65369c4ef2b5db0c482ae546421d6c7f0f8e46ae8aa8fd06c0"
+  url "https://github.com/nubjs/nub/archive/refs/tags/v0.11.9.tar.gz"
+  sha256 "7f668de5df049f8e2eb776f92cf02bba252206fc5f2cda467be37441f9b20a6b"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Nub < Formula
   end
 
   bottle do
-    manifest_sha256 "f199fa46dc856d0e3ab5474649bee6d3a74b1b79089bd1b342146655bd7ff45d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c20bbd0c2e6835e33f8898410bb253389d358d0e19f863c5d6974375f9038316"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d6a2014a3947f1b166401d9a74b842a8060dee9f480a233d599b4f06b7af4b33"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "27231c3500fd17792e1cf35389e7d74173a4ed2380de7d3f5a3b7cbab1c0a45a"
-    sha256 cellar: :any,                 arm64_linux:       "7af2411a594851ccc41579a4405b92ebb0cd3d13d134a4c51e7c54408eba17e1"
-    sha256 cellar: :any,                 x86_64_linux:      "f3f781104e274240c07a5796285b4e9f40c90c0902d7d72a5297efa32f527fb4"
+    manifest_sha256 "07112250068f8e16619562fe28bdf12379043204ae2d7865bc5f712fad3c4010"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a48584b8b4b7e75530e0da162d67c29738b70e1e59f7e8eb0e70e3f9dc7fa80"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6142fc5bbb48372b4c7392c2733c62e83b5c97f6d621384d33f62389e6bbd594"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d2dc4a7a17a725be7ec9990013666a51bd8febaa1f672e1915f924cffa75dffa"
+    sha256 cellar: :any,                 arm64_linux:       "a7bfb5176b6af28cad8a9ccdd8451f6d4802ab584cde2fd991bbbd6aa7825331"
+    sha256 cellar: :any,                 x86_64_linux:      "1036a299683fc3260008e90a84a52d51557a9a79d6dda3d5eb83c400821793ae"
   end
 
   depends_on "cmake" => :build
@@ -65,7 +65,7 @@ class Nub < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/nub --version")
-    assert_match "Usage: nub nubx", shell_output("#{bin}/nubx --help")
+    assert_match "Usage: nubx ", shell_output("#{bin}/nubx --help")
     assert_equal version.to_s, shell_output("#{bin}/nubr --version").strip
 
     (testpath/"package.json").write <<~JSON
