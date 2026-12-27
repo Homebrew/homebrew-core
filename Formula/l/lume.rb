@@ -17,10 +17,10 @@ class Lume < Formula
   end
 
   bottle do
-    manifest_sha256 "037dbf23148121afd77a559c542a388ac8827c46aa02b88b40d53cae72066eb0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a230d341e5aa6d5cb15827ec299543d13ffcfa66aacef49191f51a29214a3468"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "252539e112fe42dd7b110777dc11b6e28c769e4a2108bd96e3a7e83e53ecfc03"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d9d37c8e5b5875e71e7a306e6ea4fc4ff6136af425437edf0a1195fd9bfa8d3"
+    manifest_sha256 "f4af3737deba27c5c13c47684056baae4834035030f044db3a92c8da17f740bf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "228427441b6774e4fed4d1ce3cfed5386431a0a6adf601b5e235081a84ccbd58"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "62b671edfef97378c974fea21155fd981ce571a752694a540758efbe2e216001"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "defb0b6d7eeeb2626c90527e975eb9a1fbe8882dc96060284a534a89d8871c8a"
   end
 
   depends_on xcode: ["16.0", :build]
