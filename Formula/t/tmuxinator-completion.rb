@@ -1,8 +1,8 @@
 class TmuxinatorCompletion < Formula
   desc "Shell completion for Tmuxinator"
   homepage "https://github.com/tmuxinator/tmuxinator"
-  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.3.tar.gz"
-  sha256 "b96f1824ac05e9f7f21cdd01415257123cf47427d1ab6d3bbdd3a3ace6b0e804"
+  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.4.tar.gz"
+  sha256 "4271e36b297049db248e47dfdf2fa34bb9c33815cb1a479035fa5c7e969c1b35"
   license "MIT"
   compatibility_version 1
   head "https://github.com/tmuxinator/tmuxinator.git", branch: "master"
