@@ -1,7 +1,9 @@
 class AircrackNg < Formula
   desc "Next-generation aircrack with lots of new features"
-  homepage "https://aircrack-ng.org/"
-  url "https://download.aircrack-ng.org/aircrack-ng-1.7.tar.gz"
+  # Use GitHub, as the aircrack-ng.org website and download server return 403
+  # ref: https://github.com/aircrack-ng/aircrack-ng/issues/2741
+  homepage "https://github.com/aircrack-ng/aircrack-ng"
+  url "https://github.com/aircrack-ng/aircrack-ng/archive/refs/tags/1.7.tar.gz"
   sha256 "05a704e3c8f7792a17315080a21214a4448fd2452c1b0dd5226a3a55f90b58c3"
   license all_of: [
     "BSD-3-Clause", # include/aircrack-ng/third-party/{if_arp.h,if_llc.h}
@@ -9,11 +11,6 @@ class AircrackNg < Formula
     "GPL-2.0-or-later" => { with: "cryptsetup-OpenSSL-exception" },
   ]
   revision 2
-
-  livecheck do
-    url :homepage
-    regex(/href=.*?aircrack-ng[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
 
   bottle do
     manifest_sha256 "8d11d976297f903d64d8b5e4ab3fcd09c75383cd34f273ba60e5a9f724f5a516"
