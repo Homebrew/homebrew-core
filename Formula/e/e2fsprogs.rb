@@ -40,7 +40,8 @@ class E2fsprogs < Formula
   on_linux do
     keg_only "it conflicts with the bundled copy in `krb5`"
 
-    depends_on "util-linux"
+    depends_on "libuuid"
+    depends_on "util-linux" # for libblkid
   end
 
   deny_network_access!
