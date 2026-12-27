@@ -1,0 +1,14 @@
+Formula/a/aider.rb
+  h_9df9c32c3f321d 11,70-71,160-161,170-171,185-186,195-196,245-246,330-331,370-371,435-436,455-456,475-476,540-541,545-546,610-611,625-626,664,666
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5fc08cde497ef22fa289b24de9a4f139a45d7a1a",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
