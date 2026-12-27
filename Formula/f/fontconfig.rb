@@ -1,8 +1,10 @@
 class Fontconfig < Formula
   desc "XML-based font configuration API for X Windows"
-  homepage "https://wiki.freedesktop.org/www/Software/fontconfig/"
-  url "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.4/fontconfig-2.18.4.tar.gz"
-  sha256 "cecf4125622ed674d5630b6deaeff43e3695afe197bdcc560363a1820d858112"
+  # Use the release tarball, as the checksum of the auto-generated archive is not stable
+  # ref: https://gitlab.freedesktop.org/freedesktop/freedesktop/-/work_items/4985
+  homepage "https://wiki.freedesktop.org/Software/fontconfig/"
+  url "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.19.0/fontconfig-2.19.0.tar.xz"
+  sha256 "726aa8ef573c08ae3a721ed537dea45070bd23f531b369a5b65034f4e3553227"
   license all_of: [
     "HPND-sell-variant",
     "Unicode-3.0",        # fc-case/CaseFolding.txt
@@ -14,17 +16,17 @@ class Fontconfig < Formula
   head "https://gitlab.freedesktop.org/fontconfig/fontconfig.git", branch: "main"
 
   livecheck do
-    url :stable
+    url :head
     regex(/v?(\d+\.\d+\.(?:\d|[0-8]\d+))/i)
   end
 
   bottle do
-    manifest_sha256 "fae97ba918ff53dd086801e79af38c0de8266d8a3a4f87956cb594f792ba82e8"
-    sha256 arm64_golden_gate: "824ffef57aa041532e77a53bdbe901520024407d24e12db562a7dcc1eb9eaa6f"
-    sha256 arm64_tahoe:       "3eee46f2e8f28d1afc33ca4cecdddfc7af61bbb91a63909e35b4801e788f088c"
-    sha256 arm64_sequoia:     "cec32d9ebf57d27a1c7e7b306d6fa3fdbbaeccfeec06d14ab5a6d46662b1820b"
-    sha256 arm64_linux:       "308a71f5289c679dc6a4296bf3f10130ff46d37e82fbf9af00681dd7780f466c"
-    sha256 x86_64_linux:      "55e68d598670a5e9dc98cec7d5cc30b1fa64de0668360f6465d59a357fe997c6"
+    manifest_sha256 "f7f4eb0ad9323cc2552e011d462fb339128286b65b0e8068faf390d8537332ae"
+    sha256 arm64_golden_gate: "88eb2338713194e413fd5f903e88a6e741c040fc9d4ad7b5231558891472fc83"
+    sha256 arm64_tahoe:       "d2a79d8a706ee81b6e861df97099d2afc736d7ca73cb650c4d1f71a94a7ddd3c"
+    sha256 arm64_sequoia:     "17a77861545a9b2edd2cf1564c9404011f77bdb6d172fb47ce210b17c5002dbc"
+    sha256 arm64_linux:       "685b3e7855f7b4a24d360b4e3276b8e1ccc10bbe168477ec20b3d1b871d950f2"
+    sha256 x86_64_linux:      "dd22191b7cf210b0474124cfb518c3f222389ccab6bad20282db0d421a007d75"
   end
 
   depends_on "gettext" => :build
