@@ -1,9 +1,9 @@
 class Mtools < Formula
   desc "Tools for manipulating MSDOS files"
   homepage "https://www.gnu.org/software/mtools/"
-  url "https://ftpmirror.gnu.org/mtools/mtools-4.0.50.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/mtools/mtools-4.0.50.tar.gz"
-  sha256 "7f078accae7551c6b3a316ccd8296357329f7bbbc09583dcd1a2bbaeb081a7a4"
+  url "https://ftpmirror.gnu.org/mtools/mtools-4.0.51.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/mtools/mtools-4.0.51.tar.gz"
+  sha256 "368d0b601724513f14feed232c4deba0cf24167fdab58dd5eb3f5938e42fb817"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
