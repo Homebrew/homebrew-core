@@ -1,17 +1,17 @@
 class CloudflareCli < Formula
   desc "Official CLI for the Cloudflare API and developer platform"
   homepage "https://developers.cloudflare.com/cf/"
-  url "https://registry.npmjs.org/cf/-/cf-1.3.0.tgz"
-  sha256 "55db9f74243d0606c59734f736b5466b61023c7be60b4ba0ed0f12ced7932099"
+  url "https://registry.npmjs.org/cf/-/cf-1.4.0.tgz"
+  sha256 "a7a2f64e0043575a95d843e843a4d09d23a216852ddc2ff5123383733ea90ec5"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    manifest_sha256 "2b8352a160451fb33615cbe51fbbcdf9d331a496c98cf5ebfc72af2a32734941"
-    sha256 cellar: :any, arm64_golden_gate: "bbf8558a3cb094334b2f4e044325339ef0094a4e0e5630f4aaf505d6eeb365c1"
-    sha256 cellar: :any, arm64_tahoe:       "bbf8558a3cb094334b2f4e044325339ef0094a4e0e5630f4aaf505d6eeb365c1"
-    sha256 cellar: :any, arm64_sequoia:     "bbf8558a3cb094334b2f4e044325339ef0094a4e0e5630f4aaf505d6eeb365c1"
-    sha256 cellar: :any, arm64_linux:       "b9166815759042af50d56763ffee349810f9ccb46248202706ed57f65b8b24a6"
-    sha256 cellar: :any, x86_64_linux:      "71ecea5ab24892d4296a2ac391119e6c49d50a973d5f618c683db1ed4254f78d"
+    manifest_sha256 "9443c13c04208d27ffbd17d1f79da3b4d1d7e6823d7229d0b414cfc87501bef7"
+    sha256 cellar: :any, arm64_golden_gate: "aa8c1b2980ef5dcac59bdfff7282e2dba3cb7198926b5f16a7c9f580391fb79b"
+    sha256 cellar: :any, arm64_tahoe:       "aa8c1b2980ef5dcac59bdfff7282e2dba3cb7198926b5f16a7c9f580391fb79b"
+    sha256 cellar: :any, arm64_sequoia:     "aa8c1b2980ef5dcac59bdfff7282e2dba3cb7198926b5f16a7c9f580391fb79b"
+    sha256 cellar: :any, arm64_linux:       "86a91ce523a69ad51710437e52b75efe72886a8ef9019882cf5f462f829f32c0"
+    sha256 cellar: :any, x86_64_linux:      "0e17c1ae47a95e4ec5d296a7478b0a1901187ab5e127a7f1867f9ff4de4199e3"
   end
 
   depends_on "node"
