@@ -1,19 +1,19 @@
 class Papilo < Formula
   desc "Parallel Presolve for Integer and Linear Optimization"
   homepage "https://www.scipopt.org", browsed: "2026-09-18"
-  url "https://github.com/scipopt/papilo/archive/refs/tags/v3.0.2.tar.gz"
-  sha256 "3ab6e4a41667aa1edc87697dfcc0dc7d517d047d4366abafd8858d22e02d4f2f"
+  url "https://github.com/scipopt/papilo/archive/refs/tags/v3.0.3.tar.gz"
+  sha256 "562ef8ad2a5d015f9634a18e441589060e798ecce046401873adedf07c740d13"
   license "Apache-2.0"
   version_scheme 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "692d219ac4c37e89cf3b3730ca3c76721d99fded3051568531e88335a419ff08"
-    sha256 cellar: :any, arm64_golden_gate: "a3e22125aa7ff189326a169b6ac70a82130b4b8aa3de46383e26d0227edcaa36"
-    sha256 cellar: :any, arm64_tahoe:       "2798c40754021e04cb150aca412baec0ec1f0624e6e8cf5974bbc032b085a74e"
-    sha256 cellar: :any, arm64_sequoia:     "eacc1cf1dcf01558291455e6c546015d3253db1d90adfe466e3347e4fa495039"
-    sha256 cellar: :any, arm64_linux:       "bfa51c5035c86ac267a8a6e3dc39a9af1bc9401103fa8bba29b95f569d2b4127"
-    sha256 cellar: :any, x86_64_linux:      "4910a46ab4a09132dff9da5d0d73a6a1435de77f3451fb43b8d16efd123ee678"
+    manifest_sha256 "dd7062409a0a9695d2918a3b30ff3c22097b096ca5f0c73c08fcad2a6673062e"
+    sha256 cellar: :any, arm64_golden_gate: "ddf9b0987a1cd0d6f3e165a827546368a3af13d9b47ae856143b8f7ad983dc53"
+    sha256 cellar: :any, arm64_tahoe:       "715ab0590a851da635eb4a7edd4566c39c0232d0489912ec8ac9bdcd9e04f309"
+    sha256 cellar: :any, arm64_sequoia:     "4b56c4b8a1597b6f85a0c22875b22401f914c61bd380181dac77e3a57304be1b"
+    sha256 cellar: :any, arm64_linux:       "223ef322481d08ab6738609a48053dc550ee0ed0e6a1c2d05d075c90f13b0f5f"
+    sha256 cellar: :any, x86_64_linux:      "69ac8d0583898390b4040f1e9745f659584b051cece3343aa116d9dea68300b9"
   end
 
   depends_on "cmake" => :build
