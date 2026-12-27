@@ -1,18 +1,14 @@
 class Summarize < Formula
   desc "Multi-modal AI tool to extract and summarize content"
   homepage "https://summarize.sh"
-  url "https://registry.npmjs.org/@steipete/summarize/-/summarize-0.31.1.tgz"
-  sha256 "502efc607ef86047ca1e238f76fab47a08d18c2c91729552c67d055812433f0e"
+  url "https://registry.npmjs.org/@steipete/summarize/-/summarize-0.31.2.tgz"
+  sha256 "4a1860e32bce684821c884a9c8af2346e93fb8b5833aaec014df7ab39e2561ce"
   license "MIT"
   head "https://github.com/steipete/summarize.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3adc783e83d16b2d761953024e652705360b11101243a90d6b6f1b0bd2798aa8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fbd979cec8c639caf9872cb6f380e853b6e20d96f922b6d682a3184465a9d16e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fbd979cec8c639caf9872cb6f380e853b6e20d96f922b6d682a3184465a9d16e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fbd979cec8c639caf9872cb6f380e853b6e20d96f922b6d682a3184465a9d16e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "31bf34a6d2ac5edc4c54b4ecdde40b2b96f0d38a62e56a445239c1f8cd29bcf3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "31bf34a6d2ac5edc4c54b4ecdde40b2b96f0d38a62e56a445239c1f8cd29bcf3"
+    manifest_sha256 "7407969e873ea2ed2a7d4fbd0ff03dc3a5de19ad211cf2bfbee0843a88972e96"
+    sha256 cellar: :any_skip_relocation, all: "da747dc37f35a717996218fe7368d77c854e7e7d7ec795302ffe3880334781a0"
   end
 
   depends_on "ffmpeg"
