@@ -8,9 +8,8 @@ class Autopep8 < Formula
   license "MIT"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "ec61e2a403ce900c03195e2bbd3a009be237334220b88b7ce70a07a59f08e500"
-    sha256 cellar: :any_skip_relocation, all: "6e70822190aa64df84e0f9da826f5953719d5aba27a906a6d8b07461fa179fd8"
+    manifest_sha256 "dd7f1f2afec4ea21818d6403b6160f24eef6c5f21027c2e209075e0e00ab69d7"
+    sha256 cellar: :any_skip_relocation, all: "1fb9380a886d46945ccd3f48687c40ea97b3f44ef682210de85d221194e1485e"
   end
 
   depends_on "python@3.15"
