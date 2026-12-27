@@ -8,8 +8,8 @@ class Jc < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "953e2a92a364efbc1e13b56be0f7ba655fa165511294646dbc50a52c58578041"
-    sha256 cellar: :any_skip_relocation, all: "565dd88a98c0333036935935dfa83ac0ebd8bbea63cb0501ca6b80b7cf0982b2"
+    manifest_sha256 "e62e860535b9dc6150003f0360379da93fcf5a9662da9017aafd1f79e2538855"
+    sha256 cellar: :any_skip_relocation, all: "727e59393b5b0ff22a5be805f744c5ac8874a0daeddad4a07977d474796ca274"
   end
 
   depends_on "libyaml"
