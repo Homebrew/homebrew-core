@@ -1,8 +1,8 @@
 class SwiftSection < Formula
   desc "CLI tool for parsing mach-o files to obtain Swift information"
   homepage "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection"
-  url "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection/archive/refs/tags/0.29.0.tar.gz"
-  sha256 "630f55fb1cb75a72fa0def4d220e7bde321d7953935630bee81822d42540dac9"
+  url "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection/archive/refs/tags/0.30.0.tar.gz"
+  sha256 "b967d4b90dea3d045c9d44bcc4f407713a8098c6a1a1e7d96352d9ad86b3e9ad"
   license "MIT"
   head "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection.git", branch: "main"
 
@@ -31,7 +31,8 @@ class SwiftSection < Formula
   end
 
   def install
-    system "swift", "build", "--product", "swift-section", *std_swift_args
+    # Swift Build bypasses our compiler and linker shims, so use the native build system.
+    system "swift", "build", "--build-system", "native", "--product", "swift-section", *std_swift_args
     bin.install ".build/release/swift-section"
     generate_completions_from_executable(bin/"swift-section", "--generate-completion-script")
   end
