@@ -9,7 +9,9 @@ class Flexiblas < Formula
   head "https://github.com/mpimd-csc/flexiblas.git", branch: "master"
 
   stable do
-    url "https://csc.mpi-magdeburg.mpg.de/mpcsc/software/flexiblas/flexiblas-3.5.0.tar.xz"
+    # Use the GitHub release, as the upstream download server is unreachable
+    # ref: https://github.com/mpimd-csc/flexiblas/issues/124
+    url "https://github.com/mpimd-csc/flexiblas/releases/download/v3.5.0/flexiblas-3.5.0.tar.xz"
     sha256 "504c0eeac09dca98e4bc930757f44bc409cb770f8fa7578ddb18c0d6accba072"
 
     # Backport to remove -flat_namespace
@@ -20,9 +22,10 @@ class Flexiblas < Formula
     end
   end
 
+  # Upstream marks some tags using a stable version format as pre-release.
   livecheck do
-    url :homepage
-    regex(/href=.*?flexiblas[._-]v?(\d+(?:\.\d+)+)\.t/i)
+    url :stable
+    strategy :github_latest
   end
 
   bottle do
