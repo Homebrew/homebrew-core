@@ -1,0 +1,14 @@
+Formula/x/xorg-server.rb
+  h_9df9c32c3f321d 4-5,55-67,105,108,120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e43d9a1170a788d91f989687b88b159110443f22",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
