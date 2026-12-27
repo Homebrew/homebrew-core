@@ -1,18 +1,18 @@
 class Tbls < Formula
   desc "CI-Friendly tool to document a database"
   homepage "https://github.com/k1LoW/tbls"
-  url "https://github.com/k1LoW/tbls/archive/refs/tags/v1.97.0.tar.gz"
-  sha256 "089d556bd7deb95516fba814063f01d4f35091665addcfedf05281c87b0cf145"
+  url "https://github.com/k1LoW/tbls/archive/refs/tags/v1.98.0.tar.gz"
+  sha256 "c905901730a5f4b6b76e10bf71e1c3260018cfb47b7aa470eea319fd23db38ef"
   license "MIT"
   head "https://github.com/k1LoW/tbls.git", branch: "main"
 
   bottle do
-    manifest_sha256 "09c8a987a08e44c3f8cc2f83adfaed3b14049187a5528968df8855ddf1ba984a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3d065dc9a07ff509c6bdbcf21d8f14674b378f9b26323e99e2c6f6399603f46"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "25bf0ff32d84e0cfe8f3ed8b2812199682cdd52ea0e132018eea8f706b05834b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7765be9ccee80b3f98731d5a8a85dc3937d8eca1dbbb1f4f202a1ecb56700d25"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4adddfc8d5c7873c6de94a1b3fc3a336f01148d721d735bb575176da6a66eda4"
-    sha256 cellar: :any,                 x86_64_linux:      "fbed995cc170ef91022925ac33e4a8afe1013342ef7ba1b9dc4a710055b665e7"
+    manifest_sha256 "63a32f15b28d10b10e201154cf3a0903bc5ddd7fbe486c22b95fd0ab8452eaf5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31c930bd8f84f9d4761bbc84ae6e83ffffa263345bc4494772e4b51d512e90fe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "daf99dcc8b3e253077f4bfdd5c4e9ec4c59498d8d3802fdbb9ec0f4ab6eb2252"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c58c67837efb49118963117ea239fbda8a14e38c5f63e32ca1ecc9b281fbcc74"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "24e923f36ac406aab93d7e52f3867d9a144d12ca63b6509f27028a16765e550e"
+    sha256 cellar: :any,                 x86_64_linux:      "dfd80d078db5ae00e0199ef3ce185459cb4781b6e39b0b5300b90d028279a3b5"
   end
 
   depends_on "go" => :build
