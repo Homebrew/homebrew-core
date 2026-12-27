@@ -1,8 +1,8 @@
 class Tirith < Formula
   desc "Detect terminal injection, homograph, and pipe-to-shell attacks"
   homepage "https://tirith.sh/"
-  url "https://github.com/sheeki03/tirith/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "d2cc12c3befa89e1e8d0b75db4dc5c3f561602e5c3748d5a985ec6358a924635"
+  url "https://github.com/sheeki03/tirith/archive/refs/tags/v0.5.4.tar.gz"
+  sha256 "a5f11e1b012adf5ed1322201eb304ff0af4c7e7315e4c36fc0649d3450f2d68c"
   license "AGPL-3.0-only"
   compatibility_version 1
   head "https://github.com/sheeki03/tirith.git", branch: "main"
