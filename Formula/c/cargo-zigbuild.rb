@@ -4,6 +4,7 @@ class CargoZigbuild < Formula
   url "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.25.1.tar.gz"
   sha256 "e44b24c2b1e964af9ffa26608d854e1dd4e992a3ed97e36bfc2c6e101f6aafae"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/rust-cross/cargo-zigbuild.git", branch: "main"
 
   bottle do
