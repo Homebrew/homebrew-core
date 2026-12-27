@@ -1,8 +1,8 @@
 class Umockdev < Formula
   desc "Mock hardware devices for creating unit tests and bug reporting"
   homepage "https://launchpad.net/umockdev"
-  url "https://github.com/martinpitt/umockdev/releases/download/0.20.0/umockdev-0.20.0.tar.xz"
-  sha256 "c6ea246c457d29d5892c6622bf4812737aee975153497f3462c572e61b0404be"
+  url "https://github.com/martinpitt/umockdev/releases/download/0.21.0/umockdev-0.21.0.tar.xz"
+  sha256 "0b50956d502b7deb4582e40eed8f0e3298c9cd0c97ddb5256eb691fd5474aa57"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://github.com/martinpitt/umockdev.git", branch: "main"
