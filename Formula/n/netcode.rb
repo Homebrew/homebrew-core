@@ -1,18 +1,18 @@
 class Netcode < Formula
   desc "Secure client/server protocol for multiplayer games built on top of UDP"
   homepage "https://github.com/mas-bandwidth/netcode"
-  url "https://github.com/mas-bandwidth/netcode/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "77399eff996ffd43f8c7bf496d7b51aa6dfc76a57055812505ef7610e554a1c5"
+  url "https://github.com/mas-bandwidth/netcode/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "95d167676f50e647560a1589c67532729ef14f423a646b46bbf7b928230eb3c9"
   license "BSD-3-Clause"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "45f8cdd0e082cf8e6935f3d0ba3f20270a4b4304a609529da7add0faccd26d2c"
-    sha256 cellar: :any, arm64_golden_gate: "79a55986f366f73712edad24e28999a23d99dbfcd7485505e62f0a5969538565"
-    sha256 cellar: :any, arm64_tahoe:       "6aac5a6fb2d82a766333112f1559d3c6c5b494eedd1d4a1ae508e22ba3b2b6d6"
-    sha256 cellar: :any, arm64_sequoia:     "358b025a51f9ca0af276c4172c144fa6767978b6c6f89c2b96a75e64d3fa4b87"
-    sha256 cellar: :any, arm64_linux:       "a8e65da8418e0095056c8beb570e3a1b88a4069cd41a9c74dbe166391553dec9"
-    sha256 cellar: :any, x86_64_linux:      "52e5525e73bc330c34c755492331dd8031642475bbde56ca8d8183a73a385287"
+    manifest_sha256 "e726ce689e028c9deee3a5dc3a9d9d3d18d310f060b0b07c36cbe628b4fc4f53"
+    sha256 cellar: :any, arm64_golden_gate: "83285a706f2f01fa1292d97dd29f6eec6ebc2c373c198c504f26969c3d512428"
+    sha256 cellar: :any, arm64_tahoe:       "f49a8425e127db680feb1e487ab988966bae711d716605dcca58daf5318e0bac"
+    sha256 cellar: :any, arm64_sequoia:     "ee6d79d599be0e4a42217d6a8ef4e17651fa6af4c2179c70ba7745fc1377df34"
+    sha256 cellar: :any, arm64_linux:       "818bf0c17c9cabdc0543f6a6280557e141d6de1e96325bc84418a6c9bc868d12"
+    sha256 cellar: :any, x86_64_linux:      "e6fd000c64b0cec91be7a73ccb91c73884022143b28c740f5c26d27684594740"
   end
 
   depends_on "cmake" => :build
