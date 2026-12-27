@@ -1,8 +1,8 @@
 class FudAi < Formula
   desc "Calorie tracker for your browser and terminal, with your own AI"
   homepage "https://www.fud-ai.app/"
-  url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-2.2.0-source.tar.gz"
-  sha256 "1dcf517d8288d25712d19a98bfadfca9eee1d1a0b72886bed4123c0f5efdab2d"
+  url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/fud-ai-2.3.0-source.tar.gz"
+  sha256 "e4f5b5dcfdc41b5b545647de6bf8ad5f450ade1f31d1cada95fea8ccd6c546ec"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class FudAi < Formula
   end
 
   bottle do
-    manifest_sha256 "f8ffb0128bd5ca51d176fc320051f2413334ec165cdb6593fbd093a9af09cd7b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11f688ca0b69698e12c58980ceefbc9381190210c9b840ca6f67bd0a48b27b29"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd8812ee77226020d7bb8ab541437a5841b5bdaaf3326b6444a2a41f5899f8df"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "900ae9d0bafeab23295647602718c595b3676c1c2a735c633a58bcedde0032fb"
-    sha256 cellar: :any,                 arm64_linux:       "5288b97a8867c8915a23693ed5a76a6237f54e99c46209fce92e2e72f60c2dc2"
-    sha256 cellar: :any,                 x86_64_linux:      "e842d6e2f8969cce43bb5834cbc56f8849fc335c2d50ead7ab2df43b84e941c1"
+    manifest_sha256 "967ed609a26e9a0dc0f07791ae87997e43267ebc013e58ce6b9b8e7592a24d97"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dead61bf82c6e7ddc585413770858231a68ef384134ce480f7dbf5790515a5e7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "beb232f92594e9d208f8dc5db9de6d343f54295bed6f66cef3814a213dfb07bd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bab40e231485cf5bed67c22522b6c75019d29f58d4fc7733353ed8f371a24223"
+    sha256 cellar: :any,                 arm64_linux:       "940580800cb863fb78448f352baf6e15bc0eb042b7f29d3729fccb10518873df"
+    sha256 cellar: :any,                 x86_64_linux:      "dd8985d3e8a6c0b504097af579ff59e7b02551e085c94ef1ebddac9cad9ccd03"
   end
 
   depends_on "pkgconf" => :build
