@@ -6,12 +6,13 @@ class Docmd < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "d923c034f58762bab86194bb77affc07b9dc223616605b88221d11368f3ea8f0"
-    sha256 cellar: :any,                 arm64_golden_gate: "b274eeb3b44f0ed9478aa8cfdcda7ad7c7ef8dbf8a6e4ea64e2bdfb74911b1c9"
-    sha256 cellar: :any,                 arm64_tahoe:       "b274eeb3b44f0ed9478aa8cfdcda7ad7c7ef8dbf8a6e4ea64e2bdfb74911b1c9"
-    sha256 cellar: :any,                 arm64_sequoia:     "b274eeb3b44f0ed9478aa8cfdcda7ad7c7ef8dbf8a6e4ea64e2bdfb74911b1c9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e29da646411f5dad024c2c78dabffc54444f87509f04bc98f6bd811446d71a69"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a6628ef7851c8762413dfb699931596ddeccf32b89d1d7b950af9bb0c13baf94"
+    rebuild 1
+    manifest_sha256 "f92fe7dcda7231db976bdecef298201ce84cb5bf764388039db8b9180a400484"
+    sha256 cellar: :any,                 arm64_golden_gate: "c7574eac899db4c6b3498008b2fb7a585a8731b79a5053483552d1a195cd3554"
+    sha256 cellar: :any,                 arm64_tahoe:       "c7574eac899db4c6b3498008b2fb7a585a8731b79a5053483552d1a195cd3554"
+    sha256 cellar: :any,                 arm64_sequoia:     "c7574eac899db4c6b3498008b2fb7a585a8731b79a5053483552d1a195cd3554"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "198c3cbec8fbb42543e2925161fbf37622bb4265bfb163de4df84fd2e7a00818"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4012e51ce5967717af0871bd0b34a6751620dc654dc6169067c1ecb9cf52b5a9"
   end
 
   depends_on "esbuild" # for prebuilt binaries
