@@ -7,12 +7,13 @@ class Msgvault < Formula
   head "https://github.com/kenn-io/msgvault.git", branch: "main"
 
   bottle do
-    manifest_sha256 "43fe054a0b80f6bee17c105871c17e205c7dd4f4f0f3f9c44b4fef0f90e67c9f"
-    sha256 cellar: :any, arm64_golden_gate: "42f13ba481b10341534aca0c3dd6a0e2f61961cbdb093643f92f3119a2f53fb8"
-    sha256 cellar: :any, arm64_tahoe:       "ee8196adab9f81f66760ad7a7d7017e75edf03f4b9665fd2eed5f6a90b066879"
-    sha256 cellar: :any, arm64_sequoia:     "4d5cad957e40cf759fa930f1fe2a7783f19539e30e22f9328f006cc6767e0087"
-    sha256 cellar: :any, arm64_linux:       "488323a3b98b34149009a090a0ec7dafaa28ba276d5ade0fe3051cf9127b2fc5"
-    sha256 cellar: :any, x86_64_linux:      "284e5b7393572be51f58715e29ec8c7e08b90554623411f5d295604501f58f8b"
+    rebuild 1
+    manifest_sha256 "a8ff856f00c0d98106b073487d98decec3034a6e7036a07711483f5ff4bd0370"
+    sha256 cellar: :any, arm64_golden_gate: "e86d6b21743ee90a0851dac14c5651ffafa2ba92e3b4a9550d8a103645a4600c"
+    sha256 cellar: :any, arm64_tahoe:       "08f0a84dfa42ae869336e1b55ddf1b540fbe67ee1d9e0f0fd22ca6ce8c5c4f6a"
+    sha256 cellar: :any, arm64_sequoia:     "2bd633ceb1c965d5f2f2be079a56ffb96d6ff9ca339bbe020bce2da845d40637"
+    sha256 cellar: :any, arm64_linux:       "508eaa7e00bcf06edcadd13cd4a0d71be7329ef51a3610b49dd4697748dfa63a"
+    sha256 cellar: :any, x86_64_linux:      "06e3d90784d3363f3bb6e7a49cdec282a56b2abcf7bfd0789e1f78603eadf107"
   end
 
   depends_on "bun" => :build
@@ -40,12 +41,21 @@ class Msgvault < Formula
     # SDK, while Linux needs Homebrew's sqlite headers.
     ENV.append "CGO_CFLAGS", "-I#{formula_opt_include("sqlite")}" if OS.linux?
 
-    ldflags = "-X go.kenn.io/msgvault/cmd/msgvault/cmd.Version=#{version}"
+    # As in `make homebrew`, make msgvault update defer to brew upgrade.
+    ldflags = %W[
+      -X go.kenn.io/msgvault/cmd/msgvault/cmd.Version=#{version}
+      -X go.kenn.io/msgvault/cmd/msgvault/cmd.Distribution=homebrew
+    ]
     system "go", "build", *std_go_args(ldflags:, tags: "fts5 sqlite_vec duckdb_use_lib"), "./cmd/msgvault"
   end
 
   test do
     ENV["MSGVAULT_HOME"] = testpath
+    output = shell_output("#{bin}/msgvault version")
+    assert_match "package: homebrew", output
+    assert_match(/commit:\s+\h{40}/, output) if build.stable?
+    assert_match "brew upgrade msgvault", shell_output("#{bin}/msgvault update 2>&1", 1)
+
     port = free_port
     (testpath/"config.toml").write <<~TOML
       [server]
