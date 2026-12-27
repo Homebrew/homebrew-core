@@ -3,8 +3,8 @@ class Checkov < Formula
 
   desc "Prevent cloud misconfigurations during build-time for IaC tools"
   homepage "https://www.checkov.io/"
-  url "https://files.pythonhosted.org/packages/45/b6/78a0f6685befdfa5935df90c1a17461fb2fd3486ca69b5db479b7a8e5229/checkov-3.4.16.tar.gz"
-  sha256 "717f67a586af882c47f87547d52fa009c2c1a414b8e2fbe19327a7aff9bf5ff9"
+  url "https://files.pythonhosted.org/packages/ec/bf/b1dcbe0990a55525f6734328c9a2c786300492ade165a504fd72aad922ef/checkov-3.4.17.tar.gz"
+  sha256 "793be88122d96ef67c3f143aa0659bdf6e81c4371ec69fbd93f65fd1253378d2"
   license "Apache-2.0"
 
   livecheck do
@@ -12,12 +12,12 @@ class Checkov < Formula
   end
 
   bottle do
-    manifest_sha256 "da423e4421a7f69937a126c731f966049a63dfc09b15bf5cc841fd35d39aa86a"
-    sha256 cellar: :any, arm64_golden_gate: "ac299b446561164f431bc9b00412d8d13959f963bf46f14299055bf3eb774439"
-    sha256 cellar: :any, arm64_tahoe:       "ef2813e50607a68068f25adb37cf0094c8d0a844f3ce51d80e7cc72ca87d1607"
-    sha256 cellar: :any, arm64_sequoia:     "4829506bcd7e7dce5a1511d0499016fee763c8fc9c7e6409a27e0410b15e3fce"
-    sha256 cellar: :any, arm64_linux:       "676550821ed17eb2069b2e61d8bc44185d6e255199d0c454802affd4ed631c78"
-    sha256 cellar: :any, x86_64_linux:      "14184ead2c976179d3b6190523ec9d1fdaac66c420b76263060e843297f2d7a7"
+    manifest_sha256 "cfa492d05ad6fc0fbd7f17b55bdf08b778d0b67214206b954687b7834cd29425"
+    sha256 cellar: :any, arm64_golden_gate: "3e0e0df24840bbcb10af2388a6df1b75a2ca70fe368b615cb75dfe78b70414f2"
+    sha256 cellar: :any, arm64_tahoe:       "35a70c5ff437ed969713294be5a6a9d998381406aeb8da3f9ff0a4e17cac9501"
+    sha256 cellar: :any, arm64_sequoia:     "d36ca095eb9c2e22b2e9331f4a5840edc7c0de10a33594c894714a94a4f0b344"
+    sha256 cellar: :any, arm64_linux:       "d3993a352e9939dbae2479a67f30db17ff94d08a6e7c641e9679d5e5a7a47ad2"
+    sha256 cellar: :any, x86_64_linux:      "512549aea8543d92850c09f84eaaaf437f8d95ee56c032dae5ceb492de30e710"
   end
 
   depends_on "cmake" => :build # for igraph
@@ -256,8 +256,8 @@ class Checkov < Formula
   end
 
   resource "markdown" do
-    url "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz"
-    sha256 "c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"
+    url "https://files.pythonhosted.org/packages/5e/95/13b149762bf89b86124cb1938b248dcc7419b6bd0fedc4383704d61fac75/markdown-3.11.5.tar.gz"
+    sha256 "83f67474e06186dd2e60ff10c324dcdb90342479a83d9d16413b39ab3e4899d8"
   end
 
   resource "markupsafe" do
@@ -367,8 +367,8 @@ class Checkov < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/d9/ba/c90ca0c8ab62bd547a9d200c2402c19147c2247f5deb4e21701474398be0/regex-2026.12.19.tar.gz"
-    sha256 "a37cc60c211acc3964e62acea22188636f90c6d4a017e0b1adf171219f7ae724"
+    url "https://files.pythonhosted.org/packages/ea/c3/93184f4accc22cb9d081fc298483da4d2d8be22c546933b423d806fef0e5/regex-2026.12.25.tar.gz"
+    sha256 "2a8f5a70259819ff8c10f2065eb28219e9ae30b2faffd85282203d331636bc4f"
   end
 
   resource "requests" do
