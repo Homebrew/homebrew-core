@@ -6,12 +6,13 @@ class Tsshd < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "88c02ba04095522868005990b30031c9e97e871086da97ddd5c3a6aa6eb67a22"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "96102b02b8d1adc612d75854c2078446c2ca019a38de26722d261c1ad50cacfd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96102b02b8d1adc612d75854c2078446c2ca019a38de26722d261c1ad50cacfd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "96102b02b8d1adc612d75854c2078446c2ca019a38de26722d261c1ad50cacfd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cdf0684c1c265a67f6b29a05c24e37f3084b60f4f3e675317bf3baff6cf6cc8c"
-    sha256 cellar: :any,                 x86_64_linux:      "6f208a697ebefc67128f3cc43fa07eac647194a97c4c4f9cfe1706dc3af9e1ff"
+    rebuild 1
+    manifest_sha256 "1160d4df12e03f87772999bf80b3637ea9719e4b59f8f1b824dc0d42def17b2f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d08db6245fac41b95e80d31beeb9f5f64f0756daf8e5e4c442014dbd6434b46"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3d08db6245fac41b95e80d31beeb9f5f64f0756daf8e5e4c442014dbd6434b46"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d08db6245fac41b95e80d31beeb9f5f64f0756daf8e5e4c442014dbd6434b46"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9cb9478e9a788c9da4dbefecce613292f4510d45992673f530697491b7257d61"
+    sha256 cellar: :any,                 x86_64_linux:      "eb31d1bdb85a65c82ca78417ca736e37f778daa94f8cbb669b334fec3e35d5d2"
   end
 
   depends_on "go" => :build
@@ -25,6 +26,7 @@ class Tsshd < Formula
 
   def install
     system "go", "build", *std_go_args, "./cmd/tsshd"
+    man1.install "tsshd.1"
   end
 
   test do
