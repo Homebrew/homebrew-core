@@ -1,10 +1,9 @@
 class Fracturedjson < Formula
   desc "JSON formatter that produces highly readable but fairly compact output"
   homepage "https://github.com/j-brooke/FracturedJson"
-  url "https://github.com/j-brooke/FracturedJson/archive/refs/tags/cli-v1.1.0.tar.gz"
-  sha256 "0b6efec044f5c7d738f837124cdf5fc9d3b94864be8a9b07c2de8ffe22e2235a"
+  url "https://github.com/j-brooke/FracturedJson/archive/refs/tags/cli-v1.1.1.tar.gz"
+  sha256 "ac5da2b2b55aa40f4911587c5d855e91eba7189d2351482de411eef03ab524da"
   license "MIT"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,12 +11,12 @@ class Fracturedjson < Formula
   end
 
   bottle do
-    manifest_sha256 "7a8cf6a7c569940cc9a0f9e20dfa4778a954b5325e80133dd83d57ac9e318a68"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a57edd5e053e55f2d6bab72a0fc3dc4c4239953cd8380946a72a574dd6df8bb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "35921d7848b5894d982076ab05db4247d750c1198f0d5bce3b4d64ba84cd25db"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0545a795ac385f38f7b46ac4ad48987426e807ea4181532cb80afa099dd26f7"
-    sha256 cellar: :any,                 arm64_linux:       "7cae27feb3aa9021cfafad2f9eb29196b22cd23b3872e04c50d1f65ed0314999"
-    sha256 cellar: :any,                 x86_64_linux:      "31b175d1d1691b9d06cfa58991efca8d8da2554524d95877c448a73b6a46e7c3"
+    manifest_sha256 "4b04e256dffa050fe4fcf39bfb972a5bb0da99fb35022e205057ef51e34d8e87"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c27a29fedce78e70dedfdbc98f65eb64a1a41e86d66a47e634b64a47e0921f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fda6f15fc3f3ccde06596e1498f0005306e7f94c44a939932828cbb319dab0a9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57c5a7422711d0c9c5952c2b353dc331ad520590e2264b86b016069340472fde"
+    sha256 cellar: :any,                 arm64_linux:       "0c5f9ec9095e4e1a755cbaec804e2aa87bb2423fb8214bb40924fe049aed8132"
+    sha256 cellar: :any,                 x86_64_linux:      "941823540448856f4ae8c2ea21e710736d714c447f481f2a54df9dfe90bff7bb"
   end
 
   depends_on "dotnet@10"
