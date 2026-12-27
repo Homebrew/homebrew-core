@@ -11,12 +11,12 @@ class Rustscan < Formula
   end
 
   bottle do
-    manifest_sha256 "8f2f13305f4a24a85801330c19834558b9a27ec1e79c66e6a1306ca3124a89e7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a01dd1f1c82192c6b8b018384b7c533f574c8e6ba91ecf956bc1c7e8b167fefa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dbb98e126b5d3322273005eea13d8a50457c6fb0f3bf49427aa1743f1374c9dc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5087fb2e13d530631cd6e91ee9a6274c029af80676dd522127c3c91e3cf2fd9"
-    sha256 cellar: :any,                 arm64_linux:       "8a217d345d3f459dc9462daffdb3f44fc0e04949ce04588c3787ce7c73706d92"
-    sha256 cellar: :any,                 x86_64_linux:      "a7d86fab77c572c1cd79d06ae16e0ac491abbc82fd025480b37a63f84cbeb87d"
+    manifest_sha256 "92731176f6cfde469fb8b26c00064933ffeb934f1f5e1addfae264e38093be23"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37bb961ac00526585e58d73e03ba8fba47bec1efd9a329596aa7ca7e2cddff5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6102692241635fb522243bd305d59db8dedbf7865d2b4a00455fdd763d8da67"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e09a0e3fe9270e0be0430eddd74db5f8904529a52579e2737af4194afccf8391"
+    sha256 cellar: :any,                 arm64_linux:       "cbf7b5f8c7c6f4c5617a052a4b4804ff5482630416940d6fce12de336180c19a"
+    sha256 cellar: :any,                 x86_64_linux:      "275e3b6cfad787dd82956d6c82981598eeca18de08032602c4949c23db1df7e8"
   end
 
   depends_on "rust" => :build
