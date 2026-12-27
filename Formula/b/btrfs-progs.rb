@@ -25,10 +25,11 @@ class BtrfsProgs < Formula
   depends_on "python@3.15" => [:build, :test]
   depends_on "sphinx-doc" => :build
   depends_on "e2fsprogs"
+  depends_on "libuuid"
   depends_on :linux
   depends_on "lzo"
   depends_on "systemd" # for libudev
-  depends_on "util-linux"
+  depends_on "util-linux" # for libblkid
   depends_on "zlib-ng-compat"
   depends_on "zstd"
 
