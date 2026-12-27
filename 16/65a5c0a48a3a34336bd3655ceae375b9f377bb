@@ -1,0 +1,14 @@
+Formula/m/muvm.rb
+  h_9df9c32c3f321d 7,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1665a5c0a48a3a34336bd3655ceae375b9f377bb",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}

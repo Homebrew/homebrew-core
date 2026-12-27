@@ -1,0 +1,14 @@
+Formula/lib/libkrun@1.rb
+  h_9df9c32c3f321d 1-43,52-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6228e741afbe184046ef8fe4180d734d889b4fa6",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
