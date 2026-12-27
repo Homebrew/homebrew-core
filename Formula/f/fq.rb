@@ -23,8 +23,8 @@ class Fq < Formula
 
   on_linux do
     depends_on "bind" => :test # for `dig`
+    depends_on "libuuid"
     depends_on "openssl@4"
-    depends_on "util-linux"
   end
 
   allow_network_access! :test
