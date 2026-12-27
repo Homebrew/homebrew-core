@@ -7,13 +7,12 @@ class Libkrun < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ed8769eb7b5f35f1236ff22642b73d98c2ba9a38accd4f1a95e6a1c9d5712ac0"
-    sha256 cellar: :any, arm64_golden_gate: "2fb39b9ca45eaeba82a0ec11af8575f3577e0ceaf1e8d2c289fdab64bb0a4364"
-    sha256 cellar: :any, arm64_tahoe:       "5b95ca7f72b490afda382247646d82c5906e3c764d1c8841df672ef517efa955"
-    sha256 cellar: :any, arm64_sequoia:     "fe35cf544d2e0cf454fa3bb5edffac7e0994f853271db3b8f5241cf798a15c48"
-    sha256 cellar: :any, arm64_linux:       "0f517b8fec8a313ae939366ce4881bf9f4bbcbba4dad77f7ad91aa3ad5340972"
-    sha256 cellar: :any, x86_64_linux:      "f2f20987a94e20e215c07d42acd4c3b7ff27e7b84627e2588ebe4dbe928129fd"
+    manifest_sha256 "449d1f101fac02ffda20ef2ea1bfbeb02bd30a64eeb76892fd9e711059d9213b"
+    sha256 cellar: :any, arm64_golden_gate: "6c70b74ad3d5f7c15e8d011e7ca7cb2ccd7c6965db8c099459bf1a13cda2287e"
+    sha256 cellar: :any, arm64_tahoe:       "a94997c8e6fe9b0364a1cd01e891f85cab295cccb7d3153813c43dd9530c99d6"
+    sha256 cellar: :any, arm64_sequoia:     "6629e3fb25b9c8c80027bd6676b7b165f0744d88e107f51195302bf1143574da"
+    sha256 cellar: :any, arm64_linux:       "0357cb8596e8ebb50d607ffb62fde04594c8e6fc9fa4f806ea8199179e0d5f3f"
+    sha256 cellar: :any, x86_64_linux:      "fac2c5768bc0f42a4be16e4942357278c6c8bc8c69b8ce52dd677be934f2820e"
   end
 
   depends_on "cargo-zigbuild" => :build
