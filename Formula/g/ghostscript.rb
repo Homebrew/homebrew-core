@@ -20,12 +20,13 @@ class Ghostscript < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "0d6c4a4308279e75c953f32ecadb13d45e03ac4d19712648004e4ee02087600d"
-    sha256 arm64_golden_gate: "29373baa35ee45df8ece92966fce9ec9080182e190042672cd11cae818e95eee"
-    sha256 arm64_tahoe:       "a93c9a32e0bcc96efd98a04a668cb514f935ae372cbdc965b4d5e8f1a3016674"
-    sha256 arm64_sequoia:     "64aa195ae88cb186a9a3afb5cb2c8afa56cca2115c55c6d7e2624700cca74723"
-    sha256 arm64_linux:       "65169c14d6f3fd4467dd988566cfa2fa5dc1e07b305e3f43961fa15797142b90"
-    sha256 x86_64_linux:      "0bb2ff864f28840a92fe6f37a15bee0f22182b73823a7f138ffc665b69629f80"
+    rebuild 1
+    manifest_sha256 "59a121eb006a74f7c3870936be87b97adfa01a6be2bae3c9dc2f390005c3f186"
+    sha256 arm64_golden_gate: "50e4033166f6ecae318376cefcef02f772debc76a562d87fef7c54a1cb584b92"
+    sha256 arm64_tahoe:       "6c537a1d8e16b1c7f61eae065a986f42b05e51aea2be64471717ba7b05d2bf98"
+    sha256 arm64_sequoia:     "f121e09185e88e69f7c9e3eba30215f1eb879d22c0b7ffb9286140d19f3aebeb"
+    sha256 arm64_linux:       "c7cf4e68caba57f955a719dd1d8f4277dc593a0ff935b65e7c0368cf4c51c8c3"
+    sha256 x86_64_linux:      "841f400414885fbb9e2542dced51a68e538e3390370b486d952c4acde50bac33"
   end
 
   head do
