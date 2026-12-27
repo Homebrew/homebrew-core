@@ -1,8 +1,8 @@
 class Kubeshark < Formula
   desc "API Traffic Analyzer providing real-time visibility into Kubernetes network"
   homepage "https://kubeshark.com"
-  url "https://github.com/kubeshark/kubeshark/archive/refs/tags/v53.6.0.tar.gz"
-  sha256 "b613c35a7c955b681e8517d9608c5ef28f429f72632020a4241df1428c7444c8"
+  url "https://github.com/kubeshark/kubeshark/archive/refs/tags/v53.7.0.tar.gz"
+  sha256 "546133e2eb0b0e4063e4f8cc8e30bd62b08f8a4fbd769b24c714e47c0cd54116"
   license "Apache-2.0"
   head "https://github.com/kubeshark/kubeshark.git", branch: "master"
 
