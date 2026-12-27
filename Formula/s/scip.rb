@@ -1,8 +1,8 @@
 class Scip < Formula
   desc "Solver for mixed integer programming and mixed integer nonlinear programming"
   homepage "https://scipopt.org", browsed: "2026-09-18"
-  url "https://scipopt.org/download/release/scip-10.1.0.tgz"
-  sha256 "fe8cfd15a03970ef45156ed56c6a4382485bd095e0e99cf7d7db87cdf8d47304"
+  url "https://scipopt.org/download/release/scip-10.1.1.tgz"
+  sha256 "2c60a7dda949daa2245cc94cbd3bc3cd670d47bf19246262371fe16dfb8d635e"
   license all_of: [
     "Apache-2.0",
     "EPL-1.0", # cppad
@@ -18,13 +18,12 @@ class Scip < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "547bc6069ce02693261c57850cfdbb80f0439dbce6a83e811e1de06d352aa22a"
-    sha256 cellar: :any, arm64_golden_gate: "9a480487b231be99eaf736a057d3b7b91a35f63fc1f3b8ca263a8b43972e581f"
-    sha256 cellar: :any, arm64_tahoe:       "b1722131da3ffdbec2e0b485339b8e3ce421e24d2361ecb3a3c4d4d5c402ec82"
-    sha256 cellar: :any, arm64_sequoia:     "376b0822b6e6c4e5c3b2d76a9558b77c35d2a61aace41a1936a4812189ed5ed7"
-    sha256 cellar: :any, arm64_linux:       "028d7065a90e3a7a1dfa2103138fcf6121f7d591160a499aa1ec0d61006e0eda"
-    sha256 cellar: :any, x86_64_linux:      "8c39fb7493d2302a7589ffa4236d4a34a95fbfc1fde723386e8ae7e014322ee1"
+    manifest_sha256 "bc99a68905ef4c9881d076ef2282024a99f091379cd4be2dc0c5767a8151ba0d"
+    sha256 cellar: :any, arm64_golden_gate: "5e989703020c0e871de9367d68e98f2e6bcbdbf0c19277daff0cab5246ac2067"
+    sha256 cellar: :any, arm64_tahoe:       "b6896da89aad5333b5af830b07437e6cd1d449e6b2da64926bfbf7943dc13753"
+    sha256 cellar: :any, arm64_sequoia:     "e2af0bab9e6ff4dfd0520b823f807cb0df744cfe0bd26f7e0f827ec16ee6f9d7"
+    sha256 cellar: :any, arm64_linux:       "6368259ea341b3439c4b920ee1a544935e22b4d26babf403d4935b373ca0b018"
+    sha256 cellar: :any, x86_64_linux:      "b5ee899ac69a3f2450ce3e652b6e502ce89582242394bb5c42b8f123cc60260b"
   end
 
   depends_on "cmake" => :build
