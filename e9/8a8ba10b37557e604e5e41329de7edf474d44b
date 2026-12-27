@@ -1,0 +1,14 @@
+Formula/a/aircrack-ng.rb
+  h_9df9c32c3f321d 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e98a8ba10b37557e604e5e41329de7edf474d44b",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
