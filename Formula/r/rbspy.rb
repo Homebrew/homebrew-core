@@ -1,8 +1,8 @@
 class Rbspy < Formula
   desc "Sampling profiler for Ruby"
   homepage "https://rbspy.github.io/"
-  url "https://github.com/rbspy/rbspy/archive/refs/tags/v0.56.0.tar.gz"
-  sha256 "0108a8539103fe9ba86bb4500a7ec6d67770681eb02a1c84196e4fa7664a5ae4"
+  url "https://github.com/rbspy/rbspy/archive/refs/tags/v0.57.0.tar.gz"
+  sha256 "7380587b62e0a6f39b91dac6377df5536f0e900af9b40c461f3ac62783214f45"
   license "MIT"
 
   bottle do
