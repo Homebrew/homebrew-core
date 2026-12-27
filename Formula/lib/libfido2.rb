@@ -27,6 +27,14 @@ class Libfido2 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Accept empty attStmt maps with libcbor 0.15. Remove after an upstream release includes this fix.
+  patch do
+    url "https://github.com/Yubico/libfido2/commit/e1acca6c14a16331931e7cfb8e00ffcbc9f264ac.patch?full_index=1"
+    sha256 "5db749d482777d6cecdb2e5c601fcba40b95846defa9d11d9d7140d7cc63bda5"
+    type :backport
+    resolves "https://github.com/Yubico/libfido2/pull/1018"
+  end
+
   deny_network_access!
 
   def install
@@ -57,6 +65,12 @@ class Libfido2 < Formula
         if ((error = fido_dev_info_manifest(devlist, max_devices, &found_devices)) == FIDO_OK)
           printf("FIDO/U2F devices found: %s\\n", found_devices ? "Some" : "None");
         fido_dev_info_free(&devlist, max_devices);
+
+        fido_cred_t *cred = fido_cred_new();
+        static const unsigned char empty_map[] = { 0xa0 };
+        if (cred == NULL || fido_cred_set_attstmt(cred, empty_map, sizeof(empty_map)) != FIDO_OK)
+          return 1;
+        fido_cred_free(&cred);
       }
     C
 
