@@ -26,12 +26,13 @@ class Gstreamer < Formula
   end
 
   bottle do
-    manifest_sha256 "46bd7ef16da98821415dd74bfd9b6ca2fc1fca4877ef5ea0530df40e47d87c00"
-    sha256 arm64_golden_gate: "4a00671f98d3db9a0e6872e8743194049f70aa8feb251978022e9882bdafc2bd"
-    sha256 arm64_tahoe:       "f673bbab49e50915b5e73b6312ce163aa197116eb094b222a4cb3a174ef3a62b"
-    sha256 arm64_sequoia:     "31f487766db28e88917b076712d683bb9a5a23cefac0c8b2cf64d31fa07dec69"
-    sha256 arm64_linux:       "7c6c48aade56fb07a5eee603eee6dfc4bd9fd935c2bbd603effe3f1c5f7f89ab"
-    sha256 x86_64_linux:      "8a22b26dfe8e926e01e7f427c81a9797c9faa8e9a67e80d4a30aad1f2bb1f6cd"
+    rebuild 1
+    manifest_sha256 "93988509249f5738bec267363ff04baefa24ec330f1043344fb4343b9641be6d"
+    sha256 arm64_golden_gate: "8f58522e2c417debe8daa3b583a424c0a5fd3bb44c013461aa1b29cd2dbdc681"
+    sha256 arm64_tahoe:       "efbe3552b37a63885a777bd886d022572e24dbacaf999a52c2ba57d7486d2b76"
+    sha256 arm64_sequoia:     "ecad726cf3e1c4813d7e3e66c79d8aeddccdee34e7869e8fae12bec0a40101ef"
+    sha256 arm64_linux:       "6d820ac64d0cca75b667097753628e979d44c0c173eff1b929af1fe8d175e013"
+    sha256 x86_64_linux:      "fe77c785b8254d5dc1b21d6c6878559f5fa8cab0d94288b510b5ea108a8d5a2b"
   end
 
   head do
