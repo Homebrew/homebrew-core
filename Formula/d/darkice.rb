@@ -1,8 +1,8 @@
 class Darkice < Formula
   desc "Live audio streamer"
   homepage "http://www.darkice.org/"
-  url "https://github.com/rafael2k/darkice/releases/download/v1.7/darkice-1.7.tar.gz"
-  sha256 "d39265668a9b19d3a9f9942ad8be3990b4b39bc43b7090ebcbb6846a58d56e70"
+  url "https://github.com/rafael2k/darkice/releases/download/v1.8/darkice-1.8.tar.gz"
+  sha256 "386ff6acceadfb338716a3239fbd6bcad510cd5db44dc730db2b012f0e6233d1"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -27,6 +27,7 @@ class Darkice < Formula
   depends_on "libogg"
   depends_on "libsamplerate"
   depends_on "libvorbis"
+  depends_on "openssl@4"
   depends_on "two-lame"
 
   on_linux do
