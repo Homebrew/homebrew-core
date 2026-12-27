@@ -6,8 +6,12 @@ class EslintD < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "9c9cd00d8183c0ad25e473151aa857f6dbf6c089b7489f79186e0af2fd603403"
-    sha256 cellar: :any_skip_relocation, all: "881d6c16fd1e0bc01fe289957491ca752331a20f795ae09b9508a5fca8f4eec8"
+    manifest_sha256 "756c3aaf887f747a46dab180c2fa42e0a3c7a302152746f4f211fef2a907e543"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88ead057691fcbc646e8874c497515a3a6ddfa79af70d97bf23f5c43621237f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "88ead057691fcbc646e8874c497515a3a6ddfa79af70d97bf23f5c43621237f9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88ead057691fcbc646e8874c497515a3a6ddfa79af70d97bf23f5c43621237f9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c20260f6f14d1e936f46df142d7d3e3868fb4c01740bb2fb5dcf7b17d68440e8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c20260f6f14d1e936f46df142d7d3e3868fb4c01740bb2fb5dcf7b17d68440e8"
   end
 
   depends_on "node"
