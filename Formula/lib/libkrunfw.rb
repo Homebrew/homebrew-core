@@ -9,12 +9,12 @@ class Libkrunfw < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "cd8c8bcafed74cbec8322de82b7fbc159bae8fe52304940daf14bc76e8a514ef"
-    sha256 cellar: :any, arm64_golden_gate: "4aff0cffbad00d7db8bfc8740884eac1c2cf04d219a108f4786919fa983d69f0"
-    sha256 cellar: :any, arm64_tahoe:       "b35cbe5f251df243be82e1a32ebe7a2c563d2218c53582ddd292e319930903a3"
-    sha256 cellar: :any, arm64_sequoia:     "d48135d2fe214387aedc924654c54dadd7278db5a495f67b5ceb0fc8b6b026f5"
-    sha256 cellar: :any, arm64_linux:       "4a7e9225a4a9105c40c4c0a3571bd94a2922d1468fe513822ff782c3c435e5dd"
-    sha256 cellar: :any, x86_64_linux:      "0b9d3ad80fa343edcd5833a0a311c725182982df3a6a169c3488581510093aa5"
+    manifest_sha256 "a997aae133a8cdeb6562ab01b0a6f0ada73a368e258a9ff25f262a42010624ea"
+    sha256 cellar: :any, arm64_golden_gate: "957aa0dcbf7c48e736e5380606b2c0dbc9b8eed07eba03d7e2906c906e9911ee"
+    sha256 cellar: :any, arm64_tahoe:       "bbf5d13313ad5ccf9a36e49d3df675236ae439250d081d29b2422ce103a2a249"
+    sha256 cellar: :any, arm64_sequoia:     "5ac1ef01c81c00c736a1c91394a58894fc34ca4eeb0568c1ece73c3e2e8b68e4"
+    sha256 cellar: :any, arm64_linux:       "1ce109d742ed701b6419c4e787081dd784e0dec5427d3af5a5af5989e3cc22d0"
+    sha256 cellar: :any, x86_64_linux:      "a581e4582c4c44d39352138f0fa422aac62adef9290bbfc5bb5498f36b5d284d"
   end
 
   depends_on "python@3.15" => :build
