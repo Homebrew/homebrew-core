@@ -36,9 +36,8 @@ class Openmama < Formula
   uses_from_macos "flex" => :build
   uses_from_macos "ncurses"
 
-  # UUID is provided by util-linux on Linux.
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!
