@@ -6,14 +6,12 @@ class LunarDate < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    manifest_sha256 "30918e04b9d23e79bf2138f47216484f0796a566722ba6f84c31a63c91eddbf6"
-    sha256 arm64_golden_gate: "9d181139553cd1994b0398c659edd6cfd193cc6fc2b322074e8ab17d12d498ce"
-    sha256 arm64_tahoe:       "005e5459270f8efeecc47feb44febaba493feb7ec70e22b612cf83e76205bac7"
-    sha256 arm64_sequoia:     "1aeae6259aafeb0cc9e04a470aaa1b2a1ffba3af02298b15f671f2df01c76399"
-    sha256 arm64_sonoma:      "216d31cd16d53bb596845c8f1b163e362f9ad6f5a79415c52efe3569b76384a3"
-    sha256 sonoma:            "a9e331ff9b9f2798d5ac4d7ff2d6677a5b340c68f0283e262dffe5ade0cd5a87"
-    sha256 arm64_linux:       "4d9617dc518794123f349cf741c246d0d531429bf1e89c21cc25e568a3463462"
-    sha256 x86_64_linux:      "c1af9894bed16824ff54efccdf76e700c335e3ae1a6f949d9dce419ad7fb9028"
+    manifest_sha256 "c99cd12565b2919433f2786595fb28015f5835426ce636405ac28e711e09b93d"
+    sha256               arm64_golden_gate: "350865c50dc46cbfb5d7576d250b7580ee78afd00eb25966f343c6f7e8c1a339"
+    sha256               arm64_tahoe:       "e13f9a12d171f344435b82ff35660064b08415177172f79bc004f9e60c530781"
+    sha256               arm64_sequoia:     "37a129aa85353070ccf56b9c788fb4b41bdf44b5567ddfb3df06f65e4d50d652"
+    sha256 cellar: :any, arm64_linux:       "1c80fd121791167b934d7828884dab6e3a1a92316705167daf07115e47acac2d"
+    sha256 cellar: :any, x86_64_linux:      "799536cf1903c922e32ad0805ed64fe134294a9f0eb87968c3d8d958a9cd007f"
   end
 
   depends_on "meson" => :build
