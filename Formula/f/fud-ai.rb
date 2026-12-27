@@ -1,8 +1,8 @@
 class FudAi < Formula
   desc "Calorie tracker for your browser and terminal, with your own AI"
   homepage "https://www.fud-ai.app/"
-  url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-2.2.0-source.tar.gz"
-  sha256 "1dcf517d8288d25712d19a98bfadfca9eee1d1a0b72886bed4123c0f5efdab2d"
+  url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/fud-ai-2.3.0-source.tar.gz"
+  sha256 "e4f5b5dcfdc41b5b545647de6bf8ad5f450ade1f31d1cada95fea8ccd6c546ec"
   license "MIT"
 
   livecheck do
