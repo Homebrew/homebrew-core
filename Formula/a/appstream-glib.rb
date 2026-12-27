@@ -44,7 +44,7 @@ class AppstreamGlib < Formula
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!
