@@ -11,12 +11,12 @@ class ApachePolaris < Formula
   end
 
   bottle do
-    manifest_sha256 "06cc3bbd6cb5e0a05f28692f28424a281bd037864903d29c219a85fed713398e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8e9cbf450f0f0d84b19ab159a172020b72d0900bda11309e82d9c114a2e92a9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b0774b23a6d468b5ae8b47a974fd4e16ded386ed3b7f45ff490f34be9e90678e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b579b9ab3127c8394c686a4e1cb6cf0e170c084ddb25de34ddca95234ad4275"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "002ca9e15830a1afa823b3cecde0f9fd360a96ef9ce9141ebba46aa04ffdea73"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9a5887bf0072d7f24051bdcac09246a4e689e0e77eb95e701c1ceb7df0ea7333"
+    manifest_sha256 "b18ed5a9a98beba577a44d2e94cb9d64ee046782db76ab443fbcb4e2d093a7f4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "567c262b57f21d9a5db38af40a6357f383a538ada8f36ce43f9263c5b600c1f0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "567c262b57f21d9a5db38af40a6357f383a538ada8f36ce43f9263c5b600c1f0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "567c262b57f21d9a5db38af40a6357f383a538ada8f36ce43f9263c5b600c1f0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d633070bd4e5b2858b5bfcfccf371096afd5f952332bfef947aa78229aa0f715"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d633070bd4e5b2858b5bfcfccf371096afd5f952332bfef947aa78229aa0f715"
   end
 
   depends_on "gradle" => :build
