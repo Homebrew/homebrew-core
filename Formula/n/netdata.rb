@@ -49,8 +49,8 @@ class Netdata < Formula
     depends_on "freeipmi"
     depends_on "libcap"
     depends_on "libmnl"
+    depends_on "libuuid"
     depends_on "systemd"
-    depends_on "util-linux"
     depends_on "zlib-ng-compat"
   end
 
