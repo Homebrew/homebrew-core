@@ -7,12 +7,12 @@ class Frei0r < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "2ff82ff5b4bc664e9f34a629d1bace5ccdef2a198c225c3e9d6e8b1198d90fea"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a9120c5abd5ecb168fc412e917462a7c606f6854d47c4080c814ef3a3322e86"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a7723c3d99caba8265e14bf8e7eb3d7234de44fe406013e59a57805531f9c54"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b102b32d33f4284d522e4a71058bd8ec9cdc0f298a0a3d615789baf04341dc5e"
-    sha256 cellar: :any,                 arm64_linux:       "8df6f4077667ad4f257ea1a0d7414a18b2a5685ebab28a076fdec9c3b25710c1"
-    sha256 cellar: :any,                 x86_64_linux:      "7b219e42a0f57d908685c181bbfbac93b3a7bcbdedb4db5dfc1f75d2fc5def15"
+    manifest_sha256 "94bf3830c02a28850cf578635b4067de8336b7a33ac1a5b4a2f13d85035cc9b3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eafdb19793337082e414e42d732467d23b534155559c7e44c0d9ba80c029228e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9c25bb2bfbcbd2e64018f024ee7292826280449f2dc92a40ccd52981694d3863"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea66c861c2096f3486d3de52934c74e875f6d9974d4eec876d4d6da34a0d1ee7"
+    sha256 cellar: :any,                 arm64_linux:       "5ec56c09dcc5a1e9a4a2edf8e83499ecfcbb1becb90f013163b8ff1de75e596b"
+    sha256 cellar: :any,                 x86_64_linux:      "340972cc11c4c500bc42246f1e16ace518878d7d6b50c0dc475dce760da097a8"
   end
 
   depends_on "cmake" => :build
