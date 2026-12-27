@@ -12,13 +12,12 @@ class Postgrest < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "5837a879fc96248ec1a59b52307014b12c93340f55bdeff34a33311221c017e5"
-    sha256 cellar: :any, arm64_golden_gate: "714e37c6a37c3ec9c8d95789b8d4f58a40511e8e285411116d344107759e06e7"
-    sha256 cellar: :any, arm64_tahoe:       "3ccf118fd4ebbf70b8df6248faf8e86e9ec0ee5e291f2502fb4f3f8c6c992eba"
-    sha256 cellar: :any, arm64_sequoia:     "0565364c410fc16f4f454230a7c892ba0fb169fbd2219b4650b435382d097d2e"
-    sha256 cellar: :any, arm64_linux:       "b11eb0843f505a6105040976201df795fb9b45c921a2be87215040a83eb0c2df"
-    sha256 cellar: :any, x86_64_linux:      "0e17c2e06acb43ef31fe8a38409b590f4bfb0a5f94790af1ea73209eec21094f"
+    manifest_sha256 "c2f633f8e32f6077610ad8ac74c6827a39c4ac97cb3b412b0038569cfe02d7df"
+    sha256 cellar: :any, arm64_golden_gate: "1b0114134ea2cd0093d2492c551ca1d6141fa542b25d76a1d169d0e0cbe9174a"
+    sha256 cellar: :any, arm64_tahoe:       "f1e062418188c409308eef56d153a8f697837fc90d68cb45c64e7610be5d7aaf"
+    sha256 cellar: :any, arm64_sequoia:     "7a3f5281eb72e189b62c2e275fca06cdfab88567c7d898594d989d657a80aa7d"
+    sha256 cellar: :any, arm64_linux:       "8e5b9c7375dbdb75b49cec4244e71431bae0e13044c18389180a4d177a9aa34b"
+    sha256 cellar: :any, x86_64_linux:      "980cd9fe483f7b404854ebec154f01282067758038913a1df6c98f037fc1338f"
   end
 
   depends_on "cabal-install" => :build
