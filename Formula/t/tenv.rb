@@ -1,8 +1,8 @@
 class Tenv < Formula
   desc "OpenTofu / Terraform / Terragrunt / Terramate / Atmos version manager"
   homepage "https://tofuutils.github.io/tenv/"
-  url "https://github.com/tofuutils/tenv/archive/refs/tags/v4.16.9.tar.gz"
-  sha256 "e82fc7cf1cf6030f4056658ae870d0ef9a728f69c5d9997f5e46c738827b490c"
+  url "https://github.com/tofuutils/tenv/archive/refs/tags/v4.17.0.tar.gz"
+  sha256 "97a39ff4137b99ad0bd8015032e5a7e79bde6a768ab4e593bed3cb754ecc1830"
   license "Apache-2.0"
   head "https://github.com/tofuutils/tenv.git", branch: "main"
 
