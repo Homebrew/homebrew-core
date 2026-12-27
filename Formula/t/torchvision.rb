@@ -44,10 +44,10 @@ class Torchvision < Formula
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
-    jpeg = Formula["jpeg-turbo"]
+    jpeg = dep("jpeg-turbo")
     inreplace "setup.py",
       'jpeg_found, jpeg_include_dir, jpeg_library_dir = find_library(header="jpeglib.h")',
-      "jpeg_found, jpeg_include_dir, jpeg_library_dir = True, '#{jpeg.include}', '#{jpeg.lib}'"
+      "jpeg_found, jpeg_include_dir, jpeg_library_dir = True, '#{jpeg.opt_include}', '#{jpeg.opt_lib}'"
 
     venv = virtualenv_create(libexec, python3)
     venv.pip_install resources
@@ -79,13 +79,12 @@ class Torchvision < Formula
         assert(ops.size() == 1);
       }
     CPP
-    pytorch = Formula["pytorch"]
+    pytorch = dep("pytorch")
     openmp_flags = if OS.mac?
-      libomp = Formula["libomp"]
       %W[
         -Xpreprocessor -fopenmp
-        -I#{libomp.opt_include}
-        -L#{libomp.opt_lib} -lomp
+        -I#{formula_opt_include("libomp")}
+        -L#{formula_opt_lib("libomp")} -lomp
       ]
     else
       %w[-fopenmp]
