@@ -1,0 +1,14 @@
+Formula/c/cargo-update.rb
+  h_9df9c32c3f321d 23,33-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2465b6496a3b7b0b8cf96311e45168c16d879cac",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
