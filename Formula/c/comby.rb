@@ -1,17 +1,17 @@
 class Comby < Formula
   desc "Tool for changing code across many languages"
   homepage "https://comby.dev"
-  url "https://github.com/comby-tools/comby/archive/refs/tags/1.9.0.tar.gz"
-  sha256 "6fb001c43af58daefe8b4ad6a36bd9c5166da78358765fcb0433445894319682"
+  url "https://github.com/comby-tools/comby/archive/refs/tags/1.9.1.tar.gz"
+  sha256 "f4974c863ccb23f4e88b7741c8e9baa7df371439ccffcb1d441cc8c9e8441210"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "1b324289e3e0245de663e80acfcccdf35dca8fc48752e0f46dbfbd5c0543be10"
-    sha256 arm64_golden_gate: "7e08bb84b1fa6e144026cca3d60dfda95d6c664266a575ba1097101331bbf358"
-    sha256 arm64_tahoe:       "3e56e6ac4c3e30ab42772c883d2b66dbad4f1b8ca27f5a0b6c9bd6e52f53c230"
-    sha256 arm64_sequoia:     "9de3ff3f1bbb6a7cfcb8d470e951e001af33b21ac3cdd29a36666e4a1464d4a7"
-    sha256 arm64_linux:       "36afe466d99c4220072483358c04e242e0bf74f87bce5e5c16de3d2b6b081da6"
-    sha256 x86_64_linux:      "a1b407659645bcf3be815e3dba16a34979509b79bae93568abb10b5319905613"
+    manifest_sha256 "127fb3abbd7c4bba6b1f4bbded8a37ee5eb0ea4bc61bfe5c4b3be8f35feadd72"
+    sha256 arm64_golden_gate: "dddbd8b30223c4911a32aeed92ddced8d5c9ee1a3a4fa1319608b52a42c318c8"
+    sha256 arm64_tahoe:       "9260ceb882ae91e372bc01d234bb5da4a7b6c5f43171cf35842c615cafc0c3f8"
+    sha256 arm64_sequoia:     "fd96ac077ac61b3ded0b524663150abc4d59589fb3a628934d8c3bd0aeca472d"
+    sha256 arm64_linux:       "09f87efdd33b3b4028779c7510ac5505377af3b266e4c6f44df07d9337907210"
+    sha256 x86_64_linux:      "0adb49a90dc7a660eda1977e41ca0ea484f65210e20a229ee1f884b3488ad7df"
   end
 
   depends_on "autoconf" => :build
