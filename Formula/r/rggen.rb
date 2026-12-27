@@ -126,14 +126,13 @@ class Rggen < Formula
   end
 
   bottle do
-    manifest_sha256 "6d8abaf64dd589efee0119fc906acc1bd688e4d9ec4eec4c58a45a606eaba31b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca04bc1b3f42b961f3bc251304d00b0b26972d8fca9181e11e86b1647ab4f8a4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37f1ceb0085f6a7f03093d7cf54e998f4df5e1b25ec0dae6365c5020bbab57b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37f1ceb0085f6a7f03093d7cf54e998f4df5e1b25ec0dae6365c5020bbab57b1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "37f1ceb0085f6a7f03093d7cf54e998f4df5e1b25ec0dae6365c5020bbab57b1"
-    sha256 cellar: :any_skip_relocation, sonoma:            "caa811466dcfc98feb7fdd7fce8b8baa0bf3f12d24bc9f7b4df7e44971ccedfa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "35fdce56b3c59e689592a0a6b3c8803e211384d3c4b43cbb47a9c4fda4c6f02d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ff477fca88784c844ec9b3c25d36bb19c1044acd06ffb2af1e814e27650ea7fa"
+    rebuild 1
+    manifest_sha256 "64cfd89610cdfb850ffb6ac5a79f85e4645e56ed13369a7cb8b16e29cdee4b33"
+    sha256 cellar: :any, arm64_golden_gate: "3f7019334c1d6e194d5145e71f6fd079f19821bbd1545aee69fa02452098227b"
+    sha256 cellar: :any, arm64_tahoe:       "40c01ffbf2b1c2a3bb1ff4441bcfe93246432e8466b806909224fd426b182728"
+    sha256 cellar: :any, arm64_sequoia:     "1da72cc7875b059dca71d4e3d2c92ebcc9fe7a496905b355159895cbc71d1c8c"
+    sha256 cellar: :any, arm64_linux:       "7b6d29e01966ab31f6feb5b994a114485f5e442bfa5c4da8ee8b98f4c3aea164"
+    sha256 cellar: :any, x86_64_linux:      "8b316bc833b2aa31d0212dc3051ff875dc5f803b55a11be8765488d79993662e"
   end
 
   head do
