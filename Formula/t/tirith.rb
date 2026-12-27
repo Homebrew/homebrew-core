@@ -13,12 +13,12 @@ class Tirith < Formula
   end
 
   bottle do
-    manifest_sha256 "b63aabaea6d369f44f790fda19b3d30d063f478e52d0082273b8958ed79b1a60"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0792279d05021bc45f592d7fc1958d2fcced95c73e8ded927affadcd09906ad4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39c2e2d467b768ab56b0bd42f0c745a553c94c3b1e3add00726c03920c387935"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03291f224a71113dc8485bf7b0c75923af22c9a974aef7c5ddeebf3d15f55600"
-    sha256 cellar: :any,                 arm64_linux:       "0792a1f7e7845f9f56b48fe81447cf069c86af65cdee090243a8ddda28f1257d"
-    sha256 cellar: :any,                 x86_64_linux:      "572f1053c0df7987ebee135190356fb5541d180e9b1953cc7966f20a6d0f9165"
+    manifest_sha256 "adcdbd402de63e24e02d04ec8735e37e29b6374f341ab75b038303037cefb356"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "05b729d5a9e0374df75afd8541b70afbdd9b24d425855a7bea211f8550605e40"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b19350db7fa61ad16a29eb40b82a04525af1c00811345157e5b2956372c2c34"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd77d23e2d38f9a884c760975dd49f19b75914f363963a132af0f4e6791dfae2"
+    sha256 cellar: :any,                 arm64_linux:       "3654b880946dbd5d0c23ba2929c15d5c78c01181f588c8e42be1f77d2d4d98e3"
+    sha256 cellar: :any,                 x86_64_linux:      "c1a5ba9bbe8f54d19e8a7a9067d25a67a43fa6352cdd43157343f2e58405948e"
   end
 
   depends_on "rust" => :build
