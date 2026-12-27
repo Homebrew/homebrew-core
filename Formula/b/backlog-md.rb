@@ -6,12 +6,12 @@ class BacklogMd < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4ec389e3d6e13b28af72919aa1730c8bbf40947ce2da54e5b15819f97ac4e464"
-    sha256 arm64_golden_gate: "5fb6a5cd215b07a594e7e75487570e35f79e1c3c70dbea138772f519248806eb"
-    sha256 arm64_tahoe:       "89c697d4a1c48df76683805c03072cf075db9df617120240ae4260a6f7ebfc23"
-    sha256 arm64_sequoia:     "4b1816b2d5afe354f6d71a191289be869d4b3e954b122bb11c64c6a17e5f4c28"
-    sha256 arm64_linux:       "a4a02bf51ce48978fddecccbd6362a5da659cef705f53eeffc1d857bf53bb7ae"
-    sha256 x86_64_linux:      "e0f9a5af57a34906ae0a2fc3fec4c5b4d090610e77cf2b4746e90e8b71b1b396"
+    manifest_sha256 "1a82d835363a454c0a3d8d927223c289c70175fc7a483de5ae9ea8174c07fb7b"
+    sha256 arm64_golden_gate: "95ddb1aa50a61544cfc39e30f02b102d583ecab66e51139c4c6398401cdc6a7e"
+    sha256 arm64_tahoe:       "006484698aa7457cc6db5d100e7352ec4862cad26d3a32a4429f895433e8d655"
+    sha256 arm64_sequoia:     "2c4d716ec80e9cbb21eaac78e9e5e878622189894820628c136dfa8cb815f66d"
+    sha256 arm64_linux:       "a1ff6a2fc60b3ae7cab57353a22f616577fda234a83fa3812c49881f81b01479"
+    sha256 x86_64_linux:      "dab4c3212195ce29fc9208d46a5962052ce2316bf75a7e54542feebf00d3c471"
   end
 
   depends_on "bun" => :build
