@@ -13,12 +13,12 @@ class Lutok < Formula
   end
 
   bottle do
-    manifest_sha256 "a216e85871548c197e56424664f8866f88888380cb43c1d44d62b9e20ed1ba0c"
-    sha256 cellar: :any, arm64_golden_gate: "822aa20e6e7f5f22070e8c3478d4b75444f56b1c39b2771f3a3cb94b3e48d25a"
-    sha256 cellar: :any, arm64_tahoe:       "27cf74055b3a16efe5394262bff61dd9b72ceb3275f6135533fe0c2538030181"
-    sha256 cellar: :any, arm64_sequoia:     "9e175638bc78fd7ef76893bd256a8a80fabd8d001aaee785b14c8e06011828a5"
-    sha256 cellar: :any, arm64_linux:       "7e1ef29bd167f2e7597715d4204160b3241dcf3b28e15f64335a5c64251332f1"
-    sha256 cellar: :any, x86_64_linux:      "501b6c2c0832d4ba04f92fb6b6fc4bcb0428c16622388c8db9f22a9731776ea9"
+    manifest_sha256 "1f80b20b95a36e67be96e56471b445d4ab3c43dc6253ead773da7b7eebd7806f"
+    sha256 cellar: :any, arm64_golden_gate: "923659f8ce20b691c73d3a625ae0fbeb20667e4c02035976add4db00f817cfa3"
+    sha256 cellar: :any, arm64_tahoe:       "64babc4933752e7a6a51900454d81453d91e3f6a723a4697c6f2d69ac3d745f7"
+    sha256 cellar: :any, arm64_sequoia:     "48514dec3c8c931d4d9228e667ae25ad242173f05f3c18a2199558d8e543ce01"
+    sha256 cellar: :any, arm64_linux:       "53d3ce8eb6c49ce5475c63c8ad513532b0f1ea1022d741ef2274fe986aaff6a3"
+    sha256 cellar: :any, x86_64_linux:      "258061936d431eb89aa15d5e94781cce37c70350c4e8664fd4d13eb5c6ce48f2"
   end
 
   depends_on "autoconf" => :build
