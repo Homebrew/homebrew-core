@@ -24,10 +24,12 @@ class Ktea < Formula
   end
 
   def install
-    system "go", "build", *std_go_args(tags: "prd"), "./cmd/ktea"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", tags: "prd"), "./cmd/ktea"
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/ktea --version")
+
     require "expect"
     require "io/console"
     require "io/wait"
