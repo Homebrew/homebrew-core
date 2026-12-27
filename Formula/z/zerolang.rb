@@ -12,12 +12,12 @@ class Zerolang < Formula
   end
 
   bottle do
-    manifest_sha256 "6074bf7e4204477d54d79bc8f4c3d29571b7bc6a504b03fb0a3e53d77203149b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "610c2a0cc890619bc0f6ff9394c9c33b1be12e384609378e9c25e43b7908a8e6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "610c2a0cc890619bc0f6ff9394c9c33b1be12e384609378e9c25e43b7908a8e6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "610c2a0cc890619bc0f6ff9394c9c33b1be12e384609378e9c25e43b7908a8e6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "610c2a0cc890619bc0f6ff9394c9c33b1be12e384609378e9c25e43b7908a8e6"
-    sha256 cellar: :any,                 x86_64_linux:      "82d1783422dd28821d7e241e4bdc2e42980bdc6b16be5fa58189f82f804a19f4"
+    manifest_sha256 "872419cd85c534751ae451d9d5634c2157c9db55f65819f5e2aa550400f6e7b1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4975e4df53c9d399e08e9f2987cf8b44e837d346cb09a3e06f66a106dfc53a33"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4975e4df53c9d399e08e9f2987cf8b44e837d346cb09a3e06f66a106dfc53a33"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4975e4df53c9d399e08e9f2987cf8b44e837d346cb09a3e06f66a106dfc53a33"
+    sha256 cellar: :any,                 arm64_linux:       "f32c91ba4276b7dbc88ab24b9c569427a5241dbefeb1f5f185abf72ec8e53f65"
+    sha256 cellar: :any,                 x86_64_linux:      "c3b949870e285d6787503c87db1678929e14301613ea2f457e55cbdefcb5d8ea"
   end
 
   depends_on "node"
