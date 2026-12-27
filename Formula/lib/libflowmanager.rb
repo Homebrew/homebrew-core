@@ -65,7 +65,7 @@ class Libflowmanager < Formula
       }
     CPP
 
-    libtrace = Formula["libtrace"]
+    libtrace = dep("libtrace")
     system ENV.cxx, "test.cpp", "-I#{include}", "-I#{libtrace.opt_include}",
            "-L#{lib}", "-L#{libtrace.opt_lib}", "-lflowmanager", "-ltrace", "-o", "test"
     system "./test"

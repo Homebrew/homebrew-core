@@ -59,7 +59,7 @@ class Libapplewm < Formula
     C
 
     system ENV.cc, "test.c", "-o", "test",
-      "-I#{include}", "-L#{lib}", "-L#{Formula["libx11"].lib}",
+      "-I#{include}", "-L#{lib}", "-L#{formula_opt_lib("libx11")}",
       "-lX11", "-lAppleWM"
     system "./test"
     assert_equal 0, $CHILD_STATUS.exitstatus

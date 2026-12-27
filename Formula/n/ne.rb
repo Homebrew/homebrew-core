@@ -35,7 +35,7 @@ class Ne < Formula
     unless OS.mac?
       inreplace "version.pl",
                 "/usr/bin/env",
-                Formula["coreutils"].libexec/"gnubin/env"
+                formula_opt_libexec("coreutils")/"gnubin/env"
     end
     ENV.deparallelize
     cd "src" do
