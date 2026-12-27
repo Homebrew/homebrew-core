@@ -8,12 +8,12 @@ class Darnit < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "803c63f880437d40a5bac71ab9fe09385b9129a0772446d0d42021af86d2f455"
-    sha256 cellar: :any, arm64_golden_gate: "603064aeb0ac051301fab18b17ff7dfd2c7d8a3dd45705b161af14cbc1362516"
-    sha256 cellar: :any, arm64_tahoe:       "44e741cc2c4bd374fb940c086979c5390c8bcce5bf091855cbcec692f30291a1"
-    sha256 cellar: :any, arm64_sequoia:     "65ea775fc69c78ab45da4bc770b78dcd6081895fceed59b8d5ff6bfce6a820e4"
-    sha256 cellar: :any, arm64_linux:       "6079298223244a4b70ed34950462bf2f64c1a2c29e2897dfc18306040ef90db1"
-    sha256 cellar: :any, x86_64_linux:      "b720c4cbc4069fcb41fb8c88222cd3c72c02e01f34a248504bb95c175b107c10"
+    manifest_sha256 "530e03511261dd050ab7a7fecd753847f7239e35834dfac28e374c8d405e54f8"
+    sha256 cellar: :any, arm64_golden_gate: "2bd555454ba662dd8869c018a808f249d4347494ef3752d078d8e3d9658960b1"
+    sha256 cellar: :any, arm64_tahoe:       "202b04d8d54f85282004599fee112613e7b5e8a644cdf212409602801fbd7a7a"
+    sha256 cellar: :any, arm64_sequoia:     "d1d1531c5d35f1a8235397ac472b6c3ae5cd4b6a0ddfdd2020351fa8e969bac1"
+    sha256 cellar: :any, arm64_linux:       "be85e0ef5e6d4b8c1bd622f84eb99bac4e449f7cfb227d7f0e9bd8f2c9a8dc92"
+    sha256 cellar: :any, x86_64_linux:      "88f9a3b5e18dbdc2d14a0adf2bc29bc4a56c7d0dd006b95dea37f3d837d2f924"
   end
 
   depends_on "pkgconf" => :build # for rfc3161-client
