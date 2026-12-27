@@ -6,12 +6,12 @@ class Io < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "edb97b15307f1c0ba9f96ddd1f5b8155e745a8dc4f5b604e26eda4eedf6372a9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e1ee1a4b695132db79544ea222db52dfdb5e73404560dffe8e64e7bc4e13957"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e1ee1a4b695132db79544ea222db52dfdb5e73404560dffe8e64e7bc4e13957"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e1ee1a4b695132db79544ea222db52dfdb5e73404560dffe8e64e7bc4e13957"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "919860d3c08ba5dcfd0152e8cffb0e25dfe5f8a5cdb1256dbd74be9ca3a943a3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "919860d3c08ba5dcfd0152e8cffb0e25dfe5f8a5cdb1256dbd74be9ca3a943a3"
+    manifest_sha256 "3a5eaced87ac818eec1c08a678f937722e83b2be658b2619545ac3d9deec2d4e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fc44038567f2d3e43fba1b9946b34c09de277bf7c9aa48fded0d8e5ac8d2b11c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc44038567f2d3e43fba1b9946b34c09de277bf7c9aa48fded0d8e5ac8d2b11c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc44038567f2d3e43fba1b9946b34c09de277bf7c9aa48fded0d8e5ac8d2b11c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "26666efdb3bfed7ac04c59cca01a9693d7a815dac48c399563aa3c9278b4bf69"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "26666efdb3bfed7ac04c59cca01a9693d7a815dac48c399563aa3c9278b4bf69"
   end
 
   depends_on "lld" => :build
