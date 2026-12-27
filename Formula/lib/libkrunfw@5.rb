@@ -13,6 +13,15 @@ class LibkrunfwAT5 < Formula
     regex(/^v?(5(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    manifest_sha256 "5090ffb388fc0b7e40317184ed87d39be51c2fb7b303049e32285c9116cc5c0f"
+    sha256 cellar: :any, arm64_golden_gate: "23acd5b75bee1403fba4f09e6ec8a245e3be161fd0a1ba19844a529709a33e0f"
+    sha256 cellar: :any, arm64_tahoe:       "4a57790ef597ca1657a6f5ffb99c95035d3ad00db09d2715d62439e29ec59875"
+    sha256 cellar: :any, arm64_sequoia:     "83f47642b1b8270cd65d61423fd1cdee6a6d8459820961187b44f0cc385c6236"
+    sha256 cellar: :any, arm64_linux:       "66e8b8ac3f3bb79732cf701a9652d06bc184b8d1937bb3bdceec0b01a4fe79ea"
+    sha256 cellar: :any, x86_64_linux:      "4371be9741cdada1f28a72aab5091554a207b5b280d005537de2126b5e9f8f32"
+  end
+
   keg_only :versioned_formula
 
   depends_on "python@3.15" => :build
