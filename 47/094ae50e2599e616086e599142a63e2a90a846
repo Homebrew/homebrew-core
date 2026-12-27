@@ -1,0 +1,14 @@
+Formula/c/cargo-udeps.rb
+  h_9df9c32c3f321d 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "47094ae50e2599e616086e599142a63e2a90a846",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
