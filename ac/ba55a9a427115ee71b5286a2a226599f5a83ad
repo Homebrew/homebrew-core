@@ -1,0 +1,14 @@
+Formula/f/fselect.rb
+  h_9df9c32c3f321d 21,25-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "acba55a9a427115ee71b5286a2a226599f5a83ad",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
