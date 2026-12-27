@@ -64,7 +64,7 @@ class GlbindingAT2 < Formula
         glbinding::Binding::initialize();
       }
     CPP
-    open_gl = OS.mac? ? ["-framework", "OpenGL"] : ["-L#{Formula["mesa-glu"].lib}", "-lGL"]
+    open_gl = OS.mac? ? ["-framework", "OpenGL"] : ["-L#{formula_opt_lib("mesa-glu")}", "-lGL"]
     system ENV.cxx, "-o", "test", "test.cpp", "-std=c++11",
                     "-I#{include}", *open_gl,
                     "-L#{lib}", "-lglbinding", *ENV.cflags.to_s.split
