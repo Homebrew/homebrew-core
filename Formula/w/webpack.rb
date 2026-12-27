@@ -1,8 +1,8 @@
 class Webpack < Formula
   desc "Bundler for JavaScript and friends"
   homepage "https://webpack.js.org/"
-  url "https://registry.npmjs.org/webpack/-/webpack-5.114.3.tgz"
-  sha256 "625bcb985245599960f4541c8f3c1e1fe768070c70cb71ef2e5ec83cfd7a9788"
+  url "https://registry.npmjs.org/webpack/-/webpack-5.114.4.tgz"
+  sha256 "9154048cee82a8b8e268ed82dda55d5c80271590a07d7e572e2120075eeb088e"
   license "MIT"
   head "https://github.com/webpack/webpack.git", branch: "main"
 
@@ -18,8 +18,8 @@ class Webpack < Formula
   depends_on "node"
 
   resource "webpack-cli" do
-    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-7.3.4.tgz"
-    sha256 "9ce2c14ba0a7f9eae2af0f8c71d5ba1a4731134c7fd6a4647915a4775cb0bbe6"
+    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-8.0.0.tgz"
+    sha256 "c7a4d34c2fa95dce5606daf99295eef900d130a3be4f41beeed73de7f8a5c02c"
 
     livecheck do
       url :url
