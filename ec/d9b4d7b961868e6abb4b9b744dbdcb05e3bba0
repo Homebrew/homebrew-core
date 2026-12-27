@@ -1,0 +1,14 @@
+Formula/t/tuicr.rb
+  h_9df9c32c3f321d 21-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ecd9b4d7b961868e6abb4b9b744dbdcb05e3bba0",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
