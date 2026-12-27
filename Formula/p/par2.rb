@@ -1,8 +1,8 @@
 class Par2 < Formula
   desc "Parchive: Parity Archive Volume Set for data recovery"
   homepage "https://parchive.github.io"
-  url "https://github.com/Parchive/par2cmdline/releases/download/v2.0.0/par2cmdline-2.0.0.tar.bz2"
-  sha256 "93b8403d6304bcfbfe5bc5a619099496bfe3510c48b73dae6c26127eeaa91cbb"
+  url "https://github.com/Parchive/par2cmdline/releases/download/v2.1.0/par2cmdline-2.1.0.tar.bz2"
+  sha256 "da77176599501ab889d9609488872e51e998634186803212679eb6c6b281b360"
   license "GPL-2.0-or-later"
   head "https://github.com/Parchive/par2cmdline.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Par2 < Formula
   end
 
   bottle do
-    manifest_sha256 "22bce848b0b0b7f9e26b46bbd201d8e799be0e9ffae0332bc7e8e92d1db86acd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b9d6252add89cda91cb8cf9eac9346edef079c79a1c44d62b413d60af5d4d16"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93652d2a76d6096ee2ae582e4ec62b052ba0f1a335c02c37ecce282c5fb2dc5c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0fb11a7b04831ac7dd90ad7fee4281661f9d86ef0bf12caaf3743d3b3b616124"
-    sha256 cellar: :any,                 arm64_linux:       "b6535e6a5d924971215a643ee27b10532c0911241c8e6433746c81261cf25abf"
-    sha256 cellar: :any,                 x86_64_linux:      "02c908249a4ecdec1c6d65a81cf946ab637eb86835dbf9bc31b120fd8828f886"
+    manifest_sha256 "56faf315d69d6e870dc37040cdbe5c42a9c96186fa13c8859cbd9791a6000020"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "38ed0d1ca3c8e2eedd3e2086706249c003d10e6d49e446f8b8efd264f8a78631"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eeaa9ddf6163782ef28b8614889e7035fe6d059dd1a8ff1b8d62c10d1cd90737"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3088d4a217f8e8ada6fd812e3c407d9cf3f7a44f90ebbc1fe8671848df9a1628"
+    sha256 cellar: :any,                 arm64_linux:       "a434051c3b3b8ebc39875e9f677cd285191625294a32f6e9896e5b6f373d6a63"
+    sha256 cellar: :any,                 x86_64_linux:      "6eb4ecfea7cd43ab561dc2d2cfa0f69e3a683f750d298f30a006f45cbd5caa9b"
   end
 
   depends_on "cmake" => :build
