@@ -1,8 +1,8 @@
 class Kubeshark < Formula
   desc "API Traffic Analyzer providing real-time visibility into Kubernetes network"
   homepage "https://kubeshark.com"
-  url "https://github.com/kubeshark/kubeshark/archive/refs/tags/v53.6.0.tar.gz"
-  sha256 "b613c35a7c955b681e8517d9608c5ef28f429f72632020a4241df1428c7444c8"
+  url "https://github.com/kubeshark/kubeshark/archive/refs/tags/v53.7.0.tar.gz"
+  sha256 "546133e2eb0b0e4063e4f8cc8e30bd62b08f8a4fbd769b24c714e47c0cd54116"
   license "Apache-2.0"
   head "https://github.com/kubeshark/kubeshark.git", branch: "master"
 
@@ -15,12 +15,12 @@ class Kubeshark < Formula
   end
 
   bottle do
-    manifest_sha256 "14dc33aae1ddaa8d7e8d5bdfdb00ef566a0480a159c867669e8ffc1dbf26d780"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5868c967311e7989ca6b8dc837dbf766936be4c1d3c97e5834ba9c86bcfe474c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3650fd082d8d4ce6d12f50d11ff23eda6e28b4a1401a8c85850688d1135819b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ccc1203f3b3a18e2985c67da13f76ed7addbde1f5e18d03e489105d34262fdb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f512b8f6ce987083895aff48cb71d1f63a6ccefbe76c4b27845805330a3dec36"
-    sha256 cellar: :any,                 x86_64_linux:      "95dc8de170d1112a46be6dfb4ad011ca02c75f1ec2a1367a9cd5b8971602c95f"
+    manifest_sha256 "5e0d8d6a8be49b25c075ef2a7b6a6616ed90de584f0521b0f722305881cd7eb2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88681156cd89efee88cd4dfbe4faeffac937ec33e602e6f47e82f5ff85a0b9e1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7040043136055b76fca5de1783b6a07ad9e173ae8101315f31cd3a67104c3e1f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "65b1ca8b80a5ddb44c56337e4790b15a69c1da0c2687227bd77c2ead1b49aedb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6b5b076c352e410e1119271765a381a1e6858bc8b99c90ce3dada66733cbfa65"
+    sha256 cellar: :any,                 x86_64_linux:      "0486a7ef24de77a6256ff7b6b803e62bee3bbe61346b0d23078883914b4cb945"
   end
 
   depends_on "go" => :build
