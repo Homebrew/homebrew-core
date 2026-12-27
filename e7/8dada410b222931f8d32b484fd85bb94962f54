@@ -1,0 +1,14 @@
+Formula/n/nx.rb
+  h_9df9c32c3f321d 4-5,20-21,27-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e78dada410b222931f8d32b484fd85bb94962f54",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
