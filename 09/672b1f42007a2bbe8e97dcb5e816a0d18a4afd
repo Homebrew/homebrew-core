@@ -1,0 +1,52 @@
+Formula/c/cargo-c.rb
+  h_9df9c32c3f321d 26
+Formula/c/cargo-clone.rb
+  h_9df9c32c3f321d 29
+Formula/c/cargo-outdated.rb
+  h_9df9c32c3f321d 22
+Formula/c/cargo-udeps.rb
+  h_9df9c32c3f321d 21
+Formula/c/cargo-update.rb
+  h_9df9c32c3f321d 23
+Formula/e/eza.rb
+  h_9df9c32c3f321d 24
+Formula/f/fselect.rb
+  h_9df9c32c3f321d 21
+Formula/g/git-absorb.rb
+  h_9df9c32c3f321d 24
+Formula/g/git-xet.rb
+  h_9df9c32c3f321d 27
+Formula/g/gitg.rb
+  h_9df9c32c3f321d 46
+Formula/g/gitlogue.rb
+  h_9df9c32c3f321d 22
+Formula/g/gittype.rb
+  h_9df9c32c3f321d 22
+Formula/g/gnome-builder.rb
+  h_9df9c32c3f321d 39
+Formula/l/lux-cli.rb
+  h_9df9c32c3f321d 27
+Formula/lib/libgit2-glib.rb
+  h_9df9c32c3f321d 30
+Formula/p/prr.rb
+  h_9df9c32c3f321d 21
+Formula/p/pygit2.rb
+  h_9df9c32c3f321d 24
+Formula/r/rust.rb
+  h_9df9c32c3f321d 96
+Formula/s/sem-cli.rb
+  h_9df9c32c3f321d 21
+Formula/y/yek.rb
+  h_9df9c32c3f321d 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "09672b1f42007a2bbe8e97dcb5e816a0d18a4afd",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
