@@ -15,12 +15,13 @@ class Dpkg < Formula
   end
 
   bottle do
-    manifest_sha256 "ad40bf3c174ee2aa5492dffd2fa1218f4e89a245805184bee51c9a0c79bdca6f"
-    sha256 arm64_golden_gate: "006104df9008756d2ef443fa5e61932716995233e6a1d04d26afaafe9c48638d"
-    sha256 arm64_tahoe:       "a499509fd23f412c6fb65a00f44296207d98a1d435133a98c4878b484be9ccc3"
-    sha256 arm64_sequoia:     "08c34d640bb28d6aea83438a13ca50e31d03e62bfc567edfb77218a9ec6c6d93"
-    sha256 arm64_linux:       "735939b62c5d5b9e10fa8339f73c6377d6d58535f0fdf3c9949d66f50da6a626"
-    sha256 x86_64_linux:      "8f4ce201df665c2409c9c2bdb27fdf5d21dda7b4f0f650481765539aa667aba7"
+    rebuild 1
+    manifest_sha256 "f9ab6aa338eb47d5d63e04bef5ab9dadcd59e41d99677358546ec97aa3819df2"
+    sha256 arm64_golden_gate: "8ad3cb94c3a92643cfe9d7594bd38e422b8ddbe9c17f7d9efcbb461c84b7f80b"
+    sha256 arm64_tahoe:       "d3e5e0a5320a78b8fe8c8746980c36cd8ff155af4281a13223fd1f344815e9de"
+    sha256 arm64_sequoia:     "6aa0a8ddd503d61c6da079b8fa88d01b8c8b989a919f876c097eabf182384e4c"
+    sha256 arm64_linux:       "19df9cdda75e445fa161380763f9d02b613f2cfd7c72b1bf5c877c372a15dd6c"
+    sha256 x86_64_linux:      "6c27816d0af358db4b71e486ccb41a7b86ea2f7c520f039c718ccb27187cac2a"
   end
 
   depends_on "gettext" => :build
