@@ -1,0 +1,14 @@
+Formula/g/gitg.rb
+  h_9df9c32c3f321d 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "827cdd543d4d9cf320b91fd0c09980a9532cc9c4",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
