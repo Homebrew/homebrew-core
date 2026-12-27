@@ -1,6 +1,6 @@
 class DesktopFileUtils < Formula
   desc "Command-line utilities for working with desktop entries"
-  homepage "https://wiki.freedesktop.org/www/Software/desktop-file-utils/"
+  homepage "https://wiki.freedesktop.org/Software/desktop-file-utils/"
   url "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.29.tar.xz"
   sha256 "661f225be4c667abc4962f075717db4252b63c84480f6d37b26050d029da8fa0"
   license "GPL-2.0-or-later"
