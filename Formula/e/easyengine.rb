@@ -1,17 +1,17 @@
 class Easyengine < Formula
   desc "Command-line control panel to manage WordPress sites"
   homepage "https://easyengine.io/"
-  url "https://github.com/EasyEngine/easyengine/releases/download/v4.16.1/easyengine.phar"
-  sha256 "8ecf5676eceea2f084b8535ff583e9b0fd92ec441733ea6609220d83ee34486d"
+  url "https://github.com/EasyEngine/easyengine/releases/download/v4.16.2/easyengine.phar"
+  sha256 "43863dd71ea3bcdff1b47ffea96331cf6316f09bc78353af87a29f912bfb4073"
   license "MIT"
 
   bottle do
-    manifest_sha256 "b8a95ce601801cfd91c5cf1f60460341e2b51c86a7a34d62eb61590b19ec4982"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29ae569dd298d4fba1c7ace986f9f78adf584d5c6740108e9d1d8424b5e5b183"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29ae569dd298d4fba1c7ace986f9f78adf584d5c6740108e9d1d8424b5e5b183"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "29ae569dd298d4fba1c7ace986f9f78adf584d5c6740108e9d1d8424b5e5b183"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e6c128cdc820481b6994aa2d5fe30f44cf763e7b95f0f5517d62566f8aba55a6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e6c128cdc820481b6994aa2d5fe30f44cf763e7b95f0f5517d62566f8aba55a6"
+    manifest_sha256 "62510f3ea3e136892bb36aa42bff3756c428650b4b6e341ab4545950740090dd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d31d72de55bf026935822b5302705569055150dd14c8d11c17b7c7481854f0e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d31d72de55bf026935822b5302705569055150dd14c8d11c17b7c7481854f0e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d31d72de55bf026935822b5302705569055150dd14c8d11c17b7c7481854f0e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "47d6d084fb13c91d4f1e80d7e035d70ba4f0706d2f6563f17e0c88b1e816a89a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "47d6d084fb13c91d4f1e80d7e035d70ba4f0706d2f6563f17e0c88b1e816a89a"
   end
 
   depends_on "dnsmasq"
