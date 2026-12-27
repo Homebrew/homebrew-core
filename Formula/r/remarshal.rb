@@ -3,19 +3,18 @@ class Remarshal < Formula
 
   desc "Convert between TOML, YAML and JSON"
   homepage "https://github.com/remarshal-project/remarshal"
-  url "https://files.pythonhosted.org/packages/26/6b/9817fbf9cabb8914313c546b5d55653148a7dbe612a8dbaa992d05a6dff7/remarshal-2.1.4.tar.gz"
-  sha256 "510caa7f2aa48437e8fa6a316782bbec5235f3fad09f20ae246e4e372a53902d"
+  url "https://files.pythonhosted.org/packages/4b/7d/bac195ebe0464907c75f81b69f03c3c8e10ba6af5791dac7c337f12ee7b2/remarshal-2.1.5.tar.gz"
+  sha256 "4e1283b7f8be4a6ea76cae078c4096c1c66b4feacae91d6b7ac7e1563965c935"
   license "MIT"
   head "https://github.com/remarshal-project/remarshal.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "1333855aac1eaa2ee647699d97a1269e391aab1c54ecad00675175b13a620e57"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b6c25d2667bd00593415155fa5a8a80ddc22b4ebfacefc870dd448ed9219698"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c27c6585ced0c8ba2d95be74405e5b8dfbd98fa94931a0e9e6727717e0cb82ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1f4122c3ddc738739c1f62a834bb9e8ea4db8d5e60f1f3a1aceaca9b67903102"
-    sha256 cellar: :any,                 arm64_linux:       "2d89bf9164c508b1bb8847355735fb63f21b488ceb09e2cf5f6921897cdb947a"
-    sha256 cellar: :any,                 x86_64_linux:      "68366c4cbeab6c302cd31706c72953624361642eeb564d78cd2ea7798c7ce50b"
+    manifest_sha256 "629e067469dbd9c6ca38a1919c05000731937c4070abb6cc484be2cfd56da826"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9e6e900865b1a4abf0b255ede93d7318cdd4fa4628dab68b4fd674e8f22d2b62"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a4171db706130210b8c3cd1b763b0f4e77890a2f13a1692f13e22968683801d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6840c191c8dad1ed4c056937faa97a3f548e7074183bf1c36d95447f9d428bbc"
+    sha256 cellar: :any,                 arm64_linux:       "eaba6f35d6625d3ba63f095137bb590bd3a02779adfa71a1adda43e660f5b119"
+    sha256 cellar: :any,                 x86_64_linux:      "d174b77260b8188f7b9c684b14bd4b648073eedfe4425b2b44475f4a0d32329c"
   end
 
   depends_on "python@3.15"
@@ -45,8 +44,8 @@ class Remarshal < Formula
   end
 
   resource "termcolor" do
-    url "https://files.pythonhosted.org/packages/46/79/cf31d7a93a8fdc6aa0fbb665be84426a8c5a557d9240b6239e9e11e35fc5/termcolor-3.3.0.tar.gz"
-    sha256 "348871ca648ec6a9a983a13ab626c0acce02f515b9e1983332b17af7979521c5"
+    url "https://files.pythonhosted.org/packages/ec/5c/8e81131dd555c64be29dd764533d6ad6ea716416f0c8818bf11d2ab87516/termcolor-3.4.0.tar.gz"
+    sha256 "06089fbd67abe6b4b3547771a2119880ddec0da03b2649c4462d2b9a94b05af5"
   end
 
   resource "tomli" do
@@ -55,13 +54,13 @@ class Remarshal < Formula
   end
 
   resource "tomlkit" do
-    url "https://files.pythonhosted.org/packages/94/96/e07752635b98536177fa1f37671c8f3cdde2e724c6bcf6034b2cfb571565/tomlkit-0.15.1.tar.gz"
-    sha256 "e25bbf38843005246210a12982776f27f99cb9be67160e14434d0c0d21ee1e97"
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
 
   resource "u-msgpack-python" do
-    url "https://files.pythonhosted.org/packages/36/9d/a40411a475e7d4838994b7f6bcc6bfca9acc5b119ce3a7503608c4428b49/u-msgpack-python-2.8.0.tar.gz"
-    sha256 "b801a83d6ed75e6df41e44518b4f2a9c221dc2da4bcd5380e3a0feda520bc61a"
+    url "https://files.pythonhosted.org/packages/cc/c2/8a6d3a0427d5d46aca3b617fa2ca1672d4b490555bd4bfd1375b5f84fe0d/u_msgpack_python-2.9.0.tar.gz"
+    sha256 "3f632940c2db108d71210795463e249b47e89a08eec0d54a5cdc1a202505ede9"
   end
 
   allow_network_access! :build
