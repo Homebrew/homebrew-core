@@ -6,15 +6,15 @@ class Dvc < Formula
   url "https://files.pythonhosted.org/packages/13/1e/957a50eab8af18a5837bf47f148b90dac36650150faca840d5c020272098/dvc-3.67.1.tar.gz"
   sha256 "0a941016a10ac8c99b5342e5a964c9bff29c191f7b3539ff3e04910d828f82ab"
   license "Apache-2.0"
-  revision 23
+  revision 24
 
   bottle do
-    manifest_sha256 "9c454f42655ccd073cfb56417898801417394317e1344efba1b45910ece85811"
-    sha256 cellar: :any, arm64_golden_gate: "ac22f93a68125bf1ae0d9fa85b36e1ef0132c69a4bacd4f6b59c88d434fe771b"
-    sha256 cellar: :any, arm64_tahoe:       "bbc0c96406371db039376b66a99a40dab9c8b15ca7bb751122959af2797dfdab"
-    sha256 cellar: :any, arm64_sequoia:     "84d0da56cb7d0da98f88df2d6f79c877dd1b60eb599a0c8f4f5b6187cdca4b4e"
-    sha256 cellar: :any, arm64_linux:       "1eb0cd664057c48ff6c856f0c55e709bc60e7aaf595592d5d5d15cd40bfd5ae5"
-    sha256 cellar: :any, x86_64_linux:      "4ed4c7d748a45f70414b21c2c99dbadfb80148dab9c17ef3dfb4cfd0acd2d8ff"
+    manifest_sha256 "caf6e3cdce935eba51b5f4a5463a283195a0ea8f499f257431ef509f904684c1"
+    sha256 cellar: :any, arm64_golden_gate: "62912b32f2219cdf302c38978a900b280096c5c7cb22c2ea7f4ccb09cf28a5e7"
+    sha256 cellar: :any, arm64_tahoe:       "e1d4849b3a737a2ffec63013ec6e2d3db8fdc988fe18dbed4bc0f807a15a0e1e"
+    sha256 cellar: :any, arm64_sequoia:     "092e4b72c08311d0ff884793b45caddc7a38c9a7f3ed7385382cb3c38a3a0b43"
+    sha256 cellar: :any, arm64_linux:       "bab6e65f15cd561cbbe2da35db18e9353aa8fe46c1854c2bd4c0a29b28a26bc3"
+    sha256 cellar: :any, x86_64_linux:      "fe3be447846c177bec22040ffd29a65ef1c687cbc5af5daf28ea824407310dc6"
   end
 
   # `pkgconf` and `rust` are for bcrypt

@@ -4,7 +4,7 @@ class Baysor < Formula
   url "https://github.com/kharchenkolab/Baysor/archive/refs/tags/cpp-0.9.0.tar.gz"
   sha256 "d495e85207a5961bfb4e937f8833973b4230d10b54f883df25e778d9414b2d5c"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/kharchenkolab/Baysor.git", branch: "cpp"
 
   livecheck do
@@ -13,12 +13,12 @@ class Baysor < Formula
   end
 
   bottle do
-    manifest_sha256 "45170002208637ec73b7a7b8adf45b3bb120773bbc9f789d671b22548d969ade"
-    sha256 cellar: :any, arm64_golden_gate: "8f006d8aa75998b1ba52dfea091863677777ad7186f5bac7fd7e5a9a0910eb6e"
-    sha256 cellar: :any, arm64_tahoe:       "b7ddf651a44519c6eb0987c9df48852a529bc72b3f551dede8d724531fb66234"
-    sha256 cellar: :any, arm64_sequoia:     "09df3493765d46b1f73f84e02fafaedb0e65fdfbdfa2c98208caf91135e37040"
-    sha256 cellar: :any, arm64_linux:       "f740545e7a63200cab7e205b2abb8b35175ccb9822fd6f448ee2eab59692497f"
-    sha256 cellar: :any, x86_64_linux:      "1e1ef48028875d03530942d3da4da979c0820e9322c7a187a01658cf609a91cf"
+    manifest_sha256 "492ee1e5fd91924479f33094ed7ac36dbc1873518a670c601489573160c25c88"
+    sha256 cellar: :any, arm64_golden_gate: "69d89d0b05df08154046495a80ed618d84b7160bdd113261ad227d811c2ac564"
+    sha256 cellar: :any, arm64_tahoe:       "ce283d6a2d90c2d408e98a2c6d82f5835f323e42dda865998a65fbbe958b34dd"
+    sha256 cellar: :any, arm64_sequoia:     "0325b6735460c7ab46733b4c307eb2c87c953dead00040af1a65fd3e00af6504"
+    sha256 cellar: :any, arm64_linux:       "b8a72d7765c9b181ec9f8b1ac8cfa539b28227ab162fc63d27434f10c9a555cd"
+    sha256 cellar: :any, x86_64_linux:      "1553e8d9281d67ee22adb5b0fc68e9836d9874d5280044cfafee13c8e498910c"
   end
 
   depends_on "cgal" => :build

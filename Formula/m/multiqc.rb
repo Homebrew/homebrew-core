@@ -6,15 +6,16 @@ class Multiqc < Formula
   url "https://files.pythonhosted.org/packages/af/a2/90e1b19ee65ec2619a4ff1767deefe32ba16c87f1363864778bd97ee5800/multiqc-1.35.tar.gz"
   sha256 "5a4aa6480e6def2f9c0af2893358bf7ec5c304d606ecf613cd25ddcd0e244e77"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/MultiQC/MultiQC.git", branch: "main"
 
   bottle do
-    manifest_sha256 "55e978287f643cf8abf46cba6c70e108f63a5ca5cce1a878aa543eb896813823"
-    sha256 cellar: :any, arm64_golden_gate: "ddd1f829e7e37572820db5f81e85c28b00a582be8478965929e2917829dc0bce"
-    sha256 cellar: :any, arm64_tahoe:       "4bdfbe32daf0a20958525b7e8cd2b6174641f3a3a6573229a797d45820c1ad15"
-    sha256 cellar: :any, arm64_sequoia:     "56f9a47bd27d9f59a2cda62e828ad2bc7e023e76ffe812024c5d0e9e8ef9bc40"
-    sha256 cellar: :any, arm64_linux:       "e8930e4f12c7cbda3c328e2e40bef1cc0d95d3b087a04c21ee19d4f8985121e8"
-    sha256 cellar: :any, x86_64_linux:      "1f1d7e448bbdd53f002994c09d786a1946a6b974f08c6e7755b1e12a556c88d2"
+    manifest_sha256 "ffce12b6084379af647762fb4d68c2ce77d31d99d65876dbfd2457704eca235f"
+    sha256 cellar: :any, arm64_golden_gate: "1a65c9dcd75330d677dbd269f7f8df6e7165980e926e7b0b7e5cbc0a6316a11b"
+    sha256 cellar: :any, arm64_tahoe:       "878bd03b60ec4749cf7848c079d21eb87ed5af29dda009228e32f4e0d40c6b8b"
+    sha256 cellar: :any, arm64_sequoia:     "2e6190f652abaef29f456df562d68a8ac190d6e07fc133748adb2fd6f6bb5f16"
+    sha256 cellar: :any, arm64_linux:       "7ead904f0439f9afc6158d43609c89358e49d6879936770fc2782192a2a4d48a"
+    sha256 cellar: :any, x86_64_linux:      "2cfd7f4312f60374b6b943626e02d54b7ec684b8ca5efd437c40728b63152a9d"
   end
 
   depends_on "cmake" => :build # for pyarrow

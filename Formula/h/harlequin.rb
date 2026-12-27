@@ -6,15 +6,16 @@ class Harlequin < Formula
   url "https://files.pythonhosted.org/packages/06/ab/8042af82e03ee1152792ac04e81124da66659283166c04dc712854987274/harlequin-2.18.0.tar.gz"
   sha256 "8b2797c945dbd5d96279eb9ac5028464d4d0b870f5d7beea7309309ccee802fd"
   license "MIT"
+  revision 1
   head "https://github.com/tconbeer/harlequin.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cb43feae74d8ecc4ccf5ad3389a82a5d9648124215a65c905579a3e1926e63c9"
-    sha256 cellar: :any, arm64_golden_gate: "d758f545bfd4d8eb663741a26dacc2eb698cb423ea977cee3da6ead07a5fde25"
-    sha256 cellar: :any, arm64_tahoe:       "6178b69acd0554785bacf7d7d44c4e71c27c1ce9ee40d1e802f6634a9a1e0b09"
-    sha256 cellar: :any, arm64_sequoia:     "4dba2a46195fe64e8493fdc7103551e9ff13eacd5df023a3a6c4c1e84c45e521"
-    sha256 cellar: :any, arm64_linux:       "3f024c1a4644cedae0d115b99ceae84597c3818ee05ac7e6dd863dc8e1097cf7"
-    sha256 cellar: :any, x86_64_linux:      "4f499f927a8ce18e50fde0d4480cb4475bf5409da00fb585f342b4ab8beaf2d5"
+    manifest_sha256 "be5eb0f543447e4fd3c89dcfae3306b165abe0b2482707da62c1c088ae7799d4"
+    sha256 cellar: :any, arm64_golden_gate: "61ee92a638cfd6a067dae084daf5449bcde546039ab6edb1e6b5c91a08a34058"
+    sha256 cellar: :any, arm64_tahoe:       "b1fa87b565627b897e2cbebbbd2892ab975b9f810278a0e8eda280d99176dedc"
+    sha256 cellar: :any, arm64_sequoia:     "019858456767d3e5a736c4925de9d45f9a689fd0fbb85d8fd9f4ffdc26a8290a"
+    sha256 cellar: :any, arm64_linux:       "682bfa49c8a298fa1917003f0a9c02bb13bc6a125fb0ca6200a17cc5d40ac5d2"
+    sha256 cellar: :any, x86_64_linux:      "79ad5a5236ac5e1cc2cc5997e366f2adf0ea4304b420bc637e3a9932cb4ca3ae"
   end
 
   depends_on "cmake" => :build
