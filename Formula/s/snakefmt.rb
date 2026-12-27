@@ -3,8 +3,8 @@ class Snakefmt < Formula
 
   desc "Snakemake code formatter"
   homepage "https://github.com/snakemake/snakefmt/"
-  url "https://files.pythonhosted.org/packages/de/31/f1dc8274909a0b83a348df09996a3661cb82f2e6d3a8167b515c00632ae0/snakefmt-2.1.1.tar.gz"
-  sha256 "f620cc535c4b2f95a133940f4b0c94247d3df38a29dac332367b53430d7e3181"
+  url "https://files.pythonhosted.org/packages/21/a1/2cc3d786de034da1070cfdb38e80ef0d408119796185c264a88fab8bd0ac/snakefmt-2.1.2.tar.gz"
+  sha256 "aecc7261f03ef765f212d70c16a3568efed251f72373dd693fd31528e5178f47"
   license "MIT"
   head "https://github.com/snakemake/snakefmt.git", branch: "master"
 
@@ -46,8 +46,8 @@ class Snakefmt < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
-    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pytokens" do
