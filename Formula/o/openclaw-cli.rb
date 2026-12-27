@@ -1,8 +1,8 @@
 class OpenclawCli < Formula
   desc "Your own personal AI assistant"
   homepage "https://openclaw.ai/"
-  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.19.tgz"
-  sha256 "10047c720d3a1bbca3ab59b1859136696153f164b9d9a900027dcc5ce931f245"
+  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.21.tgz"
+  sha256 "de4f506e8d3b5377493e4a5bf1e2976df55b5b89b1c2f34edf2a320243cc124b"
   license "MIT"
 
   bottle do
