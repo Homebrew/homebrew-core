@@ -1,25 +1,25 @@
 class Webpack < Formula
   desc "Bundler for JavaScript and friends"
   homepage "https://webpack.js.org/"
-  url "https://registry.npmjs.org/webpack/-/webpack-5.114.3.tgz"
-  sha256 "625bcb985245599960f4541c8f3c1e1fe768070c70cb71ef2e5ec83cfd7a9788"
+  url "https://registry.npmjs.org/webpack/-/webpack-5.114.4.tgz"
+  sha256 "9154048cee82a8b8e268ed82dda55d5c80271590a07d7e572e2120075eeb088e"
   license "MIT"
   head "https://github.com/webpack/webpack.git", branch: "main"
 
   bottle do
-    manifest_sha256 "53a754f82eff307976f42dede40ad003c2b55ac2928777b82f95ddc037378070"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21d7ef821f07d3d27d43715fab795ac85abef7a675e849d8d4a0eff2b322240f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21d7ef821f07d3d27d43715fab795ac85abef7a675e849d8d4a0eff2b322240f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21d7ef821f07d3d27d43715fab795ac85abef7a675e849d8d4a0eff2b322240f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ef10b042c9156dd524149b65bead95c6e0bebba5547bd0533455c971672a5b90"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ef10b042c9156dd524149b65bead95c6e0bebba5547bd0533455c971672a5b90"
+    manifest_sha256 "90d29c5503474ec355023f24707cb56d29b015054c14edbe865ab49dccd6e2d6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "34ea0b490d04a827e9c14f856d86c7074b32ebabd15a86b7d06213b15c1b8cc3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "34ea0b490d04a827e9c14f856d86c7074b32ebabd15a86b7d06213b15c1b8cc3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34ea0b490d04a827e9c14f856d86c7074b32ebabd15a86b7d06213b15c1b8cc3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "14f6ba078ec69afd40ededd484cffa8001c975aab8dcfe2fed8d6755e79d2082"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "14f6ba078ec69afd40ededd484cffa8001c975aab8dcfe2fed8d6755e79d2082"
   end
 
   depends_on "node"
 
   resource "webpack-cli" do
-    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-7.3.4.tgz"
-    sha256 "9ce2c14ba0a7f9eae2af0f8c71d5ba1a4731134c7fd6a4647915a4775cb0bbe6"
+    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-8.0.0.tgz"
+    sha256 "c7a4d34c2fa95dce5606daf99295eef900d130a3be4f41beeed73de7f8a5c02c"
 
     livecheck do
       url :url
