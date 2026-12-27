@@ -1,8 +1,8 @@
 class Fallow < Formula
   desc "Codebase intelligence for TypeScript and JavaScript"
   homepage "https://docs.fallow.tools"
-  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v4.0.1.tar.gz"
-  sha256 "ba2f126d78aea6fd586eaa247d6e0b27ecafd950012e20874891dcb265ac469c"
+  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v4.1.0.tar.gz"
+  sha256 "87e9fe7bb81b5f38a0678fd311ec5501a76534c7d1dc6842759fb184d847689d"
   license "MIT"
   head "https://github.com/fallow-rs/fallow.git", branch: "main"
 
@@ -57,7 +57,7 @@ class Fallow < Formula
 
     system "git", "init", "-q"
 
-    output = JSON.parse(shell_output("#{bin}/fallow --format json --quiet --no-cache", 1))
+    output = JSON.parse(shell_output("#{bin}/fallow --format json --quiet --no-cache --fail-on-findings", 1))
     assert_equal 1, output.dig("dead_code", "summary", "unused_files")
     assert_kind_of Hash, output.fetch("duplication")
     assert_kind_of Numeric, output.dig("health", "vital_signs", "dead_file_pct")
