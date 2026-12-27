@@ -1,0 +1,14 @@
+Formula/g/git-xet.rb
+  h_9df9c32c3f321d 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f210d0a64354e0143b38684f1b09eead7908baa7",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
