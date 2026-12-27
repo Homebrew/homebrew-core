@@ -1,8 +1,8 @@
 class Killport < Formula
   desc "Command-line tool to kill processes listening on a specific port"
   homepage "https://github.com/jkfran/killport"
-  url "https://github.com/jkfran/killport/archive/refs/tags/v2.0.4.tar.gz"
-  sha256 "cd0027e76015e2ce8fceebe6dee1dd711cabc752f13e03470697da0faa8b972b"
+  url "https://github.com/jkfran/killport/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "ca16926f7b9afd833a6590e5999e010905ca313c3d8d42ac6dc2bf0b10734a5f"
   license "MIT"
 
   bottle do
