@@ -8,9 +8,9 @@ class Umockdev < Formula
   head "https://github.com/martinpitt/umockdev.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4bb3f47bc93f50dc703086e16d2f23b362255af361bf4b3e781a81822174b3a8"
-    sha256 cellar: :any, arm64_linux:  "9a3cd07daa15874b01b833701f43c7627a04b303fd1998ff4833d0b917a11461"
-    sha256 cellar: :any, x86_64_linux: "b5f457cfb7fa6feebee62df0ec42300790aa3fdb2376cd3262266a9aa0356a64"
+    manifest_sha256 "4178af05079c4c35e7b19a048a23a5a9c7930a5f926f459456134558c434319d"
+    sha256 cellar: :any, arm64_linux:  "cb87c8351e63dc6bd391b2b09d7bff72d7f71569c278744f758fc44a5e2ca405"
+    sha256 cellar: :any, x86_64_linux: "161efcbc50fdbd879da3e3602a03d89768fa8501d42deb1f5835a072e31880dd"
   end
 
   depends_on "gobject-introspection" => :build
