@@ -7,12 +7,12 @@ class Mcpsnoop < Formula
   head "https://github.com/kerlenton/mcpsnoop.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6dac89bd4ce2b3bef8e5d18ec258701248efea8170257a93a8ad1c6415210ad1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ae4de467e597ce8d4a0794205e9a3b80cf280129eaf7cfae7a138a98ba56f6d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9ae4de467e597ce8d4a0794205e9a3b80cf280129eaf7cfae7a138a98ba56f6d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9ae4de467e597ce8d4a0794205e9a3b80cf280129eaf7cfae7a138a98ba56f6d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e8bcdce1d25a06cc2bbf308dbc9d1aae310289075f2306753622f0184b91f7c"
-    sha256 cellar: :any,                 x86_64_linux:      "44e87e20fc78721f30c3e34ff1d2b5939d484353f78254ccca41a1321631821f"
+    manifest_sha256 "a37947c7d73b8617a376a3428b72e5c71fe98aec1cc8602d974955fb4ee48f4e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ddf231ca4c8763ea21aa8e70cc58e25749452639d016763e26a029b19143492c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ddf231ca4c8763ea21aa8e70cc58e25749452639d016763e26a029b19143492c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ddf231ca4c8763ea21aa8e70cc58e25749452639d016763e26a029b19143492c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eac91f21cedda955c57e54a4f1a8ee6d25ea78d50786ed5888c527c2f83bc0c7"
+    sha256 cellar: :any,                 x86_64_linux:      "a82d075669e8e65d9e226db4b8482caf829e7ddef1ac70098ecd688e7852269d"
   end
 
   depends_on "go" => :build
