@@ -6,7 +6,7 @@ class MysqlAT84 < Formula
   url "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1.tar.gz"
   sha256 "e4b78afe83375e672f674662725049e17db17db2fb18060c64933e54e1ec6502"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
-  revision 1
+  revision 2
 
   livecheck do
     url "https://dev.mysql.com/downloads/mysql/8.4.html?tpl=files&os=src&version=8.4",
@@ -15,12 +15,12 @@ class MysqlAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "495fd843e21787b7c4c3533f055969de7c08c820ce967723c4f76819cf4a0c5b"
-    sha256 arm64_golden_gate: "f2717a65b9ac864d4109f3183dfde3e29473ca30912d189f54200ae5b8fa989d"
-    sha256 arm64_tahoe:       "1ffb361e61bdb939ac9e645ec183c284f6070d31c4c06ed320d833b0fc5faf3b"
-    sha256 arm64_sequoia:     "f856421720c2259dc66d84269b226124ef314d20e0bb1a4cefb777e07017ed4f"
-    sha256 arm64_linux:       "cfa8bb61d5ff826feca03adbe7090f8708933833897faad4d6e2c2e0946c06d8"
-    sha256 x86_64_linux:      "42c915fe32555ee6f1ebd717c39a2e31038905f162bc8c5794d5a34f81476b78"
+    manifest_sha256 "0f3fb723b86505edd5a8f290dee7e699f105ec0f0bfa423bd62376e81072c17c"
+    sha256 arm64_golden_gate: "31a679a58c67e8dec7d4505983b1f24ca859726dad597a971f973d68a370c645"
+    sha256 arm64_tahoe:       "a47f5a0e32ae8081bd92bef70347516f9d295bc6d34731e9271a37548def8696"
+    sha256 arm64_sequoia:     "f6ee489ba38ba08da0de74c96e31aa1e4beb46c9e0539ccd8d0ae4a083ff46b7"
+    sha256 arm64_linux:       "4d15b71ba01bbbe37e492772816146edba6f8cf3304e8bf41fb4fe4f00e3905d"
+    sha256 x86_64_linux:      "350e8ca3837c1dc137e3bc5a08abe70912ad362cf361ef725cd5d922102ea10a"
   end
 
   keg_only :versioned_formula

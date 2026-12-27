@@ -4,15 +4,15 @@ class PerconaXtrabackupAT80 < Formula
   url "https://downloads.percona.com/downloads/Percona-XtraBackup-8.0/Percona-XtraBackup-8.0.35-36/source/tarball/percona-xtrabackup-8.0.35-36.tar.gz"
   sha256 "a73a5e3e055075524968b116f9c2ca7c49eedcae88f7c5ef8227ba84ea3364b6"
   license "GPL-2.0-only"
-  revision 1
+  revision 2
 
   bottle do
-    manifest_sha256 "ca821f77cafbaab427abee286578ad572bd0a14982523a6a6d9928d83e4431f1"
-    sha256 arm64_golden_gate: "a7d4f2825392d1b8c3b82c5339c11928096f9d7d08716d6e2602292cbc1dd593"
-    sha256 arm64_tahoe:       "1c2ecc4d23bdde37bac9cb8fd8ce41afec7b4f45f18cc0642c5d490a5284875a"
-    sha256 arm64_sequoia:     "e62979bf7ec51682c2fff376259e0fe51399d19b5c9487bf8d05019958d48856"
-    sha256 arm64_linux:       "371cc73e27cb7112d436fa6d9c18c4a13c721549ffc647d4555a3d2d2a9dcb1b"
-    sha256 x86_64_linux:      "1bcc070d92f96347aab728152c015710854a4a662b144109e63b7f7e502faf73"
+    manifest_sha256 "3e079806c4a00eef38669a433f436ac63f5cbc361fe323aaf7ec0b5797218a71"
+    sha256 arm64_golden_gate: "ecd0ef44977f608e25afcffcc472e4773263935698c2814e3735af26b17c9af2"
+    sha256 arm64_tahoe:       "ad6978bcb97a985c83c6791deeb5b6fc43158710861e374e50385ec36bb9daeb"
+    sha256 arm64_sequoia:     "32f8f4a36cdd166acb561bfd56b2d6badf170d23e0b7a0948e440227dc06c058"
+    sha256 arm64_linux:       "3f239b8141ed4750a40dcae17a6aa2dad9410f2704c709efdd230e4098c65236"
+    sha256 x86_64_linux:      "fba35ac20e2ca8efde390297989d5daf66a8fc7cdfff2ed7618b031f6b83fd49"
   end
 
   keg_only :versioned_formula

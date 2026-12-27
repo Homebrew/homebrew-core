@@ -6,7 +6,7 @@ class MysqlAT80 < Formula
   url "https://cdn.mysql.com/Downloads/MySQL-8.0/mysql-boost-8.0.46.tar.gz"
   sha256 "dff4332ee7f8f37fc0516c66763600a22a81c8192c743c477b6484206e314f2f"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
-  revision 7
+  revision 8
 
   livecheck do
     url "https://dev.mysql.com/downloads/mysql/8.0.html?tpl=files&os=src&version=8.0",
@@ -15,12 +15,12 @@ class MysqlAT80 < Formula
   end
 
   bottle do
-    manifest_sha256 "35a9e8179589bfef51e8a124841f9cba91bfdf7ad6c1ad520c67777c60a58edc"
-    sha256 arm64_golden_gate: "d47564e7bfb71b6c03b8118558ea91c48b70f6d71793db2ee901431f9cc919c2"
-    sha256 arm64_tahoe:       "5a31a5f4cfe7dca3105c1b07d1228b1f71e44b01a92e40e8113371e8f2aecc46"
-    sha256 arm64_sequoia:     "4d8693266399992ad2948bd91f66924e2969101d97a0b3da6e7fb6ae559961b0"
-    sha256 arm64_linux:       "370495de0d40210abe2cb54a9d42952bee3e2ceb7bd267862885b8c2a2532cc9"
-    sha256 x86_64_linux:      "1994c01344ad028ecb7346ac667621d483daf2e9a358c9eb9092eb72d34ecbd1"
+    manifest_sha256 "d8f9c9e75d072a43537c4ba1dc037618c9e858e7e1368861820c097372917c5b"
+    sha256 arm64_golden_gate: "f943f81551728342401ed19ea7aad35217e6944ba15e9e0294035f497f772318"
+    sha256 arm64_tahoe:       "ce45285b58e07531365a6dba861082e40bad528f1b7e8b95fce09a84f7223283"
+    sha256 arm64_sequoia:     "b92ddd9bd8d800e5ac2d279a57a1b1db2c038c0bb4cb03c0080de97e5ee52862"
+    sha256 arm64_linux:       "813670c72f74f073a25ada35fe5b4e472c78a563903f87736601335ccb699a02"
+    sha256 x86_64_linux:      "c57fa016d6eeffcca95f6376940c332565f821e1ec81c43f0dad42a3d183407e"
   end
 
   keg_only :versioned_formula
