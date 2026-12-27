@@ -13,14 +13,13 @@ class Colima < Formula
   end
 
   bottle do
-    manifest_sha256 "7c54cd6287729f3e14c8f71f4169256f7f440342b2116e783d0184d369637b39"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca04c8325d83d475dad786b1e946b1aa7f2c9e19d81e1121ef29ffa431e65d87"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a9dfd1fa0a4aee62fef75974f39f174e4da774f7ba495c43dd0bcc23633381b8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56ea218ab2b408e940c4d690a547c082b5be3cd3cf581ddbfe0f3a0166434ae1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "c9ad2203b00fde63c5060b236277fcb8e041b8e78f325efc433b701a55a881c3"
-    sha256 cellar: :any_skip_relocation, sonoma:            "47bdc2c0e4c973fd07e0855800aca386d77db7d22063069210e32a5169e76209"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "49146e4d5b549033572324cc922404cd783951c11d725a31c8cdea1d38bd1aa0"
-    sha256 cellar: :any,                 x86_64_linux:      "e97b386468c0b511c53253c31a5f34cbfdf7bb976a5db656bcf31ebe90edbe63"
+    rebuild 1
+    manifest_sha256 "658b04899ad6ceb4399c7e0dbb77c6239a6a28cdff3a7409275f6cfb2034757c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d388fa204e8a0caa266a048cbb0ead7cfd8dc7b5a7ccb0f6955f02e7e924a28"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aa995e0f2fe5fac9cf833bdd8935cb2300911a0fa12fa53fadc5e4b891b73bac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b16a3728a2d0bab6d4048b0b5d827e22e6f65e87616565f9fab644aadb8fd70d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "010cf1f4021c06c2aca0c7d251cd6bd23aaeb55b06ae1e53650f38523b72d08b"
+    sha256 cellar: :any,                 x86_64_linux:      "ed778d36c165e0f7cb06657e5ccca0d23b112c94330c675de41447d220aa24c7"
   end
 
   depends_on "go" => :build
@@ -46,6 +45,7 @@ class Colima < Formula
   service do
     run [opt_bin/"colima", "start", "-f"]
     keep_alive successful_exit: true
+    stop_timeout 60
     environment_variables PATH: std_service_path_env
     error_log_path var/"log/colima.log"
     log_path var/"log/colima.log"
