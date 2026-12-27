@@ -1,16 +1,17 @@
 class CubejsCli < Formula
   desc "Cube.js command-line interface"
   homepage "https://cube.dev/"
-  url "https://registry.npmjs.org/cubejs-cli/-/cubejs-cli-1.8.27.tgz"
-  sha256 "3a0bff4e085669cb0e11dc62a407d819e8d0db69ee516bee8581eb6d977a1138"
+  url "https://registry.npmjs.org/cubejs-cli/-/cubejs-cli-1.8.35.tgz"
+  sha256 "39418de51eb27ce9dfe4d2cf81b60595014c3d2a49085c8d2e44f31125963120"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bf2d207c8f6a0111bbf19048518120fe813e26f29e1183053533e9742ac66d1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bf2d207c8f6a0111bbf19048518120fe813e26f29e1183053533e9742ac66d1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5bf2d207c8f6a0111bbf19048518120fe813e26f29e1183053533e9742ac66d1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "42f18f6e536b13f324cb895adab49ae86413930bc9c2dd793e43af6e1d2f65d4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "42f18f6e536b13f324cb895adab49ae86413930bc9c2dd793e43af6e1d2f65d4"
+    manifest_sha256 "ebc9857b013603d3e51804374c28113c85238382fa4d083978c7bf610ba2d6cc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a5b89eb425019bec9ac5164910bf4ac8704f33cdc7f7da86c27baf3cba840a6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a5b89eb425019bec9ac5164910bf4ac8704f33cdc7f7da86c27baf3cba840a6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a5b89eb425019bec9ac5164910bf4ac8704f33cdc7f7da86c27baf3cba840a6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d2d6339a8f20ca8a8e94af312362af9cba045814272dec80b892420365c673c2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d2d6339a8f20ca8a8e94af312362af9cba045814272dec80b892420365c673c2"
   end
 
   depends_on "node"

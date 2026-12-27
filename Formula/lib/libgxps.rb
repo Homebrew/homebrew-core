@@ -15,6 +15,7 @@ class Libgxps < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "5a89cc984355edf515e56ad50b3f5a2a8e1f3ededc1cd94ee8b58c1078f4056e"
     sha256 cellar: :any, arm64_golden_gate: "f1523d3e42f2d3fea406e39c50b91bd590a25a8d5a3ccd5850ba3867a5631937"
     sha256 cellar: :any, arm64_tahoe:       "edf7249cfe2f25f697df299831a0cfbd6d4fcf3803b1fcd3cfd7a9767e13e69a"
     sha256 cellar: :any, arm64_sequoia:     "898def3c3d5bca3f781362f31e01f7d70126eb9f6ece12187541f121072ba421"
@@ -49,6 +50,8 @@ class Libgxps < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Tell meson to search for brewed zlib before host zlib on Linux.
@@ -101,7 +104,11 @@ class Libgxps < Formula
       XML
     end
 
-    zip = OS.mac? ? "/usr/bin/zip" : formula_opt_bin("zip")/"zip"
+    zip = if OS.mac?
+      "/usr/bin/zip"
+    else
+      formula_opt_bin("zip")/"zip"
+    end
     Dir.chdir(testpath) do
       system zip, "-qr", (testpath/"test.xps"), "_rels", "Documents", "FixedDocumentSequence.fdseq"
     end

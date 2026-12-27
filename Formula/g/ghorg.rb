@@ -1,17 +1,18 @@
 class Ghorg < Formula
   desc "Quickly clone an entire org's or user's repositories into one directory"
   homepage "https://github.com/gabrie30/ghorg"
-  url "https://github.com/gabrie30/ghorg/archive/refs/tags/v1.11.17.tar.gz"
-  sha256 "edeed22b64898a8d2eacb6c6de85d8aa0a16bc762d546b56c7c06f722d46a040"
+  url "https://github.com/gabrie30/ghorg/archive/refs/tags/v1.11.19.tar.gz"
+  sha256 "80b561caf21e29f780756fa8c79800740c9fe0a2f4e8345cc0538ca2a8dfc725"
   license "Apache-2.0"
   head "https://github.com/gabrie30/ghorg.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6904ed2eac3d916d3816e5ef8153bc49eeea88e0738862a913e2cf2654b81356"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6904ed2eac3d916d3816e5ef8153bc49eeea88e0738862a913e2cf2654b81356"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6904ed2eac3d916d3816e5ef8153bc49eeea88e0738862a913e2cf2654b81356"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "719944dbb2616f4d845824182a7bcf75859eee385d54a750450d465481cf5645"
-    sha256 cellar: :any,                 x86_64_linux:      "1f5606e02ce8885e33b0852fb9d94a95fd476522c0343f5c5d0ebc9acab02fd0"
+    manifest_sha256 "3ea69c38e4a8701dcc41541bc682d295c5da77e9dd338a120debd7dc5ef9ec8e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c09c4878ed9efa5aa6a76c3548cf7a9f5d3ac79735d31981f25089dcb0650eb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c09c4878ed9efa5aa6a76c3548cf7a9f5d3ac79735d31981f25089dcb0650eb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c09c4878ed9efa5aa6a76c3548cf7a9f5d3ac79735d31981f25089dcb0650eb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "002c16da69fa97c66e96e6aa6b499c7e8863106b51902ab427a2670e34d8c01d"
+    sha256 cellar: :any,                 x86_64_linux:      "6025a491f68aa2fff1273a2ed300a9351566d6db4a439f0479a9f6f96e3cb7fe"
   end
 
   depends_on "go" => :build

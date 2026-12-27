@@ -6,6 +6,7 @@ class Pop < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "193a51493484e7626a1787bb599131c495345548ca42a2c15394988646e2dc92"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d61534133d1051db43b4ae91b9dedf2948634ac22f8717a5500ceef8957384a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "14e534422878d8bd5f21a115f639daaf9fe0b90f0b81fe8204fc481ec4b25463"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "14e534422878d8bd5f21a115f639daaf9fe0b90f0b81fe8204fc481ec4b25463"

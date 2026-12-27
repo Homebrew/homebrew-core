@@ -7,6 +7,7 @@ class Tsuzuri < Formula
   head "https://github.com/jaisuriya-11/tsuzuri.git", branch: "main"
 
   bottle do
+    manifest_sha256 "c851abb11d429c0cdcf0084ebdd1e8415e41cdf46d7accb74f6472d0a9cd4f3f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "302cb42d968393983986cf660964934f0ece39061e03c9d80c9751877be66b54"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "302cb42d968393983986cf660964934f0ece39061e03c9d80c9751877be66b54"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "302cb42d968393983986cf660964934f0ece39061e03c9d80c9751877be66b54"

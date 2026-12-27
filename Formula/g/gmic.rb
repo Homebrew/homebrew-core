@@ -1,8 +1,8 @@
 class Gmic < Formula
   desc "Full-Featured Open-Source Framework for Image Processing"
   homepage "https://gmic.eu/"
-  url "https://gmic.eu/get_file.php?file=source/gmic_4.0.7.tar.gz"
-  sha256 "f84b215f40cb00de37bff5ec801103af211679794c3602d39c5430dab76005de"
+  url "https://gmic.eu/get_file.php?file=source/gmic_4.1.1.tar.gz"
+  sha256 "75edac80b2ea682612fb59f746f27a699e63ea478a0ab4cc35548922508a53cc"
   license "CECILL-2.1"
   head "https://github.com/GreycLab/gmic.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Gmic < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_golden_gate: "bd1673487779c1a94ed846b5daeb57b2acecbc7f404fae4cdd6d15c66fb357e4"
-    sha256 cellar: :any, arm64_tahoe:       "a3c00ae7d0cab177418e689783cef4ea3c90652924bc283b54e2408ffeb2e4ee"
-    sha256 cellar: :any, arm64_sequoia:     "31f6732769d29af9490456eb8c04261c8354cf843f13035e8155d4023673ba7a"
-    sha256 cellar: :any, arm64_linux:       "666458ad5c98aa243ab59c4c2e766410188a3b911563283fb332fa564272e248"
-    sha256 cellar: :any, x86_64_linux:      "b0784e361b837561db7ca0969a215f83246cef17e9976d4112e21b018ca55890"
+    manifest_sha256 "b07b6d5712c319007cf6521483ba6ba968ddb52e9193b08f3b82873b18bc40ed"
+    sha256 cellar: :any, arm64_golden_gate: "97e94048dcd683a4d946ced57cbee57ae271730ae432d9d7feaf46ef04aa4479"
+    sha256 cellar: :any, arm64_tahoe:       "23b73ad4418a38c9e7a1c49de8d294758c93608f641eed67121ea9f3d5a5fa02"
+    sha256 cellar: :any, arm64_sequoia:     "b28d439313a862a1ca20f4ff47126fd9e3c7fcff37b0e4ebb9d2972e5aed1fe7"
+    sha256 cellar: :any, arm64_linux:       "f20dffe284d0e6384cdc24a6c74291d2efd6bc54386e5203677f4e70320f91bb"
+    sha256 cellar: :any, x86_64_linux:      "6b99a13a535929ac427c028d6c8ca96021128829abadc00cee84e21ec59d423d"
   end
 
   depends_on "cmake" => :build
@@ -40,6 +40,8 @@ class Gmic < Formula
     depends_on "libx11"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

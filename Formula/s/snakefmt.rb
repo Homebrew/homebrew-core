@@ -3,40 +3,41 @@ class Snakefmt < Formula
 
   desc "Snakemake code formatter"
   homepage "https://github.com/snakemake/snakefmt/"
-  url "https://files.pythonhosted.org/packages/13/d3/c414af23ff5377ee4203efb0a080c2954be232a121c8bb04b13ceaf46abe/snakefmt-2.1.0.tar.gz"
-  sha256 "6a6ce79ff5b0ee18888896cb1660eb888a41592dbc36dccfd2c4f2a161d6dd7f"
+  url "https://files.pythonhosted.org/packages/21/a1/2cc3d786de034da1070cfdb38e80ef0d408119796185c264a88fab8bd0ac/snakefmt-2.1.2.tar.gz"
+  sha256 "aecc7261f03ef765f212d70c16a3568efed251f72373dd693fd31528e5178f47"
   license "MIT"
   head "https://github.com/snakemake/snakefmt.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "90107909fe7ff8127b4494890450735a860ab1f0a2160133ea80c100236023ef"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef91dcaea544f7cf703497f6b40f303a430e4dcea297f4100e5d2121e61ab5b4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a8a8289150d325a996aa1859ac812e04ea77db1acb68f3c82f394cedbbf30d40"
-    sha256 cellar: :any,                 arm64_linux:       "18fa98c341363375e0a8079aba5377ed311ad3acafa465a002075f32466ad578"
-    sha256 cellar: :any,                 x86_64_linux:      "941cad09004c1b24eb4569cddd7d5cfa2f015ad4d292eb6db652962962cb70ca"
+    manifest_sha256 "e480f7caec258f29dd0b28ce8d8004d00c5a989bcd8aa954df6d9a458707d383"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be1f21b2dbfd1271308e6dc896933688b3b909425b2bab3b03f4e99a74182d03"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7a392d60581176f40d37cf3a31377062d016979bf3104862756b2fdd6d704a9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e1a705f2da37750ff66289060dfa507b17ae145dea2f892c0c0c81f6b0f1763"
+    sha256 cellar: :any,                 arm64_linux:       "d4f27a4b89016b9d898ea03e76c06531f69848cdf1e2c461ad84654cdba679be"
+    sha256 cellar: :any,                 x86_64_linux:      "1ec7dce9c8325bdba7a9d27e368a7af7704db3c5bbc5e4d03a18965cfb468d9b"
   end
 
   depends_on "rust" => :build # pytokens -> mypy -> ast-serialize
   depends_on "python@3.15"
 
   resource "black" do
-    url "https://files.pythonhosted.org/packages/f8/65/a9611a6ec0a8c88d86e59385da02d68d9533f7e86a05913d20c67be54029/black-26.10.1.tar.gz"
-    sha256 "5f9f83beae62437e060dafd53d7f1fc327e3d3494f74d72ee5c2b73eb90fc4e7"
+    url "https://files.pythonhosted.org/packages/ae/75/6e8df782e8cb88333caac12ec491cd45e350acb6829d6287015fa0f2257e/black-26.12.0.tar.gz"
+    sha256 "2b60cd9e63f3d3e792766392fcefc6319a5d061d087a923e4d794df908c53824"
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
-    sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "mypy-extensions" do
-    url "https://files.pythonhosted.org/packages/a2/6e/371856a3fb9d31ca8dac321cda606860fa4548858c0cc45d9d1d4ca2628b/mypy_extensions-1.1.0.tar.gz"
-    sha256 "52e68efc3284861e772bbcd66823fde5ae21fd2fdb51c62a211403730b916558"
+    url "https://files.pythonhosted.org/packages/d0/6f/43edf3be2748d0e40974a5ee046a8bb4c9961a4bdd3e7d5c6dcbf32d1af6/mypy_extensions-1.2.0.tar.gz"
+    sha256 "c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pathspec" do
@@ -45,8 +46,8 @@ class Snakefmt < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/80/a8/66d45abadff219e36e2a824181b8f6a67e7ed4572934d6252c71c29d5731/platformdirs-4.13.0.tar.gz"
-    sha256 "1aa0b0d3f224c1f07c295121e312a5a24a180d6ae5a8425ea1784b3e3863e9c0"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pytokens" do
@@ -55,9 +56,11 @@ class Snakefmt < Formula
   end
 
   resource "shfmt-py" do
-    url "https://files.pythonhosted.org/packages/ee/91/0ae8bbc703ac6779427fcdb40da7784b844278032f7896dbe54cb7e11e0e/shfmt_py-4.2.0.tar.gz"
-    sha256 "cf7842d69e9f787ce97503c1280e65417f2c08014d594018dda245fcba96ff51"
+    url "https://files.pythonhosted.org/packages/91/5e/3121a3f4232a7d1177a844395d28b3ad63a2f96261141da37ed17b2e4f8e/shfmt_py-4.3.0.tar.gz"
+    sha256 "a4b8d7f7deed0e20d06307662152a870334233fbcbe34c7886cc8ec99e98964d"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -10,10 +10,13 @@ class Epr < Formula
 
   bottle do
     rebuild 8
+    manifest_sha256 "8b60a15b84511b02b318ec8df8c15024fc9124f658c0ddc22469ca0b2737d729"
     sha256 cellar: :any_skip_relocation, all: "f51b3a6546519f864f1fa41ad5844033bcf1f41cb84a22a020555cb7644e8a9e"
   end
 
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

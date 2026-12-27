@@ -1,17 +1,18 @@
 class Skip < Formula
   desc "Tool for building Swift apps for Android"
   homepage "https://skip.dev"
-  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.21.tar.gz"
-  sha256 "5b46923ed3144d0e5c0db07f6b243be32c323299eac709b4711da5b71d5669b5"
+  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.29.tar.gz"
+  sha256 "5d7d2e2550cce1e35525b9d0c2189fb318d1e7db4a4f167735ccb963bbc78d24"
   license "Apache-2.0" => { with: "Swift-exception" }
   head "https://github.com/skiptools/skip.git", branch: "main"
 
   bottle do
-    sha256 arm64_golden_gate: "ddd711d533403b04ce5e3a6ba48ab555665c1a11934072113dc34872911a60c4"
-    sha256 arm64_tahoe:       "868e36a59efa6da54bee51631bda3397cf432df9d6d065ac47e1410e45d3673c"
-    sha256 arm64_sequoia:     "38baf84db4695685e75f0100961257571284eda4ef35fed613452280b1cf9ff8"
-    sha256 arm64_linux:       "951b4daa59c02db1e6c552dbca078ae5967e377ae5908c6413e7225f76bcffdc"
-    sha256 x86_64_linux:      "141055148963b68c2a06181ac52392862c901309fc42c38330c4fb18d432b59c"
+    manifest_sha256 "b3663678ea2b28c4b415af9ccf8e092881f35aa59bb4ee3617151e16cc27269e"
+    sha256 arm64_golden_gate: "4c13e34b0068896b3544ca3edbe2d729d27b7cfa1e93d7ba0d7f452b14303ffc"
+    sha256 arm64_tahoe:       "98dd16c8e84321797e4450902a53b3c370171361ed68a07545f6a2aa596f537e"
+    sha256 arm64_sequoia:     "3cf770ca3d5f563e73ca5e32c0b5a5008dd0b3b80e7c9c0a283319dbcad000a2"
+    sha256 arm64_linux:       "3dc067d262f1f4b60cd0ec11ced40b97b01372f1221af9f0eaa7cea075a71c7f"
+    sha256 x86_64_linux:      "f8634ab2d8f9d2c1afa2d43356c790ed7e38637e5332a9c1d0c9851834a1e4eb"
   end
 
   depends_on "gradle"
@@ -31,12 +32,18 @@ class Skip < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "--package-path", "skipstone", "resolve", "--disable-sandbox"
+  end
+
   def install
-    # FIXME: need to update brew as Swift 6.4.0+ doesn't use ld shim anymore
-    if OS.linux?
-      args = ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
-             ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
-    end
+    # Swift Build bypasses our compiler and linker shims, so use the native build system.
+    args = %w[--build-system native]
+    args += %w[--static-swift-stdlib -Xswiftc -use-ld=ld] if OS.linux?
 
     system "swift", "build", "--package-path", "skipstone", "--product", "SkipRunner", *args, *std_swift_args
     bin.install "skipstone/.build/release/SkipRunner" => "skip"

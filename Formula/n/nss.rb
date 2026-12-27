@@ -1,8 +1,8 @@
 class Nss < Formula
   desc "Libraries for security-enabled client and server applications"
   homepage "https://firefox-source-docs.mozilla.org/security/nss/index.html"
-  url "https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_133_RTM/src/nss-3.133.tar.gz"
-  sha256 "4d752526b9846a1d962588cfbd09b7cc2a4f6a4effbd9157d58a30e8a2573065"
+  url "https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_135_RTM/src/nss-3.135.tar.gz"
+  sha256 "47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819"
   license "MPL-2.0"
   compatibility_version 1
 
@@ -15,11 +15,12 @@ class Nss < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "32e9edd628d592b55049351c6b5d22bd1b7861522de5c3c7ae06335abecfbbe2"
-    sha256 cellar: :any, arm64_tahoe:       "1db797acdfe3bf4537e30ade265d6556fe80afb2085a3608609203928ac6f822"
-    sha256 cellar: :any, arm64_sequoia:     "bf93705a8dbe4ed57cec66a9550d9f8189690ae28da7ed642eb8e664f80da3b6"
-    sha256 cellar: :any, arm64_linux:       "34d766776388c7f971239f053af99f5043d6d801c7a44312151721c2dd8e8b98"
-    sha256 cellar: :any, x86_64_linux:      "c6e224826a0d27aac62a469369dd3c3cfff5ae73d73d4627ea544fba64d727d3"
+    manifest_sha256 "d351e4e61fff654dbe97b511deec9b09a32aa43f74cc9b02cbe087a877c89c3c"
+    sha256 cellar: :any, arm64_golden_gate: "6d3e93b35392feaa70e1b70b485f8ecce61165abb0281a196b535680089daced"
+    sha256 cellar: :any, arm64_tahoe:       "b862523dde74f473b097d45682c201ab4844dbde51b0488cd04b84659a232508"
+    sha256 cellar: :any, arm64_sequoia:     "b6ab72a82645f5efce3dbdda1ae4c811995e38ce39ccaaa92517d084471524c5"
+    sha256 cellar: :any, arm64_linux:       "8d85e29955d99508e393ba37069062c3bed4789c543e9f46de14de55acd3c0d5"
+    sha256 cellar: :any, x86_64_linux:      "21eb4043523e3031ef3a16be644fb874dd1877da9baad32f135217e65974a120"
   end
 
   depends_on "nspr"
@@ -32,6 +33,8 @@ class Nss < Formula
 
   conflicts_with "arabica", because: "both install `mangle` binaries"
   conflicts_with "resty", because: "both install `pp` binaries"
+
+  deny_network_access!
 
   def install
     # Fails on arm64 macOS for some reason with:
@@ -70,7 +73,14 @@ class Nss < Formula
 
     include_target = include/"nss"
     include_target.mkpath
-    Dir.glob("public/{dbm,nss}/*") { |file| cp file, include_target }
+    # Keep subdirectories such as `mozpkix`, which its headers include as `mozpkix/*.h`
+    Dir.glob("public/{dbm,nss}/**/*") do |file|
+      next if File.directory?(file)
+
+      target = include_target/Pathname(file).each_filename.drop(2).join("/")
+      target.dirname.mkpath
+      cp file, target
+    end
 
     lib.mkpath
     libexec.mkpath

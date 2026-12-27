@@ -1,17 +1,18 @@
 class Sendme < Formula
   desc "Tool to send files and directories, based on iroh"
   homepage "https://iroh.computer/sendme"
-  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.37.1.tar.gz"
-  sha256 "c06c3c250bca80c9bcac4650c8e4eb8db6e0b28261bacebac1df0c93b674e62a"
+  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.37.3.tar.gz"
+  sha256 "9721cc62d12c52828087b9dd2bf982380d4cc1cd95938535eb0be7416789e879"
   license "MIT"
   head "https://github.com/n0-computer/sendme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21678494bdaf39fd55b9efb2ab077a5d918af3f1fcb5ad9067ba424d171c1859"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1536807fb47ddb8e2b9db05c7ba5554f0220a2428ee3e841c3c6f9549145bf3b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0b857fd675f7ba1dda75ce99cec2a5c97970712d5783293c381c1e9ab383403"
-    sha256 cellar: :any,                 arm64_linux:       "0871823b7cfe6bf51e424862101502f43e57e21718c8148a65fd44f5523bf9d7"
-    sha256 cellar: :any,                 x86_64_linux:      "de29cfe60c2c32b54e06df95282057d807e65be70754657f2e48a9848169c077"
+    manifest_sha256 "6f1725beb47351052541d3f170119cd1e34ba2bb75301cede7431c9a5c2a254f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "43d90c16c5057b63391e7eda42946cec69a19259756981089a6ba6f5998eb7ea"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f483a92865d38bfc43ea1e26fc9f09166393969f2c3c812412d7863450fb85b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a8b374bf5ce83882cf8d626e3abbe1b3b8c45df2f8590591da3a388208f5e4c"
+    sha256 cellar: :any,                 arm64_linux:       "70e40d99701237eda92c5768b9848d1294858c44e826d226c0a4ca42610d66d6"
+    sha256 cellar: :any,                 x86_64_linux:      "0c6dddf236bdd5ca123c84add8421b42fa89ea902aa8cf13cc91c6bdbbbf0ccc"
   end
 
   depends_on "rust" => :build

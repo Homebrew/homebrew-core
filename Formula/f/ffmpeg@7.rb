@@ -1,13 +1,13 @@
 class FfmpegAT7 < Formula
   desc "Play, record, convert, and stream audio and video"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-7.1.5.tar.xz"
-  sha256 "de668509caf9e35e3cd162473441fdb29538c6d96ed080292b3cf9e6fc5d558f"
+  url "https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz"
+  sha256 "d1406dea139dba8b99409d78222272fe25fe30cc5dad7e11c70874f45e4ed17f"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  revision 4
+  revision 1
 
   livecheck do
     url "https://ffmpeg.org/download.html"
@@ -15,11 +15,12 @@ class FfmpegAT7 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "1675011a4fbea0f17c05b7e6cc42d18e05b920ab3276dd45819da6f373ea9e62"
-    sha256 arm64_tahoe:       "760367f9d153e6fd55374bc90b409bf1edd2203cd00f3da230b32bdcf3dc17c1"
-    sha256 arm64_sequoia:     "5e522552795adb85a2d3fb22b503380af11fda974998c84d8d08bd294203707a"
-    sha256 arm64_linux:       "5d49da2893495849295a2f20d27cd9b45685108bcfd58423f8a1ed4111983d2a"
-    sha256 x86_64_linux:      "49d1ff8e1c57c5c7ae4dd968458a391bdfb44677d0a179a2ca0c5731f068bf7c"
+    manifest_sha256 "e5ab58b9870b627bd3d375d873703dd724b4a5ab187f84fe884a9e7675f04cad"
+    sha256 arm64_golden_gate: "e18e8b74ded1da78b9e49788961f4e0b0ab7904cf226d5729d9c314b820344f2"
+    sha256 arm64_tahoe:       "caa3b548cad1436c69938f2af810863c1f6c6685dbc6b0b803588fed75b060e8"
+    sha256 arm64_sequoia:     "cf57f1b1536cfad3caeb2d8eb55c9385083c328a76572d905dfab670605ec909"
+    sha256 arm64_linux:       "0bffd70c32726d7c65cbfdbd860d420be3659fc1283d6e084a215076b4f79006"
+    sha256 x86_64_linux:      "7a0f98b97b40d6945dbb36dd1f12a2609a885f61422e0ee793ef18163423c99e"
   end
 
   keg_only :versioned_formula

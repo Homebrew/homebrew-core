@@ -2,19 +2,20 @@ class Filebeat < Formula
   desc "File harvester to ship log files to Elasticsearch or Logstash"
   homepage "https://www.elastic.co/products/beats/filebeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.6",
-      revision: "9c3843112456aa7984fc91d941139d4f78a34f1e"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   # Outside of the "x-pack" folder, source code in a given file is licensed
   # under the Apache License Version 2.0
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "00fdf841b69599858ee443086e44ca3b9f70f232924a3493b76332ef2cb9e253"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b6e78befc7af75a333df77d19e2f60379936f00ea4c66fdd293b4f09e4de7e58"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "028614873fe616ae323ab2c56ee743c75d727b1a1365808c29330bca79adb032"
-    sha256 cellar: :any,                 arm64_linux:       "f6dfee8fe2b2d436339da5cfa2e4e49d79e8d00cf76ac25a7eda7be25a9c0e91"
-    sha256 cellar: :any,                 x86_64_linux:      "ae16a987e08418b93a865393a787eb374cf1d812631bf8434c38e8189252611f"
+    manifest_sha256 "0f541ae4ebe207d9a4754e9c81be8b7b375469d1e9b581cfcbcca25ee1865cce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f7ed63d13273f45e8dc064c09ff7fc3d6fe4f1a3179183db39182240542a946c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d1996a70ea2cf99712f1d285e2bfe57aa4cc45dd2f11434a28d4ccf48511c24"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c20afda8d119171ff1c9f356c29b6e957b57deab2201c76f0003d09a48b4fefb"
+    sha256 cellar: :any,                 arm64_linux:       "a4bcf8d3cf96dc7df4c85aa2f26505e309135bf8d33f49493af21106614d2576"
+    sha256 cellar: :any,                 x86_64_linux:      "31402afde6beccf08077db36784c68892a2a842848e4feb18e1dbb62d02db6e2"
   end
 
   depends_on "go" => :build
@@ -88,20 +89,17 @@ class Filebeat < Formula
     (testpath/"log").mkpath
     (testpath/"data").mkpath
 
-    pid = spawn bin/"filebeat", "-c", testpath/"filebeat.yml",
-                                "--path.config", testpath/"filebeat",
-                                "--path.home=#{testpath}",
-                                "--path.logs", testpath/"log",
-                                "--path.data", testpath
+    with_test_process(bin/"filebeat", "-c", testpath/"filebeat.yml",
+                      "--path.config", testpath/"filebeat",
+                      "--path.home=#{testpath}",
+                      "--path.logs", testpath/"log",
+                      "--path.data", testpath) do
+      sleep 1
+      log_file.append_lines "foo bar baz"
+      sleep 5
 
-    sleep 1
-    log_file.append_lines "foo bar baz"
-    sleep 5
-
-    assert_path_exists testpath/"meta.json"
-    assert_path_exists testpath/"registry/filebeat"
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      assert_path_exists testpath/"meta.json"
+      assert_path_exists testpath/"registry/filebeat"
+    end
   end
 end

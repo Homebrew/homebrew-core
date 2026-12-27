@@ -10,6 +10,7 @@ class Nyx < Formula
 
   bottle do
     rebuild 7
+    manifest_sha256 "b9b52599e401d36cb2b15f48431ced464ed3e45ddac9b37e49b32de621ab8c5c"
     sha256 cellar: :any_skip_relocation, all: "dbc68f0e69b205068afc61fe51ce45b732a28c08862de8d62e9f0ce55e5ceb2d"
   end
 
@@ -30,6 +31,8 @@ class Nyx < Formula
     sha256 "132cf1c3d4ce6e706cc3ad9dd5cd905d3321c7e62386e18219b4eb08816d6849"
     type :backport
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

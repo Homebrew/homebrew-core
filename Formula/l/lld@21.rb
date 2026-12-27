@@ -13,6 +13,7 @@ class LldAT21 < Formula
   end
 
   bottle do
+    manifest_sha256 "4c1bffabd14cd1a70807f0c9b0e77d2d700038dbd026117f61ee7c7ba8487317"
     sha256 cellar: :any,                 arm64_golden_gate: "5dd16f6481f378cf6f69b965afe1a877f58744cb29c07c98da160f5f500cef91"
     sha256 cellar: :any,                 arm64_tahoe:       "ac2b17659f0a2434c6ed399b3a0fe31c8d052f7433568020a692dfe6a213a1f4"
     sha256 cellar: :any,                 arm64_sequoia:     "196025bea4256271e57d59adb230f8b99f2d153cfe027b2d3af863006f7fc08d"
@@ -32,16 +33,19 @@ class LldAT21 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     rpaths = [rpath]
-    rpaths << formula_opt_lib("llvm@21").to_s if OS.linux?
+    rpaths << dep("llvm").opt_lib.to_s if OS.linux?
 
+    llvm_lib = dep("llvm").opt_lib
     system "cmake", "-S", "lld", "-B", "build",
                     "-DBUILD_SHARED_LIBS=ON",
                     "-DCMAKE_INSTALL_RPATH=#{rpaths.join(";")}",
                     "-DLLD_BUILT_STANDALONE=ON",
                     "-DLLD_VENDOR=#{tap&.user}",
-                    "-DLLVM_CMAKE_DIR=#{formula_opt_lib("llvm@21")}/cmake/llvm",
+                    "-DLLVM_CMAKE_DIR=#{llvm_lib}/cmake/llvm",
                     "-DLLVM_ENABLE_LTO=ON",
                     "-DLLVM_INCLUDE_TESTS=OFF",
                     "-DLLVM_USE_SYMLINKS=ON",

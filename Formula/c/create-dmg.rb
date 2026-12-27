@@ -6,6 +6,7 @@ class CreateDmg < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "f0111fe28c8d018ddef1f4cc05a0c3a676463102483241845d6242c11de9ff93"
     sha256 cellar: :any_skip_relocation, all: "2a93e0121ce021f77b0861939f7186cfef43ffec154a5b53dc446138f7c28419"
   end
 

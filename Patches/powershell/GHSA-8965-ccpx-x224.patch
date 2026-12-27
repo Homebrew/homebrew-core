@@ -1,0 +1,12 @@
+diff --git a/src/Microsoft.PowerShell.SDK/Microsoft.PowerShell.SDK.csproj b/src/Microsoft.PowerShell.SDK/Microsoft.PowerShell.SDK.csproj
+--- a/src/Microsoft.PowerShell.SDK/Microsoft.PowerShell.SDK.csproj
++++ b/src/Microsoft.PowerShell.SDK/Microsoft.PowerShell.SDK.csproj
+@@ -39,7 +39,7 @@
+     <PackageReference Include="System.IO.Packaging" Version="11.0.0" />
+     <PackageReference Include="System.IO.Ports" Version="11.0.0" />
+     <PackageReference Include="System.Management" Version="11.0.0" />
+-    <PackageReference Include="System.Net.Http.WinHttpHandler" Version="11.0.0" />
++    <PackageReference Include="System.Net.Http.WinHttpHandler" Version="11.0.1" />
+     <PackageReference Include="System.Reflection.Context" Version="11.0.0" />
+     <PackageReference Include="System.Runtime.Caching" Version="11.0.0" />
+     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />

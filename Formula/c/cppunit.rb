@@ -1,6 +1,6 @@
 class Cppunit < Formula
   desc "Unit testing framework for C++"
-  homepage "https://wiki.freedesktop.org/www/Software/cppunit/"
+  homepage "https://wiki.freedesktop.org/Software/cppunit/"
   url "https://dev-www.libreoffice.org/src/cppunit-1.15.1.tar.gz"
   sha256 "89c5c6665337f56fd2db36bc3805a5619709d51fb136e51937072f63fcc717a7"
   license "LGPL-2.1-only"
@@ -12,6 +12,7 @@ class Cppunit < Formula
   end
 
   bottle do
+    manifest_sha256 "8b6753fee6beacd884a3af1360bb265b35c45645a729a473b2b24c5ce48b9f30"
     sha256 cellar: :any,                 arm64_golden_gate: "be8abf6caaec04861837bf1a09156163e1abc99460cb75a3a7d6174671b626e3"
     sha256 cellar: :any,                 arm64_tahoe:       "106d4a437b3dae596bfb93cc8e04de0e28d97d3446a5ad900f926168c8773f45"
     sha256 cellar: :any,                 arm64_sequoia:     "081175312ba1bb288369cb84ff8a8e3bf11cf9c451b80dac6cedc211590d020a"

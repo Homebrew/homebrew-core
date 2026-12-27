@@ -1,15 +1,18 @@
 class Shiki < Formula
   desc "Beautiful yet powerful syntax highlighter"
   homepage "https://shiki.style/"
-  url "https://registry.npmjs.org/@shikijs/cli/-/cli-4.6.0.tgz"
-  sha256 "2e559524fddfb9d0d4802b68ca8276f9573f26c55a9d8b7155f873bd6397c224"
+  url "https://registry.npmjs.org/@shikijs/cli/-/cli-4.8.2.tgz"
+  sha256 "e44159b99e434e88f5c18c9bb370f4afdfbe6fe535544b40898da8b5cf6070bf"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "258c316e52046d32c465280c0ca41c6b37e2b73abb3d2cb43049a34526d8d642"
+    manifest_sha256 "9f42ef0657ecc6d2d796146d2143526ec2e0f8a942ec932cf70e92089b0ebefd"
+    sha256 cellar: :any_skip_relocation, all: "efcc818a7238a9d1195cdfa1eaf3dcb85b9bde25e4082bd6a155ad8b515eeef5"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

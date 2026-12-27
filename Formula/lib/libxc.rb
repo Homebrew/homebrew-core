@@ -1,29 +1,29 @@
 class Libxc < Formula
   desc "Library of exchange and correlation functionals for codes"
   homepage "https://libxc.gitlab.io/"
-  url "https://gitlab.com/libxc/libxc/-/archive/7.1.2/libxc-7.1.2.tar.bz2"
-  sha256 "3915fac94416e4c415534223ea492ad2663f928acf27e98662c861b094a6c306"
+  url "https://gitlab.com/libxc/libxc/-/archive/7.2.2/libxc-7.2.2.tar.bz2"
+  sha256 "7d9fc75332ffa9684f1fcfcaf2315086d20300fc9de49a86dcc4766dea158d1c"
   license "MPL-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "a9c5071fb3ffca30d928bccf54165632723f5fb4ea543d7cc177aa9ff349b837"
-    sha256 cellar: :any, arm64_tahoe:       "36ceab6672413b88774dcd6c5302373c04f1939cdc63d33e5e246bd518e04fd3"
-    sha256 cellar: :any, arm64_sequoia:     "81b347bd4601b6ac8d1ce2fbb7860d1c4dd6ceaa7187e4892e4b48d981dc6e14"
-    sha256 cellar: :any, arm64_sonoma:      "ad24be426a5360d6ee4c925a3f5c1018d190359599db5af778577564e4b7c465"
-    sha256 cellar: :any, sonoma:            "b2a272a41e3c89fa5c9add783a63870d40b04f87c48b576f824ca7ca17489c26"
-    sha256 cellar: :any, arm64_linux:       "668fd9c3e4a8ed139ba3a5cbc670b77dc506685b9dc418e4fce978b22b63dfe1"
-    sha256 cellar: :any, x86_64_linux:      "12d1783769b29a461f77b8123f808b981247666ba4f45e7af67343f4b7def838"
+    manifest_sha256 "0998cf5242fd7f01a49db7d9f07c7ad4f22bae529927879482c4f1d6e341007f"
+    sha256 cellar: :any, arm64_golden_gate: "8a7c03392f25d38efc2b5edca91d160f5de1ad9970b2f7da0d87da1333677588"
+    sha256 cellar: :any, arm64_tahoe:       "b5ad17db15dd51ae758a72540cfd93db7b3a2101f1fd1c1e6f789d71fc1cbc9d"
+    sha256 cellar: :any, arm64_sequoia:     "73695c95fa788d69099994a77501c08e6074cf6c7da9b941895e77a0c37dd428"
+    sha256 cellar: :any, arm64_linux:       "b8df154994a0326bbda2c70f8943231d862484db5289d6ced7c22415d078f3ec"
+    sha256 cellar: :any, x86_64_linux:      "18e38ba275b441b8ac3ff5eb84f698b1bb010f27d63863324f33b17db4190c0d"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "gcc" # for gfortran
 
+  deny_network_access!
+
   def install
     args = %w[
       -DENABLE_FORTRAN=ON
-      -DDISABLE_KXC=OFF
-      -DDISABLE_LXC=OFF
+      -DMAXORDER=4
       -DBUILD_SHARED_LIBS=ON
     ]
     # Workaround to build with CMake 4

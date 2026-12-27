@@ -1,8 +1,8 @@
 class Convox < Formula
   desc "Command-line interface for the Convox PaaS"
   homepage "https://convox.com/"
-  url "https://github.com/convox/convox/archive/refs/tags/3.26.0.tar.gz"
-  sha256 "a67d184e33da16881d2afd624a680ca8bc14b63f0df203de67a5f26e571ffd07"
+  url "https://github.com/convox/convox/archive/refs/tags/3.26.2.tar.gz"
+  sha256 "37112d671c1fc7a3bc63abbd9cf631b57c0da3f9351f9279d90a9aaefd067201"
   license "Apache-2.0"
   version_scheme 1
   head "https://github.com/convox/convox.git", branch: "master"
@@ -13,11 +13,12 @@ class Convox < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b6d0b84f78d863506af4d0bd922c80a72ef5c6311ee4e4645f84ae63627216c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a952f1a691565916834f0864cefc34337d9a299cba131118885a4108cc869a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e0602b0d86d7499c12f492c9e95a0510baa37009e4895e71e4ec78a027df2dfc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "397532a87120c59e5eb5e8d443950953f13112381aeba58b713929c3ccff1740"
-    sha256 cellar: :any,                 x86_64_linux:      "70c388dd65bd680fcdd0ac1406eb1f683639dc4ecd375673fad0707e15fdda71"
+    manifest_sha256 "d9e7cdd6f8a812504991b532043cd4af18d6638918ec888329b9502109f7aa0f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d981062328396be78559a010b4d69f317c00f3900c3756dbfb16efc19ee8be16"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2fd255830cb4cdef94f092bb4fd625f3eba6bbc28fd529719eb1dd440a604902"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2666f818130e7d375540bf203926873b7460c86b42c2c1ec5a7da9e810a163b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ed0aa00466229d1492cef1bb0d71ea55d7642d3b5c65b767f3124c14b1765c8b"
+    sha256 cellar: :any,                 x86_64_linux:      "709e4a6e36fe3f8900218b9cada373bded74e50baab23b8b8f72440ee5040180"
   end
 
   depends_on "go" => :build

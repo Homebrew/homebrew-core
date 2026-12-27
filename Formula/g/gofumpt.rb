@@ -7,6 +7,7 @@ class Gofumpt < Formula
   head "https://github.com/mvdan/gofumpt.git", branch: "master"
 
   bottle do
+    manifest_sha256 "3ddeb54920f250b7a8b2384c4916b3cefa504c1b999a2f35f2d1e1cf086f926a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3516a75ecfb1277f3dddb84af979be8e13b702376b343be9624d8b059aa7fcc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c3516a75ecfb1277f3dddb84af979be8e13b702376b343be9624d8b059aa7fcc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3516a75ecfb1277f3dddb84af979be8e13b702376b343be9624d8b059aa7fcc"

@@ -1,18 +1,17 @@
 class Quien < Formula
   desc "Better WHOIS and domain intelligence toolkit"
   homepage "https://benword.com/quien-a-better-whois-and-domain-intelligence-toolkit"
-  url "https://github.com/retlehs/quien/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "49eef2d196a1b9c1e46c037c8fa300f6ced71c952828761fb4810ad8151e14c2"
+  url "https://github.com/retlehs/quien/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "ca10f41cbd739e1b49ada0f5a7f913e245a311496e046d7061e8de28cab46f64"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b036d1ad1027960f69d0a6e1fb2dc88f7e93de724aa48d6cca6a35975bfc27d3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b28b9ec48f4cacf36536d308bcd2fc3fd7fbe53f90b192f1e1e87de407fe1a64"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b28b9ec48f4cacf36536d308bcd2fc3fd7fbe53f90b192f1e1e87de407fe1a64"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b28b9ec48f4cacf36536d308bcd2fc3fd7fbe53f90b192f1e1e87de407fe1a64"
-    sha256 cellar: :any_skip_relocation, sonoma:            "7981d981302069d69296469a07f8e68bd5de60062f20c19786fa142d1d07c6c8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c530c8d14bbaab32a9165ab691aa79b7be5bcd94262c10a77b3aee0097d215d"
-    sha256 cellar: :any,                 x86_64_linux:      "3e78d26c5655431a493d535bf81351fefe38b028790b66d74a4497916247b6f9"
+    manifest_sha256 "7924d5f247475bd440428a08aef0d3aa2ce88f188f895d603a95724d77b09f88"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a4bb20bb28a4060abb28786273395ee790926bf27de349e4f92b48855ad40661"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a4bb20bb28a4060abb28786273395ee790926bf27de349e4f92b48855ad40661"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a4bb20bb28a4060abb28786273395ee790926bf27de349e4f92b48855ad40661"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0fee81a9fae51be97aab89ee546838ca9190d8c1a34cc7bb1d9293c7812c30c1"
+    sha256 cellar: :any,                 x86_64_linux:      "11509798ba33a9fabc5983f18abb9e4af25ed244697f20299580bad394c40c8c"
   end
 
   depends_on "go" => :build
@@ -24,22 +23,13 @@ class Quien < Formula
   end
 
   def install
-    system "go", "build", *std_go_args
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
+    generate_completions_from_executable(bin/"quien", shell_parameter_format: :cobra)
   end
 
   test do
-    require "expect"
-    require "pty"
-
-    PTY.spawn(bin/"quien", "google.com") do |r, w, pid|
-      r.expect "Org *Google LLC"
-      w.write "s"
-      r.expect "Issuer *Google Trust Services"
-    rescue Errno::EIO
-      # GNU/Linux raises EIO when read is done on closed pty
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-    end
+    assert_match version.to_s, shell_output("#{bin}/quien --version")
+    assert_match "MarkMonitor", shell_output("#{bin}/quien whois google.com")
+    assert_match "Google Trust Services", shell_output("#{bin}/quien tls google.com")
   end
 end

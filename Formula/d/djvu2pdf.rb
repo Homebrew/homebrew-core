@@ -12,11 +12,14 @@ class Djvu2pdf < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "fc44bec455c678b9ddb78961fc131f0d4b9b1a25c25bc5b5576617b42c4bc983"
     sha256 cellar: :any_skip_relocation, all: "9fdbe69a5415de2630d2a2934f513f985db8d4917b5451ef0241fd125e1096fc"
   end
 
   depends_on "djvulibre"
   depends_on "ghostscript"
+
+  deny_network_access!
 
   def install
     bin.install "djvu2pdf"

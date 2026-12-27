@@ -12,6 +12,7 @@ class Align < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "1274b1124b0e3225be611bfae4d22cb898bf741eeef508bf7dfa19210e56b0cc"
     sha256 cellar: :any_skip_relocation, all: "8322889bf3e340cda1b21c32ff73ad718bde32ead186bf7b4b69f0f88f280066"
   end
 

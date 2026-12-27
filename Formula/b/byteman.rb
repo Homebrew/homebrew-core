@@ -12,10 +12,13 @@ class Byteman < Formula
   end
 
   bottle do
+    manifest_sha256 "316d1b2661bce89eb065bcf93616ecf861a172cf75f5e353c162710c99665f8c"
     sha256 cellar: :any_skip_relocation, all: "15752ffd2034dba6ad198b1c95cc8ce586553f4480cbb387ae3e254537d0de70"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     rm_r(Dir["bin/*.bat"])

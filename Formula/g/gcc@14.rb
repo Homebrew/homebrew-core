@@ -13,6 +13,7 @@ class GccAT14 < Formula
   end
 
   bottle do
+    manifest_sha256 "36df56b2ff52d5d471b1a8e28ca80387c71b9076bf2caaf7013d199cc0e44dac"
     sha256               arm64_golden_gate: "53e836ced7237644dd06534b96544654d59aa38801905da2dfedd881807a37dd"
     sha256               arm64_tahoe:       "32dbe52ac8b804ab1a908c22c0c53afa3f5fbbb8144afe5c9738690bf7434e40"
     sha256               arm64_sequoia:     "e526f5bad9ecb0b7189b7694cc4c5bf27ea194d7a6c87ce5afb7f9fd56e48ece"
@@ -55,6 +56,8 @@ class GccAT14 < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # GCC will suffer build errors if forced to use a particular linker.
     ENV.delete "LD"
@@ -69,7 +72,8 @@ class GccAT14 < Formula
     # https://github.com/Homebrew/homebrew-core/pull/221029
     languages << "m2" if !OS.mac? || MacOS.version < :sequoia
 
-    pkgversion = "Homebrew GCC #{pkg_version} #{build.used_options*" "}".strip
+    build_options = build.used_options * " "
+    pkgversion = "Homebrew GCC #{pkg_version} #{build_options}".strip
 
     args = %W[
       --prefix=#{opt_prefix}

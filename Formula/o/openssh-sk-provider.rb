@@ -12,6 +12,7 @@ class OpensshSkProvider < Formula
   end
 
   bottle do
+    manifest_sha256 "c410f64916ff97ea0132a8e61487614b4b0364514fb83fe2e5a0aa252d681c15"
     sha256 cellar: :any, arm64_golden_gate: "f5f0656e1d28632f13bfb50f301fb50f9c136ad67b87f6019e52a3dcc38a6f7a"
     sha256 cellar: :any, arm64_tahoe:       "f1538f9358742839330d30ef24ea2b09c68f845d9af9beab2f10ffdf12adbd1a"
     sha256 cellar: :any, arm64_sequoia:     "fed576807104e97d1510209c4f8f824bd637c2bbdf2874d1a2569d67f1e75ddd"
@@ -33,7 +34,8 @@ class OpensshSkProvider < Formula
 
   def install
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
-    system "./configure", "--with-ssl-dir=#{formula_opt_prefix("openssl@4")}",
+    openssl_prefix = dep("openssl").opt_prefix
+    system "./configure", "--with-ssl-dir=#{openssl_prefix}",
                           "--with-security-key-standalone",
                           *std_configure_args
     # Only export the SecurityKeyProvider API, not the bundled libssh/openbsd-compat symbols

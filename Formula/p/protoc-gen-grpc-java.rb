@@ -1,16 +1,18 @@
 class ProtocGenGrpcJava < Formula
   desc "Protoc plugin for gRPC Java"
   homepage "https://grpc.io/docs/languages/java/"
-  url "https://github.com/grpc/grpc-java/archive/refs/tags/v1.85.1.tar.gz"
-  sha256 "67436b0b6666cd928dc6b7f32c738fce63c2b1b98984dbf351049af5203a853c"
+  url "https://github.com/grpc/grpc-java/archive/refs/tags/v1.86.0.tar.gz"
+  sha256 "6bf087bf5bb0dd616d66e8af34b400478d7e770688e0476fee2210d8fda4dc23"
   license "Apache-2.0"
+  revision 2
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "30b090f23e3cc419233f3cdd7074ecfd6a36bd4d521c2be5fb7a9d09b776a3a0"
-    sha256 cellar: :any, arm64_tahoe:       "3205363e07817c06d69c6619ef40255333ad5056a613493db36b89bfee6889c5"
-    sha256 cellar: :any, arm64_sequoia:     "cb03859fe89ab426a9fccc84572a00090d19dc35863a7766fbb22f79d92d6635"
-    sha256 cellar: :any, arm64_linux:       "5d04113f1b254a463cceb862d4b1f9f17907f63140ae67f8d85609d481822c7f"
-    sha256 cellar: :any, x86_64_linux:      "d161e6d0e104ea2761e7d9a954e2725af7120baaf8f1d80b7989b7b36d06e54f"
+    manifest_sha256 "abc38481b79f2a767aa77adf94ba49366e163770458de0671906e86d06403bf4"
+    sha256 cellar: :any, arm64_golden_gate: "19e71eaf2f18470f47df278b5cea9a684d44ef9a34843c4a8bd5bd14b7bf0e4c"
+    sha256 cellar: :any, arm64_tahoe:       "bccf73ee37b4f8d160140c06a2726df8a59a5e7c8b544069d29a0103c65766ed"
+    sha256 cellar: :any, arm64_sequoia:     "b2e46f55f936379ddcd206a48f0b95ac9fca010180009d2f64864d4c109cee3a"
+    sha256 cellar: :any, arm64_linux:       "24a156f8135cb9b15d120fe825307446cca80137ee3f3fe1986c03e065a72f47"
+    sha256 cellar: :any, x86_64_linux:      "9e67d16be5567865f52351778d215d764d340d0cd7a676169b67022102d2f040"
   end
 
   depends_on "gradle@8" => :build
@@ -18,6 +20,9 @@ class ProtocGenGrpcJava < Formula
   depends_on "pkgconf" => :build
   depends_on "abseil"
   depends_on "protobuf"
+
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! :build
 
   def install
     # Workaround for newer Protobuf to link to Abseil libraries

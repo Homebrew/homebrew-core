@@ -1,16 +1,17 @@
 class SentryNative < Formula
   desc "Sentry SDK for C, C++ and native applications"
   homepage "https://docs.sentry.io/platforms/native/"
-  url "https://github.com/getsentry/sentry-native/releases/download/0.17.6/sentry-native.zip"
-  sha256 "40b4b70cbada5bfae5b73f8267831dd023ec676d9676fb0d890878f31d2b5055"
+  url "https://github.com/getsentry/sentry-native/releases/download/0.17.8/sentry-native.zip"
+  sha256 "3040e052b657edbb69401b00b21b31d381d7fbfce33576bd22f3e32f58d89401"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "8357a68aef226c674b5f868cc06e9cc8a7bd91eed9512a8edf8cc35e0755f516"
-    sha256 cellar: :any, arm64_tahoe:       "68c403267c3f0475498f4dd3631bdea55fed0525ab784ccaa3f84520606fe513"
-    sha256 cellar: :any, arm64_sequoia:     "1c75cbd1eca8f5dd91fb1252ca88d41447eed1e0703289c68985ac0391d6aba2"
-    sha256 cellar: :any, arm64_linux:       "9fc53889e9e63757f64a60b871382117a4ba9626dcc7508ded4861931f8580f5"
-    sha256 cellar: :any, x86_64_linux:      "4454f41a4916006e66aa41771d2c9d7926aa81308db00721637a14fedef9ace1"
+    manifest_sha256 "c05c251db69a18a638918b80070bac817c423d16a1d57328d2453e35ba475dac"
+    sha256 cellar: :any, arm64_golden_gate: "b4075cfb57501125de39e34c84432c797dd876c2638f69e316403003465bab98"
+    sha256 cellar: :any, arm64_tahoe:       "aace1c668dac3cc79ba2cd4a7b2b1a5ad62f38f14fcea7e2ba6d885efa715e85"
+    sha256 cellar: :any, arm64_sequoia:     "781e1916366df4ff17015122c2d465a9b543d0d2c5d825924ed88085483df42d"
+    sha256 cellar: :any, arm64_linux:       "74d70f11d23e6bfef48b31f8cff4c7e2749cbeaa9a6171a5322f3267330731a1"
+    sha256 cellar: :any, x86_64_linux:      "a98528648d369455d7236183b723a5fad304d25ecd315e57c51f282e243e12b2"
   end
 
   depends_on "cmake" => :build

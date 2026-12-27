@@ -1,8 +1,8 @@
 class Libplctag < Formula
   desc "Portable and simple API for accessing AB PLC data over Ethernet"
   homepage "https://github.com/libplctag/libplctag"
-  url "https://github.com/libplctag/libplctag/archive/refs/tags/v2.7.2.tar.gz"
-  sha256 "09057d893a418e10c977267fe57a0195a4b8a4d7e512acc2d9ccef0314823056"
+  url "https://github.com/libplctag/libplctag/archive/refs/tags/v2.7.4.tar.gz"
+  sha256 "0dfef676d53fbb2ca156551e6765010f4c81e58e2087f047002d82d7d0b95822"
   license any_of: ["LGPL-2.0-or-later", "MPL-2.0"]
 
   livecheck do
@@ -11,25 +11,18 @@ class Libplctag < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "b520aef7d1da7c69b0422c5af054d599009d0535734187a7aa73d15d55a3b732"
-    sha256 cellar: :any, arm64_tahoe:       "5565d31440ae59118983632ac8e0124dbd36246629d49becc4000334155894d3"
-    sha256 cellar: :any, arm64_sequoia:     "1d6cbb299e76c1dd24bb07a7731440fef65774c830ed27c70af9c5f48c797fdc"
-    sha256 cellar: :any, arm64_sonoma:      "3837c9a5047966c422dd421f5f774ad9771faed03fa9a51aff5025854cd3abf2"
-    sha256 cellar: :any, arm64_linux:       "faecea38c611a8d6a34d1a2775015ff3d9d8e793c95f9de8e6c12fc4b31f2dd7"
-    sha256 cellar: :any, x86_64_linux:      "3ab1018bf79facc3cf65e62cd6dfaf5a8195fa3e1928908eb5f0f670abb81a62"
+    manifest_sha256 "e12ab7c6f2a4a35570cb4581791ed7b4d0ad257bf1af2df8c5e09c0208c4a69c"
+    sha256 cellar: :any, arm64_golden_gate: "75e0ec3de6e072d97ec65fc95f0f36e2d33d9224bb7b6d75986a0136a3815a55"
+    sha256 cellar: :any, arm64_tahoe:       "1d4023f47db16670cef22781b739b02fd01dcf0589a8fdbed1c2b989f2fd5aa6"
+    sha256 cellar: :any, arm64_sequoia:     "f1e8b5d865a71d3c558235d60270019e0547605293f8b65e8fc8b011cfb3756c"
+    sha256 cellar: :any, arm64_linux:       "6579a8fa1fef2a7fc15261292330dbfe08178177349a9339e727e9eb5c8e7afe"
+    sha256 cellar: :any, x86_64_linux:      "a8dc002c27d6f1e855cd88c9e04df35e43bd0d6401ecd4263be435eeec75e175"
   end
 
   depends_on "cmake" => :build
 
-  # Backport "ab_server: scope CIP_SRV_UNCONNECTED_SEND case body"
-  patch do
-    url "https://github.com/libplctag/libplctag/commit/b19081bc35bd93893b343091add7d638ee3fe532.patch?full_index=1"
-    sha256 "7b84abb42b4ba7b72b2b391f471acc56719481b590634cd1afd0576e7d1e1432"
-    type :backport
-    resolves "https://github.com/libplctag/libplctag/pull/618"
-  end
-
   deny_network_access!
+
   def install
     # Vendored libyafl uses MAP_ANONYMOUS which requires _GNU_SOURCE on Linux
     ENV.append "CFLAGS", "-D_GNU_SOURCE" if OS.linux?

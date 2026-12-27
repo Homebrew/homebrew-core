@@ -6,9 +6,12 @@ class Semver < Formula
   license "ISC"
 
   bottle do
+    manifest_sha256 "803060ce6b9c6afd888ad93e863ded685f0304227d2c27f1b972bc844dc8b5ff"
     sha256 cellar: :any_skip_relocation, all: "4909d533b12a2f90e1671e60dbaab40c49bf9bda1521719aae8181897621e2f4"
   end
   depends_on "node"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

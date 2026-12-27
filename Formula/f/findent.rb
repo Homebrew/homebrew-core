@@ -12,6 +12,7 @@ class Findent < Formula
   end
 
   bottle do
+    manifest_sha256 "6db9cbd7484835164cb5361787198d8263cfcca45466e12bb140bea2ced8c4a6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e726560a0e5055f796ea549a6ca1d3f94b70aff4006ee7207f80b6906fbff521"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e714cda7b64adfb3ba99668d9749724fae190016a5b4e995e33b02d6da58123"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cfd0f403a4e6b1ae42319f3911d51c7e027e223ec23078ebcddeff057f000034"

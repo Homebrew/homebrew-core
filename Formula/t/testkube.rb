@@ -1,8 +1,8 @@
 class Testkube < Formula
   desc "Kubernetes-native framework for test definition and execution"
   homepage "https://testkube.io"
-  url "https://github.com/kubeshop/testkube/archive/refs/tags/2.15.2.tar.gz"
-  sha256 "ebfb7b594adc0fa2e3f4530156386bc557d81f000db569ea3c5306485758cb6d"
+  url "https://github.com/kubeshop/testkube/archive/refs/tags/2.17.0.tar.gz"
+  sha256 "286c09339665dbc5ce968e5bd7ed03a3811a24636e48a3cf6ed380f159353cf2"
   license "MIT"
   head "https://github.com/kubeshop/testkube.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Testkube < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "974931622b03c5348d23824a5c06f8b59fb2fdf10796c1c0297bb47a441e7e2a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0cad8233f6800cf7441ecdfe0bb9c137b5600c2217b86e733da3700cc395da80"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a4fb630ca3569c57c3207dbad73091b183885c264e989957c241ce3072b7dfd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1aa374f9a5b1a8fa561b1cca8796fac07f1dd93283167774b9ea0e72b500f209"
-    sha256 cellar: :any,                 x86_64_linux:      "3ad58cae060acdef807330422b76957ca799c819f1434f4ded594d82eaa4c885"
+    manifest_sha256 "898a8633a572b5aa8156b1f85ad6b9598b0b08f765eef8ddb8af902db79c1ea1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "97c816683c0cad7b9870db472efc4973eaccbc414b7c3affb090b7dc0bb9c8c5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c80ab85ead3b97255dfb71ce5bc2f9514704f9d54b562f018cb0af0c78240f0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c8e7bace7383704964ac0eddfdbc54859514da24c8fe5cabb6fcfda3d9a8e4b4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8f676a1fedf72fd7a715818025f5790d802b38680785be1fcb5833eb58653dc3"
+    sha256 cellar: :any,                 x86_64_linux:      "5fa15bc800d3fa9652054295e2be9e4cd5c0b6ba49f40cc3f9a71d788d001afa"
   end
 
   depends_on "go" => :build

@@ -1,17 +1,18 @@
 class Serie < Formula
   desc "Rich git commit graph in your terminal"
   homepage "https://lusingander.github.io/serie/"
-  url "https://github.com/lusingander/serie/archive/refs/tags/v0.10.2.tar.gz"
-  sha256 "5308ce8d696465642ab2c0dc5c5b9c30541af919b61236457a9e2270d1116a45"
+  url "https://github.com/lusingander/serie/archive/refs/tags/v0.11.3.tar.gz"
+  sha256 "4ec71c5f97cc0b40ec93fca9f9ec16d4a19dc9a8bb8211abf27ccbb9fdf5554f"
   license "MIT"
   head "https://github.com/lusingander/serie.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db22578e4b6be44fde062b09c0cc6d32d25c3cd73a63da4a13ac3f943b22a4a8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41a62e5ec18e4aa37b8755291a620169136b68f0b893065d548341dcbda32cdd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed1b991938aac090dd715fb870fcc1cee29659dd8e7a868673eb2acc9353ac22"
-    sha256 cellar: :any,                 arm64_linux:       "44192ccea1cb819f64d662a12bd31b7443321e523cd5b13bafdc11d62d821eb0"
-    sha256 cellar: :any,                 x86_64_linux:      "6770fb72ac2423bb930f6f39e857e0518e734b787a6394d2df67b696bed6b3f7"
+    manifest_sha256 "7fa46da65d40eb5853f84ee4b14135c3a8f982d725c64d6d1ff33f4e832749a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23871508b28d09c8dadc012a620a0dbee12719042758c3b184779cae6a62010c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "636e6d9a5ed767bcb13618995cbb3d56835f05d8f5b9acc8a14adcb8a5756bca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad8bc17d31ad3921222e9fbec082505fb0524d81cfb7fa61dab8b77e240f14e2"
+    sha256 cellar: :any,                 arm64_linux:       "9ccde156b5108dfb2ccc57c7c92c87b0a668a2bd8bdac79300565cfc7bbf0230"
+    sha256 cellar: :any,                 x86_64_linux:      "82cddd2a5cf766b507e759224511c2e0377118da94b208e144cc2f74d503ad6b"
   end
 
   depends_on "rust" => :build

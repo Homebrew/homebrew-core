@@ -11,6 +11,7 @@ class PostgresqlAT15 < Formula
   end
 
   bottle do
+    manifest_sha256 "0c0969ae49ce05a613566ade30617a5861ddffe9797b286c6e2754848e538f61"
     sha256 arm64_golden_gate: "50f9d3526b91adc9adc45ad0c4ad896c37d78431e7c99598d4000de7a5639055"
     sha256 arm64_tahoe:       "f7178d45418e85ecc8eca0f39597bc59541e7c5977afaa5b226a344098ee48eb"
     sha256 arm64_sequoia:     "58fee85fb50d9c4c6eb997619977ab63a73a61c4d090e6f3e088cb65756dfae8"
@@ -54,7 +55,7 @@ class PostgresqlAT15 < Formula
 
   deny_network_access!
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
+  def openssl = dep("openssl").name
 
   def install
     ENV.runtime_cpu_detection

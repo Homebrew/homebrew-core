@@ -7,6 +7,7 @@ class Eg < Formula
   head "https://github.com/davep/eg.git", branch: "master"
 
   bottle do
+    manifest_sha256 "1b5b51b7858dd98c42dcebc6a7b9eca75ce1bad2d1c3d5ff93ca2a0a118f4393"
     sha256                               arm64_golden_gate: "c3e665776e8b34160465a367316a2cf3d7daf1c7d2d79003878a7b4685750804"
     sha256                               arm64_tahoe:       "8edac665cd76232a32ac5bb583b8002fa084c089a399a3d0c34e6843176fa47b"
     sha256                               arm64_sequoia:     "88dbfa7cf9217122bc925c3681ee19cefcdb758063696fa00577967301b34fbb"
@@ -29,6 +30,8 @@ class Eg < Formula
   # Fix error: parameter 'iRefresh' was not declared, defaults to 'int';
   # ISO C99 and later do not support implicit int [-Wimplicit-int]
   patch :DATA
+
+  deny_network_access!
 
   def install
     inreplace "eglib.c", "/usr/share/", "#{etc}/"

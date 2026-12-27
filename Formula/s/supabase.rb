@@ -1,8 +1,8 @@
 class Supabase < Formula
   desc "Postgres development platform"
   homepage "https://supabase.com/docs/reference/cli/about"
-  url "https://github.com/supabase/cli/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "39f354b995cb0935342b39ce7a521a419ed96a1a5ae753a5e11594b74ec14cb5"
+  url "https://github.com/supabase/cli/archive/refs/tags/v3.8.0.tar.gz"
+  sha256 "4bd7d738dc8e23a5bfd470c2ee79083b1c78c1323de1414b1f3f4feb3c4568cb"
   license "MIT"
   head "https://github.com/supabase/cli.git", branch: "develop"
 
@@ -12,11 +12,12 @@ class Supabase < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "b6429a71ee87a74b2169f39ab9de2f7df97a051c51f3e43b884899111f11e2fe"
-    sha256 arm64_tahoe:       "2cde621db6ea74aefacd0b551c07c153e1ea65bae3cc643d48ad864e6be503a5"
-    sha256 arm64_sequoia:     "36c8f3245f43c6dfd87b78e8fc72c454f9e4e14b7a3fe4bf0dd93118eea97885"
-    sha256 arm64_linux:       "c1a297c3b55cd77c61a5c2e523b088847809b0ddaf0274fc2157cf24e7c37483"
-    sha256 x86_64_linux:      "73a1aa4d5fb3278a2d245a00e69044c005990f416635690d6906647288d4fc8e"
+    manifest_sha256 "19dd71c85ad1e0322fbffa272f084881192141bff36500c9e9306fa614f0841a"
+    sha256 arm64_golden_gate: "958ea2c69cb613a0f173d545a0dd0a934af29331dcbc54cf392bab8a90ed75d4"
+    sha256 arm64_tahoe:       "20ffbd5717982d5efbefc090c16d0b44fdb0b12f90ed0af166ad810bec2ed19a"
+    sha256 arm64_sequoia:     "056836db6cff200ad81b1f19289a0e7f06b34c2003a6cbbb58399ea134fc1311"
+    sha256 arm64_linux:       "dc703b6fd20b7759f4c47524281990420b889c5fc42b2d563649ad6b2c997fc5"
+    sha256 x86_64_linux:      "385775c1cc917daa1003de5f0c9fa0a922a5025f3b7deb76b1f4b586c4380f6b"
   end
 
   depends_on "bun" => :build
@@ -34,14 +35,6 @@ class Supabase < Formula
   end
 
   def install
-    # plpgsql-deparser imports @libpg-query/parser without declaring it, which pnpm's
-    # global virtual store cannot resolve. Link it in rather than patching
-    # pnpm-workspace.yaml, which would invalidate the lockfile.
-    deparser = (buildpath/"node_modules/.pnpm/node_modules/plpgsql-deparser").realpath
-    parser = (buildpath/"node_modules/.pnpm/node_modules/@libpg-query/parser").realpath
-    (deparser/"node_modules/@libpg-query").mkpath
-    ln_sf parser, deparser/"node_modules/@libpg-query/parser"
-
     # The tag archive carries a placeholder version; upstream inject the real one at release.
     system "bun", "apps/cli/scripts/sync-versions.ts", "--version", version.to_s
 
@@ -55,7 +48,7 @@ class Supabase < Formula
     assert_match version.to_s, shell_output("#{bin}/supabase --version")
 
     system bin/"supabase", "init", "--yes"
-    assert_path_exists testpath/"supabase/config.toml"
+    assert_path_exists testpath/"supabase/config.jsonc"
     assert_match "failed to inspect container health", shell_output("#{bin}/supabase status 2>&1", 1)
     assert_match "Access token not provided", shell_output("#{bin}/supabase projects list 2>&1", 1)
   end

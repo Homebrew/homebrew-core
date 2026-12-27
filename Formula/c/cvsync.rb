@@ -12,6 +12,7 @@ class Cvsync < Formula
   end
 
   bottle do
+    manifest_sha256 "88f14384f37480d54ffeff02da70da2d56911ad45ad45fad05b91c016df4e889"
     sha256 cellar: :any,                 arm64_golden_gate: "fd8e978c2a554474385ed1ef7acc558b8fffc038ed9b2757a83df911d57fa040"
     sha256 cellar: :any,                 arm64_tahoe:       "3c2601073ec5771e6ab2104ec21df0e1f5e8f4cd5a6a5cfcd28095b97dc76b01"
     sha256 cellar: :any,                 arm64_sequoia:     "97e69645f32fa5a2da98aacd8d6faf2097199f3286646a80ea8ff7d4a3a8e9c6"
@@ -26,6 +27,8 @@ class Cvsync < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     ENV["PREFIX"] = prefix

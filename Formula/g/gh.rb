@@ -1,8 +1,8 @@
 class Gh < Formula
   desc "GitHub command-line tool"
   homepage "https://cli.github.com/"
-  url "https://github.com/cli/cli/archive/refs/tags/v2.105.0.tar.gz"
-  sha256 "3a8fddd2ca0f7c96983a251d3971a84ef042b230b26ca696e5e6ed811cd0ed8d"
+  url "https://github.com/cli/cli/archive/refs/tags/v2.108.0.tar.gz"
+  sha256 "930990fcedc2df8f434a0552c84619465bae4934713c04a5dc8286e5027d7b99"
   license "MIT"
   compatibility_version 1
   head "https://github.com/cli/cli.git", branch: "trunk"
@@ -13,11 +13,12 @@ class Gh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04e000cb2faa577e8b164c46479b1d517fe6777c1bb3565fce42293103a68f0b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37b15d760c279e04215c5a6ec2b43e7a2cb2fc5b60158b58c2658ac81af90b9c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "86e614f29b06c2262f756074566bf5ef765040d7c2d3fce6523a392a8a45eee0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "610606cc633a32264669b38a875bdeeca21786dabe2f30096ecdb1dee41f1045"
-    sha256 cellar: :any,                 x86_64_linux:      "ee2e9739e1ed73652cae5e684a60842c841afb09324ab1ef22f0aef5776a8660"
+    manifest_sha256 "08f1c9df16c57bfa5c69b1aadae9133f1f71c916b675272a7d2058ed6fc2e15a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1015d52b02ed1917ca2a944b0769e1d047fec657105abc17837dba49dd8761c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1ab32a322dcd89df7cd42b0c14369d5cca20d96895e180ef9aa8466e57e68a1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "827be5585b4fb5311d4fb234b3ff5a85efb2606b1029fa1061219cbf222c6dff"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9019e5f88a56076ee10a98094ebdc194995c919d2cbda74e46f71df43794c434"
+    sha256 cellar: :any,                 x86_64_linux:      "f0d1c172dfefd80e2661001eda293c8d59a720dc871c5a5e591e886ae4e59693"
   end
 
   depends_on "go" => :build

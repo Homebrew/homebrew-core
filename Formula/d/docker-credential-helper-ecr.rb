@@ -12,6 +12,7 @@ class DockerCredentialHelperEcr < Formula
   end
 
   bottle do
+    manifest_sha256 "58f8f1dc9b6a3291affb4ba640527fcf9553e270d74fccffeb69aa1bd71d51b4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3000010b6a643b2487436072507381c715ac3ebc6ebe2825931cc744c94221b9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3000010b6a643b2487436072507381c715ac3ebc6ebe2825931cc744c94221b9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3000010b6a643b2487436072507381c715ac3ebc6ebe2825931cc744c94221b9"

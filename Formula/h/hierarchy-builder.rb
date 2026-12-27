@@ -1,11 +1,11 @@
 class HierarchyBuilder < Formula
   desc "High level commands to declare a hierarchy based on packed classes"
   homepage "https://github.com/math-comp/hierarchy-builder"
-  url "https://github.com/math-comp/hierarchy-builder/releases/download/v1.10.3/hierarchy-builder-1.10.3.tar.gz"
-  sha256 "577597528f25d217baee91040cc5d7e5f621be7e7a629cccf295e337f73a6d45"
+  url "https://github.com/math-comp/hierarchy-builder/releases/download/v1.10.4/hierarchy-builder-1.10.4.tar.gz"
+  sha256 "3c2aef7e13c548190c4a36d2e155dcaa3bd82acb9fe8c99ca98210d76484bc3d"
   license "MIT"
-  revision 7
-  compatibility_version 2
+  revision 2
+  compatibility_version 3
 
   livecheck do
     url :stable
@@ -13,15 +13,18 @@ class HierarchyBuilder < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9e7dec7c7fe8aee017610f3d7b0f1b0450b57b8fa1324212f7d88d4f8cb58fe6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa07ca332fff4891992c040a962dc1c7b04718fe50bca0b041800b9a2b6bd589"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a7b36f01e936928add68b8c217ca2680883827fd6f8b275aec6990730aae04fd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "244f078de9f5566fb1097f195cc71e3fbe63a9bb2f8f55dc669da982798dd6c8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "088c56937f67fed88ad2fe71a986c637c43d0fffac6151252ebaacafd145a607"
+    manifest_sha256 "27ddfdfc1e31f848ba55349cf9dd03351e684f7d8e821f0aab9fe1f17686d9f8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "285b30899111f8d93e2162456d6c5797517c7377217a414edfea443ad61aca81"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc3deb739e6e1999d3f16890a9a877ceb5ba0912b58bbf06e6c0660214e03b12"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f60b282c726137009bd368f9a31c5a55ffd3653e7856c3b7392687f9fc7599c7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7df510e2fa2a91c506a22f007ab69b1d49ed32f9ed804655835153d9c35558ba"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fcfcec0e3f36d180ebd374931a1a255a03f91a817724d1d704dd11d78dfa8865"
   end
 
   depends_on "rocq"
   depends_on "rocq-elpi"
+
+  deny_network_access!
 
   def install
     ENV["OCAMLFIND_CONF"] = formula_opt_libexec("rocq-elpi")/"lib/findlib.conf"

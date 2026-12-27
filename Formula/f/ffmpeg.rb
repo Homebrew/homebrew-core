@@ -1,8 +1,8 @@
 class Ffmpeg < Formula
   desc "Play, record, convert, and stream select audio and video codecs"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz"
-  sha256 "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+  url "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz"
+  sha256 "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
@@ -17,11 +17,12 @@ class Ffmpeg < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "d521452157b1117f909f441ce90165c360a7dcd9785c87d14cabc28934572a90"
-    sha256 arm64_tahoe:       "595b0bb854e692d7f6f89b866e860afacfdab5e3698451555547f58f523ed04d"
-    sha256 arm64_sequoia:     "65ba8ccb4778a0554346f416cd9a64c6cce2f92c7af5effb48deb6b757f01678"
-    sha256 arm64_linux:       "71883b27a7bea616321bb41458d4821ee31fe3855e0f262c9b27059fa4d56d91"
-    sha256 x86_64_linux:      "9b63fb0037cb84285b5c848606e3d84af3c8c39d17030ac9796de4acf631e951"
+    manifest_sha256 "1d4705180f87d1cf546c06f020cd2328d869cbcd9c089d525eded8c1a0a42e0e"
+    sha256 arm64_golden_gate: "c1b6435415eb4c0690f8216681a355f14e23d6dc7a2dcaf3c04d20b8b2e833e8"
+    sha256 arm64_tahoe:       "8e3f538a39ef822eb3e9c916bbb6765084a953eb7f2bdc21381a21de8bd3eef2"
+    sha256 arm64_sequoia:     "ea595af930edd643ed39dc46f0f7bc216268dc3b21a3982405612e7f48ac6566"
+    sha256 arm64_linux:       "6f68a9e17d7a4aa8e18df9724df2f38a8de692975e74016345272ee9f5b7a11c"
+    sha256 x86_64_linux:      "b960dd06c8204d7ec0006a4925f3acbc89841757d52c6d908dd15435b95a54f9"
   end
 
   depends_on "pkgconf" => :build
@@ -48,7 +49,10 @@ class Ffmpeg < Formula
 
   on_linux do
     depends_on "alsa-lib"
+    depends_on "libx11"
     depends_on "libxcb"
+    depends_on "libxext"
+    depends_on "libxv"
     depends_on "zlib-ng-compat"
   end
 
@@ -83,9 +87,15 @@ class Ffmpeg < Formula
       --enable-libx265
       --enable-openssl
     ]
+    # Avoid opportunistic Vulkan support from headers installed for other formulae
+    args << "--disable-vulkan"
 
-    # Needs corefoundation, coremedia, corevideo
-    args += %w[--enable-videotoolbox --enable-audiotoolbox] if OS.mac?
+    if OS.mac?
+      # Needs corefoundation, coremedia, corevideo
+      args += %w[--enable-videotoolbox --enable-audiotoolbox]
+      # Avoid opportunistic linkage to X11 libraries installed for other formulae
+      args += %w[--disable-libxcb --disable-xlib]
+    end
     args << "--enable-neon" if Hardware::CPU.arm?
 
     system "./configure", *args

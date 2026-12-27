@@ -1,8 +1,8 @@
 class Sui < Formula
   desc "Next-generation smart contract platform powered by the Move programming language"
   homepage "https://sui.io"
-  url "https://github.com/MystenLabs/sui/archive/refs/tags/testnet-v1.84.1.tar.gz"
-  sha256 "47d5a0b76f74681ab95beabc407802a1bd8e22b987e0cd8cc613cef98d077115"
+  url "https://github.com/MystenLabs/sui/archive/refs/tags/testnet-v1.86.1.tar.gz"
+  sha256 "6f4d4ae250679a22d57378ba2364169c1ed49a8f79fda73804bcc32a08dcf7d4"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,12 @@ class Sui < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "76e8a5ef426df55c0abf6dd55ec29e5d9fa3c90606f92923e81c257763d4d2b4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dcbaeb854ff0112f193040bc5421a1129493e68cc52e15122b85e7b83e7ea2cb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c6e39ac46c94a811f645d28913fa32344722f88c1bc8701c24858e537bde09bd"
-    sha256 cellar: :any,                 arm64_linux:       "1dc13ffe275964cf092809d986cfbfb5d20063a5c55cdd9396853047e6a3cc8f"
-    sha256 cellar: :any,                 x86_64_linux:      "e6ffba2f0da206de5ae2356b20b2416dac9dcc5919e604174d6b26bf9489a332"
+    manifest_sha256 "3d35ccfd77de275da1074073d12fbed90ab1155beda4b6c514eb1b8ebb4b9241"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "104181ef147e35047ead5eed0d036d0aa85b6f85580470040eb0e6daf44b29af"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82e2000c48a86eb7bc92d14ccab0f531061b29eda8d1457053e2b8bcd5a08f32"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03dc6ca0f75870b55815d8cdba1f23ab3153cb47537c8ff54bc9f392e1dd1137"
+    sha256 cellar: :any,                 arm64_linux:       "6d2da6249bb677251783f03d97adb6c09f8c16f8bd365888e9195169ef4cf18e"
+    sha256 cellar: :any,                 x86_64_linux:      "b39458e898ef142c7d3b986a0da92b2f5bccc06b50201c68a048d6348b73e7fd"
   end
 
   depends_on "cmake" => :build

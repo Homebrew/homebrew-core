@@ -6,10 +6,13 @@ class Sitefetch < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "044daa0287b8abab7d219231878a474c73e6f84dcde2233e17dd11a667f8b613"
     sha256 cellar: :any_skip_relocation, all: "5f514ec63a1829bd85a7cb8f5aef1f4712ab83e21480f583a05d4e231f90ac83"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

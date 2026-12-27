@@ -15,6 +15,7 @@ class Gabedit < Formula
   end
 
   bottle do
+    manifest_sha256 "826040026de5ecc10b3f3c2c5461c207c248ae0eb52821373953d940180ed827"
     sha256 cellar: :any,                 arm64_golden_gate: "7abe0267e3d3271a3dd82cf740b8af94588c36a84b57af7b4c5e71101bfbb39d"
     sha256 cellar: :any,                 arm64_tahoe:       "d50f949dc32c409c6bc33b00840ceb7f85a31490b62155d6ea2a1788395e77bc"
     sha256 cellar: :any,                 arm64_sequoia:     "4218b43130e1be48172b6935ac53abd245973a5a30f46d700b3bb848fed1791a"
@@ -53,6 +54,8 @@ class Gabedit < Formula
     depends_on "mesa"
     depends_on "mesa-glu"
   end
+
+  deny_network_access!
 
   def install
     opengl_headers = if OS.mac?

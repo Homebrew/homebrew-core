@@ -1,17 +1,18 @@
 class Sdb < Formula
   desc "Ondisk/memory hashtable based on CDB"
   homepage "https://www.radare.org/"
-  url "https://github.com/radareorg/sdb/archive/refs/tags/2.6.2.tar.gz"
-  sha256 "ca634db0bc0f85f1e65b05c576b791905422426df0f0a6d99cd4d0e1a40b1e8a"
+  url "https://github.com/radareorg/sdb/archive/refs/tags/2.6.6.tar.gz"
+  sha256 "f1ae8a3ad5ad86ef42110acbd2c2be2f6298a4b2fa07654952e4be7c298f011b"
   license "MIT"
   head "https://github.com/radareorg/sdb.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "e277f7ecb1a1608024872e64e3351ab88e6487cff28741d9dd86b239d0977158"
-    sha256 cellar: :any, arm64_tahoe:       "aa39a46946575bba03d6ebb8b5b739fedeb3d1e1985d290919cbfece8883e023"
-    sha256 cellar: :any, arm64_sequoia:     "ea585f1d772a1c0dc1947d07c0821dcc42d76dea2bfa53d488c6cf76c8f5201a"
-    sha256 cellar: :any, arm64_linux:       "f74249699807cb5901cdffa067b4f8ccac3c784bf15bc725718e323c86d60c08"
-    sha256 cellar: :any, x86_64_linux:      "dc7c200fc2b7f969ee41c64badcfc86a0479069ebfb51b42d125d7d265e28501"
+    manifest_sha256 "2c0b3cceb02e8fec233fb4038b528189f19ac148ff7fb6818e68bdf5d0e19c2b"
+    sha256 cellar: :any, arm64_golden_gate: "57bc649203b629d4b03651d94c523aed2a8a326fb99ae7f51683f373f26a78f7"
+    sha256 cellar: :any, arm64_tahoe:       "eea9931f9652b5ac02dc78b4aa384f50bc94d5b1a939d92588f43f8e6a8670dc"
+    sha256 cellar: :any, arm64_sequoia:     "cf873daeb2a52413909c4de7ae29b160ef86fafea76126712d4ee82bb3315bb0"
+    sha256 cellar: :any, arm64_linux:       "a7f2874787142071b120c9b2e6ef38b716f8ab96d78b2ddb8be3345f83c97514"
+    sha256 cellar: :any, x86_64_linux:      "cc6dd0d48036cb9afa634783c124af6be7bbd0f890799d9b35c60dd7fcad3272"
   end
 
   depends_on "meson" => :build

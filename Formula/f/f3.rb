@@ -7,6 +7,7 @@ class F3 < Formula
   head "https://github.com/AltraMayor/f3.git", branch: "master"
 
   bottle do
+    manifest_sha256 "50caf5110ff0b55081e37f6810b4d9e3c93f647618ee10a437d7fdc7aa6acc21"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c0725ca7077ced38a59dc7b81bc0123aa427596afd76216fd6009470ecda26e5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a1fa8a2cbf80773e1709d368f4a2f245af846d30bb0b974d3bd4f491b9bc07c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aadb9f85ba049cc4c33b3b6cbc8d11d075ef9d0f0c4e029d1344fb9f3c5609ab"
@@ -19,6 +20,8 @@ class F3 < Formula
   on_macos do
     depends_on "argp-standalone"
   end
+
+  deny_network_access!
 
   def install
     args = []

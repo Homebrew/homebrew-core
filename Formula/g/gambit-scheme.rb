@@ -12,6 +12,7 @@ class GambitScheme < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "648367f7d302da86b6c53966daced06e8b4aa0831098ec5a1e832932cab64d34"
     sha256 arm64_golden_gate: "71b7111dd6f7b3c1bd0e711493cfc468dd6ba15ae5236811c9642496960ca53a"
     sha256 arm64_tahoe:       "18972a99033b1bd893b769bd0e6a29267a1e7e8069494512a007a6d25b32c7f6"
     sha256 arm64_sequoia:     "5d4867bde22dc23c0821177f759f25f8db1c1e3e6b75c24253c5f7239e89e146"
@@ -25,7 +26,6 @@ class GambitScheme < Formula
     depends_on "gcc"
   end
 
-  conflicts_with "ghostscript", because: "both install `gsc` binary"
   conflicts_with "gerbil-scheme", because: "both install `gsc` binary"
   conflicts_with "scheme48", because: "both install `scheme-r5rs` binaries"
 
@@ -48,7 +48,7 @@ class GambitScheme < Formula
 
     # Fixed in gambit HEAD, but they haven't cut a release
     inreplace "config.status" do |s|
-      s.gsub! %r{/usr/local/opt/openssl(@\d(\.\d)?)?}, formula_opt_prefix("openssl@4")
+      s.gsub! %r{/usr/local/opt/openssl(@\d(\.\d)?)?}, dep("openssl").opt_prefix
     end
     system "./config.status"
 

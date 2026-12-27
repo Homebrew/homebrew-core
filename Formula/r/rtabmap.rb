@@ -4,7 +4,7 @@ class Rtabmap < Formula
   url "https://github.com/introlab/rtabmap/archive/refs/tags/0.24.2.tar.gz"
   sha256 "96cca356c37d50609d7e1bc6379ce0ff3f66ecbd153583669bd0ba23b91ba969"
   license "BSD-3-Clause"
-  revision 1
+  revision 4
   head "https://github.com/introlab/rtabmap.git", branch: "master"
 
   # Upstream doesn't create releases for all tagged versions, so we use the
@@ -15,11 +15,12 @@ class Rtabmap < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "af0d41d1fdf50c62e10c342807be1db09107e5e4314582214ac81fbc9836d404"
-    sha256 cellar: :any, arm64_tahoe:       "46c35686c663d8dd60fb5996555cbe1538048d1f383db1f39c1a55b1254406f0"
-    sha256 cellar: :any, arm64_sequoia:     "e5fb69c572640e73ff8db09b9f38add435db9a190a81e256c47c48b99a45c7df"
-    sha256 cellar: :any, arm64_linux:       "dd1b9b4d8753e93eb12a06c6fb3cf2e73f747105b50e9a5be53c996be95c0c68"
-    sha256 cellar: :any, x86_64_linux:      "755d4de5a72fd886fbf8481ca74e78882dc8cd86b95d1c957b337db88f7d27de"
+    manifest_sha256 "a7c89ec45737b2abaee65bf82a0e97cc9ecb9fed2c986763773a6feb061cdd1c"
+    sha256 cellar: :any, arm64_golden_gate: "9b88cc17602a00005bdc7aa28c28418716c51523fd14752e28b239d8bd8ac587"
+    sha256 cellar: :any, arm64_tahoe:       "e0ed0db2d654fd5b192e4d451140bd11690429d785ceda198d9a19ef7e40db68"
+    sha256 cellar: :any, arm64_sequoia:     "511e84833004fb73813c1b4c98f45a8e90e7436fb34313fc2b5348f2eacb9f1b"
+    sha256 cellar: :any, arm64_linux:       "2a2c2adb75ccdb8a2e6cf00112be3128ea5b0f1a199559df2f8ae2ad245090e9"
+    sha256 cellar: :any, x86_64_linux:      "9c5fbd9082220e099d693ac3739a8a8d8f96dad2f7d86e20fa3e7466ff3bee0d"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -35,16 +36,7 @@ class Rtabmap < Formula
   depends_on "vtk"
 
   on_macos do
-    depends_on "boost"
-    depends_on "flann"
-    depends_on "freetype"
-    depends_on "glew"
-    depends_on "libfreenect"
     depends_on "libomp"
-    depends_on "libpcap"
-    depends_on "libpng"
-    depends_on "lz4"
-    depends_on "qhull"
   end
 
   on_linux do
@@ -59,22 +51,37 @@ class Rtabmap < Formula
     resolves "https://github.com/introlab/rtabmap/pull/1836"
   end
 
+  deny_network_access!
+
   def install
     # Use eigen's cmake configuration to support eigen 5.0.0
     rm "cmake_modules/FindEigen3.cmake"
 
-    system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args
+    # Toro license is CC-BY-NC-SA-3.0 which is DFSG-incompatible
+    rm_r "corelib/src/optimizer/toro3d"
+    args = %w[-DWITH_TORO=OFF]
+
+    if OS.mac?
+      args += %W[
+        -DCMAKE_INSTALL_RPATH=#{rpath}
+        -DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs
+        -DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs
+      ]
+    end
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
     # Replace reference to OpenCV's Cellar path
-    opencv = Formula["opencv"]
-    inreplace lib.glob("rtabmap-*/RTABMap_coreTargets.cmake"), opencv.prefix.realpath, opencv.opt_prefix
+    opencv_prefix = formula_opt_prefix("opencv")
+    inreplace lib.glob("rtabmap-*/RTABMap_coreTargets.cmake"), opencv_prefix.realpath, opencv_prefix
 
     return unless OS.mac?
 
     # Remove SDK include paths from CMake config files to avoid requiring specific SDK version
-    sdk_include_regex = Regexp.escape("#{MacOS.sdk_for_formula(self).path}/usr/include")
+    sdk_path = MacOS.sdk_for_formula(self).path
+    sdk_include_regex = Regexp.escape("#{sdk_path}/usr/include")
     inreplace lib.glob("rtabmap-*/RTABMap_{core,utilite}Targets.cmake"), /;#{sdk_include_regex}([;"])/, "\\1"
   end
 

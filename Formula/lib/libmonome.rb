@@ -8,6 +8,7 @@ class Libmonome < Formula
   head "https://github.com/monome/libmonome.git", branch: "main"
 
   bottle do
+    manifest_sha256 "9620ed3ef1f89e9f28e1a7a4d682e8174afd5ce80a173fabba94cbf8d5fb4185"
     sha256 cellar: :any, arm64_golden_gate: "16f656808b0ee4c3bce0b379cdbeb0f81142b51c2239f0a0841e1203d7704232"
     sha256 cellar: :any, arm64_tahoe:       "0547048b33e2552f2fdf6e05d789027322bd2762b0479b12268b236fcffd79bd"
     sha256 cellar: :any, arm64_sequoia:     "4ee60aad29f6c05369e4d71413616349d3da7935dc98880a1da1b46027c42d31"

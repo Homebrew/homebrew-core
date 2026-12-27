@@ -1,8 +1,8 @@
 class Kics < Formula
   desc "Detect vulnerabilities, compliance issues, and misconfigurations"
   homepage "https://kics.io/"
-  url "https://github.com/Checkmarx/kics/archive/refs/tags/v2.2.1.tar.gz"
-  sha256 "df72535798cb79671d570c41e95bfd6b38e30f893850e67c8c522b94ebb61cbe"
+  url "https://github.com/Checkmarx/kics/archive/refs/tags/v2.2.3.tar.gz"
+  sha256 "66ad68355d3fe9f7bb71e142dda7b33756be224341a16690647ea3d944609302"
   license "Apache-2.0"
   head "https://github.com/Checkmarx/kics.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Kics < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72ac0272cb75f9d41efebf788e4669e9eefa96dbd558115ccbf0e88aba47d63c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e297e7433bfc7884d47d2bb846cdfc2b9f5c5d819b72f44a20d7890dc4984bd3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5eb9df859657c878011e0a27239dd704878a5fe9902275c092c86c39001043d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb2f93870c4d2dd3fa6efb7791de7a6c67b315e795d22473eb9ef32292dda939"
-    sha256 cellar: :any,                 x86_64_linux:      "95e4a977449d8ca2d81912fe80fdc75563753a700f05c0402a04bb1542a0fc64"
+    manifest_sha256 "575b0c67633955d582b37894a129eea70f4211047b09f3440819eb05eb992d7c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "38e3fefb1b158de9a5ad605476f373eef58b75eecf2614ba4d47c9d8c63ad740"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "482be5c0b93ffdde6cf4696048b1f5d908d9009a4c9e893da32f0b8d994c241f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "be399bcb62f0011b22f7ab3b346d0aec1fc0aae70fc00b283b015054edc02331"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e86bf54c8bff42e56431cf5b821a00d4095ba10d62be6472e657f7aa3ed00fb"
+    sha256 cellar: :any,                 x86_64_linux:      "31b0893a01d05aba5432c98e1b6bef3d62b410ac1bba79701854bc29162bc8fb"
   end
 
   depends_on "go" => :build

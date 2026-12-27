@@ -1,17 +1,18 @@
 class Termframe < Formula
   desc "Terminal output SVG screenshot tool"
   homepage "https://github.com/pamburus/termframe"
-  url "https://github.com/pamburus/termframe/archive/refs/tags/v0.10.2.tar.gz"
-  sha256 "16f40c1ee6dae9d60111855cdc413e6664abfd6876072415f9f01d3b0f5f79ef"
+  url "https://github.com/pamburus/termframe/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "1f3b77d6bedca4f4fc62523f2ebea29985986937296966c8159584057b91cdc3"
   license "MIT"
   head "https://github.com/pamburus/termframe.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6d9083a5368479e49972fcb7ccfc865b8fe3b4904fc24ea7332926c745ac01b7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "86e83e873fcd63fc981d148234a4f5aa9373be9ecd66acbcba465d419cea773a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6068ab4c2d466cec9a4ceb361104cc6f6f22d6141475d5c6b175316552d50cb3"
-    sha256 cellar: :any,                 arm64_linux:       "80807469bfa5f367b33f3b696b15de8c0125ae2b33c1daf424577fb631bc7747"
-    sha256 cellar: :any,                 x86_64_linux:      "33910a567f393e8544a1a248b0fd1b2289ad5f2a5427f3f2bc4e8e2a53635ac5"
+    manifest_sha256 "5ec91d248e411a3089bae23662295725dd4668d760bdf36abb2b9c6a6106bbc2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7992eee3a7c7e5e2ad5335fc4eeb0b01388a729c062e835cbfeabd3d66d7923c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d32f36792a3fbd74ac8b9e7a38469610477046e372a3db9776821af7b6611c26"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "188243cff949ff714f15062f29ef54cdd8507ba0c904c770f7435c32b38a0d3e"
+    sha256 cellar: :any,                 arm64_linux:       "68e430635c3f036daf4ca82179798070fe55a3dbab089e611bf126f5603b8dae"
+    sha256 cellar: :any,                 x86_64_linux:      "8e5f33bc4807b6f044a3ca3bf736cd12964f7bc464b46d173b34357e915ea3d8"
   end
 
   depends_on "rust" => :build

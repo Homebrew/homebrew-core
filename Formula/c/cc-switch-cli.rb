@@ -1,17 +1,18 @@
 class CcSwitchCli < Formula
   desc "All-in-one assistant tool for Claude Code, Codex, Gemini, OpenCode and OpenClaw"
   homepage "https://github.com/SaladDay/cc-switch-cli"
-  url "https://github.com/SaladDay/cc-switch-cli/archive/refs/tags/v5.11.4.tar.gz"
-  sha256 "927e28a95d1d9e63849b0591d29171f095dd812abf64241e91e0fc1db440d24b"
+  url "https://github.com/SaladDay/cc-switch-cli/archive/refs/tags/v5.13.0.tar.gz"
+  sha256 "1d78e9721582dc3d0b190094309256025ae361d441fd779a1f793dc1e34f6681"
   license "MIT"
   head "https://github.com/SaladDay/cc-switch-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ec3117ebf4ed1868851ceb64b8a77a8c386a5a75697ac63607bb89b57a6d416"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d52b56d0d32ab018bb5b0ec6b38a25bbc16be34bafc34c7eec51043375b89f6f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f2ee6b8cf8417a982f1c990004cbdeb368bf0acb13bab1e4a4e12f146a0b31d6"
-    sha256 cellar: :any,                 arm64_linux:       "42a721fdd4cc4014000e81eb3d6f76c46d4dc54fedf486cba2507f5ce6a415f1"
-    sha256 cellar: :any,                 x86_64_linux:      "8c3211596ee16c01d0a276787b4c7add6a4bc620b76eddc0a0e470dec0c94438"
+    manifest_sha256 "744b7665b629cd0ce2e326a8e844f920b7dce5bd41bb3383a5311eff3c567b1b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3d4c468f46f6cf42e6c7a00939e82f4e571d176d3d4fed1da14a60f341c0580"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "255a1976c8fa02bca637afd889d99a8678c7971928b5f0a87799099d8f68cee6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0a95d413151605c3e1bed6bed2a251a2569e948c3c37780763bcb31bd5c679f"
+    sha256 cellar: :any,                 arm64_linux:       "2b0e64e565ca35731c99eb216c85614ca003f5318d54bcc99c76ea84c70aa9b6"
+    sha256 cellar: :any,                 x86_64_linux:      "0acbff183a71463cefb1894ccb2a0f800ae5b7e06869bac760e7db0eaeeb433f"
   end
 
   depends_on "rust" => :build

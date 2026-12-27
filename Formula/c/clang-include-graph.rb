@@ -8,6 +8,7 @@ class ClangIncludeGraph < Formula
   head "https://github.com/bkryza/clang-include-graph.git", branch: "main"
 
   bottle do
+    manifest_sha256 "867076da984e600973e58a8195f23af5dd632a418dfc570c95bbcf374d384094"
     sha256 cellar: :any, arm64_golden_gate: "cade024359640ca79eb2ab000aa00ba8c5fd6a21c928fbeab39ea8bed24932ec"
     sha256 cellar: :any, arm64_tahoe:       "c423cbe1c07f46fec7da9366441926e5432b1397cf4089c73eb5f0c8b02b3c35"
     sha256 cellar: :any, arm64_sequoia:     "6d72273c3217f8a0bb4a2ed452022f589e0f04f9b916012441e481e28df609ab"
@@ -23,8 +24,7 @@ class ClangIncludeGraph < Formula
   depends_on "llvm"
 
   def llvm
-    deps.map(&:to_formula)
-        .find { |f| f.name.match?(/^llvm(@\d+)?$/) }
+    dep("llvm").to_formula
   end
 
   deny_network_access!

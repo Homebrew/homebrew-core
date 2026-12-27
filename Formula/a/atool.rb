@@ -12,6 +12,7 @@ class Atool < Formula
 
   bottle do
     rebuild 4
+    manifest_sha256 "f6bd1fe64ba0cb0d5a47957e4cc73cdb6dbf59f67128fb06c713f845cc454bf6"
     sha256 cellar: :any_skip_relocation, all: "7bdc1cec48daaf7c140aa3ebb5e32ea863e560947ff2ed110339f84bdcea25c4"
   end
 

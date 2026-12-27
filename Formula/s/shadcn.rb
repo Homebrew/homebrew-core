@@ -1,19 +1,22 @@
 class Shadcn < Formula
   desc "CLI for adding components to your project"
   homepage "https://ui.shadcn.com"
-  url "https://registry.npmjs.org/shadcn/-/shadcn-4.23.0.tgz"
-  sha256 "d47c1aaae4d274b0f4343ca61be34eac0976c81de3c79965c2ab9b4e5dc09e3b"
+  url "https://registry.npmjs.org/shadcn/-/shadcn-4.24.1.tgz"
+  sha256 "bde8515cf0a1c5f3127075f9d54ec880d66390764aa99ef6f6c8ece9ceaf80fd"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c30fe2c1f0faea8b9ed54478f057effe93d4da343be0222970dd0b06b877ec53"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c30fe2c1f0faea8b9ed54478f057effe93d4da343be0222970dd0b06b877ec53"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c30fe2c1f0faea8b9ed54478f057effe93d4da343be0222970dd0b06b877ec53"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "aa83842a0865fe96501268856382694e233614c89a4d50ff338b12b5186afe9c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "aa83842a0865fe96501268856382694e233614c89a4d50ff338b12b5186afe9c"
+    manifest_sha256 "3fabee8659266db64c8fb8c8f313f29fc90d0f61019a9bf2d46c06abbc6f18ec"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2af6e8c42b178ca91ba7869b1e63f26755c03dea36f51e8bd4fd8ba1ea06f535"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2af6e8c42b178ca91ba7869b1e63f26755c03dea36f51e8bd4fd8ba1ea06f535"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2af6e8c42b178ca91ba7869b1e63f26755c03dea36f51e8bd4fd8ba1ea06f535"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "012b3052cfd8cfd5071abf5996077e25f09d503f0625e4d38523b9d902d9a23b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "012b3052cfd8cfd5071abf5996077e25f09d503f0625e4d38523b9d902d9a23b"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

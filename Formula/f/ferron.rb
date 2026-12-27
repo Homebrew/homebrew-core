@@ -7,6 +7,7 @@ class Ferron < Formula
   head "https://github.com/ferronweb/ferron.git", branch: "develop-2.x"
 
   bottle do
+    manifest_sha256 "b999f3f1040e20f230178ae74bf334101465b45657cd9d694a4f2e374f630149"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ed8b2073c7f06f410bcf816677873494dfb5057487d511985a892e46a68a07c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d42a7e5867ed39bf7161dd6c0632c35746738bff3a40933473a5efe12494505"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "acf6389a55ef19ab32492a85640018a4c6a50cfd96f593a243fb8a174ce68a77"
@@ -32,13 +33,9 @@ class Ferron < Formula
     port = free_port
 
     (testpath/"ferron.yaml").write "global: {\"port\":#{port}}"
-    begin
-      pid = spawn bin/"ferron", "-c", testpath/"ferron.yaml"
+    with_test_process(bin/"ferron", "-c", testpath/"ferron.yaml") do
       sleep 3
       assert_match "The requested resource wasn't found", shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

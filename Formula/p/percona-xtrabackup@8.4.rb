@@ -1,9 +1,10 @@
 class PerconaXtrabackupAT84 < Formula
   desc "Open source hot backup tool for InnoDB and XtraDB databases"
   homepage "https://www.percona.com/software/mysql-database/percona-xtrabackup"
-  url "https://downloads.percona.com/downloads/Percona-XtraBackup-8.4/Percona-XtraBackup-8.4.0-7/source/tarball/percona-xtrabackup-8.4.0-7.tar.gz"
-  sha256 "177ee52757d6e702b082b033e4562d680ed8f6dfa24d8cdad13005e48db65e18"
+  url "https://downloads.percona.com/downloads/Percona-XtraBackup-8.4/Percona-XtraBackup-8.4.0-8/source/tarball/percona-xtrabackup-8.4.0-8.tar.gz"
+  sha256 "7a121e8c3f54b2c94d61f98f00bb5e09980c1dc56602d58dfa5eeeb7cabd08ca"
   license "GPL-2.0-only"
+  revision 2
 
   livecheck do
     url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
@@ -19,11 +20,12 @@ class PerconaXtrabackupAT84 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "6ceb749df11890bb0f641569830721ebff24b1cedf61eff86d1a7c6b462bcf5a"
-    sha256 arm64_tahoe:       "c907938a06f70b9b168021636d7623d3a2fa93ca377e175abc2ed491d7ffb986"
-    sha256 arm64_sequoia:     "b80aba00645bc4646ca790a807beed84307e5f15ad7fd06f799c1b3c6f28652b"
-    sha256 arm64_linux:       "c61375d5cc6d724bd1ca9ed41864e120a1506345fba4d6881480f29feb7d83cb"
-    sha256 x86_64_linux:      "df1dc8723ff32e3e37858cdd245466045b0a3fcdbb82180bde5b656b9e32e700"
+    manifest_sha256 "c087d6de301d6d833cb4457d3a7ed8f5a10a1fc9cb3b1dae368199bef054b3bb"
+    sha256 arm64_golden_gate: "78979fea6059e902ec8b7c6412052c1c8a319e0a46170c770810e521a279cdd1"
+    sha256 arm64_tahoe:       "2bcea310826909d1b9d7b746c7a9a38ac78597d9607fecc1ae86fd0dec4399b2"
+    sha256 arm64_sequoia:     "79c2826b4a2f752579a04ee0e51f0c780bcc88d7ee51c03482ceb337df510591"
+    sha256 arm64_linux:       "f81ace146df10b3024dbbce934637f6c2f9b1c164cfbe4d728ff9ec2e23bc6c4"
+    sha256 x86_64_linux:      "68f679527f32d8c9fee9ddf067c580c148f4423067d21d5aec90ac1d79599958"
   end
 
   keg_only :versioned_formula
@@ -119,9 +121,10 @@ class PerconaXtrabackupAT84 < Formula
     # FIXME: `common.h` stubs `posix_fadvise` as a macro on macOS, which breaks the `::` qualifier
     inreplace "storage/innobase/xtrabackup/src/xb_io_probe.h", "::posix_fadvise(", "posix_fadvise(" if OS.mac?
 
-    icu4c = deps.map(&:to_formula).find { |f| f.name.match?(/^icu4c@\d+$/) }
     # -DWITH_FIDO=system isn't set as feature isn't enabled and bundled copy was removed.
     # Formula paths are set to avoid HOMEBREW_HOME logic in CMake scripts
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     cmake_args = %W[
       -DBUILD_CONFIG=xtrabackup_release
       -DCOMPILATION_COMMENT=Homebrew
@@ -130,8 +133,8 @@ class PerconaXtrabackupAT84 < Formula
       -DWITH_MAN_PAGES=ON
       -DINSTALL_MYSQLTESTDIR=
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_EDITLINE=system
       -DWITH_LZ4=system
@@ -162,7 +165,7 @@ class PerconaXtrabackupAT84 < Formula
   end
 
   test do
-    mysql_bin = formula_opt_bin("mysql@8.4")
+    mysql_bin = dep("mysql").opt_bin
     common_args = %W[--no-defaults --port=#{free_port} --socket=#{testpath}/mysql.sock]
     client_args = %w[--user=root --password=]
     server_args = %W[--datadir=#{testpath}/mysql --tmpdir=#{testpath}/tmp]
@@ -180,8 +183,7 @@ class PerconaXtrabackupAT84 < Formula
     assert_match "Failed to connect to MySQL server", output
 
     system mysql_bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(mysql_bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(mysql_bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/xtrabackup #{xtrabackup_args.join(" ")} 2>&1")
       refute_match "[ERROR]", output
@@ -189,7 +191,6 @@ class PerconaXtrabackupAT84 < Formula
       assert_path_exists testpath/"backup/xtrabackup_info"
     ensure
       system mysql_bin/"mysqladmin", *mysqladmin_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

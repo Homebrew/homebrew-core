@@ -15,6 +15,7 @@ class Glslviewer < Formula
   end
 
   bottle do
+    manifest_sha256 "e28424147bb632b3a7fca9e01a5ae55194c01820419e09e47110319af492f953"
     sha256 cellar: :any, arm64_golden_gate: "3f6ccfb264d1882bbadd81b5123a756b700d6cc8a6e32c871eb308a2576cb08a"
     sha256 cellar: :any, arm64_tahoe:       "ef4a5d219028d7ea4a08bf1a050e3c67f20c78a24eebe767b740528868659cfb"
     sha256 cellar: :any, arm64_sequoia:     "95ed442adc21687a48ea4013dc18894dd52969bc67278275f406bc153cb2fe18"
@@ -36,6 +37,8 @@ class Glslviewer < Formula
     depends_on "mesa"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
@@ -46,9 +49,8 @@ class Glslviewer < Formula
 
   test do
     cp_r pkgshare/"examples/io/.", testpath
-    pid = spawn bin/"glslViewer", "orca.frag", "-l"
-    sleep 1
-  ensure
-    Process.kill("HUP", pid)
+    with_test_process(bin/"glslViewer", "orca.frag", "-l", signal: "HUP") do
+      sleep 1
+    end
   end
 end

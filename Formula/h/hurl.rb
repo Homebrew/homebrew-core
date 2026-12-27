@@ -15,6 +15,7 @@ class Hurl < Formula
   end
 
   bottle do
+    manifest_sha256 "410152534a90269041b3e198924dddbbb64012f9f80f3c6b3b57bcb1b280f8be"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33de9945cc0b134a88cb255b77b6912068a0af3ef5b618def9533e9e73567b0a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "839c2d5dba96a3c62fedc0d833eee35848f0aecff90d4015ab311e2a4f0d14d5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4f967402fae9998f3563969d038d55076105f079ae3b66caec8ec5499b6a7ddd"
@@ -42,7 +43,7 @@ class Hurl < Formula
 
   def install
     # `curl-sys` pulls in `openssl-sys` even though macOS uses the system libcurl
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.mac?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.mac?
 
     system "cargo", "install", *std_cargo_args(path: "packages/hurl")
     system "cargo", "install", *std_cargo_args(path: "packages/hurlfmt")

@@ -6,6 +6,7 @@ class MailtrapLocal < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "e44ca360ee440d96f5e31fac708a77cb855e6348e2b0c8a9914154250deebffc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9ae0b039b8950dbf5d61e44f79bf1bfd78aa22c1864e41862bef246b6cb6630"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d9ae0b039b8950dbf5d61e44f79bf1bfd78aa22c1864e41862bef246b6cb6630"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d9ae0b039b8950dbf5d61e44f79bf1bfd78aa22c1864e41862bef246b6cb6630"
@@ -16,9 +17,17 @@ class MailtrapLocal < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    cd "frontend" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+    system "go", "mod", "download"
+  end
+
   def install
     cd "frontend" do
-      system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build"
     end
 
@@ -42,10 +51,9 @@ class MailtrapLocal < Formula
 
     http_port = free_port
     smtp_port = free_port
-    pid = spawn bin/"mailtrap-local", "--http-listen", "127.0.0.1:#{http_port}",
-                                      "--smtp-listen", "127.0.0.1:#{smtp_port}",
-                                      "--db", testpath/"mailtrap-local.sqlite3"
-    begin
+    with_test_process(bin/"mailtrap-local", "--http-listen", "127.0.0.1:#{http_port}",
+                      "--smtp-listen", "127.0.0.1:#{smtp_port}",
+                      "--db", testpath/"mailtrap-local.sqlite3") do
       api = "http://127.0.0.1:#{http_port}/api/v1"
       assert_match "openapi:", shell_output("curl -s --retry 10 --retry-connrefused #{api}/openapi.yaml")
 
@@ -58,9 +66,6 @@ class MailtrapLocal < Formula
         Hello from Homebrew
       EOS
       assert_match "Homebrew test", shell_output("curl -s #{api}/messages")
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

@@ -1,18 +1,19 @@
 class Gitversion < Formula
   desc "Easy semantic versioning for projects using Git"
   homepage "https://gitversion.net/docs/"
-  url "https://github.com/GitTools/GitVersion/archive/refs/tags/7.0.0.tar.gz"
-  sha256 "3162799004cdf1187d80906e38c1761f796ad21cd935ea67597f5efc8b3e5a11"
+  url "https://github.com/GitTools/GitVersion/archive/refs/tags/7.0.2.tar.gz"
+  sha256 "785e03956232fa7b87ed7d9fc6b93b3a03919b75c91d8108db0c3ef3a1afad1b"
   license "MIT"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "cd4e57eb3fffe4bf0295008524a29b8b6ebedf51a7b2a05589b22944b2bd11f8"
-    sha256 cellar: :any, arm64_tahoe:       "5496b0469bddaca7d8c9be24aeda230b219424ef20e3ae65af23923f33c939db"
-    sha256 cellar: :any, arm64_sequoia:     "f38bbf3adcbf28e83fa3172319f62a3b3854e994f863c2808b520b580bb9fc9f"
-    sha256 cellar: :any, arm64_linux:       "fd8d81c07e4e701708743e68d8a7e1b165932466a7ebda4bf3b313e1af2edf6a"
-    sha256 cellar: :any, x86_64_linux:      "7604f10288bc1af927fdc2d707890767663a075bba0a39a60ab49326f5288c28"
+    manifest_sha256 "99937b44e38db45c5d4fd7d5c7883ad00f9a4cff453edfd0ceb04056fbf52ad9"
+    sha256 cellar: :any, arm64_golden_gate: "5c4a41e72689ab6e393ea10674a3f9805103f619960275f297db233599cb16ec"
+    sha256 cellar: :any, arm64_tahoe:       "1c55929ea8b6eaa5e6d306383832b26d4242419d70eb6a71401aba07e7fcd918"
+    sha256 cellar: :any, arm64_sequoia:     "b9b1b3a608c797fa9a166e05a57b592954674f0d3bf43706e8ab2dab4b11ac40"
+    sha256 cellar: :any, arm64_linux:       "4f2cdfef2fdbbd74db1ee2211b6605e38cc3be3812bfcf6de8eecda71f6ff5dc"
+    sha256 cellar: :any, x86_64_linux:      "9e66014c788004513ef3f13334789dc4f62c30677f07fc62bd2d6d8b3066d79e"
   end
 
   depends_on "dotnet"
@@ -20,7 +21,7 @@ class Gitversion < Formula
 
   deny_network_access!
 
-  def dotnet = deps.find { |d| d.name.match?(/^dotnet(@\d+)?$/) }.to_formula
+  def dotnet = dep("dotnet").to_formula
 
   def fetch
     ENV["XDG_RUNTIME_DIR"] = buildpath
@@ -48,8 +49,10 @@ class Gitversion < Formula
     system "dotnet", "publish", "src/GitVersion.App/GitVersion.App.csproj", *args
     env = { DOTNET_ROOT: "${DOTNET_ROOT:-#{dotnet.opt_libexec}}" }
     # Ensure OpenSSL is available for cryptography operations on Linux
-    openssl = deps.find { |dep| dep.name.start_with?("openssl@") }
-    env["LD_LIBRARY_PATH"] = "#{formula_opt_lib(openssl.name)}:${LD_LIBRARY_PATH}" if OS.linux?
+    if OS.linux?
+      openssl_lib = dep("openssl").opt_lib
+      env["LD_LIBRARY_PATH"] = "#{openssl_lib}:${LD_LIBRARY_PATH}"
+    end
     (bin/"gitversion").write_env_script libexec/"gitversion", env
   end
 

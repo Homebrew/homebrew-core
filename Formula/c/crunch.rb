@@ -7,6 +7,7 @@ class Crunch < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "3c56f3341a12bcc3a11a41100404028f131787db15802a4974799a94b593313d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef10f3f2de3d635637cc6f436b500850d608f2ef4d3e14403b654c60bae1821a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d449463edb9406d92410104b8302202c4aebd190cc181d8fea3e4fea2e8ef0c3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "902a5ca993d69c4678b0243e7ba59b08c85c85091fdecea036ec25d863da4388"
@@ -21,6 +22,8 @@ class Crunch < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "abf2c62b42c660eeb58ac32c84c77ee4f425cef5b69a4eeedc2e00cea490a001"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "2da41fe3124d8d6fbfd6df0fa1eefd803b2fee839332cdce61b9c8a1e15e977d"
   end
+
+  deny_network_access!
 
   def install
     system "make", "CC=#{ENV.cc}", "LFS=-D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64"

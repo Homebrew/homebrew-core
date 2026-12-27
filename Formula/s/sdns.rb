@@ -1,17 +1,18 @@
 class Sdns < Formula
   desc "Privacy important, fast, recursive dns resolver server with dnssec support"
   homepage "https://sdns.dev/"
-  url "https://github.com/semihalev/sdns/archive/refs/tags/v1.9.1.tar.gz"
-  sha256 "63ee0d598681965afd09b9010d1594840bc7bedf1c4386af73ac30a57eb018b5"
+  url "https://github.com/semihalev/sdns/archive/refs/tags/v1.9.3.tar.gz"
+  sha256 "c99a9e3287ca10b7c688d29b87a9009ebf6b58c307d948bf551673df4cc53839"
   license "MIT"
   head "https://github.com/semihalev/sdns.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7738036d0e31b30ae9957bfdbef64eebf1b1c3ff1c1d86946976a7c0d4e737b4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3401e556e8a796cf9f63e3f164b5b0311a7f0f97f39af856e4a72e3965ff257a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5dbd0604a691265ea9d0026e28fb5ec06ae2aa4cfc15f69810368d84f1125521"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1a492f3fdb31095e3d9feba86f7bad70801e6c13594b300e77616d3e45138188"
-    sha256 cellar: :any,                 x86_64_linux:      "0f2cd33734ff8239365ed68a5fa774cc098effc1ebef804a40c1c727ef123152"
+    manifest_sha256 "70215ede216f22c6f60ad607b2414d597fb1bba35ad3ce482e3aaf1b6a0a0917"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60f351f862d5e90c3c1f225050daa59ed593fe0ead058d9428dcf5c0343a12e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e09d30aae7cb4ea2a3759dec9f57b463bde299fe1f1c26386716ec27582979b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24257eaa8e25ab9559dfb29bee644132fea581379582fe9d9a1decd68b27a175"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "99b57aae45243390fcd7cc253aa8cabc67b61a17d48b6fb591a38388347a5acc"
+    sha256 cellar: :any,                 x86_64_linux:      "babc8d3a6b8a4381a2b6c87598af5d68f9eb74ba2a68f88300a385dbfb09d23d"
   end
 
   depends_on "go" => :build

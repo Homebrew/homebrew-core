@@ -6,6 +6,7 @@ class Xwin < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "284658037366ba6cfcfc6e1609383402cea10ba7cb79274fcb3ef3749a819cb7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6799138261b9b7a75a370d9174800292700660bf7be86c0887d3ae2290af61e2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea2ec402e94e928e85c1038b249509272510d8952fe142d2cf31ef699af34bd6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "31fe132640de7a5ba939670b4234d78743a91fc082fce95c3283a21578ae55dc"

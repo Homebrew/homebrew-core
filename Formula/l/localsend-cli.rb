@@ -1,16 +1,17 @@
 class LocalsendCli < Formula
   desc "Terminal client for sending files between nearby devices"
   homepage "https://localsend.org"
-  url "https://github.com/localsend/localsend/archive/refs/tags/v1.18.2.tar.gz"
-  sha256 "4425dfcf2e016d6540ea44941deb4ba6568201cc47d7f08753606e6e4b2769cd"
+  url "https://github.com/localsend/localsend/archive/refs/tags/v1.19.1.tar.gz"
+  sha256 "cfcafb6d75f22bf204ecd91c25034addb3f893643600c9be1f8736a24dc41cad"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "907907ff149b8733cadab18c1d913f9ce67f221c16b2a97248590cc49574acaa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "705cda98ce7b18d493457d26d0e10d24fb958b621e235405ee9e1d28e06f9e32"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b05f5f2a4c58d7a90505fa5fd2d38cda0d1dd1b7bd7e26ec08544b245f92b2a4"
-    sha256 cellar: :any,                 arm64_linux:       "0bbcf7adacf037c403e7517235b1d79a31bd659383144e826f6b080c4f1a5b03"
-    sha256 cellar: :any,                 x86_64_linux:      "4147287fa0706765e69269db4f66eac37b0556dee48a90f54e4c1c5d11a37e1c"
+    manifest_sha256 "34026f53d7d9f226bf5a7cded07b6b96a312f33ef1d5d7da283ad2136662096e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acb60c281dd730b54b1da676449c75d107c4de9cf89eaf9aae6975823ba09107"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3961b46d8a6f53b30822a386c42bded25ba786ff30d154c78c11566ed01f5f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ac73573d7fb0215f3ca5dda0aa434e3f922af05c9ebd0eb9fd2617a031cebfc"
+    sha256 cellar: :any,                 arm64_linux:       "2022dbb2e001f47efc1cba061333f0f052aa2e5e942d4d768a4b3d91ea1ba38f"
+    sha256 cellar: :any,                 x86_64_linux:      "27a02b25b2c70208a8c2f6fea75f312f5072e1ff749606060eda2dce18b90e3d"
   end
 
   depends_on "rust" => :build
@@ -27,7 +28,8 @@ class LocalsendCli < Formula
 
   test do
     assert_match "localsend-cli #{version}", shell_output("#{bin}/localsend-cli --version")
-    assert_match "Not a file: missing.txt", shell_output("#{bin}/localsend-cli --file missing.txt 2>&1", 1)
+    assert_match "Not a file or directory: missing.txt",
+                 shell_output("#{bin}/localsend-cli send missing.txt 2>&1", 1)
 
     require "pty"
     require "socket"

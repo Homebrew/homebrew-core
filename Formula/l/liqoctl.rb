@@ -7,6 +7,7 @@ class Liqoctl < Formula
   head "https://github.com/liqotech/liqo.git", branch: "master"
 
   bottle do
+    manifest_sha256 "f5cbe633494e0445a038be4341e9db4e93c0d65f787679e8811aa355b162a04b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5dc75872199a14a9eaed959561e9f7636c3d6e8eecc3d1485045bd273a1955b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e5dc75872199a14a9eaed959561e9f7636c3d6e8eecc3d1485045bd273a1955b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e5dc75872199a14a9eaed959561e9f7636c3d6e8eecc3d1485045bd273a1955b"

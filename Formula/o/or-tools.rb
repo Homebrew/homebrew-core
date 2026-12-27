@@ -4,8 +4,8 @@ class OrTools < Formula
   url "https://github.com/google/or-tools/archive/refs/tags/v9.15.tar.gz"
   sha256 "6395a00a97ff30af878ee8d7fd5ad0ab1c7844f7219182c6d71acbee1b5f3026"
   license "Apache-2.0"
-  revision 16
-  head "https://github.com/google/or-tools.git", branch: "stable"
+  revision 20
+  head "https://github.com/google/or-tools.git", branch: "main"
 
   livecheck do
     url :stable
@@ -13,11 +13,12 @@ class OrTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "db74577be8dbe1cf5ca1a08e4af189e8954b71f485abb5f4512caa6882224fbf"
-    sha256 cellar: :any, arm64_tahoe:       "f5d7654d0f585b2d1f9552381b578bdd42ca2a45a0783d77d3e7e1743077ca4c"
-    sha256 cellar: :any, arm64_sequoia:     "5faeafc6f0fba992aaeecb248909797b96d9c6fe4be152788bf0c13c9e456282"
-    sha256               arm64_linux:       "60c9450e3175761c006660b5a74f63fe4b8e7ec448efddbd85cd4f84ca5dfd10"
-    sha256               x86_64_linux:      "a4e4db6eb95acbbbfa24393f13d062d6bb357a262b21de0c38022d4c52174543"
+    manifest_sha256 "5915add0a57b7bdd2cdf2262d50dea11b1b2ba9bcd3d4926a7be476d552bd775"
+    sha256 cellar: :any, arm64_golden_gate: "b2903babf5711c5abe1555735c077e14bec96ce24138ae6aa917c6ab3d8929b3"
+    sha256 cellar: :any, arm64_tahoe:       "4b3b8454c023ed076d56d7b98b7903e59c21d80269063f944dd9e04df6da7ead"
+    sha256 cellar: :any, arm64_sequoia:     "6547a2dd4ba9abe6a504b1b730c70b44b61ff2345dd6f93d60f45b8a0d32aefe"
+    sha256               arm64_linux:       "f52d410e5a112f4a360f7682395c058fdfb8ae44fddbf511ef39b39fc6201288"
+    sha256               x86_64_linux:      "b541fdbd4776eb40ac021d78733061b56673a1cabac6453f0058310569813b17"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -34,14 +35,6 @@ class OrTools < Formula
 
   uses_from_macos "bzip2"
 
-  on_macos do
-    depends_on "cgl"
-    depends_on "gmp"
-    depends_on "mpfr"
-    depends_on "openblas"
-    depends_on "osi"
-  end
-
   on_linux do
     depends_on "zlib-ng-compat"
   end
@@ -54,6 +47,8 @@ class OrTools < Formula
     resolves "https://github.com/google/or-tools/pull/5180"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DUSE_HIGHS=ON
@@ -62,6 +57,8 @@ class OrTools < Formula
       -DBUILD_EXAMPLES=OFF
       -DUSE_SCIP=ON
     ]
+    args += %w[EXE SHARED].map { |type| "-DCMAKE_#{type}_LINKER_FLAGS=-Wl,-dead_strip_dylibs" } if OS.mac?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

@@ -9,14 +9,20 @@ class Spectra < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "aa3c1249e821d060c98c1672f6d37cad85a53d9a78d966b9aae3552be497291e"
     sha256 cellar: :any_skip_relocation, all: "edd1c8fc5c4b6ea0ba64a9b48a0b86f986b0b24c4f6b624b45908b84ea3963f1"
   end
 
   depends_on "cmake" => :build
   depends_on "eigen"
 
+  deny_network_access!
+
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    # Workaround to downloading Eigen via CPM
+    inreplace "CMakeLists.txt", /Eigen3\n\s*VERSION [\d.]+$/, "Eigen3"
+
+    system "cmake", "-S", ".", "-B", "build", "-DCPM_LOCAL_PACKAGES_ONLY=ON", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
@@ -25,7 +31,7 @@ class Spectra < Formula
 
   test do
     system ENV.cxx, pkgshare/"test.cpp", "-std=c++14",
-           "-I#{formula_opt_include("eigen")/"eigen3"}", "-I#{include}", "-o", "test"
+           "-I#{formula_opt_include("eigen")}/eigen3", "-I#{include}", "-o", "test"
 
     macos_expected = <<~EOS
       5 Eigenvalues found:

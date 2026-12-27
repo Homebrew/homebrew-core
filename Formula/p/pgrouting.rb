@@ -1,8 +1,8 @@
 class Pgrouting < Formula
   desc "Provides geospatial routing for PostGIS/PostgreSQL database"
   homepage "https://pgrouting.org/"
-  url "https://github.com/pgRouting/pgrouting/releases/download/v4.0.2/pgrouting-4.0.2.tar.gz"
-  sha256 "2faf31b178db969637c1f392ba3ba18fba8d5aed15bdc73fbb4a53a72c5d0f71"
+  url "https://github.com/pgRouting/pgrouting/releases/download/v4.1.0/pgrouting-4.1.0.tar.gz"
+  sha256 "76b9afc0c0536192d6f2a7e2944c16a68686e9c4522fbe65fcb06ed1b7e487c1"
   license "GPL-2.0-or-later"
   compatibility_version 1
   head "https://github.com/pgRouting/pgrouting.git", branch: "develop"
@@ -13,24 +13,24 @@ class Pgrouting < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ca2ae996df50a27c951c28046ac7f7cdcc36ad01f3eeed8fb38d0e29a2a3d4d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d12704c19442d61afd50187f824851a993de4bbea906d1919d9bb0a08550814"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2fffe88543ddb114f2e6badd7e7c3b524d724352f5fa167e4e8280321880c291"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "8dd496e843059d14a5def241ee3d36775f2aeb4c2f669864c09e4e87d7ddd259"
-    sha256 cellar: :any,                 arm64_linux:       "3019079276e1168da19080bae2a4d9fffff9a9ef9f052277ae41dd4eb01ebdc5"
-    sha256 cellar: :any,                 x86_64_linux:      "2545dd36e3b9d2e2aab25e0233986568f2075ec2be2e4b410e709d91f01381c2"
+    manifest_sha256 "c2e2c8b2d843d1d44913ca04c4e4c12504b3f03369105d2fad5a31649893c168"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4fcb66b3741bbbac1d404d90103d83d5eb139d548739596fa23ec96e20159a57"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd333eed3e04986f02b7fb0a174dc8c8f6591c19ba577aa884fdd20271f654dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83735f6797a9a5c5b84613b7ae1b89411e98693fcdbcf4f1b27c4035855af407"
+    sha256 cellar: :any,                 arm64_linux:       "209c88dc0d86fc24c1266de6375f15809e1c4b56c29d50e2b96bb3a34564e1c1"
+    sha256 cellar: :any,                 x86_64_linux:      "b60b22b575e6078456a2b4e3c00ba83fdf5a83ec25dc7fd389ed536d91fbae3b"
   end
 
   depends_on "boost" => :build
   depends_on "cmake" => :build
-  depends_on "postgresql@17" => [:build, :test]
   depends_on "postgresql@18" => [:build, :test]
+  depends_on "postgresql@19" => [:build, :test]
   depends_on "postgis"
 
   allow_network_access! :test
 
   def postgresqls
-    deps.map(&:to_formula).sort_by(&:version).filter { |f| f.name.start_with?("postgresql@") }
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
 
   def install

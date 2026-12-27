@@ -20,12 +20,15 @@ class V < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "17f0bcd16ede11bfa23834b86ba74cfdfd041a05774c31cf6978e88ad71e8e19"
     sha256 cellar: :any_skip_relocation, all: "02186023120c9b712a9eb310bf10b090cee1e693c8e4f302880a414d8ea6f3e7"
   end
 
   uses_from_macos "vim"
 
   conflicts_with "vlang", because: "both install `v` binaries"
+
+  deny_network_access!
 
   def install
     # Align documentation to generate `:all` bottle

@@ -10,11 +10,14 @@ class HgFastExport < Formula
   head "https://github.com/frej/fast-export.git", branch: "master"
 
   bottle do
+    manifest_sha256 "7de49b305ada3e100c8c8f1738a9893e79540704872b21f0c066ae6fd73f17f5"
     sha256 cellar: :any_skip_relocation, all: "9d309f42b21122a4038b57e3a7d0cdb76d970625ab31bdce5c3caa54c0347fc8"
   end
 
   depends_on "mercurial"
   depends_on "python@3.15"
+
+  deny_network_access!
 
   def install
     libexec.install "plugins", "pluginloader"

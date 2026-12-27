@@ -11,6 +11,7 @@ class Libopennet < Formula
   end
 
   bottle do
+    manifest_sha256 "dba255d1cd57b5e0a5b5cc81c2f1b98e9ec469639f5fd0716e0de3aaf2ba8287"
     sha256 cellar: :any,                 arm64_golden_gate: "dd04bcaeed0d311f084aa6899c9575b0f06d43aef9aa4575049ba73d81b6eae6"
     sha256 cellar: :any,                 arm64_tahoe:       "543c5813be3a290d4f05c97abf94665d07cbc7cee5eb84c5c3c5b1689be5884d"
     sha256 cellar: :any,                 arm64_sequoia:     "e5e9c1ebe5ba34938705b7b0b1f70569348096a58d96b2a7327526f5d3aeb5f7"
@@ -36,8 +37,9 @@ class Libopennet < Formula
   def install
     if Hardware::CPU.arm?
       # Workaround for ancient config files not recognizing aarch64 macos.
+      automake = Formula["automake"]
       %w[config.guess config.sub].each do |fn|
-        cp Formula["automake"].share/"automake-#{Formula["automake"].version.major_minor}"/fn, fn
+        cp automake.share/"automake-#{automake.version.major_minor}"/fn, fn
       end
     end
     # Fix flat namespace usage.

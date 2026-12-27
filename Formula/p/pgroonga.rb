@@ -1,8 +1,8 @@
 class Pgroonga < Formula
   desc "PostgreSQL plugin to use Groonga as index"
   homepage "https://pgroonga.github.io/"
-  url "https://packages.groonga.org/source/pgroonga/pgroonga-4.1.0.tar.gz"
-  sha256 "0ce8d58e73820bb74e82882afa58d6c0c5c46d43ae8349c6fc05c7097b85ee40"
+  url "https://packages.groonga.org/source/pgroonga/pgroonga-4.1.1.tar.gz"
+  sha256 "2cf255a8f8186138a44ea60d45a579aec1147a33b11785c2b77a186ebe443d91"
   license "PostgreSQL"
 
   livecheck do
@@ -11,18 +11,19 @@ class Pgroonga < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "89f79fe5cfa2adda9e83ddffa9375c95c5af62ed6fe08c0330a91d057469814f"
-    sha256 cellar: :any, arm64_tahoe:       "d844291254bd3e72c344e4ace12b392842b06fd619ed6f605bd865aadbbc57ec"
-    sha256 cellar: :any, arm64_sequoia:     "1df0d30ff3abd192dc67f97d7fc5494d8f8f5b4c37429af16156a348602f26f4"
-    sha256 cellar: :any, arm64_linux:       "9bd0cfa92ca4b32d3e14d50dfcd7a094fa71d3eb105fdc27f825485921404ac3"
-    sha256 cellar: :any, x86_64_linux:      "8ce9d7526b1179316c5e9dd81207f40fc2321bb0e0f3f9c651f85850a706a40b"
+    manifest_sha256 "33ec5f929d6962397f8c4d6c484d0f7a8416b516f1c20a4f05406b60d1e5dcf4"
+    sha256 cellar: :any, arm64_golden_gate: "44ff8ec9f75573f0a8534be98307fa96ea67e56b3e9743979db1f562bc764ae4"
+    sha256 cellar: :any, arm64_tahoe:       "fb7c6daa04cc4bdf2e06c4be91031b0fdfe319ab65c18149c6469a09ec78e8eb"
+    sha256 cellar: :any, arm64_sequoia:     "e2ea5045755ed8cdbfb94823a56ea68f7d461e58549c21eff61708f4ee024c09"
+    sha256 cellar: :any, arm64_linux:       "aa4d61da2c3173921a6d970ff7393d66fb02eff4e5771460ef716d3dc8204b11"
+    sha256 cellar: :any, x86_64_linux:      "4d35cb182484c23691f0a3fcd65caf58fa72a4dd0680de7403cf7be042c0b071"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "postgresql@17" => [:build, :test]
   depends_on "postgresql@18" => [:build, :test]
+  depends_on "postgresql@19" => [:build, :test]
   depends_on "groonga"
   depends_on "msgpack"
   depends_on "xxhash"
@@ -30,7 +31,7 @@ class Pgroonga < Formula
   deny_network_access!
 
   def postgresqls
-    deps.map(&:to_formula).sort_by(&:version).filter { |f| f.name.start_with?("postgresql@") }
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
 
   def install
@@ -43,8 +44,8 @@ class Pgroonga < Formula
           -Dtest=false
           --prefix=#{prefix}
           --bindir=#{bin}
-          --libdir=#{lib/postgresql.name}
-          --datadir=#{share/postgresql.name}
+          --libdir=#{lib}/#{postgresql.name}
+          --datadir=#{share}/#{postgresql.name}
           --buildtype=release
           --wrap-mode=nofallback
         ]

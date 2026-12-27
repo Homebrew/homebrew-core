@@ -13,6 +13,7 @@ class Xmlto < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "8e956634d33531eefcfd61c56375ecf523428914ca4a633caaa791b60faf5628"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "949ec7164297f748831a7ab87250d846fb30a105ad8baddce568b6b3ac7bff7b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "093adabbf11aa710fcb01f202d87e16145258e602206c64b5aa2ab1f63f2014f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2411a7fc2154cbd347d2aaa8ab9e176d66fee18b727568baa3b8eeb65f71fd5c"

@@ -16,6 +16,7 @@ class Wv2 < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "0d452231b5ba8e7768af593ab7ca780ce004c1840608a3a4e9ca04f715d0d4ef"
     sha256 cellar: :any,                 arm64_golden_gate: "f3e25493d339a18ad98ad9a3261880a8a48616008d8edc21319fc35c8acffcbd"
     sha256 cellar: :any,                 arm64_tahoe:       "d264df90b7b45b15d1aafa19c346cad1fa08f825411fcb219bd42250be96930b"
     sha256 cellar: :any,                 arm64_sequoia:     "af5f8163837dec3fe37596271172275a69a09029bccaf811776ecf8140b705dc"
@@ -107,8 +108,8 @@ class Wv2 < Formula
     CPP
 
     wv2_flags = shell_output("#{bin}/wv2-config --cflags --libs").chomp.split
-    system ENV.cxx, "test.cpp", "-L#{Formula["libgsf"].lib}",
-           "-L#{Formula["glib"].lib}", *wv2_flags, "-o", "test"
+    system ENV.cxx, "test.cpp", "-L#{formula_opt_lib("libgsf")}",
+           "-L#{formula_opt_lib("glib")}", *wv2_flags, "-o", "test"
     assert_match "Done", shell_output("#{testpath}/test 2>&1 testole.doc")
   end
 end

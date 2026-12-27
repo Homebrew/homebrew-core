@@ -6,10 +6,13 @@ class Hblock < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "1fc1abf1a8124b76bccb5a490fd961d7b9d35ae6c29f6afd32faf33a4d83cd10"
     sha256 cellar: :any_skip_relocation, all: "6c09fc931678743d58339fdd89bba47265c00deb2037a3670e21de7957fc512a"
   end
 
   uses_from_macos "curl"
+
+  deny_network_access!
 
   def install
     system "make", "install", "prefix=#{prefix}", "bindir=#{bin}", "mandir=#{man}"

@@ -1,8 +1,8 @@
 class HeadscaleCli < Formula
   desc "CLI for headscale, an open-source implementation of the Tailscale control server"
   homepage "https://github.com/juanfont/headscale"
-  url "https://github.com/juanfont/headscale/archive/refs/tags/v0.29.7.tar.gz"
-  sha256 "625e8f877ddcbacd0936dcd9bb191ea7b8914ef9f653b3e1a3b5fa6c611a36c8"
+  url "https://github.com/juanfont/headscale/archive/refs/tags/v0.29.9.tar.gz"
+  sha256 "da22d4b2abaa40290de89de672dd390435cc919febe5e64f72b64b341e2bfe2e"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,11 +11,12 @@ class HeadscaleCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a2ecc389a40101ecd8936a8303c55000624a0ecf176da4f214e437b52f6b544"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "13e130655ee047645eb5f9216a4cc051b68cd580dd47be0abd21042e5876ff68"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0a5b6330a1ac01277943df914ec1b9ddbfed46e16935eed0ff0162670701470"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d5e7118e9e95788472ce89134092471a575f3e113d884ae6a0f714a58b5d9ccc"
-    sha256 cellar: :any,                 x86_64_linux:      "eaa891e155486dce3c92dee7dc21bae7aefbb448363932027a8a075f87027df6"
+    manifest_sha256 "e2a40eb5795a3cbb593a9e7120fca2840c6b77316c9593e6bd142579b6b71674"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f97a0cb1bfae61e9f42319191da0583973f4be47f56fa988043ab83fd54c61e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e8b2817c4d1f4c23bb750d8377e37dc5883105ced141299f3e64ec4738eef526"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ab5ad35485c0801535bf5bcd9c97d82ce75f2c66ee801dad07be990f0dc79ce5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8f7ad41310475ee8bfa01943a9d3cce53d5343ab420d0c891bf9f0cf4bac206f"
+    sha256 cellar: :any,                 x86_64_linux:      "b06670e07a22a7f6644d48baf0fdf660cddc931ff9a4a87c2f1b8edfd91e374b"
   end
 
   depends_on "go" => :build

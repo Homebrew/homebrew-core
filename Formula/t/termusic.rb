@@ -7,6 +7,7 @@ class Termusic < Formula
   head "https://github.com/tramhao/termusic.git", branch: "master"
 
   bottle do
+    manifest_sha256 "ca53dd4618ace95d922713fa0203b892c9a0a0dce753f4c45b657b7e2c6344ba"
     sha256 cellar: :any,                 arm64_golden_gate: "3a1b580808feae16a14cc783063b91bb67b92a56304f6432577c36dc63bf4e58"
     sha256 cellar: :any,                 arm64_tahoe:       "849a8e2baf136452070b25f3f41f9b1e5ca2a13d42e52c2cc4f3d4343caa236d"
     sha256 cellar: :any,                 arm64_sequoia:     "a4a71b8e4eb7daaf98313a4b773c124334c2d08662cf6ff7a9ab6576a7965482"

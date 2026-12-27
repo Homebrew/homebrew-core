@@ -14,6 +14,7 @@ class Mosquitto < Formula
   end
 
   bottle do
+    manifest_sha256 "fa568ac481ec98b6a3de66832436bc28511db65c21af77cf322905ebc2da2cc4"
     sha256 cellar: :any, arm64_golden_gate: "10d1a49e02b3f57afac64a0bee721a4594e65544694aa944e768f4c8f8708917"
     sha256 cellar: :any, arm64_tahoe:       "f19137f77ba9372109fa328d20f834ba5d201f7e27847a8f387b22bf06efac4b"
     sha256 cellar: :any, arm64_sequoia:     "d7e5da6f1a009780178b054678d08e08035b025cede910975ecdddb9f02a34d3"
@@ -31,9 +32,7 @@ class Mosquitto < Formula
   uses_from_macos "libedit"
   uses_from_macos "sqlite"
 
-  on_linux do
-    depends_on "util-linux"
-  end
+  deny_network_access!
 
   def install
     args = %W[

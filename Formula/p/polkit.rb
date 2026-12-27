@@ -7,6 +7,7 @@ class Polkit < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "b477a9f6fc1acd1fee9843db9bf11acdb2108160b2fffc8c3e93445ba0376e9e"
     sha256 arm64_golden_gate: "daf513f1270b19090bc8c6060877b860b4424af4bceaaa98d2f6abf6505616b0"
     sha256 arm64_tahoe:       "9ead3bd790d8dd4dff010e83f9d039d7ade180c86343b685b2549cc00756aba3"
     sha256 arm64_sequoia:     "ee6c7cfb714f6b61a9cad87ef6088874fad6af4f957124131073442459d7dc49"
@@ -31,6 +32,8 @@ class Polkit < Formula
     depends_on "linux-pam"
     depends_on "systemd"
   end
+
+  deny_network_access!
 
   def install
     # Avoid installing into the systemd keg (paths taken from systemd.pc) or /usr/lib

@@ -1,25 +1,25 @@
 class Memex < Formula
   desc "Index and search local agent conversation history"
   homepage "https://github.com/nicosuave/memex"
-  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.34.0.tar.gz"
-  sha256 "f6f2ea783bc5b95419bcc747aeefb792eed5a0c7496d434a6a2f4a80607a73b3"
+  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.43.5.tar.gz"
+  sha256 "4efe21f49b919126a72914313106e9c2c44352337ff6e77ce4e0b84adb1dabc6"
   license "MIT"
-  revision 1
   head "https://github.com/nicosuave/memex.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "1be235976315a01278cd00231b4586d5af1388400d79436b26046c46a110c28d"
-    sha256 cellar: :any, arm64_tahoe:       "2f0f8aa55059a4689c86c0381ffee1ad2cc46f7ff0151030da499f0bbf532f0c"
-    sha256 cellar: :any, arm64_sequoia:     "71a40fac4ebf540365406cdefeece016bad99ac022279c328079c31083b47448"
-    sha256 cellar: :any, arm64_linux:       "1ee379363fd98b1e4fca1e0b5ec95d370e6465df1e98ff671840c1ad986783db"
-    sha256 cellar: :any, x86_64_linux:      "4815513a002c537f51fb544b78e6e2cbf4ffe4ebafe6f2741fd4dae0b771908f"
+    manifest_sha256 "0e9f63a2ed8652b796474f64bc8e8e784f50280b96729b963be77345e07bbd2c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "761e6886b091b5f1758135321e629f144df950ff5f3e98d8d55bd4d15748b8fe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19307cac75566e218b9c4d241a28775878ef2ed44b7361318771249801873958"
+    sha256 cellar: :any,                 arm64_sequoia:     "35fa4a5fbd59447ab7b1cf636145d2756445480789770069c59ae0b383b6892a"
+    sha256 cellar: :any,                 arm64_linux:       "b7c5dd0993070e569a2cb61a9cd8bfe29c61820f785c27a4bec66e30d5b725ab"
+    sha256 cellar: :any,                 x86_64_linux:      "2cc29fea0e2f042b5dac5a9176a1bc811652c6fe0d4af58570c0a4b6844a3540"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "onnxruntime"
 
-  uses_from_macos "sqlite"
+  uses_from_macos "sqlite", since: :tahoe # requires sqlite3_set_clientdata
 
   on_linux do
     depends_on "openssl@4"
@@ -32,10 +32,9 @@ class Memex < Formula
   end
 
   def install
-    ENV["ORT_LIB_PATH"] = formula_opt_lib("onnxruntime")
-    ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
+    ENV["MEMEX_ORT_DYLIB_PATH"] = formula_opt_lib("onnxruntime")/shared_library("libonnxruntime")
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
-    system "cargo", "install", *std_cargo_args, "--no-default-features"
+    system "cargo", "install", *std_cargo_args(features: "ort-load-dynamic"), "--no-default-features"
   end
 
   service do

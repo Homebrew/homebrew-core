@@ -1,16 +1,17 @@
 class Libpkl < Formula
   desc "C library calling into Pkl's message passing API"
   homepage "https://pkl-lang.org/main/current/libpkl/index.html"
-  url "https://github.com/apple/pkl/archive/refs/tags/0.33.0.tar.gz"
-  sha256 "b232e7149705f4f4922dd27d4693c9ea97fa32b3fec9d45ef6f3297dccf2858c"
+  url "https://github.com/apple/pkl/archive/refs/tags/0.33.2.tar.gz"
+  sha256 "5652c2ce609a1fb2ce3370ebd3efe95fd633685def24bcc1174dba9d550d31ef"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "df75bfe73dd3c8ae1482467bfadfb78eba69fb0d3528818afc08f863fc147556"
-    sha256 cellar: :any, arm64_tahoe:       "cc509280766edeb6ec0961079c793289d84b06f7df9998ed82ab5d3aee752dae"
-    sha256 cellar: :any, arm64_sequoia:     "241d65492170ff67b31a60c7f436909d12e386db2106b91cc9a68192f08c45b9"
-    sha256 cellar: :any, arm64_linux:       "4171bac15424ee4de38ac0e0a309e8ae08f85da1bf76eaa202e9e477bb0a1566"
-    sha256 cellar: :any, x86_64_linux:      "0e952d7e69337a9c994e30d06f1f012337894516a41f31aad5def7b161bbefd5"
+    manifest_sha256 "aea0f85e573f2417e9ed6a794598ff3601b52d78f04666336bb3c761df9ae4af"
+    sha256 cellar: :any, arm64_golden_gate: "277993bd9cee7fb6a46b5dae375d213aec82bf2d2ae025fd66b4ff1cc59ff5bb"
+    sha256 cellar: :any, arm64_tahoe:       "36f2ff6a4d3b4e136d7b3d1eb361df3e80fb31b4654f750ffbf14a6fef359f8a"
+    sha256 cellar: :any, arm64_sequoia:     "affae5e7a8aa991b6600c6bda8b4a6db41ed3d936724250ab6a542e188348f56"
+    sha256 cellar: :any, arm64_linux:       "a488e34772d091e06ae88feac95e41b3a2be102ebd65b5a9a1fa0a700d21f7ca"
+    sha256 cellar: :any, x86_64_linux:      "55bd82fc259a05c99408eba6ea079962ad8843aa73e0b8fcc558ab68ac70bfcf"
   end
 
   depends_on "gradle" => :build
@@ -24,6 +25,9 @@ class Libpkl < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! :build
 
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home

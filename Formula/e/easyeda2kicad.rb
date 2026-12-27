@@ -10,17 +10,22 @@ class Easyeda2kicad < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "d2737f18df5bfa27f4bffa03ce00ddc2d465f946e7d6473771dcf645bb8664f0"
     sha256 cellar: :any_skip_relocation, all: "7c1e166f88a02e77a511aaaf035367da444e79c02db7743e36f0301685e3f648"
   end
 
+  depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
 
   pypi_packages exclude_packages: ["certifi", "pydantic"]
 
+  allow_network_access! :test
+
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   test do

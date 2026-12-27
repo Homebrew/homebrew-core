@@ -14,6 +14,7 @@ class Unison < Formula
   end
 
   bottle do
+    manifest_sha256 "60ba9dc5418da4f81f11e6e778e2d5b84956a5b9eca4d5f1eead24b3755a129a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5adddd9463407007e83ba233420ae37aceb6c61edf115a0adff52b413db9f82"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a0f9bceeead6c636d254f70e640f5127a8f81604bae15f7a43d909822923222"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a0b0b57bb93e181c0766094af21e01948e5fc15f7e8e1b7b8449c8588f7c4271"
@@ -24,6 +25,8 @@ class Unison < Formula
   end
 
   depends_on "ocaml" => :build
+
+  deny_network_access!
 
   def install
     system "make"

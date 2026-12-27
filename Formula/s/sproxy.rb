@@ -13,6 +13,7 @@ class Sproxy < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "25fa3cef74faa68b0bb7b814f8a4f7a20c0141f7d50a18276a277d47e0b5e1af"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6365f20dbe6308f241160aad69f8684c9ba74da050fc6b4816a21638a5e48c75"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6365f20dbe6308f241160aad69f8684c9ba74da050fc6b4816a21638a5e48c75"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6365f20dbe6308f241160aad69f8684c9ba74da050fc6b4816a21638a5e48c75"
@@ -103,12 +104,14 @@ class Sproxy < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     unless OS.mac?
       ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
       ENV.prepend_create_path "PERL5LIB", lib/"sproxy"
       ENV["PERL_MM_USE_DEFAULT"] = "1"
-      ENV["OPENSSL_PREFIX"] = formula_opt_prefix("openssl@4")
+      ENV["OPENSSL_PREFIX"] = dep("openssl").opt_prefix
 
       resources.each do |r|
         r.stage do

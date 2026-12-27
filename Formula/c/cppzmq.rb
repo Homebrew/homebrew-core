@@ -7,6 +7,7 @@ class Cppzmq < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "b2abb5710815f2aea703e0235dfb639857bcabf17d3f29185fdebad32e2c45e1"
     sha256 cellar: :any_skip_relocation, all: "5aad9277c9ee7b3140a55c7602ffc5f2be20dd46ea77fcae0ca4bb75c47fb372"
   end
 

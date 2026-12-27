@@ -11,6 +11,7 @@ class SbomTool < Formula
   head "https://github.com/microsoft/sbom-tool.git", branch: "main"
 
   bottle do
+    manifest_sha256 "9747342da6dd68feea5a1f773143432ef462790e91b282847fce5af52fa2eb64"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "55e1afc312180a210fcd9e11fd2290a324aa664bbfef49a47a51af2e18fcca27"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "089eb84af886373eca4c8e5b765772cf851bce5fbc75d0df01dfe62397a6ab14"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1dae838b49c03e7dadc2ee1ee0249646ee7e3dd97a259eb0efa31f1b57f6c62e"
@@ -28,6 +29,12 @@ class SbomTool < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "dotnet", "restore", "src/Microsoft.Sbom.Tool/Microsoft.Sbom.Tool.csproj", "--use-current-runtime"
+  end
+
   def install
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "true"
 
@@ -35,6 +42,7 @@ class SbomTool < Formula
     args = %W[
       --configuration Release
       --framework net#{dotnet.version.major_minor}
+      --no-restore
       --no-self-contained
       --output #{libexec}
       --use-current-runtime

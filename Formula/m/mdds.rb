@@ -1,14 +1,14 @@
 class Mdds < Formula
   desc "Multi-dimensional data structure and indexing algorithm"
   homepage "https://gitlab.com/mdds/mdds"
-  url "https://gitlab.com/api/v4/projects/mdds%2Fmdds/packages/generic/source/3.2.1/mdds-3.2.1.tar.bz2"
-  sha256 "2ed33238ca9e42cc9ffa99a14adc80d86c09c0b0d001f876724ae3a167435048"
+  url "https://gitlab.com/api/v4/projects/mdds%2Fmdds/packages/generic/source/4.1.0/mdds-4.1.0.tar.bz2"
+  sha256 "37fbacc8f824e5a18db6d4e1075067f5b15d197c772a56598b3e5b961632c532"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "304f5fdd92f650a15e6cfc1ffdcb88919934de6a002e1e6b5e6358ca1da7251d"
+    manifest_sha256 "4ed5f4572b8350027509b63722a41b17643b8a94054b88e6698ebfeec3649138"
+    sha256 cellar: :any_skip_relocation, all: "1785f8f77a97afb4021e0118218b8eef9dd5e5681654f054a69abe99197c6e84"
   end
 
   head do
@@ -37,7 +37,7 @@ class Mdds < Formula
       }
     CPP
     system ENV.cxx, "test.cpp", "-o", "test",
-                    "-std=c++17",
+                    "-std=c++20",
                     "-I#{include.children.first}"
     system "./test"
   end

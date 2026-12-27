@@ -1,16 +1,17 @@
 class Heroku < Formula
   desc "CLI for Heroku"
   homepage "https://www.npmjs.com/package/heroku/"
-  url "https://registry.npmjs.org/heroku/-/heroku-11.13.0.tgz"
-  sha256 "401e22e1f0ffd3c9e42ad6ac0c54d5ef97f310e1da5110b76935be7b9cc217db"
+  url "https://registry.npmjs.org/heroku/-/heroku-11.15.0.tgz"
+  sha256 "254fb5fc95d082112eb04d29565ff832f09b825933ab3e67fb97b6ee616f8cc8"
   license "ISC"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "6c7e1f2b665563cfcd3d0536d1b0d3ba9dbd9da0504c710c2cac98f8ab04c7bd"
-    sha256 cellar: :any, arm64_tahoe:       "6c7e1f2b665563cfcd3d0536d1b0d3ba9dbd9da0504c710c2cac98f8ab04c7bd"
-    sha256 cellar: :any, arm64_sequoia:     "6c7e1f2b665563cfcd3d0536d1b0d3ba9dbd9da0504c710c2cac98f8ab04c7bd"
-    sha256 cellar: :any, arm64_linux:       "9ee0c8e5deff2a4bed411fa9efabcb1843c97bf4e0fe717a7b2bdb8abbcf2575"
-    sha256 cellar: :any, x86_64_linux:      "d71a5af99ef7b8e49f31c44e6de0ad3fb0061be3a6007c265b1ccbd3370a2fa2"
+    manifest_sha256 "ca6fea9fcb172a0a0b5fa1202293c9a66435076ebe1aceda63d1d5dfc57795e3"
+    sha256 cellar: :any, arm64_golden_gate: "e17560a7bcae99ad44a5701f681383bc98ccdc1162ed6c2e4d596b3b2a69cc15"
+    sha256 cellar: :any, arm64_tahoe:       "e17560a7bcae99ad44a5701f681383bc98ccdc1162ed6c2e4d596b3b2a69cc15"
+    sha256 cellar: :any, arm64_sequoia:     "e17560a7bcae99ad44a5701f681383bc98ccdc1162ed6c2e4d596b3b2a69cc15"
+    sha256 cellar: :any, arm64_linux:       "c8a869c3cdbcaaca645af0304daab7a4c81e3c3d171736f4d31b251c8248c412"
+    sha256 cellar: :any, x86_64_linux:      "f31d580756978942855ce640eb0c33d38b2188d5c47045d8dcc6636f9b7f960a"
   end
 
   depends_on "node"
@@ -18,6 +19,8 @@ class Heroku < Formula
   on_macos do
     depends_on "terminal-notifier"
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

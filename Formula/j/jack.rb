@@ -14,6 +14,7 @@ class Jack < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "39aebb8d41da4e747f8f1e066d37e16ca2cf0c8fc61ddc7b0d635cf444d11028"
     sha256 arm64_golden_gate: "a66efd3c8fc11345c0e664ea6d1e89ffbfa41d89550a64850af99655cbb49d30"
     sha256 arm64_tahoe:       "fff5cd2469005f7ce17c430b5b0702ddae63ffc10fffeee4265eaa4eff14d586"
     sha256 arm64_sequoia:     "db8845aed88dd26297e2b9e128b0a6325b57e83c977c82c9764dabab0f5eb5a2"
@@ -48,6 +49,8 @@ class Jack < Formula
     resolves "https://github.com/jackaudio/jack2/pull/953"
   end
 
+  deny_network_access!
+
   def install
     # Disabling metadata feature as it needs unmaintained Berkeley DB.
     # Can restore if upstream switches to an alternative, https://github.com/jackaudio/jack2/issues/557
@@ -66,8 +69,8 @@ class Jack < Formula
   test do
     args = ["-d", "dummy"]
     args += ["-X", "coremidi"] if OS.mac?
-    spawn bin/"jackd", *args
-
-    assert_match "jackdmp version #{version}", shell_output("#{bin}/jackd --version")
+    with_test_process(bin/"jackd", *args) do
+      assert_match "jackdmp version #{version}", shell_output("#{bin}/jackd --version")
+    end
   end
 end

@@ -6,8 +6,8 @@ class Llvm < Formula
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-    sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+    sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
 
     # Fix triple config loading for clang-cl
     patch do
@@ -23,11 +23,12 @@ class Llvm < Formula
   end
 
   bottle do
-    sha256               arm64_golden_gate: "a649443f745f103eeb1b3c59255bf9dcefd7287ec91ce45afcadc2976ca8541e"
-    sha256               arm64_tahoe:       "e8479b14cf92f2c1092ef31531a89b8c9b88e97207e3b80e330f2037e594963b"
-    sha256               arm64_sequoia:     "8a7215262526c9d76c252136eeb4b972ffd93fa6aa1820a5cd16d21cf1362ad8"
-    sha256 cellar: :any, arm64_linux:       "d13a82f06252670a45de41805399465a21491ed2707a8433968cc4d344d2a0f0"
-    sha256 cellar: :any, x86_64_linux:      "27fe7d5572c25de115a8c90c54a5664a8d59fc58db8412b30c5ccabcf15999b7"
+    manifest_sha256 "a2e34d7beafaeb3a3efbf83e171da335f892795ef1848e21bc0d431a16a86d4a"
+    sha256               arm64_golden_gate: "a20be28c43c1ceb0ce2424c8b2b663cf9ae903d354ad42c9abbe96e02c95efa7"
+    sha256               arm64_tahoe:       "bdba0ce4eb63401af74e1c6eb57003f2fd5999b9cb9976ec2cb8d7ade49edd62"
+    sha256               arm64_sequoia:     "a5ff1288cd2bcfbc23d809ff2622aaf34f4ed73fbf9f9d433d128cc50732a164"
+    sha256 cellar: :any, arm64_linux:       "7dfe71ef8e49498667eb816532929794a68ff58656d048d33c7f75b33c6c79e2"
+    sha256 cellar: :any, x86_64_linux:      "16c811f95813b8dbdfc8069aeb0b799b95fd8a9913ccd80fa3ace19a18221f98"
   end
 
   keg_only :provided_by_macos
@@ -93,6 +94,7 @@ class Llvm < Formula
     # can almost be treated as an entirely different build from llvm.
     ENV.permit_arch_flags
 
+    z3_solver = enable_z3 ? "ON" : "OFF"
     args = %W[
       -DLLVM_ENABLE_PROJECTS=#{projects.join(";")}
       -DLLVM_ENABLE_RUNTIMES=#{runtimes.join(";")}
@@ -102,7 +104,7 @@ class Llvm < Formula
       -DLLVM_ENABLE_EH=OFF
       -DLLVM_ENABLE_FFI=ON
       -DLLVM_ENABLE_RTTI=ON
-      -DLLVM_ENABLE_Z3_SOLVER=#{enable_z3 ? "ON" : "OFF"}
+      -DLLVM_ENABLE_Z3_SOLVER=#{z3_solver}
       -DLLVM_INCLUDE_BENCHMARKS=OFF
       -DLLVM_INCLUDE_DOCS=OFF
       -DLLVM_INCLUDE_TESTS=OFF
@@ -214,8 +216,9 @@ class Llvm < Formula
 
       # We build the basic parts of a toolchain to profile.
       # The extra targets on macOS are part of a default Compiler-RT build.
+      extra_targets = ";AArch64;ARM;X86" if OS.mac?
       extra_args = %W[
-        -DLLVM_TARGETS_TO_BUILD=Native#{";AArch64;ARM;X86" if OS.mac?}
+        -DLLVM_TARGETS_TO_BUILD=Native#{extra_targets}
         -DLLVM_ENABLE_PROJECTS=clang;lld
         -DLLVM_ENABLE_RUNTIMES=compiler-rt
       ]
@@ -268,7 +271,7 @@ class Llvm < Formula
         ]
         linux_linker_flags = linux_library_paths.map { |path| "-L#{path} -Wl,-rpath,#{path}" }
         # Add opt_libs for dependencies to RPATH.
-        linux_linker_flags += deps.map(&:to_formula).map { |dep| "-Wl,-rpath,#{dep.opt_lib}" }
+        linux_linker_flags += deps.map { |dep| "-Wl,-rpath,#{dep.opt_lib}" }
 
         [args, extra_args].each do |arg_array|
           # Add the linker paths to the arguments passed to the temporary compilers and installed toolchain.
@@ -453,7 +456,8 @@ class Llvm < Formula
           file_type = Utils.safe_popen_read("file", "--brief", bc_file)
           next false unless file_type.match?(/^LLVM (IR )?bitcode/)
 
-          system bin/"clang", "-fno-lto", "-Wno-unused-command-line-argument",
+          # Clang defaults to `-O0`, so match the optimisation level of the LTO build.
+          system bin/"clang", "-O3", "-fno-lto", "-Wno-unused-command-line-argument",
                               "-x", "ir", bc_file, "-c", "-o", bc_file
           true
         end
@@ -486,20 +490,22 @@ class Llvm < Formula
     on_macos do
       s += <<~EOS
 
-        Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
-        If you don't want to install the CLT, you can write appropriate configuration files pointing to your
-        SDK at ~/.config/clang.
+        To use `clang` or `clang++`, install the Command Line Tools at
+        `/Library/Developer/CommandLineTools` or specify your SDK path in
+        Clang's configuration files in ~/.config/clang.
 
-        To use the bundled libunwind please use the following LDFLAGS:
+        Use the versions of libunwind and libc++ provided by macOS unless
+        your project requires LLVM's bundled libraries.
+
+        For LLVM's libunwind alone, set:
           LDFLAGS="-L#{opt_lib}/unwind -lunwind"
 
-        To use the bundled libc++ please use the following LDFLAGS:
+        For LLVM's libc++ and libunwind, set:
           LDFLAGS="-L#{opt_lib}/c++ -L#{opt_lib}/unwind -lunwind"
-        Features newer than system libc++ will require the following define to enable
-        (support for this may be removed in a future major LLVM release):
-          CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
 
-        NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+        To use features newer than the system libc++, also set:
+          CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+        A future major LLVM release may drop support for this flag.
       EOS
     end
 
@@ -585,7 +591,8 @@ class Llvm < Formula
       # Testing Command Line Tools
       if OS.mac? && MacOS::CLT.installed?
         toolchain_path = "/Library/Developer/CommandLineTools"
-        cpp_base = (MacOS.version >= :big_sur) ? MacOS::CLT.sdk_path : toolchain_path
+        cpp_base = toolchain_path
+        cpp_base = MacOS::CLT.sdk_path if MacOS.version >= :big_sur
         system bin/"clang++", "-v",
                "--no-default-config",
                "-isysroot", MacOS::CLT.sdk_path,
@@ -623,7 +630,11 @@ class Llvm < Formula
 
       # Testing Xcode
       if OS.mac? && MacOS::Xcode.installed?
-        cpp_base = (MacOS::Xcode.version >= "12.5") ? MacOS::Xcode.sdk_path : MacOS::Xcode.toolchain_path
+        cpp_base = if MacOS::Xcode.version >= "12.5"
+          MacOS::Xcode.sdk_path
+        else
+          MacOS::Xcode.toolchain_path
+        end
         system bin/"clang++", "-v",
                "--no-default-config",
                "-isysroot", MacOS::Xcode.sdk_path,
@@ -641,7 +652,8 @@ class Llvm < Formula
 
       # link against installed libc++
       # related to https://github.com/Homebrew/legacy-homebrew/issues/47149
-      cxx_libdir = OS.mac? ? opt_lib/"c++" : opt_lib
+      cxx_libdir = opt_lib
+      cxx_libdir /= "c++" if OS.mac?
       system bin/"clang++", "-v",
              "-isystem", "#{opt_include}/c++/v1",
              "-std=c++11", "-stdlib=libc++", "test.cpp", "-o", "testlibc++",

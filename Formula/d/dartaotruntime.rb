@@ -2,8 +2,8 @@ class Dartaotruntime < Formula
   desc "Command-line tool for running AOT-compiled snapshots of Dart code"
   homepage "https://dart.dev/tools/dartaotruntime"
   url "https://github.com/dart-lang/sdk.git",
-      tag:      "3.14.1",
-      revision: "c8a0db5978a68d4037f7e5294ffc79867935c8c2"
+      tag:      "3.14.5",
+      revision: "5c0d316d3a95d591473122071ac829c1b04b2d23"
   license "BSD-3-Clause"
   compatibility_version 4
 
@@ -12,11 +12,12 @@ class Dartaotruntime < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df95a0a870f34aa4d641516d406b5bf9188b6f4cf00ee75f73c4e4ea85469003"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2338a3a79090297210540f47bab8f8736cf094c38cd68674cedee152172d62b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b8724b0232682d7c0ed78378a8542c4a9a07325172c2fbf668b4f240166139dc"
-    sha256 cellar: :any,                 arm64_linux:       "535dc7b89899f61e7150731af3d88b5efd70eae4d82d45bdc7a8860cae035c4b"
-    sha256 cellar: :any,                 x86_64_linux:      "b2bd018c0b6d52a26c82d4c4c57401e18cb3eec9a1ff53d47780e0948c361544"
+    manifest_sha256 "5de2eac92fe6a19252dab8c0720309ce185fb8c27bd5015a0a1d0229b0f92d8b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8927bc3e1417cda30de0b1c840b99d341bf65d280b13178e2c4a3adc26195e16"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "65f767dffec5e7f37c4093b9990a2c0bd5ae398bf924e9ff10cc17addcbf1246"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36d371d93e1810289ce5991301814187ad5b26a05235cc3219bbbe3ba0876f52"
+    sha256 cellar: :any,                 arm64_linux:       "04604f03bad4975f46b6b21e4d44aba8d9ba661cf8a90421e26c091cc6c7edb8"
+    sha256 cellar: :any,                 x86_64_linux:      "4932ecf4619013516d619937be7d714c69ae29e5f829138d5446b38e1339dbb8"
   end
 
   depends_on "ninja" => :build
@@ -32,8 +33,8 @@ class Dartaotruntime < Formula
   # always pull the latest commit from https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main
   resource "depot-tools" do
     url "https://chromium.googlesource.com/chromium/tools/depot_tools.git",
-        revision: "ec77017fb3e090ff02bffb9c6980ebcdd3006ddc"
-    version "ec77017fb3e090ff02bffb9c6980ebcdd3006ddc"
+        revision: "b2a311149f6f3cc58159b0efaff73fbcea20b6fd"
+    version "b2a311149f6f3cc58159b0efaff73fbcea20b6fd"
 
     livecheck do
       url "https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main?format=JSON"

@@ -1,8 +1,8 @@
 class Greenmask < Formula
   desc "PostgreSQL dump and obfuscation tool"
   homepage "https://www.greenmask.io/"
-  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.2.27.tar.gz"
-  sha256 "d4cbb8dfe2c399d5c37764d7ba4320032cfae25569b658bd8f1f3f489bf92675"
+  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "dcfbee027094c058fcc9af114d5814e9f7e716888078a641d7731600d741ff9c"
   license "Apache-2.0"
   head "https://github.com/GreenmaskIO/greenmask.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Greenmask < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93df83f8b1a139e612be941eb789350af8a216e248fde81b70bdcfd0598369f9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93df83f8b1a139e612be941eb789350af8a216e248fde81b70bdcfd0598369f9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93df83f8b1a139e612be941eb789350af8a216e248fde81b70bdcfd0598369f9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "49933f959d63b726767faa7eefdc60fc5b2341c48f8d229ee874d33dc6794872"
-    sha256 cellar: :any,                 x86_64_linux:      "b1e45992bda13e554f2b9a4e63b402f5d8b9c72156c306b7088e42623836c69c"
+    manifest_sha256 "9b4fe37fdd3ec3227795918bfc4bc160165bfd8149388115b98533f2bfedb734"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e510f6b874a717dfb01855616520db56c305d8d2537e34969a3cd0e56153264"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4e510f6b874a717dfb01855616520db56c305d8d2537e34969a3cd0e56153264"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4e510f6b874a717dfb01855616520db56c305d8d2537e34969a3cd0e56153264"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "756b46f6e7c2bef446182ba2f01c6deaed1b21f2c1a9ea77f5805fb0aa8c2680"
+    sha256 cellar: :any,                 x86_64_linux:      "6749e1c2cd2648bd15236843a3ee655a7a3110f08aa203b5c1b6a66a99648a9b"
   end
 
   depends_on "go" => :build

@@ -7,6 +7,7 @@ class Dura < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "a30f61e72050f0a94aa5202e5f29a122367061ce7565448b18b769c5c90717be"
     sha256 cellar: :any, arm64_golden_gate: "adfa4cc3a97674be422ae3c72b288bc3ebcb93a864de9cee18494388f4424aa1"
     sha256 cellar: :any, arm64_tahoe:       "a30a1ed09056cceda90d2fcc53196016437d8cb5847da7748ac4d778d411e406"
     sha256 cellar: :any, arm64_sequoia:     "e3ca39ded3679352e80e205b5b1c544522cca4db4c1aaf248b35a2a07b57d442"

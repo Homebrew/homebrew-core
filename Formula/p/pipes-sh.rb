@@ -13,12 +13,15 @@ class PipesSh < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "901ed640c67b7eaf6065f6a5558c106c780dc96c5c9cbc38d1553b6b4bcf151c"
     sha256 cellar: :any_skip_relocation, all: "339995e9ef29b4952bf61b4fe406d71c4c6ad5fc96e3e8f291d98150c6789cb8"
   end
 
   on_macos do
     depends_on "bash"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"

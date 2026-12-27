@@ -11,11 +11,14 @@ class Pius < Formula
 
   bottle do
     rebuild 8
+    manifest_sha256 "a4d50399bc20ae103d319bbdcf97d308319acfc9e2bc2d41b3abd26cea3ff1d9"
     sha256 cellar: :any_skip_relocation, all: "8695e3d08b1e0447bbaa630cb4fc4ebe6fab8d142812fbb1743c7a464ec8275b"
   end
 
   depends_on "gnupg"
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     # Replace hardcoded gpg path (WONTFIX)

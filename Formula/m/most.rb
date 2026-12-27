@@ -12,6 +12,7 @@ class Most < Formula
   end
 
   bottle do
+    manifest_sha256 "ef9ca14d5b7399bc9dfc2f07bcf00f8c82223712f5d2f404f5de96ae2752b611"
     sha256 cellar: :any,                 arm64_golden_gate: "d884802fd9a440e3d8474dbf0d801e485c1660f2f60240d35041e5a5810f7523"
     sha256 cellar: :any,                 arm64_tahoe:       "31f896dfc693f1cd1014b870faad91a036405d61a943941ea61f5010fc2c9525"
     sha256 cellar: :any,                 arm64_sequoia:     "2d8b015bce1f30f98a2a60a907ac22a7a38d01d4aa86bd8332c243870a0b184a"

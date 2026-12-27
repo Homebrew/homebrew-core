@@ -12,6 +12,7 @@ class XorgServer < Formula
   end
 
   bottle do
+    manifest_sha256 "cd0432488541773bff3bd9bf0c6086b1ed8c253cb55ff0956176bee246cf6ad7"
     sha256 arm64_golden_gate: "922de97e843c2e71284312cb1fa37a89d296932629ccb0aa46f4044198292cbe"
     sha256 arm64_tahoe:       "ab2bb8bc44572c96888b3a27cc6471130d8c23301e827b2bf0b761f13aa628a9"
     sha256 arm64_sequoia:     "3b40ba7aa4d4ce84cb782c82ed2aa02188a20f77edb3a507d5c4cff881b201f0"
@@ -80,12 +81,13 @@ class XorgServer < Formula
   def install
     # ChangeLog contains some non relocatable strings
     rm "ChangeLog"
+    bundle_id_prefix = Formula["xinit"].plist_name.chomp ".startx"
     meson_args = std_meson_args(prefix: HOMEBREW_PREFIX) + %W[
       -Dxephyr=true
       -Dxf86bigfont=true
       -Dxcsecurity=true
 
-      -Dbundle-id-prefix=#{Formula["xinit"].plist_name.chomp ".startx"}
+      -Dbundle-id-prefix=#{bundle_id_prefix}
       -Dbuilder_addr=#{tap.remote}
       -Dbuilder_string=#{tap.name}
     ]

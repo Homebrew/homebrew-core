@@ -1,17 +1,18 @@
 class HarborCli < Formula
   desc "CLI for Harbor container registry"
   homepage "https://github.com/goharbor/harbor-cli"
-  url "https://github.com/goharbor/harbor-cli/archive/refs/tags/v0.0.27.tar.gz"
-  sha256 "b8661164e532471e1cfcd74d5447c69648924a501a628a8b8322c4facaefb17b"
+  url "https://github.com/goharbor/harbor-cli/archive/refs/tags/v0.0.29.tar.gz"
+  sha256 "1e7e907382ecf877b0fc21e28c6f062dd5a5c1a39e6e2d7fd00a4399c3c5fc44"
   license "Apache-2.0"
   head "https://github.com/goharbor/harbor-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7e1fee4566243a5ecc79eac048c355eaf8675933aa1b07d45dd97cfc3764f298"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2aad6ee9ff1b0fb3cbcdb37f96b274a13d0de86f9b65a841621a847177feca33"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "199791643c4cf617a583a14088b71b9c5b78e75e4018742cc7252b059ea7ce9e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7b286359b013a340647a2363a8553d41befd069927e7c27f79ff4c068535b0ff"
-    sha256 cellar: :any,                 x86_64_linux:      "1bdf520456df029136dde1ad3b4a7cc48c6d86f187231b0c0b5ad05b789ef770"
+    manifest_sha256 "03ebce230a66face609af63d4b33f00f897de31c0d58209a3a11a1f064ba94a8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2363fac4f0190c0cb3e9270a398eb8c5c00785e0bcf2a2c135b881e8d9682a69"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ae2c8e1de0a1d9f28d5c90a8662cdfee553a5ac42c69d3aa58a3b6b295c2d7c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d1a86c87ff988dfad231c5f7c1fac10568843a94973fd78b453088b6d4f083f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "44139ef64a51241215e5c37e3976a9b39b9ed5e4830591448d0b734106886f32"
+    sha256 cellar: :any,                 x86_64_linux:      "1f955dfaec0eaeabdd4dce5a8d7850ed59f19ec7ed7e4b7fed6e29953b053764"
   end
 
   depends_on "go" => :build

@@ -1,17 +1,18 @@
 class Onefetch < Formula
   desc "Command-line Git information tool"
   homepage "https://github.com/o2sh/onefetch"
-  url "https://github.com/o2sh/onefetch/archive/refs/tags/3.2.0.tar.gz"
-  sha256 "6cd2822a8f118dc2799cefd4afe04f98933687695f1ffa39284d30cb58c909f2"
+  url "https://github.com/o2sh/onefetch/archive/refs/tags/3.6.0.tar.gz"
+  sha256 "116492e31d24e9f3a69701c6ab2774cb8a43deeadb72aa7d953ec9f0f91a074b"
   license "MIT"
   head "https://github.com/o2sh/onefetch.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31f037022689bf5760d99236ca9b38578f73da147b24e6508a7c8c897084bc77"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "09e80967f787dd87f77c112478c917b04dc46471cdb145856adc6fbe997eaf77"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b28a452af7889846268ffbcc5891aefd8eb4fedff87896fafbc157780a8fb924"
-    sha256 cellar: :any,                 arm64_linux:       "01088b3702cf8fc0a1d39cfdd8f6050886f317c56e6184e395569d59d92187bc"
-    sha256 cellar: :any,                 x86_64_linux:      "edafdf0d3aeec32795caa79186d1fb3e8a8337dbe8fdc8f20cfe0a73100c7dfb"
+    manifest_sha256 "1753c8b1549b399c2d77e6d6073727fff68583f842cd4ee8bd86d78a6add8977"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31669ed3874511d4ac08005eb7f9d796157aaa098fc51c3ddc34cec619b70d4c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5df01cb08de3e6ee7654b326e23676b097a8733795daf48c822d995a3fa1f33"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "48dca969eea360a51a182bd4fc6d3c5744747983619b7eee3b0eb1a6789de7bc"
+    sha256 cellar: :any,                 arm64_linux:       "4669c42ae4f2914266cf445f32ee616f46ea29ea3a6faff7e4d21e70987390b9"
+    sha256 cellar: :any,                 x86_64_linux:      "30153cac3abaea9952b56dd9a1c5c03e63c486d43a9357947ef95e372d981f85"
   end
 
   # `cmake` is used to build `zlib`.

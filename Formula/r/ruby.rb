@@ -2,19 +2,20 @@ class Ruby < Formula
   desc "Powerful, clean, object-oriented scripting language"
   homepage "https://www.ruby-lang.org/"
   license "Ruby"
+  revision 1
   compatibility_version 1
 
   stable do
     # TODO: enable default_user_install when updating to Ruby 4.1
-    url "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.9.tar.gz"
-    sha256 "c35350682ff050b79702d57ade4516e7336063f510155d19fb2fb5b3f3909511"
+    url "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz"
+    sha256 "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1"
 
     # Should be updated only when Ruby is updated (if an update is available).
     # The exception is Rubygem security fixes, which mandate updating this
     # formula & the versioned equivalents and bumping the revisions.
     resource "rubygems" do
-      url "https://rubygems.org/rubygems/rubygems-4.0.23.tgz"
-      sha256 "843f89b1c9c35c28f7ccaf4580cde1e7b00dbd1907b46bcfdcdbc6afa7345e56"
+      url "https://rubygems.org/rubygems/rubygems-4.1.4.tgz"
+      sha256 "0d022d772dc5c11ca702043ced60fe47261c0040fd0cbc7c01ce136bb1192246"
 
       livecheck do
         url "https://rubygems.org/pages/download"
@@ -29,11 +30,12 @@ class Ruby < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "e994fdb3c373383034f8a54edde2208e1a96ce9eaa6d1359fc9e612791c1eefd"
-    sha256 arm64_tahoe:       "e921e4fc82aff42272e57fe7fb25fc11e4d4dc2bd2ee3a6ac53815303c0f28ce"
-    sha256 arm64_sequoia:     "3f37570afbe7c40f8807b79fa16fd280a9fc3c8508066538ab15b0b2be80f05a"
-    sha256 arm64_linux:       "82db38cc052c7290d5f16dfc4b59737c14c0080faf3efa9159cdb00d9ca970b3"
-    sha256 x86_64_linux:      "ab2f6735d619f1aae4c2f29ca8e25b3a086a4290c169b8ff57de34498498ec6e"
+    manifest_sha256 "165fff8c86b380ac8a8416fff881e2544f9829999ccceb0de1eaff1faee4ac43"
+    sha256 arm64_golden_gate: "d3faceed902033ab658e1e46ac6e389b5ce0ee348a2f808d68aab0a729d9bfcb"
+    sha256 arm64_tahoe:       "5325a1d30e750f7a9433f8cf8438ca0f215559fa747f5627db04a28d54ac0d7f"
+    sha256 arm64_sequoia:     "23646ed1af7f82d7a7ef40a6fcc7985a818ae5e7162797f3ab98e5eb93984b5f"
+    sha256 arm64_linux:       "cfa86553fb0f91a1f39ef90cd39e23cf0c35e5385feb570f14cd9312f4f407ec"
+    sha256 x86_64_linux:      "306633a7695cfde6f056425d77e04aace4c8e687419e9f92a1838056da654d18"
   end
 
   head do
@@ -70,7 +72,8 @@ class Ruby < Formula
         determine_api_version
       else
         # Best effort guess
-        "#{stable.version.major.to_i}.#{stable.version.minor.to_i + 1}.0+0"
+        next_minor = stable.version.minor.to_i + 1
+        "#{stable.version.major.to_i}.#{next_minor}.0+0"
       end
     else
       "#{version.major.to_i}.#{version.minor.to_i}.0"

@@ -12,10 +12,13 @@ class Dex2jar < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "67eb925ef9d6b521ea4d1b80782432677a704f70487d2774600acab6a9ab4cce"
     sha256 cellar: :any_skip_relocation, all: "ded18e9ed01974a255fca1641dfa790cf06c09ad819578f9e351d06f71a5ad83"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     # Remove Windows scripts

@@ -1,17 +1,18 @@
 class Descope < Formula
   desc "Command-line utility for performing common tasks on Descope projects"
   homepage "https://www.descope.com"
-  url "https://github.com/descope/descopecli/archive/refs/tags/v0.8.17.tar.gz"
-  sha256 "e278edf374cd286ad0b644834bb3f9aa8c8b21fa5a47ed40622ab9fe7fff22cf"
+  url "https://github.com/descope/descopecli/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "639297309521c669cac1b8f34d5cf50fadcbc44acb97a5aea9d5fdeb3beb89ee"
   license "MIT"
   head "https://github.com/descope/descopecli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f059873b27df725abb37fc212c5d50006994c381dccd3c7a8fa81cd05ec4c34"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f059873b27df725abb37fc212c5d50006994c381dccd3c7a8fa81cd05ec4c34"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f059873b27df725abb37fc212c5d50006994c381dccd3c7a8fa81cd05ec4c34"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3277f563a4b73bcd07bd7495e6e2986803887975e87304775b408e94ea01805c"
-    sha256 cellar: :any,                 x86_64_linux:      "b46c4c7d95ee98dc83728074deee33c613a817ce9733dbc9df0f328373c18e16"
+    manifest_sha256 "bd3ef244c959cdf01b9a18044c490b67fd93b25032e68fcb5ae41cf6292a773e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "489737648bd475088fdcce8404569e0e793b2e22c746270766cac063b427288e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "489737648bd475088fdcce8404569e0e793b2e22c746270766cac063b427288e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "489737648bd475088fdcce8404569e0e793b2e22c746270766cac063b427288e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eba808ada4f69804e5932fd0f00050b9d24d1da18164765c33c884dd1bdfd16e"
+    sha256 cellar: :any,                 x86_64_linux:      "10d0cf75cbb4289a62309b17517981347c8e753ac5ac37b367fd10f369649edf"
   end
 
   depends_on "go" => :build

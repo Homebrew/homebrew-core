@@ -8,8 +8,11 @@ class Uthash < Formula
   head "https://github.com/troydhanson/uthash.git", branch: "master"
 
   bottle do
+    manifest_sha256 "b47c4de75ab1f2e9544bd24c9a472221eb968edbc4533c175effee76ba9a301f"
     sha256 cellar: :any_skip_relocation, all: "5ccdd063c00f0d308b33f2ddecd943e15d4ee9bfbdd8ad1e1bad30a334aec8ec"
   end
+
+  deny_network_access!
 
   def install
     include.install buildpath.glob("src/*.h")

@@ -1,16 +1,17 @@
 class MermanCli < Formula
   desc "Mermaid.js, but headless, in Rust"
   homepage "https://frankorz.com/merman/"
-  url "https://github.com/Latias94/merman/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "4a213990d7b329e1ddb7de5710cc4530a505f967d148afd54b9d3741ca15f3b9"
+  url "https://github.com/Latias94/merman/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "1d43ae2ad618f62df618a89744676dd72164d8cb68af6948de44b04ec90cf13d"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a64d376bab9ed3d8fa14e09f1457b062ad9377d997cbafa3adabd9cc04a9ba9d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "428762d59fd47abc4714acd42ccd15b57c577544bb29b2eb2ea072aaa19a6a35"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3eca9ef714367cd51f2cfc2914151c6afc22d45308204256b018fbd5f5aaf04"
-    sha256 cellar: :any,                 arm64_linux:       "4fbcad46a21d660434a2a6cc56c0f756da4fe8014cb773bb1835c44b72bb310b"
-    sha256 cellar: :any,                 x86_64_linux:      "145eb6dc7f7552c7c2374571d300325198f2bf8510f0351091f41a42b475355a"
+    manifest_sha256 "45b6214afa3b2fcf676fca890c43cfd76f07a7f3943b31144a76df5dd83a3a84"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "012818dbaadcfc00e2e48625fe1040eeb66ade85e54c16cf8d7a598b4305005b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98fdba2bba8ad98ed96b3366205a4e59e8914dff2c1459776293e7aacca9aef1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4ce3ab6b6f1657aedbf93165ce357b6ee89af899e2fb7eb001cc180cda622e51"
+    sha256 cellar: :any,                 arm64_linux:       "917b4fae16c01797fcb8a752d4997e6bbbeb849e8c24b2d982d05e5bc9296bf6"
+    sha256 cellar: :any,                 x86_64_linux:      "e5a912271705085d04389ab26da5abb9301f22c5d060c9b0f6fe3bcc305facc6"
   end
 
   depends_on "rust" => :build
@@ -22,7 +23,7 @@ class MermanCli < Formula
   end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/merman-cli")
+    system "cargo", "install", *std_cargo_args(path: "crates/merman-cli", features: %w[math network-icons])
 
     generate_completions_from_executable(bin/"merman-cli", "completion", shells: [:bash, :zsh, :fish, :pwsh])
     man1.install Dir["crates/merman-cli/assets/man/*.1"]

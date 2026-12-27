@@ -11,10 +11,13 @@ class Bnd < Formula
   end
 
   bottle do
+    manifest_sha256 "e7d4c643ab1054b7c6ac55b51dc56a7016aaab8f5fbeba6b38673fbfdfa0a89a"
     sha256 cellar: :any_skip_relocation, all: "79d07a944ecc04d3b52b36ac20cf6229087c18d11a27367815acfeb679d0ade3"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "biz.aQute.bnd-#{version}.jar"

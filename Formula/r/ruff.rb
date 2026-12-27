@@ -1,18 +1,19 @@
 class Ruff < Formula
   desc "Extremely fast Python linter, written in Rust"
   homepage "https://docs.astral.sh/ruff/"
-  url "https://github.com/astral-sh/ruff/archive/refs/tags/0.17.5.tar.gz"
-  sha256 "3d920afb666d51ebec3c80ec2847ae7ad14cca3badaaf39f1c0a175d100a4506"
+  url "https://github.com/astral-sh/ruff/archive/refs/tags/0.17.8.tar.gz"
+  sha256 "53c5da87b7e8741be2d75889d4ad9481518e2877194fec9454d6f50446fe6965"
   license "MIT"
   compatibility_version 1
   head "https://github.com/astral-sh/ruff.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "36964998ea8d000647fc63ce1c1c2bbe45dd669cedb234d808a41cf751bfb97b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bcd142f273284933767af015ebe3f6bacc8cdb399f56d75bb55047140cf52f1b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "47582f43d09a8383e29826c5552735ca55a20db1507bc8ae8ef037c92055d0df"
-    sha256 cellar: :any,                 arm64_linux:       "9ff4ee210a9583ef24d0cdca51868f5da58436a3bad0bb6c9b78213aa8415e43"
-    sha256 cellar: :any,                 x86_64_linux:      "8d3b44f2d57b30d0de6d37625fa00e7b5be702e4366b3995dd05aee90aaf2881"
+    manifest_sha256 "dbe28a9a450c5e5fa73af6428e9da051f00601b1bed37dd2f295eba911a52ad3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b1577d837183d0beadb9f0033c9f88721bd112d081930df28a381f6e1d7b825"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95930ddd82b6019c8e1e0648110e665d5807f41399c83f037765f8cd9cd2b1ed"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0b2a36de4336a873c683e6097ea9cb2dee3fa08cdd2f76be84c7af1b55852c5"
+    sha256 cellar: :any,                 arm64_linux:       "e3a33749593dae12cc05cd36a401694914b3c734b561a7ccc884adbdc38ef35d"
+    sha256 cellar: :any,                 x86_64_linux:      "f19d6cfeae6a19d50b9ab0bf638500b09522fa5fcd7078191b152ed94d5120de"
   end
 
   depends_on "rust" => :build

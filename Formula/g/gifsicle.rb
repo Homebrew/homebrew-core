@@ -1,8 +1,8 @@
 class Gifsicle < Formula
   desc "GIF image/animation creator/editor"
   homepage "https://www.lcdf.org/gifsicle/"
-  url "https://www.lcdf.org/gifsicle/gifsicle-1.98.tar.gz"
-  sha256 "e9d4cc0816db95c64d32e79f778836db0f1f7eb15868490bd330104e5146b66e"
+  url "https://www.lcdf.org/gifsicle/gifsicle-1.100.tar.gz"
+  sha256 "abc59ee738c8c09d97a5b5e473d00cb43316dbe4af941c4c2840e32ca01df386"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,11 +11,12 @@ class Gifsicle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f63c4f62ba3fe4edf1d2a15185e20d33449a97f61e057b4ac701e120d0fc2c18"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e1967131476c690b30ceb427e62b8815295181dc07e062a93b8febefaf4e227d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "920b2bab19d19c912a9b26adc928934c7fe513c4f6877ea1366fb555308036a2"
-    sha256 cellar: :any,                 arm64_linux:       "7a20a7b49085747f88d21c0609efb80fd3b1c0c2c791f11a85b4ab22e2f7e740"
-    sha256 cellar: :any,                 x86_64_linux:      "d3b0516e2fee18cd7496d5eb5157f92fee1c1ecd87dbeadd2a675326bdfd7b0e"
+    manifest_sha256 "5f5b5a469aff3f512ecb36d5f1589dfcb01f8f39c5a96f8551017d27a85194ca"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d803bd7f04cd82c5d9a6e6d76c880d6b19165ea9aa681bea63fd7b7125c779f4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8b8be94ba61052f3f48193cfa188490e2e95ea8e5adb74aed995ae88b401856"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e97afcc9f713cdf4ab400e15ad96cc8f89b75fc6f61a98e136ab91833d2d0c9a"
+    sha256 cellar: :any,                 arm64_linux:       "a9882009f05e438264b43de6f1e41b9bb41ce6f0a2a4b4ecaee843b3fbb8b388"
+    sha256 cellar: :any,                 x86_64_linux:      "08fc611d8f787f17ba04a1c06ce80262eaaee3870d754f595e4856267f257054"
   end
 
   head do

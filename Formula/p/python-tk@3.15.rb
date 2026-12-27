@@ -1,8 +1,8 @@
 class PythonTkAT315 < Formula
   desc "Python interface to Tcl/Tk"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tgz"
-  sha256 "f74e1db0eabd651cd01e4e2a00201bd41866abe74869ab716f9bf33cbbaa0943"
+  url "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tgz"
+  sha256 "c2ff884704a084b8c9ef7b63f4ab2f1c533901fad36be52cfac6835be8e6baf6"
   license "Python-2.0"
 
   livecheck do
@@ -10,19 +10,23 @@ class PythonTkAT315 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "666d1266f790f741951d03b54b138d8a9fb7eade02b549c49d363fc7012353e0"
-    sha256 cellar: :any, arm64_tahoe:       "334c1f60479962b5c992c2c539d6c7a1200b20d11e5e197849c2ebfa92c1a5e7"
-    sha256 cellar: :any, arm64_sequoia:     "e909687eca8d310f4fdfdb3ec29ffcd3fad90f544afdfc28e0560d571221cff0"
-    sha256               arm64_linux:       "bcc14a32bc04bef88fefcae46ed5ab2a611c0797012fbdc7d1b9ce11fdf9eac2"
-    sha256               x86_64_linux:      "70c16eac15d3276ce64448fb58265509550665cf6398594722840dd10b1de93b"
+    manifest_sha256 "55d33ef6375491c8711dbdb8731184547427790247fce33f2bd617aa578a173c"
+    sha256 cellar: :any, arm64_golden_gate: "cdb778b6606a813f062271e08d5c9e49dd6661eb28c34aa20bbca1355da5ce97"
+    sha256 cellar: :any, arm64_tahoe:       "948bcfb6bf0e5e8ba874e118037d4a3a3512110683456ba2f0637378a9cebca1"
+    sha256 cellar: :any, arm64_sequoia:     "22da43741a78c39cfa3da51498bba80d5b8d4520c786ee5294ff04794f6fd184"
+    sha256               arm64_linux:       "ba4db0817dc64dcbfec6135bcc584bbebe74eb632d9dcaae39242e3fb68229f3"
+    sha256               x86_64_linux:      "7f253731cdfcd1f9f32fe76ab80270f938e70a019dabda94c5e1d67a31b81564"
   end
 
   # https://devguide.python.org/versions/#versions
   deprecate! date: "2031-11-01", because: :deprecated_upstream
   disable! date: "2032-11-01", because: :deprecated_upstream
 
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
   depends_on "tcl-tk"
+
+  deny_network_access!
 
   def install
     xy = Language::Python.major_minor_version python3
@@ -46,12 +50,11 @@ class PythonTkAT315 < Formula
       name = "_tkinter"
       sources = ["_tkinter.c", "tkappinit.c"]
       define-macros = [["WITH_APPINIT", "1"], ["TCL_WITH_EXTERNAL_TOMMATH", "1"]]
-      include-dirs = ["#{python_include}/internal", "#{formula_opt_include("tcl-tk")/"tcl-tk"}"]
+      include-dirs = ["#{python_include}/internal", "#{formula_opt_include("tcl-tk")}/tcl-tk"]
       libraries = ["tcl#{tcltk_version}", "tcl#{tcltk_version.major}tk#{tcltk_version}"]
       library-dirs = ["#{formula_opt_lib("tcl-tk")}"]
     TOML
-    system python3, "-m", "pip", "install", *std_pip_args(prefix: false, build_isolation: true),
-                                            "--target=#{libexec}", "./Modules"
+    system python3, "-m", "pip", "install", *std_pip_args(prefix: false), "--target=#{libexec}", "./Modules"
     rm_r libexec.glob("*.dist-info")
   end
 

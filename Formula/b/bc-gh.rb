@@ -13,6 +13,7 @@ class BcGh < Formula
   end
 
   bottle do
+    manifest_sha256 "0b7141a7aab9f3748650c7abf8e86f9896074ba636b4c32b65b1f6a3310bbb14"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f217f49d45e07616875014f7a5c2f8ab101515d9f0ba6481fc77f430c8e2438"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa3bec57b187a0ccac9514b08d6782f93b7090917598f37c1f6bfa1ba21bcb9f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9c25b6baed11d3e111039ea04100d211d37874750f42e2137d78e7774646e06b"
@@ -31,6 +32,8 @@ class BcGh < Formula
   uses_from_macos "libedit"
 
   conflicts_with "bc", because: "both install `bc` and `dc` binaries"
+
+  deny_network_access!
 
   def install
     # https://github.com/gavinhoward/bc#recommended-optimizations

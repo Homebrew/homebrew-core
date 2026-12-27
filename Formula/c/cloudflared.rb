@@ -1,17 +1,18 @@
 class Cloudflared < Formula
   desc "Cloudflare Tunnel client (formerly Argo Tunnel)"
   homepage "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/"
-  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.11.1.tar.gz"
-  sha256 "d72ba7465d392a7c82be85e9417c0c923aa69e7c6dbc9baaeb42bb49a8f0572d"
+  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.2.tar.gz"
+  sha256 "e3d378cd68010c3f911b9ca33b3b3ea434de21ad5b0863ed5ceecaa311247a4a"
   license "Apache-2.0"
   head "https://github.com/cloudflare/cloudflared.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "758b4244f50e325d91daa7bfda5213464ff2967917fabefe99eb4983d7526d2d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0cea2036255928449834b3a8877fab2ca3493135c1e9cbaca08726f20c6ff68a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d129ae4cc647f1cbfa352c40606dc211afbd4c36eca204b07c2b1bd77a101e8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "23b880065a2af1b82819b442235a223a76d8a1a4cfb00a5fa7afb88b059169e4"
-    sha256 cellar: :any,                 x86_64_linux:      "389a6f3d019cc5cf590304eff3b6389f9580dfa119aa68df6551207a7d97fd44"
+    manifest_sha256 "0f44a591e0905dbe5b8dffab7e9a4ea8cf73d250bdd7b07064b0b36696e3dc08"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7a287782b539caf77af84561cd79574045a8c6024a6db51a94a28c9165a5832"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61e004b967a549a67c03e0f9b56a9ad2c08b9ba49c9d3863fff70e4e5b3da03e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e654c76b8148ef66aa58dbd4a779f16fe294f77c72d7d19e793c2829752c501b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dd3644fbc711f09245df00ecc5ad22e0819a02db9abb89d698f505ecdf4d7a1b"
+    sha256 cellar: :any,                 x86_64_linux:      "ded7bdb5a02ce4c5d8551897650bca7a8957f3219e02081a5012cd57de664e5c"
   end
 
   depends_on "go" => :build

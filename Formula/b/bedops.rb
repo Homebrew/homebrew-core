@@ -7,6 +7,7 @@ class Bedops < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "d57b5ede77736ae7bda43b4b82bf4e1846a1fdb0f9c22f5136fee0686a004af9"
     sha256 cellar: :any,                 arm64_golden_gate: "f3dc18a86616045c11d87900a982324e095d102dca5f7f3a1a8285d008d3a2f2"
     sha256 cellar: :any,                 arm64_tahoe:       "02db95f7031e865972ba9811475cebf53b0bcd748ae61b0fb067187a5940de88"
     sha256 cellar: :any,                 arm64_sequoia:     "163148476ed1d1b00d3a4b281bfb32db9830928844d81d25e7d6a6d5f6b1ecb8"
@@ -29,6 +30,8 @@ class Bedops < Formula
     file "Patches/bedops/2.4.42-debian.patch"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     rm_r "third-party"

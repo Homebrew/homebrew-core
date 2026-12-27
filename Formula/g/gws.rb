@@ -7,6 +7,7 @@ class Gws < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "b20970f7d0cba51336bc236c90eb50fa978f594772e6456264d39e4f876738ef"
     sha256 cellar: :any_skip_relocation, all: "0d31f65a9ff26f5e0d80055636889fe835445ffcdcccb144333e042ae2b771aa"
   end
 
@@ -15,6 +16,8 @@ class Gws < Formula
   end
 
   conflicts_with "googleworkspace-cli", because: "both install a `gws` binary"
+
+  deny_network_access!
 
   def install
     bin.install "src/gws"

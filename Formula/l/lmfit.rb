@@ -7,6 +7,7 @@ class Lmfit < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "5e889009ff23a6b123935c6f9721ca6f8097de493c2c7863c323a6cb4f52c9a5"
     sha256 cellar: :any, arm64_golden_gate: "5fddb0bcd6abb2a223e53da9d98d398786f323a268b2b644dccead0eb8cf4cd3"
     sha256 cellar: :any, arm64_tahoe:       "839792cbf8dd7a8627bdc500caf8ae6c279dce94937ca0a29bc64eac84b04a61"
     sha256 cellar: :any, arm64_sequoia:     "62cb813717de3f62c9e223d3d5e1ed666ffd9978858bd8975f29bf8f9b8d16f6"

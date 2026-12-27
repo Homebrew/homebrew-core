@@ -1,8 +1,8 @@
 class Tesseract < Formula
   desc "OCR (Optical Character Recognition) engine"
   homepage "https://tesseract-ocr.github.io/"
-  url "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.4.tar.gz"
-  sha256 "a8dbf8b8c8ee427ff6ad1d99116502feaf59440af1adb893caf60a6576826cf4"
+  url "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.6.tar.gz"
+  sha256 "0344a7f4dee60cb59aa3898537db71e704657e7ed5d1ab3d4abf21f15c8a6cdd"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/tesseract-ocr/tesseract.git", branch: "main"
@@ -13,11 +13,12 @@ class Tesseract < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "a1043ac1d8f9b6516a229053b2a7a3582262a5e0e8bffcfb0ea6c690bbe9163d"
-    sha256 arm64_tahoe:       "776289553b4fa083cc1aff802da6b5e21ce237b3c27ea7f38ab0db69970c8a56"
-    sha256 arm64_sequoia:     "162eaadab1881452c05f8241590594f16f8b79276625d3058eb80f24cd6baad4"
-    sha256 arm64_linux:       "d2d715da52c8ca14be8ad09f6a5802bc78e7d27a3ecfac9f36b900169b39c0de"
-    sha256 x86_64_linux:      "bfd71cb56ca4a37693424184a3162c7e22fdaaad0fe2a05992860f4c27c03a98"
+    manifest_sha256 "ec6f8cc6ebab0d18949399cbe0c660eeec73835afcc27194557f8244b3a3a5eb"
+    sha256 arm64_golden_gate: "f0fb49f19686335a34cfdb07e5604d5f4e47f5929f1867c779a3e72140a1a523"
+    sha256 arm64_tahoe:       "91875bf7e225e6b4ff7edd1ff5453728275e9f8bc7fbfb3476d8daee743da23d"
+    sha256 arm64_sequoia:     "381c605ebb95dceebbdaf75e889b71d96f479c5cf37bf59ca9e6a6239239dbc9"
+    sha256 arm64_linux:       "031591eaaa7b6923fee6223692098522dd101f1662c35737f8bc27bb2459efb0"
+    sha256 x86_64_linux:      "19f8497ea71396415cee6d2679d35a9af781923c6e44e98814e921120c6ae7e8"
   end
 
   depends_on "autoconf" => :build

@@ -1,8 +1,8 @@
 class Anubis < Formula
   desc "Protect resources from scraper bots"
   homepage "https://anubis.techaro.lol"
-  url "https://github.com/TecharoHQ/anubis/archive/refs/tags/v1.28.2.tar.gz"
-  sha256 "3b20d01efec1cf41ae2df59183fe15841495fe22871b7126028abc6c368be4fd"
+  url "https://github.com/TecharoHQ/anubis/archive/refs/tags/v1.29.1.tar.gz"
+  sha256 "4622632312abdb53166c6c798032a80d4fd04be34c3bf36e35961825e53832de"
   license "MIT"
   head "https://github.com/TecharoHQ/anubis.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Anubis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2e0e14ba5ae7c2f87d3b348eb7504d1492d7e7b61b176720b969cf2ac82cc5c8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "befcb52ce0812d942de5b755e43194e34ca88463e3dc825465fc8bac8544a5ea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee6312e6d5c412be2b8acfd189f58f0877ab9b311ff471028bd6c529f073c6e8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "30aeb352cdaf7627fc4726383e99b283c9045fc979c53443a19fad5ea2526fe8"
-    sha256 cellar: :any,                 x86_64_linux:      "3d38fcda6809f576a33239a43a7a61e6c56348414e7c827986b775249b9d8410"
+    manifest_sha256 "7c3f94360cbab3417b224a25afebf7292b2b5820808084c31ce7b2553681990b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb65dfc6ab250c6eb705f0602198d3c53e485bda813fb4c5eb456eee86ea35ba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6266658c612452b8671c28591b62de0da9bac5210f6ea347738eb7ccaaa2659b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a4376a6c9e8e976f3e3fd1bf1bd4db5ce93aa2584945a985a4f9d4d349dd15b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "46193df95a29211da2be572619fcb1ecec71e06b2c4d50aac65aaf2047ce1693"
+    sha256 cellar: :any,                 x86_64_linux:      "c416c6a6613efcd13980d803e37c966dbf716518aeae1ba45b49a049da4e9538"
   end
 
   depends_on "brotli" => :build
@@ -50,24 +51,19 @@ class Anubis < Formula
   test do
     webify_port = free_port
     anubis_port = free_port
-
-    webify_pid = spawn formula_opt_bin("webify")/"webify", "-addr", ":#{webify_port}", "echo", "Homebrew"
-    anubis_pid = spawn bin/"anubis", "-bind", ":#{anubis_port}", "-target", "http://localhost:#{webify_port}",
-      "-serve-robots-txt", "-use-remote-address", "127.0.0.1"
-
-    assert_includes shell_output("curl --silent --retry 5 --retry-connrefused http://localhost:#{anubis_port}"),
-      "Homebrew"
-
-    expected_robots_txt = <<~EOS
+    expected_robots_txt = <<~EOS.strip
       User-agent: *
       Disallow: /
     EOS
-    assert_includes shell_output("curl --silent http://localhost:#{anubis_port}/robots.txt"),
-      expected_robots_txt.strip
-  ensure
-    Process.kill "TERM", anubis_pid
-    Process.kill "TERM", webify_pid
-    Process.wait anubis_pid
-    Process.wait webify_pid
+
+    with_test_process(formula_opt_bin("webify")/"webify", "-addr", ":#{webify_port}", "echo", "Homebrew") do
+      with_test_process(bin/"anubis", "-bind", ":#{anubis_port}", "-target", "http://localhost:#{webify_port}",
+                        "-serve-robots-txt", "-use-remote-address", "127.0.0.1") do
+        output = shell_output("curl --silent --retry 5 --retry-connrefused http://localhost:#{anubis_port}")
+        assert_match "Homebrew", output
+        output = shell_output("curl --silent http://localhost:#{anubis_port}/robots.txt")
+        assert_match expected_robots_txt, output
+      end
+    end
   end
 end

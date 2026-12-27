@@ -8,8 +8,11 @@ class BashGitPrompt < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "a15dbb024b1344b5a37d0212f42523b4efd9190660d72bf222479cc9ec201e8a"
     sha256 cellar: :any_skip_relocation, all: "5049efb01e5ceb83df920dfe1c5dd23595401e3c700064fee74afbf9949d4f8f"
   end
+
+  deny_network_access!
 
   def install
     share.install "gitprompt.sh", "gitprompt.fish", "git-prompt-help.sh",

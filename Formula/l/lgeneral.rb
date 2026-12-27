@@ -7,6 +7,7 @@ class Lgeneral < Formula
 
   bottle do
     rebuild 4
+    manifest_sha256 "079b3494975581ce52cf03573bc3bb4c9c9cd220e2f51c7163f5b1197c52c20e"
     sha256 arm64_golden_gate: "8f1489c823a9fdf60b95dfc04ece8d7489c14b4ecb9abdcd661df0c23cfaeb61"
     sha256 arm64_tahoe:       "cb647aa60174371e139c2b586625b198de640d9f29d26435b09ddfb73db04db9"
     sha256 arm64_sequoia:     "07051ec2b86ffce75ae82c818b71752b2b868c7b4a076eb11b143f63afa67536"
@@ -55,8 +56,8 @@ class Lgeneral < Formula
 
     system bin/"lgeneral", "--version"
 
-    pid = spawn bin/"lgeneral"
-    sleep 3
-    Process.kill "TERM", pid
+    with_test_process(bin/"lgeneral") do
+      sleep 3
+    end
   end
 end

@@ -1,8 +1,8 @@
 class NodeAT22 < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v22.23.5/node-v22.23.5.tar.xz"
-  sha256 "6cce7c58bf058700c643944903d60a325e8c9ceede1f5c2c088b435f2ada091a"
+  url "https://nodejs.org/dist/v22.24.0/node-v22.24.0.tar.xz"
+  sha256 "96126a642227a60dc2c2b30d8ded771141da9e126903618e6ce2a6ac6d452102"
   license "MIT"
   revision 1
   compatibility_version 1
@@ -13,11 +13,12 @@ class NodeAT22 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "287703d5abe465f8d030b15db74a19cb0625f8b5c3702c3242a0d58f113b5c21"
-    sha256 cellar: :any, arm64_tahoe:       "90edee35053842c1153e5dda0ca8ba6f55f56b2b08dd1097c54002ac259f9d45"
-    sha256 cellar: :any, arm64_sequoia:     "f7c28e5c04eaf9d04d684d48188b3cba1b81ba0177d4b84c50af430c805b3a0c"
-    sha256 cellar: :any, arm64_linux:       "5bcbccdaf8a4a123f6c2560fcd4a8a550f468db5a28bc48d3e62a890271b5637"
-    sha256 cellar: :any, x86_64_linux:      "747b1652f391cc29d6b9a1def0f559a0b750328c1b6458cca26e77396eb67b17"
+    manifest_sha256 "740143105ba1be2679086882cd2ac8cb534dc74897289c3b1b90acb01e5ee587"
+    sha256 cellar: :any, arm64_golden_gate: "974283eb6557cc29514c88c6a8b8a08929c934983af3b93fc2dc2a687c073561"
+    sha256 cellar: :any, arm64_tahoe:       "d6c4a096891da1e199d90282a7ee92eee0114ef0c54bad07cb8a31745387efbf"
+    sha256 cellar: :any, arm64_sequoia:     "c2d36e70e40e3c57c8ee55e3d7d1bb40f5d97d8b0715eb902ba7b766878d18b2"
+    sha256 cellar: :any, arm64_linux:       "562e257183e2ec6e5c9b36d67e7fd337a1721e1b5d186ba6beb55ebaaf7249e9"
+    sha256 cellar: :any, x86_64_linux:      "9be0b9c429835a8b141dcf88075f50ef2361d4e223cd267307074c7acbb4c076"
   end
 
   keg_only :versioned_formula
@@ -47,12 +48,15 @@ class NodeAT22 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     # make sure subprocesses spawned by make are using our Python 3
     ENV["PYTHON"] = python3
     # simdjson 5 `key_selector` uses `throw` in consteval, which clang <= 20 rejects with -fno-exceptions
     ENV.append "CXXFLAGS", "-DSIMDJSON_CONCEPT_DISABLED"
 
+    openssl = dep("openssl")
     args = %W[
       --prefix=#{prefix}
       --with-intl=system-icu
@@ -78,8 +82,8 @@ class NodeAT22 < Formula
       --shared-nghttp2-libpath=#{formula_opt_lib("libnghttp2")}
       --shared-nghttp3-includes=#{formula_opt_include("libnghttp3")}
       --shared-nghttp3-libpath=#{formula_opt_lib("libnghttp3")}
-      --shared-openssl-includes=#{formula_opt_include("openssl@3")}
-      --shared-openssl-libpath=#{formula_opt_lib("openssl@3")}
+      --shared-openssl-includes=#{openssl.opt_include}
+      --shared-openssl-libpath=#{openssl.opt_lib}
       --shared-simdjson-includes=#{formula_opt_include("simdjson")}
       --shared-simdjson-libpath=#{formula_opt_lib("simdjson")}
       --shared-sqlite-includes=#{formula_opt_include("sqlite")}

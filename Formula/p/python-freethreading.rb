@@ -1,8 +1,8 @@
 class PythonFreethreading < Formula
   desc "Interpreted, interactive, object-oriented programming language"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tgz"
-  sha256 "f74e1db0eabd651cd01e4e2a00201bd41866abe74869ab716f9bf33cbbaa0943"
+  url "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tgz"
+  sha256 "c2ff884704a084b8c9ef7b63f4ab2f1c533901fad36be52cfac6835be8e6baf6"
   license "Python-2.0"
 
   livecheck do
@@ -10,11 +10,12 @@ class PythonFreethreading < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "228972f878e65d12da8aa23f6346366c91e4b0bfd856e23e1be99811f295b6af"
-    sha256 arm64_tahoe:       "e436f9ab36a0493cc1a84ddeb78c96b713aa2c8946b5bda87d989f71d988d77b"
-    sha256 arm64_sequoia:     "a980fa806f1f154e714cc4c09b6a111698bf8e7125c7d1c42b55177596ae78ad"
-    sha256 arm64_linux:       "369cfb59a7661b4ced014c5428be94d50b10f6e62fffd43b11a86a2cb2d4916d"
-    sha256 x86_64_linux:      "e1bf7df5f30718fc3e831925e118c33e13098715c7dd23c500145189b9cc1b9f"
+    manifest_sha256 "a6c20052e542f55ab6c2a020bbcabdfcc8ff42b0309d6234d3359692f34d5f0e"
+    sha256 arm64_golden_gate: "2e3a7d5cccc075f2465871f4667339198c23a1095a7bd85f2442f646b5652857"
+    sha256 arm64_tahoe:       "7dd823e4186293057a86e5a1de318b955acdf2dd07b7ec8c5da435098ddbab46"
+    sha256 arm64_sequoia:     "1a65058adec3cee6fef2073ccb86cd1e37d3b39ebad421007d998c6f0a4d3c4c"
+    sha256 arm64_linux:       "c167df9ed806988378fd58a13a7477eb3c7a983ce2ec535e63934c39b9e2ad26"
+    sha256 x86_64_linux:      "637ddad11fc33e8c0932b6980d55b1a4ee267416fe53a7b28bd60175287bb055"
   end
 
   depends_on "pkgconf" => :build
@@ -42,13 +43,13 @@ class PythonFreethreading < Formula
                 extra_packages: %w[flit-core pip]
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/e7/91/add211b38c357bf1b94900b4f79c34661a92be65c0243d2b0a3393c5092d/flit_core-4.1.0.tar.gz"
-    sha256 "62e12b63ead8335b37f59fabb977c7167fe476dafb5e41785dfa8c9aff843bc6"
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
   end
 
   resource "pip" do
-    url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
-    sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
+    url "https://files.pythonhosted.org/packages/53/c7/f8d9e2e0e7c1ed8a22a10eeb3b5bf7860bc07d8446c7a978a882c5c8214b/pip-26.3.tar.gz"
+    sha256 "6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c"
   end
 
   # Modify default sysconfig to match the brew install layout.
@@ -79,7 +80,7 @@ class PythonFreethreading < Formula
   deny_network_access!
 
   def install
-    openssl = deps.find { |dep| dep.name.start_with?("openssl@") }.name
+    openssl = dep("openssl").name
     # Unset these so that installing pip and setuptools puts them where we want
     # and not into some other Python the user has installed.
     ENV["PYTHONHOME"] = nil
@@ -88,8 +89,10 @@ class PythonFreethreading < Formula
     # Override the auto-detection of libmpdec, which assumes a universal build.
     # This is currently an inreplace due to https://github.com/python/cpython/issues/98557.
     if OS.mac?
+      machine = Hardware::CPU.arm? ? "uint128" : "x64"
+      ENV["PYTHON_DECIMAL_WITH_MACHINE"] = machine
       inreplace "configure", "libmpdec_machine=universal",
-                "libmpdec_machine=#{ENV["PYTHON_DECIMAL_WITH_MACHINE"] = Hardware::CPU.arm? ? "uint128" : "x64"}"
+                "libmpdec_machine=#{machine}"
     end
 
     # The --enable-optimization and --with-lto flags diverge from what upstream
@@ -237,8 +240,9 @@ class PythonFreethreading < Formula
     end
 
     # Patch ensurepip to bootstrap our updated version of pip
+    pip_version = resource("pip").version
     inreplace lib_cellar/"ensurepip/__init__.py" do |s|
-      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{resource("pip").version}\"")
+      s.gsub!(/_PIP_VERSION = .*/, "_PIP_VERSION = \"#{pip_version}\"")
     end
 
     # Rename idle, pydoc to t variants
@@ -268,7 +272,7 @@ class PythonFreethreading < Formula
            "--upgrade",
            "--isolated",
            "--target=#{root_site_packages}",
-           bundled/"pip-#{resource("pip").version}-py3-none-any.whl"
+           bundled/"pip-#{pip_version}-py3-none-any.whl"
 
     # Use brewed ca-certificates PEM file instead of the bundled copy
     certifi = root_site_packages/"pip/_vendor/certifi"

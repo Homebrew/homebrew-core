@@ -4,14 +4,15 @@ class PerconaXtrabackupAT80 < Formula
   url "https://downloads.percona.com/downloads/Percona-XtraBackup-8.0/Percona-XtraBackup-8.0.35-36/source/tarball/percona-xtrabackup-8.0.35-36.tar.gz"
   sha256 "a73a5e3e055075524968b116f9c2ca7c49eedcae88f7c5ef8227ba84ea3364b6"
   license "GPL-2.0-only"
+  revision 2
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "f9853d6bfdd79bd0699790e088fcec09c7d89f1f0e68fb20c50946613603ac5a"
-    sha256 arm64_tahoe:       "9fba7963229bfaac880b0e2119044271b5d4c26ffe36690a3c8eebd548386009"
-    sha256 arm64_sequoia:     "17006c18a74027359cbfd1ea4ef52fe00348e386c4d93dc942f6b7d9a1bbd697"
-    sha256 arm64_linux:       "202a899c95032e6fc6c3e6d02d0c47ab3d1e33f37362ca73f079e9cf452933c5"
-    sha256 x86_64_linux:      "39320b39c0f627e90614bdcec9f06e31d442ab4f552cd868d3f5851d95d0551b"
+    manifest_sha256 "3e079806c4a00eef38669a433f436ac63f5cbc361fe323aaf7ec0b5797218a71"
+    sha256 arm64_golden_gate: "ecd0ef44977f608e25afcffcc472e4773263935698c2814e3735af26b17c9af2"
+    sha256 arm64_tahoe:       "ad6978bcb97a985c83c6791deeb5b6fc43158710861e374e50385ec36bb9daeb"
+    sha256 arm64_sequoia:     "32f8f4a36cdd166acb561bfd56b2d6badf170d23e0b7a0948e440227dc06c058"
+    sha256 arm64_linux:       "3f239b8141ed4750a40dcae17a6aa2dad9410f2704c709efdd230e4098c65236"
+    sha256 x86_64_linux:      "fba35ac20e2ca8efde390297989d5daf66a8fc7cdfff2ed7618b031f6b83fd49"
   end
 
   keg_only :versioned_formula
@@ -157,9 +158,10 @@ class PerconaXtrabackupAT80 < Formula
     # Make sure Perl from `perl-dbd-mysql` is used at runtime. Otherwise may have incompatible modules
     inreplace "storage/innobase/xtrabackup/src/backup_copy.cc", 'popen("perl",', "popen(\"#{perl}\","
 
-    icu4c = deps.map(&:to_formula).find { |f| f.name.match?(/^icu4c@\d+$/) }
     # -DWITH_FIDO=system isn't set as feature isn't enabled and bundled copy was removed.
     # Formula paths are set to avoid HOMEBREW_HOME logic in CMake scripts
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     cmake_args = %W[
       -DBUILD_CONFIG=xtrabackup_release
       -DCOMPILATION_COMMENT=Homebrew
@@ -168,8 +170,8 @@ class PerconaXtrabackupAT80 < Formula
       -DWITH_MAN_PAGES=ON
       -DINSTALL_MYSQLTESTDIR=
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_BOOST=#{buildpath}/boost
       -DWITH_EDITLINE=system
@@ -219,8 +221,7 @@ class PerconaXtrabackupAT80 < Formula
     assert_match "Failed to connect to MySQL server", output
 
     system mysql.bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(mysql.bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(mysql.bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/xtrabackup #{xtrabackup_args.join(" ")} 2>&1")
       refute_match "[ERROR]", output
@@ -229,7 +230,6 @@ class PerconaXtrabackupAT80 < Formula
       assert_path_exists testpath/"backup/xtrabackup_info"
     ensure
       system mysql.bin/"mysqladmin", *mysqladmin_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

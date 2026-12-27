@@ -7,6 +7,7 @@ class Libspelling < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "d04403e218c9ce948c8f8ec7ef6957c1277cc28bda000c5a38c78d4fb13ff8fc"
     sha256               arm64_golden_gate: "7ee514eeebb10157850cd04be5156b6fc51e29cef0a883f5e7589337b9e00efa"
     sha256               arm64_tahoe:       "834242b29b778542bf45c68fc0e9e52f5083d39d116e0a69a3c12a507b5a9896"
     sha256               arm64_sequoia:     "602be0b10d2e3fc888db00eb7d315df05585399ed9671b0812500c4f7d2341da"
@@ -38,6 +39,8 @@ class Libspelling < Formula
   on_linux do
     depends_on "sysprof"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Ddocs=false", "-Dsysprof=#{OS.linux?}", *std_meson_args

@@ -8,6 +8,7 @@ class Vcs < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "22baef6e9019cc2a090c78de90840db1588a67196d82540bc40752113ca80378"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "15704818d772bec9a6e0298be99cf2fa16dea6e4365d74d987cf50a3ab144677"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "65bbf115d8f6b21bf141e823218b52ce3cae82bfc2c4783d1ffabec160b1c6b3"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "65bbf115d8f6b21bf141e823218b52ce3cae82bfc2c4783d1ffabec160b1c6b3"
@@ -30,6 +31,8 @@ class Vcs < Formula
   on_macos do
     depends_on "gnu-getopt"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     inreplace "vcs", "declare GETOPT=getopt", "declare GETOPT=#{formula_opt_bin("gnu-getopt")}/getopt" if OS.mac?

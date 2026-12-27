@@ -1,8 +1,8 @@
 class Sbt < Formula
   desc "Build tool for Scala projects"
   homepage "https://www.scala-sbt.org/"
-  url "https://github.com/sbt/sbt/releases/download/v2.1.0/sbt-2.1.0.tgz"
-  sha256 "c26da34433ffa8a503682cc9b7d3789ed84305070b9f187948f0a41b82d76f10"
+  url "https://github.com/sbt/sbt/releases/download/v2.1.4/sbt-2.1.4.tgz"
+  sha256 "1b767fcb1627d05eb1ede04f2287b182ba053d17f1b4f768e14c8cc0e2d85405"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -14,7 +14,8 @@ class Sbt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "c4ca1e3aa39e44cf42368b66176f7f34ec8699070fd16920b4ec9832a2e801b9"
+    manifest_sha256 "987647b1452b022d7fa022e7483a637ba49608d8917e16b00e26e02c2fd0fb6b"
+    sha256 cellar: :any_skip_relocation, all: "78e5c62bfa32fc9ceef10cd96cb709393c958c1141f4b740115476bf0929a86b"
   end
 
   depends_on "openjdk"

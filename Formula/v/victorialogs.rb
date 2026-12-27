@@ -1,8 +1,8 @@
 class Victorialogs < Formula
   desc "Open source user-friendly database for logs from VictoriaMetrics"
   homepage "https://docs.victoriametrics.com/victorialogs/"
-  url "https://github.com/VictoriaMetrics/VictoriaLogs/archive/refs/tags/v1.54.0.tar.gz"
-  sha256 "4d1974e3034f9f4a3c3c26f4468e75a174ced21578011e87f3399b865750f414"
+  url "https://github.com/VictoriaMetrics/VictoriaLogs/archive/refs/tags/v1.57.0.tar.gz"
+  sha256 "fed90a0eb0fb743c4e77c377f32e33f9e8aabaa62a1aa50bb77b4797c70d97bb"
   license "Apache-2.0"
 
   # The Git tags are interspersed with higher versions like 1.118.0, so we check
@@ -14,11 +14,12 @@ class Victorialogs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e7299380f23db274f0b171da2ba342bbd99e674de1e707588215358b9b803cd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb5071958a2ebd25e7105f58ef126e040e8a72894fbce380c38fcd6e5309af90"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b0bd5517fb55d9776c53855d50b0614386a28d2e4dd7459c8b10d2dd6544fe9e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2289a457350e0b5fa74be30f6b7603ea1fb403398985d1eecceb801936a72d76"
-    sha256 cellar: :any,                 x86_64_linux:      "4ea76125a96a6ddb8641ceb6eda3ea9b1c4fb03822f1523d618f2bcc0f30f97d"
+    manifest_sha256 "23667444de9da0527c7cd520003ed282122c301ba27509e0770c4dd0e266a0de"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb7739d0ccf23fa5e3e694f142bf59032b84b2ea590c9feb87f3ba4a5a57b428"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41944a322733acf718d6d053da62e4c24b190934a64ceb8c753d5178b4dd98b3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56fb6b717a8e22d6a3f3d38e2a16ffb36e5747e683a94b54713e1c7e928e0469"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f60b64cc18f84197c9731c4cc938a002a5525a5d109200b8df79d0c2adace8bc"
+    sha256 cellar: :any,                 x86_64_linux:      "8551c1acd2e498dd3a42b94815e2bce4051894deaf673dc371dbeff7e9c0590a"
   end
 
   depends_on "go" => :build
@@ -48,15 +49,13 @@ class Victorialogs < Formula
   test do
     http_port = free_port
 
-    pid = spawn bin/"victoria-logs",
-                "-httpListenAddr=127.0.0.1:#{http_port}",
-                "-storageDataPath=#{testpath}/victorialogs-data"
-    sleep 5
-    assert_match "VictoriaLogs", shell_output("curl -s 127.0.0.1:#{http_port}")
+    with_test_process(bin/"victoria-logs",
+                      "-httpListenAddr=127.0.0.1:#{http_port}",
+                      "-storageDataPath=#{testpath}/victorialogs-data") do
+      sleep 5
+      assert_match "VictoriaLogs", shell_output("curl -s 127.0.0.1:#{http_port}")
 
-    assert_match version.to_s, shell_output("#{bin}/victoria-logs --version")
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      assert_match version.to_s, shell_output("#{bin}/victoria-logs --version")
+    end
   end
 end

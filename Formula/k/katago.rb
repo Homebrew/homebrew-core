@@ -3,13 +3,13 @@ class Katago < Formula
   homepage "https://katagotraining.org/"
   # Occasionally check upstream docs in case recommended model/network is changed.
   # Ref: https://github.com/lightvector/KataGo?tab=readme-ov-file#other-questions
-  url "https://github.com/lightvector/KataGo/archive/refs/tags/v1.18.2.tar.gz"
-  sha256 "fefd554bfaf0daa00d97ac3a767c7aef8d303545b135b0fbf8bd6837772f8bf9"
+  url "https://github.com/lightvector/KataGo/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "f3f4529fa70a962805bb4e4de544bc447619ea753dfd142b88dc705387c1090b"
   license all_of: [
     "MIT",
     "CC0-1.0", # g170 resources
   ]
-  revision 2
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -18,11 +18,12 @@ class Katago < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "d89cdb99b223b3d4cf26c5984fecacf0142a5cbe20fb62b8dfe16f298584df0d"
-    sha256 cellar: :any, arm64_tahoe:       "72e07d097c976c0d57802a81c6dfda3e3ec6d885397d77666b355da5db6ea2eb"
-    sha256 cellar: :any, arm64_sequoia:     "7ff0aef28c12264c64b8d03f2b0168a7e92a7b5c9e6bd5ee1cc5ea2a54cd865a"
-    sha256 cellar: :any, arm64_linux:       "93e915993f95246bb7284bc2854d2dd27ab6cb8dcd7169bd56100543ab3710c0"
-    sha256 cellar: :any, x86_64_linux:      "e5f740c4830b24298c5b310a87c4536527c0b2239fe131e14b5896ab0e5dbc4e"
+    manifest_sha256 "9686c1db6ac687bc5b1e8a6e6643238d44c8477cc2799a364bd4c72943d92e25"
+    sha256 cellar: :any, arm64_golden_gate: "3074df778977cdf62353c2d33076045c79c3a0df08f01c78e3095c6d1cc4b3b3"
+    sha256 cellar: :any, arm64_tahoe:       "2c2254e5a81543afed7bec9e2ccf1d8f1fa087b6037d62402adc7c8ecd658fba"
+    sha256 cellar: :any, arm64_sequoia:     "bde2d2ab4f8378a29f8b43225c483cb03cca9530c8a2eeb9d76aa98866734af3"
+    sha256 cellar: :any, arm64_linux:       "a5c713ea2cd4d13d6a29dcfe0709d8e638b39777db591fa5a98301c9c584b575"
+    sha256 cellar: :any, x86_64_linux:      "ea07f196d8a03d59c3d9c88fbd7fbf2367e0bdfb9f6a86de56910160e7fe18ac"
   end
 
   depends_on "cmake" => :build

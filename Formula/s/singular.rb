@@ -24,8 +24,9 @@ class Singular < Formula
       newest_version = versions.last
 
       # Fetch the page for the newest version directory
+      release_dir = newest_version.to_s.tr(".", "-")
       dir_page = Homebrew::Livecheck::Strategy.page_content(
-        URI.join(@url, "#{newest_version.to_s.tr(".", "-")}/").to_s,
+        URI.join(@url, "#{release_dir}/").to_s,
       )
       next versions if dir_page[:content].blank?
 
@@ -38,6 +39,7 @@ class Singular < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "7377920343d0a1f022f7e8c38f220d8a5fb6283c7291853e407fe0e1458351c7"
     sha256 arm64_golden_gate: "cf2dfcca855c1dbb38a55f6bf3ed3fbcc16f27c0f0ed5812350178f9bb206d4c"
     sha256 arm64_tahoe:       "c2247c8d99c4b9d966f26968cbd1713c962dc008a6b97b6aa7fb80b6db25d62d"
     sha256 arm64_sequoia:     "5e03ab7db05efb09e23c15eb24ffa75d9b950a34f67cfa160758027927783ec1"
@@ -59,6 +61,8 @@ class Singular < Formula
   depends_on "ntl"
   depends_on "python@3.15"
   depends_on "readline"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?

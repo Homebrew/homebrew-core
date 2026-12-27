@@ -1,8 +1,8 @@
 class PvMigrate < Formula
   desc "CLI tool to migrate or backup/restore Kubernetes persistent volumes"
   homepage "https://github.com/utkuozdemir/pv-migrate"
-  url "https://github.com/utkuozdemir/pv-migrate/archive/refs/tags/v3.8.0.tar.gz"
-  sha256 "7727a832439d75933d7ee92c8863a0c1f93299bfea0e7e6e744ce16b64f2c629"
+  url "https://github.com/utkuozdemir/pv-migrate/archive/refs/tags/v3.9.0.tar.gz"
+  sha256 "59a8dd97850573a86057a62fc820ff073b0705f6f7021f0f6492cb5316305b4a"
   license "Apache-2.0"
   head "https://github.com/utkuozdemir/pv-migrate.git", branch: "main"
 
@@ -12,11 +12,12 @@ class PvMigrate < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c1905a809addd3bfa106b3d41f34d227e058156aa9327ef7fb3862d867ef701"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19e42b48e40bd800b3ff5d579ab7fa217c96da32996b05367f869e498906c5c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c049cc8bf9b76819c3e5f2f13a6ff6ecbfda6241ed0ebd8da117b6598906eeb2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "22945f0eaa538170233c4397796d0daf33b7076a471031ca55ebc2dd2eff9f5b"
-    sha256 cellar: :any,                 x86_64_linux:      "fd308d090ce4b6dc070047ab0bde39cbf749cd4b69e1f8d5a50e6d62c27a1daf"
+    manifest_sha256 "49b1145cb98d1c26dc251ffaa166642196f83550b44e937f0aefabf6bd75ffaa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a8b5a631f6ce687adfb50742612be788d9af1b1c7a8bd9e02638948c2a6dce3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7d5903717cc18a86232efea69e3f8b2c2689edfd46e2e404fc97dde5445dcbb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec37722c3cf05a02d6df7be899bb76386621d1591bd70c4648747797bf8ffa1b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c6f73bbb7b6a385167b94fe79c3d98957d879f573ee1db0f2d830afda035835e"
+    sha256 cellar: :any,                 x86_64_linux:      "881e33698c0f5229c9d24eef315944c20f321a4d4ec301b73a35fb1740e1479b"
   end
 
   depends_on "go" => :build

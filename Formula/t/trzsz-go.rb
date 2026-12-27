@@ -1,18 +1,17 @@
 class TrzszGo < Formula
   desc "Simple file transfer tools, similar to lrzsz (rz/sz), and compatible with tmux"
   homepage "https://trzsz.github.io"
-  url "https://github.com/trzsz/trzsz-go/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "6577fbab008264ff4678f60f56a0dea1e68763064a638eaf54e560198a5e6fd3"
+  url "https://github.com/trzsz/trzsz-go/archive/refs/tags/v1.2.2.tar.gz"
+  sha256 "fdff38d10095adc69ec9915fc7544ced895af7260669765054d6527be33e787c"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89876ece5e8c8d7db54c7d61641d3d09e55e43769974312febf492ff484f8434"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a5410c23c2797a9ef8e138d8b14c20692f6bfb57c49ad1bc90695b3a82c7be1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a5410c23c2797a9ef8e138d8b14c20692f6bfb57c49ad1bc90695b3a82c7be1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "0a5410c23c2797a9ef8e138d8b14c20692f6bfb57c49ad1bc90695b3a82c7be1"
-    sha256 cellar: :any_skip_relocation, sonoma:            "543ceb3a77cbe35f909e9f7ad3a8693d33fba9182cc1acc982e81847d3e11783"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b6236f50a93b7c1505c207ddfe9d1d31bba7d98c9dcacf32fe8e0a1fedb806d7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "59fac615831aa88294932a9819feb45342ac643d109eac084a1ee5f042e1f6c3"
+    manifest_sha256 "bec8a5a29b5eeec51f0b54995e70c6777363f0a96a0798b99335a9075d26e1aa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53213863f041c74bcbb7929dfd16829efa86bcf7ce4e6c1d986733d9b8ff38a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53213863f041c74bcbb7929dfd16829efa86bcf7ce4e6c1d986733d9b8ff38a0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53213863f041c74bcbb7929dfd16829efa86bcf7ce4e6c1d986733d9b8ff38a0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8ea728f8fa6ea2acb125be988b0de225251e124704bdee84c5c651f126f7a49e"
+    sha256 cellar: :any,                 x86_64_linux:      "fe910a0bff259686cf5491046d900fc022365bff152609fa6a55462ce897fae5"
   end
 
   depends_on "go" => :build

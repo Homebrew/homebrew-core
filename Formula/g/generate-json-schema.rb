@@ -8,10 +8,13 @@ class GenerateJsonSchema < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "abe5aff7318c733f0c5cf2cdaddee31138e21361ac4ab0591b580fdbbbb68dc6"
     sha256 cellar: :any_skip_relocation, all: "455469fbc5354030c4c7e62fcaba25fb9610bd32078ced0b95502195f9b6972a"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

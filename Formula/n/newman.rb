@@ -6,10 +6,13 @@ class Newman < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "4650498b48e4dad38276251a8cf06fb0a22ec2bb7ad0f89c4a67ac386496aef3"
     sha256 cellar: :any_skip_relocation, all: "0961410c814e890488ee7b6bfeaac0c214782539716d6107bad8a2aae281a578"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

@@ -1,17 +1,18 @@
 class Zxc < Formula
   desc "High-performance asymmetric lossless compression library"
   homepage "https://github.com/hellobertrand/zxc"
-  url "https://github.com/hellobertrand/zxc/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "57d7b5486d2d6a59c85a1de046db38f069af45725d1144986ab2b54c2811b09e"
+  url "https://github.com/hellobertrand/zxc/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "d3a711094930c06baa2a459b4f64dc0afaf88b459d31bdbfc5fd4b102a945d85"
   license "BSD-3-Clause"
   head "https://github.com/hellobertrand/zxc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "c24e5780ca401e2ef282af97b5f02f8cd57e71531ac3eb0d91e0a6d192efa6c3"
-    sha256 cellar: :any, arm64_tahoe:       "6591ad4dca4a3945538b1f9ba368373742b031e35ba1dcc0ed5222c0711d5739"
-    sha256 cellar: :any, arm64_sequoia:     "06a587508205d1af9a5a82e2813a357994e4d2cb0b58b92eb44910340fcab98b"
-    sha256 cellar: :any, arm64_linux:       "180c94db6c376302393d59a32e027f9b68f76dd594369f8f0633d2662021747b"
-    sha256 cellar: :any, x86_64_linux:      "00652597a5a27dcf9fb566af4ea44f94dbc40af23a2a9d26c8b34e2f2b899906"
+    manifest_sha256 "fcf318bea26c4aa860b247de7aa8ab02aa035407a1215d6e78b354ac195b698c"
+    sha256 cellar: :any, arm64_golden_gate: "fa62277e465f9ce5306a17f6da21be60be083bb836277c43fcaa37307171ea4b"
+    sha256 cellar: :any, arm64_tahoe:       "becde29b146a26ced38b0d521ed6ed6faad6958ceb71c6878eaa6a1b35f5eecf"
+    sha256 cellar: :any, arm64_sequoia:     "cae929148d5bf18d220d9486bce12b4a49e25053b1550be623f423bade1a6056"
+    sha256 cellar: :any, arm64_linux:       "efdae1c3b36378aae9d65d7baf5f73b3cb38bcb9a859c7a12da3378a84f284a2"
+    sha256 cellar: :any, x86_64_linux:      "580738d6bce975f9bca4dcfd3d2c035c5c7a14bf41e7ed6b0e40f62c15c526dc"
   end
 
   depends_on "cmake" => :build

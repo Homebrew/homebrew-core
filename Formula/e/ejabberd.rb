@@ -1,8 +1,8 @@
 class Ejabberd < Formula
   desc "XMPP application server"
   homepage "https://www.ejabberd.im"
-  url "https://github.com/processone/ejabberd/archive/refs/tags/26.09.tar.gz"
-  sha256 "2853a0ccafc0343ba47a3a848267fd9971c521d594a29c4caa8114bc511f10ab"
+  url "https://github.com/processone/ejabberd/archive/refs/tags/26.12.tar.gz"
+  sha256 "9944fa2dcecbd6802ccd775d624292bfb0941be397984e7c41c21fdb5ff1eb62"
   license "GPL-2.0-or-later"
   head "https://github.com/processone/ejabberd.git", branch: "master"
 
@@ -15,15 +15,17 @@ class Ejabberd < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "66b8495dea8063935e5bca3c2b30084455a35212c1fe51011f7bc1aebe7351c7"
-    sha256 cellar: :any, arm64_tahoe:       "e07909261f40164522b2bf1a94b9cfe41c83e9ebf5e1f59627b3b2eefed90329"
-    sha256 cellar: :any, arm64_sequoia:     "7362cc0b5087e94cebe20a4756af5e314603cc663a73b60332d00a57830751d2"
-    sha256 cellar: :any, arm64_linux:       "80d5d135529694ca90a6dae948151884fbd7d22dfd93a707ac45690345d2b734"
-    sha256 cellar: :any, x86_64_linux:      "0ccb4d1beb39ad5dabd1b932bc7d4514ed8765760238c29fefd64a82ac6aeec3"
+    manifest_sha256 "907f37fdf834f907037a26d1e457c9dbfd50960f58891ae9d863ad6562d8720e"
+    sha256 cellar: :any, arm64_golden_gate: "a861d935fe1b66dac6834da2ae1e52dc3c2fcdb8b26141ee8efbb4a98e225b85"
+    sha256 cellar: :any, arm64_tahoe:       "11a5d49a43e6bc07db0e53fdb83e1130a353d948f876e7071e73e0153f216af9"
+    sha256 cellar: :any, arm64_sequoia:     "f5eb02499a04e03d19e68b99db4b228675592c0956066b5e90a1cd94ba16f319"
+    sha256 cellar: :any, arm64_linux:       "99e825324fe6ea19a6f3a185752bc17b28be4fbd386fe066d86bf964546aa0c8"
+    sha256 cellar: :any, x86_64_linux:      "8b6b52a46e9c72bd8f532e8449a8bf1ef9601d17b540201d1b835aadaf2ee444"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
+  depends_on "rebar3" => :build
   depends_on "elixir"
   depends_on "erlang"
   depends_on "gd"
@@ -43,18 +45,17 @@ class Ejabberd < Formula
 
   conflicts_with "couchdb", because: "both install `jiffy` lib"
 
-  def install
-    ENV["TARGET_DIR"] = ENV["DESTDIR"] = "#{lib}/ejabberd/erlang/lib/ejabberd-#{version}"
-    ENV["MAN_DIR"] = man
-    ENV["SBIN_DIR"] = sbin
-    ENV.append_to_cflags "-I#{formula_opt_include("openssl@4")}"
-    ENV.append "LDFLAGS", "-L#{formula_opt_lib("openssl@4")}"
+  allow_network_access! :test
+
+  def fetch
+    openssl = dep("openssl")
+    ENV.append_to_cflags "-I#{openssl.opt_include}"
+    ENV.append "LDFLAGS", "-L#{openssl.opt_lib}"
+    ENV["MIX_REBAR3"] = formula_opt_bin("rebar3")/"rebar3"
 
     args = %W[
-      --prefix=#{prefix}
       --sysconfdir=#{etc}
       --localstatedir=#{var}
-      --disable-debug
       --enable-pgsql
       --enable-mysql
       --enable-odbc
@@ -62,20 +63,34 @@ class Ejabberd < Formula
       --enable-system-deps
     ]
 
+    # Configure the build in fetch so the conditional dependencies are resolved.
+    # Also use libexec to avoid potentially conflicting copies of Erlang packages
     system "./autogen.sh"
-    system "./configure", *args
+    system "./configure", *args, *std_configure_args(libdir: libexec)
 
     # 26.03 Makefile runs `invites-deps` targets in parallel, which can race
     # on bootstrap zip extraction in non-interactive environments.
     ENV.deparallelize
 
+    system "make", "deps"
+    cd "deps/epam" do
+      system "rebar3", "get-deps"
+    end
+    cd "deps/xmpp" do
+      system "rebar3", "get-deps"
+    end
+  end
+
+  def install
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
+    ENV["MIX_REBAR3"] = formula_opt_bin("rebar3")/"rebar3"
+    # Makefile isn't written for parallel jobs and reduce risk after disabling Mix concurrency lock
+    ENV.deparallelize
+
     # Makefile asks `elixir` for this and gets a versioned Cellar path, which breaks on every Elixir bump
     elixir_libdir = "ELIXIR_LIBDIR_RAW=#{formula_opt_prefix("elixir")}/lib/elixir/lib"
 
-    # Set CPP to work around cpp shim issue:
-    # https://github.com/Homebrew/brew/issues/5153
-    system "make", "CPP=#{ENV.cc} -E", elixir_libdir
-
+    system "make", elixir_libdir
     system "make", "install", elixir_libdir
 
     (etc/"ejabberd").mkpath
@@ -112,13 +127,12 @@ class Ejabberd < Formula
     inreplace testpath/"ejabberd.yml", "port: 1883", "port: #{free_port}"
 
     output_log = testpath/"output.log"
-    pid = spawn(sbin/"ejabberdctl", "--node", node, "foreground", pgroup: true, [:out, :err] => output_log.to_s)
-    sleep 5
-    assert_equal "pong\n", shell_output("#{sbin}/ejabberdctl --node #{node} ping")
-    refute_match(/ERROR/i, output_log.read)
-  ensure
     # `ejabberdctl` execs `beam.smp`, which outlives a TERM sent to the script alone; signal the group
-    Process.kill "TERM", -pid
-    Process.wait pid
+    with_test_process(sbin/"ejabberdctl", "--node", node, "foreground",
+                      signal: "-TERM", pgroup: true, [:out, :err] => output_log.to_s) do
+      sleep 5
+      assert_equal "pong\n", shell_output("#{sbin}/ejabberdctl --node #{node} ping")
+      refute_match(/ERROR/i, output_log.read)
+    end
   end
 end

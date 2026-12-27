@@ -4,8 +4,8 @@ class SwiftProtobuf < Formula
   # We use a git checkout as swift needs to find submodule files specified
   # in Package.swift even though they aren't built for `protoc-gen-swift`
   url "https://github.com/apple/swift-protobuf.git",
-      tag:      "1.41.0",
-      revision: "fed2f76413026cb0ae90999a8c9116949dfe6aa6"
+      tag:      "1.44.0",
+      revision: "d872f9c7082449ce9319f7c427afc411422be4de"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/apple/swift-protobuf.git", branch: "main"
@@ -16,11 +16,12 @@ class SwiftProtobuf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a381e7a32d29722c1b71e3c28f6203846d589c2bae75a457ea954c2158f71b3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2be933e858ee1a4c059147b92a14dddf89c4d66421b64901e27ed8b2fbbb69fd"
-    sha256 cellar: :any,                 arm64_sequoia:     "1d1b10040f31ea241f672c6a183616d3c9c7d67fcc77364297a9db4985bc9301"
-    sha256 cellar: :any,                 arm64_linux:       "cb176a2087cd025111df8a13b689cf2598bb45b9f2512450704d45b4db016072"
-    sha256 cellar: :any,                 x86_64_linux:      "a5c2f98f6054784b23acb2c5317346510947ef96fab80666648eeecd377ea6a0"
+    manifest_sha256 "252058ac0ba63ad0d82ee6e9093af573312e237029bda14d347fdb113e508fea"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf313c912939f55e08fcfde1e5e5fce612fc6ccda8446b583096a08c87c80aa7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20ce3ee74126ed2c182bc1afe4437ed4e05e6c6a86854dfd61b4460b6189b289"
+    sha256 cellar: :any,                 arm64_sequoia:     "563bf5ca2d14daf4f793c84990c1717f12980ace39e62307fd234252f409b6a1"
+    sha256 cellar: :any,                 arm64_linux:       "e8e86f0da060d24a879ba2d7cc006def0750219e8626d01916cd12e0205390d5"
+    sha256 cellar: :any,                 x86_64_linux:      "699ccecaf340e718b38b629e6e123c38afb1027a47ad7dccff6b716cbeb555fd"
   end
 
   depends_on "protobuf"

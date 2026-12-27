@@ -7,6 +7,7 @@ class Podsync < Formula
   head "https://github.com/mxpv/podsync.git", branch: "main"
 
   bottle do
+    manifest_sha256 "ff813b2c864d3159f135c62bdae9a9b153e5c4d88150097ca3d0f2b5292d6d31"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "95f8ad1193d9fbedd881934d56cbd9d739f240f6cef91b92a015e854eaebf8fb"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "22537f59a33bac8bed4440849e3997a185fdcaf768e3866d16fecca40e83eb3c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b72aff6c92db971877d7d991633587ab3618b554ae58909aa8b9cc2e4abe66cd"
@@ -21,6 +22,12 @@ class Podsync < Formula
   depends_on "go" => :build
   depends_on "ffmpeg"
   depends_on "yt-dlp"
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "build"
@@ -46,11 +53,9 @@ class Podsync < Formula
         url = "https://www.youtube.com/channel/UCxC5Ls6DwqV0e-CYcAKkExQ"
     TOML
 
-    pid = spawn bin/"podsync"
-    sleep 3
-
-    Process.kill("SIGINT", pid)
-    Process.wait(pid)
+    with_test_process(bin/"podsync", signal: "SIGINT") do
+      sleep 3
+    end
 
     assert_path_exists testpath/"podsync.log"
   end

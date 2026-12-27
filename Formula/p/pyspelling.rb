@@ -3,17 +3,17 @@ class Pyspelling < Formula
 
   desc "Spell checker automation tool"
   homepage "https://facelessuser.github.io/pyspelling/"
-  url "https://files.pythonhosted.org/packages/1d/49/4a80f24e1188286e65c2c5005415ddac0d64a8c2cc975f00b5758ca51db1/pyspelling-2.13.tar.gz"
-  sha256 "6464afb9da9d3fd35b11a47d0297b67f4f1e3ba73a98d948326b34a85deb4ab1"
+  url "https://files.pythonhosted.org/packages/78/ab/32f62c30b792241842379016d911b6504730d04a4450610afac238d97ffe/pyspelling-2.14.1.tar.gz"
+  sha256 "d55034983a89148b78cf0cdfbee9df2b70ad21336b41533d185f6c1c471ea7a0"
   license "MIT"
-  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "19e592df82e84e93a8a9213ba3b8e255419e061fe81270be66144fbf2ea7ff6c"
-    sha256 cellar: :any, arm64_tahoe:       "28d5cd265cd2b62370b1465b25bec519b18f0805c07a16fd3ccc634c98d8f8b1"
-    sha256 cellar: :any, arm64_sequoia:     "fbeabd95c5f1b35867ffd84e30c7851fac3c3a817aef233267eaf888186d7f6a"
-    sha256 cellar: :any, arm64_linux:       "3e969dde0013e3bf03f20a94a496e201b6bcc3b836479b59a7391113883e660f"
-    sha256 cellar: :any, x86_64_linux:      "6b0c463abc39f14a2793baa185fb07a3d5cb2aa1eca0e9e19d9b8ee030aab50f"
+    manifest_sha256 "216c002a0371d066da2d3c97a9ffc9c1ec34d5c27c24d2634e03ea24a1dd3e98"
+    sha256 cellar: :any, arm64_golden_gate: "5e824f70a4462d6c6e501f3fc9040c6f59ed7707101585136bbf06b4da1ad93c"
+    sha256 cellar: :any, arm64_tahoe:       "43e4ca96a63e5fdb8369c3c8958f457b86412de4f97ffe262bc815553d396394"
+    sha256 cellar: :any, arm64_sequoia:     "88b73f8bd0e3e02567829a2b66e59ec05b7ace0edad0514f911ccd37e15a818a"
+    sha256 cellar: :any, arm64_linux:       "6713a2da7a0af8e39e29a7ad6e807155d0a48c12ba3695f7873d175835d28c96"
+    sha256 cellar: :any, x86_64_linux:      "97aa4998c7ef45315e49c4ffd1ea2c77d53ede90d45ff73e7dcfc4f13400ddce"
   end
 
   depends_on "aspell" => :test
@@ -29,8 +29,8 @@ class Pyspelling < Formula
   end
 
   resource "bracex" do
-    url "https://files.pythonhosted.org/packages/2d/1f/b7ce2efe406b87bb3693d587b91bcd8fa9030888870ceff29e4a0d233cb2/bracex-3.2.2.tar.gz"
-    sha256 "d18976160b3ba01a57d5c53a5c8c3aa2506efa9e0a3a62467251f82b8f563fde"
+    url "https://files.pythonhosted.org/packages/4d/a3/ef68069f2405c9996322f5d990a52f7ee9aab6bdfe443888ffbbb0436e2d/bracex-3.3.tar.gz"
+    sha256 "dbe5c3755b873c847a34ab1dd895069ec9b9556d918846a690b78d102afa9ed9"
   end
 
   resource "html5lib" do
@@ -47,18 +47,18 @@ class Pyspelling < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
-    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markdown" do
-    url "https://files.pythonhosted.org/packages/ca/eb/dc0fd6eff604bfb870b7fb68b90985a32caaf3c76f67736bbf7f438acd59/markdown-3.11.3.tar.gz"
-    sha256 "81eb91631dc97ad1efbc76019ef0f80fe90ca49ddf81546752d79989c3bfff3e"
+    url "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz"
+    sha256 "c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "six" do
@@ -67,8 +67,8 @@ class Pyspelling < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/95/48/21a393ff731b8f928fa4f8176f9a7ceba2252ee60a5149f25b45c292aa5c/soupsieve-4.1.tar.gz"
-    sha256 "ca9abf7126667010d8f6e9b39bfc1bc3b23c8aed9bcb0f54a754dde969bb8aab"
+    url "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz"
+    sha256 "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
   end
 
   resource "typing-extensions" do
@@ -77,14 +77,16 @@ class Pyspelling < Formula
   end
 
   resource "wcmatch" do
-    url "https://files.pythonhosted.org/packages/2e/17/bf44790f97414e37885830139933b4e96faac71560768ae9f9e458dbd936/wcmatch-12.0.1.tar.gz"
-    sha256 "4ea6acef75b657bf71ac8fa9520165bf5ae55120c4e655895a5b7d4c69896c5e"
+    url "https://files.pythonhosted.org/packages/49/3f/a6dd21e32032b6b73a00cf08b52ddfe391c51bd65d63175944a5281b5944/wcmatch-13.0.1.tar.gz"
+    sha256 "66f772f5cc9d493c0444bd347cfae85dc4254742a45823d65e29f9c1ee201cf7"
   end
 
   resource "webencodings" do
     url "https://files.pythonhosted.org/packages/d5/a0/8fd707bcb776a7be556bad06a2ea5fb9bd519df78ef8e26f70ccf0f38bff/webencodings-0.6.1.tar.gz"
     sha256 "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"
   end
+
+  allow_network_access! :build
 
   def install
     # Workaround for https://github.com/html5lib/html5lib-python/issues/593

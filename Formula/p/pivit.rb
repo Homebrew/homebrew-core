@@ -6,6 +6,7 @@ class Pivit < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "1030ae40419e8aa316d5f8ba0cc0d7d11fac93bb2da0faeefe96462604573cb9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7707c4cefbb3574e90d19bf1daf1d53c79f895f609314484330e9221129ed210"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c7f5d747e5dfa387783b29019ed02f78ef8622d71abcb851ecf519e010a2bea0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "89f12db02ef6895b23cd60f5a6e401601c04484cca4d6be2d4a79e7541d9bd22"

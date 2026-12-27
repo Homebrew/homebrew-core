@@ -6,6 +6,7 @@ class Glaze < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "8fb3337fc3a89a27317da8a3c568fbbd5e9cccc56cb400b3787dabd6524c6340"
     sha256 cellar: :any_skip_relocation, all: "db4c5f7e256452f4ecb2852c57d2fc6bc8dffd070b2b80280329f02eae9e27b6"
   end
 

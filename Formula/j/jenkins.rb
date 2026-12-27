@@ -1,8 +1,8 @@
 class Jenkins < Formula
   desc "Extendable open source continuous integration server"
   homepage "https://www.jenkins.io/"
-  url "https://get.jenkins.io/war/2.591/jenkins.war"
-  sha256 "1dd13b81ab341e4c38722f9d9cde2cc3dacf20ec78a4e3300870cf26a42028bd"
+  url "https://get.jenkins.io/war/2.596/jenkins.war"
+  sha256 "248c149e2e8d97e57ffe68d987f00ec46c9d125130ecc25428bdbb12660b1ce0"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,8 @@ class Jenkins < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "8f692bf6add0e59d439e06898e3a3ecd6bdd31731c31338d197316693403d530"
+    manifest_sha256 "6c14f4367016bbe9154e05be9f992c34de6a23ccecdfc05767c1e2efa829dacd"
+    sha256 cellar: :any_skip_relocation, all: "92c670d50faacb917835030d37dd0f804bc70a3f27214d574a98e71849baa253"
   end
 
   head do
@@ -21,12 +22,17 @@ class Jenkins < Formula
 
   depends_on "openjdk@21"
 
+  allow_network_access! :test
+
+  def fetch
+    return unless build.head?
+
+    system "mvn", "clean", "install", "-pl", "war", "-am", "-DskipTests"
+  end
+
   def install
-    if build.head?
-      system "mvn", "clean", "install", "-pl", "war", "-am", "-DskipTests"
-    else
-      system "#{formula_opt_bin("openjdk@21")}/jar", "xvf", "jenkins.war"
-    end
+    system dep("openjdk").opt_bin/"jar", "xvf", "jenkins.war" unless build.head?
+
     libexec.install Dir["**/jenkins.war", "**/cli-#{version}.jar"]
     bin.write_jar_script libexec/"jenkins.war", "jenkins", java_version: "21"
     bin.write_jar_script libexec/"cli-#{version}.jar", "jenkins-cli", java_version: "21"
@@ -52,9 +58,9 @@ class Jenkins < Formula
     ENV.prepend "_JAVA_OPTIONS", "-Djava.io.tmpdir=#{testpath}"
 
     port = free_port
-    spawn bin/"jenkins", "--httpPort=#{port}"
-
-    output = shell_output("curl --silent --retry 5 --retry-connrefused localhost:#{port}/")
-    assert_match(/Welcome to Jenkins!|Unlock Jenkins|Authentication required/, output)
+    with_test_process(bin/"jenkins", "--httpPort=#{port}") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused localhost:#{port}/")
+      assert_match(/Welcome to Jenkins!|Unlock Jenkins|Authentication required/, output)
+    end
   end
 end

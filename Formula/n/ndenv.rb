@@ -7,6 +7,7 @@ class Ndenv < Formula
   head "https://github.com/riywo/ndenv.git", branch: "master"
 
   bottle do
+    manifest_sha256 "a6012336da472c284ffd29e473992b656e0a1634810c97f62268f8d30f554ec2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "3aff8712af287caad53964e17c254d5470652fa61c22562579f82b726fc0e977"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "8650428e672ef45ea98634ed9e024064c9c23e4604fb7f423fe5d7e12cd13f96"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "64537c94265589e52b05cd90de6998880d58960ee25ea3c2d207e92107b6b10d"
@@ -25,6 +26,8 @@ class Ndenv < Formula
   disable! date: "2026-08-24", because: :deprecated_upstream, replacement_formula: "nodenv"
 
   depends_on "node-build"
+
+  allow_network_access! [:build, :test]
 
   def install
     inreplace "libexec/ndenv" do |s|

@@ -1,8 +1,8 @@
 class LibtorrentRakshasa < Formula
   desc "BitTorrent library with a focus on high performance"
   homepage "https://github.com/rakshasa/libtorrent"
-  url "https://github.com/rakshasa/libtorrent/archive/refs/tags/v0.16.28.tar.gz"
-  sha256 "2957ac68b8450fb78220b05ab17facfc1f6baa25d820182eeb4baa3db740cdc8"
+  url "https://github.com/rakshasa/libtorrent/archive/refs/tags/v0.16.32.tar.gz"
+  sha256 "a49cbb1178dbfbceebbefb49a7a9a9a0eeef805b29d05513222c24d9652e2cab"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -12,11 +12,12 @@ class LibtorrentRakshasa < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "ceec7b50ab148246fa29729445f7fa963fdc2c26fa08db2188a72cea60c17a2b"
-    sha256 cellar: :any, arm64_tahoe:       "28a6c4dcf7d195014a025851e45c7d2834701ab7b3d89cb5ca5ceef987297e46"
-    sha256 cellar: :any, arm64_sequoia:     "36a6cf0de5de25a9881d37607d5cfbcbbb4f2c520f245259d8aa73fd45361034"
-    sha256 cellar: :any, arm64_linux:       "c80e702444f6d7a13e3151ee792370fcc0c0f1908a403c3fda845bc4c7f89b61"
-    sha256 cellar: :any, x86_64_linux:      "a4dc4eeb9ad18358fb745221d0af5079be9512c8a8b4b617e1a7c5a7f5d3b1b5"
+    manifest_sha256 "f2a507ce0c8e4d0b4b4d8c92ca38886305b20a7677dd8d8566fb2afea1311d4c"
+    sha256 cellar: :any, arm64_golden_gate: "1612b86a87307e9ef8b68393b94329a091de2d7c2b020bf59a2b6d2eb2a1adf1"
+    sha256 cellar: :any, arm64_tahoe:       "c2409bd72b0b7ae34921eec2d564f78c30ecbf75d3567e68dbe59951d95ec8ff"
+    sha256 cellar: :any, arm64_sequoia:     "d24e62217dafaa257b24636a3a02c1c1cefbd9596dbef9548f9c49988f00b81b"
+    sha256 cellar: :any, arm64_linux:       "71d07cb85cc0fe9848b522c8b945a090394ee5f14b5b0dda24ad57d8bc472391"
+    sha256 cellar: :any, x86_64_linux:      "775b71ce2f355d8520d3fd74d576f2cd5a949c129ef841fca370705044905666"
   end
 
   depends_on "autoconf" => :build

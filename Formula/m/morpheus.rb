@@ -12,6 +12,7 @@ class Morpheus < Formula
   end
 
   bottle do
+    manifest_sha256 "e5c6e1c534ed793df52bc311ef4f3127437e457ff45d44caa31a1c8e225772ed"
     sha256               arm64_golden_gate: "314c466dbdd5fda4ff9e3aa7e60f40cc5dbb48a2354a93f4d4d45446cdf3480f"
     sha256               arm64_tahoe:       "1a6a07dda8f81959925bfeefe278ecd6ee27550110c0df3c23ab439ea63d9e16"
     sha256               arm64_sequoia:     "b426fd86f24ae833f33a250a0a81add68975b9c729c361eff3a54bed68c38ff6"
@@ -25,6 +26,9 @@ class Morpheus < Formula
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "ninja" => :build
+  depends_on "xsimd" => :build
+  depends_on "xtensor" => :build
+  depends_on "xtl" => :build
   depends_on "boost"
   depends_on "ffmpeg"
   depends_on "graphviz"
@@ -43,6 +47,8 @@ class Morpheus < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Avoid statically linking to Boost libraries when `-DBUILD_TESTING=OFF`
     cmakelists = ["CMakeLists.txt", "morpheus/CMakeLists.txt"]
@@ -58,8 +64,10 @@ class Morpheus < Formula
     if OS.mac?
       args << "-DMORPHEUS_RELEASE_BUNDLE=ON"
       args << "-DBREW_FORMULA_DEPLOYMENT=ON"
-      args << "-DMORPHEUS_SBML=OFF" # SBML import currently disabled due to libSBML build errors with some macOS SDKs
     end
+    # SBML import currently disabled due to libSBML build errors with some macOS SDKs.
+    # Can consider building resource or separate formula if formula is undeprecated
+    args << "-DMORPHEUS_SBML=OFF"
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

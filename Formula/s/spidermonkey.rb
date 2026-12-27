@@ -1,12 +1,12 @@
 class Spidermonkey < Formula
   desc "JavaScript-C Engine"
   homepage "https://spidermonkey.dev"
-  url "https://archive.mozilla.org/pub/firefox/releases/153.7.0esr/source/firefox-153.7.0esr.source.tar.xz"
-  version "153.7.0"
-  sha256 "7f8715ee7de2cf36a156216a9b1c7f26d1653010e65793bb2fce66e12edb6ea0"
+  url "https://archive.mozilla.org/pub/firefox/releases/153.9.0esr/source/firefox-153.9.0esr.source.tar.xz"
+  version "153.9.0"
+  sha256 "ddfc6ee6a3c1ee1af70630a09e1273325dfaec3de3ee42dd56e0c5397b04fd56"
   license "MPL-2.0"
   compatibility_version 1
-  head "https://hg.mozilla.org/mozilla-central", using: :hg
+  head "https://github.com/mozilla-firefox/firefox.git", branch: "main"
 
   # Spidermonkey versions use the same versions as Firefox, so we simply check
   # Firefox ESR release versions.
@@ -16,11 +16,12 @@ class Spidermonkey < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "6f25f17c9058ec8cd3c9b5812fce83b5dafa15bf31ddcf3510e89b512252b103"
-    sha256 cellar: :any, arm64_tahoe:       "eae49eaa19b71ef010bfe152eb0dff5cc9c4f785cef6bc6d1d6c3c22c725051d"
-    sha256 cellar: :any, arm64_sequoia:     "5881128688aa98f0744f44f84551debb7f3ad9d196c5e99ae1239aac2d9cddb7"
-    sha256               arm64_linux:       "bc96ca5f4c161ed9f828960c20e7f92272e37bfb27a96b7566153ee46c50c10c"
-    sha256               x86_64_linux:      "a80d768a8a26deb245be778d86bdc4de9925fbd43833cdd380e5e0ec61ea9c90"
+    manifest_sha256 "f0f6f0f7585fd265149987132def43fd6dcff05d1a61ced21f1f22df7a34ff22"
+    sha256 cellar: :any, arm64_golden_gate: "dc76343c8e5f786af553b2e0e857f429a9f3fd917a01fd6c51e1850c251ef949"
+    sha256 cellar: :any, arm64_tahoe:       "aaad1352f5c42178b5628b5cc77e5268d59d76dd9de432b312d2c87773269e64"
+    sha256 cellar: :any, arm64_sequoia:     "40283bede7a23961d908641bb6355817545fbe033ed14e5a3f9869e7cd55bc28"
+    sha256               arm64_linux:       "18ad4e7db91447140e7c287268f77df782118aed7ad2359a46b1a5405b88e25b"
+    sha256               x86_64_linux:      "5d92138a3084aba8f057633699f09bf51ec569b0ce6aeb7d772322d727f3a92b"
   end
 
   depends_on "cbindgen" => :build
@@ -72,6 +73,8 @@ class Spidermonkey < Formula
     resolves "https://bugzilla.mozilla.org/show_bug.cgi?id=1973994"
   end
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
     ENV.O3 if DevelopmentTools.clang_build_version >= 1500 # lld doesn't support -Os
@@ -114,12 +117,18 @@ class Spidermonkey < Formula
 
     rm(lib/"libjs_static.ajs")
 
+    js = if build.stable?
+      "js#{version.major}"
+    else
+      bin.children(false).grep(/^js\d+$/).first
+    end
+
     # Add an unversioned `js` to be used by dependents like `jsawk` & `plowshare`
-    bin.install_symlink "js#{version.major}" => "js"
+    bin.install_symlink js => "js" unless versioned_formula?
 
     # Avoid writing nspr's versioned Cellar path in js*-config
     nspr_prefix = formula_opt_prefix("nspr")
-    inreplace bin/"js#{version.major}-config", nspr_prefix.realpath, nspr_prefix
+    inreplace bin/"#{js}-config", nspr_prefix.realpath, nspr_prefix
   end
 
   test do

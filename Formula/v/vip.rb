@@ -32,6 +32,7 @@ class Vip < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "b6296aededfadd7ee9234bacbabdbbee6feed102c9a3784b6e64effa59e340b3"
     sha256 cellar: :any_skip_relocation, all: "4168bb377aa3ca2722f484c1bfbd8c5d89e9231565439ac1ad2ad06ddfeb3d20"
   end
 

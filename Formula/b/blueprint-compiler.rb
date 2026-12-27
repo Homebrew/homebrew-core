@@ -11,6 +11,7 @@ class BlueprintCompiler < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "ea53e184f6fa508046d248cb242e70adc2b2d523dba9c38df75b7aaecd038f4b"
     sha256 cellar: :any_skip_relocation, all: "1c48e4394e5fa23d8c7a3cc52bc27c482e6292fa8181f6aff9929be37ba4a543"
   end
 

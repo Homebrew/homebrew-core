@@ -1,17 +1,18 @@
 class Lazyjournal < Formula
   desc "TUI for logs from journalctl, file system, Docker, Podman and Kubernetes pods"
   homepage "https://github.com/Lifailon/lazyjournal"
-  url "https://github.com/Lifailon/lazyjournal/archive/refs/tags/0.8.7.tar.gz"
-  sha256 "9db27ffb8f6f407bbb618ca598e876998a3f3b50b6ca18bc12b8adcfa46821e4"
+  url "https://github.com/Lifailon/lazyjournal/archive/refs/tags/0.8.9.tar.gz"
+  sha256 "3390fdee6cd5739c926d70e2348c54bff909c7dd7b963142173d5150935b1874"
   license "MIT"
   head "https://github.com/Lifailon/lazyjournal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4365fb59a59ca1f164f0215b21f2e109391a15f35e03cdf8ef26352cc0f74aee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4365fb59a59ca1f164f0215b21f2e109391a15f35e03cdf8ef26352cc0f74aee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4365fb59a59ca1f164f0215b21f2e109391a15f35e03cdf8ef26352cc0f74aee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dbbf72aa6f151435b2d4d2910e089db72e250009734f9c986d4d7e43a29b3257"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d6fe8c9f15f435d270125e4ee021e4706080bc606efa7c74a3fccc076a716ebb"
+    manifest_sha256 "1b28d96bf1300166033e495df67933fcbdceb4d25659b07cc1357527a44c5d0f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c1b5a1a1c2284bda014bc6e1374f17f5745293a9c5fcc81621ec1506081a050a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7178f9f5dc245341dd2635bf78019d06d08d866f0ac7ba90f6c7275f211b4fde"
   end
 
   depends_on "go" => :build

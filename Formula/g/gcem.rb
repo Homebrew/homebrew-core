@@ -9,6 +9,7 @@ class Gcem < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "6cbf85bdf953323e0b9bf5d9d58d36679761719a4852ecfcdc728c86cb0a8ba1"
     sha256 cellar: :any_skip_relocation, all: "9922cb2ea8c9e1410e66b74c11d2f9e5dbcb44670f96603594c63cf705d8d444"
   end
 

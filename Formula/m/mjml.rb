@@ -6,10 +6,13 @@ class Mjml < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "3fd0602b603cc0333cad251be3ccaa2c242f0ab0a0d2569ecce5cf60a8359077"
     sha256 cellar: :any_skip_relocation, all: "fecdb24cb153c3c7a0ec841190002add6ed9bfec0af564302dc392716b058101"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

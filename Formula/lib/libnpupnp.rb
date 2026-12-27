@@ -1,8 +1,8 @@
 class Libnpupnp < Formula
   desc "C++ base UPnP library, derived from Portable UPnP, a.k.a libupnp"
   homepage "https://www.lesbonscomptes.com/upmpdcli/npupnp-doc/libnpupnp.html"
-  url "https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.1.tar.gz"
-  sha256 "1e6271dd2e641a5b095d994be6976031e5f6b32a22df3bb1988636f51b0f52b7"
+  url "https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.3.tar.gz"
+  sha256 "4cbe4fcb1c4e44c3d1124ed75ec0c201adb4c332fd79a969f2eef94c109bfa8e"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://framagit.org/medoc92/npupnp.git", branch: "master"
@@ -13,11 +13,12 @@ class Libnpupnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "fa9c584e2e1f01f12ac1e3aca0b018fb59017463606f4188c1bbfe4e87e065ad"
-    sha256 cellar: :any, arm64_tahoe:       "0f4a521d1f73de529303c5cb37a880367eb448717668159a353970582decbef7"
-    sha256 cellar: :any, arm64_sequoia:     "e10f1fde2bcab43fcc4fd4374b80ce56ba46f98d8e9ba960c4c88f09c3c1b88d"
-    sha256 cellar: :any, arm64_linux:       "1a5d36f6b7edfc79cb3a4373e20ddf400973572aa3b6bf9f70cac8811f098183"
-    sha256 cellar: :any, x86_64_linux:      "d8a18602a14cc31b3237f8b73ccc3119eb3e234a8181b85d7b1534be433e1a2a"
+    manifest_sha256 "a90b020942dfecf6fabc7bdd42a7d7b35ef9d75cb8fd662d6d34ab2d3227d98c"
+    sha256 cellar: :any, arm64_golden_gate: "c60bf5f6444b74166b642d12dbd06b1d0f7ad79af9bccdb09e7fd40970d9753f"
+    sha256 cellar: :any, arm64_tahoe:       "4eb1f20ba29b2e295cf18f607c51950866edeb1602e156915a4e75c46ee801e7"
+    sha256 cellar: :any, arm64_sequoia:     "a7b1e0c18b128dd9c54168cbc8a7c4563469310b194c5c05cb34192dbc0b6def"
+    sha256 cellar: :any, arm64_linux:       "b8f64db2afc7eb78e56c7f365858bddcb7fe5c4a328b74feaa09a81cbfd28117"
+    sha256 cellar: :any, x86_64_linux:      "9c23dfe6905791db0dbcf38866fae53cf908c3e4bddbcad6b94dc3107d3bd9e7"
   end
 
   depends_on "meson" => :build
@@ -27,6 +28,8 @@ class Libnpupnp < Formula
 
   uses_from_macos "curl"
   uses_from_macos "expat"
+
+  allow_network_access! :test
 
   def install
     system "meson", "setup", "build", *std_meson_args

@@ -13,6 +13,7 @@ class Objfw < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "6a3f36de9545204cbaebfb5a21e302c70de9cf6e4a10a6fc16e832f0183efb10"
     sha256 arm64_golden_gate: "582e436d5ca560d556602a93cdf250a14aeff4b367c2619c4dee381ee2d6bbbb"
     sha256 arm64_tahoe:       "10b176023682f5111607d0e3c9f7bb0fbf6d7b662835ba0747abd53e4c1afda0"
     sha256 arm64_sequoia:     "06bed702a19c019baead09d2b29b9a7049d00cb6907239c3f2ba3d158b1d63b2"

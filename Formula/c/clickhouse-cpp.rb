@@ -8,6 +8,7 @@ class ClickhouseCpp < Formula
   head "https://github.com/ClickHouse/clickhouse-cpp.git", branch: "master"
 
   bottle do
+    manifest_sha256 "ef3ea86e71f618938dbef1351ea50f46add3374c3de7472af1dad72701fde25e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8e075d735f1f7a83a1e7df312171f1a30530bd741647a722bd0b552da4a06b5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc59c8e3812ac0243f69277819fb097c4b94edff75ec71eaf442d4fd08b87566"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ca145c9c1ae7a243e04cf0a778f4584c4bd94670856caf81a8cbaa1b12b1b19d"
@@ -23,13 +24,16 @@ class ClickhouseCpp < Formula
   depends_on "openssl@4"
   depends_on "zstd"
 
+  allow_network_access! :test
+
   def install
     # We use the vendored version (1.0.2) of `cityhash` because newer versions
     # break hash compatibility. See:
     #   https://github.com/ClickHouse/clickhouse-cpp/pull/301#issuecomment-1520592157
     rm_r(Dir["contrib/*"] - ["contrib/cityhash"])
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
       -DWITH_OPENSSL=ON
       -DWITH_SYSTEM_ABSEIL=ON
       -DWITH_SYSTEM_CITYHASH=OFF
@@ -85,9 +89,10 @@ class ClickhouseCpp < Formula
       }
     CPP
 
+    openssl_lib = dep("openssl").opt_lib
     args = %W[
       -std=c++17 -I#{include} -L#{lib} -lclickhouse-cpp-lib
-      -L#{formula_opt_lib("openssl@4")} -lcrypto -lssl
+      -L#{openssl_lib} -lcrypto -lssl
       -L#{formula_opt_lib("lz4")} -llz4
       -L#{formula_opt_lib("zstd")} -lzstd
     ]

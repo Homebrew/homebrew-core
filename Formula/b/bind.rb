@@ -11,8 +11,8 @@ class Bind < Formula
   compatibility_version 1
 
   stable do
-    url "https://downloads.isc.org/isc/bind9/9.20.30/bind-9.20.30.tar.xz"
-    sha256 "9e1443a40a72a30272cbc3196d020a6b2e26937111c83e59e101e82e1e3b4fef"
+    url "https://downloads.isc.org/isc/bind9/9.20.32/bind-9.20.32.tar.xz"
+    sha256 "309b1acdd82cf7da0d43c2d4b6d995a41f8764dec9df7f214acdd741199bbf3c"
 
     depends_on "readline" # TODO: Remove in 9.22
   end
@@ -25,11 +25,12 @@ class Bind < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "a802e8c952a5d3a014671f4a2f60cba55fb66f21ff9266aaf80d767a899b4d5a"
-    sha256 arm64_tahoe:       "ff43cef2f7d9e9464a6c9a39a650dc61ba0e8a517d26449e9137372170cb560c"
-    sha256 arm64_sequoia:     "de9bc6de90a3e8bbd5f282c9eb739916f7655277802d22be30ba97dd27801fe9"
-    sha256 arm64_linux:       "ba6338a0b2a4cd6fec430ff9a350c7f90ce4efa10f49de74caaa8883ac15056f"
-    sha256 x86_64_linux:      "7eb78197a96eb11ed249fbf54221eae1a3d26e7725678d21dc37df56c00eeb78"
+    manifest_sha256 "601c457567602f10a82a9b45a91adb521972bb1323e19db97289026e8dc30c94"
+    sha256 arm64_golden_gate: "662e77f5a9c5adad5fbc2adde6e6ab99c10ba22996ab5827fd6d8fd9d3f3b93c"
+    sha256 arm64_tahoe:       "d1f47fbe030908443c6ab77f87a2d581390eb18023c5fd9cd3a17f13df62aa21"
+    sha256 arm64_sequoia:     "25c7fa5a94ac67fcebfc4b16ca9066297097f465cc9f9979bfa0dad1aacd6758"
+    sha256 arm64_linux:       "0903de71346b4a5332b63664fc7f1273b466eb44017b0692172c8cf2ccd85b80"
+    sha256 x86_64_linux:      "f6ff99b32c39119fb0da7690b74439b3e1a8ec8a41f02ce733e1ea7ae5cf682b"
   end
 
   head do
@@ -77,12 +78,13 @@ class Bind < Formula
       system "meson", "compile", "-C", "build", "--verbose"
       system "meson", "install", "-C", "build"
     else
+      openssl_prefix = dep("openssl").opt_prefix
       args = [
         "--sysconfdir=#{pkgetc}",
         "--localstatedir=#{var}",
         "--with-json-c",
         "--with-libidn2=#{formula_opt_prefix("libidn2")}",
-        "--with-openssl=#{formula_opt_prefix("openssl@4")}",
+        "--with-openssl=#{openssl_prefix}",
         "--without-lmdb",
       ]
 

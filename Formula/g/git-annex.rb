@@ -1,8 +1,8 @@
 class GitAnnex < Formula
   desc "Manage files with git without checking in file contents"
   homepage "https://git-annex.branchable.com/"
-  url "https://hackage.haskell.org/package/git-annex-10.20261113/git-annex-10.20261113.tar.gz"
-  sha256 "af4add021bac4e9e9bc3087529837bb2291509dd1aae116b5dec754b36ebdf6b"
+  url "https://hackage.haskell.org/package/git-annex-10.20261221/git-annex-10.20261221.tar.gz"
+  sha256 "b51989bf0acb43a919e333dccadabb8ff8e439bd9a71f8ab31188805c8c5373c"
   license all_of: ["AGPL-3.0-or-later", "BSD-2-Clause", "BSD-3-Clause",
                    "GPL-2.0-only", "GPL-3.0-or-later", "MIT"]
   compatibility_version 1
@@ -14,11 +14,12 @@ class GitAnnex < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "5870628a5177615b720b4e1b1102b934ac140aec215716528a8d608652938097"
-    sha256 cellar: :any, arm64_tahoe:       "1ee06c09237ee1978fa8fd531bd12037b166f263a9a5530965732b404eea5756"
-    sha256 cellar: :any, arm64_sequoia:     "67e2b9fb3dfe3bf0a682a94d4438480024bb4aed0ce173e0af8abb261387b548"
-    sha256 cellar: :any, arm64_linux:       "63270c366167b5267521fc94878d9f0adabca972e9cd5c60d8559eae82025001"
-    sha256 cellar: :any, x86_64_linux:      "e3246fe345ee194002df73c6d924b9803ba54b40cebceef74ba732da898df4b8"
+    manifest_sha256 "a3f893f7a816b3c5d8a8d4547b08718dd03ce1f13d54a124c9780e7f028a19ee"
+    sha256 cellar: :any, arm64_golden_gate: "d63d0308f4e593974eb97b7854faf957ecd6ff2f90739f670a41c73e7d2dc58b"
+    sha256 cellar: :any, arm64_tahoe:       "8f6cef39bf403d56bd066667a1dc201e6e65a10c4b5d4cd19b1e91f227a13164"
+    sha256 cellar: :any, arm64_sequoia:     "3d490b1605edab90184fc0a35bfc46a906e3d58ab9f48fe744eadeded13e4e29"
+    sha256 cellar: :any, arm64_linux:       "4fb921da9b1547bf8f104a2d33fab7c7f3fe510a93ef8dc8ce58fc198643c28c"
+    sha256 cellar: :any, x86_64_linux:      "105f2a0b2abf3f48b57d72b8adc73c91fdc669879715bd87116043f7cdef88a0"
   end
 
   depends_on "cabal-install" => :build
@@ -37,8 +38,8 @@ class GitAnnex < Formula
 
   deny_network_access!
 
-  def args
-    [
+  def fetch
+    args = [
       # Workaround to build with GHC 9.14
       "--allow-newer=base,template-haskell",
       # Workaround build failing if memory flag falls back to negated resolution
@@ -46,15 +47,14 @@ class GitAnnex < Formula
       # Unbundle sqlite
       "--constraint=persistent-sqlite +systemlib +use-pkgconfig",
     ]
-  end
+    system "cabal", "v2-configure", *args
 
-  def fetch
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
   end
 
   def install
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", *std_cabal_v2_args
     bin.install_symlink "git-annex" => "git-annex-shell"
     bin.install_symlink "git-annex" => "git-remote-annex"
     bin.install_symlink "git-annex" => "git-remote-tor-annex"

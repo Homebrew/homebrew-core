@@ -1,19 +1,18 @@
 class Bettercap < Formula
   desc "Swiss army knife for network attacks and monitoring"
   homepage "https://www.bettercap.org/"
-  url "https://github.com/bettercap/bettercap/archive/refs/tags/v2.41.7.tar.gz"
-  sha256 "797274ac3a4e35e40e640958c267a60f559213d9ae1322ab721d8f4ec71cbaeb"
+  url "https://github.com/bettercap/bettercap/archive/refs/tags/v2.43.0.tar.gz"
+  sha256 "c1772beb2c1ec22b697d344a88d8247263a2f9df8396167000e4c9c98495ead5"
   license "GPL-3.0-only"
   head "https://github.com/bettercap/bettercap.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "d7d9078233739eed2257acb6c94797162eea2cde014a9fc7dfb99239dffd2116"
-    sha256 cellar: :any,                 arm64_tahoe:       "faf6aeb244e61de6dd3a3f0d42273ff1d6081e502a70141a31d0052e6cc5c8b0"
-    sha256 cellar: :any,                 arm64_sequoia:     "6492c09568d8bb7e396acef38be1bc5dd79bc70cbc6e94252af742f6e98b4f0a"
-    sha256 cellar: :any,                 arm64_sonoma:      "1b63c6988896778611a76c07abba8772351946fd5537cd22d6390eac8251f702"
-    sha256 cellar: :any,                 sonoma:            "24af0789079b4ae2835f467f50c3af839c8677e74613eb032a99f1a361325484"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "810b00e8d5ed76b2feed206f36822047e822e4847d63bca5d40eece927f01b21"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e71a3a6cd746e9f1acefe81649ccf5fa0d71c7f086dbee1b84c2895a93186664"
+    manifest_sha256 "cc8607f2bfb7d59bf2eeab9c0df101233dcb619bf34db91b8a88b995acfac0b8"
+    sha256 cellar: :any, arm64_golden_gate: "78188313dae0ed6b5556870869178ef82aa873da882956dc374a5da996c4b3dc"
+    sha256 cellar: :any, arm64_tahoe:       "672ad49cb76703f95a118648426f249350628a91db30c12a0d5fa59b50df88a1"
+    sha256 cellar: :any, arm64_sequoia:     "103f1bf2454bec09ba37b1316fc91ff57a18601a0c84b104347f03e062c018f8"
+    sha256 cellar: :any, arm64_linux:       "35293dd6c7d557962e9a7a917255573cbd1020328168d489cadce960b873b9e5"
+    sha256 cellar: :any, x86_64_linux:      "bd7fbbefb14a99a575955550ba5cdbc2c94a31bc6f3662c7b08cc0fd65fa8f05"
   end
 
   depends_on "go" => :build

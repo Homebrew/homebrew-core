@@ -7,6 +7,7 @@ class Serf < Formula
   head "https://github.com/hashicorp/serf.git", branch: "master"
 
   bottle do
+    manifest_sha256 "ea3aaa44911103d7566d12162757e12637c408372be04b20ac8b27521fbaabbb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cde5efa135b027ccc05a06d2530f37bf40fb6ccddb83999057d8f91fd1af8c23"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cde5efa135b027ccc05a06d2530f37bf40fb6ccddb83999057d8f91fd1af8c23"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cde5efa135b027ccc05a06d2530f37bf40fb6ccddb83999057d8f91fd1af8c23"

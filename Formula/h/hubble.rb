@@ -1,8 +1,8 @@
 class Hubble < Formula
   desc "Network, Service & Security Observability for Kubernetes using eBPF"
   homepage "https://github.com/cilium/hubble"
-  url "https://github.com/cilium/hubble/archive/refs/tags/v1.20.4.tar.gz"
-  sha256 "c3041595f6db56021d7b427d069c7175380d706e9bd96597d67911be6c95bcf2"
+  url "https://github.com/cilium/hubble/archive/refs/tags/v1.20.6.tar.gz"
+  sha256 "ded5d306e8a23004635540deaa886ce69e65ad3c681d788056a8b501c69b6e84"
   license "Apache-2.0"
   head "https://github.com/cilium/hubble.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Hubble < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8752f6a3da7d8d83d1a36a0adc0f3aabf9896934b7e84d07e3ea5ff5a6e336a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "327e65c1b8f2ec76c566211eaaf84d9ea716ae4a8679e8a4583b1b10f2424854"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f24cdeb8c3230ebddfeddff65061d880f2757a117894ab2e383da7ef748c69f0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b35ddb87ad41f31562aad2de9cf771c5615e57ad7f95b169c385332e9b1c6f08"
-    sha256 cellar: :any,                 x86_64_linux:      "26e7ac4bdd79af7d10717484f5f24cb78a301ab221393698f833887734a92adc"
+    manifest_sha256 "5771e4431d48f31c00cdeea6ca2bf7b1cc419efda503d972ffa77ef3cd72071e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aab4964fcfb31dd52e3e8431a9b46d75dcd5983c9c68ba71f97a8ecc3a9ac1dc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0a3eebfcca90e6030053543ed689f407932c9de866cb405e1f9beb861f9f827"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1b3b65490a0a7c3118fa44c7bd6e711c4c7d0c4aa86a7bbc280d2e514c5de76a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1867e576163854e11752ffdb3583ec2e08df3c05bb1377d67d49cda4f2ca3bc0"
+    sha256 cellar: :any,                 x86_64_linux:      "3bab1369c15f036340d09f2efb597482e8be6dfc5183f6568dd520bbc6253810"
   end
 
   depends_on "go" => :build

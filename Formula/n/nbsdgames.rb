@@ -7,6 +7,7 @@ class Nbsdgames < Formula
   head "https://github.com/abakh/nbsdgames.git", branch: "master"
 
   bottle do
+    manifest_sha256 "7adf1abb1a0b9a5c8cc3d605e8bceec5c5a4db7ba0e18a529615e3a50ae0ce2b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd6fca94d9b6453aa53c82ec09481ff0866928a3a58296fe4a2b3685158f67c0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5783c6f1e6757142771a262c3b4624987dd6ac1ec90936f8fa19f2f40e8a240"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08b079def0fb3bc076824e2f7cdd234de230b353c11fbea44377aa91bdf1dd37"
@@ -17,6 +18,8 @@ class Nbsdgames < Formula
   depends_on "pkgconf" => :build
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     mkdir bin

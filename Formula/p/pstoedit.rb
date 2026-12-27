@@ -1,23 +1,22 @@
 class Pstoedit < Formula
   desc "Convert PostScript and PDF files to editable vector graphics"
   homepage "http://www.pstoedit.net/"
-  url "https://github.com/woglu/pstoedit/archive/refs/tags/v4.3.tar.gz"
-  sha256 "36dfdc79c750930dd57e2c4a4dee2a6ab1a1fe65cd8fc4dc047dbfb6f2cfa15b"
+  url "https://github.com/woglu/pstoedit/archive/refs/tags/v4.5.tar.gz"
+  sha256 "bf61af497b22d0e81247277c85f7e2d0d36e9542439aeee3245e26a18cc809e6"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "ecddb1c076538b20cc2ff511f77dfb7b85301e473edfe30b9bd4fe1c24edff4d"
-    sha256 arm64_tahoe:       "71b16f3464e1314670842c663a4cfee626a740a6bc39f7ea6219cb7f21329fee"
-    sha256 arm64_sequoia:     "fff1ed2e7e57c3852c5fe36c3908938d19ec278a852e1aa8ef48cc2a175c747c"
-    sha256 arm64_sonoma:      "2e0dd4ee1aeeb14214e8c313d0cbaceb1c2f0b89abb67ac6e56d1a23335ad9b3"
-    sha256 sonoma:            "80cd866453569577436a25984e996e66d45b8cf0b719c771bc25da182d92342d"
-    sha256 arm64_linux:       "c68b2fe60978946380b35dc59bf333c260dab5ac1fe3c6c17f75f4c6fbf52eb6"
-    sha256 x86_64_linux:      "9e40b2f416da1059d432772976a9782362d5911680ca6026c1af161ce9bc462e"
+    manifest_sha256 "dfa103f87c0b826a224c33422650aadb4d3fe1164515a09d969866549b114550"
+    sha256 arm64_golden_gate: "3e223b74d10fb5cc6a7e6e2594e890c0752d4f40d25881de1739cf3a601e82a2"
+    sha256 arm64_tahoe:       "d9c69800bf515c6d3bed90b7d07ee620fb8b9e3483a1d4068b2ef9e9d5ee5b6e"
+    sha256 arm64_sequoia:     "cddff966fa147514d6bc353b8accabbacb7a07f1d8ae35bd3b03f7976700a901"
+    sha256 arm64_linux:       "4305fa5565ddb7bf2e3f3df66bdbe613b56757a3f2e7970a593395ac32942b37"
+    sha256 x86_64_linux:      "0b8d8164b2e7f98fa4fa24e22dc31c0b1139c979c25c2c14c6e2310798378cf6"
   end
 
   depends_on "autoconf" => :build
+  depends_on "autoconf-archive" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build

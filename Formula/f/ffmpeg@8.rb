@@ -1,12 +1,13 @@
 class FfmpegAT8 < Formula
   desc "Play, record, convert, and stream select audio and video codecs"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz"
-  sha256 "7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3"
+  url "https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz"
+  sha256 "8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url "https://ffmpeg.org/download.html"
@@ -14,12 +15,12 @@ class FfmpegAT8 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "0115511f55079c8c925623c5b0b8932f149812e719cd881fc38ed39ae4ec7582"
-    sha256 arm64_tahoe:       "1b72e42cf496800d851455be25a4d53a501053f4eb130671724a2a333f1c4176"
-    sha256 arm64_sequoia:     "571de74a9d5d4f2f3d794ce992a3eb1bd6a53c4f9c66f6f7f95348a25df341ea"
-    sha256 arm64_linux:       "4fbbce99b286be3131368afd48cee4f5870127d1009cdb68a7058c117b7198c7"
-    sha256 x86_64_linux:      "9c168352ad9e464bbb227355cb21ccd39a89bd874735e658b1a5de4b7ed74816"
+    manifest_sha256 "36b7dfffe7c8eed6a4eb9651c860563c401a911b0a382599b40c3f776f8f9880"
+    sha256 arm64_golden_gate: "c0f4e1027490d9079c0c0c85d0c18eb052e5daf4dffbf1e59227520d6f8ac64e"
+    sha256 arm64_tahoe:       "b644e884fc4f264a453c773af2cdece93fe21bbb641febd016fb89d3bb98a3e3"
+    sha256 arm64_sequoia:     "42c3fa76954aed8a2536d531c796ec96eed1ef6153c61fab0d4bbf6fe17b30fd"
+    sha256 arm64_linux:       "0e3d53a74b01ae176c2d836b1975c5f54edaeb454057e25a4f51b384313adeb5"
+    sha256 x86_64_linux:      "99f80f513238d45b664791959d0ba0ab0aa122125abaebc8d800a06a5d9c2d1b"
   end
 
   keg_only :versioned_formula
@@ -83,6 +84,10 @@ class FfmpegAT8 < Formula
       --enable-libx265
       --enable-openssl
     ]
+
+    # Avoid opportunistic linkage to libraries installed for other formulae
+    args << "--disable-xlib"
+    args += %w[--disable-libxcb --disable-lzma] if OS.mac?
 
     # Needs corefoundation, coremedia, corevideo
     args += %w[--enable-videotoolbox --enable-audiotoolbox] if OS.mac?

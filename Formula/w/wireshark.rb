@@ -1,10 +1,11 @@
 class Wireshark < Formula
   desc "Network analyzer and capture tool - without graphical user interface"
   homepage "https://www.wireshark.org"
-  url "https://www.wireshark.org/download/src/all-versions/wireshark-4.6.9.tar.xz"
-  mirror "https://1.eu.dl.wireshark.org/src/all-versions/wireshark-4.6.9.tar.xz"
-  sha256 "d062d416a1ab3a49975aafe3a671c882dde0562ccd71b078808ceb59d465fc0f"
+  url "https://www.wireshark.org/download/src/all-versions/wireshark-5.0.1.tar.xz"
+  mirror "https://1.eu.dl.wireshark.org/src/all-versions/wireshark-5.0.1.tar.xz"
+  sha256 "5be0b0432a0d9db9a178d71ac3f58b7fc6b53471bfcbdd18be93d4caf79aa251"
   license "GPL-2.0-or-later"
+  revision 1
   compatibility_version 1
   head "https://gitlab.com/wireshark/wireshark.git", branch: "master"
 
@@ -16,11 +17,12 @@ class Wireshark < Formula
   end
 
   bottle do
-    sha256               arm64_golden_gate: "adef566fd3cd74f439f4c86bae60ace6e64d84efc8732cb51bb57a66a864bd74"
-    sha256               arm64_tahoe:       "eff4794d618863fddc2d36a8c6d9538fd5db45496c79093de53f85844e7c2ee8"
-    sha256               arm64_sequoia:     "72705c8ec4b9af0dc70fe3a11ebd858be56db5e855926c1e87b52eff51fb8256"
-    sha256               arm64_linux:       "d36a19212d059245ec34be06c176ddef61655a13353f7de438e63494522509a8"
-    sha256 cellar: :any, x86_64_linux:      "42a55354c5a79600f4b353b7cc8fc4a842108b295dc35f78098a09734979ea56"
+    manifest_sha256 "2248974cc48a3c98048c54cebc8e793dd90b8c11b9210a5dce85653dcb0c05f2"
+    sha256               arm64_golden_gate: "1cb2dd13ed09e9e0507a49eeec0621e56f6b037ef3318991e5b7749f3cf945f8"
+    sha256               arm64_tahoe:       "809c00ae7252a3fe5314c5b71a971144fa3c16b55285f1b3e0c207b478eb4167"
+    sha256               arm64_sequoia:     "4ff4415db85a5688adeca13c40c7d59ae4402b1dbdf4ad3994cec7cc13fae4e5"
+    sha256               arm64_linux:       "04bb603833fa8d7d64e8e104512fd5390ae3f166eb57c0ce28736130fdc4b4ad"
+    sha256 cellar: :any, x86_64_linux:      "a9d74aed46c19b44f70dbe516fc7bdf14444cc298096dc30f2308f914c710ca0"
   end
 
   depends_on "cmake" => :build
@@ -54,14 +56,18 @@ class Wireshark < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    lua = Formula["lua"]
+    lua = dep("lua")
     plugindir = lib/"wireshark/plugins/#{version.major}-#{version.minor}"
+    extcap_rpath = rpath(source: libexec/"wireshark/extcap")
+    codecs_rpath = rpath(source: plugindir/"codecs")
     args = %W[
       -DENABLE_BROTLI=OFF
       -DENABLE_SNAPPY=OFF
       -DLUA_INCLUDE_DIR=#{lua.opt_include}/lua
-      -DLUA_LIBRARY=#{lua.opt_lib/shared_library("liblua")}
+      -DLUA_LIBRARY=#{lua.opt_lib}/#{shared_library("liblua")}
       -DCARES_INCLUDE_DIR=#{formula_opt_include("c-ares")}
       -DGCRYPT_INCLUDE_DIR=#{formula_opt_include("libgcrypt")}
       -DGNUTLS_INCLUDE_DIR=#{formula_opt_include("gnutls")}
@@ -69,8 +75,9 @@ class Wireshark < Formula
       -DBUILD_wireshark=OFF
       -DBUILD_logray=OFF
       -DENABLE_APPLICATION_BUNDLE=OFF
-      -DCMAKE_INSTALL_RPATH=#{rpath};#{rpath(source: libexec/"wireshark/extcap")}
-      -DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,#{rpath(source: plugindir/"codecs")}
+      -DENABLE_SEPARATE_PROJECT_NAME=ON
+      -DCMAKE_INSTALL_RPATH=#{rpath};#{extcap_rpath}
+      -DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,#{codecs_rpath}
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args

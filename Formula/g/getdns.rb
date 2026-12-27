@@ -27,6 +27,7 @@ class Getdns < Formula
   end
 
   bottle do
+    manifest_sha256 "1c274e5b44b5574a1807e8b422d4dc0fdc20ff7886f7ac66ad514f956489e7b8"
     sha256 cellar: :any, arm64_golden_gate: "3e0a48476bd174567fd1111460fd8e831c0b6bc76418c06e8f0bbf6f29417fb6"
     sha256 cellar: :any, arm64_tahoe:       "4056efe34b5b9f8135401bb5b211ab48ed8f3b10134c078c2055dbedea6f6892"
     sha256 cellar: :any, arm64_sequoia:     "709f582f4151201bcf86deba881f906611238925a6ed4bf683fe9b2e4889af0a"

@@ -8,6 +8,7 @@ class AbiDumper < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "a9064326185864f0a42c6fb19374c1a91eedd19eeaafe4e19d69b0af66dcedce"
     sha256 cellar: :any_skip_relocation, all: "6683098a4edbe870557bb889c3ca199ea503f8aeafd53134707ce74ad4fbe1b8"
   end
 

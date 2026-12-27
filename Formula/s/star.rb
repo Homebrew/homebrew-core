@@ -7,6 +7,7 @@ class Star < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "13680c65153be6e1a44fd23e2ff092909aff14cbb18004670c172a2490b822d7"
     sha256 arm64_golden_gate: "55157da856f1323d0ddeabff86c4585810d890366bad0939229ec20e4a30150a"
     sha256 arm64_tahoe:       "a02b725729e771070b0d67bfae911ec072dfebc967aee9b25cb4f87354568119"
     sha256 arm64_sequoia:     "0b216c41545d4f606965e8a8210b29433c199fbf4bfa8901ea006a76d0efdff6"
@@ -17,6 +18,8 @@ class Star < Formula
   end
 
   depends_on "smake" => :build
+
+  deny_network_access!
 
   def install
     # Disable ACL support to avoid linking an undeclared system libacl

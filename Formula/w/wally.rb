@@ -15,6 +15,7 @@ class Wally < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "95284486c0bd6afa70e3097835fee69392b57289e91e7c08f54d5c99962421ac"
     sha256 cellar: :any, arm64_golden_gate: "d921c076c783ba1a1e2171b2975818319c7baa2429c7856c95e733f6245afdf7"
     sha256 cellar: :any, arm64_tahoe:       "8e5719321062e000855e60c1fd54595083551a459139c7a9ac857c4ba7b43a78"
     sha256 cellar: :any, arm64_sequoia:     "81ba14ad8e5f126bb65d5e16b81368bf2b9b316dff3b4a44294eda88c19fff6a"
@@ -40,7 +41,7 @@ class Wally < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     system "cargo", "install", *std_cargo_args
   end
 

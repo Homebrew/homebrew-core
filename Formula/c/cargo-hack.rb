@@ -1,18 +1,18 @@
 class CargoHack < Formula
   desc "Cargo subcommand to provide options for testing and continuous integration"
   homepage "https://github.com/taiki-e/cargo-hack"
-  url "https://static.crates.io/crates/cargo-hack/cargo-hack-0.6.46.crate"
-  sha256 "610b45cb5e6170800c3cf7cedc020af3b8008dc1596633761f75436aa38cd051"
+  url "https://static.crates.io/crates/cargo-hack/cargo-hack-0.6.48.crate"
+  sha256 "82fac07f6039638c93bddca10f08cc686e03d03611f4c59066a1feea1e45d390"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/taiki-e/cargo-hack.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4832ba24b16b7ba02004adf2dca0a8906111b83dd45487cb9423b73cb70d3de"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "08c833bcfd850546eaa9ab41ba0808aa8943b1df7ba7f313dcc324c19c656b29"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5369b22798c58c87944f6ca3ed3d6523e706f1d2f9b1efbab4ce938230c95b21"
-    sha256 cellar: :any,                 arm64_linux:       "0a9a21ff368a1ff64d8c3f9ed354dcbb247f144d545c75381adacb377f108223"
-    sha256 cellar: :any,                 x86_64_linux:      "a3493e79bd6f6589179b9554be8a8b0f534d2104311fb020288f1545abff679b"
+    manifest_sha256 "4897e02968503d825cf0c1516c8aaa52f80db6f1dfd841e4e324ff087e191dca"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "78bb2d2dca03e631cd19277793eb6a8ac9278d54a517820f0ef8a9977ac9e92e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ecee3e125b616578a75c15ddafce4e7d366c3d08b99bcf7ab5d704045cc006db"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2dc409aea59ac0757b367a6b442d78f76df403cfa878367f9d1f0d82c325f0b3"
+    sha256 cellar: :any,                 arm64_linux:       "d42f2a91e1cd2fb1c627b210158fb14dc394dc659124826261f2f991f255d85d"
+    sha256 cellar: :any,                 x86_64_linux:      "26841f604d63c48b1f2d038424b8e7f21726ac0e296c237ca9b05eaea7eb7845"
   end
 
   depends_on "rust" => :build

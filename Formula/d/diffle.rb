@@ -1,16 +1,17 @@
 class Diffle < Formula
   desc "Keyboard-first diff viewer with LSP support and GitHub integration"
   homepage "https://github.com/moritzwilksch/diffle"
-  url "https://github.com/moritzwilksch/diffle/archive/refs/tags/v0.5.4.tar.gz"
-  sha256 "01dcf92b3dee3011ec926d8ff21389e8aea9d3f472f633cc2c0236c4ad595009"
+  url "https://github.com/moritzwilksch/diffle/archive/refs/tags/v0.5.7.tar.gz"
+  sha256 "4bed867631ec87006f5059b397c382323519b5579e82de5ac16007396ab0a301"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb59899ea69e13b1cc2973184fb07dc21e62fac28f9081af6c6f3e8a805ed9ba"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a735daf08b1abf0df703f2b27e1371ae10855b79927ea70e803a8c99561b49a1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c95a324fcc23e2e1bc2814b94b9accb6ed688f62ce51c099cd402dc06f906e64"
-    sha256 cellar: :any,                 arm64_linux:       "c15fb3cb9d49d39ebe5ad41495cbb62ffdfa8b08afef4be6bd84ca30cc0864cf"
-    sha256 cellar: :any,                 x86_64_linux:      "72bf7e70d469f817bf3efb8e15fe53e799a5dd5df221ddbbe3e7be252a303bf7"
+    manifest_sha256 "4fe46181d9fa772178102564f5bc1c03f0b92fac5d1d4752262750f7db54c129"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5df8cd40cec3a04fa517126c30fce0e075adbeb83822421391125f49ed0a1a00"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "038263be7c8992dbbef4fd6ca410d35b38c26a94b7d66b399639a2f24f2a4eaf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ff93d51bf976f6181b53cdb881bf2a5c107aa6d6b8b3e1e724670ab92eb0299b"
+    sha256 cellar: :any,                 arm64_linux:       "287c363c287f35f1bb2c7252d831fbe4df7ab9740c4e9ca0647f0d78bde13564"
+    sha256 cellar: :any,                 x86_64_linux:      "945024b1d8841b8ecc2231f31d7d2928a25d947c59695c36b3deb4c3888fca42"
   end
 
   depends_on "node" => :build
@@ -42,14 +43,11 @@ class Diffle < Formula
     (testpath/"hello.txt").append_lines "world"
 
     port = free_port
-    pid = spawn bin/"diffle", "working", "--port", port.to_s, "--no-open", "--no-lsp", "--no-watch", "--keep-alive"
-    begin
+    args = ["--port", port.to_s, "--no-open", "--no-lsp", "--no-watch", "--keep-alive"]
+    with_test_process(bin/"diffle", "working", *args) do
       sleep 5
       assert_match "<html", shell_output("curl -s http://127.0.0.1:#{port}/")
       assert_match "+world", shell_output("curl -s http://127.0.0.1:#{port}/api/patch")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

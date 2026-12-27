@@ -1,36 +1,27 @@
 class Onnx < Formula
   desc "Open standard for machine learning interoperability"
   homepage "https://onnx.ai/"
-  url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.2.tar.gz"
-  sha256 "2f23784e27d210a23b059a847c305e305034fb4a842fface3ff37283f85a2b40"
+  url "https://github.com/onnx/onnx/archive/refs/tags/v1.24.0.tar.gz"
+  sha256 "d3ff16e69f07de9ee1447a219cf13a8a7bc20037dacf96426c22f62d2bd2eb7f"
   license "Apache-2.0"
-  compatibility_version 1
+  revision 1
+  compatibility_version 2
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "4872a8c51537217c0821cd236a0064541fd6dcab565f641d3e3373b67e8b6e82"
-    sha256 cellar: :any, arm64_tahoe:       "7ab973b80e915c4820992315219ad134fd888c0b3ccc209b58cb2ec9cce38949"
-    sha256 cellar: :any, arm64_sequoia:     "88b768784e36f79fcc20e1eef3a48fce352c9b11b5b4a6e7c8bf14c28f4ba5bf"
-    sha256 cellar: :any, arm64_linux:       "e1ccf6d160726d65564ba109c48ab31585338645ba729859928b69064fb8c28a"
-    sha256 cellar: :any, x86_64_linux:      "265f8b31a813b42e5210993eb7f8497b41ecf193c3d185cc2dfa5ee2e4f6d712"
+    manifest_sha256 "01f0318b8b314b4ac2443c40269c95ddfd55eb36a7bfb578be1355b69eb2f630"
+    sha256 cellar: :any, arm64_golden_gate: "8a9befc5fb5ee01fae2c3033ab3668ad5e2924e2d1855a689a7e0c0ca66cd088"
+    sha256 cellar: :any, arm64_tahoe:       "ce8d557abb5a8f478c36928c8043be40aab713b70f3289a40ae510466c575b83"
+    sha256 cellar: :any, arm64_sequoia:     "398f507920186d8f5532d8ef838dff9bbc5aa6d7bb507a914ecc5a68715984d9"
+    sha256 cellar: :any, arm64_linux:       "f96484e0460d3827a1a9ec80b214a8b35e66164d1d3bc3c7d05f5488e0682c1d"
+    sha256 cellar: :any, x86_64_linux:      "7f5baae4462362e9effc11f1f1269b58493d4c491db5259d61b847880b97b313"
   end
 
   depends_on "cmake" => [:build, :test]
-  depends_on "abseil"
   depends_on "protobuf"
 
   uses_from_macos "python" => :build
 
-  # Apply Fedora's workaround to allow `onnxruntime` to use `onnx` built without
-  # ONNX_DISABLE_STATIC_REGISTRATION[^1]. We can't use this option as it will
-  # break functionality for any dependents/users expecting the default behavior.
-  #
-  # [^1]: https://github.com/microsoft/onnxruntime/issues/8556#issuecomment-1006091632
-  patch do
-    url "https://src.fedoraproject.org/rpms/onnx/raw/4de8a450afd87b1ba1931f50d841e9c50b63d8a0/f/0004-Add-fixes-for-use-with-onnxruntime.patch"
-    sha256 "d9ddb735c065fd5dae11ab79371e62bdcca157a6d2a7705cc83ee612abeaaa98"
-    type :unofficial
-    resolves "https://github.com/microsoft/onnxruntime/issues/8556"
-  end
+  deny_network_access!
 
   def install
     # FIXME: From v1.22+, onnx internals are hidden by default, which breaks
@@ -44,6 +35,7 @@ class Onnx < Formula
       -DONNX_USE_PROTOBUF_SHARED_LIBS=ON
       -DPython3_EXECUTABLE=#{which("python3")}
     ]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac? # strip abseil linkage
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

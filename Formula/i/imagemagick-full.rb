@@ -1,8 +1,8 @@
 class ImagemagickFull < Formula
   desc "Tools and libraries to manipulate images in many formats"
   homepage "https://imagemagick.org"
-  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-36/ImageMagick-7.1.2-36.7z"
-  sha256 "a954685c1272e629cae8c546338309430851fee0878a7c3d7b9eaa5f6efb495c"
+  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39.tar.xz"
+  sha256 "d768bbb8f7ff49a9c02fdeae4e04e5497073c4b81ade2c1101044701b32f9c77"
   license "ImageMagick"
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
 
@@ -13,11 +13,12 @@ class ImagemagickFull < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "4d00557a2d2cc14395caa1e15b8fa0b05e985da0f7e916a5403bee85cc70bceb"
-    sha256 arm64_tahoe:       "314b767f4a4ba22c5ae30f78247831ce1aaa5240dc3ebd7d28e667b56fbb905b"
-    sha256 arm64_sequoia:     "e1ab4189e078510392d39af7d8ca3c9eaa369bd29d5fbf242ce098e06f0e8619"
-    sha256 arm64_linux:       "1ba81340fffef39150023199b72ff827598c1c8461e57700174a5365764ce4da"
-    sha256 x86_64_linux:      "de97edb4c4938ec6c78c80fd066800f541c3606b732b2a2bbba7c47bc93915d9"
+    manifest_sha256 "1567accb43343a6687bf7b89c9fc6b0243e0d33fb546b534fcb146119611097e"
+    sha256 arm64_golden_gate: "27a36a5d0c99c77188cc06f21362aa2c327c8795b03c701ff2e74cdccd60d87a"
+    sha256 arm64_tahoe:       "59c517c340e21dcb48fd24c791e54ee9085399df3726efa8b4e36a68100bfe38"
+    sha256 arm64_sequoia:     "42b61537669dc5a63a0c28f356241f25b5de5e610f97b38f7f363ad7685866aa"
+    sha256 arm64_linux:       "8950b0f241a737d94cedd510fc089df7c180c5ffeb03973d7a3066560965b494"
+    sha256 x86_64_linux:      "bed0a58647f12db8badacf2c9eb8e3b6c3f45ecd12d7e9bb3c5e8c1b7ec53784"
   end
 
   keg_only :versioned_formula
@@ -44,6 +45,7 @@ class ImagemagickFull < Formula
   depends_on "openjpeg"
   depends_on "webp"
   depends_on "xz"
+  depends_on "zstd"
 
   uses_from_macos "bzip2"
   uses_from_macos "libxml2"

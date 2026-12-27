@@ -1,18 +1,19 @@
 class Beads < Formula
   desc "Memory upgrade for your coding agent"
   homepage "https://github.com/gastownhall/beads"
-  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.3.4.tar.gz"
-  sha256 "450284d684e9b114a59ea60afb578dbdca40b2e5307d2c349a9ec37760409c46"
+  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.4.2.tar.gz"
+  sha256 "4db31daa984c3cb5c8f7ef35b29439d1f7b002f778948cf1fc278b18f8db938f"
   license "MIT"
   compatibility_version 1
   head "https://github.com/gastownhall/beads.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "ba2129f19503bf7b63922f0d5c5b9034baeaf1cc486186396f4222f2e9213138"
-    sha256 cellar: :any, arm64_tahoe:       "2ed14f6ff6943f94f316430e2a961ce8563d91ee73ad8e57065896e615409e4a"
-    sha256 cellar: :any, arm64_sequoia:     "2d17797d55bdedf30ba83cb116971c157794731c342aab9cd9492f1e8c84c397"
-    sha256 cellar: :any, arm64_linux:       "786adb667a90e1f84f63af1a0e821d51bcaa45f2c21771849fab59e9133dc3b1"
-    sha256 cellar: :any, x86_64_linux:      "ec8f032780704bbdc0ef6b50c7e36a18b50984bc94f2c7b346783bec5c9e0c28"
+    manifest_sha256 "d44b730f9c9b4f48f9d712a383148e707891bc1e84712125c72372be0f15518e"
+    sha256 cellar: :any, arm64_golden_gate: "cff65b3ab45c8816aacb98eb6be15653e911256a4850a05147a3afbb35a89372"
+    sha256 cellar: :any, arm64_tahoe:       "6a4357ec17fb72a5d8b72b973b0bb18deb7fd6f55774e2dff35f525d76f3619b"
+    sha256 cellar: :any, arm64_sequoia:     "42ba2cc2a9915e6d586b512c1b2711a2e849aed38c056d678ef7c280ca222725"
+    sha256 cellar: :any, arm64_linux:       "4193d66667ebe1ffd79703b97d3ea926cdd5c8890da290d8a2f219822b1757ca"
+    sha256 cellar: :any, x86_64_linux:      "5d9a78757f212455913028d075be11bec466caf0f24e68391f27132ad46a3fb3"
   end
 
   depends_on "go" => :build
@@ -32,10 +33,11 @@ class Beads < Formula
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
 
+    revision = build.head? ? "HEAD" : "v#{version}"
     ldflags = %W[
       -X main.Version=#{version}
       -X main.Build=#{tap.user}
-      -X main.Branch=#{build.head? ? "HEAD" : "v#{version}"}
+      -X main.Branch=#{revision}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/bd"
     bin.install_symlink "beads" => "bd"

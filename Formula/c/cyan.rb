@@ -11,6 +11,7 @@ class Cyan < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "de2c7689710f33939b59a0323d75a41d4a96c518b5ac96ab91ef1e38b0f44c22"
     sha256 cellar: :any, arm64_golden_gate: "52cc6000a9a67a242f455db1e13ba2a31664d164f251cf92d2c61a6b21630f1e"
     sha256 cellar: :any, arm64_tahoe:       "9482f01935c9f0df5f2b5b910622901b2e696d25ae49957674578f9760ded5e9"
     sha256 cellar: :any, arm64_sequoia:     "b7963eb2fb7d37c639f19ffb38c93e428ec366afead86daa3e617c5b4e24f0dd"
@@ -37,6 +38,8 @@ class Cyan < Formula
     end
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources without: "lief"
 
@@ -46,7 +49,11 @@ class Cyan < Formula
     end
 
     # Keep only tool binaries for the current OS/architecture pair.
-    tools_arch = (!OS.mac? && Hardware::CPU.arm64?) ? "aarch64" : Hardware::CPU.arch.to_s
+    tools_arch = if !OS.mac? && Hardware::CPU.arm64?
+      "aarch64"
+    else
+      Hardware::CPU.arch.to_s
+    end
     tools_root = venv.site_packages/"cyan/tools"
     tools_os_dir = tools_root/OS.kernel_name
     tools_dir = tools_os_dir/tools_arch

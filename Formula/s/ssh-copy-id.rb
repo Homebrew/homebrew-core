@@ -13,6 +13,7 @@ class SshCopyId < Formula
   end
 
   bottle do
+    manifest_sha256 "fa1cd953e5b143735cb2962f0d028142364d11013f0100e1194140b17430167a"
     sha256 cellar: :any_skip_relocation, all: "b877311a14df7cced2cc07321f6b489e8f47adffafa0c7f80cfcb609be36f8b4"
   end
 

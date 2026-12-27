@@ -12,6 +12,7 @@ class CryticCompile < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "304f10bfe386cfcc0969d38622c5b641c1a495cbbbd6e6d3c8ece0cf9ba9d36e"
     sha256 cellar: :any, arm64_golden_gate: "3836d8778a1c41c75032daf47a92be3f1097f52436e45be801b5e5d6363832d0"
     sha256 cellar: :any, arm64_tahoe:       "8bc2b0b9b77d37c7750a20691915750cd8100f0c8e332829808170f92df12865"
     sha256 cellar: :any, arm64_sequoia:     "b2a04f96745ee13d89a72f8d781b2d08b41654554322fe9eb82290243a6042fe"
@@ -69,6 +70,8 @@ class CryticCompile < Formula
     url "https://github.com/crytic/slither/raw/d0a4f5595d7177b3b7d4bd35e1384bf35ebc22d4/tests/ast-parsing/compile/variable-0.8.0.sol-0.8.15-compact.zip", using: :nounzip
     sha256 "2f165f629882d0250d03a56cb67a84e9741375349195915a04385b0666394478"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

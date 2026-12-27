@@ -73,7 +73,9 @@ class GlibcAT213 < Formula
   end
 
   bottle do
-    sha256 x86_64_linux: "fcfd8511ae57b126f377789db1294e74bd48c2be941badd8e33a378dbdef9e16"
+    rebuild 1
+    manifest_sha256 "e88b2d927f616190cb96c94e522876a58a19f4968be851b9fcd7594cdced237a"
+    sha256 x86_64_linux: "31d20a8fdda7a0a2cbe777d1339c9972ef50166bc5141445feb509043ac6ec48"
   end
 
   keg_only "it can shadow system glibc if linked"
@@ -91,6 +93,8 @@ class GlibcAT213 < Formula
   patch do
     file "Patches/glibc/2.13-getconf.diff"
   end
+
+  deny_network_access!
 
   def install
     # Fix checking version of gcc-5 5.4.0, bad
@@ -110,6 +114,19 @@ class GlibcAT213 < Formula
     # See https://www.yonch.com/tech/78-compiling-glibc
     ENV.append_to_cflags "-fno-stack-protector"
 
+    # Fix rtld.c: Error: operand type mismatch for `movq' with GCC 13
+    # Backport of:
+    # https://sourceware.org/git/?p=glibc.git;a=commit;h=b1ec623ed50bb8c7b9b6333fa350c3866dbde87f
+    inreplace "nptl/sysdeps/x86_64/tls.h", "IMM_MODE ((unsigned long int) value)", '"er" ((unsigned long int) value)'
+
+    # Fix undefined reference to `_dl_find_object' in the static `sln` and
+    # `ldconfig`: GCC 12 and newer's libgcc_eh.a finds unwind information with
+    # this glibc 2.35 function. They only unwind to print a backtrace on a
+    # fatal error, so report that there is none.
+    %w[sln ldconfig].each do |program|
+      (buildpath/"elf/#{program}.c").append_lines "int _dl_find_object (void *pc, void *result) { return -1; }"
+    end
+
     # Setting RPATH breaks glibc.
     %w[
       LDFLAGS LD_LIBRARY_PATH LD_RUN_PATH LIBRARY_PATH
@@ -125,13 +142,14 @@ class GlibcAT213 < Formula
     inreplace "elf/rtld.c", '= "/etc/ld.so.preload";', "= \"#{prefix}/etc/ld.so.preload\";"
 
     mkdir "build" do
+      linux_headers_include = dep("linux-headers").opt_include
       args = [
         "--disable-debug",
         "--disable-dependency-tracking",
         "--disable-silent-rules",
         "--prefix=#{prefix}",
         "--without-selinux",
-        "--with-headers=#{formula_opt_include("linux-headers@4.4")}",
+        "--with-headers=#{linux_headers_include}",
       ]
       system "../configure", *args
       system "make", "all"

@@ -1,17 +1,18 @@
 class Dbmate < Formula
   desc "Lightweight, framework-agnostic database migration tool"
   homepage "https://github.com/amacneil/dbmate"
-  url "https://github.com/amacneil/dbmate/archive/refs/tags/v2.38.1.tar.gz"
-  sha256 "2b89308a7e5ceda12b5919a77639addf0fc6ffda6f649fb2bccfa9a73944fd1a"
+  url "https://github.com/amacneil/dbmate/archive/refs/tags/v2.39.0.tar.gz"
+  sha256 "cf92fb8d0896f664d486b38b39e69fdf00bd326ff559ee046d5e689496a2bd9c"
   license "MIT"
   head "https://github.com/amacneil/dbmate.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "783230fa82fa7d6733f45f4f51f7c5bd53ff69f25ce76b244089b679eaf08ba5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec3f3498b4d6f6584138bbda9be0d5abdad3473ba71d5010d73bd12c28080901"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc509d7351ccc7aa37e754a1c588223ce6755ee4f6e2337fe8be3543f5fbb1ec"
-    sha256 cellar: :any,                 arm64_linux:       "fd1427a1986f76473909b5427356539604ce20d5180d8d4636bcff4c0d835386"
-    sha256 cellar: :any,                 x86_64_linux:      "bfb59047395f24ee7ed44f4a7953bbbbea2efbadf7523b9cd36c8db1c789701d"
+    manifest_sha256 "243a59b2e13c729240eebd8f27bd922bac04abfbce915793b7683c5f44c08b45"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e83801c4dc10b954e6ea5dd7d17f1f53f8023d9b013ec6ae0bfe583ffcb17f92"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "944baf2a67d45f9cbb35f9e74d4f7b80bccbba79d26508c90a498f78cffaaebc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f77c59dfbebe7dfab01feeff8f970a6f81c54717a94bd555c07a403ee2ba53d4"
+    sha256 cellar: :any,                 arm64_linux:       "1ad11d80418e2acacb8296d6857f6f0beda402a3975b1fae2e38b4d71d97fb2a"
+    sha256 cellar: :any,                 x86_64_linux:      "b63f26826b8bb7edc0d0baa221e4f5b3221f4384ccdaab513b73115c2b94c832"
   end
 
   depends_on "go" => :build

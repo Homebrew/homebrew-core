@@ -1,17 +1,18 @@
 class Chainsaw < Formula
   desc "Rapidly Search and Hunt through Windows Forensic Artefacts"
   homepage "https://github.com/WithSecureLabs/chainsaw"
-  url "https://github.com/WithSecureLabs/chainsaw/archive/refs/tags/v2.18.0.tar.gz"
-  sha256 "2f30875fac34ca8482ddf3de888949f94a5983cda35e4ee81abe78e19175c87e"
+  url "https://github.com/WithSecureLabs/chainsaw/archive/refs/tags/v2.18.3.tar.gz"
+  sha256 "cdf769825e6309f6af10a0b19175c8e723ead1118c43970c0bb0af3776c20044"
   license "GPL-3.0-only"
   head "https://github.com/WithSecureLabs/chainsaw.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b728684fcfe4e10716e1ef2272dc2f447eec097db3be31ce458f6d386d9bb9a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cb643a20618d755be4009ff058fd2ab766cdc995ba5622f608881b332624d55"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc4fd5a7f779623eac609143daa376704da1b3c82276d2ae8cd84baecd07446e"
-    sha256 cellar: :any,                 arm64_linux:       "0f6c1282c4b9192bdc1e333cacd331c78bcfd414726b6cee1b09cd03ccb41f74"
-    sha256 cellar: :any,                 x86_64_linux:      "30c3fa969b93fea3bad35efed4c5c2fb421ba2bf1778c15cd7f3ec3194797a1d"
+    manifest_sha256 "df28fe9b790e810ca43356be0491d25c2c3e395d7e185164ade82c323c14027d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "94f10f3a5b1e0d76dc5c7798830f95dc9b8aa71202313198ee0db97683a2ec21"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d878fdfe10724f081d10963508021a3dd359154128d65dd178f889d339d5c6ee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b756c3ac2fbfb49a0a82aab4643d2659d9efc6b8e3fb9ac021cd2a6523fd852c"
+    sha256 cellar: :any,                 arm64_linux:       "6f930cc7f059cad3a99e87223a49eea2cbac404da9a7dda15889c2a82a0370c4"
+    sha256 cellar: :any,                 x86_64_linux:      "224ff7f692075bb58051e61a267cc645c66f7175e898c71d0885e1c00a31e8d8"
   end
 
   depends_on "rust" => :build

@@ -1,19 +1,20 @@
 class AdaUrl < Formula
   desc "WHATWG-compliant and fast URL parser written in modern C++"
   homepage "https://ada-url.com"
-  url "https://github.com/ada-url/ada/archive/refs/tags/v4.0.0.tar.gz"
-  sha256 "6d6c7ef7dd2e329320d34eb2ab29ccdc879ee3935af9dfb894a6640e58dc381d"
+  url "https://github.com/ada-url/ada/archive/refs/tags/v4.1.1.tar.gz"
+  sha256 "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c"
   license any_of: ["Apache-2.0", "MIT"]
   revision 2
   compatibility_version 2
   head "https://github.com/ada-url/ada.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "0301940cf2332dffce80cf23a186226baacf1573198b836251ffc86cf3224427"
-    sha256 cellar: :any, arm64_tahoe:       "bea36bfe01b8beace977ebc3b9409fcb6e7cc35a25a782d6a4f49c34357a4cfe"
-    sha256 cellar: :any, arm64_sequoia:     "8ce7c5c9d5b395a3f943617f3942a72f42659d74dfdd467b833db02e82e6678c"
-    sha256 cellar: :any, arm64_linux:       "2cb93df57411348ff144bccf1d00512d5319a4d10d2f9a2e77eb6f1f5747f613"
-    sha256 cellar: :any, x86_64_linux:      "091d7756669bf597e97093fb406dacb4c3992b9058db7c402e2b17c52633017a"
+    manifest_sha256 "386541febbda5bd1f97ce07e2ba3b22bbd5ed7cdfb2f6c0c413efe45e4cf33ed"
+    sha256 cellar: :any, arm64_golden_gate: "5f41eec9afc3b1f215afc878bc57f11a49d41c3766b0d9afd0e20a9065ca6348"
+    sha256 cellar: :any, arm64_tahoe:       "b3d898a784183ac876fef7d4ef78af0306fac91a040d24613b4d070643a00ddd"
+    sha256 cellar: :any, arm64_sequoia:     "f519126a76c9a9e63b17776e981e9e1214eac57f7a5a6b74454f4b8e441638b5"
+    sha256 cellar: :any, arm64_linux:       "e19ed249329ff2f364f245c8ac27479e429ff0b9cc100f18dc1526ae4942c70d"
+    sha256 cellar: :any, x86_64_linux:      "8df91b355b8d051a0c01b3be492a5c776ee23c1e78c3d4e885af80300218cfd2"
   end
 
   depends_on "cmake" => :build

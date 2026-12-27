@@ -3,16 +3,17 @@ class AnsibleCreator < Formula
 
   desc "CLI tool for scaffolding Ansible Content"
   homepage "https://ansible.readthedocs.io/projects/creator/"
-  url "https://files.pythonhosted.org/packages/b6/d2/3aacc0516acf2b93e967fb11453604cd0b2ad3d657b8e1e8e67fd5b32ea1/ansible_creator-26.11.0.tar.gz"
-  sha256 "6d676f78ee4e1adbfd097f753552d5fe84e140ac71d009c88dc9549e28dba6dc"
+  url "https://files.pythonhosted.org/packages/6f/e8/94dcf7ef40fd25ed5ca8eba7da9016228b7c2ce9a34b55fa11cf28d56682/ansible_creator-26.12.0.tar.gz"
+  sha256 "7fe95779ed08c90a4bdbfe6110a21c52afc21b9af97de0bb2cc6b2bdcc4f191b"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "42c0a19b2713fc9fb7d08bcfabf9c3938d28c63067db9af04c8890a7b97baf29"
-    sha256 cellar: :any, arm64_tahoe:       "b02725af2eca7e7a12eea6d5b0e37f183026c4c7b44283f80cac6a2038439728"
-    sha256 cellar: :any, arm64_sequoia:     "4b93423e04c709c2a7b9f140f365eec987b4a86e3331aac9f5cfab3655fade1b"
-    sha256 cellar: :any, arm64_linux:       "c73d1ff0b33937a7a31b6defa8dc277454292e57638fbaf1ef5013bcc086a264"
-    sha256 cellar: :any, x86_64_linux:      "8c9dd9edfb791dcc2fbf49798fd5c03831c6cf8d6a267976af03335a760f1a29"
+    manifest_sha256 "8ed38fc74723e54b3331e8fc476bd1d4ef5c099f223a36d16522d8fa42cdec9e"
+    sha256 cellar: :any, arm64_golden_gate: "a06c56830f4e80a897592dcc5d0b5133a86407e5e94685ed49a54522d6258041"
+    sha256 cellar: :any, arm64_tahoe:       "ae1aaa9fb50b059bea890db1bf239667e3a136d139b746ce78b37f29a1078162"
+    sha256 cellar: :any, arm64_sequoia:     "ac9bd31506abb9d5abc31043d7447f01c97a306677a2df6c1e4e031b459c9211"
+    sha256 cellar: :any, arm64_linux:       "f3a848ecb0e62147a92cb49a17f8052db59b35e982432d761c4ca7fd24dfdd36"
+    sha256 cellar: :any, x86_64_linux:      "fc35c88b1bbc5d62b51ff8c608e907253e6784d31f1b4cd6899fa0b1d0541a19"
   end
 
   depends_on "libyaml"
@@ -29,8 +30,8 @@ class AnsibleCreator < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   allow_network_access! :build

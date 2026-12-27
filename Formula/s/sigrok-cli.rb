@@ -11,6 +11,7 @@ class SigrokCli < Formula
   end
 
   bottle do
+    manifest_sha256 "f437e0917dc90b1923e4e8bee1123c958973cb08f729c2042cfdc520d8630939"
     sha256 cellar: :any,                 arm64_golden_gate: "f5209e025d44cc9d1ab660232a8c0de1478d716b1c3363bd46159187d72a183b"
     sha256 cellar: :any,                 arm64_tahoe:       "702bb4ee199576914bbcb83e20cfe4e4e960877ec8a9e1bc112910abc180efbb"
     sha256 cellar: :any,                 arm64_sequoia:     "fd787456a3085648cbf83f56294acc9c37579a5dba2338d8d56c74710c03ee90"
@@ -42,6 +43,8 @@ class SigrokCli < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?

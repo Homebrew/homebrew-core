@@ -1,10 +1,10 @@
 class Cmake < Formula
   desc "Cross-platform make"
   homepage "https://www.cmake.org/"
-  url "https://github.com/Kitware/CMake/releases/download/v4.5.0/cmake-4.5.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/cmake-4.5.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.5.0.tar.gz"
-  sha256 "424352d6133e8455e020da787008e8dc67abb18820af3532572ab35657e49213"
+  url "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/cmake-4.5.2.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.5.2.tar.gz"
+  sha256 "643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://gitlab.kitware.com/cmake/cmake.git", branch: "master"
@@ -18,11 +18,12 @@ class Cmake < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23f036b5ff4bffe8ff1ab4d511f41897ae0b4706b65296474a2714d1fa013b71"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "497c6366207d61a93ee3be3576250bfea8cc08e77f67666c0e5e2a0f6e50d80a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e7db80e1f065cb99db30eba9751a4bcd225d35998be89e0031ebbd7e1733640b"
-    sha256 cellar: :any,                 arm64_linux:       "466d35874352813b902f545dd9d5a26caaef07d000038c3d60c11c221c7561b7"
-    sha256 cellar: :any,                 x86_64_linux:      "5ff241b01cd53cf9c96ff60c422a8e61519d704e2516d3455012c8a935022467"
+    manifest_sha256 "c40355297b0c5f6752f12aa5c5e077ae3f8ea22f8bcc7a034acae71580d4f39a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71d414bdfdafb704d85276f634f10edc1defbac7aaf565f73af42e0efc605f0b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f4f1f9180382cc194ab7c3e4e8c21ada80b865aef14bac01f92a869cf31abbf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9142ef47cef4ed28ac4ab22baa0171da755cd707e11336cc5a22378ee589fe83"
+    sha256 cellar: :any,                 arm64_linux:       "25690cce8597cb8ddc24e470e4e7874a4acf5b7b9c68757d35395dcef3bf7fd3"
+    sha256 cellar: :any,                 x86_64_linux:      "06e88a3dfcd36ee752b6486c2d1ad3fce3b47daef8e8c940c2c2614c1c94ee5a"
   end
 
   uses_from_macos "ncurses"

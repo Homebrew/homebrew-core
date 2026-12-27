@@ -7,10 +7,13 @@ class Savana < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "8a7c61d61de048828820c1c5612d0bca71a28c87a311c199a46db6e1188db85b"
     sha256 cellar: :any_skip_relocation, all: "def842802d985d741c12f61a00788780ada018db5837b585f2c58540109339e2"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     # Remove Windows files

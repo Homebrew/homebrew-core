@@ -12,6 +12,7 @@ class Alluxio < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "750ae28ed3e7ffee75fe1ee441f061cbe0ec4067f546a654a472f1e7da808193"
     sha256 cellar: :any_skip_relocation, all: "5063a69bf2f9fb8db4f197d44aa9098e206c9b69ab03c2c7f3a2698c94c21f8c"
   end
 

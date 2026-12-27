@@ -6,6 +6,7 @@ class Zimfw < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "5043708834b58cdd51b391a9b6509c88f448f121b3885c5fcbea9f15d9efadb5"
     sha256 cellar: :any_skip_relocation, all: "4c61111d4684116bc5b2d5fe52cef541cf20d77bded17b3336d4778adba7e47b"
   end
 

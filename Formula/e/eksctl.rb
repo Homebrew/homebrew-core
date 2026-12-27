@@ -2,17 +2,18 @@ class Eksctl < Formula
   desc "Simple command-line tool for creating clusters on Amazon EKS"
   homepage "https://eksctl.io"
   url "https://github.com/eksctl-io/eksctl.git",
-      tag:      "v0.231.0",
-      revision: "f671416a1ca0f8eb407dd0056de22044283926b2"
+      tag:      "v0.234.0",
+      revision: "b2b0d187ddda4bc531668a97df173bb1bc4d956b"
   license "Apache-2.0"
   head "https://github.com/eksctl-io/eksctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8a182e9644298c2d1e633e14303705cbea402866512fd4840bff6350b8a3b10"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1793ce732f49d2a76a3acb659faf8be551e49d847e1885dde3943dc8b1491ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1945f74d6c24eb2f93a83bb8753cfcf6595a0d665eaa69a784e9a244db67ba4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3f7130236713c29cc8c2215719b466f1bb693b2feb6d097ada426622aad420bb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f0f021f674af45047a705b2f515e8e4e5b659e5864e9f1e450bfb5904ae36102"
+    manifest_sha256 "e3a33cd735785bebe90a4f9e780e8b789804487cc4793a2a0ef4cf9c84eea8de"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f5275de01e089d17b16936d0a5947372981f4eeea9034513700476ac8702860a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61797d7f110d4ea3308f6d4120b23cb2b691724ff2e601a0cd0964ac1a40402b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4384813697f8b75a5edee85f0a6ec4e3c24b9074a1f7af4c9d5e3a0fc0a8bef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e006f461d58be46cc628bea6da060780b4ae48542f1610edf3dcb8df4dc4bd61"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c3c62dd10e41677fd48499f3bc9696b259c25890a33f46181d5b2fd46cc6b65f"
   end
 
   depends_on "go" => :build

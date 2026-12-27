@@ -19,6 +19,7 @@ class Pulsarctl < Formula
   end
 
   bottle do
+    manifest_sha256 "928bce8e86edc72b86ba4fc035fe6aec4388fe70e12f449a61d3306f2d3411e8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "027d9487cd66234456f5bc0421538faef4df88d4d8718eec3aad3645948021a2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "027d9487cd66234456f5bc0421538faef4df88d4d8718eec3aad3645948021a2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "027d9487cd66234456f5bc0421538faef4df88d4d8718eec3aad3645948021a2"

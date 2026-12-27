@@ -1,10 +1,9 @@
 class ClawsMail < Formula
   desc "User-friendly, lightweight, and fast email client"
   homepage "https://www.claws-mail.org/"
-  url "https://www.claws-mail.org/releases/claws-mail-4.4.0.tar.gz"
-  sha256 "642d78309b7b153699c417bcfdf505a735b19c57fd731a0bbb5752ad6adbdb52"
+  url "https://www.claws-mail.org/releases/claws-mail-4.4.1.tar.gz"
+  sha256 "097d568cdd6e6cb52ae6f3efa3ca173b36c4b013c1af0c9fd89de179689c9d77"
   license "GPL-3.0-or-later"
-  revision 3
 
   livecheck do
     url "https://www.claws-mail.org/releases.php"
@@ -12,12 +11,12 @@ class ClawsMail < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "d9db5bd0175507711b16baace6f219a88d1f763673f245a53f889afe18e9055f"
-    sha256 arm64_tahoe:       "2b44bc7b150fb7a1300c1b349215b3ebf27cef545eab1ebf39293cec0111899a"
-    sha256 arm64_sequoia:     "95a87435b43c6b8620f5d6c4af4a882d765c1f4248338f2be61d589866eee6af"
-    sha256 arm64_linux:       "0df7c59a820265bdbc44cc4c560894374a22647360c6945766b9aa8177f562cf"
-    sha256 x86_64_linux:      "184237a3cc59c2084d4148ae844cbfb6dbe0ca986252700988773b8e4076a60c"
+    manifest_sha256 "b55eb45b9ff58a381140a29590faf70ea0b9e24b9e6d21ac42c44a3981d3ea84"
+    sha256 arm64_golden_gate: "4737fe3f49881a80ab6575bf03b3ae94126d3cb7249dfab50e920a2f6ba95839"
+    sha256 arm64_tahoe:       "6ec75e14ebf678e5544adb5c5658a9ef4aed6935f393a5e5f0f6daf2c91119bb"
+    sha256 arm64_sequoia:     "fc66ea1311c5e06e09e78bb59621f0c17cbd89beb00771e09c2ff19383a3f2d9"
+    sha256 arm64_linux:       "1082447477ce5d2f098b510f301b7d9764b9ae56fc0d36b7c0ac05cc3d830cee"
+    sha256 x86_64_linux:      "c4e7f10aee90ddf6e81919d03573393373f703412442fe835c6e7cf6100c9441"
   end
 
   depends_on "pkgconf" => :build

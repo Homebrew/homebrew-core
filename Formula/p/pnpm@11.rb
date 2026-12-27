@@ -1,8 +1,8 @@
 class PnpmAT11 < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://registry.npmjs.org/pnpm/-/pnpm-11.28.12.tgz"
-  sha256 "d0c42f9232c9685056b432f8b07631bbabd245d40ede9a982919c7a7ada40aa7"
+  url "https://registry.npmjs.org/pnpm/-/pnpm-11.29.1.tgz"
+  sha256 "80db3c56a93e915268e9e0f44cf98df41be811a0014bc01bbb9c1a732fc211cf"
   license "MIT"
   compatibility_version 1
 
@@ -14,14 +14,19 @@ class PnpmAT11 < Formula
   end
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "d652c48e2919c0e2238c31e22ca2656762208136b7a1369cdb87d039d18f7cb2"
-    sha256 cellar: :any,                 arm64_tahoe:       "d652c48e2919c0e2238c31e22ca2656762208136b7a1369cdb87d039d18f7cb2"
-    sha256 cellar: :any,                 arm64_sequoia:     "d652c48e2919c0e2238c31e22ca2656762208136b7a1369cdb87d039d18f7cb2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8d3eb2ec6efa6c0cd4c658f5e9cc431e23f147ba88e95b1fbd026eab3cc7fda4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8d3eb2ec6efa6c0cd4c658f5e9cc431e23f147ba88e95b1fbd026eab3cc7fda4"
+    manifest_sha256 "59e590880c29255e913aaeb36b1c910f8d653f1c9eb2ecd2effe52db652494ed"
+    sha256 cellar: :any,                 arm64_golden_gate: "f7502379423f21e21f4502f64243f0227e5f6ac08b25396c856d13dd7381a6d9"
+    sha256 cellar: :any,                 arm64_tahoe:       "f7502379423f21e21f4502f64243f0227e5f6ac08b25396c856d13dd7381a6d9"
+    sha256 cellar: :any,                 arm64_sequoia:     "f7502379423f21e21f4502f64243f0227e5f6ac08b25396c856d13dd7381a6d9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "673352c5c6b6247573eb376cf430eeb2b70c713782ccb14c8654097c3f5259b5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "673352c5c6b6247573eb376cf430eeb2b70c713782ccb14c8654097c3f5259b5"
   end
 
   keg_only :versioned_formula
+
+  # https://github.com/pnpm/pnpm/blob/main/SECURITY.md
+  deprecate! date: "2027-04-30", because: :unsupported
+  disable! date: "2028-04-30", because: :unsupported
 
   depends_on "node" => [:build, :test]
 

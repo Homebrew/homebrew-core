@@ -1,8 +1,8 @@
 class Meilisearch < Formula
   desc "Ultra relevant, instant and typo-tolerant full-text search API"
   homepage "https://docs.meilisearch.com/"
-  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.57.0.tar.gz"
-  sha256 "efe82a64d647e4959729306c3cee50c0b08f3bcbd72785c67cd55ea189fbd0ad"
+  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.60.2.tar.gz"
+  sha256 "ca1e1a641bc5d69f45d732c1f8ee834a1efe2ebb8417004e3aa54003c3a00cc9"
   license "MIT"
   head "https://github.com/meilisearch/meilisearch.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Meilisearch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f49561af7c6b98dbc03a0e481f6cc0ee15e8c2f5d064dc843abb33aad32f1c59"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73758f5770ea575252339eb363d6984cc6d540d09937c6d2855f4c8d005f4a99"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d62c6bcaade69e855589ac9239eaa36d17e58e6b8cf925a532b23c722a21521"
-    sha256 cellar: :any,                 arm64_linux:       "7e173a9523fda9bb588429f5828c6f7c94cfea73a471df047da4e4c7ffa9c81b"
-    sha256 cellar: :any,                 x86_64_linux:      "9018c4ee6b7f6c38cced0b87295f2f0bb63bfd325b44138e19bf41114e81cb05"
+    manifest_sha256 "75a95630a92474cc93353f2a32c982823fd295ee733086f098ae29530aea1f37"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb207aeb7b98ac2752eaee759bf124838803065256543e97eb85b279c41c88a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "894ce9779ea87812c06f21ba366e3f8126aa81882eafb463ea51a288e345bea5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80968e6cd9eaa6ef1ab79eed717078b68b072030b1dbc470fcb5b64ded105f05"
+    sha256 cellar: :any,                 arm64_linux:       "679e1bb3617754a5b00952dd1c387c22ea375e59625733d07f3d8d668a65cf10"
+    sha256 cellar: :any,                 x86_64_linux:      "4d5d82ccb76be154006345346238b30a96550152461e53f3fdfeb8335dfebd6b"
   end
 
   depends_on "rust" => :build
@@ -41,8 +42,9 @@ class Meilisearch < Formula
 
   test do
     port = free_port
-    spawn bin/"meilisearch", "--http-addr", "127.0.0.1:#{port}"
-    output = shell_output("curl --silent --retry 5 --retry-connrefused 127.0.0.1:#{port}/version")
-    assert_match version.to_s, output
+    with_test_process(bin/"meilisearch", "--http-addr", "127.0.0.1:#{port}") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused 127.0.0.1:#{port}/version")
+      assert_match version.to_s, output
+    end
   end
 end

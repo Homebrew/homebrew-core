@@ -19,6 +19,7 @@ class EvilHelix < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "31f7cfc333fc45faa5e624be8fb11a8c9cb60a56d17a05d262a5c64a26ab281f"
     sha256 cellar: :any, arm64_golden_gate: "fa2eb1968aeba1afd29b1ca4d2dbb2e3405e9cf4232cfb896ac8f46e8a69cb36"
     sha256 cellar: :any, arm64_tahoe:       "6af5528b5378995f37aa0f49096968400036469e0d0b8281d891e7fb4279a058"
     sha256 cellar: :any, arm64_sequoia:     "828a3f90d5df9d7b1c23ddff5e90332a17f6643bf41f45150e7346b75865368d"
@@ -30,6 +31,10 @@ class EvilHelix < Formula
 
   conflicts_with "helix", because: "both install `hx` binaries"
   conflicts_with "hex", because: "both install `hx` binaries"
+
+  # Build needs to git clone all grammars defined in:
+  # https://github.com/usagi-flow/evil-helix/blob/main/languages.toml
+  allow_network_access! :build
 
   def install
     ENV["HELIX_DEFAULT_RUNTIME"] = libexec/"runtime"
@@ -43,9 +48,6 @@ class EvilHelix < Formula
   end
 
   test do
-    file = "https://raw.githubusercontent.com/usagi-flow/evil-helix/refs/tags/release-#{version}/Cargo.toml"
-    version = shell_output("curl #{file}")&.gsub!(/.0$/i, "")
-    assert_match version.to_s, shell_output("#{bin}/hx --version")
     assert_match "✓", shell_output("#{bin}/hx --health")
   end
 end

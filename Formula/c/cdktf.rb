@@ -8,6 +8,7 @@ class Cdktf < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "0c1dc4af8e3a327d048b2591057b71dfeea54070afff30911ef8dc0dcc42e5f6"
     sha256 cellar: :any,                 arm64_golden_gate: "70678d7b7907c4f843befe2cc2d96aa59bb2a416a48fd1b2541aecef7379119c"
     sha256                               arm64_tahoe:       "0e40207364977f0eb648b11eae2b766f395a8b6dbaf680eecd2cb801b84ef05e"
     sha256                               arm64_sequoia:     "d2628c7283e20253e054eaeb7fafda0ccfdea6ccebe1f669ba298c856df85e7a"
@@ -33,6 +34,8 @@ class Cdktf < Formula
   fails_with :clang do
     build 1699
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args(ignore_scripts: false)

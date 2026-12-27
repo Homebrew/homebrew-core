@@ -1,8 +1,8 @@
 class Nextflow < Formula
   desc "Reproducible scientific workflows"
   homepage "https://nextflow.io"
-  url "https://github.com/nextflow-io/nextflow/archive/refs/tags/v26.10.6.tar.gz"
-  sha256 "71f65630dd3d6f205724956ec8d86cfc34fa42ee6b82ffe56980b2488631cb17"
+  url "https://github.com/nextflow-io/nextflow/archive/refs/tags/v26.10.9.tar.gz"
+  sha256 "c178286d03af4d7433d80acecc1d3515d25efe1e9b2591d11c5dae46d375a4ef"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,12 @@ class Nextflow < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f7ef6d0f2afcbbda3062794373ea8f5b8282ca41d010012f3c7ca4c78da26ddb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75a03c207097b0359d7bf7a57c0140157d6fcbbbe17a03af2094f1b40047f888"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "532938eba78f01525e51e19c774cc3fe30d1f5f1284a3233956c79535046ae4a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c66263ed2c9f4724104c4e79f2d1d9a65696dea22c91f9e9efdce70eea72ce31"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ada8dd9536d3e03b9397f7f717471b57bc94e0304bdb055bcdd2a05a0ca2238d"
+    manifest_sha256 "a9c731e673fb405c1d115d568b2a5ce6972636c2162109a2923f38c9a571f13a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b8804a302eb828c1b25a9d30a34320ccb6173e16d9a888e51160f34d5baa821e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "341744d48d47918abc953a3eed55897bf23c8c3545b22bcea29d9af0ed915ed4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0f1effcd3f1b7b3b1aff4d193ce8adaa9cecbd959c0f1dd1e3bf17abc96b016"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6e83822db1cbd80b4229384371b5bcbc0ba25acc258927c63ce901b5090c4264"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "56bc8999691407ad68367497aed43a285a75deb92be2f49f44031ad13bf06028"
   end
 
   depends_on "gradle" => :build
@@ -23,6 +24,8 @@ class Nextflow < Formula
   # "Java 17 (or later, up to 26)" and fails with "Unsupported class file major version 71".
   # https://www.nextflow.io/docs/latest/install.html#requirements
   depends_on "openjdk@25"
+
+  allow_network_access! :build
 
   def install
     ENV["BUILD_PACK"] = "1"

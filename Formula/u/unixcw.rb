@@ -6,6 +6,7 @@ class Unixcw < Formula
   license "GPL-2.0-or-later"
 
   bottle do
+    manifest_sha256 "47d3253a88b106c4c9916aac13085a75d25d5ad6309246c1e9b3a3997a577455"
     sha256 arm64_golden_gate: "d7a1cb5967986fb0e6320f923ed328050abf0285ef71378cd8dbbc10abae3e6f"
     sha256 arm64_tahoe:       "079ba0cf3e728c0993e9ee256e112015ec6402d2017321d583c62a2b3db0a360"
     sha256 arm64_sequoia:     "d6cde37df3ce08b46974eb3bdb53408e83e38f4a8659841f4390ae9523dfe205"
@@ -36,7 +37,7 @@ class Unixcw < Formula
     # Load PulseAudio by absolute path and use a clock that exists on macOS.
     # Both changes submitted upstream: https://sourceforge.net/p/unixcw/tickets/3/
     inreplace "src/libcw/libcw_pa.c", '"libpulse-simple.so.0"',
-              "\"#{formula_opt_lib("pulseaudio")/shared_library("libpulse-simple", 0)}\""
+              "\"#{formula_opt_lib("pulseaudio")}/#{shared_library("libpulse-simple", 0)}\""
     ENV.append_to_cflags "-DCLOCK_BOOTTIME=CLOCK_MONOTONIC" if OS.mac?
 
     system "./configure", "--disable-xcwcp", "--disable-static", *std_configure_args

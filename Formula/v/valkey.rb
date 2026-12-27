@@ -1,8 +1,8 @@
 class Valkey < Formula
   desc "High-performance data structure server that primarily serves key/value workloads"
   homepage "https://valkey.io"
-  url "https://github.com/valkey-io/valkey/archive/refs/tags/9.1.3.tar.gz"
-  sha256 "184e34ed2d9b51879b682b5b15205e2b9d677c60280e3cb453be8f520d04e293"
+  url "https://github.com/valkey-io/valkey/archive/refs/tags/9.2.2.tar.gz"
+  sha256 "3f9c5968701a17f16497f77396e2d1ea658c65533a455a0584d7d93fb6c072c8"
   license all_of: [
     "BSD-3-Clause",
     "BSD-2-Clause", # deps/jemalloc, deps/linenoise, src/lzf*
@@ -14,11 +14,12 @@ class Valkey < Formula
   head "https://github.com/valkey-io/valkey.git", branch: "unstable"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "bf1d6cf0f83558024ff7c2e8bd47b0ad9bab6b833e30d2d6591c356386127f97"
-    sha256 cellar: :any, arm64_tahoe:       "7750c1dda4336e76ee0392f8d70a25574456cb63ac9edd69cef4e659601c4713"
-    sha256 cellar: :any, arm64_sequoia:     "06a7170e3c0c86884b25578bcb083b68bc47715c5e5ee4ce31e8b95311e22027"
-    sha256 cellar: :any, arm64_linux:       "8fb34f24c8e09d0060dbb860f5fc826ccb8fd20b2335a6a43d640ed82fae4bf1"
-    sha256 cellar: :any, x86_64_linux:      "e509dc1946dd3c33bd0bdc6c50788fffb4821fcfc510f46b838d0970b79b095b"
+    manifest_sha256 "fb96d905a6bc0c954faf7f264e94915bdb6d7e01acecaefe8df7c300e9111569"
+    sha256 cellar: :any, arm64_golden_gate: "ed8839029a5f219fc54bdca5a470c6f6871590a57b7ad3a2e702beb5e69ca66d"
+    sha256 cellar: :any, arm64_tahoe:       "1abcad73204563948fbc6c208557c216f845882aabee029781fe86313b63e525"
+    sha256 cellar: :any, arm64_sequoia:     "55069981c7c8168ac9fc0ca58939fe10a33b572d618b91cf9e2fc941f0b51115"
+    sha256 cellar: :any, arm64_linux:       "2e94092a9b81a0d0be604bceb8902a6a45e9b506765fd80a0d7a304ca189d723"
+    sha256 cellar: :any, x86_64_linux:      "16cba5bf95038a389c46bad33d4561b7b1583c3f4c79af32656e7c99fe75544d"
   end
 
   depends_on "openssl@4"
@@ -53,6 +54,6 @@ class Valkey < Formula
 
   test do
     system bin/"valkey-server", "--test-memory", "2"
-    %w[run db/valkey log].each { |p| assert_path_exists var/p, "#{var/p} doesn't exist!" }
+    %w[run db/valkey log].each { |p| assert_path_exists var/p, "#{var}/#{p} doesn't exist!" }
   end
 end

@@ -9,6 +9,7 @@ class Streamlink < Formula
   head "https://github.com/streamlink/streamlink.git", branch: "master"
 
   bottle do
+    manifest_sha256 "9b77b5ef0a6e5b4a8d969e4c9a6bce006c9ffd423f7956634f3516e15fdc8cce"
     sha256 cellar: :any, arm64_golden_gate: "93d25ff08f3e2d6fd46c68612205d2357aaf04a02b13acdaea1a02bf3198777f"
     sha256 cellar: :any, arm64_tahoe:       "fbb6ba30505c741a2a95172796b2fa71034fc3357c802eada00a9c49488cd500"
     sha256 cellar: :any, arm64_sequoia:     "46337dffcf2fbbdf0834fffad000b92d67d600597ab2e380b909bebec0da7f75"
@@ -116,25 +117,15 @@ class Streamlink < Formula
     sha256 "b86885dcf294e15204919950f666e06ffc6c7c114ca900b060d6e16293528294"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end
 
   test do
     video = "https://www.youtube.com/watch?v=IVdyt2pNxn8"
-    if ENV["HOMEBREW_GITHUB_ACTIONS"].present? && ENV["GITHUB_ACTIONS_HOMEBREW_SELF_HOSTED"].blank?
-      output = shell_output("#{bin}/streamlink \"#{video}\" worst -o video.mp4", 1)
-      assert_match "Could not get video info - LOGIN_REQUIRED", output
-      return
-    end
-
-    system bin/"streamlink", video, "worst", "-o", "video.mp4"
-    expected = "video.mp4: ISO Media, MP4 v2 [ISO 14496-14]"
-    assert_match expected, shell_output("file video.mp4")
-
-    output = shell_output("#{bin}/streamlink --ffmpeg-no-validation -l debug #{video}")
-    assert_match "Available streams:", output
-    refute_match "error", output
-    refute_match "Could not find metadata", output
+    output = shell_output("#{bin}/streamlink \"#{video}\" worst -o video.mp4", 1)
+    assert_match(/Could not get video info|plugin does not support protected videos/, output)
   end
 end

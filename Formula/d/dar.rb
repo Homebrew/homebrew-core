@@ -11,6 +11,7 @@ class Dar < Formula
   end
 
   bottle do
+    manifest_sha256 "a622952e3f13f9815a51d76cbc54d8d349b655475abed9813eea7c7741127efa"
     sha256 arm64_golden_gate: "97ee70f02b438b66c7e7eaba54063d449f1c325cb09f9452187b5f6a499ca0e9"
     sha256 arm64_tahoe:       "dbda0b52b4e634a5c7ab4c7d03c816d19d89b46b994089a498c6342e2d326ef2"
     sha256 arm64_sequoia:     "dee1f6da3622811ddbeaf46fcd0e327b3f58676579549c85145ab65d91222bd1"

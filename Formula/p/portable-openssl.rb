@@ -3,8 +3,8 @@ require File.expand_path("../../Abstract/portable-formula", __dir__)
 class PortableOpenssl < PortableFormula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-4.0.3/openssl-4.0.3.tar.gz"
-  sha256 "325b5c806167c13b40b1ffeadfe0248197c00eccc4cf123ec1e28d2d2fd216d9"
+  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz"
+  sha256 "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -27,13 +27,22 @@ class PortableOpenssl < PortableFormula
 
   resource "cacert" do
     # https://curl.se/docs/caextract.html
-    url "https://curl.se/ca/cacert-2026-10-20.pem"
-    sha256 "796f1389bfea13c0ed78f663b765baaff54a508e5483786bd6ece73c5e3e3cbe"
+    url "https://curl.se/ca/cacert-2026-12-03.pem"
+    sha256 "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12"
 
     livecheck do
       url "https://curl.se/docs/caextract.html"
       regex(/href=.*?cacert[._-](\d{4}-\d{2}-\d{2})\.pem/i)
     end
+  end
+
+  # Fix build with older glibc, where `strncmp` is a function-like macro.
+  # Remove with the next release.
+  patch do
+    url "https://github.com/openssl/openssl/commit/614dc05eb9dce04002ebff73148bc59ef885296c.patch?full_index=1"
+    sha256 "052b9801c3786ace26c6863b2066f1a33472c6f347883713311e92be3417fc4e"
+    type :backport
+    resolves "https://github.com/openssl/openssl/issues/34131"
   end
 
   def openssldir

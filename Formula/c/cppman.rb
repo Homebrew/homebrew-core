@@ -10,6 +10,7 @@ class Cppman < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "bcc9b3ce60e8d19c2c9f62046e179927e00bf3b58a23f2821b1da9aae45ddc69"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c0753f3c0011f608d95c1f9b45f6ecaf0061da6aae053d40bd43db921049ba5c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "067845e68c81d2428eec951a67388cc308b3aff83557a93161638c67ff34757c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dcfe857c334c4352da0039bc7cca8bef7fd82da434850f365441f08380554ab2"
@@ -81,6 +82,8 @@ class Cppman < Formula
     url "https://files.pythonhosted.org/packages/0b/02/ae6ceac1baeda530866a85075641cec12989bd8d31af6d5ab4a3e8c92f47/webencodings-0.5.1.tar.gz"
     sha256 "b36a1c245f2d304965eb4e0a82848379241dc04b865afcc4aab16748587e1923"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

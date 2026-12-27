@@ -3,10 +3,9 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-3.9.tar.bz2"
-  sha256 "812ab3575cae13dd6faad96e4d932797a7a71a84480a1eacbb874f2ebafc7c69"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.6.tar.bz2"
+  sha256 "5b618a09ac9b23f527c7f59d93a624fc2727a45f34510928b60781037265937e"
   license "LGPL-3.0-or-later"
-  revision 1
 
   livecheck do
     url "https://downloads.skewed.de/graph-tool/"
@@ -14,11 +13,12 @@ class GraphTool < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "f005f71d159c33828d4fa3e434017df5e3bf1e53c852adfdbd8ecdf096447748"
-    sha256 arm64_tahoe:       "696b68b78a4ad4a66b6b723e9be9d4cdae41335517d67957e01395c585737759"
-    sha256 arm64_sequoia:     "6bd9993eb0f9dd84bb5d913cc9b75a73080741b0c8bf80bb21d284858d5689ed"
-    sha256 arm64_linux:       "d5e5f094002d172ee1cfd8b620b71729304e792635d39118490a900ee1ffc241"
-    sha256 x86_64_linux:      "0d6e3f45dc72551d76afd7de96139a2d7be22fa927ee53254616be7434ae2fb3"
+    manifest_sha256 "686807b6e5e87f22ca077f693cb7eb6498212c2855dd5414d39dda73ecbd7ef7"
+    sha256 arm64_golden_gate: "f0d2bcd82c8ac040d08ce76552a5f0680e3cf1eed073af981fa477f93a0d1fc9"
+    sha256 arm64_tahoe:       "f1c9132ffdf63f7111e4270b03426fa862ddd32d1d7a4e37066e3d7a0624b9ef"
+    sha256 arm64_sequoia:     "f02acad23314d2bfb07338cb298e732bd9057a60dc19f34fb6c0a65949a59e50"
+    sha256 arm64_linux:       "f9fbf4f8db3e0302ca0d888f38de6e7c2ed8b8ab60bf279e80d8ac4087a73af1"
+    sha256 x86_64_linux:      "00677c82fdcbc7c7a4e1103399d557ce2659db6c9ce77bfa95ea41fa3694624b"
   end
 
   depends_on "cgal" => :build
@@ -32,18 +32,19 @@ class GraphTool < Formula
 
   depends_on "boost"
   depends_on "boost-python3"
+  depends_on "cairo"
   depends_on "cairomm"
   depends_on "gmp"
   depends_on "numpy" => :no_linkage
   depends_on "python@3.15"
   depends_on "scipy" => :no_linkage
+  depends_on "xz"
   depends_on "zstd"
 
   uses_from_macos "expat", since: :sequoia
 
   on_macos do
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 2100
-    depends_on "cairo"
     depends_on "libomp"
     depends_on "libsigc++"
   end
@@ -66,9 +67,11 @@ class GraphTool < Formula
                 extra_packages: "zstandard"
 
   resource "zstandard" do
-    url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
-    sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
+    url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
+    sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
+
+  deny_network_access!
 
   def install
     venv = virtualenv_create(libexec, python3)
@@ -92,10 +95,11 @@ class GraphTool < Formula
     # > Enforce -O3. It makes a substantial difference, e.g. 12x speed improvement over -O2 in benchmarks.
     ENV.O3
 
+    boost_python = python3.basename.to_s.delete(".")
     args = %W[
       PYTHON=#{python3}
-      --with-python-module-path=#{prefix/Language::Python.site_packages(python3)}
-      --with-boost-python=boost_#{python3.basename.to_s.delete(".")}
+      --with-python-module-path=#{prefix}/#{Language::Python.site_packages(python3)}
+      --with-boost-python=boost_#{boost_python}
       --with-boost-libdir=#{formula_opt_lib("boost")}
       --with-boost-coroutine=boost_coroutine
       --disable-silent-rules
@@ -114,7 +118,7 @@ class GraphTool < Formula
         brew install gtk+3 py3cairo pygobject3 python-matplotlib
 
       If you want zstd decompression, you can use the bundled Python package, e.g.
-        export PYTHONPATH="#{opt_libexec/Language::Python.site_packages(python3)}"
+        export PYTHONPATH="#{opt_libexec}/#{Language::Python.site_packages(python3)}"
     EOS
   end
 

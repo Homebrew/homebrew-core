@@ -4,15 +4,15 @@ class Mosh < Formula
   url "https://github.com/mobile-shell/mosh/releases/download/mosh-1.4.0/mosh-1.4.0.tar.gz"
   sha256 "872e4b134e5df29c8933dff12350785054d2fd2839b5ae6b5587b14db1465ddd"
   license "GPL-3.0-or-later"
-  revision 43
+  revision 45
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_golden_gate: "2a6fda6cadc30f71c946cdd175d673bac2a3a66da8defd0f59eaf74738e4388c"
-    sha256 cellar: :any, arm64_tahoe:       "bb486005805a4fddce729231b85fad256120c0851313a085d44843f2a6a6d3ec"
-    sha256 cellar: :any, arm64_sequoia:     "b1c2a786c156c761f2073900233edc9ca87b1d246dd7323c882736aa559ff45d"
-    sha256 cellar: :any, arm64_linux:       "fdcf721b9b2f4c67f4fc78d8244f3974e40bd544fe8bd1d672a2b782c64292e9"
-    sha256 cellar: :any, x86_64_linux:      "1341fb3a61915fd3d68bf70cd182f243d74db62d7bd9d94dc4914a8ce686f242"
+    manifest_sha256 "5fe5860d1bd7daac824b7f30dbf83f0d07e0b0dd107dc669de7ea1cab0d6c3c3"
+    sha256 cellar: :any, arm64_golden_gate: "b2d75c6516a4ab8534fcf973815fdb5f42853a3243b73097571d4add6408e6ad"
+    sha256 cellar: :any, arm64_tahoe:       "97febf36e496bcafcc2de41ec821f70ca034321af024b3a7b96e2722dbc1807b"
+    sha256 cellar: :any, arm64_sequoia:     "5f962e30e0c1d9f57c9d2629dc10e00076ce0e39ce718317ea6034d4687c68a8"
+    sha256 cellar: :any, arm64_linux:       "4cf5376c4c392097db1b5d219ba73775bc2ce2cfcafc22103e05e285d2258814"
+    sha256 cellar: :any, x86_64_linux:      "2231d94bbc5fac9d9fe242a542cb256661ae1e2446eecea76a000f9441201457"
   end
 
   head do

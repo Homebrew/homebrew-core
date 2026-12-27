@@ -1,18 +1,19 @@
 class Uv < Formula
   desc "Extremely fast Python package installer and resolver, written in Rust"
   homepage "https://docs.astral.sh/uv/"
-  url "https://github.com/astral-sh/uv/archive/refs/tags/0.13.9.tar.gz"
-  sha256 "66b26bd860dd35790bd7e3b721bbb3d39451cb18e3ff25fb0557d25a26f06c00"
+  url "https://github.com/astral-sh/uv/archive/refs/tags/0.14.0.tar.gz"
+  sha256 "7104c5c72c4d820f0f17827185eeae6e49130c734ee216d57f9dac8366ec0d45"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bbf4fb54601255bb9584ec1eef7c9d758928b40d35903df6e35f946a909fb84"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "11a752eee21fe112d1804539489eeb538671aea1e42b05ec45fd86bc84c661e8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c6bbf47ff8dffbbb07f1b991231beffff1161c11921b6aec37407aa35c350bf"
-    sha256 cellar: :any,                 arm64_linux:       "a1d879f9bcfbcb4647c8aa80c4beeb565bb1b61077e4714fe73f243d734f4b14"
-    sha256 cellar: :any,                 x86_64_linux:      "40f784e4aa2ec9ca7728958f3a19b6d5d7923faeda16bded8dd8b8ffdbf65263"
+    manifest_sha256 "fdedaa0050a801402acd6ada7f8ee7d8f8eb3685996ec74404722ce0e3a5160e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "55e609da6436e7a1624f5cd6e058f61df738efbe58765368c3892f6b0c23a187"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e79e45aab96699a7cea4497e27c661f6d4c42c5bc1892c027f0887288a48c8c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30c2ad7d918d8af461b79a2396235ca1448cd81aee5da69fedd0859a49d92e9b"
+    sha256 cellar: :any,                 arm64_linux:       "09a8fc069e71f9633ca323ae3fd5e7d85246ca1e0533d9c501d914ce2aef0953"
+    sha256 cellar: :any,                 x86_64_linux:      "ee91e2641afc9b7dcb7ccb4966f371cc97d9297b4be11643eb149e51cd77f2da"
   end
 
   depends_on "pkgconf" => :build

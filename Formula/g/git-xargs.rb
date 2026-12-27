@@ -12,6 +12,7 @@ class GitXargs < Formula
   end
 
   bottle do
+    manifest_sha256 "ebea60efcfce1e4d095adf8b3d11383c3b63e19cef7ba249cc237fcd0bfaa074"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c608728122c94c773a30f08b805e7ca7818e2186a18ec2527b887b3bd85816e4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c608728122c94c773a30f08b805e7ca7818e2186a18ec2527b887b3bd85816e4"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c608728122c94c773a30f08b805e7ca7818e2186a18ec2527b887b3bd85816e4"

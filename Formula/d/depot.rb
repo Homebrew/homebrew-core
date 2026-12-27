@@ -1,8 +1,8 @@
 class Depot < Formula
   desc "Build your Docker images in the cloud"
   homepage "https://depot.dev/"
-  url "https://github.com/depot/cli/archive/refs/tags/v2.103.28.tar.gz"
-  sha256 "e99e6f3ad494add2e772dd6125048523c07f5361ec5d0ccad60e40d32cbfdd78"
+  url "https://github.com/depot/cli/archive/refs/tags/v2.103.55.tar.gz"
+  sha256 "2be870f6c63ec5e585b6f374fc14b5d358760062b1a465bf9e68bda20f96ca59"
   license "MIT"
   head "https://github.com/depot/cli.git", branch: "main"
 
@@ -14,11 +14,12 @@ class Depot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eee0d1cacc72d23089e0498d3081c28a1bc8f7266992c8cd93bb382170c703b4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eee0d1cacc72d23089e0498d3081c28a1bc8f7266992c8cd93bb382170c703b4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eee0d1cacc72d23089e0498d3081c28a1bc8f7266992c8cd93bb382170c703b4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "233bfe1a48af68f321204cd40bb59030e1d1e7b7e80964b43c2595a15ae8415d"
-    sha256 cellar: :any,                 x86_64_linux:      "aebf8a1d48bbd34ad8c85a664d6b4f408ec137cde84ca08948f2b320adf550d3"
+    manifest_sha256 "905fcc250db746ea06d593135beae5d70be1feab220945bb0943a0898f638273"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "780b4f88085ab6cc5555d9ec0691203845d04f4ac577da8072d3389639d37934"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "780b4f88085ab6cc5555d9ec0691203845d04f4ac577da8072d3389639d37934"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "780b4f88085ab6cc5555d9ec0691203845d04f4ac577da8072d3389639d37934"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b95c85c280e2cf027de7423d0e7103f80873ba16068719313d8f03d2f8e686b7"
+    sha256 cellar: :any,                 x86_64_linux:      "3d02e5108a0b18c20ed92daf2af5e5f00d486f48844b47b1ac34d6de2745d52e"
   end
 
   depends_on "go" => :build

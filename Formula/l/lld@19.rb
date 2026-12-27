@@ -13,6 +13,7 @@ class LldAT19 < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "a21d4adf96ec0e437b67abd2f046386ee65d3dc333b62bc4a904539a2c1dd895"
     sha256 cellar: :any,                 arm64_golden_gate: "66194715013e326b9985c0a437772a37e62145567d3894636ee2fabc5fa896eb"
     sha256 cellar: :any,                 arm64_tahoe:       "9ddd9901b7878ee213380fac1b20ea3623f69071bda4d78582762434604c21d6"
     sha256 cellar: :any,                 arm64_sequoia:     "91bf5d8928c18a461e1b3223513526b176194a7873597eaf21298aee1fc1510a"
@@ -32,9 +33,11 @@ class LldAT19 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     rpaths = [rpath]
-    rpaths << formula_opt_lib("llvm@19").to_s if OS.linux?
+    rpaths << dep("llvm").opt_lib.to_s if OS.linux?
 
     system "cmake", "-S", "lld", "-B", "build",
                     "-DBUILD_SHARED_LIBS=ON",

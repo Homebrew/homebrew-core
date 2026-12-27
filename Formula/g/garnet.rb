@@ -1,8 +1,8 @@
 class Garnet < Formula
   desc "High-performance cache-store"
   homepage "https://microsoft.github.io/garnet/"
-  url "https://github.com/microsoft/garnet/archive/refs/tags/v2.2.13.tar.gz"
-  sha256 "3a6616b044b199c6b798dc34e16a6cbca34567de8f6520fc9cfafb8169fe8015"
+  url "https://github.com/microsoft/garnet/archive/refs/tags/v2.2.15.tar.gz"
+  sha256 "d6368eda8bd1342a1daa21dc2df8831250d5f8ae47fef04426b61498767469e2"
   license "MIT"
 
   livecheck do
@@ -11,11 +11,12 @@ class Garnet < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "1594447aff185207e52f78ef9bbbc320c1bacff5cec4a3f56570c8323a7b8937"
-    sha256 cellar: :any, arm64_tahoe:       "a146bc893c19e0c2d568b3055b82b4344a5ffbda506af75162068bc618e60c9e"
-    sha256 cellar: :any, arm64_sequoia:     "434a87822bd64dfc0b374104ce45f7285330cbd96f136d7be91c30f85b1b2c10"
-    sha256 cellar: :any, arm64_linux:       "d5a95bb47da1d25f646eebefb755bb2bf5764af0144f325b08a3857d0fd74f1b"
-    sha256 cellar: :any, x86_64_linux:      "e7dfc6e591ea16a434441c60158273fce6dfba7db932249eabda9b64e88abbe6"
+    manifest_sha256 "bb9487cc1d02eef0619823a5ab317c270bf357f2c0c2171c3e422905699feafc"
+    sha256 cellar: :any, arm64_golden_gate: "abc6f9a9787d9c3b4b8737a01fa302359b6e494afd83d485c9c326b0a1dce8b9"
+    sha256 cellar: :any, arm64_tahoe:       "92aabb4da56f95a124f48e130ba8c01b7a3bf47fc0413fcd75a8f0f00000095b"
+    sha256 cellar: :any, arm64_sequoia:     "52b91f4ca92419e44dc810fe4b5d33f9fb5676184052c78213b8b457ee899b0d"
+    sha256 cellar: :any, arm64_linux:       "c41cbb04f82bf532f5ad20ce1cc4a03facf447c5b057286a21d2ff8a474d6598"
+    sha256 cellar: :any, x86_64_linux:      "567bbed29c0d321ed2f0a3d3e82b5580603818048bc186e0c1f4dc016b2c952b"
   end
 
   depends_on "rust" => :build
@@ -28,17 +29,9 @@ class Garnet < Formula
     depends_on "libaio"
   end
 
-  # Keep using Garnet's stream adapter when .NET defines the same type name.
-  patch do
-    url "https://github.com/microsoft/garnet/commit/3b7fa55c398b396d6eaf26c8b22df57d2475936a.patch?full_index=1"
-    sha256 "5ac2fdce31dc5e47add3694993459c287f5dece20c26d951185ed3e5cefac26c"
-    type :unofficial
-    resolves "https://github.com/microsoft/garnet/pull/2385"
-  end
-
   allow_network_access! :test
 
-  def dotnet = deps.find { |d| d.name.match?(/^dotnet(@\d+)?$/) }.to_formula
+  def dotnet = dep("dotnet").to_formula
 
   def fetch
     # .NET named mutexes need `XDG_RUNTIME_DIR` (or `USER`) on Linux, which build containers may lack
@@ -65,7 +58,8 @@ class Garnet < Formula
     rm_r Dir["libs/native/bftree-garnet/runtimes/*"]
 
     # The device csproj ships every prebuilt runtime it finds, so drop the ones we can't use
-    native_rid = ("linux-#{Hardware::CPU.arm? ? "arm64" : "x64"}" if OS.linux?)
+    target_arch = Hardware::CPU.arm? ? "arm64" : "x64"
+    native_rid = ("linux-#{target_arch}" if OS.linux?)
     device_runtimes = buildpath/"libs/storage/Tsavorite/cs/src/core/Device/runtimes"
     device_runtimes.each_child { |rid| rm_r(rid) if rid.basename.to_s != native_rid }
 
@@ -110,12 +104,11 @@ class Garnet < Formula
     ENV["DOTNET_USE_POLLING_FILE_WATCHER"] = "1" if OS.mac?
 
     port = free_port
-    fork do
-      exec bin/"GarnetServer", "--port", port.to_s
-    end
-    sleep 3
+    with_test_process(bin/"GarnetServer", "--port", port.to_s) do
+      sleep 3
 
-    output = shell_output("#{formula_opt_bin("valkey")}/valkey-cli -h 127.0.0.1 -p #{port} ping")
-    assert_equal "PONG", output.strip
+      output = shell_output("#{formula_opt_bin("valkey")}/valkey-cli -h 127.0.0.1 -p #{port} ping")
+      assert_equal "PONG", output.strip
+    end
   end
 end

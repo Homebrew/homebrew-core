@@ -10,6 +10,7 @@ class PerlDbdMysql < Formula
   head "https://github.com/perl5-dbi/DBD-mysql.git", branch: "master"
 
   bottle do
+    manifest_sha256 "ba2778065b50339a64f7b49d461c68ede032100ac91e928a30f6e746a59827d3"
     sha256 cellar: :any, arm64_golden_gate: "05199c71ae2bc27bbc225029a14f7a93496023fce856841c3e62b979cf97306c"
     sha256 cellar: :any, arm64_tahoe:       "4e6bf13b65ca2a5f764b27946fb7810c5ef9eef5fdeb97b55e7e5dfb04d31c0b"
     sha256 cellar: :any, arm64_sequoia:     "48a49b9a8bd7c5870b43539ba2a749f100e4f31c859ce66d432bdb864aca448c"
@@ -39,13 +40,19 @@ class PerlDbdMysql < Formula
     end
   end
 
+  allow_network_access! :test
+
   def install
     ENV.prepend_create_path "PERL5LIB", buildpath/"build_deps/lib/perl5"
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
 
     resources.each do |r|
       r.stage do
-        install_base = (r.name == "Devel::CheckLib") ? buildpath/"build_deps" : libexec
+        install_base = if r.name == "Devel::CheckLib"
+          buildpath/"build_deps"
+        else
+          libexec
+        end
         system "perl", "Makefile.PL", "INSTALL_BASE=#{install_base}", "INSTALLMAN1DIR=none", "INSTALLMAN3DIR=none"
         system "make", "install"
       end
@@ -70,7 +77,11 @@ class PerlDbdMysql < Formula
   end
 
   test do
-    perl = OS.mac? ? "/usr/bin/perl" : formula_opt_bin("perl")/"perl"
+    perl = if OS.mac?
+      "/usr/bin/perl"
+    else
+      formula_opt_bin("perl")/"perl"
+    end
     port = free_port
     socket = testpath/"mysql.sock"
     mysql = Formula["mysql"]
@@ -106,13 +117,13 @@ class PerlDbdMysql < Formula
     PERL
 
     system mysql.bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(mysql.bin/"mysqld", *mysqld_args)
-    with_env(PERL5LIB: libexec/"lib/perl5") do
-      sleep 5
-      assert_equal "1,Tim\n2,Jochen\n", shell_output("#{perl} test.pl")
+    with_test_process(mysql.bin/"mysqld", *mysqld_args) do
+      with_env(PERL5LIB: libexec/"lib/perl5") do
+        sleep 5
+        assert_equal "1,Tim\n2,Jochen\n", shell_output("#{perl} test.pl")
+      end
     ensure
       system mysql.bin/"mysqladmin", "--port=#{port}", "--socket=#{socket}", "--user=root", "--password=", "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

@@ -7,6 +7,7 @@ class Bpftop < Formula
   head "https://github.com/jfernandez/bpftop.git", branch: "main"
 
   bottle do
+    manifest_sha256 "9eb0721af05904c416aa6d9500737fb68b9c064c23e278a866fec7b8a5904382"
     sha256 cellar: :any, arm64_linux:  "bf83b22dbd360b168b04a94e9e840ed25812881d1cd0dd471ab7c6661211f8df"
     sha256 cellar: :any, x86_64_linux: "bb886362785d2f3234f08500df78f3321aeb35115bfbec91e07e9a57f5ac677e"
   end

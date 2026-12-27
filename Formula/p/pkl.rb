@@ -1,17 +1,18 @@
 class Pkl < Formula
   desc "CLI for the Pkl programming language"
   homepage "https://pkl-lang.org"
-  url "https://github.com/apple/pkl/archive/refs/tags/0.33.0.tar.gz"
-  sha256 "b232e7149705f4f4922dd27d4693c9ea97fa32b3fec9d45ef6f3297dccf2858c"
+  url "https://github.com/apple/pkl/archive/refs/tags/0.33.2.tar.gz"
+  sha256 "5652c2ce609a1fb2ce3370ebd3efe95fd633685def24bcc1174dba9d550d31ef"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "efe4d34cab6fb32495da42a4c6319375b72475149200c7e876d781eb2c924652"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c03841bfdb1b106641d28302820da2296af96de1802aea1cc0fd9f2eaa663745"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "91b1aec7fd836169f5654c22f370317b5f2a0f5200114a65cccf4ccde97a22a7"
-    sha256 cellar: :any,                 arm64_linux:       "cf3ef386c5d03fa245212186157f219e80bb957b6a29c95776f3adf88ffff235"
-    sha256 cellar: :any,                 x86_64_linux:      "34831d47c53142ca05d8f99c38b25079793775a1b3b4c430c97898174c92a93e"
+    manifest_sha256 "0544b4cd719f9197411b93d672b14e4d1f39027825d630d02b1f6287e8c7e159"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "09750d4cf6829fe404b62fae2352a4ca582de1441ca9511e4984aaa5260d18d2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a8e638ad13e4e95cff3fbc9682f13e129fcc93d025319bab709936f9fea0805a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d13b1884b43d7b6b330e3689c8481bebe7d8c56655bdc907d0e54d1cd64981d"
+    sha256 cellar: :any,                 arm64_linux:       "18fbae1dd50f11f9835eb70a5da1e2ca28dfce026d5e9b7861cfbcd0e7d8b67a"
+    sha256 cellar: :any,                 x86_64_linux:      "1f1528311e7b127c730e2627ea40ed9a3c48fe49d1c528a03f7723dce053fc1e"
   end
 
   depends_on "gradle" => :build
@@ -21,11 +22,14 @@ class Pkl < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :build
+
   def install
-    ENV["JAVA_HOME"] = formula_opt_prefix("openjdk@21")
+    ENV["JAVA_HOME"] = dep("openjdk").opt_prefix
 
     arch = Hardware::CPU.arm? ? "aarch64" : "amd64"
-    job_name = "pkl-cli:#{OS.mac? ? "mac" : "linux"}Executable#{arch.capitalize}"
+    target_os = OS.mac? ? "mac" : "linux"
+    job_name = "pkl-cli:#{target_os}Executable#{arch.capitalize}"
 
     args = %W[
       --no-daemon
@@ -34,7 +38,8 @@ class Pkl < Formula
     ]
 
     system "gradle", *args, job_name
-    bin.install "pkl-cli/build/executable/pkl-#{OS.mac? ? "macos" : "linux"}-#{arch}" => "pkl"
+    archive_os = OS.mac? ? "macos" : "linux"
+    bin.install "pkl-cli/build/executable/pkl-#{archive_os}-#{arch}" => "pkl"
     generate_completions_from_executable(bin/"pkl", "shell-completion")
   end
 

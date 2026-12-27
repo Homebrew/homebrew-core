@@ -4,7 +4,7 @@ class ProtocGenGrpcWeb < Formula
   url "https://github.com/grpc/grpc-web/archive/refs/tags/2.1.1.tar.gz"
   sha256 "7766763275c6bf99115c9b535aaa3c507566847d47ea72a1f70da7fe427a98d3"
   license "Apache-2.0"
-  revision 2
+  revision 4
 
   livecheck do
     url :stable
@@ -12,11 +12,12 @@ class ProtocGenGrpcWeb < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "7b480d8c9ac120c8d3ab6dcf16f710e81fa4b115315d4f62a23bc83a450d7134"
-    sha256 cellar: :any, arm64_tahoe:       "c5a5f47de93304b3ff6bc9e2984050d9b77b8dd3b57a95e37829d5ea1f755087"
-    sha256 cellar: :any, arm64_sequoia:     "7634c36aeb6a590b8a15bbd7d470db5536371f2b08e3822588ea17d228ca080a"
-    sha256 cellar: :any, arm64_linux:       "d9f05205809785a209a69a1b26cac5c5ea4ab20f833655dd227b6ec24a9f91b7"
-    sha256 cellar: :any, x86_64_linux:      "f9461b2657bf5e50f18c49ec50ef91a6b32a3a291645fb42e73a73cfbabf8c77"
+    manifest_sha256 "c51fe5df6933d8d34cc1a6542477d17d7f55bf0cc269cb0a62670e65f28d8505"
+    sha256 cellar: :any, arm64_golden_gate: "6e39122a80501203662bdd54efd4812db3153e434c42503001ce9d099fb847c7"
+    sha256 cellar: :any, arm64_tahoe:       "15c50a00e8541ece75828c62e6a4401992ccffc3085a76023bcd204356c4a2cd"
+    sha256 cellar: :any, arm64_sequoia:     "958e66765d9a4511e23f645dc5823f0c647d8873f49339627773dd91315b8f9f"
+    sha256 cellar: :any, arm64_linux:       "90d6cd7fd79d5ae33f576758ec4e2ce783639f8c7f5ac23686e43555cd02b76d"
+    sha256 cellar: :any, x86_64_linux:      "370bb8fb80b5528fae78c6db749f41d239d1594499bca0fe783338fe4cfd4ef9"
   end
 
   depends_on "cmake" => :build
@@ -33,6 +34,8 @@ class ProtocGenGrpcWeb < Formula
     type :unofficial
     resolves "https://github.com/grpc/grpc-web/issues/1522"
   end
+
+  allow_network_access! :test
 
   def install
     # Workarounds to build with latest `protobuf` which needs Abseil link flags and C++17

@@ -1,8 +1,8 @@
 class Webkitgtk < Formula
   desc "GTK interface to WebKit"
   homepage "https://webkitgtk.org"
-  url "https://webkitgtk.org/releases/webkitgtk-2.54.3.tar.xz"
-  sha256 "2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862"
+  url "https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz"
+  sha256 "805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
@@ -12,8 +12,9 @@ class Webkitgtk < Formula
   end
 
   bottle do
-    sha256 arm64_linux:  "de59005ac3a476a64213bd60fe16053c4c57853350a80b721469ab639916a401"
-    sha256 x86_64_linux: "e20302225e3256396f2ffe74d98a5625fadf8829e90cb2e350efc3776565e556"
+    manifest_sha256 "d8d26b12f954e535cd3b47ed4e5d1b2dee0bd63129fd6ee253ff5cb93bdf9a2f"
+    sha256 arm64_linux:  "c937d4a824137441dc9dd62b9a3efda6c32c386693368ce24d13a612ee534d90"
+    sha256 x86_64_linux: "59fbc70fb06736aec82b5658a3abc84eeb5ae02691c61e7decaf683fe9e3b756"
   end
 
   depends_on "cmake" => :build
@@ -68,6 +69,8 @@ class Webkitgtk < Formula
   depends_on "woff2"
   depends_on "wpebackend-fdo"
   depends_on "zlib-ng-compat"
+
+  deny_network_access!
 
   def install
     args = %W[

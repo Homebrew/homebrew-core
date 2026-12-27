@@ -1,8 +1,8 @@
 class Grails < Formula
   desc "Web application framework for the Groovy language"
   homepage "https://grails.apache.org/"
-  url "https://github.com/apache/grails-core/releases/download/v8.0.0/apache-grails-8.0.0-bin.zip"
-  sha256 "9e8b67c62fe83b8777a6a8142aa86f59d5621fe13cfee7308a320583d50b8d03"
+  url "https://github.com/apache/grails-core/releases/download/v8.1.1/apache-grails-8.1.1-bin.zip"
+  sha256 "c03876d10f9795343754d6fdd6998bb773d9681db0ea3c88ee95fd588306050b"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,8 @@ class Grails < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "1a8d6d39b7687850f7e3f28b0b8805627249a4d2126cf2b46e10aa454459c651"
+    manifest_sha256 "b737c2f403d3b406f177e55598847987a7e3c2d1a876b6f0f99a5577ea9f274e"
+    sha256 cellar: :any_skip_relocation, all: "cc5c84dec74bbbe69f82d7cbe745ba3a045a370d3cb34fb86696e65f62d516b7"
   end
 
   depends_on "openjdk@21"
@@ -19,6 +20,8 @@ class Grails < Formula
   def java_version
     "21"
   end
+
+  allow_network_access! :test
 
   def install
     # Remove Windows files
@@ -59,13 +62,9 @@ class Grails < Formula
       port = free_port
       ENV["JAVA_HOME"] = Language::Java.java_home(java_version)
       system "./gradlew", "--no-daemon", "assemble"
-      pid = spawn "./gradlew", "--no-daemon", "bootRun", "-Dgrails.server.port=#{port}"
-      begin
+      with_test_process("./gradlew", "--no-daemon", "bootRun", "-Dgrails.server.port=#{port}") do
         sleep 20
         assert_equal "Hello Homebrew", shell_output("curl --silent http://localhost:#{port}/greeting/index")
-      ensure
-        Process.kill "TERM", pid
-        Process.wait pid
       end
     end
   end

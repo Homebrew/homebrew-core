@@ -1,15 +1,18 @@
 class Ctx7 < Formula
   desc "Manage AI coding skills and documentation context"
   homepage "https://context7.com"
-  url "https://registry.npmjs.org/ctx7/-/ctx7-0.12.2.tgz"
-  sha256 "04c5cb6099d1406a80c1ecfb7ef1c56b8f984db442f498b24441e5e722b1f98a"
+  url "https://registry.npmjs.org/ctx7/-/ctx7-0.13.9.tgz"
+  sha256 "90c32ad0c7a005c71591c036b560bedd2952593aefeb36344e46fbbbc042e09a"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "0e0fdbce97ccceba7aa1676347b1cf583cb0871c13e10f2ca5cddfd4ff6090da"
+    manifest_sha256 "096676c5cc85f003a52a7cc44525d5154740cbf60bb094c9d1103395c68cfa41"
+    sha256 cellar: :any_skip_relocation, all: "675b6cae9364009e819583cc527065d55aefc75c2623307c7588247d71da6925"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

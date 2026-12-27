@@ -7,6 +7,7 @@ class Curseofwar < Formula
   head "https://github.com/a-nikolaev/curseofwar.git", branch: "master"
 
   bottle do
+    manifest_sha256 "806667418cdcae4c1456dce3481ed1425970c13d1564ae866e52c9c9b6f785fc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17c2a1f0db611ff791a9cf2355ad869208e955ba0d105b4d28d1cbc56aa27221"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0cdb7f580eebe419880f3cfc725410eb05f0f10ec349f48c4c9cd68dfed8d368"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e7cb41ed1daf26dfe62143dec8cc795d6fe88d2748eac64f6ec5df187f8695b9"
@@ -23,6 +24,8 @@ class Curseofwar < Formula
   end
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     system "make", "VERSION=#{version}"

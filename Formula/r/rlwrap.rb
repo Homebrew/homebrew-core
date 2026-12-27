@@ -12,6 +12,7 @@ class Rlwrap < Formula
   end
 
   bottle do
+    manifest_sha256 "c754934140dab19df1cfd0a5a25867f0f46665a01ce53f9aedac437ba7278d8f"
     sha256 arm64_golden_gate: "994c2bb27e16a01d2b0ea68548d99e13c06f56d21118830d397d0c017bf2757f"
     sha256 arm64_tahoe:       "4caef889ab3bee246054ca4857517e098960d4be9ff556c5c545d3f7170b2b1d"
     sha256 arm64_sequoia:     "2cb021c30b2503d34599d69ff0c9d1950c73018ab7736b53e1d3c77c932e191f"

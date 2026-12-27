@@ -7,6 +7,7 @@ class Doctest < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "d496be327df4a72a300c313310701caca119ae0cb6b2004a913fd571380cdd37"
     sha256 cellar: :any_skip_relocation, all: "30a480dee0a16e08b071549d936a0bb62b6e370dcd26c831d1a91071778afd0d"
   end
 

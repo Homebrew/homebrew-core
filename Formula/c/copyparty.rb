@@ -3,16 +3,17 @@ class Copyparty < Formula
 
   desc "Portable file server"
   homepage "https://github.com/9001/copyparty"
-  url "https://files.pythonhosted.org/packages/5d/c7/135022ae843a8ad8b96212b4d0616826b07a3052edeee3533cebcee1d248/copyparty-1.20.26.tar.gz"
-  sha256 "6ecf20b612e1e59f2fce54ee31fb47278747769036504c21720e75b5d2799725"
+  url "https://files.pythonhosted.org/packages/de/0f/56c0eb920fcf4ff24a8a3578b1f4b5ca67c02d954624101d6b23aaee3d5f/copyparty-1.20.29.tar.gz"
+  sha256 "d5a7b17e91f84d32a54477ad6643d47b50bb2a9c7eb486da489da6f5e5711a1c"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "6755778132e90472c274f14269a315baeb3ed6bb0b106769aedf85b7ed443ca0"
-    sha256 cellar: :any, arm64_tahoe:       "bc139eeb073f218ff6a75e91925f3b1acf682f19a5e3fa896b072db31762d774"
-    sha256 cellar: :any, arm64_sequoia:     "761eea76a89dc526a952c699da713eece96f352f02193ba9374722024c2565c3"
-    sha256 cellar: :any, arm64_linux:       "35ad8ae234871581893dc972a9eef850f3ccab97c3e16e9e9aadf06d1daf083e"
-    sha256 cellar: :any, x86_64_linux:      "868ff12964bb6ca6e68ea103eb5164ad8e99f874860d3ec06993b1f5ae8abd05"
+    manifest_sha256 "ccdbb10e0d8eca15150932e4ef61c0b96aac21ded5ee9910b8da42bffa09fe21"
+    sha256 cellar: :any, arm64_golden_gate: "f5541562c900b36fc75b03150b415f532d26c96676ace3c384f374df8374d279"
+    sha256 cellar: :any, arm64_tahoe:       "0506a9b49b783c21ed0ea3a325e94abbee3811022f0e9a44987ce413b90bff8f"
+    sha256 cellar: :any, arm64_sequoia:     "2bc8830b23ca97b19ce085d1fa506596c1d20466c68a8ba08f263b4ba4648007"
+    sha256 cellar: :any, arm64_linux:       "efadb507405b03aa1ab6191ddcced35b1a74071379ed87a2712aedcdf08279f5"
+    sha256 cellar: :any, x86_64_linux:      "aea611f62c9fb8698870a5b6d167e6d4b56d75716acb9f9e8488a2fc76669629"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -41,13 +42,13 @@ class Copyparty < Formula
   end
 
   resource "argon2-cffi-bindings" do
-    url "https://files.pythonhosted.org/packages/0b/43/bb8b6e8708d49a5ab36781333af092d9f483b198a2710d01281204640055/argon2_cffi_bindings-26.1.0.tar.gz"
-    sha256 "63505c71542a44b68b1e38060450fb006404170da375feb31af153e7f9c6205d"
+    url "https://files.pythonhosted.org/packages/76/3b/f7bd1daac24c7017b6d09d05c56bb3f71aaae76b2ac4234ed2c00e0dd2d2/argon2_cffi_bindings-26.2.0.tar.gz"
+    sha256 "f21ab89bb9850f32b9ca038d9961424bb0d3669d579cbbbfed068cffa6fc0643"
   end
 
   resource "bcrypt" do
-    url "https://files.pythonhosted.org/packages/d4/36/3329e2518d70ad8e2e5817d5a4cac6bba05a47767ec416c7d020a965f408/bcrypt-5.0.0.tar.gz"
-    sha256 "f748f7c2d6fd375cc93d3fba7ef4a9e3a092421b8dbf34d8d4dc06be9492dfdd"
+    url "https://files.pythonhosted.org/packages/56/71/ec2b7986aa3de83aa66d64a7e7d151efef639fba5d731b6cb2001d141b3b/bcrypt-5.1.0.tar.gz"
+    sha256 "2af663381d5f8846b05b05b375ec6f86f6d483990f4b902e95cf287ed86a8e77"
   end
 
   resource "invoke" do
@@ -66,8 +67,8 @@ class Copyparty < Formula
   end
 
   resource "paramiko" do
-    url "https://files.pythonhosted.org/packages/62/93/dcc25d52f49022ae6175d15e6bd751f1acc99b98bc61fc55e5155a7be2e7/paramiko-5.0.0.tar.gz"
-    sha256 "36763b5b95c2a0dcfdf1abc48e48156ee425b21efe2f0e787c2dd5a95c0e5e79"
+    url "https://files.pythonhosted.org/packages/76/cb/b1fde76618d84b1acf54d3d03d2b833ba5878afd12b9899346cc080f209d/paramiko-5.1.0.tar.gz"
+    sha256 "239b5f9b2a53006cd54f83cf8495ee742083708ead947882c8dd2786de79f39b"
   end
 
   resource "partftpy" do
@@ -96,14 +97,16 @@ class Copyparty < Formula
   end
 
   resource "pyopenssl" do
-    url "https://files.pythonhosted.org/packages/3f/e8/7325d258199b159eb2c03fe32107533e2832e70e63f4fb88a6aa00023201/pyopenssl-26.4.0.tar.gz"
-    sha256 "28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7"
+    url "https://files.pythonhosted.org/packages/ae/f8/288355ae9e0b7e21b600807009cc3494bc90234c643b75c400ec51e9060a/pyopenssl-26.5.1.tar.gz"
+    sha256 "390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa"
   end
 
   resource "pyzmq" do
-    url "https://files.pythonhosted.org/packages/e7/8d/5b3d5631c2f4b4b8862f64cd0c9eb777b5710eeb5125b4be8dd0a200a4c0/pyzmq-27.2.0.tar.gz"
-    sha256 "54d4259d1bfae24ecdb5ca79f7acc2eac6c286a02d6a0ae617797cb45f0726d3"
+    url "https://files.pythonhosted.org/packages/e2/e1/ea46ab0d707219c098065a37d2add5b53d3b124241aa19429bcd0863e5b4/pyzmq-27.3.0.tar.gz"
+    sha256 "bbedb3d1d99babc625f1dd9d7438acefd442b36b75073fd6bc1ef7c0a4b96d56"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources
@@ -124,14 +127,10 @@ class Copyparty < Formula
     (testpath/"testfile").write "homebrew"
     logfile = testpath/"log.txt"
     port = free_port
-    pid = spawn(bin/"copyparty", "-q", "-p", port.to_s, "-lo", logfile)
 
-    begin
+    with_test_process(bin/"copyparty", "-q", "-p", port.to_s, "-lo", logfile) do
       output = shell_output("curl --silent --retry 5 --retry-connrefused 'localhost:#{port}?ls=t'")
       assert_match " 8  testfile", output
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
 
     assert_path_exists logfile

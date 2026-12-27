@@ -1,12 +1,13 @@
 class ActionsUp < Formula
   desc "Tool to update GitHub Actions to latest versions with SHA pinning"
   homepage "https://github.com/azat-io/actions-up"
-  url "https://registry.npmjs.org/actions-up/-/actions-up-2.0.0.tgz"
-  sha256 "3be5a0eb9b3d91937266acde797050fce971a11f9f6f3a95f26ae882ccac876f"
+  url "https://registry.npmjs.org/actions-up/-/actions-up-2.1.0.tgz"
+  sha256 "ac7f70a441db85163b7c690e901721894d1a7ce7249d6deaef25fc86be59b3d2"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "fd121770db48ef24bbe161237b9f0bff195928db9e9d8ecb021d9ce339f78e9e"
+    manifest_sha256 "379799c1dd7df0f4af9fec7dd567e6a1f52568afc156a1d6faaa36b6168845ee"
+    sha256 cellar: :any_skip_relocation, all: "3cba487166123ee1c0a56ec58113367d3571eb6208ec62ce163f0469bf8a41f7"
   end
 
   depends_on "node"

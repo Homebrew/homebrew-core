@@ -1,8 +1,8 @@
 class Libclc < Formula
   desc "Implementation of the library requirements of the OpenCL C programming language"
   homepage "https://libclc.llvm.org/"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-  sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+  sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 1
 
@@ -12,11 +12,12 @@ class Libclc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fdd1eb3ce7ac4e1e0daedf02af712619dd412042d470bc214c30776cbc8b2ef"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2fdd1eb3ce7ac4e1e0daedf02af712619dd412042d470bc214c30776cbc8b2ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8894656816297192e4ea6ff29f02f1ec166a05c08bf23e82ecb8f2efcffd6f5e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2db1a107c7b1a6da14e41358d4ba376ab15c7c18df2249d28c8b4699e5fd8b16"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6f751db9730499655c5b53ada2ec9f593f4ba0f6ef9486a9e522e69f8ac5ed76"
+    manifest_sha256 "20d11e3bdc5bc87fe5b72dae4b0f9c6bad22bc0ec068870e4865a4753eacc5f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0378e6f578174ca6025c41e04b15961aafe01e3a5f3669ccfb9be91c114050ae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0378e6f578174ca6025c41e04b15961aafe01e3a5f3669ccfb9be91c114050ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64386e1408fd33a9aa5d4e01d0ea79d31d109efcff04e0a3561f4ca78b64c23e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "87cc66eb5a75bc3723554adbca8d4bf93d70744f102e74cfe670b80d0f339040"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "664e82f71ec9ba42247f19e290a7139a52d270562fc7784e1cc16f7b22bf187f"
   end
 
   depends_on "cmake" => :build

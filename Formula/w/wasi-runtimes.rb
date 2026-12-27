@@ -1,9 +1,10 @@
 class WasiRuntimes < Formula
   desc "Compiler-RT and libc++ runtimes for WASI"
   homepage "https://wasi.dev"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-  sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+  sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
   license "Apache-2.0" => { with: "LLVM-exception" }
+  compatibility_version 1
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   livecheck do
@@ -11,11 +12,12 @@ class WasiRuntimes < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53baf45d3e63da209e97a8376d9d4cea63a639a28df24023d3fcf2af47abf750"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53baf45d3e63da209e97a8376d9d4cea63a639a28df24023d3fcf2af47abf750"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53baf45d3e63da209e97a8376d9d4cea63a639a28df24023d3fcf2af47abf750"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1b32cb31e5b86aa2fa1998b18a4c074ed6e52e76ad46efe940e0374aa2423e5c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9ccaac132a536ee9d55872dddb437830ceb2ce755d11605e89457ebc6b96b2aa"
+    manifest_sha256 "c03e5dc76b988d24cd4cdbf58fb4dde7b2d5fab9c9a4a46b5598ab4b66d16547"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24e4121b1c267dbe5c7f1f90fc7eb3a7520c9b1e83fa8dc067753e3ef4d46ee1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24e4121b1c267dbe5c7f1f90fc7eb3a7520c9b1e83fa8dc067753e3ef4d46ee1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24e4121b1c267dbe5c7f1f90fc7eb3a7520c9b1e83fa8dc067753e3ef4d46ee1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "57f6048471b00cff56f560a2390561c9ee0bbb90341e1725ee71543fa522e532"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b7ebbcf30c9fcba958d4f021858fdd85f02a85b307ade086e5586366983481fa"
   end
 
   depends_on "cmake" => :build
@@ -227,6 +229,8 @@ class WasiRuntimes < Formula
       system clang, "--target=#{target}", "-v", "test.c", "-o", "test-#{target}"
       wasmtime_flags = if target.end_with?("-threads")
         "-W threads=y -W shared-memory=y"
+      elsif target.end_with?("-wasip3")
+        "-W component-model-threading=y"
       else
         ""
       end

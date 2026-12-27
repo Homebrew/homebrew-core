@@ -7,6 +7,7 @@ class Kcptun < Formula
   head "https://github.com/xtaci/kcptun.git", branch: "master"
 
   bottle do
+    manifest_sha256 "dafacbb8b3cda145173fdc2075335a1e7629a0da59afb4af7647a16131b65ee5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "966cf0596429206627bddde19064d5056c205f7bbaa2f4a8359d7b3e045ee433"
     sha256 cellar: :any_skip_relocation, arm64_sequoia: "966cf0596429206627bddde19064d5056c205f7bbaa2f4a8359d7b3e045ee433"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:  "966cf0596429206627bddde19064d5056c205f7bbaa2f4a8359d7b3e045ee433"
@@ -20,6 +21,8 @@ class Kcptun < Formula
   disable! date: "2026-05-11", because: :repo_archived
 
   depends_on "go" => :build
+
+  allow_network_access! [:build, :test]
 
   def install
     ldflags = "-X main.VERSION=#{version}"

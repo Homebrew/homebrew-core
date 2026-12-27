@@ -8,10 +8,13 @@ class Wemux < Formula
 
   bottle do
     rebuild 4
+    manifest_sha256 "af642a1bbfffdb685954c58f4ed893803152f3bbc9109d39737b8e0d7dc51afd"
     sha256 cellar: :any_skip_relocation, all: "41e9a8eaac236f236653d1867f1b5de10a03d5de49e1764628284742dc27bc24"
   end
 
   depends_on "tmux"
+
+  deny_network_access!
 
   def install
     inreplace "wemux", "/usr/local/etc", etc

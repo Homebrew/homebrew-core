@@ -1,17 +1,18 @@
 class Taproom < Formula
   desc "Interactive TUI for Homebrew"
   homepage "https://github.com/hzqtc/taproom"
-  url "https://github.com/hzqtc/taproom/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "66c8c6ab96f08382b95c3f8bebae15915c0bc1678bcecb4811cdab6f21063e31"
+  url "https://github.com/hzqtc/taproom/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "4d19091704f61b6b3a2f68cd53ee8bd6cc2fc41700655b0851f486d85a6d9402"
   license "MIT"
   head "https://github.com/hzqtc/taproom.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "859bbe985fd853fb4d02ba6f0190e97737bf3d14cc632de905ffbca0586f1de7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "859bbe985fd853fb4d02ba6f0190e97737bf3d14cc632de905ffbca0586f1de7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "859bbe985fd853fb4d02ba6f0190e97737bf3d14cc632de905ffbca0586f1de7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "48b28b453e4c13d2e28d696d147e7d7363265006bd1263892b8fcc7c28fa025e"
-    sha256 cellar: :any,                 x86_64_linux:      "36999c5b738dc2c65639efdb35cc6e1bccd402cd7800b4890277c00164a694fc"
+    manifest_sha256 "c5603d5c8530d1b15182b35879d13f892bdcd3ebd2536c0512be9104d7447018"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "00ec7de584931a0fe97071700264392cc3a579c4ecf4bd2a6dc9d07dabdb8290"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "00ec7de584931a0fe97071700264392cc3a579c4ecf4bd2a6dc9d07dabdb8290"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "00ec7de584931a0fe97071700264392cc3a579c4ecf4bd2a6dc9d07dabdb8290"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea6af7c4e6101c46eb4065101c007e9e69a2fc45d3724d135529b6d344edf914"
+    sha256 cellar: :any,                 x86_64_linux:      "5f46e46688e589da8fd5277f2c99d2e0134313af64a4673924649dba0a1bdb70"
   end
 
   depends_on "go" => :build

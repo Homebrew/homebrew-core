@@ -1,8 +1,8 @@
 class Iperf3 < Formula
   desc "Update of iperf: measures TCP, UDP, and SCTP bandwidth"
   homepage "https://github.com/esnet/iperf"
-  url "https://downloads.es.net/pub/iperf/iperf-3.22.tar.gz"
-  sha256 "1c0d0fb02c52626111d6e132db80edfbf27bbaff8bd9245df2a371dcb0b35a92"
+  url "https://downloads.es.net/pub/iperf/iperf-3.22.2.tar.gz"
+  sha256 "b9c1cc6c7e16152e0fff7921bd3a88d9d242c4670edf4df6ef815e89d9b260a4"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,11 +11,12 @@ class Iperf3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "6f9b73d21926fdbb1e05ec0acc99bbcf14c4daf17646b517fe3ceb55b1782ed3"
-    sha256 cellar: :any, arm64_tahoe:       "0406c80fc7addf00ff01fccf8e80c90ec224fb59950cfc0545a28b0a871bd897"
-    sha256 cellar: :any, arm64_sequoia:     "4e9af1cced938a2b1b368ce3ac5fa6a69cf693926d638f93976e07d0f1618107"
-    sha256 cellar: :any, arm64_linux:       "6674f6a76dee7d39e08b7ffe4f9af8caa7bd6fd8fe698b1d134546475169db5d"
-    sha256 cellar: :any, x86_64_linux:      "e41796ff65e2813c6cf421fdc2915cb52dd93ec8869011d42e1fd885ff911858"
+    manifest_sha256 "0cf369f913d93ed53d884922fdfbdc0b9d7b498155cf22440092aebdc4204152"
+    sha256 cellar: :any, arm64_golden_gate: "5276779a2b0ae19e6de7652c2be523ecd05c9ead94905203627106c9efe852e3"
+    sha256 cellar: :any, arm64_tahoe:       "3fe8c31397974d025b18d62736828f382fce7d96f50bcd8e03d5dcb07b9123fa"
+    sha256 cellar: :any, arm64_sequoia:     "d327764948e9f5b8313bf7e5b1b0278ae5d75c7804c6a0a68ea2deb99d23e6dc"
+    sha256 cellar: :any, arm64_linux:       "9c94e54e8720c757a8244d0e6f2d61beb04e9e34a9c68af24e379157dc0861a1"
+    sha256 cellar: :any, x86_64_linux:      "ae87d045a88c7418ff022a46856b4c105c304b0b59ed5c8921d96551dd27d586"
   end
 
   head do
@@ -32,9 +33,10 @@ class Iperf3 < Formula
 
   def install
     system "./bootstrap.sh" if build.head?
+    openssl_prefix = dep("openssl").opt_prefix
     system "./configure", "--disable-silent-rules",
                           "--disable-profiling",
-                          "--with-openssl=#{formula_opt_prefix("openssl@4")}",
+                          "--with-openssl=#{openssl_prefix}",
                           *std_configure_args
     system "make", "clean" # there are pre-compiled files in the tarball
     system "make", "install"
@@ -42,11 +44,9 @@ class Iperf3 < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"iperf3", "--server", "--port", port.to_s
-    sleep 1
-    assert_match "Bitrate", shell_output("#{bin}/iperf3 --client 127.0.0.1 --port #{port} --time 1")
-  ensure
-    Process.kill("SIGINT", pid)
-    Process.wait(pid)
+    with_test_process(bin/"iperf3", "--server", "--port", port.to_s, signal: "INT") do
+      sleep 1
+      assert_match "Bitrate", shell_output("#{bin}/iperf3 --client 127.0.0.1 --port #{port} --time 1")
+    end
   end
 end

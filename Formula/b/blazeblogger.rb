@@ -7,8 +7,11 @@ class Blazeblogger < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "cf3fc939bea67acf3a2463b29474f0ac43e61aea5c451df13ac07360e318d991"
     sha256 cellar: :any_skip_relocation, all: "4f76e3eb4cb3ab302fdf746ec68a54f42422913c10916429788affadad93209c"
   end
+
+  deny_network_access!
 
   def install
     # https://code.google.com/p/blazeblogger/issues/detail?id=51

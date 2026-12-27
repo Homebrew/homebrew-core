@@ -7,6 +7,7 @@ class Termsvg < Formula
   head "https://github.com/MrMarble/termsvg.git", branch: "main"
 
   bottle do
+    manifest_sha256 "ec9581d7e166f8c6ddf193326839f01540785af692c74fabf6e63c67869f973d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "58d2141772e1fdad264d888d8a48e3318969286012f3137d29c563b4def46326"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "58d2141772e1fdad264d888d8a48e3318969286012f3137d29c563b4def46326"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "58d2141772e1fdad264d888d8a48e3318969286012f3137d29c563b4def46326"

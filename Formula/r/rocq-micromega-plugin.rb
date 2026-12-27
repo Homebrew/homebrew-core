@@ -1,11 +1,11 @@
 class RocqMicromegaPlugin < Formula
   desc "Micromega decision procedures plugin for the Rocq prover"
   homepage "https://github.com/rocq-community/micromega-plugin"
-  url "https://github.com/rocq-community/micromega-plugin/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "5ed46c62dfb7c06ad1df2f744bca5a39282ac9787c57433478a87a706e6e4391"
+  url "https://github.com/rocq-community/micromega-plugin/archive/refs/tags/v1.1.2.tar.gz"
+  sha256 "329fa0bf74a353deca8c0443b4a143f9072430e2c72e6f2c9136631f1ebe537f"
   license "LGPL-2.1-only"
-  revision 3
-  compatibility_version 1
+  revision 1
+  compatibility_version 2
 
   livecheck do
     url :stable
@@ -13,11 +13,12 @@ class RocqMicromegaPlugin < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "1a0ddc19777d388dcc8f70ee6f66fa8785dddd175735d8db5fc56a4d01321529"
-    sha256 cellar: :any, arm64_tahoe:       "5c3f24ac5f16887901f6fdaaff4659cf04e489581ce978b30e6f9099e3c08e92"
-    sha256 cellar: :any, arm64_sequoia:     "a2e8b442c1165a0d5a8ae2e260e739f7e6c981735f1a335f2de0e033e64600de"
-    sha256 cellar: :any, arm64_linux:       "57fe624ae588bd3a32ec4f60fc26a6424161fe42410ca4b68033d309e97ba373"
-    sha256 cellar: :any, x86_64_linux:      "886456b8b032e0826ff4231246292ab07a51bb3cd4557a3fe1846d284820b474"
+    manifest_sha256 "8228c4828e83775d4e8b468b1c4694b9471b758b4ba70c0a1468bcd9c7bb27c0"
+    sha256 cellar: :any, arm64_golden_gate: "cd0cea43153097a3d2ffbae81f70d85124a815f5aa0ec8ee7454ec6d682795f8"
+    sha256 cellar: :any, arm64_tahoe:       "a418b9dc7438fa29c094b9b994d6ec46b486081b682bc8d0b0b9f66aab468b3c"
+    sha256 cellar: :any, arm64_sequoia:     "f7e3458f0d2da3ea635438ce5b1f7f7e022da67a188740f0b82da172233858f6"
+    sha256 cellar: :any, arm64_linux:       "d55bffc6549ba35878938eb98297ee1ec105df1fc19b2a54d2e6d0eff25f31ee"
+    sha256 cellar: :any, x86_64_linux:      "6cd70a728165919ca7a746093a181c93c2f849b0b5021e9d2fbc7a937f3202c4"
   end
 
   depends_on "dune" => :build
@@ -32,28 +33,18 @@ class RocqMicromegaPlugin < Formula
     sha256 "59af9cf06bdc1d2682de3eb95bd179e48659d4dc76bd60e15feb5fbe07d42400"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["OPAMROOT"] = buildpath/".opam"
     ENV["OPAMYES"] = "1"
     system "opam", "init", "--compiler=ocaml-system", "--disable-sandboxing", "--no-setup"
-    system "opam", "install", "ppx_optcomp.v#{resource("ppx_optcomp").version}", "--no-depexts"
+    ppx_optcomp_version = resource("ppx_optcomp").version
+    system "opam", "install", "ppx_optcomp.v#{ppx_optcomp_version}", "--no-depexts"
 
     ENV.prepend_path "OCAMLPATH", buildpath/".opam/ocaml-system/lib"
     ENV.prepend_path "OCAMLPATH", formula_opt_lib("rocq")/"ocaml"
     ENV.prepend_path "OCAMLPATH", formula_opt_lib("ocaml-findlib")/"ocaml"
-
-    # dune 3.24 replaced the Coq build language with the Rocq build language.
-    dune_files = buildpath.glob("**/dune") << (buildpath/"dune-project")
-    {
-      "(lang dune 3.8)" => "(lang dune 3.24)",
-      "(using coq 0.8)" => "(using rocq 0.11)",
-      "(coq (flags"     => "(rocq (flags",
-      "coq.theory"      => "rocq.theory",
-      "coq.pp"          => "rocq.pp",
-      "%{coq:"          => "%{rocq:",
-    }.each do |before, after|
-      inreplace dune_files.select { |f| f.read.include?(before) }, before, after
-    end
 
     system "dune", "build", "-p", name, "@install"
     system "dune", "install", name, "--prefix=#{prefix}",

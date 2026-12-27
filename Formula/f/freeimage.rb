@@ -11,6 +11,7 @@ class Freeimage < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "e5899b1eaab333234575da68dab7eb0f98b6a2a15524e4914221babf3b33e70b"
     sha256 cellar: :any,                 arm64_golden_gate: "d09f372ae82efd80b339b06035d3c791c4f16fc00bc7d418f1c665f7ea17d3e5"
     sha256 cellar: :any,                 arm64_tahoe:       "fa674c2ad7837eb68ddb56844a0da4ad71955c148a12311c0456463ca8e1b225"
     sha256 cellar: :any,                 arm64_sequoia:     "0c56e5950270ba19800a0b51d0fb516689c82921c2651c30c9fc17934bfb2fdc"
@@ -39,6 +40,8 @@ class Freeimage < Formula
       file "Patches/freeimage/3.17.0-linux.patch"
     end
   end
+
+  deny_network_access!
 
   def install
     # Temporary workaround for ARM. Upstream tracking issue:

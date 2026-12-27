@@ -1,16 +1,17 @@
 class Nessie < Formula
   desc "Transactional Catalog for Data Lakes with Git-like semantics"
   homepage "https://projectnessie.org"
-  url "https://github.com/projectnessie/nessie/archive/refs/tags/nessie-0.110.0.tar.gz"
-  sha256 "ce25ee365697e8be771d5c46e6bab2c97a6e933f843e56d289a92cc08fcd6037"
+  url "https://github.com/projectnessie/nessie/archive/refs/tags/nessie-0.110.2.tar.gz"
+  sha256 "87a8316924061d951c2ed1ca2dec7c8cb215569f9724dff3e6963a93cde7a0d2"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3a9e11b3dadd250570466b47d23ed057c6ea850aac1fe8dd48b16e480a478fe5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef20d8f81bbb08f4eb7841e99e5b3197d18882e0c7c45e87130b6f1da35ce9d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2a5e7c77f84b252f115b830de449d2e2e0068ea3f375ee85029201bc8acc0ec9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "97bf2881b126f19acc5d07d387b1f73817dbd1e6187a72bbea0ec03128898951"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "620063e8aac6c3a11ec9a134827d12c0b8ddf7d2769a66b82fd52c8664fb246e"
+    manifest_sha256 "9ec409776a50edffde102a1982b7b52d7d77b1b4711434bc6e72f9c297212744"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31e23e9ae64751f18cc78dbde54e42b7422c9bf61d31382d63ffd526549ad330"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a79e340021cfd0b8f29c857e0d5b1068ee9a5fe8c6739e889de7ec19c29f88f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bcff923342d97c2644cf8ebcf1a224d48348355f6498bdbe870f0ca1e1b61f4a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6b4c886f3fcd3db96fff4e3aac4dc9ad47c5f5da99eb8716efef211f2b0406aa"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a16f7d55d41594de401e0f71c25b4aee868e5a439228d5fd0bdb84f0388372c7"
   end
 
   depends_on "gradle" => :build
@@ -22,8 +23,13 @@ class Nessie < Formula
   # TODO: Remove when Nessie's Quarkus Gradle plugin includes the Gradle 9.8 fix.
   # https://github.com/quarkusio/quarkus/pull/57352
   resource "quarkus-gradle-model" do
-    url "https://github.com/quarkusio/quarkus/archive/refs/tags/3.40.1.1.tar.gz"
-    sha256 "a303ea57ade33812bea0122682bfb709177743676bc2fcca1b65771a1ac5013d"
+    url "https://github.com/quarkusio/quarkus/archive/refs/tags/3.40.2.1.tar.gz"
+    sha256 "8325c4cbdea553728322ce1bfa028cdb5435bef1866e2ad6f51ba1325dca925e"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/projectnessie/nessie/nessie-#{LATEST_VERSION}/gradle/libs.versions.toml"
+      regex(/^quarkus\s*=\s*["']v?(\d+(?:\.\d+)+)["']/i)
+    end
 
     # Fix Gradle 9.8 dependency resolution, upstream PR ref, https://github.com/quarkusio/quarkus/pull/57352
     patch do
@@ -61,12 +67,9 @@ class Nessie < Formula
     port = free_port
     ENV["QUARKUS_HTTP_PORT"] = free_port.to_s
     ENV["QUARKUS_MANAGEMENT_PORT"] = port.to_s
-    pid = spawn bin/"nessie"
-
-    output = shell_output("curl -s --retry 5 --retry-connrefused localhost:#{port}/q/health")
-    assert_match "UP", output
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+    with_test_process(bin/"nessie") do
+      output = shell_output("curl -s --retry 5 --retry-connrefused localhost:#{port}/q/health")
+      assert_match "UP", output
+    end
   end
 end

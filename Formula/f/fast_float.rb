@@ -1,17 +1,20 @@
 class FastFloat < Formula
   desc "Fast and exact implementation of the C++ from_chars functions for number types"
   homepage "https://fastfloat.github.io/fast_float/"
-  url "https://github.com/fastfloat/fast_float/archive/refs/tags/v8.3.3.tar.gz"
-  sha256 "4dd695f051893c8218faf2ed9871fa4a4990aa6aee2d3190ed7bfa2e83092245"
+  url "https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.2.tar.gz"
+  sha256 "9626c2e310e0ae2f96efb971ccfa612c92fe9a3a4b13620098bf95feaf9b25a6"
   license "Apache-2.0"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/fastfloat/fast_float.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "70494a08ac8845600a08c15c1a08d5a9c67ebfc96027701793d589b750569953"
+    manifest_sha256 "7db69e66f6d6658e4949255c9e5f020010e37f065012b6f1679de2b81f14c200"
+    sha256 cellar: :any_skip_relocation, all: "c1755c3be1fb28e6feaeaf1cd70725c36fc0710f3debf11e94a6d33b0072c31a"
   end
 
   depends_on "cmake" => :build
+
+  conflicts_with "thors-anvil", because: "thors-anvil ships its own copy of fast_float"
 
   deny_network_access!
 
@@ -36,7 +39,6 @@ class FastFloat < Formula
     CPP
 
     ENV.append_to_cflags "-I#{include}"
-    ENV.append "CXXFLAGS", "-std=c++11"
 
     system "make", "test-fast-float"
     output = shell_output("./test-fast-float")

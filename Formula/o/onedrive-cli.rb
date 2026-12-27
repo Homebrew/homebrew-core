@@ -6,6 +6,7 @@ class OnedriveCli < Formula
   license "GPL-3.0-only"
 
   bottle do
+    manifest_sha256 "00f231eee901aa0658bd6eca9b3430ab231aebf624c423ae40e73f54280dfa37"
     sha256 cellar: :any, arm64_linux:  "a79782fe7f01b9d129aa89db886795361e3957a4a8028f1c321f2a69bd83d081"
     sha256 cellar: :any, x86_64_linux: "d700b0fb2253da9dd2d793305384d8e5e4f167895739b5f82f39af9d766d8816"
   end

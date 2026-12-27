@@ -2,7 +2,7 @@ class Wcslib < Formula
   desc "Library and utilities for the FITS World Coordinate System"
   homepage "https://www.atnf.csiro.au/computing/software/wcs/"
   url "https://www.atnf.csiro.au/computing/software/wcs/wcslib-releases/wcslib-8.10.tar.bz2"
-  sha256 "447ecb7be9b43798f4d7f10855f3f39f826ad550bc9b330ced4736960fc65289"
+  sha256 "b394d3306da9a52410f056136911496e599b5c48f1cff2f221563697077bbd8d"
   license "LGPL-3.0-or-later"
   compatibility_version 1
 
@@ -12,11 +12,13 @@ class Wcslib < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "21a9a9505c067ae549847298646150718819a9a1ac798c77efa418dd980bbbfb"
-    sha256 cellar: :any, arm64_tahoe:       "da68897509ba16a668255155c38c88e4e595420b6845903ab41985bbe4df997a"
-    sha256 cellar: :any, arm64_sequoia:     "71e292d9ee8dafadfeb5a0f8ce0282c5d934541a7b81059f7b9a3673476b6759"
-    sha256 cellar: :any, arm64_linux:       "678d2ba4e5676f437d6f0c7b07e5a67e865c8e31b8ae83fc42338897638f0856"
-    sha256 cellar: :any, x86_64_linux:      "3865deea09614eb167cd626529aec653420a17779f9605aceb6cf09bf27675b4"
+    rebuild 1
+    manifest_sha256 "827fdbc3baa04b1ed74903bfc525b6aba5c3e949723e98966f3596ec5636e022"
+    sha256 cellar: :any, arm64_golden_gate: "fa72142ed8a39935ed2170a823ccddd940241be9e5dfdc717ef9c930c3535f28"
+    sha256 cellar: :any, arm64_tahoe:       "715b466955be6fd5621af3d96f2bb4fcba918216fdb1d9e4c3965bd3d9d7581d"
+    sha256 cellar: :any, arm64_sequoia:     "f0e5fd72f4d0833aa3dc588c487e64761295df5b5ff75f20a29448176a5f7eaf"
+    sha256 cellar: :any, arm64_linux:       "473c39be7cb4c476c8ae2a623f1e66276d9ad42a7af6678518e7736a65c72ba0"
+    sha256 cellar: :any, x86_64_linux:      "5cb262a74465ddc71d85bc14686da3324dc3d0c5f52e7990acfa2cccaf5ff57b"
   end
 
   depends_on "cfitsio"

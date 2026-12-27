@@ -1,19 +1,17 @@
 class Evince < Formula
   desc "GNOME document viewer"
   homepage "https://apps.gnome.org/Evince/"
-  url "https://download.gnome.org/sources/evince/48/evince-48.4.tar.xz"
-  sha256 "f296c5c662886635d4cd597e8ac0afcde7982be4486533c2b7f095b268be8668"
+  url "https://download.gnome.org/sources/evince/48/evince-48.7.tar.xz"
+  sha256 "a8f2a33fd417a9def45373ed2254a3129c702731115682471b457da047b6b830"
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "4b48ae6093e7fcde2c29de526dacc577e3e857bdb43d7049402cfaf85d526923"
-    sha256 arm64_tahoe:       "50fd46e30a5ad1bd12b39a183b2dfa2b1a7a33720caeb507582277a42b088a30"
-    sha256 arm64_sequoia:     "744afff8b2653517ecbd8d92ce03ed8da0723dd6bb3b5d72f9f697f09e4b68fc"
-    sha256 arm64_sonoma:      "e2ac1a99c1a4a34a2e35567608a23c18389b803d8fe6ba316cc0144b459b1091"
-    sha256 sonoma:            "6acf1c1c2f9f8ba50197ec410154c7e2f5e65cbbe30f4d822d3f2c4f86500f6d"
-    sha256 arm64_linux:       "c653ea149c80a57e11499d1d71906d38d22f4dc77eab85c70f71eeb2f781aee2"
-    sha256 x86_64_linux:      "25c5975817e4c02e346b2f75c3eaeb27bbba00216d0f77c9d2ebeeeb91272906"
+    manifest_sha256 "5bc46b3acf2536a500e1cf2e87f3cdcc86b975b0cba1c71ab0f8b5f05112c5f0"
+    sha256 arm64_golden_gate: "07cdd99eb74cc5c8595bf7cf434398ba092a530fe4c4727777410f13617ec111"
+    sha256 arm64_tahoe:       "5235793b68b8603ac8d3a8a86d85ed20f988bd89dbbd225296a6e9d7bf5d2be9"
+    sha256 arm64_sequoia:     "570f6c257a770a98b10b059dc836c8746c5f48e88615c37da7f26d667fb3d5e4"
+    sha256 arm64_linux:       "34c0ce0e1ed712fb1f4cc5290168e28944759240ff467e7d50f8d12e85169081"
+    sha256 x86_64_linux:      "4ff849073a7b6407ec7aea6e076070ff82e0bdde92322fff23689b910c86c3f0"
   end
 
   depends_on "desktop-file-utils" => :build # for update-desktop-database
@@ -52,7 +50,13 @@ class Evince < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
+    # `test-ev-spawn` needs `gio/gdesktopappinfo.h`, which macOS GLib does not install.
+    inreplace "shell/meson.build", "if gio_unix_dep.found()",
+              "if gio_unix_dep.found() and cc.has_header('gio/gdesktopappinfo.h', dependencies: gio_unix_dep)"
+
     ENV["DESTDIR"] = "/"
 
     args = %w[

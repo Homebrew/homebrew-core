@@ -8,6 +8,7 @@ class Gifify < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "271dfc2810cc64b7b32a63dd22de3d8928812425b82786feec558d20c68dfac8"
     sha256 cellar: :any_skip_relocation, all: "112f3fcebc9d5ec54142bcb1c376f314a82a69212c9a58fc7a20e9c64526abcb"
   end
 
@@ -15,6 +16,8 @@ class Gifify < Formula
   depends_on "imagemagick"
 
   uses_from_macos "bc-gh"
+
+  deny_network_access!
 
   def install
     bin.install "gifify.sh" => "gifify"

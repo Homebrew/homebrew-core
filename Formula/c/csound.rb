@@ -16,6 +16,7 @@ class Csound < Formula
   end
 
   bottle do
+    manifest_sha256 "1d11da54572fd8bd9ff46461eefe35024a102750ab5c4c7279d21274dcadd6e6"
     sha256 arm64_golden_gate: "7709c6410f805f7f2e5d6beb8d1cb375faefd1e73c083d5fb791dcc8e683d155"
     sha256 arm64_tahoe:       "85145fdf22bcc9615baceea4717b8ed96fc01d38d8c84778d7e2dbb72189d3fa"
     sha256 arm64_sequoia:     "7868cf70cee80c7209c9bc5e76b3801c978e78b147b96c72fa9cac914fe35c57"
@@ -53,6 +54,8 @@ class Csound < Formula
   # Don't write to the compiled-in plugin search path when it has several directories:
   # https://github.com/csound/csound/pull/3555
   patch :DATA
+
+  deny_network_access!
 
   def install
     rpaths = [rpath]
@@ -120,7 +123,8 @@ class Csound < Formula
 
     system bin/"csound", "test.orc", "test.sco"
 
-    assert_path_exists testpath/"test.#{OS.mac? ? "aif" : "wav"}"
+    audio_format = OS.mac? ? "aif" : "wav"
+    assert_path_exists testpath/"test.#{audio_format}"
   end
 end
 

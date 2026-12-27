@@ -6,10 +6,13 @@ class ChalkCli < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "f99cf6779a8b2399ea37ae02d8ccb4fe0d54c9ad147b02840de494823ccc172b"
     sha256 cellar: :any_skip_relocation, all: "888e67d06c5fbe66c72de1de9f759ed9f32fd7a88d9f2158c3626b13f9ecbca6"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

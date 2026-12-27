@@ -1,17 +1,18 @@
 class Octl < Formula
   desc "Modern CLI for Outscale"
   homepage "https://github.com/outscale/octl"
-  url "https://github.com/outscale/octl/archive/refs/tags/v0.0.36.tar.gz"
-  sha256 "48227f33d83c02f9b688eb965e8c7d8c1718a89545d7b3a1ee4968112357e718"
+  url "https://github.com/outscale/octl/archive/refs/tags/v0.0.38.tar.gz"
+  sha256 "2ccf43e635300a2b408a8b5add62b1e2ddc057541821a9e9cf862453739d489e"
   license "BSD-3-Clause"
   head "https://github.com/outscale/octl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb9a31deee34b765e919ed262f53d50271c19b5212e5add1a3ddb087b9723079"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "49a4a2547c941c6b5a8308134aa3703845698ad72bc9e16f2c4712d8ad328522"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b7612ed30905492a2622f4c0de8eccd0806ad2cd65c2009a695031e231d546f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4dc20633fb4a183ae62dd4e47817481b2ec8aa03c8a7db73b16489a44bccdef"
-    sha256 cellar: :any,                 x86_64_linux:      "26d0cd0c758dcf553a5275807779df9b656fe31b0f117f036ac6545eb294820a"
+    manifest_sha256 "a3a00e9b8301838dc9840ece731f0ca723fe4ac94bcb29562fd9aef828def447"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4414752a41e567ed3d296fd28fcf5227f8bff2f97cfa900a70e96106bcc0ad30"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "72f609eee58f11aeb714e747eedaf6885d2a87d0d9548c6994669c261264a828"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0743e4dd511664738557b19840d43c8ea8d1d825878e5814e3bfb5349822a817"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d81545b8f9019466177a7f7c4f49fb88ff6d5be451bc9029c67213bf3936044b"
+    sha256 cellar: :any,                 x86_64_linux:      "925d2ea7b9fc3705c929bdad390ed4bf5ad7bae5ceb0f54e0f2ee2f4e920b765"
   end
 
   depends_on "go" => :build

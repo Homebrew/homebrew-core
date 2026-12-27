@@ -7,6 +7,7 @@ class Terramate < Formula
   head "https://github.com/terramate-io/terramate.git", branch: "main"
 
   bottle do
+    manifest_sha256 "8c4c2d7df054760a6c756336f99ffec1dffe2c802e450e6c5f54054f39b5f8f6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "08e2a9fbbb7b727edf4b9aca0558ba7598e51bf130193598945324b60525ce61"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "08e2a9fbbb7b727edf4b9aca0558ba7598e51bf130193598945324b60525ce61"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08e2a9fbbb7b727edf4b9aca0558ba7598e51bf130193598945324b60525ce61"

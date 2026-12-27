@@ -1,8 +1,8 @@
 class Mongocli < Formula
   desc "MongoDB CLI enables you to manage your MongoDB in the Cloud"
   homepage "https://www.mongodb.com/docs/mongocli/current/"
-  url "https://github.com/mongodb/mongodb-cli/archive/refs/tags/v2.0.11.tar.gz"
-  sha256 "1c17355ca867107e036b09c77e8ee498833337e276cedd304b6cd49390e7563b"
+  url "https://github.com/mongodb/mongodb-cli/archive/refs/tags/v2.0.13.tar.gz"
+  sha256 "ae7962540de408299dd45eaad743595e7a31f71203a4bc41a344c1b052cfada3"
   license "Apache-2.0"
   head "https://github.com/mongodb/mongodb-cli.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Mongocli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f76297d43b338a2d0b0c9059bc8a53fd288ca0eeb774b773ccdc986ad079e47"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c47ae288da55c74d4a312a98641748265c8fb41e40492195df82e8bf8063d21b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70647bc0d560d4eebb02b354e91041e9c4042188cc43d587a2f447934fed31ee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "570fb0e5e720d9df95a4c71b9bbf95443514b3162c08ea3e02149493c10cf731"
-    sha256 cellar: :any,                 x86_64_linux:      "973f27779a54c33dd8e967414170c8bd8aa5d417aef643796319c3f01df4340f"
+    manifest_sha256 "1af6984e645f2ee8e61b25607987d5c07d69945a31626d38e0f5753f1f1ee67f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b96148da60b87865baa3d3d09dc6d89c11a1f904057122ffe849d209a0f6a9c5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27edf34ec51abbcf6a86daac4cf7d49b82d718e024da8c8888abf6a0725d60ed"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5444cae5c906a434a3297158dd687756386eb96c4e87d398fb98ce1ada5734c3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "854e3a7d980c520d8e12e441bd205e5ef9c310e785a93afb4007c8aea4281bdc"
+    sha256 cellar: :any,                 x86_64_linux:      "35981970677b98cb33f5b110ffd84aec2626453fb432ade6cfc7cf8a03748902"
   end
 
   depends_on "go" => :build

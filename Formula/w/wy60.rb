@@ -6,6 +6,7 @@ class Wy60 < Formula
   license "GPL-2.0-or-later"
 
   bottle do
+    manifest_sha256 "6c7380f608c9d50b149e2a6c6049064c98ada64e2d5cfab523416a4b41c88b36"
     sha256 arm64_golden_gate: "b092ee49c7470853cbf58b8616f43dc77ac3e06628ed8af5674b07295d18ecea"
     sha256 arm64_tahoe:       "27074202271ebad114a776e830498514e56da281471bdd05eed3d4eb00dbee09"
     sha256 arm64_sequoia:     "6e8b275623922f42137e8d90712e41890ac44f9218dc7ff8d8476068d7497f01"

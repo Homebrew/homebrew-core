@@ -7,6 +7,7 @@ class Wordle < Formula
   license "AGPL-3.0-only"
 
   bottle do
+    manifest_sha256 "799948f9cdb7f56dfdf2210e20c5b2bd5569703d39b774e00a25bf3a9b58e664"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a21a6eed6c40b751bcc7e178546a2ce1e6c1c0c082924e6cdab5c0160272cdc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6332474a053c58c236812202429c2b5685e581276b067efbccc785278ab5fdd"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8186eac18fc030dd6a97de477d2fe257a9824dd542b917a57398bb5ef0fd7acd"

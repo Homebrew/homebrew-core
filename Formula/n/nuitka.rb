@@ -3,17 +3,18 @@ class Nuitka < Formula
 
   desc "Python compiler written in Python"
   homepage "https://nuitka.net"
-  url "https://files.pythonhosted.org/packages/5f/ec/a9a448d2c429865483fdecf3e4d60e4dcdb8738085337cbd2482ec6468ef/nuitka-4.3.5.tar.gz"
-  sha256 "ca1dabc274b95efa7a46597f464ec27484b30f32cb89872d14d66541284d4f01"
+  url "https://files.pythonhosted.org/packages/f2/00/b1b9661c006976e88b393032a6b6e8a21ec564222eefb7cf8b875fc63c28/nuitka-4.4.4.tar.gz"
+  sha256 "9bd3f93943d96f2688a25a23879560c4aa0b95c9c4b8033f88f718669273c4e5"
   license "AGPL-3.0-only"
   head "https://github.com/Nuitka/Nuitka.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0188a52f9933cc7d31aa3cd93951340e58db38d97b710d4ec4aaf2b2f1b4ac70"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1198a1d4fcf5bfc1542e9c4af7f3e3562ec46ac05d44fccfd9d0032f3e2f4c44"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae252cd556be84cec2b78a3f2d6200bee6a725f0899ae9f41a3fcc21bfb8c340"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "54686dbab16609ab61b21478c82ce1d611040093e0bfcacc07554fa22488eb7a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7b9c286eddd181faae28d5a3520ffcffff30a19071ac84f8737e173106a53b62"
+    manifest_sha256 "6c119146c2075e09a783f71b439f2f2353478828e708f64078e7a1670aac70dd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "41de4f77747cae403e01f74ec13111fc9a9ca45e83e6257f5be796ef49d3c79c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ab1b70a4b55acb093c6b217204db25189edfd235fc0fd46efb91c3e707287de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cf52501f4259e808624cf9063042ae4546f156d223a86a675cac28106f5bde0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea139fea5463564b1db9026e89293034c00538043a5ee975421fea6d3ad319af"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "381a0ff7d020bf1f935ed873c43b7549a58990d0608b1d0c2f34b50c2fbada20"
   end
 
   depends_on "ccache"
@@ -22,6 +23,8 @@ class Nuitka < Formula
   on_linux do
     depends_on "patchelf"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -1,18 +1,21 @@
 class Pgbadger < Formula
   desc "Log analyzer for PostgreSQL"
   homepage "https://pgbadger.darold.net/"
-  url "https://github.com/darold/pgbadger/archive/refs/tags/v13.3.tar.gz"
-  sha256 "a75368365056b129a7a74291a2af57f88a5fd423961cbb304790a09e8007dcef"
+  url "https://github.com/darold/pgbadger/archive/refs/tags/v14.0.tar.gz"
+  sha256 "c09eef8a06e46c858e63e442b9d7b2219cfb79991c97d2a62f12cb29fff91467"
   license "PostgreSQL"
   head "https://github.com/darold/pgbadger.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32d54a823d4dcfc9e32f85cdaba1b14257816d67127a5159f3c495d846592238"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "32d54a823d4dcfc9e32f85cdaba1b14257816d67127a5159f3c495d846592238"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32d54a823d4dcfc9e32f85cdaba1b14257816d67127a5159f3c495d846592238"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "522d812c4c0122910b224b2f76b713fc5a94c78c143c7c7c7215dbf216d6c54c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "522d812c4c0122910b224b2f76b713fc5a94c78c143c7c7c7215dbf216d6c54c"
+    manifest_sha256 "19eea1d397485c9c0c01bcf87b9d0d9592cab22039526def89c761b312b2b6f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "687350ab84ce06321732e20a7355cc3d4dc4c6dbd06d6e6c582dd58856e39c07"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "687350ab84ce06321732e20a7355cc3d4dc4c6dbd06d6e6c582dd58856e39c07"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "687350ab84ce06321732e20a7355cc3d4dc4c6dbd06d6e6c582dd58856e39c07"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4d3dc9468666d40262a9267dce6fdc5e926f80af95293872dd64d2bf14b3725a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4d3dc9468666d40262a9267dce6fdc5e926f80af95293872dd64d2bf14b3725a"
   end
+
+  deny_network_access!
 
   def install
     system "perl", "Makefile.PL", "DESTDIR=#{buildpath}"

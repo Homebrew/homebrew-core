@@ -5,12 +5,12 @@ class Flang < Formula
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-    sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+    sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
 
     resource "llvm_man_pages" do
-      url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm_man_pages-23.1.6.tar.xz"
-      sha256 "daf2953e0fa1b4fc56920d963d5362a9bcea0ec1680d58faff49389d934f5d22"
+      url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm_man_pages-23.1.8.tar.xz"
+      sha256 "b52e577badb9114d8397054aaf1b2a62a9357c50c626c4c23197f8b7aa3d606f"
 
       livecheck do
         formula :parent
@@ -23,11 +23,12 @@ class Flang < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "24425e0f396e5ff192725c279c4854e699c59a1968750f6b3d7749de8fda8cd0"
-    sha256 cellar: :any, arm64_tahoe:       "6f99350984ea6036bc0a343c3edfc88a9d0a70004888b797e4cc9413e8e5132e"
-    sha256 cellar: :any, arm64_sequoia:     "0f542713a73cad4a035c4d108595332c738d34926e47047940f34ac91a9558e7"
-    sha256 cellar: :any, arm64_linux:       "d8d82e84e468ebecc9bab408f87d72b97e616a257c9020a4f39f914ef58077f1"
-    sha256 cellar: :any, x86_64_linux:      "ebeb22b662f328d63547f06bf9ffafb9747688e527f317e4c742c34d9d08e840"
+    manifest_sha256 "a11b0f1c7ed1f7a9a8943a49f702d4c52c95e9fd9b3be6fb3103888545843e4b"
+    sha256 cellar: :any, arm64_golden_gate: "37813b1db11c37d48ef86ebd5473e5d0ad42d2819145b62af632bfcea5673997"
+    sha256 cellar: :any, arm64_tahoe:       "ab0011a7e3e333de58e8c5fae38bdff8acf24223d54675bedb622ad4dfecf8d5"
+    sha256 cellar: :any, arm64_sequoia:     "3b24f20babe5075f30db1e9fe311d8edd41cdbdaead0a2082af9970fe426e6a2"
+    sha256 cellar: :any, arm64_linux:       "71d7a04f75c66dd00c46a60cb235cb868a58c229e77a45a3843f86b9c4be3899"
+    sha256 cellar: :any, x86_64_linux:      "b5afebf4c5d31c702da329a7354f2d32e060b3db12d54e5e177f4f94edde34b7"
   end
 
   depends_on "cmake" => :build
@@ -39,6 +40,8 @@ class Flang < Formula
   fails_with :gcc do
     cause "needs 2x or more memory to build: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=119705"
   end
+
+  deny_network_access!
 
   def install
     llvm = Formula["llvm"]

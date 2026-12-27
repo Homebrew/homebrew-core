@@ -12,6 +12,7 @@ class GerbilScheme < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "621c5bc6bb8a3f5d29bf37e633a0531f87ba8243f6ee04dcb8f55a105fb4d9e3"
     sha256 arm64_golden_gate: "645a7be1ea6315305ced4c9ace7649cf4434769aabfb48c8829db6a7848ea67f"
     sha256 arm64_tahoe:       "9f0e9f0c40582159ad09a24edb9c6f7c77356081a14b6faad6471fdaff4f23c2"
     sha256 arm64_sequoia:     "42b0fcf59dd86f661c824bab9fdc4cc0a6219c605f3dd5a96f6ba0d34147969b"
@@ -32,7 +33,6 @@ class GerbilScheme < Formula
     depends_on "zlib-ng-compat"
   end
 
-  conflicts_with "ghostscript", because: "both install `gsc` binary"
   conflicts_with "gambit-scheme", because: "both install `gsc` binary"
 
   fails_with :clang do

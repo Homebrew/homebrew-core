@@ -1,8 +1,8 @@
 class CodeCli < Formula
   desc "Command-line interface built-in Visual Studio Code"
   homepage "https://code.visualstudio.com"
-  url "https://github.com/microsoft/vscode/archive/refs/tags/1.147.0.tar.gz"
-  sha256 "b3b7d5f314a963eba0dc430bf3ca88212a029e9c373a517a8a4d5e1872f9f292"
+  url "https://github.com/microsoft/vscode/archive/refs/tags/1.151.1.tar.gz"
+  sha256 "065cb1bae23dc8e36a2d3fa00470ed065956768801f1edb816d2ce00c971e33f"
   license "MIT"
   head "https://github.com/microsoft/vscode.git", branch: "main"
 
@@ -12,11 +12,12 @@ class CodeCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "e24341534db24864d57784a27d799a664e3bbaa38b315c1edccc58872d4d1758"
-    sha256 cellar: :any, arm64_tahoe:       "04afe8071ce89c98fe7e659176a05fae9065e3802e1168767c69906474d632a2"
-    sha256 cellar: :any, arm64_sequoia:     "43e33550e9219aac520b49d8c3c73f7a398798dd22610bd89d82105166be927f"
-    sha256 cellar: :any, arm64_linux:       "fd3d5e27435be3fe081e8672596e5de06c21561f014b171467091db0d8afd10b"
-    sha256 cellar: :any, x86_64_linux:      "1ae504cbbe2a5921a8939ae2d7660efc0d6e98a5fee64268706d99d491bfcb00"
+    manifest_sha256 "e15b7d7149ec9c3c0de70e173760229c6260e737f0eabf3ace4aab06097ed913"
+    sha256 cellar: :any, arm64_golden_gate: "b3947cdc3e7540e8568bfce43afa34a147132060412fde4cc9e0b4b783944a5e"
+    sha256 cellar: :any, arm64_tahoe:       "3609a6589ae502b0ea8cccf6670e5fe84295043cd3c7db3f7c761708f1393ee1"
+    sha256 cellar: :any, arm64_sequoia:     "fedc8a4708a613c966ca17d9e589fcc441aeef5850b45b25ff30b9ca28fc5ff5"
+    sha256 cellar: :any, arm64_linux:       "152bd097fbf244584daba568991a008de3e676d2d7e5d5968954e45742030e24"
+    sha256 cellar: :any, x86_64_linux:      "8a0bc17005e253f21bf0fcad781f791c1783b2fbbd2ad3110ee7690da40fb3a1"
   end
 
   depends_on "pkgconf" => :build
@@ -29,8 +30,6 @@ class CodeCli < Formula
 
   deny_network_access!
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
-
   def fetch
     cd "cli" do
       system "cargo", "fetch", *std_cargo_fetch_args
@@ -40,7 +39,7 @@ class CodeCli < Formula
   def install
     # Ensure that the `openssl` crate picks up the intended library.
     # https://crates.io/crates/openssl#manual-configuration
-    ENV["OPENSSL_DIR"] = formula_opt_prefix(openssl)
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
 
     ENV["VSCODE_CLI_NAME_LONG"] = "Code OSS"
 
@@ -57,8 +56,8 @@ class CodeCli < Formula
     assert_match version.to_s, shell_output("#{bin}/code --version")
 
     linked_libraries = [
-      formula_opt_lib(openssl)/shared_library("libssl"),
-      formula_opt_lib(openssl)/shared_library("libcrypto"),
+      dep("openssl").opt_lib/shared_library("libssl"),
+      dep("openssl").opt_lib/shared_library("libcrypto"),
     ]
 
     linked_libraries.each do |library|

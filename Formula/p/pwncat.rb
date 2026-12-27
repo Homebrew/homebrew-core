@@ -10,10 +10,13 @@ class Pwncat < Formula
 
   bottle do
     rebuild 6
+    manifest_sha256 "3ee9f98aaf50d8e5e11f8b919caccbbc255031959937264d666d08296f5cf2b0"
     sha256 cellar: :any_skip_relocation, all: "b22ee1bd975d21853635c9bdc1880f25a39a83cd3085ffd2cff2692bbe162b02"
   end
 
   depends_on "python@3.15"
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

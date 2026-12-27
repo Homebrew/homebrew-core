@@ -19,6 +19,7 @@ class SNail < Formula
   end
 
   bottle do
+    manifest_sha256 "8868e97571231561f6c895a22dff41a1536e259b6f5bbf1361137cbc68d72b0d"
     sha256 arm64_golden_gate: "e79402faaa96f32791c48bfc47b811f41ba35445dc3ac92e889b3ef3d3b0e66b"
     sha256 arm64_tahoe:       "694010922da95400d2613164c134a3820f1db8aec0f23267915c490110e5cc6b"
     sha256 arm64_sequoia:     "38bef1a5706829568846930febb7f0544d2ae65bf05bc099e3d0d0cec63ab89e"
@@ -37,10 +38,13 @@ class SNail < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
+    openssl = dep("openssl")
     system "make", "CC=#{ENV.cc}",
-                   "C_INCLUDE_PATH=#{formula_opt_include("openssl@3")}",
-                   "LDFLAGS=-L#{formula_opt_lib("openssl@3")}",
+                   "C_INCLUDE_PATH=#{openssl.opt_include}",
+                   "LDFLAGS=-L#{openssl.opt_lib}",
                    "VAL_PREFIX=#{prefix}",
                    "OPT_DOTLOCK=no",
                    "config"

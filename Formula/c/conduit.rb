@@ -1,8 +1,8 @@
 class Conduit < Formula
   desc "Streams data between data stores. Kafka Connect replacement. No JVM required"
   homepage "https://conduitio.github.io/"
-  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.21.2.tar.gz"
-  sha256 "89a5d436beeb7152428fd22e75cbf25490d5e0d727503b8790ad8d6e10e2d8ad"
+  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "679dc60f80f564620739819351d0313bc5303f19bb36d20ad39b88ca7701d159"
   license "Apache-2.0"
   head "https://github.com/ConduitIO/conduit.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Conduit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "926ad2cda8983575174472a9bebfda24cdb515dfbcc35eeffb1529509a1bb69b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "32a1e9db0e672f45e82b5590f42192ff79ec6c74eed3359956a2c8871feb4d36"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7bec45277a904e354dc8ed2034c34b5042947638bea621249e962b3a5e75bb1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6ba1ca275f5e4ecebef75f3de37cbd7833130b5dc4c8210730d78e4627408c1e"
-    sha256 cellar: :any,                 x86_64_linux:      "1392e7d39aa55d4c573bc1eab353693193d65605ade0d64f487b941856c00f77"
+    manifest_sha256 "ad6ddf10e3719af2dce8c877bfb46d8d1adf97d70ac285bf945c18f54a20b2e0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f7fea15849245679d0e53adb496de171981079706cc32f770accf552a633f6b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd323311d9a560370986fb6bd45c600289dae221715e7eb957f9259d9dcf66de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b99c975c514c13e53cce7f56882e377e2845dd1ea53e026280d66f527cdf0ab"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "533a096f16ed41e4df716b963d85ee74f630884af1ee7eb02703a11666c7e685"
+    sha256 cellar: :any,                 x86_64_linux:      "38be876cac50e8b8b2ff79f306a3b3686ec49aacf77285bd14654c86e2f89963"
   end
 
   depends_on "go" => :build
@@ -40,15 +41,11 @@ class Conduit < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/conduit --version")
 
-    File.open("output.txt", "w") do |file|
-      # redirect stdout to the file
-      $stdout.reopen(file)
-      pid = spawn bin/"conduit", "run", "--api.enabled", "true",
-                                 "--api.grpc.address", "127.0.0.1:0",
-                                 "--api.http.address", "127.0.0.1:0"
+    with_test_process(bin/"conduit", "run", "--api.enabled", "true",
+                      "--api.grpc.address", "127.0.0.1:0",
+                      "--api.http.address", "127.0.0.1:0",
+                      signal: "KILL", out: "output.txt") do
       sleep(5)
-      # Kill process
-      Process.kill("SIGKILL", pid)
     end
     assert_match "grpc API started", (testpath/"output.txt").read
     assert_match "http API started", (testpath/"output.txt").read

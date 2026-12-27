@@ -2,8 +2,8 @@ class KubernetesCli < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.37.2",
-      revision: "c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32"
+      tag:      "v1.38.0",
+      revision: "bc998a1c03da86cbfa27d4904077a94ac827033f"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/kubernetes/kubernetes.git", branch: "master"
@@ -14,17 +14,15 @@ class KubernetesCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "19fa72010a3efa84080687499c8441de281378bc24f280c412729bfaf952d1af"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b02c5b0a81511d5a628d1d82bb4ce5f7ec4dae92e993488d4cbbffd4a38d675"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bd24a83dfcae56ce91c8690d101cf9913f565d2a13414efb2b3a1ad665ba8cae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9d880c5141d548efbd65d1c9cebef78cf656e9530a162c45ace225df5b765fbd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "287b99637cc942686895d852bf05d4be0a87c99c6333963a0dc1c1c62a092945"
+    manifest_sha256 "ea3a502eb6c6f8872ae4a5767771360a4784411e0aaa3bed2b495c64552c48ff"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d2c224239d0b49450a06ccb6566a86f7b090310a486dd48f9e002e007ef6b4e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d2c224239d0b49450a06ccb6566a86f7b090310a486dd48f9e002e007ef6b4e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d2c224239d0b49450a06ccb6566a86f7b090310a486dd48f9e002e007ef6b4e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5821fdc02fb9ba4fec3dc6265a5d620e81c62f06453e5db7d877f5a018c3427d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9454a5b08987c89b2bf042c7532396ff58a332ac95981c44d408cf330430b608"
   end
 
-  # TODO: unpin go@1.26 when Go 1.27's ML-DSA ClientHello no longer gets reset by TLS middleboxes
-  # Upstream also builds v1.37 with Go 1.26
-  # ref: https://github.com/golang/go/issues/81199
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
 
   on_macos do
     depends_on "bash" => :build

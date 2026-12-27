@@ -1,8 +1,8 @@
 class Pdns < Formula
   desc "Authoritative nameserver"
   homepage "https://www.powerdns.com"
-  url "https://downloads.powerdns.com/releases/pdns-5.1.5.tar.bz2"
-  sha256 "7b670653ccd72be30d973bbdd349c4505beda1b87b842af702a341fa6837f8aa"
+  url "https://downloads.powerdns.com/releases/pdns-5.1.8.tar.bz2"
+  sha256 "c3c779c8c46fa2957e59508ba324eebcb04bed6b3b617f67421171d3a2cf4ff5"
   license "GPL-2.0-or-later"
 
   # The first-party download page (https://www.powerdns.com/downloads) isn't
@@ -16,11 +16,12 @@ class Pdns < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "c385d0ed2b6da0f44ffc45367db9b899f414481b84d424e9e0e274701bd1f6d1"
-    sha256 arm64_tahoe:       "4b17e943388f56745af563277fa3e8c320a486841e4c56a51d054e044c188ebb"
-    sha256 arm64_sequoia:     "742cd475b8dcf9973c5f7f99c9749c4c67dc392d3f2156fb001c1c272ee82023"
-    sha256 arm64_linux:       "ae9859aaa05e4c141c5be6bee748f962566082fd4c5a9437d31401a3f2f3aa38"
-    sha256 x86_64_linux:      "bccbd0eb4311a012930f911bd380d44e7e1622ed1a14cef9691cdbaae62a2a1e"
+    manifest_sha256 "547b2e290bd92276d247b5fb55862a44ba2a40a50c3e953efdfdd51b447f9586"
+    sha256 arm64_golden_gate: "f792eb8daa99fe5323a072e8155fec63b47f3216d8457a94bff320ad9b6b90a8"
+    sha256 arm64_tahoe:       "7575216b6625497d29c6cd175fbf6512659838815996727695d40f5c88872ded"
+    sha256 arm64_sequoia:     "310eea6732e87b0eb78790e109e6bcb1f46d597f0bd7fd15fb5fb3e5e3c61b64"
+    sha256 arm64_linux:       "3697f79181b40bf91ceb0a14c74f9ce7653db81de3ab376928c0d5c9de3ac58a"
+    sha256 x86_64_linux:      "46b85da81956e37dea544b5119f0966a8af1d60f8d8acda30400fbfa5a907fdd"
   end
 
   head do
@@ -42,14 +43,13 @@ class Pdns < Formula
 
   deny_network_access!
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
-
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --prefix=#{prefix}
       --sysconfdir=#{etc}/powerdns
       --with-lua
-      --with-libcrypto=#{formula_opt_prefix(openssl)}
+      --with-libcrypto=#{openssl_prefix}
       --with-sqlite3
       --with-modules=gsqlite3
     ]

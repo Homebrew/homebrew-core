@@ -27,6 +27,7 @@ class Cryfs < Formula
   end
 
   bottle do
+    manifest_sha256 "6ba310833d020dca047b5aaeabeb6517c5123d0e4d02bd61edbae4324ab5d9dd"
     sha256 cellar: :any, arm64_linux:  "f37d5f9737038bc459af168ff87848d3c6385189cb4939c19b6b4136db4e547b"
     sha256 cellar: :any, x86_64_linux: "f1527479be0986f7cea6a71eb7e95522a9eb133a8dc7e2b697f7d689deb7fcf0"
   end
@@ -55,7 +56,7 @@ class Cryfs < Formula
 
   def install
     if build.head?
-      ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+      ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
       ENV["SODIUM_USE_PKG_CONFIG"] = "1"
 
       system "cargo", "install", "--no-default-features", *std_cargo_args(path: "crates/cryfs-cli")

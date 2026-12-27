@@ -6,6 +6,7 @@ class Errcheck < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "3092b3feecafd2639e68b9183c32140a2a6a5872c54afbd7bdce3df4cbde3cb0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "00cac7449214a85a9b27425cc474e78c38f48fa2d95339890e42173e0bad7c75"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "00cac7449214a85a9b27425cc474e78c38f48fa2d95339890e42173e0bad7c75"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "00cac7449214a85a9b27425cc474e78c38f48fa2d95339890e42173e0bad7c75"

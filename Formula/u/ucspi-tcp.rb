@@ -12,6 +12,7 @@ class UcspiTcp < Formula
   end
 
   bottle do
+    manifest_sha256 "c0c4eb5f6146baba995bd4622985a09db0048381a15e25a0da53ab13b689d931"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4ff35592758a0c647d8b639cdeecedabd257fcb854d546a2f354fb764f5a435b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1e6c8483d5cc332f7a227ecfe6dcab0392f2d4cbbe33e144dd1c2650d89a86b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08361b13bd495c563f6340c7cf4aecabf43475f00a3e47116295de56a014c8cf"
@@ -34,6 +35,8 @@ class UcspiTcp < Formula
     sha256 "c2d6ce17c87397253f298cc28499da873efe23afe97e855bdcf34ae66374036a"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     # Fix compile with newer Clang

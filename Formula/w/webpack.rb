@@ -1,21 +1,32 @@
 class Webpack < Formula
   desc "Bundler for JavaScript and friends"
   homepage "https://webpack.js.org/"
-  url "https://registry.npmjs.org/webpack/-/webpack-5.112.2.tgz"
-  sha256 "fb618a5eba0f16fa43ed720cc4634df4e88c65d594c0e0ad2c5c0c9be4057dfe"
+  url "https://registry.npmjs.org/webpack/-/webpack-5.114.4.tgz"
+  sha256 "9154048cee82a8b8e268ed82dda55d5c80271590a07d7e572e2120075eeb088e"
   license "MIT"
   head "https://github.com/webpack/webpack.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "59db8f6fe61bbdfc25dbbd5e3f09cbe378fb6a1edf9d25dbec360e94bbb71268"
+    manifest_sha256 "90d29c5503474ec355023f24707cb56d29b015054c14edbe865ab49dccd6e2d6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "34ea0b490d04a827e9c14f856d86c7074b32ebabd15a86b7d06213b15c1b8cc3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "34ea0b490d04a827e9c14f856d86c7074b32ebabd15a86b7d06213b15c1b8cc3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34ea0b490d04a827e9c14f856d86c7074b32ebabd15a86b7d06213b15c1b8cc3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "14f6ba078ec69afd40ededd484cffa8001c975aab8dcfe2fed8d6755e79d2082"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "14f6ba078ec69afd40ededd484cffa8001c975aab8dcfe2fed8d6755e79d2082"
   end
 
   depends_on "node"
 
   resource "webpack-cli" do
-    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-7.2.3.tgz"
-    sha256 "fa877796e6e582994c336a38143a12c6c229e70684698aea6008d93d0f4fbc5d"
+    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-8.0.0.tgz"
+    sha256 "c7a4d34c2fa95dce5606daf99295eef900d130a3be4f41beeed73de7f8a5c02c"
+
+    livecheck do
+      url :url
+    end
   end
+
+  allow_network_access! :build
 
   def install
     (buildpath/"node_modules/webpack").install Dir["*"]
@@ -49,6 +60,6 @@ class Webpack < Formula
     JS
 
     system bin/"webpack", "bundle", "--mode=production", testpath/"index.js"
-    assert_match 'const e=document.createElement("div");', (testpath/"dist/main.js").read
+    assert_match "document.createElement(`div`)", (testpath/"dist/main.js").read
   end
 end

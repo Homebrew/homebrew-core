@@ -1,9 +1,10 @@
 class PerconaServerAT84 < Formula
   desc "Drop-in MySQL replacement"
   homepage "https://www.percona.com"
-  url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.11-12/source/tarball/percona-server-8.4.11-12.tar.gz"
-  sha256 "9cd754cec8f2494622edf5458a31348680ba1d4868c38b2312c5f0f28c257be1"
+  url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/source/tarball/percona-server-8.4.13-13.tar.gz"
+  sha256 "e69c12d5a59d528234a94df1e730691cba28cededf114c2c8ba3a67e1168ec9a"
   license "BSD-3-Clause"
+  revision 2
 
   livecheck do
     url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
@@ -21,11 +22,12 @@ class PerconaServerAT84 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "add2efddb3585b052628be4e86939d88ad10bf66002fe9a4b63fe5636b4337f5"
-    sha256 arm64_tahoe:       "030dcc84c143d228b416ce00541e904ec7954d4021f44e4fa28ed99fc305fd36"
-    sha256 arm64_sequoia:     "41da6ecac6730a14b9e9f36dd46b0df6a76c09f05a8cec01e6995c1dea0e8c20"
-    sha256 arm64_linux:       "3260e698662ce1563e0ddd8780546c3808b1344343bf3efb08a3da9ddc0b248c"
-    sha256 x86_64_linux:      "27bde79b0ff1d8f56f90a5fd5073433e4b69c84b59b5d005b1054e78407b1c3b"
+    manifest_sha256 "685645969ceb24f40e1981dbda4de9035c516d04322e9edcafeefb0a28904b0f"
+    sha256 arm64_golden_gate: "e0c9783f6fe4fdf81bda530002704d5ec4484b3b3ce18d3ec39bd116ba5866ae"
+    sha256 arm64_tahoe:       "4d77d78507e131dea79144f430a6d14bca703616c2ad8546af322445225eb597"
+    sha256 arm64_sequoia:     "9c426841527c3107cc748eb118b7ddb978606226eb16f8bb854624ab438d1590"
+    sha256 arm64_linux:       "04c990fb7623f96b02fc46e7d7a2310fdbdc83700ce0cfd82809e5d504600184"
+    sha256 x86_64_linux:      "6a8f48a8d133e2a14d6fd9e135c5b2d3207714825d531c3a53e5c6f1e1600f1b"
   end
 
   keg_only :versioned_formula
@@ -77,6 +79,9 @@ class PerconaServerAT84 < Formula
     type :unofficial
   end
 
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
+
   def install
     # Remove bundled libraries other than explicitly allowed below.
     # `boost` and `rapidjson` must use bundled copy due to patches.
@@ -93,9 +98,8 @@ class PerconaServerAT84 < Formula
     # Disable ABI checking
     inreplace "cmake/abi_check.cmake", "RUN_ABI_CHECK 1", "RUN_ABI_CHECK 0" if OS.linux?
 
-    icu4c = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                .to_formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DDEFAULT_CHARSET=utf8mb4
@@ -109,7 +113,7 @@ class PerconaServerAT84 < Formula
       -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_EDITLINE=system
       -DWITH_FIDO=system
@@ -170,7 +174,7 @@ class PerconaServerAT84 < Formula
 
   def caveats
     <<~EOS
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
@@ -210,14 +214,17 @@ class PerconaServerAT84 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
-      sleep 5
+    with_test_process(bin/"mysqld", *mysqld_args) do
+      # Startup can take longer than 5 seconds on CI macOS VMs
+      60.times do
+        break if socket.exist?
+
+        sleep 1
+      end
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

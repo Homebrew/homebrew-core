@@ -8,6 +8,7 @@ class DejaGnu < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "15d814fc87616ad86d4b866970f602035e22248e0b6cc2fdc2f532adfa7bc431"
     sha256 cellar: :any_skip_relocation, all: "8b7481a7c316dd293ddffc9a58fcfbd5289be84f4c2d39d6f4e69da6dd36bd80"
   end
 

@@ -1,17 +1,18 @@
 class Passenger < Formula
   desc "Server for Ruby, Python, and Node.js apps via Apache/NGINX"
   homepage "https://www.phusionpassenger.com/"
-  url "https://github.com/phusion/passenger/releases/download/release-6.2.2/passenger-6.2.2.tar.gz"
-  sha256 "753e74b89ffc7e0e9525b00c936d71da28f279f849e94781be72e7c19c617994"
+  url "https://github.com/phusion/passenger/releases/download/release-6.3.1/passenger-6.3.1.tar.gz"
+  sha256 "33d6246cf5155e03a1f6cc20ece5ec9a14df3cc2b23fcb5eebe31e12fd653d82"
   license "MIT"
-  head "https://github.com/phusion/passenger.git", branch: "stable-6.2"
+  head "https://github.com/phusion/passenger.git", branch: "stable-6.3"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "4c8fb73c3a8bee169931f775f6b820f002a46aff484f6c159309649980ce0854"
-    sha256 cellar: :any, arm64_tahoe:       "65a1332482325f1b046836461aebe89b7cce4826254be55121405abb477b8533"
-    sha256 cellar: :any, arm64_sequoia:     "474aa4028c3025aabcaf8e322ec35f13b44e110eaf13c02653ce3c55b6e9d58a"
-    sha256 cellar: :any, arm64_linux:       "6b2bb867fc32bf18f45ce2d3f009cab50fbdee128d7c94202479f7bbed0fe870"
-    sha256 cellar: :any, x86_64_linux:      "9b6303d12fa407c930bedb1baa616bcd4fc85d84067c7cf5882cdf652650475d"
+    manifest_sha256 "fc005ec073bf8b6d86c552a5893b982319d59647303f09027f3d1b8743465440"
+    sha256 cellar: :any, arm64_golden_gate: "4a3c1381c1e124798a38e32277c27982dc836f1ddd63e125033dc73262ec9bb0"
+    sha256 cellar: :any, arm64_tahoe:       "5a64dc6e93e87113df14c60fef4877d94bc1ce8d5bc1728f184193c208e39f0c"
+    sha256 cellar: :any, arm64_sequoia:     "729073b14edc7b4f3a26b7e2ba654868f65d776f32a13482bb7ff37fc413e642"
+    sha256 cellar: :any, arm64_linux:       "18441cbadb5bb3564841d3bf49dfd4c624ed90bda6a89846f6c12851c3792d07"
+    sha256 cellar: :any, x86_64_linux:      "b6766ca5d8c88c230527d45c03d77484b788c34d702eaef627cf608a5521b1cb"
   end
 
   depends_on "httpd" => :build # to build the apache2 module
@@ -32,8 +33,6 @@ class Passenger < Formula
 
   allow_network_access! :test
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
-
   def install
     if OS.mac? && MacOS::CLT.installed?
       ENV["SDKROOT"] = MacOS::CLT.sdk_path(MacOS.version)
@@ -42,8 +41,9 @@ class Passenger < Formula
     end
 
     inreplace "src/ruby_supportlib/phusion_passenger/platform_info/openssl.rb" do |s|
-      s.gsub! "-I/usr/local/opt/openssl/include", "-I#{formula_opt_include(openssl)}"
-      s.gsub! "-L/usr/local/opt/openssl/lib", "-L#{formula_opt_lib(openssl)}"
+      openssl = dep("openssl")
+      s.gsub! "-I/usr/local/opt/openssl/include", "-I#{openssl.opt_include}"
+      s.gsub! "-L/usr/local/opt/openssl/lib", "-L#{openssl.opt_lib}"
     end
 
     system "rake", "apache2"

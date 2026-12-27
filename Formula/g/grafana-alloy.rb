@@ -1,8 +1,8 @@
 class GrafanaAlloy < Formula
   desc "OpenTelemetry Collector distribution with programmable pipelines"
   homepage "https://grafana.com/oss/alloy-opentelemetry-collector/"
-  url "https://github.com/grafana/alloy/archive/refs/tags/v1.22.0.tar.gz"
-  sha256 "26c103c3ab10ee3b67d3e9a6245b1bed29f48bc846eb6a1e7ccda393e4568fdd"
+  url "https://github.com/grafana/alloy/archive/refs/tags/v1.23.0.tar.gz"
+  sha256 "773ce273ed27d8990e6f35e432859ab5d563b37cbc154fb3c532e3ed76bde3b1"
   license "Apache-2.0"
   head "https://github.com/grafana/alloy.git", branch: "main"
 
@@ -12,11 +12,12 @@ class GrafanaAlloy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe2101b5a738bb9ae5dbc800a03c54870505ae4ce821bc051a20f11c2966e358"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17604d424e5ae143f5fd65bb30405b11ac2b5923e6f1e3866994496d1c7540d9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c100b8395f53bb6e5bd7ecdcaff7edb61dd13d0a89bdbbbbd0046229bf4d863"
-    sha256 cellar: :any,                 arm64_linux:       "eab7cc75b51e9a1c3482ca776a267312fa35b546c9d39b51bccc5fdfd568bb01"
-    sha256 cellar: :any,                 x86_64_linux:      "4cfbe69111c3f1d6bdf9c929281b38a116bc2601dfdaf64aa9cd979116192326"
+    manifest_sha256 "5dd0b85d493299952015338d7ecf756af196d4470094e78f4c1a6cbde8c56010"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f58ace34e9b892259b93067a6c0b9633bc1519154056148e8e512792c8d7cd65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c804a5fc799b1884d61ec4d6e1a668e55373e542f42b6f034223e5e2a1f933e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99e2f91f41d8561c6b9b00440fe9a08405512bb3b077da26186f164633d9fd25"
+    sha256 cellar: :any,                 arm64_linux:       "a24324eb48ae25d569b56c8c7407349eabe570878cfc314b1d2acdd38ebbf830"
+    sha256 cellar: :any,                 x86_64_linux:      "e03531c472b8c299e753e138dfb60c342a0fe02160a749ac8030edb9e626b504"
   end
 
   depends_on "go" => :build
@@ -82,12 +83,10 @@ class GrafanaAlloy < Formula
     assert_match version.to_s, shell_output("#{bin}/alloy --version")
 
     port = free_port
-    pid = spawn bin/"alloy", "run", "--server.http.listen-addr=127.0.0.1:#{port}", testpath
-    sleep 10
-    output = shell_output("curl -s 127.0.0.1:#{port}/metrics")
-    assert_match "alloy_build_info", output
-  ensure
-    Process.kill "TERM", pid
-    Process.wait pid
+    with_test_process(bin/"alloy", "run", "--server.http.listen-addr=127.0.0.1:#{port}", testpath) do
+      sleep 10
+      output = shell_output("curl -s 127.0.0.1:#{port}/metrics")
+      assert_match "alloy_build_info", output
+    end
   end
 end

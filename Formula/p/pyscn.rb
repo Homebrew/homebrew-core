@@ -1,17 +1,18 @@
 class Pyscn < Formula
   desc "Intelligent Python Code Quality Analyzer"
   homepage "https://ludo-technologies.github.io/pyscn/"
-  url "https://github.com/ludo-technologies/pyscn/archive/refs/tags/v1.33.2.tar.gz"
-  sha256 "8d30b2d41e0f7506a0758cc688b6f92bbe0bd01fb854edba8ff73459184aee5c"
+  url "https://github.com/ludo-technologies/pyscn/archive/refs/tags/v1.35.0.tar.gz"
+  sha256 "f8eae73d50bf17df7537c02c07c2e6ca56f34795c4f114c6944cd1c139303107"
   license "MIT"
   head "https://github.com/ludo-technologies/pyscn.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4a7ded6a924da4a3dc92dc84983b591890b0f0a0b5c2479c91a398d2a4195fd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aad1b4ab2ab5c38fc8bc02f915aa1123a1a556562436d49bf83dc1290ec78b6c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fcec953ef124eee1a6f08a5e78395b5dbd6713d3073bc629f911182146b777bc"
-    sha256 cellar: :any,                 arm64_linux:       "dddfdf1e90819edf90cbd4253863b25988dd1c4eadc17f5d04e702a4f9879f11"
-    sha256 cellar: :any,                 x86_64_linux:      "0d7455d2a2c00756d895f9344e74f0519980af1cfab50659bc584672b40f5492"
+    manifest_sha256 "3e360f0f29e20d0b37db9a02e7a47b83cce1d26f6b4136d1151337b00868beaf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a9ae81d1696cc7e68d934814de0db5983b981102243d42811ffd890231a3d5d9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3995ca5ecc580f0a310dffdf5ab4e5ca3164f926ece01dc3644ae1f4e9606775"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df9aef1253ccf3621324b3321a8ed004e7cb162f67d3e961e1aaf6f2ee7c4f7e"
+    sha256 cellar: :any,                 arm64_linux:       "608b302dcb42620519461033147b12076177a70157f8ecf73ade89daeb6cc4d3"
+    sha256 cellar: :any,                 x86_64_linux:      "f3d076c12a5a1ca8330eadc5abee9b5d9b41f80bdd0cd8da11bbda7e46beda96"
   end
 
   depends_on "go" => :build

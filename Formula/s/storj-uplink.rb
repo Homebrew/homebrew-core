@@ -1,8 +1,8 @@
 class StorjUplink < Formula
   desc "Uplink CLI for the Storj network"
   homepage "https://storj.io"
-  url "https://github.com/storj/storj/archive/refs/tags/v1.166.4.tar.gz"
-  sha256 "31d9e03e361ba3fe2386d6c088509577f3bbfc345ec47f1d1f559330540233a7"
+  url "https://github.com/storj/storj/archive/refs/tags/v1.168.0.tar.gz"
+  sha256 "be810b130f795317619923788664d55402c3ae6b9d3ec6e7f249b983b41a6f25"
   license "AGPL-3.0-only"
 
   # Upstream creates stable releases and marks them as "pre-release" before
@@ -18,11 +18,12 @@ class StorjUplink < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82e3f53606c362a010816172623ec7f030784f4f75e2658c8ee4081d87a85578"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82e3f53606c362a010816172623ec7f030784f4f75e2658c8ee4081d87a85578"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82e3f53606c362a010816172623ec7f030784f4f75e2658c8ee4081d87a85578"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b51cf0ad3f75ac35bab4d28678faaf8e3af614c49016d864cb7f2f0e1a81ef5"
-    sha256 cellar: :any,                 x86_64_linux:      "35f02fc602e85ebeb571866b28cd4580b1c6c7224aba72138e307409c6ca9d82"
+    manifest_sha256 "bdd9313b929bed3d13f6e0ec42b8a3af179ceacfd831ee50ec6c8970ae0b721a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "177a6624e4010d9ce48a9ecd48d9f6a48b601da6098e59083c23100e28bc78cf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "177a6624e4010d9ce48a9ecd48d9f6a48b601da6098e59083c23100e28bc78cf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "177a6624e4010d9ce48a9ecd48d9f6a48b601da6098e59083c23100e28bc78cf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ef97b1f9cc43047436dd8f5126c89110adb58f47a08e020009a5aaf2a7e9ae64"
+    sha256 cellar: :any,                 x86_64_linux:      "ea688eda49d6c844124489ce2008b5b150342650cf5e879d983e957bc22a7565"
   end
 
   depends_on "go" => :build

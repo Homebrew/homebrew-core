@@ -1,8 +1,8 @@
 class Fracturedjson < Formula
   desc "JSON formatter that produces highly readable but fairly compact output"
   homepage "https://github.com/j-brooke/FracturedJson"
-  url "https://github.com/j-brooke/FracturedJson/archive/refs/tags/cli-v1.1.0.tar.gz"
-  sha256 "0b6efec044f5c7d738f837124cdf5fc9d3b94864be8a9b07c2de8ffe22e2235a"
+  url "https://github.com/j-brooke/FracturedJson/archive/refs/tags/cli-v1.1.1.tar.gz"
+  sha256 "ac5da2b2b55aa40f4911587c5d855e91eba7189d2351482de411eef03ab524da"
   license "MIT"
 
   livecheck do
@@ -11,19 +11,15 @@ class Fracturedjson < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86aaf461427214793d4dd980e9b7e1551056ee8a309c17e59aa22613aab4fb75"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c016d2004045b7295e0cb9b061eda412f51b0e6dba344f82954299b5e61b68bb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a7d9fc03eb134805ebad5306bfc5df6478153b4fc9a820fdce1de529c45d8eaa"
-    sha256 cellar: :any,                 arm64_linux:       "3d4986a30904cb6e67a77d3178e862bfa21bc0a561dbd4e2aa0c98257ec771ac"
-    sha256 cellar: :any,                 x86_64_linux:      "6af75e8c10d4b66d06b16bf5f2c04d8eb73b1f115802f50d8959b788a339014f"
+    manifest_sha256 "4b04e256dffa050fe4fcf39bfb972a5bb0da99fb35022e205057ef51e34d8e87"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c27a29fedce78e70dedfdbc98f65eb64a1a41e86d66a47e634b64a47e0921f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fda6f15fc3f3ccde06596e1498f0005306e7f94c44a939932828cbb319dab0a9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57c5a7422711d0c9c5952c2b353dc331ad520590e2264b86b016069340472fde"
+    sha256 cellar: :any,                 arm64_linux:       "0c5f9ec9095e4e1a755cbaec804e2aa87bb2423fb8214bb40924fe049aed8132"
+    sha256 cellar: :any,                 x86_64_linux:      "941823540448856f4ae8c2ea21e710736d714c447f481f2a54df9dfe90bff7bb"
   end
 
-  # Aligned to .NET dependency. Can remove if updated to latest .NET
-  deprecate! date: "2026-11-12", because: "needs end-of-life .NET 8"
-  disable! date: "2027-11-10", because: "needs end-of-life .NET 8"
-
-  depends_on "dotnet@8"
+  depends_on "dotnet@10"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -39,13 +35,11 @@ class Fracturedjson < Formula
   def install
     ENV["XDG_RUNTIME_DIR"] = buildpath
 
-    dotnet = deps.find { |d| d.name.match? Version.formula_optionally_versioned_regex(:dotnet) }.to_formula
+    dotnet = dep("dotnet").to_formula
     args = %W[
       --configuration Release
-      --framework net#{dotnet.version.major_minor}
       --no-self-contained
       --output #{libexec}
-      --property InvariantGlobalization=true
       --use-current-runtime
     ]
     system "dotnet", "publish", "Cli/Cli.csproj", *args

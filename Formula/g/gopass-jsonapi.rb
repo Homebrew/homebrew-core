@@ -1,17 +1,26 @@
 class GopassJsonapi < Formula
   desc "Gopass Browser Bindings"
   homepage "https://github.com/gopasspw/gopass-jsonapi"
-  url "https://github.com/gopasspw/gopass-jsonapi/archive/refs/tags/v1.17.4.tar.gz"
-  sha256 "5cc12a3894a60fc3b0233344636638fcb04a0e834912247160e333878a60e37f"
+  url "https://github.com/gopasspw/gopass-jsonapi/archive/refs/tags/v1.17.8.tar.gz"
+  sha256 "07804549524d0fc19cd9bb705733494048d6af85514bfba83bdf456ad49daacb"
   license "MIT"
   head "https://github.com/gopasspw/gopass-jsonapi.git", branch: "master"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3c259afb845fbc8e5e884361414f3dacac2e53bb35ebceec56fa88be03da1cfd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95764865832ff86e08ed11386a1d110e723e9cdc848e3be409866a921d3cf4e2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64c1ebb697e86364b9156f2c3d48b35f0da92a8bd1ee4c0b333aeaf52f4145ea"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8a5bec0d40464e1e5024fafedac0788715dd8955e8ca284870ab866d23da0b73"
-    sha256 cellar: :any,                 x86_64_linux:      "d403d9e5bf9d85f7ef84cb6dc2ce0ef5432248d6f143bd3357661112ebbc9f1e"
+    manifest_sha256 "e202dc44db72183e233eebeb828723c1562ade5c7b38ee7827dc77acbc0dbc71"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b478f76d71b6835126808fb3004d0f413edd21b60c523b3f717b632f9487081"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0267b7e2814223935dc7e51b3040ac2aad096c2db29db69b3a170bcb7439937f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "65e4bf8bc8f678fce75f14ff7c34b679e8cad61c68bd5f4ecae92899f77f2345"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f3e1eb65effb8655f01ef194ddd958f8f2a8bbc86dc2cf2e01d0abc0d664e968"
+    sha256 cellar: :any,                 x86_64_linux:      "b63f8b4ad417c8986b80b09850f531247b383a7d41fd268f6006e39a0be0fd75"
   end
 
   depends_on "go" => :build

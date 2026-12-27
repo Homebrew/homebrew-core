@@ -12,6 +12,7 @@ class Jpeginfo < Formula
   end
 
   bottle do
+    manifest_sha256 "f8f89d47d3d7810787d05715c14eb408780906a7146ff3a559813977bbb4d8c6"
     sha256 cellar: :any,                 arm64_golden_gate: "49b926ce7358ec2839d7afcecf19e346acaadadc7e9feea0e2dcfb1d458860c7"
     sha256 cellar: :any,                 arm64_tahoe:       "64d7d1095c95f1ea0e1c0a44b8921e4bfb3696dd47e842c4d403ba4ce8fda097"
     sha256 cellar: :any,                 arm64_sequoia:     "4f5080a068fc3c4e0dbd1f4a1797a633ed8c28e50ab57eecf33b2ee70eb464ae"

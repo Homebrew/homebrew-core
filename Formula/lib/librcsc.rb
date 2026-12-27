@@ -4,14 +4,15 @@ class Librcsc < Formula
   url "https://github.com/helios-base/librcsc/archive/refs/tags/rc2026.tar.gz"
   sha256 "876d2903eace3f46be3a91b184ccce96a7885c73903c0e73d52cf0df3d79b9d5"
   license "LGPL-3.0-or-later"
-  revision 4
+  revision 7
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "e17823d2045aa373c7216a2813a6d28cebe37de2e4490ef47683bb589bd781d3"
-    sha256 cellar: :any, arm64_tahoe:       "de05fbbe79e807b3e229f6180b6b8a04b9b991dd8321d8ed63346409d383728b"
-    sha256 cellar: :any, arm64_sequoia:     "e11dc2ba1f3df070983af0729395a3920246c634fb75b9e57c0e97ec1521d8fd"
-    sha256 cellar: :any, arm64_linux:       "e2b6bffea14ab2b7045a680780071e15b6064a1304df4aad16e890c25f6516c3"
-    sha256 cellar: :any, x86_64_linux:      "c82481ab05a9b3d68eece877de643ca1be61fc037fe28ed6c8c5db7d5f45f25b"
+    manifest_sha256 "1f645da9b3e9765bd193e098d716b76ddaa0d386143f05e2ef4dc89808852946"
+    sha256 cellar: :any, arm64_golden_gate: "b2ae92184ac663d4f6bbc4ae9f1701ccc887d000217a6d659f51780d0fd247fc"
+    sha256 cellar: :any, arm64_tahoe:       "a73c381c1815b0659f20946b623dd7037db7ce7d5d3f071b046595a01e094e7c"
+    sha256 cellar: :any, arm64_sequoia:     "e3203caae52fba15c20f8ae36b551f95126e06f642d8b638bd6e1e66962b38a8"
+    sha256 cellar: :any, arm64_linux:       "f598c300bbcad91cda27255fd681acd37e932bf7cda358345ee107d09bff1862"
+    sha256 cellar: :any, x86_64_linux:      "3e78abb077ce767b099a49c7788e59891a5a4a15c709ef0f003222dc4eee1587"
   end
 
   depends_on "autoconf" => :build

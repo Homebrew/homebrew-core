@@ -3,10 +3,9 @@
 class Mercurial < Formula
   desc "Scalable distributed version control system"
   homepage "https://mercurial-scm.org/"
-  url "https://www.mercurial-scm.org/release/mercurial-7.2.4.tar.gz"
-  sha256 "85839e0f39e6cb893a88932aa36ef661759f3c5c5de4551ad26bd9df53cb71a2"
+  url "https://www.mercurial-scm.org/release/mercurial-7.2.6.tar.gz"
+  sha256 "925cae0dda1a97406ef999e53c92a1d18ef375add42e2d35415bf48115a31799"
   license "GPL-2.0-or-later"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -15,22 +14,15 @@ class Mercurial < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "f404695a2f2632b2850044689d3f7928c2eb8cbdbdf0ce99eef4646383b1f480"
-    sha256 arm64_tahoe:       "f9afc817efd2545b02f89429025d09d102b718389f062be37a3a0e68ec9e301c"
-    sha256 arm64_sequoia:     "f4845ec09190626fbb87ca93cd9d6204043fb20c4c2c27ceaca5f64125e028f6"
-    sha256 arm64_linux:       "52600582f0f1976467b09627fa0eba95eb6945948e6f0ad3e8da0c015ef364f8"
-    sha256 x86_64_linux:      "cca8f1bba048ef8d6dd12662dd4bcaa87de300585e16b63953a1607902498a72"
+    manifest_sha256 "8606019bf521b44eac7637e680303c0717c9421e930633cc8818c2c4be2583e8"
+    sha256 arm64_golden_gate: "340a403c6f3565f55e4aa66bc3ffa2168e3eebdb302658d824931b3dff148deb"
+    sha256 arm64_tahoe:       "a0be301fbd844b7b21bf2708a26df58ddd4b71e60577fb6cc2c6d7be71e1dc92"
+    sha256 arm64_sequoia:     "d785fc477be2744916fa144b7062160cb432b0a5b098a0cc30e0900abd9b4ba5"
+    sha256 arm64_linux:       "d120e887b7e2de18324c4211624c7a2477f757977b26a10b3d1ce3de1791faaf"
+    sha256 x86_64_linux:      "d6eb02d35bb8261964b836009bc49cee83a722e776455f6d39dcf6283e57093f"
   end
 
   depends_on "python@3.15"
-
-  # Backport to support Python 3.15 with OpenSSL 4
-  patch do
-    url "https://foss.heptapod.net/mercurial/mercurial-devel/-/commit/5f775798ca43e215b6b190a88733ad8751beb90c.diff"
-    sha256 "41fc8b871057ea4c0649e907a8a5c29506273b350e9adb2b08840caad6136ca9"
-    type :backport
-  end
 
   allow_network_access! :build
 

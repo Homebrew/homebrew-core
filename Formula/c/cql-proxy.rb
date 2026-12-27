@@ -7,6 +7,7 @@ class CqlProxy < Formula
   head "https://github.com/datastax/cql-proxy.git", branch: "main"
 
   bottle do
+    manifest_sha256 "56f4c9612e8e9acde752946265cda5a5d09e4560f81ed91c644333806cceb4dd"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "50eb31072ba68acb4dc85fab963bf941b3c7358f800ba6c64e56b2f270c9c898"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50eb31072ba68acb4dc85fab963bf941b3c7358f800ba6c64e56b2f270c9c898"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50eb31072ba68acb4dc85fab963bf941b3c7358f800ba6c64e56b2f270c9c898"

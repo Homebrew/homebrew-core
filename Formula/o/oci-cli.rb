@@ -3,17 +3,18 @@ class OciCli < Formula
 
   desc "Oracle Cloud Infrastructure CLI"
   homepage "https://docs.cloud.oracle.com/iaas/Content/API/Concepts/cliconcepts.htm"
-  url "https://files.pythonhosted.org/packages/e5/b4/e4bb478f90baacade3b1a5716e6a632109096e928314278455334a094cec/oci_cli-3.96.3.tar.gz"
-  sha256 "a23991f482c4425c232775c53252db4776ebe5787aeb2ab6d5925a1ae6b96f4f"
+  url "https://files.pythonhosted.org/packages/89/20/66a607697a5b193c68e33a8e8c2ff99043af9cd0d1b8ea81d7a8220ae676/oci_cli-3.99.1.tar.gz"
+  sha256 "f60a461e553190cb8993f91f6505a7bab51b272705667099ed648c39ab15a417"
   license any_of: ["UPL-1.0", "Apache-2.0"]
   head "https://github.com/oracle/oci-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "74d8b75acba00c6e94b857550cec2881e8e078cc2f0c52a420634997b7d00669"
-    sha256 cellar: :any, arm64_tahoe:       "d5d115e8b5bc670287a2e221a88e96cea49f234cc594b31eca4662cd2efd60ea"
-    sha256 cellar: :any, arm64_sequoia:     "19d8529072297b4bc498be3dcd0fadaede70a2870b5fd38a17bd632b27311cb1"
-    sha256 cellar: :any, arm64_linux:       "9067d58e63374cf98f73a56fd1ac46975990ad3e07df01776ea236829b86b0e2"
-    sha256 cellar: :any, x86_64_linux:      "accdf6606a285024149a1d81cedc9cd0744457850de58c8339ffd16c4a85bafb"
+    manifest_sha256 "a6a7a9d40389c30e0fed885b026c1ae6ced89c834da8f724d2d1cc4b945bd5af"
+    sha256 cellar: :any, arm64_golden_gate: "7a221c5704c20e8ee99bfc660cd827c29287109da0d634330a7a1dc4dd0c5f4a"
+    sha256 cellar: :any, arm64_tahoe:       "71f8569f4bf358724524bd1955bb9624226c645be185212801e5d92dce23949a"
+    sha256 cellar: :any, arm64_sequoia:     "9b39864c7de7f8f76fa0d79f8bc4c52d4bece0248bec8231025bff36a5b71226"
+    sha256 cellar: :any, arm64_linux:       "40c16b395e91525907817aa9397fb209995d7a04c617be1aea17af706cc94ef3"
+    sha256 cellar: :any, x86_64_linux:      "4b8252d759f762fca0139dba7f4e45e1891c28e5b420dfd90cb0095c4271af4f"
   end
 
   depends_on "certifi" => :no_linkage
@@ -54,8 +55,8 @@ class OciCli < Formula
   end
 
   resource "circuitbreaker" do
-    url "https://files.pythonhosted.org/packages/df/ac/de7a92c4ed39cba31fe5ad9203b76a25ca67c530797f6bb420fff5f65ccb/circuitbreaker-2.1.3.tar.gz"
-    sha256 "1a4baee510f7bea3c91b194dcce7c07805fe96c4423ed5594b75af438531d084"
+    url "https://files.pythonhosted.org/packages/99/f4/6aab4f01247a5d4104ae19b85c61d89bf3ac57eb3f0add55f0d498e98a92/circuitbreaker-2.3.0.tar.gz"
+    sha256 "8c5a3f39eea40a52ba09c0a356b8da872b7d71608408c79b66d3c7516632b8c2"
   end
 
   resource "click" do
@@ -74,8 +75,8 @@ class OciCli < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jmespath" do
@@ -84,13 +85,13 @@ class OciCli < Formula
   end
 
   resource "multidict" do
-    url "https://files.pythonhosted.org/packages/7b/6b/29ef8e752f5854dcc267ded0652c475bec99b86f255957a0d4fcad657b18/multidict-7.2.1.tar.gz"
-    sha256 "e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede"
+    url "https://files.pythonhosted.org/packages/92/4d/3739e382b5af9b00f9a28e139931dcdb435e846627799766888ade5ffffa/multidict-7.3.0.tar.gz"
+    sha256 "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
   end
 
   resource "oci" do
-    url "https://files.pythonhosted.org/packages/54/bc/ee36b0bdc9e6d0da5ac35392d1138a594ae8ac431bde39a9354270b962e1/oci-2.192.0.tar.gz"
-    sha256 "f7bd3df4022ce4485c6b8d5a8e1cc3c9e06b1a12d679b4d1523d1784308abb73"
+    url "https://files.pythonhosted.org/packages/46/2c/35dfd28b1c5d57bf9d6cff8d05d2fb6f48b49b56efd9941d71455992f732/oci-2.195.1.tar.gz"
+    sha256 "8d82d5dfc49b909db86fcd38d9b20165d3a14f697a6c4ea99ff3777953fbf209"
   end
 
   resource "prompt-toolkit" do
@@ -109,8 +110,8 @@ class OciCli < Formula
   end
 
   resource "pyopenssl" do
-    url "https://files.pythonhosted.org/packages/3f/e8/7325d258199b159eb2c03fe32107533e2832e70e63f4fb88a6aa00023201/pyopenssl-26.4.0.tar.gz"
-    sha256 "28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7"
+    url "https://files.pythonhosted.org/packages/ae/f8/288355ae9e0b7e21b600807009cc3494bc90234c643b75c400ec51e9060a/pyopenssl-26.5.1.tar.gz"
+    sha256 "390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa"
   end
 
   resource "python-dateutil" do
@@ -129,13 +130,13 @@ class OciCli < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/54/ed/79a089b6be93607fa5cdaedf301d7dfb23af5f25c398d5ead2525b063e17/pyyaml-6.0.2.tar.gz"
-    sha256 "d584d9ec91ad65861cc08d42e834324ef890a082e591037abe114850ff7bbc3e"
+    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
+    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/34/26/f5d29e25ffdb535afef2d35cdb55b325298f96debd670da4c325e08d70f4/setuptools-83.0.0.tar.gz"
-    sha256 "025bccbbf0fa05b6192bc64ae1e7b16e001fd6d6d4d5de03c97b1c1ade523bef"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
   resource "six" do
@@ -154,19 +155,21 @@ class OciCli < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/ea/01/e5ac23733628a6bbb91913a765fcf55ee8070d8d991bc88fdaaf805052c7/wcwidth-0.9.4.tar.gz"
-    sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   resource "yarl" do
     url "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
     sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources without: "terminaltables"

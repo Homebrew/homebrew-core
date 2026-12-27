@@ -13,6 +13,7 @@ class Discount < Formula
   end
 
   bottle do
+    manifest_sha256 "ef949f96380dfaa29ff91265c56586f9237000278185305d080026c1e6c8b571"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d32ed065e9a8afcaacd8a6aa07b8bfe1c0b1a4c75186722053664d24874c1cbf"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ecfba03c385202b0e8b5978490e902a9ea0bfaa931f335b0373f06e307bfd1b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1de360ac09c26dae01e75c91be82789089e5b12b12a631d3f772cc8f7ad87ad0"
@@ -23,6 +24,8 @@ class Discount < Formula
 
   conflicts_with "markdown", because: "both install `markdown` binaries"
   conflicts_with "multimarkdown", because: "both install `markdown` binaries"
+
+  deny_network_access!
 
   def install
     # Workaround for newer Clang

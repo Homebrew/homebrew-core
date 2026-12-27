@@ -8,6 +8,7 @@ class StylishHaskell < Formula
 
   bottle do
     rebuild 4
+    manifest_sha256 "a0c244fe2aa02f09172cf1618997d8ebd4b0e04102aa46eff2f9242c77b929b4"
     sha256 cellar: :any, arm64_golden_gate: "d3b368a3dd5aa530f5331ddb7123200018ef151033ea8a24388f8727c31ebdde"
     sha256 cellar: :any, arm64_tahoe:       "a4f78bcd8ce59aec4e06a0cfc88954a75684ebb8305ac5e0c58e45e79a21c66c"
     sha256 cellar: :any, arm64_sequoia:     "b1e5697193a7f1cf3b72032cd8979406c074fba9f016eeeb189bc64b1ff807f7"
@@ -33,16 +34,16 @@ class StylishHaskell < Formula
 
   deny_network_access!
 
-  # Workaround to build with GHC 9.14
-  def args = ["--allow-newer=base"]
-
   def fetch
+    # Workaround to build with GHC 9.14
+    system "cabal", "v2-configure", "--allow-newer=base"
+
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
   end
 
   def install
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do

@@ -13,6 +13,7 @@ class Libosinfo < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "8abe63f3423544aa7f147e5609dc885d5e13bc3e3a533d66d495f09c745361be"
     sha256 arm64_golden_gate: "c43baf7c2da53bfa891aba28c3babbec49993be804a91d88d291f6507253789d"
     sha256 arm64_tahoe:       "4112a597915e4822ba7f67beae18af91725b4ccce1771917ec0c9076201396c2"
     sha256 arm64_sequoia:     "fe7b7b7c87405e3719fbde6309318ca2ab771116debb3ec7c2ad15b1d8463ab8"
@@ -53,13 +54,15 @@ class Libosinfo < Formula
     file "Patches/libosinfo/libxml2_deprecated_apis.patch"
   end
 
+  deny_network_access!
+
   def install
     (share/"misc").install resource("pci.ids")
 
     args = %W[
       -Denable-gtk-doc=false
-      -Dwith-pci-ids-path=#{share/"misc/pci.ids"}
-      -Dwith-usb-ids-path=#{Formula["usb.ids"].opt_share/"misc/usb.ids"}
+      -Dwith-pci-ids-path=#{share}/misc/pci.ids
+      -Dwith-usb-ids-path=#{Formula["usb.ids"].opt_share}/misc/usb.ids
       -Dsysconfdir=#{etc}
     ]
     system "meson", "setup", "build", *args, *std_meson_args

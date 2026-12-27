@@ -1,9 +1,9 @@
 class PlinkNg < Formula
   desc "Whole-genome association analysis toolset (PLINK 2.0)"
   homepage "https://www.cog-genomics.org/plink/2.0/"
-  url "https://github.com/chrchang/plink-ng/archive/refs/tags/v2.0.0-b.1.4.tar.gz"
-  version "2.0.0-b.1.4"
-  sha256 "eeae238d4288b9c21ce221f13402d38a3210478f8d8a6c4af0e161c170956d55"
+  url "https://github.com/chrchang/plink-ng/archive/refs/tags/v2.0.0-b.1.6.tar.gz"
+  version "2.0.0-b.1.6"
+  sha256 "04e38fb1f0f8dbca7d69f828aad9dfcdd6dab5e4e2e675471744640ee9f10218"
   license all_of: ["GPL-3.0-or-later", "LGPL-3.0-or-later"]
   head "https://github.com/chrchang/plink-ng.git", branch: "master"
 
@@ -13,11 +13,12 @@ class PlinkNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "f6359412571e9277befad0099da7833928de45bba814f9d72fde197f843eae4e"
-    sha256 cellar: :any, arm64_tahoe:       "36daed01944c32b0b1f3f4c2b31dbd03d0c5a54e7c09de642f3e21fa36db7552"
-    sha256 cellar: :any, arm64_sequoia:     "921ba8f5dbafc140a16fbfbb765522fcadd6d72b324dfd035dd8e4e8a4f82682"
-    sha256 cellar: :any, arm64_linux:       "4c82ab7c200114f1ae1f20a6a30f7267648664b6e59b2ee15d860920fbecfe73"
-    sha256 cellar: :any, x86_64_linux:      "edd302db68e3cf93516ba7c04480ef8070a9464cf30406ebd8224415764deb11"
+    manifest_sha256 "bf42eb9076bae414f59c372b7929358c89ec382a388cc2d4e0344244cbd1f6db"
+    sha256 cellar: :any, arm64_golden_gate: "a7c60ea5d3beff08e2e6019ef1a1d18e29456fb079fec33a9ac27826f4c4c8c4"
+    sha256 cellar: :any, arm64_tahoe:       "8b229c5b70095b930d7ecc8e3a56a17b6d8c6c5433ec6f064e4fa1f9f2e5110e"
+    sha256 cellar: :any, arm64_sequoia:     "0b2d7e426406e19798cd017bcc234dc6581a68083adc92d26883768050d92bb6"
+    sha256 cellar: :any, arm64_linux:       "bf333eb65921ce1dc57afcffceaf0f249d2c8e8db4f16631336625d6a5217a5f"
+    sha256 cellar: :any, x86_64_linux:      "51edf000c0752c2bc560d85c6dd99b4fb28376daf2f1b5e1ddb25c8cfcba27cd"
   end
 
   depends_on "zstd"

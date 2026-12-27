@@ -8,6 +8,7 @@ class LibgeditAmtk < Formula
   head "https://gitlab.gnome.org/World/gedit/libgedit-amtk.git", branch: "main"
 
   bottle do
+    manifest_sha256 "52788ca19a4990097f60ad912fcf04fe5b04efd5d39633d3891393a70a231652"
     sha256               arm64_golden_gate: "a4edf7a352f21a83c16f35101256fe211d54cd6e8dd37e61a5adb2cc555b1180"
     sha256               arm64_tahoe:       "bf6e1c6179c0190380459078383dd608aafc6eee94823780932788b37e2ad950"
     sha256               arm64_sequoia:     "ec6710d7195e655119de78a483ebc360081cae31cd20d5bea265690abe2b147d"
@@ -31,6 +32,8 @@ class LibgeditAmtk < Formula
     depends_on "harfbuzz"
     depends_on "pango"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dgtk_doc=false", *std_meson_args

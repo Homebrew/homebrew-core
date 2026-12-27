@@ -12,8 +12,11 @@ class GemCompletion < Formula
   end
 
   bottle do
+    manifest_sha256 "a3eb51cbfa28e1cb56684874f1164abd47fcca5765074a56d2e4073c666f06da"
     sha256 cellar: :any_skip_relocation, all: "ae8a1951beb43f5f63f4a3961545d3a325e8ccdbf9da708c5175673012a5757a"
   end
+
+  deny_network_access!
 
   def install
     bash_completion.install "completion-gem" => "gem"

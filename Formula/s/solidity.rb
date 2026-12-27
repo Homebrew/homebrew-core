@@ -1,10 +1,9 @@
 class Solidity < Formula
   desc "Contract-oriented programming language"
   homepage "https://soliditylang.org"
-  url "https://github.com/argotorg/solidity/releases/download/v0.8.38/solidity_0.8.38.tar.gz"
-  sha256 "a96f89d20525724acd9717032a0315466078c0176d5d13016d81f4cc81fd4115"
+  url "https://github.com/argotorg/solidity/releases/download/v0.9.0/solidity_0.9.0.tar.gz"
+  sha256 "88afe9f87369a8c2608bbe558e3193363eb79efa24a66a3283de8501e816aea3"
   license all_of: ["GPL-3.0-or-later", "MIT", "BSD-3-Clause", "Apache-2.0", "CC0-1.0"]
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,11 +12,12 @@ class Solidity < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "ba8c0afa18a3ae154cff1074fd07c1a131d5c3049aeffc348d11f6d69a4db467"
-    sha256 cellar: :any, arm64_tahoe:       "28731e55742243ddbd8d411b44efe4b3e26e8f55d28db181eccf158721b56722"
-    sha256 cellar: :any, arm64_sequoia:     "15aa4a2e991a5b168631de6f9cf55cd5ebdfe6850fcc0c0c4c78bfd50268f0b0"
-    sha256 cellar: :any, arm64_linux:       "29a4bf78984e4076f4858b1f94643659d2324e699314b439ecd6ab2bd30ae854"
-    sha256 cellar: :any, x86_64_linux:      "70795049b637cd9a8a3b1c648ce6c7d37f6336a346ed78e0beaa1ef1ec265301"
+    manifest_sha256 "e8c44a4f5208af73338ce6041bbafd2c7041185565b8e710d9f286baa017740f"
+    sha256 cellar: :any, arm64_golden_gate: "61d6261ea0af44d11f7131f3d789f4630c94f076ac46140c271ff1bdda93bc37"
+    sha256 cellar: :any, arm64_tahoe:       "044ca4604fa2fd1ebd534ad2ff6a67ca74210b470db996e6f85ced4bca65756c"
+    sha256 cellar: :any, arm64_sequoia:     "d1a0b03e07cbf993f4204d972ddd37e06631cb0ebbf411aa54fab594147887ff"
+    sha256 cellar: :any, arm64_linux:       "b218819349e2fd7c121ccd3f652f9a35191f88167e1f15c1b17d28546432224a"
+    sha256 cellar: :any, x86_64_linux:      "3642c3f14132f9993178efa74ac898cc7c9d3121090435b5983924f5b1c4b9dd"
   end
 
   depends_on "cmake" => :build
@@ -52,7 +52,7 @@ class Solidity < Formula
   test do
     (testpath/"hello.sol").write <<~SOLIDITY
       // SPDX-License-Identifier: GPL-3.0
-      pragma solidity ^0.8.0;
+      pragma solidity >=0.8.0;
       contract HelloWorld {
         function helloWorld() external pure returns (string memory) {
           return "Hello, World!";

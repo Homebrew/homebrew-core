@@ -1,17 +1,18 @@
 class Openfga < Formula
   desc "High performance and flexible authorization/permission engine"
   homepage "https://openfga.dev/"
-  url "https://github.com/openfga/openfga/archive/refs/tags/v1.22.1.tar.gz"
-  sha256 "48c409e8f58e48d0646cd64aac8cc81c9b17bf46b4be5dc2ac25a1c376610d46"
+  url "https://github.com/openfga/openfga/archive/refs/tags/v1.23.1.tar.gz"
+  sha256 "269340955d60fc18a8d6f0fb0cc5bc49d0d72b35ee3ea65044dee1301eed3719"
   license "Apache-2.0"
   head "https://github.com/openfga/openfga.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df8a0a964d7273a35bcf626cfd57c71cb947996387e4764f329ea1df02aec534"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2eb008a5b5fee18c0aa9922afd033da94114f9f590df99a80027d14c2435888a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aeac0c31a450b58dafe87fb56038c2ada9154a0e213a6e1b0e55b71c54819ec9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "01fbbc040af32ba73e01288684615fbb501dd9ecda41f6d77a352c6450c81a68"
-    sha256 cellar: :any,                 x86_64_linux:      "f737313388ef0ef65f43fa20caeb2d32a96b9a7146bdaf606bb975df4f6305b6"
+    manifest_sha256 "9f913c191be88bcd088cb6f3b1940666066e80fb6f3e1b4491b69ee2d95bcb66"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f258da7fdcc691c3d18453b99e1616bb036fec616b21415f377cf0fa9248ca4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b6dd2a97d478e6121e9a81cfc350e472618cd2559e3c31e1f0c6514bac3cd25"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac1ffcea2a4fa7b9bc3aa034edaf3afc0d13d4203dc31d26ced947946fe5681e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4a9030acd82d0f355130b0884ec250a1c33c63b01f70a288ab91b81a4f2a5998"
+    sha256 cellar: :any,                 x86_64_linux:      "45cd18d1c7c32d69a075033501222e114fa1bd34378f21a9af5484b125268926"
   end
 
   depends_on "go" => :build
@@ -37,12 +38,10 @@ class Openfga < Formula
     assert_match version.to_s, shell_output("#{bin}/openfga version 2>&1")
 
     port = free_port
-    pid = spawn bin/"openfga", "run", "--playground-enabled", "--playground-port", port.to_s
-    sleep 3
-    output = shell_output("curl -s http://localhost:#{port}/playground")
-    assert_match "title=\"Embedded Playground\"", output
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+    with_test_process(bin/"openfga", "run", "--playground-enabled", "--playground-port", port.to_s) do
+      sleep 3
+      output = shell_output("curl -s http://localhost:#{port}/playground")
+      assert_match "title=\"Embedded Playground\"", output
+    end
   end
 end

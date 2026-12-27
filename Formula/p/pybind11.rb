@@ -13,6 +13,7 @@ class Pybind11 < Formula
   end
 
   bottle do
+    manifest_sha256 "12d4cba9d14fa36a71b2df0135e9734f942865af2d7998ff7af174ff95f2785f"
     sha256 cellar: :any_skip_relocation, all: "50efc761973bd6d81b9cb1d5dc4c75680edecc65d1ebae73e33e586058e8e82e"
   end
 
@@ -21,9 +22,10 @@ class Pybind11 < Formula
   depends_on "python@3.15" => [:build, :test]
 
   def pythons
-    deps.map(&:to_formula)
-        .select { |f| f.name.match?(/^python@3\.\d+$/) }
+    deps(/\Apython@3\.\d+\z/).map(&:to_formula)
   end
+
+  allow_network_access! :build
 
   def install
     # Install /include and /share/cmake to the global location

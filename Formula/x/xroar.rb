@@ -6,6 +6,7 @@ class Xroar < Formula
   license "GPL-3.0-or-later"
 
   bottle do
+    manifest_sha256 "7b52841968de023d05133b4b70af347c1ba3d3b1b904ef8e0d2fee0b2ba5beec"
     sha256 cellar: :any, arm64_golden_gate: "907102152aca4756e8de67a34cad2c3680bed7114a922811bbd8cc99ab99402a"
     sha256 cellar: :any, arm64_tahoe:       "9311a78f485ab94417bff88fece1997147012afefe0b913c85d92cdbda06756f"
     sha256 cellar: :any, arm64_sequoia:     "8a6aeaf56d22e4428a8cbe54046a1753f731a4b9c874eb3410d940d16884ae56"

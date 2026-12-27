@@ -1,8 +1,8 @@
 class Steampipe < Formula
   desc "Use SQL to instantly query your cloud services"
   homepage "https://steampipe.io/"
-  url "https://github.com/turbot/steampipe/archive/refs/tags/v2.5.1.tar.gz"
-  sha256 "c7c0be5fa749106f06908e26b2d80399e1327fe7aefb8cecf3a27ce2fc09669c"
+  url "https://github.com/turbot/steampipe/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "d13c2d33c89a8f87a690679c2c00b865cd6ccd51287f52b3ee08a34fd9deefd9"
   license "AGPL-3.0-only"
   head "https://github.com/turbot/steampipe.git", branch: "develop"
 
@@ -12,11 +12,12 @@ class Steampipe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2faadacb463eb01a30a1d3008942b801578a21d4ad6c5b158531b2ba69a5927"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb81d1689ee709570317337cd7d15c8f3cf416425851b483dff2ca1e6f074fb0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9e6317fd8f880a50d9da628eb20cb06af588c288aa0cb6259e2d529c39d7cc39"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "77522a7e4095a76bc748aaf0d5e556edba0d93067b6b7f0e209c1fcb3a38451e"
-    sha256 cellar: :any,                 x86_64_linux:      "a445c3d00aa3e44dfabb778c8f2e5862d4e6680de9e6730716002f5f44ed1f65"
+    manifest_sha256 "6e9620a211c0b958d7c18d42743b55a09b3a1d98e80714e099fe9ba8d37cbcbf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "730c8c234dd383aff1e80a9418ef75e7be060bc00b55b56266342e5a6d6c6057"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a3c0039f5f6f0bfee2fefeb04bcde5329d626533ef4194baef1a18399b2d556"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0dd7fd326a549ddf4bd992e6502c40d1162e5113eb159bb88e14e8684f4c0d6d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "501e3e85db48859f1644646974c48de466d08aa52aeb995e15681b4ac065d1e0"
+    sha256 cellar: :any,                 x86_64_linux:      "02285969c6b24967e7dc10b71fdf180a768adf3f67ceec44c406a837a05cda99"
   end
 
   depends_on "go" => :build

@@ -1,16 +1,17 @@
 class BeadsViewer < Formula
   desc "Terminal-based UI for the Beads issue tracker"
   homepage "https://github.com/Dicklesworthstone/beads_viewer"
-  url "https://github.com/Dicklesworthstone/beads_viewer/archive/refs/tags/v0.26.0.tar.gz"
-  sha256 "24ec074f293f0d36f5c3b9a852832ffc1eecd9b7ae3b4aebf5cee02e81fe27c8"
+  url "https://github.com/Dicklesworthstone/beads_viewer/archive/refs/tags/v0.30.0.tar.gz"
+  sha256 "8d9d9c1a10e2f12cc91f229f6a9f32aeda9c29e2144ba3735b8a4ebd229dfb0f"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ea0e28eef69866117d2e9a756b8292956da076d066701e5a91e62bcf5da31fc2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea0e28eef69866117d2e9a756b8292956da076d066701e5a91e62bcf5da31fc2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea0e28eef69866117d2e9a756b8292956da076d066701e5a91e62bcf5da31fc2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9e172f973a30364a3f4e3a935a8819cbc925a40216ee02e6a4d20088b7faf0c1"
-    sha256 cellar: :any,                 x86_64_linux:      "57395508b1da9bd4b9510f1bc8f3167fb9fe32b6fd116fa8b95b68df3567926c"
+    manifest_sha256 "3f3235a280af3aaae166f882f39a9e0a38367ab4206d38cd50e608fd409f9e7a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ea9a3643eb6a865dc21c9d237ba687d1a7049318c989090b0c92ed0066e9a3a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea9a3643eb6a865dc21c9d237ba687d1a7049318c989090b0c92ed0066e9a3a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea9a3643eb6a865dc21c9d237ba687d1a7049318c989090b0c92ed0066e9a3a7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f08a6b90aff5b17b3ba69cb2966a1ee741e10602c429e6685e06901f8b5c756"
+    sha256 cellar: :any,                 x86_64_linux:      "60331895507396cabe366a51f160ecfd7161af0077c22c68b0b3075e239aa79c"
   end
 
   depends_on "go" => :build

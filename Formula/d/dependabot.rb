@@ -1,17 +1,18 @@
 class Dependabot < Formula
   desc "Tool for testing and debugging Dependabot update jobs"
   homepage "https://github.com/dependabot/cli"
-  url "https://github.com/dependabot/cli/archive/refs/tags/v1.97.0.tar.gz"
-  sha256 "c3823fe5c90b57b5dad4ea9f52c4f64113c5444be7bf1dfd2f05eb1376a9c459"
+  url "https://github.com/dependabot/cli/archive/refs/tags/v1.99.0.tar.gz"
+  sha256 "63e13e2d3dec5c50bbf962f844d524cd043602b6dfcf5acce9f6de87285dc267"
   license "MIT"
   head "https://github.com/dependabot/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d19bc518e042af344106a4e7562deb1bf08a1e97acda87cba39e818b71abf20"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d19bc518e042af344106a4e7562deb1bf08a1e97acda87cba39e818b71abf20"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d19bc518e042af344106a4e7562deb1bf08a1e97acda87cba39e818b71abf20"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "de5c6d9a862157a6f6263cb87a4dde149b03d63844d13972bb26d8a0659602e9"
-    sha256 cellar: :any,                 x86_64_linux:      "1ae0ca854f8288a828b6de9ab02b8fde16deef6d9f8d65688d50f6a06d1bf5dc"
+    manifest_sha256 "c260456f87771b56580a98ec97bf4c00ed07fe5c5ccac3b2b83b872761c9d92b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7fc05be7e9918b9973a4db0594a185593c5580251ba4da19af844ad4ef1121f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7fc05be7e9918b9973a4db0594a185593c5580251ba4da19af844ad4ef1121f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7fc05be7e9918b9973a4db0594a185593c5580251ba4da19af844ad4ef1121f7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5225474ea017e90c723a1e31d916772222cd09239c30139d6e859231b8f44968"
+    sha256 cellar: :any,                 x86_64_linux:      "a649e462a697dff5fe98efa53b23ea93c39883a05884bb4ff25e799ac9ec906a"
   end
 
   depends_on "go" => :build

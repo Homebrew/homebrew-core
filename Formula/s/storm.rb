@@ -9,12 +9,15 @@ class Storm < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "0686331cff2795ba42d14e1c1d16371ded8903343f5106c4a087cf8e3ae2467f"
     sha256 cellar: :any_skip_relocation, all: "ee1d4dea8c9f12543dc22ea6ea1ade41ad652b861c5876b853177eb7f9f91443"
   end
 
   depends_on "openjdk"
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]

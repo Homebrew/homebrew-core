@@ -6,6 +6,7 @@ class Vcfanno < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "e438fe41976497010419d7ace4e451798570af80fb6982591b2b069b7cce56e7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "add49d2935e062ec8e5124edc49a76dfb9ebc14ae64f8f40f7eca6038812018c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "add49d2935e062ec8e5124edc49a76dfb9ebc14ae64f8f40f7eca6038812018c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "add49d2935e062ec8e5124edc49a76dfb9ebc14ae64f8f40f7eca6038812018c"

@@ -8,14 +8,17 @@ class Tailor < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "5e308f9c5575f0cdfc2bb9af141d5840ef2dacbe8cffbafeb90f995ca1a3d011"
     sha256 cellar: :any_skip_relocation, all: "ff96b6b585afcd69215b88d8a797bfc4115c987b6dbd58c1e844c8d7ff268fec"
   end
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install Dir["*"]
-    (bin/"tailor").write_env_script libexec/"bin/tailor", JAVA_HOME: formula_opt_prefix("openjdk")
+    (bin/"tailor").write_env_script libexec/"bin/tailor", JAVA_HOME: dep("openjdk").opt_prefix
     man1.install libexec/"tailor.1"
   end
 

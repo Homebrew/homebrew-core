@@ -1,17 +1,19 @@
 class Fnox < Formula
   desc "Fort Knox for your secrets - flexible secret management tool"
   homepage "https://fnox.jdx.dev/"
-  url "https://github.com/jdx/fnox/archive/refs/tags/v1.50.0.tar.gz"
-  sha256 "c02b71ab4c10b0d464fba0dc6ddb20bec16ae67c61d029919b50d55d39d15c05"
+  url "https://github.com/jdx/fnox/archive/refs/tags/v1.55.0.tar.gz"
+  sha256 "85096848a651303cbbb2ce224068607575e190f876e6928b0492bb3a3efd1c7d"
   license "MIT"
+  revision 1
   head "https://github.com/jdx/fnox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "36ea322d97789f1a1b776d6cf564359ef0c993be9076202788379973115e4bd1"
-    sha256 cellar: :any, arm64_tahoe:       "0690152634092b2e93d2d20afe699537807f5b466b20b1b9a338d56571c3a164"
-    sha256 cellar: :any, arm64_sequoia:     "edf075c6db7f803ff4255196bf96e08115523dc2d8d1087f55daeaba799d3bd4"
-    sha256 cellar: :any, arm64_linux:       "2c70e6fa51ec9ff5ff8c015612e78348b83f820e43efb0c8c7fcd9daf4872c6d"
-    sha256 cellar: :any, x86_64_linux:      "45f157f047cdf929650df03d3fe0eca5c56cff9bd4d8a764124f8ecf9b88a566"
+    manifest_sha256 "d2e06a5835487842e6836ae2dea9b76f5993433aae085083c59b53b4b7ec9203"
+    sha256 cellar: :any, arm64_golden_gate: "47827252a3725345284589ee437a13c846113c615707eb3283c2b72b6b9b38df"
+    sha256 cellar: :any, arm64_tahoe:       "9398f20d4cf5f163b152d48054ff8d85738a8d6a1a77f5d23f7f76f290aa5404"
+    sha256 cellar: :any, arm64_sequoia:     "417757e7c30383dfe74baa4a83a18d283fd8aff02899f85c83a64dfe64b8a248"
+    sha256 cellar: :any, arm64_linux:       "dd51772221a56433dc3036db245cbf7c5859e8e91d932abe9de401b1c2459fb0"
+    sha256 cellar: :any, x86_64_linux:      "6225aff5ac4db6dd6a83e8d332ccdca533824a4e306764d0c0a45e337e2bdc78"
   end
 
   depends_on "pkgconf" => :build
@@ -37,10 +39,14 @@ class Fnox < Formula
   end
 
   def install
-    ENV["AWS_LC_SYS_USE_SYSTEM"] = "1" if OS.linux?
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
     ENV["OPENSSL_NO_VENDOR"] = "1"
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.mac?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
+    if OS.linux?
+      ENV["AWS_LC_SYS_SYSTEM_DIR"] = dep("aws-lc").opt_prefix
+      # Avoid linking OpenSSL as its symbols conflict with `aws-lc`
+      ENV["OPENSSL_LIBS"] = ""
+    end
 
     system "cargo", "install", *std_cargo_args
 
@@ -50,7 +56,10 @@ class Fnox < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/fnox --version")
 
-    test_key = shell_output("age-keygen")
+    # `age` 1.4.0 has switched to generating post-quantum keys by default,
+    # but as of version 1.51.0, `fnox` does not support them yet.
+    # https://github.com/jdx/fnox/discussions/248
+    test_key = shell_output("age-keygen --pq=false")
     test_key_line = test_key.lines.grep(/^# public key:/).first.sub(/^# public key: /, "").strip
     secret_key_line = test_key.lines.grep(/^AGE-SECRET-KEY-/).first.strip
 
@@ -63,5 +72,11 @@ class Fnox < Formula
     system bin/"fnox", "set", "TEST_SECRET", "test-secret-value", "--provider", "age"
     assert_match "TEST_SECRET", shell_output("#{bin}/fnox list")
     assert_match "test-secret-value", shell_output("#{bin}/fnox get TEST_SECRET")
+
+    if OS.linux?
+      require "utils/linkage"
+      libcrypto = dep("openssl").opt_lib/shared_library("libcrypto")
+      refute Utils.binary_linked_to_library?(bin/"fnox", libcrypto), "Unwanted linkage to OpenSSL!"
+    end
   end
 end

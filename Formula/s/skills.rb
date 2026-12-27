@@ -1,15 +1,18 @@
 class Skills < Formula
   desc "Open agent skills ecosystem"
   homepage "https://skills.sh"
-  url "https://registry.npmjs.org/skills/-/skills-1.9.0.tgz"
-  sha256 "a7b9ce3f1dbf508f9c2dd1b6ea0a5dbe281fb59e13f6282227146ab86591fa15"
+  url "https://registry.npmjs.org/skills/-/skills-1.12.2.tgz"
+  sha256 "36871b01fd75c733250bab6741e575e3afd9f19dbbb3c1cc398eaeff475e72ec"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "ecc38669a342e387cf14cddc6402eb4816d41fb84db9070d5e65e71ff3e3215b"
+    manifest_sha256 "693e00e75eb0908933e227fd32b0925e0525aac5c229cf29f32e217f3d3fb1bc"
+    sha256 cellar: :any_skip_relocation, all: "5757bcb5a0bea47f40739eba1d1627bbce142c30a70ca0eb2f58df2b39f908f8"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

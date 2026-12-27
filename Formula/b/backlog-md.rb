@@ -1,17 +1,17 @@
 class BacklogMd < Formula
   desc "Markdown‑native Task Manager & Kanban visualizer for any Git repository"
   homepage "https://github.com/MrLesk/Backlog.md"
-  url "https://github.com/MrLesk/Backlog.md/archive/refs/tags/v1.55.3.tar.gz"
-  sha256 "d61d27116a36e01ce368d014a2717c792cb592d4aee6081e265cd8d543ce3b2d"
+  url "https://github.com/MrLesk/Backlog.md/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "64d07835a287f663763a6e482ac57a6c279801d2e2c4af77406a36f8f7f57332"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "b8f9828e88cf7a8a6bafb301e54e06eb683a3b8876815482587198c8b8349005"
-    sha256 arm64_tahoe:       "0a60f582649988e0b436d10ef49781d1766670d2f7a0968eaa47bc5c8b12912c"
-    sha256 arm64_sequoia:     "6129eda92ccd3efabbe43dc7bc808a23a1ba0a665e0580798c281b02fb1ff8d5"
-    sha256 arm64_linux:       "03a16a2123fe8dcecd7923ca02ae9c99cec9733361dd0558caf4af0fc7422a19"
-    sha256 x86_64_linux:      "fd4a66d504867e9c3fb1b390367e4b928d3f681249bb963e7d5a46c7a8e72cb7"
+    manifest_sha256 "1a82d835363a454c0a3d8d927223c289c70175fc7a483de5ae9ea8174c07fb7b"
+    sha256 arm64_golden_gate: "95ddb1aa50a61544cfc39e30f02b102d583ecab66e51139c4c6398401cdc6a7e"
+    sha256 arm64_tahoe:       "006484698aa7457cc6db5d100e7352ec4862cad26d3a32a4429f895433e8d655"
+    sha256 arm64_sequoia:     "2c4d716ec80e9cbb21eaac78e9e5e878622189894820628c136dfa8cb815f66d"
+    sha256 arm64_linux:       "a1ff6a2fc60b3ae7cab57353a22f616577fda234a83fa3812c49881f81b01479"
+    sha256 x86_64_linux:      "dab4c3212195ce29fc9208d46a5962052ce2316bf75a7e54542feebf00d3c471"
   end
 
   depends_on "bun" => :build
@@ -29,8 +29,8 @@ class BacklogMd < Formula
 
   def install
     if OS.linux?
-      bun_icu = Formula["bun"].deps.find { |dep| dep.name.match?(/^icu4c/) }.to_formula
-      icu = deps.find { |dep| dep.name.match?(/^icu4c/) }.to_formula
+      bun_icu = Formula["bun"].dep("icu4c").to_formula
+      icu = dep("icu4c").to_formula
 
       odie "Update icu4c dependency!" if bun_icu.name != icu.name
     end

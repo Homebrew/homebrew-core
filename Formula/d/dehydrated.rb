@@ -7,8 +7,11 @@ class Dehydrated < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "c2ba28ce2b5c2d42eabb262fa3087d76275d262c094e4246c406d42a6740715c"
     sha256 cellar: :any_skip_relocation, all: "069a4a6c4658ce2051150ae2ee9245b5d40ceb175912ab8428ecd7e1a7519bcd"
   end
+
+  deny_network_access!
 
   def install
     bin.install "dehydrated"

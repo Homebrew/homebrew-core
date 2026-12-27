@@ -13,6 +13,7 @@ class Vsftpd < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "6f0cb050bdd5f39b81d9ad97e19af5ff72542e7ae9726ff94db93497a7d12fe5"
     sha256 arm64_golden_gate: "77fae53ef293a981797e8fbd17506c886a1397659a3976598143b089fc3663c9"
     sha256 arm64_tahoe:       "01dbfae43456eddf9dda1082d584faffbc1375610626a5b2c6229ae3fdbd13f2"
     sha256 arm64_sequoia:     "d878a9c0483cf81228a5301cf5768e613271d731fbf2affa778a475bcea57a09"
@@ -46,6 +47,8 @@ class Vsftpd < Formula
     type :unofficial
     resolves "https://github.com/djarosz/vsftpd/issues/3"
   end
+
+  deny_network_access!
 
   def install
     inreplace "defs.h", "/etc/vsftpd.conf", "#{etc}/vsftpd.conf"

@@ -1,8 +1,8 @@
 class Gwenhywfar < Formula
   desc "Utility library required by aqbanking and related software"
   homepage "https://www.aquamaniac.de/rdm/projects/gwenhywfar"
-  url "https://www.aquamaniac.de/rdm/attachments/download/662/gwenhywfar-5.14.3.tar.gz"
-  sha256 "be1371a668d4d42f113f9dbebd850a66c63437037a027d3c1148afff5503998b"
+  url "https://www.aquamaniac.de/rdm/attachments/download/672/gwenhywfar-5.14.6.tar.gz"
+  sha256 "eb33c2843eeeac4885458bb6c94f7d456fc6919e9cc225bff848f43998a1d6d5"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -14,11 +14,12 @@ class Gwenhywfar < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 arm64_golden_gate: "210d28b8bc1231fb24225a099f0c5ba83e0fdd53f1ea75134bcc77a3d8ab1932"
-    sha256 arm64_tahoe:       "2693677711d7c3eed0981283783a3978e4c9d7b440d9831609cf3429c2e6bb73"
-    sha256 arm64_sequoia:     "3bed7f030e8a66acd8a255872080dc1c6c0339e607429886bc6acdff3ffba417"
-    sha256 arm64_linux:       "890c6df806158aa78c6c14ad7dc6481b5136dff0d0cf5a25f887a3f243f5a67a"
-    sha256 x86_64_linux:      "3024113d904408059bacbebcf6bf14fb67d52efc323838c4377b5ffcc691820c"
+    manifest_sha256 "24bfe1460a7eac154bf89330854721debc4aa85eaee1ad981240cf92cd90827d"
+    sha256 arm64_golden_gate: "32223b2ba9d8ffffaa016fa0040982b12b66200d117581c676a70904058dbef0"
+    sha256 arm64_tahoe:       "b699576371fe1732ff13a0faebb65109045bc4f67953c606e37bba741b1ad4a2"
+    sha256 arm64_sequoia:     "9c5c458ac69d6bcec5d5de38b10abf957c274088378bb1e134b73514808543f5"
+    sha256 arm64_linux:       "99bac32329592b04ede6f152ebeb997ffb630f856acf54a054363fd95e285b34"
+    sha256 x86_64_linux:      "2c40100023aaf8d1ed3c2d8ea1bb2f4935621a0a53f2a77dc90f8689392171c8"
   end
 
   depends_on "gettext" => :build

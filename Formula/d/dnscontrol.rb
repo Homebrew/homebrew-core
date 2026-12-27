@@ -1,8 +1,8 @@
 class Dnscontrol < Formula
   desc "Synchronize your DNS to multiple providers from a simple DSL"
   homepage "https://dnscontrol.org/"
-  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.9.0.tar.gz"
-  sha256 "f40bf8efd3a92deb1b701af6ab6d26f537850a68d0f4edac9b84c874ed12630e"
+  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.13.0.tar.gz"
+  sha256 "e08efc1338f3221fdd0cea8aad6f5c9d6859379093200046d2607c127dd6fec7"
   license "MIT"
   version_scheme 1
   head "https://github.com/DNSControl/dnscontrol.git", branch: "main"
@@ -16,11 +16,12 @@ class Dnscontrol < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acacb00f1de9134086d8b90692046246b967cea01fb0c48c015b92229fcdc08b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bbdf5b53914b80213e5b038f9dabf1451dd4ce3204bfab876157122bfcc4b714"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8ae25a6a17e29a3cab3b7ca415e4a732d36da0bc8edc2c8d56abc890f6655fa4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "07590971e643441e76ae60c5b33e777a2238b0ed2460c5a8d8b4a3701a2c37b6"
-    sha256 cellar: :any,                 x86_64_linux:      "b9a52104135171f52a4bc8cfc2bd18df3d49a15cc7702dd8d7579907e5ffd207"
+    manifest_sha256 "b1d4c7bbc253cd80a957254b93cfede8752fe7ce9e5a0209c282d64d40f87239"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a4421bf79649aa6db41a616f60d4e5469d767602fbebceb7ce26aacb0d5ad586"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d02602eb359227807e126e2a2fbff059c8e97fbb4fb33060226beb85457f9fd7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bce2f8010358ced7faf9b91fa20c6f54d24510fe3f23e55bf1ecfbbf52f8446f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c8b27b58840246837a647bb7d70b9305a31e2230c97b39411d554790d08f3d5d"
+    sha256 cellar: :any,                 x86_64_linux:      "0d4a88e2f6b76c4ae346680012b6a801a89ccda4f73c060264d68b1d9c7042aa"
   end
 
   depends_on "go" => :build

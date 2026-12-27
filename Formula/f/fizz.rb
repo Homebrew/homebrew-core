@@ -1,18 +1,19 @@
 class Fizz < Formula
   desc "C++14 implementation of the TLS-1.3 standard"
   homepage "https://github.com/facebookincubator/fizz"
-  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "3f481c7157e91ff3dbede77290db539355f297db73f74593c81bf7c602229ebe"
+  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "38270625d91674ee8b0abca0150152e5732eef9aeb9de6ae04c085bd802b5a8d"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/facebookincubator/fizz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "d1267d8783b062c17a8df55f4a68abb9bc0186778db1fbbd90347413013c95fc"
-    sha256 cellar: :any, arm64_tahoe:       "f0eb9774bf079da29203cc66b8587c556fbe7723d766a22743fefb197ace0d58"
-    sha256 cellar: :any, arm64_sequoia:     "c34e4f729e65c23fa8181e54bac64bb91ac72e1b315264869354e309f96b1131"
-    sha256 cellar: :any, arm64_linux:       "201a84563e1827617fddfd7007e6691a87757b8b951820a6ff42361c421ad35a"
-    sha256 cellar: :any, x86_64_linux:      "ff3dcee7eecd494aa4d2ff26ae6da968dd0055a887581e12a634e203db32a90b"
+    manifest_sha256 "3e63a862fa6c8c2e750854942c9f4acad1d61bb39c3af48ea8f437fb84a4977f"
+    sha256 cellar: :any, arm64_golden_gate: "7480d858d0f32ce0262745075dee81f0b002d7591fab696d31d55e195bd7f05e"
+    sha256 cellar: :any, arm64_tahoe:       "15b43948f75462c689cd5411ec79332699bc0ba55e076d07fd352d172b6b2c24"
+    sha256 cellar: :any, arm64_sequoia:     "16b300fc9ca74c9c533d6d1855e64aa456ddf1a5c117436bc014de734b0517ed"
+    sha256 cellar: :any, arm64_linux:       "6c549d0b691088ad09e77d347ee223fcc3209e3a5be91d6eb1a1334dc83162fa"
+    sha256 cellar: :any, x86_64_linux:      "7677eba6030d7f4572445f8bb63f501894a50cbbdf6bfb6a51cc4d5de5867504"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -28,6 +29,8 @@ class Fizz < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -85,7 +88,8 @@ class Fizz < Formula
 
     ENV.delete "CPATH"
 
-    args = ["-DCMAKE_PREFIX_PATH=#{formula_opt_prefix("openssl@4")}"]
+    openssl_prefix = dep("openssl").opt_prefix
+    args = ["-DCMAKE_PREFIX_PATH=#{openssl_prefix}"]
     args << "-DCMAKE_BUILD_RPATH=#{lib};#{HOMEBREW_PREFIX}/lib" if OS.linux?
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

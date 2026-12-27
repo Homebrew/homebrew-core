@@ -1,22 +1,31 @@
 class GooseLang < Formula
   desc "Systems programming language with flat, pointer-free data structures"
   homepage "https://aardappel.github.io/goose/"
-  url "https://github.com/aardappel/goose/archive/refs/tags/v2026.4.tar.gz"
-  sha256 "943d785fb191de7b52539e9cf16715701babcacd339323f786729c2132343d9b"
+  url "https://github.com/aardappel/goose/archive/refs/tags/v2026.7.tar.gz"
+  sha256 "9d10ec2aec8ca45dc22c774abe49b0e73104df47d94cd69178a13d4de09770bc"
   license all_of: ["Apache-2.0", "LGPL-2.0-or-later"]
   head "https://github.com/aardappel/goose.git", branch: "master"
 
   bottle do
-    sha256 arm64_golden_gate: "28a9e5fee8c539aa2c7737ccfce3f5d3dac632f45a05665b3d2868fa975a28f9"
-    sha256 arm64_tahoe:       "54a2bb55837e0e800801836da97109175855e94e4dc7e5e71dc838d3bd3f429e"
-    sha256 arm64_sequoia:     "c3ab0cae845f314248cd6116f5ad49d52f9b13c5032a4ea7cd8e3b6083b17215"
-    sha256 arm64_linux:       "af6715deb202646c6e0fdaefc85526ba66270809b430fa6992d176a2b02082b7"
-    sha256 x86_64_linux:      "f3c32cd23fd97a2f097318aa18006542fa9bd0fe65c1357d1a47352f5ec89290"
+    manifest_sha256 "a8338e168646cfb02d29074b285c5a392fd431597852ec844c510f4e433b3be1"
+    sha256 arm64_golden_gate: "dc6a0f7e5b28c436f882bea9335525088151257b377c6d241c38b18dbfd0bd2a"
+    sha256 arm64_tahoe:       "01dd564fe4d8f3d655a25e4c4a3fb266382ca0330f36b517c7ed42c72bb3e7f7"
+    sha256 arm64_sequoia:     "26942648b36f7f11d7e62d18f42825f5a96a463fdda0e200356b92c31c338e00"
+    sha256 arm64_linux:       "dc3fc48a40f8620f45d9e42c9b137778bd8d6119f5bba417bd41510576bc2787"
+    sha256 x86_64_linux:      "17a5372f01a6e2fac380a30d27f5371942feafe9dd09f655e8cff054f1f05307"
   end
 
   depends_on "cmake" => :build
 
   conflicts_with "goose", "block-goose-cli", because: "both install `goose` binaries"
+
+  # Fix build with the macOS 15 SDK, which lacks `std::jthread`.
+  patch do
+    url "https://github.com/aardappel/goose/commit/e1143dfb8a69749866123b926d0c31ae4939627f.patch?full_index=1"
+    sha256 "4f28b17d8cf80ce41c584b7735871c481143d405d324156e4db05a2db88081a3"
+    type :unofficial
+    resolves "https://github.com/aardappel/goose/pull/653"
+  end
 
   deny_network_access!
 

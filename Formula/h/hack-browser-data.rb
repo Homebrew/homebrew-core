@@ -1,17 +1,18 @@
 class HackBrowserData < Formula
   desc "Command-line tool for decrypting and exporting browser data"
   homepage "https://github.com/moonD4rk/HackBrowserData"
-  url "https://github.com/moonD4rk/HackBrowserData/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "539b7c36be4bd8f6fa567f10cb1c49fdb5a908b947b74a35bad900e3acf4f747"
+  url "https://github.com/moonD4rk/HackBrowserData/archive/refs/tags/v1.3.1.tar.gz"
+  sha256 "deb096679a8866baf98bdec4e10df524db75310628340eb7f2d35f01bc89ca8f"
   license "MIT"
   head "https://github.com/moonD4rk/HackBrowserData.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "229776c7a4fad9712f7a1210e82caa1f98fed9ca4b8c20e1ea0d25bbbde9e253"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "229776c7a4fad9712f7a1210e82caa1f98fed9ca4b8c20e1ea0d25bbbde9e253"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "229776c7a4fad9712f7a1210e82caa1f98fed9ca4b8c20e1ea0d25bbbde9e253"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "33c56b005437537fd7a8131113bd198bdcd95126ae65fc728b2f93fbe8b3ee19"
-    sha256 cellar: :any,                 x86_64_linux:      "a8314cdd5871ad780171208c00c139e0c34f1878ba4b4a20915afba114601af7"
+    manifest_sha256 "97d822daec8b75b0cb5d15188503fc4da9a336cd19d2a88a54fd86e901271e95"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a7717a2feffba6a5c6ab44d3b5d59352af1f60d75b3bf211f1feaad96fcc086"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a7717a2feffba6a5c6ab44d3b5d59352af1f60d75b3bf211f1feaad96fcc086"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a7717a2feffba6a5c6ab44d3b5d59352af1f60d75b3bf211f1feaad96fcc086"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f54eb3d2d37393f41368dbc38a15de9c23b2626d35c9b05e1bad97455c6e2239"
+    sha256 cellar: :any,                 x86_64_linux:      "6e7e431f381882b43a3aa80a66b268acac7c24f90925f5e15ca64b25572d7a67"
   end
 
   depends_on "go" => :build

@@ -6,6 +6,7 @@ class MermaidCli < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "41708a82353e90bf2759ef11da5dc8e4e2a16808d725c5cdc05d37b61d40c7c9"
     sha256 cellar: :any,                 arm64_golden_gate: "a5b6816648c0c22bfb1f81cca48b6a32aaf736cd9c5744c3d58009f79d381ac5"
     sha256 cellar: :any,                 arm64_tahoe:       "a5b6816648c0c22bfb1f81cca48b6a32aaf736cd9c5744c3d58009f79d381ac5"
     sha256 cellar: :any,                 arm64_sequoia:     "a5b6816648c0c22bfb1f81cca48b6a32aaf736cd9c5744c3d58009f79d381ac5"
@@ -14,6 +15,8 @@ class MermaidCli < Formula
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

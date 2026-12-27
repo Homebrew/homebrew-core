@@ -7,6 +7,7 @@ class Gostatic < Formula
   head "https://github.com/piranha/gostatic.git", branch: "master"
 
   bottle do
+    manifest_sha256 "16a5eb388c4105dbf07b0eb32da4d5f720080208e8824491319018851618a03b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf5f00ccd1774bb14f1252d2563996bd9f4571e9348c9604c9d6c525b5809ce5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f90c04fe4dae3f6edce58241bb7346f784e96f70cfb136a586bfb901e644bfe"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c409dcbf4273866a153de5ca7f84d985eab10b4259c718ef4856206a6a49e50"

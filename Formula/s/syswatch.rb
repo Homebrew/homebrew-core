@@ -1,17 +1,18 @@
 class Syswatch < Formula
   desc "Cross-platform system diagnostics TUI"
   homepage "https://www.netwatchlabs.com/labs/syswatch"
-  url "https://github.com/matthart1983/syswatch/archive/refs/tags/v0.14.5.tar.gz"
-  sha256 "660855f2d03dbc5cea6921a0ebd66b97d55eac3b83c27bef525802c9f189668d"
+  url "https://github.com/matthart1983/syswatch/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "88ba754dcb27c40ef1965abebbda448da8cb83306f1a90b6e28cad96d54292e1"
   license "MIT"
   head "https://github.com/matthart1983/syswatch.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db019de70464fb8269a825c681762180b7a1eebaa7d0d9c6ec955e53423241b2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3ed48b9df8e6893c22f52418d978744ac269fca7a396fd7ed895be50bc9c752"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "beb22ff345fa2f068c28b781c284f4cdf60e5c56c3f3118f864ada20fd786e7a"
-    sha256 cellar: :any,                 arm64_linux:       "d5b353daee68e216f32e8937a92492d2f0f01ac147231c22a56f5dead2e9e9ed"
-    sha256 cellar: :any,                 x86_64_linux:      "918cf7771d17eee0ac5161ba06f190c17b15eb62a048ab8cb50cd2eae796bc9e"
+    manifest_sha256 "9619e7d9ad15c65d66a6f73ac0d2984c8a98b4a4ce3d0eba623699961ed1d460"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bab18c3aab3ffe19a0346d0a81822d8df14c5865dadcc0acea91c7fbc5e88a03"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c94a6668f53bba680b3a0c9291d8445fdd83093871657a3aade0f68226273584"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "387db6fce15b1b5f136c6ab1d21d586c9e5b6693657b2df624a25804fd7a60c5"
+    sha256 cellar: :any,                 arm64_linux:       "6582e9362aa8439f446821533ec53708406180ad6b8194b2ee115ffb1fb7fd13"
+    sha256 cellar: :any,                 x86_64_linux:      "b3f422e72617b16dd47f1de5de8fa6cf3fad9c5e219b9b1acb1ef525e716c26f"
   end
 
   depends_on "rust" => :build

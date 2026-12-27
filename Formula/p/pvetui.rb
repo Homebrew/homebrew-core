@@ -1,17 +1,18 @@
 class Pvetui < Formula
   desc "Terminal UI for Proxmox VE"
   homepage "https://pvetui.org"
-  url "https://github.com/devnullvoid/pvetui/releases/download/v1.4.5/pvetui_1.4.5_source.tar.gz"
-  sha256 "1cd5ead5cb9f2ed1177044cef7e22f7766f393e6f02adc0f19d841d62e546709"
+  url "https://github.com/devnullvoid/pvetui/releases/download/v1.4.7/pvetui_1.4.7_source.tar.gz"
+  sha256 "97328b453f1d33aa3ee052373743028f5c263e32293560b1fbd4bea5e71fdb63"
   license "MIT"
   head "https://github.com/devnullvoid/pvetui.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "edbe5f7a77e16aa0b1e949f12619ecd2a5747e5bba5b2909641357cf55ed62fe"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "edbe5f7a77e16aa0b1e949f12619ecd2a5747e5bba5b2909641357cf55ed62fe"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "edbe5f7a77e16aa0b1e949f12619ecd2a5747e5bba5b2909641357cf55ed62fe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "717457072516be9a79ffff251e9961321811a4b034ec40044c4f902b46f54120"
-    sha256 cellar: :any,                 x86_64_linux:      "52874e7acb571eb75e16df94ae126a1e7ebdf63a45894327208162a0c73dc8ba"
+    manifest_sha256 "ce586c507fde9c4ff11869227edcf06bed8c6d98e79c4a97531e33c8fc2f1cf7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "876cee0844bfa460591fb7ea24281f4038ed66e7177f972e81512911c2b4c3e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "876cee0844bfa460591fb7ea24281f4038ed66e7177f972e81512911c2b4c3e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "876cee0844bfa460591fb7ea24281f4038ed66e7177f972e81512911c2b4c3e0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b8e5d5f27d7ad5f59c376f304768be6ef03599b0abc22670e6bef81f8a630673"
+    sha256 cellar: :any,                 x86_64_linux:      "488cd78f5c5fb5bc0a351ac20e3e60ebd463c231b11c06accc52ead0a5d63c2c"
   end
 
   depends_on "go" => :build

@@ -8,6 +8,7 @@ class ThorsAnvil < Formula
   revision 1
 
   bottle do
+    manifest_sha256 "1a098912a6f3a55210ba20e6bd96487f9b81c074a956caac80f2a09cd3e3bc56"
     sha256 cellar: :any, arm64_golden_gate: "0871d946f7696f334fa8d6426616e3e3e8c063ad4c4df771ad4aec7fdf6821c1"
     sha256 cellar: :any, arm64_tahoe:       "2544b7aa94ce443da0d0ae863a181e29ac0c6fba861c9eabca8fb341181a05c2"
     sha256 cellar: :any, arm64_sequoia:     "a5751ffc5b5c81c242e4c34f5e0f7120a5e67dcc0b66c9e54dcc50bf30d15a0d"
@@ -21,14 +22,14 @@ class ThorsAnvil < Formula
   depends_on "boost"
   depends_on "libevent"
   depends_on "libyaml"
-  depends_on "magic_enum"
+  depends_on "magic_enum" => :no_linkage
   depends_on "openssl@3"
   depends_on "snappy"
-  uses_from_macos "bzip2"
 
-  on_linux do
-    depends_on "zlib-ng-compat"
-  end
+  conflicts_with "fast_float", because: "thors-anvil ships its own copy of fast_float"
+
+  # Build runs unittests that binds on a port
+  allow_network_access! :build
 
   def install
     ENV["COV"] = "gcov"

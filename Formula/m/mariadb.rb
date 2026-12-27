@@ -1,8 +1,8 @@
 class Mariadb < Formula
   desc "Drop-in replacement for MySQL"
   homepage "https://mariadb.org/"
-  url "https://archive.mariadb.org/mariadb-13.0.2/source/mariadb-13.0.2.tar.gz"
-  sha256 "8ee8d955530faedcea344535de85495afb5b98128bbf660e56893e93e21ee8f7"
+  url "https://archive.mariadb.org/mariadb-13.1.2/source/mariadb-13.1.2.tar.gz"
+  sha256 "097bf3b7692ebbe8106a854af4ada1f4ecb0759c93ebd946b536fe9ef78eaa7a"
   license "GPL-2.0-only"
   revision 1
 
@@ -18,11 +18,12 @@ class Mariadb < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "1605c3f068f6aed1664316ec2ff43b6c50063027be857c6ae372274911c84115"
-    sha256 arm64_tahoe:       "9d1173130c304e25dfa6202e1ac932ad963005637167dbc08b2823fe7be5e26b"
-    sha256 arm64_sequoia:     "600e667288555d494f99a1cf3f916bfbaf953b8dfe48a6650011bd5c574a9e94"
-    sha256 arm64_linux:       "c6777fbb291fc5f228a6ff98422a9e0fc983d9bac9845b88a1ec41788552e3e0"
-    sha256 x86_64_linux:      "4ab00b87b46c3f3904c7e3c0e89f68062120d042f9f34b878e944145ad22c5f3"
+    manifest_sha256 "f7c66a734cb27df80505d0ec048b1a9eb7d085bc3779218ee3faa9ede3e48f95"
+    sha256 arm64_golden_gate: "8b8f2377eab5ba3fb5ccf5b12167c2eab8fe611730e67acf5f969e2510866873"
+    sha256 arm64_tahoe:       "3815ca54ac42c49f3bd86194ad3f15b44c93d21c74691a7d76ff5f460c7f8185"
+    sha256 arm64_sequoia:     "eba1a9f8c27b432ba3eb8acef835855c9856ee0ad549867265b8dcd91192874a"
+    sha256 arm64_linux:       "fa23327a2f79c2fd412741d20634df412b6e9edcb3a7d6773dba7f9d27dc38a4"
+    sha256 x86_64_linux:      "4f3802219f4e2b8d7cc579731e777bfbf9e8fdf69123fe8b143cc033e11227d6"
   end
 
   depends_on "bison" => :build
@@ -75,8 +76,12 @@ class Mariadb < Formula
     # be overridden by calling --basedir= when calling.
     inreplace "scripts/mysql_install_db.sh" do |s|
       s.change_make_var! "basedir", "\"#{prefix}\""
-      s.change_make_var! "ldata", "\"#{var}/mysql\""
+      s.change_make_var! "ldata", "\"#{var}/mariadb\""
     end
+
+    # Avoid overwriting the live config, our own default is installed below
+    inreplace "support-files/CMakeLists.txt", "rpm/my.cnf DESTINATION ${INSTALL_SYSCONFDIR}",
+                                              "rpm/my.cnf DESTINATION ${INSTALL_DOCDIR}"
 
     # Use brew groonga
     rm_r "storage/mroonga/vendor/groonga"
@@ -85,7 +90,7 @@ class Mariadb < Formula
 
     # -DINSTALL_* are relative to prefix
     args = %W[
-      -DMYSQL_DATADIR=#{var}/mysql
+      -DMYSQL_DATADIR=#{var}/mariadb
       -DINSTALL_INCLUDEDIR=include/mysql
       -DINSTALL_MANDIR=share/man
       -DINSTALL_DOCDIR=share/doc/#{name}
@@ -99,6 +104,7 @@ class Mariadb < Formula
       -DDEFAULT_CHARSET=utf8mb4
       -DDEFAULT_COLLATION=utf8mb4_general_ci
       -DINSTALL_SYSCONFDIR=#{etc}
+      -DDEFAULT_SYSCONFDIR=#{etc}/mariadb
       -DCOMPILATION_COMMENT=#{tap.user}
     ]
 
@@ -112,11 +118,8 @@ class Mariadb < Formula
     system "cmake", "--build", "_build"
     system "cmake", "--install", "_build"
 
-    # Fix my.cnf to point to #{etc} instead of /etc
-    (etc/"my.cnf.d").mkpath
-    inreplace "#{etc}/my.cnf", "!includedir /etc/my.cnf.d",
-                               "!includedir #{etc}/my.cnf.d"
-    touch etc/"my.cnf.d/.homebrew_dont_prune_me"
+    (etc/"mariadb/my.cnf.d").mkpath
+    touch etc/"mariadb/my.cnf.d/.homebrew_dont_prune_me"
 
     # Save space
     rm_r(prefix/"mariadb-test")
@@ -150,18 +153,38 @@ class Mariadb < Formula
 
     # Install my.cnf that binds to 127.0.0.1 by default
     (buildpath/"my.cnf").write <<~EOS
-      # Default Homebrew MySQL server config
+      # Default Homebrew MariaDB server config
       [mysqld]
       # Only allow connections from localhost
       bind-address = 127.0.0.1
+
+      # Include *.cnf from the config directory
+      !includedir #{etc}/mariadb/my.cnf.d
     EOS
-    etc.install "my.cnf"
+    (etc/"mariadb").install "my.cnf"
   end
 
   post_install_steps do
-    # Make sure the var/mysql directory exists
-    # Don't initialize database, it clashes when testing other MySQL-like implementations.
-    init_data_dir "mysql", using: :mariadb, base: :var
+    # Stop using the shared data directory and config once they belong to MySQL.
+    if_path_exists "mysql/mysql.ibd", base: :var do
+      remove "mariadb", base: :var, symlink_target_contains: "var/mysql"
+      remove ["mariadb/my.cnf.d/all-interfaces.cnf", "mariadb/my.cnf.d/shared.cnf"], base: :etc
+    end
+    # Keep using the databases and config of installs that shared them with MySQL.
+    # Only a data directory that MariaDB has used contains both of these files.
+    unless_path_exists "mariadb", base: :var do
+      if_path_exists "mysql/aria_log_control", base: :var do
+        if_path_exists "mysql/mysql/user.frm", base: :var do
+          symlink "mysql", "mariadb", source_base: :var, target_base: :var
+          # They accepted remote connections unless the shared config, read after this one, says otherwise.
+          write_file "mariadb/my.cnf.d/all-interfaces.cnf", "[mysqld]\nbind-address = *\n", base: :etc
+          if_path_exists "my.cnf", base: :etc do
+            symlink "my.cnf", "mariadb/my.cnf.d/shared.cnf", source_base: :etc, target_base: :etc, overwrite: true
+          end
+        end
+      end
+    end
+    init_data_dir "mariadb", using: :mariadb, base: :var
   end
 
   def caveats
@@ -174,7 +197,7 @@ class Mariadb < Formula
   end
 
   service do
-    run [opt_bin/"mariadbd-safe", "--datadir=#{var}/mysql"]
+    run [opt_bin/"mariadbd-safe", "--datadir=#{var}/mariadb"]
     keep_alive true
     working_dir var
   end

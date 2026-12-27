@@ -1,22 +1,23 @@
 class Teslamate < Formula
   desc "Self-hosted data logger for your Tesla"
   homepage "https://docs.teslamate.org"
-  url "https://github.com/teslamate-org/teslamate/archive/refs/tags/v4.5.0.tar.gz"
-  sha256 "1f928cfeb788f0451fca80fd53e7e57afce882e479392cec0dd034aa6f2ce610"
+  url "https://github.com/teslamate-org/teslamate/archive/refs/tags/v4.6.0.tar.gz"
+  sha256 "49094c34c9c583af844edff53fa20c62a6f12fcdba3dd34ad7357dd7f547da01"
   license "AGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "0899d0dc63b15f12c67cad629b1a69bba04809fe47faa0e7c4aa935508899b64"
-    sha256 cellar: :any, arm64_tahoe:       "4e90bff20f1097562212b80f121deb2f4affbc3cd5ffa97388d22fee145a7258"
-    sha256 cellar: :any, arm64_sequoia:     "dcb6cd9cda8498b5137daa705c6887d1d3bf511c789346370e47f7430240b8d2"
-    sha256 cellar: :any, arm64_linux:       "bc95e769e055e66c1bea1c5c6e41e7a48852f0820b08dc5b03c893f5ab510eca"
-    sha256 cellar: :any, x86_64_linux:      "52ec83566b717988a3b6b7e4ea468aa47d3ce28419c68de8560f951d9b5e4768"
+    manifest_sha256 "be3d495af9b9a6f4fa0310870c203e73e266fbd5e107db1af313915edff9bac1"
+    sha256 cellar: :any, arm64_golden_gate: "9777ee9d962a91db7e662ac39ccacd635119e88590b86d67f69ab90438a2a44e"
+    sha256 cellar: :any, arm64_tahoe:       "1b4a7385f9e44b01f76c80eb2daaabfb3a4885507fc27f3ee65f9c8821d355a9"
+    sha256 cellar: :any, arm64_sequoia:     "385ab9b63a39a729b04f465f3c70e112c1b7475ef5191d68088d56df83399bc4"
+    sha256 cellar: :any, arm64_linux:       "360247ee80f183c5f42458dea27e9219cac33f39f2f69703eaee80d3289d4baa"
+    sha256 cellar: :any, x86_64_linux:      "a1b89659e04ae3ed831e179bca2ceb0ba4f89987726632188a0c0d5c4024a4ed"
   end
 
   depends_on "elixir" => :build
   depends_on "erlang" => :build
   depends_on "node" => :build
-  depends_on "postgresql@18" => :test
+  depends_on "postgresql@19" => :test
   depends_on "openssl@4"
 
   uses_from_macos "ncurses"
@@ -25,23 +26,31 @@ class Teslamate < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # See https://docs.teslamate.org/docs/installation/unsupported/debian
-    cd "elixir"
-    system "mix", "local.hex", "--force"
-    system "mix", "local.rebar", "--force"
-    system "mix", "deps.get", "--only", "prod"
-    system "npm", "install", "--prefix", "./assets", *std_npm_args(prefix: false)
-    system "npm", "run", "deploy", "--prefix", "./assets"
+  allow_network_access! :test
 
-    with_env("MIX_ENV" => "prod") do
+  def fetch
+    cd "elixir" do
+      system "mix", "local.hex", "--force"
+      system "mix", "local.rebar", "--force"
+      system "mix", "deps.get", "--only", "prod"
+      system "npm", "install", "--prefix", "./assets", *std_npm_args(prefix: false)
+    end
+  end
+
+  def install
+    ENV["MIX_ENV"] = "prod"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
+
+    # See https://docs.teslamate.org/docs/installation/unsupported/debian
+    cd "elixir" do
+      system "npm", "run", "deploy", "--prefix", "./assets"
       system "mix", "do", "phx.digest,", "release", "--overwrite"
+      libexec.install Dir["_build/prod/rel/teslamate/*"]
     end
 
     touch "teslamate.env"
     etc.install "teslamate.env"
-    libexec.install Dir["_build/prod/rel/teslamate/*"]
-    bin.install_symlink Dir["#{libexec}/bin/teslamate"]
+    bin.install_symlink libexec/"bin/teslamate"
 
     # Corresponds to https://github.com/teslamate-org/teslamate/blob/main/entrypoint.sh
     (bin/"teslamate_brew_services").write <<~BASH
@@ -70,7 +79,7 @@ class Teslamate < Formula
     ENV["LC_ALL"] = "C"
 
     pg_port = free_port
-    pg_bin = formula_opt_bin("postgresql@18")
+    pg_bin = dep("postgresql").opt_bin
     pg_ctl = pg_bin/"pg_ctl"
     datadir = testpath/"postgres"
     system pg_ctl, "init", "-D", datadir

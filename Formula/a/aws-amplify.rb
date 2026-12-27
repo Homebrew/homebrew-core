@@ -1,16 +1,17 @@
 class AwsAmplify < Formula
   desc "Build full-stack web and mobile apps in hours. Easy to start, easy to scale"
   homepage "https://aws.amazon.com/amplify/"
-  url "https://registry.npmjs.org/@aws-amplify/cli-internal/-/cli-internal-14.6.0.tgz"
-  sha256 "16e843f3b73ee7339321ccf0f57f9f9039619665c3cda900d483d45751f35a62"
+  url "https://registry.npmjs.org/@aws-amplify/cli-internal/-/cli-internal-14.7.0.tgz"
+  sha256 "81b667a485c031cd04929d5d5407dbbe713559caaa640076a3e6a0b61f0b049b"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "7141f7a1604d069e4b4d00cee99562f76d175c4bbe83ccb21210424be24302d1"
-    sha256 cellar: :any, arm64_tahoe:       "7141f7a1604d069e4b4d00cee99562f76d175c4bbe83ccb21210424be24302d1"
-    sha256 cellar: :any, arm64_sequoia:     "7141f7a1604d069e4b4d00cee99562f76d175c4bbe83ccb21210424be24302d1"
-    sha256 cellar: :any, arm64_linux:       "9a1934e1380dc3558f9da69b110c8c5fed491d1408e97f525aa18b96c8b3dc1e"
-    sha256 cellar: :any, x86_64_linux:      "9258d6fdc8a34c56fea6b90a99a633c8dd493f88e2dc750c2574b1529acc8017"
+    manifest_sha256 "a2d8ad4cd71772d2b0c73555cc9c49b6d24ad29059e8ee5dc4f2f19fe91abc79"
+    sha256 cellar: :any, arm64_golden_gate: "1dafff4525722b702acdffc7606b2bf8e9cd0a146c8ddd1ad8023b68182f86cc"
+    sha256 cellar: :any, arm64_tahoe:       "1dafff4525722b702acdffc7606b2bf8e9cd0a146c8ddd1ad8023b68182f86cc"
+    sha256 cellar: :any, arm64_sequoia:     "1dafff4525722b702acdffc7606b2bf8e9cd0a146c8ddd1ad8023b68182f86cc"
+    sha256 cellar: :any, arm64_linux:       "8e1e5ec48250ce0546cf2acecc921147d215a2ef0fd64843cdcfbc0a6d968678"
+    sha256 cellar: :any, x86_64_linux:      "971fbc811bbf23e402ca99123a61036bc11130a5cf7dde4d4cd5abc8e2198f3e"
   end
 
   depends_on "node"

@@ -1,6 +1,6 @@
 class SharedMimeInfo < Formula
   desc "Database of common MIME types"
-  homepage "https://wiki.freedesktop.org/www/Software/shared-mime-info"
+  homepage "https://wiki.freedesktop.org/Software/shared-mime-info/"
   url "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/2.5.1/shared-mime-info-2.5.1.tar.bz2"
   sha256 "b75b420da9b0be9a3d99b1bee6ed87957b56ab54583ac1a97fbd0dc98ddddb25"
   license "GPL-2.0-only"
@@ -16,6 +16,7 @@ class SharedMimeInfo < Formula
   end
 
   bottle do
+    manifest_sha256 "8ccdc567060e823bbd4f4cab1b8def69757c3fc5657958a6e1b91b1f5469070a"
     sha256 cellar: :any, arm64_golden_gate: "0f296575eba0a479fdb7fe5ea9f6d048f57411c65aab6ab03d8a56b51c60f725"
     sha256 cellar: :any, arm64_tahoe:       "175d0d795dfbb1874181f80b2c113d07477e3adcde031bbf4d7dc4eafe9932a7"
     sha256 cellar: :any, arm64_sequoia:     "eb86118daf14319d85ea1cd9e63c240bad0f7d595154a2b2e2c68c362f02ecad"
@@ -37,6 +38,8 @@ class SharedMimeInfo < Formula
 
   # This used to be copied rather than symlinked
   link_overwrite "share/mime/packages/freedesktop.org.xml"
+
+  deny_network_access!
 
   def install
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"

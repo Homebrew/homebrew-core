@@ -7,6 +7,7 @@ class Dry < Formula
   head "https://github.com/moncho/dry.git", branch: "master"
 
   bottle do
+    manifest_sha256 "038876f0348cffe229c0b2b461af7ba0dc0ecada8d892f18a5016569a2035913"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a2d193f8e7c1732db5602878411ceb79ccf94d5197436c1eafcf15242a13b6e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3ad59335cbcad844568a7115a7f12f1b298fba6658cb1eadde84cc4a1edd5493"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ad59335cbcad844568a7115a7f12f1b298fba6658cb1eadde84cc4a1edd5493"

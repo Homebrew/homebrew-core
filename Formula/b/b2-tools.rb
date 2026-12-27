@@ -3,12 +3,17 @@ class B2Tools < Formula
 
   desc "B2 Cloud Storage Command-Line Tools"
   homepage "https://github.com/Backblaze/B2_Command_Line_Tool"
-  url "https://files.pythonhosted.org/packages/6d/51/24ac5f9aa1a07ee431208e4622afe9ee4f74819445b285386248f1207db5/b2-5.0.3.tar.gz"
-  sha256 "ffd86e0f6127592b078db94e0044c9ec13dfb85b46a379316dd9d617b1545494"
+  url "https://files.pythonhosted.org/packages/ff/38/f8aaac07e28e89f04b283a83629dc610dda026bb38e9c7a208b07669c8e4/b2-5.0.4.tar.gz"
+  sha256 "cdb66732a0118ec7bcc0298211d387451cea14f6349544dbc7d6ec3d17e0bde9"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "37f7fd548427151a4cd653ace326accc010ce3940e70fea89097c81d20e59cd2"
+    manifest_sha256 "917fa672610fac347a6a72fc1657208cd42564107605313c5d61e0b34592544c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef8eed0577f96a9b86b8e4cf9f3055b614c0fc0aad650ba0e6c791354c38c74e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef8eed0577f96a9b86b8e4cf9f3055b614c0fc0aad650ba0e6c791354c38c74e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef8eed0577f96a9b86b8e4cf9f3055b614c0fc0aad650ba0e6c791354c38c74e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "382d6570b7c37b7acbe3735c4a6f1543c641226c5b8e9061c4d428d562bdcfb9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "382d6570b7c37b7acbe3735c4a6f1543c641226c5b8e9061c4d428d562bdcfb9"
   end
 
   depends_on "certifi"
@@ -24,8 +29,8 @@ class B2Tools < Formula
   end
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/87/6f/5a73f04007ca950701765949209f068da628bd11f9c2da287278ce91e0ee/argcomplete-3.7.2.tar.gz"
-    sha256 "aad8b69a0b9969edb62db0d1752354c0d50717b10e0cbb00e2a958381b9fc6b9"
+    url "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
+    sha256 "0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd"
   end
 
   resource "arrow" do
@@ -34,13 +39,13 @@ class B2Tools < Formula
   end
 
   resource "b2sdk" do
-    url "https://files.pythonhosted.org/packages/e9/10/d485324ed34fe3e3e52826daccd40621ffac381454c0c5439ab934b1bb02/b2sdk-2.13.4.tar.gz"
-    sha256 "1236a0644b3689b46aa7e7f72d9a2fb46a36d3a84982d0999ddb8f3e19bc90e1"
+    url "https://files.pythonhosted.org/packages/b6/29/3a3daf5489c6a58adef5022c12910f43c8809faa3dedf7a06196aed475a3/b2sdk-2.13.6.tar.gz"
+    sha256 "e355f8b32a8c64ceda42fb251b94ee3a1f0d3c4d2732df54782fadbe408e4e04"
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "docutils" do
@@ -59,8 +64,8 @@ class B2Tools < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d7/9a/8475be631fb33ca1466915e70fd594c42a4e84b512db650eaa14f90fe75d/platformdirs-4.14.5.tar.gz"
-    sha256 "32e9921db7385aa8169bee4fe9501923e5715ba9fb7ea3b9c69b0d8e0639f7a1"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "python-dateutil" do
@@ -98,6 +103,8 @@ class B2Tools < Formula
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources without: "logfury"
     resource("logfury").stage do
@@ -109,11 +116,6 @@ class B2Tools < Formula
 
     system bin/"b2", "install-autocomplete", "--shell", "bash"
     bash_completion.install "#{Dir.home}/.bash_completion.d/b2"
-
-    # Build an `:all` bottle by replacing comments
-    inreplace venv.site_packages.glob("argcomplete-*.dist-info/METADATA"),
-              "/opt/homebrew/bin/bash",
-              "$HOMEBREW_PREFIX/bin/bash"
   end
 
   test do

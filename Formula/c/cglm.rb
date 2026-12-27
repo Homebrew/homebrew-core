@@ -6,6 +6,7 @@ class Cglm < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "6337149d851b824f47688a8afb218f7fd31e36ddb27dd7ae7c54b7d185d2f838"
     sha256 cellar: :any, arm64_golden_gate: "9be593ffe528f33536114691a8a6c414b3e33f59cbe42cda9e6f5bdec30f6764"
     sha256 cellar: :any, arm64_tahoe:       "87f7219dfd53d2c6727eea73adf042b0d7b738477b0abe6179ae82b56797153d"
     sha256 cellar: :any, arm64_sequoia:     "74a856f6275e385834b4120442714bbb1884ab94261128004d24205b96f0a2a7"

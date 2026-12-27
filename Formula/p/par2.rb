@@ -1,9 +1,10 @@
 class Par2 < Formula
   desc "Parchive: Parity Archive Volume Set for data recovery"
   homepage "https://parchive.github.io"
-  url "https://github.com/Parchive/par2cmdline/releases/download/v1.4.0/par2cmdline-1.4.0.tar.bz2"
-  sha256 "269aff9d49c6a0c0d1c394300d35c36229764588f56faad5850eaf36c7a298dc"
+  url "https://github.com/Parchive/par2cmdline/releases/download/v2.1.0/par2cmdline-2.1.0.tar.bz2"
+  sha256 "da77176599501ab889d9609488872e51e998634186803212679eb6c6b281b360"
   license "GPL-2.0-or-later"
+  head "https://github.com/Parchive/par2cmdline.git", branch: "master"
 
   livecheck do
     url :stable
@@ -11,39 +12,32 @@ class Par2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "48545302a93dd664eca598e1aef2082521c166983de8593ef93a8bcee538207e"
-    sha256 cellar: :any, arm64_tahoe:       "5c8bc516cc357df1caf9f727322ab90ed96bfb08ad1c44c3bad1bcd2c0fae9b7"
-    sha256 cellar: :any, arm64_sequoia:     "4bbc5a219438f388a9fcc9b9f19d40e8384cf0c29f3bfc080285109c5a96c08f"
-    sha256 cellar: :any, arm64_sonoma:      "c30e2e595960b1409af9033cac4b98f6dd0659dc32320bfc7d3a777336fbc945"
-    sha256 cellar: :any, arm64_linux:       "088097ba500a499f16f0647a02ed1c5e15be3c39c52a8d5d3e1513834362f72b"
-    sha256 cellar: :any, x86_64_linux:      "39d80aa414a39ad6f8ade2cf14cf2d2ea3ec6db48303ad2d54a675435bac2cd7"
+    manifest_sha256 "56faf315d69d6e870dc37040cdbe5c42a9c96186fa13c8859cbd9791a6000020"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "38ed0d1ca3c8e2eedd3e2086706249c003d10e6d49e446f8b8efd264f8a78631"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eeaa9ddf6163782ef28b8614889e7035fe6d059dd1a8ff1b8d62c10d1cd90737"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3088d4a217f8e8ada6fd812e3c407d9cf3f7a44f90ebbc1fe8671848df9a1628"
+    sha256 cellar: :any,                 arm64_linux:       "a434051c3b3b8ebc39875e9f677cd285191625294a32f6e9896e5b6f373d6a63"
+    sha256 cellar: :any,                 x86_64_linux:      "6eb4ecfea7cd43ab561dc2d2cfa0f69e3a683f750d298f30a006f45cbd5caa9b"
   end
 
-  on_macos do
-    depends_on "libomp"
-  end
+  depends_on "cmake" => :build
 
   deny_network_access!
 
   def install
-    if OS.mac?
-      libomp_include = formula_opt_include("libomp")
-      libomp_lib = formula_opt_lib("libomp")
-      ENV.append_to_cflags "-Xpreprocessor -fopenmp -I#{libomp_include} -L#{libomp_lib} -lomp"
-    end
-
-    system "./configure", *std_configure_args
-    system "make", "install"
+    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    system "cmake", "--build", "build"
+    system "cmake", "--install", "build"
   end
 
   test do
     # Protect a file with par2.
     test_file = testpath/"some-file"
-    File.write(test_file, "file contents")
+    test_file.write "file contents"
     system bin/"par2", "create", test_file
 
     # "Corrupt" the file by overwriting, then ask par2 to repair it.
-    File.write(test_file, "corrupted contents")
+    File.write test_file, "corrupted contents"
     repair_command_output = shell_output("#{bin}/par2 repair #{test_file}")
 
     # Verify that par2 claimed to repair the file.
@@ -51,6 +45,6 @@ class Par2 < Formula
     assert_match "Repair complete.", repair_command_output
 
     # Verify that par2 actually repaired the file.
-    assert_equal "file contents", File.read(test_file)
+    assert_equal "file contents", test_file.read
   end
 end

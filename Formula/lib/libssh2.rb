@@ -15,6 +15,7 @@ class Libssh2 < Formula
   end
 
   bottle do
+    manifest_sha256 "d0a27f5b2c7c1545a23ccbe7ab27f8f1f1dab8afd91a755a49a3b52366db250c"
     sha256 cellar: :any, arm64_golden_gate: "5556a728575577915ed43171a3881c8aeed3d0d62c24d1eb13798f8a6a03834d"
     sha256 cellar: :any, arm64_tahoe:       "d51f26fef662c9f562f8d6bee348c9e9fdd2a917cc96bb1b26aa53116b9e7481"
     sha256 cellar: :any, arm64_sequoia:     "e0cd7666188510728b2e133ddfab7357437f4df5c347dfbe12cc89d8c06bd2ee"
@@ -142,15 +143,14 @@ class Libssh2 < Formula
 
   deny_network_access!
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
-
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --disable-silent-rules
       --disable-examples-build
       --with-openssl
       --with-libz
-      --with-libssl-prefix=#{formula_opt_prefix(openssl)}
+      --with-libssl-prefix=#{openssl_prefix}
     ]
 
     system "./buildconf" if build.head?

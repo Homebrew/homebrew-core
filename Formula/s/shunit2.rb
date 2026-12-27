@@ -7,8 +7,11 @@ class Shunit2 < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "3ffa5c87fcbef5d0350a2e5df1acd0e27e3bd7fda952fc4b519a15df67370d1e"
     sha256 cellar: :any_skip_relocation, all: "b706f44b77486bdf9fc7629b0fed435e9e5592055c847f7d2bda9f4ed84d8cc2"
   end
+
+  deny_network_access!
 
   def install
     bin.install "shunit2"

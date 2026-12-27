@@ -1,17 +1,23 @@
 class Blocky < Formula
   desc "Fast and lightweight DNS proxy as ad-blocker for local network"
   homepage "https://0xerr0r.github.io/blocky/"
-  url "https://github.com/0xerr0r/blocky/archive/refs/tags/v0.36.0.tar.gz"
-  sha256 "98b613b88c2b960b091ebfa7c3622a325e47528da6c636d313efdf183a8bd254"
+  url "https://github.com/0xerr0r/blocky/archive/refs/tags/v0.39.0.tar.gz"
+  sha256 "84acd99bbc2badbdadf075974dda4d3f9ecd3cd1253cd93bd31a8e4d8b6ba36e"
   license "Apache-2.0"
   head "https://github.com/0xerr0r/blocky.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2de8b86d3ac459133f8cc0384461344a5727af8df27cdd69a7e4c67b4d333f4e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fd83c657a779ce76e1e99f2c7bb93b19d82bef39f35f5c17b6e72ade22c2c1ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c07729963d3d08bd366e70ac6be6296cb43ee59e2c8d38c43f9ee4ef7baa605"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ba43e9d01a3fc29fe0c31d8e8932f0bd5022e6fe38f127aff39fcc76d0ad7483"
-    sha256 cellar: :any,                 x86_64_linux:      "1639dff4b50901de5fdc8c7f5e3832a4f5a4b6a86bf0988a101bcbe8f4867d02"
+    manifest_sha256 "0ebd3b6b96e41c76d46661cd62795079b0ed4bb3cec1010d475a2c997677c505"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "153e7ac4574b39e288342588bc23be974fd1f2eda652e7659749c5c0d27a0770"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1ad3b4beaa589748b2c7a88595cc6eabf43455bc9cebabd39b12d6d6f8c8248"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a41ccbcc96f61f1ab53e59d0b11e6a860a11d127b3f644b540d7b6fde65f9813"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e4f903fff65a55ad100e9a2b46f76f0cb69fea55fff49dbbb383fb98dd7c25e1"
+    sha256 cellar: :any,                 x86_64_linux:      "61d5a86b995656c69280baa6b9c3613db2fedb3b232aacf1f5c99fdb9d6c3ff1"
   end
 
   depends_on "go" => :build

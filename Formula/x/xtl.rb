@@ -7,6 +7,7 @@ class Xtl < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "d1dd4ab41cf7168c041354e212703eea42c8d7ebd1a84fc91aa0257aee0af5bf"
     sha256 cellar: :any_skip_relocation, all: "d90f6f106f3d81356101e8ed533410aa4d4ccb952b90ce93e7836438fb3d5377"
   end
 

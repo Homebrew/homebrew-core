@@ -13,6 +13,7 @@ class Build2 < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "a73952e4c77e0767f8f517661fe0c3aacbef2e39b544a346d5fdc22a59ec0439"
     sha256 arm64_golden_gate: "450780f27354cd64b8337c66f8d6e04a415d5b210bc7cc5825eda8fd120d5684"
     sha256 arm64_tahoe:       "5285330bcb3d10f853f55dd47d0c37cc7aa13ccf118cdab916c558d7cdb757f7"
     sha256 arm64_sequoia:     "16688040662f95704dae80d2242f0fcbc9f9ce2fa8723f01afeb71e13c7f4368"
@@ -24,6 +25,8 @@ class Build2 < Formula
 
   uses_from_macos "curl"
   uses_from_macos "openssl"
+
+  deny_network_access!
 
   def install
     # Suppress loading of default options files.

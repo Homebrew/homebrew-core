@@ -11,6 +11,7 @@ class Fabric < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "ef43fc9a81da4302229698d4a0ae2b7a29fcd7d9a675f8b3a02e7111f85110de"
     sha256 cellar: :any, arm64_golden_gate: "885088ef5d4ffb4dcdd7398cf842682b298fe51556483b67609dbf8f6aac0d71"
     sha256 cellar: :any, arm64_tahoe:       "9d8c7316f364015a0dab0000900e96098189e9102b8cef802c4b20ea1f5f522b"
     sha256 cellar: :any, arm64_sequoia:     "68ea089a5d7fb08543f7208272277fd55e665010fed73215c24118c78a37afb8"
@@ -62,6 +63,8 @@ class Fabric < Formula
     url "https://files.pythonhosted.org/packages/3e/d2/a254a26d8ceaea87e0eee2e89fcfe53ddc1858418647493bb2937549ab6f/wrapt-2.5.0.tar.gz"
     sha256 "c48cdb6c904dca76d9915a579e4a5fab6b0c25f650c1019ce78a78effaf7a345"
   end
+
+  allow_network_access! :build
 
   def install
     ENV["SODIUM_INSTALL"] = "system"

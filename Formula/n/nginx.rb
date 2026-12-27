@@ -3,10 +3,10 @@ class Nginx < Formula
   homepage "https://nginx.org/"
   # Use "mainline" releases only (odd minor version number), not "stable"
   # See https://www.nginx.com/blog/nginx-1-12-1-13-released/ for why
-  url "https://nginx.org/download/nginx-1.31.8.tar.gz"
-  sha256 "0652b760b3b772d2ec17b47c2fc15d9a95e6fe35cd5b877eadc1a62d9bc75af1"
+  url "https://nginx.org/download/nginx-1.31.11.tar.gz"
+  sha256 "70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e"
   license "BSD-2-Clause"
-  compatibility_version 13
+  compatibility_version 16
   head "https://github.com/nginx/nginx.git", branch: "master"
 
   livecheck do
@@ -15,11 +15,12 @@ class Nginx < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "a1b8ce2b8c1d65284174988c16229b55e8954fa375d8fb9b6daaa0678b6bc70b"
-    sha256 arm64_tahoe:       "9fbfb35e4b3465f0a68e2be5cee1c062e0e431f36dcb8439c5e62b5140623bd6"
-    sha256 arm64_sequoia:     "2c39fe5c8c5058fd1d7be43d29c224351050de7042cda568fd23f4ee8e13fa69"
-    sha256 arm64_linux:       "ce016ff047905843f0e98f76be971a783ca6f622658cca1965a852d870ab5b6f"
-    sha256 x86_64_linux:      "f28bf36ad9ab30931be30c86a779d475f3477e30be6a86a5bee50e1ed4591e11"
+    manifest_sha256 "b43adc991da60642ee304d37d44e782fbdbc3b8bd80e1a7deaafa9b76e202192"
+    sha256 arm64_golden_gate: "286a07f09ee4f5bd556c6a638d8fd66943615f82551cce19c841d63eb6627a3b"
+    sha256 arm64_tahoe:       "49b395ff82ebf72ba8f9515aebdfe91d810ac7d546fffe761b61d0294c88eb6b"
+    sha256 arm64_sequoia:     "00cb7cc0086a1d318740b84020207177dc7c2a92783422732c535a9869c153ec"
+    sha256 arm64_linux:       "add9c1eac69363feac203709a44f44dde923c3783dfa6f6ce9b4938bfa924b30"
+    sha256 x86_64_linux:      "bc92f70ed39143a3f2c959571cf39714cb91ebace85537b20371f851df07f761"
   end
 
   depends_on "openssl@4"
@@ -49,8 +50,9 @@ class Nginx < Formula
       s.gsub! "    #}\n\n}", "    #}\n    include servers/*;\n}"
     end
 
-    cc_opt = "-I#{formula_opt_include("pcre2")} -I#{formula_opt_include("openssl@4")}"
-    ld_opt = "-L#{formula_opt_lib("pcre2")} -L#{formula_opt_lib("openssl@4")}"
+    openssl = dep("openssl")
+    cc_opt = "-I#{formula_opt_include("pcre2")} -I#{openssl.opt_include}"
+    ld_opt = "-L#{formula_opt_lib("pcre2")} -L#{openssl.opt_lib}"
 
     args = %W[
       --prefix=#{prefix}

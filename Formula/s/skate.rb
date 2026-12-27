@@ -7,6 +7,7 @@ class Skate < Formula
   head "https://github.com/charmbracelet/skate.git", branch: "main"
 
   bottle do
+    manifest_sha256 "d56de1eed6814a81af4ec599f721aafbc344beb9150e7b7c3f58e6e396c9d1da"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a9da5852f0acb70341c6833a32617133465b34318ea58484fdb4687118c4aa27"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a9da5852f0acb70341c6833a32617133465b34318ea58484fdb4687118c4aa27"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a9da5852f0acb70341c6833a32617133465b34318ea58484fdb4687118c4aa27"

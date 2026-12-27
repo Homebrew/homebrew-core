@@ -7,8 +7,11 @@ class DropboxUploader < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "641d80ac98b89f6de320c6212656bf181234200de08651eec7ea46b15d7327a9"
     sha256 cellar: :any_skip_relocation, all: "7c75671b625c28098f9e47ca1290b976943c041666e1250798f2a0cc5d73135d"
   end
+
+  deny_network_access!
 
   def install
     bin.install "dropbox_uploader.sh", "dropShell.sh"

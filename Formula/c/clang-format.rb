@@ -1,8 +1,8 @@
 class ClangFormat < Formula
   desc "Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript"
   homepage "https://clang.llvm.org/docs/ClangFormat.html"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-  sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+  sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
   version_scheme 1
@@ -15,11 +15,12 @@ class ClangFormat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "baa15b07d4ea97e5da1be32d89534a991d012702b9e8c26be152f87a9d2740c5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "afa67ee29cae66c5c99adce1187373bd2bed1b06768a8505c2771de4fba855fd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7e3abbadb2f094f0cddc46aa35063ab94c04720afb42e1f42888aa42e922b64e"
-    sha256 cellar: :any,                 arm64_linux:       "c11e6e655993040452a270a235296582e6ba5dc89595e144b72e27943d0dee1e"
-    sha256 cellar: :any,                 x86_64_linux:      "469639c0d0b846b5ecdbebe206637842a10befd0ec5945942acc46c3a62dae4d"
+    manifest_sha256 "89dfc5b434693335216d9b1e1834f5fe9bb87f064f87ed9b2866710cd230db3d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "653207b4c81b754e41f4960b86f7bf9e7fb57e2b00f8393a3264d5c4b007bae5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a208e4eb10b8893546d93bd3521616c4e10f333062e3f3a3043cf09a7806bdc1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8917098a9da3ff92e857334b58bb684b3abff94c0c75a58a9588d255b9d70e2f"
+    sha256 cellar: :any,                 arm64_linux:       "734723b4265a8cfe2ce8b35fb9722bfed3508ae86c4d0f73ddcda7802ddf663b"
+    sha256 cellar: :any,                 x86_64_linux:      "06d3408ad68e28a64de9395b198c72358c4bc15db087fa1229439110d67d24f6"
   end
 
   depends_on "cmake" => :build

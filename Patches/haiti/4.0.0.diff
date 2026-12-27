@@ -1,0 +1,126 @@
+diff --git a/Gemfile b/Gemfile
+index 3804331..ca265fe 100644
+--- a/Gemfile
++++ b/Gemfile
+@@ -15,19 +15,15 @@ end
+ 
+ group :development, :test do
+   gem 'minitest', '~> 6.0'
+-  gem 'rake', '~> 13.2'
++  gem 'rake', '~> 13.4'
+ end
+ 
+ group :development, :lint do
+-  gem 'rubocop', '~> 1.66'
++  gem 'rubocop', '~> 1.86'
+ end
+ 
+ group :development, :docs do
+   gem 'asciidoctor', '~> 2.0' # for manpage generation
+-  # 2.6.0 currently not working on ruby 4.0
+-  # https://github.com/gjtorikian/commonmarker/issues/427
+-  gem 'commonmarker', '~> 2.0' # for markdown support in YARD
+-  # gem 'yard', ['>= 0.9.27', '< 0.10']
+-  # https://github.com/lsegal/yard/issues/1528
+-  gem 'yard', github: 'ParadoxV5/yard', ref: '9e869c940859570b07b81c5eadd6070e76f6291e', branch: 'commonmarker-1.0'
++  gem 'commonmarker', '~> 2.8' # for markdown support in YARD
++  gem 'yard', ['>= 0.9.43', '< 0.10']
+ end
+diff --git a/Gemfile.lock b/Gemfile.lock
+index d000410..8f15036 100644
+--- a/Gemfile.lock
++++ b/Gemfile.lock
+@@ -1,11 +1,3 @@
+-GIT
+-  remote: https://github.com/ParadoxV5/yard.git
+-  revision: 9e869c940859570b07b81c5eadd6070e76f6291e
+-  ref: 9e869c940859570b07b81c5eadd6070e76f6291e
+-  branch: commonmarker-1.0
+-  specs:
+-    yard (0.9.36)
+-
+ PATH
+   remote: .
+   specs:
+@@ -16,43 +8,46 @@ PATH
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    asciidoctor (2.0.23)
++    asciidoctor (2.0.26)
+     ast (2.4.3)
+-    commonmarker (2.3.2-x86_64-linux)
++    commonmarker (2.8.1-x86_64-linux)
+     docopt (0.6.1)
+-    json (2.13.2)
++    drb (2.2.3)
++    json (2.19.4)
+     language_server-protocol (3.17.0.5)
+     lint_roller (1.1.0)
+-    minitest (6.0.1)
++    minitest (6.0.5)
++      drb (~> 2.0)
+       prism (~> 1.5)
+     paint (2.3.0)
+-    parallel (1.27.0)
+-    parser (3.3.9.0)
++    parallel (2.1.0)
++    parser (3.3.11.1)
+       ast (~> 2.4.1)
+       racc
+-    prism (1.7.0)
++    prism (1.9.0)
+     racc (1.8.1)
+     rainbow (3.1.1)
+-    rake (13.3.0)
+-    regexp_parser (2.11.2)
+-    rubocop (1.80.1)
++    rake (13.4.2)
++    regexp_parser (2.12.0)
++    rubocop (1.86.1)
+       json (~> 2.3)
+       language_server-protocol (~> 3.17.0.2)
+       lint_roller (~> 1.1.0)
+-      parallel (~> 1.10)
++      parallel (>= 1.10)
+       parser (>= 3.3.0.2)
+       rainbow (>= 2.2.2, < 4.0)
+       regexp_parser (>= 2.9.3, < 3.0)
+-      rubocop-ast (>= 1.46.0, < 2.0)
++      rubocop-ast (>= 1.49.0, < 2.0)
+       ruby-progressbar (~> 1.7)
+       unicode-display_width (>= 2.4.0, < 4.0)
+-    rubocop-ast (1.46.0)
++    rubocop-ast (1.49.1)
+       parser (>= 3.3.7.2)
+-      prism (~> 1.4)
++      prism (~> 1.7)
+     ruby-progressbar (1.13.0)
+-    unicode-display_width (3.1.5)
+-      unicode-emoji (~> 4.0, >= 4.0.4)
++    unicode-display_width (3.2.0)
++      unicode-emoji (~> 4.1)
+     unicode-emoji (4.2.0)
++    yard (0.9.43)
+ 
+ PLATFORMS
+   x86_64-linux
+@@ -60,14 +55,14 @@ PLATFORMS
+ DEPENDENCIES
+   asciidoctor (~> 2.0)
+   bundler (>= 2.1)
+-  commonmarker (~> 2.0)
++  commonmarker (~> 2.8)
+   docopt (~> 0.6)
+   haiti-hash!
+   minitest (~> 6.0)
+   paint (~> 2.3)
+-  rake (~> 13.2)
+-  rubocop (~> 1.66)
+-  yard!
++  rake (~> 13.4)
++  rubocop (~> 1.86)
++  yard (>= 0.9.43, < 0.10)
+ 
+ BUNDLED WITH
+   4.0.3

@@ -13,6 +13,7 @@ class Rav1e < Formula
   end
 
   bottle do
+    manifest_sha256 "a309ec0ec07be9fc0116efe539703bb5cbfa75fd9a43af53ccde574812189c06"
     sha256 cellar: :any,                 arm64_golden_gate: "bfb20bfaf853797a6742882b24fac1421d8d15f1dfec2eabc964ab7ce6912350"
     sha256 cellar: :any,                 arm64_tahoe:       "66ef57034787b9e1328abec79bb85ca9fd65c5f4a2bb800be9b5a58ecab849a5"
     sha256 cellar: :any,                 arm64_sequoia:     "61118a13d9f434197f16808350136c7aafc898526937e3ce2917566e77c2672b"
@@ -34,6 +35,12 @@ class Rav1e < Formula
   resource "homebrew-bus_qcif_7.5fps.y4m", :test do
     url "https://media.xiph.org/video/derf/y4m/bus_qcif_7.5fps.y4m"
     sha256 "1f5bfcce0c881567ea31c1eb9ecb1da9f9583fdb7d6bb1c80a8c9acfc6b66f6b"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", "--locked"
   end
 
   def install

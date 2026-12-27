@@ -17,6 +17,7 @@ class Libtrace < Formula
   end
 
   bottle do
+    manifest_sha256 "0dd7e4f5621a568b784c258ab5de6aed683818163c303c8ad91ea8b82a8e9d8b"
     sha256 cellar: :any, arm64_golden_gate: "cdff88b830b9f51bb49203b3b585c968095f903722ca27c73918157b41988b40"
     sha256 cellar: :any, arm64_tahoe:       "51730b4731944e1cb02fa1d64d83a1d8677163291c71b1837a36903412d34154"
     sha256 cellar: :any, arm64_sequoia:     "1516903fc0297df9e8cbd5d753c7947670e0a2c3430adf40535001764cdab1bd"

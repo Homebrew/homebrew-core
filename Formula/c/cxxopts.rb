@@ -9,6 +9,7 @@ class Cxxopts < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "3aaf6efe416eafd8514b91dd707d89ef75ec8a73eb356ff480972d02be35da92"
     sha256 cellar: :any_skip_relocation, all: "5c90eb7984473c65039f6dce14c4d9df760f5545777d8901dd5725a87f72a43c"
   end
 

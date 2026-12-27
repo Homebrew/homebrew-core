@@ -7,6 +7,7 @@ class Microsocks < Formula
   head "https://github.com/rofl0r/microsocks.git", branch: "master"
 
   bottle do
+    manifest_sha256 "8a9f98ced1febb7c08315bc0b9765e2a7c34da1c09dd26276822361f0afa3653"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e20332453a25b2f8376d0dcab37dbadbb6137e2c1791c719a257cf3cc021ffa6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a897bf8b4ab23861c2fd23b129f7562da267b7cdf389e7626a42b786c3ab7c0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1ca7d350608642d885c328e674d2e344f0d133845aae976f426fa4796db88fa9"
@@ -18,15 +19,17 @@ class Microsocks < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "da9b7567d172d896cbf1b8040de3801a26c25608259428a3d7b1a12b0bae6a4e"
   end
 
+  allow_network_access! :test
+
   def install
     system "make", "install", "prefix=#{prefix}"
   end
 
   test do
     port = free_port
-    spawn bin/"microsocks", "-p", port.to_s
-    sleep 2
-    output = shell_output("curl --socks5 0.0.0.0:#{port} https://brew.sh")
-    assert_match "The Package Manager for Everywhere", output
+    with_test_process(bin/"microsocks", "-p", port.to_s) do
+      output = shell_output("curl  --retry 5 --retry-connrefused --socks5 0.0.0.0:#{port} https://brew.sh")
+      assert_match "The Package Manager for Everywhere", output
+    end
   end
 end

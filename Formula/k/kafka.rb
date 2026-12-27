@@ -12,6 +12,7 @@ class Kafka < Formula
   end
 
   bottle do
+    manifest_sha256 "cec307206ec3755021798faf191bdd4d711d1429923babc44cb2ca1adcfb4255"
     sha256 cellar: :any_skip_relocation, all: "c50c944f3a17752f275a34eff7d86092b6920a33e528cb33e92c835a6aeabe3a"
   end
 

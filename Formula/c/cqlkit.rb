@@ -7,10 +7,13 @@ class Cqlkit < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "4ca0dd1871f57ca313e6799a0950a536bd6e003e591a11d6cd9058c4965a2c83"
     sha256 cellar: :any_skip_relocation, all: "d046672e2ea78accbef7eb841a473b6074a2b42f683d6c9b4e07979f63c60c29"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install %w[bin lib]

@@ -1,8 +1,8 @@
 class Librist < Formula
   desc "Reliable Internet Stream Transport (RIST)"
   homepage "https://code.videolan.org/rist/"
-  url "https://code.videolan.org/rist/librist/-/archive/v0.2.20/librist-v0.2.20.tar.gz"
-  sha256 "9e40eeb87f014790531ad41326cc271b930a65962e4b15231b301fc59b29fe31"
+  url "https://code.videolan.org/rist/librist/-/archive/v0.2.21/librist-v0.2.21.tar.gz"
+  sha256 "5c0f9f9327c0947eedd965016f9c4987cdf96e621153c74da38d8dc40c65deb2"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://code.videolan.org/rist/librist.git", branch: "master"
@@ -14,11 +14,12 @@ class Librist < Formula
 
   bottle do
     rebuild 1
-    sha256 cellar: :any, arm64_golden_gate: "c752266fb4814a60518c578a17fb741d637b3553c29880464ccae428af599181"
-    sha256 cellar: :any, arm64_tahoe:       "d53fe875d0331485ee81cf492045ba8cf5551e596299104fc428666bdd328a8d"
-    sha256 cellar: :any, arm64_sequoia:     "eb3efefc1292c5e105f3fa8e585d229a5cd9b853f97603acbbe26445faafe342"
-    sha256 cellar: :any, arm64_linux:       "301e312087c08d893a3f6fe428932d134059d10d6d1b25c9060f2f982e892bb2"
-    sha256 cellar: :any, x86_64_linux:      "0307064edb0c463e4c4fad1649dfd2de9eaf6faf1863a91fe6e45abf5e290564"
+    manifest_sha256 "e6cdb2b8c9fecb1d3b6f2470dcc86fb96e8e4c8ba91399c3b59667650dc7c8cc"
+    sha256 cellar: :any, arm64_golden_gate: "a8ca7d0149cc68244f055ac4c1dfd1c863b977c8cbdf2c7c2c80354c4999e729"
+    sha256 cellar: :any, arm64_tahoe:       "71822ba19ee993fb9be48a8ad0ee6686df5228703a8eb317a7d03c6bcb6e11f4"
+    sha256 cellar: :any, arm64_sequoia:     "108dce6f596f4b4bfbce1df6172e057d58d39b75ecced14403ffd97defcb65b6"
+    sha256 cellar: :any, arm64_linux:       "e8a0209c9d77e0db0b58e968272c66618e60e996a229488d42e202225b267b08"
+    sha256 cellar: :any, x86_64_linux:      "354ca0d1ccffeb37eb3fbd1883d479168e1e3974ed1dd7c322f4e7aad9c27ebd"
   end
 
   depends_on "meson" => :build
@@ -30,6 +31,8 @@ class Librist < Formula
   depends_on "libmicrohttpd"
   depends_on "lz4"
   depends_on "nettle"
+
+  deny_network_access!
 
   def install
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}"

@@ -1,8 +1,8 @@
 class RedisAT82 < Formula
   desc "Persistent key-value database, with built-in net interface"
   homepage "https://redis.io/"
-  url "https://download.redis.io/releases/redis-8.2.11.tar.gz"
-  sha256 "fba14b77c4bdcb2d5418b6741fc0cdaac4b78bc73eab9b2e5f3c255d597f16fa"
+  url "https://download.redis.io/releases/redis-8.2.13.tar.gz"
+  sha256 "34b9e449ed87a2ff452ad703a52823248a2b5d14c4652d401d99a71e5f42dacf"
   license all_of: [
     "AGPL-3.0-only",
     "BSD-2-Clause", # deps/jemalloc, deps/linenoise, src/lzf*
@@ -17,11 +17,12 @@ class RedisAT82 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "2437f13575a06fe650b06b60f498cd9d6999bf0af3accfebccfb9702c3f97756"
-    sha256 cellar: :any, arm64_tahoe:       "259a321b90c0d0bca18a4878ad5429dab239f73064e4354c1daca088674c9181"
-    sha256 cellar: :any, arm64_sequoia:     "4879c4e8d1b2be1958672229e9464b8d995d28bcc560ed1f06b18731e8a03d5d"
-    sha256 cellar: :any, arm64_linux:       "0e51dc70d858bf576fb0e6336f3148b7cfbceffdbe7662a50df31b026b4e5e71"
-    sha256 cellar: :any, x86_64_linux:      "63db52d5338553b9439f481bbf90b66c634296ad65ed29d24e0f9cc0abdab076"
+    manifest_sha256 "7f7348e2d4bbee4f51932bc89b40be145992d209167894e086ec107b2f21ff21"
+    sha256 cellar: :any, arm64_golden_gate: "e3ccb89606297760cf27c19738e5513221402ab684bf3db752f83d18b1bf90e0"
+    sha256 cellar: :any, arm64_tahoe:       "3dfedbbf510b88755eb9e4942f09f07d8b0aeb3482db9479e8998deebc7b621b"
+    sha256 cellar: :any, arm64_sequoia:     "a31fe51a6b408f74c24a5f74bcc2cf2c775fc043325e15d4c29be8389aefc4dc"
+    sha256 cellar: :any, arm64_linux:       "35d8e419fd86ccfe87cae5086d524cf24319958388898f1909078822d0019e81"
+    sha256 cellar: :any, x86_64_linux:      "f2e85dbf74edfe00bf4ebe8676bf1e9c50e5e74d87bcd83b6156c95bca71c9af"
   end
 
   keg_only :versioned_formula
@@ -56,6 +57,6 @@ class RedisAT82 < Formula
 
   test do
     system bin/"redis-server", "--test-memory", "2"
-    %w[run db/redis log].each { |p| assert_path_exists var/p, "#{var/p} doesn't exist!" }
+    %w[run db/redis log].each { |p| assert_path_exists var/p, "#{var}/#{p} doesn't exist!" }
   end
 end

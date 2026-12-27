@@ -7,11 +7,14 @@ class Dupseek < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "291906a45c888a44824c4f698cbea17f432e829136a9bbe9d947a4c05a66e5fc"
     sha256 cellar: :any_skip_relocation, all: "af5b3ecacae9c0ace4403ba786d09138413571a9dc52d95ed59b289118683ff4"
   end
 
   deprecate! date: "2026-01-05", because: "is not available via HTTPS"
   disable! date: "2027-01-05", because: "is not available via HTTPS"
+
+  deny_network_access!
 
   def install
     bin.install "dupseek"

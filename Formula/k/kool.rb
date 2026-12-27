@@ -1,17 +1,18 @@
 class Kool < Formula
   desc "Web apps development with containers made easy"
   homepage "https://kool.dev"
-  url "https://github.com/kool-dev/kool/archive/refs/tags/3.9.0.tar.gz"
-  sha256 "af98db1eb6b7e90f528ae5802a059c563881de77477909a90f7bf9d2b47e70de"
+  url "https://github.com/kool-dev/kool/archive/refs/tags/3.12.0.tar.gz"
+  sha256 "8947120f6efb84becf8463713ddaf24f17faa6f1def11c40a8f463e830d0c13a"
   license "MIT"
   head "https://github.com/kool-dev/kool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d62e1a9905ea31f7d225809f47ec27d8c467a725324c21215b1bf2ff9252475"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d62e1a9905ea31f7d225809f47ec27d8c467a725324c21215b1bf2ff9252475"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d62e1a9905ea31f7d225809f47ec27d8c467a725324c21215b1bf2ff9252475"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "de1fce509214aae1e972b70155252050b9e89bfe24c61fc1ad7536938650d2c2"
-    sha256 cellar: :any,                 x86_64_linux:      "e9cb5afed0d628b2c2f071e04c3f8c9d6d9512a137ac88475d7680418151f95e"
+    manifest_sha256 "a81b71d3188d4cf716dc18aa9c4ea67b4d6fcd3e30ee7afd0857c23d11d9edb8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3aaa191118a950c01ebb58a0c26526076eaf077354b29fdf2224538a0a92aa29"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3aaa191118a950c01ebb58a0c26526076eaf077354b29fdf2224538a0a92aa29"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3aaa191118a950c01ebb58a0c26526076eaf077354b29fdf2224538a0a92aa29"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "572b00a6f20d0063e9df5a4f7881cc7cc7e2e4abac681bd1b9b549c49508044b"
+    sha256 cellar: :any,                 x86_64_linux:      "42603823587f447320d0eec0a05d51e07dd1c4079183fe991fe803cfb0a345f5"
   end
 
   depends_on "go" => :build

@@ -1,17 +1,26 @@
 class Aoe < Formula
   desc "Terminal session manager for AI coding agents"
   homepage "https://github.com/agent-of-empires/agent-of-empires"
-  url "https://github.com/agent-of-empires/agent-of-empires/archive/refs/tags/v1.24.0.tar.gz"
-  sha256 "20fcc53d34dbc939277182cac54a7f18c4c1e2be40ff58b8f98039666974290d"
+  url "https://github.com/agent-of-empires/agent-of-empires/archive/refs/tags/v1.30.0.tar.gz"
+  sha256 "0b18b373ead07632d6b7dc54b7df91de6601857648513355cfb91c1c72d556aa"
   license "MIT"
   head "https://github.com/agent-of-empires/agent-of-empires.git", branch: "main"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "332e821df09d67e70224f47398270bbe33be70a087556b30bc127a6764e2bf88"
-    sha256 cellar: :any, arm64_tahoe:       "c031d38d66f54266afa69d7a2ebc31a8efca0d86da316a5259ce1d8087478419"
-    sha256 cellar: :any, arm64_sequoia:     "de03ed42142477171dc2e45d8b7ef8b5c5243406aa7dae1c9de12ccde7b884f1"
-    sha256 cellar: :any, arm64_linux:       "ea418bb91e5f843815c9cfca7a01690756f94db69bd47273d22834eb39efd82d"
-    sha256 cellar: :any, x86_64_linux:      "c9a3206617ae16341347c3d05956dcb6b0daaf0cb7aab6ad469394856882b9d6"
+    manifest_sha256 "dcc5abe23193e09d034b07977667540af0a0c46b5d685eb243a4618b932adb6d"
+    sha256 cellar: :any, arm64_golden_gate: "269e08f70901835e933e5692812918fb123f43ebb41e6963d0fa392c0b5c8ae0"
+    sha256 cellar: :any, arm64_tahoe:       "b343496390aae8b0ea48fd4b111c806757cd835f2a7aef132a158c451e6e60de"
+    sha256 cellar: :any, arm64_sequoia:     "735928d6ca5df4a0f6403668984fd17ffac0df306adfe6add1b55fa69e1286f9"
+    sha256 cellar: :any, arm64_linux:       "a747f8e548f67c354f01656fa58dd6c8159e3c181689cead4fe8aa9242b2558a"
+    sha256 cellar: :any, x86_64_linux:      "2b2280d6f913ae7e9864b65bda9defe922a18a4a69d1544a4b255dafed2c382f"
   end
 
   depends_on "node" => :build
@@ -34,15 +43,6 @@ class Aoe < Formula
     cd "web" do
       system "npm", "ci", *std_npm_args(prefix: false)
     end
-  end
-
-  allow_network_access! :test
-
-  def fetch
-    cd "web" do
-      system "npm", "install", *std_npm_args(prefix: false)
-    end
-    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -70,11 +70,10 @@ class Aoe < Formula
     assert_equal 0, status["total"]
 
     port = free_port
-    pid = spawn bin/"aoe", "serve", "--port", port.to_s, "--no-auth"
-    sleep 2
-    assert_match "Agent of Empires", shell_output("curl -s http://127.0.0.1:#{port}")
-  ensure
-    Process.kill("TERM", pid) if pid
-    Process.wait(pid) if pid
+    with_test_process(bin/"aoe", "serve", "--port", port.to_s, "--no-auth", "--behind-proxy", "--allowed-host",
+"127.0.0.1") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused http://127.0.0.1:#{port}")
+      assert_match "Agent of Empires", output
+    end
   end
 end

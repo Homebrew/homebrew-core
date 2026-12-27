@@ -1,17 +1,18 @@
 class Openapi < Formula
   desc "CLI tools for working with OpenAPI, Arazzo and Overlay specifications"
   homepage "https://www.speakeasy.com"
-  url "https://github.com/speakeasy-api/openapi/archive/refs/tags/v1.27.0.tar.gz"
-  sha256 "00744adae37a51bfa30f7a63ea8c1e47368897a5af7095de435fd4808d948307"
+  url "https://github.com/speakeasy-api/openapi/archive/refs/tags/v1.28.1.tar.gz"
+  sha256 "be475890b4c86448225f81ddade8870329db16a6f2fd9164361fd6d55968860c"
   license "MIT"
   head "https://github.com/speakeasy-api/openapi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d470babcc445c0a920ff6465b22e96bc530092eb5e167992104ef5346962aee2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d470babcc445c0a920ff6465b22e96bc530092eb5e167992104ef5346962aee2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d470babcc445c0a920ff6465b22e96bc530092eb5e167992104ef5346962aee2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1534d1bdb778ff3e382671aafd5079aacc41023ff3e2042e6d5f205819b32bb8"
-    sha256 cellar: :any,                 x86_64_linux:      "4eaaee7c2c095650773ccbbb4694624ac98bad138ce27445a07f528146ac3de9"
+    manifest_sha256 "cd8c6b96c8dbbf311276d89c8cf8a171acaaabfdb805c2d08fc04ae4b730de51"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "302db710e32fb3f346dba707131dbcc1454ff35edd1ef9a250ce4eb0247fdf9b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "302db710e32fb3f346dba707131dbcc1454ff35edd1ef9a250ce4eb0247fdf9b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "302db710e32fb3f346dba707131dbcc1454ff35edd1ef9a250ce4eb0247fdf9b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b1b1697de16f582c4c4cdde8463327e1a05d4242a9dac51e20a499cb0faa3fef"
+    sha256 cellar: :any,                 x86_64_linux:      "9d1820fae7c28f1a0234487e9716c788c6d1c330373f150ce8871f59bb1e1cac"
   end
 
   depends_on "go" => :build

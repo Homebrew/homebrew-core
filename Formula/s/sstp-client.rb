@@ -1,19 +1,19 @@
 class SstpClient < Formula
   desc "SSTP (Microsoft's Remote Access Solution for PPP over SSL) client"
   homepage "https://gitlab.com/sstp-project/sstp-client"
-  url "https://gitlab.com/sstp-project/sstp-client/-/releases/1.0.20/downloads/dist-gzip/sstp-client-1.0.20.tar.gz"
-  sha256 "6c84b6cdcc21ebea6daeb8c5356dcdfd8681f4981a734f8485ed0b31fc30aadd"
+  url "https://gitlab.com/sstp-project/sstp-client/-/releases/1.0.22/downloads/dist-gzip/sstp-client-1.0.22.tar.gz"
+  sha256 "12c44094fd72170b1be43b5e14cc98669880f12e29a02607459c2bbcc10490de"
   license "GPL-2.0-or-later"
-  revision 1
   version_scheme 1
   head "https://gitlab.com/sstp-project/sstp-client.git", branch: "master"
 
   bottle do
-    sha256 arm64_golden_gate: "4eee3d36b131fe0e40ea50de49deab2d679afb6b10a920dc853a3863f432996f"
-    sha256 arm64_tahoe:       "6e3051de8c12c66ef804f62ed0a41bd3ed39238b26583079fdffd0801667dd4f"
-    sha256 arm64_sequoia:     "a2888685823ef9d57a79d9bd9c7433cad2c4c4d7386117245ce1149bcfef5b9f"
-    sha256 arm64_linux:       "5622bc3d6c01ca002f6cafb7896b7f6bea34ac2d7b475c4482ce2495bee3a629"
-    sha256 x86_64_linux:      "e1efeefe8a8a227f5493cdd097e34fa1f946d8acb0569632718150b96a7a05f3"
+    manifest_sha256 "f96c76b8db116b87f4833ff247175249de3fc3b0494774a1dd19bffdc60cf25a"
+    sha256 arm64_golden_gate: "b09da3680d4325a818535702206ee07f2d39b552c04349e5f32c5af004e15bf9"
+    sha256 arm64_tahoe:       "f519d7be95ddfb604db79f9451f40d9df26d436399b8adc1feee4f8b8c6bc3c0"
+    sha256 arm64_sequoia:     "a249e484d9e9dc70bd1a714d806b0c1c623a0a42272723c712d463c0a2eaedb6"
+    sha256 arm64_linux:       "a7ae354c516d23a1d78d5b4a48a99c7eba68b7c374d9214acc5826f96b1706de"
+    sha256 x86_64_linux:      "c174e9aaef5d6c64fc98d25fb21712f7eb0996035d9f9b5b20c23e88d9cd00de"
   end
 
   depends_on "pkgconf" => :build

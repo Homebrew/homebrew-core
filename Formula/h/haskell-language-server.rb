@@ -4,7 +4,7 @@ class HaskellLanguageServer < Formula
   url "https://github.com/haskell/haskell-language-server/releases/download/2.15.0.0/haskell-language-server-2.15.0.0-src.tar.gz"
   sha256 "a6ecf9eeac802dfa358f151d4309803ca082671ed18195d1db0d60771a2159e2"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/haskell/haskell-language-server.git", branch: "master"
 
   # we need :github_latest here because otherwise
@@ -15,17 +15,19 @@ class HaskellLanguageServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "6ba67077e95b10113101ad3a720e8673e3da7a83194cb0e6e4535323f66bb6b9"
-    sha256 cellar: :any, arm64_tahoe:       "6966b807d9f51058b712e8f08e9560e035a5c8ae363ee2d1b2eb8993abb50d05"
-    sha256 cellar: :any, arm64_sequoia:     "fd2453e138366a67a5a7a1f9c3c7f58d0c6af52e13bae91c3c3b07ed39d7243c"
-    sha256 cellar: :any, arm64_linux:       "c905ee532fa1002c3cf1d156e2a64ac519b39bf874bb686d87b34b7d3f2dab83"
-    sha256 cellar: :any, x86_64_linux:      "1887673d1b1a5fce13a2491c20be5c549a08c2ada37e55fcfaeae2fce513f5b1"
+    manifest_sha256 "47a33c5f4d9ebbf32e9403530fb4cd26dc4e2bc93a48e483a3df4d9330bb2467"
+    sha256 cellar: :any, arm64_golden_gate: "b2f930507dbcc3a08ebd191f87f9a97de420f825d3a04943c0990613c7e611d8"
+    sha256 cellar: :any, arm64_tahoe:       "8c8671fe33d587a20c4dddd32dae6a6a0cdaf13d757ebab21b7ae92582ba245b"
+    sha256 cellar: :any, arm64_sequoia:     "30a00922790467a9cfc3c1a2688b6c8836b55e0c0cd3587a8b6982c77b0a0ee5"
+    sha256 cellar: :any, arm64_linux:       "1b8ece4c3573e4a49873648bc6bc6bde06829d8d2b82315a28367492f7d017d5"
+    sha256 cellar: :any, x86_64_linux:      "20b0adf968d7dea0a6276b821643200c872a0b57f02dea96406f99337e45d6f8"
   end
 
   depends_on "cabal-install" => [:build, :test]
   depends_on "ghc" => [:build, :test]
   depends_on "ghc@9.12" => [:build, :test]
   depends_on "gmp"
+  depends_on "libyaml"
 
   uses_from_macos "libffi"
   uses_from_macos "ncurses"
@@ -34,21 +36,32 @@ class HaskellLanguageServer < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def ghcs
-    deps.filter_map { |dep| dep.to_formula if dep.name.match? "ghc" }
-        .sort_by(&:version)
+    deps("ghc").map(&:to_formula).sort_by(&:version)
   end
 
-  def install
+  def fetch
     # Cannot dynamically link when supporting multiple versions of GHC in single formula
-    args = ["--disable-executable-dynamic", "--flags=-dynamic -test-exe"]
+    args = [
+      "--constraint=libyaml +system-libyaml",
+      "--disable-executable-dynamic",
+      "--flags=-dynamic -test-exe",
+    ]
     # Work around failure: ld: B/BL out of range 204883708 (max +/-128MB)
     args << "--ghc-option=-optl-ld_classic" if DevelopmentTools.clang_build_version == 1500 && Hardware::CPU.arm?
 
+    system "cabal", "v2-configure", *args
     system "cabal", "v2-update"
-
     ghcs.each do |ghc|
-      system "cabal", "v2-install", "--with-compiler=#{ghc.bin}/ghc", *args, *std_cabal_v2_args
+      system "cabal", "v2-install", "--only-download", "--with-compiler=#{ghc.bin}/ghc", *std_cabal_v2_args
+    end
+  end
+
+  def install
+    ghcs.each do |ghc|
+      system "cabal", "v2-install", "--with-compiler=#{ghc.bin}/ghc", *std_cabal_v2_args
 
       cmds = ["haskell-language-server", "ghcide-bench"]
       cmds.each do |cmd|

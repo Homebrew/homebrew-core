@@ -1,17 +1,18 @@
 class Libcue < Formula
   desc "Cue sheet parser library for C"
   homepage "https://github.com/lipnitsk/libcue"
-  url "https://github.com/lipnitsk/libcue/archive/refs/tags/v2.4.2.tar.gz"
-  sha256 "fd93d8d8ed95e91feeb77f41712cc4aef604cfd0da853879efa51c4c95df89c6"
+  url "https://github.com/lipnitsk/libcue/archive/refs/tags/v2.4.4.tar.gz"
+  sha256 "d972a35ef525c2d8aacc6d8dd47ac9379d9abf8166cdae93b2e385f287476918"
   license "GPL-2.0-only"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "fef94041bf68f96aaa03a479dc4f8034638ca4ba01bc9c54c647ec1f758d407d"
-    sha256 cellar: :any, arm64_tahoe:       "703c94d9986a00f797b808bf892629f1eeefee82c6d75e8a50614f80432bbea2"
-    sha256 cellar: :any, arm64_sequoia:     "87020ed967b4a7accf127f12df7f81e4b553b1c8042acc9a1333d359d1be6f52"
-    sha256 cellar: :any, arm64_linux:       "218f92594e3172d977a2981c23d64e17765900a476a872ea4bbf8ab91e962ab7"
-    sha256 cellar: :any, x86_64_linux:      "22af14bd78c5c426db4977e8054233c985fc2985850c2f405f3b7ae953780af4"
+    manifest_sha256 "e4eada7ccaa7058e4c5c5c6c2e55be0543aeec5a3d38c8eb1a946225d9be4d4b"
+    sha256 cellar: :any, arm64_golden_gate: "34a0260e2abd44f4bbc2363a56f0a1788600fccd5b323019063a5df2140adee9"
+    sha256 cellar: :any, arm64_tahoe:       "2387f929652ddb9563d9b50b6f64d63edbc2557fa361dab357d2872ca89cb9c0"
+    sha256 cellar: :any, arm64_sequoia:     "9b1e9717ce696c4371e3990d44cba85d39b247bf2d4899283fe6f8a0c12aa6aa"
+    sha256 cellar: :any, arm64_linux:       "843d287df589b434a40d196972be6225b1a7ea74785077b321ed512674f6b7d4"
+    sha256 cellar: :any, x86_64_linux:      "edaf4b16bc74651435c139bff9b3afdf64013e591091ccfa19fbb8882e31b808"
   end
 
   depends_on "bison" => :build # Needs bison 2.4+

@@ -1,8 +1,8 @@
 class Scrcpy < Formula
   desc "Display and control your Android device"
   homepage "https://github.com/Genymobile/scrcpy"
-  url "https://github.com/Genymobile/scrcpy/archive/refs/tags/v5.0.1.tar.gz"
-  sha256 "a24b996ac23d0f674d3237c00b39a97829d8acbe9e1657a6c216fd51ea488ee5"
+  url "https://github.com/Genymobile/scrcpy/archive/refs/tags/v5.2.tar.gz"
+  sha256 "c920f5d70b2eec242cf8f227e68ad01a8e75e2e7328ee579940d937986f2ff34"
   license "Apache-2.0"
 
   livecheck do
@@ -12,11 +12,12 @@ class Scrcpy < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "9d2b278e630c10b9edea811ca98e24f911a598422a8eac9a8fd1a63a8cc9d54b"
-    sha256 arm64_tahoe:       "2be4dcfa74bed0423ad50e09f0ce1d355a353e0d5797272b7392550729af6246"
-    sha256 arm64_sequoia:     "310036896e90273ac26f052f3c70f8f07cf48a376620bf84fd977fe2a51de34b"
-    sha256 arm64_linux:       "b91a7c891dceca621544edc74327c69832109c85400a3f02322033a8642fd087"
-    sha256 x86_64_linux:      "7874f0753c6dab085c5de2aada26fce3efcfabcb4dd83a704c1d0ea580a412f6"
+    manifest_sha256 "cf4b27d9c6fcbd043b60ac9efb93286c47a90e40802a14e189ad168aece002eb"
+    sha256 arm64_golden_gate: "a9aef02aae6223ff029b503ce5fb75828ca3aa05d921d161aeefdfc076e52cee"
+    sha256 arm64_tahoe:       "ba058a167b03a99878ffb523a09472be6da61197b97629e6b473fc6fe283dc54"
+    sha256 arm64_sequoia:     "84d779905412d9d83d2aa92eef249d8a7cdbb532fae4ef7065602049ff38eac3"
+    sha256 arm64_linux:       "73d1c873c401ab1a6377765c81f73115e177803745540d5b68ca1fbd461141b8"
+    sha256 x86_64_linux:      "72407b6804194d7b45052030a1dfce5be100e0591678238f28408ffccf937bf0"
   end
 
   depends_on "meson" => :build
@@ -31,8 +32,8 @@ class Scrcpy < Formula
   end
 
   resource "prebuilt-server" do
-    url "https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-server-v5.0.1", using: :nounzip
-    sha256 "764eb6f79811d5211fe9df341120882ba9994c7a61b897d7bf3fb662e53bc536"
+    url "https://github.com/Genymobile/scrcpy/releases/download/v5.2/scrcpy-server-v5.2", using: :nounzip
+    sha256 "24c077cb675b72adfa759e9d46a561585201a999fba172e196de85c71aae7e56"
 
     livecheck do
       formula :parent
@@ -76,7 +77,7 @@ class Scrcpy < Formula
 
     fakeadb.write <<~SH
       #!/bin/sh
-      echo "$@" >> #{testpath/"fakeadb.log"}
+      echo "$@" >> #{testpath}/fakeadb.log
 
       if [ "$1" = "devices" ]; then
         echo "List of devices attached"

@@ -8,6 +8,7 @@ class Gum < Formula
   head "https://github.com/charmbracelet/gum.git", branch: "main"
 
   bottle do
+    manifest_sha256 "d897b99f07b2361bf0459801d7dffb8c6dce31bc5284ac8fbc163ce10b8d08e8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9909c2899539ee2e31e3ba5e5b672e27613b2ed6a3728cf0a317cc8063278aef"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9909c2899539ee2e31e3ba5e5b672e27613b2ed6a3728cf0a317cc8063278aef"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9909c2899539ee2e31e3ba5e5b672e27613b2ed6a3728cf0a317cc8063278aef"

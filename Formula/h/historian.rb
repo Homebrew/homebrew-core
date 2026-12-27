@@ -7,10 +7,13 @@ class Historian < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "1f9a11fad161d622ca1e8642e7f46a8ea6a2da8bac676d3525360d5ef2039925"
     sha256 cellar: :any_skip_relocation, all: "189a00a7ac7714b8c9c9f5aa6691278538a072629bc6fa24ab99812d37b9e58d"
   end
 
   uses_from_macos "sqlite"
+
+  deny_network_access!
 
   def install
     bin.install "hist"

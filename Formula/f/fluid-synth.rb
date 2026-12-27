@@ -1,19 +1,19 @@
 class FluidSynth < Formula
   desc "Real-time software synthesizer based on the SoundFont 2 specs"
   homepage "https://www.fluidsynth.org"
-  url "https://github.com/FluidSynth/fluidsynth/archive/refs/tags/v2.6.2.tar.gz"
-  sha256 "ca376b42a3c1b186a4c8c248931789a455ac94a89b777394969d678010c2f91f"
+  url "https://github.com/FluidSynth/fluidsynth/archive/refs/tags/v2.6.4.tar.gz"
+  sha256 "ee31ce876b17ab2d0e65f8f53269e99994e9b0621bf870dfdd1d2da750a10f9f"
   license "LGPL-2.1-or-later"
-  revision 1
   compatibility_version 1
   head "https://github.com/FluidSynth/fluidsynth.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "2bd2dbfb4e3a5d884cc6ec0044384fdb8267abeb3f2d4b13d6aab8bdb7b3c6d6"
-    sha256 cellar: :any, arm64_tahoe:       "2f333cf223e7a18aa07ed8c3e278e3e01cf0518700408e0b864028a56509322e"
-    sha256 cellar: :any, arm64_sequoia:     "299718045e2c37d15691149d2194a5c194f031afc1e6e23aa1997c389b7d4287"
-    sha256 cellar: :any, arm64_linux:       "e25c785450afef0d6d41ff02a581dd11fb1d66ccc100d5439db2aa897c11da03"
-    sha256 cellar: :any, x86_64_linux:      "67ead6ed6224743f9f3f0a152d60cc689c839810d62270a6ba4d4db867f2b642"
+    manifest_sha256 "bfee61b47c5377091dfff2bf902478d80dc50a75519612a52104e71fb4484c84"
+    sha256 cellar: :any, arm64_golden_gate: "a6438dc69f754fea050177d90ab2a784d14218c0eef1665073e306c3c5a645aa"
+    sha256 cellar: :any, arm64_tahoe:       "1d2cbfe300d6ad423169c4da8b508ea1087e8decbcff9e2fb7557c9dcb229def"
+    sha256 cellar: :any, arm64_sequoia:     "aeb9a879d99b68b7bdb8280bf46157b59cbfe75c55da2479183dd7cdfe26ad61"
+    sha256 cellar: :any, arm64_linux:       "e5031dc024d740d2a59bea15ffc59566001daa0b7d794d123faf786fb0198415"
+    sha256 cellar: :any, x86_64_linux:      "9080a435b9a0e76fec6ff4df24c0991441a99f31f9669686233a0c47e905e92d"
   end
 
   depends_on "cmake" => :build

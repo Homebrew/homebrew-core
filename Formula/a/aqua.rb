@@ -1,8 +1,8 @@
 class Aqua < Formula
   desc "Declarative CLI Version manager"
   homepage "https://aquaproj.github.io/"
-  url "https://github.com/aquaproj/aqua/archive/refs/tags/v2.66.1.tar.gz"
-  sha256 "a906dcf62c7054e4c8694178a0ef890c95ab30a54e34f4476a3e74cd283d8cb9"
+  url "https://github.com/aquaproj/aqua/archive/refs/tags/v2.66.7.tar.gz"
+  sha256 "2641787035be12d9989cbd99d5abf187e1701a3fa0ee8fcbc02de49fc916781a"
   license "MIT"
   head "https://github.com/aquaproj/aqua.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Aqua < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ce844823fdfc28d14a557caf788fdf26892fb089c50f0f6681d7ccdf7804df2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ce844823fdfc28d14a557caf788fdf26892fb089c50f0f6681d7ccdf7804df2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ce844823fdfc28d14a557caf788fdf26892fb089c50f0f6681d7ccdf7804df2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "80fc7dfefe18336264ed2f682a11350a4b55d0e697a7220d013660ace9dbe2be"
-    sha256 cellar: :any,                 x86_64_linux:      "906b626f321439261274b5721c4d8f8b538f65b639ea481cd56d5f6ddad1ba21"
+    manifest_sha256 "ab8c14d90a28d1e478e8e2fbfb971c474c63cbad5ba610ed7bcb6c9866c61746"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b521473dcc6d9ae757b2dcfe545303da4cb8612ff7ff523b581f05d9befd279"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b521473dcc6d9ae757b2dcfe545303da4cb8612ff7ff523b581f05d9befd279"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b521473dcc6d9ae757b2dcfe545303da4cb8612ff7ff523b581f05d9befd279"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b1ec776ef4f5e844d1a9c897455e86dde1fc47fdc5dea96262a36611dd62c3a0"
+    sha256 cellar: :any,                 x86_64_linux:      "049615643e5b762677b17c81494dd9f82b55ff57e8b08a5c1ae853203d3d621c"
   end
 
   depends_on "go" => :build

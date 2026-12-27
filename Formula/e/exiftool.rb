@@ -4,12 +4,11 @@ class Exiftool < Formula
   # Ensure release is tagged production before submitting.
   # https://exiftool.sourceforge.net/history.html
   # TODO: Upstream temporarily uses SourceForge due to issues with DreamHost. Check if they resolve this
-  url "https://downloads.sourceforge.net/project/exiftool/Image-ExifTool-13.55.tar.gz"
-  mirror "https://exiftool.org/Image-ExifTool-13.55.tar.gz"
-  mirror "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.55.tar.gz"
-  sha256 "5f4c81d34ad406538c2871ad72dbfceb5d9b412b2f16cbbeb4d712d270846667"
+  url "https://downloads.sourceforge.net/project/exiftool/Image-ExifTool-13.68.tar.gz"
+  mirror "https://exiftool.org/Image-ExifTool-13.68.tar.gz"
+  mirror "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz"
+  sha256 "5924f8d1c12f1ac2327eaa0fc59516506d3ae14fdaf5e691b025a0946c2453ef"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
-  revision 1
   compatibility_version 1
   head "https://git.code.sf.net/p/exiftool/code.git", branch: "master"
 
@@ -20,12 +19,12 @@ class Exiftool < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_golden_gate: "b2be112059660150c63351003a49503472acca8ff37cea2d14f16fad106d9909"
-    sha256 cellar: :any, arm64_tahoe:       "e6c1e9b3dfeb0a75ca5c85b03ece555aa69528d6cc0bae152b17ccef19054707"
-    sha256 cellar: :any, arm64_sequoia:     "d349210864b16b26f0896e5dc6869a065b6b32434519765f2b6ab25012d53e10"
-    sha256 cellar: :any, arm64_linux:       "ef6f151663dbd33f721e6d7cfeeaefe15fc7bbdf6c244f5430334ee55e500e60"
-    sha256 cellar: :any, x86_64_linux:      "91255626d9c2badf4f81b744b99b1d7f22f3628f3e8b2a1ed31b71da8e5b901d"
+    manifest_sha256 "d2ea7e5aca2d7778b777a0aa9d3fd8c4da6ea5f9fda606837c363ed7f268b19b"
+    sha256 cellar: :any, arm64_golden_gate: "ff43fad2030ab4b1a91ebe29ba7beabbad9c91d2efadd2d526b06ea9b16a8272"
+    sha256 cellar: :any, arm64_tahoe:       "cbbd17e0ed17b402bf4c9d8ab16b7a60fe585ec0e4679ca0744d503990234388"
+    sha256 cellar: :any, arm64_sequoia:     "c388eac9c85b2f3435b1416321c54416255bb42e744ddae64636f5d98835adc4"
+    sha256 cellar: :any, arm64_linux:       "733a69156ed5c89e969caa4182303b314cadb40e85dbea1a8bd06816d9d5a940"
+    sha256 cellar: :any, x86_64_linux:      "9ded23e5cc06be71aa6280b13ac0a984e22c273a8a97d2195f666047e79bb9c0"
   end
 
   depends_on "brotli"

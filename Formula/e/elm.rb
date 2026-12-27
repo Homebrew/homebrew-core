@@ -6,7 +6,16 @@ class Elm < Formula
   license "BSD-3-Clause"
   compatibility_version 1
 
+  # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
+  # labeled as "pre-release" on GitHub before the version is released, so it's
+  # necessary to use the `GithubLatest` strategy.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
+    manifest_sha256 "581699e88ed1bc7e09d0992c8b814e4119c19e13dc6a6411780095e3a986cae9"
     sha256 cellar: :any, arm64_golden_gate: "58aab6f16a5900cad12eb45300f7d80ca00cbf4ab993cda6b4a7ec0ef98963ad"
     sha256 cellar: :any, arm64_tahoe:       "d7269573de9e73adb8940893d7009eca38c008236e8738119ab02e9f5c77d057"
     sha256 cellar: :any, arm64_sequoia:     "71ef1668e5f6c738e40bbd154cf72e94f0c4e2616b295c5694b2319e943235ee"

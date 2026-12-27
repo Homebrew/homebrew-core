@@ -9,6 +9,7 @@ class Auditwheel < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "d3a44597e257dfc5facd97a18ef1340e5126185f54fb7c8e63a144162ebbe002"
     sha256 cellar: :any_skip_relocation, all: "67943d7c0e4ac5fefeb877bf5c64c73c76fae624084cb202ad8b35d58a8317a8"
   end
 

@@ -3,18 +3,20 @@ class Sqlmap < Formula
 
   desc "Penetration testing for SQL injection and database servers"
   homepage "https://sqlmap.org"
-  url "https://github.com/sqlmapproject/sqlmap/archive/refs/tags/1.10.11.tar.gz"
-  sha256 "22a8dbd1b18b2249302029a3ed259a92adecc9103cc2fa4908aac0d3743e8ad0"
+  url "https://github.com/sqlmapproject/sqlmap/archive/refs/tags/1.10.12.tar.gz"
+  sha256 "7a05c99470b7cef521250d7b84b47e52155464555363d3b8cd2986420dbf04fb"
   license "GPL-2.0-or-later"
   head "https://github.com/sqlmapproject/sqlmap.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "1bebfbf5f08ba60849c40869b4c7d72f1184e5e44f70c9da064def17a547d3ec"
+    manifest_sha256 "cd6cc219d3e0df18d9ed45de0eafcf3d0074f6b973270805ce0c11bd244eb58c"
+    sha256 cellar: :any_skip_relocation, all: "b8d85f4872088b8e9cbcc7b2cd633e823136734876eb04567b2aa9ae320586b5"
   end
 
   uses_from_macos "sqlite" => :test
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]

@@ -1,8 +1,8 @@
 class Groovy < Formula
   desc "Java-based scripting language"
   homepage "https://www.groovy-lang.org/"
-  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.0.zip"
-  sha256 "54ab1a877f01da2ed16ed43c1ed7a8d6c36b122714c6959712700e89e6efde7c"
+  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.2.zip"
+  sha256 "b8556abcdd2b9b397b0ae66ca60a9d6ef4ff8002b62dce4d6083964f29005ad2"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,15 @@ class Groovy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "49ec0a3b2fcc9ec60c9dbcc3e001410cda0348bd9546a43f58a0911e1c595524"
+    manifest_sha256 "701ff7d6e63200e9675f24a1764705779f6e36e4f93bc995fde13ba8cab53879"
+    sha256 cellar: :any_skip_relocation, all: "4b23ddc119a0d9ecd5d9ea795122122472e9a49532dc26860e4a95c583ddac41"
   end
 
   depends_on "openjdk"
 
   conflicts_with "groovysdk", because: "both install the same binaries"
+
+  allow_network_access! :test
 
   def install
     libexec.install "conf", "lib"

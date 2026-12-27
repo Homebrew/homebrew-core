@@ -1,22 +1,12 @@
 class Node < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
+  url "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"
+  sha256 "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7"
   license "MIT"
   revision 2
   compatibility_version 1
   head "https://github.com/nodejs/node.git", branch: "main"
-
-  stable do
-    url "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.xz"
-    sha256 "a7f6204ff63b6a2cd274d48903285abb86ed53a99070e532d4c2fd787457d9e6"
-
-    # https://github.com/v8/v8/commit/f607706154eabc4a949628a88b38dbe95cd2274c
-    patch do
-      file "Patches/node/icu4c-79.patch"
-      directory "deps/v8"
-      type :unofficial # cherry-picked from V8 but not in node yet
-    end
-  end
 
   livecheck do
     url "https://nodejs.org/dist/"
@@ -24,13 +14,15 @@ class Node < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "577bb7c5f855024aea583ce31c4709f260aefb69bd328eed4b18233b25c42c19"
-    sha256 arm64_tahoe:       "9329ef2e905a658c40bef81dee43b3da04382ac72c4cdc0e0ba96a44db88cada"
-    sha256 arm64_sequoia:     "d4d849d4be04c7983afdf78b38b16c16871bc3fab8449119a9d8b4cd29db999d"
-    sha256 arm64_linux:       "2feeaf33e1b041abab108dc2e6643e4dfd79c2e6a7aba7bcdf37fab94d24a3c3"
-    sha256 x86_64_linux:      "ae17054739b403b90e706a43fe8672c70d5096a4ecccc41c84289b4038fd95df"
+    manifest_sha256 "17ef37c9369611ad67c81199f72c6bb9d8d7f203563a2270d345e1eb9abc87e1"
+    sha256 arm64_golden_gate: "375314eaff0c847c13dda93da0d78d9fd00a593af481ab210e6355363fb3dd25"
+    sha256 arm64_tahoe:       "b4223852130a1d79818cfd51147bccce58a746aa8680478affaca57a8727c6f2"
+    sha256 arm64_sequoia:     "5793df029f8e03dded1c43a58ff3f2ead09852f7317859b4e754d14917c0a550"
+    sha256 arm64_linux:       "e9bb6ffec5d7fc452cfb27f2cc988214339048d5ae461817a411c4f50f2f7d14"
+    sha256 x86_64_linux:      "9f416e33d669c109053931fbb0df9b6e0b4f01073f18b4c26f4be5ff8212ead7"
   end
 
+  depends_on "highway" => :build
   depends_on "pkgconf" => :build
   depends_on "python@3.15" => :build
   depends_on "rust" => :build
@@ -57,11 +49,9 @@ class Node < Formula
 
   on_macos do
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1699
-    depends_on "highway"
   end
 
   on_linux do
-    depends_on "highway" => :build
     depends_on "zlib-ng-compat"
   end
 
@@ -83,8 +73,8 @@ class Node < Formula
   # We track major/minor from upstream Node releases.
   # We will accept *important* npm patch releases when necessary.
   resource "npm" do
-    url "https://registry.npmjs.org/npm/-/npm-11.20.0.tgz"
-    sha256 "d1a92f40e6c407b84c3a00c3cf978a10b24fd42f153c527e2016cef7bb34a483"
+    url "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+    sha256 "ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
 
     livecheck do
       url "https://raw.githubusercontent.com/nodejs/node/refs/tags/v#{LATEST_VERSION}/deps/npm/package.json"
@@ -105,6 +95,9 @@ class Node < Formula
     if OS.linux? && Hardware::CPU.arm?
       ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
     end
+    # Reduce overlinking to abseil to improve load performance
+    # Remove linkage to highway
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
 
     # Ensure Homebrew deps are used
     rm_r(["deps/icu-small", "deps/npm"])

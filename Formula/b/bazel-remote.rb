@@ -7,6 +7,7 @@ class BazelRemote < Formula
   head "https://github.com/buchgr/bazel-remote.git", branch: "master"
 
   bottle do
+    manifest_sha256 "4dc0d318270c45904434def77938de955659a5ec3522d1c001d8dca1053b6f9b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf3efbae3bf7f9892e0562be8305ba6f9c60c30ecda3a26e6c01e1641a0bac2a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71c7ee727cd4039693b067a9b05e79b721c8016c0278b5c1c154f93641a15239"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99964b04e4b93d0d888bb30bfc7cb15ec8743bf92b52b8952dd6005c1c33dd48"
@@ -30,13 +31,9 @@ class BazelRemote < Formula
     ENV["BAZEL_REMOTE_DIR"] = "test"
     ENV["BAZEL_REMOTE_MAX_SIZE"] = "10"
 
-    begin
-      pid = spawn bin/"bazel-remote"
+    with_test_process(bin/"bazel-remote", signal: "INT") do
       sleep 2
       assert_path_exists testpath/"test", "Failed to create test directory"
-    ensure
-      Process.kill("SIGINT", pid)
-      Process.wait(pid)
     end
   end
 end

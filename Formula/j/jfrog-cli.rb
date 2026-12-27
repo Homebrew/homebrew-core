@@ -1,8 +1,8 @@
 class JfrogCli < Formula
   desc "Command-line interface for JFrog products"
   homepage "https://docs.jfrog.com/integrations/docs/jfrog-cli"
-  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.133.0.tar.gz"
-  sha256 "09e6021bb64b95eb9d8d5b30560b295ddd1e2da52b5d82c39e804d7b1ff3d963"
+  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.139.0.tar.gz"
+  sha256 "dc9b768818c0032f80749f521e504587d48e2c9b7be07495c9b821b272f734ad"
   license "Apache-2.0"
   head "https://github.com/jfrog/jfrog-cli.git", branch: "master"
 
@@ -15,11 +15,12 @@ class JfrogCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17ba34e3c9961e8e1f7d580ab6683242eb62068290654c2ee51f4e3dfe41760b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17ba34e3c9961e8e1f7d580ab6683242eb62068290654c2ee51f4e3dfe41760b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17ba34e3c9961e8e1f7d580ab6683242eb62068290654c2ee51f4e3dfe41760b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fc521d5bff54e217c15a794c02a61b5cacc5a4800466c0c78f22043108482c75"
-    sha256 cellar: :any,                 x86_64_linux:      "16f742cbde747a1f4682f5804f352ac226b6ef803acee51eade385d58655db8a"
+    manifest_sha256 "76d85031b0ffccbee1ef29d50ee51f7adc1a5f2fb6e2cce885de074e2d35648e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d63b27aabd46778df7b299119633074a2d9dc1fcf828dbdab1dc0118593289e9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d63b27aabd46778df7b299119633074a2d9dc1fcf828dbdab1dc0118593289e9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d63b27aabd46778df7b299119633074a2d9dc1fcf828dbdab1dc0118593289e9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b067268685d766b8bb407dc764ffd99e95e01544a4c28c20af99a8754284c9e"
+    sha256 cellar: :any,                 x86_64_linux:      "e2a5157e7b5dd671b41d0286dddcf2c3fd7b505cce7629bc024f966c5088a66f"
   end
 
   depends_on "go" => :build

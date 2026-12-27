@@ -1,8 +1,8 @@
 class Ratify < Formula
   desc "Artifact Ratification Framework"
   homepage "https://ratify.dev"
-  url "https://github.com/notaryproject/ratify/archive/refs/tags/v1.4.8.tar.gz"
-  sha256 "c2ecdb37ee6b2fd8128003ad47ebe7ef0a9766379ebc7ff83b999b7ea90e06cb"
+  url "https://github.com/notaryproject/ratify/archive/refs/tags/v1.4.10.tar.gz"
+  sha256 "8906f61e40f685519f07a188b6f1b1f91bf6d40685f5826438be6af40f6c047b"
   license "Apache-2.0"
   head "https://github.com/notaryproject/ratify.git", branch: "main"
 
@@ -14,11 +14,12 @@ class Ratify < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17c5d7c13787bf5d34b20bb60f69da4fdbd4d74753fbae759d6c388a867efbcc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ede6ebddd54e6511ff76997353049abac83be0eb91b80ad2a6541518c9c3a4ff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "07236f83be05ce8606bc920d687603d120528c997724a52180a3a152e4208dd5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "94b992e4d5fdb0422a62c884509b7424ac84c75f77153d78981ca6478cb1ce5e"
-    sha256 cellar: :any,                 x86_64_linux:      "8f559bafd0034579f63391f6cc9277501b9bf2500bfc06be30b39c8b47a2f350"
+    manifest_sha256 "2b3aae570edbf968dd221feedefab1a79d383e2e83ab34a026dc8348d7a98a35"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "07c8b0fa86b71420055150cca38062a92c356e95ebb3f2d1ba42235acee1fddd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f50ad4f2c776e0378ee6de53f9ae41763f7241ebf4ce921594c9ebe4ca72956"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c41489fdffba8e82f95f305c9a3fb0e4274c67a23259ce423fb12aa5d7c4618"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "721f4bb0720da07fd57011c64d1c55a6fc23a82db2180372708c834ccc4781e3"
+    sha256 cellar: :any,                 x86_64_linux:      "5774f3ffcd80b2877fe6cacac9666ec69417a3d943d4ad32eb2f114cc328ec39"
   end
 
   depends_on "go" => :build

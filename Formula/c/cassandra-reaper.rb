@@ -1,8 +1,8 @@
 class CassandraReaper < Formula
   desc "Management interface for Cassandra"
   homepage "https://cassandra-reaper.io/"
-  url "https://github.com/thelastpickle/cassandra-reaper/releases/download/5.1.0/cassandra-reaper-5.1.0-release.tar.gz"
-  sha256 "47c7e4dd76f4d4e604facd2dcbb0aebf1cab693d5efec1ec6ed4b036dc6fb6b4"
+  url "https://github.com/thelastpickle/cassandra-reaper/releases/download/5.2.1/cassandra-reaper-5.2.1-release.tar.gz"
+  sha256 "c9111214aa89dca3882d15ca2fc36b096d867541466fc15581664bcbd970854c"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,8 @@ class CassandraReaper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "7f8183db22df001b6d0a1c27f744688e54bce60b2e8f1cdfdeae1e1d2dd43279"
+    manifest_sha256 "eb3bcf29bfb0c33567eecf5209ba3662caccccb52ebe3f6f1dd9f714f4428929"
+    sha256 cellar: :any_skip_relocation, all: "c4882b834194b6195f92223a21baec64f36df22efe9cb5a145edd6f6460aea4d"
   end
 
   depends_on "openjdk"
@@ -53,8 +54,9 @@ class CassandraReaper < Formula
       s.gsub! "storageType: memory", "storageType: memory\npersistenceStoragePath: #{testpath}/persistence"
     end
 
-    spawn bin/"cassandra-reaper", testpath/"cassandra-reaper.yaml"
-    sleep 40
-    assert_match "200 OK", shell_output("curl -Im3 -o- http://localhost:#{port}/webui/login.html")
+    with_test_process(bin/"cassandra-reaper", testpath/"cassandra-reaper.yaml") do
+      sleep 40
+      assert_match "200 OK", shell_output("curl -Im3 -o- http://localhost:#{port}/webui/login.html")
+    end
   end
 end

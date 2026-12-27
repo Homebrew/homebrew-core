@@ -7,11 +7,14 @@ class Fennel < Formula
   revision 1
 
   bottle do
+    manifest_sha256 "d68f49ab91725a85de5d0ac6fcac36ff6ca173742511cf242ece25abefa8163a"
     sha256 cellar: :any_skip_relocation, all: "e1101f993a8ab14fc3f1d8dd0a7c9ed61369de54960825471829cb02f92c688b"
   end
 
   depends_on "luajit" => [:build, :test]
   depends_on "lua"
+
+  deny_network_access!
 
   def install
     system "make", "PREFIX=#{prefix}", "install"

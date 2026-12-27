@@ -1,29 +1,34 @@
 class WasmBindgen < Formula
   desc "Facilitating high-level interactions between Wasm modules and JavaScript"
   homepage "https://wasm-bindgen.github.io/wasm-bindgen/"
-  url "https://github.com/wasm-bindgen/wasm-bindgen/archive/refs/tags/0.2.130.tar.gz"
-  sha256 "d4adfbf05d68171bacfe07fef38e7de98e97aa51e06e53937e2786202d34c35b"
+  url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.131.crate"
+  sha256 "cc6df67c66b7f5a9a0194f1568fae92b9f74c6e405e2da12c083616d4f13a6fc"
   license any_of: ["Apache-2.0", "MIT"]
-
-  livecheck do
-    url :stable
-    strategy :github_latest
-  end
+  head "https://github.com/wasm-bindgen/wasm-bindgen.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d22d2f668e02ea827d9b9bc0f0c30f8faa294ef5ed227bfe02f8273f644f77f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "932c0b7d566444fb8c5040211029c86b0f453429c9ab5a372bdb78cb260b2dec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c713ef118fdf937941f0fb46a0c83394bf2dcf01adc4f013437189d0cd36d738"
-    sha256 cellar: :any,                 arm64_linux:       "6f3edc5dcb7e5ab9be8451223ca96c6116bda61ec4bc4ad9fae013ea752a67ac"
-    sha256 cellar: :any,                 x86_64_linux:      "52ed8a5d30792f3aef9039041f301f1af3f0eb28a4fae0aecc987b09f274dadb"
+    manifest_sha256 "22739cb3388a0e15ef5e09b50913f08e0398e4c5d0379e0fe0470940d6ceab59"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e976fd8a79c0c16772ff7def6458055f45d3543810ea57cbbd6f3b0c5406465c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c2424ca200e5410daa729507493f96fad26a789a56411505b73dfc0b79dff626"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "510761151aa4f02e5f4145cf97a20b1d8a94ef0f252f96aa1ae0104d845d5a8b"
+    sha256 cellar: :any,                 arm64_linux:       "2988664392c394c299e72ab0214c98e4ecf68c7d21711e95af9bbb95d0145882"
+    sha256 cellar: :any,                 x86_64_linux:      "c036da0c4a91d7543e28abbea6784e4da7b491639c7e53ecccb01e1a7e333937"
   end
 
   depends_on "rust" => :build
   depends_on "node" => :test
   depends_on "rustup" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "generate-lockfile" if build.head?
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/cli")
+    path = build.head? ? "crates/cli" : "."
+    system "cargo", "install", *std_cargo_args(path:)
   end
 
   test do

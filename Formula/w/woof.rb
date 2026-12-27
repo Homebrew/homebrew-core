@@ -9,6 +9,7 @@ class Woof < Formula
   head "https://codeberg.org/nomis/woof.git", branch: "main"
 
   bottle do
+    manifest_sha256 "3154270fd05ae6a7b75d59d946be309c73b7318bdac101aac6ef34be0fa0a7b6"
     sha256 cellar: :any_skip_relocation, all: "874dadfaaf9de27426d3b1583882ea00c1f88f1f777ccd214023117f5f805d70"
   end
 
@@ -25,15 +26,11 @@ class Woof < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"woof", "-s", "-p", port.to_s
-    sleep 15
+    with_test_process(bin/"woof", "-s", "-p", port.to_s, signal: "INT") do
+      sleep 15
 
-    begin
       read = (bin/"woof").read
       assert_equal read, shell_output("curl localhost:#{port}/woof")
-    ensure
-      Process.kill("SIGINT", pid)
-      Process.wait(pid)
     end
   end
 end

@@ -14,6 +14,7 @@ class Wayland < Formula
   end
 
   bottle do
+    manifest_sha256 "4b36a47dd706ba66d47dea1117fb10bb377146f5a7636ac3adbaa7cbf4ec3ad8"
     sha256 arm64_linux:  "b0fefaf3934b7b39c0857047076b5f6c6f902ce6ebe0fd6d4460535c2892c48b"
     sha256 x86_64_linux: "a84060c02485728f504702c0273a8bc5845f7a33ecee34d869842de2c696c064"
   end
@@ -25,6 +26,8 @@ class Wayland < Formula
   depends_on "libffi"
   depends_on "libxml2"
   depends_on :linux
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dtests=false", "-Ddocumentation=false", *std_meson_args

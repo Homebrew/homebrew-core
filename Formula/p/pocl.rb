@@ -13,6 +13,7 @@ class Pocl < Formula
   end
 
   bottle do
+    manifest_sha256 "f83ac402a75fae4edbaa16fcbaa911e4932e01d3f06d2f750c81177516c8b374"
     sha256 arm64_golden_gate: "82dba1ab99489e8af1374ca5eb49a26a89fd95295909570c715f81bfd9065691"
     sha256 arm64_tahoe:       "db8ffc6a44bff02e7f328a66ae573c5b98476ea6a1fbf3706c99d5f3f52bb7cc"
     sha256 arm64_sequoia:     "a58f0c781bcc66c136993c02254b0f9119dd98e28ebb2d53cc461eb684af7880"
@@ -30,8 +31,10 @@ class Pocl < Formula
   uses_from_macos "python" => :build
 
   def llvm
-    deps.map(&:to_formula).find { |f| f.name.match?(/^llvm(@\d+)?$/) }
+    dep("llvm").to_formula
   end
+
+  deny_network_access!
 
   def install
     # Install the ICD into #{prefix}/etc rather than #{etc} as it contains the realpath

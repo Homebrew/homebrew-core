@@ -15,6 +15,7 @@ class Libsixel < Formula
   end
 
   bottle do
+    manifest_sha256 "a7934c1e83eb05d7e3d3fa1cf9c23cdad27f7e364a065e452fc69b076fc98e82"
     sha256 cellar: :any, arm64_golden_gate: "a13ec836f0674a40c0e37806a6c6b5aec13528e42aed840c548a814bc00dbeec"
     sha256 cellar: :any, arm64_tahoe:       "48d25cd9b90ad067a4a8dbc77811e21827c40185b86e6f978c631878e4e9c168"
     sha256 cellar: :any, arm64_sequoia:     "7916ae0f4e67563b37584a7936d42fda2ce852a9c3e85ca979682ea5c525ffbf"

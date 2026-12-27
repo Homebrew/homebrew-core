@@ -7,6 +7,7 @@ class Benerator < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "d4dc7b7553e30bc7b2ba7f55466a345a97376b85fe754b1dc53a90a5b054f6ba"
     sha256 cellar: :any_skip_relocation, all: "f36cf8f7f24ff1551582eb0e052ea5365709c807b642c8fc38c8ef551e974e67"
   end
 
@@ -14,6 +15,8 @@ class Benerator < Formula
   disable! date: "2027-05-02", because: :unmaintained
 
   depends_on "openjdk@11"
+
+  deny_network_access!
 
   def install
     # Remove unnecessary files

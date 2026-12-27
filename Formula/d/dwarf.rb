@@ -7,6 +7,7 @@ class Dwarf < Formula
   revision 1
 
   bottle do
+    manifest_sha256 "912f5f8240ebf310f11ac114b2ee8f04b2dbaede2ff5007e912354beb9282293"
     sha256 cellar: :any,                 arm64_golden_gate: "44ba0280d63e5c03c3345441e5afa13a86a1d8d622b10570083f99573a49d086"
     sha256 cellar: :any,                 arm64_tahoe:       "54cf031b663cb175ebbdb2d6a9015afe24864ea2e46b531a67b6097e648ab636"
     sha256 cellar: :any,                 arm64_sequoia:     "18e5a2ac12431c5fd538a6c1101b53b8fb2c45652d0c6c9c84b30c36534293e9"
@@ -27,6 +28,8 @@ class Dwarf < Formula
 
   uses_from_macos "bison" => :build
 
+  deny_network_access!
+
   def install
     # Workaround for newer Clang
     if DevelopmentTools.clang_build_version >= 1500
@@ -35,7 +38,11 @@ class Dwarf < Formula
 
     # Work around failure from GCC 10+ using default of `-fno-common`
     # /usr/bin/ld: repl.o:(.bss+0x20): multiple definition of `fc_ptr'
-    args = ENV.compiler.to_s.start_with?("gcc") ? ["CC=#{ENV.cc} -fcommon"] : []
+    args = if ENV.compiler.to_s.start_with?("gcc")
+      ["CC=#{ENV.cc} -fcommon"]
+    else
+      []
+    end
 
     %w[src/libdwarf.c doc/dwarf.man doc/xdwarf.man.html].each do |f|
       inreplace f, "/etc/dwarfrc", etc/"dwarfrc"

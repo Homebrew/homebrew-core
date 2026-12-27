@@ -1,10 +1,9 @@
 class Gascity < Formula
   desc "Orchestration-builder SDK for multi-agent coding workflows"
   homepage "https://github.com/gastownhall/gascity"
-  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "ed81257ac3e7d1d3cf96036dfd7039350f5852bcd556f6842da6cb714e0022ab"
+  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.5.3.tar.gz"
+  sha256 "0a89d242d2bdf55628788f875b4b449a2bbf3127d7ba319070357df0e9ec5660"
   license "MIT"
-  revision 1
   head "https://github.com/gastownhall/gascity.git", branch: "main"
 
   livecheck do
@@ -13,11 +12,12 @@ class Gascity < Formula
   end
 
   bottle do
-    sha256                               arm64_golden_gate: "5db6dad98919814a4ecb77cad1acf1f84f25d32d7337e05af6a2f2380f9328e4"
-    sha256                               arm64_tahoe:       "5f981fc987235130365f092e8c32d26d72d586cb042c3a7cced7e4a7a07433d1"
-    sha256                               arm64_sequoia:     "ffd0a1b922a012d94ca0e814f5a09644871a6528f0ebb715a2dc0d798f422373"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7a2fde8edbd5dd9ec9852507c693dbc239466422b316baade8a473638f497ab7"
-    sha256 cellar: :any,                 x86_64_linux:      "c53b0507d76a520607026e9b300e5752ce4d197b812642844894655b276071f1"
+    manifest_sha256 "d9b2d7d66db54a184f9c8fa08515b2cbe105b97882defe15368d9504ee37582c"
+    sha256                               arm64_golden_gate: "432024ded78cfe8976a882db6bae000790faadcfe14f7b18647fbe5cf5090847"
+    sha256                               arm64_tahoe:       "7903468326f2fb1b8bab9e11b1cab234189b54b235c7dfdd6a4d21977b0f2826"
+    sha256                               arm64_sequoia:     "8d85b38d830543b83c818dc97ebc9be3aabd7ce7dd4ec70ca1edf4ee9d05d604"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "79aa862dd4d8cdf12ee11c05f5e564b0dc0794a1f75cdcd5ccfd12b8f4945097"
+    sha256 cellar: :any,                 x86_64_linux:      "5d63002141ef8014ea3b6e2987bf3493fe976ea743eeffef0bbf60190191da18"
   end
 
   depends_on "go" => :build

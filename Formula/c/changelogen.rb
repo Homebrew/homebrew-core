@@ -6,10 +6,13 @@ class Changelogen < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "d48534b1f48dd6ae5242de8d604bb94abe7ad835a9e8528177659db730ca5558"
     sha256 cellar: :any_skip_relocation, all: "8f81b6116ef1eb1212acc82b881c4bd1c099d9a3221c76ea12203be07f73f2a9"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

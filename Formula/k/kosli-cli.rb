@@ -1,8 +1,8 @@
 class KosliCli < Formula
   desc "CLI for managing Kosli"
   homepage "https://docs.kosli.com"
-  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.57.0.tar.gz"
-  sha256 "c78f0e6dd878689c62d5137cd00cb8756905908f08a2cb2031298d31b4b77a31"
+  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.66.0.tar.gz"
+  sha256 "e9603282ef252f69a7ec10c99d82b932ee7a2d6a6990a56589405b224766d2f0"
   license "MIT"
   head "https://github.com/kosli-dev/cli.git", branch: "main"
 
@@ -12,11 +12,12 @@ class KosliCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "353ed3693e8b3b8bb2916c362af11817cd73f66a744b3d8543b02bfd33fc4bb6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d5b923b84507bf6cbfc5d7d097a8ec8f88f63a5c9bd87a9637738beab0e393b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c481726faeb252af77a6a824da37f01cfc2e71f16e9967ce491b95330fd7265d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e75455814b9ccabc51f4f3627bcd6dea24176b3e0e16a6b61b55e01216024fe2"
-    sha256 cellar: :any,                 x86_64_linux:      "09cd6a1733ffeb57d56000fd97c8b5dfbce89345381273c9a4527001c4eeb825"
+    manifest_sha256 "ad1b29bab1d24180543a855c2a460d23ef5178e88b73b8421d6443a0a64ebc3b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5748e4d7c3951f2b11df3fa28d5e93f1d5e2b38cdbea7d1b84f641195b82b0fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93f03d27ff9f1954e87476815526117dea1dd3b9143a6a495b254f170f4e1324"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d122ce9929c5783bfdadef588ed498b6a349168c000074c04849c809a10286d1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "39afef2d95636115ca07567d5ea853fa060b369ee5c8edcdb4b1d252c37be3aa"
+    sha256 cellar: :any,                 x86_64_linux:      "35344fc0c3fe40583240d993e39824b53a1b349830adf38478ed832511c5e8ce"
   end
 
   depends_on "go" => :build

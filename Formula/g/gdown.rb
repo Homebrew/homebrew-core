@@ -3,20 +3,21 @@ class Gdown < Formula
 
   desc "Google Drive Public File Downloader when Curl/Wget Fails"
   homepage "https://github.com/wkentaro/gdown"
-  url "https://files.pythonhosted.org/packages/99/14/db6cbe00c8259b2160e998ebbff3a616409611f5c39364cb667dfc7dd35a/gdown-6.5.1.tar.gz"
-  sha256 "e441b564589b4f9f49855679649b3b04b0d2e056bc1d635691f7e003ca27e5d0"
+  url "https://files.pythonhosted.org/packages/cd/0e/c79690fe50dcd123d30e135ad1c7239706d7b90eebeb3c32bf3bac15bf57/gdown-7.0.1.tar.gz"
+  sha256 "c47e37cb7dbeec4f98af17591eded9526b3b725941f726bf90df69d481e15125"
   license "MIT"
-  revision 1
   head "https://github.com/wkentaro/gdown.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6bd6ed4a0021388a82c4f6cb90f6aea7ba1c70fa650cd901735cf95c8f13c36c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6bd6ed4a0021388a82c4f6cb90f6aea7ba1c70fa650cd901735cf95c8f13c36c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6bd6ed4a0021388a82c4f6cb90f6aea7ba1c70fa650cd901735cf95c8f13c36c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6854e02c8ab28c0229222becee41a9961b8fe814b4209168f42e0b701faff2ee"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6854e02c8ab28c0229222becee41a9961b8fe814b4209168f42e0b701faff2ee"
+    manifest_sha256 "b23e0cf77445f4f6b4fdf4a5d6e5c73cbefdab7364a35ff807f3ddb0f3240f8c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2562dad251fbc046919773d415814d2eb6959c44984addff3cdd1992129a78f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2562dad251fbc046919773d415814d2eb6959c44984addff3cdd1992129a78f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2562dad251fbc046919773d415814d2eb6959c44984addff3cdd1992129a78f5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5ff3a9f750edd5cbe161259c305e55eb082b9291e4881184001c18d046be6736"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5ff3a9f750edd5cbe161259c305e55eb082b9291e4881184001c18d046be6736"
   end
 
+  depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
   depends_on "certifi"
   depends_on "python@3.15"
 
@@ -28,18 +29,18 @@ class Gdown < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/a1/cf/05bcdacabdc0aec7dc8e19d76281bd82325df62dae3b6430e9ba57397689/filelock-4.2.10.tar.gz"
-    sha256 "fcc3c0cb8bfe7f4b3bb0e231c04b15dbad068cb3c2515f343d8fde4dce93bd5d"
+    url "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz"
+    sha256 "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "pysocks" do
@@ -53,13 +54,13 @@ class Gdown < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/95/48/21a393ff731b8f928fa4f8176f9a7ceba2252ee60a5149f25b45c292aa5c/soupsieve-4.1.tar.gz"
-    sha256 "ca9abf7126667010d8f6e9b39bfc1bc3b23c8aed9bcb0f54a754dde969bb8aab"
+    url "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz"
+    sha256 "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290"
   end
 
   resource "tqdm" do
-    url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
-    sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+    url "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz"
+    sha256 "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c"
   end
 
   resource "typing-extensions" do
@@ -68,9 +69,11 @@ class Gdown < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

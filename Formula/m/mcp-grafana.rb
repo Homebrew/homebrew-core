@@ -1,17 +1,18 @@
 class McpGrafana < Formula
   desc "MCP server for Grafana"
   homepage "https://github.com/grafana/mcp-grafana"
-  url "https://github.com/grafana/mcp-grafana/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "90857dbd58efe2da1453ebbd56f85d3dab45dd9fc2942a0ea231cd81ad7fa659"
+  url "https://github.com/grafana/mcp-grafana/archive/refs/tags/v2.10.0.tar.gz"
+  sha256 "71a5043934aba67fbb68b8646ca67dd11b616a41d8201e51765c1dfa46a282dd"
   license "Apache-2.0"
   head "https://github.com/grafana/mcp-grafana.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "116958c4dd932206db573ce1f53fc8856660c0fbe8608753d1d319d6b9836ae5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c012d8dff1a546e10630c835f922109f4f7146887aa39426297791096693590"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1ebe6e7aa36b3c527d5a14ae0ca011ac438f107e81e589d5ed0708f5ba47d6c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f150038fceeb46e453e765f9d1b683a02b94ad5932369cbe6d79afe7800c3f1"
-    sha256 cellar: :any,                 x86_64_linux:      "4d8a4e2c816e0cd7cf56de89ad1097da3a0a3ecff81ec25bce801d7384b2aef2"
+    manifest_sha256 "c49ef79658fba0281ed26ea2bcb8fdab7e29e953a3c0fde87efc0cae3e8591f1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "034d14c655434c78cc6188bc21efa901bd2c1c73909a627d977ef9d7dcb9aef0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c3da07cf77244da8ceaa2808de1095823336a0987600d3ce5364c6616c20ca52"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f2958a3de92cd55ef83bfa07cb7f9550409bd49ce390661bcb6d2d6b57f04567"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "83ecb928e6ca08f15089cc6cdb9b03963563414a227fce9135fdd6721f71f549"
+    sha256 cellar: :any,                 x86_64_linux:      "b7563632c133e4d04137426eba1b41a5641d11adadb14fdcebbbed8774c8a78b"
   end
 
   depends_on "go" => :build

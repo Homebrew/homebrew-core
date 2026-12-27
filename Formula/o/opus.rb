@@ -2,7 +2,7 @@ class Opus < Formula
   desc "Audio codec"
   homepage "https://www.opus-codec.org/"
   url "https://ftp.osuosl.org/pub/xiph/releases/opus/opus-1.6.1.tar.gz"
-  mirror "https://github.com/xiph/opus/releases/download/v1.6.1/opus-1.6.1.tar.gz"
+  mirror "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz"
   sha256 "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1"
   license "BSD-3-Clause"
   compatibility_version 1
@@ -13,6 +13,7 @@ class Opus < Formula
   end
 
   bottle do
+    manifest_sha256 "8a7eebcc4f572b299d8268aa2fedb69869000cc873a5203f3b832526c877d4db"
     sha256 cellar: :any,                 arm64_golden_gate: "ce5518990c125d46b25500baf13150ea733a0638d50fdd57afb1500def871b06"
     sha256 cellar: :any,                 arm64_tahoe:       "5e8146a64fab2683ea447aaa7d0de0b1d717539b4cdabd1fedd4a510e4be0d1e"
     sha256 cellar: :any,                 arm64_sequoia:     "85d6f1e885117016478e468f92033f648d9bab05210708fe195cacefe5be8266"

@@ -1,18 +1,18 @@
 class CargoUpdate < Formula
   desc "Cargo subcommand for checking and applying updates to installed executables"
   homepage "https://github.com/nabijaczleweli/cargo-update"
-  url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.1.tar.gz"
-  sha256 "570d009f6ddd83d54ea478b63f369e08617feddb7119a9cb1d5c6a050d213c28"
+  url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.8.tar.gz"
+  sha256 "56bbbc1f8591ded2f650b8c33216df1d4cd98122a3103ae41678278e9fa242d2"
   license "MIT"
-  revision 1
   head "https://github.com/nabijaczleweli/cargo-update.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "032dc9f0c810e4be4158d8afe7b3b9c6274730b459170783b85a978e7377c6e7"
-    sha256 cellar: :any, arm64_tahoe:       "56f5bfc5c1b6063b0098e8ec20710ae4c39f602772e25d987add317755aa5fa1"
-    sha256 cellar: :any, arm64_sequoia:     "4c801fd3e601f078fcd3eef25f6078cd2237a045a9a8d234caa5994ea5272e81"
-    sha256 cellar: :any, arm64_linux:       "56603352a0a90fa491ae645c5349884f843fd20b168b0c8389e6c306e376982e"
-    sha256 cellar: :any, x86_64_linux:      "c554036b44b1844cabb94aa51a53588185cd75b215bc6424d239b91a0e2c7a64"
+    manifest_sha256 "881d43d1b381271350f33bee37423e1e735966ebf4a967dcd0352e3ee2b3fc40"
+    sha256 cellar: :any, arm64_golden_gate: "ffc28dfaa4f4669391b1aba9e975ffb1cddcef3f653e03ea1b4086d9584d47b3"
+    sha256 cellar: :any, arm64_tahoe:       "fa582db7b91e18871287563f7370f7789588bb1e6f3238672d32c38d728a0559"
+    sha256 cellar: :any, arm64_sequoia:     "5c76e9776b97655e5ccace0dead4af11706cdcc17b1163ae9bc19ff0fd56fbe0"
+    sha256 cellar: :any, arm64_linux:       "3f6e43f5bd88774cfa78268b74d41b88b81d1ce87e44d3538f394590a0da5aff"
+    sha256 cellar: :any, x86_64_linux:      "45cbd20a999b4a87914f934f5490c9993fa2263fe93be95c727a63d2d0122f2e"
   end
 
   depends_on "pkgconf" => :build
@@ -42,7 +42,7 @@ class CargoUpdate < Formula
     ENV["LIBGIT2_NO_VENDOR"] = "1"
     ENV["LIBSSH2_SYS_USE_PKG_CONFIG"] = "1"
     # Ensure the correct `openssl` will be picked up.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
 
     system "cargo", "install", *std_cargo_args
   end

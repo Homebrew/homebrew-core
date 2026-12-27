@@ -1,10 +1,10 @@
 class Simdutf < Formula
   desc "Unicode conversion routines, fast"
   homepage "https://simdutf.github.io/simdutf/"
-  url "https://github.com/simdutf/simdutf/archive/refs/tags/v9.4.0.tar.gz"
-  sha256 "361555059c963a1e5d78f3c7d42f35a19722b0333e6385994ff0fe7d80a5786a"
+  url "https://github.com/simdutf/simdutf/archive/refs/tags/v9.6.0.tar.gz"
+  sha256 "ed3d1a58a617bd377ee146bc55aed914cd87c6cecfffa2304ba34717199ca276"
   license any_of: ["Apache-2.0", "MIT"]
-  compatibility_version 8
+  compatibility_version 10
   head "https://github.com/simdutf/simdutf.git", branch: "master"
 
   livecheck do
@@ -13,11 +13,12 @@ class Simdutf < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "642bf404cb0fa5b6b646a05bc71c8f59097bc32fd37fa636b78c6964b06d1ff5"
-    sha256 cellar: :any, arm64_tahoe:       "44656ee28b118a5c20d6035109df2374b7760603d1cf4edb5f3f86144b512368"
-    sha256 cellar: :any, arm64_sequoia:     "a3eace0f87047daf1a4db3c2010af9059346562fd8125e04a2d055aa857cb888"
-    sha256 cellar: :any, arm64_linux:       "25b9e110ff3219857156cbc08982f8d8e6a93f7afc9e9a5ed341db59c3ddb456"
-    sha256 cellar: :any, x86_64_linux:      "3d2f6f5ed4a6dfa19b239cbc06120b48a09f37edade6d731f94ba8c0963912c7"
+    manifest_sha256 "17dc984d39fc0025b48f2e8d45e92ebef55307e69bd02349f5a1e91e2079c97c"
+    sha256 cellar: :any, arm64_golden_gate: "bdc54f5a20b97d526eefcb63ec0a16ecf108b7dcb5c5fcbf008b599fd7d2c934"
+    sha256 cellar: :any, arm64_tahoe:       "1807bddde7fd61df6ca2df0323d9d518fb419316d737fa45ccf98e6cde4cfbd1"
+    sha256 cellar: :any, arm64_sequoia:     "82531503fca193a279da5d4b950f5a3a2e2bbcf9a1e970c0f16cb96479fa4b50"
+    sha256 cellar: :any, arm64_linux:       "05257518aabcd3646a3e5e4cdb9bb5108737c7780cd53f5c860605e485676e70"
+    sha256 cellar: :any, x86_64_linux:      "57a287447adb0526f30be029ce1a80e0c9bdadc541c519a32e296caaf490e927"
   end
 
   depends_on "aklomp-base64" => :build

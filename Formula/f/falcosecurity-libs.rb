@@ -15,6 +15,7 @@ class FalcosecurityLibs < Formula
   end
 
   bottle do
+    manifest_sha256 "52a2e7a7432e3defb50aca556eb97e2971ed167540b3978034cd3d47f07819ee"
     sha256 cellar: :any, arm64_golden_gate: "7faa0312af9cd0e728a6fb559661244844e30d2e4240f8af8322184e447434a9"
     sha256 cellar: :any, arm64_tahoe:       "4358066777cbe6488a6dda0c13138a19e79ace55afe5a44a86f5ea1bff8bd456"
     sha256 cellar: :any, arm64_sequoia:     "22380eb8a07e5c78185ec00e8ba8ce4f022417ea4b94a6377074afebc36f3466"
@@ -34,6 +35,8 @@ class FalcosecurityLibs < Formula
     depends_on "elfutils"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

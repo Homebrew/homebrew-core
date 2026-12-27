@@ -7,6 +7,7 @@ class Gama < Formula
   head "https://github.com/termkit/gama.git", branch: "main"
 
   bottle do
+    manifest_sha256 "822ee43af760887d81d3fc3ee285836c1b9ef1860782f508c705444da3e5b443"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bd89506e3e640cbb3f42bbd003f1e767cc19e9e419e26620141e77cdd562eaf4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "733b2137013ca3a99db81a60d928e604309223613e98bdccd86e6c9368a7724f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9078cd53e0763f843729a0ffda3321354a6b664ffb2bed87e372e700cd9faef1"
@@ -35,10 +36,8 @@ class Gama < Formula
     #
     # There's no any output to stdout (except for ncurses-like UI) or a file
     # `gama --version` or `gama --help` are not valid options either
-    pid = spawn bin/"gama"
-    sleep 2
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait pid
+    with_test_process(bin/"gama") do
+      sleep 2
+    end
   end
 end

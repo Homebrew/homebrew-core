@@ -16,6 +16,7 @@ class Znapzend < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "abfb02d2ae24238831b3c8c4f7c98a902e11df25db31b4cc1e4fbb5e0db56530"
     sha256 cellar: :any_skip_relocation, all: "051815a5a7dc66b5b31187d81767ccd4f49d213e4816311222b186d583c21a91"
   end
 

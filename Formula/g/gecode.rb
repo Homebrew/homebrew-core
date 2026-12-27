@@ -1,22 +1,25 @@
 class Gecode < Formula
   desc "Toolkit for developing constraint-based systems and applications"
   homepage "https://www.gecode.dev/"
-  url "https://github.com/Gecode/gecode/archive/refs/tags/release-6.6.0.tar.gz"
-  sha256 "de6441af2495aeb2b48766caaf51858ece69acf73cab3c39a96341f5b816a564"
+  url "https://github.com/Gecode/gecode/archive/refs/tags/release-6.6.3.tar.gz"
+  sha256 "41a6ef8a258c6c638d9aad45e18a87b4dad7492dc89318e68edbd40747aadb16"
   license "MIT"
-  compatibility_version 3
+  compatibility_version 6
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "1c4795b63e941c436ca04e3090712ab4eaaefa212040aeba8db69bfaf45122b4"
-    sha256 cellar: :any, arm64_tahoe:       "bde444a2c5b50ec670ac2e81746fd12bdd072d1e6c715ad1f3274d01d6520272"
-    sha256 cellar: :any, arm64_sequoia:     "724e2dac5168efb3fb9a6f52a9bbd70fc33426d17f97a1eaee2f02969b741eb4"
-    sha256 cellar: :any, arm64_linux:       "22282dc5f717b9ebe74e183ab7c78f57fe6383e392e285b18efe99bc51dce6ce"
-    sha256 cellar: :any, x86_64_linux:      "5a0afbeb172c5cb9559d1c9a73b2939053580f553bb2c2c96cc4f68a0ce6f16c"
+    manifest_sha256 "be32941cace852638ae9f0436a4f0bef6cca61170ac8bd0328b659f5f467ca11"
+    sha256 cellar: :any, arm64_golden_gate: "318027f302425ef5803614f65b67627f47494bd7a8f252a6a0a64512d90525d2"
+    sha256 cellar: :any, arm64_tahoe:       "24095b491705ede3e0ee741109d4e57dc4c53d8d89a4d5b7642798d2498709f0"
+    sha256 cellar: :any, arm64_sequoia:     "936615177e5c6bc3c3a37010e60b35cc28bb8d4a357ac16e60eff9bfff0fb448"
+    sha256 cellar: :any, arm64_linux:       "b77adeac61254ed086b085d86a692ba7c92dc6fd05d9faf31f403fa636cf7fcd"
+    sha256 cellar: :any, x86_64_linux:      "8bfb1edd8cd1ee730d74b1a3eb958b0238a594a88e8b68b84da861968619457e"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
   depends_on "qtbase"
+
+  deny_network_access!
 
   def install
     args = %w[

@@ -1,21 +1,24 @@
 class Jsign < Formula
   desc "Tool for signing Windows executable files, installers and scripts"
   homepage "https://ebourg.github.io/jsign/"
-  url "https://github.com/ebourg/jsign/archive/refs/tags/7.6.tar.gz"
-  sha256 "18ee1bbfc8a45b8991467055ea71ba8266c4229ddba9cfb4f3372d7a26a1c625"
+  url "https://github.com/ebourg/jsign/archive/refs/tags/7.7.tar.gz"
+  sha256 "dcab1bde37d95490a3fa46bdc5f237c072edf15c5b10550fbd7077a22830ed3a"
   license "Apache-2.0"
   head "https://github.com/ebourg/jsign.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b00617c247f242e8dcc61c537b750d7f401205d350876f2afbfdb9050c25bd9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0b00617c247f242e8dcc61c537b750d7f401205d350876f2afbfdb9050c25bd9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b00617c247f242e8dcc61c537b750d7f401205d350876f2afbfdb9050c25bd9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a775335e80058d6a705a0abce1d4f4717b437410bde84a9ba72f88cf7dcad11"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6a775335e80058d6a705a0abce1d4f4717b437410bde84a9ba72f88cf7dcad11"
+    manifest_sha256 "dea1b964dbeb6eb77e55e2e495c62b83bba5efd2cd896d4a7bdc3cdc1e796429"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32ff3dd92b2bf27c682d76348feef09f76c4706980979c1a3e96bf932477e684"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "32ff3dd92b2bf27c682d76348feef09f76c4706980979c1a3e96bf932477e684"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32ff3dd92b2bf27c682d76348feef09f76c4706980979c1a3e96bf932477e684"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "96b65e039a21d3195a036c9db3429824167707520302c5adf090d411e13af05c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "96b65e039a21d3195a036c9db3429824167707520302c5adf090d411e13af05c"
   end
 
   depends_on "maven" => :build
   depends_on "openjdk@21" # The build fails with more recent JDKs
+
+  allow_network_access! :build
 
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("21")

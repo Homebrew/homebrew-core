@@ -37,6 +37,7 @@ class Texlive < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
+    manifest_sha256 "d35b46a56ff4cb18e52630fc6f33e2346e8eb5c4413ed2837b91b431ade20630"
     sha256 arm64_golden_gate: "4394bb142b9cb8e05708228a5c21e425cbf74427328420ce553241df6893e814"
     sha256 arm64_tahoe:       "e9dd7a6d98b2bbbc239eed82b6a3a8174e7b007569cbaf609a1ca00758f245f4"
     sha256 arm64_sequoia:     "892d54c876ae8ead0923cada788757e6d1c3a9f09e15a05b09a1c48c57b0958a"
@@ -351,14 +352,24 @@ class Texlive < Formula
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
 
+  deny_network_access!
+
+  def fetch
+    resource("pygments").stage do
+      pip_args = std_pip_args(prefix: false, build_isolation: true) - %w[--ignore-installed --no-compile]
+      system python3, "-m", "pip", "wheel", "--wheel-dir=#{buildpath}/wheels", *pip_args, "."
+    end
+  end
+
   def install
+    pygments_version = resource("pygments").version
     venv = virtualenv_create(libexec, python3)
-    venv.pip_install resource("pygments")
+    venv.pip_install buildpath/"wheels/pygments-#{pygments_version}-py3-none-any.whl"
 
     # Install Perl resources
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
     ENV["PERL_MM_USE_DEFAULT"] = "1"
-    ENV["OPENSSL_PREFIX"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_PREFIX"] = dep("openssl").opt_prefix
 
     tex_resources = %w[texlive-extra install-tl texlive-texmf]
 

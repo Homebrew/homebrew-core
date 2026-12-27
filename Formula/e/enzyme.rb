@@ -1,8 +1,8 @@
 class Enzyme < Formula
   desc "High-performance automatic differentiation of LLVM"
-  homepage "https://enzyme.mit.edu"
-  url "https://github.com/EnzymeAD/Enzyme/archive/refs/tags/v0.0.311.tar.gz"
-  sha256 "aa179472df99b4d6b0ac5a68550dd7f7778208c5a9a96a183fe49bc1614096f9"
+  homepage "https://enzyme.mit.edu", browsed: "2026-12-19"
+  url "https://github.com/EnzymeAD/Enzyme/archive/refs/tags/v0.0.322.tar.gz"
+  sha256 "dd292a63185cbac9e2bc2c7249e158b97e8a7901e5b21af581c1eeda74e0fef4"
   license "Apache-2.0" => { with: "LLVM-exception" }
   head "https://github.com/EnzymeAD/Enzyme.git", branch: "main"
 
@@ -12,18 +12,19 @@ class Enzyme < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "0639f4bd00d8e630b2e3298fde8d6a3fddfb9a1a4e8a7faa555cb9d1c81de729"
-    sha256 cellar: :any, arm64_tahoe:       "f458bf0aed3aa60a956dfc2f8738a2731a133650835b3450ea89d4c2b7cc40dc"
-    sha256 cellar: :any, arm64_sequoia:     "a166e878d4b74b65c205795f49d12b9211fab6aa8e05698fe9eb59524d9ed428"
-    sha256 cellar: :any, arm64_linux:       "21e87ad0a2ffb5c30dbad63a14c08d772d481e6b2b5966195a3792d54f4b3b04"
-    sha256 cellar: :any, x86_64_linux:      "49f6157839ed3cb2148c7a5956853f343598c2b4ddc618650ad091f8a65ff818"
+    manifest_sha256 "1bddd596305b24ed86aebb6a9e49b04f9f101ff438b2965b67ada05724540d2f"
+    sha256 cellar: :any, arm64_golden_gate: "701036c354d08e86c37914e2a4b7f2dbe71f196f390ca2c06db8ca9bc413a0a6"
+    sha256 cellar: :any, arm64_tahoe:       "73f632e29e47f5b58a3d37a847fbe0fb85d648452b1803b289cc7a09aff58fdd"
+    sha256 cellar: :any, arm64_sequoia:     "8d4ab62501e5213211a16618245b78ae6059494c8fbadc65d9d8c6547edc9cc0"
+    sha256 cellar: :any, arm64_linux:       "ff922af49234494775fd3b535cb7211a17ba0fc012cd39ba196ccebc5dc2ab2c"
+    sha256 cellar: :any, x86_64_linux:      "4413a13505bfeb1834779c8528e07580fee65923c60ab5f74c75cc65ea23b743"
   end
 
   depends_on "cmake" => :build
   depends_on "llvm"
 
   def llvm
-    deps.map(&:to_formula).find { |f| f.name.match?(/^llvm(@\d+)?$/) }
+    dep("llvm").to_formula
   end
 
   deny_network_access!

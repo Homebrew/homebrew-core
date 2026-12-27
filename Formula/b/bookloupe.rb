@@ -7,6 +7,7 @@ class Bookloupe < Formula
   revision 1
 
   bottle do
+    manifest_sha256 "6d153e012df69a6092bbe522a5600c2cd527ad977aac85139d8f85c7bf64eafe"
     sha256 cellar: :any,                 arm64_golden_gate: "d9a57dd3a30df7f326951caf9e83583ea13206465206860f1a7da6872f348995"
     sha256 cellar: :any,                 arm64_tahoe:       "5fdd9c33dda4df9eb880724c9ebf43aba9c5c9ebcd3eaa3659c06dee3506a9af"
     sha256 cellar: :any,                 arm64_sequoia:     "7ba3e588146783e6f0257c71de17fd54e6f4690c272790982b98f58bbfbf62f3"
@@ -32,6 +33,8 @@ class Bookloupe < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     args = []

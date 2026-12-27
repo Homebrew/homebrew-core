@@ -10,6 +10,7 @@ class Cf2tf < Formula
   head "https://github.com/DontShaveTheYak/cf2tf.git", branch: "master"
 
   bottle do
+    manifest_sha256 "1411cbf0964e987dc0ba84a5e653b30a4210952fe0df204ab0a4ac93d1be23af"
     sha256 cellar: :any, arm64_golden_gate: "3b5afe1e4a68bfd9a04f763eeaca22fe5a8ddc0175f4e37a8bf553c83fbee538"
     sha256 cellar: :any, arm64_tahoe:       "b0e54ceced89096201583986d4ba4eace95a9fe138b15dea1c62fc8c5546600d"
     sha256 cellar: :any, arm64_sequoia:     "ba869c97666982a758cbd2de4e7f58040d794637ff4cf85f887e9f66c5efecb9"
@@ -93,6 +94,8 @@ class Cf2tf < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

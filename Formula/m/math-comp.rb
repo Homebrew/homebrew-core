@@ -4,15 +4,16 @@ class MathComp < Formula
   url "https://github.com/math-comp/math-comp/archive/refs/tags/mathcomp-2.6.0.tar.gz"
   sha256 "b2e8c5c93fdc9bb5ed9b8a06d1c028aa0096a45b1f3ac6c6509d7a6500c72253"
   license "CECILL-B"
-  revision 6
+  revision 9
   head "https://github.com/math-comp/math-comp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1087eea832702d8615c81bc41ee7961f136791566e662e483657bd63ff12dc46"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cde6f1dbe7eb10969f11a565f04deb3abf3e3835f311c9771703f7ef90bad3db"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc07567cac33180ec2deeed51680b405d5087e834e9d896671540596e2c73b80"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0ba0e3a330c2964a5aa3c3ec98fd88106ad1dd85c4a3fd8f9a81524306958c93"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ee400ca04611202b1d6a800605a5b122eac566822093d09a551dc48f3bca1103"
+    manifest_sha256 "7cc190999593db12c506bddfa1414c3697b8211127238387c7362d528dad2099"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99438d8b96494381028b8dc07501e7170f37762866249be54bf86e2802822476"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f0a34651cdce44e3dcce8ce2a168f5bdd19f7234f842413d29a3af5e191d92d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f3db1f88a869c9c5e97b32cc97a0e439928775c940e3ec2547c69161fad08e9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ec031826caa91ecbb3d56b206cacdda763be943f8790573b991169bf12c613bf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "82cca4bb9f0e8ed65bf2e4ba7fb204c5f854daac2923f21f1b51faae5494f4c8"
   end
 
   depends_on "ocaml" => :build
@@ -21,6 +22,8 @@ class MathComp < Formula
   depends_on "rocq"
   depends_on "rocq-elpi"
   depends_on "rocq-micromega-plugin"
+
+  deny_network_access!
 
   def install
     ENV["OCAMLFIND_CONF"] = formula_opt_libexec("rocq-elpi")/"lib/findlib.conf"

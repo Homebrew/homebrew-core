@@ -11,6 +11,7 @@ class Libgsm < Formula
   end
 
   bottle do
+    manifest_sha256 "1af4a8b1a1ec5fcf5b10983925a5770587e49b857b9027d6e54f445cda28867f"
     sha256 cellar: :any,                 arm64_golden_gate: "72af565e3954c2cc4a901c16e415c875d8ea0b16dc9ba51beb4c8903b6b0b6d8"
     sha256 cellar: :any,                 arm64_tahoe:       "e637baca84f26ef74730d06d4eed5cf3ea69730afb45a598f1b7a50a2aa91136"
     sha256 cellar: :any,                 arm64_sequoia:     "40de9bf0cb4821fca993112eadbdd1eaf40c9e71d48fc66dbb1f67ab9987ead7"
@@ -22,6 +23,8 @@ class Libgsm < Formula
 
   conflicts_with "toast", because: "both install `toast` binaries"
 
+  deny_network_access!
+
   def install
     # Only the targets for which a directory exists will be installed
     bin.mkpath
@@ -31,16 +34,18 @@ class Libgsm < Formula
     man3.mkpath
 
     arflags = if OS.mac?
+      library_path = lib/shared_library("libgsm", version.major.to_s)
       %W[
         -dynamiclib
         -compatibility_version #{version.major}
         -current_version #{version}
-        -install_name #{lib/shared_library("libgsm", version.major.to_s)}
+        -install_name #{library_path}
       ]
     else
+      library_name = shared_library("libgsm", version.major.to_s)
       %W[
         -shared
-        -Wl,-soname,#{shared_library("libgsm", version.major.to_s)}
+        -Wl,-soname,#{library_name}
       ]
     end
     arflags << "-o"

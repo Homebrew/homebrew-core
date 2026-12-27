@@ -1,18 +1,19 @@
 class Cminpack < Formula
   desc "Solves nonlinear equations and nonlinear least squares problems"
   homepage "http://devernay.free.fr/hacks/cminpack/cminpack.html"
-  url "https://github.com/devernay/cminpack/archive/refs/tags/v1.3.15.tar.gz"
-  sha256 "4bcc2fb514809eaa7bfecf2f2f663f3f0988a425ff64615316f5c4ed68757b97"
+  url "https://github.com/devernay/cminpack/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "7cbe2c2e7b0be439e497a27ed73e06d99f6a7782c1ef097f941e80d76daf7471"
   license "Minpack"
   compatibility_version 1
   head "https://github.com/devernay/cminpack.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "5c3b2e9fe67aa283195c193431b8ae141856e41948755b8f5478e733ea547184"
-    sha256 cellar: :any, arm64_tahoe:       "c6e7ac92386ae7ab658b6f9f422dfd11da82e39113a803308984fc77e7255f5e"
-    sha256 cellar: :any, arm64_sequoia:     "1757084529d88dfad798bc6041453dda44e8c07f6b8c0cd953f64ac126c76dd4"
-    sha256 cellar: :any, arm64_linux:       "b323456f5bcf44bb111a135c09c757feb8fbaede96134991da9ce5e242f02879"
-    sha256 cellar: :any, x86_64_linux:      "0c3aa3236b2dfad9a1e71ed70875ed802d126ac36e61aa7ad3a58200ea43f0c8"
+    manifest_sha256 "81d54db2d9ef09ed58c718f82d00b641d2538c4023c17a991d8148f4ea3560fa"
+    sha256 cellar: :any, arm64_golden_gate: "12425ee0ecf1be12bf4592089647ddeade35e135c191cf056db715f1815d7c52"
+    sha256 cellar: :any, arm64_tahoe:       "e804c042279a8f7e8ba55b2af69b3fb4cbd2124b27c7ed70a7fe96c147a5ef15"
+    sha256 cellar: :any, arm64_sequoia:     "7e9fa1f009d7b20d19fde76e5660962b95706c3f533fbad9691842d156e0844d"
+    sha256 cellar: :any, arm64_linux:       "0478e3a14c921cca54fde0ecdb0911e7a8f100426f2077fd9e3ba65b52fb7323"
+    sha256 cellar: :any, x86_64_linux:      "252177e59cc311960a18ea9e72028857a72fa74124b09e56ab55548ec44d21aa"
   end
 
   depends_on "cmake" => :build

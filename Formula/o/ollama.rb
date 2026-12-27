@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.16",
-      revision: "d63b702609c4300a2ca07be2bdb0adb9834725e5"
+      tag:      "v0.40.26",
+      revision: "e26e8ad74e547a85e3c723c7410cee2ffe87cedf"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
@@ -17,11 +17,12 @@ class Ollama < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d34b7e0e53c93746f8c1ae7b821228c2f3018a4db32943e4385c08fb92b8619"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "148aa2dbbea7198381fb4b641bb9655c02d567426049b6281fda5c19895015b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e5e7ebbfd10902b16f1aae18313d48a5cf4c009cfe9da187ada97292f9ea042e"
-    sha256 cellar: :any,                 arm64_linux:       "3e3acf32a8a6f58b9830aab14c0fbdcbd01ac36e33a42926225ebed8eb1ddf24"
-    sha256 cellar: :any,                 x86_64_linux:      "0468cd180e9e74c6cdbd96f00667782f91194acc39f3b166bef0be22fd6c842d"
+    manifest_sha256 "0bf27a1f198154a5b3871cf273562869eb4f37eda70ceada11afcd90b4ff8cb6"
+    sha256 cellar: :any, arm64_golden_gate: "ab7f06046f4a0a8925f87cc23cbffb5065f53785e4fd59b669885dc0921378b1"
+    sha256 cellar: :any, arm64_tahoe:       "918a53cc5d4908976c8ab6df0710b2ce23812422ced80e3d949203321082cb9e"
+    sha256 cellar: :any, arm64_sequoia:     "fdd366cbaad23989fef05fb296f8f5fd76e6805e9d954aaba65207a3750f952e"
+    sha256 cellar: :any, arm64_linux:       "04284a94ba3669b5b865be990a1c768d7b5dd330656a1b8446091d60c6521a1b"
+    sha256 cellar: :any, x86_64_linux:      "6b5fb0ffbb8356c6c9653cf8806fd1fcfa859b78893608053cd9310416fe47e0"
   end
 
   depends_on "ccache" => :build
@@ -30,14 +31,13 @@ class Ollama < Formula
 
   on_macos do
     on_arm do
+      depends_on "dlpack" => :build
       depends_on "mlx-c" => :no_linkage
+      depends_on "xgrammar" => :build
 
-      # Build with the mlx-c 0.8.0 bindings for tagged MLX 0.32.4. Upstream targets a later MLX commit:
-      # https://github.com/ollama/ollama/commit/66ab8482e08035a3238dff04a5739c4371c61bfe
-      # `mlx_fast_scaled_dot_product_attention` has no `window_size` in mlx-c 0.8.0, so apply the window as a mask:
-      # https://github.com/ollama/ollama/blob/v0.40.12/mlx/compat/mlx-c/0001-mlx-c-sdpa-window-size.patch
-      # mlx-c 0.8.0 also lacks `mlx_cuda_get_arch_list`, only needed for CUDA builds:
-      # https://github.com/ollama/ollama/blob/v0.40.15/mlx/compat/mlx-c/0002-cuda-get-arch-list.patch
+      # mlx-c 0.8.0 lacks the `global_scale` argument that upstream adds to `mlx_quantized_matmul`,
+      # so always apply the global scale to the output, as upstream does for non-scalar scales:
+      # https://github.com/ollama/ollama/blob/v0.40.22/mlx/compat/mlx-c/0002-mlx-c-quantized-matmul-global-scale.patch
       patch :DATA
     end
   end
@@ -45,8 +45,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b12177",
-        revision: "6c01da6278ab6c69ed67d9124806b50d2b299ba7"
+        tag:      "b13665",
+        revision: "868803eb50d0c014f8c68a6ab94a877e90920416"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
@@ -67,66 +67,72 @@ class Ollama < Formula
     sha256 "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d"
   end
 
+  # Tiny randomized MLX model for the structured-output test
+  resource "homebrew-test-mlx-config", :test do
+    url "https://huggingface.co/stas/tiny-random-llama-2/resolve/3579d71fd57e04f5a364d824d3a2ec3e913dbb67/config.json"
+    sha256 "9197475bfcc987a4f9361dbc22b33397b101372c137c228b6a6fd7e4adf21622"
+  end
+  resource "homebrew-test-mlx-weights", :test do
+    url "https://huggingface.co/stas/tiny-random-llama-2/resolve/3579d71fd57e04f5a364d824d3a2ec3e913dbb67/model.safetensors"
+    sha256 "852db1b39acb2336abc997440c6f6d6e4ab640f91e5e2aa9e2488d5794159d30"
+  end
+  resource "homebrew-test-mlx-tokenizer", :test do
+    url "https://huggingface.co/stas/tiny-random-llama-2/resolve/3579d71fd57e04f5a364d824d3a2ec3e913dbb67/tokenizer.json"
+    sha256 "0afe36ee1358ce1fa277f4eac935250bb90253ed5c27867eb6ff376ded7d1980"
+  end
+
   # downloads go modules in install and runs a server in test
   deny_network_access! :postinstall
 
   def install
-    # Build llama-server
     llama_source_dir = buildpath/"llama.cpp"
     llama_source_dir.install resource("llama.cpp")
+    # Apply the llama.cpp compat patches as upstream's `PATCH_COMMAND` does, which the source override skips:
+    # https://github.com/ollama/ollama/issues/20232
+    cd llama_source_dir do
+      system "cmake", "-DPATCH_DIR=#{buildpath}/llama/compat", "-DPATCH_LABEL=llama/compat",
+                      "-P", buildpath/"cmake/apply-git-patches.cmake"
+    end
 
-    preset = (OS.mac? && Hardware::CPU.arm?) ? "darwin" : "cpu"
-
-    args = %W[
-      --preset #{preset}
-      -DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP=#{llama_source_dir}
-      -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON
-      -DCMAKE_INSTALL_RPATH=#{loader_path}
-    ]
-
-    system "cmake", "-S", "llama/server", "-B", "llama-server", *args, *std_cmake_args(install_prefix: libexec)
-    system "cmake", "--build", "llama-server"
-    system "cmake", "--install", "llama-server", "--component", "llama-server"
-
-    # Remove ui app directory
     rm_r("app")
-
     ENV["CGO_ENABLED"] = "1"
-
-    # Silence tens of thousands of SDK warnings
     ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
 
-    ldflags = %W[
-      -X github.com/ollama/ollama/version.Version=#{version}
-      -X github.com/ollama/ollama/server.mode=release
+    args = %W[
+      -DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP=#{llama_source_dir}
+      -DOLLAMA_PAYLOAD_INSTALL_PREFIX=#{libexec}
+      -DOLLAMA_GO_OUTPUT=#{libexec}/ollama
+      -DOLLAMA_VERSION=#{version}
     ]
 
-    mlx_args = []
-
-    # Flags for MLX (Apple silicon only)
     if OS.mac? && Hardware::CPU.arm?
       mlx_rpath = rpath(target: formula_opt_lib("mlx-c"))
-      ldflags << "-extldflags '-Wl,-rpath,#{mlx_rpath}'"
-      mlx_args << "-tags=mlx"
+      args << "-DOLLAMA_GO_EXTRA_LDFLAGS=-extldflags '-Wl,-rpath,#{mlx_rpath}'"
 
       # Generate wrappers from our mlx-c; the vendored headers are newer and declare symbols it lacks
       mlx_headers = buildpath/"mlx/include/mlx"
       rm_r(mlx_headers/"c")
       mlx_headers.install_symlink formula_opt_include("mlx-c")/"mlx/c"
-      system "go", "generate", *mlx_args, "./mlx"
+      system "go", "generate", "-tags=mlx", "./mlx"
+
+      # `mlx` bottles on macOS 26+ carry the NAX (Metal 4) kernels, and the
+      # runner skips `mlx_metal_v4` directories on older systems.
+      metal_dir = if MacOS.version >= :tahoe
+        "mlx_metal_v4"
+      else
+        "mlx_metal_v3"
+      end
+      args += %W[
+        -DOLLAMA_BINARY_MLX_C_LIBRARY=#{formula_opt_lib("mlx-c")}/libmlxc.dylib
+        -DOLLAMA_BINARY_XGRAMMAR_LIBRARY=#{formula_opt_lib("xgrammar")}/libxgrammar.a
+        -DOLLAMA_BINARY_MLX_RUNNER_DIR=#{metal_dir}
+        -DXGRAMMAR_VERSION=v#{Formula["xgrammar"].version}
+      ]
     end
 
-    # Build into libexec so the mlx runner's required `<exe_dir>/lib/ollama/`
-    # sibling can be populated without tripping the non-executables-in-bin audit.
-    system "go", "build", *mlx_args, *std_go_args(ldflags:, output: libexec/"ollama")
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args(install_prefix: libexec)
+    system "cmake", "--build", "build", "--target", "ollama-local"
     bin.install_symlink libexec/"ollama"
-
-    # The mlx runner dlopens MLX libraries from `<exe_dir>/lib/ollama/mlx_*/`.
-    # Using `opt` keeps the link stable across mlx-c version bumps.
-    if OS.mac? && Hardware::CPU.arm?
-      (libexec/"lib/ollama/mlx_metal_v3").mkpath
-      ln_sf formula_opt_lib("mlx-c")/"libmlxc.dylib", libexec/"lib/ollama/mlx_metal_v3/libmlxc.dylib"
-    end
   end
 
   service do
@@ -150,36 +156,47 @@ class Ollama < Formula
   end
 
   test do
+    ENV["OLLAMA_MODELS"] = testpath/"models"
+
     # Avoid compiling Metal shaders during backend discovery and the server test.
     ENV["GGML_METAL_DEVICES"] = "0" if OS.mac?
 
     port = free_port
     ENV["OLLAMA_HOST"] = "localhost:#{port}"
 
-    pid = spawn bin/"ollama", "serve"
-    begin
+    with_test_process(bin/"ollama", "serve") do
       sleep 3
       assert_match "Ollama is running", shell_output("curl -s localhost:#{port}")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
 
     # Test MLX (Apple silicon only)
     if OS.mac? && Hardware::CPU.arm?
-      output = shell_output("DYLD_PRINT_LIBRARIES=1 #{bin}/ollama --help 2>&1")
+      output = shell_output("DYLD_PRINT_LIBRARIES=1 #{bin}/ollama --help 2>&1").scrub
       assert_match "libmlxc.dylib", output
       assert_match "libmlx.dylib", output
-    end
 
+      # Structured output on the MLX engine; random weights only produce valid JSON when constrained
+      %w[config weights tokenizer].each do |name|
+        (testpath/"tiny").install resource("homebrew-test-mlx-#{name}")
+      end
+      (testpath/"Modelfile").write "FROM #{testpath}/tiny"
+
+      with_test_process(bin/"ollama", "serve") do
+        sleep 3
+        system bin/"ollama", "create", "tiny", "-f", testpath/"Modelfile"
+        request = { model: "tiny", prompt: "hi", stream: false, format: { enum: ["ok"] } }
+        response = shell_output("curl -s localhost:#{port}/api/generate -d '#{request.to_json}'")
+        assert_equal '"ok"', JSON.parse(response)["response"]
+      end
+    end
     testpath.install resource("homebrew-test-model")
 
     require "pty"
 
     llama_port = free_port
     output = +""
-    r, _w, pid = PTY.spawn(libexec/"lib/ollama/llama-server", "-m", "stories260K.gguf", "--port", llama_port.to_s)
-    begin
+
+    PTY.spawn(libexec/"lib/ollama/llama-server", "-m", "stories260K.gguf", "--port", llama_port.to_s) do |r, _w, pid|
       timeout = Time.now + 20
       until output.include?("listening on")
         raise "timed out waiting for llama-server to start\n#{output}" if Time.now > timeout
@@ -193,7 +210,7 @@ class Ollama < Formula
         end
       end
 
-      assert_match "listening on http://127.0.0.1:#{llama_port}", output
+      assert_match "listening on http://localhost:#{llama_port}", output
     ensure
       Process.kill "TERM", pid
       Process.wait pid
@@ -202,71 +219,28 @@ class Ollama < Formula
 end
 
 __END__
-diff --git a/mlx/cuda.go b/mlx/cuda.go
---- a/mlx/cuda.go
-+++ b/mlx/cuda.go
-@@ -117,21 +117,7 @@
- }
- 
- func cudaCompilationTargets() ([]string, error) {
--	targets := mlxCheck(C.mlx_vector_string_new())
--	defer freeVectorString(targets)
--	if err := mlxError(C.mlx_cuda_get_arch_list(&targets)); err != nil {
--		return nil, err
--	}
--
--	result := make([]string, int(mlxCheck(C.mlx_vector_string_size(targets))))
--	for i := range result {
--		var value *C.char
--		if err := mlxError(C.mlx_vector_string_get(&value, targets, C.size_t(i))); err != nil {
--			return nil, err
--		}
--		result[i] = C.GoString(value)
--	}
--	return result, nil
-+	return nil, fmt.Errorf("mlx_cuda_get_arch_list is not available in this mlx-c")
- }
- 
- func deviceInfoString(info C.mlx_device_info, key string) (string, error) {
-diff --git a/mlx/fast.go b/mlx/fast.go
-index f9927ca..20012fa 100644
---- a/mlx/fast.go
-+++ b/mlx/fast.go
-@@ -21,6 +21,13 @@ func FastScaledDotProductAttention(q, k, v *Array, scale float32, windowSize int
- // windowSize restricts each query to the most recent windowSize keys
- // (sliding window attention); pass FastSDPANoWindow for full context.
- func FastScaledDotProductAttentionWithSinks(q, k, v *Array, scale float32, windowSize int, mode string, mask, sinks *Array) *Array {
-+	if windowSize > 0 {
-+		if mode != "causal" {
-+			panic("mlx: sliding-window SDPA requires causal mode")
-+		}
-+		mode, mask = "array", causalWindowMask(q, k, windowSize)
-+	}
-+
- 	cMode := C.CString(mode)
- 	defer C.free(unsafe.Pointer(cMode))
- 
-@@ -40,10 +47,22 @@ func FastScaledDotProductAttentionWithSinks(q, k, v *Array, scale float32, windo
+--- a/mlx/ops_extra.go
++++ b/mlx/ops_extra.go
+@@ -112,20 +112,9 @@
+ 		b = biases.ctx
  	}
  
- 	out := New("FAST_SDPA")
--	mlxCheck(C.mlx_fast_scaled_dot_product_attention(&out.ctx, q.ctx, k.ctx, v.ctx, C.float(scale), C.int(windowSize), cMode, maskCtx, sinksCtx, C.bool(false), DefaultStream().ctx))
-+	mlxCheck(C.mlx_fast_scaled_dot_product_attention(&out.ctx, q.ctx, k.ctx, v.ctx, C.float(scale), cMode, maskCtx, sinksCtx, C.bool(false), DefaultStream().ctx))
+-	// The native argument requires a scalar float32 scale and nvfp4 mode;
+-	// globalScale is stored in that representation (ToMLXGlobalScale) but
+-	// callers may hold other shapes.
+-	var gs C.mlx_array
+-	fallback := false
+-	if globalScale != nil && (mode != "nvfp4" || globalScale.Size() != 1) {
+-		fallback = true
+-	} else if globalScale != nil {
+-		gs = globalScale.ctx
+-	}
+-
+ 	out := New("QUANTIZED_MATMUL")
+-	mlxCheck(C.mlx_quantized_matmul(&out.ctx, x.ctx, w.ctx, scales.ctx, b, C.bool(transpose), optGroupSize, optBits, cMode, gs, DefaultStream().ctx))
+-	if fallback {
++	mlxCheck(C.mlx_quantized_matmul(&out.ctx, x.ctx, w.ctx, scales.ctx, b, C.bool(transpose), optGroupSize, optBits, cMode, DefaultStream().ctx))
++	if globalScale != nil {
+ 		return scaleAndCast(out, globalScale)
+ 	}
  	return out
- }
- 
-+// causalWindowMask mirrors MLX's causal sliding-window SDPA: with queries
-+// aligned to the end of the keys, key j is visible to query i when
-+// 0 <= i-j < window.
-+func causalWindowMask(q, k *Array, window int) *Array {
-+	qL, kL := q.Dim(2), k.Dim(2)
-+	dist := Sub(
-+		Arange(float64(kL-qL), float64(kL), 1, DTypeInt32).ExpandDims(1),
-+		Arange(0, float64(kL), 1, DTypeInt32).ExpandDims(0),
-+	)
-+	return Where(dist.Less(FromValue(0)), FromValue(false), dist.Less(FromValue(window)))
-+}
-+
- type LayerNorm struct {
- 	Weight *Array `weight:"weight"`
- 	Bias   *Array `weight:"bias"`

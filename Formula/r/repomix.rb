@@ -6,10 +6,13 @@ class Repomix < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "c8151c3b6ba3558f009400ae69ca407b75c6a8e9871ee22cf6b9bdd6a3ab7639"
     sha256 cellar: :any_skip_relocation, all: "25ba7c7613dc7d6e58c216814d099c6fdfec14f2a4e991704e36596cdecc46c4"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

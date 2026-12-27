@@ -13,6 +13,7 @@ class PaxRunner < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "88e8ef89e50ea734969071d15385e08a6500cf4ffb0ead0347b10ed38b9d8525"
     sha256 cellar: :any_skip_relocation, all: "f7195e6a142137e103125c0176376e562a2e0ba115d5e61ed15b0c2a00e92cf5"
   end
 

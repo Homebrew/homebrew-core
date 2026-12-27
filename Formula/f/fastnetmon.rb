@@ -1,17 +1,18 @@
 class Fastnetmon < Formula
   desc "DDoS detection tool with sFlow, Netflow, IPFIX and port mirror support"
   homepage "https://github.com/pavel-odintsov/fastnetmon/"
-  url "https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v1.2.9.tar.gz"
-  sha256 "5ecc10791af04fc1fd720a9a113060668426aa798d5b6c3921364213a31a5e9b"
+  url "https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v1.2.10.tar.gz"
+  sha256 "3497d711b5263183b112c5f99e0badab0d57ae5cef229e2c50fbb631f2abf167"
   license "GPL-2.0-only"
-  revision 15
+  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "f95d3a968d469fdd122aacb36a308cce239d1350758ea510a2b858034a6b88e9"
-    sha256 cellar: :any, arm64_tahoe:       "d81099209c20e5e451657a9521580cf78c5d747c62212e6b92e2e9090ccc1175"
-    sha256 cellar: :any, arm64_sequoia:     "0c6aefe22d27b9fa63a23e840992f58f7d42e7c6b4b4ef8b4467c5147187ad82"
-    sha256               arm64_linux:       "7edd6283c3251299d5e5f977566239e4478786aec42793c63ab1bca084c1e22e"
-    sha256               x86_64_linux:      "43ffa8f999c13b3b11f80cef9f27d09439606a34e3528eda66e209a782e48179"
+    manifest_sha256 "9d0f0513cabd8f0e285af00c9951cea044aefa8cce802b9eb1a681e516151cf9"
+    sha256 cellar: :any, arm64_golden_gate: "4f8056c3ebe08764afcbbc10ed43171a6d303ef012f98ad2742660b8625b58aa"
+    sha256 cellar: :any, arm64_tahoe:       "615e72898811709972c03868d9ab1cd8953e7bc7559dbd901797bb326b844b90"
+    sha256 cellar: :any, arm64_sequoia:     "e0a8973175200071f08712dbcfb77cbbdcbd651693c0468ef33d1fed9be8004c"
+    sha256               arm64_linux:       "9ac2d78018d39c9572f3ec70957dcba9d1ca48cb3c0c61cc8419292e04826007"
+    sha256               x86_64_linux:      "90095ed883e8c0fa24e2561e917d36ba8a029270596deeb56142999a8e05b00c"
   end
 
   depends_on "cmake" => :build
@@ -32,6 +33,8 @@ class Fastnetmon < Formula
     depends_on "elfutils"
     depends_on "libbpf"
   end
+
+  allow_network_access! :test
 
   def install
     system "cmake", "-S", "src", "-B", "build",
@@ -63,14 +66,12 @@ class Fastnetmon < Formula
     cp etc/"fastnetmon.conf", testpath
     inreplace "fastnetmon.conf", %r{/tmp/(fastnetmon(?:_ipv6)?\.dat)}, testpath/"\\1"
 
-    pid = spawn opt_sbin/"fastnetmon", "--configuration_file", testpath/"fastnetmon.conf", "--log_to_console"
-    sleep 60
-
-    assert_path_exists testpath/"fastnetmon.dat"
-    assert_path_exists testpath/"fastnetmon_ipv6.dat"
-    assert_match "Incoming traffic", (testpath/"fastnetmon.dat").read
-    assert_match "Incoming traffic", (testpath/"fastnetmon_ipv6.dat").read
-  ensure
-    Process.kill "SIGTERM", pid
+    with_test_process(sbin/"fastnetmon", "--configuration_file", testpath/"fastnetmon.conf", "--log_to_console") do
+      sleep 60
+      assert_path_exists testpath/"fastnetmon.dat"
+      assert_path_exists testpath/"fastnetmon_ipv6.dat"
+      assert_match "Incoming traffic", (testpath/"fastnetmon.dat").read
+      assert_match "Incoming traffic", (testpath/"fastnetmon_ipv6.dat").read
+    end
   end
 end

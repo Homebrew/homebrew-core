@@ -13,6 +13,7 @@ class Udis86 < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "5695cbec548da1d01935d7f3033e8d02f86a1fa5434c92791b065ac4ee819324"
     sha256 cellar: :any, arm64_golden_gate: "43ffd7492dd24a7ab0ca827bb0d6a341f53f0a8c2ecd9df3a0e7ccc13d37cea3"
     sha256 cellar: :any, arm64_tahoe:       "6a4f65773f826eee44097f7dc87595becdf9eb9e4cfda3582c28548a46815889"
     sha256 cellar: :any, arm64_sequoia:     "00dbd553b6e18ce7463ee3b5b16ab9eb3faf64a0ff6fa4876400ac11080651f4"

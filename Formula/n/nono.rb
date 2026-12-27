@@ -1,8 +1,8 @@
 class Nono < Formula
   desc "Capability-based sandbox shell for AI agents with OS-enforced isolation"
   homepage "https://nono.sh"
-  url "https://github.com/nolabs-ai/nono/archive/refs/tags/v0.82.0.tar.gz"
-  sha256 "7a2db3faa14a6218d336d62ed14e0447a9876c3a26478dab25854929774cd680"
+  url "https://github.com/nolabs-ai/nono/archive/refs/tags/v0.84.0.tar.gz"
+  sha256 "a5fa86cc635105adec472b42f1921b9d9300af80a955c8ef5edd164193d7d24f"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,12 @@ class Nono < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b2561479b9f4511afe0aaa0f31a750924520a55fdf55f74e57e77d8fb47fa55"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc941ac53eb2db39d5e7a9fc2dac8bd759488700402d2940827309f56b12702a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "40f98cd85f78f366a4390ff181963afe7df01fbb0263d3e5163509883c0b1563"
-    sha256 cellar: :any,                 arm64_linux:       "63ec3073004c8a51b8931c569012c252e91ead81673c0c4ea4bdd0b10fd0b63d"
-    sha256 cellar: :any,                 x86_64_linux:      "55f7ca8e5430cfbfcdea57974818df968f2de5bb250cdda99b2f6c5cf7b081ac"
+    manifest_sha256 "601910b40a489e46db2065ed9a1c80b8db7c815b9def27115b5ab7df7b1621d4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84bc12b0f0ad3443addb10a37d17279b28772f84ba245712ad416732c57c37df"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5d36b354af411fc80d149b18a74b866fcd83ba9207ad8a098119600509b39887"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c39718ae5b33f16853eb5b69dab0f1321e17592d808b341e6df36961a38d8601"
+    sha256 cellar: :any,                 arm64_linux:       "205ef8f2863274e58e7b0d257c56e8f055fbf3e799d43aad771fe914c209265b"
+    sha256 cellar: :any,                 x86_64_linux:      "c8be10a104fdf7eb13d66ce96905a5b9d73933a867935ebc3fb8c460e1755002"
   end
 
   depends_on "pkgconf" => :build

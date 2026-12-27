@@ -7,6 +7,7 @@ class Flvmeta < Formula
   head "https://github.com/noirotm/flvmeta.git", branch: "master"
 
   bottle do
+    manifest_sha256 "aed3831e421c2cf49e36602043db0428ddf3d06fc158f243412d43c26430adc1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31393d5899d781eda032cc8e6866a1ca948303171b1264bbc6130293183cb489"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f9db2e32066c386d1adf27b7e492c7ce7036d6b47548047b9c7c20ce4086a73"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8686b1d77ca6dec644725fded64322a898bbc7e2b79a221384bac376094e1af6"

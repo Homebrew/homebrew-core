@@ -9,6 +9,7 @@ class WebpPixbufLoader < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "aba23d58d493f880e4fe4c29c9f3403b3368b295d02f06ca58043fc656067805"
     sha256 cellar: :any, arm64_golden_gate: "665dd4028b4caa882dc587b17fb481a4af606eacdc40441cce3504ce8a0c35ef"
     sha256 cellar: :any, arm64_tahoe:       "467ab2b45de6bd89134d996c60f43d5e31be59fe7b456aac4438ea3983724803"
     sha256 cellar: :any, arm64_sequoia:     "c51af8034aa08c422d03f920a6700592e626a1d92d0660f4b391add97552da80"
@@ -24,6 +25,8 @@ class WebpPixbufLoader < Formula
   depends_on "gdk-pixbuf"
   depends_on "glib"
   depends_on "webp"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args
@@ -58,7 +61,7 @@ class WebpPixbufLoader < Formula
       }
     C
 
-    gdk_pixbuf_pc = Formula["gdk-pixbuf"].lib.glob("pkgconfig/gdk-pixbuf-*.pc").first.basename(".pc")
+    gdk_pixbuf_pc = formula_opt_lib("gdk-pixbuf").glob("pkgconfig/gdk-pixbuf-*.pc").first.basename(".pc")
     flags = shell_output("pkgconf --cflags --libs #{gdk_pixbuf_pc}").chomp.split
     system ENV.cc, "test.c", "-o", "test_loader", *flags
     system "./test_loader", "test.webp"

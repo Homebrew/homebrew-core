@@ -6,6 +6,7 @@ class Nethogs < Formula
   license "GPL-2.0-or-later"
 
   bottle do
+    manifest_sha256 "d530229191fc426bdcef7b01dac16ca4e75b5e67ce1c8036713977bdca2e14ab"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d34138d7af5a68efef4f1b335884814c29c9739c76568bedd57ebf618f93f67"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1092b122d659b8a17bdc48252e01474e4ef104e93c1c46424db33263b57563d7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3b2242e689d96e298df5dd45c9d77829d4fba1354640421253a4b27e41c50490"
@@ -17,6 +18,8 @@ class Nethogs < Formula
 
   uses_from_macos "libpcap"
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     ENV.append "CXXFLAGS", "-std=c++14"

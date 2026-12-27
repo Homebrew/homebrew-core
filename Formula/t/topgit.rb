@@ -6,6 +6,7 @@ class Topgit < Formula
   license "GPL-2.0-only"
 
   bottle do
+    manifest_sha256 "820328df15201d3acecf5493f3a089d525252a0de7f746e863a0242e8b588c1c"
     sha256 cellar: :any_skip_relocation, all: "00f58e04cdec33f5f8b5a141443aeba8fd6ceb94bc43b834954dbd40eda37e73"
   end
 

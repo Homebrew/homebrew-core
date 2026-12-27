@@ -1,12 +1,13 @@
 class DesktopFileUtils < Formula
   desc "Command-line utilities for working with desktop entries"
-  homepage "https://wiki.freedesktop.org/www/Software/desktop-file-utils/"
+  homepage "https://wiki.freedesktop.org/Software/desktop-file-utils/"
   url "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.29.tar.xz"
   sha256 "661f225be4c667abc4962f075717db4252b63c84480f6d37b26050d029da8fa0"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "74816e9ba31246a17abaf330d0f247f850c42f882b93d8fdead6575c03cb8483"
     sha256 arm64_golden_gate: "13a8ed5b67571a08e0cc77c6c403eb94bb364cde3e1ecb47d250e9f04939422c"
     sha256 arm64_tahoe:       "672164493b9d75d0165c82965299a0a14fd13a5d37c7a9dbf9ec790aae184938"
     sha256 arm64_sequoia:     "affde13278895c14a46fc275448917d94f07acdcfadf7882808c5f238e98846e"
@@ -23,6 +24,8 @@ class DesktopFileUtils < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

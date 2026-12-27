@@ -1,8 +1,8 @@
 class PhraseCli < Formula
   desc "Tool to interact with the Phrase API"
   homepage "https://phrase.com/"
-  url "https://github.com/phrase/phrase-cli/archive/refs/tags/2.71.0.tar.gz"
-  sha256 "8302be1fff596c9d5da0cba82c1a4697dbda38a7140eea1d9238e6f186da282d"
+  url "https://github.com/phrase/phrase-cli/archive/refs/tags/2.84.0.tar.gz"
+  sha256 "a01f9a0f5ecbd94965b0fd9643305a791a30cf0a5d7e0b278979791f0bb909ae"
   license "MIT"
 
   livecheck do
@@ -13,11 +13,12 @@ class PhraseCli < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a066d0c1a0052528731bade992114edd8913ea555cf741e22fd8b662c303d1ec"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a066d0c1a0052528731bade992114edd8913ea555cf741e22fd8b662c303d1ec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a066d0c1a0052528731bade992114edd8913ea555cf741e22fd8b662c303d1ec"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8a5702d47941f9f7d671951aa79786c764aa0df1841513a78d69b3eb1e3f2022"
-    sha256 cellar: :any,                 x86_64_linux:      "1b83553ac071364a0566a5f7cba49cf89d507e0a07780f9d299c557f3c6439cd"
+    manifest_sha256 "4b574bdc12b2fa9e3454e43a8986c126596d3d27b24f3f8fe352b7f6e6a11efa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "02952044204a0b147279d506ba07dc91335147a0b2d4fa5df0fc38912395fc09"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02952044204a0b147279d506ba07dc91335147a0b2d4fa5df0fc38912395fc09"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02952044204a0b147279d506ba07dc91335147a0b2d4fa5df0fc38912395fc09"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a7e01ecbe18c9603be74218fe55a3078630dfabc4d0f1096ac3043b848c70e6"
+    sha256 cellar: :any,                 x86_64_linux:      "7861efd2a69a083d0ab017f175a3fb703d5a27f10c5c8a71a25d7c84d26730e0"
   end
 
   depends_on "go" => :build

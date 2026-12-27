@@ -7,6 +7,7 @@ class MemcacheTop < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "f66d4e2cff8f0413dd19d9b0b54ab7077e8f2c3277d7fc7519efbaefbd2130ab"
     sha256 cellar: :any_skip_relocation, all: "2ea3d9e19842c495db8dfe35711495867fbd1f3745558f4d6e93c1dbde3d35a9"
   end
 
@@ -17,12 +18,9 @@ class MemcacheTop < Formula
   end
 
   test do
-    pid = spawn bin/"memcache-top", "--instances=127.0.0.1:#{free_port}", "--port=#{free_port}"
-    sleep 10
-    assert_nil Process.wait(pid, Process::WNOHANG), "memcache-top exited early"
-    Process.kill "TERM", pid
-  ensure
-    Process.kill "TERM", pid
-    Process.wait pid
+    with_test_process(bin/"memcache-top", "--instances=127.0.0.1:#{free_port}", "--port=#{free_port}") do |pid|
+      sleep 10
+      assert_nil Process.wait(pid, Process::WNOHANG), "memcache-top exited early"
+    end
   end
 end

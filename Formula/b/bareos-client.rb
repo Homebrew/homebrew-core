@@ -1,9 +1,8 @@
 class BareosClient < Formula
   desc "Client for Bareos (Backup Archiving REcovery Open Sourced)"
   homepage "https://www.bareos.com/"
-  # TODO: Switch to openssl@4 in 26.0.0 - https://github.com/bareos/bareos/milestone/16
-  url "https://github.com/bareos/bareos/archive/refs/tags/Release/25.1.2.tar.gz"
-  sha256 "adb393484d4b808f5f9b6321c7474f0d256c3fb472e2ff538af2645f4f5f132c"
+  url "https://github.com/bareos/bareos/archive/refs/tags/Release/26.0.0.tar.gz"
+  sha256 "7783ce93a114685028cb1a9aa1a1d0cdd8d7d65add4516d5d3df35a2902736b7"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -12,21 +11,23 @@ class BareosClient < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "57018722bef53776dc455e0603e3fa415e2bce143ed644a0f00acf0e766d56b5"
-    sha256 arm64_tahoe:       "40c5aa57636874a384d06b020ba1d3139c99083f90e3696a612a151b20debcab"
-    sha256 arm64_sequoia:     "80677ad50f57e4c244b9c00a0613aadb275f4a5923dcb1986b754abbbd55f535"
-    sha256 arm64_linux:       "be07c2b5014850060aa8bfb54c3d00b83b997183adc00cb502b701b402ffbf51"
-    sha256 x86_64_linux:      "d687f13b737805c57dbad2c6ad4c214ed77c155481056810d153e1bf50bebcf5"
+    manifest_sha256 "1b91fb543a2133a8f6d8f93b586b75d7a9ea2c95c86cad42b7f5657dadde1e1c"
+    sha256 arm64_golden_gate: "106bd0aba1e18bb692e45a98b6af749036d733cd4a867a8a68c129287a3ad31e"
+    sha256 arm64_tahoe:       "bdfa963d82d0b728aba547ec355458e547b2b39c2af2f67fa34907ed59dc9c12"
+    sha256 arm64_sequoia:     "68f5a2b4eb46c8b6b4404897274c365164e3466023a8e2b66d045391eedb0405"
+    sha256 arm64_linux:       "0f0b9330a23d7962a12f686e959497019bcc29beea52145d57409c385c2d4d3f"
+    sha256 x86_64_linux:      "9c1ab6446fa868701888c28dd75c75f63da11292fbf4df486fddf85219fe1cfc"
   end
 
   depends_on "cli11" => :build
   depends_on "cmake" => :build
   depends_on "cpp-gsl" => :build
-  depends_on "fmt" => :build
+  depends_on "tl-expected" => :build
   depends_on "utf8cpp" => :build
+  depends_on "fmt"
   depends_on "jansson"
   depends_on "lzo"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "readline"
   depends_on "xxhash"
 
@@ -41,6 +42,8 @@ class BareosClient < Formula
 
   conflicts_with "bacula-fd", because: "both install a `bconsole` executable"
 
+  deny_network_access!
+
   def install
     # Work around Linux build failure by disabling warnings:
     # lmdb/mdb.c:2282:13: error: variable 'rc' set but not used [-Werror=unused-but-set-variable]
@@ -53,6 +56,7 @@ class BareosClient < Formula
 
     # Work around hardcoded paths forced static linkage on macOS
     inreplace "core/cmake/BareosFindAllLibraries.cmake", "set(OPENSSL_USE_STATIC_LIBS 1)", ""
+    inreplace "core/CMakeLists.txt", "/opt/openssl@3)", "/opt/openssl@4)"
 
     inreplace "core/src/filed/CMakeLists.txt",
               "bareos-fd PROPERTIES INSTALL_RPATH \"@loader_path/../${libdir}\"",
@@ -64,6 +68,7 @@ class BareosClient < Formula
               "  NAME Microsoft.GSL\n  VERSION \"5.0.0\""
 
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args,
+                    "-DCPM_LOCAL_PACKAGES_ONLY=ON",
                     "-DENABLE_PYTHON=OFF",
                     "-Dworkingdir=#{var}/lib/bareos",
                     "-Darchivedir=#{var}/bareos",

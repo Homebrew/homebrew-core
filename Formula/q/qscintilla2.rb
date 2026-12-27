@@ -18,6 +18,7 @@ class Qscintilla2 < Formula
   end
 
   bottle do
+    manifest_sha256 "307f32589a050b1cc3e85e85182ea8d459a93cc554ad696c210d76cfb390124c"
     sha256 cellar: :any, arm64_golden_gate: "93a24d7ccc16cd7a9f8d60b13454e967e454c53e1cb2acaf8822982e1da2256a"
     sha256 cellar: :any, arm64_tahoe:       "93a24d7ccc16cd7a9f8d60b13454e967e454c53e1cb2acaf8822982e1da2256a"
     sha256 cellar: :any, arm64_sequoia:     "56b396fd81246ea9521595ba013b1363c8ed63560d6327bde0085c9a4e3ed40c"
@@ -30,10 +31,16 @@ class Qscintilla2 < Formula
   depends_on "python@3.15" => [:build, :test]
   depends_on "qtbase"
 
+  deny_network_access!
+
   def install
     args = %w[-config release]
     if OS.mac?
-      spec = (ENV.compiler == :clang) ? "macx-clang" : "macx-g++"
+      spec = if ENV.compiler == :clang
+        "macx-clang"
+      else
+        "macx-g++"
+      end
       args += %W[-spec #{spec}]
     end
 
@@ -66,11 +73,11 @@ class Qscintilla2 < Formula
       mv "pyproject-qt#{qt.version.major}.toml", "pyproject.toml"
       (buildpath/"Python/pyproject.toml").append_lines <<~TOML
         [tool.sip.project]
-        sip-include-dirs = ["#{pyqt.opt_prefix/site_packages}/PyQt#{pyqt.version.major}/bindings"]
+        sip-include-dirs = ["#{pyqt.opt_prefix}/#{site_packages}/PyQt#{pyqt.version.major}/bindings"]
       TOML
 
       args = %W[
-        --target-dir #{prefix/site_packages}
+        --target-dir #{prefix}/#{site_packages}
         --qsci-features-dir #{share}/qt/mkspecs/features
         --qsci-include-dir #{include}
         --qsci-library-dir #{lib}

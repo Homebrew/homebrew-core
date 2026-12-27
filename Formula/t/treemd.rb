@@ -1,17 +1,18 @@
 class Treemd < Formula
   desc "TUI and CLI dual pane markdown viewer"
   homepage "https://github.com/epistates/treemd"
-  url "https://github.com/Epistates/treemd/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "9808666913e3698eef1372e614044678a32ba7cdc6da514080c442c12ee3fed9"
+  url "https://github.com/Epistates/treemd/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "61e04bb0cc0bd730299f569772da84f9801f82612cbafd1b17ed37da132b0609"
   license "MIT"
   head "https://github.com/epistates/treemd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d501fbf629662a2c7b232db52220b90b1201eff0f8bdf1e9da7c461cde485fd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "adab7457bf8b506f769667fccb731cddac0c7f7b5429ab1f7cdd635b18566eea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d91b787ba61e5b7b54db108141c01155d496582bff2d952f80bcfeaa9b92b20"
-    sha256 cellar: :any,                 arm64_linux:       "12b15ef71fe562c31cf54dc35aa09675fe4839931267c7691dcc03832567966b"
-    sha256 cellar: :any,                 x86_64_linux:      "4e3b5f81d64531162749333a482c95c5ad9a06e1450f13cec2bb68d5902540cc"
+    manifest_sha256 "6288ac432b04392c60408d02860c6ed48774ec7ef3cb57ebd714f8f17ae62b32"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c153750d7bf94ba72225e3048adf896c9a80d12732fb0777583459f400fab5b4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39485559d93f6eb84a3905b871b493b74c71516da39803c289930fb1f923ffdd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "95016f683c27c0c04f91797d4e0ef051e3b8366dbb484a9264cedfbaa664108f"
+    sha256 cellar: :any,                 arm64_linux:       "9b20db382b95708d675da25d21e7700123959af127d2fc876173ac880518ddbc"
+    sha256 cellar: :any,                 x86_64_linux:      "a5271dd06a2bf8f65ffca2fb7b5ae22ac495c95ac576220986de5f31ae1e83e4"
   end
 
   depends_on "rust" => :build

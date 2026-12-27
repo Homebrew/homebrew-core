@@ -1,19 +1,22 @@
 class Odinfmt < Formula
   desc "Formatter for The Odin Programming Language"
   homepage "https://github.com/DanielGavin/ols"
-  url "https://github.com/DanielGavin/ols/archive/refs/tags/dev-2026-10.tar.gz"
-  sha256 "49ce783760429421645f6b4125dda374154148fdfbcb66fce61f772dbfaba851"
+  url "https://github.com/DanielGavin/ols/archive/refs/tags/dev-2026-12.tar.gz"
+  sha256 "c7f41c95bdd9ffe6b03391a785d49280352ef726285c94bc460ca68d58840850"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d7204e2cf8978a8ef3b16ca73d3b002eb2773c594cd1d07fa175088be6ff2722"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5fc59dbaa066ed0bd649145842793f5c987e09e06d20ecbaf7e4969df21c190"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e619175a3b0e58308d0fcb7c5fe11b4c4de1670afee2e8ba89f97c2203ef991"
-    sha256 cellar: :any,                 arm64_linux:       "8a2e83aee3af156bc579a5f86ab8d8af6aededf2bd7d8378761be7f85bc67e93"
-    sha256 cellar: :any,                 x86_64_linux:      "cf441bc58150c14a9c817b63dbae8d1fde699bbbf90d4880fbe5335e985834e2"
+    manifest_sha256 "d68f9df61ff1ca876b81e18fe821c60464ad859126522a233c77c1d48838c8cd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "22c8800cce4cc4e574ed7514ae1e394ac3335422481f3d2a39d6b9463a5716a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2342d964dfc3de57db2744d76b7c1142e931fb999e7570d6ab815be05777858"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a437288466169bb161f588fc4e399cfe225fcaa71c0e0a32b434351e0be0b603"
+    sha256 cellar: :any,                 arm64_linux:       "93b41bb9f9da917de631be3421458353fadbc0e327b0502131ab439165290def"
+    sha256 cellar: :any,                 x86_64_linux:      "1a8b67baf09ddb6dd7d50724ac1f7c09b3cd95e78b156ffe7b743d95e7e09d30"
   end
 
   depends_on "odin" => :build
+
+  deny_network_access!
 
   def install
     args = %w[

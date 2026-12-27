@@ -2,17 +2,18 @@ class RustAnalyzer < Formula
   desc "Experimental Rust compiler front-end for IDEs"
   homepage "https://rust-analyzer.github.io/"
   url "https://github.com/rust-lang/rust-analyzer.git",
-      tag:      "2026-11-16",
-      revision: "946b80a756ac1a1ef8882ec65e4f3199e38a23c7"
+      tag:      "2026-12-21",
+      revision: "93f48034d8e96a3428438ad77da548025550bf84"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f03a183c3bf9003bf633f30c6f99008f93ca41e7cde18b824c49df667b2e80b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b0f971cd6a768b66858a92ca75384f1255f6be8dc71c9cc2ccfea314f4d99c95"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1ecd48a54e88941adf821de9450af21b298586b00483eea406310776b70e2082"
-    sha256 cellar: :any,                 arm64_linux:       "b774cc56309e70f1780a3f8979c57ea107c00d74bd3086c3c7650f26adf53c04"
-    sha256 cellar: :any,                 x86_64_linux:      "2c67586b773c65cb6ffd7b74f85afc388e8c44f9c401f338401d86440b5b9de1"
+    manifest_sha256 "a26df406799f1765503a08778761e7e0240cb76074507b732cb994687e6e7e48"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "865629647bcaa4d157f107dd09e3a8a8380fc1f746329dc312c3cfc4eee8635e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc1a8df65218da79cdbeb44a46db79fb8dcf381d65100cb157be8b69f432fafb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35ea5a70d785e8f4a2f72ae9f17237fa0ec6f941cf58e80209aecc753b1bdeb0"
+    sha256 cellar: :any,                 arm64_linux:       "494e15891eae966e34e28fc7a3748ba0321d40f0c27e69109b5bc38f929e0dfb"
+    sha256 cellar: :any,                 x86_64_linux:      "cca4cd596c05838eef2e81fcdb254f9069b9e12fef4822ada551ef6a216a5ac1"
   end
 
   depends_on "rust" => :build

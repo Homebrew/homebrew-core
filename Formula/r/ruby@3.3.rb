@@ -1,9 +1,10 @@
 class RubyAT33 < Formula
   desc "Powerful, clean, object-oriented scripting language"
   homepage "https://www.ruby-lang.org/"
-  url "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.13.tar.gz"
-  sha256 "4cae72e971bd1cdb20ca87d299111182417c5276c162de8ead0ab0531426cd61"
+  url "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.gz"
+  sha256 "d0438ee291b0cacaf97c7a71df4c939d7f3265c8c2d1b8ffe27311f71fc680b0"
   license "Ruby"
+  revision 1
 
   livecheck do
     url "https://www.ruby-lang.org/en/downloads/"
@@ -11,11 +12,12 @@ class RubyAT33 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "2fb8dcd7e74a3df2cc3015de44948d4a2f5d16814f1243ec120c3e86e905d4e4"
-    sha256 arm64_tahoe:       "01802ceee30dd61aa336ce5c14252598a82357c35c30704087fa66d2d5812a46"
-    sha256 arm64_sequoia:     "21988c8cb841d7013a20edc34f67660eae1ad002ed97da0872a89fbb26a9c63f"
-    sha256 arm64_linux:       "b48401588f513a271b02b81e426f5b884b98ace1185387aa513ab96714b2dfbb"
-    sha256 x86_64_linux:      "ea2e4f37b328353aaec446b9d17d9ca2fec8b825a6c2836ed80abb20bf2682ac"
+    manifest_sha256 "257fbf4bc41011236db19ec5efad945afc73eb2888cf38a00ec270dfce970efd"
+    sha256 arm64_golden_gate: "d19668aafea8ab47e073310c319ab84ea3bee7afdfd9a7d3eb828aa25113ab65"
+    sha256 arm64_tahoe:       "ca64821e6570f8823134086e1bea1062eb37489b838eb82ea7d5657c072efdad"
+    sha256 arm64_sequoia:     "6e10ad4771f32017998bdb88d4502f8997d09b59d6ae091cf7b9f0bfd511cb59"
+    sha256 arm64_linux:       "6ce8b7b0e93fb251ed0f866c9c9e0b0a1cbc2d65f1ab973fbabdb59654d01b62"
+    sha256 x86_64_linux:      "adc08ceb4917e5e2bc8082647ed1370ef81fc3516f6e64c935f44ada1d4421d0"
   end
 
   keg_only :versioned_formula
@@ -38,8 +40,8 @@ class RubyAT33 < Formula
   # The exception is Rubygem security fixes, which mandate updating this
   # formula & the versioned equivalents and bumping the revisions.
   resource "rubygems" do
-    url "https://rubygems.org/rubygems/rubygems-4.0.23.tgz"
-    sha256 "843f89b1c9c35c28f7ccaf4580cde1e7b00dbd1907b46bcfdcdbc6afa7345e56"
+    url "https://rubygems.org/rubygems/rubygems-4.1.4.tgz"
+    sha256 "0d022d772dc5c11ca702043ced60fe47261c0040fd0cbc7c01ce136bb1192246"
 
     livecheck do
       url "https://rubygems.org/pages/download"
@@ -57,7 +59,7 @@ class RubyAT33 < Formula
     HOMEBREW_PREFIX/"lib/ruby/gems/#{api_version}/bin"
   end
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
+  def openssl = dep("openssl").name
 
   def install
     # otherwise `gem` command breaks

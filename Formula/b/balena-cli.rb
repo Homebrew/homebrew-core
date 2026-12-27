@@ -1,23 +1,17 @@
 class BalenaCli < Formula
   desc "Command-line tool for interacting with the balenaCloud and balena API"
   homepage "https://docs.balena.io/reference/balena-cli/latest/"
-  url "https://registry.npmjs.org/balena-cli/-/balena-cli-25.2.26.tgz"
-  sha256 "65650e9f3dce52fc810e1dbb6a224c6896b5b3e799d8a488820ecc4ea40bb3fa"
+  url "https://registry.npmjs.org/balena-cli/-/balena-cli-26.3.5.tgz"
+  sha256 "4539885aaa712c611fc8ca3f86be67c53c9de89033d490213c4c016a157d5f05"
   license "Apache-2.0"
 
-  livecheck do
-    url "https://registry.npmjs.org/balena-cli/latest"
-    strategy :json do |json|
-      json["version"]
-    end
-  end
-
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "e6d437674805f95c7d78b7f3509e0eb3228ed4811c06fb602b75118d2ee5dced"
-    sha256 cellar: :any, arm64_tahoe:       "e6d437674805f95c7d78b7f3509e0eb3228ed4811c06fb602b75118d2ee5dced"
-    sha256 cellar: :any, arm64_sequoia:     "e6d437674805f95c7d78b7f3509e0eb3228ed4811c06fb602b75118d2ee5dced"
-    sha256 cellar: :any, arm64_linux:       "c807d653c9a39258bd550579d62c67efb400e1c5c2445402128db57b52b8952c"
-    sha256 cellar: :any, x86_64_linux:      "18aa8bc9a536a16a7ad9290c9e2db2ea465dcbf9d304762f5f72914e697dfb3b"
+    manifest_sha256 "3af5050efcc72677f871bf1cd64b1571080fa86a74c6a4dc654d5c4a63ccd347"
+    sha256 cellar: :any, arm64_golden_gate: "7c59f0d953665954afaaaa3cb699547e5f6e2b2864e2a996fa6a7414ce4dd315"
+    sha256 cellar: :any, arm64_tahoe:       "7c59f0d953665954afaaaa3cb699547e5f6e2b2864e2a996fa6a7414ce4dd315"
+    sha256 cellar: :any, arm64_sequoia:     "7c59f0d953665954afaaaa3cb699547e5f6e2b2864e2a996fa6a7414ce4dd315"
+    sha256 cellar: :any, arm64_linux:       "1299703781e381307e1a75081759a333e0061d251f1746ace4b1e81051055e26"
+    sha256 cellar: :any, x86_64_linux:      "c0335c279687f92a3574ae1d6cb05d1e34b8ae60a7ac7004782774cdbcbd7414"
   end
 
   depends_on "go" => :build
@@ -28,6 +22,8 @@ class BalenaCli < Formula
     depends_on "systemd" # for libudev
     depends_on "xz" # for liblzma
   end
+
+  allow_network_access! :build
 
   def install
     ENV.deparallelize

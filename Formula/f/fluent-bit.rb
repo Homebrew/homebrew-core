@@ -1,8 +1,8 @@
 class FluentBit < Formula
   desc "Fast and Lightweight Logs and Metrics processor"
   homepage "https://fluentbit.io"
-  url "https://github.com/fluent/fluent-bit/archive/refs/tags/v5.2.0.tar.gz"
-  sha256 "7f1b92ed09e43c33d8c572bc1643ad0e797f129286468faf85ac56beed6cccad"
+  url "https://github.com/fluent/fluent-bit/archive/refs/tags/v5.2.2.tar.gz"
+  sha256 "197b4a9ed7a0ca75ad7aa3cf19f376b3b1191b8d1d8ff215f85f6ebcbec411c2"
   license "Apache-2.0"
   head "https://github.com/fluent/fluent-bit.git", branch: "master"
 
@@ -12,11 +12,12 @@ class FluentBit < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "58e9df701d22dfcc196c6d81c5e5b56a018ed7d1f913737bad58941bac144fdb"
-    sha256 cellar: :any, arm64_tahoe:       "2e7e43b115cfb482b652f7c2bfe2383fd91fde51dd6e48b65fd2045e65b78494"
-    sha256 cellar: :any, arm64_sequoia:     "3a737774997226a71794ae552804980a887a905eaae0626ac983ecad6983d54f"
-    sha256 cellar: :any, arm64_linux:       "1352a5399b1787aaaca954cf7fe2ab7d98cf17fda57257cbb0f7d936b632b844"
-    sha256 cellar: :any, x86_64_linux:      "fce227e49d61c6b5a2fc13c53dad270dca627d5f4fbdbd671f579add1b68434a"
+    manifest_sha256 "e1c4b65bbf040a58d0830b324cf23fcdf0a1f3e83674fd39f77e3a8180d495f7"
+    sha256 cellar: :any, arm64_golden_gate: "a1e3766ef7cb248480c3eef56f1b78fc6d9cf157386d8c5b181cf9622b624074"
+    sha256 cellar: :any, arm64_tahoe:       "5424e1adc1882ce018522ae8d04cccd83423e4bb2819bcd5b44c6e7727a35242"
+    sha256 cellar: :any, arm64_sequoia:     "939062e37ec1113b2924e85723c60787a9a751b44330f1e06355b421d955afe7"
+    sha256 cellar: :any, arm64_linux:       "b89280b4b3c109f4062c530a9cf05d7fb52dc1b423603fcab42d161151a4dc1d"
+    sha256 cellar: :any, x86_64_linux:      "99b4c718d08cdc6832f496c4a82e6a74a51fed1ea539f979065524a3ca3a50d1"
   end
 
   depends_on "bison" => :build

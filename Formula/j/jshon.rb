@@ -7,6 +7,7 @@ class Jshon < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "acdbdd948070928b93116d7e7a1cb8b0edbcb756a37b090016d0989af02d4a20"
     sha256 cellar: :any,                 arm64_golden_gate: "583d931d91b366236ac63646d77df45dd093678c023937f7257761d7a417c7c0"
     sha256 cellar: :any,                 arm64_tahoe:       "ba745cfbfa0a47f539e46b599633805b202ca8766b1cce5831b49d6bf99ca7bf"
     sha256 cellar: :any,                 arm64_sequoia:     "c71de9488ca461a0438c85645c42ba5e5c8b81c9272c2639c258a5e6b80d5432"
@@ -23,6 +24,8 @@ class Jshon < Formula
   end
 
   depends_on "jansson"
+
+  deny_network_access!
 
   def install
     system "make"

@@ -1,8 +1,8 @@
 class Hdf5 < Formula
   desc "File format designed to store large amounts of data"
   homepage "https://www.hdfgroup.org/solutions/hdf5/"
-  url "https://github.com/HDFGroup/hdf5/releases/download/2.2.0/hdf5-2.2.0.tar.gz"
-  sha256 "1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16"
+  url "https://github.com/HDFGroup/hdf5/releases/download/2.3.1/hdf5-2.3.1.tar.gz"
+  sha256 "83775fe2e37f50d49ad4b18a60a86158fe2641b2473cb209206f8da042aa86bc"
   license "BSD-3-Clause"
   version_scheme 1
   compatibility_version 1
@@ -16,13 +16,12 @@ class Hdf5 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "e7175185f06cbaafd1951d254bfc233a18c5f555eafe4b713a7e02a9a1dd1efb"
-    sha256 cellar: :any, arm64_tahoe:       "e483a85cc085f9088d8cda575d7587b290c46c5c7bc43aaededd735bb08bd11d"
-    sha256 cellar: :any, arm64_sequoia:     "a541ddabf7d4838f985c42964d96b6fad284bf5356f8953efda5741f1329001a"
-    sha256 cellar: :any, arm64_sonoma:      "7228364d0740e864a1e4027730ea3193e6a18d33fc0986a4a2f8b408d6b9f5b7"
-    sha256 cellar: :any, sonoma:            "e5156eec696744c98eacd34b8eb68e3e95062498c4c2976016473c106bf355e1"
-    sha256 cellar: :any, arm64_linux:       "ac5a7628024f6a4d628f963e4bc421ab4153ddb32141efc6d817870559ba59cf"
-    sha256 cellar: :any, x86_64_linux:      "ca771bc9625c46c17d21db1603e394bd21b9bb32d6d0193b9e0020a5a7af412f"
+    manifest_sha256 "614d592f8d2c61631d943f400b36d92a8a1c662aca1d4ace29c16e27809c2745"
+    sha256 cellar: :any, arm64_golden_gate: "50286677d924f2d2155700deb1b97fe3c79c4e892ab05d75bea05187a6e1b5e7"
+    sha256 cellar: :any, arm64_tahoe:       "9f1813cf12fe4215def6c16b881ccec4a66c3982a69b219f4be7e926196b381d"
+    sha256 cellar: :any, arm64_sequoia:     "32e031e278943fc6a92f27299310bcf27f8c346f1983db89e0e02eb576fc3909"
+    sha256 cellar: :any, arm64_linux:       "f11a139521b9303eafeb11ebb1626dbf5a488d74e88c3532901574f47ebc5c34"
+    sha256 cellar: :any, x86_64_linux:      "37ce17d8fdaae86cb9391c5692b4e21cb553a98b2dec57b7c1b193a4e565906e"
   end
 
   depends_on "cmake" => :build
@@ -36,6 +35,8 @@ class Hdf5 < Formula
 
   conflicts_with "hdf5-mpi", because: "hdf5-mpi is a variant of hdf5, one can only use one or the other"
 
+  deny_network_access!
+
   def install
     # Avoid c/c++ shims in settings files
     inreplace_c_files = %w[
@@ -44,7 +45,7 @@ class Hdf5 < Formula
     ]
     inreplace inreplace_c_files do |s|
       s.gsub! "@CMAKE_C_COMPILER@", ENV.cc
-      s.gsub! "@CMAKE_CXX_COMPILER@", ENV.cxx
+      s.gsub! "@H5_CPP_COMPILER@", ENV.cxx
     end
 
     # CMake FortranCInterface_VERIFY fails with LTO on Linux due to different GCC and GFortran versions

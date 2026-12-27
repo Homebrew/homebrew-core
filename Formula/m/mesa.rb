@@ -3,8 +3,8 @@ class Mesa < Formula
 
   desc "Graphics Library"
   homepage "https://www.mesa3d.org/"
-  url "https://archive.mesa3d.org/mesa-26.3.0.tar.xz"
-  sha256 "91d729aa68bb89e4ec857841300bbe922bcb3e52b1f97566ca83930d3b28343a"
+  url "https://archive.mesa3d.org/mesa-26.3.3.tar.xz"
+  sha256 "36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025"
   license all_of: [
     "MIT",
     "Apache-2.0", # include/{EGL,GLES*,vk_video,vulkan}, src/egl/generate/egl.xml, src/mapi/glapi/registry/gl.xml
@@ -24,11 +24,12 @@ class Mesa < Formula
   head "https://gitlab.freedesktop.org/mesa/mesa.git", branch: "main"
 
   bottle do
-    sha256 arm64_golden_gate: "50f68aeab7a2cb37e07bac0ba1227d27bcd156d6c52966d7f8e16fc2933517ee"
-    sha256 arm64_tahoe:       "f774ca38347701f9861c1a080e3002b46fc4bbc937d2df73c066f3b68f31c72c"
-    sha256 arm64_sequoia:     "c2b4af6ecc9ba7fd9151028a83029a13e1244cd3322f14d707fc410ebacb5ace"
-    sha256 arm64_linux:       "88a7a8b5168fadcf1136c64c48f131160dbdb9e592f0a145c309d05868ff42b0"
-    sha256 x86_64_linux:      "660a4dd88e42ded5efac67443384355ec219bfc9c96fa350c7ffe15bb38a861a"
+    manifest_sha256 "d4bafba4e97eecb74a21b6e0abb30cde81104bda31f3c54299e42c74df5df9d7"
+    sha256 arm64_golden_gate: "44760941440970da51393ca6adfbb6494a20219f60ba05dc578cb871546acaf2"
+    sha256 arm64_tahoe:       "6abc2726d92efcf595cdfb6e2e852a400dd18212dc437a9395359cd2db70ee61"
+    sha256 arm64_sequoia:     "7e887be8f7e0d471643a1175f7492b3b762ca9a0538d08750ca1da2026af1961"
+    sha256 arm64_linux:       "dd0ad09d173be2832ddb75fbdc20cf9654bae254305432c473589ef586e8bc72"
+    sha256 x86_64_linux:      "c5dc24479af7a7bd8662b86a799bf2943cd595df8a183edebfb42c1e57cc2eab"
   end
 
   depends_on "bindgen" => :build
@@ -106,8 +107,8 @@ class Mesa < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "ply" do
@@ -116,8 +117,8 @@ class Mesa < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "glxgears.c", :test do
@@ -169,7 +170,11 @@ class Mesa < Formula
       ENV["SDKROOT"] = MacOS.sdk_for_formula(self).path
 
       # KosmicKrisp requires Metal 4 / macOS 26, see https://docs.mesa3d.org/drivers/kosmickrisp.html
-      vulkan_drivers = (MacOS.version >= :tahoe) ? "kosmickrisp,swrast" : "swrast"
+      vulkan_drivers = if MacOS.version >= :tahoe
+        "kosmickrisp,swrast"
+      else
+        "swrast"
+      end
 
       %W[
         -Dgallium-drivers=llvmpipe,zink

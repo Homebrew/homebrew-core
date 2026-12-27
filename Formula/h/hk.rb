@@ -3,8 +3,8 @@ class Hk < Formula
   homepage "https://hk.jdx.dev"
   # pull from git tag to get submodules
   url "https://github.com/jdx/hk.git",
-      tag:      "v2.13.0",
-      revision: "fabfffc629aec46f8de96db2d9ab27cfe77b9615"
+      tag:      "v2.19.0",
+      revision: "da0db6ea832c22d4b58781be0bcc01e359a7bfed"
   license "MIT"
   head "https://github.com/jdx/hk.git", branch: "main"
 
@@ -14,11 +14,12 @@ class Hk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3cc51ca2482a5ca71391695cce4cabad48e3a40976e4dbf8f775f4d6ef5e9b53"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6c251d2593e009e7afe40acadeef1d4bc93c88253cfa06a5a54642c287d89be"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c84b6817d372bd62dc3904e8a2b37c9c1e52abd5e3fbbee65a013570b9481fe"
-    sha256 cellar: :any,                 arm64_linux:       "82b800fba36c2b956d848692435af02a66a6fafe661b31e0e360b769dad19bd5"
-    sha256 cellar: :any,                 x86_64_linux:      "bb665e7808f8f8b5aa0db559e3500222647f7b7717cfef3ddd92009f02a1eb22"
+    manifest_sha256 "fc47404e24ade7c4c40c986bb5deb3bac8435bd051615166c6543a83fa642108"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "205ee8a3b23e0b204fa3a9115359fc4879374ef747024e2eaf9a98f14284f57f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0ef30489482487d51762b505649a40e0077a8fb632e632b155cffaa57841cd2e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "819b5b286e73f409cb184b073464863177157e0e5f402e9a032573fc9f94490d"
+    sha256 cellar: :any,                 arm64_linux:       "103d44722f4d36df564bba2d7a68a23cca0d19dd743958dbe7b3f3a67f4827ea"
+    sha256 cellar: :any,                 x86_64_linux:      "76c99058f4f07f0ce4ca8d0744a628f13af8c98c9553b4ea97cfca159c2f282d"
   end
 
   depends_on "pkl" => :build

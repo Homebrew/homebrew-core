@@ -2,9 +2,9 @@ class PhpAT84 < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.4.27.tar.xz"
-  mirror "https://fossies.org/linux/www/php-8.4.27.tar.xz"
-  sha256 "dcf93923b0e38e0d5252b25b796520b5a47761a08b3488b6d0b5d1115764d3f0"
+  url "https://www.php.net/distributions/php-8.4.29.tar.xz"
+  mirror "https://fossies.org/linux/www/php-8.4.29.tar.xz"
+  sha256 "f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47"
   license all_of: [
     "PHP-3.01",
 
@@ -29,7 +29,6 @@ class PhpAT84 < Formula
     "TCL",                   # 7
     "Zlib",                  # 8
   ]
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -38,11 +37,12 @@ class PhpAT84 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "f0e067de6bff2014e8c75876c12384aa2d2807c15376d17ae3dcc5e28f058277"
-    sha256 arm64_tahoe:       "974c761c6b687d6ccc1c531d4ba8774969d5cb5d8cc70d9e6bbf821265740b03"
-    sha256 arm64_sequoia:     "a9942d531d629865f4fc51007712266790b475d69fd55f5e587737330af4d21f"
-    sha256 arm64_linux:       "cf23655b17f44a517d9d099a1c3c6825084587fae3c1856ef2a9636bc61f4fb1"
-    sha256 x86_64_linux:      "8fac36e7e4466c0b25033f2a1da49fbdd1d7e9b2f6e5a318e0438df10a124f40"
+    manifest_sha256 "f1eebbaa404945170e89e2b29e6cce3fa5ee4fd5bf5a93afba8f260fce158a86"
+    sha256 arm64_golden_gate: "b31c4ee23f4ced4859c8d118e303642d170afb8656c021207806bdc13bd3141a"
+    sha256 arm64_tahoe:       "fa1490862f546040ec2d2aea444f69719f0c2fa61dd334a554397941051eb33f"
+    sha256 arm64_sequoia:     "25a9873c44a80fe2d10f4813f6c6012243ed7c8de482bf489aff008c4e5c33a4"
+    sha256 arm64_linux:       "dc78d1eafd638450b8a7a1497e084bd7350c3079ca4ad64831c465a6d4d0ca9c"
+    sha256 x86_64_linux:      "39bb9eb299fc2dd0b3fb89e11eeedbdea47c5c445aa7d6c0b360bf396717e1ea"
   end
 
   keg_only :versioned_formula
@@ -374,26 +374,15 @@ class PhpAT84 < Formula
       </FilesMatch>
     EOS
 
-    begin
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf"
+    with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
+    end
 
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
-      sleep 10
-      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      if pid
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      end
-      if fpm_pid
-        Process.kill("TERM", fpm_pid)
-        Process.wait(fpm_pid)
+    with_test_process(sbin/"php-fpm", "-y", "fpm.conf") do
+      with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf") do
+        sleep 10
+        assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
       end
     end
   end

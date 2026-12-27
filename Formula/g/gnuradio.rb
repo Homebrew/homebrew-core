@@ -29,6 +29,7 @@ class Gnuradio < Formula
   end
 
   bottle do
+    manifest_sha256 "8ea06b486ca505db7a1362a5d5a6f01681f3337d2593b4445d8cec238158b7f8"
     sha256 cellar: :any, arm64_golden_gate: "e86a68884ed012e785d99241e01372cf29d88000b64c8eba7702110eda6dc0a8"
     sha256 cellar: :any, arm64_tahoe:       "01c8ca0800998201bc579f286d1016975609dcb2e3ca7adf7355dbec1e67d12e"
     sha256 cellar: :any, arm64_sequoia:     "1e2d9b5fe5fe3f893b82c600845b6d957c8c3b0fcb2625eec8c2a9037e79f8f9"
@@ -159,6 +160,8 @@ class Gnuradio < Formula
     sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
 
@@ -179,7 +182,7 @@ class Gnuradio < Formula
     args = %W[
       -DGR_PKG_CONF_DIR=#{etc}/gnuradio/conf.d
       -DGR_PREFSDIR=#{etc}/gnuradio/conf.d
-      -DGR_PYTHON_DIR=#{prefix/site_packages}
+      -DGR_PYTHON_DIR=#{prefix}/#{site_packages}
       -DENABLE_DEFAULT=OFF
       -DPYTHON_EXECUTABLE=#{venv.root}/bin/python
       -DPYTHON_VERSION_MAJOR=3
@@ -220,7 +223,7 @@ class Gnuradio < Formula
       site.addsitedir("#{plugin_pth_dir}")
     PYTHON
 
-    pth_contents = "#{prefix/site_packages}\nimport homebrew_gr_plugins\n"
+    pth_contents = "#{prefix}/#{site_packages}\nimport homebrew_gr_plugins\n"
     (venv.site_packages/"homebrew-gnuradio.pth").write pth_contents
 
     # Patch the grc config to change the search directory for blocks

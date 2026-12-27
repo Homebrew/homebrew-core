@@ -6,6 +6,7 @@ class Ultralist < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "f7c890d2b98f9af6f688af3b055b941a6e9089897804326b33b04fdf547db130"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "13f704407bbac6d0fff3374154ae6a5a13668e0f23759a146f226a854465976e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf20c183b0f002e46e7120e832512041e727cf95055558a4883081888df4daa8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "110edc14d3b119a73a5de437726450fb928f436c94743d94db437bfe132b37be"

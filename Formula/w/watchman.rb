@@ -2,19 +2,19 @@ class Watchman < Formula
   include Language::Python::Shebang
 
   desc "Watch files and take action when they change"
-  homepage "https://facebook.github.io/watchman/"
-  url "https://github.com/facebook/watchman/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "cb0ec3a700412f7ea83b4853783a51738cf7bfc3cbac30d324a14f603f83ce9d"
+  homepage "https://meta.github.io/watchman/"
+  url "https://github.com/meta/watchman/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "87862fcbfaa9d6861d9b9be59db95ed39425e35c3be718fdbee9864eda19c585"
   license "MIT"
-  head "https://github.com/facebook/watchman.git", branch: "main"
+  head "https://github.com/meta/watchman.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_golden_gate: "aee03473bcac1e27433a1a8d27e151ccf58d6ea4f1178df36cc2dcf0ad4a3614"
-    sha256 cellar: :any, arm64_tahoe:       "df1454a944e219eed47e58777317c5df5b736f1cf67f13b1aa6d2feb5c43c111"
-    sha256 cellar: :any, arm64_sequoia:     "3ede8e345c97ee34c2cd3407f78872c7891b5c15c717f1957c800096582f7e7b"
-    sha256 cellar: :any, arm64_linux:       "717165f4fe5e2f3d051a9d3784b15aabef2ff56be3ac5bb9cf000c9a9da933cd"
-    sha256 cellar: :any, x86_64_linux:      "1f82bc8e758614550019676dbbbc0c1e4a2d4f9c68f365f4897c02130e848ab8"
+    manifest_sha256 "f317b01f39426ae79cbbb4bdd40332740be3a08fc74b1fc87a63781693300c5a"
+    sha256 cellar: :any, arm64_golden_gate: "6422010e4455ceb1bfeb1bea11e7570ccc1049f965f90f5283699f595b5f23df"
+    sha256 cellar: :any, arm64_tahoe:       "13da1bc50dbcab4a9c0f661e20b3ad7e315b688f6143604d28533795af6ecae4"
+    sha256 cellar: :any, arm64_sequoia:     "0e98369bd9a40eeb1ad2e1f6969f1fcf639ad5f3b00f484226ac4b6042b01775"
+    sha256 cellar: :any, arm64_linux:       "70e164d5b8b478e1c20dac5c8bc768da75b75566d6cce1efef9063a72807b0c1"
+    sha256 cellar: :any, x86_64_linux:      "f9eedfcee85ccc4931a5ec0f96aa2587e646156207ab9594eba01e3a3c61328b"
   end
 
   depends_on "cmake" => :build
@@ -37,46 +37,39 @@ class Watchman < Formula
   depends_on "python@3.15"
 
   on_linux do
-    depends_on "boost"
     depends_on "libunwind"
     depends_on "openssl@4"
   end
 
-  # fmt 12.2 dropped fmt::format from <fmt/core.h>; include <fmt/format.h> where used.
-  patch do
-    url "https://github.com/facebook/watchman/commit/21e10ae9596a81ac95795ee0915f4308a9c34603.patch?full_index=1"
-    sha256 "be595623d5a520de9e1820f1388ebbdf3ef9ff5d665a33c0231fdba36b5d0dbb"
-    type :unofficial
-    resolves "https://github.com/facebook/watchman/pull/1348"
+  deny_network_access!
+
+  def fetch
+    system "cargo", "vendor", "--manifest-path", "watchman/cli/Cargo.toml"
   end
 
   def install
+    ENV["RUST_VENDORED_CRATES_DIR"] = buildpath/"vendor"
+
     # Match the F14 ABI in bottled Folly instead of compiling for the host CPU.
     if OS.linux? && Tab.for_formula(Formula["folly"]).built_as_bottle
       ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
     end
-
-    # Drop the `GlobPath` C++ type as its GPL-2.0 header is not mirrored to this repository
-    # https://github.com/facebook/watchman/issues/1355
-    inreplace "eden/fs/service/eden.thrift" do |s|
-      s.gsub! 'cpp_include "eden/fs/utils/GlobPath.h"', ""
-      s.gsub! '@cpp.Adapter{name = "::facebook::eden::GlobPathAdapter"}', ""
-    end
-    inreplace "watchman/watcher/eden.cpp", "std::move(name).intoFbString()", "std::move(name)"
 
     # NOTE: Setting `BUILD_SHARED_LIBS=ON` will generate DSOs for Eden libraries.
     #       These libraries are not part of any install targets and have the wrong
     #       RPATHs configured, so will need to be installed and relocated manually
     #       if they are built as shared libraries. They're not used by any other
     #       formulae, so let's link them statically instead. This is done by default.
+    build_user = tap&.user || "Homebrew"
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       -DENABLE_EDEN_SUPPORT=ON
       -DPython3_EXECUTABLE=#{python3}
       -DWATCHMAN_VERSION_OVERRIDE=#{version}
-      -DWATCHMAN_BUILDINFO_OVERRIDE=#{tap&.user || "Homebrew"}
+      -DWATCHMAN_BUILDINFO_OVERRIDE=#{build_user}
       -DWATCHMAN_USE_XDG_STATE_HOME=ON
       -DCMAKE_CXX_STANDARD=20
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
     ]
     # Avoid overlinking with libsodium and mvfst
     args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?

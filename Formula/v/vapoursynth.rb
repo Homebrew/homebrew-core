@@ -10,6 +10,7 @@ class Vapoursynth < Formula
   head "https://github.com/vapoursynth/vapoursynth.git", branch: "master"
 
   bottle do
+    manifest_sha256 "0e7f445401ec9e29324dc43a7371e0be154b5ad0cf6bd55ed02f9925c85824be"
     sha256               arm64_golden_gate: "fee835809ce89b8ff1cf486615d206ec93b0b2b91504517573d2618e4cdeb9d4"
     sha256               arm64_tahoe:       "6952c3a03ef5548f12e72588add3bf3818ba0d87c0ebf55c0223a88ef67c6139"
     sha256               arm64_sequoia:     "498f5462de067440786390f281c8be2470adc1957cf89ae25cd6692ec5201a3a"
@@ -45,6 +46,8 @@ class Vapoursynth < Formula
       regex(/^vulkan-sdk-(\d+(?:\.\d+)+)$/i)
     end
   end
+
+  allow_network_access! :build
 
   def install
     ENV.runtime_cpu_detection

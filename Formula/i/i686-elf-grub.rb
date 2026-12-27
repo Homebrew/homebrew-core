@@ -8,6 +8,7 @@ class I686ElfGrub < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "661a5ec151ec0895c5ec83c01c6a888a31e90dfbb319e386c4a135630b9ae11f"
     sha256 arm64_golden_gate: "e46700d96ac1677f1f919a08fc2a2484cc9fa2535a4d08c93716ddafaaef0f0d"
     sha256 arm64_tahoe:       "e22e948d3c138afe51718fa03e908d0dafcc149ae3a027f76627e1482523523d"
     sha256 arm64_sequoia:     "d23447673032cf2864040cebb681a8b6ac490b5ad8003d6408a72335a16f8204"
@@ -32,6 +33,8 @@ class I686ElfGrub < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def target
     "i686-elf"
   end
@@ -43,9 +46,9 @@ class I686ElfGrub < Formula
       args = %W[
         --disable-werror
         --target=#{target}
-        --prefix=#{prefix/target}
+        --prefix=#{prefix}/#{target}
         --bindir=#{bin}
-        --libdir=#{lib/target}
+        --libdir=#{lib}/#{target}
         --with-platform=pc
         --program-prefix=#{target}-
       ]
@@ -57,6 +60,11 @@ class I686ElfGrub < Formula
   end
 
   test do
+    if OS.linux?
+      assert_match "--is-x86-multiboot", shell_output("#{bin}/#{target}-grub-file --help")
+      return # brew sandbox error: can't open `/': Permission denied.
+    end
+
     (testpath/"boot.c").write <<~C
       __asm__(
         ".align 4\\n"

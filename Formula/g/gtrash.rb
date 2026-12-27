@@ -8,6 +8,7 @@ class Gtrash < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "557f3022d3f566bd580f36b0d17a97cea10dc86a775bd733241de99b25fde954"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e209896f68b2a0a96b0b776537c3bb0948724b1c34a1ec871d80d9f6e684504a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb3b1bd8138c592581fc7ce7f3258e8cb63f0b249924bc868e73f24d6ddb2738"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb3b1bd8138c592581fc7ce7f3258e8cb63f0b249924bc868e73f24d6ddb2738"

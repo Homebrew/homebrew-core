@@ -7,6 +7,7 @@ class Lftp < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "6d5ce1a02987b52d1341312a885abebae37fd1b63a318838a67e2b759e0b7041"
     sha256 arm64_golden_gate: "f953d155eba4323d2b51143403e282f99a09441c83bf6d65e829fddbf7105793"
     sha256 arm64_tahoe:       "b0e8fcf3cda8e78a46c407fd402e46eff31059387471799b747523ebcbdd5ecf"
     sha256 arm64_sequoia:     "ccbcd928c1f4ce526e2452d6c347d63a24b45015018756e1de5d4559fdf7a66c"
@@ -43,8 +44,9 @@ class Lftp < Formula
     # https://github.com/lavv17/lftp/issues/611
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1200
 
+    openssl_prefix = dep("openssl").opt_prefix
     system "./configure", "--disable-silent-rules",
-                          "--with-openssl=#{formula_opt_prefix("openssl@4")}",
+                          "--with-openssl=#{openssl_prefix}",
                           "--with-readline=#{formula_opt_prefix("readline")}",
                           "--with-libidn2=#{formula_opt_prefix("libidn2")}",
                           *std_configure_args

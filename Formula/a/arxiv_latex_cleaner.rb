@@ -3,17 +3,18 @@ class ArxivLatexCleaner < Formula
 
   desc "Clean LaTeX code to submit to arXiv"
   homepage "https://github.com/google-research/arxiv-latex-cleaner"
-  url "https://files.pythonhosted.org/packages/e9/0f/a3fe5b578a633043e0ba3a5f62f22f504c22adb72df97dc32e22b363b347/arxiv_latex_cleaner-1.0.12.tar.gz"
-  sha256 "e9ebb423ebca5351b5f7caadd7746eec450a8d6f9909cfca57d7379bd1be2281"
+  url "https://files.pythonhosted.org/packages/33/86/185fe315ed2d0e9668c01fd792a3d7eb29252fc59c9c9b290035c2c84be7/arxiv_latex_cleaner-1.4.5.tar.gz"
+  sha256 "9224c9cbde2c80c3b6b31f56712daae814dde15110c5c03f14609e3b10f671ae"
   license "Apache-2.0"
   head "https://github.com/google-research/arxiv-latex-cleaner.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "fc4e996ba5f0406c8babbc4d69a0729d4ee17ce22bf70138fcb276e5035768f1"
-    sha256 cellar: :any, arm64_tahoe:       "5237da8b89611f4ba53b3e424231b49b273e7dfea4b12cf6c49f76a2e47bc7db"
-    sha256 cellar: :any, arm64_sequoia:     "1d0c5997b25c44e334cf3628e09278c3c3ec9fe251f5ff29cdf6dc4b3ce07fa1"
-    sha256 cellar: :any, arm64_linux:       "1ecec4f0d6144e994a22e06e73fa56f288d87a7c3f357c9a086a794355267db4"
-    sha256 cellar: :any, x86_64_linux:      "f83c5e7d5aa81971cd3e3b475b5f4e66a3270be455bceaaefb30cc608f8ce8e4"
+    manifest_sha256 "d28d72bb4942dd6f0c5dfc251fe4413cfad9ed5d73a21a19dc927dfef8e574b1"
+    sha256 cellar: :any, arm64_golden_gate: "86d299228e00cdc36b82bd03d087809bbe67d13a8495318ca4ef66f2983a0cf5"
+    sha256 cellar: :any, arm64_tahoe:       "2a3fbc3833c4fede016d23297b0cfcadd98acf9e3c836ad336b2211a6121ce97"
+    sha256 cellar: :any, arm64_sequoia:     "5586e6f01975797d28b08e64dc89fe26c17e0a16b07b0de5d3aa85df33785077"
+    sha256 cellar: :any, arm64_linux:       "9b9526be97cf7f3d4bf8f340e45fe459a1f6771e64ba32016596e23441f0eaf3"
+    sha256 cellar: :any, x86_64_linux:      "25ee1173f9e8cc5776888486ea410e84395ae7924178658e7a4fc3c3a928d1e1"
   end
 
   depends_on "libyaml"
@@ -28,13 +29,13 @@ class ArxivLatexCleaner < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/61/27/a5afeb952577b84ee5fe48b8b9ce47ae662dbb69cc5b76c28eff98f83b1e/regex-2026.11.9.tar.gz"
-    sha256 "316a70fbd70e999c9664681cb0eb5b4982b2cc0f623c7c86a8a112e1bd4c6277"
+    url "https://files.pythonhosted.org/packages/d9/ba/c90ca0c8ab62bd547a9d200c2402c19147c2247f5deb4e21701474398be0/regex-2026.12.19.tar.gz"
+    sha256 "a37cc60c211acc3964e62acea22188636f90c6d4a017e0b1adf171219f7ae724"
   end
 
   allow_network_access! :build

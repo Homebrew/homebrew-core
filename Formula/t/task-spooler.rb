@@ -11,6 +11,7 @@ class TaskSpooler < Formula
   end
 
   bottle do
+    manifest_sha256 "9185d9070906e8626f6a1c603937de03153890cb6041a15601f7617e34c15bfa"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f9fb750badcda12cc7bc2a30756562de61134968482fc7131acc85eab270dab5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6fab747d55e44eee46a7f17c3a0857634ba8b2cda0c49e34580358f2752a6a1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4ff018af3a0e83b17b8ceb146b94af90ef0056ba238d59f4e9967a7dfb607b9b"
@@ -21,6 +22,8 @@ class TaskSpooler < Formula
   end
 
   conflicts_with "moreutils", because: "both install a `ts` executable"
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"

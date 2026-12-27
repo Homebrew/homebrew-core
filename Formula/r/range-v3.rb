@@ -8,6 +8,7 @@ class RangeV3 < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "805974caa275aae3995a120ba4eb23fdd8b138be3486bb3a2a35a60f116dc8c9"
     sha256 cellar: :any_skip_relocation, all: "6e8ed329dcadb543381b45e5fac6994216dd9240da78df421272e3a9672c5182"
   end
 

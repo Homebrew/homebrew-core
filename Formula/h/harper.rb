@@ -1,8 +1,8 @@
 class Harper < Formula
   desc "Grammar Checker for Developers"
   homepage "https://writewithharper.com"
-  url "https://github.com/Automattic/harper/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "cd25a085881ddabec32783c6cff4293489ef2e444d73e25b926874df61361b13"
+  url "https://github.com/Automattic/harper/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "6f2a3cf305ddeced71b560e2bf9611e03c4d8f3bed40b62e95124d3a95692fc5"
   license "Apache-2.0"
   head "https://github.com/Automattic/harper.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Harper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8f3dfba276dcca8c28caed4d3f7b1f4c92cd13525ed096dbdb23f12fedee6dd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a54aacb61f76f682794a9aa65512734571183d4c242c494f22b3b0783bfcd979"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc307424dab7803fa672c8fd5d11fb3d9e3bee77476523369ef44a2f3b5e8666"
-    sha256 cellar: :any,                 arm64_linux:       "ded05f2e77b2cc89811634f3bd46b748b85fd182caf774bac66ffac2713eb607"
-    sha256 cellar: :any,                 x86_64_linux:      "9253ee9ce038e1b809c49f4bff531b80f3b55db90acc11a84fb8f1445e09ffcd"
+    manifest_sha256 "869f40f4fa53d53abdeb81375ad9a64753dfc97bd1aa0736ec554ab69787a3e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3e245a69c46c40b4878f424037cc10d75f37ba029ac7d59610228abe9d8b1e7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a52e6406b9c261e7392b2f9bcaf537104e55c792a29ef02a8839dfab5f30000a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "777fbfb24f9cbd946781b7ea4b043d4ae8c880e749ccde42618046fbc9a7f9eb"
+    sha256 cellar: :any,                 arm64_linux:       "e4af5f677ea04eb459513201d68dca330e6a33404f4ae895dde5aa670fbdc9e9"
+    sha256 cellar: :any,                 x86_64_linux:      "83f83d00fb9d84d1100551208cc77e95a64b72890363960d4995871ae959ac61"
   end
 
   depends_on "rust" => :build

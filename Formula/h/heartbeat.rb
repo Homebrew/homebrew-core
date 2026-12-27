@@ -2,17 +2,18 @@ class Heartbeat < Formula
   desc "Lightweight Shipper for Uptime Monitoring"
   homepage "https://www.elastic.co/beats/heartbeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.6",
-      revision: "9c3843112456aa7984fc91d941139d4f78a34f1e"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30bd2e931fc5dff763491a0d3598254cf2e013388523e14030344a1acf6c8ff4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "84cfa486269d35359ce29ca7bab598999be84005201a1f3c4dd6d14c461a91a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d89389d0559159e95305f02bb12c52df44f453a97f2c233672e8279c24b24e9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "23e49bae65a3d62c03d5fa08e0f82ccecd6da6df6483e6aabf65bdb092ce17fc"
-    sha256 cellar: :any,                 x86_64_linux:      "7d27c33699b146fce83962dedf3da9d42ee2f5c12736037ada534c2d05a836fa"
+    manifest_sha256 "857321f5aa7788dd5605dcec34289a27b0ae86c092b8e5d2fd5250a08e86ea3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4f3cc59c222c20a4015fe184a2c66726a71f4db149e6ecd59a7165dabc65d7b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5f7dda2651383abf7f93401296fb27e6882c87da6c163a60804f1c3270663c8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1bbc3f34d390cd520b45382473613f36e36581556e227d2fb71990adcc2858b9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "40c445f2804a3d8efde74dbe12b560c705639fb9852631310ef3f3bab0c742c2"
+    sha256 cellar: :any,                 x86_64_linux:      "830c6213467c9a90390460a77e1dbf90e758f9ae3fbab049f62eeaf6b71721bd"
   end
 
   depends_on "go" => :build

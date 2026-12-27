@@ -8,6 +8,7 @@ class AmazonEcsCli < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "0d8e105eea9b42b56132e54e832223f5a528a9e65517bf70c481fd57ce361728"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2306871b56858aa6b1fcb1bea92a38ba39e8181cfb47694165d802f87e555b46"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a98803f22995cb9fd3ccfff0d9ac6bcb8de73df88e94c9bf60f16181ffab227"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "946c2dea923a3f6ce1247becebbe353802a74bf44b5142d0ad0d5548e8fc1ea5"
@@ -27,6 +28,8 @@ class AmazonEcsCli < Formula
   disable! date: "2026-12-25", because: :repo_archived
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     ENV["GOPATH"] = buildpath

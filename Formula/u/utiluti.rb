@@ -7,6 +7,7 @@ class Utiluti < Formula
   head "https://github.com/scriptingosx/utiluti.git", branch: "main"
 
   bottle do
+    manifest_sha256 "d30b582701118a54acefcf413ccc3c5d4be74ab84f95aa2b27a56c4e0d2bec5d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17a3129eb00f51efbe706a3be3115c1ac278785ad6e250f47f8edc5e6e43ba12"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "442eeea49c01e4615962ef30340a5bcc949906223c39e157b21b5160d5573c82"
     sha256 cellar: :any,                 arm64_sequoia:     "2b4bbc74f26387db21f628d23ebb880a0b5a794b18a15b886a63d8c5aff502f3"
@@ -15,7 +16,16 @@ class Utiluti < Formula
   end
 
   depends_on :macos
+
   uses_from_macos "swift" => :build, since: :tahoe # Swift 6.2
+
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
   def install
     system "swift", "build", *std_swift_args

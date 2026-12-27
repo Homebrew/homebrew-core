@@ -1,17 +1,18 @@
 class Oasis < Formula
   desc "CLI for interacting with the Oasis Protocol network"
   homepage "https://github.com/oasisprotocol/cli"
-  url "https://github.com/oasisprotocol/cli/archive/refs/tags/v0.23.0.tar.gz"
-  sha256 "3e8aba8dc9bed9dfb89c0ee970227e16bd2895959c78a2388b53efe8e87f0e2a"
+  url "https://github.com/oasisprotocol/cli/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "1fee72beb20d41341061f1433294da1bb4476d390b6da88efecbbca8e43ae650"
   license "Apache-2.0"
   head "https://github.com/oasisprotocol/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dbb7e25bdfbb9debda8dc40a320cd357b59b7e814f9c4db39c94c1946032810c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "539ee4cbf44f20696a7f04369e31a32bc93b74c8735c9feacccc1b7ecabcd2de"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6405973eb9a480aa8bd39805e9926a175a217c308cd90725372e825109a7ba32"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "866758fc26de5f54fd2f7e80fb0b512115f54d82d60b235a9a3fcdfd43832a5f"
-    sha256 cellar: :any,                 x86_64_linux:      "393ae9fc6eb24d3cc1ab08dd2d8cd65bd240289bd01d6f8a315e443ff7a5c865"
+    manifest_sha256 "6defcb68d19714ec12edf091e9b12d3feb1540bb91094d713b2c60aa358c1a79"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd1609595df6e4ea9dca1951365c4649f7d16dbdc73d21cf3440ff9153979c1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba1745b8af59b36920131a1f6db90753d0183d98b4ce64c702f67a715659927c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c731aa1c08bb0810c8694bcda069f84ee2d744bfd8d537687545f798a37b7c91"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4ee36175efc9c5dfc4107bddcf1d46cad030b05fe4e4820322097306695c5d04"
+    sha256 cellar: :any,                 x86_64_linux:      "add5323883ad55850b8fc4f54e8c9cae2e0626134b92905fa2a724df4a608dc2"
   end
 
   depends_on "go" => :build

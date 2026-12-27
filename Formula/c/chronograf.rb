@@ -1,17 +1,18 @@
 class Chronograf < Formula
   desc "Open source monitoring and visualization UI for the TICK stack"
   homepage "https://docs.influxdata.com/chronograf/latest/"
-  url "https://github.com/influxdata/chronograf/archive/refs/tags/1.11.7.tar.gz"
-  sha256 "06c3edd7cae1ab8668fff6cc723695b6929bdca37a290cd959a2be455946f626"
+  url "https://github.com/influxdata/chronograf/archive/refs/tags/1.11.9.tar.gz"
+  sha256 "780b87c448bd7be9cd99344257ebb7df2351a1b0e4cee77812eb9a6cc6e5a9c7"
   license "AGPL-3.0-or-later"
   head "https://github.com/influxdata/chronograf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "888b6b9ee5f8545725cd44ffbd1296e067a3f69bdef1e0596d9db23be235f0cd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a192fd1f374dfec43c00eda22fe215ac89f808973c8f88b6118a64555f8203db"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e48d7b352285953ccbf99c1ff03de52465d2d41c68d45df7f5924a99f4f9fb3"
-    sha256 cellar: :any,                 arm64_linux:       "241b8e968d6d916f5800b191508f8aa8cccdf09581650803fe0b0335bc8e82c5"
-    sha256 cellar: :any,                 x86_64_linux:      "54fa7696c8a6b88a5d2fb6c3d56f5c8a2bae64ab2bd32f519878eb3d7f12b825"
+    manifest_sha256 "5114ebbaff8f395841115dada8ad65721e861ba04c28ac3441510aec93219b96"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bb96919434757304dd8fc9c2daa30d371e5ca96197ed368af659b17f0870604"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75e80c4c6f406d4f12d170310f4eb6c629154b45de557900e0246d0961277ce8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3b0a33ca91e2947cbcfb6ff9fa154b883f7a732cd5a64f7a448c2dc04746246"
+    sha256 cellar: :any,                 arm64_linux:       "f889c8f2370f1b62f88646fefd5a3581f8002ae024a8a503e4ad88e554d7ab8f"
+    sha256 cellar: :any,                 x86_64_linux:      "73300793d007264c2dedbf9b359433d6b32b14f4a520d8b1158603e627680a0e"
   end
 
   depends_on "go" => :build
@@ -23,14 +24,28 @@ class Chronograf < Formula
   depends_on "influxdb"
   depends_on "kapacitor"
 
+  on_macos do
+    depends_on "llvm" => :build
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    gopath = Utils.safe_popen_read("go", "env", "GOPATH").strip
+    flux_version = File.read("go.mod")[%r{influxdata/flux v(\d+(?:\.\d+)+)}, 1]
+    libflux_manifest = "#{gopath}/pkg/mod/github.com/influxdata/flux@v#{flux_version}/libflux/Cargo.toml"
+
+    system "go", "mod", "download"
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", libflux_manifest
+    system "yarn", "--cwd=ui", "install", "--immutable", "--ignore-scripts"
+  end
+
   def install
     ENV["PKG_CONFIG"] = formula_opt_bin("pkg-config-wrapper")/"pkg-config-wrapper"
+    ENV["OBJCOPY"] = formula_opt_bin("llvm")/"llvm-objcopy" if OS.mac?
     ENV["CGO_ENABLED"] = "1" if OS.linux?
-    ENV["npm_config_build_from_source"] = "true"
 
-    system "yarn", "--cwd=ui", "install"
     system "yarn", "--cwd=ui", "build", "--no-cache"
-
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/chronograf"
     system "go", "build", *std_go_args(ldflags: :goreleaser, output: bin/"chronoctl"), "./cmd/chronoctl"
   end
@@ -47,11 +62,9 @@ class Chronograf < Formula
     assert_match version.to_s, shell_output("#{bin}/chronograf --version")
 
     port = free_port
-    pid = spawn bin/"chronograf", "--port=#{port}"
-    output = shell_output("curl -s --retry 5 --retry-connrefused 0.0.0.0:#{port}/chronograf/v1/")
-    assert_match "/chronograf/v1/layouts", output
-  ensure
-    Process.kill("SIGTERM", pid)
-    Process.wait(pid)
+    with_test_process(bin/"chronograf", "--port=#{port}") do
+      output = shell_output("curl -s --retry 5 --retry-connrefused 0.0.0.0:#{port}/chronograf/v1/")
+      assert_match "/chronograf/v1/layouts", output
+    end
   end
 end

@@ -7,6 +7,7 @@ class Cpuid < Formula
   head "https://github.com/klauspost/cpuid.git", branch: "master"
 
   bottle do
+    manifest_sha256 "329c3372e567fa338c1c9c77e5257de5ea597a25ec3df87e9a3041da31df9179"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ef8dd3158e7b63058d7be95c03e81f1dcc62cd768aefc5da7eb6a9ff9e02156"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ef8dd3158e7b63058d7be95c03e81f1dcc62cd768aefc5da7eb6a9ff9e02156"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ef8dd3158e7b63058d7be95c03e81f1dcc62cd768aefc5da7eb6a9ff9e02156"

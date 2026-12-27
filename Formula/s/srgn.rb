@@ -7,6 +7,7 @@ class Srgn < Formula
   head "https://github.com/alexpovel/srgn.git", branch: "main"
 
   bottle do
+    manifest_sha256 "62fd5f4343e5d214808b8831346b472acbea07efe3be7326c0b21b17022848a7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df75c95e31fbc290501640f06e2d464dbd5b89cb393b2fc745e0be60023ebe1b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d2ddab5db938acd5b2ec33e4e6c57b0798dca3ce13c15c04ece36a7a6c321fff"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c64e9f6b8b0763c4d21d87c889c7131c37b6e114b00e5d207f0ef754d53787a"

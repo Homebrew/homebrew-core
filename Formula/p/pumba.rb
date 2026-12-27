@@ -12,6 +12,7 @@ class Pumba < Formula
   end
 
   bottle do
+    manifest_sha256 "b1e6f31ca9241d11de2647762a68a4491a06e092597d4cefb8eed20e8b5e683c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69086512c5f931766d9624947565707e0f57165138486f8e785c3b5f5e9504c6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "69086512c5f931766d9624947565707e0f57165138486f8e785c3b5f5e9504c6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69086512c5f931766d9624947565707e0f57165138486f8e785c3b5f5e9504c6"

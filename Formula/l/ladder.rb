@@ -7,6 +7,7 @@ class Ladder < Formula
   head "https://github.com/everywall/ladder.git", branch: "main"
 
   bottle do
+    manifest_sha256 "ccac778ad2282ab70a2d31714f09fd5e3c28f2501e3492840dc938995e61cc07"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bc1057d657dd07471eab965f3d6beb952fd2dedaad89e8f12ff9391221aee5a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b302abc9ec720bedd6b845063ffcb0224e960db49fb75662ec5bacaf072f54cd"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b302abc9ec720bedd6b845063ffcb0224e960db49fb75662ec5bacaf072f54cd"
@@ -30,13 +31,11 @@ class Ladder < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"ladder", "-p", port.to_s
-    sleep 2
+    with_test_process(bin/"ladder", "-p", port.to_s, signal: "INT") do
+      sleep 2
 
-    output = shell_output("curl -s http://127.0.0.1:#{port}/")
-    assert_match "ladder", output
-  ensure
-    Process.kill("SIGINT", pid)
-    Process.wait(pid)
+      output = shell_output("curl -s http://127.0.0.1:#{port}/")
+      assert_match "ladder", output
+    end
   end
 end

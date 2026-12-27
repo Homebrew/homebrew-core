@@ -1,9 +1,15 @@
 class Scip < Formula
   desc "Solver for mixed integer programming and mixed integer nonlinear programming"
   homepage "https://scipopt.org", browsed: "2026-09-18"
-  url "https://scipopt.org/download/release/scip-10.1.0.tgz"
-  sha256 "fe8cfd15a03970ef45156ed56c6a4382485bd095e0e99cf7d7db87cdf8d47304"
-  license "Apache-2.0"
+  url "https://scipopt.org/download/release/scip-10.1.1.tgz"
+  sha256 "2c60a7dda949daa2245cc94cbd3bc3cd670d47bf19246262371fe16dfb8d635e"
+  license all_of: [
+    "Apache-2.0",
+    "EPL-1.0", # cppad
+    "MIT",     # dejavu
+    "SMLNJ",   # amplmp
+    "Zlib",    # tinycthread
+  ]
   compatibility_version 1
 
   livecheck do
@@ -12,17 +18,18 @@ class Scip < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "71394d6ace28a14dc76b6b43dbe9a1f11ab83ca7b7f6e063475d60b13aa40c3a"
-    sha256 cellar: :any, arm64_tahoe:       "2a856e103a7f6e88d048316e016c5e95247a2815f2b678f1bba73c556e3818d5"
-    sha256 cellar: :any, arm64_sequoia:     "bfe7455c138840fab4c81089d7b6b2424e8330b1f2fa61eaea2f1212017897f2"
-    sha256 cellar: :any, arm64_linux:       "c5fccc3a85ba12c92ced74ff4bb212556fe6c50be3aae9efabee6517c7ed894e"
-    sha256 cellar: :any, x86_64_linux:      "ae5473952780d42b25b3cf9aa70a4647f009a9ad74736d786d97d6935703d26b"
+    manifest_sha256 "bc99a68905ef4c9881d076ef2282024a99f091379cd4be2dc0c5767a8151ba0d"
+    sha256 cellar: :any, arm64_golden_gate: "5e989703020c0e871de9367d68e98f2e6bcbdbf0c19277daff0cab5246ac2067"
+    sha256 cellar: :any, arm64_tahoe:       "b6896da89aad5333b5af830b07437e6cd1d449e6b2da64926bfbf7943dc13753"
+    sha256 cellar: :any, arm64_sequoia:     "e2af0bab9e6ff4dfd0520b823f807cb0df744cfe0bd26f7e0f827ec16ee6f9d7"
+    sha256 cellar: :any, arm64_linux:       "6368259ea341b3439c4b920ee1a544935e22b4d26babf403d4935b373ca0b018"
+    sha256 cellar: :any, x86_64_linux:      "b5ee899ac69a3f2450ce3e652b6e502ce89582242394bb5c42b8f123cc60260b"
   end
 
   depends_on "cmake" => :build
   depends_on "papilo" => :build # for static libraries
   depends_on "soplex" => :build # for static libraries
-  depends_on "cppad" => :no_linkage
+  depends_on "boost" => :no_linkage
   depends_on "gcc" # for gfortran
   depends_on "gmp"
   depends_on "ipopt"
@@ -31,17 +38,17 @@ class Scip < Formula
   depends_on "readline"
   depends_on "tbb"
 
-  on_macos do
-    depends_on "boost"
-  end
-
   on_linux do
-    depends_on "boost" => :no_linkage
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    system "cmake", "-S", ".", "-B", "build", "-DZIMPL=OFF", *std_cmake_args
+    args = ["-DZIMPL=OFF"]
+    args += %w[EXE SHARED].map { |type| "-DCMAKE_#{type}_LINKER_FLAGS=-Wl,-dead_strip_dylibs" } if OS.mac?
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 

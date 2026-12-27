@@ -1,8 +1,8 @@
 class Bottom < Formula
   desc "Yet another cross-platform graphical process/system monitor"
   homepage "https://clementtsang.github.io/bottom/"
-  url "https://github.com/ClementTsang/bottom/archive/refs/tags/0.15.0.tar.gz"
-  sha256 "9b38fd551ef9e67bb8dc09a658e7c9594913fc5c43154f264d5b776416ad1c4d"
+  url "https://github.com/ClementTsang/bottom/archive/refs/tags/0.16.1.tar.gz"
+  sha256 "01dc61db74b9ad9d202ec8d095c6a8cb8fcdc56bdd3eef79e271d67de9a9c72f"
   license "MIT"
   head "https://github.com/ClementTsang/bottom.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Bottom < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a1cb6e27476216833e1e8263d381f4b721125c838b3e1c6ca403fc3c515812b7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9e84aeea6b89def7fd3d56d00de7e8d4060d8777ef6d5af0af9c7f14a6534f5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "23a62bc24a45b35fa1ece605c5f794a3c865feee54ec367cd329ac1653fc0d92"
-    sha256 cellar: :any,                 arm64_linux:       "86956acff4d762328b669d2057298ac229449d01d5c4fce21299a938459c63ce"
-    sha256 cellar: :any,                 x86_64_linux:      "091a1ce4bc50de72a4d5d15f52645b16db63ede897b94f66fb575ca027c0444c"
+    manifest_sha256 "201b9143de745edade6daabc2f483012722fbbd3cbca91e7a9a5b21f8da45764"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c017e393aafa0a5351f9d632d1c219f8a7491f4c75832b38b9e6aee8443fb63"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2ee32d477e65d6cd14d1a0623a56b1c0a780f8aeccc6884e03a6d77c4cbe7f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e191ccc7ae616f22ef97c19d378cfc6972accb69fb4f845bf6a04ad6241f63ee"
+    sha256 cellar: :any,                 arm64_linux:       "2c3c1bc4aae6d3afd59ac99884de0210ae34fbbb5305a685e92c3f28274955d1"
+    sha256 cellar: :any,                 x86_64_linux:      "b9fed100ffdf56f318fa9cd30748f24937159bf8bd029630f84fbd9a20d29bd0"
   end
 
   depends_on "rust" => :build

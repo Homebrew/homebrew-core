@@ -1,27 +1,32 @@
 class Mq < Formula
   desc "Jq-like command-line tool for markdown processing"
   homepage "https://mqlang.org/"
-  url "https://github.com/harehare/mq/archive/refs/tags/v0.10.1.tar.gz"
-  sha256 "dec41709b9cf8db0995ff8157501264f0545597da80a7dae214970669c7e1f18"
   license "MIT"
   head "https://github.com/harehare/mq.git", branch: "main"
 
+  stable do
+    url "https://github.com/harehare/mq/archive/refs/tags/v0.12.0.tar.gz"
+    sha256 "35c0fcbc7115fabb9f04fb80eb04fd40027e7a6b16aa49c77e0d94caca65a55f"
+
+    # Update `Cargo.lock` file
+    patch do
+      url "https://github.com/harehare/mq/commit/0d7114b051c33e6126a685a188f465c3fb9d21c2.patch?full_index=1"
+      sha256 "70a51126b53378896716041f09c866204e2bd9dbdbd3e1070e5340a17cf4b866"
+      type :backport
+      resolves "https://github.com/harehare/mq/pull/3282"
+    end
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39289fada9e556a9568ac96540faa0d0999cb1996d2809c3174c858936dc27d7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70c7abf6908f1baf540501e83f3e30fe77ff528de2fee4cf5913a0a8b95340d5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35268c0c0c64ef7be173d2a94857c083f08419a69f9afe03460b6aba24d2c6cb"
-    sha256 cellar: :any,                 arm64_linux:       "2be96f7d908d498ef7e2717db33ea37e09fb0c92242cf2d59cee5c98652600bb"
-    sha256 cellar: :any,                 x86_64_linux:      "0965baf0cdded551d18d8e6791cdfb1de049e3a1d6828559093d502ae154fecb"
+    manifest_sha256 "9157531cdf1a1f4864aedc3aa3df6da7e144f04ef996f4d3a6c0314871dcac0e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28021e4207470a02892ce4de037a799715cc7ea7ece111c14f35e0cb646c7239"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "386eb3cf79cd5f4a8c5f8b28332c2b1e1b0dac66eca6012c3a8a0ad0002989c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c87506dfe0bf4e47de93f7f3a01d2743017c18d3de6f93d0d47ba3098b201610"
+    sha256 cellar: :any,                 arm64_linux:       "a78390e48c7729293e85704b2404a996c54a409b730c79d740a9afe19cea2034"
+    sha256 cellar: :any,                 x86_64_linux:      "5dec9658cbcc3b15ef6e3eadb5801e0524d938da91c9449714423beabaea642a"
   end
 
   depends_on "rust" => :build
-
-  # Sync stale workspace versions in `Cargo.lock`
-  patch do
-    url "https://github.com/harehare/mq/commit/598e258355adc47ff0550d9a29bc23ef47b44633.patch?full_index=1"
-    sha256 "62cce5ecdd76438abcca477a16eda4222d2befc77d434f101cd131571b143f84"
-    type :backport
-  end
 
   deny_network_access!
 

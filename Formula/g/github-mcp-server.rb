@@ -1,8 +1,8 @@
 class GithubMcpServer < Formula
   desc "GitHub Model Context Protocol server for AI tools"
   homepage "https://github.com/github/github-mcp-server"
-  url "https://github.com/github/github-mcp-server/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "550715e8a04a2b0db1c49a851d388c705ba30293955007bd92fbe8d058f4f4e4"
+  url "https://github.com/github/github-mcp-server/archive/refs/tags/v2.4.2.tar.gz"
+  sha256 "8290d3fd7979024726480730edc2fc753e08fd398645307c54ddd427b0c84885"
   license "MIT"
   head "https://github.com/github/github-mcp-server.git", branch: "main"
 
@@ -12,11 +12,12 @@ class GithubMcpServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "56d119624e3eb37bffd5c5d2455bfa5f8f4c474aa83ce6af112ab9624c6e4bc2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "56d119624e3eb37bffd5c5d2455bfa5f8f4c474aa83ce6af112ab9624c6e4bc2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56d119624e3eb37bffd5c5d2455bfa5f8f4c474aa83ce6af112ab9624c6e4bc2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "19cb3f131ef3c0f0234f8347645df781127f1abd127030e9e15d65c8e44bac08"
-    sha256 cellar: :any,                 x86_64_linux:      "5e2cfc42e654fafda05b30f2c9d93d5b92894f6131f9149557d72644e688c325"
+    manifest_sha256 "23b2a4bd58e6003d3c78ba5b184228cbfb4f7af764e8de98dd183ad9fba5216f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b59c7ae250715260d44a9513e30cdcea35f2b95a417f5c78ff2be6f9d872c7a1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b59c7ae250715260d44a9513e30cdcea35f2b95a417f5c78ff2be6f9d872c7a1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b59c7ae250715260d44a9513e30cdcea35f2b95a417f5c78ff2be6f9d872c7a1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "47ca8e0da1a0ce6d228fc07f183feec56b2a890cf3bb854be590622a2a7de69b"
+    sha256 cellar: :any,                 x86_64_linux:      "8db1eb3eb72d740ba226d8709b7c5f545130912a49e8f54df6ea424d71ad00bb"
   end
 
   depends_on "go" => :build

@@ -7,6 +7,7 @@ class Difi < Formula
   head "https://github.com/xguot/difi.git", branch: "main"
 
   bottle do
+    manifest_sha256 "ed0ef528a5bb234adc838c51a9367b0afd3a389149fadcd234949b359f2c2b18"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "05e08897f506d63d27433dcb951393e62ee5bcdf495b8559ea7458cdd732786d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05e08897f506d63d27433dcb951393e62ee5bcdf495b8559ea7458cdd732786d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "05e08897f506d63d27433dcb951393e62ee5bcdf495b8559ea7458cdd732786d"

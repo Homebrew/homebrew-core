@@ -9,6 +9,7 @@ class Libmowgli < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "049bd4eb96d7c56c2e744a3f0605a803c8185cddedd6f25657c669c74cd35487"
     sha256 cellar: :any, arm64_golden_gate: "9f0a38e5b357eb81d5c8e17c8f6e00a2974b874764fe3b1fc74297c73ee43f21"
     sha256 cellar: :any, arm64_tahoe:       "e474d2310973130f4e8a7a027f7e0bbb6d09a6f302a8333fbf6f72957658976d"
     sha256 cellar: :any, arm64_sequoia:     "e9b11ec4c11869ec8d32a9bff60576e35bc8b3046f24222f150efc3bf21b65a2"
@@ -21,11 +22,10 @@ class Libmowgli < Formula
 
   deny_network_access!
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
-
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     system "./configure", "--prefix=#{prefix}",
-                          "--with-openssl=#{formula_opt_prefix(openssl)}"
+                          "--with-openssl=#{openssl_prefix}"
     system "make"
     system "make", "install"
   end

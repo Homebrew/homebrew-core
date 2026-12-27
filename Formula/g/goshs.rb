@@ -1,17 +1,18 @@
 class Goshs < Formula
   desc "Simple, yet feature-rich web server written in Go"
   homepage "https://goshs.de"
-  url "https://github.com/goshs-labs/goshs/archive/refs/tags/v2.1.7.tar.gz"
-  sha256 "7426eb37f6b5e773c1c256c30d76b797c61ee4ba7fd9bd7781f5e3b464af3fdd"
+  url "https://github.com/goshs-labs/goshs/archive/refs/tags/v2.1.9.tar.gz"
+  sha256 "081b47c3f5dbe8bc06633e3ad2ea3d9faef7b89cb9abbce0c6cf060b0de58e20"
   license "MIT"
   head "https://github.com/goshs-labs/goshs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8e059faf072b05f6bbb06c6789bc8a8850650d605f7871910a8dec36d284457d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e059faf072b05f6bbb06c6789bc8a8850650d605f7871910a8dec36d284457d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e059faf072b05f6bbb06c6789bc8a8850650d605f7871910a8dec36d284457d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4eff59fbc1638015b1e9323279e9c93756a11b1b17bffc1be5bb15412adfa827"
-    sha256 cellar: :any,                 x86_64_linux:      "d343f51fbb93feee209cd311b6f7f793316df87f375865db9ecf9a361cca6333"
+    manifest_sha256 "cecd83f3ddc82c606b23a1a1719921828c5cee3b1293184d2b05641b279b4d7a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2263fb80e2c911359d28b7b57e022054c990c25611a755ac2691eaa140491fa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a2263fb80e2c911359d28b7b57e022054c990c25611a755ac2691eaa140491fa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a2263fb80e2c911359d28b7b57e022054c990c25611a755ac2691eaa140491fa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "48a624e45222e25599d8999ec334b5050c5c74eec18682d4516b5d1247d56037"
+    sha256 cellar: :any,                 x86_64_linux:      "51b18d0aacc8110646de3f4fd37b628d9a43e00a105afbacf9fd60a400f82792"
   end
 
   depends_on "go" => :build
@@ -32,11 +33,9 @@ class Goshs < Formula
     (testpath/"test.txt").write "Hello, Goshs!"
 
     port = free_port
-    pid = spawn bin/"goshs", "-p", port.to_s, "-d", testpath, "-si"
-    output = shell_output("curl --retry 5 --retry-connrefused -s http://localhost:#{port}/test.txt")
-    assert_match "Hello, Goshs!", output
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+    with_test_process(bin/"goshs", "-p", port.to_s, "-d", testpath, "-si") do
+      output = shell_output("curl --retry 5 --retry-connrefused -s http://localhost:#{port}/test.txt")
+      assert_match "Hello, Goshs!", output
+    end
   end
 end

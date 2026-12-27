@@ -1,8 +1,8 @@
 class ForgejoRunner < Formula
   desc "Official Actions runner for Forgejo instances"
   homepage "https://code.forgejo.org/forgejo/runner"
-  url "https://code.forgejo.org/forgejo/runner/archive/v13.2.1.tar.gz"
-  sha256 "c5596ecdf5336b5c4777109a373ba675130324104618ce34952f28682a44c948"
+  url "https://code.forgejo.org/forgejo/runner/archive/v13.3.0.tar.gz"
+  sha256 "d3ffdb586c8ea16cf2c18e68cdee9cf66dbc31a2a08e651987ab64df17b48170"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -13,11 +13,12 @@ class ForgejoRunner < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a8cb32f024121e50ebca1840ed2f5650d65d3eb3e183679c0f8f0bc14d6fb48"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a8cb32f024121e50ebca1840ed2f5650d65d3eb3e183679c0f8f0bc14d6fb48"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a8cb32f024121e50ebca1840ed2f5650d65d3eb3e183679c0f8f0bc14d6fb48"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "46b6cf6d9a7ab413cb885271f1e1e175a3794cf289a77799f5de65e2e216019a"
-    sha256 cellar: :any,                 x86_64_linux:      "86f9ca5c0565e96a989987cc6ad01043610287fdb13d30861be4fcbccf37f974"
+    manifest_sha256 "760bdb06544d02d21c9a602dea05dd1f89f1c41e0e56a566de8f6c9bc86c3ba1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1441e9c38cbc1218324ca35bcb89302cf05ced203898c86cb2453ea78bf6032"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1441e9c38cbc1218324ca35bcb89302cf05ced203898c86cb2453ea78bf6032"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1441e9c38cbc1218324ca35bcb89302cf05ced203898c86cb2453ea78bf6032"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e77f5eab395c049935ea94d1928772eaa8c792581262ea375f347a94689217bc"
+    sha256 cellar: :any,                 x86_64_linux:      "9f132a5e075b9e2133db544a13eb7dc74f58af6ac73232fdd36127525f8a5598"
   end
 
   depends_on "go" => :build

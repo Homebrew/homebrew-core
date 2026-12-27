@@ -7,6 +7,7 @@ class Jsonfmt < Formula
   head "https://github.com/caarlos0/jsonfmt.git", branch: "master"
 
   bottle do
+    manifest_sha256 "513e0e7ffe3ba660428d559e2484915a9655dc901f4a661aaf56607544005339"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e4bb144af065d20741a93fea99ee79fe60ea271f1f08e83957b8bb9b8db7c2fe"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1caa20819c76600db0ef8666a3e5cc1fc6097cf9e3303b7af167d12c2fc051c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1caa20819c76600db0ef8666a3e5cc1fc6097cf9e3303b7af167d12c2fc051c"

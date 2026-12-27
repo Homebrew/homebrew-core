@@ -1,8 +1,8 @@
 class Doltgres < Formula
   desc "Dolt for Postgres"
   homepage "https://github.com/dolthub/doltgresql"
-  url "https://github.com/dolthub/doltgresql/archive/refs/tags/v1.5.2.tar.gz"
-  sha256 "886099d2452a56dab656423d5c62130489bf333ff714788b4f131d10f5442618"
+  url "https://github.com/dolthub/doltgresql/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "ceb927fdbbe07f5800f4effb87c4c3b8a87da38dcbf2e1b842886233b8ef73c0"
   license "Apache-2.0"
   head "https://github.com/dolthub/doltgresql.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Doltgres < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "9a3fb3c1cda41abb79e014d4040c1b6f88f9bcfa821c65e11e3163abbc0eddd2"
-    sha256 cellar: :any, arm64_tahoe:       "1b41aa38476f1d5034b0137cb12982ef44d342b3e7b1be0e5399c29a3f3462fc"
-    sha256 cellar: :any, arm64_sequoia:     "07bc6a527dea8468f43f17e2da179a0f334ac8d49124b42cc5443fbf4f62c338"
-    sha256 cellar: :any, arm64_linux:       "1393173d7bb2d721776be0a2fb3b3b36a4723aa2ed3dd53eb32df4e2e6ad4c63"
-    sha256 cellar: :any, x86_64_linux:      "e818f4bcc8a90c09eb3da7e22f86cc509e24ed15d58bc4ea0f2b3f4e57241b34"
+    manifest_sha256 "c01350e4f9a841205cc9ed2f1ecc8cf5d5d871db9e34cd50199afca66171d09d"
+    sha256 cellar: :any, arm64_golden_gate: "c44ae3c9444039a1be3552d80871983ad2a529ad0f704521659dfc96ab451ccd"
+    sha256 cellar: :any, arm64_tahoe:       "1c8ccb4dc254a519b4675d5acb2ddd13ea5e27332be24cf6cb78e4c6c0c121b0"
+    sha256 cellar: :any, arm64_sequoia:     "9e1f02cb67271f2cb3de3190b7c5e553872e942a67842bafe32c19697fcd0527"
+    sha256 cellar: :any, arm64_linux:       "36fd205f83502d321b80cc6722f6ac1fa35403cedabb608937b1f91a538ec5d0"
+    sha256 cellar: :any, x86_64_linux:      "f2f5292a8655460a7322229da38f46ece6dbd88062af4c9172ca54d8ab8e5c8f"
   end
 
   depends_on "go" => :build
@@ -57,12 +58,13 @@ class Doltgres < Formula
         write_timeout_millis: 28800000
     YAML
 
-    spawn bin/"doltgres", "--config", testpath/"config.yaml"
-    sleep 5
+    with_test_process(bin/"doltgres", "--config", testpath/"config.yaml") do
+      sleep 5
 
-    psql = formula_opt_bin("libpq")/"psql"
-    connection_string = "postgresql://postgres:password@localhost:#{port}"
-    output = shell_output("#{psql} #{connection_string} -c 'SELECT DATABASE()' 2>&1")
-    assert_match "database \n----------\n postgres\n(1 row)", output
+      psql = formula_opt_bin("libpq")/"psql"
+      connection_string = "postgresql://postgres:password@localhost:#{port}"
+      output = shell_output("#{psql} #{connection_string} -c 'SELECT DATABASE()' 2>&1")
+      assert_match "database \n----------\n postgres\n(1 row)", output
+    end
   end
 end

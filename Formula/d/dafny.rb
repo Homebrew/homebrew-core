@@ -11,6 +11,7 @@ class Dafny < Formula
   end
 
   bottle do
+    manifest_sha256 "0574ecd3fef72decdd3f18e3d068f5e5c5f12a5415a2414c7ea6a8e396c6c1ca"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "888a55cc59aad5be9c86602559b1a062b19fe6fa6f0b2c78325f05f47369162f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e05c17dd373fc4990bfdbb912d8fa47eb1981a5fd34ec150283f53eddaa0c9e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "296346300fcb84014e88bcd5e6a43a3f59c1f5b90f6c4f9c9ff5e6664459f104"
@@ -33,7 +34,11 @@ class Dafny < Formula
   depends_on "dotnet@8"
   depends_on "z3"
 
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! [:build, :test]
+
   def install
+    ENV["XDG_RUNTIME_DIR"] = buildpath
     # Use our `gradle` to build rather than wrapper which uses its own copy
     rm("Source/DafnyRuntime/DafnyRuntimeJava/gradlew")
     inreplace "Source/DafnyRuntime/DafnyRuntime.csproj", 'Command="./gradlew ', 'Command="gradle '
@@ -45,9 +50,10 @@ class Dafny < Formula
     system "make", "exe"
     libexec.install Dir["Binaries/*", "Scripts/quicktest.sh"]
 
+    dotnet_bin = dep("dotnet").opt_bin
     (bin/"dafny").write <<~BASH
       #!/bin/bash
-      exec "#{formula_opt_bin("dotnet@8")}/dotnet" "#{libexec}/Dafny.dll" "$@"
+      exec "#{dotnet_bin}/dotnet" "#{libexec}/Dafny.dll" "$@"
     BASH
   end
 

@@ -1,18 +1,18 @@
 class Gowall < Formula
   desc "Tool to convert a Wallpaper's color scheme / palette"
   homepage "https://achno.github.io/gowall-docs/"
-  url "https://github.com/Achno/gowall/archive/refs/tags/v0.2.4.tar.gz"
-  sha256 "df19d8a7f4d138cfa233415ad71250c788aa1a3d310b4b19ca952fb0750c0c36"
+  url "https://github.com/Achno/gowall/archive/refs/tags/v0.2.5.tar.gz"
+  sha256 "2533b40a24153bf6ef13f3f396968145ec1377dd826b9febe219af6787926b7f"
   license "MIT"
-  revision 7
   head "https://github.com/Achno/gowall.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "b4b6fae70cbf03d321a441e7c255de2301702b0edb6388d457e9a58f601e68ef"
-    sha256 cellar: :any, arm64_tahoe:       "a9ffe5a25ddff92a09f6e39e6894202d3d408de7d33c7e71f20129d2ffa46a0b"
-    sha256 cellar: :any, arm64_sequoia:     "2a6a8cf498a13fa3ed110bc2310dc9c1181889bfb5e5e4063bef60ca9931bd8f"
-    sha256 cellar: :any, arm64_linux:       "a36c04f7b4e2b9d753fd2221d8313e332766f93cd36f60c550e02e7d89f8ba48"
-    sha256 cellar: :any, x86_64_linux:      "84babccd2acf12984c7cffe763b9e5147d156185cfa34432fd730379d8578f11"
+    manifest_sha256 "94bf708942dc9bcf753c560e4c67dadd3b28658db40af1ede7179088518fe021"
+    sha256 cellar: :any, arm64_golden_gate: "d62ce1ce434513fcdb90556fde75fc57bf093ed93cbb07f0095a821360d751e6"
+    sha256 cellar: :any, arm64_tahoe:       "82823920cdb9f052ec3bfa47daaa0e5c455adb0d928be9f03feb35c29447e588"
+    sha256 cellar: :any, arm64_sequoia:     "ae07c0e18bcd75d3f902316a8fcbe85725e9518129e2c72625a6d31befd3ad9d"
+    sha256 cellar: :any, arm64_linux:       "c9b76ae5877de02569ddaa91125715c469a2444ce37ce886ad1a5c7153bc36ae"
+    sha256 cellar: :any, x86_64_linux:      "b7e252873d3cd68429425c6eb66ed5bf968d697ae2891b84e8789cc088c9c99c"
   end
 
   depends_on "go" => :build
@@ -32,8 +32,9 @@ class Gowall < Formula
   def install
     # Work around https://github.com/gen2brain/go-fitz/issues/143
     (buildpath/"go-fitz").install resource("go-fitz")
+    go_version = Formula["go"].version.major_minor
     (buildpath/"go.work").write <<~GOMOD
-      go #{Formula["go"].version.major_minor}
+      go #{go_version}
       use .
       replace github.com/gen2brain/go-fitz => ./go-fitz
     GOMOD

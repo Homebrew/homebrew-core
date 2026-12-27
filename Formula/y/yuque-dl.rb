@@ -6,6 +6,7 @@ class YuqueDl < Formula
   license "ISC"
 
   bottle do
+    manifest_sha256 "d34525ae818b0382407cc4b4030a7d88e410d67941759e4e65a9ff5e604fe460"
     sha256 cellar: :any,                 arm64_golden_gate: "96e29145a0521f0594fcc1948631d198e63e8aa2b1e1e5f735c9718f17ae9f44"
     sha256 cellar: :any,                 arm64_tahoe:       "96e29145a0521f0594fcc1948631d198e63e8aa2b1e1e5f735c9718f17ae9f44"
     sha256 cellar: :any,                 arm64_sequoia:     "96e29145a0521f0594fcc1948631d198e63e8aa2b1e1e5f735c9718f17ae9f44"

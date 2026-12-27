@@ -13,6 +13,7 @@ class Jailkit < Formula
 
   bottle do
     rebuild 5
+    manifest_sha256 "7ef44fe6e336bc979215d7a417b1a9c3a064f66367852f18d661261b1c2000ec"
     sha256 arm64_golden_gate: "d529a63479995c394fb67c4e3714f5ffb2b1e983465068ea1a29fa2ca79d6005"
     sha256 arm64_tahoe:       "ca7605ff12b5dd62ff98cba78d2d62471722a7e42dd3ae849dbd54b242b96ebb"
     sha256 arm64_sequoia:     "bebadf4a159d48a919b8365cf561f41681b77ff3e698d000c1fc38899019f838"

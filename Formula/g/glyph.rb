@@ -12,6 +12,7 @@ class Glyph < Formula
   end
 
   bottle do
+    manifest_sha256 "7b29ebdb1d32bd19ced508b18ae9c7538bc69a651ee31a5bdfe6e1785c090fca"
     sha256 cellar: :any, arm64_sequoia: "b02ed837b5d2195d730ce7ddcd189907ef6d39b2ca99b09deaefa38286e40525"
     sha256 cellar: :any, arm64_sonoma:  "2c9fecb839cda3e0125e815cc6c716ce02b483d5d533d69afa72867e6a23670b"
     sha256 cellar: :any, sonoma:        "99fd425ed184792fb3d3b37514bd00e90f6fac2b7d6f8c330144ba2ec1058ac1"
@@ -30,6 +31,8 @@ class Glyph < Formula
   on_macos do
     depends_on maximum_macos: [:sequoia, :build] # TODO: remove with Zig 0.15+
   end
+
+  allow_network_access! :build
 
   def install
     system "zig", "build", *std_zig_args

@@ -6,6 +6,7 @@ class Pegtl < Formula
   license "BSL-1.0"
 
   bottle do
+    manifest_sha256 "040b9a32ace9604f8184b753ff1db5679dcbb1ebf0033e1cfda8184c344215e0"
     sha256 cellar: :any_skip_relocation, all: "3442a0ffb5d5d3f892347f7dc7f2fd940b191ab6026210c021f43be5a76bf4d2"
   end
 

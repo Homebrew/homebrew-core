@@ -8,6 +8,7 @@ class VapoursynthDescale < Formula
   head "https://github.com/Irrational-Encoding-Wizardry/descale.git", branch: "master"
 
   bottle do
+    manifest_sha256 "bcabfe1777a5b80a4ac1433a6d6fd7275a29f5ad22358af7288f63b7c739af9a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "590bae183f8ba91eb69332ad98655cb8ec16692d107546799cd78dd26df095db"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b85bec238cb4346a056228ff9a145c86be263951947c9baca0687a5823ca3b42"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57407f006c35ddb7b664767a56586b02ef8c110fa101534a9abb93a9083cff94"
@@ -21,6 +22,8 @@ class VapoursynthDescale < Formula
   depends_on "python@3.15"
   depends_on "vapoursynth"
 
+  deny_network_access!
+
   def install
     # Help outdated #includes paths find VapourSynth
     vapoursynth_dir = "#{Language::Python.site_packages(python3)}/vapoursynth"
@@ -30,7 +33,7 @@ class VapoursynthDescale < Formula
     # prefix, but we want it in a Cellar location instead.
     inreplace "meson.build",
               "installdir = join_paths(vs.get_pkgconfig_variable('libdir'), 'vapoursynth')",
-              "installdir = '#{prefix/vapoursynth_dir}/plugins'"
+              "installdir = '#{prefix}/#{vapoursynth_dir}/plugins'"
 
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

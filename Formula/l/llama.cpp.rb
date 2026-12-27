@@ -3,8 +3,8 @@ class LlamaCpp < Formula
   homepage "https://llama.app"
   # CMake uses Git to generate version information.
   url "https://github.com/ggml-org/llama.cpp.git",
-      tag:      "v1.0.0",
-      revision: "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+      tag:      "v1.2.0",
+      revision: "7b923e60af99239b876f33c192b736623ab573cf"
   license "MIT"
   version_scheme 1
   compatibility_version 2
@@ -16,11 +16,12 @@ class LlamaCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "ac523ec2b956e0a90ed0c573331607e564b08856a5f49130edb9abe8048b1f07"
-    sha256 cellar: :any, arm64_tahoe:       "5b0b140c1b989db6f76f949e2e4de738b95d310de151776ca646f3c883450dec"
-    sha256 cellar: :any, arm64_sequoia:     "6c2507c840fc8c0f92c87827e9512b087a75227d375114460bee275b22a81730"
-    sha256 cellar: :any, arm64_linux:       "482009da5a636ad5f7819b9a373d37f2e6d5d65962edba6c173d6dfd36e6e8e8"
-    sha256 cellar: :any, x86_64_linux:      "2e167c827a989e1131d44d1d87beb6fc520a2b250988c08c4a3172b70e36f4c3"
+    manifest_sha256 "71fdf7b6b963f4d8afe28f1d17acd85d7539c1a7b0c8946fab81366b70d410df"
+    sha256 cellar: :any, arm64_golden_gate: "99f5074549c5cba199774e45a98534ef2e0382e171877e754e998d5ded320db2"
+    sha256 cellar: :any, arm64_tahoe:       "3be9bc82d27393b10e7486bd95ac32fd4f81a99e4dbb91c17ac7f26ba65b9684"
+    sha256 cellar: :any, arm64_sequoia:     "bf7370553a69a70bf0d550345177b322c2ca77f1253ac39513df37a509b2d095"
+    sha256 cellar: :any, arm64_linux:       "dd0468e2850b920bd280b959330dffee49561d71718e4d3d5a6806c1b0bd9627"
+    sha256 cellar: :any, x86_64_linux:      "a35caf1529cd1d12c06a39b9093b5af760946236b5d3d325ad9367184184eb79"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -32,13 +33,13 @@ class LlamaCpp < Formula
   allow_network_access! :test
 
   def fetch
-    cd "tools/ui" do
+    cd "ui/apps/chat" do
       system "npm", "install", *std_npm_args(prefix: false)
     end
   end
 
   def install
-    odie("we do not want to bundle ggml") if deps.map(&:to_formula).none? { |f| f.name == "ggml" }
+    odie("we do not want to bundle ggml") if deps.none? { |f| f.name == "ggml" }
     args = %W[
       -DBUILD_SHARED_LIBS=ON
       -DCMAKE_INSTALL_RPATH=#{rpath}

@@ -1,8 +1,8 @@
 class Flowrs < Formula
   desc "TUI application for Apache Airflow"
   homepage "https://github.com/jvanbuel/flowrs"
-  url "https://github.com/jvanbuel/flowrs/archive/refs/tags/flowrs-tui-v0.16.6.tar.gz"
-  sha256 "fe05bc00eaf9c89d2b03d313296eae94b19706a890573047895857a0050fda0c"
+  url "https://github.com/jvanbuel/flowrs/archive/refs/tags/flowrs-tui-v0.18.8.tar.gz"
+  sha256 "64669abc4762f560168ca2ad8bdd506ab988c24d1dcfe05f5e223a593f03642f"
   license "MIT"
   head "https://github.com/jvanbuel/flowrs.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Flowrs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3860163923b967c4864573216419037d0e7620b1d43cf24448650ecedb2c8c67"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8ae9a4ab2d0b065b6e447d4011269f11397289b29361589db3c97fa8cbca15b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9560b04831edeb7348e7b2202394930c3dae7ec2523edcbcad694775745d5177"
-    sha256 cellar: :any,                 arm64_linux:       "32ea9af951250bb13348e50c4a6c460e9b99810d0abc7097e097fe6e299960e2"
-    sha256 cellar: :any,                 x86_64_linux:      "d50460a985fb0146b4c84cfd68e726fbf14be63dc2b6489b6e04237afc550a5a"
+    manifest_sha256 "32b7cd9fa67f05e773ea0d732c6b194ddd47f8f70ebfc9b20fa38b4a9edd8a94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3231bb4ad3c306df76af87e5116ad82ecbe630833039f4c25c016afa824fda9b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3437ef5836225cff6c88d4ed0296492f5eafe7b582cd67631ec575b35c11248"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c278f0eb452df384229a9a39c494eaec88d5a69e2edfd0b0d889486bf793fa82"
+    sha256 cellar: :any,                 arm64_linux:       "fe6350ba977619ca27ac6896445bcb97be729ef46b643e283d54ed3a91478237"
+    sha256 cellar: :any,                 x86_64_linux:      "451cd9a11f01de988c87318cb10f9e62961b873dc1dbf850f77b6515aaae404b"
   end
 
   depends_on "pkgconf" => :build

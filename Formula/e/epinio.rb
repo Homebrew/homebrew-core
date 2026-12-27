@@ -1,8 +1,8 @@
 class Epinio < Formula
   desc "CLI for Epinio, the Application Development Engine for Kubernetes"
   homepage "https://epinio.io/"
-  url "https://github.com/epinio/epinio/archive/refs/tags/v1.14.3.tar.gz"
-  sha256 "a44324139d82c3519aeaf5b07355a39da69233c20b8c0c57312c08757979e1a2"
+  url "https://github.com/epinio/epinio/archive/refs/tags/v1.14.5.tar.gz"
+  sha256 "3b5e9b1cae181d6c885dd636ac69bc0badf2f9f7cee9bb5602a98a5996c6f422"
   license "Apache-2.0"
 
   # Upstream creates a stable version tag ahead of release but a version isn't
@@ -14,11 +14,12 @@ class Epinio < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "66c1344b8dfe8a3dd1c5cc1f55df82709a93958f260de38abced55eade65f86c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "22eda95b361d588a0526ce47add0c6b8e7e40c26c8b5eb52de5c7ed91792a062"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d2ee8801ac288bb8a667a74dd84cd9e0f72cfb0e31a6fba04fa0acaf8e0d369e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6cda274fb9cd0f67b6920daf03ad51eeda107b9ee4ef73ad8b42c0ff70146955"
-    sha256 cellar: :any,                 x86_64_linux:      "783b0ef515ac4cdcc82e200c06e8c4a9bcd28352bf0ef4d7f7439095cd35c41a"
+    manifest_sha256 "2834e39fe7a92f1eba04c263a0f442c6b48e4dc5579b84bf9494b5bec5cc7508"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0689c9fd386c1fbddba63ad04ba5f89f487c607862379a8ec065bcd50b224a5f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c967269d58e0638216e3979778cf1a401ec79d0828286a50bdbe0374a77eca17"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "40df0d2231a00bb9ae0b77f7aaa1982969d46a40cb2b144a9a004b988be2bd8f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6cbc2da81a4742d2c88a69da530a5f4760c582b2dcb7cafe5271cfad8d372056"
+    sha256 cellar: :any,                 x86_64_linux:      "b2d0dcc8f241f0e2d0b7b597583259b7a9b4ac84710950a73841431a4ef3a32a"
   end
 
   depends_on "go" => :build

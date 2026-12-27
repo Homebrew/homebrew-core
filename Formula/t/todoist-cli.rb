@@ -1,24 +1,25 @@
 class TodoistCli < Formula
   desc "Official command-line interface for Todoist"
   homepage "https://github.com/todoist/todoist-cli"
-  url "https://registry.npmjs.org/@todoist/cli/-/cli-6.2.0.tgz"
-  sha256 "a2cda0086f39d78d2ffdaf636fec252d500ec4f654b5210dcecde064233c1ff4"
+  url "https://registry.npmjs.org/@todoist/cli/-/cli-8.1.1.tgz"
+  sha256 "6c4e1ac8469f276b19eb960562a3841d4e88ca2e6c24a41e18e50beb607ecb10"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "a5428fe9bd7e29b4dae3e2ad736c92d949d93b071f0edc47d3b44108239e9cbe"
-    sha256 cellar: :any,                 arm64_tahoe:       "829e46cb014bc000fe49104b60f6e19a16ebde1af78894f163f05f479c05c4b7"
-    sha256 cellar: :any,                 arm64_sequoia:     "0d34d748d76b2afc68de45b607b3ecea837bc4fc59d19be88eecc18c96357a9e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "330b1b01886a063f59c000daef5454f216454469dc98140ccc391e0ecafa5188"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ec10a3f87d5628c50b36e81aa49d8819b9ace95318a10cf6c53b65f02af83dab"
+    manifest_sha256 "6fd14dbb065a8a6d3cc48845790e52b5258d9cd841dfd819d5304c7db6011097"
+    sha256 cellar: :any,                 arm64_golden_gate: "9aaa6b9e1f99795b4a6ac078f3e5ab00bd1be11599508007f918a6f37fae00c2"
+    sha256 cellar: :any,                 arm64_tahoe:       "b0edf8e150dfc3cf7a3b6d651963ac38c6bbed9c60a466a0232a17ae077af689"
+    sha256 cellar: :any,                 arm64_sequoia:     "6e60bc4ca698925cd11c24c941e2238cd8142b84d6cd94bd9ddf7bfc073b6d07"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ace7db65a912b0b868ffa7ba3395eabf7bdc4e06f7acf4ac7db61d7796d5f165"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c9d97845abf60f5065a87a54705bb08c617559423744446622fb41573a27e0d7"
   end
 
   depends_on "rust" => :build
   depends_on "node"
 
   resource "keyring" do
-    url "https://github.com/Brooooooklyn/keyring-node/archive/refs/tags/v2.1.2.tar.gz"
-    sha256 "b461a450df324a73219c6352186b95e4501b3f9099b876b023c9cdcf1d8cbf9d"
+    url "https://github.com/Brooooooklyn/keyring-node/archive/refs/tags/v2.1.3.tar.gz"
+    sha256 "e5e626dacf2a3d5474258e12a90d642631b8aa768c691def81384efd3293aca8"
 
     livecheck do
       url "https://raw.githubusercontent.com/todoist/todoist-cli/v#{LATEST_VERSION}/package-lock.json"
@@ -28,6 +29,8 @@ class TodoistCli < Formula
       end
     end
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

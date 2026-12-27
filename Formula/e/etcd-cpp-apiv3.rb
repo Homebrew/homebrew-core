@@ -4,14 +4,15 @@ class EtcdCppApiv3 < Formula
   url "https://github.com/etcd-cpp-apiv3/etcd-cpp-apiv3/archive/refs/tags/v0.15.4.tar.gz"
   sha256 "4516ecfa420826088c187efd42dad249367ca94ea6cdfc24e3030c3cf47af7b4"
   license "BSD-3-Clause"
-  revision 55
+  revision 58
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "fbebdf92a432ad2c5d226acefc64dbd1c5282b98510ff287200194d22dd306ee"
-    sha256 cellar: :any, arm64_tahoe:       "c1da23cf81505fd4a967ad1fb59940b25f1bf01699289b155a39ae9700b631b8"
-    sha256 cellar: :any, arm64_sequoia:     "8c390af212e54cb28aad7f3f02d0dfb39b6e281abf1d1826636e0da82f822e77"
-    sha256               arm64_linux:       "907a022696044bbcd34b7857c067543d7f2716c270ab7442aeaa8e9a7c0ad670"
-    sha256               x86_64_linux:      "3722e97fbc6412bd4fb29a3c491673e399c30abdb7fc23afaa1ca9fcba32f693"
+    manifest_sha256 "328fbe57e4d968e71a9e22ecae6ca85fc936d61dd2cb232f6caa623f27bd1052"
+    sha256 cellar: :any, arm64_golden_gate: "ecb2de63865c192c231a7da4b9fd21dedd9edd0d43c9a59d4490587fdbf015cb"
+    sha256 cellar: :any, arm64_tahoe:       "9b41bf05027de96b6515288334def9d30def632cba08787ecfdab3129c9e8bb6"
+    sha256 cellar: :any, arm64_sequoia:     "a0bd1d3d066a2497b35590af2eb5c7bcce85eeadb718885fc7856719351aa283"
+    sha256               arm64_linux:       "12ddceafdcf42d8b872a81166b214591a30f5442e3536d7312a58d8a5cdedafe"
+    sha256               x86_64_linux:      "c5d3d4cbc692d081f5020fd85af2f1f583567bdeae2706211839dafbf2fd8b8f"
   end
 
   deprecate! date: "2026-06-12", because: "needs deprecated cpprestsdk"
@@ -68,12 +69,13 @@ class EtcdCppApiv3 < Formula
   allow_network_access! :test
 
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     system "cmake", "-S", ".", "-B", "build",
                     "-DCMAKE_CXX_STANDARD=17",
                     "-DCMAKE_CXX_STANDARD_REQUIRED=TRUE",
                     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
                     "-DBUILD_ETCD_TESTS=OFF",
-                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}",
+                    "-DOPENSSL_ROOT_DIR=#{openssl_prefix}",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
@@ -115,20 +117,15 @@ class EtcdCppApiv3 < Formula
     system "cmake", "--build", "build"
 
     # prepare etcd
-    etcd_pid = spawn(
+    with_test_process(
       formula_opt_bin("etcd")/"etcd",
       "--force-new-cluster",
       "--data-dir=#{testpath}",
       "--listen-client-urls=http://127.0.0.1:#{port}",
       "--advertise-client-urls=http://127.0.0.1:#{port}",
-    )
-
-    # sleep to let etcd get its wits about it
-    sleep 10
-
-    assert_equal("bar\n", shell_output("./build/test_etcd_cpp_apiv3"))
-  ensure
-    # clean up the etcd process before we leave
-    Process.kill("HUP", etcd_pid)
+    ) do
+      sleep 10 # sleep to let etcd get its wits about it
+      assert_equal("bar\n", shell_output("./build/test_etcd_cpp_apiv3"))
+    end
   end
 end

@@ -1,8 +1,8 @@
 class Rabbitmq < Formula
   desc "Messaging and streaming broker"
   homepage "https://www.rabbitmq.com"
-  url "https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.4.1/rabbitmq-server-generic-unix-4.4.1.tar.xz"
-  sha256 "667c652c1cb272c02f8a25b1ef32e981661f358b399a9d5c227982cc2101390f"
+  url "https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.4.2/rabbitmq-server-generic-unix-4.4.2.tar.xz"
+  sha256 "0760d7f6e6701efce0cd2dd54a74eb17676b82934247b46cf674137c98d99280"
   license "MPL-2.0"
 
   livecheck do
@@ -12,7 +12,8 @@ class Rabbitmq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "08b4a8490b9223cf492ad11de28fb50e657e57af7d6fc482ac1b3e7fd3fc1136"
+    manifest_sha256 "c66be85f70f1bc415c0fb072d5f634a07b0313678f8aa49767a718eee4b0bd11"
+    sha256 cellar: :any_skip_relocation, all: "daccfdd443c3c065d19971f925ad6c69de733fdbdf5484d58d254af020712ab4"
   end
 
   depends_on "erlang"
@@ -20,8 +21,6 @@ class Rabbitmq < Formula
   uses_from_macos "python" => :build
 
   allow_network_access! :test
-
-  def erlang = deps.map(&:name).find { |d| d.match?(/^erlang(@\d+(\.\d+)*)?$/) }
 
   def install
     # Install the base files
@@ -32,9 +31,10 @@ class Rabbitmq < Formula
 
     # Correct SYS_PREFIX for things like rabbitmq-plugins
     inreplace sbin/"rabbitmq-defaults" do |s|
+      start_clean = dep("erlang").opt_lib/"erlang/bin/start_clean"
       s.gsub! "SYS_PREFIX=${RABBITMQ_HOME}", "SYS_PREFIX=#{HOMEBREW_PREFIX}"
-      s.gsub! "CLEAN_BOOT_FILE=start_clean", "CLEAN_BOOT_FILE=#{formula_opt_lib(erlang)/"erlang/bin/start_clean"}"
-      s.gsub! "SASL_BOOT_FILE=start_sasl", "SASL_BOOT_FILE=#{formula_opt_lib(erlang)/"erlang/bin/start_clean"}"
+      s.gsub! "CLEAN_BOOT_FILE=start_clean", "CLEAN_BOOT_FILE=#{start_clean}"
+      s.gsub! "SASL_BOOT_FILE=start_sasl", "SASL_BOOT_FILE=#{start_clean}"
     end
 
     # Set RABBITMQ_HOME in rabbitmq-env
@@ -85,12 +85,10 @@ class Rabbitmq < Formula
       mqtt.listeners.tcp.default=#{mqtt_port}
     CONF
 
-    pid = spawn sbin/"rabbitmq-server"
-    system sbin/"rabbitmq-diagnostics", "wait", "--pid", pid
-    system sbin/"rabbitmqctl", "status"
-    system sbin/"rabbitmqctl", "stop"
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+    with_test_process(sbin/"rabbitmq-server") do |pid|
+      system sbin/"rabbitmq-diagnostics", "wait", "--pid", pid
+      system sbin/"rabbitmqctl", "status"
+      system sbin/"rabbitmqctl", "stop"
+    end
   end
 end

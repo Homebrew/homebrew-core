@@ -7,6 +7,7 @@ class Libmaxminddb < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "532f20868f84138f4339a6966d7e6892e0e28af2a21b97ae0c7b4391914bdc6e"
     sha256 cellar: :any, arm64_golden_gate: "2f0ae54b073b78c2dc1d526bfbb4882bac43fc9bdde1992aa81bb9a1c7aa7c47"
     sha256 cellar: :any, arm64_tahoe:       "29fad65e40df8a8665da3b5cd76f1488aec0161ac0da386bd66e01930aa246a1"
     sha256 cellar: :any, arm64_sequoia:     "a39f2ebe92607371937c715c6a22e1fec6895fb5e5f48682a33ea24be67abb67"

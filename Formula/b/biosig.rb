@@ -1,8 +1,8 @@
 class Biosig < Formula
   desc "Tools for biomedical signal processing and data conversion"
   homepage "https://biosig.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/biosig/BioSig%20for%20C_C%2B%2B/src/biosig-4.0.0.src.tar.xz"
-  sha256 "182a6dfe276f0217abd9cae81e1b515d590ddb9b44a98174ebbd4efe05927bac"
+  url "https://downloads.sourceforge.net/project/biosig/BioSig%20for%20C_C%2B%2B/src/biosig-4.0.6.src.tar.xz"
+  sha256 "4988d7804cc90c783335e5d70bdde3a5e2c9497f09e3b134a530b4ddcc7d337c"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,11 +11,12 @@ class Biosig < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "185a7085e73fbe08153a7733bf4f7e5d71bb9bfec565b45ef7dbbc41f700b50e"
-    sha256 cellar: :any, arm64_tahoe:       "ba1f148dd8fe9dcc8603bb5ad1d7e3a2ef104d8e50bf8e2b518009d8e587d3ec"
-    sha256 cellar: :any, arm64_sequoia:     "0f53af3ae1d5f588dc59394d79bf569f7234ceee8f8abeece5216572a0e21a42"
-    sha256 cellar: :any, arm64_linux:       "cc40ed7704bf3f129d0f0dfd4adb26bc8ec9db092b09ca956b84ec27f6c9e868"
-    sha256 cellar: :any, x86_64_linux:      "4985747d1468da710df1d6af52be18292b2902a25fcea6413e7832bca1c6464c"
+    manifest_sha256 "262d433f67837b4774f5f8882fe8a48a20ba2d9323e3566651d1a951a9d8c689"
+    sha256 cellar: :any, arm64_golden_gate: "28e3756ff54f75a4de44558e42471783b163fafef7e442a445181ffedb148819"
+    sha256 cellar: :any, arm64_tahoe:       "fbdc809d3c240ad0bfe3ae1635a860673e885c317c8dfedc5a02af74f915987c"
+    sha256 cellar: :any, arm64_sequoia:     "e3ab7cbf558caa5c8695bac64514e827443dfa6cf066201fcf1a8e1eb2849c8b"
+    sha256 cellar: :any, arm64_linux:       "22a9cefd52c4668b571eb79bc2dfe8081abd8a5a89fda1c88b8aaf41da941ec9"
+    sha256 cellar: :any, x86_64_linux:      "0eea3cd6478f2e920555b6e18256a5c6541b8b3efd81b25f0375e0e436c4813a"
   end
 
   depends_on "gawk" => :build
@@ -43,7 +44,8 @@ class Biosig < Formula
     args = OS.mac? ? ["LD=$(CXX)", "SHAREDLIB=-shared"] : []
 
     system "./configure", "--disable-silent-rules", *std_configure_args
-    system "make", *args
+    # Skip the default `biosig4octave` tarball target, which fails to remove the no longer shipped `mexSOPEN.cpp`
+    system "make", "lib", "tools", *args
     ENV.deparallelize if OS.mac? && MacOS.version >= :sonoma
     system "make", "install", *args
   end

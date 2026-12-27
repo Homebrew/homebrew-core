@@ -1,15 +1,18 @@
 class E2b < Formula
   desc "CLI to manage E2B sandboxes and templates"
   homepage "https://e2b.dev"
-  url "https://registry.npmjs.org/@e2b/cli/-/cli-2.24.0.tgz"
-  sha256 "e86f704e77a3ea586f453b97fbe99c979dc5385d7097b1a1c0dbd0ae31dc7939"
+  url "https://registry.npmjs.org/@e2b/cli/-/cli-2.26.2.tgz"
+  sha256 "7602f1c84f675ddbd211d601865054f04f5afefb670416068b91bcf008712a76"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "ac219c9bce30844ebc84469f14a7186b1beff7b5f0166c624d16cc5c31834c84"
+    manifest_sha256 "4957960bdaa84bfc81d151225eedf103c34dd14169fbf4b91922ff9c8c9862da"
+    sha256 cellar: :any_skip_relocation, all: "a5733458c5b40c1e5acfc046351987899fa4afaf4b859242f8c96acc7447f240"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

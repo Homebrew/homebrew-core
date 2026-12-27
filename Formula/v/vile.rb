@@ -11,6 +11,7 @@ class Vile < Formula
   end
 
   bottle do
+    manifest_sha256 "d040a0f5dd7ea93c41dd0c15193d670bdf345cbdd42c5da1cd3ad91e5bd42430"
     sha256 arm64_golden_gate: "6489a874a22c0e3d4fe81a9d6a394284607f3061cacadd5019eaa09b4b9464ad"
     sha256 arm64_tahoe:       "ae7efab15213d0ae0107d3a433ff1c7f4b76b1edb01cc03939d186cd4ce98131"
     sha256 arm64_sequoia:     "3c5aad26fe9462da4a3a634c6ac8799ee3d8350b897e497bdf3e92051ad38033"

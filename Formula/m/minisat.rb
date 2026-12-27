@@ -9,6 +9,7 @@ class Minisat < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "aa65dea61a308e94a25ad7124d0a6f980de366e4396a1c053c543d9d04782e0f"
     sha256 cellar: :any,                 arm64_golden_gate: "51d6da8d2981eb278732b5a8659d525d2f3442c77698f68596bdfbbd35dfa026"
     sha256 cellar: :any,                 arm64_tahoe:       "cf6593a34e4fccf6f0e21cd5a5ff25f1228a88bfa865a2a11d87e0a106186a7c"
     sha256 cellar: :any,                 arm64_sequoia:     "c99b867058712c4d612c88a4994b087b44d6cea68e01ce30b7af6153609a27e9"

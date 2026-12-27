@@ -1,17 +1,18 @@
 class Gf < Formula
   desc "App development framework of Golang"
   homepage "https://goframe.org"
-  url "https://github.com/gogf/gf/archive/refs/tags/v2.10.4.tar.gz"
-  sha256 "eab11107d1e4f3fbd0d8653c6e998182e99b2a3c42a4f4111c4d2362827a3af0"
+  url "https://github.com/gogf/gf/archive/refs/tags/v2.10.7.tar.gz"
+  sha256 "8be2a944762b0ed682a6dff94d73d54e7d618a7770accd4dbfa573caf3a9eee6"
   license "MIT"
   head "https://github.com/gogf/gf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "049464afad56fd974001e708e9973328c4c1b707d897828aa64a10bbb188870d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "049464afad56fd974001e708e9973328c4c1b707d897828aa64a10bbb188870d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "049464afad56fd974001e708e9973328c4c1b707d897828aa64a10bbb188870d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "019256d0615f76ff80b0272f44019aed473ec3e05912129f26bb26de41bd6c01"
-    sha256 cellar: :any,                 x86_64_linux:      "409bd8d350edc7d61e47aac0f9c3d964ef3bb080d8a266676d821ed9da4dd09c"
+    manifest_sha256 "f846da89bd0aac729622cd0f80cd76dcd40dee4d219ee6866ac04353666d5e92"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0103b50e0ae719b40ef17a1bede4957802ed01514d16f083f1411425c0b02b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a0103b50e0ae719b40ef17a1bede4957802ed01514d16f083f1411425c0b02b6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a0103b50e0ae719b40ef17a1bede4957802ed01514d16f083f1411425c0b02b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1837c074498aa2bad2790bc4a9d759dea705cff1e833947f02e26eb5ba860db5"
+    sha256 cellar: :any,                 x86_64_linux:      "9c429a5504ffcdca3ea8a8533ed8b4a3d3337f2aa5eff9000e45588e68062fb6"
   end
 
   depends_on "go" => [:build, :test]

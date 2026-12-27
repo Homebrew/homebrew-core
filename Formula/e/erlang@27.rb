@@ -3,8 +3,8 @@ class ErlangAT27 < Formula
   homepage "https://www.erlang.org/"
   # Download tarball from GitHub; it is served faster than the official tarball.
   # Don't forget to update the documentation resource along with the url!
-  url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.19/otp_src_27.3.4.19.tar.gz"
-  sha256 "866307e64e245e86bee15b3807030a998e59873d7480d6fae1e40b432a3d12b7"
+  url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.21/otp_src_27.3.4.21.tar.gz"
+  sha256 "4bb23047fde3ee05acf6c3285e71aca8a601d01f970a51cc09d92b216423e989"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -14,11 +14,12 @@ class ErlangAT27 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "7004e6887ae3d39595de0a2d964d77d4a0a9fe52f5a870274ae61c16feaf644a"
-    sha256 cellar: :any, arm64_tahoe:       "f43a31a6ebe431afe31521b823e945764400c1d86c00e8a9f929751277a08377"
-    sha256 cellar: :any, arm64_sequoia:     "b481986b2ddbe2a96ba8cd1749408ab50551bb296aee9f7f4e2d494f59ad88b2"
-    sha256 cellar: :any, arm64_linux:       "66818a13ca9503e8fb12f72746dfda685a1fa8a3d35d111ef17633b292fabc3d"
-    sha256 cellar: :any, x86_64_linux:      "2a6103e258fd21d1f20ae625193cd2dab47f22e9fd658b9257055d5f0869061c"
+    manifest_sha256 "449dc5d4ecb930ef654fb77f2825d6323d465f023b6f6ddfda1e701179e29b6b"
+    sha256 cellar: :any, arm64_golden_gate: "056c748fbbb64c604ee2ea17f4c2e05af54ea0a71a3506c52b54840918011b80"
+    sha256 cellar: :any, arm64_tahoe:       "49d2a351add810f1dff31a7e798c87de68c8a2b78ebfbe962689e40aec2cc385"
+    sha256 cellar: :any, arm64_sequoia:     "c86d70e2878302e33e7163457692fd8a6eda6342a5bf0735fee36bec3d75823f"
+    sha256 cellar: :any, arm64_linux:       "541a6a1094c8c9bd9d9eb82264a2880f485d94416d4d326b9a0a22741552b092"
+    sha256 cellar: :any, x86_64_linux:      "342f9597b4178de574d251eb8a1f61c41449e0936fa058318644d7950d9834e0"
   end
 
   keg_only :versioned_formula
@@ -36,8 +37,8 @@ class ErlangAT27 < Formula
   end
 
   resource "html" do
-    url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.19/otp_doc_html_27.3.4.19.tar.gz"
-    sha256 "df6c1a9e4bc41dd1d2148c584fc71dee9627bc6090729ebeaaee889ee962112d"
+    url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.21/otp_doc_html_27.3.4.21.tar.gz"
+    sha256 "3ee2f3c470b1f704e19a60ff403d95a31ceab4f91e0d885546b5aa27360623e4"
 
     livecheck do
       formula :parent
@@ -70,13 +71,14 @@ class ErlangAT27 < Formula
     # Do this if building from a checkout to generate configure
     system "./otp_build", "autoconf" unless File.exist? "configure"
 
-    wxwidgets = deps.find { |dep| dep.name.match?(/^wxwidgets(@\d+(\.\d+)*)?$/) }.to_formula
+    wxwidgets = dep("wxwidgets").to_formula
     wx_config = wxwidgets.opt_bin/"wx-config-#{wxwidgets.version.major_minor}"
 
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --enable-dynamic-ssl-lib
       --with-odbc=#{formula_opt_prefix("unixodbc")}
-      --with-ssl=#{formula_opt_prefix("openssl@4")}
+      --with-ssl=#{openssl_prefix}
       --without-javac
       --with-wx-config=#{wx_config}
     ]

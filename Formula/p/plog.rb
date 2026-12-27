@@ -6,6 +6,7 @@ class Plog < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "9c620ab1fa19d319a6743fd97eea3e77c63a63cb9336b56899357a0c13921742"
     sha256 cellar: :any_skip_relocation, all: "1128d5665015871186eb36b6ad55699345e184c854f510884bce557207d532fc"
   end
 

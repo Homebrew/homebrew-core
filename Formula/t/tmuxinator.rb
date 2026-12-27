@@ -1,17 +1,18 @@
 class Tmuxinator < Formula
   desc "Manage complex tmux sessions easily"
   homepage "https://github.com/tmuxinator/tmuxinator"
-  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.2.tar.gz"
-  sha256 "5abf32ddd6cb22fac7991310024bc14d95820e09cb7d86c6b633210afd549f67"
+  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.4.tar.gz"
+  sha256 "4271e36b297049db248e47dfdf2fa34bb9c33815cb1a479035fa5c7e969c1b35"
   license "MIT"
   head "https://github.com/tmuxinator/tmuxinator.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d67f07267922500c3c0a8d001a153d134aa795f145bfa2f0483ac996f6f128ee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d67f07267922500c3c0a8d001a153d134aa795f145bfa2f0483ac996f6f128ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d67f07267922500c3c0a8d001a153d134aa795f145bfa2f0483ac996f6f128ee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e27bc711dbc5d7f3d159307c17874c2baaac85bdf1bfac2a4b618e6eccab85b9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e27bc711dbc5d7f3d159307c17874c2baaac85bdf1bfac2a4b618e6eccab85b9"
+    manifest_sha256 "1f3dac63b3a07cc188e6818314b85f4c5ea66a62e10580b2f267b4baa143df3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3335f9471d678231992c32989c80fe455008cfed901d73fd515133edd19e0d14"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3335f9471d678231992c32989c80fe455008cfed901d73fd515133edd19e0d14"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3335f9471d678231992c32989c80fe455008cfed901d73fd515133edd19e0d14"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a540e822415bae04eed211b16e94ecf5cd0fe8ec05b6b9fdcef48c6b8705a1f8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a540e822415bae04eed211b16e94ecf5cd0fe8ec05b6b9fdcef48c6b8705a1f8"
   end
 
   depends_on "ruby"
@@ -27,6 +28,8 @@ class Tmuxinator < Formula
     url "https://rubygems.org/downloads/erubi-1.13.1.gem"
     sha256 "a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9"
   end
+
+  deny_network_access!
 
   def install
     ENV["GEM_HOME"] = libexec

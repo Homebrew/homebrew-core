@@ -2,8 +2,8 @@ class Apt < Formula
   desc "Advanced Package Tool"
   homepage "https://wiki.debian.org/Apt"
   # Using git tarball as Debian does not retain old versions at deb.debian.org
-  url "https://salsa.debian.org/apt-team/apt/-/archive/3.3.8/apt-3.3.8.tar.bz2"
-  sha256 "c61e7ae1117d6be89464a78e1f70bde5f181d086c50fe1df1f79b8f9ac12eb3d"
+  url "https://salsa.debian.org/apt-team/apt/-/archive/3.3.9/apt-3.3.9.tar.bz2"
+  sha256 "a48f3c3989d50bc130bf5045a715ebccc8a441f1e2f982ae0adf2380d21a7279"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -13,8 +13,9 @@ class Apt < Formula
   end
 
   bottle do
-    sha256 arm64_linux:  "a38552f18278f1dc10f6e1e16f3b9377898bdbd8f88798849eae5452e6f72cdb"
-    sha256 x86_64_linux: "f4c938beacdbf3f2e082c903f29552a86ac4b3346bb17a514e7d34be8c67f8d5"
+    manifest_sha256 "d14609c1f1157e651ee245686d6c13ec9b90e56c535001ced9a3f9df46ba19d9"
+    sha256 arm64_linux:  "f0e9f6c521772d0bbdcb861ce9e59a0247079a762660ac1ca2a77cdd979861ac"
+    sha256 x86_64_linux: "42b104dd0c3da35309109903e34cfc29b432461f68ea11ee1cf778eacb09481d"
   end
 
   keg_only "it conflicts with system apt"
@@ -34,6 +35,7 @@ class Apt < Formula
   depends_on "berkeley-db@5" # keep berkeley-db < 6 to avoid AGPL-3.0 restrictions
   depends_on "bzip2"
   depends_on "dpkg"
+  depends_on "json-c"
   depends_on :linux
   depends_on "lz4"
   depends_on "openssl@4"
@@ -72,10 +74,11 @@ class Apt < Formula
       (buildpath/"bin").install "triehash.pl" => "triehash"
     end
 
+    berkeley_db_include = dep("berkeley-db").opt_include
     system "cmake", "-S", ".", "-B", "build",
                     "-DDPKG_DATADIR=#{formula_opt_libexec("dpkg")}/share/dpkg",
                     "-DDOCBOOK_XSL=#{formula_opt_prefix("docbook-xsl")}/docbook-xsl",
-                    "-DBERKELEY_INCLUDE_DIRS=#{formula_opt_include("berkeley-db@5")}",
+                    "-DBERKELEY_INCLUDE_DIRS=#{berkeley_db_include}",
                     "-DWITH_TESTS=OFF",
                     *std_cmake_args
     system "cmake", "--build", "build"

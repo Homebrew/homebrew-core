@@ -2,8 +2,8 @@ class KubernetesCliAT135 < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.35.10",
-      revision: "ae6fece6fea92ecfcccd13af7d5f2ea8cb9b33fe"
+      tag:      "v1.35.12",
+      revision: "5648fbb1c7169bc349a9a355d8d8421a8c5f5d6c"
   license "Apache-2.0"
 
   livecheck do
@@ -12,11 +12,12 @@ class KubernetesCliAT135 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b560a0bddc086781f164c4263146715d1a5ac7a42174e3f23e674719fd22a63c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73ac9aa5df5844913d50cd2ed8f6d116cfca5c422dab69dfc2c38ec75d7fba01"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2dc15d6c9a3a5e6b0bd235ca5cfd99e1171e7781dd483abb7f8d8a0966704bb6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "86916662d5653fdb3103ce88befa2f647e11eb401da87d886a3fe76934becb9c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bd940c3fe356f945d8e2c160fa227db8576a25248647e65acf92c06422e3e628"
+    manifest_sha256 "ef74c3beaa6962a33b5050083b15547f65c2984b01c988a9ccc188aad24a8905"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "707231fe3cd11f1576cfa8148fe65757786c1d6817f142cb7b02fa6e9aada204"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d29e86fafe50e063f76347577b24d5eb9c807a92a10ec81687222f12846e5b4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "07023b3d0b7aee8a9481d56091714c563ff5742b820923522c76702d95add231"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "222552e7428d9af7a0bb4a74629462edae5fd2ef33c3869494d2db8424f1502c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bf71b5fb3c02a6166cce3bc6510aed504872f834db5ac19643f3a0b6cbfa5c99"
   end
 
   keg_only :versioned_formula

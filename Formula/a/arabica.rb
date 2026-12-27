@@ -20,6 +20,7 @@ class Arabica < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
+    manifest_sha256 "153f72e09a2bfcba662e6d471c13896771bc19e9a0571e696141f41cc7c23841"
     sha256 cellar: :any,                 arm64_golden_gate: "9894818dc68197bac84b8b19785dfff403ceb947a8cc6f1a4b34b9020b8301a3"
     sha256 cellar: :any,                 arm64_tahoe:       "c5797a1e8e13b35bfb400c09bd783382c517006dafae47a33204a1f292faddd0"
     sha256 cellar: :any,                 arm64_sequoia:     "5448f9dfdd462014fca6f549d3d8e42a8831e7af763ec90ec55d5f9de259a171"
@@ -38,7 +39,7 @@ class Arabica < Formula
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
-  depends_on "boost"
+  depends_on "boost" => :no_linkage
 
   uses_from_macos "expat"
 

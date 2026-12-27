@@ -13,6 +13,7 @@ class PkgConfigWrapper < Formula
   end
 
   bottle do
+    manifest_sha256 "012eae50345c5d32b054136432f7b2430b0c065bef906df0e4760b88ac5614e2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaa5fece3f6bf6d26e25c19178cb1db07edc5100e00455fb3b591cc1084f59ca"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eaa5fece3f6bf6d26e25c19178cb1db07edc5100e00455fb3b591cc1084f59ca"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eaa5fece3f6bf6d26e25c19178cb1db07edc5100e00455fb3b591cc1084f59ca"

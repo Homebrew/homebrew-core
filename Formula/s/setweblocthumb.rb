@@ -6,6 +6,7 @@ class Setweblocthumb < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "7d123bfc3f60d3a32012a8ead32384a069364d16d844dcf80e33571ed31468da"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9592e30e49aee965ab131fc0d2841db3335bd76ced9dc84299bc440008689fa7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "88745a2bd0a9404e73e38596e27004f33a562aa98a58d47772c70892eb22b026"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7765cc1aed9b92ae0460dfeace83a4c9fee7c63598953caf6e2bbdb581c5395c"
@@ -20,6 +21,8 @@ class Setweblocthumb < Formula
   end
 
   depends_on :macos
+
+  deny_network_access!
 
   def install
     # https://github.com/ali-rantakari/setWeblocThumb/issues/3

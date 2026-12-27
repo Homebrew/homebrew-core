@@ -1,8 +1,8 @@
 class Astyle < Formula
   desc "Source code beautifier for C, C++, C#, and Java"
   homepage "https://astyle.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.26.tar.bz2"
-  sha256 "3f0543297c24a5d53b5b7447e7ef674804b41c67171b8b7ebb3e3c4d203e30b7"
+  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.30.tar.bz2"
+  sha256 "0036c79b9ec127c2650a445d67e348eb37e4e2cc29a1f0daac6ec2cb7b1dc793"
   license "MIT"
   compatibility_version 1
   head "https://svn.code.sf.net/p/astyle/code/trunk/AStyle"
@@ -13,11 +13,12 @@ class Astyle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1b543215f8a9493dab72f25cd494742af0e7c9a490069975eec3d0e6977062a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1f19f355b19e2226c753efe40662056cb1fa88fcce424f661b098ec299c0c73f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52c4be4b218c1da5902f69de1e98b6021d3ca6ae8c51dd0c6e70ed39c1b17038"
-    sha256 cellar: :any,                 arm64_linux:       "5470dbdaf960b302a2408e98b1e6361c232f7642480a88c87fdf0cc86f92ade6"
-    sha256 cellar: :any,                 x86_64_linux:      "2b72329d40733634a27c82300e3f09730c5856036d3fbb4dce8d3cde93b450f8"
+    manifest_sha256 "c45693130a07e7907f6758b2b74e0a4a58141143f4e15877e16b4a34b5babfa2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6bcbdaa2ff4177303393461fb8dddd0af4da5692a9a3045ea56b28c8ecf23cf5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1f6d2b9efaf3edaa1b0478b82176005aca585c393e65259dec32f95d1ed3168c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d73d389b7be6c856d71ef277e14460c15e347819962a6368f6ce1ef6eb95db67"
+    sha256 cellar: :any,                 arm64_linux:       "f6fca0c777720704477b9a4806b86ef8c15e6c0dfb32e9346f318c838e9d6c71"
+    sha256 cellar: :any,                 x86_64_linux:      "cb9886ac90656cddc1990f8bf2d4579bf9f76ce87283c8204d06b3ce85f7d06d"
   end
 
   depends_on "cmake" => :build

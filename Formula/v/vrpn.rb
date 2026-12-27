@@ -2,20 +2,18 @@ class Vrpn < Formula
   desc "Virtual reality peripheral network"
   homepage "https://github.com/vrpn/vrpn/wiki"
   # Avoid git checkout which pulls in bundled libraries as submodules
-  url "https://github.com/vrpn/vrpn/archive/refs/tags/v07.36.tar.gz"
-  sha256 "bed00ae060fc7c0cfdaa2fa01f6f2db4976d431971e8824b710eb63cfbba0df7"
+  url "https://github.com/vrpn/vrpn/archive/refs/tags/v07.42.tar.gz"
+  sha256 "88be558f01d4d82d470a58030a1dc0a3301fc8126d4ec4c32ad9573d9d9f5203"
   license "BSL-1.0"
-  revision 1
   head "https://github.com/vrpn/vrpn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "630e6bbc95a65b982e7775a820a03ede59221a3af92f6112f5590ebbc882d321"
-    sha256 cellar: :any,                 arm64_tahoe:       "9603f17d75a969d12480768a545cc130101048f060fcd729183634d424989822"
-    sha256 cellar: :any,                 arm64_sequoia:     "46b2a9dea5c5c51546765597b55f52c5ae57e5925dc02b1e78cdaf2ebed0ccb2"
-    sha256 cellar: :any,                 arm64_sonoma:      "676d4ad9c12df857f5953140b7c547041f70954d23c815609b995b2b39709bde"
-    sha256 cellar: :any,                 sonoma:            "25ef7f6f6ac199d06d3b6317f0ab7e0ffd0d5fd7c551ae9ce1fbfe7e8428d85d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "eec1d88a5687a1cdd327f2102ebe966a79eec1bb3759739029441e7bdee56461"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "217a232e86cccbb540c9b2630f73936c5af3357e77425fc307ea62eb948d26a4"
+    manifest_sha256 "b380b914edece5114afc05e3d82201dabab80f762c443e0677d7f258f4628c2f"
+    sha256 cellar: :any, arm64_golden_gate: "aac3dd685af24de197d08753663083649c02ca7e859e05340e3e914c90dc0d3f"
+    sha256 cellar: :any, arm64_tahoe:       "4cbbbea3fc7436cb1549dcd9d43c0a894efc0ad33e9dfaeb213ecbe7bfd54ad6"
+    sha256 cellar: :any, arm64_sequoia:     "aea9ab2d271b342c3c934d0f72418ff45ea6f3a2698979e87f0d006aec49e53e"
+    sha256 cellar: :any, arm64_linux:       "18382652388708fcdce841a6bc4332ebde62a5d599690ae7aac5a580adc7ab04"
+    sha256 cellar: :any, x86_64_linux:      "bd73758cfe530e6185082cd3f824e4313729052f437aee78bea62ceeb039e4c7"
   end
 
   depends_on "cmake" => :build
@@ -30,7 +28,7 @@ class Vrpn < Formula
     # a side effect of switching the `jsoncpp` build to meson.
     inreplace "cmake/FindJsonCpp.cmake",
               "set(JSONCPP_LIBRARY ${JSONCPP_IMPORTED_LIBRARY})",
-              "set(JSONCPP_LIBRARY \"#{formula_opt_lib("jsoncpp")/shared_library("libjsoncpp")}\")"
+              "set(JSONCPP_LIBRARY \"#{formula_opt_lib("jsoncpp")}/#{shared_library("libjsoncpp")}\")"
 
     args = %w[
       -DBUILD_SHARED_LIBS=ON

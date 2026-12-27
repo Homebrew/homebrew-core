@@ -6,6 +6,7 @@ class PythonTkAT310 < Formula
   license "Python-2.0"
 
   bottle do
+    manifest_sha256 "434fe1c4078d29ae5695b1865d365f27e8cff1541bcfd20d1ab06a12c795738f"
     sha256 cellar: :any, arm64_golden_gate: "601d74823b6a4f89de6e47a05163444b612d491ebe40504386cad247ab60ddac"
     sha256 cellar: :any, arm64_tahoe:       "3c47717207f20bde1abf286ad572feeebc0c845a5e45e597c246c1acd4060939"
     sha256 cellar: :any, arm64_sequoia:     "124743bbd73ff795ed4be5bbd0f189ae832df49d3a51fca4185c03b0ad4eb163"
@@ -37,7 +38,7 @@ class PythonTkAT310 < Formula
               ext_modules = [
                 Extension("_tkinter", ["_tkinter.c", "tkappinit.c"],
                           define_macros=[("WITH_APPINIT", 1)],
-                          include_dirs=["#{tcltk.opt_include/"tcl-tk"}"],
+                          include_dirs=["#{tcltk.opt_include}/tcl-tk"],
                           libraries=["tcl#{tcltk_version}", "tk#{tcltk_version}"],
                           library_dirs=["#{tcltk.opt_lib}"])
               ]

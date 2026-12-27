@@ -1,8 +1,8 @@
 class Tfswitch < Formula
   desc "Command-line tool to switch between Terraform versions"
   homepage "https://tfswitch.warrensbox.com"
-  url "https://github.com/warrensbox/terraform-switcher/archive/refs/tags/v1.20.0.tar.gz"
-  sha256 "9cc776761add1d3a07f55db5ae0e53834341ec7b1ae8ec2dfa4e748907350761"
+  url "https://github.com/warrensbox/terraform-switcher/archive/refs/tags/v1.22.0.tar.gz"
+  sha256 "1d3dad0361b2b824a56f11956f9f7c8791aecaa8123285b70a8af9533e74f297"
   license "MIT"
   head "https://github.com/warrensbox/terraform-switcher.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Tfswitch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06217960f63d5f3288ddad26fa7953f942ee693c3d8889a2547e1f8e67a7d30f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "06217960f63d5f3288ddad26fa7953f942ee693c3d8889a2547e1f8e67a7d30f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06217960f63d5f3288ddad26fa7953f942ee693c3d8889a2547e1f8e67a7d30f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8518581935fc8ba45c4a6fd15bc6ab86ccb81ba83d6557e54b47d0293f609798"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c60c8a1f653d3a397836fc6e4720011245d929d5974d6bd8cf706277ca9d8b20"
+    manifest_sha256 "fb7a5da189af71862f9acc16355d6837dcb30cb6eaa117e33a3b2893809d440f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7793ed0ab651b97d149bb6f9b65e2a4831bf74ad91878d32108229eefceff199"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7793ed0ab651b97d149bb6f9b65e2a4831bf74ad91878d32108229eefceff199"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7793ed0ab651b97d149bb6f9b65e2a4831bf74ad91878d32108229eefceff199"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "03b85a59d67ea8d2dab81f6aeb916094ecdd4d6bf40d373928502b06bfd940e1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fa3c81c6bbcfba7a883d69c3e873cde2b0fb250db5bbbfdc8108fc3f1bcb030c"
   end
 
   depends_on "go" => :build

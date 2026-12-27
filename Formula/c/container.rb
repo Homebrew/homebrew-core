@@ -1,21 +1,27 @@
 class Container < Formula
   desc "Create and run Linux containers using lightweight virtual machines"
   homepage "https://apple.github.io/container/documentation/"
-  url "https://github.com/apple/container/archive/refs/tags/1.7.1.tar.gz"
-  sha256 "ef497b524624048ee45d57b0f7fdd675d6d420fcb30ab4a039779d752d9dea66"
+  url "https://github.com/apple/container/archive/refs/tags/1.8.0.tar.gz"
+  sha256 "888c93c085adc9da5284508b7fac9a9b94b12db95d3def8e2bedcc609a339644"
   license "Apache-2.0"
-  revision 2
   compatibility_version 1
   head "https://github.com/apple/container.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c4ea95904c6d746848e2b499a89b9154e52ba9d4a48b7cb1eee06edd9676b71"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "63f7ed909bd54deb08d5fb86a537d07ba9b94abb326d9194a66657b7e804221f"
+    manifest_sha256 "e3740959479c9cfec6232aa85eb5b21a708f438fa4ac4bda537d1dcaf494289b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cddad208475cdca2f303c9a5a9e562358327efcdba8a557b513ac5ee0ddd8a6f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8afb97868cdec0fceae536b81ef3a48d9968ca199dddc0604d1ce6c6e1e62a58"
   end
 
   depends_on xcode: ["26.0", :build]
   depends_on arch: :arm64
   depends_on macos: :tahoe
+
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
   def install
     if build.head?
@@ -68,10 +74,6 @@ class Container < Formula
 
     generate_completions_from_executable bin/"container", "--generate-completion-script"
 
-    # Shims export CONTAINER_INSTALL_ROOT: the lexical fallback breaks under symlinked bin.
-    # Binaries live in cli/ because libexec/container is now the plugin tree.
-    bin.env_script_all_files prefix/"cli", CONTAINER_INSTALL_ROOT: opt_prefix
-
     # Upstream's third-party plugin dir (apple/container#1617), symlinked outside
     # the keg so user-installed plugins survive upgrades.
     libexec.install_symlink HOMEBREW_PREFIX/"libexec/container-plugins" => "container-plugins"
@@ -86,6 +88,13 @@ class Container < Formula
   # Ref: https://github.com/apple/container/issues/551#issuecomment-3246928923
   post_install_steps do
     run "ensure-container-stopped.sh", args: ["-a"], base: :libexec
+
+    # container resolves its install root from the unresolved executable path,
+    # so plugins must live under the prefix when invoked via the linked bin.
+    mkdir_p "libexec/container-plugins", base: :homebrew_prefix
+    symlink "libexec/container", "libexec/container",
+            source_base: :opt_prefix, target_base: :homebrew_prefix,
+            overwrite: true, remove_on_uninstall: true
   end
 
   def caveats
@@ -94,12 +103,9 @@ class Container < Formula
       automatically. Install the recommended kernel before running containers:
         container system kernel set --recommended
 
-      Third-party CLI plugins now live in:
+      Third-party CLI plugins live in:
         #{HOMEBREW_PREFIX}/libexec/container-plugins
-      and persist across upgrades (create the directory when installing your
-      first plugin). Plugins installed into an earlier keg's
-      libexec/container-plugins were removed with that keg; reinstall them
-      into the new location.
+      and persist across upgrades.
     EOS
   end
 

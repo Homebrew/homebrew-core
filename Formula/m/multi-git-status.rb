@@ -6,8 +6,11 @@ class MultiGitStatus < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "3e413625f47cf31b576a169eff98ec6bd11e47761e3fe239d0bcc94eb7f99ece"
     sha256 cellar: :any_skip_relocation, all: "011ea78413856d20a26c71c4cdcc1b7909ce6ab7075544c716359079eb4f3b06"
   end
+
+  deny_network_access!
 
   def install
     # This is what the included 'install.sh' script does, except that

@@ -12,10 +12,13 @@ class Txt2man < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "da25f625b1587a57db202c9a9e3f612be6749a454e4dd8ffb27021f846e0aaa3"
     sha256 cellar: :any_skip_relocation, all: "fc8be081e702c9f38869232afb35214fc78bc7765ba03a508f140452ce6fe606"
   end
 
   depends_on "gawk"
+
+  deny_network_access!
 
   def install
     system "make", "install", "prefix=#{prefix}"

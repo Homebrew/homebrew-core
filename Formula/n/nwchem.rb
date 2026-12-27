@@ -17,6 +17,7 @@ class Nwchem < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "775a295561bb977ed16bb2c3fbc0043abc612ddd9233a99533ad541266ad9f34"
     sha256               arm64_golden_gate: "ce8d58d355bac801d51f476424c5964ac05c2a13ffa52a10341e47494ae5cbc4"
     sha256               arm64_tahoe:       "4f0a72a0caa660856a63e20299e4000a3e53e471a0c69e5f602f0aa6a6c1745a"
     sha256               arm64_sequoia:     "591154d0b15beb8ec7b3a34e99fd9347fc6ec36acb3fb9e99c5a64f5babe72a9"
@@ -39,8 +40,21 @@ class Nwchem < Formula
     depends_on "libomp"
   end
 
+  # Seems to be unversioned so we have the same archive.org mirror as upstream:
+  # https://github.com/nwchemgit/nwchem/blob/master/src/nwpw/nwpwlib/nwpwxc/build_dftd3a.sh
+  # Can switch to NO_NWPWXC_VDW3A=1 if there are any issues with resource.
+  resource "dftd3" do
+    url "https://www.chemie.uni-bonn.de/grimme/de/software/dft-d3/dftd3.tgz", using: :nounzip
+    mirror "https://web.archive.org/web/20241209131729/https://www.chemie.uni-bonn.de/grimme/de/software/dft-d3/dftd3.tgz"
+    sha256 "d97cf9758f61aa81fd85425448fbf4a6e8ce07c12e9236739831a3af32880f59"
+  end
+
+  deny_network_access!
+
   def install
     pkgshare.install "QA"
+
+    resource("dftd3").stage("src/nwpw/nwpwlib/nwpwxc")
 
     cd "src" do
       # Workaround to link to LLVM OpenMP (libomp) with gfortran

@@ -1,8 +1,8 @@
 class NodeAT24 < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v24.22.3/node-v24.22.3.tar.xz"
-  sha256 "48ca3aa8a9b02133356922ef4fc80200e00598c80a4ef446f7c39a459222593d"
+  url "https://nodejs.org/dist/v24.24.0/node-v24.24.0.tar.xz"
+  sha256 "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd"
   license "MIT"
   revision 1
   compatibility_version 1
@@ -13,11 +13,12 @@ class NodeAT24 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "38c22b35292f707be51e7a4ac68d298b2226dee7a4d6a50f5bcb1b0bc0a830f7"
-    sha256 arm64_tahoe:       "a1d458fc7f2ec69d7b8d1cdd96f6f85e28879ac6eab88997e2896abd98b5fad5"
-    sha256 arm64_sequoia:     "b60790ba81fa2c00a7fea8d26c476ecd4fba9be5ff6c62192996733cfb72afef"
-    sha256 arm64_linux:       "1c1ec41f9e2861ba895840cd43e58ae64ed7c42a478e576a635ba260de9d2f76"
-    sha256 x86_64_linux:      "e15c277e8dc0a694aa7d02f83e80fafea41b634fda7ba9121b899a450d6ffdad"
+    manifest_sha256 "26f199a58ef262117f35bbeb7f424c52c1cf078e2ae91cb55640f71c5c53dd11"
+    sha256 arm64_golden_gate: "4ecfa1b41921966ee0c6381621f084d9f0088902e97379cfde203a18127551cc"
+    sha256 arm64_tahoe:       "62c7bd6b017f2fe261df7c359a9e860bc979f604446e0d548c73642fd2906fe9"
+    sha256 arm64_sequoia:     "98b6287511f32699c92ecc748b53fa979a595fee32aef57d94740a5c1f67e8bc"
+    sha256 arm64_linux:       "c91e6bba9f4fd027b944df923af8f089c0dee25eed973a04761cc4fd94819341"
+    sha256 x86_64_linux:      "900d64bef4c22db2f31434f0ed4941e1e8560606b999909fca08048e7d05ccee"
   end
 
   keg_only :versioned_formula
@@ -73,6 +74,8 @@ class NodeAT24 < Formula
     type :unofficial # cherry-picked from V8 but not in node yet
   end
 
+  allow_network_access! :test
+
   def install
     # make sure subprocesses spawned by make are using our Python 3
     ENV["PYTHON"] = python3
@@ -84,6 +87,7 @@ class NodeAT24 < Formula
       rm_r buildpath/"deps"/dep
     end
 
+    openssl = dep("openssl")
     args = %W[
       --prefix=#{prefix}
       --with-intl=system-icu
@@ -115,8 +119,8 @@ class NodeAT24 < Formula
       --shared-nghttp3-libpath=#{formula_opt_lib("libnghttp3")}
       --shared-ngtcp2-includes=#{formula_opt_include("libngtcp2")}
       --shared-ngtcp2-libpath=#{formula_opt_lib("libngtcp2")}
-      --shared-openssl-includes=#{formula_opt_include("openssl@4")}
-      --shared-openssl-libpath=#{formula_opt_lib("openssl@4")}
+      --shared-openssl-includes=#{openssl.opt_include}
+      --shared-openssl-libpath=#{openssl.opt_lib}
       --shared-simdjson-includes=#{formula_opt_include("simdjson")}
       --shared-simdjson-libpath=#{formula_opt_lib("simdjson")}
       --shared-sqlite-includes=#{formula_opt_include("sqlite")}

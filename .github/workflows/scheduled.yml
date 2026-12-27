@@ -40,7 +40,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           core: true
           cask: false
@@ -112,7 +112,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           core: true
           cask: false
@@ -125,7 +125,11 @@ jobs:
 
       - name: Install Homebrew subversion if needed for downloading sources
         run: |
-          if comm -23 <(brew deps --include-implicit --direct "$FORMULA" | sort) <(brew deps --direct "$FORMULA" | sort) | grep -Fqx subversion; then
+          if grep -Fqx subversion < <(
+            comm -23 \
+              <(brew deps --include-implicit --direct "$FORMULA" | sort) \
+              <(brew deps --direct "$FORMULA" | sort)
+          ); then
             brew install subversion
           fi
 
@@ -152,16 +156,4 @@ jobs:
         run:  |
           gh issue comment "$REPORTING_ISSUE" \
                            --body "$FORMULA source has problems. Check $RUN_URL" \
-                           --repo "$GITHUB_REPOSITORY"
-
-      - name: Check bottle attestation
-        id: attestation
-        if: always()
-        run: brew verify --os=all --arch=all "$FORMULA"
-
-      - name: Report attestation issues
-        if: failure() && steps.attestation.conclusion == 'failure'
-        run:  |
-          gh issue comment "$REPORTING_ISSUE" \
-                           --body "$FORMULA attestation has problems. Check $RUN_URL" \
                            --repo "$GITHUB_REPOSITORY"

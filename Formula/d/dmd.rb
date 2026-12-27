@@ -23,6 +23,7 @@ class Dmd < Formula
   end
 
   bottle do
+    manifest_sha256 "619a43e6a33d2fa6e34b0313672759e1c18d98d61df051bf0ca8d6fddb6b6966"
     sha256 x86_64_linux: "d5c219e279810bea09eab40787f9d6fee321d965545eb2687c2ec2b3ac309c97"
   end
 
@@ -43,6 +44,8 @@ class Dmd < Formula
     deprecate! date: "2025-09-25", because: "is unsupported, https://docs.brew.sh/Support-Tiers#future-macos-support"
     disable! date: "2026-09-25", because: "is unsupported, https://docs.brew.sh/Support-Tiers#future-macos-support"
   end
+
+  deny_network_access!
 
   def install
     odie "phobos resource needs to be updated" if build.stable? && version != resource("phobos").version

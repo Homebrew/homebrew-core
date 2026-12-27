@@ -8,6 +8,7 @@ class Xsv < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "fe722b5af03a27f600c99b047ab2565ae4530c47c969788e8ca86efb7496e9e5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "a372cb2219b14b253d163e31b9a173a11242c11af0168e696a69ae78c5cdfd19"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "f8ba12f789a98e3a3e81ef93360446b18b6b228bfce275b622cf8568a7e8cf63"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "e1851aa7da108f20034e0507616b2f2259d0211c522f0d0446b596181d10dae9"
@@ -26,6 +27,8 @@ class Xsv < Formula
   disable! date: "2026-04-27", because: :repo_archived
 
   depends_on "rust" => :build
+
+  allow_network_access! [:build, :test]
 
   def install
     system "cargo", "install", *std_cargo_args

@@ -16,6 +16,7 @@ class Ldns < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "fc9c15b027199defa3cc92f82e50de2fff20f876274988537e843147ade3060c"
     sha256 cellar: :any, arm64_golden_gate: "bd5f2fd751a447da77cb8528bda0019d8230d0045dd094bafac0b40579280ff9"
     sha256 cellar: :any, arm64_tahoe:       "b091aad44eaf206d452c168760e542ab1a288241670dd06b4e8854b98db3d22a"
     sha256 cellar: :any, arm64_sequoia:     "ea5496fc061586e2b9f4547ed614d2f18ba10b771524fcff4ea3080c63447288"
@@ -29,13 +30,16 @@ class Ldns < Formula
 
   conflicts_with "drill", because: "both install a `drill` binary"
 
+  deny_network_access!
+
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --with-drill
       --with-examples
-      --with-ssl=#{formula_opt_prefix("openssl@4")}
+      --with-ssl=#{openssl_prefix}
       --with-pyldns
-      PYTHON_PLATFORM_SITE_PKG=#{prefix/Language::Python.site_packages(python3)}
+      PYTHON_PLATFORM_SITE_PKG=#{prefix}/#{Language::Python.site_packages(python3)}
       top_builddir=#{buildpath}
       --disable-dane-verify
       --without-xcode-sdk

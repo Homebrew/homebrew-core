@@ -11,6 +11,7 @@ class Vint < Formula
 
   bottle do
     rebuild 8
+    manifest_sha256 "f95583d71402f5242df3a8d17391711c4322a022ba891ae5a6557d3fa56b1a12"
     sha256 cellar: :any, arm64_golden_gate: "144985ca156cce73efc9f6d1a3e60e6ac20d8278b790dc5856316f099a666af1"
     sha256 cellar: :any, arm64_tahoe:       "adcb2e82925f9dc290f910258cb425236e6700b503c2ee7009f5582a423526cc"
     sha256 cellar: :any, arm64_sequoia:     "c23dfeef0c48935eaf313eb30a3d3d1b8da4967573b03e32cba7862147a81c69"
@@ -40,6 +41,8 @@ class Vint < Formula
   # this patch uses importlib for a smaller self-contained diff
   # https://github.com/Vimjas/vint/commit/997677ae688fbaf47da426500cc56aae7305d243
   patch :DATA
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

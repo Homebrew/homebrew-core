@@ -11,6 +11,7 @@ class Allure < Formula
   end
 
   bottle do
+    manifest_sha256 "0ebe31dd12511d7c12fe651274e128ac33f7a9962fc415325a875d709f4cae3b"
     sha256 cellar: :any_skip_relocation, all: "9c8ffac0d1e774b6781b43510653f5bb3e3619bb7ded0cd178481a9fbd47e553"
   end
 

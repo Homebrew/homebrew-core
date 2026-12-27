@@ -13,12 +13,15 @@ class Unum < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "b8473244152f57beb1cbcf84b80894638cfcc3e1bfa46baa276d5d8e7b34385d"
     sha256 cellar: :any_skip_relocation, all: "49e6e959912529d4da9b0097beac4bcc654679022720b74eff4c5010d5ae6c77"
   end
 
   depends_on "pod2man" => :build
 
   uses_from_macos "perl"
+
+  deny_network_access!
 
   def install
     system "#{formula_opt_bin("pod2man")}/pod2man", "unum.pl", "unum.1"

@@ -2,9 +2,10 @@ class Julia < Formula
   desc "Fast, Dynamic Programming Language"
   homepage "https://julialang.org/"
   # Use the `-full` tarball to avoid having to download during the build.
-  url "https://github.com/JuliaLang/julia/releases/download/v1.13.4/julia-1.13.4-full.tar.gz"
-  sha256 "55bb4442c887a3e99f287b53c467fdd5e78e376344ea2a84865742d13a27d71c"
+  url "https://github.com/JuliaLang/julia/releases/download/v1.13.5/julia-1.13.5-full.tar.gz"
+  sha256 "bb3b574b1641c2889600863ee0182c31d2888eec27901471725090f08b1fd98e"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0", "BSL-1.0"]
+  compatibility_version 1
   head "https://github.com/JuliaLang/julia.git", branch: "master"
 
   # Upstream creates GitHub releases for both stable and LTS versions, so the
@@ -17,11 +18,13 @@ class Julia < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "d63fd3799057df4562e21076754305e56657eee7bbe9517ee1e746e24c3b15ff"
-    sha256 cellar: :any, arm64_tahoe:       "6c7a4619906848bdce915f9ded0e71bf8135aca96aa47c8dbe008146463cc5f9"
-    sha256 cellar: :any, arm64_sequoia:     "6a1264fb7d448748ffb37a7969f0b0f800637502b96ba51025f354a656c60b71"
-    sha256 cellar: :any, arm64_linux:       "89fec2b2ff88d41cd9f11845e803601440e04c1ea0fd1d3e194cd22833fec9f4"
-    sha256 cellar: :any, x86_64_linux:      "59ebbbac1b045fce652b4dfb63dc9e33501bfd74e4f05fb63605da329d584a90"
+    rebuild 1
+    manifest_sha256 "03a47ce61ea45320354ca905c9f1463b4ac4d517d985ca6e6bab5b849ade9d31"
+    sha256 cellar: :any, arm64_golden_gate: "da3c3b539b1664b9d9efd4c6639ba889118530dcc167a3f11594ed4ece068479"
+    sha256 cellar: :any, arm64_tahoe:       "af6cc4ce658291f867a599d445c612dcf9d60bf95918f6e69fbdb8cd414b4187"
+    sha256 cellar: :any, arm64_sequoia:     "7afbada57b1df3ca2224893428cb11bc5360f772ca43c76c50790984d60b7067"
+    sha256 cellar: :any, arm64_linux:       "361bcb14d2af09e6b47c428313ae6c10dfeba5abc44a01ce9544266345c95972"
+    sha256 cellar: :any, x86_64_linux:      "6409ac1951dcf679b4a4729b4f41d62e179ab767ea456c0ccc5c2b56c77af19c"
   end
 
   depends_on "cmake" => :build # Needed to build LLVM
@@ -38,8 +41,8 @@ class Julia < Formula
   depends_on "openblas64" => :no_linkage
   depends_on "openlibm" => :no_linkage
   depends_on "openssl@4"
-  depends_on "p7zip"
   depends_on "pcre2"
+  depends_on "sevenzip"
   depends_on "suite-sparse"
   depends_on "utf8proc"
   depends_on "zstd"
@@ -131,7 +134,8 @@ class Julia < Formula
       WITH_TERMINFO=0
     ]
 
-    args << "TAGGED_RELEASE_BANNER=Built by #{tap&.user || "unknown user"} (v#{pkg_version})"
+    build_user = tap&.user || "unknown user"
+    args << "TAGGED_RELEASE_BANNER=Built by #{build_user} (v#{pkg_version})"
     if OS.mac?
       args << "MACOSX_DEPLOYMENT_TARGET=#{MacOS.version}"
       # `-force_load` takes an archive path, so pass the `-lutf8proc` of `USE_SYSTEM_UTF8PROC` through as-is
@@ -171,7 +175,7 @@ class Julia < Formula
     ENV.append "LDFLAGS", "-Wl,-rpath,#{lib}/julia"
     if OS.mac?
       # Help Julia find keg-only or unlinked dependencies
-      deps.select(&:required?).map(&:to_formula).map(&:opt_lib).select(&:directory?).each do |libdir|
+      deps.required.map(&:opt_lib).select(&:directory?).each do |libdir|
         ENV.append "LDFLAGS", "-Wl,-rpath,#{libdir}"
       end
 
@@ -198,7 +202,7 @@ class Julia < Formula
     system "make", *args, "install"
     if OS.linux?
       # Replace symlinks referencing Cellar paths with ones using opt paths
-      deps.reject(&:build?).map(&:to_formula).map(&:opt_lib).each do |libdir|
+      deps.reject(&:build?).map(&:opt_lib).each do |libdir|
         libdir.glob(shared_library("*")) do |so|
           next unless (lib/"julia"/so.basename).exist?
 

@@ -1,8 +1,8 @@
 class Spot < Formula
   desc "Platform for LTL and ω-automata manipulation"
   homepage "https://spot.lre.epita.fr"
-  url "https://www.lrde.epita.fr/dload/spot/spot-2.16.3.tar.gz"
-  sha256 "c17eb7f3d7634c8b4e1587ab37303a118805bbf5740bdd28e90589db3c7d2034"
+  url "https://www.lrde.epita.fr/dload/spot/spot-2.17.3.tar.gz"
+  sha256 "e8e13f8b7189a3f6a024a6f5cd42f07d7b6b2bea0e048dc0ac5110361ceb5cad"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,15 +11,18 @@ class Spot < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "81d7fdd0b4950782364aa3916e5da0bfb7078bb28bbabb8e3a83fdfb6516c283"
-    sha256 cellar: :any, arm64_tahoe:       "d7e316cda28c8730c444e7f926fda350113cd506221189ba0f09381698e64102"
-    sha256 cellar: :any, arm64_sequoia:     "7ef567f4f5724b91a4ee3a91e323c2379db55de57d47787567ff6a6d9d95d471"
-    sha256 cellar: :any, arm64_linux:       "543c799ccebf0ccf4ca3a10b4dc1e42f221eb060c4f4f69f0b08c26908bdff59"
-    sha256 cellar: :any, x86_64_linux:      "9bc6ca20d852e002adb3e2b33889a648ba2bca1f894c1910edf684c3aec370bf"
+    manifest_sha256 "45a9be7b1908ec0b261763c024167f17777801d5f72a02e678f837094eee802b"
+    sha256 cellar: :any, arm64_golden_gate: "d447c33dedb308d2b5805348ea7786949c38b6d7e57e6ea3bda9941186e5ab96"
+    sha256 cellar: :any, arm64_tahoe:       "6e32afab7ba9b75a46e8878347e58c5b998a03c87ab110ec5b531715221b6b36"
+    sha256 cellar: :any, arm64_sequoia:     "a16c5793f7821ba23d9423116e6d9a009eccb2fd18bab8b2bce9457ff70e4b68"
+    sha256 cellar: :any, arm64_linux:       "5fec5062397f10d0cee3c867eea253cdcbe096ec97668f8a5421a615ca0363eb"
+    sha256 cellar: :any, x86_64_linux:      "217a14f94091d1e9d46230a30b330aa7ff8c3c2de97e1858c69f85875851d37f"
   end
 
   # Use Homebrew Python for C headers
   depends_on "python@3.15" => :build
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args

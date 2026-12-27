@@ -8,6 +8,7 @@ class Lsix < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "49bbec967f7ac4b360c199acb527fb3f2c89cdea04d8b4e2dd74de3d03712d46"
     sha256 cellar: :any_skip_relocation, all: "1236a71809bd24fd1cedb055f51286a8af6ce959d54c6669b8849eee706b050e"
   end
 
@@ -16,6 +17,8 @@ class Lsix < Formula
   on_macos do
     depends_on "bash"
   end
+
+  deny_network_access!
 
   def install
     bin.install "lsix"

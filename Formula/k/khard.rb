@@ -10,6 +10,7 @@ class Khard < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "431e3b43d21fe9059905a0662f994670f114ec99683249b9513aecef33deb3e0"
     sha256 cellar: :any_skip_relocation, all: "4c195f3132769a2c3f54d34585f5aaf9434f5b9c6d7f2f9d5cb05e8a3a060f5b"
   end
 

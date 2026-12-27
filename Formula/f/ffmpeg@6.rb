@@ -1,13 +1,13 @@
 class FfmpegAT6 < Formula
   desc "Play, record, convert, and stream audio and video"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.xz"
-  sha256 "d4fcb164028dd3beee5d92c0ac72e46aac6973c75ea12dc14de07bf8f407370a"
+  url "https://ffmpeg.org/releases/ffmpeg-6.1.7.tar.xz"
+  sha256 "bda602e66efa78163a8c6d3280b984f75e680d6fe4d521761fa8d72c816e2e08"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  revision 4
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -16,11 +16,12 @@ class FfmpegAT6 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "045100e4a56e647476f1c37f63dbf316572954315063a605205752e4c2740479"
-    sha256 arm64_tahoe:       "59fa049858eaf083a7cf7b958ee951a03c9fde8452d39c113f643f5d4c4e50e2"
-    sha256 arm64_sequoia:     "d4b7e43a08be0580728ca37db3b598a735fe070020f227f978528b2be6d13943"
-    sha256 arm64_linux:       "669ed975e7587414484c544dc4fa71ab856288f6e81a5191b8d11af2f9457c96"
-    sha256 x86_64_linux:      "9274544b06d4b29f9ec6d52dca21dd1e8687be9c7bd0a1d04dc364a193ec67ba"
+    manifest_sha256 "38be0938b30082aa2f0af9ec6ca26091ceffd7e6e417d4a20570eff613f968b0"
+    sha256 arm64_golden_gate: "83d93f8cef344649ae723ad660843a29b97d456aadc5d06b8778c3f993caf1f2"
+    sha256 arm64_tahoe:       "c71bfb4a6258e4d4ceec059d9b494b1371d577164c9b9383f839b553a53668fa"
+    sha256 arm64_sequoia:     "7af9427cb73b4d3a33565d9cec47c8d2573821efb1df430078021d04943d0760"
+    sha256 arm64_linux:       "95f624d7b28ae6a9edc76232740cbab3786f3b9370d4bad0a361ca3c0484c1f1"
+    sha256 x86_64_linux:      "7cad2a16fb999401889cc0b2fc237a6bda7d4e3b69ee5ed4371aaeac58b153ef"
   end
 
   keg_only :versioned_formula
@@ -85,20 +86,6 @@ class FfmpegAT6 < Formula
 
   on_intel do
     depends_on "nasm" => :build
-  end
-
-  # Backport support for recent svt-av1 (3.0.0)
-  patch do
-    url "https://github.com/FFmpeg/FFmpeg/commit/d1ed5c06e3edc5f2b5f3664c80121fa55b0baa95.patch?full_index=1"
-    sha256 "0eb23ab90c0e5904590731dd3b81c86a4127785bc2b367267d77723990fb94a2"
-    type :backport
-  end
-
-  # Backport support for svt-av1 4.x
-  patch do
-    url "https://github.com/FFmpeg/FFmpeg/commit/a5d4c398b411a00ac09d8fe3b66117222323844c.patch?full_index=1"
-    sha256 "19bae44a05aa7adbdabfe7479ee2f20e6ed6ad1f4b8adee6f646edba12d47030"
-    type :backport
   end
 
   deny_network_access!

@@ -1,15 +1,18 @@
 class RedoclyCli < Formula
   desc "Your all-in-one OpenAPI utility"
   homepage "https://redocly.com/docs/cli"
-  url "https://registry.npmjs.org/@redocly/cli/-/cli-2.79.0.tgz"
-  sha256 "be197be39aef4896838697fa90fc57c34b34fa4e85136358f0e74779e69f1cb8"
+  url "https://registry.npmjs.org/@redocly/cli/-/cli-2.99.0.tgz"
+  sha256 "1f1f8a98e4f93d302c0b3aedf4756fdfd680fb19651195a444a88d0d8bc0d8cd"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "9484b18bc2230179696723666f86f0f824fc3f5aad3a3a8f5d6183cd52012f2a"
+    manifest_sha256 "2985da87dddddfc74f34a6e5cd17bd7adc36d3f887d33cd9e0af86be9436f7dc"
+    sha256 cellar: :any_skip_relocation, all: "6dd1fb70e19caf33e7a2cd274a2b172d9f320ef31e5cb0a508bc13212c7244e6"
   end
 
   depends_on "node"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

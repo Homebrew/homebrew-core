@@ -13,17 +13,15 @@ class PyenvVirtualenv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f96328782e3a77ab7793580d119644e11c329106620d4c14a6ed81cba589285"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f96328782e3a77ab7793580d119644e11c329106620d4c14a6ed81cba589285"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f96328782e3a77ab7793580d119644e11c329106620d4c14a6ed81cba589285"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6976be94e436a8922a51e4816a003f38bf40b230164c90b8ed2fac0d9e7ac764"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6976be94e436a8922a51e4816a003f38bf40b230164c90b8ed2fac0d9e7ac764"
+    rebuild 1
+    manifest_sha256 "21c559d4667823070e514f7c621df68fff32fe09323664d781339ad647fb8e95"
+    sha256 cellar: :any_skip_relocation, all: "ee63ed267269fbf5d37a77a7823ec5c301d13f799907ec4d13ceaa1bdb74b6b9"
   end
 
   depends_on "pyenv"
 
-  on_macos do
-    # `readlink` on macOS Big Sur and earlier doesn't support the `-f` option
+  # `readlink` on macOS Big Sur and earlier doesn't support the `-f` option
+  on_big_sur :or_older do
     depends_on "coreutils"
   end
 
@@ -32,9 +30,6 @@ class PyenvVirtualenv < Formula
   def install
     ENV["PREFIX"] = prefix
     system "./install.sh"
-
-    # macOS Big Sur and earlier do not support `readlink -f`
-    inreplace bin/"pyenv-virtualenv-prefix", "readlink", "#{formula_opt_bin("coreutils")}/greadlink" if OS.mac?
   end
 
   test do

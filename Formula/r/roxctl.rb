@@ -1,8 +1,8 @@
 class Roxctl < Formula
   desc "CLI for Stackrox"
   homepage "https://www.stackrox.io/"
-  url "https://github.com/stackrox/stackrox/archive/refs/tags/5.0.0.tar.gz"
-  sha256 "e0ec28133210c71b51aa3c8703b50c28b0bd427745d66851eff6f7c32ca61942"
+  url "https://github.com/stackrox/stackrox/archive/refs/tags/5.0.2.tar.gz"
+  sha256 "1a379d32ba1ce06b56dd62e5ac9997216f25793724fd761b448e00f2a177a259"
   license "Apache-2.0"
   head "https://github.com/stackrox/stackrox.git", branch: "master"
 
@@ -15,11 +15,12 @@ class Roxctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3cd54eebd61efcd3be5904bd34d7ac76187ad3dba2573236098be34055a39e03"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7459b80a91bbdb3eb69d1929ab6027d448df28811a8948278e1f885abc814b66"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0e397f7a3531000c8890a7176e299a22e5e86410872ee00d6d6332acdc44bb0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6528f5451c20a56eac9e5d78341010b20b858c88d1fa0e33e3836ce3535b2cd1"
-    sha256 cellar: :any,                 x86_64_linux:      "6604d31a57f87acd19b908c87c687d014cb5b85337d365c6119fc166bfed0d60"
+    manifest_sha256 "fa087fe88c19af059ab8fc749ccbdef3dd17d0695feba159229285f6bbcb11fb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "274f86fc6ae6a4d11ec4afa6f4438f6b5847283f2e20d909808c33b8a9fe1f3b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfcb66e6697ea01bff20b21f4d05e6a78af2faeaed0e39da9e1ef0a407565763"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9835657a11436b7dc848d046007a5d7bf6db37832c17d24456f160129dc1771c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0c5411a7f2957083d168650a101d531edf2504c3c39870689437b1561f15565c"
+    sha256 cellar: :any,                 x86_64_linux:      "52808a182c1f141a6d4e25fcecdc8d16571bea27880391e44ff8d60fa69a51dc"
   end
 
   depends_on "go" => :build

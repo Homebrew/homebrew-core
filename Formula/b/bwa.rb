@@ -8,6 +8,7 @@ class Bwa < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "59a4394d67a40da55e00410ae272668bd00b6ac476d3f74f3e503ea19daa3bc0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60e484f562ea9926c970cb2f23b8bd2bdc2399325ebb80a5b4c02327d24ebfc8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd17b7367cbda46d49bba96116e29ec1ffae87d4595bb599180608d3d2bd8f36"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5bb4e7a2c62091c64124fe181f164b3bfe693862a2d84b48774dd0478c11c5a2"
@@ -24,6 +25,8 @@ class Bwa < Formula
   on_arm do
     depends_on "sse2neon" => :build
   end
+
+  deny_network_access!
 
   def install
     system "make"

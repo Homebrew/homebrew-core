@@ -8,6 +8,7 @@ class AprUtil < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "457a92fedf4440c9112fa0b5634be15d850e1514be63e9bd6d93b67923ebad19"
     sha256 arm64_golden_gate: "f7f7174af2e16984ca464ec9fbfd9df33ef2e3c716afb410a024c1d1983f7786"
     sha256 arm64_tahoe:       "272ac1650856bfba7c5b033e3e118c5d28ab271ae7ce6f469eed954d126ab577"
     sha256 arm64_sequoia:     "f62ab082561dd6956e950bf71b4057645c27dfb2e0c2bc36335e103932a1668b"
@@ -31,9 +32,10 @@ class AprUtil < Formula
   deny_network_access!
 
   def install
+    openssl_prefix = dep("openssl").opt_prefix
     system "./configure", "--with-apr=#{formula_opt_prefix("apr")}",
                           "--with-crypto",
-                          "--with-openssl=#{formula_opt_prefix("openssl@4")}",
+                          "--with-openssl=#{openssl_prefix}",
                           "--without-pgsql",
                           *std_configure_args
     system "make"

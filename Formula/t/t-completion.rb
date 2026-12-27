@@ -7,8 +7,11 @@ class TCompletion < Formula
   head "https://github.com/sferik/x-cli.git", branch: "main"
 
   bottle do
+    manifest_sha256 "b0dbb896c0aa33998a2a4d6f0f2cc43e4bfe6f3068155526148d724582734b46"
     sha256 cellar: :any_skip_relocation, all: "8f41fb3b6dcda43958db52bea7f259cddd0272735e4f09eafa61a01637ac9b9d"
   end
+
+  deny_network_access!
 
   def install
     bash_completion.install "legacy/etc/t-completion.sh" => "t"

@@ -1,19 +1,20 @@
 class SshVault < Formula
   desc "Encrypt/decrypt using SSH keys"
   homepage "https://ssh-vault.com/"
-  url "https://github.com/ssh-vault/ssh-vault/archive/refs/tags/1.3.9.tar.gz"
-  sha256 "f12f2c3052f32338a6bb01a4bcc3e4f5d705322ac41d533e80ae8aea9a1d7598"
+  url "https://github.com/ssh-vault/ssh-vault/archive/refs/tags/1.4.1.tar.gz"
+  sha256 "3d7fefe34c102743580d5c4a73a2ec65867ad11e1963449dd6b1b6c03b55a0f7"
   license "BSD-3-Clause"
   head "https://github.com/ssh-vault/ssh-vault.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48048fe8f28e624def37117b03ef27d0fc52ec192f2b017440beb49def886707"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05a4dde969d03817468ef74bd6d4e60255c0de0c0cb9a5512402b02721124f1d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c14e723a5151dbb503edc72c9d691155dae9703334116e09bfcd3193fdb14a14"
-    sha256 cellar: :any,                 arm64_linux:       "7db7078d2bd908236d5a82a02ff00e4b87cb3a23022595ebd37405547bb7c751"
-    sha256 cellar: :any,                 x86_64_linux:      "e0a387cf0993416f60b2d7b0f0532c869ed484a47b0070babcb9efeaebe18287"
+    manifest_sha256 "a47290239ccff28ec01971f6457423f461df8b762c919aed1f41d6fa32d13201"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4c1695a0b639d4573df35187bc4bc76b529029ed0dd2d12a2c5e916ab7bf5962"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d7ad26e198062a7f978e11d7db12fdc802747a16e41901b91e0872502e41308"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35cb704b73c1a52068c9ca0fe60592cbbeec058c24ac29043a308ebe962905fa"
+    sha256 cellar: :any,                 arm64_linux:       "8d1ba4b0ba5604589df17163ccd75d436ed81bb4931f6ea2ae5f99674b2e7b96"
+    sha256 cellar: :any,                 x86_64_linux:      "9780ae25af4a3d5cd449425fd149fbfa8a9b23486633843abfe8fd0696b22ba7"
   end
 
   depends_on "rust" => :build

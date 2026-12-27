@@ -2,17 +2,18 @@ class Metricbeat < Formula
   desc "Collect metrics from your systems and services"
   homepage "https://www.elastic.co/beats/metricbeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.6",
-      revision: "9c3843112456aa7984fc91d941139d4f78a34f1e"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1cf14ce23e3fd4eb2bfb53883faf2903df8dbb3cbca28eebc85bc471bc4ba77"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a8ce34ffbc72c9cf13d922411a0f81b2b7ca3e22ff5c3b9fb380e5e2c224a23"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e5f56f4687c71a0f46b80686ebb0729096758fbdf8b2885d79dbb96a8c53d36"
-    sha256 cellar: :any,                 arm64_linux:       "60960be55ab0fe27659d950c85778e696b125e87f5b5890c2c10cc351a6f5d41"
-    sha256 cellar: :any,                 x86_64_linux:      "6a3fe3728eaafb215b4618e7baaa32119884e0d642a757f85573197cdab763e6"
+    manifest_sha256 "905c158942ae2310226254f121e5334a939d4d780684041efe1b0dfc3996153d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e769f4fddf1f0d224433311a7c3dad03549f36a8e321ef5b1536c86345dcb83d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "89a0498944aaa7278041b122e5b60b24daa8df242641c3ff10f92ca1decf66dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "76b84933605ba0bf0fb0204bd6d449bcf67db6055b91cafbe43ce8110da963f2"
+    sha256 cellar: :any,                 arm64_linux:       "3c6020edefff9bde1188d7b0d9f74f2f31692c7f8ce7339a0a81af2e5e75a890"
+    sha256 cellar: :any,                 x86_64_linux:      "02058dbc213cce22def3fa2b81829e2a65059224e6fb17a36dd6772825b514c6"
   end
 
   depends_on "go" => :build
@@ -76,19 +77,16 @@ class Metricbeat < Formula
     (testpath/"logs").mkpath
     (testpath/"data").mkpath
 
-    pid = spawn bin/"metricbeat", "--path.config", testpath/"config", "--path.data", testpath/"data"
+    with_test_process(bin/"metricbeat", "--path.config", testpath/"config", "--path.data", testpath/"data") do
+      sleep 15
 
-    sleep 15
+      output = JSON.parse((testpath/"data/meta.json").read)
+      assert_includes output, "first_start"
 
-    output = JSON.parse((testpath/"data/meta.json").read)
-    assert_includes output, "first_start"
-
-    (testpath/"data").glob("metricbeat-*.ndjson") do |file|
-      s = JSON.parse(file.read.lines.first.chomp)
-      assert_match "metricbeat", s["@metadata"]["beat"]
+      (testpath/"data").glob("metricbeat-*.ndjson") do |file|
+        s = JSON.parse(file.read.lines.first.chomp)
+        assert_match "metricbeat", s["@metadata"]["beat"]
+      end
     end
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
   end
 end

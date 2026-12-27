@@ -8,6 +8,7 @@ class DbgMacro < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "46461c4da51e2f213217efd1729183b2225f9e2030eac60c097ea2d838e56489"
     sha256 cellar: :any_skip_relocation, all: "c3b797e721c386d0f07439cb9d8cfa7617f467e1e577aa8bda1127094c08e87e"
   end
 

@@ -2,7 +2,7 @@ class Bloaty < Formula
   desc "Size profiler for binaries"
   homepage "https://github.com/google/bloaty"
   license "Apache-2.0"
-  revision 55
+  revision 57
   head "https://github.com/google/bloaty.git", branch: "main"
 
   stable do
@@ -17,11 +17,12 @@ class Bloaty < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "889f02662af5b7d65d1858ccda1664d886694028c49e415417e1c42e411a4b08"
-    sha256 cellar: :any, arm64_tahoe:       "5d6c3be39ae27ca58c93e990ef2afb1812ad38e5fdd0643e4fcf2f060187b2ca"
-    sha256 cellar: :any, arm64_sequoia:     "271d5475c1081cc27937b47234c8013c0704ffda9cd164c73d23a87bba97d3a1"
-    sha256               arm64_linux:       "5483b1b3d3b2d13a16053546296eee58aedbc739182cc72eccdd83ba535e63fd"
-    sha256               x86_64_linux:      "0ecf859da8635888d422c53a8c288c5e361452c6b42cbd1e2c23f9f2a16680b5"
+    manifest_sha256 "35525e104761c4ed956c803613677470104b7df285062a3ec3e3165cf1b3100e"
+    sha256 cellar: :any, arm64_golden_gate: "00f272ab86741ba4b6f9d12defa2a7abc4666c160d2b1549fe4148a02a60b81a"
+    sha256 cellar: :any, arm64_tahoe:       "f1e5b70bb16cfe4fe352ed97e7c9e1566fdf924bba846f63d450af232d670223"
+    sha256 cellar: :any, arm64_sequoia:     "1590be9bc8339456763340db0071861949b1aa778e570a4b6e106c53518c46bf"
+    sha256               arm64_linux:       "d7e03fac280311c8b8a893fbd8b946a851f8b5e72144844a9d0c0c2691b449c4"
+    sha256               x86_64_linux:      "250fde41d61fe8b14a37a8520d8afffbf57ba785056bb34d806d3d970f023991"
   end
 
   depends_on "cmake" => :build

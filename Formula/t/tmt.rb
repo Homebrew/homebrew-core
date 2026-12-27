@@ -3,18 +3,20 @@ class Tmt < Formula
 
   desc "Test Management Tool"
   homepage "https://tmt.readthedocs.io"
-  url "https://files.pythonhosted.org/packages/5b/d7/03b86441447940b86f59c814d9bdc7f21ab5d8ed010ec220700b2cd9f497/tmt-1.80.0.tar.gz"
-  sha256 "92decab8ae98c740b37b04cce13234dd4938b0692ee492ff6c22bf7137b96f59"
+  url "https://files.pythonhosted.org/packages/97/1f/d8081e6dd42b8b04941bcf7cf5f8c102712eba4ae03c74cced9818f1162c/tmt-1.82.0.tar.gz"
+  sha256 "57b8b07c703f1fabe3d56dae4eb43e1d32a7489e7f1cf0046277c572671d62c5"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e445c9585d385a0b563c06c47c52c8fca35f35cdd3921ef10ead5c07b96ea6e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d69ef0468279c25830b7c3625f1f3c3758c604cd1b5fff3a36bf263c61709364"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dfea0e64b0dc12d781748e332d16bc09e431f27ff33e5064830b1549a7e48780"
-    sha256 cellar: :any,                 arm64_linux:       "befeabbb73a1ca84884d2c87d3bac5c2ffd2e3fbec531242e58c0f831bfd8934"
-    sha256 cellar: :any,                 x86_64_linux:      "5c694bc6122f00dd65f22130130948a3d897f2a8bf45ecb966cf86516ce0df14"
+    manifest_sha256 "df4ec9a54062b3017f1ac30679b4f669faa1d2a1bb88e92956f8bc4f3116712f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acfef2f0513d0845edfdb4902aa7d94bc09ae6a013da3e25aac54a0143152fd3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cec42cea8b238159636f77928805fcaf1e394f494d6948511cafb65cb59db89e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "295d7fccbbbe3f30c66b83e4fa9f66627a2a2a242aed190a5d4d08e92cfc635f"
+    sha256 cellar: :any,                 arm64_linux:       "6871572909cfa2b64832a9bf5f7b63e2e216d08f564f2ea5a206de229eea4a17"
+    sha256 cellar: :any,                 x86_64_linux:      "c9fdb97ba8f91a31282556ae777e35ef5c41900d9240dc2462bf41baac4c21f3"
   end
 
+  depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
   depends_on "beakerlib"
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
@@ -29,23 +31,23 @@ class Tmt < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
-    sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "docutils" do
-    url "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
-    sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
+    url "https://files.pythonhosted.org/packages/7b/23/ea3a45c92502f5ce03735e02bbd9ce2f140817a0768f728cfa7307f7acc5/docutils-0.23.2.tar.gz"
+    sha256 "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee"
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz"
-    sha256 "c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d"
+    url "https://files.pythonhosted.org/packages/e1/5a/5bdcce1c2256e39a5d0c9e67f3bfaccdf86d951b418b2efc8736a2a700e0/filelock-4.6.2.tar.gz"
+    sha256 "0b1f2853ba8e2497316a5c8df19f02c2d658d3c4374a24206a5c8a0b071f874a"
   end
 
   resource "flexcache" do
@@ -64,8 +66,8 @@ class Tmt < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jinja2" do
@@ -89,8 +91,8 @@ class Tmt < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pint" do
@@ -99,8 +101,8 @@ class Tmt < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/58/e6/d0abbb256b44e6a05748c6942511ff67db8dbb068de0c35b24bf1b395b09/platformdirs-4.13.5.tar.gz"
-    sha256 "05831adf87d392760f4b5c3a0a95579ab5a10b18b9b9bd43680dcb47544788a0"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pygments" do
@@ -124,9 +126,11 @@ class Tmt < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

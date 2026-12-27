@@ -17,6 +17,7 @@ class CKermit < Formula
 
   bottle do
     rebuild 4
+    manifest_sha256 "a3728328ae70e24859f390df62aa6dfc83e9e570a16d6027129270651180b538"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d5ddfe65ed89dc16fbbe15877b058f0734876a0491ab7eece5ce17461230ac9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c0e72e5bb4d72caed49b3f6d972c288574cf259071e49b9f2d7cecb996dbce8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc6dba17341e3f98196d564a5fffc6302338e58371b4eca3ebeedb82e274606e"
@@ -45,6 +46,8 @@ class CKermit < Formula
   # ckufio.c#L2827
 
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Makefile only supports system libraries on Linux

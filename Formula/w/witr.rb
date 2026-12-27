@@ -1,16 +1,17 @@
 class Witr < Formula
   desc "Why is this running?"
   homepage "https://github.com/pranshuparmar/witr"
-  url "https://github.com/pranshuparmar/witr/archive/refs/tags/v0.3.4.tar.gz"
-  sha256 "5f5d275b39054c7e879749e5d411bb4cf7ac50e023fd4f8890d69ce7085bc83f"
+  url "https://github.com/pranshuparmar/witr/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "cca75c768d15d535302ddfb7caaf2932a06f2a791718b0c126468844f9635ef5"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84a9999489408a0df28a3c3a2b6ef3221875028047b915976cdf7734562b358d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e0814a5a4d9ff19b747d4ba9625305e47c4cfad8b4e2fb62ea42f01508966f6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f32dca5487d698306fbf0feb4b4ebe6d4d0c33c3592337c0bd5835cf67195df9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a3e0be9fcc483c779220e87413afe3d97fb9d1c3d00c0e26f87b69ebadea2667"
-    sha256 cellar: :any,                 x86_64_linux:      "79068f27483a8afafdaed815244c538c49b3e6778469c14e4561b4a2e9d1452a"
+    manifest_sha256 "d3af35edef3f673a3db14d0d78b82328dee1851a1b430af96e2e870e6875c9ce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acdfe84477cce4ee90be7e41e945a776b7524aa326643db2cf716223a4502bef"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "acdfe84477cce4ee90be7e41e945a776b7524aa326643db2cf716223a4502bef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "acdfe84477cce4ee90be7e41e945a776b7524aa326643db2cf716223a4502bef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a2477d25d758ea9a872248a36f107fd4bbda66c528ad548f3a71793dddcc5aad"
+    sha256 cellar: :any,                 x86_64_linux:      "3c9b3e59d491691bc877d5e550c6e7ea5044c027a3ffa71972e4eccd17f24a61"
   end
 
   depends_on "go" => :build

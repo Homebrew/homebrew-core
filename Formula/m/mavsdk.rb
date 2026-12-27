@@ -2,8 +2,8 @@ class Mavsdk < Formula
   desc "API and library for MAVLink compatible systems written in C++17"
   homepage "https://mavsdk.mavlink.io/main/en/index.html"
   url "https://github.com/mavlink/MAVSDK.git",
-      tag:      "v4.2.1",
-      revision: "417d1ccd328cd21af27c424fa6d72611e9889ccf"
+      tag:      "v4.7.0",
+      revision: "f58565492ef8fe1e0080e1101d40f775919204d5"
   license "BSD-3-Clause"
 
   livecheck do
@@ -12,25 +12,23 @@ class Mavsdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "9e912d0dbd86f51aaaf2a5a04c928d0b5864301920988b9c8d7a16aad8ec6c93"
-    sha256 cellar: :any, arm64_tahoe:       "385f104c866dd64c54eed132d7580578c9e46d0bebe5ffdb3f246c3391ee329b"
-    sha256 cellar: :any, arm64_sequoia:     "8ef51110a1abfc2013249d5f6c14041109fda7c5983af80a4e1f6483a4743142"
-    sha256               arm64_linux:       "30d2808fd5ed9ae2b3b5358b438aaebc14799a635015e2899bd34dd78e6afb66"
-    sha256               x86_64_linux:      "4af8f46c013293e10396ab16584bdf1c404ba39bce0fa1229352320641a47baa"
+    manifest_sha256 "22785db0ca0a0ff88d683c496de1bda78a62c7a41c0f336c8573ab69e1572905"
+    sha256 cellar: :any, arm64_golden_gate: "f1bc782412b520ff81928a80e739a8a80affee5597fcb7a05268e3bce23953be"
+    sha256 cellar: :any, arm64_tahoe:       "7ba320dbdb15bea72f6e4d627c89a2fad86602cbc04a3581473b14c4e240544f"
+    sha256 cellar: :any, arm64_sequoia:     "08ce79a8c3f65c9b81a9e8313e7de7ed5131d88a213109fac7d6f753268f47b3"
+    sha256               arm64_linux:       "b8033094f71bb217f422f8e1bad51b68d43c169587348ea2b8652d846651f93c"
+    sha256               x86_64_linux:      "d3e9811ce8bb80f18509402a2e88f0cb9ddf31d0bad806ae50eb620b03244593"
   end
 
   depends_on "asio" => :build
   depends_on "cmake" => :build
   depends_on "rust" => :build
   depends_on "abseil"
-  depends_on "c-ares"
   depends_on "curl"
   depends_on "fmt"
   depends_on "grpc"
   depends_on "nlohmann-json"
-  depends_on "openssl@4"
   depends_on "protobuf"
-  depends_on "re2"
   depends_on "tinyxml2"
   depends_on "xz"
 
@@ -39,10 +37,6 @@ class Mavsdk < Formula
   on_macos do
     # `cpp/tools/generate_from_protos.sh` uses `mapfile`, which needs Bash 4
     depends_on "bash" => :build
-  end
-
-  on_linux do
-    depends_on "zlib-ng-compat"
   end
 
   # Git is required to fetch submodules
@@ -111,6 +105,7 @@ class Mavsdk < Formula
       -DCMAKE_INSTALL_RPATH=#{rpath}
       -DDEPS_INSTALL_PATH=#{libexec}
     ]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
 
     system "cmake", "-S", "cpp", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

@@ -8,6 +8,7 @@ class Ssdeep < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "1d01d11771bca97136e8434e73abebc84d036b0286a0801a848d82a551dbca76"
     sha256 cellar: :any,                 arm64_golden_gate: "5e1ff5f0addbcdb38ce38157f47a5b7e93a61e71b282a8cc4c46fb6e46f5642d"
     sha256 cellar: :any,                 arm64_tahoe:       "e9bde3f8a96c900db97df6ad5bbfdc7c3b846229b78882cb6413fd58f0dc00e9"
     sha256 cellar: :any,                 arm64_sequoia:     "e15c23668877e2528d0ef6a446904c5c9802095b19bcbaf037ce382376c50fb2"

@@ -12,6 +12,7 @@ class Far2lTty < Formula
   end
 
   bottle do
+    manifest_sha256 "a1f42b12f14f73c6132310192b7eb83980c16f68d0173e6e6db5c47dbba3a39e"
     sha256 cellar: :any, arm64_golden_gate: "cfdc3bd2b41791a333a069508ce22391647439190fe728d360f8545b2798e4c3"
     sha256 cellar: :any, arm64_tahoe:       "010a4560c73c26662eb6c518a46117d04849a640bd9a8fc8439cfa7b1b75458f"
     sha256 cellar: :any, arm64_sequoia:     "72762b902c45a7544580275e38ae9335b56583066d877e827f0309ffce5589e0"
@@ -32,6 +33,8 @@ class Far2lTty < Formula
 
   uses_from_macos "m4" => :build
   uses_from_macos "libxml2"
+
+  deny_network_access!
 
   def install
     args = %w[

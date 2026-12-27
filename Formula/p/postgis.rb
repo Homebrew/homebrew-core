@@ -1,10 +1,10 @@
 class Postgis < Formula
   desc "Adds support for geographic objects to PostgreSQL"
   homepage "https://postgis.net/"
-  url "https://download.osgeo.org/postgis/source/postgis-3.7.0.tar.gz"
-  sha256 "832bbf50f2b6f57fab053bc9676b3bfe641e5bf966cdcb28c7926f8d4b3c5e04"
+  url "https://download.osgeo.org/postgis/source/postgis-3.7.1.tar.gz"
+  sha256 "2ea6a877939b9c9dcaad640d588f47e3e691b65df2159bfea55d5c910a213aad"
   license "GPL-2.0-or-later"
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url "https://download.osgeo.org/postgis/source/"
@@ -12,11 +12,12 @@ class Postgis < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "79f17567869fc7b1b1c772a7890aa91e5ad5dc5d0c37192f44af0e1fc096c131"
-    sha256 cellar: :any, arm64_tahoe:       "554c3844361d161e7ce02d159907d2b34b726c280b2565b6cb15ecd12da08949"
-    sha256 cellar: :any, arm64_sequoia:     "9c4e021231f6b9cc8087cacb436710d9fbff294080a1cf21c8a40abab492b566"
-    sha256 cellar: :any, arm64_linux:       "7d545f118e4b0626113fa7aacfbf3c17f0824c0f0ef63e8c9a2d4704f0e9d9bb"
-    sha256 cellar: :any, x86_64_linux:      "d307d37888dbbe6a89b99104634ab9e2ea6ee7509d3cecdaca70100ec7bd92cd"
+    manifest_sha256 "daa926bc8ef9a315bbe178a1013ecf68db2f964a2b5cf4c9e2d45280d6f82d56"
+    sha256 cellar: :any, arm64_golden_gate: "1cf87ec20f9861ca77ae9111a89b853d997ffa2149118c0507fb1d6e8202c45c"
+    sha256 cellar: :any, arm64_tahoe:       "790d450daac18c1ff361785fa1a9d1d3c37382e575d4167f41c9496f1e53ac8c"
+    sha256 cellar: :any, arm64_sequoia:     "ac1dbe95e4fdf5e578614851e279c09845ecd03afc20102f666c1038e8cda47c"
+    sha256 cellar: :any, arm64_linux:       "5d9fc432b90d9da0ad9bb8cf0fe858c561b32861c6c9498a7aeea829c63ddc43"
+    sha256 cellar: :any, x86_64_linux:      "fe26445ecad52f9c197f6f338c6f1758ae619a39c4e3ec613c7d028746d800c0"
   end
 
   head do
@@ -28,8 +29,8 @@ class Postgis < Formula
   end
 
   depends_on "pkgconf" => :build
-  depends_on "postgresql@17" => [:build, :test]
   depends_on "postgresql@18" => [:build, :test]
+  depends_on "postgresql@19" => [:build, :test]
 
   depends_on "gdal"
   depends_on "geos"
@@ -50,9 +51,10 @@ class Postgis < Formula
   end
 
   def postgresqls
-    deps.filter_map { |dep| dep.to_formula if dep.name.start_with?("postgresql@") }
-        .sort_by(&:version)
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
+
+  allow_network_access! :test
 
   def install
     odie "Too many postgresql dependencies!" if postgresqls.count > 2
@@ -90,9 +92,9 @@ class Postgis < Formula
         system "make", "install", "bindir=#{bin}",
                                   "docdir=#{doc}",
                                   "mandir=#{man}",
-                                  "pkglibdir=#{lib/postgresql.name}",
-                                  "datadir=#{share/postgresql.name}",
-                                  "PG_SHAREDIR=#{share/postgresql.name}"
+                                  "pkglibdir=#{lib}/#{postgresql.name}",
+                                  "datadir=#{share}/#{postgresql.name}",
+                                  "PG_SHAREDIR=#{share}/#{postgresql.name}"
       end
 
       rm(bin/"postgres")

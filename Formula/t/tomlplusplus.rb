@@ -1,29 +1,23 @@
 class Tomlplusplus < Formula
   desc "Header-only TOML config file parser and serializer for C++17"
   homepage "https://marzer.github.io/tomlplusplus/"
-  url "https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.4.0.tar.gz"
-  sha256 "8517f65938a4faae9ccf8ebb36631a38c1cadfb5efa85d9a72e15b9e97d25155"
+  url "https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.2.tar.gz"
+  sha256 "d1fda591467cdf06f61ccf977cafca726c23a383445cbf3c41c1ba2457d6af17"
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
+  head "https://github.com/marzer/tomlplusplus.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "c169b59a47b5fd45a4b365689f19815c3147f77868a8de171aff4e4443ea8d4a"
-    sha256 cellar: :any,                 arm64_tahoe:       "871dfe4e410d713db5ee049a54446fc0d421163a1fc30a66d3d9c1946c886640"
-    sha256 cellar: :any,                 arm64_sequoia:     "3934d4a98565c6b3161550033341f13c4e74085b3de259e57f09007c5a03b940"
-    sha256 cellar: :any,                 arm64_sonoma:      "40067a1ffc31cf6fdcb26161a1809b815a8d82a63afdf93232dd81521329e05d"
-    sha256 cellar: :any,                 arm64_ventura:     "871c57fbe77aa04bba1388ac0ca4e0ccf4c125333a84b84a860a6548a2bffb8f"
-    sha256 cellar: :any,                 arm64_monterey:    "71e6c4e3940782e94ba05fb8357430b56c973b1ff867340ce966acfdc649f6c4"
-    sha256 cellar: :any,                 sonoma:            "6771afc5d63e1df3d2fd8858c305ef28e97df6cd43808692431f6a84881665c9"
-    sha256 cellar: :any,                 ventura:           "a7496d680b31e37abfbb26e8117132a1b9833058d3bda72335ace6dcffcf6277"
-    sha256 cellar: :any,                 monterey:          "1f3418dd05029a34c9cf2a64d798c35f7553094aae8c9c702f82b736317d6dc4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "aee73aaa4f42f852a53342e4575e66309e76197eb2fefcaf0385a298562d0e8a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f59dade0a31cf96a7708117ae8b8cb743bfacab47972dcdeb30ee1a8ba84bd5f"
+    manifest_sha256 "1709e7d97ce8c9a2474209f57bb5bac453195f4f7a234b3b7223d620f42569a2"
+    sha256 cellar: :any_skip_relocation, all: "5c67e9807bc3812e16a600a1c465ed1d95d5fa7c7ee36a55ed153679cd872c3d"
   end
 
   depends_on "cmake" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

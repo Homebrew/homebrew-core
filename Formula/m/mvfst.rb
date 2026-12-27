@@ -1,23 +1,23 @@
 class Mvfst < Formula
   desc "QUIC transport protocol implementation"
-  homepage "https://github.com/facebook/mvfst"
-  url "https://github.com/facebook/mvfst/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "7b2f2a84a5df3689d29a2c3c482b508e1d26251d568e9faf0ced22fb113e6dcd"
+  homepage "https://github.com/meta/mvfst"
+  url "https://github.com/meta/mvfst/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "2c0ab3337500e5bdbf817ea290acaa6ab3d509db264fdc3713175f154589d92a"
   license "MIT"
   compatibility_version 1
-  head "https://github.com/facebook/mvfst.git", branch: "main"
+  head "https://github.com/meta/mvfst.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "89fa1ce0871b16ac60e273cb788f983df5aff7319d00877a0f1a1429d0953154"
-    sha256 cellar: :any, arm64_tahoe:       "997a97a073d2a9827dd8db719ff76e0baf772db94d538d9caf158f926740b343"
-    sha256 cellar: :any, arm64_sequoia:     "c25999d24871d15de07ca28ee9b7b067f900db2fc6d5728ee92fe1fdcc250796"
-    sha256 cellar: :any, arm64_linux:       "e091bdbaffa2b13a9748784498364fee187692d1db29724231071711487897e4"
-    sha256 cellar: :any, x86_64_linux:      "33b4cc07cf0aa5714a215d11efc5272938e53f1561583fb2129eadbc40283820"
+    manifest_sha256 "b5cc5732ac7b82ab74fbbc4e1e2a5f6c511a44fb12fe8510f66da6eed873cec3"
+    sha256 cellar: :any, arm64_golden_gate: "d657ae0296d4e7fd9a3a47db2df75da504fe81d20f0932573188c16f0e8c4fa0"
+    sha256 cellar: :any, arm64_tahoe:       "7459e21e39d9e21d2902c319bbc4714919914f96307bdfcabaf9a013eaf03c73"
+    sha256 cellar: :any, arm64_sequoia:     "10aff48a1e426af60c2bdb4aecae99d4f51a39e5c877eec6eacd26d656907489"
+    sha256 cellar: :any, arm64_linux:       "69c1de4e64f936b6286ba33969bfec1dba233996b456b1460a37eccbf905cc29"
+    sha256 cellar: :any, x86_64_linux:      "20dc6952d4b17367e74621f18a99d35fc48653a87814525cc7606008729fb46a"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "googletest" => :test
-  depends_on "double-conversion"
   depends_on "fizz"
   depends_on "fmt"
   depends_on "folly"
@@ -62,7 +62,7 @@ class Mvfst < Formula
       set_target_properties(echo PROPERTIES BUILD_RPATH "#{lib};#{HOMEBREW_PREFIX}/lib")
     CMAKE
 
-    ENV.append_path "CMAKE_PREFIX_PATH", formula_opt_prefix("openssl@4")
+    ENV.append_path "CMAKE_PREFIX_PATH", dep("openssl").opt_prefix
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
 

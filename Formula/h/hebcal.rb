@@ -1,17 +1,18 @@
 class Hebcal < Formula
   desc "Perpetual Jewish calendar for the command-line"
   homepage "https://hebcal.github.io/"
-  url "https://github.com/hebcal/hebcal/archive/refs/tags/v5.18.0.tar.gz"
-  sha256 "0a7eb7b9922f5b42bd6776a3eb32bbf645458009c26a787c20011b96f6c33636"
+  url "https://github.com/hebcal/hebcal/archive/refs/tags/v5.20.0.tar.gz"
+  sha256 "332e1a4891c5be9297fe385a38969837b004cad0eefc4d8b01f2139aaa64e2ec"
   license "GPL-2.0-or-later"
   head "https://github.com/hebcal/hebcal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5ecbea88ec3057e1efe6e5f5400653b1520a3d3982411067a5c03b00790d79d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5ecbea88ec3057e1efe6e5f5400653b1520a3d3982411067a5c03b00790d79d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5ecbea88ec3057e1efe6e5f5400653b1520a3d3982411067a5c03b00790d79d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a0001d7da6f7a8431c2059ef8a9db5d820bfd27c0ba41dd6f4e118f6597945c4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "997e9e20db2b6fbc02d4417973f9ca440901b71a34318f3ac52bf36c9d1bd4aa"
+    manifest_sha256 "f237620c6cdc40c4e016aa990b1f33bfa33c56776e080cf49eed789cd04666ce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f35bf9264b8ee9d1f678413f19ae523773f56002476c9463ca3c921ff15e3323"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f35bf9264b8ee9d1f678413f19ae523773f56002476c9463ca3c921ff15e3323"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f35bf9264b8ee9d1f678413f19ae523773f56002476c9463ca3c921ff15e3323"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c8cc01d1f15641e433816e02e64c049b6465f4bda3ff835b488259f79181bc79"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0f3736360ffc99afebd5db464d5349a85acfbe424f2c985348dd4b80b600bf6d"
   end
 
   depends_on "go" => :build

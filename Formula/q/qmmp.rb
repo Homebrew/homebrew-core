@@ -10,6 +10,7 @@ class Qmmp < Formula
   end
 
   bottle do
+    manifest_sha256 "8ce32a90b9e7e25abb8a7196230cab7f8f5ab0f1602a4fa9108e4125ff551b46"
     sha256 cellar: :any, arm64_golden_gate: "15490ff8e399f16a3f3ad7947405d7ebda80390499ca033d046168136ab0c4b8"
     sha256 cellar: :any, arm64_tahoe:       "5718bac95f840e5995bc6160476d1d32be56f1fdd10dc1d078450b30c0890836"
     sha256 cellar: :any, arm64_sequoia:     "6af1a831444b75b57dec7ec7c0e6f93a0143e63ef6b614f88e56dbd6affd81ae"
@@ -78,6 +79,8 @@ class Qmmp < Formula
       regex(/href=.*?qmmp-plugin-pack[._-]v?(\d+(?:\.\d+)+)\.t/i)
     end
   end
+
+  deny_network_access!
 
   def install
     rpaths = [rpath, "#{loader_path}/../.."]

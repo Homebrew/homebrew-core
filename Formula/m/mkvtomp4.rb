@@ -11,6 +11,7 @@ class Mkvtomp4 < Formula
 
   bottle do
     rebuild 7
+    manifest_sha256 "72a1cb6c6dd1197643e8b57318d948af38d5e7044ade9c463814803795585129"
     sha256 cellar: :any_skip_relocation, all: "8ae15173f78696b1cfa868d2f548773f626de60ccb8696b42e92b19af477c19f"
   end
 
@@ -18,6 +19,8 @@ class Mkvtomp4 < Formula
   depends_on "gpac"
   depends_on "mkvtoolnix"
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -3,6 +3,7 @@
   "alloy": "alloy-analyzer",
   "amtk": "libgedit-amtk",
   "annie": "lux",
+  "archgw": "planoai",
   "asciigen": "glyph",
   "at-spi2-atk": "at-spi2-core",
   "atk": "at-spi2-core",
@@ -11,7 +12,8 @@
   "cagent": "docker-agent",
   "chipmunk": "chipmunk-physics",
   "clawdbot-cli": "openclaw-cli",
-  "cloudflare-wrangler2": "cloudflare-wrangler",
+  "cloudflare-wrangler": "wrangler",
+  "cloudflare-wrangler2": "wrangler",
   "coq": "rocq",
   "cutter": "cutter-cli",
   "dash": "dash-shell",
@@ -20,7 +22,6 @@
   "genai-toolbox": "mcp-toolbox",
   "glib-utils": "glib",
   "gnome-latex": "enter-tex",
-  "gnome-themes-standard": "gnome-themes-extra",
   "gnu-cobol": "gnucobol",
   "gold": "binutils",
   "goplus": "xgo",
@@ -35,6 +36,7 @@
   "gst-plugins-ugly": "gstreamer",
   "gst-python": "gstreamer",
   "gst-rtsp-server": "gstreamer",
+  "hister": "nogon",
   "hpp-fcl": "coal",
   "html-to-markdown": "html2markdown",
   "huggingface-cli": "hf",
@@ -101,5 +103,6 @@
   "vultr": "vultr-cli",
   "wcurl": "curl",
   "whisper-cpp": "whisper.cpp",
-  "xkeyboardconfig": "xkeyboard-config"
+  "xkeyboardconfig": "xkeyboard-config",
+  "zsh-history-enquirer": "zshireki"
 }

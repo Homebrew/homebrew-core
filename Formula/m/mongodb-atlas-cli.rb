@@ -1,8 +1,8 @@
 class MongodbAtlasCli < Formula
   desc "Atlas CLI enables you to manage your MongoDB Atlas"
   homepage "https://www.mongodb.com/docs/atlas/cli/stable/"
-  url "https://github.com/mongodb/mongodb-atlas-cli/archive/refs/tags/v1.60.0.tar.gz"
-  sha256 "99a0b1d65cb30f6ee095c7a46dce70c41546e324084285f1b5cb47bd5074b60e"
+  url "https://github.com/mongodb/mongodb-atlas-cli/archive/refs/tags/v1.60.3.tar.gz"
+  sha256 "3b464f085c545623d726a61827f4df11e9426a2cefcd988c2c4ca2d84fa11177"
   license "Apache-2.0"
   head "https://github.com/mongodb/mongodb-atlas-cli.git", branch: "master"
 
@@ -12,11 +12,12 @@ class MongodbAtlasCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eef92aff70cfea74c65565ff740916fc0ed595ac449a34f609e9fdc62832d367"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b674d50658fef055f96a19aafeaffe826d6a76d27178c40656d7706fcb6a2aee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa1476f3875f8a9b575cb2655d8ddd6e5dd2dc8425f6ff8e65336cf240834dd4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "56b779f6a48be5a152e8ae9064f3fdd7c28f55d6c0e1495ef74eaefb13eb9910"
-    sha256 cellar: :any,                 x86_64_linux:      "9520102c28f932c8ac46bc6d1ddcbed8eac1c75028d58d84a084937c3e4b11ac"
+    manifest_sha256 "13674cc78faa75d4a03bfb0bb24d04d22750626a4ffa5788c440e8aa93ade2bf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e841d7f30871e3ecd1a6aa49cd3e82eb58c05dad4b393a8f8c7279debb39044"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d020b926958b44dee735cd5af9903f9bb3f5e0c6fd30b585b2a60253ba2f9512"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1878e537c9ebd30705246d3925c84f2f745da22c34cde7a64f296cf783fb8301"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "00fe4a0af39379b39608767023f7fb93096aac1c0f30eba317f06a0f8ed546e0"
+    sha256 cellar: :any,                 x86_64_linux:      "463b77f7ee3a153fbac9984e0f2380f68ae70da8412f5ff43fc9bba52f8a8320"
   end
 
   depends_on "go" => :build

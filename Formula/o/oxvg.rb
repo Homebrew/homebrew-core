@@ -1,16 +1,17 @@
 class Oxvg < Formula
   desc "Fastest SVG toolchain for optimisation, minification, linting, and actions"
   homepage "https://github.com/noahbald/oxvg"
-  url "https://github.com/noahbald/oxvg/archive/refs/tags/v0.0.9.tar.gz"
-  sha256 "9f6fbc2385784bcca8a3411fbbd7deb690799d0866bc5f5d7cd88756b7746af6"
+  url "https://github.com/noahbald/oxvg/archive/refs/tags/v0.0.11.tar.gz"
+  sha256 "7f4c1c65fc7e4db82b66cc9960afc7df0b3e0a1eb26bfc6870683756462bfbda"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe8efed8cbdeb6a72bea6907b5d0f57b60e226f0a8bdfffd9930dbb2ee6c1988"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ce512a75a597faef9c1109f78cc536f49e8acd2479929d7ef87b3e60f2b1ebb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "736701722b4b7add1c2de0b91fee9a7731dd051dcd9a440e19dabeb27a1f1b3c"
-    sha256 cellar: :any,                 arm64_linux:       "627660ee168249d7445f4437515df4d69df5b71ccaa920b5104b6feacdd876d6"
-    sha256 cellar: :any,                 x86_64_linux:      "4b478fb010717f943254a966423c762232dd547984abf5604a3683a48f30aaa6"
+    manifest_sha256 "ad02545f1f8875eda1440df3657ae156d5dbbf9e74bc4397c4e2c9a44b1d872b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ea417ad0d8bba290a314d08761b6cfd93fd8887a234eb5bb43ba7517ca0e825"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "58fa854638cec0d1cbc8e31de0610fd2047154c3b0adc6fb4433798342f760d6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04b19d8a499b6f3b6c93fa022c3c1883ccf6816cb6392884e50cfe5b4643acb2"
+    sha256 cellar: :any,                 arm64_linux:       "b2fbbb05c3d08eaa93114f7ea319382ef17cf4902bcfb462fccad7c38f20c92d"
+    sha256 cellar: :any,                 x86_64_linux:      "68cd4e15a70e0acad6cb0dfba0533da4568a282fac0fcf552922d4367dd711d9"
   end
 
   depends_on "rust" => :build

@@ -1,17 +1,18 @@
 class Mdcat < Formula
   desc "Show markdown documents on text terminals"
   homepage "https://github.com/BIRSAx2/mdcat"
-  url "https://github.com/BIRSAx2/mdcat/archive/refs/tags/mdcat-2.20.1.tar.gz"
-  sha256 "1e6e3a533bdfd5854272cd9f54143ddbd879f4e7699a0b2e7ac469fcaa9799f2"
+  url "https://github.com/BIRSAx2/mdcat/archive/refs/tags/mdcat-2.21.0.tar.gz"
+  sha256 "4063603fe1c7fc913c78dff37c03d58dd4fdc4c2681388e7a9b089fb4866a767"
   license "MPL-2.0"
   head "https://github.com/BIRSAx2/mdcat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7069a7fcc48565ffbc5d0e3961d74c13774d0bf5f4adebdc2eee905ce042aa1a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c631221785196c346e3b3729b86826e3f31dd43d248ea181de2aa94c4edcd8d8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa19d796dae405e7bf63d163d2950b488f61f57690c1fb37904701438af69e56"
-    sha256 cellar: :any,                 arm64_linux:       "7e18dc61fe1549c03d0cd63ad360f8ca2859c6d6fa8696ae4ce5639fa301e5fd"
-    sha256 cellar: :any,                 x86_64_linux:      "60c5f7276f970f22a015861d94e5bde2e1548dace8c6879f85401ba3c25f491a"
+    manifest_sha256 "d38198d6496ea0a4fa6365ef5f4d8af69d5705ed9614748c022db383473a119c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a51d2cbe34eb8964b210b6678e9041190a8a110de0030c6d7a017649867cddca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8cd8be3a1a359089712c7d9afd05c7407b474b33bf29f039a84d16a4503d4f11"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19973e5c2ef9b6ba2d750b456ee69e6403db9fce990aa1d67acbc6c2a1512eaa"
+    sha256 cellar: :any,                 arm64_linux:       "4bbc8204ca2714f8c35739326561b99b8e75f43b6cfde1f22ffe4b3577dcf549"
+    sha256 cellar: :any,                 x86_64_linux:      "779b13f9029f1c522eadea1521615870b2ca025d38f52d83a20c6b24e563e174"
   end
 
   depends_on "asciidoctor" => :build

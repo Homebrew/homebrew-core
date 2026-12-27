@@ -7,6 +7,7 @@ class Hjson < Formula
   head "https://github.com/hjson/hjson-go.git", branch: "master"
 
   bottle do
+    manifest_sha256 "f3cb5b41237c02d761380a052bef1492f77dfec34122111d00327dbf0cc0038b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a33156f50c63285d3df45038349df02997e8f177138201d44d19b313a3a2ed7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a33156f50c63285d3df45038349df02997e8f177138201d44d19b313a3a2ed7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a33156f50c63285d3df45038349df02997e8f177138201d44d19b313a3a2ed7"

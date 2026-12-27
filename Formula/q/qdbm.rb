@@ -12,6 +12,7 @@ class Qdbm < Formula
 
   bottle do
     rebuild 4
+    manifest_sha256 "dd58135da72c9095c54051d41624dc31590ca2c9638e60831732c56a930f9f1a"
     sha256 cellar: :any, arm64_golden_gate: "2ac9f0535a8950ee5b039c0274dd4a31aff23840d2a0574e5fc44b467c421d32"
     sha256 cellar: :any, arm64_tahoe:       "39f437a07c0042d360d21bfb1d6001d1af034aa544b19ef62bccf7be4f858e8e"
     sha256 cellar: :any, arm64_sequoia:     "85643dc7b30d1c9743d008801ca71631e93cdcb1c1e364c8cf71a1df4b248bed"
@@ -26,6 +27,8 @@ class Qdbm < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

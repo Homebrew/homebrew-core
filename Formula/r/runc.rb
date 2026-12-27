@@ -1,8 +1,8 @@
 class Runc < Formula
   desc "CLI tool for spawning and running containers according to the OCI specification"
   homepage "https://github.com/opencontainers/runc"
-  url "https://github.com/opencontainers/runc/releases/download/v1.5.3/runc-1.5.3.tar.xz"
-  sha256 "b46692550bfd6a6d69e15068d153446dfd401810809eecb767481fba90561b59"
+  url "https://github.com/opencontainers/runc/releases/download/v1.6.1/runc-1.6.1.tar.xz"
+  sha256 "4b42cc153f4b092ef0b0b316d586e1c6c4f3549943edbf1676280044a9b6c75c"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/opencontainers/runc.git", branch: "main"
@@ -13,8 +13,9 @@ class Runc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_linux:  "f933125c1be5c0e7058b726df8db544e58e67227e498541eea7d849040b45f95"
-    sha256 cellar: :any, x86_64_linux: "04306f7ca38d1293da8219449ecd0532957204d342b2cb678a57bf96a7b22e11"
+    manifest_sha256 "455c89253ac571682be28decb65896771321c733ad3f7b1253b246d0bcb45301"
+    sha256 cellar: :any, arm64_linux:  "1c68e61057644264165e6710e8a80497b3f4cfe871e9e3f60ef7b8376abf453b"
+    sha256 cellar: :any, x86_64_linux: "5b5d3b498cdee6050728ca6ac310c4a0866bb8eaa19916f50f5dcdd1e4071307"
   end
 
   depends_on "go" => :build
@@ -23,6 +24,8 @@ class Runc < Formula
   depends_on "libpathrs"
   depends_on "libseccomp"
   depends_on :linux
+
+  deny_network_access!
 
   def install
     ENV.O0 # https://github.com/Homebrew/brew/issues/14763

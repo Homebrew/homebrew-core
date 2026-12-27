@@ -1,17 +1,18 @@
 class Surelog < Formula
   desc "SystemVerilog Pre-processor, parser, elaborator, UHDM compiler"
   homepage "https://github.com/chipsalliance/Surelog"
-  url "https://github.com/chipsalliance/Surelog/archive/refs/tags/v1.88.tar.gz"
-  sha256 "53a743901b964381ec15b3c5eeda538393b22f1e2ad0a2daa7f102ef93426db4"
+  url "https://github.com/chipsalliance/Surelog/archive/refs/tags/v2.3.tar.gz"
+  sha256 "3db07c84a93269431fe66a385ead45ba318317046acd0d1bcc2b247934276ea6"
   license "Apache-2.0"
   head "https://github.com/chipsalliance/Surelog.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "73c84a4d95c610d488d1725d9913d8fad23df7b6acc022dc9f34c647bd285f68"
-    sha256 cellar: :any, arm64_tahoe:       "b80b9ee5e23a37ff48bd2ab7cda815ab6e6f7fa885f804811400332cbb06083c"
-    sha256 cellar: :any, arm64_sequoia:     "30979e994669c2bf915ddc35f3d4422a7fe157f77c42603cda43b5221022370a"
-    sha256 cellar: :any, arm64_linux:       "edfe0752e0bfe9cca450c66782639c61b4c0c75f033402bdd3fbb585bb455c0d"
-    sha256 cellar: :any, x86_64_linux:      "2939ecbd976147d1e17b1481ce566270203183996723a36acab8f08e3a04460e"
+    manifest_sha256 "a266bc7f12e16cea291d645967bcd95e2e2daed951a37cd49a51382070ab65d9"
+    sha256 cellar: :any, arm64_golden_gate: "ff9ddd2351e7ece316e1918ba1eafcc8aad704dcb1f6dfd3291a995dd3c6cfb6"
+    sha256 cellar: :any, arm64_tahoe:       "e64319cb867294079570a6c48744be2be3d62d02a04e078fe18d609358bc3bb9"
+    sha256 cellar: :any, arm64_sequoia:     "2a58c79e5ef65f5eb66a79504369e73fbc6c05af85a44eadce0d10c2f2907988"
+    sha256 cellar: :any, arm64_linux:       "130366d22bbb2aa1983c79efdda3d51a03d8584596775e510267b2ca1921fb4d"
+    sha256 cellar: :any, x86_64_linux:      "2a6b650696a212bcecc48633f1bdff8c8ca5d3f4b41b5ade0c72ecc13584579a"
   end
 
   depends_on "antlr" => :build

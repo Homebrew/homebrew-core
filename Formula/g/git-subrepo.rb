@@ -13,14 +13,21 @@ class GitSubrepo < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "f46ece08d0d941a772e38b7f102e79f2f45f00a3c7a7a7d4656e54aec3d77e10"
     sha256 cellar: :any_skip_relocation, all: "2b36a28dabe54ae8570223cf276739f8692c3ca72b28e96fcd2f74a819a46736"
   end
+
+  deprecate! date: "2026-12-06", because: :checksum_mismatch
+  disable! date: "2027-12-06", because: :checksum_mismatch
 
   depends_on "bash"
 
   on_macos do
     depends_on "gnu-sed" => :build
   end
+
+  # TODO: Deny build network if checksum mismatch issue is resolved
+  allow_network_access! :build
 
   def install
     ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?

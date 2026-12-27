@@ -1,9 +1,9 @@
 class OpenshiftCli < Formula
   desc "OpenShift command-line interface tools"
   homepage "https://www.openshift.com/"
-  url "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.1/openshift-client-src.tar.gz"
+  url "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.6/openshift-client-src.tar.gz"
   # This project employs synchronized versioning so the sha256 may not change on version bumps
-  sha256 "58e63e4aaf8059b7c9edb28570eba1f105ce3c15897d3a4bb4bb7d7c1a3a730e"
+  sha256 "abc8e02c6af3f938c20d2c2ecafe0f8668730777774e99c642c6c5594f78e81e"
   license "Apache-2.0"
   head "https://github.com/openshift/oc.git", shallow: false, branch: "main"
 
@@ -13,11 +13,12 @@ class OpenshiftCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5cd509ffa8a22540c81bc45c909536a5e5db5de5a276a3efcef605ae050f1d45"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7059e4d72d601657ff1e53660699c1f925f7d03b6096dff3fc768edde1fb8288"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2890c7422e3a0958d2a784db648ef76675991b685d2381f1dd3df932166011dc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bad43d349ab4afe0266f51c9496e8e5a446e305fd5ec94c63d406aea92a8c8a9"
-    sha256 cellar: :any,                 x86_64_linux:      "c13dd993aa0786fed73c0785e95fd06e21f856ba258ed46863fd269b0c8c8caa"
+    manifest_sha256 "74e98ee3a00ffdbfa0ce04f6a69a6e3b65b7dfb56ef8ccc93fa2ff97b51ebc2b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a0f5a781ffafc6966d1cfa799cba9c4d795eac8a5cdfea6d937369db1ec2e57"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b4110dff35206d645813ad16862afd47147f32b996c687cfd50dc8b9b7beb80f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "428f88f469ce695a2bc78638ae6f67ec475cd1c1ed73a4e60e7e40c4f25db348"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7e9005fab39c99ca51a37e77ff73a021b7c64a1ce8413f6c1b85b3ecc69009ef"
+    sha256 cellar: :any,                 x86_64_linux:      "f673d1e75666cc770885d58529d524b8fe3c70613a833ad5639fa3ce5922cd8d"
   end
 
   depends_on "go" => :build
@@ -33,7 +34,11 @@ class OpenshiftCli < Formula
   def install
     arch = Hardware::CPU.intel? ? "amd64" : Hardware::CPU.arch.to_s
     os = OS.kernel_name.downcase
-    revision = build.head? ? Utils.git_head : Pathname.pwd.basename.to_s.delete_prefix("oc-")
+    revision = if build.head?
+      Utils.git_head
+    else
+      Pathname.pwd.basename.to_s.delete_prefix("oc-")
+    end
 
     # See https://github.com/Homebrew/brew/issues/14763
     ENV.O0 if OS.linux?

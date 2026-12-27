@@ -4,13 +4,15 @@ class Et < Formula
   url "https://github.com/MisterTea/EternalTerminal/archive/refs/tags/et-v7.1.1.tar.gz"
   sha256 "7f5ab26f5cc18e66184d806648a2437c447b549ca106a7e6107f793435e39270"
   license "Apache-2.0"
+  revision 2
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "dc91389f42b64e0b88a0eb3c8dcd2d5c0c376d69e8d2cbcb964fda7263813ec4"
-    sha256 cellar: :any, arm64_tahoe:       "381012be6ccc37c626b73cbfb06463e0f64ba99092627163c9afa64751fc2a93"
-    sha256 cellar: :any, arm64_sequoia:     "428d43af63d8a75a9bf0726f70de8394c4261c868b41e89c2ddd3ec26e9f21d5"
-    sha256 cellar: :any, arm64_linux:       "c80bab11c9d161d746c748506257bf8f81c8f8905a656b2f2bfc9fbae2fa28f2"
-    sha256 cellar: :any, x86_64_linux:      "f0a406a9eaef5507f1690e9db57cd59576023724120743b90699ee0b1c3f3e83"
+    manifest_sha256 "f7576660e537956d6f5b0a4fd5948dfc74e3859625ffd94b32ebc4777a65fa31"
+    sha256 cellar: :any, arm64_golden_gate: "5d54de4b3f154011dae1022eba0fd13cc769c8efd511559d04875b659b100a75"
+    sha256 cellar: :any, arm64_tahoe:       "9e0434fd16272c1420f1c93c4bcff91737d7141f758a51f402ed2bb8e0a6fbed"
+    sha256 cellar: :any, arm64_sequoia:     "42ed224affc3eaeb9343616a718a633998347aae0e5c92410e1b6dc627b02052"
+    sha256 cellar: :any, arm64_linux:       "177839efe54b3ecc9daf4d4ace433530fa0ef4a46b5d8cfd0826493f68d2ee4f"
+    sha256 cellar: :any, x86_64_linux:      "07db6900cec01b02ebb54713eea638ae5ddc7895b40f64ada3fc749b967d6a62"
   end
 
   depends_on "cmake" => :build
@@ -22,6 +24,7 @@ class Et < Formula
 
   on_linux do
     depends_on "brotli"
+    depends_on "libunwind"
     depends_on "zlib-ng-compat"
   end
 
@@ -61,22 +64,22 @@ class Et < Formula
   end
 
   test do
-    port = free_port
+    require "socket"
+
     # Avoid the default `$HOME/.local/share/etserver` fifo directory, whose
     # ancestor checks open `/` for reading and fail inside the Linux sandbox.
-    pid = spawn bin/"etserver", "--port", port.to_s, "--serverfifo", testpath/"etserver.fifo", "--logtostdout"
+    serverfifo = testpath/"etserver.fifo"
+    port = free_port
 
-    require "socket"
-    Timeout.timeout(60) do
-      loop do
-        TCPSocket.open("127.0.0.1", port).close
-        break
-      rescue Errno::ECONNREFUSED
-        sleep 1
+    with_test_process(bin/"etserver", "--port", port.to_s, "--serverfifo", serverfifo, "--logtostdout") do
+      Timeout.timeout(60) do
+        loop do
+          TCPSocket.open("127.0.0.1", port).close
+          break
+        rescue Errno::ECONNREFUSED
+          sleep 1
+        end
       end
     end
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
   end
 end

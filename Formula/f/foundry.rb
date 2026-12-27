@@ -4,8 +4,8 @@ class Foundry < Formula
   # `build.rs` in `common` crate requires `.git` repository
   # https://github.com/foundry-rs/foundry/blob/4072e48705af9d93e3c0f6e29e93b5e9a40caed8/crates/common/build.rs#L9-L12
   url "https://github.com/foundry-rs/foundry.git",
-      tag:      "v1.9.0",
-      revision: "6056c5845d34205a83cf7108042adb137325c9df"
+      tag:      "v1.11.0",
+      revision: "a85487150c92bfc121bd8e574288c60373253c0c"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/foundry-rs/foundry.git", branch: "master"
 
@@ -15,11 +15,12 @@ class Foundry < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "23262a3b3938abbf2c47789232148372e756bfe07f445a24cd8ce97451c969ee"
-    sha256 cellar: :any, arm64_tahoe:       "b54926e7ae51c6d05f257fa6e6d7ce54ff059803c26cdb0739f1b5cb730d8d01"
-    sha256 cellar: :any, arm64_sequoia:     "ac3158b9559e02040f547dda40b2c4cc656c1770a7504463cf46791236b7da99"
-    sha256 cellar: :any, arm64_linux:       "966bfbaaa83d26c8541a90fa40a34f10f33569e10246d4d826c97ff3b89c8068"
-    sha256 cellar: :any, x86_64_linux:      "95c3ceb234dacfbede5295767aa1809608748538bff391b43797c72f68662e5c"
+    manifest_sha256 "949f69bae80ff68281a366edd6564c07d55f1b1e0d9a5a9b8a94fc253e338775"
+    sha256 cellar: :any, arm64_golden_gate: "9e5d5f30de5644b68ef16e41ebc38fc46fcdd0334b4e0705edc57b615b837474"
+    sha256 cellar: :any, arm64_tahoe:       "31620de626bf83e67809896a760d33b0d4e8a606a411b1fc0bad01ad7dd58723"
+    sha256 cellar: :any, arm64_sequoia:     "764639c9ca55aadb21cb006517824a70164caa44355f6a6868f405a57e4a7c38"
+    sha256 cellar: :any, arm64_linux:       "f819e84da8831dfad416c60ca30f793d6cb3928148caa79a4096c6d725463138"
+    sha256 cellar: :any, x86_64_linux:      "615ed435b2b98367b53528676e4833f4aef9494df5c67305d9220837302b4af4"
   end
 
   depends_on "help2man" => :build
@@ -73,13 +74,9 @@ class Foundry < Formula
     assert_match "Decimal: 2\n", pipe_output("#{bin}/chisel", "1+1")
 
     anvil_port = free_port
-    anvil = spawn bin/"anvil", "--port", anvil_port.to_s
-    sleep 2
-    assert_equal "31337", shell_output("#{bin}/cast cid -r 127.0.0.1:#{anvil_port}").chomp
-  ensure
-    if anvil
-      Process.kill("TERM", anvil)
-      Process.wait anvil
+    with_test_process(bin/"anvil", "--port", anvil_port.to_s) do
+      sleep 2
+      assert_equal "31337", shell_output("#{bin}/cast cid -r 127.0.0.1:#{anvil_port}").chomp
     end
   end
 end

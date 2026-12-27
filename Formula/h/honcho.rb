@@ -10,10 +10,13 @@ class Honcho < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "be243a252289841192a4a8b65f0227460b5bb343966ebf4ab679eead8361f291"
     sha256 cellar: :any_skip_relocation, all: "8cbb268c275938b7349a819a9f4cae8af6ccad7d85aa124cf5729deef27a007e"
   end
 
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

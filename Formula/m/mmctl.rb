@@ -1,8 +1,8 @@
 class Mmctl < Formula
   desc "Remote CLI tool for Mattermost server"
   homepage "https://mattermost.com"
-  url "https://github.com/mattermost/mattermost/archive/refs/tags/v12.1.0.tar.gz"
-  sha256 "40f95492b8032937a473ca449a460ce76fca575bbb959229def21d8fb81d7337"
+  url "https://github.com/mattermost/mattermost/archive/refs/tags/v12.2.1.tar.gz"
+  sha256 "19dd7f242ef538257b491ac36eb00d622cc33b5805c101bac03546d3a2c465f2"
   license all_of: ["AGPL-3.0-only", "Apache-2.0"]
   head "https://github.com/mattermost/mattermost.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Mmctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f6d64cf351018f08fe24e22b691ae46960018f041b86fe213a3ebc0813ce6df"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f6d64cf351018f08fe24e22b691ae46960018f041b86fe213a3ebc0813ce6df"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f6d64cf351018f08fe24e22b691ae46960018f041b86fe213a3ebc0813ce6df"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bff29827f93da33483a7df6647ca9a1cf278340eeed5a227375b7543c65b940a"
-    sha256 cellar: :any,                 x86_64_linux:      "6ced562eaa2e194809a1d9185bf9c712870f757f8947ac192c34d51297332deb"
+    manifest_sha256 "d3b255dd051a7939a43b42b5b2a89f134ab30281a2f920f1e8610aaa3dff6c73"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3477ce8899ac97c3050ce0a728baca57b5e8f84d61bd029e913267c4dfb0ee45"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3477ce8899ac97c3050ce0a728baca57b5e8f84d61bd029e913267c4dfb0ee45"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3477ce8899ac97c3050ce0a728baca57b5e8f84d61bd029e913267c4dfb0ee45"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "963f6fa02af5e1a931eb99670769c5f9e231ee87d2bca2f6dd1ca02cb0ee5d3f"
+    sha256 cellar: :any,                 x86_64_linux:      "9fa8c1b49a2dc2ec1c311d4f1e80f69c2eac844807a7fd3e37c5df7ea8e2b26f"
   end
 
   depends_on "go" => :build

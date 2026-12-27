@@ -20,6 +20,7 @@ class SaxonB < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "2cee11234dc68f9c76f1e57fd5372d49e5470987245b65c534e43c69a2387afd"
     sha256 cellar: :any_skip_relocation, all: "689001c5df91d0cf80e9ea2d72a5a8ae88abb45142dd47bf9797728d215d2139"
   end
 

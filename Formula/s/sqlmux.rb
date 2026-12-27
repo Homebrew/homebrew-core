@@ -1,8 +1,8 @@
 class Sqlmux < Formula
   desc "Terminal database client with tmux-style panes and Vim keybindings"
   homepage "https://github.com/kackerx/sqlmux"
-  url "https://github.com/kackerx/sqlmux/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "58ee19faa767394e1941d181602191d0b76d618463ade6d0959924c06d9b7c67"
+  url "https://github.com/kackerx/sqlmux/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "6bb10b989633f56654a58a4cb8e89f2fc48121c7edc55c75acf8239b1072d43a"
   license "MIT"
   head "https://github.com/kackerx/sqlmux.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Sqlmux < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8693d64e956f3d71b780a88562104205be70d3bf8d0a5dfb5e642d924e91eee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a8693d64e956f3d71b780a88562104205be70d3bf8d0a5dfb5e642d924e91eee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a8693d64e956f3d71b780a88562104205be70d3bf8d0a5dfb5e642d924e91eee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "821184f9f1c405705e61cffd02c95e0d2de904ae8d40e7129e99f8c852e44698"
-    sha256 cellar: :any,                 x86_64_linux:      "d9b8904c2aadae5cdcf30fabfbcd30c2934ca086be7f699006c9f1e0ac3fb12d"
+    manifest_sha256 "e214943c7a3a56ab98be5e27c9fd9a7d22ea5b7dc9b644f3eb41c2463191eab5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5427f0addf3544ce4fd567b8d4c6e8506aa0581b9679c24fcf743506ec380a32"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3ca2c345a05e69691ba86b4e55e3d87b676f417b0a9569e475e7aa804d0b59c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "efaff20f137995ac1c7c6333dcfd8688df5bfaf060d79e9f2d72bb26566bf25f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8441c2d46150f7fc93d432acb915e91666308c3113bd9c3c2ff7b78f91a530f6"
+    sha256 cellar: :any,                 x86_64_linux:      "46002d8849e05d88f3aa56dbed122533d4bd80464eb5f12699d80f85b1231840"
   end
 
   depends_on "go" => :build

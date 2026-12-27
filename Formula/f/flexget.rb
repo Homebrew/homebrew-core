@@ -3,16 +3,18 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/74/c9/dcb394e911aa0c25ccf96ea539ac3cef2a91c094a7936725d1b7056ebc22/flexget-3.22.13.tar.gz"
-  sha256 "9c407671c965e00e115160b3dabec06f128e5098f18e7cdcbbdf03ca923eb0d5"
+  url "https://files.pythonhosted.org/packages/d2/3f/dcc71814c6fddabe0c06ba759e31d5b685aff9586a6484fc0cac77c776dc/flexget-3.22.25.tar.gz"
+  sha256 "64563da0b9e8c5dc3c8dbde0d9dc2f02ea1270cd2ab256e303e3fd4ba92b19ab"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "54b45fd9db5d43d0363dc8ac49456081f6f4e486a15c6ee0071b33789eb4a665"
-    sha256 cellar: :any, arm64_tahoe:       "ceca9a2b7ec9f8b8220ab5d1d2de99f3c15b2234fb9b6a41afec413a8e1ffcba"
-    sha256 cellar: :any, arm64_sequoia:     "f2e9ce8dd820cbb345653b57235f4dc32eb20be47efb8e5aba102aa662da758f"
-    sha256 cellar: :any, arm64_linux:       "0b04d5e32f53c05523c530ea67a6f7a5345f205700fee4cd1b1941e47356c9d4"
-    sha256 cellar: :any, x86_64_linux:      "329806ff390e0aab25bc1f603eef5d3c112005c9ea5a5df91bfaf7ae4a56fb1b"
+    rebuild 1
+    manifest_sha256 "9901b4bdc3fbfc8656cff987662d83031ae0984c316b56925845fd235eb3c735"
+    sha256 cellar: :any, arm64_golden_gate: "950dd60e4e3b30eb58ac139a3a6f316b38f0c2cf2dc4dc62659a190ea944339d"
+    sha256 cellar: :any, arm64_tahoe:       "97e1722bea86602ddbaac5ad1bcd4ad44a27e1a51a75ebd42eff5686b527f57d"
+    sha256 cellar: :any, arm64_sequoia:     "2a409f440358d39de44f74fedded9e3527b325858d998475cdd3119f74dc063b"
+    sha256 cellar: :any, arm64_linux:       "9630de2ce3fc0c98427b3c7526eecdbd195c389bec15d85952ab89ec00595220"
+    sha256 cellar: :any, x86_64_linux:      "31ccf7adefca74ef5bb901fc8f611d84501393301757db4441625255170097b4"
   end
 
   depends_on "rust" => :build
@@ -33,8 +35,8 @@ class Flexget < Formula
   end
 
   resource "annotated-doc" do
-    url "https://files.pythonhosted.org/packages/0f/6e/a61e86e43bb6039b31a33a8f5fba76fe1cdacf3661e7b9756d4ff1b28cdc/annotated_doc-0.0.6.tar.gz"
-    sha256 "7969bb69912085b2285849c0dcac0b4b374fd180c13cf10a87f284ffcf347bbf"
+    url "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz"
+    sha256 "0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5"
   end
 
   resource "annotated-types" do
@@ -43,8 +45,8 @@ class Flexget < Formula
   end
 
   resource "apscheduler" do
-    url "https://files.pythonhosted.org/packages/8c/6b/eeff360196bb20b312c9e762a820fd1b2c6d809466c755ef57863478e454/apscheduler-3.11.3.tar.gz"
-    sha256 "cd2fcc9330039a81a5893472ad49facf23a6d5604cbe1d918c835c6de7834d5a"
+    url "https://files.pythonhosted.org/packages/9a/3d/963e2e1cbda552fe468cf4cf4012d2578b284329b97d1cd8689afdb13636/apscheduler-3.11.4.tar.gz"
+    sha256 "057fc1520780346156f980dfb74e67ac37a447f09ae0502d0acf814b2d157ed8"
   end
 
   resource "attrs" do
@@ -93,8 +95,8 @@ class Flexget < Formula
   end
 
   resource "curl-cffi" do
-    url "https://files.pythonhosted.org/packages/96/4c/69074f9797d83a5401b3c6bc58c5de5aad6d1a085d0497b87a093a152e87/curl_cffi-0.17.0.tar.gz"
-    sha256 "31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c"
+    url "https://files.pythonhosted.org/packages/f9/9f/6768cb0e1d4925ae3e6414d55bbe0292d8bdbf48168f49da79c8a0b36d83/curl_cffi-0.17.1.tar.gz"
+    sha256 "ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254"
   end
 
   resource "feedparser" do
@@ -103,8 +105,8 @@ class Flexget < Formula
   end
 
   resource "feedparser-sgmllib" do
-    url "https://files.pythonhosted.org/packages/da/df/38596299216e5c22d60ed7f97902bb2bc72cfb95f732400f4fa976fd2e62/feedparser_sgmllib-2.1.0.tar.gz"
-    sha256 "61facf2918c4389b5b00714f76c5e03431ffcd94cd1f51d657edd6cd7c396579"
+    url "https://files.pythonhosted.org/packages/9a/5c/1f9673805e0bc05b9e2fb8efbf4e55a7b506bab571709e08d2f04db138a0/feedparser_sgmllib-2.2.0.tar.gz"
+    sha256 "531a9eb2ad4d91e4a7bfebd1bdfbba7d46b72ee54a787d55cc435cdc2c459545"
   end
 
   resource "flask" do
@@ -219,8 +221,8 @@ class Flexget < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "markupsafe" do
@@ -239,8 +241,8 @@ class Flexget < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pendulum" do
@@ -264,18 +266,18 @@ class Flexget < Formula
   end
 
   resource "pydantic" do
-    url "https://files.pythonhosted.org/packages/b4/fc/1203d011145c98ddce3cd2f505bb54375ef8d43223053df6bfcf3c746f46/pydantic-2.14.3.tar.gz"
-    sha256 "1054f237f4d4733e5a30e1e2333bd33a2004ab9ab1510bd053a9a31bb48e232d"
+    url "https://files.pythonhosted.org/packages/8e/25/3ec212432a6031b65f043eaca9c820ddf87c0d0aa330023e64f79fcb5db6/pydantic-2.14.4.tar.gz"
+    sha256 "7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba"
   end
 
   resource "pydantic-core" do
-    url "https://files.pythonhosted.org/packages/9c/0f/34f9ce4ba701dd0b815033ef94d99b56f66200e578ee6052aa3ac26f064e/pydantic_core-2.50.4.tar.gz"
-    sha256 "aead3b74b68396bf0feab5d57e050b730ded7df55853c1e048a87e00aaf033c6"
+    url "https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz"
+    sha256 "1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d"
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pynzb" do
@@ -284,8 +286,8 @@ class Flexget < Formula
   end
 
   resource "pyparsing" do
-    url "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz"
-    sha256 "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36"
+    url "https://files.pythonhosted.org/packages/c7/e0/19c8f1e51bdf2c0d288cf7a626aaec489fe1f523510b9a2844bbbc36b74e/pyparsing-3.3.4.tar.gz"
+    sha256 "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
   end
 
   resource "pyrss2gen" do
@@ -299,13 +301,13 @@ class Flexget < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "rebulk" do
-    url "https://files.pythonhosted.org/packages/95/7e/284e071fbf6dbd3c760c898b2c19cd9e6cb78452cd83ae6bf6363d8ea908/rebulk-6.0.2.tar.gz"
-    sha256 "91d792483690aeb249bb56b3357598dd658f0f533066680db8c3e1b6f7dc8929"
+    url "https://files.pythonhosted.org/packages/93/d4/a041d65c18d50b3784b5611c9c8f126a1aed93e9c91db2a762f2d40edea6/rebulk-6.0.6.tar.gz"
+    sha256 "8333be38080cd12154c3bc38ba3776e237b996187fc6def1c929e7ac8c358771"
   end
 
   resource "referencing" do
@@ -344,13 +346,13 @@ class Flexget < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/1f/52/ee5646b65d98a252e807ccc37725363942372a4113072e0bce7ed22f8b84/soupsieve-4.1.1.tar.gz"
-    sha256 "b296bd2d2f65b1a78149f3d7bf6736a147d2c9e2dfbde0e4404639d748a02e03"
+    url "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz"
+    sha256 "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290"
   end
 
   resource "sqlalchemy" do
-    url "https://files.pythonhosted.org/packages/9c/e7/2855174facf54a83b4fa3eddcece3631c6bdae43605dacd69cc3b6794319/sqlalchemy-2.1.8.tar.gz"
-    sha256 "8bc4081dd7c17c073f2384ad0f5ee968e63b43507b2e024a3523c000a06d70da"
+    url "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz"
+    sha256 "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
   end
 
   resource "tempora" do
@@ -364,8 +366,8 @@ class Flexget < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/6c/aa/0de7986aa1fa856adb961c67345189b97d13f6e250b34ba68884df865f07/typer-0.29.1.tar.gz"
-    sha256 "ab6eb3880bf67ce96147734717f9ec333c06f66e361f3ea947d0be43da39f242"
+    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
+    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
   end
 
   resource "typer-slim" do
@@ -418,13 +420,38 @@ class Flexget < Formula
     sha256 "70392c0fff39459d7f55d0211151401e79e76fcc6e2c22b61add62900359c7c1"
   end
 
+  resource "webui-v1" do
+    url "https://github.com/Flexget/Flexget/releases/download/v3.0.6/webui_v1.zip"
+    sha256 "c9416e2e3f28bb222ec6da5aa67f0ad34bdd0418647de0c3dcdeb1dd5ea29533"
+
+    livecheck do
+      skip "No longer updated"
+    end
+  end
+
+  resource "webui-v2" do
+    url "https://github.com/Flexget/webui/releases/download/2.0.29/dist.zip"
+    sha256 "e6c65b0af8b0ccb54ad401e2e53861058845759cedd99c67bd3e554e665b1964"
+
+    livecheck do
+      url :url
+      strategy :github_latest
+    end
+  end
+
+  allow_network_access! :build
+
   def install
-    ENV["BUNDLE_WEBUI"] = "true"
+    ENV["BUNDLE_WEBUI_MODE"] = "local"
     ENV["IMPERSONATE_BUILD_DIR"] = formula_opt_lib("curl-impersonate")
     ENV["IMPERSONATE_LINK_TYPE"] = "dynamic"
     # `pendulum` builds a PyO3 extension through maturin.
     ENV.append_to_rustflags "-C link-arg=-Wl,-undefined,dynamic_lookup" if OS.mac?
-    virtualenv_install_with_resources
+
+    resource("webui-v1").stage buildpath/"flexget/ui/v1/app"
+    resource("webui-v2").stage buildpath/"flexget/ui/v2/dist"
+
+    virtualenv_install_with_resources without: %w[webui-v1 webui-v2]
   end
 
   service do
@@ -448,8 +475,12 @@ class Flexget < Formula
     YAML
     system bin/"flexget", "-c", testpath/"config.yml", "check"
 
+    site_packages = libexec/Language::Python.site_packages(python3)
+    assert_path_exists site_packages/"flexget/ui/v1/app/app.html"
+    assert_path_exists site_packages/"flexget/ui/v2/dist/index.html"
+
     require "utils/linkage"
-    curl_cffi = (libexec/Language::Python.site_packages(python3)).glob("curl_cffi/_wrapper.abi3-*.so").first
+    curl_cffi = site_packages.glob("curl_cffi/_wrapper.abi3-*.so").first
     curl_impersonate = formula_opt_lib("curl-impersonate")/shared_library("libcurl-impersonate")
     assert Utils.binary_linked_to_library?(curl_cffi, curl_impersonate), "Missing linkage to curl-impersonate!"
   end

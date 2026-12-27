@@ -1,17 +1,18 @@
 class Fastly < Formula
   desc "Build, deploy and configure Fastly services"
   homepage "https://www.fastly.com/documentation/reference/cli/"
-  url "https://github.com/fastly/cli/archive/refs/tags/v17.2.0.tar.gz"
-  sha256 "9814c0990a68142fbf2e50007eecdd17be368d0dee2b636ca060311a0af6067e"
+  url "https://github.com/fastly/cli/archive/refs/tags/v18.0.0.tar.gz"
+  sha256 "babbd2f2d752c1ee7c0dcc7aa4b309e27e286fb6acad8affc07f24247f2270ac"
   license "Apache-2.0"
   head "https://github.com/fastly/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de8332030c88f1e9cdc3828f7fa8155bee764a5cbb5aefed11e1582227e6be2c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de8332030c88f1e9cdc3828f7fa8155bee764a5cbb5aefed11e1582227e6be2c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de8332030c88f1e9cdc3828f7fa8155bee764a5cbb5aefed11e1582227e6be2c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "61bd4c302b42e275aadca298ab2ec63cdc7129a46b3ece548d28e20d1c7d3059"
-    sha256 cellar: :any,                 x86_64_linux:      "240bebe5f16ca2509f016cbc582b90df603a719c8c3682bce741c68a6d9e64bd"
+    manifest_sha256 "5f9385adfd4ac1b099bb283e5762ed6dfc1bbfb48d6d2abb53e320a46842621a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3f8c0feecf632b5c6ca230393f372a0fededdd1c8f081adaaa7718b7c8058de1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f8c0feecf632b5c6ca230393f372a0fededdd1c8f081adaaa7718b7c8058de1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f8c0feecf632b5c6ca230393f372a0fededdd1c8f081adaaa7718b7c8058de1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e8091bc2df6811079dd9b1123a69ee1c671f545b43f45d2d9af394e0d32d106"
+    sha256 cellar: :any,                 x86_64_linux:      "fd050445c0bf0a772b4f205a7aa09dc78d18be3148e9668d9c33cb6aedb51328"
   end
 
   depends_on "go" => :build

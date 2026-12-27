@@ -8,10 +8,13 @@ class Willgit < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "be7f5c875c8561a191f475b0cac4538a19134156c28cb0a8a2ca7677ab3141b5"
     sha256 cellar: :any_skip_relocation, all: "50393beba0d169140488b806a2b4635dbd02a81f93bddb654e367f040b57f570"
   end
 
   uses_from_macos "ruby"
+
+  deny_network_access!
 
   def install
     prefix.install "bin"

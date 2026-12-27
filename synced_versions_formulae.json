@@ -42,6 +42,7 @@
   ["libnghttp2", "nghttp2"],
   ["libngspice", "ngspice"],
   ["libnice", "libnice-gstreamer"],
+  ["libselinux", "libsepol"],
   ["libtorrent-rakshasa", "rtorrent"],
   ["lima", "lima-additional-guestagents"],
   ["llvm", "lld", "lldb", "flang", "wasi-runtimes"],

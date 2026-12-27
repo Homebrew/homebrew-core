@@ -1,18 +1,18 @@
 class D2 < Formula
   desc "Modern diagram scripting language that turns text to diagrams"
   homepage "https://d2lang.com/"
-  url "https://github.com/d2lang/d2/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "1256ad3907bceb4fcee7ed40d17c5726f8b602eea900e94500ba3352e96febbc"
+  url "https://github.com/d2lang/d2/archive/refs/tags/v0.12.1.tar.gz"
+  sha256 "adce18e2ed3e86152ef17a0b512e0fe4bd059fff5231368bfbd9fb9f9b5c5abe"
   license "MPL-2.0"
   head "https://github.com/d2lang/d2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fff1255d00f1dbd66353d680b440f697677dfb68c54a93fea271118fec73c83f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fff1255d00f1dbd66353d680b440f697677dfb68c54a93fea271118fec73c83f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fff1255d00f1dbd66353d680b440f697677dfb68c54a93fea271118fec73c83f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "fff1255d00f1dbd66353d680b440f697677dfb68c54a93fea271118fec73c83f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "29e91a66c47fe0e014a50843b2d09ba767e30e2caf08d51f2f18e40dc2938b99"
-    sha256 cellar: :any,                 x86_64_linux:      "f8783a842cb964680aad7dfaa26aba87095ad389d9932b08d68ee1487fc5ea3d"
+    manifest_sha256 "a44fb4d9d6f2ddff939da0d69c8ef804e3c1d3935ccbfa8bf71ba1af8730e711"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "94af50a05b6cb8282db822e1e595f10dfc6ca415d98ecae65546eebcce7792e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94af50a05b6cb8282db822e1e595f10dfc6ca415d98ecae65546eebcce7792e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "94af50a05b6cb8282db822e1e595f10dfc6ca415d98ecae65546eebcce7792e0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fa49d7935d3a14cef69dba5b2b7a53a9f55167b302e0db0f4410f984cbfdbd3c"
+    sha256 cellar: :any,                 x86_64_linux:      "1789ca0b9cf73ade624cee61642c2f4b248613ec37895bf0fe59128bc17dee9d"
   end
 
   depends_on "go" => :build

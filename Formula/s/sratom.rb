@@ -12,6 +12,7 @@ class Sratom < Formula
   end
 
   bottle do
+    manifest_sha256 "08bdcce1ca2c193f78db9fb1ba88ec6fe10b4fe46d21ac11ca8ac28c122e5550"
     sha256 cellar: :any, arm64_golden_gate: "3045cf52efef3a70422c11c3e0720e6f13bb1e71005c1337f58e4397f5d864c9"
     sha256 cellar: :any, arm64_tahoe:       "44de40b23201133a3e6186c80df57447648e7384b1f25855651b19cd6feec9b3"
     sha256 cellar: :any, arm64_sequoia:     "00eb48d6d7b4806436f5b5643bee8a27d53e34258e2499e47c6f8df54736def8"
@@ -27,6 +28,8 @@ class Sratom < Formula
   depends_on "lv2"
   depends_on "serd"
   depends_on "sord"
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dtests=disabled", *std_meson_args

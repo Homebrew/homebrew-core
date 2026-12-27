@@ -7,6 +7,7 @@ class Emqx < Formula
   revision 1
 
   bottle do
+    manifest_sha256 "748a9baa95168187fbf32d88646c8ebd2c651d7230993fe01f08bbf2783194aa"
     sha256 cellar: :any, arm64_golden_gate: "3aee423290d705a6278a2a408b967c30bb06f462a8fc4c5ff477d2282fa01b43"
     sha256 cellar: :any, arm64_tahoe:       "079191e3f9d1772bfef9e622545ae4efb7774e28c839708a26550df9e273a5e9"
     sha256 cellar: :any, arm64_sequoia:     "a326711e60e87d6b5d1d286ec79715715e6cd3cc6c9fc88df4544c944985b0a2"
@@ -40,6 +41,8 @@ class Emqx < Formula
   end
 
   conflicts_with "cassandra", because: "both install `nodetool` binaries"
+
+  allow_network_access! [:build, :test]
 
   def install
     # Workaround for cmake version 4

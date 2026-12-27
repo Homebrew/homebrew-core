@@ -12,6 +12,7 @@ class Asciidoc < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "630c530136c3acea91f13420d937f905b0afeb5fabf0f164740a02794469a395"
     sha256 cellar: :any_skip_relocation, all: "7855ebed76e3eb32109ab72cf0013683ef9a34213b8c7dc7aab9b7141db99067"
   end
 

@@ -13,6 +13,7 @@ class Openiked < Formula
   end
 
   bottle do
+    manifest_sha256 "c853e2d522345c0cb9c9cb4330afdd78cacf79bb56ceec394b7ce64accec1fac"
     sha256               arm64_golden_gate: "33bcb994c40956c0140f65381acad67ffdff557806bf3cd322bfa14f111d49d3"
     sha256               arm64_tahoe:       "4d2f7d979b3d054e50191123d8bd20d83339b9ff3a64f57d20dde48113ca57ec"
     sha256               arm64_sequoia:     "9ff8004892fc3038ba5a93f414d6744c83744afe218cbd7d667edfb932d3e733"
@@ -25,6 +26,8 @@ class Openiked < Formula
   depends_on "openssl@4"
 
   uses_from_macos "bison"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

@@ -10,6 +10,7 @@ class QuartzWm < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
+    manifest_sha256 "c62e141f1ebd8b95b70caa448047915a4d712efcefd1357645b0e16fdd56ee32"
     sha256 cellar: :any, arm64_golden_gate: "5c45dff67907359874750e33ae7dc8d03cbacb8d4da83173fe5362dcf0ab8ce9"
     sha256 cellar: :any, arm64_tahoe:       "06ea0e9f6b34bc42af50738f3d878afd8cd0ebbf1cb5df938fdd8b1295e9c965"
     sha256 cellar: :any, arm64_sequoia:     "4c47db2f95f422bf84be4900c8ed90c96f5337a34c0a6279f524b618671c2425"
@@ -42,15 +43,19 @@ class QuartzWm < Formula
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"
-    system "./configure", "--with-bundle-id-prefix=#{Formula["xinit"].plist_name.chomp ".startx"}",
+    bundle_id_prefix = Formula["xinit"].plist_name.chomp ".startx"
+    system "./configure", "--with-bundle-id-prefix=#{bundle_id_prefix}",
                           *std_configure_args.reject { |s| s["--disable-debug"] }
     system "make", "install"
   end
 
   test do
-    spawn formula_opt_bin("xorg-server")/"Xvfb", ":1"
-    ENV["DISPLAY"] = ":1"
-    sleep 10
-    spawn bin/"quartz-wm"
+    with_test_process(formula_opt_bin("xorg-server")/"Xvfb", ":1") do
+      ENV["DISPLAY"] = ":1"
+      sleep 10
+      with_test_process(bin/"quartz-wm") do
+        sleep 2
+      end
+    end
   end
 end

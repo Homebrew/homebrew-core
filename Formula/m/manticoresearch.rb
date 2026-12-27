@@ -5,18 +5,18 @@ class Manticoresearch < Formula
     "GPL-3.0-or-later",
     { any_of: ["Unlicense", "MIT"] }, # uni-algo (our formula is too new)
   ]
-  revision 5
+  revision 2
   version_scheme 1
   head "https://github.com/manticoresoftware/manticoresearch.git", branch: "main"
 
   stable do
-    url "https://github.com/manticoresoftware/manticoresearch/archive/refs/tags/29.9.0.tar.gz"
-    sha256 "e1dc58dc671e74278a6ab5327c2fc666d75ae3ad6fbc59587f60376043f3cb4e"
+    url "https://github.com/manticoresoftware/manticoresearch/archive/refs/tags/32.1.3.tar.gz"
+    sha256 "3261be44aea2e8998a20602c2780dca96c1a00780b5115ca7a2535a9e9ed3e9f"
 
     resource "mcl" do
-      url "https://github.com/manticoresoftware/columnar/archive/cb282a2442d2d51349fbea67cda97c2dda37f0bd.tar.gz"
-      version "cb282a2442d2d51349fbea67cda97c2dda37f0bd"
-      sha256 "5d444222405c00ce21f3a360e5983b140247f43b18c7f01b85d4b564e87a8432"
+      url "https://github.com/manticoresoftware/columnar/archive/12f86b4299dcef1495972838b76931bf46e4426f.tar.gz"
+      version "12f86b4299dcef1495972838b76931bf46e4426f"
+      sha256 "54c4e48e283280eabbe664627bd6d1cb07306e6a8bf3fe9557dc366f1a9213f0"
 
       livecheck do
         url "https://api.github.com/repos/manticoresoftware/manticoresearch/contents/mcl?ref=#{LATEST_VERSION}"
@@ -36,33 +36,33 @@ class Manticoresearch < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "c7364aec1efdf78ef4cc7943dea60529ace63c9a5ca36542fdfc520fa26fab44"
-    sha256 arm64_tahoe:       "d04bcd57e1bd737648cd3824af73f66f89178f0ffd4cfff1a62c01351872d822"
-    sha256 arm64_sequoia:     "9f29087c5e886454f9462ca5f275b1422d600b956c4636333d8186e448fee51c"
-    sha256 arm64_linux:       "d8198c1c6d9abff8204f96b3d0c6d4870882bdb0b014eb1916f6c8105c80895f"
-    sha256 x86_64_linux:      "66b240962a4ecc6ff7d3c6d6af0358033c7f36f2b944b01afec93b4f4f8b9c32"
+    manifest_sha256 "3648a2b5978435fa2b06d5e0bb12ee2d0f6e4dc166067ae6b2f651b20ee8b384"
+    sha256 arm64_golden_gate: "bdc090d42a81b144fd14363f2f9edda3bc928a6f8c4c2769f4ae0799ac0212c2"
+    sha256 arm64_tahoe:       "9dc3095fe1217dfa503995b4cac2b38f0cf9c16cb6e5412e41408a64b69b5450"
+    sha256 arm64_sequoia:     "18bec75339184e264f162102143df5c6342b104710aa43f19c428ccf9bd6ba3f"
+    sha256 arm64_linux:       "a2af636f5d34b801012f0df069a0dffbfed6ae0f8634b9da999c050bcef26a8d"
+    sha256 x86_64_linux:      "887c808cc5ea2ae52ea0a9b1a78c8a066c22cb56755afc6ad8297ebe7e1e2252"
   end
 
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
   depends_on "snowball" => :build # for libstemmer.a
 
-  # NOTE: `libpq`, `mariadb-connector-c`, `unixodbc` and `zstd` are dynamically loaded rather than linked
   depends_on "boost"
   depends_on "cctz"
   depends_on "croaring"
   depends_on "icu4c@79"
-  depends_on "libpq"
-  depends_on "mariadb-connector-c"
+  depends_on "libpq" => :no_linkage
+  depends_on "mariadb-connector-c" => :no_linkage
   depends_on "openssl@4"
   depends_on "re2"
-  depends_on "unixodbc"
+  depends_on "unixodbc" => :no_linkage
   depends_on "xxhash"
-  depends_on "zstd"
+  depends_on "zstd" => :no_linkage
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
-  uses_from_macos "expat"
+  uses_from_macos "expat" => :no_linkage
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -78,12 +78,7 @@ class Manticoresearch < Formula
     end
   end
 
-  # Workarounds for building with Boost 1.89+ and GCC, until fixed upstream:
-  # - searchdbuddy: include Boost.Process v1 environment header
-  #   (`<boost/process.hpp>` now pulls Process v2 where `environment` is a namespace)
-  #   TODO: Remove in the next release.
-  # - sortergroup: drop redundant `using` that GCC rejects as private
-  # - searchdssl: support OpenSSL 4
+  # Workaround to support OpenSSL 4 until fixed upstream
   patch :DATA
 
   allow_network_access! :test
@@ -98,12 +93,12 @@ class Manticoresearch < Formula
       ENV.append_path "CMAKE_PREFIX_PATH", buildpath/"uni-algo"
     end
 
-    # Avoid statically linking to boost
+    # Avoid statically linking to boost and openssl
     inreplace "src/CMakeLists.txt", "set ( Boost_USE_STATIC_LIBS ON )", "set ( Boost_USE_STATIC_LIBS OFF )"
+    inreplace "CMakeLists.txt", "set ( OPENSSL_USE_STATIC_LIBS ON )", "set ( OPENSSL_USE_STATIC_LIBS OFF )"
 
-    ENV["ICU_ROOT"] = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                          .to_formula.opt_prefix.to_s
-    ENV["OPENSSL_ROOT_DIR"] = formula_opt_prefix("openssl@4").to_s
+    ENV["ICU_ROOT"] = dep("icu4c").opt_prefix.to_s
+    ENV["OPENSSL_ROOT_DIR"] = dep("openssl").opt_prefix.to_s
     ENV["PostgreSQL_ROOT"] = formula_opt_prefix("libpq").to_s
 
     args = %W[
@@ -118,7 +113,7 @@ class Manticoresearch < Formula
       -DCMAKE_REQUIRE_FIND_PACKAGE_stemmer=ON
       -DCMAKE_REQUIRE_FIND_PACKAGE_xxHash=ON
       -DMYSQL_CONFIG_EXECUTABLE=#{formula_opt_bin("mariadb-connector-c")}/mariadb_config
-      -DRE2_LIBRARY=#{formula_opt_lib("re2")/shared_library("libre2")}
+      -DRE2_LIBRARY=#{formula_opt_lib("re2")}/#{shared_library("libre2")}
       -DWITH_GALERA=OFF
       -DWITH_JIEBA=OFF
       -DWITH_ICU_FORCE_STATIC=OFF
@@ -167,8 +162,7 @@ class Manticoresearch < Formula
       response
     end
 
-    pid = spawn bin/"searchd", "--config", testpath/"manticore.conf", "--nodetach"
-    begin
+    with_test_process(bin/"searchd", "--config", testpath/"manticore.conf", "--nodetach") do
       query.call("SHOW TABLES", retry_connection: true)
       query.call("CREATE TABLE abi_test(body text, group_id uint)")
       query.call("INSERT INTO abi_test(id,body,group_id) VALUES" \
@@ -176,38 +170,11 @@ class Manticoresearch < Formula
       matches = query.call("SELECT id FROM abi_test WHERE MATCH('bitmap') AND group_id=7")
       assert_equal [{ "id" => 1 }], matches.fetch("data")
       assert_empty query.call("SELECT id FROM abi_test WHERE MATCH('bitmap') AND group_id=8").fetch("data")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end
 
 __END__
-diff --git a/src/searchdbuddy.cpp b/src/searchdbuddy.cpp
-index 39985f6..9c83062 100644
---- a/src/searchdbuddy.cpp
-+++ b/src/searchdbuddy.cpp
-@@ -24,6 +24,7 @@
- #include <boost/process/v1/error.hpp>
- #include <boost/process/v1/handles.hpp>
- #include <boost/process/v1/io.hpp>
-+#include <boost/process/v1/env.hpp>
- #else
- #include <boost/process.hpp>
- #endif
-diff --git a/src/sortergroup.cpp b/src/sortergroup.cpp
-index 13c4feb..d1f91ad 100644
---- a/src/sortergroup.cpp
-+++ b/src/sortergroup.cpp
-@@ -347,7 +347,6 @@ protected:
- 	using BaseGroupSorter_c::AggrSetup;
- 	using BaseGroupSorter_c::AggrUpdate;
- 	using BaseGroupSorter_c::AggrUngroup;
--	using BaseGroupSorter_c::AggrDiscard;
- 
- 	using CSphMatchQueueTraits::m_iSize;
- 	using CSphMatchQueueTraits::m_dData;
 diff --git a/src/searchdssl.cpp b/src/searchdssl.cpp
 index 5d947f949..7a270d97d 100644
 --- a/src/searchdssl.cpp

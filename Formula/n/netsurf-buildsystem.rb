@@ -14,8 +14,11 @@ class NetsurfBuildsystem < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "db386c5448e886fa592c2e4902ba60cd90e9b75e158aadb3df0560502b701fa2"
     sha256 cellar: :any_skip_relocation, all: "7698443194711b12a21395fe67c378a2d9cb323ace8f590cfeb79ff730c2ed98"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"

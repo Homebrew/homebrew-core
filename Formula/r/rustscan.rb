@@ -1,8 +1,8 @@
 class Rustscan < Formula
   desc "Modern Day Portscanner"
   homepage "https://github.com/bee-san/RustScan"
-  url "https://github.com/bee-san/RustScan/archive/refs/tags/2.4.1.tar.gz"
-  sha256 "fa99c18a12d4c0939ab69ddb84ef7b85a1ea01d8fc86df227449d89473531765"
+  url "https://github.com/bee-san/RustScan/archive/refs/tags/4.0.1.tar.gz"
+  sha256 "cee8128152cbed0c342c1f8da650e6059d13499329e66031769a30a6be1215f6"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,15 +11,12 @@ class Rustscan < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f80bc29149655a25d29608023319491ec229d3a0d5ff3c7d9e227def273a28a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "920f4b2a297025ca7b330f4366ef530a2ce9b23de84e9a901de47e7cfd59969e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50ebbe3662730650662c6f4438c06b70c8bf4c635975ecf3bcf9e081a7862af4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "374f2c989048d26672eb6316f1808fa77a10dfdf11bc9cc84e34a3c790b70b19"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "ad0ca15324e8701793117ae68b6846a0b9551acacece068a1525c4ff997112ea"
-    sha256 cellar: :any_skip_relocation, sonoma:            "86a8d2a183f5bec85dc8c40acb58fc9931bb4fcf9e63d3f7fc271d490e5a7f34"
-    sha256 cellar: :any_skip_relocation, ventura:           "e2e7f59265f5f1acfbdd4dceea11a4b13cd01fec43ede709efe986640674436a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6e51bf6ded5a5d7091c433bc5e6532ed8bc08a1792e7fbc3cf2f9cf7b23ede3e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "045f1455224bee1648c5024d83de72ca209ef19e4784adb2bd5d479bef875bf0"
+    manifest_sha256 "40e64de6fcb91417ba6bd2ee29c8171d6b10dddf7da1d1b0240adaeaa61f7af8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "38a953d58e70f866b4342ad56f5fcd3b82937f51123d01e7a385591d96ed451b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "143d9160ef7ec350772d03bec070a2bc59838484b0aa621867c082fe9040e04c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "963c4faced555a4a5fd42d147aaea440767f1b5e076381b5edc6362e7251f9b4"
+    sha256 cellar: :any,                 arm64_linux:       "8e6717d47066e58ce280d2b6ee2365d43860a33b336a5222ce204f66ea3e0c1c"
+    sha256 cellar: :any,                 x86_64_linux:      "1dcd29ab61fecd044dde95c7c4e2a8884c72dc76d0f2fa6ad26a79c3450d2a40"
   end
 
   depends_on "rust" => :build

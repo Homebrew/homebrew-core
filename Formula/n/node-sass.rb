@@ -1,19 +1,22 @@
 class NodeSass < Formula
   desc "JavaScript implementation of a Sass compiler"
   homepage "https://github.com/sass/dart-sass"
-  url "https://registry.npmjs.org/sass/-/sass-1.108.2.tgz"
-  sha256 "a3398fa194c3379174bac6650bdaad077d1fbe71c4e58e817b2e213d1479bbfe"
+  url "https://registry.npmjs.org/sass/-/sass-2.3.0.tgz"
+  sha256 "900582d0dad6b9c2e0fa748613020cb116d049ea62ff609c3b2d4699432147e9"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d1b408f58a58a335533eb34281096b00fc312c9f6eff3adda61697aeee5ebb05"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1b408f58a58a335533eb34281096b00fc312c9f6eff3adda61697aeee5ebb05"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d1b408f58a58a335533eb34281096b00fc312c9f6eff3adda61697aeee5ebb05"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "74f62a40156b30dd43d3aadd7c4e46ef2c300aa11cc23ea7a9bfc6dbfde1ca37"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "726401a21f98721530b79281dc11557e00daf84b109e5c6b9aead6584889f54f"
+    manifest_sha256 "1d5571b46faf6e0d58bee156a9ae6743824d80288ec394cf670fd3f95b3527c2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "20b5ad57d86fdfe7cf7faba602ffd721012fd55ebfb960da31d274bf29cb3eb2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20b5ad57d86fdfe7cf7faba602ffd721012fd55ebfb960da31d274bf29cb3eb2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "20b5ad57d86fdfe7cf7faba602ffd721012fd55ebfb960da31d274bf29cb3eb2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e36f2ec9b55f2523d4e149ccc245e6562ca48a6e8b39eb7ac73bf26f703c4f20"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4c92fc5061354a1437dca195c1ed72cc285b73a3ddb97e9109c95fa0371f071b"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

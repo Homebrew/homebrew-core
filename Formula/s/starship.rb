@@ -1,17 +1,18 @@
 class Starship < Formula
   desc "Cross-shell prompt for astronauts"
   homepage "https://starship.rs/"
-  url "https://github.com/starship/starship/archive/refs/tags/v1.27.0.tar.gz"
-  sha256 "f1887ffa88a7ba437d2932501794047e28d03387996f7d1c364631c053cffc44"
+  url "https://github.com/starship/starship/archive/refs/tags/v1.28.1.tar.gz"
+  sha256 "5594f98715739cd399f5ffccedafe1ae3b159985d8bcd6cbc73ccf7e1b2c2c34"
   license "ISC"
   head "https://github.com/starship/starship.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ce4d6a7171702002de9de0c1f0f2cbbf6e46e8b627882bd097be51bda2261c8e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5596b44bbc5d3fd3a0d117cffeeb2e5b7710855c9e768541c11ef0f594986d13"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bbaae04855d3a75553209921f69ef49e401a4065542a20989e8239e1cb4f9bc7"
-    sha256 cellar: :any,                 arm64_linux:       "6b2b9ee48edce6eb4076c3437d81cea3f0714db3e3aa0ad7700ba834a655b0e9"
-    sha256 cellar: :any,                 x86_64_linux:      "bdb4bfbe8fe61023916c87649f7fd1c2d7320cccbee35db1d2d4bd5c982381ab"
+    manifest_sha256 "40aee4ce6522c53c6fe0cabeb2da48ed4d6de6336cf170c52b77558261089ebd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6c42a1ae43b3904146099507a20e718b738b7737daaff49f82d86e736c3c11a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3370fc5f43fcc996d65f17c488b2d77000ca6445a0e61013ee160f325f11d06f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b607cb377f9acc4864aaf364cd5e17419510553a86737f556a1fd52e67536048"
+    sha256 cellar: :any,                 arm64_linux:       "fe40748ffb33e77d2015fa18020ca9e38570aa3fc6c346b7c4a1415458a7a45f"
+    sha256 cellar: :any,                 x86_64_linux:      "b80db4cb4723845ce7fb98abce43c33121fc1827ae52c26c84ee553e3d3924f9"
   end
 
   depends_on "cmake" => :build

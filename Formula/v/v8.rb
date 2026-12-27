@@ -3,8 +3,8 @@ class V8 < Formula
   homepage "https://v8.dev/docs"
   # Track V8 version from Chrome stable: https://chromiumdash.appspot.com/releases?platform=Mac
   # Check `brew livecheck --resources v8` for any resource updates
-  url "https://github.com/v8/v8/archive/refs/tags/15.8.62.31.tar.gz"
-  sha256 "9492e7f62ead8e6fe9af154d551191598365b8f4dc0d7bc9d57839ee63e3ab06"
+  url "https://github.com/v8/v8/archive/refs/tags/16.0.141.27.tar.gz"
+  sha256 "5404d96937279ca3b933aa025822e0a6c637ad93f90f6be4fc83ba689dd50c4b"
   license "BSD-3-Clause"
 
   livecheck do
@@ -24,11 +24,12 @@ class V8 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "ed4843dbd2994d0ce489d4b9b78405aa686a4909c64c98e955588def3008922f"
-    sha256 cellar: :any, arm64_tahoe:       "e5e063358d860d8c55fa4181a5dc49a9beba20216436aaed2864bd7fcfd84879"
-    sha256 cellar: :any, arm64_sequoia:     "62b8a3f31cdb12f311038151aa197a17297aba0e5aa2fbe8b8f142b79bd1405a"
-    sha256 cellar: :any, arm64_linux:       "7a1502114c6cb5c5277e23f48621c14eb93bfa37475d7489c88b9f056765ce29"
-    sha256 cellar: :any, x86_64_linux:      "978088b516f4afecff7b9a4f49fe065f22f88a0aa819199c88c9855a83c3c608"
+    manifest_sha256 "41d804c49fd6e4c5329d19691c5e44781b73f1ef17d85e8b90e29d091f3e7fc0"
+    sha256 cellar: :any, arm64_golden_gate: "8c8e23bec3a53fe7a5b7b9c17ae5bba1ceb0512a140b7a460c787efb20dc313d"
+    sha256 cellar: :any, arm64_tahoe:       "724a047976eeb4ebb4dad0c5fea9293b11df1297b21c3165f00c3c4715267958"
+    sha256 cellar: :any, arm64_sequoia:     "caf6c08eb0c8353b72b6e2e7947331d385815e039090048f5f0180d310d24379"
+    sha256 cellar: :any, arm64_linux:       "92a3b21545d470621d904618f322da4fe419ee92f99880ee4bebcfd386a87cd6"
+    sha256 cellar: :any, x86_64_linux:      "56c980a27f1395f509cc47194536a4e9cc6222e8f2e089d1580a923c64888edf"
   end
 
   depends_on "llvm" => :build
@@ -58,45 +59,56 @@ class V8 < Formula
   # e.g. for CIPD dependency gn: https://chromium.googlesource.com/v8/v8.git/+/refs/tags/<version>/DEPS#99
   resource "gn" do
     url "https://gn.googlesource.com/gn.git",
-        revision: "938087829fcbcc8fd87835ee301dd522c7637685"
-    version "938087829fcbcc8fd87835ee301dd522c7637685"
+        revision: "5471d5170db5af2d4254ee982a969a06a460aedb"
+    version "5471d5170db5af2d4254ee982a969a06a460aedb"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(/["']gn_version["']:\s*["']git_revision:([0-9a-f]+)["']/i)
+      regex(/["']gn_version["']:\s*["']git_revision:(\h+)["']/i)
     end
   end
 
   resource "build" do
     url "https://chromium.googlesource.com/chromium/src/build.git",
-        revision: "0c1bea50d7016e2c9ca0c736765025d8f2284898"
-    version "0c1bea50d7016e2c9ca0c736765025d8f2284898"
+        revision: "0e7665318ab25500acb6694530da656387a5b9e8"
+    version "0e7665318ab25500acb6694530da656387a5b9e8"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/chromium/src/build\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/chromium/src/build\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
   resource "buildtools" do
     url "https://chromium.googlesource.com/chromium/src/buildtools.git",
-        revision: "2f41b66d4857c8efbfcb2a350f159944f71dbf7e"
-    version "2f41b66d4857c8efbfcb2a350f159944f71dbf7e"
+        revision: "828c029ac3a096297bb43eab03549e904a5fe488"
+    version "828c029ac3a096297bb43eab03549e904a5fe488"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/chromium/src/buildtools\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/chromium/src/buildtools\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
   resource "third_party/abseil-cpp" do
     url "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git",
-        revision: "9a0a43cbad88a77703bd73093011a62bbe0a6740"
-    version "9a0a43cbad88a77703bd73093011a62bbe0a6740"
+        revision: "0ae72b8d8f558a4e711d087951c107033ddfcc45"
+    version "0ae72b8d8f558a4e711d087951c107033ddfcc45"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/chromium/src/third_party/abseil-cpp\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/chromium/src/third_party/abseil-cpp\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
+    end
+  end
+
+  resource "third_party/boringssl/src" do
+    url "https://boringssl.googlesource.com/boringssl.git",
+        revision: "a003590712db258f80de823b660ee788589c98cf"
+    version "a003590712db258f80de823b660ee788589c98cf"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
+      regex(%r{["']/boringssl\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
@@ -107,18 +119,18 @@ class V8 < Formula
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/external/github\.com/jk-jeon/dragonbox\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/external/github\.com/jk-jeon/dragonbox\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
   resource "third_party/fast_float/src" do
     url "https://chromium.googlesource.com/external/github.com/fastfloat/fast_float.git",
-        revision: "42f254836ee416ffcf2f4e6576260003ac33d48c"
-    version "42f254836ee416ffcf2f4e6576260003ac33d48c"
+        revision: "517e6b8e008341fc4ebf80cc709d8b51610a888e"
+    version "517e6b8e008341fc4ebf80cc709d8b51610a888e"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/external/github.com/fastfloat/fast_float\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/external/github.com/fastfloat/fast_float\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
@@ -129,18 +141,18 @@ class V8 < Formula
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/external/github.com/Maratyszcza/FP16\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/external/github.com/Maratyszcza/FP16\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
   resource "third_party/googletest/src" do
     url "https://chromium.googlesource.com/external/github.com/google/googletest.git",
-        revision: "0b656495436f57212be8700794a3d5fb14000c5f"
-    version "0b656495436f57212be8700794a3d5fb14000c5f"
+        revision: "29c6d63146d587e062217a5dfbbbaaedfab04f9e"
+    version "29c6d63146d587e062217a5dfbbbaaedfab04f9e"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/external/github.com/google/googletest\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/external/github.com/google/googletest\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
@@ -151,40 +163,40 @@ class V8 < Formula
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/external/github.com/google/highway\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/external/github.com/google/highway\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
   resource "third_party/icu" do
     url "https://chromium.googlesource.com/chromium/deps/icu.git",
-        revision: "2a51536dfb3b448bdf3dae70c782ea2879c90904"
-    version "2a51536dfb3b448bdf3dae70c782ea2879c90904"
+        revision: "d3c612f4414600bd06a68db89944df130b5bc248"
+    version "d3c612f4414600bd06a68db89944df130b5bc248"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/chromium/deps/icu\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/chromium/deps/icu\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
   resource "third_party/jinja2" do
     url "https://chromium.googlesource.com/chromium/src/third_party/jinja2.git",
-        revision: "c3027d884967773057bf74b957e3fea87e5df4d7"
-    version "c3027d884967773057bf74b957e3fea87e5df4d7"
+        revision: "fde3c16799bd5937e4f15aedc9037c89f96236b9"
+    version "fde3c16799bd5937e4f15aedc9037c89f96236b9"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/chromium/src/third_party/jinja2\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/chromium/src/third_party/jinja2\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
   resource "third_party/llvm-libc/src" do
     url "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git",
-        revision: "631cc29c6dde5bafcf4b22674af6ecad67147977"
-    version "631cc29c6dde5bafcf4b22674af6ecad67147977"
+        revision: "e729ea8b8892a6ad7274c685b5a20ac94a213d2f"
+    version "e729ea8b8892a6ad7274c685b5a20ac94a213d2f"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/external/github.com/llvm/llvm-project/libc\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/external/github.com/llvm/llvm-project/libc\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
@@ -195,18 +207,18 @@ class V8 < Formula
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/chromium/src/third_party/markupsafe\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/chromium/src/third_party/markupsafe\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
   resource "third_party/partition_alloc" do
     url "https://chromium.googlesource.com/chromium/src/base/allocator/partition_allocator.git",
-        revision: "566ebad54d97777c36615883259a9f9d2c106d37"
-    version "566ebad54d97777c36615883259a9f9d2c106d37"
+        revision: "808d505d06473f797f233cfbb3158939a3c52a3d"
+    version "808d505d06473f797f233cfbb3158939a3c52a3d"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(/["']partition_alloc_version["']:\s*["']([0-9a-f]+)["']/i)
+      regex(/["']partition_alloc_version["']:\s*["'](\h+)["']/i)
     end
   end
 
@@ -217,20 +229,22 @@ class V8 < Formula
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/chromium/src/third_party/simdutf["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/chromium/src/third_party/simdutf["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
 
   resource "third_party/zlib" do
     url "https://chromium.googlesource.com/chromium/src/third_party/zlib.git",
-        revision: "9f9f52c60a14e8e772fb561029ae0a121fef7609"
-    version "9f9f52c60a14e8e772fb561029ae0a121fef7609"
+        revision: "02826dbec8efeccfcd8960142c75fd704f0ddd03"
+    version "02826dbec8efeccfcd8960142c75fd704f0ddd03"
 
     livecheck do
       url "https://raw.githubusercontent.com/v8/v8/refs/tags/#{LATEST_VERSION}/DEPS"
-      regex(%r{["']/chromium/src/third_party/zlib\.git["']\s*\+\s*["']@["']\s*\+\s*["']([0-9a-f]+)["']}i)
+      regex(%r{["']/chromium/src/third_party/zlib\.git["']\s*\+\s*["']@["']\s*\+\s*["'](\h+)["']}i)
     end
   end
+
+  deny_network_access!
 
   def install
     resources.each { |r| r.stage(buildpath/r.name) }
@@ -239,6 +253,10 @@ class V8 < Formula
     # Remove when partition_alloc includes it.
     inreplace "third_party/partition_alloc/src/partition_alloc/internal_allocator_forward.h",
               "#include <new>\n", "#include <cstddef>\n#include <new>\n"
+
+    # `-fno-module-local-hints` is newer than the latest `llvm` release
+    # Remove when `llvm` includes https://github.com/llvm/llvm-project/pull/228074
+    inreplace "build/config/compiler/BUILD.gn", "cflags += [ \"-fno-module-local-hints\" ]", ""
 
     # Build gn from source and add it to the PATH
     cd "gn" do

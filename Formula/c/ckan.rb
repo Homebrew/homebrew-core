@@ -12,6 +12,7 @@ class Ckan < Formula
   end
 
   bottle do
+    manifest_sha256 "5964427b29752b81a65ba2327da7b173c6a1b080165d27f56a190bacbb986c0a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e82842b138c68f3bf99c799358d0a99453f558c2196c41172835b7ed76d1bfbf"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec6124396ab9a00b540e0b925643213a50be95c54b365f98247959622a0fd825"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef595601d00d07c7f0d4f765583a804e532f1336059e23b8eba6db18ef0addb1"
@@ -21,14 +22,23 @@ class Ckan < Formula
 
   depends_on "dotnet@10"
 
+  deny_network_access!
+
+  def fetch
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+    system "dotnet", "restore", "Cmdline/CKAN-cmdline.csproj", "--use-current-runtime"
+    system "sh", "build.sh", "Generate-GlobalAssemblyVersionInfo"
+  end
+
   def install
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
     # .NET's user-scoped named mutexes need a writable runtime directory on Linux.
     ENV["XDG_RUNTIME_DIR"] = buildpath
 
-    dotnet = deps.find { |d| d.name.match? Version.formula_optionally_versioned_regex(:dotnet) }.to_formula
+    dotnet = dep("dotnet").to_formula
     args = %W[
       --configuration Release
+      --disable-build-servers
       --framework net#{dotnet.version.major_minor}
       --no-self-contained
       --output #{libexec}

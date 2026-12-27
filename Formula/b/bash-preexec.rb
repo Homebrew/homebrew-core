@@ -7,6 +7,7 @@ class BashPreexec < Formula
   head "https://github.com/rcaloras/bash-preexec.git", branch: "master"
 
   bottle do
+    manifest_sha256 "d5e259127be2bad77218ece188223a85022fb45e1e9a16b9375fb4702f48a91d"
     sha256 cellar: :any_skip_relocation, all: "e11da546f75f80cdba63dafd4c9268d8e646e816e30bf2c254148744321fd326"
   end
 

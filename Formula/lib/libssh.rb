@@ -9,6 +9,7 @@ class Libssh < Formula
   head "https://git.libssh.org/projects/libssh.git", branch: "master"
 
   bottle do
+    manifest_sha256 "316b6bdf36d995645408e7d150407dd01ed046ca91c94fee01aecd62d1913f62"
     sha256 cellar: :any, arm64_golden_gate: "48110039ef444f383b5fab938dffbca01203784eafcf2a05135477cffef15751"
     sha256 cellar: :any, arm64_tahoe:       "37a64163e5cc0960e54354c4159aa32d1f89cab7f2c338d5efe202ecbc1d41a2"
     sha256 cellar: :any, arm64_sequoia:     "69507118740589ed52f4b4328694eeed6a07166527e001f0d43f9c6a86b09d1f"

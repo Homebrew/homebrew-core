@@ -1,15 +1,18 @@
 class Babel < Formula
   desc "Compiler for writing next generation JavaScript"
   homepage "https://babeljs.io/"
-  url "https://registry.npmjs.org/@babel/cli/-/cli-8.1.0.tgz"
-  sha256 "b7a1c775b4427d5023009da693c3176650dc42b52e6c6d9207befbe489845c6a"
+  url "https://registry.npmjs.org/@babel/cli/-/cli-8.1.8.tgz"
+  sha256 "8098dd721649c53c11bce5d678e1dba03afba28e4e7861e4a2ad69cc10bffcac"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "090a1a84098e6b1eb7072bdfbf73b7a8529f11fcf24c1a5779a37fcc17827a31"
+    manifest_sha256 "347bd39e074c95e2d8008fc658ffe73f09fc8e0336306509bd57e2eef8564a1e"
+    sha256 cellar: :any_skip_relocation, all: "e620f434d80b6069b1b2a2a350065a32300cf49c7b8cbe1746c7bb4f915a33fe"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

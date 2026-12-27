@@ -6,10 +6,13 @@ class NpmCheckUpdates < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "402adf3c521a1dad05c8971e1e86fb761bc857b696e14219695fda5380255685"
     sha256 cellar: :any_skip_relocation, all: "3adbd70d141159d4250b3df6948f95e4b07bee8ad8ae5db7c82cdb364f497ae6"
   end
 
   depends_on "node"
+
+  allow_network_access! :test
 
   def install
     system "npm", "install", *std_npm_args

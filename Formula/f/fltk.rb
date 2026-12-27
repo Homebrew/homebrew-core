@@ -12,6 +12,7 @@ class Fltk < Formula
   end
 
   bottle do
+    manifest_sha256 "fef5454516ee192771b6483b618bd67f68842dfea562a5471b83e266ef9f1f08"
     sha256 arm64_golden_gate: "3023f8abf48fa5341591cd5d022563c1f0e5650626dc65b472060567df49fb2f"
     sha256 arm64_tahoe:       "486b747ce5c87b2e0292feb5f9556090388f70ca4697d2ea5165c886f765ffc6"
     sha256 arm64_sequoia:     "9e50dae565ef381c5ea41fd176c1ece2190d8666983d745f4ad4d7efb86c8d4b"

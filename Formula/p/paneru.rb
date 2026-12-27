@@ -1,15 +1,16 @@
 class Paneru < Formula
   desc "Sliding, tiling window manager for MacOS"
   homepage "https://github.com/karinushka/paneru"
-  url "https://github.com/karinushka/paneru/archive/refs/tags/v0.5.3.tar.gz"
-  sha256 "ffa53f23244f6eb2d3a9d9df38b877dc95c73ad158d52606f965d8c6c0fead6d"
+  url "https://github.com/karinushka/paneru/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "eb4a223ced44aaf5e6daef19337bc4c45c258847b04ef4ee356a18780b018c2f"
   license "MIT"
   head "https://github.com/karinushka/paneru.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "54ffbd77293f75f08b2cc76533def8516cc86e75587ae27ae8b4dd2af28e6c74"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e171d0581bacd72af2a9e78d99912236063ce2ba19348223771799024eef3b9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c56213d0c7ef5559b23d6f6d947b30ef67aa44b98d79c4bdd384cb519ffc848b"
+    manifest_sha256 "e3c6ade27a5ecb42816d679fd3b7a369b389a2c912e42d564de834517c3c9bf6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "373db6a4412747457b3bb16d0e85b8e1c34ea7ff4889516c82ef7b7c3ec5fe65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39b96d971e52657ec298acb2d6f6099146bb540e7609ebe46ab2f0a16d9d74df"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "901242d86df29b028ba9f4a326c3b4b4651d58248e5ced9e8276f816bf073152"
   end
 
   depends_on "rust" => :build

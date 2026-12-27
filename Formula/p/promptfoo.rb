@@ -1,16 +1,17 @@
 class Promptfoo < Formula
   desc "Test your LLM app locally"
   homepage "https://promptfoo.dev/"
-  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.125.1.tgz"
-  sha256 "2db2ed847568f1e8f2f2391cb7cdfad901d20bf16a40f207933ad3c2ba0b49e9"
+  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.128.0.tgz"
+  sha256 "ea000ccdb429a93f0b8c38ab261c04534ce31a3c8870fa2aa4a89c69936498c4"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "a19ac4da839942c8ec93b1ac8ca058e7ff90a7bbd1cf86e4c10c798f71b6bb75"
-    sha256 cellar: :any, arm64_tahoe:       "cd2c07dac51238819838590e72e984629f02263732ee3abf44e16b2363ce21c6"
-    sha256 cellar: :any, arm64_sequoia:     "fddb12e665e21f9d315bd435d0f362ba9648a2e6f3331f1d5a13cc676f28f1a2"
-    sha256 cellar: :any, arm64_linux:       "300fd1b04277268966bd9522db102769b6f34db865d07769d100723bd88c27a6"
-    sha256 cellar: :any, x86_64_linux:      "516b2b3c337cc97b666bd1cf6dce8a7aabced393c7b27b11145a3c6e2aaac936"
+    manifest_sha256 "4e386962ac3998f0cb29cbda0a1af51f5791b77f11b7c09275ce6cd5396d304f"
+    sha256 cellar: :any, arm64_golden_gate: "db7e8a6a5ab283d6f5466834cef87f38169725ec56642e6ca3a8ae8daf732a15"
+    sha256 cellar: :any, arm64_tahoe:       "9d34f84b04a65b4546715d4ef8df56354ed6fc1b483bb4c6e3fabc252547a9a9"
+    sha256 cellar: :any, arm64_sequoia:     "e291ea58923e7d12d0dcb12d0710884f9e0afd34a8a77da7d6cf9a0fc59d3070"
+    sha256 cellar: :any, arm64_linux:       "191e44e4cf1c51a56916a77fb7c17d7c86c57e8de9aacd0bc912902b2cb02819"
+    sha256 cellar: :any, x86_64_linux:      "3db94039bcbc583db43ec907fbfc7c922ae47983ab2d791ccf9b740394c5a3c2"
   end
 
   depends_on "cmake" => :build # for `libsql-js` > `libsql-ffi`
@@ -27,21 +28,26 @@ class Promptfoo < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
+    resource("libsql-js").stage do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
     # NOTE: We need to disable optional dependencies to avoid proprietary @anthropic-ai/claude-agent-sdk;
     # however, npm global install seems to ignore `--omit` flags. To work around this, we perform a local
     # install and then symlink it using `brew link`.
-    (libexec/"promptfoo").install buildpath.children
-    cd libexec/"promptfoo" do
-      # openai 7.41+ declares a `google-auth-library <11` peer that conflicts with promptfoo's `^11`
-      inreplace "package.json", '"openai": "^7.20.0"', '"openai": "7.40.0"'
-      system "npm", "install", "--omit=dev", "--omit=optional", *std_npm_args(prefix: false)
+    system "npm", "install", "--omit=dev", "--omit=optional", *std_npm_args(prefix: false)
+  end
 
+  def install
+    (libexec/"promptfoo").install(buildpath.children - [Pathname(Dir.home)])
+    cd libexec/"promptfoo" do
       resource("libsql-js").stage do
         ENV.append_to_rustflags "--cfg tokio_unstable"
         system "cargo", "build", "--lib", "--release"
 
-        arch = Hardware::CPU.arm? ? "arm64" : "x64"
+        arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
         libsql_target = OS.mac? ? "darwin-#{arch}" : "linux-#{arch}-gnu"
         binding_dir = libexec/"promptfoo/node_modules/@libsql/#{libsql_target}"
 

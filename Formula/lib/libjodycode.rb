@@ -6,7 +6,15 @@ class Libjodycode < Formula
   license "MIT"
   compatibility_version 1
 
+  livecheck do
+    url "https://codeberg.org/api/v1/repos/jbruchon/libjodycode/releases"
+    strategy :json do |json|
+      json.filter_map { |tag| tag["tag_name"]&.delete_prefix("v") }
+    end
+  end
+
   bottle do
+    manifest_sha256 "801fbf33145ab77d9b0aafb60359581df7f4498ecde3b5e0f0743add3d24b5b6"
     sha256 cellar: :any, arm64_golden_gate: "83e23477ee5a814cd9f6801c5d8fcad6161ba6dc1d941cfb620474a25eaa9176"
     sha256 cellar: :any, arm64_tahoe:       "073330f62fd7c97addcf3b43fd146b401b9cc2801fc5fc44e7369f55f2b6c8af"
     sha256 cellar: :any, arm64_sequoia:     "2431749499aabc426faa6f7108f5eea6b5112ed9160cf32232dc4a8e3e9bc9ed"

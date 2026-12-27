@@ -7,6 +7,7 @@ class Rdap < Formula
   head "https://github.com/openrdap/rdap.git", branch: "main"
 
   bottle do
+    manifest_sha256 "beb7c130e02508dd0cbf608706a87cc458bbfc1ae9760070cb0e1335dd83d994"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b05cd27d41d07fad35309ea77f9968beff9872ab9e9ce51b062576a86b6dbef"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b05cd27d41d07fad35309ea77f9968beff9872ab9e9ce51b062576a86b6dbef"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b05cd27d41d07fad35309ea77f9968beff9872ab9e9ce51b062576a86b6dbef"

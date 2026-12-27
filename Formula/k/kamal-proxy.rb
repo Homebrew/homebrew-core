@@ -1,17 +1,18 @@
 class KamalProxy < Formula
   desc "Lightweight proxy server for Kamal"
   homepage "https://kamal-deploy.org/"
-  url "https://github.com/basecamp/kamal-proxy/archive/refs/tags/v0.10.3.tar.gz"
-  sha256 "ba763c06fd22e3ea4d7aaa26d8aac206727d266943fc3b444ff3d841d2074406"
+  url "https://github.com/basecamp/kamal-proxy/archive/refs/tags/v0.10.5.tar.gz"
+  sha256 "630a82c112601ca78cf03f009f815221874cbbfa7698caa37dd8ba689dddcacf"
   license "MIT"
   head "https://github.com/basecamp/kamal-proxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "63026d2b42f21e084f1091abbc818e6d5d995aa2068e71d9acf42cce21014849"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d79d7adaa53d99ac5431e58dd0ba36ef0fad8fe43d1743370ebc28063c89610"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f5cf6badd70cf2b2c8d83aff9a196b91ec02587a5de63e3b3bf211234c3883cb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2d489e49cf4ae97a4d2cf1563f26cf4014d5762f1c8a86b5e6980d4642b70d3a"
-    sha256 cellar: :any,                 x86_64_linux:      "25a95e5479021e2d405ca1e79c6affa61252693d7877f8d6c148c40d8005c7b7"
+    manifest_sha256 "c251bb5da6d04b4a95a898430c58cb970e5afe598533041b71408202b868e03d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "233989bb1a48d335fb5208c07afbd7b7b7578bd9fff30ea8bbe25a0d4e51130c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f18189168767f1751110369c503130a6631a7fbdcb8e57145014fe96ade7bc3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b0060fffb6c63adbe0cbfb9e133dad100cd9faa5f14131ee5e8e29033567d15a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0ff2690e57c2b1f3c6879da26d5df2b71a8f60d0fd7cc4acb428b5d1a7e147c4"
+    sha256 cellar: :any,                 x86_64_linux:      "171838f0407c2fee8883eea233c77b8eac2ba1ef1d1d568c4c219ce7e0a8ed06"
   end
 
   depends_on "go" => :build
@@ -31,16 +32,12 @@ class KamalProxy < Formula
 
     read, write = IO.pipe
     port = free_port
-    pid = fork do
-      exec "#{bin}/kamal-proxy run --http-port=#{port}", out: write
+    with_test_process(bin/"kamal-proxy", "run", "--http-port=#{port}", out: write, signal: "HUP") do
+      system "curl -A 'HOMEBREW' http://localhost:#{port} > /dev/null 2>&1"
+      sleep 2
+
+      output = read.gets
+      assert_match "Starting kamal-proxy", output
     end
-
-    system "curl -A 'HOMEBREW' http://localhost:#{port} > /dev/null 2>&1"
-    sleep 2
-
-    output = read.gets
-    assert_match "Starting kamal-proxy", output
-  ensure
-    Process.kill("HUP", pid)
   end
 end

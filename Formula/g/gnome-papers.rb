@@ -6,6 +6,7 @@ class GnomePapers < Formula
   license "GPL-2.0-or-later"
 
   bottle do
+    manifest_sha256 "d3e6c3ba6ea0edf2b890a2e6acbcef2fc3f61f73e7e0c834014fc8957d829a4d"
     sha256 arm64_golden_gate: "6f8be0e1cbcfd5137b4cdd00cae89547cb21740fc901d9588ad6f9ecf95e9c3b"
     sha256 arm64_tahoe:       "da53f4399ec5f490911694b5f646260278de69c9ff81499fca84a905409bdc56"
     sha256 arm64_sequoia:     "1bed9b320e5861ce1ef07297ba84648f358706a8afcd46381da9d7e4197eebd3"
@@ -53,12 +54,21 @@ class GnomePapers < Formula
     sha256 "9fac4cf9ac688f067ee38ddddcf9f237d4f6adf29601672e4ef1765c63997880"
   end
 
+  deny_network_access!
+
+  def fetch
+    # Build overrides the CARGO_HOME so need to use same directory for caching
+    ENV["CARGO_HOME"] = buildpath/"build/cargo-home"
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
+    ENV["CARGO_NET_OFFLINE"] = "true"
     ENV["DESTDIR"] = "/"
 
     if OS.mac?
       # https://github.com/gettext-rs/gettext-rs/tree/master/gettext-sys#environment-variables
-      ENV["GETTEXT_DIR"] = Formula["gettext"].prefix.to_s
+      ENV["GETTEXT_DIR"] = formula_opt_prefix("gettext")
 
       ENV.append_to_rustflags "--codegen link-args=-Wl,-rpath,#{rpath}"
     end

@@ -7,6 +7,7 @@ class Termbox < Formula
   head "https://github.com/termbox/termbox.git", branch: "master"
 
   bottle do
+    manifest_sha256 "9e3a0c936f8d9e3190cc47d0876b1daa64aa2c5d28cd4c95b78e8faa3809b3e2"
     sha256 cellar: :any,                 arm64_golden_gate: "0f0292e90487758f7dc9252472393d94c57d46161693afb908225a1209ab3555"
     sha256 cellar: :any,                 arm64_tahoe:       "aa4f2e932f63b5801947e8ec51324138da823801d57cef26823a7181b3e05a0b"
     sha256 cellar: :any,                 arm64_sequoia:     "571090957f2e0ff1cc0bf2f15802e7e1585e769e14ebdaf2fd6ac649d5a26602"
@@ -21,6 +22,8 @@ class Termbox < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "51e61e4ce516638b93e670a942c60310e5a13b23fa40eda6c17d554e6bb555e3"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "96b1a190d17aaf736b5a592ef9a594458d58871360af83cfea7823881d4a1a1d"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "prefix=#{prefix}"

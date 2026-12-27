@@ -2,9 +2,9 @@ class Php < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.5.12.tar.xz"
-  mirror "https://fossies.org/linux/www/php-8.5.12.tar.xz"
-  sha256 "08bc2eba2a588654ade1357174aa646b761556c862dda0678345ee29ed481209"
+  url "https://www.php.net/distributions/php-8.6.1.tar.xz"
+  mirror "https://fossies.org/linux/www/php-8.6.1.tar.xz"
+  sha256 "0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd"
   license all_of: [
     "PHP-3.01",
 
@@ -29,7 +29,6 @@ class Php < Formula
     "TCL",                   # 7
     "Zlib",                  # 8
   ]
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -38,11 +37,12 @@ class Php < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "a006f7d2db97ee5dc04d78aa89c0af4eb2ea9ec6cd7d80e41eb60fc39f24b8a5"
-    sha256 arm64_tahoe:       "4f694b2ea3c64b0fe85b253c0066f92b238540c9e984b0aebf2204ad19b36c89"
-    sha256 arm64_sequoia:     "a0f7e41f86b1f166cdd618799e66c2c5d00ae1e4cda1637ec368c347a0fe80e5"
-    sha256 arm64_linux:       "0cdb1f88d3d8626eda805b0b13a38b0c3184d62781b537e09ee8b0a38e734e05"
-    sha256 x86_64_linux:      "6da48164a7e9730b746b66d1882cc0155e4421747ff65990f33933e5ee639040"
+    manifest_sha256 "6a8421d3a4c60946f9db3b58584d2f8032d2b673a5cd9b1551cbac85369b72ea"
+    sha256 arm64_golden_gate: "51788c52d6fa1ba3ffa5ebd33393d04fd833d439113877d93ead01006f59120a"
+    sha256 arm64_tahoe:       "3474c4d122f8253b7645d2b9ec48dd8c381d3df4a14f87c230c29e61359396ee"
+    sha256 arm64_sequoia:     "bc48df605a99999fdc2d52a317d6da3ed351e66322038f1114b5fdfaf9f564df"
+    sha256 arm64_linux:       "7de4681bfe93a062a2f766c9f28ad4d7aa098f31e20332a07a24690c313308ba"
+    sha256 x86_64_linux:      "9e080d96bf3dfdeb548a1448b9f407160bc0dcef9faf588e9378d096e3b428dc"
   end
 
   head do
@@ -168,6 +168,7 @@ class Php < Formula
       --enable-mbstring
       --enable-mysqlnd
       --enable-pcntl
+      --enable-pic
       --enable-phpdbg
       --enable-phpdbg-readline
       --enable-shmop
@@ -204,7 +205,6 @@ class Php < Formula
       --with-pdo-pgsql=#{formula_opt_prefix("libpq")}
       --with-pdo-sqlite
       --with-pgsql=#{formula_opt_prefix("libpq")}
-      --with-pic
       --with-snmp=#{formula_opt_prefix("net-snmp")}
       --with-sodium
       --with-sqlite3
@@ -356,26 +356,15 @@ class Php < Formula
       </FilesMatch>
     EOS
 
-    begin
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf"
+    with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
+    end
 
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
-      sleep 10
-      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      if pid
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      end
-      if fpm_pid
-        Process.kill("TERM", fpm_pid)
-        Process.wait(fpm_pid)
+    with_test_process(sbin/"php-fpm", "-y", "fpm.conf") do
+      with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf") do
+        sleep 10
+        assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
       end
     end
   end

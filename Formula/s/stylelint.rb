@@ -1,15 +1,18 @@
 class Stylelint < Formula
   desc "Modern CSS linter"
   homepage "https://stylelint.io/"
-  url "https://registry.npmjs.org/stylelint/-/stylelint-18.0.0.tgz"
-  sha256 "c4afe67deb7470113f8edd18138fc96f64c45007de2ffbae3a6c934e1b535682"
+  url "https://registry.npmjs.org/stylelint/-/stylelint-18.3.0.tgz"
+  sha256 "31ec57d28c439af369e20e997dc72834b7ada4e9d1b9e15d2ea8c1c335ca510a"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "3bd8f152ba5c36e6a7320d05c34fc7c8e75defa23c246daa823e52c11e0bca09"
+    manifest_sha256 "f831c8e2d3b7292a9eb46b2e91cbb63234799b0fc995e2c381729a1cf5e2ca7d"
+    sha256 cellar: :any_skip_relocation, all: "0cbb51a78f26b6f4e4f34f68ffc03c45137f8b32930d2a797d02aa633334d458"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -16,6 +16,7 @@ class Gerust < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "a92a2ab18b57254dee09194c22c432c53c011aa10cb9a1ccccedc99e2381d57f"
     sha256 cellar: :any, arm64_golden_gate: "dce92a54ea226c22e48bc45fa9c9d498804ef98994b12e51d92be280d0d4ad95"
     sha256 cellar: :any, arm64_tahoe:       "ff96cbb5a7aa4292de83433d6e04285a51b82c1e8c6f671158c32f668cdc982e"
     sha256 cellar: :any, arm64_sequoia:     "1692fb674c42960e04779bc18667ebdc1bdab41a62f50292a00871d7b2db4108"
@@ -44,7 +45,7 @@ class Gerust < Formula
 
   def install
     if build.stable?
-      ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+      ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     else
       ENV["AWS_LC_SYS_USE_SYSTEM"] = "1"
     end
@@ -62,8 +63,8 @@ class Gerust < Formula
     assert_match "Could not generate project!", output
 
     [
-      formula_opt_lib("openssl@4")/shared_library("libssl"),
-      formula_opt_lib("openssl@4")/shared_library("libcrypto"),
+      dep("openssl").opt_lib/shared_library("libssl"),
+      dep("openssl").opt_lib/shared_library("libcrypto"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"gerust", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."

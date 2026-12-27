@@ -9,6 +9,7 @@ class Ctemplate < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "4275700a0b86900ba4e2816b219d0c8a7ebf0f61b0532d48024dd8eface78936"
     sha256 cellar: :any,                 arm64_golden_gate: "aae2231b36732de687d8fca002a6dae9f74c4eee73ebc258c6671cd682545beb"
     sha256 cellar: :any,                 arm64_tahoe:       "d6900c980a0644c4e4e8d8884d7393e6bf9fb28108901ad207206d93c5ff0508"
     sha256 cellar: :any,                 arm64_sequoia:     "acd3dba90331797c66b476e02edfb172fc67566fa46866d4b6c72605bb331030"

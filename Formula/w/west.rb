@@ -10,6 +10,7 @@ class West < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "b52642489fcdb9b8d71b2028294ba8ede4e482970b63f005cd6d6f83f1f5c2c6"
     sha256 cellar: :any, arm64_golden_gate: "062d58235bdb4f9c74349ea8ddd2efe13000443412e64be19d583ac71a51e538"
     sha256 cellar: :any, arm64_tahoe:       "3563e97b83a0f5eb7d4069b8bc42807ab29965ca797fb86bc72f807a2f20b6a1"
     sha256 cellar: :any, arm64_sequoia:     "1c38fc5007257acfaefd09f06a9b419d67696da0708ea685e00f17d74b9eeb3f"
@@ -60,6 +61,8 @@ class West < Formula
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
@@ -73,7 +76,7 @@ class West < Formula
             path: test-project
       YAML
       system bin/"west", "init", "-l", testpath/"west/test-project"
-      assert_path_exists testpath/"west/.west"
+      system bin/"west", "manifest", "--validate"
     end
   end
 end

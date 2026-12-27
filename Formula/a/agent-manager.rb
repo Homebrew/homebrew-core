@@ -1,17 +1,23 @@
 class AgentManager < Formula
   desc "Run Claude Code, Codex, OpenCode and other AI coding agents in tmux"
   homepage "https://agent-manager.dev/"
-  url "https://github.com/YoanWai/agent-manager/archive/refs/tags/v0.49.0.tar.gz"
-  sha256 "47fe35e9e3b5455a1e28947b3a4359ba62716024fc89057045fce9bf469bd8e1"
+  url "https://github.com/YoanWai/agent-manager/archive/refs/tags/v0.51.0.tar.gz"
+  sha256 "21acbaedde334e92fa840b26bbd372474a9f2116d894e7fc77d4de578a589bf4"
   license "Apache-2.0"
   head "https://github.com/YoanWai/agent-manager.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f04e90b1d455cee92d1ee5761d54b6acd6d992b817a97c6b098dcd84c21ff0ad"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a402a4564648812990d18e274179d0843d0073a250e7002924bf36d8a279df8f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8765025f0d836d6980d53eaa1e901462423526e747f0a2f1668fd99f1fe12375"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b5ca035ac284cde759982fb79ede22aeeb307c50c954ef4a24c078ff5e772aa9"
-    sha256 cellar: :any,                 x86_64_linux:      "cf51cb722352eb764c61aef1e7f95b8dc81942bb9979d4cd9c495cc9e4250c04"
+    manifest_sha256 "d82d5169ce4f007bc10984becfaa19b4b7af8240e8f32074b954bb702010d344"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1dd81ae6e01df3a46d000b99f474a02b50207b9f69183a2db56e62239486e4a1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4203d973b033e854b6ef7d5b3e073ed4a5b3be32a5025508d0ae1d9c67fca0b5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06c6fa9ed7a10db154fcbfe92f8d084b648ddec98e73ac28dd99f2949ac0e435"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d2cda91fe33a89040ddd3f6cf12469b9bf9a63f2f264e36cbfbda93bfafe39e5"
+    sha256 cellar: :any,                 x86_64_linux:      "08357ff2ea7bd93f41fbd83bd3053ee38e05902a5ba65e6ecd07f04781abdf75"
   end
 
   depends_on "go" => :build

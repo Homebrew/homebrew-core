@@ -2,17 +2,18 @@ class Auditbeat < Formula
   desc "Lightweight Shipper for Audit Data"
   homepage "https://www.elastic.co/beats/auditbeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.6",
-      revision: "9c3843112456aa7984fc91d941139d4f78a34f1e"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "87b8dc943fd55dc06fca09d2ecc2620786abceed1b43133a9d7931a8eb69d5c3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f5b0dd11e6c8e703d37ebe47848a1dbebb6d9d6e68b4b6eccd57e32af8a204bd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eff694b3e75d83043339d95be415709488e63c12c7c7494c19f22bf82a53028f"
-    sha256 cellar: :any,                 arm64_linux:       "33bff6449a13d912b2dce633d01cc4851fae6daf861df153048e7db43ceca1f2"
-    sha256 cellar: :any,                 x86_64_linux:      "12f4a64e1a0fd133e2a92e2aae99314ceeefd03c84f844525a6e7687ecb9139a"
+    manifest_sha256 "0b9ce61b16a207488514cffdd49b324dd9b84aab5c57170c89c2aa269c12950d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "79710f647a603f5f1b54a9ffd1c8003c1ac5ceb88f8cc524aa07392c91096149"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "da47d5880adacf54ed9b0e476bbc385a559d8191b4bff2382a02c82d29bdb0e6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "778d4f565a3df3efa47ce025b6582ac8530cd10c857710598483108cc1281b87"
+    sha256 cellar: :any,                 arm64_linux:       "ca6ee4389e772fe084fd613c238f2d8ca29286220ecd66ca58f713f58577b4be"
+    sha256 cellar: :any,                 x86_64_linux:      "87802c19e33f3183b3433a6649c0bedc53d5f1682767f898089db12bdad982ff"
   end
 
   depends_on "go" => :build
@@ -77,17 +78,15 @@ class Auditbeat < Formula
         filename: auditbeat
     YAML
 
-    pid = spawn bin/"auditbeat", "--path.config", testpath/"config", "--path.data", testpath/"data"
-    sleep 5
-    touch testpath/"files/touch"
-    sleep 10
+    with_test_process(bin/"auditbeat", "--path.config", testpath/"config", "--path.data", testpath/"data") do
+      sleep 5
+      touch testpath/"files/touch"
+      sleep 10
 
-    assert_path_exists testpath/"data/beat.db"
+      assert_path_exists testpath/"data/beat.db"
 
-    output = JSON.parse((testpath/"data/meta.json").read)
-    assert_includes output, "first_start"
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      output = JSON.parse((testpath/"data/meta.json").read)
+      assert_includes output, "first_start"
+    end
   end
 end

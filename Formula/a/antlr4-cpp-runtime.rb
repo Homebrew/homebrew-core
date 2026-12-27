@@ -13,6 +13,7 @@ class Antlr4CppRuntime < Formula
   end
 
   bottle do
+    manifest_sha256 "4241c4fee77391dbab1bdaa6b03d5866b2bca29e11291d6ecf7edb34336f3352"
     sha256 cellar: :any,                 arm64_golden_gate: "d57585d540e9bd85a3c4897c9504615b4e64b4f2c64f520f6ac8272488e2786a"
     sha256 cellar: :any,                 arm64_tahoe:       "68f3e05f2ec65f4b039a3381102d3a470be23033a934ff1cb0a7897c5d6bd019"
     sha256 cellar: :any,                 arm64_sequoia:     "b1444f15d65fb7fbb4da3a05739b00b289535261b973cf5d9c0d0e8277aeb197"
@@ -23,11 +24,6 @@ class Antlr4CppRuntime < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "pkgconf" => :build
-
-  on_linux do
-    depends_on "util-linux"
-  end
 
   deny_network_access!
 

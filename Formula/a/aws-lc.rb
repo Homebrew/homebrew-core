@@ -1,8 +1,8 @@
 class AwsLc < Formula
   desc "General-purpose cryptographic library"
   homepage "https://github.com/aws/aws-lc"
-  url "https://github.com/aws/aws-lc/archive/refs/tags/v5.15.0.tar.gz"
-  sha256 "66e7132566cf2356b16ae79a9b57ea7a75ad6d65a41408753b08569c7db02921"
+  url "https://github.com/aws/aws-lc/archive/refs/tags/v5.19.0.tar.gz"
+  sha256 "c11806b5b53c781916d31e1e966ba68ee76d5c3ec30e0b11fab25702736a2929"
   license all_of: ["Apache-2.0", "ISC", "OpenSSL", "MIT", "BSD-3-Clause"]
   compatibility_version 1
 
@@ -12,11 +12,12 @@ class AwsLc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "59632bccc84feabde9759d332b5679143b343b1df281ab06a8bc508a9bacbc32"
-    sha256 cellar: :any, arm64_tahoe:       "355e1f40ea38f5f42a8131be28e02cd1a36d119c8c0e2994125c3ce56f890bbf"
-    sha256 cellar: :any, arm64_sequoia:     "f8384ef6d3e74a99ef2e483f58bd1d89ef9c00bbfaa7aa6b1ebb44799f8549da"
-    sha256 cellar: :any, arm64_linux:       "c9624ca564a58725fce40582b0879d83dcabffd5830dfa127aa35b7c77ae6d43"
-    sha256 cellar: :any, x86_64_linux:      "42123fdac2be3b76ebbd4ac4be73b5117a07d3d195fd109fce575c65de4d2f93"
+    manifest_sha256 "3adb5d0f1e2f65a2655237213ce5b4570e6b1cdd3be0373c03af9841644da3ae"
+    sha256 cellar: :any, arm64_golden_gate: "8200b05cf6a1c9f027a984fdd49f6c41f3ce21f72843fcde115e17aad718b0bf"
+    sha256 cellar: :any, arm64_tahoe:       "515793d5a6172987137ab3a58cbe18293493e46133ffaad0e827a3a9367f6603"
+    sha256 cellar: :any, arm64_sequoia:     "285e9f33c8f2db9048e2802f653edb3747749dcd8635fea2acb15e5d8c40ea3e"
+    sha256 cellar: :any, arm64_linux:       "e25ee28c6857758284a33abf8a68d7eb870ea16b0ea5c47619651f07bb2a5503"
+    sha256 cellar: :any, x86_64_linux:      "28e8f35d937957007c943d008e686388f5ab5caa28a8e696221b8db25040f327"
   end
 
   depends_on "bindgen" => :build
@@ -55,7 +56,7 @@ class AwsLc < Formula
     (testpath/"testfile.txt").write("This is a test file")
     expected_checksum = "e2d0fe1585a63ec6009c8016ff8dda8b17719a637405a4e23c0ff81339148249"
     bssl = OS.mac? ? "bssl" : "aws-lc-bssl"
-    output = shell_output("#{bin/bssl} sha256sum testfile.txt")
+    output = shell_output("#{bin}/#{bssl} sha256sum testfile.txt")
     assert_match expected_checksum, output
   end
 end

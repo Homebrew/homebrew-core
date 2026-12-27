@@ -1,17 +1,18 @@
 class Opencrabs < Formula
   desc "Autonomous, self-improving AI agent in a single Rust binary"
   homepage "https://opencrabs.com"
-  url "https://github.com/opencrabs/opencrabs/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "41da3faafe9579f884e9ee20961436cfe35fc6048a3baf1614fbc346a89746b2"
+  url "https://github.com/opencrabs/opencrabs/archive/refs/tags/v0.6.2.tar.gz"
+  sha256 "3606db6b5a9f90640782e55de5bb0541f704a317fda612d1e53c1dec32d2f881"
   license "MIT"
   head "https://github.com/opencrabs/opencrabs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "8a5ca9280634938c64bbec4cb442ea9c3795bf7b2ec08b26803d071054a4c43f"
-    sha256 cellar: :any, arm64_tahoe:       "e3c587d5030585a6ef4e16f0ca045b2e836ff6fbe4457b0ffa8f5bd1bdb74eb2"
-    sha256 cellar: :any, arm64_sequoia:     "b0875312ba62a2f7a64c0e2581c560228fd8972f63a06a056a1337a17dd6b851"
-    sha256 cellar: :any, arm64_linux:       "583b1d998a7c7c34fcae4c39b3f6a498b3b040033378e1f77b74f4d2f4771399"
-    sha256 cellar: :any, x86_64_linux:      "794206fbdade4c867bf8886a05b1eb2a0b5e2b874d0f8eab00a7bf3afd8c1366"
+    manifest_sha256 "f6b1e13b632808de9eef75a50355747ffb8e05ec7bf173e81f7cfbdb2e1306a7"
+    sha256 cellar: :any, arm64_golden_gate: "38b9436bcd6418e6fdc8dfe6ff2a1a5c2cad2b2db128a400f8d7f60c3adc4034"
+    sha256 cellar: :any, arm64_tahoe:       "ed9ccaec5117280977ab5549a04f0b27c3e8c6999401f2ac5df0d686c6f2d771"
+    sha256 cellar: :any, arm64_sequoia:     "3fad07e4882b5fef2ba3e9dceaf355a3101ddc536bd955e0857057f0be6d6630"
+    sha256 cellar: :any, arm64_linux:       "97646d27b0764b2e37f89c5be23ce7b1ed915ee9b7aa95c89a2b4d435b1b1bdf"
+    sha256 cellar: :any, x86_64_linux:      "557bae28024f03296f097dcf8a2e25c946fab3408fa9f13d8afd380ed1e62c31"
   end
 
   depends_on "cmake" => :build

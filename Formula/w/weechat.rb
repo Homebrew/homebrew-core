@@ -1,17 +1,18 @@
 class Weechat < Formula
   desc "Extensible IRC client"
   homepage "https://weechat.org/"
-  url "https://weechat.org/files/src/weechat-4.10.4.tar.xz"
-  sha256 "9b67a869330f34498f08dcab49edc1c54e9a8af136188d30d5ed1fb8257106da"
+  url "https://weechat.org/files/src/weechat-4.10.6.tar.xz"
+  sha256 "914263792e669252e0c0be0f4d671a182934efc2be4ab71576e5ad753cbc4a09"
   license "GPL-3.0-or-later"
   head "https://github.com/weechat/weechat.git", branch: "main"
 
   bottle do
-    sha256 arm64_golden_gate: "ae831085eb778d4fb3c9683757881b74392a51659111fd1c81c058a6773ffd75"
-    sha256 arm64_tahoe:       "cbb64e32eb3bfb5299d4ce30ed373c87816a2a8790dd2f88d9ac9e1eaee7938c"
-    sha256 arm64_sequoia:     "2ba44717793d0690a5acd8c2df837b6a15f3b36901df5d0000ef4c01a97351a6"
-    sha256 arm64_linux:       "a9c7de2576cf1a14bcac3962b14f423afef56cdc0c6a8dede0c356a36be9c834"
-    sha256 x86_64_linux:      "4d32a5c2ec7180bf3b79884e4c554b2c2b5332089f5ecad865be7691488f0a35"
+    manifest_sha256 "864da1e577fb51e8cfc114dc362b4a38f9aad14c1300c549766e28efc8c70bce"
+    sha256 arm64_golden_gate: "2159fd1163a2695654cf7aaa7bff02fe7c3c1afbf81fe86e946a595e57076b2d"
+    sha256 arm64_tahoe:       "7586033e8626db28ce8ed83356ef2449cd8ec78475347258dbdb84627c5a8f7a"
+    sha256 arm64_sequoia:     "0028da86651e01620263e3285044be50ee8b16e6df12320ea647d9d9476ea29f"
+    sha256 arm64_linux:       "c11e5227e0945b916bf43192824bef5c330b56c4a651417716eb4d4c4347737f"
+    sha256 x86_64_linux:      "dee9b243dbb39b969c7d4dc7d9d4c98e96de45ec59a7db633b865c23a027b5fb"
   end
 
   depends_on "asciidoctor" => :build
@@ -41,8 +42,12 @@ class Weechat < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    tcltk = deps.find { |dep| dep.name.match?(/^tcl-tk(@\d+(\.\d+)*)?$/) }.to_formula
+    tcltk = dep("tcl-tk").to_formula
+    tcl_library = tcltk.opt_lib/shared_library("libtcl#{tcltk.version.major_minor}")
+    tk_library = tcltk.opt_lib/shared_library("libtcl#{tcltk.version.major}tk#{tcltk.version.major_minor}")
     args = %W[
       -DENABLE_ENCHANT=ON
       -DENABLE_GUILE=OFF
@@ -50,9 +55,9 @@ class Weechat < Formula
       -DENABLE_MAN=ON
       -DENABLE_PHP=OFF
       -DTCL_INCLUDE_PATH=#{tcltk.opt_include}/tcl-tk
-      -DTCL_LIBRARY=#{tcltk.opt_lib/shared_library("libtcl#{tcltk.version.major_minor}")}
+      -DTCL_LIBRARY=#{tcl_library}
       -DTK_INCLUDE_PATH=#{tcltk.opt_include}/tcl-tk
-      -DTK_LIBRARY=#{tcltk.opt_lib/shared_library("libtcl#{tcltk.version.major}tk#{tcltk.version.major_minor}")}
+      -DTK_LIBRARY=#{tk_library}
     ]
 
     # Help CMake find Perl header on macOS due to non-standard layout

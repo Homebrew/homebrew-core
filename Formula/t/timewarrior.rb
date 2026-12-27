@@ -7,6 +7,7 @@ class Timewarrior < Formula
   head "https://github.com/GothenburgBitFactory/timewarrior.git", branch: "develop"
 
   bottle do
+    manifest_sha256 "30ffacdfcadbdea5e7ae68f1594fcfd5cad3c7f7fb5c8899d578fbdf7d68ea44"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0b099a641650592d8eed2d703a4511cf2b0a09410780db6f6368d02924b6171"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ad712be1d19f06d4676c19784de958e4405048105cbe7bd87759e40c7858bf8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c5a5d58e9349840b8ca58c9e4dbaba061e92792e08be0d665c214ccad0d8d61"

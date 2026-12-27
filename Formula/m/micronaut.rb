@@ -1,8 +1,8 @@
 class Micronaut < Formula
   desc "Modern JVM-based framework for building modular microservices"
   homepage "https://micronaut.io/"
-  url "https://github.com/micronaut-projects/micronaut-starter/archive/refs/tags/v5.2.7.tar.gz"
-  sha256 "d46501746f606900641cec0562a3cd675b280e6a1b5e7f59964b54b491577cc4"
+  url "https://github.com/micronaut-projects/micronaut-starter/archive/refs/tags/v5.2.9.tar.gz"
+  sha256 "66e3d124c4ded70514285056ce8b27f4321db920e37457f22bd8692cb5526b73"
   license "Apache-2.0"
 
   livecheck do
@@ -11,15 +11,18 @@ class Micronaut < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3cfe50064fc080cfbf1a72fc22075f7b92e27bccbbaf9b56715d569cdf33fb01"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3cfe50064fc080cfbf1a72fc22075f7b92e27bccbbaf9b56715d569cdf33fb01"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3cfe50064fc080cfbf1a72fc22075f7b92e27bccbbaf9b56715d569cdf33fb01"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "29577f8d9e8aa00467e14091d32e5e0391c05fcf66f782ade01ba2d1fc688c17"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "29577f8d9e8aa00467e14091d32e5e0391c05fcf66f782ade01ba2d1fc688c17"
+    manifest_sha256 "d95a405d6df0c819d2ca72a31897a553e33a29d4d3c2d46afff3371772527ff1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d21f9e465d6668626c192b3bfb0386a25accf4f268fc5fcbeaf03bf1578a628"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4d21f9e465d6668626c192b3bfb0386a25accf4f268fc5fcbeaf03bf1578a628"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4d21f9e465d6668626c192b3bfb0386a25accf4f268fc5fcbeaf03bf1578a628"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7e5819453ec68c8a0ffc706fb2ab3d794e6a139de96be763cd1e46f40712af63"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7e5819453ec68c8a0ffc706fb2ab3d794e6a139de96be763cd1e46f40712af63"
   end
 
   depends_on "gradle" => :build
   depends_on "openjdk@25"
+
+  allow_network_access! :build
 
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("25")

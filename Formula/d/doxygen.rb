@@ -14,6 +14,7 @@ class Doxygen < Formula
   end
 
   bottle do
+    manifest_sha256 "efff5216e8cbb87a9eb12ff15f981137fad27037dd2479dd10e4472fe61255c2"
     sha256 cellar: :any, arm64_golden_gate: "19950fef34a05eb80dfa420f6b5deb2442a15136d39aa8cf1e13f0ac00dcaa32"
     sha256 cellar: :any, arm64_tahoe:       "554075817e7d357ddb233496a332a6d8d7c9414e7fe21e514c40507fe7428a93"
     sha256 cellar: :any, arm64_sequoia:     "2334f389368fdc1055a87d69bd3c25b7eb8be4936d30bff13fded74c6262f5ce"
@@ -31,6 +32,8 @@ class Doxygen < Formula
   uses_from_macos "flex" => :build, since: :big_sur
   uses_from_macos "python" => :build
   uses_from_macos "sqlite"
+
+  deny_network_access!
 
   def install
     # Remove bundled dependencies

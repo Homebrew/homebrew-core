@@ -7,6 +7,7 @@ class Minder < Formula
   head "https://github.com/mindersec/minder.git", branch: "main"
 
   bottle do
+    manifest_sha256 "1a4a583a34192e6c7dbde92fd08a742e1ae0a2afeb9e820c56476d5fb1a9678d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "466b676ccb76f453e918338d36e88cc09d9240e7754f9b9f3cd72bc914e7f509"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "466b676ccb76f453e918338d36e88cc09d9240e7754f9b9f3cd72bc914e7f509"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "466b676ccb76f453e918338d36e88cc09d9240e7754f9b9f3cd72bc914e7f509"

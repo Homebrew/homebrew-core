@@ -2,18 +2,18 @@ class CargoLlvmCov < Formula
   desc "Cargo subcommand to easily use LLVM source-based code coverage"
   homepage "https://github.com/taiki-e/cargo-llvm-cov"
   # cannot use github tarball due to https://github.com/taiki-e/cargo-llvm-cov/pull/152#issuecomment-1107055622
-  url "https://static.crates.io/crates/cargo-llvm-cov/cargo-llvm-cov-0.9.1.crate"
-  sha256 "5e00647cc92940c4dd82249c480fe08fd3809767e89f056bcec46d8a7962ea5b"
+  url "https://static.crates.io/crates/cargo-llvm-cov/cargo-llvm-cov-0.9.4.crate"
+  sha256 "3b3c5d7dcee217b17526b88398dd92f95ff43929bc454eaaeccfced90f86f19f"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/taiki-e/cargo-llvm-cov.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "34d59b6fa6b0c9e2d80cfe0c6c5ae6017f08a8ed12c98f3b71e8002348d5b0b7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2521253ec79381fd88809d4dc26b9f751e9a70c5951d8febe0299737bc6ea0ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "752005eebeb25392bf6e53621df7a3b3bf21b2647fd729c91fc610f75dacef52"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "0bac32fa6e0864250eda5499e9ec8fbce831054163eb37a4fdf9d016e1e2d78a"
-    sha256 cellar: :any,                 arm64_linux:       "4413b46a1588a616c27a03ce201943ab656548cc789cf10076cd8a1409fa9ff1"
-    sha256 cellar: :any,                 x86_64_linux:      "4015f847321825d3f0c42bdd6ba830d54627a1b9c9644b306e00a7e97efcfc8a"
+    manifest_sha256 "601916e91142fff949dc8dc02f73ac51e652ced3f37228e2bc21628ff313e2e4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d61bfaba157ffdfff765858f503ce42d5291f6b2fb5d642713b76aa0cd8ca8b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "59f99b294acae59f878ad33e36f28110856044b75a44cebaf8cd022aef4f2400"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "670513f1e96ac5d1ffa875cddd349ec8b5e6c335bc65d0573e0e0933121ca2aa"
+    sha256 cellar: :any,                 arm64_linux:       "06215aa9ef97d4c733debcdd107b5b1aa1493d345f1ba2cc8cdb0c2721b94e59"
+    sha256 cellar: :any,                 x86_64_linux:      "32e35502a66539c9de9964840e476d8785424a9349a9ce228555ba387e829cf0"
   end
 
   depends_on "rust" => :build

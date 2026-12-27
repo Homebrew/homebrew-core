@@ -1,8 +1,8 @@
 class TrimGalore < Formula
   desc "Quality and adapter trimming for FastQ sequencing reads"
   homepage "https://github.com/FelixKrueger/TrimGalore"
-  url "https://github.com/FelixKrueger/TrimGalore/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "decc7a884b8504a216d739e8a9e26d62e855e5827bc81876bff612281f92917b"
+  url "https://github.com/FelixKrueger/TrimGalore/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "b7b8652521e1b75deca4ac49dc87e945ddca1f719c34c5337689f47e1cdbbf50"
   license "GPL-3.0-only"
   head "https://github.com/FelixKrueger/TrimGalore.git", branch: "master"
 
@@ -12,11 +12,12 @@ class TrimGalore < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30545c8ad3e3f8ffed51e4eb9f693d1f3e4b35238f7c8219104b984978621ee8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4c3f2a3a15649fed1c875a18b97aa025899ab1ea87b92ae2c42215de762b6138"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "27af74954fedb1a00cb2e6d5f105ce2e2e7154308cceef40476b0dc989932c89"
-    sha256 cellar: :any,                 arm64_linux:       "0a3c634acea39bce7bf8f777f5cc46406680a28652d6e69b40605a65034a730f"
-    sha256 cellar: :any,                 x86_64_linux:      "2c5bc2cb9e8bf838571b1286933ca4d9ac92a41a99d8021526458325020a9742"
+    manifest_sha256 "2d817114f7874b74823010946219e679e1f60cf0d8f0fc61dddd3dad501d9e3d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70b9f20afeea89b456561fbb47cd3554d83880a8aa2148342824657d8d6cc8ca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0e0b6d8f1eaaa75f1e60b103d26e0f6add841e55c26b3a7d466a4a7401c4e39"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8edcedcdf7024fc36bbe0c630897435f7a134ec8b7e18677c9ed37eb45112597"
+    sha256 cellar: :any,                 arm64_linux:       "d5314a545b3a729056eea914cd6b03ada846d021afb8094c3bd062fa0d7172bf"
+    sha256 cellar: :any,                 x86_64_linux:      "4454534aa2c065e9a055829cfb6ff4a300c4279236d4c6cb6fadfe078e71692d"
   end
 
   depends_on "rust" => :build

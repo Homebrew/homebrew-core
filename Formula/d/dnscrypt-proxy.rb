@@ -1,8 +1,8 @@
 class DnscryptProxy < Formula
   desc "Secure communications between a client and a DNS resolver"
   homepage "https://dnscrypt.info"
-  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.20.tar.gz"
-  sha256 "2e6adb32e0f91cb755f1d2c060cddcc80ffca6a181bf03c90df22bbade121607"
+  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.22.tar.gz"
+  sha256 "3ac00a25fa45aeebd67bc9f748c33d650f66e2e1d4ab1b568c0e1e18dac7a75c"
   license "ISC"
   head "https://github.com/DNSCrypt/dnscrypt-proxy.git", branch: "master"
 
@@ -12,11 +12,12 @@ class DnscryptProxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aad39c5a59ab37b5f08295cab43bf99cb8e7ddacc672e7bfe39754c7650e2a83"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aad39c5a59ab37b5f08295cab43bf99cb8e7ddacc672e7bfe39754c7650e2a83"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aad39c5a59ab37b5f08295cab43bf99cb8e7ddacc672e7bfe39754c7650e2a83"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5d8e0540af22e3f3be7fe5a171da497a669a62a5241e84cc708b20c52feecefc"
-    sha256 cellar: :any,                 x86_64_linux:      "e3513343c9c768710388fb1da3dd7b55a32f1b9f7c9e3334b66a4e8c9d20699c"
+    manifest_sha256 "dee0d355b56cd86088b14429280913b35047d7dece0ba4c887355a5182e99a94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6d2b2eb2beea7984e348c300e61e442e359bbfce1d13cc9d5c4c16103dccf258"
+    sha256 cellar: :any,                 x86_64_linux:      "8e111000176733a870eb1281a92bd41175996b438b1e803aa72ffbaefcc03222"
   end
 
   depends_on "go" => :build

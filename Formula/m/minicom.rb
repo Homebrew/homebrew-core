@@ -11,6 +11,7 @@ class Minicom < Formula
   end
 
   bottle do
+    manifest_sha256 "75b7021231435dcff2082d887f1580a80d006c6a2609e37dce45851c9fb9d0b2"
     sha256 arm64_golden_gate: "7ee73d67640f0ac057430a14dc4e90419aeda0f4919e474f4d2cba5c89f8278e"
     sha256 arm64_tahoe:       "a7ccffde0108b847384bfd1b59b65de15b2fa0038243b4b89929469f9d8e3a31"
     sha256 arm64_sequoia:     "c1046b7a4d8540dded35f2d6c758132ca368ff643ace8a43830c93933dde4211"

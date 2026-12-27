@@ -1,16 +1,17 @@
 class Mp4ff < Formula
   desc "Tools for parsing and manipulating MP4/ISOBMFF files"
   homepage "https://github.com/Eyevinn/mp4ff"
-  url "https://github.com/Eyevinn/mp4ff/archive/refs/tags/v0.63.0.tar.gz"
-  sha256 "dd623e7863c3d4e1ed6743b625b1f76c860e2fc3ccf199921647b620333e9f83"
+  url "https://github.com/Eyevinn/mp4ff/archive/refs/tags/v0.65.0.tar.gz"
+  sha256 "1096a7c7a8db1697f68539c9ded199f7400577fb2cc98547fd8d591f76d84f86"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "023d148438773cc7d2ddc1a6288bdb9fbe693895fc0293d7f9a5b632887a4543"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "023d148438773cc7d2ddc1a6288bdb9fbe693895fc0293d7f9a5b632887a4543"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "023d148438773cc7d2ddc1a6288bdb9fbe693895fc0293d7f9a5b632887a4543"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "beb24c27c151738116381e463e07b835a606009487023a6d60b46b3e3977a1b0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8c6c6cd5ee26a07319b4c53a506b7d2862cb7c069d4da3cb8b489a163545af2c"
+    manifest_sha256 "e40c45645c5c1fd923b3a1605440a121c1496846086cbe0b101b2cfbc405f6e2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f12a969f8898e65e9b75d8d28cf705b1e7776822ad2a30793684215514a7a586"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f12a969f8898e65e9b75d8d28cf705b1e7776822ad2a30793684215514a7a586"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f12a969f8898e65e9b75d8d28cf705b1e7776822ad2a30793684215514a7a586"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "93dfa633959723fe920664ef99aba4cfb2319a680c0751a314a34a5216099f04"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "876eeb7cd1e7c609e2d6e2ac468c698c9e51c816d900d0e9ecf1fe15ad40f470"
   end
 
   depends_on "go" => :build
@@ -106,7 +107,7 @@ class Mp4ff < Formula
     input_info = shell_output("#{bin}/mp4ff-info #{testpath}/prog_8s.mp4")
     assert_match "[stsz] size=980", input_info
     output = shell_output("#{bin}/mp4ff-crop -d 2000 #{testpath}/prog_8s.mp4 #{testpath}/cropped.mp4")
-    assert_match "endTime=2000ms", output
+    assert_match "output with duration=2000ms", output
     cropped_info = shell_output("#{bin}/mp4ff-info #{testpath}/cropped.mp4")
     assert_match "[stsz] size=260", cropped_info
 

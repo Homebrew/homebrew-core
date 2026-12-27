@@ -1,8 +1,8 @@
 class Massdriver < Formula
   desc "Manage applications and infrastructure on Massdriver Cloud"
   homepage "https://www.massdriver.cloud/"
-  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.5.1.tar.gz"
-  sha256 "0922d7d3585f856ccc80da20affaa4bc52472e1de76d2c6c9d92d8233e221766"
+  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.9.0.tar.gz"
+  sha256 "4395329e1250f286d6a204197eed23c2f086212910a5645fc737c908bb89f583"
   license "Apache-2.0"
   head "https://github.com/massdriver-cloud/mass.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Massdriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf1d63995b803a10f41bd84dadd0fafa358edf4e2d6ae0ba8d4d1d5f2d65ac44"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf1d63995b803a10f41bd84dadd0fafa358edf4e2d6ae0ba8d4d1d5f2d65ac44"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf1d63995b803a10f41bd84dadd0fafa358edf4e2d6ae0ba8d4d1d5f2d65ac44"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "566c385a969d570939eac2a7d418695f8a717e04e1ec9499fd49f97912c7a1a3"
-    sha256 cellar: :any,                 x86_64_linux:      "fdccaa88255301160d8fd07c95af47cbf9b6376739fdcdcfb77bc44d8675c3bf"
+    manifest_sha256 "bd5bb14c1d98e688f3c54a13489ca0a32ae565ca71e3bd82b9238c2d7d86d7ac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf94aafd3da59fcf378736cf3ae2af7a72a95ae2eef43599970c3bfe7a7d9757"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf94aafd3da59fcf378736cf3ae2af7a72a95ae2eef43599970c3bfe7a7d9757"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf94aafd3da59fcf378736cf3ae2af7a72a95ae2eef43599970c3bfe7a7d9757"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0909d08de54271c6895b2d8ed6a8606bc17375844c2abf00c7a1daa8c7824ead"
+    sha256 cellar: :any,                 x86_64_linux:      "943c01fcdb9e54a05dcf08c7d1bf5a9c1a0a8bb88d48c0018b25d5035a439ba1"
   end
 
   depends_on "go" => :build

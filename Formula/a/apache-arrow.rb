@@ -1,20 +1,20 @@
 class ApacheArrow < Formula
   desc "Columnar in-memory analytics layer designed to accelerate big data"
   homepage "https://arrow.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz"
-  mirror "https://archive.apache.org/dist/arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz"
-  sha256 "1dd1b6701d9de58a4ed82b107539682f46ef6b9e22747e18e03204125c05a987"
+  url "https://www.apache.org/dyn/closer.lua?path=arrow/arrow-27.0.0/apache-arrow-27.0.0.tar.gz"
+  mirror "https://archive.apache.org/dist/arrow/arrow-27.0.0/apache-arrow-27.0.0.tar.gz"
+  sha256 "ba2fa116c48f99f16566729bdf9f97da38b639916ba1c6988abbb51915f4f33e"
   license "Apache-2.0"
-  revision 1
-  compatibility_version 4
+  compatibility_version 5
   head "https://github.com/apache/arrow.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "24b09f78fa3da45f15e087b168eeedc73a40eb15a9c110bf8b63c49bd20d6273"
-    sha256 cellar: :any, arm64_tahoe:       "7a93da61f3d62cc3a186a089df6494a9114d08ee2297d1a6ba13fafcbbf4ebf0"
-    sha256 cellar: :any, arm64_sequoia:     "d55a59c359629209eb7d1352317464604eb63ba0a80083ce9087addab8dcc897"
-    sha256               arm64_linux:       "dda2cc701aee7f37e85058fdb7b218bcc234c28eafdbf1cf6487f6b55a44f458"
-    sha256               x86_64_linux:      "abb7fb1aec3d8dab1aae1d157d028c282a9e48660330398d4fcee82e4ddaebdb"
+    manifest_sha256 "4d16ffe98a65f84e6567c532ae53308eabc8b8ac044c43661e2e5af23d5719cb"
+    sha256 cellar: :any, arm64_golden_gate: "383cb08a000474a7212a14d0eae192534e4f5a63a59ccb95ebcf9bb71fce13f7"
+    sha256 cellar: :any, arm64_tahoe:       "4e6d5379a2f72b14764e40b01c23fb9b51206a892f07fe09c8be1d70b7345f4c"
+    sha256 cellar: :any, arm64_sequoia:     "f076e7212d428a6ebd2802997e1daeda4f06a6d89028d92d580fc57a757f76e4"
+    sha256               arm64_linux:       "02b2ee49eb14bb9112d181f574806f8414e4d6cb6ac11150468652d483ea74ac"
+    sha256               x86_64_linux:      "76c703fdf37e86a0c47ca783b5e1bcea39173602d106bc6c1a7a12d6f2b623f6"
   end
 
   depends_on "boost" => :build
@@ -51,8 +51,23 @@ class ApacheArrow < Formula
     cause "fails handling PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED"
   end
 
+  resource "mimalloc" do
+    url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.4.1.tar.gz"
+    sha256 "37107a52c16baa80c5f74861dddda7b27bb9949e41a6637691867a94c88ca446"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/apache/arrow/refs/tags/apache-arrow-#{LATEST_VERSION}/cpp/thirdparty/versions.txt"
+      regex(/^ARROW_MIMALLOC_BUILD_VERSION=v?(\d+(?:\.\d+)+)$/i)
+    end
+  end
+
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
+
+    resource("mimalloc").stage("mimalloc")
+    ENV["ARROW_MIMALLOC_URL"] = buildpath/"mimalloc"
 
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}

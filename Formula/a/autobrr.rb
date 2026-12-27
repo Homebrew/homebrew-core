@@ -1,17 +1,18 @@
 class Autobrr < Formula
   desc "Modern, easy to use download automation for torrents and usenet"
   homepage "https://autobrr.com/"
-  url "https://github.com/autobrr/autobrr/archive/refs/tags/v1.90.0.tar.gz"
-  sha256 "188462dcc05dd3781cd906f79708ffbbba5e058053cc24e27c0cec1059d23c02"
+  url "https://github.com/autobrr/autobrr/archive/refs/tags/v1.94.0.tar.gz"
+  sha256 "9b28b037ad05505d626c534048c252d6e85edb0d1513d425e129e74d851fb05d"
   license "GPL-2.0-or-later"
   head "https://github.com/autobrr/autobrr.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a01d7c9cbeb7690fdee4b4e5d8ddb15864bedde3f55ca9856fe8ce07e49f518d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9fbad8f39d7643559bb5311b492f84e876ffd4f1eb6b327ff85b36b201d3300b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bd4beef31025a145b2c184593879faed1950f1febcd90037ba511a561436a8cc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "380c1ab1ec9d6fde041fdfd78c3c98bb3f82337c840df2fce01c98832f7e10c3"
-    sha256 cellar: :any,                 x86_64_linux:      "338221eb4053853a930a13d8b9491c8261e5fa49d17988ae38dc65fc8dea4652"
+    manifest_sha256 "6109b4a4bf509f7f6f3581f8f18a912af1dd48249db8e2170b7cebf007bbd5bf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a832d1756beeff2fda213be775ee2813ab900c04ae95902d4bb9ddf4efaecda3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "08cf86933d74159008756dec5231e1dd0a7db130ad30c8d03ffc180291dfcb23"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "494fe09e0c2198d7d8cca9f2b9d485924f5a93ce7cec9b96ba85ed230f876fe8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "22e446707c469e9446167c6408d5ba7ff4b78fc2cbdb1a30719b5d3646947d06"
+    sha256 cellar: :any,                 x86_64_linux:      "927c820fee49a8bc7dd94e38e4e4b654327cb86eb940c330346c577cdce5878b"
   end
 
   depends_on "go" => :build
@@ -54,13 +55,9 @@ class Autobrr < Formula
       sessionSecret = "secret-session-key"
     TOML
 
-    pid = spawn bin/"autobrr", "--config", testpath/""
-    begin
+    with_test_process(bin/"autobrr", "--config", testpath/"") do
       sleep 4
       system "curl", "-s", "--fail", "http://127.0.0.1:#{port}/api/healthz/liveness"
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

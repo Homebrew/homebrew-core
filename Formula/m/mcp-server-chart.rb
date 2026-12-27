@@ -6,10 +6,13 @@ class McpServerChart < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "6d5578d96edfaa52591dec9eef22a17ee16d59222589aa5b19e7fa9565d14d74"
     sha256 cellar: :any_skip_relocation, all: "5a2f1a13b6abf5aa47e5bdf92242c7d669d628494dc020a459cf95ee92d88002"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

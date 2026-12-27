@@ -1,8 +1,8 @@
 class Wxmaxima < Formula
   desc "Cross platform GUI for Maxima"
   homepage "https://wxmaxima-developers.github.io/wxmaxima/"
-  url "https://github.com/wxMaxima-developers/wxmaxima/archive/refs/tags/Version-26.10.0.tar.gz"
-  sha256 "6098d3b54b531ed59cd2aff568f70039b41f6e7f89cbb84d1da2e5b796a7bb71"
+  url "https://github.com/wxMaxima-developers/wxmaxima/archive/refs/tags/Version-26.12.2.tar.gz"
+  sha256 "2d5d0b9b2dfe04c144a90cbd5cc873fdab3b6d69ae503e6152f83343111892f9"
   license "GPL-2.0-or-later"
   head "https://github.com/wxMaxima-developers/wxmaxima.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Wxmaxima < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "2abd7a2e0ed1660cd92a2ad44b9aff1b7613fd6dbceeb41345a58e9022286cf8"
-    sha256 arm64_tahoe:       "c45d6e4433850ed3378da18d8ebabc0db4c87fadd7d861afdb85224da2b6abe8"
-    sha256 arm64_sequoia:     "39161c42d8015ad2bacf4fb342c37a0308b5c2222c67477f63b4090ae7713d83"
-    sha256 arm64_linux:       "fca82ecdcc2f4100e4a74395d65955a9033bc98a84c4626af480cc48b49674b5"
-    sha256 x86_64_linux:      "e90de197e91139da291c8654230caa1d0e1c94c27696f8a776670b2cbe046c1d"
+    manifest_sha256 "21a293b409f91dd947cd60e39b81fed74d5a6fa1b27d85e95aca1ed188e28af5"
+    sha256 arm64_golden_gate: "6e523e500f495b7468f9f6b257b212ec03e2d0b72224a67aa367f7229ae2150c"
+    sha256 arm64_tahoe:       "afe3f4da8e6b220f315afd9eb1799e7c6cf4bb40ac18ab224dcf197b3a91b501"
+    sha256 arm64_sequoia:     "4c9e42692f5570360a442536cabab217a5441794f7e3ac08e2e161b00b93b0fc"
+    sha256 arm64_linux:       "43a8ddeae367cf86f653370cf0fc0f2d3e10f865fd060080434a1d51a3028862"
+    sha256 x86_64_linux:      "eadde118e88decce2d4985c5fcac5efe769e0016e877efbe61bd4c275bd57d25"
   end
 
   depends_on "cmake" => :build
@@ -45,6 +46,8 @@ class Wxmaxima < Formula
     EOS
   end
 
+  deny_network_access!
+
   def install
     # Disable CMake fixup_bundle to prevent copying dylibs
     inreplace "src/CMakeLists.txt", "fixup_bundle(", "# \\0"
@@ -55,7 +58,7 @@ class Wxmaxima < Formula
     system "cmake", "-S", ".", "-B", "build-wxm", "-G", "Ninja", *args, *std_cmake_args
     system "cmake", "--build", "build-wxm"
     system "cmake", "--install", "build-wxm"
-    bash_completion.install "data/wxmaxima"
+    bash_completion.install (share/"bash-completion/completions").children
 
     return unless OS.mac?
 

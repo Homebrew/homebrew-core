@@ -6,6 +6,7 @@ class Grt < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "54bf243c90c3094d667d4c7787c6895e4d17c49d2c0a5ac86771b9243cc22c92"
     sha256 cellar: :any,                 arm64_golden_gate: "1a13acbb2022cbc30b1559a16ed4f9e76e8cd8fe22e556f4a5edc9a756da02e6"
     sha256 cellar: :any,                 arm64_tahoe:       "c6059dfbaae19edd07d9b9c4df53dc8797cfe6d918ce9cfec5628bfefc6ca3f7"
     sha256 cellar: :any,                 arm64_sequoia:     "074ba306d1024617ace8a0f056a9c55cf8cdb53ede10471eb77eeab5435f6e6d"
@@ -22,6 +23,8 @@ class Grt < Formula
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[

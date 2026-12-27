@@ -4,15 +4,15 @@ class PerconaServerAT80 < Formula
   url "https://downloads.percona.com/downloads/Percona-Server-8.0/Percona-Server-8.0.46-37/source/tarball/percona-server-8.0.46-37.tar.gz"
   sha256 "cedff3c191ff160dfc0ce1c574440165f3f2bfe7a621699170adf4d1dc556617"
   license "BSD-3-Clause"
-  revision 2
+  revision 4
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "de0f269c7f5f087d904eb8004f45df3e5bc343bdfcb5414adfd6ee2728c3fb0c"
-    sha256 arm64_tahoe:       "d7cc84f9508091a3b226ef4cd40065314a9c6eca67dc8babf6fbd6aafe8f74f3"
-    sha256 arm64_sequoia:     "82d22a628cdfa7737d883e4d5cbfe0f356af0194e005fe53057f02d4200e054f"
-    sha256 arm64_linux:       "35d70a9e6cf5819e6dbe8c5be8ff04695b8eec7342b01882f5eee89c86d596ba"
-    sha256 x86_64_linux:      "2819edd53fa239bec07cdb0f4c8dc45a8678e1a5c7a598270c90d672096280a7"
+    manifest_sha256 "29e75c3a110a2feaec43e2be1dc259e03b403a4c0b7513094ba198490e639202"
+    sha256 arm64_golden_gate: "d0e59d49436c81d77c3979ebdd430d6714e2e2c015dfc4e2bbd2f92c7f9377a1"
+    sha256 arm64_tahoe:       "849b41ddea6c7e79f0e1df9c07d1bdcc0fe815b3b164da0ae47cf514f30cc31e"
+    sha256 arm64_sequoia:     "58af69cb91b2611ede63d9c85aa7bc002685f3ce0b035670e3f6827edf4dc538"
+    sha256 arm64_linux:       "f14fcd0728a29d029727251301da5174f07fd7fb343ffff30e9368a06a341092"
+    sha256 x86_64_linux:      "9fae64e116b282bd3e34799b46c03a92b98fefa3172f0cc49aaf6e0151f30691"
   end
 
   keg_only :versioned_formula
@@ -69,6 +69,9 @@ class PerconaServerAT80 < Formula
   # https://github.com/Homebrew/homebrew-test-bot/pull/820
   patch :DATA
 
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
+
   def install
     # Remove bundled libraries other than explicitly allowed below.
     # `boost` and `rapidjson` must use bundled copy due to patches.
@@ -88,9 +91,9 @@ class PerconaServerAT80 < Formula
     # Workaround for error: 'is_default_constructible' cannot be specialized
     ENV.append_to_cflags "-Wno-invalid-specialization" if OS.mac? && MacOS.version >= :tahoe
 
-    icu4c = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                .to_formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DDEFAULT_CHARSET=utf8mb4
@@ -104,8 +107,8 @@ class PerconaServerAT80 < Formula
       -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_BOOST=#{buildpath}/boost
       -DWITH_EDITLINE=system
@@ -171,7 +174,7 @@ class PerconaServerAT80 < Formula
 
   def caveats
     <<~EOS
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
@@ -211,14 +214,12 @@ class PerconaServerAT80 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

@@ -42,6 +42,7 @@ class VirtManager < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "4be01f5aaf1909514ec1a8f99da4e5dea487acd34cca927cff3e0148c3c86d88"
     sha256 cellar: :any_skip_relocation, all: "652774da2005b93011d2df76ed403c650913a1ecc11af917f3605801f397fbc3"
   end
 
@@ -88,6 +89,8 @@ class VirtManager < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(libexec, python3)

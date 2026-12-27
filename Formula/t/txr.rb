@@ -1,8 +1,8 @@
 class Txr < Formula
   desc "Lisp-like programming language for convenient data munging"
   homepage "https://www.nongnu.org/txr/"
-  url "https://www.kylheku.com/cgit/txr/snapshot/txr-302.tar.bz2"
-  sha256 "f0de012ed62218e049d09a39ae6a9387598d8eac12a7c2d7d9d906c27c36ef54"
+  url "https://www.kylheku.com/cgit/txr/snapshot/txr-306.tar.bz2"
+  sha256 "367597601ff5e26b8469d64dcaf098dbabaf2078385c0fe84f24ab4441b3d145"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,19 +11,18 @@ class Txr < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "773bc545ece9faefd2b81503a159bc67ee80c05ab9caa3fe2f076a468e04ccfc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a3e2696544766b198f2d6be38cee732e7757bc465a85951d3cc69c589a74490"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "080e9b53e0bf6f5fdf978e4498dce5138f32750ceaeeda57a4343a9fc3d9ca79"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b7c6793df7533f54d70fb81522f014fa532c20ddb4386557d40554146b0aa53b"
-    sha256 cellar: :any_skip_relocation, sonoma:            "0db191f5177f88c2347a3374bd99847bc65034f200bd83ed891de7cb69d56823"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ef7c5786a174ca30e31d3d87afa2aeb796cab3c72a837f01397af9011cfe9885"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "28c0d4e14ed8bf41888293d49df188ed82b731ef0dd5fe30fe279c69f4a17b1f"
+    manifest_sha256 "754f2889c2b6ef5ea4f08b4f4b49c37c283e7e51a6496ef357698a1f6763c1c4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f01ccc583f3f4bc43f5ce4554e7c2abdbd033dd11b36b83ff8753b8f2b6cce28"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "720960cdb11147c498419d14dd52ff0b806cb4557c7f5464dc96797ef9fc2ce8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a96a2634ab1a5e38478e3c56653c52dca71b980dbdca27587554c5dc0ad5bd0"
+    sha256 cellar: :any,                 arm64_linux:       "c9fa9badaebedf85112795beb31901f29f5d3194d14ca7dc5d85dc5d812946cf"
+    sha256 cellar: :any,                 x86_64_linux:      "31e88794008aad07e07d0ca9112ead0e2b1a759dacdfd99b09c2de8f625c44d3"
   end
 
   depends_on "pkgconf" => :build
 
   uses_from_macos "bison" => :build
+  uses_from_macos "cpio" => :build
   uses_from_macos "flex" => :build
   uses_from_macos "libffi"
   uses_from_macos "libxcrypt"
@@ -31,6 +30,9 @@ class Txr < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # tests/014/socket-basic.tl needs to bind socket
+  allow_network_access! :test
 
   def install
     # FIXME: We need to bypass the compiler shim to work around `-mbranch-protection=standard`
@@ -47,13 +49,20 @@ class Txr < Formula
       system "./configure", "--no-debug-flags", "--prefix=#{prefix}"
     end
     system "make", "VERBOSE=1"
-    system "make", "tests" # run tests as upstream has gotten reports of broken TXR in Homebrew
     system "make", "install"
     (share/"vim/vimfiles/syntax").install Dir["*.vim"]
     Utils::Gzip.compress(*man1.glob("*.1"))
+
+    # Defer tests to avoid network access. When compressed, adds ~150kB
+    system "make", "install-tests"
+    system "tar", "-czf", pkgshare/"tests.tar.gz", "-C", pkgshare, "tests"
+    rm_r(pkgshare/"tests")
   end
 
   test do
     assert_equal "3", shell_output("#{bin}/txr -p '(+ 1 2)'").chomp
+    # Run tests as upstream has gotten reports of broken TXR in Homebrew.
+    system "tar", "-xzf", pkgshare/"tests.tar.gz"
+    system "./tests/run.sh"
   end
 end

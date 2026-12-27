@@ -14,6 +14,7 @@ class Gdcm < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "8636d408c11f21b12c8284e43e21fe9559ffbe38bed6aa015a79071f35b32566"
     sha256 arm64_golden_gate: "99b7e963bb2c5d1130f510467cab8b281ee944dd499c25046fe11accb9aafce5"
     sha256 arm64_tahoe:       "4f418fe7041cd0575970c66fb70504b1244a1ef0c66ee27a84cfe670b789fcbe"
     sha256 arm64_sequoia:     "69de185dd736947607d0862a9c0ce03a17d72b28a888e18ea3ab7f5ef8db129f"
@@ -47,6 +48,8 @@ class Gdcm < Formula
     type :unofficial
     resolves "https://github.com/malaterre/GDCM/pull/232"
   end
+
+  deny_network_access!
 
   def install
     xy = Language::Python.major_minor_version python3

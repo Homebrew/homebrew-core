@@ -12,13 +12,17 @@ class Winetricks < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "ae2359e4cc84f0b29407d3e4d8824c14ea950f107016b24bc2edf4c01b54485c"
+    rebuild 1
+    manifest_sha256 "349ef3119f4c546acd1978ef9f4d0d4751c66ee614764bcb395bf0fd55a38d00"
+    sha256 cellar: :any_skip_relocation, all: "f37e77b2f9a4e2c95bdc62ea63ac823e80a290b8720118b0369144f7a293b3d4"
   end
 
   depends_on "cabextract"
-  depends_on "p7zip"
+  depends_on "sevenzip"
 
   uses_from_macos "unzip"
+
+  deny_network_access!
 
   def install
     bin.install "src/winetricks"

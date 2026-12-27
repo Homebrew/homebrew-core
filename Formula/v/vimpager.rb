@@ -7,6 +7,7 @@ class Vimpager < Formula
   head "https://github.com/rkitover/vimpager.git", branch: "master"
 
   bottle do
+    manifest_sha256 "91dcb40df9d8a0c070879793e024e14ead52c3fedfe564a86910b650c25fad16"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "96affa9774933e1073b68ff425966c1b423f778880b7a1dfb968a22c5eb82036"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3063e707ee99bf0930d116200bc09709807c0bd69ce7f9d69ba8f147c95ca35"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f2a6dd688af38e4777f82795806da5477f9bbc91f05f1bb567777656169652a"
@@ -23,6 +24,8 @@ class Vimpager < Formula
   end
 
   depends_on "pandoc" => :build
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"

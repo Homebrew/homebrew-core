@@ -1,8 +1,8 @@
 class StripeCli < Formula
   desc "Command-line tool for Stripe"
   homepage "https://docs.stripe.com/stripe-cli"
-  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.55.13.tar.gz"
-  sha256 "d1d6a221560ccbb86307e038ba77ae00be36da2287c3e3de31e643de194c5fb8"
+  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.57.0.tar.gz"
+  sha256 "c86036da6d18a2b0b5fef6612c24c02c4525162fbf956e4c3ed213083bd666d9"
   license "Apache-2.0"
 
   # Upstream creates releases as pre-releases before promoting them
@@ -12,11 +12,12 @@ class StripeCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e37cb9ed49b699e3ca3a51d583e63e6ffb015c944a9e4dae8cefbd5d53feb67"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e37cb9ed49b699e3ca3a51d583e63e6ffb015c944a9e4dae8cefbd5d53feb67"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e37cb9ed49b699e3ca3a51d583e63e6ffb015c944a9e4dae8cefbd5d53feb67"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "734470656b8d5d70dc1a9a0bb821b5351b95dd2394826e452d8a5ce15fcb92ff"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bbc62f37809585d25c19ffde59b8c3822b8d6116a6da9b2617ac66aff17a9db1"
+    manifest_sha256 "f0f974479ca9dac10dd42409537fa9ab8fb969b5c447c1927b7f2678b7c89802"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ed4b6462b00595f3e49aee3b53b3aba6d3e07fa4a533e770a974ceeb711f6c9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ed4b6462b00595f3e49aee3b53b3aba6d3e07fa4a533e770a974ceeb711f6c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1ed4b6462b00595f3e49aee3b53b3aba6d3e07fa4a533e770a974ceeb711f6c9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "16faba01ec1ee43e3d6463fa35fba2f571d0d150466d7a41c2b0c2368e6453f6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f3f14fff8f84563fa3346307c82e9c48d803c0597166d3b32ffbd45b51d66da8"
   end
 
   depends_on "go" => :build

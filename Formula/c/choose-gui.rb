@@ -6,6 +6,7 @@ class ChooseGui < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "d1f4dbb725591dc6a6695846f405db3733b1fb5941e66648830ec0d0f0ee0202"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2aa3f3b8ebc23432ca0858f5c7be899d97cc3d05c025289b5886be4d8de4e31"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a304499bd015b6f52efa885ef54587d334935a0aac8317c71093d76047621cb6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d10306e841ecc9d2386cd713ca9174944a7fd1dfa00f27edbcdfad164abb516"
@@ -19,6 +20,8 @@ class ChooseGui < Formula
   depends_on :macos
 
   conflicts_with "choose-rust", because: "both install a `choose` binary"
+
+  deny_network_access!
 
   def install
     xcodebuild "SDKROOT=", "SYMROOT=build", "clean"

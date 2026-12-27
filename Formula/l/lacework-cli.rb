@@ -2,8 +2,8 @@ class LaceworkCli < Formula
   desc "CLI for managing Lacework"
   homepage "https://github.com/lacework/go-sdk"
   url "https://github.com/lacework/go-sdk.git",
-      tag:      "v2.23.2",
-      revision: "7143419d1cd920743ea373998559937f69cc3451"
+      tag:      "v2.25.0",
+      revision: "0fa14452fffb8f85450abd3d5b9dc7c5c4de1285"
   license "Apache-2.0"
   head "https://github.com/lacework/go-sdk.git", branch: "main"
 
@@ -16,11 +16,12 @@ class LaceworkCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "584ce84e5cb6175acc707d565399805926bf10b7f60379642acf56ac771be93d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "584ce84e5cb6175acc707d565399805926bf10b7f60379642acf56ac771be93d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "584ce84e5cb6175acc707d565399805926bf10b7f60379642acf56ac771be93d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e55e7467969e6eb8db708a51aa193997ec7f5c713bf7d70b3ad24839d6f91aa1"
-    sha256 cellar: :any,                 x86_64_linux:      "c5729b7727b7621d31daad132d38648d54cb40cdf3d55a31dbc9a96f5e54d9cc"
+    manifest_sha256 "ef67703cfff93f0397f9bedc3b0efe496e4b6c449c2833a79956c93a1b348782"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e902c67a4181c8a717c00f38eca1b2973acafd808ebb944f08b46e34a161a29"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e902c67a4181c8a717c00f38eca1b2973acafd808ebb944f08b46e34a161a29"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e902c67a4181c8a717c00f38eca1b2973acafd808ebb944f08b46e34a161a29"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fe1ac210bc57e5ff2d02850602baaa3db9b444ab73f0ee6cac95b1421b67a92f"
+    sha256 cellar: :any,                 x86_64_linux:      "6fb007862aa68ddcb2f9baa1f7f4351ca0c6470bb0f881dcbba8d749a7acf4d0"
   end
 
   depends_on "go" => :build

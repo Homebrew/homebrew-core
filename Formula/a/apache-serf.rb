@@ -28,6 +28,7 @@ class ApacheSerf < Formula
   end
 
   bottle do
+    manifest_sha256 "7f2ad194b50aa58915f2bb9aa36403da283628b0de2b72094750e3ae6366f6fb"
     sha256 cellar: :any, arm64_golden_gate: "aac88de1dcb7b335812f5b0a66a6b9434a39a4404d569aa769704db789afc49b"
     sha256 cellar: :any, arm64_tahoe:       "9a3e8a999e79bd42442c8a39b756eef6021981a41b7a42256fd29b9f926344ba"
     sha256 cellar: :any, arm64_sequoia:     "cf4ac030e7bd4999160a791d4625d88780e2175ef482ce66ec3d524b6b135cb0"
@@ -51,12 +52,17 @@ class ApacheSerf < Formula
 
   def install
     # scons ignores our compiler and flags unless explicitly passed
+    gssapi_dir = if OS.mac?
+      MacOS.sdk_for_formula(self).path/"usr"
+    else
+      formula_opt_prefix("krb5")
+    end
     args = %W[
       APR=#{formula_opt_prefix("apr")}
       APU=#{formula_opt_prefix("apr-util")}
       CC=#{ENV.cc}
       CFLAGS=#{ENV.cflags}
-      GSSAPI=#{OS.mac? ? MacOS.sdk_for_formula(self).path/"usr" : formula_opt_prefix("krb5")}
+      GSSAPI=#{gssapi_dir}
       LINKFLAGS=#{ENV.ldflags}
       OPENSSL=#{formula_opt_prefix("openssl@4")}
       PREFIX=#{prefix}

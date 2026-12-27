@@ -7,6 +7,7 @@ class Vcfexpress < Formula
   head "https://github.com/brentp/vcfexpress.git", branch: "main"
 
   bottle do
+    manifest_sha256 "5b0ca6b878ea916cf5503b52756d8bc4f94c5f1bdcede57cc7dd85c693a03c61"
     sha256 cellar: :any, arm64_golden_gate: "75432627cbb9d543e3c848abc92a1d40f70006cde998b4b174fa9a94ecaf789b"
     sha256 cellar: :any, arm64_tahoe:       "6b65c491b553924d74a27e75da784a7b07727e62dfb5dae317775111daded837"
     sha256 cellar: :any, arm64_sequoia:     "0f4758a5a7c398eaf4243ba120eb87c61c21d8ae6ebc2db2156149f502f6c215"
@@ -30,7 +31,7 @@ class Vcfexpress < Formula
 
   def install
     ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm") if OS.linux?
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     system "cargo", "install", *std_cargo_args
   end
 

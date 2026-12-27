@@ -8,6 +8,7 @@ class Redict < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "b1789c6555512beb40d1de09acdaa4ca263715d6bf080f6def4465983bc2be4e"
     sha256 cellar: :any, arm64_golden_gate: "7d3a3055c6b81114b73681304ea4967de5ce15eee1b35715daeb03e8b242b894"
     sha256 cellar: :any, arm64_tahoe:       "65391c26762bfb75511135a365b49c9213b5161e86aa8458e57de115e2fad077"
     sha256 cellar: :any, arm64_sequoia:     "e4e4c16c3f1c7b01213b47b6d0affbf52b45a7f0145311879bc756a3b4e2c8fe"
@@ -18,6 +19,8 @@ class Redict < Formula
   end
 
   depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}", "CC=#{ENV.cc}", "BUILD_TLS=yes"
@@ -45,6 +48,6 @@ class Redict < Formula
 
   test do
     system bin/"redict-server", "--test-memory", "2"
-    %w[run db/redict log].each { |p| assert_path_exists var/p, "#{var/p} doesn't exist!" }
+    %w[run db/redict log].each { |p| assert_path_exists var/p, "#{var}/#{p} doesn't exist!" }
   end
 end

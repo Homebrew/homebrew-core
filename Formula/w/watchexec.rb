@@ -1,8 +1,8 @@
 class Watchexec < Formula
   desc "Execute commands when watched files change"
   homepage "https://watchexec.github.io/"
-  url "https://github.com/watchexec/watchexec/archive/refs/tags/v2.8.0.tar.gz"
-  sha256 "861496cd1e7d8546f770551893077e9b898fef1a6623d5e2207cf28c932e7738"
+  url "https://github.com/watchexec/watchexec/archive/refs/tags/v2.9.1.tar.gz"
+  sha256 "ebf6ab9c51677893be97ac67519115b6d2f021973370c8645702b01ca950aa3e"
   license "Apache-2.0"
   head "https://github.com/watchexec/watchexec.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Watchexec < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06253ec98bf073e87ed273c9d8d38b206ce0e320a7f4b9547829f7b8240be04a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bd364a09d34d2f5de531027df09516add5c78efcd0a4da7238a7f236d697bab9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75c3f6eadff6ce962697e1119564a6afdbc75a9eb408dac255c87be2cc1b8436"
-    sha256 cellar: :any,                 arm64_linux:       "95acf3788869fcdb7392971f22c297b06892a87239e9de75fe335390bcfa7630"
-    sha256 cellar: :any,                 x86_64_linux:      "9b5a10ec79f90db758e276c68fce081fa0c93690cd943c61c44bf9437db7cc00"
+    manifest_sha256 "70e9488daf08efd9ab0a724d326d412283f34a2f22580e25d4de03a11411fe75"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6bd2bb832d184a53e24744fdf273ed18c5ba286fb4d57b6c052f45519f9aca0f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f214835ded1547eb3c5662729fd4bcb99050f8439321c65101caec2d756f9cea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "47da73fa7c511d4f706291230184ceedd7763781b76958e28eb03c8715e78ad7"
+    sha256 cellar: :any,                 arm64_linux:       "02ebb7e5694c8fa61429e3ef3f1141ac859f569e3dd441a1446dc5a92d736004"
+    sha256 cellar: :any,                 x86_64_linux:      "749a80e0a71132c22ac086329ef78f5dd8e1edca29fc5fbf37c8aab4107c8d56"
   end
 
   depends_on "rust" => :build

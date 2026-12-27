@@ -1,17 +1,18 @@
 class AtuinServer < Formula
   desc "Sync server for atuin - Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.24.8/source.tar.gz"
-  sha256 "2dda9f81e1b42c4f7107aeb7dc8d957f55b43d4b104db73d05caa72a0a675c71"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.29.0/source.tar.gz"
+  sha256 "c0d24bf2d9a6885be33b57a3c7ec878d82d697eabfb2eea9d2c2385cbcf8e938"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7547944d68bf83c4ca87408e2b69643a4c0ab39db4ecff7620c285e5b83b135a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "922f88ba3eff6397377e7ff8595384b6498006f6c1afcf5ef1f72e6adbbad8f9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "efd488dfec7d68d21eca8532a2422ac8ad43fcc5118d211c60e805add3850387"
-    sha256 cellar: :any,                 arm64_linux:       "f1fd54d57fdf558b8d2ccf3709088d4f75ad26deb5495dd360e1b53475d743aa"
-    sha256 cellar: :any,                 x86_64_linux:      "bca7bf50593b86784b4edd4711d3d74966821e82e119c2d69bbd0a250cb3dd7a"
+    manifest_sha256 "412642085a092e2a29ca71284b3617feb559a7d780cee8a0a9d4212295110ab7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5cef99107201a8faa5d487d86e2ab5e50e6876ee659943d2df65d139f4970c4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6979ac06067096b1274163fdc41c11262c212f2948017e44ec27823aae56804f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1a240d20024b31a9b2c8be2c22f6281d4f377d7142f882a0167d1c4698a26db3"
+    sha256 cellar: :any,                 arm64_linux:       "522612a488eef1d3d7a3086c9876e44c01b0af74ae29656f3db0a91a83f9b105"
+    sha256 cellar: :any,                 x86_64_linux:      "ddbae768d838192ea13089d807916b823f888fb8b57d1b78dc88a5c51cf101cc"
   end
 
   depends_on "pkgconf" => :build

@@ -1,8 +1,8 @@
 class Hypopg < Formula
   desc "Hypothetical Indexes for PostgreSQL"
   homepage "https://github.com/HypoPG/hypopg"
-  url "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.5.tar.gz"
-  sha256 "9d1981af0c55ac75ab4e2648e0050ee626c1af4c68b24259e3c744ff5211ce49"
+  url "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.6.tar.gz"
+  sha256 "29501c5815c6adfd6f63a08c00ecb61ae04d9355053e72b51b1acae5a9513a3e"
   license "PostgreSQL"
 
   livecheck do
@@ -11,19 +11,22 @@ class Hypopg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bc7096a0f2486cc661a57eb1a7b1806a97697c2b9a947c8c895c6a470222fe69"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f7fb5f4b7b7c2e6ef1e7773a3d407ada87adec7ef5373fcc7438f72b892029d8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d7cceb7175ad6ba870027ad5ea8b4a38f027f235a330f275ef634887051a265"
-    sha256 cellar: :any,                 arm64_linux:       "80950ebd8821836fb04046e4c96255c01232358e0cba5ea2f117f3a5b34fb655"
-    sha256 cellar: :any,                 x86_64_linux:      "751bb0ff6799880642a0109bf2ad31324e4c795ec954e5c5e267e542365e6fe4"
+    manifest_sha256 "a2b155ea81ab3e1b263725502357b20f4cf6f27c8052d1b19d62db99c8c1456c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ff2c7efff600be6ca88ce2e1e7a8c9dee6d5eb0d6b6f94abfb91dbac7a98abe7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "338aa4e8638bc25cd8fcab1994f781e030678c295d316c4ce3278db1e897303d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ebe6b03e5355f2521d8149f85ac020eef01f6bd2815fcb0e0da5924ef070830"
+    sha256 cellar: :any,                 arm64_linux:       "1e88a6ba8405bef8307c8b5969c27d12f3247c29c17acf76d85bf192ec461249"
+    sha256 cellar: :any,                 x86_64_linux:      "0d309034abced2d3ec9268d8464a8f985b27b31d239a5631f4b90b4eed529ec7"
   end
 
-  depends_on "postgresql@17" => [:build, :test]
   depends_on "postgresql@18" => [:build, :test]
+  depends_on "postgresql@19" => [:build, :test]
 
   def postgresqls
-    deps.map(&:to_formula).sort_by(&:version).filter { |f| f.name.start_with?("postgresql@") }
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
+
+  allow_network_access! :test
 
   def install
     odie "Too many postgresql dependencies!" if postgresqls.count > 2
@@ -31,9 +34,9 @@ class Hypopg < Formula
     postgresqls.each do |postgresql|
       ENV["PG_CONFIG"] = postgresql.opt_bin/"pg_config"
       system "make"
-      system "make", "install", "pkglibdir=#{lib/postgresql.name}",
-                                "datadir=#{share/postgresql.name}",
-                                "pkgincludedir=#{include/postgresql.name}"
+      system "make", "install", "pkglibdir=#{lib}/#{postgresql.name}",
+                                "datadir=#{share}/#{postgresql.name}",
+                                "pkgincludedir=#{include}/#{postgresql.name}"
       system "make", "clean"
     end
   end

@@ -7,6 +7,7 @@ class RunKit < Formula
   head "https://github.com/Esubaalew/run.git", branch: "master"
 
   bottle do
+    manifest_sha256 "012f0928df4633686ab595778c585249ed75c2c4d1849e7ea2e17d58dcc81cb5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "645641c67121535447fc6d0baef9a7341b726e0684eeeeccf833ae7a4f285b53"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f936d6f310efb6d43fafca5add1290feec8a64c8122488ca168f50f132be826"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ab69979940dd0caec1d2702cdd2e779874bd0fc3b969b99bef899f041a932a20"

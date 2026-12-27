@@ -1,8 +1,8 @@
 class RancherCli < Formula
   desc "Unified tool to manage your Rancher server"
   homepage "https://github.com/rancher/cli"
-  url "https://github.com/rancher/cli/archive/refs/tags/v2.15.3.tar.gz"
-  sha256 "c9ea33994de4c4600a403fd6c90545d3481b60fe4e5e96318dbc28c40faa7c68"
+  url "https://github.com/rancher/cli/archive/refs/tags/v2.16.1.tar.gz"
+  sha256 "19f0b01d1d421bae7568e0b49a055fa3d676946eda4a62e52efef75beac6891b"
   license "Apache-2.0"
   head "https://github.com/rancher/cli.git", branch: "main"
 
@@ -15,11 +15,12 @@ class RancherCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "12682b135c7688704906dc2c8e40c518a7c5df498ebf9afe31cfdd2d390f3f42"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1f08de710ecc0713fa98fc9086fa08ece8286b96f03fb439929560869e70e289"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21a686a8625d95c913be56a080eb34b3f5abba2cc578aff14479c23046f46385"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "71efa382996c6045d5681db82b9602f252df11ff068996d801705fe28ee482f1"
-    sha256 cellar: :any,                 x86_64_linux:      "b8875ebe746efc820f9e81eecc94414b56ed31d88e3f6da5da705073125de736"
+    manifest_sha256 "69b5f770a70aeb3d7e8d14324e46f19b78eaee025211b40d0834a77ce974544c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b6a871e3123537ecf8f29ebc9b209fb155bbf83d1cb9991ffb70eecdc1249cb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a06706f840837f95b0273f0b3848b1ec827abd60cd5a91d548481da098f0677d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "adff47c18271424648fa9a461a35e3c4a0b7d383291e7ea18d5f011d1c6ad19f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b489f768975d5b72c53671b740de4acaf49df014c9daa58b8011b3018769e1b2"
+    sha256 cellar: :any,                 x86_64_linux:      "f67b9a1b2ba757a11c45f9a9d773d7529f6b808c6250f7df2a50f13bc8449314"
   end
 
   depends_on "go" => :build

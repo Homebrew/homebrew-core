@@ -1,17 +1,23 @@
 class FilmcraftCli < Formula
   desc "Headless FilmCraft CLI and MCP server to edit, render and export video projects"
   homepage "https://getartcraft.com/apps/filmcraft"
-  url "https://github.com/storytold/filmcraft/archive/refs/tags/v0.20.1.tar.gz"
-  sha256 "1f442d91aa31858ddd4dec9817a466e76c6dafb47f3e402f0f8b6be467c53fe4"
+  url "https://github.com/storytold/filmcraft/archive/refs/tags/v0.21.1.tar.gz"
+  sha256 "508a630e70b96e7d187146eab0dce41887bd81262193b9bf2aba070f1e504101"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/filmcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e2e7c3745ac0cffa86fac520fcbc6b6a752f1928620d353f382dfa4b5cfc47a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98a58ffc5aeccc4fd90ec2e51b17fdbd3a57daab0b257ba139ffb4ef7bf3e852"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "edd7c8a67c18b3f7fae7e14582805a67ff78715735d6887bf6debb9fab2b1a70"
-    sha256 cellar: :any,                 arm64_linux:       "76eee1ad4d781daf90bf4f28f0d5175fa299a71f6f4b07f4142c4cbac78b37de"
-    sha256 cellar: :any,                 x86_64_linux:      "b52e7548255bd789d6e015615f89525966c62dcb2e474d7fbfa6c0e530927588"
+    manifest_sha256 "af45a1fa9e409b51b03c230be57979a8ede1a7b4e57f4aaf242953bc40e0fb09"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c4c15e489930311ddbd3e36d2e1b9809a9ba4f21df3b919cff65027c1f6c737"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9dfcc4d3cfa226154348e074c459481cf90eed2b88cfe55b5799aa15abb471f9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88a97f8e57dbe2b4891a9776ace57b6b09adc5d5b7fc7532cbf5133a08156311"
+    sha256 cellar: :any,                 arm64_linux:       "edd56b15aa76a970b50db0a32dca826cc09c5e6bea9ca9e568662e2bf21bf373"
+    sha256 cellar: :any,                 x86_64_linux:      "833997798957f69eb6fbee47740da0dc8aa347750a700a7901bbed1f7f936235"
   end
 
   depends_on "rust" => :build

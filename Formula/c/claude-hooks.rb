@@ -6,10 +6,13 @@ class ClaudeHooks < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "5bc59b0d361c5b06f7bbebacfcd14dbfda8a3baf9a423dfe4bd61464d4b7c4fb"
     sha256 cellar: :any_skip_relocation, all: "a8961c6143bc341ef7586a528fa3d52f32c72463e9ef14b8bf73f3aaeaee273e"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

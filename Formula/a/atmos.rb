@@ -1,8 +1,8 @@
 class Atmos < Formula
   desc "Universal Tool for DevOps and Cloud Automation"
   homepage "https://atmos.tools"
-  url "https://github.com/cloudposse/atmos/archive/refs/tags/v1.234.1.tar.gz"
-  sha256 "b118a9189ca01c6212e7aa0a10c4d1552a25477b5e556556664edcc2b22d359d"
+  url "https://github.com/cloudposse/atmos/archive/refs/tags/v1.236.0.tar.gz"
+  sha256 "03ae6a3c56b0c7c4d2371f8d5ad7c4a068d6b456363e8c575a59a523ca28b19b"
   license "Apache-2.0"
   head "https://github.com/cloudposse/atmos.git", branch: "main"
 
@@ -14,11 +14,12 @@ class Atmos < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71c76091acd8402a6ef9a29d18fbb4141bb2a076814c78d86d8babce95cec931"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1299ad4b559bfabfd4d8abb0e0fba2d20d4f31f97962bc08258f6607a9e0e779"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "617dd6b63f0660f9056913b1786151cecfe605f89d831bd56c13b32eab7af250"
-    sha256 cellar: :any,                 arm64_linux:       "d9248fe52227bf4fd2873260513e0fe8f4e8e4b603f03ff33029ca6cbf046506"
-    sha256 cellar: :any,                 x86_64_linux:      "2586e93e301b407b311fa246c306cfef895e2a838a8013d7f3e3cab61dad9ea8"
+    manifest_sha256 "6c3a63e70cc961443c78c70f8d520e6f9ef7d05620a0eb1f235ab545c5ac1b11"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bd19b122e4395a35ffdb24721ea4b0056e5ab632e3a7f73e38acd993f227a92"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "287eb71d9f36207611dfbdf0750eb1508e8c5a65f45324e69fc98dfd8188cb43"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e61643cf9130a4fff1c9d04eb66cc7dac2ad32ae2f72b04c8d3ae1a5ffe3d190"
+    sha256 cellar: :any,                 arm64_linux:       "6c153c9a5877906384e541d86c1d5d2e57407c3b02691ee1f873debff5ecba9c"
+    sha256 cellar: :any,                 x86_64_linux:      "a1e7805f38a73bef8a254eaa565bc55e29a6f5bfc11695cc4f1511822743f56d"
   end
 
   depends_on "go" => :build

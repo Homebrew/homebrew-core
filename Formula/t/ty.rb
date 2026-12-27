@@ -1,17 +1,18 @@
 class Ty < Formula
   desc "Extremely fast Python type checker, written in Rust"
   homepage "https://docs.astral.sh/ty/"
-  url "https://files.pythonhosted.org/packages/9b/e4/38d3c128d8ec95c80344c030ed5402c846390f391105fa5789340b454b1d/ty-0.0.105.tar.gz"
-  sha256 "1d4398bd74821b57e6da93f3adcad71699769e3429d099a2d86aa783b6c3fbec"
+  url "https://files.pythonhosted.org/packages/e4/bc/913b087367ee6c4018dbbbee0e34fe9ca26897ee954491e030684e753cb6/ty-1.5.0.tar.gz"
+  sha256 "6644192004f8871890e63e7e1e8784830f710439d1e1ed9d7988a36183fe0b0e"
   license "MIT"
   head "https://github.com/astral-sh/ty.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cdb7b7e9828b12c05eb542413a6dfaf933d5679aa336ec05a9e9616a374d344a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2a037c9afb7a134370ffdf17c2dba54106089155c49e7c235102a1c8e881177"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a28218f6a6eb4ce6998bfad81baafca1e487fbf0f32a3dacc4227093292efeeb"
-    sha256 cellar: :any,                 arm64_linux:       "610e8c962b309dee3b3e2f6bbd488804631510aa98613096cb1f6c24a4de77f6"
-    sha256 cellar: :any,                 x86_64_linux:      "080f3fcd4ede8c3bd1f379bf739e0598edee2e0757d13159fb48549ba0604586"
+    manifest_sha256 "a5cf1bff81ab0be380c470d5777e7c0141e88abcb65edac97ca320b9295471ee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a02c678f4ee4ba2de9831cbd92bb30a9c40d4bfb7b5ed13c59bb8c5f2e195311"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99947ed6fd0f15439eef74cd7d6edb087f26328e39c30230dbbe73abd8f1c8ff"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "09de9ae3be9ca95a71cd524111b813310ab584c5558a797339f420b91caf9af8"
+    sha256 cellar: :any,                 arm64_linux:       "d0e7670fcebd9df857160770873088e93883027f327784513723313c4ea9a6e9"
+    sha256 cellar: :any,                 x86_64_linux:      "fe702aaa723bcf250f10f1a9e17eb99ab2a8b8e58908109a0ee1baca0b6deb62"
   end
 
   depends_on "rust" => :build

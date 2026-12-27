@@ -15,6 +15,7 @@ class Pwsafe < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "2fb0277000a2f3f97542740c860dddda682e892e4707955c35e5455a6368be1a"
     sha256 cellar: :any,                 arm64_golden_gate: "6c718ba50413f0f805cc559980d8f7a29a168dd7009c44be63222f9e40ad6983"
     sha256 cellar: :any,                 arm64_tahoe:       "57e90fcf7be8f03f512d7627c4fe7ffb07704c39aa4fe07aa09d5267c1825f2d"
     sha256 cellar: :any,                 arm64_sequoia:     "5714557f1ea1dc35e1a78aef4e0efaa6c30c5d67069e2d6c9f4cf7a2da28b601"

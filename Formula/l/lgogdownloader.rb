@@ -1,9 +1,10 @@
 class Lgogdownloader < Formula
   desc "Unofficial downloader for GOG.com games"
   homepage "https://sites.google.com/site/gogdownloader/"
-  url "https://github.com/Sude-/lgogdownloader/releases/download/v3.20/lgogdownloader-3.20.tar.gz"
-  sha256 "14dbbaf7d6764143444dbb5be8a53d8fdea6d8647204e05ed81f8dd5e80a4fde"
+  url "https://github.com/Sude-/lgogdownloader/releases/download/v3.21/lgogdownloader-3.21.tar.gz"
+  sha256 "1d02d5a0491915bc645a91706b73224a6bc65670b5bceda77956c295177da6df"
   license "WTFPL"
+  revision 1
   head "https://github.com/Sude-/lgogdownloader.git", branch: "master"
 
   livecheck do
@@ -12,18 +13,18 @@ class Lgogdownloader < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "8bf70da100e92a4c09baa77da04cc4c10fde6b8371d058508392cf7e5c990d3d"
-    sha256 cellar: :any, arm64_tahoe:       "a86e8af5d486fa9e76deda6eaffe935ba194cfcfe50c179784d12723177e58e2"
-    sha256 cellar: :any, arm64_sequoia:     "0e57ddd27354578ba087a0326b386fc9793c94361eb92f89e668da49bcb23d1d"
-    sha256 cellar: :any, arm64_linux:       "9b089f82d5c9a31b81948a32267484c90fd2e59718ec4b2ea7e0a0766a675cda"
-    sha256 cellar: :any, x86_64_linux:      "37ca9c6083cd7a30cbc40640b772c9d035409ca2db0413e2f2eff2f578998423"
+    manifest_sha256 "196b1175ebd86b89922a334828b5027231f0c8a3b09a0ae0133b745bae1ac8ef"
+    sha256 cellar: :any, arm64_golden_gate: "c8e72d0fa6d02ca9974679511e777dc4e6c5d8fecd586057be00a92e5cab65ed"
+    sha256 cellar: :any, arm64_tahoe:       "44b94829fdbff94a2ffb314a795c24baaed2de66e8cdf893d20f4762b70d6185"
+    sha256 cellar: :any, arm64_sequoia:     "0d3e63d80b3e28194d44ad1da44d2d062ee7be83a5777ad47900a9d1bda1e029"
+    sha256 cellar: :any, arm64_linux:       "060ed2e99b9a12881500b33568e393e1d05ed3ef5f0ce9247785b5e3e1bc6612"
+    sha256 cellar: :any, x86_64_linux:      "7c80a75d5dd10bbcca86d8eda448c01c4aba12af9defc4febec495aeb53d43b0"
   end
 
   depends_on "cmake" => :build
   depends_on "help2man" => :build
   depends_on "pkgconf" => :build
   depends_on "boost"
-  depends_on "htmlcxx"
   depends_on "jsoncpp"
   depends_on "rhash"
   depends_on "tidy-html5"

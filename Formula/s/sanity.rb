@@ -1,19 +1,22 @@
 class Sanity < Formula
   desc "Command-line interface for Sanity"
   homepage "https://www.sanity.io/"
-  url "https://registry.npmjs.org/@sanity/cli/-/cli-8.30.0.tgz"
-  sha256 "b62b70c58b10eae5019764e4092fc70fd526cd06841fb1e0d7a796556950b3a0"
+  url "https://registry.npmjs.org/@sanity/cli/-/cli-8.43.1.tgz"
+  sha256 "a247a3a5b937d38750fecac111a6be39c4d3f5bbd2ee04dada971a5ae6a315ed"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "386aee0ac6d5efdad7f45bf1c9f79a1f6cbbd05f872e801ff199675d2da385a9"
-    sha256 cellar: :any, arm64_tahoe:       "386aee0ac6d5efdad7f45bf1c9f79a1f6cbbd05f872e801ff199675d2da385a9"
-    sha256 cellar: :any, arm64_sequoia:     "386aee0ac6d5efdad7f45bf1c9f79a1f6cbbd05f872e801ff199675d2da385a9"
-    sha256 cellar: :any, arm64_linux:       "91fbe9cdf6f7ba19f82df80b84a7f3a9d7becb19622dfe3994768d44084bccb1"
-    sha256 cellar: :any, x86_64_linux:      "6798573c1b58aa54424c5f87e0b1acaf675afaf56ee4becc4182a5a1376cb78c"
+    manifest_sha256 "879052c4b796d8172c6fd828e71d95a3f350cb6f005497c94c2713c8e370330b"
+    sha256 cellar: :any, arm64_golden_gate: "77953a7e80002fd9a0301e45a19c551ca411b54b58bdf39c2f16faa5a9d77738"
+    sha256 cellar: :any, arm64_tahoe:       "77953a7e80002fd9a0301e45a19c551ca411b54b58bdf39c2f16faa5a9d77738"
+    sha256 cellar: :any, arm64_sequoia:     "77953a7e80002fd9a0301e45a19c551ca411b54b58bdf39c2f16faa5a9d77738"
+    sha256 cellar: :any, arm64_linux:       "7b38918be9283dd710293245a6275d2dc3ed10f414026de02271a9826eb9db88"
+    sha256 cellar: :any, x86_64_linux:      "ee4e7dbeca84ae39de1bc74f661898d153e18eca55d749729368d17c6177db15"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

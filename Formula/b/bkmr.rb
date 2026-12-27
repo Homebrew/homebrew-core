@@ -1,8 +1,8 @@
 class Bkmr < Formula
   desc "Unified CLI Tool for Bookmark, Snippet, and Knowledge Management"
   homepage "https://github.com/sysid/bkmr"
-  url "https://github.com/sysid/bkmr/archive/refs/tags/v8.8.0.tar.gz"
-  sha256 "e6a707660bfb64b386d82a3f481ecd4defb3f11e200e10e91e1d09b76b12ad36"
+  url "https://github.com/sysid/bkmr/archive/refs/tags/v8.14.0.tar.gz"
+  sha256 "3c206318d36a9ae466148088232d225b9d9898a08be7767d1c43011757e9671d"
   license "BSD-3-Clause"
   head "https://github.com/sysid/bkmr.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Bkmr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "43819b83621961d979b6aaca30e2fbd8a522f7d5f43d86a57ab780c6e0201ffd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b027b9cacf69bd7694dc246988986961768773a0355ce09e35d8e75c0d1a44c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9b1bb4be7ff53ba72ca65299247f5b9aba03103f589742434fc446bd05ce24d"
-    sha256 cellar: :any,                 arm64_linux:       "6247fbc9e8f4969cbe995a840e7aa23edf94e3deda50fb637e222e7bad21dbc1"
-    sha256 cellar: :any,                 x86_64_linux:      "a9fa849c481f6b9d5ee08c56b510da63ae020923e795e7e44f5143f04b90c67f"
+    manifest_sha256 "66300dd5bbd97918c8cea2b7dc33c208ffeb1f60dd005222c703056ee556e2da"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93f022d43425a501f9100ecc1112da99f288b92075670db2421198aa8334fe0f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f7133f5eaa831f243913eff7bac7cd21cea3f068db7e636830260bbc8245b622"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "031f78aef51eb9b5a3146364366fc69669bc2605f8e6217c623753f9da4837f3"
+    sha256 cellar: :any,                 arm64_linux:       "a5b18542c9346192f7f44a4a0802230b8b2aad88655b61840eff2ee31c332e25"
+    sha256 cellar: :any,                 x86_64_linux:      "1b0829a9e534a1e463d89e2abe3c00c34cf0a467b752bfc6c89d87d37709b34e"
   end
 
   depends_on "rust" => :build

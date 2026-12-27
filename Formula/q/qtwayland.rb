@@ -1,9 +1,9 @@
 class Qtwayland < Formula
   desc "Wayland platform plugin and QtWaylandCompositor API"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtwayland-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtwayland-everywhere-src-6.12.0.tar.xz"
-  sha256 "ae14d9bcf1bb3c300a3ab2e6a53f50284e5c6c966a4ac4cc5aedcb1bc74e4d02"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwayland-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtwayland-everywhere-src-6.12.1.tar.xz"
+  sha256 "226cafcfd3b8c009f178d157d0772f902f6ee693ee39d219aba50eef0473c143"
   license all_of: [
     "GPL-3.0-only", # WaylandCompositor
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] }, # WaylandClient
@@ -21,8 +21,9 @@ class Qtwayland < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_linux:  "5a1c628473ca1b660a8f843218fe86df83b6468a414878a68b57c753ae42145d"
-    sha256 cellar: :any, x86_64_linux: "42084fbeddf3b9d2c79462ac427b890498a7288db42819f305c28be862fac43a"
+    manifest_sha256 "20cb3943959de862ae5b2fc2d2e7bf3d5b204ce3c335fd519449eef62f0cf019"
+    sha256 cellar: :any, arm64_linux:  "e025e86c70c0b2d4063084ae3f26b05b8fe0efb60d91af542aa44fc2c7186a36"
+    sha256 cellar: :any, x86_64_linux: "0e6d00a5cb7a9e788a480811f2406d803ccca8e7330bf1a3cea655601563895e"
   end
 
   depends_on "cmake" => :build
@@ -36,6 +37,8 @@ class Qtwayland < Formula
   depends_on "qtdeclarative"
   depends_on "qtsvg"
   depends_on "wayland"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja",

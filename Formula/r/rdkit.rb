@@ -2,8 +2,8 @@ class Rdkit < Formula
   desc "Open-source chemoinformatics library"
   homepage "https://rdkit.org/"
   # NOTE: Make sure to update RPATHs if any "@rpath-referenced libraries" show up in `brew linkage`
-  url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_09_2.tar.gz"
-  sha256 "42650cd497f4cb8273c935d75f4b48db6da7b9ddad16a0cb2a46271f509c9760"
+  url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_09_3.tar.gz"
+  sha256 "3c7c113ccd3e9196f7914d895839e23a3c937da1228b9e0c1c4b50558fe17d75"
   license "BSD-3-Clause"
   head "https://github.com/rdkit/rdkit.git", branch: "master"
 
@@ -16,11 +16,12 @@ class Rdkit < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "1d437257db16b6726fe3f7dbf24f6ac0558c19a804d1eb284ba9bb494c4d3b1e"
-    sha256 cellar: :any, arm64_tahoe:       "d7de29b71ce3ebdc3f2b892eeb00a0b458bd47280895ffb3112a1f4eb78fa9ea"
-    sha256 cellar: :any, arm64_sequoia:     "81bcfc4a361e3b6d434752c39e023a29f245fd5199027f5686cf6decbb9ca99b"
-    sha256 cellar: :any, arm64_linux:       "47a9b0ef796f08ee8e602d1de96b7754e9c0048b793f41cd03ede7c6f9829298"
-    sha256 cellar: :any, x86_64_linux:      "e6b2f5fc1e6ba7a98e092196fec9eb6ae2b233ed8c6c1c507ffde85f2c6098c4"
+    manifest_sha256 "e27682971ddd118672eae5647b494b4224eb045858dc10b407d188dd3dae60e2"
+    sha256 cellar: :any, arm64_golden_gate: "e86c1140eede5ff97d878ced120e48b78b215003101c77f5dfeff84ea6dd98a4"
+    sha256 cellar: :any, arm64_tahoe:       "f155149a33d4ffcd46cb23fb429ed1382d403997027a4fb062996196686dfa48"
+    sha256 cellar: :any, arm64_sequoia:     "1068408ad61215dd68ee717333707eaa3c616f4f7fe4cfe0b4f54d32d50777b5"
+    sha256 cellar: :any, arm64_linux:       "0b98c8e1b0382c34dcd42a1e64701097f3b8248a368d815adf360c311e2ded25"
+    sha256 cellar: :any, x86_64_linux:      "ae53d2b11a8029eb366033e7ed93eea26e2f976f493cad78395b62afc0b8788d"
   end
 
   depends_on "catch2" => :build
@@ -47,21 +48,17 @@ class Rdkit < Formula
     sha256 "1b1597f0aa5452b971a94ab13d8de3b59cce17d9c43c8081aa62f42b3376df96"
   end
 
-  def postgresqls
-    deps.select { |d| d.name.match? Version.formula_optionally_versioned_regex(:postgresql) }
-        .map(&:to_formula)
-        .sort_by(&:version)
-  end
+  allow_network_access! :test
 
-  def install
-    odie "Too many postgresql dependencies!" if postgresqls.count > 2
-    (buildpath/"better_enums").install resource("better_enums")
+  def postgresqls = deps("postgresql").map(&:to_formula).sort_by(&:version)
 
+  def cmake_args
     python_rpath = rpath(source: lib/Language::Python.site_packages(python3))
     python_rpaths = [python_rpath, "#{python_rpath}/..", "#{python_rpath}/../.."]
-    args = %W[
+    rpath_flags = python_rpaths.map { |path| "-Wl,-rpath,#{path}" }.join(" ")
+    %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
-      -DCMAKE_MODULE_LINKER_FLAGS=#{python_rpaths.map { |path| "-Wl,-rpath,#{path}" }.join(" ")}
+      -DCMAKE_MODULE_LINKER_FLAGS=#{rpath_flags}
       -DCMAKE_PREFIX_PATH='#{formula_opt_lib("maeparser")};#{formula_opt_lib("coordgen")}'
       -DCMAKE_REQUIRE_FIND_PACKAGE_coordgen=ON
       -DCMAKE_REQUIRE_FIND_PACKAGE_maeparser=ON
@@ -80,7 +77,23 @@ class Rdkit < Formula
       -DRDK_BUILD_FREESASA_SUPPORT=ON
       -DPython3_EXECUTABLE=#{python3}
     ]
-    system "cmake", "-S", ".", "-B", "build", "-DRDK_BUILD_PGSQL=OFF", *args, *std_cmake_args
+  end
+
+  def fetch
+    (buildpath/"better_enums").install resource("better_enums")
+
+    # Configure the build during fetch phase to download bundled dependencies:
+    # AvalonToolkit, FreeSASA, YAeHMOP, RingDecomposerLib, pubchem_shape,
+    # chemdraw and comicneue. These are checksum verified (though via MD5).
+    #
+    # TODO: try switching to resources. This currently requires manual resource updates
+    # as we cannot use LATEST_VERSION livecheck when tags don't match formula version.
+    system "cmake", "-S", ".", "-B", "build", "-DRDK_BUILD_PGSQL=OFF", *cmake_args, *std_cmake_args
+  end
+
+  def install
+    odie "Too many postgresql dependencies!" if postgresqls.count > 2
+
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
@@ -104,7 +117,7 @@ class Rdkit < Formula
                       "-DRDK_BUILD_PGSQL=ON",
                       "-DPostgreSQL_ROOT=#{postgresql.opt_prefix}",
                       "-DPostgreSQL_ADDITIONAL_VERSIONS=#{postgresql.version.major}",
-                      *args, *std_cmake_args
+                      *cmake_args, *std_cmake_args
       system "cmake", "--build", "#{builddir}/Code/PgSQL/rdkit"
       system "cmake", "--install", builddir, "--component", "pgsql"
     end

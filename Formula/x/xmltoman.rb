@@ -13,6 +13,7 @@ class Xmltoman < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "3535519f07bc3b74412bd06a010b0041d76568c194ccc26d326e2f883dacf605"
     sha256 cellar: :any_skip_relocation, all: "030311ad2a8646176d1d60e593d9829323b27d8412838a6751b850af08d2bdf5"
   end
 

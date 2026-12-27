@@ -1,17 +1,18 @@
 class Containerd < Formula
   desc "Open and reliable container runtime"
   homepage "https://containerd.io"
-  url "https://github.com/containerd/containerd/archive/refs/tags/v2.4.2.tar.gz"
-  sha256 "02cbbecd0ef78a521d124afa791b843ba5458ef206e1f7f017999ff45c80c0b4"
+  url "https://github.com/containerd/containerd/archive/refs/tags/v2.4.4.tar.gz"
+  sha256 "2b0627201f26aae996f7b38497be1b1468b15f686a1222be3fd9f6cf1e7fe4f0"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fc4aab39c42519f1bef0559850f778e44387a6ecaeb6bff13cf33005b6caaeda"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f073e764d73493825dcce277ceda20325960d37334a7fdc64adb0d8edad1acc1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "507dd8b44f657a3ccaf2f8029e50fc9e5429462be4d7dd4e848af80c8ab91e16"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9e2f2d804f9caa23429c170b45cfd18f6c04c47ea64969fd822f690754dd9f3c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7700772e9daad4a8dd13443d2552ce2e21c36d268dffbed1ae0cf65bd1abe7da"
+    manifest_sha256 "f9a2bc7627eb0a3d55f43f8df5e1e8bf24106037fa14666a9fc8ea9ca7c5ce72"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a60d0930a0dca17d9749ebd8de8d8313020247cafb3f82ca9ec2106d061e5b0c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ecefde37f15fffdacd0e51fb5cb96bfe39b17a64ed66eef8f2d01ecaa914605b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c272864a3cda5dcf87ff015cdba001fd0b5edbce55e9664841da7b2ee3222301"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7557ef1724eeedb33c7e6069875dc5f0ccbfb3ac0b1f65eb1e1523fcda004a52"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ca452bcd3ad0d1d6a183a4de5527160edaf8d90094d7b6b4738916614cef01f9"
   end
 
   depends_on "go" => :build

@@ -1,9 +1,9 @@
 class Mpg123 < Formula
   desc "MP3 player for Linux and UNIX"
   homepage "https://www.mpg123.de/"
-  url "https://www.mpg123.de/download/mpg123-1.33.7.tar.bz2"
-  mirror "https://downloads.sourceforge.net/project/mpg123/mpg123/1.33.7/mpg123-1.33.7.tar.bz2"
-  sha256 "31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee"
+  url "https://www.mpg123.de/download/mpg123-1.34.1.tar.bz2"
+  mirror "https://downloads.sourceforge.net/project/mpg123/mpg123/1.34.1/mpg123-1.34.1.tar.bz2"
+  sha256 "e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad"
   license "LGPL-2.1-only"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class Mpg123 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "56935f0083f633dda54cf02b939659c5476ba40102dd520126e8c3af762633f3"
-    sha256 arm64_tahoe:       "5fcd87caeb9b6e6730d7de5c7738e785c84814c641d1ba9ac578a142d2b033f5"
-    sha256 arm64_sequoia:     "80869bcfed43252f222be16fd652b8e691cb4a144778681853ed76e1d45a7143"
-    sha256 arm64_linux:       "0de606c35f2bf02345bccfc76794d332ae69abe87e62bd40c8ff6ad00f774cd4"
-    sha256 x86_64_linux:      "ce54f5c88411e9986a0a5dca95579a1342e19011c8220355961c3074c823f4f4"
+    manifest_sha256 "f54f46177136d347595f00f5bf267c0aa1f643bd53effbdd5a7087bf6ae7a20a"
+    sha256 arm64_golden_gate: "1c6d610706d9fb9f196df992354ca8ac428293a79ce46c4e0f57d983735bf899"
+    sha256 arm64_tahoe:       "9f7ef75d41b996af35a01cc5ad83132a4625331d7719531701c8853e82eb5381"
+    sha256 arm64_sequoia:     "1321f639d916fffc2475b9f08eaf8b40676032677c23e284e691de6a7fc3fd17"
+    sha256 arm64_linux:       "a20baa2e52f56a4aa591999957ca2b06c7b56a1b233cc7e849a29985f56fd0a8"
+    sha256 x86_64_linux:      "92eccd6444578f8feb90ffa5c62e601045a601a7cb2287712bb6101f6399e2a6"
   end
 
   deny_network_access!

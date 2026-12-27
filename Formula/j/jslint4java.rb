@@ -7,10 +7,13 @@ class Jslint4java < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "73d56b04dff58cce8b5c2dacf1fae9fcaf9dd3390a51c2da1495e08405f83495"
     sha256 cellar: :any_skip_relocation, all: "96eda9ffe32e9dae5f01ef6dbad6c26ae7deeff1ad79163c18c0331819d44e46"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     doc.install Dir["docs/*"]

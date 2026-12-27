@@ -6,6 +6,7 @@ class Ugit < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "6f4b2701c6668860943e04aab3b01b9c02cc50ec9ed87cdbf64f59f207895e94"
     sha256 cellar: :any_skip_relocation, all: "5d2cbe4ed925006cc99467b8a4b837b75e60a2381641b15471fd71a08d0d2b5d"
   end
 
@@ -16,6 +17,8 @@ class Ugit < Formula
   end
 
   conflicts_with "git-extras", because: "both install `git-undo` binaries"
+
+  deny_network_access!
 
   def install
     bin.install "ugit"

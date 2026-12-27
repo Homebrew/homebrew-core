@@ -1,8 +1,8 @@
 class BazelAT7 < Formula
   desc "Google's own build tool"
   homepage "https://bazel.build/"
-  url "https://github.com/bazelbuild/bazel/releases/download/7.7.2/bazel-7.7.2-dist.zip"
-  sha256 "f40c88b52da292746b6ccf742a0e3f0897a7e4ac24d0143b860f1857f220d5ec"
+  url "https://github.com/bazelbuild/bazel/releases/download/7.7.3/bazel-7.7.3-dist.zip"
+  sha256 "a6b7ddcb809bded9a3a736aabc2084a43c84668b0a3007921b91c70e1a3ad814"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,12 @@ class BazelAT7 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a856341f521cc232736f31476370f9af63e5508e41f0163af696f2acc3821ad0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c436f45190502bca9761f1b8efd9159e4478516559d91354ea02d3d6000efc25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2e27d2845a972ccbdcb40abd1cbd30c1121dac049c3ace3c7f45d11f036cda8a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d21460df11866ec48ecccddd55290b38e86eb09eab022abc72d226e10aed0597"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ef94d9ceef72abc98a895670f0efa3c86037f817872731bb392e26233e92beff"
+    manifest_sha256 "bd635c1220262b61ac1856e14db43e77279a626ee38df6b184ef6f23e31d32a9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8d6f123b0cc0e6a686502ac1a669687ee3703360eb2a18023df5d40acea5b89"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f93bcbb668388b2b97b1ab21d56c7295cf2836fad157b1219f5c8a9839640779"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8826b681e3ce36c8684fefe9c7e54ff5a9883588b36fd1d561a687c96549a0e3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b9606f3f3b679b913f358fe9c0cac9d2ee7df0a38da75de6af17fbb385b76b5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "89b61927bae485db228acb4ac036ed31e829ea06ff8ea2ec3265c38c24fcae3e"
   end
 
   keg_only :versioned_formula
@@ -35,6 +36,26 @@ class BazelAT7 < Formula
     # but this means brew cannot rewrite paths for non-default prefix
     pour_bottle? only_if: :default_prefix
   end
+
+  resource "bazel-completion.bash" do
+    url "https://github.com/bazelbuild/bazel/releases/download/7.7.3/bazel-7.7.3-completion.bash"
+    sha256 "0d3e8feb0bb007ad43ab9da22517c523837ceb47b02db61253a15d85e07279a1"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
+  resource "bazel-completion.fish" do
+    url "https://github.com/bazelbuild/bazel/releases/download/7.7.3/bazel-7.7.3-completion.fish"
+    sha256 "9aa47c4aa276d0901ea36ed504aa70a9d891fed35659b70b66411f2a44b18582"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
+  allow_network_access! :test
 
   def bazel_real
     libexec/"bin/bazel-real"
@@ -75,20 +96,15 @@ class BazelAT7 < Formula
 
     cd "sources" do
       system "./compile.sh"
-      system "./output/bazel", "--output_user_root=#{buildpath}/output_user_root",
-                               "build",
-                               *extra_bazel_args,
-                               "scripts:bash_completion",
-                               "scripts:fish_completion"
 
       bin.install "scripts/packages/bazel.sh" => "bazel"
       ln_s bazel_real, bin/"bazel-#{version}"
       (libexec/"bin").install "output/bazel" => "bazel-real"
       bin.env_script_all_files libexec/"bin", java_home_env
 
-      bash_completion.install "bazel-bin/scripts/bazel-complete.bash" => "bazel"
+      bash_completion.install resource("bazel-completion.bash").cached_download => "bazel"
+      fish_completion.install resource("bazel-completion.fish").cached_download => "bazel.fish"
       zsh_completion.install "scripts/zsh_completion/_bazel"
-      fish_completion.install "bazel-bin/scripts/bazel.fish"
     end
 
     # Workaround to avoid breaking the zip-appended `bazel-real` binary.

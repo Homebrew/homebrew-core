@@ -1,8 +1,8 @@
 class Bmake < Formula
   desc "Portable version of NetBSD make(1)"
   homepage "https://www.crufty.net/help/sjg/bmake.html"
-  url "https://www.crufty.net/ftp/pub/sjg/bmake-20260912.tar.gz"
-  sha256 "b6bd32964cbe451be2838822c9d200b7c7e76a2a5947c03feb71dc6bd72988bd"
+  url "https://www.crufty.net/ftp/pub/sjg/bmake-20261221.tar.gz"
+  sha256 "3301026c2f53ae5546d2fb6eb1edc01237c6513d30aaa61e3ba263a65ca665da"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,14 +12,17 @@ class Bmake < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47a0576cf8407e0ddf40c9f4b2451390098d5b1c95fc6c7530990d487b5382cc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93f2a6f6db6d6fa92fa29472294bcf2d8bb358eae85bce25a3c7d80fc3c14956"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aeb5e436cc198a498e1f90442eefa854ac2c46db20fced7bb0e1c9198b2f838d"
-    sha256                               arm64_linux:       "0ff638f07d03a31fe4ad471a955407c33cc4de360d9693e089208d7afd780a71"
-    sha256                               x86_64_linux:      "091dbce9cdb453409cb546dd26ef91771e4b68dea28e5fed5246904b31be3d09"
+    manifest_sha256 "4015c0af75495e2b33c9fe3ec8736e35cd311a27923837701c5931ad177687e3"
+    sha256 arm64_golden_gate: "21454089a0c5a3680bcb60fff6a3970e202f190eee06037a511569aa8b24fc06"
+    sha256 arm64_tahoe:       "f362377c563186b7180d89e2789a372c7b6f8afe4b7d3dd1d718ab9982e0308e"
+    sha256 arm64_sequoia:     "a8d09555e35897513e3d37eb610dd5222ce51e16e45c82df31b927f64ea57781"
+    sha256 arm64_linux:       "3f91226c49f410ccc91c1bc6969cf9df226217786d3fc175fcbd23856bd3200c"
+    sha256 x86_64_linux:      "862189d505ef490a61441d724da78176ec15c65b8bd45fb2b91733bc53f7a277"
   end
 
   uses_from_macos "bc-gh" => :build
+
+  deny_network_access!
 
   def install
     # -DWITHOUT_PROG_LINK means "don't symlink as bmake-VERSION."

@@ -14,6 +14,22 @@ class Sratoolkit < Formula
       livecheck do
         formula :parent
       end
+
+      # Apply open PR to fix build with CMake 4.5
+      patch do
+        url "https://github.com/ncbi/ncbi-vdb/commit/8700267f9ae7e29966439cc0f3f32e96a12ea126.patch?full_index=1"
+        sha256 "285873e647c8b9e32e6051243c65fb16cdd1e47339bda1bcd74eb02db19f829a"
+        type :unofficial
+        resolves "https://github.com/ncbi/ncbi-vdb/pull/309"
+      end
+    end
+
+    # Apply open PR to fix build with CMake 4.5
+    patch do
+      url "https://github.com/ncbi/sra-tools/commit/dceca43ba94b82ce8ba5dde0bcccfafbaf9de16f.patch?full_index=1"
+      sha256 "e1e61e27aa7111323cb61621e58b352369611a8f7651f411edfaf0e00326b74e"
+      type :unofficial
+      resolves "https://github.com/ncbi/sra-tools/pull/1223"
     end
   end
 
@@ -23,6 +39,7 @@ class Sratoolkit < Formula
   end
 
   bottle do
+    manifest_sha256 "151a16434b1fdb5f44a124a47c03abe906a124ca3368919b17d64dbbc2707ab7"
     sha256 cellar: :any,                 arm64_golden_gate: "c3ce8ec61a97cdaafaf0347df1e8496dc51c7acdfb32eb0f5cae316210b65ca6"
     sha256 cellar: :any,                 arm64_tahoe:       "ea15253c72d8bfbac1caaefac0cf90bc48d6a215af38d5d0b8af0cae50be524d"
     sha256 cellar: :any,                 arm64_sequoia:     "2eb1898cc5afb9fb2e81c1f56a25cdea78385d8a1236721723f36a2223a59c66"
@@ -45,6 +62,8 @@ class Sratoolkit < Formula
 
   uses_from_macos "libxml2"
 
+  allow_network_access! :test
+
   def install
     odie "ncbi-vdb resource needs to be updated" if build.stable? && version != resource("ncbi-vdb").version
 
@@ -54,14 +73,16 @@ class Sratoolkit < Formula
     # herr_t h5e = H5Oget_info_by_name( self->hdf5_handle, buffer, &obj_info, H5P_DEFAULT );
     ENV.append_to_cflags "-DH5_USE_110_API"
 
-    system "cmake", "-S", "ncbi-vdb-source", "-B", "ncbi-vdb-build", *std_cmake_args,
-                    "-DNGS_INCDIR=#{buildpath}/ngs/ngs-sdk"
+    system "cmake", "-S", "ncbi-vdb-source", "-B", "ncbi-vdb-build",
+                    "-DNGS_INCDIR=#{buildpath}/ngs/ngs-sdk",
+                    *std_cmake_args
     system "cmake", "--build", "ncbi-vdb-build"
 
-    system "cmake", "-S", ".", "-B", "sra-tools-build", *std_cmake_args,
+    system "cmake", "-S", ".", "-B", "sra-tools-build",
                     "-DVDB_BINDIR=#{buildpath}/ncbi-vdb-build",
                     "-DVDB_LIBDIR=#{buildpath}/ncbi-vdb-build/lib",
-                    "-DVDB_INCDIR=#{buildpath}/ncbi-vdb-source/interfaces"
+                    "-DVDB_INCDIR=#{buildpath}/ncbi-vdb-source/interfaces",
+                    *std_cmake_args
     system "cmake", "--build", "sra-tools-build"
     system "cmake", "--install", "sra-tools-build"
 

@@ -1,16 +1,17 @@
 class Proteinortho < Formula
   desc "Detecting orthologous genes within different species"
   homepage "https://gitlab.com/paulklemm_PHD/proteinortho"
-  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.7/proteinortho-v6.3.7.tar.gz"
-  sha256 "9ebc51af7f9653a24d93cb930afebf4fbc3df5be088c121ddf56928556187830"
+  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.9/proteinortho-v6.3.9.tar.gz"
+  sha256 "baa8a6aa0de0e79b9c4d85cfed6ca855cbd785b800fb0b48124f79cb2373e4ea"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "da693ce66b7938528e06d7a449d8d76f7e9ae628c6c650b1aa5b83fb2a1af382"
-    sha256 cellar: :any, arm64_tahoe:       "f03983fbc6739867d30c9d7762c0ef26a8b7de5d80c2559b88ab690df7d0312e"
-    sha256 cellar: :any, arm64_sequoia:     "65a313e433ceeedb616cdaff5c78371bf09e017ff8fc894dd37515d875ed0f58"
-    sha256 cellar: :any, arm64_linux:       "86a0133fdf7518970a0a64298282ec534d9c1487db0cfbb5ab6f10406fd7a83b"
-    sha256 cellar: :any, x86_64_linux:      "5d8a81a029a52e80a455af92c6b7206e040ad614beb966e55bb441a9f7694a93"
+    manifest_sha256 "94088044db3d75a5ccae21155180a2e0a352f0de8f47f00e9edd52449a02866b"
+    sha256 cellar: :any, arm64_golden_gate: "fffa2fcd7d5636b03cad64684fd80854ece2b2a14c8ac126284a8af31d576be1"
+    sha256 cellar: :any, arm64_tahoe:       "dbddb7d47c3d20d78e5bac6c4e6c9e580f7981048a8c94a06855b0fbdd574ac5"
+    sha256 cellar: :any, arm64_sequoia:     "abd7f02b9b569c192b9c848a9e3c4c389f8e88e1980d03bd3ca2e3fd9bfb5b28"
+    sha256 cellar: :any, arm64_linux:       "97ac9991a1d80d840c67087df875bd67276e90340b1a34d25a1917adbb887c2c"
+    sha256 cellar: :any, x86_64_linux:      "72920f7066093bc440263a9b85b5614e63188cb7d65f5986ca28594415362d3e"
   end
 
   depends_on "diamond"
@@ -23,14 +24,16 @@ class Proteinortho < Formula
   end
 
   resource "DBI" do
-    url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.647.tgz"
-    sha256 "0df16af8e5b3225a68b7b592ab531004ddb35a9682b50300ce50174ad867d9aa"
+    url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz"
+    sha256 "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0"
   end
 
   resource "DBD::SQLite" do
-    url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.78.tar.gz"
-    sha256 "efbad7794bafaa4e7476c07445a33bbfe1040e380baa3395a02635eebe3859d5"
+    url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.79.tar.gz"
+    sha256 "dce3f4b6959992ed8af971042832e736172a0a4e6101e6b98435dca03a36fc2f"
   end
+
+  deny_network_access!
 
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"

@@ -6,7 +6,7 @@ class MysqlAT80 < Formula
   url "https://cdn.mysql.com/Downloads/MySQL-8.0/mysql-boost-8.0.46.tar.gz"
   sha256 "dff4332ee7f8f37fc0516c66763600a22a81c8192c743c477b6484206e314f2f"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
-  revision 6
+  revision 8
 
   livecheck do
     url "https://dev.mysql.com/downloads/mysql/8.0.html?tpl=files&os=src&version=8.0",
@@ -15,12 +15,12 @@ class MysqlAT80 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 arm64_golden_gate: "cd84509234452aee69c602243d6ae00bc79d4ad51aea67e56dd46b81ba8b815f"
-    sha256 arm64_tahoe:       "4a85d1976fe1daa64777c539b1059267e240de623a83879c0743b8ef90ac632a"
-    sha256 arm64_sequoia:     "4f53425962642e737efaebb71b0a7a00e70cc4b5ef705cdc2d9ed64708211ca7"
-    sha256 arm64_linux:       "286397e7228637dda20a7f98e4e988224072a326a8e21b6b20774cf1d80b5984"
-    sha256 x86_64_linux:      "7313c13d0ad1a4c353fd3a42eec37cd7c579cc2cef7add1cce53a34d5fb5e032"
+    manifest_sha256 "d8f9c9e75d072a43537c4ba1dc037618c9e858e7e1368861820c097372917c5b"
+    sha256 arm64_golden_gate: "f943f81551728342401ed19ea7aad35217e6944ba15e9e0294035f497f772318"
+    sha256 arm64_tahoe:       "ce45285b58e07531365a6dba861082e40bad528f1b7e8b95fce09a84f7223283"
+    sha256 arm64_sequoia:     "b92ddd9bd8d800e5ac2d279a57a1b1db2c038c0bb4cb03c0080de97e5ee52862"
+    sha256 arm64_linux:       "813670c72f74f073a25ada35fe5b4e472c78a563903f87736601335ccb699a02"
+    sha256 x86_64_linux:      "c57fa016d6eeffcca95f6376940c332565f821e1ec81c43f0dad42a3d183407e"
   end
 
   keg_only :versioned_formula
@@ -55,6 +55,9 @@ class MysqlAT80 < Formula
   # https://github.com/Homebrew/homebrew-test-bot/pull/820
   patch :DATA
 
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
+
   def install
     # Remove bundled libraries other than explicitly allowed below.
     # `boost` and `rapidjson` must use bundled copy due to patches.
@@ -68,9 +71,9 @@ class MysqlAT80 < Formula
     # Workaround for error: 'is_default_constructible' cannot be specialized
     ENV.append_to_cflags "-Wno-invalid-specialization" if OS.mac? && MacOS.version >= :tahoe
 
-    icu4c = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                .to_formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DINSTALL_DOCDIR=share/doc/#{name}
@@ -82,8 +85,8 @@ class MysqlAT80 < Formula
       -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_BOOST=boost
       -DWITH_EDITLINE=system
@@ -140,7 +143,7 @@ class MysqlAT80 < Formula
       A "/etc/my.cnf" or "/etc/mysql/my.cnf" from another install may interfere
       with a Homebrew-built server starting up correctly.
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
@@ -180,14 +183,12 @@ class MysqlAT80 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

@@ -1,18 +1,19 @@
 class Opentofu < Formula
   desc "Drop-in replacement for Terraform. Infrastructure as Code Tool"
   homepage "https://opentofu.org/"
-  url "https://github.com/opentofu/opentofu/archive/refs/tags/v1.13.9.tar.gz"
-  sha256 "acb73b84a4f32150f8a097841fe2c48a2e13d35656ddab4851f46a4d681cdde4"
+  url "https://github.com/opentofu/opentofu/archive/refs/tags/v1.13.13.tar.gz"
+  sha256 "a2c28128e38dabc5f0bf9c3de4ae02128cc9cf9be47b041ecfcc77b1d48e35b7"
   license "MPL-2.0"
   compatibility_version 1
   head "https://github.com/opentofu/opentofu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f2f0d32bb2daeb5c077827b10b804ce4ba1cf473a76027babad82b820808a985"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "105c7890a9daea9ba1dd4e2f031afb49a1f73eacf1deaf58e10b9498f5a0258e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "207603cfbf22291af160a794d217abe6d13ef6d36642e2ba8d02a10be0563b58"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0ed63836df85edd6f55eac157e759bef61122c5a760495532c568116ebab2738"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0170fb78939f395c0d898fd1e6fe1a74ac709b25e78c83c94fa615feccfb94b5"
+    manifest_sha256 "90914e00ab825c4f95561ab9b8d0542a4b6788a26cf521b189031c9f1b878741"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "713f553f8b22e41d7113d5f5c1f7fd79f28c536c4d39548589dc43749061b92f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa6dd1f28392fb195ee37862258b2190e4aae9389dde66c788c5f1f41e4f7765"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9dd85a07a59f902ef2fe224e6074a3a088a9de3b4f8738cb88ba09e0d572b5db"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2b32f9008cf236c0c1adfbdb6a95c9706a38e1564899d5f1573455d753198356"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c009b5d03e29725396a5b0cd0c45471f5fd0276b57618ae7a1bebbb8d37a9f60"
   end
 
   depends_on "go" => :build

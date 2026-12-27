@@ -6,10 +6,13 @@ class Wuchale < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "951e14b8e4c98b4e43a8350b5d308da9fd4ff4f8d3f84361140ebc14a620147a"
     sha256 cellar: :any_skip_relocation, all: "a852fad3c08ebc0c362e8517e2bad7ccb8256bf01b39a162604c0007ce3242b8"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

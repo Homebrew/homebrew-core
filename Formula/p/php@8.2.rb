@@ -2,9 +2,9 @@ class PhpAT82 < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.2.35.tar.xz"
-  mirror "https://ftp.osuosl.org/pub/php/php-8.2.35.tar.xz"
-  sha256 "5737b98601fe5ab1b8c5db0c82ed3158acb9283ed3081ffe2faffb9ac81455e6"
+  url "https://www.php.net/distributions/php-8.2.37.tar.xz"
+  mirror "https://ftp.osuosl.org/pub/php/php-8.2.37.tar.xz"
+  sha256 "aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263"
   license all_of: [
     "PHP-3.01",
 
@@ -28,7 +28,6 @@ class PhpAT82 < Formula
     "TCL",                   # 7
     "Zlib",                  # 8
   ]
-  revision 1
 
   livecheck do
     url "https://www.php.net/downloads?source=Y"
@@ -36,11 +35,12 @@ class PhpAT82 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "68b87365cac39dede9e2dadbbff499682dceb9dd9774dbbceb47897366329756"
-    sha256 arm64_tahoe:       "ccb8669b1d8c838c155c659c50b171730eedbe289a16e714e65834e9d678c7d7"
-    sha256 arm64_sequoia:     "d684684f900ef9cf2a567d78919cead13c3caa0b4ada8b16e800f1fe8a8cd069"
-    sha256 arm64_linux:       "9eaafa4d54a91575296c12dcbe71a5c14c224858fe0236b6b2ec2b77db707817"
-    sha256 x86_64_linux:      "120c40f75268f5e60831b16bbcd26da025e229c425d72d2f8aa4ff7bdd7caf9d"
+    manifest_sha256 "ca24d2515dd6a544daf971e4d3fd501aa5f9fcd7c095ad5db0e584595f8c7e0c"
+    sha256 arm64_golden_gate: "0bcc60448ccacf27632cbf31dfba276a651e623099a8423a4a0c6c8cf9bffdfd"
+    sha256 arm64_tahoe:       "329aacbbc7f6a12a44d4f12ee43953f466458624b4aca0f48d13407d85c79d5e"
+    sha256 arm64_sequoia:     "4ba3e751561281ecdf09fc268a18f0eae9c71a7a63209866765e5a17ce6f9b09"
+    sha256 arm64_linux:       "2a56625e6cd29cff91438a1bd59021c7442a4d81830842a0de5cadb95a6ab4c4"
+    sha256 x86_64_linux:      "1ee9d899e3e7b964dbe1bc770c40d35e59ed0c844576b27b1531ad597134bd20"
   end
 
   keg_only :versioned_formula
@@ -369,26 +369,15 @@ class PhpAT82 < Formula
       </FilesMatch>
     CONF
 
-    begin
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf"
+    with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
+    end
 
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
-      sleep 10
-      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      if pid
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      end
-      if fpm_pid
-        Process.kill("TERM", fpm_pid)
-        Process.wait(fpm_pid)
+    with_test_process(sbin/"php-fpm", "-y", "fpm.conf") do
+      with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf") do
+        sleep 10
+        assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
       end
     end
   end

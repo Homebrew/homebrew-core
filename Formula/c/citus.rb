@@ -1,8 +1,8 @@
 class Citus < Formula
   desc "PostgreSQL-based distributed RDBMS"
   homepage "https://www.citusdata.com"
-  url "https://github.com/citusdata/citus/archive/refs/tags/v14.3.0.tar.gz"
-  sha256 "1d024dddcf448e553994b07d8def22d6db30dc27388560c98e602721eb6a63f6"
+  url "https://github.com/citusdata/citus/archive/refs/tags/v15.0.0.tar.gz"
+  sha256 "2a639a4250e37d13373e353aa94ec134e797a9604673272234da1984ec8cb8f0"
   license "AGPL-3.0-only"
   head "https://github.com/citusdata/citus.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Citus < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "ac819d8486fcf4ed4c4f1613fbcb81d2cd8ca671e83a7c6817ec3a2141af21fa"
-    sha256 cellar: :any, arm64_tahoe:       "1d67147c5193c45df3fd0a093991fdbe3db9bf6c12391e588b97cad453baab0e"
-    sha256 cellar: :any, arm64_sequoia:     "9af430e377cc19d6c71bbe03c000d15a63c77fe967c9e0e24a7d5d6ffefda26a"
-    sha256 cellar: :any, arm64_linux:       "1536fcd453b75224d2f112bdbb7093e08252c908cba21c5e00a1db1d695a9955"
-    sha256 cellar: :any, x86_64_linux:      "c30be7c7927a695633fcf592868e7846ff70c7430d99a52026e4eb1b074df20d"
+    manifest_sha256 "209b96c16fb9c0505781b386bb7fc858b1a7403297a8291f38d86a1617ce72c1"
+    sha256 cellar: :any, arm64_golden_gate: "25d3b9f8c19a3041ef9ff27b9a91bf5e3f35f02a06d87f06d592a0cc42761ec1"
+    sha256 cellar: :any, arm64_tahoe:       "87eefaa8e4ea69c63d9adbef4d57aee2007ad355317913ba51c8660dd8ff85f7"
+    sha256 cellar: :any, arm64_sequoia:     "1241ef219d96bfaf972f996e70850e21591b8ee3e7b0c08883ecee7a8d27474f"
+    sha256 cellar: :any, arm64_linux:       "edbc1132c541b523cb387b6f5d26ab6707cd8d1c2787812b45515dc14b43216d"
+    sha256 cellar: :any, x86_64_linux:      "6b3b0f7235e945e19160548fff5ba8d6d93f659cfbbd5519d815a7728dcadca5"
   end
 
   depends_on "postgresql@17" => [:build, :test]
@@ -32,9 +33,10 @@ class Citus < Formula
   uses_from_macos "curl"
 
   def postgresqls
-    deps.filter_map { |f| f.to_formula if f.name.start_with?("postgresql@") }
-        .sort_by(&:version)
+    deps("postgresql").map(&:to_formula).sort_by(&:version)
   end
+
+  allow_network_access! :test
 
   def install
     odie "Too many postgresql dependencies!" if postgresqls.count > 2
@@ -43,7 +45,7 @@ class Citus < Formula
     # The major soversion is hardcoded to at least make sure compatibility version hasn't changed.
     # If it does change, then need to confirm if API/ABI change impacts running on older PostgreSQL.
     libpq_args = %W[
-      libpq=#{formula_opt_lib("libpq")/shared_library("libpq", 5)}
+      libpq=#{formula_opt_lib("libpq")}/#{shared_library("libpq", 5)}
       rpathdir=#{formula_opt_lib("libpq")}
     ]
 
@@ -53,11 +55,12 @@ class Citus < Formula
       mkdir "build-pg#{postgresql.version.major}" do
         system "../configure", *std_configure_args
         system "make", *libpq_args
+        ENV.deparallelize
         # Override the hardcoded install paths set by the PGXS makefiles.
         system "make", "install", "bindir=#{bin}",
-                                  "datadir=#{share/postgresql.name}",
-                                  "pkglibdir=#{lib/postgresql.name}",
-                                  "pkgincludedir=#{include/postgresql.name}"
+                                  "datadir=#{share}/#{postgresql.name}",
+                                  "pkglibdir=#{lib}/#{postgresql.name}",
+                                  "pkgincludedir=#{include}/#{postgresql.name}"
       end
     end
   end

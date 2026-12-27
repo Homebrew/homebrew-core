@@ -7,6 +7,7 @@ class Glyr < Formula
   revision 3
 
   bottle do
+    manifest_sha256 "78d0909d2be03f35155aed38b6d6b8e2630d2eaf69f2a176bf346fbb1dd3f4fa"
     sha256 cellar: :any,                 arm64_golden_gate: "10f4fe21fe5abf4a66886dda38af7874b055462347f13b5d6432f01f23a448d4"
     sha256 cellar: :any,                 arm64_tahoe:       "b4f97cce0791e26fdb4ada285bc982bb96548886442bde705a9c5d9656bbc8e5"
     sha256 cellar: :any,                 arm64_sequoia:     "9ff02541efeba578a7e20d6d3ba1cd80c71d4f80e37306a35cb9b13e1e9ef4e8"
@@ -37,6 +38,8 @@ class Glyr < Formula
     type :unofficial
     resolves "https://bugs.debian.org/1114127"
   end
+
+  deny_network_access!
 
   def install
     args = %W[-DCMAKE_INSTALL_RPATH=#{rpath}]

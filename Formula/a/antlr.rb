@@ -13,6 +13,7 @@ class Antlr < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "aca484cb50848e1b596a0db493dd052a507ade6c21c2c06745adaff8907886bb"
     sha256 cellar: :any_skip_relocation, all: "bf1e63a2591afe5116fe381032539b9a7ce76854f99f3976b9a81fa617b2640b"
   end
 

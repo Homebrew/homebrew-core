@@ -1,18 +1,19 @@
 class Xrootd < Formula
   desc "High performance, scalable, fault-tolerant access to data"
   homepage "https://xrootd.org/"
-  url "https://github.com/xrootd/xrootd/releases/download/v6.2.1/xrootd-6.2.1.tar.gz"
-  sha256 "43b974c4d2afb6a37687c2d81f0e61c1213fa46470c1da4b2b58e5d6319a6f26"
+  url "https://github.com/xrootd/xrootd/releases/download/v6.2.3/xrootd-6.2.3.tar.gz"
+  sha256 "72451cc978e40c1c91c43b900b46d15d685211a3d84c61476e737bb8a416258d"
   license "LGPL-3.0-or-later"
   compatibility_version 1
   head "https://github.com/xrootd/xrootd.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "59fc826afe2223aaaa7f032b09e47bc8e2767948c5b61cc7954d539c0745f015"
-    sha256 cellar: :any, arm64_tahoe:       "ff9f3fd7d0afa3b37a17b6d4bb0a68038bc59b9ae309f715b90bc10dff9c5679"
-    sha256 cellar: :any, arm64_sequoia:     "01530b42e1f89e7426c81be37629f5f89bf2cecb2fd5941cca498145c5d8933b"
-    sha256 cellar: :any, arm64_linux:       "03f3a3448d060b9c48d2c0d44c6b126627d0930f6378631c7b636495c8020f59"
-    sha256 cellar: :any, x86_64_linux:      "6275dfbe2fa76a49e7d48a57cd96e654063100a5d56936321ad622741b6396a9"
+    manifest_sha256 "676cff58dfebe9dbf0148e64dc9c2c6e3fc98fd455255a692e4736e0db373e3d"
+    sha256 cellar: :any, arm64_golden_gate: "549fa5481c13b5e5fa8259d3866b0e13a9667c8b77474d240d6baaa0231f0f47"
+    sha256 cellar: :any, arm64_tahoe:       "bbc6e9d65bbfa639f5d3e1dadedac401bd2ac62137089f86508c381e12f32461"
+    sha256 cellar: :any, arm64_sequoia:     "9ce144169c253fc2579d0c82ac1b88d9c660371fa3673f210aab876226be9eee"
+    sha256 cellar: :any, arm64_linux:       "6cef98583bc1a5ce7f9083cc7f1e454976302ae654e988b0881ae826d1f94da6"
+    sha256 cellar: :any, x86_64_linux:      "812831ca586ce3d0d05ead18c90de60ea4d986efe4741879e74800ce77559e48"
   end
 
   depends_on "cmake" => :build
@@ -56,6 +57,10 @@ class Xrootd < Formula
       -DXRDCL_LIB_ONLY=OFF
       -DXRDCL_ONLY=OFF
     ]
+    if OS.mac?
+      args << "-DCMAKE_OSX_DEPLOYMENT_TARGET=#{MacOS.version}.0"
+      ENV["MACOSX_DEPLOYMENT_TARGET"] = "#{MacOS.version}.0"
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

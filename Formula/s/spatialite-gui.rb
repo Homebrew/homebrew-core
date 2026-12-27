@@ -4,7 +4,7 @@ class SpatialiteGui < Formula
   url "https://www.gaia-gis.it/gaia-sins/spatialite-gui-sources/spatialite_gui-2.1.0-beta1.tar.gz"
   sha256 "ba48d96df18cebc3ff23f69797207ae1582cce62f4596b69bae300ca3c23db33"
   license "GPL-3.0-or-later"
-  revision 16
+  revision 18
 
   livecheck do
     url "https://www.gaia-gis.it/gaia-sins/spatialite-gui-sources/"
@@ -12,11 +12,12 @@ class SpatialiteGui < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "93fdbd18e22cb0a45a427a779cad02ed4232ff2f45cae78120fdb50fe2030aa0"
-    sha256 cellar: :any, arm64_tahoe:       "28181f5f00cb7a61259dbbfd43367c5dab14b8b5c14de96b06aa75d25b3a651c"
-    sha256 cellar: :any, arm64_sequoia:     "c7b839f7ff8b73db523941bd65bbed24f1b611c271aad397b1389a16b0200ced"
-    sha256 cellar: :any, arm64_linux:       "685389f23d6a6cffc260f1eb0560344c5bce96df72e9f527173cb92d52ce17b9"
-    sha256 cellar: :any, x86_64_linux:      "af2931bb82097e4e0dbb1f762e73d9325e1b0404753012717da31a97ab16280a"
+    manifest_sha256 "549a1a0cfc46bf29b21bedd28dcbf57ddc55bfa5d9b56959ea356965bcd2ead5"
+    sha256 cellar: :any, arm64_golden_gate: "88e37ba794df7616a0a016e88527f18696df3aabfdcb4944068f3230a5c0b260"
+    sha256 cellar: :any, arm64_tahoe:       "8498cbe9c44ada906ef6c2e7e428f3677538de346e0985fe9c3c4ebfd369afcc"
+    sha256 cellar: :any, arm64_sequoia:     "5354b84a0cc8b317027c75d8f26f0fbea0811fe904c13574daee3f589b951b96"
+    sha256 cellar: :any, arm64_linux:       "ab5eca7833992d13dddecc5f85cb0da86c4ad30a694cf6bf4833b42cabb4025a"
+    sha256 cellar: :any, x86_64_linux:      "3027de6f481c68e5974621e3ef2e83282d9cb96d7dc93fe34dad7749dd3f7e7e"
   end
 
   depends_on "pkgconf" => :build
@@ -56,7 +57,7 @@ class SpatialiteGui < Formula
     ENV.prepend "LDFLAGS", "-L#{sqlite.opt_lib} -lsqlite3"
     ENV.prepend "CFLAGS", "-I#{sqlite.opt_include}"
 
-    wxwidgets = deps.find { |dep| dep.name.match?(/^wxwidgets(@\d+(\.\d+)*)?$/) }.to_formula
+    wxwidgets = dep("wxwidgets").to_formula
     wx_config = wxwidgets.opt_bin/"wx-config-#{wxwidgets.version.major_minor}"
     args = ["--with-wxconfig=#{wx_config}"]
     # Help old config scripts identify arm64 linux

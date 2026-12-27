@@ -1,10 +1,20 @@
 class QobineWeb < Formula
   desc "Server and web based player for Qobuz"
   homepage "https://github.com/SofusA/qobine"
-  url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-11-13.tar.gz"
-  sha256 "8f87b4d742487f625e897cd506a8e792f5840ccd113cb91743b6c89e7369ee1c"
   license "GPL-3.0-only"
   head "https://github.com/sofusa/qobine.git", branch: "main"
+
+  stable do
+    url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-12-03.tar.gz"
+    sha256 "6f74b4731ff3f374c2a0521c31dc835f0beac74f1bd204f402fec5bc298455fb"
+
+    # Fix broken `Cargo.lock`
+    patch do
+      url "https://github.com/SofusA/qobine/commit/868a0e9bd3955a581bc6704afa685d4faf54aaa8.patch?full_index=1"
+      sha256 "f8eecf5383781036d9eee8c7111f09228b3be53bcd020633da09ed9f45d787c3"
+      type :backport
+    end
+  end
 
   livecheck do
     url :stable
@@ -13,12 +23,12 @@ class QobineWeb < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e10786de481cfd1c9ee6d12bbe9c97d9104f4e6414fc40793c9704ba72c67c96"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d6bc328531ece97e9c8f17af966c9f402e7f5f2889349ddb9881f514e5f1ba52"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa4bdc75661807666dcb2ac55d28b842363b02fa5ab5eae5e36f68ccffdbb37a"
-    sha256 cellar: :any,                 arm64_linux:       "882103e719a5e1c2783b2374f73ce6e856989d8b37df0ccfa68c4faf2a1ef3d3"
-    sha256 cellar: :any,                 x86_64_linux:      "348f89fe9c56a4665293c412cef695cd4bf6ba6993a56741ca218e064467f6aa"
+    manifest_sha256 "12b52512ad762dc3f5d7e1f9f4e123e6668ec7b6b43c56e053ffd2d3af0ffe88"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7eab8e3ba710f924a1984d733d868ae08afab13a89486aac6623e97a51cb447b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a07539de01db3f517de7d11c3ea7baedd8d55670f81fda4a667243793cc97f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "279a075460c91862712b3427368b3f25a049105b100f9ce0e20263f508899be1"
+    sha256 cellar: :any,                 arm64_linux:       "6c37937d689d5d4058c60e80a91f360d998a0dd6b6c7e89c823255435233d3f7"
+    sha256 cellar: :any,                 x86_64_linux:      "9957c438da31c312b52ed942d6573e64f0b32aa6e5c86a8047a9e3aff6a49b4c"
   end
 
   depends_on "pkgconf" => :build

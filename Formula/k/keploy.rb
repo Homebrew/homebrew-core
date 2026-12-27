@@ -1,21 +1,24 @@
 class Keploy < Formula
   desc "Testing Toolkit creates test-cases and data mocks from API calls, DB queries"
   homepage "https://keploy.io"
-  url "https://github.com/keploy/keploy/archive/refs/tags/v3.7.10.tar.gz"
-  sha256 "85fb08b7269e8b04e49e3190817b1071c6d23b95772b234638f422ecd423c87d"
+  url "https://github.com/keploy/keploy/archive/refs/tags/v3.8.10.tar.gz"
+  sha256 "3bb7b027a8134bf8c559ef76ed802ede979fc8128a8d2c2e10245b704e0e3276"
   license "Apache-2.0"
   head "https://github.com/keploy/keploy.git", branch: "main"
 
   livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
     throttle days: 1
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1cb9320ecf5d41c6e892581941059f623854b86889d3b241bc20f8a03a117824"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1cb9320ecf5d41c6e892581941059f623854b86889d3b241bc20f8a03a117824"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1cb9320ecf5d41c6e892581941059f623854b86889d3b241bc20f8a03a117824"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "946dbbb7d77c330dc41efee89c8413383986baed03dcccabf44c4b8dbdf686b5"
-    sha256 cellar: :any,                 x86_64_linux:      "776b894fd06c9be9942a64f9abfa7a13c619032a7125773d5b1bcd8935ecfdc9"
+    manifest_sha256 "4faaff80275f0f5dd7c8419a2d93a2e2c751f2f70d57bb27a203f524d6ddd1f9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "caa9cfd98b5270fdf38451fb7c83618c5fb2396fd5baefe5684d97991648719d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "caa9cfd98b5270fdf38451fb7c83618c5fb2396fd5baefe5684d97991648719d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "caa9cfd98b5270fdf38451fb7c83618c5fb2396fd5baefe5684d97991648719d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3781607eb6e46d4ea81957a759d227a05b6032e2d30198ad7f75a467e12089a9"
+    sha256 cellar: :any,                 x86_64_linux:      "9ea56e9511ca518c3eb7662c7f488ecd2a1dd16423a8537abfad890b57b7e7cd"
   end
 
   depends_on "go" => :build

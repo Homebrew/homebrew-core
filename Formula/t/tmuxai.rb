@@ -1,16 +1,17 @@
 class Tmuxai < Formula
   desc "AI-powered, non-intrusive terminal assistant"
   homepage "https://tmuxai.dev/"
-  url "https://github.com/alvinunreal/tmuxai/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "99dfaaaa0d475873fd9004355e48354c7d8c6e1c009d767e2eb4300d9cfdbe4f"
+  url "https://github.com/alvinunreal/tmuxai/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "a64d54e0cfc79ceef0b97403abbc241f66651fbc1a93f76b246462b6940dce65"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5749cbc97020da11ea6156bdc0a4edfd00d57b3b1522cdeb9b5bb23ced7eecf5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5749cbc97020da11ea6156bdc0a4edfd00d57b3b1522cdeb9b5bb23ced7eecf5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5749cbc97020da11ea6156bdc0a4edfd00d57b3b1522cdeb9b5bb23ced7eecf5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5935cb341c884aedc80bb1216343b060b7d2ad31951b88e9332f78512a16c51d"
-    sha256 cellar: :any,                 x86_64_linux:      "c3d9ae5be9ee446c42d5b12ae7aef430ab951357e9faac2f9ca89cd36687aaba"
+    manifest_sha256 "7c8d9c300e580abeec68502d4e36c03ec45107f5e4147901b3aa38e897e95ddb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8dbf62a7515ff1bb7f1fb7116df3246a85cae9112a08fb731da3bccca7cd760"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8dbf62a7515ff1bb7f1fb7116df3246a85cae9112a08fb731da3bccca7cd760"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8dbf62a7515ff1bb7f1fb7116df3246a85cae9112a08fb731da3bccca7cd760"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9be18af1674e0b9fd4b4f44180905690c48074a6ab8456a01159236d9362250f"
+    sha256 cellar: :any,                 x86_64_linux:      "5e5adeb7f1bbdee3b99d0454b153f5bb90a84ad8ebe43dda83df5610d56ea107"
   end
 
   depends_on "go" => :build

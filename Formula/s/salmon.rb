@@ -1,17 +1,19 @@
 class Salmon < Formula
   desc "Transcript-level quantification from RNA-seq reads"
   homepage "https://github.com/COMBINE-lab/salmon"
-  url "https://github.com/COMBINE-lab/salmon/archive/refs/tags/v2.11.0.tar.gz"
-  sha256 "2c1ac16c8e176772f714d78a74b80e4e86ef01f7c7e71e8e6b3341dd30a88492"
+  url "https://github.com/COMBINE-lab/salmon/archive/refs/tags/v2.14.0.tar.gz"
+  sha256 "a16d021ec33a3954a084414a55803df9b05943181f32e0cc4255d431f3fb69e2"
   license "BSD-3-Clause"
+  compatibility_version 1
   head "https://github.com/COMBINE-lab/salmon.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "251af50093d2f139406240255862e0e87217f46281297c07e680a7b04b8dc330"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "745aa924dcec4c3b2369a289051339c8f2592f5d4769451692de0a7b25f96fc0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08846021b77711e142cd4227367069111acf8a68cac0b469c6f95ad882022fd1"
-    sha256 cellar: :any,                 arm64_linux:       "1d0555df58a5bf66c207cffe092042c6c9a8dfed2667a3774871ba5153906fd2"
-    sha256 cellar: :any,                 x86_64_linux:      "7ba31c59c9591e3acc9b17a6522ace33a1b5b2a202657cef0f40cf7c1ba40f8b"
+    manifest_sha256 "9a5c57a47d4efd8c260c61d65bcbbffa42b4cabe4fe30358cb12973d5fa27776"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bb8dc6793b6846f57b81e965dae58aeec02fe123a121db0932173963303f6dce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "150d723e2883072f777948884c7894055a8b7998c7107d8c2e96b38213bd6a45"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81e7ef21338fd8806dc735367b177c5e4fb88ead92192ae1ffa3f1ef8cb1d900"
+    sha256 cellar: :any,                 arm64_linux:       "70120f65a70fcd238433ac5dd229780921d587a81438b15e5c89678225a9e433"
+    sha256 cellar: :any,                 x86_64_linux:      "39c6f1bc35741ad3b5f8623a701f0ecf86b9d7fc0c8bcbed87ba7f40edd74443"
   end
 
   depends_on "rust" => :build

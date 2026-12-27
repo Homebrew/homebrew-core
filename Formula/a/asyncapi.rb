@@ -7,6 +7,7 @@ class Asyncapi < Formula
   version_scheme 1
 
   bottle do
+    manifest_sha256 "70dc388c5493a81921c1dca1f1d1aa8f117a3eb571eef627bca7584e509e1fc0"
     sha256 cellar: :any, arm64_golden_gate: "20bb2e0778b5bee833f382208c1d605587f9ad5033f731c15759c14cb89a8ebc"
     sha256 cellar: :any, arm64_tahoe:       "20bb2e0778b5bee833f382208c1d605587f9ad5033f731c15759c14cb89a8ebc"
     sha256 cellar: :any, arm64_sequoia:     "20bb2e0778b5bee833f382208c1d605587f9ad5033f731c15759c14cb89a8ebc"
@@ -15,6 +16,8 @@ class Asyncapi < Formula
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

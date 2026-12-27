@@ -6,6 +6,7 @@ class PostgresqlAT14 < Formula
   license "PostgreSQL"
 
   bottle do
+    manifest_sha256 "94bfad1f7c8e3454764ee8a8d5b98724f7732b8192f54a926d39163c76bca7ef"
     sha256 arm64_golden_gate: "cf94f2f017c73452d344292999128c43999d2f5bb2fd0fe6d08a9730fa7ddf4d"
     sha256 arm64_tahoe:       "f7f90fe2dbed89be87146f68256044ac35e2baffc10eed12322d5e6f971d537a"
     sha256 arm64_sequoia:     "712ac08614d28e980d7869afc39475958c9f434143212520b77594b8c51aff7b"
@@ -40,10 +41,13 @@ class PostgresqlAT14 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
-    ENV.prepend "LDFLAGS", "-L#{formula_opt_lib("openssl@4")} -L#{formula_opt_lib("readline")}"
-    ENV.prepend "CPPFLAGS", "-I#{formula_opt_include("openssl@4")} -I#{formula_opt_include("readline")}"
+    openssl = dep("openssl")
+    ENV.prepend "LDFLAGS", "-L#{openssl.opt_lib} -L#{formula_opt_lib("readline")}"
+    ENV.prepend "CPPFLAGS", "-I#{openssl.opt_include} -I#{formula_opt_include("readline")}"
 
     args = %W[
       --disable-debug

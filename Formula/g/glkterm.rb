@@ -13,6 +13,7 @@ class Glkterm < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "994004f31e641756b53dad2a1811ad6e67b61ee2f41ccccf002887cdd56b8ae1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aaeae1ffb023f408ca615a02dd5914cae8f7c819ac88bbb1a434b2acba3ed66f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43e67c7a7245b3260330d9d23807520aff007e05341b510dbea4818cd387cb45"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c2738ad6a679729b197e17a7ed259e5e4440ba7076d9d496ee9dc8e107b634a"
@@ -31,6 +32,8 @@ class Glkterm < Formula
   keg_only "it conflicts with other Glk libraries"
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     system "make"

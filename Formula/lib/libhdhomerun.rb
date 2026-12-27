@@ -1,8 +1,8 @@
 class Libhdhomerun < Formula
   desc "C library for controlling SiliconDust HDHomeRun TV tuners"
   homepage "https://github.com/Silicondust/libhdhomerun"
-  url "https://download.silicondust.com/hdhomerun/libhdhomerun_20261107.tgz"
-  sha256 "a273f2267b32e8931a7b733d37a28367fa65ee5ce875036d0acd5b2948edc07d"
+  url "https://download.silicondust.com/hdhomerun/libhdhomerun_20261212.tgz"
+  sha256 "a2e02fb74096a029fc6456f6a2c3f2efcbbd4d3d0ac5e9c55e949444ab4e6f42"
   license "LGPL-2.1-or-later"
 
   livecheck do
@@ -12,12 +12,15 @@ class Libhdhomerun < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "f578fe3c5036b4afa472e9a6e3403ac064a0fbda8e533ec898847da98fbf9549"
-    sha256 cellar: :any, arm64_tahoe:       "6368ef60b78c03f73c9f998df14d9edc9ded8d77f396de82a1f517766653f528"
-    sha256 cellar: :any, arm64_sequoia:     "ecaed292b6d261923c5b13747aee5e628825c01116d320be48d7624556eab8f3"
-    sha256 cellar: :any, arm64_linux:       "3eb87ade6db53ed7030f3e9136200b98578464191c6d0b29e5960a1baf6f5585"
-    sha256 cellar: :any, x86_64_linux:      "788bee8384b8ccdb7b07fde67998671b76efe09b46b9919d996e4935b33269e3"
+    manifest_sha256 "503603b0420afa0fbd92ff3e89e225fd7774af52505fa024cb1a1503bc9a7525"
+    sha256 cellar: :any, arm64_golden_gate: "5b36aef6a93ba7d27aa42b31fa23a12b451688ea036046d343457020e5e74ee8"
+    sha256 cellar: :any, arm64_tahoe:       "06c2be99a53ffaa5124b8fde1f3cfd18b1aed2f4bf713eace503bfeed3988234"
+    sha256 cellar: :any, arm64_sequoia:     "6c6e96320dcdf1700b0f9b113682aadd7deae41b5e400d25efb9a313a5f077e3"
+    sha256 cellar: :any, arm64_linux:       "2195d85b22366fd81cda0e1c49f11f6122d3971de1edebfb675607709709248a"
+    sha256 cellar: :any, x86_64_linux:      "691f514dd43a06847d33aa4e1776ab0a566758650cea4a440413f79ba3b133fa"
   end
+
+  allow_network_access! :test
 
   def install
     suffix = if OS.mac?

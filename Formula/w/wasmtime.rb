@@ -2,8 +2,8 @@ class Wasmtime < Formula
   desc "Standalone JIT-style runtime for WebAssembly, using Cranelift"
   homepage "https://wasmtime.dev/"
   url "https://github.com/bytecodealliance/wasmtime.git",
-      tag:      "v50.0.2",
-      revision: "f9a93b049a23bef9a33cfa3888f32af33a178749"
+      tag:      "v52.0.1",
+      revision: "f2806c6e85233af950703a0b7df4a804458563ed"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 1
   head "https://github.com/bytecodealliance/wasmtime.git", branch: "main"
@@ -17,11 +17,12 @@ class Wasmtime < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "f0647cea94d61d07035bb95bcec2de2747d69cac54442d8713a08116e8f86b44"
-    sha256 cellar: :any, arm64_tahoe:       "b2b992f00e125e891717d391c55a94a8a5cc418bd46ee3b3ef08e14c2e64998c"
-    sha256 cellar: :any, arm64_sequoia:     "a214f294cdabb7c85ad3d861c8c24c3e807704cadd7f08a09e30fd8ca844f136"
-    sha256 cellar: :any, arm64_linux:       "aadfb8553d98af243e6770041c8ca978ba995d85c786c23b3d95300a29507d38"
-    sha256 cellar: :any, x86_64_linux:      "4a6b94af52f2f3ade7ee88cb0a487f1ba6e2862c346d3f2aa3d94d5310343494"
+    manifest_sha256 "9557fbaeeb055d172d9d1531207310eca834cafe9d105e05377e458ef8c4e09a"
+    sha256 cellar: :any, arm64_golden_gate: "16c519994ae0131729ffb0707a43e06d9cb9567e314e9782a84c872660e218ce"
+    sha256 cellar: :any, arm64_tahoe:       "a926d0a0072a389a7e9a1fe7653c40eaa4e7109b22c1a91d3f600111a60efbf2"
+    sha256 cellar: :any, arm64_sequoia:     "548b75f44613a7a7691cab342273273a3308fc72dfbcec533300e3dd9c22e66d"
+    sha256 cellar: :any, arm64_linux:       "63eef05dafb558fb89f2bed6266f13b0f987a48ece903354299b2051a904955c"
+    sha256 cellar: :any, x86_64_linux:      "b7918a1c288318e20adeddb7ca4fd5c52379654f6298e397d46e8e3377706d20"
   end
 
   depends_on "cmake" => :build
@@ -47,7 +48,7 @@ class Wasmtime < Formula
     wasm = ["0061736d0100000001070160027f7f017f030201000707010373756d00000a09010700200020016a0b"].pack("H*")
     (testpath/"sum.wasm").write(wasm)
     assert_equal "3\n",
-      shell_output("#{bin}/wasmtime --invoke sum #{testpath/"sum.wasm"} 1 2")
+      shell_output("#{bin}/wasmtime --invoke sum #{testpath}/sum.wasm 1 2")
 
     (testpath/"hello.wat").write <<~WASM
       (module

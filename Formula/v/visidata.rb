@@ -3,12 +3,13 @@ class Visidata < Formula
 
   desc "Terminal spreadsheet multitool for discovering and arranging data"
   homepage "https://www.visidata.org/"
-  url "https://files.pythonhosted.org/packages/d9/1c/df4179d28dd544646e643e1608cb1dd54ffed6cb00259880e65617452273/visidata-3.5.tar.gz"
-  sha256 "0ed3d90688d5310664a728446afb8e5ff4ef366aa71fb1c75d0002fa1170bd81"
+  url "https://files.pythonhosted.org/packages/29/ca/93a39d30d0df28f47239ce777e030185170f75781dd813ac31f63ad3850c/visidata-3.5.1.tar.gz"
+  sha256 "28bbf2a0af8273a7b073813ddc8d58a6d16a6fb7ada3ca62aba40177e74ff3e8"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "1b214353a03642fa1a91a7315500e026fa5d7084edbd8f185a54ae094c9699c0"
+    manifest_sha256 "5315fa7434cb7653008e808c7c20c3d7ec9955d7005fb00e72687556319acbbf"
+    sha256 cellar: :any_skip_relocation, all: "599957f683cc2be4313ffb392b3f673fa25e85e4903fcb7894afd2e43e8faeee"
   end
 
   depends_on "python@3.15"
@@ -26,13 +27,8 @@ class Visidata < Formula
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/0e/df/f15f80383f152452d8985b36d95cb8751f901a3e0ff4cd27f7e118f168e2/python_dateutil-3.0.0.tar.gz"
-    sha256 "7ebcb3c29a92f3ceafe79a7a48a5c45677e9e004bbeec5742ac0bbb00560b7a2"
-  end
-
-  resource "six" do
-    url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
-    sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
   end
 
   resource "standard-mailcap" do
@@ -44,6 +40,8 @@ class Visidata < Formula
     url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
     sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

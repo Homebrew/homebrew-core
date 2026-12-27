@@ -13,6 +13,7 @@ class Vtclock < Formula
   end
 
   bottle do
+    manifest_sha256 "cb7560aea5fbd120935fd0dafde0def2279a132f3dc931037f444873b1cdc6f2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "007c7f7e1df8d3c22426467a2f71d2e90708d617fd4315e7000a79a0b15891df"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9bc71b0b4a7fc2c216cb72ddf9111be288923ddbe3ce612fba3b5900714d8edc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8251c5182970bebfed0812e9653332dd8f414eb949f5c447a99d43063834301d"
@@ -27,7 +28,10 @@ class Vtclock < Formula
   end
 
   depends_on "pkgconf" => :build
+
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     system "make"

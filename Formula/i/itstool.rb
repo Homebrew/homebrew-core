@@ -13,6 +13,7 @@ class Itstool < Formula
   end
 
   bottle do
+    manifest_sha256 "1fb57e4aab2822c656b50131c629a5eacad0367aa0a9f16d3546ea05b41d8fd0"
     sha256 cellar: :any, arm64_golden_gate: "a31dcf345f29a0fd0fcfc1d6cf0c34bc7e7482f87349f458acdd8c54b0dfcc85"
     sha256 cellar: :any, arm64_tahoe:       "798b7493e61251f654eeef9e0d2b83be3a320e2e61c4d812315a8c9febb57d5d"
     sha256 cellar: :any, arm64_sequoia:     "88fb9fd3d60d99ccfef02dafc07ec1dab2fd420c5b9a0e1720f9cfecb357ce3e"
@@ -48,13 +49,22 @@ class Itstool < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     resource("libxml2").stage do
       # We need to insert our include dir first
       includes = [formula_opt_include("libxml2")]
-      includes << (OS.mac? ? "#{MacOS.sdk_for_formula(self).path}/usr/include" : HOMEBREW_PREFIX/"include")
+      include_dir = if OS.mac?
+        sdk_path = MacOS.sdk_for_formula(self).path
+        "#{sdk_path}/usr/include"
+      else
+        HOMEBREW_PREFIX/"include"
+      end
+      includes << include_dir
+      include_paths = includes.map { |inc| "'#{inc}'," }.join(" ")
       inreplace "python/setup.py.in", "includes_dir = [",
-                                      "includes_dir = [#{includes.map { |inc| "'#{inc}'," }.join(" ")}"
+                                      "includes_dir = [#{include_paths}"
 
       # Run configure to generate setup.py and Doxygen XML
       system "./configure", "--disable-silent-rules",

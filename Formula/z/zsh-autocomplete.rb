@@ -7,6 +7,7 @@ class ZshAutocomplete < Formula
   head "https://github.com/marlonrichert/zsh-autocomplete.git", branch: "main"
 
   bottle do
+    manifest_sha256 "309ab0b4a01b89a0407f86312f1ee8961656d2cbbd7ec3d646980bad64939a0f"
     sha256 cellar: :any_skip_relocation, all: "366ffd368038c06ca0d227d83a53db82d0629948a7133dd531f837538f4afc6d"
   end
 

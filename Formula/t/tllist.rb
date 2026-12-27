@@ -7,11 +7,14 @@ class Tllist < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "3dadfa7813b9076dfbde2cea12e9397eadbf918af04dab337d79f32296d67e07"
     sha256 cellar: :any_skip_relocation, all: "77de1b3da7cd1dabd452b4275407c913e1b43152a8617515d3bdee49124a094e"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

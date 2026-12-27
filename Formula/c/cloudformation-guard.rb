@@ -1,16 +1,17 @@
 class CloudformationGuard < Formula
   desc "Checks CloudFormation templates for compliance using a declarative syntax"
   homepage "https://github.com/aws-cloudformation/cloudformation-guard"
-  url "https://github.com/aws-cloudformation/cloudformation-guard/archive/refs/tags/3.2.2.tar.gz"
-  sha256 "9f85f251684affe611ee3850d458054befa65e4517099701e555f001e3dca938"
+  url "https://github.com/aws-cloudformation/cloudformation-guard/archive/refs/tags/3.4.0.tar.gz"
+  sha256 "bf81fdf32225778195af11202290ac0a71072f85abe902be47d20b3db49f8da8"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "742ab07595589d4efb667a0dba9379cbff94c932924e7dd4bc65b13eefdc565e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "235b0354d27932867da21c76429e4ba6715c2c34107027faadfbc2b0222bb344"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4f6f777a9e706c56b021940991c7a69cae898a8c3a62b3944b65119e3b534646"
-    sha256 cellar: :any,                 arm64_linux:       "224ad47940ceba6a38ed345bbea7d358e210dd2a8776dee080ddbc074ad69821"
-    sha256 cellar: :any,                 x86_64_linux:      "6c93ee3070cfd3fbb2e5022c79b715afd28ce3c55953f1b951b1f22edb8779b4"
+    manifest_sha256 "bba03c19f22793b9c8a7976fba6ab8ca39f1960f6afe9e0206ddcc57b8882173"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ef8170d96069cb28b78d7917bc43212c362c52d9f938fafd785bf8718d33daa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26241f0afca799bfb64d7ad59c65e8fb3c900ee1e1e5d73380972be61276d385"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "668569ba13b78f05582aaebc5295e65142985b73b4b5a123c528adb6dd1cc591"
+    sha256 cellar: :any,                 arm64_linux:       "5e6d7ff18a72d2100c9d5ee3a6969c7a02eadbea09cf1bb1d3b34336d5d9a813"
+    sha256 cellar: :any,                 x86_64_linux:      "673e5b68677f5d916664156d4db414d2959b2aadec7f483d5dc129cdd90cb547"
   end
 
   depends_on "rust" => :build

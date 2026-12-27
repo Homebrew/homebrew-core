@@ -1,19 +1,30 @@
 class ClaudeCodeTemplates < Formula
   desc "CLI tool for configuring and monitoring Claude Code"
   homepage "https://www.aitmpl.com/agents"
-  url "https://registry.npmjs.org/claude-code-templates/-/claude-code-templates-1.33.1.tgz"
-  sha256 "7ffbfde312c78f7efeec5e4596d625b3bb1e52f20f355d95dffd6552036a3a41"
+  url "https://registry.npmjs.org/claude-code-templates/-/claude-code-templates-1.35.0.tgz"
+  sha256 "e5b7324d468025b0a318de257c31d938c5f1c6a53fdd658624b620a3b7251e73"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "0ff8dd55a0511906210e648c4031eb12d2e653aec300a8e8dd42b9a31d5a39f6"
+    manifest_sha256 "161eee1abae9d31e60d26aa51126a6539acae78cd0d16ebfbb861505bfb134fc"
+    sha256 cellar: :any_skip_relocation, all: "b4e639937b3397e303e1ac7715c3f3f210a8a1a6b9b911b43c333d70b881c2c8"
   end
 
   depends_on "node"
 
+  allow_network_access! :test
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
+
   def install
-    system "npm", "install", *std_npm_args(ignore_scripts: false)
+    system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Remove optional fsevents (for chokidar) to make an all bottle.
+    # This was default when scripts were run due to `node-gyp rebuild` failing
+    rm_r libexec/"lib/node_modules/claude-code-templates/node_modules/fsevents" if OS.mac?
   end
 
   test do

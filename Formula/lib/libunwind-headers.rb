@@ -7,6 +7,7 @@ class LibunwindHeaders < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "511819e727aab26a6012513a195d6e6dbbb8e9cd27a53586532967b748441824"
     sha256 cellar: :any_skip_relocation, all: "c577eb37a7a223cb6ace388cf86d3b3c436e41ca7d058d949458f0b204046a58"
   end
 

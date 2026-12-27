@@ -1,20 +1,21 @@
 class Miniflux < Formula
   desc "Minimalist and opinionated feed reader"
   homepage "https://miniflux.app"
-  url "https://github.com/miniflux/v2/archive/refs/tags/2.3.5.tar.gz"
-  sha256 "1cd7bf4b2cf4a366271ee6cfa5994de3337fb13dc934d0eaf02e4b67839828d2"
+  url "https://github.com/miniflux/v2/archive/refs/tags/2.3.7.tar.gz"
+  sha256 "8268876c7ee669a36eb7b5fd5734d73fbb67924c71790350f78b13e1ad375483"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a44552fdb0f0b6b0c92865ea94cf5b297eab909218148e07b454ea8998624e4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c794922821c04733b17a800e6a6071e2f921dcc0f05b855e81eaccd86a3e0c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c3e1546f0bdb42d0d5f2ee8bab480399a313c1340509a47f4a0d2930acf4937"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "47113d5c39542115150b973a3f09e4112f1c0ef710269914e0e25b68308dc45a"
-    sha256 cellar: :any,                 x86_64_linux:      "be77c79aeb62b09d944d9c8bbea6aaafef8822636d6f9640c201d53aa674e15f"
+    manifest_sha256 "a6a6c53a9448111465df1ee2b0af895b2e7f6e8e1a738ea14227470b690285e5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f02865d350f9e78f9b935ac7e1a29d7b97b76dbc7639ead7958624e29b81a17a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "63e8588b7921bbe6314ad8a027dcda4bb2b9b40ac3abaeac0f43131b463926f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "094c04755d997f3cc3bd97fee4be70b6ac8260c20d8bade41262a6c84e3e1076"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f23650517789658e7350d0bb3594f272607410ba79cac9cf33d743f3e7dbb3c8"
+    sha256 cellar: :any,                 x86_64_linux:      "4fd6cc80b3d811f6221bff8180af99eabca3237277a664ce726e0a7969956c62"
   end
 
   depends_on "go" => :build
-  depends_on "postgresql@18" => :test
+  depends_on "postgresql@19" => :test
 
   allow_network_access! :test
 
@@ -41,45 +42,33 @@ class Miniflux < Formula
 
   test do
     ENV["LC_ALL"] = "C"
+    ENV["PGDATA"] = datadir = testpath/"postgres"
 
+    miniflux_addr = "127.0.0.1:#{free_port}"
     pg_port = free_port
-    pg_bin = formula_opt_bin("postgresql@18")
+    pg_bin = dep("postgresql").opt_bin
     pg_ctl = pg_bin/"pg_ctl"
 
-    datadir = testpath/"postgres"
-    system pg_ctl, "init", "-D", datadir
+    (testpath/"miniflux.conf").write <<~CONF
+      DATABASE_URL=postgres://localhost:#{pg_port}/miniflux_test?sslmode=disable
+      ADMIN_USERNAME=admin
+      ADMIN_PASSWORD=test123
+      CREATE_ADMIN=1
+      RUN_MIGRATIONS=1
+      LOG_LEVEL=debug
+      LISTEN_ADDR=#{miniflux_addr}
+    CONF
 
-    (datadir/"postgresql.conf").write <<~EOS, mode: "a+"
-      port = #{pg_port}
-      unix_socket_directories = '#{datadir}'
-    EOS
-
-    system pg_ctl, "start", "-D", datadir, "-l", testpath/"postgres.log"
+    system pg_ctl, "init", "--options=-c port=#{pg_port} -c unix_socket_directories=#{datadir}"
+    system pg_ctl, "start", "--log=#{testpath}/postgres.log"
     begin
       system pg_bin/"createdb", "-h", datadir, "-p", pg_port.to_s, "miniflux_test"
-
-      # Run Miniflux
-      miniflux_port = free_port
-      (testpath/"miniflux.conf").write <<~CONF
-        DATABASE_URL=postgres://localhost:#{pg_port}/miniflux_test?sslmode=disable
-        ADMIN_USERNAME=admin
-        ADMIN_PASSWORD=test123
-        CREATE_ADMIN=1
-        RUN_MIGRATIONS=1
-        LOG_LEVEL=debug
-        LISTEN_ADDR=127.0.0.1:#{miniflux_port}
-      CONF
-
-      miniflux_pid = spawn(bin/"miniflux", "-c", testpath/"miniflux.conf")
-      begin
-        assert_equal "OK",
-          shell_output("curl --silent --retry 5 --retry-connrefused http://127.0.0.1:#{miniflux_port}/healthcheck")
-      ensure
-        Process.kill "TERM", miniflux_pid
-        Process.wait miniflux_pid
+      with_test_process(bin/"miniflux", "-c", testpath/"miniflux.conf") do
+        output = shell_output("curl --silent --retry 5 --retry-connrefused http://#{miniflux_addr}/healthcheck")
+        assert_equal "OK", output
       end
     ensure
-      system pg_ctl, "stop", "-D", datadir
+      system pg_ctl, "stop"
     end
   end
 end

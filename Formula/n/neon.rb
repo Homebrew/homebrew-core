@@ -14,6 +14,7 @@ class Neon < Formula
   end
 
   bottle do
+    manifest_sha256 "3e4d8afc4ac8052199c5bda0d08a7cd24dff6e8d8cbda11affa7c11685b8196a"
     sha256 cellar: :any, arm64_golden_gate: "873bb4028810772ed1b8210fd6aadec048f467cfe9bb8d8f105942cd344eccd9"
     sha256 cellar: :any, arm64_tahoe:       "7183fc8bc520c33bc6035e9db16944041d3404bdde0c4502e7dc24c792c15647"
     sha256 cellar: :any, arm64_sequoia:     "e8b86db494627b56ab14aedd7352968826dacfbdce7aa3245e7e04b9277e07ac"
@@ -39,11 +40,12 @@ class Neon < Formula
 
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
 
+    openssl_prefix = dep("openssl").opt_prefix
     system "./configure", "--enable-shared",
                           "--disable-static",
                           "--disable-nls",
                           "--with-ssl=openssl",
-                          "--with-libs=#{formula_opt_prefix("openssl@4")}",
+                          "--with-libs=#{openssl_prefix}",
                           *std_configure_args
     system "make", "install"
   end

@@ -14,6 +14,7 @@ class Glktermw < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "43572d80136a82b9247d0d5119ac12a6b88e5fc9e74f73d26e1780412dfbea50"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b1fe6ac8986f0b20cbf9501fd6e663e2d61e7cdb275a67563cd04e418546848"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4fa3de55e34832b4cd122d80784210b5d85389306182944ebc6e1a63b5b54262"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17bd37271cd72f41cd159557efb3ba1f89aa75a9428e40ca0300653ada1b9b0e"
@@ -32,6 +33,8 @@ class Glktermw < Formula
   keg_only "it conflicts with other Glk libraries"
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     inreplace "gtoption.h", "/* #define LOCAL_NCURSESW */", "#define LOCAL_NCURSESW"

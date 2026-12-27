@@ -6,6 +6,7 @@ class Pedump < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "4f39fee149a2b0bc7be2426ea9002d7fd3bcce4a67211fc876bd68cb4de454ac"
     sha256 cellar: :any_skip_relocation, all: "ccd29d804ae3bac05e6b7796f812a696feace243c131f3b599dd7f7d86eaa792"
   end
 

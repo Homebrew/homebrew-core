@@ -8,6 +8,7 @@ class Uchardet < Formula
   head "https://gitlab.freedesktop.org/uchardet/uchardet.git", branch: "master"
 
   bottle do
+    manifest_sha256 "86d07ef831ffb1188e7975bd1ebfaa3fc573e1c665cc3ccb111239a7b543ecab"
     sha256 cellar: :any,                 arm64_golden_gate: "39012729aa9ccb5ac679caac6ad69e4276f5aafdebb12548a3046bf1e3e0ead2"
     sha256 cellar: :any,                 arm64_tahoe:       "9c7726503e9063cc35716cd81cd22ebb8dbe34aec0922bd02d90b5a435940476"
     sha256 cellar: :any,                 arm64_sequoia:     "171e31b14ade23db98fd45f32cebdd1c278ce5b5d629d4e3be7c81a56bee03a7"

@@ -12,6 +12,7 @@ class GitWho < Formula
   end
 
   bottle do
+    manifest_sha256 "d77d64563e9708d2ac82ebda3fafed801fa58052d648af468475b7cd6be962e6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2c0e5a7bae08e737b22c3c564785a9e7975d18de0f7de273afa6b717eebc6f8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec34f46d1792d480bc256dfe1bdc810e533f97433ddbd6ac219b8a7c4d2c3789"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec34f46d1792d480bc256dfe1bdc810e533f97433ddbd6ac219b8a7c4d2c3789"

@@ -3,8 +3,8 @@ class CurlImpersonate < Formula
 
   desc "Curl build that makes HTTP requests look like they came from a real browser"
   homepage "https://curl-impersonate.readthedocs.io/"
-  url "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "027e0cc1efef9ff9587f7cd33da5a6a0df1eb285d860fbfd78bc86c8c45f7f23"
+  url "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v2.5.0.tar.gz"
+  sha256 "8f00750a7c5c5e552a43d02821c5559a9eead8e83255650365fc04e8a0caf98d"
   license all_of: [
     "MIT",
     "Apache-2.0",
@@ -18,11 +18,12 @@ class CurlImpersonate < Formula
   compatibility_version 1
 
   bottle do
-    sha256 arm64_golden_gate: "5f474d82fffe482f77670bd20c35e59a5f952a5f0b0a2555fe1fa9d0733fd229"
-    sha256 arm64_tahoe:       "75b4b7479d54341f51ded9a64ca0496d762700c964f8dcdd6b14a9d71154da3c"
-    sha256 arm64_sequoia:     "df1ee235b951383a376db272081c1b181e177ff81fb9b145c28677cdbdfaa4bf"
-    sha256 arm64_linux:       "8dd1da087f977884e42124f368cfc5b154d78b3467d4fccac7a826685d30017c"
-    sha256 x86_64_linux:      "7ada8493ff09ae6864f826e11b780132b5a821143095a28bbf62a8cd9d1336f0"
+    manifest_sha256 "2b0318c51ce7a39f28845b9dd9037db2ce5eecc2730e66e736e08e484f09b6af"
+    sha256 arm64_golden_gate: "57aa7fa75f0bdff17193d8b73947b87a21a24af3b0a2b91422a8eab91f7feb5b"
+    sha256 arm64_tahoe:       "9e20e2448843900967b6807a6814902bcac0f5c00a288e17f1c0da9974bc2301"
+    sha256 arm64_sequoia:     "dab4960f2ecfd139b3512811a2df66a802ea6feafcd1bdc9ba989f2aff1cede7"
+    sha256 arm64_linux:       "d78a412512f3a0d5a200e34641727c857faff0c05aab14a7b252db6ea7435e1b"
+    sha256 x86_64_linux:      "34e75748bf01dd9ec2733f14d32190cd3ce13712b2e630d4948b7864c4e84bbf"
   end
 
   depends_on "cmake" => :build
@@ -116,8 +117,8 @@ class CurlImpersonate < Formula
   end
 
   resource "zlib" do
-    url "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz", using: :nounzip
-    sha256 "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+    url "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz", using: :nounzip
+    sha256 "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
 
     livecheck do
       url "https://raw.githubusercontent.com/lexiforest/curl-impersonate/refs/tags/v#{LATEST_VERSION}/CMakeLists.txt"
@@ -126,8 +127,8 @@ class CurlImpersonate < Formula
   end
 
   resource "zstd" do
-    url "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz", using: :nounzip
-    sha256 "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3"
+    url "https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz", using: :nounzip
+    sha256 "2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8"
 
     livecheck do
       url "https://raw.githubusercontent.com/lexiforest/curl-impersonate/refs/tags/v#{LATEST_VERSION}/CMakeLists.txt"
@@ -136,8 +137,8 @@ class CurlImpersonate < Formula
   end
 
   resource "curl-cffi", :test do
-    url "https://files.pythonhosted.org/packages/96/4c/69074f9797d83a5401b3c6bc58c5de5aad6d1a085d0497b87a093a152e87/curl_cffi-0.17.0.tar.gz"
-    sha256 "31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c"
+    url "https://files.pythonhosted.org/packages/f9/9f/6768cb0e1d4925ae3e6414d55bbe0292d8bdbf48168f49da79c8a0b36d83/curl_cffi-0.17.1.tar.gz"
+    sha256 "ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254"
 
     livecheck do
       url :url
@@ -150,11 +151,16 @@ class CurlImpersonate < Formula
     # Homebrew-specific workaround as brew audit doesn't allow zip urls in resources
     inreplace "CMakeLists.txt" do |s|
       s.gsub! "${BORINGSSL_COMMIT}.zip", "${BORINGSSL_COMMIT}.tar.gz"
-      s.gsub! "${BORINGSSL_URL_HASH}", "SHA256=#{resource("boringssl").checksum}"
+      boringssl_checksum = resource("boringssl").checksum
+      s.gsub! "${BORINGSSL_URL_HASH}", "SHA256=#{boringssl_checksum}"
     end
 
     resources.reject(&:test?).each do |r|
-      download_dir = (r.name == "libidn2") ? "build/deps/downloads" : "build/#{r.name}-prefix/src"
+      download_dir = if r.name == "libidn2"
+        "build/deps/downloads"
+      else
+        "build/#{r.name}-prefix/src"
+      end
       r.stage { (buildpath/download_dir).install Dir["*"].first => File.basename(r.url) }
     end
 

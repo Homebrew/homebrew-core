@@ -8,6 +8,7 @@ class Zplug < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "7be6148c28bbf0930b109e5288e7e73876f31965416d5f8346a71d5b1cd5aa93"
     sha256 cellar: :any_skip_relocation, all: "c99ea3312515bf7de844cbe43af641afebe319549ff5c8c719ccebff79810999"
   end
 

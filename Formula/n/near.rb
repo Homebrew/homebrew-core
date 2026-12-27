@@ -1,16 +1,17 @@
 class Near < Formula
   desc "Human-friendly console utility for interacting with NEAR Protocol"
   homepage "https://near.cli.rs"
-  url "https://github.com/near/near-cli-rs/archive/refs/tags/v0.31.1.tar.gz"
-  sha256 "f21d6cfb7261548915e226aec99d04e8ee810a6f831ca6b37c90e22baf02016c"
+  url "https://github.com/near/near-cli-rs/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "e5ceea4659f55749e7d063d9286dafd8ffdc0a98570049f6ae3bbc92d88fd45c"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "95ec8579bb167e2049aabe2c913993009b5972b591c00534c1d0b09fbf9aeaca"
-    sha256 cellar: :any, arm64_tahoe:       "12c130f9c1e48fdc3c44479676738281e12992c4ad30f02e3cfb4555f7098299"
-    sha256 cellar: :any, arm64_sequoia:     "552d89071903b66ed2b8570b4e33b896801a63b19d6d754565b4b7d0de05aa59"
-    sha256 cellar: :any, arm64_linux:       "eb5e9a886952745155b310a1710a1b562f486b04c1f280d46a7fdf4f0c6e7fc4"
-    sha256 cellar: :any, x86_64_linux:      "70dfa045e7cd618df165cf0ba741fe2af3aa7abd95f9f3a6aed619730a8e0140"
+    manifest_sha256 "5db7367a3118d4ed4395a26b79b27544a3e0270b9099d3273f15cc0f5b3dd7b9"
+    sha256 cellar: :any, arm64_golden_gate: "d1975f7a645338dab757103b9fcb10d9743ce42730801735d5f4817ab8c8b62c"
+    sha256 cellar: :any, arm64_tahoe:       "d3d03912cfb95a9f9add398b49c0e05f89279064b2bc9c36bd44d66add1b4d7e"
+    sha256 cellar: :any, arm64_sequoia:     "40d7cc7af7c45df5b886e1cbafb7be8c269809e70e044a096d78f3367654f640"
+    sha256 cellar: :any, arm64_linux:       "4556194ac023524abe323a08bfc17994fff87704426b00928538375d05f8b7b1"
+    sha256 cellar: :any, x86_64_linux:      "d6b49caa370ce2ae290e1fdd7589e483ac7ac5e57550ee59be37d6a091e889d5"
   end
 
   depends_on "cmake" => :build

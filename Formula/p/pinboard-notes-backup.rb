@@ -7,6 +7,7 @@ class PinboardNotesBackup < Formula
   head "https://github.com/bdesham/pinboard-notes-backup.git", branch: "main"
 
   bottle do
+    manifest_sha256 "f069da2f8e7cc94cb115099efd2510b961e3f7e70816e9ebb172f7e79f979ad4"
     sha256 cellar: :any, arm64_golden_gate: "6bfac23b984fdfd44d10901e9d3e104a5ea5f2ebdf6b9570d2219b29713bb3d2"
     sha256 cellar: :any, arm64_tahoe:       "bd2c56e222b2cb807951af276d1ac11be1606fed2e8eb72bcb4bfbb63820a761"
     sha256 cellar: :any, arm64_sequoia:     "9af682e38cd19f166b21ee9bb3c3db0896ded9c895a732c3fc412c3fe28e46b2"
@@ -24,8 +25,14 @@ class PinboardNotesBackup < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  allow_network_access! :test
+
+  def fetch
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *std_cabal_v2_args
     man1.install "man/pnbackup.1"
   end

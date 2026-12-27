@@ -6,8 +6,8 @@ class Neovim < Formula
   head "https://github.com/neovim/neovim.git", branch: "master"
 
   stable do
-    url "https://github.com/neovim/neovim/archive/refs/tags/v0.12.6.tar.gz"
-    sha256 "8629fdc5eb951daf89a76f68cad12f2f1e03fab0d539150ba3fe6d177d254b7f"
+    url "https://github.com/neovim/neovim/archive/refs/tags/v0.13.0.tar.gz"
+    sha256 "1f2ca24d1286b611400d6db83edf46d98d67c0a52fa67d17929d5af3436e55e3"
 
     # Keep resources updated according to:
     # https://github.com/neovim/neovim/blob/v#{version}/cmake.deps/deps.txt
@@ -17,12 +17,22 @@ class Neovim < Formula
     # NOTE: The `fetch` method assumes that the parser name follows the final `-`.
     #       Please name the resources accordingly.
     resource "tree-sitter-c" do
-      url "https://github.com/tree-sitter/tree-sitter-c/archive/refs/tags/v0.24.1.tar.gz"
-      sha256 "25dd4bb3dec770769a407e0fc803f424ce02c494a56ce95fedc525316dcf9b48"
+      url "https://github.com/tree-sitter-grammars/tree-sitter-c/archive/refs/tags/v0.24.3.tar.gz"
+      sha256 "5dfc26299754bfec28fc91db880a16b32c67be28eef728222978b5ae923a00f7"
 
       livecheck do
         url "https://raw.githubusercontent.com/neovim/neovim/refs/tags/v#{LATEST_VERSION}/cmake.deps/deps.txt"
-        regex(%r{https://github\.com/tree-sitter/tree-sitter-c/archive/v?(\d+(?:\.\d+)+)\.tar\.gz}i)
+        regex(%r{https://github\.com/tree-sitter-grammars/tree-sitter-c/archive/v?(\d+(?:\.\d+)+)\.tar\.gz}i)
+      end
+    end
+
+    resource "tree-sitter-diff" do
+      url "https://github.com/tree-sitter-grammars/tree-sitter-diff/archive/refs/tags/v0.2.0.tar.gz"
+      sha256 "6092f7fd11e186d96d3c130fdbe8d03cfc426ee9cc62cf4a2112571b1b0372e6"
+
+      livecheck do
+        url "https://raw.githubusercontent.com/neovim/neovim/refs/tags/v#{LATEST_VERSION}/cmake.deps/deps.txt"
+        regex(%r{https://github\.com/tree-sitter-grammars/tree-sitter-diff/archive/v?(\d+(?:\.\d+)+)\.tar\.gz}i)
       end
     end
 
@@ -47,8 +57,8 @@ class Neovim < Formula
     end
 
     resource "tree-sitter-vimdoc" do
-      url "https://github.com/neovim/tree-sitter-vimdoc/archive/refs/tags/v4.1.0.tar.gz"
-      sha256 "020e8f117f648c8697fca967995c342e92dbd81dab137a115cc7555207fbc84f"
+      url "https://github.com/neovim/tree-sitter-vimdoc/archive/refs/tags/v4.3.0.tar.gz"
+      sha256 "4c46119abf86fcb29bc66878eb9a37666a936589769bea2b76308cd2119dfaf5"
 
       livecheck do
         url "https://raw.githubusercontent.com/neovim/neovim/refs/tags/v#{LATEST_VERSION}/cmake.deps/deps.txt"
@@ -67,8 +77,8 @@ class Neovim < Formula
     end
 
     resource "tree-sitter-markdown" do
-      url "https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/refs/tags/v0.5.3.tar.gz"
-      sha256 "df845b1ab7c7c163ec57d7fa17170c92b04be199bddab02523636efec5224ab6"
+      url "https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/refs/tags/v0.5.4.tar.gz"
+      sha256 "481ce2c1cce7b1130bc8455c186052bd0fa461f1ff488666994c6a3da7fca2ac"
 
       livecheck do
         url "https://raw.githubusercontent.com/neovim/neovim/refs/tags/v#{LATEST_VERSION}/cmake.deps/deps.txt"
@@ -83,11 +93,12 @@ class Neovim < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "cb3a81a4a98cd20e17968e1d8fde4b0b4f52277ab92e3163c6d05157504e33ce"
-    sha256 arm64_tahoe:       "0c4372daf046ead32eda05f3b2d98be59ae59942dcdd5040f97eab7e6c04dcec"
-    sha256 arm64_sequoia:     "5aec5f3fdaf78c6bd269d083b2e64e2dbc260bff96496c2f15f9ea07a78b6dd6"
-    sha256 arm64_linux:       "ed148c408252851a051c271275049b83661ee7b18ab5ef2ef328de5f4d16833b"
-    sha256 x86_64_linux:      "dcb0240a8ce7c20755201e4fde5e5340b7b2b90bd8d6728c6f9130c3c6019552"
+    manifest_sha256 "f573f8e765122cde74ee7049c827517ff815b005fc7b4722ad6a4f168828e16d"
+    sha256 arm64_golden_gate: "2a6c016b7a8b291de967ca69e2048f93d8a09d954f5da89ae6e898a32c501f4f"
+    sha256 arm64_tahoe:       "05c8adebe7b242651dfce76d269fe33ebb71e51eb59582dd2f23dafd0d1f0e04"
+    sha256 arm64_sequoia:     "83c0dfb8b4a7d69e9d77d2930327246555050dc125f9063007592cff67c301f1"
+    sha256 arm64_linux:       "0b0a89a037165b58e5b0a0d5913a90fb8e21302eb0a9cc0f8b727803e804918b"
+    sha256 x86_64_linux:      "1949547ac630df1db89038ec7b372f1924afc093bb4314d541e3de13371ac817"
   end
 
   depends_on "cmake" => :build
@@ -108,7 +119,8 @@ class Neovim < Formula
 
   def fetch
     resources.each do |r|
-      r.stage(buildpath/"deps-build/build/src/treesitter_#{r.name.split("-").last}")
+      grammar = r.name.split("-").last
+      r.stage(buildpath/"deps-build/build/src/treesitter_#{grammar}")
     end
 
     (buildpath/"fetch-parsers.cmake").write <<~CMAKE
@@ -117,9 +129,10 @@ class Neovim < Formula
       cmake_language(DEFER CALL list FILTER targets INCLUDE REGEX "-download$")
       cmake_language(DEFER CALL add_custom_target download DEPENDS ${targets})
     CMAKE
+    use_existing_source = build.stable? ? "ON" : "OFF"
     system "cmake", "-S", "cmake.deps", "-B", "deps-build",
                     "-DUSE_BUNDLED=OFF", "-DUSE_BUNDLED_TS_PARSERS=ON", "-DCMAKE_TLS_VERIFY=ON",
-                    "-DUSE_EXISTING_SRC_DIR=#{build.stable? ? "ON" : "OFF"}",
+                    "-DUSE_EXISTING_SRC_DIR=#{use_existing_source}",
                     "-DCMAKE_PROJECT_INCLUDE=#{buildpath}/fetch-parsers.cmake", *std_cmake_args
     system "cmake", "--build", "deps-build", "--target", "download"
   end
@@ -141,9 +154,9 @@ class Neovim < Formula
     inreplace "cmake/GenerateVersion.cmake", "--dirty", "--dirty=-Homebrew"
 
     system "cmake", "-S", ".", "-B", "build",
-                    "-DLUV_LIBRARY=#{formula_opt_lib("luv")/shared_library("libluv")}",
-                    "-DLIBUV_LIBRARY=#{formula_opt_lib("libuv")/shared_library("libuv")}",
-                    "-DLPEG_LIBRARY=#{formula_opt_lib("lpeg")/shared_library("liblpeg")}",
+                    "-DLUV_LIBRARY=#{formula_opt_lib("luv")}/#{shared_library("libluv")}",
+                    "-DLIBUV_LIBRARY=#{formula_opt_lib("libuv")}/#{shared_library("libuv")}",
+                    "-DLPEG_LIBRARY=#{formula_opt_lib("lpeg")}/#{shared_library("liblpeg")}",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

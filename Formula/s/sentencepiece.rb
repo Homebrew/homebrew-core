@@ -4,6 +4,7 @@ class Sentencepiece < Formula
   url "https://github.com/google/sentencepiece/archive/refs/tags/v0.2.3.tar.gz"
   sha256 "aeabf9b2ae1a77cda6e721ab1fb9f6e44b8ba4ddb8d7343dc5b02aec70fab324"
   license "Apache-2.0"
+  revision 2
   compatibility_version 1
   head "https://github.com/google/sentencepiece.git", branch: "master"
 
@@ -13,11 +14,12 @@ class Sentencepiece < Formula
   end
 
   bottle do
-    sha256               arm64_golden_gate: "15412518300368d569ceedd7328f5727cb65b7f4f48e7431688c5ec0fc47c61e"
-    sha256               arm64_tahoe:       "0d98818150326a68c6475201eadc63aa964c565a4f88370e44660e3fc7d059fc"
-    sha256               arm64_sequoia:     "7005bda46c44443d47b1c05d25e7f4f37e069acc86f38d53081a0f6dd2a4024e"
-    sha256               arm64_linux:       "3ea6ea21dc2de859c2aca3ea00d0a151d5993cc3df557e267c829f28085eb7f8"
-    sha256 cellar: :any, x86_64_linux:      "0b7c0e915c352e6642bd1b6d8ac68efe5f6148daed4434d1179ecd70cc395b94"
+    manifest_sha256 "7692ef199b68f4e2f6e2f54368221cf3ab2bf2bfbc09249f9369cfecef30d605"
+    sha256               arm64_golden_gate: "17de4f4a29959761c773b8d527b22d6a099f623c1833bd755b110b9bec1b002d"
+    sha256               arm64_tahoe:       "25513006956a96718745558224cf8a214b19ef20add103e594387d9d611aaaec"
+    sha256               arm64_sequoia:     "493cd8ea536266d488a7f0f343208ee9aab77bdac8bd3b640da257756f5bd623"
+    sha256               arm64_linux:       "eba0b756d7526b7c5071eb7caa5ff0edda5be3884cca49deff0b3bc4cd2e3f76"
+    sha256 cellar: :any, x86_64_linux:      "7aa0471ef0502cb959bdc1526ea67ae27bde905650d2196eee177ab0820c1a16"
   end
 
   depends_on "cmake" => :build

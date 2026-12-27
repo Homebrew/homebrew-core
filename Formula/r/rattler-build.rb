@@ -1,8 +1,8 @@
 class RattlerBuild < Formula
   desc "Universal conda package builder"
   homepage "https://rattler.build"
-  url "https://github.com/prefix-dev/rattler-build/archive/refs/tags/v0.80.2.tar.gz"
-  sha256 "752cc6c20996c7faf1af97a1e8a1c6fc8d0c1b2946e05e35c77c3a21bab880dd"
+  url "https://github.com/prefix-dev/rattler-build/archive/refs/tags/v0.82.0.tar.gz"
+  sha256 "9b06f15e8ec22bc892832531ae36db344938271e9f944872bd5c7ed10c5eddb4"
   license "BSD-3-Clause"
   head "https://github.com/prefix-dev/rattler-build.git", branch: "main"
 
@@ -15,11 +15,12 @@ class RattlerBuild < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "561272e7bbe88fe566a75e56472e908090db87fa9887766b8b3ecb57e2b30013"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5ce319d177a0609d275f8fb674584727b6ff1f0239aa2642a00f0cff367df06f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cdb3a6619c6433be3d2d127e2d79c90a34b28a8eafbe2566419304b67a65ace9"
-    sha256 cellar: :any,                 arm64_linux:       "7352d54af008d54797796e1ea3f0ab36e49ff80afb676e0538244ed0f84b8f04"
-    sha256 cellar: :any,                 x86_64_linux:      "3b5913f4cb5b3fc8d854754b4dc35263fff25900c2e76a072bfabc4830a8da18"
+    manifest_sha256 "7e00b50b6d2154666970c5d7b007e010cbdd96a06f406f2073d6a800058a669a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "50e6add640a0c3e15a42ff25d0565985941f0f854f6a12e7c87316c447ceaeba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a483a6fc96946a6e0022eb53eb3ed146db2a43b5eded12e7aefdcdb4f2fef83d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f01b620668cfc0abf9b8c9efcb9078f331e8a13230fb366365ddcdedcdf8717"
+    sha256 cellar: :any,                 arm64_linux:       "4377a4a134f339b7086df0f8fba1332d4d39eeec6d15cfe08dd4f28c00ca7d32"
+    sha256 cellar: :any,                 x86_64_linux:      "802e3330cf0083af9a5b4d2b2e81326a38a15d096ec345ecb32d28ff7d7a33a8"
   end
 
   depends_on "pkgconf" => :build

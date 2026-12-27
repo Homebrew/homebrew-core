@@ -14,6 +14,7 @@ class Torchvision < Formula
   end
 
   bottle do
+    manifest_sha256 "4737c4b7fadd0c1f2a0fbb1c6767238bf39cf159d9401150c10fc25459b83802"
     sha256 cellar: :any, arm64_golden_gate: "10c15095557a303c6f6cde6a83c16c312d58dc62c2f237de949c93d58bc2840b"
     sha256 cellar: :any, arm64_tahoe:       "5dce5499367aa2e0985ad7af8362049e6af6fb96eb3c8265e0a78bc024d5782b"
     sha256 cellar: :any, arm64_sequoia:     "6f113ea6ec64a534270a350fee315de61f0545389ab6aff3ccb8e319237fec27"
@@ -33,6 +34,8 @@ class Torchvision < Formula
 
   pypi_packages exclude_packages: %w[certifi numpy pillow torch]
 
+  allow_network_access! :build
+
   def install
     # Avoid overlinking to `abseil`, `libomp` and `protobuf`
     args = OS.mac? ? ["-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs"] : []
@@ -41,10 +44,10 @@ class Torchvision < Formula
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
-    jpeg = Formula["jpeg-turbo"]
+    jpeg = dep("jpeg-turbo")
     inreplace "setup.py",
       'jpeg_found, jpeg_include_dir, jpeg_library_dir = find_library(header="jpeglib.h")',
-      "jpeg_found, jpeg_include_dir, jpeg_library_dir = True, '#{jpeg.include}', '#{jpeg.lib}'"
+      "jpeg_found, jpeg_include_dir, jpeg_library_dir = True, '#{jpeg.opt_include}', '#{jpeg.opt_lib}'"
 
     venv = virtualenv_create(libexec, python3)
     venv.pip_install resources
@@ -53,7 +56,7 @@ class Torchvision < Formula
     # This needs to happen _before_ we try to install torchvision.
     # NOTE: This is an exception to our usual policy as building `pytorch` is complicated
     site_packages = Language::Python.site_packages(venv.root/"bin/python3")
-    pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("pytorch")/site_packages}')\n"
+    pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("pytorch")}/#{site_packages}')\n"
     (venv.site_packages/"homebrew-pytorch.pth").write pth_contents
 
     venv.pip_install_and_link(buildpath, build_isolation: false)
@@ -76,13 +79,12 @@ class Torchvision < Formula
         assert(ops.size() == 1);
       }
     CPP
-    pytorch = Formula["pytorch"]
+    pytorch = dep("pytorch")
     openmp_flags = if OS.mac?
-      libomp = Formula["libomp"]
       %W[
         -Xpreprocessor -fopenmp
-        -I#{libomp.opt_include}
-        -L#{libomp.opt_lib} -lomp
+        -I#{formula_opt_include("libomp")}
+        -L#{formula_opt_lib("libomp")} -lomp
       ]
     else
       %w[-fopenmp]

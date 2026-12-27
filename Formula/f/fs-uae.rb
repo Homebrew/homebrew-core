@@ -17,6 +17,7 @@ class FsUae < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "04b701c50c00302b29e7521a8e4d66d5ed43d269a14957dae4ba642f1dc685b2"
     sha256 cellar: :any, arm64_golden_gate: "b13fde90d2e558f6ed7cecd11b24e68c671e8d5cc75e236ed6cb5109eefd3f67"
     sha256 cellar: :any, arm64_tahoe:       "ee522d2e31575f20c60bda81e467c8d600633adcca5fc5031d4f5cefe77ef062"
     sha256 cellar: :any, arm64_sequoia:     "e186258960cb997078bf0cf93d91ed86a8ae7e6c03b25de135ee39ab56ef6292"

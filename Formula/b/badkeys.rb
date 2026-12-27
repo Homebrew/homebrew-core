@@ -3,17 +3,18 @@ class Badkeys < Formula
 
   desc "Tool to find common vulnerabilities in cryptographic public keys"
   homepage "https://badkeys.info"
-  url "https://files.pythonhosted.org/packages/7e/b7/b27f5d7e2c70301ed8f6bd743a5d830195aa1dd49b708d786261873e9b8f/badkeys-0.0.22.tar.gz"
-  sha256 "abf12aa9ecd253f7556959a966a4a39b35bd2d452c1a5b12e220b182fb0fb172"
+  url "https://files.pythonhosted.org/packages/88/05/20473adb8dddf078263f44d9763abea75dfe205cdacacb8331bbe6122223/badkeys-0.0.24.tar.gz"
+  sha256 "f70301a9cfab14dac77531f69b588027335696db569dbcb2b69eea1173dde65b"
   license "MIT"
   head "https://github.com/badkeys/badkeys.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "57222ae23f419feb7615f04ebccb0d0d3366cab46e1064746a901ca098065b95"
-    sha256 cellar: :any, arm64_tahoe:       "d1fab523955b353013e746a207924c01bfd07fccd806589275d59dcee2b376ea"
-    sha256 cellar: :any, arm64_sequoia:     "d45ca9eca953a54e91c64a99f13ec3eaa308b0b8974fa294ba85e7fb01169cae"
-    sha256 cellar: :any, arm64_linux:       "13117f68cb655993392c453416f1368769a96822b92652d5c2079f2587ff2455"
-    sha256 cellar: :any, x86_64_linux:      "8933edca489a921c6991f2e0b0d601518b0c6750ac1aa6134d6e702a30840d28"
+    manifest_sha256 "8ceae200245bbfb470dc95b34a0c9339c1e927f21d9a60c5bda122cbbc7631e0"
+    sha256 cellar: :any, arm64_golden_gate: "910d660a25c605eced5f6416148e3ec94b5b4e0fa885e265c3a36301c1a785b6"
+    sha256 cellar: :any, arm64_tahoe:       "c8018e1bc0a298cc8ea6ed10f07503079686b1a8e4f47a99ecb2baf8027c77a0"
+    sha256 cellar: :any, arm64_sequoia:     "7b6c7604300f8010430c938fa34cb8cf88d7b9054362c25e894227ba8ed28df3"
+    sha256 cellar: :any, arm64_linux:       "9d2eb6bdb71a565ad11903ef1da9c92651cd127744a4f4dcaf4c6d38f0169bd8"
+    sha256 cellar: :any, x86_64_linux:      "4f56e7a8e3c45b164efd9fd4e86657655b512e7891682af2598e722de26b2dfd"
   end
 
   depends_on "cryptography" => :no_linkage
@@ -30,9 +31,11 @@ class Badkeys < Formula
   end
 
   resource "pyopenssl" do
-    url "https://files.pythonhosted.org/packages/3f/e8/7325d258199b159eb2c03fe32107533e2832e70e63f4fb88a6aa00023201/pyopenssl-26.4.0.tar.gz"
-    sha256 "28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7"
+    url "https://files.pythonhosted.org/packages/ae/f8/288355ae9e0b7e21b600807009cc3494bc90234c643b75c400ec51e9060a/pyopenssl-26.5.1.tar.gz"
+    sha256 "390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

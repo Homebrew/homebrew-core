@@ -1,16 +1,17 @@
 class Netwatch < Formula
   desc "Cross-platform realtime network diagnostics TUI"
   homepage "https://www.netwatchlabs.com/labs/netwatch"
-  url "https://github.com/matthart1983/netwatch/archive/refs/tags/v0.40.1.tar.gz"
-  sha256 "0a8cccd31d1ffff41f6ab832731e4de02885078d8475750fd1a9baafb894d727"
+  url "https://github.com/matthart1983/netwatch/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "f0f4feae03aea22cf4a1d55b6c8d0d175d3bcf89c6c4774d3418856ee5be3577"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "492902bd64e4a25ebf9508d42178d8ae3d5ba5dd392cd59c0187fa01c651cb21"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "38d0d86ff5154a8a5377738f97bf3f827a5e7e37cf73c761714d8c5e514a1a69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "66e4f2b4108cba6442a1cf6f78f3dc3ead871b4e8300ca4337cf9da435e8698f"
-    sha256 cellar: :any,                 arm64_linux:       "b60050516ca0090a888d3ac49af5c5981fdface475f76233aeb0d87e3056f2ba"
-    sha256 cellar: :any,                 x86_64_linux:      "ed4864f58ed1ee17c301376728bde96f95567470daa79c33b2c6db2c8961001c"
+    manifest_sha256 "37ca33f5569ebc1a7b0899d892d26e391aea5f2c80c16765b1355772e4ad66c5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ecbf9424ba9b379a0707cae9676044c07c3f93a75aa6a6cdab9177bbd9435a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f064b0009eaa32b9995d1d5516c4be53770f8d36fd170f66da76620cb06b0393"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b32b9336f8d5a09e03d332d0bb2039ad6ac81edf768f0a4458f2f513b2d10a99"
+    sha256 cellar: :any,                 arm64_linux:       "593a5bb7768041b8a45fd368a8f6f214853a8dc6d57260bd984c2b1922023d5f"
+    sha256 cellar: :any,                 x86_64_linux:      "1df0255d080d24753c6d69d43864770e2cb8bd5a80c824ae769b740ac046dc9c"
   end
 
   depends_on "rust" => :build

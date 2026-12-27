@@ -4,12 +4,12 @@ class WhodbCli < Formula
   license "Apache-2.0"
 
   stable do
-    url "https://github.com/clidey/whodb/archive/refs/tags/0.139.0.tar.gz"
-    sha256 "ae7dbf583abe552caf83b1e535f3a3b753d9fdc062a537c76fe69864b86cf186"
+    url "https://github.com/clidey/whodb/archive/refs/tags/0.145.0.tar.gz"
+    sha256 "dace62cb549dbfff1a8eb2c0f5551ce9178a516662f03f7d45d759066040a7eb"
 
     resource "baml" do
-      url "https://github.com/BoundaryML/baml/archive/refs/tags/0.226.2.tar.gz"
-      sha256 "09aa8182dd9bb674a6aa78733052b35720c2d9c763422e579fcd2b846f3e26b9"
+      url "https://github.com/BoundaryML/baml/archive/refs/tags/0.226.3.tar.gz"
+      sha256 "49e6863ba52eaacd8dbc08997e977923489940a97e23930c8802edb569476fcb"
 
       livecheck do
         url "https://raw.githubusercontent.com/clidey/whodb/#{LATEST_VERSION}/core/go.mod"
@@ -24,11 +24,12 @@ class WhodbCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "4e8ffb6940e4967f97a4861fac7650fae1c1aad58faf6806ca60c205d99e8342"
-    sha256 cellar: :any, arm64_tahoe:       "6318d3a3f41867b0c98631ac21c8193f70bc5c0167adf78e66e33a5c0412ee39"
-    sha256 cellar: :any, arm64_sequoia:     "24168db3b776a5ea739185e86483fbfdc6f89dfcb25f8f27878586fb2f576544"
-    sha256 cellar: :any, arm64_linux:       "fc69cd0d1301bce4d491dca216023c8de48cb45b8b0f951aae5dd4bf0704766f"
-    sha256 cellar: :any, x86_64_linux:      "df80b9715e5587a9a07c7c2410d6eec3b1f35003cfc62402d662c2cac68221a9"
+    manifest_sha256 "fc3d61397aa5da0c141c0b9112f9b48b6feba610f641af3bdb0201ffc13b8f46"
+    sha256 cellar: :any, arm64_golden_gate: "62821f2337981b6314829124b76a718776cc47c09df54138eb54b85e3e25e592"
+    sha256 cellar: :any, arm64_tahoe:       "5b139f687149a40b8f0b22dbbf570b6badfd62a8d386ff82e4a069042910b2bc"
+    sha256 cellar: :any, arm64_sequoia:     "2d35fb2a20f27cf7d6a7421de98e2e72317eb8d45009190ac27674ed695c0bcd"
+    sha256 cellar: :any, arm64_linux:       "b91f2e7416070a71f433c12fae94602c5abdd64f22e3b23f03377f2b0318df40"
+    sha256 cellar: :any, x86_64_linux:      "018404b70c6de21f8209f60e6d9149beb7f11e02011ab907cb3baf412b86d03f"
   end
 
   head do

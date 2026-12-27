@@ -1,24 +1,36 @@
 class Nx < Formula
   desc "Smart, Fast and Extensible Build System"
   homepage "https://nx.dev"
-  url "https://registry.npmjs.org/nx/-/nx-24.0.6.tgz"
-  sha256 "2889e2c94ceb71aec7e39a0a2657a54feae55c1572867c200a8ba8540314023a"
+  url "https://registry.npmjs.org/nx/-/nx-24.2.1.tgz"
+  sha256 "ab1a6f590c71a445752e7ad38309d742bc0366356e80dd0b2b895fff1385f1a4"
   license "MIT"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "13211846052cf65d6eb8b3076826b0ba9bd2b6f8f44b79e65d80d828e5c3dc19"
-    sha256 cellar: :any,                 arm64_tahoe:       "13211846052cf65d6eb8b3076826b0ba9bd2b6f8f44b79e65d80d828e5c3dc19"
-    sha256 cellar: :any,                 arm64_sequoia:     "13211846052cf65d6eb8b3076826b0ba9bd2b6f8f44b79e65d80d828e5c3dc19"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e9584c281e5858e7a04c5a7b0ae1613f89018cc122cc73305fec41728749bdce"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "91ab18061a6f83bf485427b4f2ba585645173d0974bbb461815f17cb708df6b7"
+    manifest_sha256 "ee0d832ce3f8ff57b9082767065a20f065695fe94584df4182ca7b53567c16a7"
+    sha256 cellar: :any,                 arm64_golden_gate: "520f88dfa4aea8a90f2397921201e046a7324a6357fa31040184ad139fe00305"
+    sha256 cellar: :any,                 arm64_tahoe:       "520f88dfa4aea8a90f2397921201e046a7324a6357fa31040184ad139fe00305"
+    sha256 cellar: :any,                 arm64_sequoia:     "520f88dfa4aea8a90f2397921201e046a7324a6357fa31040184ad139fe00305"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f841d009c3cc7e7fb25160c6f32931f013ff1a9d9847c52e566ffa5b618f39c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3f5adaf39865c8b1e6f350cc30e57d3facb287405165f33c765a747e4f2eba48"
   end
 
   depends_on "node"
 
+  preserve_rpath
+
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    return unless OS.mac?
+
+    # Keep only the native slice and a short dylib ID, as the header has no room for a relocated one.
+    fstrace = libexec.glob("lib/node_modules/nx/node_modules/@nx/nx-darwin-*/fstrace.darwin.dylib").fetch(0)
+    deuniversalize_machos fstrace
+    change_dylib_id fstrace, "@rpath/#{fstrace.basename}"
   end
 
   test do

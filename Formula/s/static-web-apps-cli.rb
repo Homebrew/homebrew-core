@@ -6,10 +6,13 @@ class StaticWebAppsCli < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "0d6fc9113ff82aef317992467b400a0a681fb02c63a09a0d8214c0e7687d0afa"
     sha256 cellar: :any_skip_relocation, all: "7414bd2516cd7672dd514d234874d56b8b03ac600b93c61e9e27e4d4909fab51"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

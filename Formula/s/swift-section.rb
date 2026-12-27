@@ -1,8 +1,8 @@
 class SwiftSection < Formula
   desc "CLI tool for parsing mach-o files to obtain Swift information"
   homepage "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection"
-  url "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection/archive/refs/tags/0.24.0.tar.gz"
-  sha256 "173bf8163d07e639853e46491fe9ab956033013d7b320a9bf2e30d082eef0e4e"
+  url "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection/archive/refs/tags/0.30.0.tar.gz"
+  sha256 "b967d4b90dea3d045c9d44bcc4f407713a8098c6a1a1e7d96352d9ad86b3e9ad"
   license "MIT"
   head "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection.git", branch: "main"
 
@@ -12,8 +12,9 @@ class SwiftSection < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "849b442491b51a2908c8f5d91c79de2f33200b70c14e4ebb53e0881b8bfaad6f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b651174c849262b81a25126cb0c858ebc6dfbed171e86a1cbd371b9684c97918"
+    manifest_sha256 "dc5dbd52ad3b676ad6c2b3cb52612a26fd20bc856eab7f255d58a6e056b2fc67"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84e4a27bac1714cb1f12bf64d1f0c0f0f29d906de66efdd04e9344974a203403"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a22fce6dcd2a1cfebba537638c5b0ba3b8ea29995f9a6dca988b27db5b9e9930"
   end
 
   # The Package.swift file requires Swift 6.2 or later.
@@ -23,8 +24,15 @@ class SwiftSection < Formula
 
   uses_from_macos "swift" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
-    system "swift", "build", "--product", "swift-section", *std_swift_args
+    # Swift Build bypasses our compiler and linker shims, so use the native build system.
+    system "swift", "build", "--build-system", "native", "--product", "swift-section", *std_swift_args
     bin.install ".build/release/swift-section"
     generate_completions_from_executable(bin/"swift-section", "--generate-completion-script")
   end

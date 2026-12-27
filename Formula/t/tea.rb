@@ -7,6 +7,7 @@ class Tea < Formula
   head "https://gitea.com/gitea/tea.git", branch: "main"
 
   bottle do
+    manifest_sha256 "cffdf2b5a2fc07801a7bf9956395f01f6849beef99caed3ebd7fa28da879ffad"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "677a799772b1a4fbf7c2c226cdd42e7c9ab836b1cdeacdc32b266c15f44b70e5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "677a799772b1a4fbf7c2c226cdd42e7c9ab836b1cdeacdc32b266c15f44b70e5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "677a799772b1a4fbf7c2c226cdd42e7c9ab836b1cdeacdc32b266c15f44b70e5"
@@ -14,6 +15,9 @@ class Tea < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "fcf3de9e67696dbcd4f9c2c4a51277e70bbc997c75d50c44faa0f507df1814fc"
     sha256 cellar: :any,                 x86_64_linux:      "4c745d0d25e85a93f11252ec997fa4326c015813a678c4ddbb2ba81846f007d7"
   end
+
+  deprecate! date: "2026-12-12", because: :repo_archived, replacement_formula: "gitea-cli"
+  disable! date: "2027-12-12", because: :repo_archived, replacement_formula: "gitea-cli"
 
   depends_on "go" => :build
 

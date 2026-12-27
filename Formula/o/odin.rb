@@ -2,19 +2,20 @@ class Odin < Formula
   desc "Programming language with focus on simplicity, performance and modern systems"
   homepage "https://odin-lang.org/"
   url "https://github.com/odin-lang/Odin.git",
-      tag:      "dev-2026-11a",
-      revision: "9a6991685ddf663956d9836602eb421e141fc443"
-  version "2026-11a"
+      tag:      "dev-2026-12a",
+      revision: "0cb00f88951f916d16aa08739f4550b7a975e555"
+  version "2026-12a"
   license "Zlib"
   compatibility_version 1
   head "https://github.com/odin-lang/Odin.git", branch: "master"
 
   bottle do
-    sha256               arm64_golden_gate: "e6a2baf4427bfb5faeadc560bd2a087874f2dd6d1693fa502ff74bcfe871bca1"
-    sha256               arm64_tahoe:       "0463e3a3fee6de64e6aaef9111513a67b7e6368ab42f69ff1336790daaa43a13"
-    sha256               arm64_sequoia:     "4f58ae245018abd88abdadaddc7db4c09b86194301e91a5c54876b9e9a85707b"
-    sha256 cellar: :any, arm64_linux:       "2a9c856d6fdc49fae438d3d9b704b39ba0e054ed19eaf63f62efd77eeac3d369"
-    sha256 cellar: :any, x86_64_linux:      "356978ce5bb9373813d735a2c978653c34cc8a40229d943006fc94898ec82879"
+    manifest_sha256 "a3e578808a3ea8859c124bfb98ecf0bf7fb9c3e03e907be9378477ef15fb53bd"
+    sha256               arm64_golden_gate: "e090bafba252c63bac15224d4ca05ddce6bf6b9c61ec93075026faca016a6280"
+    sha256               arm64_tahoe:       "d250d8729e63faadb204c6e85dd336ebe7e59ea488da993e283a1156cbaea937"
+    sha256               arm64_sequoia:     "1525d00b8834f3f29cee4191bd9955dbd9d0c4f102fb3e7d7070e50c4f26454f"
+    sha256 cellar: :any, arm64_linux:       "86775c22dcb9c94822c3a3a5b9add5d22dab923a4855445f3adff31230e0d324"
+    sha256 cellar: :any, x86_64_linux:      "dbf5e1d69bd1f7c6f4194256ef6de759abad058356d70b1a9e04fd82204c7629"
   end
 
   depends_on "glfw" => :no_linkage
@@ -37,8 +38,10 @@ class Odin < Formula
     sha256 "0f194c4a5e837c0930aca0b6315db45d00f76fa0052d841eea94598d390c39d6"
   end
 
+  deny_network_access!
+
   def install
-    llvm = deps.map(&:to_formula).find { |f| f.name.match?(/^llvm(@\d+(\.\d+)*)?$/) }
+    llvm = dep("llvm")
     ENV["LLVM_CONFIG"] = (llvm.opt_bin/"llvm-config").to_s
     ENV.append "LDFLAGS", "-Wl,-rpath,#{llvm.opt_lib}" if OS.linux?
 
@@ -80,7 +83,11 @@ class Odin < Formula
     ln_s raylib.lib/shared_library("libraylib"), vendor/raylib_dir/shared_library("libraylib", "620")
 
     raygui_dir = vendor/(OS.mac? ? "macos" : "linux")
-    raygui_name = (OS.mac? && Hardware::CPU.arm?) ? "libraygui-arm64" : "libraygui"
+    raygui_name = if OS.mac? && Hardware::CPU.arm?
+      "libraygui-arm64"
+    else
+      "libraygui"
+    end
 
     resource("raygui").stage do
       cp "src/raygui.h", "src/raygui.c"

@@ -1,17 +1,18 @@
 class Carapace < Formula
   desc "Multi-shell multi-command argument completer"
   homepage "https://carapace.sh"
-  url "https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.2.tar.gz"
-  sha256 "56b934e1c94cb4e10d912c0158a74f8b727e430e6d9c8aff5bfb99e124fa3ace"
+  url "https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.6.tar.gz"
+  sha256 "0bdaf311fdabb40795a32941100d8442a63ac7a90be7a545fb2105c0c52f246d"
   license "MIT"
   head "https://github.com/carapace-sh/carapace-bin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "97e3977accb34dc635eaea539d4167b996b41a603730b63180b2af961f860685"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "97e3977accb34dc635eaea539d4167b996b41a603730b63180b2af961f860685"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97e3977accb34dc635eaea539d4167b996b41a603730b63180b2af961f860685"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "16efbc0feb4996bb70adfd4aa1a42c6fa165735da4effad8dcbe72eec2f55e9a"
-    sha256 cellar: :any,                 x86_64_linux:      "0da6f764130e41254ab244f7910019bbf693e217a318c8b1a68c40707331a2d7"
+    manifest_sha256 "361e24736cd97dc2a6e13b6f4aa5d81db3de470ae38586cb70df5a72916f8811"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bab2cd24b27e7d3a2e70a2acbceb54cf3828dc54a7eecc36917bb1685b14a02"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bab2cd24b27e7d3a2e70a2acbceb54cf3828dc54a7eecc36917bb1685b14a02"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5bab2cd24b27e7d3a2e70a2acbceb54cf3828dc54a7eecc36917bb1685b14a02"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "16797d8e8927faa2f0dbadacc068d090d0c96f902181ed24963fb62329df9718"
+    sha256 cellar: :any,                 x86_64_linux:      "d2b9a14ae30882af6299e47c40360506585008c1acf3c529416d706249a0b9fb"
   end
 
   depends_on "go" => :build

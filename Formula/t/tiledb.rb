@@ -13,6 +13,7 @@ class Tiledb < Formula
   end
 
   bottle do
+    manifest_sha256 "2bf646a54119d7c47e6050d80783d90bb99077149f881c13a85d1a0d35f7a54d"
     sha256 cellar: :any, arm64_golden_gate: "298d95be049b95731ce7e03a00aa8b857992d95e6eb690676048adb2f7377349"
     sha256 cellar: :any, arm64_tahoe:       "f8dd6df4d325b33de752df5be73d5e9bde02f5a3407f6e26783d59b050e6e0a6"
     sha256 cellar: :any, arm64_sequoia:     "ed4416fc2bc014863ba71f74e3b77e6d24abcce30aeda6226eb22ae85e394cac"
@@ -44,6 +45,8 @@ class Tiledb < Formula
     type :cherry_pick
     resolves "https://github.com/TileDB-Inc/TileDB/pull/5793"
   end
+
+  deny_network_access!
 
   def install
     args = %w[

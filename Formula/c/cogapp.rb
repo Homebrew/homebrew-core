@@ -9,12 +9,15 @@ class Cogapp < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "56a3737af839b54b7c4bfe1778d0ba5141fcb7d0a5549fa47a3871b07aa78e1a"
     sha256 cellar: :any_skip_relocation, all: "15c3c54cde04811f64cbd87de1954cf9d2e298a3cb607a8aea373b0f10ea00cc"
   end
 
   depends_on "python@3.15"
 
   conflicts_with "cocogitto", "cog", because: "both install `cog` binaries"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

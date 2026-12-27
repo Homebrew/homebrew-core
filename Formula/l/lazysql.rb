@@ -12,6 +12,7 @@ class Lazysql < Formula
   end
 
   bottle do
+    manifest_sha256 "30715389b8b95b8f01508058dca315090b38b50b6c002de417a786d870f921b7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c8c44a18cf6e0efba9a0b5bef56cd0c309f6c0e8a7327c045510f55e8829badc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8c44a18cf6e0efba9a0b5bef56cd0c309f6c0e8a7327c045510f55e8829badc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c8c44a18cf6e0efba9a0b5bef56cd0c309f6c0e8a7327c045510f55e8829badc"

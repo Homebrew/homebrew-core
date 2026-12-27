@@ -7,6 +7,7 @@ class Mmdbinspect < Formula
   head "https://github.com/maxmind/mmdbinspect.git", branch: "main"
 
   bottle do
+    manifest_sha256 "d7aecc1f1199c3abc25aba2496db683fd738bbdd4f13e647cd7f6f3290bed12a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d10d700b7e8501142e38dc674a89285f05a7a7af069af12bf0845a27ddaedbdd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d10d700b7e8501142e38dc674a89285f05a7a7af069af12bf0845a27ddaedbdd"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d10d700b7e8501142e38dc674a89285f05a7a7af069af12bf0845a27ddaedbdd"

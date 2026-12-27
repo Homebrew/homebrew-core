@@ -1,8 +1,8 @@
 class Clarinet < Formula
   desc "Command-line tool and runtime for the Clarity smart contract language"
   homepage "https://stackslabs.com/"
-  url "https://github.com/stx-labs/clarinet/archive/refs/tags/v4.0.0.tar.gz"
-  sha256 "2966f2de5926e46830df1c3c96486c716eb1ed160c3f563b34b6d0273e0e4062"
+  url "https://github.com/stx-labs/clarinet/archive/refs/tags/v4.3.0.tar.gz"
+  sha256 "a1453d79a2fdc5ce6b9291e2c6931e4c330b0b8a6746d649d53dff48bb208a18"
   license "GPL-3.0-only"
   version_scheme 1
   head "https://github.com/stx-labs/clarinet.git", branch: "main"
@@ -13,11 +13,12 @@ class Clarinet < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2a5d73492cbfe3477637b224975a8ede10677b0058e898964bea38a7226f441"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca571b2f0fbfefc72b9fa7cbc75ccf5eff82175aa2c2e1f9ad7cd3509a41b1c5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a7b9dfa358fc23415d19093d0e89357b458a608b31c18ce6f5e239bf7b8e6d17"
-    sha256 cellar: :any,                 arm64_linux:       "cd6df6317088efe1aae5af4547407f328b3b550d68457b670152f7fd022c5319"
-    sha256 cellar: :any,                 x86_64_linux:      "b0f2361a2a099318cb4de3b53dfb5914a3195fa0375951efa105e9ddba0457a1"
+    manifest_sha256 "1738c5c480c54d964b818b7602311f9411d0947596524a302f64cc7561af7731"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "63850aebf747c63d3295c6b36a444af7abee4dbff0764936bcf243feadaf1d7e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fcfaafcdefd0a9b5eebb5d13ca6e0c6fe30f193aa9b236e29f022346015e7c14"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b24b901f1b68d97b7b9dd72a88a768f7a5d849e6aa048d158e3925d316c4e0c7"
+    sha256 cellar: :any,                 arm64_linux:       "570dff2732f3d90aa953b0c21118e404e7e354e31ae248cc390d89bf86c037d5"
+    sha256 cellar: :any,                 x86_64_linux:      "e8f21e6a08e516194a3ad376d207e38da73f42aa2d596eb7d59289f0404bbafe"
   end
 
   depends_on "rust" => :build

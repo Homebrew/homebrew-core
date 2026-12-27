@@ -1,15 +1,18 @@
 class Bee < Formula
   desc "Tool for managing database changes"
   homepage "https://github.com/bluesoft/bee"
-  url "https://github.com/bluesoft/bee/releases/download/1.120/bee-1.120.zip"
-  sha256 "e0db1464ef6733ad331b15e621c01b88a1454fec15e4abd548f3722b743cc273"
+  url "https://github.com/bluesoft/bee/releases/download/1.122/bee-1.122.zip"
+  sha256 "cabf14fccbebaba12de730320e9a1817eeaaffb851f167c0c2b0f5e5a12824d4"
   license "MPL-1.1"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "ef273d23705a3a466ddbac54d0b8c4178efa6dec12f64fac7f192b7f67ac36fa"
+    manifest_sha256 "140fd90d3dc3af7b388c46b5d5bdd378976d7b5b2d919b46e357ad269f8c3b69"
+    sha256 cellar: :any_skip_relocation, all: "2f160b2483a682a09defc6f6290324b5a4c8ce706184cfb76be9258c0dd7d435"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     rm_r(Dir["bin/*.bat"])

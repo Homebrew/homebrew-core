@@ -1,8 +1,8 @@
 class Mill < Formula
   desc "Fast, scalable JVM build tool"
   homepage "https://mill-build.org/"
-  url "https://search.maven.org/remotecontent?filepath=com/lihaoyi/mill-dist/1.3.1/mill-dist-1.3.1.exe"
-  sha256 "374b734cb5275f89fc9a92b88c0649cb2f633316dc56ad3565ba6f36d76d607e"
+  url "https://search.maven.org/remotecontent?filepath=com/lihaoyi/mill-dist/1.4.2/mill-dist-1.4.2.exe"
+  sha256 "f24e9f8e7024b3bdd63207935d9b0de8abf94e987eafb6f0c825d5969187f648"
   license "MIT"
   compatibility_version 1
 
@@ -12,10 +12,13 @@ class Mill < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "d54280879b6d76f2c19f3f2ee8b024ada3f191e459a6256a23a58abff5b477a8"
+    manifest_sha256 "af1b2049f5bf2c59e0dcc4cd15ce3afb74c21bc96f11af88b47e82e66b136e4f"
+    sha256 cellar: :any_skip_relocation, all: "952e1a4271b021478f34328ae37512fb5a1516e1ff79509e12fb113963c6a6c1"
   end
 
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     libexec.install Dir["*"].shift => "mill"

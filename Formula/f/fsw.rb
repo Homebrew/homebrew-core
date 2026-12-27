@@ -7,6 +7,7 @@ class Fsw < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "c073a8ea019b138fd8cbd7a8ead0faea3fe2d742117ce7367507f28edb2b0d5e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92f1911be6fcf3e53899517bcc2fe63aa6f39627bacb942f0736af4918628224"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "00cd7d239ddaea10afcdb88fa8c03bd40dae89077f35ac47b0ba19289d1477ca"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b4199afe2dc6978df9a3f0eb12a92921269a9e7ea62f7b2e7d12faa762e75556"
@@ -26,6 +27,8 @@ class Fsw < Formula
   deprecate! date: "2026-01-04", because: :unmaintained, replacement_formula: "fswatch"
   disable! date: "2027-01-04", because: :unmaintained, replacement_formula: "fswatch"
 
+  deny_network_access!
+
   def install
     ENV.append "CXXFLAGS", "-stdlib=libc++" if OS.mac?
     system "./configure", "--disable-dependency-tracking",
@@ -36,7 +39,8 @@ class Fsw < Formula
 
   test do
     # The FSEvents monitor gets no events in the `brew test` sandbox, so use kqueue on macOS
-    io = IO.popen("#{bin}/fsw #{"-k " if OS.mac?}test")
+    kernel_flag = "-k " if OS.mac?
+    io = IO.popen("#{bin}/fsw #{kernel_flag}test")
     (testpath/"test").write("foo")
     sleep 2
     rm testpath/"test"

@@ -7,6 +7,7 @@ class ConsulTemplate < Formula
   head "https://github.com/hashicorp/consul-template.git", branch: "main"
 
   bottle do
+    manifest_sha256 "1269368dacbcdcbf236f600cd18928404fa8f03ba3fc49922e09b970f00a9188"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "659d54df60521806c2406c3952526a5572dc5e90afd78e8f09f38e2966dffcea"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "659d54df60521806c2406c3952526a5572dc5e90afd78e8f09f38e2966dffcea"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "659d54df60521806c2406c3952526a5572dc5e90afd78e8f09f38e2966dffcea"

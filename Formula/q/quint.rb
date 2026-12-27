@@ -1,15 +1,18 @@
 class Quint < Formula
   desc "Core tool for the Quint specification language"
   homepage "https://quint-lang.org"
-  url "https://registry.npmjs.org/@informalsystems/quint/-/quint-0.33.1.tgz"
-  sha256 "a219b8566a2e559840a46ee85fc70e7e202c7c02e01e3eb9d393fa32ef692bd6"
+  url "https://registry.npmjs.org/@informalsystems/quint/-/quint-0.35.1.tgz"
+  sha256 "67280b5b6146db616885c38247a4fca7e1262d20f300879ee02c64d9df13a362"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "02fced92f8b9a486d58374f5c919c014a5e99345702d2c7e7c2e1ee3ab30b8eb"
+    manifest_sha256 "b3562dc63cd3eba93075d98ee1cbf0a95429b85324d2e0a0ccbafef5f5aa9652"
+    sha256 cellar: :any_skip_relocation, all: "f010c631e3d6e1c72c58278913ac2d6b5e7b0036f470d7df35417013ef56dc39"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

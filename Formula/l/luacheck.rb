@@ -20,6 +20,7 @@ class Luacheck < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "f09c43e6ea6d3cc5520dea72a1b8cbc7bd89a23abcb958a2071ce44d87d79009"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c5410e4267e366bbe80e8c4c283b87e9b60943ef8b5df50afa459da4e30120f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47abd7b613466d911acb17b8e58f503620b85ede27555aa5dd7961e98d7d3bdf"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1307faab569321d52282f0d80841f030c52f097545489d3e538229a5cc605883"
@@ -34,8 +35,52 @@ class Luacheck < Formula
 
   uses_from_macos "unzip" => :build
 
+  resource "argparse" do
+    url "https://luarocks.org/manifests/argparse/argparse-0.7.2-1.src.rock"
+    sha256 "c122a25224876e93bd380ceb51af28cd8a72296e098b2eed4f06d85f54f1a0b4"
+
+    livecheck do
+      url "https://luarocks.org/manifests/argparse/manifest.json"
+      regex(/^v?(\d+(?:\.\d+)+(?:-\d+)?)$/i)
+      strategy :json do |json, regex|
+        json.dig("repository", "argparse")&.keys&.filter_map do |key|
+          key[regex, 1]
+        end
+      end
+    end
+  end
+
+  resource "luafilesystem" do
+    url "https://luarocks.org/manifests/hisham/luafilesystem-1.9.0-1.src.rock"
+    sha256 "3de68d619f6ad95a27f4728814375447d921305194b7050dee6199057c31282f"
+
+    livecheck do
+      url "https://luarocks.org/manifests/hisham/manifest.json"
+      regex(/^v?(\d+(?:\.\d+)+(?:-\d+)?)$/i)
+      strategy :json do |json, regex|
+        json.dig("repository", "luafilesystem")&.keys&.filter_map do |key|
+          key[regex, 1]
+        end
+      end
+    end
+  end
+
+  deny_network_access!
+
   def install
-    system "luarocks", "make", "--tree=#{libexec}", "--local", "--lua-dir=#{formula_opt_prefix("lua")}"
+    args = %W[
+      --tree=#{libexec}
+      --lua-dir=#{formula_opt_prefix("lua")}
+    ]
+
+    resources.each do |r|
+      r.stage do
+        system "luarocks", "build", *args, Dir["*.rock"].first
+      end
+    end
+
+    args << "rockspecs/luacheck-#{version}-1.rockspec" if build.stable?
+    system "luarocks", "make", *args
     bin.install_symlink libexec.glob("bin/*")
   end
 

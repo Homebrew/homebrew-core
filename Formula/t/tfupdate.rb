@@ -7,6 +7,7 @@ class Tfupdate < Formula
   head "https://github.com/minamijoyo/tfupdate.git", branch: "master"
 
   bottle do
+    manifest_sha256 "1adc58a0c17de6f04fbad4cee62d5f364f3b5e30a49faf8e2aacf984b70aba86"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a60c2d0662fad98e211810f06420391d9135f71e0500300235ce3ce02066cba"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a60c2d0662fad98e211810f06420391d9135f71e0500300235ce3ce02066cba"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1a60c2d0662fad98e211810f06420391d9135f71e0500300235ce3ce02066cba"

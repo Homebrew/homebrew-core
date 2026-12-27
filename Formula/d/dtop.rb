@@ -1,17 +1,18 @@
 class Dtop < Formula
   desc "Terminal dashboard for Docker monitoring across multiple hosts"
   homepage "https://dtop.dev/"
-  url "https://github.com/amir20/dtop/archive/refs/tags/v0.11.3.tar.gz"
-  sha256 "5594a10a5ef41431309e6d15a44c0d44aae209bdee9782be30acf77d66923b42"
+  url "https://github.com/amir20/dtop/archive/refs/tags/v0.11.5.tar.gz"
+  sha256 "470d78be16f1573f35b843a818084f73aecf96b95d15d4e0abf0187eb844059b"
   license "MIT"
   head "https://github.com/amir20/dtop.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2d693500d515ea0671875151b15285394b0b98a1982c2fd21d87627320afd71"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7861e0e0be39ad0c7e7dc858c97a3c0228722bc6e00c62809dc11e509c8d0cc1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4b1e3c05cd7b28078b80450cc4f82747e41422a928f3042f46fdb5e43f1974e6"
-    sha256 cellar: :any,                 arm64_linux:       "ed2921f002e95783281c5e403f39e1d0e8289ed61c0fc8bb603ee48634eed186"
-    sha256 cellar: :any,                 x86_64_linux:      "67ecb9bc10bb258819bbd82d0ab03dd0ed2c33df891206d9215e04151e79c1b8"
+    manifest_sha256 "9e519533240176c7b0392a1e363d57dc981cf8b49345418109e48e3c0f536930"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "888f3f65dce2e006e0c042fa0f383c7101ece87a57d5f9d39bf608789f1ea7bd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e01a60eea8cb29d614c6148c07a20880b9d9762755dbb691d723f3c94f5f742f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5fafe65b5c583dd943aff27739794cdb4b84b297e700b62920b884541d022cf"
+    sha256 cellar: :any,                 arm64_linux:       "3cd03803776054b09749fe172abbe4fe74c9a4a08426372430d419af3e0613e6"
+    sha256 cellar: :any,                 x86_64_linux:      "bc176ecc0889bc09bc877fb04338c86b28586fbd95cc660ab355078bf9e7953b"
   end
 
   depends_on "rust" => :build
@@ -32,6 +33,6 @@ class Dtop < Formula
     assert_match version.to_s, shell_output("#{bin}/dtop --version")
 
     output = shell_output("#{bin}/dtop 2>&1", 1)
-    assert_match "Failed to connect to Docker host", output
+    assert_match "Socket not found: #{testpath}/invalid.sock", output
   end
 end

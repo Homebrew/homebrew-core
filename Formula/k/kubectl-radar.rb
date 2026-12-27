@@ -1,8 +1,8 @@
 class KubectlRadar < Formula
   desc "Missing open-source Kubernetes UI with a built-in MCP server for AI agents"
   homepage "https://radarhq.io"
-  url "https://github.com/skyhook-io/radar/archive/refs/tags/v1.20.3.tar.gz"
-  sha256 "aaf0710f261f6114431b9c8fd2d0ab08a1f50e5714d9cdfe0741e36e9bf1931d"
+  url "https://github.com/skyhook-io/radar/archive/refs/tags/v1.25.0.tar.gz"
+  sha256 "1769db179ac595604b1db50a54a3015a9b5f28acafaea2ec52e743ceaaf26647"
   license "Apache-2.0"
 
   livecheck do
@@ -11,11 +11,12 @@ class KubectlRadar < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b913d485098c17319f546366b53fa52404df1b88b46fc40361d0196a782eebb4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "954f3beef0a32ae873aa935064a04b3a9d2d136641da24eda5da059b38d00ba9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a6541187ead1f756fbb04ae61624b25896f1acb9d54f41c72d386e682548cab"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "11c59869882008973b93418066d2537557f980a570124f933f35dfa0477846a6"
-    sha256 cellar: :any,                 x86_64_linux:      "2f8a317bdd423236d12dfdb14cec1b1d932ad1350f40ab100b9c9acaac98cd4b"
+    manifest_sha256 "f2f9a96f54a5ea96d9f0c6563b760621bf65b934ce8ba6248654060bf33057eb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da90a78a799602f1095b6d77a7ed4b1968a1ea74b0c7fdda65be53b5b40b841c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8d3c5efd42d1c0c68645216b7dfabf8645ef25577ee0427053a3372561d086e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "331bfe3387d57b6af95bd41f0b30d553918236cbd00a0226cce52e61a3e09edc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f9e9ce4cf20ddfe28a3ec685f2970d9233f9bd90699d77587bf6e3bcb004495d"
+    sha256 cellar: :any,                 x86_64_linux:      "a4114036f169d130ac72c74c9cef83a4b06432464221b34aad18a2d864e367f4"
   end
 
   depends_on "go" => :build

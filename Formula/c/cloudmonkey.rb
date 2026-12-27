@@ -12,6 +12,7 @@ class Cloudmonkey < Formula
   end
 
   bottle do
+    manifest_sha256 "6ed417b1657b8d318afcb78bbc8585a62bd5841e893a25c2991b64f1df3e43fb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba71e93ed07840e25a5381b8f5cac276deff6ef0b3b22f7f4c03521bec216be7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba71e93ed07840e25a5381b8f5cac276deff6ef0b3b22f7f4c03521bec216be7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba71e93ed07840e25a5381b8f5cac276deff6ef0b3b22f7f4c03521bec216be7"

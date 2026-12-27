@@ -1,11 +1,11 @@
 class Mysql < Formula
   desc "Open source relational database management system"
   homepage "https://github.com/mysql/mysql-server"
-  url "https://cdn.mysql.com/Downloads/MySQL-26.10/mysql-26.10.0.tar.gz"
-  mirror "https://repo.mysql.com/apt/ubuntu/pool/mysql-innovation/m/mysql-community/mysql-community_26.10.0.orig.tar.gz"
-  sha256 "984507622ddfa4d84ad23fc56ec5b5f18f4fda328af5a23e5f5b1a062301ea2c"
+  url "https://cdn.mysql.com/Downloads/MySQL-26.10/mysql-26.10.0.1.tar.gz"
+  mirror "https://repo.mysql.com/apt/ubuntu/pool/mysql-innovation/m/mysql-community/mysql-community_26.10.0.1.orig.tar.gz"
+  sha256 "3d91f6b127ffd2fbd04794c1a11a364a4c73f89c8c44d1e2a07f5661a1b7a46a"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -15,11 +15,12 @@ class Mysql < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "001dfd1b4f5aed976df07de0c1ae8820b20a589b0cd73d05e5c415d780209e99"
-    sha256 arm64_tahoe:       "dfb7e53b85c1287da1f7d25eee0df4b5a1944bdf4214a2f92cb5cb4811332174"
-    sha256 arm64_sequoia:     "102d1fd659336a5c50f2862c8f92f6ab5e78043611a5d97e6761b21e46a65863"
-    sha256 arm64_linux:       "45b0bc21b2d0864c46d0199c830d1091270934206f5944188d23c9d602cc70cc"
-    sha256 x86_64_linux:      "72ef41ad06530721ac66715e7f3560c20ffbb771f8edf000382cac4c8329d55f"
+    manifest_sha256 "85b84fb2774b86684ed5e097a916aaa753887eedefc6927712502e4b101b96cb"
+    sha256 arm64_golden_gate: "b2ce50c8508c8c06446398b3a3aee5bea2b98b2a32c5e39c166ef9dc082904fd"
+    sha256 arm64_tahoe:       "aedc840fb55d4b1a19f395ac69e1e22c000621a2732ea0b83dcbc8c410a4fa0a"
+    sha256 arm64_sequoia:     "0fcf953d3d53faaedc065002780af83fadc9212519a3e6b7c105b769466fb8ce"
+    sha256 arm64_linux:       "3db900d57be9cd93604a7e45e4fa4381db9a893c767272302a013e1a5c083a15"
+    sha256 x86_64_linux:      "b1ccdab3b3cbec96c6c8561baf7a6978cbb5dc8258528720baf249c8cd8e475c"
   end
 
   depends_on "bison" => :build
@@ -73,9 +74,8 @@ class Mysql < Formula
     type :unofficial
   end
 
-  def icu4c = deps.map(&:name).find { |dep| dep.start_with?("icu4c@") }
-
-  def openssl = deps.map(&:name).find { |dep| dep.start_with?("openssl@") }
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
 
   def install
     # Remove bundled libraries other than explicitly allowed below.
@@ -97,6 +97,8 @@ class Mysql < Formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
     # -DWITH_FIDO=system isn't set as WebAuthn is disabled and bundled copy was removed.
     # Formula paths are set to avoid HOMEBREW_HOME logic in CMake scripts
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DINSTALL_DOCDIR=share/doc/#{name}
@@ -108,8 +110,8 @@ class Mysql < Formula
       -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix(openssl)}
-      -DWITH_ICU=#{formula_opt_prefix(icu4c)}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_AUTHENTICATION_WEBAUTHN=OFF
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_EDITLINE=system
@@ -181,7 +183,7 @@ class Mysql < Formula
        - brew services stop mysql@8.4
        - brew services start mysql
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
@@ -221,14 +223,12 @@ class Mysql < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

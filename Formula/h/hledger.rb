@@ -1,8 +1,8 @@
 class Hledger < Formula
   desc "Easy plain text accounting with command-line, terminal and web UIs"
   homepage "https://hledger.org/"
-  url "https://github.com/simonmichael/hledger/archive/refs/tags/1.52.4.tar.gz"
-  sha256 "42806ef717db4dfecba6a2bfa326d97036ea946e4810dd0b7421ed4980f1d4aa"
+  url "https://github.com/simonmichael/hledger/archive/refs/tags/2.0.2.tar.gz"
+  sha256 "1ac57e2fc3c9600d74362ad5d9ebbdc9f8123a83414f32124869a0b9f74c2f01"
   license "GPL-3.0-or-later"
   head "https://github.com/simonmichael/hledger.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Hledger < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "a531f8ac867cfcb0d6337172cab9703774508420f92790c8ef40445dfbf8b444"
-    sha256 cellar: :any, arm64_tahoe:       "bd735db8e2f23985efb55cf5431df98fa8737a5f0a08943d13d99718187e0d46"
-    sha256 cellar: :any, arm64_sequoia:     "40b0a873327d54a350e099b49df1c0550e27ed4e8c17a110e1615bdb3be3ae56"
-    sha256 cellar: :any, arm64_linux:       "f6b72822df1830dda4416c5448eb91b8919feed0b899fbe6a832608270f5f679"
-    sha256 cellar: :any, x86_64_linux:      "f43e7b90d90bb98791f5156a5cb03b2de030a365564b3008f70b86571c695bc0"
+    manifest_sha256 "4323ba22f1fb0847d9cc3c221dea314e7e3f1dc8f5991524304447c55c61529e"
+    sha256 cellar: :any, arm64_golden_gate: "ba3ad0462e19163264ec1010700780caf37f2a42c4f5d6cbaaed117a7cb11d62"
+    sha256 cellar: :any, arm64_tahoe:       "ea47c10d8e238e89447ee0e1341952f8ddfda6247cbe24edfac1064287d440c2"
+    sha256 cellar: :any, arm64_sequoia:     "d95c27e6766cb690e29babb8a6b53234adb37029012d416fe1b32adb888d6722"
+    sha256 cellar: :any, arm64_linux:       "816820a47a7e55393e502257ed9d4ae95180f69b810b3aaa73c318a405ffb01b"
+    sha256 cellar: :any, x86_64_linux:      "943803dda3732012a2e2469bf90b796564370fab61dd30a95175503486cffa98"
   end
 
   depends_on "ghc" => :build
@@ -34,6 +35,10 @@ class Hledger < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Trying to fetch packages with `stack build --dry-run --prefetch` fails
+  # Issue ref: https://github.com/commercialhaskell/stack/issues/5435
+  allow_network_access! :build
 
   def install
     args = %W[
@@ -68,7 +73,7 @@ class Hledger < Formula
   end
 
   test do
-    system bin/"hledger", "test"
+    system bin/"hledger", "--test"
     system bin/"hledger-ui", "--version"
     system bin/"hledger-web", "--test"
   end

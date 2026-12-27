@@ -9,6 +9,7 @@ class Nb < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
+    manifest_sha256 "66d235c00ee4717e0ac7213dbe324cb893d6ad8ee6ad6d09d00629c1a8194785"
     sha256 cellar: :any_skip_relocation, all: "3893ab43e5cda75f825a2fa6e668ce626eac3afc12a96c0c77be0b7aef9c5b22"
   end
 
@@ -18,6 +19,8 @@ class Nb < Formula
   depends_on "ripgrep"
   depends_on "tig"
   depends_on "w3m"
+
+  deny_network_access!
 
   def install
     bin.install "nb", "bin/bookmark"

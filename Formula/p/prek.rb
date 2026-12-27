@@ -1,17 +1,18 @@
 class Prek < Formula
   desc "Fast Git hook manager written in Rust, drop-in alternative to pre-commit"
   homepage "https://prek.j178.dev/"
-  url "https://github.com/j178/prek/archive/refs/tags/v0.5.11.tar.gz"
-  sha256 "1dbafca264151131170d86f1b36e642797469dbf0ec98d77f1110c65f1aa0eed"
+  url "https://github.com/j178/prek/archive/refs/tags/v0.6.2.tar.gz"
+  sha256 "d7bad395619f2234770a81f6b2a3b9f645da19a5cda732c12666f9ac075ed0ed"
   license "MIT"
   head "https://github.com/j178/prek.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "937cf1cc555b95fc9e485834b138f672f8c3f3bb67064e2e020ac8b393456477"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e308d7077e481d8fd8f42d1d972de5c47a50ffad775457851409c42b53ba7e55"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f9eb93f0d7dd7cf645893b52157cb6bbbab21c731f653427205b61324f9f8387"
-    sha256 cellar: :any,                 arm64_linux:       "b90c1cf50a76f57a716a7ecc109ae360136b305948d3026bbb2a9f8fd2b54a6e"
-    sha256 cellar: :any,                 x86_64_linux:      "4ce09779f7e06f1dcecbde3ebf4c6f4044bbf757dff290762a05ceef656f449e"
+    manifest_sha256 "e22ebf7c1627c084c66a56de7842b66b69c0a22704e2375784cb8a2630f33b5f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bea98d8e72d6cc8a24054c48a0439248741b5278b3840df70e244ff4d72315d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98177019327e5a8c5e01e09165792c6f7b619ba83eddf75ee7ebc0cd0d4ff21d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61ab67a3c03de84e3972e5059f6a8ea0635a78b09c61825f4d7b3b319a68f300"
+    sha256 cellar: :any,                 arm64_linux:       "3055993f68cbb41f643114fee4b01c352553d55c76dfca06f69d83944826d7f0"
+    sha256 cellar: :any,                 x86_64_linux:      "0a0e0c7f71f2a5644c02d926d106da26e9a6a720acae05629d468a25fc0a7f6f"
   end
 
   depends_on "rust" => :build

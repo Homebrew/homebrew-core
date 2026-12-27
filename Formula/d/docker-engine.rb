@@ -2,8 +2,8 @@ class DockerEngine < Formula
   desc "Pack, ship and run any application as a lightweight container (Daemon)"
   homepage "https://www.docker.com/"
   url "https://github.com/moby/moby.git",
-      tag:      "docker-v29.10.0",
-      revision: "06db1734267bf7770914b417bff6556d835bf8cc"
+      tag:      "docker-v29.10.2",
+      revision: "d47b4722349508a1cdad9fe684a649feedec33de"
   license "Apache-2.0"
   head "https://github.com/moby/moby.git", branch: "master"
 
@@ -13,8 +13,9 @@ class DockerEngine < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "dd601487bb48a5e5e12dc2ae52316a1cda26495018c49261db0d148d868321fe"
-    sha256 cellar: :any,                 x86_64_linux: "90ba076194843538404f5d921e40be62fa6b92ab4a526a57b808ae94ab786870"
+    manifest_sha256 "df7cb415b1242cf98e53c153d2591e88697119093e9bb6876d397aef30ec940d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "17cbc2bfb90bc9adcd898c2ed087ecb6b0a88c837f4fb1fd499f66cac42fc4ce"
+    sha256 cellar: :any,                 x86_64_linux: "4a49b8d223bb58964b354fb30f7bb5dfc6807806203e42bf09d68adfd9e9fa1e"
   end
 
   depends_on "go" => :build

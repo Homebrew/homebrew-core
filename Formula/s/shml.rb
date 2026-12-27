@@ -7,8 +7,11 @@ class Shml < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "47f5c23aae563f2e8ff7a432c401577e725d69345dce7044fd26b7329cbbb771"
     sha256 cellar: :any_skip_relocation, all: "54617898e5fd7439756e61a1ccb2489d41ef4c5183b8b248156e4ecad3bf245e"
   end
+
+  deny_network_access!
 
   def install
     bin.install "shml.sh"

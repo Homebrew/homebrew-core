@@ -1,8 +1,8 @@
 class Biome < Formula
   desc "Toolchain of the web"
   homepage "https://biomejs.dev/"
-  url "https://github.com/biomejs/biome/archive/refs/tags/@biomejs/biome@2.6.8.tar.gz"
-  sha256 "14e8a90df2b74e24bcee56065fc076c672deacc26b31767983f3df0860abcc1e"
+  url "https://github.com/biomejs/biome/archive/refs/tags/@biomejs/biome@2.6.12.tar.gz"
+  sha256 "cc09654435a55849d9852af815674501778fa4eb5616f464404ec70e6b537c1e"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/biomejs/biome.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Biome < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3a10ddda39831ddcd485ce6029c5fb92c8679d15aff75b34be70c8254d33af72"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b3a10300e1c59d687e161f14fc4e6fd221b5182f07d4ccf19923b744d905989f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15653a30af349d3d7d327b9ce8d1ff70eb46a2c9176cd459d5aa05ce6a5596bf"
-    sha256 cellar: :any,                 arm64_linux:       "a395161968b545dc1e177b03a2936c556c8f13871f39cafca190dbb0d979efcd"
-    sha256 cellar: :any,                 x86_64_linux:      "33cd35c84d81e2782e0343460708caa8a9a30a86f6f8f7c06e881bacc597a29d"
+    manifest_sha256 "6bcf856d276312f426f585945bd945e6d4e13de623249842b2fca3c5a63a9640"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "125fd3a71a11c8c6e326786c8ac6d366c1d72525baed1d7631e65ba769983a4d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5fc0a8449bf308da4f2bcac7f91c88333c9c4d658df3480a820fb611dfbb0d8f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69b64e1cc2a5d912e47a59aef67fba1caba19dec721d175a9d4ec473c71acec7"
+    sha256 cellar: :any,                 arm64_linux:       "a2fc1b4b9d4b1b0954404624a794445133935b61ec6427b448ef9dbd392d506c"
+    sha256 cellar: :any,                 x86_64_linux:      "d4b3c240aae5271a6c6cdb98c0ba2bf55c6a1610eb2fbe13dd50315ebcd27e74"
   end
 
   depends_on "rust" => :build

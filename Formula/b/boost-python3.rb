@@ -13,6 +13,7 @@ class BoostPython3 < Formula
   end
 
   bottle do
+    manifest_sha256 "e2a9e1e6f94cd2490b8d0b5cc93ce1061c041d962a21f0040d95f34fbf9f6e39"
     sha256 cellar: :any, arm64_golden_gate: "6bb5059ac4bb4e34957bfd6f2a02670c2dd4fe25ffea6987992f2b8fdb0b2c30"
     sha256 cellar: :any, arm64_tahoe:       "56e49a5b7ee435ec5379b9a3f73567e0d1724661433eaffea2e44ca7a2189184"
     sha256 cellar: :any, arm64_sequoia:     "ed6d7e52dec067bcc3df8fe9efa5b9117f55359fe38b1bafae3a0c769cfb69b8"
@@ -23,6 +24,8 @@ class BoostPython3 < Formula
   depends_on "numpy" => :build
   depends_on "boost"
   depends_on "python@3.15"
+
+  deny_network_access!
 
   def install
     # "layout" should be synchronized with boost
@@ -57,8 +60,9 @@ class BoostPython3 < Formula
     end
 
     # Force boost to compile with the desired compiler
+    toolset = OS.mac? ? "darwin" : "gcc"
     (buildpath/"user-config.jam").write <<~EOS
-      using #{OS.mac? ? "darwin" : "gcc"} : : #{ENV.cxx} ;
+      using #{toolset} : : #{ENV.cxx} ;
       using python : #{pyver}
                    : #{python3}
                    : #{py_prefix}/include/python#{pyver}

@@ -7,6 +7,7 @@ class Bed < Formula
   head "https://github.com/itchyny/bed.git", branch: "main"
 
   bottle do
+    manifest_sha256 "ca821b71087d73fec95f97926d9270e60e2f6c403aab7b2023389e9494696721"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bfb34b60ab80a48e3300c99ab2ea194764333621361faab095e118b1c6878ea2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfb34b60ab80a48e3300c99ab2ea194764333621361faab095e118b1c6878ea2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bfb34b60ab80a48e3300c99ab2ea194764333621361faab095e118b1c6878ea2"

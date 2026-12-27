@@ -12,6 +12,7 @@ class ImmichGo < Formula
   end
 
   bottle do
+    manifest_sha256 "bb8281a1f0efee866d2f12512e6f0d8d8213a1b90d3481c6b6817ce627f4af45"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c240c2e78c6095d67c7004e1a25dca816c81d5209a502cfc06ca51e6f41c61c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ffb24c673722ada9e0aeb7c771a2c088ad54c7980d59083de38d3d1e1edd65c9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ffb24c673722ada9e0aeb7c771a2c088ad54c7980d59083de38d3d1e1edd65c9"

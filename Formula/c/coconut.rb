@@ -2,25 +2,27 @@ class Coconut < Formula
   include Language::Python::Virtualenv
 
   desc "Simple, elegant, Pythonic functional programming"
-  homepage "https://coconut-lang.org/"
-  url "https://files.pythonhosted.org/packages/06/f4/38f315a1d8568257a74fe482e925368a2ef4bccc9b1d5751f003570bccc5/coconut-3.2.0.tar.gz"
-  sha256 "0c64554deef3a35b2688368315cc2087dd8244e1b13d6b869fe5c2e679d6a0ad"
+  # https://coconut-lang.org/ is not reachable
+  # TODO: report to the upstream
+  homepage "https://github.com/evhub/coconut"
+  url "https://files.pythonhosted.org/packages/e5/7e/caa41d9861ff5dcdcc9aa1c46f8aad8caa888f74badf0c1ca364771fdf45/coconut-3.4.0.tar.gz"
+  sha256 "f7d92a0f832b664c8cde46ad92e84aa378989b5105cbdbcf8fb6a45f98e14c39"
   license "Apache-2.0"
-  revision 4
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69bb75faa0d17adbcdede9b3b5dd61f6431584bb49f0adcb1de8268134121cc3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30506434e84de574edb173ae77d56d24a58401ba7f4f7143498f6776b9c571b4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd6dc8fcb05ab81b665f03f956c7340ebf4ff416462b56d9bfd8f09feb7909ff"
-    sha256 cellar: :any,                 arm64_linux:       "046ec68a9226676814f7ea21680ec15aa1f038370f27ebf45511c8596217f527"
-    sha256 cellar: :any,                 x86_64_linux:      "0d6362a4d8e0df67da4280512c3b0699fdd5676c06a51e7d0a2d7da60fe257d3"
+    manifest_sha256 "9b8f5360045102b18a5f5324cd3e2fd0ce5674c71aac8c4ab29fa3915882eed7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3cf2680871d7a5b1b63c4379f974a13814b306d9a8d99d3079caf70d5a76349"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2cab41493e6ceb2230ccf6aff13b083cf002a39949509fb05024a970dc166a6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b788c5c51cff33e7f23445df2d3d995d30855445a5e1fcff031cfa8306c05e4"
+    sha256 cellar: :any,                 arm64_linux:       "ac2410cf31e83dbc85f27c642fb837ad330023884c74df82ff63f85b9770a620"
+    sha256 cellar: :any,                 x86_64_linux:      "43818f403eeec37c28fbf1e9259cc812a31f73a29b2e12499ea8548da92dd40c"
   end
 
   depends_on "python@3.15"
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz"
-    sha256 "9f28306018cbd6d329e64a36d58256edff76dd996fe423bc957326e578b82a94"
+    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
+    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
   end
 
   resource "async-generator" do
@@ -29,13 +31,13 @@ class Coconut < Formula
   end
 
   resource "cpyparsing" do
-    url "https://files.pythonhosted.org/packages/a4/a4/b1519d785b1964ddde4bbb1a3675e5442c1af1dc4c6fe27d36adf54a97c4/cpyparsing-2.4.7.2.4.3.tar.gz"
-    sha256 "e69499f9f84c89421ed642c0be5cb27e670a5b1b4eda6d21f64418d8baf13a38"
+    url "https://files.pythonhosted.org/packages/e1/12/8954826475b900101a43ad3413a53b2669ccd76c3a524d2b84e0709de0c4/cpyparsing-2.4.7.2.5.2.tar.gz"
+    sha256 "ad0628b7a0727afab832a94dd9cdbe0861740dc3feb8dafc65ad12242dff4427"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "prompt-toolkit" do
@@ -69,9 +71,11 @@ class Coconut < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/69/4a/82d61476a1ccc20d43d0805724c5de4baa4971131a8db1816705ef53fe16/wcwidth-0.9.3.tar.gz"
-    sha256 "dfe7cfbd4cb59db9fe0931bd6091ab4a95b3acc5d56bfb50fa9fef0ccba5dc5c"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

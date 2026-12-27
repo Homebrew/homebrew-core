@@ -1,17 +1,23 @@
 class PhotocraftCli < Formula
   desc "Headless PhotoCraft engine to convert, inspect and batch-edit images"
   homepage "https://getartcraft.com/apps/photocraft"
-  url "https://github.com/storytold/photocraft/archive/refs/tags/v0.23.1.tar.gz"
-  sha256 "66786e5b1e88bff0a1f04ab5073be50faa7e65b3cdebcbd679e1837ff52a82c6"
+  url "https://github.com/storytold/photocraft/archive/refs/tags/v0.24.6.tar.gz"
+  sha256 "d07697ebbc992b8a2bb6dc7d02c5e58aa898812ceef686131c1ecb1db519c34d"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/photocraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "336ce07304dbd2d0aaa476f4874b546e210b3ac8390035544c403f0c30400f5d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "baa0925451b02065313f5b74adc4bf9bf1cf09837062dff070df5fc37589e69d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63772af98b484543c7272d2f7713b4cb9556e1dc76b775dde2df19445746e11d"
-    sha256 cellar: :any,                 arm64_linux:       "b4d4f4115a10f1f3278e0a3cffe9c9aa89104db02ef992f688e6b7b5dea87d27"
-    sha256 cellar: :any,                 x86_64_linux:      "39556b6289875cee0447b82ea04824ccf3892d42992a3fb28fded71f9b41cdd6"
+    manifest_sha256 "c483c7aa3d5d88fb4380fce7385e3d96bf8522518cbe466aa350d4d956964624"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a485f9472eba644b33925432da50542292d0e0efaa3acee2a8e2293b3dcc270d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "440f8751afac663bc5131d08bca99e9aa0db4f6aff12bf3979dac17058062e7a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "59daa502ac79f0b505a46dc87d744cb23d54bae6103d0e5285ee97106bd61aaa"
+    sha256 cellar: :any,                 arm64_linux:       "a9aba27bd35013e2f3db09efcbb781e89dcd102bbd70df0e85fc3b9f28829aa2"
+    sha256 cellar: :any,                 x86_64_linux:      "d83697080bf6fb74169d06e75ff9f2ed37e8cecfb06d2050bc6bcb59681ed81a"
   end
 
   depends_on "rust" => :build

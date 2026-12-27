@@ -7,6 +7,7 @@ class MagicWormholeRs < Formula
   head "https://github.com/magic-wormhole/magic-wormhole.rs.git", branch: "main"
 
   bottle do
+    manifest_sha256 "ce12cdb7e13d670a465d6fc77a02846efbf27b0e15f568ec21117418fb1ff8b2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f24fe869ccb1e8c82a69ed9e8c13d3644260bbdfd891a933c00fd3fd2305a464"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb6fc9ebd5dd3e8938121a9f5fe30a7f4da6761a6149aaa397815cfc55c4e730"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "13959efef8fb4cf5e870c1985756dd83b3ec84cda92716d23ca10495af073a58"
@@ -32,14 +33,10 @@ class MagicWormholeRs < Formula
 
   test do
     n = rand(1e6)
-    pid = spawn bin/"wormhole-rs", "send", "--code=#{n}-homebrew-test", test_fixtures("test.svg")
-    begin
+    with_test_process(bin/"wormhole-rs", "send", "--code=#{n}-homebrew-test", test_fixtures("test.svg")) do
       sleep 1
       exec bin/"wormhole-rs", "receive", "--noconfirm", "#{n}-homebrew-test"
       assert_path_exists testpath/"received.svg"
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

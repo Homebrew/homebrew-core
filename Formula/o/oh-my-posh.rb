@@ -1,8 +1,8 @@
 class OhMyPosh < Formula
   desc "Prompt theme engine for any shell"
   homepage "https://ohmyposh.dev"
-  url "https://github.com/JanDeDobbeleer/oh-my-posh/archive/refs/tags/v33.0.0.tar.gz"
-  sha256 "0c1487ee7f04d3ad7641463334622c2e2de98439d134702380f2baff2bc616f7"
+  url "https://github.com/JanDeDobbeleer/oh-my-posh/archive/refs/tags/v33.6.1.tar.gz"
+  sha256 "81f57901a729ebfda11f769ebb9c929c360a58c5e9ebed3ffc7f260c0f71977c"
   license "MIT"
   head "https://github.com/JanDeDobbeleer/oh-my-posh.git", branch: "main"
 
@@ -15,11 +15,12 @@ class OhMyPosh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "544f9c3cdb4eae7e07b50af3de5a5e85b05a6b7cdc906938fc1324fe002786cd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec7d139e74bc13738016349473e97419aa3c549e5e0f0cf185316545f7a0460f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "faf4a21562dbf692619462cb97a20f5efdfd3fc24ab66104ca5aaecfefbefb71"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2e8fd80038508be425d0f6c7baf481adf06b2d77240dd265bc1147a6eba5fa96"
-    sha256 cellar: :any,                 x86_64_linux:      "91f553ed9918c3f4bd5fd9ca48f304d96a88c889cecdee6563e4c9905664585b"
+    manifest_sha256 "331e209237071a2900d7856ec0528763c07c58fce68222c76601189b11625bb6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7dbe7a6a9fb1cb4439039cf18f7b70402611836a99ece28ad96d3091f86a10c9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b99f3026aab680307df97f5967e76ad92fd1ece30238339454d4fc913f4f7e8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24e82a2e1416ec1058599f592857c9de60fa357c1f14a0e7a2b89afd97c34a35"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5a8699d245934d4bda20c00dbf841d1da60d43f4655f33b83b196fca9590628d"
+    sha256 cellar: :any,                 x86_64_linux:      "5ec3d5aaa6e73840fefbb0b099cab5c97e831ecd0799004cd3a1cc7ae92f2bca"
   end
 
   depends_on "go" => :build

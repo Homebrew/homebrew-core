@@ -8,6 +8,7 @@ class Jobber < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "e0e2cb8234bb3bb4f51a212ae2e229fe269e0c979f90b6d1a6a3245d09131063"
     sha256 arm64_golden_gate: "eead5da2127d5ce36a5282615727c949c76e045b0f77efeeabd29a3e2a97286d"
     sha256 arm64_tahoe:       "66a3ab3ca421877c8d2e587ede10bd67c4bfc8ac66df67822b68fd4ea2a67d05"
     sha256 arm64_sequoia:     "fc6d39f5ff894aca7a8c037fcb599a2aaa4c5293614e56d6c4aaa6edca572be2"
@@ -50,9 +51,9 @@ class Jobber < Formula
           time: '*'
     YAML
 
-    spawn libexec/"jobberrunner", testpath/".jobber"
-    sleep 3
-
-    assert_match "Hi!", (testpath/"output").read
+    with_test_process(libexec/"jobberrunner", testpath/".jobber", signal: "-TERM", pgroup: true) do
+      sleep 3
+      assert_match "Hi!", (testpath/"output").read
+    end
   end
 end

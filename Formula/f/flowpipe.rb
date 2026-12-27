@@ -15,6 +15,7 @@ class Flowpipe < Formula
   end
 
   bottle do
+    manifest_sha256 "80a90fb5a1e00a621027e456ddc92e84b9d49f52f89171b3c35571b5ae4f6ed9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a32ee434dcf9b4b6c83f7c15ae659baf8ea65d5f8be8d3294b2ff5117d9e9ac3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70bc6f8f2afa61fed554fe1bdd2e0efb9ba4fdca432611e137f86b39e3353dad"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bba8cb3add69179292bd283a3cfd9a7e46b4bb9f76a63c2b3bb6f1534d03ddd4"
@@ -22,19 +23,24 @@ class Flowpipe < Formula
     sha256 cellar: :any,                 x86_64_linux:      "bd6e9080c0183600e96c5464810c826a792b81849cb926aec81bcdfd62e371d6"
   end
 
-  depends_on "corepack" => :build
+  depends_on "corepack" => :build # for newer yarn
   depends_on "go" => :build
   depends_on "node" => :build
 
-  def install
+  deny_network_access!
+
+  def fetch
     ENV["COREPACK_ENABLE_DOWNLOAD_PROMPT"] = "0"
 
-    system "corepack", "enable", "--install-directory", buildpath
-
     cd "ui/form" do
-      system formula_opt_bin("corepack")/"corepack", "enable", "--install-directory", buildpath
-      system buildpath/"yarn", "install", "--immutable"
-      system buildpath/"yarn", "build"
+      system "yarn", "install", "--immutable"
+    end
+    system "go", "mod", "download"
+  end
+
+  def install
+    cd "ui/form" do
+      system "yarn", "build"
     end
 
     # Workaround to avoid patchelf corruption when cgo is required (for go-sqlite3)

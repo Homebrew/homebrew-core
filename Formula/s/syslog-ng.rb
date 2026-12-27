@@ -3,9 +3,10 @@ class SyslogNg < Formula
 
   desc "Log daemon with advanced processing pipeline and a wide range of I/O methods"
   homepage "https://www.syslog-ng.com"
-  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.0/syslog-ng-4.13.0.tar.gz"
-  sha256 "e82daa3139d1cd790f2d8f2699c70b56a521d8e5218f7e52633dfad1b1f63297"
+  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.1/syslog-ng-4.13.1.tar.gz"
+  sha256 "aba5e2d59185974c6fcfa3ea0b9841d51e11d5ed5563809aa2049cb3993db13b"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
+  revision 1
   head "https://github.com/syslog-ng/syslog-ng.git", branch: "develop"
 
   livecheck do
@@ -14,11 +15,12 @@ class SyslogNg < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "e3fa684eee1c2bfa2d5f7b42f46628913751501575e68f3c83fc502fb34defe5"
-    sha256 arm64_tahoe:       "0c86160a2673577c1b3e65e5bb87dd0f6ba50c0c8ac57bf4dd9ce68e038c444e"
-    sha256 arm64_sequoia:     "bc7549e2cffd86b72e55e5b4aaf875f474b98e1751be27adeb6dd19c085c0631"
-    sha256 arm64_linux:       "81b7c1f5c4cbb2d188ffbef7ce9a0c58f62fdb8b6a5649d83b79aecb8c217f4e"
-    sha256 x86_64_linux:      "999c02f14d4e730606579130e1dc5fb32d8ab0dba2993af6083fd1c887d7db64"
+    manifest_sha256 "3512d8acb0dcc11a764f5da8933d8c18dba9e0c110c8cd873203e9c382f4ae42"
+    sha256 arm64_golden_gate: "722d083789ce91dc1320e06f7b4f69d01508f77df421622f6ace908d51f7a10c"
+    sha256 arm64_tahoe:       "ad102cf5858b123fd12d401174285574f3054d132d6de4880b87690c4fdc092e"
+    sha256 arm64_sequoia:     "ecbf582b912dfa24bf023f6fc20edaae01ff603190043e5cccd9ae3d9c19eb88"
+    sha256 arm64_linux:       "6baec580c51c5bf7a6d684278e9759b7ca50e071ff713f1207f39813db0f2ab9"
+    sha256 x86_64_linux:      "fc25f8df0e59d37488525f1361ce9ca4691bf6f5c28e230afc9393a76ccb9880"
   end
 
   depends_on "pkgconf" => :build
@@ -55,6 +57,7 @@ class SyslogNg < Formula
   end
 
   on_linux do
+    depends_on "libcap"
     depends_on "zlib-ng-compat"
   end
 
@@ -74,7 +77,7 @@ class SyslogNg < Formula
     system "./configure", "--disable-silent-rules",
                           "--enable-all-modules",
                           "--sysconfdir=#{pkgetc}",
-                          "--localstatedir=#{var/name}",
+                          "--localstatedir=#{var}/#{name}",
                           "--with-ivykis=system",
                           "--with-python=#{Language::Python.major_minor_version python3}",
                           "--with-python-venv-dir=#{venv.root}",

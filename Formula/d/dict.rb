@@ -7,6 +7,7 @@ class Dict < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "40c9f683f254be1866604f5009a097666a8e8af82552ca2aff3109c6921d89df"
     sha256 arm64_golden_gate: "17a1959eabe3baa7e124871059f0c4312498cfacceb1affbcc60f50fb2527171"
     sha256 arm64_tahoe:       "694d764e37305e78a62434292d69b0d50a2a093554ca772789ea9652e56a92e7"
     sha256 arm64_sequoia:     "07762c92a3981c4028fd215f163867bd9fe2499fbd5419ca024bc7a10d7e11d1"
@@ -49,14 +50,10 @@ class Dict < Formula
     EOS
 
     port = free_port
-    pid = spawn sbin/"dictd", "--config", testpath/"dictd.conf", "--port", port.to_s,
-                "--listen-to", "127.0.0.1", "-d", "nodetach"
-    begin
+    with_test_process(sbin/"dictd", "--config", testpath/"dictd.conf", "--port", port.to_s,
+                      "--listen-to", "127.0.0.1", "-d", "nodetach") do
       sleep 2
       assert_match "The missing package manager", shell_output("#{bin}/dict -h 127.0.0.1 -p #{port} homebrew")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

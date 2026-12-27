@@ -1,10 +1,10 @@
 class MysqlAT97 < Formula
   desc "Open source relational database management system"
   homepage "https://github.com/mysql/mysql-server"
-  url "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.tar.gz"
-  sha256 "9188eb1abec42b8ab8bb69948492f06258dd27e6aabd13e2d4c6197dbcde75b2"
+  url "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1.tar.gz"
+  sha256 "7f399c598797c6fc0de9a97cbd68008150396ab32cb27f8bcb9746217371237f"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
-  revision 1
+  revision 2
 
   livecheck do
     url "https://dev.mysql.com/downloads/mysql/9.7.html?tpl=files&os=src",
@@ -13,11 +13,12 @@ class MysqlAT97 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "4baee9285088c59bc59812a620ca87918241d44876a63b8d07636f5d515cdcb1"
-    sha256 arm64_tahoe:       "d6a15c98a2d2640c85a4d05ae221394b84f85bd8e0f0f0eee2755900c42e8b83"
-    sha256 arm64_sequoia:     "a730de3637917b6d3a1e2fd5f9a719944b3a8d374f32ca62e72e7900cf6a169d"
-    sha256 arm64_linux:       "0a40fde08bee93cd33e51c3b34493d64b594ae05d2096116149e99f3592d5823"
-    sha256 x86_64_linux:      "d43ac2a550d0f37b7346b00fecb1495e8fe7e3c2350ffac0099cca11986fddef"
+    manifest_sha256 "6fcc550e43b4b95d80e03ff279fa620b1aa940662067f6cfc9a641e80901a694"
+    sha256 arm64_golden_gate: "7ce44ec802f134fc2d816b365bd314418c8251b7e33c6c66e29224d9ffb901f6"
+    sha256 arm64_tahoe:       "53af706ed373050ea299bd854a5a8963661d6eb0cbf0c8434deb1d05f4cff175"
+    sha256 arm64_sequoia:     "f7cf849602d9003cd72f8fa21b7932d383f810855b8659a316ff8ae1675668ca"
+    sha256 arm64_linux:       "7e59fe94363e3513a4a5d2ea03fe546fa7ef7b5e8ed3462497800d5358906ac8"
+    sha256 x86_64_linux:      "49cecb7926686839e6564c7e167170e615902ef8962a84bfa5c70eb166efd1fc"
   end
 
   keg_only :versioned_formula
@@ -77,9 +78,8 @@ class MysqlAT97 < Formula
     type :unofficial
   end
 
-  def icu4c = deps.map(&:name).find { |dep| dep.start_with?("icu4c@") }
-
-  def openssl = deps.map(&:name).find { |dep| dep.start_with?("openssl@") }
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
 
   def install
     # Remove bundled libraries other than explicitly allowed below.
@@ -101,6 +101,8 @@ class MysqlAT97 < Formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
     # -DWITH_FIDO=system isn't set as feature isn't enabled and bundled copy was removed.
     # Formula paths are set to avoid HOMEBREW_HOME logic in CMake scripts
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DINSTALL_DOCDIR=share/doc/#{name}
@@ -112,8 +114,8 @@ class MysqlAT97 < Formula
       -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix(openssl)}
-      -DWITH_ICU=#{formula_opt_prefix(icu4c)}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_EDITLINE=system
       -DWITH_LZ4=system
@@ -184,7 +186,7 @@ class MysqlAT97 < Formula
        - brew services stop mysql@8.4
        - brew services start mysql
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
@@ -224,14 +226,12 @@ class MysqlAT97 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

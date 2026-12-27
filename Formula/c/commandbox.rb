@@ -11,6 +11,7 @@ class Commandbox < Formula
   end
 
   bottle do
+    manifest_sha256 "d63749dc8428d4501ea5a509aeac3b552424ee799cd92f05f504cb6e79c0c319"
     sha256 cellar: :any_skip_relocation, all: "8e9887816ff47ff9d898668e62f64f8b9fc2f30ac221f742f5320b6a9b62eb24"
   end
 
@@ -25,6 +26,8 @@ class Commandbox < Formula
       formula :parent
     end
   end
+
+  deny_network_access!
 
   def install
     odie "apidocs resource needs to be updated" if version != resource("apidocs").version

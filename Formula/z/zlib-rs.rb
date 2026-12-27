@@ -1,17 +1,18 @@
 class ZlibRs < Formula
   desc "C API for zlib-rs"
   homepage "https://github.com/trifectatechfoundation/zlib-rs/tree/main/libz-rs-sys-cdylib#libz-rs-sys-cdylib"
-  url "https://github.com/trifectatechfoundation/zlib-rs/archive/refs/tags/v0.6.8.tar.gz"
-  sha256 "10c2faddc8f0f150a4917c9641f49e350cb4c1ce187962bc88e7f7ce1411837e"
+  url "https://github.com/trifectatechfoundation/zlib-rs/archive/refs/tags/v0.6.10.tar.gz"
+  sha256 "a8a304c285d037b1cf224cdacb9aff1838a03a8cf8c3915d6c592043c0793a37"
   license "Zlib"
   head "https://github.com/trifectatechfoundation/zlib-rs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "b55812598da1212a923cbc3f2ae0a21aa7a476e6a8b77b46c3051b363da16994"
-    sha256 cellar: :any, arm64_tahoe:       "6f1b7590384f19467c52fa2871f7e9d418dea1f7d8cd42fb9f278c5c7ee91090"
-    sha256 cellar: :any, arm64_sequoia:     "49b35291e790790cad24aae2251aad9f3553d362b3d3a4905fc7468c2d390a61"
-    sha256 cellar: :any, arm64_linux:       "e4dd90a177b01e7ada61cb59ac46da99b56320e7b0f6b12d3241216646efafda"
-    sha256 cellar: :any, x86_64_linux:      "db4ecf8e5d245e697e8d4d552eb3b889fa4ffd8493d5cb75f4e4785a087cdfee"
+    manifest_sha256 "8f4edb10a665a3348d28ab152cb327152e54f047f2f2bb0fe73cd07028a2227c"
+    sha256 cellar: :any, arm64_golden_gate: "7ff83ca831c63f5fd540f74b9f718c9101577941d436023e67f753ebcb0a6bc2"
+    sha256 cellar: :any, arm64_tahoe:       "df1f84bb926c12dfbdc411b5920864c6246ca587001a35dafce32ba94e152fd9"
+    sha256 cellar: :any, arm64_sequoia:     "bd4e0d4865b771b99c28a0b845ca0144c3ba59b17ad476ebd2f7d3193a9f48a1"
+    sha256 cellar: :any, arm64_linux:       "3e21a65f387e6a8ef4ba14349afb2acd3004f515c0110c6d39d9d7f2671827f0"
+    sha256 cellar: :any, x86_64_linux:      "dd3638b96446d833febae07262d80e683884629cfe5a3d5442b128990b97c04b"
   end
 
   depends_on "cargo-c" => :build
@@ -27,9 +28,7 @@ class ZlibRs < Formula
     sha256 "4fd3b0b41fb8da462d28da5b3e214cc6f4609205b38aaee1e20524b57124f338"
   end
 
-  # FIXME: needs to download a test resource. Brew changes are needed to
-  # allow `brew fetch` to handle this properly so it works in dependent tests
-  allow_network_access! :test
+  deny_network_access!
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "libz-rs-sys-cdylib/Cargo.toml"

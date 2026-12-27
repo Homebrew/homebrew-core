@@ -1,15 +1,18 @@
 class SqlFormatter < Formula
   desc "Whitespace formatter for different query languages"
   homepage "https://sql-formatter-org.github.io/sql-formatter/"
-  url "https://registry.npmjs.org/sql-formatter/-/sql-formatter-15.9.0.tgz"
-  sha256 "ca4475f0c03b22c8803dcd05f13c02961dd8363ae4f112b2a3d071edf5fa095f"
+  url "https://registry.npmjs.org/sql-formatter/-/sql-formatter-15.10.1.tgz"
+  sha256 "5383940473026666d930731d49a8f764257362ccc7890c1a9443b4c4de54daea"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "d12bbed1eaf2a2c731d0c32b48a113f221024b69dd00ccdf268da73f82fee3b2"
+    manifest_sha256 "5899717d81a96c48d9020a94cd2ead728d1e56bf42bb98909904be10f848a385"
+    sha256 cellar: :any_skip_relocation, all: "5ba81f8ebcd77f1cf062bc8e8f0b37116d8fd1026f5524aeb7e8136719529676"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     ENV["NPM_CONFIG_FORCE"] = "1"

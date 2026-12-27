@@ -3,10 +3,10 @@ class MysqlAT84 < Formula
   # FIXME: Actual homepage fails audit due to Homebrew's user-agent
   # homepage "https://dev.mysql.com/doc/refman/8.4/en/"
   homepage "https://github.com/mysql/mysql-server"
-  url "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.tar.gz"
-  sha256 "f6ddc7f7fb6462bab8b533b13c06af3fff57fa9ca12259b81ab13cd9930b9d58"
+  url "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1.tar.gz"
+  sha256 "e4b78afe83375e672f674662725049e17db17db2fb18060c64933e54e1ec6502"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
-  revision 1
+  revision 2
 
   livecheck do
     url "https://dev.mysql.com/downloads/mysql/8.4.html?tpl=files&os=src&version=8.4",
@@ -15,11 +15,12 @@ class MysqlAT84 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "c325155097307355e3a59478b8c42d59c4187183b16d1768285788d4a401c388"
-    sha256 arm64_tahoe:       "9dc41262db0465cf09d100e9ab488977ad66b767fc1f5ab5d99ff6d8f5330053"
-    sha256 arm64_sequoia:     "4b8d6e56d6ce495dceb265bad4575d932f6b7dde4d1601b50027b501cf8d6fb2"
-    sha256 arm64_linux:       "2e46d94a23cc28a568c91e1cc2a3a3f765acf8ce6d2a5c39d8fe06743e6b154c"
-    sha256 x86_64_linux:      "49e4b5bf7399366b3a4819941bd3f9f40c5f203419d61ab43e39bc9fc6256fbf"
+    manifest_sha256 "0f3fb723b86505edd5a8f290dee7e699f105ec0f0bfa423bd62376e81072c17c"
+    sha256 arm64_golden_gate: "31a679a58c67e8dec7d4505983b1f24ca859726dad597a971f973d68a370c645"
+    sha256 arm64_tahoe:       "a47f5a0e32ae8081bd92bef70347516f9d295bc6d34731e9271a37548def8696"
+    sha256 arm64_sequoia:     "f6ee489ba38ba08da0de74c96e31aa1e4beb46c9e0539ccd8d0ae4a083ff46b7"
+    sha256 arm64_linux:       "4d15b71ba01bbbe37e492772816146edba6f8cf3304e8bf41fb4fe4f00e3905d"
+    sha256 x86_64_linux:      "350e8ca3837c1dc137e3bc5a08abe70912ad362cf361ef725cd5d922102ea10a"
   end
 
   keg_only :versioned_formula
@@ -76,6 +77,9 @@ class MysqlAT84 < Formula
     type :unofficial
   end
 
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
+
   def install
     # Remove bundled libraries other than explicitly allowed below.
     # `boost` and `rapidjson` must use bundled copy due to patches.
@@ -86,11 +90,11 @@ class MysqlAT84 < Formula
     # Disable ABI checking
     inreplace "cmake/abi_check.cmake", "RUN_ABI_CHECK 1", "RUN_ABI_CHECK 0" if OS.linux?
 
-    icu4c = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-                .to_formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
     # -DWITH_FIDO=system isn't set as feature isn't enabled and bundled copy was removed.
     # Formula paths are set to avoid HOMEBREW_HOME logic in CMake scripts
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DINSTALL_DOCDIR=share/doc/#{name}
@@ -102,8 +106,8 @@ class MysqlAT84 < Formula
       -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_EDITLINE=system
       -DWITH_LZ4=system
@@ -156,7 +160,7 @@ class MysqlAT84 < Formula
       A "/etc/my.cnf" or "/etc/mysql/my.cnf" from another install may interfere
       with a Homebrew-built server starting up correctly.
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
@@ -196,14 +200,12 @@ class MysqlAT84 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

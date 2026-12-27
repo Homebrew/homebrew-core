@@ -11,6 +11,7 @@ class LibpqAT17 < Formula
   end
 
   bottle do
+    manifest_sha256 "5832113425673e160db5c48bfbc86f8f97f82001873f7b27c4887dcc915b0e0b"
     sha256 arm64_golden_gate: "1c59e474b739b3122c236a9e4e7f98dc61dc3083bcfb5b89cd9aba09262ad539"
     sha256 arm64_tahoe:       "cf4e955e989a86a74531f13f42d66efb4e39f02606b248c802c36b131850ac7e"
     sha256 arm64_sequoia:     "6385e1b88a67dcdb3a718b90a7dcd1c83d1f0000621868b3ab79e91c99a0a244"

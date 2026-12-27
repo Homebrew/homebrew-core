@@ -6,6 +6,7 @@ class CargoInstruments < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "568c1188731605904238ff9311628c2554e1f1886682654a7c6ccb2c615f4643"
     sha256 cellar: :any, arm64_golden_gate: "79db7adb9b9f2e2f82d44e2e4cb09c40c769a69a9af1c3e7380692f54575333e"
     sha256 cellar: :any, arm64_tahoe:       "cd29b16b05a30a7b6a892cb6c61c3d9532d3a5e84eabf8888afcbefe9c1d687a"
     sha256 cellar: :any, arm64_sequoia:     "1d62781aec700d7d31a55689f7274f0c994e2f1b606e3f52daa802574a93e55e"
@@ -22,7 +23,7 @@ class CargoInstruments < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     system "cargo", "install", *std_cargo_args
   end
 

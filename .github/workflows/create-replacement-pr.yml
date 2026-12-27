@@ -52,17 +52,22 @@ env:
 jobs:
   create:
     runs-on: ubuntu-latest
+    outputs:
+      replacement_pr: ${{ steps.create-pr.outputs.pull_number }}
     container:
       image: ghcr.io/homebrew/brew:main
     permissions:
+      actions: read # for `brew pr-pull`
+      checks: read # for `brew pr-pull`
       contents: read
+      issues: read # for `brew pr-pull`
       pull-requests: write # for `post-comment`, `gh api`, `gh pr edit`
       repository-projects: write # for `gh pr edit`
       attestations: write # for actions/attest
       id-token: write # for actions/attest
     steps:
       - name: Post comment once started
-        uses: Homebrew/actions/post-comment@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        uses: Homebrew/actions/post-comment@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           issue: ${{ env.PR }}
@@ -72,7 +77,7 @@ jobs:
 
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           core: true
           cask: false
@@ -118,7 +123,7 @@ jobs:
 
       - name: Configure Git user
         id: git-user-config
-        uses: Homebrew/actions/git-user-config@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        uses: Homebrew/actions/git-user-config@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           username: BrewTestBot
 
@@ -143,14 +148,14 @@ jobs:
 
       - name: Dismiss approvals
         if: fromJson(steps.reviewers.outputs.approved)
-        uses: Homebrew/actions/dismiss-approvals@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        uses: Homebrew/actions/dismiss-approvals@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           pr: ${{ env.PR }}
           message: Replacement PR dispatched
 
       - name: Set up commit signing
-        uses: Homebrew/actions/setup-commit-signing@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        uses: Homebrew/actions/setup-commit-signing@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           signing_key: ${{ secrets.BREWTESTBOT_SSH_SIGNING_KEY }}
 
@@ -158,7 +163,6 @@ jobs:
         id: pr-pull
         working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
         env:
-          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_CORE_PUBLIC_REPO_EMAIL_TOKEN }}
           HOMEBREW_GIT_COMMITTER_NAME: BrewTestBot
           HOMEBREW_GIT_COMMITTER_EMAIL: 1589480+BrewTestBot@users.noreply.github.com
           MESSAGE: ${{ inputs.message }}
@@ -181,6 +185,7 @@ jobs:
             "$PR"
 
       - name: Generate build provenance
+        id: attest
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: '${{ steps.pr-pull.outputs.bottle_path }}/*.tar.gz'
@@ -196,6 +201,7 @@ jobs:
           HOMEBREW_GIT_COMMITTER_NAME: BrewTestBot
           HOMEBREW_GIT_COMMITTER_EMAIL: 1589480+BrewTestBot@users.noreply.github.com
           REPO_PATH: ${{ steps.set-up-homebrew.outputs.repository-path }}
+          ATTESTATION_BUNDLE: ${{ steps.attest.outputs.bundle-path }}
           WARN_ON_UPLOAD_FAILURE_FLAG: ${{ case(inputs.warn_on_upload_failure, '--warn-on-upload-failure', '') }}
         run: |
           git -C "$REPO_PATH" fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
@@ -205,11 +211,12 @@ jobs:
           brew pr-upload \
             --debug \
             --root-url="https://ghcr.io/v2/homebrew/core" \
+            --attestation-bundle="$ATTESTATION_BUNDLE" \
             ${WARN_ON_UPLOAD_FAILURE_FLAG:+"${WARN_ON_UPLOAD_FAILURE_FLAG}"}
 
 
       - name: Push commits
-        uses: Homebrew/actions/git-try-push@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        uses: Homebrew/actions/git-try-push@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           token: ${{ secrets.HOMEBREW_GITHUB_PUBLIC_REPO_TOKEN }}
           directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
@@ -235,17 +242,16 @@ jobs:
           MESSAGE
 
           original_title="$(gh pr view "$PR" --json title --jq '.title' --repo "$GITHUB_REPOSITORY")"
-          gh pr create \
+          pr_url="$(gh pr create \
             --base "$GITHUB_REF" \
             --title "$original_title (replacement for #$PR)" \
             --body-file body.txt \
             --head "$REPLACEMENT_BRANCH" \
             --reviewer "$REVIEWERS" \
             --label "$LABELS" \
-            --repo "$GITHUB_REPOSITORY"
+            --repo "$GITHUB_REPOSITORY")"
 
-          pull_number="$(gh pr list --head "$REPLACEMENT_BRANCH" --limit 1 --json number --jq '.[].number' --repo "$GITHUB_REPOSITORY")"
-          echo "pull_number=$pull_number" >> "$GITHUB_OUTPUT"
+          echo "pull_number=${pr_url##*/}" >> "$GITHUB_OUTPUT"
 
       - name: Approve replacement PR if applicable
         if: >
@@ -275,23 +281,35 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh pr edit --add-label automerge-skip --add-label superseded "$PR" --repo "$GITHUB_REPOSITORY"
 
+  mark-replaced-pr:
+    needs: create
+    if: always()
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write # for `gh pr ready --undo`
+      pull-requests: write
+    steps:
       - name: Mark replaced PR as draft
-        env: # We need a PAT here. https://github.com/github/docs/issues/8925#issuecomment-970255180
-          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_PUBLIC_REPO_TOKEN  }}
-        run: gh pr ready --undo "$PR" --repo "$GITHUB_REPOSITORY"
+        if: needs.create.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr ready --undo "$PR" --repo "$GITHUB_REPOSITORY"
+          gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json isDraft | jq -e .isDraft
 
       - name: Post comment on success
-        uses: Homebrew/actions/post-comment@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        if: needs.create.result == 'success'
+        uses: Homebrew/actions/post-comment@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           issue: ${{ env.PR }}
-          body: ":white_check_mark: @${{ github.actor }} replacement PR created at #${{ steps.create-pr.outputs.pull_number }}."
-          bot_body: ":white_check_mark: Replacement PR created at #${{ steps.create-pr.outputs.pull_number }}."
+          body: ":white_check_mark: @${{ github.actor }} replacement PR created at #${{ needs.create.outputs.replacement_pr }}."
+          bot_body: ":white_check_mark: Replacement PR created at #${{ needs.create.outputs.replacement_pr }}."
           bot: github-actions[bot]
 
       - name: Post comment on failure
-        if: ${{ !success() }}
-        uses: Homebrew/actions/post-comment@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # 2026.11.09.1
+        if: ${{ !success() || needs.create.result != 'success' }}
+        uses: Homebrew/actions/post-comment@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           issue: ${{ env.PR }}

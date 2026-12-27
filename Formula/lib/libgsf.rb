@@ -1,17 +1,18 @@
 class Libgsf < Formula
   desc "I/O abstraction library for dealing with structured file formats"
   homepage "https://gitlab.gnome.org/GNOME/libgsf"
-  url "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.60.tar.xz"
-  sha256 "83e12c36a099a8a7019bf425e2c24af66eeb2ef5874251e694431a07d9805dae"
+  url "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.62.tar.xz"
+  sha256 "2d6fa7887b7081e0391af6532c23c9cbb6d4ab10ee8bfe7f7ee503668dcc6de5"
   license "LGPL-2.1-only"
   compatibility_version 1
 
   bottle do
-    sha256 arm64_golden_gate: "9436bac8cb0841a8e346ae6bab292acf14cc0e133b424a6e7f0169c800c207cd"
-    sha256 arm64_tahoe:       "4144eab57f7da47f0c5a9d1d455d27e11159e58b677f893ca0b623e1f7bd72ce"
-    sha256 arm64_sequoia:     "6e152a26ea8bc565998431ce25754b70674b8583506ed3d8d2eee936cb28a43c"
-    sha256 arm64_linux:       "3b8b3dd591f3978224e5f66dda92757d8827f907bbdedbda20eae8ec957089ed"
-    sha256 x86_64_linux:      "b56a8d49f812ae6968b28627e2ef6d80384778a473ab28c7ddf77f88cb96b5ae"
+    manifest_sha256 "e51152956fee97d487350c5751bae3c3348e82c62757ebf9407982e28b843804"
+    sha256 arm64_golden_gate: "00282a64f05e488d907e31bc8a232b02c0308ed9be712ae976652041bf18e85b"
+    sha256 arm64_tahoe:       "7cfb1f91ff4dbc35374f2eac50bc1254ec4c7aa0139e3b435b3e26614bc3aade"
+    sha256 arm64_sequoia:     "d2d5f92c37642e5e88b5d0ededede0fed9c9b895986bb637c9f76d57aff87872"
+    sha256 arm64_linux:       "ed5cadaafddb42599351318fc2322d2eb1d07c293f0ef681b13dc98b3cba2ddd"
+    sha256 x86_64_linux:      "936206ede839719af6ec5797761e36560d11a7d041414f870343f356f0110500"
   end
 
   head do

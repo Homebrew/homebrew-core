@@ -2,16 +2,17 @@ class Ffmate < Formula
   desc "FFmpeg automation layer"
   homepage "https://docs.ffmate.io"
   url "https://github.com/welovemedia/ffmate.git",
-      tag:      "v2.1.1",
-      revision: "e28b0fbab7c16cb0e95e5c05e8c05c98910da9d2"
+      tag:      "v2.3.0",
+      revision: "ba4ce41b316be38152ba25ab96842dd26917fe93"
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c05808a09d4c1d29fcf1e70a6a8f3cdab07070a6503b16b8209c45e3f62baa7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "694078c893cbe70a68fc18656a286169f9f8e6f787d0619455805b9011f604d1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2659f026a220fd368d9f90f1678755a496834e993b389d4353a46c6b1d69d90e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "13e4a237bb6f79d807def84947ae94f1bb796d44f0ec1c82a57b4a27f7dbf61f"
-    sha256 cellar: :any,                 x86_64_linux:      "be231df830ddced7358e3d838cce8a94a5905e59d82b175808f3d9e323a29031"
+    manifest_sha256 "8b4fb0ea111c62462319789fae58f22f20c01d43370d5fda19d6fd7961b6e283"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2edb80cef7975252c53cfd49d493cacdc87ff1290e5a73bdfecfcb2448c02e93"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "56ac0a34922868087745e71c143272179fb1fff88bb9a38ad337d0e1e302fb88"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a2d067ab0e2f5cafba6d8e81f6c2e9d10f61525055432a0e8b0a96b1936ac2d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3f3b4ec9d86f0ed5c93935328d5ff6240cc494b92f040d78d280a23166488d0d"
+    sha256 cellar: :any,                 x86_64_linux:      "7b282b9f4b4583454336fed6f7e6b7de55b6c8783eb1dfe7d3d57c98035d18b3"
   end
 
   depends_on "go" => :build
@@ -62,18 +63,14 @@ class Ffmate < Formula
 
     ui = "http://localhost:#{port}/ui"
     api = "http://localhost:#{port}/api/v1"
-    pid = spawn bin/"ffmate", *args
 
-    begin
+    with_test_process(bin/"ffmate", *args) do
       sleep 2
-
       assert_match version.to_s, shell_output("curl -s #{api}/version")
       output = shell_output("curl -s -X POST #{api}/presets -H 'Content-Type: application/json' -d '#{preset}'")
       assert_match "uuid", output
       assert_match "Test Preset", shell_output("curl -s #{api}/presets")
       assert_match "<!DOCTYPE html>", shell_output("curl -s #{ui}/index.html")
-    ensure
-      Process.kill "TERM", pid
     end
   end
 end

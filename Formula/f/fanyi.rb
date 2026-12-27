@@ -6,10 +6,13 @@ class Fanyi < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "8f0fdaf6312c86ead235de08f46029652b298c33f237fbf14994b75df837229e"
     sha256 cellar: :any_skip_relocation, all: "5fe2ffae948f281c5470a09341e19afa59d82eb6e35fc0c91d31dbe2651a9547"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

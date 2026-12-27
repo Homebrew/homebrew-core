@@ -1,17 +1,18 @@
 class DdnsGo < Formula
   desc "Simple and easy-to-use DDNS"
   homepage "https://github.com/jeessy2/ddns-go"
-  url "https://github.com/jeessy2/ddns-go/archive/refs/tags/v6.17.9.tar.gz"
-  sha256 "86899490c9563a9609aa297080d45ce1d2fba871c23e746b26290086ac53cf50"
+  url "https://github.com/jeessy2/ddns-go/archive/refs/tags/v6.18.5.tar.gz"
+  sha256 "28546a6434b9ad75b3e60788dfcc06671f17e03e0b3f5e0a54379bc6630c3916"
   license "MIT"
   head "https://github.com/jeessy2/ddns-go.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7289303afcff0668274a8e13ec809373a5f598999a37d8ea7857127f0c34c355"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7289303afcff0668274a8e13ec809373a5f598999a37d8ea7857127f0c34c355"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7289303afcff0668274a8e13ec809373a5f598999a37d8ea7857127f0c34c355"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ba35b3d22b32a34287c23cce4e05c471184fe06c998684f981f8f31fedac61a8"
-    sha256 cellar: :any,                 x86_64_linux:      "da5f7bbdb96a35046a7ff11be51d842eeee913114c517c65932b910e6ca72122"
+    manifest_sha256 "d0d337b582ad67db8f0d6dfb03ad30652f4e11b0876b28784b5aa04f46652e86"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "81b9e431de1a73deb0e1208758825810d4be1a2e7aea84b5fc03c9e6465ac50c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "81b9e431de1a73deb0e1208758825810d4be1a2e7aea84b5fc03c9e6465ac50c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81b9e431de1a73deb0e1208758825810d4be1a2e7aea84b5fc03c9e6465ac50c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c6683d1a18956006c70be98e361c4b062a0f911f773e2a1e2cdbbefc3887257b"
+    sha256 cellar: :any,                 x86_64_linux:      "758b135d23ce2d2e0c7a2c5833d46f40b6f750b13dbdb6674be69ed5b61cc54d"
   end
 
   depends_on "go" => :build
@@ -34,11 +35,12 @@ class DdnsGo < Formula
     assert_match version.to_s, shell_output("#{bin}/ddns-go -v")
 
     port = free_port
-    spawn "#{bin}/ddns-go -l :#{port} -c #{testpath}/ddns-go.yaml"
-    sleep 1
+    with_test_process(bin/"ddns-go", "-l", ":#{port}", "-c", testpath/"ddns-go.yaml") do
+      sleep 1
 
-    system "curl", "--silent", "localhost:#{port}/clearLog"
-    output = shell_output("curl --silent localhost:#{port}/logs")
-    assert_match "Temporary Redirect", output
+      system "curl", "--silent", "localhost:#{port}/clearLog"
+      output = shell_output("curl --silent localhost:#{port}/logs")
+      assert_match "Temporary Redirect", output
+    end
   end
 end

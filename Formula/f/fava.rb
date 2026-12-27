@@ -9,6 +9,7 @@ class Fava < Formula
   head "https://github.com/beancount/fava.git", branch: "main"
 
   bottle do
+    manifest_sha256 "c257dd2834e8ae8b1f13fc65227de91705dddc42990b0b624a5401bcbf149ea7"
     sha256 cellar: :any, arm64_golden_gate: "65bafe5c660b0039810ac78527029eae75e23a48ddd16106a98916e0e3db005c"
     sha256 cellar: :any, arm64_tahoe:       "3c096edfe614fea378c00dbe61d0a981018da4811b415f9e9a4174ef6b30432c"
     sha256 cellar: :any, arm64_sequoia:     "51df766c8c3918094fe986e021f9413224b30cae0393544ebbd202018da790bc"
@@ -201,6 +202,8 @@ class Fava < Formula
     sha256 "55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     # Mark the bundled frontend as current, https://github.com/beancount/fava/issues/2345
     touch "src/fava/static/app.js"
@@ -228,12 +231,12 @@ class Fava < Formula
         Equity:Opening-Balances
     EOS
 
-    spawn bin/"fava", "--port=#{port}", testpath/"example.ledger"
+    with_test_process(bin/"fava", "--port=#{port}", testpath/"example.ledger") do
+      # Wait for fava to start up
+      sleep 10
 
-    # Wait for fava to start up
-    sleep 10
-
-    cmd = "curl -sIm1 -XGET http://localhost:#{port}/beancount/income_statement/"
-    assert_match(/200 OK/m, shell_output(cmd))
+      cmd = "curl -sIm1 -XGET http://localhost:#{port}/beancount/income_statement/"
+      assert_match(/200 OK/m, shell_output(cmd))
+    end
   end
 end

@@ -1,17 +1,18 @@
 class Polaris < Formula
   desc "Validation of best practices in your Kubernetes clusters"
   homepage "https://www.fairwinds.com/polaris"
-  url "https://github.com/FairwindsOps/polaris/archive/refs/tags/v10.2.6.tar.gz"
-  sha256 "80cb945283bf2c50856054fd07c924d68b755d9f52fdb39b2a009ed360c5420c"
+  url "https://github.com/FairwindsOps/polaris/archive/refs/tags/v10.2.9.tar.gz"
+  sha256 "63568e58cc5aff9dd8fc731f0b1f856454f3be03079dceaafa3a55d617db2f3e"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/polaris.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d197fa7173fdab4be849fdeb9104ffbc6d25718ca621022d728c1b66c917d75"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b2f44437e7a33be85b79c31ce5a4164c5124f1e7872bb6079cf647e72c1ac21"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "da5b92a1a88bf60c366e9337134a2e1883e158d88b9c3c34991cfb171b72ad44"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4d287bfbf7d7fe440a55c6a4c4265d06e75bd55d688a410f0335afd8c31b0eb"
-    sha256 cellar: :any,                 x86_64_linux:      "31bb3c74a2ca1641daa142784dc250ba94e5b0b4109a2495b7c754588e54dab9"
+    manifest_sha256 "6dc493a51462b1183757dc159d3af7713fb63dc0a55a741b1320e76bc7bbbb72"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1b6dab8647cb23fa18c72b8f24154f21eb44cfef737de661e063edc4cb25963"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c5880a14bfa4eabd306daf832e24fabc31666c5b6594784b30d9f12bcf3aaf8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c25c84ff57d714f04a603c10e4c2335149aee1a8de265f86e4e5d33353996595"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b429159b7c2e98db7191c9379acb36580159e4b2f7269328d4fa88205d20518f"
+    sha256 cellar: :any,                 x86_64_linux:      "b60ca407c5e8a9b787ef2df39f9fefd488c3bd9a6182c4d36af9922c2a170e5d"
   end
 
   depends_on "go" => :build

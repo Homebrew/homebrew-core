@@ -1,18 +1,18 @@
 class Nmstatectl < Formula
   desc "Command-line tool that manages host networking settings in a declarative manner"
   homepage "https://nmstate.io/"
-  url "https://static.crates.io/crates/nmstatectl/nmstatectl-2.2.62.crate"
-  sha256 "3ad5a2d991e13dbdad1d0dbb6d8694cb6004712744dea38ba31d41392a0647bd"
+  url "https://static.crates.io/crates/nmstatectl/nmstatectl-2.2.64.crate"
+  sha256 "7e426dc625ef3f3259e403f838d26520e0d3be72108604257f5c1468f248c942"
   license "Apache-2.0"
   head "https://github.com/nmstate/nmstate.git", branch: "base"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b542a04aa7e20fb8ddb698ddd59128b0b27286000d2fa131052a8a8192dea79c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee731853637a87f368af77fcf06ecf89cbcce5ded758e4f433b2f9bab4067f24"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "738cc64283b55d215a2c2886f44068fb8985f0a9819a7402164c269ade8bdc5e"
-    sha256 cellar: :any,                 arm64_linux:       "591722c315774d78d1844f07c89180a109b973dddcba66ccbe83320e4074baa5"
-    sha256 cellar: :any,                 x86_64_linux:      "465a203266f155cb3b38300add8b75c98aa188b618254951d83e75c49b2240d6"
+    manifest_sha256 "9c57835f6a19d0ec65f42cdd4db8aeb455a26ca7a6a964acd3a1e3af1d5b0b10"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad371427d4f1ae1e53aa59df8d5afd23455f8735e2bba0ca66722943a1410a60"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e34a2709199c9e7d3285eb45723738ad4f34b9c4baf65dfb7c1bccc3472d507"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "89c42e783a48c7826755ac114c9ef59184d77311d2bfee8eb4b6b0ca821e0bc6"
+    sha256 cellar: :any,                 arm64_linux:       "62960d00f73174aab00fa7e71204ef12cc8dafdfeb209c779d97057da7f7f15f"
+    sha256 cellar: :any,                 x86_64_linux:      "eada0a85a18d26ec5d735f6c9be99a540bc2056f45784d63423fe2b9e52f39c8"
   end
 
   depends_on "rust" => :build

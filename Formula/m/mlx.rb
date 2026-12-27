@@ -3,13 +3,13 @@ class Mlx < Formula
 
   desc "Array framework for Apple silicon"
   homepage "https://ml-explore.github.io/mlx/build/html/index.html"
-  url "https://github.com/ml-explore/mlx/archive/refs/tags/v0.32.4.tar.gz"
-  sha256 "0276db8d7bf1af8db6d4ae25c7c550abea4d5b3b6a16207610a5d4a0c19fe1a0"
+  url "https://github.com/ml-explore/mlx/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "b554c53c568487047f1bb69b00b06921d11678aec0a8b8069981293760ad9498"
   license all_of: [
     "MIT", # main license
     "Apache-2.0", # metal-cpp resource
   ]
-  compatibility_version 7
+  compatibility_version 9
   head "https://github.com/ml-explore/mlx.git", branch: "main"
 
   livecheck do
@@ -18,9 +18,10 @@ class Mlx < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "33535dc013f285ef6fbea2e9ddd6be2a6f3f71b48ae642e9d6253da55daaa669"
-    sha256 cellar: :any, arm64_tahoe:       "ffa4d6ec493da3452637f438860f42cbbf1fc689cea0c5f358a0d3053ba1d4fb"
-    sha256 cellar: :any, arm64_sequoia:     "6539ae6fa0ca10467bf410c065083646d143584fd2f7ab750054488a7a6ff4e4"
+    manifest_sha256 "b549ab85b0c77a8b0419faa262addbedb6279f6ef6d1566c6f330985b7a0560a"
+    sha256 cellar: :any, arm64_golden_gate: "378b70717678875ff7b99c2dbe2bea854883ce0a1c7e346ecf5e79c3e3cd38dd"
+    sha256 cellar: :any, arm64_tahoe:       "dfd308a9ea1c50bbd9050c70ffd031b6ec3e4c094bf32438633e0370cb843d5f"
+    sha256 cellar: :any, arm64_sequoia:     "3978255cd4ee17c9bcbf577809a14f03fa9866918f2031fe5adb32d2ca585969"
   end
 
   depends_on "cmake" => :build

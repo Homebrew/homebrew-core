@@ -1,18 +1,19 @@
 class CBlosc2 < Formula
   desc "Fast, compressed, persistent binary data store library for C"
   homepage "https://www.blosc.org"
-  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.6.2.tar.gz"
-  sha256 "be617e6809ae569dcfb2ffa0ea56b3b92c8f669da0c97542c031412ce7f3e831"
+  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.10.1.tar.gz"
+  sha256 "55af78db91041c73c464d9c21ff9691532bbdce2f6b67f81f224aef06806c27b"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/Blosc/c-blosc2.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "0c28b60818efdb4430bfead2d9b8f48b64fdee71fda0ed0cb8c08d2b8bcf41c1"
-    sha256 cellar: :any, arm64_tahoe:       "20c781b2d87bdecfecff2c01b952eb0e68ee32888e9e230cb683737b07e27223"
-    sha256 cellar: :any, arm64_sequoia:     "c76bf1b42b4e21947554b5941cd6c118d2a83def2b0016ea68d7d3ff25011ecd"
-    sha256 cellar: :any, arm64_linux:       "d1fee9947fcbda9352e6e0e7a20dd6c89e1167d0e721f3346a20b880ca86f38e"
-    sha256 cellar: :any, x86_64_linux:      "9eac108c42c53d0339e4400c0f8435913b7e39a3e4f850759399f15c0c96c011"
+    manifest_sha256 "bc55c56d1f44ebdd6ca33ee66ec7453a60a2e7258498877138aedd3a29cafd09"
+    sha256 cellar: :any, arm64_golden_gate: "11b88084d89b3244a5aae2d1789420a3921d49d41322ac5413c96e78483e5b27"
+    sha256 cellar: :any, arm64_tahoe:       "2e4c8a520b601444523a57b8cd47559e080821a030f90cbb9b99cc0d4d147c98"
+    sha256 cellar: :any, arm64_sequoia:     "0e66b683952544cbb53e1f29969466d4faee72f35cf9454fbd068358645b9d18"
+    sha256 cellar: :any, arm64_linux:       "2c400846e397615d800691ac8065e05059e0a0bb55a7f751c5ca4f1fb1c29f31"
+    sha256 cellar: :any, x86_64_linux:      "e80b0b4f4ea9fc2929d7c4e9b38684a6dd85f1f8c6683e60edde7248a46c370a"
   end
 
   depends_on "cmake" => :build
@@ -39,10 +40,8 @@ class CBlosc2 < Formula
       -DBUILD_FUZZERS=OFF
       -DBUILD_BENCHMARKS=OFF
       -DBUILD_EXAMPLES=OFF
-      -DBUILD_PLUGINS=OFF
-      -DPREFER_EXTERNAL_LZ4=ON
-      -DPREFER_EXTERNAL_ZLIB=ON
-      -DPREFER_EXTERNAL_ZSTD=ON
+      -DBLOSC_DEPENDENCY_MODE=EXTERNAL
+      -DBLOSC_ENABLE_ZFP=OFF
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args

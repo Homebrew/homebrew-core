@@ -9,6 +9,7 @@ class GoogleSparsehash < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "8706b9528749e012e0f7e36657e84f2ed088fa91aae2ad3a70f1cdd72f1488d3"
     sha256 cellar: :any_skip_relocation, all: "9624c9bf9296d118481a05a3e05f9f1f8774fda3cf2d53cd63e8a4f926fd2ff0"
   end
 

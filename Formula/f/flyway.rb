@@ -1,15 +1,18 @@
 class Flyway < Formula
   desc "Database version control to control migrations"
   homepage "https://www.red-gate.com/products/flyway/community/"
-  url "https://github.com/flyway/flyway/releases/download/flyway-13.12.2/flyway-commandline-13.12.2.tar.gz"
-  sha256 "fb96b2e68f9a057564d196afb4d8f35b4869e735df5b8f6ec7bb1c8e7e2298ad"
+  url "https://github.com/flyway/flyway/releases/download/flyway-13.15.0/flyway-commandline-13.15.0.tar.gz"
+  sha256 "6c16eec30fcc9b1f9f18b215d25ef6f8f58e0d1c057eae40d7196933c7480992"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e2f5ceee4967a62c12f294f576fb818790d80d7337bae4038d1651362a1eb80a"
+    manifest_sha256 "c641785bf3f7cb8047fadf631a1eae2b8c1cb4f8f7e76fff733522b082f20724"
+    sha256 cellar: :any_skip_relocation, all: "38725f7c1d875b523a671dfd2203a8a886833de25c22ed0643fe5b082c0ea310"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     rm Dir["*.cmd"]

@@ -1,10 +1,9 @@
 class Esbmc < Formula
   desc "Efficient SMT-based context-bounded model checker for C, C++, and Python"
   homepage "https://esbmc.github.io/"
-  url "https://github.com/esbmc/esbmc/archive/refs/tags/v8.6.tar.gz"
-  sha256 "a691bbf63a51da753a24b59027dd603c91bc2e90fcdd1abc042e241453164f5a"
+  url "https://github.com/esbmc/esbmc/archive/refs/tags/v9.0.tar.gz"
+  sha256 "3cfc2c1d60bbdad278bda429c80f86f52c9dc52494e48b0cada5d38a0d909341"
   license "Apache-2.0"
-  revision 3
   head "https://github.com/esbmc/esbmc.git", branch: "master"
 
   livecheck do
@@ -13,11 +12,12 @@ class Esbmc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "3526fd81893921f517847e9121cc057615a0313060bd39d8c33290e13fddf21c"
-    sha256 cellar: :any, arm64_tahoe:       "d0e051e0c6136ccfeb96a2da9de563c93836d30f2502be8f4c1dde8d03a1ff00"
-    sha256 cellar: :any, arm64_sequoia:     "fdcb199965f8c2c78cd3cf5d85bf8a50330babe95d1d184fef28551c5d3cfdda"
-    sha256 cellar: :any, arm64_linux:       "1eb1735bbcd187377d15590f9ea29760ddb36d51d5ff9793fc13dbad00fbe317"
-    sha256 cellar: :any, x86_64_linux:      "f13eac51b0c54c73f4542e0f6899763a9bcdd3226bedee59bfd12f185d74a4d6"
+    manifest_sha256 "7cafc2d01f268ab0410c91c32beffc73bcbd7f57ccd991f7e8c22dd75b5ca18e"
+    sha256 cellar: :any, arm64_golden_gate: "37fb6efa1675ac3555ffdc932b46e5930161b0da2b0d0509d1e78cf754a90d8f"
+    sha256 cellar: :any, arm64_tahoe:       "7b7d928e6a3b27dd7f85089d9a55a1a46471184062a0396c55125577b62233c9"
+    sha256 cellar: :any, arm64_sequoia:     "55810fd998298f9070f5f28bd78f24b77797e70dcf12ca4b5e94a7478a687f1d"
+    sha256 cellar: :any, arm64_linux:       "c57ea4fb729acd93230570094fc3f1c7079fce6b86d73379859e1cfe9c1f3252"
+    sha256 cellar: :any, x86_64_linux:      "2624cda3706403ceb43394f08e04cf19e25af265254becea041952cfc1125562"
   end
 
   depends_on "bison" => :build # macOS ships 2.3; esbmc requires >= 2.6.1
@@ -36,17 +36,25 @@ class Esbmc < Formula
 
   uses_from_macos "flex" => :build
 
-  # Avoid std::atomic<double> arithmetic, which needs libc++ 18 or newer.
-  patch :DATA
+  on_macos do
+    depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1699
+  end
 
-  def python = deps.map(&:name).find { |d| d.match?(/^python(@\d+(\.\d+)*)?$/) }
+  fails_with :clang do
+    build 1699
+    cause "need C++20 floating point atomic (P0020r6)"
+  end
 
-  def llvm = deps.map(&:name).find { |d| d.match?(/^llvm(@\d+(\.\d+)*)?$/) }
+  deny_network_access!
 
   def install
+    # Boolector's CMake downloads CPM.cmake even when Boolector is disabled
+    inreplace "src/solvers/boolector/CMakeLists.txt", "include(CPM)\n", ""
+
+    llvm_lib = dep("llvm").opt_lib
     args = %W[
-      -DLLVM_DIR=#{formula_opt_lib(llvm)}/cmake/llvm
-      -DClang_DIR=#{formula_opt_lib(llvm)}/cmake/clang
+      -DLLVM_DIR=#{llvm_lib}/cmake/llvm
+      -DClang_DIR=#{llvm_lib}/cmake/clang
       -DPython3_EXECUTABLE=#{python3}
       -DBitwuzla_DIR=#{formula_opt_prefix("bitwuzla")}
       -DENABLE_PYTHON_FRONTEND=ON
@@ -60,10 +68,12 @@ class Esbmc < Formula
     ]
     args << "-DC2GOTO_SYSROOT=#{MacOS.sdk_path}" if OS.mac?
     args << "-DENABLE_BUNDLE_LIBC_32BIT=OFF" if OS.linux?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
-    bin.env_script_all_files libexec/"bin", PATH: "#{formula_opt_libexec(python)}/bin:$PATH"
+    python_libexec = dep("python").opt_libexec
+    bin.env_script_all_files libexec/"bin", PATH: "#{python_libexec}/bin:$PATH"
   end
 
   test do
@@ -86,22 +96,3 @@ class Esbmc < Formula
     assert_match "VERIFICATION FAILED", output
   end
 end
-
-__END__
-diff --git a/src/esbmc/bmc.cpp b/src/esbmc/bmc.cpp
---- a/src/esbmc/bmc.cpp
-+++ b/src/esbmc/bmc.cpp
-@@ -3037,7 +3037,12 @@
-       note_cov_suppressed_violation(claim.claim_cstr);
-     }
- 
--    solver_stats.total_time_ms.fetch_add(solve_stop - solve_start);
-+    // libc++ before 18 has no std::atomic<double> arithmetic (P0020R6),
-+    // so accumulate with a compare-exchange loop instead.
-+    double prev = solver_stats.total_time_ms.load(std::memory_order_relaxed);
-+    while (!solver_stats.total_time_ms.compare_exchange_weak(
-+      prev, prev + (solve_stop - solve_start), std::memory_order_relaxed))
-+      ;
- 
-     // A claim that reached no verdict — a backend failure (P_ERROR) or an
-     // SMTLIB-only emission (P_SMTLIB) — would otherwise leave final_result at

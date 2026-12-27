@@ -1,27 +1,34 @@
 class Fvm < Formula
   desc "Manage Flutter SDK versions per project"
   homepage "https://fvm.app"
-  url "https://github.com/leoafarias/fvm/archive/refs/tags/4.3.2.tar.gz"
-  sha256 "e16b1e76eb4df5b22d00ab40fe77cfd8c261be6f968e94eb081ad39af5615059"
+  url "https://github.com/leoafarias/fvm/archive/refs/tags/4.4.1.tar.gz"
+  sha256 "5484b40e0558bffccea096b755c19486a05cf86f093713e329c2b1fb2ca385eb"
   license "MIT"
-  revision 1
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "acc1cb12c8f68bcb0d1f2caad504ad2832c54ed4b5c8e6fbb535368338ba79f8"
-    sha256 cellar: :any,                 arm64_tahoe:       "f0e1ea0d35ba13b3c6141f230517b834940b3258d98b35705d75828e8e0a47a5"
-    sha256 cellar: :any,                 arm64_sequoia:     "e8ec99fab9b673f3e905cd9db4f86611bdd7ec8be0c3592e88ddb81734c7db70"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c1906d31a56ccad38da1d4e515f42ed0e230851d416c79f6b3f1e82ffc6b8a3c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5ed195908c26322674e108382a95a0d8f96272f292f53b7cc78cb297bfd9cb35"
+    manifest_sha256 "a2de1c96fe54786bb1fae5c7a3ddfbd8b44482c2647ca8ffa459b9e994b9649b"
+    sha256 cellar: :any,                 arm64_golden_gate: "9c0ddb47a973b066afa4fba027905e0a7883ced1b57025afd64862a3ef2f5bc4"
+    sha256 cellar: :any,                 arm64_tahoe:       "a9d1779a8bada520e5d470ef25fc67d545436e8dabacc7e6144db193ecabf2dd"
+    sha256 cellar: :any,                 arm64_sequoia:     "a71ea67e106f0deb0bba412dc21141d668e3e5c08c02eef11b524355067a2c91"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "303fe3b7b9852a486eaa538012a50501a7d71356cca719624473c51db8c51f15"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "03e0ba14cbaceb39974f6c7c9e52be5f906db3d56abb53a9d855a6665df66ec0"
   end
 
   depends_on "dart-sdk" => :build
   depends_on "dartaotruntime"
 
-  def install
+  deny_network_access!
+
+  def fetch
     ENV["PUB_ENVIRONMENT"] = "homebrew:fvm"
     ENV["DART_SUPPRESS_ANALYTICS"] = "true"
 
     system "dart", "pub", "get"
+  end
+
+  def install
+    ENV["DART_SUPPRESS_ANALYTICS"] = "true"
+
     system "dart", "compile", "aot-snapshot", "--output", "fvm.aot", "bin/main.dart"
     libexec.install "fvm.aot"
 

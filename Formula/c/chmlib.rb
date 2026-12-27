@@ -8,6 +8,7 @@ class Chmlib < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "9f3afd64b2b5c0c21ee591f199919330c1abcef94ca27d92f333b5c7d39d73ad"
     sha256 cellar: :any,                 arm64_golden_gate: "e32e9bd36b49117803f77b4341317a2a46c865452913aec1d5e059fe6e993702"
     sha256 cellar: :any,                 arm64_tahoe:       "023b19e53523d58babcd983aba314c758781ecfdcde1b76881d4b7f99503b7dc"
     sha256 cellar: :any,                 arm64_sequoia:     "035ec89221398776eb098d776c5f451a7d065e3f0ceaf665742c7c9bf9568f16"
@@ -35,6 +36,8 @@ class Chmlib < Formula
   # Add aarch64 to 64-bit integer platform list.
   # Fix implicit function declarations, for C99 compatibility: https://github.com/jedwing/CHMLib/pull/17
   patch :DATA
+
+  deny_network_access!
 
   def install
     args = %W[

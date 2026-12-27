@@ -8,6 +8,7 @@ class Ntopng < Formula
   head "https://github.com/ntop/ntopng.git", branch: "dev"
 
   bottle do
+    manifest_sha256 "dc709218cc00ce82e589a469b8455e6d162fddf17b701243749fe6e14df8d7e7"
     sha256 arm64_golden_gate: "37381eb9f9831c10fa8fa1e877853324e768ff8ac963382f843fc62813ab7f7f"
     sha256 arm64_tahoe:       "06b606903dd365640d36987212d1017eaeff8e40cf52ea9472b0b9ac58700a4c"
     sha256 arm64_sequoia:     "58f10c0010a276626927d010d9ec96f00a25060293aed36c40c1e9ce87f5d3e9"
@@ -72,13 +73,16 @@ class Ntopng < Formula
   test do
     valkey_port = free_port
     valkey_bin = formula_opt_bin("valkey")
-    spawn valkey_bin/"valkey-server", "--port", valkey_port.to_s
-    sleep 10
+    with_test_process(valkey_bin/"valkey-server", "--port", valkey_port.to_s) do
+      sleep 10
 
-    mkdir testpath/"ntopng"
-    spawn bin/"ntopng", "-i", test_fixtures("test.pcap"), "-d", testpath/"ntopng", "-r", "localhost:#{valkey_port}"
-    sleep 30
+      mkdir testpath/"ntopng"
+      with_test_process(bin/"ntopng", "-i", test_fixtures("test.pcap"), "-d", testpath/"ntopng",
+                        "-r", "localhost:#{valkey_port}") do
+        sleep 30
 
-    assert_match "list", shell_output("#{valkey_bin}/valkey-cli -p #{valkey_port} TYPE ntopng.trace")
+        assert_match "list", shell_output("#{valkey_bin}/valkey-cli -p #{valkey_port} TYPE ntopng.trace")
+      end
+    end
   end
 end

@@ -6,6 +6,7 @@ class Admesh < Formula
   license "GPL-2.0-or-later"
 
   bottle do
+    manifest_sha256 "b91b21eb362dfe75524ce9ba454072028f9045d49ef4e6fa442cb05c5cefc72e"
     sha256 cellar: :any,                 arm64_golden_gate: "67caa2c41f39ca064a7cf88c8fe9bdc698386106f8071ae2415bc2a009f4cdfc"
     sha256 cellar: :any,                 arm64_tahoe:       "446f3774fd018994f5f040279c0198a80c6f7144023f465e6a5cbb7183225b66"
     sha256 cellar: :any,                 arm64_sequoia:     "c88ef051413ca638240add2cd10c366fc81c3b8d1cd29387cb137d7d3ef411c8"

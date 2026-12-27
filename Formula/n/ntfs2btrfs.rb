@@ -6,6 +6,7 @@ class Ntfs2btrfs < Formula
   license "GPL-2.0-only"
 
   bottle do
+    manifest_sha256 "c7cf18f7f8bfc5a273edecfd24564ac99d17e4cad631b33cbec0d52e334bf4d7"
     sha256 cellar: :any, arm64_linux:  "c139abbe7d8f44eb06653558601dca6a230baf8cd8c96a17035c13f4642db4b7"
     sha256 cellar: :any, x86_64_linux: "8605d243309e7ec4ce118bfa19a1af25ec552eb73509a975a711cb6f074ee0bd"
   end

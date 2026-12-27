@@ -8,8 +8,11 @@ class BoomCompletion < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "be5aac98904b4ff344f1cd1dfdcadd4df667d4cc2b1643337397c10022ab617b"
     sha256 cellar: :any_skip_relocation, all: "3804dd1b6ac824126d7b5a3456482ccfa6a84afb568b3528cd9fc9be939b157d"
   end
+
+  deny_network_access!
 
   def install
     bash_completion.install "completion/boom.bash" => "boom"

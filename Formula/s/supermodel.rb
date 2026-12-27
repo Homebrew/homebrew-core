@@ -1,18 +1,19 @@
 class Supermodel < Formula
   desc "Sega Model 3 arcade emulator"
   homepage "https://github.com/trzy/Supermodel"
-  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261116-git-e9e07c1.tar.gz"
-  version "0.4-20261116-git-e9e07c1"
-  sha256 "6fbbc549a705d8707b3b4ba7b3be4b2f37e417f70e014eaa2bbdb676508a027c"
+  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261227-git-3593b9f.tar.gz"
+  version "0.4-20261227-git-3593b9f"
+  sha256 "a19f3527c5184b127467cfbf41e0502aec0650ad8619ac334477b3e235e05aca"
   license "GPL-3.0-or-later"
   head "https://github.com/trzy/Supermodel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "e247a14dd74a7ce9d27ccf7c5d0088e11be8300cfc7811f7b1a3dc60311a7fc0"
-    sha256 cellar: :any, arm64_tahoe:       "1e7d55d63fec7998cedf4198d094ae5414c232e48c07ffd6d9c9a84e7cc3b7ac"
-    sha256 cellar: :any, arm64_sequoia:     "3076de0912cd3fb85f62d2dc989f558609a0ebc9d2cc762963e32084b1b3275c"
-    sha256 cellar: :any, arm64_linux:       "f430becd43cbc8c0b4c7150516b7ba0e5162d37b0dfc4995dcf2ee053cc27bb5"
-    sha256 cellar: :any, x86_64_linux:      "04c9bce37ecc875e25b2e795f3367ba253fa3ebb50bff1655e7e70520216c460"
+    manifest_sha256 "9114c1a945d510713f9b64ed060e5f1724b533ea6f3dac174dcf1d4b3410ffb5"
+    sha256 cellar: :any, arm64_golden_gate: "fb2fb42babed987ed6ab125a9c7114d9f800177d6770574d903b2fc4ddfbaa70"
+    sha256 cellar: :any, arm64_tahoe:       "f38bcaa72d2906fdabfac926ec446dcaef6a6560f09808b5dac68bf4fcec4dd2"
+    sha256 cellar: :any, arm64_sequoia:     "f3cf2fe3eb1d2e7d5dec4dbd6410afad97b9a9ba4665162b84129a3147796069"
+    sha256 cellar: :any, arm64_linux:       "275e114d050800ca2ace99abbb7a9878154ae8504a6642cd8b76597536e1be4a"
+    sha256 cellar: :any, x86_64_linux:      "9de7e2faf0abb166568d143cb41dd46abb283298a9687eb3a163df774f42c2ff"
   end
 
   depends_on "sdl2-compat"
@@ -32,6 +33,6 @@ class Supermodel < Formula
   end
 
   test do
-    system bin/"supermodel", "-print-games"
+    assert_match "No games defined", shell_output("#{bin}/supermodel -list-games")
   end
 end

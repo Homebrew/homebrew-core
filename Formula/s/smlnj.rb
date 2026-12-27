@@ -1,8 +1,8 @@
 class Smlnj < Formula
   desc "Compiler and programming system for Standard ML"
   homepage "https://www.smlnj.org/"
-  url "https://smlnj.org/dist/working/2026.3/smlnj-arm64-unix-2026.3.tgz"
-  sha256 "7d5826317a8be3a0b347cf4001d5354b9dfdc319f80c26e2c21f265de55154e1"
+  url "https://smlnj.org/dist/working/2026.4/smlnj-arm64-unix-2026.4.tgz"
+  sha256 "7acaf428958636c5f825cf77dde3bbc178fa32fde61c7f3e407ba5dbbaf9b8cd"
   license "BSD-3-Clause"
   head "https://github.com/smlnj/smlnj.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Smlnj < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "89eeed55fbcacbab4b4e9f5e9140c5001aeeca353fafddddccfd783f229e3686"
-    sha256 arm64_tahoe:       "90c2bca668f52f10f627b96bb805ac09d53448e03f499bb57cdf87dd3a40d91b"
-    sha256 arm64_sequoia:     "f7e037738fad6b2bf09053dcb28dc99f4ad2dcb578145bbf86f80f675a912cd4"
-    sha256 arm64_linux:       "cadcb21ed23ded7ec71da376635193b0cf217bf6bc53f4baaefda80b72a6a8e5"
-    sha256 x86_64_linux:      "1f042684d922d5e44b14eb2199a785041c7a7d289ab67e08d9b3cdb3340d60f5"
+    manifest_sha256 "5b232e6e3de297de641131398bb4caa59c0bd14456749656920525be8fbdbc27"
+    sha256 arm64_golden_gate: "cf3a59422495ef1f167a783f88bb424b2525e68907490e6eff119840987b1021"
+    sha256 arm64_tahoe:       "e9c261ccc2ce0b54e243890f0fbfcb8963d8fae31617ea52f21bd9444687bb94"
+    sha256 arm64_sequoia:     "4c30ec577010ca4c324e911ae6b99fa4bec329e6dc13b1c60f1d50d33314eb03"
+    sha256 arm64_linux:       "d215f7dd4b3a304f12e188346714a477dfc3b6f5371c627db1bf1e9ec38f0006"
+    sha256 x86_64_linux:      "7904d4768976860214435b925610920900e5787665ce569e5ce6ab56d3f4ab63"
   end
 
   depends_on "autoconf" => :build
@@ -30,16 +31,19 @@ class Smlnj < Formula
 
   resource "bootarchive" do
     on_arm do
-      url "https://smlnj.org/dist/working/2026.2/boot.arm64-unix.tgz", using: :nounzip
-      sha256 "510f06c5a69b809dd0a07ea1967582352b31c91ef71f655d2ac6ec82ddfbea4d"
+      url "https://smlnj.org/dist/working/2026.4/boot.arm64-unix.tgz", using: :nounzip
+      sha256 "c6de8a2f375fe28d177c191d8116096ee2586f204916b3f97e44265cac189656"
     end
     on_intel do
-      url "https://smlnj.org/dist/working/2026.2/boot.amd64-unix.tgz", using: :nounzip
-      sha256 "ba0d81bac93a6987aa10687ddb7646f1cdf1c350a399cb76171bfb2b8e1c8ceb"
+      url "https://smlnj.org/dist/working/2026.4/boot.amd64-unix.tgz", using: :nounzip
+      sha256 "3b11da28b0afb27613fd114a37127857b8b56cbfba238fdeb54c448a7d1860c5"
     end
   end
 
+  deny_network_access!
+
   def install
+    odie "Update bootarchive to #{version}!" if build.stable? && resource("bootarchive").version != version
     buildpath.install resource("bootarchive")
 
     # Building the runtime system causes race conditions when parallel
@@ -47,7 +51,7 @@ class Smlnj < Formula
     ENV.deparallelize
 
     libexec.mkpath
-    system "./build.sh", "-install", libexec.realpath.to_s
+    system "./build.sh", "-install", libexec
 
     %w[
       sml asdlgen heap2exec ml-antlr ml-build ml-burg ml-makedepend ml-ulex ml-yacc
@@ -57,7 +61,7 @@ class Smlnj < Formula
   end
 
   test do
-    hello_sml = <<~SML
+    hello_sml = <<~'SML'
       val () = print "Hello, Homebrew!\n";
       val _ = (
         CM.make "$/smlnj-lib.cm";
@@ -74,7 +78,7 @@ class Smlnj < Formula
       ) handle _ => OS.Process.exit OS.Process.failure
     SML
     output = pipe_output(bin/"sml", hello_sml, 0)
-    banner = Regexp.new("Standard ML of New Jersey [[Version #{version}, 64-bit; .*]]")
-    assert_match banner, output
+    assert_match "Standard ML of New Jersey [Version #{version}; 64-bit;", output
+    assert_match "Hello, Homebrew!", output
   end
 end

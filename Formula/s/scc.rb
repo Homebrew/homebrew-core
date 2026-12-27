@@ -12,6 +12,7 @@ class Scc < Formula
   end
 
   bottle do
+    manifest_sha256 "5e97eab51d71373c66a84a573680f42ac9edd39c4f90fe0e1a9aef94cda8aad4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "74e37c3265026b9cbe198cc876d592b94a59636ad22ebcc5a83935cbf6826d3c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74e37c3265026b9cbe198cc876d592b94a59636ad22ebcc5a83935cbf6826d3c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "74e37c3265026b9cbe198cc876d592b94a59636ad22ebcc5a83935cbf6826d3c"

@@ -10,6 +10,7 @@ class Cpptoml < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "043899526cc87f0ed024f24f0e4c33f7ca595a71c2c65d846eb61a3974c68796"
     sha256 cellar: :any_skip_relocation, all: "e72f93b179af9b4fa32b68d95740bf75b33e35fe035c25f05f63e625f7658a0d"
   end
 
@@ -34,8 +35,10 @@ class Cpptoml < Formula
   deny_network_access!
 
   def install
+    enable_libcxx = "OFF"
+    enable_libcxx = "ON" if ENV.compiler == :clang
     args = %W[
-      -DENABLE_LIBCXX=#{(ENV.compiler == :clang) ? "ON" : "OFF"}
+      -DENABLE_LIBCXX=#{enable_libcxx}
       -DCPPTOML_BUILD_EXAMPLES=OFF
     ]
 

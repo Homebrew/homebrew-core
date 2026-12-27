@@ -14,6 +14,7 @@ class Yuicompressor < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "d95271ea535999b2186f405f50157b6a8d118d5e21521224350e862cc0309ee4"
     sha256 cellar: :any_skip_relocation, all: "85fa9d1169b77f59259088ebe086f6611f7d14b87216c4e3ed0090f3c04f34cd"
   end
 

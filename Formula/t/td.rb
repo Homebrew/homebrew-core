@@ -6,6 +6,7 @@ class Td < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "670bfecbdb094591d3e45816803ee4ef126d2c41cfef0e015f0391245a42ee70"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be2cdb641e691367c9e05d75395d0c280b5d837316f4f86f8e6ede35f7825c2c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed379b6dd0971f68d160943435d87d150b664e0b4e9037654dfe50dc85e4014c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "386a1ba61c06bcdafaa9afedf609caa8eba893e2dbe50326122e03495ad9eff1"

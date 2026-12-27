@@ -12,6 +12,7 @@ class Xorgproto < Formula
   end
 
   bottle do
+    manifest_sha256 "d41bce11451a71fed864ac7c91addba4111cf5a2a7b9bfe301e57b2c75087ac4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8327b24ee8a0d4b3cd9dfb6d49eb20a80484c0f25535be6e726d1b908f444514"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8327b24ee8a0d4b3cd9dfb6d49eb20a80484c0f25535be6e726d1b908f444514"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8327b24ee8a0d4b3cd9dfb6d49eb20a80484c0f25535be6e726d1b908f444514"

@@ -1,14 +1,15 @@
 class Clippy < Formula
   desc "Copy files from your terminal that actually paste into GUI apps"
   homepage "https://github.com/neilberkman/clippy"
-  url "https://github.com/neilberkman/clippy/archive/refs/tags/v1.10.0.tar.gz"
-  sha256 "07870271de5a1c263317bde3f47fa2cad068111700b32379f436757ef8d936c5"
+  url "https://github.com/neilberkman/clippy/archive/refs/tags/v1.13.0.tar.gz"
+  sha256 "eb0df216cfe29a5b23a79b2afb3cfb57a9fb206db18d323802c21dc7e715b237"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3f8b693ee267f5ef722635b8a3c601c39ac6aa35337a3bf4798a50dbfe3ef0a9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa9cfa9be33e988a8d87ae5aa6d344163bfc76609e9340220b89c71babfdea5e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf2c05c7aeb15feef62cd78f00a2471c38ee8f88a5999a11201b290cdb307e26"
+    manifest_sha256 "c9ce67880aa59479e8123eb88a805dac33eadc5e346c647e57f4e5fa8a47b4a1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "199258011d32567258649f7833043897953f21477b7d139da3f57720ab0f1f7f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21f604cd710773d202cf27236744bd1ceb69d3b9592fd72cd9a7c8059143f610"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "719310e62e277c11ff64b3154a12ed0e361ac52a26225f3d37581b304b5a56be"
   end
 
   depends_on "go" => :build

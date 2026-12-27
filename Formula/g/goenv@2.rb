@@ -11,6 +11,7 @@ class GoenvAT2 < Formula
   end
 
   bottle do
+    manifest_sha256 "66663c5d681456c4b45d833718e0521cb28943ca2e6ab994db5e7409487ebd59"
     sha256 cellar: :any_skip_relocation, all: "bf68f9afc10eae62576fa07957fbb28cbd2f2e1162056e8a29191e6ddee4c1a5"
   end
 
@@ -21,6 +22,8 @@ class GoenvAT2 < Formula
 
   # End-of-support on 2028-12-31: https://github.com/go-nv/goenv/pull/525
   disable! date: "2028-12-31", because: :unmaintained
+
+  deny_network_access!
 
   def install
     inreplace_files = [

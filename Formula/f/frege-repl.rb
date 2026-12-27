@@ -9,6 +9,7 @@ class FregeRepl < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "bc60da94f9f782fed4080c9e1fa6200cadea5c8bf9b7cfc1fe71c244c6dfad99"
     sha256 cellar: :any_skip_relocation, all: "f68a61801c7e99908489f6339d178107252377a08db65607849027d869df9bd0"
   end
 
@@ -19,10 +20,12 @@ class FregeRepl < Formula
   # TODO: Switch to `openjdk` on next release.
   depends_on "openjdk@17"
 
+  deny_network_access!
+
   def install
     rm(Dir["bin/*.bat"])
     libexec.install "bin", "lib"
-    (bin/"frege-repl").write_env_script libexec/"bin/frege-repl", JAVA_HOME: formula_opt_prefix("openjdk@17")
+    (bin/"frege-repl").write_env_script libexec/"bin/frege-repl", JAVA_HOME: dep("openjdk").opt_prefix
   end
 
   test do

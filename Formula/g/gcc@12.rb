@@ -12,6 +12,7 @@ class GccAT12 < Formula
   end
 
   bottle do
+    manifest_sha256 "a9c13f1764d4850ba51ce3b482cfc4b9f5e56270e4d3d5164f83de60539f7ad2"
     sha256                               arm64_golden_gate: "02859879761ea8e1e4d039e43938e860b539c047c8348c5f0191898f67aed21d"
     sha256                               arm64_tahoe:       "d8adb7354a111d55e61c661379749d99cb6d0cbaac40b2552e471071cb38c1a6"
     sha256                               arm64_sequoia:     "ec2e956a9ceb21a8d27260db9b50c09e310aa5a061230ed52426d7e54f426ba3"
@@ -76,6 +77,8 @@ class GccAT12 < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # GCC will suffer build errors if forced to use a particular linker.
     ENV.delete "LD"
@@ -86,7 +89,8 @@ class GccAT12 < Formula
     #  - BRIG
     languages = %w[c c++ objc obj-c++ fortran]
 
-    pkgversion = "Homebrew GCC #{pkg_version} #{build.used_options*" "}".strip
+    build_options = build.used_options * " "
+    pkgversion = "Homebrew GCC #{pkg_version} #{build_options}".strip
 
     args = %W[
       --prefix=#{opt_prefix}

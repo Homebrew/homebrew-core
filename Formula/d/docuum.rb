@@ -1,16 +1,18 @@
 class Docuum < Formula
   desc "Perform least recently used (LRU) eviction of Docker images"
   homepage "https://github.com/stepchowfun/docuum"
-  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.3.tar.gz"
-  sha256 "678b5f949e8b4b84d72fbc82a04c203d42ddf8ce10e8201131b8c2b964cb224e"
+  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.5.tar.gz"
+  sha256 "4d63e74d5e1ca1c0c8a8b74d8e653368f7cc037007ce1299dd4a3242267aa479"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5ea72985b2b2b2d6fd355a002b0d437893dc87fc7fa4990a87bcc2b8c003f21b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26599a4f791ac3ce4307629716cd3f997d0098d02b43358960c8f7c589d4b4a4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eaf5a7981382fa0076c830a90d425f44e4df825ebad90c974385b675cbe66150"
-    sha256 cellar: :any,                 arm64_linux:       "b0f442e3ee000009f3a5d942528890f54f6a1ae84ff3b5ee9a241278e732c55e"
-    sha256 cellar: :any,                 x86_64_linux:      "c3727eaea41def05bf1171aace456996f07d8c0a77f25ef11dc36eaeabf47686"
+    rebuild 1
+    manifest_sha256 "2673beff82be276f82010216b0bbb177d7825bd52239b84f049cd41ce746bbf8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30fbb232fcb0a051ee8fb0c97640fd64df220ba32f0bc367d39eb8fb8b94a9fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50115aff27fe7c06e33770e38dc1c05b18b0d491e38579bc7de3de92ef76a345"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e22b394e58933a2b5bc053b65bca23fb5d491239dca5f65f70bcf0bcb98b5b1e"
+    sha256 cellar: :any,                 arm64_linux:       "7e784600c24866efe65705acc33e8319ff20a338e28cba2d93d6ee4b500f6daf"
+    sha256 cellar: :any,                 x86_64_linux:      "3f8b23261bb869e84960394f53981a4f653a8351590f98af6beb4316a58b7b49"
   end
 
   depends_on "rust" => :build
@@ -23,6 +25,7 @@ class Docuum < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/docuum.1"
   end
 
   # https://github.com/stepchowfun/docuum#configuring-your-operating-system-to-run-the-binary-as-a-daemon

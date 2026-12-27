@@ -1,17 +1,18 @@
 class Kubevpn < Formula
   desc "Offers a Cloud-Native Dev Environment that connects to your K8s cluster network"
   homepage "https://www.kubevpn.dev"
-  url "https://github.com/kubenetworks/kubevpn/archive/refs/tags/v2.12.1.tar.gz"
-  sha256 "14dcfcc16f363bb34af9d5c11b6bf9e181c4a4b481604eac6932c59515dd6f7c"
+  url "https://github.com/kubenetworks/kubevpn/archive/refs/tags/v2.14.1.tar.gz"
+  sha256 "78f8942e080a63cf9aaaa8756b125b858f48b692178266acc8bfb3466642860e"
   license "MIT"
   head "https://github.com/kubenetworks/kubevpn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7caa6f7d4c0a052b4f64645cf796a15126465ecdea8fb63eed706c2a037a20cd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be2c3cd30ed1b4fe31761ccfbf95927ef901b55ff4d15cdaba0e25bee4534645"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "739ed0688ad92ddb3f0fddbeedc2ae8803513a6a73bb5a61a0534ccc37db686f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7c9200b09ae7b14119be6336cee9af153c51642ae33fc90422ac7a2da1d236d0"
-    sha256 cellar: :any,                 x86_64_linux:      "dd261d1fcf31fcc8070e64f2db691b34182fd01445039bd5ef73d51d2c843618"
+    manifest_sha256 "ecfbba463efc88da299645a2546e14fcef8dbb8f9d7a46b7e1f7577fdf6beb9b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da85dadfce670a19217b369dbfbecc72c548b41ead88ba4847a55333613e0967"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0067706046ef5ca8df59bf925a45573f79429fe51476e35b2239b7270a12f125"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c2547540e4c840a91ccbf7ba470af8a65137165324ee029b63678d2e5badd7c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2613f738f1298f406e63b8816757dffa41647afce54132cae7d38a0665f63b48"
+    sha256 cellar: :any,                 x86_64_linux:      "69df159de78e604c504951ce572e0f24097c2131a88865e9b1c4d32fb1685ecd"
   end
 
   depends_on "go" => :build

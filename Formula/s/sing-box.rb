@@ -1,17 +1,18 @@
 class SingBox < Formula
   desc "Universal proxy platform"
   homepage "https://sing-box.sagernet.org"
-  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.4.tar.gz"
-  sha256 "0958ccd23b1ea9a141d715d15478b1e040fd04bcca19d8ff5529636b1b753e18"
+  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.11.tar.gz"
+  sha256 "908c737fe93e1c30c68ab3603cb0967db2b29f87027c072ca5fc26ca607336be"
   license "GPL-3.0-or-later"
   head "https://github.com/SagerNet/sing-box.git", branch: "testing"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db6f00ae1349bcfcce6320fd1f97b970f378efbe06b1dc977b6281e668ef83d6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b691c04cf8b6810a5a542e3d56f3523bc2572bac264e508fb6ebcf1ee28cb239"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2158055f2f9a71aa16e3899a7511a5eb8d99d8a79bc0ee075de9bee37db5ad96"
-    sha256 cellar: :any,                 arm64_linux:       "73121a57707a046a8a459253e6ef13ef787705a36b261c5a67e4d8176af70c13"
-    sha256 cellar: :any,                 x86_64_linux:      "1f0de4a7e86f79e6b04552a9a1e586de03d9d73c402667f6d54a092107c9479a"
+    manifest_sha256 "e4828558fc1aeca1125ac73b513b0a76ee9385658ba81959fe28e7d7161a07cd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "90aa01080e22a58e188c553429db59571af1d3a257ce55343dd1a3abac851f2e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "643a630efbce8224b11cd798469f6c26e8b8119e216e9d5ec009dca6fa30fa77"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a278465022ab3256774b0c4a8f080c4c0b92e13fb48686e6bdb5b2a07d520a3"
+    sha256 cellar: :any,                 arm64_linux:       "6928e10003b29b41a010482f9cc104251d0dfaf2d089bff4e2f516ab5623052b"
+    sha256 cellar: :any,                 x86_64_linux:      "741ebf280554f88c5c8fa63419a964bc0cf94b0d8fec387a629302f6643af8ac"
   end
 
   # TODO: unpin go@1.26 when sing-box supports go 1.27
@@ -31,13 +32,26 @@ class SingBox < Formula
 
   resource "cronet-go" do
     # Using git checkout for submodules
+    # Upstream pins a commit on the force-pushed `go` branch, so use the `main` commit it was built from
     url "https://github.com/sagernet/cronet-go.git",
-        revision: "0d28acc44093df24b2526dea3d6ffefd6b0a54f0"
-    version "0d28acc44093df24b2526dea3d6ffefd6b0a54f0"
+        revision: "e265295f7be0bc2209ec36078028667e6b9c217e"
+    version "e265295f7be0bc2209ec36078028667e6b9c217e"
 
     livecheck do
       url "https://raw.githubusercontent.com/SagerNet/sing-box/v#{LATEST_VERSION}/.github/CRONET_GO_VERSION"
       regex(/^\h+$/i)
+      strategy :page_match do |page, regex|
+        go_branch_commit = page[regex]
+        next if go_branch_commit.blank?
+
+        commits_url = "https://api.github.com/repos/sagernet/cronet-go/commits?sha=#{go_branch_commit}&per_page=5"
+        commits_page = Homebrew::Livecheck::Strategy.page_content(commits_url)[:content]
+        next if commits_page.blank?
+
+        JSON.parse(commits_page).each_cons(2).filter_map do |commit, parent|
+          parent["sha"] if commit.dig("commit", "message").start_with?("Build from ")
+        end
+      end
     end
 
     # Avoid downloading pre-built Clang. Based on Arch Linux patch, which is based on nixpkgs patch
@@ -51,8 +65,8 @@ class SingBox < Formula
 
   resource "gn" do
     url "https://gn.googlesource.com/gn.git",
-        revision: "3357c4f51b1a9e676378c695dd9c7e9911c35ee6"
-    version "3357c4f51b1a9e676378c695dd9c7e9911c35ee6"
+        revision: "150a9d6ba0aa7f407aa4feeabc5f03ce9aa7e04b"
+    version "150a9d6ba0aa7f407aa4feeabc5f03ce9aa7e04b"
 
     livecheck do
       url "https://raw.githubusercontent.com/SagerNet/sing-box/v#{LATEST_VERSION}/.github/CRONET_GO_VERSION"

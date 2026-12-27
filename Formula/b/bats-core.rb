@@ -12,6 +12,7 @@ class BatsCore < Formula
   end
 
   bottle do
+    manifest_sha256 "b215de8e4ecbd88f7f464d2176337f298e7386b412ca79a0a8b90cd03ed57173"
     sha256 cellar: :any_skip_relocation, all: "3ba6d697b92936bcf8730f783b6c49c13666e2d286ec7e7300d58c0dc35ac502"
   end
 

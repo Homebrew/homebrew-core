@@ -13,6 +13,7 @@ class Rubberband < Formula
   end
 
   bottle do
+    manifest_sha256 "6ccd746c4b8b928304c775005d09a20a67fcfdacaa4dffbed381750f87426fde"
     sha256 cellar: :any, arm64_golden_gate: "b46420de34fcd89568fc2e70c7abf02cffcde697ff5f862e79fbfe80a32dd0ae"
     sha256 cellar: :any, arm64_tahoe:       "65ba1e050a7368f043369932bfc493de4f33f9dda9f6863250960559b5bdf1d8"
     sha256 cellar: :any, arm64_sequoia:     "5ac29718f68b181de61e81dd42bc85cc74cb1fc4ed5fdca541a94224bc43feaa"
@@ -35,6 +36,8 @@ class Rubberband < Formula
     depends_on "ladspa-sdk"
     depends_on "vamp-plugin-sdk"
   end
+
+  deny_network_access!
 
   def install
     # `mathmisc.h` uses bare `size_t`, which newer libc++ no longer declares transitively

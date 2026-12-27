@@ -8,6 +8,7 @@ class JenkinsCli < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "8f60c7fbbbb38e0c0787fe76edb55fb8b42abb0a48cb40068442e09dc9da16b9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c85349d88837fe5265dcf262dcb2706b89d269493d3d95902a5513650e3636b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ff9e6197d69c4a7985cafc84070c77acac3fdff42bb3df03ffe95de4af87856e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ff9e6197d69c4a7985cafc84070c77acac3fdff42bb3df03ffe95de4af87856e"

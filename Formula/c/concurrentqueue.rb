@@ -9,6 +9,7 @@ class Concurrentqueue < Formula
   ]
 
   bottle do
+    manifest_sha256 "cdb6d450606bc2f1b4b2bf1efb71706d33932660b8af76df94cbaf7e06825681"
     sha256 cellar: :any_skip_relocation, all: "627800ae0b728b9f2064ac6ff8ffe1cd7c26d094a0bac6be9459ce48ebf666ca"
   end
 

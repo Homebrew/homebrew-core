@@ -1,8 +1,8 @@
 class Autotrace < Formula
   desc "Convert bitmap to vector graphics"
   homepage "https://autotrace.sourceforge.net/"
-  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.31.11.tar.gz"
-  sha256 "da595b49d2419ef7f771533f46710c92a0267e380b8ff8a4ca8b9f2f41a76093"
+  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.50.0.tar.gz"
+  sha256 "7637ab581952d2075adb53eb36676de010e4c4198641897e206868dc775d6a24"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   head "https://github.com/autotrace/autotrace.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Autotrace < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "81a33f0be76186e8d6ed2c6533a0e502d9f9747ec69424958b7fed2c51349a09"
-    sha256 cellar: :any, arm64_tahoe:       "70726ee0cc68faf87b08106363a0d89b7a82184916ba6806139f4d8fbbf86bf0"
-    sha256 cellar: :any, arm64_sequoia:     "239cf73c61aa90bc71a7581d470aad88b5aead2c6e459217807b859af999af3e"
-    sha256               arm64_linux:       "8a71cfd4c2cf335753439f535056b5e62dcb01a3905af6cab63b47ce66fbba75"
-    sha256               x86_64_linux:      "b7d2b7ca67f69ce83f9b3c9cfb28644e1453d911d382c10b1110cbba53ebb69f"
+    manifest_sha256 "098a7ee7f6cc162039426de39e8461963b695dad78237c228375d860efe88fb1"
+    sha256 cellar: :any, arm64_golden_gate: "61598b0c2cb922d2bdad0e8aa7c0dc16ba37d1d4a5c8ce932adafbb51ba6e5e7"
+    sha256 cellar: :any, arm64_tahoe:       "edd64b69f71ec056b2d26e3bfba4c7bba894d0dc5621c8b68b674f787b0dee34"
+    sha256 cellar: :any, arm64_sequoia:     "31ca526d5527d407fcd16c6bdbe2aed98171d51983d881a3fc1a4d9e30ad321d"
+    sha256               arm64_linux:       "d27d50fbe243c6e8d88e1d360d792ce048f75927cf3f48ab516dbab778df3edc"
+    sha256               x86_64_linux:      "53c734adbf865face5e9c2295d2f6f57c5a9c48c5789bc1436484efe812fe724"
   end
 
   depends_on "autoconf" => :build
@@ -42,10 +43,12 @@ class Autotrace < Formula
     depends_on "libomp"
     depends_on "libtool"
     depends_on "little-cms2"
+    depends_on "zstd"
   end
 
   on_linux do
     depends_on "perl-xml-parser" => :build
+    depends_on "zlib-ng-compat"
   end
 
   deny_network_access!

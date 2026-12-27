@@ -6,6 +6,7 @@ class Fantom < Formula
   license "AFL-3.0"
 
   bottle do
+    manifest_sha256 "818ceebce9da360a1633fc708087fdfa8ec82b0161e1d15e6d636f1ef7e0e897"
     sha256 cellar: :any_skip_relocation, all: "ec9cca9253500e263f652274c2af0ee21c19018dbd87aa6dd2ab1eec996e84b4"
   end
 
@@ -13,6 +14,8 @@ class Fantom < Formula
 
   conflicts_with "flux", because: "both install `flux` binaries"
   conflicts_with "fluxcd", because: "both install `flux` binaries"
+
+  deny_network_access!
 
   def install
     rm(Dir["bin/*.exe", "bin/*.dll", "lib/dotnet/*"])

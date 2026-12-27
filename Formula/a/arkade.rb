@@ -1,8 +1,8 @@
 class Arkade < Formula
   desc "Open Source Kubernetes Marketplace"
   homepage "https://blog.alexellis.io/kubernetes-marketplace-two-year-update/"
-  url "https://github.com/alexellis/arkade/archive/refs/tags/0.12.1.tar.gz"
-  sha256 "bc05e6afe19aa7d2cc15ede42624d0379a5a98aaa30d63e4f98f7ad1457b6738"
+  url "https://github.com/alexellis/arkade/archive/refs/tags/0.12.3.tar.gz"
+  sha256 "9508475aa14ea78ed2d7159113e54d4d9318f4031a848d52c8633680548c11d2"
   license "MIT"
   head "https://github.com/alexellis/arkade.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Arkade < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ec63bb818d25e96d4111424d65082a5e0bbbd4b5d9f292732864aa5b721cbedd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec63bb818d25e96d4111424d65082a5e0bbbd4b5d9f292732864aa5b721cbedd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec63bb818d25e96d4111424d65082a5e0bbbd4b5d9f292732864aa5b721cbedd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "18597187169509ced7b37051774434928bf14c530813bfb1d65025a53d551a44"
-    sha256 cellar: :any,                 x86_64_linux:      "1fb2142a10e714809a757817adab55cc19745892dab32aa405d6c858fae55d8a"
+    manifest_sha256 "9cb0b9aec642f4e4cb01677bdd57370ea686dc9aa974c7a2b7c7ec49ae1edab5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f592d52106a11621564c9705bbf547b1e7258a757a8456074916416d447c09b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f592d52106a11621564c9705bbf547b1e7258a757a8456074916416d447c09b9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f592d52106a11621564c9705bbf547b1e7258a757a8456074916416d447c09b9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9e7be50d7eab2178807628f94bc0a560d8e06667141874556a533a947bdc5195"
+    sha256 cellar: :any,                 x86_64_linux:      "2c09f9a31265aa0e1cbeeb93ff34873978191c9c4aa1c3fb7021530db49684db"
   end
 
   depends_on "go" => :build

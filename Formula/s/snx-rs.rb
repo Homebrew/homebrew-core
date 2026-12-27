@@ -1,17 +1,18 @@
 class SnxRs < Formula
   desc "Open-source client for Check Point VPN tunnels"
   homepage "https://github.com/ancwrd1/snx-rs"
-  url "https://github.com/ancwrd1/snx-rs/archive/refs/tags/v6.7.0.tar.gz"
-  sha256 "5aaa03284d696e5b2f503a337645094cd17fa7b6ee7ffca4ecf9f78289431015"
+  url "https://github.com/ancwrd1/snx-rs/archive/refs/tags/v6.9.1.tar.gz"
+  sha256 "c17ccc95ce5a186d809ab9224c76e7f811fc84b45ac035865b5e1fbbf7592561"
   license "AGPL-3.0-only"
   head "https://github.com/ancwrd1/snx-rs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "1b6e2806b3f4f2894e63908ff150ad65048b7471626cc82bd40995f30c44d78d"
-    sha256 cellar: :any, arm64_tahoe:       "40dd6b4dcc24e0a90059463274ca92a694c150cd98690297192cac5f2889345c"
-    sha256 cellar: :any, arm64_sequoia:     "15721c484458f1f3c73f0f965140cff6a978d26b2c911c56f5c66de0f70fa97c"
-    sha256 cellar: :any, arm64_linux:       "9df433267b7349e9f055dcccd4bfd869ea9580a39d0f770f93a55ea56f298d2d"
-    sha256 cellar: :any, x86_64_linux:      "9b56154b17b8baaa3fcd18ec8d4fbf7280056302135656b837c61bfc29a33967"
+    manifest_sha256 "d13b162ede5be043cd59492d3c06c84e0cc290cfda8303d77fed9ad9718dba82"
+    sha256 cellar: :any, arm64_golden_gate: "041e347e6655ffb5d3f05ab9db85e1983618bf8b3a6b13f5b3c0aecc62b6807c"
+    sha256 cellar: :any, arm64_tahoe:       "2ad13001166689fe0b11a51f6d50375099357df0e0b47b2ed2eec6fc3ecac2fc"
+    sha256 cellar: :any, arm64_sequoia:     "ac90e021c5f7eedecc7bc81c661b452ce6ec3b642d6d8c28fca6eb21b53616ad"
+    sha256 cellar: :any, arm64_linux:       "b7b91c2aa388a3ce5052714ed8a981a444a3a8ffa1b3277b9df943a4d185a3cd"
+    sha256 cellar: :any, x86_64_linux:      "6384b3d8cf4f1e58e594de915c85bd008e55d7555d359fa5fd8117d56a420ac1"
   end
 
   depends_on "pkgconf" => :build

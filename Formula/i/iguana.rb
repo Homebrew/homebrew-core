@@ -8,10 +8,13 @@ class Iguana < Formula
   head "https://github.com/qicosmos/iguana.git", branch: "master"
 
   bottle do
+    manifest_sha256 "94a0533de6161fbfa8764ff2df7e9750439814b3b485312236df25a9944f7d96"
     sha256 cellar: :any_skip_relocation, all: "647bd296c4d028e746df79db3049226d6c0bf72cdb0e9869bc0f7d7275d5788e"
   end
 
   depends_on "frozen"
+
+  deny_network_access!
 
   def install
     include.install "iguana"

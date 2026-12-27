@@ -12,6 +12,7 @@ class Ghalint < Formula
   end
 
   bottle do
+    manifest_sha256 "a4b35012283157999b8499a962c2085fab6e5defec58db30c40266d33fad7c01"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "560814b4fbcc5a4fad30663658cd85cf9147095afa155a63f63d5f3f7f09259e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "560814b4fbcc5a4fad30663658cd85cf9147095afa155a63f63d5f3f7f09259e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "560814b4fbcc5a4fad30663658cd85cf9147095afa155a63f63d5f3f7f09259e"

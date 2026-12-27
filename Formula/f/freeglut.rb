@@ -8,6 +8,7 @@ class Freeglut < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "73501c12eb8a80a83175d08dc8bd84c068fd629ac7402a16eca1be188f82d496"
     sha256 cellar: :any, arm64_golden_gate: "df76f97416453a3a908bd1344e54f6ed98edb12c70d2eaa5953f52cf31d2602d"
     sha256 cellar: :any, arm64_tahoe:       "0f211e5010be3c1e5d5b9eb61f574558fba876456385cc822db183cf67c8c3c6"
     sha256 cellar: :any, arm64_sequoia:     "b83d33f198634143226f771055570cf99ca9893eade73ff1ec798bd953c55a60"
@@ -40,7 +41,7 @@ class Freeglut < Formula
     args = %W[
       -DFREEGLUT_BUILD_DEMOS=OFF
       -DOPENGL_INCLUDE_DIR=#{formula_opt_include("mesa")}
-      -DOPENGL_gl_LIBRARY=#{formula_opt_lib("mesa")/shared_library("libGL")}
+      -DOPENGL_gl_LIBRARY=#{formula_opt_lib("mesa")}/#{shared_library("libGL")}
     ]
     # Prevent CMake from discarding RPATH to mesa.
     # TODO: Should drop this when we introduce `libglvnd`

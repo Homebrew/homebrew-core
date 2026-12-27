@@ -1,8 +1,8 @@
 class Stackql < Formula
   desc "SQL interface for arbitrary resources with full CRUD support"
   homepage "https://stackql.io/"
-  url "https://github.com/stackql/stackql/archive/refs/tags/v1.0.888.tar.gz"
-  sha256 "69007fa7a2b2e742c26e671a668d7f56e6ba039d0301488092b5080132f129c5"
+  url "https://github.com/stackql/stackql/archive/refs/tags/v1.2.1139.tar.gz"
+  sha256 "3e2f53f210391d993f68e0138a9214e2587352ff05d57d311f7d8c37928fe5a3"
   license "MIT"
   head "https://github.com/stackql/stackql.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Stackql < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b79e953fe2a8f4f7ced6ff750f25fc187b8ac7eaa1296c4b92c2f7ecd4e42f60"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b79e953fe2a8f4f7ced6ff750f25fc187b8ac7eaa1296c4b92c2f7ecd4e42f60"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b79e953fe2a8f4f7ced6ff750f25fc187b8ac7eaa1296c4b92c2f7ecd4e42f60"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2b441dda86b95000ce070b75cb258264ed0f75aaf93d1d891a39afdbb50ccaa5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "337e17cadbc6ad57477f652db0bfd28b12e27731c9dcb7674fb075975b030429"
+    manifest_sha256 "ae8b297c2b724c95329ad4d12a3ad9d7f8df116009867c775ebced233eb26675"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b18eaa0593545b93709895f4e8b61d393e3954a60ab8cb56eac62ebd92663753"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b18eaa0593545b93709895f4e8b61d393e3954a60ab8cb56eac62ebd92663753"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b18eaa0593545b93709895f4e8b61d393e3954a60ab8cb56eac62ebd92663753"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7061aff23e81c78b67eba2d2b01074628472ebb36471bcfc0ed87ac6410275ee"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e61bf97c62aa0e06ec2c255d8a4d43d5727a774c014c0e0c38688d1f0de4c5db"
   end
 
   depends_on "go" => :build

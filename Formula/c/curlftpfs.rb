@@ -8,6 +8,7 @@ class Curlftpfs < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "b04d18bb04c82a8dd806019ec70abb8db06517ead6b763418fa2e8b634af99fe"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "97a66714ee7e858341e1605187e7e3990dbca8c065735aa24430e976d2899648"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "8a22354132db88625d88108d012df48264971d6afb561c6cbc348267d27b819e"
   end
@@ -24,6 +25,8 @@ class Curlftpfs < Formula
   depends_on "glib"
   depends_on "libfuse@2"
   depends_on :linux # on macOS, requires closed-source macFUSE
+
+  deny_network_access!
 
   def install
     ENV.append "CPPFLAGS", "-D__off_t=off_t"

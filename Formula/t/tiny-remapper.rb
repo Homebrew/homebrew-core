@@ -11,6 +11,7 @@ class TinyRemapper < Formula
   end
 
   bottle do
+    manifest_sha256 "c5aa47b0068c0eb6922daf27cbef2b8848313b240688f7479eae3a4d97c2def2"
     sha256 cellar: :any_skip_relocation, all: "8137195f809c8c06fdb9e70153728cebaf0755f4cc426ecfadbd10812531f4cc"
   end
 
@@ -22,6 +23,8 @@ class TinyRemapper < Formula
   def openjdk
     Formula["openjdk@25"]
   end
+
+  deny_network_access!
 
   def install
     libexec.install "tiny-remapper-#{version}-fat.jar"

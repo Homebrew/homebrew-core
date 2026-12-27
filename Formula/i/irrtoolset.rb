@@ -13,6 +13,7 @@ class Irrtoolset < Formula
   end
 
   bottle do
+    manifest_sha256 "6a48395bf0d95e3ba651ce18cd36d04f62a934adb8de1cb2d1e4b5b18ed4f059"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2a3016dca46266d393c405e6d9d5892bfe26b2fc225f298720abaf030303c42"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb7536136362e5471a79b098bbe9004b69696ec161b68e89f4e5fae18a1ad2ec"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c8f841c2b1f1181dfd110bb27a4d374ff43d204bda34a871aa260bd8c67c7e43"
@@ -27,6 +28,11 @@ class Irrtoolset < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "764470b02f51abbb9c5a21cb574bb11b226213478829953fd5d115b45e6e1f46"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "b03e7fcf28c8481e33209b35b08bac6d1293240ea1f7d71714c3bce19ee98b88"
   end
+
+  # Upstream recommends `bgpq4` as a replacement
+  # https://github.com/irrtoolset/irrtoolset/blob/master/README.md#summary
+  deprecate! date: "2026-12-22", because: :repo_archived, replacement_formula: "bgpq4"
+  disable! date: "2027-12-22", because: :repo_archived, replacement_formula: "bgpq4"
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build

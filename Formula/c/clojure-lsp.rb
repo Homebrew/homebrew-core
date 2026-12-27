@@ -14,10 +14,13 @@ class ClojureLsp < Formula
   end
 
   bottle do
+    manifest_sha256 "dc6cb6c5df5318917ea3cd799fdcd0db37b7feab874d9d7453fc8bbb95f6f528"
     sha256 cellar: :any_skip_relocation, all: "b46a4eebabbadf8190dd4cda4f22b81ce9d36d2da1d0878daa4560e354b510d9"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "clojure-lsp-standalone.jar"

@@ -12,6 +12,7 @@ class Jaguar < Formula
   end
 
   bottle do
+    manifest_sha256 "e7982429dd8f3d0b0fd5598b172f54602de6d3cbbb053d07a5ae8ea5a959ff6e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6af74950badc64f04f8b664f2e08279b2df6890048688595ec0a1dd6b6697237"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6af74950badc64f04f8b664f2e08279b2df6890048688595ec0a1dd6b6697237"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6af74950badc64f04f8b664f2e08279b2df6890048688595ec0a1dd6b6697237"

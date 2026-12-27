@@ -1,8 +1,8 @@
 class Logstash < Formula
   desc "Tool for managing events and logs"
   homepage "https://www.elastic.co/products/logstash"
-  url "https://github.com/elastic/logstash/archive/refs/tags/v9.5.6.tar.gz"
-  sha256 "13511434181f0c048411d23d5cf1409122df2eb643daf3a2c4c76db8d89eebe1"
+  url "https://github.com/elastic/logstash/archive/refs/tags/v9.6.0.tar.gz"
+  sha256 "ce24c276c17440e77d0942819a3bd1692050d7ba3aa37d7edae96282d8a73728"
   license "Apache-2.0"
   version_scheme 1
   head "https://github.com/elastic/logstash.git", branch: "main"
@@ -13,17 +13,20 @@ class Logstash < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "36017c2346cdc4a232a6c0b41cdfc8536162d3c9d06a90664c48106adeb0d107"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c403c863d6e3b6257bdf53cdfdd8a2dc4ac5e5974901878f5cbe22c17779f62"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "631a36ed6cb578eb36cf62abf7e2d7fac78d8881f59d6b6a40dca664e99d9434"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6b6dc6bc0b218955958c60c75d27f07b4b9df37e68094cfe26785d18460b75c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b3244d108bffcd94ef5e7b03207242d9e7e470703a0c2eaa5b224d829f29353d"
+    manifest_sha256 "aeddfd06b974af3048359ffc49c336c60dca531767de39b13f1ad383451f2275"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "136640471d8d9e4256da3cd15bc636c4f0b162788f5b55bcdbe3ebb4a640a6bb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee39134c081cadc1fa424e1b914458f74d107d9dcc5e3f8564e587ba112012c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e81bd7cbbf515dc1b16a57be025a5e595de183552b3b98227eaf7dfe5ac69c5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1ab7215166f9cbfc1520dcccb7a544ebcf6bffd91246f213895add4a3c662774"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d4bfc73b63b51ccf2639b6d2449d558d95f659f83f523dfb5ed590b528402010"
   end
 
   depends_on "gradle@8" => :build # gradle 9 support issue, https://github.com/elastic/logstash/issues/16641
   depends_on "openjdk@21"
 
   uses_from_macos "ruby" => :build
+
+  allow_network_access! [:build, :test]
 
   def install
     # remove non open source files

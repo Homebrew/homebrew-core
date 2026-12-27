@@ -11,6 +11,7 @@ class Fifechan < Formula
   end
 
   bottle do
+    manifest_sha256 "248d8c2188b75ddb2b952583c89aeb5a4aea7dbee8a9a2d99ec6354c40cb8f1f"
     sha256 cellar: :any,                 arm64_golden_gate: "23616abe77815f0f02cf42f5a06353f47618925e22e13cd25afa1f72f271718f"
     sha256 cellar: :any,                 arm64_tahoe:       "d2fe502b6de6f822f394a4287b0579c50c4bccc81d8b0d44753e111dea35d3ac"
     sha256 cellar: :any,                 arm64_sequoia:     "3c4ca83c13a2952eca7fa7aa5d18df1b572413fa7ab1972cf95f2aebb9a99c6d"

@@ -1,18 +1,19 @@
 class Httpd < Formula
   desc "Apache HTTP server"
   homepage "https://httpd.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=httpd/httpd-2.4.71.tar.bz2"
-  mirror "https://downloads.apache.org/httpd/httpd-2.4.71.tar.bz2"
-  sha256 "2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62"
+  url "https://www.apache.org/dyn/closer.lua?path=httpd/httpd-2.4.72.tar.bz2"
+  mirror "https://downloads.apache.org/httpd/httpd-2.4.72.tar.bz2"
+  sha256 "da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 arm64_golden_gate: "1960622bcc500aa4c7e8cc10d1ad12b3c9092aa1ae9a742b2a971fa60c513ed0"
-    sha256 arm64_tahoe:       "25332dee39649e12296e23467ab7c1397e5b967e32afe41e367ebbb9e482f395"
-    sha256 arm64_sequoia:     "70473f73fa318bc75e30fe319306b8790ee31404f844fd4947a0dbd9bb2d6e13"
-    sha256 arm64_linux:       "44d76557509648a8e81a08b3f81d719452fcd75607ba7782a04ee84b930c4bbc"
-    sha256 x86_64_linux:      "05f7da1afe4e495e34834fef6d046e7f1bbc0ae10222661af15d7216a964cb39"
+    manifest_sha256 "b710d2c61e91badb2a8ab89521f89984ad32d9263e620058efbde994bbf92e9b"
+    sha256 arm64_golden_gate: "f39204e1dfcd5123a8e93cf0a445c78d0daff760845d809b54cd3a24fcfcdbc9"
+    sha256 arm64_tahoe:       "e0e3dfe44c37913859aa283720d3ecf1e800a04c8ed385a3c25b681f1ebea851"
+    sha256 arm64_sequoia:     "f159d8f8b625e9512d1b5712f399ea72aebdbfcdc43c7c9576bf4404868fca29"
+    sha256 arm64_linux:       "a15fb73a3461b5b896dc013d69982e2df8e41a7ee43278c857d53ba118d8ca87"
+    sha256 x86_64_linux:      "99325310cbb30ed087878545f42f6e3fc853e7d1abfe364b6cfe02190f80f9a2"
   end
 
   depends_on "apr"
@@ -30,8 +31,6 @@ class Httpd < Formula
   end
 
   allow_network_access! :test
-
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
 
   def install
     # fixup prefix references in favour of opt_prefix references
@@ -55,13 +54,15 @@ class Httpd < Formula
     end
 
     if OS.mac?
-      libxml2 = "#{MacOS.sdk_for_formula(self).path}/usr"
-      zlib = "#{MacOS.sdk_for_formula(self).path}/usr"
+      sdk_usr = MacOS.sdk_for_formula(self).path/"usr"
+      libxml2 = sdk_usr
+      zlib = sdk_usr
     else
       libxml2 = formula_opt_prefix("libxml2")
       zlib = formula_opt_prefix("zlib-ng-compat")
     end
 
+    openssl_prefix = dep("openssl").opt_prefix
     system "./configure", "--enable-layout=Slackware-FHS",
                           "--prefix=#{prefix}",
                           "--sbindir=#{bin}",
@@ -85,7 +86,7 @@ class Httpd < Formula
                           "--with-libxml2=#{libxml2}",
                           "--with-mpm=prefork",
                           "--with-nghttp2=#{formula_opt_prefix("libnghttp2")}",
-                          "--with-ssl=#{formula_opt_prefix(openssl)}",
+                          "--with-ssl=#{openssl_prefix}",
                           "--with-pcre=#{formula_opt_prefix("pcre2")}/bin/pcre2-config",
                           "--with-z=#{zlib}",
                           "--disable-lua",
@@ -152,34 +153,29 @@ class Httpd < Formula
     assert_path_exists lib/"httpd/modules/mod_proxy_html.so"
     assert_path_exists lib/"httpd/modules/mod_xml2enc.so"
 
-    begin
-      port = free_port
+    port = free_port
 
-      expected_output = "Hello world!"
-      (testpath/"index.html").write expected_output
-      (testpath/"httpd.conf").write <<~EOS
-        Listen #{port}
-        ServerName localhost:#{port}
-        DocumentRoot "#{testpath}"
-        ErrorLog "#{testpath}/httpd-error.log"
-        PidFile "#{testpath}/httpd.pid"
-        LoadModule authz_core_module #{lib}/httpd/modules/mod_authz_core.so
-        LoadModule unixd_module #{lib}/httpd/modules/mod_unixd.so
-        LoadModule dir_module #{lib}/httpd/modules/mod_dir.so
-        LoadModule mpm_prefork_module #{lib}/httpd/modules/mod_mpm_prefork.so
-      EOS
+    expected_output = "Hello world!"
+    (testpath/"index.html").write expected_output
+    (testpath/"httpd.conf").write <<~EOS
+      Listen #{port}
+      ServerName localhost:#{port}
+      DocumentRoot "#{testpath}"
+      ErrorLog "#{testpath}/httpd-error.log"
+      PidFile "#{testpath}/httpd.pid"
+      LoadModule authz_core_module #{lib}/httpd/modules/mod_authz_core.so
+      LoadModule unixd_module #{lib}/httpd/modules/mod_unixd.so
+      LoadModule dir_module #{lib}/httpd/modules/mod_dir.so
+      LoadModule mpm_prefork_module #{lib}/httpd/modules/mod_mpm_prefork.so
+    EOS
 
-      pid = spawn bin/"httpd", "-X", "-f", testpath/"httpd.conf"
-
+    with_test_process(bin/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 3
 
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-
-      # Check that `apxs` can find `apu-1-config`.
-      system bin/"apxs", "-q", "APU_CONFIG"
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
+
+    # Check that `apxs` can find `apu-1-config`.
+    system bin/"apxs", "-q", "APU_CONFIG"
   end
 end

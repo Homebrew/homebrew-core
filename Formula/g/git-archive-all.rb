@@ -9,10 +9,13 @@ class GitArchiveAll < Formula
   head "https://github.com/Kentzo/git-archive-all.git", branch: "master"
 
   bottle do
+    manifest_sha256 "1228c24970b741ff39ca34b585be25b751d92eb72d40d5652d0f6050aa4955bd"
     sha256 cellar: :any_skip_relocation, all: "ce36b7566f6ac6ca8c4b175dfd97a2c205d61cb4920f53177f16139c9286d189"
   end
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "git_archive_all.py"

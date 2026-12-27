@@ -1,8 +1,8 @@
 class SoxNg < Formula
   desc "Sound eXchange NG"
   homepage "https://codeberg.org/sox_ng/sox_ng"
-  url "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-14.9.0/sox_ng-14.9.0.tar.gz"
-  sha256 "221c59acccc55946170f5ea49968930584a2672cf3217d03dff2627bf3270502"
+  url "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-14.9.0.2/sox_ng-14.9.0.2.tar.gz"
+  sha256 "f78eba14ef4efb2f10cdf9bfff3ea6bc192f34879881a4baa5158dc89d0a8d58"
   license "GPL-2.0-only"
   compatibility_version 1
   head "https://codeberg.org/sox_ng/sox_ng.git", branch: "main"
@@ -13,11 +13,12 @@ class SoxNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "5e1af1240f3684cb15f4b6cc622fda12f7e7321bf575892d58ef1515f7664b9d"
-    sha256 cellar: :any, arm64_tahoe:       "d05f9a2ae7d519f4f2907a6f608bf58207861940f96a5650b2a71398d1dc1300"
-    sha256 cellar: :any, arm64_sequoia:     "5b328355af410375db1902a87aea45cab8432bc93b35d3fa77491c43e717f1aa"
-    sha256 cellar: :any, arm64_linux:       "f23079ed79bdf162ba36d71b6b32ddd6696dd1d70972640f76badbd96fe3ebe5"
-    sha256 cellar: :any, x86_64_linux:      "b4891e0296aabe1d95fbb0e9f74e0d147ca3af88b0aeeebd143ecc3090fdc842"
+    manifest_sha256 "593ccfd64dfb2505fbaf989cd7713e1e770a7def3b5e68c47a88940c5fd5d00d"
+    sha256 cellar: :any, arm64_golden_gate: "72bc3bf87076059d24b393cdc2f6e1cc15d3c643f4264dea04f1d5827388d38c"
+    sha256 cellar: :any, arm64_tahoe:       "8d7073332f29900620f866f2a3471b477aad071a9d2a07f7355c82aedd6536e6"
+    sha256 cellar: :any, arm64_sequoia:     "9b7b2124830b333d4036c6c8aa53cc33a22aaf76070a6c515c2d63c06e06e252"
+    sha256 cellar: :any, arm64_linux:       "1aa3d82b91d3d82b817018e43a4523f5f3f1ee6912048bd54e24be17d5211110"
+    sha256 cellar: :any, x86_64_linux:      "afdd71599bf31869c9a035d65524429c6d438c79d7ea33aae4767c6d68a16ee4"
   end
 
   depends_on "pkgconf" => :build

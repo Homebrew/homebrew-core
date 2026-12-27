@@ -2,17 +2,18 @@ class Kubevela < Formula
   desc "Application Platform based on Kubernetes and Open Application Model"
   homepage "https://kubevela.io"
   url "https://github.com/kubevela/kubevela.git",
-      tag:      "v1.11.1",
-      revision: "6552be81df471e35a612a5a0b3f38e5d6f944b02"
+      tag:      "v1.12.0",
+      revision: "f922d57910adbcdb26c9bdb4fc8faae0ea6ae5af"
   license "Apache-2.0"
   head "https://github.com/kubevela/kubevela.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ffd54135fa6fe6559de26f27bdc9a6359762a3589429a2bf90a55ca6b60c12c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9ffd54135fa6fe6559de26f27bdc9a6359762a3589429a2bf90a55ca6b60c12c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9ffd54135fa6fe6559de26f27bdc9a6359762a3589429a2bf90a55ca6b60c12c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "66fc7077f89a6d81b8807a80ef3a7d81ae28336fd465b981bc09ba244c291958"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c23706aade08b2dff6ceb27f2bab88d422b5971a008fcfc017a255a0c3e5490a"
+    manifest_sha256 "7d4a32f89c8781f3f14ecd5fbfe7bfacca2b420038534d861349e710cb5472e3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "605fceff6ecd208e902c3f304f9437d845173ff75c59255907dba5304d7bfaf8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "605fceff6ecd208e902c3f304f9437d845173ff75c59255907dba5304d7bfaf8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "605fceff6ecd208e902c3f304f9437d845173ff75c59255907dba5304d7bfaf8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a99a9ca2b9630386a59f678ecbdeafb2d2763ee7c464b04e9407d22abdb58d0c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c73ce61edf1f28bfd1f459179c1d536767715e23ccdf900da7b0a1b74ea3b5dc"
   end
 
   depends_on "go" => :build

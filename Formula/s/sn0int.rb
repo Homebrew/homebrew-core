@@ -6,6 +6,7 @@ class Sn0int < Formula
   license "GPL-3.0-or-later"
 
   bottle do
+    manifest_sha256 "5dc430dee51bc35878220ac680fbed830dc9d8ba58eced8d880f05ea0b397a42"
     sha256 cellar: :any,                 arm64_golden_gate: "ac7a13e381d458b65acc20420e7f9c91c457f7d737f2acd20f34bc37471879c8"
     sha256 cellar: :any,                 arm64_tahoe:       "1118ce08023c035b3b612fb228f0cd9054f47e29e96ed42a4253e5ea6ab92060"
     sha256 cellar: :any,                 arm64_sequoia:     "a547abaa3d17a2f4cae9faddc776c31076e73d6444d8e44eed29db9a7b702d51"

@@ -8,6 +8,7 @@ class UtilMacros < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "29fadaf36f9a7f3558e3c32c4300d8cb1724678397e87745dd14625b7663e382"
     sha256 cellar: :any_skip_relocation, all: "1667d87ebab1bae1e48e9ef068534059be1bc7398cea4a39de35cb850109bd79"
   end
 

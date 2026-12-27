@@ -7,6 +7,7 @@ class Kind < Formula
   head "https://github.com/kubernetes-sigs/kind.git", branch: "main"
 
   bottle do
+    manifest_sha256 "c2539a63e32ade7f30f8bf1e3a2dc87c521f2000e0d0ab527064a5a15c8feb33"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46bb165d45da3455acebc0492b9bdfc633d516bf7069ea85fe5ddda965d48ac3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c9b4ede94b65b91d21dfc0517904a4e3ffea3e37be47289b1178bb9c7aac916"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c9b4ede94b65b91d21dfc0517904a4e3ffea3e37be47289b1178bb9c7aac916"

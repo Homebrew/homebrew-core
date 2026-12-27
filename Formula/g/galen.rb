@@ -8,10 +8,13 @@ class Galen < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "b2a7f64e98f1f9ad84c5001f23176ee608095db09104d19106f0421b0918d9e2"
     sha256 cellar: :any_skip_relocation, all: "1a79c5f2fde4af91e79d29b711b7966e63c07c0d59f97ad4845cd49bac3e54d8"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "galen.jar"

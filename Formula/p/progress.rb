@@ -7,6 +7,7 @@ class Progress < Formula
   head "https://github.com/Xfennec/progress.git", branch: "master"
 
   bottle do
+    manifest_sha256 "ef5a5c630c61858603510c4c44d805e248302012636bd60967bfb203e4405181"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f9c59d0de9db8cbb2b99f37ccf0c5f0010e2228799951681908cf4006f0b061f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c2f2b8662edb63080b92379916d9a3baf7e79147bdcaac1e5ce734d883eb20a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f661615f320a4ac93f492d247054c8e244b2a234f37b3a7d7852f2b4541ab927"
@@ -23,19 +24,17 @@ class Progress < Formula
   depends_on "pkgconf" => :build
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
   end
 
   test do
-    pid = spawn "/bin/dd", "if=/dev/urandom", "of=foo", "bs=512", "count=1048576"
-    sleep 1
-    begin
+    with_test_process("/bin/dd", "if=/dev/urandom", "of=foo", "bs=512", "count=1048576", signal: "KILL") do
+      sleep 1
       assert_match "dd", shell_output(bin/"progress")
-    ensure
-      Process.kill 9, pid
-      Process.wait pid
-      rm "foo"
     end
+    rm "foo"
   end
 end

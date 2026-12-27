@@ -7,6 +7,7 @@ class Iodine < Formula
   head "https://github.com/yarrick/iodine.git", branch: "master"
 
   bottle do
+    manifest_sha256 "aa182d189a6e5d904d36b8e5140fe04189357249d8ba9aeb07d806dc02f186da"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fe4405a1a0581ad167dde750fa8d10563247b95a6b939715c950328f7695c2b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3dfbdd4a60cd1e1b8fd1b40690e70ef559a39602c1e7f5b098746ebe1704842"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f48b20fbb015a1e342b58a61b2296298cf44c5a8508c8330ebde7238a5f164ba"
@@ -21,6 +22,8 @@ class Iodine < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

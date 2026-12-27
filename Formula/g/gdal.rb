@@ -1,10 +1,10 @@
 class Gdal < Formula
   desc "Geospatial Data Abstraction Library"
   homepage "https://gdal.org/en/stable/"
-  url "https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.gz"
-  sha256 "5e0c388d83da2d686cc00a40272882432cdb54edff43d4af173e532844a0a0ea"
+  url "https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.gz"
+  sha256 "5322358853bffd5d62f1123cfffb54197cfef71fb750fc5b5d549ad795f005ca"
   license "MIT"
-  revision 7
+  revision 1
   compatibility_version 2
 
   livecheck do
@@ -13,11 +13,12 @@ class Gdal < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "679a8015e90480dec96876b25cb17388f2339ee45c5b22f04e6f664cc3ab7046"
-    sha256 arm64_tahoe:       "911f155bd8c2599f6dd986e1ec681f9eac66ab16276b20276358cea4de62d9b4"
-    sha256 arm64_sequoia:     "87bdf577304f6fd7280dcb12ac83931998ba98c9b6934b7aa3d4ce4105e6b306"
-    sha256 arm64_linux:       "264bb1627b53cbd622c58a021e159800bda28acc289798c0ddbafdd61a3da7be"
-    sha256 x86_64_linux:      "546593d0de0869a8a64a02a512e8711386b2ec9451f3db6e6128d48fbdf582fe"
+    manifest_sha256 "68a8146cc7e203a731bbd1b04f44efa86cea704a19a76eb56283e08314c14466"
+    sha256 arm64_golden_gate: "3a72b1cd222133ede83f7ee40c8084a1d501b0f0ec3c501882ee5b4027b86603"
+    sha256 arm64_tahoe:       "bca3f6a18f4af56583b2c3738f878fb4279411b85ecbf4d4b68db7663db81993"
+    sha256 arm64_sequoia:     "c233139bd69bb16ac985bb759d2036c7a113102835097601f8325e7ef788121d"
+    sha256 arm64_linux:       "00b5e563a84a426400cd9b083b0b31e74ca4952c353caa8d9048a2034fa56fd3"
+    sha256 x86_64_linux:      "be209186571743d6324d05709e59e435580aa477c05c74c65427d179e33f0cd1"
   end
 
   head do
@@ -98,6 +99,8 @@ class Gdal < Formula
     resolves "https://github.com/OSGeo/gdal/pull/15042"
   end
 
+  deny_network_access!
+
   def install
     site_packages = prefix/Language::Python.site_packages(python3)
     # Work around Homebrew's "prefix scheme" patch which causes non-pip installs
@@ -108,7 +111,8 @@ class Gdal < Formula
 
     osgeo_ext = site_packages/"osgeo"
     rpaths = [rpath, rpath(source: osgeo_ext)]
-    ENV.append "LDFLAGS", "-Wl,#{rpaths.map { |rp| "-rpath,#{rp}" }.join(",")}"
+    linker_rpaths = rpaths.map { |rp| "-rpath,#{rp}" }.join(",")
+    ENV.append "LDFLAGS", "-Wl,#{linker_rpaths}"
     # keep C++ standard in sync with `abseil.rb`
     args = %W[
       -DENABLE_PAM=ON

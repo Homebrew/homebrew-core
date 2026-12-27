@@ -11,6 +11,7 @@ class Compiledb < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "25a044d0f6449e8d708ab0ff0dea5004b3957acbecc257f1f418b2d0cdc70b4a"
     sha256 cellar: :any_skip_relocation, all: "da10f55570e2a6dcb23dab4247ee939895d15b17a2272d30b24a37848bb3753d"
   end
 
@@ -25,6 +26,8 @@ class Compiledb < Formula
     url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
     sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -6,6 +6,7 @@ class OhdearCli < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "573f12ccd9ffa69367f32619b3fa590f31d06c0f9d468606729fec6deefb6d08"
     sha256 cellar: :any_skip_relocation, all: "08c5e9d7f0693bb17ac54631509b1ca214b30f6efadb208814acfc116e7dc4a0"
   end
 

@@ -1,18 +1,25 @@
 class PlaywrightMcp < Formula
   desc "MCP server for Playwright"
   homepage "https://github.com/microsoft/playwright-mcp"
-  url "https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.85.tgz"
-  sha256 "fd79194bb184b92d4f580e0c291b21573d7bbb368402bdb505c101ecc10a4094"
+  url "https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.88.tgz"
+  sha256 "65a5a2034dadf3f21950a132027e93d8b88f18237caee0f34eee3d347b09c4a7"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "3012a4db7f77bdc1f8ee2736d524d21f02b46838006e4566a87e24319a249361"
+    manifest_sha256 "29dc8c8e80778ec0776b682a85326338f97b121557d8517c32f0ffb84918159b"
+    sha256 cellar: :any_skip_relocation, all: "f321128e0c0626f329921a31068453aa8bbde2923e3e90456897f18464f5b71a"
   end
 
   depends_on "node"
 
+  deny_network_access!
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
+
   def install
-    system "npm", "install", *std_npm_args(ignore_scripts: false)
+    system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
   end
 

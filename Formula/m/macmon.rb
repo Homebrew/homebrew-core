@@ -1,15 +1,16 @@
 class Macmon < Formula
   desc "Sudoless performance monitoring for Apple Silicon processors"
   homepage "https://github.com/vladkens/macmon"
-  url "https://github.com/vladkens/macmon/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "3494e023a198c83bb71e9d0fea3c42f815e2b6f8c3774d9a3b9cae990bed45ac"
+  url "https://github.com/vladkens/macmon/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "662b9e6f5af261bf0551451452f323c26ce2465b78c6fca8cdf8a88fcc947166"
   license "MIT"
   head "https://github.com/vladkens/macmon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2a48ee5babc9d83906e7c0eeeed7726e348f8df9bc5b8348c4e82e885150030d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "429f5c4c80f0ffd9055081192332252947a838be44974b78dd323777b49ebd95"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "199d8baefeedd8e32756333bd214eb94709184a0931ceb39ae328d4d706aaee5"
+    manifest_sha256 "ae140ec7d93365a1aac0e78e5e90c6a260c67971fdfc8ee796c9e3e7351f070b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "170195aa9ee2a453ef1087ba5fa551477955085577eb2146819e4fb288beb59d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "605216f68873904738918d29bc0400e3d51150c68fbc4608a0252e884e4df505"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "96dc300e47f07558b93b62a0015c8f1a4cc4387320635076a3e52888f663e4fb"
   end
 
   depends_on "rust" => :build

@@ -7,6 +7,7 @@ class Gobuster < Formula
   head "https://github.com/OJ/gobuster.git", branch: "master"
 
   bottle do
+    manifest_sha256 "caf3698d7a5345e76e5a0a493e6b7ccadd87c61e45d0e2e59eec4b6a91fdec66"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a3f92c9ee6936bb9487bb2665147b7aefbe5af4569f3d39f2302fdd37f662ef"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b342220612d825ea80bd1c5569a291868e309ea1b29a9c074a98b6e8ccb6ea19"

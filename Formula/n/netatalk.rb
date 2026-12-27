@@ -1,8 +1,6 @@
 class Netatalk < Formula
   desc "File server for Macs, compliant with Apple Filing Protocol (AFP)"
   homepage "https://netatalk.io"
-  url "https://github.com/Netatalk/netatalk/releases/download/netatalk-4-6-1/netatalk-4.6.1.tar.xz"
-  sha256 "c97412f7f4bbbbfa922664f52b9d6a5f75282b99a52fe0463134bb477fea715e"
   license all_of: [
     "GPL-2.0-or-later",
 
@@ -17,14 +15,22 @@ class Netatalk < Formula
   ]
   head "https://github.com/Netatalk/netatalk.git", branch: "main"
 
+  stable do
+    url "https://github.com/Netatalk/netatalk/releases/download/netatalk-4-6-2/netatalk-4.6.2.tar.xz"
+    sha256 "4384768e6f3cdc714fc2069a93647be33cb41c786d3d617783e758dce7bb87ad"
+
+    depends_on "berkeley-db@5" # macOS bdb library lacks DBC type etc.
+  end
+
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 arm64_golden_gate: "08c2caee748401e936f474aef60e3bd0d4dbc59bd6a5112e5ed3ddd533f99c0e"
-    sha256 arm64_tahoe:       "8fbac1d7eb89c27713d3c95128842b857a8f209e03f0277d33a7a67967239813"
-    sha256 arm64_sequoia:     "5822fc3d52d64a08cdbef179387a9e45203d03f506fffbc6f2169c74996c4093"
-    sha256 arm64_linux:       "b04267cff2eff9341fceffa498b376a3ba8ec85eb062e13d9256f1aeade2ff06"
-    sha256 x86_64_linux:      "e98684955f95fdb87d7ce789df595437557bc0a7a0d53a15200fb17f476957dd"
+    manifest_sha256 "096f6c1b254a685a058deef741e3c788b9c05165bcd4e626abc22d74af5eab55"
+    sha256 arm64_golden_gate: "37d98613ecc26f6612b2e3752eefb5f70240c207b521b9c97dc6bbd748bb6b7e"
+    sha256 arm64_tahoe:       "e2f98d8c77cfd47b940eb67e6504b6be18d15f24a389c14408413010686880a2"
+    sha256 arm64_sequoia:     "a862e9c736c27ca989af9d9025bbdecde85360786bd06c0ac2fa2bcabf9377d3"
+    sha256 arm64_linux:       "afd635adf423348334f744250a20b5e1ba6304b239933b6e965fffee089f3603"
+    sha256 x86_64_linux:      "ecbcef4af023215b86a2a06bd21d696c11da63d4816a461c0876bfc9825c17cd"
   end
 
   depends_on "cmark-gfm" => :build
@@ -32,7 +38,6 @@ class Netatalk < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "berkeley-db@5" # macOS bdb library lacks DBC type etc.
   depends_on "bstring"
   depends_on "cracklib"
   depends_on "iniparser"
@@ -61,11 +66,9 @@ class Netatalk < Formula
     inreplace "distrib/initscripts/macos.netatalk.plist.in", "@bindir@", opt_bin
     inreplace "distrib/initscripts/macos.netatalk.plist.in", "@sbindir@", opt_sbin
     inreplace "distrib/initscripts/systemd.netatalk.service.in", "@sbindir@", opt_sbin
-    bdb5_rpath = rpath(target: formula_opt_lib("berkeley-db@5"))
-    ENV.append "LDFLAGS", "-Wl,-rpath,#{bdb5_rpath}" if OS.linux?
+
     args = [
       "-Dwith-appletalk=#{OS.linux?}", # macOS doesn't have an AppleTalk stack
-      "-Dwith-bdb-path=#{formula_opt_prefix("berkeley-db@5")}",
       "-Dwith-cups-libdir-path=#{libexec}",
       "-Dwith-cups-pap-backend=#{OS.linux?}",
       "-Dwith-docs=man,readmes,html_manual",
@@ -80,6 +83,12 @@ class Netatalk < Formula
       "-Dwith-statedir-path=#{var}",
       "-Dwith-testsuite=true",
     ]
+    if build.stable?
+      bdb5_rpath = rpath(target: dep("berkeley-db").opt_lib)
+      ENV.append "LDFLAGS", "-Wl,-rpath,#{bdb5_rpath}" if OS.linux?
+      berkeley_db_prefix = dep("berkeley-db").opt_prefix
+      args << "-Dwith-bdb-path=#{berkeley_db_prefix}"
+    end
 
     system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
@@ -109,7 +118,8 @@ class Netatalk < Formula
   end
 
   test do
-    pidfile = var/"run/netatalk#{".pid" if OS.mac?}"
+    pid_suffix = ".pid" if OS.mac?
+    pidfile = var/"run/netatalk#{pid_suffix}"
     port = free_port
     (testpath/"afp.conf").write <<~CONF
       [Global]

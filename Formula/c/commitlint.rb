@@ -1,15 +1,18 @@
 class Commitlint < Formula
   desc "Lint commit messages according to a commit convention"
   homepage "https://commitlint.js.org/#/"
-  url "https://registry.npmjs.org/commitlint/-/commitlint-21.2.4.tgz"
-  sha256 "2943f4661aefbe10ccdb2a5da1b795e92b475a821eece7a687094a100619b4b6"
+  url "https://registry.npmjs.org/commitlint/-/commitlint-21.3.0.tgz"
+  sha256 "69577795a45180b3c39edffb84f3a5b3bcffdc9c10287d7ef04fcf11ef447823"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "7f18d69515a6ae99c5f6f4729ccbdec7d30078bb2a27df60b41579dd27dc8dd1"
+    manifest_sha256 "dbd369d2d8e308a9d9aabbc86611049c4a79ca70d5d4e207b15418234aa5a7dd"
+    sha256 cellar: :any_skip_relocation, all: "16ab178bfccf5ab5f1dae80e7449003bf2e65365753f4e49e944003283c85cf9"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args
