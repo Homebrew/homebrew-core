@@ -13,12 +13,12 @@ class Fallow < Formula
   end
 
   bottle do
-    manifest_sha256 "cd254378c065a66f12d66ade53bd0398fd176e27e508b223f3124fa2e1578bf3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "76ac9f5f4481041bbb163ba8913fc6892091b1987a57c19e729aa919b9065562"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "551cead35a3cef4f4747c8f7c3eb2249ec4f4dafeb8f4507441c8d984748f9e2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4547606f521e53671375d79940df65eab9c5fc51f58a12d272bc8cd68141af28"
-    sha256 cellar: :any,                 arm64_linux:       "b4e7b4cf3b002bb5d8eb366057ee9e12ebde79617fa4588d91a22327e3548eff"
-    sha256 cellar: :any,                 x86_64_linux:      "9e6b69ac0c3ce8725823a5c4c0dbb45b9737d081b2961067555255274e81c315"
+    manifest_sha256 "83d7f6302c8dd02aebde6d6e62b176f1e60feb24e2189741084293770784789d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca326bd6669a9cc8d73323b276c5fff44f8f228df0bcdaf93969528d051a393d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc69d47229cecade116dc7e7c3bf24de987b9d1e1d17110a87bc2d268475d878"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80ce6e88d7bc389622d210c0f92ae1ee510878cc0ed40f9f5be24db8c44b2683"
+    sha256 cellar: :any,                 arm64_linux:       "3bcb366a398a01711a1d9ddff9bfbdbbd088b537ca2c2114c65c0cae70e25eb7"
+    sha256 cellar: :any,                 x86_64_linux:      "4c091ddfd269d8bbe6215a18e061912e0c417b762395967b1003c35ad2147ac5"
   end
 
   depends_on "rust" => :build
