@@ -11,12 +11,12 @@ class Lighthouse < Formula
   end
 
   bottle do
-    manifest_sha256 "2f0584a68d839fa6b77061e8319d6a22993416e4640c8c27b1d16af349e188ca"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6616a49c8c67487a8897a8de4004a3e81ee36ff01c18486d4b22bc2d723a7c64"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d17e60557e24a793fb98b82073ee59382227dc1b6f9253235504be20c9ddd30"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "482d0d0f52be6ea27302eb5a57665dd206c477aab4a1bc3e4b01175a69964a2e"
-    sha256 cellar: :any,                 arm64_linux:       "27d80a84cb988f89a8b9629c9998e62dac49b30d941274fd1981613d00e862be"
-    sha256 cellar: :any,                 x86_64_linux:      "19a64910051b64d22511941c5b7423e9cfd617bcdbf5a0d5f7ad6cdbea86d7cd"
+    manifest_sha256 "4465698f14a10e22dd5c7745929dbff2d8b354b17ff70c1563d11438025c96f5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd82fc2d785a4c967289af17bdf4f4119a83984ceaf216393f1c0dff5eda7353"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "139662a74d3b2c4923485a8d73503c0eca1cd24cee9b62383b4d1f003c4ff950"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b309ef203ee119428f840bbc43145f2f2324ae4f2b9ff9436f072e21da17eb8e"
+    sha256 cellar: :any,                 arm64_linux:       "2dbba9cff5103d22db82ec38bab1cddb24e9c4a9629b4baa1345423f61800f26"
+    sha256 cellar: :any,                 x86_64_linux:      "be929eec7aa5db34d28b8ec5db480ef347585cee6973222592a125e016cc2d31"
   end
 
   depends_on "cmake" => :build
