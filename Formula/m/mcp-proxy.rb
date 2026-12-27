@@ -8,8 +8,8 @@ class McpProxy < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "51f37848a8baf4b210f6a6f71772902793258ba3b70e196d0f146ec189af9e3d"
-    sha256 cellar: :any_skip_relocation, all: "4b9bc3ec44b25d4090b274e84698c34582fc463118ac2a1afcd4f1722e952090"
+    manifest_sha256 "bf29a8585c3c031b8fe3d821efd7ebc6b49a49b6e20a09ac5c3d32c9d974be64"
+    sha256 cellar: :any_skip_relocation, all: "2a82a32cdcf8b98f1dda40404a2d5708888148cc0ae40b7977deeebb32e9fe2f"
   end
 
   depends_on "certifi" => :no_linkage
