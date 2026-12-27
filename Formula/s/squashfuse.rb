@@ -1,8 +1,8 @@
 class Squashfuse < Formula
   desc "FUSE filesystem to mount squashfs archives"
   homepage "https://github.com/vasi/squashfuse"
-  url "https://github.com/vasi/squashfuse/releases/download/0.6.5/squashfuse-0.6.5.tar.gz"
-  sha256 "9ec44b8ee6309e09bdcdeba422edc745e876db16136acacb74ecc7e7131e5763"
+  url "https://github.com/vasi/squashfuse/releases/download/0.6.6/squashfuse-0.6.6.tar.gz"
+  sha256 "acd45750d7bb9ca988861fab0c8bbc14f010e868a0306a5f6083cbff9b53ce33"
   license "BSD-2-Clause"
 
   bottle do
