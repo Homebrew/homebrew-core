@@ -1,0 +1,19 @@
+Formula/g/gascity.rb
+  s_e4f8f36eca9923::t_f6e369730ba09b 43-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "740eba7ff7a0f6f80509946450acc08c26278785",
+  "prompts": {},
+  "sessions": {
+    "s_e4f8f36eca9923": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_e4f8f36eca9923",
+        "model": "unknown"
+      },
+      "human_author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
