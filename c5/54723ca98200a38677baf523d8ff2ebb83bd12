@@ -1,0 +1,14 @@
+Formula/g/git-cliff.rb
+  h_9df9c32c3f321d 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c554723ca98200a38677baf523d8ff2ebb83bd12",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
