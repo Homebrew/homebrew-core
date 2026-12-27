@@ -1,8 +1,8 @@
 class OsmGpsMap < Formula
   desc "GTK+ library to embed OpenStreetMap maps"
   homepage "https://github.com/nzjrs/osm-gps-map"
-  url "https://github.com/nzjrs/osm-gps-map/releases/download/1.2.2/osm-gps-map-1.2.2.tar.gz"
-  sha256 "051383588f0fdb60f59047c6559110c35025ea72b6eca700af532c020a6b55ec"
+  url "https://github.com/nzjrs/osm-gps-map/releases/download/1.2.3/osm-gps-map-1.2.3.tar.gz"
+  sha256 "d153c38fbdc3d6831fd58c43bdca1d0e663885a49899fcdb04f089cca54eb6f6"
   license "GPL-2.0-or-later"
 
   bottle do
@@ -47,6 +47,10 @@ class OsmGpsMap < Formula
   deny_network_access!
 
   def install
+    # `g-ir-scanner` cannot parse C23 `typeof` in Clang headers
+    # https://gitlab.gnome.org/GNOME/gobject-introspection/-/merge_requests/570
+    ENV["ac_cv_prog_cc_c23"] = "no"
+
     configure = build.head? ? "./autogen.sh" : "./configure"
     system configure, "--disable-silent-rules", "--enable-introspection", *std_configure_args
     system "make", "install"
