@@ -1,8 +1,8 @@
 class Rustscan < Formula
   desc "Modern Day Portscanner"
   homepage "https://github.com/bee-san/RustScan"
-  url "https://github.com/bee-san/RustScan/archive/refs/tags/4.0.0.tar.gz"
-  sha256 "1346a6712980b1a5a0c8669534dd4a3cdd8ebf0e677f363716b665d02453dbc2"
+  url "https://github.com/bee-san/RustScan/archive/refs/tags/4.0.1.tar.gz"
+  sha256 "cee8128152cbed0c342c1f8da650e6059d13499329e66031769a30a6be1215f6"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Rustscan < Formula
   end
 
   bottle do
-    manifest_sha256 "92731176f6cfde469fb8b26c00064933ffeb934f1f5e1addfae264e38093be23"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37bb961ac00526585e58d73e03ba8fba47bec1efd9a329596aa7ca7e2cddff5e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6102692241635fb522243bd305d59db8dedbf7865d2b4a00455fdd763d8da67"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e09a0e3fe9270e0be0430eddd74db5f8904529a52579e2737af4194afccf8391"
-    sha256 cellar: :any,                 arm64_linux:       "cbf7b5f8c7c6f4c5617a052a4b4804ff5482630416940d6fce12de336180c19a"
-    sha256 cellar: :any,                 x86_64_linux:      "275e3b6cfad787dd82956d6c82981598eeca18de08032602c4949c23db1df7e8"
+    manifest_sha256 "40e64de6fcb91417ba6bd2ee29c8171d6b10dddf7da1d1b0240adaeaa61f7af8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "38a953d58e70f866b4342ad56f5fcd3b82937f51123d01e7a385591d96ed451b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "143d9160ef7ec350772d03bec070a2bc59838484b0aa621867c082fe9040e04c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "963c4faced555a4a5fd42d147aaea440767f1b5e076381b5edc6362e7251f9b4"
+    sha256 cellar: :any,                 arm64_linux:       "8e6717d47066e58ce280d2b6ee2365d43860a33b336a5222ce204f66ea3e0c1c"
+    sha256 cellar: :any,                 x86_64_linux:      "1dcd29ab61fecd044dde95c7c4e2a8884c72dc76d0f2fa6ad26a79c3450d2a40"
   end
 
   depends_on "rust" => :build
