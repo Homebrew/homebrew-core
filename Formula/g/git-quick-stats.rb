@@ -15,7 +15,7 @@ class GitQuickStats < Formula
   end
 
   on_linux do
-    depends_on "util-linux" # for `column`
+    depends_on "util-linux" => :no_linkage # for column
   end
 
   deny_network_access!
