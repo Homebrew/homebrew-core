@@ -1,18 +1,17 @@
 class Quien < Formula
   desc "Better WHOIS and domain intelligence toolkit"
   homepage "https://benword.com/quien-a-better-whois-and-domain-intelligence-toolkit"
-  url "https://github.com/retlehs/quien/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "49eef2d196a1b9c1e46c037c8fa300f6ced71c952828761fb4810ad8151e14c2"
+  url "https://github.com/retlehs/quien/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "ca10f41cbd739e1b49ada0f5a7f913e245a311496e046d7061e8de28cab46f64"
   license "MIT"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "e788ee3bfa27e5b40f713eed96f1880ae4838ef349e0df030505a4bab31448ed"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59111a22fe1ff6b8241c2d14b6498d349134963d7beb07bcf464aef59503eb04"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "59111a22fe1ff6b8241c2d14b6498d349134963d7beb07bcf464aef59503eb04"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "59111a22fe1ff6b8241c2d14b6498d349134963d7beb07bcf464aef59503eb04"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca5259259e57bc984a12a98bd76523442b70884e3171dbf8acf34aac3b118042"
-    sha256 cellar: :any,                 x86_64_linux:      "c98dc1fa99d760f9fc61e96067543202f0f72b5520282f4b8dc69ececcfd2eb8"
+    manifest_sha256 "7924d5f247475bd440428a08aef0d3aa2ce88f188f895d603a95724d77b09f88"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a4bb20bb28a4060abb28786273395ee790926bf27de349e4f92b48855ad40661"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a4bb20bb28a4060abb28786273395ee790926bf27de349e4f92b48855ad40661"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a4bb20bb28a4060abb28786273395ee790926bf27de349e4f92b48855ad40661"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0fee81a9fae51be97aab89ee546838ca9190d8c1a34cc7bb1d9293c7812c30c1"
+    sha256 cellar: :any,                 x86_64_linux:      "11509798ba33a9fabc5983f18abb9e4af25ed244697f20299580bad394c40c8c"
   end
 
   depends_on "go" => :build
@@ -29,20 +28,8 @@ class Quien < Formula
   end
 
   test do
-    require "expect"
-    require "pty"
-
     assert_match version.to_s, shell_output("#{bin}/quien --version")
-
-    PTY.spawn(bin/"quien", "google.com") do |r, w, pid|
-      r.expect "Org *Google LLC"
-      w.write "s"
-      r.expect "Issuer *Google Trust Services"
-    rescue Errno::EIO
-      # GNU/Linux raises EIO when read is done on closed pty
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-    end
+    assert_match "MarkMonitor", shell_output("#{bin}/quien whois google.com")
+    assert_match "Google Trust Services", shell_output("#{bin}/quien tls google.com")
   end
 end
