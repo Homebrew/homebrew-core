@@ -1,0 +1,14 @@
+Formula/f/fontconfig.rb
+  h_9df9c32c3f321d 3-6,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "05a41b880de5ee1f6130eb70aadad57684be621d",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
