@@ -33,7 +33,7 @@ class Openldap < Formula
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   fails_with :clang do
