@@ -3,8 +3,8 @@ class Autopep8 < Formula
 
   desc "Automatically formats Python code to conform to the PEP 8 style guide"
   homepage "https://github.com/hhatto/autopep8"
-  url "https://files.pythonhosted.org/packages/50/d8/30873d2b7b57dee9263e53d142da044c4600a46f2d28374b3e38b023df16/autopep8-2.3.2.tar.gz"
-  sha256 "89440a4f969197b69a995e4ce0661b031f455a9f776d2c5ba3dbd83466931758"
+  url "https://files.pythonhosted.org/packages/0f/14/c3db2b8de253ec5e212cc466e9fce956bc03cad897912379bdf211970557/autopep8-2.4.0.tar.gz"
+  sha256 "d0ee920c349939c0e8b4df38ac78dd61443d918cf6156d4da0815f9e0e702210"
   license "MIT"
 
   bottle do
