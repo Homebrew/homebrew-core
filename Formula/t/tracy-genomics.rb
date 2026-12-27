@@ -1,8 +1,8 @@
 class TracyGenomics < Formula
   desc "Basecalling, alignment, assembly and deconvolution of Sanger chromatograms"
   homepage "https://www.gear-genomics.com/docs/tracy/"
-  url "https://github.com/gear-genomics/tracy/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "b4a69e148fed9e69cee251a8c0e1b6964eb1747b6870d207f67d09a8825605b2"
+  url "https://github.com/gear-genomics/tracy/archive/refs/tags/v0.10.2.tar.gz"
+  sha256 "d25aadc957fe37433d5f4e14e8ae87399a849991da78602ae425fb67b1e5cc90"
   license "BSD-3-Clause"
   head "https://github.com/gear-genomics/tracy.git", branch: "main"
 
@@ -21,25 +21,16 @@ class TracyGenomics < Formula
 
   conflicts_with "tracy", because: "both install `tracy` binaries"
 
-  # Header-only `sdsl-lite`, pulled in as a git submodule upstream.
-  resource "sdsl-lite" do
-    url "https://github.com/xxsds/sdsl-lite/archive/refs/tags/v3.0.4.tar.gz"
-    sha256 "9bade92986d5b6dae15b723f6b2d87b14842e56295558f88c8daaeb33c46967e"
-  end
-
   deny_network_access!
 
   def install
-    resource("sdsl-lite").stage(buildpath/"sdsl-lite")
-
     ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac? # strip linkage to indirect deps
 
     system "make", "src/tracy",
            "HTSLIBINCDIR=#{formula_opt_include("htslib")}",
            "HTSLIBLIBDIR=#{formula_opt_lib("htslib")}",
            "BOOSTINCDIR=#{formula_opt_include("boost")}",
-           "BOOSTLIBDIR=#{formula_opt_lib("boost")}",
-           "SDSL_ROOT=#{buildpath}/sdsl-lite"
+           "BOOSTLIBDIR=#{formula_opt_lib("boost")}"
     bin.install "src/tracy"
   end
 
@@ -47,9 +38,9 @@ class TracyGenomics < Formula
     assert_match version.to_s, shell_output("#{bin}/tracy --version")
 
     (testpath/"ref.fa").write ">chr1\n#{"ACGT" * 20}\n"
-    system "gzip", testpath/"ref.fa"
+    system formula_opt_bin("htslib")/"bgzip", "ref.fa"
 
-    system bin/"tracy", "index", "-o", "ref.fm9", "ref.fa.gz"
-    assert_path_exists testpath/"ref.fm9"
+    system bin/"tracy", "index", "ref.fa.gz"
+    assert_path_exists testpath/"ref.fa.fmi"
   end
 end
