@@ -1,8 +1,8 @@
 class Roll < Formula
   desc "CLI program for rolling a dice sequence"
   homepage "https://matteocorti.github.io/roll/"
-  url "https://github.com/matteocorti/roll/releases/download/v2.7.0/roll-2.7.0.tar.gz"
-  sha256 "9e116501aaa0c8f954d31a86e8cf6dee5d98ee35a5e8e5b025646c4bee741533"
+  url "https://github.com/matteocorti/roll/releases/download/v2.8.0/roll-2.8.0.tar.gz"
+  sha256 "4ef5463b4e2b39fb1027a1d7f6d3ee5fae863c84d1657e79cc548a03b760a110"
   license "GPL-2.0-or-later"
 
   bottle do
