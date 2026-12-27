@@ -1,8 +1,8 @@
 class Zenith < Formula
   desc "In terminal graphical metrics for your *nix system"
   homepage "https://github.com/bvaisvil/zenith/"
-  url "https://github.com/bvaisvil/zenith/archive/refs/tags/0.15.1.tar.gz"
-  sha256 "ffa3412c19e99f9ef691f86e4f9b1a342add2b0504bb3ea7f0b57daa17e4b731"
+  url "https://github.com/bvaisvil/zenith/archive/refs/tags/0.15.2.tar.gz"
+  sha256 "3e0d0a83f9f13d50dbdad325aa9614c14e8208c188d80c3979afcec249daee81"
   license "MIT"
   version_scheme 1
   head "https://github.com/bvaisvil/zenith.git", branch: "master"
@@ -13,13 +13,12 @@ class Zenith < Formula
   end
 
   bottle do
-    manifest_sha256 "5cc63fb810f34da86995535db17074dbd75117a4798a9091bbca22a4f477fe8b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "02d20fc572b64bf6c4b295ec3d19ed8738a271c013ced10fa3b8cd72f8179b91"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "448ce4fc97b127ff83fb720d14138cbd8cdf08a7b8b7a8442921ee0812ad2be9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "90fd0ebd769a609dcef73a6b33dbec3db75021e635031de00f46d57a0c504cc5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "75339d1afa6a66b06965cfcb9a33c75961ab5634a6adb3d2933ec5be2010f6c0"
-    sha256 cellar: :any,                 arm64_linux:       "f873db30d1df896ae03617e4c88686624e9cdf9b9a4e6ce21e176691aef8c87a"
-    sha256 cellar: :any,                 x86_64_linux:      "6b27201865e9774bfcb3f91122fe462ea4ff63fc0658121d952ec5ea981db79c"
+    manifest_sha256 "952d46857b19c0b77db9d03ac14f5e6c1577f4cc4ec464f1f3de1f8d8d01ac35"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2dd2e9ac88506ecaf12cd58dc166dda096062df107b010e9d187645ebbe9066"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "891c50535144c1d572881aaee4bd36cd5ec4b58c33332ef82db059813181bbe8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bda53f74c3e7de0f583047c1ddedfb447386743145f3bb1f3b0199b7f28032d3"
+    sha256 cellar: :any,                 arm64_linux:       "f87821aaef1c18abeebb189f5df284eb26d555f3b2e6b0ae160c3e046391b0a8"
+    sha256 cellar: :any,                 x86_64_linux:      "7863defd631496c05abf9d8db606ce9e3dc66be8af2adfffea69d6bd41cbb97e"
   end
 
   depends_on "rust" => :build
