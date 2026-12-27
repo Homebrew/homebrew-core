@@ -1,0 +1,14 @@
+Formula/c/cargo-clone.rb
+  h_9df9c32c3f321d 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7fc6b8a635108b76e1c9d4a10aab0ab9d57cc2c3",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
