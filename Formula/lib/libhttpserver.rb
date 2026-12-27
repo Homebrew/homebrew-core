@@ -1,8 +1,8 @@
 class Libhttpserver < Formula
   desc "C++ library of embedded Rest HTTP server"
   homepage "https://github.com/etr/libhttpserver"
-  url "https://github.com/etr/libhttpserver/releases/download/2.0.1/libhttpserver-2.0.1.tar.gz"
-  sha256 "767716a689b5078a9e6ad4e6dc5c2708a50c79f195fce599dd80e35566c8f64a"
+  url "https://github.com/etr/libhttpserver/releases/download/2.0.2/libhttpserver-2.0.2.tar.gz"
+  sha256 "6313938f21c9d7d3e3d60488a4da7f2dd524777abd8665678a8228240400df4c"
   license "LGPL-2.1-or-later"
 
   bottle do
