@@ -25,7 +25,6 @@ class Xapian < Formula
   depends_on "sphinx-doc" => :build
 
   on_linux do
-    depends_on "util-linux"
     depends_on "zlib-ng-compat"
   end
 
@@ -46,7 +45,7 @@ class Xapian < Formula
     odie "bindings resource needs to be updated" if version != resource("bindings").version
 
     ENV["PYTHON"] = python3
-    system "./configure", *std_configure_args, "--disable-silent-rules"
+    system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
 
     resource("bindings").stage do
@@ -59,7 +58,7 @@ class Xapian < Formula
       ENV.append_path "PYTHONPATH", formula_opt_libexec("sphinx-doc")/site_packages
       ENV.append_path "PYTHONPATH", formula_opt_libexec("sphinx-doc")/"vendor"/site_packages
 
-      system "./configure", *std_configure_args, "--disable-silent-rules", "--with-python3"
+      system "./configure", "--disable-silent-rules", "--with-python3", *std_configure_args
       system "make", "install"
     end
   end
