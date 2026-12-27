@@ -1,8 +1,8 @@
 class Darkice < Formula
   desc "Live audio streamer"
   homepage "http://www.darkice.org/"
-  url "https://github.com/rafael2k/darkice/releases/download/v1.7/darkice-1.7.tar.gz"
-  sha256 "d39265668a9b19d3a9f9942ad8be3990b4b39bc43b7090ebcbb6846a58d56e70"
+  url "https://github.com/rafael2k/darkice/releases/download/v1.8/darkice-1.8.tar.gz"
+  sha256 "386ff6acceadfb338716a3239fbd6bcad510cd5db44dc730db2b012f0e6233d1"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Darkice < Formula
   end
 
   bottle do
-    manifest_sha256 "e325fa728f905e87bdcc7a6d9d70708398b7f39c697cfb0c3940ab76a75e50a2"
-    sha256 cellar: :any, arm64_golden_gate: "a2f6c63f8135f54f2f31a92c0dcfc98db5be947f4638fa7c023c3bfef4483a17"
-    sha256 cellar: :any, arm64_tahoe:       "ad9d89cb5900ea007e57d3e643f192c5b815292fe410489fd94d120750000817"
-    sha256 cellar: :any, arm64_sequoia:     "e32e73e07b9923948f1f61f6aad08d9615fe9114864e71bea9333224288b2b85"
-    sha256 cellar: :any, arm64_linux:       "a36764d5d30b4f075864e6dac6011d5da5b0e409744d7ae2104d8b4857e768be"
-    sha256 cellar: :any, x86_64_linux:      "6f8e534b49ba57f9d0a393dbebf9f2f2c223c0c1c282e5393f8613a33fab3711"
+    manifest_sha256 "9114cad4d7b7e45d782a1f5c5ce0369655ef0f0277da2635d1c8701062e575cd"
+    sha256 cellar: :any, arm64_golden_gate: "84627e82f8093800763fa2e162c74eff02dbf9282df242ede6280e655634a7e8"
+    sha256 cellar: :any, arm64_tahoe:       "21f7b16cbf4fbca01acc9bd5e34effbe1b21efddaedaf1e3b67ec09d66139e44"
+    sha256 cellar: :any, arm64_sequoia:     "f36aa6435e60cdc4019d0660b93e82dc50e2da4801d2b02b179cd3544d0109fe"
+    sha256 cellar: :any, arm64_linux:       "15717d2f85ecdd823260e756a5c066ac7f6731e693ed2b8c464ab6f0e944e1d9"
+    sha256 cellar: :any, x86_64_linux:      "6935aa704fb69dfda621d7f7368f0597a7a772e2fa4c6c642af8a5919f568007"
   end
 
   depends_on "pkgconf" => :build
@@ -27,6 +27,7 @@ class Darkice < Formula
   depends_on "libogg"
   depends_on "libsamplerate"
   depends_on "libvorbis"
+  depends_on "openssl@4"
   depends_on "two-lame"
 
   on_linux do
