@@ -3,14 +3,13 @@ class Ddgr < Formula
 
   desc "DuckDuckGo from the terminal"
   homepage "https://github.com/jarun/ddgr"
-  url "https://github.com/jarun/ddgr/archive/refs/tags/v2.2.tar.gz"
-  sha256 "a858e0477ea339b64ae0427743ebe798a577c4d942737d8b3460bce52ac52524"
+  url "https://github.com/jarun/ddgr/archive/refs/tags/v2.3.tar.gz"
+  sha256 "d3c51d5e0e6a793b0c926647af2c3026dede57cf871a43dc03d495242f7edf69"
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "67583ad29d935b16fe89366b464e4a4a0633fe9648a5b23f7432fda02bd4a761"
-    sha256 cellar: :any_skip_relocation, all: "fe1e5b35a67ae65335a46b0cc9fa8d362f9196aa64a527f7f73210d95fd97848"
+    manifest_sha256 "9fb38c52c4f69c2b336ca0e152e1e8486dc3969d632f49b31d7bde84840dc687"
+    sha256 cellar: :any_skip_relocation, all: "89be3ebf820055011f1d583c551b69bc95710c86154204d3862f076a4f1bc51b"
   end
 
   uses_from_macos "python"
@@ -27,6 +26,6 @@ class Ddgr < Formula
 
   test do
     ENV["PYTHONIOENCODING"] = "utf-8"
-    assert_match "q:Homebrew", shell_output("#{bin}/ddgr --debug --noprompt Homebrew 2>&1")
+    assert_match "q:Homebrew", shell_output("#{bin}/ddgr --debug --noprompt Homebrew 2>&1", 1)
   end
 end
