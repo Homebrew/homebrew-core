@@ -1,8 +1,8 @@
 class Libupnp < Formula
   desc "Portable UPnP development kit"
   homepage "https://pupnp.sourceforge.io/"
-  url "https://github.com/pupnp/pupnp/releases/download/release-22.4.1/libupnp-22.4.1.tar.bz2"
-  sha256 "32fa209831eebe09f0bc8ae1fb710c213cc5e63068c706a5f70948f486967070"
+  url "https://github.com/pupnp/pupnp/releases/download/release-22.5.0/libupnp-22.5.0.tar.bz2"
+  sha256 "da5276d2677dc4e55e19a7860099595dfc123aa89a3d279f9dcc87b0e2b3343b"
   license "BSD-3-Clause"
 
   livecheck do
