@@ -1,8 +1,8 @@
 class Aube < Formula
   desc "Fast Node.js package manager"
   homepage "https://aube.en.dev"
-  url "https://github.com/jdx/aube/archive/refs/tags/v2.13.0.tar.gz"
-  sha256 "a85b272ee80f9e6141b20f1b24ac84c50b260cc7aa8619ba58002d4593a5b4d5"
+  url "https://github.com/jdx/aube/archive/refs/tags/v2.14.0.tar.gz"
+  sha256 "f85515a81d5ce32ed46d934ad9fed0b51357fa6f82b19113577cbf68e0049c7b"
   license "MIT"
 
   livecheck do
