@@ -1,0 +1,14 @@
+Formula/g/git-branchless.rb
+  h_9df9c32c3f321d 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "89b8c790258c0875785d837d42b8b161724f560f",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
