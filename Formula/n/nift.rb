@@ -1,8 +1,8 @@
 class Nift < Formula
   desc "Fast dependency-aware website generator"
   homepage "https://nift.dev/"
-  url "https://github.com/nift-dev/nift/archive/refs/tags/v4.21.0.tar.gz"
-  sha256 "5e71221762dee525ec1009ba5af8b9bb9a628b3bdce02a051e375c8c8139d0b9"
+  url "https://github.com/nift-dev/nift/archive/refs/tags/v4.22.0.tar.gz"
+  sha256 "2f55bc30994750d838d937cf110cc2bec6da27f874e49dcd13e5fb066b0af202"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Nift < Formula
   end
 
   bottle do
-    manifest_sha256 "79b86291d2fd34ce9ef9f25e1b43dbf4c7cd20bd475918d6bf13e05d6d1ce1da"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5816af523689bd8537178823b0b6d8a979a084b6373d10c482d98d1697d9e7e5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1fdffcd3f3328b9982eda4bccaadb167e2a4c2531839fde8c9bebd00aa38556a"
-    sha256 cellar: :any,                 arm64_sequoia:     "50cae3a63e4217c622a83640ffbded93e577c903b392a167a2fb8963408e6a99"
-    sha256 cellar: :any,                 arm64_linux:       "6d660657089ddd558a08c7ea0c12756e30b2b420dd832c145231b4fee56f1e43"
-    sha256 cellar: :any,                 x86_64_linux:      "42101dd0effadb2e2031f941f6532cb34e14948f30bc5989af622021e08ea4b8"
+    manifest_sha256 "4b866fc83ad916bb690e34584b9d2ca2bce8e2a417cf11c52f662a8ba6bfc92d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "315104dc4b0e28da80d6220d45c31b8b9d7477e044b1d049f97ab222546a682d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4289c08f373e7000a21a45f17f26d16639ee899f7e23becf85e2744c7a2ddc62"
+    sha256 cellar: :any,                 arm64_sequoia:     "3908ca9d16ec969e1a6f02d0b6d480790ee998625e5f64bf4bff947a9fa38e8b"
+    sha256 cellar: :any,                 arm64_linux:       "901b23151e936aba14fba8c1708d589bb75080e50cd7c790c78f0b62c14ada93"
+    sha256 cellar: :any,                 x86_64_linux:      "c1a0a53de781df2feac3f578630e5fb50eb653f46132f0d00dff7870d5d7243f"
   end
 
   uses_from_macos "python" => :build
