@@ -13,12 +13,12 @@ class Cliproxyapi < Formula
   end
 
   bottle do
-    manifest_sha256 "f651d55cc82ad55c14a3dfcf70fc440087b6ef574b1def3dddf2a5dfb9daa9c5"
-    sha256 arm64_golden_gate: "46855ef6aa0860ef2f3e96b1f5f007d788c7bd13460e8efa7c898157aa71fcfe"
-    sha256 arm64_tahoe:       "d56ffc9ba8ea9a647c765935e2f912b623aaf0733ee59729413035ef8661453c"
-    sha256 arm64_sequoia:     "fba7846c1484f802381dd2c61f3e208d02eb261aefab91d24534b02c436d0bc5"
-    sha256 arm64_linux:       "8a601abebbeb2cfc20106713b88cfbb35c686efbb612a3867520620faf191bb4"
-    sha256 x86_64_linux:      "2925ab261c7ec0782bf2883877bc7ef435bbead1e60511e51ccbee53fe65abee"
+    manifest_sha256 "2dbb2cc82d3ad0bd11a37156c48cee03544b5fef400df07a4818b61fa066b06a"
+    sha256 arm64_golden_gate: "84685b1d5a46076a7756504ed0c528b2d29204ed53b1d18c200de3365a479243"
+    sha256 arm64_tahoe:       "eb5c9bb21ec0e29eb29071cd08d36063340f4e70427a157e5e2e4227c23779fd"
+    sha256 arm64_sequoia:     "228d77895678b37949b36a819f1276a22b0d863f092d9d95b538ac0d855a0ccf"
+    sha256 arm64_linux:       "9feba44adc40bde417ff03cedf766b56bc00a84c62be0d2845c2eadbcfeab0a2"
+    sha256 x86_64_linux:      "ba12605a92d1254767539b24fb1aa7b7521b0fec93da7ec7793cfe2411abaa6a"
   end
 
   depends_on "go" => :build
