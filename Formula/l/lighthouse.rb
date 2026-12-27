@@ -1,8 +1,8 @@
 class Lighthouse < Formula
   desc "Rust Ethereum 2.0 Client"
   homepage "https://lighthouse.sigmaprime.io/"
-  url "https://github.com/sigp/lighthouse/archive/refs/tags/v8.3.3.tar.gz"
-  sha256 "f0e693996e08bf3dc738bc96be76751140906b8e0cb3ac0215e5a3a95ce01c0c"
+  url "https://github.com/sigp/lighthouse/archive/refs/tags/v9.0.0.tar.gz"
+  sha256 "44545007ea7f0c550abae5010fc55594184a0860b91849777c7ecdbd7196151a"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Lighthouse < Formula
   end
 
   bottle do
-    manifest_sha256 "2f0584a68d839fa6b77061e8319d6a22993416e4640c8c27b1d16af349e188ca"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6616a49c8c67487a8897a8de4004a3e81ee36ff01c18486d4b22bc2d723a7c64"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d17e60557e24a793fb98b82073ee59382227dc1b6f9253235504be20c9ddd30"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "482d0d0f52be6ea27302eb5a57665dd206c477aab4a1bc3e4b01175a69964a2e"
-    sha256 cellar: :any,                 arm64_linux:       "27d80a84cb988f89a8b9629c9998e62dac49b30d941274fd1981613d00e862be"
-    sha256 cellar: :any,                 x86_64_linux:      "19a64910051b64d22511941c5b7423e9cfd617bcdbf5a0d5f7ad6cdbea86d7cd"
+    manifest_sha256 "4465698f14a10e22dd5c7745929dbff2d8b354b17ff70c1563d11438025c96f5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd82fc2d785a4c967289af17bdf4f4119a83984ceaf216393f1c0dff5eda7353"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "139662a74d3b2c4923485a8d73503c0eca1cd24cee9b62383b4d1f003c4ff950"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b309ef203ee119428f840bbc43145f2f2324ae4f2b9ff9436f072e21da17eb8e"
+    sha256 cellar: :any,                 arm64_linux:       "2dbba9cff5103d22db82ec38bab1cddb24e9c4a9629b4baa1345423f61800f26"
+    sha256 cellar: :any,                 x86_64_linux:      "be929eec7aa5db34d28b8ec5db480ef347585cee6973222592a125e016cc2d31"
   end
 
   depends_on "cmake" => :build
@@ -30,26 +30,6 @@ class Lighthouse < Formula
     depends_on "zlib-ng-compat"
   end
 
-  resource "specs" do
-    url "https://raw.githubusercontent.com/ethereum/eth2.0-specs/v0.12.1/deposit_contract/contracts/validator_registration.json"
-    sha256 "66c9407b5c249a483c4ee6bf0269847c19a3a8c55c1888981f08be5acb04c1af"
-
-    livecheck do
-      url "https://raw.githubusercontent.com/sigp/lighthouse/refs/tags/v#{LATEST_VERSION}/common/deposit_contract/build.rs"
-      regex(/const TAG: &str = "v(\d+(:?\.\d+)+)";/)
-    end
-  end
-
-  resource "deposit-contract" do
-    url "https://raw.githubusercontent.com/sigp/unsafe-eth2-deposit-contract/v0.9.2.1/unsafe_validator_registration.json"
-    sha256 "69e4de1d14f742dc4145234c0884c85a6c7cf6f1ada31d8ecd27dff2f67e4586"
-
-    livecheck do
-      url "https://raw.githubusercontent.com/sigp/lighthouse/refs/tags/v#{LATEST_VERSION}/common/deposit_contract/build.rs"
-      regex(/const UNSAFE_TAG: &str = "v(\d+(:?\.\d+)+)";/)
-    end
-  end
-
   allow_network_access! :test
 
   def fetch
@@ -57,12 +37,7 @@ class Lighthouse < Formula
   end
 
   def install
-    resources.each { |r| r.stage buildpath/"resources" }
-
     ENV["PROTOC_NO_VENDOR"] = "1"
-    ENV["LIGHTHOUSE_DEPOSIT_CONTRACT_SPEC_URL"] = "file://#{buildpath}/resources/validator_registration.json"
-    ENV["LIGHTHOUSE_DEPOSIT_CONTRACT_TESTNET_URL"] ="file://#{buildpath}/resources/unsafe_validator_registration.json"
-
     system "cargo", "install", "--no-default-features", *std_cargo_args(path: "lighthouse")
   end
 
