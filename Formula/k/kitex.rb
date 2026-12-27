@@ -12,12 +12,12 @@ class Kitex < Formula
   end
 
   bottle do
-    manifest_sha256 "8818b3166ff11a0908ae68a32f34804c8d8620e879018a669620e84a879741c4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7716007a4332f6c906d96e19c327d6d845590127772b7aaa82d085549f4f52c5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7716007a4332f6c906d96e19c327d6d845590127772b7aaa82d085549f4f52c5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7716007a4332f6c906d96e19c327d6d845590127772b7aaa82d085549f4f52c5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7c44ef269e7a959d8f93b81de9067fcabf0ea3a7296aa842f29d3d5e47d40351"
-    sha256 cellar: :any,                 x86_64_linux:      "0c7f056e36e2c322f143cc015d2a2f117f809a1736cd5d835605f21e14c13b5a"
+    manifest_sha256 "5fc1bfce6459eecf275a2ccbb576b12e301e27ab3ede839d0e92cc42fe4579ef"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c5be1ae8ad1680dfe6b2b78e6858463388b123e12915e4f5add4eb056c736d2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c5be1ae8ad1680dfe6b2b78e6858463388b123e12915e4f5add4eb056c736d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c5be1ae8ad1680dfe6b2b78e6858463388b123e12915e4f5add4eb056c736d2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4f50e275375f52afeb738a5e5a420351b62ab3a72aa5576e667dc22e5568119d"
+    sha256 cellar: :any,                 x86_64_linux:      "0bc236ae3fca87bae67c25a3724b045bb493f4b07882c1019ee9f00f71edbae4"
   end
 
   depends_on "go" => [:build, :test]
