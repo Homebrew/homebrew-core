@@ -4,33 +4,36 @@ class MesaGlu < Formula
   url "https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz"
   sha256 "bd43fe12f374b1192eb15fe20e45ff456b9bc26ab57f0eee919f96ca0f8a330f"
   license all_of: ["SGI-B-1.1", "SGI-B-2.0"]
+  revision 1
   compatibility_version 1
   head "https://gitlab.freedesktop.org/mesa/glu.git", branch: "master"
 
   bottle do
-    manifest_sha256 "15ccfbde2c20b80f5992043c6ed4d114d25b9899af232e3b056095c06a6b5819"
-    sha256 cellar: :any,                 arm64_golden_gate: "f8676f60468b7a011cb2f436a961520d097e27d2c1bc607493523879786eef35"
-    sha256 cellar: :any,                 arm64_tahoe:       "04be327648775a1c07ed70dd1fbe931983e013381f3459c10c12132fee8c7283"
-    sha256 cellar: :any,                 arm64_sequoia:     "20ebc8dee6088f6f72e85c115535d7ae2d91af99b06dfa347bb9fb159d1e593c"
-    sha256 cellar: :any,                 arm64_sonoma:      "a46115bd23886619f38846580237988bfa061f33c7c1e0ff29e9663a581a7c86"
-    sha256 cellar: :any,                 arm64_ventura:     "1006d795c57a2c0dd47b6bd67bd77f28b4c72e8428574e7d97f886928eedd41c"
-    sha256 cellar: :any,                 arm64_monterey:    "bba71b29396ad2355cfa1e4fa058f88971f590b32ab46d4b2aa79a4071766873"
-    sha256 cellar: :any,                 sonoma:            "f358d5011c1944797eaa8a8c892c5437484d2a74a02389edcb3772cfaff7a565"
-    sha256 cellar: :any,                 ventura:           "b4736c1784135e82aeb5295997651aeac7305709b345166ba3fd24a901339fcd"
-    sha256 cellar: :any,                 monterey:          "807e0114c95152e4a4b4a4b72f0270415aa83eb0211a43488d88c65da65e85fe"
-    sha256                               arm64_linux:       "24b267be5f6ae9004eb11f15a427187078c08a201a777c5a72bb545966786566"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "23e93794ed9518e89338dcfad821b7dbd184c3d46a843b52c05548ffe5bd5f00"
+    manifest_sha256 "f62fe7de0be02ec9318da1b36d3f20313809752683bff4e9feeb9c1680b61704"
+    sha256 cellar: :any, arm64_golden_gate: "f654953118729fe8de98f6ccb95d9063ed4412ef21aeeca20495df072cd67917"
+    sha256 cellar: :any, arm64_tahoe:       "052e08fef8f7aa42efbd9afe8be9c22e17f7c957adfa649b27a41e35197b3c72"
+    sha256 cellar: :any, arm64_sequoia:     "fa756eb6ab74e6d3717203ed2b92cc7152ff0f14ac89eae7ede4ef61385121ff"
+    sha256 cellar: :any, arm64_linux:       "ec91be51683cfa776bd5a2377854ce4b8ecd746b45c30c7898955e1f8bcbcf0f"
+    sha256 cellar: :any, x86_64_linux:      "53ac0656761281f6800046fb8e2d89243343a5fb6c9fff1f0fdf624f0e7333c8"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "mesa"
+
+  on_macos do
+    depends_on "mesa"
+  end
+
+  on_linux do
+    depends_on "libglvnd"
+  end
 
   deny_network_access!
 
   def install
-    system "meson", "setup", "build", "-Dgl_provider=gl", *std_meson_args
+    gl_provider = OS.linux? ? "glvnd" : "gl"
+    system "meson", "setup", "build", "-Dgl_provider=#{gl_provider}", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end

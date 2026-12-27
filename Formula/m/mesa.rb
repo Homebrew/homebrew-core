@@ -20,16 +20,17 @@ class Mesa < Formula
     { "GPL-1.0-or-later" => { with: "Linux-syscall-note" } }, # include/drm-uapi/sync_file.h
     { "GPL-2.0-only" => { with: "Linux-syscall-note" } }, # include/drm-uapi/{d3dkmthk.h,dma-buf.h,etnaviv_drm.h}
   ]
+  revision 1
   compatibility_version 1
   head "https://gitlab.freedesktop.org/mesa/mesa.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d4bafba4e97eecb74a21b6e0abb30cde81104bda31f3c54299e42c74df5df9d7"
-    sha256 arm64_golden_gate: "44760941440970da51393ca6adfbb6494a20219f60ba05dc578cb871546acaf2"
-    sha256 arm64_tahoe:       "6abc2726d92efcf595cdfb6e2e852a400dd18212dc437a9395359cd2db70ee61"
-    sha256 arm64_sequoia:     "7e887be8f7e0d471643a1175f7492b3b762ca9a0538d08750ca1da2026af1961"
-    sha256 arm64_linux:       "dd0ad09d173be2832ddb75fbdc20cf9654bae254305432c473589ef586e8bc72"
-    sha256 x86_64_linux:      "c5dc24479af7a7bd8662b86a799bf2943cd595df8a183edebfb42c1e57cc2eab"
+    manifest_sha256 "26c7069bd59304618960ffe56e42e889ede5c1d0a77628db9d56056190ee3e81"
+    sha256 arm64_golden_gate: "06b2a08c361db154938eca76a3a3038e096fbe6d226e9ba7a188c8b86088821c"
+    sha256 arm64_tahoe:       "1f76f50e8d3b36bb8bedec5ce37403bc992283561fc4a2e939e7c32924acd65b"
+    sha256 arm64_sequoia:     "d9a8853afc1ce99da55c5f6be9e98da64186eec9b6260b30b0c46b33aeaa4658"
+    sha256 arm64_linux:       "4248fc9ff5e3f77fbdc232ff0e6e12741b7d6929a9a0ddf2bc248d89c4f1777b"
+    sha256 x86_64_linux:      "0001ac8f36092968f0d32d8dacf171881bc5f09be7c9f40a30d23b987cd15865"
   end
 
   depends_on "bindgen" => :build
@@ -75,6 +76,7 @@ class Mesa < Formula
     depends_on "wayland-protocols" => :build
 
     depends_on "libdrm"
+    depends_on "libglvnd"
     depends_on "libxml2" # not used on macOS
     depends_on "libxshmfence"
     depends_on "libxxf86vm"
@@ -197,6 +199,7 @@ class Mesa < Formula
         -Dgbm=enabled
         -Dgles1=enabled
         -Dgles2=enabled
+        -Dglvnd=enabled
         -Dglx=dri
         -Dintel-rt=enabled
         -Dlmsensors=enabled
@@ -236,5 +239,14 @@ class Mesa < Formula
     %w[glxgears.c gl_wrap.h].each { |r| resource(r).stage(testpath) }
     flags = shell_output("pkgconf --cflags --libs gl x11 xext").chomp.split
     system ENV.cc, "glxgears.c", "-o", "gears", *flags, "-lm"
+
+    (testpath/"test.vert").write <<~GLSL
+      #version 110
+      void main() {
+          gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
+      }
+    GLSL
+    expected = "expression vec4 * (var_ref gl_ModelViewProjectionMatrix) (var_ref gl_Vertex)"
+    assert_match expected, shell_output("#{bin}/glsl_compiler --version 110 --dump-hir test.vert")
   end
 end

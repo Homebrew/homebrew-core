@@ -4,17 +4,17 @@ class Glew < Formula
   url "https://downloads.sourceforge.net/project/glew/glew/2.3.1/glew-2.3.1.tgz"
   sha256 "b64790f94b926acd7e8f84c5d6000a86cb43967bd1e688b03089079799c9e889"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
   head "https://github.com/nigels-com/glew.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "4da079a9d0daaf1ff543956b094a68c19cdd4cd4e9cc68b9f0c27623dd6bb89a"
-    sha256 cellar: :any, arm64_golden_gate: "6fa553d6cf43a6eab23005df9e38bd5b2f6597534f1e1cc53b9ffe7a0398e9d4"
-    sha256 cellar: :any, arm64_tahoe:       "41a7f57c0f003d4ec7e042fde179cad2cadd504418db453a9738df775214a608"
-    sha256 cellar: :any, arm64_sequoia:     "db97decd397b3df69d9c00ebedf0442bb756fc0da6d10c029c51a8779deb2bb6"
-    sha256 cellar: :any, arm64_linux:       "6dc8bbe25f8e5eb5272225677c055ec3fa2ad525dbb616985c6b3471690b33bd"
-    sha256 cellar: :any, x86_64_linux:      "88b1451b62ed6c211dbebfa36d6e3f21e975f13e96c9351c83d637a462423457"
+    manifest_sha256 "64fb8ea7093822bbcb6e20fa3e3a633a7a68ef780a4ec82a08a0597294e8a434"
+    sha256 cellar: :any, arm64_golden_gate: "d767b5b74ffa7f053719c67e8cc972cc81f8158c3a745f4c7abf2cff0137545e"
+    sha256 cellar: :any, arm64_tahoe:       "03afa3b05ad207cdde6d7396348017f51b83c793b2fbc85155a6f22b954a351f"
+    sha256 cellar: :any, arm64_sequoia:     "5eaf201eb45f9220d604374a9f235f462463fc26e6a9a09b0e51ed00f14d2c84"
+    sha256 cellar: :any, arm64_linux:       "b87ee6dff6834fa17d056a0c9474c4e6cc55cb9cb50cbf6842ed369981c56109"
+    sha256 cellar: :any, x86_64_linux:      "ecaf45fc5497118be669b2b6805e062d8f198965c8b92eb1815158a6a33d2f9a"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -22,25 +22,16 @@ class Glew < Formula
   on_linux do
     depends_on "freeglut" => :test
     depends_on "xorg-server" => :test
+    depends_on "libglvnd"
     depends_on "libx11"
-    depends_on "mesa"
     depends_on "mesa-glu"
-  end
-
-  # OpenGL extension fixes.
-  patch do
-    url "https://github.com/nigels-com/glew/commit/a7c9cc7c01fa9d59322edf702b6d59e10fe427cb.patch?full_index=1"
-    sha256 "d177dc99fb81d310d2b78b051cdddb4432843904806952794040f8201d702c0c"
-    type :backport
-    resolves "https://github.com/nigels-com/glew/pull/455"
   end
 
   deny_network_access!
 
   def install
-    args = ["-DCMAKE_INSTALL_RPATH=#{rpath}"]
-    args << "-DOPENGL_glx_LIBRARY=#{formula_opt_lib("mesa")}/libGL.so" if OS.linux?
-    system "cmake", "-S", "./build/cmake", "-B", "_build", *args,
+    system "cmake", "-S", "build/cmake", "-B", "_build",
+                    "-DCMAKE_INSTALL_RPATH=#{rpath}",
                     *std_cmake_args(find_framework: "FIRST")
     system "cmake", "--build", "_build"
     system "cmake", "--install", "_build"
