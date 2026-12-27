@@ -4,6 +4,7 @@ class Muvm < Formula
   url "https://github.com/AsahiLinux/muvm/archive/refs/tags/muvm-0.7.0.tar.gz"
   sha256 "3cf9ffe550a01ed6438d1f0a4ab31a5b98af4855655f603f71a84d57e7913c3f"
   license "MIT"
+  revision 1
   head "https://github.com/AsahiLinux/muvm.git", branch: "main"
 
   livecheck do
@@ -20,7 +21,7 @@ class Muvm < Formula
   depends_on "llvm" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libkrun"
+  depends_on "libkrun@1"
   depends_on :linux
   depends_on "passt" => :no_linkage
   depends_on "systemd" # for libudev
