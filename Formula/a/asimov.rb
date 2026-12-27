@@ -7,8 +7,8 @@ class Asimov < Formula
   head "https://github.com/AsimovMac/asimov.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d3e1cf9deebe7e65395d9fbc92118369b0d320a194e7668ac4043603aa7b1e07"
-    sha256 cellar: :any_skip_relocation, all: "5b9f23f6256cff2b8b06d9606c2741686ef10da95d63139cbe30d056ca1ffd5d"
+    manifest_sha256 "4eba192a5369dcef09f29c06bc82063660e7d5a9c3dfeb641e1297f5289be802"
+    sha256 cellar: :any_skip_relocation, all: "5a0fb351647d887eb6af647416d98bc8600e8ed5c21bda2f4dbda3ec4f20cb2d"
   end
 
   deny_network_access!
