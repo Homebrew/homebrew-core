@@ -1,8 +1,8 @@
 class LuxCli < Formula
   desc "Luxurious package manager for Lua and Luau"
   homepage "https://lux.lumen-labs.org"
-  url "https://github.com/lumen-oss/lux/archive/refs/tags/v0.55.10.tar.gz"
-  sha256 "6636da68d35b8d3b49757c1d63f7371533dbe3d0703e3295c07b06f8f831f435"
+  url "https://github.com/lumen-oss/lux/archive/refs/tags/v0.55.11.tar.gz"
+  sha256 "215a6d65c30b3b00fe062031fc62baa0b3d6c8b587957d83406c766e10ad3079"
   license "LGPL-3.0-or-later"
   head "https://github.com/lumen-oss/lux.git", branch: "main"
 
@@ -12,12 +12,12 @@ class LuxCli < Formula
   end
 
   bottle do
-    manifest_sha256 "f330782b30598c1cee16a99d93f0ce1525f123f49183a00216c1f54388e0f372"
-    sha256 cellar: :any, arm64_golden_gate: "27d55de5538f4ba56ac86be7011abb954e75f47de3ff26eae1fc1084d8fc94c4"
-    sha256 cellar: :any, arm64_tahoe:       "9fdcd3851d950df5b98cccfef3ae23f526d11ba6669744745ac8cc95d045cd66"
-    sha256 cellar: :any, arm64_sequoia:     "6d9ae6256863799c1ec2d87b160227488a1dd732f1ba0162b352d2c981b3bf64"
-    sha256 cellar: :any, arm64_linux:       "1d280d5b1eefd20c193c440f22146dbd6b13f12d130fc5673b16cb391865edd3"
-    sha256 cellar: :any, x86_64_linux:      "6252e322ea8188d2b674b2aa734b8964ba04ccf0db64c1b0f105419444b3a276"
+    manifest_sha256 "03c72bedc665e2ba827d7c329818719f614fc820460884a31c6dc3c84a63f658"
+    sha256 cellar: :any, arm64_golden_gate: "bbc898074a6055321761b2c431be94ddd085a3198418fbe6e548d22c3b39963c"
+    sha256 cellar: :any, arm64_tahoe:       "be78a55feeba928c203fb81da0c8a31c281a216b829ec705d9f26dda1db2347e"
+    sha256 cellar: :any, arm64_sequoia:     "64eabfa9c1225dd58a3b504ab5ca7f245c8db382f5268c224a6eaba752b15df6"
+    sha256 cellar: :any, arm64_linux:       "bc00b8adb5b667cdb809b1249d899d137ff0ccfb872fefde45c72b11ead6c404"
+    sha256 cellar: :any, x86_64_linux:      "3aad07040a2d28d53980745a3c58c5ca01d1b3c89eedb444dbce6a277bb8ffb6"
   end
 
   depends_on "pkgconf" => :build
