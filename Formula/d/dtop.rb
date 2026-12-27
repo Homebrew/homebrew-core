@@ -7,12 +7,12 @@ class Dtop < Formula
   head "https://github.com/amir20/dtop.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4404c92ea4e668ece3aa1325c18a31ce66c441295b75887c31373044b14b9fd6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99cab94915e491aae342f8bd59bb1158311b4e1b92632f717e04914342d33686"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e68ee2728ce92476f287d82c033000ff0249c26719fe983bf04088606d5eabe0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b08963ab7d4d0252a71db266ab43437c7a808d5d775569e2911e4eedb5d6aeda"
-    sha256 cellar: :any,                 arm64_linux:       "40a0e80153b20bedbab56c49b9fd26b2406c3448261ad4d1d9d6afcfe71d9a01"
-    sha256 cellar: :any,                 x86_64_linux:      "b592a93e1c1cc170d7484b54a763b251dcde860f21f5d3c88aad6d9b6989a3ec"
+    manifest_sha256 "9e519533240176c7b0392a1e363d57dc981cf8b49345418109e48e3c0f536930"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "888f3f65dce2e006e0c042fa0f383c7101ece87a57d5f9d39bf608789f1ea7bd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e01a60eea8cb29d614c6148c07a20880b9d9762755dbb691d723f3c94f5f742f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5fafe65b5c583dd943aff27739794cdb4b84b297e700b62920b884541d022cf"
+    sha256 cellar: :any,                 arm64_linux:       "3cd03803776054b09749fe172abbe4fe74c9a4a08426372430d419af3e0613e6"
+    sha256 cellar: :any,                 x86_64_linux:      "bc176ecc0889bc09bc877fb04338c86b28586fbd95cc660ab355078bf9e7953b"
   end
 
   depends_on "rust" => :build
