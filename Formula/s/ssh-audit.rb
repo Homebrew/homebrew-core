@@ -9,9 +9,8 @@ class SshAudit < Formula
   head "https://github.com/jtesta/ssh-audit.git", branch: "master"
 
   bottle do
-    rebuild 3
-    manifest_sha256 "295c06aa8f480a11ba6af215d21bc2fd547e0c542c4fb11a69aa5f2599b6f4d4"
-    sha256 cellar: :any_skip_relocation, all: "65f1074f9a362709f7449e794cc2d3555b6a498dd3a6c4a5a2d4afcd865169df"
+    manifest_sha256 "b6cf0119068cb7cb44aabfc6ab98566109bc8827793b0abcaad5cff2063de6fb"
+    sha256 cellar: :any_skip_relocation, all: "6b89b0e2d6b6cf91bdcbdc63c33fc019fdba28ee5da0dc0b3b6e003a7e995b39"
   end
 
   depends_on "python@3.15"
