@@ -6,6 +6,15 @@ class Ejson < Formula
   license "MIT"
   compatibility_version 1
 
+  bottle do
+    manifest_sha256 "6329ca2aecbce0b9f8c6ef54c51ede50dbac73709b2c145ab273f624aaadcc02"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "42ef00bacd22664c0147bfb93060d64a49f2c67002d49f39f08cbb515146b4ce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42ef00bacd22664c0147bfb93060d64a49f2c67002d49f39f08cbb515146b4ce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "42ef00bacd22664c0147bfb93060d64a49f2c67002d49f39f08cbb515146b4ce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ce7dacd9df0091f52a1895467743b830249d8a6d2e636f888807ddfb779988a3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0827a85ada567b257b5b0ceaa810627e4d6dd284b972492215ed67203feb5966"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
