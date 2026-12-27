@@ -1,8 +1,8 @@
 class Memex < Formula
   desc "Index and search local agent conversation history"
   homepage "https://github.com/nicosuave/memex"
-  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.42.0.tar.gz"
-  sha256 "d6d4cab531b44fb015b4da34a3dd007edafebf46d310b06094989c043bbab39e"
+  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.43.5.tar.gz"
+  sha256 "4efe21f49b919126a72914313106e9c2c44352337ff6e77ce4e0b84adb1dabc6"
   license "MIT"
   head "https://github.com/nicosuave/memex.git", branch: "main"
 
@@ -19,7 +19,7 @@ class Memex < Formula
   depends_on "rust" => :build
   depends_on "onnxruntime"
 
-  uses_from_macos "sqlite"
+  uses_from_macos "sqlite", since: :tahoe # requires sqlite3_set_clientdata
 
   on_linux do
     depends_on "openssl@4"
