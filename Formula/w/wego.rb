@@ -1,8 +1,8 @@
 class Wego < Formula
   desc "Weather app for the terminal"
   homepage "https://github.com/schachmat/wego"
-  url "https://github.com/schachmat/wego/archive/refs/tags/3.0.1.tar.gz"
-  sha256 "5ee182f9a821f148a9e810c442bfe6f082276dc65e48782eb1d8e74c0f6ab234"
+  url "https://github.com/schachmat/wego/archive/refs/tags/3.1.tar.gz"
+  sha256 "7924bcb03e330e02dbbd0275ff263e43582842e8d0bfd6a863235810e9fa19b6"
   license "ISC"
   head "https://github.com/schachmat/wego.git", branch: "master"
 
@@ -29,6 +29,12 @@ class Wego < Formula
 
   test do
     ENV["WEGORC"] = testpath/".wegorc"
-    assert_match(/no .*API key specified./, shell_output("#{bin}/wego 2>&1", 1))
+    (testpath/"weather.json").write <<~JSON
+      {"Location": "Homebrew", "Current": {"Desc": "Light drizzle", "TempC": 21}}
+    JSON
+
+    output = shell_output("#{bin}/wego -backend json -location weather.json -days 0")
+    assert_match "Weather for Homebrew", output
+    assert_match "Light drizzle", output
   end
 end
