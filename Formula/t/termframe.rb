@@ -1,18 +1,18 @@
 class Termframe < Formula
   desc "Terminal output SVG screenshot tool"
   homepage "https://github.com/pamburus/termframe"
-  url "https://github.com/pamburus/termframe/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "54f12bb7f724f6fb7806222261942ea4533bf361339b444bc129fb39a2d89ff9"
+  url "https://github.com/pamburus/termframe/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "1f3b77d6bedca4f4fc62523f2ebea29985986937296966c8159584057b91cdc3"
   license "MIT"
   head "https://github.com/pamburus/termframe.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0262f0f2cb3fba5b13f02ac4cfcb924aac540477bb9c72938f41f3d62dc0e9e1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d7844a7d511f35df30c7b0210828317acecf0403e4db29249f9c74cd7dcf3433"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "144da9fd46e07960915b2f8e6b499810e1ead9e95f49be59ab71c85892239436"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7c6c42769b5093a9624b0b92467171bc8740a06dbbb5cd2622c393ced66153fa"
-    sha256 cellar: :any,                 arm64_linux:       "80c6d33d8508fa520151693850ba8bbc5458ff4421e2609052e469351507cdc9"
-    sha256 cellar: :any,                 x86_64_linux:      "3203ae7d7ef34ca7c16b1c55d2e4077ffda23368d81d97d921f82cdb947e5d2b"
+    manifest_sha256 "5ec91d248e411a3089bae23662295725dd4668d760bdf36abb2b9c6a6106bbc2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7992eee3a7c7e5e2ad5335fc4eeb0b01388a729c062e835cbfeabd3d66d7923c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d32f36792a3fbd74ac8b9e7a38469610477046e372a3db9776821af7b6611c26"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "188243cff949ff714f15062f29ef54cdd8507ba0c904c770f7435c32b38a0d3e"
+    sha256 cellar: :any,                 arm64_linux:       "68e430635c3f036daf4ca82179798070fe55a3dbab089e611bf126f5603b8dae"
+    sha256 cellar: :any,                 x86_64_linux:      "8e5f33bc4807b6f044a3ca3bf736cd12964f7bc464b46d173b34357e915ea3d8"
   end
 
   depends_on "rust" => :build
