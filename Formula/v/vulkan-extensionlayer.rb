@@ -61,7 +61,7 @@ class VulkanExtensionlayer < Formula
 
   test do
     ENV.prepend_path "VK_LAYER_PATH", share/"vulkan/explicit_layer.d"
-    ENV["VK_ICD_FILENAMES"] = Formula["vulkan-tools"].lib/"mock_icd/VkICD_mock_icd.json"
+    ENV["VK_ICD_FILENAMES"] = formula_opt_lib("vulkan-tools")/"mock_icd/VkICD_mock_icd.json"
     ENV["VK_MEMORY_DECOMPRESSION_FORCE_ENABLE"]="true"
     ENV["VK_SHADER_OBJECT_FORCE_ENABLE"]="true"
     ENV["VK_VK_SYNCHRONIZATION2_FORCE_ENABLE"]="true"
