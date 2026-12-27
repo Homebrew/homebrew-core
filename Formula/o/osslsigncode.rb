@@ -1,8 +1,8 @@
 class Osslsigncode < Formula
   desc "OpenSSL based Authenticode signing for PE/MSI/Java CAB files"
   homepage "https://github.com/mtrojnar/osslsigncode"
-  url "https://github.com/mtrojnar/osslsigncode/archive/refs/tags/2.16.tar.gz"
-  sha256 "c8fce7cdb0f1643d98a6689cb3106fda8265f17014fd7912856c9473f9b141a7"
+  url "https://github.com/mtrojnar/osslsigncode/archive/refs/tags/2.17.tar.gz"
+  sha256 "f7cac329d3bf1330ddc47f4ecea1ba5179757b5cf86663f4d27cd0d9253c1fcf"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -29,17 +29,14 @@ class Osslsigncode < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Fix permission issue when installing bash completionn
-  patch :DATA
-
   deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", "-DBASH_COMPLETION_USER_DIR=#{share}", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
-    bash_completion.install "osslsigncode.bash" => "osslsigncode"
+    bash_completion.install share/"bash-completion/completions/osslsigncode.bash" => "osslsigncode"
   end
 
   test do
@@ -47,17 +44,3 @@ class Osslsigncode < Formula
     assert_match "osslsigncode", shell_output("#{bin}/osslsigncode --version")
   end
 end
-
-__END__
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 2ffeb4e..7e2bc01 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -33,7 +33,6 @@ include(FindCURL)
-
- # load CMake project modules
- set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${PROJECT_SOURCE_DIR}/cmake")
--include(SetBashCompletion)
- include(FindHeaders)
-
- # define the target
