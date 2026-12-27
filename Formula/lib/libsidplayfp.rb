@@ -1,8 +1,8 @@
 class Libsidplayfp < Formula
   desc "Library to play Commodore 64 music"
   homepage "https://github.com/libsidplayfp/libsidplayfp"
-  url "https://github.com/libsidplayfp/libsidplayfp/releases/download/v3.2.0/libsidplayfp-3.2.0.tar.gz"
-  sha256 "20cfe71695718498a726f766dd3686a8b3fc8d2ebb3f1a7b98463777654a6da6"
+  url "https://github.com/libsidplayfp/libsidplayfp/releases/download/v3.3.0/libsidplayfp-3.3.0.tar.gz"
+  sha256 "8386ecfd8dbdc1a3e6c47e91566e5104c3386b3d772712bd0dc08ef8dbcaf9fb"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Libsidplayfp < Formula
   end
 
   bottle do
-    manifest_sha256 "05f24fc916879571c253916f2b8e72f4d2074fa2a5fb060690d9e2fefa98ee6e"
-    sha256 cellar: :any, arm64_golden_gate: "aa7edd0c8a77e92f7924d4822b58abea50c3905b7ede905f796fec666e7ad2d3"
-    sha256 cellar: :any, arm64_tahoe:       "f2a58b1adb57f6dd5d5492b2c6d928d2bdeaf310f6bbd97dc528ae3dd911e27f"
-    sha256 cellar: :any, arm64_sequoia:     "1ca856af28e3b6cff647b08d676b846603fdb17210816b2456f262e7e557478a"
-    sha256 cellar: :any, arm64_linux:       "645e49e8237f21ad49e5a8a4dfa5c75e890fc373405c9b8305107fcb6df1e1e1"
-    sha256 cellar: :any, x86_64_linux:      "ec63195ce1c57b3ed0a3f36d3959cb8461182dbccef5585e3b49b3c27ed9c294"
+    manifest_sha256 "4dc61e14a6c108b958d6bcac53e7af9f8b4a261a8163c6485800eeb629140065"
+    sha256 cellar: :any, arm64_golden_gate: "474423c91abecf46c8e05d6b672c5956c6225b4782fa284100a04e9046cb5687"
+    sha256 cellar: :any, arm64_tahoe:       "9489e10b1294360a086b78bfe01b831ed9a9c459ff531c8bb6c4521d2b2cb75a"
+    sha256 cellar: :any, arm64_sequoia:     "5a47915722d686094ffaee2597f730e45f39bf0843147a7d937e546ff01178d5"
+    sha256 cellar: :any, arm64_linux:       "83f9291965ef1a90245b0bbb6e03dfeb73caae8fc9f596f038baf853182d7564"
+    sha256 cellar: :any, x86_64_linux:      "3d71409a108381938c3deab10580940de629316ccd2b345c728fa30b06f5b2c6"
   end
 
   head do
