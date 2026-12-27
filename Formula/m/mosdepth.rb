@@ -67,7 +67,7 @@ class Mosdepth < Formula
     deps = %w[hts-nim docopt regex unicodedb]
     deps.each { |r| resource(r).stage(vendor/r) }
 
-    htslib = Formula["htslib"]
+    htslib = dep("htslib")
     args = deps.map { |r| "--path:#{vendor}/#{r}/src" }
     args += [
       "--passC:-I#{htslib.opt_include}",
