@@ -12,7 +12,7 @@ class Transcrypt < Formula
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "util-linux" => :no_linkage # for column
   end
 
   deny_network_access!

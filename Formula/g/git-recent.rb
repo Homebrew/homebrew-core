@@ -10,10 +10,10 @@ class GitRecent < Formula
     sha256 cellar: :any_skip_relocation, all: "f1beb95313698c139b547502963a092d0446a5ede532ba1048442d43b6601288"
   end
 
-  depends_on "fzf"
+  depends_on "fzf" => :no_linkage
 
   on_linux do
-    depends_on "util-linux" # for `column`
+    depends_on "util-linux" => :no_linkage # for column
   end
 
   conflicts_with "git-plus", because: "both install `git-recent` binaries"
