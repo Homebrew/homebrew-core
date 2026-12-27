@@ -9,13 +9,12 @@ class Remarshal < Formula
   head "https://github.com/remarshal-project/remarshal.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "1333855aac1eaa2ee647699d97a1269e391aab1c54ecad00675175b13a620e57"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b6c25d2667bd00593415155fa5a8a80ddc22b4ebfacefc870dd448ed9219698"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c27c6585ced0c8ba2d95be74405e5b8dfbd98fa94931a0e9e6727717e0cb82ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1f4122c3ddc738739c1f62a834bb9e8ea4db8d5e60f1f3a1aceaca9b67903102"
-    sha256 cellar: :any,                 arm64_linux:       "2d89bf9164c508b1bb8847355735fb63f21b488ceb09e2cf5f6921897cdb947a"
-    sha256 cellar: :any,                 x86_64_linux:      "68366c4cbeab6c302cd31706c72953624361642eeb564d78cd2ea7798c7ce50b"
+    manifest_sha256 "629e067469dbd9c6ca38a1919c05000731937c4070abb6cc484be2cfd56da826"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9e6e900865b1a4abf0b255ede93d7318cdd4fa4628dab68b4fd674e8f22d2b62"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a4171db706130210b8c3cd1b763b0f4e77890a2f13a1692f13e22968683801d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6840c191c8dad1ed4c056937faa97a3f548e7074183bf1c36d95447f9d428bbc"
+    sha256 cellar: :any,                 arm64_linux:       "eaba6f35d6625d3ba63f095137bb590bd3a02779adfa71a1adda43e660f5b119"
+    sha256 cellar: :any,                 x86_64_linux:      "d174b77260b8188f7b9c684b14bd4b648073eedfe4425b2b44475f4a0d32329c"
   end
 
   depends_on "python@3.15"
