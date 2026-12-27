@@ -1,0 +1,15 @@
+Formula/f/flexiblas.rb
+  h_9df9c32c3f321d 14,25,27-28
+  h_9df9c32c3f321d 12-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "832e0ef9b7191bf7aee512b74c2ebf54a8236bd0",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
