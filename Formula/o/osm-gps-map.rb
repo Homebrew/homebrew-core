@@ -1,17 +1,17 @@
 class OsmGpsMap < Formula
   desc "GTK+ library to embed OpenStreetMap maps"
   homepage "https://github.com/nzjrs/osm-gps-map"
-  url "https://github.com/nzjrs/osm-gps-map/releases/download/1.2.2/osm-gps-map-1.2.2.tar.gz"
-  sha256 "051383588f0fdb60f59047c6559110c35025ea72b6eca700af532c020a6b55ec"
+  url "https://github.com/nzjrs/osm-gps-map/releases/download/1.2.3/osm-gps-map-1.2.3.tar.gz"
+  sha256 "d153c38fbdc3d6831fd58c43bdca1d0e663885a49899fcdb04f089cca54eb6f6"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "f7ff9e0c0d702ffd4974b8e1279df95541702508db764774f4d561b2844568ec"
-    sha256               arm64_golden_gate: "9a229e9b70d62a524600d7f89ebda612f222bffabd2340109bd9ba1ed96d4247"
-    sha256               arm64_tahoe:       "175de31db5ba8bd2636c7fa860f6a13050ea71363f9312c339cde398493c5167"
-    sha256               arm64_sequoia:     "a8e0f7a4b7046c6c30afbd7a1931b617be827530341d606ef316309db1ad8181"
-    sha256 cellar: :any, arm64_linux:       "9e3dd4c5d6fb320fa3cd3cac822da56a6e3da0597f939b39e8e43f0fe86de760"
-    sha256 cellar: :any, x86_64_linux:      "04cf9db2cbcd94d6be58587b2fa5b247c3bdedf930f1889fdce6d203454cef0c"
+    manifest_sha256 "bc8f803583680f7bb783a60db8fcc77c98de58401e938c6e782b4dbbbd7d0cfc"
+    sha256               arm64_golden_gate: "b7801d458ad54b182bfde77a3c8854aef1b6d056abbd72307f15eba1081f9fc1"
+    sha256               arm64_tahoe:       "730201a8c8c5441c5f2de9a395e343c90f58403160e7cb357d6e5b41afd0bd79"
+    sha256               arm64_sequoia:     "7667e71a69e49eee43b927a4b7a6da452b92c8fde578e0d14853a1ebc9572772"
+    sha256 cellar: :any, arm64_linux:       "fd7cdf7d11aef7bf7f6f0e626a8d8ac5ef1cbd1d86bfcdcfc774c82b9cb10a7c"
+    sha256 cellar: :any, x86_64_linux:      "91ffa14f7771fa8b01e35e19c9f673b4c462c3b23d1cbe55800484943922a9d8"
   end
 
   head do
@@ -47,6 +47,10 @@ class OsmGpsMap < Formula
   deny_network_access!
 
   def install
+    # `g-ir-scanner` cannot parse C23 `typeof` in Clang headers
+    # https://gitlab.gnome.org/GNOME/gobject-introspection/-/merge_requests/570
+    ENV["ac_cv_prog_cc_c23"] = "no"
+
     configure = build.head? ? "./autogen.sh" : "./configure"
     system configure, "--disable-silent-rules", "--enable-introspection", *std_configure_args
     system "make", "install"
