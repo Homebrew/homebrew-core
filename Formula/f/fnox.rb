@@ -4,6 +4,7 @@ class Fnox < Formula
   url "https://github.com/jdx/fnox/archive/refs/tags/v1.55.0.tar.gz"
   sha256 "85096848a651303cbbb2ce224068607575e190f876e6928b0492bb3a3efd1c7d"
   license "MIT"
+  revision 1
   head "https://github.com/jdx/fnox.git", branch: "main"
 
   bottle do
@@ -38,10 +39,14 @@ class Fnox < Formula
   end
 
   def install
-    ENV["AWS_LC_SYS_USE_SYSTEM"] = "1" if OS.linux?
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
     ENV["OPENSSL_NO_VENDOR"] = "1"
-    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.mac?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
+    if OS.linux?
+      ENV["AWS_LC_SYS_SYSTEM_DIR"] = dep("aws-lc").opt_prefix
+      # Avoid linking OpenSSL as its symbols conflict with `aws-lc`
+      ENV["OPENSSL_LIBS"] = ""
+    end
 
     system "cargo", "install", *std_cargo_args
 
@@ -67,5 +72,11 @@ class Fnox < Formula
     system bin/"fnox", "set", "TEST_SECRET", "test-secret-value", "--provider", "age"
     assert_match "TEST_SECRET", shell_output("#{bin}/fnox list")
     assert_match "test-secret-value", shell_output("#{bin}/fnox get TEST_SECRET")
+
+    if OS.linux?
+      require "utils/linkage"
+      libcrypto = dep("openssl").opt_lib/shared_library("libcrypto")
+      refute Utils.binary_linked_to_library?(bin/"fnox", libcrypto), "Unwanted linkage to OpenSSL!"
+    end
   end
 end
