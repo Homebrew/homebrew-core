@@ -1,8 +1,8 @@
 class Bottom < Formula
   desc "Yet another cross-platform graphical process/system monitor"
   homepage "https://clementtsang.github.io/bottom/"
-  url "https://github.com/ClementTsang/bottom/archive/refs/tags/0.16.0.tar.gz"
-  sha256 "1cf138373d1ae7b6f7cf031bd5b00559c88ecfc8c078a496406c7ae88242f54b"
+  url "https://github.com/ClementTsang/bottom/archive/refs/tags/0.16.1.tar.gz"
+  sha256 "01dc61db74b9ad9d202ec8d095c6a8cb8fcdc56bdd3eef79e271d67de9a9c72f"
   license "MIT"
   head "https://github.com/ClementTsang/bottom.git", branch: "main"
 
