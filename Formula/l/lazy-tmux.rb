@@ -1,17 +1,17 @@
 class LazyTmux < Formula
   desc "Save all your tmux sessions and lazy restore them"
   homepage "https://lazy-tmux.xyz"
-  url "https://github.com/alchemmist/lazy-tmux/archive/refs/tags/v0.3.8.tar.gz"
-  sha256 "345b7ef74acaf82ae1867be85c3055972c22cf3a49bc9cfd50d8f9f26a8141ea"
+  url "https://github.com/alchemmist/lazy-tmux/archive/refs/tags/v0.3.9.tar.gz"
+  sha256 "01f095d2f6f431049f240fd7c6402ce95f49cfc3dfa7a994b9f46949a612e200"
   license "MIT"
 
   bottle do
-    manifest_sha256 "769532e212641261a8dea5dc5f60b60d5682b47d96ef120a3f0aaf44191354c7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e307b3e694978608e804dc6e2c98c60b10245c89566d2688b4a3a2a40a1ad9f9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e307b3e694978608e804dc6e2c98c60b10245c89566d2688b4a3a2a40a1ad9f9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e307b3e694978608e804dc6e2c98c60b10245c89566d2688b4a3a2a40a1ad9f9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a6b22f38002b79b708d85a5767fcd10e266859a2e10f0edc222f57612602d533"
-    sha256 cellar: :any,                 x86_64_linux:      "12d6b7f0645ebfa226f77022d1f31cc4ea5bf0aeda222da3e6c7cac1fa283a7b"
+    manifest_sha256 "315b54ecbabf3ff37653606b800be7bbc8409dabc6683f7570a15180a5c3d459"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10444b17ca0c8764f2807b84d549e52bd732a6cff09e012c6c22c8ad011830f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10444b17ca0c8764f2807b84d549e52bd732a6cff09e012c6c22c8ad011830f9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10444b17ca0c8764f2807b84d549e52bd732a6cff09e012c6c22c8ad011830f9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a19f60424596720d70d71b2c9f5e6467b974e2f4adf771cb8f86e4a5b0a2624d"
+    sha256 cellar: :any,                 x86_64_linux:      "20fff844c81af148b8a70ffa93cc7a14074d6081602acbc64a24df7bcfe71cf5"
   end
 
   depends_on "go" => :build
