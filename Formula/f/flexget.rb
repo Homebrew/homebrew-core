@@ -8,12 +8,13 @@ class Flexget < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "adf512a9cc67df5a61f1e0ce78868ddbd457553441d0c6efec6d37b9b24de68f"
-    sha256 cellar: :any, arm64_golden_gate: "27b053fc7900bb914861ede068f8d40f739939cb2af5b17e10a999b77df3149a"
-    sha256 cellar: :any, arm64_tahoe:       "73637fdd5075348f695c539bb8986e034e69fc89fc0b33b1481ead3c2e37cecb"
-    sha256 cellar: :any, arm64_sequoia:     "f53399f272be4365a6c84dfb3792a8e77ca7959495ddd371b8ec0a871086bf2b"
-    sha256 cellar: :any, arm64_linux:       "00c628be002bdc10a76ad45bd127bc3fb209884ad8947a80db544d5cae6d6d5e"
-    sha256 cellar: :any, x86_64_linux:      "b6b706b16127ef397c5ec72f9d60d5e49f116f8279ff2facf102a2c1b41e72f8"
+    rebuild 1
+    manifest_sha256 "9901b4bdc3fbfc8656cff987662d83031ae0984c316b56925845fd235eb3c735"
+    sha256 cellar: :any, arm64_golden_gate: "950dd60e4e3b30eb58ac139a3a6f316b38f0c2cf2dc4dc62659a190ea944339d"
+    sha256 cellar: :any, arm64_tahoe:       "97e1722bea86602ddbaac5ad1bcd4ad44a27e1a51a75ebd42eff5686b527f57d"
+    sha256 cellar: :any, arm64_sequoia:     "2a409f440358d39de44f74fedded9e3527b325858d998475cdd3119f74dc063b"
+    sha256 cellar: :any, arm64_linux:       "9630de2ce3fc0c98427b3c7526eecdbd195c389bec15d85952ab89ec00595220"
+    sha256 cellar: :any, x86_64_linux:      "31ccf7adefca74ef5bb901fc8f611d84501393301757db4441625255170097b4"
   end
 
   depends_on "rust" => :build
@@ -419,15 +420,38 @@ class Flexget < Formula
     sha256 "70392c0fff39459d7f55d0211151401e79e76fcc6e2c22b61add62900359c7c1"
   end
 
+  resource "webui-v1" do
+    url "https://github.com/Flexget/Flexget/releases/download/v3.0.6/webui_v1.zip"
+    sha256 "c9416e2e3f28bb222ec6da5aa67f0ad34bdd0418647de0c3dcdeb1dd5ea29533"
+
+    livecheck do
+      skip "No longer updated"
+    end
+  end
+
+  resource "webui-v2" do
+    url "https://github.com/Flexget/webui/releases/download/2.0.29/dist.zip"
+    sha256 "e6c65b0af8b0ccb54ad401e2e53861058845759cedd99c67bd3e554e665b1964"
+
+    livecheck do
+      url :url
+      strategy :github_latest
+    end
+  end
+
   allow_network_access! :build
 
   def install
-    ENV["BUNDLE_WEBUI"] = "true"
+    ENV["BUNDLE_WEBUI_MODE"] = "local"
     ENV["IMPERSONATE_BUILD_DIR"] = formula_opt_lib("curl-impersonate")
     ENV["IMPERSONATE_LINK_TYPE"] = "dynamic"
     # `pendulum` builds a PyO3 extension through maturin.
     ENV.append_to_rustflags "-C link-arg=-Wl,-undefined,dynamic_lookup" if OS.mac?
-    virtualenv_install_with_resources
+
+    resource("webui-v1").stage buildpath/"flexget/ui/v1/app"
+    resource("webui-v2").stage buildpath/"flexget/ui/v2/dist"
+
+    virtualenv_install_with_resources without: %w[webui-v1 webui-v2]
   end
 
   service do
@@ -451,8 +475,12 @@ class Flexget < Formula
     YAML
     system bin/"flexget", "-c", testpath/"config.yml", "check"
 
+    site_packages = libexec/Language::Python.site_packages(python3)
+    assert_path_exists site_packages/"flexget/ui/v1/app/app.html"
+    assert_path_exists site_packages/"flexget/ui/v2/dist/index.html"
+
     require "utils/linkage"
-    curl_cffi = (libexec/Language::Python.site_packages(python3)).glob("curl_cffi/_wrapper.abi3-*.so").first
+    curl_cffi = site_packages.glob("curl_cffi/_wrapper.abi3-*.so").first
     curl_impersonate = formula_opt_lib("curl-impersonate")/shared_library("libcurl-impersonate")
     assert Utils.binary_linked_to_library?(curl_cffi, curl_impersonate), "Missing linkage to curl-impersonate!"
   end
