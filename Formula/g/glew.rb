@@ -4,6 +4,7 @@ class Glew < Formula
   url "https://downloads.sourceforge.net/project/glew/glew/2.3.1/glew-2.3.1.tgz"
   sha256 "b64790f94b926acd7e8f84c5d6000a86cb43967bd1e688b03089079799c9e889"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
   head "https://github.com/nigels-com/glew.git", branch: "master"
 
@@ -22,25 +23,16 @@ class Glew < Formula
   on_linux do
     depends_on "freeglut" => :test
     depends_on "xorg-server" => :test
+    depends_on "libglvnd"
     depends_on "libx11"
-    depends_on "mesa"
     depends_on "mesa-glu"
-  end
-
-  # OpenGL extension fixes.
-  patch do
-    url "https://github.com/nigels-com/glew/commit/a7c9cc7c01fa9d59322edf702b6d59e10fe427cb.patch?full_index=1"
-    sha256 "d177dc99fb81d310d2b78b051cdddb4432843904806952794040f8201d702c0c"
-    type :backport
-    resolves "https://github.com/nigels-com/glew/pull/455"
   end
 
   deny_network_access!
 
   def install
-    args = ["-DCMAKE_INSTALL_RPATH=#{rpath}"]
-    args << "-DOPENGL_glx_LIBRARY=#{formula_opt_lib("mesa")}/libGL.so" if OS.linux?
-    system "cmake", "-S", "./build/cmake", "-B", "_build", *args,
+    system "cmake", "-S", "build/cmake", "-B", "_build",
+                    "-DCMAKE_INSTALL_RPATH=#{rpath}",
                     *std_cmake_args(find_framework: "FIRST")
     system "cmake", "--build", "_build"
     system "cmake", "--install", "_build"
