@@ -1,8 +1,8 @@
 class Summarize < Formula
   desc "Multi-modal AI tool to extract and summarize content"
   homepage "https://summarize.sh"
-  url "https://registry.npmjs.org/@steipete/summarize/-/summarize-0.31.1.tgz"
-  sha256 "502efc607ef86047ca1e238f76fab47a08d18c2c91729552c67d055812433f0e"
+  url "https://registry.npmjs.org/@steipete/summarize/-/summarize-0.31.2.tgz"
+  sha256 "4a1860e32bce684821c884a9c8af2346e93fb8b5833aaec014df7ab39e2561ce"
   license "MIT"
   head "https://github.com/steipete/summarize.git", branch: "main"
 
