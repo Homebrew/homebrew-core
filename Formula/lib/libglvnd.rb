@@ -14,6 +14,12 @@ class Libglvnd < Formula
   compatibility_version 1
   head "https://gitlab.freedesktop.org/glvnd/libglvnd.git", branch: "master"
 
+  bottle do
+    manifest_sha256 "31cd6961e742ac94d37caecc1d3a9271407d3f88d046038a38fbd80f743a4a6f"
+    sha256 arm64_linux:  "82c0d82571665f043bd52ae79cd2de96f72f17ae19ab7be108e8ef9ecd09c3e5"
+    sha256 x86_64_linux: "a61a1eaa19409f96a17fe4e5fc29a3f38e2ad6ae4c9a76242bb79ac03d2555ea"
+  end
+
   depends_on "libxext" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
