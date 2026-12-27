@@ -1,8 +1,8 @@
 class Crystalline < Formula
   desc "Language Server Protocol implementation for Crystal"
   homepage "https://github.com/elbywan/crystalline"
-  url "https://github.com/elbywan/crystalline/archive/refs/tags/v0.20.1.tar.gz"
-  sha256 "3c33d1008663510e35bf249ab54cf410ce47b10c1d33a2c99f9fc5d9f99a3629"
+  url "https://github.com/elbywan/crystalline/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "901981270aa6b93698bf5d4a93b1c02e8fec822065158f3e8882efd3a2d573af"
   license "MIT"
 
   bottle do
