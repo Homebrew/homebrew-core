@@ -1,8 +1,8 @@
 class Maki < Formula
   desc "Efficient AI coding agent extendable by neovim-like Lua plugins"
   homepage "https://maki.sh"
-  url "https://github.com/tontinton/maki/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "adeee5b8ce4ef9f64fdc04285c05520d7a9e90a22257a9f8b78df2c886b25165"
+  url "https://github.com/tontinton/maki/archive/refs/tags/v0.8.3.tar.gz"
+  sha256 "18520424ecab001ae64e5adc301f76da20561f800b47146d88fffc726537d546"
   license "MIT"
   head "https://github.com/tontinton/maki.git", branch: "main"
 
