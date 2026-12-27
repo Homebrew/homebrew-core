@@ -6,12 +6,13 @@ class SlintCpp < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "de684cc7b6926fff1dbb017c23908befc81ccdeedb456fb2f8070157d993afb5"
-    sha256 cellar: :any, arm64_golden_gate: "4771d6433dcec7df724d75c55599a1d68d6b4d99547eb5ad96fb7480263eb82f"
-    sha256 cellar: :any, arm64_tahoe:       "71ca56a265260ce1f7c45db3806567d56b2e8fef588b0726808a09e9a4366281"
-    sha256 cellar: :any, arm64_sequoia:     "309b04c96547842792d4efcc067abf65d2c5c19427776148df5925169fb4bd10"
-    sha256 cellar: :any, arm64_linux:       "61c4f0ff229eae8e867a883d07dbaac77bf8295bfa53f319a0c37a6fd1a9d50a"
-    sha256 cellar: :any, x86_64_linux:      "47799cd08ebe9d44e374db82b6e09ad5dd27e9677a8a9e792b2ba53a321453ae"
+    rebuild 1
+    manifest_sha256 "5959ef3b6021ac3c2da6213417151e960450dc2083aa69af1848a907f3733b2d"
+    sha256 cellar: :any, arm64_golden_gate: "75221acabed6fb1e7384fb1254fb8b1f977dcc09c76a572d3dbbf404a2694e6b"
+    sha256 cellar: :any, arm64_tahoe:       "2350f855439930382a7e681a29b3678370cae2e13a94f1486e536ed02400ea7e"
+    sha256 cellar: :any, arm64_sequoia:     "77eb44e9a91e513ec6a8a920f19b0fb21e9f5fa1eed0985c7d63e738ff196729"
+    sha256 cellar: :any, arm64_linux:       "1b064b7543196ce9200aca0f3c8c88d55f7fb7c5b607a268127c51c6d2e9e6b2"
+    sha256 cellar: :any, x86_64_linux:      "8731ec5d51b935129c893e9ad2fd16142258d1fd47ce1b2c0659908f2dd6b460"
   end
 
   head do
