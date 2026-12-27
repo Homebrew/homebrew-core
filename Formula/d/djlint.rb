@@ -3,8 +3,8 @@ class Djlint < Formula
 
   desc "Lint & Format HTML Templates"
   homepage "https://djlint.com"
-  url "https://files.pythonhosted.org/packages/79/d4/60a44c9dad0e59b70f63aa9d392d07dbc39c188b71fd3abe7577c6a8882c/djlint-1.54.16.tar.gz"
-  sha256 "d3ccedccd39caef21aed502bb07d1f61da74aebf2a9133b52e9eb28fe259bc85"
+  url "https://files.pythonhosted.org/packages/e2/96/90e919be4f32f7a6654c1558ae575c649b859766a17d97d7755e8eaf6268/djlint-1.54.17.tar.gz"
+  sha256 "17151f86f30120e5257dc66eda0a477d53711adaeb056d2f4faeaece80a22b2c"
   license "GPL-3.0-or-later"
   head "https://github.com/djlint/djLint.git", branch: "master"
 
