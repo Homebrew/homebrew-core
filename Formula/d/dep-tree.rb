@@ -1,8 +1,8 @@
 class DepTree < Formula
   desc "Tool for visualizing dependencies between files and enforcing dependency rules"
   homepage "https://github.com/gabotechs/dep-tree"
-  url "https://github.com/gabotechs/dep-tree/archive/refs/tags/v0.26.8.tar.gz"
-  sha256 "470bdd8bb2b029221a67fc1ae5c6115be588fb3893d30bfc974e99c0e0a98449"
+  url "https://github.com/gabotechs/dep-tree/archive/refs/tags/v0.28.0.tar.gz"
+  sha256 "30aa40549dd5f036f008e1c260af59ce340d379c9d6d66e9fef980137017ccc4"
   license "MIT"
   head "https://github.com/gabotechs/dep-tree.git", branch: "main"
 
