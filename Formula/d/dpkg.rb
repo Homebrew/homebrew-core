@@ -31,6 +31,7 @@ class Dpkg < Formula
   depends_on "libmd" # for md5.h
   depends_on "perl" # perl >= 5.36.0
   depends_on "xz" # For LZMA
+  depends_on "zstd"
 
   uses_from_macos "bzip2"
 
@@ -42,10 +43,7 @@ class Dpkg < Formula
     keg_only "it conflicts with system dpkg"
 
     depends_on "zlib-ng-compat"
-    depends_on "zstd"
   end
-
-  patch :DATA
 
   deny_network_access!
 
@@ -114,21 +112,3 @@ class Dpkg < Formula
     assert_path_exists testpath/"data/homebrew.txt"
   end
 end
-
-__END__
-diff --git a/lib/dpkg/i18n.c b/lib/dpkg/i18n.c
-index 4952700..81533ff 100644
---- a/lib/dpkg/i18n.c
-+++ b/lib/dpkg/i18n.c
-@@ -23,6 +23,11 @@
-
- #include <dpkg/i18n.h>
-
-+#ifdef __APPLE__
-+#include <string.h>
-+#include <xlocale.h>
-+#endif
-+
- #ifdef HAVE_USELOCALE
- static locale_t dpkg_C_locale;
- #endif
