@@ -1,0 +1,14 @@
+Formula/t/tenere.rb
+  h_9df9c32c3f321d 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8485f435a61e8dd4415067547f405927ac1c1766",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
