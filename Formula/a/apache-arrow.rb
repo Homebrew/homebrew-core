@@ -5,6 +5,7 @@ class ApacheArrow < Formula
   mirror "https://archive.apache.org/dist/arrow/arrow-27.0.0/apache-arrow-27.0.0.tar.gz"
   sha256 "ba2fa116c48f99f16566729bdf9f97da38b639916ba1c6988abbb51915f4f33e"
   license "Apache-2.0"
+  revision 1
   compatibility_version 5
   head "https://github.com/apache/arrow.git", branch: "main"
 
