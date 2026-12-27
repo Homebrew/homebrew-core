@@ -1,0 +1,14 @@
+Formula/c/criterion.rb
+  h_9df9c32c3f321d 38-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd166f532406a08ab5401b8727fa8ea777b106a5",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
