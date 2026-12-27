@@ -1,0 +1,74 @@
+Formula/c/cargo-c.rb
+  h_9df9c32c3f321d 26
+Formula/c/cargo-clone.rb
+  h_9df9c32c3f321d 29
+Formula/c/cargo-outdated.rb
+  h_9df9c32c3f321d 22
+Formula/c/cargo-udeps.rb
+  h_9df9c32c3f321d 21
+Formula/g/git-absorb.rb
+  h_9df9c32c3f321d 24
+Formula/g/git-xet.rb
+  h_9df9c32c3f321d 27
+Formula/g/gitg.rb
+  h_9df9c32c3f321d 46
+Formula/g/gitlogue.rb
+  h_9df9c32c3f321d 22
+Formula/g/gittype.rb
+  h_9df9c32c3f321d 22
+Formula/g/gnome-builder.rb
+  h_9df9c32c3f321d 39
+Formula/l/lux-cli.rb
+  h_9df9c32c3f321d 27
+Formula/lib/libgit2-glib.rb
+  h_9df9c32c3f321d 30
+Formula/p/pygit2.rb
+  h_9df9c32c3f321d 24
+Formula/r/rust.rb
+  h_9df9c32c3f321d 96
+Formula/s/sem-cli.rb
+  h_9df9c32c3f321d 21
+Formula/y/yek.rb
+  h_9df9c32c3f321d 26
+Formula/c/cargo-release.rb
+  h_9df9c32c3f321d 22
+Formula/c/cocogitto.rb
+  h_9df9c32c3f321d 22
+Formula/e/eza.rb
+  h_9df9c32c3f321d 24-32
+Formula/f/fselect.rb
+  h_9df9c32c3f321d 21,25-32
+Formula/g/gfold.rb
+  h_9df9c32c3f321d 26
+Formula/g/git-branchless.rb
+  h_9df9c32c3f321d 31
+Formula/g/git-cliff.rb
+  h_9df9c32c3f321d 20
+Formula/g/git-delta.rb
+  h_9df9c32c3f321d 22
+Formula/g/git-interactive-rebase-tool.rb
+  h_9df9c32c3f321d 28
+Formula/g/git-workspace.rb
+  h_9df9c32c3f321d 25-33
+Formula/g/gitui.rb
+  h_9df9c32c3f321d 24
+Formula/l/licensed.rb
+  h_9df9c32c3f321d 24
+Formula/l/licensee.rb
+  h_9df9c32c3f321d 22
+Formula/s/sheldon.rb
+  h_9df9c32c3f321d 21,30-37
+Formula/t/tuicr.rb
+  h_9df9c32c3f321d 21-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a19354e7803f989c663cde5972604cb2e345284",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
