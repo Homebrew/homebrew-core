@@ -12,12 +12,12 @@ class XorgServer < Formula
   end
 
   bottle do
-    manifest_sha256 "cd0432488541773bff3bd9bf0c6086b1ed8c253cb55ff0956176bee246cf6ad7"
-    sha256 arm64_golden_gate: "922de97e843c2e71284312cb1fa37a89d296932629ccb0aa46f4044198292cbe"
-    sha256 arm64_tahoe:       "ab2bb8bc44572c96888b3a27cc6471130d8c23301e827b2bf0b761f13aa628a9"
-    sha256 arm64_sequoia:     "3b40ba7aa4d4ce84cb782c82ed2aa02188a20f77edb3a507d5c4cff881b201f0"
-    sha256 arm64_linux:       "ea45c1138a74868d0a4ed3990666027ebb0f561a78db7efd93ee48f5dd16f87e"
-    sha256 x86_64_linux:      "1a3adaa3335656b2f3561eedc92869225ccbdc63bcdf8f7bae85915c44834149"
+    manifest_sha256 "4279da753aa3f542dbc693652bdef06d53ca8d3eff85b5dec7e4ba90dfee4d80"
+    sha256 arm64_golden_gate: "6d39181d3923420f00e68d5482a6fc7b62ce00b44f30c68a0712b603f0d91d56"
+    sha256 arm64_tahoe:       "e4854377787048a18dd34ecd407789bc16341362bc0fe64291c77f638e266367"
+    sha256 arm64_sequoia:     "ebb2a824b30315eca1990f1707022d9eb537d18869d89544eb2f28e5c2822f9f"
+    sha256 arm64_linux:       "0ed5ff765838b5ade6047062278f5b81064e7c8bb192956c41046f4845995bcf"
+    sha256 x86_64_linux:      "caa3eb32962ae889ecbd6d758647b601d0692359e7429db2c647fc5e491ca302"
   end
 
   depends_on "font-util"   => :build
