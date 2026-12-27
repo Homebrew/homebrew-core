@@ -2,8 +2,8 @@ class PowermanDockerize < Formula
   desc "Utility to simplify running applications in docker containers"
   homepage "https://github.com/powerman/dockerize"
   url "https://github.com/powerman/dockerize.git",
-      tag:      "v0.25.4",
-      revision: "c10dc89747f004c236f869f34ee371f527d68b8e"
+      tag:      "v0.25.6",
+      revision: "d1d669b1eb1d46d3af97b53b329fe3463aa9b9d2"
   license "MIT"
 
   # There can be a notable gap between when a version is tagged and a
@@ -15,12 +15,12 @@ class PowermanDockerize < Formula
   end
 
   bottle do
-    manifest_sha256 "37dc123737b75dde57e59a6c963abb87a269605e3c503c91e9573edbc4061a51"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf441af60946ba3b6429342c0cca568f4914640a1267ab839f132da1094153f0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf441af60946ba3b6429342c0cca568f4914640a1267ab839f132da1094153f0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf441af60946ba3b6429342c0cca568f4914640a1267ab839f132da1094153f0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f4527764269a56f9ba477b23088ee18752dd7eeaf8b0b3806d54a210198083ee"
-    sha256 cellar: :any,                 x86_64_linux:      "68828fe53d7582b234eed3b0c7c243aa2693efc8255aeb92ae0515d245680d73"
+    manifest_sha256 "9da6dda492b3bca14d99abaa88daf352eca7373ae3679adbd5fba17e51476410"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4172ee6d6c0a9b2939eb38cd67a964a805fdc1e3a1ae6663e2ba3ba480518eca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4172ee6d6c0a9b2939eb38cd67a964a805fdc1e3a1ae6663e2ba3ba480518eca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4172ee6d6c0a9b2939eb38cd67a964a805fdc1e3a1ae6663e2ba3ba480518eca"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "38e51a96e35879ee4e6fb39a51ab2f61d82231fc04c624b0a006920c756c8db3"
+    sha256 cellar: :any,                 x86_64_linux:      "af25724dad1a6dcce7cc058dd4c384d786aa14bcd6733bb8e39155b82f3257c6"
   end
 
   depends_on "go" => :build
