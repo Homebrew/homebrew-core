@@ -1,18 +1,18 @@
 class Ktea < Formula
   desc "Kafka TUI client"
   homepage "https://github.com/jonas-grgt/ktea"
-  url "https://github.com/jonas-grgt/ktea/archive/refs/tags/v0.9.2.tar.gz"
-  sha256 "ecf0eeadfc95aae9c1d812d4f52841dc8d5370cad72101cd33f5cf4d827acb3f"
+  url "https://github.com/jonas-grgt/ktea/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "abe79f6768fd47fa37be94755d1bccc8fbd4242866300e8dff22098cffc37fdb"
   license "Apache-2.0"
   head "https://github.com/jonas-grgt/ktea.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a9876f2b934ae62b239011253f6ad7f1ad4e586449d28bc892fc9c5e49bdeda5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "94d3a5fbaeb6b46c2338da6efaa7ae42dce7f62ec69756cf823fe8342e4fe870"
-    sha256 cellar: :any,                 x86_64_linux:      "4be9cc5475299c0edd2eec1ecf635b9f7aaad6ce7ea97f3db4eb8be13be8d907"
+    manifest_sha256 "8e9a074b41f97b3e4bfb7d7e99e6ded248e40a9552153e8b42ac695c59b74e45"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0543fc63c85e383068c9fd8a963857669eeb829e8b7b28935958ad5875fc2c48"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0543fc63c85e383068c9fd8a963857669eeb829e8b7b28935958ad5875fc2c48"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0543fc63c85e383068c9fd8a963857669eeb829e8b7b28935958ad5875fc2c48"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "153ab94dcce248927cb2419e585a5371a2263fad43050bdc57678ca0dc1eceb0"
+    sha256 cellar: :any,                 x86_64_linux:      "d3370a38ac3554d83689045787036aba537c96458348c58569163c8fa88cf28e"
   end
 
   depends_on "go" => :build
@@ -43,6 +43,8 @@ class Ktea < Formula
     r.expect(/Clusters/, 10)
     w.write "\u000c" # Open Settings.
     r.expect(/Themes/, 10)
+    w.write "\r" # Open the theme list.
+    r.expect(/catppuccin/, 10)
     w.write "\e[H\r" # Apply the first built-in theme.
     Timeout.timeout(10) do
       r.readpartial(4096) until YAML.load_file(config_file)["theme"] == "catppuccin"
