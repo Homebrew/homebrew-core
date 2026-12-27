@@ -12,13 +12,13 @@ class Riscv64ElfGdb < Formula
   end
 
   bottle do
-    rebuild 2
-    manifest_sha256 "6d771b74f557854949030a57a12dc9051bd2549ab591fe34455c974126142a79"
-    sha256 arm64_golden_gate: "2f402a649b4485ccd65bbb18d9cec1d20f04cfd20b55ecf79cc604af1c3e2913"
-    sha256 arm64_tahoe:       "9f60cfd3a02d0ba1cbb6b979e70a283f6c1d333bb396892d3b7d0f36c8422120"
-    sha256 arm64_sequoia:     "4b236957e4a8d2ecc6f88e6f29a6ddb4ef3c0b5ebdfdd7b46d970e9f6c2bc03b"
-    sha256 arm64_linux:       "d1f151497a9c913cdceefb19f2296015ec446ca60d28727c4d58f5a563cbd538"
-    sha256 x86_64_linux:      "b5167ff327c680499d6294d64f10a75f65593e5190a89b6c1fbf6323a7fbd9bb"
+    rebuild 3
+    manifest_sha256 "889b192bc95846539930e4113006561089b892b1ff56d828ef898a1ae4c94e8f"
+    sha256 arm64_golden_gate: "a0e43285db595c0278cd8256ba330ed23a28e5965ca6872f816bb1985bba4533"
+    sha256 arm64_tahoe:       "3706a13d09750983f51f45915df1d20517295e3117a248f2437b6431fc733c3c"
+    sha256 arm64_sequoia:     "2c44979414fc7addb3bf729ca8d9cdef289048d3c21ab9ff868696ca59677c25"
+    sha256 arm64_linux:       "a64a4479329a243dbffce2065b940b40822cdeae986ea8a8d1d6f880a2ee2474"
+    sha256 x86_64_linux:      "73aa564c1394f019bb2cdd7bad72a1165a524bb773e643c3c86dd2cba8394ff0"
   end
 
   depends_on "pkgconf" => :build
@@ -68,6 +68,10 @@ class Riscv64ElfGdb < Formula
       --with-zstd
     ]
 
+    # Fix `target sim` aborting because macOS `sed` rejects a script used in the build
+    # https://sourceware.org/bugzilla/show_bug.cgi?id=35187
+    inreplace "sim/Makefile.in", ";p}'", ";p;}'"
+
     mkdir "build" do
       system "../configure", *args, *std_configure_args
       ENV.deparallelize # Error: common/version.c-stamp.tmp: No such file or directory
@@ -80,8 +84,13 @@ class Riscv64ElfGdb < Formula
 
   test do
     (testpath/"test.c").write "void _start(void) {}"
-    system formula_opt_bin("riscv64-elf-gcc")/"riscv64-elf-gcc", "-g", "-nostdlib", "test.c"
+    # The simulator stops at compressed instructions, which `rv64g` leaves out
+    system formula_opt_bin("riscv64-elf-gcc")/"riscv64-elf-gcc", "-march=rv64g", "-g", "-nostdlib", "test.c"
     assert_match "Symbol \"_start\" is a function at address 0x",
           shell_output("#{bin}/riscv64-elf-gdb -batch -ex 'info address _start' a.out")
+
+    # Resuming from a breakpoint aborts if the simulator was built without its modules
+    system bin/"riscv64-elf-gdb", "-batch", "-ex", "target sim", "-ex", "load", "-ex", "break _start",
+                                "-ex", "run", "-ex", "stepi", "a.out"
   end
 end
