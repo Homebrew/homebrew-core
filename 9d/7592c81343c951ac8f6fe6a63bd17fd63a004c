@@ -1,0 +1,14 @@
+Formula/c/cocogitto.rb
+  h_9df9c32c3f321d 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9d7592c81343c951ac8f6fe6a63bd17fd63a004c",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
