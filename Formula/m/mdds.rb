@@ -7,8 +7,8 @@ class Mdds < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e6582af55161e881af7d1da6ae6975627c66fb954ee13b5681f210f30efc97f1"
-    sha256 cellar: :any_skip_relocation, all: "de3fad33a9f2070d70b2dc0b8c3120241bfa9bd51746aa029452a0e5c99c73e8"
+    manifest_sha256 "4ed5f4572b8350027509b63722a41b17643b8a94054b88e6698ebfeec3649138"
+    sha256 cellar: :any_skip_relocation, all: "1785f8f77a97afb4021e0118218b8eef9dd5e5681654f054a69abe99197c6e84"
   end
 
   head do
