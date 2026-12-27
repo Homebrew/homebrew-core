@@ -1,8 +1,8 @@
 class LazyTmux < Formula
   desc "Save all your tmux sessions and lazy restore them"
   homepage "https://lazy-tmux.xyz"
-  url "https://github.com/alchemmist/lazy-tmux/archive/refs/tags/v0.3.9.tar.gz"
-  sha256 "01f095d2f6f431049f240fd7c6402ce95f49cfc3dfa7a994b9f46949a612e200"
+  url "https://github.com/alchemmist/lazy-tmux/archive/refs/tags/v0.3.10.tar.gz"
+  sha256 "7d1314b82762dad5bac60b30e679e5dfe642f3ec8f026b7ac6ef33df2d94b0d5"
   license "MIT"
 
   bottle do
