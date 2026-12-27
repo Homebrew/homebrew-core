@@ -1,8 +1,8 @@
 class HopenpgpTools < Formula
   desc "Command-line tools for OpenPGP-related operations"
   homepage "https://hackage.haskell.org/package/hopenpgp-tools"
-  url "https://hackage.haskell.org/package/hopenpgp-tools-0.27.2/hopenpgp-tools-0.27.2.tar.gz"
-  sha256 "2a770456584209586ed5a1937a5f9abb7f403e7ef6fca804a25332307b4ee3f6"
+  url "https://hackage.haskell.org/package/hopenpgp-tools-0.27.3/hopenpgp-tools-0.27.3.tar.gz"
+  sha256 "9faa33e8522c2349775f4745b1f2e6e4fa9c4e70e7e178f72f63ba03cf455df9"
   license "AGPL-3.0-or-later"
   head "https://salsa.debian.org/clint/hOpenPGP.git", branch: "main"
 
