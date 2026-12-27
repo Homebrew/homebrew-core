@@ -11,6 +11,15 @@ class LibkrunAT1 < Formula
     regex(/^v?(1(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    manifest_sha256 "751c61fa460a1aef5de2fb69cdef2ede3e852d1acbe487c4eb456b1a1da4d8b3"
+    sha256 cellar: :any, arm64_golden_gate: "f882a155c114a6bfd77c0be35f30f6706c03d6ed317500c32d7088bef58184ab"
+    sha256 cellar: :any, arm64_tahoe:       "e455c2c577b74cd20e1e6ef1143869e515c2dfbf607f4cfcfd3ad6ffb46239ac"
+    sha256 cellar: :any, arm64_sequoia:     "37d70c33fbd937868761efae3f9c6237130ff823939bac36c94e5b11303086ba"
+    sha256 cellar: :any, arm64_linux:       "fc675858a86516418d98e492c971cb25d3c5ad239eff583cbbfbecd4d9c0a2b4"
+    sha256 cellar: :any, x86_64_linux:      "d12accb7917748a0787ef5440251ddb0ba3f19f7570a5b731738b43806ce3b93"
+  end
+
   keg_only :versioned_formula
 
   depends_on "rust" => :build
