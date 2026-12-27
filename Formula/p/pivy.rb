@@ -1,19 +1,18 @@
 class Pivy < Formula
   desc "Python bindings to coin3d"
   homepage "https://github.com/coin3d/pivy"
-  url "https://github.com/coin3d/pivy/archive/refs/tags/0.6.11.tar.gz"
-  sha256 "78f79bd7d1ce7e8140ceba4b1220136ea1f14b4403b1e463c59fa892feed961e"
+  url "https://github.com/coin3d/pivy/archive/refs/tags/0.6.12.tar.gz"
+  sha256 "1b1d7108cda96dd685c652eeb3c879b51ab0ec0d92ab061955c458e61863be6c"
   license "ISC"
-  revision 1
   head "https://github.com/coin3d/pivy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9003c00d1a3e9385c8b61ddc499b0dd4727864f98013117edaf4a5c11e0bd607"
-    sha256 cellar: :any, arm64_golden_gate: "e15c0bcda241db1537f3b25f0b0a604f698d6775d18650d3c88be1e55e370aab"
-    sha256 cellar: :any, arm64_tahoe:       "7195cf00c873129d21b662233a291bca0049920e85208993db49b884b6ead1af"
-    sha256 cellar: :any, arm64_sequoia:     "1d3cf17966d63736ca2ccf59082d6bfe0390535f933ca9aacf1a893bd6f9198f"
-    sha256 cellar: :any, arm64_linux:       "ba4ce313da93419e306a11286cb123e4d7d927f4c002e180f8ed30408389c24e"
-    sha256 cellar: :any, x86_64_linux:      "2bb3504c32f17abe77daf1db75107e3a5dcb436f8604fa672b60dd2bb3ed23a9"
+    manifest_sha256 "16470d295d06e4e790b9bb20c90bcfdba72290b7f2635cf7ae396ec9f1651b01"
+    sha256 cellar: :any, arm64_golden_gate: "7b2fe26e704b6c939043a422a79c9bf12aff50fe8a4d33d9129b102ff0b40702"
+    sha256 cellar: :any, arm64_tahoe:       "8e56c2f48f8e139fea84452abafd8a39f877d3e21e149539be109c409981494a"
+    sha256 cellar: :any, arm64_sequoia:     "fb7f3026ebc287ead0b8f847365d7c1bc8704824e046ece75bdfeb344df1de0e"
+    sha256 cellar: :any, arm64_linux:       "74d6a701e5889a414a53fcbe9e1e9fe3375685fdcf961275b5a51faee59fffc2"
+    sha256 cellar: :any, x86_64_linux:      "52ee8e0a3a0685e1b01506d1aff6a5c00976713ac54ecf49f0d6a135e3fe839b"
   end
 
   depends_on "cmake" => :build
@@ -22,18 +21,6 @@ class Pivy < Formula
   depends_on "pyside"
   depends_on "python@3.15"
   depends_on "qtbase"
-
-  # Apply FreeCAD fork's fixes for newer Swig. Part of https://github.com/coin3d/pivy/pull/149
-  patch do
-    url "https://github.com/coin3d/pivy/commit/7040f5b8e2a04a23e2bc3eb07844ee5fb87564a7.patch?full_index=1"
-    sha256 "3e45d484a86dba35b0635259816e7e16b8aebd737130f683eacdadedc92d4b9b"
-    type :unofficial
-  end
-  patch do
-    url "https://github.com/coin3d/pivy/commit/92c11bab021395a589819b3e31c36417128d5f77.patch?full_index=1"
-    sha256 "3c3223ccf98481b6af802aa282c288aa66083080ec7f9989c567c96f1b7ee450"
-    type :unofficial
-  end
 
   deny_network_access!
 
