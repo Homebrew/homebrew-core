@@ -1,18 +1,18 @@
 class Expert < Formula
   desc "Official Elixir Language Server Protocol implementation"
   homepage "https://expert-lsp.org"
-  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.6.tar.gz"
-  sha256 "3610c1ff33abd3b706a8b90689fb3ae16d817fbf75409a70a31f29291ebd504e"
+  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.7.tar.gz"
+  sha256 "742f0253518a956be95d612181f7925cd125c894d8969f713fc80471c6c81bf6"
   license "Apache-2.0"
   head "https://github.com/expert-lsp/expert.git", branch: "main"
 
   bottle do
-    manifest_sha256 "91cc9e50494d8b2d1c205dfc5450077205a84eeb0d9595f0542e955fad28b3e9"
-    sha256 cellar: :any, arm64_golden_gate: "de4767869a85e230753199dfc296e45c66cddb9697008b41d259a8da2a5779f1"
-    sha256 cellar: :any, arm64_tahoe:       "7a367e7849f0cfcbeca9e57239003eb50e055d63173965d60d8c27f140eb0ff8"
-    sha256 cellar: :any, arm64_sequoia:     "ed52daa4c925389ddb8bf6cd5d6fece28faba99e0b1f9bb679ed5e7899764c6b"
-    sha256 cellar: :any, arm64_linux:       "75bf62aeceeff7b4e3e9eae06f1c06be339324f030e9ffb8cb4cbf29eddcd421"
-    sha256 cellar: :any, x86_64_linux:      "daf080ee3e2dac33a967d82957f4fe4c696e657e3b1dbcab3bb137789f7c4406"
+    manifest_sha256 "88a4327bde11970754c1fca6561016c5948394ca7e14be0d23fd2bc9c1166e64"
+    sha256 cellar: :any, arm64_golden_gate: "c3a120fd6ecc6dde66aceb6255bf3ba92c75d85be7f98a46a7a56946fd75f814"
+    sha256 cellar: :any, arm64_tahoe:       "415e1cc0123541cfe78db699d2d03d7e76abd37e98ed08b92726d8f776a8324d"
+    sha256 cellar: :any, arm64_sequoia:     "a63b5c6744f9388bb6b0359216df82b5abb651e99f9ab78d145fd4e0e3bb19dc"
+    sha256 cellar: :any, arm64_linux:       "5cb61626fd3f14f168feb52d1b5584aec8c112f5b9613d10653968bc71475cce"
+    sha256 cellar: :any, x86_64_linux:      "610f016e1a565b226d53edec114c5a09af54575b03aacde3b01326142efc91a1"
   end
 
   depends_on "elixir" => :build
@@ -37,11 +37,6 @@ class Expert < Formula
   def install
     ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
     system "just", "install", "--prefix=#{prefix}"
-
-    # Use brewed ca-certificates PEM file instead of the bundled copy
-    cacerts = libexec.glob("expert/lib/*/priv/engine_source/apps/engine/deps/castore/priv/cacerts.pem").fetch(0)
-    rm cacerts
-    cacerts.make_relative_symlink Formula["openssl@4"].pkgetc/"cert.pem"
   end
 
   test do
