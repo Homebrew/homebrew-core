@@ -1,0 +1,14 @@
+Formula/lib/libgit2-glib.rb
+  h_9df9c32c3f321d 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "228531ff0e5762a0e705b9b9bf379e96aa99deeb",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
