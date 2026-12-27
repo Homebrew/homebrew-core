@@ -1,18 +1,18 @@
 class GoCamo < Formula
   desc "Secure image proxy server"
   homepage "https://github.com/cactus/go-camo"
-  url "https://github.com/cactus/go-camo/archive/refs/tags/v3.3.tar.gz"
-  sha256 "e9559b80328487b01c6f18dd6c0317ffd2f3f812fff3c72d67a7d58776a23d1e"
+  url "https://github.com/cactus/go-camo/archive/refs/tags/v3.4.tar.gz"
+  sha256 "cb910c815644e6e2ecaba86543d16b74135ade9a9c65721931acfc7b03992bba"
   license "MIT"
   head "https://github.com/cactus/go-camo.git", branch: "master"
 
   bottle do
-    manifest_sha256 "31375d1b5a6ee97ed2db44cdba356c630d935e8132ac2a2007950cad2d14b8e6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bcacd748ffd7f2782d034c742c7aecf17bbd97979c2bee1f20cf04ea08a3e2c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f76f4ee6a3b3606777b856f0bc6985c9e942793fc35ea395cd82e6f97e31cfe"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "28240d1f4584528b559d0c61db7efdf2ab54ebcd9fc28a4ed2836ad4ee068a5f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "98271a9cef2c82d1f005133edc69706d5274e4096390fdc2a28b5e2d6a9386cb"
-    sha256 cellar: :any,                 x86_64_linux:      "4b433e1e0168a3da3889c49f26d2e76d1de9b3053a42266adb4ec04fb15472d7"
+    manifest_sha256 "50b52fea3f770ef858b502a8fef2393d6d20fbde10badc56d2a32ee7d2f91d68"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a129d0b459067f73f050b7299b1cbd096eed0e93874c7731e0fa26f516176500"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96a86e529c5e55db58656cd291d7ee9715b15f76825dda0e36a27ddce0a75775"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e801b5a8dd0fe4deda010e5d61b32022ac523dfbd6fba79aed746505336d33b1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8cc231b9d4cc1a34e63bac5c4aef252b852bfc0dc3a48b863dbe4b9626528d10"
+    sha256 cellar: :any,                 x86_64_linux:      "6fa0b1830aa6d442bb3cc158854bce271ff0fbe02c8f3297f9fe42b9669fe99e"
   end
 
   depends_on "go" => :build
