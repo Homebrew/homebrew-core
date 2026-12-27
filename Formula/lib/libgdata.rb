@@ -47,8 +47,9 @@ class Libgdata < Formula
   allow_network_access! [:build, :test]
 
   def install
-    ENV.prepend_path "PKG_CONFIG_PATH", dep("libsoup").opt_lib/"pkgconfig"
-    ENV.prepend_path "XDG_DATA_DIRS", Formula["libsoup@2"].opt_share
+    libsoup = dep("libsoup").to_formula
+    ENV.prepend_path "PKG_CONFIG_PATH", libsoup.opt_lib/"pkgconfig"
+    ENV.prepend_path "XDG_DATA_DIRS", libsoup.opt_share
     ENV.prepend_path "XDG_DATA_DIRS", HOMEBREW_PREFIX/"share"
 
     curl_lib = OS.mac? ? "#{MacOS.sdk_path}/usr/lib" : formula_opt_lib("curl")
