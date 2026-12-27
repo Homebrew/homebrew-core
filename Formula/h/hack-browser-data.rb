@@ -1,18 +1,18 @@
 class HackBrowserData < Formula
   desc "Command-line tool for decrypting and exporting browser data"
   homepage "https://github.com/moonD4rk/HackBrowserData"
-  url "https://github.com/moonD4rk/HackBrowserData/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "2ae3b43a63549d3eba98dc9c64095620c1f781a198aaf3f695bdcf9ea2baac92"
+  url "https://github.com/moonD4rk/HackBrowserData/archive/refs/tags/v1.3.1.tar.gz"
+  sha256 "deb096679a8866baf98bdec4e10df524db75310628340eb7f2d35f01bc89ca8f"
   license "MIT"
   head "https://github.com/moonD4rk/HackBrowserData.git", branch: "main"
 
   bottle do
-    manifest_sha256 "981b9bc4f8e36f454070c03d62a13ff2e2c999770a3f5cc0b60c9160684ddb88"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd9db5deee5643e2adc4bb0ad0054a8729b5c165e0038ad9b6c3cea7d1fe9abf"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd9db5deee5643e2adc4bb0ad0054a8729b5c165e0038ad9b6c3cea7d1fe9abf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd9db5deee5643e2adc4bb0ad0054a8729b5c165e0038ad9b6c3cea7d1fe9abf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7ff5528045d2afd97fbd6b06819a6b71539aa1bf16b9ff28c90e0d4304899ded"
-    sha256 cellar: :any,                 x86_64_linux:      "e3f45c74fbd9ffc75a2868fba0d6e8d40e7f36dc434f190115d15d5d377661ab"
+    manifest_sha256 "97d822daec8b75b0cb5d15188503fc4da9a336cd19d2a88a54fd86e901271e95"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a7717a2feffba6a5c6ab44d3b5d59352af1f60d75b3bf211f1feaad96fcc086"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a7717a2feffba6a5c6ab44d3b5d59352af1f60d75b3bf211f1feaad96fcc086"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a7717a2feffba6a5c6ab44d3b5d59352af1f60d75b3bf211f1feaad96fcc086"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f54eb3d2d37393f41368dbc38a15de9c23b2626d35c9b05e1bad97455c6e2239"
+    sha256 cellar: :any,                 x86_64_linux:      "6e7e431f381882b43a3aa80a66b268acac7c24f90925f5e15ca64b25572d7a67"
   end
 
   depends_on "go" => :build
