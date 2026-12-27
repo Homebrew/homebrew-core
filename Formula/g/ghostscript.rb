@@ -74,12 +74,14 @@ class Ghostscript < Formula
 
     configure = build.head? ? "./autogen.sh" : "./configure"
 
-    args = %w[--disable-compile-inits
-              --disable-cups
-              --disable-gtk
-              --with-system-libtiff
-              --without-versioned-path
-              --without-x]
+    args = %w[
+      --disable-compile-inits
+      --disable-cups
+      --disable-gtk
+      --with-system-libtiff
+      --without-versioned-path
+      --without-x
+    ]
 
     # Set the correct library install names so that `brew` doesn't need to fix them up later.
     ENV["DARWIN_LDFLAGS_SO_PREFIX"] = "#{opt_lib}/"
@@ -87,11 +89,17 @@ class Ghostscript < Formula
     ENV["XCFLAGS"] = ENV.cflags
     ENV["XCXXFLAGS"] = ENV.cxxflags
 
+    # NOTE: Do not use `make install` which is for installing statically linked binaries
+    # https://ghostscript.readthedocs.io/en/latest/Install.html#ghostscript-as-a-shared-object
     system configure, *args, *std_configure_args
+    system "make", "so"
+    ENV.deparallelize { system "make", "soinstall" }
 
-    # Install binaries and libraries
-    system "make", "install"
-    ENV.deparallelize { system "make", "install-so" }
+    # Avoid conflicting with gambit-scheme by renaming gsc similar to Arch Linux, Debian and Fedora.
+    # Also add symlinks so names used by statically linked binaries are available (gs, gpcl6, gxps).
+    bin.install bin/"gsc" => "gs"
+    bin.install_symlink "gpcl6c" => "gpcl6"
+    bin.install_symlink "gxpsc" => "gxps"
 
     (pkgshare/"fonts").install resource("fonts")
   end
