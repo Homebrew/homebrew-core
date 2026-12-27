@@ -1,0 +1,16 @@
+Aliases/libkrun@2
+  h_9df9c32c3f321d 1
+Formula/lib/libkrun.rb
+  h_9df9c32c3f321d 4-5,19,36-43,48-51,57-60,62,64-70,78,80,83,85-89,93-99,102-104,109-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62e6530a69e9984c2ee141abc1bdde7f60d514c2",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
