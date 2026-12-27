@@ -26,6 +26,9 @@ class Screenfetch < Formula
   deny_network_access!
 
   def install
+    # Build an `:all` bottle
+    inreplace "screenfetch-dev", "/opt/homebrew", HOMEBREW_PREFIX
+
     bin.install "screenfetch-dev" => "screenfetch"
     man1.install "screenfetch.1"
   end
