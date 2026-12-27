@@ -8,12 +8,13 @@ class Libfido2 < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "0cc245ff86be12f8f03ac1129020a1b6e38c04beae5350a5cdec44211692ece6"
-    sha256 cellar: :any, arm64_golden_gate: "6407a5715cc67b0c0acf715ba34c8c15001e6f2b49959477ccf4dc08d4c27020"
-    sha256 cellar: :any, arm64_tahoe:       "9612687aaa341d338f0f71a18a45e5399ecb2a5cd04664ee0f9e04dcc9460aab"
-    sha256 cellar: :any, arm64_sequoia:     "cd56a071ed3cca968ac12a94cd8f9e9b73ded9a53f68a9439c1173e8c3fd6212"
-    sha256 cellar: :any, arm64_linux:       "af3ca0a6bd18489865e7a492011917fb913baa90cafd2a07d48917b1c8b0cd5c"
-    sha256 cellar: :any, x86_64_linux:      "7c3b0fc7503c444499d5ebdd2584512ef2a93d3e4f5193fd0211394109510afb"
+    rebuild 1
+    manifest_sha256 "f257c60b8672d5d3cff1ec784a7a269fc57825af67404cb3e928bd45fbd622bc"
+    sha256 cellar: :any, arm64_golden_gate: "6304936be17ebf6ed6e78939c77d4a5d94add08f56671e9060b28cbfe065ff5b"
+    sha256 cellar: :any, arm64_tahoe:       "c2b99cfa82ada898b5da5a022c5bf32caad7902cb8c4d318b2c45f2192a4c02e"
+    sha256 cellar: :any, arm64_sequoia:     "4a68ae3978c06b6fe3bbbd0755826bb37e6486df1255f6393a8bb59680b45df9"
+    sha256 cellar: :any, arm64_linux:       "67744a88f4cd7d903437a9aa7b6367986041419dbf6916caa12c2f1ddd2c7966"
+    sha256 cellar: :any, x86_64_linux:      "2abd53720fc3e725f0cc5b91d15a8a65c16914fa296cf6377b916b2a52c94e4e"
   end
 
   depends_on "cmake" => :build
@@ -25,6 +26,14 @@ class Libfido2 < Formula
   on_linux do
     depends_on "systemd" # for libudev
     depends_on "zlib-ng-compat"
+  end
+
+  # Accept empty attStmt maps with libcbor 0.15. Remove after an upstream release includes this fix.
+  patch do
+    url "https://github.com/Yubico/libfido2/commit/e1acca6c14a16331931e7cfb8e00ffcbc9f264ac.patch?full_index=1"
+    sha256 "5db749d482777d6cecdb2e5c601fcba40b95846defa9d11d9d7140d7cc63bda5"
+    type :backport
+    resolves "https://github.com/Yubico/libfido2/pull/1018"
   end
 
   deny_network_access!
@@ -57,6 +66,12 @@ class Libfido2 < Formula
         if ((error = fido_dev_info_manifest(devlist, max_devices, &found_devices)) == FIDO_OK)
           printf("FIDO/U2F devices found: %s\\n", found_devices ? "Some" : "None");
         fido_dev_info_free(&devlist, max_devices);
+
+        fido_cred_t *cred = fido_cred_new();
+        static const unsigned char empty_map[] = { 0xa0 };
+        if (cred == NULL || fido_cred_set_attstmt(cred, empty_map, sizeof(empty_map)) != FIDO_OK)
+          return 1;
+        fido_cred_free(&cred);
       }
     C
 
