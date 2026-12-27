@@ -12,12 +12,12 @@ class Checkov < Formula
   end
 
   bottle do
-    manifest_sha256 "da423e4421a7f69937a126c731f966049a63dfc09b15bf5cc841fd35d39aa86a"
-    sha256 cellar: :any, arm64_golden_gate: "ac299b446561164f431bc9b00412d8d13959f963bf46f14299055bf3eb774439"
-    sha256 cellar: :any, arm64_tahoe:       "ef2813e50607a68068f25adb37cf0094c8d0a844f3ce51d80e7cc72ca87d1607"
-    sha256 cellar: :any, arm64_sequoia:     "4829506bcd7e7dce5a1511d0499016fee763c8fc9c7e6409a27e0410b15e3fce"
-    sha256 cellar: :any, arm64_linux:       "676550821ed17eb2069b2e61d8bc44185d6e255199d0c454802affd4ed631c78"
-    sha256 cellar: :any, x86_64_linux:      "14184ead2c976179d3b6190523ec9d1fdaac66c420b76263060e843297f2d7a7"
+    manifest_sha256 "cfa492d05ad6fc0fbd7f17b55bdf08b778d0b67214206b954687b7834cd29425"
+    sha256 cellar: :any, arm64_golden_gate: "3e0e0df24840bbcb10af2388a6df1b75a2ca70fe368b615cb75dfe78b70414f2"
+    sha256 cellar: :any, arm64_tahoe:       "35a70c5ff437ed969713294be5a6a9d998381406aeb8da3f9ff0a4e17cac9501"
+    sha256 cellar: :any, arm64_sequoia:     "d36ca095eb9c2e22b2e9331f4a5840edc7c0de10a33594c894714a94a4f0b344"
+    sha256 cellar: :any, arm64_linux:       "d3993a352e9939dbae2479a67f30db17ff94d08a6e7c641e9679d5e5a7a47ad2"
+    sha256 cellar: :any, x86_64_linux:      "512549aea8543d92850c09f84eaaaf437f8d95ee56c032dae5ceb492de30e710"
   end
 
   depends_on "cmake" => :build # for igraph
