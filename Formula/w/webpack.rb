@@ -1,21 +1,25 @@
 class Webpack < Formula
   desc "Bundler for JavaScript and friends"
   homepage "https://webpack.js.org/"
-  url "https://registry.npmjs.org/webpack/-/webpack-5.114.2.tgz"
-  sha256 "08584e0b7cf0e8b060f8ee883db4ad46bf79126cdd9788b5ddfd3cfc6f0972db"
+  url "https://registry.npmjs.org/webpack/-/webpack-5.114.3.tgz"
+  sha256 "625bcb985245599960f4541c8f3c1e1fe768070c70cb71ef2e5ec83cfd7a9788"
   license "MIT"
   head "https://github.com/webpack/webpack.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cba3e995edcfb097a8c8966dd38dc151cbb288700c71831ba88a70bbcf09060e"
-    sha256 cellar: :any_skip_relocation, all: "59ad0a6243fd42482164842775f84b27cd8a8b89ee34d2b3106e357dfe5d791f"
+    manifest_sha256 "53a754f82eff307976f42dede40ad003c2b55ac2928777b82f95ddc037378070"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21d7ef821f07d3d27d43715fab795ac85abef7a675e849d8d4a0eff2b322240f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21d7ef821f07d3d27d43715fab795ac85abef7a675e849d8d4a0eff2b322240f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21d7ef821f07d3d27d43715fab795ac85abef7a675e849d8d4a0eff2b322240f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ef10b042c9156dd524149b65bead95c6e0bebba5547bd0533455c971672a5b90"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ef10b042c9156dd524149b65bead95c6e0bebba5547bd0533455c971672a5b90"
   end
 
   depends_on "node"
 
   resource "webpack-cli" do
-    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-7.3.3.tgz"
-    sha256 "2816776f9c9103da44b40a6d2d37f133242e6194e37ec5dc929b22aa1450375a"
+    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-7.3.4.tgz"
+    sha256 "9ce2c14ba0a7f9eae2af0f8c71d5ba1a4731134c7fd6a4647915a4775cb0bbe6"
 
     livecheck do
       url :url
