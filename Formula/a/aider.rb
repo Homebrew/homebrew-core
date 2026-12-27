@@ -12,12 +12,12 @@ class Aider < Formula
   head "https://github.com/Aider-AI/aider.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ddaab2b368f1d15b757d107eaa2a66027d46a4fa6a065d1a276c1d0a9313a33c"
-    sha256 cellar: :any, arm64_golden_gate: "740a8cc11286370ff2b334d63a55ffe9914e802d7349eba6e931ef8552f048df"
-    sha256 cellar: :any, arm64_tahoe:       "b7dd69e9499f6cd0ecd58956761f1ae2cb3519bbca0818688c6a932dfbfa5b4e"
-    sha256 cellar: :any, arm64_sequoia:     "ebe7f61169df7d135c8610af4fff95cfa900da5b18796886df39c44e6eb0f7fa"
-    sha256 cellar: :any, arm64_linux:       "6cdf78315fd03b3bc81f4d51b783ae6bf2dc494abaec54d393cb7da53e2b67d0"
-    sha256 cellar: :any, x86_64_linux:      "b6df3bb421f01dd55dd03d8569bc0ce932be2119764d396656d585ab8585eff0"
+    manifest_sha256 "5664fae8e6277a00402d3b1669fa8d2b6d45835fa29ab89d18e3ecfbbfcda3e5"
+    sha256 cellar: :any, arm64_golden_gate: "ac5852467279244eaeb01d7c44f1bb00f3f15cb19734acb246e2a2083dc7e124"
+    sha256 cellar: :any, arm64_tahoe:       "42dfdc7e2d6b4391b9bdda39f6fe23be770cbced817b14bec0b1b3220a52a4d2"
+    sha256 cellar: :any, arm64_sequoia:     "c0769a87bc430ff9e9638234784e6da5eb919db30d7b47ad1e1f7a6813a72394"
+    sha256 cellar: :any, arm64_linux:       "7f2d387533645908c009e3cae3038ea2f12e56550558d8ce9295ccf90b0bec50"
+    sha256 cellar: :any, x86_64_linux:      "d282defa36fe25801d7500704a69276f10e978d32037d1815052b3d1173cd3d5"
   end
 
   depends_on "ninja" => :build
