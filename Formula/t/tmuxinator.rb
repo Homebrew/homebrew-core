@@ -7,12 +7,12 @@ class Tmuxinator < Formula
   head "https://github.com/tmuxinator/tmuxinator.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c1a65fe212596b37b3eaa4dcca754de6c6884d80850e1eaa4b62bec71606b1ac"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85d25a33c68873fdd2b91a2b2a9e18963fe1a028e92560278b374b1450359038"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "85d25a33c68873fdd2b91a2b2a9e18963fe1a028e92560278b374b1450359038"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "85d25a33c68873fdd2b91a2b2a9e18963fe1a028e92560278b374b1450359038"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4ec0f837c19c7f0d8909235f7673c885a40858da04a52928400fad2bdacedea6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4ec0f837c19c7f0d8909235f7673c885a40858da04a52928400fad2bdacedea6"
+    manifest_sha256 "1f3dac63b3a07cc188e6818314b85f4c5ea66a62e10580b2f267b4baa143df3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3335f9471d678231992c32989c80fe455008cfed901d73fd515133edd19e0d14"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3335f9471d678231992c32989c80fe455008cfed901d73fd515133edd19e0d14"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3335f9471d678231992c32989c80fe455008cfed901d73fd515133edd19e0d14"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a540e822415bae04eed211b16e94ecf5cd0fe8ec05b6b9fdcef48c6b8705a1f8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a540e822415bae04eed211b16e94ecf5cd0fe8ec05b6b9fdcef48c6b8705a1f8"
   end
 
   depends_on "ruby"
