@@ -1,8 +1,8 @@
 class Libplctag < Formula
   desc "Portable and simple API for accessing AB PLC data over Ethernet"
   homepage "https://github.com/libplctag/libplctag"
-  url "https://github.com/libplctag/libplctag/archive/refs/tags/v2.7.3.tar.gz"
-  sha256 "e7d4b6571c1e71ab64daecb933a053feb3f898a5397b80e72363b9dc90e7aae4"
+  url "https://github.com/libplctag/libplctag/archive/refs/tags/v2.7.4.tar.gz"
+  sha256 "0dfef676d53fbb2ca156551e6765010f4c81e58e2087f047002d82d7d0b95822"
   license any_of: ["LGPL-2.0-or-later", "MPL-2.0"]
 
   livecheck do
@@ -11,12 +11,12 @@ class Libplctag < Formula
   end
 
   bottle do
-    manifest_sha256 "6f0ba3a0ae4a95e5c908547fb530d9a215c59534ab852b23e0dc3b82b8bf6bcb"
-    sha256 cellar: :any, arm64_golden_gate: "f7cc2e1032bd267ba735d6c680b7e6f5ffddc16d8fb14f039383cd7808198c39"
-    sha256 cellar: :any, arm64_tahoe:       "a1a4777648a9cdf79275419b2275e6bf9dc0c89ae2d4269f1349da1401b29e1e"
-    sha256 cellar: :any, arm64_sequoia:     "c4491a38a9ed5948585b72910083c5581482f3fc9fbf0b701e72a5eb148494df"
-    sha256 cellar: :any, arm64_linux:       "8a3df8cdfd65ccf82335ffab36d39f80eab411938db50740f20f85c14a06cdf0"
-    sha256 cellar: :any, x86_64_linux:      "fe653c423dab9cb810b19a3a095e355344904264fe42585e4db9ec8e98e37a8f"
+    manifest_sha256 "e12ab7c6f2a4a35570cb4581791ed7b4d0ad257bf1af2df8c5e09c0208c4a69c"
+    sha256 cellar: :any, arm64_golden_gate: "75e0ec3de6e072d97ec65fc95f0f36e2d33d9224bb7b6d75986a0136a3815a55"
+    sha256 cellar: :any, arm64_tahoe:       "1d4023f47db16670cef22781b739b02fd01dcf0589a8fdbed1c2b989f2fd5aa6"
+    sha256 cellar: :any, arm64_sequoia:     "f1e8b5d865a71d3c558235d60270019e0547605293f8b65e8fc8b011cfb3756c"
+    sha256 cellar: :any, arm64_linux:       "6579a8fa1fef2a7fc15261292330dbfe08178177349a9339e727e9eb5c8e7afe"
+    sha256 cellar: :any, x86_64_linux:      "a8dc002c27d6f1e855cd88c9e04df35e43bd0d6401ecd4263be435eeec75e175"
   end
 
   depends_on "cmake" => :build
