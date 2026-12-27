@@ -3,15 +3,14 @@ class SshAudit < Formula
 
   desc "SSH server & client auditing"
   homepage "https://github.com/jtesta/ssh-audit"
-  url "https://files.pythonhosted.org/packages/b4/95/0dc036428ef8d76e2c812cbec9e69c2020230da32ea0e699908735894a2f/ssh_audit-3.9.0.tar.gz"
-  sha256 "f1225d0364b3cb61c7dfb1f5065a6958dbb814d98b2c1dd2a779ba2cdef41f61"
+  url "https://files.pythonhosted.org/packages/48/10/99a203e1340421b934ac742c8dcf389940ccb600df2034c6e13443f77033/ssh_audit-4.0.0.tar.gz"
+  sha256 "9b3c14433b00b3da30a307bb463a77f83732b5e649383b9c2760b848dce0fd0e"
   license "MIT"
   head "https://github.com/jtesta/ssh-audit.git", branch: "master"
 
   bottle do
-    rebuild 3
-    manifest_sha256 "295c06aa8f480a11ba6af215d21bc2fd547e0c542c4fb11a69aa5f2599b6f4d4"
-    sha256 cellar: :any_skip_relocation, all: "65f1074f9a362709f7449e794cc2d3555b6a498dd3a6c4a5a2d4afcd865169df"
+    manifest_sha256 "b6cf0119068cb7cb44aabfc6ab98566109bc8827793b0abcaad5cff2063de6fb"
+    sha256 cellar: :any_skip_relocation, all: "6b89b0e2d6b6cf91bdcbdc63c33fc019fdba28ee5da0dc0b3b6e003a7e995b39"
   end
 
   depends_on "python@3.15"
