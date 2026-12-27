@@ -1,8 +1,8 @@
 class Rustscan < Formula
   desc "Modern Day Portscanner"
   homepage "https://github.com/bee-san/RustScan"
-  url "https://github.com/bee-san/RustScan/archive/refs/tags/3.0.0.tar.gz"
-  sha256 "a1685b3fc524cbfea4bafdfd61e1f183a896b7c87d0343196c5ba8641581751f"
+  url "https://github.com/bee-san/RustScan/archive/refs/tags/4.0.0.tar.gz"
+  sha256 "1346a6712980b1a5a0c8669534dd4a3cdd8ebf0e677f363716b665d02453dbc2"
   license "GPL-3.0-or-later"
 
   livecheck do
