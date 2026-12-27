@@ -1,18 +1,18 @@
 class Activemq < Formula
   desc "Apache ActiveMQ: powerful open source messaging server"
   homepage "https://activemq.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=activemq/6.4.0/apache-activemq-6.4.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/activemq/6.4.0/apache-activemq-6.4.0-bin.tar.gz"
-  sha256 "75d0c6cbf32a9381b875e70e59f4ce855bf80948fa0520f8a7c4ae38c31ea6af"
+  url "https://www.apache.org/dyn/closer.lua?path=activemq/6.4.1/apache-activemq-6.4.1-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/activemq/6.4.1/apache-activemq-6.4.1-bin.tar.gz"
+  sha256 "0a4d73ee581f0abd75397cb0ba7e0d187025a3ddee19ae815eacaeb01fff4dfb"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "d34d7d40542f3a98c2199eddb480f38b1315f97c9d654a9c0bfcccbb47a1bcab"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b7a8d338912b292ecd0f91d70e87270070b7d4dc7f6eb72e81328017c24b3cc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "15fb88356942e7a62d14a0d608bb3461082e2a05220f194873f54d05e8de17de"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a0a4578add367a68f78ed243cb597759706e4791dcb7bca513c4294cfff9e92"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "78980158e2a27b7dc96f0515a738d298dd36e4ef8d6cb69e09a1f04acff6b360"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "765dbf91fe271f7a65fbccb53c1759f0369668863cf7c656642793c3dd35b2e2"
+    manifest_sha256 "3000f3a5f43f1af56cd9113384f9355ab9f727cf247395e8f648907a024e8c06"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f0ee4c0fddffbe2891a400a03bbfe0e9c733140c342a76e1fd7d0750e18e1a37"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52019b0620a00f019fc40c9e8e1428a01830bad9711d169f9762497a83b0fcaa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "087ff33b5cb922a128a7b9620abf5e01717a289e9b334df2df46403322855a57"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d477f20fabb58a5b6737f3938ba5617359e4a1ba4e2447755001aa047b7511c7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "56e3916e09c73308da1dac8777a1be2b978654622f66e8d2bca1907c22beeac2"
   end
 
   depends_on "java-service-wrapper"
