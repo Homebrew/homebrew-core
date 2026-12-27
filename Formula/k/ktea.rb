@@ -7,12 +7,13 @@ class Ktea < Formula
   head "https://github.com/jonas-grgt/ktea.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8e9a074b41f97b3e4bfb7d7e99e6ded248e40a9552153e8b42ac695c59b74e45"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0543fc63c85e383068c9fd8a963857669eeb829e8b7b28935958ad5875fc2c48"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0543fc63c85e383068c9fd8a963857669eeb829e8b7b28935958ad5875fc2c48"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0543fc63c85e383068c9fd8a963857669eeb829e8b7b28935958ad5875fc2c48"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "153ab94dcce248927cb2419e585a5371a2263fad43050bdc57678ca0dc1eceb0"
-    sha256 cellar: :any,                 x86_64_linux:      "d3370a38ac3554d83689045787036aba537c96458348c58569163c8fa88cf28e"
+    rebuild 1
+    manifest_sha256 "378e7f78483362fd9a93da586ddb0ec0369c01b24e0d752797bcba839556f3d8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "248c8d5bd124b95d23c2958f1c9a82b14b37e0fface1460d7f525a895e022683"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "248c8d5bd124b95d23c2958f1c9a82b14b37e0fface1460d7f525a895e022683"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "248c8d5bd124b95d23c2958f1c9a82b14b37e0fface1460d7f525a895e022683"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0918c17704cf70b5ab124f15987d5a9298c8bda762b59857140e4ce2892b021"
+    sha256 cellar: :any,                 x86_64_linux:      "83efe750444b33a6f5c5c126f57f63539896588d6d1a72bc1add7cc7069050c1"
   end
 
   depends_on "go" => :build
@@ -24,10 +25,12 @@ class Ktea < Formula
   end
 
   def install
-    system "go", "build", *std_go_args(tags: "prd"), "./cmd/ktea"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", tags: "prd"), "./cmd/ktea"
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/ktea --version")
+
     require "expect"
     require "io/console"
     require "io/wait"
