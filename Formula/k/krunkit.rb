@@ -4,6 +4,7 @@ class Krunkit < Formula
   url "https://github.com/libkrun/krunkit/archive/refs/tags/v1.3.2.tar.gz"
   sha256 "ce714476e62db927cc872e4d2f066f5f756f6f54fef2f0cc4fc82329be75c86d"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
 
   bottle do
@@ -15,7 +16,7 @@ class Krunkit < Formula
   end
 
   depends_on "rust" => :build
-  depends_on "libkrun"
+  depends_on "libkrun@1" # TODO: migrate to `libkrun`, https://github.com/libkrun/krunkit/issues/128
   depends_on :macos
 
   deny_network_access!
