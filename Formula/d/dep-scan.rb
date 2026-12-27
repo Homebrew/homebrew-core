@@ -8,12 +8,12 @@ class DepScan < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "cf2f83fbdcae23aeae0a3fcdec536d6be423f56047333229ca09289a4068c592"
-    sha256 cellar: :any, arm64_golden_gate: "a7adf23fd787410f1ce1145f19a9692a9b5c0ea33279c952c1be002a6b2a93e6"
-    sha256 cellar: :any, arm64_tahoe:       "eb7ed28cd02d4212c5898dee50ca559f2bfd731eb20d3b2fe03af270be203d5d"
-    sha256 cellar: :any, arm64_sequoia:     "b375ebf7ef7ca466cac60ec37f1ea83f0482bd3b5017be1582d98471987585b7"
-    sha256 cellar: :any, arm64_linux:       "3a82af466b3bfc82f6caf145f28e6f9b98275f3db720bc37bee50603e643e54b"
-    sha256 cellar: :any, x86_64_linux:      "a476a74639a21a8f6d9e92316de4a3292235c7acafaa016f4328083034da2ea8"
+    manifest_sha256 "dc14f26c3aa58e9b8046dffd2491d21780e06f9a661ca756337b3f50aaf63133"
+    sha256 cellar: :any, arm64_golden_gate: "5854a9d17484795acf92a1f083a80a31dc77ddac09671a6cd3c2afb5f0e7ae60"
+    sha256 cellar: :any, arm64_tahoe:       "35153951ee4ec91a36da3b31b764861ea794049fc76f12ac54c3a4d0c6c3cb4b"
+    sha256 cellar: :any, arm64_sequoia:     "768078c954728f79eab80dc480421c6fa3bf6771afea6fd0fdcf9a194085b0ae"
+    sha256 cellar: :any, arm64_linux:       "6afecfe794cf69f8ce72745fb5e6f8ca4a65e5d02adbe83c05b144d822c2630f"
+    sha256 cellar: :any, x86_64_linux:      "23364eea01eb3666a54da3be7fea08a271a3a37b9a5b186a460b63c013da5f8f"
   end
 
   depends_on "rust" => :build
