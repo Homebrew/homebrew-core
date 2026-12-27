@@ -4,6 +4,7 @@ class MesaGlu < Formula
   url "https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz"
   sha256 "bd43fe12f374b1192eb15fe20e45ff456b9bc26ab57f0eee919f96ca0f8a330f"
   license all_of: ["SGI-B-1.1", "SGI-B-2.0"]
+  revision 1
   compatibility_version 1
   head "https://gitlab.freedesktop.org/mesa/glu.git", branch: "master"
 
@@ -25,12 +26,20 @@ class MesaGlu < Formula
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "mesa"
+
+  on_macos do
+    depends_on "mesa"
+  end
+
+  on_linux do
+    depends_on "libglvnd"
+  end
 
   deny_network_access!
 
   def install
-    system "meson", "setup", "build", "-Dgl_provider=gl", *std_meson_args
+    gl_provider = OS.linux? ? "glvnd" : "gl"
+    system "meson", "setup", "build", "-Dgl_provider=#{gl_provider}", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end
