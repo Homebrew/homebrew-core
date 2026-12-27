@@ -1,6 +1,6 @@
 class SharedMimeInfo < Formula
   desc "Database of common MIME types"
-  homepage "https://wiki.freedesktop.org/www/Software/shared-mime-info"
+  homepage "https://wiki.freedesktop.org/Software/shared-mime-info/"
   url "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/2.5.1/shared-mime-info-2.5.1.tar.bz2"
   sha256 "b75b420da9b0be9a3d99b1bee6ed87957b56ab54583ac1a97fbd0dc98ddddb25"
   license "GPL-2.0-only"
