@@ -1,9 +1,9 @@
 class Aflxx < Formula
   desc "American Fuzzy Lop++"
   homepage "https://aflplus.plus/"
-  url "https://github.com/AFLplusplus/AFLplusplus/archive/refs/tags/v5.03c.tar.gz"
-  version "5.03c"
-  sha256 "07f089e8591209862898c770a569d8e2b74b459fe967db323fc6a3924dcc82b5"
+  url "https://github.com/AFLplusplus/AFLplusplus/archive/refs/tags/v5.05c.tar.gz"
+  version "5.05c"
+  sha256 "fb540b77a0d12eec494f8e88203dd583c5dc5f2bc12c3d98beb5986c5a6e2bfb"
   license "Apache-2.0"
 
   livecheck do
