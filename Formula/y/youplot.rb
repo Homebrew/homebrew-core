@@ -6,14 +6,12 @@ class Youplot < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "1065ca99adc3e7ed49e6df466da3295455a2ac03c8bff2ea34e7ad0abdaad624"
-    sha256 cellar: :any,                 arm64_golden_gate: "71d4f30f11ea7a156bb6beda0f2a52c7d0e8751996684b1f0fa821bc0c2a1b8f"
-    sha256 cellar: :any,                 arm64_tahoe:       "dc94ee1841953db68429b184f1ccf38608174114f6560ecf9469f72c1e95f7bf"
-    sha256 cellar: :any,                 arm64_sequoia:     "9136892172c5aa99186e6dcf0fdef334339f4b0cb0c15efa580d28b1ac72c6b3"
-    sha256 cellar: :any,                 arm64_sonoma:      "fe8890b71a8dcd5ed49f2697b4d28b5ebce4ac8af848fc89163d6d7b61275305"
-    sha256 cellar: :any,                 sonoma:            "b4881454d9f25cc985533b8ac3bb4258fd55d93e79a4d06e332bd2c02a883d73"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "27d6f5919c287738dda830625f2e474d8b3902aaf6c5b96e2f87b4288cca59cd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d52bd59e045e634d0f5f5a476235989bf766615bcf6d76912aa4f34d7e237744"
+    manifest_sha256 "37818e4c68fc9f34a353a20006960263eec89b64d20cec9e257d4b94fab41d06"
+    sha256 cellar: :any, arm64_golden_gate: "f49c2f1b4061e5bd85c0c5a770442abbd726aab248ca178d16e6acce3d47882a"
+    sha256 cellar: :any, arm64_tahoe:       "63e239994b87af2456b4bb9b922b2abdf2a2995580a8ea95c28c8c3b7e63df6b"
+    sha256 cellar: :any, arm64_sequoia:     "dbbc4dfd6c02ff3d47f9cf0a7224bd4f9308758c6a80e33af58f316d938278c6"
+    sha256 cellar: :any, arm64_linux:       "3e56d7766fd50706ded5d16eb459968954c25163e9193cc222c16f7debb3519f"
+    sha256 cellar: :any, x86_64_linux:      "55b1ac5e305535803500babe6fe79c01095da37a56411d960946860d4f4d5959"
   end
 
   depends_on "ruby"
