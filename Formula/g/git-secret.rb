@@ -22,6 +22,8 @@ class GitSecret < Formula
   deny_network_access!
 
   def install
+    # Keep the shell glob order consistent when concatenating scripts for an :all bottle.
+    ENV["LC_ALL"] = "C"
     system "make", "build"
     system "bash", "utils/install.sh", prefix
   end
