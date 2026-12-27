@@ -22,6 +22,9 @@ class Slimerjs < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "d942f6e440cc015898a1d2c114714fe133ec4aff583043f2e35c9c404a9e621c"
   end
 
+  deprecate! date: "2026-12-24", because: :unmaintained
+  disable! date: "2027-06-24", because: :unmaintained
+
   uses_from_macos "zip" => :build
 
   deny_network_access!
