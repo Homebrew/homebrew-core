@@ -15,12 +15,12 @@ class Bottom < Formula
   end
 
   bottle do
-    manifest_sha256 "1d07df239c2ca328788795c5409a037402076185c349147c0ef4229398d08ed0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46b5b4dce8869aa2b1f860d605f3e7c0643454aa5f1eef4163d69b558019cdc3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3139f5e4bba40101bd3eca4e66d9cdc257726c6c8dec875c9b740c258d750a88"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8472febd445965296f5af57bf072be6e7b1a69b02d626a5deb00c954414592f3"
-    sha256 cellar: :any,                 arm64_linux:       "2eb8dc3c7983fbf31762402719445767b33481a9ac4e30f39419dbfb0db3007b"
-    sha256 cellar: :any,                 x86_64_linux:      "d4a77c3aa3d209ca1de6ff66b64dc0c4fb2e7248054278f5773ef7b050494bfa"
+    manifest_sha256 "201b9143de745edade6daabc2f483012722fbbd3cbca91e7a9a5b21f8da45764"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c017e393aafa0a5351f9d632d1c219f8a7491f4c75832b38b9e6aee8443fb63"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2ee32d477e65d6cd14d1a0623a56b1c0a780f8aeccc6884e03a6d77c4cbe7f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e191ccc7ae616f22ef97c19d378cfc6972accb69fb4f845bf6a04ad6241f63ee"
+    sha256 cellar: :any,                 arm64_linux:       "2c3c1bc4aae6d3afd59ac99884de0210ae34fbbb5305a685e92c3f28274955d1"
+    sha256 cellar: :any,                 x86_64_linux:      "b9fed100ffdf56f318fa9cd30748f24937159bf8bd029630f84fbd9a20d29bd0"
   end
 
   depends_on "rust" => :build
