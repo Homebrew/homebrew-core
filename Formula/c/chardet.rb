@@ -8,8 +8,8 @@ class Chardet < Formula
   license "0BSD"
 
   bottle do
-    manifest_sha256 "187e93a4278610685779c47ddd7c1600e5f032fed0f96b89d11cac8fb0848293"
-    sha256 cellar: :any_skip_relocation, all: "162251ba996471dce3d6ac4b59ea452f13e29e2501039d0a56a2a7770dfed7fd"
+    manifest_sha256 "e2c002a0c1866bd94563fd436d23c0bec28171057121c5aa9e7953eaa6e3077c"
+    sha256 cellar: :any_skip_relocation, all: "0590642f2994173cb765fc88b3da635d7a1af92015438cba6986cb8179f4f718"
   end
 
   depends_on "python@3.15"
