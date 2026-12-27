@@ -1,0 +1,14 @@
+Formula/t/toml-bombadil.rb
+  h_9df9c32c3f321d 22,30-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "939dca3fa4c76fd5cf057e23defbd5b9d4d24b85",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
