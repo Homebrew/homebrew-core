@@ -4,15 +4,17 @@ class CargoZigbuild < Formula
   url "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.25.1.tar.gz"
   sha256 "e44b24c2b1e964af9ffa26608d854e1dd4e992a3ed97e36bfc2c6e101f6aafae"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/rust-cross/cargo-zigbuild.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fff8bf305626101610d001af9a2a7b2d06378c63941fdc967c78d24ce2471f5a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f3704ffe09edd7b4c29b274dbb0539700693d7bbf6c29dba7e9e2eff69705f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4cbbc2b59ebc74d0fd8b6cc47795f7635365f3dd1b28bb2fa7121ecc83aa97ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5275b8758edaeb2aee77872553b3b5756f15ee1196311d6e5526d8a41e12dcd9"
-    sha256 cellar: :any,                 arm64_linux:       "e78550a839b20c1fe5c34b7d2ff7dd2cea22a4d6ce251b039cdbcbb5b22ee3c5"
-    sha256 cellar: :any,                 x86_64_linux:      "c61d8a988cace2644bd8d98d5b03792753e44c1e4689be0e6dcac38b9142cbf7"
+    rebuild 1
+    manifest_sha256 "bbe5fe55d8cd66884be8c6271711223d40a93f00cf1c6efa18dfec8cc63f28a5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb66307cbf2f6606475282166ab65b414ab1fb00f4af3d8b3ebb3ab55ed1b4a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7207fc2e8674a04125387e3cb361dfa0d85223f0fe5889c0be056ad3b9e8d5cf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b036ddb25a2a24f118d8f623a267d42981fcfc9f08d1ba693442fac0820bf4be"
+    sha256 cellar: :any,                 arm64_linux:       "6575ef8fe917c322bf37c869171c0129336f5807ffd43e92efb64796279380a8"
+    sha256 cellar: :any,                 x86_64_linux:      "4877b90d106f7a42e846676156a0b0fd412627683b25bf196f9db2fbde2ca7a6"
   end
 
   depends_on "rust" => :build

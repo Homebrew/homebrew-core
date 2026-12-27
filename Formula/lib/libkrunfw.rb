@@ -3,18 +3,18 @@ class Libkrunfw < Formula
 
   desc "Dynamic library bundling the guest payload consumed by libkrun"
   homepage "https://github.com/libkrun/libkrunfw"
-  url "https://github.com/libkrun/libkrunfw/archive/refs/tags/v5.6.4.tar.gz"
-  sha256 "5b92b6f2a5ee6a16583bd37014a37794451a00d120fceee104f84404118757d0"
+  url "https://github.com/libkrun/libkrunfw/archive/refs/tags/v6.1.1.tar.gz"
+  sha256 "69a3364835934b321156aaaedb198a9c1607fcd28785368c43f3789b8613be44"
   license all_of: ["LGPL-2.1-only", "GPL-2.0-only"]
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "cd8c8bcafed74cbec8322de82b7fbc159bae8fe52304940daf14bc76e8a514ef"
-    sha256 cellar: :any, arm64_golden_gate: "4aff0cffbad00d7db8bfc8740884eac1c2cf04d219a108f4786919fa983d69f0"
-    sha256 cellar: :any, arm64_tahoe:       "b35cbe5f251df243be82e1a32ebe7a2c563d2218c53582ddd292e319930903a3"
-    sha256 cellar: :any, arm64_sequoia:     "d48135d2fe214387aedc924654c54dadd7278db5a495f67b5ceb0fc8b6b026f5"
-    sha256 cellar: :any, arm64_linux:       "4a7e9225a4a9105c40c4c0a3571bd94a2922d1468fe513822ff782c3c435e5dd"
-    sha256 cellar: :any, x86_64_linux:      "0b9d3ad80fa343edcd5833a0a311c725182982df3a6a169c3488581510093aa5"
+    manifest_sha256 "a997aae133a8cdeb6562ab01b0a6f0ada73a368e258a9ff25f262a42010624ea"
+    sha256 cellar: :any, arm64_golden_gate: "957aa0dcbf7c48e736e5380606b2c0dbc9b8eed07eba03d7e2906c906e9911ee"
+    sha256 cellar: :any, arm64_tahoe:       "bbf5d13313ad5ccf9a36e49d3df675236ae439250d081d29b2422ce103a2a249"
+    sha256 cellar: :any, arm64_sequoia:     "5ac1ef01c81c00c736a1c91394a58894fc34ca4eeb0568c1ece73c3e2e8b68e4"
+    sha256 cellar: :any, arm64_linux:       "1ce109d742ed701b6419c4e787081dd784e0dec5427d3af5a5af5989e3cc22d0"
+    sha256 cellar: :any, x86_64_linux:      "a581e4582c4c44d39352138f0fa422aac62adef9290bbfc5bb5498f36b5d284d"
   end
 
   depends_on "python@3.15" => :build
@@ -41,8 +41,8 @@ class Libkrunfw < Formula
   end
 
   resource "kernel" do
-    url "https://github.com/libkrun/linux/archive/refs/tags/v5.6.4-6.12.115.tar.gz", using: :nounzip
-    sha256 "050fcea96b607e49f135f270472bc95346c172c9d6df5f9256aeb6f7972675d5"
+    url "https://github.com/libkrun/linux/archive/refs/tags/v6.1.1-7.3.8.tar.gz"
+    sha256 "33fc5bf8c5d37862abc8c0df43c297df25b368fb4b872dad0f4853113a3a04df"
 
     livecheck do
       url "https://raw.githubusercontent.com/libkrun/libkrunfw/refs/tags/v#{LATEST_VERSION}/Makefile"
@@ -66,14 +66,17 @@ class Libkrunfw < Formula
 
   def install
     kernel_version = resource("kernel").version
-    kernel_sources = "linux-#{kernel_version}"
+    kernel_sources = "linux-v#{kernel_version}"
     kernel_binary = if Hardware::CPU.arm64?
       "#{kernel_sources}/arch/arm64/boot/Image"
     else
       "#{kernel_sources}/vmlinux"
     end
-    resource("kernel").stage buildpath/"tarballs"
-    mv buildpath/"tarballs/#{kernel_sources}.tar.gz", buildpath/"tarballs/v#{kernel_version}.tar.gz"
+    # Use the `kernel` resource instead of cloning the kernel sources during the build
+    resource("kernel").stage buildpath/"kernel"
+    inreplace "Makefile",
+              "git clone --depth 1 --branch $(KERNEL_TAG) https://github.com/libkrun/linux.git $(KERNEL_SOURCES)",
+              "mv kernel $(KERNEL_SOURCES)"
 
     make_args = []
     make_args << "MACOS_BUILDER=native" if OS.mac?
