@@ -1,6 +1,6 @@
 class DbusGlib < Formula
   desc "GLib bindings for the D-Bus message bus system"
-  homepage "https://wiki.freedesktop.org/www/Software/DBusBindings/"
+  homepage "https://wiki.freedesktop.org/Software/DBusBindings/"
   url "https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-0.116.tar.gz"
   sha256 "e3f3d4487e2883800770ed5899ed111bdc4ba7056af34a255c4c46ad8a2486f3"
   license all_of: [
