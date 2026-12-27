@@ -7,12 +7,12 @@ class DepTree < Formula
   head "https://github.com/gabotechs/dep-tree.git", branch: "main"
 
   bottle do
-    manifest_sha256 "94487ee9fee47f71c5a18100f0f2ff80d68d3bee24f9ff32ec5d1b7e48cac1a5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "649c299e8f1e19a1bc56fe4493e42ea5eda8d76e08b812369a23199b32b2ea3c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "649c299e8f1e19a1bc56fe4493e42ea5eda8d76e08b812369a23199b32b2ea3c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "649c299e8f1e19a1bc56fe4493e42ea5eda8d76e08b812369a23199b32b2ea3c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "329036338a00aae46b7be90318a8d20d4fe0baff60b203eff4581da74978551b"
-    sha256 cellar: :any,                 x86_64_linux:      "f7263b8c8491d402141586bd0a1350318cac877d1df3590166e08a1e26f44213"
+    manifest_sha256 "054557979d69bd190c4c2217f1c0da1a8db444fffedab9dc412571d27d6e4c4b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "34c2e09609e10c0a337f9896b126fe1b6da9f19514a8c8905ee54033c40426bb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "34c2e09609e10c0a337f9896b126fe1b6da9f19514a8c8905ee54033c40426bb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34c2e09609e10c0a337f9896b126fe1b6da9f19514a8c8905ee54033c40426bb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7e242da6362d6c2b210be35338cde1df41a2effc0553bc512ea89b19c7b34a67"
+    sha256 cellar: :any,                 x86_64_linux:      "f9edcb7dcab622a1607b0395a3b26bf7a31c96de2f661987af682fdb3d282f32"
   end
 
   depends_on "go" => :build
