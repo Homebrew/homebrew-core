@@ -1,8 +1,8 @@
 class Libyojimbo < Formula
   desc "Secure client/server network protocol library for multiplayer games"
   homepage "https://github.com/mas-bandwidth/yojimbo"
-  url "https://github.com/mas-bandwidth/yojimbo/archive/refs/tags/v1.17.0.tar.gz"
-  sha256 "d35f8d828584e9345183e0ff566d4131a956937ec4afeffe79a0049bc6a637c1"
+  url "https://github.com/mas-bandwidth/yojimbo/archive/refs/tags/v1.17.1.tar.gz"
+  sha256 "afe277c2fb0dde4d4e9e5ed745e394cd5f68038a19aa63346cf4b8c21e417b0e"
   license "BSD-3-Clause"
 
   bottle do
