@@ -3,31 +3,34 @@ class DepScan < Formula
 
   desc "Security and risk audit tool for project dependencies and container images"
   homepage "https://github.com/owasp-dep-scan/dep-scan"
-  url "https://files.pythonhosted.org/packages/db/3d/a296ae232f0e911617e2b7ef5dad49bdbebf1ff6a6bf66fdfdc4441e33b9/owasp_depscan-6.3.2.tar.gz"
-  sha256 "fa35ab1b6cbcf8ade312edd8e8d5ed87b5f599938253eb413b5372e8ade4bf2e"
+  url "https://files.pythonhosted.org/packages/83/3a/f4d665afadc1352a2a0ec5d54b7972a7643357bba69916fa673aac5cd238/owasp_depscan-7.0.0.tar.gz"
+  sha256 "95b96c81f8b6ecb3fb574374792e4fc3991bd1119029ef4f502205cae3650558"
   license "MIT"
-  revision 2
 
   bottle do
-    manifest_sha256 "cf2f83fbdcae23aeae0a3fcdec536d6be423f56047333229ca09289a4068c592"
-    sha256 cellar: :any, arm64_golden_gate: "a7adf23fd787410f1ce1145f19a9692a9b5c0ea33279c952c1be002a6b2a93e6"
-    sha256 cellar: :any, arm64_tahoe:       "eb7ed28cd02d4212c5898dee50ca559f2bfd731eb20d3b2fe03af270be203d5d"
-    sha256 cellar: :any, arm64_sequoia:     "b375ebf7ef7ca466cac60ec37f1ea83f0482bd3b5017be1582d98471987585b7"
-    sha256 cellar: :any, arm64_linux:       "3a82af466b3bfc82f6caf145f28e6f9b98275f3db720bc37bee50603e643e54b"
-    sha256 cellar: :any, x86_64_linux:      "a476a74639a21a8f6d9e92316de4a3292235c7acafaa016f4328083034da2ea8"
+    manifest_sha256 "dc14f26c3aa58e9b8046dffd2491d21780e06f9a661ca756337b3f50aaf63133"
+    sha256 cellar: :any, arm64_golden_gate: "5854a9d17484795acf92a1f083a80a31dc77ddac09671a6cd3c2afb5f0e7ae60"
+    sha256 cellar: :any, arm64_tahoe:       "35153951ee4ec91a36da3b31b764861ea794049fc76f12ac54c3a4d0c6c3cb4b"
+    sha256 cellar: :any, arm64_sequoia:     "768078c954728f79eab80dc480421c6fa3bf6771afea6fd0fdcf9a194085b0ae"
+    sha256 cellar: :any, arm64_linux:       "6afecfe794cf69f8ce72745fb5e6f8ca4a65e5d02adbe83c05b144d822c2630f"
+    sha256 cellar: :any, x86_64_linux:      "23364eea01eb3666a54da3be7fea08a271a3a37b9a5b186a460b63c013da5f8f"
   end
 
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
-  depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
   depends_on "sqlite" # APSW needs a newer version of SQLite than what macOS ships with.
 
+  # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+  # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+  # TODO: This is only a stopgap measure.
+  # Check if upstream (appthreat-vulnerability-db) has mitigated this.
+  # https://github.com/AppThreat/vulnerability-db/issues/336
   pypi_packages package_name:     "owasp-depscan[server]",
-                exclude_packages: %w[certifi orjson pydantic rpds-py],
-                extra_packages:   "meteorjson"
+                exclude_packages: %w[certifi orjson rpds-py],
+                extra_packages:   "meteorjson[orjson]"
 
   resource "aiofiles" do
     url "https://files.pythonhosted.org/packages/41/c3/534eac40372d8ee36ef40df62ec129bee4fdb5ad9706e58a29be53b2c970/aiofiles-25.1.0.tar.gz"
@@ -45,25 +48,13 @@ class DepScan < Formula
   end
 
   resource "appthreat-vulnerability-db" do
-    url "https://files.pythonhosted.org/packages/47/a8/7d16e51874ced5a3a3e914e38319cd5304d52119ff64f7a5833096f6609b/appthreat_vulnerability_db-6.7.8.tar.gz"
-    sha256 "deea01856f1fd228e0466d108defd14787b9e85d527b2245d6c66702c3402027"
-
-    # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
-    # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
-    # TODO: This is only a stopgap measure.
-    # Check if upstream (appthreat-vulnerability-db) has mitigated this.
-    # https://github.com/AppThreat/vulnerability-db/issues/336
-    patch do
-      file "Patches/dep-scan/appthreat-vulnerability-db-no-orjson.patch"
-      type :unofficial
-      resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
-               "CVE-2026-120505", "CVE-2026-120506"
-    end
+    url "https://files.pythonhosted.org/packages/39/12/f51e839a4b9b9507493a03bdd2f729ebb8a270986ab6bbb6a5a62e576f9d/appthreat_vulnerability_db-7.0.11.tar.gz"
+    sha256 "f194c95f6b7af0f1041fe54cf9234ee963e30d18c41b116d93a5cfb0cfd5cb04"
   end
 
   resource "apsw" do
-    url "https://files.pythonhosted.org/packages/84/75/be84a7237ea1af8374c67ff7468053bff538e1591526805c6574b2efef4d/apsw-3.54.1.0.tar.gz"
-    sha256 "d9fd64ed76dc0f3d2265d4aeedb74d678c2ac7dffbd4e8ba05bf9a87aa7c34d3"
+    url "https://files.pythonhosted.org/packages/a2/7a/6b749a7dc597ae5ec6a43700ea0dc18f9a37f9a66135996e70404a6de830/apsw-3.55.0.0.tar.gz"
+    sha256 "767303c3103d579aac8e4133a3b45ed2bf1eb92333460bf40c265fd8bf56dfb9"
   end
 
   resource "attrs" do
@@ -101,34 +92,19 @@ class DepScan < Formula
     sha256 "1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69"
   end
 
-  resource "dnspython" do
-    url "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz"
-    sha256 "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9"
-  end
-
   resource "ds-analysis-lib" do
-    url "https://files.pythonhosted.org/packages/67/5f/f5c81eab03bd1808beffa714a13f32acf81d4c190153451c7c70e70f6102/ds_analysis_lib-6.3.2.tar.gz"
-    sha256 "20961e0dbb847c64994db593a8a5c4d7f1af5223179a9ab1eadf262c13963ebc"
-  end
-
-  resource "ds-reporting-lib" do
-    url "https://files.pythonhosted.org/packages/32/34/a0bd488dfe90ead8e388cd981f6334a22a7902ead03cd984d040f3246f04/ds_reporting_lib-6.3.2.tar.gz"
-    sha256 "8b8490006c22a25ad20c193332c4ab36d34eda08676f14996507f359dd9e0267"
+    url "https://files.pythonhosted.org/packages/9d/c4/31c0d40c44f1ff5c4951aa3d8d1319cc54179a7ddbd515984e682d7e5337/ds_analysis_lib-7.0.0.tar.gz"
+    sha256 "ec49cc21541f60033c7bc002fa70aa7814d724dcce2c84d96cde7a6fc7cdeebb"
   end
 
   resource "ds-server-lib" do
-    url "https://files.pythonhosted.org/packages/6a/9e/4ca6619b24d26f24db312d294ed52e5406571497f13679e296da50e8ad74/ds_server_lib-6.3.2.tar.gz"
-    sha256 "e143c7c92210b6ae61fc90031c70092542cbfc90dc5fb7f5616b13366ace2b64"
+    url "https://files.pythonhosted.org/packages/1c/22/d4e4eddcda502dd90cfbee30f80073cfd85235ed48036c391ba08fcf5d28/ds_server_lib-7.0.0.tar.gz"
+    sha256 "fcd62502c750531b0457531150ade0716d68b481281a26282c8b92dea2172317"
   end
 
   resource "ds-xbom-lib" do
-    url "https://files.pythonhosted.org/packages/3e/02/c025969730e27dca44d1e4c5079a643b6dc10139b14dcf6f0054084d835b/ds_xbom_lib-6.3.2.tar.gz"
-    sha256 "ae102241d83de815c56faec092b898de80208931c3621bec06e2698b24fc6a36"
-  end
-
-  resource "email-validator" do
-    url "https://files.pythonhosted.org/packages/c0/4d/f5e9d9de19f4b8f9e33d802fe3efb0ef96e88d4d6d45d604f335bef2f1ef/email_validator-2.4.0.tar.gz"
-    sha256 "be487bc50bc3bd832a98515a55a15649d9bec06d954fa178663190714b6c4ee1"
+    url "https://files.pythonhosted.org/packages/af/81/62038b8023dc06fe8bfd33fb532aa39f5e644c149e2b1b9095b9a9b5de34/ds_xbom_lib-7.0.0.tar.gz"
+    sha256 "da30b96f6c6c7fb112bfc3d47ec93da3c008ff7188d0f948a19967eef5de9a18"
   end
 
   resource "flask" do
@@ -157,8 +133,8 @@ class DepScan < Formula
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "hypercorn" do
@@ -167,13 +143,13 @@ class DepScan < Formula
   end
 
   resource "hyperframe" do
-    url "https://files.pythonhosted.org/packages/02/e7/94f8232d4a74cc99514c13a9f995811485a6903d48e5d952771ef6322e30/hyperframe-6.1.0.tar.gz"
-    sha256 "f630908a00854a7adeabd6382b43923a4c4cd4b821fcb527e6ab9e15382a3b08"
+    url "https://files.pythonhosted.org/packages/e1/6c/ff793f5b8bc5e8548f83a26ef776df7490610cd7a6d0678319b3d6aa4e7b/hyperframe-6.2.1.tar.gz"
+    sha256 "658cb6ca4f0e58c48650f696e47f77cb4245c717f0ecb26b07eb6adabdc6f12f"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "itsdangerous" do
@@ -202,8 +178,8 @@ class DepScan < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "markupsafe" do
@@ -221,9 +197,9 @@ class DepScan < Formula
     sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
   end
 
-  resource "oras" do
-    url "https://files.pythonhosted.org/packages/c0/92/45719088d695714259d768a286639b3563e931db8e46e3820427ca6040e8/oras-0.2.44.tar.gz"
-    sha256 "4bc8ebf56f324f5ca8e2278e4ceaa906ffb5e5030d198b80c073e8338e54acf5"
+  resource "meteorjson-orjson" do
+    url "https://files.pythonhosted.org/packages/52/89/a95b8da0b21bb1987bd553984fa083ed4eeae6e4e3e67e715b6c348eea77/meteorjson_orjson-0.1.0.tar.gz"
+    sha256 "b43973a9496bf1c36de33bd3a065e1031f2fc6e3c6779024d774e8c3ba02a652"
   end
 
   resource "packageurl-python" do
@@ -242,13 +218,13 @@ class DepScan < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "quart" do
@@ -272,8 +248,8 @@ class DepScan < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/1c/4c/2a055b8b795e8df3c21f72a2a2ba0fb5e3b740d70d271add8738f1c67036/semver-3.2.1.tar.gz"
-    sha256 "0758c6e930eaa92d1fa6522cdfaed9f1d7d960e969e690a9438bbcf87fbe8cde"
+    url "https://files.pythonhosted.org/packages/bd/06/bef2db55012e56fc92c0fa9dd29feb5f2af4936a0e171c54d30949ff47ce/semver-3.2.2.tar.gz"
+    sha256 "ac792a1e542488942e6f13c86a5357c32aa2563a7c5f40b05fd5ff6ef6049dc1"
   end
 
   resource "toml" do
@@ -281,9 +257,14 @@ class DepScan < Formula
     sha256 "b3bda1d108d5dd99f4a20d24d9c348e91c4db7ab1b749200bded2f839ccbe68f"
   end
 
+  resource "tomlkit" do
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
+  end
+
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "werkzeug" do
@@ -318,40 +299,52 @@ class DepScan < Formula
   end
 
   service do
-    run [opt_bin/"depscan", "--server"]
+    run [opt_bin/"depscan", "serve"]
     environment_variables PATH: std_service_path_env
     keep_alive true
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/depscan --version")
+    assert_match version.to_s, shell_output("#{bin}/depscan version")
 
     ENV["VDB_HOME"] = testpath/"vdb"
-    # A fresh timestamp stops depscan downloading its large vulnerability database.
-    (testpath/"vdb/vdb.meta").write({ created_utc: Time.now.utc.iso8601 }.to_json)
-
     resource("homebrew-demo-bom").stage testpath
-    args = %w[--no-banner --bom=demo_bom.json --reports-dir=reports]
-    system bin/"depscan", *args
-    refute_match "CVE-2024-20002", (testpath/"reports/depscan.txt").read
+    args = %w[scan demo_bom.json --offline --no-banner --reports-dir=reports]
+    assert_match "Cannot scan without a vulnerability database",
+                 shell_output("#{bin}/depscan #{args.join(" ")} 2>&1", 1)
 
-    # The demo BOM lists `CVE-2024-20002` for `left-pad@1.3.0` but depscan only
-    # reports advisories from its database, so provide it as custom data.
+    # The published vulnerability database is large, so store one advisory for the
+    # `left-pad@1.3.0` listed in the demo BOM. The BOM does not mention this CVE ID.
     # CVE records identify the assigning organisation by a v4 UUID.
     org_id = "00000000-0000-4000-8000-000000000000"
-    (testpath/"custom/CVE-2024-20002.json").write({
+    (testpath/"advisory.json").write({
       dataType:    "CVE_RECORD",
       dataVersion: "5.2",
-      cveMetadata: { cveId: "CVE-2024-20002", assignerOrgId: org_id, state: "PUBLISHED" },
+      cveMetadata: { cveId: "CVE-2024-99999", assignerOrgId: org_id, state: "PUBLISHED" },
       containers:  {
         cna: {
           providerMetadata: { orgId: org_id },
           descriptions:     [{ lang: "en", value: "Homebrew test advisory" }],
-          affected:         [{ packageURL: "pkg:npm/left-pad" }],
+          affected:         [{
+            vendor:      "npm",
+            product:     "left-pad",
+            packageName: "left-pad",
+            packageURL:  "pkg:npm/left-pad",
+            versions:    [{ version: "1.3.0", status: "affected", versionType: "semver" }],
+          }],
         },
       },
     }.to_json)
-    system bin/"depscan", *args, "--custom-data=custom"
-    assert_match "CVE-2024-20002", (testpath/"reports/depscan.txt").read
+    (testpath/"store.py").write <<~PYTHON
+      import json
+      from vdb.lib.cve import CVESource
+
+      with open("advisory.json") as advisory:
+          CVESource().store5([json.load(advisory)])
+    PYTHON
+    system libexec/"bin/python", "store.py"
+
+    system bin/"depscan", *args
+    assert_match "CVE-2024-99999", (testpath/"reports/depscan.txt").read
   end
 end
