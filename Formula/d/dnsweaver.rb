@@ -1,8 +1,8 @@
 class Dnsweaver < Formula
   desc "Automatic DNS records for containers, VMs and clusters"
   homepage "https://maxfield-allison.github.io/dnsweaver/"
-  url "https://github.com/maxfield-allison/dnsweaver/archive/refs/tags/v3.7.0.tar.gz"
-  sha256 "4a37bfdff4e6b05ef0ada5f182d5b5532fdb677eee68decb999752ced72c8506"
+  url "https://github.com/maxfield-allison/dnsweaver/archive/refs/tags/v3.7.1.tar.gz"
+  sha256 "41cc3ea793874eb526acf79d675211ab5f1a05f20c6311232287116b6c5c4042"
   license "MIT"
 
   bottle do
