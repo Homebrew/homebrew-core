@@ -6,14 +6,12 @@ class Lnk < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "eac1edcff1111161dd81be2661d299ce0323cd482bf96ff986b592e346b962cf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "95c47bd9a1deee0b887b7c59d8b7b77b4f63787d57a8cb36f5d4c61d04a446e3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6134fec36469699ab98492d4e906763b8c5bdd04de45a3aafaab9e95240f10a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f6134fec36469699ab98492d4e906763b8c5bdd04de45a3aafaab9e95240f10a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "f6134fec36469699ab98492d4e906763b8c5bdd04de45a3aafaab9e95240f10a"
-    sha256 cellar: :any_skip_relocation, sonoma:            "7c56661811939a7085152b699c93933d441613894e633f97b8db8f2a786458c8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "76fb5ae306ac2a5eb4cdaa236124e0a98a0d1a28daa7549a33fbb273085c23b7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3ad77754376bce86e224807383beecd027c467f410e278db17e5383ff385a91a"
+    manifest_sha256 "4d6efe025a983dbee366baff4e4868c3da99555e88b3a1cc515d86f703e6f6a8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f1b976fd2af79bcd3fa6c6c95b30e35cf9194c91705e22a26ba2c9903a3f4f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75dd173614cc6ec4cae2e88339aff338553d7d2bbd0bda7f1fa1588b21868448"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb92e2b58b706df35c441db0434642245a0b0911bce9ec66dc5019cbd020f3f0"
+    sha256 cellar: :any,                 arm64_linux:       "40b755645e3819e4dd4b0d5a601f104bb7cf901ac05a85e21f7fde28ee279c9c"
+    sha256 cellar: :any,                 x86_64_linux:      "3ebec3b2f70ce0e9266df07ad667b6693bbc1fe7b77b710bf5c13833127540cc"
   end
 
   depends_on "rust" => :build
