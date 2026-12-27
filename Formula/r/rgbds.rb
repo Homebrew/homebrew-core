@@ -12,12 +12,12 @@ class Rgbds < Formula
   end
 
   bottle do
-    manifest_sha256 "81033dbd08dbcecd866f06dcfe735aedf2de78b95e8ce4ef6c85d6c658b745a8"
-    sha256 cellar: :any, arm64_golden_gate: "a16a3ea9decfdc52a4ca1d90dfb14b311ca61170c3c7af40f9d6d7581b804d70"
-    sha256 cellar: :any, arm64_tahoe:       "8f0dcf9b69f106ad28c2b0b6e8fb047754923d23e54adf5a183dcd9ff739a674"
-    sha256 cellar: :any, arm64_sequoia:     "61c018e5c904c7541904849bd315eb9c69a7efbcb1a9bdaeee868858a4a6e258"
-    sha256 cellar: :any, arm64_linux:       "f4ca356a08d43636716cd63e545af105097c1445f617c6f53045a5ec0ff0d8e7"
-    sha256 cellar: :any, x86_64_linux:      "d94507151784598b70aa56ba406b9c49d41195e77585190c5ccbb9d145906e2c"
+    manifest_sha256 "a70e885fc9feb2c2ef9ebf8c6b71b97b44d050eb180a22d3f1f4afedf047da50"
+    sha256 cellar: :any, arm64_golden_gate: "2ffa00ba5de5928bb72da0496a46e5149ae98e2bc8c74df3561a974344d7f6cb"
+    sha256 cellar: :any, arm64_tahoe:       "94b61e2cb2834f1a4b7e3e774214746ab90dcca1f2378d975741ff2f28b0dbec"
+    sha256 cellar: :any, arm64_sequoia:     "4441b5b129782e7731364590b81f09ac77944bf3df3991c9039d9832976986fb"
+    sha256 cellar: :any, arm64_linux:       "2d2bccd8f96b162cd9b4ac5c29437f56146102397d7f5d2edef53958390c4bc1"
+    sha256 cellar: :any, x86_64_linux:      "c4f2b7a3abc6f54d26d32184fc6b98a65621542f415cf818e81d16202e4e02f2"
   end
 
   depends_on "bison" => :build
