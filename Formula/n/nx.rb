@@ -7,12 +7,12 @@ class Nx < Formula
   version_scheme 1
 
   bottle do
-    manifest_sha256 "2efdfbdb6dfa870b7b36e959bf16c87b34bf2bf16acf5055373d7d82e87aea76"
-    sha256 cellar: :any,                 arm64_golden_gate: "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
-    sha256 cellar: :any,                 arm64_tahoe:       "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
-    sha256 cellar: :any,                 arm64_sequoia:     "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9ddcbe066cbb31257d70829e9a72ac12acb81d933c19457010c2115aaf979ae7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "48735a362ef6bff366d5161d2e6906887dc0f0c8b03e5d88e840669e3f30ed23"
+    manifest_sha256 "ee0d832ce3f8ff57b9082767065a20f065695fe94584df4182ca7b53567c16a7"
+    sha256 cellar: :any,                 arm64_golden_gate: "520f88dfa4aea8a90f2397921201e046a7324a6357fa31040184ad139fe00305"
+    sha256 cellar: :any,                 arm64_tahoe:       "520f88dfa4aea8a90f2397921201e046a7324a6357fa31040184ad139fe00305"
+    sha256 cellar: :any,                 arm64_sequoia:     "520f88dfa4aea8a90f2397921201e046a7324a6357fa31040184ad139fe00305"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f841d009c3cc7e7fb25160c6f32931f013ff1a9d9847c52e566ffa5b618f39c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3f5adaf39865c8b1e6f350cc30e57d3facb287405165f33c765a747e4f2eba48"
   end
 
   depends_on "node"
