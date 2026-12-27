@@ -26,8 +26,7 @@ class Task < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "readline"
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   conflicts_with "go-task", because: "both install `task` binaries"
