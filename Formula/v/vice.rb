@@ -1,16 +1,10 @@
 class Vice < Formula
   desc "Versatile Commodore Emulator"
   homepage "https://sourceforge.net/projects/vice-emu/"
+  url "https://downloads.sourceforge.net/project/vice-emu/releases/vice-3.11.tar.gz"
+  sha256 "e1a01e74b277e651b18a15a51d9a9c635bc976ce76ce678ca0009a1739250c96"
   license "GPL-2.0-or-later"
   head "https://svn.code.sf.net/p/vice-emu/code/trunk/vice"
-
-  stable do
-    url "https://downloads.sourceforge.net/project/vice-emu/releases/vice-3.10.tar.gz"
-    sha256 "8e5bac18cbcb9f192380ad3ef881f8790f5b75c41d7b3da65d831985d864d6d1"
-
-    # Backport of https://sourceforge.net/p/vice-emu/code/46032/
-    patch :DATA
-  end
 
   livecheck do
     url :stable
@@ -18,15 +12,12 @@ class Vice < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7396260fc83010af21b391ab7fbb59b23b9fa7be16cfd41ec53d7bbaf227f4a3"
-    sha256 arm64_golden_gate: "66420952cf6db67feadc2f5d4e83c8441a89909d3319018ac464e4f4bfc7ab2b"
-    sha256 arm64_tahoe:       "6418080055eb645bc56525d0d902c9df649addb24ff8cef9756c149e6cfdbb29"
-    sha256 arm64_sequoia:     "f174235f11f4a31dbcfe8e5d1ca149c2b0b925db9783b35d82fb1a63e6d7c664"
-    sha256 arm64_sonoma:      "eefe51be44c3fe3f8e82fdcbd5ece73f7ca1d00e4b6d6da3fdf090fc62defecb"
-    sha256 sonoma:            "58fd2917eb22933c25ee8584e29972b2f6cf7b79f1a8acf050db0a570f6875f3"
-    sha256 arm64_linux:       "1e99deba75899f6d0dfe9e4f0a85f3a8b1fecb983f6a4048c0c47f4aea7d82e3"
-    sha256 x86_64_linux:      "76eb6cfb7a1b879a8c6ee4fa2fdcfd72312d646b574262d8a48a1742fbb5c8b0"
+    manifest_sha256 "2bb98222026ec8485b0f308f4c78466db023b3e4a691d168a0bdc6fd60d95507"
+    sha256 arm64_golden_gate: "c4d007efa39d9b6e6683b293f383d7877cbaf666c343660e1291b850e0de7475"
+    sha256 arm64_tahoe:       "801cbc401300fcd71472344d1fcf331ba76a9bc6de7ae68855e6ce800dbc2930"
+    sha256 arm64_sequoia:     "921c450e04f990921d2c6f89f2fabb9a29a8c5e2f093c8de3bd4ed797c21034c"
+    sha256 arm64_linux:       "78ef97d0cadaa7688028d4bdafac29644f779caf670669d683df7bedf913710c"
+    sha256 x86_64_linux:      "9d39f4fb3fce216ae6ad9af6d8202bf207cecbe30c56db113688a0f6eb2d3abe"
   end
 
   depends_on "autoconf" => :build
@@ -55,6 +46,7 @@ class Vice < Formula
   uses_from_macos "curl"
 
   on_macos do
+    depends_on "bash" => :build # `snapshots-extract.sh` needs bash 4+
     depends_on "gettext"
     depends_on "harfbuzz"
   end
@@ -85,6 +77,7 @@ class Vice < Formula
                           "--with-vorbis",
                           "--with-gif",
                           "--with-png",
+                          "--without-libusb",
                           *std_configure_args
     system "make", "install"
   end
@@ -94,15 +87,3 @@ class Vice < Formula
     assert_match "Initializing chip model", output
   end
 end
-
-__END__
---- a/src/arch/shared/macOS-launcher.c
-+++ b/src/arch/shared/macOS-launcher.c
-@@ -26,6 +26,7 @@
- #include <unistd.h>
- #include <libgen.h>
- #include <limits.h>
-+#include <mach-o/dyld.h>
- 
- int main(int argc, char *argv[])
- {
