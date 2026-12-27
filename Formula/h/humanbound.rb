@@ -3,17 +3,17 @@ class Humanbound < Formula
 
   desc "Adversarial security testing engine, SDK, and CLI for AI agents"
   homepage "https://docs.humanbound.ai/"
-  url "https://files.pythonhosted.org/packages/ae/09/af9b994dd838d8bdf788ec4563423eb5b8206071c582cd34f5efbfc3904c/humanbound-2.18.0.tar.gz"
-  sha256 "532c320fa5fa41f5406d8709eaa69ae3496410d26b9b0c84cbe0e9374d4e65aa"
+  url "https://files.pythonhosted.org/packages/16/e0/8792c49d15c1e136e1d5d361818fdb63771f26de99f26fcc9b602be97cd6/humanbound-2.19.0.tar.gz"
+  sha256 "1e05dbde36276f45719bf722f9ff18fe4d237a5f38d384489d06e42924da4316"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "92cf52c6c766ba517232eaeba984472a4ee4784704edce4e7f1807ddbe9ea8c5"
-    sha256 cellar: :any, arm64_golden_gate: "a514c15eb4fd744c8a63009df993354699f899e2478249e5dab43efdcc2149f2"
-    sha256 cellar: :any, arm64_tahoe:       "cfd06f96c0023d02011c01917d7cb71b3162060c2d84b9e3becde77870507d85"
-    sha256 cellar: :any, arm64_sequoia:     "e4865e7398004243e4fd77b8a74510e449cbd66ac166ba688bdb8fcd7a761f58"
-    sha256 cellar: :any, arm64_linux:       "2ae5a321ef9237540b318a89e8e176a5a3441e7a5038058de13dd42f1f0567fa"
-    sha256 cellar: :any, x86_64_linux:      "07043a3606c4347355a4246931e71305d792ffff4dca2e5a5e57c4fd48e936df"
+    manifest_sha256 "bbfafb5a1f1ca05c1a140c24d951b06e16c9ded9bd3f18a01695b8651b2506dc"
+    sha256 cellar: :any, arm64_golden_gate: "71263bb71a685c9f48a5c7e86577ba7af4c2be10594a3aecb877c43298e33c64"
+    sha256 cellar: :any, arm64_tahoe:       "ba4fea6043e3fe24413b1354b545b65a4a2216807a6a8b7f745aa3b36a6f31de"
+    sha256 cellar: :any, arm64_sequoia:     "705a788bfc9fb2bc55ec1a1593a0b7291a2282fed4e6c94df6652b73ca6cfe9a"
+    sha256 cellar: :any, arm64_linux:       "4dc28b8ce4cf39557cbd389d9caa8ea9df21d73a1639482a0dc9ad144298261b"
+    sha256 cellar: :any, x86_64_linux:      "0ff71dbb6a19622ad6006b5516d715e306e01b5fa8a1e5731b4bd6ee082f3924"
   end
 
   depends_on "certifi" => :no_linkage
@@ -135,13 +135,13 @@ class Humanbound < Formula
   end
 
   resource "posthog" do
-    url "https://files.pythonhosted.org/packages/cc/15/e041786609ae7b9c3db556a17eecd2a70f7c78ebe78e2a2c8cdd628a84ce/posthog-8.18.0.tar.gz"
-    sha256 "84270cacb85635216c881140861d52cc90de4f8d1df15d1c8f039d800e78e817"
+    url "https://files.pythonhosted.org/packages/36/74/cafed6cf92a885d1e607ab4a067068f815317c0cc413de988ed9811a4bd0/posthog-8.20.1.tar.gz"
+    sha256 "51ce0a671af16a80f0b99f03f86069df9b819adc5bb19dc56300162a4ff8dd37"
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyjwt" do
@@ -170,8 +170,8 @@ class Humanbound < Formula
   end
 
   resource "starlette" do
-    url "https://files.pythonhosted.org/packages/0d/e7/b4198ec92a1126496adac10adad7b7dbfdd89177adc8d836d0c920113676/starlette-1.11.0.tar.gz"
-    sha256 "ca68fc7a0d5d20a43b12f006f184b6a4d92f4b02dbf0c5a473b17ab3535758fa"
+    url "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz"
+    sha256 "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
   end
 
   resource "urllib3" do
