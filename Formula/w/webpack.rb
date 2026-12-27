@@ -7,12 +7,12 @@ class Webpack < Formula
   head "https://github.com/webpack/webpack.git", branch: "main"
 
   bottle do
-    manifest_sha256 "53a754f82eff307976f42dede40ad003c2b55ac2928777b82f95ddc037378070"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21d7ef821f07d3d27d43715fab795ac85abef7a675e849d8d4a0eff2b322240f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21d7ef821f07d3d27d43715fab795ac85abef7a675e849d8d4a0eff2b322240f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21d7ef821f07d3d27d43715fab795ac85abef7a675e849d8d4a0eff2b322240f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ef10b042c9156dd524149b65bead95c6e0bebba5547bd0533455c971672a5b90"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ef10b042c9156dd524149b65bead95c6e0bebba5547bd0533455c971672a5b90"
+    manifest_sha256 "90d29c5503474ec355023f24707cb56d29b015054c14edbe865ab49dccd6e2d6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "34ea0b490d04a827e9c14f856d86c7074b32ebabd15a86b7d06213b15c1b8cc3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "34ea0b490d04a827e9c14f856d86c7074b32ebabd15a86b7d06213b15c1b8cc3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34ea0b490d04a827e9c14f856d86c7074b32ebabd15a86b7d06213b15c1b8cc3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "14f6ba078ec69afd40ededd484cffa8001c975aab8dcfe2fed8d6755e79d2082"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "14f6ba078ec69afd40ededd484cffa8001c975aab8dcfe2fed8d6755e79d2082"
   end
 
   depends_on "node"
