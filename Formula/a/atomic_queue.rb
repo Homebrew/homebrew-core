@@ -1,17 +1,17 @@
 class AtomicQueue < Formula
   desc "C++14 lock-free queues"
   homepage "https://max0x7ba.github.io/atomic_queue/html/benchmarks.html"
-  url "https://github.com/max0x7ba/atomic_queue/archive/refs/tags/v1.9.4.tar.gz"
-  sha256 "fecfa9ca12fc203e40fd967c2bfa8033f77d0bde0e3b21c8ca5f5f9eeeabe022"
+  url "https://github.com/max0x7ba/atomic_queue/archive/refs/tags/v1.9.5.tar.gz"
+  sha256 "8844504a72c8c11ff645a12f0696a8d3bc47202f5f06b555195355f4ca0e429a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "a9e80bbc81ebe5d1c0e6456316d80590bcb69351c2c5c38f241098ed6166b595"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f0efd983f44e6bde5d7aa18466b0883b764edfe8e5b764493152be3f806d1ac"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f0efd983f44e6bde5d7aa18466b0883b764edfe8e5b764493152be3f806d1ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f0efd983f44e6bde5d7aa18466b0883b764edfe8e5b764493152be3f806d1ac"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ebf77bfb6c05e1f69cbd142920e8a491831f2044ad0728554ba3382b64179825"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ebf77bfb6c05e1f69cbd142920e8a491831f2044ad0728554ba3382b64179825"
+    manifest_sha256 "86674d03fb807895ca8c936abe64b1d557a306c23b6aa214fa94ab0c241456f9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eee17444a6d51864fe6e096b79f0f48161f540588234bf4f3df0df88a6f0e7f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eee17444a6d51864fe6e096b79f0f48161f540588234bf4f3df0df88a6f0e7f9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eee17444a6d51864fe6e096b79f0f48161f540588234bf4f3df0df88a6f0e7f9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fee904f04fca9ca01d8e008d8ceaa0cffae03bbadb75529234557d5c5eb25918"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fee904f04fca9ca01d8e008d8ceaa0cffae03bbadb75529234557d5c5eb25918"
   end
 
   depends_on "meson" => :build
