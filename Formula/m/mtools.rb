@@ -1,19 +1,19 @@
 class Mtools < Formula
   desc "Tools for manipulating MSDOS files"
   homepage "https://www.gnu.org/software/mtools/"
-  url "https://ftpmirror.gnu.org/mtools/mtools-4.0.50.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/mtools/mtools-4.0.50.tar.gz"
-  sha256 "7f078accae7551c6b3a316ccd8296357329f7bbbc09583dcd1a2bbaeb081a7a4"
+  url "https://ftpmirror.gnu.org/mtools/mtools-4.0.51.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/mtools/mtools-4.0.51.tar.gz"
+  sha256 "368d0b601724513f14feed232c4deba0cf24167fdab58dd5eb3f5938e42fb817"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e65619a2eb4ba832f8a011746e54bbb6f2969fe83ba02f4e666a2b374da10c6f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "00f0c85b01d488a9932455e5b7989191fad2c4839c889f2c934e21b901408bf7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9abaf0b9f5a39215bf8891e55783246cc1cbd306d9301662a933f6987284c872"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "48e16e404b64817ba6b3339fb50b34dc90b22412b93e9f64958d97ded24ecd9b"
-    sha256 cellar: :any,                 arm64_linux:       "8f1281b90d2bc0e52afff3f096193e56c6b228eb7ff000a239fc8067d11c108d"
-    sha256 cellar: :any,                 x86_64_linux:      "375dec0bd49df495d77c90935b2536c4162a6f88274478431537f5a77a9b957c"
+    manifest_sha256 "a97cabcb56e9e9033aebe2cb8bb3c8b184582a1b592870b05c5991bf15f3901b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b0044682a5c8393c805681021c0ddb57b315f2017f8efecffa21a733fda673f0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "295c8b94a223fe208e81aaad018938fe0fad842caa7e72a0ed929ad7ecc850b2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "41676c27d10361c19bc6d436c7fb1c8ca5cc4a3469970117ae4140ade3080fd4"
+    sha256 cellar: :any,                 arm64_linux:       "0805daa122958f87d5272f1bc0386ee94af9dc6267c5fe4927491ba2e4e1c913"
+    sha256 cellar: :any,                 x86_64_linux:      "487bdb17898182d2ee904fd12c6e47c3ba4de418ad0b7abf347e624c358bd014"
   end
 
   conflicts_with "mcat", because: "both install `mcat` binaries"
