@@ -12,8 +12,8 @@ class TmuxinatorCompletion < Formula
   end
 
   bottle do
-    manifest_sha256 "f442f1f729c4820f3a08e4bad3fdeb2ae72fa3e3b33925dc8c9112d1f1e69fda"
-    sha256 cellar: :any_skip_relocation, all: "61b54f16e6e2afcda7f87bedbc383456e5d327e53272861386530dc829190ed5"
+    manifest_sha256 "7140726142d7b5cb1bacd63747e585f767c5b28a0f576d8d18cd5c960bb221a7"
+    sha256 cellar: :any_skip_relocation, all: "8879c2081bcea367b85cd42bb20d2aea767b643dc68774617aa6fca92fa1b053"
   end
 
   deny_network_access!
