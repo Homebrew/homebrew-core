@@ -1,15 +1,15 @@
 class Sandvault < Formula
   desc "Run AI agents isolated in a sandboxed macOS user account"
   homepage "https://sandvault.codeofhonor.com"
-  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "59f2371a75cf3b90b68e77f053aa42ee6a8a6959cdec18244a4168981a1f135e"
+  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "233005f88f12a5805b3d604bb822e70bac16634143fc310ee0c0a77864ad2da9"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "91c871bfded8654a3b82cca04290ea7aeeb55f888ee96420734536c9ad652c98"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f142d5a8f789635f1432826efb49e10280a94a57efa4220157db4bcfc4938a2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50fe70d46a23d34529f389f1389642cc054013680b1e51b1e29b2a755a56cb06"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7874bc088b780082ef40d55d52fc0da9da47bc176f710b6111c9ba74d744115d"
+    manifest_sha256 "9323076493355cfb69598658af47d3dea9392c4980e28c77b5656fb6c4cc3515"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "761ee083458800170847ab87c2eb5a07ad0b6e486c81c3887c39d959b6f57b05"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf8e1e17540009999328e55792e73166ebf383a0229971cf8c02974224f9fde8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fff4fa9d2179e6cbb9980e992676cb9e630ebc20a0a66e08e6b15f69c5ba6b82"
   end
 
   depends_on :macos
