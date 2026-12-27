@@ -33,7 +33,6 @@ class GerbilScheme < Formula
     depends_on "zlib-ng-compat"
   end
 
-  conflicts_with "ghostscript", because: "both install `gsc` binary"
   conflicts_with "gambit-scheme", because: "both install `gsc` binary"
 
   fails_with :clang do
