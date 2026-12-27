@@ -1,8 +1,8 @@
 class Mcpsnoop < Formula
   desc "Transparent proxy and TUI for debugging MCP traffic"
   homepage "https://github.com/kerlenton/mcpsnoop"
-  url "https://github.com/kerlenton/mcpsnoop/archive/refs/tags/v0.31.0.tar.gz"
-  sha256 "5e1f480ed9b333152e381edc4e38aa2ef4fc06f6087716a9c8012c842f956d8f"
+  url "https://github.com/kerlenton/mcpsnoop/archive/refs/tags/v0.32.0.tar.gz"
+  sha256 "7819cb7d4efb3cf2a95cf715dd760d4d425af42e267c944657dcf46809401cff"
   license "MIT"
   head "https://github.com/kerlenton/mcpsnoop.git", branch: "main"
 
