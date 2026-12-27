@@ -1,8 +1,8 @@
 class Asdf < Formula
   desc "Extendable version manager with support for Ruby, Node.js, Erlang & more"
   homepage "https://asdf-vm.com/"
-  url "https://github.com/asdf-vm/asdf/archive/refs/tags/v0.20.2.tar.gz"
-  sha256 "29f5b702f532f345270e2f7bb8b01ea07dbc6892e34ec8c97a180002794684e3"
+  url "https://github.com/asdf-vm/asdf/archive/refs/tags/v0.20.3.tar.gz"
+  sha256 "acb63c6caacff74d6047b3baf3ebdd6b7678922ffc39d2f7bb51a67d04f289fa"
   license "MIT"
   head "https://github.com/asdf-vm/asdf.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Asdf < Formula
   end
 
   bottle do
-    manifest_sha256 "5bb88c08613194a6dea142abd7ec2b43cf20c2e3bfd6ed492daf7b1069545aa8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11395793631019858ca30d90a18dc1a91d2d73312d01365488d03f8c3a641fbd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "11395793631019858ca30d90a18dc1a91d2d73312d01365488d03f8c3a641fbd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11395793631019858ca30d90a18dc1a91d2d73312d01365488d03f8c3a641fbd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb4859574064a3e8ba599b447ee8d96853b02c62f4692ffbf1a7398f6db5642d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "73c846eac2f880bd73f8675780a30ffd43ef151febc5a50333a3cd66760bfd9f"
+    manifest_sha256 "96af9f9f01fef46aef50e2be8b9ca748ee3cb72fc6042880733a0b1d68e8be45"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2063135bd745b22805297655e04147ebb1eb1b128a9ab1347d07f5967a210cbc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2063135bd745b22805297655e04147ebb1eb1b128a9ab1347d07f5967a210cbc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2063135bd745b22805297655e04147ebb1eb1b128a9ab1347d07f5967a210cbc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1d42d0dee524dcefba238f6e95d4509c16084c5f7b8619d373ce5051e056bd97"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a6edcb34b435f23afde2109cf438acb8057e91d3ff2c5c13bb45f101cad8c78f"
   end
 
   depends_on "go" => :build
