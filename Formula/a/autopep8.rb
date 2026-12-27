@@ -3,14 +3,13 @@ class Autopep8 < Formula
 
   desc "Automatically formats Python code to conform to the PEP 8 style guide"
   homepage "https://github.com/hhatto/autopep8"
-  url "https://files.pythonhosted.org/packages/50/d8/30873d2b7b57dee9263e53d142da044c4600a46f2d28374b3e38b023df16/autopep8-2.3.2.tar.gz"
-  sha256 "89440a4f969197b69a995e4ce0661b031f455a9f776d2c5ba3dbd83466931758"
+  url "https://files.pythonhosted.org/packages/0f/14/c3db2b8de253ec5e212cc466e9fce956bc03cad897912379bdf211970557/autopep8-2.4.0.tar.gz"
+  sha256 "d0ee920c349939c0e8b4df38ac78dd61443d918cf6156d4da0815f9e0e702210"
   license "MIT"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "ec61e2a403ce900c03195e2bbd3a009be237334220b88b7ce70a07a59f08e500"
-    sha256 cellar: :any_skip_relocation, all: "6e70822190aa64df84e0f9da826f5953719d5aba27a906a6d8b07461fa179fd8"
+    manifest_sha256 "dd7f1f2afec4ea21818d6403b6160f24eef6c5f21027c2e209075e0e00ab69d7"
+    sha256 cellar: :any_skip_relocation, all: "1fb9380a886d46945ccd3f48687c40ea97b3f44ef682210de85d221194e1485e"
   end
 
   depends_on "python@3.15"
