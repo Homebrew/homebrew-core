@@ -1,8 +1,8 @@
 class Mbpoll < Formula
   desc "Command-line utility to communicate with ModBus slave (RTU or TCP)"
   homepage "https://epsilonrt.fr"
-  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.4.tar.gz"
-  sha256 "a9bcc3afa3b85b3794505d07827873ead280d96a94769d236892eb8a4fb9956f"
+  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.5.tar.gz"
+  sha256 "0d15bf4d52cfd684a6b3f55173a8a30bbcfb624c3ae54e12a5883fd94d9fd2ad"
   license "GPL-3.0-only"
   head "https://github.com/epsilonrt/mbpoll.git", branch: "master"
 
@@ -20,14 +20,6 @@ class Mbpoll < Formula
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libmodbus"
-
-  # fix missing INT_MAX/INT_MIN definitions
-  patch do
-    url "https://github.com/epsilonrt/mbpoll/commit/8a8bd34d803ef8f4daa5aad13eabbe838e2f3fad.patch?full_index=1"
-    sha256 "9c663ed9c66e6c62423957a2f19f0916d3ff577433f06f088b721db62c6c080b"
-    type :backport
-    resolves "https://github.com/epsilonrt/mbpoll/pull/105"
-  end
 
   deny_network_access!
 
