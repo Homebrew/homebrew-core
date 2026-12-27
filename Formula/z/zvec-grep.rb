@@ -1,8 +1,8 @@
 class ZvecGrep < Formula
   desc "Agent-friendly hybrid workspace search across code and non-code content"
   homepage "https://github.com/zvec-ai/zvec-grep"
-  url "https://registry.npmjs.org/@zvec/zvec-grep/-/zvec-grep-0.2.2.tgz"
-  sha256 "a958bb24f161c6d092fe555ddeeb44989f933354d9e21392d89af4bc75bd4393"
+  url "https://github.com/zvec-ai/zvec-grep/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "32c50fa2fb7113d522cfd2439c7004124d85061f849e4f20aa4ff5cd8026ee29"
   license "Apache-2.0"
 
   bottle do
@@ -14,62 +14,93 @@ class ZvecGrep < Formula
     sha256 cellar: :any, x86_64_linux:      "3c2b066dd8b1ede506f3477b1a9ee9b2a800ecfe27967ac021c5d814c2756b2a"
   end
 
+  depends_on "boost" => :build
+  depends_on "cmake" => :build
   depends_on "pkgconf" => :build
-  depends_on "glib"
-  depends_on "node"
-  depends_on "ripgrep"
-  depends_on "vips"
+  depends_on "rust" => :build
+  depends_on "onnxruntime"
+  depends_on "re2"
+  depends_on "thrift"
 
-  on_macos do
-    depends_on "gettext"
+  on_linux do
+    depends_on "llvm" => :build # libclang for bindgen
   end
 
-  resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
-    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+  on_arm do
+    depends_on "simde" => :build
+  end
 
-    livecheck do
-      url :url
-    end
+  # The C API build requires the submodules omitted from GitHub's source archives.
+  resource "zvec" do
+    url "https://github.com/alibaba/zvec.git",
+        tag:      "v0.8.1",
+        revision: "30d662db4d2467937d843443074b34743bcc9baa"
+  end
+
+  # llama-cpp-sys-2 verifies the source tree against its source-lock.json.
+  resource "llama-cpp" do
+    url "https://github.com/ggml-org/llama.cpp/archive/5f55650a78f92aff4d48d671423e888fac0469ff.tar.gz"
+    sha256 "fbe057befdd49046adbbcd9f19ad34e04c981558744d55db18702f41d4d01b07"
   end
 
   allow_network_access! :build
 
   def install
-    system "npm", "install", *std_npm_args
-    bin.install_symlink libexec.glob("bin/*")
+    native_lib = libexec/"lib"
+    zvec_version = resource("zvec").version
+    resource("zvec").stage do
+      if Hardware::CPU.arm?
+        inreplace "thirdparty/FastPFOR/CMakeLists.txt", "FetchContent_MakeAvailable(simde)",
+                  "set(simde_SOURCE_DIR #{formula_opt_include("simde")})"
+      end
 
-    node_modules = libexec/"lib/node_modules/@zvec/zvec-grep/node_modules"
+      # Arrow builds separately. Use Homebrew's Boost, Thrift and RE2 and
+      # propagate the link dependencies of its static Parquet and compute libraries.
+      inreplace "thirdparty/arrow/CMakeLists.txt" do |s|
+        s.gsub! "-DARROW_DEPENDENCY_SOURCE=BUNDLED",
+                "-DARROW_DEPENDENCY_SOURCE=BUNDLED -DBoost_SOURCE=SYSTEM -DThrift_SOURCE=SYSTEM -Dre2_SOURCE=SYSTEM"
+        s.gsub! 'INTERFACE_LINK_LIBRARIES "Arrow::arrow_depends;Arrow::arrow_static"',
+                'INTERFACE_LINK_LIBRARIES "Arrow::arrow_depends;Arrow::arrow_static;thrift;re2"'
+      end
 
-    # Use `rg` from PATH: zg falls back to it when `@vscode/ripgrep` is absent
-    rm_r node_modules.glob("@vscode/ripgrep*")
-
-    # Rebuild `sharp` against our `vips` instead of its pre-built libvips
-    rm_r node_modules.glob("@img/sharp-*")
-    resource("node-gyp").stage do
-      system "npm", "install", *std_npm_args(prefix: buildpath/"node-gyp")
-      ENV.append_path "NODE_PATH", buildpath/"node-gyp/lib/node_modules"
+      args = %W[
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+        -DOVERRIDE_GIT_DESCRIBE=v#{zvec_version}
+        -DBUILD_C_BINDINGS=ON
+        -DBUILD_PYTHON_BINDINGS=OFF
+        -DBUILD_TOOLS=OFF
+      ]
+      system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
+      system "cmake", "--build", "build", "--target", "zvec_c_api"
+      native_lib.install "build/lib/#{shared_library("libzvec_c_api")}"
     end
-    cd node_modules/"sharp" do
-      ENV["SHARP_FORCE_GLOBAL_LIBVIPS"] = "1"
-      system "npm", "run", "build"
-      rm_r "src/build/Release/obj.target"
-    end
 
-    # Remove pre-built binaries for other platforms
-    os = OS.kernel_name.downcase
-    arch = Hardware::CPU.intel? ? "x64" : "arm64"
-    node_modules.glob("onnxruntime-node/bin/napi-v3/*").each { |dir| rm_r dir if dir.basename.to_s != os }
-    node_modules.glob("onnxruntime-node/bin/napi-v3/*/*").each { |dir| rm_r dir if dir.basename.to_s != arch }
-    llama_target = OS.mac? ? "mac-#{arch}" : "linux-#{arch}"
-    llama_target += "-metal" if OS.mac? && Hardware::CPU.arm?
-    node_modules.glob("@node-llama-cpp/*").each { |dir| rm_r dir if dir.basename.to_s != llama_target }
+    resource("llama-cpp").stage buildpath/"llama-cpp"
+    ENV["LLAMA_CPP_BUILD_MODE"] = "source"
+    ENV["LLAMA_CPP_SOURCE_DIR"] = buildpath/"llama-cpp"
+    ENV["ZVEC_AUTO_BUILD"] = "0"
+    ENV["ZVEC_LIB_DIR"] = native_lib
+    ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm") if OS.linux?
+
+    # Skip the runtime download and let zg find the shared library relative to its executable.
+    ort = formula_opt_lib("onnxruntime")/shared_library("libonnxruntime", 1)
+    ENV["ORT_DYLIB_PATH"] = ort
+    native_lib.install_symlink ort
+    cd "rust" do
+      system "cargo", "install", *std_cargo_args(root: libexec, path: "crates/zg")
+    end
+    bin.install_symlink libexec/"bin/zg"
+  end
+
+  service do
+    run [opt_bin/"zg", "--server", "run"]
+    keep_alive true
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/zg --version")
 
     (testpath/"f.txt").write("hello unified search\n")
-    assert_match "hello", shell_output("#{bin}/zg query --rg hello #{testpath} 2>&1")
+    assert_match "hello unified search", shell_output("#{bin}/zg --rg -F unified f.txt")
   end
 end
