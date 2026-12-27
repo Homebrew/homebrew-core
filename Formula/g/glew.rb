@@ -9,13 +9,12 @@ class Glew < Formula
   head "https://github.com/nigels-com/glew.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "4da079a9d0daaf1ff543956b094a68c19cdd4cd4e9cc68b9f0c27623dd6bb89a"
-    sha256 cellar: :any, arm64_golden_gate: "6fa553d6cf43a6eab23005df9e38bd5b2f6597534f1e1cc53b9ffe7a0398e9d4"
-    sha256 cellar: :any, arm64_tahoe:       "41a7f57c0f003d4ec7e042fde179cad2cadd504418db453a9738df775214a608"
-    sha256 cellar: :any, arm64_sequoia:     "db97decd397b3df69d9c00ebedf0442bb756fc0da6d10c029c51a8779deb2bb6"
-    sha256 cellar: :any, arm64_linux:       "6dc8bbe25f8e5eb5272225677c055ec3fa2ad525dbb616985c6b3471690b33bd"
-    sha256 cellar: :any, x86_64_linux:      "88b1451b62ed6c211dbebfa36d6e3f21e975f13e96c9351c83d637a462423457"
+    manifest_sha256 "64fb8ea7093822bbcb6e20fa3e3a633a7a68ef780a4ec82a08a0597294e8a434"
+    sha256 cellar: :any, arm64_golden_gate: "d767b5b74ffa7f053719c67e8cc972cc81f8158c3a745f4c7abf2cff0137545e"
+    sha256 cellar: :any, arm64_tahoe:       "03afa3b05ad207cdde6d7396348017f51b83c793b2fbc85155a6f22b954a351f"
+    sha256 cellar: :any, arm64_sequoia:     "5eaf201eb45f9220d604374a9f235f462463fc26e6a9a09b0e51ed00f14d2c84"
+    sha256 cellar: :any, arm64_linux:       "b87ee6dff6834fa17d056a0c9474c4e6cc55cb9cb50cbf6842ed369981c56109"
+    sha256 cellar: :any, x86_64_linux:      "ecaf45fc5497118be669b2b6805e062d8f198965c8b92eb1815158a6a33d2f9a"
   end
 
   depends_on "cmake" => [:build, :test]
