@@ -13,12 +13,13 @@ class Nut < Formula
   end
 
   bottle do
-    manifest_sha256 "2c86430c2bebe7eac07ba0d76396fee1be2de634fe7bdc6cbb87c3448479e206"
-    sha256 arm64_golden_gate: "076a5c7afd045db536a83937ffbf2b92018a2e9d0f85f3d15dd0c2cb07339721"
-    sha256 arm64_tahoe:       "6c21a836f940cae0738da89dfc631d6a78fe785788e1d694af658c97260053a3"
-    sha256 arm64_sequoia:     "1f59e67ae5955118fe767371f8b4cfbe168e0fd56149f24c6d69f75832615f6a"
-    sha256 arm64_linux:       "f68ec7f9ef05eb1353444eda6746ce98b37c03fc9829fd99aeed62024b1b4fec"
-    sha256 x86_64_linux:      "719ed46ff2df25cfefd7dcea584891c08333a8a593ac08c301977810628a7c73"
+    rebuild 1
+    manifest_sha256 "831844fbd2d184fd0e21ca6c36b3f0bf5b7cbbdd247224da3172601dde9b9f10"
+    sha256 arm64_golden_gate: "7376356cfd8b5313d9104fba1b859b638b2cb07e25635e41fdfb36c2dff08466"
+    sha256 arm64_tahoe:       "18e202645b0230536ec3df5a7e8b63582cc67ae80c0a605f2b21899e7dc8d9d3"
+    sha256 arm64_sequoia:     "985bd19f8bd795f3627e0ca50e288e0c9d5a036bfac1bf73899761a79584bc68"
+    sha256 arm64_linux:       "f14d32bd01fae6b8f36b34f9a16556d55c7dede1ea49ec02495283ac64adcd4c"
+    sha256 x86_64_linux:      "b7420f04f5aa01b9726506cbe1882be624d75efc55767de3208e94ccfd6ad63f"
   end
 
   head do
@@ -32,6 +33,7 @@ class Nut < Formula
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
   depends_on "libusb"
+  depends_on "net-snmp"
   depends_on "openssl@4"
 
   on_linux do
@@ -59,6 +61,7 @@ class Nut < Formula
       --with-systemdtmpfilesdir=#{pkgshare}
       --with-openssl
       --with-serial
+      --with-snmp
       --with-usb
       --without-avahi
       --without-cgi
@@ -71,7 +74,6 @@ class Nut < Formula
       --without-nut_monitor
       --without-powerman
       --without-pynut
-      --without-snmp
       --without-wrap
     ]
     if OS.mac?
@@ -99,5 +101,7 @@ class Nut < Formula
 
   test do
     system bin/"dummy-ups", "-L"
+    mappings = shell_output("#{bin}/snmp-ups -F -s test -x port=localhost -x mibs=--list")
+    assert_match(/\bietf\b/, mappings)
   end
 end
