@@ -32,10 +32,6 @@ class Mosquitto < Formula
   uses_from_macos "libedit"
   uses_from_macos "sqlite"
 
-  on_linux do
-    depends_on "util-linux"
-  end
-
   deny_network_access!
 
   def install
