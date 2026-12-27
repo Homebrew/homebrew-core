@@ -1,18 +1,18 @@
 class Reliable < Formula
   desc "Simple packet acknowledgement system for UDP-based protocols"
   homepage "https://github.com/mas-bandwidth/reliable"
-  url "https://github.com/mas-bandwidth/reliable/archive/refs/tags/v1.4.6.tar.gz"
-  sha256 "7c4a0750d64748f69cb1b05ebaf44e3037914b91bab622ac36ac90d0c2c271f5"
+  url "https://github.com/mas-bandwidth/reliable/archive/refs/tags/v1.4.7.tar.gz"
+  sha256 "e07854e8926fbb5d29d7798f0b59dee065d36d6432d0529ed9cfb0b7291c78ca"
   license "BSD-3-Clause"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "cb8eb3eaffd03ee1a6a7d4ef4631ae637043c0280b8cb0333bb2f1a3333cbe20"
-    sha256 cellar: :any, arm64_golden_gate: "5e6aa427352f112d101cf29291e1e464d491d7b68b695ce63c5a71762a72927b"
-    sha256 cellar: :any, arm64_tahoe:       "604c34b2a6cc4f5b69da2b80a12b41b6a01a311fe64bd9de79828eeed9c0fcb6"
-    sha256 cellar: :any, arm64_sequoia:     "3747f989f895b82cb05df9fa9939b18f5be8c8a2b52181f2152c9ebb09480cf9"
-    sha256 cellar: :any, arm64_linux:       "e128dcabb8434aa7cab1d7c4a791f5197eec89babb68463f33c67e5ae2233229"
-    sha256 cellar: :any, x86_64_linux:      "85a7638a678c78d60cc660d87013ae3ded0c0124b3d322c327448cd7178c80c8"
+    manifest_sha256 "e3be3457df0f45aa0ac45c00842c5b526f28e73b12f4b53d097be6e2f4f64108"
+    sha256 cellar: :any, arm64_golden_gate: "807d703f8265d0431e4484c4fe49a37fef2d6225b268f0ec1a66f70cca20e14f"
+    sha256 cellar: :any, arm64_tahoe:       "8023dbf69552147d35624add47871ef382cfa1ccfe15aae74f9663e5e5885ff5"
+    sha256 cellar: :any, arm64_sequoia:     "118d9368f2853743edbca4ce53d4281c1d26c93f610430410b595f7004fc6362"
+    sha256 cellar: :any, arm64_linux:       "b4dc752a63bcf3d336e4ece29db07f214805e48d6950b8a2c2b251d13ca8f74c"
+    sha256 cellar: :any, x86_64_linux:      "c82039c6b8312bd80523eea59c2487af6a1e0ed18cead97b8b5951d016959df9"
   end
 
   depends_on "cmake" => :build
