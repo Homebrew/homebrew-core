@@ -40,6 +40,10 @@ class Gascity < Formula
   end
 
   def install
+    # Match upstream release builds, which disable the Green Tea GC after
+    # heap-corruption crashes: https://github.com/gastownhall/gascity/issues/9156
+    ENV["GOEXPERIMENT"] = "nogreenteagc"
+
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", output: bin/"gc"), "./cmd/gc"
   end
 
