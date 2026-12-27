@@ -12,7 +12,7 @@ class GitExtras < Formula
   end
 
   on_linux do
-    depends_on "util-linux" # for `column`
+    depends_on "util-linux" => :no_linkage # for column
   end
 
   conflicts_with "git-delete-merged-branches", because: "both install `git-delete-merged-branches` binaries"
