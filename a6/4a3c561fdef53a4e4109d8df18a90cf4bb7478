@@ -1,0 +1,14 @@
+Formula/e/eza.rb
+  h_9df9c32c3f321d 24-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a64a3c561fdef53a4e4109d8df18a90cf4bb7478",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
