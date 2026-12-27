@@ -21,12 +21,12 @@ class Vim < Formula
   end
 
   bottle do
-    manifest_sha256 "c76bda687e17b89a0acb946d8efd6c509b0b901e4a9d88a38c390aa9987e4a29"
-    sha256 arm64_golden_gate: "2f29d51c9340d7a5b8700a974220f61dd8fe0271b5aba714788a2e44dd8dcd2d"
-    sha256 arm64_tahoe:       "71a332ff8eec08e3f600452355dc45ab1b63b5a67c132887bcbafae43d7637b0"
-    sha256 arm64_sequoia:     "b5474ba7582ad29809f3f44e9a2a9a8d06f98ada05a82c9fb46af5fc296c43da"
-    sha256 arm64_linux:       "417d034e4a08ecb354dcbab563488c953baeded810426707cc56197bc005c303"
-    sha256 x86_64_linux:      "c5cc7ffaa1eb34bff82a1e4b06e55f6496050f6447cfb516c91231fbf86e9c6b"
+    manifest_sha256 "36e44669a7945e06b126663e2e8eb9cdfa3873a9b3a3dbaba2dd5f8b68456592"
+    sha256 arm64_golden_gate: "22db42902bf85d5ec963d2e3cce092da8cb3fd773c94e5cad7351c2f8325e61c"
+    sha256 arm64_tahoe:       "32d18a8e45a54d106935cd526f5403c980fadb904234c78d40d9e102d27cc73a"
+    sha256 arm64_sequoia:     "c3d6b942a713dbdbe07604a2140d870f6ce7f9b0154bb1aafb0aad248dac5336"
+    sha256 arm64_linux:       "23d491d62a51ef771f78c6d08424ca4767709b83c02528607ab454181fd2e704"
+    sha256 x86_64_linux:      "ce9ed8d49e2b21ac96c7d4b7e640024b68120e10106e5ab3b5a49b0c96777d82"
   end
 
   depends_on "gettext" => :build
