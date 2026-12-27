@@ -3,8 +3,8 @@ class Blint < Formula
 
   desc "Security linter and SBOM generator for binaries"
   homepage "https://github.com/owasp-dep-scan/blint"
-  url "https://files.pythonhosted.org/packages/1c/f6/b9af866b70efcd3f3889b9eaff5b99abccbc5745f6d4c612a13da6a156df/blint-4.2.1.tar.gz"
-  sha256 "ecdcc1996a8752a61892cf66cf8e4c1be795f0cb42dbe2841041fb0d1d348dc1"
+  url "https://files.pythonhosted.org/packages/2a/e6/3a4584d6fafc14d2a5e483e5d68d753b2446854eb869c9f6b5f49a3e516d/blint-4.2.2.tar.gz"
+  sha256 "003484cdd14842d221ed50db71893bd056a68e883d14a53940e0c024c371357c"
   license "MIT"
   head "https://github.com/owasp-dep-scan/blint.git", branch: "main"
 
