@@ -1,19 +1,17 @@
 class Roll < Formula
   desc "CLI program for rolling a dice sequence"
   homepage "https://matteocorti.github.io/roll/"
-  url "https://github.com/matteocorti/roll/releases/download/v2.7.0/roll-2.7.0.tar.gz"
-  sha256 "9e116501aaa0c8f954d31a86e8cf6dee5d98ee35a5e8e5b025646c4bee741533"
+  url "https://github.com/matteocorti/roll/releases/download/v2.8.0/roll-2.8.0.tar.gz"
+  sha256 "4ef5463b4e2b39fb1027a1d7f6d3ee5fae863c84d1657e79cc548a03b760a110"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "54e07a10aeec9e01a7fedde8c9f5424e2d43bddb734beb253ac4bb2cf3ceabcf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "62640c92f2792805c40a40da29e0790f00e814d4d1ccffb3f9bc0631798d524d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c7b7d5f5d981510645495a608c12615909ffa3b9b3fc6ba5e9faf5fdacb6c510"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a9a9d4588c91eb0325b8601960a763f76232ecb28c866ef5b87050b7f3bbb72b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b7d2ac3789b181f01e5e4cd5bd914df40dcbb43f133be87a7320a445011ba5c2"
-    sha256 cellar: :any_skip_relocation, sonoma:            "7cc13149f0571a32c72e58ff8bd306a4bc1c0401ec6e4cf084ab6d198178ffde"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "caa11bc9eac9982f9e6a17ac7e28af140533f97e84faff5022e5757829682e0a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cc292cc25912ad6b5282b6f12d418b5a097cabb71fe41f098bc03243ed9eadad"
+    manifest_sha256 "779f5b4744f4879bee5b85eb91d45731000d82a3345426799e56533f5fa244d6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "776295820681e5598d3a38d2323439e3087e29fb319f75e4c4952754dae4f2b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e2d4a11440a065cd2eaf86b2f1b5e2d9f2fe7abf353832f21a0d611a425d54c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "330671353d09c6ad1ff01114141f085ef6fa5436ff7f6eb76d0c603307818cfd"
+    sha256 cellar: :any,                 arm64_linux:       "9b38064a983546bf6eac55daea692519f5e5eac5be9c30bb6ab291b22fa60f5f"
+    sha256 cellar: :any,                 x86_64_linux:      "9d4e77a4a3de7bb57038693108d0629345e0e7f146347d895801794fd418fefe"
   end
 
   head do
