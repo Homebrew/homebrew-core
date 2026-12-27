@@ -2,7 +2,7 @@ class Yaf < Formula
   desc "Yet another flowmeter: processes packet data from pcap(3)"
   homepage "https://tools.netsa.cert.org/yaf/"
   url "https://tools.netsa.cert.org/releases/yaf-2.20.3.tar.gz"
-  sha256 "fb581317124a2a5064c17e211cc2a0226a41f606c2135a5a5c6f672ecf6e4c9f"
+  sha256 "2f3a015fa39e5240c02ac3967964f87c3baae5a9e1624594f45ba08b706af9ea"
   license "GPL-2.0-only"
   compatibility_version 1
 
