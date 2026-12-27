@@ -1,8 +1,8 @@
 class Conserver < Formula
   desc "Allows multiple users to watch a serial console at the same time"
   homepage "https://www.conserver.com/"
-  url "https://github.com/bstansell/conserver/releases/download/v8.4.2/conserver-8.4.2.tar.gz"
-  sha256 "5cb66b607e4755c6d4ae59bf87d7ed6b79c08486d031c3d0f46f9460c3b3c23b"
+  url "https://github.com/bstansell/conserver/releases/download/v8.4.3/conserver-8.4.3.tar.gz"
+  sha256 "6b4dd80c0fc5ca8d567e42f2110a6657ddc4ad4d2e0ead0eac83aaf7214e3c5e"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class Conserver < Formula
   end
 
   bottle do
-    manifest_sha256 "6d604ff405deaf6d0f3e761784df012c483733aeadfb5b9a138799b4ed69c2be"
-    sha256 cellar: :any, arm64_golden_gate: "d9d2eaa153c6498baeb6920d5f125064ebfd6dd379da51e997b8004310f71539"
-    sha256 cellar: :any, arm64_tahoe:       "c0e829d6182a32928e3d9411ec521f975b9ddef45ffe5505a99b9d04963f96d5"
-    sha256 cellar: :any, arm64_sequoia:     "f4e88f54141f16a03008d4f41cfa842a3a4fc4570c2e5e9c2cd71794ee9fc133"
-    sha256 cellar: :any, arm64_linux:       "bdfd25ee2c291e40e70150e412542d5308200ed5faf0eb6c14a68b3233a3bc51"
-    sha256 cellar: :any, x86_64_linux:      "7d51b618ca78c0936532b2376e72d5f1e9a611882dbc4a9747de5d59619636c6"
+    manifest_sha256 "fd4905263ef99714384a8e86ee57ff865c84e5c653f7c50b32bd1c5cc37662ea"
+    sha256 cellar: :any, arm64_golden_gate: "3db9167e996cc9b211bd38cf6316058aca40cb0a662531774342a2fc5375f563"
+    sha256 cellar: :any, arm64_tahoe:       "4690f0529e35ade890d94933cd5b865a848a929fd5b040e1b940e4dc5f3eda6f"
+    sha256 cellar: :any, arm64_sequoia:     "293dacd4192b7a8a19627a68685cb2f2d4dca66568dd65cc79f556d98f7bd57c"
+    sha256 cellar: :any, arm64_linux:       "31dc5ae22b95478f93967fd4f63a5e5b7ee358c5ff9642c5c17a8611eac9775c"
+    sha256 cellar: :any, x86_64_linux:      "f848f63a146bdf942dfbb06d78ea78963012bba0539c10dee2dc43f3328b280c"
   end
 
   depends_on "openssl@4"
