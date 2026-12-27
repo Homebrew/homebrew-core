@@ -1,0 +1,14 @@
+Formula/g/git-interactive-rebase-tool.rb
+  h_9df9c32c3f321d 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c1c8f522605c417e7873e96f69faf3b28c94e19",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
