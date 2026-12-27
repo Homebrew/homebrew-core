@@ -12,8 +12,8 @@ class Phpunit < Formula
   end
 
   bottle do
-    manifest_sha256 "c00011e065674cff498edb144896c5bc6510a2ce39751e44b5768aae95640a0a"
-    sha256 cellar: :any_skip_relocation, all: "89a5708adab7619f712dfbc57a83c66f3b7e7281f68fbe0a4622ea5859e851f6"
+    manifest_sha256 "40643f21bb77b3b53f3a2d6e35afb9e68fe85b9f95391afb98901fe1b6eb4a3b"
+    sha256 cellar: :any_skip_relocation, all: "2cc2c86be147616325b0caa6eeb97e6ae701ea7130a4e2cf19a38a58f9931e07"
   end
 
   depends_on "php" => :test
