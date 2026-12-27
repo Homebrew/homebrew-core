@@ -1,8 +1,8 @@
 class Libplctag < Formula
   desc "Portable and simple API for accessing AB PLC data over Ethernet"
   homepage "https://github.com/libplctag/libplctag"
-  url "https://github.com/libplctag/libplctag/archive/refs/tags/v2.7.3.tar.gz"
-  sha256 "e7d4b6571c1e71ab64daecb933a053feb3f898a5397b80e72363b9dc90e7aae4"
+  url "https://github.com/libplctag/libplctag/archive/refs/tags/v2.7.4.tar.gz"
+  sha256 "0dfef676d53fbb2ca156551e6765010f4c81e58e2087f047002d82d7d0b95822"
   license any_of: ["LGPL-2.0-or-later", "MPL-2.0"]
 
   livecheck do
