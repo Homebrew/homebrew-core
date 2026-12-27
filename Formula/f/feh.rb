@@ -1,8 +1,8 @@
 class Feh < Formula
   desc "X11 image viewer"
   homepage "https://feh.finalrewind.org/"
-  url "https://feh.finalrewind.org/feh-3.13.1.tar.bz2"
-  sha256 "785cd3bf51e05f6bb86ab0d649b7ed20e31892eb635bc5a25c963bf934088445"
+  url "https://feh.finalrewind.org/feh-3.14.tar.bz2"
+  sha256 "18d720b19b71f1c37fa730d73ae5fca00887266c75865fd4023c5a1226e42fa7"
   license "MIT-feh"
   compatibility_version 1
 
