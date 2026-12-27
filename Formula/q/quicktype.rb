@@ -6,8 +6,8 @@ class Quicktype < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "881ab879b56021d133a3c50ef9ca3799ce62f2d5e10af1a4d93e0bd03c422355"
-    sha256 cellar: :any_skip_relocation, all: "5779deffba7e984b0d2f9aeed47f38c749e64d5305c31e761bc72405f5a2f923"
+    manifest_sha256 "b67d11da43d2aeef5f976568dd3c22639e8c96cea149a5a0b6902515b5096c0c"
+    sha256 cellar: :any_skip_relocation, all: "65835a00b4e94bbfaf1a6f56569fc49f1ee5cdbcc28bb8e84374d536a350eb28"
   end
 
   depends_on "node"
