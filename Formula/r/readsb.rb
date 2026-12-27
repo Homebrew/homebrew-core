@@ -1,17 +1,17 @@
 class Readsb < Formula
   desc "ADS-B decoder swiss knife"
   homepage "https://github.com/wiedehopf/readsb"
-  url "https://github.com/wiedehopf/readsb/archive/refs/tags/v3.16.22.tar.gz"
-  sha256 "52b29556674c69cdf54893c7c8445b82cbd423bcc1d08144c39117af2ab92810"
+  url "https://github.com/wiedehopf/readsb/archive/refs/tags/v3.16.23.tar.gz"
+  sha256 "e7d0194dc5103ac6eaeeda35859acf59d44861cdb63ae162ab100d8b88fc3fd6"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "9846c9a097badf85b440eb29870903e0cba4bf113947b399e0d7c71da296be39"
-    sha256 cellar: :any, arm64_golden_gate: "8da4cd495f58575d18324b9a8aa50fd18aa25d52fbf02d03e34bfd652dc4ce1c"
-    sha256 cellar: :any, arm64_tahoe:       "4bd91218cc03b35352e39bf08edeac015efe5b6d78940f6a5e722b37c01c7cc9"
-    sha256 cellar: :any, arm64_sequoia:     "bfe4773d2ed6298cd48db4a25b9fe627d83d05b1a2f695cac713f5c7c7c3cc88"
-    sha256 cellar: :any, arm64_linux:       "5169d788855d71528f58478f1c5a84ea18a5627752a6a65a6bb9dd66c8e819c9"
-    sha256 cellar: :any, x86_64_linux:      "11a25ef0fb60a106ff417df14c00245eff48bcc50c1a7c99a9e68f17de788b04"
+    manifest_sha256 "7f23c5e6ce7d8d6e9ea52bc0a3f87079cb3918f8c647292e9f675e4e94390e8a"
+    sha256 cellar: :any, arm64_golden_gate: "18e04c1d09b3df3dff933f00877346a14b504615db2aa05463625e76679b9206"
+    sha256 cellar: :any, arm64_tahoe:       "d79817dc6d356a73ede49b42518c78d436a2e6718201fdab1445009736601a75"
+    sha256 cellar: :any, arm64_sequoia:     "de597da5c44083d739bab75ee672cb711158bf336048ccdc3bbec690244c9188"
+    sha256 cellar: :any, arm64_linux:       "d91b840e8816223cf11ef6e2e48e765b1299720302da37d783fb37cd266b106a"
+    sha256 cellar: :any, x86_64_linux:      "6bf15224f8c36460dcb8235fc065b55766a947f247e9d43ab6da874d041cd172"
   end
 
   depends_on "pkgconf" => :build
@@ -59,6 +59,6 @@ class Readsb < Formula
     EOS
 
     (testpath/"input.bin").write enc.unpack1("m")
-    assert_match "ICAO Address:", shell_output("#{bin}/readsb --device-type ifile --ifile input.bin 2>/dev/null", 1)
+    assert_match "ICAO Address:", shell_output("#{bin}/readsb --device-type ifile --ifile input.bin 2>/dev/null")
   end
 end
