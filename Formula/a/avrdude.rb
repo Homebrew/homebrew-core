@@ -7,17 +7,19 @@ class Avrdude < Formula
   head "https://github.com/avrdudes/avrdude.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e1556fadf5c6e148f38a1d78cec89e482f3bab5a11001b556e9a4150b592ea61"
-    sha256 arm64_golden_gate: "0ba01d7b32c136a2281e74ae06185066579fea5aad59903eef3def364132182b"
-    sha256 arm64_tahoe:       "f2f74daf7772910b888c482b0d3ee6f92506ed9c1518c67cc41ee2bd43ecbf35"
-    sha256 arm64_sequoia:     "b52edab65d14b4e34784484b1cf2917486acf4c6258741e72321d88c85f3640d"
-    sha256 arm64_linux:       "3a5a2c28b97bce411b218f43096cfeb46e7e7a76af9502ec2d6a883ae0bcaa7c"
-    sha256 x86_64_linux:      "13aa443020c8f4a95d45893e3eeaf32bb275bd5eada590bfd5f45c688d468e6e"
+    rebuild 1
+    manifest_sha256 "d1a976efbd6c125fc5e9e6951341c6f8512e6879b972671bd36c98bb3db87603"
+    sha256 arm64_golden_gate: "4ab8f89626bfa6c2d7ccb2a3331f97c081bab6b855004a8c3d5440311ab646d7"
+    sha256 arm64_tahoe:       "cd5a80907ad4e36a92ab9a9a17a206b1a04934f7ed26cbf011a87bed3b33aa51"
+    sha256 arm64_sequoia:     "e43572cde3c45ed59c4fbe27d42bea28d84e890b4c941e46afdcfacf15f0be76"
+    sha256 arm64_linux:       "f17101d776e2fd86b67e1452163ee04f30737d6c3417cfc18e1882ebeef01a55"
+    sha256 x86_64_linux:      "283b4e9c6e41d5567176b31730de7e225534249772b896dc986450d5f70732b0"
   end
 
   depends_on "cmake" => :build
   depends_on "hidapi"
   depends_on "libftdi"
+  depends_on "libserialport"
   depends_on "libusb"
   depends_on "libusb-compat"
 
