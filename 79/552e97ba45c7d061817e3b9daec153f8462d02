@@ -1,0 +1,16 @@
+Formula/j/julia.rb
+  h_9df9c32c3f321d 38
+Formula/lib/libgit2.rb
+  h_9df9c32c3f321d 49-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "79552e97ba45c7d061817e3b9daec153f8462d02",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
