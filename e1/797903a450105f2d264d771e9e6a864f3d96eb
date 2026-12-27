@@ -1,0 +1,14 @@
+Formula/b/baguette.rb
+  h_9df9c32c3f321d 4-5,66-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1797903a450105f2d264d771e9e6a864f3d96eb",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
