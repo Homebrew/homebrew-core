@@ -1,6 +1,6 @@
 class HicolorIconTheme < Formula
   desc "Fallback theme for FreeDesktop.org icon themes"
-  homepage "https://wiki.freedesktop.org/www/Software/icon-theme/"
+  homepage "https://wiki.freedesktop.org/Software/icon-theme/"
   url "https://icon-theme.freedesktop.org/releases/hicolor-icon-theme-0.18.tar.xz"
   sha256 "db0e50a80aa3bf64bb45cbca5cf9f75efd9348cf2ac690b907435238c3cf81d7"
   license "GPL-2.0-only"
