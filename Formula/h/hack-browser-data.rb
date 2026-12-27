@@ -1,8 +1,8 @@
 class HackBrowserData < Formula
   desc "Command-line tool for decrypting and exporting browser data"
   homepage "https://github.com/moonD4rk/HackBrowserData"
-  url "https://github.com/moonD4rk/HackBrowserData/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "2ae3b43a63549d3eba98dc9c64095620c1f781a198aaf3f695bdcf9ea2baac92"
+  url "https://github.com/moonD4rk/HackBrowserData/archive/refs/tags/v1.3.1.tar.gz"
+  sha256 "deb096679a8866baf98bdec4e10df524db75310628340eb7f2d35f01bc89ca8f"
   license "MIT"
   head "https://github.com/moonD4rk/HackBrowserData.git", branch: "main"
 
