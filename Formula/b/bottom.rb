@@ -1,8 +1,8 @@
 class Bottom < Formula
   desc "Yet another cross-platform graphical process/system monitor"
   homepage "https://clementtsang.github.io/bottom/"
-  url "https://github.com/ClementTsang/bottom/archive/refs/tags/0.15.0.tar.gz"
-  sha256 "9b38fd551ef9e67bb8dc09a658e7c9594913fc5c43154f264d5b776416ad1c4d"
+  url "https://github.com/ClementTsang/bottom/archive/refs/tags/0.16.0.tar.gz"
+  sha256 "1cf138373d1ae7b6f7cf031bd5b00559c88ecfc8c078a496406c7ae88242f54b"
   license "MIT"
   head "https://github.com/ClementTsang/bottom.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Bottom < Formula
   end
 
   bottle do
-    manifest_sha256 "0bdafac359f90e5c3d118f6b97b4c76b4afc68ddd346e566883b95e683febd7c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a1cb6e27476216833e1e8263d381f4b721125c838b3e1c6ca403fc3c515812b7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9e84aeea6b89def7fd3d56d00de7e8d4060d8777ef6d5af0af9c7f14a6534f5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "23a62bc24a45b35fa1ece605c5f794a3c865feee54ec367cd329ac1653fc0d92"
-    sha256 cellar: :any,                 arm64_linux:       "86956acff4d762328b669d2057298ac229449d01d5c4fce21299a938459c63ce"
-    sha256 cellar: :any,                 x86_64_linux:      "091a1ce4bc50de72a4d5d15f52645b16db63ede897b94f66fb575ca027c0444c"
+    manifest_sha256 "1d07df239c2ca328788795c5409a037402076185c349147c0ef4229398d08ed0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46b5b4dce8869aa2b1f860d605f3e7c0643454aa5f1eef4163d69b558019cdc3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3139f5e4bba40101bd3eca4e66d9cdc257726c6c8dec875c9b740c258d750a88"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8472febd445965296f5af57bf072be6e7b1a69b02d626a5deb00c954414592f3"
+    sha256 cellar: :any,                 arm64_linux:       "2eb8dc3c7983fbf31762402719445767b33481a9ac4e30f39419dbfb0db3007b"
+    sha256 cellar: :any,                 x86_64_linux:      "d4a77c3aa3d209ca1de6ff66b64dc0c4fb2e7248054278f5773ef7b050494bfa"
   end
 
   depends_on "rust" => :build
