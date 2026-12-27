@@ -17,7 +17,7 @@ class Premake < Formula
   end
 
   on_linux do
-    depends_on "util-linux" # for uuid
+    depends_on "libuuid"
   end
 
   deny_network_access!
