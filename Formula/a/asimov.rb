@@ -1,14 +1,14 @@
 class Asimov < Formula
   desc "Automatically exclude development dependencies from Time Machine backups"
   homepage "https://github.com/AsimovMac/asimov"
-  url "https://github.com/AsimovMac/asimov/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "a5dc0753523fa02f27c6e48e795e4560aa7e2d55eba365257998a8192a2032aa"
+  url "https://github.com/AsimovMac/asimov/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "05008ca37f561d7c51f1297f5357b8e9b2bd2b02eb9de6039ccb601031dffb5e"
   license "MIT"
   head "https://github.com/AsimovMac/asimov.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9f32eb11acc16ef4cdfa488463fa94d60e50fe8b2ef209303c351a83437a3aca"
-    sha256 cellar: :any_skip_relocation, all: "812b3fd5cf180d98fa90628c14d32a5d835fe3e234c29d8f09bf17c5cff99e5d"
+    manifest_sha256 "d3e1cf9deebe7e65395d9fbc92118369b0d320a194e7668ac4043603aa7b1e07"
+    sha256 cellar: :any_skip_relocation, all: "5b9f23f6256cff2b8b06d9606c2741686ef10da95d63139cbe30d056ca1ffd5d"
   end
 
   deny_network_access!
