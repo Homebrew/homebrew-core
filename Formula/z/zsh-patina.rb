@@ -1,18 +1,18 @@
 class ZshPatina < Formula
   desc "Blazingly fast Zsh syntax highlighter"
   homepage "https://github.com/michel-kraemer/zsh-patina"
-  url "https://github.com/michel-kraemer/zsh-patina/archive/refs/tags/1.12.0.tar.gz"
-  sha256 "fb9e04ac4d10c0a5e136bf51d84a756367615a1864de16d272379dc07901fff6"
+  url "https://github.com/michel-kraemer/zsh-patina/archive/refs/tags/1.13.0.tar.gz"
+  sha256 "dd833f3ef505161bc04e470556e11b61bd990ca227489d27edc0099902726ef9"
   license "MIT"
   head "https://github.com/michel-kraemer/zsh-patina.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b7dc63389c1e70d1fcc9ef0272d580d189571b3f8024621f405e41cfcc17af10"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ddd1ab6eb70ddf8c4ac55a3a847538104bb8b9e1e9ee2afc7f40d2b3b2abbec0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "510d187fdf47acb53715cb28435ecdae69effc5728a380428e8f9feeddb30b6c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "af51432cda28da136ae201bb5f9eed7bb07cce11ed7c786d1bbd56c559b8c161"
-    sha256 cellar: :any,                 arm64_linux:       "77d35a8e72205726adc2a0d472dc51ecc8d1b35e78d3652b0b9a51361061476a"
-    sha256 cellar: :any,                 x86_64_linux:      "fa4fe13392d2ea7bf290e7065289c0021dce6b5b06700063b957d76fa1f0de19"
+    manifest_sha256 "fc30db0d48220e558e806b169b43884d731818a3871b6409f8e6c12fd1cef2ea"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "95e9c3ae4c4a24ae3d6ec3729bbd50b9dc774179ee88edc9acb991187dc5b3e2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41a7ff5709990b9103c9c3807210a77795db47a30323ae08986e47a65c399112"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de59eef5f32c209e83eba125121c6ae2c629763a3a3b1a12ccd5c6f9e83a985f"
+    sha256 cellar: :any,                 arm64_linux:       "df8b1c19659428cb6265e616e4bfd0b74aaf6d9bee06883af92cbe13eff27baa"
+    sha256 cellar: :any,                 x86_64_linux:      "bfa1337a3df3d7980b339b3c282f6e0734a6415f56dfda3aab559a6f4f5f502e"
   end
 
   depends_on "rust" => :build
