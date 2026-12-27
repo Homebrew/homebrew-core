@@ -1,0 +1,14 @@
+Formula/s/swift-section.rb
+  h_9df9c32c3f321d 4-5,34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "32d4af212b208955d326ef4a3053713d1d19932e",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
