@@ -1,21 +1,10 @@
 class Kitex < Formula
   desc "Golang RPC framework for microservices"
   homepage "https://www.cloudwego.io/docs/kitex/"
+  url "https://github.com/cloudwego/kitex/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "b4835da0801148a7cf998b46b24c3ac02d604e3b4c691784428ef1cb071ae783"
   license "Apache-2.0"
   head "https://github.com/cloudwego/kitex.git", branch: "main"
-
-  stable do
-    url "https://github.com/cloudwego/kitex/archive/refs/tags/v0.16.4.tar.gz"
-    sha256 "db369c6387af3d29e1037adf31edf556356502b1e406bc056b448c24acce18fa"
-
-    # Fix the reported version, upstream PR ref, https://github.com/cloudwego/kitex/pull/2009
-    patch do
-      url "https://github.com/cloudwego/kitex/commit/e136273bd4fce56882cc3f59efa5cbf55170892f.patch?full_index=1"
-      sha256 "17bb2821c34139f8111e921b261f696d80aab95888abc44beee3158c59aee9d9"
-      type :unofficial
-      resolves "https://github.com/cloudwego/kitex/pull/2009"
-    end
-  end
 
   livecheck do
     url :stable
@@ -23,12 +12,12 @@ class Kitex < Formula
   end
 
   bottle do
-    manifest_sha256 "8818b3166ff11a0908ae68a32f34804c8d8620e879018a669620e84a879741c4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7716007a4332f6c906d96e19c327d6d845590127772b7aaa82d085549f4f52c5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7716007a4332f6c906d96e19c327d6d845590127772b7aaa82d085549f4f52c5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7716007a4332f6c906d96e19c327d6d845590127772b7aaa82d085549f4f52c5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7c44ef269e7a959d8f93b81de9067fcabf0ea3a7296aa842f29d3d5e47d40351"
-    sha256 cellar: :any,                 x86_64_linux:      "0c7f056e36e2c322f143cc015d2a2f117f809a1736cd5d835605f21e14c13b5a"
+    manifest_sha256 "5fc1bfce6459eecf275a2ccbb576b12e301e27ab3ede839d0e92cc42fe4579ef"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c5be1ae8ad1680dfe6b2b78e6858463388b123e12915e4f5add4eb056c736d2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c5be1ae8ad1680dfe6b2b78e6858463388b123e12915e4f5add4eb056c736d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c5be1ae8ad1680dfe6b2b78e6858463388b123e12915e4f5add4eb056c736d2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4f50e275375f52afeb738a5e5a420351b62ab3a72aa5576e667dc22e5568119d"
+    sha256 cellar: :any,                 x86_64_linux:      "0bc236ae3fca87bae67c25a3724b045bb493f4b07882c1019ee9f00f71edbae4"
   end
 
   depends_on "go" => [:build, :test]
