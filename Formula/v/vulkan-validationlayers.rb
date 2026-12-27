@@ -43,11 +43,11 @@ class VulkanValidationlayers < Formula
 
   def install
     args = [
-      "-DGLSLANG_INSTALL_DIR=#{Formula["glslang"].prefix}",
+      "-DGLSLANG_INSTALL_DIR=#{formula_opt_prefix("glslang")}",
       "-DSPIRV_HEADERS_INSTALL_DIR=#{formula_opt_prefix("spirv-headers")}",
       "-DSPIRV_TOOLS_INSTALL_DIR=#{formula_opt_prefix("spirv-tools")}",
       "-DVULKAN_HEADERS_INSTALL_DIR=#{Formula["vulkan-headers"].prefix}",
-      "-DVULKAN_UTILITY_LIBRARIES_INSTALL_DIR=#{Formula["vulkan-utility-libraries"].prefix}",
+      "-DVULKAN_UTILITY_LIBRARIES_INSTALL_DIR=#{formula_opt_prefix("vulkan-utility-libraries")}",
       "-DCMAKE_INSTALL_RPATH=#{rpath(target: formula_opt_lib("vulkan-loader"))}",
       "-DBUILD_TESTS=OFF",
       "-DUSE_ROBIN_HOOD_HASHING=OFF",
@@ -74,7 +74,7 @@ class VulkanValidationlayers < Formula
 
   test do
     ENV.prepend_path "VK_LAYER_PATH", share/"vulkan/explicit_layer.d"
-    ENV["VK_ICD_FILENAMES"] = Formula["vulkan-tools"].lib/"mock_icd/VkICD_mock_icd.json"
+    ENV["VK_ICD_FILENAMES"] = formula_opt_lib("vulkan-tools")/"mock_icd/VkICD_mock_icd.json"
 
     actual = shell_output("vulkaninfo")
     %w[VK_EXT_debug_report VK_EXT_debug_utils VK_EXT_validation_features

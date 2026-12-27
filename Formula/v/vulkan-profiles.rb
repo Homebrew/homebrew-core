@@ -160,10 +160,10 @@ class VulkanProfiles < Formula
                     "-DCMAKE_INSTALL_RPATH=#{rpath(target: formula_opt_lib("vulkan-loader"))}",
                     "-DPython3_EXECUTABLE=#{venv.root}/bin/python",
                     "-DSKIP_PYTHON_AUTO_INSTALL=ON",
-                    "-DVALIJSON_INSTALL_DIR=#{Formula["valijson"].prefix}",
-                    "-DVULKAN_HEADERS_INSTALL_DIR=#{Formula["vulkan-headers"].prefix}",
-                    "-DVULKAN_LOADER_INSTALL_DIR=#{Formula["vulkan-loader"].prefix}",
-                    "-DVULKAN_UTILITY_LIBRARIES_INSTALL_DIR=#{Formula["vulkan-utility-libraries"].prefix}",
+                    "-DVALIJSON_INSTALL_DIR=#{formula_opt_prefix("valijson")}",
+                    "-DVULKAN_HEADERS_INSTALL_DIR=#{formula_opt_prefix("vulkan-headers")}",
+                    "-DVULKAN_LOADER_INSTALL_DIR=#{formula_opt_prefix("vulkan-loader")}",
+                    "-DVULKAN_UTILITY_LIBRARIES_INSTALL_DIR=#{formula_opt_prefix("vulkan-utility-libraries")}",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

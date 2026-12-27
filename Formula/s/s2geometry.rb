@@ -93,7 +93,7 @@ class S2geometry < Formula
     CPP
 
     system ENV.cxx, "-std=c++17", "test.cpp", "-o", "test",
-      "-L#{lib}", "-ls2", "-L#{Formula["abseil"].lib}", "-labsl_log_internal_message"
+      "-L#{lib}", "-ls2", "-L#{formula_opt_lib("abseil")}", "-labsl_log_internal_message"
     system "./test"
   end
 end

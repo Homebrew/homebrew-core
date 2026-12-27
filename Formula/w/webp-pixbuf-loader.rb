@@ -61,7 +61,7 @@ class WebpPixbufLoader < Formula
       }
     C
 
-    gdk_pixbuf_pc = Formula["gdk-pixbuf"].lib.glob("pkgconfig/gdk-pixbuf-*.pc").first.basename(".pc")
+    gdk_pixbuf_pc = formula_opt_lib("gdk-pixbuf").glob("pkgconfig/gdk-pixbuf-*.pc").first.basename(".pc")
     flags = shell_output("pkgconf --cflags --libs #{gdk_pixbuf_pc}").chomp.split
     system ENV.cc, "test.c", "-o", "test_loader", *flags
     system "./test_loader", "test.webp"

@@ -52,36 +52,33 @@ class Suricata < Formula
     venv.pip_install resources
     ENV.prepend_path "PATH", venv.root/"bin"
 
-    jansson = Formula["jansson"]
-    libmagic = Formula["libmagic"]
-    libnet = Formula["libnet"]
-
     args = %W[
       --disable-silent-rules
       --sysconfdir=#{etc}
       --localstatedir=#{var}
-      --with-libjansson-includes=#{jansson.opt_include}
-      --with-libjansson-libraries=#{jansson.opt_lib}
-      --with-libmagic-includes=#{libmagic.opt_include}
-      --with-libmagic-libraries=#{libmagic.opt_lib}
-      --with-libnet-includes=#{libnet.opt_include}
-      --with-libnet-libraries=#{libnet.opt_lib}
     ]
+
+    libraries = { "libjansson" => "jansson", "libmagic" => "libmagic", "libnet" => "libnet" }
 
     if OS.mac?
       args << "--enable-ipfw"
       # Workaround for dyld[98347]: symbol not found in flat namespace '_iconv'
       ENV.append "LIBS", "-liconv" if MacOS.version >= :monterey
     else
-      args << "--with-libpcap-includes=#{formula_opt_include("libpcap")}"
-      args << "--with-libpcap-libraries=#{formula_opt_lib("libpcap")}"
+      libraries["libpcap"] = "libpcap"
+    end
+
+    libraries.each do |key, formula|
+      args << "--with-#{key}-includes=#{formula_opt_include(formula)}"
+      args << "--with-#{key}-libraries=#{formula_opt_lib(formula)}"
     end
 
     system "./configure", *args, *std_configure_args
     system "make", "install-full"
 
     # Leave the magic-file: prefix in otherwise it overrides a commented out line rather than intended line.
-    inreplace etc/"suricata/suricata.yaml", %r{magic-file: /.+/magic}, "magic-file: #{libmagic.opt_share}/misc/magic"
+    inreplace etc/"suricata/suricata.yaml", %r{magic-file: /.+/magic},
+                                            "magic-file: #{Formula["libmagic"].opt_share}/misc/magic"
   end
 
   test do
