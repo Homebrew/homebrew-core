@@ -21,12 +21,12 @@ class Fontconfig < Formula
   end
 
   bottle do
-    manifest_sha256 "fae97ba918ff53dd086801e79af38c0de8266d8a3a4f87956cb594f792ba82e8"
-    sha256 arm64_golden_gate: "824ffef57aa041532e77a53bdbe901520024407d24e12db562a7dcc1eb9eaa6f"
-    sha256 arm64_tahoe:       "3eee46f2e8f28d1afc33ca4cecdddfc7af61bbb91a63909e35b4801e788f088c"
-    sha256 arm64_sequoia:     "cec32d9ebf57d27a1c7e7b306d6fa3fdbbaeccfeec06d14ab5a6d46662b1820b"
-    sha256 arm64_linux:       "308a71f5289c679dc6a4296bf3f10130ff46d37e82fbf9af00681dd7780f466c"
-    sha256 x86_64_linux:      "55e68d598670a5e9dc98cec7d5cc30b1fa64de0668360f6465d59a357fe997c6"
+    manifest_sha256 "f7f4eb0ad9323cc2552e011d462fb339128286b65b0e8068faf390d8537332ae"
+    sha256 arm64_golden_gate: "88eb2338713194e413fd5f903e88a6e741c040fc9d4ad7b5231558891472fc83"
+    sha256 arm64_tahoe:       "d2a79d8a706ee81b6e861df97099d2afc736d7ca73cb650c4d1f71a94a7ddd3c"
+    sha256 arm64_sequoia:     "17a77861545a9b2edd2cf1564c9404011f77bdb6d172fb47ce210b17c5002dbc"
+    sha256 arm64_linux:       "685b3e7855f7b4a24d360b4e3276b8e1ccc10bbe168477ec20b3d1b871d950f2"
+    sha256 x86_64_linux:      "dd22191b7cf210b0474124cfb518c3f222389ccab6bad20282db0d421a007d75"
   end
 
   depends_on "gettext" => :build
