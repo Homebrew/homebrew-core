@@ -1,0 +1,14 @@
+Formula/g/gerbil-scheme.rb
+  h_9df9c32c3f321d 4-6,47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74a20636f1b213dfb55c100f4934c055bc9e6189",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
