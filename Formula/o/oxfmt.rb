@@ -1,8 +1,8 @@
 class Oxfmt < Formula
   desc "High-performance formatting tool for JavaScript and TypeScript"
   homepage "https://oxc.rs/"
-  url "https://github.com/oxc-project/oxc/archive/refs/tags/oxfmt_v0.84.0.tar.gz"
-  sha256 "5a02d07cdfaeda515d440002748c130b0803707a65d3f84cc9302893290eca53"
+  url "https://github.com/oxc-project/oxc/archive/refs/tags/oxfmt_v0.85.0.tar.gz"
+  sha256 "59afbde450ac45f7472ae7e1113b686b00e1ba022da6fe83e014ac2577e5364d"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Oxfmt < Formula
   end
 
   bottle do
-    manifest_sha256 "e85ae1a0e1782bbc5eb3428219cf598a802c357c06212bd4e5e46919e5503d95"
-    sha256 cellar: :any, arm64_golden_gate: "601e2ba996c4c67c3227284f46dfeb7040105c2231ea69bb9253fedabfbb5c03"
-    sha256 cellar: :any, arm64_tahoe:       "8cadd0daf2e67cff5f6732beef1db0e38df29214af2b3dbf9e7feb67549f8edb"
-    sha256 cellar: :any, arm64_sequoia:     "ede53a79b0e4b80e8a28f9c45374b66f09de606cc56056ca403049fbcf798243"
-    sha256 cellar: :any, arm64_linux:       "0cfa4ef40cef46dc8970e54cdc862cf133dada0019ba01a50defd2d479e5f20b"
-    sha256 cellar: :any, x86_64_linux:      "ee232a158a350643ee5b83f80887705015d33d925dc4f3f8488d645be901f2fe"
+    manifest_sha256 "55b9e0fd4297d72397f8670a959ed6bf6832e9e16f50fb1e39f7e2bfef4aab1c"
+    sha256 cellar: :any, arm64_golden_gate: "e5a073911eb6afb2423195d5e07a44bcba4f97ec96f1dfe92576b253d26e66db"
+    sha256 cellar: :any, arm64_tahoe:       "35617503c17b90ede8d8a51f90fce9b0ecffdc12fc34864f44f097f167d9c431"
+    sha256 cellar: :any, arm64_sequoia:     "6749ce2d5cb4118d07cc85596bdd0b5d65240d2911f367c6ec062f192e6c635a"
+    sha256 cellar: :any, arm64_linux:       "6daf321f66050a2cabd4db9a5a39e1dd5a88c703ecb936356df5cba315fc4ea6"
+    sha256 cellar: :any, x86_64_linux:      "c1275ffee4c84504935c9749b2e1f40afd7fc1ea7a811f3ae961102bfbe2b201"
   end
 
   depends_on "cmake" => :build # for libmimalloc-sys2
