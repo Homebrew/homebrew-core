@@ -1,8 +1,8 @@
 class Fcft < Formula
   desc "Simple library for font loading and glyph rasterization"
   homepage "https://codeberg.org/dnkl/fcft"
-  url "https://codeberg.org/dnkl/fcft/releases/download/3.4.0/fcft-3.4.0.tar.gz"
-  sha256 "9af88320bad62b6d75dccd47700ec2549d769c2c56d8577387fa10776265d308"
+  url "https://codeberg.org/dnkl/fcft/releases/download/3.4.1/fcft-3.4.1.tar.gz"
+  sha256 "710b72975778fdeeb4103eff2413f4487fc68938d370f63f2fd39aa914743203"
   license "MIT"
   compatibility_version 1
 
