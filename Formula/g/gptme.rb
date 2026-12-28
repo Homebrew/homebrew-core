@@ -3,8 +3,8 @@ class Gptme < Formula
 
   desc "AI assistant in your terminal"
   homepage "https://gptme.org/docs/"
-  url "https://files.pythonhosted.org/packages/6a/f0/9cf833ca4ba7a7e4b619507e22daec3763c150cbad8c900c6beacb43b1e9/gptme-0.41.0.tar.gz"
-  sha256 "bcca6ecccb1af88debcc6ed893ab005cace2c08441028ad95cef386f5bfd8b52"
+  url "https://files.pythonhosted.org/packages/6e/cd/addee252a5fa5b5d29c89b5a08deaef31bc5a0f1017b5dff1712644671bf/gptme-0.41.1.tar.gz"
+  sha256 "0232d7175d8cfa61ee3509203f4cd25ed6c1d7c74de91e0c3b87abb6112a28a4"
   license "MIT"
   head "https://github.com/ErikBjare/gptme.git", branch: "master"
 
@@ -277,8 +277,8 @@ class Gptme < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/ea/c3/93184f4accc22cb9d081fc298483da4d2d8be22c546933b423d806fef0e5/regex-2026.12.25.tar.gz"
-    sha256 "2a8f5a70259819ff8c10f2065eb28219e9ae30b2faffd85282203d331636bc4f"
+    url "https://files.pythonhosted.org/packages/45/5d/783e6da8ba6a5b944434423fd853e1eef4ab5bcd645dc8b14db6e2d45ec5/regex-2026.12.28.tar.gz"
+    sha256 "41f106140bdecc9b7bda70c0cfd6ea45e3295ce283e45ca1e4b80788836841cf"
   end
 
   resource "requests" do
