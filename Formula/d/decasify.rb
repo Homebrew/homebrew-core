@@ -29,10 +29,6 @@ class Decasify < Formula
 
   uses_from_macos "jq" => :build, since: :sequoia
 
-  on_linux do
-    depends_on "zlib-ng-compat"
-  end
-
   deny_network_access!
 
   def fetch
