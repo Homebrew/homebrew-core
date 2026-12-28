@@ -1,11 +1,11 @@
 class Libxmlsec1 < Formula
   desc "XML security library"
   homepage "https://www.aleksey.com/xmlsec/"
-  url "https://github.com/lsh123/xmlsec/releases/download/1.3.13/xmlsec1-1.3.13.tar.gz"
-  mirror "https://www.aleksey.com/xmlsec/download/xmlsec1-1.3.13.tar.gz"
-  sha256 "7e500061eed734c55d74c786998e7562e55b1aaa72a2dff8ce3130b4c5b832d5"
+  url "https://github.com/lsh123/xmlsec/releases/download/1.3.14/xmlsec1-1.3.14.tar.gz"
+  mirror "https://www.aleksey.com/xmlsec/download/xmlsec1-1.3.14.tar.gz"
+  sha256 "ba4c9c1271ba746582a5b823bdaca31d423a4200489fc452acfd52f3d5073612"
   license "MIT"
-  compatibility_version 5
+  compatibility_version 6
 
   # Checking the first-party download page persistently fails in the autobump
   # environment, so we check GitHub releases as a workaround.
@@ -34,11 +34,13 @@ class Libxmlsec1 < Formula
 
   def install
     openssl_prefix = dep("openssl").opt_prefix
+    # `lasso` needs DES
     args = %W[
       --disable-apps-crypto-dl
       --disable-crypto-dl
       --disable-mscrypto
       --disable-mscng
+      --enable-des
       --without-nss
       --without-nspr
       --with-openssl=#{openssl_prefix}
