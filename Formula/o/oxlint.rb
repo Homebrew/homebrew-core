@@ -1,8 +1,8 @@
 class Oxlint < Formula
   desc "High-performance linter for JavaScript and TypeScript written in Rust"
   homepage "https://oxc.rs/"
-  url "https://github.com/oxc-project/oxc/archive/refs/tags/oxlint_v1.99.0.tar.gz"
-  sha256 "7068c91a6a0129511005908828db5bb0616019b078d7d74d3ed2c37a51885286"
+  url "https://github.com/oxc-project/oxc/archive/refs/tags/oxlint_v1.100.0.tar.gz"
+  sha256 "d135cbb048447029b5e7520d41e2ea398bb8527cdfd0b0272d1ab4410fb186a3"
   license "MIT"
   head "https://github.com/oxc-project/oxc.git", branch: "main"
 
