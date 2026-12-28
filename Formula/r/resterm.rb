@@ -1,8 +1,8 @@
 class Resterm < Formula
   desc "Terminal client for .http/.rest files with HTTP, GraphQL, and gRPC support"
   homepage "https://github.com/unkn0wn-root/resterm"
-  url "https://github.com/unkn0wn-root/resterm/archive/refs/tags/v1.20.0.tar.gz"
-  sha256 "640717c40ac2f0a6098d3425ae1f6dc0c54e9268a46549d446353c3ffd2a7968"
+  url "https://github.com/unkn0wn-root/resterm/archive/refs/tags/v1.20.1.tar.gz"
+  sha256 "ec724326485182aa90ff2d9acfd1a50ca0a3e0e5b745fbdde1911b51eaee6345"
   license "Apache-2.0"
   head "https://github.com/unkn0wn-root/resterm.git", branch: "main"
 
