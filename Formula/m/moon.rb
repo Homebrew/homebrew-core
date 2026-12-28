@@ -40,8 +40,6 @@ class Moon < Formula
   depends_on "protobuf" => :build
   depends_on "rust" => :build
 
-  uses_from_macos "bzip2"
-
   on_linux do
     depends_on "openssl@4"
     depends_on "xz"
