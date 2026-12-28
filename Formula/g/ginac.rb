@@ -53,7 +53,7 @@ class Ginac < Formula
       }
     CPP
     system ENV.cxx, "-std=c++11", "test.cpp", "-o", "test",
-                    "-L#{lib}", "-L#{Formula["cln"].lib}", "-lcln", "-lginac"
+                    "-L#{lib}", "-L#{formula_opt_lib("cln")}", "-lcln", "-lginac"
     system "./test"
   end
 end

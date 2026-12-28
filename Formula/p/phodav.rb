@@ -64,7 +64,7 @@ class Phodav < Formula
       }
     CPP
 
-    ENV.prepend_path "PKG_CONFIG_PATH", Formula["icu4c"].lib/"pkgconfig" if OS.mac?
+    ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("icu4c")/"pkgconfig" if OS.mac?
     flags = shell_output("pkgconf --libs --cflags libphodav-3.0").chomp.split
     system ENV.cc, "test.cpp", "-o", "test", *flags
     system "./test"

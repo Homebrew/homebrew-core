@@ -107,7 +107,9 @@ class M4rie < Formula
         }
       }
     C
-    system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lm4rie", "-L#{Formula["m4ri"].lib}", "-lm4ri", "-o", "test"
+    system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lm4rie",
+                                             "-L#{formula_opt_lib("m4ri")}", "-lm4ri",
+                                             "-o", "test"
     system "./test"
   end
 end

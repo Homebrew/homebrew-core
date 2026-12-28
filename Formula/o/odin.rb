@@ -59,7 +59,7 @@ class Odin < Formula
     else
       "vendor/glfw/lib/darwin"
     end
-    ln_s Formula["glfw"].lib/"libglfw3.a", buildpath/glfw_installpath/"libglfw3.a"
+    ln_s formula_opt_lib("glfw")/"libglfw3.a", buildpath/glfw_installpath/"libglfw3.a"
 
     # glfw 3.5 references `CAMetalLayer` directly, so static links need QuartzCore
     if OS.mac?
@@ -67,7 +67,7 @@ class Odin < Formula
                 "\\0\n\t\t\t\"system:QuartzCore.framework\","
     end
 
-    raylib = Formula["raylib"]
+    raylib = dep("raylib")
     vendor = buildpath/"vendor/raylib"
 
     # Odin's `vendor:raylib` bindings link raylib from fixed per-OS/arch dirs
@@ -79,8 +79,8 @@ class Odin < Formula
       "linux"
     end
 
-    ln_s raylib.lib/"libraylib.a", vendor/raylib_dir/"libraylib.a"
-    ln_s raylib.lib/shared_library("libraylib"), vendor/raylib_dir/shared_library("libraylib", "620")
+    ln_s raylib.opt_lib/"libraylib.a", vendor/raylib_dir/"libraylib.a"
+    ln_s raylib.opt_lib/shared_library("libraylib"), vendor/raylib_dir/shared_library("libraylib", "620")
 
     raygui_dir = vendor/(OS.mac? ? "macos" : "linux")
     raygui_name = if OS.mac? && Hardware::CPU.arm?
@@ -93,7 +93,7 @@ class Odin < Formula
       cp "src/raygui.h", "src/raygui.c"
 
       system ENV.cc, "-c", "-o", "raygui.o", "src/raygui.c",
-        "-fpic", "-DRAYGUI_IMPLEMENTATION", "-I#{raylib.include}"
+        "-fpic", "-DRAYGUI_IMPLEMENTATION", "-I#{raylib.opt_include}"
       system "ar", "-rcs", "#{raygui_name}.a", "raygui.o"
       cp "#{raygui_name}.a", raygui_dir
 
@@ -104,8 +104,8 @@ class Odin < Formula
         "-fpic",
         "-DRAYGUI_IMPLEMENTATION",
         "-lm", "-lpthread", "-ldl",
-        "-I#{raylib.include}",
-        "-L#{raylib.lib}",
+        "-I#{raylib.opt_include}",
+        "-L#{raylib.opt_lib}",
         "-lraylib"
       ]
       args += ["-framework", "OpenGL"] if OS.mac?
@@ -173,7 +173,7 @@ class Odin < Formula
       }
     ODIN
     # raylib's bindings link libX11 on Linux; make it loadable at runtime.
-    ENV.prepend_path "LD_LIBRARY_PATH", Formula["libx11"].lib if OS.linux?
+    ENV.prepend_path "LD_LIBRARY_PATH", formula_opt_lib("libx11") if OS.linux?
     system bin/"odin", "run", "raylib.odin", "-file"
 
     if OS.mac?
@@ -191,9 +191,9 @@ class Odin < Formula
         fmt.println(glfw.GetVersion())
       }
     ODIN
-    ENV.prepend_path "LD_LIBRARY_PATH", Formula["glfw"].lib if OS.linux?
+    ENV.prepend_path "LD_LIBRARY_PATH", formula_opt_lib("glfw") if OS.linux?
     system bin/"odin", "run", "glfw.odin", "-file", "-define:GLFW_SHARED=true",
-      "-extra-linker-flags:\"-L#{Formula["glfw"].lib}\""
+      "-extra-linker-flags:\"-L#{formula_opt_lib("glfw")}\""
     system bin/"odin", "run", "glfw.odin", "-file", "-define:GLFW_SHARED=false"
   end
 end

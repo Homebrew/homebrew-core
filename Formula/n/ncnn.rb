@@ -78,7 +78,7 @@ class Ncnn < Formula
     if OS.linux?
       # Use a fake Vulkan ICD on Linux as it is lighter-weight than testing
       # with `vulkan-loader` and `mesa` (CPU/LLVMpipe) dependencies.
-      ENV["VK_ICD_FILENAMES"] = Formula["vulkan-tools"].lib/"mock_icd/VkICD_mock_icd.json"
+      ENV["VK_ICD_FILENAMES"] = formula_opt_lib("vulkan-tools")/"mock_icd/VkICD_mock_icd.json"
     elsif ENV["HOMEBREW_GITHUB_ACTIONS"] && Hardware::CPU.intel?
       # Don't test Vulkan on GitHub Intel macOS runners as they fail with: "vkCreateInstance failed -9"
       vulkan = 0

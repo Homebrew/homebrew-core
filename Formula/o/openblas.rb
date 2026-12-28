@@ -122,7 +122,7 @@ class Openblas < Formula
     cp_r pkgshare/"cpp_thread_test/.", testpath
     ENV.prepend_path "PKG_CONFIG_PATH", lib/"pkgconfig" if OS.mac?
     flags = shell_output("pkgconf --cflags --libs openblas").chomp.split
-    flags += %W[-L#{Formula["libomp"].lib} -lomp] if OS.mac?
+    flags += %W[-L#{formula_opt_lib("libomp")} -lomp] if OS.mac?
 
     %w[dgemm_thread_safety dgemv_thread_safety].each do |test|
       inreplace "#{test}.cpp", '"../cblas.h"', '"cblas.h"'
