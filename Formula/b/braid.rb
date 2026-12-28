@@ -4,7 +4,7 @@ class Braid < Formula
   url "https://github.com/cristibalan/braid/archive/refs/tags/v1.1.10.tar.gz"
   sha256 "b0b7193f4d5ea58abafe1522047973680881115e933286d6556b9e78304626c7"
   license "MIT"
-  revision 2
+  revision 3
 
   bottle do
     rebuild 1
