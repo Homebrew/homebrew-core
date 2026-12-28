@@ -6,6 +6,7 @@ class Licensee < Formula
       tag:      "v10.1.0",
       revision: "fb924e7b69b81488092ddbc183afa5ebe45abf1a"
   license "MIT"
+  revision 1
   head "https://github.com/licensee/licensee.git", branch: "main"
 
   bottle do
