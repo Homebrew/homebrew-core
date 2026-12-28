@@ -12,12 +12,13 @@ class ZxingCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "f982d45cde0d8af657ab3ed53a3560788bdebcc37f5af006618a55ef8750c08a"
-    sha256 cellar: :any, arm64_golden_gate: "6c4904c4b09e203ca9321b170ea413746f61cf3291f7f8a72c46077217482e8f"
-    sha256 cellar: :any, arm64_tahoe:       "68542aad75ecc4eb3f563b54f5d9cb7ada41039d9afec33bef150f9d7e3604cc"
-    sha256 cellar: :any, arm64_sequoia:     "4de0a1def32a1d24c88678bb6547027f4db480e70c1d990a2629ff143240bdee"
-    sha256 cellar: :any, arm64_linux:       "39efe516d4d4bc3d2b3e0cbffe66bbfeb23cb124696a78e7b78d6deee7400d27"
-    sha256 cellar: :any, x86_64_linux:      "e2b81908dcb732d559183b8152ac305d8da49545d613e1f5986bba9c5448ec8e"
+    rebuild 1
+    manifest_sha256 "2c79658b3d99ca3523f2a91f9f0f69589cb58ae37ec92b72f08a248ac64e7223"
+    sha256 cellar: :any, arm64_golden_gate: "349d695230719df6614ba670242e072c3617eded0776af3e76839fd2bf7dc434"
+    sha256 cellar: :any, arm64_tahoe:       "f52052bef82b2db9d4087df58b4798891e3aef0d25a1aa3da3068dad9569b01e"
+    sha256 cellar: :any, arm64_sequoia:     "8904d99a6bdb1c4f99b98c576312879600de2ea01bb72dbd0738305fa6695d97"
+    sha256 cellar: :any, arm64_linux:       "3ac7f45be5a7930d836c65ce1c1554eb26b7f9a108a3bed0076cdd8550d48cac"
+    sha256 cellar: :any, x86_64_linux:      "7184ce3c537f68d738961071baabf20d77952cbcc5be17837dab23a36ba08e80"
   end
 
   depends_on "cmake" => :build
