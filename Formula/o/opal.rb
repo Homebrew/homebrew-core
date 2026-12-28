@@ -5,6 +5,7 @@ class Opal < Formula
       tag:      "v1.8.3",
       revision: "54a8bbbf582458b66ab3b52e68bbf2b73281751a"
   license "MIT"
+  revision 1
   head "https://github.com/opal/opal.git", branch: "master"
 
   bottle do
