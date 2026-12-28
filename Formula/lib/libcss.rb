@@ -1,8 +1,8 @@
 class Libcss < Formula
   desc "CSS parser and selection engine"
   homepage "https://www.netsurf-browser.org/projects/libcss/"
-  url "https://download.netsurf-browser.org/libs/releases/libcss-0.9.2-src.tar.gz"
-  sha256 "2df215bbec34d51d60c1a04b01b2df4d5d18f510f1f3a7af4b80cddb5671154e"
+  url "https://download.netsurf-browser.org/libs/releases/libcss-0.9.3-src.tar.gz"
+  sha256 "47f89bd089f67ff81d9c8d19ea1d45071b767f4f364fdfff6e25fd9d1e39e6f7"
   license "MIT"
   compatibility_version 1
   head "git://git.netsurf-browser.org/libcss.git", branch: "master"
@@ -13,16 +13,12 @@ class Libcss < Formula
   end
 
   bottle do
-    manifest_sha256 "61ab3ce0f211cec35158f06130a27303d7bf9b1e93e4e8be7394cf06bf053f40"
-    sha256 cellar: :any,                 arm64_golden_gate: "de285ef57b8ff20979d18e71af48cc22136ed03d931e61175df4a502710889e7"
-    sha256 cellar: :any,                 arm64_tahoe:       "e9814ca0ac5b4222f4465ab3fd614f08d73fe9572e2c551cf456c636f71278b9"
-    sha256 cellar: :any,                 arm64_sequoia:     "f065539111cfaeb57ffaa1f1918d0a5eb40a27193a0de07a976d8822941bb5a0"
-    sha256 cellar: :any,                 arm64_sonoma:      "c7083640028fdeeed54ea337f87d86686a92659392ed2939ed60947f06c95e43"
-    sha256 cellar: :any,                 arm64_ventura:     "50b100529a9304753171f567a8099c347d5f538d89b5fc0a673fa22c7a2ca347"
-    sha256 cellar: :any,                 sonoma:            "69f0f19a1a2b2cd7e9493620542a5a2479035e2c2366889993091240366f21c5"
-    sha256 cellar: :any,                 ventura:           "3b327a9d304d9964c5b98157661b194ba5156f4a32ca01af4e0ae835655aebbf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c725d0e2a77a61777ee7704025ff633f09efd3011f99c456a855db6122744f81"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "459691f366d4877a30ac535cf1767ed6f681a922435c3b7893d52eb6871c93a8"
+    manifest_sha256 "f8325ba768f1fb0482209c41fedcc7549a6cba1201889c9fedcdea53c361dab4"
+    sha256 cellar: :any, arm64_golden_gate: "f0672492dbcc96b25d1e668cda8af4fadbdfb868ab6287b326e98034a4cd8733"
+    sha256 cellar: :any, arm64_tahoe:       "2957135c0f013c890fc02ee9607c9edf5a1472436999d82ad620fcab5992e7ef"
+    sha256 cellar: :any, arm64_sequoia:     "a0b8b6a308d1cad88db02374f5f8920afac632c1bbadcbe741778c9dc91e268d"
+    sha256 cellar: :any, arm64_linux:       "4269f3b76ce191027f4fa6a6fda4034d68baf06050cd72223bbde2881e122ce5"
+    sha256 cellar: :any, x86_64_linux:      "08d9a6d9606e1876af29c534def46592d3898955a76c97f7e801821bce733b4b"
   end
 
   depends_on "netsurf-buildsystem" => :build
