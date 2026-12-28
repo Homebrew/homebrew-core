@@ -1,11 +1,10 @@
 class OathToolkit < Formula
   desc "Tools for one-time password authentication systems"
   homepage "https://oath-toolkit.codeberg.page/"
-  url "https://download.savannah.nongnu.org/releases/oath-toolkit/oath-toolkit-2.6.15.tar.gz"
-  mirror "https://download-mirror.savannah.gnu.org/releases/oath-toolkit/oath-toolkit-2.6.15.tar.gz"
-  sha256 "8ad24aa9ff13c0edf3efc2573d90e85cf8b5ce7e82c08042574c1591f9d91eaa"
+  url "https://download.savannah.nongnu.org/releases/oath-toolkit/oath-toolkit-2.6.16.tar.gz"
+  mirror "https://download-mirror.savannah.gnu.org/releases/oath-toolkit/oath-toolkit-2.6.16.tar.gz"
+  sha256 "d43ec8f97e6eb1b43bc07e0a6ae62f355c52eb2d4433f3321d7631bfb457b8f7"
   license all_of: ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -14,12 +13,12 @@ class OathToolkit < Formula
   end
 
   bottle do
-    manifest_sha256 "a2f021bf94bcf213443eaa6c3b125ac2d9e6448668dd407faf8847eb8b3164d2"
-    sha256 arm64_golden_gate: "105e3fd83b633bf6997782f273b543eca735f70486fe89372aa0bb3f41999d87"
-    sha256 arm64_tahoe:       "2bbd6a571051d2636fe7d17d6d55ac1b69ba9e04375f39dae39909b14dd5a4db"
-    sha256 arm64_sequoia:     "0615216e69455c0f2a2f6f8e2ced8e7c73da55ca2f636e43aa21c887f04ca1cc"
-    sha256 arm64_linux:       "8b1f26d6d999b30fd2df65bb1b1a6cf431fc56d3cf6abb26536a9e062b327e6f"
-    sha256 x86_64_linux:      "996eaa6198b5db2abeb586835784c2ffd98fc1964ce45a26278c35595fb83a41"
+    manifest_sha256 "04fb9c19ab26b8ddab99a537016459a19e253a029f191acadaeb8860f0f94d03"
+    sha256 arm64_golden_gate: "124cb39b93c6a45ba39d89321bd192e2cbe890e4d9f74951448d3082e783bad7"
+    sha256 arm64_tahoe:       "bb773cee0f8cae62eddfa896b8cf414ba1e7333daf19d281543f8d3d551431a8"
+    sha256 arm64_sequoia:     "b81c001df7663e2a24b703e219573a63cb0212929871ce614184832b8d1dde72"
+    sha256 arm64_linux:       "b1c1dd9cf61c56c2ef32a296cdcec51afb847e47c910349775c4a3c31c011194"
+    sha256 x86_64_linux:      "b8d6370dcc333637bcfdae410853b194d7201929bedfac2975cbc485f6fdf850"
   end
 
   head do
