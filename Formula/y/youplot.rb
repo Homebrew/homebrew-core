@@ -4,6 +4,7 @@ class Youplot < Formula
   url "https://github.com/red-data-tools/YouPlot/archive/refs/tags/v0.5.1.tar.gz"
   sha256 "fc03eb077f77405d4a9a834b1f5ab526a67ab3dc57e37684a10b3a971ca21397"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "37818e4c68fc9f34a353a20006960263eec89b64d20cec9e257d4b94fab41d06"
