@@ -15,12 +15,12 @@ class Hledger < Formula
   end
 
   bottle do
-    manifest_sha256 "4323ba22f1fb0847d9cc3c221dea314e7e3f1dc8f5991524304447c55c61529e"
-    sha256 cellar: :any, arm64_golden_gate: "ba3ad0462e19163264ec1010700780caf37f2a42c4f5d6cbaaed117a7cb11d62"
-    sha256 cellar: :any, arm64_tahoe:       "ea47c10d8e238e89447ee0e1341952f8ddfda6247cbe24edfac1064287d440c2"
-    sha256 cellar: :any, arm64_sequoia:     "d95c27e6766cb690e29babb8a6b53234adb37029012d416fe1b32adb888d6722"
-    sha256 cellar: :any, arm64_linux:       "816820a47a7e55393e502257ed9d4ae95180f69b810b3aaa73c318a405ffb01b"
-    sha256 cellar: :any, x86_64_linux:      "943803dda3732012a2e2469bf90b796564370fab61dd30a95175503486cffa98"
+    manifest_sha256 "bf77e236153ebd28e1e43b2100490f09cf766f8f13cf62dd3a18330230ded168"
+    sha256 cellar: :any, arm64_golden_gate: "1386f0e3f22dd2ff0d9165f75434aea8297d2d99a388c2217a74d095228ed415"
+    sha256 cellar: :any, arm64_tahoe:       "3a4b5832b1994d2613400d9f1d53e3f2791943732e54d79800a6475bde58f91e"
+    sha256 cellar: :any, arm64_sequoia:     "68e123a919aa80d8357985c584ba44f6da2c7b8b57f5a7f228e1269ea494cb95"
+    sha256 cellar: :any, arm64_linux:       "8f50c02fe296a75928b8d13823d9a3ad790e1557b3b7b5742e49e1bbf486b252"
+    sha256 cellar: :any, x86_64_linux:      "98b4df58121c8197b2257749f62023477e3c36b224dd14619d2cfbeaff980652"
   end
 
   depends_on "ghc" => :build
