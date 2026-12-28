@@ -12,12 +12,12 @@ class DarklineCli < Formula
   end
 
   bottle do
-    manifest_sha256 "89060ff2e81397fcef4d8a9ed2f5a8573228011fd61b844795744b4f2cfa955f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f8186181e614f75b4d34df8b3e79d1bb538a8ba5f1cf4ead1ac1d6237f0161c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44ad68d2fb057fd1ccd9b7426f14cef27ba1554c33266127e12678ccebe6e0cf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6c0eb1ec21325198531f52e955b676a8ac3afefc5009d3fdd96c028b76f04e1"
-    sha256 cellar: :any,                 arm64_linux:       "a7086e4f5b9211fef6e05f57bd4b966dd32eeaf4cc7b8e3befbf582e6043a68b"
-    sha256 cellar: :any,                 x86_64_linux:      "233ad2e06ebf3b6a59d72e671b21a1b09021207839a85de590255d999f16b549"
+    manifest_sha256 "96f438a0f1b264e0f2b2447e6fd7aaca4abfb67acac2efcc68b618c7e7cf611f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "15d04dbbfb680845914b7e32ea13b11d97e11d9224a5bafdef2ed06f7501058d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "df78d034adb7d1bb0f089055932268062e2feb59d2fc274efe5b146356dbb16a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "950701135a600ddfd6e0a83db84c495d7607bfe0e6381d4d6d8c324e01c68099"
+    sha256 cellar: :any,                 arm64_linux:       "5a089b8a5f5cb8d72680040ebc04404b6057462d2e62ba1c5dda88d7c03335ff"
+    sha256 cellar: :any,                 x86_64_linux:      "df594d7fbd208bd52a42caa25dde168c0dddcab08263ff7cc70787d74c5623bb"
   end
 
   depends_on "rust" => :build
