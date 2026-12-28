@@ -1,8 +1,8 @@
 class Mawk < Formula
   desc "Interpreter for the AWK Programming Language"
   homepage "https://invisible-island.net/mawk/"
-  url "https://invisible-mirror.net/archives/mawk/mawk-1.3.4-20260302.tgz"
-  sha256 "e2c08a77d0a84a01f9be454d1ca3872d4f103f9ada683d075198b0c6e965633d"
+  url "https://invisible-mirror.net/archives/mawk/mawk-1.3.4-20261228.tgz"
+  sha256 "3108166074ea57b12e9534b51630cb69783d1c86980c0fe9dea95bf9c779365f"
   license "GPL-2.0-only"
 
   livecheck do
