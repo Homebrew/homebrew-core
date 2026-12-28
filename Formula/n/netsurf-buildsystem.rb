@@ -13,9 +13,8 @@ class NetsurfBuildsystem < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "db386c5448e886fa592c2e4902ba60cd90e9b75e158aadb3df0560502b701fa2"
-    sha256 cellar: :any_skip_relocation, all: "7698443194711b12a21395fe67c378a2d9cb323ace8f590cfeb79ff730c2ed98"
+    manifest_sha256 "cb08db6c918ab8a9558953221c25feec252e3c327be375ae53212b0f3be9f2b3"
+    sha256 cellar: :any_skip_relocation, all: "389001627d6369304fc082fbd32d694f7dc7dae188ba54f32df7580c926dcc5a"
   end
 
   deny_network_access!
