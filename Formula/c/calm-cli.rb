@@ -6,8 +6,8 @@ class CalmCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "e7a1467276dcbaf8fcd1038118dedfdb37c4ba4e390e17832a4cfb4c7abbebde"
-    sha256 cellar: :any_skip_relocation, all: "48c006de0991c1f65366897ce9bad906224fec65ee914e3d381a73011efcf435"
+    manifest_sha256 "6c39392df8538c95196afee125ad441de98cc83a60c2cfcaf080ce48572d6f72"
+    sha256 cellar: :any_skip_relocation, all: "286aab4676a76635070c17ec24249dab834838ffa8b41a663beded0e20c4d8fe"
   end
 
   depends_on "node"
