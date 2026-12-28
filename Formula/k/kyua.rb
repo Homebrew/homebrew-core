@@ -1,8 +1,8 @@
 class Kyua < Formula
   desc "Testing framework for infrastructure software"
   homepage "https://github.com/freebsd/kyua"
-  url "https://github.com/freebsd/kyua/releases/download/kyua-0.16.0/kyua-0.16.0.tar.gz"
-  sha256 "5f9ba0f070cd357dbc4371585c3b7533bd95da4a7a2436fd1e09f6d15ce19bf1"
+  url "https://github.com/freebsd/kyua/releases/download/kyua-0.16.1/kyua-0.16.1.tar.gz"
+  sha256 "d2a38b6d74619b622556a89f4d2a716172e26e9eaef8dbaee1ef878d5d6c1851"
   license "BSD-3-Clause"
   head "https://github.com/freebsd/kyua.git", branch: "master"
 
