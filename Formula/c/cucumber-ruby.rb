@@ -4,6 +4,7 @@ class CucumberRuby < Formula
   url "https://github.com/cucumber/cucumber-ruby/archive/refs/tags/v12.0.1.tar.gz"
   sha256 "ebac70bfd680cff836f93586d9ced050197a71f7e67638a9401ccf41f5be2ce9"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
