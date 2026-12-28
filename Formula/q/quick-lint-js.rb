@@ -4,16 +4,16 @@ class QuickLintJs < Formula
   url "https://c.quick-lint-js.com/releases/3.2.0/source/quick-lint-js-3.2.0.tar.gz"
   sha256 "f17b39726622637946136076c406e89d3a98ae363d5e3c2a93ab1139bf0e828d"
   license "GPL-3.0-or-later"
-  revision 17
+  revision 18
   head "https://github.com/quick-lint/quick-lint-js.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e6cc2d925e3dae2bfc3b55e36031a70270466913a26604b41acac3043f802675"
-    sha256 cellar: :any, arm64_golden_gate: "23f697e6bd79074957c8f3348b5561218a7441d8747c106bb79d132ee1e58f2a"
-    sha256 cellar: :any, arm64_tahoe:       "c9a8a77efbe6dd95f1556d137d2142106604f4de1935c1cb80fa3ce81b9034f5"
-    sha256 cellar: :any, arm64_sequoia:     "20ca0b3d6e4fcb841512be1c2494e1eb2a0edb533ee6484c566dbde44ffaf9ac"
-    sha256 cellar: :any, arm64_linux:       "e4d6e4b46f7ed3b8e70126f8dedb2e12b5bd6544c7e4f5dc64a681fb792d51a6"
-    sha256 cellar: :any, x86_64_linux:      "5159690dd5f1361ffbb5a15e4942cceb8916093af0dbf862aeb45cabc7ac79d0"
+    manifest_sha256 "b2f1b26407e2021aa9685193dd40e536eed6d1315fcfb8a4895458a93821e7e4"
+    sha256 cellar: :any, arm64_golden_gate: "593998968e4e5e26a85eb6266269f87579b15c653a662eab5b313dbb8d7afe62"
+    sha256 cellar: :any, arm64_tahoe:       "147b6e7b84d97ef93f84982cabd63a72b9b1ace29dbb86ebbe1bdcfa9cc169f8"
+    sha256 cellar: :any, arm64_sequoia:     "c8d1416e15599df1374656b8de77af79c4fbf6656513ed7578e22840e75abaed"
+    sha256 cellar: :any, arm64_linux:       "ff5c59c92976a611e505bc73b3ed14ea6a8f5ed2a96ef9bc4c8543edc1c8c82e"
+    sha256 cellar: :any, x86_64_linux:      "5310b84749f4af6d26c2c74d93562b8f8d9873761e5abf6cb5bafaf877046398"
   end
 
   deprecate! date: "2026-10-29", because: :repo_archived

@@ -4,7 +4,7 @@ class Node < Formula
   url "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"
   sha256 "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7"
   license "MIT"
-  revision 2
+  revision 3
   compatibility_version 1
   head "https://github.com/nodejs/node.git", branch: "main"
 
@@ -14,12 +14,12 @@ class Node < Formula
   end
 
   bottle do
-    manifest_sha256 "17ef37c9369611ad67c81199f72c6bb9d8d7f203563a2270d345e1eb9abc87e1"
-    sha256 arm64_golden_gate: "375314eaff0c847c13dda93da0d78d9fd00a593af481ab210e6355363fb3dd25"
-    sha256 arm64_tahoe:       "b4223852130a1d79818cfd51147bccce58a746aa8680478affaca57a8727c6f2"
-    sha256 arm64_sequoia:     "5793df029f8e03dded1c43a58ff3f2ead09852f7317859b4e754d14917c0a550"
-    sha256 arm64_linux:       "e9bb6ffec5d7fc452cfb27f2cc988214339048d5ae461817a411c4f50f2f7d14"
-    sha256 x86_64_linux:      "9f416e33d669c109053931fbb0df9b6e0b4f01073f18b4c26f4be5ff8212ead7"
+    manifest_sha256 "0e207befb9ca2bbec0900bb1f1ef62b2f29a438ec47e30715b0ca7a020557d7f"
+    sha256 arm64_golden_gate: "d419a73e31c4484ece35795dbf3d5c1fd983d36f0da14eab092298712e54dc04"
+    sha256 arm64_tahoe:       "e41291163ab2000af16a4699573f148ee66f2aa901fa72b0607c5222d23a06e8"
+    sha256 arm64_sequoia:     "cf4cae0c721cfe3c475fd53c0ee1563ff77540683d87bcaa49b3e4f9b2e46e07"
+    sha256 arm64_linux:       "866479fc3a8a51c30e59bde064d4160f29022f82e4a3fc5106ad9a9d78cdea96"
+    sha256 x86_64_linux:      "b0af37fa6fc8d9d35b6d4e2e3d96ba3c44bb270b1576c68abcc45b6f32392c1f"
   end
 
   depends_on "highway" => :build
