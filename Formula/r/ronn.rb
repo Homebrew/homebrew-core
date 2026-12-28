@@ -4,7 +4,7 @@ class Ronn < Formula
   url "https://github.com/rtomayko/ronn/archive/refs/tags/0.7.3.tar.gz"
   sha256 "808aa6668f636ce03abba99c53c2005cef559a5099f6b40bf2c7aad8e273acb4"
   license "MIT"
-  revision 5
+  revision 6
   compatibility_version 1
 
   livecheck do
@@ -23,7 +23,7 @@ class Ronn < Formula
   end
 
   depends_on "groff" => :test
-  depends_on "ruby"
+  depends_on "ruby@4.0" # hpricot does not build with Ruby 4.1
 
   on_linux do
     depends_on "util-linux" => :test # for `col`
