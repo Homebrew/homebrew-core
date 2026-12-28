@@ -8,6 +8,7 @@ class Qtimageformats < Formula
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
+  revision 1
   compatibility_version 1
   head "https://code.qt.io/qt/qtimageformats.git", branch: "dev"
 
@@ -34,6 +35,7 @@ class Qtimageformats < Formula
 
   on_linux do
     depends_on "jasper"
+    depends_on "libglvnd"
   end
 
   deny_network_access!
