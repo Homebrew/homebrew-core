@@ -46,8 +46,8 @@ class Mpfi < Formula
 
     system ENV.cc, "test.c", "-o", "test",
                    "-L#{lib}", "-lmpfi",
-                   "-L#{Formula["mpfr"].lib}", "-lmpfr",
-                   "-L#{Formula["gmp"].lib}", "-lgmp"
+                   "-L#{formula_opt_lib("mpfr")}", "-lmpfr",
+                   "-L#{formula_opt_lib("gmp")}", "-lgmp"
     system "./test"
   end
 end
