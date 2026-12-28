@@ -1,8 +1,8 @@
 class Lychee < Formula
   desc "Fast, async, resource-friendly link checker"
   homepage "https://lychee.cli.rs/"
-  url "https://github.com/lycheeverse/lychee/archive/refs/tags/lychee-v0.24.2.tar.gz"
-  sha256 "62687c0a84ceec76d17e30e494dcf8e65c7099a2e24a6a521a41854b8eb3759d"
+  url "https://github.com/lycheeverse/lychee/archive/refs/tags/lychee-v0.25.0.tar.gz"
+  sha256 "2f14efc086a63bb71f0b40be9d6d9d0abf78e2d7f20dca39ba031ac0045d430d"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/lycheeverse/lychee.git", branch: "master"
 
