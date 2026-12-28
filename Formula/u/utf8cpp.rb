@@ -1,8 +1,8 @@
 class Utf8cpp < Formula
   desc "UTF-8 with C++ in a Portable Way"
   homepage "https://github.com/nemtrif/utfcpp"
-  url "https://github.com/nemtrif/utfcpp/archive/refs/tags/v5.0.1.tar.gz"
-  sha256 "e9f2bf7fa5f6a0729cbdb9084658951a05016962c223924b956b1f0f1f607942"
+  url "https://github.com/nemtrif/utfcpp/archive/refs/tags/v5.0.2.tar.gz"
+  sha256 "604220addebc0728d1b63b5c9669a8eaadecfc9a87dd2fb1766d90328cd634e8"
   license "BSL-1.0"
   version_scheme 1
   compatibility_version 1
@@ -13,6 +13,14 @@ class Utf8cpp < Formula
   end
 
   depends_on "cmake" => [:build, :test]
+
+  # Fix version reported by CMake
+  patch do
+    url "https://github.com/nemtrif/utfcpp/commit/11bfd2710f2d420a639cd0214b1a879f7d1443e9.patch?full_index=1"
+    sha256 "21499e228cd666f5966f575bdb14ac27a669df368e4a0526a29c374f16f57860"
+    type :unofficial
+    resolves "https://github.com/nemtrif/utfcpp/pull/156"
+  end
 
   deny_network_access!
 
