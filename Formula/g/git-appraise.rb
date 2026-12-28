@@ -29,6 +29,9 @@ class GitAppraise < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "1c1748a7102d5350cf74a90a05706b2a8d6fc6fcc90cce7e823856c183ad4e46"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_archived
+  disable! date: "2027-12-27", because: :repo_archived
+
   depends_on "go" => :build
 
   deny_network_access!
