@@ -1,8 +1,8 @@
 class NetsurfBuildsystem < Formula
   desc "Makefiles shared by NetSurf projects"
   homepage "https://www.netsurf-browser.org/"
-  url "https://download.netsurf-browser.org/libs/releases/buildsystem-1.10.tar.gz"
-  sha256 "3d3e39d569e44677c4b179129bde614c65798e2b3e6253160239d1fd6eae4d79"
+  url "https://download.netsurf-browser.org/libs/releases/buildsystem-1.11.tar.gz"
+  sha256 "966fca7ec1a27b471dd1ae691d9a2b46f87e61ac9b5b75e58c0116883a8de7b7"
   license "MIT"
   compatibility_version 1
   head "git://git.netsurf-browser.org/buildsystem.git", branch: "master"
