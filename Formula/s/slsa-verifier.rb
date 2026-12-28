@@ -26,6 +26,9 @@ class SlsaVerifier < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "e588593813873d0d0c768d1e85c38db2e6e1871cc567950fd7a2e053b4706841"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_archived
+  disable! date: "2027-12-27", because: :repo_archived
+
   depends_on "go" => :build
 
   deny_network_access!
