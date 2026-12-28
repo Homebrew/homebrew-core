@@ -7,12 +7,12 @@ class Duckscript < Formula
   head "https://github.com/sagiegurari/duckscript.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0bf46f39cbcc9fef529a75b30e2b7b9e9c1b95c648d429d8c5700be282423e67"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f4d49c5b02800d88d10793bb979280ef5df2891492aceb543294b7f9b034040d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cb6a35e50985a9ffd8c5ac32bfc10c6bf5bf684b86fcf963d8461d127a3b80da"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2b39c703fbce70aefe10380610c11f8d86374620cfadf84d8bd581f9143c06f"
-    sha256 cellar: :any,                 arm64_linux:       "03942cb4d913710cbbfa25187a247978fbf9cc9ead348c331100bf59ac08a1e5"
-    sha256 cellar: :any,                 x86_64_linux:      "fa0e62817b471c7f3c2ec7577edd32ae641cee4bc755fca4843090506db7131b"
+    manifest_sha256 "c18791a120e7cf483d6bfc33e0638d1eb3c6e81c8e4f55c986d3b7bef9678614"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "79b33d77fdafd7201b52b8b7e837f9f27e41234759e05e98da23bd2f2ef07970"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4ed37d2fb09cfb893e64011d3c9f653890ba5c07fcc1f2b9dcdb31a81aa9e3ee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80c557ef67687acdd61213e51f6e9e46025b3c3a0c93ab019cc294238cc89a18"
+    sha256 cellar: :any,                 arm64_linux:       "f486a51c2cf63b9422a4c5f372d53181554a6d8375ae36d673a97e4e6f2204c2"
+    sha256 cellar: :any,                 x86_64_linux:      "b81ad832ea0142a09dd8b50d3f00480c9153485dde03416d6b68ca96d779236b"
   end
 
   depends_on "pkgconf" => :build
