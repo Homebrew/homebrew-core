@@ -4,6 +4,7 @@ class Haiti < Formula
   url "https://github.com/noraj/haiti/archive/refs/tags/v4.0.0.tar.gz"
   sha256 "505ae91562ad8c21e31874b77c0000fc8bf649aaf031a05b15aaa92124f2ddf2"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "6ee977adffbe6e3e5915bd93d16c6177d6cb7082fae7d013c1e6159a4c0a0c69"
@@ -17,7 +18,7 @@ class Haiti < Formula
   end
 
   depends_on "rust" => :build # for commonmarker
-  depends_on "ruby"
+  depends_on "ruby@4.0" # commonmarker 2.10.0 does not build with Ruby 4.1
 
   uses_from_macos "llvm" # for libclang
 
