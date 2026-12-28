@@ -30,11 +30,7 @@ class Xcsift < Formula
   def install
     inreplace "Sources/xcsift/main.swift", "VERSION_PLACEHOLDER", version.to_s
 
-    # Swift Build bypasses our compiler and linker shims, so use the native build system.
-    args = %w[--build-system native]
-    args += %w[--static-swift-stdlib -Xswiftc -use-ld=ld] if OS.linux?
-
-    system "swift", "build", *args, *std_swift_args
+    system "swift", "build", *std_swift_args
     bin.install ".build/release/xcsift"
   end
 
