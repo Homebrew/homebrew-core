@@ -8,12 +8,12 @@ class Maturin < Formula
   head "https://github.com/PyO3/maturin.git", branch: "main"
 
   bottle do
-    manifest_sha256 "392ba1bcfe2d4a74d56a98b464ead55a2d613d8fd0b061ae0544dd8cd30bb0d7"
-    sha256 cellar: :any, arm64_golden_gate: "1056df5d7d3eda19cdde4a5c92acad21cd778a4684d7461bda44cedb15e6ce86"
-    sha256 cellar: :any, arm64_tahoe:       "01446d8a4e37ee355ca06fb6e68be14fd076c3d861cf5eaa7a55b26c5c31ef09"
-    sha256 cellar: :any, arm64_sequoia:     "2800e0659a82d4619617627ae56f54e12eed90cf327e5aa21e5d3578d52486f3"
-    sha256 cellar: :any, arm64_linux:       "bf3175cb3b94f3614793772655b7a0c1e4d49b22473824c7c9320d57b8df7dac"
-    sha256 cellar: :any, x86_64_linux:      "ce9285706fb8c0615320c55de8a9bfa83e55414c1d648c003dbeecf467e0b7fc"
+    manifest_sha256 "da929912892d47842067abceb3cac55d4e9df3ac8b0b6d061e7a9c7ab9252bca"
+    sha256 cellar: :any, arm64_golden_gate: "8b8384e2e1ae2703c67b298d45541cac6808a737818cf6bad5af3e857ce188c6"
+    sha256 cellar: :any, arm64_tahoe:       "75d3f72909c0c690a8a0f7928351502cefe199cd51af392fdb998cba35e5c014"
+    sha256 cellar: :any, arm64_sequoia:     "4fe3a2d00ba93678f2b1fd81e2b585f6f11c4183c3c90faa34cf27dac4408ff3"
+    sha256 cellar: :any, arm64_linux:       "83dc0ef8c9e46a066aba89bd60ffd073c37a18dda644706214efd141acd5741a"
+    sha256 cellar: :any, x86_64_linux:      "c3c254382c8e69bdacbf367e14fbb71f55b5243db1ad145ee31ead39359c9b9e"
   end
 
   depends_on "pkgconf" => :build
