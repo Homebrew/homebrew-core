@@ -16,12 +16,12 @@ class Micromamba < Formula
   end
 
   bottle do
-    manifest_sha256 "ac647cd7a4dd7816e9c0f49c9e741fbb9fcbd34fe391f1addabab9cad172f804"
-    sha256 cellar: :any, arm64_golden_gate: "6bcaeefa04403e1199733954ee0346f71fe3717bf77095c503719f97a77296c1"
-    sha256 cellar: :any, arm64_tahoe:       "4bba1eeb55f31dd893c951c7332ef884cea4e6b87542ed34b2dc9e77e3a5ad73"
-    sha256 cellar: :any, arm64_sequoia:     "75e3d1e7340231e416b378a0b24323453ea88691363b21ad4fdb43bf1b2b279b"
-    sha256 cellar: :any, arm64_linux:       "9e7a926e322ed614fd22fa336eee872d87c821392eb023870bdf78f293bd46cc"
-    sha256 cellar: :any, x86_64_linux:      "b88cd116f7e13ac992311ba44e0ae495edd033175f0ff411d74c78ad3de3532c"
+    manifest_sha256 "f45ff0ca2f77070f96e13cb4a2b8aa3be649fb7290c4234829ad76a62468ce82"
+    sha256 cellar: :any, arm64_golden_gate: "0484fe4771359f4ab336b8dcc3b5c093cd349f9a476c7d0ee282b3ff5caa6c45"
+    sha256 cellar: :any, arm64_tahoe:       "33b1c3300bdbd8bc1ac7c11d1a04641df263dda2c2f77da1382cd40b4c486d9c"
+    sha256 cellar: :any, arm64_sequoia:     "5996dcb505f467464647bbe830c51a9319b190e4550909aef552bdc82c30c482"
+    sha256 cellar: :any, arm64_linux:       "78575e3c67ce4e8f8edf337fe01d17aea6be88d64f653d584341b750e19a0d5a"
+    sha256 cellar: :any, x86_64_linux:      "9009569a452759694926b55b8ccf294ca171cb5fbd4ce25f107b357830079f7b"
   end
 
   depends_on "cli11" => :build
