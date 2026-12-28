@@ -1,0 +1,14 @@
+Formula/l/lla.rb
+  h_9df9c32c3f321d 4-5,56,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c0b2cfb195e2c914860f67ff7bc355cd95544cf6",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
