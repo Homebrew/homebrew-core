@@ -12,10 +12,10 @@ class OpensshSkProvider < Formula
   end
 
   bottle do
-    manifest_sha256 "c410f64916ff97ea0132a8e61487614b4b0364514fb83fe2e5a0aa252d681c15"
-    sha256 cellar: :any, arm64_golden_gate: "f5f0656e1d28632f13bfb50f301fb50f9c136ad67b87f6019e52a3dcc38a6f7a"
-    sha256 cellar: :any, arm64_tahoe:       "f1538f9358742839330d30ef24ea2b09c68f845d9af9beab2f10ffdf12adbd1a"
-    sha256 cellar: :any, arm64_sequoia:     "fed576807104e97d1510209c4f8f824bd637c2bbdf2874d1a2569d67f1e75ddd"
+    manifest_sha256 "29d2f0898c2fb7d976ceae42bf724eee1974fa77592bf41cb121a8cefdb5b1d2"
+    sha256 cellar: :any, arm64_golden_gate: "de4ede9d9c8773f4ff7ba2edffb5e09ee98bf16f686995fbb2f10da5149adf2a"
+    sha256 cellar: :any, arm64_tahoe:       "2159b20993620da73092bdb8469137bae2be2c8b7a3f9132c9aec7fe8eaffcc5"
+    sha256 cellar: :any, arm64_sequoia:     "7fe7bbe825a2b4a9f289251c07edbd53450b12c29d324f62c62bf02f523dae89"
   end
 
   head do
