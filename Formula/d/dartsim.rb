@@ -11,12 +11,13 @@ class Dartsim < Formula
   end
 
   bottle do
-    manifest_sha256 "38b31926748911e97ccc023b4f157bb2f712ca7ebf38d8b04c0ded558f985306"
-    sha256               arm64_golden_gate: "2b3fa1dd6b334d11c077677a9ca84754eafea01c2b325ffccadad873aabb93ed"
-    sha256               arm64_tahoe:       "84b3f888650b8fa99550ee31060ed0966ea7543063876a133b397fbd477b0146"
-    sha256               arm64_sequoia:     "83bdb19a4415e68765ee26db4e514d6eb99634b29f551d677970f25b2b3e2ae1"
-    sha256               arm64_linux:       "ad5dd9b2c6dd80fc476314e4f380cade199322a35b0cb30582617a9401478db5"
-    sha256 cellar: :any, x86_64_linux:      "b0eb0200aa535200dbd24323bc230513a507af6b25d46b0f539369fbc057a898"
+    rebuild 1
+    manifest_sha256 "62fc9d357b14bcdf25d6bc9e63930def6eebc70c7ce424da363ba478627a3170"
+    sha256               arm64_golden_gate: "a8b9fd33b2c0cb139292c3dabd1817f08797ee8f8750fd2a68d91811d66e2774"
+    sha256               arm64_tahoe:       "0f6c7442f30cb410236bee0426c901c4be1036e0d09a1f64f34090b4df7c0bd4"
+    sha256               arm64_sequoia:     "a066e465c456ee67344fc35df45d04b686ef3c1f2821dda3dbf18a408026176d"
+    sha256               arm64_linux:       "6d7e19ac9ab30c3ac751a875dffc9313e3557605840adc08615ef6218d7c3991"
+    sha256 cellar: :any, x86_64_linux:      "9bb94f85747d38a697d87bc64278bd95b01285fec56a4bdc8bd9ca819b5af9c6"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -38,7 +39,7 @@ class Dartsim < Formula
   uses_from_macos "python" => :build
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
   end
 
   # Keep DART's bundled ImGui compatibility patches without downloading during CMake.
