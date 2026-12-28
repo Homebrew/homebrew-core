@@ -16,6 +16,13 @@ class OpenSceneGraph < Formula
       sha256 "d1e4e33b50ab006420417c7998d7e0d43d0349e6f407b5eb92a3fc6636523fbf"
       type :backport
     end
+
+    # Backport support for newer CMake
+    patch do
+      url "https://github.com/openscenegraph/OpenSceneGraph/commit/8cead3e3340e521726127e1c7aa802c1a37b6214.patch?full_index=1"
+      sha256 "1afca36250b56d6cd96f29ecab57cf534116104a03f84e223c54eb5a17493369"
+      type :backport
+    end
   end
 
   bottle do
@@ -31,14 +38,10 @@ class OpenSceneGraph < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "doxygen" => :build
-  depends_on "graphviz" => :build
   depends_on "pkgconf" => :build
 
   depends_on "fontconfig"
   depends_on "freetype"
-  depends_on "jpeg-turbo"
-  depends_on "sdl2-compat"
 
   uses_from_macos "curl"
 
@@ -46,12 +49,13 @@ class OpenSceneGraph < Formula
     depends_on "cairo"
     depends_on "giflib"
     depends_on "glib"
+    depends_on "jpeg-turbo"
+    depends_on "libglvnd"
     depends_on "libpng"
     depends_on "librsvg"
     depends_on "libx11"
     depends_on "libxinerama"
     depends_on "libxrandr"
-    depends_on "mesa"
     depends_on "zlib-ng-compat"
   end
 
@@ -59,26 +63,21 @@ class OpenSceneGraph < Formula
 
   def install
     args = %W[
-      -DBUILD_DOCUMENTATION=ON
       -DCMAKE_DISABLE_FIND_PACKAGE_FFmpeg=ON
       -DCMAKE_DISABLE_FIND_PACKAGE_GDAL=ON
       -DCMAKE_DISABLE_FIND_PACKAGE_Jasper=ON
       -DCMAKE_DISABLE_FIND_PACKAGE_OpenEXR=ON
       -DCMAKE_DISABLE_FIND_PACKAGE_SDL=ON
       -DCMAKE_DISABLE_FIND_PACKAGE_TIFF=ON
-      -DCMAKE_CXX_FLAGS=-Wno-error=narrowing
       -DCMAKE_INSTALL_RPATH=#{rpath}
-      -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     ]
 
     if OS.mac?
-      arch = Hardware::CPU.arm? ? "arm64" : "x86_64"
-
       # Adding RPATH to hide `brew linkage` failure. Not using CMAKE_INSTALL_RPATH
       # to preserve upstream RPATH handling and to only add RPATH to plugins
       args += %W[
         -DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,#{loader_path}/..
-        -DCMAKE_OSX_ARCHITECTURES=#{arch}
+        -DCMAKE_OSX_ARCHITECTURES=#{Hardware::CPU.arch}
         -DOSG_DEFAULT_IMAGE_PLUGIN_FOR_OSX=imageio
         -DOSG_WINDOWING_SYSTEM=Cocoa
       ]
@@ -86,10 +85,7 @@ class OpenSceneGraph < Formula
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
-    system "cmake", "--build", "build", "--target", "doc_openscenegraph"
     system "cmake", "--install", "build"
-
-    doc.install Dir["#{prefix}/doc/OpenSceneGraphReferenceDocs/*"]
   end
 
   test do
