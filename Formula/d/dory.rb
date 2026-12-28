@@ -4,6 +4,7 @@ class Dory < Formula
   url "https://github.com/FreedomBen/dory/archive/refs/tags/v1.2.0.tar.gz"
   sha256 "8c385d898aed2de82f7d0ab5c776561ffe801dd4b222a07e25e5837953355b81"
   license "MIT"
+  revision 1
 
   bottle do
     rebuild 1
