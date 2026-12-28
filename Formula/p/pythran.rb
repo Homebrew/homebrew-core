@@ -89,7 +89,7 @@ class Pythran < Formula
 
     # Test OpenBLAS is correctly linked
     require "utils/linkage"
-    openblas = Formula["openblas"].lib/shared_library("libblas")
+    openblas = formula_opt_lib("openblas")/shared_library("libblas")
     assert Utils.binary_linked_to_library?(testpath.glob("test.*.so").first, openblas), "Test not linked to OpenBLAS!"
 
     assert_equal <<~EOS, shell_output("#{python3} -c 'import test; print(test.b(3))'")
