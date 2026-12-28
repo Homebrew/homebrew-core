@@ -1,0 +1,15 @@
+Formula/lib/libkrunfw@5.rb
+  h_9df9c32c3f321d 76,84,86
+  h_9df9c32c3f321d 6-7,51-52,83,85,87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7aa56a80bfa686798c67703339bf45e3ce99f3d1",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
