@@ -4,6 +4,7 @@ class Krane < Formula
   url "https://rubygems.org/downloads/krane-3.9.2.gem"
   sha256 "64da5d6b80b25e401e1b9a9c4966f2045002948ca56b567df3b2ceb7a237d4d1"
   license "MIT"
+  revision 1
 
   bottle do
     rebuild 1
