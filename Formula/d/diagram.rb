@@ -7,16 +7,13 @@ class Diagram < Formula
   head "https://github.com/esimov/diagram.git", branch: "master"
 
   bottle do
-    manifest_sha256 "66c8724424476ac0425dcaffbc06b5fbf7d4916dc11e8700f16fc61f49e8897c"
-    sha256 arm64_golden_gate: "2a1972762a47b88c9f142e67a2dc36de8584acdd8a76f0291e93e3b5583c4fd0"
-    sha256 arm64_tahoe:       "3a77e7b6637b987d6391891b8810a495e7043b8311b2308acba17be9fb1763e5"
-    sha256 arm64_sequoia:     "7a4c9251da9103d6c7bf749ae76e30500e2298751c6743ff0ddb27fdb2203e08"
-    sha256 arm64_sonoma:      "0d6928b6450255451e2120814add95222db5add55282cc2f9477766b6cd4607f"
-    sha256 arm64_ventura:     "aea4fe2d174931f81ca241d51510b1d5dfbf4034e1cc77d9eb86646859450e05"
-    sha256 sonoma:            "9fdea25d43a0954d98c691c9b34bde4a0ab10a18e5b5b6d5fdfc1d1286c29e8c"
-    sha256 ventura:           "bfdfb5a4c9c981dceedc86608888e1e1a6100e0f98f2fe397d411485a3762ce4"
-    sha256 arm64_linux:       "8d40ae4f041e7e48859c91c4875605960d20ffa8de18b35953e9a783031d524f"
-    sha256 x86_64_linux:      "8ba93efdc8407ebd4f76c6f3a78aaf392e8a177035d48d740d4c9e3412bc8746"
+    rebuild 1
+    manifest_sha256 "a462a2a39ffc7cd73053a808b8ba11ba58826d820e1e2079966a13fac65b9383"
+    sha256 arm64_golden_gate: "bedb3bee7ec922d05f9789648fd17c21a1b943b47a2aad52bb4bf63ade778d12"
+    sha256 arm64_tahoe:       "18d212e827d8ce44a2de2ede7cd8ba9cce2c1815c6e8fe8f899a633c366b7a03"
+    sha256 arm64_sequoia:     "2ec31820af051c50cd7544f640325e9e5cb89c96cbd56ffdbf9ee247c74581b9"
+    sha256 arm64_linux:       "ffea4c190ba897292271e822819643593713418d0edf1d7ceb87055abf9d19da"
+    sha256 x86_64_linux:      "79485d0609c3ccff580fb81ab49f87e730dd8f6db3cbdf8913b69e6d5b7c9bf1"
   end
 
   depends_on "go" => :build
@@ -24,11 +21,11 @@ class Diagram < Formula
 
   on_linux do
     depends_on "vulkan-headers" => :build
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "libxcursor"
     depends_on "libxfixes"
     depends_on "libxkbcommon"
-    depends_on "mesa"
     depends_on "wayland"
   end
 
