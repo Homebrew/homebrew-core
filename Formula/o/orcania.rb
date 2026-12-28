@@ -23,6 +23,9 @@ class Orcania < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "fd436eb031d76eb857b159813bee79f30712400f420072ef8b57476b3ff26851"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_archived
+  disable! date: "2027-12-27", because: :repo_archived
+
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
 

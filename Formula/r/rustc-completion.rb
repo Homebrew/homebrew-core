@@ -23,6 +23,9 @@ class RustcCompletion < Formula
     sha256 cellar: :any_skip_relocation, all: "25c56cce81d2dbed3850ae8bcfc984a605ce5e734bacb82aefece825e896b9db"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_removed
+  disable! date: "2027-12-27", because: :repo_removed
+
   deny_network_access!
 
   def install

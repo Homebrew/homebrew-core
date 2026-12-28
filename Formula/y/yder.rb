@@ -23,6 +23,9 @@ class Yder < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "c1b907e430a7ac5a0b6c610655f0254943c3c3f4b0e1a31e59bb787223d4872b"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_archived
+  disable! date: "2027-12-27", because: :repo_archived
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "orcania"

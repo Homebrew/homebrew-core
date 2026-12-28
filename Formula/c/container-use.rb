@@ -17,6 +17,9 @@ class ContainerUse < Formula
     sha256 cellar: :any,                 x86_64_linux:      "7f071936a8825c76f0d343aaa8990f5aab48e2f7450d0938a3c8ac4ba5dce503"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_archived
+  disable! date: "2027-12-27", because: :repo_archived
+
   depends_on "go" => :build
 
   deny_network_access!
