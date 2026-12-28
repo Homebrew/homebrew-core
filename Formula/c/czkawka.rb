@@ -30,8 +30,6 @@ class Czkawka < Formula
   depends_on "pkgconf"
   depends_on "webp-pixbuf-loader"
 
-  uses_from_macos "bzip2"
-
   on_macos do
     depends_on "gettext"
     depends_on "graphene"
