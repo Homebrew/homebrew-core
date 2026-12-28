@@ -1,0 +1,14 @@
+Formula/i/icann-rdap.rb
+  h_9df9c32c3f321d 19-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6d1e3e32f5fe1967fa863c94f0887a9922a17205",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
