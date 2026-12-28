@@ -1,8 +1,8 @@
 class Duckscript < Formula
   desc "Simple, extendable and embeddable scripting language"
   homepage "https://sagiegurari.github.io/duckscript"
-  url "https://github.com/sagiegurari/duckscript/archive/refs/tags/0.11.1.tar.gz"
-  sha256 "2e23b16359fb9b2c521f0bd250f6eb754bcb8ef40a7f8bf8076f87387276032a"
+  url "https://github.com/sagiegurari/duckscript/archive/refs/tags/0.12.0.tar.gz"
+  sha256 "d9dec7fdb4cba46d4f3d88833c8735f32236ef6c0ba6f383b43ae3081016eb2d"
   license "Apache-2.0"
   head "https://github.com/sagiegurari/duckscript.git", branch: "master"
 
@@ -30,14 +30,6 @@ class Duckscript < Formula
   deny_network_access!
 
   def fetch
-    # Update to openssl 0.10.78 and openssl-sys 0.9.114 for minimum needed to use OpenSSL 4
-    if build.stable?
-      openssl_sys_version = File.read("Cargo.lock")[/name = "openssl-sys"\nversion = "(\d+(?:\.\d+)+)/i, 1]
-      odie "Remove `cargo update` workaround!" if Version.new("0.9.114") <= openssl_sys_version
-    end
-    system "cargo", "update", "openssl-sys", "--precise", "0.9.114"
-    system "cargo", "update", "openssl", "--precise", "0.10.78"
-
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
