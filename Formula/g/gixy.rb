@@ -3,17 +3,17 @@ class Gixy < Formula
 
   desc "NGINX configuration static analyzer focused on security"
   homepage "https://gixy.getpagespeed.com/"
-  url "https://files.pythonhosted.org/packages/97/5c/a736f0c167fde94217a177078aa8e15abe5bd568b950b75e659cb37f3e08/gixy_ng-0.2.71.tar.gz"
-  sha256 "66ef691f6af31b3d041aeba3817940c52faabfcb9eef186519a216ec3263ed4d"
+  url "https://files.pythonhosted.org/packages/22/3b/1e6ea68e8a48305587e9e468e5e784d2dcb627ec8146bd912eb2d5f1eca5/gixy_ng-0.2.72.tar.gz"
+  sha256 "94be9722c2c500bd84a3a84b1380ae872b9a776d43a6c1507267c25c2e0c0e6c"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "77880c03b2f0db69453363834ec642fdee26a992fb0e1f16dc27eab0374cb57e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "edd7a532deca6de737f118d2924c581e35b9adb6aeaa56aa628ed2db87698d1d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98aa0ea4e1cb6c2e7e52d54284e4fc8df3740c705d3569b4ae081f2290e0efa8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "78f01576ab652c83dece36511de1125af68b6f9b0e0cce9676a2d9eb9c22a86d"
-    sha256 cellar: :any,                 arm64_linux:       "365322467150107c963c8e92fef04bde9e30b6bcb16339fea4a62aef03cb9353"
-    sha256 cellar: :any,                 x86_64_linux:      "20fa3c693015e9801d00093d3fa6fbd5d86c6094cf63f8d04b7469933609939d"
+    manifest_sha256 "aeff28517b694b3e732366cc502131d61246a3cd9db772c67c40eaac9cb768ed"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f430ca3dbc38a9c8359fadd7a8bf64daf18a1e61a5b537883913601eae8d5221"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1d5f80a45cecd11d575cd4701cb3960e94155882d4f97a9a007f35c5fabd9035"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9dbc7aad03ce3cc7dccaea7f0c6f9b2f061d924917f60eef8171911dba737788"
+    sha256 cellar: :any,                 arm64_linux:       "67d32c053556c650914c58210ddabbbb910ce6a6b1178255a898f27fddedf57a"
+    sha256 cellar: :any,                 x86_64_linux:      "a12489a301f723a9067902223eca1ee14a43e51ce656f5b6f0610116ba2d1fd0"
   end
 
   depends_on "python@3.15"
