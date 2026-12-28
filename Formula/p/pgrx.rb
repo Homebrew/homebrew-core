@@ -17,10 +17,6 @@ class Pgrx < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => [:build, :test]
 
-  on_linux do
-    depends_on "openssl@4"
-  end
-
   deny_network_access!
 
   def fetch
