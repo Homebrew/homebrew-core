@@ -1,8 +1,8 @@
 class McpPublisher < Formula
   desc "Publisher CLI tool for the Official Model Context Protocol (MCP) Registry"
   homepage "https://github.com/modelcontextprotocol/registry"
-  url "https://github.com/modelcontextprotocol/registry/archive/refs/tags/v1.8.46.tar.gz"
-  sha256 "640a6ddce47dff770e4f6ab753ce67651cc88c45d902fdf4a8655135b8be8538"
+  url "https://github.com/modelcontextprotocol/registry/archive/refs/tags/v1.8.47.tar.gz"
+  sha256 "f505f3015a12d978a4ba3d4b9e9c703e0f8dbf701a52bee0d229e3aa29bccd21"
   license "MIT"
   head "https://github.com/modelcontextprotocol/registry.git", branch: "main"
 
