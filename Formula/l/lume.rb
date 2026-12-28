@@ -1,8 +1,8 @@
 class Lume < Formula
   desc "Create and manage Apple Silicon-native virtual machines"
   homepage "https://cua.ai"
-  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.11.8.tar.gz"
-  sha256 "446af9d2c29b0960f7ee79951466d57ef432a55802b5b85a30e968fea22ee04e"
+  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.11.11.tar.gz"
+  sha256 "f479bc49cc3f62d83f6124ee81889230b529963411f70ae635174b8271e02876"
   license "MIT"
   version_scheme 2
   head "https://github.com/trycua/cua.git", branch: "main"
@@ -66,11 +66,14 @@ class Lume < Formula
     assert_match "No virtual machines found", shell_output("#{bin}/lume ls")
 
     # Test management HTTP server
+    ENV["LUME_HOME"] = testpath # for `server.token`
     port = free_port
     with_test_process(bin/"lume", "serve", "--port", port.to_s) do
       sleep 5
+      token = (testpath/"server.token").read.chomp
       # Serves 404 Not found if no machines created
-      assert_match %r{^HTTP/\d(.\d)? (200|404)}, shell_output("curl -si localhost:#{port}/lume").lines.first
+      assert_match %r{^HTTP/\d(.\d)? (200|404)},
+                   shell_output("curl -si -H 'Authorization: Bearer #{token}' localhost:#{port}/lume").lines.first
     end
   end
 end
