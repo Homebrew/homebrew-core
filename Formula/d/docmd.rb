@@ -1,8 +1,8 @@
 class Docmd < Formula
   desc "Minimal Markdown documentation generator"
   homepage "https://docmd.io"
-  url "https://registry.npmjs.org/@docmd/core/-/core-0.11.0.tgz"
-  sha256 "ad737e6d63c43d38d9c5688a65e6310c92882397575252b11128209d2c4188c9"
+  url "https://registry.npmjs.org/@docmd/core/-/core-0.11.2.tgz"
+  sha256 "0beb04a711d9023cfff543375860ed6770cfd3938d4eb9ae492397c9c4452285"
   license "MIT"
 
   bottle do
