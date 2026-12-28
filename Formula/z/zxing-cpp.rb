@@ -1,8 +1,8 @@
 class ZxingCpp < Formula
   desc "Multi-format barcode image processing library written in C++"
   homepage "https://github.com/zxing-cpp/zxing-cpp"
-  url "https://github.com/zxing-cpp/zxing-cpp/releases/download/v3.2.2/zxing-cpp-3.2.2.tar.gz"
-  sha256 "b862b3207e482f9259be0f9bde70c009e632969d0caf35807143c80153182dfb"
+  url "https://github.com/zxing-cpp/zxing-cpp/releases/download/v3.2.3/zxing-cpp-3.2.3.tar.gz"
+  sha256 "9942cf0a8fafe2c706017cd7a98eaf861852cc51c7d6fc813a15c7ea07265e69"
   license "Apache-2.0"
   head "https://github.com/zxing-cpp/zxing-cpp.git", branch: "master"
 
