@@ -3,18 +3,18 @@ class Gptme < Formula
 
   desc "AI assistant in your terminal"
   homepage "https://gptme.org/docs/"
-  url "https://files.pythonhosted.org/packages/6a/f0/9cf833ca4ba7a7e4b619507e22daec3763c150cbad8c900c6beacb43b1e9/gptme-0.41.0.tar.gz"
-  sha256 "bcca6ecccb1af88debcc6ed893ab005cace2c08441028ad95cef386f5bfd8b52"
+  url "https://files.pythonhosted.org/packages/6e/cd/addee252a5fa5b5d29c89b5a08deaef31bc5a0f1017b5dff1712644671bf/gptme-0.41.1.tar.gz"
+  sha256 "0232d7175d8cfa61ee3509203f4cd25ed6c1d7c74de91e0c3b87abb6112a28a4"
   license "MIT"
   head "https://github.com/ErikBjare/gptme.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3305f7187b30a373679d8464dd3a64803c8deb8bf7ca2859dc1428399cc8e41f"
-    sha256 cellar: :any, arm64_golden_gate: "d462254f749da22becab13bcbf8378fc14a1dc408b5490cb97bc5cd744b14572"
-    sha256 cellar: :any, arm64_tahoe:       "f4e1d3ef5911b21c35d4defeab29cd8c1d0f0f7dcdb926a6125cc315efe16c11"
-    sha256 cellar: :any, arm64_sequoia:     "7304498e37caa25803f3e582b4a3af1106d843731c312e5d49c0b1687705115b"
-    sha256 cellar: :any, arm64_linux:       "cea5cef51a2c14b9d6286b031b524b5bd1105b9a790b806b406eedc5dc7f9625"
-    sha256 cellar: :any, x86_64_linux:      "9ae2d9404e25603d7cae941f6c155bf14007a4579314d932dd789fc1963086ad"
+    manifest_sha256 "8fb65896314cd33b2f71863a149bd91b801bfa8ef909ddee93cd8236ba811070"
+    sha256 cellar: :any, arm64_golden_gate: "e010523d5ab8957d05ac810a21449932cb023544803f8258b7b33764c279d9c7"
+    sha256 cellar: :any, arm64_tahoe:       "c7036d9aef06a0ab8ca38e56738e4c5502955fa7821d5afeb7de75cdae45827c"
+    sha256 cellar: :any, arm64_sequoia:     "ab4f3aa260b0afe0b185ee61a249dbe436c46a9d7f50195355e2ee60c9e0bd92"
+    sha256 cellar: :any, arm64_linux:       "50e97a5c67b2c331f8bce95535e12e14eea6a8d83532e8d07d5a4d285ebcece9"
+    sha256 cellar: :any, x86_64_linux:      "0ec202830e74f1e5b1f160eee178d8fdbd79556b29525c417962d0a8448fc378"
   end
 
   depends_on "rust" => :build # for jitter
@@ -277,8 +277,8 @@ class Gptme < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/ea/c3/93184f4accc22cb9d081fc298483da4d2d8be22c546933b423d806fef0e5/regex-2026.12.25.tar.gz"
-    sha256 "2a8f5a70259819ff8c10f2065eb28219e9ae30b2faffd85282203d331636bc4f"
+    url "https://files.pythonhosted.org/packages/45/5d/783e6da8ba6a5b944434423fd853e1eef4ab5bcd645dc8b14db6e2d45ec5/regex-2026.12.28.tar.gz"
+    sha256 "41f106140bdecc9b7bda70c0cfd6ea45e3295ce283e45ca1e4b80788836841cf"
   end
 
   resource "requests" do
