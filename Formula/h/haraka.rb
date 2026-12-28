@@ -1,8 +1,8 @@
 class Haraka < Formula
   desc "Fast, highly extensible, and event driven SMTP server"
   homepage "https://haraka.github.io/"
-  url "https://registry.npmjs.org/Haraka/-/Haraka-3.5.4.tgz"
-  sha256 "fcbc9f934f4d2362f2addaaae55dd22124a991a19215d3d378265ff9c9bb75eb"
+  url "https://registry.npmjs.org/Haraka/-/Haraka-3.6.0.tgz"
+  sha256 "d6baeacb44b09d27b289eeec73fb17f94ef327e1a8c053bb652b6c8173bb1ecd"
   license "MIT"
 
   bottle do
