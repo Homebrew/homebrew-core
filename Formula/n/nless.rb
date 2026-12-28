@@ -1,8 +1,8 @@
 class Nless < Formula
   desc "TUI pager for exploring and analyzing tabular data"
   homepage "https://github.com/mpryor/nless"
-  url "https://github.com/mpryor/nless/archive/refs/tags/2.2.0.tar.gz"
-  sha256 "8c6c58e446c2d6e35b195c1edff7ce7a908fc91ab3a87bd07286fe9841074627"
+  url "https://github.com/mpryor/nless/archive/refs/tags/2.2.1.tar.gz"
+  sha256 "7e1fa11be3c5ebb71a3cf140281fdcee84bc4d1393d3490c7d5b2e37df75935c"
   license "MIT"
   head "https://github.com/mpryor/nless.git", branch: "main"
 
