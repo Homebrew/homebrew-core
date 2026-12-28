@@ -7,12 +7,13 @@ class Caire < Formula
   head "https://github.com/esimov/caire.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9af087cef70f76a3b5a86067b8a8bcf18d40bfd6a3d0606c62c77267e8c21d7f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11a1ee28dbf61d888d0450e8552f9efa303cc64fb47bc02d3612d09b7e7566a4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02acaf95303772d66003245f6d9a7404bbdb22277ceadc7ea8bd18a4d59f3170"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68626f375331041ad4e6c104fa0dbbaec3cf45f0f9cff98bc33fa1cf771e2bbd"
-    sha256 cellar: :any,                 arm64_linux:       "69ed543fc5e65b8d6dd0590013dbafe674a6096fa1be4dad8107e6ef090365b3"
-    sha256 cellar: :any,                 x86_64_linux:      "6a5e78c69d85e468bef1e9c094e3370e11a40d269f069b78b27e2c40ec24adec"
+    rebuild 1
+    manifest_sha256 "cc6e38d08033d6b93245ac2fc607005491c09d7330971c24b478159fbc6e9b71"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b475bbad8ebe456184c5912c39875b9fc12471f51adf08cc8c2467823836af82"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aa7ce55c29d40c4c9ec8dcf49aedcfa655ecb742388e77c0038a56e9c782b44d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c14bd32cf9d36e43e277618dee38055449c51fc5addc7b7ce292e75d8d0b0907"
+    sha256 cellar: :any,                 arm64_linux:       "9d5460c58efc60e8174ef8a74c0da5e3298114402360e0fe8bab07ed41cc2956"
+    sha256 cellar: :any,                 x86_64_linux:      "ed712044c5003d2b2bff9ef36480b5d46f687a11035a160c1eafb16ccea88b22"
   end
 
   depends_on "go" => :build
@@ -20,11 +21,11 @@ class Caire < Formula
   on_linux do
     depends_on "pkgconf" => :build
     depends_on "vulkan-headers" => :build
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "libxcursor"
     depends_on "libxfixes"
     depends_on "libxkbcommon"
-    depends_on "mesa"
     depends_on "wayland"
   end
 
