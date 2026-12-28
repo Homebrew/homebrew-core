@@ -1,0 +1,14 @@
+Formula/s/skip.rb
+  h_9df9c32c3f321d 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "73c36b1965c7d1c877fe4bd1d591bbcbf7c97946",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
