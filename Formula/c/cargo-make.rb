@@ -1,8 +1,8 @@
 class CargoMake < Formula
   desc "Rust task runner and build tool"
   homepage "https://sagiegurari.github.io/cargo-make/"
-  url "https://github.com/sagiegurari/cargo-make/archive/refs/tags/0.37.26.tar.gz"
-  sha256 "2d181fd5c7c365c1d7a516dae134abe60a229126cceb3bdaedbedfcddaa5f968"
+  url "https://github.com/sagiegurari/cargo-make/archive/refs/tags/0.38.0.tar.gz"
+  sha256 "2187599882e0efc8937d31d49ae91756293ef0701f509bf3b08a767815a258a3"
   license "Apache-2.0"
 
   bottle do
