@@ -4,6 +4,7 @@ class Passenger < Formula
   url "https://github.com/phusion/passenger/releases/download/release-6.3.1/passenger-6.3.1.tar.gz"
   sha256 "33d6246cf5155e03a1f6cc20ece5ec9a14df3cc2b23fcb5eebe31e12fd653d82"
   license "MIT"
+  revision 1
   head "https://github.com/phusion/passenger.git", branch: "stable-6.3"
 
   bottle do
