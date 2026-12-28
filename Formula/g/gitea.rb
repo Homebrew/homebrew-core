@@ -1,8 +1,8 @@
 class Gitea < Formula
   desc "Painless self-hosted all-in-one software development service"
   homepage "https://about.gitea.com/"
-  url "https://dl.gitea.com/gitea/28.5.0/gitea-src-28.5.0.tar.gz"
-  sha256 "a607b4d3d08913d5e2000e646b0310edc1d62934a181d5443907aac4164cab9a"
+  url "https://dl.gitea.com/gitea/29.0.0/gitea-src-29.0.0.tar.gz"
+  sha256 "dd12c9ac166cccab15d21149967bec696505477a43b1140fe0af7521d0566834"
   license "MIT"
 
   livecheck do
