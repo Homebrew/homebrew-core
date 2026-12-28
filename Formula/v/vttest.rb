@@ -1,8 +1,8 @@
 class Vttest < Formula
   desc "Test compatibility of VT100-compatible terminals"
   homepage "https://invisible-island.net/vttest/"
-  url "https://invisible-mirror.net/archives/vttest/vttest-20251205.tgz"
-  sha256 "cd6886f9aefe6a3f6c566fa61271a55710901a71849c630bf5376aa984bf77cc"
+  url "https://invisible-mirror.net/archives/vttest/vttest-20261208.tgz"
+  sha256 "a982417a8e271abf989750fcc815bdb2578cf4453915aec25141bc6c5f1bfcde"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,14 +11,12 @@ class Vttest < Formula
   end
 
   bottle do
-    manifest_sha256 "74f3baed69905ed0b23cabce772e21caa5527ba6a1afaee023e995f61480568a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0844cfe13975feb8ce2db6165740d03ab531a79109a58004ce7e3c9988e6b1d5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2205eb531e5a84cafac03fddba51d325d33e289e12a93443dfd2325049946e76"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ab95bdec102ef89bafa116cfa8277f6b3272af4118f95600cc4485c76e4243ad"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "a4bf9cb4901a675292b269021a9a77967dd5a9faf5ddea6d86e69de8ebe1a080"
-    sha256 cellar: :any_skip_relocation, sonoma:            "c99f02549908d444b2b127da4c7d243906af3c839c12d780f459502731dcb1a7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a278f00ace7fe21bcb7a23cc775b0212b6b73bf0dc6e70a544a944fb76f53fc8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9608f0fae9a0f0d1abb464b8064ebb23c68223eae73adf82ec0d5e2f20d26c3b"
+    manifest_sha256 "d27e56d83c0c64c94f31a412e199c295f2fb0a0c17ec57f56dc34df0f2321862"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e44f0345e85d07acfe133a132beea7b019e3b376a2fc377881ab5275713358a2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4327477c4d69b85c61faecee25f40b5f1616b4533ef32f2150eac7fb6ff7a23c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "136398f947d54c3dcfc1a8f80ce352075d31274eca782d1205459a3cbc802e44"
+    sha256 cellar: :any,                 arm64_linux:       "cf75ec8bb94989e4f39bee2340df3d58c2d49618a1f2d786c95883972f6b427b"
+    sha256 cellar: :any,                 x86_64_linux:      "faf9b93dff9ff7c8f3b14913512aa4374d76037046dfde7a0a7fd3b5ad11fd1c"
   end
 
   deny_network_access!
