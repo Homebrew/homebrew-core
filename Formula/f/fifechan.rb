@@ -11,33 +11,30 @@ class Fifechan < Formula
   end
 
   bottle do
-    manifest_sha256 "248d8c2188b75ddb2b952583c89aeb5a4aea7dbee8a9a2d99ec6354c40cb8f1f"
-    sha256 cellar: :any,                 arm64_golden_gate: "23616abe77815f0f02cf42f5a06353f47618925e22e13cd25afa1f72f271718f"
-    sha256 cellar: :any,                 arm64_tahoe:       "d2fe502b6de6f822f394a4287b0579c50c4bccc81d8b0d44753e111dea35d3ac"
-    sha256 cellar: :any,                 arm64_sequoia:     "3c4ca83c13a2952eca7fa7aa5d18df1b572413fa7ab1972cf95f2aebb9a99c6d"
-    sha256 cellar: :any,                 arm64_sonoma:      "1e45b4fdff8986a6413f001ae8c04a377103a9a788120dcb1c4c4287c0c35ecc"
-    sha256 cellar: :any,                 sonoma:            "e4e6aacbe86bc0513cc804c67d1b95109dd6c7682165a597352ed8fbeece93b8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6bdae04454c0c7cd0f8bb94a90e8b1e884bb8802fb2d5e593728b3f52f3fdc4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0062d1190d4640cd4b8cd0181817fad98330da448db762477690994594b5660c"
+    rebuild 1
+    manifest_sha256 "d5bf23df9e1541d51d244b07a60bfa6e2bc537eda53cf32d76dade6966fe338b"
+    sha256 cellar: :any, arm64_golden_gate: "98866662644a39a893ae128cb3e79a5129a1511a0c4d7c250d95bfac778446cb"
+    sha256 cellar: :any, arm64_tahoe:       "6bd7a59d66022e346ae6b724b8f8401c2ff8869f1c736689bea423c40b15aced"
+    sha256 cellar: :any, arm64_sequoia:     "7b0787d08d15037616c56a41cf8ae2484ed9606e8b2d1153797507acf29dafc4"
+    sha256 cellar: :any, arm64_linux:       "4bd28c38da033f13797ed0b1828c28701c9c7cbc281380cc1184bb92f58d1652"
+    sha256 cellar: :any, x86_64_linux:      "a78336574af0fc2d221c3c253f76556b7237ae9a6159a09a7f08cc0275d38d5d"
   end
 
   depends_on "cmake" => :build
   depends_on "utf8cpp" => :build
-  depends_on "allegro"
   depends_on "freetype"
   depends_on "sdl3"
   depends_on "sdl3_image"
   depends_on "sdl3_ttf"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
   end
 
   deny_network_access!
 
   def install
     args = %W[
-      -DCMAKE_POLICY_VERSION_MINIMUM=3.5
       -DUSE_VCPKG=OFF
       -DFIFEGUI_EXAMPLES=OFF
       -DFIFEGUI_TESTS=OFF
