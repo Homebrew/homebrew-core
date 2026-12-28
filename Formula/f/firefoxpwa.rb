@@ -19,7 +19,6 @@ class Firefoxpwa < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "bzip2" # not used on macOS
     depends_on "openssl@4"
   end
 
