@@ -41,11 +41,7 @@ class Skip < Formula
   end
 
   def install
-    # Swift Build bypasses our compiler and linker shims, so use the native build system.
-    args = %w[--build-system native]
-    args += %w[--static-swift-stdlib -Xswiftc -use-ld=ld] if OS.linux?
-
-    system "swift", "build", "--package-path", "skipstone", "--product", "SkipRunner", *args, *std_swift_args
+    system "swift", "build", "--package-path", "skipstone", "--product", "SkipRunner", *std_swift_args
     bin.install "skipstone/.build/release/SkipRunner" => "skip"
     generate_completions_from_executable(bin/"skip", "--generate-completion-script")
   end

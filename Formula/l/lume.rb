@@ -37,8 +37,7 @@ class Lume < Formula
 
   def install
     cd "libs/lume" do
-      # Swift Build bypasses our compiler and linker shims, so use the native build system.
-      system "swift", "build", "--build-system", "native", "--product", "lume", *std_swift_args
+      system "swift", "build", "--product", "lume", *std_swift_args
       system "/usr/bin/codesign", "-f", "-s", "-",
              "--entitlements", "resources/lume.local.entitlements", # Avoid SIGKILL with ad-hoc signing.
              ".build/release/lume"
