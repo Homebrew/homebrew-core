@@ -13,6 +13,15 @@ class Libuuid < Formula
     formula "util-linux"
   end
 
+  bottle do
+    manifest_sha256 "cd1f7c0d649f3bc6b463c7513c04a79b12bbca57eb5118ea45dd2952193cbad3"
+    sha256 cellar: :any, arm64_golden_gate: "1fe327c5a9c93b0ed04c4d3baa7b1bad0bddf9aab6d9710dedb3a64d336a6a8d"
+    sha256 cellar: :any, arm64_tahoe:       "94294f873fe7e08d2f23c9216aa823b8ef47db06da9df63e8911dc3b512580b8"
+    sha256 cellar: :any, arm64_sequoia:     "8c407f40f4ebb53be1ed2e2432554871fd4da201042502e4b5b564b7a3330b42"
+    sha256 cellar: :any, arm64_linux:       "3cbe6f537b0c749dddbbe1d3ce25688cb10a9a6c1a667dffbad10a22fe04b579"
+    sha256 cellar: :any, x86_64_linux:      "0803b5a2404e9eef914c0f775993f18ac67b360e58dbdff4a333a23016efed95"
+  end
+
   keg_only :shadowed_by_macos, "macOS provides libuuid in libSystem and the uuid.h header"
 
   # TODO: conflicts_with "ossp-uuid", because: "both install `libuuid.a`"
