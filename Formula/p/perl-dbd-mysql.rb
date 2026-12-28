@@ -3,19 +3,19 @@
 class PerlDbdMysql < Formula
   desc "MySQL driver for the Perl5 Database Interface (DBI)"
   homepage "https://dbi.perl.org/"
-  url "https://cpan.metacpan.org/authors/id/D/DV/DVEEDEN/DBD-mysql-5.014.tar.gz"
-  sha256 "c5fee5207e6a340e59cfa67df211698271f7b4c885f740e52bb5c2c3a10df55c"
+  url "https://cpan.metacpan.org/authors/id/D/DV/DVEEDEN/DBD-mysql-5.015.tar.gz"
+  sha256 "8b19258e7ad4f3f1742d2a11fe7e50e42d77e58edf7c73b5c7cf529e62625da2"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
   compatibility_version 1
   head "https://github.com/perl5-dbi/DBD-mysql.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ba2778065b50339a64f7b49d461c68ede032100ac91e928a30f6e746a59827d3"
-    sha256 cellar: :any, arm64_golden_gate: "05199c71ae2bc27bbc225029a14f7a93496023fce856841c3e62b979cf97306c"
-    sha256 cellar: :any, arm64_tahoe:       "4e6bf13b65ca2a5f764b27946fb7810c5ef9eef5fdeb97b55e7e5dfb04d31c0b"
-    sha256 cellar: :any, arm64_sequoia:     "48a49b9a8bd7c5870b43539ba2a749f100e4f31c859ce66d432bdb864aca448c"
-    sha256 cellar: :any, arm64_linux:       "c61289c0493e37e82a1ff1e993d9dabdcdb9f8fef05115c70326c6c9e3a5349f"
-    sha256 cellar: :any, x86_64_linux:      "bda812a50fb7a97a1db7d765b2976ca4c8425a751326d28cd04aa2738fb5d2ad"
+    manifest_sha256 "cb6bb5f3020fbef88b5bfa586fdd65008f16da6dc959b2ad59221b10fa20df2f"
+    sha256 cellar: :any, arm64_golden_gate: "538935678c2ae343127cf36bddb40e5225e289aaa2a2b8caf011093390229323"
+    sha256 cellar: :any, arm64_tahoe:       "f7375e28b98f6855e7d112c0d002026f0b43b954f564b37a65a813ed8ffa7279"
+    sha256 cellar: :any, arm64_sequoia:     "dd6bc89725b14e95bc38df61999f9016faa6da55f6f93c1db65afccee6cd156b"
+    sha256 cellar: :any, arm64_linux:       "7cd2d7ea4715b903d3a75c5427f20470446199990ae7db50059493d0c003f83a"
+    sha256 cellar: :any, x86_64_linux:      "22d404ed1e165384cbf6299de61b930e66531c2d695412ee819dbe902245a424"
   end
 
   keg_only <<~EOS
@@ -35,8 +35,8 @@ class PerlDbdMysql < Formula
 
   resource "DBI" do
     on_linux do
-      url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.647.tgz"
-      sha256 "0df16af8e5b3225a68b7b592ab531004ddb35a9682b50300ce50174ad867d9aa"
+      url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz"
+      sha256 "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0"
     end
   end
 
