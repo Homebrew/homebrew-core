@@ -6,12 +6,12 @@ class Papeer < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "2ecde735965ba8bcf7d0c7862870939f71b45e87ee2f30c8db9d524a7d27a9d2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c709aa22b375a43e7482a732f3dd411d9df4541f26427fa4e141bb47d7604728"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c709aa22b375a43e7482a732f3dd411d9df4541f26427fa4e141bb47d7604728"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c709aa22b375a43e7482a732f3dd411d9df4541f26427fa4e141bb47d7604728"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d5299348e9d736e046d73ed093777acbbe95494b743df582db91aabb4183ec03"
-    sha256 cellar: :any,                 x86_64_linux:      "ca5ba2190acf076c9a2b78ad0352f968fed105043d81f2819c779698e179edbf"
+    manifest_sha256 "f74057e2726d2fe2d9c446f8505e18a13aed5669c7e4f0b0001f09ba8446e0db"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92de14493ce3e320aafe37c9d3383f45ffaad78bd41612ac5a9ab225d3bc5b4b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92de14493ce3e320aafe37c9d3383f45ffaad78bd41612ac5a9ab225d3bc5b4b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "92de14493ce3e320aafe37c9d3383f45ffaad78bd41612ac5a9ab225d3bc5b4b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "935b4789f74dd45d72c3f7a1b35185f81575fff9c0c23fec7c8851989b0b6c59"
+    sha256 cellar: :any,                 x86_64_linux:      "00f103afc007b33385895e5a1b36a7094c6210a2fd734d6660d6cbde3f4c9971"
   end
 
   depends_on "go" => :build
