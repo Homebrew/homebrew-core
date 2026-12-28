@@ -1,8 +1,8 @@
 class Yaz < Formula
   desc "Toolkit for Z39.50/SRW/SRU clients/servers"
   homepage "https://www.indexdata.com/resources/software/yaz/"
-  url "https://ftp.indexdata.com/pub/yaz/yaz-5.39.0.tar.gz"
-  sha256 "d87cc0e44d1bdbecc7c21105cc566a8477655a5eeeff79cbf58302c2d8c9426f"
+  url "https://ftp.indexdata.com/pub/yaz/yaz-5.39.1.tar.gz"
+  sha256 "f6d4a426caa02bb35a4fc5ecda3890f9d1fc70c58dc777446ef2353387fe49e4"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -14,12 +14,12 @@ class Yaz < Formula
   end
 
   bottle do
-    manifest_sha256 "cfdb2bf460fa1cd01d968aa8cd2654d7618d7ba046c92e2acea1dca573cde58b"
-    sha256 cellar: :any, arm64_golden_gate: "fb95776d4e01e4756e48e892198bbd8d6f0bf3eda8c5e53e25ea00ade86aca87"
-    sha256 cellar: :any, arm64_tahoe:       "611097195f6d9da4069f7ce20267147d24b13d031d3de2db8ce4f7b66199531c"
-    sha256 cellar: :any, arm64_sequoia:     "a74ab5a73c9bd3020407948bf04401244e7d4262d7db1a6655a07cface67f954"
-    sha256 cellar: :any, arm64_linux:       "639cb8fa41c713ff8fbc75c29f9345c2d20927fafb0704a169abbafb8100e3d7"
-    sha256 cellar: :any, x86_64_linux:      "90e952b1ec471e1cb15ad9263994bc6cc62225833b356217b4db90927feb5dfd"
+    manifest_sha256 "a2f343e3941a5563431215cff829c3fd0164c8a763630fc3ce669e6c5f693445"
+    sha256 cellar: :any, arm64_golden_gate: "cc63cbd8d0d094263830638ee64c3880b81ae8f7afcf5c9f0da72604bc1b0c32"
+    sha256 cellar: :any, arm64_tahoe:       "e7eaa0e86a30c93671baca143b1e505eaffced11bca0b8ccfa0b7cca3efadab9"
+    sha256 cellar: :any, arm64_sequoia:     "c72880766c37f573775b5099caf93626444e878f1ebb6cdbb29803877e619525"
+    sha256 cellar: :any, arm64_linux:       "5b41ba41e712f697943b46a3957fec1d0885701c0503ffb87ef34a128ecb6ec9"
+    sha256 cellar: :any, x86_64_linux:      "ff5f5ab77d945653cef548f6fad1210a2967c87475d876ff19baa18a39cfe8a8"
   end
 
   head do
@@ -42,7 +42,7 @@ class Yaz < Formula
   uses_from_macos "libxslt"
 
   on_linux do
-    depends_on "readline" # Possible opportunistic linkage. TODO: Check if this can be removed.
+    depends_on "readline"
   end
 
   deny_network_access!
