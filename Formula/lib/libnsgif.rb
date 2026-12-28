@@ -1,8 +1,8 @@
 class Libnsgif < Formula
   desc "Decoding library for the GIF image file format"
   homepage "https://www.netsurf-browser.org/projects/libnsgif/"
-  url "https://download.netsurf-browser.org/libs/releases/libnsgif-1.0.0-src.tar.gz"
-  sha256 "6014c842f61454d2f5a0f8243d7a8d7bde9b7da3ccfdca2d346c7c0b2c4c061b"
+  url "https://download.netsurf-browser.org/libs/releases/libnsgif-1.0.1-src.tar.gz"
+  sha256 "7a6a8451e2b48a13fce2d11c074821808f75f62cd1a99b0fb7cd7394966725e3"
   license "MIT"
   compatibility_version 1
   head "git://git.netsurf-browser.org/libnsgif.git", branch: "master"
@@ -13,18 +13,12 @@ class Libnsgif < Formula
   end
 
   bottle do
-    manifest_sha256 "72ca35695a0f9015f914f04a47234ca8df205c6f85670b2d6ed51d65ad6d034b"
-    sha256 cellar: :any,                 arm64_golden_gate: "aac51c6cd1d27c915404b273d13f86e5a0284e89df1077201e286ebe6702d4f8"
-    sha256 cellar: :any,                 arm64_tahoe:       "24a59de1bad99d2d805e0054f54b09fdadd75c69f50aa3d105d34aaeee184d21"
-    sha256 cellar: :any,                 arm64_sequoia:     "1b496d526be94479c22a33a721be3f7c5afe6ec2c0c62d2a9be03b04cce5cb19"
-    sha256 cellar: :any,                 arm64_sonoma:      "fb3bd5d0ed63cb47edc86bded832614216985a5f020d4d3e9acf28c05a7d0d8b"
-    sha256 cellar: :any,                 arm64_ventura:     "4ab139b0fdd222e35bcbfed812dcc51b330b3ba6349177cb5032b48c5b4d7af8"
-    sha256 cellar: :any,                 arm64_monterey:    "8c885328683eea466ae2ca2006464e4c5b99417f73bd5cec07434509d64c734e"
-    sha256 cellar: :any,                 sonoma:            "7cd6863f98da0e27df13a0a97e80a346077c055408386a7a38dbe60ed67a6ec7"
-    sha256 cellar: :any,                 ventura:           "09d9fcad4d83227aec32245847c57beb11a30a5cb8f65ff91977c90cec0e8f0a"
-    sha256 cellar: :any,                 monterey:          "c9d626fb8d00576af6ab58d5b64c5485d176969bda7160bccc853f636b910211"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e7dc3ff5a7922684bd75589aa24b77305fe31093ad5b14fdfb3f626f9631035e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7daa143db902d9ecc5a9133f4a82a430c6c4bd14bd5de120f879c82a39b1fb91"
+    manifest_sha256 "f98265934abfb71895fc6b383dd6d37efad7ba60491b58bf5680685a50a88f34"
+    sha256 cellar: :any, arm64_golden_gate: "561e68b4b28c0fbf97c892ee544d4443fb8971156577347ac5911b2504fc89c9"
+    sha256 cellar: :any, arm64_tahoe:       "a0a4b1a38be49e8acac7194ddb49ad66325042ceda098fee5067d024fb0f4a4a"
+    sha256 cellar: :any, arm64_sequoia:     "c6b4fd77a477d7ad40eba019f0a8bb16e15d2fb503f81c31632b868cf0bf7f66"
+    sha256 cellar: :any, arm64_linux:       "05feb72429b183df5e2a6d1ab8b5c9a402970df732a08b1f7df2ba70930bf78b"
+    sha256 cellar: :any, x86_64_linux:      "3a7ecee0ebdabd3a1bf75914f6a7bac4fd19f2176e5b77dd6bb9017f74183517"
   end
 
   depends_on "netsurf-buildsystem" => :build
