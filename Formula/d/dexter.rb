@@ -4,7 +4,7 @@ class Dexter < Formula
   url "https://github.com/ankane/dexter/archive/refs/tags/v0.6.3.tar.gz"
   sha256 "5aca9fcb671170bda6ae8a9b6d563a4813237412a658f614bb48c8caf6067f78"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "df5628fb805368de0d692f1c8eb2a2f13acd59fb764fd911201a1764a0ea8ec2"
