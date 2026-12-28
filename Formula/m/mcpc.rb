@@ -1,8 +1,8 @@
 class Mcpc < Formula
   desc "Universal command-line client for the Model Context Protocol (MCP)"
   homepage "https://github.com/apify/mcpc"
-  url "https://registry.npmjs.org/@apify/mcpc/-/mcpc-0.8.0.tgz"
-  sha256 "593387a3026351ee1e529fb211740768029efcccfef6e62f9cb6d1c20b78947e"
+  url "https://registry.npmjs.org/@apify/mcpc/-/mcpc-0.9.0.tgz"
+  sha256 "928c2d70715574e86ee9dba93bbf6719e4930263665e3623ff9ea01d650daacc"
   license "Apache-2.0"
 
   bottle do
@@ -21,8 +21,8 @@ class Mcpc < Formula
   end
 
   resource "keyring" do
-    url "https://github.com/Brooooooklyn/keyring-node/archive/refs/tags/v2.1.2.tar.gz"
-    sha256 "b461a450df324a73219c6352186b95e4501b3f9099b876b023c9cdcf1d8cbf9d"
+    url "https://github.com/Brooooooklyn/keyring-node/archive/refs/tags/v2.1.3.tar.gz"
+    sha256 "e5e626dacf2a3d5474258e12a90d642631b8aa768c691def81384efd3293aca8"
 
     livecheck do
       url "https://raw.githubusercontent.com/apify/mcpc/v#{LATEST_VERSION}/pnpm-lock.yaml"
