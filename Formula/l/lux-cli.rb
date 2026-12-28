@@ -1,10 +1,9 @@
 class LuxCli < Formula
   desc "Luxurious package manager for Lua and Luau"
   homepage "https://lux.lumen-labs.org"
-  url "https://github.com/lumen-oss/lux/archive/refs/tags/v0.55.12.tar.gz"
-  sha256 "c8e5b2a0d053b2ab9d94db6755aaa037fff787cf6dd880d2c2f35c69753cd778"
+  url "https://github.com/lumen-oss/lux/archive/refs/tags/v0.55.13.tar.gz"
+  sha256 "3fdf1942608569fd2a872696051582f17181738eab5de4065514b5a261debc4b"
   license "LGPL-3.0-or-later"
-  revision 1
   head "https://github.com/lumen-oss/lux.git", branch: "main"
 
   livecheck do
@@ -24,7 +23,7 @@ class LuxCli < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "gpgme"
-  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/lumen-oss/lux/issues/2350
+  depends_on "libgit2"
   depends_on "libgpg-error"
   depends_on "libssh2"
   depends_on "openssl@4"
