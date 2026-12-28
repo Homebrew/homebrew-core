@@ -7,13 +7,9 @@ class GitSecret < Formula
   head "https://github.com/sobolevn/git-secret.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7c99287d9d1a739a02364145cb0e93f234dba627c63bfc566fc5079ebae5ee13"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2d24b583e9e65b2ba4645b6aab47c8130dad681ed4dc816960239cf289ad40e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2d24b583e9e65b2ba4645b6aab47c8130dad681ed4dc816960239cf289ad40e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2d24b583e9e65b2ba4645b6aab47c8130dad681ed4dc816960239cf289ad40e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ae5f6e5549712ce0d7155cd1fc6627c1bc61038ffefe7804a2c19c191bfac8b2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ae5f6e5549712ce0d7155cd1fc6627c1bc61038ffefe7804a2c19c191bfac8b2"
+    rebuild 2
+    manifest_sha256 "f9b9ba6242df501e86bbd828d7cdc8c576387ea689c5bc54b2af027021a91cb3"
+    sha256 cellar: :any_skip_relocation, all: "f33729547af7efe0eb11cfc9315bd46b0bc0a7bf736615e52dfaf417fa3d1a53"
   end
 
   depends_on "gawk"
@@ -22,6 +18,8 @@ class GitSecret < Formula
   deny_network_access!
 
   def install
+    # Keep the shell glob order consistent when concatenating scripts for an :all bottle.
+    ENV["LC_ALL"] = "C"
     system "make", "build"
     system "bash", "utils/install.sh", prefix
   end
