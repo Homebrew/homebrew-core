@@ -6,12 +6,12 @@ class CargoMake < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "b159ca8dd895e17021bbb9c4194b39f662ad6a2aaff65b73bd8f8a1e3e526174"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d69e6bc502775d74a702aa42a6580e14243f895844cc500c0c2fcf2d7dcb7a9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d76acb0441062e22a319ff5087af54e7ee74ad5c779f398fcf5d2fe3afa61def"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02be2141058de9fa9e2866eeee7af517e8d149c7585d4c91f6c92ad65bfb962f"
-    sha256 cellar: :any,                 arm64_linux:       "2d9a13f299108c344e05a2c0e9d5bcf06d1022761cfa1a958c963483752a36f2"
-    sha256 cellar: :any,                 x86_64_linux:      "b2284e5b65bca0de55830187a1ffa5dfcb1fc91721adb20e785610a712b57a0c"
+    manifest_sha256 "810742eb55491a3ea43d25851a7c16f26f176e3865523e85fcba426a29281a2f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3be24dd96e17755a252901100e96a45cf044974d9ef840104f29a7c18c5209b2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6fa08dda4cb19bf7282873a23e5d5bfae456ff1d1664ae98aa5648fdc769a129"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9592861a49bf7c2c37fa664fe65d3a87169632755c50679df102c43ae11a3b02"
+    sha256 cellar: :any,                 arm64_linux:       "8c057b75985c073d9e88d1321a27bf49c5f242f0b6b58cc62be4af806fd1f898"
+    sha256 cellar: :any,                 x86_64_linux:      "5ce391157fb7a44b12e57108d4d749a6d6b9af0dc5d0e57d1eecfe03c9dea00d"
   end
 
   depends_on "rust" => :build
