@@ -4,7 +4,7 @@ class Pgsync < Formula
   url "https://github.com/ankane/pgsync/archive/refs/tags/v0.8.1.tar.gz"
   sha256 "485c38e4c5bfec943bf8781f8c8ca4b773011c5767fb30be44d373566f40d5dc"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "7ae9029ccbee2cb793343b6406f696522da1efbc24b395617bb08024b5411b0f"
