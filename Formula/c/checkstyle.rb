@@ -1,8 +1,8 @@
 class Checkstyle < Formula
   desc "Check Java source against a coding standard"
   homepage "https://checkstyle.sourceforge.io/"
-  url "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.5.0/checkstyle-14.5.0-all.jar"
-  sha256 "7c0244e749b5265b0ee0c5af17b9eedfe89cb67224b7b25403953d0fa98f2b01"
+  url "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.6.0/checkstyle-14.6.0-all.jar"
+  sha256 "4d412c8a0e3f20bd050ff7fa9e402ec18465daf7d67de5c466ddd9591e910891"
   license "LGPL-2.1-or-later"
 
   livecheck do
