@@ -1,0 +1,14 @@
+Formula/lib/libhubbub.rb
+  h_9df9c32c3f321d 4-5,7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a608c56def25509e977a749e88bffcebc4216b52",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
