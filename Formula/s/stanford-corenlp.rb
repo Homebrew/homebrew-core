@@ -1,8 +1,8 @@
 class StanfordCorenlp < Formula
   desc "Java suite of core NLP tools"
   homepage "https://stanfordnlp.github.io/CoreNLP/"
-  url "https://huggingface.co/stanfordnlp/CoreNLP/resolve/v4.6.0/stanford-corenlp-latest.zip"
-  sha256 "761ed3020fcfd3e05222848d4240fa7029459e7efcf01f1c01e381cc0a3be597"
+  url "https://huggingface.co/stanfordnlp/CoreNLP/resolve/v4.6.1/stanford-corenlp-latest.zip"
+  sha256 "413173b79ce183d57ab88c2cc1a80d7da38c6bb607ba67ee9145e63abb709b7d"
   license "GPL-2.0-or-later"
 
   livecheck do
