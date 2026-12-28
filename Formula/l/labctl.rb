@@ -29,6 +29,7 @@ class Labctl < Formula
       -X main.date=#{time.iso8601}
     ]
     system "go", "build", *std_go_args(ldflags:)
+    generate_completions_from_executable(bin/"labctl", shell_parameter_format: :cobra)
   end
 
   test do
