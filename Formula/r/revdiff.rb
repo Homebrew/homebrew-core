@@ -1,8 +1,8 @@
 class Revdiff < Formula
   desc "TUI for reviewing diffs, files, and documents with inline annotations"
   homepage "https://revdiff.com"
-  url "https://github.com/umputun/revdiff/archive/refs/tags/v1.15.0.tar.gz"
-  sha256 "a323592873d1e177fdae12b4f8750dacc5242dc4b584ec46580bc1bd1681f531"
+  url "https://github.com/umputun/revdiff/archive/refs/tags/v1.16.0.tar.gz"
+  sha256 "129cdc6630785e499d917e2e91c80b87a0b72c538f65cd539ce29ad90069f210"
   license "MIT"
   head "https://github.com/umputun/revdiff.git", branch: "master"
 
