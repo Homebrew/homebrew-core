@@ -4,6 +4,7 @@ class Pgslice < Formula
   url "https://github.com/ankane/pgslice/archive/refs/tags/v0.7.2.tar.gz"
   sha256 "8c028497e33be976c7431fbd7d4f5b2318422ffd99625f7aa5c8dcf664179d51"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "6d3dc4b4be45d97de9e10c4050446f4462a250ad10b8734412eb456a128435d6"
