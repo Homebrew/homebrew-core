@@ -1,8 +1,8 @@
 class NetsurfBuildsystem < Formula
   desc "Makefiles shared by NetSurf projects"
   homepage "https://www.netsurf-browser.org/"
-  url "https://download.netsurf-browser.org/libs/releases/buildsystem-1.10.tar.gz"
-  sha256 "3d3e39d569e44677c4b179129bde614c65798e2b3e6253160239d1fd6eae4d79"
+  url "https://download.netsurf-browser.org/libs/releases/buildsystem-1.11.tar.gz"
+  sha256 "966fca7ec1a27b471dd1ae691d9a2b46f87e61ac9b5b75e58c0116883a8de7b7"
   license "MIT"
   compatibility_version 1
   head "git://git.netsurf-browser.org/buildsystem.git", branch: "master"
@@ -13,9 +13,8 @@ class NetsurfBuildsystem < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "db386c5448e886fa592c2e4902ba60cd90e9b75e158aadb3df0560502b701fa2"
-    sha256 cellar: :any_skip_relocation, all: "7698443194711b12a21395fe67c378a2d9cb323ace8f590cfeb79ff730c2ed98"
+    manifest_sha256 "cb08db6c918ab8a9558953221c25feec252e3c327be375ae53212b0f3be9f2b3"
+    sha256 cellar: :any_skip_relocation, all: "389001627d6369304fc082fbd32d694f7dc7dae188ba54f32df7580c926dcc5a"
   end
 
   deny_network_access!
