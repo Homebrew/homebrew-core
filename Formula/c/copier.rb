@@ -3,17 +3,17 @@ class Copier < Formula
 
   desc "Utility for rendering projects templates"
   homepage "https://copier.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/d8/3c/bfd2a38eb41e397cb51205c393c27cae6ffb747de32b8dfa67f93c479daf/copier-9.19.2.tar.gz"
-  sha256 "01bbcf6eacd7c9bf364ca45190fd5e1364ee55854de6ddfe60c92464f4e100d9"
+  url "https://files.pythonhosted.org/packages/e9/f3/d8149a8ddd5b5c835bec85b228e9df615a2a3e019f39cce5c9482338fdff/copier-9.19.3.tar.gz"
+  sha256 "f13960f01b31e17b9d0205a930e6808dbdddea1b545a38033da3b8f8a7e68e3d"
   license "MIT"
 
   bottle do
-    manifest_sha256 "b510b83ba21428a74d8c87b21bd16ee9332d2eeceaa8322f9eb7aa714c841c6f"
-    sha256 cellar: :any, arm64_golden_gate: "23292dc196a6d52ef93c10182031bbfbfb28980f19a903eb11583ea9750ed35f"
-    sha256 cellar: :any, arm64_tahoe:       "5df818f4345b1a3d36ee59297d34929bdfd362316f3f02b684e643b81c244124"
-    sha256 cellar: :any, arm64_sequoia:     "eb0299b47e5d586fd923724727a79a9f7f9192123c51a93d1f270f98b4ae7c98"
-    sha256 cellar: :any, arm64_linux:       "28d13d194afba76853327fce071ee4a097973c96cf4061742ab7b77d1213559c"
-    sha256 cellar: :any, x86_64_linux:      "a8a627ed1b46f4f7f388271b831cf8c95706700a331400f835b545d4e18f2514"
+    manifest_sha256 "2f6ef296abedad8fe7cccc7d5d76fa8ff4ae9d1f12727d3bb2450eaed15bda12"
+    sha256 cellar: :any, arm64_golden_gate: "7a721489f0a7daf230a19466f6e6debc8bc14d0ff110de3d4bbe27b85be8e173"
+    sha256 cellar: :any, arm64_tahoe:       "355e6c087b2e7ace71d51b712b9c8ed0ae31d957d96c9ff3ac24b5d0e3d4b5db"
+    sha256 cellar: :any, arm64_sequoia:     "83824b98277c42cd4c7348c683d5a8dc11d95744d94fe65294a712fc38bfcecb"
+    sha256 cellar: :any, arm64_linux:       "11d29da05b7cdaa716e1ce8c3742ec4896ea4a34300cb3f773f254c5ae9f8144"
+    sha256 cellar: :any, x86_64_linux:      "ef6d276fc1b40058f33aa767053fe3854736d553953ca51a9dc205f2926464d8"
   end
 
   depends_on "libyaml"
