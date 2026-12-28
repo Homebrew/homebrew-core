@@ -19,11 +19,6 @@ class Starship < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  on_linux do
-    depends_on "dbus"
-    depends_on "zlib-ng-compat"
-  end
-
   deny_network_access!
 
   def fetch
