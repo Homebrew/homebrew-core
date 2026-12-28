@@ -3,8 +3,8 @@ class Datalad < Formula
 
   desc "Data distribution geared toward scientific datasets"
   homepage "https://www.datalad.org"
-  url "https://files.pythonhosted.org/packages/14/11/706cddb2289a64eaaa466b168afba2061859b4dcb9ad1fb0eaa132ba65bc/datalad-1.8.1.tar.gz"
-  sha256 "40564ab956eaf1fa27fd33adefa7f36de1a54cddaeaf3eb5c5febac705c44ec5"
+  url "https://files.pythonhosted.org/packages/40/44/cff6c87fa322cb724ff50e94307a98af43ec99c75be3e11efa11ddbac9d9/datalad-1.9.0.tar.gz"
+  sha256 "b7a0d147c57c2814fa596149c5e5e5e91a0fd14643b3e338161908d4c2286e56"
   license "MIT"
   head "https://github.com/datalad/datalad.git", branch: "maint"
 
