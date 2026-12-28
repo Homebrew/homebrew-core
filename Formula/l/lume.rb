@@ -1,8 +1,8 @@
 class Lume < Formula
   desc "Create and manage Apple Silicon-native virtual machines"
   homepage "https://cua.ai"
-  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.11.8.tar.gz"
-  sha256 "446af9d2c29b0960f7ee79951466d57ef432a55802b5b85a30e968fea22ee04e"
+  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.11.11.tar.gz"
+  sha256 "f479bc49cc3f62d83f6124ee81889230b529963411f70ae635174b8271e02876"
   license "MIT"
   version_scheme 2
   head "https://github.com/trycua/cua.git", branch: "main"
@@ -17,10 +17,10 @@ class Lume < Formula
   end
 
   bottle do
-    manifest_sha256 "b6e2e393389f5b586798ddc383c14a0b1b4951831051523e4a3e1322792e752c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "932940bd3986158258b25721097a36d2192d32fc478aa19ff37f2e0327ca3ff7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc8d13046af3e04402321a4381413f90c2ce7baddcddb1af41cf45168e278127"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d46598ac93c9049e73f311ff57f25a85bb8c8a10ddbf8efcf1fe502920c88fc7"
+    manifest_sha256 "c5be0eb133103189ea6f1cf479a9c823d1e22421315e5b8533b93af36a5e1f62"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8680f73f903ce3344abe4d3c0fc226e41305be6766e2fd6fe6eedc7067194a4e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "31e0960701b4a02370494979c126577ba58b70ed038fd8cf81920a537f1710f2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "137262cde2039d522c788aa62e2c21a129c04637eaaac768bd3f040f24f681c1"
   end
 
   depends_on xcode: ["16.0", :build]
@@ -66,11 +66,14 @@ class Lume < Formula
     assert_match "No virtual machines found", shell_output("#{bin}/lume ls")
 
     # Test management HTTP server
+    ENV["LUME_HOME"] = testpath # for `server.token`
     port = free_port
     with_test_process(bin/"lume", "serve", "--port", port.to_s) do
       sleep 5
+      token = (testpath/"server.token").read.chomp
       # Serves 404 Not found if no machines created
-      assert_match %r{^HTTP/\d(.\d)? (200|404)}, shell_output("curl -si localhost:#{port}/lume").lines.first
+      assert_match %r{^HTTP/\d(.\d)? (200|404)},
+                   shell_output("curl -si -H 'Authorization: Bearer #{token}' localhost:#{port}/lume").lines.first
     end
   end
 end
