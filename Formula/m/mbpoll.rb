@@ -1,18 +1,18 @@
 class Mbpoll < Formula
   desc "Command-line utility to communicate with ModBus slave (RTU or TCP)"
   homepage "https://epsilonrt.fr"
-  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.5.tar.gz"
-  sha256 "0d15bf4d52cfd684a6b3f55173a8a30bbcfb624c3ae54e12a5883fd94d9fd2ad"
+  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.6.tar.gz"
+  sha256 "ee2565a7036eff3f18bf69a5494548e6f1c98aff5811965487c6985009e8f61d"
   license "GPL-3.0-only"
   head "https://github.com/epsilonrt/mbpoll.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3813ab67a49107a89241de41b618da1b5d0a64a30b18e91b8623729055ce543f"
-    sha256 cellar: :any, arm64_golden_gate: "4745a4e699b4877f2839120dbfebf3d6f32b77226b62e08ecc5369b606d9ad83"
-    sha256 cellar: :any, arm64_tahoe:       "a59cc8a45266ce2d1edaf5b8f6e33fbca0ed16652b5c0a24e30681536282172f"
-    sha256 cellar: :any, arm64_sequoia:     "8916995c16d4a5364f3d107ffb04d9c173e6644577090cce53739ada35c2c7c2"
-    sha256 cellar: :any, arm64_linux:       "ba8bd481a835f30a7f11156c8d93a8e09ec7ebcaa38651a191516d4628399c4b"
-    sha256 cellar: :any, x86_64_linux:      "4fd16f5d978f50e9d6e7752150c7af033c4f68cc867424ad0cde359ef6b61a27"
+    manifest_sha256 "f0a0032b99ba2873c6c3d3d622a66c3b0a6235575dece549f4974bdfb55926a0"
+    sha256 cellar: :any, arm64_golden_gate: "cceb7e5e50061565ff1cd2815959fcc3adcc7a424cd489ced9bbdd64270cd1cb"
+    sha256 cellar: :any, arm64_tahoe:       "a4fd859e717503a75270bdf9fe6993dcaa30be1f3d98acf895b45f980d47421e"
+    sha256 cellar: :any, arm64_sequoia:     "97e0c8427ed0d21843dff7b29bd07c6e6bce508e9433ca922c60bcffc49a6271"
+    sha256 cellar: :any, arm64_linux:       "d252543b01f72123585ac21044876e0add1511635aba9b2d614fec53dd8e5381"
+    sha256 cellar: :any, x86_64_linux:      "e61766b90417b31ad3b9eac1d4d056294938e7d6dc4b286c55540d8247b70aaf"
   end
 
   depends_on "cmake" => :build
