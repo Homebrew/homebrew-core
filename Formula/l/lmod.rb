@@ -1,8 +1,8 @@
 class Lmod < Formula
   desc "Lua-based environment modules system to modify PATH variable"
   homepage "https://lmod.readthedocs.io"
-  url "https://github.com/TACC/Lmod/archive/refs/tags/9.5.1.tar.gz"
-  sha256 "cbbadec6ac27c2de37550297c7532027f22f6ebcf4692766b8a26239ecaa5a72"
+  url "https://github.com/TACC/Lmod/archive/refs/tags/9.5.2.tar.gz"
+  sha256 "53c0186cdd28b6defe2523218d17168d953a3265b042d6dd036d55e8d85d32f3"
   license "MIT"
 
   bottle do
