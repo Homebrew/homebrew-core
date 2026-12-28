@@ -112,7 +112,7 @@ class Duck < Formula
 
       cd "build" do
         ENV.deparallelize
-        ENV["JAVA_HOME"] = Language::Java.java_home(Formula["openjdk"].version.major.to_s)
+        ENV["JAVA_HOME"] = Language::Java.java_home(dep("openjdk").to_formula.version.major.to_s)
 
         inreplace "build.sh" do |s|
           # Fix zip error on macOS because libjnidispatch.dylib is not in file list
@@ -193,7 +193,7 @@ class Duck < Formula
 
       # Replace runtime with already installed dependency
       rm_r libexec/"Contents/PlugIns/Runtime.jre"
-      ln_s Formula["openjdk"].libexec/"openjdk.jdk", libexec/"Contents/PlugIns/Runtime.jre"
+      ln_s dep("openjdk").opt_libexec/"openjdk.jdk", libexec/"Contents/PlugIns/Runtime.jre"
     else
       libexec.install Dir["cli/linux/target/default/duck/*"]
     end
