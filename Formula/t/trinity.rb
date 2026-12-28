@@ -6,6 +6,7 @@ class Trinity < Formula
   url "https://github.com/trinityrnaseq/trinityrnaseq/releases/download/Trinity-v2.16.5/trinityrnaseq-v2.16.5.FULL.tar.gz"
   sha256 "a58b2f9a0c74f6a6b904e7eedbb1ab23302156782c7f54a319d67a5a1c234a5c"
   license "BSD-3-Clause"
+  head "https://github.com/trinityrnaseq/trinityrnaseq.git", branch: "master"
 
   livecheck do
     url :stable
@@ -29,7 +30,7 @@ class Trinity < Formula
   depends_on "jellyfish"
   depends_on "numpy"
   depends_on "openjdk"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "salmon"
   depends_on "samtools"
   depends_on "trimmomatic"
