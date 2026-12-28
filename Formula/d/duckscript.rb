@@ -1,8 +1,8 @@
 class Duckscript < Formula
   desc "Simple, extendable and embeddable scripting language"
   homepage "https://sagiegurari.github.io/duckscript"
-  url "https://github.com/sagiegurari/duckscript/archive/refs/tags/0.12.0.tar.gz"
-  sha256 "d9dec7fdb4cba46d4f3d88833c8735f32236ef6c0ba6f383b43ae3081016eb2d"
+  url "https://github.com/sagiegurari/duckscript/archive/refs/tags/0.13.1.tar.gz"
+  sha256 "322b3798bd7e2b729328cbd0798b44fdef0e630a2c76deba433609e836eda2e6"
   license "Apache-2.0"
   head "https://github.com/sagiegurari/duckscript.git", branch: "master"
 
