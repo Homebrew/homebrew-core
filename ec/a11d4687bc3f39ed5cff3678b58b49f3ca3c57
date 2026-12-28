@@ -1,0 +1,16 @@
+Formula/g/graph-tool.rb
+  h_9df9c32c3f321d 6-7,74-79
+Patches/graph-tool/macos-15-from_chars.patch
+  h_9df9c32c3f321d 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eca11d4687bc3f39ed5cff3678b58b49f3ca3c57",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
