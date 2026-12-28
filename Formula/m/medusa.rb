@@ -1,8 +1,8 @@
 class Medusa < Formula
   desc "Solidity smart contract fuzzer powered by go-ethereum"
   homepage "https://secure-contracts.com/program-analysis/medusa/docs/src/"
-  url "https://github.com/crytic/medusa/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "075c080a52cd27f3efae4146ac2e1bb38c8acf7a58891dacef610d29e91d93be"
+  url "https://github.com/crytic/medusa/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "bd3d9245b66c49829442a34ea439c90b4f88523bcbc3de96da24c27048895147"
   license "AGPL-3.0-only"
   head "https://github.com/crytic/medusa.git", branch: "master"
 
