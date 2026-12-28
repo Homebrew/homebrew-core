@@ -3,18 +3,18 @@ class McpAtlassian < Formula
 
   desc "MCP server for Atlassian tools (Confluence, Jira)"
   homepage "https://github.com/sooperset/mcp-atlassian"
-  url "https://files.pythonhosted.org/packages/de/13/c51ae04b1db6805b517bc3bdc589fa341bfcf8710ffab5b95c24543717b4/mcp_atlassian-0.24.11.tar.gz"
-  sha256 "35ea94ef9f2eee9179c3e16438170efc52b33b266e47185bd12187186fb7af99"
+  url "https://files.pythonhosted.org/packages/68/3c/b81b3e6c34d9f4e9e105584c723a3876a6f154fd3e93a374ea1ef8531efa/mcp_atlassian-0.25.0.tar.gz"
+  sha256 "a55d4ac062d18ffb99ba83bb7f8a7f53d679b7e1e153fccce7f47d5921a8cc2e"
   license "MIT"
   head "https://github.com/sooperset/mcp-atlassian.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0f13583d0a7136a8848e153c439c013f3bb0cbde5ab2e15c89eb8a43e292f768"
-    sha256 cellar: :any, arm64_golden_gate: "e26bae23376330e870c8b44aa315b86c8854f9986076c9ce21d9214bad258ecc"
-    sha256 cellar: :any, arm64_tahoe:       "eaff68a70bc08b72877e43ddbcc8b2dae37e4d15060bac7aaca080837266024f"
-    sha256 cellar: :any, arm64_sequoia:     "5d3fa59faea740bef57f5a6c42e32482cf76922d58f003a3e66e6e9cd879c179"
-    sha256 cellar: :any, arm64_linux:       "81c3c45318dd3f5a3dca1808fb58537685be9c0a7603a14e2812d6a07f5c1481"
-    sha256 cellar: :any, x86_64_linux:      "96a695278e96fadb8fe949d54f9b07b9fbb00da8e37b6a376b1af0d5599c20bd"
+    manifest_sha256 "ff7af07ac3db5c595f07a91e11c7c238053d6b362a69288749462fc93f1dc6f9"
+    sha256 cellar: :any, arm64_golden_gate: "f951b572a3ab74dce6d554b5fa3e2e70088843645009ac459bf929fa3ba96e30"
+    sha256 cellar: :any, arm64_tahoe:       "ba328cd96c63fbdd62d46f4822e0a0995a12b78a612c4274c01eb8ea9698a153"
+    sha256 cellar: :any, arm64_sequoia:     "d453c31235366af3c0cc3da98c23253519cae4930a334787f410ea9e94afc264"
+    sha256 cellar: :any, arm64_linux:       "7fb2e1881fe1d4ab0b902700539652d4b01cf52e294f1468ed4ad09962dd59b3"
+    sha256 cellar: :any, x86_64_linux:      "b0e354665a3706509992fcc2a2a36a9585e64c23074f20d8d85f6d0b8fe00f28"
   end
 
   depends_on "pkgconf" => :build
@@ -73,8 +73,8 @@ class McpAtlassian < Formula
   end
 
   resource "caio" do
-    url "https://files.pythonhosted.org/packages/14/7e/21d62ed8a9fc28de1eeb6fac2049363ba00094c203f61469d5b58463b41c/caio-1.0.0.tar.gz"
-    sha256 "73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815"
+    url "https://files.pythonhosted.org/packages/01/37/18ad0f6c09e961e8f53e1f6920d1a685cbd520300793c2585a2b8ba97fdd/caio-1.0.1.tar.gz"
+    sha256 "7a71249332b24f2aea622739aca7a658fe21cedacfea5673bebbbd1933474758"
   end
 
   resource "cattrs" do
@@ -103,8 +103,8 @@ class McpAtlassian < Formula
   end
 
   resource "cyclopts" do
-    url "https://files.pythonhosted.org/packages/de/37/37aea79f1beb9ad69f780b5f088d81b5bcfd3f3deb55269e67adb3e0c0cc/cyclopts-5.9.0.tar.gz"
-    sha256 "b356fb0133ed7a26286135b7799d4e0328bb141ce185059cbe64d773d07190a6"
+    url "https://files.pythonhosted.org/packages/cb/e5/871daafe63bbb90fb8e89c17b37ed822082a7f80e17024ce44fe2060cc77/cyclopts-5.10.0.tar.gz"
+    sha256 "616becab116d5796c3a75b87b325927e3901ad5a5fdb764a307056a13ec27b90"
   end
 
   resource "deprecated" do
@@ -238,8 +238,8 @@ class McpAtlassian < Formula
   end
 
   resource "markdown" do
-    url "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz"
-    sha256 "c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"
+    url "https://files.pythonhosted.org/packages/5e/95/13b149762bf89b86124cb1938b248dcc7419b6bd0fedc4383704d61fac75/markdown-3.11.5.tar.gz"
+    sha256 "83f67474e06186dd2e60ff10c324dcdb90342479a83d9d16413b39ab3e4899d8"
   end
 
   resource "markdown-it-py" do
@@ -358,8 +358,8 @@ class McpAtlassian < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "python-multipart" do
@@ -428,8 +428,8 @@ class McpAtlassian < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/e5/74/65d52700401033bd2a0f230f92d909c66e08057a8adbe910acf5ad77bce0/sse_starlette-4.0.1.tar.gz"
-    sha256 "9c17694696fc98f91a5bf2b358c9e2d6c9269e44ad452f4f8feb5c124dcc9e38"
+    url "https://files.pythonhosted.org/packages/58/af/24c17900062dc8707632fa44de66573d6dc587d4fb3fe270a0f74be3c9a2/sse_starlette-4.0.3.tar.gz"
+    sha256 "e5c1b6f43ff93c072b086902b8be604d94c74baa804901e2d0c8aac1adf751e4"
   end
 
   resource "starlette" do
