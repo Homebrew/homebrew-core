@@ -19,8 +19,6 @@ class Trunk < Formula
   depends_on "rust" => :build
   depends_on "openssl@4"
 
-  uses_from_macos "bzip2"
-
   deny_network_access!
 
   def fetch
