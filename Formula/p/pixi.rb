@@ -31,7 +31,6 @@ class Pixi < Formula
 
   on_linux do
     depends_on "openssl@4"
-    depends_on "xz" # for liblzma
   end
 
   deny_network_access!
