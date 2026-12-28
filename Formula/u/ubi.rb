@@ -19,8 +19,6 @@ class Ubi < Formula
   depends_on "rust" => :build
   depends_on "xz" # required for lzma support
 
-  uses_from_macos "bzip2"
-
   allow_network_access! :test
 
   def fetch
