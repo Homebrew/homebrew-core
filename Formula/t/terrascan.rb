@@ -19,6 +19,7 @@ class Terrascan < Formula
   end
 
   deprecate! date: "2026-05-23", because: :repo_archived
+  disable! date: "2027-05-23", because: :repo_archived
 
   depends_on "go" => :build
 

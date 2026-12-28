@@ -32,6 +32,7 @@ class MariadbAT106 < Formula
 
   # See: https://mariadb.com/kb/en/changes-improvements-in-mariadb-106/
   deprecate! date: "2026-06-01", because: :unsupported
+  disable! date: "2027-06-01", because: :unsupported
 
   depends_on "bison" => :build
   depends_on "cmake" => :build
