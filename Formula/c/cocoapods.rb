@@ -4,7 +4,7 @@ class Cocoapods < Formula
   url "https://github.com/CocoaPods/CocoaPods/archive/refs/tags/1.17.0.tar.gz"
   sha256 "1a3e63e815e61ad7661326d6e6ba2593328a596ceb94953d4388e3fe01e27f90"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     rebuild 1
