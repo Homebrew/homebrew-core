@@ -3,8 +3,8 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/70/63/76a1be4de938a920ad70cc7069ec4ac13f31262a825ce6230840a21d9301/apm_cli-1.0.1.tar.gz"
-  sha256 "0cd0ff62c5f963ad4854fd0b100f7f9f37013cefede422579197e2d39d798d2e"
+  url "https://files.pythonhosted.org/packages/8b/db/2d8a09dc0c082c896653ea9406cbf539fdd976f2151a574c350c8e0b6ff0/apm_cli-1.0.2.tar.gz"
+  sha256 "397af59e8d5fba0d6d12dfd3284b33b86a76fd791b4f2ce86df73d2d4fb03441"
   license "Apache-2.0"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
@@ -176,8 +176,8 @@ class Apm < Formula
   end
 
   resource "puremagic" do
-    url "https://files.pythonhosted.org/packages/a7/8d/4d60110e23f445e2dc106340f9bd5f422bb6c540f4fb21086d3ee44b52ab/puremagic-2.3.0.tar.gz"
-    sha256 "b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640"
+    url "https://files.pythonhosted.org/packages/f6/0e/ad59e8e4416de8ecec1ed3a40efd9c5846fa1f0c7aceb71957b2e2214f21/puremagic-2.3.1.tar.gz"
+    sha256 "9952f4aaba65e90f6fda5c99badc0c4c20dce475591ba2c7eefea616cc950915"
   end
 
   resource "pygments" do
