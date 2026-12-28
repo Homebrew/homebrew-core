@@ -4,6 +4,7 @@ class Felinks < Formula
   url "https://github.com/rkd77/elinks/releases/download/v0.20.1.1/elinks-0.20.1.1.tar.xz"
   sha256 "ea41cf073277ca2870e1f078a28dded7d45b52f67833dc38b4fef134e3f64860"
   license "GPL-2.0-only"
+  revision 1
   head "https://github.com/rkd77/elinks.git", branch: "master"
 
   bottle do
