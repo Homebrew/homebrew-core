@@ -79,13 +79,13 @@ class Nu < Formula
                                     "#if defined(__x86_64__) || defined(__arm64__)"
 
     unless OS.mac?
-      ENV.append_path "PATH", Formula["gnustep-make"].libexec
+      ENV.append_path "PATH", formula_opt_libexec("gnustep-make")
 
       # Help linker find libdispatch from swift on Linux.
       # This is only used for the mininush temporary compiler and is not needed for nush.
       ldflags = %W[
-        "-L#{Formula["swift"].libexec}/lib/swift/linux"
-        "-Wl,-rpath,#{Formula["swift"].libexec}/lib/swift/linux"
+        "-L#{formula_opt_libexec("swift")}/lib/swift/linux"
+        "-Wl,-rpath,#{formula_opt_libexec("swift")}/lib/swift/linux"
       ]
       ENV["LIBDIRS"] = ldflags.join(" ")
 
