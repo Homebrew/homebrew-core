@@ -1,22 +1,20 @@
 class Gobackup < Formula
   desc "CLI tool for backup your databases, files to cloud storages"
   homepage "https://gobackup.github.io"
-  url "https://github.com/gobackup/gobackup/archive/refs/tags/v3.1.1.tar.gz"
-  sha256 "dc3ea58f3e2ac91dbf91dc7d7c5a704c03446fec757c1a88625ffcdbe2eedf9b"
+  url "https://github.com/gobackup/gobackup/archive/refs/tags/v3.1.2.tar.gz"
+  sha256 "c3000b2b8625674231c829494f054c2bcd114a2caa4f175c821a945fcb47778d"
   license "MIT"
   head "https://github.com/gobackup/gobackup.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "76f9b170eeabe7d21e0008ea2f907b7e0e887aa89a35d3dcb77808463ee811fd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "edfbba7dfd6dffd67838ffdd9cf0743efd6562b1462d1b13c0371d237307e82d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cbd9df498f326c7bccb982ba5f85685dd4cc5e8c657d25239b1e35c0347d01ea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4fdd18b75915ead2549f90bc2db5250e08ef8401117adbfaf3dc583e30a7058b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b1b459e9b9ee01f64392a343013bc9903269fa5b03300b84eaf548595285cc8d"
-    sha256 cellar: :any_skip_relocation, sonoma:            "e7dc4b8adf204eb072d32b98d55872d574dd77fefecaec91181050d86adc7ec3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b8ffd8fcede81ccb74aab442bc668d6c05b3ee7b2d9f1dccd90d715076c84c80"
-    sha256 cellar: :any,                 x86_64_linux:      "a2da31fe8ab127663bdf75dbbf1200689188f832b9206b5758b40cb8e55945c9"
+    manifest_sha256 "0fcf43eecae6fd8b110ca3eadb82afaf9b3b50231587c28fbb5297e33854eac5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f7772fee326191101c7bdca465d48d00f012001a49a5e51896bcd4af4a1fbd6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "435cfbc95548a8162a7faac19578bf405d21a5e8755cd1fe289533194b407d05"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "622ade52b628024419d3a80fb061169324b7484542335539dbc2b34aade10a48"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "55c2aa79691fb5acee3cefc132573e42fc5d957541896cb3e7025470bef4bb7e"
+    sha256 cellar: :any,                 x86_64_linux:      "680bef514886d8823828d4d3ad4ac8b34e2ac9e406f7b70c3f9505fb0bd9eca6"
   end
 
   depends_on "go" => :build
