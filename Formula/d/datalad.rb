@@ -3,18 +3,18 @@ class Datalad < Formula
 
   desc "Data distribution geared toward scientific datasets"
   homepage "https://www.datalad.org"
-  url "https://files.pythonhosted.org/packages/14/11/706cddb2289a64eaaa466b168afba2061859b4dcb9ad1fb0eaa132ba65bc/datalad-1.8.1.tar.gz"
-  sha256 "40564ab956eaf1fa27fd33adefa7f36de1a54cddaeaf3eb5c5febac705c44ec5"
+  url "https://files.pythonhosted.org/packages/40/44/cff6c87fa322cb724ff50e94307a98af43ec99c75be3e11efa11ddbac9d9/datalad-1.9.0.tar.gz"
+  sha256 "b7a0d147c57c2814fa596149c5e5e5e91a0fd14643b3e338161908d4c2286e56"
   license "MIT"
   head "https://github.com/datalad/datalad.git", branch: "maint"
 
   bottle do
-    manifest_sha256 "a5c179ce1df9d37f5cc66b22127954a24cd0a9c14e878bb0c4eecc2d2cd86303"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4f8e67c3ca123a99f7f601ff52b206b926beda3366d2edc643f791697080df8e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e1104e0eacf86860ee448b065c9b6819e9dfa6640518b1fdb35f52b459a41980"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0022838a1f33a442af1b79d77afc61aec4f6413229e9fee4fb30c4a06bfb0ced"
-    sha256 cellar: :any,                 arm64_linux:       "deff5d4d11ec57bb1c81b3d159b15b0ad85ed74790b50f85eef316dbdf02511e"
-    sha256 cellar: :any,                 x86_64_linux:      "9835b3740a6f2dcfcccd1ac591e6ffd6c7759929443c90c436ea01f1caed828a"
+    manifest_sha256 "4a3386118a1236cb42e4251e0a046dc1f0ed6f9d4d98a6c9cc2a4f9de04f52a5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de6669bbd7791643c7378c943e45418c43035ffcc62729f2ce3493e507ba1274"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61f24df2af59a7b85d4deeaba381d7bd9b12a8615c095192707cc37f97b62366"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d71a453be2e9fcc776b701da8a13cc5084ada178f52c0339a66323b2a9d24e1"
+    sha256 cellar: :any,                 arm64_linux:       "2c8eb5608c707db44561aae6447d64bf8a26412f39786b5274c796d6d48aa3b2"
+    sha256 cellar: :any,                 x86_64_linux:      "6ffdd2501c30018b2a6e13de14063ad69ea2a54bfd9ba8e8e7e902829ab291d6"
   end
 
   depends_on "certifi" => :no_linkage
