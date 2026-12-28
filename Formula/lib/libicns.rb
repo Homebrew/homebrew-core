@@ -5,7 +5,7 @@ class Libicns < Formula
   mirror "https://deb.debian.org/debian/pool/main/libi/libicns/libicns_0.8.1.orig.tar.gz"
   sha256 "335f10782fc79855cf02beac4926c4bf9f800a742445afbbf7729dab384555c2"
   license any_of: ["LGPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 5
+  revision 6
 
   bottle do
     manifest_sha256 "cae5b07565fca2826ce6cb248071ec833529bbd83effcec0eb46f6842686e6cf"
