@@ -1,17 +1,17 @@
 class Prs < Formula
   desc "Secure, fast & convenient password manager CLI with GPG & git sync"
   homepage "https://timvisee.com/projects/prs"
-  url "https://github.com/timvisee/prs/archive/refs/tags/v0.5.9.tar.gz"
-  sha256 "4ee5c981a1b6ab0943d6e390c72cd1f339d872982e838299fa91013d9285a53d"
+  url "https://github.com/timvisee/prs/archive/refs/tags/v0.5.10.tar.gz"
+  sha256 "76115774064337a407ff4bf522e06e7fa7047b631134e88ffebccb702edbc657"
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "003570db68a9200a19f298b859a10057c0aef164b575a41f47d56f823995ca8f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88c084931f05e2e15d615c7131414d9b2e9aa6e67d1022d533213f558b62aa18"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3026eb5565077f4eccd703dbf6321bc55ea46f5b1963443e8e7b4f42582b514d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72310b68e7fd528a0cceaab71c4884cf7cac7d697e563708228613604d439680"
-    sha256 cellar: :any,                 arm64_linux:       "3a54851ffd25a365bcbf3607e0b2add6590a867bd5eb14b0557a8887e0766c17"
-    sha256 cellar: :any,                 x86_64_linux:      "f6d41d4551b4e01478b7544b0b49842f08c66acb5e955e69174dce9d5bec0b6d"
+    manifest_sha256 "f18f50127f1634e20f09ad1d7b53c127fc31a12cdd15748c5f0f1d2d32a44fa8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d52dcfb3fdbfdb52de0b26f1348d78ff8decf7b89fafd9516880e8b2996d643"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d683d45b48888899ab499b4bc37f6bf7632f4a67e8f4a325496633f1208befc1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56c5e7cd084d87c09d0f235cb23b5e4ced08b4590c6739ae90f108a3ef2822fe"
+    sha256 cellar: :any,                 arm64_linux:       "e730611af0c9999fd3d847e2459e059458b630e0c864166d7f6fc0b545eb09f7"
+    sha256 cellar: :any,                 x86_64_linux:      "ed363ee593e0c979e81f62ef9603a5e439789db499a90c5ac421b80f85a0dc55"
   end
 
   depends_on "pkgconf" => :build
