@@ -1,0 +1,15 @@
+Formula/w/workerd.rb
+  h_9df9c32c3f321d 4-5,53,58,64-73
+  h_9df9c32c3f321d 42-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a7dbbfd31150cb5ea405b896ea7b77add0d3f23",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
