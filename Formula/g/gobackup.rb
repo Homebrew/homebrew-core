@@ -1,8 +1,8 @@
 class Gobackup < Formula
   desc "CLI tool for backup your databases, files to cloud storages"
   homepage "https://gobackup.github.io"
-  url "https://github.com/gobackup/gobackup/archive/refs/tags/v3.1.1.tar.gz"
-  sha256 "dc3ea58f3e2ac91dbf91dc7d7c5a704c03446fec757c1a88625ffcdbe2eedf9b"
+  url "https://github.com/gobackup/gobackup/archive/refs/tags/v3.1.2.tar.gz"
+  sha256 "c3000b2b8625674231c829494f054c2bcd114a2caa4f175c821a945fcb47778d"
   license "MIT"
   head "https://github.com/gobackup/gobackup.git", branch: "main"
 
