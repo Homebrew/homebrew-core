@@ -1,18 +1,18 @@
 class Lsoff < Formula
   desc "List listening TCP and UDP ports"
   homepage "https://github.com/yutat23/lsoff"
-  url "https://github.com/yutat23/lsoff/archive/refs/tags/v0.1.7.tar.gz"
-  sha256 "13357a333afe2b5da2ee676d9cb5197d5fc7706d36e2a70f6fbc95dbfde2c514"
+  url "https://github.com/yutat23/lsoff/archive/refs/tags/v0.1.8.tar.gz"
+  sha256 "1d82823b8767ea5a996cb1cacb57fc8c327a934ef4fd33ec7e8e993986da1da9"
   license "MIT"
   head "https://github.com/yutat23/lsoff.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b5a680fb23459ca8cc748f12112fa322838541336cc09b5028877c6d56cef4b7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f3ffc4fac1ac3a3f82104477ca844aea5acf3682c258fcfb32873520e46cf4d8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a26aae202ad95a7835d7e3f006dbbf4f78f8effd8f336231a73f50546954241"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee9818a6ca05594d2ee112cff981ad50ffa11150c73fc2ac19af12f5166c0758"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a27fcfcb7a769fa949cbb54e8543c3c68d455f37bd0746b1f804f4eda42c7af1"
-    sha256 cellar: :any,                 x86_64_linux:      "e4e092744442f4c6973f6986ee3ada05f61c5f954175f5c7232b6cf246a21bcb"
+    manifest_sha256 "3fbffd59019614ec440aabf503bb8d581d22fefae92996e7401fdabb1a41035e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "35a177bbc0a62c3b9a89bbc48bb394d3a7bf6bb65dc0ced146a87140a16d132f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f58227dd0ff95d1e46aa00dcd7a4969c4dd90ebd16b96d2647030d7d5031f4d7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b8349a15632b6feab793b56a326eacfb49a8387d0b9b7ad70179ad01e12386cd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f0e0b0d7f84bcf7b5913cfa5a674dd6ed90cbaa6cda2e731668f127b8066d79e"
+    sha256 cellar: :any,                 x86_64_linux:      "f36c34ff14eefc05d2e984690da81f0bc6f36a49782a690737da629590d5b96b"
   end
 
   depends_on "go" => :build
