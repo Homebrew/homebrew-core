@@ -6,12 +6,12 @@ class Codeburn < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "8ef6a17ddcb8085c9e2995b35eb192470e2085be14e13464871297d1b4625751"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6564473773f439cedcd596ad50e04658bf971995426860d2d3a541b4d6e33957"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6564473773f439cedcd596ad50e04658bf971995426860d2d3a541b4d6e33957"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6564473773f439cedcd596ad50e04658bf971995426860d2d3a541b4d6e33957"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "78a48ff05d6524c61c109e2c869e75f329d2501c7827a41ec6547765f9f86cdd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "78a48ff05d6524c61c109e2c869e75f329d2501c7827a41ec6547765f9f86cdd"
+    manifest_sha256 "d23ab60aa15eae76ccba244fbc0ee79d3bbcf4588013b5933b38c37c2973786d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5c30a84aa0082d061f44bcfdf3c5052300ca633334f83a309a134faddfad0b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5c30a84aa0082d061f44bcfdf3c5052300ca633334f83a309a134faddfad0b5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5c30a84aa0082d061f44bcfdf3c5052300ca633334f83a309a134faddfad0b5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "163a8c6724fb48f2cb3f649f9f820aac2f941cb2213225186c1b8ef931bbe18c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "163a8c6724fb48f2cb3f649f9f820aac2f941cb2213225186c1b8ef931bbe18c"
   end
 
   depends_on "node"
