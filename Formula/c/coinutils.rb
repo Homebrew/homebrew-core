@@ -1,8 +1,8 @@
 class Coinutils < Formula
   desc "COIN-OR utilities"
   homepage "https://github.com/coin-or/CoinUtils"
-  url "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.11.13.tar.gz"
-  sha256 "ddfea48e10209215748bc9f90a8c04abbb912b662c1aefaf280018d0a181ef79"
+  url "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.11.14.tar.gz"
+  sha256 "251daad730afaeadba20d6a4abca7cd162ae88b06f70d6b877ebb67a1bca95c6"
   license "EPL-2.0"
   compatibility_version 1
   head "https://github.com/coin-or/CoinUtils.git", branch: "master"
