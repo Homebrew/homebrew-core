@@ -18,10 +18,6 @@ class Secretspec < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  on_linux do
-    depends_on "dbus"
-  end
-
   deny_network_access!
 
   def fetch
