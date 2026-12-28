@@ -1,0 +1,14 @@
+Formula/p/pgcli.rb
+  h_9df9c32c3f321d 6-7,23-24,48-49,53-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2d54a3e1c0536f07b10fb0547f4deb2e90718700",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
