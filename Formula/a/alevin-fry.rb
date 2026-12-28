@@ -17,8 +17,6 @@ class AlevinFry < Formula
   depends_on "cmake" => :build
   depends_on "rust" => :build
 
-  uses_from_macos "bzip2"
-
   deny_network_access!
 
   def fetch
