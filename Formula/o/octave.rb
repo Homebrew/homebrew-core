@@ -84,8 +84,8 @@ class Octave < Formula
   end
 
   on_linux do
+    depends_on "libglvnd"
     depends_on "libx11"
-    depends_on "mesa"
     depends_on "mesa-glu"
     depends_on "wayland"
     depends_on "zlib-ng-compat"
