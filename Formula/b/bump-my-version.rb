@@ -3,18 +3,18 @@ class BumpMyVersion < Formula
 
   desc "Version bump your Python project"
   homepage "https://callowayproject.github.io/bump-my-version/"
-  url "https://files.pythonhosted.org/packages/81/a1/60973e154027c30d03387fb1db51c0dc6366c8b5221d5c5bb97537310bca/bump_my_version-1.8.9.tar.gz"
-  sha256 "8e8411bab09eb344bf70dbab54b67f46a972bc8852fb4ae70f8b9a4116febee8"
+  url "https://files.pythonhosted.org/packages/ea/ec/18a85ca687d0830773903436f0f448d23dc86de5f3d520baa0f4c2a4f9f0/bump_my_version-1.9.0.tar.gz"
+  sha256 "7983f2da189fb6e84f1eabbda24f09b3bc506ebfdd927838712311f087e4df67"
   license "MIT"
   head "https://github.com/callowayproject/bump-my-version.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d22d347d691212f8a1226385e6e190a065dea0e484bd8c694b8e6069c6d8290b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f3f09c2384cba00e623ed1058d3beeaaeb7d33410e250c2886bb337efcfa18f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8af52a2202592d1eee23172b53f8288b0e7956bf68f9442c231dc520c6df7289"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3fe73e96f2095648b554ff01b587505bb628e6f928eedab209f2dee13310d83a"
-    sha256 cellar: :any,                 arm64_linux:       "2404117584ce7c44e57e20cc830e6a14a399cd8edf3f17f69db6db6ec21d76d0"
-    sha256 cellar: :any,                 x86_64_linux:      "7acc3659881c898a3098f2b17bf6e905a7e8225a604db0c261fcb0925cb160ea"
+    manifest_sha256 "de653b6c0757ff085c5187d7485bfa5cc247ebff19ecf0f1acda16cbc9f7706e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40948dcd3da49f17309e2e0aef9901ed798a21626cedb06c05a0adafcc24f917"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a1a816d5878d6e50b2571292579c18cfad03a134543f2020eb5d0700d228efc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7c800fb7c46827fbebd26712d954b2a620320ebcc2544d2d5ea70919f1c93110"
+    sha256 cellar: :any,                 arm64_linux:       "df75664298bc2e415fd1342c779fd8fa8cf2b1f7375a0a6e532fc93221be1601"
+    sha256 cellar: :any,                 x86_64_linux:      "c4f41bc057eb83a33376d3ba128536f4e16ff943368855e26f477eac93ae9748"
   end
 
   depends_on "certifi" => :no_linkage
