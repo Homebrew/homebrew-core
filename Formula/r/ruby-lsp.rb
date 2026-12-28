@@ -4,6 +4,7 @@ class RubyLsp < Formula
   url "https://github.com/Shopify/ruby-lsp/archive/refs/tags/v0.26.11.tar.gz"
   sha256 "231ed17b9c011361da26ef49b7cd9b75224004398ac0300d104b1bb38f4c6d82"
   license "MIT"
+  revision 1
   head "https://github.com/Shopify/ruby-lsp.git", branch: "main"
 
   bottle do
@@ -23,6 +24,10 @@ class RubyLsp < Formula
 
   def fetch
     ENV["BUNDLE_PATH"] = ".bundle"
+
+    # The lockfile has no arm64 Linux platform, so Bundler resolves again there
+    # and rejects any Bundler version that the Gemfile doesn't allow.
+    inreplace "Gemfile", 'gem "bundler", "~> 4.0.0"', 'gem "bundler", "~> 4.0"'
 
     system "bundle", "config", "set", "force_ruby_platform", "false" # due to sorbet-static
     system "bundle", "cache", "--no-install"
