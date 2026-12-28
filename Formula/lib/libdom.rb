@@ -1,10 +1,10 @@
 class Libdom < Formula
   desc "Implementation of the W3C DOM"
   homepage "https://www.netsurf-browser.org/projects/libdom/"
-  url "https://download.netsurf-browser.org/libs/releases/libdom-0.4.2-src.tar.gz"
-  sha256 "d05e45af16547014c2b0a3aecf3670fa13d419f505b3f5fc7ac8a1491fc30f3c"
+  url "https://download.netsurf-browser.org/libs/releases/libdom-0.5.0-src.tar.gz"
+  sha256 "2ec188825fb65d910176223935707d54f562a0df3a5a2799ac37963be0a3e819"
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url "https://download.netsurf-browser.org/libs/releases/"
