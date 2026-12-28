@@ -7,12 +7,12 @@ class Kubecm < Formula
   head "https://github.com/sunny0826/kubecm.git", branch: "master"
 
   bottle do
-    manifest_sha256 "929443738622b078474ab5fe8f250a41f02ddf7c4207738da375f5544fae84d8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29c168a553c3504bb4389284cb38536b772eb80ad969d2f584eaf8b821686466"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29c168a553c3504bb4389284cb38536b772eb80ad969d2f584eaf8b821686466"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "29c168a553c3504bb4389284cb38536b772eb80ad969d2f584eaf8b821686466"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "66efde356eb0be1587f763c9646afd315d04721cc9437eb395e4da35edb89910"
-    sha256 cellar: :any,                 x86_64_linux:      "d5eb5aa29bd3bbedbdfb9ef0876160a6690ed49ecdcf39e15d8f9e41acd3b4dd"
+    manifest_sha256 "e2c6e6dfa4d29c1bf304ff1f175dd060969ed74df7ab31de8ff8f76e84f3296a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3366986bb555b0e6e7d66ba6729ab3fb1ff5ace97158985e297a558c507d69e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3366986bb555b0e6e7d66ba6729ab3fb1ff5ace97158985e297a558c507d69e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3366986bb555b0e6e7d66ba6729ab3fb1ff5ace97158985e297a558c507d69e4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "17bbf78aab77e6281d1579e9f2c5b9877b07002bdf3bf4dd93697519dacbe439"
+    sha256 cellar: :any,                 x86_64_linux:      "3abb2005d4c9046e245e9297fc38813a693a971afcaceaba73df2985eb1acc5f"
   end
 
   depends_on "go" => :build
