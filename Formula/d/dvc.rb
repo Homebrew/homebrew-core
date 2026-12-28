@@ -3,18 +3,18 @@ class Dvc < Formula
 
   desc "Git for data science projects"
   homepage "https://dvc.org"
-  url "https://files.pythonhosted.org/packages/13/1e/957a50eab8af18a5837bf47f148b90dac36650150faca840d5c020272098/dvc-3.67.1.tar.gz"
-  sha256 "0a941016a10ac8c99b5342e5a964c9bff29c191f7b3539ff3e04910d828f82ab"
+  url "https://files.pythonhosted.org/packages/e8/e2/61ecfe6a71a8bc94bad82823ab514a2b7322d9716749d967e0f6d177ebf4/dvc-3.68.0.tar.gz"
+  sha256 "0adbec0ab6d6bf1fb4cd4bdabd96191d3b5aa7d2805b385953cefa35fadd2631"
   license "Apache-2.0"
-  revision 24
+  head "https://github.com/treeverse/dvc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "caf6e3cdce935eba51b5f4a5463a283195a0ea8f499f257431ef509f904684c1"
-    sha256 cellar: :any, arm64_golden_gate: "62912b32f2219cdf302c38978a900b280096c5c7cb22c2ea7f4ccb09cf28a5e7"
-    sha256 cellar: :any, arm64_tahoe:       "e1d4849b3a737a2ffec63013ec6e2d3db8fdc988fe18dbed4bc0f807a15a0e1e"
-    sha256 cellar: :any, arm64_sequoia:     "092e4b72c08311d0ff884793b45caddc7a38c9a7f3ed7385382cb3c38a3a0b43"
-    sha256 cellar: :any, arm64_linux:       "bab6e65f15cd561cbbe2da35db18e9353aa8fe46c1854c2bd4c0a29b28a26bc3"
-    sha256 cellar: :any, x86_64_linux:      "fe3be447846c177bec22040ffd29a65ef1c687cbc5af5daf28ea824407310dc6"
+    manifest_sha256 "bea671e0d4dad69be4ba9ef06db5c5d958d157bd6e482e0b080ec776df8594d5"
+    sha256 cellar: :any, arm64_golden_gate: "0949943f293b537e0b0b33218478f21f31d9cb4170f652f7c87cc43b39091246"
+    sha256 cellar: :any, arm64_tahoe:       "6074418a921ecef7fe37e31b0f79f8fcfeaf8fd45363ff21ac01abfe5420c521"
+    sha256 cellar: :any, arm64_sequoia:     "940afa82e435de273d29b482e458b31d24fe5b7a808ba50d4a63c2d57cf656ae"
+    sha256 cellar: :any, arm64_linux:       "52054ca591b4534bb03e14f9d45dcf72158bb6cafbee8b580dd858d1dea6daff"
+    sha256 cellar: :any, x86_64_linux:      "3bec201869340f7c993a2fef7a106e4097af8c93a66964f7552670fd33084a8a"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -27,7 +27,6 @@ class Dvc < Formula
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
-  depends_on "numpy"
   depends_on "pydantic" => :no_linkage
   depends_on "pygit2" => :no_linkage
   depends_on "python@3.15"
@@ -36,16 +35,8 @@ class Dvc < Formula
     depends_on "patchelf" => :build # for pyarrow
   end
 
-  # orjson is an optional dependency of dvc-data and sqltrie,
-  # and has unpatched critical vulnerabilities.
-  # - https://github.com/treeverse/dvc-data/blob/3.18.3/src/dvc_data/json_compat.py#L4-L19
-  # - https://github.com/treeverse/sqltrie/blob/0.12.0/src/sqltrie/serialized.py#L5-L22
-  # - https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
-  # TODO: This is only a stopgap measure.
-  # Check if upstream has mitigated this in both dvc-data and sqltrie.
   pypi_packages package_name:     "dvc[all]",
-                exclude_packages: %w[certifi cryptography numpy orjson pydantic pygit2],
-                extra_packages:   "boto3" # https://github.com/treeverse/dvc/issues/10966
+                exclude_packages: %w[certifi cryptography pydantic pygit2]
 
   resource "adlfs" do
     url "https://files.pythonhosted.org/packages/f4/29/9937905acfaf3e4826d7782f8efab845bb11eaa2e24749a16eeab32e7fa0/adlfs-2026.8.0.tar.gz"
@@ -118,13 +109,13 @@ class Dvc < Formula
   end
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
-    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
+    url "https://files.pythonhosted.org/packages/81/49/ed5eda857def796df933e7f09e44af15f585408f5baa80fe0415197ff751/argcomplete-3.9.3.tar.gz"
+    sha256 "4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"
   end
 
   resource "asyncssh" do
-    url "https://files.pythonhosted.org/packages/53/e6/34d6b8007ed5a39d234ca39494ef54facaa63ac9f4a613fe2add9e6c83d0/asyncssh-2.24.2.tar.gz"
-    sha256 "d55e313d66717a697d940f55adf5eeef7d740b4b7d177fe004212ee98e337bef"
+    url "https://files.pythonhosted.org/packages/35/55/ba64918fc974ebd7c835d5e8ad9ddb34dd829e7269ef1ec0fdee36949700/asyncssh-2.25.0.tar.gz"
+    sha256 "361d3021960ad426a9fca3d2f07d3afbced6f4aa7d29f3c8148ac829a4fdb789"
   end
 
   resource "atpublic" do
@@ -160,11 +151,6 @@ class Dvc < Formula
   resource "billiard" do
     url "https://files.pythonhosted.org/packages/96/ba/4ee8c6d14b3e9b5ce89b5b070f1352e6cadefde3f6bc36afcfee5e7158a2/billiard-4.3.2.tar.gz"
     sha256 "9eb83c99b1cf7acb1fed86c1dfd477157000a1a2c0108005c1e5837b55d2acba"
-  end
-
-  resource "boto3" do
-    url "https://files.pythonhosted.org/packages/94/a7/61f0295f79dfdcebb5aa01f86c614fac7e1294faabbd66259d3609c50539/boto3-1.43.117.tar.gz"
-    sha256 "f3d314908d866b577ee6b74ed432c21e565c4c4dbd640ef3fd5e0da30fa13a98"
   end
 
   resource "botocore" do
@@ -253,8 +239,8 @@ class Dvc < Formula
   end
 
   resource "dvc-data" do
-    url "https://files.pythonhosted.org/packages/c3/2f/e00e933d10512ca7ec4f3f2f450d915e6bed4c01cf666d50a1a8f9b033ff/dvc_data-3.18.3.tar.gz"
-    sha256 "61c8085a7c5b5e3ecaa86d63c3f22dc7c951a5dc55bd0a1bb5afa15377a25b1a"
+    url "https://files.pythonhosted.org/packages/a5/ff/a6e2e5154fad4de0496b19cdac295c3a7133dd89057b7ad7aefc26cf1533/dvc_data-3.18.5.tar.gz"
+    sha256 "591cf52e6feefb1a7a005e5cc5db474b1060527d81513335379ae0751b712321"
   end
 
   resource "dvc-gdrive" do
@@ -328,8 +314,8 @@ class Dvc < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz"
-    sha256 "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
+    url "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz"
+    sha256 "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"
   end
 
   resource "flatten-dict" do
@@ -338,8 +324,8 @@ class Dvc < Formula
   end
 
   resource "flufl-lock" do
-    url "https://files.pythonhosted.org/packages/c8/82/a41c7a3b2493f1bdf2ee4adc6c8e164bb8ca7bc8bf4f7e1400f6c0b232d6/flufl_lock-9.2.0.tar.gz"
-    sha256 "333ffe41bda10bd11e21817e7bb699d5f87dfc56bf036e573f0a7208050c23ae"
+    url "https://files.pythonhosted.org/packages/b5/15/0abc3a1c66d12adf75a613780d1230a93606215be6880fec491353244a65/flufl_lock-10.0.0.tar.gz"
+    sha256 "4c425ced02827b03ee09a224ac292dde38451e05ec5bf6ddc93c5aa5d55a4267"
   end
 
   resource "frozenlist" do
@@ -373,8 +359,8 @@ class Dvc < Formula
   end
 
   resource "google-api-core" do
-    url "https://files.pythonhosted.org/packages/d8/6d/435b9124a9fd9f93e81c305648266221ed45c48266e19e992b659f7037b1/google_api_core-2.46.1.tar.gz"
-    sha256 "38799a020795873a0292d5a0a9d427639f35d817c42e43d67de06c7cfe4b4b4c"
+    url "https://files.pythonhosted.org/packages/32/28/cf3f3082e69cb8aaa230a67fd0c346e9147ae362584497ac971b6799f646/google_api_core-2.46.2.tar.gz"
+    sha256 "5904871e1779d85dbf44768ec8f3927c736816bc4a18ad824e2aa18e9e91623f"
   end
 
   resource "google-api-python-client" do
@@ -383,8 +369,8 @@ class Dvc < Formula
   end
 
   resource "google-auth" do
-    url "https://files.pythonhosted.org/packages/2b/68/436cd7aa8693c7847ed6a1ba005646d515f0d953952a1a452e5d5c40b6b0/google_auth-2.63.6.tar.gz"
-    sha256 "726e51026e783101621746efabc8331ab2bf5551dd752e18f9f3af5f7e1a694f"
+    url "https://files.pythonhosted.org/packages/26/2b/92aed12f9db3d91370db1d0b6245f13a98154a1606080fdf97c6cdca41dc/google_auth-2.63.7.tar.gz"
+    sha256 "98b2b03bdd951e643512e34d3da528c1a7af85d4d2fead61512c3f5a89a3b944"
   end
 
   resource "google-auth-httplib2" do
@@ -393,18 +379,18 @@ class Dvc < Formula
   end
 
   resource "google-auth-oauthlib" do
-    url "https://files.pythonhosted.org/packages/c4/40/1d7901e454831247e377ef3f642cb857cc0e82ec4d2380b7a148a48f20d1/google_auth_oauthlib-1.5.0.tar.gz"
-    sha256 "b351107c7dd9017f426cbb0272ea1bc04f469020fd18f4443c7d40362e0b1510"
+    url "https://files.pythonhosted.org/packages/fc/57/8955d928f3279af1d66e064130ae401b986f93e592fb19144c321fe3533a/google_auth_oauthlib-1.6.0.tar.gz"
+    sha256 "654fa95d015fd3968167fcb10251759b2becf07afde10f4c5fd33f09661e66b3"
   end
 
   resource "google-cloud-core" do
-    url "https://files.pythonhosted.org/packages/16/ab/c2521b9fbd43402a3416c01217123ba85ea044be7f00571a272291ad04a0/google_cloud_core-2.9.1.tar.gz"
-    sha256 "7d7765d08529ae82eb94c5f0409787c6c195d9de950bb0aadf08d3d5c4ab5f4f"
+    url "https://files.pythonhosted.org/packages/24/ef/bfeba5c01ed5cff4b768c98f1911fa568eaef15ef5785813123ce67d71ff/google_cloud_core-2.9.2.tar.gz"
+    sha256 "e89f2fc35ceae247803940c17fec20ee447a270f4f945a1d44c708c392adf49b"
   end
 
   resource "google-cloud-storage" do
-    url "https://files.pythonhosted.org/packages/4e/07/6039197de23ab773f5bb27ea3934ffa90e7a23453b41b301d4c093eb062c/google_cloud_storage-3.18.1.tar.gz"
-    sha256 "d75c8222b753427ee46e9d57277e0fea27be2934b6e6be2ebd90600c98a43401"
+    url "https://files.pythonhosted.org/packages/23/43/32b078a4c2ff5f4583c072486e8b517eea81558f8620f71e2818b0030504/google_cloud_storage-3.18.2.tar.gz"
+    sha256 "18ca009b2b2d620a392651b66417d52e8111a6a14ecfdf5374f237d3463bca14"
   end
 
   resource "google-cloud-storage-control" do
@@ -418,8 +404,8 @@ class Dvc < Formula
   end
 
   resource "google-resumable-media" do
-    url "https://files.pythonhosted.org/packages/cf/64/df6a482d5aa39d7f7be186d892377d605cae6c88525fd851d456e8bbe9c9/google_resumable_media-2.11.0.tar.gz"
-    sha256 "febd83686752799661b4de575f0b993c5c25c349a5362556fc4d7be164056a37"
+    url "https://files.pythonhosted.org/packages/68/e8/500ea386c014d8178601b2667ab1be112580e2cdfda1b2a06a7084ba523e/google_resumable_media-2.11.1.tar.gz"
+    sha256 "e00ecb2af9297fcd49a5b5fd444130f62b3b239f93ced529d61c0046d022e0af"
   end
 
   resource "googleapis-common-protos" do
@@ -508,13 +494,18 @@ class Dvc < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
     url "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz"
     sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
+  end
+
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
   end
 
   resource "msal" do
@@ -528,8 +519,8 @@ class Dvc < Formula
   end
 
   resource "multidict" do
-    url "https://files.pythonhosted.org/packages/7b/6b/29ef8e752f5854dcc267ded0652c475bec99b86f255957a0d4fcad657b18/multidict-7.2.1.tar.gz"
-    sha256 "e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede"
+    url "https://files.pythonhosted.org/packages/92/4d/3739e382b5af9b00f9a28e139931dcdb435e846627799766888ade5ffffa/multidict-7.3.0.tar.gz"
+    sha256 "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
   end
 
   resource "networkx" do
@@ -553,8 +544,8 @@ class Dvc < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/7d/b0/99de1d44362c8cafb4ea383f28274fd5af2c06ca538983c912e1f9a6ec67/opentelemetry_api-1.46.1.tar.gz"
-    sha256 "070965952c8c5c5fe4784b19c1a413aaa9d4f9e0651bc3cbac4aa8a74888acd9"
+    url "https://files.pythonhosted.org/packages/ce/34/4c10355ecd42186c1b6585ec1bb8515e7ea2b62aa271664feb60f723e9e1/opentelemetry_api-1.46.2.tar.gz"
+    sha256 "8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16"
   end
 
   resource "oss2" do
@@ -578,8 +569,8 @@ class Dvc < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
-    sha256 "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "prompt-toolkit" do
@@ -598,8 +589,8 @@ class Dvc < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
-    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
+    url "https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz"
+    sha256 "31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019"
   end
 
   resource "psutil" do
@@ -608,8 +599,8 @@ class Dvc < Formula
   end
 
   resource "pyarrow" do
-    url "https://files.pythonhosted.org/packages/bc/5e/9cb2a56d5e293aab4e2fbecc5b0620d93227d66b8d5a63c554c31e1f80fe/pyarrow-26.0.1.tar.gz"
-    sha256 "93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72"
+    url "https://files.pythonhosted.org/packages/11/9a/a023d0eb0160adc7f84df95a81fc262a22dd59e07baaa2aa5e295dfd158b/pyarrow-27.0.0.tar.gz"
+    sha256 "5566bb16fb1806a440641c263b24cbd1c64fcda29f5f0d4ee625aee3201c27e1"
   end
 
   resource "pyasn1" do
@@ -623,8 +614,8 @@ class Dvc < Formula
   end
 
   resource "pycryptodome" do
-    url "https://files.pythonhosted.org/packages/76/a3/89358ba8afd9d20f9cda7043c5ef26bbb69a563a5b068a9df9e51c2dc0de/pycryptodome-4.8.0.tar.gz"
-    sha256 "5b3f2e89b0c2850ece98c8df35aac1b7b5fece17a48bf09b2cab04c64662c562"
+    url "https://files.pythonhosted.org/packages/02/c9/53d756f9e9dfaf804354b7fe383fd6660701e0eebe47f2341dab1b7124db/pycryptodome-4.8.1.tar.gz"
+    sha256 "693d42605003de166ce91f4b0eaf1d952a20e32f0c1f723e73913cc9b9410d3d"
   end
 
   resource "pydantic-settings" do
@@ -643,8 +634,8 @@ class Dvc < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pygtrie" do
@@ -663,8 +654,8 @@ class Dvc < Formula
   end
 
   resource "pyparsing" do
-    url "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz"
-    sha256 "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36"
+    url "https://files.pythonhosted.org/packages/c7/e0/19c8f1e51bdf2c0d288cf7a626aaec489fe1f523510b9a2844bbbc36b74e/pyparsing-3.3.4.tar.gz"
+    sha256 "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
   end
 
   resource "python-dateutil" do
@@ -673,8 +664,8 @@ class Dvc < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "pyyaml" do
@@ -712,19 +703,14 @@ class Dvc < Formula
     sha256 "ec078ff0122d28fd21d36ea4987794e4f42ecd6e8785eeaa083208771c1464e5"
   end
 
-  resource "s3transfer" do
-    url "https://files.pythonhosted.org/packages/0d/61/1ae30166dbcdff16c5ede52db0c896a911f2ca8becd8efa5cce3fd283887/s3transfer-0.19.4.tar.gz"
-    sha256 "5a95b3b2406d40a141aaecc970015a4121fa7a34f6645284066cae069d1fa0e3"
-  end
-
   resource "scmrepo" do
     url "https://files.pythonhosted.org/packages/90/d5/62ab01546616c42d05e11fe133ce80e1d5c5c601bfc391de41f52e32ce66/scmrepo-3.6.2.tar.gz"
     sha256 "750741af151e4c602dbf1456b49c7a1d27844527ba94db1e0c580b167cbd9316"
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/1c/4c/2a055b8b795e8df3c21f72a2a2ba0fb5e3b740d70d271add8738f1c67036/semver-3.2.1.tar.gz"
-    sha256 "0758c6e930eaa92d1fa6522cdfaed9f1d7d960e969e690a9438bbcf87fbe8cde"
+    url "https://files.pythonhosted.org/packages/bd/06/bef2db55012e56fc92c0fa9dd29feb5f2af4936a0e171c54d30949ff47ce/semver-3.2.2.tar.gz"
+    sha256 "ac792a1e542488942e6f13c86a5357c32aa2563a7c5f40b05fd5ff6ef6049dc1"
   end
 
   resource "shortuuid" do
@@ -748,13 +734,13 @@ class Dvc < Formula
   end
 
   resource "sqltrie" do
-    url "https://files.pythonhosted.org/packages/d9/88/2fa436e86fa3f8e41f57abb0addcc76e18f8b5bde0b5f7eea97a1a67392f/sqltrie-0.12.0.tar.gz"
-    sha256 "5480decfe75a9f3260f43a52ca69b316122e507338658ad565c0c818aeb734e5"
+    url "https://files.pythonhosted.org/packages/f1/f6/de739a1ee3d098d0907b94f7adf386803e384adef06c1fee982687e5aa90/sqltrie-0.13.0.tar.gz"
+    sha256 "6140a72ca670dea086cf7b536fa5e4cb83d415e7c44cab5f351fd470644f7a6b"
   end
 
   resource "sshfs" do
-    url "https://files.pythonhosted.org/packages/61/3a/6a41bc6a2a1bc49bf191a77e251db442b5204064bb79f869b25527f0d8f4/sshfs-2026.11.1.tar.gz"
-    sha256 "7f10dc95d5cd21e37a954152f81e251370610983ffb99cef580323c9e7834e34"
+    url "https://files.pythonhosted.org/packages/10/cc/5ab3417ea8383ef565cea00737dc1a7968ba10b1513564c730285970b45b/sshfs-2026.12.0.tar.gz"
+    sha256 "06f4961336236a456e9c5df2e94c486d2d722fba32e3af5be88fb2f2cc42ce73"
   end
 
   resource "tabulate" do
@@ -768,8 +754,8 @@ class Dvc < Formula
   end
 
   resource "tqdm" do
-    url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
-    sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+    url "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz"
+    sha256 "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c"
   end
 
   resource "tzlocal" do
@@ -841,15 +827,8 @@ class Dvc < Formula
 
   test do
     output = shell_output("#{bin}/dvc doctor 2>&1")
-    assert_match "gdrive", output
-    assert_match "gs", output
-    assert_match "http", output
-    assert_match "https", output
-    assert_match "oss", output
-    assert_match "s3", output
-    assert_match "ssh", output
-    assert_match "webdav", output
-    assert_match "webdavs", output
-    assert_match "webhdfs", output
+    %w[gdrive gs http https oss s3 ssh webdav webdavs webhdfs].each do |remote|
+      assert_match remote, output
+    end
   end
 end
