@@ -8,12 +8,12 @@ class Opentofu < Formula
   head "https://github.com/opentofu/opentofu.git", branch: "main"
 
   bottle do
-    manifest_sha256 "90914e00ab825c4f95561ab9b8d0542a4b6788a26cf521b189031c9f1b878741"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "713f553f8b22e41d7113d5f5c1f7fd79f28c536c4d39548589dc43749061b92f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa6dd1f28392fb195ee37862258b2190e4aae9389dde66c788c5f1f41e4f7765"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9dd85a07a59f902ef2fe224e6074a3a088a9de3b4f8738cb88ba09e0d572b5db"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2b32f9008cf236c0c1adfbdb6a95c9706a38e1564899d5f1573455d753198356"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c009b5d03e29725396a5b0cd0c45471f5fd0276b57618ae7a1bebbb8d37a9f60"
+    manifest_sha256 "18c00f0c966e0e0d885a11a53016cb8c6d15e063cc0e3701b4a94ef349c7991d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "18a5d44260b4c57f6e176df4a902a8222425c749f58047787eaeacc0bcf5c934"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "141b2b0444f2d5c9d675d7086a82f680d4c04eb2f293ad6442f95df06ef973d4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83a56e419258003fef83e15f428dcdc1ac5405e5bbf1c3e835b3fd1c8d94c578"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2cbc885990104d557a46831cdfc6b1e3ae0916e24851a81194339de0c9fd1c6b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7583bc0daa34dd9a3cd176eee53dcb4b8dce6093653c4458124e8e3763b2694b"
   end
 
   depends_on "go" => :build
