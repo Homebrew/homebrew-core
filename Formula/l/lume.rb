@@ -1,8 +1,8 @@
 class Lume < Formula
   desc "Create and manage Apple Silicon-native virtual machines"
   homepage "https://cua.ai"
-  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.11.7.tar.gz"
-  sha256 "70e16c738b6d52a2522f528cd7cf49841ba35605a59cc393de4e3d4219c52b79"
+  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.11.8.tar.gz"
+  sha256 "446af9d2c29b0960f7ee79951466d57ef432a55802b5b85a30e968fea22ee04e"
   license "MIT"
   version_scheme 2
   head "https://github.com/trycua/cua.git", branch: "main"
