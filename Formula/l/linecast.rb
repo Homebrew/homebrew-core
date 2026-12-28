@@ -8,8 +8,8 @@ class Linecast < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "38167ec77e5fb7bcc1fdb1ed7afd770dabff02f3a9517ec5f0f33b46b140eaa4"
-    sha256 cellar: :any_skip_relocation, all: "8e5bd93dfcd4e0376df319750d5dce531b300b782d4d3632741dbf1d40b44cb7"
+    manifest_sha256 "7622ea234d463a1cb48fe1b526005da73e65d7894bf6b7fb3ab3559f327cf35b"
+    sha256 cellar: :any_skip_relocation, all: "2b02663b3c04e4fafd12d2713ec2c1b6d006fbb45ccd057088eed7f837f2d1f7"
   end
 
   depends_on "python@3.15"
