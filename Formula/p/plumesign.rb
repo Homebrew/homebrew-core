@@ -15,6 +15,9 @@ class Plumesign < Formula
     sha256 cellar: :any,                 x86_64_linux:      "6e3decb387569366e07a67dec8b688eff0f1f29a64e9986c9c5e5030bb46b8cb"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_archived
+  disable! date: "2027-12-27", because: :repo_archived
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "zstd" => :build
