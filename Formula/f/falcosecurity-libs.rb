@@ -61,7 +61,7 @@ class FalcosecurityLibs < Formula
   test do
     system ENV.cxx, "-std=c++17", pkgshare/"scap_event.cpp", "-o", "test",
                     "-I#{include}/falcosecurity",
-                    "-L#{Formula["googletest"].lib}", "-L#{lib}",
+                    "-L#{formula_opt_lib("googletest")}", "-L#{lib}",
                     "-lgtest", "-lgtest_main", "-lsinsp", "-lscap_event_schema"
     system "./test"
   end
