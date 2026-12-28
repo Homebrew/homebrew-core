@@ -1,8 +1,8 @@
 class Jbig2enc < Formula
   desc "JBIG2 encoder (for monochrome documents)"
   homepage "https://github.com/agl/jbig2enc"
-  url "https://github.com/agl/jbig2enc/archive/refs/tags/0.32.tar.gz"
-  sha256 "5b3b1c48617e5b1608f916a78038ea867a2c9eb20c2ff34a78a48a243f655c2a"
+  url "https://github.com/agl/jbig2enc/archive/refs/tags/0.33.tar.gz"
+  sha256 "89a2b5589a13ac3360a9d2c8dd4062597d36de811930cfce6fba2344ebfc12db"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/agl/jbig2enc.git", branch: "master"
