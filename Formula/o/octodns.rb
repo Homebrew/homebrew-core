@@ -3,19 +3,18 @@ class Octodns < Formula
 
   desc "Tools for managing DNS across multiple providers"
   homepage "https://github.com/octodns/octodns"
-  url "https://files.pythonhosted.org/packages/d7/dc/7459cfb9f3bf85aa541b1b3283f0d9749e82be3d70b03129409b72b4f0e2/octodns-1.22.0.tar.gz"
-  sha256 "b880ece209a19f33edc05ec13db55abee844e4a851978a19c48b4e3ef317bbf0"
+  url "https://files.pythonhosted.org/packages/40/6c/32721a7c5ace83b257b52bf474a3fee2e401436ad5495032229dd8140c0e/octodns-1.23.0.tar.gz"
+  sha256 "d53964aa01d90f3185b25171b008fa51f470f9d77ecf731efdc761fe5ee88437"
   license "MIT"
-  revision 1
   head "https://github.com/octodns/octodns.git", branch: "main"
 
   bottle do
-    manifest_sha256 "88b1990e8879f751183d822c842cc00b396ee2906bbd9c0cd26fc08e9f666957"
-    sha256 cellar: :any, arm64_golden_gate: "a607178fb1a7aaced381219620ad9071fa884bf8f6a902e49051a1ef0a9bd835"
-    sha256 cellar: :any, arm64_tahoe:       "e11effc2a17845539fabc8276b03b4b5f03e21ed2867dfb68370e596396fd08e"
-    sha256 cellar: :any, arm64_sequoia:     "70f594d225c9b4026ee02cf6c39c7aff64893847368931a78e210403396c7796"
-    sha256 cellar: :any, arm64_linux:       "2290656400a7b312f06e1dd73810a1b2846d234b96930af46a788292849b539c"
-    sha256 cellar: :any, x86_64_linux:      "cf06ef0095f8e086a3c3987a383559458e25b7e4a12cc72114f73e8ce88eb3b1"
+    manifest_sha256 "bf025f3bb6e98687b4ad72fc9828372672cf93ff21d41734dc8240b354a23159"
+    sha256 cellar: :any, arm64_golden_gate: "527e59cf54f1c65211f46b07b4dda6e4c721e0e0090f3b56b65e516e8891ee46"
+    sha256 cellar: :any, arm64_tahoe:       "75b5a5dd240bac713e0c3f7b87fd7daaf2869b5d8212302256dfaf03047149e6"
+    sha256 cellar: :any, arm64_sequoia:     "0b22578ead63036daf50b9450b9a692231a35cc8ad4b3c55ef65080b452074b4"
+    sha256 cellar: :any, arm64_linux:       "bad17e6a3da8382fa459fc02db213e2594603c9b002d37be72b97d8f1978b113"
+    sha256 cellar: :any, x86_64_linux:      "ad3b23d0cf1d3326a0c22505ffc3fe8a16cb3915a8244c822a5d084558b032b0"
   end
 
   depends_on "rust" => :build # for dnspython > uv_build > maturin
@@ -33,8 +32,8 @@ class Octodns < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "natsort" do
@@ -48,8 +47,8 @@ class Octodns < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "tzdata" do
