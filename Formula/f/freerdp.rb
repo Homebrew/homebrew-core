@@ -1,8 +1,8 @@
 class Freerdp < Formula
   desc "X11 implementation of the Remote Desktop Protocol (RDP)"
   homepage "https://www.freerdp.com/"
-  url "https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.35.0.tar.gz"
-  sha256 "9434c15d96864f2e5693750bf87093c1fba29f89476d4bb61a5702d5955938f8"
+  url "https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.35.1.tar.gz"
+  sha256 "ac5139949c079ffb1ad8ff3dd25df0746f15bd41efd072dbbd66eb0e229e9e77"
   license "Apache-2.0"
   head "https://github.com/FreeRDP/FreeRDP.git", branch: "master"
 
