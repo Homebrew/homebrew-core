@@ -23,21 +23,19 @@ class Fifechan < Formula
 
   depends_on "cmake" => :build
   depends_on "utf8cpp" => :build
-  depends_on "allegro"
   depends_on "freetype"
   depends_on "sdl3"
   depends_on "sdl3_image"
   depends_on "sdl3_ttf"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
   end
 
   deny_network_access!
 
   def install
     args = %W[
-      -DCMAKE_POLICY_VERSION_MINIMUM=3.5
       -DUSE_VCPKG=OFF
       -DFIFEGUI_EXAMPLES=OFF
       -DFIFEGUI_TESTS=OFF
