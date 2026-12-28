@@ -1,8 +1,8 @@
 class Flyline < Formula
   desc "Supercharged Bash plugin replacement for readline"
   homepage "https://github.com/HalFrgrd/flyline"
-  url "https://github.com/HalFrgrd/flyline/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "c805d6227252d51e1863a9901a34f6b6b157b243cc0ca18651da11aa13f1da7b"
+  url "https://github.com/HalFrgrd/flyline/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "8b14afc1f271e0032f326689cc3e9556333cab647ef98f98f099b7c47b410990"
   license any_of: ["GPL-3.0-only", "MIT"]
 
   bottle do
