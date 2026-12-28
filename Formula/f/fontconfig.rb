@@ -21,12 +21,13 @@ class Fontconfig < Formula
   end
 
   bottle do
-    manifest_sha256 "f7f4eb0ad9323cc2552e011d462fb339128286b65b0e8068faf390d8537332ae"
-    sha256 arm64_golden_gate: "88eb2338713194e413fd5f903e88a6e741c040fc9d4ad7b5231558891472fc83"
-    sha256 arm64_tahoe:       "d2a79d8a706ee81b6e861df97099d2afc736d7ca73cb650c4d1f71a94a7ddd3c"
-    sha256 arm64_sequoia:     "17a77861545a9b2edd2cf1564c9404011f77bdb6d172fb47ce210b17c5002dbc"
-    sha256 arm64_linux:       "685b3e7855f7b4a24d360b4e3276b8e1ccc10bbe168477ec20b3d1b871d950f2"
-    sha256 x86_64_linux:      "dd22191b7cf210b0474124cfb518c3f222389ccab6bad20282db0d421a007d75"
+    rebuild 1
+    manifest_sha256 "3d230254db604e311612c624a169192a720b1b003d719cc49b3225b97ebe95b2"
+    sha256 arm64_golden_gate: "bfc5035207cdc8a5bbae89cad5916f60e7ddf639df58c74979d7069a909ac764"
+    sha256 arm64_tahoe:       "30769fca6914a41cc1d2803e098da07b39c605613965567e6c262c79bada128f"
+    sha256 arm64_sequoia:     "083daa6aa2c348f4c1267b298175b0c97254a1fce34d081a8652ecc1a215c20e"
+    sha256 arm64_linux:       "c741981cc1f22d0a1acc09599199a2312cd3c5a5beda2be53d34a572ea299f55"
+    sha256 x86_64_linux:      "9a1af738d2a20c690f7e0412b729da10b9427f16a653cda1846783951d5bca44"
   end
 
   depends_on "gettext" => :build
@@ -76,7 +77,9 @@ class Fontconfig < Formula
   end
 
   post_install_steps do
-    run "fc-cache", args: ["--force", "--really-force", "--verbose"], base: :bin
+    # Clear the caches instead of using `--force`, which adds a two second sleep
+    remove "cache/fontconfig/*.cache-*", base: :var
+    run "fc-cache", args: ["--verbose"], base: :bin
   end
 
   test do
