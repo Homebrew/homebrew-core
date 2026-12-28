@@ -8,12 +8,13 @@ class Fd < Formula
   head "https://github.com/sharkdp/fd.git", branch: "master"
 
   bottle do
-    manifest_sha256 "80f2f3ad9f36c2f2460ba5c57a29dbf7cad4fd818e41eb815cb12a7ea2886f29"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e03e492b6c6ace144f79e6397b91fff0138b0657fb4c2332ddabe1fda3da5912"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a8696259e252df9394e6f06488fde396b26caa14b4475e4c19074147031c99db"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c22e0e1a76286468c5a8fe2c3e0898dd7bfa127d66374d8bba5368b77dfed792"
-    sha256 cellar: :any,                 arm64_linux:       "8c27ae96674f38c491cb6c5c04dd284bff98161c061c96469ab0542008d19bcd"
-    sha256 cellar: :any,                 x86_64_linux:      "56444cb4d1d010cf346dbe8a5b2d6f4140208a6467aedb736f37d15f874943c1"
+    rebuild 1
+    manifest_sha256 "43ad4e640b7c188a7cd9edc0ede6c37147cff7f197d0722d2facbc6b1db20fa2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6734f09393b9d176fb30249539158ffb64da12fa5931ac4eb2a66f1887285ae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "69f9dca716c226f0f803c45887c3458ad4aecb87ab44e6af3905ef8cab3c046d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "49ab0e32ea8d08da7d558b9bf824ee014bf27c41a08a4483f4957f258d26a1b7"
+    sha256 cellar: :any,                 arm64_linux:       "194cd10d31b8be138503b07544133419a4446ae88fa5de219950c1fa930fb73c"
+    sha256 cellar: :any,                 x86_64_linux:      "e8665a20395f69dd2c8dd89d17860e56dfd0e69e1a65458be2340268f5381928"
   end
 
   depends_on "rust" => :build
