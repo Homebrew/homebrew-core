@@ -18,7 +18,10 @@ class Gitnr < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@4"
+
+  on_linux do
+    depends_on "openssl@4" # Uses Secure Transport on macOS
+  end
 
   # Update openssl and openssl-sys to same versions as dependabot PR
   # (https://github.com/reemus-dev/gitnr/pull/22) to support OpenSSL 4
@@ -32,7 +35,7 @@ class Gitnr < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
     system "cargo", "install", *std_cargo_args
   end
 
