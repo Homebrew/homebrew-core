@@ -1,0 +1,14 @@
+Formula/q/qtimageformats.rb
+  h_9df9c32c3f321d 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "939ff4c4104feed946f90f37cb5e9ab49e4140b1",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
