@@ -1,11 +1,22 @@
 class Allegro < Formula
   desc "C/C++ multimedia library for cross-platform game development"
   homepage "https://liballeg.org/"
-  url "https://github.com/liballeg/allegro5/releases/download/5.2.11.3/allegro-5.2.11.3.tar.gz"
-  sha256 "aba4679a5b1f2bf62482eba6e8814a94de7ffc86de5f8587ba199fcc61b4a04f"
   license "Zlib"
   compatibility_version 1
   head "https://github.com/liballeg/allegro5.git", branch: "master"
+
+  stable do
+    url "https://github.com/liballeg/allegro5/releases/download/5.2.11.3/allegro-5.2.11.3.tar.gz"
+    sha256 "aba4679a5b1f2bf62482eba6e8814a94de7ffc86de5f8587ba199fcc61b4a04f"
+
+    # Avoid GLU dependency on Linux
+    patch do
+      url "https://github.com/liballeg/allegro5/commit/fc2fbfa1cb2312b28c8be9616742a8e4c0076cc1.patch?full_index=1"
+      sha256 "a92eeb7f10c58b72b7ebc8a9fea16c41a7ba778da40918cef6b0ebc43d45d8f9"
+      type :backport
+      resolves "https://github.com/liballeg/allegro5/pull/1779"
+    end
+  end
 
   livecheck do
     url :stable
@@ -41,24 +52,25 @@ class Allegro < Formula
   end
 
   on_linux do
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "libxcursor"
     depends_on "libxi"
     depends_on "libxinerama"
     depends_on "libxrandr"
     depends_on "libxscrnsaver"
-    depends_on "mesa"
-    depends_on "mesa-glu"
   end
 
   deny_network_access!
 
   def install
     cmake_args = %W[
+      -DWANT_DEMO=OFF
       -DWANT_DOCS=OFF
       -DWANT_DUMB=OFF
+      -DWANT_EXAMPLES=OFF
+      -DWANT_TESTS=OFF
       -DCMAKE_INSTALL_RPATH=#{rpath}
-      -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     ]
 
     system "cmake", "-S", ".", "-B", "build", *cmake_args, *std_cmake_args
