@@ -4,6 +4,7 @@ class Mdless < Formula
   url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.72.tar.gz"
   sha256 "508cf7632c158abcaa85cd22f7cbee3119e3624a436ded8ac4a0f4fd8ebb9df7"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "bdbf6b843ba38cfb6cfeff63c8977d15409a40fdc6df1831ed9f8ff997edf7a6"
