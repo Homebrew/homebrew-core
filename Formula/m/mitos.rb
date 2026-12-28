@@ -1,8 +1,8 @@
 class Mitos < Formula
   desc "Fast and minimal text editor"
   homepage "https://mitos.computer"
-  url "https://github.com/mitos-editor/mitos/releases/download/v0.3.0/mitos-v0.3.0-source.tar.xz"
-  sha256 "7f9d5fc64bc3a1ed7843353ea930dd6b1032485b4f75d6f10304963107e7d1be"
+  url "https://github.com/mitos-editor/mitos/releases/download/v0.4.0/mitos-v0.4.0-source.tar.xz"
+  sha256 "8a9526d5241fb2d377027a3def7968bfbdfc1b301f24f3e418335067ac9bfdfd"
   license "MPL-2.0"
   head "https://github.com/mitos-editor/mitos.git", branch: "main"
 
@@ -13,12 +13,12 @@ class Mitos < Formula
   end
 
   bottle do
-    manifest_sha256 "9c2888be282680ef4f2b4418c5074a5815488d40662c13a87f8bc44a534e2f2e"
-    sha256 cellar: :any, arm64_golden_gate: "d80d6ef20b760ab31e4fabbd224279db1a4775219f29416f24b4306ea73eebe9"
-    sha256 cellar: :any, arm64_tahoe:       "ff818352289ed7e1b790424e2dd19feeb9aca6237ce328ce51c6d0ba4d439928"
-    sha256 cellar: :any, arm64_sequoia:     "c062440a31a38567273a945916a77a9c96138ec7491ad9970c039ed6fb672911"
-    sha256 cellar: :any, arm64_linux:       "cc08c32a0c3829dbb9446c38f50426c12d9c2c530a5a1a0c3b7934b80983e623"
-    sha256 cellar: :any, x86_64_linux:      "45cc44ee2c89af11edcd2dae2a4224d32ad6f7cec6b39ae76069f7ccd24de884"
+    manifest_sha256 "9703e96dbefde24b7af863db0cd84df82759598a60de8fcb3bad49cd83a14ba7"
+    sha256 cellar: :any, arm64_golden_gate: "4953abba7921c14977077bf7bc051d08be924526332dc30b2125095681e35807"
+    sha256 cellar: :any, arm64_tahoe:       "9ac9f5c9c53fc65a7d704ff535a478b1a6558914b972d01f4b1e28d7e333a7cf"
+    sha256 cellar: :any, arm64_sequoia:     "bb295d7b0ea490dd09211cc298b2abdcce13ce9ec817894cd014cb3dcea07ca4"
+    sha256 cellar: :any, arm64_linux:       "5e255826e0da12d8ec5395d01e791ab36c7bce743e2086e763c839b3cbe797f1"
+    sha256 cellar: :any, x86_64_linux:      "5e4842fefd55037c1b2214db18380a278bf676ebb5a7777e7bfa26b5463a6140"
   end
 
   depends_on "rust" => :build
