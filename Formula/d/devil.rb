@@ -2,7 +2,7 @@ class Devil < Formula
   desc "Cross-platform image library"
   homepage "https://sourceforge.net/projects/openil/"
   license "LGPL-2.1-only"
-  revision 6
+  revision 7
   compatibility_version 1
   head "https://github.com/DentonW/DevIL.git", branch: "master"
 
