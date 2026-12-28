@@ -1,8 +1,8 @@
 class Fcft < Formula
   desc "Simple library for font loading and glyph rasterization"
   homepage "https://codeberg.org/dnkl/fcft"
-  url "https://codeberg.org/dnkl/fcft/releases/download/3.3.3/fcft-3.3.3.tar.gz"
-  sha256 "bb298772d625e7d917373d541456f34f1957a9e22b16f17f64158b2c3816563c"
+  url "https://codeberg.org/dnkl/fcft/releases/download/3.4.0/fcft-3.4.0.tar.gz"
+  sha256 "9af88320bad62b6d75dccd47700ec2549d769c2c56d8577387fa10776265d308"
   license "MIT"
   compatibility_version 1
 
@@ -24,6 +24,7 @@ class Fcft < Formula
   depends_on "harfbuzz"
   depends_on :linux
   depends_on "pixman"
+  depends_on "resvg"
   depends_on "utf8proc"
 
   deny_network_access!
@@ -62,6 +63,6 @@ class Fcft < Formula
     ]
 
     system ENV.cc, "test.c", "-o", "test", *flags
-    assert_equal "7", shell_output("./test")
+    assert_equal "15", shell_output("./test")
   end
 end
