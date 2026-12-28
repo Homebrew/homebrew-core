@@ -4,6 +4,7 @@ class Sugarjar < Formula
   url "https://github.com/jaymzh/sugarjar/archive/refs/tags/v4.0.0.tar.gz"
   sha256 "1b698e12a0dc641046669ca87ca71c80fd96520c4cb6d350287a0d44df0df86d"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     manifest_sha256 "002b9e2dea71f66f7e6f3b53c74f812b0da6c86b0dbd6892a722ca5f6a00e5bc"
