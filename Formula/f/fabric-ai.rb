@@ -1,8 +1,8 @@
 class FabricAi < Formula
   desc "Open-source framework for augmenting humans using AI"
   homepage "https://github.com/danielmiessler/fabric"
-  url "https://github.com/danielmiessler/fabric/archive/refs/tags/v1.4.673.tar.gz"
-  sha256 "a8b67953d68d3550f2750d37832a19873474209ae97d4ef3d6877cc446108871"
+  url "https://github.com/danielmiessler/fabric/archive/refs/tags/v1.4.674.tar.gz"
+  sha256 "d68b91fafeb785e349926fcd36777a17253f6b20087b1129c1967b54763a2bd4"
   license "MIT"
   head "https://github.com/danielmiessler/fabric.git", branch: "main"
 
