@@ -13,25 +13,16 @@ class Tasksh < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "4fbaf5ce3fbdffff7b05cb2ffce0be64046dfccd3f6672280a56d1505bc79404"
-    sha256 cellar: :any,                 arm64_golden_gate: "343aecb5c2293dccb1af298dfb66a91c63a39596e3ba41cf92a6776edc0f97ea"
-    sha256 cellar: :any,                 arm64_tahoe:       "0b87af510cb7ba2daf5c1bc8b21d17c30a9ba43512dcc180beed93d9a8cda5bd"
-    sha256 cellar: :any,                 arm64_sequoia:     "71cf7963bf3f6eab310007ab05aafb9be4e4c766f6446f79671073cc7100a83f"
-    sha256 cellar: :any,                 arm64_sonoma:      "e03ada11df6af02686b40955cd55f00851e00ec558cbedd71bf84c1ed5098b94"
-    sha256 cellar: :any,                 arm64_ventura:     "1a8bbc54e5712ab5b9caa686e6348365da4c8bdaebeaae474be2edda28368d72"
-    sha256 cellar: :any,                 arm64_monterey:    "6c6390a79e5f4645f2cf2507a1c29ad1b935a5f51d87387412e557343688a11d"
-    sha256 cellar: :any,                 arm64_big_sur:     "590c43b791080cc6ca56cef896c9e75a8ca77915b061a1d0a711a0489e69ab63"
-    sha256 cellar: :any,                 sonoma:            "fc26e6d677232268991d4926c4c2e5f13f839918be416b4675326d227f4fc1ac"
-    sha256 cellar: :any,                 ventura:           "d0a97986a19732ce4d3818c5b452f6ce636ce957e401350cade47190e5b7b2e0"
-    sha256 cellar: :any,                 monterey:          "778d32859e2a65b224819a39d022611b7959fba4d72d08a45d42f76bf6cf6cf8"
-    sha256 cellar: :any,                 big_sur:           "987789014e770fb3b4b1d4500321877c457ba2a1dde2fc9925762dfb0d7da541"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c18914e24a50c9ea3489db09b04c7d702555bc703bb799ff51244419135f5bca"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e8a89402e614a9f93aa6716e6b4c442b44f2f0471c0d8534096ee8428565a149"
+    rebuild 2
+    manifest_sha256 "c8ecc2b424e146a83a71a1deba509e0085805cc6922f0ecae5ba8e122bf63bf4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b835a1ec14b25c14abb0d1cf2db26417386183a9854a62ace350a3d4afdbba51"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c041060593c69c52e4763d6e58090ed445e4595bf9ac385b7063ff72985ec715"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae73ba5f648197031f3227a4a5ce66af87d12873e76a8dab62eba55fffd99551"
+    sha256 cellar: :any,                 arm64_linux:       "7a0476ff97dc836d4f18991eb3c11fcea37d9c1d12978a9363e68cbe591d7307"
+    sha256 cellar: :any,                 x86_64_linux:      "c0e83dfe30402c6bb66d53590426361813e35b50c48e9a1ce102dd8a282ce1d1"
   end
 
   depends_on "cmake" => :build
-  depends_on "readline" # Possible opportunistic linkage. TODO: Check if this can be removed.
   depends_on "task"
 
   on_linux do
