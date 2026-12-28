@@ -1,0 +1,14 @@
+Formula/l/leetcode-cli.rb
+  h_9df9c32c3f321d 23-26,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "16a983e59a5c8c2523d65b8c89d8eb1ecb6021ae",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
