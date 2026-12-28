@@ -8,6 +8,7 @@ class Qtimageformats < Formula
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
+  revision 1
   compatibility_version 1
   head "https://code.qt.io/qt/qtimageformats.git", branch: "dev"
 
@@ -16,12 +17,12 @@ class Qtimageformats < Formula
   end
 
   bottle do
-    manifest_sha256 "53848b42c02b3f1074e3ae9944c0851d7e66b136f7975e194f3b2bbf498c5780"
-    sha256 cellar: :any, arm64_golden_gate: "def18dd1ef267d8f93ec3fcf3b6b85947ce3518150ef5ac0041ff4390dc61f3f"
-    sha256 cellar: :any, arm64_tahoe:       "83078cd81d87e909c5ec06b79cc30cec45d688c47d0ec038b9af434c1768469a"
-    sha256 cellar: :any, arm64_sequoia:     "e360a485a0c9f56a72d26878cfa7b7c0a117ea59255b695c75402f716f5cdef5"
-    sha256 cellar: :any, arm64_linux:       "c4474809d06cf4cfa78d66a666cff61c5a98e2880750e881c58372e674a51f13"
-    sha256 cellar: :any, x86_64_linux:      "328d79b33ea1191da5b27230df1e95b6f18339c3a8bce505605b13fc78b8618a"
+    manifest_sha256 "864bb8888a7cd041faf5fa508a829911c9a7300d66f73532ea432586d53e9a36"
+    sha256 cellar: :any, arm64_golden_gate: "f4c2bd744536ac1c689d26549698563dc02b70c2d535f7a8a45d9c35af52921a"
+    sha256 cellar: :any, arm64_tahoe:       "c703f8290da70f0dc40b439653c57c46b7960890240df462fe14a24deff51d54"
+    sha256 cellar: :any, arm64_sequoia:     "609b92c60f2259be5b458fc0d7a2fabeacfa2790c31dc74d9c7073b4cbf36be9"
+    sha256 cellar: :any, arm64_linux:       "97db44131999603b178da203fc25fd9f14a23cdfe2608f6123015a60a1a0d939"
+    sha256 cellar: :any, x86_64_linux:      "6241e0a9303c05edc415f99551f4afff8d666b3c1b43427a404f1999e0f041d3"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -34,6 +35,7 @@ class Qtimageformats < Formula
 
   on_linux do
     depends_on "jasper"
+    depends_on "libglvnd"
   end
 
   deny_network_access!
