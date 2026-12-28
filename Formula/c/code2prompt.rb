@@ -1,18 +1,18 @@
 class Code2prompt < Formula
   desc "CLI tool to convert your codebase into a single LLM prompt"
   homepage "https://code2prompt.dev/"
-  url "https://static.crates.io/crates/code2prompt/code2prompt-4.3.0.crate"
-  sha256 "990ebe1d34dec07580dd23e4097423989f0bd6c8d4f4de9d47c0ae77a0c2c732"
+  url "https://static.crates.io/crates/code2prompt/code2prompt-4.4.0.crate"
+  sha256 "b0dbadfe844ad3b9e27958f67d295edb9763a1fe9e5856cd9371ed5df8623076"
   license "MIT"
   head "https://github.com/mufeedvh/code2prompt.git", branch: "main"
 
   bottle do
-    manifest_sha256 "47ea39bb8e553445fb5fe9eb73680f2c75adf02e0312a1b89ccdf5786f13182b"
-    sha256 cellar: :any, arm64_golden_gate: "2d50d0a0b2e6b17376d54114227d8faeef934990586dac85d642728a6bb81c08"
-    sha256 cellar: :any, arm64_tahoe:       "1d2ef2f2614821901b55959c0d5202f8baba4b395370b7c2ef5ee13fdec9eaee"
-    sha256 cellar: :any, arm64_sequoia:     "6c44b6490c5b23ff62845d1868308168cb2849c09067d4c59bfc63aed7988f0a"
-    sha256 cellar: :any, arm64_linux:       "36770c0a2f2e665fdbacbb5034679524ddce920d225cb6b19a421f4aa306580d"
-    sha256 cellar: :any, x86_64_linux:      "cb845d3dc985f9bd98e60ad2b34bb24cacbfe05e6b919283bc42b2f3ed644f4e"
+    manifest_sha256 "d82e513651fb47cd7962cc9745c4990a6ce4db6f21b9cf0740736f3e7fd15869"
+    sha256 cellar: :any, arm64_golden_gate: "1be7f624c3ad410d8fc12b6b6b0de122acfeb9ed98cfc19bc6758d443270c488"
+    sha256 cellar: :any, arm64_tahoe:       "c2fbbbac36da4c85a149688a7d1d74fe428c4c04f8c2901ede483d37f1b8b58a"
+    sha256 cellar: :any, arm64_sequoia:     "f35b2e05346b5264e1c489091ab6d6e696c59f041c073d7165812b8f7547570a"
+    sha256 cellar: :any, arm64_linux:       "8167832880b4671ba5ac54c45c291be71a7388f2b367a3ff97781376df432fd0"
+    sha256 cellar: :any, x86_64_linux:      "7064cd651986b784807058b931b0eb6f70b50f064b2358806bf461dff2225c7d"
   end
 
   depends_on "pkgconf" => :build
