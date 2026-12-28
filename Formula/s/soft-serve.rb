@@ -15,6 +15,9 @@ class SoftServe < Formula
     sha256 cellar: :any,                 x86_64_linux:      "89a9dae030949afaef854735de030aa34bcf216008f60fe2f655d3fb05e73446"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_archived
+  disable! date: "2027-12-27", because: :repo_archived
+
   depends_on "go" => :build
 
   allow_network_access! :test
