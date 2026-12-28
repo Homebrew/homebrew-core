@@ -13,12 +13,12 @@ class NodeAT24 < Formula
   end
 
   bottle do
-    manifest_sha256 "26f199a58ef262117f35bbeb7f424c52c1cf078e2ae91cb55640f71c5c53dd11"
-    sha256 arm64_golden_gate: "4ecfa1b41921966ee0c6381621f084d9f0088902e97379cfde203a18127551cc"
-    sha256 arm64_tahoe:       "62c7bd6b017f2fe261df7c359a9e860bc979f604446e0d548c73642fd2906fe9"
-    sha256 arm64_sequoia:     "98b6287511f32699c92ecc748b53fa979a595fee32aef57d94740a5c1f67e8bc"
-    sha256 arm64_linux:       "c91e6bba9f4fd027b944df923af8f089c0dee25eed973a04761cc4fd94819341"
-    sha256 x86_64_linux:      "900d64bef4c22db2f31434f0ed4941e1e8560606b999909fca08048e7d05ccee"
+    manifest_sha256 "05b652b2c206fea8b47cdd5ce2fc6d6e9f163b49c5a6ebeb1f9e199eb446d519"
+    sha256 arm64_golden_gate: "f5e7a6e0d5682da392c044d42bb2fbcc07a251aac6fd885f75577f27420fea72"
+    sha256 arm64_tahoe:       "54bc9ba940d23a43001955fd421a3feb9441431bd2347f46238ba6e92665bbab"
+    sha256 arm64_sequoia:     "aa3f7ba88df9725e8d7a18898163f2226c0da26338e8badabe6ad28e66d07432"
+    sha256 arm64_linux:       "e8123d57a70310c1332193c843965f472ff1f1b0345f83174a53cd5a1ed75f12"
+    sha256 x86_64_linux:      "4a2abaf86399b089ed78705f1f8e5a065ce5a2a42112da398dbc2fb3bf7e4c3e"
   end
 
   keg_only :versioned_formula
