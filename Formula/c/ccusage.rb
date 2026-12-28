@@ -6,12 +6,12 @@ class Ccusage < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "113353ba787ca5a384f230e21c2ff0387e1e673fa80be7ab7311259ac9b2360f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "872f01e49dfb45f6e52c140a833bf269013af2ba3800bfb9d25667f47b338d4d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "826928ced616fb5d765c08e049503f36b291aba8b0015705dd47eba4338069c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5fd7e90cec24bcef39dc90fb7271334764efb1ed8d361a083879a92a54e8f9f4"
-    sha256 cellar: :any,                 arm64_linux:       "24a2b5f24839004622bc4dca11719ca5abdd21bf5a93264ff3cd979ae8f005e2"
-    sha256 cellar: :any,                 x86_64_linux:      "a7616aa30968ab08867b3a936c10404ab202068ade361d238e80db20352fdc83"
+    manifest_sha256 "93cb648dcc0aae80aa9d5c38d5a09a718524110467d98da7c2e6895cbb70dfa8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9a257c5f145abc5d4ae94ee3275005db78112b411652f5cd1a77ee53fb553dc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f1138dccb2780ff64b3ede417a65b232e006da78fa275b00276ec4dc828e428"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f74d5e106c41914413f310999815a2ab3fd009069c87582783b87a98f7cbe984"
+    sha256 cellar: :any,                 arm64_linux:       "20abe40730625193c1c417fbd18374d1eb971a308f2ab3441ef75c7a55a8031a"
+    sha256 cellar: :any,                 x86_64_linux:      "cb0cf5bb0a5c3c3a11989dd4043fa7c8bbc0eb7b8f342181ea725c0ed1441a4f"
   end
 
   depends_on "rust" => :build
