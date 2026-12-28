@@ -1,8 +1,8 @@
 class Libcss < Formula
   desc "CSS parser and selection engine"
   homepage "https://www.netsurf-browser.org/projects/libcss/"
-  url "https://download.netsurf-browser.org/libs/releases/libcss-0.9.2-src.tar.gz"
-  sha256 "2df215bbec34d51d60c1a04b01b2df4d5d18f510f1f3a7af4b80cddb5671154e"
+  url "https://download.netsurf-browser.org/libs/releases/libcss-0.9.3-src.tar.gz"
+  sha256 "47f89bd089f67ff81d9c8d19ea1d45071b767f4f364fdfff6e25fd9d1e39e6f7"
   license "MIT"
   compatibility_version 1
   head "git://git.netsurf-browser.org/libcss.git", branch: "master"
