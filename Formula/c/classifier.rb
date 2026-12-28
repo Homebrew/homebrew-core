@@ -4,6 +4,7 @@ class Classifier < Formula
   url "https://github.com/cardmagic/classifier/archive/refs/tags/v3.3.0.tar.gz"
   sha256 "6ec68841e4c45a3d275c76c292e70ee5bd279b649a44642a0f1de547123e58ee"
   license "LGPL-2.1-or-later"
+  revision 1
 
   bottle do
     manifest_sha256 "2a829b21d6f0cab02ed65da1b8c0677675ccbe6ca92d1725091534378894c9fc"
