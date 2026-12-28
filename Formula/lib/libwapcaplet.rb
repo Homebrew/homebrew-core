@@ -1,8 +1,8 @@
 class Libwapcaplet < Formula
   desc "String internment library"
   homepage "https://www.netsurf-browser.org/projects/libwapcaplet/"
-  url "https://download.netsurf-browser.org/libs/releases/libwapcaplet-0.4.3-src.tar.gz"
-  sha256 "9b2aa1dd6d6645f8e992b3697fdbd87f0c0e1da5721fa54ed29b484d13160c5c"
+  url "https://download.netsurf-browser.org/libs/releases/libwapcaplet-0.4.4-src.tar.gz"
+  sha256 "d9cb3585504c3063265226917bd3c17d49f13148e709f236810bee7f13346b61"
   license "MIT"
   compatibility_version 1
   head "git://git.netsurf-browser.org/libwapcaplet.git", branch: "master"
@@ -13,18 +13,12 @@ class Libwapcaplet < Formula
   end
 
   bottle do
-    manifest_sha256 "57fdd3de3114bdba610ab637f0ba3a39e4b49aa814bdcb67fa3ce9d8dc6a5764"
-    sha256 cellar: :any,                 arm64_golden_gate: "ae6ae1df0e410845284ae762510be85a285cdec7f457423d78c7a4c1f2e5a494"
-    sha256 cellar: :any,                 arm64_tahoe:       "0fe941d8b4a3a5f43b00e57bb2d338c53fff1fa2df2070e28cc5bc3bdb4cee97"
-    sha256 cellar: :any,                 arm64_sequoia:     "c751d28cd839b73ae650342148ec11c12f0c74a02c74228e5a455012a9753dec"
-    sha256 cellar: :any,                 arm64_sonoma:      "5610a67ece4b5be886260e784b100c438ec7c083c7043a4684aabf8bda19feac"
-    sha256 cellar: :any,                 arm64_ventura:     "8323a6bff5ca487dd247baf5cf9e0176073b6c6ced4ded461c0d121606cf54d1"
-    sha256 cellar: :any,                 arm64_monterey:    "2d26edc578df10929cbe2fab48bebf5a21476a4eae3b8079ff20b840e181d8da"
-    sha256 cellar: :any,                 sonoma:            "15ce272c1fdafa38065a3a567fde1c81430a414ee10646ab2b2da2ec91948575"
-    sha256 cellar: :any,                 ventura:           "9ce24413c4c058e26f16e19cd7a4eb0e737f630959a093d388ca5596c4a7ccf0"
-    sha256 cellar: :any,                 monterey:          "f5df809a0a5fab07b2722764d74d56540e045ce80b4ecba874318a17a395f534"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "805adde0d7a8af3bf673f484c91f30eec2625aa4164e9b7e1b84708623ac8041"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8d6d7288b404e81e20a7107f424e195d7faa5a8b8a68f5518bd8a8a0cdbdbd80"
+    manifest_sha256 "408d93cd07a77f9bdd122e2d9b0b8861bdc66d149548bbf3332cb02f59bf72d8"
+    sha256 cellar: :any, arm64_golden_gate: "2fd42c74c0efc36ddacb9ab9fc6bda06d14000e65f30bf5f02923c1b6bd6c5f7"
+    sha256 cellar: :any, arm64_tahoe:       "88dbb70a7741d4631abb893aaf2c76ad7c6c4d9fedd09d4f125b2c3b92300c16"
+    sha256 cellar: :any, arm64_sequoia:     "57ea1002249fef8f83d11db36fcaaf4781104ca10d2d80922f3d3cb80eafc3b9"
+    sha256 cellar: :any, arm64_linux:       "51593dfa98b99f16104cf054c4e8f3e648c58afa987ab86bee47251a1c3a501f"
+    sha256 cellar: :any, x86_64_linux:      "f27f9d35032e9ca9cd7278cbd05f35832b5f4e8b48b4b73c23d0ba9372def85a"
   end
 
   depends_on "netsurf-buildsystem" => :build
