@@ -1,8 +1,8 @@
 class Libnsbmp < Formula
   desc "Decoding library for BMP and ICO image file formats"
   homepage "https://www.netsurf-browser.org/projects/libnsbmp/"
-  url "https://download.netsurf-browser.org/libs/releases/libnsbmp-0.1.7-src.tar.gz"
-  sha256 "5407a7682a122baaaa5a15b505290e2d37df54c13c5edef4b09d12c862d82293"
+  url "https://download.netsurf-browser.org/libs/releases/libnsbmp-0.1.8-src.tar.gz"
+  sha256 "9f024c8ce883958d1c7c6bb176298d5107325bbd6ae4c2754ee87e8d0619b905"
   license "MIT"
 
   livecheck do
