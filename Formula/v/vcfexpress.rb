@@ -7,12 +7,12 @@ class Vcfexpress < Formula
   head "https://github.com/brentp/vcfexpress.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5b0ca6b878ea916cf5503b52756d8bc4f94c5f1bdcede57cc7dd85c693a03c61"
-    sha256 cellar: :any, arm64_golden_gate: "75432627cbb9d543e3c848abc92a1d40f70006cde998b4b174fa9a94ecaf789b"
-    sha256 cellar: :any, arm64_tahoe:       "6b65c491b553924d74a27e75da784a7b07727e62dfb5dae317775111daded837"
-    sha256 cellar: :any, arm64_sequoia:     "0f4758a5a7c398eaf4243ba120eb87c61c21d8ae6ebc2db2156149f502f6c215"
-    sha256 cellar: :any, arm64_linux:       "bb5d365842acbf22398b01bccf7faf3c96f2ecad77fc6f0912b420ec90b901b0"
-    sha256 cellar: :any, x86_64_linux:      "1a875cb6689a635521ee24f64ce0b0edaebeafae1494aa0a2eaf62639710fe94"
+    manifest_sha256 "4225b9c75cd023047207a295fd83df5982276e62f4845235b684e9cdf826453f"
+    sha256 cellar: :any, arm64_golden_gate: "b54cc4b3567c73fe43c8937114af5e7f2ed7536c714d6188b4cdbd3db82aaa58"
+    sha256 cellar: :any, arm64_tahoe:       "457b04d82a5bfef483ad8a9ef3f1837f1e3a74d6c5b883bdc0b847db240c1282"
+    sha256 cellar: :any, arm64_sequoia:     "dc5e3daadcce24972bfcc58ab880c942fd35313651ae583088ba2e1780866e57"
+    sha256 cellar: :any, arm64_linux:       "361dba4256c01e46eecd9451d7ef4a9e040f50ddd0491b1e6fab8f0f201d681c"
+    sha256 cellar: :any, x86_64_linux:      "316f07ee00094b447fcfe100a048e412a4cd1ac24caabcbd711d55159cf2cf04"
   end
 
   depends_on "cmake" => :build
