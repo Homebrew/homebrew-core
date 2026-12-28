@@ -1,19 +1,19 @@
 class Datafusion < Formula
   desc "Apache Arrow DataFusion and Ballista query engines"
   homepage "https://arrow.apache.org/datafusion"
-  url "https://www.apache.org/dyn/closer.lua?path=datafusion/datafusion-56.0.0/apache-datafusion-56.0.0.tar.gz"
-  mirror "https://archive.apache.org/dist/datafusion/datafusion-56.0.0/apache-datafusion-56.0.0.tar.gz"
-  sha256 "89187ce4a9d6ea65e2edca2503b690e1dc5853c3ee3bb6c672a05bf9b1ecbbf3"
+  url "https://www.apache.org/dyn/closer.lua?path=datafusion/datafusion-56.1.0/apache-datafusion-56.1.0.tar.gz"
+  mirror "https://archive.apache.org/dist/datafusion/datafusion-56.1.0/apache-datafusion-56.1.0.tar.gz"
+  sha256 "00b0bc05e720d50db42a4e6281c9526abe1dc0c4e89888372f401ef793ced39a"
   license "Apache-2.0"
   head "https://github.com/apache/datafusion.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c12ac169a5b55ab157f86e9c09d0ea04e94ff92cc19e192a16927552e2e21337"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6cfe1c4e373395b49a10e8bdaf3d7444c3689aacb1a16bed395b91269577076"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "164bc12e058bfa1e08b24190445c4c791595a4e62cc9e8c61bc27b97900f54f2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a172ce5e7825526d864c832e951121afbfa197e59f32767815a463bf3b0a5e31"
-    sha256 cellar: :any,                 arm64_linux:       "06ceeb07a4fa701c11a7b4eea251e67b28eb8686b558efae51c1a2f93420619e"
-    sha256 cellar: :any,                 x86_64_linux:      "42afdc033422022682ba3f06e2f86a836679ed187270bd77fa247065623884d7"
+    manifest_sha256 "85b616017016cbf43b06add86867d8c7202c15fdbcfb56282a4192183037deee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3c73a465a4a63c696311cb70162ed01c94a722f74a9400444c09fbceef3c16fe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e8c866a1da935783efb4c065bddb2ff836000002f1d285a04f7af5f81b02e72"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c64a207fcc232776ae2fd8a28621751361ac9a5b4a61707108234638318b9d93"
+    sha256 cellar: :any,                 arm64_linux:       "784d00c4c359b74b103bb92cdfc8a5aaaacd0cf9723f5a22e5e78aa7e36ab341"
+    sha256 cellar: :any,                 x86_64_linux:      "b1728bdfd67f7221d6a920a0c247db7067fc896603837643017b10de362d5f72"
   end
 
   depends_on "rust" => :build
