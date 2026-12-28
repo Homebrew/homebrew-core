@@ -1,17 +1,17 @@
 class Jscpd < Formula
   desc "Copy/paste detector for programming source code"
   homepage "https://jscpd.dev/"
-  url "https://github.com/kucherenko/jscpd/archive/refs/tags/v5.4.4.tar.gz"
-  sha256 "774201dbf5df9e266a0d19a334f9daa8f4750fe52fd92301872d1890c6996556"
+  url "https://github.com/kucherenko/jscpd/archive/refs/tags/v5.5.0.tar.gz"
+  sha256 "b1622b6360360dc4d3af33f47f620f6c2d7026496a75b1d6440b461ea689beac"
   license "MIT"
 
   bottle do
-    manifest_sha256 "6949699c32ffb4543ab041bac37ec97f9491680aa72ddd76eeb462817521eaed"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fa02e5c13a446740c3b812a148a9ab950a11a5b1b89fc853bbc66cc5d97f2644"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "606c622e51c8b98554a900d7c0378aa477dd25f554d7d4f0fe66733174d729a8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b137bc5485b091e1599e6693a6258ec96b0ccdf62e082d0848d045390ee4328"
-    sha256 cellar: :any,                 arm64_linux:       "99fbce5cd1a78e81df834fc02bcddb3f0fc2186772cd457857d0178a76b15848"
-    sha256 cellar: :any,                 x86_64_linux:      "0cfb3c6ac2c0a370ab8e712a0c98190d9fe724b42e5f6cda8314bbec75d0d291"
+    manifest_sha256 "dd17d22d6594c14a3f8d4aaf43de7ce6492c96032c7e4686d48fa702bafc392b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "172726a3136d96a5257d9bb759f47c729be4316769602934d359bb8d416ad372"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04f74139f7af45a1d574e6bc85b5842699ed054860647a8e25249efa1777c849"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1facaeba89252b89dd6712df6da7deac7b1f4f8979b98ff1832dc11df7a5c5b5"
+    sha256 cellar: :any,                 arm64_linux:       "39111263d00b87b90269cf61c79a227ae02ccc04bdcfb9f750598b9345e493fd"
+    sha256 cellar: :any,                 x86_64_linux:      "841ae2f672809292482bd317dbb0221125c3f9edf76b715bad937198fc3a027c"
   end
 
   depends_on "rust" => :build
