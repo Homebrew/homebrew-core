@@ -23,6 +23,9 @@ class Clblas < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "afc8e13fe7b5d465840eac248a461975d7fd33b89ba74a238cb743c1ac6c7c1f"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_archived
+  disable! date: "2027-12-27", because: :repo_archived
+
   depends_on "boost" => :build
   depends_on "cmake" => :build
 
