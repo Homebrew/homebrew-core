@@ -3,8 +3,8 @@ class BumpMyVersion < Formula
 
   desc "Version bump your Python project"
   homepage "https://callowayproject.github.io/bump-my-version/"
-  url "https://files.pythonhosted.org/packages/ea/ec/18a85ca687d0830773903436f0f448d23dc86de5f3d520baa0f4c2a4f9f0/bump_my_version-1.9.0.tar.gz"
-  sha256 "7983f2da189fb6e84f1eabbda24f09b3bc506ebfdd927838712311f087e4df67"
+  url "https://files.pythonhosted.org/packages/63/d4/3c6fe6d2a1b1b237226d99cad9ad71b844719e52092a42be2065807134be/bump_my_version-1.9.1.tar.gz"
+  sha256 "4e3f7bf6a5f740ea60a94307dd784f5197e4cc30c125ce5d92616d6dab1f0cc3"
   license "MIT"
   head "https://github.com/callowayproject/bump-my-version.git", branch: "master"
 
