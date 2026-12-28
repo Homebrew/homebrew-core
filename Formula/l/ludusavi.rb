@@ -1,17 +1,17 @@
 class Ludusavi < Formula
   desc "Backup tool for PC game saves"
   homepage "https://github.com/mtkennerly/ludusavi"
-  url "https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.32.1.tar.gz"
-  sha256 "187530a3f132c306abb7e0d039c871a30ba71590f1d7357edcc95788d36b1d4e"
+  url "https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.32.2.tar.gz"
+  sha256 "83c71d04b43b98631bf804093228f60992f4cee9172ae00157f05e2fa31c0d61"
   license "MIT"
 
   bottle do
-    manifest_sha256 "c302192a72ab8cd21ed654202298df97f71d20857535c04e5cac1badabf38eae"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "83acf146e98d143a5dc45bb4d4f934e85a499b3baff2517511d35f49674b30d9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a355892c0222b59941927d99cccded90ba1d7bb81fa34c8276391015571e1e8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf60e614d98a251625f803eb8b94370a7193032a5332ed9016e67c510eb491b5"
-    sha256 cellar: :any,                 arm64_linux:       "9e2befa5465dc096fee01597eb721d6fd115e8e4d6c69e3e95e5f54140352ef8"
-    sha256 cellar: :any,                 x86_64_linux:      "9b5461297401e1e8a236a7b136b8f9c1f1755166648ccc4989a507e287e89e1f"
+    manifest_sha256 "cb98d2267e5fbdd67e329d6a4b488d2c0e3c0906003dcb0c8c39339625d532cb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f205e4196e92a3d2797bc9b2f4e3470c446e4f22567a778a3aec25969250826"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f14a4f3250e33875f0306f452d91746d1592e1cbd316b5bae992e3d085191848"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f23c7ec725ab974c333bea484da490de0e3e60cb04b237b96a218113f79d0aeb"
+    sha256 cellar: :any,                 arm64_linux:       "45907b79a8c682417198223dcc10dc5334abd1a3ce96c9f3878514fbf46e1b9f"
+    sha256 cellar: :any,                 x86_64_linux:      "b041dd5f19cea7c2ddbbec5d88c05da6a46628bcd62588aa2654184165ce4ea8"
   end
 
   depends_on "pkgconf" => :build
