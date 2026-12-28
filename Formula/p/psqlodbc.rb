@@ -1,8 +1,8 @@
 class Psqlodbc < Formula
   desc "Official PostgreSQL ODBC driver"
   homepage "https://odbc.postgresql.org"
-  url "https://github.com/postgresql-interfaces/psqlodbc/archive/refs/tags/REL-18_00_0010.tar.gz"
-  sha256 "474f95c8a2bc306e770f54af3cf1e7a3de1c73023a4b8543b99a8c0eb55b931f"
+  url "https://github.com/postgresql-interfaces/psqlodbc/archive/refs/tags/REL-18_00_0011.tar.gz"
+  sha256 "5ade8e3b7cbc3b337da127a3318b159dc26a82b732a449092c1af5d2a2eb71c0"
   license "LGPL-2.0-or-later"
   head "https://github.com/postgresql-interfaces/psqlodbc.git", branch: "main"
 
