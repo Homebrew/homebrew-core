@@ -9,12 +9,12 @@ class Octodns < Formula
   head "https://github.com/octodns/octodns.git", branch: "main"
 
   bottle do
-    manifest_sha256 "88b1990e8879f751183d822c842cc00b396ee2906bbd9c0cd26fc08e9f666957"
-    sha256 cellar: :any, arm64_golden_gate: "a607178fb1a7aaced381219620ad9071fa884bf8f6a902e49051a1ef0a9bd835"
-    sha256 cellar: :any, arm64_tahoe:       "e11effc2a17845539fabc8276b03b4b5f03e21ed2867dfb68370e596396fd08e"
-    sha256 cellar: :any, arm64_sequoia:     "70f594d225c9b4026ee02cf6c39c7aff64893847368931a78e210403396c7796"
-    sha256 cellar: :any, arm64_linux:       "2290656400a7b312f06e1dd73810a1b2846d234b96930af46a788292849b539c"
-    sha256 cellar: :any, x86_64_linux:      "cf06ef0095f8e086a3c3987a383559458e25b7e4a12cc72114f73e8ce88eb3b1"
+    manifest_sha256 "bf025f3bb6e98687b4ad72fc9828372672cf93ff21d41734dc8240b354a23159"
+    sha256 cellar: :any, arm64_golden_gate: "527e59cf54f1c65211f46b07b4dda6e4c721e0e0090f3b56b65e516e8891ee46"
+    sha256 cellar: :any, arm64_tahoe:       "75b5a5dd240bac713e0c3f7b87fd7daaf2869b5d8212302256dfaf03047149e6"
+    sha256 cellar: :any, arm64_sequoia:     "0b22578ead63036daf50b9450b9a692231a35cc8ad4b3c55ef65080b452074b4"
+    sha256 cellar: :any, arm64_linux:       "bad17e6a3da8382fa459fc02db213e2594603c9b002d37be72b97d8f1978b113"
+    sha256 cellar: :any, x86_64_linux:      "ad3b23d0cf1d3326a0c22505ffc3fe8a16cb3915a8244c822a5d084558b032b0"
   end
 
   depends_on "rust" => :build # for dnspython > uv_build > maturin
