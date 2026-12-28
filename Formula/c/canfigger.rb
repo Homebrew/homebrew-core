@@ -1,21 +1,19 @@
 class Canfigger < Formula
   desc "Simple configuration file parser library"
   homepage "https://andy5995.github.io/canfigger/"
-  url "https://github.com/andy5995/canfigger/releases/download/v0.3.2/canfigger-0.3.2.tar.xz"
-  sha256 "f128a62cec50cce16e1e8c87012f8564d972b663316b27358d1d7f6b4486bec8"
+  url "https://github.com/andy5995/canfigger/releases/download/v0.3.3/canfigger-0.3.3.tar.xz"
+  sha256 "0e129328a76a793842a0c3bd213fb6bf21d2e319bb34ffd947f859f77abd6d06"
   license "MIT"
   compatibility_version 1
   head "https://github.com/andy5995/canfigger.git", branch: "trunk"
 
   bottle do
-    manifest_sha256 "653ae5baf2f4d0d682f480ebb077218e13ef643a40d5fd5b0ef23f285e7fe34e"
-    sha256 cellar: :any,                 arm64_golden_gate: "2aa8d92590e9174c4254173db86792a23809358d0f781b0874351f9921b0a51c"
-    sha256 cellar: :any,                 arm64_tahoe:       "13a1c0f9dc12a5ab24bb8135873296b386a9a2550adb8c70ca2baa62035b5e68"
-    sha256 cellar: :any,                 arm64_sequoia:     "0f6c11ffa385f60746737a34ad1e358b05a5695244d6a7764309a5d11617a671"
-    sha256 cellar: :any,                 arm64_sonoma:      "e89a075bcb14bd0e42811ba36699c3418eae2538631fa0ee3473712c5a5cd913"
-    sha256 cellar: :any,                 sonoma:            "a25520c1a99e0d88ac2449d30daadfb00c95837466b4ec9678aaa449d38e6894"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a2aedd0fc386f76944c4d383b849e5a4f670330ecf9d13c454ae2c9a79082bde"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "961162137d888c0bc94b2fa6573d35c68429d50262a02be47a5a7d2573df7f7f"
+    manifest_sha256 "9a436281d230a60d5bcfb123f5fb0c2f93e56c24afe74bb97a893ec350fbc620"
+    sha256 cellar: :any, arm64_golden_gate: "8a2e2ab052ade969fef4896d212787aff437ff7f885260235074ad83cfa22832"
+    sha256 cellar: :any, arm64_tahoe:       "d83067c2d484e52c3b325df5f4e45a0dac5388c823a4ad9b1c2c1d8bba2c205d"
+    sha256 cellar: :any, arm64_sequoia:     "bb49d600bae4839d48393529e9fd534a120b562c66de9634a3410c9de623e771"
+    sha256 cellar: :any, arm64_linux:       "28fde4125441d802ec3622421fcb3a421498f84c9730a8b7e2da558cce2ca732"
+    sha256 cellar: :any, x86_64_linux:      "883d3778a92d179901016375bc3ac7052fd01617b934a0b23572abf66bded199"
   end
 
   depends_on "meson" => :build
