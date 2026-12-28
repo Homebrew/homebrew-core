@@ -1,8 +1,8 @@
 class Libparserutils < Formula
   desc "Library for building efficient parsers"
   homepage "https://www.netsurf-browser.org/projects/libparserutils/"
-  url "https://download.netsurf-browser.org/libs/releases/libparserutils-0.2.5-src.tar.gz"
-  sha256 "317ed5c718f17927b5721974bae5de32c3fd6d055db131ad31b4312a032ed139"
+  url "https://download.netsurf-browser.org/libs/releases/libparserutils-0.2.6-src.tar.gz"
+  sha256 "8882a893ed9c330e9c50fc9506b0acd79c261cde30a0a060f26643c5505e83da"
   license "MIT"
   compatibility_version 1
   head "git://git.netsurf-browser.org/libparserutils.git", branch: "master"
