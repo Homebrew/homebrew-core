@@ -3,17 +3,17 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/af/d7/01905eb5767d515e69ba920cb0d498ec5d7d496840b16a6a9619caa042a2/fastapi-0.168.5.tar.gz"
-  sha256 "7d3b4f4377ac398b9e5ccb4bce7aa51f59151b871c6589cb09d5f6ec13e49706"
+  url "https://files.pythonhosted.org/packages/d0/4b/0647f8c32f07385635943722f6310d88e3c9d8a0a3a8201867ed5791ae56/fastapi-0.169.0.tar.gz"
+  sha256 "570fb89e968688a9e7714eb7b193f9c6b069c6339f2bce15f6864c97bd40eb87"
   license "MIT"
 
   bottle do
-    manifest_sha256 "be13821d65c9e4c24ad38943186ab102bbcccdd585534f1457758f62a449f506"
-    sha256 cellar: :any, arm64_golden_gate: "98ce6ee78d96e93548b3d61ea3d20681f52fe442891a99e14d993e5893562d6e"
-    sha256 cellar: :any, arm64_tahoe:       "7c564ff30cee54ddbe4b77fb02443d171e0834105e346b1372a40a25df67d8aa"
-    sha256 cellar: :any, arm64_sequoia:     "823ef6b3a2a7bb3c9de7af084dff4d3026eaa97410caa3ac2c1f4d20a7c229d1"
-    sha256 cellar: :any, arm64_linux:       "bd29f2d7ab7ac567c04700d1b5c6dfaa01e85f56b0e2eb321f43d505a6bb68d6"
-    sha256 cellar: :any, x86_64_linux:      "91029eb6bbf8a72df1634306a5ae04ff86aa7f7d035c9ba7b66d9f3afb9500a6"
+    manifest_sha256 "e2ee08f331e4d4491b400747eff990b70cffbb4783052b7ecd1839595efddd25"
+    sha256 cellar: :any, arm64_golden_gate: "1a8bb66ea0b15f6d38929dddae3c49ffcf1713c8b588d352e9777bc7d1215c23"
+    sha256 cellar: :any, arm64_tahoe:       "d4b7aeeae6f4ba38f4bb6e9e591d5d7f2bb0c5ec668ead2445359f404177d7d8"
+    sha256 cellar: :any, arm64_sequoia:     "97057b4ddbae536373f983961bf31a06e1ca9f970586b1001d3c7e0678583efe"
+    sha256 cellar: :any, arm64_linux:       "1def92b2253debea99154723d3b816d0471405a6a4ba7c5909d69a8460497d10"
+    sha256 cellar: :any, x86_64_linux:      "baecf394dd47ee8ffa64278d81c8a96b0685a76a83fe099e54d864e0933e4b17"
   end
 
   depends_on "rust" => :build # for annotated-doc
@@ -201,8 +201,8 @@ class Fastapi < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "python-multipart" do
@@ -256,8 +256,8 @@ class Fastapi < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
-    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
+    url "https://files.pythonhosted.org/packages/18/51/023fa24a8cae06262fa95852a55cf91f243b32cc353af74fe23b2cfb770a/typer-0.30.1.tar.gz"
+    sha256 "bd3dc915be19531d07f0414cef6b93353168238b323a310b48175d1c11aaedb0"
   end
 
   resource "urllib3" do
