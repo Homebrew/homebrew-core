@@ -71,7 +71,7 @@ class Pdal < Formula
       -DWITH_ZLIB=ON
     ]
     if OS.linux?
-      libunwind = Formula["libunwind"]
+      libunwind = dep("libunwind")
       ENV.append_to_cflags "-I#{libunwind.opt_include}"
       args += %W[
         -DLIBUNWIND_INCLUDE_DIR=#{libunwind.opt_include}
