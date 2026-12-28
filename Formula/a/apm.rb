@@ -3,18 +3,18 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/70/63/76a1be4de938a920ad70cc7069ec4ac13f31262a825ce6230840a21d9301/apm_cli-1.0.1.tar.gz"
-  sha256 "0cd0ff62c5f963ad4854fd0b100f7f9f37013cefede422579197e2d39d798d2e"
+  url "https://files.pythonhosted.org/packages/8b/db/2d8a09dc0c082c896653ea9406cbf539fdd976f2151a574c350c8e0b6ff0/apm_cli-1.0.2.tar.gz"
+  sha256 "397af59e8d5fba0d6d12dfd3284b33b86a76fd791b4f2ce86df73d2d4fb03441"
   license "Apache-2.0"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3c1ef92f0586ac314268d2ee581a3df716ff4b5db737ef1d163e3b794e3635ed"
-    sha256 cellar: :any, arm64_golden_gate: "410b5b6b5c749ce3423a2c333cf16242d3fb6c367388ee9037ff21af7d85400f"
-    sha256 cellar: :any, arm64_tahoe:       "40459749355ff3f8efe7b3acc6a97e4a79b486153a1dc8587a12fcd3e0de23f9"
-    sha256 cellar: :any, arm64_sequoia:     "c85128f0bd3cd4d5160a9c524d62e7e1207ba7d0b9039f8abb834109cdbdd6c5"
-    sha256 cellar: :any, arm64_linux:       "954553b6b4dd2c282c9477882490f530ac646635998345b7dd626247c2b60f42"
-    sha256 cellar: :any, x86_64_linux:      "e1a5396876d62c8052997024a86a7f192f6e0cd3a5e2e0d415e747f619e39949"
+    manifest_sha256 "0d265f23f1aa2c92bc4fff3473e9cd994018597669abc10e7a8db261513d5c81"
+    sha256 cellar: :any, arm64_golden_gate: "a6ae1bfdedc17a4f1380fadcf16987ac84037ae2b414598c2d1aa88913b05a06"
+    sha256 cellar: :any, arm64_tahoe:       "99bcd5eda97534d05a3834471c6adc156135d77a429f1a6e08c933a8e57fa373"
+    sha256 cellar: :any, arm64_sequoia:     "fc5026ef5c2ea2db10fb9120bbb35e2eacae3f5468067d2d759c0494e96a2ec1"
+    sha256 cellar: :any, arm64_linux:       "4db4e60ed6867e49b0a42261e659f501b00fb22528f8b5fcc2b2192e446a0cbc"
+    sha256 cellar: :any, x86_64_linux:      "629d72337ee40be7ced7e8d24ed8782e4808c26aaddeff099bbdada9e45c4d6a"
   end
 
   depends_on "rust" => :build # for jiter
@@ -176,8 +176,8 @@ class Apm < Formula
   end
 
   resource "puremagic" do
-    url "https://files.pythonhosted.org/packages/a7/8d/4d60110e23f445e2dc106340f9bd5f422bb6c540f4fb21086d3ee44b52ab/puremagic-2.3.0.tar.gz"
-    sha256 "b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640"
+    url "https://files.pythonhosted.org/packages/f6/0e/ad59e8e4416de8ecec1ed3a40efd9c5846fa1f0c7aceb71957b2e2214f21/puremagic-2.3.1.tar.gz"
+    sha256 "9952f4aaba65e90f6fda5c99badc0c4c20dce475591ba2c7eefea616cc950915"
   end
 
   resource "pygments" do
