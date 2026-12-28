@@ -1,8 +1,8 @@
 class Tidemail < Formula
   desc "TUI email client, supports IMAP, Gmail & Outlook OAuth"
   homepage "https://github.com/allisonhere/tidemail"
-  url "https://github.com/allisonhere/tidemail/archive/refs/tags/v1.15.0.tar.gz"
-  sha256 "aa5b33910b35e9375f88720d448fd39cdbefdcaca050bde05683ea2009df599f"
+  url "https://github.com/allisonhere/tidemail/archive/refs/tags/v1.15.1.tar.gz"
+  sha256 "9f2922e4d38ecb9b6b65222ddc5f6f2d3a0210f5136a7fd7e3b3791872dcae6e"
   license "MIT"
 
   bottle do
