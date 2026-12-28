@@ -1,8 +1,8 @@
 class Vttest < Formula
   desc "Test compatibility of VT100-compatible terminals"
   homepage "https://invisible-island.net/vttest/"
-  url "https://invisible-mirror.net/archives/vttest/vttest-20251205.tgz"
-  sha256 "cd6886f9aefe6a3f6c566fa61271a55710901a71849c630bf5376aa984bf77cc"
+  url "https://invisible-mirror.net/archives/vttest/vttest-20261208.tgz"
+  sha256 "a982417a8e271abf989750fcc815bdb2578cf4453915aec25141bc6c5f1bfcde"
   license "BSD-3-Clause"
 
   livecheck do
