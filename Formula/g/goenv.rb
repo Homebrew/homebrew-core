@@ -1,8 +1,8 @@
 class Goenv < Formula
   desc "Go version management"
   homepage "https://github.com/go-nv/goenv"
-  url "https://github.com/go-nv/goenv/archive/refs/tags/3.2.3.tar.gz"
-  sha256 "8d389babcbe2f24d84996b3f2ec613c3cf0cf06654db59b7066705c3441f5056"
+  url "https://github.com/go-nv/goenv/archive/refs/tags/3.2.4.tar.gz"
+  sha256 "17c9d570b33aeb15a242145fc258220f540e285704445c4a2551226dd1c9ae87"
   license "MIT"
   version_scheme 1
   # TODO: Uncomment when default branch is changed from 'master' to 'main'
