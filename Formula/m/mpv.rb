@@ -9,12 +9,13 @@ class Mpv < Formula
   head "https://github.com/mpv-player/mpv.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bd11f66caf07e13d17c7f8d000fd27cb5545bfa4b7f1905ae8e6a3540a7b4c8e"
-    sha256 arm64_golden_gate: "20f3540339b3d73a174c3661d9388e2c7bc9f972acbfc3b6e771f7042b47745d"
-    sha256 arm64_tahoe:       "6a1b54f165edafb7b4a7b3d09b5e88097d6fcfb1dd91f94a1bea9dc1803f2d2d"
-    sha256 arm64_sequoia:     "05850494459b51fee48c8b5c394257b616318cf226d58a108a2eb0232b233601"
-    sha256 arm64_linux:       "925ff4382a3289fc919924ffa8796dba503d48b99c4026a40ab40c3c039c5f7a"
-    sha256 x86_64_linux:      "6ce1761d1f9a30bf856bfa370f79ecf0c4ef009d72c54fb369557c8b8257461d"
+    rebuild 1
+    manifest_sha256 "c8a72b492f541f70db25aa024980c4b149656fe10750890453b7d537eb5f9c70"
+    sha256 arm64_golden_gate: "6b929608c5789f3ed55c4dbfeee4264d1fdf73e89a205a696c8c1e8248e90d88"
+    sha256 arm64_tahoe:       "a594888ad2a243e74453dd89e179f9e307c40db874a5c7cb92e315eac77e6348"
+    sha256 arm64_sequoia:     "d778b003dcf6fbb8e551ad62ff20c8f15e80f29c3252affa771de9efbddde47d"
+    sha256 arm64_linux:       "84ba5ebf5bddd5ae84a60e196d9ceef01932a59b774624f47cd43add1ef40b85"
+    sha256 x86_64_linux:      "444837a7542ad50ef1160601ff6cc77a52939499af40c8639bf5adfc1a5898e6"
   end
 
   depends_on "docutils" => :build
@@ -43,6 +44,7 @@ class Mpv < Formula
 
   on_linux do
     depends_on "alsa-lib"
+    depends_on "libglvnd"
     depends_on "libva"
     depends_on "libvdpau"
     depends_on "libx11"
@@ -53,7 +55,6 @@ class Mpv < Formula
     depends_on "libxrandr"
     depends_on "libxscrnsaver"
     depends_on "libxv"
-    depends_on "mesa"
     depends_on "pipewire"
     depends_on "pulseaudio"
     depends_on "wayland"
