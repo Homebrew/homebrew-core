@@ -18,6 +18,9 @@ class Redict < Formula
     sha256 cellar: :any, x86_64_linux:      "f3d5dc51db439c55fe2cbc08aa868b3ce49a2c40f37104f8d5b8cf21d8b72a34"
   end
 
+  deprecate! date: "2026-12-28", because: :repo_archived, replacement_formula: "valkey"
+  disable! date: "2027-12-28", because: :repo_archived, replacement_formula: "valkey"
+
   depends_on "openssl@4"
 
   deny_network_access!
