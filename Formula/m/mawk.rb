@@ -1,8 +1,8 @@
 class Mawk < Formula
   desc "Interpreter for the AWK Programming Language"
   homepage "https://invisible-island.net/mawk/"
-  url "https://invisible-mirror.net/archives/mawk/mawk-1.3.4-20260302.tgz"
-  sha256 "e2c08a77d0a84a01f9be454d1ca3872d4f103f9ada683d075198b0c6e965633d"
+  url "https://invisible-mirror.net/archives/mawk/mawk-1.3.4-20261228.tgz"
+  sha256 "3108166074ea57b12e9534b51630cb69783d1c86980c0fe9dea95bf9c779365f"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,14 +11,12 @@ class Mawk < Formula
   end
 
   bottle do
-    manifest_sha256 "5c3e6172e297540e096e73faaf9b129b7eb6bea87ab2b61555b303594ed13ef7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af8bbda002827d6e349138bd99cbff2d7c0e237233ef7e4f191b7a45a561f60b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf4ed75710af2d4e5d6a50d1563303510e789498875b7724367805f6db524361"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "803a6960151403d036b163aeb09c13248f78d63314ecc97816ad03188c39334a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2fa506e3280172fc8bb7bc33ce3eebdf8eabc8c9a952f3132340e0b8c3bdebe2"
-    sha256 cellar: :any_skip_relocation, sonoma:            "788bb3c387eb0df4dfbf2f1a960198fffe2eb8016516fd38cf59b6eda544cb1d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "76e535fca1e876b60ab619aada6e439830832e267846a8a64482e6c01b1bd27c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bb785fa963052b93f5b6a5e730baee05d3ce373b9898db1f547014208a6301fa"
+    manifest_sha256 "6b17cc3490dd83db9a66c638a341ef1520ed9483b01ef996c9bc616755577719"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc998d1b9074c47b3479570a18406c6277a296cca2f3bc59291e90d79025cc2a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ff28956c474df56a82581f15192668fb13afc72fe47345de7678402bd5b46a9d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d894da550dde8a92848451ce33cc4e44c933c36a9f75e5a04c2cb54de472dbe3"
+    sha256 cellar: :any,                 arm64_linux:       "5c7e73effd0fb5e8a5016eedde495c50529475000a185a64c6eb90f34cf73398"
+    sha256 cellar: :any,                 x86_64_linux:      "3be4fe0a8d169dce4c9aa4902745d2ed0a2f4647aae216ab67a23ae88423dfc4"
   end
 
   deny_network_access!
