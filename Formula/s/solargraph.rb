@@ -6,6 +6,7 @@ class Solargraph < Formula
       tag:      "v0.63.0",
       revision: "841781eb554d69608c998567c51b8bd87a640d8c"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "d8969d71b9610b8b92d0367c370bb994024202fbc6166e3e38ec76f3c66295ce"
