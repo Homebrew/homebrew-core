@@ -46,6 +46,10 @@ class ZvecGrep < Formula
   allow_network_access! :build
 
   def install
+    # llama.cpp's vendored subprocess.h selects APIs by deployment target.
+    # Without this, CLT-only builders can default to the host macOS version.
+    ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version.to_s if OS.mac?
+
     native_lib = libexec/"lib"
     zvec_version = resource("zvec").version
     resource("zvec").stage do
