@@ -267,6 +267,7 @@ jobs:
       linux-self-hosted: ${{ steps.check-labels.outputs.linux-self-hosted }}
       fail-fast: ${{ steps.check-labels.outputs.fail-fast }}
       test-dependents: ${{ steps.check-labels.outputs.test-dependents }}
+      test-dependents-after-failure: ${{ steps.check-labels.outputs.test-dependents-after-failure }}
       long-timeout: ${{ steps.check-labels.outputs.long-timeout }}
       dependent-shards: ${{ steps.check-labels.outputs.dependent-shards }}
       test-bot-formulae-args: ${{ steps.check-labels.outputs.test-bot-formulae-args }}
@@ -331,7 +332,7 @@ jobs:
     if: >
       (success() ||
       (failure() &&
-       !fromJson(needs.setup_dep_tests.outputs.fail-fast) &&
+       needs.setup_dep_tests.outputs.test-dependents-after-failure == 'true' &&
        !contains(fromJson('["skipped", "cancelled"]'), needs.tests.result))) &&
       github.event_name == 'pull_request' &&
       !fromJson(needs.setup_dep_tests.outputs.syntax-only) &&
