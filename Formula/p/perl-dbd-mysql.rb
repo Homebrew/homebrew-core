@@ -3,8 +3,8 @@
 class PerlDbdMysql < Formula
   desc "MySQL driver for the Perl5 Database Interface (DBI)"
   homepage "https://dbi.perl.org/"
-  url "https://cpan.metacpan.org/authors/id/D/DV/DVEEDEN/DBD-mysql-5.014.tar.gz"
-  sha256 "c5fee5207e6a340e59cfa67df211698271f7b4c885f740e52bb5c2c3a10df55c"
+  url "https://cpan.metacpan.org/authors/id/D/DV/DVEEDEN/DBD-mysql-5.015.tar.gz"
+  sha256 "8b19258e7ad4f3f1742d2a11fe7e50e42d77e58edf7c73b5c7cf529e62625da2"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
   compatibility_version 1
   head "https://github.com/perl5-dbi/DBD-mysql.git", branch: "master"
@@ -35,8 +35,8 @@ class PerlDbdMysql < Formula
 
   resource "DBI" do
     on_linux do
-      url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.647.tgz"
-      sha256 "0df16af8e5b3225a68b7b592ab531004ddb35a9682b50300ce50174ad867d9aa"
+      url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz"
+      sha256 "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0"
     end
   end
 
