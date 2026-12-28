@@ -4,6 +4,7 @@ class ImapBackup < Formula
   url "https://github.com/joeyates/imap-backup/archive/refs/tags/v16.6.0.tar.gz"
   sha256 "b224c2a2a2eefb6438f2da4a9954f7ae6d7b876b718f15629824b76e4e021e4d"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
