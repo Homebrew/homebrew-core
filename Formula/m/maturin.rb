@@ -1,8 +1,8 @@
 class Maturin < Formula
   desc "Build and publish Rust crates as Python packages"
   homepage "https://github.com/PyO3/maturin"
-  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.17.2.tar.gz"
-  sha256 "d1ee6091d88ca34be686bd1f8b5aa0ae7bc3d2ae2451655b1607d30007f6460b"
+  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.17.3.tar.gz"
+  sha256 "d5ba11e9c549415fb8997c5d3cc2576d13a3d0f6c1293d1c330f080abed63d23"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/PyO3/maturin.git", branch: "main"
