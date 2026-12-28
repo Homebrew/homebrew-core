@@ -3,8 +3,8 @@ class Copier < Formula
 
   desc "Utility for rendering projects templates"
   homepage "https://copier.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/d8/3c/bfd2a38eb41e397cb51205c393c27cae6ffb747de32b8dfa67f93c479daf/copier-9.19.2.tar.gz"
-  sha256 "01bbcf6eacd7c9bf364ca45190fd5e1364ee55854de6ddfe60c92464f4e100d9"
+  url "https://files.pythonhosted.org/packages/e9/f3/d8149a8ddd5b5c835bec85b228e9df615a2a3e019f39cce5c9482338fdff/copier-9.19.3.tar.gz"
+  sha256 "f13960f01b31e17b9d0205a930e6808dbdddea1b545a38033da3b8f8a7e68e3d"
   license "MIT"
 
   bottle do
