@@ -3,8 +3,8 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-4.6.tar.bz2"
-  sha256 "5b618a09ac9b23f527c7f59d93a624fc2727a45f34510928b60781037265937e"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.7.tar.bz2"
+  sha256 "5cc761c997424a5c79cad1f04c23c82ec5b1359de3559aae879e00d4c6e24d39"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -69,6 +69,12 @@ class GraphTool < Formula
   resource "zstandard" do
     url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
     sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
+  end
+
+  # Avoid floating-point `std::from_chars`, which is unavailable before macOS 26
+  patch do
+    file "Patches/graph-tool/macos-15-from_chars.patch"
+    type :unofficial
   end
 
   deny_network_access!
