@@ -4,6 +4,7 @@ class Weechat < Formula
   url "https://weechat.org/files/src/weechat-4.10.6.tar.xz"
   sha256 "914263792e669252e0c0be0f4d671a182934efc2be4ab71576e5ad753cbc4a09"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/weechat/weechat.git", branch: "main"
 
   bottle do
