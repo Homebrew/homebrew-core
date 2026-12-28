@@ -12,26 +12,27 @@ class ZxingCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "f982d45cde0d8af657ab3ed53a3560788bdebcc37f5af006618a55ef8750c08a"
-    sha256 cellar: :any, arm64_golden_gate: "6c4904c4b09e203ca9321b170ea413746f61cf3291f7f8a72c46077217482e8f"
-    sha256 cellar: :any, arm64_tahoe:       "68542aad75ecc4eb3f563b54f5d9cb7ada41039d9afec33bef150f9d7e3604cc"
-    sha256 cellar: :any, arm64_sequoia:     "4de0a1def32a1d24c88678bb6547027f4db480e70c1d990a2629ff143240bdee"
-    sha256 cellar: :any, arm64_linux:       "39efe516d4d4bc3d2b3e0cbffe66bbfeb23cb124696a78e7b78d6deee7400d27"
-    sha256 cellar: :any, x86_64_linux:      "e2b81908dcb732d559183b8152ac305d8da49545d613e1f5986bba9c5448ec8e"
+    rebuild 1
+    manifest_sha256 "2c79658b3d99ca3523f2a91f9f0f69589cb58ae37ec92b72f08a248ac64e7223"
+    sha256 cellar: :any, arm64_golden_gate: "349d695230719df6614ba670242e072c3617eded0776af3e76839fd2bf7dc434"
+    sha256 cellar: :any, arm64_tahoe:       "f52052bef82b2db9d4087df58b4798891e3aef0d25a1aa3da3068dad9569b01e"
+    sha256 cellar: :any, arm64_sequoia:     "8904d99a6bdb1c4f99b98c576312879600de2ea01bb72dbd0738305fa6695d97"
+    sha256 cellar: :any, arm64_linux:       "3ac7f45be5a7930d836c65ce1c1554eb26b7f9a108a3bed0076cdd8550d48cac"
+    sha256 cellar: :any, x86_64_linux:      "7184ce3c537f68d738961071baabf20d77952cbcc5be17837dab23a36ba08e80"
   end
 
   depends_on "cmake" => :build
 
   resource "stb_image" do
-    url "https://raw.githubusercontent.com/nothings/stb/013ac3beddff3dbffafd5177e7972067cd2b5083/stb_image.h"
-    version "2.30"
-    sha256 "594c2fe35d49488b4382dbfaec8f98366defca819d916ac95becf3e75f4200b3"
+    url "https://raw.githubusercontent.com/nothings/stb/1da9ade1e66195252114f5da497f244704a6c58d/stb_image.h"
+    version "2.34"
+    sha256 "dfc2aadda6295f67f677587773f25e5bf8c8ad427ed0db7c518525c91e72e020"
   end
 
   resource "stb_image_write" do
-    url "https://raw.githubusercontent.com/nothings/stb/1ee679ca2ef753a528db5ba6801e1067b40481b8/stb_image_write.h"
-    version "1.16"
-    sha256 "cbd5f0ad7a9cf4468affb36354a1d2338034f2c12473cf1a8e32053cb6914a05"
+    url "https://raw.githubusercontent.com/nothings/stb/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h"
+    version "1.19"
+    sha256 "5d89edc8bffd848f3e138b2a1dbec67aadbed591894bde16ade7c83dc233af9b"
   end
 
   deny_network_access!
