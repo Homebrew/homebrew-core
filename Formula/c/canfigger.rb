@@ -1,8 +1,8 @@
 class Canfigger < Formula
   desc "Simple configuration file parser library"
   homepage "https://andy5995.github.io/canfigger/"
-  url "https://github.com/andy5995/canfigger/releases/download/v0.3.2/canfigger-0.3.2.tar.xz"
-  sha256 "f128a62cec50cce16e1e8c87012f8564d972b663316b27358d1d7f6b4486bec8"
+  url "https://github.com/andy5995/canfigger/releases/download/v0.3.3/canfigger-0.3.3.tar.xz"
+  sha256 "0e129328a76a793842a0c3bd213fb6bf21d2e319bb34ffd947f859f77abd6d06"
   license "MIT"
   compatibility_version 1
   head "https://github.com/andy5995/canfigger.git", branch: "trunk"
