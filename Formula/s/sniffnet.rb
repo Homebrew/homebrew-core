@@ -22,7 +22,6 @@ class Sniffnet < Formula
 
   on_linux do
     depends_on "alsa-lib"
-    depends_on "fontconfig"
   end
 
   deny_network_access!
