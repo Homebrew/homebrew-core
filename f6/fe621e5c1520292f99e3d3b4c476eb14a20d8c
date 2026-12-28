@@ -1,0 +1,14 @@
+Formula/m/meli.rb
+  h_9df9c32c3f321d 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f6fe621e5c1520292f99e3d3b4c476eb14a20d8c",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
