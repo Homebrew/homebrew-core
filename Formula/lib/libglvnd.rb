@@ -15,9 +15,10 @@ class Libglvnd < Formula
   head "https://gitlab.freedesktop.org/glvnd/libglvnd.git", branch: "master"
 
   bottle do
-    manifest_sha256 "31cd6961e742ac94d37caecc1d3a9271407d3f88d046038a38fbd80f743a4a6f"
-    sha256 arm64_linux:  "82c0d82571665f043bd52ae79cd2de96f72f17ae19ab7be108e8ef9ecd09c3e5"
-    sha256 x86_64_linux: "a61a1eaa19409f96a17fe4e5fc29a3f38e2ad6ae4c9a76242bb79ac03d2555ea"
+    rebuild 1
+    manifest_sha256 "655af2952b704ccc44505c365bf34b99d44690f95a022df9f9552d2f5a3068d1"
+    sha256 arm64_linux:  "385b9de4f76e4c7b4d2d1c30ca01d97955f135679d6f2d6a0f75f401e291cd69"
+    sha256 x86_64_linux: "9afe25c3289808b884b85492f30e68a7e3ed88d8393ea24c4f90821f48f2b2a8"
   end
 
   depends_on "libxext" => :build
