@@ -20,6 +20,7 @@ class Goredo < Formula
   end
 
   deprecate! date: "2026-07-02", because: "is not available via HTTPS"
+  disable! date: "2027-07-02", because: "is not available via HTTPS"
 
   depends_on "go" => :build
 
