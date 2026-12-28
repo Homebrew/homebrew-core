@@ -1,0 +1,14 @@
+Formula/n/netpbm.rb
+  h_9df9c32c3f321d 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed2048fbe070a145caa17f19e58ffc052845a2c5",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
