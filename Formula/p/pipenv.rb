@@ -3,18 +3,18 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/92/1d/929e1e127ff50fc398483d18a936dfb6a615555dfe18a3c67fb591a76200/pipenv-2026.17.4.tar.gz"
-  sha256 "21d068db6b34753f221bf6843ea6f332863fa0edc25f099ba1059db9e09eb40a"
+  url "https://files.pythonhosted.org/packages/25/da/1f13ed8eb88948c214be07f59f57d31be2b29a01542847466b11990c0255/pipenv-2026.18.0.tar.gz"
+  sha256 "d3c1942795dd29f57f5e80b992e4adf395282a6a8bed20d219a6e87c099acc34"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bf6fd51d8f776af14a120beb3b12036857a51308b61bf7b329b7619533dfdf0d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fbee0f3b4be8d2b1a1c12e0f3c956e71bc5356293f773d73d0dfaafa175be7cb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fbee0f3b4be8d2b1a1c12e0f3c956e71bc5356293f773d73d0dfaafa175be7cb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fbee0f3b4be8d2b1a1c12e0f3c956e71bc5356293f773d73d0dfaafa175be7cb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "104e72c8bea8c84836506d70ccebf215fcd24e92993306114ca6f879ec51bf82"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "104e72c8bea8c84836506d70ccebf215fcd24e92993306114ca6f879ec51bf82"
+    manifest_sha256 "4bbd71b09cf13bd9a2ab7294bb5285efa73765d4e1d07f131aae0659350e2af1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc73c7e6941a46eaac8543e9d94c375a51fe8080cadff5218f9c6763c7e32e4b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc73c7e6941a46eaac8543e9d94c375a51fe8080cadff5218f9c6763c7e32e4b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc73c7e6941a46eaac8543e9d94c375a51fe8080cadff5218f9c6763c7e32e4b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8eaf75bd6ffb589f25899d5ba517bb6dc60f5d41abff0c5149d2446ab702222f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8eaf75bd6ffb589f25899d5ba517bb6dc60f5d41abff0c5149d2446ab702222f"
   end
 
   depends_on "rust" => :build # for filelock
