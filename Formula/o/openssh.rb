@@ -14,12 +14,12 @@ class Openssh < Formula
   end
 
   bottle do
-    manifest_sha256 "093902add8e956512d685c54736f4c4fca380614137f2d1b0a4e0cf13c7e2702"
-    sha256 arm64_golden_gate: "c420fda22de5514ea105cf753099f41ff47a31fb2bb5ecd041e3debbe451373f"
-    sha256 arm64_tahoe:       "5686aec4f22f807d68dc4cba6b22d32e86f0f41b5e93391a533b04bdb65ffb45"
-    sha256 arm64_sequoia:     "a0bb9799d7939bf20297f1e8daae9aa1c9966858abf9ac2832574abedc67ab9d"
-    sha256 arm64_linux:       "c64f1a845789b2c8f314edb656b4af280acf11ab47a2bd4ad197812fd72685b4"
-    sha256 x86_64_linux:      "576afcac1eb216303c1a3170c5492e3e04d597a9ed920374d9e371d2d2ab997d"
+    manifest_sha256 "2fa91b707b9aea97138e87164d1e0bcfd66cf5e197845c2a95996d01c8b8c3f4"
+    sha256 arm64_golden_gate: "f3945bc2112f5b90bedd36b370786c6f0f816979513473015c1a86743f6b1c83"
+    sha256 arm64_tahoe:       "ca95d15caa02ef64e500534ded3923286d92b962c817ca7b28bf5293ea4e8833"
+    sha256 arm64_sequoia:     "9da69f838d3e3e1a04dfaf393b07b979c0a60ad3ef5537535494db1d1b6d52a3"
+    sha256 arm64_linux:       "e42e5042c88bcf92835eb23294564dcde4a611f7fac94b16b0291a07f411ddb1"
+    sha256 x86_64_linux:      "7f5d35a746bf4297632bc9a1b2a2b3163e5082d5e5f9eabdab81cca45202c9a3"
   end
 
   head do
