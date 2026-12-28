@@ -19,6 +19,9 @@ class CargoComponent < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "9294cc2f428022db86233513bf8f3712a0c3beaf4f16985aaf81199f82a1d19a"
   end
 
+  deprecate! date: "2026-12-27", because: :repo_archived
+  disable! date: "2027-12-27", because: :repo_archived
+
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
