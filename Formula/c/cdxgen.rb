@@ -4,6 +4,7 @@ class Cdxgen < Formula
   url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.12.0.tgz"
   sha256 "524d7502ac9c3eca18063073deec6761c4d06082ce75323fc85cb01fc51bbedf"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     manifest_sha256 "fd18e641b5ca59a75958bd56b421271b7521bddd6a2e5d5d9c7313657b0a7e86"
