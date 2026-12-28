@@ -6,16 +6,12 @@ class CargoMake < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "b9a88449f51cbc1f33ee16a9141a60f96da63b249aaf0bc66ce319e9d3501786"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d29c932c3c16d06d7e284749edaa76a89a0833314b1df2aff88de0179eea6bd1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c85317163c83d67bdc08f66186d287ab4ade17702716118c30dffc60300d2416"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19d759576565d7abaf24e1333ae5e52383f998571025a563c7f994df57dd30fe"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d51b915c4a7eb13107f048b8086be05eac529766f6b61d94238f6de7f95e183c"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "03378097976272095569b5c44ec8cf5ed5220318ea3c0d03eaa3a4f1d91ce8e5"
-    sha256 cellar: :any_skip_relocation, sonoma:            "086c607cd949bf09f50993d4a486137350c6a69df15bcc8bffcde33228aa330c"
-    sha256 cellar: :any_skip_relocation, ventura:           "4d4e6df0408ec7ee1110e0380a32c280d1d657b744a302279fdfbc9811a7e8df"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a38ee58a40f555beed4820c611cb375ae11ced7c35f294b799434407f2287075"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "476ba3af76f954ed24d8cb84e7e57eab3a32b86d51d21f7e219be831264137f5"
+    manifest_sha256 "b159ca8dd895e17021bbb9c4194b39f662ad6a2aaff65b73bd8f8a1e3e526174"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d69e6bc502775d74a702aa42a6580e14243f895844cc500c0c2fcf2d7dcb7a9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d76acb0441062e22a319ff5087af54e7ee74ad5c779f398fcf5d2fe3afa61def"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02be2141058de9fa9e2866eeee7af517e8d149c7585d4c91f6c92ad65bfb962f"
+    sha256 cellar: :any,                 arm64_linux:       "2d9a13f299108c344e05a2c0e9d5bcf06d1022761cfa1a958c963483752a36f2"
+    sha256 cellar: :any,                 x86_64_linux:      "b2284e5b65bca0de55830187a1ffa5dfcb1fc91721adb20e785610a712b57a0c"
   end
 
   depends_on "rust" => :build
