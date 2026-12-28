@@ -24,7 +24,7 @@ class Glui < Formula
 
   on_linux do
     depends_on "freeglut"
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "mesa-glu"
   end
 
@@ -53,6 +53,7 @@ class Glui < Formula
   end
 
   deny_network_access!
+
   def install
     # Find framework first to avoid linking to XQuartz libraries if installed
     system "cmake", "-S", ".", "-B", "build",
