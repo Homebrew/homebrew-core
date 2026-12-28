@@ -1,8 +1,8 @@
 class Croaring < Formula
   desc "Roaring bitmaps in C (and C++)"
   homepage "https://roaringbitmap.org"
-  url "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.8.2.tar.gz"
-  sha256 "b49342d1d16f439bd2309a9b18263bacbb812db74c587a80378971d74aaa3330"
+  url "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.8.3.tar.gz"
+  sha256 "5b1b18f7612cd7ee51b4c0e61f834b2135020fb5b23e8854e4a983411166554b"
   license "Apache-2.0"
   compatibility_version 6
   head "https://github.com/RoaringBitmap/CRoaring.git", branch: "master"
