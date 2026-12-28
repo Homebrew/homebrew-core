@@ -7,24 +7,20 @@ class Glui < Formula
   revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "70989a68ee05d48353ae762ea35930f6ef96a1c46009858e3f61aa9af297934a"
-    sha256 cellar: :any,                 arm64_golden_gate: "ef22111c3cef9fa7240cbf9a794b87b7a04d8f0b34382766a6fdce83e5b0ebdd"
-    sha256 cellar: :any,                 arm64_tahoe:       "291a1781d586b21b5ff3260f10e82cf9604a364ff5396b5eba33a28e6fce90cb"
-    sha256 cellar: :any,                 arm64_sequoia:     "8571bc2053756921d417d2ffbd49259fcc18f9068f3647cbfeaf4c310cf1f23d"
-    sha256 cellar: :any,                 arm64_sonoma:      "b3127c49849ab12bb7ef689a8bf6191012175b219249166fef57f9dc540ef3e3"
-    sha256 cellar: :any,                 arm64_ventura:     "61a624ac60981cb7dbbbf7c4049bb3d0b19285c732d9178219932641c9fa0799"
-    sha256 cellar: :any,                 sonoma:            "723eecbda46e12ba8d1c0c65c4d582bc86b8240e893656695d1392ac4dc10e40"
-    sha256 cellar: :any,                 ventura:           "dd8fd33cb3acc7d02eb0506368fde6bab453eed79ea0d5e8de13ad23dd0874c1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c229cda6f60b66c2f598d50dbf71a9dda1099d731c16f5d70ac7704c0c19f112"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b399324e278b5f0ec7d1dece5994eb01384929dfbb85893743b97c929467a743"
+    rebuild 2
+    manifest_sha256 "66e253e00f39ed7ed45d6d84130b2adaf2bd623cd8c9bef4e065e8f3332b3764"
+    sha256 cellar: :any, arm64_golden_gate: "0bd484f61abf081537f80a1a888f80dadae9cd267cd076a4b1bfa6d117775b07"
+    sha256 cellar: :any, arm64_tahoe:       "30a0c631b180ee4d5605787e411dc9ce553ba7abb84602cb3896f8b3cdc0621f"
+    sha256 cellar: :any, arm64_sequoia:     "b91426715a36e8bcd4e3f75801ee9ee5a4cdc08c042d401a6129cabe7f636173"
+    sha256 cellar: :any, arm64_linux:       "7a9a88d1d58fc6679e1109d03581bd5c651a53fae31f9a634ab9426f3977ba08"
+    sha256 cellar: :any, x86_64_linux:      "32b3411586d03d541e1c3e9f8b57e33758088022239f7d53316d17bbc5b957c8"
   end
 
   depends_on "cmake" => :build
 
   on_linux do
     depends_on "freeglut"
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "mesa-glu"
   end
 
@@ -53,6 +49,7 @@ class Glui < Formula
   end
 
   deny_network_access!
+
   def install
     # Find framework first to avoid linking to XQuartz libraries if installed
     system "cmake", "-S", ".", "-B", "build",

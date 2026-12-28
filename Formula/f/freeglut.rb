@@ -7,15 +7,13 @@ class Freeglut < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "73501c12eb8a80a83175d08dc8bd84c068fd629ac7402a16eca1be188f82d496"
-    sha256 cellar: :any, arm64_golden_gate: "df76f97416453a3a908bd1344e54f6ed98edb12c70d2eaa5953f52cf31d2602d"
-    sha256 cellar: :any, arm64_tahoe:       "0f211e5010be3c1e5d5b9eb61f574558fba876456385cc822db183cf67c8c3c6"
-    sha256 cellar: :any, arm64_sequoia:     "b83d33f198634143226f771055570cf99ca9893eade73ff1ec798bd953c55a60"
-    sha256 cellar: :any, arm64_sonoma:      "8200a7568a87e1720ebb1ef191c01480ecf69e1d1a43b339d1818473a42f527e"
-    sha256 cellar: :any, sonoma:            "c1f7f6578f454da32643c188b0dfc5bae7bdab0c18cf8de2fd1ab4ffb581b442"
-    sha256 cellar: :any, arm64_linux:       "3bde6f2895079e01081744ae5ba7df996a7e3718f16a8d7dfcb75324e802b938"
-    sha256 cellar: :any, x86_64_linux:      "902ba4a099c5e9cbaf5c36ce2e5112f97603390dd02b8d05eff72e5f0b75ffe2"
+    rebuild 2
+    manifest_sha256 "3e3c837523ba02426609c91fa106231db17e56fcd5dd9e04d7c874c010529f23"
+    sha256 cellar: :any, arm64_golden_gate: "c76aa24fa8d2af54fe63cf9e0ba7a1d83cb743451fd7f613c03449f531b96772"
+    sha256 cellar: :any, arm64_tahoe:       "a304242f9e2868bb075c916c6f7446238937df4d21efbc558cd2db93c659e5da"
+    sha256 cellar: :any, arm64_sequoia:     "23364700babe077d57d2ecd95f60fbda60a38bc567d6ecfb34fd0fd3fd096a2e"
+    sha256 cellar: :any, arm64_linux:       "1e3b045d6fab5e79aa0ffdf850031310577184342568a3663d15b635a81151ea"
+    sha256 cellar: :any, x86_64_linux:      "9746ae9125b01c3875901bed9ad95fc5aadd5f383a01f6f8020bca169fef4d24"
   end
 
   depends_on "cmake" => :build
@@ -24,9 +22,13 @@ class Freeglut < Formula
   depends_on "libxi"
   depends_on "libxrandr"
   depends_on "libxxf86vm"
-  depends_on "mesa"
+
+  on_macos do
+    depends_on "mesa"
+  end
 
   on_linux do
+    depends_on "libglvnd"
     depends_on "mesa-glu"
   end
 
@@ -38,14 +40,16 @@ class Freeglut < Formula
   allow_network_access! :test
 
   def install
-    args = %W[
-      -DFREEGLUT_BUILD_DEMOS=OFF
-      -DOPENGL_INCLUDE_DIR=#{formula_opt_include("mesa")}
-      -DOPENGL_gl_LIBRARY=#{formula_opt_lib("mesa")}/#{shared_library("libGL")}
-    ]
-    # Prevent CMake from discarding RPATH to mesa.
-    # TODO: Should drop this when we introduce `libglvnd`
-    args << "-DCMAKE_INSTALL_RPATH=#{formula_opt_lib("mesa")}" if OS.linux?
+    args = %w[-DFREEGLUT_BUILD_DEMOS=OFF]
+
+    # TODO: Switch to Cocoa/OpenGL.framework when no longer experimental
+    # See https://github.com/freeglut/freeglut/blob/master/README.macos
+    if OS.mac?
+      args += %W[
+        -DOPENGL_INCLUDE_DIR=#{formula_opt_include("mesa")}
+        -DOPENGL_gl_LIBRARY=#{formula_opt_lib("mesa")}/#{shared_library("libGL")}
+      ]
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

@@ -13,12 +13,13 @@ class Mupdf < Formula
   end
 
   bottle do
-    manifest_sha256 "fb508e81b3778136e7e1a797a485a77757bf062519fd328614a75ec79189febc"
-    sha256 cellar: :any, arm64_golden_gate: "9f468890b31b6d70ec1731d8101cb8bd70ef55d4e85dd586a8a9f4fbe5e42633"
-    sha256 cellar: :any, arm64_tahoe:       "c20b39c28ced27d53b3452884faabacba4f85353d084a284e77aebc61d73ac1e"
-    sha256 cellar: :any, arm64_sequoia:     "aafde4689f6b40e1ac44bb3386e71f020f124df5e12acde49db33041cbb49a54"
-    sha256 cellar: :any, arm64_linux:       "bf9ee4e349ed07d425ef5d707f28d691b96f0a15078abeddcb7fd919a2451f62"
-    sha256 cellar: :any, x86_64_linux:      "36cba2dc8f8cca7d1ead4d98aa0ba2474e763cc84d5c2544323c686ac954ecc6"
+    rebuild 1
+    manifest_sha256 "793de0003e62a0c23faafdb6792222abc80993c7159fb5500746dcae205f0cdd"
+    sha256 cellar: :any, arm64_golden_gate: "2c640f86fbed50cf41c275efb73cf0a0bb66f78e3f0cfc9d9c63d6c82e5fda7c"
+    sha256 cellar: :any, arm64_tahoe:       "237287b3e4d748c66a867af1242b7b3d6154a4b03aa99bddc9c683655a07fc19"
+    sha256 cellar: :any, arm64_sequoia:     "3df5c7a6fbe4781ed1d5ae113613675dd5ca5e3de334fa489c0794f144c2e107"
+    sha256 cellar: :any, arm64_linux:       "db926bff49d207f9fe5e52bce469e30a64dd6104e1d6081e74437b3d837433f6"
+    sha256 cellar: :any, x86_64_linux:      "e146c9dcd48df6d946d801a748f7e1898b09e2f166f0e59537d0525824ce4176"
   end
 
   depends_on "llvm@21" => :build # Clang 22+ issue: https://bugs.ghostscript.com/show_bug.cgi?id=709448
@@ -42,9 +43,9 @@ class Mupdf < Formula
 
   on_linux do
     depends_on "freeglut"
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "libxext"
-    depends_on "mesa"
     depends_on "zlib-ng-compat"
   end
 
