@@ -63,8 +63,7 @@ class Baguette < Formula
       system "xcrun", "clang", *clang_args
     end
 
-    # Swift Build bypasses our compiler and linker shims, so use the native build system.
-    system "swift", "build", "--build-system", "native", *std_swift_args
+    system "swift", "build", *std_swift_args
 
     # Binary and its SPM resource bundle must sit side-by-side at runtime —
     # WebRoot resolves the bundle via dladdr from the executable's directory.
