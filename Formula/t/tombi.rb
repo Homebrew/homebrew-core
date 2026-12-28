@@ -12,12 +12,12 @@ class Tombi < Formula
   end
 
   bottle do
-    manifest_sha256 "7a6a0554c4ca96a79c388733964d51b0894a575002cc033145f6b185120a8d21"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fbab52d2a036cd0b37979c4eae365f889506788d65f6ca33e4e2db7cce5c8835"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6bf886000f7b522dd1b965310382ff14db6ddfc22e850526d3569e5b78df7b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03d4954065cc4980a59a8db44cd27313109fdc95797507d1329786807a9003ed"
-    sha256 cellar: :any,                 arm64_linux:       "e7ace3a4962b6e90a2c8f6e7adc1ac64e9080c48c5ce289ea4c534c9bfd36490"
-    sha256 cellar: :any,                 x86_64_linux:      "abb6229e75e22db7c3916d768d824083ca8f25d4c9f73688033555e1b409a5d4"
+    manifest_sha256 "0a13c0d6fea80cbc20f36689df71de829d7ed8cd3f5872cf75f9eb6f5ca7c9d3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bffc4c2782c899b78dbae42abb2d48ab5039dd3bc644a7914a40f5cc3fe86952"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99ae08fed30cd8a32dc496d9907369965efb024ef0392f8ccb32510a7bff1f83"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6aabef869c86db4f259498a5a6af5bf2f845b3a7879fb78cd0cc1c899447c795"
+    sha256 cellar: :any,                 arm64_linux:       "67dd83eb139d5bfbdbb96a984bcc66fdb63383b1a769be20515cc4b4ba747d3f"
+    sha256 cellar: :any,                 x86_64_linux:      "582531ce8c6ee62618016446ece18f0208b4556eb7daafc463523744d8d2222e"
   end
 
   depends_on "rust" => :build
