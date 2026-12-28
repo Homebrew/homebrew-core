@@ -26,13 +26,6 @@ class RattlerBuild < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
-  depends_on "xz"
-
-  uses_from_macos "bzip2"
-
-  on_linux do
-    depends_on "zlib-ng-compat"
-  end
 
   allow_network_access! :test
 
