@@ -1,8 +1,8 @@
 class Netbird < Formula
   desc "Securely connects across any network with one identity-based platform"
   homepage "https://netbird.io"
-  url "https://github.com/netbirdio/netbird/archive/refs/tags/v0.86.0.tar.gz"
-  sha256 "85ae6800b03b1229cb1d9e5991f8bf1b47a1d35300b341dbd0ca585ad9b9c6a0"
+  url "https://github.com/netbirdio/netbird/archive/refs/tags/v0.86.1.tar.gz"
+  sha256 "86c480dff8c23c5cf39f7341a8cf8871ac9ec0fe953b8f470ec8cdb250598741"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class Netbird < Formula
   end
 
   bottle do
-    manifest_sha256 "4a8cb03f48decfdce6196da9c350ecdf2e51b87a247bedaf5315fd7a00f617bc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6f20295f470a367a2a38e4f0ec3f7cfee8e6f664eab412543169840d7b2639c1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f20295f470a367a2a38e4f0ec3f7cfee8e6f664eab412543169840d7b2639c1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6f20295f470a367a2a38e4f0ec3f7cfee8e6f664eab412543169840d7b2639c1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "712dfd3a419b6ad9628c585ea2f1d186ffaa3ee87d40224e9d5183635251e1b5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7e68b12e17b0095c0f18181378045f297ab84de010a203d23e7b69c15e1a2c29"
+    manifest_sha256 "71d40d7f290061eda4c8cec4c93448f0fe9a68379b4ef9f871c3ba86499bc1f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8848bc6b146b891d0cf092361b0032eb83c560cd778357e5f6eeddc75cd55d8e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8848bc6b146b891d0cf092361b0032eb83c560cd778357e5f6eeddc75cd55d8e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8848bc6b146b891d0cf092361b0032eb83c560cd778357e5f6eeddc75cd55d8e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "79b7fbb7d79eae3a66d650487474b2436856043cbabf0d0d6cead046742969dc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "81953b218c79ec7272c521f99c98c5d96600a8d24aaeabc71d6f97d2ffbc332e"
   end
 
   depends_on "go" => :build
