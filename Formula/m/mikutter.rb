@@ -4,6 +4,7 @@ class Mikutter < Formula
   url "https://mikutter.hachune.net/bin/mikutter-5.1.2.tar.gz"
   sha256 "ac5d5cc386dd03d544d34a2fd2e5c73e38985eb2fcbe98e7137931de04bb6433"
   license "MIT"
+  revision 1
   head "git://mikutter.hachune.net/mikutter.git", branch: "master"
 
   bottle do
