@@ -1,8 +1,8 @@
 class Ludusavi < Formula
   desc "Backup tool for PC game saves"
   homepage "https://github.com/mtkennerly/ludusavi"
-  url "https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.32.1.tar.gz"
-  sha256 "187530a3f132c306abb7e0d039c871a30ba71590f1d7357edcc95788d36b1d4e"
+  url "https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.32.2.tar.gz"
+  sha256 "83c71d04b43b98631bf804093228f60992f4cee9172ae00157f05e2fa31c0d61"
   license "MIT"
 
   bottle do
