@@ -27,6 +27,7 @@ class MysqlAT80 < Formula
 
   # See: https://endoflife.date/mysql
   deprecate! date: "2026-04-30", because: :unsupported
+  disable! date: "2027-04-30", because: :unsupported
 
   depends_on "bison" => :build
   depends_on "cmake" => :build
