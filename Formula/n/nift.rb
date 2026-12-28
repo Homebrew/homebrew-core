@@ -1,8 +1,8 @@
 class Nift < Formula
   desc "Fast dependency-aware website generator"
   homepage "https://nift.dev/"
-  url "https://github.com/nift-dev/nift/archive/refs/tags/v4.23.0.tar.gz"
-  sha256 "9df33300d198ae783b9ee8d0cc12a8aa5126c78bc81ceb502b1c4c96ecdc3ddd"
+  url "https://github.com/nift-dev/nift/archive/refs/tags/v4.24.0.tar.gz"
+  sha256 "906de70a18d2c1d899ce500e976ab9649fe1c3987db89771dbc355e6a371dea0"
   license "MIT"
 
   livecheck do
