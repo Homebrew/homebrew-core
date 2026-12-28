@@ -4,6 +4,7 @@ class PerconaServerAT84 < Formula
   url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/source/tarball/percona-server-8.4.13-13.tar.gz"
   sha256 "e69c12d5a59d528234a94df1e730691cba28cededf114c2c8ba3a67e1168ec9a"
   license "BSD-3-Clause"
+  revision 2
 
   livecheck do
     url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
@@ -21,12 +22,12 @@ class PerconaServerAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "337b20f5643c241ea0b37e6a2539431a96ff46dfc3a1b0f72c7aea0976eabd5a"
-    sha256 arm64_golden_gate: "6eb343771009e651982b51858239adc8977cd04ac073e1470033970d382d89c4"
-    sha256 arm64_tahoe:       "b75c2f4dec2c46252f80dd9c6c6a8c7acfe8b9c93bf43fb0dcea0e42ae406c9e"
-    sha256 arm64_sequoia:     "f32b7915d0824095b4e423de47aca8c1039b7869336d472bf6cd3103f30bad33"
-    sha256 arm64_linux:       "6fc40ce2be55c9688693885bcd45975ad6e7da214395e94b2504b44f030e340e"
-    sha256 x86_64_linux:      "c5592999afa5c16c45fccaa7d84215308ddb5209dacd1c36f66ca5581cd82030"
+    manifest_sha256 "685645969ceb24f40e1981dbda4de9035c516d04322e9edcafeefb0a28904b0f"
+    sha256 arm64_golden_gate: "e0c9783f6fe4fdf81bda530002704d5ec4484b3b3ce18d3ec39bd116ba5866ae"
+    sha256 arm64_tahoe:       "4d77d78507e131dea79144f430a6d14bca703616c2ad8546af322445225eb597"
+    sha256 arm64_sequoia:     "9c426841527c3107cc748eb118b7ddb978606226eb16f8bb854624ab438d1590"
+    sha256 arm64_linux:       "04c990fb7623f96b02fc46e7d7a2310fdbdc83700ce0cfd82809e5d504600184"
+    sha256 x86_64_linux:      "6a8f48a8d133e2a14d6fd9e135c5b2d3207714825d531c3a53e5c6f1e1600f1b"
   end
 
   keg_only :versioned_formula
@@ -77,6 +78,9 @@ class PerconaServerAT84 < Formula
     file "Patches/mysql/remove-boost-check.diff"
     type :unofficial
   end
+
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
 
   def install
     # Remove bundled libraries other than explicitly allowed below.
@@ -170,7 +174,7 @@ class PerconaServerAT84 < Formula
 
   def caveats
     <<~EOS
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default

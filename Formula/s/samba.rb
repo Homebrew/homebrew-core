@@ -4,8 +4,8 @@ class Samba < Formula
   # option. The shared folder appears in the guest as "\\10.0.2.4\qemu".
   desc "SMB/CIFS file, print, and login server for UNIX"
   homepage "https://www.samba.org/"
-  url "https://download.samba.org/pub/samba/stable/samba-4.25.2.tar.gz"
-  sha256 "d9b01dace5cadbc39f103eec4def471edce9af6c84f5ade95ecf47ddf0509f26"
+  url "https://download.samba.org/pub/samba/stable/samba-4.25.4.tar.gz"
+  sha256 "1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355"
   license "GPL-3.0-or-later"
   compatibility_version 2
 
@@ -15,12 +15,12 @@ class Samba < Formula
   end
 
   bottle do
-    manifest_sha256 "622da5b601810358992f6f4f280dfe6e2d91804fdfd53920711b3934893e7f38"
-    sha256 arm64_golden_gate: "5780ad9abb3732f3d3bbe7dcce4169becef69c6a6e81ef8bae2be0fe171de786"
-    sha256 arm64_tahoe:       "09d7b7f1e454c8877ef0bed1a561df40ef4b8aef44fca983c687b5537166e91f"
-    sha256 arm64_sequoia:     "1f126fa79762f52c9c5d78d1ba021101f57a3ef92cf89e473b2d73e7731f6e7d"
-    sha256 arm64_linux:       "a549cc1c23b6c97babbaa9727b13ab07b515cbc5a734b1412a5abeab30d1f1de"
-    sha256 x86_64_linux:      "2ab76dac9ccdc2d68ca1b088f5f9f31f355e1a3d1efb8e63fd39b4e3aaa577a9"
+    manifest_sha256 "ca6bfe6025eb00e274b4d5599cb327533afd8a491239208dcf1f7d8cfe676570"
+    sha256 arm64_golden_gate: "75e22f34682b09749e923e1ac239e888fa114d4b24d5f0bedac99e79a73d1346"
+    sha256 arm64_tahoe:       "fe7dc215028b382c2c3f74a57da20c5794accfac1acadefd7ef368fd5d891681"
+    sha256 arm64_sequoia:     "211c9ccc85ec6cd3141f8c035b558fe6042605530499aca5e87e64f5926b4d9b"
+    sha256 arm64_linux:       "b583daff243485f1c0e644df588758b32ab3e47a2e44ffd861241e5db9970224"
+    sha256 x86_64_linux:      "1c3b95fb1aae8b3dbd8003528b268489d31ab4b634faf95eed8f498c759276e7"
   end
 
   depends_on "bison" => :build

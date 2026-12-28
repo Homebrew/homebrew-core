@@ -43,11 +43,10 @@ class HaskellStack < Formula
       packages: .
     CABAL
 
-    # Allow-newer is a workaround to build persistent with GHC 9.14
-    # Ref: https://github.com/yesodweb/persistent/issues/1619
-    system "cabal", "v2-configure", "--allow-newer=template-haskell",
-                                    "--constraint=libyaml +system-libyaml"
+    # Workaround until release with https://github.com/commercialhaskell/stack/pull/6939
+    inreplace "stack.cabal", /, memory$/, ", ram" if build.stable?
 
+    system "cabal", "v2-configure", "--constraint=libyaml +system-libyaml"
     system "cabal", "v2-update"
     system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
   end

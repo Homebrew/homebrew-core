@@ -32,24 +32,16 @@ class Alpine < Formula
   end
 
   bottle do
-    rebuild 2
-    manifest_sha256 "3993052445dd28a0191fe0ffce110d202475ac1b8355ba30612c41d1a4838027"
-    sha256 arm64_golden_gate: "549a45d8ece706ea30013e7f8f345422c9867af0e4410c1af1f5718df08df2a3"
-    sha256 arm64_tahoe:       "62301d0e5eb9290a24fb3ab3d9117f9dccc45160fbdee0ee7a176e9d02a21f2e"
-    sha256 arm64_sequoia:     "0299b3f80c9193359059909396ebf74078a263d0e0987e086741398bac68d566"
-    sha256 arm64_sonoma:      "7ad58b222ed8fa4ef1a7609c1223796de0a349d3d5b408109c408793586dfee5"
-    sha256 arm64_ventura:     "9b7a5da6cd88ce590ec0c1c2ef8dc45da8a4fa45d108eb976157ddd505cf2b2a"
-    sha256 arm64_monterey:    "b1c884c5cc1d84813284e85e74ae3c78db147b46da0d0b8d18ade4ff2ee550ac"
-    sha256 arm64_big_sur:     "ba5962d03c0733fff29eb92d1c759867185d38de7ba342561ccbd20da5ce050d"
-    sha256 sonoma:            "a7e085c449b40a91ecba38010375fd7f4ad9446c0a2cd490ed2dbf3da2b06f67"
-    sha256 ventura:           "7b8f62b0200eb3ed18c3f79ecf7201f8409916f505fe738068307b6dbeb754ca"
-    sha256 monterey:          "5f289262fe8971acbe473b036316f73d7a17c8f9bbbcb7a966c2a2d5e7c06ee6"
-    sha256 big_sur:           "8a5830644c5e7738ba52ad6687eebf493020c8e6d14a4d247b3372138cac37a3"
-    sha256 arm64_linux:       "26792044eea71951e4a6236711a8f29cb7e52e68ee289cac3c809815bbd484be"
-    sha256 x86_64_linux:      "3a326ae9048a1ea6fe4403478254a7bb403c1a565486b96d7224138f1b2e3072"
+    rebuild 3
+    manifest_sha256 "394a631f372a26a255a046192eb93a599fd955956cd5fe4291b5b0a7a0bc586d"
+    sha256 arm64_golden_gate: "1dbe0ca3dfdda7835a6722c4e48701cbaecbf9fbb34dbb336dff5a1cee019a24"
+    sha256 arm64_tahoe:       "631b46b1cc9de304e505b5772e118159cfb21ae64da76cd26d2d547ebe92eefa"
+    sha256 arm64_sequoia:     "59bd60b825c7008a13282a1a75df927f5792d548f59aeac83c4f1266e1815837"
+    sha256 arm64_linux:       "20c7685d98282912f69b6873b5b248b8391530d8479097e99b78a4ab0781224c"
+    sha256 x86_64_linux:      "84682f6bc4948aa74246cb10e938ad761b296473379efde9a299a01b2b972eab"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "krb5"
   uses_from_macos "ncurses"
@@ -61,15 +53,22 @@ class Alpine < Formula
 
   conflicts_with "macpine", because: "both install `alpine` binaries"
 
+  # Apply Debian patch to support OpenSSL 4
+  patch do
+    url "https://salsa.debian.org/debian/alpine/-/raw/26c14e11301031cf83bdb405f9342e4224e57390/debian/patches/openssl4.patch"
+    sha256 "0ef6cec1703ed928227832abcfced3aea430f54ea2c7afaf5e3687406029db62"
+    type :unofficial
+  end
+
   deny_network_access!
 
   def install
     ENV.deparallelize
 
-    openssl_prefix = dep("openssl").opt_prefix
+    openssl = dep("openssl")
     args = %W[
-      --with-ssl-dir=#{openssl_prefix}
-      --with-ssl-certs-dir=#{etc}/openssl@3
+      --with-ssl-dir=#{openssl.opt_prefix}
+      --with-ssl-certs-dir=#{etc}/#{openssl.name}
       --with-bundled-tools
     ]
 

@@ -7,7 +7,7 @@ class Gat < Formula
   head "https://github.com/koki-develop/gat.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c9cc9857eafbf1296f58d864bdc0b36ecddf7ba3b2e8d7675ce4ee7e7009bdc1"
+    manifest_sha256 "4742af7b4bf50f1f90cace0bce280883298102df6124555cab865aa4f961e541"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "35cee61de2f8f587cc0971726089bb91b1c8f55b687e9bc7c4312ee5257b6467"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "35cee61de2f8f587cc0971726089bb91b1c8f55b687e9bc7c4312ee5257b6467"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35cee61de2f8f587cc0971726089bb91b1c8f55b687e9bc7c4312ee5257b6467"

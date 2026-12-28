@@ -1,17 +1,18 @@
 class Docmd < Formula
   desc "Minimal Markdown documentation generator"
   homepage "https://docmd.io"
-  url "https://registry.npmjs.org/@docmd/core/-/core-0.10.3.tgz"
-  sha256 "a0666b5e1b9a0d87afdbda4027e968688bd61481b24de0dd366db44a4e9296ac"
+  url "https://registry.npmjs.org/@docmd/core/-/core-0.11.0.tgz"
+  sha256 "ad737e6d63c43d38d9c5688a65e6310c92882397575252b11128209d2c4188c9"
   license "MIT"
 
   bottle do
-    manifest_sha256 "082b6d8f9f8cdd00b22b235ee9b123728c4d744137347629d19d7195482ac2f7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d02dc4c95c7a788fea1989dfae43c15f3531dd552a9e189c0fcade54a931ddb1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d02dc4c95c7a788fea1989dfae43c15f3531dd552a9e189c0fcade54a931ddb1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d02dc4c95c7a788fea1989dfae43c15f3531dd552a9e189c0fcade54a931ddb1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2f1a445ad17892f09bcda81e9f63643090629a8a67a6ddd5b55e678240f293be"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2f1a445ad17892f09bcda81e9f63643090629a8a67a6ddd5b55e678240f293be"
+    rebuild 1
+    manifest_sha256 "f92fe7dcda7231db976bdecef298201ce84cb5bf764388039db8b9180a400484"
+    sha256 cellar: :any,                 arm64_golden_gate: "c7574eac899db4c6b3498008b2fb7a585a8731b79a5053483552d1a195cd3554"
+    sha256 cellar: :any,                 arm64_tahoe:       "c7574eac899db4c6b3498008b2fb7a585a8731b79a5053483552d1a195cd3554"
+    sha256 cellar: :any,                 arm64_sequoia:     "c7574eac899db4c6b3498008b2fb7a585a8731b79a5053483552d1a195cd3554"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "198c3cbec8fbb42543e2925161fbf37622bb4265bfb163de4df84fd2e7a00818"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4012e51ce5967717af0871bd0b34a6751620dc654dc6169067c1ecb9cf52b5a9"
   end
 
   depends_on "esbuild" # for prebuilt binaries

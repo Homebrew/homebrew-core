@@ -1,20 +1,18 @@
 class Viu < Formula
   desc "Simple terminal image viewer written in Rust"
   homepage "https://github.com/atanunq/viu"
-  url "https://github.com/atanunq/viu/archive/refs/tags/v1.6.1.tar.gz"
-  sha256 "639c1fe14aee5e34b635de041ac77177e2959cf26072d8ef69c444b15c8273bd"
+  url "https://github.com/atanunq/viu/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "4edb8a699533eee0bb2f17ee96d276c43d144ec5b5a3a16c726acaa31d828886"
   license "MIT"
   head "https://github.com/atanunq/viu.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3a741aa8262420509578dd8660febdb68843af76557e62c4ce38ae68c3ea864a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "00266705e03c333eacd05238bb7817eac66d34f77c624773914226c5496e77dc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2694fb155f4988be81bd67c050d325e5dd9f62e5bac209cf5d19eabfaa7fad79"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "48035c9823fcc6893b4fa87efe62cffc560067953ec9d682a479f17020cf209a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "8413ae0bc937ec8ef32a51c5f54875fb0132716a8026b187da9309b69f537c37"
-    sha256 cellar: :any_skip_relocation, sonoma:            "1eaa2b1b7c7f62d56276d991a3447082dbc272483d57a1acf098a552f960f496"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "db070777cb64b7e976373584ef41b92f3ab244607ee0ca8900a4d6c5270bc44d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "664ccb5be9cf3f304250d248a85e633b9baa1804bebcf46c67672aebe5ecfcc5"
+    manifest_sha256 "28ee8aafd8c73d55c0296c5e63734b136ad88a39f12eaa4dbfa49a977d7f5108"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32bfec646c93be05833a5ff518c7bfb68033a0ac0575867b41c653457301ce77"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "137eba3486d0b7a6622d93d945e5acf159e6b83970bc31cb7337b230adf8d252"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba57ac19e7535c7f1a7e084243b42112a4f196b8bbc895a033f487d5eaf0dc31"
+    sha256 cellar: :any,                 arm64_linux:       "e9407268fb2ba2b100b937b352bcc5afebfdb6ba11cebcd9d379f66c0b0abd83"
+    sha256 cellar: :any,                 x86_64_linux:      "be906014eaf59784ae86cad6d642cb99da82a319a360efade2a74603dd9611af"
   end
 
   depends_on "rust" => :build
@@ -30,8 +28,8 @@ class Viu < Formula
   end
 
   test do
-    expected_output = "\e_Gi=31,s=1,v=1,a=q,t=d,f=24;AAAA\e\\\e[c\e[0m\e[38;5;202m▀\e[0m"
-    output = shell_output("#{bin}/viu #{test_fixtures("test.jpg")}").chomp
+    expected_output = "\e[0m\e[38;5;202m▀\e[0m"
+    output = shell_output("#{bin}/viu --blocks #{test_fixtures("test.jpg")}").chomp
     assert_equal expected_output, output
   end
 end

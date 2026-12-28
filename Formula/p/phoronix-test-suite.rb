@@ -13,16 +13,9 @@ class PhoronixTestSuite < Formula
   end
 
   bottle do
-    manifest_sha256 "4e68fd403f4f6282e31d6d90ea3add2553f1656f5f320f3fec8625236445148f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e3c5de427c3bac5d9e7fa95ef70e6afd82f041768e49d5512d118620601e653d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71a7a32f236bc22d0990168e1fceb1d8811748295c064741177f9bdba6f905fb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71a7a32f236bc22d0990168e1fceb1d8811748295c064741177f9bdba6f905fb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "71a7a32f236bc22d0990168e1fceb1d8811748295c064741177f9bdba6f905fb"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "71a7a32f236bc22d0990168e1fceb1d8811748295c064741177f9bdba6f905fb"
-    sha256 cellar: :any_skip_relocation, sonoma:            "130079ac169569c6e2c45a6a31d25ce285606cbfc4ed03ccd7b2e2488d8a162d"
-    sha256 cellar: :any_skip_relocation, ventura:           "130079ac169569c6e2c45a6a31d25ce285606cbfc4ed03ccd7b2e2488d8a162d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "71a7a32f236bc22d0990168e1fceb1d8811748295c064741177f9bdba6f905fb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "71a7a32f236bc22d0990168e1fceb1d8811748295c064741177f9bdba6f905fb"
+    rebuild 1
+    manifest_sha256 "68367ad17ab13ff3040e32edc6f51c5748430dc2ccc6ce9c6cfd2e049594ac8d"
+    sha256 cellar: :any_skip_relocation, all: "f3b55826ef1a4e5f61918e4bbda8a2bea6bbacff84f4d7549eda8cc2e531b53a"
   end
 
   depends_on "php"
@@ -32,6 +25,7 @@ class PhoronixTestSuite < Formula
   def install
     # Use homebrew's share directory
     inreplace "phoronix-test-suite", "/usr/share/phoronix-test-suite/", "#{pkgshare}/"
+    inreplace "pts-core/pts-core.php", "/usr/local/share/phoronix-test-suite/", "#{pkgshare}/"
 
     ENV["DESTDIR"] = buildpath/"dest"
     system "./install-sh", prefix

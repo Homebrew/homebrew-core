@@ -8,7 +8,7 @@ class Esptool < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "f5eedb3b7bacaa6d679bf18b8f6bff0718f7f660aff371014b6fe91283a289b4"
+    manifest_sha256 "00827223b89e924c1ca74228871abd84d20bb7c5dbff3df0d71d00e7fbf25665"
     sha256 cellar: :any, arm64_golden_gate: "ab6acc75f2d6a2cf5a399938c41a81c776d47c2b80c543fda35e904da9b39455"
     sha256 cellar: :any, arm64_tahoe:       "9e2db40824d3aa2b726fe27da3bd14be8225a59139958d44423cfcedde70c066"
     sha256 cellar: :any, arm64_sequoia:     "f858e7293dbb437e81ac0e45508c7e49c1c307aa6a38e15edfaa615bb8a77b61"

@@ -12,7 +12,7 @@ class Xmrig < Formula
   end
 
   bottle do
-    manifest_sha256 "c57756f917ae62cec4ee2e1750a90d35b0af97497157f711c92240b8bbcb2c02"
+    manifest_sha256 "399bbc4d269a1b47a5cc932ca97b6158370d9924a6a72baa9607cf5917106455"
     sha256 cellar: :any, arm64_golden_gate: "d7b0e0979d5724c65f87ac4fc6681188d637295ce18abccbef476c91abd647d6"
     sha256 cellar: :any, arm64_tahoe:       "6f7f6d658e7d44d02ae660c50b9726da9d8f416f3388d02357e6bd694294f9d5"
     sha256 cellar: :any, arm64_sequoia:     "dc7663cbff813e1d9f1969e6333a4863a012580e916964867d294d5aaf9c6936"

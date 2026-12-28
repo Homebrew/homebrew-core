@@ -1,8 +1,8 @@
 class PgpoolIi < Formula
   desc "PostgreSQL connection pool server"
   homepage "https://www.pgpool.net/mediawiki/index.php/Main_Page"
-  url "https://www.pgpool.net/source/pgpool-II-4.7.4.tar.gz"
-  sha256 "72de1c034332c70de29a10c43100031798864c418f5a33160919cb65e2695d9e"
+  url "https://www.pgpool.net/source/pgpool-II-4.8.0.tar.gz"
+  sha256 "e8e600eba39b08eee8331a2f1f040a45da9d3b90fd9c01d76d36e5498f795395"
   license all_of: ["HPND", "ISC"] # ISC is only for src/utils/strlcpy.c
 
   livecheck do
@@ -11,12 +11,12 @@ class PgpoolIi < Formula
   end
 
   bottle do
-    manifest_sha256 "f2ec02924029135a6c108aecafc8459a1a98f465486df80ea621e8677bb2208c"
-    sha256 arm64_golden_gate: "41697c9880a4fdd55ae088febbe927d983a93740989ad332dcaba4f94cccc18e"
-    sha256 arm64_tahoe:       "7c8537709e86937ce5678e2916a1db4fa089bc2347e5b4a487e608866592c5d0"
-    sha256 arm64_sequoia:     "0b15fa4a956f4b5e74507da81bdb868feff7d06dc03b45b0147717f3c50397f8"
-    sha256 arm64_linux:       "c07ee95f159fa8b5e9f8cc65a16b37ea60b9fdbff7fc5933991db3e6aa9e72e3"
-    sha256 x86_64_linux:      "cd208736bdd8cb8f846d2db4a4e54e002bac1b02b47810503eb0dc30d20d57de"
+    manifest_sha256 "36628e37c12b7362334880987bef16b9d69b84a5710d0b4b3408d86876d4334a"
+    sha256 arm64_golden_gate: "40c5a7e185b834c8f7709948f9c7650cfba6f7aa13bdf7447665d31fea5618e6"
+    sha256 arm64_tahoe:       "6cba31c73ce5ddd017531ad0c54227f214c8758b48a05c2f29eb635e7cd6d89e"
+    sha256 arm64_sequoia:     "c0783f33420a713685e2818e15bb839d6d293289a2d619927abd48b3802c73ea"
+    sha256 arm64_linux:       "e0f96cbd70aadc0cda028ae9695aeef5f9ae49304c8d5fc7295078ae6f43a421"
+    sha256 x86_64_linux:      "ba59e926bba7760581233cf70a5756907b630c10766cb877f91b341e211fbde1"
   end
 
   depends_on "libmemcached"

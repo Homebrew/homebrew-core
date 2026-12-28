@@ -7,7 +7,7 @@ class CargoOutdated < Formula
   head "https://github.com/kbknapp/cargo-outdated.git", branch: "master"
 
   bottle do
-    manifest_sha256 "40ea37625b85fef165dd8464d4f0f9a1fc819b65d128166810c44917bbe1ad42"
+    manifest_sha256 "68fb7b95498505a780c20f8c0561762569f12ff1473cb41b8c74a98f2f915f43"
     sha256 cellar: :any, arm64_golden_gate: "b0233d4cc8999d145797766b25ffac154766fd73febcdf97454a8e2071234745"
     sha256 cellar: :any, arm64_tahoe:       "a4ecbf8d0b8c87daf3f8918f81ed9b0e743a4149ff984eff2e77c04444bdbefa"
     sha256 cellar: :any, arm64_sequoia:     "793a94c7c6a093a98deb1ccfcd636ced789122e545980793637f66308c2872ec"

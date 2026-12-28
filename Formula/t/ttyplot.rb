@@ -22,6 +22,8 @@ class Ttyplot < Formula
   depends_on "pkgconf" => :build
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "ttyplot"

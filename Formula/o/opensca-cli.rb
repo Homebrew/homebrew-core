@@ -7,7 +7,7 @@ class OpenscaCli < Formula
   head "https://github.com/XmirrorSecurity/OpenSCA-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6beca14170f6f6fe382f8fe5504e73b40be9c5cd7b5fbdcc73196adfbaf43340"
+    manifest_sha256 "70d8ee5fb54bfa0187fc35775049ceca4821a88442dff3c58f94485b4a5cf961"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "08559246e0861dc9967e28a9e1e838260a76e57bc3c6d1d223e8e4cc6db74f87"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ac96376b4820408af7f71ae4814f241bdb6f012143e720e8fd8cee4e7b9a310"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dea043bfa9b8bb7a3609deab5633dfc45cf56da1478032881cb4df4c3fc2c2da"

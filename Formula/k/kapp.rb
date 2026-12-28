@@ -12,7 +12,7 @@ class Kapp < Formula
   end
 
   bottle do
-    manifest_sha256 "0c46bcb67a7ceb51dfb781bea11a9c2bb05b987c362f2adf52ac10904c507f6d"
+    manifest_sha256 "165fa7477c9062a2fb841c4dddab3701bf4fe2add92173a640d9811d3856a569"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0439c05503d8b77854691e52502f28adb834edfdf5ab61fffd43d8b368b79f73"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9759a05defbbfd5984e55241ff351425ff46ec07f6e0b2828a0b4d7a8dcda6e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb8c2e3e742f58ca1e68c3ce17b2975ca11d519caab8db4df95795ea10d712c0"

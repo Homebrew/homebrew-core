@@ -1,17 +1,17 @@
 class Dnsweaver < Formula
   desc "Automatic DNS records for containers, VMs and clusters"
   homepage "https://maxfield-allison.github.io/dnsweaver/"
-  url "https://github.com/maxfield-allison/dnsweaver/archive/refs/tags/v3.6.1.tar.gz"
-  sha256 "1af3baa9c8a63d7d4eab7be8fdb08242ae701ed320183cde31668382a891de14"
+  url "https://github.com/maxfield-allison/dnsweaver/archive/refs/tags/v3.7.1.tar.gz"
+  sha256 "41cc3ea793874eb526acf79d675211ab5f1a05f20c6311232287116b6c5c4042"
   license "MIT"
 
   bottle do
-    manifest_sha256 "1d52c22c9cb46f59a83c8b8a60dbb66e28afe2662ac3f44b6c4c3e706706a53c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a73f116d3aea17649f0b5541fc7f46cae7f29124de304bc096430c18213b50c3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec95e3ac15297ea0dc922afd34b91e0ea02dafa4b7e68036e62cc84cd97d5894"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df3d5ca261ba8eb2a9daae113c693228e31c6a0cc314c8df742cc73599a98881"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2bfdd55ac9c4336358943046cbd4a9e10e690c0a33b3a61f08020602fad43541"
-    sha256 cellar: :any,                 x86_64_linux:      "806c0559ae24e4e1d4d1b142567d1056b001f63618a1d6936e595874ee2ff18c"
+    manifest_sha256 "f89ee8d497b39bb7cadd6e3962581222965c92eb4ccc6f7a74cd5e44aa10ad67"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c497618b4d10380765e96da3e78fcd94f68cff13ac7e74d75d5aa3e7c6620ffd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "518db2429d4ed949fe8b342b6201010115a21aad7f668da8d7f65c35bbe27bb1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d417fce02bef2dd6a6dbd8c4a36366985e462645fd280aaebeff69624abed62"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "84868f2dbd82be18b06f1620a8bf459918721a4d62cab726454031a9573f093f"
+    sha256 cellar: :any,                 x86_64_linux:      "1989ef9665bc23b08f97fd34a484e7ff91468cae895b1f7e026cfdf995d0c74a"
   end
 
   depends_on "go" => :build

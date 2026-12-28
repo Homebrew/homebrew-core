@@ -8,7 +8,7 @@ class Ry < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "27158afeaec3d44649829a38c970f0fcf17e1d2ce585ae1d482a6c9913854eca"
+    manifest_sha256 "e1a96113598ea8c4adb7749e873938977536a23d9f4879dd8ee521981c6b1536"
     sha256 cellar: :any_skip_relocation, all: "8b92938f20452bf4ad49ef46d0788aac93d5b7f5846cfd3fbaa387da67a2e56e"
   end
 
@@ -19,6 +19,8 @@ class Ry < Formula
 
   depends_on "bash-completion"
   depends_on "ruby-build"
+
+  deny_network_access!
 
   def install
     ENV["BASH_COMPLETIONS_DIR"] = prefix/"etc/bash_completion.d"

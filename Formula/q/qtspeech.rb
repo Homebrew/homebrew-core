@@ -16,7 +16,7 @@ class Qtspeech < Formula
   end
 
   bottle do
-    manifest_sha256 "666005e66f7a065bf326474985e785641c3c5549f7488abd388373b15646842c"
+    manifest_sha256 "c183c6409f9691e9e9b78eba102f0fd43f58bca8485628ad2a14c799c36ce4a1"
     sha256 cellar: :any, arm64_golden_gate: "7f2ea4d0c91e1fc4934948fb7711ee936d6291a7d17b508b1cde11ba4ac73565"
     sha256 cellar: :any, arm64_tahoe:       "82f77b4fc8a5c725a23b696c01b93b2ff4ff5b6d3c13d38a7df66bae2d49bee8"
     sha256 cellar: :any, arm64_sequoia:     "96653783ed89a20933fae59d33fa10d77dfe6c9191716fc3edd56c28eb5d7144"
@@ -33,6 +33,8 @@ class Qtspeech < Formula
   depends_on "qtmultimedia"
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]

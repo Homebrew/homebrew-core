@@ -1,18 +1,18 @@
 class Lazyjournal < Formula
   desc "TUI for logs from journalctl, file system, Docker, Podman and Kubernetes pods"
   homepage "https://github.com/Lifailon/lazyjournal"
-  url "https://github.com/Lifailon/lazyjournal/archive/refs/tags/0.8.8.tar.gz"
-  sha256 "1c6a9b66fa53dec4a379ae0d9a8d4de706f31a79e0b7a05a1c8116d1ec0b45bb"
+  url "https://github.com/Lifailon/lazyjournal/archive/refs/tags/0.8.9.tar.gz"
+  sha256 "3390fdee6cd5739c926d70e2348c54bff909c7dd7b963142173d5150935b1874"
   license "MIT"
   head "https://github.com/Lifailon/lazyjournal.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b70af0f3e8374a39e8e62e1f5f78ef9df3bc6b580d2f0408fe629e1ffc68abc2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4bb54c0beee541f690794b07dd489b2831e839af7295313d1f3698610857a64"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4bb54c0beee541f690794b07dd489b2831e839af7295313d1f3698610857a64"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4bb54c0beee541f690794b07dd489b2831e839af7295313d1f3698610857a64"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "67be20ca0f7a4ea99569ba88e83e878553376274a9f949f3f88cc6e3a3d0dced"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7caf42c614d97ca3119fbc9c03f11440c921af174e5c1b0482497bb5c5918a33"
+    manifest_sha256 "1b28d96bf1300166033e495df67933fcbdceb4d25659b07cc1357527a44c5d0f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c1b5a1a1c2284bda014bc6e1374f17f5745293a9c5fcc81621ec1506081a050a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7178f9f5dc245341dd2635bf78019d06d08d866f0ac7ba90f6c7275f211b4fde"
   end
 
   depends_on "go" => :build

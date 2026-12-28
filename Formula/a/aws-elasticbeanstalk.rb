@@ -3,17 +3,17 @@ class AwsElasticbeanstalk < Formula
 
   desc "Client for Amazon Elastic Beanstalk web service"
   homepage "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html"
-  url "https://files.pythonhosted.org/packages/f6/f0/24948d50486a131db9cb7978904518f54b5ae2e38d33dc6fe628109b4b1a/awsebcli-3.27.8.tar.gz"
-  sha256 "caa3a206ebd8ef851c7ad54540419a6097f424abec07ed3004bc98a4ae149ef0"
+  url "https://files.pythonhosted.org/packages/df/c6/102c0f2eebe0765ff0e9d59948fb9d60226a43533b8e41e9eed557a6fde8/awsebcli-3.27.9.tar.gz"
+  sha256 "ec2e3d2715747aed8ef00a4fed3e83494225833d32503461e69ba393c8227b59"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "7fccde6cb7e465c1503cc18899d8ac0e59e4a791f3be9cae54ddb2aa504e4ad3"
-    sha256 cellar: :any, arm64_golden_gate: "b1fd7fa1e32ed06c407006f8de89263afa1b71576f8a821a2c19f00107d1cce3"
-    sha256 cellar: :any, arm64_tahoe:       "6d94e5e783d6cc5ea9d76fae3f19745585921c47ee0a0f8a695b09cad67ac875"
-    sha256 cellar: :any, arm64_sequoia:     "3a87b33cbd9b8d3ea8654530be6a694b70271f374dc535ff630fd1e26097647c"
-    sha256 cellar: :any, arm64_linux:       "defed460ca36b76b1cfd3da0c20169b7dba0466be1ed96b5ef3bc178c74d0b2d"
-    sha256 cellar: :any, x86_64_linux:      "5e38e3771a2d17c4af99df1628374e2b47dede2a3be4a12ce3da58224fce3083"
+    manifest_sha256 "03b35ec678838bc4c4f59030dc3d4badb8fcc32117f234afe7c1df6b5c245361"
+    sha256 cellar: :any, arm64_golden_gate: "d79054ac49c991f34be15ac3ec64e34991ed24976f7abfce7d8ac4997afe8f6d"
+    sha256 cellar: :any, arm64_tahoe:       "a2b4789d0cf13c1bf79e74db144b70ea29e47b8b0d65454c0c75f8cc8a4247f9"
+    sha256 cellar: :any, arm64_sequoia:     "f47e5774fd2e4dfa8877dbaf3a317d5ec974a7dc50ea7e305cff2497ca0402d1"
+    sha256 cellar: :any, arm64_linux:       "90c15edd29c01be665a4a5165329fe2301cc570d9180e10e7a164927571101a3"
+    sha256 cellar: :any, x86_64_linux:      "f2c4fc7b4abfaea4f9bd3e1ecbb82a3793f9ee80702f2776781fcd93add40b22"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -40,8 +40,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/05/05/5f8a00fb3304d9861944b087c360ea67539ea2515188e9bc5390653237ac/botocore-1.44.19.tar.gz"
-    sha256 "52d58a57c30c460fd167c6548327636cb1c9f03e99a0a9194827589d5e843a57"
+    url "https://files.pythonhosted.org/packages/b6/d8/bb74f2fc6e5b9797a7b9b5eea5da5a7576a580abef160d410ea467fd61d7/botocore-1.45.1.tar.gz"
+    sha256 "f05c00d52dd393d1c7bebb7426c8ef27d2aed1136b31038600ec52eefdccdae4"
   end
 
   resource "cement" do
@@ -75,8 +75,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "invoke" do
@@ -115,8 +115,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "requests" do
@@ -145,8 +145,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "wcwidth" do

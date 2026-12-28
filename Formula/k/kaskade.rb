@@ -3,20 +3,21 @@ class Kaskade < Formula
 
   desc "TUI for Kafka"
   homepage "https://github.com/sauljabin/kaskade"
-  url "https://files.pythonhosted.org/packages/09/a5/e87e716406aec0c3b181fc64947649bc40e726074da2ea026f359802ec5d/kaskade-6.0.0.tar.gz"
-  sha256 "24fba9021f398e92f15ea2d3f71b9988cc47e82b9287abe5953b242a789df4aa"
+  url "https://files.pythonhosted.org/packages/31/28/ed84a041caeebf26c479372330ef7d289269ae0e2e0e0d32d82d8ddc4667/kaskade-6.0.1.tar.gz"
+  sha256 "2e285b34ae2cd78324104bedf2f8aa23c24a5275b2972f9aa6dfa608f30e05d4"
   license "MIT"
   head "https://github.com/sauljabin/kaskade.git", branch: "main"
 
   bottle do
-    manifest_sha256 "61bc153a2dc04be5b55faae14b53c73b4673320be9f2d935914107d65a1a9c91"
-    sha256 cellar: :any, arm64_golden_gate: "858be94d81e70997aa603887e2061f2e5dd9250f0211048e2cd89631f6162c40"
-    sha256 cellar: :any, arm64_tahoe:       "2501ac7cdff93eb4aeb049592d1db58b6d47b6a13eba0aeb74807aa958edc329"
-    sha256 cellar: :any, arm64_sequoia:     "e1ca14f4b279a472484fdf5bde3536b9726debef692833c1d6f91633540d761f"
-    sha256               arm64_linux:       "41d2db3837a7ab8845162bf480f6532f74b2253d2bfa35de137089c7f4b59261"
-    sha256               x86_64_linux:      "757496a4a375962b98dc613e445bf8cb5de6ca5212a55a8b4b6e56e9f25a9a93"
+    manifest_sha256 "74a4c42d12b682c39da3b19b4c21f3e52d7be9d70fb17bf7f974107642c2c718"
+    sha256 cellar: :any, arm64_golden_gate: "95840b6ea28c75136425117f985616829c8573ef4c4573f6778a1c1783a2aaa8"
+    sha256 cellar: :any, arm64_tahoe:       "27c8ce42645d9a3796dbbb2529f0a20155f523f3b24be429008ae5c6821e88a7"
+    sha256 cellar: :any, arm64_sequoia:     "249dc6b36b2ff41f010b3f8d41aca028fb0f86b47b75b317ffffa01a1a677860"
+    sha256               arm64_linux:       "253aaadbf0a4d5a6accfd295322054de34515d9fe8ac0c4006f87e8a53ae8474"
+    sha256               x86_64_linux:      "b6b403b35ede1b24f39fe2edcd5c0ea7198c42dc1062569d77b963bf307b6111"
   end
 
+  depends_on "rust" => :build # for platformdirs
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "librdkafka"
@@ -37,8 +38,8 @@ class Kaskade < Formula
   end
 
   resource "authlib" do
-    url "https://files.pythonhosted.org/packages/a9/7c/e1963d10d1d7203ca913a20e377893ec27489db27f5115f25ff50ef7b5bd/authlib-1.9.10.tar.gz"
-    sha256 "f7453c4a3f5975f94cc55223c4d48ff9c7d8d3b4e3d727ed2549edaeb9b85d50"
+    url "https://files.pythonhosted.org/packages/80/71/c9c93ab116069720d99643768e7099ad47b2792c95abf0be47be1f228e93/authlib-1.9.12.tar.gz"
+    sha256 "b963a6dec9d0412ec1566432083d2772c7b06e6fc617192043381a031386b44e"
   end
 
   resource "avro" do
@@ -52,18 +53,18 @@ class Kaskade < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/1f/53/82efbf7018401b60be90ee33e07d6a975a29e681c5c32a755abcaa8c3120/boto3-1.44.11.tar.gz"
-    sha256 "afb34bb96846a60ee4fb054777272e442838a0997050205b67c3d7dc7255abdd"
+    url "https://files.pythonhosted.org/packages/86/3a/01236650b243af864290ae8091ed45e2642929c65cfc67575f0032fa9070/boto3-1.45.1.tar.gz"
+    sha256 "ce56e9005d56212cfc99b19a19c762d4bf21cf2a282db3a9762d10acf3e2ea2c"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/c3/d5/4adb74ed2633ac703e7574d8f48765a3ac7b0b3e38d82e5a24711af55c09/botocore-1.44.11.tar.gz"
-    sha256 "c889792a88e04cc9f0b6eebc742112e5edb2710fe932f4c9a3ba784f92f09d75"
+    url "https://files.pythonhosted.org/packages/b6/d8/bb74f2fc6e5b9797a7b9b5eea5da5a7576a580abef160d410ea467fd61d7/botocore-1.45.1.tar.gz"
+    sha256 "f05c00d52dd393d1c7bebb7426c8ef27d2aed1136b31038600ec52eefdccdae4"
   end
 
   resource "cachetools" do
-    url "https://files.pythonhosted.org/packages/75/28/eb1ac766e4c0c439506a654186de8e2cfcd99035218a9393986103a0fdf0/cachetools-8.0.2.tar.gz"
-    sha256 "30ac523adfc118b51d2b2e7bad8a0ddb31370dfe2700c7f10ca224f36ccf81e0"
+    url "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz"
+    sha256 "cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300"
   end
 
   resource "charset-normalizer" do
@@ -77,8 +78,8 @@ class Kaskade < Formula
   end
 
   resource "cloup" do
-    url "https://files.pythonhosted.org/packages/05/e2/d41446c6195eff0db3b671ddb202e39f42f9ea7c0dd15cd43fbf5cf0d7f7/cloup-4.0.0.tar.gz"
-    sha256 "83b0870ee863bcc85129e40e1b208bcfdebe4cd2142e9ce1d0daf7d276cab038"
+    url "https://files.pythonhosted.org/packages/bf/84/b1cfbe175f2b472fecb3b2e405bbea70fe7087458bd679ff93221dcb8874/cloup-4.1.0.tar.gz"
+    sha256 "4c0e2d61d1934c73037063d47284acc03c9933f3711cb071619aec33e19ba9db"
   end
 
   resource "confluent-kafka" do
@@ -87,8 +88,8 @@ class Kaskade < Formula
   end
 
   resource "fastavro" do
-    url "https://files.pythonhosted.org/packages/d6/ee/05cae1eeb332f876a1226b382a1f1be4ac8ce66634c313f2746beadab16f/fastavro-1.13.1.tar.gz"
-    sha256 "6f05aa2539bf7a19e9eb3bdaf6580c4d0f082a8230f641eaf9c84e4bcf0e6bc4"
+    url "https://files.pythonhosted.org/packages/4b/97/8557beef06338b44da3f0b0ab663b6b1108dc1584e9118a5b1af559a02b2/fastavro-1.14.0.tar.gz"
+    sha256 "4f613bc4d666ccc25b6568197f223ecab691016147ed3ac9b851bd75446f0e75"
   end
 
   resource "googleapis-common-protos" do
@@ -97,13 +98,13 @@ class Kaskade < Formula
   end
 
   resource "grpcio" do
-    url "https://files.pythonhosted.org/packages/90/c7/37a4a43210ef2ecbf570a84e66c61c8a197db3c4057dc23b20263875f9af/grpcio-1.85.4.tar.gz"
-    sha256 "45c4efd77dbfbb92cfebe493518c7e2a97ef3f4da2673508f81214b7493d7cca"
+    url "https://files.pythonhosted.org/packages/2a/74/da73092a5af63c4b799df7c4062f6523b1a0a934fccdede1cbc2c0445a31/grpcio-1.86.1.tar.gz"
+    sha256 "46458eb6eb1e12552f14fd6ef2d69cab1829828072553d41feb0ba4ec0128ce8"
   end
 
   resource "grpcio-tools" do
-    url "https://files.pythonhosted.org/packages/41/09/ae0608d2a45add37c4a16cfbdab50dcb32b28aed21988bc6e433b414df31/grpcio_tools-1.85.4.tar.gz"
-    sha256 "85a46eb8b59c208138c36a936a7407b27d466130053ed35957b39f13a939f24b"
+    url "https://files.pythonhosted.org/packages/dc/16/183447d7e2155641c41a22dab58dbe5fed5d593ae0a4e60059376a47193d/grpcio_tools-1.86.1.tar.gz"
+    sha256 "7f906d4faa0e2063a9e7fa08fc7d16c35b756a23474fd735fe14641d0332684f"
   end
 
   resource "h11" do
@@ -117,23 +118,23 @@ class Kaskade < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz"
-    sha256 "6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2"
+    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
+    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz"
-    sha256 "748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574"
+    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
+    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jmespath" do
@@ -157,18 +158,18 @@ class Kaskade < Formula
   end
 
   resource "linkify-it-py" do
-    url "https://files.pythonhosted.org/packages/45/98/7a1a5f31fd5c7ba93e963b168e244b8e3dd705b3d2a718e3c3307583bf57/linkify_it_py-2.2.0.tar.gz"
-    sha256 "907acd2d17ac1fbb9ddb62c8957ccbd6158cac602231a15c3b0cd1e215f03cee"
+    url "https://files.pythonhosted.org/packages/54/c2/2333d600ed21d2c2f04a829b5591c787bb86a7f3e1ad88ebf5f1c89dc77e/linkify_it_py-2.2.1.tar.gz"
+    sha256 "76dbb86d1bc02155169817394dd69a10ea62629f60be8b95070b706c6f36173e"
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdit-py-plugins" do
-    url "https://files.pythonhosted.org/packages/ad/a4/77a4e1be19fd9b08993c76d5e54979ac836b327754f1f5fecfed1b56cc67/mdit_py_plugins-0.7.0.tar.gz"
-    sha256 "26d2179227aaf4d1dc7acffe7a738cbd15cade6b5a61cff0a2cbf9fed93efede"
+    url "https://files.pythonhosted.org/packages/29/89/fdbd5e6b47375564709eacb00d1c546e5f707d2a4e834e40ba8e7f77460d/mdit_py_plugins-0.8.0.tar.gz"
+    sha256 "7a6e8cfb7e01906ea60ac6d81b2375090a06e32484fcf2f6aa55dd56b00c3c26"
   end
 
   resource "mdurl" do
@@ -177,13 +178,13 @@ class Kaskade < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
+    sha256 "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
-    sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
+    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
+    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
   end
 
   resource "pygments" do
@@ -192,13 +193,13 @@ class Kaskade < Formula
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz"
-    sha256 "37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "referencing" do
@@ -217,18 +218,8 @@ class Kaskade < Formula
   end
 
   resource "s3transfer" do
-    url "https://files.pythonhosted.org/packages/49/c5/0a5ce655109cb96b8dfad36908a4e108d15f5dc2eff8fbc3146c4312e704/s3transfer-0.19.3.tar.gz"
-    sha256 "8326acc3d056d7f7b8a37110c7d2aea41f67e83f6ae79cd3b5fbcca34c726406"
-  end
-
-  resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
-    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
-  end
-
-  resource "six" do
-    url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
-    sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
+    url "https://files.pythonhosted.org/packages/0d/61/1ae30166dbcdff16c5ede52db0c896a911f2ca8becd8efa5cce3fd283887/s3transfer-0.19.4.tar.gz"
+    sha256 "5a95b3b2406d40a141aaecc970015a4121fa7a34f6645284066cae069d1fa0e3"
   end
 
   resource "textual" do
@@ -256,9 +247,14 @@ class Kaskade < Formula
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
 
+  resource "tzdata" do
+    url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
+    sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
+  end
+
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   allow_network_access! :build

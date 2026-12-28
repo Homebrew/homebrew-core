@@ -7,7 +7,7 @@ class Bom < Formula
   head "https://github.com/kubernetes-sigs/bom.git", branch: "main"
 
   bottle do
-    manifest_sha256 "733ff49aef0390dfb7cf48d21a8b1469fad94262e724818ef4e9ac1ff58a5e6b"
+    manifest_sha256 "7e9dc26e8a8a72dcd5c6811cc45892a9ee065a7fdd397005c5714b3aa3703475"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f26a57dc100765ebbd5d294cde8730bc73162bf2113f41f621213c8869a84f98"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f26a57dc100765ebbd5d294cde8730bc73162bf2113f41f621213c8869a84f98"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f26a57dc100765ebbd5d294cde8730bc73162bf2113f41f621213c8869a84f98"

@@ -15,7 +15,7 @@ class Highs < Formula
   end
 
   bottle do
-    manifest_sha256 "caf9d96742c55168119c4898f59974cce0ec669174e1890a199d2ee5252b62ed"
+    manifest_sha256 "e45eb94008746893768855ce03bdf5e8d9344b2cb216fe1d4bbbba5cac5917b6"
     sha256 cellar: :any, arm64_golden_gate: "b320ad6293347ad5e08788562d808e5c56adb634607d3805441cd5ed8b35e59b"
     sha256 cellar: :any, arm64_tahoe:       "31257eb53f9ac8f623d94d98d82de4dcf1955360b31fea5c1f350ae2c29618a7"
     sha256 cellar: :any, arm64_sequoia:     "a0f51b9bfa2c5a40efe14955b4e4f70a3f37f88dba3a7c3190274c8e134e19ea"

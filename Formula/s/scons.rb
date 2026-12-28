@@ -10,11 +10,13 @@ class Scons < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d15bc43335f1544889113f02173581031aefcb850c2e93f97d5236d2c1a04322"
+    manifest_sha256 "4ca2345b434f4998caa79882c45013e978a541a314b008f3dfe9175657d7a208"
     sha256 cellar: :any_skip_relocation, all: "9002a5fbf5eac0ced22cebe209678f1ba8ac8a9b108ae8464f827a9c322e2ca2"
   end
 
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

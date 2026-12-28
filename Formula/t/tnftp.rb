@@ -16,7 +16,7 @@ class Tnftp < Formula
   end
 
   bottle do
-    manifest_sha256 "fc3c7a535e54cffb9fccd152a70f07c3f6d7e74734e442ecfe087b55a9f4ea60"
+    manifest_sha256 "20d9421496f498aa98a45e45ee2d3a233e5c3bb2fbeb0481d8eb905b335f59f1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "178bb45a5843197d9b40b397f3c8a97e3d0370ef3dff83e3ce9664f4822cc751"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4e6465644d4137221c858dda232f99f049e01a413a014426d9ca6c5c00a73134"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6fa0e1a41b2b9a2005237d072de38763cc96372ff7321938c0399bb9e7288489"
@@ -30,6 +30,7 @@ class Tnftp < Formula
   uses_from_macos "libedit"
   uses_from_macos "ncurses"
 
+  # TODO: Remove after next release in syntax-only PR
   conflicts_with "inetutils", because: "both install `ftp' binaries"
 
   allow_network_access! :test
@@ -42,8 +43,13 @@ class Tnftp < Formula
     system "make", "install"
 
     # Add compatibility symlinks as we used to manually install as `ftp`
+    odie "Remove ftp symlink and caveat!" if version > "20260211"
     bin.install_symlink "tnftp" => "ftp"
     man1.install_symlink "tnftp.1" => "ftp.1"
+  end
+
+  def caveats
+    "`ftp` compatibility symlink will be removed in the next release. Use `tnftp` instead."
   end
 
   test do

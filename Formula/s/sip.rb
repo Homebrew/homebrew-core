@@ -3,28 +3,30 @@ class Sip < Formula
 
   desc "Tool to create Python bindings for C and C++ libraries"
   homepage "https://python-sip.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/cd/65/6bfe13637ee9adfc07c4ee8501aa3e4e2f0555e6163a6cba80f70698a0a0/sip-6.17.3.tar.gz"
-  sha256 "e3b5c2d1429a96f2e1fc25b69d4ceb232bc8b7f2395e864c904cec28905642b5"
+  url "https://files.pythonhosted.org/packages/80/b4/98f8f2542655971b9d3eaadf782e5da5363c2c1223ec923973c2f4ed1ce9/sip-6.17.5.tar.gz"
+  sha256 "e42d39775fd05784131ddf25d90da4aa327088ee7a202320337926357baa3753"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/Python-SIP/sip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "26fd61c8173e2565b8ba68b68b99ec7ff63640201cc2a64c8ead2419a9fa9ac0"
-    sha256 cellar: :any_skip_relocation, all: "9d26bdcf911405a0ee2ad0f5246b0f2c3535a8e3194e5d6d6ab5b7b6c32a0ccc"
+    manifest_sha256 "d970395849f65dac99b97c014ba8607767ec9c72f072bd27933ceb4e2f494f58"
+    sha256 cellar: :any_skip_relocation, all: "b7a39b8f7beb9163efba2b23cd50267b6d91f07faca942821a83dc3b25c7ba8d"
   end
 
   depends_on "python@3.15"
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "setuptools" do
     url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
     sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources

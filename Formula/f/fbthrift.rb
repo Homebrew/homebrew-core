@@ -1,19 +1,19 @@
 class Fbthrift < Formula
   desc "Facebook's branch of Apache Thrift, including a new C++ server"
   homepage "https://github.com/meta/fbthrift"
-  url "https://github.com/meta/fbthrift/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "647afe910ea7f1b85ce93afd51829d9e767e81877ba512d4f792fbf7b763ce66"
+  url "https://github.com/meta/fbthrift/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "41a0a876c46fdea0d2cdd778c49a1bdec233eee322420c0b8963ea3c7f4caa3b"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/fbthrift.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a2efbb2d4eb3ca839da2f24c35ab84df78ff1f8ab14c86925da5d284243de598"
-    sha256 cellar: :any, arm64_golden_gate: "70abc19e01f213a49858b60b7f085a0ea1b216385d87edfde9ed7a9aaebf7a93"
-    sha256 cellar: :any, arm64_tahoe:       "ae4fb138106039714af9cb8579237507f54e96aca51bc5b6f4463f1bbe517426"
-    sha256 cellar: :any, arm64_sequoia:     "066e2990163f7d04bd67915afcaf5e2cdf84849899a223bc6cf3378807e10181"
-    sha256 cellar: :any, arm64_linux:       "9c8a2ee6dc27e1a4a9548961fa4f265cc0975d82306fa6fe0299969531e434d5"
-    sha256 cellar: :any, x86_64_linux:      "f5d295d0e1ae19061e1f337baa6bef9f6e3684c6a28d798870daff72ed2714be"
+    manifest_sha256 "8c66004f160687655968a004147e1863e1276f48c45005e76aae124584d9d3dc"
+    sha256 cellar: :any, arm64_golden_gate: "329ce093e93d31ada94b08efe7b74cd2e8ad58dd9187001ac4f2504008adbd16"
+    sha256 cellar: :any, arm64_tahoe:       "9c2e5c826b44c8294ec6c6525ffc223e5b6df8471aae7083efc4294cb7fd7703"
+    sha256 cellar: :any, arm64_sequoia:     "053c9f232fd2d5577da713fb6051759342a12723f3b9f6b2fcee03f50957a919"
+    sha256 cellar: :any, arm64_linux:       "15d9f5222656d158b29fe1c270b4ab635525587f1a1e1cfc97bf916e779fc249"
+    sha256 cellar: :any, x86_64_linux:      "1801d924ca2d3fae2c5238194f359af65edca30f464def12d34049aef862dece"
   end
 
   depends_on "boost" => :build

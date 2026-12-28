@@ -7,7 +7,7 @@ class NifiToolkit < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "000cf780c1847db1b7b6e9683f643e5c20d60610a254ce867a14239486ff1562"
+    manifest_sha256 "9c05ecd71d652f2eea75dc39b520ebe617b7ae4f4a03000cc20339d1cf8d1dfd"
     sha256 cellar: :any_skip_relocation, all: "f58269d06d5cce388979d6dca0e30138d458052185d4a9f2aba5397e6525ca23"
   end
 

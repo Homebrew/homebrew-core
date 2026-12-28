@@ -1,17 +1,17 @@
 class Cdxgen < Formula
   desc "Creates CycloneDX Software Bill-of-Materials (SBOM) for projects"
   homepage "https://github.com/cdxgen/cdxgen"
-  url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.9.0.tgz"
-  sha256 "4b35859ecefebb71db08883817c59f5e94209d8682605fcfc2318821c579f718"
+  url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.12.0.tgz"
+  sha256 "524d7502ac9c3eca18063073deec6761c4d06082ce75323fc85cb01fc51bbedf"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "e5d20fe8657f0a629c5e21ee70aefeb3ea0422befb51f00e87c1cef619f75135"
-    sha256               arm64_golden_gate: "185a939aa73b7ccf186a55c48f2c0b457c394f59ccd96b136783f06cb5c1bd0c"
-    sha256               arm64_tahoe:       "d96d07c950fa5238b56a270960da0363a6bb4557c0ce284493e55bb3e47e8df4"
-    sha256               arm64_sequoia:     "0dc6fa86186f59129466c761844aa79f9b5aa27ffc2a3ba0f6f322ec41214746"
-    sha256 cellar: :any, arm64_linux:       "90c857f00bf5be72a665d65c2268fa7ddd59121a430fe5917541ab8bc5961e39"
-    sha256 cellar: :any, x86_64_linux:      "d1a23b02af3cb7a58ed9bf7a26fc2d31b169d47e1de157543e707b40947d7849"
+    manifest_sha256 "fd18e641b5ca59a75958bd56b421271b7521bddd6a2e5d5d9c7313657b0a7e86"
+    sha256               arm64_golden_gate: "b616c8cfd8db2f6ca8b24ef5fd183502f3dbf5cf91ad6785b82a69988c0dcaf3"
+    sha256               arm64_tahoe:       "fd3b1849fc057adfadb8f416ecfb67d0c0c91a843a47185e9573d2f2ebc79f16"
+    sha256               arm64_sequoia:     "0034d3893ebf94fdb6592d54f87ec939049f83f9a001f745416fb5ef5dca5479"
+    sha256 cellar: :any, arm64_linux:       "6ec0758b42fe7d27613c4ede9162094a5727c410fd0669acfae87e0f41348b42"
+    sha256 cellar: :any, x86_64_linux:      "f4cf074815ae44de20b772c9e267e9192dff776ca3dc3f986cf16d514eb89e7f"
   end
 
   depends_on "dotnet" # for dosai
@@ -21,8 +21,12 @@ class Cdxgen < Formula
   depends_on "trivy"
 
   resource "dosai" do
-    url "https://github.com/owasp-dep-scan/dosai/archive/refs/tags/v5.0.0.tar.gz"
-    sha256 "e2c431ef8ca2e6bbac8a2c1325a856e7ec8a38c3f0155817ed409589d68bdaa8"
+    url "https://github.com/owasp-dep-scan/dosai/archive/refs/tags/v5.1.0.tar.gz"
+    sha256 "d698ad403ff0fff0efce36b2cf2599a28ac7ea9a818863ad1f57499e631b2ced"
+
+    livecheck do
+      url :url
+    end
   end
 
   # For `npm` and `dotnet`

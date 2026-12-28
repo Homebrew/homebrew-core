@@ -9,7 +9,7 @@ class Pferd < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "cf729cbf289520f3b714fc7d35cc369b78ba871b464d948721d4b205459dce70"
+    manifest_sha256 "ebf92b4ba8da12d69f2f9baa26dd3c93ac2d5724fcddcdd97309155bec51b535"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4c6cb35165a3d64bd3c46329a1e383e243dea7cff94096d9a8de5323e709a440"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d2ee0f9ef60e084040b939fcd60d9a988fd9d88084c036251103a27ac102c6bb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c37cb8fd5ebaaab3124bea3df76c5845c09a4a5708613d570427b824a8101ce7"
@@ -138,6 +138,8 @@ class Pferd < Formula
     url "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
     sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
+
+  allow_network_access! :build
 
   def install
     without = %w[jeepney secretstorage] unless OS.linux?

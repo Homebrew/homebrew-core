@@ -3,17 +3,17 @@ class PydanticAiPax < Formula
 
   desc "Capability-aware terminal client for Pydantic AI agents"
   homepage "https://pydantic.dev/docs/ai/pax/"
-  url "https://files.pythonhosted.org/packages/c2/09/09bd995664370998733dc3f7f1f0ad02d431df18907986abf6ff2e4ae829/pydantic_ai_pax-0.77.0.tar.gz"
-  sha256 "8dda3c996101e85d067c0de3d61f89a6b8db6734fe86c44470261d9e94bea8c3"
+  url "https://files.pythonhosted.org/packages/65/95/b70c3ee039b878fb4dea056b44e1c3b22c3d240c9de404f7c6949f051035/pydantic_ai_pax-1.0.0.tar.gz"
+  sha256 "6e003a10354000d74e5dfae278a0c1bc71d3b7258f637ab9dfacf2fdc47cc25c"
   license "MIT"
 
   bottle do
-    manifest_sha256 "4b85a82bc38efb648d6a66b340dfd9452f56e49decffc9bb518509c9f6988c5c"
-    sha256 cellar: :any, arm64_golden_gate: "ac4c522975e4d6b360ac008c45e54ba8cd096835eca97e7553eb0cce80e752d0"
-    sha256 cellar: :any, arm64_tahoe:       "5694f80eb76e5087ef01a604ef271e14e4cf2ea9b59db2a3038b6c673837822e"
-    sha256 cellar: :any, arm64_sequoia:     "f20b84c4c54b9a53a56bf34fa9177e3a18ca5b569d0969cff9deea272cd66393"
-    sha256 cellar: :any, arm64_linux:       "64329bd27340522247167afeddd74452fca63696a6a48e84b36f61ec8357733a"
-    sha256 cellar: :any, x86_64_linux:      "f9030b4c6ba7f1822a8a56e98d824e7aa4c563a53c23ec63ea4436792395ea13"
+    manifest_sha256 "3626dc214cfe513c7c826d5628a0a9649488ed0aaaed99c6e2043742e436c8b6"
+    sha256 cellar: :any, arm64_golden_gate: "4b7ddf4715b1380425e1a63e12f2e53dad786e4c6888cea4a60ff443693483cc"
+    sha256 cellar: :any, arm64_tahoe:       "e94ba5117fe367afdb7f79d69ccbf360ab61548eec00c21ea793c73b8861dc5d"
+    sha256 cellar: :any, arm64_sequoia:     "2ca3f6699f2978076c62d3efd582fd5e80117888fd6dc8742a7436e4a66ca5a5"
+    sha256 cellar: :any, arm64_linux:       "447d93351e7989609e96c0e909b3559ab402f30cd320b4302d04be477032ae24"
+    sha256 cellar: :any, x86_64_linux:      "86040501e09919f5a8bdbbe02f4eb0a60dc721b8ab5480dbccce367642f4afe5"
   end
 
   depends_on "pkgconf" => :build
@@ -34,9 +34,14 @@ class PydanticAiPax < Formula
   pypi_packages exclude_packages: %w[certifi cryptography logfire-cli pillow pydantic ripgrep rpds-py],
                 extra_packages:   %w[jeepney secretstorage]
 
+  resource "agent-client-protocol" do
+    url "https://files.pythonhosted.org/packages/e5/b9/570246f21802acfa816a10c8e349ef54902b6f32156ab9bb8c8c214e51d3/agent_client_protocol-1.2.0rc1.tar.gz"
+    sha256 "1e72d90197cb355c1d62e2d3ed084047e5986b7ec5d9d20435bf33fa730d3bf1"
+  end
+
   resource "aiofile" do
-    url "https://files.pythonhosted.org/packages/14/31/edb06aabd8f8f0b56d659f30800795f40b93cba96be946ce179f6931e3a5/aiofile-3.12.3.tar.gz"
-    sha256 "caa6aa746b5e47e2165f7abd741b6415e49cf4d44fddc0f61844612cc3924d41"
+    url "https://files.pythonhosted.org/packages/3c/44/197525c542b37df85ee833888a78870e1d6edc35ad71b4de6c133e322880/aiofile-3.14.0.tar.gz"
+    sha256 "f1ffb649886ebeae06dc7f756d47006310fd1dfa212f42a740e58f01f0ab04e8"
   end
 
   resource "annotated-doc" do
@@ -45,8 +50,8 @@ class PydanticAiPax < Formula
   end
 
   resource "anthropic" do
-    url "https://files.pythonhosted.org/packages/ae/ca/714857a41e333b9292b1db0d642d46256d27b3efe4697df642286ca23ad9/anthropic-2.14.0.tar.gz"
-    sha256 "afb02f4df8efba429ff769bbfd71340d8b244b41ba42c073a45cc307702549fe"
+    url "https://files.pythonhosted.org/packages/31/94/a4b57d2f5cf40b4c63b06320da3e382cd7c663b1ebcbdc572916ee46b5cb/anthropic-2.25.0.tar.gz"
+    sha256 "9e0c638dd9a94676220197762e23d85757c2e176e58100b8a3d46d1e99dcd6b5"
   end
 
   resource "anyio" do
@@ -65,13 +70,13 @@ class PydanticAiPax < Formula
   end
 
   resource "cachetools" do
-    url "https://files.pythonhosted.org/packages/de/4a/e1204e16df86b6381abdba73cde2e59cda5fbedb110400f335c5dd86fade/cachetools-8.0.3.tar.gz"
-    sha256 "79245d0d90464e29355f13658cd769e57d98ed06242d3c6fbd71796ca0938ef9"
+    url "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz"
+    sha256 "cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300"
   end
 
   resource "caio" do
-    url "https://files.pythonhosted.org/packages/66/66/a36d1367bd5ef70b6b97b2fb502f682106555e9e49e229f35c0a49d154d5/caio-0.12.10.tar.gz"
-    sha256 "5cecc44c04d5c6291d98b61bdba999f49a7e58dff2d782b4bb0642dc6f7ecf58"
+    url "https://files.pythonhosted.org/packages/14/7e/21d62ed8a9fc28de1eeb6fac2049363ba00094c203f61469d5b58463b41c/caio-1.0.0.tar.gz"
+    sha256 "73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815"
   end
 
   resource "charset-normalizer" do
@@ -115,28 +120,28 @@ class PydanticAiPax < Formula
   end
 
   resource "fastapi" do
-    url "https://files.pythonhosted.org/packages/27/f9/e7820ef181026fea100bde02d811445bf8e883362d7092b6928767147056/fastapi-0.165.0.tar.gz"
-    sha256 "dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab"
+    url "https://files.pythonhosted.org/packages/22/6c/d99381b3fdd5762e1bde4242d4a1e104be4c5914f0f1d2acd841febc50ab/fastapi-0.168.4.tar.gz"
+    sha256 "20f79c987662b83fffef28c71b4893335f5019638e05ab99d9da7c836bed107a"
   end
 
   resource "fastmcp-slim" do
-    url "https://files.pythonhosted.org/packages/b6/2e/1dd46ee862200b104f57833c88db89f5203bef50090b4e74812b8326f372/fastmcp_slim-4.2.6.tar.gz"
-    sha256 "15467ae9bb3fc80897dec7b37eab5310b47b75066b56720e286a3c08fd469577"
+    url "https://files.pythonhosted.org/packages/39/2b/7b369d779441ad654bb09792aeb0aabccc36bff23401413fc9cc51fb6429/fastmcp_slim-4.2.11.tar.gz"
+    sha256 "0fd9cd6a10602eafe78359dc35d07d22fd11f6238d9fe837d8adf77370ddbfb2"
   end
 
   resource "genai-prices" do
-    url "https://files.pythonhosted.org/packages/c9/57/d35f58ac166442f4dd63cf6ace63445fd5bd46eb170241cebd5437b719e6/genai_prices-0.2.5.tar.gz"
-    sha256 "7e3ee897a16a39a1ac1cff328a3f9d839412f6f619028821dcb45b84338f5d3a"
+    url "https://files.pythonhosted.org/packages/2b/f5/0eff10cc379be35940b1ff315521f82d079577b0274a0431c52e70f1f78e/genai_prices-0.4.1.tar.gz"
+    sha256 "e4e439fce1134014e2737fd0d56d9db77a7c4978248fc75ce711921d40d480ba"
   end
 
   resource "google-auth" do
-    url "https://files.pythonhosted.org/packages/35/0e/e8125c650f126f8703feabca892277f258af7c761fd93f7d51a404e56d75/google_auth-2.63.1.tar.gz"
-    sha256 "f69f387dba9abe536fec87483a749485f2ef0c81bfa79f609d9873e57054a1a5"
+    url "https://files.pythonhosted.org/packages/26/2b/92aed12f9db3d91370db1d0b6245f13a98154a1606080fdf97c6cdca41dc/google_auth-2.63.7.tar.gz"
+    sha256 "98b2b03bdd951e643512e34d3da528c1a7af85d4d2fead61512c3f5a89a3b944"
   end
 
   resource "google-genai" do
-    url "https://files.pythonhosted.org/packages/22/89/4621aee9cb183efa5b8a187f0e315c49fddcfb8cd7f238b4a3bf4946dcd0/google_genai-2.34.0.tar.gz"
-    sha256 "8e182cf3f73384167b96861cf0aef5102b5070f2db1ea11002879e913806ef37"
+    url "https://files.pythonhosted.org/packages/8c/47/e6300a3eacb9fe8bae0e275f588feeee9437975e6287e6cc3443a8c1b95b/google_genai-3.12.0.tar.gz"
+    sha256 "e233c0abebb06674a3f6f93ba1c98c6886f98b515e68b254a3f5a7d71962dd78"
   end
 
   resource "googleapis-common-protos" do
@@ -145,8 +150,8 @@ class PydanticAiPax < Formula
   end
 
   resource "griffelib" do
-    url "https://files.pythonhosted.org/packages/36/e2/0f5d8ed08766bc6dcd3eebf5a6623d83cbca33a6e4c90aef57156ce745ad/griffelib-2.4.1.tar.gz"
-    sha256 "40c028dd2e623f464423f0e11e3c553158f1cf4f1368239a370534d73e1407ff"
+    url "https://files.pythonhosted.org/packages/ca/bc/221710187cb9739b178bf3638bbe74928cde13bb95bd974d47eb162e6428/griffelib-2.5.0.tar.gz"
+    sha256 "9b920dc4da5bcd5bd14b34a8bc5e757ac43f2b03e580836aaf393210fcec6375"
   end
 
   resource "h11" do
@@ -160,8 +165,8 @@ class PydanticAiPax < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz"
-    sha256 "6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2"
+    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
+    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
   end
 
   resource "httpx" do
@@ -170,13 +175,13 @@ class PydanticAiPax < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz"
-    sha256 "748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574"
+    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
+    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jaraco-classes" do
@@ -200,13 +205,13 @@ class PydanticAiPax < Formula
   end
 
   resource "jiter" do
-    url "https://files.pythonhosted.org/packages/67/de/8dfd06a2153d8ab6a83a8ca8f8ae3ff860ce2fe324ee6a5d05294b621c2a/jiter-0.19.0.tar.gz"
-    sha256 "ba3064f8be276d7cfb83c2fb85c858be533da2c2f80f9b048c3781b45a57a195"
+    url "https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz"
+    sha256 "7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8"
   end
 
   resource "json-repair" do
-    url "https://files.pythonhosted.org/packages/78/2b/537bf1dab1c058bfb2287662bf6c10de0c3907570781ccc0fc56878e39a7/json_repair-0.64.9.tar.gz"
-    sha256 "0e7e02e1c04d14b3677f97d13a8ff6b473cacb07b7111857c4202721b14efdc2"
+    url "https://files.pythonhosted.org/packages/a1/9c/1128b9589faeeafe8781d681b41e48cd50bec29f55be83f6ac735aa98db7/json_repair-0.64.10.tar.gz"
+    sha256 "5ecac863042edc067673a6d94f900c8f52840346107068e5f03422c84ce1666d"
   end
 
   resource "jsonschema" do
@@ -225,33 +230,33 @@ class PydanticAiPax < Formula
   end
 
   resource "logfire" do
-    url "https://files.pythonhosted.org/packages/b6/07/9a79b578ea163cf271f2d292948023c488467a2501df33d6dcc728999c96/logfire-6.0.1.tar.gz"
-    sha256 "8818fa2f9afb9b48d5dd036d325220b4a456907c48a20e0a79e5b9f691131bc9"
+    url "https://files.pythonhosted.org/packages/f3/e6/5ce1a06d57301ef256a746bf8633547560079c33b9b5844a3350098caebc/logfire-6.3.0.tar.gz"
+    sha256 "5abe7b560c67cfb70f7473b128ba31b136e69f4605bf1c57637d833204525b98"
   end
 
   resource "logfire-api" do
-    url "https://files.pythonhosted.org/packages/d4/40/2fb5b8d8676dd366d152e370e7cccf1cf9babb899404cdb7962e31955de3/logfire_api-6.0.1.tar.gz"
-    sha256 "b2ee55ec65d4a6bddb53b3e67f7df92b9a6d658cd10e13afb83bb31d56d77969"
+    url "https://files.pythonhosted.org/packages/aa/19/f4244b34c1d71b8d8d1af6d5b1f31cdca4cd375fc98d8e9cdd153fe54470/logfire_api-6.3.0.tar.gz"
+    sha256 "5605b2f6a7271f3436e4397736aa65ebff8f260fec09a7b9e062b6c4b714cc4e"
   end
 
   resource "logfire-sdk" do
-    url "https://files.pythonhosted.org/packages/19/50/4e37c8d1328ce0358faa3b03ff49ef4e185231c17f2f7d6ede188dc3020a/logfire_sdk-6.0.1.tar.gz"
-    sha256 "1316453d2ec2229ebee7c7167ced47b32643f068d1d6cd515978bb414cb4d70f"
+    url "https://files.pythonhosted.org/packages/59/1e/671f43b131f843d6535eaf823f30bc69a83e607766569ed9c048136b27b5/logfire_sdk-6.3.0.tar.gz"
+    sha256 "931d65e6ee54d2098de501c275f95e1efe070ffbc128c5f1d582d280b016971d"
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mcp" do
-    url "https://files.pythonhosted.org/packages/9d/8d/e0d339616f4810e9051d4aba6887afab289ab1f81875fe908b606cdfd0e3/mcp-2.3.0.tar.gz"
-    sha256 "8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8"
+    url "https://files.pythonhosted.org/packages/b4/15/6cf6ac2bd3132052f1339f366a5684940083a291834ce973bd6cead7c083/mcp-2.4.1.tar.gz"
+    sha256 "9617ceb4193b1f6600c38749a71a5ec707fbc1201f8ae5bff2d951252eb5030d"
   end
 
   resource "mcp-types" do
-    url "https://files.pythonhosted.org/packages/9e/2d/7c251e34207f6c51000312fc8839111ac45cfe02023f90b44e7f1051dd8e/mcp_types-2.3.0.tar.gz"
-    sha256 "d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362"
+    url "https://files.pythonhosted.org/packages/7b/c6/7826eabde68c0a74093477d0f07d81b418ceaa49812a5e19d8745c017af9/mcp_types-2.4.1.tar.gz"
+    sha256 "330e190ecf6bf41386cf101fd275545f68479887c2c44d622658d749b367295a"
   end
 
   resource "mdurl" do
@@ -265,63 +270,63 @@ class PydanticAiPax < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/3d/25/e8930142b7d668fac78b1d7bd278f7142ea32c233ef762f9aebef0c07ea6/openai-3.60.0.tar.gz"
-    sha256 "077657587f7d2d55b943a135c3e183f87cf7dc66644caa3c0bbc2bde1fe65de9"
+    url "https://files.pythonhosted.org/packages/64/d7/68cd40db32cd7132c555bc0260d2f210357fafb6d7484d4669cd243666b1/openai-3.76.0.tar.gz"
+    sha256 "a369cbec214472870cc821f3bac0129cfeee22d2bced4bd1575618ae221c566e"
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz"
-    sha256 "d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4"
+    url "https://files.pythonhosted.org/packages/ce/34/4c10355ecd42186c1b6585ec1bb8515e7ea2b62aa271664feb60f723e9e1/opentelemetry_api-1.46.2.tar.gz"
+    sha256 "8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16"
   end
 
   resource "opentelemetry-exporter-http-transport" do
-    url "https://files.pythonhosted.org/packages/a6/e6/dbeb3e217418071656232a4028c791060d219f218cef1249b664049d12c0/opentelemetry_exporter_http_transport-0.66b2.tar.gz"
-    sha256 "66d6ed810a515432c8891da9a834464332fd70badeca45bdeeae81b4280c903b"
+    url "https://files.pythonhosted.org/packages/c1/db/a5a34c9d3139ed5c5990215079b91bd1642e5deae952e67fb00cde82ff67/opentelemetry_exporter_http_transport-0.67b2.tar.gz"
+    sha256 "4760070e15a3ae62ecbd82f3ac0534237330afb88972935c271ddae44a762564"
   end
 
   resource "opentelemetry-exporter-otlp-common" do
-    url "https://files.pythonhosted.org/packages/5a/3c/3f2cc8c42bde2620e65024d71e2eb025f7bd0821bb363b52bcc5a3260dbd/opentelemetry_exporter_otlp_common-0.66b2.tar.gz"
-    sha256 "06f5a9b88638e310efa1f1d206cdf6b75393e112aba4e174a963416192bd1028"
+    url "https://files.pythonhosted.org/packages/1a/53/62f7f16e0b801a77891a7d8ab10b1b8514437b8b15ea19e4daba52b6e399/opentelemetry_exporter_otlp_common-0.67b2.tar.gz"
+    sha256 "a3e5404a721af0f3a4232f49c26113eaf5ead0bc3528672c92502dd0a9e799e8"
   end
 
   resource "opentelemetry-exporter-otlp-proto-common" do
-    url "https://files.pythonhosted.org/packages/69/58/239c98b36d9ea317098769957043c251703636a26189c884fba46c1dad84/opentelemetry_exporter_otlp_proto_common-1.45.2.tar.gz"
-    sha256 "f1f2806f3f28ce7938033823e50934fcd91595a39de38e69a28a51e19f40fc6d"
+    url "https://files.pythonhosted.org/packages/c7/f5/029e9d2a91ac78150b93993550dbcd8c297458098480e7912ba131ed4083/opentelemetry_exporter_otlp_proto_common-1.46.2.tar.gz"
+    sha256 "c0ecdecc4b61d05e5c9de29f86f89eac295a0320b26caf36f39b0c032ac87fdd"
   end
 
   resource "opentelemetry-exporter-otlp-proto-http" do
-    url "https://files.pythonhosted.org/packages/db/07/b7b01ecb69d02f540e679a9e36f7413d081f225bbbed4469d212ada10bb7/opentelemetry_exporter_otlp_proto_http-1.45.2.tar.gz"
-    sha256 "5984a3fb46bc4628e4e2b85d4a6e72637e03962aae6cf372791137768a4ad939"
+    url "https://files.pythonhosted.org/packages/b4/c3/4368ba3a0da31085a49d818cab9576049b6d1977f99f6268018a44addb4a/opentelemetry_exporter_otlp_proto_http-1.46.2.tar.gz"
+    sha256 "3fcceba18abd20c227250ec025c7f611f1db401a1f30707e6cabc903af8c9b6d"
   end
 
   resource "opentelemetry-instrumentation" do
-    url "https://files.pythonhosted.org/packages/76/b9/46a136199fa6928eecefec8418867a460d94f01c608a85d22bd2ed4e8d48/opentelemetry_instrumentation-0.66b2.tar.gz"
-    sha256 "02b094150e53b76f5906d75e628dbb3833bbc6e62fa109b5c7ba0c081865e923"
+    url "https://files.pythonhosted.org/packages/4d/fe/e2c28e4d8a0b6240390aecd3713215136159caf5e2a7235d826da24fdbcc/opentelemetry_instrumentation-0.67b2.tar.gz"
+    sha256 "8fc455d16876dedab0289262dcc98af304641fcffcbd76065f8aafa396fe9cd8"
   end
 
   resource "opentelemetry-instrumentation-httpx" do
-    url "https://files.pythonhosted.org/packages/41/43/3204ca7e7d91bd9e1b569a98a5f9252c98ae70ba3bb562d2770c34e21d49/opentelemetry_instrumentation_httpx-0.66b2.tar.gz"
-    sha256 "b4c81e4a6dc7b8d7cb2d3088eb8848f6db6bd4abdc443ac9586ec176f1460187"
+    url "https://files.pythonhosted.org/packages/e3/cd/4dbd97fcc80b6e462851ab92f395f7611a572fd68375ea38d36d5a81caff/opentelemetry_instrumentation_httpx-0.67b2.tar.gz"
+    sha256 "d9798952a10b3a48304ff69b3cb772cc997a896179922c637343489c89f84396"
   end
 
   resource "opentelemetry-proto" do
-    url "https://files.pythonhosted.org/packages/24/9c/1aa4ce60e9bc72af20dc49c92cc0566825092d92b3d6a277439fb5fb7c01/opentelemetry_proto-1.45.2.tar.gz"
-    sha256 "bd8d23cf770605b0af9b7be2071d26a464fea289d35429abfd2a66226114ad64"
+    url "https://files.pythonhosted.org/packages/ac/b1/35cee3bff8946309e55c4833ca71783e8fb0bfe51806434befa72e486a41/opentelemetry_proto-1.46.2.tar.gz"
+    sha256 "2e9a64b5c4ede462fd40fb652df83056ed2dd5b1f0635bc9558bb7363a39a3e9"
   end
 
   resource "opentelemetry-sdk" do
-    url "https://files.pythonhosted.org/packages/7b/1a/74a21d4d6969fb8b432ac397e66112a8167a6deb267ea4559dbaf2fe91ef/opentelemetry_sdk-1.45.2.tar.gz"
-    sha256 "7eec4de13dd21ff3a1670dcb0e02079e692736f94d733dfdce5af461d884248d"
+    url "https://files.pythonhosted.org/packages/9a/cc/44fc87fca6fb42087e4897e5cffa5064277b838b55e66a7cf1c6c9ccef0b/opentelemetry_sdk-1.46.2.tar.gz"
+    sha256 "b7d4f1089b9ffcd76a786c3531a9b781bfa546204828fb154d6b5900bf62c8da"
   end
 
   resource "opentelemetry-semantic-conventions" do
-    url "https://files.pythonhosted.org/packages/37/3f/50f95972b50e8e353f5b9342034c9cd17730f1956f009ce6a3fbbd89f9ce/opentelemetry_semantic_conventions-0.66b2.tar.gz"
-    sha256 "7da5f1a5dc4383eb66711d4d3d3e71824d9403ac1559fea021cc103c1a4c4976"
+    url "https://files.pythonhosted.org/packages/c7/23/48b8eaade2d11e6e72631fa1c6fec657fb9599a31336e6e6b7585d08a7b7/opentelemetry_semantic_conventions-0.67b2.tar.gz"
+    sha256 "cdde2abfd9599c97a4bcf297a1554806e5b006f86e5213897ec6c14505bc4f90"
   end
 
   resource "opentelemetry-util-http" do
-    url "https://files.pythonhosted.org/packages/d6/57/33566966a7bced4d02fbc672f92029184e4a743f5b531e44b4c0dc4c999b/opentelemetry_util_http-0.66b2.tar.gz"
-    sha256 "7ba066ea609202e474679ddf1d0f753a1e6619bd206b36afaecba4bbb86e25d0"
+    url "https://files.pythonhosted.org/packages/34/1c/627fba82929458ec817ac0ff971da77d34b77105c35fd574c7f56f2452b9/opentelemetry_util_http-0.67b2.tar.gz"
+    sha256 "eed670c937cdc3627435a3f7890cbeb8b2038ae2a6d5af63f070c3b741da09ca"
   end
 
   resource "packaging" do
@@ -330,8 +335,8 @@ class PydanticAiPax < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "prompt-toolkit" do
@@ -340,8 +345,8 @@ class PydanticAiPax < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
-    sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
+    url "https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz"
+    sha256 "31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019"
   end
 
   resource "py-key-value-aio" do
@@ -360,18 +365,18 @@ class PydanticAiPax < Formula
   end
 
   resource "pydantic-ai-harness" do
-    url "https://files.pythonhosted.org/packages/46/e2/915a2db15e8538e67ffc2ce1e35581fbf2c72208844d287fe36bc69694b5/pydantic_ai_harness-0.77.0.tar.gz"
-    sha256 "da7d0b85d3eee5f301e1e8fd1f6d5e10b7358ef98f11dccc75e9eb4c6ba350a3"
+    url "https://files.pythonhosted.org/packages/91/f0/bad8abfd4d9599c6c18604f82a230c73be12a1e69025d8abcd68a5b605e5/pydantic_ai_harness-1.0.0.tar.gz"
+    sha256 "8e3b25830d853d69981f1672802c4faea499275b7b9f7b04bdb18d7a9e4ddd33"
   end
 
   resource "pydantic-ai-slim" do
-    url "https://files.pythonhosted.org/packages/dd/48/1d2e9e5581b6f84ca86ede7bd735cd870cdc7f03af7dca581c386449ac94/pydantic_ai_slim-2.77.0.tar.gz"
-    sha256 "28ae793fb801145d97f7c7ea8e060b26e313f59e6d0972caaa147fe27827a6c0"
+    url "https://files.pythonhosted.org/packages/0f/dc/609ab0c41a2c33dd4698484410897d9412d82c063afb4a56b7c0f335da32/pydantic_ai_slim-2.84.0.tar.gz"
+    sha256 "4207244c0dd502b7119f932ce43035ce1b2dffbdf613f1332385fe74410ae8a7"
   end
 
   resource "pydantic-graph" do
-    url "https://files.pythonhosted.org/packages/93/1d/d8dd6e135ea68a1b947698fb22c53b4ee4ab1be3010f75d13c578a199076/pydantic_graph-2.77.0.tar.gz"
-    sha256 "429439970c0f39105e9745e0b587860f5197cafe29bc54a5209a0016c63e299e"
+    url "https://files.pythonhosted.org/packages/75/0b/d41edea6fe2c00c2e3820384aba5b2c06fa8bf06ab3629650d5bfafaff4a/pydantic_graph-2.84.0.tar.gz"
+    sha256 "e4d833c4206e65aa948062d3ea739d22dd7002394133582c2fb24e1f928d02ca"
   end
 
   resource "pydantic-monty" do
@@ -390,8 +395,8 @@ class PydanticAiPax < Formula
   end
 
   resource "pydantic-settings" do
-    url "https://files.pythonhosted.org/packages/59/28/227c843eedd29bd78e132e5aafa420d83154b10465c312f9c21ff2eaf77d/pydantic_settings-2.16.3.tar.gz"
-    sha256 "10e36f616623ebb586c05ca3d3cd22927146869db413d4f14c20c514442a1337"
+    url "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz"
+    sha256 "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508"
   end
 
   resource "pyfiglet" do
@@ -400,8 +405,8 @@ class PydanticAiPax < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyjwt" do
@@ -415,13 +420,13 @@ class PydanticAiPax < Formula
   end
 
   resource "python-multipart" do
-    url "https://files.pythonhosted.org/packages/7e/c0/c753d487a83d873f6946cee6cbc26cea3fe59a476ad0de99a14938a2fbd8/python_multipart-0.0.34.tar.gz"
-    sha256 "b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a"
+    url "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz"
+    sha256 "fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "referencing" do
@@ -430,8 +435,8 @@ class PydanticAiPax < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/fa/b8/61d96601b737305a04161da340499cbb3299029d4ea0f9c717bc35977c2b/regex-2026.11.25.tar.gz"
-    sha256 "d3ea8d9698f13f3fd08c65f9bed0bb07bcfff80b61dfa14d86b8cc398f886588"
+    url "https://files.pythonhosted.org/packages/d9/ba/c90ca0c8ab62bd547a9d200c2402c19147c2247f5deb4e21701474398be0/regex-2026.12.19.tar.gz"
+    sha256 "a37cc60c211acc3964e62acea22188636f90c6d4a017e0b1adf171219f7ae724"
   end
 
   resource "requests" do
@@ -455,13 +460,13 @@ class PydanticAiPax < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/12/c0/eb8c9eec5c0e29ce2a1c4d4654ddfb06c77b52b4db63ab40226198456be6/sse_starlette-3.7.1.tar.gz"
-    sha256 "9a8256e3e80a0fdc8d1dec14f2bb0b3f304c99f23a6d4d26c61ff50145761597"
+    url "https://files.pythonhosted.org/packages/e5/74/65d52700401033bd2a0f230f92d909c66e08057a8adbe910acf5ad77bce0/sse_starlette-4.0.1.tar.gz"
+    sha256 "9c17694696fc98f91a5bf2b358c9e2d6c9269e44ad452f4f8feb5c124dcc9e38"
   end
 
   resource "starlette" do
-    url "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
-    sha256 "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
+    url "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz"
+    sha256 "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
   end
 
   resource "tenacity" do
@@ -470,8 +475,8 @@ class PydanticAiPax < Formula
   end
 
   resource "termflow-md" do
-    url "https://files.pythonhosted.org/packages/22/ec/cf38d819349ab852baded77dff992012a3cd4614461191676eeb32549f3d/termflow_md-1.0.0.tar.gz"
-    sha256 "0e146d3165e8a9a23c708110759327ef05f093b904cdfe727b687f4c65dcb3c0"
+    url "https://files.pythonhosted.org/packages/85/59/93e7cf2ecc0ed0c36fa6c7e6b1dfd50d86c58a44791e9612766bd6b16b5c/termflow_md-1.1.0.tar.gz"
+    sha256 "c18b3fb4a678853f96c3e98e129692ef46639ba5146b34f9d1d3430c03fcfdf9"
   end
 
   resource "tiktoken" do
@@ -485,18 +490,18 @@ class PydanticAiPax < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
-    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+    url "https://files.pythonhosted.org/packages/2c/8f/89bff6f7703a2663a234374ee3ae9ec6b99815cb4cfbec2b9f78f781b749/uvicorn-0.58.0.tar.gz"
+    sha256 "fa388b2da85283ab6fe2d656cff2c5e067c510b10db907ef71b5903deca4c62f"
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
-    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   resource "websockets" do
@@ -508,6 +513,8 @@ class PydanticAiPax < Formula
     url "https://files.pythonhosted.org/packages/9c/b0/f752d19e1e83ab8bd64aeccfde32ff086aee3ef08520f7340b69a8d0a4d2/wrapt-2.5.2.tar.gz"
     sha256 "551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf"
   end
+
+  allow_network_access! :build
 
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG in pydantic-monty-client

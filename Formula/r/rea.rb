@@ -1,17 +1,17 @@
 class Rea < Formula
   desc "Reverse engineering CLI and MCP server for agents"
   homepage "https://github.com/morluto/rea"
-  url "https://registry.npmjs.org/rea-agents/-/rea-agents-7.0.0.tgz"
-  sha256 "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea"
+  url "https://registry.npmjs.org/rea-agents/-/rea-agents-7.2.0.tgz"
+  sha256 "1c49ea2df2187a1dcb80add4a271cc981293d9cb99184128dce89607957d93f8"
   license "MIT"
 
   bottle do
-    manifest_sha256 "179642057724179b9267fbfa0fcb5fb24db9da74a90df6e7166adb4a9828a7ea"
-    sha256 cellar: :any,                 arm64_golden_gate: "3e7963ea09f024870a431d6c8e0aa1246c81d50af2bcba119b7f70b23240425e"
-    sha256 cellar: :any,                 arm64_tahoe:       "3e7963ea09f024870a431d6c8e0aa1246c81d50af2bcba119b7f70b23240425e"
-    sha256 cellar: :any,                 arm64_sequoia:     "3e7963ea09f024870a431d6c8e0aa1246c81d50af2bcba119b7f70b23240425e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1e19c62c25f42e3889f2c7fe251b3a9ef113f3ecb4c64b3201ed63ae844ba031"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dc80ed5456886ad9be691508e612d51ce253a9febcaf789af0a348a83ff7ecb9"
+    manifest_sha256 "1436488e7dbf33cfb9af4f1fdc55309e5bdaa02f6eb4723fbc4ee68413905239"
+    sha256 cellar: :any,                 arm64_golden_gate: "d7ea7c2aec4b42833682243c86392f63fea062be8fd5870f5e6dcfa542930e86"
+    sha256 cellar: :any,                 arm64_tahoe:       "d7ea7c2aec4b42833682243c86392f63fea062be8fd5870f5e6dcfa542930e86"
+    sha256 cellar: :any,                 arm64_sequoia:     "d7ea7c2aec4b42833682243c86392f63fea062be8fd5870f5e6dcfa542930e86"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "04a8484d65a44147f55651999ca8d5e0d929e36e4e0770dd00c46bc66b09e1d1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8a0298aa09380524b11506d97265a3f40d15c4b1ff465b6e81022e0c37e3a589"
   end
 
   depends_on "node"

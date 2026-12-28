@@ -3,20 +3,21 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/6e/90/0f5f8e84a4ee4d238bce5060a49e968be3176a8a43d0a89f880dee08bc8d/pipenv-2026.12.6.tar.gz"
-  sha256 "055a826e9d9e304028b9045300c9bb17dc95d344605eed2c0193b3ac15d26f0d"
+  url "https://files.pythonhosted.org/packages/92/1d/929e1e127ff50fc398483d18a936dfb6a615555dfe18a3c67fb591a76200/pipenv-2026.17.4.tar.gz"
+  sha256 "21d068db6b34753f221bf6843ea6f332863fa0edc25f099ba1059db9e09eb40a"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d9003c5e29eb95bee30e90c3a3a836ec9a95946f8b42814fa7d83e158d923ade"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9bfe114b4e7fa357f5f16d625956568f181bd721ab30327a50ce9c9831609095"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9bfe114b4e7fa357f5f16d625956568f181bd721ab30327a50ce9c9831609095"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9bfe114b4e7fa357f5f16d625956568f181bd721ab30327a50ce9c9831609095"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a11fa7564bb6d0e94fccfd3f4b29931e39c0944defdae7847288ca98df7183f1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a11fa7564bb6d0e94fccfd3f4b29931e39c0944defdae7847288ca98df7183f1"
+    manifest_sha256 "bf6fd51d8f776af14a120beb3b12036857a51308b61bf7b329b7619533dfdf0d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fbee0f3b4be8d2b1a1c12e0f3c956e71bc5356293f773d73d0dfaafa175be7cb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fbee0f3b4be8d2b1a1c12e0f3c956e71bc5356293f773d73d0dfaafa175be7cb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fbee0f3b4be8d2b1a1c12e0f3c956e71bc5356293f773d73d0dfaafa175be7cb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "104e72c8bea8c84836506d70ccebf215fcd24e92993306114ca6f879ec51bf82"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "104e72c8bea8c84836506d70ccebf215fcd24e92993306114ca6f879ec51bf82"
   end
 
+  depends_on "rust" => :build # for filelock
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
@@ -24,18 +25,18 @@ class Pipenv < Formula
                 exclude_packages: "certifi"
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
-    sha256 "0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd"
+    url "https://files.pythonhosted.org/packages/81/49/ed5eda857def796df933e7f09e44af15f585408f5baa80fe0415197ff751/argcomplete-3.9.3.tar.gz"
+    sha256 "4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"
   end
 
   resource "distlib" do
-    url "https://files.pythonhosted.org/packages/68/bc/d36966de7304047a1001a7559fbf266c464bb5d8cc85464536ef8c9bcc32/distlib-0.4.4.tar.gz"
-    sha256 "ca4175b4ac7f71223cc30ed7248c45d2b38c2439d8ee6e498ab67ed63cf3508d"
+    url "https://files.pythonhosted.org/packages/45/30/f92307340139a1313826cf048b116353d3d188b2df690f4c67cfbcfd23e2/distlib-0.4.5.tar.gz"
+    sha256 "0e40821787eb8831fad1a5a240bc1492f4b206dac47b2f6307576109a6539020"
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
-    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
+    url "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz"
+    sha256 "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"
   end
 
   resource "packaging" do
@@ -44,24 +45,21 @@ class Pipenv < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "python-discovery" do
-    url "https://files.pythonhosted.org/packages/ff/70/524200ff00d059fc41c264af018c275bbd7619ddf01698655acc50e989ee/python_discovery-1.9.10.tar.gz"
-    sha256 "048422aae4cada8777488c9925f653e6831130016fa0809d6e07fa2c87df5dd1"
-  end
-
-  resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
-    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
+    url "https://files.pythonhosted.org/packages/f2/a7/fd55dee5ed8ba34c112bb3a166e75ff20a1176781bd32af3d412bd92e7d6/python_discovery-1.9.16.tar.gz"
+    sha256 "e47994a5ee081f7e59bd697f239a786720db74728989c6c5c42ffa17d145712f"
   end
 
   resource "virtualenv" do
-    url "https://files.pythonhosted.org/packages/9e/6c/e31a792707522130d4952a6a02c685514a31aee339bb88537badb39b021b/virtualenv-21.16.0.tar.gz"
-    sha256 "7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc"
+    url "https://files.pythonhosted.org/packages/d8/fe/7ffc0db3b7c8b7e0dcfbfd5e4299022eaf6d49dcb826fd7fb3e614bce2ba/virtualenv-21.19.0.tar.gz"
+    sha256 "123b198e16bd4700b02c01513d1c3c4e97fb0efb19cdb76c434bb1a3585e9d05"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

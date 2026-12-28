@@ -1,17 +1,17 @@
 class Vale < Formula
   desc "Syntax-aware linter for prose"
   homepage "https://vale.sh/"
-  url "https://github.com/vale-cli/vale/archive/refs/tags/v3.30.0.tar.gz"
-  sha256 "d419a3022d3107748ab1dcd6ba579b414a67046aced1998af90ae588dd2c748c"
+  url "https://github.com/vale-cli/vale/archive/refs/tags/v3.33.2.tar.gz"
+  sha256 "09d4ae08f1fe15278ed3a643d835f7d7d180e8c9ad208e4c72a1f96915827695"
   license "MIT"
 
   bottle do
-    manifest_sha256 "f78b5e10de01c8c69299dc2b515a3729d6b25079ecbff56a2a30883d1408f172"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a7d756c314edec8ace55848d37845abebd23129a6f65909c61726ee9a099076a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a7d756c314edec8ace55848d37845abebd23129a6f65909c61726ee9a099076a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a7d756c314edec8ace55848d37845abebd23129a6f65909c61726ee9a099076a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f77783e4d043ea3d7d96609d64467c2737bfe073f5847ee900b26c7d993d91d1"
-    sha256 cellar: :any,                 x86_64_linux:      "494665d1f4e670375110c7e2ca449bd30a69c3de448c6bf84fa410b14cd54935"
+    manifest_sha256 "1f07831c7e0d80b969df52d43ce8fa09ff7e70d5a653d803060aa2f108d2efef"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f79e632423d8f4b2ccdc13d006e5d80a20ef75eb6f6336e73597a43b11282927"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f79e632423d8f4b2ccdc13d006e5d80a20ef75eb6f6336e73597a43b11282927"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f79e632423d8f4b2ccdc13d006e5d80a20ef75eb6f6336e73597a43b11282927"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4b8bdb8a3c0e3dc3653cd075495f27c6fff5ff9fd43ef0b1d89f5261d974525a"
+    sha256 cellar: :any,                 x86_64_linux:      "627a102bb6ea846d75884631cd32230d5633ba3db2d6753c813b36e6a24b113c"
   end
 
   depends_on "go" => :build

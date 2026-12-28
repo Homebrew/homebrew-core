@@ -11,7 +11,7 @@ class WildflyAs < Formula
   end
 
   bottle do
-    manifest_sha256 "91511f83fc684e6bf76216ec102855c65ab093f15ed0a0d23cec860282fcc844"
+    manifest_sha256 "d7e60c8ceba47b85b4291dcbaddbf2d7df6b1e36245763211cce9aff0533e111"
     sha256 cellar: :any, arm64_golden_gate: "319abed16ca975a70e814b28d2898217106b41df47580e7540d54450a94ddf2a"
     sha256 cellar: :any, arm64_tahoe:       "d18e490db9c6c94866136f2d54ddc590809b1f4e149409496860e8430b6df59a"
     sha256 cellar: :any, arm64_sequoia:     "06b3229fc10aa2085492fd10c11fde321e086155bdd3779740019e68a72e5a80"

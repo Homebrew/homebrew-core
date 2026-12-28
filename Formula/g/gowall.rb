@@ -1,19 +1,18 @@
 class Gowall < Formula
   desc "Tool to convert a Wallpaper's color scheme / palette"
   homepage "https://achno.github.io/gowall-docs/"
-  url "https://github.com/Achno/gowall/archive/refs/tags/v0.2.4.tar.gz"
-  sha256 "df19d8a7f4d138cfa233415ad71250c788aa1a3d310b4b19ca952fb0750c0c36"
+  url "https://github.com/Achno/gowall/archive/refs/tags/v0.2.5.tar.gz"
+  sha256 "2533b40a24153bf6ef13f3f396968145ec1377dd826b9febe219af6787926b7f"
   license "MIT"
-  revision 8
   head "https://github.com/Achno/gowall.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e9d7d26ae2a687cab10bd89787b5cad562f0cbc92b015ac19df211b560b822c5"
-    sha256 cellar: :any, arm64_golden_gate: "f55468bfe8a4d160d2ebb9478282186acf0379d6cf451066ecde523f73a335dc"
-    sha256 cellar: :any, arm64_tahoe:       "6ca6dedb15953b65022ccf281006fa59fbd54e6f785660ddbd9c7af7b0e0c403"
-    sha256 cellar: :any, arm64_sequoia:     "740c8fecb39b822a8245dac3e148df96af9b4903781041516f55461744e5ded6"
-    sha256 cellar: :any, arm64_linux:       "6dedd32341f341fc135f725c45de511ae1d1dc993d59a3544d8f8ba66beb5cdb"
-    sha256 cellar: :any, x86_64_linux:      "0b48e75c1a81724f3f731abda4064f4b59ecc1247cbf21950a82924006c0f9c4"
+    manifest_sha256 "94bf708942dc9bcf753c560e4c67dadd3b28658db40af1ede7179088518fe021"
+    sha256 cellar: :any, arm64_golden_gate: "d62ce1ce434513fcdb90556fde75fc57bf093ed93cbb07f0095a821360d751e6"
+    sha256 cellar: :any, arm64_tahoe:       "82823920cdb9f052ec3bfa47daaa0e5c455adb0d928be9f03feb35c29447e588"
+    sha256 cellar: :any, arm64_sequoia:     "ae07c0e18bcd75d3f902316a8fcbe85725e9518129e2c72625a6d31befd3ad9d"
+    sha256 cellar: :any, arm64_linux:       "c9b76ae5877de02569ddaa91125715c469a2444ce37ce886ad1a5c7153bc36ae"
+    sha256 cellar: :any, x86_64_linux:      "b7e252873d3cd68429425c6eb66ed5bf968d697ae2891b84e8789cc088c9c99c"
   end
 
   depends_on "go" => :build

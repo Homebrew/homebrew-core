@@ -1,17 +1,17 @@
 class Io < Formula
   desc "Small prototype-based programming language"
-  homepage "http://iolanguage.com/"
-  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.12.07.tar.gz"
-  sha256 "b3c5cd35d03e8e8f571a421491055bcddce11ef055cf92cd836451b906934ffd"
+  homepage "https://iolanguage.org/"
+  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.12.24.tar.gz"
+  sha256 "9e589682d3817249ee75540efb4abf95b7d9dbf37109122bfea4ff3027c75c22"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "9645721ceed4aa7202030436c59790bda39e6931e4d238c7dd70fd5a3c174e85"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "397bba6f0fd648106b41320a0da234579b02bf910966c811f8329391a9a137f0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "397bba6f0fd648106b41320a0da234579b02bf910966c811f8329391a9a137f0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "397bba6f0fd648106b41320a0da234579b02bf910966c811f8329391a9a137f0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3aad723007048dbeed8180b4a15dae3bde3e13a6268c26aec25b318c1dbb93ee"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3aad723007048dbeed8180b4a15dae3bde3e13a6268c26aec25b318c1dbb93ee"
+    manifest_sha256 "3a5eaced87ac818eec1c08a678f937722e83b2be658b2619545ac3d9deec2d4e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fc44038567f2d3e43fba1b9946b34c09de277bf7c9aa48fded0d8e5ac8d2b11c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc44038567f2d3e43fba1b9946b34c09de277bf7c9aa48fded0d8e5ac8d2b11c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc44038567f2d3e43fba1b9946b34c09de277bf7c9aa48fded0d8e5ac8d2b11c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "26666efdb3bfed7ac04c59cca01a9693d7a815dac48c399563aa3c9278b4bf69"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "26666efdb3bfed7ac04c59cca01a9693d7a815dac48c399563aa3c9278b4bf69"
   end
 
   depends_on "lld" => :build
@@ -37,14 +37,6 @@ class Io < Formula
 
   def install
     resource("parson").stage buildpath/"deps/parson"
-
-    # IOASSERT returns an IoObject, not the UArray these two functions return.
-    inreplace "libs/iovm/source/IoObject.c", "IOASSERT(ISSEQ(seq), CSTRING(slotName));", <<~C.chomp
-      if (!ISSEQ(seq)) {
-          IoState_error_(IOSTATE, m, "Io Assertion '%s'", CSTRING(slotName));
-          return NULL;
-      }
-    C
 
     cc = %W[
       #{formula_opt_bin("llvm")}/clang

@@ -3,19 +3,18 @@ class Lexicon < Formula
 
   desc "Manipulate DNS records on various DNS providers in a standardized way"
   homepage "https://github.com/dns-lexicon/dns-lexicon"
-  url "https://files.pythonhosted.org/packages/df/2c/3f59d022b897477cbf2adcf15995609b5a9cd490a48cf032da64f85753bc/dns_lexicon-3.26.0.tar.gz"
-  sha256 "57d94f5d181fc30445b0428ddf548f750669f2002ae630410c17d5f425aa7be7"
+  url "https://files.pythonhosted.org/packages/bd/76/e3f72ab96911c0d3913ed5aa9a7194304c6d13cf490ff802a3c675e32cc6/dns_lexicon-3.28.0.tar.gz"
+  sha256 "ec772d0534ff719e1ffb580958b76ce25558df47ca18ee4a94d04e7e02fc82cc"
   license "MIT"
-  revision 2
   head "https://github.com/dns-lexicon/dns-lexicon.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d333d43bcb0fcf15f133d842beb3a2d376c4d59a256ec873b4f22569d03a7442"
-    sha256 cellar: :any, arm64_golden_gate: "32fedcc3d6c3a48b8af863c3dfdb468ada8234cb8bf74046f92edb1cb1fde10b"
-    sha256 cellar: :any, arm64_tahoe:       "91d0c16492e734a77ff0127c6c72f96fa9587a3229bfe62f973517d01693531d"
-    sha256 cellar: :any, arm64_sequoia:     "10d99bd8417a386712c9ce8d2064dbbd9111a6ab1000659c903e350957f9afc6"
-    sha256 cellar: :any, arm64_linux:       "f1449a15229cebf6be7671bba73d1365bd56e9b221ca69334ccdf44c76a12c9c"
-    sha256 cellar: :any, x86_64_linux:      "bdb746961eb84dcc7932846270bc796db15e32bb67f2021ef8ae1d122f969b53"
+    manifest_sha256 "4cfb8cf940834fd7835b5169605a3efaf2ec40c88ae5908c4b970b4db9a59d87"
+    sha256 cellar: :any, arm64_golden_gate: "5a7c2936795fbac91722c309773eb1b7b82953e914dbdb7b9112fc1de099b1ee"
+    sha256 cellar: :any, arm64_tahoe:       "40768482228c64d9d21590ce8b5c1c055e742d51042e15ffe8734ec2ba705859"
+    sha256 cellar: :any, arm64_sequoia:     "9974196919996be18b4c2e08c9086f087c12817e8bd328de998a9d43ba6cf120"
+    sha256 cellar: :any, arm64_linux:       "e99980d6e64b0ec87b5a270ecbbef178329c6f108d79134c832ed444c4d85e50"
+    sha256 cellar: :any, x86_64_linux:      "4b3c5a88a9be28c0a12b04dfaccfc51181ff79e94571299cf6fad047e15a81db"
   end
 
   depends_on "rust" => :build
@@ -61,13 +60,13 @@ class Lexicon < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/44/c7/818162a4f641b24c30e04075256817fd8f781da0b7da3fbb47c635bff433/boto3-1.44.19.tar.gz"
-    sha256 "34e1d0fd923c25435c95131e9c2da4bef1c937d2fe2655d59f200601ab53f3fd"
+    url "https://files.pythonhosted.org/packages/3a/94/f7e2a3f9fa00a4e25d2e7be96ae13748c354713e88646a3d53295d009742/boto3-1.44.23.tar.gz"
+    sha256 "9f0b1f57a34c8d134fd2ad8913c143c9e9ba472cbe32259ae0a19b0fe67b003e"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/05/05/5f8a00fb3304d9861944b087c360ea67539ea2515188e9bc5390653237ac/botocore-1.44.19.tar.gz"
-    sha256 "52d58a57c30c460fd167c6548327636cb1c9f03e99a0a9194827589d5e843a57"
+    url "https://files.pythonhosted.org/packages/7a/a0/ae8430c1282830e1e8dc23f34f56b15325389fec8ee0e975b44513c1b576/botocore-1.44.23.tar.gz"
+    sha256 "839b05f77d46b7c2fda003c7274ae55bc3751516ad6213b707abf1687c3a6f4b"
   end
 
   resource "charset-normalizer" do
@@ -76,8 +75,8 @@ class Lexicon < Formula
   end
 
   resource "circuitbreaker" do
-    url "https://files.pythonhosted.org/packages/df/ac/de7a92c4ed39cba31fe5ad9203b76a25ca67c530797f6bb420fff5f65ccb/circuitbreaker-2.1.3.tar.gz"
-    sha256 "1a4baee510f7bea3c91b194dcce7c07805fe96c4423ed5594b75af438531d084"
+    url "https://files.pythonhosted.org/packages/c9/8e/aa885632fcc762b236b66f99c129bb7ac2f9768d5c4b52d7ae8cfb766933/circuitbreaker-2.2.0.tar.gz"
+    sha256 "ad5309114688abcf19552c740cffc06808ddb801d73bb88109e33e1454a442e8"
   end
 
   resource "click" do
@@ -96,8 +95,8 @@ class Lexicon < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
-    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
+    url "https://files.pythonhosted.org/packages/95/a2/adc9a21c8f6de30a0851a76d169b1a46e0abf98decb4866fb23a8a742fd1/filelock-4.5.3.tar.gz"
+    sha256 "d61a1ef06e7eb38e07eff592fc365bbb57e1811fc3f916cd571518a1f2743f60"
   end
 
   resource "frozenlist" do
@@ -106,8 +105,8 @@ class Lexicon < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "isodate" do
@@ -146,13 +145,13 @@ class Lexicon < Formula
   end
 
   resource "oci" do
-    url "https://files.pythonhosted.org/packages/29/b6/89a4907d44ec55f53938480d11801ed9d1f58ce209b2d92687b73c405aea/oci-2.193.0.tar.gz"
-    sha256 "1cc6f08bee5a7a501e526d184b85d31c596e4ee49a1fbe6e22d07f98b88b626f"
+    url "https://files.pythonhosted.org/packages/f3/07/55052be2aa8d5a7349ef816c9f4910838bc9c4609e7bcf3a35635fd94c89/oci-2.194.0.tar.gz"
+    sha256 "309787eb324c24a5ddc35d67e29f116c7b66a7bc91bb6faac94682793e1c5016"
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
+    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
   end
 
   resource "prompt-toolkit" do
@@ -181,8 +180,8 @@ class Lexicon < Formula
   end
 
   resource "pyotp" do
-    url "https://files.pythonhosted.org/packages/8e/f9/6d951d8cd3545049a32cef991ab09a09e4e91126f2650627afc6cf45887a/pyotp-2.12.4.tar.gz"
-    sha256 "3ec3b8eca50dbd6d62318f12449ea27fb289c6f38dc4b9f69e2eaaee17b7e215"
+    url "https://files.pythonhosted.org/packages/8f/0d/ae97f995208666bcf3e2ff671fcdf857e9eecbaee07886dd7fc366f7b17c/pyotp-2.12.5.tar.gz"
+    sha256 "523736bbde58bfed2dc08876dbd58fceca051bf8f48ca553063b73f033cda54c"
   end
 
   resource "python-dateutil" do
@@ -246,13 +245,13 @@ class Lexicon < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
-    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
+    url "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz"
+    sha256 "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
   end
 
   resource "tencentcloud-sdk-python" do
-    url "https://files.pythonhosted.org/packages/48/49/aafcc979753fa05b4cfe464363e849cdf681a793db493b2589f48ef47361/tencentcloud_sdk_python-3.1.221.tar.gz"
-    sha256 "3dd9a8418d61b2063c27c969e29aa074e55c8f38f8db847fe64fbdb1e4399356"
+    url "https://files.pythonhosted.org/packages/17/58/94925b749e8104802102636bfb6c7b8780396c87147f058ec3c611168700/tencentcloud_sdk_python-3.1.226.tar.gz"
+    sha256 "a36355014f96ace578b02624ead270ba486882e393535e818885ce8b8e8d9954"
   end
 
   resource "tldextract" do
@@ -281,9 +280,11 @@ class Lexicon < Formula
   end
 
   resource "zeep" do
-    url "https://files.pythonhosted.org/packages/7e/c2/e06e5f177d818d0fc34fcbe2f98c175af2cba63b7d90f4bfcb6fe360d343/zeep-4.3.3.tar.gz"
-    sha256 "99d5059f92f721020998695fd9c85289ccb03ec5a2398ad49c6dbe43f19cfb94"
+    url "https://files.pythonhosted.org/packages/29/f6/55b38ac3955508662e112e9ae2cdf6b74c65f2a63a21f2aa9e7878b2b741/zeep-5.0.0.tar.gz"
+    sha256 "d8b0a97861dd59b1dc31c58b82a500b07a584e82f7668d5955d995f2527bc5b3"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

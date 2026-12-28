@@ -1,8 +1,8 @@
 class Armadillo < Formula
   desc "C++ linear algebra library"
   homepage "https://arma.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/arma/armadillo-15.8.0.tar.xz"
-  sha256 "84cba6695fa523a7bf9d46bd20d000c4d4f108fbdc15ba45c294d507f5def880"
+  url "https://downloads.sourceforge.net/project/arma/armadillo-15.8.1.tar.xz"
+  sha256 "16f3248cb9c6479ee99e0e7e8e50a1b2f9597b1a0a7190861a7552b8516263a2"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Armadillo < Formula
   end
 
   bottle do
-    manifest_sha256 "f490b879599355054696a5b0542489fc3abc89fa949b7c819555e002c67dd391"
-    sha256 cellar: :any, arm64_golden_gate: "8c498d9abbd41ec283841b81a21278a82f3be6629ed3f51e125b89deb0b404ec"
-    sha256 cellar: :any, arm64_tahoe:       "2365840d78427e6b65a6007bb2b16886eb73746a76f9c1ceceb07bcda88ef87b"
-    sha256 cellar: :any, arm64_sequoia:     "09ee08ae6547ab399669162bccbe0cc5c79f16164b3a5efebe88c824027517ca"
-    sha256 cellar: :any, arm64_linux:       "59ba759bbc145fe099919e117ed63f8e74752407a741932ebd347043a39d9abe"
-    sha256 cellar: :any, x86_64_linux:      "5425351e7dde11fe7502c6c56464b13a2bdb094791480b0373e69a93afe8f21f"
+    manifest_sha256 "fbe9b0608351ec59e827fc1d825d1e07db215d315c8a61f58756dd7fb95fe1b4"
+    sha256 cellar: :any, arm64_golden_gate: "528dba9cd7758b07e640e1e6ac8b0283c0b7e636986ed2dcc2ce2fda114a9043"
+    sha256 cellar: :any, arm64_tahoe:       "51faea78fa88e051cc0086748e7cc07c8ddc38211653c1ac833f8e879389674b"
+    sha256 cellar: :any, arm64_sequoia:     "afe5d772e788f3f32c74d62086307ba13b153c508ae087431958876d61cd0cb6"
+    sha256 cellar: :any, arm64_linux:       "01b665b25916b82dffff5802053d86464e6c1d95ca3f375082e689f46e3abc02"
+    sha256 cellar: :any, x86_64_linux:      "c7255fcc90fcbb72f341591ff40517a2db9d96c64903a4975120a962b81c78e5"
   end
 
   depends_on "cmake" => :build

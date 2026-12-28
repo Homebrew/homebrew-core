@@ -7,7 +7,7 @@ class Pict < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "903ba2022f21b73224d4b325f3a90694548bc3430afe7d803d4496679f5188b9"
+    manifest_sha256 "8c5a5b315624b909bf8fc3ca51557b7e6ece0b82b616fdbb79cabc52ca015585"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4be64e6dd5fb775cc3396d97bc1ee2270cfc767541e277c84e2af8ebb707fafc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1943785b6611e724bda4f429efa2ccaaef18a26850370d6712b933968478c4c7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa8ac4e122053ec2c71f8c2855cb4274835f9571152427650684364bc2f84855"
@@ -27,6 +27,8 @@ class Pict < Formula
     url "https://gist.githubusercontent.com/glsorre/9f67891c69c21cbf477c6cedff8ee910/raw/84ec65cf37e0a8df5428c6c607dbf397c2297e06/pict.txt"
     sha256 "ac5e3561f9c481d2dca9d88df75b58a80331b757a9d2632baaf3ec5c2e49ccec"
   end
+
+  deny_network_access!
 
   def install
     system "make"

@@ -1,8 +1,8 @@
 class Tirith < Formula
   desc "Detect terminal injection, homograph, and pipe-to-shell attacks"
   homepage "https://tirith.sh/"
-  url "https://github.com/sheeki03/tirith/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "bcde1306c0229dff305f9469ce1a47bc05f588342e77e901a6cfaa04e29a0ccb"
+  url "https://github.com/sheeki03/tirith/archive/refs/tags/v0.5.4.tar.gz"
+  sha256 "a5f11e1b012adf5ed1322201eb304ff0af4c7e7315e4c36fc0649d3450f2d68c"
   license "AGPL-3.0-only"
   compatibility_version 1
   head "https://github.com/sheeki03/tirith.git", branch: "main"
@@ -13,12 +13,12 @@ class Tirith < Formula
   end
 
   bottle do
-    manifest_sha256 "0426abc7f850545ea3e6242af37ee7f3a874c956554d880daa650d5bfa02c3e5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "deb0fd62298eee14703bf3386c56b7270c08736fe2127743c475523ce6ff677d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee5d9eff3a6d5479854173aa55f271ecaea697a5953470ef5d09969408f209e5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc9803643bc14e745e71d24f57226a7d10fc61e4f30e94f432e4d300641b387d"
-    sha256 cellar: :any,                 arm64_linux:       "153b7a640b263619693825d4107beae2e8c6cbeee6929b89b1710b9e44e8bc63"
-    sha256 cellar: :any,                 x86_64_linux:      "2ed67475675191c0fa4343cb0ecf8d9720281d3a1a411a9351ade676e9b95ece"
+    manifest_sha256 "adcdbd402de63e24e02d04ec8735e37e29b6374f341ab75b038303037cefb356"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "05b729d5a9e0374df75afd8541b70afbdd9b24d425855a7bea211f8550605e40"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b19350db7fa61ad16a29eb40b82a04525af1c00811345157e5b2956372c2c34"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd77d23e2d38f9a884c760975dd49f19b75914f363963a132af0f4e6791dfae2"
+    sha256 cellar: :any,                 arm64_linux:       "3654b880946dbd5d0c23ba2929c15d5c78c01181f588c8e42be1f77d2d4d98e3"
+    sha256 cellar: :any,                 x86_64_linux:      "c1a5ba9bbe8f54d19e8a7a9067d25a67a43fa6352cdd43157343f2e58405948e"
   end
 
   depends_on "rust" => :build

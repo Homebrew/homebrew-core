@@ -7,7 +7,7 @@ class BudgetTracker < Formula
   head "https://github.com/Feromond/budget-tracker-tui.git", branch: "main"
 
   bottle do
-    manifest_sha256 "79642a6974c9cdc3ad8fc6706facb15369c9546d0c8995eb4578119cafe2028e"
+    manifest_sha256 "c55de36b148b548b0b2a1bb7c8f3ed45e6dd187917dfd39138b1ee0c510ccef0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e6a5564d3a58f9dd01b4f96837b3b482f9beff6a3b38f4d40802f8a781cf2af"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8ebb32eed3c535e517cd372e8aeb2deae78260e5ebeacf7bc278f98509cb873"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae3913b6e167a0cc6119df9e60f19756e8fce999d84dd67aaa804a7996c80e9d"

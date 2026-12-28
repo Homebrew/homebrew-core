@@ -34,7 +34,7 @@ class Launch4j < Formula
   depends_on :macos
   depends_on "openjdk"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "ant", "compile"

@@ -6,7 +6,7 @@ class IcebergCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "2a9e6be72e19883807303a8183fe2aea81635970b2b631c4c82281b004c8b83e"
+    manifest_sha256 "4d325ca7c1e53ffc1f198d7b8ed7a2f717ffed808a9338c68ebaff8a69653f8e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92e05be721ef818f0abbcdbdf798ce910fb0997597265293452aef053de5ad8d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92e05be721ef818f0abbcdbdf798ce910fb0997597265293452aef053de5ad8d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "92e05be721ef818f0abbcdbdf798ce910fb0997597265293452aef053de5ad8d"

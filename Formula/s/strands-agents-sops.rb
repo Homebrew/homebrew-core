@@ -10,7 +10,7 @@ class StrandsAgentsSops < Formula
   head "https://github.com/strands-agents/agent-sop.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2a9c78c9e6927433ea8d93b44c0853e0d87f60c5fca9fd105b85c4af778992b3"
+    manifest_sha256 "515ae7d259cda81d93adc80b47ffff28ae8b4108d18a918bb8dc98ef7885ada9"
     sha256 cellar: :any_skip_relocation, all: "0b8434e600febb9752fc5b0ddcbc9427cea5eca26ca1a45006c74b73751ffa5e"
   end
 
@@ -116,6 +116,8 @@ class StrandsAgentsSops < Formula
     url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
     sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

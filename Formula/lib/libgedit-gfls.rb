@@ -8,7 +8,7 @@ class LibgeditGfls < Formula
   head "https://gitlab.gnome.org/World/gedit/libgedit-gfls.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4d3a2dcbc814b1cea4595971363cf20748a01a528df556bb3fb1ba465e4121f2"
+    manifest_sha256 "9dae52b92cbef47f25d16a03330a39d61f97bab906b982a31a7e5ddef644c65a"
     sha256 cellar: :any, arm64_golden_gate: "1f62a8e5f034323de4753bd4d8733210ff366627daf4f35ea7626c0235562341"
     sha256 cellar: :any, arm64_tahoe:       "f4b649cfa9170e976cf5d26c4600f451ed5a8d89a71fe5734faba242f88971ea"
     sha256 cellar: :any, arm64_sequoia:     "11c84911ddfe33c23ec3ffefab87f17bc67639c049d1ce80b62d417c1e564902"

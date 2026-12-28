@@ -1,23 +1,26 @@
 class Kanata < Formula
   desc "Cross-platform software keyboard remapper for Linux, macOS and Windows"
   homepage "https://github.com/jtroo/kanata"
-  url "https://github.com/jtroo/kanata/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "7081073d1d22fe4e404cf8e7d1dfa3f72562fb2d96538367c07f64877dcbf87a"
+  url "https://github.com/jtroo/kanata/archive/refs/tags/v1.13.0.tar.gz"
+  sha256 "d5545d186acdf640bb28fded0f178f42897bdd86ee050ce9c0794cec8a8367be"
   license "LGPL-3.0-only"
   head "https://github.com/jtroo/kanata.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0e1e6bd91d5d331b5109939b9d4cc3f66b06c6d32bd2230ce018494563fae046"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30481e8ec85d62e39ff162de267f00eda6419914cfb13f6d387c7199a6e4181a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae04c41b6513e95f6af3a314c8eff4c1350f6b3277325a4e3009c52f7a779bf9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93140a2725b06daeed151c8d47aa77c5db2b083b70081437015160ce3aeffc74"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7408702c3e805859bd7781dceffe8977860197ac5c1dcf8d5f87f5a8fcddaca4"
-    sha256 cellar: :any_skip_relocation, sonoma:            "2f8d6f9e8f5fd7d434968a5c24c1039089297a6c7072f372270afa5e1060cc4e"
-    sha256 cellar: :any,                 arm64_linux:       "c1e3f33114e33735271c47df820293dcc9d4930f8c2bab848bcb090698881432"
-    sha256 cellar: :any,                 x86_64_linux:      "50893ea6f72657b9ba4da720b43683d5d885a6e1d68644d03091352d70ee7d66"
+    manifest_sha256 "2e8777dbb2e6d217245924d92484f14f81bb4029da436e202e73b81629de3487"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "94597cf8c2a0fd8f822f0adeb1d42641654cc9e59e233d58d45dc47d60ea4ad7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0e545e24bed54b5876888ec711a6daa7d190809c380bd9c58b1b55e353ed45ee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d49c102f416e052c0844c380f6a9a3468c631f63a02f7e9c70ca67592da2ba4"
+    sha256 cellar: :any,                 arm64_linux:       "1863e50dd22093bdafa118e1c4fea86655277bc46e0c16ab8ff81237b562c68c"
+    sha256 cellar: :any,                 x86_64_linux:      "626a7f35f0a745d5b9bfd2c7c32455ca8072757a264b35b14699e0fa056c5f33"
   end
 
   depends_on "rust" => :build
+
+  on_linux do
+    depends_on "pkgconf" => :build
+    depends_on "systemd" # for libudev
+  end
 
   deny_network_access!
 

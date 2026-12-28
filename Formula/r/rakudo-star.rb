@@ -11,7 +11,7 @@ class RakudoStar < Formula
   end
 
   bottle do
-    manifest_sha256 "e531ad570b0224795a7d546d145c2ffd5d582bc39316da39f13fa6a21e5fabd8"
+    manifest_sha256 "7cc49609abc7957d1ea50051a35815bcc4074f3eb437269996cf88ac02565784"
     sha256 arm64_golden_gate: "52830b43b5ea24c92b4cfa09485e210da95282c4c6a3ab5e6b2f353cc8019895"
     sha256 arm64_tahoe:       "8ec9dec07bb4c270c8c0256ed7b502c3c008aa21323d1197009488291e329d70"
     sha256 arm64_sequoia:     "075539a36b060c32aa1f599c1bc736900ef434b68025a24291a697099a50fbbd"
@@ -42,10 +42,21 @@ class RakudoStar < Formula
 
   skip_clean "share/perl6/vendor/short"
 
+  # TODO: Remove resource when module is fixed upstream, https://github.com/rakudo/star/pull/231
+  resource "NativeHelpers::Blob" do
+    url "https://github.com/raku-community-modules/NativeHelpers-Blob/archive/refs/tags/0.1.13.tar.gz"
+    sha256 "037ca94630b54c52fe9194fe8175985142f658085d29fb26ebd89e8199488df1"
+  end
+
   # Allow adding arguments via inreplace to unbundle libraries in MoarVM
   patch :DATA
 
+  deny_network_access!
+
   def install
+    rm_r("src/rakudo-star-modules/NativeHelpers-Blob")
+    resource("NativeHelpers::Blob").stage("src/rakudo-star-modules/NativeHelpers-Blob")
+
     # Unbundle libraries in MoarVM
     moarvm_3rdparty = buildpath.glob("src/moarvm-*/MoarVM-*/3rdparty").first
     %w[dyncall libatomicops libtommath mimalloc].each { |dir| rm_r(moarvm_3rdparty/dir) }

@@ -11,7 +11,7 @@ class SwaggerCodegenAT2 < Formula
   end
 
   bottle do
-    manifest_sha256 "0da9eb5977c193c858f1c9ebc6fe2f70387e2d82b4efde7b10a43558ddee65d4"
+    manifest_sha256 "7ff20c27ad144bd1f6458246117c9babfb26e49819986068ef4a69af2503be58"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "91aa9dbc21a2dab807b50cbf3ae2dadcb92d9e53a2a0a0cc216ced18376d32ef"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91aa9dbc21a2dab807b50cbf3ae2dadcb92d9e53a2a0a0cc216ced18376d32ef"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "91aa9dbc21a2dab807b50cbf3ae2dadcb92d9e53a2a0a0cc216ced18376d32ef"
@@ -24,6 +24,13 @@ class SwaggerCodegenAT2 < Formula
   depends_on "maven" => :build
   depends_on "openjdk@21"
 
+  deny_network_access!
+
+  def fetch
+    ENV["JAVA_HOME"] = Language::Java.java_home("21")
+    system "mvn", "dependency:go-offline", "-pl", "modules/swagger-codegen-cli", "-am"
+  end
+
   def install
     # Need to set JAVA_HOME manually since maven overrides 1.8 with 1.7+
     java_version = "21"
@@ -31,7 +38,7 @@ class SwaggerCodegenAT2 < Formula
 
     # Only build the CLI: the `swagger-generator` webapp fetches a since-renamed `swagger-ui` branch at build
     # time, and the tests need a JVM attach socket that the build sandbox denies
-    system "mvn", "clean", "package", "-DskipTests", "-pl", "modules/swagger-codegen-cli", "-am"
+    system "mvn", "clean", "package", "-DskipTests", "-pl", "modules/swagger-codegen-cli", "-am", "--offline"
     libexec.install "modules/swagger-codegen-cli/target/swagger-codegen-cli.jar"
     bin.write_jar_script(libexec/"swagger-codegen-cli.jar", "swagger-codegen", java_version:)
   end

@@ -9,7 +9,7 @@ class OpentimestampsClient < Formula
   head "https://github.com/opentimestamps/opentimestamps-client.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8cfdbc26172cee685af3974059972bc1234f4385a64969aa5d322a84b17eac32"
+    manifest_sha256 "0465374af7b690cc0ea5192fe5ba563b1a227af88c304b9302c817708b0c855f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3dd60a953f8a5f63ee98b8bb6784c2bf17a44a7dc199f48a03f1d71876b007db"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7346c8ce085d1a05358ab09517df516bd57de3db3863a371c9ddeded1cec0c7b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8449fa8d7cc6e201e2e28a0fd8871c2da2dabbeb3a47507d23a5b7488c934646"
@@ -61,6 +61,8 @@ class OpentimestampsClient < Formula
     url "https://files.pythonhosted.org/packages/1f/ea/49c993d6dfdd7338c9b1000a0f36817ed7ec84577ae2e52f890d1a4ff909/smmap-5.0.3.tar.gz"
     sha256 "4d9debb8b99007ae47165abc08670bd74cb74b5227dda7f643eccc4e9eb5642c"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

@@ -1,8 +1,8 @@
 class Solana < Formula
   desc "Web-Scale Blockchain for decentralized apps and marketplaces"
   homepage "https://www.anza.xyz/"
-  url "https://github.com/anza-xyz/agave/archive/refs/tags/v4.5.0.tar.gz"
-  sha256 "bb8ff00a9cc702dac30d3bad968624257a15adfd4e0bd40907900bc6300d75d6"
+  url "https://github.com/anza-xyz/agave/archive/refs/tags/v4.5.2.tar.gz"
+  sha256 "39bf0a159058b645f56ccf100cc85cda70fff67f646f5b479a2531abe0314f0b"
   license "Apache-2.0"
   version_scheme 1
 
@@ -12,12 +12,12 @@ class Solana < Formula
   end
 
   bottle do
-    manifest_sha256 "321c2c2999b1710e02ca9eed7690ea9580de72728c5deef48eb241a5f1c53be4"
-    sha256 cellar: :any, arm64_golden_gate: "06a3c129812849b0c1f40fe7936a36e1ce7bca642357b905d2602ec5325749f4"
-    sha256 cellar: :any, arm64_tahoe:       "8c98c316fd9d0b843895dd891282eabb366e52d65b162510ed7e9357d9a4c72f"
-    sha256 cellar: :any, arm64_sequoia:     "220821e67ce757f62669c623d7cab634ba70af0f2507e61351cc77e2e2d2e56e"
-    sha256 cellar: :any, arm64_linux:       "ef78785cd17abbf263375c6b83d0a8d726d1fe4f167948a9665647cee326813f"
-    sha256 cellar: :any, x86_64_linux:      "7f8bb94e40a467a0218d929162cbbceffbe67757a006765be840d24b3da5bf0e"
+    manifest_sha256 "c6a4e96a83115318c7a8a569346cb6ae5f333b45265e46715103d5ef55d9a797"
+    sha256 cellar: :any, arm64_golden_gate: "ffb638a1fd20d496890f7cd693a7076c74ee1cc729a0d682f8b1e58e54c00fde"
+    sha256 cellar: :any, arm64_tahoe:       "17e11a6bd442b9e95bcdb802d30a795623e6728858b894c7e83f8811adb8ece5"
+    sha256 cellar: :any, arm64_sequoia:     "676edfa5082a7ab9b71896eb5002a0e5fbdb4401318ac00162260b3baae81bfa"
+    sha256 cellar: :any, arm64_linux:       "bc92940956c6cb9b0786f1b9b84c730cf2e380a9e176def32eb2da894e6a52e2"
+    sha256 cellar: :any, x86_64_linux:      "a95f37d6f491400155f34fd2dba1403cbd406a8213c9eb74e4cdf0b5a632f54a"
   end
 
   depends_on "llvm" => :build # for libclang
@@ -27,6 +27,12 @@ class Solana < Formula
   depends_on "openssl@4"
 
   uses_from_macos "bzip2"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     # Work around librocksdb-sys build failure with Apple libclang, "Library not loaded: @rpath/libclang.dylib"
@@ -43,10 +49,7 @@ class Solana < Formula
       validator
       watchtower
     ]
-    bins_dcou = %w[
-      ledger-tool
-    ]
-    (bins + bins_dcou).each do |bin|
+    bins.each do |bin|
       system "cargo", "install", "--no-default-features", *std_cargo_args(path: bin)
     end
 

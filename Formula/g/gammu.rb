@@ -23,6 +23,8 @@ class Gammu < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DBASH_COMPLETION_COMPLETIONSDIR=#{bash_completion}

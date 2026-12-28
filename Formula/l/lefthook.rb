@@ -1,20 +1,20 @@
 class Lefthook < Formula
   desc "Fast and powerful Git hooks manager for any type of projects"
   homepage "https://github.com/evilmartians/lefthook"
-  url "https://github.com/evilmartians/lefthook/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "bf5d73e74d0e6fdfe0590581f90c98eee5510960db1151221317fccbe8e8e267"
+  url "https://github.com/evilmartians/lefthook/archive/refs/tags/v2.3.3.tar.gz"
+  sha256 "e5dfe418bcacd852bdeb2f2b77a550650043c18f20232d4d192e3c7c3d982173"
   license "MIT"
   head "https://github.com/evilmartians/lefthook.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "e1086576d36bd58cecdd9156dc5c30b13d7e64d05ff101969adf7c4e8e9c09a6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6928b04250b419034090ca405af1fb13c8b74207b0063f1515d925794bcf93c6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6928b04250b419034090ca405af1fb13c8b74207b0063f1515d925794bcf93c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6928b04250b419034090ca405af1fb13c8b74207b0063f1515d925794bcf93c6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0f09da0f80a4ef3fb6493b999da65e70267a80a498f34f58ae6a779e4a621ea4"
-    sha256 cellar: :any,                 x86_64_linux:      "f5a5ee0755aad4dc67cba5cdca11bb67d2a70598f3f39b07a298373c349b89f9"
+    manifest_sha256 "19bacdfe6c498f0fcdbde3b815516cc17b2737c325e8623a8c8f55a73ff8e1e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "055743570183506529c1bb42762b9f2d6558b6c25370eb7936e1bcaaf7e1b22b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "055743570183506529c1bb42762b9f2d6558b6c25370eb7936e1bcaaf7e1b22b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "055743570183506529c1bb42762b9f2d6558b6c25370eb7936e1bcaaf7e1b22b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "11ca98107e7820c04d3591538a5d5b0fe8f1f8066ed723bace31037beb070103"
+    sha256 cellar: :any,                 x86_64_linux:      "1fac255a87498eca9d835ad62daa06b486d00081bf1324e2cbe2a92e2cfc853c"
   end
 
   depends_on "go" => :build

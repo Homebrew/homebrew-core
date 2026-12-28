@@ -7,7 +7,7 @@ class Kubelogin < Formula
   head "https://github.com/int128/kubelogin.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2136a215abb64a57008a382780a234bc39ec96afdb11222e69b5f8eda5d6759b"
+    manifest_sha256 "c74582aa144614b239ce5a231c5793683ff3cf3d7d720ca5693b5a573eb76c92"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e3df0b24e35f46fb69ab5a36b3f58391c5ec6ab3431c5651c70d2a188e1acb07"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3df0b24e35f46fb69ab5a36b3f58391c5ec6ab3431c5651c70d2a188e1acb07"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3df0b24e35f46fb69ab5a36b3f58391c5ec6ab3431c5651c70d2a188e1acb07"

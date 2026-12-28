@@ -7,7 +7,7 @@ class GruntCompletion < Formula
   head "https://github.com/gruntjs/grunt-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0c92102d9fef93b9c004f76a2b74b55a1fadd510c149d672705c1b689980863b"
+    manifest_sha256 "b87ed63fd010de02ade46ff4738b0a9b30751543d44df56fd16c53583d40c591"
     sha256 cellar: :any_skip_relocation, all: "4b46d9b78c7353cfdc7dcea3a0009d9799ac6281b32484fca512db71258a23e5"
   end
 

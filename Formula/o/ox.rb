@@ -1,22 +1,18 @@
 class Ox < Formula
   desc "Independent Rust text editor that runs in your terminal"
   homepage "https://github.com/curlpipe/ox"
-  url "https://github.com/curlpipe/ox/archive/refs/tags/0.7.7.tar.gz"
-  sha256 "9dc869836e92beb5806739da25bf929b45bbb4173a6bffac31b762fcece74a0a"
+  url "https://github.com/curlpipe/ox/archive/refs/tags/0.8.0.tar.gz"
+  sha256 "9bceb5c480b8768c268dc191bfa278b875815c1a6fcd3bc7c29a65becbbfb033"
   license "GPL-2.0-only"
   head "https://github.com/curlpipe/ox.git", branch: "master"
 
   bottle do
-    manifest_sha256 "006de565eb7afaa8246c096ec9119d05ddeadc704b41f8778f56d11569779685"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4faae95d037bdd6650b700eafaf2917c4e468e185bca0c5f93596b9b94a19c6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a82610add3dfd5db1da081200dc059858b37fce50d927b991f3c6c66a113279"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f9eb95e6a465fefc00454f9f2df68ca87ef65122639b18f8b65b2ebbf8b5240"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "23832d0a48c0c8362ec6e5794f03aae01781ded51f96f7d8266365ec24c9a3ba"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "dc6871adc3a09c2ba19334b0fdcaae54ea1eae9d6631763577a613d025385379"
-    sha256 cellar: :any_skip_relocation, sonoma:            "c468c1a3b8020dcc6a5eed5e715c64ed474501016fa48d205a1aa0e8fadadb32"
-    sha256 cellar: :any_skip_relocation, ventura:           "9fd801439a60c7ce8bbcaa72b7c2f69c5fc7d25f58fe392677f07aab9a7ab6c0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "31fb3bc58c5857cc0aadcef6a5601cc0b4b7bb7ea2fd47b5ca12d3739d044859"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f56fa97255719ee87aebf29c4ba0b7afdc917e399dd6dcc3788e088699136de9"
+    manifest_sha256 "40f4d44d2e5647c941d4897be4cf39319d9b8518af8006aa0e416fabb745de80"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dff8ef5b87211d4e6348b63d774e3bb499e3628bb6b344569676fbcf773dcc0b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2bbb2706a5a88bc49a1035df8210e68a67c862741fc23b617b154a2f60706c95"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "41678b7c025a772829725dd68f35c70a0f8c4909db8978f4d0cbb938bf0e94da"
+    sha256 cellar: :any,                 arm64_linux:       "e629a9ed0ad11a616a8b0518d871867221237f955808bf468f6393f3f6f63d7c"
+    sha256 cellar: :any,                 x86_64_linux:      "84b37de4c91d7f1b2f0d7a60e4d8ba8a9e2b0b1464eed6636e36a70295a4e4fb"
   end
 
   depends_on "rust" => :build

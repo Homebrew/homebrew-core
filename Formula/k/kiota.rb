@@ -1,18 +1,18 @@
 class Kiota < Formula
   desc "OpenAPI based HTTP Client code generator"
   homepage "https://aka.ms/kiota/docs"
-  url "https://github.com/microsoft/kiota/archive/refs/tags/v1.39.0.tar.gz"
-  sha256 "0008e9ffda62e2b962114c800867b0fb7f082706906956862a3fb48e4464bf2d"
+  url "https://github.com/microsoft/kiota/archive/refs/tags/v1.40.0.tar.gz"
+  sha256 "f66c645d71beb41ce356c89ada280a575919cdfa98003188498bb30b8c92d02f"
   license "MIT"
   head "https://github.com/microsoft/kiota.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5321c953b9babc89351bdc5ba1b7eaad85cf44b1308ec0ab8c810a2cac643df5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f72d740f329b5b9e1a164a7b323b7e581d9b0b677f45bc4e7a627279fa5255b8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70cfa68191e80ff4af14e8140be4bdd610105a29569a8fea30ff57d676d54e7e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "38604c4cc67778a9392c97a5d675812a2738805949225e6a74a31dbbb551f54c"
-    sha256 cellar: :any,                 arm64_linux:       "a35a167b17eff4419cbf8642efcbb2480dfad7578dba40e72eaac8b13551ab72"
-    sha256 cellar: :any,                 x86_64_linux:      "2c23bd5b0b248b1734a4810d06d094645ced2f13ad76e5ce5d54cfd6e352539b"
+    manifest_sha256 "658c646a9ea5f9b1c58098c46a17850b6c1fcbf46ef4fae7acfbe73c2dc14fca"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f0d813c0a8b7c911d34606cd7854a4ad39bedd453f4a4ab742a5a4b6eab91dd9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61a356acc30cd004f5fb0161f82a87d13e55d2086d51be12398a6493b36b298f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d151aa392b1ffeedf9eae34ae2063ebe939a68a994d1cc02fa133baa430c9370"
+    sha256 cellar: :any,                 arm64_linux:       "26374888c9d5b4f7aef5457ef966df85af292823af1fbc102d87200a8183cebe"
+    sha256 cellar: :any,                 x86_64_linux:      "0ff007b3983b12072a6636787de2573c50d8ea6b8f2711a4bbfb559c2c14733a"
   end
 
   depends_on "dotnet@10"

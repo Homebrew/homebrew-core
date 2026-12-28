@@ -1,8 +1,8 @@
 class Pixivbiu < Formula
   desc "Pixiv client. Easy to search, browse, and download artworks"
-  homepage "https://github.com/txperl/PixivBiu"
-  url "https://github.com/txperl/PixivBiu/archive/refs/tags/v3.2.1.tar.gz"
-  sha256 "1cfa15e33ac15e716d36bd1760d833ec484f5dafd61c9c507dcb3764226380c1"
+  homepage "https://biu.tls.moe/"
+  url "https://github.com/txperl/PixivBiu/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "39b94d02fb434c8bd8372faa70cad0cf166ddea54f538734b6bca01e5e6dd44f"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Pixivbiu < Formula
   end
 
   bottle do
-    manifest_sha256 "e3d05ff67fb3b8acef2fce5470d436d05eafb5456f3720d85f5a536042d867e2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28291a6468920d2ae96486dd7f19c980227fcee90e02fbc2002bb920f46935b0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "23f7fb7ad1a4542e6960ff682e41c21b18efd80901922638f7c07ac44e2c6c5c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d7fbab257eb47f015792d154119bfd7e85f3c2f50c758f8b80dbfadd76e04e72"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "64a5de43828c15dbed13fc1294d7b5fa4c8c78d1954118bf5c66c3b2b6dff3bb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b42259e063da2545f6aa2392c2514696a065f623ed11a728b4b7a5676acb3db7"
+    manifest_sha256 "ebfec96995a1bf04fbd8cdd2d51c771530aab19d652e089c971bdee752702ad4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9130855c2181428d39e898140d6c9e1ce19b5f5acb770afee7a0e3cf414201bd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2be20502b80005f9f903998721c2f39fcf5d6b38c5262f6eeec69249fca76dc3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2c63503670554fbe0444b943bc2bac4719f4a7c0bada3152c923f7586563cb4d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a3603e9c8df57b24ad030d6c59de1f2babdd2034cb5056e775b56134c08d82f0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "00a441f45983ce7ac6dbdeb1ed01728ed3c4a63eb59055b0125ef98e3a12a881"
   end
 
   depends_on "bun" => :build

@@ -1,10 +1,21 @@
 class Clog < Formula
   desc "Colorized pattern-matching log tail utility"
   homepage "https://gothenburgbitfactory.org/clog/docs/"
-  url "https://github.com/GothenburgBitFactory/clog/releases/download/v1.3.0/clog-1.3.0.tar.gz"
-  sha256 "fed44a8d398790ab0cf426c1b006e7246e20f3fcd56c0ec4132d24b05d5d2018"
   license "MIT"
   head "https://github.com/GothenburgBitFactory/clog.git", branch: "master"
+
+  stable do
+    url "https://github.com/GothenburgBitFactory/clog/releases/download/v1.3.0/clog-1.3.0.tar.gz"
+    sha256 "fed44a8d398790ab0cf426c1b006e7246e20f3fcd56c0ec4132d24b05d5d2018"
+
+    # Apply Debian patch to fix build with newer GCC until next release
+    # https://github.com/GothenburgBitFactory/libshared/commit/bde76fb717c8e56e5859472ba1e890abc5b94e63
+    patch do
+      url "https://sources.debian.org/data/main/c/clog/1.3.0%2Bdfsg-1/debian/patches/json2_cstdint_ftbfs.patch"
+      sha256 "83515c3441aeeccfc19c8400578214d2c457b0fc71bef9797244c171a466c5b8"
+      type :unofficial
+    end
+  end
 
   livecheck do
     url "https://gothenburgbitfactory.org"
@@ -12,7 +23,7 @@ class Clog < Formula
   end
 
   bottle do
-    manifest_sha256 "a33223fe60377731edc969760496554598298b5af2d8c2c4d6ed2e1c8aafc83f"
+    manifest_sha256 "aa9d352d03d3e813869e574fc6cd67ea37f08d7a17f35db809fd9ea25a41f4c0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17ddef896f3cfc3f375b4b483eb666f488751a14835047e3c013a74691607a78"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c14c0f289d7f795ec4a4cf88ded115bbd95cbe14d1d2da796fc8e2cfd7b63090"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "324768db7056ee6258ee9bc6a19b15e325061e637a4074201e299f110979f81b"
@@ -29,6 +40,8 @@ class Clog < Formula
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Workaround for CMake 4 compatibility

@@ -1,8 +1,8 @@
 class Bqlog < Formula
   desc "Cross-language logging library"
   homepage "https://github.com/Tencent/BqLog"
-  url "https://github.com/Tencent/BqLog/archive/refs/tags/Release_2.8.4.tar.gz"
-  sha256 "2943bc9208756f717f886d69831f266b498b75c0f8be7b5203060243e16181ab"
+  url "https://github.com/Tencent/BqLog/archive/refs/tags/Release_2.8.5.tar.gz"
+  sha256 "e3f615f803454b75029034f414fce71d1f3150c9f41a292a4e0fb7637a2370ef"
   license "Apache-2.0"
   head "https://github.com/Tencent/BqLog.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Bqlog < Formula
   end
 
   bottle do
-    manifest_sha256 "f2fbf22d95065dd1f098e4d762aee2bba17398dd2a352139ec119affb70a1e28"
-    sha256 cellar: :any, arm64_golden_gate: "35bee8b316b128c5856f3f5d2c4f967e2de34361182d04f9f9562262bff47a78"
-    sha256 cellar: :any, arm64_tahoe:       "068ad1bf05b2c36def7f012fa0111a5f976538946366c7f4235b42069f253e45"
-    sha256 cellar: :any, arm64_sequoia:     "803d7c9f5081a55ef56408fa18a27b51af9c0b6ac614cdbff785eacd7d679bcf"
-    sha256 cellar: :any, arm64_linux:       "506a5c91d581f83952eb7e1b243684be94ff1deee26b7a7319a8887f98ff6916"
-    sha256 cellar: :any, x86_64_linux:      "a1b147b50f69c1f66861dd549b58e03972180f7333ea9e72f11741b15adf1625"
+    manifest_sha256 "3ac29ce458e8f01ea0689826af2b3071c02a188a9362feed786f40c76d7b2c62"
+    sha256 cellar: :any, arm64_golden_gate: "5a4cf0373868bf9c3b0ffdd89dc3b6a500c5d0e4ef22213e657930586bcdaf4d"
+    sha256 cellar: :any, arm64_tahoe:       "368662cf88e23e436d3edf9e464f4d602a1c1ae21ecdf6d291deae5617036cf5"
+    sha256 cellar: :any, arm64_sequoia:     "382a9ea9632f3f7cb0bc8984bc31ef80ca5bdf4e5cc95743c4a5ec52e411b6e5"
+    sha256 cellar: :any, arm64_linux:       "389591cfddcf0ca6f4dd6cf26fafe4a6f67b6cb233976707eca1a7fca32eb362"
+    sha256 cellar: :any, x86_64_linux:      "d7530f64559dc7d8293d3515c462146ec6edb3b0a75ccfe1470a8c7315c9d55e"
   end
 
   depends_on "cmake" => :build

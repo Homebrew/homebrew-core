@@ -7,7 +7,7 @@ class Wrkflw < Formula
   head "https://github.com/bahdotsh/wrkflw.git", branch: "main"
 
   bottle do
-    manifest_sha256 "50c1d20f2b49919c241d3ad7f853e2fa9fa7d980606a7e72c2c71273ca0aeab2"
+    manifest_sha256 "5835de28d78a430d7cf02fbaa16c6e911a0858e1214f74fdb5c20fbc359e82ba"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c5bc14783d275b38725e0ba27effd1be2361127d23360cf77af43587fc73d16"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "393f0310cff8ee862ab8efcb9d9429661a103151f128d65abbf8358d39df8a94"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d6b71ed1ecd8eab78754f2b0881383e457c96dfdf67e4083e2c2cac96b2b0e14"

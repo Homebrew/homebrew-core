@@ -1,18 +1,14 @@
 class Pakchois < Formula
   desc "PKCS #11 wrapper library"
-  homepage "https://www.manyfish.co.uk/pakchois/"
+  homepage "https://github.com/notroj/pakchois"
   url "https://www.manyfish.co.uk/pakchois/pakchois-0.4.tar.gz"
+  mirror "https://cdn.netbsd.org/pub/pkgsrc/distfiles/pakchois-0.4.tar.gz"
   sha256 "d73dc5f235fe98e4d1e8c904f40df1cf8af93204769b97dbb7ef7a4b5b958b9a"
   license "GPL-2.0-or-later"
 
-  livecheck do
-    url :homepage
-    regex(/href=.*?pakchois[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
-
   bottle do
     rebuild 3
-    manifest_sha256 "f006cc48b92c6a3054dc5dda4c82c6e7fd44ed08983a2b9d26a2c416130d358c"
+    manifest_sha256 "ba871a11eac94aa1950ea68cf8e54a1b31f4e97a60f6f64943b3495150d4e7fe"
     sha256                               arm64_golden_gate: "31258925794e12fc7b1cd5d1d36e901201573820fe34ad7e7b4d0044a6238da0"
     sha256                               arm64_tahoe:       "7f225dfdf9d1ac84b9bbd38a83157664f5b03b6951a09b9888b8b67ab586ae59"
     sha256                               arm64_sequoia:     "9634938ed93d02adaa5e477a29ee2f128d058f63cfbbe9c460ead07b53ac23d1"
@@ -27,6 +23,12 @@ class Pakchois < Formula
     sha256                               arm64_linux:       "f1d80aa63347835060c9d57d93c36226dc116d3c4b573e3db74128a86e4bfc1b"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "e9e96d8cef014042091db67065c8b02439cba4cfd381ca7651bc721ec120ad4a"
   end
+
+  # Homepage is dead, GitHub last activity was in 2011
+  deprecate! date: "2026-12-14", because: :unmaintained
+  disable! date: "2027-06-14", because: :unmaintained
+
+  deny_network_access!
 
   def install
     # Fix flat namespace usage

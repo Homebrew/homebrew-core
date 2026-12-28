@@ -9,7 +9,7 @@ class PassGitHelper < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "a87367907396c06edb75d89e32e6aa7a8e2316d7b27704d8c2d0922467b5423d"
+    manifest_sha256 "7af2ed893d733928a929afecab3999b954eb93e9b7013231937410da2382f3cb"
     sha256 cellar: :any_skip_relocation, all: "1ef9f0971b8205ff9d3da1b5b9eadd9026bf5f25d267bd98bf87788b41f35d82"
   end
 
@@ -24,6 +24,8 @@ class PassGitHelper < Formula
     url "https://files.pythonhosted.org/packages/b0/25/7998cd2dec731acbd438fbf91bc619603fc5188de0a9a17699a781840452/pyxdg-0.28.tar.gz"
     sha256 "3267bb3074e934df202af2ee0868575484108581e6f3cb006af1da35395e88b4"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

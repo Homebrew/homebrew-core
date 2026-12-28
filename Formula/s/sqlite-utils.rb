@@ -3,14 +3,14 @@ class SqliteUtils < Formula
 
   desc "CLI utility for manipulating SQLite databases"
   homepage "https://sqlite-utils.datasette.io/"
-  url "https://files.pythonhosted.org/packages/ca/02/e627be6718f4fe6afc16c803d76efd2cddee47d8a929ca6ba244d8f98427/sqlite_utils-4.2.2.tar.gz"
-  sha256 "5c54dc4d77260b44e8d0ccf4461c321c40ca1451dd6b6a63398ed058722aff13"
+  url "https://files.pythonhosted.org/packages/00/92/f6d3f6878463ec5994836c43f4475d5b7c4959c1070c9cde018facdc0783/sqlite_utils-4.4.tar.gz"
+  sha256 "4c62aae2e8d491080157172dbb3cb57988d7b547f3b1a8be4b72bb646af9c2fa"
   license "Apache-2.0"
   head "https://github.com/simonw/sqlite-utils.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ae7e0b1c877889b52b314ea92d8ee183e5bb40a87a084a11a3d3f9f1ce5db34e"
-    sha256 cellar: :any_skip_relocation, all: "8739e7e35175ef4d116240e58eda290781a9163f8f8a7c31bc931a2a1543b018"
+    manifest_sha256 "2830149a62405413aefaa493f023a3242cd5120e4e151f41394ea56016aaec6f"
+    sha256 cellar: :any_skip_relocation, all: "672ffbd3437e8a3b0bba451654fe6565cc4b6caf938c0b58a6d37fa1e9d6be42"
   end
 
   depends_on "python@3.15"
@@ -49,6 +49,8 @@ class SqliteUtils < Formula
     url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
     sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources

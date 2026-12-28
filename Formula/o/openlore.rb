@@ -1,17 +1,17 @@
 class Openlore < Formula
   desc "Persistent architectural memory and structural cognition for AI coding agents"
   homepage "https://github.com/clay-good/OpenLore"
-  url "https://registry.npmjs.org/openlore/-/openlore-3.9.0.tgz"
-  sha256 "b88f5a3855cf91ce6430d779af3c5e76f14905d1ffeec94e2bb4d3ff61773210"
+  url "https://registry.npmjs.org/openlore/-/openlore-3.11.2.tgz"
+  sha256 "e8f8625ad58531fce654d5afa17b4d3cdedb821860c6248811dbfb7a34d916d6"
   license "MIT"
 
   bottle do
-    manifest_sha256 "cba1183f60afed015c88bde5af965e7abada5a230d59695642621c4d32c280cc"
-    sha256 cellar: :any, arm64_golden_gate: "ac905867f44fd95de4c54eeba469739574240b9c76e447a925d070e32b6b5164"
-    sha256 cellar: :any, arm64_tahoe:       "6e42db5bf9c61d35d50abfdac9c0a84f36fdd2e5fcffd66bec105656018ce904"
-    sha256 cellar: :any, arm64_sequoia:     "3978bd0ab51fc203bdfda2b9f93c3ad80e2d6cd8529c394d03b83b4d35621ac3"
-    sha256 cellar: :any, arm64_linux:       "7e5d41b31d06126070adc5457348f8a9f042abbd637a02c1b630a217197d9de6"
-    sha256 cellar: :any, x86_64_linux:      "b145dba4e8a19a5d728a0bd2c82ead2440b6f3625bdd2e6448730e54eb629eb4"
+    manifest_sha256 "2df29cf9422c3e0a68908105cabaf93479be822327d165e7e3a565d1a991b8b1"
+    sha256 cellar: :any, arm64_golden_gate: "7f00056eaf30ab3eee77577c0d9c471c736fed0e9c8dc42e6e785405055961d0"
+    sha256 cellar: :any, arm64_tahoe:       "4ffbf1d8b2ed512e4c536653181ff3f5f8e7297196761e9bd8b3e6c8ba8e2183"
+    sha256 cellar: :any, arm64_sequoia:     "b1200b5ee9557989c6570ba684261311d35903ab8a3899bf781aba8f6a36fba5"
+    sha256 cellar: :any, arm64_linux:       "6cbb2dbab3744d95c04590c855220b54c27a822c91639f88399492d144990913"
+    sha256 cellar: :any, x86_64_linux:      "ee966993ba47daf14300b3cadeb994aeda39cbec42218a4a8e348f39509d69eb"
   end
 
   depends_on "node"
@@ -19,6 +19,8 @@ class Openlore < Formula
   on_macos do
     depends_on arch: :arm64 # missing `onnxruntime` prebuilt binaries
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args
@@ -57,7 +59,7 @@ class Openlore < Formula
 
     (testpath/"test.ts").write("function foo() { bar(); } function bar() {}")
     assert_match "Initialization Complete", shell_output("yes | #{bin}/openlore init")
-    assert_match "Ready for generation!", shell_output("#{bin}/openlore analyze")
+    assert_match "Index ready.", shell_output("#{bin}/openlore analyze")
     # call-graph nodes only appear when the native parser loaded
     assert_match "test.ts::foo", (testpath/".openlore/analysis/llm-context.json").read
   end

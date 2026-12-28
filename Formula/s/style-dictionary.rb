@@ -1,16 +1,18 @@
 class StyleDictionary < Formula
   desc "Build system for creating cross-platform styles"
   homepage "https://styledictionary.com"
-  url "https://registry.npmjs.org/style-dictionary/-/style-dictionary-5.8.0.tgz"
-  sha256 "c5e4c89f6ed9ea1cc5058dc1586a107b93cd1a8cc8714542699b71c4e89acc19"
+  url "https://registry.npmjs.org/style-dictionary/-/style-dictionary-5.8.1.tgz"
+  sha256 "f7724c9946a575dfdd5278253f463f7089334a605fcb735833b96c790c9c2c4a"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "9c60745778d09c9e70c160072af4de88144f9b3cfc8bbffee6308d5902947428"
-    sha256 cellar: :any_skip_relocation, all: "1c12a49bd91dd3dddcbb4f44bac9507dcfab81ebf8a144c44277bf500343cf42"
+    manifest_sha256 "bc0ed0036562c76d4505efa1c709fe9d9ea53d53aeadcca43b75100b3a04f7ac"
+    sha256 cellar: :any_skip_relocation, all: "a12ba61827de0772ba530a0e977dc6bc0bb3a3c2a1f0e32adbe31e6d1e75afa5"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

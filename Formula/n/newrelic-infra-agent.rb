@@ -2,8 +2,8 @@ class NewrelicInfraAgent < Formula
   desc "New Relic infrastructure agent"
   homepage "https://github.com/newrelic/infrastructure-agent"
   url "https://github.com/newrelic/infrastructure-agent.git",
-      tag:      "2.2.1",
-      revision: "588ca9e4264c21321f266a2473bd3938540c2aa7"
+      tag:      "2.3.0",
+      revision: "8dd62ef65b155eabc2ac7d73a7442ef5731ee732"
   license "Apache-2.0"
   head "https://github.com/newrelic/infrastructure-agent.git", branch: "master"
 
@@ -15,12 +15,12 @@ class NewrelicInfraAgent < Formula
   end
 
   bottle do
-    manifest_sha256 "7223c4e94ab4432db5fcd4bf2ff5fca541c0d9f2830a689b1c4b006da3775016"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "01b67c49e6dea91f1ec6e91451afb7aacc111e47ffdc8538ee6782f3fb7776a5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8b34c4366803c93f236574f6e4efbba526ddf9bd719f2c8c7cdf7bf1eae4297"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "23b2894d7d9b455fd1bdb9bcf6ce310479fc109ac0c7a16692284f4a440bd956"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c9ab0888bcc8aaa6d24003f0de75235679d25e4c116b116bf7055c7625d24324"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e94cc63de90d165a88b26c699191fd1d963226542b116a0af7044530e22a6049"
+    manifest_sha256 "b933cc4cf9f538ec6479a9ad6ee384b14e343563e3cc27a0ce826065c74733cd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7326ad56e71906696b5270a4f9bacbcd814b998ca2454b77504877e43e3f0865"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f296dbe7248a89a5d43c71f129bd26f83388990cd4a3cf19c7e2987764a5203f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6119bb46548a51f37f3e8e037e7924d3e57d1845216c44f6b2d0b3a5446e10c4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cd407171bd83e4df65461371cbdc9bc4a51b5f87be1c13ee20e3d99e6dc71d0a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7bc0c0fd6189d2babec4d18aa435aa0b72ca2440b7579c41f919edd4ea2ed65f"
   end
 
   depends_on "go" => :build

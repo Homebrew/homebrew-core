@@ -3,19 +3,18 @@ class CloudformationCli < Formula
 
   desc "CloudFormation Provider Development Toolkit"
   homepage "https://github.com/aws-cloudformation/cloudformation-cli/"
-  url "https://files.pythonhosted.org/packages/4d/38/749280aaf20f7db34736f47923fb7845f86a08cb984f05d9b5c85762fa09/cloudformation_cli-0.2.41.tar.gz"
-  sha256 "bac1612d2ae09329b3230d733e92239f3869ebc710c7febb4135e7e7306285c9"
+  url "https://files.pythonhosted.org/packages/fc/1f/88a43ba18ad774f017758b3108bc381f974aaa9672dd64cb0f2bbf741764/cloudformation_cli-0.2.43.tar.gz"
+  sha256 "7621f9df12731e92e5fb194a4cd5e51f86955f17d08365e125fec676dec58ba5"
   license "Apache-2.0"
-  revision 4
   head "https://github.com/aws-cloudformation/cloudformation-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5796680aa50f916f8ecc7c8ec9ba0b9a56692685d6266ff18bfc836f2e690d74"
-    sha256 cellar: :any, arm64_golden_gate: "64cb422ad7112d00bfbd6cd2b13f6d44dad71a3edf311bdcafe20be5859cb122"
-    sha256 cellar: :any, arm64_tahoe:       "82d484ea8e0cebeff1b31d3fa6b27f935eecc07d991e49e90aa092405405b6f2"
-    sha256 cellar: :any, arm64_sequoia:     "4f5172de3556b53f16da6972f738dc2800622bd8980ac60011fefef85734b80f"
-    sha256 cellar: :any, arm64_linux:       "2a805de1d88261d7a5a032c2b1a65d86df3724d2af1caa755f1152a0da75e98c"
-    sha256 cellar: :any, x86_64_linux:      "3cd3dd37061e97598e78059e564612ffe29d98d9c9606f26a6172d4d8e622438"
+    manifest_sha256 "aa7e7a544f4b1d99edb23b2239cc24f43e63da84369ea08b9821696a4c2e066f"
+    sha256 cellar: :any, arm64_golden_gate: "170681251645591da828cc924e869f89eba3a6d70d87fe7f9e2825baad67b72c"
+    sha256 cellar: :any, arm64_tahoe:       "a533c8ceccbc98b5f70f957cec712bfdf81ce81de90ce883cd80a807d670bacc"
+    sha256 cellar: :any, arm64_sequoia:     "10f64014ffeee8ef382238db40ea9e8c1d2db46bea04d797cbd06ebce854d6f4"
+    sha256 cellar: :any, arm64_linux:       "bdcffc0047cdfe4a6507e50ab07f6a8d0db086f7259254884a9b22ac57aa82c1"
+    sha256 cellar: :any, x86_64_linux:      "2346e5be5a598419838630364aa139c4b879783352827e426af1e8ee4651315e"
   end
 
   depends_on "rust" => :build # for hypothesis
@@ -36,13 +35,13 @@ class CloudformationCli < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/ee/ab/62702a42f93a3b27b20139748b563b9c5e9a84c0301422882ffb0c27bd32/boto3-1.44.16.tar.gz"
-    sha256 "dcc1302ec6bc70d7f9dd48be522e7bce1be998d1257720d1f7e8ca97d6bdea73"
+    url "https://files.pythonhosted.org/packages/c1/2a/c0633e084602c3aac45a452f70f07bdc86b2db877925c4a4896c93034886/boto3-1.45.6.tar.gz"
+    sha256 "273fbfef97ca968fbe2accbaab1ca59ae5a367083ef3ac6d5bd5721e01e4ca14"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/2e/fa/fac91f7eeb254fdbc9786d8594ac36a9165fd779624488d5d16d2b8ce17c/botocore-1.44.16.tar.gz"
-    sha256 "a3a74e509c939c9ccb4f9f21ac6492aece27700b41ff8eff7c82f49f9f7cff11"
+    url "https://files.pythonhosted.org/packages/9d/b5/8f02e65d91364f1383e31a19641c7a005c26eaa5ea8d964603109b7dbdb6/botocore-1.45.6.tar.gz"
+    sha256 "9f5d6e7e005b4823eecaf7473332bcf6807c7894f76a69d5c022719c21d7718d"
   end
 
   resource "cfn-flip" do
@@ -51,8 +50,8 @@ class CloudformationCli < Formula
   end
 
   resource "cfn-lint" do
-    url "https://files.pythonhosted.org/packages/9a/cd/82bc68b69eb8a1a6a09a88ad6a0b54e1990ea127665e4c9faa8b1ea0f4c9/cfn_lint-1.61.0.tar.gz"
-    sha256 "a408e1ae0a059b1e8cdcd581c01545ebc99a40961e2edd2a1c0a77e463dcc922"
+    url "https://files.pythonhosted.org/packages/02/4b/1ed7155794c2583061437f0119bb433ee8ca0107c61b11c1fa8386a99158/cfn_lint-1.64.0.tar.gz"
+    sha256 "1c49f688e1a890eaf85059abbe0ed06250a7271179e5d1a0a4c7aff654bf795f"
   end
 
   resource "charset-normalizer" do
@@ -91,13 +90,13 @@ class CloudformationCli < Formula
   end
 
   resource "hypothesis" do
-    url "https://files.pythonhosted.org/packages/a2/7f/c9c692513d414fe807a998cf02800046bf96cf3419a440c1c0f1dd002a32/hypothesis-6.170.27.tar.gz"
-    sha256 "7a54eb4759f936301a4e4024318e7c59b4f8ef33a1a9e7f4bfccc08bda77d06b"
+    url "https://files.pythonhosted.org/packages/82/05/523bafc5ecd2fc3d1b0380978a636f57e71249c624b457ba68aa498c5f30/hypothesis-6.177.3.tar.gz"
+    sha256 "f425191b819c5d2c7b60fc3fa570adb3910fcabafd04b063b3067525ac2a5d96"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "iniconfig" do
@@ -116,8 +115,8 @@ class CloudformationCli < Formula
   end
 
   resource "jsonpatch" do
-    url "https://files.pythonhosted.org/packages/9c/b5/0236966b8a3d5b9bf147ea81932c0cd59358a77497bdb95d137e5ee3f080/jsonpatch-1.48.tar.gz"
-    sha256 "81e9a03754137a1201d9b534ddd599cc0eb5983fe941bce238dc8a76e442bb94"
+    url "https://files.pythonhosted.org/packages/39/ae/1d5af7d1a2ba1a9be989cada1bcf7789f5ddb7689899861c57518964e474/jsonpatch-1.49.tar.gz"
+    sha256 "6cda5c2a85f8be92056a05122e57aedfe5e7580ff9e0c62624071cd5f45465cb"
   end
 
   resource "jsonpointer" do
@@ -171,8 +170,8 @@ class CloudformationCli < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pytest" do
@@ -191,13 +190,13 @@ class CloudformationCli < Formula
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz"
-    sha256 "37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "referencing" do
@@ -206,8 +205,8 @@ class CloudformationCli < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/a2/60/19b5ec2ec57aeebbbe885ef4ee4722e135397b682380ecaf5e17fcbad068/regex-2026.11.30.tar.gz"
-    sha256 "6f40525f29f780b384f85511d83c4be4ae3832ed1a5eb786cc13cf3d62a7fef4"
+    url "https://files.pythonhosted.org/packages/d9/ba/c90ca0c8ab62bd547a9d200c2402c19147c2247f5deb4e21701474398be0/regex-2026.12.19.tar.gz"
+    sha256 "a37cc60c211acc3964e62acea22188636f90c6d4a017e0b1adf171219f7ae724"
   end
 
   resource "requests" do
@@ -216,13 +215,13 @@ class CloudformationCli < Formula
   end
 
   resource "s3transfer" do
-    url "https://files.pythonhosted.org/packages/49/c5/0a5ce655109cb96b8dfad36908a4e108d15f5dc2eff8fbc3146c4312e704/s3transfer-0.19.3.tar.gz"
-    sha256 "8326acc3d056d7f7b8a37110c7d2aea41f67e83f6ae79cd3b5fbcca34c726406"
+    url "https://files.pythonhosted.org/packages/47/f9/03a60ad391a66115dd45ffc4b34195d472db5722918aef9e097714fa05e4/s3transfer-0.19.5.tar.gz"
+    sha256 "7678443a7355e24cf8ccd23626211aa95080518465c5a89e8b2e74e3989e40bb"
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
-    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
+    url "https://files.pythonhosted.org/packages/bd/06/bef2db55012e56fc92c0fa9dd29feb5f2af4936a0e171c54d30949ff47ce/semver-3.2.2.tar.gz"
+    sha256 "ac792a1e542488942e6f13c86a5357c32aa2563a7c5f40b05fd5ff6ef6049dc1"
   end
 
   resource "setuptools" do
@@ -255,9 +254,14 @@ class CloudformationCli < Formula
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
 
+  resource "tzdata" do
+    url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
+    sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
+  end
+
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "werkzeug" do

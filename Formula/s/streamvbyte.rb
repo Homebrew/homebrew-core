@@ -1,23 +1,28 @@
 class Streamvbyte < Formula
   desc "Fast integer compression in C"
   homepage "https://fast-pack.github.io/streamvbyte/"
-  url "https://github.com/fast-pack/streamvbyte/archive/refs/tags/v3.2.1.tar.gz"
-  sha256 "838195fd3347c52735f9c44922fb6e2a509fd31db40fdf892b42347548a1fe3a"
+  url "https://github.com/fast-pack/streamvbyte/archive/refs/tags/v3.3.2.tar.gz"
+  sha256 "c072f50586f247beaf6bd9c577f36dee7417a0157cbe0a1f03903a963ccc4c5d"
   license "Apache-2.0"
   head "https://github.com/fast-pack/streamvbyte.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d413db5badb60ed92b4aa9d3637f1213e98fdf10e7e3d17320c384374439dea4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "03c10418da8dfd646123f4764a6ef8e0a73ccdce992d5b41ccea5da4901737e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc1360bb97ba6c24aa88f363917d57d3e5871de85473038aaf14416ecc8e827e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae894655b86b7fdabd395ad63690fc938afa2610f7f9e493cf52b2b831fc4185"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3551f4fab64322dfb3f0ed6020cf5cf179cd65d1e7a73f3879b88275768b1081"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fd4f324d2c87100f49b18bfc3fce64085d63433c4ae6fe16ee75a474d32ee6be"
+    manifest_sha256 "ced162a8adb9f95c991a4ff9cee9fabd1e7507652e9c6bbea59954d5c2fcef06"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "20fe9bc0323cb3f4b91a66008e674a9454c34018904f0ad0c119e058fff46ba6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd61af282823a066e2bc927faf40095df4e111280a263f89afd1abef005f5dcc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "212a0a1f95e1a1263eea46b2a8ae4552dc9490469378f9af3129c366937b86af"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6904b09bc134aaaac03633082c7150a9bf8bef9ba80a3f2d3d491834ce47c9bf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "86c6cee7256316b0f052688fe0f66c1ba28138caf7c08b5bd9031d6dfde3a5b1"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
+    # Skip downloading CPM which we don't need
+    inreplace "CMakeLists.txt", "include(cmake/CPM.cmake)", ""
+
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

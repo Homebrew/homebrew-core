@@ -1,10 +1,9 @@
 class Libgit2 < Formula
   desc "C library of Git core methods that is re-entrant and linkable"
   homepage "https://libgit2.org/"
-  url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.7.tar.gz"
-  sha256 "1a4fbe7589e814777ae76b64734ad80f4ecad22cd33a22682a2aaea4ae5375e7"
+  url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.8.tar.gz"
+  sha256 "392a850a06ae1810364c0bbdf0c7c25c969a0b9191455a44c256b8c65d4fa4ff"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
-  revision 3
   compatibility_version 1
   head "https://github.com/libgit2/libgit2.git", branch: "main"
 
@@ -14,12 +13,12 @@ class Libgit2 < Formula
   end
 
   bottle do
-    manifest_sha256 "a8d4947d5217dadb60997ddf0791a697daf0acbd2fa991e2f43d8179f7d07eea"
-    sha256 cellar: :any, arm64_golden_gate: "ac8302a353e99e2363bade101a3c06ea9e505c0f9016d98763b912326bd6069e"
-    sha256 cellar: :any, arm64_tahoe:       "07b2c990cdbe02cbe2106a73ed4edc78b203e840f3e0871ef17a7d7726120ecf"
-    sha256 cellar: :any, arm64_sequoia:     "112875d4c14206bf4e7a771d5e0ff6d883d6815fb9c4164a666242a2031b0928"
-    sha256 cellar: :any, arm64_linux:       "cdf08ba93dfa97b0f66e0bc33650a2d96803ba7eb1641b4e5fe6b0cf43fe7d0f"
-    sha256 cellar: :any, x86_64_linux:      "02c273e1097bdf5200102e2e1682f4e8a16f78492e6438749f4f2582b8996203"
+    manifest_sha256 "b92e9c5179da535f139995dc8a4d9efa59d74d6727d20a39de02511a9a637f98"
+    sha256 cellar: :any, arm64_golden_gate: "d5fe3f0b3f14178fa9edb7601e53a6cd234c9401457b8cd4ea0b7e90cfb6aab4"
+    sha256 cellar: :any, arm64_tahoe:       "d53409b11dad1931fd46f46119ae5cd451f5ec45ce1ee75b59e3acaeaa5a1fd8"
+    sha256 cellar: :any, arm64_sequoia:     "f14c21a70916c772078c3540fc76698cc7dbdff8efb3b92e663632b47a8f086c"
+    sha256 cellar: :any, arm64_linux:       "3e6867e3c28b62f5faacedf9f57653e05d898db06351ccfbf2868b932fcad1d0"
+    sha256 cellar: :any, x86_64_linux:      "8fd4f8136afa9e0609a6b78c6faf0a00f7e3091e864f50b4adbdc6bc452fc833"
   end
 
   depends_on "cmake" => :build

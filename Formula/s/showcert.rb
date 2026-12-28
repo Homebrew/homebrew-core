@@ -11,7 +11,7 @@ class Showcert < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "3bc1cec9678fc5a4a213a14143c2c1a04ab0c3959b72a28c6405398fa0a17301"
+    manifest_sha256 "b82e58d318e879b4971d1d730298a8423f62979781cae22af6f5416c8f7e7728"
     sha256 cellar: :any_skip_relocation, all: "7795613d06188f3ca5580d076b4a8531ad72af9ff9ee55c6b05f575502a73310"
   end
 
@@ -36,6 +36,8 @@ class Showcert < Formula
     url "https://files.pythonhosted.org/packages/da/db/0b3e28ac047452d079d375ec6798bf76a036a08182dbb39ed38116a49130/python-magic-0.4.27.tar.gz"
     sha256 "c1ba14b08e4a5f5c31a302b7721239695b2f0f058d125bd5ce1ee36b9d9d3c3b"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     venv = virtualenv_install_with_resources

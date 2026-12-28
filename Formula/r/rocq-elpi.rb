@@ -2,10 +2,10 @@ class RocqElpi < Formula
   desc "Elpi extension language for Rocq"
   homepage "https://github.com/LPCIC/coq-elpi"
   # Update resources based on https://github.com/LPCIC/coq-elpi/blob/v#{version}/rocq-elpi.opam#L18-L26
-  url "https://github.com/LPCIC/coq-elpi/releases/download/v3.7.0/rocq-elpi-3.7.0.tar.gz"
-  sha256 "56c8279b16fdc01d972aab28bbe672a3c93067d497cde98884d8305ea65a6a5a"
+  url "https://github.com/LPCIC/coq-elpi/releases/download/v3.8.0/rocq-elpi-3.8.0.tar.gz"
+  sha256 "5c386e952e931ab94300591c3b94fc98897f25fc6e38fff5ea228fc944f253cd"
   license "LGPL-2.1-or-later"
-  compatibility_version 6
+  compatibility_version 7
 
   livecheck do
     url :stable
@@ -13,12 +13,12 @@ class RocqElpi < Formula
   end
 
   bottle do
-    manifest_sha256 "1afe32a79d1d7cd7432dcd1da00e071a047f05737de3b0c56b942c5e738a59f0"
-    sha256 arm64_golden_gate: "ffd404ffd4a781379d0d69c5bebdca461aec61e3320601cd38082f9dae751f57"
-    sha256 arm64_tahoe:       "83dea0546e214eb04530f1a86dc9d056764b74b60048649dcde3a9f6b2073012"
-    sha256 arm64_sequoia:     "51f2af5496c857f970e43e0c362908e9c9f5f95b42d6d5c94c38b5eaa2f4ed2e"
-    sha256 arm64_linux:       "2ec3c86ba90744e08b05480899a502e16224e9830a382b494d0dde908e24a279"
-    sha256 x86_64_linux:      "bbb7bdb498bfbbf10661a698bd6c19af65750538043d5092b43ac68ae19d210d"
+    manifest_sha256 "c249f86c1bbf93b7befba0724644d729688311750dad9a4ec99d17f5a238a12e"
+    sha256 arm64_golden_gate: "e857336cc09c413c8ef6ef9fceeaa5a50161d366ed18d1c602448e064f4304b1"
+    sha256 arm64_tahoe:       "f1e68c26d38f7698ea2ee7f50d63f477b003ac9b92b771c03e46b1594bef9d39"
+    sha256 arm64_sequoia:     "4df6e52142fd5ac77323e48c915899302b825cb7bb818bb56b075aacdc915811"
+    sha256 arm64_linux:       "6c96b74401703092062acf36d0a015c886ce91a30aa224041852aca01c4d0ef4"
+    sha256 x86_64_linux:      "06d922c15264f79938fe2da4fd891dd4be4346a90b4d613d62dac2a3cbe96fc1"
   end
 
   depends_on "dune" => :build
@@ -40,6 +40,8 @@ class RocqElpi < Formula
     url "https://raw.githubusercontent.com/janestreet/ppx_optcomp/refs/tags/v0.17.1/ppx_optcomp.opam"
     sha256 "59af9cf06bdc1d2682de3eb95bd179e48659d4dc76bd60e15feb5fbe07d42400"
   end
+
+  allow_network_access! :build
 
   def install
     # Use libexec as root to avoid risk of moving non-relocatable binaries

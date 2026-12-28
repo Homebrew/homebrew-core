@@ -7,7 +7,7 @@ class Bounceback < Formula
   head "https://github.com/D00Movenok/BounceBack.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d89e79cd3e1b0ec118196ac5f249e974cc2955edfbd657119dc6524b47891ab9"
+    manifest_sha256 "c5f74aff758f9d361387cfd874678c80860dd2b34040f25642793684289cfbf3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "289758f82700d92dbadfda651818eac9b7a56a114712f5487655ec353554f01f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e7096c878b874f7954b658549c2498418a7bf5ca840ee6f8d0e28438269925c9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e7096c878b874f7954b658549c2498418a7bf5ca840ee6f8d0e28438269925c9"

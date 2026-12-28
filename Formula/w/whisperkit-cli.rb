@@ -1,17 +1,17 @@
 class WhisperkitCli < Formula
   desc "Swift native on-device speech recognition with Whisper for Apple Silicon"
   homepage "https://github.com/argmaxinc/argmax-oss-swift"
-  url "https://github.com/argmaxinc/argmax-oss-swift/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "65a0dc984802026d03382a32af234ba0cdde3b49de5a19f4df711bc9fee9f0fe"
+  url "https://github.com/argmaxinc/argmax-oss-swift/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "40e75cfa44f6363e28dad2ff6fdc5e7b0fdb8b245b3ad4188cea79b84da054e1"
   license "MIT"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "78abe52b5e713343322499d88d4a1b1f367798ff1c63580df17f2a7065a83947"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9671ccd6ad3cfbd39a55c3a8c2c364672c94902fc20a6eca102de0c76b08f7f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98d932596bf479fac27ff32936432eaf9ce30bd7eedf2190ed740beb2d69f334"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ddd45bb672a553bf23f713fe135bf8d6c1c303de2f7a0bb220c420674e734fab"
+    manifest_sha256 "8d800008c424726bd0590c262dcde5bb44fe287186a583a9d14ab2d42a4c6490"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31d622fe0f7c13b4af885a85922f69bd409007bfcda3aa01e5fae43114a4d2a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d02ae698761c3298c6889f78dc42a1322b98709417b0083fefe23874cc12229"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bdf917e25c33e35f34c0985e710a8c0b27e5401146c4359a1815d18d26514dc1"
   end
 
   depends_on xcode: ["16.0", :build]

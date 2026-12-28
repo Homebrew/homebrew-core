@@ -1,18 +1,18 @@
 class Ubi < Formula
   desc "Universal Binary Installer"
   homepage "https://github.com/houseabsolute/ubi"
-  url "https://github.com/houseabsolute/ubi/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "bb4c14fd505c55443038fc3ef224b56e84a7730eb754ded6322d8b5521b97bda"
+  url "https://github.com/houseabsolute/ubi/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "d69f20b6ceeb0a116847bddb4a1d06357237238894dc92975ecf51070e7c5742"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/houseabsolute/ubi.git", branch: "master"
 
   bottle do
-    manifest_sha256 "92797aae260765aaaa6c9dd8c278d6003d462eb143c883c8f989cb647b2b002c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ebf9d3609ad1512b19af739b29415c8ea256bc5498877f0f18adbb622a868c34"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20918fa9c377859db9b6624da7e9089c630b39338499dba2570b0762dd8579bb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "98e0476022766b0c6e76000f812afb85f2c9d03f4ec0a0ca7d3ed435813ee99e"
-    sha256 cellar: :any,                 arm64_linux:       "519a4eab5cf7cec00fd37a5e44f888dfd47df3915bce74a270483880219938bb"
-    sha256 cellar: :any,                 x86_64_linux:      "40923dfd8d29b87459036126e6afd72e252390dada044edfdac5a421bbf4d751"
+    manifest_sha256 "e6b2fd41193d4ad8fb801150ab5c9446c39201403bf39bda03a975d5ddaa55da"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e4e20fd62017c3ef78af33d3143d6d7d5bc8c3c2ecf80830412c1342f87694b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7ca3f7df66309472e8cebc4d5f6b98a10b9a218c7665869eb0e6ee6a2971332"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1f227839233296edf0bc9dc8e50f2343bef8ece53665a991364be068206a275"
+    sha256 cellar: :any,                 arm64_linux:       "dbce4e1cce2252dc780af5e0e2a554638ea09f107e81fdce82f7730b95ba6912"
+    sha256 cellar: :any,                 x86_64_linux:      "e8b298269cf523a253f9563125935e812176fdd4b9cde6effd551f661ab59179"
   end
 
   depends_on "pkgconf" => :build

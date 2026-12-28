@@ -13,7 +13,7 @@ class DotnetAT8 < Formula
   end
 
   bottle do
-    manifest_sha256 "5312704fb0d5bfa6d7fdfe3d7b83add1f7dd315afe522bc40d1b3b4dd82cdb46"
+    manifest_sha256 "65be47b66616671bb2605effd98a0ddcf42ea3071b772375da882185fbe6ef6d"
     sha256 cellar: :any, arm64_golden_gate: "eafe7b4ecd0f185126c02050154f75128bd5b899c259c007855feb9fd5ce4bb2"
     sha256 cellar: :any, arm64_tahoe:       "4dc185daf6825c66bc20ff95c0a118ccb0cadbffe8e4b4e28235ebd96cfb1fb5"
     sha256 cellar: :any, arm64_sequoia:     "87b3757fcb76592bd0af6ed5cd4bdbeaa9773661a30328acef9c10a1a67d05ad"
@@ -69,6 +69,10 @@ class DotnetAT8 < Formula
     url "https://github.com/dotnet/docfx/archive/refs/tags/v2.78.4.tar.gz"
     sha256 "255f71f4a6fc7b9ffd0c598d0eba11630dc01262f1fa45ec4f1794508f7033cf"
   end
+
+  # .NET 8 needs online build, https://github.com/dotnet/dotnet/tree/v8.0.134#online-build-only
+  # Test verifies `dotnet restore` which downloads dependencies
+  allow_network_access! :test
 
   def install
     # The bootstrap SDK puts user mutexes under the passwd home, which the Linux build sandbox blocks

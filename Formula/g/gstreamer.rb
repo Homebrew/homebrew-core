@@ -2,16 +2,17 @@ class Gstreamer < Formula
   desc "Development framework for multimedia applications"
   homepage "https://gstreamer.freedesktop.org/"
   license all_of: ["LGPL-2.0-or-later", "LGPL-2.1-or-later", "MIT"]
+  revision 2
   compatibility_version 1
 
   stable do
-    url "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/1.28.9/gstreamer-1.28.9.tar.bz2"
-    sha256 "6f4074f5bdd071a074220a3642b5861410aa6929c179d903feff4af82d9a05d7"
+    url "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/1.28.10/gstreamer-1.28.10.tar.bz2"
+    sha256 "f641245d0227deaf1ca4f257f53084e05a78ba5dce2b460dde7d6eb8a9c2ede2"
 
     # When updating this resource, use the tag that matches the GStreamer version.
     resource "rs" do
-      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-1.28.9/gst-plugins-rs-gstreamer-1.28.9.tar.bz2"
-      sha256 "e49ff884f5736a4123cd9a988112f5077c7448dacf74b9390c92d45b67a085a1"
+      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-1.28.10/gst-plugins-rs-gstreamer-1.28.10.tar.bz2"
+      sha256 "117927484ab7531073276b374d0269c1ed7e2d3ccbd461dfcdcf9f64001a8833"
 
       livecheck do
         formula :parent
@@ -25,12 +26,13 @@ class Gstreamer < Formula
   end
 
   bottle do
-    manifest_sha256 "70821979d571ebc96a7a4d3433eca75893e0f32d6c4efd2263b5654763c7bcdc"
-    sha256 arm64_golden_gate: "496d3bb3aaa971637f9fc5d541e1c595b8c25453537dc9f125f5fe3281b499e6"
-    sha256 arm64_tahoe:       "a20f45ed31059eacd962fbbb1e5e28a195fe149a70115e51d3018fa58f197e79"
-    sha256 arm64_sequoia:     "1b23e3d429d32411476efe6fb0e69be45201e2a661eac5a0a3d3370a1937b7ae"
-    sha256 arm64_linux:       "1a92586fc41439d2ea22b56e34572ec38ffd9a0f6f8faaf1f0f0ae156c68967f"
-    sha256 x86_64_linux:      "735e4353792077b684c332348528baa8f4a87b5bd0e2db2303bd9910a9b83477"
+    rebuild 1
+    manifest_sha256 "93988509249f5738bec267363ff04baefa24ec330f1043344fb4343b9641be6d"
+    sha256 arm64_golden_gate: "8f58522e2c417debe8daa3b583a424c0a5fd3bb44c013461aa1b29cd2dbdc681"
+    sha256 arm64_tahoe:       "efbe3552b37a63885a777bd886d022572e24dbacaf999a52c2ba57d7486d2b76"
+    sha256 arm64_sequoia:     "ecad726cf3e1c4813d7e3e66c79d8aeddccdee34e7869e8fae12bec0a40101ef"
+    sha256 arm64_linux:       "6d820ac64d0cca75b667097753628e979d44c0c173eff1b929af1fe8d175e013"
+    sha256 x86_64_linux:      "fe77c785b8254d5dc1b21d6c6878559f5fa8cab0d94288b510b5ea108a8d5a2b"
   end
 
   head do
@@ -38,6 +40,10 @@ class Gstreamer < Formula
 
     resource "rs" do
       url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs.git", branch: "main"
+    end
+
+    resource "rust-skia" do
+      url "https://github.com/rust-skia/rust-skia.git", branch: "master"
     end
   end
 
@@ -62,6 +68,7 @@ class Gstreamer < Formula
   depends_on "graphene"
   depends_on "gtk+3"
   depends_on "gtk4"
+  depends_on "harfbuzz"
   depends_on "imath"
   depends_on "jpeg-turbo"
   depends_on "json-glib"
@@ -109,13 +116,13 @@ class Gstreamer < Formula
   depends_on "x265"
 
   uses_from_macos "flex" => :build
+  uses_from_macos "llvm" => :build # for skia
   uses_from_macos "bzip2"
   uses_from_macos "curl"
   uses_from_macos "libxml2"
 
   on_macos do
     depends_on "gettext"
-    depends_on "harfbuzz"
     # musepack is not bottled on Linux
     # https://github.com/Homebrew/homebrew-core/pull/92041
     depends_on "musepack"
@@ -124,8 +131,10 @@ class Gstreamer < Formula
   on_linux do
     depends_on "alsa-lib"
     depends_on "elfutils" => :no_linkage
+    depends_on "expat" # for skia
     depends_on "fontconfig"
     depends_on "freetype"
+    depends_on "icu4c@79" # for skia
     depends_on "libdrm"
     depends_on "libva"
     depends_on "libxdamage"
@@ -149,15 +158,106 @@ class Gstreamer < Formula
   link_overwrite "share/gir-1.0/Gst*.gir", "share/gir-1.0/GES-1.0.gir", "share/gstreamer-1.0/*"
   link_overwrite "share/locale/*/LC_MESSAGES/gst-*.mo", "share/man/man1/g*"
 
+  fails_with :gcc do
+    cause "Skia build uses clang target option"
+  end
+
+  resource "skia" do
+    url "https://github.com/rust-skia/skia/archive/refs/tags/m157.2.tar.gz"
+    sha256 "94cf39b0fcc606b42c3e25608b221b045ae0370c568df0c7fbc5dd773c4630a1"
+
+    livecheck do
+      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/raw/gstreamer-#{LATEST_VERSION}/Cargo.lock"
+      regex(/^skia = "m(\d+(?:\.\d+)+)"$/i)
+      strategy :page_match do |page, regex|
+        bindings_version = page[/name = "skia-bindings"\s*version = "(\d+(?:\.\d+)+)"/i, 1]
+        next unless bindings_version
+
+        url = "https://raw.githubusercontent.com/rust-skia/rust-skia/" \
+              "refs/tags/#{bindings_version}/skia-bindings/Cargo.toml"
+        Homebrew::Livecheck::Strategy.page_content(url)[:content]&.[](regex, 1)
+      end
+    end
+  end
+
+  resource "gn" do
+    url "https://gn.googlesource.com/gn.git",
+        revision: "b2afae122eeb6ce09c52d63f67dc53fc517dbdc8"
+    version "b2afae122eeb6ce09c52d63f67dc53fc517dbdc8"
+
+    livecheck do
+      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/raw/gstreamer-#{LATEST_VERSION}/Cargo.lock"
+      regex(/^\s*rev = ["'](\h+)["']$/i)
+      strategy :page_match do |page, regex|
+        bindings_version = page[/name = "skia-bindings"\s*version = "(\d+(?:\.\d+)+)"/i, 1]
+        next unless bindings_version
+
+        bindings_url = "https://raw.githubusercontent.com/rust-skia/rust-skia/" \
+                       "refs/tags/#{bindings_version}/skia-bindings/Cargo.toml"
+        bindings_manifest = Homebrew::Livecheck::Strategy.page_content(bindings_url)[:content]
+        skia_version = bindings_manifest&.[](/^skia = "m(\d+(?:\.\d+)+)"$/i, 1)
+        next unless skia_version
+
+        url = "https://raw.githubusercontent.com/rust-skia/skia/refs/tags/m#{skia_version}/bin/fetch-gn"
+        Homebrew::Livecheck::Strategy.page_content(url)[:content]&.[](regex, 1)
+      end
+    end
+  end
+
   # Avoid overlinking of `gst-python` python extension module.
   # https://gitlab.freedesktop.org/gstreamer/gst-python/-/merge_requests/41
   # TODO: Migrate patch to gstreamer monorepo.
   patch :DATA
 
+  deny_network_access!
+
+  def fetch
+    rs = buildpath/"subprojects/gst-plugins-rs"
+    rs.install resource("rs")
+    # On HEAD, prefer skia resource if compatible but switch to rust-skia submodule if newer version is needed
+    skia_bindings_version = (rs/"Cargo.lock").read[/name = "skia-bindings"\s*version = "(\d+(?:\.\d+)+)"/i, 1]
+    if build.head? && resource("skia").version.major != Version.new(skia_bindings_version).minor
+      resource("rust-skia").stage do
+        system "git", "checkout", "--force", "--recurse-submodules", "refs/tags/#{skia_bindings_version}"
+        buildpath.install "skia-bindings/skia"
+      end
+    else
+      resource("skia").stage("skia")
+    end
+
+    ENV["GIT_SYNC_DEPS_SKIP_EMSDK"] = "1"
+    ENV["GIT_SYNC_DEPS_SKIP_FETCH_GN"] = "1"
+
+    system python3, "skia/tools/git-sync-deps"
+
+    %w[
+      subprojects/gst-devtools/dots-viewer/Cargo.toml
+      subprojects/gst-plugins-rs/Cargo.toml
+    ].each do |manifest|
+      system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", manifest
+    end
+  end
+
   def install
     odie "rs resource needs to be updated" if build.stable? && version != resource("rs").version
 
-    (buildpath/"subprojects/gst-plugins-rs").install resource("rs")
+    resource("gn").stage do
+      system "python3", "build/gen.py"
+      system "ninja", "-C", "out", "gn"
+      buildpath.install "out/gn"
+    end
+
+    ENV["FORCE_SKIA_BUILD"] = "1" # avoid pre-built `skia`
+    ENV["SKIA_GN_COMMAND"] = buildpath/"gn"
+    ENV["SKIA_SOURCE_DIR"] = buildpath/"skia"
+    # On macOS, `skia-bindings` crate only allows building `skia` with bundled libraries
+    if OS.linux?
+      ENV["SKIA_USE_SYSTEM_LIBRARIES"] = "1"
+      ENV["CLANG_PATH"] = which(ENV.cc) # force bindgen to use superenv clang to find brew libraries
+      # GN doesn't use CFLAGS so pass extra paths using superenv
+      ENV.append_path "HOMEBREW_INCLUDE_PATHS", formula_opt_include("freetype")/"freetype2"
+      ENV.append_path "HOMEBREW_INCLUDE_PATHS", formula_opt_include("harfbuzz")/"harfbuzz"
+    end
 
     site_packages = Language::Python.site_packages(python3)
     # To pass arguments to subprojects (e.g. `gst-editing-services`), use
@@ -198,6 +298,7 @@ class Gstreamer < Formula
       -Dgst-plugins-bad:opencv=disabled
       -Dgst-plugins-bad:sctp=enabled
       -Dgst-plugins-bad:sctp-internal-usrsctp=disabled
+      -Dgst-plugins-bad:vulkan=disabled
       -Dgst-plugins-good:soup=enabled
       -Dgst-plugins-rs:closedcaption=enabled
       -Dgst-plugins-rs:dav1d=enabled

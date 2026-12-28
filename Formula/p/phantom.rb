@@ -6,11 +6,13 @@ class Phantom < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "9c6ed5f8bf2d88ac5cb0fadeef43c01752db62727e18f4abc4636540b711a556"
+    manifest_sha256 "b0b903e6dcd8f0926c8d3802158bebdb49dc6cdc2b0006702225ff3c7d42ba68"
     sha256 cellar: :any_skip_relocation, all: "cf8d529129e36e8896b4afbe89a1ee0e93370caf673c8e3ee53800509e2ffa59"
   end
 
   depends_on "node"
+
+  deny_network_access!
 
   def install
     system "npm", "install", *std_npm_args

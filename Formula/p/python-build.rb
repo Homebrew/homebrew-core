@@ -10,7 +10,7 @@ class PythonBuild < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "a3eb6fce2a774309cbd092c96cad12b697cb029061a391f5124182a60aee7450"
+    manifest_sha256 "8822c60d33c3b20e4bbe50b927c2eda34e4a8c7a901567badb4fbef4abd075a8"
     sha256 cellar: :any_skip_relocation, all: "0ac645bc5be1f048b82a65949f134ef6f6af25d972fabcd51f0f487dbaeb7633"
   end
 
@@ -25,6 +25,8 @@ class PythonBuild < Formula
     url "https://files.pythonhosted.org/packages/6d/5d/f2ddeef4a855a102aaae5e97826a0260007522ab504421b75addfdb1517c/pyproject_hooks-1.3.3.tar.gz"
     sha256 "defda19b854fa0d3bd4f76ea4ddcba8abd7dcfcdd585a6690ade050744fc5f43"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

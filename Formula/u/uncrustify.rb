@@ -7,7 +7,7 @@ class Uncrustify < Formula
   head "https://github.com/uncrustify/uncrustify.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e6eed0bea0d55dd5df7ae935e7e47e174c8bcb8c13ae80cf1c461f89e782e49f"
+    manifest_sha256 "8d721bc0cf373262cba0036e3791c398d8f6b3f1f0574191bf183b735b42dbdc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "419002ec4194d7315282dca2f00f3df03ba370e7f6b1db4adccdbd24256094b7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c789a9eb041756728c6990bfb629ccc7538d7774c3de6c93501ed23c2eb479b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97498e3de7372c9b2693b86a85dbdd617b908f56b6f55094a76086ef46d47033"

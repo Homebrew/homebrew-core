@@ -6,6 +6,7 @@ class MysqlAT84 < Formula
   url "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1.tar.gz"
   sha256 "e4b78afe83375e672f674662725049e17db17db2fb18060c64933e54e1ec6502"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
+  revision 2
 
   livecheck do
     url "https://dev.mysql.com/downloads/mysql/8.4.html?tpl=files&os=src&version=8.4",
@@ -14,12 +15,12 @@ class MysqlAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "27d829f97e8befe5b4d4e9a3f8116a95be8dc492473a1be7b52adf9bbed1c593"
-    sha256 arm64_golden_gate: "b4d320a2ad4ff409c5438b84b34448da47e8affead858e39dd0163d91f9e35bc"
-    sha256 arm64_tahoe:       "aeef9fe3e1bb61f2bd6bb557fe907aaf51716859ef24850c1ffdea938479e66e"
-    sha256 arm64_sequoia:     "8819a938a3035071bbe9e701d91599427d749383c7d026244e33174802c1973a"
-    sha256 arm64_linux:       "f732535122a71ed5aa51fc1d546433b3517b23c346a9fb3467d3b4ab7f58d8c7"
-    sha256 x86_64_linux:      "1aa804005cde10d53457bf679d757590bc5e52d4a69031fde9cf17a2dd564216"
+    manifest_sha256 "0f3fb723b86505edd5a8f290dee7e699f105ec0f0bfa423bd62376e81072c17c"
+    sha256 arm64_golden_gate: "31a679a58c67e8dec7d4505983b1f24ca859726dad597a971f973d68a370c645"
+    sha256 arm64_tahoe:       "a47f5a0e32ae8081bd92bef70347516f9d295bc6d34731e9271a37548def8696"
+    sha256 arm64_sequoia:     "f6ee489ba38ba08da0de74c96e31aa1e4beb46c9e0539ccd8d0ae4a083ff46b7"
+    sha256 arm64_linux:       "4d15b71ba01bbbe37e492772816146edba6f8cf3304e8bf41fb4fe4f00e3905d"
+    sha256 x86_64_linux:      "350e8ca3837c1dc137e3bc5a08abe70912ad362cf361ef725cd5d922102ea10a"
   end
 
   keg_only :versioned_formula
@@ -75,6 +76,9 @@ class MysqlAT84 < Formula
     file "Patches/mysql/remove-boost-check.diff"
     type :unofficial
   end
+
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
 
   def install
     # Remove bundled libraries other than explicitly allowed below.
@@ -156,7 +160,7 @@ class MysqlAT84 < Formula
       A "/etc/my.cnf" or "/etc/mysql/my.cnf" from another install may interfere
       with a Homebrew-built server starting up correctly.
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default

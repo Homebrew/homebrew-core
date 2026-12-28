@@ -14,11 +14,13 @@ class St < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "5256dc917fb3792ebb455ce51a65c6a9ecf13f81a7f19e2d4cb5471b1e8bba19"
+    manifest_sha256 "eb471e3228edf6d1ef9dfe291a4de78f7649fbac8f7278269fe5e9ab3ddb9ebf"
     sha256 cellar: :any_skip_relocation, all: "dea11b6d608a0978854f5f19a0d6941086f6b970c5919dd268a003c8ef4d2181"
   end
 
   conflicts_with "schemathesis", because: "both install `st` binaries"
+
+  deny_network_access!
 
   def install
     ENV.prepend_create_path "PERL5LIB", lib/"perl5/"
@@ -39,7 +41,7 @@ class St < Formula
   end
 
   test do
-    (testpath/"test.txt").write((1..100).join("\n"))
+    (testpath/"test.txt").write((1..100).to_a.join("\n"))
     assert_equal "5050", pipe_output("#{bin}/st --sum test.txt").chomp
   end
 end

@@ -1,18 +1,18 @@
 class Vacuum < Formula
   desc "World's fastest OpenAPI & Swagger linter"
   homepage "https://quobix.com/vacuum/"
-  url "https://github.com/daveshanley/vacuum/archive/refs/tags/v0.43.0.tar.gz"
-  sha256 "42ad95c114a333483e87d2eeeb668bbc2ed2521f536fad961d3b366d83e55599"
+  url "https://github.com/daveshanley/vacuum/archive/refs/tags/v0.44.0.tar.gz"
+  sha256 "87ac07c2b43363cb455939f4662464050f5219c59aa89802608a709893a2399b"
   license "MIT"
   head "https://github.com/daveshanley/vacuum.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b27250ae4c93e39c8cbdab7c49e86af4f685f25cd9cd164f86f6b59e907c2efd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "50c4310bb4fa8950d8653f6c2fc54948925d7c2e379888a53649142b2bbabf98"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "029f0fec35ca7eabe48dae5b407dd6d62e02e32b4a10e9375eab3c5baaa91d45"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea845b5305f7fb4eb48165842186732222493d221227e611f4295948bc0a4bda"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5d7c3d043316ab9674f21cc5a774a9a566dbd067d9c123522a05cb37682b470c"
-    sha256 cellar: :any,                 x86_64_linux:      "7da4c1e85bc75b0cceeab15ba08035e18086e8e4f8cc144725f9bd7d4565dabd"
+    manifest_sha256 "952e10387630f75966d93a5b5b63c72161547bfe919ef315d4b938bc8c9c7f6f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b7decb3b964e7d287125ba2c8c5e7539e8421b8c84be7d6b993c3cb869a9ea2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "acfe35df83db35eb36b0672ef4ae44e44f6f1b0724dd42361736314f8af0fb65"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "49ef73329e0db74d2969e5070b437794add0bbb2640796a793e0a6306b791cdb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "76f2cbc018f3c1189b606b54cee825eae02c3a150c61426db71b67c60b5a0ef6"
+    sha256 cellar: :any,                 x86_64_linux:      "7b37bef492dcde7e4ffd5aaca291f590462f87e7e3394dbb8d9709195b98ec13"
   end
 
   depends_on "go" => :build

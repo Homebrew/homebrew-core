@@ -1,17 +1,17 @@
 class Step < Formula
   desc "Crypto and x509 Swiss-Army-Knife"
   homepage "https://smallstep.com"
-  url "https://github.com/smallstep/cli/releases/download/v0.31.0/step_0.31.0.tar.gz"
-  sha256 "28b8f239e4813566c68e92a7c00547dec0f3706da0c434e22a8048d012cb9246"
+  url "https://github.com/smallstep/cli/releases/download/v0.31.1/step_0.31.1.tar.gz"
+  sha256 "2219c279cda769071983e8b4456c1177bb8081c4f979652f234c8ed3b45ad58e"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "d116780e5811893523182c320c6f37908cbb6911422c0a6aeb0e9ff684c786e6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a4d097e34ef3ec9bbac57af27566a201890679ac154c56555d7af217586bed4a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0ca195ed5744fb6faa55922309bb903beb84e72b4d244e580f5236042828b0e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ed351d8139def7b42040b036068c48e6ced501ef714add5b46b238be882b190"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6148025e544caf2f24b4109ee620adc470503d3077f151648c4d389e2bfe10d1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "69e67fd2d7de6c770711690685f46bd51c0d4fe41020a20f7ded624a15af0ba6"
+    manifest_sha256 "0e22060244c0f37d9d4846b451c43ea49f0e936769dddb2a492f831f1e7222c1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69ddbd8cf35f268407c29600d5e2c0cfb0cd6eef0ee36f0c75657a053486553f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ef3fece1de56701f328a973b89a3026216958f99820bc940db8a91ef1efa12a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0af94ffea948fec4710bdf9c924a379badf781f40ec58c6096a90ad7da7402e5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6db477c21dfcc9cf63cc2349688b8bf916aba0b4c4d168780e01440152da82c1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c67f8a38f0dbf3655a3740f535d91629fe39986464b8bd4bedcd54c19cfea7de"
   end
 
   depends_on "go" => :build

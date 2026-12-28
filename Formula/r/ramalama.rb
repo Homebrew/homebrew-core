@@ -8,7 +8,7 @@ class Ramalama < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b344c55457bce84e6a5cdab635cda68c421b6d9e286421ada666ad64f558fc9e"
+    manifest_sha256 "60b23c7a27644f205d1eecb393940029ed3e13a498e8e1f1f2b73071ec416b71"
     sha256 cellar: :any, arm64_golden_gate: "26703d5c3012d1e11fc28ae475b92eef041b1d6fb723510c41847e3bfdfa4f08"
     sha256 cellar: :any, arm64_tahoe:       "154393c3bacae9d4b749d0660a86df67bd40d3df7210e7b959553a9adb660cd9"
     sha256 cellar: :any, arm64_sequoia:     "a355f24f277b1595c6758c9c1708f3a33dd6093b840720f6be93dfa0d818926d"
@@ -45,6 +45,8 @@ class Ramalama < Formula
     url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

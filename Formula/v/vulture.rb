@@ -10,7 +10,7 @@ class Vulture < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b2691e21c170d61a1abd4d4ac03d5d81ea0398a5aca89296022e3e6c002f0523"
+    manifest_sha256 "04b6c3a4d5f1242bf6de63bb8d4aa2194030585cadc63dd7e6907ac6de1772dc"
     sha256 cellar: :any_skip_relocation, all: "10233601603d20d892777d91a98452adfe1490f02c89464af1edeb3354f749a7"
   end
 

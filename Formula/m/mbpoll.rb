@@ -1,33 +1,23 @@
 class Mbpoll < Formula
   desc "Command-line utility to communicate with ModBus slave (RTU or TCP)"
   homepage "https://epsilonrt.fr"
-  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.4.tar.gz"
-  sha256 "a9bcc3afa3b85b3794505d07827873ead280d96a94769d236892eb8a4fb9956f"
+  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.5.tar.gz"
+  sha256 "0d15bf4d52cfd684a6b3f55173a8a30bbcfb624c3ae54e12a5883fd94d9fd2ad"
   license "GPL-3.0-only"
   head "https://github.com/epsilonrt/mbpoll.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6cbc6890ace6a5efb76d056bbb39c333936d9789940c47832ab01e97d4827f63"
-    sha256 cellar: :any,                 arm64_golden_gate: "c6d8d1d6d2b87d6b529e058d147c0f1fb1cc3b2f0193fb147326a43da687d8a0"
-    sha256 cellar: :any,                 arm64_tahoe:       "10b1218b9b816f0931d893ce7cc81f3e1af5a0cd16933c7bb299122281a409ca"
-    sha256 cellar: :any,                 arm64_sequoia:     "475ec1a589ff0454a78f47daa221cde466f658eb94b0317a9b136f990fd17f1e"
-    sha256 cellar: :any,                 arm64_sonoma:      "e9013365ba0618e900fd66bc89b9a44f0ada967d149edd8a5286ac2d8bc75b6d"
-    sha256 cellar: :any,                 sonoma:            "be89f71b83662d272b2fe11a1cda6a2d666839014aea1f0cd97b09e006b72f37"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "325eeaf4fd666c7208fc4eb2c0094c9842331144663ef03200ebd8d8f783511c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bdca044ed55118e25a83d39bc6e463f614fffc7f2aff84d484855eaa8714b36b"
+    manifest_sha256 "3813ab67a49107a89241de41b618da1b5d0a64a30b18e91b8623729055ce543f"
+    sha256 cellar: :any, arm64_golden_gate: "4745a4e699b4877f2839120dbfebf3d6f32b77226b62e08ecc5369b606d9ad83"
+    sha256 cellar: :any, arm64_tahoe:       "a59cc8a45266ce2d1edaf5b8f6e33fbca0ed16652b5c0a24e30681536282172f"
+    sha256 cellar: :any, arm64_sequoia:     "8916995c16d4a5364f3d107ffb04d9c173e6644577090cce53739ada35c2c7c2"
+    sha256 cellar: :any, arm64_linux:       "ba8bd481a835f30a7f11156c8d93a8e09ec7ebcaa38651a191516d4628399c4b"
+    sha256 cellar: :any, x86_64_linux:      "4fd16f5d978f50e9d6e7752150c7af033c4f68cc867424ad0cde359ef6b61a27"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libmodbus"
-
-  # fix missing INT_MAX/INT_MIN definitions
-  patch do
-    url "https://github.com/epsilonrt/mbpoll/commit/8a8bd34d803ef8f4daa5aad13eabbe838e2f3fad.patch?full_index=1"
-    sha256 "9c663ed9c66e6c62423957a2f19f0916d3ff577433f06f088b721db62c6c080b"
-    type :backport
-    resolves "https://github.com/epsilonrt/mbpoll/pull/105"
-  end
 
   deny_network_access!
 

@@ -13,7 +13,7 @@ class Winetricks < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "9c8fee4bdd3c2ccb62d983f2d00d6cf3ec6a0c8eb1944e87856ed9710a9eaa56"
+    manifest_sha256 "349ef3119f4c546acd1978ef9f4d0d4751c66ee614764bcb395bf0fd55a38d00"
     sha256 cellar: :any_skip_relocation, all: "f37e77b2f9a4e2c95bdc62ea63ac823e80a290b8720118b0369144f7a293b3d4"
   end
 

@@ -1,20 +1,20 @@
 class Pdfcrack < Formula
   desc "PDF files password cracker"
   homepage "https://pdfcrack.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/pdfcrack/pdfcrack/pdfcrack-0.21/pdfcrack-0.21.tar.gz"
-  sha256 "26f00d4afcb70b5839047bc6f62e4253073ac437bdb526f01e8c04b220e97762"
+  url "https://downloads.sourceforge.net/project/pdfcrack/pdfcrack/pdfcrack-0.23/pdfcrack-0.23.tar.gz"
+  sha256 "7fa9e363ebd0cff468cb1b3f85008bfed0b56cc6b14b033a42b131e2b32022c3"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "197def374e003aea127b9df75ad09abab9d49a7bae0a6468946005c6b4729942"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0a104f25a261d35a4fce449d700633cbf971fa0ee04225f3edf4cd92c06bebf"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "69a134ef06d1ed838be0243f923f5cd403b32a4ca83adc619bda46f6d58ef91b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52236fa60b8d96b8dc015eff612a68f9d5932150fe37b924e1d56174149929a0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "59d34c847b5985a302ae965861ec1d3966475b23f17419f7ce18b6dfe8c57ff2"
-    sha256 cellar: :any_skip_relocation, sonoma:            "2e2cd7962fcc95cac7272e42ce86b9698655398a4d370c09f1a883fe7ecd1bae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "faf7fb52544eb4f38866ba36569cfa621c92fd887c150a11cf05d4a5daede1ff"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "57887b2e4d09083f00622af759046fecde428a6dbcdc736a30f0f8eec18a6e82"
+    manifest_sha256 "08c70c5518cca1469bb9c906aeb13df05842518a8489af1bf7913fbbfcbd065d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9eaf9d501b11dbf4f4e96613a994a76cff9a8c42a8095de9206601b7b81896db"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "31ebe7ba133201a1a7394a9a632b6730edbe3c50fba9e9d5692a767f46d5ff24"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc616cc3d1e14895309331f8770794516d61c75204e6070085cc9c93b1a74c42"
+    sha256 cellar: :any,                 arm64_linux:       "4f6e3889a56a93d653bae34d92b357423775ffa49f8584b41ca37a62b67e10c6"
+    sha256 cellar: :any,                 x86_64_linux:      "35c861b9d49c434269f47bd8babe4b37b72157aba0f33c9759977c74d30bdaf6"
   end
+
+  deny_network_access!
 
   def install
     system "make", "all"

@@ -8,7 +8,7 @@ class GitDeleteMergedBranches < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "09b7ce06a61009448d9d9a4d0327346e090356e26b412bda459794ded5d26eb6"
+    manifest_sha256 "6c45d1ee83fef2d747593de5deb7121a1cb09a30764919772ce6946a4ee57d66"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48d119d3ba7d7554005f6cc2bc5fb8e405fc08e6f5b817b5c26d292fa39d177d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e7276eb47e4a2d72bd714b39b10ef73d0f2332c5370d1daaa3fc17c833c5f6cb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6351012a1dc76f15ee3c1308bbdcf5bdda2c36c043deb08ae3b2bf6f411c911c"
@@ -34,6 +34,8 @@ class GitDeleteMergedBranches < Formula
     url "https://files.pythonhosted.org/packages/ea/01/e5ac23733628a6bbb91913a765fcf55ee8070d8d991bc88fdaaf805052c7/wcwidth-0.9.4.tar.gz"
     sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

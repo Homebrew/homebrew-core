@@ -1,17 +1,17 @@
 class Nessie < Formula
   desc "Transactional Catalog for Data Lakes with Git-like semantics"
   homepage "https://projectnessie.org"
-  url "https://github.com/projectnessie/nessie/archive/refs/tags/nessie-0.110.1.tar.gz"
-  sha256 "1c509dec4cbbeca5098e0f170082a1fad4111ffed007a489451f0c11701c2b86"
+  url "https://github.com/projectnessie/nessie/archive/refs/tags/nessie-0.110.2.tar.gz"
+  sha256 "87a8316924061d951c2ed1ca2dec7c8cb215569f9724dff3e6963a93cde7a0d2"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8879f1352ec3af9fa8ef5014fa0b8a6d916be9ee75f670011ae9aa9693826d07"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c083ea7016582054c80f8d59b19b553c9f3cbf1f29a99bcb99e8c5bc584c2838"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47ddd67d5c8b96dcf21af6ac35fb7f37c3413f5bc6117cbd1616ac72c134dbc0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c2a34621c91f4e786a45efd323ab28d42215cc27ffbe6e2d74dee0a706dd2e90"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "31f53af279fcd100a80a816d41f6547c1b89d8ea8ea925ca2c02c411a21365f8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6e22082686804bb726536c4afc24d9dd9922096888fc773aaed4fca262007ee8"
+    manifest_sha256 "9ec409776a50edffde102a1982b7b52d7d77b1b4711434bc6e72f9c297212744"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31e23e9ae64751f18cc78dbde54e42b7422c9bf61d31382d63ffd526549ad330"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a79e340021cfd0b8f29c857e0d5b1068ee9a5fe8c6739e889de7ec19c29f88f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bcff923342d97c2644cf8ebcf1a224d48348355f6498bdbe870f0ca1e1b61f4a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6b4c886f3fcd3db96fff4e3aac4dc9ad47c5f5da99eb8716efef211f2b0406aa"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a16f7d55d41594de401e0f71c25b4aee868e5a439228d5fd0bdb84f0388372c7"
   end
 
   depends_on "gradle" => :build
@@ -23,8 +23,13 @@ class Nessie < Formula
   # TODO: Remove when Nessie's Quarkus Gradle plugin includes the Gradle 9.8 fix.
   # https://github.com/quarkusio/quarkus/pull/57352
   resource "quarkus-gradle-model" do
-    url "https://github.com/quarkusio/quarkus/archive/refs/tags/3.40.1.2.tar.gz"
-    sha256 "535a6f316b13ef2a4e9ad6a609341e389a2c53c5d930e80d33504ca3025c4eea"
+    url "https://github.com/quarkusio/quarkus/archive/refs/tags/3.40.2.1.tar.gz"
+    sha256 "8325c4cbdea553728322ce1bfa028cdb5435bef1866e2ad6f51ba1325dca925e"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/projectnessie/nessie/nessie-#{LATEST_VERSION}/gradle/libs.versions.toml"
+      regex(/^quarkus\s*=\s*["']v?(\d+(?:\.\d+)+)["']/i)
+    end
 
     # Fix Gradle 9.8 dependency resolution, upstream PR ref, https://github.com/quarkusio/quarkus/pull/57352
     patch do

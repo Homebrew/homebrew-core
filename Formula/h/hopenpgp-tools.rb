@@ -1,27 +1,28 @@
 class HopenpgpTools < Formula
   desc "Command-line tools for OpenPGP-related operations"
   homepage "https://hackage.haskell.org/package/hopenpgp-tools"
-  url "https://hackage.haskell.org/package/hopenpgp-tools-0.26.2/hopenpgp-tools-0.26.2.tar.gz"
-  sha256 "bfac5a7d83d2560fba058c59e5b993bc3db7b31c11ccc13543f7ac510fde30b1"
+  url "https://hackage.haskell.org/package/hopenpgp-tools-0.27.3/hopenpgp-tools-0.27.3.tar.gz"
+  sha256 "9faa33e8522c2349775f4745b1f2e6e4fa9c4e70e7e178f72f63ba03cf455df9"
   license "AGPL-3.0-or-later"
   head "https://salsa.debian.org/clint/hOpenPGP.git", branch: "main"
 
   bottle do
-    manifest_sha256 "76455e3887857da2926fb4417cbdbea5eae6dd0aa39618e1a6d6dabd55144ff2"
-    sha256 cellar: :any, arm64_golden_gate: "921dc079ea9d2dcaa59206ee23cf5b92c4a67f79969bc7fd3a6496fc8455add5"
-    sha256 cellar: :any, arm64_tahoe:       "038a576f2e7617d51045ce23c86b85f35b58fc4d7b30c9897189da64c1754708"
-    sha256 cellar: :any, arm64_sequoia:     "367e6563871f6e77c1fa6ca1f844f4dd8c0b7024da3e3fbebda1197d2be91c89"
-    sha256 cellar: :any, arm64_linux:       "5981e371bc2bc7b42f50c19389ac65b70e77e88c85056c4a9610cea260f0071f"
-    sha256 cellar: :any, x86_64_linux:      "1f88d5de79a1b718d546dc9f72c3c201f7367f72565931044edc68de0a6a18db"
+    manifest_sha256 "e1176f9e5d3d9defb192fafc42788f950e8bf0116f49a4437b3aa1818de8d329"
+    sha256 cellar: :any, arm64_golden_gate: "93f6306023d17ee9555ecdec10f709f0bcfa0f984d9e3d3785269a438838bdca"
+    sha256 cellar: :any, arm64_tahoe:       "efa62045b83e28ee9f35cb10946c66bc65512aeaa28dd6cf3dc550bfff7fc85e"
+    sha256 cellar: :any, arm64_sequoia:     "749faa44b2baea92a6db780d4e29b0adb5b1ddc085e3dc279c129555ffb62fdd"
+    sha256 cellar: :any, arm64_linux:       "4df1852b26346e97a0ff1f6083cd88bde31a01e4477bd30cd555a7b6e2302df1"
+    sha256 cellar: :any, x86_64_linux:      "d048d4d04f65b060bde23d6763c27eae37bab3dff29f50172a64fd11de5161e9"
   end
 
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
   depends_on "pkgconf" => :build
-  depends_on "gnupg" => :test
   depends_on "gmp"
+  depends_on "libyaml"
   depends_on "nettle"
 
+  uses_from_macos "bzip2"
   uses_from_macos "libffi"
 
   on_linux do
@@ -42,38 +43,34 @@ class HopenpgpTools < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Workaround to use newer GHC
-    (buildpath/"cabal.project.local").write "packages: . vendor/*/*.cabal"
+    rm "cabal.project" if build.head?
+    (buildpath/"cabal.project").write "packages: . vendor/*/*.cabal"
     (buildpath/"vendor/nettle").install resource("nettle")
 
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell", "--constraint=aeson>=2.2", "--constraint=errors>=2"]
-
+    # Allow-newer is a workaround for GHC 9.14, https://github.com/fumieval/data-functor-logistic/pull/5
+    system "cabal", "v2-configure", "--allow-newer=base,transformers-compat",
+                                    "--constraint=libyaml +system-libyaml"
     system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
-    (testpath/"batch.gpg").write <<~GPG
-      Key-Type: RSA
-      Key-Length: 2048
-      Subkey-Type: RSA
-      Subkey-Length: 2048
-      Name-Real: Testing
-      Name-Email: testing@foo.bar
-      Expire-Date: 1d
-      %no-protection
-      %commit
-    GPG
-
-    gpg = formula_opt_bin("gnupg")/"gpg"
-    begin
-      system gpg, "--batch", "--gen-key", "batch.gpg"
-      output = pipe_output("#{bin}/hokey lint", shell_output("#{gpg} --export Testing"), 0)
-      assert_match "Testing <testing@foo.bar>", output
-    ensure
-      system "#{gpg}conf", "--kill", "gpg-agent"
-    end
+    message = "Hello world"
+    testing_key = shell_output("#{bin}/hop generate-key --profile=experimental-p521 'Testing <testing@foo.bar>'")
+    testing_cert = pipe_output("#{bin}/hop extract-cert", testing_key, 0)
+    (testpath/"testing.key").write testing_key
+    (testpath/"testing.cert").write testing_cert
+    (testpath/"test.txt.asc").write pipe_output("#{bin}/hop sign --as=text testing.key", message, 0)
+    pipe_output("#{bin}/hop verify test.txt.asc testing.cert", message, 0)
+    output = pipe_output("#{bin}/hokey lint", pipe_output("#{bin}/hop dearmor", testing_cert, 0), 0)
+    assert_match "Testing <testing@foo.bar>", output
   end
 end

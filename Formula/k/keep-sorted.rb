@@ -2,18 +2,18 @@ class KeepSorted < Formula
   desc "Language-agnostic formatter that sorts selected lines"
   homepage "https://github.com/google/keep-sorted"
   url "https://github.com/google/keep-sorted.git",
-      tag:      "v0.11.1",
-      revision: "d1b8264a6fc98800ba7848a806f4e95b349465fe"
+      tag:      "v0.12.0",
+      revision: "2073fa43223dc41f12a10a024ea7f4295e0ae6cb"
   license "Apache-2.0"
   head "https://github.com/google/keep-sorted.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dc6a9f0ba6b4195a705109d92dc92a32ae867381c5645ccd204892c7c188c086"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39eefa6070ae305c37bddcae23b6e361dadf0848b66414c4ff44256b99239a1a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39eefa6070ae305c37bddcae23b6e361dadf0848b66414c4ff44256b99239a1a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39eefa6070ae305c37bddcae23b6e361dadf0848b66414c4ff44256b99239a1a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d808c98a293d733a1c16521554a3973fc147e911c66670fc4edea2c6e9b6fc9c"
-    sha256 cellar: :any,                 x86_64_linux:      "5e92c70cf0038bb8edc70ec3e8f4e27471ea3012185bf1f7ea9870c33d276fde"
+    manifest_sha256 "f146231763e0a3f7e83a3b0e261aa62bd036533fecbe468b4713c0b521c449a1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "454aafcdfe0112ccbd37b8cb8e006a67045bc608b2fa44af5c13fad91e97d1dc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "454aafcdfe0112ccbd37b8cb8e006a67045bc608b2fa44af5c13fad91e97d1dc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "454aafcdfe0112ccbd37b8cb8e006a67045bc608b2fa44af5c13fad91e97d1dc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2b8b9658519fe0018b2a42c182fe3f1efd2c3465659e123a627e93062b469f83"
+    sha256 cellar: :any,                 x86_64_linux:      "8e96c83025ff30e1163843b31bfbe458ad7512f23184aae8fd26b6cf929e44b7"
   end
 
   depends_on "go" => :build

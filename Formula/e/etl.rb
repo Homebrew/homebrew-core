@@ -12,7 +12,7 @@ class Etl < Formula
   end
 
   bottle do
-    manifest_sha256 "94310bf83c3f8be983ace9be69c56502d2963d6dbbe845333de212de45d618fb"
+    manifest_sha256 "9154ef1bd48411579eed463c89eec88b8f3b1043b2474e9d5e59075bae476d66"
     sha256 cellar: :any_skip_relocation, all: "0a4090f4ab50fbb307622bff66ee04cc9150a73eb1213b4130d923153a755f66"
   end
 

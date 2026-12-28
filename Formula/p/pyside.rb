@@ -21,7 +21,7 @@ class Pyside < Formula
   end
 
   bottle do
-    manifest_sha256 "60456a39c9d883fc0e46ab1600cb0ad269329d268641b4ba476552efdbee18bc"
+    manifest_sha256 "df044b2462a9c3acc15f3f0820f3d7246cd6b7e6550f4baf51a251b24547e111"
     sha256 cellar: :any, arm64_golden_gate: "950419af70aa162707d910df0a8b1f0d9c6f8e7c3ddf1c50fa2b493486b73a4b"
     sha256 cellar: :any, arm64_tahoe:       "235ecb564aa9d7c69f9d1951c011f792aa012ed3da23260de0dd127344839866"
     sha256 cellar: :any, arm64_sequoia:     "093cfb9b92833125611dfd7329c0d5496ab980dd9192795b69d6c69533f1412c"
@@ -77,6 +77,8 @@ class Pyside < Formula
   on_linux do
     depends_on "mesa"
   end
+
+  deny_network_access!
 
   def install
     ENV.append_path "PYTHONPATH", buildpath/"build/sources"

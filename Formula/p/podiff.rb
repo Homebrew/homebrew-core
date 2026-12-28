@@ -11,7 +11,7 @@ class Podiff < Formula
   end
 
   bottle do
-    manifest_sha256 "1e26d762df9d3e27090bce83d47582de6b5bbf68ec16986ba25bd17bc738ef86"
+    manifest_sha256 "440d7a773ef5673d6545cdad4f9ad3018e8a03fb8699d77bca367d5c08e245e4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "668e73a3f80bde3d1fade94a13c4e5420ed7ddb5ecfe02e49079d826aeb9d8c8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "625ab776965963465a17dd8c25d5457d8e032218e5a2e329d0ae5d07e46d6350"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f182567ba8a6a7b58d52d49833b794b0347a7e35d32dc0fb786ded005b36f407"
@@ -26,6 +26,8 @@ class Podiff < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "26f2355ea5742f14c20c4ae5b57aa6a50dac0ed10364cf3ce8f2fd7075ed6388"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "4b64d367ffe00d91903f42a1b643e1b467b219f773f8d34b722d1c88ddfcc30c"
   end
+
+  deny_network_access!
 
   def install
     system "make"

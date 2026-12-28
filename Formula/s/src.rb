@@ -14,7 +14,7 @@ class Src < Formula
   end
 
   bottle do
-    manifest_sha256 "b638ecb01291aee8223aa4add3a3858814701e47a54ae67f6756f3abb66d62e6"
+    manifest_sha256 "3dc9d1e0ee6c9784a1993f73b7aed8383c15ea182be03dd309f8ded63498a6e1"
     sha256 cellar: :any_skip_relocation, all: "1f93fcacb4087ebac44a21d38703122dcf6b86b6c64e6b5b9a20c1d3b571fb91"
   end
 
@@ -22,6 +22,8 @@ class Src < Formula
   depends_on "rcs"
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     system "make"

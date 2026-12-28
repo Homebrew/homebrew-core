@@ -16,7 +16,7 @@ class AwsIamAuthenticator < Formula
   end
 
   bottle do
-    manifest_sha256 "9a8c8f793f85f20bede1539430a8b487521b538a7b1d2958a1feb98c40e8d7b3"
+    manifest_sha256 "f25a896faedb8499e1ddce6caedc4ec3415744cc7a6ffaf1a3edc912cc2a8f26"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99d92ef9c5b585053efe36e6c9b344b1d83c3812db38bcb1a04aa8efc9f35b44"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95048e7833066b8fd97bf1f53d28897313ecbf2a1e5f2b0539a0f33973a7e23d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6eaec6bf97e4308d1a157b65a106257409d9ac1d77d3a99c7cd151669be579f1"

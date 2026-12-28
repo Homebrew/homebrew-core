@@ -3,13 +3,13 @@ class Fobis < Formula
 
   desc "KISS build tool for automatically building modern Fortran projects"
   homepage "https://github.com/szaghi/FoBiS"
-  url "https://files.pythonhosted.org/packages/a6/09/e04a8e9ea542632a5203b2ee63eb7d1fbef4bbeb779e71a10123a87ee66a/fobis_py-4.0.1.tar.gz"
-  sha256 "e367ec263f6dadead927238d50cc32de5fdd567d7595538033f5e86fd80d53be"
+  url "https://files.pythonhosted.org/packages/f5/7e/5384c652415b08a621f5f341c914fff5b7fd70b573f45a083e8e70c06f1a/fobis_py-4.0.4.tar.gz"
+  sha256 "505414943fa893b29d8b0819a72b01e5b7a82a6d4f9e471d48c7342d6a8466df"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "6feebe301441f2ae984349f48495d75aaf6b4a5b348b45d727dfd25450e4dce4"
-    sha256 cellar: :any_skip_relocation, all: "41770836ebd46b95bf9cc60d49896f389b893b7371e91f086430026874bcccc0"
+    manifest_sha256 "f52a69a3e2ff2cdd41528039454ede36ff9326f1fd687c3bf01a2457c35b900f"
+    sha256 cellar: :any_skip_relocation, all: "7485916eed6500ab93aa68bc21fff1f434dda3679d872b1488fe4753006cbdd1"
   end
 
   depends_on "gcc" # for gfortran
@@ -25,8 +25,8 @@ class Fobis < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
@@ -50,8 +50,8 @@ class Fobis < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
-    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
+    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
+    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
   end
 
   allow_network_access! :build

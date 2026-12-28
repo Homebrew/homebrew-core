@@ -2,8 +2,8 @@ class Seaweedfs < Formula
   desc "Fast distributed storage system"
   homepage "https://seaweedfs.com"
   url "https://github.com/seaweedfs/seaweedfs.git",
-      tag:      "4.57",
-      revision: "7ccf7edddc94ae5a5a86ba8fa34acefbb8a706e1"
+      tag:      "4.59",
+      revision: "60e76eee9075655a9020b59f1251431b2241f40a"
   license "Apache-2.0"
   head "https://github.com/seaweedfs/seaweedfs.git", branch: "master"
 
@@ -13,12 +13,12 @@ class Seaweedfs < Formula
   end
 
   bottle do
-    manifest_sha256 "aa84bcb289a62f48f06d3dab57d7a43fd3ca02724d689131149f446a30c7f676"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8f0f6e06b0d0f1eeaa302737d16e7c777cc121c15b9cd83e8ab3889253a1eea"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3317dde21c5fcf16fb519ce3b41b4fda0c0af6eddb7cdaa88b16249cb1b12788"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a2f549ee564a229fd7d41ac2c1c026a875c2992de6c63419de6adfdf96456485"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5707c89d93cd313711a10e4a67b038f0c227503a975fbd3f26b1af707950d11e"
-    sha256 cellar: :any,                 x86_64_linux:      "0eb5306f07330cfc86ec546ba6779a8a2b93d16142989d4995a128f01c5f894b"
+    manifest_sha256 "29b379d19c2b751f8a20d0803878bca27cf3148db69f9cec665901ee94b71dcb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "afea3e31fb6bcdcd63554365e744fa32b711fe8e615cddefebd5e190e9e85134"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4c88766b013cdea31850f9d316f6bd2154f1a3e42c1600edaea4908eb10b2189"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "365036f7bb33fc3ab33d99e8098dad70e5bc0bbbea0256c35f8203b30a4a7067"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "94d03709a62006334d58e453d4bc9df16bc10ab4624a254fff387641f2b3c42f"
+    sha256 cellar: :any,                 x86_64_linux:      "85dd77e8b903e4e405746adb862209b30d79a44c4ef4e9857ffe905332a1c387"
   end
 
   depends_on "go" => :build

@@ -12,7 +12,7 @@ class WlaDx < Formula
   end
 
   bottle do
-    manifest_sha256 "ed66fd59ceefce76863dcc3a160dbeed9d864eeb50538daae3209b65123d44be"
+    manifest_sha256 "bdf662762aaafd85f16cc65ff3b35f345768002b5201c84a4674eb45390066db"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7230f5650cac652adaca7fb136ce59fc971b990d57df21dad0a83ad8f24fca00"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4adc4db22f13df61bc519a47b7aa988c79ebc2bafb33b2da5921f0adecc80a6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2aba608f95d91e16331e2b435a12f32672e80996fae0f12f298d8db8d69f176d"

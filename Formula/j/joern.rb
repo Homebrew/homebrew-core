@@ -1,8 +1,8 @@
 class Joern < Formula
   desc "Open-source code analysis platform based on code property graphs"
   homepage "https://joern.io/"
-  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.706.tar.gz"
-  sha256 "ced7cdfc0e35d64cff544ba34ebcc70fc2200364a81af293e82bd6174fb60557"
+  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.720.tar.gz"
+  sha256 "63a58e7c779ebc2ea8daf4e6d4feda6f0d1e1937b37895076acbe3942a0fe520"
   license "Apache-2.0"
 
   livecheck do
@@ -12,12 +12,12 @@ class Joern < Formula
   end
 
   bottle do
-    manifest_sha256 "016d9ae5dea5a0969f5dc48b7eb8e4d089774ef26dea6dcfa15ef2327650d8fe"
-    sha256                               arm64_golden_gate: "5fc5491f7a1fa47d0ca2ef05f9c291a16bae7f099217d4be2195aec8d7246f79"
-    sha256                               arm64_tahoe:       "2b371724e78748b170a079a4839edf38d863fdcd64173d1ca021e213282f4720"
-    sha256                               arm64_sequoia:     "f5d59ff346eaf0c06d6e4f56314892d7de2e1ff1829e47f2f508f6629a708361"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e67a5c572ccf1f384c7499a7faa1672aa7f2c85e8ece24940f6d411c79f912b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b1ae0a3fe8b5d406bce2995f2a420346ab49652a797d66ae6f2e45a3e338a6a2"
+    manifest_sha256 "58505912803de746e227b19a6450c1d711ec7f567004a8b6bae8846b369629e2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d3c7f8fd9a45aebd5868cc8dcf9e1f8634f40e6de710c8f5d1b771ad78854aa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "036177f52d30e28ae98c63acb4ae1d0e9e70fe9e94fd19d88d0855930a0d8d7e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d3c7f8fd9a45aebd5868cc8dcf9e1f8634f40e6de710c8f5d1b771ad78854aa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c129ca28d587f2ebc470a3c6727c25b7faf8464421db8c8b7e9ba2aca555168f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d8eecd03bd43926d34f0c627ff88a74bb1850c435c0524ceacc33cf3dc0f24c4"
   end
 
   depends_on "sbt" => :build
@@ -30,9 +30,13 @@ class Joern < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    system "sbt", "--server", "stage"
+  deny_network_access!
 
+  def fetch
+    system "sbt", "--server", "stage"
+  end
+
+  def install
     cd "joern-cli/target/universal/stage" do
       rm(Dir["**/*.bat"])
       libexec.install Pathname.pwd.children

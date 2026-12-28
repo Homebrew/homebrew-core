@@ -6,7 +6,7 @@ class Sonobuoy < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "306bec4cfea43d550b7f1ab5750268ebbb3f3433d4c7713630fcb9930ffb4e36"
+    manifest_sha256 "07b5b8375989e2ed1d4e9edb316b7f4fd1bb713163a7ef6fe23e7b1b04bd05df"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4f21f61e9d481da3cb13d64bba72d448bef8836c848f1666b26a9c18cadc2e07"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4f21f61e9d481da3cb13d64bba72d448bef8836c848f1666b26a9c18cadc2e07"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4f21f61e9d481da3cb13d64bba72d448bef8836c848f1666b26a9c18cadc2e07"

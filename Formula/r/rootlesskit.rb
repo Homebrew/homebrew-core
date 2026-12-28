@@ -6,7 +6,7 @@ class Rootlesskit < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "c8c1d80892d9560a0c8639a7667b351fa3a4cdcda3502b26b950c892e22bbec6"
+    manifest_sha256 "bd40098c1dbdb02bbf7c08a51bb4a18c37363b49304a3975aa12ffb72827e1a0"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "af5073620e44e0dd083ed6b23d8dcb6d4fc1a6a6c1960b6950d2831dabb0d093"
     sha256 cellar: :any,                 x86_64_linux: "d28f02510402b09f86bb3f9fa6f2991c953b4e78f6dd8735ac3d26f1411d47f7"
   end

@@ -6,7 +6,7 @@ class Celero < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "34e2e314adbe4eedbc519e3f12299c22de5cb59f4699860f26975192ea11c99e"
+    manifest_sha256 "d307e329d841e4795e0964df3e8a9c0a25b8492158296398415ea5e3fb887623"
     sha256 cellar: :any, arm64_golden_gate: "13234332507813ce6ca697c3e29cfbfae9bb0f968c55868088fabacda02c682c"
     sha256 cellar: :any, arm64_tahoe:       "033c14ed7ae9951211dd6df5e954e8448df5a188500ac98c6730cb603956b146"
     sha256 cellar: :any, arm64_sequoia:     "ad391694b44de357d82b137789054d342973477b394bdd014f6a1065cbbeb0a8"

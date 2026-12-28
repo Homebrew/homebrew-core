@@ -6,7 +6,7 @@ class Seal < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "a8a16e4474361b1882324ec92af8e2eaca77ce4ce1642652f5742b71360712d7"
+    manifest_sha256 "45d656f6a75f8ede2959b79d8cdd81b7bf21c39fed2b28b5ecfb1abacb221ec2"
     sha256 cellar: :any, arm64_golden_gate: "4e0dcabd933a0bf6bf54762858f5f1d5fe27b8e067160028912db4391e0c7723"
     sha256 cellar: :any, arm64_tahoe:       "07e8d6e8dd98d7c0209bc0791affd9836bf62118972ebab9d0e874dc0c950795"
     sha256 cellar: :any, arm64_sequoia:     "908d3080a14f61074bc928d5eee12a9c0983349d241e96d986f2b0b556c66d95"

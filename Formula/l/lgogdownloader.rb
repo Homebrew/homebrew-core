@@ -4,6 +4,7 @@ class Lgogdownloader < Formula
   url "https://github.com/Sude-/lgogdownloader/releases/download/v3.21/lgogdownloader-3.21.tar.gz"
   sha256 "1d02d5a0491915bc645a91706b73224a6bc65670b5bceda77956c295177da6df"
   license "WTFPL"
+  revision 1
   head "https://github.com/Sude-/lgogdownloader.git", branch: "master"
 
   livecheck do
@@ -12,12 +13,12 @@ class Lgogdownloader < Formula
   end
 
   bottle do
-    manifest_sha256 "b456853c9ea7c310e20438af40dce086478214f262244710a16f9c70bdb2ebf7"
-    sha256 cellar: :any, arm64_golden_gate: "3096a5f6d06e112e7571f9ed0b75bdf3bfc5599aa1cc9f75a8f08b8d5ce82a79"
-    sha256 cellar: :any, arm64_tahoe:       "4fcf3519b06fff1143c0cc6c26aa97c9669324121e4d9d32c41dbba207b7d7a2"
-    sha256 cellar: :any, arm64_sequoia:     "f4f22a27fd5934ef92e371d7d7102f50e94075ef703b5198600cbd5b3aa63b8a"
-    sha256 cellar: :any, arm64_linux:       "4a4d502000ad989cc800cbda7c3eb4062d26e1d60ff5f377cf740683a3142542"
-    sha256 cellar: :any, x86_64_linux:      "41228bce25ffbdda6470b3211f082efa8065b82ce1158603c52356ddc413fb62"
+    manifest_sha256 "196b1175ebd86b89922a334828b5027231f0c8a3b09a0ae0133b745bae1ac8ef"
+    sha256 cellar: :any, arm64_golden_gate: "c8e72d0fa6d02ca9974679511e777dc4e6c5d8fecd586057be00a92e5cab65ed"
+    sha256 cellar: :any, arm64_tahoe:       "44b94829fdbff94a2ffb314a795c24baaed2de66e8cdf893d20f4762b70d6185"
+    sha256 cellar: :any, arm64_sequoia:     "0d3e63d80b3e28194d44ad1da44d2d062ee7be83a5777ad47900a9d1bda1e029"
+    sha256 cellar: :any, arm64_linux:       "060ed2e99b9a12881500b33568e393e1d05ed3ef5f0ce9247785b5e3e1bc6612"
+    sha256 cellar: :any, x86_64_linux:      "7c80a75d5dd10bbcca86d8eda448c01c4aba12af9defc4febec495aeb53d43b0"
   end
 
   depends_on "cmake" => :build

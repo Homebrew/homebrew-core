@@ -10,7 +10,7 @@ class TrashCli < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "cc4ce80209e4e2c92cf5e1405eee19b77758fac2a10ab5d9a564b0675f9a9ddd"
+    manifest_sha256 "b1312324400d41b377e923a6fb43a7d7bbdeabe9ae15bfdd5f12da1981b12260"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04268e97c1da1b84dfe9f6206a45a94921253c0e3fab08e97b5961ad6d0afd0c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a6144dacb34d2ac1bfc3f5180aac37d575f8eb7f75200730e8970fdb00c08d5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0032cc531121a61087393bd3d65fe48e501dd39fc1b2be7497a8387cbfd28d7e"
@@ -35,6 +35,8 @@ class TrashCli < Formula
     url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

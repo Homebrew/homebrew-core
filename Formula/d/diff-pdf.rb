@@ -4,7 +4,7 @@ class DiffPdf < Formula
   url "https://github.com/vslavik/diff-pdf/releases/download/v0.5.3/diff-pdf-0.5.3.tar.gz"
   sha256 "dc4004fe1199eebf381b5e0f2a60b6b59ff73434730e4f0aae1e0d02fa171b98"
   license "GPL-2.0-or-later"
-  revision 1
+  revision 2
 
   # Releases are created as GitHub pre-releases and promoted later
   livecheck do
@@ -13,12 +13,12 @@ class DiffPdf < Formula
   end
 
   bottle do
-    manifest_sha256 "d9385b019246f16de9802251b40f16ae3831b6ee210281a1740379e5c0a2e26f"
-    sha256 cellar: :any, arm64_golden_gate: "b0f369e96595e1c71c820869b8c9e64878911d6a3d55b8e50dfee3e19b70cdbd"
-    sha256 cellar: :any, arm64_tahoe:       "fc79a1e968f7019d2e632ae2c03055907ed3240412c052aa51c411523ae62a2c"
-    sha256 cellar: :any, arm64_sequoia:     "94800b9fe7649ca7ba806692ca49cb749e8054653849f44ddd81baa9448e6f17"
-    sha256 cellar: :any, arm64_linux:       "8b395bf48d6e1adf3a62cb9050fe33e24b7b375cecb891ab165c732d775ccdac"
-    sha256 cellar: :any, x86_64_linux:      "15b8ff225c5839e99cfa1e878302002608412b78e9cde441638b26e8e3057dff"
+    manifest_sha256 "dff29e4ef777b7c2b81fa6265b97843816fe2e0eac99fe9125b0d93b9b596dfb"
+    sha256 cellar: :any, arm64_golden_gate: "c4fecdb120990a98efa3f83233c4bcc70ea75ce41143071dabea15252c12a54f"
+    sha256 cellar: :any, arm64_tahoe:       "29e66a953b56676326c105a1da416d022fabf273ff77ef679984a714e4dcff98"
+    sha256 cellar: :any, arm64_sequoia:     "4e854e11a5797b2ff1b5971e60b997c2bd2e1529f75571d544699280fe2e52f1"
+    sha256 cellar: :any, arm64_linux:       "6f62809b55dee9b7c6bb1b0c00bf70314cc7a66594fd18c65301f85ddb791446"
+    sha256 cellar: :any, x86_64_linux:      "c9e677907b110eb23ccb0f95de28eb1f49d7f7f3f1512502df288d4bc32e0294"
   end
 
   depends_on "autoconf" => :build

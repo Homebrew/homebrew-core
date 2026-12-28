@@ -1,18 +1,18 @@
 class Serie < Formula
   desc "Rich git commit graph in your terminal"
   homepage "https://lusingander.github.io/serie/"
-  url "https://github.com/lusingander/serie/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "70f469e3c4264c88294a94516cadbc7dfe644de4eec76263965904da7d6b4b8e"
+  url "https://github.com/lusingander/serie/archive/refs/tags/v0.11.3.tar.gz"
+  sha256 "4ec71c5f97cc0b40ec93fca9f9ec16d4a19dc9a8bb8211abf27ccbb9fdf5554f"
   license "MIT"
   head "https://github.com/lusingander/serie.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a1aaa901d4f41027434ad60b20c6aeeddde87217a25dbd5881c7693316609285"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5c0db491695e530f4809d0d34b193438cafc0b7302f137ffe9269c5b8754e74"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4c053e2aec7723b0ec135f377b865b938bd691744a17728a6ed6991928f8eeb6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e348ba596e607be52ccfda3cb5cf696e799e01daeb9c14da59794d5033bf38b0"
-    sha256 cellar: :any,                 arm64_linux:       "61d17464f73f5e11ce9dce63d621cddf08e207d978f04a31cb5e09000644d761"
-    sha256 cellar: :any,                 x86_64_linux:      "41dece9ac20eb16fbfa62cecf38dfe6930daeb3cff9318d0eff7e389965e72f1"
+    manifest_sha256 "7fa46da65d40eb5853f84ee4b14135c3a8f982d725c64d6d1ff33f4e832749a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23871508b28d09c8dadc012a620a0dbee12719042758c3b184779cae6a62010c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "636e6d9a5ed767bcb13618995cbb3d56835f05d8f5b9acc8a14adcb8a5756bca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad8bc17d31ad3921222e9fbec082505fb0524d81cfb7fa61dab8b77e240f14e2"
+    sha256 cellar: :any,                 arm64_linux:       "9ccde156b5108dfb2ccc57c7c92c87b0a668a2bd8bdac79300565cfc7bbf0230"
+    sha256 cellar: :any,                 x86_64_linux:      "82cddd2a5cf766b507e759224511c2e0377118da94b208e144cc2f74d503ad6b"
   end
 
   depends_on "rust" => :build

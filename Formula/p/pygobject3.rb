@@ -1,19 +1,18 @@
 class Pygobject3 < Formula
   desc "GNOME Python bindings (based on GObject Introspection)"
   homepage "https://pygobject.gnome.org"
-  url "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.1.tar.gz"
-  sha256 "4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23"
+  url "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.2.tar.gz"
+  sha256 "8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9"
   license "LGPL-2.1-or-later"
-  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "d99869d7ce537dfb15752f2cbf018e13609f0e5128e1ae4a38d3f5530bc74efa"
-    sha256 cellar: :any, arm64_golden_gate: "cca83b04f8a52af9170b2760a68fb79451e91575fa282cbcc411f1a76b062be5"
-    sha256 cellar: :any, arm64_tahoe:       "5cbf0e81e7a640d252750b4ec68d88576b4db40d68b43f670cdf55ea083a5991"
-    sha256 cellar: :any, arm64_sequoia:     "439f8bf0ac8846dcd7732f01329f6ec579065c83a7c8ac4e121b64593acff586"
-    sha256 cellar: :any, arm64_linux:       "beb4512e787416ca0951d53b60926690dafc5405db8b73a91de7f9e35140130c"
-    sha256 cellar: :any, x86_64_linux:      "6e3682a80ea3584c1bfde8c9f5c8d45cdef7f14b9916866b96b2e3b3b542e155"
+    manifest_sha256 "c2883af17f3f728b60a07a9ad3028c7128c80a066677b4fb4ac9ee371e711e16"
+    sha256 cellar: :any, arm64_golden_gate: "12d3b1efb7090d325430ec0341736a48fdb2a76ff951c8ae60ebfe3abc0f3a28"
+    sha256 cellar: :any, arm64_tahoe:       "45a03098e57cebe4fd25c1a2622611615d3324d7dd9b4b78c0a9e735667d1524"
+    sha256 cellar: :any, arm64_sequoia:     "a6a85fd988942a73ab8faf0915f07270604f14768f5c55bf3133f35beffbc165"
+    sha256 cellar: :any, arm64_linux:       "b09d000c69c070d22afbf60188454421a49f0ce3ff27dc9f9844f9bfff498f2b"
+    sha256 cellar: :any, x86_64_linux:      "8de1518734b91afb8c5c616832913a6d53908d84cff3e8b6a14565af2bf9c7ca"
   end
 
   depends_on "meson" => :build

@@ -7,7 +7,7 @@ class Latexdiff < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "18d835fcf3d913ee5398274098b9aa71e7eff4da054f69b1adb26c6598a66848"
+    manifest_sha256 "e95c45a4874f23998ff2641bbc2fe9e3f8a1a874cc43d263c37c6a88f881992d"
     sha256 cellar: :any_skip_relocation, all: "7d747cedc4241a804cc7280b7605d20853ddfdbad574b7ee90fabca194f23152"
   end
 

@@ -6,7 +6,7 @@ class MimoCode < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b144e4a337788e37289cf24cb70221f07788c10bb05fbe9af71e0416e9c90fd3"
+    manifest_sha256 "aaf3cb37c8743b9bf5388dabddbbb794016390877b3eeff51e9d5a5cb77361ea"
     sha256 arm64_golden_gate: "864fd2b4ea40c65e5aba955f3f110c9e68b6be93c55fd9ffeb2156538cf2ee64"
     sha256 arm64_tahoe:       "b7993219d1523099870c0e679caa2846d5f1db871174d17c356725b78a96c189"
     sha256 arm64_sequoia:     "a943d7f21491ad241ae18a884d04bd041e0deccfafaf7fd9ea1ccbac062567f3"
@@ -22,6 +22,9 @@ class MimoCode < Formula
   on_linux do
     depends_on "icu4c@79"
   end
+
+  # Build needs to fetch https://models.dev/api.json
+  allow_network_access! :build
 
   def install
     ENV["MIMOCODE_VERSION"] = version.to_s

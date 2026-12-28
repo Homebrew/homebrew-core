@@ -7,7 +7,7 @@ class AtomgitCli < Formula
   head "https://atomgit.com/hust-open-atom-club/atomgit-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "921692783b2734a325c8ec4edff993fcef8bc669c925ad03af026fa3ad6362f0"
+    manifest_sha256 "179b6440f569a2555b7c77fd776d2598232ad04dd889091429229f520cf944a2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "382a3488be0d58ac1ce924fd94d121c66744eacb3fbce7f04d06869c73a86bf0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "382a3488be0d58ac1ce924fd94d121c66744eacb3fbce7f04d06869c73a86bf0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "382a3488be0d58ac1ce924fd94d121c66744eacb3fbce7f04d06869c73a86bf0"

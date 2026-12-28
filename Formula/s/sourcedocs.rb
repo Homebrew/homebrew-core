@@ -7,7 +7,7 @@ class Sourcedocs < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "f9c6238e074b6ceea1718bfee41baf1cf3a7a74be1de5ce6b1fa034a93a8b5bd"
+    manifest_sha256 "32c33a92088643bd3d7e3d4489b26c0d8e465ff94f4d61d3a51441d7fe46fb41"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac549f7f815d8bb4050078cf69316c7c9a53d672edf13bfd2291242e0bd45710"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f04c4c5a56ddc3c0278cc681ae25fd79394ca2c7a24707aa0b7fd347d1bfd8c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b9ee4c05d8785176a69b0eae29935840fe1b185c34195fbf46ec4b45131d61a0"
@@ -38,7 +38,9 @@ class Sourcedocs < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     if DevelopmentTools.clang_build_version >= 1600
       res = resource("SourceKitten")
       (buildpath/"SourceKitten").install res
@@ -51,8 +53,16 @@ class Sourcedocs < Formula
 
       system "swift", "package", "--disable-sandbox", "edit", "SourceKitten", "--path", buildpath/"SourceKitten"
     end
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
-    system "swift", "build", *std_swift_args
+  def install
+    # FIXME: need to update brew as Swift 6.4.0+ doesn't use ld shim anymore
+    if OS.linux?
+      args = ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
+             ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
+    end
+    system "swift", "build", *args, *std_swift_args
     bin.install ".build/release/sourcedocs"
     generate_completions_from_executable(bin/"sourcedocs", "--generate-completion-script")
   end

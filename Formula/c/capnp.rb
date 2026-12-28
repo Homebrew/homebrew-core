@@ -1,11 +1,10 @@
 class Capnp < Formula
   desc "Data interchange format and capability-based RPC system"
   homepage "https://capnproto.org/"
-  url "https://github.com/capnproto/capnproto/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "d5ebdf858e9885c33d4b3f765006d68bd66e9b002bf4d607ff4317ef9c1aac6a"
+  url "https://github.com/capnproto/capnproto/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "b293b30426b0cb7cf528a24c118ba484aaf9fbed887b723aded02ce4f369bfa2"
   license "MIT"
-  revision 1
-  compatibility_version 3
+  compatibility_version 5
   head "https://github.com/capnproto/capnproto.git", branch: "v2"
 
   livecheck do
@@ -14,12 +13,12 @@ class Capnp < Formula
   end
 
   bottle do
-    manifest_sha256 "3b9990f0837d4494c7a30f1196f9c699b92eb78a2d6d4f04f6eff154793eb2f4"
-    sha256 arm64_golden_gate: "c93c4d469c9c1d622f27599c2d7db57a0fac4abfdd87a894f4876f625fca2d79"
-    sha256 arm64_tahoe:       "2cb6da9ca100911929078f9f17fd685f7d99d2f6177a6bef2ef49bc3a2acc641"
-    sha256 arm64_sequoia:     "c90ad45691676a76f0159fd4f2873036a4c27473bdfa850b00f5323d641f262b"
-    sha256 arm64_linux:       "38497a941782c5cc37c5c521985745cd9f25dfffd3e9ae68ea6244fc040271fe"
-    sha256 x86_64_linux:      "10155993c95adc1cc307148535255815e6a94e657325696033eb7d4291059f67"
+    manifest_sha256 "e3336aa5038247f9fce6365a6f7b795bd4ff3eb4027a82ce731d34c526f4d554"
+    sha256 arm64_golden_gate: "28f1483ddffc1244d05c573842624c354b2ac8b46c4c36181c1c6bf5520b26e9"
+    sha256 arm64_tahoe:       "849e7be93e3c32829cd24477a83893c33eaefd40e633af0527266838ceb99229"
+    sha256 arm64_sequoia:     "f997ea52ad6a412f2f0570616c9e7644023034721dbac209a573b218839f4893"
+    sha256 arm64_linux:       "e6878becdc40a56a75f613f6faa61d36560d4b6ce3c705a99b6bc5a42931878c"
+    sha256 x86_64_linux:      "7cdad3dafeb3740844e17ef07d36ddafd65037c7e9c26d3ec2580d9373fb6f7a"
   end
 
   depends_on "cmake" => :build

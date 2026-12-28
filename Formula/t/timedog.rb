@@ -8,17 +8,20 @@ class Timedog < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "689cf08439d98d28f26cba554943fb00c268d71971d49a2c7887d5721ceb18a4"
+    manifest_sha256 "4cdbec93a5d946c1e5fb2445f4a80335482691a5632d97b21ddeb9b877d8a810"
     sha256 cellar: :any_skip_relocation, all: "a0e45f17640f67392a0681305ed9ea138fde831f355a79ef857d05e1fd7e0b9e"
   end
 
   depends_on :macos
+
+  deny_network_access!
 
   def install
     bin.install "timedog"
   end
 
   test do
-    assert_match "No machine directory found for host", shell_output("#{bin}/timedog 2>&1", 1)
+    # Ignoring error code which varies across macOS runner
+    assert_match "No machine directory found for host", pipe_output("#{bin}/timedog 2>&1")
   end
 end

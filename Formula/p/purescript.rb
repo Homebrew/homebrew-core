@@ -15,7 +15,7 @@ class Purescript < Formula
   end
 
   bottle do
-    manifest_sha256 "97ec1a2a40a5608228bd3bb51eadd0ebd9b59dcb899022982651672b6e525a76"
+    manifest_sha256 "f5332fb29441d9ae7cd2c6435af696034ebdfcef4c6a1b39b9ae50a18b3f0916"
     sha256 cellar: :any, arm64_golden_gate: "4e72779d2a8eb53130a068d910252049522cea40808c689c118ee9689c298b82"
     sha256 cellar: :any, arm64_tahoe:       "e4c221120015d3fd023a9203a494a212891a773adb3d6bbaf4555d6d5c5e9f74"
     sha256 cellar: :any, arm64_sequoia:     "197217b63df2f12b97d25c3fedb75b484555296b9aafafd167e41f28af72801e"
@@ -36,16 +36,16 @@ class Purescript < Formula
 
   deny_network_access!
 
-  # Minimal set of dependencies that need to be unbound to build with newer GHC
-  def args = ["--allow-newer=base,template-haskell"]
-
   def fetch
+    # Minimal set of dependencies that need to be unbound to build with newer GHC
+    system "cabal", "v2-configure", "--allow-newer=base,template-haskell"
+
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
   end
 
   def install
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do

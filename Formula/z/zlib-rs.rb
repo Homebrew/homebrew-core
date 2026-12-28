@@ -1,18 +1,18 @@
 class ZlibRs < Formula
   desc "C API for zlib-rs"
   homepage "https://github.com/trifectatechfoundation/zlib-rs/tree/main/libz-rs-sys-cdylib#libz-rs-sys-cdylib"
-  url "https://github.com/trifectatechfoundation/zlib-rs/archive/refs/tags/v0.6.9.tar.gz"
-  sha256 "3e0ede4c8cb9d8a050d1ab9d22a1cac11c8576beb894b7d0c546585959480c6e"
+  url "https://github.com/trifectatechfoundation/zlib-rs/archive/refs/tags/v0.6.10.tar.gz"
+  sha256 "a8a304c285d037b1cf224cdacb9aff1838a03a8cf8c3915d6c592043c0793a37"
   license "Zlib"
   head "https://github.com/trifectatechfoundation/zlib-rs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "86c04b25f03dd8807927b51a72e1e2205ade938b56b81ca8e3f3f8febe132c0d"
-    sha256 cellar: :any, arm64_golden_gate: "eebf6ac26374c8d65efdada4c332db4bc62280ca3504febbca8f5ab0fe8ab89e"
-    sha256 cellar: :any, arm64_tahoe:       "6d6b161bc2ede32fb5404b09d81e1a75c2a0c44520f32368db2cff7da6fa6418"
-    sha256 cellar: :any, arm64_sequoia:     "f9f9b9aa18ac9d95aa964d84803d454972df798a2d4da26628ec50c990b873e8"
-    sha256 cellar: :any, arm64_linux:       "cfc4d7e4a844799753615b9aad4410389da8721035414c3506363baf2b3a20f9"
-    sha256 cellar: :any, x86_64_linux:      "ead1f4ef7ff1c9a2a1560a37cf85cc59fac336ffa7d1b226375aa73a8f82cc2d"
+    manifest_sha256 "8f4edb10a665a3348d28ab152cb327152e54f047f2f2bb0fe73cd07028a2227c"
+    sha256 cellar: :any, arm64_golden_gate: "7ff83ca831c63f5fd540f74b9f718c9101577941d436023e67f753ebcb0a6bc2"
+    sha256 cellar: :any, arm64_tahoe:       "df1f84bb926c12dfbdc411b5920864c6246ca587001a35dafce32ba94e152fd9"
+    sha256 cellar: :any, arm64_sequoia:     "bd4e0d4865b771b99c28a0b845ca0144c3ba59b17ad476ebd2f7d3193a9f48a1"
+    sha256 cellar: :any, arm64_linux:       "3e21a65f387e6a8ef4ba14349afb2acd3004f515c0110c6d39d9d7f2671827f0"
+    sha256 cellar: :any, x86_64_linux:      "dd3638b96446d833febae07262d80e683884629cfe5a3d5442b128990b97c04b"
   end
 
   depends_on "cargo-c" => :build

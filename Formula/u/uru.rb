@@ -6,7 +6,7 @@ class Uru < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "d90a2cb3df64681bcb2bd7adede4b06cfd9481d37bf33e352bcb8fdf4bafa5d1"
+    manifest_sha256 "0b2b03429a851f058615a2525cf8baf3fa0fafdb48fbd8f7ca3284a8857f8717"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a058d1acb57ce49ad54c2c8f265d8a7089ed2d6982b284196f3d52476b5134f8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93a4aa65b18a37ece4076353fdfee72392dae4a84118ac70e25d0cdd2829ae63"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5422b52374d4e7de9f934714fabe3b984a1e76fb795cc82cdac81c7477bbcf5"
@@ -21,6 +21,10 @@ class Uru < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "3457892313460eef01491b76a45a15a2acca89237f911a482137fb09dcfa6c82"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "36ec6869ab83065e9bc5a08b7a4ec769297c4e608bc85001886d73598919c6cb"
   end
+
+  # Repo https://bitbucket.org/jonforums/uru not available anymore
+  deprecate! date: "2026-12-18", because: :repo_removed
+  disable! date: "2027-12-18", because: :repo_removed
 
   depends_on "go" => :build
 

@@ -1,15 +1,15 @@
 class Socktainer < Formula
   desc "Docker-compatible REST API on top of Apple container"
   homepage "https://socktainer.github.io"
-  url "https://github.com/socktainer/socktainer/archive/refs/tags/v1.6.1.tar.gz"
-  sha256 "13c4197c0a25733aa9d7ea4ddb6042176d7060a014075edb054f708de5647c0a"
+  url "https://github.com/socktainer/socktainer/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "4859c5bfc4fd69029b5ac312547d5990f2eb8d6c0c163b3112e7da0251860c25"
   license "Apache-2.0"
   head "https://github.com/socktainer/socktainer.git", branch: "main"
 
   bottle do
-    manifest_sha256 "16dc88ae08e2fe3b8576fa3d9222c6f2d9ac345d344cfa7f26732c2f3bf8d104"
-    sha256 arm64_golden_gate: "47618ef2dde1e57376c3a2ab6fef17cdfbf238b8ebe51616dd22e61160684171"
-    sha256 arm64_tahoe:       "7e0ea9616079789a3684bb4d959c9e1a8ed03d51dde4cf076040d7caef2f3b1f"
+    manifest_sha256 "8191649dc532d30d231b27723ce102e0cea053bf12df9d0fab7559419763795c"
+    sha256 arm64_golden_gate: "79a5796d5b0578aa3bf291654a52ce20093b61b2381fbc3790d16f2fd3f15d46"
+    sha256 arm64_tahoe:       "cf08fe359549ade4b174487fb5436c87ccbcb1215525dd149d7caa012ae59501"
   end
 
   depends_on xcode: ["26.0", :build]

@@ -1,8 +1,8 @@
 class CmakeDocs < Formula
   desc "Documentation for CMake"
   homepage "https://www.cmake.org/"
-  url "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1.tar.gz"
-  sha256 "a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e"
+  url "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2.tar.gz"
+  sha256 "643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7"
   license "BSD-3-Clause"
   head "https://gitlab.kitware.com/cmake/cmake.git", branch: "master"
 
@@ -11,12 +11,12 @@ class CmakeDocs < Formula
   end
 
   bottle do
-    manifest_sha256 "5b4fe280b00410740841d62fa6398e97ff513d1bef36358b09840067edf7108c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d69f13702cc8a42122c611747cc628a7afddab78ac3603ba0e444eb7416fa353"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d69f13702cc8a42122c611747cc628a7afddab78ac3603ba0e444eb7416fa353"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d69f13702cc8a42122c611747cc628a7afddab78ac3603ba0e444eb7416fa353"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e19544a58f149fa1a3933e05e7c8da67d82d7b3e59c6c47c9674a379f1aab451"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e19544a58f149fa1a3933e05e7c8da67d82d7b3e59c6c47c9674a379f1aab451"
+    manifest_sha256 "48ce9354c43347febf22edc6b34d5141b14563db83373f45af7b7521c3c2ae3a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed219588b9e4f1df086e16567f5411ae764e3507272dab3b76eb596bca48fd04"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed219588b9e4f1df086e16567f5411ae764e3507272dab3b76eb596bca48fd04"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed219588b9e4f1df086e16567f5411ae764e3507272dab3b76eb596bca48fd04"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2c2d36d0734a9d7cd47fe4e3eb601261b84163937a3a3366933e6c81ced0e6cc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2c2d36d0734a9d7cd47fe4e3eb601261b84163937a3a3366933e6c81ced0e6cc"
   end
 
   depends_on "cmake" => :build

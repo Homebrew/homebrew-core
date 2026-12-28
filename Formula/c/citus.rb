@@ -1,8 +1,8 @@
 class Citus < Formula
   desc "PostgreSQL-based distributed RDBMS"
   homepage "https://www.citusdata.com"
-  url "https://github.com/citusdata/citus/archive/refs/tags/v14.4.1.tar.gz"
-  sha256 "8ba4e9301cb90914ca9c9f1ef7fb6f8dfd0bb5cdd373eb9ce7f86d5d22625742"
+  url "https://github.com/citusdata/citus/archive/refs/tags/v15.0.0.tar.gz"
+  sha256 "2a639a4250e37d13373e353aa94ec134e797a9604673272234da1984ec8cb8f0"
   license "AGPL-3.0-only"
   head "https://github.com/citusdata/citus.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Citus < Formula
   end
 
   bottle do
-    manifest_sha256 "4bb7ab1fb6f80013d5e42760d7ef3eec16320610fd52a06362e6598d58ac80f7"
-    sha256 cellar: :any, arm64_golden_gate: "80651774bbd3804752ad557dc3a99d04df6bc12d40a6e9d73e8d6ccd092a54d2"
-    sha256 cellar: :any, arm64_tahoe:       "f02a438151e43cefb843b9ce85cc87120c65f364ba315eda6f942a56ec1c5be9"
-    sha256 cellar: :any, arm64_sequoia:     "2019bac886c7353aef0b81191d57d827a0d290eb694017f6c19e846caf4316a9"
-    sha256 cellar: :any, arm64_linux:       "2988e40df67a93089ee5abd5bcb2c5e575cf96a311b93ce71b7fabe18bd94509"
-    sha256 cellar: :any, x86_64_linux:      "b344e01fbaeb042712fce9c1312c57f543b4080c8f3b7b83ae8e73590cecfc86"
+    manifest_sha256 "209b96c16fb9c0505781b386bb7fc858b1a7403297a8291f38d86a1617ce72c1"
+    sha256 cellar: :any, arm64_golden_gate: "25d3b9f8c19a3041ef9ff27b9a91bf5e3f35f02a06d87f06d592a0cc42761ec1"
+    sha256 cellar: :any, arm64_tahoe:       "87eefaa8e4ea69c63d9adbef4d57aee2007ad355317913ba51c8660dd8ff85f7"
+    sha256 cellar: :any, arm64_sequoia:     "1241ef219d96bfaf972f996e70850e21591b8ee3e7b0c08883ecee7a8d27474f"
+    sha256 cellar: :any, arm64_linux:       "edbc1132c541b523cb387b6f5d26ab6707cd8d1c2787812b45515dc14b43216d"
+    sha256 cellar: :any, x86_64_linux:      "6b3b0f7235e945e19160548fff5ba8d6d93f659cfbbd5519d815a7728dcadca5"
   end
 
   depends_on "postgresql@17" => [:build, :test]

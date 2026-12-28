@@ -11,7 +11,7 @@ class PetscComplex < Formula
   end
 
   bottle do
-    manifest_sha256 "9bdb670ed71bf554dac643ee1ddf26f5b80d122265070a123ab5d504b92b5adc"
+    manifest_sha256 "bd1075fa86f59031495a968ab385a266dec9ce5f9e3f94e06f47b7735321afc4"
     sha256 arm64_golden_gate: "fc1fdc048eb831ecd355219e927e5cc956d97775f05b3c985646bba13a7a0315"
     sha256 arm64_tahoe:       "6744890b06d4d75001200b7144b5d516cccc1e4496e5dbc1a96607bd28319d9c"
     sha256 arm64_sequoia:     "b359a5ae4017261a4dffe9c4cdba50c791e3f782a81ae3a916b68066478d6300"

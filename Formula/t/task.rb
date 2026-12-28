@@ -13,7 +13,7 @@ class Task < Formula
   end
 
   bottle do
-    manifest_sha256 "4cf4bc4fe04f37362260c79feb77d96bbffea86388a44d1c8c0a49cb5e067196"
+    manifest_sha256 "3ff1d9d8e581614574c046d8be686b0cf2b39a74e852b909bbea922acd15e73a"
     sha256 arm64_golden_gate: "f4468b0306e1c9d46b866f2e17d7aa52c1a23862052a7bce8ff8f7e734cec4c4"
     sha256 arm64_tahoe:       "a421f78fdbc6aa60fd93478e05d43d611b58fcfc5a21b701bb3867a91ef3ef7a"
     sha256 arm64_sequoia:     "088c6c5d85755ff6356726ba2400b72e20c0bc27dd8d46ff20f082397dff2010"

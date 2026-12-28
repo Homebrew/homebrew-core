@@ -7,11 +7,16 @@ class Sloc < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "226b8ffbc22a50a0af5e78d3dcc2fe7086d431e2f945966b19cbd242e5ec0d8c"
+    manifest_sha256 "381881fb0bcaa5cb72a47d2208e3352d7a4152640d24617a21a9b461221e2870"
     sha256 cellar: :any_skip_relocation, all: "24e858bb8b1a883aa3bff9443299ab2be4b978dbede386c35047ede3958584c5"
   end
 
+  deprecate! date: "2026-12-17", because: :repo_archived
+  disable! date: "2027-12-17", because: :repo_archived
+
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

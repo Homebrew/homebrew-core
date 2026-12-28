@@ -11,8 +11,8 @@ class Bind < Formula
   compatibility_version 1
 
   stable do
-    url "https://downloads.isc.org/isc/bind9/9.20.31/bind-9.20.31.tar.xz"
-    sha256 "9bfecd503ec79209d321053689c794da9f8dba993a24e9cd6bd7aa87cdf4122f"
+    url "https://downloads.isc.org/isc/bind9/9.20.32/bind-9.20.32.tar.xz"
+    sha256 "309b1acdd82cf7da0d43c2d4b6d995a41f8764dec9df7f214acdd741199bbf3c"
 
     depends_on "readline" # TODO: Remove in 9.22
   end
@@ -25,12 +25,12 @@ class Bind < Formula
   end
 
   bottle do
-    manifest_sha256 "fff6c081abaf110cff5505abff11694216075caf1a670f415b02238945d2cf30"
-    sha256 arm64_golden_gate: "7d65d065d5445ee437d57e4954b8b288c1c8a39f2c543abf062574941344d742"
-    sha256 arm64_tahoe:       "711a153584643c474ff1c3d8dcaaaefd6a4a04764b8034d4e2f418df83a50ff9"
-    sha256 arm64_sequoia:     "5b8c924e8508e5b7ccf7393b7df3ef027e3053aaa38bbbd12a1ad64077e8692e"
-    sha256 arm64_linux:       "050fdaa1ad860679ac443a87e2af04cc3c674a53806f01bef1e6e4ec56f18bcf"
-    sha256 x86_64_linux:      "6e0ca8afdd73e7f0862c11224b6c0827ce17c0af8696eb00a5be819b67ff8175"
+    manifest_sha256 "601c457567602f10a82a9b45a91adb521972bb1323e19db97289026e8dc30c94"
+    sha256 arm64_golden_gate: "662e77f5a9c5adad5fbc2adde6e6ab99c10ba22996ab5827fd6d8fd9d3f3b93c"
+    sha256 arm64_tahoe:       "d1f47fbe030908443c6ab77f87a2d581390eb18023c5fd9cd3a17f13df62aa21"
+    sha256 arm64_sequoia:     "25c7fa5a94ac67fcebfc4b16ca9066297097f465cc9f9979bfa0dad1aacd6758"
+    sha256 arm64_linux:       "0903de71346b4a5332b63664fc7f1273b466eb44017b0692172c8cf2ccd85b80"
+    sha256 x86_64_linux:      "f6ff99b32c39119fb0da7690b74439b3e1a8ec8a41f02ce733e1ea7ae5cf682b"
   end
 
   head do

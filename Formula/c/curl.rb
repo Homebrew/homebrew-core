@@ -2,11 +2,11 @@ class Curl < Formula
   desc "Get a file from an HTTP, HTTPS or FTP server"
   homepage "https://curl.se"
   # Don't forget to update both instances of the version in the GitHub mirror URL.
-  url "https://curl.se/download/curl-8.23.0.tar.bz2"
-  mirror "https://github.com/curl/curl/releases/download/curl-8_23_0/curl-8.23.0.tar.bz2"
-  mirror "http://fresh-center.net/linux/www/curl-8.23.0.tar.bz2"
-  mirror "http://fresh-center.net/linux/www/legacy/curl-8.23.0.tar.bz2"
-  sha256 "95b22eb32bf6d1fa6e3e9463bdb61cece3efc56d86576a9b3cbd428246a6d854"
+  url "https://curl.se/download/curl-8.24.0.tar.bz2"
+  mirror "https://github.com/curl/curl/releases/download/curl-8_24_0/curl-8.24.0.tar.bz2"
+  mirror "http://fresh-center.net/linux/www/curl-8.24.0.tar.bz2"
+  mirror "http://fresh-center.net/linux/www/legacy/curl-8.24.0.tar.bz2"
+  sha256 "ceb3210eb2fb7b7fe7f461fb128da4eb7e71214717d7418ecfd01149041e7822"
   license "curl"
   compatibility_version 1
 
@@ -16,12 +16,12 @@ class Curl < Formula
   end
 
   bottle do
-    manifest_sha256 "6f480ec01e2532a4753c81d5b06c8eddbf46caf23f6e118b59c22a80d3836efe"
-    sha256 cellar: :any, arm64_golden_gate: "16b951fa8ecede2c254441c26e34814fed37c1e97382dad3016012aa2cbf20ac"
-    sha256 cellar: :any, arm64_tahoe:       "44771918de230a1767855f3e6623b280c4e1b238a431e997bec8fc53b8bd8f74"
-    sha256 cellar: :any, arm64_sequoia:     "d0245613b94f81fbb069090f4310a6a0c71830a3bf6b3f14ebef30c6ae49b957"
-    sha256 cellar: :any, arm64_linux:       "773a9a7afd3a2953b132dee517f9dc56a7bf339a9bd3eda72745f013c72a9200"
-    sha256 cellar: :any, x86_64_linux:      "2c606f6fe3a8937a21925ada646e72d85f5c4ccc0a7a93c7ab3ae7536886db4a"
+    manifest_sha256 "c184bc1b00d896c3e667d5a01ef74f47edc718cdb65b528d22e633dffd266f12"
+    sha256 cellar: :any, arm64_golden_gate: "41db9dedba9ef5a861967fec67c80e82d6fcc6b38c6a68c85d9957491b829e85"
+    sha256 cellar: :any, arm64_tahoe:       "3a70383ebdb6e616d75167c96694c1ed497ce7eba11b811cfeee62360f12f5ab"
+    sha256 cellar: :any, arm64_sequoia:     "2a71236b6923700c42a788452b6d585c628f434b182b73b1f6a0f71c39615025"
+    sha256 cellar: :any, arm64_linux:       "1f3ad6651c7c28c727d344ba4003aa62bb6eb9e26c15098205e00264e685b6fd"
+    sha256 cellar: :any, x86_64_linux:      "2bf23f476ccc79b37ee749cf2f2c17aa8eb693e40e42137bed49fcd7cfcbb537"
   end
 
   head do

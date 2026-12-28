@@ -12,14 +12,13 @@ class Fizmo < Formula
   end
 
   bottle do
-    manifest_sha256 "56ff92061c30f68909a55b5f249ee5b7e4b4aff23eb6753dd6507ee0638eb345"
-    sha256 arm64_golden_gate: "242f001faf8eb64c684d96ea2c3dbc8dc5113d65aef3c9cc88f645dba8b03f80"
-    sha256 arm64_tahoe:       "84b3dabce41fa7fd0883ff4cc412d65b73d42da0b9f5968db0570df314ba20d7"
-    sha256 arm64_sequoia:     "25c9f7c41969ef25f4487be678d26f761384e6f13aed58856138c6c5cea6a3f1"
-    sha256 arm64_sonoma:      "62635a4d8f0c4ac90a551e1fd1e6a8ca823c436654f3c467c2a58436457e4102"
-    sha256 sonoma:            "28a1e73cd22c90f530ff66da225fc5d2a0b83cd851cce66ff2a4e39397930ad9"
-    sha256 arm64_linux:       "6a6002114ad34ebc2792bab4d6d230e1f7bb206a88dd4e86d2764fead910d111"
-    sha256 x86_64_linux:      "c21432000515a2c9e3d51d38f66d0bc3203baedc971da06ab80f4b650e4f8c08"
+    rebuild 1
+    manifest_sha256 "3766275794d4112cc675b70fb6c6930b129e52c83f37f84818ba80178667076a"
+    sha256 arm64_golden_gate: "e94de474747618017d6a62f71bb1d88615e8a6e29a163854085bee71ea677b5d"
+    sha256 arm64_tahoe:       "fc5723793a0a995e15b35ac331d9fc794fae32be3e7c0bd33544dc7a1138c4d4"
+    sha256 arm64_sequoia:     "4f3ce5900d5d2cc766be526a7699179f42272bfda15fda6e2e3db26cbe70be1a"
+    sha256 arm64_linux:       "c1cc698cdef26f5967831e19a4c4ffaa59680c86d9a3d227217f12d0438f06e6"
+    sha256 x86_64_linux:      "276f98a35a04ed25c4719ac6a3c847043abf1d521120a688c6cbf06d2c20f5e0"
   end
 
   depends_on "pkgconf" => :build
@@ -32,6 +31,17 @@ class Fizmo < Formula
 
   uses_from_macos "libxml2"
   uses_from_macos "ncurses"
+
+  # Backport fix for string overflow. Needed for hardened binary on Linux.
+  # https://github.com/chrender/libfizmo/commit/1a3a3d9c7e655081c24c091f20832bcb3a4981ec
+  patch do
+    file "Patches/fizmo/1a3a3d9c7e655081c24c091f20832bcb3a4981ec.diff"
+    directory "libfizmo"
+    type :backport
+    resolves "https://github.com/chrender/fizmo/issues/27"
+  end
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args

@@ -1,21 +1,20 @@
 class ApacheArrow < Formula
   desc "Columnar in-memory analytics layer designed to accelerate big data"
   homepage "https://arrow.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz"
-  mirror "https://archive.apache.org/dist/arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz"
-  sha256 "1dd1b6701d9de58a4ed82b107539682f46ef6b9e22747e18e03204125c05a987"
+  url "https://www.apache.org/dyn/closer.lua?path=arrow/arrow-27.0.0/apache-arrow-27.0.0.tar.gz"
+  mirror "https://archive.apache.org/dist/arrow/arrow-27.0.0/apache-arrow-27.0.0.tar.gz"
+  sha256 "ba2fa116c48f99f16566729bdf9f97da38b639916ba1c6988abbb51915f4f33e"
   license "Apache-2.0"
-  revision 4
-  compatibility_version 4
+  compatibility_version 5
   head "https://github.com/apache/arrow.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cfa76f8c2c44e615d820b545ebd2cb9db57374792eefafff7f4d25825b2aed4a"
-    sha256 cellar: :any, arm64_golden_gate: "93eeb0cec4df51e401d39c644fd17ccf22cabc5e76199e68f1f911437b27a62f"
-    sha256 cellar: :any, arm64_tahoe:       "0410ba2a8d5b1e146c6b5c592da7acc2ec372308ed6cf2878759b58cd734074d"
-    sha256 cellar: :any, arm64_sequoia:     "08db6564f370af18ee87bb5f243a058bc33e872a06b1902c4fb5da01e5eedd17"
-    sha256               arm64_linux:       "6e0f0042e8cdd8c195843dee7770b78eef10b9ee490bef7dca844553b441d795"
-    sha256               x86_64_linux:      "633687dacca102f16fb2f2ccb143980b4f9498e8c047f69b436dd3de9ba984a2"
+    manifest_sha256 "4d16ffe98a65f84e6567c532ae53308eabc8b8ac044c43661e2e5af23d5719cb"
+    sha256 cellar: :any, arm64_golden_gate: "383cb08a000474a7212a14d0eae192534e4f5a63a59ccb95ebcf9bb71fce13f7"
+    sha256 cellar: :any, arm64_tahoe:       "4e6d5379a2f72b14764e40b01c23fb9b51206a892f07fe09c8be1d70b7345f4c"
+    sha256 cellar: :any, arm64_sequoia:     "f076e7212d428a6ebd2802997e1daeda4f06a6d89028d92d580fc57a757f76e4"
+    sha256               arm64_linux:       "02b2ee49eb14bb9112d181f574806f8414e4d6cb6ac11150468652d483ea74ac"
+    sha256               x86_64_linux:      "76c703fdf37e86a0c47ca783b5e1bcea39173602d106bc6c1a7a12d6f2b623f6"
   end
 
   depends_on "boost" => :build

@@ -1,18 +1,18 @@
 class Kargo < Formula
   desc "Multi-Stage GitOps Continuous Promotion"
   homepage "https://kargo.io/"
-  url "https://github.com/akuity/kargo/archive/refs/tags/v1.12.8.tar.gz"
-  sha256 "5fa08f2678f980206f89a443e0f11ba633066581eefbd499c8a557533eb76590"
+  url "https://github.com/akuity/kargo/archive/refs/tags/v1.12.10.tar.gz"
+  sha256 "eaa8d5ddf134136d91186eb9df7ae2261bdd2e2193c231234db1d3d57d1ea41e"
   license "Apache-2.0"
   head "https://github.com/akuity/kargo.git", branch: "main"
 
   bottle do
-    manifest_sha256 "482a1b230deaaf4891482654b4a149900872b9562ffc789c2fc21795114a7f43"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e617d0ff4b59b2e96ecc8fd4dbdfc389fdd64da3fd044779343d54fb7fb24cc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b85800bbea56697c521224140f75dd93db1c86a168926467d87221bce46d567d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d682eea573a2416e944ec1ce09dcaed44fadcdcfd533776b6aa72c597fe2c70"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "01329b10aab333d0d32e2115400ceb7e3e27e569f1668b6741f1e477dd18aa97"
-    sha256 cellar: :any,                 x86_64_linux:      "180e22e7a9ebebcc9db3578f0faf39d5feb490cc4b34de86bf63ef45ed286e71"
+    manifest_sha256 "0125d092cef9ec20dbc67d21c760d7dfc74dc6559ab64040df8f3475e720f149"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7e50ab839f89381e87e13ae3bffa319103c8956a856f845f1ed304e5840330a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f0d894f33b66f948e2864206c9ae784ddefa23ddd5f4b0543dd46dd686aca758"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df138a153acfe227cd3ba210d84a17ade4e3d7d2fa15435dcf80a3f30db8d712"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "79af57387cc734b4dfac92ae703c2c2b69f3b4d02a09e09b053229cd3a262735"
+    sha256 cellar: :any,                 x86_64_linux:      "172720b8c611663913be55f033af36f54c8b20e79c054e46923247dc95d35707"
   end
 
   depends_on "go" => :build

@@ -1,20 +1,26 @@
 class Mmark < Formula
   desc "Powerful markdown processor in Go geared towards the IETF"
-  homepage "https://mmark.miek.nl/"
-  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.48.tar.gz"
-  sha256 "8ab1295db3a9c1cdd353d4fc0f29daf1e6085b6e1989e30cd0348d0e17760bc1"
+  homepage "https://github.com/mmarkdown/mmark"
+  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.54.tar.gz"
+  sha256 "710c08b3b7cad9151ed143d8367eeb63c5ec527720bcbccb29e66eb7345e3fe3"
   license "BSD-2-Clause"
   head "https://github.com/mmarkdown/mmark.git", branch: "master"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    manifest_sha256 "3757d2bc24866e666135dc60923302e12969055829280e408604bad8fb3e8eba"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e17d2cd7671c1fc3b10b80fd76223bc0eb7a468bf2d31e5b902b3fbfb7ecece0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5c128c58341499027ae9a6c557bc1deced75dc22784e3e66beb7721c9fc4b620"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5c128c58341499027ae9a6c557bc1deced75dc22784e3e66beb7721c9fc4b620"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "5c128c58341499027ae9a6c557bc1deced75dc22784e3e66beb7721c9fc4b620"
-    sha256 cellar: :any_skip_relocation, sonoma:            "f0e8cc63b303aac12c3fc03b18ee44370ea84d973c7bd6e6d1b00cf6c4529590"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "616c522bcc753ef42009639c7c9b7a0b90ef200aa7589abfc6b29aa7b755e4c5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "16175f09d52d0e483ed0afc7d10be5859d2977cd261df2393d6830fa37511a62"
+    manifest_sha256 "8caba28ac6c3d9b652eb0eb03c6af1577829f30f5ed3ce183810dd2cbcf6b778"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "466d4dceff2acd0ec1bc4f542cbbc2baa5444dc9302b170319af70c5a26a16bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "466d4dceff2acd0ec1bc4f542cbbc2baa5444dc9302b170319af70c5a26a16bc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "466d4dceff2acd0ec1bc4f542cbbc2baa5444dc9302b170319af70c5a26a16bc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "13e9796b2f8aaa8391e6628c6d05df5a5f1cc585877e83a8bec45efb76260b9f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c61a96d106dd3efb2acc5b4c3d058dfc7d1bddadf2b731cca651bd8e067b64c6"
   end
 
   depends_on "go" => :build

@@ -11,7 +11,7 @@ class Nickle < Formula
   end
 
   bottle do
-    manifest_sha256 "b4e3c57915f51007993c65d0a2b60f975a71a6268c4da9aed41d2e404f01f6dc"
+    manifest_sha256 "3a1c16d3d49144446824296f28407476bad6235f7179e051e84196fac4d2fc74"
     sha256 arm64_golden_gate: "c13cd22d50aa5274337b777e080d077ea5fdd8aeb363c91c1c42dc79f2c90072"
     sha256 arm64_tahoe:       "c398ace6241ff4c500f6a8621baa1723d9bb1c68d313fe3d2cd8023ee602e432"
     sha256 arm64_sequoia:     "c41d7010263b548c4bde473a434091c64cd94e7f27a806979af683d915fab78b"

@@ -94,6 +94,8 @@ class GlibcAT213 < Formula
     file "Patches/glibc/2.13-getconf.diff"
   end
 
+  deny_network_access!
+
   def install
     # Fix checking version of gcc-5 5.4.0, bad
     inreplace "configure", "3.4* | 4.[0-9]* )", "3.4* | [4-9].* | 1[0-3].*)"

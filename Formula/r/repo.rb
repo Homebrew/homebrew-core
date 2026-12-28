@@ -4,18 +4,18 @@ class Repo < Formula
   desc "Repository tool for Android development"
   homepage "https://source.android.com/source/developing.html"
   url "https://gerrit.googlesource.com/git-repo.git",
-      tag:      "v2.74.1",
-      revision: "83eb32ef8758d5f89bdc7237b7513e40cadd1409"
+      tag:      "v2.75",
+      revision: "16f1a021f00cb62b8cc8b46e60b4a62060a37dac"
   license "Apache-2.0"
   version_scheme 1
 
   bottle do
-    manifest_sha256 "4831cbeb31a51c60fd8ba6d2eb74f2108a1c2e384cc467ce9526024d7bf9daf5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f7bc41ee0fb39a970d59309859847a3d9a45b826fb678bb5884e1083df0e906"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f7bc41ee0fb39a970d59309859847a3d9a45b826fb678bb5884e1083df0e906"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2f7bc41ee0fb39a970d59309859847a3d9a45b826fb678bb5884e1083df0e906"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "73698f0c246d724491ca99f15d4d4e52ecae81d67567bb01d355732108220e00"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "73698f0c246d724491ca99f15d4d4e52ecae81d67567bb01d355732108220e00"
+    manifest_sha256 "b00567a2d51fab79eb0b86aff01411529fbb29de49b400c674dfd66fe1f17712"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf6c8ac1a0c1ede500f8c9929a1b5478dd33bd9c47794aad1393303fcd6e9143"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf6c8ac1a0c1ede500f8c9929a1b5478dd33bd9c47794aad1393303fcd6e9143"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf6c8ac1a0c1ede500f8c9929a1b5478dd33bd9c47794aad1393303fcd6e9143"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "88929fd49eadbc5aa567fab794ce45183e84a517c487d7f5e9b2bf0a845b81c1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "88929fd49eadbc5aa567fab794ce45183e84a517c487d7f5e9b2bf0a845b81c1"
   end
 
   uses_from_macos "python"

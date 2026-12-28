@@ -13,7 +13,7 @@ class Sdl3Image < Formula
   end
 
   bottle do
-    manifest_sha256 "704f087feaa8749b4d24ef5c13f588b623efb1ddf622781f35490b21985ad4e6"
+    manifest_sha256 "96d3732ecddd54c8af4739bd72fa8e06a02063611ac60a87efe9cf5c35ce0fc8"
     sha256 cellar: :any, arm64_golden_gate: "f09704590a25428c1d9397727bae9768f34b666210cfa5bcaefa73b9959193b4"
     sha256 cellar: :any, arm64_tahoe:       "c4bbe62a895a69a9f1245e727faf9d8781901e4eb1857d84d62faa29fdaf93c3"
     sha256 cellar: :any, arm64_sequoia:     "08990332c822a03d69eba0c97c65fbbc2af1fb878f67ddf4caa40d6f3c4d7a87"

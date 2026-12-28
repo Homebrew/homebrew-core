@@ -7,7 +7,7 @@ class Oranda < Formula
   head "https://github.com/axodotdev/oranda.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4817586c09a17353a4dc0ba3dcbd9e07663197fa594ef14f818a87028d831e61"
+    manifest_sha256 "9b35b01acb4d8a8a30030121c53dbbde04c1319bdb4c122ec18003f99317cf3e"
     sha256 cellar: :any,                 arm64_golden_gate: "e1836120f31633fee5238a6ad32eae93438765bf48f31c8b57825ac3a5f56139"
     sha256 cellar: :any,                 arm64_tahoe:       "e17f884c4cddb137cd57345777732a9e94a156c6273ac37ce16ad7a463d20901"
     sha256 cellar: :any,                 arm64_sequoia:     "6355b74d463dc310169e38b54bd9faa4a957426aefcbb4457310208c4db98c81"
@@ -29,13 +29,21 @@ class Oranda < Formula
   depends_on "rust" => :build
   depends_on "oniguruma"
 
+  deny_network_access!
+
+  def fetch
+    cd "oranda-css" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     ENV["RUSTONIG_SYSTEM_LIBONIG"] = "1"
 
     # TODO: Switch back to `ENV["ORANDA_USE_TAILWIND_BINARY"] = "1"`
     # Issue ref: https://github.com/axodotdev/oranda/issues/719
     cd "oranda-css" do
-      system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build"
     end
 

@@ -1,13 +1,13 @@
 class Ccal < Formula
   desc "Create Chinese calendars for print or browsing"
-  homepage "https://ccal.chinesebay.com/ccal/ccal.htm"
-  url "https://ccal.chinesebay.com/ccal/ccal-2.5.3.tar.gz"
+  homepage "https://web.archive.org/web/20250919083147/https://ccal.chinesebay.com/ccal/ccal.htm"
+  url "https://web.archive.org/web/20250919083147/https://ccal.chinesebay.com/ccal/ccal-2.5.3.tar.gz"
   sha256 "3d4cbdc9f905ce02ab484041fbbf7f0b7a319ae6a350c6c16d636e1a5a50df96"
   license "GPL-2.0-or-later"
 
   bottle do
     rebuild 1
-    manifest_sha256 "d9da0cc420cd414267c39d841f1a5c0480c88449a6cb514a4aeda462c177f491"
+    manifest_sha256 "4100f416f8c326f47c2b07678a7907a70109779880b68a040344d2bb7ada2f55"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "886e52e30ce5de3a7be8fecca2367e09629a0832f48d286d61b122e77fc98f95"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "514253e54ddbf113dd2bfbb6c18e70d7640e05a7fad9f5a833f4d62a582e571e"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "9e29b7227b250b957eef3c4ad4f111147c20d81d511fbbdcd0940ae3eed77671"
@@ -24,7 +24,9 @@ class Ccal < Formula
 
   # Upstream homepage is gone
   deprecate! date: "2026-06-22", because: :does_not_build
-  disable! date: "2026-12-22", because: :does_not_build
+  disable! date: "2026-12-24", because: :does_not_build
+
+  deny_network_access!
 
   def install
     system "make", "-e", "BINDIR=#{bin}", "install"

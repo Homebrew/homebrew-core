@@ -7,7 +7,7 @@ class Sacad < Formula
   head "https://github.com/desbma/sacad.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4d9111c8d871f3a39612921075704e7274ae9e638ca290179de57fd6ceea94f6"
+    manifest_sha256 "46a694b3128c1cf67eea2e52bbefec0ccd149e57e6d16d2436a3e3d47d5405d1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47cfab8b0d04d2ccdbc32849bb69a0fe71f38b7e1cc1da2aef3ec0fcd387555b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a517a3ebfed0e84250468ecf5e65b3fafbf13a4f2d621c360264eec0cd767a2c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d680a37ed73528a11619bf8f7d57c4ec7ab1dafb4ad8768b49286139564656e"

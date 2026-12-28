@@ -1,17 +1,17 @@
 class Pint < Formula
   desc "Prometheus rule linter/validator"
   homepage "https://cloudflare.github.io/pint/"
-  url "https://github.com/cloudflare/pint/archive/refs/tags/v0.90.0.tar.gz"
-  sha256 "f069c1c34fc31950bf3fd2b89216c531ac750e92d19101e486e8ce7db51ca767"
+  url "https://github.com/cloudflare/pint/archive/refs/tags/v0.91.0.tar.gz"
+  sha256 "50de4cdce4d1890bc9c5342220f428e2f3768fe5195060fc13a164e4f721d64b"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "dd2e765638983e55f7dd9566e6f00e470877ad0e4d7301612ce3d682a938b172"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bd8cda77e23c38673c86802736cc640f86474d6c9f82a0c9c8385ae8925401d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "22b5340040e08857d12ba3c8dba1e5e4ebe89f7264bbe1885444d4bfda4f4685"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c90b2bb1adfb54e3d111fb82be6ee0bc5e633aab0cd8a416b2802af4e8b0b79e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "11b6aeb43168f5a1f241d30c0b86a6035efc4efdd9d742090b69749d87beb25d"
-    sha256 cellar: :any,                 x86_64_linux:      "d5c7f5bc44e00cf89ef92c7c62755be7bd67ef59657cf5c98d11dd42b7f7b06a"
+    manifest_sha256 "cb29bf16a82f33e320a1b7022159f17f212f2136526c663f8c40383424d8b387"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6793dfcab2116738138a252e64f12a7b313860e956f899cb2d93b0f34b483169"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4c39cb4c4e4c0876def7942f2029043500b39573d6357ca86b2a4c5901f3457"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b10877a7aaf56c388efeb738f20b1edc600161de0e333bd370b7641a0e9413ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "232d5d25f47095893fbdd90bd1badda08511efef1ec380540e38723f9acaa6f9"
+    sha256 cellar: :any,                 x86_64_linux:      "903d31c4e039f8a8ae8f686bbc221bedca7959c394f1185ba886ea87b1461cf9"
   end
 
   depends_on "go" => :build

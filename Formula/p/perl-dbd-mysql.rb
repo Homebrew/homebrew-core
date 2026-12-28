@@ -10,7 +10,7 @@ class PerlDbdMysql < Formula
   head "https://github.com/perl5-dbi/DBD-mysql.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a899e92ed66f13b4f35876208ad7fae7b5c3bdd0edf61462e9f997551e851ed8"
+    manifest_sha256 "ba2778065b50339a64f7b49d461c68ede032100ac91e928a30f6e746a59827d3"
     sha256 cellar: :any, arm64_golden_gate: "05199c71ae2bc27bbc225029a14f7a93496023fce856841c3e62b979cf97306c"
     sha256 cellar: :any, arm64_tahoe:       "4e6bf13b65ca2a5f764b27946fb7810c5ef9eef5fdeb97b55e7e5dfb04d31c0b"
     sha256 cellar: :any, arm64_sequoia:     "48a49b9a8bd7c5870b43539ba2a749f100e4f31c859ce66d432bdb864aca448c"
@@ -39,6 +39,8 @@ class PerlDbdMysql < Formula
       sha256 "0df16af8e5b3225a68b7b592ab531004ddb35a9682b50300ce50174ad867d9aa"
     end
   end
+
+  allow_network_access! :test
 
   def install
     ENV.prepend_create_path "PERL5LIB", buildpath/"build_deps/lib/perl5"

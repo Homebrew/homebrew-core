@@ -3,8 +3,8 @@ class Mesa < Formula
 
   desc "Graphics Library"
   homepage "https://www.mesa3d.org/"
-  url "https://archive.mesa3d.org/mesa-26.3.2.tar.xz"
-  sha256 "a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d"
+  url "https://archive.mesa3d.org/mesa-26.3.3.tar.xz"
+  sha256 "36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025"
   license all_of: [
     "MIT",
     "Apache-2.0", # include/{EGL,GLES*,vk_video,vulkan}, src/egl/generate/egl.xml, src/mapi/glapi/registry/gl.xml
@@ -20,16 +20,17 @@ class Mesa < Formula
     { "GPL-1.0-or-later" => { with: "Linux-syscall-note" } }, # include/drm-uapi/sync_file.h
     { "GPL-2.0-only" => { with: "Linux-syscall-note" } }, # include/drm-uapi/{d3dkmthk.h,dma-buf.h,etnaviv_drm.h}
   ]
+  revision 1
   compatibility_version 1
   head "https://gitlab.freedesktop.org/mesa/mesa.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3d2386cede28082cd9370a6e5269227c30ceaa74932bc419a7e6b5ba3e260bc6"
-    sha256 arm64_golden_gate: "33174dc76a2001f1c4ab9b9043ee3b54b7dc50a39f99ed304c1d353900b68cd8"
-    sha256 arm64_tahoe:       "38ec429c837ffeead78a142eafaccb5ad1c53f8baf2ed22f861d5192b10b7292"
-    sha256 arm64_sequoia:     "30607f189c8fa61dfa87596239dceca5ee5236f5a554bcc18311c28657e986b7"
-    sha256 arm64_linux:       "e4c0e214836182ff2d1e6dfec219e0692b2abe4e78fae04b085832561494c10e"
-    sha256 x86_64_linux:      "1a165027a7ef4a8dc1671757a617b5dae577a0e77a7c1b287af8aea9fb9cd3db"
+    manifest_sha256 "26c7069bd59304618960ffe56e42e889ede5c1d0a77628db9d56056190ee3e81"
+    sha256 arm64_golden_gate: "06b2a08c361db154938eca76a3a3038e096fbe6d226e9ba7a188c8b86088821c"
+    sha256 arm64_tahoe:       "1f76f50e8d3b36bb8bedec5ce37403bc992283561fc4a2e939e7c32924acd65b"
+    sha256 arm64_sequoia:     "d9a8853afc1ce99da55c5f6be9e98da64186eec9b6260b30b0c46b33aeaa4658"
+    sha256 arm64_linux:       "4248fc9ff5e3f77fbdc232ff0e6e12741b7d6929a9a0ddf2bc248d89c4f1777b"
+    sha256 x86_64_linux:      "0001ac8f36092968f0d32d8dacf171881bc5f09be7c9f40a30d23b987cd15865"
   end
 
   depends_on "bindgen" => :build
@@ -75,6 +76,7 @@ class Mesa < Formula
     depends_on "wayland-protocols" => :build
 
     depends_on "libdrm"
+    depends_on "libglvnd"
     depends_on "libxml2" # not used on macOS
     depends_on "libxshmfence"
     depends_on "libxxf86vm"
@@ -117,8 +119,8 @@ class Mesa < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "glxgears.c", :test do
@@ -197,6 +199,7 @@ class Mesa < Formula
         -Dgbm=enabled
         -Dgles1=enabled
         -Dgles2=enabled
+        -Dglvnd=enabled
         -Dglx=dri
         -Dintel-rt=enabled
         -Dlmsensors=enabled
@@ -236,5 +239,14 @@ class Mesa < Formula
     %w[glxgears.c gl_wrap.h].each { |r| resource(r).stage(testpath) }
     flags = shell_output("pkgconf --cflags --libs gl x11 xext").chomp.split
     system ENV.cc, "glxgears.c", "-o", "gears", *flags, "-lm"
+
+    (testpath/"test.vert").write <<~GLSL
+      #version 110
+      void main() {
+          gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
+      }
+    GLSL
+    expected = "expression vec4 * (var_ref gl_ModelViewProjectionMatrix) (var_ref gl_Vertex)"
+    assert_match expected, shell_output("#{bin}/glsl_compiler --version 110 --dump-hir test.vert")
   end
 end

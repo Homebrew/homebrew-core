@@ -11,7 +11,7 @@ class Mkvtomp4 < Formula
 
   bottle do
     rebuild 7
-    manifest_sha256 "521aaeed4166a25fb1a2797e51020aa6856f1b63a64a17e5ab20749fc118c984"
+    manifest_sha256 "72a1cb6c6dd1197643e8b57318d948af38d5e7044ade9c463814803795585129"
     sha256 cellar: :any_skip_relocation, all: "8ae15173f78696b1cfa868d2f548773f626de60ccb8696b42e92b19af477c19f"
   end
 

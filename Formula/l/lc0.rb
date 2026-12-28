@@ -7,20 +7,20 @@ class Lc0 < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "b9594b31d585d83946c9fb2ac9e07319b030f0c16ea7d7afff2be3a0c94267fa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75551935a94b7a1148803a65e879cd7df224f26742aea24e9a8644b29452010e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a1d1d13de8396fbf2c8b91fedb5e6e880f43c8b7a4a195351f78904da1dd6f3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f8f7930982cfc4dd3b8f4e90166787a7b12be3bec318ef5527757de2d572bcf9"
-    sha256 cellar: :any,                 arm64_linux:       "8eb6f6694688e38cbfa126ab9e55dc918a9e0c9dd6938f41669c7a50655f8ff1"
-    sha256 cellar: :any,                 x86_64_linux:      "23eb4f71a6ff74cf4bfb7e3c2b080e392ec900d2a0b5053fc3af1a7966d0588b"
+    rebuild 3
+    manifest_sha256 "a18323d08b430990bd24b55667240c58d651cb9ec2c39035891ebc30e4c24869"
+    sha256 cellar: :any, arm64_golden_gate: "456e619ec26252405dedbe7c52f66c28041d475c8173a5a5383335e2f08edefc"
+    sha256 cellar: :any, arm64_tahoe:       "dfcf8d16915ecb78df02f9e6a15cabb0801ca06f6f9a50d6215d6e888c0cfdbb"
+    sha256 cellar: :any, arm64_sequoia:     "768e77df598501dc4a9e5101e1257af280581ae125f88d013cda854a45c7ca2a"
+    sha256 cellar: :any, arm64_linux:       "b1648ad8f0c1d89f0c6096ad7c073c7a42c7cd76b1a9f86a62a27dabef2e0c01"
+    sha256 cellar: :any, x86_64_linux:      "1a93866bbecf3dc8dedea5c51bc9028e0743bbb0a68648a40a72930da9d2b221"
   end
 
-  depends_on "cmake" => :build
+  depends_on "eigen" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "eigen"
+  depends_on "abseil"
 
   uses_from_macos "python" => :build # required to compile .pb files
 
@@ -35,6 +35,15 @@ class Lc0 < Formula
     url "https://storage.lczero.org/files/networks/3e3444370b9fe413244fdc79671a490e19b93d3cca1669710ffeac890493d198", using: :nounzip
     sha256 "ca9a751e614cc753cb38aee247972558cf4dc9d82c5d9e13f2f1f464e350ec23"
   end
+
+  # Cherry-pick commit to unbundle Abseil
+  patch do
+    file "Patches/lc0/system-abseil.diff"
+    type :cherry_pick
+    resolves "https://github.com/LeelaChessZero/lc0/pull/2248"
+  end
+
+  deny_network_access!
 
   def install
     ENV.append_to_cflags "-I#{formula_opt_include("eigen")}/eigen3"

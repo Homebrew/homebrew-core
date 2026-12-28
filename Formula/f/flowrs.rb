@@ -1,8 +1,8 @@
 class Flowrs < Formula
   desc "TUI application for Apache Airflow"
   homepage "https://github.com/jvanbuel/flowrs"
-  url "https://github.com/jvanbuel/flowrs/archive/refs/tags/flowrs-tui-v0.17.1.tar.gz"
-  sha256 "6620ab91dadc910f217f73cfe55e4d5198ccd7194a4882d0d23af6f6ee8187b6"
+  url "https://github.com/jvanbuel/flowrs/archive/refs/tags/flowrs-tui-v0.18.8.tar.gz"
+  sha256 "64669abc4762f560168ca2ad8bdd506ab988c24d1dcfe05f5e223a593f03642f"
   license "MIT"
   head "https://github.com/jvanbuel/flowrs.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Flowrs < Formula
   end
 
   bottle do
-    manifest_sha256 "0771dbe82d2b491135f51f431a2649799cc9f2e39a21be62d4a496808ec1b38c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "505067d4573d83f28822f2d0e6367573f1316beb67ca34da5b9431cb56cf7e28"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30b1e0be74e933b043eb2f1bd4f629628cca3db6b88c3b6a5bded2e428c17d72"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e974966c7b7c74b5158d52718f34abc4db826285a26f042422f2a28053d201d3"
-    sha256 cellar: :any,                 arm64_linux:       "15728ecf2a5a02875148f7a79079774df64cfcb7218d9855b0ddaf6cc3665582"
-    sha256 cellar: :any,                 x86_64_linux:      "954db98d8b95601b7888469a8e2e2396fcfafef191a6c86ec3cf0cc287cbf5dc"
+    manifest_sha256 "32b7cd9fa67f05e773ea0d732c6b194ddd47f8f70ebfc9b20fa38b4a9edd8a94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3231bb4ad3c306df76af87e5116ad82ecbe630833039f4c25c016afa824fda9b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3437ef5836225cff6c88d4ed0296492f5eafe7b582cd67631ec575b35c11248"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c278f0eb452df384229a9a39c494eaec88d5a69e2edfd0b0d889486bf793fa82"
+    sha256 cellar: :any,                 arm64_linux:       "fe6350ba977619ca27ac6896445bcb97be729ef46b643e283d54ed3a91478237"
+    sha256 cellar: :any,                 x86_64_linux:      "451cd9a11f01de988c87318cb10f9e62961b873dc1dbf850f77b6515aaae404b"
   end
 
   depends_on "pkgconf" => :build

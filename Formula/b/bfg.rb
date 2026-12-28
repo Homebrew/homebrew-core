@@ -11,7 +11,7 @@ class Bfg < Formula
   end
 
   bottle do
-    manifest_sha256 "d869ebc16a4c01916037ad891f1cfb39137d35516ee049b15380730d0a78d874"
+    manifest_sha256 "a64185bce210e14936b1c0e520c439e2de669240376c3f8985b5cd5e33e56eab"
     sha256 cellar: :any_skip_relocation, all: "e6ab06431b47f90f783c186032521800d0fffb1f9fffb842c0de85e624d54d2d"
   end
 

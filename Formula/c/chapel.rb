@@ -3,40 +3,30 @@ class Chapel < Formula
 
   desc "Programming language for productive parallel computing at scale"
   homepage "https://chapel-lang.org/"
-  # TODO: Try building on macOS 27 in a future release
-  url "https://github.com/chapel-lang/chapel/releases/download/2.10.0/chapel-2.10.0.tar.gz"
-  sha256 "55234b391e32757fbdcf78a4c9517a1f0f8075e4d73a68005fc4ac251ef6b5d4"
+  url "https://github.com/chapel-lang/chapel/releases/download/2.11.0/chapel-2.11.0.tar.gz"
+  sha256 "f2d1da4c61eeb3d94e5b24710689fd40c167f2c81a123a90bde7b5d063562884"
   license "Apache-2.0"
   head "https://github.com/chapel-lang/chapel.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    rebuild 2
-    manifest_sha256 "e1dd36779f81397bb717f3fe72b01aed7dc5f3577908519dcb695cc1f682eb44"
-    sha256 arm64_golden_gate: "59549032631c26d35f8a64f205567cf464920d10d2d05ca2135dcc9deb12e58f"
-    sha256 arm64_tahoe:       "6d7150b2167d782d5acb76bb5199635350b89214e1b3a18bee94d16a0c7c164b"
-    sha256 arm64_sequoia:     "0ef4c68e02e3448cdb945a0232b564f1b69fd3cf9006283222d43e364c4570b3"
-    sha256 arm64_linux:       "18a8f30af1598804a05666993f2195429236b7bacfcf09eda1554639f86f7ef4"
-    sha256 x86_64_linux:      "7406db8c862876d935da0d05cc690187f2dfc467a231af2ca2de8663218c34f7"
+    rebuild 1
+    manifest_sha256 "a92973d540c73b9e8578cff4d428a2f99e1955eff83eccdb008b2ce66b0a09e7"
+    sha256 arm64_golden_gate: "7be302075346bc3ab93eff0428fc93706b7538b12ba0ee1a04cff9508b85fb40"
+    sha256 arm64_tahoe:       "d803916ca1a1dcd747c4d38fd0cad7a86b89e8ddb2c3720ace354fb4b390929b"
+    sha256 arm64_sequoia:     "c408c34700757ca1250539a0c8cb548d602dd69ab3271129bc4f975e30b262b2"
+    sha256 arm64_linux:       "fa3639fbdd76d7ccdbb5138ebd428c4b0fa6473273d65c9c2b6d1853e42d6cab"
+    sha256 x86_64_linux:      "577b1102722896387396a3df7e53281cb0179259fdb8ba6857143827065c9a52"
   end
 
   depends_on "cmake"
   depends_on "gmp"
   depends_on "hwloc"
   depends_on "jemalloc"
-  depends_on "llvm@22"
+  depends_on "llvm"
   depends_on "pkgconf"
   depends_on "python@3.15"
-
-  # Fix bug with newer libc++, full fix will be available in 2.11
-  patch do
-    on_tahoe :or_newer do
-      file "Patches/chapel/remove_custom_stdless.diff"
-      type :backport
-      resolves "https://github.com/chapel-lang/chapel/issues/29458"
-    end
-  end
 
   def llvm
     dep("llvm").to_formula
@@ -77,6 +67,10 @@ class Chapel < Formula
 
     # This ENV avoids issues with GASNet picking up the wrong linker
     ENV["CHPL_IGNORE_GASNET_LD"] = "1"
+
+    # LLVM's `clang` targets the minor macOS version it runs on, so linking against
+    # the bottled runtime would warn on older minor versions
+    ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version.to_s if OS.mac?
 
     # don't try to set CHPL_LLVM_GCC_PREFIX since the llvm
     # package should be configured to use a reasonable GCC

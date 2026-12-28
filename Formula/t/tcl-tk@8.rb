@@ -1,8 +1,8 @@
 class TclTkAT8 < Formula
   desc "Tool Command Language"
   homepage "https://www.tcl-lang.org"
-  url "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tcl8.6.18-src.tar.gz"
-  sha256 "14f9af32b1767ff718477a8f974ad03c34341097e6b43f4ce54644ee974e268e"
+  url "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.19/tcl8.6.19-src.tar.gz"
+  sha256 "667c2d3302c90d9d8c7285a3de744ee8ad97e725b959b4049a0f45a1d7a65238"
   license "TCL"
   compatibility_version 1
 
@@ -12,14 +12,12 @@ class TclTkAT8 < Formula
   end
 
   bottle do
-    manifest_sha256 "4d38dc0aa880e5c233b44e9c35cd817a56e64c1034a617a6fe89c786d7afa372"
-    sha256 arm64_golden_gate: "95ef1b01d51d38d01c2edf65ef6021d8664651f53b3fa8db050a775afbd879f4"
-    sha256 arm64_tahoe:       "c40ffcd937c2f73a63ee9f881e0efc9ae71ad4d47a723fafedca529da35f5068"
-    sha256 arm64_sequoia:     "0c8dffb79d3016c682d91b8523bad6fa7d34dcbf71b0ac6748739e4cef4bf709"
-    sha256 arm64_sonoma:      "d63f01ac7cd5b63caad23298dd1cde88ff1e0cc157c7523d12e0de5c2d9d6c7d"
-    sha256 sonoma:            "00a571bba78b5e8af791f7e9922dc8d0e820f33592a7b0e94cb4376337467fad"
-    sha256 arm64_linux:       "3a0d2901293c588fa84b7d09d147f946bf4bd2b94234b18ea8b235b351b24a4c"
-    sha256 x86_64_linux:      "21ee038d6ced19d84c4e64d13563f4c66fcaa331847ef8fe5c6e28a855b87a48"
+    manifest_sha256 "259d50ddd972f8bb764df8a65b5949ec0d0c9452fd522e4018207c011618a0c2"
+    sha256 arm64_golden_gate: "2431b89364e0df915a872297e94d87c02b8a03e8d2e29988b163ce15064fd61a"
+    sha256 arm64_tahoe:       "ce2e271fd396d2221de493c4382ba03b1629f35d3720b1e96182c24d5fd10ff4"
+    sha256 arm64_sequoia:     "3ce66629a7c60ed77e5752c6e6decf76e4754d60f0ba6b873b718c87ceba5bbb"
+    sha256 arm64_linux:       "b8138636ec0ccfe3a551ab81e9f314373ac2a76fcc67f018b8645707ee3e592a"
+    sha256 x86_64_linux:      "1d6bd48e705e9d4c2a5d67e89c0555695f78e7ef9b21ac880b9a245d36ad5297"
   end
 
   keg_only :versioned_formula
@@ -57,8 +55,8 @@ class TclTkAT8 < Formula
   end
 
   resource "tk" do
-    url "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tk8.6.18-src.tar.gz"
-    sha256 "95cd528a80f5e4bdb557af9b14a7197d6860793a3894e25e7c9fad2ed05d4c3c"
+    url "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.19/tk8.6.19-src.tar.gz"
+    sha256 "819e4b60ff0ff37595673d69848a90377503366728a310ec9c7af0ef4eb7d013"
 
     livecheck do
       formula :parent
@@ -71,6 +69,8 @@ class TclTkAT8 < Formula
     url "https://deb.debian.org/debian/pool/main/i/itk4/itk4_4.1.0.orig.tar.gz"
     sha256 "da646199222efdc4d8c99593863c8d287442ea5a8687f95460d6e9e72431c9c7"
   end
+
+  deny_network_access!
 
   def install
     odie "tk resource needs to be updated" if version != resource("tk").version

@@ -7,23 +7,32 @@ class Hlint < Formula
   head "https://github.com/ndmitchell/hlint.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2ad96b640a9cfdc96bb9d1535858bc082de9e2eb4029b7a27dba280adfd0a074"
-    sha256 cellar: :any, arm64_golden_gate: "c830e1d4b17d36fbf4d010d9e8d0ba1a793681d649750b67a953cb0dfb8f348a"
-    sha256 cellar: :any, arm64_tahoe:       "2092db02ab11e09058011e5de34862558e325c7e9000eda709c141050ea41aef"
-    sha256 cellar: :any, arm64_sequoia:     "8f81932519d68c967069e807c6ac4f61552182f6bcfe835af24ffbecb20eb845"
-    sha256 cellar: :any, arm64_linux:       "08fcd85c2284c8113de9aec6d40de7be2441d297d634df3f76a3e54d80abb43c"
-    sha256 cellar: :any, x86_64_linux:      "06643aca0e5409fdca1369125dfa87dcc4ce31865a5c09953736975d0740e380"
+    rebuild 1
+    manifest_sha256 "f375203d94711cd2c3b8ae3784a640028c11b48dd1f478db00287da78f17bb3c"
+    sha256 cellar: :any, arm64_golden_gate: "cf16c93e885085f1eccddcf668d5b13dd345385f0e0f0e38aa69489355b699ec"
+    sha256 cellar: :any, arm64_tahoe:       "b2a245237fb9e4fd4208519436a16a37ab4dccd7a2569219454656854ddf0328"
+    sha256 cellar: :any, arm64_sequoia:     "ac68fb378c5f50b6854ebffde05968e0b4c10b27f254184c99df61b8fa64514c"
+    sha256 cellar: :any, arm64_linux:       "b8b902b8d86c8c3df1d522daba83c108c2675063f95d987f16c127d06c08c4d2"
+    sha256 cellar: :any, x86_64_linux:      "7df3ee8b9a59559e0243aca412e7f7f379b6134762cf191c7c253b90d4139900"
   end
 
   depends_on "cabal-install" => :build
   depends_on "ghc@9.12" => :build # GHC 9.14 issue: https://github.com/ndmitchell/hlint/issues/1672
   depends_on "gmp"
+  depends_on "libyaml"
 
   uses_from_macos "libffi"
   uses_from_macos "ncurses"
 
-  def install
+  deny_network_access!
+
+  def fetch
+    system "cabal", "v2-configure", "--constraint=libyaml +system-libyaml"
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *std_cabal_v2_args
     man1.install "data/hlint.1"
   end

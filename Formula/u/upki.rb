@@ -1,18 +1,18 @@
 class Upki < Formula
   desc "Implements platform-independent browser-grade certificate infrastructure"
   homepage "https://github.com/rustls/upki"
-  url "https://github.com/rustls/upki/archive/refs/tags/v1.0.4.tar.gz"
-  sha256 "4ec99d1e5281c6db788ec5f6929ba951d19bf84e87bad8494be75173d5332d9b"
+  url "https://github.com/rustls/upki/archive/refs/tags/v1.0.5.tar.gz"
+  sha256 "94031325cf49a06a7e7be64473a3a35db93e5809eee86f7109998380897bdba2"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/rustls/upki.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d6c870c95222ff5e3b35016edaa83bf6198a415a603e6b4603bb6789f1a92e8b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ee4ecb27794837674e8e1e51c32d7ca06934f8a45e340ef8bdc254435992476"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e8cc276639835796e71754470d9f04562111163380ca6c295d12873d4fd79bd7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e6d0a0c72fde01f8c68fd9a045d4cca2fa2cb18cf4983c03ee3ff803386b4ef5"
-    sha256 cellar: :any,                 arm64_linux:       "10a3163f49e6d134782304f539169eed86928454c608d8da6b45c75405880341"
-    sha256 cellar: :any,                 x86_64_linux:      "3c21747d4fa43c4fdd79ac124885b2048e198f42d07fddeceba918270a1da8da"
+    manifest_sha256 "1adeba76ac53468b52003d20bb5f07585ddd2d4d4633281771ad1f3bdf98717e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fb69b881adcd74b8709b2aa1f974338fd9f56e275e455413cc1032b9b38245b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b731aab630a2068096ce2e18beba88d20d381165597c5e82b146f67bdcd6e11d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35e473557498a7e05c340d1d1abdde8ebb52cbf36f88ab12388330727146cbe8"
+    sha256 cellar: :any,                 arm64_linux:       "343a7ca9da2c5a76583f4baa82717a84c930095d81aadbdbef7d63a6d3fe2048"
+    sha256 cellar: :any,                 x86_64_linux:      "d1001a5d9b4027942df464d40c13d5a6f3c1bd9dac808352473cc69c671d961b"
   end
 
   depends_on "rust" => :build

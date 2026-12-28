@@ -9,7 +9,7 @@ class GitRemoteCodecommit < Formula
   head "https://github.com/aws/git-remote-codecommit.git", branch: "master"
 
   bottle do
-    manifest_sha256 "33564394aa5f44da93b571c43d16c9fcf9f1bfc610a4dedfdccbee24f80f6b26"
+    manifest_sha256 "ef1ad17da88eb2088acfedd152ece49819d807e29c78c28c91c479c4b55b57c9"
     sha256 cellar: :any_skip_relocation, all: "799a0401214822d31ac9248b0b2c536f101393e8ff8f9b075b5ee4aa0ade3419"
   end
 
@@ -39,6 +39,8 @@ class GitRemoteCodecommit < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

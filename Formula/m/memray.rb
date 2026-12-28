@@ -8,7 +8,7 @@ class Memray < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8945389eaa85161ec6e18a303f554c394aed7e79710d12dd3f906aa3e752c71c"
+    manifest_sha256 "a043445e596fe6baa1cfea25a2aa960436256d0edd170cdad3d3b8f2333ae8c1"
     sha256 cellar: :any, arm64_golden_gate: "835fb5ebeec7e9bd83edc3d12d77b389d4f224e3bd96aed1823d907e92288f4d"
     sha256 cellar: :any, arm64_tahoe:       "edd7a81097f43af4e90183d0117aad97ba20e8a929a468318df950b5e38ae15d"
     sha256 cellar: :any, arm64_sequoia:     "a1de88f591c4a14a73e5ba24e22e602e580f63705f0aab09aff72cdb78f69b3b"

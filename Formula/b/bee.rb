@@ -1,13 +1,13 @@
 class Bee < Formula
   desc "Tool for managing database changes"
   homepage "https://github.com/bluesoft/bee"
-  url "https://github.com/bluesoft/bee/releases/download/1.121/bee-1.121.zip"
-  sha256 "a6c63d6e9161c13e5cc873e3d1c77c2b859e201c3b926e048e262afd53ca3918"
+  url "https://github.com/bluesoft/bee/releases/download/1.122/bee-1.122.zip"
+  sha256 "cabf14fccbebaba12de730320e9a1817eeaaffb851f167c0c2b0f5e5a12824d4"
   license "MPL-1.1"
 
   bottle do
-    manifest_sha256 "b3f7c6313be7ee0a7281d79c4677769b9f94ea4061ef62703c65ffc664d9b555"
-    sha256 cellar: :any_skip_relocation, all: "8dc06b278b204fe03c050bc259682621621ed5cd238a81de95da3af206ee68b1"
+    manifest_sha256 "140fd90d3dc3af7b388c46b5d5bdd378976d7b5b2d919b46e357ad269f8c3b69"
+    sha256 cellar: :any_skip_relocation, all: "2f160b2483a682a09defc6f6290324b5a4c8ce706184cfb76be9258c0dd7d435"
   end
 
   depends_on "openjdk"

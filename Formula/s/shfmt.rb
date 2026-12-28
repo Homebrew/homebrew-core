@@ -8,7 +8,7 @@ class Shfmt < Formula
   head "https://github.com/mvdan/sh.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e95acd3235515722a9e74235443515d354323c4bdd9ddcec5667b84621eb5d3b"
+    manifest_sha256 "fb958f698f541d43ba00e6ebcf08374ecbb8040df7d23d7b28b68dd1d42122de"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1abfd7c3ef781c10c5f1bb787105ddfdd2ffd3643b285b2ed6cde6a210326924"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1abfd7c3ef781c10c5f1bb787105ddfdd2ffd3643b285b2ed6cde6a210326924"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1abfd7c3ef781c10c5f1bb787105ddfdd2ffd3643b285b2ed6cde6a210326924"

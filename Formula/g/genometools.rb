@@ -17,6 +17,7 @@ class Genometools < Formula
   end
 
   depends_on "pkgconf" => :build
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15" => [:build, :test]
   depends_on "cairo"
   depends_on "glib"
@@ -37,6 +38,8 @@ class Genometools < Formula
   end
 
   conflicts_with "gastown", "libslax", because: "both install `gt` binaries"
+
+  deny_network_access!
 
   def install
     # Workaround for arm64 linux from char being unsigned.
@@ -63,7 +66,7 @@ class Genometools < Formula
         "gtlib = CDLL(\"libgenometools\" + soext)",
         "gtlib = CDLL(\"#{lib}/libgenometools\" + soext)"
 
-      system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+      system python3, "-m", "pip", "install", *std_pip_args, "."
       system python3, "-m", "unittest", "discover", "tests"
     end
   end

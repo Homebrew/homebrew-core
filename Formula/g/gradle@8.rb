@@ -21,6 +21,8 @@ class GradleAT8 < Formula
   # https://github.com/gradle/gradle/blob/master/platforms/documentation/docs/src/docs/userguide/releases/compatibility.adoc
   depends_on "openjdk@21"
 
+  allow_network_access! :test
+
   def install
     rm(Dir["bin/*.bat"])
     libexec.install %w[bin docs lib src]

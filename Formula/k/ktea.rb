@@ -1,18 +1,19 @@
 class Ktea < Formula
   desc "Kafka TUI client"
   homepage "https://github.com/jonas-grgt/ktea"
-  url "https://github.com/jonas-grgt/ktea/archive/refs/tags/v0.9.2.tar.gz"
-  sha256 "ecf0eeadfc95aae9c1d812d4f52841dc8d5370cad72101cd33f5cf4d827acb3f"
+  url "https://github.com/jonas-grgt/ktea/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "abe79f6768fd47fa37be94755d1bccc8fbd4242866300e8dff22098cffc37fdb"
   license "Apache-2.0"
   head "https://github.com/jonas-grgt/ktea.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2f8812579f5d408990954f5cfbbd70f997fbc919a3091487be736bd842d0d075"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "94d3a5fbaeb6b46c2338da6efaa7ae42dce7f62ec69756cf823fe8342e4fe870"
-    sha256 cellar: :any,                 x86_64_linux:      "4be9cc5475299c0edd2eec1ecf635b9f7aaad6ce7ea97f3db4eb8be13be8d907"
+    rebuild 1
+    manifest_sha256 "378e7f78483362fd9a93da586ddb0ec0369c01b24e0d752797bcba839556f3d8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "248c8d5bd124b95d23c2958f1c9a82b14b37e0fface1460d7f525a895e022683"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "248c8d5bd124b95d23c2958f1c9a82b14b37e0fface1460d7f525a895e022683"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "248c8d5bd124b95d23c2958f1c9a82b14b37e0fface1460d7f525a895e022683"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0918c17704cf70b5ab124f15987d5a9298c8bda762b59857140e4ce2892b021"
+    sha256 cellar: :any,                 x86_64_linux:      "83efe750444b33a6f5c5c126f57f63539896588d6d1a72bc1add7cc7069050c1"
   end
 
   depends_on "go" => :build
@@ -24,10 +25,12 @@ class Ktea < Formula
   end
 
   def install
-    system "go", "build", *std_go_args(tags: "prd"), "./cmd/ktea"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", tags: "prd"), "./cmd/ktea"
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/ktea --version")
+
     require "expect"
     require "io/console"
     require "io/wait"
@@ -43,6 +46,8 @@ class Ktea < Formula
     r.expect(/Clusters/, 10)
     w.write "\u000c" # Open Settings.
     r.expect(/Themes/, 10)
+    w.write "\r" # Open the theme list.
+    r.expect(/catppuccin/, 10)
     w.write "\e[H\r" # Apply the first built-in theme.
     Timeout.timeout(10) do
       r.readpartial(4096) until YAML.load_file(config_file)["theme"] == "catppuccin"

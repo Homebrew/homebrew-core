@@ -1,8 +1,8 @@
 class Azcopy < Formula
   desc "Azure Storage data transfer utility"
   homepage "https://github.com/Azure/azure-storage-azcopy"
-  url "https://github.com/Azure/azure-storage-azcopy/archive/refs/tags/v10.34.2.tar.gz"
-  sha256 "6ebe5d4d8a4776313d0440230a8a8d94a227d09e072d745d592b359b205e719f"
+  url "https://github.com/Azure/azure-storage-azcopy/archive/refs/tags/v10.34.4.tar.gz"
+  sha256 "cc221974d3ab378dd1a62e690928e581dff61d630bd9a5fd4c80f8a91b378de4"
   license "MIT"
   head "https://github.com/Azure/azure-storage-azcopy.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Azcopy < Formula
   end
 
   bottle do
-    manifest_sha256 "4005260dd4aee2eb11da04fdd10b8b07ca02d2163a9eb9c4576280e8842b3b74"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2232907b88574888166b4e8eea136ba9b3d232f9ccb9e895b3078d2a4030d8e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d2f32942df4700298bbaa104adec5e819fa6439955bbfdec409a8ee2813f155"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5016f1af3487500792047c8d21605708c5d1e659600964de2f8ba8c8f1e41bfe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3a25931b7ff8e2ed2debcd46319b34e585e776009399c45b5f2270cd8b3ff006"
-    sha256 cellar: :any,                 x86_64_linux:      "cac24ef6ddeb0f76beaf916f7ce45f250f4dca17c19cdb915d7fcaa8c71bad11"
+    manifest_sha256 "3aad3a1f885512cc50eb727bb73f739e70690225133eecf111829b31baa80723"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0489faa8d79eb3200eecdf0de164cd8587315ab0d0e051f8c617fde58777d900"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cdf3b0af8d55ef263ec1b7ee8c165526f90a829efd01647cdc9c4f071e131719"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e73e633d8468c14fe7d23711aca0a9e6ab8c3c088e3dc128c1303f8a9c8c025d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cba477c861279610ea7e265418488d38010916c753e5148908d557272f4f15c0"
+    sha256 cellar: :any,                 x86_64_linux:      "54178f1a7560366a34eb3e944125454e552319821849a5237204dac93e858680"
   end
 
   depends_on "go" => :build

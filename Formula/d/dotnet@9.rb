@@ -13,7 +13,7 @@ class DotnetAT9 < Formula
   end
 
   bottle do
-    manifest_sha256 "6233f74fe01905697b378f90d831ea8797128fc3f519267853df5d8a45276d8c"
+    manifest_sha256 "b17e44d76ccba2d4710e4b88aa9d9c749d1cd96d7008c3b3370a0c6c809b4c62"
     sha256 cellar: :any, arm64_golden_gate: "b249703853d4c677f043266c011e74505636f5ffc514a43ead1af950a983c9b6"
     sha256 cellar: :any, arm64_tahoe:       "3c14a61a78d45081ec616cb4fa9581fea01d04b0697bcd4d3196ad6737c77dd3"
     sha256 cellar: :any, arm64_sequoia:     "7547d7e1c6dcdfd4f1fa244311a65b303e511f850aca253619b26a1bb08d4d9c"
@@ -72,6 +72,20 @@ class DotnetAT9 < Formula
     sha256 "255f71f4a6fc7b9ffd0c598d0eba11630dc01262f1fa45ec4f1794508f7033cf"
   end
 
+  # Test verifies `dotnet restore` which downloads dependencies
+  allow_network_access! :test
+
+  def fetch
+    ENV.append_path "LD_LIBRARY_PATH", dep("icu4c").opt_lib if OS.linux?
+    # Avoid a possible race in telemetry data writing/reading/removing during build
+    ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
+
+    system "./prep-source-build.sh"
+    return unless OS.mac?
+
+    system ".dotnet/dotnet", "restore", "src/msbuild/src/MSBuild/MSBuild.csproj", "-maxcpucount:1"
+  end
+
   def install
     odie "Update release.json resource!" if resource("release.json").version != version
     buildpath.install resource("release.json")
@@ -111,14 +125,6 @@ class DotnetAT9 < Formula
               '"$(DotnetTool) build-server shutdown --vbcscompiler"',
               '"true"'
 
-    args = %w[
-      --clean-while-building
-      --release-manifest release.json
-      --source-build
-      --with-system-libs brotli+libunwind+rapidjson+zlib
-    ]
-
-    system "./prep-source-build.sh"
     if OS.mac?
       # MSBuild hardcodes `/tmp` for its sockets, which the build sandbox denies, so prefer a short `TMPDIR`.
       # Below 38 characters, even its longest socket name (66) fits macOS's 103-byte socket path limit.
@@ -128,20 +134,24 @@ class DotnetAT9 < Formula
                 'Path.Combine(Path.GetTempPath().Length < 38 ? Path.GetTempPath() : "/tmp", pipeName)'
       # Avoid worker nodes, which the unpatched bootstrap MSBuild cannot reach
       system ".dotnet/dotnet", "build", "src/msbuild/src/MSBuild/MSBuild.csproj", "--configuration", "Release",
-             "-maxcpucount:1"
+             "--no-restore", "-maxcpucount:1"
       # Replace the bootstrap SDK's MSBuild with the patched one
       cp Dir["src/msbuild/artifacts/bin/MSBuild/Release/net*/{MSBuild,Microsoft.Build*}.dll"],
          Dir[".dotnet/sdk/*"].first
       # `build.sh` builds MSBuild again into the same directory
       rm_r "src/msbuild/artifacts"
+      # The sandbox also denies the Roslyn compiler server's `/tmp` socket, so compile without it
+      ENV["UseSharedCompilation"] = "false"
     end
-    # The sandbox also denies the Roslyn compiler server's `/tmp` socket, so compile without it
-    ENV["UseSharedCompilation"] = "false" if OS.mac?
+
     # We unset "CI" environment variable to work around aspire build failure
     # error MSB4057: The target "GitInfo" does not exist in the project.
     # Ref: https://github.com/Homebrew/homebrew-core/pull/154584#issuecomment-1815575483
     with_env(CI: nil) do
-      system "./build.sh", *args
+      system "./build.sh", "--clean-while-building",
+                           "--release-manifest", "release.json",
+                           "--source-build",
+                           "--with-system-libs", "brotli+libunwind+rapidjson+zlib"
     end
 
     libexec.mkpath

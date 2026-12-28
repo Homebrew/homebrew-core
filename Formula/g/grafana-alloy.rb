@@ -1,8 +1,8 @@
 class GrafanaAlloy < Formula
   desc "OpenTelemetry Collector distribution with programmable pipelines"
   homepage "https://grafana.com/oss/alloy-opentelemetry-collector/"
-  url "https://github.com/grafana/alloy/archive/refs/tags/v1.22.1.tar.gz"
-  sha256 "efb371e4b6ffdaaab62daee3eb73c20680894e2a0a68eee70739389509a3261e"
+  url "https://github.com/grafana/alloy/archive/refs/tags/v1.23.0.tar.gz"
+  sha256 "773ce273ed27d8990e6f35e432859ab5d563b37cbc154fb3c532e3ed76bde3b1"
   license "Apache-2.0"
   head "https://github.com/grafana/alloy.git", branch: "main"
 
@@ -12,12 +12,12 @@ class GrafanaAlloy < Formula
   end
 
   bottle do
-    manifest_sha256 "e67fad2b95c7d9e93761c93535f2173b4736ea621d138e97eb6119d41398c258"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b8dfe092fe762aa27d4ca9580116cfa1720c8a1fdc241dff66bee3b49996fff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b7d4ec2995546041d06549525806ba0225c4b255ca441d1e57105d3638082a4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f2e7b9de80d810f23cad679593975f47196720e02c89134167d10993ca1cc00"
-    sha256 cellar: :any,                 arm64_linux:       "00ed791de782416fbf9a49063af53066a3295e92544ad20aa195514d086363f4"
-    sha256 cellar: :any,                 x86_64_linux:      "478f13432d866e2abec027a2798bfc28668dcb9bc1bb77affd95a3dd3cd95749"
+    manifest_sha256 "5dd0b85d493299952015338d7ecf756af196d4470094e78f4c1a6cbde8c56010"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f58ace34e9b892259b93067a6c0b9633bc1519154056148e8e512792c8d7cd65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c804a5fc799b1884d61ec4d6e1a668e55373e542f42b6f034223e5e2a1f933e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99e2f91f41d8561c6b9b00440fe9a08405512bb3b077da26186f164633d9fd25"
+    sha256 cellar: :any,                 arm64_linux:       "a24324eb48ae25d569b56c8c7407349eabe570878cfc314b1d2acdd38ebbf830"
+    sha256 cellar: :any,                 x86_64_linux:      "e03531c472b8c299e753e138dfb60c342a0fe02160a749ac8030edb9e626b504"
   end
 
   depends_on "go" => :build

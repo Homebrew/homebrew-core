@@ -1,19 +1,19 @@
 class Gopass < Formula
   desc "Slightly more awesome Standard Unix Password Manager for Teams"
   homepage "https://www.gopass.pw/"
-  url "https://github.com/gopasspw/gopass/releases/download/v1.17.7/gopass-1.17.7.tar.gz"
-  sha256 "26212e0ec1fe05c7b62bd01a7cce4a5e7ab130b19eef16645cc1f4144cb39d27"
+  url "https://github.com/gopasspw/gopass/releases/download/v1.18.3/gopass-1.18.3.tar.gz"
+  sha256 "9871df441f9728d4184b69b0b971f2ac39c2f9f7c88b70f55693c12b4459d0a5"
   license "MIT"
   compatibility_version 1
   head "https://github.com/gopasspw/gopass.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a28635818e43bebd2e79c3e57fd5934951801ccccaa29688c549ffaca8c060f2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64a75d4f4139c8ee9180f201ffe9ccd9ae3ceb7376b29f2668249a90e1da07eb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50701266bc6732a7558c423bd0f84588d83127623ebdc0842db17ec53a191ca9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37d29619a9b20a6d062bb3cf9466476a44b618075eccdf73045927b2bd384a0d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "732c218be239c481570c6c2683f153b9de3a83b65c157d96e595970a52d35352"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "becf35f5a3f53e2c6782bbdf3dabe2ed08c1e754dc5bc01049cd4201a5e73f69"
+    manifest_sha256 "07b2a41fc8049e4cad33deafb3b776e6e8460d33c17c16557c9db6599a635f3d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f0f145f1e3e741c578bdb4ca4fc35168765340a3f01c88b26b728e9cbf98a07"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa3af1375d7f381efcac2d651bfab62472f6de7fe98aad8f38885f965ad9ffc9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8969cfe413ee0b1541390eb14125ba457cf6a039036200a40ad7f4512b10a0cb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "547520961afa8a9a863916a66d91a1893b88e8f3ad11140bfd41a419c03d745c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1de780f2d3d494a07d9c52a3328c987015d2980bc4a8976f60f06e2fdcaedd98"
   end
 
   depends_on "go" => :build

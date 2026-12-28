@@ -1,9 +1,9 @@
 class Davmail < Formula
   desc "POP/IMAP/SMTP/Caldav/Carddav/LDAP exchange gateway"
   homepage "https://davmail.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/davmail/davmail/7.1.0/davmail-7.1.0-4498.zip"
-  version "7.1.0"
-  sha256 "c007d3ac57e00d680c977c1b2d027d70ca7713dd734f69423ccd4bcb11c0cf54"
+  url "https://downloads.sourceforge.net/project/davmail/davmail/7.2.0/davmail-7.2.0-4610.zip"
+  version "7.2.0"
+  sha256 "01b0a52d6d49a33132511d1193690143cf7dd1e4ae59a113c9f98ba6f8d96168"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -14,8 +14,8 @@ class Davmail < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "ededbdd94d778c84fd18ac59907529662c4d56739e0520bc96a9580218436bb1"
-    sha256 cellar: :any_skip_relocation, all: "c38ab83a35580e004cc1f5c7d30cfe89125a997bd0ed54057976e3bf342ae3b3"
+    manifest_sha256 "8eba45029fac08c2f8c4fe326df1aac15d16a9453ca654c1827049a7ae404942"
+    sha256 cellar: :any_skip_relocation, all: "5003f83955cc0b9ad12a378ded7e343a230d27ad4564332fbe99220985ed672c"
   end
 
   depends_on "openjdk"

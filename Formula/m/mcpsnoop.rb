@@ -1,18 +1,18 @@
 class Mcpsnoop < Formula
   desc "Transparent proxy and TUI for debugging MCP traffic"
   homepage "https://github.com/kerlenton/mcpsnoop"
-  url "https://github.com/kerlenton/mcpsnoop/archive/refs/tags/v0.28.0.tar.gz"
-  sha256 "192e643eb897aef5f3025f00b0ba5b09d2eee2fb2a79b4c00de1e4e602573a88"
+  url "https://github.com/kerlenton/mcpsnoop/archive/refs/tags/v0.32.0.tar.gz"
+  sha256 "7819cb7d4efb3cf2a95cf715dd760d4d425af42e267c944657dcf46809401cff"
   license "MIT"
   head "https://github.com/kerlenton/mcpsnoop.git", branch: "main"
 
   bottle do
-    manifest_sha256 "250a063513d15c58e81fa956cf613b0cb99c0e5b09afd77acbd66dd222b04268"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c15a8afb0e1a9b1d896fb35ceea1720e118540e055f95e4ffb2af642bd76beec"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c15a8afb0e1a9b1d896fb35ceea1720e118540e055f95e4ffb2af642bd76beec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c15a8afb0e1a9b1d896fb35ceea1720e118540e055f95e4ffb2af642bd76beec"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b887fca1c93c386f5c640170aaf514fc168954d60b24b7d2225ba09001a547ca"
-    sha256 cellar: :any,                 x86_64_linux:      "d4056da730569c7478d51ed63336967869f8b398feec3deaa047788e0b09637f"
+    manifest_sha256 "a37947c7d73b8617a376a3428b72e5c71fe98aec1cc8602d974955fb4ee48f4e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ddf231ca4c8763ea21aa8e70cc58e25749452639d016763e26a029b19143492c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ddf231ca4c8763ea21aa8e70cc58e25749452639d016763e26a029b19143492c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ddf231ca4c8763ea21aa8e70cc58e25749452639d016763e26a029b19143492c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eac91f21cedda955c57e54a4f1a8ee6d25ea78d50786ed5888c527c2f83bc0c7"
+    sha256 cellar: :any,                 x86_64_linux:      "a82d075669e8e65d9e226db4b8482caf829e7ddef1ac70098ecd688e7852269d"
   end
 
   depends_on "go" => :build

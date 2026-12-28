@@ -1,18 +1,18 @@
 class Opa < Formula
   desc "Open source, general-purpose policy engine"
   homepage "https://www.openpolicyagent.org"
-  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.23.2.tar.gz"
-  sha256 "6fe0c57e423a0b1ab01c2137de34aadf4615e06132d45d2eddf78b3c348e5321"
+  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.23.3.tar.gz"
+  sha256 "7bb693a6243252a5ebc02fa3e1e96defc4a53a4f2e2d17fdeec4241b5a21d0e8"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/opa.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ad28bc2582f4ce88122231edf32c887dd2732011b555f105d5f95b74dec11c6f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "18a5bdafafa91daafaf8cdb2441eef93a28bde20faac82378b148c054906bed9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "59e3dbd39495bba4d8728ae98f7b70a9c5cae2a415ad6884fc57a3ceec765eec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a926ede753a9aaf701de939a1bda4928c8ec8450eeaf875637921fc36cdd0be7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1eb58e0e7781b4e96fd88234f856b85e12e78fbc6ae234d55e249940c6d381e6"
-    sha256 cellar: :any,                 x86_64_linux:      "4cfa35a2985f49d39c7c081d34575fb226e4813aee15574e2412693e2a1367ca"
+    manifest_sha256 "e9e9bbda492c56f2e4455ff548d85a797485732390ad4ba4ec03dd66bafe6fe1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0700f1e5da3f6a0fb4589c3cf9207da889f3b8fdc3b7bd93d0c1a2f26c74562a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83a26d9611f542b1bb269741af6dc5750b044e1e5d4037ce7227c1e90e25cd7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8262bf83ad0f47437b55f277bbbe11e05fdaf48e44b5ece8da09170f171dae18"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2594cada5b75c0061f52f745b079b4add015d2deb46a8255408d9d656314c0fb"
+    sha256 cellar: :any,                 x86_64_linux:      "3ef012a6aebe02a11910018ea294174fdd805309517e9055fa8f717c9cc6dc38"
   end
 
   depends_on "go" => :build

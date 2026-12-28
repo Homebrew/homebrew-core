@@ -1,8 +1,8 @@
 class Supabase < Formula
   desc "Postgres development platform"
   homepage "https://supabase.com/docs/reference/cli/about"
-  url "https://github.com/supabase/cli/archive/refs/tags/v3.6.0.tar.gz"
-  sha256 "80a4bf7bea9c15e39a110cdc4842aa14549bc863cf43cc438db0eacbe176b980"
+  url "https://github.com/supabase/cli/archive/refs/tags/v3.8.0.tar.gz"
+  sha256 "4bd7d738dc8e23a5bfd470c2ee79083b1c78c1323de1414b1f3f4feb3c4568cb"
   license "MIT"
   head "https://github.com/supabase/cli.git", branch: "develop"
 
@@ -12,12 +12,12 @@ class Supabase < Formula
   end
 
   bottle do
-    manifest_sha256 "86064f29a3d56dac9167a67d3c6272963e3a68b2898db32600b6d28f6d9c6136"
-    sha256 arm64_golden_gate: "18ee91f0616988ac0c0c76a6c741c9a3f5e16759f94e6712762137289f32f654"
-    sha256 arm64_tahoe:       "20f910fa0d6ebbd04bb3d37b11f3fedf89ed4c7ee3efed34087b96e478552388"
-    sha256 arm64_sequoia:     "0999191ba56330e330e487202d940829345d31fa8650283d7c11f383d866b580"
-    sha256 arm64_linux:       "5d7254a74935d7d348f4239c15e8d1ae2549f2a468cd8bccd1618bd4e0b47634"
-    sha256 x86_64_linux:      "c5ffd8833bd2ad9bd34e2ae19a67fce2c27dff791b5375ca42c0d1470ee01f0f"
+    manifest_sha256 "19dd71c85ad1e0322fbffa272f084881192141bff36500c9e9306fa614f0841a"
+    sha256 arm64_golden_gate: "958ea2c69cb613a0f173d545a0dd0a934af29331dcbc54cf392bab8a90ed75d4"
+    sha256 arm64_tahoe:       "20ffbd5717982d5efbefc090c16d0b44fdb0b12f90ed0af166ad810bec2ed19a"
+    sha256 arm64_sequoia:     "056836db6cff200ad81b1f19289a0e7f06b34c2003a6cbbb58399ea134fc1311"
+    sha256 arm64_linux:       "dc703b6fd20b7759f4c47524281990420b889c5fc42b2d563649ad6b2c997fc5"
+    sha256 x86_64_linux:      "385775c1cc917daa1003de5f0c9fa0a922a5025f3b7deb76b1f4b586c4380f6b"
   end
 
   depends_on "bun" => :build
@@ -35,14 +35,6 @@ class Supabase < Formula
   end
 
   def install
-    # plpgsql-deparser imports @libpg-query/parser without declaring it, which pnpm's
-    # global virtual store cannot resolve. Link it in rather than patching
-    # pnpm-workspace.yaml, which would invalidate the lockfile.
-    deparser = (buildpath/"node_modules/.pnpm/node_modules/plpgsql-deparser").realpath
-    parser = (buildpath/"node_modules/.pnpm/node_modules/@libpg-query/parser").realpath
-    (deparser/"node_modules/@libpg-query").mkpath
-    ln_sf parser, deparser/"node_modules/@libpg-query/parser"
-
     # The tag archive carries a placeholder version; upstream inject the real one at release.
     system "bun", "apps/cli/scripts/sync-versions.ts", "--version", version.to_s
 

@@ -12,7 +12,7 @@ class Garage < Formula
   end
 
   bottle do
-    manifest_sha256 "a6041f638886b70612fda0e72ab9f386ed9c6123f89fcb1eb5ade534baee31c5"
+    manifest_sha256 "9e8c9f6b6ed2911ea4b2f6ae2e504a6992bc9ec60eb746b7cb00ec31df010ee9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23d7e2b77e95e01e0ec4d81e7da607eebca90575b1ba26cc43454b30cbca7819"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f504466cc760defa0c59afbaa26fa73480153e9f7139cd1e3c45e617f04adf14"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9fa1da623257748d80ed8f7be2656f9f6f08115f94a46051634ba257374bd6b6"

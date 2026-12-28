@@ -8,7 +8,7 @@ class Locust < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "530d53a30f37eb2c421acc6cf5f6efd367e228ac17175da823df047a97992b3c"
+    manifest_sha256 "b8ae6be908e0d06f7e1fbe205060a9428c9218b16ca27a78702b3bffa11d0d13"
     sha256 cellar: :any, arm64_golden_gate: "8700a5fa816b86f376d9008151aadd19a217a98c3c92fab4930157809d8cacc4"
     sha256 cellar: :any, arm64_tahoe:       "5a975d81e89fb3254d46406ee2c6bb7c89b15b137c4e59bb9e66a9ef29549137"
     sha256 cellar: :any, arm64_sequoia:     "7d53567ee9e9380c177ce763141795b07bfa5412184882e3dd235ac6b5e828de"
@@ -200,7 +200,7 @@ class Locust < Formula
     sha256 "0b47b62e8d0d99b24bcdd32f4f2120425e5019c3bee2ad69a0e1d75737487a96"
   end
 
-  deny_network_access! :test
+  allow_network_access! :build
 
   def install
     # skip frontend build

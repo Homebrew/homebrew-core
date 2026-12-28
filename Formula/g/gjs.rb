@@ -18,7 +18,7 @@ class Gjs < Formula
   end
 
   bottle do
-    manifest_sha256 "4be364b7e9f087a6ce1a1ffc93569f48879b38df25514de555443c9dea6568dd"
+    manifest_sha256 "147d3f333b0db0b9eb37ae2644b5c9fad1685b4e8089b8d42043651cf49cbe61"
     sha256 arm64_golden_gate: "7d18102d51a2d1ecfe24bda60f92b6697c7c69847148cb933d7a5cdd95f2b270"
     sha256 arm64_tahoe:       "d2e6167902aaaa5f76043f2b2852b22eb4f4d2302d490df0bd7ba4ac6eb4ac87"
     sha256 arm64_sequoia:     "585b58a6feaccea2921e71468e71f49f1e01063358bbd9a8ac0b77b35d8b5023"

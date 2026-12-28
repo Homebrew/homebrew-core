@@ -11,11 +11,13 @@ class Proguard < Formula
   end
 
   bottle do
-    manifest_sha256 "55939ffb234fe8e532003096a58ccf3d6456b3e73a86ae984eb41f88d0bc8b20"
+    manifest_sha256 "3b3bb8a6cd350d4da9f82c7e8778bfa642529e8b71814166eefff960f3a698a7"
     sha256 cellar: :any_skip_relocation, all: "aa81c4810128067999e4c8c6b648002074354d6fc4f0935bb954c5f1f45d1829"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "lib/proguard.jar"

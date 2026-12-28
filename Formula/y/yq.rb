@@ -1,8 +1,8 @@
 class Yq < Formula
   desc "Process YAML, JSON, XML, CSV and properties documents from the CLI"
   homepage "https://github.com/mikefarah/yq"
-  url "https://github.com/mikefarah/yq/archive/refs/tags/v4.54.3.tar.gz"
-  sha256 "93143d49b2a3bd6cb723477f585366b29f70c636af4653191d61b49b0c47de7f"
+  url "https://github.com/mikefarah/yq/archive/refs/tags/v4.55.1.tar.gz"
+  sha256 "5b1d6a76c9e2f86dc7b8440605de6416701fcfcd0749ddf98aef5dbd9dd16678"
   license "MIT"
   compatibility_version 1
   head "https://github.com/mikefarah/yq.git", branch: "master"
@@ -13,12 +13,12 @@ class Yq < Formula
   end
 
   bottle do
-    manifest_sha256 "699ae024e78f94044d3c40c8e2f71e460a472a153be26acf680f736a1452734d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ebcabd62fd524873c22ed5b86efaed3ed60d1563f89e1896be436ecc08efec3f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ebcabd62fd524873c22ed5b86efaed3ed60d1563f89e1896be436ecc08efec3f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ebcabd62fd524873c22ed5b86efaed3ed60d1563f89e1896be436ecc08efec3f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "17dfdf5acf2fcb18b62c86f3f0092a1be6f20a14ee2bf35855c5faf21fef3850"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ad69a2e7efc088c8f7309ab51cfa9b3b85a79cda0e42ae97f53744d15df80c64"
+    manifest_sha256 "323853bfd2b262f0c9d7bdb5dd3b1a519ba3b36b94cb230e3422b1cd07498406"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0426959d4541cabe3916b8232c12e06c9d77813d45f44b9e821b3771fccab8bb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0426959d4541cabe3916b8232c12e06c9d77813d45f44b9e821b3771fccab8bb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0426959d4541cabe3916b8232c12e06c9d77813d45f44b9e821b3771fccab8bb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "38e45325b09d82d9e8b20db92868742fc1ec6a76cadf0b1be1df1a36cc617e08"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a9df923466756cfeea35e0a1be5d01e62cfbe96bddee627c5d9c1f4ac46f39b9"
   end
 
   depends_on "go" => :build

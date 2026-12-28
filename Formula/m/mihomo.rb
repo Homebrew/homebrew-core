@@ -1,18 +1,18 @@
 class Mihomo < Formula
   desc "Another rule-based tunnel in Go, formerly known as ClashMeta"
   homepage "https://wiki.metacubex.one"
-  url "https://github.com/MetaCubeX/mihomo/archive/refs/tags/v1.19.34.tar.gz"
-  sha256 "e3284a44f1052f1c454c90d418faa244516c2470bf232b455ea18fc4f5fa6028"
+  url "https://github.com/MetaCubeX/mihomo/archive/refs/tags/v1.19.36.tar.gz"
+  sha256 "5aa7833cb1aa17b39131f6423da2c87180d7a7e18a556634b3339b809b00122a"
   license "GPL-3.0-or-later"
   head "https://github.com/MetaCubeX/mihomo.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6488ce9cc4d0b9302e34a830f074a7cda5754d6fc7ed143d57f8f93e2f51203f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b148573cc9f80e720a4867b7a7ad739ba1eeb3ee8da6254a1ef80ecac30b37e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "221f46fee023b5681b4f0cc50a4c96926b6e32cf84756397f2ba5666f6d03bee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cfcb3c6799a9e36b26c4c7068e31d817c460ad80252de89f86ec91e4f7d7b33b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b71261af654a185b408713cab225d2337accc8cb7f62dfaed1ffaac3c01ce4c7"
-    sha256 cellar: :any,                 x86_64_linux:      "f3a236b34630d0d8c913f170b74dee9d74168a15e40b9ca23f9a73c738a28aa1"
+    manifest_sha256 "cf3b5fdf6210cc848b6384c803f1ca56decc37c8314e88081ae36710e54da69d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f50b19cb24dca0cd8de36679417f74176f5cc075a29aaf9b6edc83382d509b96"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b51f255eacb364eb3a8c914d3f20fc1a92417ba96722c94dcfc44c561e559049"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8cf97363e8e55bb497b8fcb1ce592cc4653df349b6ec6a9ba4a4cc414bb18c6e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3d7c38707812ea55fabd0d79d9707a5767430fccf1e4d954d2b5683feb69b5ea"
+    sha256 cellar: :any,                 x86_64_linux:      "c78b8ea683ab0d74d98b8693695a5e955722a61fb95f1d6eb4178a7e8105bd6f"
   end
 
   depends_on "go" => :build

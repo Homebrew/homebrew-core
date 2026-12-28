@@ -1,8 +1,8 @@
 class Testkube < Formula
   desc "Kubernetes-native framework for test definition and execution"
   homepage "https://testkube.io"
-  url "https://github.com/kubeshop/testkube/archive/refs/tags/2.16.0.tar.gz"
-  sha256 "8aab9f504fc50efca9014f9bede743a4321a7715a271709b1777fa2bf6fe5271"
+  url "https://github.com/kubeshop/testkube/archive/refs/tags/2.17.0.tar.gz"
+  sha256 "286c09339665dbc5ce968e5bd7ed03a3811a24636e48a3cf6ed380f159353cf2"
   license "MIT"
   head "https://github.com/kubeshop/testkube.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Testkube < Formula
   end
 
   bottle do
-    manifest_sha256 "021d6159bcb8f32749ecb69d400d5a12839953ae33c300234079f922def497e7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f74f5c17fa9337f356532cd4bec9ed7c391f8a1c8b7bbb8306f957501d6bd17d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2995dc5bafcbf7b0e14d5f8e3181ded9ac561573864efddfd0ddb147dc155ea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d78ce4f46a6ba4b56d10538e90fe3e078c34e45f9416188be154416e99c0d1b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1be759f7affb7df5abbd79cdaa4c19f2ebeba866bf8483be9428d40acd0f862a"
-    sha256 cellar: :any,                 x86_64_linux:      "64cfedd132516514917463bb69a90ebfc01551d8f4919008d52788430db592fe"
+    manifest_sha256 "898a8633a572b5aa8156b1f85ad6b9598b0b08f765eef8ddb8af902db79c1ea1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "97c816683c0cad7b9870db472efc4973eaccbc414b7c3affb090b7dc0bb9c8c5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c80ab85ead3b97255dfb71ce5bc2f9514704f9d54b562f018cb0af0c78240f0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c8e7bace7383704964ac0eddfdbc54859514da24c8fe5cabb6fcfda3d9a8e4b4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8f676a1fedf72fd7a715818025f5790d802b38680785be1fcb5833eb58653dc3"
+    sha256 cellar: :any,                 x86_64_linux:      "5fa15bc800d3fa9652054295e2be9e4cd5c0b6ba49f40cc3f9a71d788d001afa"
   end
 
   depends_on "go" => :build

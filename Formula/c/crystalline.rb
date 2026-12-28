@@ -1,19 +1,17 @@
 class Crystalline < Formula
   desc "Language Server Protocol implementation for Crystal"
   homepage "https://github.com/elbywan/crystalline"
-  url "https://github.com/elbywan/crystalline/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "8693e91c0f2afa9afa66885aa2bbdc971e539ff95e3d89b2f5d499d07acad02d"
+  url "https://github.com/elbywan/crystalline/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "901981270aa6b93698bf5d4a93b1c02e8fec822065158f3e8882efd3a2d573af"
   license "MIT"
-  revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "74a207b65e1557f7004501daa2b2ad9bee4588451bd416a5d2f4d1b26c4a46ff"
-    sha256 arm64_golden_gate: "5d1b267aa150b0861e16323f7e77ff141546aabaa631b951a8215ff1265fe4ad"
-    sha256 arm64_tahoe:       "ac4becdc7a7232e0ccdeb03db13db3530c8cf52920c835574316fde46b102ec4"
-    sha256 arm64_sequoia:     "bbbfb855eaecc0fc7f6977e9ecf6cbbf3454d65885eaabe65a9adbf03027b76f"
-    sha256 arm64_linux:       "00cef19501f480b1b11f4d94c728762b5c8075d30171a7b0e3d86f7987ce5e15"
-    sha256 x86_64_linux:      "1fcbf4eae5e2e4f3ef37cd665a5fbfd576b8af74d823e17259f0ddba3e0295de"
+    manifest_sha256 "30e17870e409f068505b723982bc0279253e7af90a8ad62f2010142037d7b758"
+    sha256 arm64_golden_gate: "fc26389c1f93369aa442553d9f5d45cdcc0194895960df336dbe16312a11c768"
+    sha256 arm64_tahoe:       "11cbbdd12e910763127926275ac9668320d438cc3350f335007e52ef49c5ee53"
+    sha256 arm64_sequoia:     "5d51091f7217d0b50d52d5d02475361651bec54a6ebc77c49a97feeef7e48fef"
+    sha256 arm64_linux:       "84efa970f3537458dd4178bd44edf5d10c69dc12b0e1738bc6f42733d3c2abe3"
+    sha256 x86_64_linux:      "123420b9b341c010be8a4deaf6a86ab6b931e73cc182798bafb15a14430830c1"
   end
 
   depends_on "bdw-gc"

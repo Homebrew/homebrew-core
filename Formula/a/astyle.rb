@@ -1,8 +1,8 @@
 class Astyle < Formula
   desc "Source code beautifier for C, C++, C#, and Java"
   homepage "https://astyle.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.29.tar.bz2"
-  sha256 "7330b1277aaf46cafe0df7d3bf06c2a5a93adcae9db4dc3f97c9c0c9751930ae"
+  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.30.tar.bz2"
+  sha256 "0036c79b9ec127c2650a445d67e348eb37e4e2cc29a1f0daac6ec2cb7b1dc793"
   license "MIT"
   compatibility_version 1
   head "https://svn.code.sf.net/p/astyle/code/trunk/AStyle"
@@ -13,12 +13,12 @@ class Astyle < Formula
   end
 
   bottle do
-    manifest_sha256 "746a4596c3426f743fca6d64f8b5b7bd4157f542b638d4a82574cccf8dbdfd2a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4dbef0b0d99497060a7c590cacfe9cf19073c4c3db66b4c0c21b1df21e3a68f9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96dfcecb80abb174b063ea50fc81d6dc0961440ac07aee02acf1d9a644c72088"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "321b9aa1f37ba1c1ca718742ed8fea08dddea159025d327b98fb98e2513d989f"
-    sha256 cellar: :any,                 arm64_linux:       "4152110b76072cc716ea6cd7e15c56dc35d9604674d7b54e8030c7c401fa8598"
-    sha256 cellar: :any,                 x86_64_linux:      "b96f3abfcc3afe0c00ec3a423ed4744e211afffc81e67b36a7ac59afcefdd72a"
+    manifest_sha256 "c45693130a07e7907f6758b2b74e0a4a58141143f4e15877e16b4a34b5babfa2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6bcbdaa2ff4177303393461fb8dddd0af4da5692a9a3045ea56b28c8ecf23cf5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1f6d2b9efaf3edaa1b0478b82176005aca585c393e65259dec32f95d1ed3168c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d73d389b7be6c856d71ef277e14460c15e347819962a6368f6ce1ef6eb95db67"
+    sha256 cellar: :any,                 arm64_linux:       "f6fca0c777720704477b9a4806b86ef8c15e6c0dfb32e9346f318c838e9d6c71"
+    sha256 cellar: :any,                 x86_64_linux:      "cb9886ac90656cddc1990f8bf2d4579bf9f76ce87283c8204d06b3ce85f7d06d"
   end
 
   depends_on "cmake" => :build

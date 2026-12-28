@@ -4,6 +4,7 @@ class Libigloo < Formula
   url "https://downloads.xiph.org/releases/igloo/libigloo-0.9.5.tar.gz"
   sha256 "ea22e9119f7a2188810f99100c5155c6762d4595ae213b9ac29e69b4f0b87289"
   license "LGPL-2.0-or-later"
+  revision 1
 
   livecheck do
     url "https://icecast.org/download/"
@@ -11,14 +12,12 @@ class Libigloo < Formula
   end
 
   bottle do
-    manifest_sha256 "e74b76b3f812396d6b84aa600b66fda72fe20d546b8d8f49b0ee8b25ab738ef6"
-    sha256 cellar: :any,                 arm64_golden_gate: "c25ba5e8d68badee1969a880a31891c4a1156b7eb46baa98b1a8bd22f5d71f28"
-    sha256 cellar: :any,                 arm64_tahoe:       "3d5f68bae027b04b01c5d655f97a468422f9c1c32fe8c82f5402665bad2d0623"
-    sha256 cellar: :any,                 arm64_sequoia:     "0013eb663812b10c614a73834810c5395a2ed4b7ad6796a45f26db764133313d"
-    sha256 cellar: :any,                 arm64_sonoma:      "89394c808c6baf3647ae76dc42602759cb334f79c3d1c5a4f739990ad9f16fba"
-    sha256 cellar: :any,                 sonoma:            "418a6e5391b2d4e9f0b11e551225bd87919213d7214cef0d9bb26bc057f99773"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "958f770928e91a64c9110fd6ac6542aedd9077b4fe113f813b32ed787545cbd9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dea224d854e686dcba2b8acb544ed8da6af9a5210cbcbbd8bd75df3c00d83856"
+    manifest_sha256 "969cb0828b21b7ed0ee042b8b7d2e2dfb4be7f33240ed7e12533894f2101dae1"
+    sha256 cellar: :any, arm64_golden_gate: "27312b6eeed9fae11c57ab39d791e0b9e0fd5414a66d37729500b2efc5951970"
+    sha256 cellar: :any, arm64_tahoe:       "cc88cf35ee91a27b889a834f69619513381e4c88a3fe620fdf61cee116f708e6"
+    sha256 cellar: :any, arm64_sequoia:     "5b7f999acee5ee13d03f613a0d0c133a7b0145d447f3d39afd2c9a401429238d"
+    sha256 cellar: :any, arm64_linux:       "6b33f0d4167a54902ccc9252ff56814264c85807faa4dff324600d512c83a1d0"
+    sha256 cellar: :any, x86_64_linux:      "66c3e26feff911b328ed8d971de7cb78b48ebb93a8b5a5b765b47037363cb6e1"
   end
 
   head do

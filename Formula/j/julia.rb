@@ -2,9 +2,10 @@ class Julia < Formula
   desc "Fast, Dynamic Programming Language"
   homepage "https://julialang.org/"
   # Use the `-full` tarball to avoid having to download during the build.
-  url "https://github.com/JuliaLang/julia/releases/download/v1.13.4/julia-1.13.4-full.tar.gz"
-  sha256 "55bb4442c887a3e99f287b53c467fdd5e78e376344ea2a84865742d13a27d71c"
+  url "https://github.com/JuliaLang/julia/releases/download/v1.13.5/julia-1.13.5-full.tar.gz"
+  sha256 "bb3b574b1641c2889600863ee0182c31d2888eec27901471725090f08b1fd98e"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0", "BSL-1.0"]
+  compatibility_version 1
   head "https://github.com/JuliaLang/julia.git", branch: "master"
 
   # Upstream creates GitHub releases for both stable and LTS versions, so the
@@ -18,12 +19,12 @@ class Julia < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "79413fb53d2bf76d7d33dfea09db633b662797976623a2659e861833294277ad"
-    sha256 cellar: :any, arm64_golden_gate: "a42109fc93eae5528c6d43177bbb452d0c0bb6d58c60521cfbe81bbd37192c84"
-    sha256 cellar: :any, arm64_tahoe:       "7e2b9925ba19c5aa80c7c698c19f613adf2e697cb7fc1d6c5d7c04acfe8e2dc2"
-    sha256 cellar: :any, arm64_sequoia:     "5d2b265e53d298c6ed6e0748cec21d73fe105b334d1854da25a7fbbadf8cebc3"
-    sha256 cellar: :any, arm64_linux:       "29f6c5af85601e1807bc1c8f3a7a85a9f97f0cca636b4a192bcdfb41b61f11cf"
-    sha256 cellar: :any, x86_64_linux:      "85ae6d9383dc2e8c972bf2b45211d52066122a53b276e1c8f84f53d8a48e43fc"
+    manifest_sha256 "03a47ce61ea45320354ca905c9f1463b4ac4d517d985ca6e6bab5b849ade9d31"
+    sha256 cellar: :any, arm64_golden_gate: "da3c3b539b1664b9d9efd4c6639ba889118530dcc167a3f11594ed4ece068479"
+    sha256 cellar: :any, arm64_tahoe:       "af6cc4ce658291f867a599d445c612dcf9d60bf95918f6e69fbdb8cd414b4187"
+    sha256 cellar: :any, arm64_sequoia:     "7afbada57b1df3ca2224893428cb11bc5360f772ca43c76c50790984d60b7067"
+    sha256 cellar: :any, arm64_linux:       "361bcb14d2af09e6b47c428313ae6c10dfeba5abc44a01ce9544266345c95972"
+    sha256 cellar: :any, x86_64_linux:      "6409ac1951dcf679b4a4729b4f41d62e179ab767ea456c0ccc5c2b56c77af19c"
   end
 
   depends_on "cmake" => :build # Needed to build LLVM

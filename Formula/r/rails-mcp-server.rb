@@ -7,13 +7,16 @@ class RailsMcpServer < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "fb68ca3b9e342a1b3c7ba247216ec9bf4973a3a83229cf0d0836fb4e6b5e5f84"
+    manifest_sha256 "8d8c4c8edba4e05ad3e7eaa29f69ad269acdbc28743be7a1ee9742fd279614a3"
     sha256 cellar: :any, arm64_golden_gate: "4cd79c3bee20da370e79823cb5ded548322dda9db44d5ae570a86db9144e3a97"
     sha256 cellar: :any, arm64_tahoe:       "5d14ff4f38793ff2ecc27bc16437c406375c9425db70d512748f9a3d03d80618"
     sha256 cellar: :any, arm64_sequoia:     "76a0b369f647e9f3d83924dc2a5b5a459c8cf4ac509eec1e69f7b82ec91259b4"
     sha256 cellar: :any, arm64_linux:       "5a2b5695daeb1c8eec47e67848b29fb208ae5cca7591cec0f5adefeae12e5960"
     sha256 cellar: :any, x86_64_linux:      "70134a42a55332f8477fa4e1f302df59351019a34303c300b18c9aaebe6c21e5"
   end
+
+  deprecate! date: "2026-12-16", because: :repo_archived
+  disable! date: "2026-12-16", because: :repo_archived
 
   depends_on "openssl@4"
   depends_on "ruby"

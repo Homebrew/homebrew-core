@@ -1,8 +1,8 @@
 class Worktrunk < Formula
   desc "CLI for Git worktree management, designed for parallel AI agent workflows"
   homepage "https://worktrunk.dev"
-  url "https://github.com/max-sixty/worktrunk/archive/refs/tags/v0.84.0.tar.gz"
-  sha256 "3fa4051e393b5c23d7f518db51435251ff7d9c9627aab1a499f322d582a143d4"
+  url "https://github.com/max-sixty/worktrunk/archive/refs/tags/v0.85.1.tar.gz"
+  sha256 "d3a855a669218e4d838df7ebf9435067248b26a980a7d713e5a1112a4d20a813"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/max-sixty/worktrunk.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Worktrunk < Formula
   end
 
   bottle do
-    manifest_sha256 "c857c68177c29d58fc628539110de745dadfee91dddb7c31d7daf3580355f294"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a851a48ef528b1fd5dc2815d31bbbf8ad7e17ed72d65288b2756a8bd67280109"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1cab811b417ffcfa775df45fd5bd0bd03cdc5bd1a497506cc4add8ebe4afdf69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb82d5da7334d408a179122786b2f7d8549ed93a1a3959f0b86f658b94b9f6dd"
-    sha256 cellar: :any,                 arm64_linux:       "54f183d13c75f216db1a913ae2284b4a86c2ea4fea0fe93b16fd75770c364342"
-    sha256 cellar: :any,                 x86_64_linux:      "1b4a36bcf351b31cf1e807b28c9fe19b0449b43d1a4f2a4b19575660660275c9"
+    manifest_sha256 "f185964385dd0f0cfe0e377faa9d2ad5b846868151754f0cff0eeec5ba90d83b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "76ca1d54ddcde9caaa9545ea26f20e4134b2a7d59027f6f1c1d335df39a2c625"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0d6da04fd07b54f30a529701d21b0897f4cb4ee80b3ca212ad7edcdaefec8ad6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "524cf6ee5282da7413e96b3fab6ea5dcc8a0df4661c76abca5205aa84b20bd1e"
+    sha256 cellar: :any,                 arm64_linux:       "f35e459f05ee46f5ff00d832b84c19a28cf64fc3bdfd1a9e5771b38aede4e727"
+    sha256 cellar: :any,                 x86_64_linux:      "c599d46a83c7cc267168278247ee724d04840966620129c437339439ba237f3e"
   end
 
   depends_on "rust" => :build

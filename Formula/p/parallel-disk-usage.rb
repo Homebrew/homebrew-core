@@ -7,7 +7,7 @@ class ParallelDiskUsage < Formula
   head "https://github.com/KSXGitHub/parallel-disk-usage.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f38951fea06ff2b7c928743f85f3dc4bde429907bbfe1262c9f76e03be9d7a22"
+    manifest_sha256 "21a4c1214ca9983eed328082b1c9c0a6b978e5f37c5858eae0c10d9a021cc479"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc4cf4da003983ba85c00622eafea2fde6e268b2f24b112fa9f8123e77183216"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cdf80817b3f807e89121d04447241ee2956a7f6b3f9c81563f215698f79569d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0533fd9cff152ca5dec094dbdbe77a1ab40617c9cc59f28a6f2b9509c67d34b2"

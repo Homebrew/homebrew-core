@@ -12,7 +12,7 @@ class LlvmAT15 < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "67e457c8bb6112f4d9492acbbf0e77382b0eea798873e9ed3c36106090652b6f"
+    manifest_sha256 "137e6f0467538284697762fc835397b2a63d196e9ac5bc2af712cfa8ba4b208d"
     sha256 cellar: :any,                 arm64_sonoma:   "b767f1c1ae0719c1a8d1b5f7e7c7d9cead4eca26cab4b204c72800e824c06845"
     sha256 cellar: :any,                 arm64_ventura:  "e276f3ea90967ffe838f28280405e98ceb6c0b1452fde16019fd4bce899575f4"
     sha256 cellar: :any,                 arm64_monterey: "08432060d1e42f11dc887211a2ccc5ab7785d9283dccc37534b207c50a9aba54"
@@ -51,6 +51,8 @@ class LlvmAT15 < Formula
     depends_on "elfutils" # openmp requires <gelf.h>
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # The clang bindings need a little help finding our libclang.
@@ -252,7 +254,7 @@ class LlvmAT15 < Formula
   def caveats
     on_macos do
       <<~EOS
-        To use the bundled libc++ please add the following LDFLAGS:
+        If your project requires LLVM's bundled libc++, set:
           LDFLAGS="-L#{opt_lib}/c++ -Wl,-rpath,#{opt_lib}/c++"
       EOS
     end

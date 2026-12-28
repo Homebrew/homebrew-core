@@ -4,22 +4,24 @@ class ProtocGenJs < Formula
   url "https://github.com/protocolbuffers/protobuf-javascript/archive/refs/tags/v4.0.3.tar.gz"
   sha256 "43ea40481e7b5efdeccf4a0926226b0bd4f61386cdb819a55ce55f5828e32025"
   license "BSD-3-Clause"
-  revision 1
+  revision 3
   compatibility_version 1
   head "https://github.com/protocolbuffers/protobuf-javascript.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5936372eb9d4d16479f0db996540bb5b7d285ff967f662a9261addeb8945119e"
-    sha256 cellar: :any, arm64_golden_gate: "d29eb46440e0f82228cfda805b96aaf6c68b3909609208c68551b37dd113c350"
-    sha256 cellar: :any, arm64_tahoe:       "3aaabe229adba9040578852d0a37bbf74a2176d4cb85df8bdd3b827c45217587"
-    sha256 cellar: :any, arm64_sequoia:     "07524eb5725a28a9c2df8e6b3a967173398c18b401e938da0c354bfefba2d9a2"
-    sha256 cellar: :any, arm64_linux:       "ba9a465cf03eecff43df1c3b802fd54a904ac33c57bdf7e0aa984c95e883d65c"
-    sha256 cellar: :any, x86_64_linux:      "1439bc9d371cf256b74b99b4ce7801a033d7d6878e43746b8754e0c168dfd151"
+    manifest_sha256 "2c2acf0f51611578d5000a129a7a4ca6c76e2d3ce5ef832a2a908f1eac6d1a86"
+    sha256 cellar: :any, arm64_golden_gate: "d027f9f5b90c99e93727818ddc77facfe0ae6794f1a2d3c39e5414135442a2b6"
+    sha256 cellar: :any, arm64_tahoe:       "0ee7ef9a4b55991372d4ca80f000df1f48847500d09434fd3da0ce29144ef141"
+    sha256 cellar: :any, arm64_sequoia:     "777d20fc4df2f09da14dc3d52b436e83958d0685921028adb2dd65f6a903fea3"
+    sha256 cellar: :any, arm64_linux:       "375cbf1eb6f987ca761a0fdcb3ee45e492b1bbb51f0446263ce8f2974184d0cf"
+    sha256 cellar: :any, x86_64_linux:      "40ff9f535f0c6c130e36982195a2e2495503f5a77d540775b9f1a469f3e90ecc"
   end
 
   depends_on "pkgconf" => :build
   depends_on "abseil"
   depends_on "protobuf"
+
+  deny_network_access!
 
   # We manually build rather than use Bazel as Bazel will build its own copy of Abseil
   # and Protobuf that get statically linked into binary. Check for any upstream changes at

@@ -42,6 +42,8 @@ class Openturns < Formula
     depends_on "openblas"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DBUILD_PYTHON=OFF

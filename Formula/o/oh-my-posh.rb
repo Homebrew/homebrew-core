@@ -1,8 +1,8 @@
 class OhMyPosh < Formula
   desc "Prompt theme engine for any shell"
   homepage "https://ohmyposh.dev"
-  url "https://github.com/JanDeDobbeleer/oh-my-posh/archive/refs/tags/v33.4.2.tar.gz"
-  sha256 "a9eb658527d143390c370dd7191d1043815ffba0e52c28b316d5899c719e17ef"
+  url "https://github.com/JanDeDobbeleer/oh-my-posh/archive/refs/tags/v33.6.1.tar.gz"
+  sha256 "81f57901a729ebfda11f769ebb9c929c360a58c5e9ebed3ffc7f260c0f71977c"
   license "MIT"
   head "https://github.com/JanDeDobbeleer/oh-my-posh.git", branch: "main"
 
@@ -15,12 +15,12 @@ class OhMyPosh < Formula
   end
 
   bottle do
-    manifest_sha256 "9275e5bebeadeaeabe98adc194b77a79e821d2543cd8f00a2c1167b2abc5e7c5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8dfcced5f66a0564beead3958a79cf1d6fde58b7620d459ca2c9d6eb1a1c1c8e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40522bc8f65a70197a7eb279308b4cd84b525b081fd17684e7861d197c8c2c74"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81c365654569e525443a603058083b5803c5136ca071da4459be0fc36ddca644"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dc2285978b13c42d4b3fb1ac16656e306ec35fe1f03b2142cc7440ca44d67cc8"
-    sha256 cellar: :any,                 x86_64_linux:      "8a5c0d8d7c0dc746c4f4b7eec84c4c2171f7025c0016b70ef40f9bbaa8667ae0"
+    manifest_sha256 "331e209237071a2900d7856ec0528763c07c58fce68222c76601189b11625bb6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7dbe7a6a9fb1cb4439039cf18f7b70402611836a99ece28ad96d3091f86a10c9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b99f3026aab680307df97f5967e76ad92fd1ece30238339454d4fc913f4f7e8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24e82a2e1416ec1058599f592857c9de60fa357c1f14a0e7a2b89afd97c34a35"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5a8699d245934d4bda20c00dbf841d1da60d43f4655f33b83b196fca9590628d"
+    sha256 cellar: :any,                 x86_64_linux:      "5ec3d5aaa6e73840fefbb0b099cab5c97e831ecd0799004cd3a1cc7ae92f2bca"
   end
 
   depends_on "go" => :build

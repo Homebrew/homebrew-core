@@ -1,17 +1,17 @@
 class ProtonPassCli < Formula
   desc "Command-line interface for Proton Pass"
   homepage "https://protonpass.github.io/pass-cli/"
-  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.8.1.tar.gz"
-  sha256 "9bceade49998684a89a8464f65272d764a81845923631dc5b63e5056b8d1d50d"
+  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.8.2.tar.gz"
+  sha256 "7712b670c36090381fd67175cf87cb4eec8cfe39fc07a8ecd87bb026bc26bb0a"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "cb0048d6c915004a755f2a9f9a452ddc490b746c9d78d2c01d0226a358034ed2"
-    sha256 cellar: :any, arm64_golden_gate: "f534ca2d7c6262334695f8e406b7f05a2190be6093de183813b35bee66a9b019"
-    sha256 cellar: :any, arm64_tahoe:       "541001912a14537bd481894d9c3986f64922465e06438fceadb6358c19b8a400"
-    sha256 cellar: :any, arm64_sequoia:     "5da8ec892582136acb6f7f7e026fb602f0af95a2d0b8ef27ebc30852223b0162"
-    sha256 cellar: :any, arm64_linux:       "3e5abca7f5235658ca2c7c6195aaa516d57825bf5c629051c16cd21ae3c3d69c"
-    sha256 cellar: :any, x86_64_linux:      "ca9647932b1c54463e705e3c56ea0836456252dcb9dda44f55e4f38e934080ab"
+    manifest_sha256 "a5bba94207ec48282a4dda055fe0ba5867f9f96b2998d88fd697489b6460f94d"
+    sha256 cellar: :any, arm64_golden_gate: "b099afd82109b855322e1638ca9e843e8c7fb21376da2be296a91020a07385b6"
+    sha256 cellar: :any, arm64_tahoe:       "6d59a8fa4099f2fba0fdc3986aa927d70fdb49b9c3b9a41c103db4bfcf7727f2"
+    sha256 cellar: :any, arm64_sequoia:     "c51c0b9c0643d039f01005f65f380edcff89d419338c27e3b544089f9a813f82"
+    sha256 cellar: :any, arm64_linux:       "8244fe9a9ec0a759100e5c2cb1e11e96fea9deb165abf7e38a52caf399d2d990"
+    sha256 cellar: :any, x86_64_linux:      "e6e4f1f0d0474bcb9e8a0adad2d9d7f9b498dab84df80f4b1e3bc36f9a5ec367"
   end
 
   depends_on "pkgconf" => :build

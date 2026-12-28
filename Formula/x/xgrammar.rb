@@ -9,7 +9,7 @@ class Xgrammar < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "81d98227d5a97360469a9ff9bf968db2f445413cc73e3fb11eeb590dcd0b5eff"
+    manifest_sha256 "721a34cad002d7d66c42b550887b69e3da35e8b84e09c6cf234033102555b157"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1739dfe34e60c2335986db947a889329a0d4e68b0dadaf1d3390dfdc51380442"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc387a7509eded6146b4b7193c141842aae01d51aa89020d6cfee7729b4d7abf"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17ace5ecb098cd6e9088da87c73d29986c55a4b39e86fbce1ced6d2fb83dbc94"

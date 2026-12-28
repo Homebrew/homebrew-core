@@ -1,19 +1,18 @@
 class Wildmidi < Formula
   desc "Simple software midi player"
   homepage "https://github.com/Mindwerks/wildmidi"
-  url "https://github.com/Mindwerks/wildmidi/archive/refs/tags/wildmidi-0.5.1.tar.gz"
-  sha256 "89d3230f75449283f4d8e5ab203e3abb937ecba8b854090384e08586b2676496"
+  url "https://github.com/Mindwerks/wildmidi/archive/refs/tags/wildmidi-0.5.2.tar.gz"
+  sha256 "7a8e1948419ab53bca5f4e1c39f8e52ec1f9159fa77021d576b9abb6d6e452a6"
   license all_of: ["GPL-3.0-only", "LGPL-3.0-only"]
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ced67420bd541493fd9cb2ead195fc74d1f53e538db7d5161f970b57101e56d5"
-    sha256 cellar: :any, arm64_golden_gate: "f1f69f84533d28ab2c324f96bebb1311f1f5d48b322efd021a89d4fe2431e554"
-    sha256 cellar: :any, arm64_tahoe:       "34c592d60d1c424ada4290ab53c684f528a37fca3e661e71ef8f1cccb0c74cb4"
-    sha256 cellar: :any, arm64_sequoia:     "fe7eefea03c20d2aae0eab7fbc0dadc63a75219e2b827bf522152e062bab16e3"
-    sha256 cellar: :any, arm64_linux:       "0b1c84f76b270c1386cfc39e12bc8c6eadcae4926d239ee74a8dae62e600a87a"
-    sha256 cellar: :any, x86_64_linux:      "b0077933d168cd9fa7ef31e8b84cf59ef5a6844f7d6bd15fb30844693fc0bef8"
+    manifest_sha256 "c69734a19d3afcf001b14cba0d7ecf79f007b1a9c2836dd6897cb3f1430ef2d8"
+    sha256 cellar: :any, arm64_golden_gate: "df3e5e281ee3d0db9a87defb7a51add6e11686f70e09e4b91da4d89a4a21c1d9"
+    sha256 cellar: :any, arm64_tahoe:       "3ce1f8642fc0f58f58151c934305f9eff94f43a0852e54e8ff9b145865468e0c"
+    sha256 cellar: :any, arm64_sequoia:     "b4b3e135e742e4513d9ce11951f01317f95aaf74d95e9ad131a950535ca71ccf"
+    sha256 cellar: :any, arm64_linux:       "90c306939c70092769c5cbc4b97dcf581dc6e919d309479a66c36efeb3ab4047"
+    sha256 cellar: :any, x86_64_linux:      "45fb0b25d8c67c367e5b2d61d78663fdeb5ee5d85d0652e61a6fc5d8c31dc835"
   end
 
   depends_on "cmake" => :build

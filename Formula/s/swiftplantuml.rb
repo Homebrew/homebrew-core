@@ -6,7 +6,7 @@ class Swiftplantuml < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ce953a6868158ea2b529126fe3bec76c11ac84544d959ea791def6058e065f61"
+    manifest_sha256 "3af69d8ceddba6fc59f455016f1224e0346c35f7d010c1c647ccc66851fb9234"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "45fdc80f68aba0c0bb1024ca7f946fa3f5a5e9d2bf119dff493600925640d014"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "03f4d60f46db5f91df82bd3581fb1c56ede43d62eddd7d1f0f0aee010644935b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7ff206c13b69d39e3f86ac489e8c505cbe7095cf424521692d5b76eeb2393e07"
@@ -34,7 +34,9 @@ class Swiftplantuml < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     if DevelopmentTools.clang_build_version >= 1600
       res = resource("SourceKitten")
       (buildpath/"SourceKitten").install res
@@ -47,7 +49,10 @@ class Swiftplantuml < Formula
 
       system "swift", "package", "--disable-sandbox", "edit", "SourceKitten", "--path", buildpath/"SourceKitten"
     end
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
+  def install
     system "make", "install-man-files", "prefix=#{prefix}"
     system "swift", "build", *std_swift_args
     bin.install ".build/release/swiftplantuml"

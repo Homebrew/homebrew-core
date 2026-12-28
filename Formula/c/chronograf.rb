@@ -7,7 +7,7 @@ class Chronograf < Formula
   head "https://github.com/influxdata/chronograf.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ee3397d66aa05caf9040766818a74c46ff5be7f714a8aa967109f112bccbeb68"
+    manifest_sha256 "5114ebbaff8f395841115dada8ad65721e861ba04c28ac3441510aec93219b96"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bb96919434757304dd8fc9c2daa30d371e5ca96197ed368af659b17f0870604"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75e80c4c6f406d4f12d170310f4eb6c629154b45de557900e0246d0961277ce8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3b0a33ca91e2947cbcfb6ff9fa154b883f7a732cd5a64f7a448c2dc04746246"
@@ -28,15 +28,24 @@ class Chronograf < Formula
     depends_on "llvm" => :build
   end
 
+  allow_network_access! :test
+
+  def fetch
+    gopath = Utils.safe_popen_read("go", "env", "GOPATH").strip
+    flux_version = File.read("go.mod")[%r{influxdata/flux v(\d+(?:\.\d+)+)}, 1]
+    libflux_manifest = "#{gopath}/pkg/mod/github.com/influxdata/flux@v#{flux_version}/libflux/Cargo.toml"
+
+    system "go", "mod", "download"
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", libflux_manifest
+    system "yarn", "--cwd=ui", "install", "--immutable", "--ignore-scripts"
+  end
+
   def install
     ENV["PKG_CONFIG"] = formula_opt_bin("pkg-config-wrapper")/"pkg-config-wrapper"
     ENV["OBJCOPY"] = formula_opt_bin("llvm")/"llvm-objcopy" if OS.mac?
     ENV["CGO_ENABLED"] = "1" if OS.linux?
-    ENV["npm_config_build_from_source"] = "true"
 
-    system "yarn", "--cwd=ui", "install"
     system "yarn", "--cwd=ui", "build", "--no-cache"
-
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/chronograf"
     system "go", "build", *std_go_args(ldflags: :goreleaser, output: bin/"chronoctl"), "./cmd/chronoctl"
   end

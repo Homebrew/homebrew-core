@@ -1,8 +1,8 @@
 class Nanoflann < Formula
   desc "Header-only library for Nearest Neighbor search with KD-trees"
   homepage "https://github.com/jlblancoc/nanoflann"
-  url "https://github.com/jlblancoc/nanoflann/archive/refs/tags/2.0.2.tar.gz"
-  sha256 "b1e7c95852576742ba9fd83392f19c1ba25e7ad13252f66b18c294e183feaf1a"
+  url "https://github.com/jlblancoc/nanoflann/archive/refs/tags/2.1.1.tar.gz"
+  sha256 "f4e2a6a7ec7d5deb216523247261f996dbd2257950ae518fc52ff65604a9d77d"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/jlblancoc/nanoflann.git", branch: "master"
@@ -13,8 +13,8 @@ class Nanoflann < Formula
   end
 
   bottle do
-    manifest_sha256 "942e000a46232566b710ae5a57e9de27a3d89b00b4460026dd169a21255cc520"
-    sha256 cellar: :any_skip_relocation, all: "df10058564e53393a9261e6e2b7b767b2d971988b7c424070c1be65177246ed3"
+    manifest_sha256 "37577766945257ea0ef9495e75e5499c9bb9f5bd82999795d44bf74904dbb7f4"
+    sha256 cellar: :any_skip_relocation, all: "9f301c4944629fd199aad2ea3a8cb3abad4f637e7006088c048d71da31ca59b4"
   end
 
   depends_on "cmake" => :build

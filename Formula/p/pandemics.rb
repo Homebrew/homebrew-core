@@ -7,7 +7,7 @@ class Pandemics < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "d6fbe091ca49bfccd9f9650a8056af433b0d59d1371aa22b2bea06f8d6b31206"
+    manifest_sha256 "77742d74cf268e8fea2ed84111c175b1cae4ca44e7c33915c1b72dc95aa109b8"
     sha256 cellar: :any_skip_relocation, all: "56f5dfc850d49885e631d590e330b5555985312ec11a483ac8001b3ca9f5be46"
   end
 
@@ -16,8 +16,10 @@ class Pandemics < Formula
   depends_on "pandoc"
   depends_on "pandoc-crossref"
 
+  allow_network_access! [:build, :test]
+
   def install
-    ENV["PANDEMICS_DEPS"]="0"
+    ENV["PANDEMICS_DEPS"] = "0"
     # npm ignores config and ENV when in global mode so:
     # - install without running the package install script
     system "npm", "install", *std_npm_args

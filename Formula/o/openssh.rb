@@ -14,12 +14,20 @@ class Openssh < Formula
   end
 
   bottle do
-    manifest_sha256 "e21d4b0afa5e2ab20fb9b2cef8ad5d8d39d2f0b0cae3360bc055cd8b9624c660"
+    manifest_sha256 "093902add8e956512d685c54736f4c4fca380614137f2d1b0a4e0cf13c7e2702"
     sha256 arm64_golden_gate: "c420fda22de5514ea105cf753099f41ff47a31fb2bb5ecd041e3debbe451373f"
     sha256 arm64_tahoe:       "5686aec4f22f807d68dc4cba6b22d32e86f0f41b5e93391a533b04bdb65ffb45"
     sha256 arm64_sequoia:     "a0bb9799d7939bf20297f1e8daae9aa1c9966858abf9ac2832574abedc67ab9d"
     sha256 arm64_linux:       "c64f1a845789b2c8f314edb656b4af280acf11ab47a2bd4ad197812fd72685b4"
     sha256 x86_64_linux:      "576afcac1eb216303c1a3170c5492e3e04d597a9ed920374d9e371d2d2ab997d"
+  end
+
+  head do
+    url "https://github.com/openssh/openssh-portable.git", branch: "master"
+
+    depends_on "autoconf" => :build
+    depends_on "automake" => :build
+    depends_on "libtool" => :build
   end
 
   # Please don't resubmit the keychain patch option. It will never be accepted.
@@ -51,6 +59,8 @@ class Openssh < Formula
   def install
     ENV.append "CPPFLAGS", "-D__APPLE_SANDBOX_NAMED_EXTERNAL__" if OS.mac?
 
+    system "autoreconf", "--force", "--install", "--verbose" if build.head?
+
     openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --sysconfdir=#{etc}/ssh
@@ -66,6 +76,10 @@ class Openssh < Formula
 
     system "./configure", *args, *std_configure_args
     system "make"
+
+    # Don't hardcode Cellar paths in configuration files
+    inreplace "sshd_config.out", prefix, opt_prefix
+
     ENV.deparallelize
     system "make", "install-nokeys"
 
@@ -76,9 +90,6 @@ class Openssh < Formula
 
     buildpath.install resource("com.openssh.sshd.sb")
     (etc/"ssh").install "com.openssh.sshd.sb" => "org.openssh.sshd.sb"
-
-    # Don't hardcode Cellar paths in configuration files
-    inreplace etc/"ssh/sshd_config", prefix, opt_prefix
   end
 
   post_install_steps do

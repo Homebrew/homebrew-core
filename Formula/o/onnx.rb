@@ -1,19 +1,19 @@
 class Onnx < Formula
   desc "Open standard for machine learning interoperability"
   homepage "https://onnx.ai/"
-  url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.2.tar.gz"
-  sha256 "2f23784e27d210a23b059a847c305e305034fb4a842fface3ff37283f85a2b40"
+  url "https://github.com/onnx/onnx/archive/refs/tags/v1.24.0.tar.gz"
+  sha256 "d3ff16e69f07de9ee1447a219cf13a8a7bc20037dacf96426c22f62d2bd2eb7f"
   license "Apache-2.0"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
-    manifest_sha256 "7a65cba483e9ac2c71b18eed61f6f9a6079a25a79a0773139e985c601ce0da6d"
-    sha256 cellar: :any, arm64_golden_gate: "cb4dd9f517f285a3a252ac9437ad2271d7eb5797cb7cdeff6adda5ef42450ef7"
-    sha256 cellar: :any, arm64_tahoe:       "651b991b8b83aeeae108a2efdc2a1289744807928659c95e470d463a697a3677"
-    sha256 cellar: :any, arm64_sequoia:     "7c6eec29eb6829b7d7e17740a36d02112113446a3f3379b0b78d9feadd66b80b"
-    sha256 cellar: :any, arm64_linux:       "1ec8824b4abd68f920fc30905b041bece2754504bb9ba73a12b50c6cdcb3466a"
-    sha256 cellar: :any, x86_64_linux:      "fbf395b76bc944268ca72e890a78d76955d2aaeed71d9019c11c15f930fe3ca0"
+    manifest_sha256 "01f0318b8b314b4ac2443c40269c95ddfd55eb36a7bfb578be1355b69eb2f630"
+    sha256 cellar: :any, arm64_golden_gate: "8a9befc5fb5ee01fae2c3033ab3668ad5e2924e2d1855a689a7e0c0ca66cd088"
+    sha256 cellar: :any, arm64_tahoe:       "ce8d557abb5a8f478c36928c8043be40aab713b70f3289a40ae510466c575b83"
+    sha256 cellar: :any, arm64_sequoia:     "398f507920186d8f5532d8ef838dff9bbc5aa6d7bb507a914ecc5a68715984d9"
+    sha256 cellar: :any, arm64_linux:       "f96484e0460d3827a1a9ec80b214a8b35e66164d1d3bc3c7d05f5488e0682c1d"
+    sha256 cellar: :any, x86_64_linux:      "7f5baae4462362e9effc11f1f1269b58493d4c491db5259d61b847880b97b313"
   end
 
   depends_on "cmake" => [:build, :test]

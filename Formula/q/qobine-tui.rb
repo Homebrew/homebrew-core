@@ -23,7 +23,7 @@ class QobineTui < Formula
   end
 
   bottle do
-    manifest_sha256 "6598982e7f3ebe89bf7d8cf0e75b3b0fa9b7a5940b2c23a39f4d2fef631a2372"
+    manifest_sha256 "f3a7832ce758387974695e12a6ed810c32aeda6df48ee0d3aa44d0a23af52431"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df2daf933c027467e4605b2f410a882f83ad4b544644e7fb6ac16284d782ebd3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a45ad4c11a091ac703de1b46ff6c84a06f3b4a8142327abb07c4f1a962222f41"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f23b095fbc62537c655017455eeb6393bff99ce5f8efa0901bcc9196d910d2f"

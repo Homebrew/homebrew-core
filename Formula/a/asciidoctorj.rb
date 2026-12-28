@@ -1,10 +1,9 @@
 class Asciidoctorj < Formula
   desc "Java wrapper and bindings for Asciidoctor"
   homepage "https://github.com/asciidoctor/asciidoctorj"
-  url "https://search.maven.org/remotecontent?filepath=org/asciidoctor/asciidoctorj/3.0.1/asciidoctorj-3.0.1-bin.zip"
-  sha256 "18b085b7f67a7f872abe00352be5caacd9b436400aec27f838c6380077cb88bf"
+  url "https://search.maven.org/remotecontent?filepath=org/asciidoctor/asciidoctorj/3.1.0/asciidoctorj-3.1.0-bin.zip"
+  sha256 "d9d654a18060c556afff4cd56cd3d199e6668c862e6d30b48d382a6be87f0fc3"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url "https://search.maven.org/remotecontent?filepath=org/asciidoctor/asciidoctorj/maven-metadata.xml"
@@ -12,8 +11,8 @@ class Asciidoctorj < Formula
   end
 
   bottle do
-    manifest_sha256 "ed135419eacb295864772394529d7b7f2d61d5c02b6e38dca1c180e9aa16afc9"
-    sha256 cellar: :any_skip_relocation, all: "8aab5c459734531d3ff945ef0e3bf29663caac82240c36f836dacd7435ddb751"
+    manifest_sha256 "2b670a843ec2d931b4111b66c2c912303155b66e0abee171b736843c5630a9c0"
+    sha256 cellar: :any_skip_relocation, all: "9335197ace34025fdfe6335e874d4526b5134e9df3cc49e5dbabe3efdbde23ee"
   end
 
   depends_on "openjdk"

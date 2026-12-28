@@ -7,7 +7,7 @@ class CargoAuditable < Formula
   head "https://github.com/rust-secure-code/cargo-auditable.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b661cbf3368eb9ca1e0d47b9b49cdef47ed8575a8d04a43fa091870278ecea80"
+    manifest_sha256 "43cdf9df6c1a7022fd637db16970497ef0d4eaca9d2217ff51c98a849aa81e21"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "325f720916da4a4f344149ba23c13decaa8dde70511f43b32f8173e390dba131"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e87873e6f081d6e31946a0590feb4d9b36b683b18247a2c8ed0c81b7b8280d0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a8411069c9dbf7a51929217467238d49493eef3e2aa7a8d5bf3922d62506eec0"

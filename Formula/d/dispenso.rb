@@ -1,17 +1,17 @@
 class Dispenso < Formula
   desc "High-performance C++ library for parallel programming"
   homepage "https://github.com/facebookincubator/dispenso"
-  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "b79da1abfb2fe3bf51043976bb62db516da9d1b22f0415d1f80e3cb601a26a37"
+  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "06314caad6db1ff7aebb64c6435c79f6968b71b3af80d4d843c88c8536cb0fdc"
   license "MIT"
 
   bottle do
-    manifest_sha256 "65a246393553cce33e0783da6f896a457a048bf063916a09f9d74980a70719c8"
-    sha256 cellar: :any, arm64_golden_gate: "96eb86b7e0c3bf7f110c962abce5b019304677be608b62670a31f2111098d89b"
-    sha256 cellar: :any, arm64_tahoe:       "8ceeeca7dbb7b1a5556c9ca7ec8b7658359e52cd836d9b0181feeea5b7d3aa32"
-    sha256 cellar: :any, arm64_sequoia:     "2d540159e8982846580e6b3637830883c3f988eb2953bf803e7c8068bd0987d1"
-    sha256 cellar: :any, arm64_linux:       "fbb4b3cf341fe7b2fa719f728bcad5dd42f9dfcd0c4d526012b4e2de52f3054b"
-    sha256 cellar: :any, x86_64_linux:      "1dff759af57ff94b92ac25d5e5355eabf072bde5560e34d28ff82fcef3abe3e1"
+    manifest_sha256 "2ce7c266f12511d0b113a99799983ecb7acce5fb3097575aa50535d5e1684b3b"
+    sha256 cellar: :any, arm64_golden_gate: "94e28dab7cb75aa2aec2147a7e7b36a282007b26bd87db23190ec9915bc36d51"
+    sha256 cellar: :any, arm64_tahoe:       "5b0bee7a481f645699ff52ba468c3dc7cf52c37fc17bd94a251683e0cf01730e"
+    sha256 cellar: :any, arm64_sequoia:     "847389860c6c00996d712636173d29e5731d40264f7d5abde9580064ac6976e9"
+    sha256 cellar: :any, arm64_linux:       "1a010e2196cf1a79042263dc256f3b02d4bba4d40df4962c09d4eb91a3f5c663"
+    sha256 cellar: :any, x86_64_linux:      "97705e2d4325d7bed53cdba8b4ac00ec6ccea43d43726bfed8952c30043d95e7"
   end
 
   depends_on "cmake" => [:build, :test]

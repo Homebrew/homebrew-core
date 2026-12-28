@@ -1,9 +1,10 @@
 class Cadical < Formula
   desc "Clean and efficient state-of-the-art SAT solver"
   homepage "https://fmv.jku.at/cadical/"
-  url "https://github.com/arminbiere/cadical/archive/refs/tags/rel-3.1.0.tar.gz"
-  sha256 "187fb83106e8d7964f1d409ebf056f3853105c2a8ec32427472eff734c9ccb01"
+  url "https://github.com/arminbiere/cadical/archive/refs/tags/rel-3.1.1.tar.gz"
+  sha256 "dad0837f6b49d6ede0f4f50fa91df4dee3b7a217ba069a23f16304916f99cdee"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -11,12 +12,13 @@ class Cadical < Formula
   end
 
   bottle do
-    manifest_sha256 "057c5130393d21fe87b33ce42a279eaa5789f92498efeb76821f6cbb606aaadb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11ab537c42b14f88b9a35d21d4f95c2bdc43e7187c5c2f9ec73bc6d1137853ff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83ff0c0e8421b9c8b1027db74d6fd4ee335b0104dd56682a70a9d9ae8b5b5f7c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "822156060651b5974bb7d833b07b2ca32a4c875d2a5dfb7a9452f072747aa6ca"
-    sha256 cellar: :any,                 arm64_linux:       "ba938baf40cad18e0a3806fcf9a36f34331767422916939de56806d47dc36da6"
-    sha256 cellar: :any,                 x86_64_linux:      "84bf1ab4364a96ab913aa54b85443f82481b8ba949adaac51725ab798d70fcf4"
+    rebuild 1
+    manifest_sha256 "2c1853cff1d22acb7daf3a3003af883c94086e5dd3168a6973a9ebec61c6acde"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37ea413e56ffe908617865fba093b886e3c0db5436ddfa08269f7944ee7afdaa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a4a304903370944954b9fb2111f85cb7c33cd0fbbf375187f57a5a5eb9fc005c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc5f7bd80d2fd481761ba73c6be426143f18a2aeb8a1b579a7c9b037961c053c"
+    sha256 cellar: :any,                 arm64_linux:       "57e1390843c5210f577511c6d3e30339376c16a35de2535893eef1b01972597d"
+    sha256 cellar: :any,                 x86_64_linux:      "d8b750284e272f0d181d3e68e1ede8a2275dbcb938aece7deee190576793afeb"
   end
 
   deny_network_access!

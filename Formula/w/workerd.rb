@@ -1,8 +1,8 @@
 class Workerd < Formula
   desc "JavaScript and WebAssembly runtime for Cloudflare Workers"
   homepage "https://github.com/cloudflare/workerd"
-  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261006.1.tar.gz"
-  sha256 "5dc1faa5fc15f4489b8f3cabe58391b494a42b18c756b318c34ee0cc5b8b6b8a"
+  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261217.1.tar.gz"
+  sha256 "e9d35dbb9cc94337454ed28ece947aba77368981c28c77771b109231dcec33ee"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/cloudflare/workerd.git", branch: "main"
@@ -13,12 +13,12 @@ class Workerd < Formula
   end
 
   bottle do
-    manifest_sha256 "25180bec7c96ccb5fd35aa958a46a32cd04fdeba533f36f12238aaee56e0b8db"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f9c608966dc3bdf9f03760dc188adceecee126640bed66ad878c427464d9016"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0e07994c1fb9259e135300e1093d5a3640d624e9c11b5d2e64cb629f67e2dac9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "146a06df59b43a0f0918bb4b8936f4056fab211dfc145fd50d3a9375d603d97b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5065ec51e9f2ad72ad0c391d7c47c743a8331268effe670fc48178554471a097"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5de9da5c61138567e177213ea0668829d59176399783c87db886a74d9f2e48d8"
+    manifest_sha256 "cf1f0321d3ab604fee0f6bfe5d75a6ebef55df7df31cbc3ebcefeb1c208bd29c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "02b7a4d8dc5b65dd5d9d4673cb057b4fa5eb392c0d895810acdcdce54d801e57"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02b7a4d8dc5b65dd5d9d4673cb057b4fa5eb392c0d895810acdcdce54d801e57"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c597e19ad9cba11defcb9a663f3aac5028672a4cf25f52df8f4f7788b0d60b5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "034f701ddb51ee4cedd431004aed9b0f0da178ec255c2d154c30c04e3f809693"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8e357b7d800c4cdd8dbae7d32d2e153b348b3da93abda61915081bfcf3b44cd3"
   end
 
   depends_on "bazel" => :build
@@ -38,22 +38,36 @@ class Workerd < Formula
     rm ".bazelversion"
 
     ENV.remove "PATH", Superenv.shims_path
-    ENV.prepend_path "PATH", formula_opt_bin("llvm") if OS.linux?
 
+    if OS.linux?
+      ENV.prepend_path "PATH", formula_opt_bin("llvm")
+
+      # Build with Homebrew's LLVM, lld and the host's C library instead of a downloaded LLVM
+      # release and Chromium's Debian sysroot.
+      inreplace "build/deps/llvm.MODULE.bazel" do |s|
+        s.gsub!(/llvm_version = "[^"]+",/, <<~STARLARK.chomp)
+          llvm_version = "#{Formula["llvm"].version}",
+              linker = {"": "#{formula_opt_bin("lld")}/ld.lld"},
+        STARLARK
+        s.gsub!(/^llvm\.sysroot\(\n.*?^\)\n/m, "")
+        s.gsub! ', "llvm_linux_x86_64_llvm"', ""
+      end
+      (buildpath/"build/deps/llvm.MODULE.bazel").append_lines <<~STARLARK
+        llvm.toolchain_root(name = "llvm_linux_x86_64", path = "#{formula_opt_prefix("llvm")}")
+        llvm.toolchain_root(name = "llvm_linux_aarch64", path = "#{formula_opt_prefix("llvm")}")
+      STARLARK
+    end
+
+    # Homebrew's Bazel reports a different version string from upstream's, which changes module
+    # extension digests in `MODULE.bazel.lock`, so let Bazel refresh it instead of failing.
     args = %W[
       --config=release
       --jobs=#{ENV.make_jobs}
+      --lockfile_mode=update
       --repo_contents_cache=
       --action_env=PATH=#{ENV["PATH"]}
       --host_action_env=PATH=#{ENV["PATH"]}
     ]
-    if OS.linux?
-      args += %W[
-        --linkopt=-L#{formula_opt_lib("llvm")}
-        --host_linkopt=-L#{formula_opt_lib("llvm")}
-        --host_linkopt=-Wl,-rpath,#{formula_opt_lib("llvm")}
-      ]
-    end
     # Avoid malformed Rust proc-macro libraries from debug stripping on macOS 27.
     args << "--@rules_rust//:extra_exec_rustc_flag=-Cstrip=none" if OS.mac?
 

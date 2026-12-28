@@ -14,7 +14,7 @@ class Libstatgrab < Formula
   end
 
   bottle do
-    manifest_sha256 "65a23f9a0fee19b510722e1e7457745daa03d76f1a816a42ddf7e2c6a7740802"
+    manifest_sha256 "f78480142b66cd4a2c7eeb6e2de2e97d8737a9a713a0d8e73e252483974bd6c6"
     sha256 cellar: :any, arm64_golden_gate: "cd290d05291a4188886137d494013bfe00c3cdc012db5055d0fb9820a2305ef7"
     sha256 cellar: :any, arm64_tahoe:       "d8d91c63f0cd32e8babc1ab931772ee6b39c8abe877466654781605336b02503"
     sha256 cellar: :any, arm64_sequoia:     "0120622ba014ca9cc64eaf8147d78439eac57388ad2606fcb79d546d145a5ad5"

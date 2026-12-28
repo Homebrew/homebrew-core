@@ -1,17 +1,17 @@
 class McpToolbox < Formula
   desc "MCP server for databases"
   homepage "https://github.com/googleapis/mcp-toolbox"
-  url "https://github.com/googleapis/mcp-toolbox/archive/refs/tags/v1.19.0.tar.gz"
-  sha256 "66fd699eac876ba132682fc33f694a36d3d2f08b474d80b36b2230aa30ce2162"
+  url "https://github.com/googleapis/mcp-toolbox/archive/refs/tags/v1.21.0.tar.gz"
+  sha256 "cf3e082ad924475905f05b9a84a33724d3cb7a3cc2f23dc224452584a696a18d"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "809ec2988422c26532317dd7bb5c62e646408fe7c41890371822206adc827851"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a957cc89622faaa857ac686d88dda7b4bd3a60757f3fd5f45ef8073839b702fe"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "033a371ce1cddd222b45ea403cf5b4fdb7166563f26aecf79bf84915e943678a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4b2fa29085ea7a3ecb40428e25debc6cf29146eb485d431236e6d9187ea748f9"
-    sha256 cellar: :any,                 arm64_linux:       "14b6239a7254be435972a07f6fa9d8593bcaa85c0bc94ce4d14fbd214ab63d25"
-    sha256 cellar: :any,                 x86_64_linux:      "500eb2e349e2914545c234b949f2175bc967ce31a294e11c78be043ea8492356"
+    manifest_sha256 "498a53d0e8e68b1cb263755160b0811a603636c002a0829ab0b0c9c51cc35098"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8e1752ee1b21edfd94b2a1a16e735f4ae41fab187f2578e908bbe4885d11dd5a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a12456dc85ce6de04260f93e268620566cf0bcdef15c9c36a1f418df3a36ae76"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "685c858850a74f14e47713007c5e16b372ea3e425b43fb9471acdfe4d31dc7f3"
+    sha256 cellar: :any,                 arm64_linux:       "91f20a37a4727eb40fb9ebcf440feb49b29f536e4473da583a209c910c197d9f"
+    sha256 cellar: :any,                 x86_64_linux:      "ec9ff349c293b8a7f41b324c1ad6eb9e56e64e92bb6166e2167f31d8c799d5ab"
   end
 
   depends_on "go" => :build

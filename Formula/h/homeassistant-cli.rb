@@ -167,6 +167,8 @@ class HomeassistantCli < Formula
     sha256 "830315497af9bbd75924c2218cd3b64f0bde0e808ee316aabb5d9288836c0c43"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
     generate_completions_from_executable(bin/"hass-cli", shell_parameter_format: :click)

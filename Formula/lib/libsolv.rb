@@ -1,8 +1,8 @@
 class Libsolv < Formula
   desc "Library for solving packages and reading repositories"
   homepage "https://github.com/openSUSE/libsolv"
-  url "https://github.com/openSUSE/libsolv/archive/refs/tags/0.7.41.tar.gz"
-  sha256 "38b4ee1924f8bd1ec0f6b2ec147e4c54c6deac132db5f90b4214b43ccd32fdd6"
+  url "https://github.com/openSUSE/libsolv/archive/refs/tags/0.7.42.tar.gz"
+  sha256 "01d30c5c60c2f07f6f9427d325ab34d6414e5c6a812b1008cb469fb05e4c310d"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Libsolv < Formula
   end
 
   bottle do
-    manifest_sha256 "8db34cf90a753124fca8aee041504102778f96e315ab3e56a8463c383dd15012"
-    sha256 cellar: :any, arm64_golden_gate: "d933d98120851fcb1fac9c504692f7cf75b7671d503d1a787bab8609a4c9b984"
-    sha256 cellar: :any, arm64_tahoe:       "dc1d87aa724eabb7ab33863e237780a69df6abbb428d78fe2c87f20f713f13f7"
-    sha256 cellar: :any, arm64_sequoia:     "0811abf8219416237a8844c232b9ca687b6e61e60659bb8a1bf11b24a8fad047"
-    sha256 cellar: :any, arm64_linux:       "80095151a802734054c80f180da6c7684cec7926bfc8f88207f341b1e720c056"
-    sha256 cellar: :any, x86_64_linux:      "bacbac6a30c878bfd1819dcf756f6ce7619fa3533eec3d81c33b391818ff81a4"
+    manifest_sha256 "bc5a109057fd0ed3af6004c6385a6e01eb19aa6267907af340c6a333e2cb2b7f"
+    sha256 cellar: :any, arm64_golden_gate: "ccf6fb6f66c659160ce249fe4214b1b3e7f2231ce5e47fcd10e56beb09f50ed7"
+    sha256 cellar: :any, arm64_tahoe:       "d36590f7e091b1f51987dc868d6c4905339e54b18f365c87de93c007ca4c70ca"
+    sha256 cellar: :any, arm64_sequoia:     "7d361590e7f135fab9a7cd7298191cb88d6280fcd0e6cf1196303170bf74917b"
+    sha256 cellar: :any, arm64_linux:       "4b6eb40eb6e68d0ee902969c65bc12e1d766fb822109485a34c37c85878dff90"
+    sha256 cellar: :any, x86_64_linux:      "4c000f1bc0a428db0ccfd0d3dd4831bea8de6ee167f14580ec647734b98dc05d"
   end
 
   depends_on "cmake" => :build

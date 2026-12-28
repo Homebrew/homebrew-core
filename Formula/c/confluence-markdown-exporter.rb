@@ -3,17 +3,17 @@ class ConfluenceMarkdownExporter < Formula
 
   desc "Export Atlassian Confluence pages as Markdown files"
   homepage "https://github.com/Spenhouet/confluence-markdown-exporter"
-  url "https://files.pythonhosted.org/packages/0c/65/4d460c3134a77ed9ac3acbedfd766bb5b1aec40735978a07f94a65ed336f/confluence_markdown_exporter-5.9.0.tar.gz"
-  sha256 "69d41af9a15b7595e055b4c88b7b6ed554bc262b061240d89fbf788e9157af80"
+  url "https://files.pythonhosted.org/packages/73/1d/e87b6acd380acb9170992a4d9a0128964a4c130f7e25b30c9a14301a760c/confluence_markdown_exporter-5.10.1.tar.gz"
+  sha256 "89675195154fe12ba7d87bd167ff82f59eaf671a0c0b603a2cd430a7f86f91fb"
   license "MIT"
 
   bottle do
-    manifest_sha256 "baccd16586daee5b769b4f36fcc45047e8fd55ca59ebcb94c7e423a925cc4ed8"
-    sha256 cellar: :any, arm64_golden_gate: "fcae973b6899820b87c97f111cd49fcc149e657cd52dbe8ec2ec535a02dccc77"
-    sha256 cellar: :any, arm64_tahoe:       "cda8c0274ab163b1a0782153a58554dbcebf6fca303a5652f86a9c089dbbfa6c"
-    sha256 cellar: :any, arm64_sequoia:     "f9141a770554305e4b9f7fe884f921f2bcb44da626977df83cd9899fb3cd5ce1"
-    sha256 cellar: :any, arm64_linux:       "11b5fe2d9bc8c168eb9b8216134c178cd13b97705e854fec8da81517654a802a"
-    sha256 cellar: :any, x86_64_linux:      "6c3fb36889d3fbdd5053d89781ec919bf297df1fc189d88ced9e34528e9b91ba"
+    manifest_sha256 "c71de581f2b17fe44b953db0c0fa28076ab5505d469683cd10df75c01358b8cd"
+    sha256 cellar: :any, arm64_golden_gate: "6a62340e51b9bab8b6e6e9d8d014d216ff6e47de773fb22a90ae066f1fe796b8"
+    sha256 cellar: :any, arm64_tahoe:       "53912b5af69e9280ef5e8f26acb140406b43ec9f8008369cb0d6a267a28b08ad"
+    sha256 cellar: :any, arm64_sequoia:     "8027749131e8f3b690a5e9df4aba27945bcef0c8da75bce14d758aabe3cb756d"
+    sha256 cellar: :any, arm64_linux:       "132119106df49aae5ad5120e808976b48f352c8664588bf26b245302c363b71a"
+    sha256 cellar: :any, x86_64_linux:      "a979c3bda1ab1bc3fc13fe2c0352cb4ecb97a88ef5d365b1661fefd34f2e4383"
   end
 
   depends_on "certifi" => :no_linkage
@@ -52,8 +52,8 @@ class ConfluenceMarkdownExporter < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jmespath" do
@@ -67,8 +67,8 @@ class ConfluenceMarkdownExporter < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "markdownify" do
@@ -97,8 +97,8 @@ class ConfluenceMarkdownExporter < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "python-dateutil" do
@@ -112,8 +112,8 @@ class ConfluenceMarkdownExporter < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "questionary" do
@@ -142,8 +142,8 @@ class ConfluenceMarkdownExporter < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
-    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
+    url "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz"
+    sha256 "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290"
   end
 
   resource "tabulate" do
@@ -152,8 +152,8 @@ class ConfluenceMarkdownExporter < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
-    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
+    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
+    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
   end
 
   resource "tzdata" do
@@ -162,8 +162,8 @@ class ConfluenceMarkdownExporter < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "wcwidth" do

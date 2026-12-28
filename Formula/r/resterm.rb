@@ -1,18 +1,18 @@
 class Resterm < Formula
   desc "Terminal client for .http/.rest files with HTTP, GraphQL, and gRPC support"
   homepage "https://github.com/unkn0wn-root/resterm"
-  url "https://github.com/unkn0wn-root/resterm/archive/refs/tags/v1.18.3.tar.gz"
-  sha256 "1153e2d7726637e246b0c5a92dfffe9bd8e441bf7b6caf2a23b9928ebf817bfd"
+  url "https://github.com/unkn0wn-root/resterm/archive/refs/tags/v1.20.0.tar.gz"
+  sha256 "640717c40ac2f0a6098d3425ae1f6dc0c54e9268a46549d446353c3ffd2a7968"
   license "Apache-2.0"
   head "https://github.com/unkn0wn-root/resterm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "61d04b5b30be6af1664ce490fefe193798e1f146e6ef732b5d39d2af5815ed54"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5685da11c48b428395398248559a3522c9d146759d95e078f993945d7c10b719"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5685da11c48b428395398248559a3522c9d146759d95e078f993945d7c10b719"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5685da11c48b428395398248559a3522c9d146759d95e078f993945d7c10b719"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c90c3a1e272ce46cb477a1ac0e6e8d7d47f9520bc4fe1a1550b331fd5679c841"
-    sha256 cellar: :any,                 x86_64_linux:      "9d59d0efc31bee991f981fbf93ec1843a6f758a631fc3414ef7d92403292151f"
+    manifest_sha256 "e0f9d0098b9c8e55e4804d90e6499290481eb9d33b25957d7f2b03b47cef8c35"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a300be86daa707063166a957e9bf40f377a8adcebe492ac4ec99b6c9b7accf85"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a300be86daa707063166a957e9bf40f377a8adcebe492ac4ec99b6c9b7accf85"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a300be86daa707063166a957e9bf40f377a8adcebe492ac4ec99b6c9b7accf85"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1cb6116fdb2e22264bed54a51d10a4e3a5d32f2594116f27523e0360a9dc0f25"
+    sha256 cellar: :any,                 x86_64_linux:      "027a32fb954759d81e01613096069b5ef7b52fc9c6d64c22ca855940c834b2d3"
   end
 
   depends_on "go" => :build

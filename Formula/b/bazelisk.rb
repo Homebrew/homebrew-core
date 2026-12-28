@@ -7,7 +7,7 @@ class Bazelisk < Formula
   head "https://github.com/bazelbuild/bazelisk.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5982a4fc5db8b745983665360b60653939bbf1a49f6109578905a731680d730a"
+    manifest_sha256 "68b481e0fc550eb6d045d86ea0b492c95074a592508b90dc53484e7915baa25e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9833f0f7310b065421ccbca2938508da2b850c08b1483e39bd8852791480b194"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9833f0f7310b065421ccbca2938508da2b850c08b1483e39bd8852791480b194"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9833f0f7310b065421ccbca2938508da2b850c08b1483e39bd8852791480b194"

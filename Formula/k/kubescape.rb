@@ -3,8 +3,8 @@ class Kubescape < Formula
   homepage "https://kubescape.io"
   # Use GitHub repo URL because the version for the build will be automatically fetched from git.
   url "https://github.com/kubescape/kubescape.git",
-      tag:      "v4.0.21",
-      revision: "42df4e161a97a8a0f4e656d45bba3d60cffb08f7"
+      tag:      "v4.0.23",
+      revision: "343cf6ad466cadaa1b004f7327feb90c3107c7ee"
   license "Apache-2.0"
   head "https://github.com/kubescape/kubescape.git", branch: "master"
 
@@ -14,12 +14,12 @@ class Kubescape < Formula
   end
 
   bottle do
-    manifest_sha256 "3b6f08bddede9771475a063bc838f13760e66bd7a3f8d72a1793d16fc765ede9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98f40da9781e119fe779810a0e93b0c4bc0b3bb758eab75bbd38b2f897a1b51f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2917b68fac65ef3001948b79fd36501019824d0a8ae891e0d0350fd8ee6ec4c4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39e3f78e2c0d4e688454962d26b27bb45908234a591ec5dd59ae03d5da9a2fe8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca79c323111aab8455bc30f813f30964f05bab316a7d9802d6af62b431750fda"
-    sha256 cellar: :any,                 x86_64_linux:      "ac44f267498062340b0159ccf1d2017710fd21a9d906f36d5efc5df6350e69a1"
+    manifest_sha256 "de61bc98398adfa76c17a4a84e3fc70273c9a61d7748e22000461459a0eba521"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23a180610b63a469ec31844d1686983cba1e74c018a37c18cdad912d5e56d07e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f7053d8ee6ee18911ccd250d1b591ce47a19964e62535b5987e737c5c1b38010"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e08da5eb071a1b2a12c6bd28c014f40ed834ae7d7b48ca330262f71a8f1199c9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "142fcf71036dc0b6b2732b8896afc0793e056b38dad440b7a8a1ab0c06679994"
+    sha256 cellar: :any,                 x86_64_linux:      "7c853d2364a3657996ca460e9659d32036d411c0ca061f461a29966a800f94ad"
   end
 
   depends_on "go" => :build

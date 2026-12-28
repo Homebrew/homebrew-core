@@ -1,8 +1,8 @@
 class Libsepol < Formula
   desc "SELinux binary policy manipulation library"
   homepage "https://github.com/SELinuxProject/selinux"
-  url "https://github.com/SELinuxProject/selinux/releases/download/v3.12/libsepol-3.12.tar.gz"
-  sha256 "f9dfe54886e4ed171568ffda2a3592312191fa6c021aa50523c626fbc9e30c77"
+  url "https://github.com/SELinuxProject/selinux/releases/download/v3.12.1/libsepol-3.12.1.tar.gz"
+  sha256 "cbbbf484ae5f1f8c7ece2b044bf0122e9502684eb4a061f52a8ca2b49e402e63"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Libsepol < Formula
   end
 
   bottle do
-    manifest_sha256 "76aa9af90b86457ed4ba1af50d51abf344ee814e8910203707fbec57f713e391"
-    sha256 cellar: :any, arm64_golden_gate: "bed141bbebc8e3ba753f8e6f981a278b99afe34f6338ab497ff9754bcba12170"
-    sha256 cellar: :any, arm64_tahoe:       "bc5fc3681cc2566ff50156ae1e6938ba1a52531a7bb615210ce1fa5250d800d4"
-    sha256 cellar: :any, arm64_sequoia:     "bac7b838fa1544ad30e8e14a247b20df685e6088f2ac2c1226ea84334e884d1a"
-    sha256 cellar: :any, arm64_linux:       "d7f169b725fe3568ac28b3d30bb4382775eaf88782be37fcb5c8b7b33a9facb0"
-    sha256 cellar: :any, x86_64_linux:      "61e8d38fe2908bb2d002146a78b5db06f4f946e0bdf3c0fdb5c1942b40c1cadf"
+    manifest_sha256 "f41c5741da823cb0ebda8a1587f253e147630796c38482efea2146617502a903"
+    sha256 cellar: :any, arm64_golden_gate: "ff1117c2f28bef42e928bc50af35ea4857c097b5a54057613a4932b512d91180"
+    sha256 cellar: :any, arm64_tahoe:       "d3fc3a01444f5ede424f1c7c0ce4b95cb2b1b1725187e06387fdd9ee9a963090"
+    sha256 cellar: :any, arm64_sequoia:     "e058c1643bb9e4c29556d985b1d7d0e9c9e9a16b48b760e16ed99d4af5788956"
+    sha256 cellar: :any, arm64_linux:       "e0c6cb4da98e16973026c91952eb90292ff7d3c9d766db97f7b526f79267f522"
+    sha256 cellar: :any, x86_64_linux:      "178c4c844aa9645a6e11e0deec400b1704bf8ca59b361ed1cdb50f0f03b920a8"
   end
 
   uses_from_macos "flex" => :build

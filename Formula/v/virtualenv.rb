@@ -3,30 +3,31 @@ class Virtualenv < Formula
 
   desc "Tool for creating isolated virtual python environments"
   homepage "https://virtualenv.pypa.io/"
-  url "https://files.pythonhosted.org/packages/47/77/f1cb571f5845aaa6ae7a846a9a3b8a1b16d7050efdf202895268a13a58a5/virtualenv-21.17.0.tar.gz"
-  sha256 "8d3bca9909065800ebca3eb222c9dbebef2ab01d9512c18c0a995957e827d144"
+  url "https://files.pythonhosted.org/packages/d8/fe/7ffc0db3b7c8b7e0dcfbfd5e4299022eaf6d49dcb826fd7fb3e614bce2ba/virtualenv-21.19.0.tar.gz"
+  sha256 "123b198e16bd4700b02c01513d1c3c4e97fb0efb19cdb76c434bb1a3585e9d05"
   license "MIT"
   head "https://github.com/pypa/virtualenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a7de816056248be23af7a915a5c623f93022193a52a681321620602f60c90ccd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d30b655999ccadc14934c4dcbf1b4d73312569ebd162fe676cdc67ea99ba152"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d30b655999ccadc14934c4dcbf1b4d73312569ebd162fe676cdc67ea99ba152"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d30b655999ccadc14934c4dcbf1b4d73312569ebd162fe676cdc67ea99ba152"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c2e71b73ab046b53b1d64c7469c2292060003cb1bd50e257fa255bbf3adf7d4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3c2e71b73ab046b53b1d64c7469c2292060003cb1bd50e257fa255bbf3adf7d4"
+    manifest_sha256 "24593024729e52d1d18a907fdb1468bdd1b3dea4dce79db2f5fa310340e08081"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7ec370d5d8bb83d88762cfc3edd433fed8bd4d0522f95abaec11e0dd2193d4d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c7ec370d5d8bb83d88762cfc3edd433fed8bd4d0522f95abaec11e0dd2193d4d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c7ec370d5d8bb83d88762cfc3edd433fed8bd4d0522f95abaec11e0dd2193d4d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b536840d705a41ce63c04ce6fe1dee3d7d875cf1a020083771bad6a087f0a958"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b536840d705a41ce63c04ce6fe1dee3d7d875cf1a020083771bad6a087f0a958"
   end
 
+  depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
   depends_on "python@3.15"
 
   resource "distlib" do
-    url "https://files.pythonhosted.org/packages/68/bc/d36966de7304047a1001a7559fbf266c464bb5d8cc85464536ef8c9bcc32/distlib-0.4.4.tar.gz"
-    sha256 "ca4175b4ac7f71223cc30ed7248c45d2b38c2439d8ee6e498ab67ed63cf3508d"
+    url "https://files.pythonhosted.org/packages/45/30/f92307340139a1313826cf048b116353d3d188b2df690f4c67cfbcfd23e2/distlib-0.4.5.tar.gz"
+    sha256 "0e40821787eb8831fad1a5a240bc1492f4b206dac47b2f6307576109a6539020"
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/78/e9/5f5cb2638fb4c01226e0077354612cc4662bc41b89dbb4d7e9f9a2faa7b8/filelock-4.4.1.tar.gz"
-    sha256 "d56f9fd017c8ca443c70e44615f6c7f02d7396d302520ea9f8af01ce646fc28b"
+    url "https://files.pythonhosted.org/packages/e1/5a/5bdcce1c2256e39a5d0c9e67f3bfaccdf86d951b418b2efc8736a2a700e0/filelock-4.6.2.tar.gz"
+    sha256 "0b1f2853ba8e2497316a5c8df19f02c2d658d3c4374a24206a5c8a0b071f874a"
   end
 
   resource "packaging" do
@@ -35,13 +36,13 @@ class Virtualenv < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
-    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "python-discovery" do
-    url "https://files.pythonhosted.org/packages/a8/94/0c9e79ea588ede8f0dd314f0198c8053fbd517cd1c3dcbf88d0ffce863ee/python_discovery-1.9.11.tar.gz"
-    sha256 "08c3b3f48ddd712f537bd7b85998529fadcc258102aaa859f2f9fcc8ee3d479e"
+    url "https://files.pythonhosted.org/packages/b3/c8/49f28623dd01ac964e3410155d73a4c08fc425aa8597343e23e003a76284/python_discovery-1.9.14.tar.gz"
+    sha256 "fe8ef14fa0cf529ff55f3a97b3b7bb271b736195cc51446fb1ba293be46d0062"
   end
 
   allow_network_access! :build

@@ -11,7 +11,7 @@ class TelegramSend < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "81e21b16f3833915157d43b6ef2bfc5c343e44c2efc7afb20c48359c75cdb348"
+    manifest_sha256 "e9374f85e8f04ba49d3973d448adc5be8b88213f602773a8470df16f91ad141b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6fda32be93932ecbf57e174f4305be683fc32973aa37cfc14b11bc020175ca51"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6fda32be93932ecbf57e174f4305be683fc32973aa37cfc14b11bc020175ca51"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6fda32be93932ecbf57e174f4305be683fc32973aa37cfc14b11bc020175ca51"
@@ -58,6 +58,8 @@ class TelegramSend < Formula
     url "https://files.pythonhosted.org/packages/0b/6b/400f88e5c29a270c1c519a3ca8ad0babc650ec63dbfbd1b73babf625ed54/python_telegram_bot-22.5.tar.gz"
     sha256 "82d4efd891d04132f308f0369f5b5929e0b96957901f58bcef43911c5f6f92f8"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources

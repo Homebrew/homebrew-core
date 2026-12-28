@@ -6,7 +6,7 @@ class Haiti < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "a540fc5c5b4ef2f691f5d223e6c3b0e3aa973f2c1e64ba0dc7470d8a87d6a482"
+    manifest_sha256 "6ee977adffbe6e3e5915bd93d16c6177d6cb7082fae7d013c1e6159a4c0a0c69"
     sha256 cellar: :any,                 arm64_golden_gate: "9068f1f94723a6bb1ff4e9731db0554a6c219329948b0167ac136303418afec5"
     sha256 cellar: :any,                 arm64_tahoe:       "ef09a5e3923e7e0ba00693183a5668851a36f8e47e768f13a5180132800568c9"
     sha256 cellar: :any,                 arm64_sequoia:     "c09ce65d5cd612629fe4ff0b7649fc42a72c0ac3d3b1e4a2941581a068d04551"
@@ -21,15 +21,34 @@ class Haiti < Formula
 
   uses_from_macos "llvm" # for libclang
 
+  # Backport dependency update commits to fix build after removal of yard fork.
+  # The diff is the Gemfile updates in following range (other changes are docs/dev):
+  # https://github.com/noraj/haiti/compare/v4.0.0...8dd7b467b5387f8022bf33d01c7e719a6afb45b0
+  patch do
+    file "Patches/haiti/4.0.0.diff"
+    type :backport
+  end
+
+  deny_network_access!
+
+  def fetch
+    ENV["BUNDLE_PATH"] = ".bundle"
+
+    system "bundle", "cache", "--no-install"
+
+    commonmarker = buildpath.glob("vendor/cache/commonmarker-*.gem").first
+    mktemp do
+      system "gem", "unpack", commonmarker
+      system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", commonmarker.basename(".gem")/"Cargo.toml"
+    end
+  end
+
   def install
-    ENV["BUNDLE_FORCE_RUBY_PLATFORM"] = "1"
-    ENV["BUNDLE_VERSION"] = "system" # Avoid installing Bundler into the keg
-    ENV["BUNDLE_WITHOUT"] = "development test"
     ENV["GEM_HOME"] = libexec
     ENV["RB_SYS_FORCE_INSTALL_RUST_TOOLCHAIN"] = "false" # Avoid installing rustup
 
     # commonmarker fails to build with parallel jobs
-    ENV.deparallelize { system "bundle", "install" }
+    ENV.deparallelize { system "bundle", "install", "--local" }
     system "gem", "build", "#{name}.gemspec"
     system "gem", "install", "--ignore-dependencies", "#{name}-hash-#{version}.gem"
 

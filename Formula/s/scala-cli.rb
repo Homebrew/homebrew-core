@@ -2,8 +2,8 @@ class ScalaCli < Formula
   desc "Scala language runner and build tool"
   homepage "https://scala-cli.virtuslab.org/"
   url "https://github.com/VirtusLab/scala-cli.git",
-      tag:      "v1.19.0",
-      revision: "3540735716df1be4e3db6c0f721c5c6b075e8a38"
+      tag:      "v1.20.0",
+      revision: "192090b3c3924f19c550778d769bf25b7c484203"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -13,49 +13,52 @@ class ScalaCli < Formula
   end
 
   bottle do
-    manifest_sha256 "d16704c948719b2a33b4836b21264f7d46b5ae3f195e107b5d80671b60a5c9a8"
-    sha256               arm64_golden_gate: "46b3a4f6aa560615579b6ae7b2b65c39b834e3ab47ccdc2bd67eabed0cc9a67c"
-    sha256               arm64_tahoe:       "72f6130bbfa4938b50a1c900d2153d4f726ec25e717df832024a55a4ed2b4198"
-    sha256               arm64_sequoia:     "45edffa1b57cbb607c5372008416cdff2d925f4fd498832b1666eb5124510f82"
-    sha256 cellar: :any, arm64_linux:       "314f37f8c8be58c4e50875c21a30129c41c1f2eaf7829489c81f865eec4abf19"
-    sha256 cellar: :any, x86_64_linux:      "2a494902c635cc149494b6367b6d334f5b407223cbf3be938e317b83638d7f91"
+    rebuild 1
+    manifest_sha256 "3d95ca368d93e3616ca97e05e586bb3679abe0a88e6e7204f49468a018cce19d"
+    sha256               arm64_golden_gate: "5967d18a7e2394e67666e9e30bef9234df060865c3a6a90cc2b237093edd1449"
+    sha256               arm64_tahoe:       "70a4426c5fbf651a3007a1a676600ed32ad8cb9d3ef1f90cb48a242674ca0065"
+    sha256               arm64_sequoia:     "5b89a17f3b2e78970bae4d07556d34354b79db50978aed6410bff5ccc2a1ec65"
+    sha256 cellar: :any, arm64_linux:       "d39f96644ed35a6c0c884cb4bc662f7957020b7e4562b608d586ff7f4b52d94c"
+    sha256 cellar: :any, x86_64_linux:      "e18db841d6b4b8bd37adc7df8050f79c1d568e471022b46e6f2953c951ea9dda"
   end
 
-  depends_on "openjdk@17" => [:build, :test]
+  depends_on "graalvm" => :build
+  depends_on "mill" => :build
+  depends_on "openjdk" => :test
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    ENV["JAVA_HOME"] = dep("openjdk").opt_prefix
-    ENV["COURSIER_CACHE"] = "#{HOMEBREW_CACHE}/coursier/v1"
-    ENV["COURSIER_ARCHIVE_CACHE"] = "#{HOMEBREW_CACHE}/coursier/arc"
-    ENV["COURSIER_JVM_CACHE"] = "#{HOMEBREW_CACHE}/coursier/jvm"
+  allow_network_access! :test
 
-    system "./mill", "-i", "cli[].base-image.writeDefaultNativeImageScript",
-           "--scriptDest", "generate-native-image.sh"
-
-    # Without removing shims, native-image fails with:
-    #   Error: Unable to detect supported DARWIN native software development toolchain.
-    #   Querying with command '.../shims/mac/super/cc -v' prints:
-    #   cc: The build tool has reset ENV; --env=std required.
-    # The native-image binary does not propagate HOMEBREW_RUBY_PATH to child
-    # processes, so the superenv cc shim aborts. Remove shims so it uses the real C compiler.
-    ENV.remove "PATH", Superenv.shims_path
-    # The builder needs ~4GB of heap but defaults to ~3GB on macOS CI, where it runs out of memory
-    extra = ["-J-Xmx5g"]
-    if OS.linux?
-      # native-image doesn't propagate env vars to the gcc subprocess it spawns,
-      # so LIBRARY_PATH won't reach the linker. Inject the path directly via
-      # -H:CLibraryPath so native-image passes -L to the linker command.
-      zlib_lib = formula_opt_lib("zlib-ng-compat")
-      extra << "-H:CLibraryPath=#{zlib_lib}"
-      extra << "-H:NativeLinkerOption=-Wl,-rpath,#{zlib_lib}"
+  def fetch
+    ENV["GRAALVM_HOME"] = if OS.mac?
+      formula_opt_libexec("graalvm")/"graalvm.jdk/Contents/Home"
+    else
+      formula_opt_libexec("graalvm")
     end
-    extra_flags = extra.map { |f| "'#{f}'" }.join(" ")
-    inreplace "generate-native-image.sh", "'--no-fallback'",
-              "'--no-fallback' #{extra_flags}"
+
+    # Avoid running ./mill script which downloads Zulu JDK
+    system "mill", "--no-daemon", "cli[].base-image.writeDefaultNativeImageScript",
+           "--scriptDest", "generate-native-image.sh"
+  end
+
+  def install
+    # GraalVM resets the environment so need to explicitly set following for superenv
+    required_keys = %w[
+      HOMEBREW_RUBY_PATH
+      HOMEBREW_CC
+      HOMEBREW_CELLAR
+      HOMEBREW_OPT
+      HOMEBREW_LIBRARY_PATHS
+      HOMEBREW_RPATH_PATHS
+    ]
+    native_image_env = required_keys.map { |key| "-E#{key}" }
+    ENV.append "NATIVE_IMAGE_OPTIONS", native_image_env.join(" ")
+    # The builder needs ~4GB of heap but defaults to ~3GB on macOS CI, where it runs out of memory
+    ENV.append "NATIVE_IMAGE_OPTIONS", "-J-Xmx5g"
+
     system "bash", "./generate-native-image.sh"
 
     bin.install Dir["out/cli/*/base-image/nativeImage.dest/scala-cli"].first

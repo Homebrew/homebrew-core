@@ -1,8 +1,8 @@
 class Rabbitmq < Formula
   desc "Messaging and streaming broker"
   homepage "https://www.rabbitmq.com"
-  url "https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.4.1/rabbitmq-server-generic-unix-4.4.1.tar.xz"
-  sha256 "667c652c1cb272c02f8a25b1ef32e981661f358b399a9d5c227982cc2101390f"
+  url "https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.4.2/rabbitmq-server-generic-unix-4.4.2.tar.xz"
+  sha256 "0760d7f6e6701efce0cd2dd54a74eb17676b82934247b46cf674137c98d99280"
   license "MPL-2.0"
 
   livecheck do
@@ -12,8 +12,8 @@ class Rabbitmq < Formula
   end
 
   bottle do
-    manifest_sha256 "2d1e68564daa50d794c7595df85f30a233a0b3975f729859ec6d5d1684220e49"
-    sha256 cellar: :any_skip_relocation, all: "08b4a8490b9223cf492ad11de28fb50e657e57af7d6fc482ac1b3e7fd3fc1136"
+    manifest_sha256 "c66be85f70f1bc415c0fb072d5f634a07b0313678f8aa49767a718eee4b0bd11"
+    sha256 cellar: :any_skip_relocation, all: "daccfdd443c3c065d19971f925ad6c69de733fdbdf5484d58d254af020712ab4"
   end
 
   depends_on "erlang"

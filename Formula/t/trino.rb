@@ -8,7 +8,7 @@ class Trino < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "747eb082058ea49de25948b642a8e43f5952f0a4675b5225d6011d0a116a4187"
+    manifest_sha256 "378cf9ad4a587e33227d9e81612642e75a1a67569d5ad54079243d45e41f5039"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98dd750134ab167de0b3b8c8a46d700e90b18834baae19e2f5c823ec2404c924"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98dd750134ab167de0b3b8c8a46d700e90b18834baae19e2f5c823ec2404c924"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "98dd750134ab167de0b3b8c8a46d700e90b18834baae19e2f5c823ec2404c924"
@@ -66,6 +66,14 @@ class Trino < Formula
     on_linux do
       url "https://github.com/airlift/procname/archive/c75422ec5950861852570a90df56551991399d8c.tar.gz"
       sha256 "95b04f7525f041c1fa651af01dced18c4e9fb68684fb21a298684e56eee53f48"
+    end
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    resource("launcher").stage do
+      system "go", "mod", "download", "-C", "src/main/go"
     end
   end
 

@@ -3,8 +3,8 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-4.2.tar.bz2"
-  sha256 "8d22734505f7dba923ead9fd8d27b032190e64243206ff95bce727e5909377d5"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.6.tar.bz2"
+  sha256 "5b618a09ac9b23f527c7f59d93a624fc2727a45f34510928b60781037265937e"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -13,12 +13,12 @@ class GraphTool < Formula
   end
 
   bottle do
-    manifest_sha256 "1df986dc12ea02cdc635fc65cefffebecf5b8c7ee074230abbb447bb47fa5000"
-    sha256 arm64_golden_gate: "567264c8cbdb11046ed9a05c37cd3f3bb1759cb83d2d8fd1ca5ab244e03a966c"
-    sha256 arm64_tahoe:       "f2390e366b53cb5a7aa4b227bb4f3b109cb97d4be4cd06f95b09476de7b8084c"
-    sha256 arm64_sequoia:     "1a9400c60e3e59eeec8c781709571ef88f47cfb6bd04471cadd95873c8c030fc"
-    sha256 arm64_linux:       "116d8828ddeea59b48a698c897481e7a2d2750d4173e34e1ba5aa3d03d4c34b9"
-    sha256 x86_64_linux:      "f73353c7c7644483eae3c70862b332fdf29ca99cca6bfef0f4e44d5a9915131a"
+    manifest_sha256 "686807b6e5e87f22ca077f693cb7eb6498212c2855dd5414d39dda73ecbd7ef7"
+    sha256 arm64_golden_gate: "f0d2bcd82c8ac040d08ce76552a5f0680e3cf1eed073af981fa477f93a0d1fc9"
+    sha256 arm64_tahoe:       "f1c9132ffdf63f7111e4270b03426fa862ddd32d1d7a4e37066e3d7a0624b9ef"
+    sha256 arm64_sequoia:     "f02acad23314d2bfb07338cb298e732bd9057a60dc19f34fb6c0a65949a59e50"
+    sha256 arm64_linux:       "f9fbf4f8db3e0302ca0d888f38de6e7c2ed8b8ab60bf279e80d8ac4087a73af1"
+    sha256 x86_64_linux:      "00677c82fdcbc7c7a4e1103399d557ce2659db6c9ce77bfa95ea41fa3694624b"
   end
 
   depends_on "cgal" => :build
@@ -70,6 +70,8 @@ class GraphTool < Formula
     url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
     sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
+
+  deny_network_access!
 
   def install
     venv = virtualenv_create(libexec, python3)

@@ -6,8 +6,9 @@
 
 class Itex2mml < Formula
   desc "Text filter to convert itex equations to MathML"
-  homepage "https://golem.ph.utexas.edu/~distler/blog/itex2MML.html"
+  homepage "https://web.archive.org/web/20260929195035/https://golem.ph.utexas.edu/~distler/blog/itex2MML.html"
   url "https://golem.ph.utexas.edu/~distler/blog/files/itexToMML-1.6.1.tar.gz"
+  mirror "https://distfiles.gentoo.org/distfiles/f3/itexToMML-1.6.1.tar.gz"
   sha256 "3ef2572aa3421cf4d12321905c9c3f6b68911c3c9283483b7a554007010be55f"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
@@ -17,7 +18,7 @@ class Itex2mml < Formula
   end
 
   bottle do
-    manifest_sha256 "a0d6be5c78edc653ebe7e8aec71f8565a6ef1055b61bb85b411752052b9b291d"
+    manifest_sha256 "7b6db21d03819b2fcab7ce3b7f425a24310af59c7f628e06539eb8421a6d5f1c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21f3c7cf6cd33b65ef7c6f40b5d75686f0b89fab1696e126cac71ebb3aaeafda"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9927eb95f7d9d7dddfc7c684ca069bfa8b612c519461ef5233aa54098b9ea8d9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7218674b662a6415899e7eb4dc00ac2634c60837b7a4b9fa7a4019cf668d8890"
@@ -33,8 +34,14 @@ class Itex2mml < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "809bf39b25611efdd6f0c297918b0376788c1a4f380a69489b1e4495bd19821e"
   end
 
+  # On deprecation date, homepage was gone and analytics showed 0 installs in 90 days
+  deprecate! date: "2026-12-17", because: :unmaintained
+  disable! date: "2027-06-17", because: :unmaintained
+
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
+
+  deny_network_access!
 
   def install
     bin.mkpath

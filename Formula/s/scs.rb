@@ -1,22 +1,24 @@
 class Scs < Formula
   desc "Conic optimization via operator splitting"
   homepage "https://web.stanford.edu/~boyd/papers/scs.html"
-  url "https://github.com/cvxgrp/scs/archive/refs/tags/3.3.2.tar.gz"
-  sha256 "21c06eca0279ca3561bc8b13a4a48dab553b2e7fec337445c2186ec2d4904cf3"
+  url "https://github.com/cvxgrp/scs/archive/refs/tags/3.4.0.tar.gz"
+  sha256 "6c9cbb0188cc73011891f3cf9184771f574cdb0aa4d00fe9340d60859b7ef256"
   license "MIT"
 
   bottle do
-    manifest_sha256 "226ee52daaa314185db365b653748b7ff68e669cf3d74a1d8dc50d990aa429b0"
-    sha256 cellar: :any, arm64_golden_gate: "d3a72013589ec2d7a16cddc2683f6f3ce6fa0a23bfe2f34a3d432fd377f12c80"
-    sha256 cellar: :any, arm64_tahoe:       "d8b0062394bfa6efeb6a1e4ca206ac2457f54413a8e29a871bac300e7b130ae9"
-    sha256 cellar: :any, arm64_sequoia:     "cd0ff4ffdb21e327337614ebc61be0eaaa15a5811e5639e6bc0581913441874c"
-    sha256 cellar: :any, arm64_linux:       "501aa341a0e66da9e399829ecd3d67d6c811fe6d68393217671987c75d1c6260"
-    sha256 cellar: :any, x86_64_linux:      "a0e5f8233757d02c085139c16841dc69eaef7601535dc1605df7c511027aa60b"
+    manifest_sha256 "b3d9abf1b9096f55b169b857b7a4e5667ef68bdaddbdd2f528da2522846400d3"
+    sha256 cellar: :any, arm64_golden_gate: "01a9d8ca4cad1b939fe8e15ea6a09b00adc3fe3fdcdefd0874b0c44e1c44da36"
+    sha256 cellar: :any, arm64_tahoe:       "e47b51be4cbd8c2b0359e5210d77bf7d4ba468ded8a5683071e22abd6e0a0867"
+    sha256 cellar: :any, arm64_sequoia:     "db6b700dbc9615c31253caeb44c25a8543cd1ccdd02a6b6568c4cd14a9919ab0"
+    sha256 cellar: :any, arm64_linux:       "334907d7c9b2cfc192417d03db919fa8658f2fbf72b376aa9ab7ec0d50a946a4"
+    sha256 cellar: :any, x86_64_linux:      "1773221b49a65213f90f6370dc353c768151c9772aa31310c4422a2c8073458c"
   end
 
   on_linux do
     depends_on "openblas"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"

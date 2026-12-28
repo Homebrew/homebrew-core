@@ -10,7 +10,7 @@ class Cline < Formula
   end
 
   bottle do
-    manifest_sha256 "e3737939b99ba4a8d60f681f6693cd8490a68d58909d19fd2e8ee95628e8889c"
+    manifest_sha256 "6b1953d09da96ebb7cd21a5198ae25ceff8c46cf34eb5cfe8c79adb18b235a13"
     sha256                               arm64_tahoe:   "43511eb558407a9c59a2c2c12c4cdb2975ad9bb704b011dee64ac64a71bcf79c"
     sha256                               arm64_sequoia: "43511eb558407a9c59a2c2c12c4cdb2975ad9bb704b011dee64ac64a71bcf79c"
     sha256                               arm64_sonoma:  "43511eb558407a9c59a2c2c12c4cdb2975ad9bb704b011dee64ac64a71bcf79c"
@@ -33,6 +33,8 @@ class Cline < Formula
   on_macos do
     depends_on maximum_macos: :tahoe # doesn't run on macOS 27 and unable to update
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

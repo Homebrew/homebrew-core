@@ -17,7 +17,7 @@ class Qtvirtualkeyboard < Formula
   end
 
   bottle do
-    manifest_sha256 "f1f5655546007c8d978a0488895b5d1bf5ee5b430a0cc89f4048e4e50ffc1a92"
+    manifest_sha256 "b31350e8e63494cea77554ac874d7dc7b3e5d90265304d6309b9a6213e9a825e"
     sha256 cellar: :any, arm64_golden_gate: "17d79300ecdbaa11e4f4ce9aeb473dd6785e0d81b2acc06c9839a8298295344b"
     sha256 cellar: :any, arm64_tahoe:       "cf25ca6ce09e0039e23f4b9338f1e1b986a3838d3f6bb68a6aea2eb690c18b9b"
     sha256 cellar: :any, arm64_sequoia:     "ecc6ce415ea19bf33358341c0481220232bfd32755e242be0c507ad1ea9311ab"
@@ -34,6 +34,8 @@ class Qtvirtualkeyboard < Formula
   depends_on "qtdeclarative"
   depends_on "qtmultimedia"
   depends_on "qtsvg"
+
+  deny_network_access!
 
   def install
     rm_r("src/plugins/hunspell/3rdparty/hunspell")

@@ -14,7 +14,7 @@ class Scalastyle < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "151c3f8f30365e9a91a52012bd592d9b505e51ea50cb65ef2e3bd6fe0661b510"
+    manifest_sha256 "79c27a46e265dd211086fbbcf265a2c394176e2b9067fa836285e7b78e7b582e"
     sha256 cellar: :any_skip_relocation, all: "1d29d487fbdb5211082bce9fd7b84028b56d4445ab0b0c9c7b8d3bb4d081cdf8"
   end
 
@@ -24,6 +24,8 @@ class Scalastyle < Formula
     url "https://raw.githubusercontent.com/scalastyle/scalastyle/v1.0.0/lib/scalastyle_config.xml"
     sha256 "6ce156449609a375d973cc8384a17524e4538114f1747efc2295cf4ca473d04e"
   end
+
+  deny_network_access!
 
   def install
     libexec.install "scalastyle_2.12-#{version}-batch.jar"

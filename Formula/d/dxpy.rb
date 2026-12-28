@@ -3,17 +3,17 @@ class Dxpy < Formula
 
   desc "DNAnexus toolkit utilities and platform API bindings for Python"
   homepage "https://github.com/dnanexus/dx-toolkit"
-  url "https://files.pythonhosted.org/packages/fb/7d/8527a62f74f2603954726ccb5c3c753a30e1fcdbe058e8bdb5801b28758e/dxpy-0.422.0.tar.gz"
-  sha256 "e1b2eb9cde134733fb9d3be84da3d92bc1a6b8214a8443f0cdd1c1aaa7c9e4e7"
+  url "https://files.pythonhosted.org/packages/29/64/a9c6ef31cc49887a8688530d883240074d84647284b9d32f97fcb1e70d6b/dxpy-0.423.0.tar.gz"
+  sha256 "a514227c6c8181993efb59c3f791651073086849a18a4c5f4500bbb3af58ea1c"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "c19f3b544db84d5da3a4883131cc584520972d2af9dcbc21ee00e1a1d24acdd6"
-    sha256 cellar: :any, arm64_golden_gate: "641edea5bd7eba0b422b50153f7420c410f8b00451668444db552ac08b74c32e"
-    sha256 cellar: :any, arm64_tahoe:       "c5a66e1c96b719f5ab2ce2696c6c53ab883824b85f18084fc9674c92ca25ebeb"
-    sha256 cellar: :any, arm64_sequoia:     "2d435d595316ef75b7d75f1e0e4fff900a3c80a58c6d5437f6a8cdbe3d7f535e"
-    sha256 cellar: :any, arm64_linux:       "8043411ec87dd0129deaf6b781b1c081de863a7b6fbb699c2d9e85548ca79e0b"
-    sha256 cellar: :any, x86_64_linux:      "7129a8a2a149bf36abfdef37348b9f3ecd7f63a9e5c2c62bd541050f58a6f446"
+    manifest_sha256 "ed5990efc941079bf17524177cbeed0b6151c4c49670f37b575ba3380b82f324"
+    sha256 cellar: :any, arm64_golden_gate: "7dcb4d1ad80817da2c55f7b4edb6a07ffaea77944f3af48e85e8da9aa163acb3"
+    sha256 cellar: :any, arm64_tahoe:       "3f318f29cd101c3e803333b6cc70d5dc284bbe66424e75099506cca6659656b0"
+    sha256 cellar: :any, arm64_sequoia:     "aee2f3de63261db3da8535121c3a11c0868a81ac4f4845d62a9b52bc5af537de"
+    sha256 cellar: :any, arm64_linux:       "7e205c47a873352884788e7192daadf45cb8f4673f89122524226031c1c56b9d"
+    sha256 cellar: :any, x86_64_linux:      "25451965b514b0de651fb8e3461e3efbae207fa6149dfe80d32f59cceeac3d42"
   end
 
   depends_on "aws-c-auth"
@@ -34,8 +34,8 @@ class Dxpy < Formula
   pypi_packages exclude_packages: %w[cryptography certifi websocket-client]
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
-    sha256 "0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd"
+    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
+    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
   end
 
   resource "awscrt" do
@@ -64,8 +64,8 @@ class Dxpy < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   # Issue ref: https://github.com/dnanexus/dx-toolkit/pull/1530
@@ -77,6 +77,8 @@ class Dxpy < Formula
       skip "Skip until new release with v1.9.0+"
     end
   end
+
+  allow_network_access! :build
 
   def install
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBCRYPTO"] = "1"

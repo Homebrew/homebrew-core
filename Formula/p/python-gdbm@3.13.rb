@@ -10,7 +10,7 @@ class PythonGdbmAT313 < Formula
   end
 
   bottle do
-    manifest_sha256 "98197dc3fca3fefceb1343a8c41cbc9185774bb8db43fd80a4f1b98d4400909d"
+    manifest_sha256 "02068078088b4a9ef6b6c385e558860bf1be23a56b5d9ef73432dad18ad6c334"
     sha256 cellar: :any, arm64_golden_gate: "b036ee8b5904cf2c1480213adfe2673f6c226950af78452926c0aa2d0cc72af1"
     sha256 cellar: :any, arm64_tahoe:       "cd858f5bc2d7d8f4860ef8cd41c421ac111d72b2e8e6c343115379e403c0fb38"
     sha256 cellar: :any, arm64_sequoia:     "a56370a3fc31569e29cd9a2cb30a1a4757c8cf68d7721b31cb49aa76a80fafe4"
@@ -22,8 +22,11 @@ class PythonGdbmAT313 < Formula
   deprecate! date: "2029-11-01", because: :deprecated_upstream
   disable! date: "2030-11-01", because: :deprecated_upstream
 
+  depends_on "python-setuptools" => :build
   depends_on "gdbm"
   depends_on "python@3.13"
+
+  deny_network_access!
 
   def install
     xy = Language::Python.major_minor_version python3
@@ -60,8 +63,7 @@ class PythonGdbmAT313 < Formula
       extra-compile-args = ["-DUSE_GDBM_COMPAT", "-DHAVE_GDBM_DASH_NDBM_H"]
     TOML
 
-    system python3, "-m", "pip", "install", *std_pip_args(prefix: false, build_isolation: true),
-                                            "--target=#{libexec}", "./Modules"
+    system python3, "-m", "pip", "install", *std_pip_args(prefix: false), "--target=#{libexec}", "./Modules"
     rm_r libexec.glob("*.dist-info")
   end
 

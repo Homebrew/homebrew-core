@@ -12,7 +12,7 @@ class Dust < Formula
   end
 
   bottle do
-    manifest_sha256 "510d71bb2d969fd7207462d53d179b2e0506b4d8d5de54bb1c08d92c265eed4c"
+    manifest_sha256 "c042a18d2c30774769d063766db08e5ad8db486d16f8cae1d4b5d3f88d8995ba"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "321dddc009900b921834f2fc6a91caaaa2dd8d2f4108c6046b2fa6416a5d0d34"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ebacb83db199b15d72c2e6142dc4621a10f3ec008260bf88b8ab6f106160442"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c8a2eda2f0f6e6f9b9ab24e07b3695985d384fccdfe6af51a7d1bab297629d59"

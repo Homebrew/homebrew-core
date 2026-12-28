@@ -11,7 +11,7 @@ class S4cmd < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "7d53a46ee6de4dcd9aef38e600e7cbf3ce9878bd1ecd884aa21f3cb1fabd7a34"
+    manifest_sha256 "8393286e50d7706f7ec6b5d5a6f28473eadda2dfac28a0fbbf2f40275f862e70"
     sha256 cellar: :any_skip_relocation, all: "ebfbd2f2a2c76dfd89b9864ead841385babe604052b43cb67c4ea307c8a78985"
   end
 
@@ -56,6 +56,8 @@ class S4cmd < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

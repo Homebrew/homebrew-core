@@ -5,13 +5,6 @@ class Idnits < Formula
   sha256 "5af29c0cef971e99ff036b96b5bdf101abe9ad6409c128f0e88d8767dd8ecc33"
   license "BSD-3-Clause"
 
-  livecheck do
-    url "https://registry.npmjs.org/@ietf-tools/idnits/latest"
-    strategy :json do |json|
-      json["version"]
-    end
-  end
-
   bottle do
     manifest_sha256 "af094f394908d2c6ee8c22b089963e3feb4e6eb628860f7d032e9f9cc39fe5e8"
     sha256 cellar: :any_skip_relocation, all: "72ef94654596063ded69b40e77a8acaa487409b27355257d03d090e3c36bd08d"

@@ -1,19 +1,17 @@
 class Papeer < Formula
   desc "Convert websites into eBooks and Markdown"
   homepage "https://papeer.tech"
-  url "https://github.com/lapwat/papeer/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "102c77d982228794028d83b637a2491de10fb34314a2a9f07a363a45fd73eaea"
+  url "https://github.com/lapwat/papeer/archive/refs/tags/v0.9.3.tar.gz"
+  sha256 "a883b3dd21c86ca8efd87f4cf703277c5241f1b95d7c29325dc2d92d947b6767"
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "f40353c0646c7cc08bd6ec2abd2ff41e3b429702cfa0f4c8683e50bfdcc70e05"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6a512bf95dd2f47af7e7dac912e036c0ce6965f4cc7c636ecd97db515290c690"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "368b648e41961c76013cdd6d37d7ef1828fdc883255db228ed45ae11a93f5dff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "368b648e41961c76013cdd6d37d7ef1828fdc883255db228ed45ae11a93f5dff"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "368b648e41961c76013cdd6d37d7ef1828fdc883255db228ed45ae11a93f5dff"
-    sha256 cellar: :any_skip_relocation, sonoma:            "dcc81fd87cccb77418e2cbbc70645b1e20f52c88ce72b9a9ef19e4f1bb5afbc8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7ecace08c32bc5549e4497324406a26771783fbe0111aefb8fca6f75f2d04fff"
-    sha256 cellar: :any,                 x86_64_linux:      "3475bfe96ec8bbda2ecee4396762c4a30f75701368010f41d0f1ffabb62f32d6"
+    manifest_sha256 "2ecde735965ba8bcf7d0c7862870939f71b45e87ee2f30c8db9d524a7d27a9d2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c709aa22b375a43e7482a732f3dd411d9df4541f26427fa4e141bb47d7604728"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c709aa22b375a43e7482a732f3dd411d9df4541f26427fa4e141bb47d7604728"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c709aa22b375a43e7482a732f3dd411d9df4541f26427fa4e141bb47d7604728"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d5299348e9d736e046d73ed093777acbbe95494b743df582db91aabb4183ec03"
+    sha256 cellar: :any,                 x86_64_linux:      "ca5ba2190acf076c9a2b78ad0352f968fed105043d81f2819c779698e179edbf"
   end
 
   depends_on "go" => :build

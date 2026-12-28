@@ -1,18 +1,18 @@
 class Faketty < Formula
   desc "Wrapper to exec a command in a pty, even if redirecting the output"
   homepage "https://github.com/dtolnay/faketty"
-  url "https://static.crates.io/crates/faketty/faketty-1.0.21.crate"
-  sha256 "66f9bcc24fbfb012d64e77e7197c42e1f45ea03810ca72630e24a5479736bf5f"
+  url "https://static.crates.io/crates/faketty/faketty-1.0.22.crate"
+  sha256 "dcc0644efae37b45ffdc558b5cacfc6df8806e959416142d6d279a72a354af5d"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/dtolnay/faketty.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bdd9e06c50c611d9c15dd9492643a1f8e745ed5bc754cb5b33447ed5ff5941f3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e4b0dad03c2d9eb7d099d2fe3016d2caaa28dbdaaf6b8400c639dc248553d91"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92820ac01d85d1939292145678ee3c0660ebaa419a1f47e5f217a52b33a83056"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4956cb6cf1169269b944ff90babb618991430de400c5c2da869d81800ac1016"
-    sha256 cellar: :any,                 arm64_linux:       "645f11d29ee918246797fb256f3905924d497982cc4054eb976678e7df9d8120"
-    sha256 cellar: :any,                 x86_64_linux:      "4e3eb5140b7a42f3685e673fe6029042a33ee1cc9537d3381902d7e8a0067695"
+    manifest_sha256 "a89450fcd555b8e1aa7e850378878331e019767da1b8f58d608818c61751415e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3d8d9067c34cd3f141e81d301e9529e48aa1a13c85e9a4bc17a3cb8a61f6485"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40062cae8d3a22e8c92e974f9881a335d48cc67d53d423e3bc1d0e576e3aed2c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "765511f8313bb2a0ba08f38feb65bc21a70fc318c60c95fcaeb4ca472d14eb54"
+    sha256 cellar: :any,                 arm64_linux:       "f3f244e5e4b94b1bd9771725c1b4b1b26238493a85cbced20b8330445a4e6f29"
+    sha256 cellar: :any,                 x86_64_linux:      "c93f368d36431a432d2b90170335c3b3546d2a9e3a92eedf12b0c093ea35d683"
   end
 
   depends_on "rust" => :build

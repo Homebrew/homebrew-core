@@ -2,18 +2,18 @@ class Argo < Formula
   desc "Get stuff done with container-native workflows for Kubernetes"
   homepage "https://argoproj.io"
   url "https://github.com/argoproj/argo-workflows.git",
-      tag:      "v4.1.7",
-      revision: "21748f1a8b8df09c8f8b1d8d3c8d701d93991f29"
+      tag:      "v4.1.8",
+      revision: "f35309420c4c81033e1c3eb8c28aa9a18d42d973"
   license "Apache-2.0"
   head "https://github.com/argoproj/argo-workflows.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7b3ede06a809e24314c743ccd3e9cc3eeb33b9f9f2ec3227fd637bb8eabcf167"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1132ef596104352a8bb7c6875e00f5ffd3b641271af8dc5f2a83be997c3049c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc3b60d11c05069cb2cf83d865f4d86e7e8f67ef9fc67c557dfce0298f4978e7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "faabdc36a6ae6a97145ac5c113117a0f523eb975802c575f27e73629e3f5d301"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1cb0a21121ca1a971d1bb254f6264e0905fcb9662ae68aaaed0fe4249a3d4793"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "72b1e900d4cf46fe1fd4483cdd6d14204e2669f406a6cd762697fab603abc493"
+    manifest_sha256 "90740e164f834666d832cc2c9e57578aedaa82d6cdf17e8078dfe1e1a4934be8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c13ae3d4dcc654856a1a03c35f40f8940bf17e8f91be89158cce3071b3d34c44"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "11cb21370015a0be19c966bf5d9292e621c4cb9fd27a1bbfbe268fc2005ccc99"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "983a2d785b3e8729d93582d1a69f7e19d1089ba2a452f2954f88e15b2a32e8c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "514654075df01a42957306525dcff8d1a1d208f03ebbbda24d0b49bad3f3a16d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ee0bda3258c9e9f56123a5bb604278eb28a2a99b3ec0900d2de4bf96fa2cf53a"
   end
 
   depends_on "go" => :build

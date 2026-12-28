@@ -14,7 +14,7 @@ class Openimageio < Formula
   end
 
   bottle do
-    manifest_sha256 "cb6885c69405da4950810cb1d33e9c2462f5a9332e72584369289f5020d18654"
+    manifest_sha256 "bef504fe651b722a5eafa81de4c7fcc6557a2d44797ca40cb0b67c5c8eb51e9c"
     sha256 cellar: :any, arm64_golden_gate: "2dda99e3e0ed9a5830e5d7deff57cadad5cf2c7d6d85aa0a7172df00ca995cd5"
     sha256 cellar: :any, arm64_tahoe:       "47532d60bdfdd913d7d58cc2d095efba50966da16bdb91b55756ea99acfa1623"
     sha256 cellar: :any, arm64_sequoia:     "be5b75f3a463949a1ab091d6d63d12d4758fdde25a206dfec6d1dc716597c174"

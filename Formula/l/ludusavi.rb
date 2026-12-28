@@ -1,19 +1,17 @@
 class Ludusavi < Formula
   desc "Backup tool for PC game saves"
   homepage "https://github.com/mtkennerly/ludusavi"
-  url "https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.31.0.tar.gz"
-  sha256 "e7dcfa4fb17fcd2be9ef34d55fe0ca0d3f79fdf570107aeaa5b4e76910e2f8a1"
+  url "https://github.com/mtkennerly/ludusavi/archive/refs/tags/v0.32.2.tar.gz"
+  sha256 "83c71d04b43b98631bf804093228f60992f4cee9172ae00157f05e2fa31c0d61"
   license "MIT"
 
   bottle do
-    manifest_sha256 "325bbcace02429d5717c19014953125565371183635ad784ee13010e0fac9945"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a035008a9285c16109760def2c4be8baef70341a395c5e9ee624332724bbb40"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa571ed70c1b44b91c431bfb5da7f2e507096a4da3b94172cfb675b407edbb2d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a68065a401dacb9e69956c3bb02def5d0222934226f3b61fdd3e263e795aa7f0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "8c29e00ddceb7ff41554301a35cac472e926d17cd50c6b97a919a799c2f49e99"
-    sha256 cellar: :any_skip_relocation, sonoma:            "492a312b84ed50da4ffa5eb20a1d7f898f6cd1d29d358601b60be29db7da8058"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6ed88e163856b0af1b5a92724308d3d965f613945b625733ea6b741b8922e272"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "49d0fb16e4ef81c9beb1449930043e2b69ff8c69893ce94c5cb5a12a8ad29c64"
+    manifest_sha256 "cb98d2267e5fbdd67e329d6a4b488d2c0e3c0906003dcb0c8c39339625d532cb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f205e4196e92a3d2797bc9b2f4e3470c446e4f22567a778a3aec25969250826"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f14a4f3250e33875f0306f452d91746d1592e1cbd316b5bae992e3d085191848"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f23c7ec725ab974c333bea484da490de0e3e60cb04b237b96a218113f79d0aeb"
+    sha256 cellar: :any,                 arm64_linux:       "45907b79a8c682417198223dcc10dc5334abd1a3ce96c9f3878514fbf46e1b9f"
+    sha256 cellar: :any,                 x86_64_linux:      "b041dd5f19cea7c2ddbbec5d88c05da6a46628bcd62588aa2654184165ce4ea8"
   end
 
   depends_on "pkgconf" => :build

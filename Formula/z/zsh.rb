@@ -10,14 +10,14 @@ class Zsh < Formula
   compatibility_version 1
 
   stable do
-    url "https://downloads.sourceforge.net/project/zsh/zsh/5.9.2/zsh-5.9.2.tar.xz"
-    mirror "https://www.zsh.org/pub/zsh-5.9.2.tar.xz"
-    sha256 "36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81"
+    url "https://downloads.sourceforge.net/project/zsh/zsh/5.9.3/zsh-5.9.3.tar.xz"
+    mirror "https://www.zsh.org/pub/zsh-5.9.3.tar.xz"
+    sha256 "460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26"
 
     resource "htmldoc" do
-      url "https://downloads.sourceforge.net/project/zsh/zsh-doc/5.9.2/zsh-5.9.2-doc.tar.xz"
-      mirror "https://www.zsh.org/pub/zsh-5.9.2-doc.tar.xz"
-      sha256 "020ee644be1749507b282e619cdcd95c56ff36144e79b7a3c245458aacd9458f"
+      url "https://downloads.sourceforge.net/project/zsh/zsh-doc/5.9.3/zsh-5.9.3-doc.tar.xz"
+      mirror "https://www.zsh.org/pub/zsh-5.9.3-doc.tar.xz"
+      sha256 "c1e5846ff4b6d18eb3f1f9839eaa58c34721aedc382bf2c9dad8a81448d65c11"
 
       livecheck do
         formula :parent
@@ -30,14 +30,12 @@ class Zsh < Formula
   end
 
   bottle do
-    manifest_sha256 "96a6d40eebf37bb344516781a4ba5ee30984ede2ec566c20ae17da2a2c986670"
-    sha256 arm64_golden_gate: "81bc9913604d0b354ea0a36053e8b619808a0d9c08a6472a1ef15f8ad9cd24da"
-    sha256 arm64_tahoe:       "7618b2874959eecd76463c8d78747074e94121074b7df1a663b8c01e0155c280"
-    sha256 arm64_sequoia:     "2755dbf52a9eb647285732df520d3fd202b6f7d815c761386e6dd57b0bedf9bf"
-    sha256 arm64_sonoma:      "991385b48f8767e6119df36c1c400f9697b2f40e157e7df5b1229c2b6aea530f"
-    sha256 sonoma:            "6a59dc38fe84a329977fb79f76f84cce057e23c99930652dd188c0da0f560af9"
-    sha256 arm64_linux:       "e516bc11ee0252de694e5da3caa775284d9f0696389a35ac85de388afc37c5f7"
-    sha256 x86_64_linux:      "36eb699ea0d90cea4cc87514dfb0bc4ee853af432fdbc28688f314fd5a8d9dd6"
+    manifest_sha256 "3a1b9e5de19fa1cb38ea7927f3acb3eb8c423b93f14ed518dc8a93d0d232a36e"
+    sha256 arm64_golden_gate: "bbe3df22031ef5be200047686c352d7b2751c3dbd60541165a51e14047b395ee"
+    sha256 arm64_tahoe:       "f0289badd59daa263e0db9d2c1e6a984e9040093bb20292ef344f38b6f3b974d"
+    sha256 arm64_sequoia:     "7ce9409d4c4c04743e3545f3cd69bee287b636672c425fb5bb0d0bc97a336d4d"
+    sha256 arm64_linux:       "c8d7e3f9cfa8805298e20ff2e57b312c08fcadf885280f6f3ab666d5e283c6fb"
+    sha256 x86_64_linux:      "c25416ebe7de1a9969b93a6e7b6e6819ce43a305f5f303514cd44c75cc5472b1"
   end
 
   head do

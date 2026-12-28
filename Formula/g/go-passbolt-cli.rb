@@ -1,18 +1,18 @@
 class GoPassboltCli < Formula
   desc "CLI for passbolt"
   homepage "https://www.passbolt.com/"
-  url "https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.3.tar.gz"
-  sha256 "e9150c09cd05d78b666cfdbe8475dd0124bbd8a4719561411a9ec82ea1980893"
+  url "https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.4.tar.gz"
+  sha256 "c099e2712b0d8cb16f631076ad4180b9048fc1c6d40717fc2ae4a0a80ab01f3f"
   license "MIT"
   head "https://github.com/passbolt/go-passbolt-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "20154c6a43f1de1842ae5711850d8c4f7b694cf3845b732b95ab38aeb3aac30e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4cc014f014df5cefae49817268b7c8f802643665985edb91b4aaf3850632ddb6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4cc014f014df5cefae49817268b7c8f802643665985edb91b4aaf3850632ddb6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4cc014f014df5cefae49817268b7c8f802643665985edb91b4aaf3850632ddb6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e04d06ba5bde5e53be9f33dc955235a80b2413e0f7c50d8ae5eb25c688c7e3b6"
-    sha256 cellar: :any,                 x86_64_linux:      "b1b34e864b59d21f3703978c40f5b54c03b3c51f3924b89d2a1baae6f5f13d4c"
+    manifest_sha256 "0ad018fc4e0edf83faff6aac77a510640ae5906b02ede8ce9878d538fcbd0088"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "45b18c2330f35ba08e582104fcc9b0da3128b878c5577755585ded90ea8699e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "45b18c2330f35ba08e582104fcc9b0da3128b878c5577755585ded90ea8699e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45b18c2330f35ba08e582104fcc9b0da3128b878c5577755585ded90ea8699e4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a28ed611e0b25b84ff151bdd1439f3811a4e43119dbedc357e871072354c112"
+    sha256 cellar: :any,                 x86_64_linux:      "d78568906ec461de437a1cfa4fec2efb8035a5d2b3ec911ca73c499a2ac75755"
   end
 
   depends_on "go" => :build

@@ -12,7 +12,7 @@ class DsdaDoom < Formula
   end
 
   bottle do
-    manifest_sha256 "e6131941009720ff06364641083bde24211c3e380094b19070c0866fb61e61ef"
+    manifest_sha256 "4bfba54299ad535c1d17783ca668be088ea23e282c315100dd0225687e27fd5d"
     sha256 arm64_golden_gate: "b8b562f8c053ec88e9a1c84d366239b8d879c41c32c44466a07d8155f1c4c4de"
     sha256 arm64_tahoe:       "ca6b0b76e95ce634d6f0f758650271bb5afab5e6d8a24b241474bb830aadfefd"
     sha256 arm64_sequoia:     "84a71df699809e4b7d011ae6c0434154ccca51484322a02f417add2e44cc5241"

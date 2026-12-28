@@ -2,6 +2,7 @@ class Opensc < Formula
   desc "Tools and libraries for smart cards"
   homepage "https://github.com/OpenSC/OpenSC/wiki"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
 
   stable do
     url "https://github.com/OpenSC/OpenSC/releases/download/0.27.1/opensc-0.27.1.tar.gz"
@@ -22,13 +23,13 @@ class Opensc < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "b665e4708d1ed3409720c7d6ba31e24ab3705744e7001f4da478ca33357c40bd"
-    sha256 arm64_golden_gate: "e461bcb7d55a07718b3c30b27d5dffd6ad9854fe8934145f046bd8d12b22f55e"
-    sha256 arm64_tahoe:       "89c9f2fb19add21311025692b85e8e5e9b8b47a715f41046745f146f16b8de51"
-    sha256 arm64_sequoia:     "7cfe160130e306d3e502ee373b41d6d4f8550030ff1ae24a4ba3da611c09eb2a"
-    sha256 arm64_linux:       "79bee22657f8edb9b348b8a2e51ab94fc1e54bbd919c9c739185353f6373d794"
-    sha256 x86_64_linux:      "1649fd1a59be34d6b3640cf7b57bfb7c00c058e82ec3e188dd148a451989c3a7"
+    rebuild 2
+    manifest_sha256 "8235ea3ebccb3ea56ae018a7226939d91d5c084619e27305c20114a31b9967c7"
+    sha256 arm64_golden_gate: "8b9737952048336848d9ab4a0ca970b6e40423b0c284c79c7ee20c65b9f598bf"
+    sha256 arm64_tahoe:       "278d487c37c6c8ae2f112d3b15254e83d7cd5eddddcb6a5fca7982011ff2d33d"
+    sha256 arm64_sequoia:     "4ff415f7d1abbe6ea6966b17bf9010961492bc03f7fc382ab12d55ce80760ce6"
+    sha256 arm64_linux:       "50bceff3312dd9071ef9bdba50ad6bb7414cf16101ce5bc1e4cee9121a2a0d7b"
+    sha256 x86_64_linux:      "f39a4a93ca951e9e56b6411c51248a9ccaffd21ef313efc5732812bf22b56d74"
   end
 
   head do

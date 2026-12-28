@@ -8,7 +8,7 @@ class Johnnydep < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "302ff4370cf7699056a47bc10328905162d2a521bf327eef5a87bbd3e862af0c"
+    manifest_sha256 "63e739041d0429cfc2fa9a9901c00cd7900cc5ea03065c88e9ed1d0fb43af86f"
     sha256 cellar: :any, arm64_golden_gate: "2c8a1091865dd6b79619217e92167bb1271d7f9938b2f2024d9aaf2ee10e16a3"
     sha256 cellar: :any, arm64_tahoe:       "d608203065d00e243b3ff8633b5118ff273d16c49d14192f1bd11b47d45b5d72"
     sha256 cellar: :any, arm64_sequoia:     "1afa1bece100d726a52a4cfe8168404167167d788c920f924a83578fbcae041a"
@@ -92,6 +92,8 @@ class Johnnydep < Formula
     url "https://files.pythonhosted.org/packages/09/51/6e5d36fe4d468c8247afb7a9719cad001da78e65da4ed5015aec9150e095/unearth-0.18.3.tar.gz"
     sha256 "14067cf1141c906f787d6d9d070cbcfdd443fd1058aecaa650ce9519aa10dbdc"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

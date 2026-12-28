@@ -1,10 +1,11 @@
 class Wireshark < Formula
   desc "Network analyzer and capture tool - without graphical user interface"
   homepage "https://www.wireshark.org"
-  url "https://www.wireshark.org/download/src/all-versions/wireshark-5.0.0.tar.xz"
-  mirror "https://1.eu.dl.wireshark.org/src/all-versions/wireshark-5.0.0.tar.xz"
-  sha256 "59d896be406d75f1d2e43d461f9804ffcba6218242a8a1fd4bb2cfda3f1e2b8a"
+  url "https://www.wireshark.org/download/src/all-versions/wireshark-5.0.1.tar.xz"
+  mirror "https://1.eu.dl.wireshark.org/src/all-versions/wireshark-5.0.1.tar.xz"
+  sha256 "5be0b0432a0d9db9a178d71ac3f58b7fc6b53471bfcbdd18be93d4caf79aa251"
   license "GPL-2.0-or-later"
+  revision 1
   compatibility_version 1
   head "https://gitlab.com/wireshark/wireshark.git", branch: "master"
 
@@ -16,12 +17,12 @@ class Wireshark < Formula
   end
 
   bottle do
-    manifest_sha256 "9f765d67f033492321b5a60aa1ad613d56cf7e575ac6bff5c1686d9a16995b15"
-    sha256               arm64_golden_gate: "234c138a55829380e515afe9a56b78f3223bf4ced7a8552afeb44b212074b97f"
-    sha256               arm64_tahoe:       "eed571819be6897b7c75fc79e4ff595eedac577ff6d3e7e95db861d2bf4e16b3"
-    sha256               arm64_sequoia:     "c1de54e6121544345a49f76f259a949e213129dc4842930e5fbea12a19cecf99"
-    sha256               arm64_linux:       "1a570beb1466cfe6f78d5e3ff9f6a9567d0dc8b7098a64538ded1d57aea1faab"
-    sha256 cellar: :any, x86_64_linux:      "b4166ca36da849345f57177be1ddfc6dfd5b7c333257afdec90b1bc9c8e9a39d"
+    manifest_sha256 "2248974cc48a3c98048c54cebc8e793dd90b8c11b9210a5dce85653dcb0c05f2"
+    sha256               arm64_golden_gate: "1cb2dd13ed09e9e0507a49eeec0621e56f6b037ef3318991e5b7749f3cf945f8"
+    sha256               arm64_tahoe:       "809c00ae7252a3fe5314c5b71a971144fa3c16b55285f1b3e0c207b478eb4167"
+    sha256               arm64_sequoia:     "4ff4415db85a5688adeca13c40c7d59ae4402b1dbdf4ad3994cec7cc13fae4e5"
+    sha256               arm64_linux:       "04bb603833fa8d7d64e8e104512fd5390ae3f166eb57c0ce28736130fdc4b4ad"
+    sha256 cellar: :any, x86_64_linux:      "a9d74aed46c19b44f70dbe516fc7bdf14444cc298096dc30f2308f914c710ca0"
   end
 
   depends_on "cmake" => :build
@@ -74,6 +75,7 @@ class Wireshark < Formula
       -DBUILD_wireshark=OFF
       -DBUILD_logray=OFF
       -DENABLE_APPLICATION_BUNDLE=OFF
+      -DENABLE_SEPARATE_PROJECT_NAME=ON
       -DCMAKE_INSTALL_RPATH=#{rpath};#{extcap_rpath}
       -DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,#{codecs_rpath}
     ]

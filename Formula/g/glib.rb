@@ -3,8 +3,8 @@ class Glib < Formula
 
   desc "Core application library for C"
   homepage "https://docs.gtk.org/glib/"
-  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz"
-  sha256 "edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd"
+  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+  sha256 "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -17,12 +17,12 @@ class Glib < Formula
   end
 
   bottle do
-    manifest_sha256 "4f4741b5490d1f600dd91a4450c60100cf79e59c1ce6cb0b36eb3137cd3ee141"
-    sha256 arm64_golden_gate: "ff7ee35893db3adf21e2b7cf7e98d62e105b0fea948e8338b5f02ffb3d076930"
-    sha256 arm64_tahoe:       "4ead3a7743d291c1ce010e9033b528c687b31035d6b737ec4df5ca2d20b63d0e"
-    sha256 arm64_sequoia:     "dd40f39cd7e7f58755022628bd75ff0a38fc18b92090339a99251f006cec2c15"
-    sha256 arm64_linux:       "418236f103a6adfac1b485652df3e09311a2ff5f2483f443265f02f1a9f075cb"
-    sha256 x86_64_linux:      "057ac238967e891d2825d17cbcb71fadc41224b242eea5798814de54c6d98c26"
+    manifest_sha256 "defe7ec3ba8a385c9abdafffe27b79dfb907261f02a5d58c776e00a16297cf3e"
+    sha256 arm64_golden_gate: "98939d231426a30a1fed00550c4a577cbfa9447dadb99d872e35beef90dedb50"
+    sha256 arm64_tahoe:       "3cc289a3035f676a2964cd4a274725068411bfab0c7c630b753930d1a6dcfcb3"
+    sha256 arm64_sequoia:     "501f09d5ec7a42388a5add8e346d8d94ee160a6bcd8cc1dc18cfda7b1441d9e9"
+    sha256 arm64_linux:       "5c5d457ab2f58f5ccd1e3dd7386f912715bceba9a991d5897cc879bb6150f15a"
+    sha256 x86_64_linux:      "db46c054506e742fa1bbed77f40f351bf79b81752c0923c21d08c90dd8f17589"
   end
 
   depends_on "bison" => :build # for gobject-introspection

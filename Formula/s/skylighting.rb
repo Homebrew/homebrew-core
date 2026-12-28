@@ -1,17 +1,17 @@
 class Skylighting < Formula
   desc "Flexible syntax highlighter using KDE XML syntax descriptions"
   homepage "https://github.com/jgm/skylighting"
-  url "https://hackage.haskell.org/package/skylighting-0.16/skylighting-0.16.tar.gz"
-  sha256 "0458471f36de228f9e23759db8f10dccde8a8c9a400ae52239855d65b38a00dd"
+  url "https://hackage.haskell.org/package/skylighting-0.16.2/skylighting-0.16.2.tar.gz"
+  sha256 "4ae75874cf85155698291bc9a1c7d58313b08b8fecdc17109aebcd981685dd54"
   license "GPL-2.0-only"
 
   bottle do
-    manifest_sha256 "0fad61e6604f225af33c4e203970a0a02f628ee89d24070ba15155d4e6b48bd2"
-    sha256 cellar: :any, arm64_golden_gate: "42f96474c99898409c74ec626b7f32052bd216d35becf5ba2a063ea90daf58d4"
-    sha256 cellar: :any, arm64_tahoe:       "5bdc11a7f2c0bd6392063905567b4f9a29083573829ea20f810a75266160fabc"
-    sha256 cellar: :any, arm64_sequoia:     "3dd80d908d859e5e059a40a4cf2a14ba64359ca6e3afe43206004ef313d70108"
-    sha256 cellar: :any, arm64_linux:       "985485c3e17368b91f285164a2e0baa2be36136b40b50ba7a343f814b470b87c"
-    sha256 cellar: :any, x86_64_linux:      "1af23eb56bf44a981a85e60cea19266a11d63d2c1b50c12f18903ede25152276"
+    manifest_sha256 "21a8407551ffcddcc9c5ebed2d72b3dd5e986a6cebb7b0fd34e66d4fa522bbd4"
+    sha256 cellar: :any, arm64_golden_gate: "23c40390d646343de3dca251979897ce77705fea0ac4d95b11c8f324035b6808"
+    sha256 cellar: :any, arm64_tahoe:       "b7d6192d69bc2aabda92e01351118b7264e63e6e2a97a5f128552ad77950de75"
+    sha256 cellar: :any, arm64_sequoia:     "22c96162b75b1c787a1aea8dc9649192485f47c8fcc7b3be8f5a582abd254645"
+    sha256 cellar: :any, arm64_linux:       "d03a055293b1e741403b6171e79b55ea33d59f115b6f71554b70a071deb39458"
+    sha256 cellar: :any, x86_64_linux:      "9a3a3418a9a16cafd3d82952f0796c251a9fc4328bcdfeb1c97d931abee19f08"
   end
 
   depends_on "cabal-install" => :build

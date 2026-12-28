@@ -10,11 +10,13 @@ class Cpanminus < Formula
   head "https://github.com/miyagawa/cpanminus.git", branch: "devel"
 
   bottle do
-    manifest_sha256 "d4b2e4160922a794843bd0aa9a5b25f57c7333d5b21b117cbbc763e605badc3e"
+    manifest_sha256 "93501723ab478e42c2dd95133f5042994e5adb45ad72f8df2ae98efd41a62f57"
     sha256 cellar: :any_skip_relocation, all: "4c821fab27813b58a25595c949578c8b3316e51ab386edbb693e0f77a56ff049"
   end
 
   depends_on "perl" => :build
+
+  allow_network_access! :test
 
   def install
     cd "App-cpanminus" if build.head?
@@ -29,7 +31,7 @@ class Cpanminus < Formula
       bin/"cpanm",
       lib/"perl5/App/cpanminus/fatscript.pm",
       lib/"perl5/App/cpanminus.pm",
-      man3/"App::cpanminus.3",
+      man3/"App::cpanminus.3pm",
     ]
     inreplace inreplace_files, "/usr/local", HOMEBREW_PREFIX, audit_result: build.stable?
 

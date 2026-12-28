@@ -4,7 +4,7 @@ class Gnupg < Formula
   url "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2"
   sha256 "bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
   compatibility_version 1
 
   # GnuPG usually indicates stable releases with an even-numbered minor but
@@ -19,12 +19,12 @@ class Gnupg < Formula
   end
 
   bottle do
-    manifest_sha256 "bb0f05bd6bec3db12d7d806ad2c3eef3a735c6a80caa1ef07775226e94ae665f"
-    sha256 arm64_golden_gate: "1cbc3ab22b562d1bef04ca0d00b0917195870a80b6a7de1051d07c1b44ac75c0"
-    sha256 arm64_tahoe:       "16b53990074dfe23dbe2342a548e8b72a91a5697c522d1eef3410fe8be5c1e0a"
-    sha256 arm64_sequoia:     "91163072d2759706aa41c014bc865019900eaa815ab5bd017263ab059694addf"
-    sha256 arm64_linux:       "12e8cda7299a624bd92f45f63284ac527ff07bcbcf7d7107e76a5ff77cefa7f2"
-    sha256 x86_64_linux:      "3f5c7667ecc9b2d6342eab1a69b4e8f16faace4e536d3f60c5653b939cd5c5c6"
+    manifest_sha256 "9b82eb98bc2822c86af090606221dc9a73f777318f2add7e6c88576bacbf1b3b"
+    sha256 arm64_golden_gate: "4dd0c4b42ab790842c5bb2640869b33cc2c9f65defe7c2c17ce635de2bc66ccf"
+    sha256 arm64_tahoe:       "0595db3544e4e50044e50a89bbcba49fb7a6683680f0e32d4396e5ded6adb38b"
+    sha256 arm64_sequoia:     "c3dab418882cd4ab135ac1b6f8eab866844da8402cd6308a629fe3556ab3fd10"
+    sha256 arm64_linux:       "5b60a8e3e05ff1e75819a6ea0b45f178bafc3569d18eaf76c5a9af4be74c8e72"
+    sha256 x86_64_linux:      "af163816f9a585a08b73a5528def370eadb49e391549db84c8705b68373287ba"
   end
 
   depends_on "pkgconf" => :build
@@ -63,6 +63,12 @@ class Gnupg < Formula
     sha256 "0a0acd2f7f25723f3f84ec5c4ecf03b786d73ca61c48487d4d00c0559be89d66"
     type :backport
     resolves "https://dev.gnupg.org/T8469"
+  end
+
+  patch do
+    url "https://github.com/gpg/gnupg/commit/50680d54eae927e577cc2c2f17c8c3f09b4d52d8.patch?full_index=1"
+    sha256 "c792da8992bd802e2f8b28befd1e222bf4661945ea887cf8cfb92e667742f932"
+    type :backport
   end
 
   deny_network_access!

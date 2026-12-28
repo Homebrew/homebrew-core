@@ -7,7 +7,7 @@ class Radamsa < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "1f1915695ac87dca5def4defef803f37f104f69e1c231c546e21e3b9195d343c"
+    manifest_sha256 "7ece3904c458f1bfd749b72d143f192975dc9b2f2f52e0fc6444350805c7b434"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf6c3e10aa48c9a241a014e6e78bc95495ef8e21792b0ac5c319405df086eb73"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6fba460536c28334781bb3c1d5471794de9e6ab3ccd64bf9a9ee67dbfcaae8f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68a800cd47ad72dcaf605c67d01e86fab1af8c40b678f06317489887d3d1eeb3"
@@ -31,8 +31,24 @@ class Radamsa < Formula
     end
   end
 
+  resource "hex" do
+    url "https://gitlab.com/owl-lisp/hex/-/archive/e95ebd38e4f7ef8e3d4e653f432e43ce0a804ca6/hex-e95ebd38e4f7ef8e3d4e653f432e43ce0a804ca6.tar.bz2"
+    version "e95ebd38e4f7ef8e3d4e653f432e43ce0a804ca6"
+    sha256 "56c087097f6d810830c36da18ff43c4415beb9565c332f37bca9e121a37b0f0f"
+
+    livecheck do
+      url "https://gitlab.com/api/v4/projects/owl-lisp%2Fhex/repository/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "id")
+      end
+    end
+  end
+
+  deny_network_access!
+
   def install
     resource("ol.c").stage { buildpath.install Dir["*"].first => "ol.c" }
+    resource("hex").stage("lib/hex")
     system "make", "install", "PREFIX=#{prefix}"
     # Manually replace the manpage which is not reproducible
     rm(man1/"radamsa.1.gz")

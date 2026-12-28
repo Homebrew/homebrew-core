@@ -1,17 +1,18 @@
 class Sngrep < Formula
   desc "Command-line tool for displaying SIP calls message flows"
   homepage "https://github.com/irontec/sngrep"
-  url "https://github.com/irontec/sngrep/releases/download/v1.10.0/sngrep-1.10.0.tar.gz"
-  sha256 "2a66d9b8b2a58f1a0486fe77760d23b30e3a98c7f2288a1fc8623826b6ebd5a2"
+  url "https://github.com/irontec/sngrep/releases/download/v1.10.1/sngrep-1.10.1.tar.gz"
+  sha256 "ea7c0d19a9a9bc43f475483680142cd63696cc387130a3edbe47e725c112487f"
   license "GPL-3.0-or-later" => { with: "cryptsetup-OpenSSL-exception" }
+  revision 1
 
   bottle do
-    manifest_sha256 "68b51c5f1a796fe824a74856a8f23f4648da899c485fee33884d675eff363ef7"
-    sha256 cellar: :any, arm64_golden_gate: "aec20b8070889797d6f4f1052215988c376858f465091f36b85731138a2cf3a3"
-    sha256 cellar: :any, arm64_tahoe:       "c1cd616349ad799c25356d4dd19f5df71a2824c2709f035c859041485d328b84"
-    sha256 cellar: :any, arm64_sequoia:     "d297c7953ce9ad6b944dc6f3d214e972340adc45aaf48d66966b47d25b2adbce"
-    sha256 cellar: :any, arm64_linux:       "a23977107cacf134b1725455e15d2e9c1bee30471110baaa455063d7b29cdddf"
-    sha256 cellar: :any, x86_64_linux:      "e427575c8b5f3cee70e3e0d02bd960d398d10212b82fd637aab53724408cf90f"
+    manifest_sha256 "704bd4797a227efbe8934943893e90039c1d15989ebb769bfb3fde3053d5aa2b"
+    sha256 cellar: :any, arm64_golden_gate: "b795c174d160db7f1fd80d7af8832d81bcc3788824aca05a40a85473caf4e59e"
+    sha256 cellar: :any, arm64_tahoe:       "f082a0c167a322716bad85d67f5f7f51792bef22ea2aeb016e2177c490d050c8"
+    sha256 cellar: :any, arm64_sequoia:     "587011888965525f3f15b1b19efba1e5d6325f7ab63bcfdea3229e6f6f05a43f"
+    sha256 cellar: :any, arm64_linux:       "030fd0c622acd6a94fd7201b4a1da898b974cb914023799f39f74e9d959c90e5"
+    sha256 cellar: :any, x86_64_linux:      "24c33b7620c4a3ff0b62838e04549528a04a93cf87c4304d271693dd361ee1be"
   end
 
   depends_on "autoconf" => :build
@@ -23,6 +24,10 @@ class Sngrep < Formula
 
   uses_from_macos "libpcap"
 
+  on_linux do
+    depends_on "zlib-ng-compat"
+  end
+
   deny_network_access!
 
   def install
@@ -31,11 +36,16 @@ class Sngrep < Formula
     system "./bootstrap.sh"
     system "./configure", "--disable-silent-rules",
                           "--with-openssl",
+                          "--with-zlib",
                           *std_configure_args
     system "make", "install"
   end
 
   test do
     system bin/"sngrep", "-NI", test_fixtures("test.pcap")
+
+    cp test_fixtures("test.pcap"), testpath
+    system "gzip", "test.pcap"
+    system bin/"sngrep", "-NI", "test.pcap.gz"
   end
 end

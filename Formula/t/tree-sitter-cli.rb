@@ -1,8 +1,8 @@
 class TreeSitterCli < Formula
   desc "Parser generator tool"
   homepage "https://tree-sitter.github.io"
-  url "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.27.2.tar.gz"
-  sha256 "356528363bf7fbad12a2cfeb5a2678c0118ef886a4d69ad9a379db5fdef0735f"
+  url "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.27.3.tar.gz"
+  sha256 "4aa0c32f52ea3088a26e96caded6c663ff8f10069a0e11011f15f320c0e0e0d7"
   license "MIT"
   compatibility_version 1
   head "https://github.com/tree-sitter/tree-sitter.git", branch: "master"
@@ -12,12 +12,12 @@ class TreeSitterCli < Formula
   end
 
   bottle do
-    manifest_sha256 "cb76f312306abb68c3c142327d6c623a0a856898206c553cadb7bb8e85e11577"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c637ad6fb63f6e705358cb515d38c0580b00e7ee7d8bc23e4d582a2ca2a641b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "069323a77e2abb63022333aec117243790e6704dfa2e5811ff3dd2e78605a96d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d2fa713b86b16eb2c946ee4873f692951bd0770d104c35dc35131b8d6fed3be6"
-    sha256 cellar: :any,                 arm64_linux:       "a5cb43043dc250ffad97d272400a3832d7d764723dbcd64c635a3d58c99fb0b0"
-    sha256 cellar: :any,                 x86_64_linux:      "5b2c597d41ae5f944fc47b1094ed37268b7bed6fab16824590f4b6f0fb5409ae"
+    manifest_sha256 "2ca0a56a10f597ac8aa45844048f559af403263615a7328fb023d1db5ccb0874"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4344e9133aec909fa8b67495d42dab694c8d5cf09e3d5146c42e774aadafc6f2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f9e78f0149bb2daa38d82b2ebf1885a2cce45b0286a9b05d629c98f635bbf7f9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c193373d5fe8c711a0e1ccf068d10051eaddf4cbe5c20a8967014cdd5d9b0d1"
+    sha256 cellar: :any,                 arm64_linux:       "5674ee19c46bae82370cab57a8ec0efba2154a68a478a52ce82ffe491ea1178f"
+    sha256 cellar: :any,                 x86_64_linux:      "e5bd60ccb562561e614966756a4b825692548aef00b422212212fcf6e1b4dd98"
   end
 
   depends_on "rust" => :build

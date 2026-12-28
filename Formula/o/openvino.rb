@@ -3,10 +3,11 @@ class Openvino < Formula
 
   desc "Open Visual Inference And Optimization toolkit for AI inference"
   homepage "https://docs.openvino.ai"
-  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.0.tar.gz"
-  sha256 "d60995bb6d953d5e3f0ac243f99b96117972acd670dae16050299c7f3d14a7da"
+  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.1.tar.gz"
+  sha256 "0321ace1d8a8e91b1e018cdf8df99ba142cca33ec1d36cddeb7236c081c50878"
   license "Apache-2.0"
-  compatibility_version 9
+  revision 2
+  compatibility_version 10
   head "https://github.com/openvinotoolkit/openvino.git", branch: "master"
 
   livecheck do
@@ -15,18 +16,19 @@ class Openvino < Formula
   end
 
   bottle do
-    manifest_sha256 "a4a4dfd0115831235f4bdc3e7348f616d5b2a5262cd0af4e828bda7d1168f9af"
-    sha256 cellar: :any, arm64_golden_gate: "9ce948eecd7a2a2318c6e957d63338aaf570396eb8a039dd36adb990e687cb20"
-    sha256 cellar: :any, arm64_tahoe:       "5e22850280a2ecf81cdec78ad74da0adf78c41eb857d0f96f79c71bc47e29b07"
-    sha256 cellar: :any, arm64_sequoia:     "13878b091aab0ddcb62a38446a603e911aa67b50755c40f5311130866930fadb"
-    sha256               arm64_linux:       "71e5acfacafc58a1742a4e86a3161a790f23d9a06571a04b7d5dd81996352f26"
-    sha256               x86_64_linux:      "b3ae905d2a5fa5cb7a19d08e1a1c0ed8aa4160fe25f6d71526fa135af45220c5"
+    manifest_sha256 "5aa5ec7e44192d238c368fbe9f23892a4205155620edcfa69a0b7af2b7c0d848"
+    sha256 cellar: :any, arm64_golden_gate: "8d4728523837652d0aac80b1c05039d4358bace2fbdc71d05eee9018248d0d78"
+    sha256 cellar: :any, arm64_tahoe:       "88158f934a3113f0624c4f82ba055100e985407b647d3edaf66f422b1618c1c3"
+    sha256 cellar: :any, arm64_sequoia:     "a7c7598a2e5973210eb1dd8549f113f9ee4680a765c01660de64c8b17851d130"
+    sha256               arm64_linux:       "2cd0d12c4a112e3365f574386060f8dc4cc184f80d001a064441dd0e3dbcac47"
+    sha256               x86_64_linux:      "1bdd36c084ae6127f00139419184e926ce9ad680350fce133b9f66f79c76b5b8"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "flatbuffers" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "pybind11" => :build
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15" => [:build, :test]
   depends_on "abseil"
   depends_on "nlohmann-json"
@@ -42,13 +44,14 @@ class Openvino < Formula
     depends_on "automake" => :build
     depends_on "opencl-clhpp-headers" => :build
     depends_on "opencl-headers" => :build
+    depends_on "patchelf" => :build
     depends_on "rapidjson" => :build
     depends_on "opencl-icd-loader"
 
     resource "onednn_gpu" do
-      url "https://github.com/uxlfoundation/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz"
-      version "6038ce6eadf35b5ffe268bd7017de4b149625147"
-      sha256 "090d34bfad41bec02f1a8f237495ab2eca1543d769038a4ad301b614e0101ecc"
+      url "https://github.com/uxlfoundation/oneDNN/archive/ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067.tar.gz"
+      version "ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067"
+      sha256 "d9526e3a127c12ad7b1419234125ea445dc62241f335a8ff21789e28802a9837"
 
       livecheck do
         url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_gpu/thirdparty/onednn_gpu?ref=#{LATEST_VERSION}"
@@ -152,13 +155,15 @@ class Openvino < Formula
   end
 
   resource "openvino-telemetry" do
-    url "https://files.pythonhosted.org/packages/fd/c6/c7d5a4ada50c0420f6cca85c90bbadfb83a783d1ccddf4ecf780d6025f1b/openvino_telemetry-2026.5.0.tar.gz"
-    sha256 "e9bb1915bab32d824e8f0d28e62d03060d55ab16ca2f83b1c41c10988858da10"
+    url "https://files.pythonhosted.org/packages/a2/bf/76920d5b652e4a7274f4d63e1e12daf2c8265ead36bba02be81563513c0a/openvino_telemetry-2026.5.1.tar.gz"
+    sha256 "52524b9c3b483c2fa78c9d542f4a181f26edeef6a07a21d0690a91e4eb7da1aa"
 
     livecheck do
       url :url
     end
   end
+
+  deny_network_access!
 
   def install
     # Homebrew Protobuf uses the release number as its major version.
@@ -269,9 +274,10 @@ class Openvino < Formula
       s.gsub!(/^\s*"cmake[^"\n]*",?\s*\n/, "")
     end
 
+    python_resources = resources.select { |r| r.url.start_with?("https://files.pythonhosted.org/") }
     venv = virtualenv_create(libexec, python3)
-    venv.pip_install resources.select { |r| r.url.start_with?("https://files.pythonhosted.org/") }
-    venv.pip_install_and_link "."
+    venv.pip_install python_resources, build_isolation: false
+    venv.pip_install_and_link ".", build_isolation: false
     (prefix/Language::Python.site_packages(python3)/"homebrew-openvino.pth").write venv.site_packages
   end
 

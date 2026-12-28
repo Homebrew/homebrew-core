@@ -2,8 +2,8 @@ class CadenceWorkflow < Formula
   desc "Distributed, scalable, durable, and highly available orchestration engine"
   homepage "https://cadenceworkflow.io/"
   url "https://github.com/cadence-workflow/cadence.git",
-      tag:      "v1.4.5",
-      revision: "ecd2b70caf1fe9921aca19b00eb0b2905a3cc602"
+      tag:      "v1.4.6",
+      revision: "38f144ab0fbea13b9e26d4267a67e6adef66e350"
   license "Apache-2.0"
   head "https://github.com/cadence-workflow/cadence.git", branch: "master"
 
@@ -16,12 +16,12 @@ class CadenceWorkflow < Formula
   end
 
   bottle do
-    manifest_sha256 "1fa18352bdeb23a0afded4f28ae09f65822be54fc5e41c20387114d8aff516e0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9652c8cdaf0d32cdfbf81524c3d4e994a707b724a9d2a7eb5380021184d40696"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d06c497e25d8a0cfc5537f659fcd6f7c55070bc76748040c0385442674bc581"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a4bbe545636bc16509ca5f70ce70b4fa16d6aa7573bfb5180e35a6d6b2cf240"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ba840612c097a477bf0efaa23fdcd1e50ff88a80c9d80553c12dd1f446befbf0"
-    sha256 cellar: :any,                 x86_64_linux:      "f0608915915baecc3d1b0c7dc6000d808a7ea3b64e5d3499ee1ceae84ee2d983"
+    manifest_sha256 "92aef75b8aaa8fb75a3455bd87e13679717d1372392e83188e6ea0163bc6ae36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "77a44358c215281c7f191695c5bf1e8a82993011f0bbea81200669c4b1fa2230"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "068c095affc7d31b44ebd6e5a8a4088af3fd9de56dde33cf09de9441d560982f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "671f8a77241bbab443a7d1d385c8a3b2384c8d8540ef26c045678d1adc61e444"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "98dc255a8a8b8499f228907b990f87c40558c8353057aedb84f5f5f9f407ee46"
+    sha256 cellar: :any,                 x86_64_linux:      "379d20d2f7db3b89b57f508e38ad7baaa6d5b2347ecd2ccb6310d66b6ea35b3a"
   end
 
   depends_on "go" => :build

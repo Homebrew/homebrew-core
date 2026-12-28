@@ -1,16 +1,10 @@
 class Cahute < Formula
   desc "Library and set of utilities to interact with Casio calculators"
   homepage "https://cahute.org/"
+  url "https://ftp.cahute.org/releases/cahute-0.8.tar.gz"
+  sha256 "df75fc1d487972bb52d65260ea3ffbb0c1c1c7938699989a9a57d444864194dc"
   license "CECILL-2.1"
   head "https://gitlab.com/cahute/cahute.git", branch: "develop"
-
-  stable do
-    url "https://ftp.cahute.org/releases/cahute-0.6.tar.gz"
-    sha256 "2fb0a8f0b14d75fb0d8a6fa07f3feda9b4cfaad11115340285e2c9414565059c"
-
-    # Backport https://gitlab.com/cahute/cahute/-/commit/10c389c8917438ae64335f34613bd4e45f6e8a30
-    patch :DATA
-  end
 
   livecheck do
     url "https://ftp.cahute.org/releases/"
@@ -18,28 +12,29 @@ class Cahute < Formula
   end
 
   bottle do
-    manifest_sha256 "e2f39454133cb654614ede24a0f040a11105d7e78244b470faee5d2a2fe063e8"
-    sha256 cellar: :any,                 arm64_golden_gate: "85bf7f1dcb1219b486d0f66b17b5d31e2aebcba1b4d02bc7ddfcf6487ad4e743"
-    sha256 cellar: :any,                 arm64_tahoe:       "cb42203525d8516537043a35201cf297d36c0ad965da1ea890b13f75c25bb2b3"
-    sha256 cellar: :any,                 arm64_sequoia:     "a9f182ecca26940644fc57a55482d3cea23db23a9b7bc04d631d79ceaa4009c8"
-    sha256 cellar: :any,                 arm64_sonoma:      "5538bcc49d7187f12c367f25303f72880ef2ec69aca596dc4c6d50cd315fefa2"
-    sha256 cellar: :any,                 arm64_ventura:     "7fcf7b11c26bf1cee45ea46082d741952de45c82f3532f2849468495351ee161"
-    sha256 cellar: :any,                 sonoma:            "56ce31df801211ccaf95a98f2d2dd9b8c79870d6aaa5784c039bd4a2b85936a7"
-    sha256 cellar: :any,                 ventura:           "1aa7caddf5a84461d3633f09d878704f395ab7e0467f0817be79cd23ceaa10de"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "82332e01cda2c06e1d9cc09981c57ab9c00edbf1eb62219ee4b0838ecb821c21"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a58adf247829574b1deab7b035c71ec60e404e889241dc8e5910458508e09dec"
+    manifest_sha256 "6c43b2b90c2de0db95c9a2037f94835e23cc9f746fab47fcf5c37e701e7d6175"
+    sha256 cellar: :any, arm64_golden_gate: "bdef480518945141ed480e3cbae283f60a09208c4b69bc21385672273a4f1f47"
+    sha256 cellar: :any, arm64_tahoe:       "18b0d22ae3b580826a6e86d433307c0177e96554e48ca7993933197881deec59"
+    sha256 cellar: :any, arm64_sequoia:     "cbab735dbec329721208c7436eb71c7a8eee38bfa0d98b535b1115e91d454b6e"
+    sha256 cellar: :any, arm64_linux:       "9ccfbd6845bbb7b90e69a65070b35c5aa2f09c608eb2a4fe4d7a1186f09ba0ae"
+    sha256 cellar: :any, x86_64_linux:      "87a3c84df95cf35178eef7289082a284fde6cc520e465cc0c2e3d5c43546d0ec"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "python@3.15" => :build
   depends_on "libusb"
-  depends_on "sdl2-compat"
+  depends_on "sdl3"
 
   deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", "-DPython3_EXECUTABLE=#{python3}", *std_cmake_args
+    args = %W[
+      -DCAHUTE_SHARED=ON
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DPython3_EXECUTABLE=#{python3}
+    ]
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
@@ -54,7 +49,7 @@ class Cahute < Formula
     shell_output("#{bin}/p7os flash #{test_fixtures "test.ico"} 2>&1", 1)
 
     # Taken from https://cahuteproject.org/developer-guides/detection/usb.html
-    (testpath/"usb-detect.c").write <<~C
+    (testpath/"usb-detect.c").write <<~'C'
       #include <stdio.h>
       #include <cahute.h>
 
@@ -76,13 +71,8 @@ class Cahute < Formula
               type_name = "(unknown)";
           }
 
-          printf("New entry data:\\n");
-          printf(
-              "- Address: %03d:%03d\\n",
-              entry->cahute_usb_detection_entry_bus,
-              entry->cahute_usb_detection_entry_address
-          );
-          printf("- Type: %s\\n", type_name);
+          printf("New entry data\n");
+          printf("- Type: %s\n", type_name);
 
           return 0;
       }
@@ -95,7 +85,7 @@ class Cahute < Formula
           if (err) {
               fprintf(
                   stderr,
-                  "cahute_create_context() has returned error %s.\\n",
+                  "cahute_create_context() has returned error %s.\n",
                   cahute_get_error_name(err)
               );
               return 1;
@@ -103,54 +93,15 @@ class Cahute < Formula
 
           err = cahute_detect_usb(context, &my_callback, NULL);
           if (err)
-              fprintf(stderr, "Cahute has returned error 0x%04X.\\n", err);
+              fprintf(stderr, "Cahute has returned error 0x%04X.\n", err);
 
           cahute_destroy_context(context);
           return 0;
       }
     C
 
-    pkg_config_cflags = shell_output("pkg-config --cflags --libs cahute libusb-1.0").strip.split
+    pkg_config_cflags = shell_output("pkg-config --cflags --libs cahute-#{version.major_minor} libusb-1.0").strip.split
     system ENV.cc, "usb-detect.c", *pkg_config_cflags, "-o", "usb-detect"
     system "./usb-detect"
   end
 end
-
-__END__
-diff --git a/chars/process_chars.py b/chars/process_chars.py
-index a3c33ac7cdaea316db6ec2b475498e978196c8af..5e06cd4f7b5ab25c6a9dd278912819dbea8c8af4 100644
---- a/chars/process_chars.py
-+++ b/chars/process_chars.py
-@@ -26,10 +26,7 @@
- # The fact that you are presently reading this means that you have had
- # knowledge of the CeCILL 2.1 license and that you accept its terms.
- # *****************************************************************************
--"""Process the character references.
--
--This script requires the ``toml`` package to be installed.
--"""
-+"""Process the character references."""
- 
- from __future__ import annotations
- 
-@@ -38,9 +35,9 @@ from dataclasses import dataclass, field
- from logging import getLogger
- from os import makedirs
- from pathlib import Path
-+import tomllib
- from typing import Any, Iterator, Literal
- 
--import toml
- 
- CharacterTableKey = Literal["legacy", "9860"]
- """Type representing a character table."""
-@@ -298,7 +295,8 @@ class CharacterReference:
-         }
- 
-         try:
--            raw_data = toml.load(path)
-+            with open(path, "rb") as f:
-+                raw_data = tomllib.load(f)
-         except ValueError:
-             logger.exception("Could not load the TOML file")
-             raise

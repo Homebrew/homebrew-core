@@ -1,15 +1,15 @@
 class Crun < Formula
   desc "Fast and lightweight fully featured OCI runtime and C library"
   homepage "https://github.com/containers/crun"
-  url "https://github.com/containers/crun/releases/download/1.31/crun-1.31.tar.zst"
-  sha256 "cb76a7951438205466725307e4061da6d1dfdc202bdf675cf209c7037b94002b"
+  url "https://github.com/containers/crun/releases/download/1.32/crun-1.32.tar.zst"
+  sha256 "db19d11654d27631f14d8db79c30eea0fda40f2ed166470a3be22b2650dbf7e9"
   license any_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "5704ce607336f4d3f148a459f1f07a0f8c330239ab888607497e8c51bd4e611b"
-    sha256 cellar: :any, arm64_linux:  "f8a9d708662d31dfb3e0ff95110cd47cb19dbb31972e4d00dcf6d99b496ad5bf"
-    sha256 cellar: :any, x86_64_linux: "757087841988beb70fe3be6f5a6315e45be8c66fc8cb488f5677b2acb7632f76"
+    manifest_sha256 "b0dc379c4a470fb190756878635971c86f5b2451bc130db1872936bedd16ee26"
+    sha256 cellar: :any, arm64_linux:  "7382d31fb7208516ba5cc956ba54ba1694b781915c2e844ac7df7cd1cdc45670"
+    sha256 cellar: :any, x86_64_linux: "f627f95a3646294c2b00895c250b7daa630184c2bd0816f184866ddaed65a766"
   end
 
   head do

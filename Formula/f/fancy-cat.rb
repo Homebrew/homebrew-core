@@ -7,7 +7,7 @@ class FancyCat < Formula
   revision 8
 
   bottle do
-    manifest_sha256 "9215f12b85752def754216e1515f20980fd7da3c1daac3752b13018f4b463492"
+    manifest_sha256 "6532057abd8b39fe4aab2cc10a1116d15b352dd4a73d6a8b5088071fb526d5e3"
     sha256 cellar: :any, arm64_golden_gate: "80b0a5bf5b84b49096f78203219000c11567aa29ac78fe6db13848faba3ba27a"
     sha256 cellar: :any, arm64_tahoe:       "096a5751b097142d9246d2cd2c41bdee6d9eb188d54b7907f1271ee35d6f9924"
     sha256 cellar: :any, arm64_sequoia:     "bb1dc539a126e83ec22fc690efed1b853aabf5fac60bebf2d1efe29bb661016e"

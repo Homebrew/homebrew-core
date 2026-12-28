@@ -21,7 +21,7 @@ class Blastem < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "372372a665aca281107635a08eda0d071bae2e0625fd0eaa2c2c00c15f723684"
+    manifest_sha256 "9dc722e9b9b344799bf94508169921c92ebe358ff5f609fed12ef7f1eea6b3cc"
     sha256 cellar: :any, arm64_golden_gate: "3fcac028c23517ba673cadb558eed9b76392c5f12ec58617bb078c38b0117fde"
     sha256 cellar: :any, arm64_tahoe:       "343a5f53fef1d5472cd06ac4a32460d5f0ff9845dc8bd67ba4b599308757f49a"
     sha256 cellar: :any, arm64_sequoia:     "f14e79f9a97074fd55a2cb1c5f367f43da3681799f443adb2ed4c635d3fde302"
@@ -47,6 +47,8 @@ class Blastem < Formula
     mirror "http://phoenix.owl.de/tags/vasm2_0f.tar.gz"
     sha256 "c84b2de1cbb87831795fe64a85c5d9a7002a766e3a7c30b0a2d7d5e99d878f49"
   end
+
+  deny_network_access!
 
   def install
     resource("vasm").stage do

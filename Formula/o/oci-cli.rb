@@ -3,18 +3,18 @@ class OciCli < Formula
 
   desc "Oracle Cloud Infrastructure CLI"
   homepage "https://docs.cloud.oracle.com/iaas/Content/API/Concepts/cliconcepts.htm"
-  url "https://files.pythonhosted.org/packages/a8/76/ec6dd49c2ad0d818550a2eae229c852c8779c873c835830268ccd9242eae/oci_cli-3.98.0.tar.gz"
-  sha256 "a1bc86571b9a7ab0cd0b5f09759bbb689253fb23a8aa305cc1fd84d757d62c55"
+  url "https://files.pythonhosted.org/packages/89/20/66a607697a5b193c68e33a8e8c2ff99043af9cd0d1b8ea81d7a8220ae676/oci_cli-3.99.1.tar.gz"
+  sha256 "f60a461e553190cb8993f91f6505a7bab51b272705667099ed648c39ab15a417"
   license any_of: ["UPL-1.0", "Apache-2.0"]
   head "https://github.com/oracle/oci-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a7e0ad1dd9b2b2267ccaa9c386ca96a8e5431a7b87772a0773142e25f725b319"
-    sha256 cellar: :any, arm64_golden_gate: "e65ca15f740d9cc8cb30453dea96899f7aaae96594028562df4527962ea170d5"
-    sha256 cellar: :any, arm64_tahoe:       "b3a8a2fc530a0e02e7d6680ff9b3a98262ed2311c2d966ee8963c30ebbef78f4"
-    sha256 cellar: :any, arm64_sequoia:     "e04f61d6feac9ac2b49dbce741244c4455dc6e84715c79888305ca88a79f51cc"
-    sha256 cellar: :any, arm64_linux:       "c44df3a2d2ba5167082110b3d56d6cca02360de3004e5e4ec384e1287b9b860c"
-    sha256 cellar: :any, x86_64_linux:      "f7223689f2895a85990e3078515f7ae3f75e748e01a3fdd12180cd1b396ce663"
+    manifest_sha256 "a6a7a9d40389c30e0fed885b026c1ae6ced89c834da8f724d2d1cc4b945bd5af"
+    sha256 cellar: :any, arm64_golden_gate: "7a221c5704c20e8ee99bfc660cd827c29287109da0d634330a7a1dc4dd0c5f4a"
+    sha256 cellar: :any, arm64_tahoe:       "71f8569f4bf358724524bd1955bb9624226c645be185212801e5d92dce23949a"
+    sha256 cellar: :any, arm64_sequoia:     "9b39864c7de7f8f76fa0d79f8bc4c52d4bece0248bec8231025bff36a5b71226"
+    sha256 cellar: :any, arm64_linux:       "40c16b395e91525907817aa9397fb209995d7a04c617be1aea17af706cc94ef3"
+    sha256 cellar: :any, x86_64_linux:      "4b8252d759f762fca0139dba7f4e45e1891c28e5b420dfd90cb0095c4271af4f"
   end
 
   depends_on "certifi" => :no_linkage
@@ -55,8 +55,8 @@ class OciCli < Formula
   end
 
   resource "circuitbreaker" do
-    url "https://files.pythonhosted.org/packages/c9/8e/aa885632fcc762b236b66f99c129bb7ac2f9768d5c4b52d7ae8cfb766933/circuitbreaker-2.2.0.tar.gz"
-    sha256 "ad5309114688abcf19552c740cffc06808ddb801d73bb88109e33e1454a442e8"
+    url "https://files.pythonhosted.org/packages/99/f4/6aab4f01247a5d4104ae19b85c61d89bf3ac57eb3f0add55f0d498e98a92/circuitbreaker-2.3.0.tar.gz"
+    sha256 "8c5a3f39eea40a52ba09c0a356b8da872b7d71608408c79b66d3c7516632b8c2"
   end
 
   resource "click" do
@@ -75,8 +75,8 @@ class OciCli < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jmespath" do
@@ -85,13 +85,13 @@ class OciCli < Formula
   end
 
   resource "multidict" do
-    url "https://files.pythonhosted.org/packages/7b/6b/29ef8e752f5854dcc267ded0652c475bec99b86f255957a0d4fcad657b18/multidict-7.2.1.tar.gz"
-    sha256 "e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede"
+    url "https://files.pythonhosted.org/packages/92/4d/3739e382b5af9b00f9a28e139931dcdb435e846627799766888ade5ffffa/multidict-7.3.0.tar.gz"
+    sha256 "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
   end
 
   resource "oci" do
-    url "https://files.pythonhosted.org/packages/f3/07/55052be2aa8d5a7349ef816c9f4910838bc9c4609e7bcf3a35635fd94c89/oci-2.194.0.tar.gz"
-    sha256 "309787eb324c24a5ddc35d67e29f116c7b66a7bc91bb6faac94682793e1c5016"
+    url "https://files.pythonhosted.org/packages/46/2c/35dfd28b1c5d57bf9d6cff8d05d2fb6f48b49b56efd9941d71455992f732/oci-2.195.1.tar.gz"
+    sha256 "8d82d5dfc49b909db86fcd38d9b20165d3a14f697a6c4ea99ff3777953fbf209"
   end
 
   resource "prompt-toolkit" do
@@ -155,8 +155,8 @@ class OciCli < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "wcwidth" do

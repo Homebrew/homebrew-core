@@ -1,18 +1,18 @@
 class Cmctl < Formula
   desc "Command-line tool to manage cert-manager"
   homepage "https://cert-manager.io"
-  url "https://github.com/cert-manager/cmctl/archive/refs/tags/v2.6.2.tar.gz"
-  sha256 "5dd1bc9a68e0d3a76776746b4c20b60e44516176b97921dd5d8e71c304726182"
+  url "https://github.com/cert-manager/cmctl/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "b2dca0f342428107b448f5005bc7c914d83a655a533407e3e423c235c962e49b"
   license "Apache-2.0"
   head "https://github.com/cert-manager/cmctl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "47aeddc536e09304d07052633a2f2aafa9cb7b300ab5c939d948b31761d2869f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bb85f23d67cf27f6bdc08a39bff5a237178259c41b3875d678a0b8fd56297c6e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a881921ec3321d24f748ebf90006bc22890261054f1271891f8e2afb9248fe81"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b3ae32507235bd3c48de6e25c9d32efd67a01754d5a8401bf9723021a8192897"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8420e51c988ae22c0fffe39dcee1e993aa66a8f81e6fd05cd6b31134972eda26"
-    sha256 cellar: :any,                 x86_64_linux:      "1b9bfcf48c1ae1944d0d5d94c10a804738c04eb096e07ff85920129e426ad097"
+    manifest_sha256 "4c16ffe3ffb8535ec8bd13590f1009008886319a7eb1d5b969dcaaf77a5a6bac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a9b7fa07dfefb8a59d35ad4970e25bae5abb62bee8ee49a4cd73491e7f5d803f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "234c4698d6fdf575e5d2e92b9badab7ce79d5ea50464176e1aaa1c66508af304"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e09bf2e38b18061297e0ec80ee115067a8671519866eb525818d5764241a35f4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e724190534d383fd19e91fbab89dc272719e91adf00b5b9cd2b2e1999bdd3ada"
+    sha256 cellar: :any,                 x86_64_linux:      "dcf188d27388ca478afae7847d7b411e36ada6090217c8b2e0b7df2b51206ffb"
   end
 
   depends_on "go" => :build

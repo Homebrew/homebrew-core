@@ -1,18 +1,18 @@
 class Autobrr < Formula
   desc "Modern, easy to use download automation for torrents and usenet"
   homepage "https://autobrr.com/"
-  url "https://github.com/autobrr/autobrr/archive/refs/tags/v1.92.0.tar.gz"
-  sha256 "79b7e53b064e619c60a7cf40a1d99a92a711378f1f53321a06909127902d8f02"
+  url "https://github.com/autobrr/autobrr/archive/refs/tags/v1.94.0.tar.gz"
+  sha256 "9b28b037ad05505d626c534048c252d6e85edb0d1513d425e129e74d851fb05d"
   license "GPL-2.0-or-later"
   head "https://github.com/autobrr/autobrr.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "22b0092ef7dcb256d8caac76821611c8e8419f51f29a0df3e19f8795f3f39cf7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf06a694caa3a5fe01460de1eca4ae61cea112bc0e2696211eee0ab3cdd83d37"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4185149804bbcb16f856eff1291d6ab8c643c4a004611634f07561ae21845388"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4013028f1cc4e4eb097f3a433929a8ad7d81a1919954216ba54e53c624ef5429"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "18fac9d6f7db8d14cf7b8323b08bca93951447d471c10b667f74c10d4213cda4"
-    sha256 cellar: :any,                 x86_64_linux:      "2a05f053e6568af1b64bdb67f0f93fff3d4e38858bdd5977eb1e7228740771d6"
+    manifest_sha256 "6109b4a4bf509f7f6f3581f8f18a912af1dd48249db8e2170b7cebf007bbd5bf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a832d1756beeff2fda213be775ee2813ab900c04ae95902d4bb9ddf4efaecda3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "08cf86933d74159008756dec5231e1dd0a7db130ad30c8d03ffc180291dfcb23"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "494fe09e0c2198d7d8cca9f2b9d485924f5a93ce7cec9b96ba85ed230f876fe8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "22e446707c469e9446167c6408d5ba7ff4b78fc2cbdb1a30719b5d3646947d06"
+    sha256 cellar: :any,                 x86_64_linux:      "927c820fee49a8bc7dd94e38e4e4b654327cb86eb940c330346c577cdce5878b"
   end
 
   depends_on "go" => :build

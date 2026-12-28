@@ -11,7 +11,7 @@ class Mpdscribble < Formula
   end
 
   bottle do
-    manifest_sha256 "1fb4e82b6ab89f487029e3a7021231082a8060a4cdb1bdabe7a4e76645a3a614"
+    manifest_sha256 "7d4a22df139038ff363de50ffbacd8084089daf93afa8fbc33e02d44c71b2ae2"
     sha256               arm64_golden_gate: "88b7c10829cca702da48be5d53b7c4b1de3d7a7accd2c8a86079f3f31897463a"
     sha256               arm64_tahoe:       "f5d513fbced330897a6071269a3274af9e0ac4f1489e1a48094ab7c68441f5e2"
     sha256               arm64_sequoia:     "f77fe7d7a5a0b821956e2f530a99c27678a7cee78e76a0985f59615ae27837bd"

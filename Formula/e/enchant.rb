@@ -1,19 +1,18 @@
 class Enchant < Formula
   desc "Spellchecker wrapping library"
   homepage "https://rrthomas.github.io/enchant/"
-  url "https://github.com/rrthomas/enchant/releases/download/v2.8.21/enchant-2.8.21.tar.gz"
-  sha256 "dd2a762697c463148a8f59867089a5ebf2dd1449d869f93764b76c12bcf8acc0"
+  url "https://github.com/rrthomas/enchant/releases/download/v2.8.22/enchant-2.8.22.tar.gz"
+  sha256 "f3e79415f72d9a164093fda774f38744549ce7ce8203e644e3034d858204b32d"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "ebf945f9da9f5495586d6f78b507120321958da602e37020c00a9175a0f28a64"
-    sha256 arm64_golden_gate: "4a05ca0f4c6277b2bb848c309dfbc183c3da09fc864978d1523a0831c518e941"
-    sha256 arm64_tahoe:       "711d4da9d53879ffb4d7209d0b1fcf2cacb8bdb2188c1747418f54493b9e2261"
-    sha256 arm64_sequoia:     "4143cacbcb438b7f102d5475502939acb61cd6c32dfd284f03eeee52c7b979da"
-    sha256 arm64_sonoma:      "bb0d18968e03f6c777d4d71750c4835b511d5c74814919513bcecba4a37ec6da"
-    sha256 arm64_linux:       "3605e95cb693d2ac0a1668a80f2352db7535dc2d451ff8c033bd3f9015c87664"
-    sha256 x86_64_linux:      "9c520607593d537244cc3ff84475974229ceb430de8d5ad6f6decbbfc80ece56"
+    manifest_sha256 "82b5ec6a411e57409ccf680050ec25acb7af601cc172340729a2d7ce9d4c56cd"
+    sha256 arm64_golden_gate: "d9a7e9bcbc44a6acf80a485d7682644e6d53af96845085ee1ae56eec0c6a19ca"
+    sha256 arm64_tahoe:       "cba90969ccb5916ed09d2965ffaf421c8a2fdbe8cfb270457696a7dbf34d3947"
+    sha256 arm64_sequoia:     "fa38def77500668291ad3fe9d5f5c064460029e35efd927b6583a98c406cc094"
+    sha256 arm64_linux:       "72cc8bc21a46780ada5b8bdcf1622de0b7021e4850f80c62ec789a425cfddd32"
+    sha256 x86_64_linux:      "fa3a316739f159da30e124400277851db5e2b8585049234da460b72a9705baa8"
   end
 
   depends_on "pkgconf" => :build

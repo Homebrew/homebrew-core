@@ -10,7 +10,7 @@ class OscCli < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "a8f97c16402db0a759fbc97956ddc968a2cc5fe18bd41390b857e3dcfa01abae"
+    manifest_sha256 "111f871553f62b0c245cb2daffde6fecd85256a782e1b2ae1dae4730b1f59fee"
     sha256 cellar: :any_skip_relocation, all: "c302da506def984034f833df3da284ebdfcf8ada9fcfe34569efc142ca3a3b2b"
   end
 
@@ -71,6 +71,8 @@ class OscCli < Formula
     url "https://files.pythonhosted.org/packages/19/70/80f3b7c10d2630aa66414bf23d210386700aa390547278c789afa994fd7e/xmltodict-1.0.4.tar.gz"
     sha256 "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

@@ -86,6 +86,8 @@ class Shodan < Formula
     resolves "https://github.com/achillean/shodan-python/pull/209"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

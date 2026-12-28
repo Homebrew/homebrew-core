@@ -1,18 +1,18 @@
 class Skip < Formula
   desc "Tool for building Swift apps for Android"
   homepage "https://skip.dev"
-  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.25.tar.gz"
-  sha256 "20c205d1b39ee0947e459515da616dcd525992909c9f8dab02ecc385ec99089b"
+  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.29.tar.gz"
+  sha256 "5d7d2e2550cce1e35525b9d0c2189fb318d1e7db4a4f167735ccb963bbc78d24"
   license "Apache-2.0" => { with: "Swift-exception" }
   head "https://github.com/skiptools/skip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1ca16f6ff5a00a952d1bf9c80e38ae33f7851333ee5909b64a8a0eab8a4497b2"
-    sha256 arm64_golden_gate: "02e8517c52a9908319bde7e746531cab8ab4ef96cae1803151968658df34eb75"
-    sha256 arm64_tahoe:       "ffd218487e0c7a337e59ae23e5afd5718d0a7140efd31277821a7e1c739d2a0d"
-    sha256 arm64_sequoia:     "d99e96e6c76866b318ecef4e2a6c884253b6f9dcd0497e4c5f441ac2f959e854"
-    sha256 arm64_linux:       "ba68aa7b29d44d5e7d8cc8ae259bc74907c1d2540889716966c79ffbfc9518e5"
-    sha256 x86_64_linux:      "4da45c8a1b47cd3506ca115b3c745ea03c4226a664db7283c7210eab46003256"
+    manifest_sha256 "b3663678ea2b28c4b415af9ccf8e092881f35aa59bb4ee3617151e16cc27269e"
+    sha256 arm64_golden_gate: "4c13e34b0068896b3544ca3edbe2d729d27b7cfa1e93d7ba0d7f452b14303ffc"
+    sha256 arm64_tahoe:       "98dd16c8e84321797e4450902a53b3c370171361ed68a07545f6a2aa596f537e"
+    sha256 arm64_sequoia:     "3cf770ca3d5f563e73ca5e32c0b5a5008dd0b3b80e7c9c0a283319dbcad000a2"
+    sha256 arm64_linux:       "3dc067d262f1f4b60cd0ec11ced40b97b01372f1221af9f0eaa7cea075a71c7f"
+    sha256 x86_64_linux:      "f8634ab2d8f9d2c1afa2d43356c790ed7e38637e5332a9c1d0c9851834a1e4eb"
   end
 
   depends_on "gradle"
@@ -41,11 +41,9 @@ class Skip < Formula
   end
 
   def install
-    # FIXME: need to update brew as Swift 6.4.0+ doesn't use ld shim anymore
-    if OS.linux?
-      args = ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
-             ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
-    end
+    # Swift Build bypasses our compiler and linker shims, so use the native build system.
+    args = %w[--build-system native]
+    args += %w[--static-swift-stdlib -Xswiftc -use-ld=ld] if OS.linux?
 
     system "swift", "build", "--package-path", "skipstone", "--product", "SkipRunner", *args, *std_swift_args
     bin.install "skipstone/.build/release/SkipRunner" => "skip"

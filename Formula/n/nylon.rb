@@ -11,7 +11,7 @@ class Nylon < Formula
   end
 
   bottle do
-    manifest_sha256 "50ac4b8a5ebdbdc653e43c4cf5c62b3a6f31318504f59581d5b16e93ad4df8ad"
+    manifest_sha256 "632a1fc381bf7f9d0d096f43ee684ca01c04c0c68679203d8154769929043e56"
     sha256 cellar: :any,                 arm64_golden_gate: "bbb22898cbebf977809702ea6b2fceccf971df7c316cb9479d9b28bb63d3b524"
     sha256 cellar: :any,                 arm64_tahoe:       "fc061e1bd83501bfd964f4d38d83a650157e2c4933843c8b0423fa70c6f97732"
     sha256 cellar: :any,                 arm64_sequoia:     "9d68b83a58d01d235ccc302690fddd22413603e42beae2b8b909eaca8caab83b"

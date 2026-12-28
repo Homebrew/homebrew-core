@@ -1,19 +1,19 @@
 class Usage < Formula
   desc "Tool for working with usage-spec CLIs"
   homepage "https://usage.jdx.dev/"
-  url "https://github.com/jdx/usage/archive/refs/tags/v7.6.0.tar.gz"
-  sha256 "df408e5e904475af2f0bc83f535bf5ebf042a47af4faab2372bf2da928201371"
+  url "https://github.com/jdx/usage/archive/refs/tags/v7.8.0.tar.gz"
+  sha256 "e254be10e24f10ba9b34540a967fc12955e831a0908653b7ea9502d54de0d959"
   license "MIT"
   compatibility_version 1
   head "https://github.com/jdx/usage.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c2893b3905aedc8b69d22fdf969bc25a73c1cd265db08eee2db5d1d064ba7dcf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "060a6226e6b076c9de9b58a7289db4669a13399d1e5f4a48e0503a264e2e713a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3e762a1e661b461fcedee999dcb79c1133f19f476be7260e12640aa509dfc91"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1777457f5f461667f43192643b1ea9ab6ef5f8a27b9710cb5ebe9441f621b114"
-    sha256 cellar: :any,                 arm64_linux:       "f1ce79cca5c7483a820040406ffdd808311c25429546b1cdc95072bbdc337450"
-    sha256 cellar: :any,                 x86_64_linux:      "54ca05d522ed25292304a42760d756179d17015391bbf48f491fe8dc6fa180d6"
+    manifest_sha256 "20bde922eecba5c74b06a903afe00b8a5d36030533b58f81bee9b53ba65991a0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c334789986e8eab9f7da0774a95fefeb146977d8440a60f89e03a1276d4d318"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad7cb753d2c0df56673b523e8f058275caf41d3c0e3991f49b04fb2b1260bed0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7f48708fc4b9f80e3288bd3b09fc3456ccdba2aeeb288688cd70f16edde7ef1"
+    sha256 cellar: :any,                 arm64_linux:       "b6a0ac18bbc5e318af6d03e2f69d5b4e0d5105b9737c54520b0fe6e9597f9798"
+    sha256 cellar: :any,                 x86_64_linux:      "43d8f50ef86c05940ba0a5e7c5d8368cba66c165812cc703a872d052c6339b21"
   end
 
   depends_on "rust" => :build

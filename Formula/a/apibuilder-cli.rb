@@ -6,7 +6,7 @@ class ApibuilderCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "6d133a195d5ae8d568279f98bd9fa093057c9f8005363e6251e41a756e275d15"
+    manifest_sha256 "12034a6e02215255e9412168e0b57624a3702921963970804d2aad6d03dce70f"
     sha256 cellar: :any_skip_relocation, all: "37089a9067afbb17f49925411efa1abfb9c00773976eeabe881562bb9b249084"
   end
 

@@ -10,7 +10,7 @@ class Epr < Formula
 
   bottle do
     rebuild 8
-    manifest_sha256 "27d4ae676d7d1ad04bf550c3757d258f28a469251ac03a330f2b74c7ebc5a8d8"
+    manifest_sha256 "8b60a15b84511b02b318ec8df8c15024fc9124f658c0ddc22469ca0b2737d729"
     sha256 cellar: :any_skip_relocation, all: "f51b3a6546519f864f1fa41ad5844033bcf1f41cb84a22a020555cb7644e8a9e"
   end
 

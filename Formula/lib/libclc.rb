@@ -1,8 +1,8 @@
 class Libclc < Formula
   desc "Implementation of the library requirements of the OpenCL C programming language"
   homepage "https://libclc.llvm.org/"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
-  sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+  sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Libclc < Formula
   end
 
   bottle do
-    manifest_sha256 "1518238350868eb4ad39ed2a267472fe43e23fe177eb9e43c7125ab52a641b5f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a99b43c2336a08fe71dfdb983c3b971df1ed5c446bd2129df9d846894e8e395"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a99b43c2336a08fe71dfdb983c3b971df1ed5c446bd2129df9d846894e8e395"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b83aca2d0b24f871ea69eb25c1fdc07d1c4049cb7b258799cc8f902219022857"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c5ecfaede19dae8580bd3967452edb51128409df9935d0b2458ee09e542e7651"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dee291eaaf34e6dcf4452644f27c349eb6119c40fb7d2a2cdd718a5e86392992"
+    manifest_sha256 "20d11e3bdc5bc87fe5b72dae4b0f9c6bad22bc0ec068870e4865a4753eacc5f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0378e6f578174ca6025c41e04b15961aafe01e3a5f3669ccfb9be91c114050ae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0378e6f578174ca6025c41e04b15961aafe01e3a5f3669ccfb9be91c114050ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64386e1408fd33a9aa5d4e01d0ea79d31d109efcff04e0a3561f4ca78b64c23e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "87cc66eb5a75bc3723554adbca8d4bf93d70744f102e74cfe670b80d0f339040"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "664e82f71ec9ba42247f19e290a7139a52d270562fc7784e1cc16f7b22bf187f"
   end
 
   depends_on "cmake" => :build

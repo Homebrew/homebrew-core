@@ -1,8 +1,8 @@
 class Memcached < Formula
   desc "High performance, distributed memory object caching system"
   homepage "https://memcached.org/"
-  url "https://www.memcached.org/files/memcached-1.6.46.tar.gz"
-  sha256 "a2a91689bfef6b773d7c7d4ddeaf9ceaf6b765e496fe62126db04c5251d0c33e"
+  url "https://www.memcached.org/files/memcached-1.6.47.tar.gz"
+  sha256 "1a8ecf423b528147f8fb7a1ef36228e09e705ca58f8f8aa2efc09e7d43b5b13e"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Memcached < Formula
   end
 
   bottle do
-    manifest_sha256 "7618a232614f235160f7c5aa9456edae8c3e27a6f78741859117353d5118cb7f"
-    sha256 cellar: :any, arm64_golden_gate: "a891294e9915a060510cf9c68b5ee1a80acf0f82497ce6b37e6720aea0dba174"
-    sha256 cellar: :any, arm64_tahoe:       "aceb92e0e428380a13d240ac74a837fd8267cfc93936a9482798688ddfd82309"
-    sha256 cellar: :any, arm64_sequoia:     "0b40610fa5317580c3ba93928fbe59bf3c3e03a8cc01f0321795b0eb93aeefe0"
-    sha256 cellar: :any, arm64_linux:       "4fc96969479d5438c343c3635d81a168430110244e0118593f2ae9e2a9b22bed"
-    sha256 cellar: :any, x86_64_linux:      "69b2c7627da8734d527a78ab5afdf3fb3acbf964e70d8940a71bcf470786e3b6"
+    manifest_sha256 "92d44723e8f8663faf9ad0970fe7cec026a17c42a8d43afdb0545ea74324fd9d"
+    sha256 cellar: :any, arm64_golden_gate: "f28df70f49564383b0507be2233b0e3b121c4b4d20e68ba87c5e8164f89e67ff"
+    sha256 cellar: :any, arm64_tahoe:       "f192e3a1be6a65e237ca352f8c1325d01ea91fd1360f9e87e2eb8623644067d3"
+    sha256 cellar: :any, arm64_sequoia:     "885e7ba71a79eefede1c4af1e517de57a17858fc1c912c8259dd3a9a06aa4f7b"
+    sha256 cellar: :any, arm64_linux:       "52d75e07611b9a7eb2daa84cf34e52ef9d055d99930cfdec780f204195ad54e1"
+    sha256 cellar: :any, x86_64_linux:      "e0dd3c7ae448e80be54b781d89a19ab7e2cd07d47c7fc03fee86326d4814f776"
   end
 
   head do

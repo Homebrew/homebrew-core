@@ -12,7 +12,7 @@ class Remind < Formula
   end
 
   bottle do
-    manifest_sha256 "d2fa3273cbe0b7977f9a4f31df9c098c5ee92e311f7195163423a512ba92ff03"
+    manifest_sha256 "f6efdc647dbecdedfad2adb9f08b66c0dd8630e5a17fe38038e765eca7b91065"
     sha256 arm64_golden_gate: "dcd529dbb430daec0458e58a7b3eefac4b7360c98a0530ae5de9678f50be55ad"
     sha256 arm64_tahoe:       "d5b3b03b0e779208ed5d16d99ad351f7279859cf7b15dd90bc2f2dc792d593c1"
     sha256 arm64_sequoia:     "0f277fcbcd84f4e1b5d91834b72c6ba8727cdbc56f0abb1883e9bb8374dda876"

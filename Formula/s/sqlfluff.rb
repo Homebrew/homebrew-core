@@ -3,19 +3,20 @@ class Sqlfluff < Formula
 
   desc "SQL linter and auto-formatter for Humans"
   homepage "https://docs.sqlfluff.com/"
-  url "https://files.pythonhosted.org/packages/77/b7/b25e6d46d0d5df83f0d0a456d8df59cc299ece4c4a1aa6d9633037fc3e71/sqlfluff-4.6.0.tar.gz"
-  sha256 "a5531db24eed69908a1137e292bebad746c9cd63815c93ce7d90bfd293caa569"
+  url "https://files.pythonhosted.org/packages/b1/66/9745656de9d2dbdd6aec3e8838510f2095d4c9a4280f211dd5f6c5da1206/sqlfluff-4.6.1.tar.gz"
+  sha256 "ef6a3021487ccb0827278bc97fb32afe953a2e275e3ad23ff42cdd0648aa798e"
   license "MIT"
 
   bottle do
-    manifest_sha256 "63d2fe704f552a861e99f607746c590dbcef9e9fdc70bcc184b2cf25c5ae394b"
-    sha256 cellar: :any, arm64_golden_gate: "9b90189f1853e75cd42b3e6ce6f364542ad6daea1c72baf011c0587c7a5ddd36"
-    sha256 cellar: :any, arm64_tahoe:       "da0f72de4abff28d01a480d3efbf376fe8f855b3b4a31fa1a9753fdceb94922b"
-    sha256 cellar: :any, arm64_sequoia:     "146432529293ef046c121850a5a754e3c85cdf405a9fb0f9c89e55bf64ed0167"
-    sha256 cellar: :any, arm64_linux:       "672ba1fc7543f508c24fa3fac1f95396771b9ba336e4b48656a8ccb5be3349fe"
-    sha256 cellar: :any, x86_64_linux:      "cd984a5afc4089b981f4a12019b1bd3b2b6408e51a3f4e6dfd38520ebd207dfc"
+    manifest_sha256 "caf7efd5cd16cb719f0a9dc65593b70cc0c0fbcc70bf529e558a98b897893b94"
+    sha256 cellar: :any, arm64_golden_gate: "91635d69bd8635c7ce4bf7cf9c32a33a92c48f3d951ab99dc22bfa530b5b568f"
+    sha256 cellar: :any, arm64_tahoe:       "4ad2aec885eefa67d70e7646f31749b3c66a3c02f1ed044826665107f157e130"
+    sha256 cellar: :any, arm64_sequoia:     "686dc5bbc88cf0f5b2a6e4386955b249be6d18cee34952b4dab137e0dccea30f"
+    sha256 cellar: :any, arm64_linux:       "bf1449a88feb9efc01f50273717593e791db94d6c4779d3ad87629e3644d71dc"
+    sha256 cellar: :any, x86_64_linux:      "17d117193aaedb972053f6381a50ba46506b354a88ecd42282b47b8fde90ca1a"
   end
 
+  depends_on "rust" => :build # for platformdirs
   depends_on "libyaml"
   depends_on "python@3.15"
 
@@ -35,8 +36,8 @@ class Sqlfluff < Formula
   end
 
   resource "diff-cover" do
-    url "https://files.pythonhosted.org/packages/9c/53/0d9121d7c69d7acf6d3ef799b40b341e1e0cab6e1e65b5b2e3b724093355/diff_cover-11.0.5.tar.gz"
-    sha256 "96713fb087a714c33c9a94ae8821cab3954b45b630e64fb39cca916c73b6da99"
+    url "https://files.pythonhosted.org/packages/bb/7c/2eacf48c132ca9a11e3186aaedc9d70b62b8abab4b9e911f7d57d74e5000/diff_cover-12.0.0.tar.gz"
+    sha256 "2781d647f53f05745fda6e429de4de8d4c21acac423daa9914c94b564f5d4b83"
   end
 
   resource "jinja2" do
@@ -55,8 +56,8 @@ class Sqlfluff < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
+    sha256 "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
   end
 
   resource "pluggy" do
@@ -70,13 +71,13 @@ class Sqlfluff < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/a3/50/bb8d8b1a075eaa627f45adea2e24d3b353fb1f0905914617daa742e68b15/regex-2026.12.2.tar.gz"
-    sha256 "1d7cb427e5d86beb77bfa298a648f6079a31b261baec467b15b134b33c31fed1"
+    url "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz"
+    sha256 "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
   end
 
   resource "tblib" do
@@ -85,9 +86,11 @@ class Sqlfluff < Formula
   end
 
   resource "tqdm" do
-    url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
-    sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+    url "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz"
+    sha256 "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -1,14 +1,14 @@
 class SpiceServer < Formula
   desc "Implements the server side of the SPICE protocol"
   homepage "https://www.spice-space.org/"
-  url "https://gitlab.freedesktop.org/-/project/62/uploads/54a0f9f5d1840e1ad8060cb560f3dde6/spice-0.16.0.tar.bz2"
+  url "https://www.spice-space.org/download/releases/spice-server/spice-0.16.0.tar.bz2"
   sha256 "0a6ec9528f05371261bbb2d46ff35e7b5c45ff89bb975a99af95a5f20ff4717d"
   license "LGPL-2.1-or-later"
   revision 2
   head "https://gitlab.freedesktop.org/spice/spice.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a746a973534b20496118be51eb95ecb558590dea11b7865972324d5f34f44e59"
+    manifest_sha256 "100c6c571081999174c728eab6e0614deacb5f96dc1bcc105c6cfb9e873de392"
     sha256 cellar: :any, arm64_golden_gate: "ee519d2b1a6707336149094a3c67985f2645c917af937939db333cd21a3b9c1e"
     sha256 cellar: :any, arm64_tahoe:       "208555b9383d1016fde6343e6b92d2b5ca89928b7d743675198f921566cebc43"
     sha256 cellar: :any, arm64_sequoia:     "853367dd10048ed383c9a3544996ff80d40988f19d5312de43d60d628fa3eaac"

@@ -7,7 +7,7 @@ class Swiftgen < Formula
   head "https://github.com/SwiftGen/SwiftGen.git", branch: "stable"
 
   bottle do
-    manifest_sha256 "2f5f7a9760f7c825f94403ab3ebcb2d4319ae96da54bcf5eb350eb232f748323"
+    manifest_sha256 "8cabc7f3dce9de168b8628efc95ac86b33979590f32f126d404251bce39af86b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b8ac1ee13c3bf7f9ebc968623099acb20f60f3d7df77534b435ea904cde667ef"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "001dc72c675528810114e961f7a9d743504ab3fd58c50e5be6363fcb76c91382"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "49cf0b56d500cf87acc05ca32f5007b750469c865253bd6b070dffcd309d8065"

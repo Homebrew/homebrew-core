@@ -6,7 +6,7 @@ class Libjuice < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "df71c2ca4aae9f465ba44f80515d00f65946726b2a02fc591d687f9b6fe4a29b"
+    manifest_sha256 "d11f14c00f9c7592b8bd2457c56ca3d4c7aeef863bf4cd24356fd431843e1a97"
     sha256 cellar: :any, arm64_golden_gate: "e47e5dab628f0d54965ebfd36cba37d0c801e5bd06641ca0cdca46be66170410"
     sha256 cellar: :any, arm64_tahoe:       "f100210f6f2731daaf987cd70218cd3f9fa25588cd503df4b3e7f27f264890ab"
     sha256 cellar: :any, arm64_sequoia:     "37ecdab16d2eda045c6e8b06ac3ddc257dd1491ed39eb029291cb0ddbaf20c81"

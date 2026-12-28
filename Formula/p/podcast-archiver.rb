@@ -10,7 +10,7 @@ class PodcastArchiver < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "afb6706ba3bc605aea5f10d26f0ff46ccff8162cc8a4701528770a67408fee09"
+    manifest_sha256 "f5599f5bcf0cd4c6236841bf88f44e096de9459e9e4597a6b362e91c4c4a605f"
     sha256 cellar: :any, arm64_golden_gate: "cb6670a5f31144a87b8d238088c4fea63af575033b4d927df6bf097a15ce8d59"
     sha256 cellar: :any, arm64_tahoe:       "e921a000eb6ef0a3a51a599bb4393102df068532374922ffa315d06c264ebcb3"
     sha256 cellar: :any, arm64_sequoia:     "e3a72c30c104860a7268e003d8432cfd281f1151f03950b25f29ac9422707b6c"
@@ -109,6 +109,8 @@ class PodcastArchiver < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

@@ -2,8 +2,8 @@ class Glab < Formula
   desc "Open-source GitLab command-line tool"
   homepage "https://gitlab.com/gitlab-org/cli"
   url "https://gitlab.com/gitlab-org/cli.git",
-    tag:      "v1.138.0",
-    revision: "5babdc6deb03fa7233f6ca7a59f3f1219d969de7"
+    tag:      "v1.141.0",
+    revision: "891223a45848a277aa6baec87b1dfaa1a336a5c3"
   license "MIT"
   compatibility_version 1
   head "https://gitlab.com/gitlab-org/cli.git", branch: "main"
@@ -11,12 +11,12 @@ class Glab < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "906fd916693e06c2df2a0f10e721d6a764e5e066290f7055300565289e79527c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b738eee44c75109103689e19de5b18c1b4630185f57f38ebe3953aef82b3756"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b738eee44c75109103689e19de5b18c1b4630185f57f38ebe3953aef82b3756"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6b738eee44c75109103689e19de5b18c1b4630185f57f38ebe3953aef82b3756"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d17aa1be8979f5a5b1fcba6d8037316f9d31b4e971c8eda53bd08207d71f82e3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "43a8eec73b11a3fc0aa1a2c25f3f9e4d705d35c551321e4a3d85e75735449abf"
+    manifest_sha256 "73ce51e5532254b16d63b34f939ebff9e5831bf359aa3d2b4c571de49aeddc05"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ae4c7b5bf508343923485b0c38386221a1baf551aa9bffa0432738912887c72d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae4c7b5bf508343923485b0c38386221a1baf551aa9bffa0432738912887c72d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae4c7b5bf508343923485b0c38386221a1baf551aa9bffa0432738912887c72d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4bc01c3d5d82192003f6a5d34924f7dc05ccb5b62f744cd96d046779745c4b0b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0d3903e4df24de9951d3cd4836b0b47bad249c67773f8cfd1807741e0ac6210f"
   end
 
   depends_on "go" => :build
@@ -33,6 +33,9 @@ class Glab < Formula
     system "make"
     bin.install "bin/glab"
     generate_completions_from_executable(bin/"glab", "completion", "--shell")
+
+    system "make", "manpage"
+    man1.install buildpath.glob("share/man/man1/*.1")
   end
 
   test do

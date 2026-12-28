@@ -1,18 +1,18 @@
 class BoshCli < Formula
   desc "Cloud Foundry BOSH CLI v2"
   homepage "https://bosh.io/docs/cli-v2/"
-  url "https://github.com/cloudfoundry/bosh-cli/archive/refs/tags/v7.11.4.tar.gz"
-  sha256 "356ea1081203ed59a1bd92e76c393780fdb84e3eb2eb2a00d2978e6650117bd5"
+  url "https://github.com/cloudfoundry/bosh-cli/archive/refs/tags/v7.11.5.tar.gz"
+  sha256 "f8debea31845aafdc9046e6e39bb97281e41c80edb8a7a1ff7d2b8c30c84c677"
   license "Apache-2.0"
   head "https://github.com/cloudfoundry/bosh-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fea6925f82814265d057140419223a9544a0bad201fa8af75cf32d5a41652aaa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21801b0f6b0600a62365537bf971474e209399716476814d2a97481f641fc295"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21801b0f6b0600a62365537bf971474e209399716476814d2a97481f641fc295"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21801b0f6b0600a62365537bf971474e209399716476814d2a97481f641fc295"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a1918381d56cc61452a280ad9e9289c20383e57b2ab06bdd219e81c090d6f8b"
-    sha256 cellar: :any,                 x86_64_linux:      "9a5235f4de6a8c24f7eb2277031604c6b7c8eb8ada1bef356bd19a36502de63d"
+    manifest_sha256 "3abdf62b2059e67fdd546b461da761c94ebe884bddc3da9f759b3807903ee29f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a81649624c013c5b249ca05cfd9b4e2730095d953a3f7cea34336d13817ff92"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a81649624c013c5b249ca05cfd9b4e2730095d953a3f7cea34336d13817ff92"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a81649624c013c5b249ca05cfd9b4e2730095d953a3f7cea34336d13817ff92"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3e2a19d79b93344489899904ebf74cc9f99aa9521dc6099a15a5ec95b8be2477"
+    sha256 cellar: :any,                 x86_64_linux:      "48a458c84d427414e4e2cec8d7d93f2c173d871cfba69cd0bfe7c882fe8b712f"
   end
 
   depends_on "go" => :build

@@ -10,7 +10,7 @@ class Subliminal < Formula
   head "https://github.com/Diaoul/subliminal.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5dedec0c0e09498025dfe0116ac65c349d50cefed493355b9ad6408a4a3727f6"
+    manifest_sha256 "c94de81ab1f73547cfd55bde4e7c5e89532aac03a4c2e92697fb1976629a7034"
     sha256 cellar: :any, arm64_golden_gate: "2af3c6b51f82c7883a7c218508df84588985bbca5102448649611eafcd69552e"
     sha256 cellar: :any, arm64_tahoe:       "8bf8d142673c56e127634bca677de74a19025971059b942308ee49a386d96e13"
     sha256 cellar: :any, arm64_sequoia:     "0adba070bd5a8fb13e76a3fd1ce4c3077f2c1a2386ce9bc24a07c0413e5ba340"
@@ -164,6 +164,8 @@ class Subliminal < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

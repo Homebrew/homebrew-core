@@ -1,21 +1,19 @@
 class Alembic < Formula
   desc "Open computer graphics interchange framework"
   homepage "http://www.alembic.io/"
-  url "https://github.com/alembic/alembic/archive/refs/tags/1.8.12.tar.gz"
-  sha256 "b6d916c40446e8c502c84273092ab3d98f3f7f6094f8a2b8203d23e2f1d2a4a0"
+  url "https://github.com/alembic/alembic/archive/refs/tags/1.8.13.tar.gz"
+  sha256 "cbef011ec3db5f5a003bde073660a34f245178a235d2c459d1bc302c1553eea7"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/alembic/alembic.git", branch: "master"
 
   bottle do
-    manifest_sha256 "31e4d083fa0d483cfbec5d91d393c596a5fcd5f97a919834b3758f631afcaf42"
-    sha256 cellar: :any, arm64_golden_gate: "1f4df70016b22459c8b58050c819b505115141faeee4a8444521bc009f92e62a"
-    sha256 cellar: :any, arm64_tahoe:       "f05ae0d574d293c26b7f1d89c629caa455bc08bd0ab0370afb05fd18090b0efd"
-    sha256 cellar: :any, arm64_sequoia:     "475655b088a913e34b1febc61cc910ccc272bc226350e386d9d6647ab5bb4671"
-    sha256 cellar: :any, arm64_sonoma:      "7600bde69829c734a2e00769a6991c5d8b5d07c545dc850f9e729b81bc264c7c"
-    sha256 cellar: :any, sonoma:            "4020585258e85ebfdfa504d0dda096267a905cde59542c66563d3784dda11161"
-    sha256 cellar: :any, arm64_linux:       "337be169d245808a04ecb62213a65c69bff77d30028288bbad9a7ae73b410ce5"
-    sha256 cellar: :any, x86_64_linux:      "a5ad262b2967ec1aae15475918d316d6e88825f69f8e579499ca6d2b6083e180"
+    manifest_sha256 "87642032a514c29fa77d30aea99062d21030aa74946a50218b0253968fa80c3e"
+    sha256 cellar: :any, arm64_golden_gate: "ee4fb64d24d601a5a2f390b5c31b9a404a3717bda15bd0208350c2077e1600d4"
+    sha256 cellar: :any, arm64_tahoe:       "641052e0d11850cc7ffe3df3458ad869c7e58524ff92ed2ef559a6d9c4b04ed8"
+    sha256 cellar: :any, arm64_sequoia:     "45c8ca824a74bfa72b879fe761a9171e36dafadd6f11bd55fa9c647b54607afc"
+    sha256 cellar: :any, arm64_linux:       "04e7621a746fe4ed2832853584c0575d18159e80c023b3a3c8fa2e23684ad6e7"
+    sha256 cellar: :any, x86_64_linux:      "84feed171b4a62682b71234829398a1902cba9de857243a5ce7ed2d4a78865c0"
   end
 
   depends_on "cmake" => :build

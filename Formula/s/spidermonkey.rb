@@ -6,7 +6,7 @@ class Spidermonkey < Formula
   sha256 "ddfc6ee6a3c1ee1af70630a09e1273325dfaec3de3ee42dd56e0c5397b04fd56"
   license "MPL-2.0"
   compatibility_version 1
-  head "https://hg.mozilla.org/mozilla-central", using: :hg
+  head "https://github.com/mozilla-firefox/firefox.git", branch: "main"
 
   # Spidermonkey versions use the same versions as Firefox, so we simply check
   # Firefox ESR release versions.
@@ -73,6 +73,8 @@ class Spidermonkey < Formula
     resolves "https://bugzilla.mozilla.org/show_bug.cgi?id=1973994"
   end
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
     ENV.O3 if DevelopmentTools.clang_build_version >= 1500 # lld doesn't support -Os
@@ -115,12 +117,18 @@ class Spidermonkey < Formula
 
     rm(lib/"libjs_static.ajs")
 
+    js = if build.stable?
+      "js#{version.major}"
+    else
+      bin.children(false).grep(/^js\d+$/).first
+    end
+
     # Add an unversioned `js` to be used by dependents like `jsawk` & `plowshare`
-    bin.install_symlink "js#{version.major}" => "js"
+    bin.install_symlink js => "js" unless versioned_formula?
 
     # Avoid writing nspr's versioned Cellar path in js*-config
     nspr_prefix = formula_opt_prefix("nspr")
-    inreplace bin/"js#{version.major}-config", nspr_prefix.realpath, nspr_prefix
+    inreplace bin/"#{js}-config", nspr_prefix.realpath, nspr_prefix
   end
 
   test do

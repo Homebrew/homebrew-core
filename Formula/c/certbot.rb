@@ -3,18 +3,18 @@ class Certbot < Formula
 
   desc "Tool to obtain certs from Let's Encrypt and autoenable HTTPS"
   homepage "https://certbot.eff.org/"
-  url "https://files.pythonhosted.org/packages/97/9d/98c4801e594b68a34f4604093ee9a16b0122aa137117c85b4cc6da43adba/certbot-5.11.0.tar.gz"
-  sha256 "c18e66171a8a0c2c7d8b4a48d25657c0c6e3df7d5924a3ecf2216ebe61408bd2"
+  url "https://files.pythonhosted.org/packages/70/97/ee9e9f49116bc8aa45c9360e92ebda74579308159941c08a05cc8da40689/certbot-5.12.1.tar.gz"
+  sha256 "d67de28e1016ccdcd050d5fda8e95718d5692db6171509936dcd01e10ee83693"
   license "Apache-2.0"
   head "https://github.com/certbot/certbot.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3798ff39799a054cf41450adb55b1476e6f3eb301ea36230a40313251c0c6430"
-    sha256 cellar: :any, arm64_golden_gate: "f0413340e4dd5bf9a6c4cf2e021bd857ad20112dbb053715edd4d474d4076e45"
-    sha256 cellar: :any, arm64_tahoe:       "e54785b83f5af1647823ac39eee5e511b028ddc9f19013a8904e075eec1f7876"
-    sha256 cellar: :any, arm64_sequoia:     "d6e414146bfb716aefced7d33898d64418b325cd14f4a9461bf1186b89c9fcdd"
-    sha256 cellar: :any, arm64_linux:       "6fd8c637929860e26384c3e7553ec70a09a5ae8fb44dc4e3f15abf38dcb0296b"
-    sha256 cellar: :any, x86_64_linux:      "c67f50cb6e204f7180aebe0235e44617733638cc56a38eb0cdb7695595915a6c"
+    manifest_sha256 "3b1a11c63c07eae5375efc7d6385e8036b6edffe9aecf7809da0116ef8e2d39b"
+    sha256 cellar: :any, arm64_golden_gate: "8a95cbe5c7cd46a0c73b0ae2cfcd1ac41dbb7ce8c2461f2b5774359a756aef54"
+    sha256 cellar: :any, arm64_tahoe:       "1d5c42e321b00773b878cfd66683b258f5d5d77f4649f89fff4dcc47c2a617e8"
+    sha256 cellar: :any, arm64_sequoia:     "b837a60e91a756708b4394cd77adc6fb157405efc88712a33b214d0676437b0e"
+    sha256 cellar: :any, arm64_linux:       "3f47fb3be6d3b51d3256590142f0badbde198cfdeb0e2c8169b0e73f7f4c2ca9"
+    sha256 cellar: :any, x86_64_linux:      "5330199a7d9555248c3b213cfa1f726de7f74bb92386d49f3cc1dd8648914648"
   end
 
   depends_on "augeas"
@@ -30,8 +30,8 @@ class Certbot < Formula
                 extra_packages:   ["certbot-apache", "certbot-nginx", "certbot-dns-cloudflare"]
 
   resource "acme" do
-    url "https://files.pythonhosted.org/packages/d1/8b/c634400276e543e3dbbde74c76d200edf01de24ae8a16dac8fc10c64f8db/acme-5.11.0.tar.gz"
-    sha256 "8921572593e197b769263a6fc665693eb0f3287c56ce480bb74b2f7130d05c44"
+    url "https://files.pythonhosted.org/packages/f6/53/a857ec55ef21e9ea929ce34190995d9ef81af06bfd440dc24dd059249bcc/acme-5.12.1.tar.gz"
+    sha256 "d237d423c546f3de27c39e6d7aa941fd26c3ad58f5cd4d93c03c0d9bff05a924"
   end
 
   resource "anyio" do
@@ -40,18 +40,18 @@ class Certbot < Formula
   end
 
   resource "certbot-apache" do
-    url "https://files.pythonhosted.org/packages/1e/59/272b100de4416db23079624d9b033dcc58038e39ebc2679fe6a7e3738ace/certbot_apache-5.11.0.tar.gz"
-    sha256 "4ebcced035a93dc295e4fefcc30232654d173e43ff552db6e94fa91d4c73905c"
+    url "https://files.pythonhosted.org/packages/a3/cb/2115f8bca236aea2669c59aff538df822e5b55f5193ff17013ef3bd0478b/certbot_apache-5.12.1.tar.gz"
+    sha256 "ae353b77fa0e2f7259c7a45b79821146f34bf1c1130d20bb9610e11beb252f15"
   end
 
   resource "certbot-dns-cloudflare" do
-    url "https://files.pythonhosted.org/packages/59/87/f98373cd70c0317dcd22c4dc41f44737f83c456d5215c7b5b57d30b7c8a1/certbot_dns_cloudflare-5.11.0.tar.gz"
-    sha256 "02c039db44ea1aeb70d14738ba717c3f018906c827afae72d391e958886dbaa3"
+    url "https://files.pythonhosted.org/packages/f2/77/8ad73c596fc3d21f3bb1be42a1313aa0d0850a1e761244ed02ecf3fea128/certbot_dns_cloudflare-5.12.1.tar.gz"
+    sha256 "e1469d695cf64b4a4346b0ebbd361449971ec9d7a0cae49898204421f42cbc2e"
   end
 
   resource "certbot-nginx" do
-    url "https://files.pythonhosted.org/packages/56/2a/283d715dc380c2910db50ff471ef3f8f9a3179a0cdede0e85bb94aae7467/certbot_nginx-5.11.0.tar.gz"
-    sha256 "a7fdf63ece76100baf910beb27392735cfe9141cf8ca670332836b8429f17a1d"
+    url "https://files.pythonhosted.org/packages/07/11/8216166d5a0e79a21e280805bbe82380c793f07a48abfcba38bac4851597/certbot_nginx-5.12.1.tar.gz"
+    sha256 "70cac49c3841b98ffec9185648d9a07daabe0605f78d1600920b9a05fb3f95f5"
   end
 
   resource "charset-normalizer" do
@@ -95,13 +95,13 @@ class Certbot < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "josepy" do
-    url "https://files.pythonhosted.org/packages/8d/6f/c1b17c5a4978f80d10fc46257ef84fa09648265df0939639ce50d5896886/josepy-2.3.0.tar.gz"
-    sha256 "64084a17845cb8c0c18abe3c66eb74d61e44c19c9bd45d21cd279749a7ac109a"
+    url "https://files.pythonhosted.org/packages/62/f0/a6f48bf3f0c3328464f23f711968c4fad685d4fa2b886610f073d5be8e73/josepy-2.4.0.tar.gz"
+    sha256 "8fdd9b9303102adfdf08335f2ef0eab830de6adaa3a9a8ef2e06461bf56ae93b"
   end
 
   resource "parsedatetime" do
@@ -115,8 +115,8 @@ class Certbot < Formula
   end
 
   resource "pyparsing" do
-    url "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz"
-    sha256 "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36"
+    url "https://files.pythonhosted.org/packages/c7/e0/19c8f1e51bdf2c0d288cf7a626aaec489fe1f523510b9a2844bbbc36b74e/pyparsing-3.3.4.tar.gz"
+    sha256 "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
   end
 
   resource "pyrfc3339" do
@@ -140,8 +140,8 @@ class Certbot < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   allow_network_access! :build

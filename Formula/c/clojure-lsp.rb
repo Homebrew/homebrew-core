@@ -14,7 +14,7 @@ class ClojureLsp < Formula
   end
 
   bottle do
-    manifest_sha256 "bc9eb95d0a653a9dd09d010305033a253d89dbe4882747e30c3be0b934693d0c"
+    manifest_sha256 "dc6cb6c5df5318917ea3cd799fdcd0db37b7feab874d9d7453fc8bbb95f6f528"
     sha256 cellar: :any_skip_relocation, all: "b46a4eebabbadf8190dd4cda4f22b81ce9d36d2da1d0878daa4560e354b510d9"
   end
 

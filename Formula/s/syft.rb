@@ -1,18 +1,18 @@
 class Syft < Formula
   desc "CLI for generating a Software Bill of Materials from container images"
   homepage "https://github.com/anchore/syft"
-  url "https://github.com/anchore/syft/archive/refs/tags/v1.57.2.tar.gz"
-  sha256 "1cf84a0b5481cc9b6bfa158e2cf1f51a69f4b3d2da1bb79be25511891f2dc473"
+  url "https://github.com/anchore/syft/archive/refs/tags/v1.58.0.tar.gz"
+  sha256 "6c1029eee0ec6cc1f038b0114ede1d849a379b2127e41fd459577e643f1986b0"
   license "Apache-2.0"
   head "https://github.com/anchore/syft.git", branch: "main"
 
   bottle do
-    manifest_sha256 "51d30793dc80b4bccf31e954916844ff1a3548d41b7700a61c95c30e2917b72f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70721ae6c9bf3322376a3f4e9fe65909c62660add6881a9fcd8de32806674cae"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9ec6042ce272929d37a0e905e130e86ec8635192498bfb09aa0f87708598e58"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "adb8f493455d9625cb32718a82a84f3271961099a3ee8f458ec37f9823aeed4f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e7d484ed13fb4742a76b46fa4f9224f7442fe9a7caa97e1288d3ba4ad6595ffd"
-    sha256 cellar: :any,                 x86_64_linux:      "af00e00baae56bef0cb3eaba243a828fa84edc1e6f48fb00d03604da094f6ed7"
+    manifest_sha256 "89afda862c92de202f19c2cb8ae987d95e7788bd187e52eb8968ef8249a9711d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48db71e29ee153f79ebd78df8ed0347435aed3a7f8deb12714edfd911985a4ed"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2257d523cf8e7c59bb6cdc372f073d68f5699af72d77b9faf04389fd66da541e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9bf20fa50e7d5329fe713989e9ab54bda00568f04ca8cbd36cfe73ab41f7486e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7eab74c2de614d501724ae6540fbeede55338b5db755d0eb3f222df43c129d60"
+    sha256 cellar: :any,                 x86_64_linux:      "146bc943044a6af1673b208787be36479b0ee5c999846f769bcf6e7f9a3b167b"
   end
 
   depends_on "go" => :build

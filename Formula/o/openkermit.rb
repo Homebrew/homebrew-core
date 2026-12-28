@@ -1,8 +1,8 @@
 class Openkermit < Formula
   desc "Scriptable network and serial communication for UNIX and VMS"
   homepage "https://www.openkermit.org/"
-  url "https://github.com/openkermit/ckermit/archive/refs/tags/v11.1.522.tar.gz"
-  sha256 "0adec2faaefc43fc793466e57da7a4d596499cfcdc46adb4e36a79fc853d881a"
+  url "https://github.com/openkermit/ckermit/archive/refs/tags/v11.1.525.tar.gz"
+  sha256 "d1606ce7be9fb6da8304840831561c9fcde4123e557f41f3eaabd465ee78668d"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,16 +11,18 @@ class Openkermit < Formula
   end
 
   bottle do
-    manifest_sha256 "47fb1d2de7201b897c2ec570cd0ac1e9fa716b8fcd1585fb8be0a14cd7700f2b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5231c67b488b829e36dd6d09037fceea639058cafe0c2599c520cd350bb3cea2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a564634c9a5e8abc4057ef9f4e56c70db9ef94bd2214498ae3800d364e5086b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "edc6f53624e8159ae3adc6627c3281f4448cc0ccd54adbe5904ee545f846282e"
-    sha256 cellar: :any,                 arm64_linux:       "6ee4ca3f557f81b70d420db37bde917ac6b46ed23ff050ebde0ca8a799a4fa53"
-    sha256 cellar: :any,                 x86_64_linux:      "932fdf6c7f3bb8dc01a08c2b6c9c3e065c9c7b36863caffff59e905a6e0967d5"
+    manifest_sha256 "fae8e09af705ef4042ca2c61d177873b5bda1de277bb6d67a40ad637e508caf1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d838bd79d92ac482311da4c2b5a969968ee177c087e660d11059df0b0e65531"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ceedaba1e0514ef9854edd32e90e7d406669e6457335a5ac02ae5805205f3f83"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f8bbef05065db9c25b0c421e7e30840de51b71289a7f361ca95addffbe6e9353"
+    sha256 cellar: :any,                 arm64_linux:       "ea45589c8c4183557f7af8ad4c8742842d20c2f77f2ffaa9fde1508308891795"
+    sha256 cellar: :any,                 x86_64_linux:      "fbfe88b874bc26bb3f97abd18e11f8965cbd697a40d408dc462b2616b43cf8ed"
   end
 
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     os = OS.mac? ? "macosx" : "linux"

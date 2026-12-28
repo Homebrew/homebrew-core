@@ -46,6 +46,9 @@ class SignalCli < Formula
     end
   end
 
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! [:build, :test]
+
   def install
     ENV["JAVA_HOME"] = if OS.mac?
       formula_opt_libexec("graalvm")/"graalvm.jdk/Contents/Home"

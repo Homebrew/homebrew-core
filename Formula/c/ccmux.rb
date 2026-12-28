@@ -6,7 +6,7 @@ class Ccmux < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b309ac3ace66ef9cdf0f6577855eefbc8429aae140cb8545a44b008fe33c42b2"
+    manifest_sha256 "01eec0d90820add61702c8623c3bf53c84e218c00a8603603b63ec848204a7ac"
     sha256 arm64_golden_gate: "c7d22d839018ba275c2fbd79101e13a1a2c965feb7a33383aca0eda8633a0c78"
     sha256 arm64_tahoe:       "dc4c4333dca7046e0fcfa34c311e9f5efa46a56c436217bd6e09823c0734819b"
     sha256 arm64_sequoia:     "7d59b299538563d1eeedd876769b909de29a24ccc0954e4e47f50e89a375330b"

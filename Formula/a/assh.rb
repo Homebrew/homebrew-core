@@ -7,7 +7,7 @@ class Assh < Formula
   head "https://github.com/moul/assh.git", branch: "master"
 
   bottle do
-    manifest_sha256 "73fcccde0444b5df4a514fcc3cd4ecdfe618363f1db9b996f95ac890b307a811"
+    manifest_sha256 "c03a70c8c74a9b4715a30f2754b302c100162a5410a4608f1ee0126389e7e02f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4352a460317174a1bd6e938863ac88bbba2263ada4492e5884f8cc61f486403c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29479cf2c9877d151a3c3005bc7441a786a0b33c7f0ebb48a9d1668fb972b1a6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3f9ba92b95052fc644ba6b878a2bac7776bcac837432b19edba7cee19e766d1"

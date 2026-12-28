@@ -9,7 +9,7 @@ class Parsedmarc < Formula
   head "https://github.com/domainaware/parsedmarc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3156e1e409dbf131cf40cf3435fcf0b0c0cd723b94b2fec802038af466221448"
+    manifest_sha256 "68090e1a162297f226646f42a535ba5a77e739e3391740710d62bc65a32057ae"
     sha256 cellar: :any, arm64_golden_gate: "e20065ee8c54338eb07f8d9baef81d1fff90dfd4eba3306b9ee2591abc0b594c"
     sha256 cellar: :any, arm64_tahoe:       "32fd95e269a8a93abe9d4efcf0b3ff8976e68111134aa37bb84526dfbd52a5d6"
     sha256 cellar: :any, arm64_sequoia:     "9fc60d9e0648787e5d7321847f4f94702fc0b2025e9dfbda72b5f325776978c4"
@@ -463,6 +463,8 @@ class Parsedmarc < Formula
     url "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
     sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -1,18 +1,18 @@
 class IcpCli < Formula
   desc "Development tool for building and deploying canisters on ICP"
   homepage "https://dfinity.github.io/icp-cli/"
-  url "https://github.com/dfinity/icp-cli/archive/refs/tags/v1.10.0.tar.gz"
-  sha256 "52c0033a2d7a4bcea2bb974744a3cab4867ac6a1f02d2f9d10f5d454e05b65d1"
+  url "https://github.com/dfinity/icp-cli/archive/refs/tags/v1.11.0.tar.gz"
+  sha256 "699d9c7ad904e098ef47ce535849c513df785542ff9a85225f8a8fc7000b7fd7"
   license "Apache-2.0"
   head "https://github.com/dfinity/icp-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "64375cdd34666f8badc7ae3c601bf05136b2fa2bbc3232ed10a388ad169f886a"
-    sha256 cellar: :any, arm64_golden_gate: "af294982174459a8e66b481b9a4bb2fb72f2d993c9413ba0576bf7d5117a6ca4"
-    sha256 cellar: :any, arm64_tahoe:       "1c84843e732006ae14491c8d6baeacb0bb59e716281028ef3f8e3fd8eacad944"
-    sha256 cellar: :any, arm64_sequoia:     "a9d773caaa594c46ef8f7234c5eff8af9905d6a687b0e104a1b8ec64418ae181"
-    sha256 cellar: :any, arm64_linux:       "18815a24e77480a32b16e06329db4895fb11fe3ec0e6fe6fa5c4e48362bb5631"
-    sha256 cellar: :any, x86_64_linux:      "9bd7dcadac05a8bbb35c133a87a184c74fe98a2b0e0a68bd0ba6bb9aab733b31"
+    manifest_sha256 "38784351508fcbcfcd2516124c77c13ef3c0f528a09be93b11a70b91714bf0cd"
+    sha256 cellar: :any, arm64_golden_gate: "a6d3f7fafed03d06b36e2e9437a8f43d69f55cb5cd2dc701e81f0c4ac3c90cc8"
+    sha256 cellar: :any, arm64_tahoe:       "c8dfa2d7a8937d5f8b863c7f3a8f8ee29f10390923832f9c01b1629592b06dfc"
+    sha256 cellar: :any, arm64_sequoia:     "1d08f7d9e48aaa9b0f1facb5071895cd2c3fecd93d4c5d7f0253ad8d06812f08"
+    sha256 cellar: :any, arm64_linux:       "797181da7c68b09fab36356d77843ba10b7d536729dfc26586ba9be91b96bcde"
+    sha256 cellar: :any, x86_64_linux:      "e0284ead1105a66e290e2314a7e99247bfd4763b20ab5c30e46e0333a2f865a1"
   end
 
   depends_on "lld" => :build # for `wasm-ld`

@@ -11,7 +11,7 @@ class Unoconv < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "de1a57692758009dcd46dbc06e6e613275c52c6bf9665ed67433f04bddab7403"
+    manifest_sha256 "09e2f5bcb8f6a85dff59894c2d6f94705be05a89d6d417be2a9b150b012d1b5d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f291c61047fa90c216cc24d8363d849594bfac8ecbe103a4163a5fdd1c2621ab"
     sha256 cellar: :any_skip_relocation, arm64_sequoia: "f291c61047fa90c216cc24d8363d849594bfac8ecbe103a4163a5fdd1c2621ab"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f291c61047fa90c216cc24d8363d849594bfac8ecbe103a4163a5fdd1c2621ab"
@@ -32,7 +32,7 @@ class Unoconv < Formula
     sha256 "f36b47402ecde768dbfafc46e8e4207b4360c654f1f3bb84475f0a28628fb19c"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

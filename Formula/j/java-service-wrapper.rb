@@ -12,7 +12,7 @@ class JavaServiceWrapper < Formula
   end
 
   bottle do
-    manifest_sha256 "b3b7603d7f6c67fc8b330fbc91464bdf7972e21b649c49e23e12e347b302e1be"
+    manifest_sha256 "15020a46abfe4db1102f9d852f09690ee72aea85194883486366323910bac2d7"
     sha256 cellar: :any, arm64_golden_gate: "b41f380e673f33e573335f45a2417755f0c926961a7b5d64512e0376910e59a1"
     sha256 cellar: :any, arm64_tahoe:       "e14ed83e6dff107bd27fc73068971be4fcc7facae7e8b47f918001b7f1bb144b"
     sha256 cellar: :any, arm64_sequoia:     "cc5611f1a2309f61408f57ffbb5bb7de08a290829ffa83e91fc864fb9ded49e3"

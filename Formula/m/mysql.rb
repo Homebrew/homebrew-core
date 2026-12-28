@@ -5,6 +5,7 @@ class Mysql < Formula
   mirror "https://repo.mysql.com/apt/ubuntu/pool/mysql-innovation/m/mysql-community/mysql-community_26.10.0.1.orig.tar.gz"
   sha256 "3d91f6b127ffd2fbd04794c1a11a364a4c73f89c8c44d1e2a07f5661a1b7a46a"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -14,12 +15,12 @@ class Mysql < Formula
   end
 
   bottle do
-    manifest_sha256 "61bdef8593b578a1f66cc3af295d7f6020b7437b28a3a2e6a797dbe60b2787ca"
-    sha256 arm64_golden_gate: "7c21269e5c10cb3f197d67d0e50da85c68ed8de2d544ace93c9c1a5e543124f9"
-    sha256 arm64_tahoe:       "c262317d6f177f75204f34cd25972a3eabfed3e6f85353a07cdad6db26aca38d"
-    sha256 arm64_sequoia:     "814bb091d27574eafafb787d1afa64b3b90f756fe799314abed9c06d37a8f5c0"
-    sha256 arm64_linux:       "96f70fb9b027d52e4ffeb770ca8c55230482fd8f9d4b7f67225ff71004331a9e"
-    sha256 x86_64_linux:      "8242a0b056be3cc11b7a9739a7fb86101e8a1e71c1bfa0e8e66b99f7dd5a8256"
+    manifest_sha256 "85b84fb2774b86684ed5e097a916aaa753887eedefc6927712502e4b101b96cb"
+    sha256 arm64_golden_gate: "b2ce50c8508c8c06446398b3a3aee5bea2b98b2a32c5e39c166ef9dc082904fd"
+    sha256 arm64_tahoe:       "aedc840fb55d4b1a19f395ac69e1e22c000621a2732ea0b83dcbc8c410a4fa0a"
+    sha256 arm64_sequoia:     "0fcf953d3d53faaedc065002780af83fadc9212519a3e6b7c105b769466fb8ce"
+    sha256 arm64_linux:       "3db900d57be9cd93604a7e45e4fa4381db9a893c767272302a013e1a5c083a15"
+    sha256 x86_64_linux:      "b1ccdab3b3cbec96c6c8561baf7a6978cbb5dc8258528720baf249c8cd8e475c"
   end
 
   depends_on "bison" => :build
@@ -72,6 +73,9 @@ class Mysql < Formula
     file "Patches/mysql/innobase-char_traits.diff"
     type :unofficial
   end
+
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
 
   def install
     # Remove bundled libraries other than explicitly allowed below.
@@ -179,7 +183,7 @@ class Mysql < Formula
        - brew services stop mysql@8.4
        - brew services start mysql
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default

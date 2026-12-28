@@ -20,7 +20,7 @@ class Rustpython < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "5636179983129e2397da3732e6c38c5477114531998f9467805ca394df0f95aa"
+    manifest_sha256 "5b09afad4b4718fe9b57e4efe423dab22d8a255bb34cd687b3d05c522a6fc7cb"
     sha256 cellar: :any, arm64_golden_gate: "32b96826e4b146eb8da9087b901abb0b3de402cfccdc715033caf8594bfb9225"
     sha256 cellar: :any, arm64_tahoe:       "d7c23a21ed6d900fce850871007411de6f0b16616d2e4617fd96266b7b276bef"
     sha256 cellar: :any, arm64_sequoia:     "2650563342d31ece6064c9483d2cb5600c9531b76f7579e9ab9592c97c17f50c"

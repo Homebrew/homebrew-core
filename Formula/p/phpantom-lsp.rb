@@ -6,7 +6,7 @@ class PhpantomLsp < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "22e53ae92761ee38f2a0d401cb2e06beb694d3e378e2cbe8509956a960af87fb"
+    manifest_sha256 "18b4dcf239b86ce2da1db1abf3c9ffb118f1e93a1c838b647f5efb3b40bc6e52"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fbac1e072fc717c8c8e2d56494b98506348a50bd059f66a3fa0d6e11f589d7a2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e1dc882b67f29f0bbbb32c59cfabd9ef18382a42c552e31166b44f619ddde1fb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb47dbd5242dafb910ffcc2f42031bddfef55f209218ac615f965abd2307ca17"

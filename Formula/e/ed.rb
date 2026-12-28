@@ -8,7 +8,7 @@ class Ed < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "494096783899b960fd2f010331389b1fc6663463ed4f0735766bba4714f52ef3"
+    manifest_sha256 "8109dcdd02bf1eb90488410f77d306d2076f592c8dfbdd5ff5294ac5d44e057c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2bb1d547e167a08bd02baea122fa95641528021433a43f7706b01deab652f991"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d1b8e53901e0960e73c63de628489abf3fd0168bdcca201ef582bf10809907c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88bfdc980a1d2425920cba9fa8aa9b85ff54a3f82aeefce29d1216ff65d94616"
@@ -17,8 +17,6 @@ class Ed < Formula
     sha256 cellar: :any,                 arm64_linux:       "2083534a9961531dc0ca3a3fb867c8a5e5a6dba75160a9ce3b9f9f9ef2156d48"
     sha256 cellar: :any,                 x86_64_linux:      "9a6a6501a78591e720edb182f23871dbd4221321a497b50754b518356ce5c1d2"
   end
-
-  keg_only :provided_by_macos
 
   deny_network_access!
 

@@ -8,7 +8,7 @@ class Huexpress < Formula
   head "https://github.com/kallisti5/huexpress.git", branch: "master"
 
   bottle do
-    manifest_sha256 "91034632a89e96dda12c4ac833d63dac2ae121bde9660dd7ceeecbfc56979c4f"
+    manifest_sha256 "054f80cf7db41e7099367e95214cb648aaf1b5023ff2e6756d8c4b3f81d6f26f"
     sha256 cellar: :any, arm64_golden_gate: "3f2a8c989d43f410724f57a40c298d5b24e5fe90e6864e37be4133901f119414"
     sha256 cellar: :any, arm64_tahoe:       "0e4ce00990799c34600701c248f3cf8b2e8ed560b58b8616bd63aafdc2fe3f2f"
     sha256 cellar: :any, arm64_sequoia:     "c72017994c148e0c3320a90bcadb956732c96b544def28ff398892e578922c22"

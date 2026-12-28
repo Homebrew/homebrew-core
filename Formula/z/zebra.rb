@@ -1,10 +1,9 @@
 class Zebra < Formula
   desc "Information management system"
   homepage "https://www.indexdata.com/resources/software/zebra/"
-  url "https://ftp.indexdata.com/pub/zebra/idzebra-2.2.11.tar.gz"
-  sha256 "f8a2745425967d6dd133a55b9e8431484e50b0d62f6c90b7bca37399bd528dec"
+  url "https://ftp.indexdata.com/pub/zebra/idzebra-2.2.13.tar.gz"
+  sha256 "6d2e98fbaeaf0fd6e4a41f51f80855d56fcb78c54d3434e0bf64ae6c88eae9d9"
   license "GPL-2.0-or-later"
-  revision 1
 
   livecheck do
     url "https://ftp.indexdata.com/pub/zebra/"
@@ -12,15 +11,16 @@ class Zebra < Formula
   end
 
   bottle do
-    manifest_sha256 "d5d587f0f6e3c5bf5f8825cc1e2c88297c80c43c816591ba2e5804d84dae7fd1"
-    sha256 arm64_golden_gate: "e75de204bccfd984aa544ac7be99337ee2e0c4f97bcb8794e15d0a22cdfb30e8"
-    sha256 arm64_tahoe:       "6f2d39bb8881559788a41d4aa0983818a8a46ae07b30b05df33a67f8dc2533c8"
-    sha256 arm64_sequoia:     "45666b5a6246de532ffa5387733b1bf735d3826ce512f178d054ee3617114db6"
-    sha256 arm64_linux:       "5b4ddb1aedd0fc2ecd193be7b474afd9482066be0fc8b91ed22d57aef881f655"
-    sha256 x86_64_linux:      "c4f77d2e56ca41e3594b308047ecc106b334b3580634d2c8519c226d0fe7f2ab"
+    manifest_sha256 "f2fd03283077b5aed93bc0a827978e9b276120c0a9331672fbc5e33ad0259917"
+    sha256 arm64_golden_gate: "78bc632a5509cf5d90faf1d473edf36da637f603adc644118db444b1b8350c60"
+    sha256 arm64_tahoe:       "9c521418ed90e07b3ab233d80f69ad34af645c509301ca2f3ecfa7a07ca61492"
+    sha256 arm64_sequoia:     "122389071fa439770b6aec842727622f64ef6f4850774769924276111df2cdce"
+    sha256 arm64_linux:       "1c11da24d603f6a48d68aa88e9cb46c332458ad65cde71e44895a11d71733851"
+    sha256 x86_64_linux:      "6c7a1b874cdb5c6a7449b4bab4c31491d207ed9c55d9483840a8ba55568fdaab"
   end
 
   depends_on "pkgconf" => :build
+  depends_on "snowball" => :build
 
   depends_on "icu4c@79"
   depends_on "yaz"

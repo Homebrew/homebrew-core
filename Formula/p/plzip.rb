@@ -13,7 +13,7 @@ class Plzip < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "6893056cf3586a2e71cf7408ddd8ad21b928a16cb5ec8324b0e6c7ba77c3164a"
+    manifest_sha256 "0b7167be3d833a498f790f2433a1d1c8855038ff6f5876017d7098964a30f0f4"
     sha256 cellar: :any, arm64_golden_gate: "331cd6e7e526dc06708c19559d1cfa3882adeddf0bf1cead770e3c6761a25b71"
     sha256 cellar: :any, arm64_tahoe:       "250d32de5b3fce4d58159136e7cc68aa9c604bfba12f8a0698c516773817ab6b"
     sha256 cellar: :any, arm64_sequoia:     "2b207945b1a8f79617b37d2cda4872e16be8271e18bff16342692daa5fe6b5f0"

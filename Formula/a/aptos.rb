@@ -1,10 +1,9 @@
 class Aptos < Formula
   desc "Layer 1 blockchain built to support fair access to decentralized assets for all"
   homepage "https://aptosnetwork.com/", browsed: "2026-11-22"
-  url "https://github.com/aptos-labs/aptos-core/archive/refs/tags/aptos-cli-v9.6.0.tar.gz"
-  sha256 "c3386da89449ca7f453b0f92572730d1f08dedc49fd02a5059ddd934321651ef"
+  url "https://github.com/aptos-labs/aptos-core/archive/refs/tags/aptos-cli-v9.7.0.tar.gz"
+  sha256 "76b05cafc6985c0a0ce4d993e637aad542380cce8c9164a14dfc4ec7144fb47d"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/aptos-labs/aptos-core.git", branch: "main"
 
   livecheck do
@@ -15,12 +14,12 @@ class Aptos < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "349832f2b9e4f81ab57603bb32909d8f8d368fb4de28eb31f16b5812554a2e32"
-    sha256 cellar: :any, arm64_golden_gate: "349d3a216821ff2894d803ccacf5e62ebe485caa22c4c463734c583ec5061404"
-    sha256 cellar: :any, arm64_tahoe:       "b78885ba252eb11cb6b63f2e1aee6182f210dfb2e081cfa2df47b1fc9d18ec27"
-    sha256 cellar: :any, arm64_sequoia:     "700c2a780c5e9b3639bc8885682655e903023efbecca4e087b0b576d95c20e48"
-    sha256 cellar: :any, arm64_linux:       "0a55cbe92fb0471e75e29b801c7cfecebc63aad670606e14d97c17b3654bba0e"
-    sha256 cellar: :any, x86_64_linux:      "1d3f461bbd1e4fc802586ccc997cb5f1052004e05abff7a9d9f9ebbf04361a95"
+    manifest_sha256 "ed45e161733d792a2acb6985eaff81855742fa1c52479daafd69630fd2b2578d"
+    sha256 cellar: :any, arm64_golden_gate: "1aa785e8b7bdaa782ccf5d65ef7c558d1be7549e58cb3aec6e8b9f8d5e80d0bf"
+    sha256 cellar: :any, arm64_tahoe:       "34f7b1569e2da0813675e51ca7274aa3a23b8cf0928b238b7118415c57eb7b05"
+    sha256 cellar: :any, arm64_sequoia:     "d30a1b0712fa6ff67696fbed2b8d540e36d3cdcda6999257c4f4aa1b337ac75b"
+    sha256 cellar: :any, arm64_linux:       "deb86d85eaa0153731c935cbe23a657152be846758e60ea5b70df10ad2cb4877"
+    sha256 cellar: :any, x86_64_linux:      "ed95c17c995897cd438a9c9713cbca1752c6fefba2a915bb8f3b6977b3660f2f"
   end
 
   depends_on "cmake" => :build
@@ -39,9 +38,6 @@ class Aptos < Formula
       depends_on "lld" => :build
     end
   end
-
-  # Update to openssl 0.10.78 and openssl-sys 0.9.114 for minimum needed to use OpenSSL 4
-  patch :DATA
 
   deny_network_access!
 
@@ -71,33 +67,3 @@ class Aptos < Formula
     assert_match(/output.pub/i, shell_output("#{bin}/aptos key generate --output-file output"))
   end
 end
-
-__END__
-diff --git a/Cargo.lock b/Cargo.lock
-index 8c8cd9bc53..dd3199af76 100644
---- a/Cargo.lock
-+++ b/Cargo.lock
-@@ -14740,9 +14740,9 @@ dependencies = [
- 
- [[package]]
- name = "openssl"
--version = "0.10.75"
-+version = "0.10.78"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "08838db121398ad17ab8531ce9de97b244589089e290a384c900cb9ff7434328"
-+checksum = "f38c4372413cdaaf3cc79dd92d29d7d9f5ab09b51b10dded508fb90bb70b9222"
- dependencies = [
-  "bitflags 2.11.0",
-  "cfg-if",
-@@ -14778,9 +14778,9 @@ checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
- 
- [[package]]
- name = "openssl-sys"
--version = "0.9.111"
-+version = "0.9.114"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "82cab2d520aa75e3c58898289429321eb788c3106963d0dc886ec7a5f4adc321"
-+checksum = "13ce1245cd07fcc4cfdb438f7507b0c7e4f3849a69fd84d52374c66d83741bb6"
- dependencies = [
-  "cc",
-  "libc",

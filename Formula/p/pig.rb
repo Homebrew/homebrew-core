@@ -7,11 +7,13 @@ class Pig < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "d1c57f39585dc97699c3d19da2e0dd7904367b02f75135018571aa2ccc31f1e7"
+    manifest_sha256 "b03bdb664ddab908aa2c1924ff75c99e19a61e6fb0d3d22ed0aa436571e144d7"
     sha256 cellar: :any_skip_relocation, all: "680feb2c17ee7bbabecf33a8c7fb892d4b7b607c5a2c1497ddbfc07108d35453"
   end
 
   depends_on "openjdk@21"
+
+  deny_network_access!
 
   def install
     (libexec/"bin").install "bin/pig"

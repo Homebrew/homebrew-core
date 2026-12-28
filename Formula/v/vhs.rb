@@ -1,18 +1,18 @@
 class Vhs < Formula
   desc "Your CLI home video recorder"
   homepage "https://github.com/charmbracelet/vhs"
-  url "https://github.com/charmbracelet/vhs/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "96b1bc01eace8c6264172378be1dc3990fee555e013c5f7a1505018bc17dede5"
+  url "https://github.com/charmbracelet/vhs/archive/refs/tags/v2.0.1.tar.gz"
+  sha256 "f7a3a1289b9b1c0d9484a35381397eedee0b0b32ed0ca1cf38f5419f5251af41"
   license "MIT"
   head "https://github.com/charmbracelet/vhs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9077ed751bb9165ba348a8716d112b2e6b0dcc18114502df712f8ad6b5e25c34"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "44931c00291fb70d4b3318180c13abbe265a4a72bc0a31de52c3ce061e571329"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44931c00291fb70d4b3318180c13abbe265a4a72bc0a31de52c3ce061e571329"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "44931c00291fb70d4b3318180c13abbe265a4a72bc0a31de52c3ce061e571329"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cd0ac332142761a9b59a9dac9edc5ef58e94ec7dab63b13aaa34ea56b201a887"
-    sha256 cellar: :any,                 x86_64_linux:      "78760a3b1b09c830ad4ae6149522ad4a7f5166d5c6989e747bd29e7a03b680bc"
+    manifest_sha256 "7cdf72734bc3f91102b1c2242abd3f61659fee4691494b04fc6b7c1e2ca303aa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5862e71c588f669926c9c420ae03fe67eaf6c465e8fc3397ef498db38beb11b8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5862e71c588f669926c9c420ae03fe67eaf6c465e8fc3397ef498db38beb11b8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5862e71c588f669926c9c420ae03fe67eaf6c465e8fc3397ef498db38beb11b8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c126e05c4e16d8dc7be928bb196560014e0ee62c3109bf587289ae8b72622808"
+    sha256 cellar: :any,                 x86_64_linux:      "ef9132d2d0500eafc66a760b7fede7d2da8d676cbfdbc10a806677771d9ae181"
   end
 
   depends_on "go" => :build

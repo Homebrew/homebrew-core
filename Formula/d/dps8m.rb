@@ -12,7 +12,7 @@ class Dps8m < Formula
   end
 
   bottle do
-    manifest_sha256 "a1855988074687c4977155f1767111f47964be18a12c86c0b29de14fedcb1a96"
+    manifest_sha256 "340736f4f0abc71dd61a9e7b24bb93e2f9f0d40a8a497c7b23ac15231df8818c"
     sha256 cellar: :any, arm64_golden_gate: "c90115da8fefbd1cf4ea16d4a795475635f87c54a9cc44c720eb8f392db65db9"
     sha256 cellar: :any, arm64_tahoe:       "7d624561174198c37054e105b5bf0eabded0715fb94e5c9cc62b6a2b8ab0bc80"
     sha256 cellar: :any, arm64_sequoia:     "ec27c16ccf46e757a71387f0cad76137a0acae5d768835d767e1b28904557148"

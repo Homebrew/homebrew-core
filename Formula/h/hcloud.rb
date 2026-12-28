@@ -7,7 +7,7 @@ class Hcloud < Formula
   head "https://github.com/hetznercloud/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "99bd87a791440cdba2a5a0c97c7058f29ee86b884b9126a1f8b43990b515cbef"
+    manifest_sha256 "14310ff1ee69a41d24a10b559c17757ed0edd32b721ddaaeb4f6ead15e5ef5c7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4f06f433e1cc4dd0d7edf84ed3a91c6ef18cbaa11f9cfa0c082ba053ba4b9f7f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f92f73c2c4e3287d597d2d9b3ce215430df0f2c8450c0a7061ff00d446edbe92"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e77ab024b99b61624191d624015cb6e5d8a5c1a201e70e3d0ffc9e3ede5bf125"

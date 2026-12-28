@@ -12,13 +12,13 @@ class Aarch64ElfGdb < Formula
   end
 
   bottle do
-    rebuild 2
-    manifest_sha256 "1123b0e0ca0ecf460895faff108a8fa00545ec865d3b94d6ac4457bb730f0d3f"
-    sha256 arm64_golden_gate: "1d026536c1f3190ad2cbb2188a52e7f0a6e4c1fadccb8e55eb85b548908bc1a6"
-    sha256 arm64_tahoe:       "18bc30f8ff350127812bb98aa069a2ee54de2b672666b3aa9571f90adc12ebb2"
-    sha256 arm64_sequoia:     "cb23516529e9805cc4904dcf2de3dcb75217f04e544f3ee70f07866f547f36c1"
-    sha256 arm64_linux:       "74a348793f7a5067271f276968e9ef47e2d69a237c9e6bae20aa9c46d2e91563"
-    sha256 x86_64_linux:      "66519435a689a8adc19f3a12430fdeadfb92151d652c90038ed1df2cbc2f539b"
+    rebuild 3
+    manifest_sha256 "42e5d1e92bd163ed65577fb363777b952f71be6e1933c548ab0f1f93e3d6cc75"
+    sha256 arm64_golden_gate: "dcd407599dc46d1639b890ed06ae95ae0e17dbd9ab04762ada35941c69d1c746"
+    sha256 arm64_tahoe:       "5d453851b917a652c049bfa12ca100adc9df79c60b43e33328d4d8e991878989"
+    sha256 arm64_sequoia:     "543c1547192cbda95b6a660adb02358d5543800358e350a603ba193413ba137d"
+    sha256 arm64_linux:       "483cb1a388ffce7477ee5a957f7228e38c43095a885edcd949eb3c2086a35996"
+    sha256 x86_64_linux:      "356e35b327d3b8312d604d514bfa043c475db18a9e60f690733b16b6ed8f85bc"
   end
 
   depends_on "pkgconf" => :build
@@ -68,6 +68,10 @@ class Aarch64ElfGdb < Formula
       --with-zstd
     ]
 
+    # Fix missing `target sim` options because macOS `sed` rejects a script used in the build
+    # https://sourceware.org/bugzilla/show_bug.cgi?id=35187
+    inreplace "sim/Makefile.in", ";p}'", ";p;}'"
+
     mkdir "build" do
       system "../configure", *args, *std_configure_args
       ENV.deparallelize # Error: common/version.c-stamp.tmp: No such file or directory
@@ -83,5 +87,8 @@ class Aarch64ElfGdb < Formula
     system "#{formula_opt_bin("aarch64-elf-gcc")}/aarch64-elf-gcc", "-g", "-nostdlib", "test.c"
     assert_match "Symbol \"_start\" is a function at address 0x",
           shell_output("#{bin}/aarch64-elf-gdb -batch -ex 'info address _start' a.out")
+
+    # Options are rejected if the simulator was built without its modules
+    system bin/"aarch64-elf-gdb", "-batch", "-ex", "target sim --trace-insn", "a.out"
   end
 end

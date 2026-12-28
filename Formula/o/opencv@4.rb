@@ -8,7 +8,7 @@ class OpencvAT4 < Formula
     "BSD-3-Clause", # modules/xfeatures2d/src/kaze/, 3rdparty/ittnotify/, ...
     "MIT",          # modules/gapi/src/3rdparty/vasot
   ]
-  revision 14
+  revision 16
   compatibility_version 2
 
   livecheck do
@@ -17,12 +17,12 @@ class OpencvAT4 < Formula
   end
 
   bottle do
-    manifest_sha256 "487cc4343d2f30d860ccce78b6d3cae2764253f852537005d73e8d2c071d3731"
-    sha256 arm64_golden_gate: "84bc6d014acb67d74112744b1f8b604821b666f33bfa185bfee95f36c140c3b6"
-    sha256 arm64_tahoe:       "aabd248bb951dcbe9a390c4013cbbfe41b16a260ff714974d84e40f41c258877"
-    sha256 arm64_sequoia:     "febd03f4120cafdcdb2e87dfcba6090805e600b50d99cce820c39334bb75ab7c"
-    sha256 arm64_linux:       "31baf10f21bfe624ac4c78d584638a2d45d801c75b54efe411b7f0e0b5b69572"
-    sha256 x86_64_linux:      "5b37e5a16a43c9f86ae2a7c0ed9169e75713365dde749a8e470a9517e23bbbc2"
+    manifest_sha256 "1c9d2e9a5f0cab18bd5621a83280c5c4eee452c28efee1013a95475f9d7fc236"
+    sha256 arm64_golden_gate: "deee9960dc7897c0ff6427318a39af0418789dca473bc52644e8412139de055b"
+    sha256 arm64_tahoe:       "73c0b455658dd40a640a91d25219b8b7368ab2ea77891a6a089de3202accdfda"
+    sha256 arm64_sequoia:     "33ca76d9b9e248a30bff7c19ab57401a8797ccaaa9c81b0e799f684696afc5b0"
+    sha256 arm64_linux:       "e7cd62d13b0e155a5aa672957ba77119f2739879a69cd9c9843ae4cdacf215b9"
+    sha256 x86_64_linux:      "27945e863bb4afa09e6196c5e7d097b2c45c25a75f7ac238d598b1fc8ce19973"
   end
 
   keg_only :versioned_formula

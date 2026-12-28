@@ -8,7 +8,7 @@ class Trivy < Formula
   head "https://github.com/aquasecurity/trivy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ebbe219756cd1b64dab2ce7bafc4cdad1ca112d2d3297567f65915e508e4c928"
+    manifest_sha256 "aa002f116ecb97909a55edaa2a8a8ae5b926a41e527699c6f8b6fef9a78e46eb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3fbd13663328bc1128451e63ccc20892e9c52a203d93c069d7f92380e8d1842f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b57dc8d8894b6855757033678b9e3a85198770a179cf5cf4d2c386d49cd766f3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cdc0c408cb55aa49ff2bb8c4129e2ae4003b1432faee39d5daf6b75418d973f"

@@ -12,7 +12,7 @@ class Forge < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "049b70d0663ea69c84ea1f2bde5561e1915854adc478bf72b184fdbde02252e2"
+    manifest_sha256 "42bc0ec7c060bd9d99179095c0ddcb58f58100ec583099b7729f715084779d10"
     sha256 cellar: :any,                 arm64_golden_gate: "ebbf580fa578fffc3f2ab4a6998e917ee85a0398bb2fed5f531faf0a89751264"
     sha256 cellar: :any,                 arm64_tahoe:       "881a8e394fc90cf10ed91fd8cdec8b046805feabe9872cfe657faeab2281f2a7"
     sha256 cellar: :any,                 arm64_sequoia:     "8c0915cfdc9484eebbe0252e8738eb16ae63b7c190a81b601488f1d8b7bad1f5"
@@ -37,14 +37,33 @@ class Forge < Formula
     depends_on "mesa"
   end
 
-  def install
-    # FreeImage has multiple CVEs (https://github.com/arrayfire/forge/issues/248) and has
-    # been dropped by distros like Arch Linux (https://archlinux.org/todo/drop-freeimage/).
-    odie "FreeImage should not be a dependency!" if deps.map(&:name).include?("freeimage")
+  resource "glad" do
+    url "https://github.com/arrayfire/glad/archive/b94680aee5b8ce01ae1644c5f2661769366c765a.tar.gz"
+    version "b94680aee5b8ce01ae1644c5f2661769366c765a"
+    sha256 "3bf535e7556f8ca95847c06fd3a7bb433a06c9d4b451c47ff5a8b11390ebcaf2"
 
-    system "cmake", "-S", ".", "-B", "build", "-DFG_BUILD_EXAMPLES=OFF", *std_cmake_args
-    system "cmake", "--build", "build"
-    system "cmake", "--install", "build"
+    livecheck do
+      url "https://api.github.com/repos/arrayfire/glad/branches/obj_lib"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
+  end
+
+  deny_network_access!
+
+  def install
+    (buildpath/"extern/fg_glad-src").install resource("glad")
+
+    # Building in-tree with the FG_INTERNAL_DOWNLOAD_FLAG so that CMake doesn't
+    # try to checkout the latest revision of obj_lib branch.
+    system "cmake", "-S", ".", "-B", ".",
+                    "-DFG_INTERNAL_DOWNLOAD_FLAG=ON",
+                    "-DFG_BUILD_EXAMPLES=OFF",
+                    "-DFG_WITH_FREEIMAGE=OFF",
+                    *std_cmake_args
+    system "cmake", "--build", "."
+    system "cmake", "--install", "."
 
     pkgshare.install "examples"
   end

@@ -12,7 +12,7 @@ class Dumpling < Formula
   end
 
   bottle do
-    manifest_sha256 "a362d4e563ca71f9df49ac0fb3f787ce6ceec9b1862540d968bc02a7f37d19eb"
+    manifest_sha256 "0f38f8b8e95da639c5c20fa7e3b17be3188745ffe51fb26476b574e4bdab162f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f41e1c0527e5eb71a6df118eb9c4298e41d75842a92be2aac663356588f4a433"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96f40c8d5dd0f2db93bc5180c1c4638ffec23129667adf3a28624f77cd4fa6cb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3429ccaca5d62c63c0814bd3f4e139b901d457b9cc09dc15373289d29262d39c"

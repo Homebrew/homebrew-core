@@ -10,7 +10,7 @@ class Tach < Formula
   head "https://github.com/tach-org/tach.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0fab62690c5120a20711745785087d0476608697f2d5507803629feb1bd3b16f"
+    manifest_sha256 "046e65388212097bc5d75fbee92ff9162bd32525ae632b070f530e416fde3b44"
     sha256 cellar: :any, arm64_golden_gate: "7d83a2b33f4be1e694480ef43e737777b46c390fb0dd4c6a4922b3281aea3b36"
     sha256 cellar: :any, arm64_tahoe:       "690898956e2ed61eb42967aae27542ecfc01ac01af3a8fd34150e43b3a51796b"
     sha256 cellar: :any, arm64_sequoia:     "508d1117d37732d986d30d1538a33e2ca57a0287de94dea8188cdb9c97b68094"
@@ -91,6 +91,8 @@ class Tach < Formula
     url "https://files.pythonhosted.org/packages/69/4a/82d61476a1ccc20d43d0805724c5de4baa4971131a8db1816705ef53fe16/wcwidth-0.9.3.tar.gz"
     sha256 "dfe7cfbd4cb59db9fe0931bd6091ab4a95b3acc5d56bfb50fa9fef0ccba5dc5c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

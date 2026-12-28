@@ -1,20 +1,18 @@
 class UmkaLang < Formula
   desc "Statically typed embeddable scripting language"
   homepage "https://github.com/vtereshkov/umka-lang"
-  url "https://github.com/vtereshkov/umka-lang/archive/refs/tags/v1.5.7.tar.gz"
-  sha256 "b4dce5652a7e974e9ad63182f74b6033269b2d3ecad81b7d88f093816446e646"
+  url "https://github.com/vtereshkov/umka-lang/archive/refs/tags/v2.0.tar.gz"
+  sha256 "73c00c93070fb009dd716f41780e53b5b52d3e77bbec45ae3aee82b828cc75ca"
   license "BSD-2-Clause"
   head "https://github.com/vtereshkov/umka-lang.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cd0a3b486a4058a56c5e5bd04fc635b53b613252def28accb50d40ec334ebafe"
-    sha256 cellar: :any, arm64_golden_gate: "76f4a58912abd874777ddd36479fccd85c38f4af2a9b5a6ba8e206a1eeedb7fc"
-    sha256 cellar: :any, arm64_tahoe:       "9ffe7dadd236feba2e82c1f46bc6b6611fe763acd2b870025f14c2a01543793a"
-    sha256 cellar: :any, arm64_sequoia:     "d94f2d1e20ac0059aee234c228fafede9805cae32b06bd1055c56da7cae7f623"
-    sha256 cellar: :any, arm64_sonoma:      "785d3f7b167b6c676f6e872a7806244283e39d879f5570ce51bd356cf10a673a"
-    sha256 cellar: :any, sonoma:            "224453b1eb6959eb77c3e11cfc40582fbc03b459a758836b969690e413d1e28b"
-    sha256 cellar: :any, arm64_linux:       "b2f01f3004b96eea9ad51fa1422024e9d5b26de6df0e307870bf8633940dd2a9"
-    sha256 cellar: :any, x86_64_linux:      "44c64007151458d2943d83b9b9e1b65f38c5f521fd31efb89ad6b4895eab7cb6"
+    manifest_sha256 "1224824e9e35598a3d6a304407b42888232cf31e1cc6610ca0275f38b5c60f5f"
+    sha256 cellar: :any, arm64_golden_gate: "8a4a87580640732bafc6b6e1661cf5386b3ebe7bb745995f81455b42407ec7ce"
+    sha256 cellar: :any, arm64_tahoe:       "c167ae64c3d8a1d261be796ae02fc60438d8f7017dd0847b5997a5cfd2b2eaae"
+    sha256 cellar: :any, arm64_sequoia:     "985300cd2b7bddab094a80b717a0bccac2c91bb1759cea07be4a8fdbf709a154"
+    sha256 cellar: :any, arm64_linux:       "c157610999f63691eb903f36241760215769edb277dd503c462e808fc2b3d3a7"
+    sha256 cellar: :any, x86_64_linux:      "501a8b2acc53a56064e3942aee7c0c0aac4e29dc444dd044bed5b17f9d5dcf84"
   end
 
   deny_network_access!

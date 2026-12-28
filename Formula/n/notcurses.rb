@@ -6,7 +6,7 @@ class Notcurses < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "3096a2f3cdb8761dfd5231d1c7e4bd5c218756f2f7ad0aeccb5b805d98ed4f1c"
+    manifest_sha256 "0e308c448ae6411d11d6165f6d93e3d7452c0709139afdc92512d27ba8459b35"
     sha256 arm64_golden_gate: "381273091edcdb5ca166763c000fc4e05677850df16557f0becebb1d358f20fa"
     sha256 arm64_tahoe:       "f0170e62c030c0fa543ad37a9184a548e556dfee8efbc99446957fce171222a2"
     sha256 arm64_sequoia:     "a60640a1108331c4d2a1dc3c95a1d5473b8491c67266221147596c8794f869b2"

@@ -1,17 +1,17 @@
 class Stylua < Formula
   desc "Opinionated Lua code formatter"
   homepage "https://github.com/JohnnyMorganz/StyLua"
-  url "https://github.com/JohnnyMorganz/StyLua/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "d58083b5d453df38b5c78c6839e80b256b434eb7d4aca3f529a1972b6c9115ac"
+  url "https://github.com/JohnnyMorganz/StyLua/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "27018cb66367994629a1c223af3ecaec43ca284e0c82bf27f8b8b4c92075e2f0"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "47294225d8a57150249b8c07d9ed1e9ee6c5b97b3417c69cb9d393aa0a804ff0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5fbe001873e01457ddc69ce80e5c188565b184355d0e0e043cb4d50adec94e2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8cbae790ee00a1e767e1d04445b5442e23eb28eae7ae02d1f88d188b6e022e88"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5d28a6120e8c3dea5cce270f34b3d776ba00a11aaf4f3b9521d65076e425dfe"
-    sha256 cellar: :any,                 arm64_linux:       "a7f0046f3a8d593700bfdc71ec151721a2f10f4ddb03938db2af4ab54ed8e573"
-    sha256 cellar: :any,                 x86_64_linux:      "36958ab1c0f811074a70ee049d4a8b0462618cc4bc47b32e1a8117220b19494e"
+    manifest_sha256 "d307f22620e8a234ac1cfc13a2ab3f46d4f471089a7de5b59bf4ec2d081e5267"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "baeab389629e91e3a98e90fe32385d93252958348a623067d5ac7e56d19244c8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "baeed4fa75f7c84b1312a6a207b5c64fbee6daa4b18467147a996766e3e2900c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3655cf7c7bfd9635a67d35f8c5bcfbe888604bd2c99c048a305b3878f3cc563"
+    sha256 cellar: :any,                 arm64_linux:       "af0e891ce49b609add7e04f1ad97c5ea93a93006023c0a4583e50ccec6bd9125"
+    sha256 cellar: :any,                 x86_64_linux:      "34aad837966395fd57d7a90f5bcf11cdd4871b979eeaaa0177b4712535f90a58"
   end
 
   depends_on "rust" => :build

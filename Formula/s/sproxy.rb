@@ -13,7 +13,7 @@ class Sproxy < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "0c57680ad634714f790b09b8eda30e56f9708a4d089a55dc98fca3f39434dc62"
+    manifest_sha256 "25fa3cef74faa68b0bb7b814f8a4f7a20c0141f7d50a18276a277d47e0b5e1af"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6365f20dbe6308f241160aad69f8684c9ba74da050fc6b4816a21638a5e48c75"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6365f20dbe6308f241160aad69f8684c9ba74da050fc6b4816a21638a5e48c75"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6365f20dbe6308f241160aad69f8684c9ba74da050fc6b4816a21638a5e48c75"
@@ -103,6 +103,8 @@ class Sproxy < Formula
       sha256 "8f1bca12dab16a1c2a7c03a49c5e58cce41a6fec9519f0aadfba8dad997919d9"
     end
   end
+
+  deny_network_access!
 
   def install
     unless OS.mac?

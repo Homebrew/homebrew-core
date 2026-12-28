@@ -11,13 +11,15 @@ class Tofrodos < Formula
   end
 
   bottle do
-    manifest_sha256 "4e84f842033eb0835b52932dc3518a1c1b6e5cbc614db4035aa697f40e3b0ac2"
+    manifest_sha256 "ecec2afac1d89860f46597dbfd81530668a2d4e44ec0343fcdc4fe5e3a7caf09"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "342942036f6109280bc10b0a27de08487212f40bbe71aa405a042b8123c7225f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1975780f21d7e2504649dc52b92bc234bff4e58064c0dd93c15da11acc56ed62"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8cb6e9524618be985e77720471ffe31fe3e92b2132ed61509caefd537434ace"
     sha256 cellar: :any,                 arm64_linux:       "c7ffd634393777ba666fe599bcf0d505a5f53d82b2378e4deab8e3b8428b033c"
     sha256 cellar: :any,                 x86_64_linux:      "d2579e060f82887c9f9437672fb272a19721e5c78df6de434d9aa15ff82c8eac"
   end
+
+  deny_network_access!
 
   def install
     mkdir_p [bin, man1]

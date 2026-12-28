@@ -7,7 +7,7 @@ class SteamguardCli < Formula
   head "https://github.com/dyc3/steamguard-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cac911158b71f502dc7dd72664df4d5173e3312269029da90ffad3809db29e7b"
+    manifest_sha256 "eb53a6f25f712b6b98078bbf95dacc8d91dc96482b9614e64d52e88453fd0b4e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b63e6853efdeb40a27df8910fb2723ec02879d2bc2459d21a658c320e0af2aa5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "819512daf787477ec98ebf3737b0f02cb7b8a5f8438c72f91b14970883332d2d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e319654e9083a67eeb077062a1163a6a3d4f5de872644ebf0fa12f63026bfd32"

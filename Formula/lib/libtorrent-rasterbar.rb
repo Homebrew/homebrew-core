@@ -13,7 +13,7 @@ class LibtorrentRasterbar < Formula
   end
 
   bottle do
-    manifest_sha256 "0168c0d9756d225c89ba3a446153ed68c1c3bdb895683cf55b6922edb6601b1b"
+    manifest_sha256 "9b75e7667666c9141621efbf98423df919686043a43efaf16b5885f41ca1210c"
     sha256 cellar: :any, arm64_golden_gate: "b8c5d2a81f2282d0286623d97d5840225fb33f9f22a6f72b51695577dce03d1b"
     sha256 cellar: :any, arm64_tahoe:       "c2250c992f63e20bb6464dfa4e6f001c982d4fa264bd57c0da3b0a616b9b644e"
     sha256 cellar: :any, arm64_sequoia:     "dbe631a93891dfa71f2aef3bbd4b9f017834993d0107e398c7bf7447c59a3978"

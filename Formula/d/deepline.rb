@@ -1,8 +1,8 @@
 class Deepline < Formula
   desc "CLI for Deepline data enrichment and durable plays"
   homepage "https://code.deepline.com"
-  url "https://registry.npmjs.org/deepline/-/deepline-0.4.61.tgz"
-  sha256 "1124338c87f615cc447b934cb25b6bbb6c3355d8867011b8820e9b152a697c49"
+  url "https://registry.npmjs.org/deepline/-/deepline-0.4.194.tgz"
+  sha256 "55464a3b79bdd20fc05e17a29950ff7707f4a535a0ce5c7579a7b53c54f3d5dd"
   license "MIT"
 
   livecheck do
@@ -10,12 +10,12 @@ class Deepline < Formula
   end
 
   bottle do
-    manifest_sha256 "e1168ebcb96a0dbb4e183f2bf93bb462f493b9043d313957637e61c0956ccffe"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53bfb8cdf959f6e9addc9e4d6422fb9e622d032adc4d67c0cb92a9b8a799739a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53bfb8cdf959f6e9addc9e4d6422fb9e622d032adc4d67c0cb92a9b8a799739a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53bfb8cdf959f6e9addc9e4d6422fb9e622d032adc4d67c0cb92a9b8a799739a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "de682d308ba847b4863741a7bd17f60888a0f94c8f41180e67756e6800c7601b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0a800bc0092b1a6a3f8dad5444a64c286145c6be98c090e27d7cef7ef03dcb42"
+    manifest_sha256 "2617a4dc89d1167a08ff63679ac5d87c1403fdfacbfdc999061c1f1dd49e5f76"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d889f4b7b098028511f948c76c791f3671d43008ca23c8b1093184d9c325eee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3d889f4b7b098028511f948c76c791f3671d43008ca23c8b1093184d9c325eee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d889f4b7b098028511f948c76c791f3671d43008ca23c8b1093184d9c325eee"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1436c7bfb500de6eb980e2246a957e02b746010c183163158c913159e8bdf946"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1a0d23e449586cacad3a775d113e194af460b78a88fcc972c8a8605d633c5d93"
   end
 
   depends_on "node"

@@ -6,7 +6,7 @@ class Proxelar < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b41391f6480111d956a6a3943f63d7e3430bc125b2fbb02703c011a866a142f3"
+    manifest_sha256 "bc0a55765d1f7c4f77a2e98d5b1dbc58390a95b87239a9fa17f9d81d5b94a4b1"
     sha256 cellar: :any, arm64_golden_gate: "3d2c8577f192083d7b09ae146983203ca340633736710e5fff2bbb4d590ac655"
     sha256 cellar: :any, arm64_tahoe:       "2873c233030aab8fcb3d52df3ab2ffa22f131199fb30282b90774de01d12fa7a"
     sha256 cellar: :any, arm64_sequoia:     "783f74dbb0c343e4011de450b6dd187c02c88c79183f3476adfa0a7b999d2660"

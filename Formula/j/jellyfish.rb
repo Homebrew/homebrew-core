@@ -8,7 +8,7 @@ class Jellyfish < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f2a14ad86939f2e1cc75102d4f595ba1b9aa0ed1a7147a7677478f13acd36095"
+    manifest_sha256 "2df85a4c258facf6d2546cee1719f00f52c8f695160884b3539c14f2f023fb04"
     sha256 cellar: :any, arm64_golden_gate: "dfe823fa2cc10da62a36ca09e598cf5cd22de6f7c221dc8bd382faae71f23e2f"
     sha256 cellar: :any, arm64_tahoe:       "b240cdd8a3588dd06468982b47868f4e4c7335ac1db0d4d69f6e6aa460e1bc26"
     sha256 cellar: :any, arm64_sequoia:     "1f85b303f6e100db60237fca36d6562832f9803ad2919bcd6ed644298dc09495"

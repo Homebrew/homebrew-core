@@ -1,9 +1,9 @@
 class Aflxx < Formula
   desc "American Fuzzy Lop++"
   homepage "https://aflplus.plus/"
-  url "https://github.com/AFLplusplus/AFLplusplus/archive/refs/tags/v5.03c.tar.gz"
-  version "5.03c"
-  sha256 "07f089e8591209862898c770a569d8e2b74b459fe967db323fc6a3924dcc82b5"
+  url "https://github.com/AFLplusplus/AFLplusplus/archive/refs/tags/v5.05c.tar.gz"
+  version "5.05c"
+  sha256 "fb540b77a0d12eec494f8e88203dd583c5dc5f2bc12c3d98beb5986c5a6e2bfb"
   license "Apache-2.0"
 
   livecheck do
@@ -12,13 +12,12 @@ class Aflxx < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "6766a919392fbdb8619321ec5a08dcd19a880fe16f6d207888c68a6fa81251e7"
-    sha256 arm64_golden_gate: "c1bef335568baa534e74b980038d04d1c4f9eba041fd32bf9e4c7f4e3549429e"
-    sha256 arm64_tahoe:       "4888debf97ab073658a50b47d7d971be1742a7893a359f64967d3283781544cb"
-    sha256 arm64_sequoia:     "ad45b7f4085b42e4bb8b619dcb1a50d277f99f7dd1e435ce21808de17987ca2a"
-    sha256 arm64_linux:       "746128a45ef705adc4abc6950628590d91d96ba74df3f5dc42aa8d10b87bfc6e"
-    sha256 x86_64_linux:      "1713c39232765877919f72fb6b7032ab9a662e65a2c76ae94a1405cd3a419530"
+    manifest_sha256 "a5e7cc4e9bcf5de3863c2e14f06244e26671a0584e0a1ad895c1c4fd79a78d3c"
+    sha256 arm64_golden_gate: "0f362e0f640751a013623309db56685cb2ff05767fb9ee68b1fd35b305a95f05"
+    sha256 arm64_tahoe:       "9253ded563412b208f06ca2674a6b6cd8acc53760ba0ddb7eb5dfa4f327347e2"
+    sha256 arm64_sequoia:     "dbd55ef517d541ff6696376ca8415bf5b9bb8167fef2247872a077a31adfa20a"
+    sha256 arm64_linux:       "111fdac3b26c346b02b75e9ce970d7444ce33c67acfca7258ed64bf0eab7b6f8"
+    sha256 x86_64_linux:      "fb129ca569806ac7366d160fcbd8fb8a96bf9c64a3277f3f2113d71ae12ec486"
   end
 
   depends_on "coreutils" => :build

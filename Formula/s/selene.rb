@@ -7,7 +7,7 @@ class Selene < Formula
   head "https://github.com/Kampfkarren/selene.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f617154bc2fa609351347f596819d270ffe892a78e1a6e5ebdfd9dd2d138069b"
+    manifest_sha256 "40f7fa480f9df79ad15c1e3fce1c3fe40b07bd59a650ddf92ec250fb82dea000"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69b3dd13650ec07466387370616409240df847f673545b5abf5754dbc3e05a84"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "860e5759a047458ff9c855be9a843531969f7724c5a5864994777d99e2a0391c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2d9d356e96d61444c6356bbdb1dc29b4bfbb41fedcf3243ccbaa7c2ce2b1f71"

@@ -10,7 +10,7 @@ class Flintrock < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "22f320aa68c5c4d05e4631ebc4b396d9ed596dd80e522b927d0a3f5dd480f021"
+    manifest_sha256 "6aa19130a0920aad399ad94f38033c5f82bb9bb01c18c16f4cccccc58035d214"
     sha256 cellar: :any, arm64_golden_gate: "86a335255ba6d1451120e0f7062ca67d3ac50b94fe3ae5dd29a6c9b9baba481d"
     sha256 cellar: :any, arm64_tahoe:       "3a705bb019d9e42abb195b88a62e3f10b479b9884fe29646559a1ee208c22a90"
     sha256 cellar: :any, arm64_sequoia:     "4d9670222fc4f74432a69746b52ce12f7a06ae84a39529d172ac13f4db2a31bf"
@@ -89,6 +89,8 @@ class Flintrock < Formula
     url "https://files.pythonhosted.org/packages/af/47/b215df9f71b4fdba1025fc05a77db2ad243fa0926755a52c5e71659f4e3c/urllib3-2.0.7.tar.gz"
     sha256 "c97dfde1f7bd43a71c8d2a58e369e9b2bf692d1334ea9f9cae55add7d0dd0f84"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -11,7 +11,7 @@ class Pmd < Formula
   end
 
   bottle do
-    manifest_sha256 "65f27c4ab97124db7499d6eb223b983bee01ca0d927480605d804f5ae46a0e2a"
+    manifest_sha256 "47b14fc76a3c3fa5f0779831a49f2b757a9f7558b656c1fcbf7b582b0498677e"
     sha256 cellar: :any_skip_relocation, all: "95a5356eebfc2310c202e7adcc1a199b011809e47fad5c855b68a754b76f78dc"
   end
 

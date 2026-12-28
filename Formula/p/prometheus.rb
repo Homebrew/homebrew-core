@@ -1,8 +1,8 @@
 class Prometheus < Formula
   desc "Service monitoring system and time series database"
   homepage "https://prometheus.io/"
-  url "https://github.com/prometheus/prometheus/archive/refs/tags/v3.16.0.tar.gz"
-  sha256 "2709a3bd43f9d15e0cecfc33ab473d011e2a69ab29265b91398cc1b8561403c0"
+  url "https://github.com/prometheus/prometheus/archive/refs/tags/v3.17.0.tar.gz"
+  sha256 "a55fa2e4434299eea144768fa77a6eef0d3bda52db35927e5b2d48d9bf2383d1"
   license "Apache-2.0"
 
   # There can be a notable gap between when a version is tagged and a
@@ -14,42 +14,51 @@ class Prometheus < Formula
   end
 
   bottle do
-    manifest_sha256 "4a3517859b9907fae3c18289ff56c109dd9fd884897069e2a0754d4f226ecab6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21ba49c99322b21cf42b2065399bdf43d7851d2aba560e63e026e1704ca1fe2d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac06dfd6ba4deca71d87819af5c5282c44b638fd5e672cfff61951de4b8ece58"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9f27a89184b355cac27e5737f1697bee4a773f62dfcc74fe9f76fda1091cad9f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a147dd5b147a5de176c3d1eb4bc482864c9700413fa5b6f437725a82ced11392"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "406ee169454a5b71f719ea954887b0b0f670867b0a4707df4d44b9d898897082"
+    manifest_sha256 "191c29f036dbe778a9f5980b121dd277933e9e70bdd3808880135e2859ba7011"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8777b5fd03afafc1d7b3acb2d34b01dbae4e91be8197c35f669ea706b04614e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e6176204d7625af7713005f236d2cb9147c159b2ee3946caef80daa309febc4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0e2f2e6f0b884a647a708a3f42db5767e53432455f9642cb0cd5d4ff5346ade"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "50075fafba02e381f0d78870c908261ff28ce4451a92f44c101cb801c8a7e9ce"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "55170e1a837ef8d5ee082e1f49f161e56ee8365fd465e2d5b6cab8f56005d7ac"
   end
 
-  depends_on "gnu-tar" => :build
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "pnpm" => :build
 
+  resource "promu" do
+    url "https://github.com/prometheus/promu/archive/refs/tags/v0.20.0.tar.gz"
+    sha256 "2d2cfa1dbd56234580883c6bfc38b512a8795d67d3c5f2a15bf55c459dd9f21e"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/prometheus/prometheus/refs/tags/v#{LATEST_VERSION}/Makefile.common"
+      regex(/PROMU_VERSION[ \t]*[?+:!]?=[ \t]*v?(\d+(?:\.\d+)+)/i)
+    end
+  end
+
   deny_network_access!
 
   def fetch
-    ENV.prepend_path "PATH", formula_opt_libexec("node")/"bin"
+    ENV["pnpm_config_pm_on_fail"] = "ignore"
+    ENV["CI"] ||= "1" # make sure non-CI builds use --frozen-lockfile
 
+    resource("promu").stage do
+      system "go", "mod", "download"
+    end
     system "go", "mod", "download"
-    # the npm-download half of `make assets`
     system "make", "ui-install"
-    # `make build` bootstraps promu at build time via a network download;
-    # install the pinned version into GOPATH/bin here instead
-    promu_version = File.read("Makefile.common")[/^PROMU_VERSION \?= (\S+)/, 1]
-    system "go", "install", "github.com/prometheus/promu@v#{promu_version}"
   end
 
   def install
+    resource("promu").stage do
+      system "go", "build", *std_go_args(output: buildpath/"promu")
+    end
+
     ENV.deparallelize
-    ENV.prepend_path "PATH", formula_opt_libexec("gnu-tar")/"gnubin"
-    ENV.prepend_path "PATH", formula_opt_libexec("node")/"bin"
-    mkdir_p buildpath/"src/github.com/prometheus"
-    ln_sf buildpath, buildpath/"src/github.com/prometheus/prometheus"
+    ENV["pnpm_config_pm_on_fail"] = "ignore"
 
     system "make", "ui-build"
-    system "make", "build"
+    system "make", "build", "PROMU=#{buildpath}/promu"
     bin.install %w[promtool prometheus]
 
     (bin/"prometheus_brew_services").write <<~BASH

@@ -1,18 +1,18 @@
 class Snowflake < Formula
   desc "Pluggable Transport using WebRTC, inspired by Flashproxy"
   homepage "https://www.torproject.org"
-  url "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/archive/v2.15.4/snowflake-v2.15.4.tar.gz"
-  sha256 "eccdecb99db4bdb2f32d5f4988e97cb01b4b0c4ccf1a67f29b84d81bdf34f3f7"
+  url "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/archive/v2.15.5/snowflake-v2.15.5.tar.gz"
+  sha256 "c00cbcfefb2b08fdc9417479b0cbac541984faa318af8d48084b97cb6589c2b4"
   license "BSD-3-Clause"
   head "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake.git", branch: "main"
 
   bottle do
-    manifest_sha256 "122a261cd4fb4bb031d1dcef8753c7236f2e3534b339003dabc91948b5ea5f2b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a856a820881b2916c5858285bfc1b238da2b693096d4571ef6dc3b0c5e1cfc9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41dd8d1e53967cba6e00993e7e589eb3bba47c135e2832945b5ef1bf5a459dd9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d09e0025fb7a90e4f305bad743f801b007fc2e5e1daad7a8125b23abcc001dfc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1996db77ca2d46ee45619b86f90c5f886a943c46a46e4ca8689a2be74fa9759d"
-    sha256 cellar: :any,                 x86_64_linux:      "3e1de001964ec90ecc9dd6f2461b3ff266e796a0f34f4c6ea533b4aea7f89a2f"
+    manifest_sha256 "48264b3b629fbae897cab0e882fc608a3ab9508475b7ecbcfef4b3a1cb5cf9ff"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aaa37aefafe62aeef105373ad6db7b86de7edefc5052174cfd06f26c47933859"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "521b39566bae953b3d0cc82afee117fb8111873a32ca0bf779e7029991f94b35"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "769bc0a9e27b5110fad7761fefbcd0b3bf23ca7a9629afcfa859c5a7a1df34b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9854f6bd085349487e7245e1e033c8bb03bb9cbe9be174458ab0970e817be1a4"
+    sha256 cellar: :any,                 x86_64_linux:      "90941d4f9d6062fbca49103ce5941f31a9d6d85f54df79f0fdf223bd536f7a7f"
   end
 
   depends_on "go" => :build

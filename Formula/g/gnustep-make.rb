@@ -15,7 +15,7 @@ class GnustepMake < Formula
   end
 
   bottle do
-    manifest_sha256 "d6a418e84bfbd4ef2631360cdc24420b7322acdf1044b42a3f55adb30c26463f"
+    manifest_sha256 "aa2ef489cf014caef5cd1c1677a5e853ad617439b5b4b4036d9cb5ac9492ce0f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b4338654fa461970005f0ff189cd7d470b9237133de3c9740d49479ea3029c7c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8a64830d2abff7d2b3c03cca7ad6df97dc627968be3550b3ee60f0760bb8862a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8115200b27a1ac991c92625bb770f4234001a6b7bed8f1a6fa4e94ab5ada0a2"

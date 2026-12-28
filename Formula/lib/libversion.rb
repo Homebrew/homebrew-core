@@ -6,7 +6,7 @@ class Libversion < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ada0dfefe0c966dc71b6732dd0e1d665a793c7dce0fe88a56ae729bb6a3daad1"
+    manifest_sha256 "81b6dd256dba2a5eb167f6c24cccfdeaa78372bb56f5032d827e7466034261fa"
     sha256 cellar: :any, arm64_golden_gate: "b7a785b641ffb48e8213c90beaccaf3d01998d0894860abfd1fadf436613a5c6"
     sha256 cellar: :any, arm64_tahoe:       "dbfb40139681cac0691d66561cf7d11b957389305112696eaf0376387fbf75f4"
     sha256 cellar: :any, arm64_sequoia:     "df7613f81e181bbb65b0f934809ca2161b2d8b76041d8a5fbbcb13df15916a6e"

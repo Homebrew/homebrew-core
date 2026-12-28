@@ -1,8 +1,8 @@
 class Jenkins < Formula
   desc "Extendable open source continuous integration server"
   homepage "https://www.jenkins.io/"
-  url "https://get.jenkins.io/war/2.594/jenkins.war"
-  sha256 "05b027b590ac0b5a982bf9e14d9544bb29850c3ab3cf027c1993d068d412fc2b"
+  url "https://get.jenkins.io/war/2.596/jenkins.war"
+  sha256 "248c149e2e8d97e57ffe68d987f00ec46c9d125130ecc25428bdbb12660b1ce0"
   license "MIT"
 
   livecheck do
@@ -11,8 +11,8 @@ class Jenkins < Formula
   end
 
   bottle do
-    manifest_sha256 "b4cdfbaf04a3ce9f35783bdca35610f0c11c384113b1b47399272d580e2649bc"
-    sha256 cellar: :any_skip_relocation, all: "6dcaa1b14d4402cf420b2a7381854d0dfd37a5014789c5a0f9a71ea8619ac71a"
+    manifest_sha256 "6c14f4367016bbe9154e05be9f992c34de6a23ccecdfc05767c1e2efa829dacd"
+    sha256 cellar: :any_skip_relocation, all: "92c670d50faacb917835030d37dd0f804bc70a3f27214d574a98e71849baa253"
   end
 
   head do
@@ -22,12 +22,17 @@ class Jenkins < Formula
 
   depends_on "openjdk@21"
 
+  allow_network_access! :test
+
+  def fetch
+    return unless build.head?
+
+    system "mvn", "clean", "install", "-pl", "war", "-am", "-DskipTests"
+  end
+
   def install
-    if build.head?
-      system "mvn", "clean", "install", "-pl", "war", "-am", "-DskipTests"
-    else
-      system dep("openjdk").opt_bin/"jar", "xvf", "jenkins.war"
-    end
+    system dep("openjdk").opt_bin/"jar", "xvf", "jenkins.war" unless build.head?
+
     libexec.install Dir["**/jenkins.war", "**/cli-#{version}.jar"]
     bin.write_jar_script libexec/"jenkins.war", "jenkins", java_version: "21"
     bin.write_jar_script libexec/"cli-#{version}.jar", "jenkins-cli", java_version: "21"

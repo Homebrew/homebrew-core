@@ -1,17 +1,17 @@
 class McpInspector < Formula
   desc "Visual testing tool for MCP servers"
   homepage "https://modelcontextprotocol.io/docs/tools/inspector"
-  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.18.0.tgz"
-  sha256 "5fbd86948895e66282d4ea685835ffcdbbce0ff8d4abdcc2e4c722fc66f66e6c"
+  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.21.0.tgz"
+  sha256 "bfd2ed668812a2eff3da1bc56d976128e4097e761bb03d710df32e67c35b6f17"
   license "MIT"
 
   bottle do
-    manifest_sha256 "b4caa2a62d52bb1465871ddda2614ddf6ba783facf0ab6ac0f492b5174bcc8c7"
-    sha256 cellar: :any,                 arm64_golden_gate: "f31e1ae7815391f9910cded41c27b90dd59098d82498da39ed017145cbf0f1f3"
-    sha256 cellar: :any,                 arm64_tahoe:       "cc9ebce6c5ada8dcdff01c97d569212578be9e7eb3960644def3b02bd7b537b0"
-    sha256 cellar: :any,                 arm64_sequoia:     "7d452edb3dd7a2f4aedb59c29aad4e15f602e172a9a90039fc8cea8f1715a2cb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cc4b0c69b0057ae9182dc74c9925ccb3c9495b256924ea7c8acc96b993399b61"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b237338158f0b5672a0c4f8269e3f1519044ba4cdbb0933d733df2a96ea0716f"
+    manifest_sha256 "75d910e3943a19b9ed4ecba20d7147a602bc5498ac33e32b815cec59427907b5"
+    sha256 cellar: :any,                 arm64_golden_gate: "8e980ba2af93816a36799a2a550f772408b51342dcb21dc91b4c7a4027abb20b"
+    sha256 cellar: :any,                 arm64_tahoe:       "641659f4d093ae5c934650e7299250c807892972df103d40d46a878f0b13a13c"
+    sha256 cellar: :any,                 arm64_sequoia:     "d10823a0ef273d8cd3a5389e3c8d828baa95965471fa36684198913092012a05"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd44ce3aaaaba02e806dd5720337c61b5e99e710331bfc58ff6f25652f54afc7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3a76fd8777cc305f9241ec3202d0406d8428fb35fa6b57bf0b98f0da7899840c"
   end
 
   depends_on "node"
@@ -22,8 +22,8 @@ class McpInspector < Formula
   end
 
   resource "rolldown" do
-    url "https://github.com/rolldown/rolldown/archive/refs/tags/v1.2.16.tar.gz"
-    sha256 "4caefdecedcba5a0c182fabe4d51f72dac72358b31ee0df6f1ab5be0d81ec5d0"
+    url "https://github.com/rolldown/rolldown/archive/refs/tags/v1.4.0.tar.gz"
+    sha256 "9cc37c01f151c45b3c7bd207b524294129f4cf3b72cdfef4411b6e8b99b78d52"
 
     livecheck do
       url "https://raw.githubusercontent.com/modelcontextprotocol/inspector/#{LATEST_VERSION}/package-lock.json"

@@ -2,8 +2,8 @@ class ArchiSteamFarm < Formula
   desc "Application for idling Steam cards from multiple accounts simultaneously"
   homepage "https://github.com/JustArchiNET/ArchiSteamFarm"
   url "https://github.com/JustArchiNET/ArchiSteamFarm.git",
-      tag:      "7.0.0.11",
-      revision: "87e558562a422055327176f425d29ac44a828783"
+      tag:      "7.0.0.12",
+      revision: "8591054ad16ce2c492321158a9e756c3773a37c7"
   license "Apache-2.0"
   head "https://github.com/JustArchiNET/ArchiSteamFarm.git", branch: "main"
 
@@ -13,12 +13,12 @@ class ArchiSteamFarm < Formula
   end
 
   bottle do
-    manifest_sha256 "e6e16c9271c11bbb3fc71c917de0f70fbfdeccc4a918e7df2ba9db1265f03ed4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30c5b0910da1587cd63841ce24aa946583585b8c4187a97417b140aa2c70d504"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a157c2913882452962824dde000013f7f7889daecf72c3432cd8e3c5e05c264"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c253d8ab4c09a197e23bf68ff3167b380e4a075dd1100e726b2023adb761bcf"
-    sha256 cellar: :any,                 arm64_linux:       "e815d3fbc97644e03b69d6202150bd40f9df14c924b937091092472c0c844653"
-    sha256 cellar: :any,                 x86_64_linux:      "6eb6787410e9d4efb687c4d3f66eeeaaaa46d7fbf9d8437377d96ee31807d8dd"
+    manifest_sha256 "326fb63a75938a114cf480cb7a1630910e150be814270b4fc933a65cec3e556f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c63d430a2a31155f2c904d82fe9dd3f52b9e98634a8cb9abc0a9444e408700df"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24a257f7db47359d0e3570818779b24535de635b99ad7f011aa0fa516059357b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc8b6b34584921f864e962b3bd07578730d6d97541fa4a0438da3a732defadff"
+    sha256 cellar: :any,                 arm64_linux:       "db370c8c3e69a04767933f2ad8514e8561427b32ccfbaa85752fc95dfb170776"
+    sha256 cellar: :any,                 x86_64_linux:      "7e805a0724d3eecc5eee6fc1997a0d03f7b32711034255d4c25ed1988752c07f"
   end
 
   depends_on "node" => :build

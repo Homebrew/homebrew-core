@@ -6,7 +6,7 @@ class Lispkit < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "35b96c5f70b41844f03b783e45888018d0dc42905f60651b5349f627010bc53e"
+    manifest_sha256 "0919471126ce4d0d392be597e78c7af6f276e20d756722bdfce8322a07947f2d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "208691b3a4a2938f07823686593dec6ba7b303cad19e5a154cf7af7a8d6b70b3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53b20620a0a9a248a3276bff432cf09e3289404aab6e9afa2dd70b136268ecc4"
   end

@@ -1,8 +1,8 @@
 class Mtr < Formula
   desc "'traceroute' and 'ping' in a single tool"
   homepage "https://www.bitwizard.nl/mtr/"
-  url "https://github.com/traviscross/mtr/archive/refs/tags/v0.96.tar.gz"
-  sha256 "73e6aef3fb6c8b482acb5b5e2b8fa7794045c4f2420276f035ce76c5beae632d"
+  url "https://github.com/traviscross/mtr/archive/refs/tags/v0.97.tar.gz"
+  sha256 "ac613e53c982300f3c6c1111be0e07e27271a7fec8a15d37f1c32a7a8c365d75"
   # Main license is GPL-2.0-only but some compatibility code is under other licenses:
   # 1. portability/queue.h is BSD-3-Clause
   # 2. portability/error.* is LGPL-2.0-only (only used on macOS)
@@ -12,16 +12,12 @@ class Mtr < Formula
   head "https://github.com/traviscross/mtr.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3c968900f79dbe1c1c050733b2bd1b6b7f116e5b61853a8673496dae5809e2eb"
-    sha256 cellar: :any,                 arm64_golden_gate: "8f6d1c2ac3974634e8fa09317227d9bc5c1c784512a6b62b5a0c871805f314ce"
-    sha256 cellar: :any,                 arm64_tahoe:       "e895fc7ed39c99111d74a2ca15aeaee2ff99c4106af7517f60a6accc71560eec"
-    sha256 cellar: :any,                 arm64_sequoia:     "a7bacefb19840814841941c74a3ac93d8e0e5355b09c471e3b76dec702315fc3"
-    sha256 cellar: :any,                 arm64_sonoma:      "ab39214cf72c697c0e436035efbf4e1b8b846ebec5f390e1ab39949740adb210"
-    sha256 cellar: :any,                 arm64_ventura:     "160496478cf39459cfdb9a39b32408cddb62797a7f5c7b511b21d0f243daf2e6"
-    sha256 cellar: :any,                 sonoma:            "f89057c3a1fe1c6ed781ff12794f8313e1aa8b40c6fb8c921d30f4b16b4ec1fe"
-    sha256 cellar: :any,                 ventura:           "4dac9630dd7d0fd91fdf2ab472c515235f25969d6de0d6f0773bdd56989c2312"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "55386202173e44242ea3fc0cab0f6d3e0a82e958661470c6a554580631a25cc3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4e5bc25c0c9a1c56b8d0f5b4f1276f629a283e50f0fd901ecfe8eb7e2c76f43f"
+    manifest_sha256 "c4cf670ec4e864175c2f48d8e0feefd9134eca530226f045781560e74f2928f2"
+    sha256 cellar: :any, arm64_golden_gate: "b202a1495e80ffb8173b73459802ef3024cb3a3cd7dba979769b861b85cdcb80"
+    sha256 cellar: :any, arm64_tahoe:       "21f0f520a555578eb22bbf4a969caed320c195ef6e9abb99d4975af45633090b"
+    sha256 cellar: :any, arm64_sequoia:     "c23fc8780b9870a2ab8f64400f2c1413c7b16ec7f07ed2f0cb9d933fd52c78e0"
+    sha256 cellar: :any, arm64_linux:       "0c41b06405f12379995526cae23aee20ac7474b5ff58e78c80a46115ca69ae13"
+    sha256 cellar: :any, x86_64_linux:      "70391e9bf486af3c6dc426ddeffed585787173e13a8674ceb8a4146b18590c89"
   end
 
   depends_on "autoconf" => :build

@@ -1,23 +1,11 @@
 class Libzen < Formula
   desc "Shared library for libmediainfo"
   homepage "https://github.com/MediaArea/ZenLib"
+  url "https://mediaarea.net/download/source/libzen/0.4.42/libzen_0.4.42.tar.bz2"
+  sha256 "caff4795598ee84004909ffbb4cf8870c9d0858ce8d94400917447ae865442d1"
   license "Zlib"
-  revision 1
   compatibility_version 1
   head "https://github.com/MediaArea/ZenLib.git", branch: "master"
-
-  stable do
-    url "https://mediaarea.net/download/source/libzen/0.4.41/libzen_0.4.41.tar.bz2"
-    sha256 "eb237d7d3dca6dc6ba068719420a27de0934a783ccaeb2867562b35af3901e2d"
-
-    # Fixes build with CMake 4.0+. Remove on next release.
-    patch do
-      url "https://github.com/MediaArea/ZenLib/commit/2350bc442963ba9e4ddcf4e67ba1ff2c95d44635.patch?full_index=1"
-      sha256 "fea2e76c5017ab98f2501dfdc24bedf4682b7336544529a08d9e1827c4de6bae"
-      type :backport
-      resolves "https://github.com/MediaArea/ZenLib/pull/174"
-    end
-  end
 
   livecheck do
     url "https://mediaarea.net/en/MediaInfo/Download/Source"
@@ -25,20 +13,12 @@ class Libzen < Formula
   end
 
   bottle do
-    manifest_sha256 "49d35fce92ca643198c1cb85b6a6d08a86ac7e3cb332d1fbee6804e96f0a4b9c"
-    sha256 cellar: :any,                 arm64_golden_gate: "e00a437bbe86cae8dd2ddca1c8cc15040ef744f25b77b6adf575ba67038e9f9e"
-    sha256 cellar: :any,                 arm64_tahoe:       "ac591a473fcc4560644040121ea380ff05b3c9d376cae1e9126c40a62e2daf03"
-    sha256 cellar: :any,                 arm64_sequoia:     "de3f0317ed82fd66a7bf6d5a4e876693c932b1a32f2974b02c4abf7b9ab79221"
-    sha256 cellar: :any,                 arm64_sonoma:      "c12e982c8e86f4c1fd8b5aeb9e2f29a5f9d4f83c106b0ba68383e43e67fdec5f"
-    sha256 cellar: :any,                 arm64_ventura:     "2550179d73b7f536e5684ae85b7487d8e9f5da7eeda4fa4a3008d01a121a9b9e"
-    sha256 cellar: :any,                 arm64_monterey:    "93295764f863aba841139305a68963d84253c6802905a914094eaad6b7273623"
-    sha256 cellar: :any,                 arm64_big_sur:     "4b820f6f232a1f473f07593a9248ab487d7201f7b5b02fab576d6ec552be2f09"
-    sha256 cellar: :any,                 sonoma:            "e7eed161ae90ec89df5168da54ba0232341d6731bcad47e5e0443d02345719c2"
-    sha256 cellar: :any,                 ventura:           "7e02045ed71e1768d7264b7a99ece14002dcf1964de433db80d503fd23ea59ff"
-    sha256 cellar: :any,                 monterey:          "2ed8ddad29956aa083abc3ed7033b45bbc24e978a1eb0bb0ce62cb8befa26e40"
-    sha256 cellar: :any,                 big_sur:           "5bc397c5c89a3fd8138e4c52e55815ecf2fb9f7da107aaf5d2c79fa9518304b6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e319284f784aa2603799c5500e0a688eb210f11755ec4b8b0114649d82a7ff4a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b5fec7fc988c8b996f28e173e2ca09f561aa9883f9630c60066cb3bdc2d77f60"
+    manifest_sha256 "f8b2ef84910a05aa18c28127f4371f08d912f17891dd312a0188c1df788c9177"
+    sha256 cellar: :any, arm64_golden_gate: "079bda10b8559f2b215a5a71fd969a58fe755cc71cc1c51f639d422c3212517e"
+    sha256 cellar: :any, arm64_tahoe:       "5be9914884a60ed2c45a07f79dc4ff9a99fbb4f13e0f615284415907a3b2a5f4"
+    sha256 cellar: :any, arm64_sequoia:     "3baf41805b236a918440c7382610830bc9de7ee1bd28e1b53a9a6e4e893ea60c"
+    sha256 cellar: :any, arm64_linux:       "63192448e26eb17dac635649892cefe8964ccc9a965b2cd5bde1c6a65ee78ce0"
+    sha256 cellar: :any, x86_64_linux:      "1c735eeb14896b1a7d9a43d7aa2b905e21a81021ef135d9cbe3b791857a2316c"
   end
 
   depends_on "cmake" => :build

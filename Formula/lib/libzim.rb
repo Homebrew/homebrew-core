@@ -1,19 +1,18 @@
 class Libzim < Formula
   desc "Reference implementation of the ZIM specification"
   homepage "https://download.openzim.org/release/libzim/"
-  url "https://github.com/openzim/libzim/archive/refs/tags/9.8.2.tar.gz"
-  sha256 "38f8e2139a089f00196f288f52f2d0677a6becc218f380b54ca70b6f162398bd"
+  url "https://github.com/openzim/libzim/archive/refs/tags/9.9.1.tar.gz"
+  sha256 "e93e04278e0816bfc0e3c88575a1ec226d8e85f14b338fb12d3558f2b07a2f2d"
   license "GPL-2.0-or-later"
-  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "c721f53789cc71812f1a7c5a0f3d84125edf8d13530e615f9600a19533985685"
-    sha256 cellar: :any, arm64_golden_gate: "0db912894c4387fe3b132a639247bb16e1f3ee86b13e5374d4189bde99eb2b46"
-    sha256 cellar: :any, arm64_tahoe:       "2985000cf5aededc859768d588463139f7a38149984c0d7059114dbb3975f1a1"
-    sha256 cellar: :any, arm64_sequoia:     "eba12048cdf92f2f6582b2f541b45911bd36e68498e56809f8f2719b6daad3b7"
-    sha256 cellar: :any, arm64_linux:       "d1667f97783814bab1f781293f37f3ab8bd8d265770cc6e0a28f27cca0821ca6"
-    sha256 cellar: :any, x86_64_linux:      "93b6d3cb64bfe6a2668226760e9229ab5eed25189321712b27711e2115bacf2c"
+    manifest_sha256 "d78fecded04e314cba5a5601fc59a52e7d2f9d243763ca788eb8852aac9cff2e"
+    sha256 cellar: :any, arm64_golden_gate: "bf1b4300ec718e321295a612e6ebf5d95b5a43dd3b0c9008589b15f71b7bb7db"
+    sha256 cellar: :any, arm64_tahoe:       "b97f24fb5bce7e62025bd8f5d629c17aa96cdc3871b5df700ddc536b3676a630"
+    sha256 cellar: :any, arm64_sequoia:     "d6a70a2e0f20d3b135bd36fa8fcf0bb3808e075d57836ec2c0b36c26080f4545"
+    sha256 cellar: :any, arm64_linux:       "41d6533de282e2b482c82c76de4e9935d4ea7a5daf2111d16e1a93bec1872ff7"
+    sha256 cellar: :any, x86_64_linux:      "921f03ac6c30797b1a8a910feb81b8433ae73a663e277abeeb4def6466ec182f"
   end
 
   depends_on "meson" => :build

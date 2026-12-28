@@ -1,18 +1,18 @@
 class GitTown < Formula
   desc "High-level command-line interface for Git"
   homepage "https://www.git-town.com/"
-  url "https://github.com/git-town/git-town/archive/refs/tags/v24.2.0.tar.gz"
-  sha256 "592e067a54712b36c5eac50af2cf8aa6d4030359f5fad3b16fe5779e0eed1aeb"
+  url "https://github.com/git-town/git-town/archive/refs/tags/v24.3.0.tar.gz"
+  sha256 "6ceaceef7fa5fb6df515de486fe5c534e71f1e0cfb94d54de6214c0ef2905a12"
   license "MIT"
   head "https://github.com/git-town/git-town.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1e7f1fd26673197e8c19464e44eba575c41b2afa48d7bff7ba477b61cc00bd96"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e8d0c08cc73bd1e8d3a2ce41237539c6e21df8ad691a4223882a3c45ad75c25"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e8d0c08cc73bd1e8d3a2ce41237539c6e21df8ad691a4223882a3c45ad75c25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e8d0c08cc73bd1e8d3a2ce41237539c6e21df8ad691a4223882a3c45ad75c25"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "44328408cfde092498c7265e7c40d447a334d5787d0ff1d5e8134c59428700ef"
-    sha256 cellar: :any,                 x86_64_linux:      "81bfc303cc61b342a0a0449e647854b93f779fbbea9f6d599eb7e603809350d8"
+    manifest_sha256 "87b119596e63861e79c85592a60480c75e87a2657dec61075a4c146fd8fa2088"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d11fe3a2936aa9a1c250be25c084199ce1b14dbfdac6c98d693956bd5fa6b1c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d11fe3a2936aa9a1c250be25c084199ce1b14dbfdac6c98d693956bd5fa6b1c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d11fe3a2936aa9a1c250be25c084199ce1b14dbfdac6c98d693956bd5fa6b1c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "20df70b14a3ea860a593c9ca03e753da12f98481b2ccddb9ba060c9c2549bea0"
+    sha256 cellar: :any,                 x86_64_linux:      "103e66c6e83ed9f692c114f17c10dd98ba74a82eabccff3715ddd8c410a42bd2"
   end
 
   depends_on "go" => :build

@@ -166,6 +166,10 @@ class Dotnet < Formula
     end
   end
 
+  # Bootstrap build downloads upstream .NET to build .NET
+  # Test verifies `dotnet restore` which downloads dependencies
+  allow_network_access! [:build, :test]
+
   # Perform "1xx" or "2xx/3xx/4xx" Band Bootstrap. Skipping stage 2 as didn't work via documented steps
   # https://github.com/dotnet/source-build/blob/main/Documentation/feature-band-source-building.md
   def bootstrap_build(with_shared_components: nil)

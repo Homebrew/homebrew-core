@@ -12,7 +12,7 @@ class Cimg < Formula
   end
 
   bottle do
-    manifest_sha256 "df4e836dbb7b6bd07d590ee84a8d6ed205c650f486afa5b1a084945e324503b8"
+    manifest_sha256 "8e8740f7f10d1aea0903d01a838028121fef386455c80c16db83ac90b3a438f1"
     sha256 cellar: :any_skip_relocation, all: "1f42cc8334bcbee79b01b857652df6e0fe0054e51319cb80dfa2590327256a21"
   end
 

@@ -1,18 +1,18 @@
 class Shpool < Formula
   desc "Persistent shell session manager"
   homepage "https://github.com/shell-pool/shpool"
-  url "https://github.com/shell-pool/shpool/archive/refs/tags/v0.11.7.tar.gz"
-  sha256 "a521a6fc38434c6f881145b726ad4101e4bd1dc06f6f17260fdb881b52f172b6"
+  url "https://github.com/shell-pool/shpool/archive/refs/tags/v0.11.8.tar.gz"
+  sha256 "d73937c9ecd7c3e5f3d92317e686b90786ce615bb14582431438d27e6c2e5ef6"
   license "Apache-2.0"
   head "https://github.com/shell-pool/shpool.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b0d37bf90c8235b353de96de2a9c23a22395f28ba8ef242810c9860c0a7bf399"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72ec397c6d873c0251feee74c9a79711b03133f855782159f2e53399c449280b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba86152b660fb83d52f2ec08b5bec088d0deccd6c9e6b6b313617d04590dfda6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de7f2dd3a8903729d2f6de370e0ee49b587f20656c873cc929247e1c5893af94"
-    sha256 cellar: :any,                 arm64_linux:       "f0b3d0201c717954bfd23d978a28c11348cf139f471aede3fd92b8040a42cca9"
-    sha256 cellar: :any,                 x86_64_linux:      "51615bd83a356ea5df941250ef41ede269dd78819fcb4f1279ed13e2c9ff503d"
+    manifest_sha256 "fd5980abd2282e06f1b9c11a0174080fcd14eafb389eb4ea2ceeb327af52eb9f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6ccd439e144783d49e597adc6ec58d6529e1b80cf52dbefbceafe4291c9945a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb398d7c7da1df27e97868beae4e1924128232391360467c46e3eb1994e3381f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a1099868dc1ac298983fb2ba7b5b78335b23b97882c28e7734ae4c2651975e2"
+    sha256 cellar: :any,                 arm64_linux:       "dbb114d4fcc7a0219eec87664a9271ee890506efec650283f4a02a8c8d1664c3"
+    sha256 cellar: :any,                 x86_64_linux:      "2e89d3fbcad761646ab126c17f5a2b24cbd48a63c6c2ec83efb0d483bf3ae3c6"
   end
 
   depends_on "rust" => :build

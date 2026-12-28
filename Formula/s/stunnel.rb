@@ -1,8 +1,8 @@
 class Stunnel < Formula
   desc "SSL tunneling program"
   homepage "https://www.stunnel.org/"
-  url "https://www.stunnel.org/downloads/stunnel-5.82.tar.gz"
-  sha256 "8e7438ccd6b3a2ab05182d0846e112a56a7f557ecdee40de07bf67820008bef7"
+  url "https://www.stunnel.org/downloads/stunnel-5.83.tar.gz"
+  sha256 "986a39247ba6531a2c5c460cd2f74beb15160e8f3ce452c37ba3622444701ff2"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,13 +11,12 @@ class Stunnel < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "807c8451b73d319754daac05e6db8ed6b1867fb3254bbf37b043c66ea6101457"
-    sha256 cellar: :any, arm64_golden_gate: "4044153e9399a0fb0b9cef7909bbd2af734d8544b7ad9f97df792cb33673ae11"
-    sha256 cellar: :any, arm64_tahoe:       "03ff961d9d1484ef6c5ec0102d2d8ce0ea63c9e79289a04d131507aa94dd1bf3"
-    sha256 cellar: :any, arm64_sequoia:     "2ca637904a66de67e377c34661fd60702398032ff1a71805e021e755bc1a9066"
-    sha256 cellar: :any, arm64_linux:       "70353f0367b261072717e6a4b7e8fd1269682f5d488503733055fd27ff89ee1b"
-    sha256 cellar: :any, x86_64_linux:      "3d092ce85bba5c37aae0be718e3f4dfe10530468281f6deadafcf0375b89f17d"
+    manifest_sha256 "aba8308df53c5e3db101b771a01d556cbce41d414f54881ddc1a593074297492"
+    sha256 cellar: :any, arm64_golden_gate: "da881f54a0cc2d19e40588c903af610bad24b242f948b47ec44e01a0f172c948"
+    sha256 cellar: :any, arm64_tahoe:       "c9c07a8cb75d2ec67ae6049186d7cde1e5f2049b48b797e5d760112a66b7e3c2"
+    sha256 cellar: :any, arm64_sequoia:     "0f78f0903041df92f07562c23800d8e6f5eef2c5e6b33eee7918cb3850f4f79a"
+    sha256 cellar: :any, arm64_linux:       "c77da62847ce87eeb232d506f1d9e0f54f957eab7cbe0c2c6563367339407b94"
+    sha256 cellar: :any, x86_64_linux:      "58d6c8c216fa04f27544531909867a5de700846327dd700f502d518dee4cecc7"
   end
 
   depends_on "openssl@4"
@@ -25,14 +24,14 @@ class Stunnel < Formula
   deny_network_access!
 
   def install
-    openssl = "openssl@4"
+    openssl = dep("openssl")
     system "./configure", "--disable-libwrap",
                           "--disable-silent-rules",
                           "--disable-systemd",
                           "--sysconfdir=#{etc}",
                           "--localstatedir=#{var}",
                           "--mandir=#{man}",
-                          "--with-ssl=#{formula_opt_prefix(openssl)}",
+                          "--with-ssl=#{openssl.opt_prefix}",
                           *std_configure_args
     system "make", "install"
 
@@ -40,7 +39,7 @@ class Stunnel < Formula
     # which would usually require interactivity to resolve.
     cd "tools" do
       system "dd", "if=/dev/urandom", "of=stunnel.rnd", "bs=256", "count=1"
-      system "#{formula_opt_bin(openssl)}/openssl", "req",
+      system "#{openssl.opt_bin}/openssl", "req",
         "-new", "-x509",
         "-days", "365",
         "-rand", "stunnel.rnd",

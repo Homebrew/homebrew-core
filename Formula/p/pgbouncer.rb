@@ -1,8 +1,8 @@
 class Pgbouncer < Formula
   desc "Lightweight connection pooler for PostgreSQL"
   homepage "https://www.pgbouncer.org/"
-  url "https://www.pgbouncer.org/downloads/files/1.26.1/pgbouncer-1.26.1.tar.gz"
-  sha256 "00886a2994b4844cd37110970df777772cfc42a74c400522c82fba509a3f42d9"
+  url "https://www.pgbouncer.org/downloads/files/1.26.2/pgbouncer-1.26.2.tar.gz"
+  sha256 "bc3c7241160cda1648d34a89bea317b2a0be5db0a276b4232b4a880d603956d7"
   license "ISC"
 
   livecheck do
@@ -11,12 +11,12 @@ class Pgbouncer < Formula
   end
 
   bottle do
-    manifest_sha256 "28e42210007d6eaf852cc2c7f99cf66ddcda4102c23b46ac6a83b9692665b489"
-    sha256 cellar: :any, arm64_golden_gate: "33ce961a07aabf35bb734bb6e59f95d7e324fc77efb73e3861e02f445811ac06"
-    sha256 cellar: :any, arm64_tahoe:       "8823b3d355d1f637a93a5ee495a0f77d5b95c0503730e4f80af7530bfebeef35"
-    sha256 cellar: :any, arm64_sequoia:     "2826a9b5bd3784b53a8ffc261da4524fb304cdd5bf401b3f6c8a9c51d3433964"
-    sha256 cellar: :any, arm64_linux:       "1b04827ae40fe2a6c0e4387f88e5e2297bc24eda8c7b9889ab038ba88fec1219"
-    sha256 cellar: :any, x86_64_linux:      "bb5169f6b1381ab86420e3d67b0ec056e12206a5a55e1db7faf4338d650d9734"
+    manifest_sha256 "6e094ec203054c9276f02382d1ad496efe90eddd880344106e9da208128ae02e"
+    sha256 cellar: :any, arm64_golden_gate: "cf97c79c077dfe2a799cf76a0c78df062d7708cf570e1347a1ab1ada75969fda"
+    sha256 cellar: :any, arm64_tahoe:       "54cfe961ae51bf483f918b3a293c9f2249149d68ca14ef78c93dd32955587a44"
+    sha256 cellar: :any, arm64_sequoia:     "46c7dd6b09b15369f7c2c31af107f9c3ec51911561763b4816bd686b80890ad0"
+    sha256 cellar: :any, arm64_linux:       "31b78948217ce28c818b1434e8cb357ad7b95c6021eb878a06b94f4951223122"
+    sha256 cellar: :any, x86_64_linux:      "bcbe2c61247887841c0872474c5bd5a56fdc575fd4825fd96e2fa29e98caf5ce"
   end
 
   head do

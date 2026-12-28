@@ -6,7 +6,7 @@ class Seqan3 < Formula
   license all_of: ["BSD-3-Clause", "CC-BY-4.0", "CC0-1.0", "MIT", "Zlib"]
 
   bottle do
-    manifest_sha256 "8e34f646e58543ca636f33ff64d00ac435838c1dbf5f9683284da098b63541ac"
+    manifest_sha256 "c383f2a538b08908ee13c011c342d72f50f1cd94939d5a993efbb687106f21a1"
     sha256 cellar: :any_skip_relocation, all: "499d33a9a9efa955370914435e49c28c4b49c1a688370486edaee273831589f1"
   end
 

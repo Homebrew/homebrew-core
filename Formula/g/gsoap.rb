@@ -1,8 +1,8 @@
 class Gsoap < Formula
   desc "SOAP stub and skeleton compiler for C and C++"
   homepage "https://www.genivia.com/products.html"
-  url "https://downloads.sourceforge.net/project/gsoap2/gsoap_2.8.148.zip"
-  sha256 "c3e1ff43df91f2d3915706fa6d756013010d854a751dc80f7f91719ee1e47526"
+  url "https://downloads.sourceforge.net/project/gsoap2/gsoap_2.8.149.zip"
+  sha256 "72ed7d98d0b61a8e64705115cbe4da26d1a2d5358cc65b68f7d9ca40fb88bf0f"
   # Parts of the software are alternatively licensed under gSOAP-1.3b, but this
   # license is considered non-free by Debian and Fedora due to section 3.2:
   #
@@ -19,12 +19,12 @@ class Gsoap < Formula
   end
 
   bottle do
-    manifest_sha256 "7988c5026f3c27b77b769525988a76fc001340ccc2501e0b46349accd26ab52e"
-    sha256 arm64_golden_gate: "643650d58d07a01386de9ba345ac42a144646e44c193e6fe509cf74db4e01d5b"
-    sha256 arm64_tahoe:       "7d0d6b42a0c3fe7b51f20eee7a28afc16129d2e1aaea5670294c77f9faad6672"
-    sha256 arm64_sequoia:     "6677c69c548cb0db590b87f859e67ef6e06001764eb7ac5717d9dac2ed3f8919"
-    sha256 arm64_linux:       "fec73ee47bb2da87acaf4647679645a9728c46a0a3182367598161152880cad8"
-    sha256 x86_64_linux:      "e8ac0533b0a1f3f5f846dd718cba6796f65ceffd176258ee481d86440d710371"
+    manifest_sha256 "b15f399b02f6157a92192fae8c8c46555c8b255c072b3696d748bd65ec549897"
+    sha256 arm64_golden_gate: "e5ad9c07f9955742f35742bca9d40a44ab05407418e544f681082a453943f83d"
+    sha256 arm64_tahoe:       "d20635859ea18431a68ae878acd2e43080783eb6a86b0183433a15f463c08ab7"
+    sha256 arm64_sequoia:     "32441ad519cb5879128953f2f8231b0d5471bf4787a3769c307626304cfe48c3"
+    sha256 arm64_linux:       "40a1963eeeb242aa7b060c82aecf23d3c115c2bca8b22d33f162efd9219a1b40"
+    sha256 x86_64_linux:      "41b538df9a0a72c70d6e4a0cc0f3cad0ea36f63d39d1dd63af1c52e44778b2d1"
   end
 
   depends_on "autoconf" => :build

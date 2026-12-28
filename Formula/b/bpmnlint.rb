@@ -6,7 +6,7 @@ class Bpmnlint < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "51156e59320c4cabc69a753cab3a8f473c25150c23f5ecc21e3b830b05101119"
+    manifest_sha256 "88260060ea688a715c2ed4aee48f4f55b3d720a4c44c23d3ef36aedfc739cde7"
     sha256 cellar: :any_skip_relocation, all: "b7cf18dacef477e5f4e4c0f0df22a96d9e726d3bbae6afcecbea78983121e86f"
   end
 

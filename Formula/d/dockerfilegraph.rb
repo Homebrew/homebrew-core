@@ -7,7 +7,7 @@ class Dockerfilegraph < Formula
   head "https://github.com/patrickhoefler/dockerfilegraph.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4aaac6f4fe8c43e54a2762f9335269765fd198f60a1efebf7b17342a49f85284"
+    manifest_sha256 "e1414809e7c1bb1bf1b80f889521849a04bba8066e98b1c583588f38f511a015"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af88c5a7400d1b84e60361479b2e0e5ba4723ee49816571b9ccc4f1cfc830c08"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "af88c5a7400d1b84e60361479b2e0e5ba4723ee49816571b9ccc4f1cfc830c08"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "af88c5a7400d1b84e60361479b2e0e5ba4723ee49816571b9ccc4f1cfc830c08"

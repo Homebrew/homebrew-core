@@ -7,7 +7,7 @@ class Ktor < Formula
   head "https://github.com/ktorio/ktor-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "53d8b7dbfc6e5638fdb2e8bf464666054c52a4e22a1ae5607e073c2b1002465f"
+    manifest_sha256 "598e71bd952774b485af600964e30c8da4995be81517ddb9b4759a63aacf4586"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e01e19290b9091792d8b86095d2541fc41ccc71680fe324dd4e0ff8f7f161d6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf36667b503c7b500a4f4e23dfd44729aaf2184eca250f676ae99c4128173346"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "556a4b23d03fbbd2e54734decd1f7e92905fd2a13af8073a88dbcb727bc1c4c2"

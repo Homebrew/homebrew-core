@@ -7,7 +7,7 @@ class Gws < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "9ebdb03f29fb42bac60a957a5b9f1cdb8b08ab05a9590c971f936422507b8314"
+    manifest_sha256 "b20970f7d0cba51336bc236c90eb50fa978f594772e6456264d39e4f876738ef"
     sha256 cellar: :any_skip_relocation, all: "0d31f65a9ff26f5e0d80055636889fe835445ffcdcccb144333e042ae2b771aa"
   end
 

@@ -1,8 +1,8 @@
 class Haproxy < Formula
   desc "Reliable, high performance TCP/HTTP load balancer"
   homepage "https://www.haproxy.org/"
-  url "https://www.haproxy.org/download/3.5/src/haproxy-3.5.0.tar.gz"
-  sha256 "0b020ef39f9dc4eaa1e27bbb66c857666bbf0564530153fe4adf66fd62924d6c"
+  url "https://www.haproxy.org/download/3.5/src/haproxy-3.5.2.tar.gz"
+  sha256 "c20a9f99784f39ca0f198df0220db84ce6be2c80bed7d4cd17c5401c8992b9ea"
   license "GPL-2.0-or-later" => { with: "openvpn-openssl-exception" }
 
   livecheck do
@@ -11,12 +11,12 @@ class Haproxy < Formula
   end
 
   bottle do
-    manifest_sha256 "25770d386d6a1f490c6fbeaeea94f290de5a64c6f72958dcbf3786b5d47556fc"
-    sha256 cellar: :any, arm64_golden_gate: "f6e3f0d4a80ca0dd33ed276448868287d7b183e2847a2020c01665d52b26fcf6"
-    sha256 cellar: :any, arm64_tahoe:       "effd5dd00c40d550f3efcc1e518599c95d79e9f2708e2e4c09a620ce520fcacb"
-    sha256 cellar: :any, arm64_sequoia:     "1b4600ddf3a764f7e18859990397b34ad4a34f0ef9394ea36960ea704ef497fa"
-    sha256 cellar: :any, arm64_linux:       "6e7305797509e52ca1a1a1f0789d9b118057e6bec42c7f0eed83b5632ecba332"
-    sha256 cellar: :any, x86_64_linux:      "cd60be45a4bd3a779fa5a3a22d47d1bf7e11bd4e6c98000610f020f1605dcd37"
+    manifest_sha256 "eed6ae46bcf44da52f6c1e4cd5e8d74c4343da55c85a360c71b0f89908bdc420"
+    sha256 cellar: :any, arm64_golden_gate: "324c11773ead0406def99021a7152f264eb7f3de9def956527c98cf3726c5fe2"
+    sha256 cellar: :any, arm64_tahoe:       "bb1f7596952373d93aa4d5785dd4450a917e24e41dca08f8bf020fc7e71a5653"
+    sha256 cellar: :any, arm64_sequoia:     "c8be9ef3ad174de62750838674b8eee3362b666e0ac2a44f1f20cdf1db06e5e1"
+    sha256 cellar: :any, arm64_linux:       "fd74ca21148cb628e36d5d96f2b0415f71186edcb01edd656a9a16bbb9e3a41b"
+    sha256 cellar: :any, x86_64_linux:      "3dcad689b7ef5c3429667ee260d258b0e7a4417dcf638ab5313566c8acc7ce56"
   end
 
   depends_on "openssl@4"

@@ -6,7 +6,7 @@ class SafCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "75abfdbd63bd0496194699fd0281efdf298b7651fab3957c2d5487583c702f39"
+    manifest_sha256 "82400af60b850b3a465214c38adfaf158ee75e0cc57297e3f214b9447696234e"
     sha256 cellar: :any,                 arm64_golden_gate: "e3a3672273522e2919986b785a42f7b2ce536d7bbded2fb6d6cd217a26a032b7"
     sha256 cellar: :any,                 arm64_tahoe:       "e3a3672273522e2919986b785a42f7b2ce536d7bbded2fb6d6cd217a26a032b7"
     sha256 cellar: :any,                 arm64_sequoia:     "e3a3672273522e2919986b785a42f7b2ce536d7bbded2fb6d6cd217a26a032b7"
@@ -15,6 +15,8 @@ class SafCli < Formula
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -4,6 +4,7 @@ class ApacheArrowAdbcGlib < Formula
   url "https://www.apache.org/dyn/closer.lua?path=arrow/apache-arrow-adbc-25/apache-arrow-adbc-25.tar.gz"
   sha256 "de2910f951eeb3c57d882e621a32d133580cc6b0ad01ac25056f4ac709b8b2c0"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/apache/arrow-adbc.git", branch: "main"
 
   livecheck do
@@ -11,12 +12,12 @@ class ApacheArrowAdbcGlib < Formula
   end
 
   bottle do
-    manifest_sha256 "9b48102c4e5e99e4ff0f7baa20af1ee66085ea14901a064fb9705c02b810cb0c"
-    sha256 cellar: :any, arm64_golden_gate: "fdc7e4a6a2e4e5c3187670fb2ae110163149cf8efbcf791bd5f3fd20d7c3ecf7"
-    sha256 cellar: :any, arm64_tahoe:       "3f6a7b829577c7f5a814971190bad4dbf806c4bb38ac9f007ae3134f06de0fe0"
-    sha256 cellar: :any, arm64_sequoia:     "35f137b7227b159b726828a56f517fd722a23075dd2404086677b7f1e3d58b59"
-    sha256 cellar: :any, arm64_linux:       "acd88f4875d03bf090a232e0b489e6110d0e0520bc4a8d676cfc1f1068dc8c81"
-    sha256 cellar: :any, x86_64_linux:      "9d47877852c9a603cc0bcaa8b8459da9c5571fbea9ac6980f601d159cdb76a02"
+    manifest_sha256 "912ea6c9a97f9fe8dfb623fb746d1c4051cdf48e75a0c8633cb414ce5626ca4d"
+    sha256 cellar: :any, arm64_golden_gate: "bc50f6c72d4878479d1bff6251bbfaa0b8fe90d3ed8c79798c06d33d580817e8"
+    sha256 cellar: :any, arm64_tahoe:       "9684bf30a7bc24754377cadc95d87ee4c3413a5d111e8ca19b51d00987fd96f2"
+    sha256 cellar: :any, arm64_sequoia:     "447e3a65f96b3d0289b8f76ea3c8824848fa8eed195019d87da0cff1aff9841e"
+    sha256 cellar: :any, arm64_linux:       "9c2a7d5bec02204d4019060c858b5988aac193806cae88ae68162a0e998987de"
+    sha256 cellar: :any, x86_64_linux:      "0a5ae38e08b2b9971ad2c8171c37664e17dcae4c4bbef5c640cea4928ca48494"
   end
 
   depends_on "gobject-introspection" => :build

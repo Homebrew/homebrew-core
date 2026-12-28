@@ -1,8 +1,8 @@
 class Regal < Formula
   desc "Linter and language server for Rego"
   homepage "https://www.openpolicyagent.org/projects/regal"
-  url "https://github.com/open-policy-agent/regal/archive/refs/tags/v0.43.0.tar.gz"
-  sha256 "0b1d03ef26a0d4282facaba811362d2784c7bc0aed0a5b4df270b413cc0dc6be"
+  url "https://github.com/open-policy-agent/regal/archive/refs/tags/v0.45.0.tar.gz"
+  sha256 "0035f12ba8e9fa7377bcfcdd2af42d0dd3632e9074cde5a7e152581def50e608"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/regal.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Regal < Formula
   end
 
   bottle do
-    manifest_sha256 "d56f5f24a38a5df431541957475b10bacb7e6c80da42da46c9bedc869cdaed0f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b62c1d88ad24042ef9c287778efc2a06c11408913e61c060ffc05ead5da6731"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b62c1d88ad24042ef9c287778efc2a06c11408913e61c060ffc05ead5da6731"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b62c1d88ad24042ef9c287778efc2a06c11408913e61c060ffc05ead5da6731"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a36d61453505489408de35a841f03fe6f4511ad6705e35e1518636cb78d97b3"
-    sha256 cellar: :any,                 x86_64_linux:      "7ca0a7c15df35c114483a97a55aa65c451661a6575e6897a82e1e468e8f6e413"
+    manifest_sha256 "d700a2e2e126f297ec1a5d94ab10a32310f710191c2fd2ae79bdbfea0e9e47a9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8f16c116e876421e8035d98df307d28f42775f67da816d1a877a5200b4a5d67"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a8f16c116e876421e8035d98df307d28f42775f67da816d1a877a5200b4a5d67"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a8f16c116e876421e8035d98df307d28f42775f67da816d1a877a5200b4a5d67"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2eda6e6ed5c546b93ad43859d575a8b919af0c39c79c0abc81b3f64e7e40f582"
+    sha256 cellar: :any,                 x86_64_linux:      "52846cec1674e8c3865b8512649c47b615e242b884631fdf876d39458adf5f1e"
   end
 
   depends_on "go" => :build

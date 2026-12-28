@@ -7,7 +7,7 @@ class Gopeed < Formula
   head "https://github.com/GopeedLab/gopeed.git", branch: "main"
 
   bottle do
-    manifest_sha256 "87c0f56c620d0b81211928b9e05b25e77e71a2d6fff4a6e45a5d7afd53dd44d6"
+    manifest_sha256 "7f77264e8f8aeb99eff52d74b72354f7a38b964fe5cc790c3a29fca8cb3a897e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2d452584b6af4bee6e5dbcd2bdf436d48b785bd885cb9d6148a24fedcd5c42d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d42ab062bb33dfc1bcfa8126d2867a44d8e7b33239bad1246af491a52cc93df2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "edb3ced7717de9bb981b4446538e1be45a2526e6f2469db7d482f5fe324dbcf1"

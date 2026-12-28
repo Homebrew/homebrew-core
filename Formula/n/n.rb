@@ -7,7 +7,7 @@ class N < Formula
   head "https://github.com/tj/n.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f46313c1142ac85cfa80f43fc6dba5bc3b2c11e291258560728c86f04247a6cf"
+    manifest_sha256 "33e81185ba8ef5ed24df13f6a43c1c9f7f141e25b97b41f84ec44125165c7c74"
     sha256 cellar: :any_skip_relocation, all: "7d9c380a97d3f1fca3a468cb945038a721a1891f20b276b965d03d0f05de51b1"
   end
 

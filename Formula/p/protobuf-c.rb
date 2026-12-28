@@ -4,16 +4,16 @@ class ProtobufC < Formula
   url "https://github.com/protobuf-c/protobuf-c/releases/download/v1.5.2/protobuf-c-1.5.2.tar.gz"
   sha256 "e2c86271873a79c92b58fef7ebf8de1aa0df4738347a8bd5d4e65a80a16d0d24"
   license "BSD-2-Clause"
-  revision 20
+  revision 22
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "b56fa608e66218127900452b79c8e6c5f2a0d9e196a87f3dc6247550e419598c"
-    sha256 cellar: :any, arm64_golden_gate: "85448989d575d6446049b55ceb00e124fe10926a7e821260267751e46f40e6fa"
-    sha256 cellar: :any, arm64_tahoe:       "5e0c76470b2d4a38b1da787b4c4c4f8068777fe539ba246671c430caa2b4944b"
-    sha256 cellar: :any, arm64_sequoia:     "69edb8458f7665eebf89cbd4a17a5440da7916d395301b8daef1d0495fb1d6c3"
-    sha256               arm64_linux:       "31130879b840f0b5d44b5b11704c248198e752378ba49113c0148edecf0c4d2d"
-    sha256               x86_64_linux:      "209741c1388b065927085210e42586dffd273107b5d577b7373cefaf8d661dc4"
+    manifest_sha256 "38bdd754a6b92cb2d839be8a4eaa177290da3123d2c0986f3b3a2dc4e4343f33"
+    sha256 cellar: :any, arm64_golden_gate: "298cf8bc6b10c67e297de0f425901471687667793e764f1add9a96e791afc5ae"
+    sha256 cellar: :any, arm64_tahoe:       "62b62658ee75a4de6d113dd7e40613225221071643ce438faeb33d6f99237ce3"
+    sha256 cellar: :any, arm64_sequoia:     "ceb33ee698cca4932afdd8e499d59b00d48624f7f3120394e83a816cac79a039"
+    sha256               arm64_linux:       "6384bb64140f7c175ffb19a0eedcbe8b97c95cf9a2be902bd0bfb02b4d9e33bb"
+    sha256               x86_64_linux:      "6659bd77c36288ceaa3259c4a903ef1f647f1960cb6a11f29d32bf0eabc3717a"
   end
 
   head do

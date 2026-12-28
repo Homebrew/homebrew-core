@@ -7,7 +7,7 @@ class VolcanoCli < Formula
   head "https://github.com/volcano-sh/volcano.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c802df1aa448bd7f3aac03b349564a32d3b572ece9ae7d2cbb3985791613be68"
+    manifest_sha256 "5a4eedeb439bda45cd9a1fd11b8eac06dbd8a7c36ebe80957ddd633e1b450819"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaa6e7a5e5ec8f73f755e9668d76d4e6b72ed7470d419288497651efa4478054"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e68c6ef993b9854fd7fe24a8b4e2d6da08d78576389c41c33e5c6b3d83e30a34"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7a020105d9b45bbb845978472c263f1bc8df341abf2d0f28069f85116640eb65"

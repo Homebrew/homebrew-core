@@ -7,7 +7,7 @@ class Hermit < Formula
   head "https://github.com/cashapp/hermit.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6a793e4c2c5b0bff159882e1fe1cbfd4d7066c2ec37f6d0d2eab7cd62c148791"
+    manifest_sha256 "0772023e8aca0a2157955380cdbdab8f51e5c72c238c4ce33d8a7e2cb02dfec8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ac9962745abea31e971b07a7635b06b89e7b045dd6bdef688b6f48955caf381"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c270c9e219e27445fa801865735462e910d0827543f34ec499013fa4d77cfe7f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "261692c652c4abdec4a609dc6d19d18f8ea35a7b68965877af543862ebb1730b"

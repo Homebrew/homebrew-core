@@ -1,20 +1,18 @@
 class Nagios < Formula
   desc "Network monitoring and management system"
   homepage "https://www.nagios.org/"
-  url "https://github.com/NagiosEnterprises/nagioscore/releases/download/nagios-4.5.14/nagios-4.5.14.tar.gz"
-  sha256 "dce59f306577789c56d2748471d4c3856ecba8572d6b0811cf79f9de2f9afabb"
+  url "https://github.com/NagiosEnterprises/nagioscore/releases/download/nagios-4.5.15/nagios-4.5.15.tar.gz"
+  sha256 "05e41aeaa8cf04e2d83ceb7a758ff2c7f83c8ba8261da167cc859bf6ede0ea5c"
   license "GPL-2.0-only"
   head "https://github.com/NagiosEnterprises/nagioscore.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1ce0884e56f7968f003dbd69de75341eec0c907b3f9897cf5c98954b9ebbcb7a"
-    sha256 arm64_golden_gate: "99dc9a2ffde766966494520e6a10ceb4e3a7860d78997de82ede4982666c2b84"
-    sha256 arm64_tahoe:       "ba4c8b095224835ee6c835b58b2f609110e7a5df460d42ebcb686141d5063f47"
-    sha256 arm64_sequoia:     "50a64fd089e465294abcf6f70516d7fde65aa6260ea32f25eb387bc6c85bf75a"
-    sha256 arm64_sonoma:      "a196eb64fd6d0fd3f2bcaefa579538bd8664f1de9e4cbf6c76f30c01d776582f"
-    sha256 sonoma:            "b92f4b00522b8cdb201935e841aae21c81d97d0f06a2b1fbd63e68564a771a07"
-    sha256 arm64_linux:       "cacba4d0bdf32593ad267845828586f06cae71f45f49e960db5e78bef9dab1cd"
-    sha256 x86_64_linux:      "024222f9b5f370620b8064b39b6a936865e2f27071d1f1f728b245918993cdc0"
+    manifest_sha256 "440d0f50ee3b9ff7b77a784b347250ae99b96b65e7be848c7c8fa4b4af4ede30"
+    sha256 arm64_golden_gate: "73d6697aee96fe4f0dc3828d4504c104d107271e87c69076854c246d00f985c7"
+    sha256 arm64_tahoe:       "fb5b7b651481ca70f35e9cf48ba172b995ab87b72cd2b1ae7ec64e9f02e2bfbe"
+    sha256 arm64_sequoia:     "0857f31c7ba16f22882a99b0d479a3c52fcf6b2c7718859e0f439f65f4f0531b"
+    sha256 arm64_linux:       "1cdff24869f9ee99118226f725d8c567b28d0fccf9534ba169f9a90142e42f0f"
+    sha256 x86_64_linux:      "24df8a4df0529565d7e9f8b2e94d340878bc1e879f4456a05e5dbb2733ada1b1"
   end
 
   depends_on "gd"
@@ -25,6 +23,14 @@ class Nagios < Formula
 
   on_macos do
     depends_on "jpeg-turbo"
+  end
+
+  # Use `getentropy()` instead of Linux-only `getrandom()`
+  patch do
+    url "https://github.com/NagiosEnterprises/nagioscore/commit/c2128550b18d8ae104c814d345da3e25dc03be5c.patch?full_index=1"
+    sha256 "f44d73884bc469e200562b96697d35de8de02c6e36a2b11a0731b6b9f45bc76a"
+    type :unofficial
+    resolves "https://github.com/NagiosEnterprises/nagioscore/issues/1088"
   end
 
   deny_network_access!

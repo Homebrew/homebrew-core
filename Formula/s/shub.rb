@@ -3,18 +3,18 @@ class Shub < Formula
 
   desc "Scrapinghub command-line client"
   homepage "https://shub.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/70/c0/bd84bf1831769db659c682d68645538aaec083dda54c43c2aaeda82701b1/shub-2.19.0.tar.gz"
-  sha256 "18bdfda7628e8da66743805746002b7b87a7e482dd30e69b350175da43363ce2"
+  url "https://files.pythonhosted.org/packages/40/ae/7dd2b0393ea7f32be8205c79ee5021f4399c32092d5805882fc3a01618f6/shub-2.19.1.tar.gz"
+  sha256 "3c8450112f73d59af9a22418a9d235d4569bf9c076d5f856791df5c7019414c3"
   license "BSD-3-Clause"
   head "https://github.com/scrapinghub/shub.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a2a306cf41a0845c9be35acfe3e0582ec6d6723c1498886230670d452fa89e78"
-    sha256 cellar: :any, arm64_golden_gate: "2ca90c61b4fb5fe16001e81cdf1f9c9ff18dcf9e5bfb3e2711d6fe135c8b1d2e"
-    sha256 cellar: :any, arm64_tahoe:       "272d3d948d6f2d2b27fc09caa59aa5e38046f8c56d7c5fb0fe204616ceca4f26"
-    sha256 cellar: :any, arm64_sequoia:     "e8da77644a3550847c5a48adc567a72d27728a2adeb23146d6cd58663b61cc03"
-    sha256 cellar: :any, arm64_linux:       "d476d3af7b339b6d2cc2c84dba565bbc480c5a0de94c1c6cc978c3c6551d4ae3"
-    sha256 cellar: :any, x86_64_linux:      "158c4e82ddba642bdc9ee1e38fe53865631941713d8efb76fabfc623c966927a"
+    manifest_sha256 "34426dd22c0594980ac559eb6cffd51008fdca5bb71abdc97f504c045d0e07bb"
+    sha256 cellar: :any, arm64_golden_gate: "3c3ead6c4ecae8103de632e3a76c81adf3f3461d4d02648eb0b2fd479ffadaf6"
+    sha256 cellar: :any, arm64_tahoe:       "14a8e567501d3ab280acaa6686b2e0b0892cd9b770c77e0a9a9940d5263e5515"
+    sha256 cellar: :any, arm64_sequoia:     "dc1f3960a89f3ffde5dccc1caacf22c9a001bb24e9d6498eaa2e118db1f4401c"
+    sha256 cellar: :any, arm64_linux:       "5f1a6d62d2c806ce39eb6e08bdcb7a6749b3a49932c4a5e65b99b903d93bdcb6"
+    sha256 cellar: :any, x86_64_linux:      "f7e4142b95a3cdc40243c58ecc842e81ac97a7069792ef4dba590c1d72010895"
   end
 
   depends_on "certifi" => :no_linkage
@@ -39,8 +39,8 @@ class Shub < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "packaging" do
@@ -97,6 +97,8 @@ class Shub < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

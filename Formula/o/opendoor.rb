@@ -10,7 +10,7 @@ class Opendoor < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "cecf7c84431baf1e74ea5cfe9052b51096cc24b7ab442e31e83b8fdd004aafd2"
+    manifest_sha256 "bde575432053299b55d5a619ad663322a133f2b584813130bebde1ca412e9658"
     sha256 cellar: :any_skip_relocation, all: "019f22d6e8a7629e5def6a7efe5cd216ba237b2270eaf12ddf0ffb742921a720"
   end
 
@@ -46,6 +46,8 @@ class Opendoor < Formula
     type :unofficial
     resolves "https://github.com/stanislav-web/OpenDoor/pull/135"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     venv = virtualenv_install_with_resources

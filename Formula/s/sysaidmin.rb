@@ -9,7 +9,7 @@ class Sysaidmin < Formula
   revision 21
 
   bottle do
-    manifest_sha256 "967c8ae3dfe40b9e89537121d3f1041a5a2380ba7d004277bc7059c71801cb42"
+    manifest_sha256 "4c6affe1c1e6227da8d092f6cbba35719c2ba4349892028e8834e2aecce36d0f"
     sha256 cellar: :any, arm64_golden_gate: "bf75ba401386ebc97fbf899fe2b146482a1fd0cc9ad61accc816a48ce100fae3"
     sha256 cellar: :any, arm64_tahoe:       "6eacbe249c2061c36ae5ebf9ef98ec3a9ecab8508e1a99ebc5f142f5d4916f7a"
     sha256 cellar: :any, arm64_sequoia:     "2a30d96032f2067a89240cf04d43f7dae2064f30ea8bcf20e9f77cd3bff376c4"
@@ -165,6 +165,8 @@ class Sysaidmin < Formula
     url "https://files.pythonhosted.org/packages/21/f7/bc3a25c5ec26ce62ce487690becc2f3710bbc7b33338f005ad390db0b986/websockets-16.1.1.tar.gz"
     sha256 "db234eda965dcce15df96bb9709f587cd87d4d52aaf0e80e2f34ec04c7670c57"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

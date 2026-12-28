@@ -7,7 +7,7 @@ class HickoryDns < Formula
   head "https://github.com/hickory-dns/hickory-dns.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6ed4ee3c339c2d10d7c702ba3b25422fc7d8083d0310cd6b58941ac6e66f4f18"
+    manifest_sha256 "353c40e16f3aa18a9ec7c6a17c40bb8480c849fec617cb82e345e68f51eeca24"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c64924063bc68a9c953567531227eafb58b0b38d43517b104e3ce05e0a49de0d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "54deb137b216979aee4ff52a113da72b38476664c6d79e6e412584a06a9bfacb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b8b2fc0e14b7bb547d0d1c26907b5702d1a911081052df7d4609fa80f884a7e"

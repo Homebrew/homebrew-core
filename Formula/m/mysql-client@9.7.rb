@@ -10,7 +10,7 @@ class MysqlClientAT97 < Formula
   end
 
   bottle do
-    manifest_sha256 "ee4f7ec378511a275d5aca73956c826de998412587dbde6ff626cf446ec09d20"
+    manifest_sha256 "c5c8770c2773dfe5fd85f1db12609eaca1cfb2a9aeb24d437be3379c45bccb70"
     sha256 arm64_golden_gate: "02bb87e9f75d7a199dd5557d9d2aafc16c7d8bf96a76de711de6472134a987b4"
     sha256 arm64_tahoe:       "1288736f612bd0435e9025dca452eda315683f14e8028dc8da6b5f092fe2f3a7"
     sha256 arm64_sequoia:     "5074b6cc128d91a631caaab8dce7db4065576d807ff42ed74e30fac6f4fc6235"
@@ -61,6 +61,8 @@ class MysqlClientAT97 < Formula
     sha256 "fd0eb6d47ce5aaef43e58240d9884d04b1ee30fd3c57395b405d9400ae136a02"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     # Disable ABI checking

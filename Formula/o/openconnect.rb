@@ -12,7 +12,7 @@ class Openconnect < Formula
   end
 
   bottle do
-    manifest_sha256 "5d9132c2b9469c609a7d523825482d5ddb83312250452ea785f0f4317843e7f0"
+    manifest_sha256 "b884582e82b12914c9c882fc0e005b777f26aa33f02a9bd47a7282053a75ba69"
     sha256 arm64_golden_gate: "4e8c9eddb4f1032ac52a50c12912d80bff339316c7637aba8104bc1ec111a5ff"
     sha256 arm64_tahoe:       "f409aa8b1c88ff33f1b5ce49740814bb932dba4a3877bc6a124a0f16fd39bf9e"
     sha256 arm64_sequoia:     "e435e4d4b91995be58f866b8012adda7dcb7cfbdff02fa7abcbf017f0b389fc3"
@@ -39,6 +39,7 @@ class Openconnect < Formula
   depends_on "p11-kit"
   depends_on "stoken"
 
+  uses_from_macos "krb5"
   uses_from_macos "libxml2"
 
   on_macos do
@@ -53,6 +54,8 @@ class Openconnect < Formula
     url "https://gitlab.com/openconnect/vpnc-scripts/-/raw/ce9e961bd0f6b867e1c7c35f78f6fb973f6ff101/vpnc-script"
     sha256 "f0c4d936a382f07711263242699b5e2d85d1ace37136bb78785d352997c17742"
   end
+
+  deny_network_access!
 
   def install
     (etc/"vpnc").install resource("vpnc-script")

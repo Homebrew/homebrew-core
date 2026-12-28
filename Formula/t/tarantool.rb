@@ -1,8 +1,8 @@
 class Tarantool < Formula
   desc "In-memory database and Lua application server"
   homepage "https://tarantool.org/"
-  url "https://hb.bizmrg.com/tarantool_repo/sources/tarantool-3.9.0.tar.gz"
-  sha256 "32d8ec8489b7f7bb2b22d89b801039334c53462046998aa019588ec8ee03419b"
+  url "https://hb.bizmrg.com/tarantool_repo/sources/tarantool-3.10.0.tar.gz"
+  sha256 "64fd4dc2289f56cc9176d88495798d6c408b3dc657f107518cbc6d3b09331f2a"
   license "BSD-2-Clause"
   version_scheme 1
   head "https://github.com/tarantool/tarantool.git", branch: "master"
@@ -15,12 +15,12 @@ class Tarantool < Formula
   end
 
   bottle do
-    manifest_sha256 "18ea643ab9a216af36a7a799d08f6e4dd9ba405d1fd2cf4b6b10aa9691b251a5"
-    sha256 cellar: :any, arm64_golden_gate: "f618eddaf4623349b7862c51b33f90596a36adc7d70125ab9c5809c6d3e33e2a"
-    sha256 cellar: :any, arm64_tahoe:       "69e51ceadecce0a6c62f2164701f5f3855269dfa967e884203a4779e6cfaf767"
-    sha256 cellar: :any, arm64_sequoia:     "bf46e1dadea709cf177cad6885bad6633d0142561f4e2d00e7b4483e1c10454c"
-    sha256 cellar: :any, arm64_linux:       "257a0e1c81c7972763696a68828891947e492ddcdc2e81e3c5326660200fa70f"
-    sha256 cellar: :any, x86_64_linux:      "d2baaf2211c18dbae48a65ad23c7a3c3e0567388b56496e2681e07a9db9e8494"
+    manifest_sha256 "0e5d81a1f48f6eaa1dc293c2962dac83495d6d2eb1c2c318fda16f5f5dc947f5"
+    sha256 cellar: :any, arm64_golden_gate: "0407b6ee7e1034aaec0b930bac114cad41c679681c83b5540fa3db6b6b2f43a4"
+    sha256 cellar: :any, arm64_tahoe:       "ccd4f97e5c56f531b0a44454b04cbda724418fc9512d76c9cd638e151c8f2167"
+    sha256 cellar: :any, arm64_sequoia:     "d3568b04b78943ec0fb9e171dfbfecffb446f0f4e64be24b538a7ccbda5282f1"
+    sha256 cellar: :any, arm64_linux:       "9f5a7d51cf98822ebeaa2d28a65b23e4a168ff7be7431f3032e818a465f70a41"
+    sha256 cellar: :any, x86_64_linux:      "b71543a066728807da5487acd4d1290f48bceddba85ebf4f1f0fb8407718295c"
   end
 
   depends_on "cmake" => :build
@@ -37,6 +37,8 @@ class Tarantool < Formula
     depends_on "libunwind"
   end
 
+  deny_network_access!
+
   def install
     icu4c_prefix = dep("icu4c").opt_prefix
     openssl_prefix = dep("openssl").opt_prefix
@@ -50,6 +52,7 @@ class Tarantool < Formula
       -DENABLE_BUNDLED_LIBCURL=OFF
       -DENABLE_BUNDLED_LIBUNWIND=OFF
       -DENABLE_BUNDLED_LIBYAML=OFF
+      -DENABLE_BUNDLED_MIMALLOC=OFF
       -DENABLE_BUNDLED_ZSTD=OFF
       -DLUAJIT_NO_UNWIND=ON
     ]

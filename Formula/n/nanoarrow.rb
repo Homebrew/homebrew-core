@@ -1,31 +1,22 @@
 class Nanoarrow < Formula
   desc "Helpers for Arrow C Data & Arrow C Stream interfaces"
   homepage "https://arrow.apache.org/nanoarrow"
-  url "https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.9.0/apache-arrow-nanoarrow-0.9.0.tar.gz"
-  sha256 "801200a0e95e869d5c4bdeb5b535dba58551482bb782b7dc8bd599c8b6e8cacf"
+  url "https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.10.0/apache-arrow-nanoarrow-0.10.0.tar.gz"
+  sha256 "3320e2d5f03408d84626e386fd3265a6f318e897c25a2ebae2c7aebf2f80a2c8"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "1704a65a22e25ad154ad045511adf760b060a1a56a0290aadaaedc9618e49a7f"
-    sha256 cellar: :any, arm64_golden_gate: "a9cf515ce719208286d7711e11310d2e17e494b53e903637e32d213c9ff59d4d"
-    sha256 cellar: :any, arm64_tahoe:       "05e38f5f26b17f039c6b44dbda1f9808ed840b2e79e8f4eae668ad4c57852bf2"
-    sha256 cellar: :any, arm64_sequoia:     "2dbc5294a93664ec30176212ce50918e856ffb76e4ba8de888ad21eec297ff08"
-    sha256 cellar: :any, arm64_linux:       "f70a15dd725d21f7b631d0599539c9f7061ef452ef67c370c28961068268d7de"
-    sha256 cellar: :any, x86_64_linux:      "29f62d89306b9b292d0b2fcb8f0caf3b738e2c569188b4238caefbfe24f1bff5"
+    manifest_sha256 "85ca0f1c0ba471a11479d7ad166168af787307f0f83daeb971de24be3b8805ad"
+    sha256 cellar: :any, arm64_golden_gate: "780e164ada52675657303da051d33a1df0376aa6e04879fb65ce05a4105407a1"
+    sha256 cellar: :any, arm64_tahoe:       "c6941d855930c72dc89ce89906c362fde7694fbc58ced76613ec680b329b2f49"
+    sha256 cellar: :any, arm64_sequoia:     "678e8cc59c8832fa9043e6e3520fb5287d445f9b6a7fbd2dc8f522603fefd2bf"
+    sha256 cellar: :any, arm64_linux:       "86eec646ea439b8941e8b69de16174015faddf13d7479b610d9cfe327ddbfcc3"
+    sha256 cellar: :any, x86_64_linux:      "d58bb6915aa56011b44d9bd4f64292eeb6fcdaaeb71ec83f23d8ce81442b8a13"
   end
 
   depends_on "cmake" => :build
   depends_on "flatcc"
-
-  # Allow linking against a shared flatccrt
-  patch do
-    url "https://github.com/apache/arrow-nanoarrow/commit/4c8bedd1db791914068cb19e17a98c5e6ef70582.patch?full_index=1"
-    sha256 "e77804be9bd97b638e4aa22f490c2bcb1646d8b6d5fa11b4e1a33ab82aca598f"
-    type :unofficial
-    resolves "https://github.com/apache/arrow-nanoarrow/pull/949"
-  end
 
   deny_network_access!
 

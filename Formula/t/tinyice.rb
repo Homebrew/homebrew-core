@@ -1,18 +1,18 @@
 class Tinyice < Formula
   desc "Modern, all-in-one Icecast-compatible audio/video streaming server"
   homepage "https://datanoisetv.github.io/tinyice/"
-  url "https://github.com/DatanoiseTV/tinyice/archive/refs/tags/v2.13.0.tar.gz"
-  sha256 "f95d5b9aa49ad2c266d84bb3e209e20533fb4b2643a2c63fc6d74f07f42716f6"
+  url "https://github.com/DatanoiseTV/tinyice/archive/refs/tags/v2.14.0.tar.gz"
+  sha256 "08fbac6f2018072137f63f765ce655aab9ab69b4fa2108f558ed5507c4f7b1cb"
   license "Apache-2.0"
   head "https://github.com/DatanoiseTV/tinyice.git", branch: "main"
 
   bottle do
-    manifest_sha256 "891f686b4afac7303920a9c0cfe0e90fbcbefab239c267da91df9301a5c8e255"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6a75752a781a67cfa7c6f5a34f2acac8b72d821482328ee5f5eefb75107bfbd6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6a75752a781a67cfa7c6f5a34f2acac8b72d821482328ee5f5eefb75107bfbd6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a75752a781a67cfa7c6f5a34f2acac8b72d821482328ee5f5eefb75107bfbd6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e2be705546e387c3b98bcf268119c768a3e0fbe4d548dc4af4b44ec09342171d"
-    sha256 cellar: :any,                 x86_64_linux:      "e04a8ba471d241381d7e8e2a48da63a22d14291de6e77276a9507c09f77ee667"
+    manifest_sha256 "77107f1858dc2c6cdb24912b1526fb65804cbcdd1cc9a383cbfc2a7df688b439"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9f405d954012ea20f1077c721e24eac42a3cb631824a28b09979f2293ace703b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f405d954012ea20f1077c721e24eac42a3cb631824a28b09979f2293ace703b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9f405d954012ea20f1077c721e24eac42a3cb631824a28b09979f2293ace703b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "86e3b358266761c8eaa33fd480cf810e58c0e05267104a98db986ea9e5e0545b"
+    sha256 cellar: :any,                 x86_64_linux:      "8d25f47c9028b0fc7d44cac1b6d490c511df73b535f420382847a2b33559cc0e"
   end
 
   depends_on "go" => :build

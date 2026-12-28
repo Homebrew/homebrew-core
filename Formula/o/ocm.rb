@@ -7,7 +7,7 @@ class Ocm < Formula
   head "https://github.com/openshift-online/ocm-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c7e11cd435df48ee9dd4e1a95e6bd0999b51a66abf240e76726ce7d8eb9a553a"
+    manifest_sha256 "b295c33cfd32a5551380507fe64fd487a0f3109414a7dbb50ea5bdd3dbf5d187"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d1774fed847610f5d23a86ac9150e5e7c8fe6aa015ae70841a0683da91edf3a3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a2c0a448ea796f694620712a1695dca533bb2e2b015d9795052304451928ec62"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6255a550d8397694a2763bb31f8a0be6de82d53bc2134150fc5183a9e7341b8e"

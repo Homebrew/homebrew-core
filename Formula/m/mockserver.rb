@@ -11,7 +11,7 @@ class Mockserver < Formula
   end
 
   bottle do
-    manifest_sha256 "fb86130bfdf3892e76b957f15b387c1292d298b637e010389b512aa53fe4f80b"
+    manifest_sha256 "8315ab82da518de0f6aca785292b3a621032165fa0397299abffb17a5cb573e1"
     sha256 cellar: :any_skip_relocation, all: "24844ba03111ed3675a89b6c700382a3d0d1af7bc12de64e887286d7ddcc60d9"
   end
 

@@ -5,8 +5,8 @@ class Rockcraft < Formula
   homepage "https://documentation.ubuntu.com/rockcraft/"
   # git checkout needed for setuptools-scm
   url "https://github.com/canonical/rockcraft.git",
-      tag:      "1.22.1",
-      revision: "2e49ff8380e396a6aa0b59e47940627c416c2316"
+      tag:      "1.22.2",
+      revision: "7367006158db09581b084013e66a8683793f38e1"
   license "GPL-3.0-only"
   head "https://github.com/canonical/rockcraft.git", branch: "main"
 
@@ -16,12 +16,12 @@ class Rockcraft < Formula
   end
 
   bottle do
-    manifest_sha256 "28cfc1e7cc8f77ea26ebb84ceee698481322c396f5b9eb8107a8812435c52cd3"
-    sha256 cellar: :any, arm64_golden_gate: "0a65b049cd70de0064055ad8130a8ce3120aefa33c15a5419cdbefeede292e29"
-    sha256 cellar: :any, arm64_tahoe:       "32931234ecdcc37d1051a8f4fab05bb0f4b5ebd753b85ef4a44e380f1e257980"
-    sha256 cellar: :any, arm64_sequoia:     "a907ad282f1371050a42041d9b9175414cf27976dcd62116f185afcb18b2f147"
-    sha256 cellar: :any, arm64_linux:       "aa7f0f9449468f2c33999219038c4f49e993cfdb43a839ab4ccb2a07d2a2c01d"
-    sha256 cellar: :any, x86_64_linux:      "add65c068633f73fef6a6f33bf394b03e77d8f4d103dc68a5b31bb1667cb9d26"
+    manifest_sha256 "9a821aa0386be69d23716d3f1d0131f8dba7a86fded90ca6baacd406cdd262ac"
+    sha256 cellar: :any, arm64_golden_gate: "cb9993dd58713a8000347b3d201022f24d7ee3887bc1887d7405c32f88e7ba2f"
+    sha256 cellar: :any, arm64_tahoe:       "434fecb67d4a4761f7317bb30b078afa761a84ae5aebf35178d7e46be628e51d"
+    sha256 cellar: :any, arm64_sequoia:     "80f80dae8b32b96ed065f0056967e736ee3ea0973aed10fb956d0a8d438a1f5a"
+    sha256 cellar: :any, arm64_linux:       "8baf55f8f214823c431117b448e57f264f1f419b5366ce0d0b39b03f12939fbf"
+    sha256 cellar: :any, x86_64_linux:      "3ec0c59c7bae1bc4d19bdd37e1e0fb22685befd2ffd4990c7393719ba0d4ef81"
   end
 
   depends_on "certifi" => :no_linkage
@@ -51,8 +51,8 @@ class Rockcraft < Formula
   end
 
   resource "craft-application" do
-    url "https://files.pythonhosted.org/packages/75/a8/472c31af132ee682862c5611df493e3d4ea43b88f0765751c5e2a0aae00d/craft_application-7.5.1.tar.gz"
-    sha256 "4266b09c1e2ae12cff10c0ca723db86457984cb44a044369b66acd5cbbd9d58f"
+    url "https://files.pythonhosted.org/packages/1a/58/834847a67fe06d7e0c8e0ed63e0b7a092cc1eecf7bfb94ddab599856f049/craft_application-7.5.2.tar.gz"
+    sha256 "bb4b53b70b72fd42c4ebc15938787e6432906d8c217bfe8d4fc22617b4b2c5f7"
   end
 
   resource "craft-archives" do
@@ -71,8 +71,8 @@ class Rockcraft < Formula
   end
 
   resource "craft-parts" do
-    url "https://files.pythonhosted.org/packages/73/41/36b04bec3d81b4e27cb337033cfa7bb5c2aabc239e1487e233115b9bcdbe/craft_parts-2.38.2.tar.gz"
-    sha256 "d22538c0655ea8aa85b365d8c1570d928a79156b9649453c003e2702a4fc40b0"
+    url "https://files.pythonhosted.org/packages/8e/75/744a3e3469c28fe8ba4d630082e7e3cbf1b3dd1a6884569956de9754bc75/craft_parts-2.38.4.tar.gz"
+    sha256 "f0dd6ce990034b593d36a5d96ebee59bd844fc3b5e2f5c46c31a3dcb2b06b6d6"
   end
 
   resource "craft-platforms" do
@@ -81,8 +81,8 @@ class Rockcraft < Formula
   end
 
   resource "craft-providers" do
-    url "https://files.pythonhosted.org/packages/90/5b/b4e8cb1d2eaa2978d2cda6b8cec6087c16fcd29b15d7221726c29b0c6006/craft_providers-3.8.2.tar.gz"
-    sha256 "ad3df3466c07920fb9944234cd8bbcb9b9b6d6781e4c9cdb90f77e4dec99cb70"
+    url "https://files.pythonhosted.org/packages/db/32/5bf27f9687a869a827169d9e0c0e0c51a294edc9a42472c201e3b1571108/craft_providers-3.8.3.tar.gz"
+    sha256 "460a5b9d4a705d4d83c651ace8453d2e0db0548f25a53605422ba99a9389b73b"
   end
 
   resource "distro" do
@@ -101,8 +101,8 @@ class Rockcraft < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jeepney" do
@@ -136,8 +136,8 @@ class Rockcraft < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/2e/42/3757a054edc6945e7934a1d8fff607eb8c105883f4ccdae5fc68e5dfab87/lxml-6.2.0.tar.gz"
-    sha256 "07f185a5757e24bef8ebfe1eeeae4ea903f0a168b647f2b9bd1c88193ca0c412"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markupsafe" do
@@ -161,8 +161,8 @@ class Rockcraft < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
+    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
   end
 
   resource "pylxd" do
@@ -221,8 +221,8 @@ class Rockcraft < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
-    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
+    url "https://files.pythonhosted.org/packages/1c/4c/2a055b8b795e8df3c21f72a2a2ba0fb5e3b740d70d271add8738f1c67036/semver-3.2.1.tar.gz"
+    sha256 "0758c6e930eaa92d1fa6522cdfaed9f1d7d960e969e690a9438bbcf87fbe8cde"
   end
 
   resource "setuptools" do
@@ -276,9 +276,11 @@ class Rockcraft < Formula
   end
 
   resource "zstandard" do
-    url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
-    sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
+    url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
+    sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
+
+  allow_network_access! :build
 
   def install
     # Fix compile with newer Clang

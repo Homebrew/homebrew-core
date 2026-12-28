@@ -7,6 +7,7 @@ class FfmpegFull < Formula
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/FFmpeg/FFmpeg.git", branch: "master"
 
   livecheck do
@@ -14,12 +15,12 @@ class FfmpegFull < Formula
   end
 
   bottle do
-    manifest_sha256 "10cb1ad02cc47e2f0e642b02e7db2002a8943448310f8ece8119b11f91e5acef"
-    sha256 arm64_golden_gate: "a5681f17293b8ae229ff620c8995e0b62bc83a5e5a1706c46a2adb8dc1660530"
-    sha256 arm64_tahoe:       "01902e9a81c817f97094e4ebb2cdbf8b56b658c9dfe7a40771ffc7a622f967ed"
-    sha256 arm64_sequoia:     "9191e0476e423db9d9009cf3e11aec638e5b1895692e7a7e85b52ebca788d02d"
-    sha256 arm64_linux:       "9084f723425f055422822f95823231b1a227e276f3a2adf4031c0a6339392362"
-    sha256 x86_64_linux:      "21778baeb8fd76d4c50da4b68d3d6f59ce21905354825099f7eca3fe4a093e36"
+    manifest_sha256 "3e1cccddfd5965111bbe28342413b9f8880dc3f853f468cb18f034988a875ce5"
+    sha256 arm64_golden_gate: "0ce842f2f92b8636a2dd55da14dd040c48a354d975fedbaf9128db3a037a05f7"
+    sha256 arm64_tahoe:       "e07501f16094bc37fa672a178c02183528d16632f168c4ec02c2cf9aa004647d"
+    sha256 arm64_sequoia:     "48297ed1575aab624a9eea842cbe1b7b9e4c20603059bd92f8b6083a6ef39301"
+    sha256 arm64_linux:       "d967364d7de7de3a095a5c40be09ac5baeb39e00203b9a882d5726574c44e4dc"
+    sha256 x86_64_linux:      "fc565ebb9dd99b3bf33edaaaac233de68bab0ccccc4576aaa4a96ca21ccf1d76"
   end
 
   keg_only :versioned_formula

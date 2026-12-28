@@ -2,6 +2,7 @@ class Mksh < Formula
   desc "MirBSD Korn Shell"
   homepage "https://mbsd.evolvis.org/mksh.htm"
   url "https://mbsd.evolvis.org/MirOS/dist/mir/mksh/mksh-R59c.tgz"
+  mirror "https://deb.debian.org/debian/pool/main/m/mksh/mksh_59c.orig.tar.gz"
   version "59c"
   sha256 "77ae1665a337f1c48c61d6b961db3e52119b38e58884d1c89684af31f87bc506"
   license "MirOS"
@@ -12,7 +13,7 @@ class Mksh < Formula
   end
 
   bottle do
-    manifest_sha256 "7fe451dcc47de20ae98327934530993f97bf3af8460f33219bf640959f07a7ad"
+    manifest_sha256 "968530408f30115cb2a49b7b09703aa9628ddc659125e1edb51316cda1abf39e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "466bf6c5ec0e3bd9721c5e34885d0660a62ed686df2834500d1036c725c0c10e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99d5701b22abd93460ac4d8dff1779534e5a74ccb010f96091a70bc7499ec464"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b4a7e852c89de699dd93d9e89d5c6928b416f3fc5c54211dc2cb00188d228b66"
@@ -27,6 +28,8 @@ class Mksh < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "84fbeb841b6f1cdeb5b8e68daa1b4a4fd72fb689b9a6f597bf9e886e01d3d08f"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "c371844df8480e29acc7a3f4096944880b9652a4490d0036f6f845b4c6c3d8be"
   end
+
+  deny_network_access!
 
   def install
     system "sh", "./Build.sh", "-r"

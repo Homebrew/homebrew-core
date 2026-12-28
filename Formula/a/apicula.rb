@@ -10,7 +10,7 @@ class Apicula < Formula
   head "https://github.com/YosysHQ/apicula.git", branch: "master"
 
   bottle do
-    manifest_sha256 "199233766ceaba87c779c7b7600d7705cb1912758fec5b1c72209b702c000597"
+    manifest_sha256 "4aad276046ac9632261fd3e018af45cea9cf5cd513878a5cb4c508ec0e5610e6"
     sha256 cellar: :any, arm64_golden_gate: "a9ad842211467451b270e5c4ea59ed4b5aecac39464032d1dd1d05c351443ed1"
     sha256 cellar: :any, arm64_tahoe:       "8041612970a882b15507555025210e4b8cbc7acece92e4de07961e36f2d2a6c1"
     sha256 cellar: :any, arm64_sequoia:     "23036891b16e1b6442c02b0555232cd26b7a0ca0d5abc45b3046e3b22afb0632"

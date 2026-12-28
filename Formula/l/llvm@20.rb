@@ -14,7 +14,7 @@ class LlvmAT20 < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "6a3573057edfc28f196c24f5a276852d307557904ca1dbd64aed60ddb15ff072"
+    manifest_sha256 "9f0ce4b5401f2570757d6701a1f5c8ba846950de8c278e44e7564127e84840cd"
     sha256 cellar: :any, arm64_golden_gate: "e6e9ba39ea98d6455d5cff8d53df12b34a4a99e163ff60d4efabcfc5643f0458"
     sha256 cellar: :any, arm64_tahoe:       "6447d4899f0cc1ee05cfec845a7097948b137ef99faa9d572e72bc137d933fa0"
     sha256 cellar: :any, arm64_sequoia:     "48e3194b08189b6f0c629c2209f7c29a478ee11abc17024bb8b235d6bfacbc65"
@@ -75,6 +75,8 @@ class LlvmAT20 < Formula
   def clang_config_file_dir
     etc/"clang"
   end
+
+  deny_network_access!
 
   def install
     # The clang bindings need a little help finding our libclang.
@@ -297,17 +299,18 @@ class LlvmAT20 < Formula
     on_macos do
       s += <<~EOS
 
-        Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
-        If you don't want to install the CLT, you can write appropriate configuration files pointing to your
-        SDK at ~/.config/clang.
+        To use `clang` or `clang++`, install the Command Line Tools at
+        `/Library/Developer/CommandLineTools` or specify your SDK path in
+        Clang's configuration files in ~/.config/clang.
 
-        To use the bundled libunwind please use the following LDFLAGS:
+        Use the versions of libunwind and libc++ provided by macOS unless
+        your project requires LLVM's bundled libraries.
+
+        For LLVM's libunwind alone, set:
           LDFLAGS="-L#{opt_lib}/unwind -lunwind"
 
-        To use the bundled libc++ please use the following LDFLAGS:
+        For LLVM's libc++ and libunwind, set:
           LDFLAGS="-L#{opt_lib}/c++ -L#{opt_lib}/unwind -lunwind"
-
-        NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
       EOS
     end
 

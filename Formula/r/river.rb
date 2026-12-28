@@ -8,7 +8,7 @@ class River < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "d8fbc066da607172ea1e43f3426464a16cb43f1c6a22c800f9e12fd0063fdc00"
+    manifest_sha256 "17885d4ac9210f264e0ccac80ed27a12dc7f63ca9be524e6c8fe8bc9a80a7448"
     sha256 cellar: :any, arm64_golden_gate: "ae1e3320e450302e6beb74cdb0e318341c2a7951a11f3a4795ccef36407ecfe6"
     sha256 cellar: :any, arm64_tahoe:       "ddb809719d4724d1456b74877c9a54aabf7f62facb52872b92233326133a41e1"
     sha256 cellar: :any, arm64_sequoia:     "c4816a178a1648664702bb58d7c0dedc738eb0c2029fa23e39409e4d7f073d59"

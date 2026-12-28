@@ -9,7 +9,7 @@ class MagicWormhole < Formula
   head "https://github.com/magic-wormhole/magic-wormhole.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d15352a641c1eaa87d6c6daeeaa0eaa81b1edaa288d0f2c434c1baee4c1e9e46"
+    manifest_sha256 "ee96dd7ceee06f6f48fd77a81f757606e13a935bad609e2b0ebf590959b52601"
     sha256 cellar: :any, arm64_golden_gate: "0b72078066f887660221a925354e504bb6aaf1353766ede2906cb7cb9e541d3b"
     sha256 cellar: :any, arm64_tahoe:       "b4211a5bb912dadb17f243f8e6d28a6f19562765345d67390167529c089c803b"
     sha256 cellar: :any, arm64_sequoia:     "9defce09da87d2e4c38fc5023d1f02ea748642c3c497240fb5b541d341fffd2c"

@@ -1,18 +1,18 @@
 class Chdig < Formula
   desc "Dig into ClickHouse with TUI interface"
   homepage "https://github.com/azat/chdig"
-  url "https://github.com/azat/chdig/archive/refs/tags/v26.11.1.tar.gz"
-  sha256 "c385cc9f1aba57e49aea577ff0b68bb279cd5d3366d90074e4fa4a67aaa2b499"
+  url "https://github.com/azat/chdig/archive/refs/tags/v26.12.1.tar.gz"
+  sha256 "679e243c93dab65410e0c7d284074c3f85d5e12e7c76d80e7a363f10670e4bbc"
   license "MIT"
   head "https://github.com/azat/chdig.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4353c6e66b4935a318cfba6e3e20da1ce0fd3244a798f95fff7845678e6c864b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d9892db7abde56cb8885a58a2982c68b537347267065b4dddd6f951e4bfd194"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a7c1277f91296ccea8dfc1c1b18f98fdccf5cf8921982feec8115482e1b00ed5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4d95f24fb80a3ea532b50fad4bc339aa3a01fe1d1ff7e8b677787c19577497c6"
-    sha256 cellar: :any,                 arm64_linux:       "6928d98e8fd440aa79ba9ce9072a66cd8ce86c270f626c2efcfdd0c90010c92d"
-    sha256 cellar: :any,                 x86_64_linux:      "ea803154958452bdd397ed41378e8348f15f2c6c7f8ecf713359a9a29b619411"
+    manifest_sha256 "03958992681b690e2ebd584857c9036ab3a2a5f73413555e856995470bf863cb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "43553b135fb9e79c461aa974f5c013de4005fec34bec719545ccd44e986f94fb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac80f1f265060da70fe919b96627019ff7c6ef27b5656b26aab25a8a4668362a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15e8f38d573a2d6bcf31930f030ef783c3331aa83f820beb29966fd48e4ba2c3"
+    sha256 cellar: :any,                 arm64_linux:       "49d0f8f5bdf6da2db85297b59636009204046e5220ac16151abf71f02994be6a"
+    sha256 cellar: :any,                 x86_64_linux:      "8002895bba858ea8be3c85803ca65b73dac08ba4c84ac855d523e058666f31a8"
   end
 
   depends_on "rust" => :build

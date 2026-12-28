@@ -1,17 +1,17 @@
 class TrzszSsh < Formula
   desc "Highly OpenSSH-compatible client with extended features"
   homepage "https://trzsz.github.io/tssh"
-  url "https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.29.tar.gz"
-  sha256 "4408da4e7b3b716114524d3ea21964bed7f336227bf80d2012b5b5c7827b4cbf"
+  url "https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.30.tar.gz"
+  sha256 "4304a0a3614b746690fdd2d33caff79d15729faf7fcf6c806680fd7e83f038be"
   license "MIT"
 
   bottle do
-    manifest_sha256 "fa45ba2678fdea04365c102a45a90d1aad0a50727f82485f36372d99c2dfabbf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd85e56bbea2b4f064fed4fae9772927194375851023cfe99633cc27f8426626"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd85e56bbea2b4f064fed4fae9772927194375851023cfe99633cc27f8426626"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd85e56bbea2b4f064fed4fae9772927194375851023cfe99633cc27f8426626"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "797e495faf3724d7c9e0ab96f653f4575fbf7d0642ca41f741a05492b21061d8"
-    sha256 cellar: :any,                 x86_64_linux:      "958da2434f449f9c52c7a8f17298d33c5a80a3d1b5505e796100bb0dd5cf6033"
+    manifest_sha256 "3b03241f9195071210c9dc66e837691861d0c85b0f9634f4de3b2db6781d06c2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc97e3c40fc5e0c057d273212b8af1c524c731502e1a6d43c49e8855e1711179"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc97e3c40fc5e0c057d273212b8af1c524c731502e1a6d43c49e8855e1711179"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc97e3c40fc5e0c057d273212b8af1c524c731502e1a6d43c49e8855e1711179"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "154752f8f968d91c96c025a0216638a7c8c4d8a2eff4616bb8419dd2cc47932c"
+    sha256 cellar: :any,                 x86_64_linux:      "5a5a4be4a3fcf771439d3f3f598e9ca29b34a8f83d48c72dca48d3820c878188"
   end
 
   depends_on "go" => :build

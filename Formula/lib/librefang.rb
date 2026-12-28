@@ -1,18 +1,18 @@
 class Librefang < Formula
   desc "Self-hostable operating system for autonomous AI agents"
   homepage "https://librefang.ai"
-  url "https://github.com/librefang/librefang/archive/refs/tags/v2026.10.16.tar.gz"
-  sha256 "513c4310967d66f7e3346384323ab3a26ec191cf9e3c75ad7cac44003fae3f74"
+  url "https://github.com/librefang/librefang/archive/refs/tags/v2026.12.18.tar.gz"
+  sha256 "3c7d0045972d43a8517320d6d2b88a59f3550a7fdade7f114b440a7474baa081"
   license "MIT"
   head "https://github.com/librefang/librefang.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e7373133e32e33a2660be2cc3110b436d891cb5f8c98ad55c2a3907e01fba530"
-    sha256 cellar: :any, arm64_golden_gate: "e92982abb03181019ce832947f98d5933dfae2ea6f356fcca56759c96e05c67f"
-    sha256 cellar: :any, arm64_tahoe:       "4131278025e3b5cbd0ea4ea9db15c511a3b8e66384d93d9a27f64dd9d70c6a14"
-    sha256 cellar: :any, arm64_sequoia:     "12050fa9ede503ad4104a437c4e9f5864b34b1c31adfa32dbeabe8b219b5d86d"
-    sha256 cellar: :any, arm64_linux:       "fd64023d89ea7a69c6b4b19eebe7ae4c7c82c0b94d46e065f856ea07feacd0ef"
-    sha256 cellar: :any, x86_64_linux:      "cb1a025c9734bd72ac8121d3c0ee38ec8ae2102c854070d569a11364f57393fa"
+    manifest_sha256 "9eb9cf77903838335845ce6c1eb8ee1d85e7dee0dad2f90a9d4e78b051391c15"
+    sha256 cellar: :any, arm64_golden_gate: "fbf30c799a0932b001e168e127584d28b76cc4294f886d8f4396b850e27b3ada"
+    sha256 cellar: :any, arm64_tahoe:       "2452709407450c905fddce095d841bc3da1221076c5f31569471121df5b3a1eb"
+    sha256 cellar: :any, arm64_sequoia:     "4a70d25f1c395e0f73ae6ac42018b6722b3e8818de080c9ecb20d88a4f4e3354"
+    sha256 cellar: :any, arm64_linux:       "b4afc88b2a441fe160884c77f817253af163e2a6820101d4adcfec34b7ade463"
+    sha256 cellar: :any, x86_64_linux:      "3b1efbc1c29e82f3d60fbffce3cc4432c5e89edea05ac67e9bcab8ed5fdcf766"
   end
 
   depends_on "pkgconf" => :build
@@ -21,14 +21,6 @@ class Librefang < Formula
 
   on_linux do
     depends_on "dbus"
-  end
-
-  # Support Rust 1.99+
-  patch do
-    url "https://github.com/librefang/librefang/commit/2d0e85b0d6755aa928f552116ac9680c4eb16d26.patch?full_index=1"
-    sha256 "2c6aaad8951e2f8adfc4293f147c15ebb4bf7dd1a0acaa97ccbda1c5303ec0df"
-    type :unofficial
-    resolves "https://github.com/librefang/librefang/pull/8635"
   end
 
   deny_network_access!

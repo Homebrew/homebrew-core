@@ -2,8 +2,8 @@ class Openbao < Formula
   desc "Provides a software solution to manage, store, and distribute sensitive data"
   homepage "https://openbao.org/"
   url "https://github.com/openbao/openbao.git",
-      tag:      "v2.7.3",
-      revision: "0439ef5812538733afb277b4445a54706edc1db7"
+      tag:      "v2.7.4",
+      revision: "d4c90227aed1b223f313500d5aaccef7c39fdc3f"
   license "MPL-2.0"
   head "https://github.com/openbao/openbao.git", branch: "main"
 
@@ -13,12 +13,12 @@ class Openbao < Formula
   end
 
   bottle do
-    manifest_sha256 "67f35bef192c115a24aad42ad6b8495430428737b4ed452a5f7173bc6c87abb4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "592c8060f53241c352de6a224bd0930c196d641723221d0935f486fdc4b8405d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05b6db8ceddaf43f039e38298bfd30813952b464ebc80c7902e5cb2d23301f3f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "41ee6c6cdb7e8b0dd6645a8e3f59ea4d64715b84a874a9fd5c4a9bee6bce5d46"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4bc1d1c7de0df09fd922a02fd22010c2f7266c8bd918a6f5acd250257196b755"
-    sha256 cellar: :any,                 x86_64_linux:      "ad5fbe44837705a96d55b2cdd3a4dae90e5ee7631782af42b34b8090c8362220"
+    manifest_sha256 "ff6952a8f785291ee7b888b3aa251b01607d9d6754f02ae49b3d53e5bf916eee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "991a4e02e704442095a7e8af96495b72fbf4d890cd4c665e9e6d302adc35eba0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dee4c0238f79969489bc2c7de8ae56eb4bceead95298f8acac9d4572ddbd2fc5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61dd829f7f39c9f1308c25f0c3c387e3cd3b75374b6db61dc6c739d25a2b2c7e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "209bb4d44a4031168d0599f23c1f7605ce62258c08dcaa3963378cb122fc7551"
+    sha256 cellar: :any,                 x86_64_linux:      "f508099a5c25edaf3c94ae312e76fbbbcb8c2986757ffc13add2b3a452b67899"
   end
 
   depends_on "go" => :build

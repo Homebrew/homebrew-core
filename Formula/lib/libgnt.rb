@@ -11,7 +11,7 @@ class Libgnt < Formula
   end
 
   bottle do
-    manifest_sha256 "9c2bfdd007d989eb0210cc69a26fb8f32a4883e136c151b94fa1eb9a88ea3cb3"
+    manifest_sha256 "a1c65d052d4388b3a5a01d4fa83aa3b1bb3d5a16a6236f301aa0be576be2b547"
     sha256 cellar: :any, arm64_golden_gate: "c5445aa5f1e7551a1cbd4260738c1b4fe0a878b025f42ac0574f0743ca167e5e"
     sha256 cellar: :any, arm64_tahoe:       "b527b2f03c67197b52f9b78fd2eeece7a6a873fee179373913308c1d00873614"
     sha256 cellar: :any, arm64_sequoia:     "b182ba465d144c5b1bf0a2033d034ea6ef5343b62c14005db32722a40884dc8b"

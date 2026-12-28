@@ -13,7 +13,7 @@ class S3ql < Formula
   end
 
   bottle do
-    manifest_sha256 "d9b0ccfc33deebbe3f445eaf49c374ab4d1c99220a384f51718bfcff96de6b16"
+    manifest_sha256 "3ca260411bc68864943217989ea69cb0fe31b2333353d8a626c4bdc88f8e5831"
     sha256 cellar: :any, arm64_linux:  "26c9a6fc46f42a7865f365871cfe282b0f6c7a0ac07aaf62851ea9836cec2952"
     sha256 cellar: :any, x86_64_linux: "8b670251726d1e8149ce80e70c1fdc41763e905fffc40209eeed8e7891d85bea"
   end
@@ -174,6 +174,8 @@ class S3ql < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources without: "apsw"

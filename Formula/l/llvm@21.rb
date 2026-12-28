@@ -14,7 +14,7 @@ class LlvmAT21 < Formula
   end
 
   bottle do
-    manifest_sha256 "ab47400ac0e598b0d07e0502d23f3e04b240ae53b6a42dc371d68ffbd525bb74"
+    manifest_sha256 "acc3e7a18736b2a815c8d246c3ee4bb6290db3b2ca830ba74c1efb8eaa394212"
     sha256 cellar: :any, arm64_golden_gate: "47ec474083c17dcd646723068669418c4cc2acc31162b16eebcf5cab47dbc055"
     sha256 cellar: :any, arm64_tahoe:       "aef68da81e94be677a2260d4901f156b54e70fbde69a92c0b47d28573eca0f8e"
     sha256 cellar: :any, arm64_sequoia:     "63d776e3c1865f647b9c3df8dba8ef2ab024f6f045a07b7f1cdf5af6e0d0e9c3"
@@ -75,6 +75,8 @@ class LlvmAT21 < Formula
   def clang_config_file_dir
     etc/"clang"
   end
+
+  deny_network_access!
 
   def install
     # The clang bindings need a little help finding our libclang.
@@ -297,19 +299,21 @@ class LlvmAT21 < Formula
     on_macos do
       s += <<~EOS
 
-        Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
-        If you don't want to install the CLT, you can write appropriate configuration files pointing to your
-        SDK at ~/.config/clang.
+        To use `clang` or `clang++`, install the Command Line Tools at
+        `/Library/Developer/CommandLineTools` or specify your SDK path in
+        Clang's configuration files in ~/.config/clang.
 
-        To use the bundled libunwind please use the following LDFLAGS:
+        Use the versions of libunwind and libc++ provided by macOS unless
+        your project requires LLVM's bundled libraries.
+
+        For LLVM's libunwind alone, set:
           LDFLAGS="-L#{opt_lib}/unwind -lunwind"
 
-        To use the bundled libc++ please use the following LDFLAGS:
+        For LLVM's libc++ and libunwind, set:
           LDFLAGS="-L#{opt_lib}/c++ -L#{opt_lib}/unwind -lunwind"
-        Features newer than system libc++ will require the following define to enable:
-          CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
 
-        NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+        To use features newer than the system libc++, also set:
+          CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
       EOS
     end
 

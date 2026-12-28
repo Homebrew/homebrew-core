@@ -1,20 +1,20 @@
 class SshVault < Formula
   desc "Encrypt/decrypt using SSH keys"
   homepage "https://ssh-vault.com/"
-  url "https://github.com/ssh-vault/ssh-vault/archive/refs/tags/1.4.0.tar.gz"
-  sha256 "7ed259405a660ba9cd60f3edb537459aec4fb3457ac79ba429238711614fbdcf"
+  url "https://github.com/ssh-vault/ssh-vault/archive/refs/tags/1.4.1.tar.gz"
+  sha256 "3d7fefe34c102743580d5c4a73a2ec65867ad11e1963449dd6b1b6c03b55a0f7"
   license "BSD-3-Clause"
   head "https://github.com/ssh-vault/ssh-vault.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "c611322ed24b5a9e3069031010de7cb722a16d61b179b48d6981b085fd59b70a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "212b8780cc463e68f1f3a9b672e9982ecd30b953b4a3a297d5603d6fe6722b8f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39643caeebf590dcd64cd2f07041ebcd030dd300cd3519eef299504518db519a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aafc14074a550fac8bc1f0fad5d8cb4a8788ee4c2b670b8acdb92f3df6ca1d3e"
-    sha256 cellar: :any,                 arm64_linux:       "c328f526632a9a1b2b344a6b25641d7a05674fc9f9e7871d7e5583f666c6ed1c"
-    sha256 cellar: :any,                 x86_64_linux:      "c7b7141e6eedf050427c14abd19bf822880aaa20d5823feba975994d860f360e"
+    manifest_sha256 "a47290239ccff28ec01971f6457423f461df8b762c919aed1f41d6fa32d13201"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4c1695a0b639d4573df35187bc4bc76b529029ed0dd2d12a2c5e916ab7bf5962"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d7ad26e198062a7f978e11d7db12fdc802747a16e41901b91e0872502e41308"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35cb704b73c1a52068c9ca0fe60592cbbeec058c24ac29043a308ebe962905fa"
+    sha256 cellar: :any,                 arm64_linux:       "8d1ba4b0ba5604589df17163ccd75d436ed81bb4931f6ea2ae5f99674b2e7b96"
+    sha256 cellar: :any,                 x86_64_linux:      "9780ae25af4a3d5cd449425fd149fbfa8a9b23486633843abfe8fd0696b22ba7"
   end
 
   depends_on "rust" => :build

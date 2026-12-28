@@ -12,7 +12,7 @@ class Libdnet < Formula
   end
 
   bottle do
-    manifest_sha256 "c1715f67de49adb47a049aed97c1693d4a3242d2af9b5dec05da410fc5938309"
+    manifest_sha256 "5037291d96ea0fa35bdd2d82bcb9cf5153be1c61e256a1fafb1b03dbda505cec"
     sha256 cellar: :any, arm64_golden_gate: "43ac2909aae1080437e7ea013c8bc22b12322e599f3133307471caefde26da44"
     sha256 cellar: :any, arm64_tahoe:       "e247b6fc65d68977f63c1c66584e69f7ff806b618b5c12bc2cf8abcec217d6cd"
     sha256 cellar: :any, arm64_sequoia:     "8708ecbda332153cbacd57027d805dc8583cea1764ef0be0e0414c16ca6ebf61"

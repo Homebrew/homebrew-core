@@ -1,8 +1,8 @@
 class Mongocli < Formula
   desc "MongoDB CLI enables you to manage your MongoDB in the Cloud"
   homepage "https://www.mongodb.com/docs/mongocli/current/"
-  url "https://github.com/mongodb/mongodb-cli/archive/refs/tags/v2.0.12.tar.gz"
-  sha256 "fe118d98a2eae5336fb2c633498fd1aa060e62dfb3e7490483d3d410a0580811"
+  url "https://github.com/mongodb/mongodb-cli/archive/refs/tags/v2.0.13.tar.gz"
+  sha256 "ae7962540de408299dd45eaad743595e7a31f71203a4bc41a344c1b052cfada3"
   license "Apache-2.0"
   head "https://github.com/mongodb/mongodb-cli.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Mongocli < Formula
   end
 
   bottle do
-    manifest_sha256 "7a067af3036ad4af67af5a95bd252fd9700dfd0a53ff94a1463361c2e0b64128"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f7350dcbea89757de2bde0dee0cd80864cd05fca5e36951a894e1983fed613d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3bb9bc53e60cd89f02d754de3f7bba6343c43e09799e0890cb6f25c07c22dbed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "175086be2530f45b64530522f0acdf5c5c6f0d6c7c3f85ba948a2385672998ea"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e301e9cdcf10e7c4556276503cdf5444c07774248ff9600244bf5fd42d2ae223"
-    sha256 cellar: :any,                 x86_64_linux:      "3a8ac423f26cd420fbd80844febf12a2efca7dc79706022c55108e27b3feb14f"
+    manifest_sha256 "1af6984e645f2ee8e61b25607987d5c07d69945a31626d38e0f5753f1f1ee67f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b96148da60b87865baa3d3d09dc6d89c11a1f904057122ffe849d209a0f6a9c5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27edf34ec51abbcf6a86daac4cf7d49b82d718e024da8c8888abf6a0725d60ed"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5444cae5c906a434a3297158dd687756386eb96c4e87d398fb98ce1ada5734c3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "854e3a7d980c520d8e12e441bd205e5ef9c310e785a93afb4007c8aea4281bdc"
+    sha256 cellar: :any,                 x86_64_linux:      "35981970677b98cb33f5b110ffd84aec2626453fb432ade6cfc7cf8a03748902"
   end
 
   depends_on "go" => :build

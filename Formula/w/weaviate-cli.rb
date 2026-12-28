@@ -8,7 +8,7 @@ class WeaviateCli < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "e838719b4bdd8cbe9cdfd5d7db227d9e737a3bea10fe93bd6d04543fadff48ec"
+    manifest_sha256 "26e3380fbe2e736c0549af4fa08b76d873745c6df8017ae35bc935d78c42d16e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f004ad5a231970d089075f4d7207733604a36637985e5ac4817d3b0361ab213"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1a3de75bfefcde57f4b6ef0f74ac1810e068f5685d746064c5ebb95ee8dcf02"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "31dcd50a81c21c1c132bf34477b3c27a6f528cd9801c182fb02f84b95a375e57"

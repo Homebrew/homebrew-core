@@ -19,6 +19,8 @@ class GitSecret < Formula
   depends_on "gawk"
   depends_on "gnupg"
 
+  deny_network_access!
+
   def install
     system "make", "build"
     system "bash", "utils/install.sh", prefix

@@ -7,7 +7,7 @@ class Stu < Formula
   head "https://github.com/lusingander/stu.git", branch: "master"
 
   bottle do
-    manifest_sha256 "af32affebbfe2d3dfc27e774a1dd13fabbebf915b1f565269233216a8b6974f3"
+    manifest_sha256 "11631f60bf76dcbb6f54a9ddfd46ec3e45244c7e6967a764faf7eaa2bc6c30d2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "15ac45177f6cd6f32afbd352b48d12308f92649a8f2925e7d68a0994c5b6013d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f69401433b4ee0dcebca657f04daece3a056e36a247d60e0f194f5bcfa0ddf26"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2683b8f47c7524f46218adc5c3295970fb5a61165f8a9bbe60423a7f785ad631"

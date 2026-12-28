@@ -6,7 +6,7 @@ class ZigAT014 < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "0935120956c9076d0480147fd38c3355cc4b2e823b10358cde3b40c42e35a52c"
+    manifest_sha256 "17555ab4c28d53c8f3d87803cd9233b79f8fdf0000e78e5c6d4e4ed628971aa5"
     sha256 cellar: :any,                 arm64_tahoe:   "ed459b4f22e43748e723704ba25ed2019707082ecc27fffb9b2772c7ec8a6d56"
     sha256 cellar: :any,                 arm64_sequoia: "03851d2d9118608f887d97b3674d5a8929699855c73fa7bcf6f6dc7c72fdf70b"
     sha256 cellar: :any,                 arm64_sonoma:  "01f5813d555a56abab6d5076bfc93048b7c792336d9839513df1ccef355644d9"

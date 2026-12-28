@@ -8,7 +8,7 @@ class Trimmomatic < Formula
   head "https://github.com/usadellab/Trimmomatic.git", branch: "main"
 
   bottle do
-    manifest_sha256 "54765afd1e4c68c8bd3b4d7bf9f652f49a07188116b714951e16d80bb8f4258b"
+    manifest_sha256 "d8d11176394009a3cb787a28da4c71fe5d2c4c876887a5b110217751880e0513"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10069b436696e2841e9a8ece91c5fc09f92f59c4a4767d8f5b2e357bfab51041"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10069b436696e2841e9a8ece91c5fc09f92f59c4a4767d8f5b2e357bfab51041"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10069b436696e2841e9a8ece91c5fc09f92f59c4a4767d8f5b2e357bfab51041"
@@ -18,6 +18,12 @@ class Trimmomatic < Formula
 
   depends_on "maven" => :build
   depends_on "openjdk"
+
+  deny_network_access!
+
+  def fetch
+    system "mvn", "dependency:go-offline"
+  end
 
   def install
     system "mvn", "package", "-DskipTests"

@@ -3,17 +3,17 @@ class Ocrmypdf < Formula
 
   desc "Adds an OCR text layer to scanned PDF files"
   homepage "https://ocrmypdf.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/4d/98/f879434e6da569c1a7d006f1e66d1ceea3bebe917a87f8bafcfcbf1b5ab5/ocrmypdf-17.15.1.tar.gz"
-  sha256 "fc3cd70ef14bd4b555cd96debb2aabebb657b0b46067f447c2165f6d0a3ebd18"
+  url "https://files.pythonhosted.org/packages/cf/95/aea25b0b0909df1a6218646920addddbdbd1feac232ade88ad0bc5028e40/ocrmypdf-17.16.0.tar.gz"
+  sha256 "a9ee18f78b3a6f31888c6d003462cf6c4d0ee9174a333b9120d3bfd1c7ace3d4"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "a1d16aa798f97ec223082cd2a64f4a7514d3c5e962d3b865c129cd7f7319a60c"
-    sha256 cellar: :any, arm64_golden_gate: "56fccb35e04028076f587257c31d644c6c73d9e4c4da29b7e054b023cc4cab15"
-    sha256 cellar: :any, arm64_tahoe:       "5eab1c4930f0374400e85f401b5ebe8341fa3a161050169b1047bc7213370cd9"
-    sha256 cellar: :any, arm64_sequoia:     "c432a75359d49ce4c24a95c0dc36d55674b054c0da59f06f3bde49e7d8e4a759"
-    sha256 cellar: :any, arm64_linux:       "8d86efb4267b346aab0bbf60c211b4cc4da1f5fc824c696b50a91192ff4f9259"
-    sha256 cellar: :any, x86_64_linux:      "8b18e135e8e4d53eb26f0cb911166f9abca4fb665877eb34d35cae56bd7b1fc7"
+    manifest_sha256 "38117cf39f2d149ce1f7f1f281efc739d894339ceaa7a8256c9416e04b75074a"
+    sha256 cellar: :any, arm64_golden_gate: "7522bab1ecf2716aa2969c7fd26990f63d49bb43b93c2017e453539b23b8414e"
+    sha256 cellar: :any, arm64_tahoe:       "5014cbcc1cf8caf574c290447f929ad552c941f4762a5f0c8ac856ca1dcfdd1b"
+    sha256 cellar: :any, arm64_sequoia:     "b9653b65f91393f4b107300411945c88b985e3eb5ec6ad1f7eed4af3ad3d5f37"
+    sha256 cellar: :any, arm64_linux:       "2be3f341736f551625414fb097cb24935f15079e1ceef25c86624d10e0087635"
+    sha256 cellar: :any, x86_64_linux:      "ef899e9a747ee951dd6d56e98769e53eb8c82be43db5a16eee715af047b02f0e"
   end
 
   depends_on "cmake" => :build # for pikepdf
@@ -82,8 +82,8 @@ class Ocrmypdf < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
@@ -102,8 +102,8 @@ class Ocrmypdf < Formula
   end
 
   resource "pikepdf" do
-    url "https://files.pythonhosted.org/packages/07/49/7956d9efa9eba169257e507abdaa2822fcc0c81348a52bc06a576eb808b3/pikepdf-10.18.4.tar.gz"
-    sha256 "897b3644dc7931f9575fb98489a5f1c225e23be4862d88db95b9f1fc252f985e"
+    url "https://files.pythonhosted.org/packages/75/e6/6b0b11e55ac6f3bbbc9a05590c9c5e9deb28381907a3399cd838098cc070/pikepdf-10.19.0.tar.gz"
+    sha256 "9d280439b616c3044b5713c52c2fce2fed6ed7768a578348d62b2ac3829ed4e7"
   end
 
   resource "pluggy" do
@@ -112,13 +112,13 @@ class Ocrmypdf < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pypdfium2" do
-    url "https://files.pythonhosted.org/packages/fb/47/8555ff96dd676dd7b2029b8c98a8afd255f5f9eef4a2f4a0445566a323bb/pypdfium2-5.15.2.tar.gz"
-    sha256 "0185193bbdf0cc39f0bf31954c25f12edb81048bcb628ea4fc3dccf8d2ce2aef"
+    url "https://files.pythonhosted.org/packages/32/c7/d6829c326d4a39841ed471db6747a1f826f05e1c5a9705a86137dc3e5334/pypdfium2-5.16.0.tar.gz"
+    sha256 "01e75d8135831372b9dbce0ca35800d9782771a1197778f74ccbc72a9084c552"
   end
 
   resource "referencing" do

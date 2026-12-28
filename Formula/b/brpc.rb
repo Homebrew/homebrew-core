@@ -5,17 +5,16 @@ class Brpc < Formula
   mirror "https://archive.apache.org/dist/brpc/1.18.0/apache-brpc-1.18.0-src.tar.gz"
   sha256 "26497bb50a8e06c8ffe24f37325431b1ca72fffd447de6fa3eb0002db79c978a"
   license "Apache-2.0"
-  revision 1
+  revision 3
   head "https://github.com/apache/brpc.git", branch: "master"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "420d45aaad9f1c96ac3b2d22190a0760a308ad120d6f626e5683a49510bf4de4"
-    sha256 cellar: :any, arm64_golden_gate: "674826278d5fd23ec322f14a494ee28884663dc548ace8a2362b1d107cdf9927"
-    sha256 cellar: :any, arm64_tahoe:       "c3ff2d5a555aa3001f0dc4e29c634c3e291e329eef0625c2628a8f3ee670520c"
-    sha256 cellar: :any, arm64_sequoia:     "5430935e44918fafa8b2745d45e64784595da8fb95cd9f7b70b030c09578d626"
-    sha256               arm64_linux:       "0679768c2bdd43169cf7b65463a951496d137d5504a827ec42a469f40bda2bfb"
-    sha256               x86_64_linux:      "d9bd3f04240649cc2c9c8c8ca824190f67616d934b7888ccbd15b6a20e66bb5c"
+    manifest_sha256 "8530fc0665723c745bcce3068f91a9100e48f81eac7a5f509a787839b859d2a0"
+    sha256 cellar: :any, arm64_golden_gate: "6ef4cfbed340aa808ea27387579c41cea7bf07c3836b49df9ab0d961687f48c2"
+    sha256 cellar: :any, arm64_tahoe:       "fb43117e7118f84f3661af1b7eaf3233ab32c9b652b55bca32a3770a1df7a23b"
+    sha256 cellar: :any, arm64_sequoia:     "b96e6ae0e259771b37fc74db1a2b852b092c819425f9955f52164d43559274bd"
+    sha256               arm64_linux:       "6b0cfd5ba5756e7b7156a8701b6a1164178ee6a0391279957987e1d28b3b3a06"
+    sha256               x86_64_linux:      "085b7caeece77aa2edb561c3cc1a7c725e418635bc3de74cff3ef2619575cd00"
   end
 
   depends_on "cmake" => :build
@@ -25,6 +24,14 @@ class Brpc < Formula
   depends_on "leveldb"
   depends_on "openssl@4"
   depends_on "protobuf"
+
+  # Apply open PR to support Protobuf 37+
+  patch do
+    url "https://github.com/apache/brpc/commit/09e18a276e15bf869e52d035a297033458a86126.patch?full_index=1"
+    sha256 "4286fb0ce2fc2b76e5cc698484c533d8956320cfcd20358d81777509ebf50eb5"
+    type :unofficial
+    resolves "https://github.com/apache/brpc/pull/3801"
+  end
 
   # Apply OpenSSL 4 fix from https://github.com/apache/brpc/pull/3616
   patch :DATA

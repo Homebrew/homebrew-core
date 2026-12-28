@@ -1,17 +1,17 @@
 class TfstateLookup < Formula
   desc "Lookup resource attributes in tfstate"
   homepage "https://github.com/fujiwara/tfstate-lookup"
-  url "https://github.com/fujiwara/tfstate-lookup/archive/refs/tags/v1.12.3.tar.gz"
-  sha256 "372d780e5110ab607e722bcfe06dfbb4a8c1708d96445b41fa2ab3b584f8fd21"
+  url "https://github.com/fujiwara/tfstate-lookup/archive/refs/tags/v1.14.0.tar.gz"
+  sha256 "ea5f166dd68309400f08548d2ffe01691da8757bcaf8730f6884785cf612a004"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "d9f32ecd7d37b90769365fd587290323bf25720649f068dbc6d9f1a1598e1576"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2b242dd5798c3a938216c1d10d5e5b41c560752db9dc4e50ee81a2d261f739e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2b242dd5798c3a938216c1d10d5e5b41c560752db9dc4e50ee81a2d261f739e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2b242dd5798c3a938216c1d10d5e5b41c560752db9dc4e50ee81a2d261f739e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "389af523302bbb9d63c26e615d7b40d51917ae3062c5a1568158741132238897"
-    sha256 cellar: :any,                 x86_64_linux:      "a67651bdef152ac9fae9470c7e98ac85abea224108e916b6dac21e87c9e3524a"
+    manifest_sha256 "4ebeec9d3c17a98e8f09e8dbe7a27a55d31d6bf2f31f0345ffd328378efe45e6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6d83c914e14f02820021a3f6f8119c3244bf57f5220c5c39a3bacdf16d2d2eca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d83c914e14f02820021a3f6f8119c3244bf57f5220c5c39a3bacdf16d2d2eca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6d83c914e14f02820021a3f6f8119c3244bf57f5220c5c39a3bacdf16d2d2eca"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f64cdcd629b2b8ae81db2f932c6d2a4b984f041bbb894f2a997e35a5aed51904"
+    sha256 cellar: :any,                 x86_64_linux:      "647a4fa848f0041a0dc480b3a04105c1a0d8a834b933fe2cee0f005cc13d2709"
   end
 
   depends_on "go" => :build

@@ -6,7 +6,7 @@ class Synchrony < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "f4fcda2bb1d6485dfea5f82d99bfbf4ea7d632d4b27cf373743e4dd43d279669"
+    manifest_sha256 "804efd50e5e373e2f994342a0ec7b96fef4c3ba981204d8bd80fe3c31d1e3f0d"
     sha256 cellar: :any_skip_relocation, all: "4e6ede52ee4b2c8e264de762f4eba484befa3a1204a4001f4e0f9e59959db6a5"
   end
 
@@ -16,6 +16,8 @@ class Synchrony < Formula
     url "https://gist.githubusercontent.com/relative/79e392bced4b9bed8fd076f834e06dee/raw/obfuscated.js"
     sha256 "01058a548c9beb1df0586ddb30ca88256b15dba4bd5b95ddf90541dbaceef0b0"
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

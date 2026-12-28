@@ -1,19 +1,18 @@
 class Copa < Formula
   desc "Tool to directly patch container images given the vulnerability scanning results"
   homepage "https://project-copacetic.github.io/copacetic/"
-  url "https://github.com/project-copacetic/copacetic/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "603d0882485fc41d27173a52b5d9c50c92223066bc40592cec2423f6da35d142"
+  url "https://github.com/project-copacetic/copacetic/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "0ab91f17cdd3f92ab8edb843cadd4b5375032ce7657d8c740656d2fc24748fe1"
   license "Apache-2.0"
   head "https://github.com/project-copacetic/copacetic.git", branch: "main"
 
   bottle do
-    manifest_sha256 "63c4f256e4aa6d7e08695e16792dfad7ea521b4c925ee1838687f14a68966b7d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "756a5fab9d31d74033ffb2b46e9e99408c51ce965471c8d145bf0137a0853d58"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "756a5fab9d31d74033ffb2b46e9e99408c51ce965471c8d145bf0137a0853d58"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "756a5fab9d31d74033ffb2b46e9e99408c51ce965471c8d145bf0137a0853d58"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "756a5fab9d31d74033ffb2b46e9e99408c51ce965471c8d145bf0137a0853d58"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "20555d1d0decaeb338a1c549d62e21931fa706f232f2d7bf761d61baa0f089fb"
-    sha256 cellar: :any,                 x86_64_linux:      "83855dbc6192e585d4fce9a6c5caee8e5f728f877f007c80330b1826b4c28dda"
+    manifest_sha256 "7f05e3ad16d690a3c955f593abba38f63a81776638aaff08236d55e66ae3a960"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab17d0e1edeb1689d5c3f59e9a576be5dd8105ec4811727e58f2c3cda518e22b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab17d0e1edeb1689d5c3f59e9a576be5dd8105ec4811727e58f2c3cda518e22b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ab17d0e1edeb1689d5c3f59e9a576be5dd8105ec4811727e58f2c3cda518e22b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "59a5f3256c481e19a67f2f6795f0267c8692fd030080ac18916d6ad2e77ce4fe"
+    sha256 cellar: :any,                 x86_64_linux:      "a1647efe7634edd9b4544aef865facb6429318ed039a434c85bfdf109669ab45"
   end
 
   depends_on "go" => :build

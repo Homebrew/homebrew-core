@@ -1,19 +1,19 @@
 class Deno < Formula
   desc "Secure runtime for JavaScript and TypeScript"
   homepage "https://deno.com/"
-  url "https://github.com/denoland/deno/releases/download/v2.9.9/deno_src.tar.gz"
-  sha256 "c48174b9df60e734a2748b8c3b12d2302b26ab83675b2d1a7f1d79ac1b9edf01"
+  url "https://github.com/denoland/deno/releases/download/v2.9.10/deno_src.tar.gz"
+  sha256 "f8ab66f54dd4f559e97223da758146e2a6223adc69cefa340f2345db7d345110"
   license "MIT"
   compatibility_version 1
   head "https://github.com/denoland/deno.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cbef50017fdf91d6aa0f6c817cc5d6784aee19a78e4dada257614d9950777f09"
-    sha256 cellar: :any, arm64_golden_gate: "01271f7cff679bd57b61acb5e3c7a81b6c2cf7b76f49a42b70d5a8ba91afd686"
-    sha256 cellar: :any, arm64_tahoe:       "f09d000a8d2b447129e835f4fe08d5e59e8d1e381589cfcb5be20f9c6e8074db"
-    sha256 cellar: :any, arm64_sequoia:     "73d3840c76d064e27b267b71bf87e3110e26a620c9be40888b4ca6d3df34d80f"
-    sha256 cellar: :any, arm64_linux:       "540784027b0695e2ef2cb9e3f1bc26b3b1d27c08ee1190f02dd8ecc9b0191a04"
-    sha256 cellar: :any, x86_64_linux:      "b84d10ab496c3294ce4580fffac00246bf910a6291b16c7820421e708cb411cd"
+    manifest_sha256 "926ffd787747f759df486710d1929c1f0164554d75dd686cae0c3be98ed2b003"
+    sha256 cellar: :any, arm64_golden_gate: "f09093394ba182b1657bec9fc23762b4b90e11bc469d3ff2effa2e25410114b2"
+    sha256 cellar: :any, arm64_tahoe:       "eed7e3f98fc80b0dae8437ff2fd942f06218343a9075a2b1db136c88df8272ee"
+    sha256 cellar: :any, arm64_sequoia:     "4661ac8a9b95174106182b9515453b70c3d9c515ce5481f0a71da44551fdaa0d"
+    sha256 cellar: :any, arm64_linux:       "aa795dfa62c9f877753d05bef7c01a150aac44ee2eea0a5ff334da58a055e1e2"
+    sha256 cellar: :any, x86_64_linux:      "a1edce88478c146290c191aca6cf151333bb15e24c045804d03e157bf9b3face"
   end
 
   depends_on "cmake" => :build

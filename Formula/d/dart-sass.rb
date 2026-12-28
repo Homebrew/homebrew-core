@@ -1,8 +1,8 @@
 class DartSass < Formula
   desc "Reference implementation of Sass, written in Dart"
   homepage "https://sass-lang.com/dart-sass"
-  url "https://github.com/sass/dart-sass/archive/refs/tags/1.109.0.tar.gz"
-  sha256 "af600b2934d89a68dd820006ca33df70fe31a6a0492e38b03cc287b82d545d60"
+  url "https://github.com/sass/dart-sass/archive/refs/tags/2.3.0.tar.gz"
+  sha256 "cd7cc45b865709b8079dec380af1dd2479cc073a943ee0deb94e97067c4c53c7"
   license "MIT"
   compatibility_version 1
 
@@ -13,24 +13,21 @@ class DartSass < Formula
   end
 
   bottle do
-    manifest_sha256 "130ce542435937dcbf155471d7ef58fec263ab711067b92981fc5d676e7edac0"
-    sha256 cellar: :any,                 arm64_golden_gate: "71dc8c5a557afeebcb2454642babbbe8d29d03031f4e0df1b37f269a90e08235"
-    sha256 cellar: :any,                 arm64_tahoe:       "3112f31eb61466a8eefd7727e5d110d157a3d0cdb4a849d5a9124eacdddda8c3"
-    sha256 cellar: :any,                 arm64_sequoia:     "99f2891731c430032ee6840d7a09ca35031e1656b1244b8e860d2fcddab5bd3e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "52a3757652c282a17c96d7737b613b70dc9b435b1526a18b9d8394689ad157bc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4ec6a1c0f609c6a1213a0101defecc2cb12bb364a26232980a5e2438cd00262a"
+    manifest_sha256 "38f17309b13a5972c4db8d811f945246054f17628ef6ba78da48f85e135ca69d"
+    sha256 cellar: :any,                 arm64_golden_gate: "70de26e2faed0fa837c46766716074544b4c785fea40cfe579fadf9e34886e44"
+    sha256 cellar: :any,                 arm64_tahoe:       "3adc7f34c488d78395e7969064f61bf47ba80fcfbb724c364688857886b27751"
+    sha256 cellar: :any,                 arm64_sequoia:     "373d40e2efc328d44f31b2081975057b70536b28a185aa9f33c981e1b5ccee17"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0f6f377e9f5d572fde64fc04681e625f3abd54ff4f4ee715454fc828ecd86841"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "06588c5a2bfcd24a41f0fdcd381695efe28ecf419f9d5aa81542e789f8569495"
   end
 
   depends_on "buf" => :build
   depends_on "dart-sdk" => :build
   depends_on "dartaotruntime"
 
-  # 1.107.0 needs `fatal_deprecation_except` from sass/sass main, which is not
-  # in a tagged embedded protocol release yet (EMBEDDED_PROTOCOL_VERSION is still 3.3.0)
   resource "language" do
-    url "https://github.com/sass/sass/archive/53e8d7548be7dc56b13e6914a82eedd69f0bd719.tar.gz"
-    version "3.3.0"
-    sha256 "f639f6ff603d89bd190bdf215b5caf4d11a29680db9f8c810782c888f36b5de8"
+    url "https://github.com/sass/sass/archive/refs/tags/embedded-protocol-3.4.0.tar.gz"
+    sha256 "fc83f0ba13ecd5fee23566aa7372b8c5a369a8cc4840cb7fd4d8f2c752480c9b"
 
     livecheck do
       url :url
@@ -38,13 +35,18 @@ class DartSass < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     ENV["PUB_ENVIRONMENT"] = "homebrew:sass"
     ENV["DART_SUPPRESS_ANALYTICS"] = "true"
 
     (buildpath/"build/language").install resource("language")
 
     system "dart", "pub", "get"
+  end
+
+  def install
     with_env(UPDATE_SASS_PROTOCOL: "false") do
       system "dart", "run", "grinder", "protobuf"
     end

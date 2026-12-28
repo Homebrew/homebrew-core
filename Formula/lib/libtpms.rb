@@ -7,7 +7,7 @@ class Libtpms < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "3f58a78c5d0365d9d91b34a318b1647c4c9bc100f2fc8c035c086587f45bde8d"
+    manifest_sha256 "710a2a9d531f1594d5b1599e76e4684d6fafc363ba53462eabe0087f9cc0b1ea"
     sha256 cellar: :any, arm64_golden_gate: "465248067399a5adb4f948f31f35acf10da912b3c3b1ef93dd95bd9e97f0af20"
     sha256 cellar: :any, arm64_tahoe:       "7d749e1ec06ad8e31c8f567f1aa2b5535924f22fd2c182dec0884defa0240e1e"
     sha256 cellar: :any, arm64_sequoia:     "051409983598aa28efd5f9ca4e7341c5e164c02456b88b82727952831cbda191"

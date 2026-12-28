@@ -6,7 +6,7 @@ class Htmlhint < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "01d77a9a751d8e1eb72d6c6c54cfbc8342319aaa69e75832738b0b44de0ecb31"
+    manifest_sha256 "ba456b1402d7eff35fb74bd3e75d4a2909600632019f72e8cbb6ec795e2adc69"
     sha256 cellar: :any_skip_relocation, all: "69e0a71a735b3a9c39a171ed08a9f92fcc26a5a04eee483e331a7402dd6e1a44"
   end
 

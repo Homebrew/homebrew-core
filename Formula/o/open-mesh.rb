@@ -1,8 +1,8 @@
 class OpenMesh < Formula
   desc "Generic data structure to represent and manipulate polygonal meshes"
   homepage "https://www.graphics.rwth-aachen.de/software/openmesh/"
-  url "https://www.graphics.rwth-aachen.de/media/openmesh_static/Releases/11.0/OpenMesh-11.0.0.tar.bz2"
-  sha256 "9d22e65bdd6a125ac2043350a019ec4346ea83922cafdf47e125a03c16f6fa07"
+  url "https://www.graphics.rwth-aachen.de/media/openmesh_static/Releases/12.0/OpenMesh-12.0.0.tar.bz2"
+  sha256 "3822b97b3e4f3391284d71cbb04a67e692162ce7f0f6d436ba98b7fa57defd2a"
   license "BSD-3-Clause"
   head "https://gitlab.vci.rwth-aachen.de:9000/OpenMesh/OpenMesh.git", branch: "master"
 
@@ -12,18 +12,12 @@ class OpenMesh < Formula
   end
 
   bottle do
-    manifest_sha256 "a95c6c7fdac3dd75feaf8ac73af0acb36f3f466f35363f0a474cb43a6947689e"
-    sha256 cellar: :any,                 arm64_golden_gate: "c7cfd5b60382c2b40d333f7ef3772eec5d3053ddd9f3bb8389a2713c7dcd1b5f"
-    sha256 cellar: :any,                 arm64_tahoe:       "ae2697c40c059452bd27e81c7e43c0b3646ec6105b2f0e06cff61195402a0554"
-    sha256 cellar: :any,                 arm64_sequoia:     "1b1e1f2436c2eef35ba7c5a9ad38c1a95a621faca514d4e82ef1e57d668d0494"
-    sha256 cellar: :any,                 arm64_sonoma:      "34a5323c42111f78314efc77e19b9b5f595718155a22e480f75d0f559666c581"
-    sha256 cellar: :any,                 arm64_ventura:     "c3766a3a3366ce1da776285750738811d5b38e752d1d487fcd4fca2f0249dc84"
-    sha256 cellar: :any,                 arm64_monterey:    "6ffaa80496d44e94d4ae6be0cd21e8ddfa23b5dadf9349284d65af6bebc2e45d"
-    sha256 cellar: :any,                 sonoma:            "daad3b91c4ca6a713f80298891ca0287bba5118d9b2da41b209e626625b9cf86"
-    sha256 cellar: :any,                 ventura:           "6c3376d904fd088a04933218be444ade532aa7dce3e956586445115f45efc776"
-    sha256 cellar: :any,                 monterey:          "f7b5afee5b4b8f473457bcd29919e3dc4c1691ff168a271812a996323d5c4d15"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "04ad430f4a13a2bf8bf02e1a0a6f3cdaea50b910c7f25138be82d694784ea346"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "51111fc385d889eaee7e24daa21f468f830be446aa9fa27a6675220d65340862"
+    manifest_sha256 "1048d32085fc8d712f87c41b3b94eaead142fe6a5301574047e9197e7b74fd69"
+    sha256 cellar: :any, arm64_golden_gate: "55631850daaecf76ea2b7cc501bdbcfebc43cb32264bba8c51d01389bf3c03f5"
+    sha256 cellar: :any, arm64_tahoe:       "95c681c5c8a8cb9aad47368d506948e9561eaf8fbde56c21df5f5bb4ef02a8bc"
+    sha256 cellar: :any, arm64_sequoia:     "c46fbc003918b2bf9af1dcd324f3dd6e4370657475a7571eeb4136e78d35166e"
+    sha256 cellar: :any, arm64_linux:       "5a1d319a97f34ae3b27351905b2bbce44a547fbed010c7e318458679c42cd60e"
+    sha256 cellar: :any, x86_64_linux:      "4d66f473031dfc9f86cb98345d707418de33e047c66656bd11d2a91257900286"
   end
 
   depends_on "cmake" => :build

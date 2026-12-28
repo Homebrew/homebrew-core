@@ -7,7 +7,7 @@ class Texres < Formula
   head "https://github.com/leoliu0/texres.git", branch: "main"
 
   bottle do
-    manifest_sha256 "858c894af5cd137a4d6e45b784ca7cbafb76f9644ae01ed7168388fda93e63f3"
+    manifest_sha256 "1c4bcf8b5baf88ed6ceba696ac1383b3802404196203b7a39b8a78b5227ae5b3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cae14343fae3d639555ab2dda23012c9645800bee1be60c19095af77cb32e4e4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fedc76832f77226a6894b003995432253de2a1e0c6589df8be80e37766e92dbb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "643c3b9b6e9cbc8ec2a606f1fbbf59d38e4dbaeab934887c7085d4d13184ceb2"

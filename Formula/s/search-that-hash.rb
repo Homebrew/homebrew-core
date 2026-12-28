@@ -11,7 +11,7 @@ class SearchThatHash < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "e721f1e7e05e359d3fd28db44f833dd1b5606839bfa833fd2f85bc8d3569af14"
+    manifest_sha256 "cf8bd9b5ea8f28e76c2082d990890e71b2345b698f01457387a956b956cf141d"
     sha256 cellar: :any_skip_relocation, all: "34a9dda22a41c9ec0c276c3640293eb5067255af37f865f0b98ce920be28b283"
   end
 
@@ -117,6 +117,8 @@ class SearchThatHash < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     # Switch build-system to poetry-core to avoid rust dependency on Linux.

@@ -6,7 +6,7 @@ class Rmux < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    manifest_sha256 "583e02e5fa9c49526dd26cf04a65872ede424a00921b2b3247293a5353fc517f"
+    manifest_sha256 "6ee5f47a6b925b10b32212e9df9c9ee0e22a7a4c944f7745d09ef3f131e15e8d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4aa7d0f7d60a772a562ff43c4a9c07c0ef4d21549f6b594d09d15bc9031776cd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5774bf42c0e4e54f5ae5bf21ac0cc49f8c222afd700c4479f0cfe3365daadf8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30472c9ba7cafa08c4e8f468a7b2c7d4377c722721385aa1295e6d42a5c7c2d9"

@@ -12,7 +12,7 @@ class ArgyllCms < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "5e0771754debf567c8f86e60ba36b89b5eb0c4ab0fab94382651e0d991e58fd5"
+    manifest_sha256 "6fe815576d6a69f7f26ce3e46b47d5643b71862904a6b7ba68cf8cea09d7e516"
     sha256 cellar: :any, arm64_golden_gate: "585de1b56d00de6d7ab345d8d590cd415d70e3c5f5a847ab37196f074b1b5c22"
     sha256 cellar: :any, arm64_tahoe:       "3f2bd767813d16e34fcb2eef9c377a21788cb67a0bd293f505cbfbb7b6be01c1"
     sha256 cellar: :any, arm64_sequoia:     "85b0ae0e0e6d6591900bf6085241b854b4d8c55d28685cc4be783d42c413633b"
@@ -74,18 +74,18 @@ class ArgyllCms < Formula
     %w[jpeg png tiff zlib].each { |l| rm_r(buildpath/l) }
 
     inreplace "Jamtop" do |s|
-      openssl = "openssl@4"
+      openssl = dep("openssl")
       libname = shared_library("lib$(lcase)")
       sdk_root = MacOS.sdk_path if OS.mac?
       usr = "#{sdk_root}/usr"
 
       # These two inreplaces make sure all Homebrew and SDK libraries can be found by the Jamfile
       s.gsub! "[ GLOB /usr/include$(subd) : $(lcase).h $(lcase)lib.h ]",
-              "[ GLOB #{formula_opt_include(openssl)}$(subd) : $(lcase).h $(lcase)lib.h ] || " \
+              "[ GLOB #{openssl.opt_include}$(subd) : $(lcase).h $(lcase)lib.h ] || " \
               "[ GLOB #{HOMEBREW_PREFIX}/include$(subd) : $(lcase).h $(lcase)lib.h ] || " \
               "[ GLOB #{usr}/include$(subd) : $(lcase).h $(lcase)lib.h ]"
       s.gsub! "[ GLOB /usr/lib : lib$(lcase).so ]",
-              "[ GLOB #{formula_opt_lib(openssl)} : #{libname} ] || " \
+              "[ GLOB #{openssl.opt_lib} : #{libname} ] || " \
               "[ GLOB #{HOMEBREW_PREFIX}/lib : #{libname} ] || " \
               "[ GLOB #{usr}/lib : #{libname} lib$(lcase).tbd ]"
 

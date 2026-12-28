@@ -1,8 +1,8 @@
 class Istioctl < Formula
   desc "Istio configuration command-line utility"
   homepage "https://istio.io/"
-  url "https://github.com/istio/istio/archive/refs/tags/1.32.1.tar.gz"
-  sha256 "b7c0081986e782c44fc920d05eb3eb07809a8c61368e67f987d6982bcf21befb"
+  url "https://github.com/istio/istio/archive/refs/tags/1.32.2.tar.gz"
+  sha256 "a4eb7663ef4a33b42821bdba54e71a201d7944259bc68c2235e04e89e9f594be"
   license "Apache-2.0"
   head "https://github.com/istio/istio.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Istioctl < Formula
   end
 
   bottle do
-    manifest_sha256 "9cdabd1ac4cac78261e9ad5c6064456ba9ed3c07e61fdb961645c9ae7d856c6d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "35cb39e61dffd9282fc96b8c343b7d0660bdb855bd13e0972931efc091720dd7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3b07d1f30fc7af6d7b18eda32c80eb6fa2be05fd25502d59bafe8bcc379041d1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ea623f64c327ac1b6e27f30e218213770577587a071b438687e7ec5351040e2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e5d2d955ac59c377d17b6738488b871041afbc371c5f9a8732b2c9d5443946c2"
-    sha256 cellar: :any,                 x86_64_linux:      "936d12368c8536b6d81542e9b5de578b085c17ebd820cc86126be96298c58d73"
+    manifest_sha256 "3648d2c62970e5099850a7cb1e7937d55e3e20ffe71d7b7a3e6610ce63a31d2c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0ec4d83b69525b71282222bc44b53f9a209b8dac140402b04c8310b9cd0bc2a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5ecd1569be6fa5bcf2760c25416dcb1a7b4e669ba39c5b9b3279e3182cab7c68"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81e8bc0c33b0defaa78d7b9cceff37b5589426de85c164a6108cae8af5eed742"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2020a1758e23b7fac3dd0a0ab448cb4079bbab15b09eb4aead1aa1543057b5f1"
+    sha256 cellar: :any,                 x86_64_linux:      "a78f0b662891b671a7f9c25be5305f5f84af123ad5c5ed1129ddc5d63afcda1d"
   end
 
   depends_on "go" => :build

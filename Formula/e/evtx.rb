@@ -1,18 +1,18 @@
 class Evtx < Formula
   desc "Windows XML Event Log parser"
   homepage "https://github.com/omerbenamram/evtx"
-  url "https://github.com/omerbenamram/evtx/archive/refs/tags/v0.16.1.tar.gz"
-  sha256 "e5a970bfb5fc7bc1fd6ebfb08a01d16c23d80a75eacb9420b73c6b822cf0e2df"
+  url "https://github.com/omerbenamram/evtx/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "3e1915cc13b36ef043d71b2764fe4ce15ceb809fd20e548e18b63f62e7584023"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/omerbenamram/evtx.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ab5ad6d6916c6cdfb451940a0de12268102055edcac94272f962e5b9d8128cb1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "540e5129dee4c22e5030cdf8496925f864f9de3ea7c5222064e78bbdb6fb1f6b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "54bd3f13e1b13241bf8352d2f92b3f30ecc0c4eb6e410a3f1b7a4c293f9bf4de"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5b70d6b1d2a2925478f4c9c20146e43eb30d90fe310e01df94058d223b9b9334"
-    sha256 cellar: :any,                 arm64_linux:       "a237afd96b63e98507aee6282419a685069728704a3b52ab772645399b2fa1bc"
-    sha256 cellar: :any,                 x86_64_linux:      "ffdfe4929b2d03003fb5907f4e9cd692578858493e3f96ac2b32a47355923bfc"
+    manifest_sha256 "3c9bd840f146e0e149d5155695ac4c080caaefe5d5ab5bf219091489bd6daebf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1163a9ec2832a76dc06e37fbd51deba0310c3a1daada10a998f91579ca099322"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64353c6feac4ae035b5e61f94b643173e5fcf80d70e31c36da883754acab7952"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4fb79497a959e5fd97fa665306ce33ad51d8b98f0445da2b97eaf19d353a47e2"
+    sha256 cellar: :any,                 arm64_linux:       "67319c0015f89462c84c8459c7f2a900189c4153cf24576dd04d6cccebc51de1"
+    sha256 cellar: :any,                 x86_64_linux:      "946531508d9ff84aa6a966d688f3748fcf1c9d4acbac27d35d8a7237dfb61d12"
   end
 
   depends_on "rust" => :build

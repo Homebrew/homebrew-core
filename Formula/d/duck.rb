@@ -1,9 +1,9 @@
 class Duck < Formula
   desc "Command-line interface for Cyberduck (a multi-protocol file transfer tool)"
   homepage "https://duck.sh/"
-  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-6-0.tar.gz"
-  version "9.6.0.46406"
-  sha256 "5f7e04a2c3ca32f7d35069f4d53b7d424f8b8f31936656fb6df68a011f21ff02"
+  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-7-0.tar.gz"
+  version "9.7.0.46636"
+  sha256 "617ccaeffece9205d92a8b59657701144fcb7df4df8f0f1a68a255a176903e35"
   license "GPL-3.0-only"
   head "https://github.com/iterate-ch/cyberduck.git", branch: "master"
 
@@ -15,12 +15,12 @@ class Duck < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "7a04c725b78822422d008f24ecebb339696915bd50974a8eee7cfa0a12995e67"
-    sha256 cellar: :any, arm64_golden_gate: "9c621c590ed681efb4b04611c38bea956188c41ac98c52e2a8656c4a576940c8"
-    sha256 cellar: :any, arm64_tahoe:       "4788f4c18971e3c2f4faa78033968e682cdcde58d7ea231ea760e53549a1ef44"
-    sha256 cellar: :any, arm64_sequoia:     "c3bf3ef4d2989a21302e7970fd6ae2036a81ab8b120613eb47f6b44b52a59fef"
-    sha256 cellar: :any, arm64_linux:       "c4f08a754662f86980174bf2044732df6f0f03f3d152380f41a80115096e83db"
-    sha256 cellar: :any, x86_64_linux:      "b29c69145a7a5a12001cf77efe0050d2c5944d37c221f5d639d2cbcb28da779a"
+    manifest_sha256 "d7ac39d20e8f78f9be6a5aa59225def91a84d621ac182abcb389ad4ef6365076"
+    sha256 cellar: :any, arm64_golden_gate: "2a37a92d9ff872005157a4103caa7177b00c870bc57eeaa6bb77e9e88e3ad543"
+    sha256 cellar: :any, arm64_tahoe:       "1c50b8ff2a0953adb61b55d233040c17ebaa0e3ebe4740042e47c3b71d631f38"
+    sha256 cellar: :any, arm64_sequoia:     "c95c984bed9bf49a67b8824be534140b4fc41bb5e85a7c31f3853e6b6a2a56ab"
+    sha256 cellar: :any, arm64_linux:       "d054839c80ddd8d362fa4af1c57cd65eab6e0911b47c5e395179f5537691a975"
+    sha256 cellar: :any, x86_64_linux:      "cbf2dd719529d4c6b7ef37e63ccaf7173c0264abb49c9a80bd42a6199d7037b8"
   end
 
   depends_on "ant" => :build
@@ -32,6 +32,7 @@ class Duck < Formula
 
   on_macos do
     depends_on xcode: ["13.1", :build]
+    depends_on "opensc"
   end
 
   on_linux do
@@ -58,8 +59,8 @@ class Duck < Formula
   end
 
   resource "rococoa" do
-    url "https://github.com/iterate-ch/rococoa/archive/refs/tags/0.10.0.tar.gz"
-    sha256 "8ce789a7b27c37ed37dcb6517b76de8eee144bf7269c3c645d791f21c20a3046"
+    url "https://github.com/iterate-ch/rococoa/archive/refs/tags/0.11.0.tar.gz"
+    sha256 "c43a87acaa0ffae3f97b7ce0ea8cd11e5a52b0e3c60d3f2516a6f1b3e5e3021a"
   end
 
   resource "JavaNativeFoundation" do
@@ -69,6 +70,10 @@ class Duck < Formula
 
   # Skip the build number plugin needing `.git` and the unused Linux rpm/deb packages
   patch :DATA
+
+  # TODO: Try `mvn dependency:go-offline` in Maven 4 which can handle annotationProcessorPaths
+  # Issue ref: https://github.com/apache/maven-dependency-plugin/issues/1413
+  allow_network_access! [:build, :test]
 
   def install
     # Consider creating a formula for this if other formulae need the same library
@@ -182,6 +187,10 @@ class Duck < Formula
       rm libdir/shared_library("librococoa")
       libdir.install buildpath/shared_library("librococoa")
 
+      # Use Homebrew OpenSC instead of the bundled prebuilt binaries
+      opensc_libs = %w[libopensc.dylib opensc-pkcs11.so]
+      ln_sf opensc_libs.map { |lib| (formula_opt_lib("opensc")/lib).relative_path_from(libdir) }, libdir
+
       # Replace runtime with already installed dependency
       rm_r libexec/"Contents/PlugIns/Runtime.jre"
       ln_s Formula["openjdk"].libexec/"openjdk.jdk", libexec/"Contents/PlugIns/Runtime.jre"
@@ -202,28 +211,29 @@ class Duck < Formula
 end
 
 __END__
---- a/pom.xml
-+++ b/pom.xml
-@@ -844,6 +844,7 @@
-                 <configuration>
-                     <repositoryDirectory>${main.basedir}</repositoryDirectory>
-                     <runOnlyAtExecutionRoot>false</runOnlyAtExecutionRoot>
-+                    <skip>true</skip>
-                 </configuration>
-             </plugin>
-             <plugin>
 --- a/cli/linux/build.xml
 +++ b/cli/linux/build.xml
-@@ -51,12 +51,6 @@
+@@ -50,12 +50,6 @@
+         <copy file="${setup}/deb/duck.prerm" tofile="${build.resources}/prerm"/>
          <copy file="${setup}/deb/duck.postrm" tofile="${build.resources}/postrm"/>
          <copy file="${license}" tofile="${build.resources}/copyright"/>
-         <antcall target="jpackage">
+-        <antcall target="jpackage">
 -            <param name="type" value="rpm"/>
 -        </antcall>
 -        <antcall target="jpackage">
 -            <param name="type" value="deb"/>
 -        </antcall>
--        <antcall target="jpackage">
+         <antcall target="jpackage">
              <param name="type" value="app-image"/>
          </antcall>
-     </target>
+--- a/pom.xml
++++ b/pom.xml
+@@ -838,7 +838,7 @@
+                 <configuration>
+                     <repositoryDirectory>${main.basedir}</repositoryDirectory>
+                     <runOnlyAtExecutionRoot>false</runOnlyAtExecutionRoot>
+-                    <skip>${git.buildnumber.skip}</skip>
++                    <skip>true</skip>
+                 </configuration>
+             </plugin>
+             <plugin>

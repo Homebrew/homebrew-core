@@ -7,7 +7,7 @@ class Certifi < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e432026bd79c6dba672964fafabcdf8cdaac704cff3afe380887b3c3f2350ae6"
+    manifest_sha256 "d893b3036ad01c784ecabcf687f424092e0a67e629925cbd116fb3c73cb3cb30"
     sha256 cellar: :any_skip_relocation, all: "fc6558026fe24cf23dbf632639d9de6197864918170588b98bc68430ca17440b"
   end
 

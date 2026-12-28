@@ -1,17 +1,17 @@
 class Wxpython < Formula
   desc "Python bindings for wxWidgets"
   homepage "https://www.wxpython.org/"
-  url "https://files.pythonhosted.org/packages/0b/a7/da0cde189c0764e33ddb9f326005596956855de90d889a8025d517396ab6/wxpython-4.3.2.tar.gz"
-  sha256 "5531baa9344488a15081a6b2eaeb67af047d12a814cf657c082360ccc37204fb"
+  url "https://files.pythonhosted.org/packages/1d/2c/d37d8283387cf3a288300b7c5e2e84e754e4c6a91b6ff221591b5497baac/wxpython-4.4.0.tar.gz"
+  sha256 "0495b4b2cbcf575c3e623ad8953118521a8df7a4e277111055936a331b0a5983"
   license "LGPL-2.0-or-later" => { with: "WxWindows-exception-3.1" }
 
   bottle do
-    manifest_sha256 "924e62b3be7b047d98ed3c285f6d37e9b4a794dab59969f61c9d4892f990afbc"
-    sha256 cellar: :any, arm64_golden_gate: "67dea137c83fa377c922b3fe3d1a314588a73eefab8b56ca34924605ba70644c"
-    sha256 cellar: :any, arm64_tahoe:       "37b612a78a8c6ed233badd4b583833375fd93fafaadd181936ec538d8a86e0f6"
-    sha256 cellar: :any, arm64_sequoia:     "110bfbf2f74c2ddbcd21aed2402d511f70041d84f71c934a3e483eb3f28c97f2"
-    sha256               arm64_linux:       "433d169b864f80dded24d5062266eb1474900951530a748bcf3de734061012b7"
-    sha256               x86_64_linux:      "fc7ad9b39428bb394bd640ff9e2c4a647acfddce166fdb7cae41304b735e2f02"
+    manifest_sha256 "e4552ae796eac0a07a849e5164e3ea22a7fc2b0b091cc5b0918690e334b16ffd"
+    sha256 cellar: :any, arm64_golden_gate: "a453f53b06fa495bb9f67b7da1f2cf02ea564f0c3bff8560956f02d4723e7d12"
+    sha256 cellar: :any, arm64_tahoe:       "cd7a0e85be69cc8017e8c9fe198c836e17932e1463ccac8eaabf0404402d901b"
+    sha256 cellar: :any, arm64_sequoia:     "d3863878461beddde0ca835f53028022895e28ee7a7d6934d40d8d5c9f9be53a"
+    sha256               arm64_linux:       "fa4a22c1b9ce831b76a6031c01c6b8c0dcf262c13741a068f721c94bb83e0014"
+    sha256               x86_64_linux:      "6a4bf848112a7af5b9eaa4a3cfae95c29f1068541d90d6d3576e14d20c165934"
   end
 
   depends_on "cython" => :build
@@ -44,7 +44,7 @@ class Wxpython < Formula
     ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages(python3)
     ENV.cxx11
     ENV["DOXYGEN"] = formula_opt_bin("doxygen")/"doxygen"
-    system python3, "-u", "build.py", "dox", "touch", "etg", "sip", "build_py",
+    system python3, "-u", "build_wxpy.py", "dox", "touch", "etg", "sip", "build_py",
                    "--release",
                    "--use_syswx",
                    "--prefix=#{prefix}",

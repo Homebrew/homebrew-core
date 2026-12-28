@@ -1,18 +1,24 @@
 class Fallow < Formula
   desc "Codebase intelligence for TypeScript and JavaScript"
   homepage "https://docs.fallow.tools"
-  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v3.56.0.tar.gz"
-  sha256 "f9ada867581eb5556ac9ddb52dbe9f7ae024519c9da1ad9d2c710a86419d1dc5"
+  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v4.1.0.tar.gz"
+  sha256 "87e9fe7bb81b5f38a0678fd311ec5501a76534c7d1dc6842759fb184d847689d"
   license "MIT"
   head "https://github.com/fallow-rs/fallow.git", branch: "main"
 
+  # Upstream also pushes floating major version tags (e.g. `v4`).
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    manifest_sha256 "11fd661f0ffd40f8c2f79c7ceff0d51eb85bffaece8aba50ca97009cb02745d0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21051c02d86dcc0a14c5b1818140f56730ea50aa0e18a08a9d2d6e9f71a744a4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3322a003a507917bbd2c2d9711953c4a476089472e4518ab5f9a5b86adaefc59"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "333fd90e43d4a14c86625c2a9b0791552e1ff69cb48ad256254fd34f88833fb1"
-    sha256 cellar: :any,                 arm64_linux:       "de8cbbbddf081f6958bbd3146eda484913bfdebc551e6b0dfb436ac52ff35ac8"
-    sha256 cellar: :any,                 x86_64_linux:      "52d57f7afda45e79d1415a8e46b710a410be08248e8023a92262f3b44c4f8a54"
+    manifest_sha256 "b0d9711c430d5928f9fe985f867a1bb6a046f1ef087a637628ce94c67dc2b09f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c198aa26648a9d22830460383cb986d80dbdeec85e01ea9a5004ed700b7bbc39"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a4c9ac982dd0a9781c93666d86a8ad9a0c0cb88390d751da3d739bfdf07920f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e5a7be342e78707642d2250121cb7b260cc7cfc90350f6084c95d81105bade58"
+    sha256 cellar: :any,                 arm64_linux:       "fbcb43ce21fa14010f8a3bc1cc39911686bd0a78c62a4652d20dcc0a6f7d9bb8"
+    sha256 cellar: :any,                 x86_64_linux:      "0a39110ed3187f57483b0b6556ff977a2f63bd43f96673377e802c6c01583e6d"
   end
 
   depends_on "rust" => :build
@@ -51,9 +57,9 @@ class Fallow < Formula
 
     system "git", "init", "-q"
 
-    output = JSON.parse(shell_output("#{bin}/fallow --format json --quiet --no-cache"))
-    assert_equal 1, output.dig("check", "summary", "unused_files")
-    assert_kind_of Hash, output.fetch("dupes")
+    output = JSON.parse(shell_output("#{bin}/fallow --format json --quiet --no-cache --fail-on-findings", 1))
+    assert_equal 1, output.dig("dead_code", "summary", "unused_files")
+    assert_kind_of Hash, output.fetch("duplication")
     assert_kind_of Numeric, output.dig("health", "vital_signs", "dead_file_pct")
     assert_match version.to_s, shell_output("#{bin}/fallow --version")
 

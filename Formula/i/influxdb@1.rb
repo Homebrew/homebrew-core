@@ -12,7 +12,7 @@ class InfluxdbAT1 < Formula
   end
 
   bottle do
-    manifest_sha256 "19cc4b48c2d3db6fe317f52ff13746d1e58d230430dcb5e19745edc49196f14d"
+    manifest_sha256 "1390c17f489440f7da3190bfa1acd2639cc9d99da90853ccef70931a8a4b3ca2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "547734fd16584d8a5aec851062d49b2bec94d5345e3f82f8cf930fe516a334bf"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c99ac93d42f58a9937287ce06f54bd41578dda299142c31467eec9bc1d3805e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "166bb7c6e0dca84a4ff51f2bb4e6ef8f89cfa7b45e8f18cc2e22f9b5216233df"
@@ -23,15 +23,19 @@ class InfluxdbAT1 < Formula
   keg_only :versioned_formula
 
   depends_on "go" => :build
+  depends_on "pkg-config-wrapper" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  # NOTE: The version here is specified in the go.mod of influxdb.
-  # If you're upgrading to a newer influxdb version, check to see if this needs
-  # to be upgraded too.
-  resource "pkg-config-wrapper" do
-    url "https://github.com/influxdata/pkg-config/archive/refs/tags/v0.3.0.tar.gz"
-    sha256 "769deabe12733224eaebbfff3b5a9d69491b0158bdf58bbbbc7089326d33a9c8"
+  allow_network_access! :test
+
+  def fetch
+    gopath = Utils.safe_popen_read("go", "env", "GOPATH").strip
+    flux_version = File.read("go.mod")[%r{influxdata/flux v(\d+(?:\.\d+)+)}, 1]
+    libflux_manifest = "#{gopath}/pkg/mod/github.com/influxdata/flux@v#{flux_version}/libflux/Cargo.toml"
+
+    system "go", "mod", "download"
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", libflux_manifest
   end
 
   def install
@@ -45,11 +49,9 @@ class InfluxdbAT1 < Formula
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
 
-    # Set up the influxdata pkg-config wrapper
-    resource("pkg-config-wrapper").stage do
-      system "go", "build", *std_go_args(output: buildpath/"bootstrap/pkg-config")
-    end
-    ENV.prepend_path "PATH", buildpath/"bootstrap"
+    ENV["CARGO_NET_OFFLINE"] = "true"
+    ENV["OBJCOPY"] = Formula["rust"].dep("llvm").opt_bin/"llvm-objcopy" if OS.mac?
+    ENV["PKG_CONFIG"] = formula_opt_bin("pkg-config-wrapper")/"pkg-config-wrapper"
 
     %w[influxd influx influx_tools influx_inspect].each do |f|
       system "go", "build", *std_go_args(output: bin/f, ldflags: "-X main.version=#{version}"), "./cmd/#{f}"

@@ -6,7 +6,7 @@ class Dqlite < Formula
   license "LGPL-3.0-only"
 
   bottle do
-    manifest_sha256 "8a311f1ecbcda90b39834257d1fe476f08e71243d99322218fb9a20b2dba534c"
+    manifest_sha256 "9fc475b13d7f5d4159bd59ce5baf404d7a34f5c91df34c3c5dd864b7c9a59324"
     sha256 cellar: :any, arm64_linux:  "d9f030049616e01621ac30642c6fc09f99ed887be08feaf00ef6d53a67d853d1"
     sha256 cellar: :any, x86_64_linux: "9ec7579c9fc1d0ac5bb5f38678b1ae8324b18a28ecdca5a62492624ea22344e5"
   end

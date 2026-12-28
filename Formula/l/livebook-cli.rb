@@ -1,18 +1,18 @@
 class LivebookCli < Formula
   desc "Code notebooks for Elixir developers"
   homepage "https://livebook.dev"
-  url "https://github.com/livebook-dev/livebook/archive/refs/tags/v0.19.12.tar.gz"
-  sha256 "80bba79d9b872dbca3bc744e1cab7c6988963fe0ed872a5b17fa6670cac048bf"
+  url "https://github.com/livebook-dev/livebook/archive/refs/tags/v0.19.13.tar.gz"
+  sha256 "1851d5609108a0e991dbdfe302f81c5e6c3bf233a455c4052161b338254fece7"
   license "Apache-2.0"
   head "https://github.com/livebook-dev/livebook.git", branch: "main"
 
   bottle do
-    manifest_sha256 "75801f7977e2d7511efb8038a1b2608a91723dd591fa1eadde4d0975a8513299"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "91898cb722434544e7b6d32777f22fce7f56b3ea727eab1974857532f86ebaaa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "412cc470d67ef9c955d6ab1e91ae3e83dafcc3a2955779c66d2d96a5a8e92b25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1a6899c88228cae59306415a997a5153d62fca26df976b703caf19d4a7f2a87"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fe2a5a1b2aaec251b151b2b65572a98479e263f577831956199bb3061b6c052b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f784585ca627a4284653c7c70c86ada78d844d9d8a408358579d77e43c6e645d"
+    manifest_sha256 "c3b9216e68fc7b2bdc8595e4a9e7e46aad86ab301a8635b4a1a45d346d0c7713"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1203d7d16d56f4b7bdeb66bbd12694ddbbf053a9c44e5a22f484774fb7f8ad82"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef1c5927e1a53df87abebda6c26e3dc33776130c145edcdae4862ac8e290388a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9989f7755481e4cb7ad71db4d9bbd33310e4a215b5a596751a35cd84416d6efa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5591e737c8b373163ad8ee508630f6c87527356d407157d38b54e513e913a5be"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b07b0158ddc8827d0eeca47fff66d4de348df5b54ab43464669d34af48f60de2"
   end
 
   depends_on "bun" => :build

@@ -1,20 +1,20 @@
 class Libcerf < Formula
   desc "Numeric library for complex error functions"
   homepage "https://jugit.fz-juelich.de/mlz/lib/cerf"
-  url "https://jugit.fz-juelich.de/mlz/lib/cerf/-/archive/v3.9/cerf-v3.9.tar.bz2"
-  sha256 "a227f03379c8d811ef80c7e9b4c8fdac6bed696602cb38dff026c29cb012dbf7"
+  url "https://jugit.fz-juelich.de/mlz/lib/cerf/-/archive/v3.10/cerf-v3.10.tar.bz2"
+  sha256 "f9e0576c3daaa88c546595ce01a402b2df4e372264a7032001321e71c3e9ae69"
   license "MIT"
   version_scheme 1
   compatibility_version 1
   head "https://jugit.fz-juelich.de/mlz/lib/cerf.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f778a49111ffe7ce21cfa094708fabc5dca64b945ed3660ef0746b09a1789ed0"
-    sha256 cellar: :any, arm64_golden_gate: "955821a4bdb1937c1703fb07c743dd052b37b6274b8b71c89932f9cef4a8a540"
-    sha256 cellar: :any, arm64_tahoe:       "1d21b22ae2bdca5e41f98321291b3dec3f679ca50bfdd8342ae6c1a47fc16c5d"
-    sha256 cellar: :any, arm64_sequoia:     "c6520942d4bf1e8d8128aeb5a198684c9bd4cee1870142dd3a921fe3c7ea0c18"
-    sha256 cellar: :any, arm64_linux:       "3d410d47f56feadfa0faf23e3232bd4b8b7c69ac6f0e7847cfcf1d733db9505e"
-    sha256 cellar: :any, x86_64_linux:      "e4579e9349ac9126af7d8fd42f4e8747151f4670988ccf40b42f5a657a62e2a5"
+    manifest_sha256 "125558b0ee078fb661d495c3d80cccd955815006eee63e2578fdfcde1c6a8c03"
+    sha256 cellar: :any, arm64_golden_gate: "26ff700471fd6cecd19e2e90b4151810eee6ca9ff8f4ee28a353812f8a03e0ca"
+    sha256 cellar: :any, arm64_tahoe:       "5de9f712086cf526acabfd397923b29fd810afcd1b34a0d767280d55e3ae7aef"
+    sha256 cellar: :any, arm64_sequoia:     "208c380fe6a5f40e59532a8e69e80f9c93acbf7d6b3ff6d53de7463ece048b9a"
+    sha256 cellar: :any, arm64_linux:       "bef7c9d8c982c42c4a321f35b23f8515822eb9b37d06bd768a66814b385c1c03"
+    sha256 cellar: :any, x86_64_linux:      "e0a7792ebf35bcdde13be838758bc188c0413a87fb58ba90ce8b30e9caea2dc5"
   end
 
   depends_on "cmake" => :build

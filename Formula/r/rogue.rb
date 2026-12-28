@@ -2,33 +2,25 @@ class Rogue < Formula
   desc "Dungeon crawling video game"
   # Historical homepage: https://web.archive.org/web/20160604020207/rogue.rogueforge.net/
   homepage "https://sourceforge.net/projects/roguelike/"
-  url "https://src.fedoraproject.org/repo/pkgs/rogue/rogue5.4.4-src.tar.gz/033288f46444b06814c81ea69d96e075/rogue5.4.4-src.tar.gz"
-  sha256 "7d37a61fc098bda0e6fac30799da347294067e8e079e4b40d6c781468e08e8a1"
+  url "https://src.fedoraproject.org/repo/pkgs/rogue/rogue5.4.5a-src.tar.gz/6c1470dab0bdc987d459ae1f0f59e622/rogue5.4.5a-src.tar.gz"
+  version "5.4.5a"
+  sha256 "6d38e38f95a291e7854162227e7d2de28b51dfbda761707a190c2d7f629cf4a6"
   license "BSD-3-Clause"
 
   livecheck do
     url "https://src.fedoraproject.org/repo/pkgs/rogue/"
-    regex(/href=.*?rogue-?v?(\d+(?:\.\d+)+)(?:-src)?\.t/i)
+    regex(/href=.*?rogue-?v?(\d+(?:\.\d+)+[a-z]?)(?:-src)?\.t/i)
   end
 
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    rebuild 2
-    manifest_sha256 "de49ed1f8692376d1c37fcb743648953544a9675a80022fd6c86aa2f94a4a2c2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bb66d519f8babebcd01225f18b8d61cca9b2d97ed13ddb6e10f0bb80a9c640a8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b327fe2a04af7f0560f1bbfc71cb580398b772fa3078151e7e11aacc629a15c4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "78ece502084d54a61267fe5b312cc9a85161bc428fc6f8785f7e5e738bcaa237"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "596bea046705fe93367152155bd753a89a490728692838f3d281e66af803d23a"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "eb41a1bc17c2894736afe57978b32b796793b405a238685b04c5bb4b0e8ff466"
-    sha256 cellar: :any_skip_relocation, arm64_monterey:    "6c73ef712b35b6ba4c3339828add299a2ce8d53dd35a455d439f9639b484e99d"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "1cfeb02e30c14d89cf9d831c553a06eb17a6d6d27734c215e3ee7e72ab0c7c76"
-    sha256 cellar: :any_skip_relocation, sonoma:            "2e0cbcc68239387495a09dd1786e0691f725b9812472fcc13563021d1fcb44cc"
-    sha256 cellar: :any_skip_relocation, ventura:           "cbb8530b652299bddc7a997cbb51205f58a89f88ed43a06dac27e784886deb11"
-    sha256 cellar: :any_skip_relocation, monterey:          "0c169854e9edcfdf99c7c52e5fbfb39dbf883c74f076097aaf3027daf9f2064b"
-    sha256 cellar: :any_skip_relocation, big_sur:           "c6e8bb630a966cd8885e378242f9175ffd8327e26ec1ed679016302b437a5156"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6010fd6661da3ce1ab2a3115fa4776827e91a7da713a6c13ec5db192edcfd3c8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2edb3e1d6fb4af2f87d065012e68d09abda6035c5f4394d685336d0763f31869"
+    manifest_sha256 "772275aa6ad8621730c77a377a700b3dcafc3cb95b63778a1baa580ad5ad4b56"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1dfb05e4c9d04b7752423cae01fd20a4719e8195a160d55c091cff69903e6f12"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cb252d3481752b922d79830ffd76f4098b8c13de061fa21bc13d13d5eacf6b3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "84c320392e75c144b1d8452351a5fed9db32e327403cd9e5b9d5e5b3e5e3e161"
+    sha256 cellar: :any,                 arm64_linux:       "340432c69109e525323059d37e38d85c7df0eac4b780dfee3ed4dda0b15fd032"
+    sha256 cellar: :any,                 x86_64_linux:      "053427ee6555882ad56c4df46bb26fd14395189de007264d7f965b5cd86b1d07"
   end
 
   uses_from_macos "ncurses"

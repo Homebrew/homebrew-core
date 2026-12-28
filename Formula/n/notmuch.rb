@@ -16,7 +16,7 @@ class Notmuch < Formula
   end
 
   bottle do
-    manifest_sha256 "33a3a619dff0d5fc40f2b65e587cd2001325883ea9f23b351a858ebfae606f5e"
+    manifest_sha256 "32e0dda5cf1107b2e88415fabdfb556f0306bbc14ce052eafd0117a57937e378"
     sha256 cellar: :any, arm64_golden_gate: "2e1708161869373851540083096abd8e9b1c5368090bd723305a5a69f33bb546"
     sha256 cellar: :any, arm64_tahoe:       "961f7f1a9ccbc6e2366dcfb9151a0d583cc93b684c6f075a44a4f4391795e9f4"
     sha256 cellar: :any, arm64_sequoia:     "ddc2f6bf7fcfc4ee641bf56cb740f8d95c7bc45682dbf705edb8d774c34511fb"
@@ -29,6 +29,7 @@ class Notmuch < Formula
   depends_on "gnupg" => :build
   depends_on "libgpg-error" => :build
   depends_on "pkgconf" => :build
+  depends_on "python-setuptools" => :build
   depends_on "sphinx-doc" => :build
 
   depends_on "cffi"
@@ -46,6 +47,8 @@ class Notmuch < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     ENV.append "CXXFLAGS", "-std=c++17"
@@ -70,7 +73,7 @@ class Notmuch < Formula
     (prefix/"vim/doc").install "vim/notmuch.txt"
     (prefix/"vim").install "vim/syntax"
 
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "./bindings/python-cffi"
+    system python3, "-m", "pip", "install", *std_pip_args, "./bindings/python-cffi"
   end
 
   test do

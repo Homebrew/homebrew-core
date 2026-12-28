@@ -1,23 +1,26 @@
 class Prestd < Formula
   desc "Simplify and accelerate development on any Postgres application, existing or new"
   homepage "https://github.com/prest/prest"
-  url "https://github.com/prest/prest/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "d12e3c151b90cde9b3d8d940f1909026d69e1f3ada55b5df8265403fae774e1e"
+  url "https://github.com/prest/prest/archive/refs/tags/v2.8.1.tar.gz"
+  sha256 "69f05016b34463de9e094d59256d2e8840d9b868b2f590adc46efc39ea3ec66c"
   license "MIT"
   head "https://github.com/prest/prest.git", branch: "main"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
   livecheck do
     url :stable
-    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_latest
   end
 
   bottle do
-    manifest_sha256 "6d3d8730913fcf913164547bbf88072562fb2b13e4abda2159b83fc60030dfe2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bcb435bbfbea25bb218df3e4b83cf69dc588b04e580cfc2558a62a39b1689b62"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "581d5923c0ffa1194261e12c992e8a48e5828445143d059a46c33b52c5e7ea06"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9f89ee2c19e24d6250dd27e8d8cbb1f6adfcb3ed046235d0e6deb2ee77b9c71f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "40931911ad9669608579cab7b2cc68d74daf353e3b5cbe1592cd6ae6e74c608a"
-    sha256 cellar: :any,                 x86_64_linux:      "d3a1aa857cc00a49ed41d2e8a554a684e94b5645e74a5d213f8eb2c8b3ee68bb"
+    manifest_sha256 "b33666b11b649265a646228cf220a0b7b326a7201307227c3b961af7973ae6fc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "66ad240d0b981bd60d83059e3836386ff5ea8fd8ef72f5f95380f911ab769e56"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "77b1c6f79214b58cd6051cbba4d54228ba2c171fc4532228b89d5027f47519a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae1dd6f4cc74b41219c1dda27e94ae4980783e814645f33ef635519811b1f26b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5a342ad64f048e6c719ee5a04e7c46761ce14df626a2335f73a01d848701f16b"
+    sha256 cellar: :any,                 x86_64_linux:      "e128fae7f8273ed60b9273ceb0d992a73c846ea0a4212bbb19e44b2022b9d2fe"
   end
 
   depends_on "go" => :build

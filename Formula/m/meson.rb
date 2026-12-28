@@ -1,16 +1,15 @@
 class Meson < Formula
   desc "Fast and user friendly build system"
   homepage "https://mesonbuild.com/"
-  url "https://github.com/mesonbuild/meson/releases/download/1.12.1/meson-1.12.1.tar.gz"
-  sha256 "ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743"
+  url "https://github.com/mesonbuild/meson/releases/download/1.13.1/meson-1.13.1.tar.gz"
+  sha256 "5d9174368bcbd90902a8283311ac28f8d8a4aca7e0a01a8da4d547917add3cf2"
   license "Apache-2.0"
-  revision 1
   compatibility_version 1
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e1ddee64a9e361b9ace6998f86a288090ba4ab30e9415627ee3d8b07b750563c"
-    sha256 cellar: :any_skip_relocation, all: "b96956c5579a2a86f58b7a32c98f21bc587b58c2a44f6314ad1ef02b5b09a04b"
+    manifest_sha256 "adff23920d1c3e504058be0855716200f14fd7e64fd31d3a5c0ee02e4be5be13"
+    sha256 cellar: :any_skip_relocation, all: "a9c10e2e317f6020992a22c83e80a5b6d7b8c6699206d9e3b7ebd3fbfb0bfdc2"
   end
 
   depends_on "ninja"

@@ -17,7 +17,7 @@ class Qt3d < Formula
   end
 
   bottle do
-    manifest_sha256 "0b7a68f35bbadbd07dc8599930a46bb3fad8796f73fd3755f2f1f18355970572"
+    manifest_sha256 "4a5b14d3e5ffe071005458ca90746c7adaa08cc12a4221b33ad0d06bbc8ecc2e"
     sha256 cellar: :any, arm64_golden_gate: "355346ceeac48aff1295368424bd5bee1927a2d441ba6e5c8b0e90066f77f050"
     sha256 cellar: :any, arm64_tahoe:       "745191120d4cd05c52c110165aaa3b053a6da2e8cdb0b49a265844338cf2fbff"
     sha256 cellar: :any, arm64_sequoia:     "fc1e466a26d3e4e313200997a78a02f0b8af306df83da3ac751a3618c3b103e4"
@@ -45,6 +45,8 @@ class Qt3d < Formula
     type :unofficial
     resolves "https://bugreports.qt.io/browse/QTBUG-137996"
   end
+
+  deny_network_access!
 
   def install
     rm_r("src/3rdparty/assimp/src")

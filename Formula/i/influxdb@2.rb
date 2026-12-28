@@ -25,21 +25,10 @@ class InfluxdbAT2 < Formula
 
   depends_on "breezy" => :build
   depends_on "go" => :build
+  depends_on "pkg-config-wrapper" => :build
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
   depends_on "rust" => :build
-
-  # NOTE: The version here is specified in the go.mod of influxdb.
-  # If you're upgrading to a newer influxdb version, check to see if this needs upgraded too.
-  resource "pkg-config-wrapper" do
-    url "https://github.com/influxdata/pkg-config/archive/refs/tags/v0.3.1.tar.gz"
-    sha256 "11776c4f44b4d338619723cba1a6ef716573e80a358b0943ff2e2a86129ca8d5"
-
-    livecheck do
-      url "https://raw.githubusercontent.com/influxdata/influxdb/v#{LATEST_VERSION}/go.mod"
-      regex(/pkg-config\s+v?(\d+(?:\.\d+)+)/i)
-    end
-  end
 
   # NOTE: The version/URL here is specified in scripts/fetch-ui-assets.sh in influxdb.
   # If you're upgrading to a newer influxdb version, check to see if this needs upgraded too.
@@ -51,6 +40,18 @@ class InfluxdbAT2 < Formula
       url "https://raw.githubusercontent.com/influxdata/influxdb/v#{LATEST_VERSION}/scripts/fetch-ui-assets.sh"
       regex(/UI_RELEASE=["']?OSS[._-]v?(\d+(?:\.\d+)+)["']?$/i)
     end
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    gopath = Utils.safe_popen_read("go", "env", "GOPATH").strip
+    flux_version = File.read("go.mod")[%r{influxdata/flux v(\d+(?:\.\d+)+)}, 1]
+    libflux_manifest = "#{gopath}/pkg/mod/github.com/influxdata/flux@v#{flux_version}/libflux/Cargo.toml"
+
+    system "go", "mod", "download"
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", libflux_manifest
+    system "make", "static/data/swagger.json"
   end
 
   def install
@@ -65,12 +66,9 @@ class InfluxdbAT2 < Formula
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
 
-    # Set up the influxdata pkg-config wrapper to enable just-in-time compilation & linking
-    # of the Rust components in the server.
-    resource("pkg-config-wrapper").stage do
-      system "go", "build", *std_go_args(output: buildpath/"bootstrap/pkg-config")
-    end
-    ENV.prepend_path "PATH", buildpath/"bootstrap"
+    ENV["CARGO_NET_OFFLINE"] = "true"
+    ENV["OBJCOPY"] = Formula["rust"].dep("llvm").opt_bin/"llvm-objcopy" if OS.mac?
+    ENV["PKG_CONFIG"] = formula_opt_bin("pkg-config-wrapper")/"pkg-config-wrapper"
 
     # Extract pre-build UI resources to the location expected by go-bindata.
     resource("ui-assets").stage(buildpath/"static/data/build")

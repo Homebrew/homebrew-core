@@ -1,10 +1,9 @@
 class MinLang < Formula
   desc "Small but practical concatenative programming language and shell"
   homepage "https://min-lang.org"
-  url "https://git.sr.ht/~h3rald/min/archive/v0.48.1.tar.gz"
-  sha256 "baec4d176ff138fcf39784ad97a6a9125454a8d3ccb4db3e6ea59aa2d6716a45"
+  url "https://git.sr.ht/~h3rald/min/archive/v1.1.0.tar.gz"
+  sha256 "b4628f045b549f6fefc7c7d32a9d327bbb15030190ad0e1874f7b9f1b8e7a862"
   license "MIT"
-  revision 2
 
   livecheck do
     url :stable
@@ -12,12 +11,12 @@ class MinLang < Formula
   end
 
   bottle do
-    manifest_sha256 "f0ebd67c9798ce53f2c93f75cffbb38245b0f2615bef4cee75822d6fab09ec86"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "42bb96674527a495de466c096dbe2036e57c5171d48b4c6ff7bc02e25c916e8b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "acd0b9d8103075210e4a98887b144d37c8e1bfac09b68a0377610b34e800fad5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5653b9a583a31ef5927eb66f72422322c2d7de976d26f4ab75a68b2dca986313"
-    sha256 cellar: :any,                 arm64_linux:       "7aafcc785fbdd38851e4085b64dad3764e4de537320d6714bfafeba9c233693b"
-    sha256 cellar: :any,                 x86_64_linux:      "7f9117649bcbac5c30d8f2c4f1437e91c93a96c6ce952f1a03987c7e23c1df61"
+    manifest_sha256 "97cd5d95bf7646c7f2db25ae32a4df42e56acbf33a1846a5250a376633861ed7"
+    sha256 cellar: :any, arm64_golden_gate: "8b1011fa8143e78f2355dc81df037c6b7c25d99694eac1f0a1e3f223f979c8bf"
+    sha256 cellar: :any, arm64_tahoe:       "5942c65c659170183777321c94aefe7ddac2a86e766423f9202d4cea27241bd2"
+    sha256 cellar: :any, arm64_sequoia:     "6bfae510e8558c884134accebc976ee5992161362712b59eb1cd9a3ba0910400"
+    sha256 cellar: :any, arm64_linux:       "a8a4117f613d9fccfb50b7ee98de338665f6bf8f8b68b1b6fc6d1179e952a9d4"
+    sha256 cellar: :any, x86_64_linux:      "f71936808bffdab41c1affab24adae5bde07ff50d325a359445e3d83c735f78b"
   end
 
   depends_on "nim"
@@ -38,8 +37,14 @@ class MinLang < Formula
   def install
     # Remove bundled libraries
     rm_r(["minpkg/vendor/openssl", "minpkg/vendor/pcre"])
-    inreplace_files = ["minpkg/lib/min_crypto.nim", "minpkg/lib/min_http.nim", "minpkg/lib/min_global.nim"]
-    inreplace inreplace_files, /passL: "-B?static /, 'passL: "'
+    inreplace "minpkg/core/regexutils.nim", 'passL: "-static ', 'passL: "'
+
+    # Link Homebrew OpenSSL in place of the vendored static libraries
+    inreplace "min.nims", 'fileExists(hostSslDir & "/libssl.a")', "true"
+    inreplace "minpkg/core/sslvendor.nim" do |s|
+      s.gsub! 'passL: "-static ', 'passL: "'
+      s.sub! "vendorRoot / osDir / archDir", "\"#{formula_opt_lib("openssl@4")}\""
+    end
 
     system "nimble", "build"
     bin.install "min"

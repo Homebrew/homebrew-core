@@ -8,7 +8,7 @@ class Pwnat < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b4ae8d5c8123eb4be2c41111ea15ed131381ca079305ec5a6ee893d170166401"
+    manifest_sha256 "f903308b91da5b6be6ec75f435f7ad95a9b400bb36234022a8a8b5163ec102d8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "51c1c38282959618f9116cbb2f82609a7cb5add974324f43b8a4a3863ab2b984"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3fe94650a5636132e1ea4325a88f58602079e8f0e82ac12286ef3b41912b72fc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cad8dc7797afa7c06b216dd8c22990593fcdf4c020ac76a23ec4c7de3c7413d7"
@@ -23,6 +23,8 @@ class Pwnat < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "3b4609ea9b0e88cbb8d62bcb69fbc1f98a5fda3aa7c688f96efc0efad2be9b6b"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "0d00f8d395764951d6f77834e4fab75bed808679e85f7fe9cd939657481da51c"
   end
+
+  deny_network_access!
 
   def install
     system "make", "CC=#{ENV.cc}", "CFLAGS=#{ENV.cflags}"

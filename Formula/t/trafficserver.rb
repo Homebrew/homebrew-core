@@ -1,19 +1,19 @@
 class Trafficserver < Formula
   desc "HTTP/1.1 and HTTP/2 compliant caching proxy server"
   homepage "https://trafficserver.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=trafficserver/trafficserver-10.2.1.tar.bz2"
-  mirror "https://archive.apache.org/dist/trafficserver/trafficserver-10.2.1.tar.bz2"
-  sha256 "352957dc55cab2dd9accfa6b02f1c827109a6b6bb34607381743dbfb8de3b87f"
+  url "https://www.apache.org/dyn/closer.lua?path=trafficserver/trafficserver-10.2.2.tar.bz2"
+  mirror "https://archive.apache.org/dist/trafficserver/trafficserver-10.2.2.tar.bz2"
+  sha256 "f4be2b5cd49d50414d520e64b4aa6695a1d5be3ab9f1c115d1bc88c78afabe9d"
   license "Apache-2.0"
   head "https://github.com/apache/trafficserver.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5883d42c5b3499cac3281b0c4b9e464a70b980534a45fca95688953b507c081b"
-    sha256 arm64_golden_gate: "028a7cfd18d6ee1466275168c6935fa19aa290a84c69f8034137b8e097020f7c"
-    sha256 arm64_tahoe:       "3ee57169cd9cafd6a7ac4db32eb66e9cd78117e5034aac65f9040d0e73e79ccf"
-    sha256 arm64_sequoia:     "9a91aaa4a0c7a4e842ccc3abcca182c35459ab73efeeb350be8bc181875026fe"
-    sha256 arm64_linux:       "c4b9e0827ba8f4d5b42ddc806ef880bcab9c650aeabca90c7183d875fda362e9"
-    sha256 x86_64_linux:      "859a06584fdbbdb2b43fcdd9e85d2b64a66dea8bc5df1f3a1513430d25b68434"
+    manifest_sha256 "3005406720f8f795b711ec15d3d45b67815bca83052427a58002034413081273"
+    sha256 arm64_golden_gate: "0dd8d6fba304141c1e5f31a4c72759f561d4e7ee4f8a78d195337adc0320cc6a"
+    sha256 arm64_tahoe:       "7178f2cdb1de3b1c281e0c05576228d6220355779af5b6682567e88908c02d77"
+    sha256 arm64_sequoia:     "8e15ceb0259463848276d833a8948e08e1022b999ff3b0ebd2432705d9f8e599"
+    sha256 arm64_linux:       "65df406ae310331b58e139b5464b19d16cc237071c0cbe54affeb30d6e710c99"
+    sha256 x86_64_linux:      "084936905a1869bb3d6274ef3f37429aeeeec933efb433d0ce5ca2dfd57be18e"
   end
 
   depends_on "cmake" => :build
@@ -40,6 +40,8 @@ class Trafficserver < Formula
     depends_on "libunwind"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

@@ -15,15 +15,13 @@ class SpidermonkeyAT140 < Formula
   end
 
   bottle do
-    manifest_sha256 "768d61f57735fc44b61711742eaf5f3e6e90b221d41be2ff94b06aff42ea8767"
+    manifest_sha256 "069e1231d0001aa67429139a69569a181aba3f4ab78f9e65392f57a27d62d494"
     sha256 cellar: :any, arm64_golden_gate: "bdd545ed24b1d5a0e6decb92ee0f1fb8a697d8668e9fb2c0f3e7ba6ca29f9dad"
     sha256 cellar: :any, arm64_tahoe:       "f58e587b4c9c5366f0ff26267ea2598c5717a7120eee795b36ba7940f926a846"
     sha256 cellar: :any, arm64_sequoia:     "962ad454f64c87be0834f8ffc9c6cf453aa47c84bdf748bbbb605b9d1dc27c6a"
     sha256               arm64_linux:       "ccd1c3a2854a01195cdca63e94c9828f024b5bb01e02cf3f5084a901cf9c0279"
     sha256               x86_64_linux:      "045e0e43c4fc81546b4e266c87551b9b406dcf10519ff2987c5ef83ac1f27df4"
   end
-
-  keg_only :versioned_formula
 
   depends_on "cbindgen" => :build
   depends_on "pkgconf" => :build
@@ -89,20 +87,11 @@ class SpidermonkeyAT140 < Formula
   # ERROR: Don't know how to translate x86_64-pc-linux-gnu for rustc
   patch :DATA
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
     ENV.O3 if DevelopmentTools.clang_build_version >= 1500 # lld doesn't support -Os
-
-    # Vendored encoding_rs 0.8.35 fails to build with rust 1.95 (Mask::select moved
-    # to a trait method). Use cargo's `[patch.crates-io]` to redirect to the upstream
-    # commit that fixes it (https://github.com/hsivonen/encoding_rs/pull/130).
-    File.open(".cargo/config.toml.in", "a") do |f|
-      f.puts <<~TOML
-
-        [patch.crates-io]
-        encoding_rs = { git = "https://github.com/hsivonen/encoding_rs", rev = "dc06d71cb14390433bcd5a78975cbe7a29e47333" }
-      TOML
-    end
 
     if OS.mac?
       inreplace "build/moz.configure/toolchain.configure" do |s|

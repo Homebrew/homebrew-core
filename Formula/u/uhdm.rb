@@ -3,19 +3,19 @@ class Uhdm < Formula
 
   desc "Universal Hardware Data Model, modeling of the SystemVerilog Object Model"
   homepage "https://github.com/chipsalliance/UHDM"
-  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v1.96.tar.gz"
-  sha256 "5db3423d6bfdefdb6316fe668377527b7695cb61f6a32ae50cd64cbfe1afe4ae"
+  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v2.3.tar.gz"
+  sha256 "bd3087227193df0508cbf3cce14b8de167b82dc469c8c540d723388bb16bd542"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/chipsalliance/UHDM.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d8194f5a46c5ba4ac53f5a78aca6fa87b98ec934606ed29c64390a7df54613d4"
-    sha256 cellar: :any, arm64_golden_gate: "de56e5ecad35678a39a2a64dffff5d9ec411857cf5162c432a14f490fb75216c"
-    sha256 cellar: :any, arm64_tahoe:       "b6d276f3ed75eef4487a6cd0f863f4c0f680f96182a66de1542c06987a326518"
-    sha256 cellar: :any, arm64_sequoia:     "f9cb8e3cc7d314624762f760965d0b85ac5e8e8d24b936866fc2e7258fc490d7"
-    sha256 cellar: :any, arm64_linux:       "ba56bec927cc18ce6377efca0704d6bcb9c942a2008fd65f329c736552f5697f"
-    sha256 cellar: :any, x86_64_linux:      "67554190cb788591f511dac737d652ba1dc4244df020a3effc796918b763ed94"
+    manifest_sha256 "a94194b19ff97c1d44218824c8831d1ccbeb575097677c12ec0cecafaaca4419"
+    sha256 cellar: :any, arm64_golden_gate: "9df081eee32bc5468f66a2dffc515ef78c32fc39f82f128d8e8b019fd4811057"
+    sha256 cellar: :any, arm64_tahoe:       "f01efb3c7aaf26559abf7371dca4d2550312b52e1d83a460ca164e5a4170de5b"
+    sha256 cellar: :any, arm64_sequoia:     "5396fa9e8c73685cfa83d9a6f43bdd84b31ca4e0e3f775adf615999657884e47"
+    sha256 cellar: :any, arm64_linux:       "f2764767548fa36a21dd733cd248242b0557311bd0ba16e1d791f01625748fa5"
+    sha256 cellar: :any, x86_64_linux:      "d3161393b7a0d1b5f61e30a8be0b4ea9f7c0bc206fdbec0144ff42f22e7af5d7"
   end
 
   depends_on "cmake" => :build

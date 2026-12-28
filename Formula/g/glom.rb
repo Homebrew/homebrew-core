@@ -9,7 +9,7 @@ class Glom < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "fd0bd0d3c64040c7eaf1ca18052ef964a061572f8c3136ccb2bd81bc2e5511cb"
+    manifest_sha256 "b290815d8f98fb6b466d7d00cf03211af8aa7d6fb3e20437a06d84e8666e52b1"
     sha256 cellar: :any_skip_relocation, all: "0026e60750543e9be893fc998b66cb70a1f4db947e3d2244d2abe17ecd139507"
   end
 
@@ -29,6 +29,8 @@ class Glom < Formula
     url "https://files.pythonhosted.org/packages/53/fd/f84f0600bd72953d5a322f0dedbd4f900e2cedab718e6b6a093ae2d16aae/face-26.0.1.tar.gz"
     sha256 "8183d94bc248baaea855a9f8445f97a22a9988908e60abddccc6e251da77c4c6"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

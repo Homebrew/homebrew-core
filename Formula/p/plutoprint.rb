@@ -8,7 +8,7 @@ class Plutoprint < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "219f50019646f0515528e08814053b5fa0d7840015fff3264775f0a50c5e5019"
+    manifest_sha256 "a584f4c83cd4f5f4aed795d50d3c4dd02c885f0afa68cccf714fdcce0916437a"
     sha256 cellar: :any, arm64_golden_gate: "864bcb83c5dff189b34323d442da7f1eb7f5808332137856007b18f96bb92154"
     sha256 cellar: :any, arm64_tahoe:       "084943c22f7ce828d8d6d578ae0a89efe83bbfcc51481ccbcf7dc99cfef02189"
     sha256 cellar: :any, arm64_sequoia:     "750aaffe1b3aa1a1aa17b8d7ffdc142897559f202c3a749ed635548d79d6b1c2"
@@ -43,6 +43,8 @@ class Plutoprint < Formula
     version "9"
     cause "requires GCC 10+"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

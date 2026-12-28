@@ -1,18 +1,18 @@
 class TronbytServer < Formula
   desc "Manage your apps on your Tronbyt (flashed Tidbyt) completely locally"
   homepage "https://github.com/tronbyt/server"
-  url "https://github.com/tronbyt/server/archive/refs/tags/v2.6.1.tar.gz"
-  sha256 "84b130ae9071dad2a17d6eddaae9dfa1c4f1e284d302926d00312425bc7d176d"
+  url "https://github.com/tronbyt/server/archive/refs/tags/v2.7.1.tar.gz"
+  sha256 "1ac19da9b3d981c28604484d3414cb98bdd6079219d131801750040a0c426ebe"
   license "Apache-2.0"
   head "https://github.com/tronbyt/server.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2cfa1be1504cd017a6f92577566e9c93060acb32f29106fc6af6aa04c4711fa3"
-    sha256 cellar: :any, arm64_golden_gate: "bf70e14a597b9df17d2e243531050b69d6abcfe1232c0cb0095027ce935fbc6c"
-    sha256 cellar: :any, arm64_tahoe:       "196713ad47a7cda9de3b70025e782eac6ba76bd3a093f3eb9e02f9be27fa8b5f"
-    sha256 cellar: :any, arm64_sequoia:     "7fb95d2b260dcb4b2efe802dfb751dc7c852016a31963be178cbc35214cf3974"
-    sha256 cellar: :any, arm64_linux:       "9e637e13a2f73c15396f57291e85e47c8f9f63144574c4a5102e9be5733d38e5"
-    sha256 cellar: :any, x86_64_linux:      "b56a37ab1fe49fc82d19bf4dddeb1e7a694af8e1987ec377b3c43f58ebc5f49b"
+    manifest_sha256 "027cbd0af9d676adc941ad7035ea11795e13751827911bc71d709e5a19f6c527"
+    sha256 cellar: :any, arm64_golden_gate: "92c5189018cf28cab29f942dd7cd8bfaa53ea6d8d0ab6f25a28d1dab6c98ba66"
+    sha256 cellar: :any, arm64_tahoe:       "f20b438dadfd61ebb853356ce29d9826aba05ab4ed340368534683f442b1e192"
+    sha256 cellar: :any, arm64_sequoia:     "ae43383af64f60372a0dc2b4f296e1d3cb039f7a1f291a09d8576389eeeb6952"
+    sha256 cellar: :any, arm64_linux:       "14aa41fc851cd0678803546840a9c50fb67af97826303c57c0287edd2195368f"
+    sha256 cellar: :any, x86_64_linux:      "827f0f991f388b7ba997623dfa4172e534785c587e60bcabe0331c299516a627"
   end
 
   depends_on "go" => :build

@@ -1,8 +1,8 @@
 class RekorCli < Formula
   desc "CLI for interacting with Rekor"
   homepage "https://docs.sigstore.dev/logging/overview/"
-  url "https://github.com/sigstore/rekor/archive/refs/tags/v1.6.5.tar.gz"
-  sha256 "a2a3addc454ddc07c1a5d43d104377c2928b0c9b2415a5db7b4fa1b9fd16c7ad"
+  url "https://github.com/sigstore/rekor/archive/refs/tags/v1.6.6.tar.gz"
+  sha256 "6a4931034536de0a4e4a246e09fde55640e8fefec91e1faf64945ea6891c2794"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class RekorCli < Formula
   end
 
   bottle do
-    manifest_sha256 "d4f3c19c0509c070a32b8090200ee44229b035013b7b84f9f9f8f3ad708544b1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4643992102c0ab350d715507b3b17b62d60a9bdeb64ad229f145ac0e46ecc691"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3c37cd03b21094601f3b7d17b6e046f071e995aa6716f49daad27502c45902e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51a95bb3f51e9a9de8dffef532b547d7e1f235057b865f1bc94b47cf5575b2e9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bcce1786fa1534b4233fae43f95402133b123d016933eb22353b10c3e13c3b2c"
-    sha256 cellar: :any,                 x86_64_linux:      "b3195459ce221f992efa5747fb9ba7d73d746de07aad9a8953ad205166aeb706"
+    manifest_sha256 "4e9f79e8d9d0bb4a8475ef59b33968e3f8def96a73edfaec9bf781ee78d2ace6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86e3656bd870324e9aa2a360f89be0f1a30735cc3438edad4458c8444d7574fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "497c19572aa46dc336c016677ddc03a7a8e672112e92eb8fce80a34e08dabd93"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a6eb29328e6e3fa97f07b3513ff5664fbcf67e42b4578007dd5c5a1a98a9769"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "21d3532ce87f37d8cb6cf0ab2f941348e1b7c5cfad3cdcf9c5a2648554b8f824"
+    sha256 cellar: :any,                 x86_64_linux:      "5a945b55f11092f681866b71e12f8512ad436abf47b4ea8787987168d864ca05"
   end
 
   depends_on "go" => :build

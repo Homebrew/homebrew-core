@@ -3,17 +3,17 @@ class Mycli < Formula
 
   desc "CLI for MySQL with auto-completion and syntax highlighting"
   homepage "https://www.mycli.net/"
-  url "https://files.pythonhosted.org/packages/5b/33/a743659958bdee02c3f831785814d212199d6476fed0d5e280d62ebe01e9/mycli-2.33.1.tar.gz"
-  sha256 "1679b3dd292717c0e77194b32438cda23523a73fb4af2471c2a7b32e59c38afd"
+  url "https://files.pythonhosted.org/packages/d9/66/b2d74784e19146662fa60fb6ca03f7d77ec8586486515ff58610317f1ea6/mycli-2.34.0.tar.gz"
+  sha256 "e94e9b570fe47a606694dd6541ebf421c58cbba5bf961c3f2d6a63ebcc053206"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "6d33ce537a749b882e7bce6ce61cc6adbee0fbb887f271d1b46097743b826b1b"
-    sha256 cellar: :any, arm64_golden_gate: "4bc4021ee7dceac43765451f0b105dcfae29fdee0d63649bdfdd78ba0fecce1a"
-    sha256 cellar: :any, arm64_tahoe:       "0527981a74a4e30eefab0fc113ff5cbfe44f47c286e69073b87ca650a71249f8"
-    sha256 cellar: :any, arm64_sequoia:     "4ee75d991a8c393dbb9068827ebd9ec6ad17f373b3e841b0633dee4660fcbffb"
-    sha256 cellar: :any, arm64_linux:       "fbeefa400886597f0b98394b278240b71e5b5717a0c1250bee86cd96ecbb8aca"
-    sha256 cellar: :any, x86_64_linux:      "e0d7ec6e11e5a85bb11f5147b2ca9e74c0643604cd0215b4eb017ae18d215ed4"
+    manifest_sha256 "ad49dbe4b1b3061ef7ecd5458b98121b26428d67d68f289113b1c399a5ffdc5b"
+    sha256 cellar: :any, arm64_golden_gate: "91cf765dcd593b681f737243b656ec443994de8533d8b5d4e7f91013cd056bd2"
+    sha256 cellar: :any, arm64_tahoe:       "b193b8c067632fb54d93b1d251a6636cd6f8d5dc3f41a0197478f62315731185"
+    sha256 cellar: :any, arm64_sequoia:     "7a9e8eae6fc61bf90535d34269d1ad45e058901df544ec01a6dae594e59166a4"
+    sha256 cellar: :any, arm64_linux:       "83ab7eabc48eded756b90d9029cd765122690279877017ab805ed7e08de95874"
+    sha256 cellar: :any, x86_64_linux:      "4996434af1117a77bd0df1145e6d7d525ba66d20c094417adf08f6279fea72e1"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
@@ -52,8 +52,8 @@ class Mycli < Formula
   end
 
   resource "cli-helpers" do
-    url "https://files.pythonhosted.org/packages/6c/3e/06f818e286f5b7f5804fa52aeb2979b99b6cac87f1297453f73ab49d4e65/cli_helpers-2.15.7.tar.gz"
-    sha256 "bd86ef652b370c5b994f5c037f7bb69d96f1115cdb4e951e9290d67b8b203ff7"
+    url "https://files.pythonhosted.org/packages/43/5b/b7a2e82c9bc2653dbb2bfa4cf2d90cc8911376d28615fa445db7c7c8966e/cli_helpers-3.0.1.tar.gz"
+    sha256 "e981b0d4f78cca56db6757037b45eede9afaaf400bc203ef6fc6e16797989cee"
   end
 
   resource "click" do
@@ -87,18 +87,18 @@ class Mycli < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
-    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
+    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
+    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
-    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
+    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
+    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jaraco-classes" do
@@ -127,8 +127,8 @@ class Mycli < Formula
   end
 
   resource "jiter" do
-    url "https://files.pythonhosted.org/packages/67/de/8dfd06a2153d8ab6a83a8ca8f8ae3ff860ce2fe324ee6a5d05294b621c2a/jiter-0.19.0.tar.gz"
-    sha256 "ba3064f8be276d7cfb83c2fb85c858be533da2c2f80f9b048c3781b45a57a195"
+    url "https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz"
+    sha256 "7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8"
   end
 
   resource "jsonschema" do
@@ -167,8 +167,8 @@ class Mycli < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/2a/bc/3c0d9bae5d46d714a40b39477eb205e2fac3fef76945865d01994b4e4c63/openai-3.66.0.tar.gz"
-    sha256 "2764e304af68a61827c3f27f9e6aaf613fbdcad7c37a34b098f5a51e5fe4c934"
+    url "https://files.pythonhosted.org/packages/b5/6e/ef3676470109552dd10d01c767ac68cb1cdcf8cef4c0ec08509b9920d43c/openai-3.76.1.tar.gz"
+    sha256 "04d08c01d7ed55cee7adb92476b4832f17f153e361acd8c7beb7f719cde89201"
   end
 
   resource "packaging" do
@@ -201,14 +201,9 @@ class Mycli < Formula
     sha256 "b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640"
   end
 
-  resource "pycryptodomex" do
-    url "https://files.pythonhosted.org/packages/f3/c2/f5855412372e47d635599a97c00cfcf9fc40accac9436a11bf9ded19f859/pycryptodomex-3.24.2.tar.gz"
-    sha256 "e4dbc29e2575365d15e272f769329106277649aea081e2119cf43d66950f8f8f"
-  end
-
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pymysql" do
@@ -232,8 +227,8 @@ class Mycli < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "rapidfuzz" do
@@ -277,8 +272,8 @@ class Mycli < Formula
   end
 
   resource "sqlite-utils" do
-    url "https://files.pythonhosted.org/packages/ca/02/e627be6718f4fe6afc16c803d76efd2cddee47d8a929ca6ba244d8f98427/sqlite_utils-4.2.2.tar.gz"
-    sha256 "5c54dc4d77260b44e8d0ccf4461c321c40ca1451dd6b6a63398ed058722aff13"
+    url "https://files.pythonhosted.org/packages/00/92/f6d3f6878463ec5994836c43f4475d5b7c4959c1070c9cde018facdc0783/sqlite_utils-4.4.tar.gz"
+    sha256 "4c62aae2e8d491080157172dbb3cb57988d7b547f3b1a8be4b72bb646af9c2fa"
   end
 
   resource "sqlparse" do
@@ -321,6 +316,8 @@ class Mycli < Formula
     sha256 "5cb55fb774eae3543fdd30b5958c46e348dfd316a8b289c9f8db2c6f8a511846"
   end
 
+  allow_network_access! :build
+
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
@@ -332,7 +329,11 @@ class Mycli < Formula
     # sqlglotc must compile against our sqlglot, but `PIP_CONSTRAINT` does not reach its build env.
     resource("sqlglotc").stage do
       sqlglot_version = resource("sqlglot").version
-      inreplace "pyproject.toml", "\n    \"sqlglot\",", "\n    \"sqlglot==#{sqlglot_version}\","
+      inreplace "pyproject.toml" do |s|
+        s.gsub! "\n    \"sqlglot\",", "\n    \"sqlglot==#{sqlglot_version}\","
+        # Avoid mypy 2.5 until mycli supports sqlglot >= 30.41.0
+        s.gsub! '"mypy >= 2.4.0"', '"mypy ~= 2.4.0"'
+      end
       venv.pip_install Pathname.pwd
     end
 

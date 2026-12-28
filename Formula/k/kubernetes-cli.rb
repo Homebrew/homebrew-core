@@ -2,8 +2,8 @@ class KubernetesCli < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.37.4",
-      revision: "f1f5c455cad34a306c94bf844cc68f5feb1ee861"
+      tag:      "v1.38.0",
+      revision: "bc998a1c03da86cbfa27d4904077a94ac827033f"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/kubernetes/kubernetes.git", branch: "master"
@@ -14,18 +14,15 @@ class KubernetesCli < Formula
   end
 
   bottle do
-    manifest_sha256 "1fa3151db289458d77111bfe071bdc56e8a09163995080cd1f4bec7aa0d0199c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc86065c7c2a9d7fed36b161eafbf3c99ad7c86ffca5ae7354fd665fbfbe43eb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f5c59f20623202bc6005de7063bdf1f98e92e963f0357f5bd838a9bdc416430"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "369138211707694ac9ae7b8910b97ee887033032f2ad32110820b4880a034645"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b3deba7c6bee07a25d92e4bc4298619abbad1d9228c2f2f76353ffee77d6e1cc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fd7edd3d525e90a550df3fa54c5a6234c68e5bea8fc124b0c2878c1749c15460"
+    manifest_sha256 "ea3a502eb6c6f8872ae4a5767771360a4784411e0aaa3bed2b495c64552c48ff"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d2c224239d0b49450a06ccb6566a86f7b090310a486dd48f9e002e007ef6b4e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d2c224239d0b49450a06ccb6566a86f7b090310a486dd48f9e002e007ef6b4e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d2c224239d0b49450a06ccb6566a86f7b090310a486dd48f9e002e007ef6b4e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5821fdc02fb9ba4fec3dc6265a5d620e81c62f06453e5db7d877f5a018c3427d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9454a5b08987c89b2bf042c7532396ff58a332ac95981c44d408cf330430b608"
   end
 
-  # TODO: unpin go@1.26 when Go 1.27's ML-DSA ClientHello no longer gets reset by TLS middleboxes
-  # Upstream also builds v1.37 with Go 1.26
-  # ref: https://github.com/golang/go/issues/81199
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
 
   on_macos do
     depends_on "bash" => :build

@@ -7,20 +7,23 @@ class Termcolor < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "6a8fb9167432d8048ba01bf3bb5bc237445f916ad9bd28e3d788cd0b7e757db7"
+    manifest_sha256 "23c3c9fd44e00bffa556892ccd6faf398465ae298a9167b59a281197e6679ada"
     sha256 cellar: :any_skip_relocation, all: "d521f9450ba8bfd71eb601ff8d6ac8e8705c12caf6d10bf8d3f2808463d48091"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
 
   test do
     (testpath/"test.cpp").write <<~CPP
+      #include <cstdint>
       #include <iostream>
       #include <termcolor/termcolor.hpp>
       int main(int /*argc*/, char** /*argv*/)

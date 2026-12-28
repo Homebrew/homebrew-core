@@ -1,8 +1,8 @@
 class Valgrind < Formula
   desc "Dynamic analysis tools (memory, debug, profiling)"
   homepage "https://www.valgrind.org/"
-  url "https://sourceware.org/pub/valgrind/valgrind-3.28.0.tar.bz2"
-  sha256 "9f7a18d128f05d3a80fea53e6953f34aad7200a425ceaee46099a8a798a7dd9c"
+  url "https://sourceware.org/pub/valgrind/valgrind-3.28.1.tar.bz2"
+  sha256 "7e3b7a78a2a98bb66152568307c6ada34fa792f5a284d4b684b8dabae508edcb"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -12,9 +12,9 @@ class Valgrind < Formula
   end
 
   bottle do
-    manifest_sha256 "eb4cd664ec7574009f425f64282bcade18d9f659b65b31b8f637a5a17dd8f551"
-    sha256 arm64_linux:  "ac0e1eec275ce44731ba1ad2e4921f01c16a69b7694dc0a7d72e19d0e31a5e5b"
-    sha256 x86_64_linux: "e69994d21faf757c040a66a31d0ef5700661e813f9b37befcc527d89de0cb5e9"
+    manifest_sha256 "bec3cbc3827c1776bbcfcccdf9b7ba46357996dec8010e283687190c44ff2c8c"
+    sha256 arm64_linux:  "8405a4eab359e914db2bf173c31d0209406775f468381cfb3cf9a7591c5c2fc0"
+    sha256 x86_64_linux: "56189d66a2bb2e3f3d0eb68dc4063d1a09c03741466d961a6fdb5e036e8da5d7"
   end
 
   head do

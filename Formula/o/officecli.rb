@@ -1,17 +1,17 @@
 class Officecli < Formula
   desc "Read, edit, and automate Office documents (.docx, .xlsx, .pptx)"
   homepage "https://github.com/iOfficeAI/OfficeCLI"
-  url "https://github.com/iOfficeAI/OfficeCLI/archive/refs/tags/v1.0.164.tar.gz"
-  sha256 "1865dd271413e0416ce66edd1c5fcff20362e529541369b9cc9ab2df47663028"
+  url "https://github.com/iOfficeAI/OfficeCLI/archive/refs/tags/v1.0.167.tar.gz"
+  sha256 "5fc0bb433114888faf138afa286efb2d2f0233dd9a05b9e4f47fc9b9a298eb23"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "d73f5054887fc0ab9c813e2e8f2ba253a360a44905b5e85dc3486edc3a1be7d7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b86ddbdbb75d27092dd755a855c12293a6fb4486ecebdf6ff54fc95389f4d8c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee553d6b9fe488b82b9c611550b163a0919a3db1699fc831b3067b90892f2af1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4db5dcfe3a942bc0ffbd2b8b9d16b5c1919e0ee70144d859bf6ab4bb2a5cd79"
-    sha256 cellar: :any,                 arm64_linux:       "177490509bfa967b13f413eb483b35a02924138235c08f099fc2a08c15afc231"
-    sha256 cellar: :any,                 x86_64_linux:      "86f01433e4777e32c8455af0a16224de6291cc4e68ef9f398ed5073c20ab736a"
+    manifest_sha256 "9d0cb6c150b3ae179698a19cdbb47491785a32057810423cfff0a17ab98adec3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a669202947f906a4c99ffdbd49544c6593fa4bdb178436d59c59ee5aee146f3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "def8795b0dd80f3c64c0ade3c75493a4f2ba440df2684c9bfdc2038b4ab94b57"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f52d14d6d9c8c32fb8f1dc97209ab6e7c7fb2b6ffaea3d6825cb316f9e32bcb2"
+    sha256 cellar: :any,                 arm64_linux:       "f33a5d8760902c4d2a94274a8363745d2737208b696fba6c3d140bc2fb0bd526"
+    sha256 cellar: :any,                 x86_64_linux:      "900d38fe58f1450bb0599233a300eb3415234b67ca697df3509c7024969dffbd"
   end
 
   depends_on "dotnet@10"

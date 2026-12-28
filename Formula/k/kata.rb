@@ -1,17 +1,17 @@
 class Kata < Formula
   desc "Local-first, federated issue tracker for humans and coding agents"
   homepage "https://katatracker.com"
-  url "https://github.com/kenn-io/kata/releases/download/v0.26.0/kata_0.26.0_source.tar.gz"
-  sha256 "abecb9d8ef1b0bac42c08614ab01d223aa65049c99b30f9172818ebb48ff22fc"
+  url "https://github.com/kenn-io/kata/releases/download/v0.28.0/kata_0.28.0_source.tar.gz"
+  sha256 "9ae892ef52a2f7b9dfa3bf7e366a29d7a00b4b80e1cec320fcb9f059730c5ccf"
   license "MIT"
 
   bottle do
-    manifest_sha256 "377bb65bdc6219f8ebc3d81373788497ef8429bf7e430dce7bdf63ac1166aaca"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33ae45fafd7082cc746a4330f4785c27e91cf4ed90ae2bda53bd2d30a316de3a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33ae45fafd7082cc746a4330f4785c27e91cf4ed90ae2bda53bd2d30a316de3a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33ae45fafd7082cc746a4330f4785c27e91cf4ed90ae2bda53bd2d30a316de3a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e136bb4e02f585f40344baf43eb24a1d2c6a4997546fd5d511ce92357094f63"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7a040b3c62f6bd6c1d8956a020e890f586f59ff15b966fc42cd5c86e580eb4b8"
+    manifest_sha256 "93ff2fa902b52c99edaedd6b1b6858c9eb238b5fc6c93669cf55e0d7ddab71fc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f1c36bafca5ca8456b16c927c6e6a0279c6d68982d3d194a75242138c89e9674"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1c36bafca5ca8456b16c927c6e6a0279c6d68982d3d194a75242138c89e9674"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1c36bafca5ca8456b16c927c6e6a0279c6d68982d3d194a75242138c89e9674"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ee5a4264451aeeead784289f6768a135f81966800f98794d39a4a611758369f7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8406049c0a43d1926d49f331071b2d0dff6b7adc021de960bd70e9d147b6e0d0"
   end
 
   depends_on "go" => :build

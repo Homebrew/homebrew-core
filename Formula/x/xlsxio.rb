@@ -1,18 +1,18 @@
 class Xlsxio < Formula
   desc "C library for reading values from and writing values to .xlsx files"
   homepage "https://github.com/brechtsanders/xlsxio"
-  url "https://github.com/brechtsanders/xlsxio/archive/refs/tags/0.2.37.tar.gz"
-  sha256 "b9fcb22e124d178f30d404e5a22ccac594353d71d845035795321cd53d6c4cee"
+  url "https://github.com/brechtsanders/xlsxio/archive/refs/tags/0.2.39.tar.gz"
+  sha256 "bf62dd1b715df488919dfa63a225bb028ef2584ec456baff8856cd4049a7ffa5"
   license "MIT"
   head "https://github.com/brechtsanders/xlsxio.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b37d07e1ddd2723216ce67caf00f5973fe8cca15d881fa17ef04edf54b266d61"
-    sha256 cellar: :any, arm64_golden_gate: "7bfc6c609dd08087a0d0a283f0e32dda0fff4c9b3e19081c3247339f9c7a98db"
-    sha256 cellar: :any, arm64_tahoe:       "84639a155e0ec672d19512ffcbc22cab7015158ccf1bbbe0d77607f85dc78b91"
-    sha256 cellar: :any, arm64_sequoia:     "8cdf01051bb1beabf8dfa3bf3836b053e1eccfe128e93fd850b33db851469333"
-    sha256 cellar: :any, arm64_linux:       "77f2ce544f40c2f2f0aaf914211cffa4421e855e8c48a5dea3eaf591c1039cb1"
-    sha256 cellar: :any, x86_64_linux:      "b51c8dc8a3c46d6bc34abe19eac5db797b35b1fd41e75889db50f6b02c206914"
+    manifest_sha256 "5ae39e3260693228fe9cef26c45c669cbca894e2b0bb1ff788f679f1a599395e"
+    sha256 cellar: :any, arm64_golden_gate: "1921f028c338c9628a5a7b8626acf0505298b5786637c4cd1e4dd47b7c57b3f4"
+    sha256 cellar: :any, arm64_tahoe:       "160842937531c76ee0ff20dd83512e58013b42e1103411d3b82e1e309c139dc6"
+    sha256 cellar: :any, arm64_sequoia:     "2434494f29f8f1e3f1a6f023b2445c678a7fc9f6d5a0fa0b07571882b90f64ba"
+    sha256 cellar: :any, arm64_linux:       "e68ee565499cefd28a02d97583cf6654e1ab5d4e0257ffa124c3405fc037445a"
+    sha256 cellar: :any, x86_64_linux:      "94899cbcab1ffd122ee00c53d0e6a0928c5e1f7ec7e55257a1006013e9b2ba2e"
   end
 
   depends_on "libzip"

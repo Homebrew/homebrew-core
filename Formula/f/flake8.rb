@@ -9,7 +9,7 @@ class Flake8 < Formula
   head "https://github.com/PyCQA/flake8.git", branch: "main"
 
   bottle do
-    manifest_sha256 "56e50716813812ae7226518bb92efdd001d084b4da82591eb87a1be84b9e325f"
+    manifest_sha256 "84a7a52e9a197c4cb449161df240b2222c91bf1ab7e770bcb072eb4fcdfa794b"
     sha256 cellar: :any_skip_relocation, all: "4dbbca2d65bf66be8ef49406ef3bea25a63b3330013f9444bafd9c41639d872c"
   end
 
@@ -29,6 +29,8 @@ class Flake8 < Formula
     url "https://files.pythonhosted.org/packages/9b/43/f4566b992ab97abd18426aeba516a83c7a833230614a2c3f4d3e9d8ff0f0/pyflakes-4.1.0.tar.gz"
     sha256 "592beb57058eb82eb190fb7514f2081c555c51000b029ff71286a681e6cf2f83"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

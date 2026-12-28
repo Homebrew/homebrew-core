@@ -12,7 +12,7 @@ class GitGraph < Formula
   end
 
   bottle do
-    manifest_sha256 "f6b56d4234d12cf8fdbee7ea80c2f318e159317018f76345485019dc06aa0d3a"
+    manifest_sha256 "0a966e72426fe3fac3c900a21890d07a4730181ec00308403aa52b187b8087b3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7310340300988ea1e941426ab9e71d8d5748e6c927df7cbb0dd6f95d91196bf7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8bb33755d58ff0e138198e5309ebfc20bd23a535b26e59973043fe0c7a01733"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "416c84dc0e8f0cf20c6eb242c885099db0d3fc8e469f58166899244a3d421f47"

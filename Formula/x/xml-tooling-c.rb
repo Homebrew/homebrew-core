@@ -12,7 +12,7 @@ class XmlToolingC < Formula
   end
 
   bottle do
-    manifest_sha256 "311e6d314b2b63a4ea2969dc2ce1c7a8f2ce75dd87ec44cede4bf774ddb779d6"
+    manifest_sha256 "65c6715839383ceed0cbfb5aa003bc7091cedf3674678f6a5d59ad36babbc51d"
     sha256 cellar: :any, arm64_golden_gate: "3a43569c158920b62a403fe7aa81b35d009f7a20050cae4e38d81de4b4e8a05b"
     sha256 cellar: :any, arm64_tahoe:       "51a8eed8259f074bda0b3fc723b585d2146158bc5b4ecfb97a27a865d9978ba5"
     sha256 cellar: :any, arm64_sequoia:     "cdf8820adfd229a69a7892bff7e939b77fcc4364a398000e6d59a394973a8b04"

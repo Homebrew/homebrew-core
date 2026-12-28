@@ -1,19 +1,19 @@
 class Yosys < Formula
   desc "Framework for Verilog RTL synthesis"
   homepage "https://yosyshq.net/yosys/"
-  url "https://github.com/YosysHQ/yosys/releases/download/v0.71/yosys.tar.gz"
-  sha256 "2ec7c2ee63bb9b4065d6d5fff2786a1455e834f90ede8eb1d47791153ebef2a5"
+  url "https://github.com/YosysHQ/yosys/releases/download/v0.72/yosys.tar.gz"
+  sha256 "cd12688be4b32e19eb81f0c25d13e2b9a45bac29476da4f568f97cd2e68b8c9c"
   license "ISC"
   compatibility_version 1
   head "https://github.com/YosysHQ/yosys.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9cc89bf41b6516278f1c9e4912d40a4358f37bfc5c1cdd55b27dbb825c6e773a"
-    sha256 arm64_golden_gate: "653a24453a8b9125c352ab55d14c1703b4210b1c2f29c94e7b871f7c06a2b07d"
-    sha256 arm64_tahoe:       "4032409cfb47e6d0d6b35eeb19a16c3d010797923a7a206d1ef30dd5df289ca3"
-    sha256 arm64_sequoia:     "033dd90b9d15446fdd177f848624309cd372e2f70862e45e7395274e7bccea66"
-    sha256 arm64_linux:       "d2cce338a3f6787e14f2691108ef038625a9b3f9e21fb72d2a6f58dd830449bf"
-    sha256 x86_64_linux:      "221ee545f384691d422c18e85ac7c740f4513359a0f2a1f65dd9905b50e9af41"
+    manifest_sha256 "c80bea3546a4374b528960be08aaf7ce421c0fa08d307d3359e42a27c6468dd0"
+    sha256 arm64_golden_gate: "828d8b27f3582015648ed33d585b02917155f04d2f7b3773dd938612244ea255"
+    sha256 arm64_tahoe:       "11b2a4a74c4491b4e4a894f69c18a1271841188ae23cbbadc8ddfcffe6b06885"
+    sha256 arm64_sequoia:     "6b20279d7fa7ef7b20d5643fcedea525123c6c72b7185578a92b6e07e5bccafd"
+    sha256 arm64_linux:       "499f45849348f472925b003d790f7635bbcf650ca363b05b07963fe7abb45d2b"
+    sha256 x86_64_linux:      "900a8893cedee73061c57c2a1338557d9b619819e3a337c7b964804f6ee5df7f"
   end
 
   depends_on "bison" => :build

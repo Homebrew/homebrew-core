@@ -3,20 +3,10 @@ class CoreLightning < Formula
 
   desc "Lightning Network implementation focusing on spec compliance and performance"
   homepage "https://github.com/ElementsProject/lightning"
+  url "https://github.com/ElementsProject/lightning/releases/download/v26.12.1/clightning-v26.12.1.zip"
+  sha256 "3e6e5b140a00dcdfe8f9665501d5bb1104d1e3b8d702837b5ee899ee4f786830"
   license "MIT"
   head "https://github.com/ElementsProject/lightning.git", branch: "master"
-
-  stable do
-    url "https://github.com/ElementsProject/lightning/releases/download/v26.06.10/clightning-v26.06.10.zip"
-    sha256 "4914561e6d108dacca0183d7e6b3b1c224c580597ddcbb397299ef5b0fcc3230"
-
-    patch do
-      url "https://github.com/ElementsProject/lightning/commit/d384750883216e7e19e01779d06bc36295380296.patch?full_index=1"
-      sha256 "4f5c972865a57de11a420e319584710f821e68c908d861e40ed5b741b0bffa6e"
-      type :backport
-      resolves "https://github.com/ElementsProject/lightning/pull/9072"
-    end
-  end
 
   # Upstream releases may have an embargo period between when the release is
   # published and the source zip is provided, so we have to check multiple
@@ -39,12 +29,12 @@ class CoreLightning < Formula
   end
 
   bottle do
-    manifest_sha256 "2f6d8deeb962d791d8b53ba71eca687709ca87dbfc92105784c2917ebcd79dee"
-    sha256 arm64_golden_gate: "d8a15513f0a04638918fca293bf6080f7c130a86803155b2f4e5d7f33e219e11"
-    sha256 arm64_tahoe:       "094f13975c8d7e0885bb4322b046f4e9bacbd34fe92c7b70183144d2cd3e16d2"
-    sha256 arm64_sequoia:     "b33c331289541f19780acee7ed3a24f126ecbb3cf98bb0f6ce355d9abe9adda2"
-    sha256 arm64_linux:       "1dcddd11ec8a7a7618450e4c9e236db840f8393b8bdead017833f7e4bc4596a9"
-    sha256 x86_64_linux:      "4a2f8973aa9a54164460edab4c965bae12f2c03a9ef9d14ba9da84ab2651f27e"
+    manifest_sha256 "67c2efb82e78dd012a3f8bfa9d1836472f28837890dbe0f91715fcb053b6b194"
+    sha256 arm64_golden_gate: "31148ec07b8610f7cb818c03faed1639e54f76755bf7b98509d7d31abde12b5b"
+    sha256 arm64_tahoe:       "7bb64acb253237c533433dc52502ede918321c29a07a5bfa25ae656d4e0dfae4"
+    sha256 arm64_sequoia:     "c0ae420c97b553ab69110880441f5584944e69f8bf2193a081df4268d0e324b4"
+    sha256 arm64_linux:       "a12aed8aad5250abce055e060524d1e9f745b8e7807dc4a842cf96c0043df426"
+    sha256 x86_64_linux:      "83c18243274953dfc31f43842e5fbd2303e4b3c6d63f229a322458a130a3429e"
   end
 
   depends_on "autoconf" => :build
@@ -66,6 +56,7 @@ class CoreLightning < Formula
 
   on_macos do
     depends_on "gnu-sed" => :build
+    depends_on "make" => :build # grouped targets (`&:`) need GNU Make 4.3+
   end
 
   on_linux do
@@ -97,7 +88,10 @@ class CoreLightning < Formula
     venv.pip_install resources
     ENV.prepend_path "PATH", venv.root/"bin"
     ENV["PYTHON"] = python3
-    ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
+    if OS.mac?
+      ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("make")/"gnubin"
+    end
 
     # Avoid `uv run` syncing the workspace, whose test deps lack wheels for our Python
     system "./configure", "--prefix=#{prefix}", "PYTEST="

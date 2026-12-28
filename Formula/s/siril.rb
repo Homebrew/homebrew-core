@@ -2,11 +2,10 @@ class Siril < Formula
   desc "Astronomical image processing tool"
   homepage "https://www.siril.org"
   license "GPL-3.0-or-later"
-  revision 2
 
   stable do
-    url "https://free-astro.org/download/siril-1.4.5.tar.bz2"
-    sha256 "ed30edc3535d6f8fde2cf84f23039db7c87380f16df740936bdc75362fa50a6d"
+    url "https://free-astro.org/download/siril-1.4.6.tar.bz2"
+    sha256 "051040a0819f70397630130945e1e99aed511308331c6fb35cd4fbcb4b195105"
 
     depends_on "gtk+3"
     depends_on "gtksourceview4"
@@ -18,12 +17,12 @@ class Siril < Formula
   end
 
   bottle do
-    manifest_sha256 "187aa00c74751c447eaf1b227c70b488fbb6a972e7e22d1ae5bce48328fcc094"
-    sha256 arm64_golden_gate: "8587ebb5b886d51cab9b142512ca5d2abdd2e130025331ba98d9245dbcf69b76"
-    sha256 arm64_tahoe:       "60743f6e38bfe6c96d4356bc2577af1fa698d43b43fee669797a81bfa316096d"
-    sha256 arm64_sequoia:     "9339d7e28a329aa22d59d8a3f371654397519d7721b4ac5af82bfd9e95396cab"
-    sha256 arm64_linux:       "e677d1f0cc85d276753678da304ebc72e43009e37e64737c39aefe4cd3040003"
-    sha256 x86_64_linux:      "168ee661310e8a6b5ba79aa72b3bb260a3d9b113ebae5f33381fd4dac1d2063b"
+    manifest_sha256 "a1472ab877125488d5e6651938d320b2bc928341bafa9f93b0cd8a64d111b5d3"
+    sha256 arm64_golden_gate: "3b1f17e8b8de8a01a7ce27724c787ff1d2b8d1ec77fed129ed92ec71791da73f"
+    sha256 arm64_tahoe:       "71622ba5e0bb26befe336e964449fdfdc26d657ace52bbc19df888afa86ed54b"
+    sha256 arm64_sequoia:     "7734c863e8d4b38614d78309503a50893ddf82802621531c12af530f7a26800b"
+    sha256 arm64_linux:       "eb640707b0c89fb1f11441c115cadf531cc4e8c67afff7509b598a9b3733b73a"
+    sha256 x86_64_linux:      "ad40b96f78ea6cea74e8228aa2a8bf57d15d572377f661b694ceed16ea7693ed"
   end
 
   head do
@@ -72,9 +71,6 @@ class Siril < Formula
   deny_network_access!
 
   def install
-    # OpenCV 5.1.0 removed `Mat_` comma initializers, so build these vectors from `Matx` instead
-    inreplace "src/opencv/opencv.cpp", /\(Mat_<double>\(3,1\) << ([^()]+?)\)/, "Mat(Matx31d(\\1))"
-
     args = %w[
       --force-fallback-for=kplot
       -DlibXISF=false

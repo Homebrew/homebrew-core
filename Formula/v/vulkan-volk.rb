@@ -1,8 +1,8 @@
 class VulkanVolk < Formula
   desc "Meta loader for Vulkan API"
   homepage "https://github.com/zeux/volk"
-  url "https://github.com/zeux/volk/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "1547d8d74395d4048fb3f4a6313da56db626e89b55db238d0d7e8944c8a645f3"
+  url "https://github.com/zeux/volk/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "95a1baa6c87a59da748f16a8aa96e44e6b2a5ae37d5e4969d6a00f39a0024292"
   license "MIT"
   head "https://github.com/zeux/volk.git", branch: "master"
 
@@ -12,12 +12,12 @@ class VulkanVolk < Formula
   end
 
   bottle do
-    manifest_sha256 "f97f7188c8b333eab196184b213fb4350b02af330d5840fc8b090159487414ae"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e926e3f9dcac9d6d37133c9d08e22eda3fcef34de5020b92aa856b58a2848c3f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "79016e63a2ca3a22580c510f53e71547350b5e21f5256041f3388c58c7a5bd23"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "38eda90543cb761546c42d1a5b2ec5de676c506ce8ad25b69fde7a928e2e26bf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ad79a471965cef944005bee8a6ac6b43ded50aa18e0abd9049d654a6fe8296b4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c63e0e1ab5580473b06d784e99009a2ef55087f01e24e8be658accb06d432106"
+    manifest_sha256 "8798d3e1c00442e1a5a888547eff71c7a92835d056ffff66001c394a66f6298a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e5e3eabfc11689ffdd48db3a0fd7484f932a286fa80ff1be1cf316e7e813c04"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50490fad08d878f50680caa99edeed91e03c7cc496b0d83f2b83c549827cf42d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cdaaa83056288c58a6942af2b1e52ef03525dfa86555e537fd0a58c866aa1c9f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0488f6e613338bae7c7f20af25d6f7d55a291c67b12097f7674247851c338c52"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4d45e281829f06c4f33b82dc772d3053d31bfcc6ad3ab21c3f3b7c8279e08db5"
   end
 
   depends_on "cmake" => :build

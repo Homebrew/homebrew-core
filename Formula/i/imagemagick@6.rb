@@ -1,8 +1,8 @@
 class ImagemagickAT6 < Formula
   desc "Tools and libraries to manipulate images in many formats"
   homepage "https://legacy.imagemagick.org/"
-  url "https://github.com/ImageMagick/ImageMagick6/releases/download/6.9.13-62/ImageMagick-6.9.13-62.tar.xz"
-  sha256 "ecf8ede75df21cdfbde34037b43e0c794542a85fb55faa3307522189cc5713cf"
+  url "https://github.com/ImageMagick/ImageMagick6/releases/download/6.9.13-64/ImageMagick-6.9.13-64.tar.xz"
+  sha256 "168c13c1dc20350a5afd3ccde34ac80d5e67b26c431be4a523a22723a0d3c9da"
   license "ImageMagick"
   head "https://github.com/imagemagick/imagemagick6.git", branch: "main"
 
@@ -13,12 +13,12 @@ class ImagemagickAT6 < Formula
   end
 
   bottle do
-    manifest_sha256 "e2172c65330b06751a302526716db45593ece6e3dd6867b7e3ddc3437c8402ef"
-    sha256 arm64_golden_gate: "5c25c6f959fda1107bad4999067dd61291d222573055590a14b66d7c3546e002"
-    sha256 arm64_tahoe:       "f1a9a2378e4dd5885400f439d88bab4b2f2f28f0e86bfa2fbdbcf25386d3e9c1"
-    sha256 arm64_sequoia:     "1ec77123d6f4527e424a5625ece64c07ae78f4089be27e71f18d1a1b567a2508"
-    sha256 arm64_linux:       "ebc194a9eae026adacbf433fb17cf170996dcae432e846a6d9a196987cd2a48d"
-    sha256 x86_64_linux:      "1866e01f8ef7522181b825b9e848844db375222ff8e510256b512937bf58bad4"
+    manifest_sha256 "f71187b02ed905d8039aa7fef9c2ac6e2f5cbbb6557bd23f13aab9ea4616d251"
+    sha256 arm64_golden_gate: "4b22f82cf6d1524224eb12dd4a8b0be3a9cbab530d1c47351ddb2f1d3283f35a"
+    sha256 arm64_tahoe:       "d476eb6f42684145479c8f739a09c742fa6ec390556610212efeb6267e5847be"
+    sha256 arm64_sequoia:     "f62224c947e2ed4e835e47258ea77d4b46012a49528ac18526e931367c340294"
+    sha256 arm64_linux:       "f60018df1dea9df94f068ff16c703af03890e2f2912c81051b9939ea19c4db13"
+    sha256 x86_64_linux:      "c2dcce9d910acf5389e9771b65bf714d5d0c2c8160bb452f72b9643eccc5867e"
   end
 
   keg_only :versioned_formula
@@ -47,6 +47,8 @@ class ImagemagickAT6 < Formula
   end
 
   skip_clean :la
+
+  deny_network_access!
 
   def install
     # Avoid references to shim

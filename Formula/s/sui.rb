@@ -1,8 +1,8 @@
 class Sui < Formula
   desc "Next-generation smart contract platform powered by the Move programming language"
   homepage "https://sui.io"
-  url "https://github.com/MystenLabs/sui/archive/refs/tags/testnet-v1.86.0.tar.gz"
-  sha256 "ab7c1fc7774d2993d87e1369e1ca4c50e9cc33b946032d5248ad86d5555fe44b"
+  url "https://github.com/MystenLabs/sui/archive/refs/tags/testnet-v1.86.1.tar.gz"
+  sha256 "6f4d4ae250679a22d57378ba2364169c1ed49a8f79fda73804bcc32a08dcf7d4"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Sui < Formula
   end
 
   bottle do
-    manifest_sha256 "ac4dbe169ce35a3304dae1c69a6fbcef490bb641b82a44fbf7cdab33243a3702"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ce74fd71e595de4391043ba09c692a99c19687b8208d34bf80c72e740053323d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f012e75951f1bcef5feca9f9f787d72be36abfcc2c73876f29d15422379bc97d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9812736c8503bacf5d54f23e280ce62903dce34cb8cfbd0bd8f59d509eb312b9"
-    sha256 cellar: :any,                 arm64_linux:       "0ca8bcb8a1fa9ec1dc1f11087f40a90b0f3cbac4e5ea3de34be08881b17fc6f6"
-    sha256 cellar: :any,                 x86_64_linux:      "0325d528ef9fdd7a93cba978fa28eacad0cf6d52cfecfca5d09d808ea9696305"
+    manifest_sha256 "3d35ccfd77de275da1074073d12fbed90ab1155beda4b6c514eb1b8ebb4b9241"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "104181ef147e35047ead5eed0d036d0aa85b6f85580470040eb0e6daf44b29af"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82e2000c48a86eb7bc92d14ccab0f531061b29eda8d1457053e2b8bcd5a08f32"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03dc6ca0f75870b55815d8cdba1f23ab3153cb47537c8ff54bc9f392e1dd1137"
+    sha256 cellar: :any,                 arm64_linux:       "6d2da6249bb677251783f03d97adb6c09f8c16f8bd365888e9195169ef4cf18e"
+    sha256 cellar: :any,                 x86_64_linux:      "b39458e898ef142c7d3b986a0da92b2f5bccc06b50201c68a048d6348b73e7fd"
   end
 
   depends_on "cmake" => :build

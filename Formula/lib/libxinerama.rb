@@ -7,7 +7,7 @@ class Libxinerama < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "2b697268d333cf552f3527b529352952cda8622e4cc5c966ed7bc755e02e2a5a"
+    manifest_sha256 "f619a3f3c4f65065a41c843162c2c12f1d1fa300d1ced4b8c1d4c50a48b591eb"
     sha256 cellar: :any,                 arm64_golden_gate: "2b5f471080e2fc9f49ef8eaa24ebdfb0f2836e89e01a7124462ddbb062b7f378"
     sha256 cellar: :any,                 arm64_tahoe:       "1661f76115723be21049a852556fe270ce1f53693beab0931ffa88b40b757129"
     sha256 cellar: :any,                 arm64_sequoia:     "4a9b6fb1bb70ae6b4005e94c9d5737077e98f9ac2e5fbfe011371a6e5187006d"

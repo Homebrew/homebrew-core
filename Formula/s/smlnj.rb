@@ -1,8 +1,8 @@
 class Smlnj < Formula
   desc "Compiler and programming system for Standard ML"
   homepage "https://www.smlnj.org/"
-  url "https://smlnj.org/dist/working/2026.3/smlnj-arm64-unix-2026.3.tgz"
-  sha256 "7d5826317a8be3a0b347cf4001d5354b9dfdc319f80c26e2c21f265de55154e1"
+  url "https://smlnj.org/dist/working/2026.4/smlnj-arm64-unix-2026.4.tgz"
+  sha256 "7acaf428958636c5f825cf77dde3bbc178fa32fde61c7f3e407ba5dbbaf9b8cd"
   license "BSD-3-Clause"
   head "https://github.com/smlnj/smlnj.git", branch: "main"
 
@@ -12,13 +12,12 @@ class Smlnj < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "9387a24e3f90504b76385ccb27da815d43f5105b368e1225b88712609b9b602a"
-    sha256 arm64_golden_gate: "10d490acfa9a911173db2c4b513fd88d92c664a38a8737b4a3e670d7113e550d"
-    sha256 arm64_tahoe:       "0b66b64d1f9a328f9916b089c08fd928320e02f086ba06cdcda8248f072af2c5"
-    sha256 arm64_sequoia:     "7b10e60412deef815618281e7bc39f5524ff51feef540701008e6eb1d95fb038"
-    sha256 arm64_linux:       "7fb983e797803fecbce7f0471f5147da3757990812e08db9ed606fa86f5aa657"
-    sha256 x86_64_linux:      "9817556b61dd3865b2d8010fd2ad98aaf72023eb91612c09c79cc0044f80b38f"
+    manifest_sha256 "5b232e6e3de297de641131398bb4caa59c0bd14456749656920525be8fbdbc27"
+    sha256 arm64_golden_gate: "cf3a59422495ef1f167a783f88bb424b2525e68907490e6eff119840987b1021"
+    sha256 arm64_tahoe:       "e9c261ccc2ce0b54e243890f0fbfcb8963d8fae31617ea52f21bd9444687bb94"
+    sha256 arm64_sequoia:     "4c30ec577010ca4c324e911ae6b99fa4bec329e6dc13b1c60f1d50d33314eb03"
+    sha256 arm64_linux:       "d215f7dd4b3a304f12e188346714a477dfc3b6f5371c627db1bf1e9ec38f0006"
+    sha256 x86_64_linux:      "7904d4768976860214435b925610920900e5787665ce569e5ce6ab56d3f4ab63"
   end
 
   depends_on "autoconf" => :build
@@ -32,12 +31,12 @@ class Smlnj < Formula
 
   resource "bootarchive" do
     on_arm do
-      url "https://smlnj.org/dist/working/2026.3/boot.arm64-unix.tgz", using: :nounzip
-      sha256 "e782533a44720f7aa88f01f92f5871882fc40a6cd503d38702f6fa0016635bba"
+      url "https://smlnj.org/dist/working/2026.4/boot.arm64-unix.tgz", using: :nounzip
+      sha256 "c6de8a2f375fe28d177c191d8116096ee2586f204916b3f97e44265cac189656"
     end
     on_intel do
-      url "https://smlnj.org/dist/working/2026.3/boot.amd64-unix.tgz", using: :nounzip
-      sha256 "4da5be10150f649c797c8feb643fd10f6e756d2da659dfbeaf6e12c00011a294"
+      url "https://smlnj.org/dist/working/2026.4/boot.amd64-unix.tgz", using: :nounzip
+      sha256 "3b11da28b0afb27613fd114a37127857b8b56cbfba238fdeb54c448a7d1860c5"
     end
   end
 

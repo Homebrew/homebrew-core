@@ -7,7 +7,7 @@ class GoArchLint < Formula
   head "https://github.com/fe3dback/go-arch-lint.git", branch: "master"
 
   bottle do
-    manifest_sha256 "702809338407b6d2e0b238822cb7f72bea3defc1eec9517c0db688a3deeffc94"
+    manifest_sha256 "c4f909b34a9a6c416ea7e89ac5bb87091d98cfc44097cb23d26be1d35d98f5f5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8657c3f1c8ee8990f1c45493010934e3f90b670ae4028776d5e54b171e34a8f6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8657c3f1c8ee8990f1c45493010934e3f90b670ae4028776d5e54b171e34a8f6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8657c3f1c8ee8990f1c45493010934e3f90b670ae4028776d5e54b171e34a8f6"

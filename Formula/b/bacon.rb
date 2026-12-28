@@ -1,19 +1,18 @@
 class Bacon < Formula
   desc "Background rust code check"
   homepage "https://dystroy.org/bacon/"
-  url "https://github.com/Canop/bacon/archive/refs/tags/v3.26.0.tar.gz"
-  sha256 "d86249d01175f83ce30c7d52d36ed3422855c7eef00907161e673d490955702d"
+  url "https://github.com/Canop/bacon/archive/refs/tags/v3.27.0.tar.gz"
+  sha256 "399bab77910997682e0753398372e2b4158e93c9fd9ecfdefa6ff214a013d66c"
   license "AGPL-3.0-or-later"
-  revision 1
   head "https://github.com/Canop/bacon.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3a9f2f31ff44dce8852c2856baef32367a31775374e2401e17a08a75a2827f2f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "963ce13eb65a2065164431d1691506353bfbf04eb1a195b8bccab4e6f453e561"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "57dfd236cbdbc2c01f0655d60303ad6caf566daa7751c2ad532939f083735d2a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2144195cd431d72695a7a4cb849ad75af48f3bb68459529a37432501148f1bee"
-    sha256 cellar: :any,                 arm64_linux:       "feca94f0e0323578563f0da2177a8fe2a00efa8faf43d7b3c98e776410617357"
-    sha256 cellar: :any,                 x86_64_linux:      "2628e7932c928e74e67008ff2b021525fc70fb754de112c25aa9c9e11e3612ef"
+    manifest_sha256 "2f066efbbd95e10e03bd13eee8bcc1e7061180677ff394d2560bdbd9616e5ec6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ecd98a16b8a66a1eae12d96fc19fa19c1f31674be42307165cea04a3e54e2fa0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fe4359c409f4673b89175208cdb78d92e55a569b43cf93b7b95e797839cefc57"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eac66b6436378f15f4dc921851b93a5bf837238a35b1daaab6f8fcf3bea99cd0"
+    sha256 cellar: :any,                 arm64_linux:       "a81206ca3a273400067bf02c7c5b5d46d271b742d3d0ce98ef60b0967587f051"
+    sha256 cellar: :any,                 x86_64_linux:      "fc86177fa7f5b15fae44c0003d4307ed3bbe3c2e8aa328b7d866c5c5d0e144c2"
   end
 
   depends_on "pkgconf" => :build

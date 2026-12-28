@@ -7,7 +7,7 @@ class Yap < Formula
   head "https://github.com/finnvoor/yap.git", branch: "main"
 
   bottle do
-    manifest_sha256 "70e00c715a0956eea99286cd30324c6d63af0e6354d9dd340eb6439aca6bfb22"
+    manifest_sha256 "33f84cd7fcfa7dac846e6a6fb21c0e61089f1d08729d0130ec0abf5a5b55c6a8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2d736e0613c4718c96505c8d37f5bfcb31f1134499f49156242c984d8499a4f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f53a363b4e7c0ac5de8c5b3175d743e137d05dbba52bff99104804e37c505ce0"
   end

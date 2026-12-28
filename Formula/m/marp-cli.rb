@@ -6,7 +6,7 @@ class MarpCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "509715c511ad7d6249a9bfc60d1e7a1dd9fe8de0c333db8e0be08542abe25d20"
+    manifest_sha256 "1c2ea156442cda39c9f121e9abedcfd0a3fe6f90ee396cb847463e85c01b76db"
     sha256 cellar: :any, arm64_golden_gate: "4acc726c328ffd8ae8448c76c311603bf34d691e987bffdc36c084a2c4d80197"
     sha256 cellar: :any, arm64_tahoe:       "ca228213ef15e6ab368ce1a73b766c24a89fdd8f0370f4d7dd2899cb41f1288c"
     sha256 cellar: :any, arm64_sequoia:     "ca228213ef15e6ab368ce1a73b766c24a89fdd8f0370f4d7dd2899cb41f1288c"
@@ -17,6 +17,8 @@ class MarpCli < Formula
 
   depends_on "node"
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
@@ -25,7 +27,7 @@ class MarpCli < Formula
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
     node_modules = libexec/"lib/node_modules/@marp-team/marp-cli/node_modules"
-    node_modules.glob("{bare-fs,bare-os,bare-path,bare-url}/prebuilds/*")
+    node_modules.glob("bare-{buffer,fs,os,path,url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
   end
 

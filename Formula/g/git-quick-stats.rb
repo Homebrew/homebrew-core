@@ -6,7 +6,7 @@ class GitQuickStats < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "74379f362faf849def38c858720a89bbf31c2d38acf9d54ca0597d2788e2d820"
+    manifest_sha256 "0ece7ce699f477ac524733c96e46e4d5b65ffc76392dd708d31134008afdf9d0"
     sha256 cellar: :any_skip_relocation, all: "6bb238ebbd9da536e555fa05c674a1266d898e3904e34d337f9d193857aa75df"
   end
 
@@ -15,8 +15,10 @@ class GitQuickStats < Formula
   end
 
   on_linux do
-    depends_on "util-linux" # for `column`
+    depends_on "util-linux" => :no_linkage # for column
   end
+
+  deny_network_access!
 
   def install
     bin.install "git-quick-stats"

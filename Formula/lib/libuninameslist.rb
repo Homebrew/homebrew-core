@@ -1,8 +1,8 @@
 class Libuninameslist < Formula
   desc "Library of Unicode names and annotation data"
   homepage "https://github.com/fontforge/libuninameslist"
-  url "https://github.com/fontforge/libuninameslist/releases/download/20260918/libuninameslist-dist-20260918.tar.gz"
-  sha256 "deb2ec02640c232a4bc333c2cd301ee6b286914eeeb0ccc31ccafe326aed0029"
+  url "https://github.com/fontforge/libuninameslist/releases/download/20261216/libuninameslist-dist-20261216.tar.gz"
+  sha256 "a6a4120c1884b87564aba99b5d4b34dceefd5f11a00738020b3bc917be34274a"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class Libuninameslist < Formula
   end
 
   bottle do
-    manifest_sha256 "c8b44ccf4c7d5883a0d651844f0fe54d0e848a087b68bbd466d546789eb4f3dc"
-    sha256 cellar: :any, arm64_golden_gate: "be30cf7255db988eb9d9de6f5cc6bea2f05b8cbd7e7d2a0212c3011da6c34da9"
-    sha256 cellar: :any, arm64_tahoe:       "6ed38b913c30d8c8c10ddad1cb1cb40fb6148fb58a9f80b81df348166fc9beaf"
-    sha256 cellar: :any, arm64_sequoia:     "0d934878052ae876f93d80748f0fdad7c0680227da6b0d85e697923cf98b6fcb"
-    sha256 cellar: :any, arm64_linux:       "94c9829f9578e8069835a368504dd1e28d9230e8a39ce79d5861656958c31d0b"
-    sha256 cellar: :any, x86_64_linux:      "05f11945ac79c613b461a3c7c8042dd57b259169335d78dfe74c3302268d0fcf"
+    manifest_sha256 "abe86c2a9d2fd22ad91058bd95cc1168c43ce62cf36e2337c9cbfc5b9f84c31d"
+    sha256 cellar: :any, arm64_golden_gate: "ee0083dfa4b308c4d273d15274f7f595acacaabe5c0c07bb6f3f6e3480c95887"
+    sha256 cellar: :any, arm64_tahoe:       "fc3bb86385695331eacc17bbcdc3d877c26bba6bdcb248840c86f1c71fd05d73"
+    sha256 cellar: :any, arm64_sequoia:     "05b74daf15a5a95321520a046fd02c487363b7c9c5a2b3a7ffa972e61831b9f6"
+    sha256 cellar: :any, arm64_linux:       "f7c3a96ec8b8fcc6aba09fd508887459befc470a17ed35606d7b360169886499"
+    sha256 cellar: :any, x86_64_linux:      "1bf051ad966253cd30944d8cd6a7cca31edfe5d99aab01ef8558ec816f5bfdbc"
   end
 
   head do

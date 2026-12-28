@@ -7,7 +7,7 @@ class LtexLsPlus < Formula
   head "https://github.com/ltex-plus/ltex-ls-plus.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "991cc995a80502752c00d8611153e34cd34bc344b1226d58c3ea60d84c569807"
+    manifest_sha256 "b738455654b93716beefc8496241d67e062d2814efa946f54e267865a284e916"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "42d9873b3814d9e032f17211c29dc6b3c31a285737fb5f4acc4973a617887979"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42d9873b3814d9e032f17211c29dc6b3c31a285737fb5f4acc4973a617887979"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "42d9873b3814d9e032f17211c29dc6b3c31a285737fb5f4acc4973a617887979"

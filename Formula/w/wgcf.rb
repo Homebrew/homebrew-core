@@ -7,7 +7,7 @@ class Wgcf < Formula
   head "https://github.com/ViRb3/wgcf.git", branch: "master"
 
   bottle do
-    manifest_sha256 "70458dc44bfbe611d5da37c2cd36087b6750dbbb359de73aaf11a2effe6b230e"
+    manifest_sha256 "87bcd51e24113298902ab5b3a5b632bbdd370e42b6b44666a08ce4459c5d6620"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "54f47568f26fa2c43b9b3853adba6b1ef1b9be846a5a365b9051e6a42a7c82ff"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "54f47568f26fa2c43b9b3853adba6b1ef1b9be846a5a365b9051e6a42a7c82ff"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "54f47568f26fa2c43b9b3853adba6b1ef1b9be846a5a365b9051e6a42a7c82ff"

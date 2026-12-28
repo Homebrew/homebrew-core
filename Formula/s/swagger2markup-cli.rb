@@ -13,7 +13,7 @@ class Swagger2markupCli < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "82d7be77d57d91e1e779a6f9c472a21916a5cdbd1ba731ca01593cea23d97f31"
+    manifest_sha256 "87a7a96054f7af0d0ed2538341e6add90a3cd51c79118716cf9236ed146f0543"
     sha256 cellar: :any_skip_relocation, all: "371bbc9c30ce8cb116cc9d7ad64b97d87ef6116db53877b067878a2643c3cb95"
   end
 
@@ -21,6 +21,8 @@ class Swagger2markupCli < Formula
   disable! date: "2027-05-02", because: :unmaintained
 
   depends_on "openjdk@11" # JDK 17+ issue: https://github.com/Swagger2Markup/swagger2markup/issues/423
+
+  deny_network_access!
 
   def install
     libexec.install "swagger2markup-cli-#{version}.jar"

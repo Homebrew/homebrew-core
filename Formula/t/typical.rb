@@ -1,19 +1,18 @@
 class Typical < Formula
   desc "Data interchange with algebraic data types"
   homepage "https://github.com/stepchowfun/typical"
-  url "https://github.com/stepchowfun/typical/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "ccc939b15ab5ae91ab2e9fda95cce08259092dfce7a49e579f7ff9821c748871"
+  url "https://github.com/stepchowfun/typical/archive/refs/tags/v0.16.1.tar.gz"
+  sha256 "ca0b3ab13138cf117e1d15e74646965d916ffa95dba193d68c29ccc5ccc83d54"
   license "MIT"
 
   bottle do
-    manifest_sha256 "d862b6c55832a45573053143e8b58f597aa39db3530afc36889126dec9e00244"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98e3fdf623f6a841698c9a3f5365f8ed25c17849128311deb2c1d189d41a960d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a0351aaa6841651ae83a91c1e0fc9d1facf1d5dc6ec70b2a3fe7a93d34c8902"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51d6a28f6bb4f610f16bde8c61d1c0689e68a836d6a93dc1ae76640b75055e49"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "9a2046c6238bcf6a5f3d0da341722bc7264f7e67341be6ec952a76a11fc82699"
-    sha256 cellar: :any_skip_relocation, sonoma:            "94d20db8cc44487be74a63b654dc634195ecaa6e22cdf99f88764dff4762a9b1"
-    sha256 cellar: :any,                 arm64_linux:       "bfc41a42abdcadf4cb4ed6cdb64354772fb63420f821e2d93ac18ee58482b3d4"
-    sha256 cellar: :any,                 x86_64_linux:      "dce479dfabfba66174890461094174d9b1891c6d5595a927a19bdf2baddd310d"
+    rebuild 1
+    manifest_sha256 "de52e24ab2d5827f24cdec5b8cd729bb7ae83c7ed5b1d7eba0b63effc66dd928"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "35f4b32655d9304e5190e0fd096edbd83873b1eb2c8f413998e0005f47c6f449"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2799dcf72b281c4b558746bf2f0ce5da152690e3746913f92ca90c8396186919"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7e714dd738b825bcd03bdc30ebe1633ce6c45b2ec741743a2b4bea5934371177"
+    sha256 cellar: :any,                 arm64_linux:       "979f640a0f69b1bd12b01419edfcc7cae70d2ffc6312a583f11a597cfbd7aa5a"
+    sha256 cellar: :any,                 x86_64_linux:      "94899bcd157d7a55c17b26eb414bfd968361fa19217e40d8811c138de2bbbf3a"
   end
 
   depends_on "rust" => :build
@@ -26,6 +25,7 @@ class Typical < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/typical.1"
   end
 
   test do

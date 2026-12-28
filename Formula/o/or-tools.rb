@@ -4,7 +4,7 @@ class OrTools < Formula
   url "https://github.com/google/or-tools/archive/refs/tags/v9.15.tar.gz"
   sha256 "6395a00a97ff30af878ee8d7fd5ad0ab1c7844f7219182c6d71acbee1b5f3026"
   license "Apache-2.0"
-  revision 18
+  revision 20
   head "https://github.com/google/or-tools.git", branch: "main"
 
   livecheck do
@@ -13,12 +13,12 @@ class OrTools < Formula
   end
 
   bottle do
-    manifest_sha256 "f7fcaac993dd323e168b6f259c457a5a652f6eb654d4cb4570107076b897b447"
-    sha256 cellar: :any, arm64_golden_gate: "291f74d5a2e54cb5c863e065277fd0c117e8f5f71a0b4a84e00681639bd97aae"
-    sha256 cellar: :any, arm64_tahoe:       "634854046622b0d2e2f0f4703ca8ed23b5bea5e8430a1ba3f89575f06a9b0cf9"
-    sha256 cellar: :any, arm64_sequoia:     "bbf89cb23616f43ac505380157b51fcc84daa29f6c9e2721a39762ae33f2bc49"
-    sha256               arm64_linux:       "31e4d5a3b9c38d8f21fffadd752e45ad50fc56c39c8cd6a4fd06cc254d20a863"
-    sha256               x86_64_linux:      "38b00b503b3319347e93a6132fe0e05e7cd8df1e379e6a7b59436934a7e09726"
+    manifest_sha256 "5915add0a57b7bdd2cdf2262d50dea11b1b2ba9bcd3d4926a7be476d552bd775"
+    sha256 cellar: :any, arm64_golden_gate: "b2903babf5711c5abe1555735c077e14bec96ce24138ae6aa917c6ab3d8929b3"
+    sha256 cellar: :any, arm64_tahoe:       "4b3b8454c023ed076d56d7b98b7903e59c21d80269063f944dd9e04df6da7ead"
+    sha256 cellar: :any, arm64_sequoia:     "6547a2dd4ba9abe6a504b1b730c70b44b61ff2345dd6f93d60f45b8a0d32aefe"
+    sha256               arm64_linux:       "f52d410e5a112f4a360f7682395c058fdfb8ae44fddbf511ef39b39fc6201288"
+    sha256               x86_64_linux:      "b541fdbd4776eb40ac021d78733061b56673a1cabac6453f0058310569813b17"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -46,6 +46,8 @@ class OrTools < Formula
     type :backport
     resolves "https://github.com/google/or-tools/pull/5180"
   end
+
+  deny_network_access!
 
   def install
     args = %w[

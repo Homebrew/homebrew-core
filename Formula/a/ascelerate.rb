@@ -1,16 +1,16 @@
 class Ascelerate < Formula
   desc "Command-line tool for the App Store Connect API"
   homepage "https://ascelerate.dev"
-  url "https://github.com/keremerkan/ascelerate/archive/refs/tags/v0.37.0.tar.gz"
-  sha256 "d92047237d6ce0869553b2a899dd5c4aa30c1acfd00192c6bd42bffa04eae518"
+  url "https://github.com/keremerkan/ascelerate/archive/refs/tags/v0.39.0.tar.gz"
+  sha256 "c0ce2afa5491a82f9e838aa3978bf55a12d5c5c1c61508a6f9428325763f6f0c"
   license "MIT"
   head "https://github.com/keremerkan/ascelerate.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ebfb6af473ca452f8fb4117ae37de4aa0c859df5677068d42f11d349cd8ff6eb"
-    sha256 arm64_golden_gate: "73db3e9dd1835f7f78199c926165b08c39a06caf129905cc26e9aef930978fb7"
-    sha256 arm64_tahoe:       "3e7b19404b57aeb4eb09b67bab577c149716077528beef8a50fe5d947a02e9c7"
-    sha256 arm64_sequoia:     "a9b844aec16468ef2f18dca70d23a61436150fc3ae082401ee2c3bf4b7c15900"
+    manifest_sha256 "78f45ee5f03b1b1c527f8790f344b67c54e53950b32d249f4b453e627b9267e1"
+    sha256 arm64_golden_gate: "79233c2de5be480c54ca97d5d3f3757d05efd1435d6b4c75a46197d80d274740"
+    sha256 arm64_tahoe:       "0625ccf512127f9c8a92d2d0a0022421bd9c041a17541b1c331198034b165c28"
+    sha256 arm64_sequoia:     "76fd42c9af933633752c97958f56be3f5d8da401fd8de4e4c7470d592d42ef82"
   end
 
   depends_on xcode: ["26.0", :build]

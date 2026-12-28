@@ -13,7 +13,7 @@ class Mpg123 < Formula
   end
 
   bottle do
-    manifest_sha256 "d717b868a6aeba3324e677d19987b541e9f0cd2881aed8fa19b03489ddd333b6"
+    manifest_sha256 "f54f46177136d347595f00f5bf267c0aa1f643bd53effbdd5a7087bf6ae7a20a"
     sha256 arm64_golden_gate: "1c6d610706d9fb9f196df992354ca8ac428293a79ce46c4e0f57d983735bf899"
     sha256 arm64_tahoe:       "9f7ef75d41b996af35a01cc5ad83132a4625331d7719531701c8853e82eb5381"
     sha256 arm64_sequoia:     "1321f639d916fffc2475b9f08eaf8b40676032677c23e284e691de6a7fc3fd17"

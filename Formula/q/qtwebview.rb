@@ -16,7 +16,7 @@ class Qtwebview < Formula
   end
 
   bottle do
-    manifest_sha256 "7b5f8881fe85280ef5ebf11cdf849c96c8a635269a34935c2e4596dd429c7c3d"
+    manifest_sha256 "d3e4a373c3b654cacaa72ddf6fd09f70f39756976f8f8d59ea57642d6f61e572"
     sha256 cellar: :any, arm64_golden_gate: "abe3de94afe97a43327ff5f464b656438cfa83ce0469be3c8c036f1f029b0e58"
     sha256 cellar: :any, arm64_tahoe:       "2e970d2e5a47ed3dfb5fb453ace980b83f0668abea31ec0f24740a4c329a2373"
     sha256 cellar: :any, arm64_sequoia:     "23efc7d576d910fb1fd064f53f383b174039f9be850ea3bb26f1da1ac82542c9"

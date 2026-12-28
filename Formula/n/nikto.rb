@@ -13,7 +13,7 @@ class Nikto < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b29d193741d6cf64e322d91d375f34453db57f243aaed21ab0652bceb943deeb"
+    manifest_sha256 "21bb35d9213ae3d6c9dbff0a4fd8bffe51f26cc97134d186ed4e72d0f63f7f9a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c35f535d8885c015724569ceb2757ecb3b175f2d53f65e38aac053c73984c5b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c35f535d8885c015724569ceb2757ecb3b175f2d53f65e38aac053c73984c5b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7c35f535d8885c015724569ceb2757ecb3b175f2d53f65e38aac053c73984c5b"

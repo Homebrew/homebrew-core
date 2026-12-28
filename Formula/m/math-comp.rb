@@ -4,16 +4,16 @@ class MathComp < Formula
   url "https://github.com/math-comp/math-comp/archive/refs/tags/mathcomp-2.6.0.tar.gz"
   sha256 "b2e8c5c93fdc9bb5ed9b8a06d1c028aa0096a45b1f3ac6c6509d7a6500c72253"
   license "CECILL-B"
-  revision 7
+  revision 9
   head "https://github.com/math-comp/math-comp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "57e4b7909e73f7ec9b7cc263e506d7e758bb21a043a92fe00cd0a54244752158"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ce6f458292e23bcd3b7c995f1cbe19e9736b181c383796b8a696ba560b866f8b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6eb62162cfa1da611a4c096d66907dce693e507c3eeabd8657344c2c33855eac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83ec33d33129b9a3c43e5b8a173aa57a8fdbf75f0dcc34dc318ee3642dd058ac"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7c6ad31d1d7740821d5d8228e9b2ee8b9c0afb56375e8db6013d77011bccafaf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bad082f6010367b85a203ca9112ac2a4f0e8387449a3e2daad721caee6a81159"
+    manifest_sha256 "7cc190999593db12c506bddfa1414c3697b8211127238387c7362d528dad2099"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99438d8b96494381028b8dc07501e7170f37762866249be54bf86e2802822476"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f0a34651cdce44e3dcce8ce2a168f5bdd19f7234f842413d29a3af5e191d92d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f3db1f88a869c9c5e97b32cc97a0e439928775c940e3ec2547c69161fad08e9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ec031826caa91ecbb3d56b206cacdda763be943f8790573b991169bf12c613bf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "82cca4bb9f0e8ed65bf2e4ba7fb204c5f854daac2923f21f1b51faae5494f4c8"
   end
 
   depends_on "ocaml" => :build
@@ -22,6 +22,8 @@ class MathComp < Formula
   depends_on "rocq"
   depends_on "rocq-elpi"
   depends_on "rocq-micromega-plugin"
+
+  deny_network_access!
 
   def install
     ENV["OCAMLFIND_CONF"] = formula_opt_libexec("rocq-elpi")/"lib/findlib.conf"

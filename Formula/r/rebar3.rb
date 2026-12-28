@@ -23,6 +23,8 @@ class Rebar3 < Formula
   depends_on "erlang@27" => [:build, :test]
   depends_on "erlang" => :test
 
+  deny_network_access!
+
   def install
     erlang_build_dep = deps("erlang").build.first&.to_formula
     odie "Could not find build-time erlang!" if erlang_build_dep.blank?

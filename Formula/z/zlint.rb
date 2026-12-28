@@ -1,18 +1,18 @@
 class Zlint < Formula
   desc "X.509 Certificate Linter focused on Web PKI standards and requirements"
   homepage "https://zmap.io/"
-  url "https://github.com/zmap/zlint/archive/refs/tags/v3.7.3.tar.gz"
-  sha256 "43509828d64135a47b7cc25e7e45acfa01abcc787669ec2bd86cc423fc822c6b"
+  url "https://github.com/zmap/zlint/archive/refs/tags/v3.7.4.tar.gz"
+  sha256 "5dede61fd8ee0b4a0387528587769f7353f8fd46d45a235af76719e403fcd0a9"
   license "Apache-2.0"
   head "https://github.com/zmap/zlint.git", branch: "master"
 
   bottle do
-    manifest_sha256 "180e0441e25f9e56004fd57bbd7d9adefd18632b3534f81d4e93089ba6f16d36"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "673cc12af5343ae9cc3dd28bb37ba5d0a5c9c463ede07a22ef6fbed225dc8f9d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "673cc12af5343ae9cc3dd28bb37ba5d0a5c9c463ede07a22ef6fbed225dc8f9d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "673cc12af5343ae9cc3dd28bb37ba5d0a5c9c463ede07a22ef6fbed225dc8f9d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "95d04b39ac2ca569a6850af121925c87b74f818a9a7648619a70a4cf5a4cb0e3"
-    sha256 cellar: :any,                 x86_64_linux:      "db085c7c464408a35934f6412460358952bc7933ce8da39b4f1b194eee03b898"
+    manifest_sha256 "97f4742142b4e6872b8b1971dbfd0f0053720293a6b4166bab36ad8e6b2c8958"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ee3c648609f90d9a0afeb9530be6f657645b93a89885c3c8c0c60fa9b3c67866"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee3c648609f90d9a0afeb9530be6f657645b93a89885c3c8c0c60fa9b3c67866"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee3c648609f90d9a0afeb9530be6f657645b93a89885c3c8c0c60fa9b3c67866"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "639ad6f5f7dfaa0ffc249d306de6bda8ac2753268559784cc081103db509510d"
+    sha256 cellar: :any,                 x86_64_linux:      "e42b5f5843532164d0db4332006ef958aeec75cb5e69888f78a7bd3e2ac60358"
   end
 
   depends_on "go" => :build

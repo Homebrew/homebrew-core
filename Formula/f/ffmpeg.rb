@@ -7,6 +7,7 @@ class Ffmpeg < Formula
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
+  revision 1
   compatibility_version 3
   head "https://github.com/FFmpeg/FFmpeg.git", branch: "master"
 
@@ -16,12 +17,12 @@ class Ffmpeg < Formula
   end
 
   bottle do
-    manifest_sha256 "6d6612143ebf78ce6df96f6d2ddfa2c52567cd0ef69f4aae5ef82819071bc39a"
-    sha256 arm64_golden_gate: "5262c83b123fd0651fd8912f11e1105c9504f73ae26552f77e7de79fdb7c0884"
-    sha256 arm64_tahoe:       "a4b1830a5c173d21b3185d885fffdf337857d3eea621d165f3a7e742f8bb6eab"
-    sha256 arm64_sequoia:     "2dfce42f6d657f67f4375e9d3c53acd1f05081728a656956d35557d5e68b2059"
-    sha256 arm64_linux:       "eba2638248d8a508d1d583c97e854da272220f0463ede6f3f07bb26384247985"
-    sha256 x86_64_linux:      "e447f7eab5637b868f10391a0de1d06b84deab26501d2c436b3940442d6b993c"
+    manifest_sha256 "1d4705180f87d1cf546c06f020cd2328d869cbcd9c089d525eded8c1a0a42e0e"
+    sha256 arm64_golden_gate: "c1b6435415eb4c0690f8216681a355f14e23d6dc7a2dcaf3c04d20b8b2e833e8"
+    sha256 arm64_tahoe:       "8e3f538a39ef822eb3e9c916bbb6765084a953eb7f2bdc21381a21de8bd3eef2"
+    sha256 arm64_sequoia:     "ea595af930edd643ed39dc46f0f7bc216268dc3b21a3982405612e7f48ac6566"
+    sha256 arm64_linux:       "6f68a9e17d7a4aa8e18df9724df2f38a8de692975e74016345272ee9f5b7a11c"
+    sha256 x86_64_linux:      "b960dd06c8204d7ec0006a4925f3acbc89841757d52c6d908dd15435b95a54f9"
   end
 
   depends_on "pkgconf" => :build
@@ -86,6 +87,8 @@ class Ffmpeg < Formula
       --enable-libx265
       --enable-openssl
     ]
+    # Avoid opportunistic Vulkan support from headers installed for other formulae
+    args << "--disable-vulkan"
 
     if OS.mac?
       # Needs corefoundation, coremedia, corevideo

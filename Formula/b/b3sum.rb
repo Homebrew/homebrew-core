@@ -10,7 +10,7 @@ class B3sum < Formula
   ]
 
   bottle do
-    manifest_sha256 "c406d219a93939e3c7b3cbe9407e20726bd7c9ef882c59ee53c16d377cf74c29"
+    manifest_sha256 "c6982cf804ea103707621a364e3fcd267b6af5b21ab2d5868b60eefcb22a636d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8965575e479ac407820579eb3fbf76accabef30d8e0eb91cb32d345b24a8ca93"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e376e9a1d2b6ccf6a74bcccacab5d3bac81a0bcae63f50fdb0d95cbfdf9e3a6f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5667c6e6cb5ca6fce3be422f6e007c75b4e4d0c2d35bae717adc5e1a97dc6573"

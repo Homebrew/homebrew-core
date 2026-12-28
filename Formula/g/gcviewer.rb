@@ -11,7 +11,7 @@ class Gcviewer < Formula
   end
 
   bottle do
-    manifest_sha256 "cdfa531fbc6980a716a0158ee3da1aee2c82f8824d6ce9656493e041babaccdc"
+    manifest_sha256 "a5a30e9d17e4871936d89b6f2594982415a10ccd9a87658e659c8aca75548953"
     sha256 cellar: :any_skip_relocation, all: "b9de4dec3e8697881b60484da3b016d93ea54738c69accc151cdfa43e2f30eae"
   end
 

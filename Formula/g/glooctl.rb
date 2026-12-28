@@ -1,8 +1,8 @@
 class Glooctl < Formula
   desc "Envoy-Powered API Gateway"
   homepage "https://docs.solo.io/gloo-edge/main/reference/cli/glooctl/"
-  url "https://github.com/solo-io/gloo/archive/refs/tags/v1.22.10.tar.gz"
-  sha256 "af702898413c0c24f99e389b62fecaa0ef0219f7e9ba2e954c70b0653c0bd3a5"
+  url "https://github.com/solo-io/gloo/archive/refs/tags/v1.22.11.tar.gz"
+  sha256 "86cc193c238c6e208b0ec37cac4ee84e5f2be22f8799739180e01e4fcd145705"
   license "Apache-2.0"
   head "https://github.com/solo-io/gloo.git", branch: "main"
 
@@ -16,12 +16,12 @@ class Glooctl < Formula
   end
 
   bottle do
-    manifest_sha256 "73fe89920bcda43042700b4fdb30d84416e1958f100108a79943d80fa6aecd61"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eac96c250fbbcb7c8fae8607b07f84c39485598a2b87dd8e399ff7d10b7b8366"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c43e532953d3e63e203f89d4eae13cd7ec5c4da7bfa3f76621191a701456502e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c5a60b5bcce2feccf27b429d666b5004d604a180ca6279084b9025531b6f662"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "65476f158f75a09078dc37c7b69316eaa47a54f5e65a3dad5c648086c2180812"
-    sha256 cellar: :any,                 x86_64_linux:      "62b25f36766f0bb948e99ba06172914204b8bc683b56192ba13efc56f501841a"
+    manifest_sha256 "f4cfe07af9fbc63cedced9d41980b47449a9376cb23f6b724fd6ddbe8e83b91a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "56ead759a9e8e5e74144b624738c2b5156dd8636ace17a00795e4678097ceef6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0e6dea3c00f790603edc9aa11683d49e0b98f37c891531fd2d81fa6259f026a0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69add6f923c472cbbbc8c6ef5137559d9755c38c7253101a37c8be719b4a510e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f4b0a1d41c1f931fdbc73db18f897e75ea67293a13c21a06f1e7f29f8cffbd60"
+    sha256 cellar: :any,                 x86_64_linux:      "be0876d63d61a7fbadfd03a472dfbcb19744b1601f390c7ac4f7ac196c6e1f95"
   end
 
   deprecate! date: "2026-12-31", because: :deprecated_upstream

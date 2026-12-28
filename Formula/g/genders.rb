@@ -17,46 +17,48 @@ class Genders < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "40aea1c135f06d71dd735728fd52eb71a4c683188a19b2d53b3d26c9484b6ce3"
-    sha256 cellar: :any,                 arm64_golden_gate: "550247ee2322f4f9b607bfeb3a51faa4c7ba714a6b25834806a25e6204267b14"
-    sha256 cellar: :any,                 arm64_tahoe:       "eba68a608683a6b5b812d8aaa3a59b4836ec5bf50af50a4115fde697a790274e"
-    sha256 cellar: :any,                 arm64_sequoia:     "62f03cd7307b153442bf0354c80db74e9f17b6eb76fc0913e9f58d24d3eca939"
-    sha256 cellar: :any,                 arm64_sonoma:      "378b3b15497a18109d4083be8b58c69926f5aba003335ad6ead80187bcba23fa"
-    sha256 cellar: :any,                 arm64_ventura:     "85ce393a73b4c8102f4337e4fdd14cbe801e003951b92452ae7cacd733c37b0f"
-    sha256 cellar: :any,                 sonoma:            "dc5878427ff5e64542ee04d17fe4cafe426b0aa8de57ce6772d6caefa858eb67"
-    sha256 cellar: :any,                 ventura:           "418c4f1cd65608a9b31203c3fe1351260ab9af1c5e0ed7dc7ad6df40b2f816d4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a2ae24d08bac380a175921c187843271b0248c7a9e37d5d9f2e214636f27bec3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9d4d80a5708b75bb42090098c791379194c9da4fc9cb41a1ff40193b69d0bea3"
+    rebuild 1
+    manifest_sha256 "8b966a4e1558fb5dc430a971fadf22e41ca63232af199980cca830e68ea92b61"
+    sha256 cellar: :any, arm64_golden_gate: "0baec8752137a02d238833ac827ef5f75eee78c0786177c89d57a2cde837a961"
+    sha256 cellar: :any, arm64_tahoe:       "ad68d7f840b0f1e018a785c20f0257fc5afc64105f62383175c9fa8bf66e912d"
+    sha256 cellar: :any, arm64_sequoia:     "3b67771de68bba1905bc070d819c02f479ce1b0762d4e2da5f036ab4263f8691"
+    sha256 cellar: :any, arm64_linux:       "1137b7b18b689dac38a30640fddd89d85556d29c7676e0d20a7b39ce6071a032"
+    sha256 cellar: :any, x86_64_linux:      "4e69fd4cdc4c6af7022aeabd2ecc331b26986cfdd2c04f2ab248ce257d7f6b6a"
   end
+
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15" => [:build, :test]
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
   uses_from_macos "perl" => :build
-  uses_from_macos "python" => :build
-
-  on_linux do
-    depends_on "python-setuptools" => :build
-  end
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
     file "Patches/libtool/configure-big_sur.diff"
+    type :unofficial
   end
 
-  def install
-    ENV["PYTHON"] = which("python3")
+  deny_network_access!
 
+  def install
+    ENV["PYTHON"] = python3
     ENV.append "CXXFLAGS", "-std=c++14"
 
-    args = []
+    args = %w[
+      --without-java-extensions
+      --without-python-extensions
+    ]
+    args << "--with-perl-vendor-arch" if OS.linux?
     # Help old config scripts identify arm64 linux
     args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
-    system "./configure", "--with-java-extensions=no", *args, *std_configure_args
+    system "./configure", *args, *std_configure_args
     system "make", "install"
 
-    # Move man page out of top level mandir on Linux
-    man3.install (prefix/"man/man3").children unless OS.mac?
+    # Handle Python extension separately due to Homebrew's directory layout
+    mv "src/extensions/python/genderssetup.py", "src/extensions/python/setup.py"
+    system python3, "-m", "pip", "install", *std_pip_args, "./src/extensions/python"
   end
 
   test do
@@ -68,5 +70,10 @@ class Genders < Formula
       slc[1-15]            compute
     EOS
     assert_match "0 parse errors discovered", shell_output("#{bin}/nodeattr -f cluster -k 2>&1")
+
+    system python3, "-c", <<~PYTHON
+      from genders import Genders
+      assert ['slci', 'slcj'] == Genders('cluster').getnodes('management')
+    PYTHON
   end
 end

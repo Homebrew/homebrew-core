@@ -1,18 +1,18 @@
 class Ppsspp < Formula
   desc "PlayStation Portable emulator"
   homepage "https://ppsspp.org/"
-  url "https://github.com/hrydgard/ppsspp/releases/download/v2.0/ppsspp-2.0.tar.xz"
-  sha256 "c0950f209c62284e7c2429d8668a42ab0c3d2a65c9402440a76475499d40d2da"
+  url "https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/ppsspp-2.0.2.tar.xz"
+  sha256 "e3d26045861453796908c3319fef7e2ffd55ebe8af269b8dfc903f1206849462"
   license all_of: ["GPL-2.0-or-later", "BSD-3-Clause"]
   head "https://github.com/hrydgard/ppsspp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "43a1ebe8a1a831c5f63d99188fa82e20b3d5ef30c9f42da17f9bd41387f5f90b"
-    sha256 arm64_golden_gate: "a55f75dfb4deaa56a8e90e0a12103b179876a96b422461e1076513835f0a1928"
-    sha256 arm64_tahoe:       "6d2fefa84735e79fedbb67b1b7de8c63ba2a114a4e8641573fdc3f3d06097683"
-    sha256 arm64_sequoia:     "5d2ffb018a1f690704237adc423d466eecfa69852ee0282cb31c9aa533c9d309"
-    sha256 arm64_linux:       "1dd93f825242a51c75c456e9bd8a1189a7f1a74bd1daf3bee43546c2829ad812"
-    sha256 x86_64_linux:      "6f7de927402bdf07e9191a9f2c525e50f58621ab93185f3c326e2f10eb921c43"
+    manifest_sha256 "bb96eedcdb35ec8e61ff0243f2570a6eefe7e36ac8dc030c92f9175034b35d7a"
+    sha256 arm64_golden_gate: "1f6d35227e2ede99dc283545718f82dc632a2cbeb948099f9e19cbb9e6fafabe"
+    sha256 arm64_tahoe:       "c93bc9d7c6788626daaa80b396a2e2b7fc1c18196ee5cfa7ac979c632e7fdae1"
+    sha256 arm64_sequoia:     "bf7e5f10b963883c53109a9aad33f962bdccec845116736c919ecca83c152052"
+    sha256 arm64_linux:       "f7aa114c1acfbc3749d95b57cfb95011c419caffeb6ad127947f6292b7ee7da8"
+    sha256 x86_64_linux:      "5f1eb9dc5ea7228c5303d93a7f70fda6c0f2ca81b5cadcb1266f0d5469c65068"
   end
 
   depends_on "cmake" => :build
@@ -46,6 +46,9 @@ class Ppsspp < Formula
   def install
     # Avoid bundled libpng on macOS
     inreplace "CMakeLists.txt", "set(USE_SYSTEM_LIBPNG OFF)", "set(USE_SYSTEM_LIBPNG ON)"
+
+    # Xcode 26 `actool` crashes on macOS 15 when compiling the macOS 26 Icon Composer app icon
+    inreplace "CMakeLists.txt", "CMAKE_MATCH_1 GREATER_EQUAL 26", "FALSE" if OS.mac? && MacOS.version < :tahoe
 
     # Remove prebuilt SDL. We add an empty directory so build doesn't fail
     rm_r "SDL/macOS"

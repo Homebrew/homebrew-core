@@ -2,6 +2,7 @@ class Tmpwatch < Formula
   desc "Find and remove files not accessed in a specified time"
   homepage "https://pagure.io/tmpwatch"
   url "https://releases.pagure.org/tmpwatch/tmpwatch-2.11.tar.bz2"
+  mirror "https://src.fedoraproject.org/repo/pkgs/tmpwatch/tmpwatch-2.11.tar.bz2/9ea7e169296eb1196b80fe05bba1cbd0/tmpwatch-2.11.tar.bz2"
   sha256 "93168112b2515bc4c7117e8113b8d91e06b79550d2194d62a0c174fe6c2aa8d4"
   license "GPL-2.0-only"
   head "https://pagure.io/tmpwatch.git", branch: "master"
@@ -16,7 +17,7 @@ class Tmpwatch < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "167d3739e5e4ebd5b1418c50b4533e8dcc4b88dcf763bbf159a58345741bc5aa"
+    manifest_sha256 "6ff9528e7b5ccfef9f614da4ac710dde782fc29edd87371f0df2ba640a69a218"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "181be67fbd409b3e3ba297e1ac286da60b00edba99c1d647f55c89b3bd64dbce"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60ee1cc81b639e95ae3d7dd8ec82c30aca2f4ee7ad84a94bfec4e2ebcb1e184c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "593b95beea81c8d5c890fd6bba09e14033619d8d7cdd7de4fe3d703040cbdd72"
@@ -35,6 +36,8 @@ class Tmpwatch < Formula
   # `pagure.io` became read-only, release tarball is no longer available
   deprecate! date: "2026-11-24", because: :repo_archived
   disable! date: "2027-11-24", because: :repo_archived
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-dependency-tracking",

@@ -7,7 +7,7 @@ class BashSnippets < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "330a02aced97f82c7331b6df246556de29a0e8f974082e77dbfd7ee651daf520"
+    manifest_sha256 "d8b495a367a2d421d84d89b0a6c5e69f87496cad26c8bd2ce0768cfa6ec2882e"
     sha256 cellar: :any_skip_relocation, all: "d22507e71365355dc20eba3747a10f575f80ff3dc86103d1a2f9be08a08932d9"
   end
 

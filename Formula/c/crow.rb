@@ -12,7 +12,7 @@ class Crow < Formula
   end
 
   bottle do
-    manifest_sha256 "fc31a9673a2027a14738c1670c762bb229627fbf3dfe7ef8eab6abea5641c5cf"
+    manifest_sha256 "caf02fc4ec04d54c8165facf9671fff6f53f3c14da5077daed7b050ff2024189"
     sha256 cellar: :any_skip_relocation, all: "ff555a0376db9bf4a757267a399d54936323076a05e91c99a21948d3ec4819bb"
   end
 

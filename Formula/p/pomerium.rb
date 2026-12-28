@@ -1,18 +1,18 @@
 class Pomerium < Formula
   desc "Identity and context-aware access proxy"
   homepage "https://www.pomerium.com"
-  url "https://github.com/pomerium/pomerium/archive/refs/tags/v0.34.2.tar.gz"
-  sha256 "2caaad01731db0cc2469306ced1467dd7fd5b75c7bac77cebc1623d4bf27c80b"
+  url "https://github.com/pomerium/pomerium/archive/refs/tags/v0.34.4.tar.gz"
+  sha256 "e80670992cce6a31403aeaa94a3cbf39258e2a56763e10ed12ebd14c0c5f67d4"
   license "Apache-2.0"
   head "https://github.com/pomerium/pomerium.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ccea19752655840ce4c1fdc23869828232e78aba7ed1ccda099235c6479e8433"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b32b32b626331f8edc1a3d9989dd0c8fa4b6466d087ec59082fe47a06b2b162c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1cae41a35eabf5b24f3137b33ea8930b2d07657632fdc185a7cf4ee3f92105fe"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b55e77a8a3590bebbcdecef4f51ebdf25564add3e7271493256488e765234d32"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7f487271c12b2029fe0d73218cbd91278cbd2528eea75c5729d3a8e156a56e6a"
-    sha256 cellar: :any,                 x86_64_linux:      "38831ae1e23cac260c61ce780fc79a3d1aada0cf3a3747c895e6ed29952ea88c"
+    manifest_sha256 "49291d1108c7db2e48ff8a20eaf977cf5b4363147646cd596cbf91e9d9187f2c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e38683f5f19442699553bb7227dd364165ad59af7c9755db68f0f00e837e5354"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "508506d1c74f3479c6e13bdfd21ff5142b557a98d825e285a140431eb4c05b5a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5001a558fa26c2a94e67b655a6fba7fa803165a7a2d9d7e5d2b8e19353df17a8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1c2531b55aaeb681da7845261b01e9c1477c13a16d9f4680c8d48ad474fc8725"
+    sha256 cellar: :any,                 x86_64_linux:      "1b6a5abaa96825bf5a158adb92ba8786bd29b378d232509577c138e57e5aa5a0"
   end
 
   depends_on "go" => :build

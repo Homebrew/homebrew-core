@@ -7,7 +7,7 @@ class Checkpwn < Formula
   head "https://github.com/brycx/checkpwn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "271ff7bac59fa957b43723215a6d6c5be5823d831d948d09c35673da8cf9b35a"
+    manifest_sha256 "5ee93987e270301db8c01a7c0a833e73cdcac6291d78ab75c105917acd4f945c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3bcffcb46396526499677515dc7d7de1c76ec7612f8c031c4f4c73acf668ff96"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db00354c907dae8adb8e44f6ecfc7a0cfd161a02955fb88ddab72ee71c5a0b1b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03aa4b28a66b2c9868f5f93c861af8e687fdee26b5d466a198fbbf63f0772901"

@@ -2,22 +2,23 @@ class Fceux < Formula
   desc "All-in-one NES/Famicom Emulator"
   homepage "https://fceux.com/"
   url "https://github.com/TASEmulators/fceux.git",
-      tag:      "v2.8.0",
-      revision: "c40fcf6319cf5e03cf39e4295e553045e695c22c"
+      tag:      "v2.8.1",
+      revision: "96a1db9b98e553a8514a1d63c1bcf8ae8bb7c1e8"
   license all_of: [
     "GPL-2.0-or-later",
     "LGPL-2.1-or-later", # src/drivers/common/{hq2x.cpp,nes_ntsc*}
     "MIT", # src/emufile*, src/drivers/Qt/TasEditor/, src/lua/
   ]
+  revision 1
   head "https://github.com/TASEmulators/fceux.git", branch: "master"
 
   bottle do
-    manifest_sha256 "13f8cbaa650c22f8ef211bb9b204f04c65ae8d8748e8cf01b6be3a6eed3a92d1"
-    sha256 cellar: :any, arm64_golden_gate: "0996d2c8e778f922805d6a9523ef2cd7914cfce2b9eb152b7577e441b557980d"
-    sha256 cellar: :any, arm64_tahoe:       "fe1cad4f405b6926036b14fff49cb0e0af5ff64f615bec52ac6c47515c8fc387"
-    sha256 cellar: :any, arm64_sequoia:     "96553c4094173385986e18442268f46d4e553cda2e19d3a5dd4e6a6252fd919b"
-    sha256 cellar: :any, arm64_linux:       "c4cc973354856b52c38b82fb7d43602332bf464269ae4fc949d5cf336e6b5977"
-    sha256 cellar: :any, x86_64_linux:      "665a2064531c53ee16d24ea5526b41c6983512e8603d44034fddc0cd641cc802"
+    manifest_sha256 "1d4f18f6759b32eef9bf4b7a59f6108e1beb1aee31cdd059ad3a62ae398d0c99"
+    sha256 cellar: :any, arm64_golden_gate: "3300d1a04a07a662199cdee5adc4c2d94eea0a1be6045a5d6ed671db7b66fec6"
+    sha256 cellar: :any, arm64_tahoe:       "6a88a953f2561489dba9b2d2f111733d7324267001cc5dedcf02d167402414c7"
+    sha256 cellar: :any, arm64_sequoia:     "d0fae9fd6741620f1a0763bc6beef4a1fb75cf74d31ace6c020e951ab401d581"
+    sha256               arm64_linux:       "f703177a02dc97f888e3f27325e159fc0f0e011f41a077c3151a94783411d204"
+    sha256               x86_64_linux:      "d181ac15435de3daf2ae7a8fc72241260688af39a0e74d36b953bd3dbbfd4160"
   end
 
   depends_on "cmake" => :build
@@ -36,6 +37,10 @@ class Fceux < Formula
     depends_on "mesa-glu"
     depends_on "zlib-ng-compat"
   end
+
+  # x265 4.4 `PicStruct` enumerators clash with x264's `pic_struct_e`
+  # Issue ref: https://github.com/Multicorewareinc/x265/issues/1082
+  patch :DATA
 
   deny_network_access!
 
@@ -62,3 +67,26 @@ class Fceux < Formula
     system bin/"fceux", "--help"
   end
 end
+
+__END__
+--- a/src/drivers/Qt/AviRecord.cpp
++++ b/src/drivers/Qt/AviRecord.cpp
+@@ -52,7 +52,18 @@
+ #include "x264.h"
+ #endif
+ #ifdef _USE_X265
++// x265 4.4 PicStruct enumerators clash with x264.h pic_struct_e
++#define PIC_STRUCT_AUTO x265_PIC_STRUCT_AUTO
++#define PIC_STRUCT_TOP_BOTTOM x265_PIC_STRUCT_TOP_BOTTOM
++#define PIC_STRUCT_BOTTOM_TOP x265_PIC_STRUCT_BOTTOM_TOP
++#define PIC_STRUCT_TOP_BOTTOM_TOP x265_PIC_STRUCT_TOP_BOTTOM_TOP
++#define PIC_STRUCT_BOTTOM_TOP_BOTTOM x265_PIC_STRUCT_BOTTOM_TOP_BOTTOM
+ #include "x265.h"
++#undef PIC_STRUCT_AUTO
++#undef PIC_STRUCT_TOP_BOTTOM
++#undef PIC_STRUCT_BOTTOM_TOP
++#undef PIC_STRUCT_TOP_BOTTOM_TOP
++#undef PIC_STRUCT_BOTTOM_TOP_BOTTOM
+ #endif
+ #ifdef _USE_LIBAV
+ #ifdef __cplusplus

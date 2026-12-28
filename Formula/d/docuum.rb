@@ -1,17 +1,18 @@
 class Docuum < Formula
   desc "Perform least recently used (LRU) eviction of Docker images"
   homepage "https://github.com/stepchowfun/docuum"
-  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.4.tar.gz"
-  sha256 "3d91d8cc0947a802ba22b0196cf48f857a010daf7b434c376a81e2acb47db187"
+  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.5.tar.gz"
+  sha256 "4d63e74d5e1ca1c0c8a8b74d8e653368f7cc037007ce1299dd4a3242267aa479"
   license "MIT"
 
   bottle do
-    manifest_sha256 "46c1c9fb28186111eb264815f5ca1817112edd946fa617709a5cc998c994dd6b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5d5b9b207d95ae4bcc0b56f21b412a397f943d89ed3ce3134ca344b3ca5a7906"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a870043eeb6d51232d19f62dbed79f6d99d43b067f6a001475cd912029061f5e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba3e6a153bd81bb0ac15041d119247eaa7b2a85670a85cc632374f58427ba799"
-    sha256 cellar: :any,                 arm64_linux:       "9f2978a407ad51029e7efdce9cfcc3c980391e895872610eab65ab14753373dc"
-    sha256 cellar: :any,                 x86_64_linux:      "af6f32a60e0661feff9cc0c0f47a816c32fd49295a5be938690c1321b824e1bd"
+    rebuild 1
+    manifest_sha256 "2673beff82be276f82010216b0bbb177d7825bd52239b84f049cd41ce746bbf8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30fbb232fcb0a051ee8fb0c97640fd64df220ba32f0bc367d39eb8fb8b94a9fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50115aff27fe7c06e33770e38dc1c05b18b0d491e38579bc7de3de92ef76a345"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e22b394e58933a2b5bc053b65bca23fb5d491239dca5f65f70bcf0bcb98b5b1e"
+    sha256 cellar: :any,                 arm64_linux:       "7e784600c24866efe65705acc33e8319ff20a338e28cba2d93d6ee4b500f6daf"
+    sha256 cellar: :any,                 x86_64_linux:      "3f8b23261bb869e84960394f53981a4f653a8351590f98af6beb4316a58b7b49"
   end
 
   depends_on "rust" => :build
@@ -24,6 +25,7 @@ class Docuum < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/docuum.1"
   end
 
   # https://github.com/stepchowfun/docuum#configuring-your-operating-system-to-run-the-binary-as-a-daemon

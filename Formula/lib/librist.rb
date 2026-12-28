@@ -2,7 +2,7 @@ class Librist < Formula
   desc "Reliable Internet Stream Transport (RIST)"
   homepage "https://code.videolan.org/rist/"
   url "https://code.videolan.org/rist/librist/-/archive/v0.2.21/librist-v0.2.21.tar.gz"
-  sha256 "d91bb46e22f28bbb4ba92a3c7b75f045ce4da5cebb1a4d16efa8439c09adf790"
+  sha256 "5c0f9f9327c0947eedd965016f9c4987cdf96e621153c74da38d8dc40c65deb2"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://code.videolan.org/rist/librist.git", branch: "master"
@@ -13,12 +13,13 @@ class Librist < Formula
   end
 
   bottle do
-    manifest_sha256 "73ed90f901020ae5917e26826f7b2c049106211d0545d188cd8392eb5b42b0b0"
-    sha256 cellar: :any, arm64_golden_gate: "e9764a02c4cbb6977dc0c4812694b463c1e627cdac5ea340d4c409cea3c40b67"
-    sha256 cellar: :any, arm64_tahoe:       "841424150ad66b41cbd3dc00bc2651fd82a30059e56b58691a3dfa0df1180167"
-    sha256 cellar: :any, arm64_sequoia:     "81b5dbb422327d14f6bd0d876f381a29754dc94af8af9a3c5ad058060532070a"
-    sha256 cellar: :any, arm64_linux:       "722f4c9fb68efb69a615447f16cecedfde4e092be147a66e78b4398933472bdf"
-    sha256 cellar: :any, x86_64_linux:      "7a0d359cda75a99010a4bbfeb68314cb4dceae9cd40f2d1dd668412bbca0f65e"
+    rebuild 1
+    manifest_sha256 "e6cdb2b8c9fecb1d3b6f2470dcc86fb96e8e4c8ba91399c3b59667650dc7c8cc"
+    sha256 cellar: :any, arm64_golden_gate: "a8ca7d0149cc68244f055ac4c1dfd1c863b977c8cbdf2c7c2c80354c4999e729"
+    sha256 cellar: :any, arm64_tahoe:       "71822ba19ee993fb9be48a8ad0ee6686df5228703a8eb317a7d03c6bcb6e11f4"
+    sha256 cellar: :any, arm64_sequoia:     "108dce6f596f4b4bfbce1df6172e057d58d39b75ecced14403ffd97defcb65b6"
+    sha256 cellar: :any, arm64_linux:       "e8a0209c9d77e0db0b58e968272c66618e60e996a229488d42e202225b267b08"
+    sha256 cellar: :any, x86_64_linux:      "354ca0d1ccffeb37eb3fbd1883d479168e1e3974ed1dd7c322f4e7aad9c27ebd"
   end
 
   depends_on "meson" => :build
@@ -30,11 +31,6 @@ class Librist < Formula
   depends_on "libmicrohttpd"
   depends_on "lz4"
   depends_on "nettle"
-
-  patch do
-    file "Patches/librist/fix-no-mbedtls-configuration.patch"
-    type :unofficial
-  end
 
   deny_network_access!
 

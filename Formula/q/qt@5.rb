@@ -14,7 +14,7 @@ class QtAT5 < Formula
   end
 
   bottle do
-    manifest_sha256 "886e1c56767cb79b443a3f8fa5371b536ceb7b7ecf6ce7b23d8cd7706c40ce55"
+    manifest_sha256 "e5f86afd62f5e1745f83600dbec55dd7613a7e4e4ab10508367bac729ebb57b6"
     sha256 cellar: :any,                 arm64_golden_gate: "56ed6fe1d7e2911537eb1b2c1cdacb7e102c1f2c020d9b77242f49672fd056b6"
     sha256 cellar: :any,                 arm64_tahoe:       "649b3d8494ceb7a957a2806451b7fc6661ea2a9fbbdd63e1174a853b4f932226"
     sha256 cellar: :any,                 arm64_sequoia:     "f9981c2cffae3a70a3e9c09e2b581c74566a2dd9294c6dee6e01ff6facf7935f"
@@ -64,6 +64,7 @@ class QtAT5 < Formula
   on_linux do
     depends_on "at-spi2-core" => :build
     depends_on "libxext" => :build
+    depends_on "openssl@3" => :build
     depends_on "alsa-lib"
     depends_on "dbus" => :no_linkage
     depends_on "double-conversion"
@@ -159,6 +160,8 @@ class QtAT5 < Formula
     resolves "https://github.com/mapbox/mapbox-gl-native/pull/16669"
   end
 
+  deny_network_access!
+
   def install
     # Remove QtWebEngine. It has a copy of Chromium with unfixed vulnerabilities,
     # requires dozens of patches to build and is becoming more unmaintainable.
@@ -213,6 +216,9 @@ class QtAT5 < Formula
         -system-doubleconversion
         -system-harfbuzz
       ]
+
+      openssl = dep("openssl")
+      args << "OPENSSL_PREFIX=#{openssl.opt_prefix}"
     end
 
     # Work around Clang failure in bundled Boost and V8:

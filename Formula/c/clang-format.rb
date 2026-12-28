@@ -1,8 +1,8 @@
 class ClangFormat < Formula
   desc "Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript"
   homepage "https://clang.llvm.org/docs/ClangFormat.html"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
-  sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+  sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
   version_scheme 1
@@ -15,12 +15,12 @@ class ClangFormat < Formula
   end
 
   bottle do
-    manifest_sha256 "a5e1231562eb4573df5ec5a8aadba8e9f7e3e0d34dcc58ce4f32a0377e1f6b25"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89613fa9e758bd544f16b2bb79b7520bf51eac5fc27c8f48e0ed3349fe89b31a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c5c0fe4d62df71721c82443a4fadea2a68196af8d11e613fecfc8ecac2b5341"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d912b4c57817fe2f0829193b6c3d97cb9b84db804b155ca39d91b185c733f0ea"
-    sha256 cellar: :any,                 arm64_linux:       "7de4d69fcaa55b09486a3ef401441f5f8827036c2e7685e2c3f17c583e5bfd60"
-    sha256 cellar: :any,                 x86_64_linux:      "c5b19e73f21c5e8995c8b02ec54554d0f87aa3d0e553672557cc4903f52ba3e6"
+    manifest_sha256 "89dfc5b434693335216d9b1e1834f5fe9bb87f064f87ed9b2866710cd230db3d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "653207b4c81b754e41f4960b86f7bf9e7fb57e2b00f8393a3264d5c4b007bae5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a208e4eb10b8893546d93bd3521616c4e10f333062e3f3a3043cf09a7806bdc1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8917098a9da3ff92e857334b58bb684b3abff94c0c75a58a9588d255b9d70e2f"
+    sha256 cellar: :any,                 arm64_linux:       "734723b4265a8cfe2ce8b35fb9722bfed3508ae86c4d0f73ddcda7802ddf663b"
+    sha256 cellar: :any,                 x86_64_linux:      "06d3408ad68e28a64de9395b198c72358c4bc15db087fa1229439110d67d24f6"
   end
 
   depends_on "cmake" => :build

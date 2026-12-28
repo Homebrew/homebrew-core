@@ -8,7 +8,7 @@ class PythonPackaging < Formula
   license any_of: ["Apache-2.0", "BSD-2-Clause"]
 
   bottle do
-    manifest_sha256 "2c7823c6c60dcc51884f19c43665650f7999782bd84538acd945d7817b8573b7"
+    manifest_sha256 "287ce66d3864bc8e15fdd3205ef909b725c76fdc91712b570ba742b154d282e0"
     sha256 cellar: :any_skip_relocation, all: "9ee62437879827ffd8db0f4da03f8d16afa4433e748f9016d6ba56de9b9dfe23"
   end
 

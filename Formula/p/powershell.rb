@@ -5,6 +5,7 @@ class Powershell < Formula
       tag:      "v7.7.1",
       revision: "abbce1456961d285e94183bc2e0a243a5cf3fa79"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
@@ -12,17 +13,29 @@ class Powershell < Formula
   end
 
   bottle do
-    manifest_sha256 "920e058766608b5bb5b4958ff6eeef996f5c278f54c35e64f499a22996db1148"
-    sha256 cellar: :any, arm64_golden_gate: "852c08d0d8156d9c800b2114c24cb0c83944b0918a560a0b04e4b2791d5367b6"
-    sha256 cellar: :any, arm64_tahoe:       "e47fbe82973dfc1a0c54b927ac9376280c3f563c2b6f4f9e183cedec419bc688"
-    sha256 cellar: :any, arm64_sequoia:     "dad0a09c431f2fdc6d8ae0f511aec8b0a0660b5caa14049af455b7dc7d260ed3"
-    sha256 cellar: :any, arm64_linux:       "25b869be7b40eb8d5ccf489845d0f4c6d714a89232985aa5d0c55b65bec4e867"
-    sha256 cellar: :any, x86_64_linux:      "6e7602908e52296af1b4881fcbe849494510cb14a64e18f01d55a27ed9a0e09f"
+    manifest_sha256 "8847325d779961740164f7f09e6f3278d436429ba0813a5a729604602e1a6a07"
+    sha256 cellar: :any, arm64_golden_gate: "5caccffbf2d6785744c9a76387ca0b373fb7394edda998a79ab44bbde05bfed7"
+    sha256 cellar: :any, arm64_tahoe:       "64efa35ef7434c3c599a7581a24e89c7ef26b14ba5902e58c0053a768ad71905"
+    sha256 cellar: :any, arm64_sequoia:     "58a66106f51913cccf46233684ceb7dcecdbacf96bfe5e37b45a7eb8abb81a2e"
+    sha256 cellar: :any, arm64_linux:       "8f256be6dc79cec2f678a05fe9c9a6c411f9210c256ce591ad896acb9e0f83d3"
+    sha256 cellar: :any, x86_64_linux:      "393943dc4fb536a25c3da16d04b616d887b691f8db4c6e2ddbac9bdfcd899e22"
   end
 
   depends_on "dotnet"
 
-  def install
+  # Fix build: `dotnet restore` fails with NU1902 because NuGet flags
+  # System.Net.Http.WinHttpHandler 11.0.0. Backport the 11.0.1 bump from
+  # https://github.com/PowerShell/PowerShell/commit/7875353be05ac2f6538c0283b017a6e801cb7e6f
+  # Remove in v7.7.2: https://github.com/PowerShell/PowerShell/issues/28637
+  # No `resolves` because GHSA-8965-ccpx-x224 only affects Windows.
+  patch do
+    file "Patches/powershell/GHSA-8965-ccpx-x224.patch"
+    type :backport
+  end
+
+  deny_network_access!
+
+  def fetch
     dotnet = dep("dotnet").to_formula
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
     ENV["DOTNET_CLI_HOME"] = buildpath
@@ -31,7 +44,6 @@ class Powershell < Formula
     ENV["DOTNET_ROOT"] = dotnet.opt_libexec
     inreplace "global.json", /"version": "\d.*"/, "\"version\": \"#{dotnet.version}\""
 
-    target_framework = "net#{dotnet.version.major_minor}"
     dotnet_sources = [
       "--source", "https://api.nuget.org/v3/index.json"
     ]
@@ -42,13 +54,37 @@ class Powershell < Formula
       --nologo
       --property:WarningsNotAsErrors=NU1903
     ]
-    dotnet_publish_flags = %W[
+
+    system "dotnet", "restore", "PowerShell.sln", *dotnet_restore_flags, *dotnet_sources
+    %w[
+      src/ResGen/ResGen.csproj
+      src/TypeCatalogGen/TypeCatalogGen.csproj
+      src/powershell-unix/powershell-unix.csproj
+      src/Modules/PSGalleryModules.csproj
+    ].each do |project|
+      system "dotnet", "restore", project, *dotnet_restore_flags
+    end
+  end
+
+  def install
+    dotnet = dep("dotnet").to_formula
+    ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
+    ENV["DOTNET_CLI_HOME"] = buildpath
+    ENV["XDG_RUNTIME_DIR"] = buildpath
+    ENV["NUGET_PACKAGES"] = buildpath/".nuget/packages"
+    ENV["DOTNET_ROOT"] = dotnet.opt_libexec
+
+    target_framework = "net#{dotnet.version.major_minor}"
+    dotnet_flags = %W[
+      --configuration Release
+      --framework #{target_framework}
+      --no-restore
+    ]
+    dotnet_publish_flags = dotnet_flags + %W[
       --disable-build-servers
       --nologo
-      -c Release
       --no-self-contained
       --use-current-runtime
-      -f #{target_framework}
       --property:PublishReadyToRun=false
       --property:GenerateFullPaths=true
       --property:ErrorOnDuplicatePublishOutputFiles=false
@@ -56,15 +92,10 @@ class Powershell < Formula
       --property:ReleaseTag=#{version}
       --property:WarningsNotAsErrors=NU1903
     ]
-    dotnet_run_flags = %W[
-      --framework #{target_framework}
-      -c Release
-    ]
-    system "dotnet", "restore", "PowerShell.sln", *dotnet_restore_flags, *dotnet_sources
 
     cd "src/ResGen" do
       # Adding framework option to force out version
-      system "dotnet", "run", *dotnet_run_flags
+      system "dotnet", "run", *dotnet_flags
     end
 
     # Build the dummy project https://github.com/PowerShell/PowerShell/blob/v7.5.4/build.psm1#L2572-L2589
@@ -93,7 +124,7 @@ class Powershell < Formula
            "src/Microsoft.PowerShell.SDK/Microsoft.PowerShell.SDK.csproj", *dotnet_msbuild_flags
 
     cd "src/TypeCatalogGen" do
-      system "dotnet", "run", *dotnet_run_flags,
+      system "dotnet", "run", *dotnet_flags,
              "../System.Management.Automation/CoreCLR/CorePsTypeCatalog.cs", inc_file
     end
 

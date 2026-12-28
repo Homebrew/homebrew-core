@@ -1,18 +1,18 @@
 class AlloydbAuthProxy < Formula
   desc "Utility for connecting securely to your AlloyDB instances"
   homepage "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy"
-  url "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "2efd44c227a0a725cc2f38de129c8a82bb4c88d5f61bdc1250650aab56e253ff"
+  url "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "8f5c99a79d1221ab84778193c74a977266fcbe3d8a78a01cbdbc928d645b93cc"
   license "Apache-2.0"
   head "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "633bdac526acb8a827e158cefaa4d24b67307eb1b79e9dc9be4e6e13cfbad5b6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af190350baf6bf3c552a86020e48585f5b99f71445e17f585915814c996c78b9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2417467ba4897d429e92cb63f928b0aa169320de07ff0021f182a63f0c87fe5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b94fd6ba178082c4716d1fbb037a2cefcdc132ea322f24d65edc845adce7f8e8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b70ee16622ee6393bb9cb53736da545bb2c7b2a70e0cead8978adae646d478a6"
-    sha256 cellar: :any,                 x86_64_linux:      "61725cd130627d97b0279d2e0b5a467611f5e8f40c3511469da7a6ae2a4bed9d"
+    manifest_sha256 "ea8026f69c25c4422b0d1e7883520724d171190c403ff038feae8c5d5a6f70e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2e088ffaa1866d7a6670272f97dba59440e212c409b5cfd72b4c31d44efce50"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "da446d466c09c2ef71c0729237dca27977df438dcc04a99e6e6ba9c541de252f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5354da2c0ebb724cded1653b281dbfd11846ba8f19cc8a5d68edfc668b36999a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d7a4c641dd98d7318ac8b57a56bb11e87429fa25fbc30786e70b018d9fded321"
+    sha256 cellar: :any,                 x86_64_linux:      "8676a0b7689e6cc2f4cca426d72c85e0858b2dfc4558189834e371038eede611"
   end
 
   depends_on "go" => :build

@@ -1,8 +1,8 @@
 class Hledger < Formula
   desc "Easy plain text accounting with command-line, terminal and web UIs"
   homepage "https://hledger.org/"
-  url "https://github.com/simonmichael/hledger/archive/refs/tags/2.0.tar.gz"
-  sha256 "577fd10ed72edc9bef94b4f4beb4ea636fd7c8a8f002b2d655d542b7ce662d78"
+  url "https://github.com/simonmichael/hledger/archive/refs/tags/2.0.2.tar.gz"
+  sha256 "1ac57e2fc3c9600d74362ad5d9ebbdc9f8123a83414f32124869a0b9f74c2f01"
   license "GPL-3.0-or-later"
   head "https://github.com/simonmichael/hledger.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Hledger < Formula
   end
 
   bottle do
-    manifest_sha256 "be22e4f488b604cf9003359ca5d21261487a83b6f5f49981114fe3c3b97ba26e"
-    sha256 cellar: :any, arm64_golden_gate: "f634fe3302226778a81a93978a05c11f7db13013bd309b0f211c326bd0e8e1f5"
-    sha256 cellar: :any, arm64_tahoe:       "53f6f194fa805b44555b79c157f4fd2d9b6873589d512a1fc95368f9b2cd80cf"
-    sha256 cellar: :any, arm64_sequoia:     "07cfa78e58272b07664bb6997c2eba05a14ccb0dd993b488df45ea18835401d2"
-    sha256 cellar: :any, arm64_linux:       "e5a160d05aa710fdf9674f66ff79f68a1339246c7e717cf66af821ce027f7de2"
-    sha256 cellar: :any, x86_64_linux:      "75709d9573919735f14b35583ef3b9f0f5796c245ba2f06fc5cdfded8307f9df"
+    manifest_sha256 "4323ba22f1fb0847d9cc3c221dea314e7e3f1dc8f5991524304447c55c61529e"
+    sha256 cellar: :any, arm64_golden_gate: "ba3ad0462e19163264ec1010700780caf37f2a42c4f5d6cbaaed117a7cb11d62"
+    sha256 cellar: :any, arm64_tahoe:       "ea47c10d8e238e89447ee0e1341952f8ddfda6247cbe24edfac1064287d440c2"
+    sha256 cellar: :any, arm64_sequoia:     "d95c27e6766cb690e29babb8a6b53234adb37029012d416fe1b32adb888d6722"
+    sha256 cellar: :any, arm64_linux:       "816820a47a7e55393e502257ed9d4ae95180f69b810b3aaa73c318a405ffb01b"
+    sha256 cellar: :any, x86_64_linux:      "943803dda3732012a2e2469bf90b796564370fab61dd30a95175503486cffa98"
   end
 
   depends_on "ghc" => :build
@@ -35,6 +35,10 @@ class Hledger < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Trying to fetch packages with `stack build --dry-run --prefetch` fails
+  # Issue ref: https://github.com/commercialhaskell/stack/issues/5435
+  allow_network_access! :build
 
   def install
     args = %W[

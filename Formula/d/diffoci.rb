@@ -7,7 +7,7 @@ class Diffoci < Formula
   head "https://github.com/reproducible-containers/diffoci.git", branch: "master"
 
   bottle do
-    manifest_sha256 "042c2759c00bf44325bb0dadc138a7d847913a77b7147ab3f5c1fe88da98305d"
+    manifest_sha256 "9142d7571ebdb7b9f307e5139a9c4bb21887d8b062ea0937cdf86eb9e073b019"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db68952c74ec104fd89124f41245140d79d8a867717edc4bf8f75417259317f9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db68952c74ec104fd89124f41245140d79d8a867717edc4bf8f75417259317f9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db68952c74ec104fd89124f41245140d79d8a867717edc4bf8f75417259317f9"

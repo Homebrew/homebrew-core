@@ -11,7 +11,7 @@ class Aravis < Formula
   end
 
   bottle do
-    manifest_sha256 "378b127348b0dda26a835ad15e589419a112d26fd85d6e7580ad0c79e58f4e81"
+    manifest_sha256 "6f026451074b41e1e7c367dab033eadc14f8bc6b3405339b173b990ef96686ed"
     sha256 arm64_golden_gate: "32d05ebf43e0a79d09f121c0a7ade9e99e237c363fac70ef3e9b1d04492784b6"
     sha256 arm64_tahoe:       "e754299ca0333c6eabfcf76fa59d666c6473ce345b8635818b8c78b499738e2d"
     sha256 arm64_sequoia:     "4d3a32a6bb474dee4948c3df3a5afe4ac59d74131c7a756e9d578d809fc15baf"

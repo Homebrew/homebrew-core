@@ -1,18 +1,19 @@
 class Tfsort < Formula
   desc "CLI to sort Terraform variables and outputs"
   homepage "https://github.com/AlexNabokikh/tfsort"
-  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "12c906578e0d8ab7f59ca923378df7393062a885152b5628fe4690520c0befb1"
+  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "5fd632978f4e13c7841fbef7f46bd8122daee8897aca8080bc36f73331ddbba4"
   license "Apache-2.0"
   head "https://github.com/AlexNabokikh/tfsort.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d6ad3f8410bb79b23e0d2e6cae0b41ca1b0af124985b0e0ab34cb005aef9d819"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f04fbc42020b1a078a665538e6f036b240e019bf1855ca9c2180eee48964a835"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f04fbc42020b1a078a665538e6f036b240e019bf1855ca9c2180eee48964a835"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f04fbc42020b1a078a665538e6f036b240e019bf1855ca9c2180eee48964a835"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "42d6954cf06984041121ff91cc26fcec9ded410c5666272da5c8f543582c96c9"
-    sha256 cellar: :any,                 x86_64_linux:      "0e99a39397e044f21a0bfeaf2a9cef9afc1247a02b02ee8036023e76a817eccb"
+    rebuild 1
+    manifest_sha256 "5b41ed4379d105edcc52f63152d6997bbac3a3c434bb233848258efe1aa1439f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "05daa972aa2e079e84dce16c405d74e702b788d28bfd22e1ce2e4f74d9c2e4e8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05daa972aa2e079e84dce16c405d74e702b788d28bfd22e1ce2e4f74d9c2e4e8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "05daa972aa2e079e84dce16c405d74e702b788d28bfd22e1ce2e4f74d9c2e4e8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "919f3a4b4d0d7ba6040c925ec9557d55fa97245c8486fbf1a2ee50da7fdff234"
+    sha256 cellar: :any,                 x86_64_linux:      "0f47e1f78b6915409b9327b8e38b3d15b0b97ca5bb60ba4dbf0f25ade6fb922c"
   end
 
   depends_on "go" => :build
@@ -26,6 +27,7 @@ class Tfsort < Formula
   def install
     ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
     system "go", "build", *std_go_args(ldflags:)
+    generate_completions_from_executable(bin/"tfsort", shell_parameter_format: :cobra)
 
     # install testdata
     pkgshare.install "internal/hclsort/testdata"

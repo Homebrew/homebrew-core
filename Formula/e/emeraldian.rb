@@ -1,18 +1,18 @@
 class Emeraldian < Formula
   desc "Terminal UI for Obsidian vaults, with a graph and an assistant"
   homepage "https://github.com/iamrohithrnair/emeraldian"
-  url "https://github.com/iamrohithrnair/emeraldian/archive/refs/tags/v0.10.2.tar.gz"
-  sha256 "2d6911759dcf947cac9428b1b83ee12114057275d15353219288af6d2ad47cc0"
+  url "https://github.com/iamrohithrnair/emeraldian/archive/refs/tags/v0.10.4.tar.gz"
+  sha256 "4ab6f4e5b1ec371b66371a20c4b65f4879d9d7d88c5450dc7e7a19351912f6cf"
   license "GPL-3.0-or-later"
   head "https://github.com/iamrohithrnair/emeraldian.git", branch: "main"
 
   bottle do
-    manifest_sha256 "46b845d40012e234ec15d7cf51a865dcb1c5d7a2db0fde6e579777a4b388cc26"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "727d9d8f2f285287e446d948f71632301926ae35637d38e6e26e217b1b315d08"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f07da147ea199df1e3cd9c2f5d4e1899e539f79d5c9c8f36c4401163c2ccc867"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2f955c0884ce450f6ee1d9731474d1f8312742e9402a69a31896534a7a88d57a"
-    sha256 cellar: :any,                 arm64_linux:       "506439bf6ad7e5e66603030af7778ff911ef1c5d9a3669d92e5e4bbd0ac5197d"
-    sha256 cellar: :any,                 x86_64_linux:      "b3f787495471aecd6b2aeb40725e980ab97a289e750edcdafe579072edf61eb7"
+    manifest_sha256 "542fe5a2e287f704760c528937ee2314409098feebc5d8f90b7ddcaaa7ace0f9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "66734dd127a625ebdc5b926a66ed2ae0efe7dacaf0f5c78065daaf03e0062658"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9b266d51767f12d32a46e8f4d3c9373166ff435f29a4afdf0edb3b2148e5ea1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "879cb512e1928feec284fe260b1da6a027ee8c46f7f5948a27515335dd3fba91"
+    sha256 cellar: :any,                 arm64_linux:       "9680d509d3fcb474caef1ed4a05a8b6b0595b529505725f89afeee99ff8a5d21"
+    sha256 cellar: :any,                 x86_64_linux:      "3965fac5125148c9f3dffb1440863a6c8eadd095867993aa1af3d1dfb527c906"
   end
 
   depends_on "rust" => :build

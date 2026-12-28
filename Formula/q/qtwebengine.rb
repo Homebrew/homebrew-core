@@ -3,9 +3,9 @@ class Qtwebengine < Formula
 
   desc "Provides functionality for rendering regions of dynamic web content"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qtwebengine/6.140/6.140.0/src/qtwebengine-everywhere-src-6.140.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qtwebengine/6.140/6.140.0/src/qtwebengine-everywhere-src-6.140.0.tar.xz"
-  sha256 "82352854a1d01dfe6abeefaf023554e4722c1d7df48ba3ce0078f6c0a9c7e1a3"
+  url "https://download.qt.io/official_releases/qtwebengine/6.140/6.140.1/src/qtwebengine-everywhere-src-6.140.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qtwebengine/6.140/6.140.1/src/qtwebengine-everywhere-src-6.140.1.tar.xz"
+  sha256 "41178e50c07c5c2d33e6852b7eca50a45124a492872fc0cad6ad056cb4e6f9d3"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # qwebengine_convert_dict; QtWebEngineProcess
@@ -35,18 +35,19 @@ class Qtwebengine < Formula
   end
 
   bottle do
-    manifest_sha256 "49dddc4b0edf60dc82f6db5dd828a44474ee5b3e64bf358f16c192cf13a6d270"
-    sha256 cellar: :any, arm64_golden_gate: "f3ed0a42487a5947b51dcde8260ad263330ba09721695b09af841a1044a7a07d"
-    sha256 cellar: :any, arm64_tahoe:       "06265816345aa7515a2af51dc318921b26286bdc042bc0a269ffbf4c5a9f230c"
-    sha256 cellar: :any, arm64_sequoia:     "f300426e50f98e0c70fe1c465d5d1b539cc7abbb3144243667120cdd1832b994"
-    sha256 cellar: :any, arm64_linux:       "ad41d3ab6af064d583960370b7fc3c9f842108fbe7e0d60009fc3b53926df01c"
-    sha256 cellar: :any, x86_64_linux:      "17e90d48cb8359ec329aed346c31db685924ddd2b3bf5aca45218313dc3e1959"
+    manifest_sha256 "e10426264fa7d1f40d1c0369efe0df515e4aa6d566234409fda6dbaac87e9874"
+    sha256 cellar: :any, arm64_golden_gate: "37a61b325bc6e5fa1e9c9773520154b8070b328e395f14b4654df6f9388a9dac"
+    sha256 cellar: :any, arm64_tahoe:       "7abd587c217e417ebfb71f9f8fe6cb19e6222eae05b8e3b5a988ce6f1ff0820f"
+    sha256 cellar: :any, arm64_sequoia:     "cc5384e1eaa3d61a654eb6b11272af0a02f2a10ee5f2dbc3668311dac799fa67"
+    sha256 cellar: :any, arm64_linux:       "087a79cacf40f1844968dfcfcef4816fd3d7a10dd3dccb6c1e6c3fcaf5e8d966"
+    sha256 cellar: :any, x86_64_linux:      "23839d606fb860f1214b55fbeb2e0fde961d1d3eeb8cb893dd2365306150e44e"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "ninja" => :build
   depends_on "node" => :build
   depends_on "pkgconf" => [:build, :test]
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15" => :build
   depends_on "qttools" => :build
 
@@ -113,8 +114,14 @@ class Qtwebengine < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # For build-only html5lib. Also adding flit-core to build webencodings
   pypi_packages package_name:   "",
-                extra_packages: "html5lib"
+                extra_packages: %w[flit-core html5lib]
+
+  resource "flit-core" do
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
+  end
 
   resource "html5lib" do
     url "https://files.pythonhosted.org/packages/ac/b6/b55c3f49042f1df3dcd422b7f224f939892ee94f22abcf503a9b7339eaf2/html5lib-1.1.tar.gz"
@@ -156,9 +163,11 @@ class Qtwebengine < Formula
     type :unofficial # cherry-picked from V8 but not in Qt yet
   end
 
+  deny_network_access!
+
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
-    venv.pip_install resources
+    venv.pip_install resources, build_isolation: false
     ENV.prepend_path "PYTHONPATH", venv.site_packages
 
     # Allow -march options to be passed through as Chromium builds runtime

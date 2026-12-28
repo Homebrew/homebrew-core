@@ -10,7 +10,7 @@ class Tartufo < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d919363a73abe6942efa83487d8181a663676f7a964a806effde402ffb985d58"
+    manifest_sha256 "2c6db63bfff6c706379dae6c7ec435d00cd9a7f56dc42098bec0d14aef74f755"
     sha256 cellar: :any_skip_relocation, all: "0e177441cfc751cba42894505bf9e74d77d2155b1ded113fc4a7f392231ab540"
   end
 
@@ -53,6 +53,8 @@ class Tartufo < Formula
     url "https://files.pythonhosted.org/packages/cc/18/0bbf3884e9eaa38819ebe46a7bd25dcd56b67434402b66a58c4b8e552575/tomlkit-0.13.3.tar.gz"
     sha256 "430cf247ee57df2b94ee3fbe588e71d362a941ebb545dec29b53961d61add2a1"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

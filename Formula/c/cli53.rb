@@ -7,7 +7,7 @@ class Cli53 < Formula
   head "https://github.com/barnybug/cli53.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ba72bb2995980977ef869fbce7229d6ca1d229a048fec56e63fbd88e632be29b"
+    manifest_sha256 "bb9760fa04a5135a6bdc5155ebe8e1283632d5cffcc5d5d76ebfddecc6e1b74d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e65dedcfd10fc0ab63e55ca704c49a8c6bcfba6f983f4a184e9502006b8d0103"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "edc75f2077dc433ee2886b10767d869a845424f143336ce03c78bac05e4b1dba"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "edc75f2077dc433ee2886b10767d869a845424f143336ce03c78bac05e4b1dba"

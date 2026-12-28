@@ -1,8 +1,8 @@
 class Ghostscript < Formula
   desc "Interpreter for PostScript and PDF"
   homepage "https://www.ghostscript.com/"
-  url "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostpdl-10.08.0.tar.xz"
-  sha256 "94943e3c4adb7115d132b3c28b913672f2e62e6a9d802f7e754e716b1634174a"
+  url "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostpdl-10.08.1.tar.xz"
+  sha256 "907c16d16b29ffcc4932dc92ce11b4e792e1ff69ae492d7a1b4f86c46f7d6eb7"
   license "AGPL-3.0-or-later"
   compatibility_version 1
 
@@ -20,13 +20,13 @@ class Ghostscript < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "621f8b53540f16975921b1c524e43f8b5701d24b65ec2648e31128e3b605713d"
-    sha256 arm64_golden_gate: "20d8eff70c436899114af3b971cc0108a63a1c086da53e933802ddd33f6cf283"
-    sha256 arm64_tahoe:       "9fdf9326aaf65459113953809f9abbffbd48e99158ba7a3505895bd61df89e46"
-    sha256 arm64_sequoia:     "e2ef1284b4e8818c789f968ffa2193b9d4f51c0879ca1d2a93be5239efc2bc95"
-    sha256 arm64_sonoma:      "be72b022398cf813a67a667dd0b5537d78b178808002af8f653365d8594d29f1"
-    sha256 arm64_linux:       "3e85f7ce71f33514c033e2018f7414a0cec27095c6fc65de7786814e758050a4"
-    sha256 x86_64_linux:      "94327e6306a4691f6967628aaa58c160a4a78f46ae793f05316e0a7a13a49f2b"
+    rebuild 1
+    manifest_sha256 "59a121eb006a74f7c3870936be87b97adfa01a6be2bae3c9dc2f390005c3f186"
+    sha256 arm64_golden_gate: "50e4033166f6ecae318376cefcef02f772debc76a562d87fef7c54a1cb584b92"
+    sha256 arm64_tahoe:       "6c537a1d8e16b1c7f61eae065a986f42b05e51aea2be64471717ba7b05d2bf98"
+    sha256 arm64_sequoia:     "f121e09185e88e69f7c9e3eba30215f1eb879d22c0b7ffb9286140d19f3aebeb"
+    sha256 arm64_linux:       "c7cf4e68caba57f955a719dd1d8f4277dc593a0ff935b65e7c0368cf4c51c8c3"
+    sha256 x86_64_linux:      "841f400414885fbb9e2542dced51a68e538e3390370b486d952c4acde50bac33"
   end
 
   head do
@@ -57,9 +57,6 @@ class Ghostscript < Formula
     depends_on "zlib-ng-compat"
   end
 
-  conflicts_with "gambit-scheme", because: "both install `gsc` binary"
-  conflicts_with "gerbil-scheme", because: "both install `gsc` binary"
-
   # https://sourceforge.net/projects/gs-fonts/
   resource "fonts" do
     url "https://downloads.sourceforge.net/project/gs-fonts/gs-fonts/8.11%20%28base%2035%2C%20GPL%29/ghostscript-fonts-std-8.11.tar.gz"
@@ -75,12 +72,14 @@ class Ghostscript < Formula
 
     configure = build.head? ? "./autogen.sh" : "./configure"
 
-    args = %w[--disable-compile-inits
-              --disable-cups
-              --disable-gtk
-              --with-system-libtiff
-              --without-versioned-path
-              --without-x]
+    args = %w[
+      --disable-compile-inits
+      --disable-cups
+      --disable-gtk
+      --with-system-libtiff
+      --without-versioned-path
+      --without-x
+    ]
 
     # Set the correct library install names so that `brew` doesn't need to fix them up later.
     ENV["DARWIN_LDFLAGS_SO_PREFIX"] = "#{opt_lib}/"
@@ -88,11 +87,17 @@ class Ghostscript < Formula
     ENV["XCFLAGS"] = ENV.cflags
     ENV["XCXXFLAGS"] = ENV.cxxflags
 
+    # NOTE: Do not use `make install` which is for installing statically linked binaries
+    # https://ghostscript.readthedocs.io/en/latest/Install.html#ghostscript-as-a-shared-object
     system configure, *args, *std_configure_args
+    system "make", "so"
+    ENV.deparallelize { system "make", "soinstall" }
 
-    # Install binaries and libraries
-    system "make", "install"
-    ENV.deparallelize { system "make", "install-so" }
+    # Avoid conflicting with gambit-scheme by renaming gsc similar to Arch Linux, Debian and Fedora.
+    # Also add symlinks so names used by statically linked binaries are available (gs, gpcl6, gxps).
+    bin.install bin/"gsc" => "gs"
+    bin.install_symlink "gpcl6c" => "gpcl6"
+    bin.install_symlink "gxpsc" => "gxps"
 
     (pkgshare/"fonts").install resource("fonts")
   end

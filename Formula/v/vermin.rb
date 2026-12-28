@@ -3,14 +3,14 @@ class Vermin < Formula
 
   desc "Concurrently detect the minimum Python versions needed to run code"
   homepage "https://github.com/netromdk/vermin"
-  url "https://files.pythonhosted.org/packages/3f/e2/ec751ab6385d29be7a8d7a54379fa7d3267440c55dde0f265a0730417027/vermin-1.9.2.tar.gz"
-  sha256 "ba4e01ab817c6baadf5f057bd6ea691e1147bcaf00c1ac8db54df0e25c6d2c6d"
+  url "https://files.pythonhosted.org/packages/28/5c/bf551b0f7fa891764451443aa69eec3d41b3db8d2db8d80973ac19a33b3e/vermin-1.9.3.tar.gz"
+  sha256 "ea3e7aab97a77544d416d64bf3827950ef88d74c288736fdf366a87190874b43"
   license "MIT"
   head "https://github.com/netromdk/vermin.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6b6a2e2c60cda5390a8a3daa7f9b59ce800bf4c296fc8a0b9a0d20fb89be2f52"
-    sha256 cellar: :any_skip_relocation, all: "1f1c520e383f4d4dc145217f5fabf02c1ac4c6b9e16fd2b047667fc337713eb6"
+    manifest_sha256 "67319668bdc04cd57523d54e34f3e718d36e3df0a1eab9e6f82d0439e98b1433"
+    sha256 cellar: :any_skip_relocation, all: "b49754dd49b8dbf35a2670fa152fbe999a40116b3dd46afdaa61c55e335788b9"
   end
 
   depends_on "python-setuptools" => :build

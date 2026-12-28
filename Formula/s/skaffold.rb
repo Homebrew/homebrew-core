@@ -2,19 +2,19 @@ class Skaffold < Formula
   desc "Easy and Repeatable Kubernetes Development"
   homepage "https://skaffold.dev/"
   url "https://github.com/GoogleContainerTools/skaffold.git",
-      tag:      "v2.25.0",
-      revision: "d915e113210eb7590ccbc8363aeab38053172ab3"
+      tag:      "v2.26.0",
+      revision: "49887556a799369da5721cb7e2149de6a7f1cfb3"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/GoogleContainerTools/skaffold.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4de1f227aba3c1a0023903376d272911f6402cd8aa8640a65724748048ffc059"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5b199a8893f665e1bc4df417594444528fa05ad79d414454c804848cc6aa04de"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "13e7ae33fc8442e1f41f6fd52ad97c22822d261ef08253b01fb39a93b576f77e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0854ef9b2d8dabb9f89d79726272424b108f31dd2f37f96f892acd0f62548a20"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5d07f6b3ce594ba4aa5616a7464726237dbcffc85dd0efa327a59351b127cbc7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7b82fcf61d5aa3666aba78f521516116c767cd7133cdf1fad48443275dc7f37e"
+    manifest_sha256 "5a6d40479e56df9f2d6092fd8ead550b0a470e81df6716b84c84153123e6dba6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4b4a2d76d3ff617759febeecd1a970f535b77ad2ba75126d40fba48b5b5567d8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "897756c6e1d2150d9346fbdd1c6cc604d38f6ec90611db77f4dada0c94252d6d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee432b261fe3a00c3dda529e74862bb0b8b05366f418421bfbf657dadba3608e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5adac8849bc6cd0ce3eeddebb7a6a995bf421ca2bb3e5dad79887ef38e25b26f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b684a02cdc75adbe94452d543231343169a83bd33e21dd5d04a2d1b00f9dd5ca"
   end
 
   depends_on "go" => :build

@@ -1,9 +1,10 @@
 class Ryelang < Formula
   desc "Rye is a homoiconic programming language focused on fluid expressions"
   homepage "https://ryelang.org/"
-  url "https://github.com/refaktor/rye/archive/refs/tags/v0.2.86.tar.gz"
-  sha256 "bec72edbf712511be054c2a0b7579d54ea9c1a5ba580e40f10b4f675d580d857"
+  url "https://github.com/refaktor/rye/archive/refs/tags/v0.2.87.tar.gz"
+  sha256 "fddd98ca722f6ad3eab0198e0526b61c71c194b8624d059bc298ba45e6050aa0"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/refaktor/rye.git", branch: "main"
 
   livecheck do
@@ -12,12 +13,12 @@ class Ryelang < Formula
   end
 
   bottle do
-    manifest_sha256 "f02facced01b51534be888c4bbcfd19039a579eca71e0a7706f991e8c5a207f9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f72b17e79c799343360cf926d35ade29ae98f35ef99cd28473525d55c21c631b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fbde554a5f943563cc876f16eb53da4586ac49ca607c68ec137660481a4f5223"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd49bbce0759b84f1c0bd29c7c054f194123041c1cedc62ca20ee128296731b8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ecd1354b5ef17ffcde89a8f331071d0a9fda71831212c43c32600fecc95fd3ad"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2ada61226cb05cf17df98c6fb04bb2b21702b75611a699418c6dae764a37c0a8"
+    manifest_sha256 "4a72fff007fbcd1e3b77ef66d7fb1041c44b6d176cc5ebf7c391ec4220a61fa2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7adf872c035f2f71c2e10e63b970d78880fbfc89c91be9cd85cf70ff39d95822"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7adf872c035f2f71c2e10e63b970d78880fbfc89c91be9cd85cf70ff39d95822"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7adf872c035f2f71c2e10e63b970d78880fbfc89c91be9cd85cf70ff39d95822"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "325a7e16d6e5d6096e3689c1ce416e91da2e9eee73f086cd3d872d77cacc987d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8f9ed116f8261db122a3d2931fb6311047939e2d3e72ef368428d2e9c07a09a2"
   end
 
   depends_on "go" => :build
@@ -31,7 +32,7 @@ class Ryelang < Formula
   end
 
   def install
-    ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
+    ENV["CGO_ENABLED"] = "0"
 
     ldflags = %W[-X github.com/refaktor/rye/runner.Version=#{version}]
 

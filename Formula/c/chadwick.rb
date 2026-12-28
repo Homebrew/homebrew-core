@@ -1,8 +1,8 @@
 class Chadwick < Formula
   desc "Tools for manipulating baseball data"
   homepage "https://chadwick.readthedocs.io"
-  url "https://github.com/chadwickbureau/chadwick/releases/download/v0.11.0/chadwick-0.11.0.tar.gz"
-  sha256 "c80d24dfd37707719c3e81883417a57339c4d60865e39ae73aebdbbfe2190259"
+  url "https://github.com/chadwickbureau/chadwick/releases/download/v0.12.0/chadwick-0.12.0.tar.gz"
+  sha256 "6e825827eaf877052b36eb1faf9329dd9ea95b4585d929266c15a2eeb3fc082b"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Chadwick < Formula
   end
 
   bottle do
-    manifest_sha256 "2d2d9e80d06010930324c4b8757c6e795caefebca0fdb3fc2b85c3eda4f26d09"
-    sha256 cellar: :any, arm64_golden_gate: "ce822e855a64af561898b6cf0e0e1f2808423f6aa2152cda73234c7b2f867cc5"
-    sha256 cellar: :any, arm64_tahoe:       "f8bd05653549c37aff0d59d0d90e427d9c4a7dfeee7eee3c3a66025ab28b5f02"
-    sha256 cellar: :any, arm64_sequoia:     "867e32fe0431a8f586de718749d7200bcea71ed7b5d8864feb07cc4967bc6ca5"
-    sha256 cellar: :any, arm64_linux:       "c3496351228e24e59078cc2457b492564a566f42fe531cbf9c66de3ab9bec56c"
-    sha256 cellar: :any, x86_64_linux:      "65b1646953bf82d1577caffb08a232757a87344f69d31974bc3ab5e332db065e"
+    manifest_sha256 "de24a929582b224aef1b04b8a8b8e60bf1cc9d56738e4225871234c7726d2492"
+    sha256 cellar: :any, arm64_golden_gate: "6c281976c50da7a2edc4567af3c412e103888c1c3c8b83a0c237976a8fd81f93"
+    sha256 cellar: :any, arm64_tahoe:       "b9712423090584375e12bbb813b85c10af06eb59ee6c315ab9a73f4581cd59a5"
+    sha256 cellar: :any, arm64_sequoia:     "fdd643884c1474792e243a9282f27138986c4e6e8b54208658b8f79da3e64c26"
+    sha256 cellar: :any, arm64_linux:       "7b23fa51d2c04b34f2be2d161254dc4185479e14b6444129106fb9ae3e665310"
+    sha256 cellar: :any, x86_64_linux:      "649fd12c867ae8df1ed54a02b11849e193179931734ca42debb6b9e7f7103a4b"
   end
 
   deny_network_access!

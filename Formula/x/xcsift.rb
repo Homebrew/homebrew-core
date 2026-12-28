@@ -1,18 +1,18 @@
 class Xcsift < Formula
   desc "Swift tool to parse xcodebuild output for coding agents"
   homepage "https://ldomaradzki.github.io/xcsift/"
-  url "https://github.com/ldomaradzki/xcsift/archive/refs/tags/v1.7.5.tar.gz"
-  sha256 "0a0ee7941053ea83e70220f9e478a2d1db10dae957b05baa0c312b2161904fec"
+  url "https://github.com/ldomaradzki/xcsift/archive/refs/tags/v1.7.7.tar.gz"
+  sha256 "c16b65f5d0436f59e0e8f4689c0b4ab57a6aa67b041f9a55eae0b97817e4a2e3"
   license "MIT"
   head "https://github.com/ldomaradzki/xcsift.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c6fdf938b33b22218cebb10df052c3322b172d637b47b28eeebd853079ef3364"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "093cd9e316fa7527bcde8f6d3bbe7355a3bff5cd8d28e59754e9e6179c7b16f3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "284cf3cc5064cb3fd393c3b78fe159a580077c01b5ddb8ebcdd3927db1fee5d9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1b77d2f8b8103d405bb331b756c390499facdfc7ebcc9253f21a7640a067f1e8"
-    sha256 cellar: :any,                 arm64_linux:       "e474510691eae7c2c65200e8ea13311ab3ec78211eb514cd2de8a266d5f7138a"
-    sha256 cellar: :any,                 x86_64_linux:      "ade84bd70a0c56cdc9efa63502985557e2d6a299e14a512e12fb58af52d33117"
+    manifest_sha256 "9774a95f499908dd7896f94dff39849eb73006355ec564fc5a94fb0a8639958f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4ea42ee01dbd9c556b594e86c4fffd995c22a7ec8879d2dc65a8193dd0736f73"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea6b62995a0a70425700a57e0d3f5837e61737f94877550db909fb1eda92aa7a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a90e30e6b80e187f1fba349c2c3da79145bd4d37e2b556b4927d13e8fc5a5da3"
+    sha256 cellar: :any,                 arm64_linux:       "4700cbfe6ab50dbfd425548b1cbd28192d096bac21f6f4eb95ebd5313c178878"
+    sha256 cellar: :any,                 x86_64_linux:      "65d072e42ba9e42c7dc1327ea9d0dd80ab9d5c644576cf60e69932a65994c88b"
   end
 
   uses_from_macos "swift" => :build, since: :sonoma
@@ -30,7 +30,11 @@ class Xcsift < Formula
   def install
     inreplace "Sources/xcsift/main.swift", "VERSION_PLACEHOLDER", version.to_s
 
-    system "swift", "build", *std_swift_args
+    # Swift Build bypasses our compiler and linker shims, so use the native build system.
+    args = %w[--build-system native]
+    args += %w[--static-swift-stdlib -Xswiftc -use-ld=ld] if OS.linux?
+
+    system "swift", "build", *args, *std_swift_args
     bin.install ".build/release/xcsift"
   end
 

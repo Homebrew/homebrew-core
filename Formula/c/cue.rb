@@ -2,18 +2,18 @@ class Cue < Formula
   desc "Validate and define text-based and dynamic configuration"
   homepage "https://cuelang.org/"
   url "https://github.com/cue-lang/cue.git",
-      tag:      "v0.18.0",
-      revision: "81b90d2963ed1d60b99306e45507fe6d73f37bb5"
+      tag:      "v0.18.1",
+      revision: "b2415e82bb03a0c2aa857bd7fe414ed975027673"
   license "Apache-2.0"
   head "https://github.com/cue-lang/cue.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d79cf916edee1597f67a57d20ebdd6fffc043991ffc4730a0e4c1044b839675f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8facc2a3230639c2421c62ba785e3f33e203c5f56fb168fde3347a936e38bd40"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8facc2a3230639c2421c62ba785e3f33e203c5f56fb168fde3347a936e38bd40"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8facc2a3230639c2421c62ba785e3f33e203c5f56fb168fde3347a936e38bd40"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "32f1d3aee627df67f51507f680cc477c90d29f2f6244c92fac37265277e7373d"
-    sha256 cellar: :any,                 x86_64_linux:      "c55e4fd107f88acca784d5cbb20d3db564f5bfc8a8be5bee46e75978b6fc37fe"
+    manifest_sha256 "0fab2fd9c28f2b4ca705aa84b6c081f3973df202fb69442aa4edd5d57d301b5a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17fe3c2996eca17f20933e2ec16121131968313f6c0a02f05fc6a614ff434a33"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17fe3c2996eca17f20933e2ec16121131968313f6c0a02f05fc6a614ff434a33"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17fe3c2996eca17f20933e2ec16121131968313f6c0a02f05fc6a614ff434a33"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e55d99dcec5c5ed9eab2488864dda3caa74dd96af7a7fb423fe18f57946e2eac"
+    sha256 cellar: :any,                 x86_64_linux:      "a59153d115f7f3d67c62213f894cfa801fe376887260788fcc69d36dfa5fd60f"
   end
 
   depends_on "go" => :build

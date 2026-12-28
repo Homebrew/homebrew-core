@@ -1,8 +1,8 @@
 class Nak < Formula
   desc "CLI for doing all things nostr"
   homepage "https://github.com/fiatjaf/nak"
-  url "https://github.com/fiatjaf/nak/archive/refs/tags/v0.22.3.tar.gz"
-  sha256 "6bc8d39d4411dfc481b4c894932b76f55eeb152073adb4e55fe375c5ca049e5a"
+  url "https://github.com/fiatjaf/nak/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "39310e021e47e9a4dda755be3d28c265583733feef63c8f39ea0266f30ca2f5e"
   license "Unlicense"
   head "https://github.com/fiatjaf/nak.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Nak < Formula
   end
 
   bottle do
-    manifest_sha256 "b1ed9082870a25b6aa914a24b681d08e2c1560350f05f88f2b5c5a97c94df728"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6272bb74ceed6bcb079c5681ca309bc3f9fb0f26d725aee85781d1b8df0ccd2c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6272bb74ceed6bcb079c5681ca309bc3f9fb0f26d725aee85781d1b8df0ccd2c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6272bb74ceed6bcb079c5681ca309bc3f9fb0f26d725aee85781d1b8df0ccd2c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bb55a27e7e63741e70702ced43bbcbee0b863a46d5f75b3ce3dc4f61fc4727f5"
-    sha256 cellar: :any,                 x86_64_linux:      "daba9da35b543d215b2188d5d4019868d6f2be0ebd9654885de5805a42b19a09"
+    manifest_sha256 "15238b957ef286b49fbc4c8cff7e23c9e238ddb13062b9e189e525f4a8114855"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6f0344ca719cd91434972fbf757ce9685db7a99c174547f0bdf1f8328112866"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6f0344ca719cd91434972fbf757ce9685db7a99c174547f0bdf1f8328112866"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6f0344ca719cd91434972fbf757ce9685db7a99c174547f0bdf1f8328112866"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e739fdac2ced20365aff2f0112074d859d90b01b9f27993bbbb7ee71da311bb2"
+    sha256 cellar: :any,                 x86_64_linux:      "0a334dca70fa7ef984648ee3d737211cb7d5e06c5aa2c618e27722efee7d3a09"
   end
 
   depends_on "go" => :build

@@ -1,8 +1,8 @@
 class Meilisearch < Formula
   desc "Ultra relevant, instant and typo-tolerant full-text search API"
   homepage "https://docs.meilisearch.com/"
-  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.60.1.tar.gz"
-  sha256 "fa241ec8da9530a0e76173ef7b7f69f721d9025d82ee091422f65997a47e25ce"
+  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.60.2.tar.gz"
+  sha256 "ca1e1a641bc5d69f45d732c1f8ee834a1efe2ebb8417004e3aa54003c3a00cc9"
   license "MIT"
   head "https://github.com/meilisearch/meilisearch.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Meilisearch < Formula
   end
 
   bottle do
-    manifest_sha256 "87817082d6928e6bf0dc04e88fb1d1bdede24e5ee62f24725f13f48ace85eb31"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5eacbef4a9c716d3b55ed265797947f867875e380a203a834d32c4109cec7aa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1804504e45c7b4c5361e526bc9ebbbe1377cce13defee3a96e2d36fcc33524f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f0b412bff00ecd30d4dcf36416d596dda9933a2bb5ed4f6f9a34e988ea93380"
-    sha256 cellar: :any,                 arm64_linux:       "12b8705e5e0cc20419012f70b69dc8b485e9a6937146a7fd7784adf994b450ac"
-    sha256 cellar: :any,                 x86_64_linux:      "43646e360ca18cb509a1bd340a295ce5ed51cecd75bf82a631e25f487fa368cd"
+    manifest_sha256 "75a95630a92474cc93353f2a32c982823fd295ee733086f098ae29530aea1f37"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb207aeb7b98ac2752eaee759bf124838803065256543e97eb85b279c41c88a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "894ce9779ea87812c06f21ba366e3f8126aa81882eafb463ea51a288e345bea5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80968e6cd9eaa6ef1ab79eed717078b68b072030b1dbc470fcb5b64ded105f05"
+    sha256 cellar: :any,                 arm64_linux:       "679e1bb3617754a5b00952dd1c387c22ea375e59625733d07f3d8d668a65cf10"
+    sha256 cellar: :any,                 x86_64_linux:      "4d5d82ccb76be154006345346238b30a96550152461e53f3fdfeb8335dfebd6b"
   end
 
   depends_on "rust" => :build

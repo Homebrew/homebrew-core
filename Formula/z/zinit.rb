@@ -1,14 +1,14 @@
 class Zinit < Formula
   desc "Flexible and fast Zsh plugin manager"
   homepage "https://zdharma-continuum.github.io/zinit/wiki/"
-  url "https://github.com/zdharma-continuum/zinit/archive/refs/tags/v3.17.1.tar.gz"
-  sha256 "736d14e17f9ab8b4ef54150a13262e069a456dce04156aa76174bfa1baac4663"
+  url "https://github.com/zdharma-continuum/zinit/archive/refs/tags/v3.17.2.tar.gz"
+  sha256 "e82c6ecb9694868be6aec7a3b97db2889b10efdaeaa65b51cb2cb1c120107d3b"
   license "MIT"
   head "https://github.com/zdharma-continuum/zinit.git", branch: "main"
 
   bottle do
-    manifest_sha256 "81caf09d89fec700171838372bcbd1ade4681d5e17f2bd8f4fa6a9ec8c039f19"
-    sha256 cellar: :any_skip_relocation, all: "d72543217b842908b9eb1343af62de6dd5c33766c1d691437e2ec29893de5261"
+    manifest_sha256 "f99f7bdfbd48ecbd2185c1d3db1355a9170eaac5f29f568547118f3d226e83a6"
+    sha256 cellar: :any_skip_relocation, all: "d58540d6776091654c6e9cbd5036b80f1a1221f2987a4f65cb83803b1a1d6662"
   end
 
   uses_from_macos "zsh"

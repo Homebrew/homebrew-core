@@ -1,8 +1,8 @@
 class Nub < Formula
   desc "Fast TypeScript runtime and package manager that augments Node"
   homepage "https://nubjs.com"
-  url "https://github.com/nubjs/nub/archive/refs/tags/v0.11.4.tar.gz"
-  sha256 "28a8efea80caf0de3d2f18b47da2390b691cfeef55f1234da4006b975d1882fc"
+  url "https://github.com/nubjs/nub/archive/refs/tags/v0.11.9.tar.gz"
+  sha256 "7f668de5df049f8e2eb776f92cf02bba252206fc5f2cda467be37441f9b20a6b"
   license "MIT"
 
   livecheck do
@@ -11,23 +11,29 @@ class Nub < Formula
   end
 
   bottle do
-    manifest_sha256 "a9dc7f33e4cc427e06c6e38e0612cb520155f07d5301cb7b10112af8511b3d7b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3cfb8954b98072ee4e65c63968c463a967f276c49ed0393a2e9c8cef9d7bfe1d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "31eab76a4cd82b2f5c0239393a340d0c9ee782ba5948d9492bf84e984e2f234f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "382ef89c4e3f9f36b7d4cdfc662905bd7515bf5f37e2d4619fb2ea31553e4abb"
-    sha256 cellar: :any,                 arm64_linux:       "e393b2407d25b3a1a79e9d85df938b6381b172723af654db0bb50579221938e3"
-    sha256 cellar: :any,                 x86_64_linux:      "75c57bab60c4ca1f1e860ac7989780397d1bb04a585c46959fda0bd779278bd7"
+    manifest_sha256 "07112250068f8e16619562fe28bdf12379043204ae2d7865bc5f712fad3c4010"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a48584b8b4b7e75530e0da162d67c29738b70e1e59f7e8eb0e70e3f9dc7fa80"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6142fc5bbb48372b4c7392c2733c62e83b5c97f6d621384d33f62389e6bbd594"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d2dc4a7a17a725be7ec9990013666a51bd8febaa1f672e1915f924cffa75dffa"
+    sha256 cellar: :any,                 arm64_linux:       "a7bfb5176b6af28cad8a9ccdd8451f6d4802ab584cde2fd991bbbd6aa7825331"
+    sha256 cellar: :any,                 x86_64_linux:      "1036a299683fc3260008e90a84a52d51557a9a79d6dda3d5eb83c400821793ae"
   end
 
   depends_on "cmake" => :build
   depends_on "node" => [:build, :test]
   depends_on "rust" => :build
 
-  def install
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "crates/nub-native/Cargo.toml"
     # `runtime` has no package.json, so npm resolves up to the repository root
     # either way. Install there, where package-lock.json pins the versions.
     system "npm", "install", *std_npm_args(prefix: false)
+  end
 
+  def install
     # The `embed-runtime` feature tars `runtime` into the binary, and the tree that
     # binary extracts at runtime has no parent node_modules to resolve through. Copy
     # in the packages that tree loads: the transpile helpers and the web API
@@ -46,7 +52,8 @@ class Nub < Formula
     end
 
     cd "crates/nub-native" do
-      system "cargo", "build", "--release", "--lib"
+      cargo_args = std_cargo_args.reject { |arg| arg["--root"] || arg["--path"] }
+      system "cargo", "build", "--release", "--lib", *cargo_args
     end
     mkdir_p "runtime/addons"
     cp shared_library("target/release/libnub_native"), "runtime/addons/nub-native.node"
@@ -58,7 +65,7 @@ class Nub < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/nub --version")
-    assert_match "Usage: nub nubx", shell_output("#{bin}/nubx --help")
+    assert_match "Usage: nubx ", shell_output("#{bin}/nubx --help")
     assert_equal version.to_s, shell_output("#{bin}/nubr --version").strip
 
     (testpath/"package.json").write <<~JSON

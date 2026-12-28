@@ -13,7 +13,7 @@ class Loki < Formula
   end
 
   bottle do
-    manifest_sha256 "72ad2f379d5f3b100473fdb0c76803be09ecb0329727aee0a254521be182f2f2"
+    manifest_sha256 "5cd0caa356caf944befa22db34489d1c2b9c2358eb03fd70e2cc278e8f650505"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f4bcbfc301867c159230de2b4e477c26c8df86a608ccea6be58a1ab7b872dba"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e65c3e4c24028c7658674d20c228cb8308437985859361d2f647d8e5ca68ef8a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "76c73aeccbd781850cfe28b8bef5e01765fd2a2ce16a42d9aa4d973dff897175"

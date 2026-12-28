@@ -24,11 +24,6 @@ class Antlr4CppRuntime < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "pkgconf" => :build
-
-  on_linux do
-    depends_on "util-linux"
-  end
 
   deny_network_access!
 

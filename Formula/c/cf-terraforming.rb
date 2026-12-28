@@ -1,18 +1,18 @@
 class CfTerraforming < Formula
   desc "CLI to facilitate terraforming your existing Cloudflare resources"
   homepage "https://github.com/cloudflare/cf-terraforming"
-  url "https://github.com/cloudflare/cf-terraforming/archive/refs/tags/v0.31.0.tar.gz"
-  sha256 "62c7186f2c83b8065d0b3429635d1947f4b8271e44ff76acb9a7a0726bb61517"
+  url "https://github.com/cloudflare/cf-terraforming/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "503f95c36687d6a2b27956cb7baa8d35d4f3f9758d7272ab9903b667361b0fb5"
   license "MPL-2.0"
   head "https://github.com/cloudflare/cf-terraforming.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f7f10246e052f095e829afdcdff375df1c96bba8deba94802381b51ac8b12366"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "363d3c1b2f9aafe4f0b5022231547692d3fb4075e99d47f85253aeeba434cb3d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "363d3c1b2f9aafe4f0b5022231547692d3fb4075e99d47f85253aeeba434cb3d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "363d3c1b2f9aafe4f0b5022231547692d3fb4075e99d47f85253aeeba434cb3d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2e824b50484726ba8f7ed304b758844e1251dc6e32705890f5861acacc3df689"
-    sha256 cellar: :any,                 x86_64_linux:      "64892506ac3ce71a732b3f0bc806328534b32170438113ef4c5dd4aaabc02744"
+    manifest_sha256 "d8efda3a6817d4b2809d9a50192a47c4126faa6f82b1e01dd5fa941ffc0fc905"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ff5063660138354f8d6906ea5e43d635182b4e1eb7d024471a57ed30e2d9d918"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ff5063660138354f8d6906ea5e43d635182b4e1eb7d024471a57ed30e2d9d918"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ff5063660138354f8d6906ea5e43d635182b4e1eb7d024471a57ed30e2d9d918"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3e354d2d07be83d172bead7922a6af0627d0fb368f0f8145e4abd6ca85ec9adc"
+    sha256 cellar: :any,                 x86_64_linux:      "74bbf96eba18d60d74d26881cf8ac8509d54bdb59c3d7e9230d0cd0629834949"
   end
 
   depends_on "go" => :build

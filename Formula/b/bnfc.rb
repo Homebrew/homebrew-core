@@ -8,7 +8,7 @@ class Bnfc < Formula
   head "https://github.com/BNFC/bnfc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8c5c0552a52c94cd305fa3ea3e4585953ab2c1e29e09fb7f9072012ab71903d0"
+    manifest_sha256 "83b29d6e619533b9834f86619b1b0b047ce16e22109f68c5902bdb61c1881c56"
     sha256 cellar: :any, arm64_golden_gate: "6fd85907cb50f3463bf13fa3d8bdddc929c01ebee99371444f880c48bd9e773c"
     sha256 cellar: :any, arm64_tahoe:       "f14747d259ec8e3859ccfa58b2eaf863fc3b9a862a41c0d207aa28f0221e8b75"
     sha256 cellar: :any, arm64_sequoia:     "01ddae81af55eaf4ab355e5fc8935b2a72c57d4ff506957cbc915323c5f131bf"

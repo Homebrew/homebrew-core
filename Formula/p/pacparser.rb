@@ -7,7 +7,7 @@ class Pacparser < Formula
   head "https://github.com/manugarg/pacparser.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dc19cce0e781d87ac9b849c2433871ded86b6da989e3fba1f4cbee163c14568f"
+    manifest_sha256 "3717e99650812e52a09de880771f783ceda419c224be689fbff09b60e50e79af"
     sha256 cellar: :any, arm64_golden_gate: "f71f4a257a886be7da0a3919b66ab59ab6a9e3c62603cb43120b6781110989df"
     sha256 cellar: :any, arm64_tahoe:       "13f355c8bf2e9e4b84b08b93d6e72f0b6165bba1249fc593a14c960611a295ef"
     sha256 cellar: :any, arm64_sequoia:     "94c8383c09a4f49b081dee75b26e61cb0a4e67bb1e99c63cf050d9197c1f44ac"
@@ -15,13 +15,14 @@ class Pacparser < Formula
     sha256 cellar: :any, x86_64_linux:      "20fd90bba14b1437fb5748c51ea1517a7aacd5be9e221957137846ee398c24be"
   end
 
+  allow_network_access! :test
+
   def install
     # Disable parallel build due to upstream concurrency issue.
     # https://github.com/manugarg/pacparser/issues/27
     ENV.deparallelize
-    ENV["VERSION"] = version
-    Dir.chdir "src"
-    system "make", "install", "PREFIX=#{prefix}"
+    ENV["VERSION"] = version if build.stable?
+    system "make", "-C", "src", "install", "PREFIX=#{prefix}", "NO_INTERNET=1"
   end
 
   test do

@@ -43,7 +43,7 @@ class Pgloader < Formula
   end
 
   bottle do
-    manifest_sha256 "d3c24e3217a5970914ad8fe7693beeb22ae6217186954081584b74d6a457e3ff"
+    manifest_sha256 "c97c45a8ae82074dfc35729194b6932c579aed9450112e1291b38ec2600dac4e"
     sha256 cellar: :any, arm64_golden_gate: "e8fe4fee4c412f044630dd7895ea2ccdfaea858329311f5ae47422aa113783a1"
     sha256 cellar: :any, arm64_tahoe:       "f165cb8d195b73c68033bbc9f88807c694f86868928e544eb3fa0efd6887831d"
     sha256 cellar: :any, arm64_sequoia:     "6d197ce7cb750d3b7fe7df0d687ab23915f0b5c52474e2169c2de306d9c28cdc"
@@ -64,7 +64,9 @@ class Pgloader < Formula
     pour_bottle? only_if: :default_prefix
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     if build.stable?
       bundlename = "pgloader-bundle"
       # Improve reproducibility by avoiding master branch and git clones usage
@@ -76,7 +78,16 @@ class Pgloader < Formula
       # Creating bundle to use fixed date for reproducibly fetching dependencies. Increasing date to get
       # https://github.com/melisgl/named-readtables/commit/6eea56674442b884a4fee6ede4c8aad63541aa5b
       system "make", "build/#{bundlename}.tgz", "BUNDLENAME=#{bundlename}", "BUNDLEDIST=2026-01-01"
+    else
+      cd "clojure" do
+        system "clojure", "-P", "-T:build", "uber"
+      end
+    end
+  end
 
+  def install
+    if build.stable?
+      bundlename = "pgloader-bundle"
       bin.mkpath
       system "tar", "-xf", "build/#{bundlename}.tgz"
       system "make", "-C", bundlename, "PGLOADER=#{bin}/pgloader"

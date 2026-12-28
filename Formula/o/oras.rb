@@ -1,8 +1,8 @@
 class Oras < Formula
   desc "OCI Registry As Storage"
   homepage "https://oras.land"
-  url "https://github.com/oras-project/oras/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "453bda1279b166eb6c2bd84b5995b952403c388ad8eb2f77a9f269011f69788b"
+  url "https://github.com/oras-project/oras/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "b5549183dbcbffd7f61df90e6aec852aaf0f4b7fc8e3af9e863be808998f6230"
   license "Apache-2.0"
   head "https://github.com/oras-project/oras.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Oras < Formula
   end
 
   bottle do
-    manifest_sha256 "b29795f6b234333050299f30a17260da438c6f9c79af04e5d44ff131dc918b52"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04cd59a8abb78106696c3a44023f0f5cfb8b6ac627ef44217614932de7c66633"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04cd59a8abb78106696c3a44023f0f5cfb8b6ac627ef44217614932de7c66633"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04cd59a8abb78106696c3a44023f0f5cfb8b6ac627ef44217614932de7c66633"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e0f4a71bef49943a57028ada9a89a9d0e3132c9ed6e5cc97fe12c7cbdb55453e"
-    sha256 cellar: :any,                 x86_64_linux:      "c6be3afdf3f15476c88527a352e6070e0febd51f86b4cb82d4b87a2294f1f6fb"
+    manifest_sha256 "2a59547444004947cffe869768d72f136151def0ae41401732dabce3a1619484"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d024f535dbb835250c54bb39df20fc9f73ed76c918b006e92bfb57a2e395a8c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d024f535dbb835250c54bb39df20fc9f73ed76c918b006e92bfb57a2e395a8c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8d024f535dbb835250c54bb39df20fc9f73ed76c918b006e92bfb57a2e395a8c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "69f768b03b2f6c567465191fb4c3a53da257a4943c1594c03954d88a1eda0646"
+    sha256 cellar: :any,                 x86_64_linux:      "dd3248bf0a997d8936af1c5ee07734791fba5c92bf413cd7bd8eb363dd6fccd8"
   end
 
   depends_on "go" => :build

@@ -1,18 +1,18 @@
 class Forcecli < Formula
   desc "Command-line interface to Force.com"
   homepage "https://force-cli.herokuapp.com/"
-  url "https://github.com/ForceCLI/force/archive/refs/tags/v1.20.0.tar.gz"
-  sha256 "abb74bba5b9893b8396ca5aeba93d981c0fc99c57d6d2668041dd19e29167a5e"
+  url "https://github.com/ForceCLI/force/archive/refs/tags/v1.22.0.tar.gz"
+  sha256 "6155b712f761c641320674f7f9740e4949e68f68322dbe1b95d6b0442f089e8d"
   license "MIT"
   head "https://github.com/ForceCLI/force.git", branch: "master"
 
   bottle do
-    manifest_sha256 "632bc7794ad49629e4c4765fe1ab098cfd432c63d43774f9da9ce6d8b9a6ddb0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39ea4938b0bf9c3ca6bf28b57f843fb441c6e2e2e1d9aa3324c1073f4688e76d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39ea4938b0bf9c3ca6bf28b57f843fb441c6e2e2e1d9aa3324c1073f4688e76d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39ea4938b0bf9c3ca6bf28b57f843fb441c6e2e2e1d9aa3324c1073f4688e76d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "631daa98c8677caa45c8a1ee2b4bdad76d317d8a047f889ab8f0ec7ff76492f2"
-    sha256 cellar: :any,                 x86_64_linux:      "9bdb802caf1faacbfd8fe7ac8e782b33718aa6d7de54406ca8fa6dd2ce2854ef"
+    manifest_sha256 "e086117763786f0b4b024c3d7040bd37ddd2a318ac689898f44957d4a1045c18"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "493d32ce6d47cdd35d4d0025d2623f425e4ed1b15e8c0278d9e7d634bd22b56a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "493d32ce6d47cdd35d4d0025d2623f425e4ed1b15e8c0278d9e7d634bd22b56a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "493d32ce6d47cdd35d4d0025d2623f425e4ed1b15e8c0278d9e7d634bd22b56a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dec9786deab81c2fcfc7dfb2c0569ddf44ad9f0896fa95898134252eb26c2d05"
+    sha256 cellar: :any,                 x86_64_linux:      "938f16d670e91906482242a6db74ba63a223c068544c5bb056144b606fca0800"
   end
 
   depends_on "go" => :build

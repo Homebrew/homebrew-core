@@ -7,7 +7,7 @@ class DatetimeFortran < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "04d166b6b6b7fb3b68003ea226457664eabb21a0c128df17ff2dc44672aef2da"
+    manifest_sha256 "f8c7c47efbb4d8d70743119550ac2d87fef618c8ab609f815885b153f179f044"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5de4d626c5b9052bafae545631ca9bf2bc6e4d2ce8443b018e93e4aef94563f1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "695983e52548982491c67fd9f018cf42e9d1a5b0de590d932a6af1dabbf51317"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f396ad5136d8087e6de3dfdbf70616503a1b929fae3bf4cca376bc88d3eea23"

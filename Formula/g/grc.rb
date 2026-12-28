@@ -11,7 +11,7 @@ class Grc < Formula
 
   bottle do
     rebuild 6
-    manifest_sha256 "23119538f2ecac70df6e7c53218752fb44c5a9bcbfd57b0e80c751c8fbebfc1b"
+    manifest_sha256 "9d5c85b6f2e1e108907d55f638b5f662224c80f69085eca5dee0a7db93f52903"
     sha256 cellar: :any_skip_relocation, all: "867660b03cae504f71739b503970f364b4e8319020545f2afd3aeade942fcd2d"
   end
 

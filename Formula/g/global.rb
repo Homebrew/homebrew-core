@@ -4,19 +4,18 @@ class Global < Formula
 
   desc "Source code tag system"
   homepage "https://www.gnu.org/software/global/"
-  url "https://ftpmirror.gnu.org/global/global-6.7.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/global/global-6.7.tar.gz"
-  sha256 "fdab590c9bda2d68d55e99c51c7e60c2c8595ae4dcebab9bbbb0795f2a5c8bf7"
+  url "https://ftpmirror.gnu.org/global/global-7.0.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/global/global-7.0.tar.gz"
+  sha256 "9c7726c985f6da1f4d17825d371ee6156d4aa5cb1c9b8a715ad1298c83b828db"
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "1f2cdce14175f0883f8659987542210767d95652bb8bc178d00501a6e94b3757"
-    sha256 arm64_golden_gate: "659d46ce7d1b8e3bd9c91a497af921cc6d0b9107f1038abbb399a254be4499cb"
-    sha256 arm64_tahoe:       "a323d15234aa887ab706d85c97a18166ee7e6a9fba7052709234528e927a631f"
-    sha256 arm64_sequoia:     "de5bb9af0b57a012e6d305a648d0e772b1f4daec89a5ba823497fab11bf420cd"
-    sha256 arm64_linux:       "4d24c39aab61adf5ff043c2d9532d132bdfd0eaa145e7fada1907674a66a557c"
-    sha256 x86_64_linux:      "dad9cc3baab9bec8e98f7497eb258a3dc9b7a3ae70833f4881222c0e5a80cd25"
+    manifest_sha256 "073aa85744e53c2d6290d3d49938458ef27002527bf550a719374f2816aa850d"
+    sha256 arm64_golden_gate: "456468f19a2503de727d6402bcba7f7c9407be431bb1e4bdd99e3d151f9c0514"
+    sha256 arm64_tahoe:       "357275a0c9f3fc6bd305c4867bb2dcab7594ac628c9e8b0e9588f4fd73688563"
+    sha256 arm64_sequoia:     "acdee4634de067d9b608e6ec4b3a21b30136d98310b5eea4009070ed64cda926"
+    sha256 arm64_linux:       "6c49f2216d8251e1e6b4a88126f034c5f53116df53ccc92893d40da9d03f4045"
+    sha256 x86_64_linux:      "43fc854b32cd7aed8ed67402836da9b7eb1ceb5e2b6b01e89a6693eb351dd0ad"
   end
 
   head do
@@ -42,6 +41,8 @@ class Global < Formula
     url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
+
+  allow_network_access! :build
 
   def install
     system "sh", "reconf.sh" if build.head?

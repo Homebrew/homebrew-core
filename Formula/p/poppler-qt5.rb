@@ -12,7 +12,7 @@ class PopplerQt5 < Formula
   end
 
   bottle do
-    manifest_sha256 "3407acc8f9df3c3721189e448a9fe81faaa7ea16509c51e4f6660baa730f96c8"
+    manifest_sha256 "9b24dff355e1579b6996fcbf7ab031a8a5c67393a891914cec570973b97e4e57"
     sha256 arm64_golden_gate: "eb5c9bb7524754642e3c1358662c2977bb67a5c8cba9eb749c90c3cf6f585d08"
     sha256 arm64_tahoe:       "0ec4bfb1770667ec1f16f9d02d7d2fa0419e5eca73953dafcc45076de53bf045"
     sha256 arm64_sequoia:     "9dcb0f493aa2995442fb1630bcda69b19f7a7facd39c758728fa706cb7beb283"
@@ -67,6 +67,8 @@ class PopplerQt5 < Formula
       regex(/href=.*?poppler-data[._-]v?(\d+(?:\.\d+)+)\.t/i)
     end
   end
+
+  deny_network_access!
 
   def install
     args = std_cmake_args + %W[

@@ -11,11 +11,13 @@ class PicardTools < Formula
   end
 
   bottle do
-    manifest_sha256 "2ef4523f10d16ab8a9c9e072b57fab47dd2c68ac8bf2c2da30c667c850b79f43"
+    manifest_sha256 "74e6f853bb682a62e23ed639a6f8994bd3a14a69e6bc7646dd96ace0ddbb52c8"
     sha256 cellar: :any_skip_relocation, all: "ccbe234ab7b0642822fae316e80b74614b4ca908c5abf3c203260d9ff28d50da"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install "picard.jar"

@@ -1,14 +1,14 @@
 class Quantumxx < Formula
   desc "Modern C++ quantum computing library"
   homepage "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0208073"
-  url "https://github.com/softwareQinc/qpp/archive/refs/tags/v8.0.0.tar.gz"
-  sha256 "fd58258fd9c15554713f43fad25ed2676f59a8c0df7fe7996c22d45ae3cb3eb2"
+  url "https://github.com/softwareQinc/qpp/archive/refs/tags/v8.0.1.tar.gz"
+  sha256 "6b44d24c44eeaef6eb7c5e26440a4655605e56907fa33f05cc68247a7e4498c0"
   license "MIT"
   head "https://github.com/softwareQinc/qpp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "caefd9734c4bc2dfcfd3b2e5a4ebbe84d069481435c073bd4bb46329775389f9"
-    sha256 cellar: :any_skip_relocation, all: "0750d36e8676217a618b4f2ab85bb5a2f04a44cb88c7aa2243f8a11c807eeac9"
+    manifest_sha256 "1c9319aa33cce2988feb8c9b27d8c5b1540f59ffa191f1826587785867a32f39"
+    sha256 cellar: :any_skip_relocation, all: "220ef5ae06d7300619d1b44773b644034d0d9af5fe53f99df2a582fd3a0c71e2"
   end
 
   depends_on "cmake" => [:build, :test]

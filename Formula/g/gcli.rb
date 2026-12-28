@@ -1,18 +1,18 @@
 class Gcli < Formula
   desc "Portable Git(hub|lab|tea)/Forgejo/Bugzilla CLI tool"
   homepage "https://herrhotzenplotz.de/gcli/"
-  url "https://github.com/herrhotzenplotz/gcli/archive/refs/tags/v2.14.0.tar.gz"
-  sha256 "ec9150b79af2a4a8333152a93085efa95bb1419a9e0c48b63f916974fc752bfd"
+  url "https://github.com/herrhotzenplotz/gcli/archive/refs/tags/v2.14.1.tar.gz"
+  sha256 "8fcf5f2850adba50e5fb40aaf9f7b8a4d7f25685f9021d0177e109a1c54cb957"
   license "BSD-2-Clause"
   head "https://github.com/herrhotzenplotz/gcli.git", branch: "trunk"
 
   bottle do
-    manifest_sha256 "fc660ee7d0b2fc15a7da647fb98a0d56fd826b35b7fd20132b241553c8f4bee3"
-    sha256 cellar: :any, arm64_golden_gate: "7918700cd15bc09c073b03283a9881236d0b0d6f50485ef93c20555d088d154c"
-    sha256 cellar: :any, arm64_tahoe:       "e52413ae615a54141056c60ca8217cf3c3d10483a63f2b52c8de3c31b23596cc"
-    sha256 cellar: :any, arm64_sequoia:     "4a2bc07bce36b9b117e04622bc41495d686ab6a789dd7d7cc5d8b29aed4ddadd"
-    sha256 cellar: :any, arm64_linux:       "b82ff65a6c6d0b1971cbdd188ce908baedde614cedd9c484eba69ac43959e4c5"
-    sha256 cellar: :any, x86_64_linux:      "179a88f0ef54bc3efc66cf651f57a55003c7e104d43a2e9808e1aea789069e06"
+    manifest_sha256 "89bf0c7e263e2ee61ddd929e0949b320d84e920e0c1fcb0bcba73093ad88d1bd"
+    sha256 cellar: :any, arm64_golden_gate: "053815b58929ff4b47770c8251a64ee00585f08e8a0d45b8e00711af8143761e"
+    sha256 cellar: :any, arm64_tahoe:       "1af95e26f52e9d59ee8bfcc893f45e8a872010b195397f1dcb3be2ad29523924"
+    sha256 cellar: :any, arm64_sequoia:     "0f291071ec6d81c8d4474e8bc0c1972510f32d09b9b4bd702a2ed14f67708b52"
+    sha256 cellar: :any, arm64_linux:       "c41a0ec1b428277bd61050f1842a8d354d5d4e01e79561f2bb3dcd7f502b2845"
+    sha256 cellar: :any, x86_64_linux:      "1b1ecf5c5411e53a9af8fbfc70579534b0e4546228c0baafc3db08d3069411bd"
   end
 
   depends_on "pkgconf" => :build

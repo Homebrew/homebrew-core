@@ -1,17 +1,17 @@
 class Nvtop < Formula
   desc "Interactive GPU process monitor"
   homepage "https://github.com/Syllo/nvtop"
-  url "https://github.com/Syllo/nvtop/archive/refs/tags/3.4.0.tar.gz"
-  sha256 "7979f425dc2b748ff191e3999a0994af6154795e0e8640fae1e177684a296e08"
+  url "https://github.com/Syllo/nvtop/archive/refs/tags/4.0.0.tar.gz"
+  sha256 "768d0f8f0d60c01cff8bdc78d5913f3be2e0fb0ecaa65aab7386307d8def3bff"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "390be4e76c9c24ac5058a24584a8501c309ea867e3a36f6d8b78200f0dd63895"
-    sha256 cellar: :any, arm64_golden_gate: "51f654b4dc7a59dea8752df811b77801eef3244d73faaa47ea6415bc187fe873"
-    sha256 cellar: :any, arm64_tahoe:       "559c770e90849e10b207bb0cac9a4828f74b39115b607c54edd65073ccaed1dd"
-    sha256 cellar: :any, arm64_sequoia:     "2573b08206524a93f5a56e9ab2c294e261c97fe09fed65992eface285dc7e1d3"
-    sha256 cellar: :any, arm64_linux:       "043bf47ac3227153b7948e242b36f7ac70df5d6fbf09eb40c1edfe848dcab7f8"
-    sha256 cellar: :any, x86_64_linux:      "bc3fcebf0604907b2908b5d7e91d0b30ae97509ea71bac433b1fd3753928a598"
+    manifest_sha256 "a22253772295be67593f5a0825ab19663f3e91ab9313b1cb728939845bce1dec"
+    sha256 cellar: :any, arm64_golden_gate: "7ffd1a85edac4c6bc579428979a1137f2de05ac46e2f8b07bb11f7d97828b0ac"
+    sha256 cellar: :any, arm64_tahoe:       "b4d0debe62742c06fb4db7b5eea7e1051e9664419b0d21cd830c3a7c745fc395"
+    sha256 cellar: :any, arm64_sequoia:     "fc0d35ed5ea95567c77b50c7c551d3301649fbeb7426bb8fc5d02e68627e6f3d"
+    sha256 cellar: :any, arm64_linux:       "03c0da3974bc081907d75f92b490b61287255b710350e0ead11b9b4ccb5d4390"
+    sha256 cellar: :any, x86_64_linux:      "c997a587db2fa6920bb8530dee04104dd8ce8acad86667d3d77bc37870a330f2"
   end
 
   depends_on "cmake" => :build

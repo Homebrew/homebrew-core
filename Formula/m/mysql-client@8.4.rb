@@ -12,7 +12,7 @@ class MysqlClientAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "e8354c1a07bb6f0a0892ee3567b80c226222aa97f6704a913b720ac04298bbb5"
+    manifest_sha256 "c03be797c71b98e939dab8b52736958470801111b155011ad5e667ab8daca148"
     sha256 arm64_golden_gate: "1df53a76760205288ac5424dff46748bc3cc149f1d3ac71415f48fd6615e9841"
     sha256 arm64_tahoe:       "e7b212b5cd602f9d413068a6dfb89d324eaa79926dc6c312b19645285e291c4c"
     sha256 arm64_sequoia:     "b8d0a9266eb0670bfce1538005ef3f87d328fccc6f1646181c2eb647375b5423"
@@ -43,6 +43,8 @@ class MysqlClientAT84 < Formula
     sha256 "fd0eb6d47ce5aaef43e58240d9884d04b1ee30fd3c57395b405d9400ae136a02"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)

@@ -6,7 +6,7 @@ class Pmdmini < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "0aed2453fb271e79d782393cfce584a33c554042ce3927ab9717e843eeb273ba"
+    manifest_sha256 "fb7b778b49d7ac7042b41b6b44e9ae63d2084c4b7b2791f0bd34d0b758eded42"
     sha256 cellar: :any,                 arm64_golden_gate: "8bf29dd17854515f548608654c20c54a1a34c2b855aedcc1665ffbb9ee6be282"
     sha256 cellar: :any,                 arm64_tahoe:       "f8e542c127cf51bbdc497e778ab932849fdc4d88e49ee9d7b0e127eaf5d74242"
     sha256 cellar: :any,                 arm64_sequoia:     "d3d140be8d8be65eaa695bb6e2b83964e989e141cfdd7ab8d2c9e05d81b55f54"
@@ -44,6 +44,8 @@ class Pmdmini < Formula
     type :backport
     resolves "https://github.com/mistydemeo/pmdmini/pull/3"
   end
+
+  deny_network_access!
 
   def install
     system "make", "CC=#{ENV.cc}", "CXX=#{ENV.cxx} -std=c++03", "LD=#{ENV.cxx}"

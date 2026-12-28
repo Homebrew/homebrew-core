@@ -1,18 +1,18 @@
 class Atuin < Formula
   desc "Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh/"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.27.0/source.tar.gz"
-  sha256 "651c85e071d5cb0c49ec30b2b52b79b166a7d3e7d1693662fadd16ad9ada913a"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.29.0/source.tar.gz"
+  sha256 "c0d24bf2d9a6885be33b57a3c7ec878d82d697eabfb2eea9d2c2385cbcf8e938"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8eed7780cf084f0afad4a0102cefdc0fe918906e6f17daa970a30caa101007fe"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a740f6fd7850cad2c0507c628c1bb700e76e582efe6671e12d77098cd86c68b7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "009fe8cdc2a7af94d6f2c4f257f27af131d03c9e9af65dbc67de06a4191455d4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d28b012f4fdda550a6be67396e73d85ae5c9dcc04d6e2322635ca74468bf8c88"
-    sha256 cellar: :any,                 arm64_linux:       "f76b5be1a81f12ee8c7174a19fe71cc04c3ee588eb835fbd1d68590d6991ea13"
-    sha256 cellar: :any,                 x86_64_linux:      "7e9f119aa52382a2e139dad2541574007acf5e976280e31d3ceb9eebea31df95"
+    manifest_sha256 "15cca733b8c140adfad5d8c60e89e5f547e51f4eeb5df748bf4b63ae5292ee0a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e793791d1c49892ca160838a2d3a74f4eb9f40e05e9a0d214bbcce48da9f2cda"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "748a3728317f21e2bc62049f7269a9e6473ad2bfae184487bb390f6fe50bdf81"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b45ee39009ae58fa0c54ecafe1ad58f9fd5e6ebfa9766d77062f5563af33c39b"
+    sha256 cellar: :any,                 arm64_linux:       "7dd60cbcac3b82a66b16fc12e047f7de3a6350bdf89bcbbba74400b5f4ccabb4"
+    sha256 cellar: :any,                 x86_64_linux:      "1d7601874c2abd64ae78c4d3d6e3adca1b87b4359e71e2a5a4414003bc2e646b"
   end
 
   depends_on "pkgconf" => :build
@@ -30,6 +30,10 @@ class Atuin < Formula
   end
 
   def install
+    # smolqlite's C++23 std::format needs std::to_chars (macOS 13.3+), but cc-rs
+    # can fall back to an 11.0 deployment target
+    ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version.to_s if OS.mac?
+
     system "cargo", "install", *std_cargo_args(path: "crates/atuin")
 
     generate_completions_from_executable(bin/"atuin", "gen-completion", "--shell",

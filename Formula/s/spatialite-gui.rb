@@ -4,7 +4,7 @@ class SpatialiteGui < Formula
   url "https://www.gaia-gis.it/gaia-sins/spatialite-gui-sources/spatialite_gui-2.1.0-beta1.tar.gz"
   sha256 "ba48d96df18cebc3ff23f69797207ae1582cce62f4596b69bae300ca3c23db33"
   license "GPL-3.0-or-later"
-  revision 17
+  revision 18
 
   livecheck do
     url "https://www.gaia-gis.it/gaia-sins/spatialite-gui-sources/"
@@ -12,12 +12,12 @@ class SpatialiteGui < Formula
   end
 
   bottle do
-    manifest_sha256 "ede6bd1fb84991b280e0f8ced3412e8f28a8a02ddb3dcda0aff7a5f5d982ab01"
-    sha256 cellar: :any, arm64_golden_gate: "f84911fbfd5c14dfa19a845bcc4afe84a44da9c9544a69164c12dd22d46105de"
-    sha256 cellar: :any, arm64_tahoe:       "0279bbfd5b7ed42c3608eda754e488c8ee6f713f228bb8835c4a6525e83d2dd5"
-    sha256 cellar: :any, arm64_sequoia:     "c3c3b53196d2c4c5168c3d6c152285c2faebe7396234e8e0510978d46280474c"
-    sha256 cellar: :any, arm64_linux:       "883ef477c8d412fc078ee19a1c2b9824379ee6617e3c802dc2b0f68151591ccd"
-    sha256 cellar: :any, x86_64_linux:      "43ee25b8f2900b684ebc4991676eea0e4e449e9ad85d8be8dbe8a044adc9a026"
+    manifest_sha256 "549a1a0cfc46bf29b21bedd28dcbf57ddc55bfa5d9b56959ea356965bcd2ead5"
+    sha256 cellar: :any, arm64_golden_gate: "88e37ba794df7616a0a016e88527f18696df3aabfdcb4944068f3230a5c0b260"
+    sha256 cellar: :any, arm64_tahoe:       "8498cbe9c44ada906ef6c2e7e428f3677538de346e0985fe9c3c4ebfd369afcc"
+    sha256 cellar: :any, arm64_sequoia:     "5354b84a0cc8b317027c75d8f26f0fbea0811fe904c13574daee3f589b951b96"
+    sha256 cellar: :any, arm64_linux:       "ab5eca7833992d13dddecc5f85cb0da86c4ad30a694cf6bf4833b42cabb4025a"
+    sha256 cellar: :any, x86_64_linux:      "3027de6f481c68e5974621e3ef2e83282d9cb96d7dc93fe34dad7749dd3f7e7e"
   end
 
   depends_on "pkgconf" => :build

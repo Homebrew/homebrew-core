@@ -1,8 +1,8 @@
 class Grafana < Formula
   desc "Gorgeous metric visualizations and dashboards for timeseries databases"
   homepage "https://grafana.com"
-  url "https://github.com/grafana/grafana/archive/refs/tags/v13.4.0.tar.gz"
-  sha256 "b1e8b23b2e5cfdc5979d122f305951803ae600c648f084f6d212461abe5d2b51"
+  url "https://github.com/grafana/grafana/archive/refs/tags/v13.4.1.tar.gz"
+  sha256 "e9c0963e8bcb7f8d1fc81b1d1f74a3d001942ffcd10a0abbfcb94ea4c99f8866"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/grafana.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Grafana < Formula
   end
 
   bottle do
-    manifest_sha256 "c249fdff70442466b4620f812523be90ec56913993d125ba3827294dd885f149"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f67f5b90cfbc77f3e9be4cf8befe6418bdb763af2bb0c4be431b7a90131573c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "847c6b050b65cd841ef6401a3f2ee4e9fc0aa44a34a1c29500a09dbc4893c2f2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5af03ab6ec6877a61f0b573325dae7b23f59d8e3156fb6361da153b26df57ddf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ae7b11eea02b118bd2508f74653b1c1ea851b530f3b8bb1f77aab13fd71ea372"
-    sha256 cellar: :any,                 x86_64_linux:      "e407cf23a1e1747ea1c06e2d6c1d7584c115ca67fd48ad8fca8c588a9be585d5"
+    manifest_sha256 "98e7f7ba4bb1d01821875b963dec1463afcfa782ba049f06939c1926cec07e60"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cfc39ac6eeb90e0cb9374a5739705c9ea882b31573cf0a6c6ad1a01c5f0463ce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0888d40ded2255a17be217f4da6405d59f6f4929f27fab4a76cbf5e089cb9521"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "860521a63ca6246f109bc1c33f839146ab879ebf43dfa60b98da4a3867d97015"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "53d9633a97cde0ef1502fa83cc7b10c4d5603d1a2252e6be772b0777a286529b"
+    sha256 cellar: :any,                 x86_64_linux:      "ba8e696f848275448069d0c1036706493eebb12bb5795dc65b1c4600c4b03099"
   end
 
   depends_on "go" => :build

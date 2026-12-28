@@ -1,17 +1,18 @@
 class Tagref < Formula
   desc "Refer to other locations in your codebase"
   homepage "https://github.com/stepchowfun/tagref"
-  url "https://github.com/stepchowfun/tagref/archive/refs/tags/v1.14.0.tar.gz"
-  sha256 "a422ed19499436ed126bd9b53c8744cc4ab81832f90b1b6ae8481ecb5ed4b1d8"
+  url "https://github.com/stepchowfun/tagref/archive/refs/tags/v1.14.1.tar.gz"
+  sha256 "53dbab64d87eff0c774f049f3ccb0ee2f9548fbd2bd5f93f94a6d88591ed3bd0"
   license "MIT"
 
   bottle do
-    manifest_sha256 "e109e8d38686dd04a23b4eb7afeb7a11488f13215e4e861097ae47bf59bcb26d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28c05dd13d6b9b7904b410fcc83c7f7c144b2e0fd9b872ebf6d98b661e394fc5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f7c935aa0d4d42e47fd935cd98083d1937a66d0e5c33a5683d2ef40e6cdcc53"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3aad5edd2d0b625552ea9c5d7fbedc995bbd40243095d1435b4a8d27777460fb"
-    sha256 cellar: :any,                 arm64_linux:       "617cc3b000daaeba096ef02da2ea3b6f183880fd634daba4bab9897a97f8be76"
-    sha256 cellar: :any,                 x86_64_linux:      "2d9f0edebf2b55aaa44e90927ecc94ec45b07298d2964a5c7d1171aa01dec2ef"
+    rebuild 1
+    manifest_sha256 "c7c14d52f3ccff77e40862a0f08828afd70d92b948d9ab5feaaf179791bd1e4f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1edab561752768bf302c081a5e99ac3b1f1b2ccb2e326df6cd192f312113443"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea6bf49e40377729b2f4ab7c20aac3944500237dcb8808c35089a4beb108627a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73ad6d453c0453f9cdc4eb076ba95d453da804e7058b83ff140ec7cc1ca76081"
+    sha256 cellar: :any,                 arm64_linux:       "2b71a66ebe7b26c02efb7b4aebfbaf3f3e0b3db331fc73a30c9fabba222bf039"
+    sha256 cellar: :any,                 x86_64_linux:      "570727ced9d07690f113d89cbd4325ff03b9f6adb633b0a8875645bf657375ff"
   end
 
   depends_on "rust" => :build
@@ -24,6 +25,7 @@ class Tagref < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/tagref.1"
   end
 
   test do

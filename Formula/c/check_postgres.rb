@@ -2,6 +2,7 @@ class CheckPostgres < Formula
   desc "Monitor Postgres databases"
   homepage "https://bucardo.org/wiki/Check_postgres"
   url "https://bucardo.org/downloads/check_postgres-2.26.0.tar.gz"
+  mirror "https://ftp.openbsd.org/pub/OpenBSD/distfiles/check_postgres-2.26.0.tar.gz"
   sha256 "a3b135c1a205179410ee7b694e528704ebc12358781c98d3763d835872366995"
   license "BSD-2-Clause"
   head "https://github.com/bucardo/check_postgres.git", branch: "master"
@@ -12,7 +13,7 @@ class CheckPostgres < Formula
   end
 
   bottle do
-    manifest_sha256 "3bcf891d2c97d722b9c5935bacf4867c9bf6f21cbd56242c6cbad73d7888bf92"
+    manifest_sha256 "fdc8b804ef864663e4639c2cd40d02022afff7054a5c7dcf9f35b9e45e3c29b5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "241011e869155e319248253d2f90ec4cc4ea411cdbc5eb884c5ba529b980c883"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20317c9b4534bb9bb63f3318637c8d3b65162a78c7201f9f24d3e5f62efe178e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "357245d50daeb670b0e7acdf6ba808e045a3246a6a1666cded448100b78ffda5"
@@ -30,6 +31,8 @@ class CheckPostgres < Formula
 
   depends_on "libpq"
   uses_from_macos "perl"
+
+  deny_network_access!
 
   def install
     system "perl", "Makefile.PL", "INSTALL_BASE=#{prefix}", "INSTALLSITEMAN1DIR=#{man1}"

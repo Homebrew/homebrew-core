@@ -7,7 +7,7 @@ class Usbtree < Formula
   head "https://github.com/gnomeria/usbtree.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b880bd71ceaac35d115f93c1af9ae30bf9aa931f277e109bff9e3d108050ea95"
+    manifest_sha256 "0d875f9b3a025454d5fe00f9b7d132d432c8b59b6567491fd2df728b05a9775c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "321b6c5304da843cd0df48866572145bbc0bf3605f231d8f7c97b134888b692f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82e4a5c16b51519754e2462e53421889b41e6b6287fe853fb2c8c28f378c1c8b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7dbc6c15acaec2741f0384fdd8f9e7d26b59d56b511fb2d48aec696e7d69f522"

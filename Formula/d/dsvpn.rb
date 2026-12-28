@@ -7,7 +7,7 @@ class Dsvpn < Formula
   head "https://github.com/jedisct1/dsvpn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e6435de2157994f75d7b0ddafef76ad0e4d46774fab59f83278b51bb0adb45c2"
+    manifest_sha256 "676d098d338c011b80e03c0e70462e1b93647efd927f53ee017e2c00d41d0058"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bdead0d792944c4091c52da07dec149d6189133c7ae4d275c4179554560a71c5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b639ed6155a97b325bf530ec77651837cc76e67bc31d0a5140264322ecb419de"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd69e59e85352804e32aa226e4e4dc479f70c7ec857e44399d603630437a0873"

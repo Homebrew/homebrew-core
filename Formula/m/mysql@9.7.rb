@@ -4,6 +4,7 @@ class MysqlAT97 < Formula
   url "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1.tar.gz"
   sha256 "7f399c598797c6fc0de9a97cbd68008150396ab32cb27f8bcb9746217371237f"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
+  revision 2
 
   livecheck do
     url "https://dev.mysql.com/downloads/mysql/9.7.html?tpl=files&os=src",
@@ -12,12 +13,12 @@ class MysqlAT97 < Formula
   end
 
   bottle do
-    manifest_sha256 "bc14f3653584d8112c63d515142e3bc1c2569a8b10aba1d4a8768a9317b9f619"
-    sha256 arm64_golden_gate: "aea3cb5d54b2fe6b393f009203555f9dd66b7c730bb4b56cef1222d0ecf39982"
-    sha256 arm64_tahoe:       "537bf26c1d22db6cd7c861de49c0c45a205e5630288aed615d60d035d5ad87b1"
-    sha256 arm64_sequoia:     "1963d0f50fec360a1bd5e68380fbe6cb47b537cf88970f94b120074be2bb3a2a"
-    sha256 arm64_linux:       "82d03cfa50c5518d9db0537ac4a3be6f48cddb84f96a9e57848467c4ce7b7318"
-    sha256 x86_64_linux:      "3057c4acef457e1bd901c14232a1e1bf647e0c35b9d2dc538369029936c33bee"
+    manifest_sha256 "6fcc550e43b4b95d80e03ff279fa620b1aa940662067f6cfc9a641e80901a694"
+    sha256 arm64_golden_gate: "7ce44ec802f134fc2d816b365bd314418c8251b7e33c6c66e29224d9ffb901f6"
+    sha256 arm64_tahoe:       "53af706ed373050ea299bd854a5a8963661d6eb0cbf0c8434deb1d05f4cff175"
+    sha256 arm64_sequoia:     "f7cf849602d9003cd72f8fa21b7932d383f810855b8659a316ff8ae1675668ca"
+    sha256 arm64_linux:       "7e59fe94363e3513a4a5d2ea03fe546fa7ef7b5e8ed3462497800d5358906ac8"
+    sha256 x86_64_linux:      "49cecb7926686839e6564c7e167170e615902ef8962a84bfa5c70eb166efd1fc"
   end
 
   keg_only :versioned_formula
@@ -76,6 +77,9 @@ class MysqlAT97 < Formula
     file "Patches/mysql/remove-boost-check.diff"
     type :unofficial
   end
+
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
 
   def install
     # Remove bundled libraries other than explicitly allowed below.
@@ -182,7 +186,7 @@ class MysqlAT97 < Formula
        - brew services stop mysql@8.4
        - brew services start mysql
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default

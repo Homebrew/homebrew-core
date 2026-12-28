@@ -11,7 +11,7 @@ class PipewireGstreamer < Formula
   end
 
   bottle do
-    manifest_sha256 "1d15e6ff2b22e5e54cf903644412aa9d29835244b017b9fed39f8df9a1c8a3d0"
+    manifest_sha256 "b87d1adfacd60d62509681535aa1a9ea816fd176e9b35ade8848e8d49369e51c"
     sha256 cellar: :any, arm64_linux:  "4c9a49a1a9aab8a8df0091237ee57af8f60dc04c2fd450ae0c2ba07f5588cfc5"
     sha256 cellar: :any, x86_64_linux: "70000b6fd0b74b0496189ec41f6224472a59bc1ad452fded686e408b0062af63"
   end
@@ -23,6 +23,8 @@ class PipewireGstreamer < Formula
   depends_on "gstreamer"
   depends_on :linux
   depends_on "pipewire"
+
+  deny_network_access!
 
   def install
     args = %W[

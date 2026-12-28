@@ -10,7 +10,7 @@ class Fred < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "fb8e64c06c220141922d060ae82948820dc2677b0ed04416e4e7594bb8ce0590"
+    manifest_sha256 "d16dfec8fbac3393ed4b4089799ca5877868d6fd7abdbd5dd46d26ffe88a403b"
     sha256 cellar: :any_skip_relocation, all: "6d6ab3235fe432b975df52376d88933d6abb4387c72b79659c0508bf82df2a98"
   end
 

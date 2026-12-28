@@ -13,7 +13,7 @@ class CargoCyclonedx < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "5a60a13eb9bfb0ae1f07b081e94b42dbc29b1bfc4c3401abb35e29f45eeb1ec0"
+    manifest_sha256 "6a77cd50616a5460f422d0dbd49b89978a51166225585a41fe868355359cd3f8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b97a60ca7a1c1cb9efff230726c88e0cc4d11bf29e397cf47a0da256f622c3c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "801a7070bed32e6004d20c0abd06102d442639f6389951397ea352e6201b2c20"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c6d1bac217ad86bb5d105c5bee6c4ccfab293bcffe8aef7aa7cee10144631a2"

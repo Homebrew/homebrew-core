@@ -8,7 +8,7 @@ class Instaloader < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "9b09877dc8307ee3da7801dadf7d21c4c9b347522a638b3485140bd683047fc6"
+    manifest_sha256 "c0494792869691017d4d29b05b981c89b5b2735102bf1f61254248458b41ff37"
     sha256 cellar: :any_skip_relocation, all: "263ab64552bad3e400149b07fe9726996c94bf32130ceb73c5bebc5cbae36818"
   end
 

@@ -1,18 +1,18 @@
 class Imgproxy < Formula
   desc "Fast and secure server for resizing and converting remote images"
   homepage "https://imgproxy.net"
-  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.26.tar.gz"
-  sha256 "3775fdd5ecf41bd69b2acea6ce9eeecfca41ccb85318f091ee475a71be8310cd"
+  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.28.tar.gz"
+  sha256 "b8c1347c5ed914b636957a6dd4073e43f097b4240d795e2dac30557de17eb2d9"
   license "Apache-2.0"
   head "https://github.com/imgproxy/imgproxy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a1c334869f52ea9f12971e6e4d81e2ea8bfab18c337d5f61f0cc523e81eaa691"
-    sha256 cellar: :any, arm64_golden_gate: "7ed052857fac24dda83a358bd9a1080b5947d7dc0c45ebf0b50db42cb7341197"
-    sha256 cellar: :any, arm64_tahoe:       "977f3ef8ee6bcba57b78ef7902c129a2af4871f41b6ba3a3f097a30e253b28ed"
-    sha256 cellar: :any, arm64_sequoia:     "eb89ad3b8688b580c5d9a882d239c132efe91f13f50bc0493b878a23c3b82e36"
-    sha256 cellar: :any, arm64_linux:       "b61df6be3cbef0e01ba521b4c343515acfe06275189ebb74cbed8400c4777b60"
-    sha256 cellar: :any, x86_64_linux:      "f4c8bb8b97c4fb3e1b6ff11028712fd974b2366b1a7d0df4d242ab22e1419e0b"
+    manifest_sha256 "1914e8cb82902c1708bd45850273eb7baeb24b6aefb28f21789059e0154b7e90"
+    sha256 cellar: :any, arm64_golden_gate: "f8b7d14e50243c58359494c22bf328981ff3028463c08bc5cbf80dabff7add4e"
+    sha256 cellar: :any, arm64_tahoe:       "c79da01caa1eae46ab4cf79d2cd0039820611a9b11902c4f68b600b20156b8e0"
+    sha256 cellar: :any, arm64_sequoia:     "3e09939162220e6b2a0db75b8212ffbe54cd63b76fb7848b05d7e4f7ee141891"
+    sha256 cellar: :any, arm64_linux:       "8519b1caa4628d7751269ed3656f22cbf9636c50c99e143130f06e96eecabba6"
+    sha256 cellar: :any, x86_64_linux:      "4743962972210408f4ab492d88b52aaf5df4d6aaebd8d030fad6a5e71c850004"
   end
 
   depends_on "go" => :build
@@ -22,6 +22,14 @@ class Imgproxy < Formula
 
   on_macos do
     depends_on "gettext"
+  end
+
+  # Remove vips 7 compatible code
+  patch do
+    url "https://github.com/imgproxy/imgproxy/commit/1a48f4f6cc6e5667f7963a12431a990b1e16b9e8.patch?full_index=1"
+    sha256 "29b4e36d6e18c5105fcd5474cabf38967100bea3c47af327f5271406773dccab"
+    type :unofficial
+    resolves "https://github.com/imgproxy/imgproxy/pull/1755"
   end
 
   allow_network_access! :test

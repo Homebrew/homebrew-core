@@ -7,13 +7,15 @@ class PassOtp < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "df7c7091eb7bfd81c2beff0f71abd079488a26941d40e29915067e31850d0606"
+    manifest_sha256 "cb4ee012dedf320b4aee4c1e2b4af1e68d1fe738d05e5f1ff8ff12816dd708b9"
     sha256 cellar: :any_skip_relocation, all: "e79fd90d07ba181d43a57123d3dfa85abbf2abf93f58dcb431e64823fcc7a19a"
   end
 
   depends_on "gnupg" => :test
   depends_on "oath-toolkit"
   depends_on "pass"
+
+  deny_network_access!
 
   def install
     system "make", "PREFIX=#{prefix}", "BASHCOMPDIR=#{bash_completion}", "install"

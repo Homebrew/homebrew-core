@@ -2,18 +2,18 @@ class Cosign < Formula
   desc "Container Signing"
   homepage "https://github.com/sigstore/cosign"
   url "https://github.com/sigstore/cosign.git",
-      tag:      "v3.1.6",
-      revision: "252f10a80ba871152a12e5ee324ad1e02c85d079"
+      tag:      "v3.1.7",
+      revision: "b885999ed48e497e2d8992e9bb89a3b69eedf687"
   license "Apache-2.0"
   head "https://github.com/sigstore/cosign.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c19b4d38a9761b8312ba603fb10bdde9dc7243fede31abdc3c589c4e7e72127d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48551a51ac041e96a674992554f393815ba533b5b2cace343c0f32e014d93947"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "48551a51ac041e96a674992554f393815ba533b5b2cace343c0f32e014d93947"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "48551a51ac041e96a674992554f393815ba533b5b2cace343c0f32e014d93947"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3aa3e7d393134b87e3240b70d16e96c8bf0c9cc846ed76d24ab255d9be1d854f"
-    sha256 cellar: :any,                 x86_64_linux:      "7cba90acb6001e949e3bf7c4595f326a814b63ad51c6129f8e61ca44ca8c5efc"
+    manifest_sha256 "77a2b6f6700673662c079c0c53a9193dbdf7f480f2cef727ef4f3d18fe178b4d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82361777346d6480c71a4bcb66a742f4035737f724652684b69fc17f2b80da53"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82361777346d6480c71a4bcb66a742f4035737f724652684b69fc17f2b80da53"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82361777346d6480c71a4bcb66a742f4035737f724652684b69fc17f2b80da53"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8d4528505f66ac8eacc185ec7e407fe9e27c7c5ea634a1998d880bb6b86bada9"
+    sha256 cellar: :any,                 x86_64_linux:      "45b2d189d29217db1e1e7d1abb167d573852740f3a3d6814f9db016b5768815c"
   end
 
   depends_on "go" => :build

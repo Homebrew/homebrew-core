@@ -1,8 +1,8 @@
 class TreeSitter < Formula
   desc "Incremental parsing library"
   homepage "https://tree-sitter.github.io/"
-  url "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.27.2.tar.gz"
-  sha256 "356528363bf7fbad12a2cfeb5a2678c0118ef886a4d69ad9a379db5fdef0735f"
+  url "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.27.3.tar.gz"
+  sha256 "4aa0c32f52ea3088a26e96caded6c663ff8f10069a0e11011f15f320c0e0e0d7"
   license "MIT"
   compatibility_version 2
   head "https://github.com/tree-sitter/tree-sitter.git", branch: "master"
@@ -13,12 +13,12 @@ class TreeSitter < Formula
   end
 
   bottle do
-    manifest_sha256 "4318d967e30d562f54c7884a7bc9671e59e29e62b6bfedc31ad913b3d7cebc15"
-    sha256 cellar: :any, arm64_golden_gate: "a56600a706f2c5cbd1cc811029afb05d976af675f91a454b2835f8b2841753d4"
-    sha256 cellar: :any, arm64_tahoe:       "3a04a0fb2dec9b4634f4ac6f09d5000474e11b50ee5cf6636d4dc8e1f401591a"
-    sha256 cellar: :any, arm64_sequoia:     "8b0045cadd30ba785fcdad8c1f564ce31c9444541ff30e89d19291d4e90b65f5"
-    sha256 cellar: :any, arm64_linux:       "758ad0ad98758c01de97c9693222cea8f35d7570df61a31c68ae93407dfc2f97"
-    sha256 cellar: :any, x86_64_linux:      "ab4f10258eee1386d710007809acd397d8e7d34e0e5485897c5ab0b285613887"
+    manifest_sha256 "3bc1e068a7d9e22115644597db1aa719ab330ac4de07412e4f0ef58d1ab8622c"
+    sha256 cellar: :any, arm64_golden_gate: "e2c2e4bd16eb8f8be1ccc72d64f7ef94b612d8d3ad0fca0df506dc491573abbe"
+    sha256 cellar: :any, arm64_tahoe:       "7240c6508d26eedb8b97131fb6e87cb0fe33fb5892ef75b718ea7282043e2fc9"
+    sha256 cellar: :any, arm64_sequoia:     "a1691cdc176aa1f0eb6bd492881f28ea2975542688f74d3324ac25a7d5c09612"
+    sha256 cellar: :any, arm64_linux:       "efa6e6e43dea066b9b9d7faa08f15098125f6d56e09c8fabb6ebd8d619f507a9"
+    sha256 cellar: :any, x86_64_linux:      "84549014840c971fc490e95dc5cb80fb308c16f183f648e3b1ad67954ec9cd02"
   end
 
   deny_network_access!

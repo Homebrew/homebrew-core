@@ -1,8 +1,8 @@
 class DnscryptProxy < Formula
   desc "Secure communications between a client and a DNS resolver"
   homepage "https://dnscrypt.info"
-  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.21.tar.gz"
-  sha256 "8427c2d3c16a0509db89abaebe7a4390014c7e5919290d5dabef8130c5ff7019"
+  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.22.tar.gz"
+  sha256 "3ac00a25fa45aeebd67bc9f748c33d650f66e2e1d4ab1b568c0e1e18dac7a75c"
   license "ISC"
   head "https://github.com/DNSCrypt/dnscrypt-proxy.git", branch: "master"
 
@@ -12,12 +12,12 @@ class DnscryptProxy < Formula
   end
 
   bottle do
-    manifest_sha256 "8a01bdb59602905b0970c2d1cb9f35c2fe09be571032b78396cdcd8eb913cadf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a949f2a103572ba6b6a11937c11ff377ccbca07a3404ba617dca63cc6ca488a2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a949f2a103572ba6b6a11937c11ff377ccbca07a3404ba617dca63cc6ca488a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a949f2a103572ba6b6a11937c11ff377ccbca07a3404ba617dca63cc6ca488a2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "77294bc45d233e4ff7819becce7dc3361cb765911354c9b6676330845a9d1b85"
-    sha256 cellar: :any,                 x86_64_linux:      "1cd284d20dc71f3958f7779031fc6466dca572cf77da7bca69b9d07aff2cda26"
+    manifest_sha256 "dee0d355b56cd86088b14429280913b35047d7dece0ba4c887355a5182e99a94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6d2b2eb2beea7984e348c300e61e442e359bbfce1d13cc9d5c4c16103dccf258"
+    sha256 cellar: :any,                 x86_64_linux:      "8e111000176733a870eb1281a92bd41175996b438b1e803aa72ffbaefcc03222"
   end
 
   depends_on "go" => :build

@@ -4,6 +4,7 @@ class Agda < Formula
   # agda2hs.cabal specifies BSD-3-Clause but it installs an MIT LICENSE file.
   # Everything else specifies MIT license and installs corresponding file.
   license all_of: ["MIT", "BSD-3-Clause"]
+  revision 1
   compatibility_version 1
 
   stable do
@@ -59,12 +60,12 @@ class Agda < Formula
   end
 
   bottle do
-    manifest_sha256 "6b34dec58d87f94739ca4ad54c74ddfb7a064ef7f14f22606284c43c6e32bc71"
-    sha256 arm64_golden_gate: "e0478c65ac04d2d1b970499eaf0c82f1fc21b8fb3f89f76ad01fceb20b47e77c"
-    sha256 arm64_tahoe:       "19481b6b82ae1b46f11229bff1d750f668188ee78b27b09dc326ed5de54d3c3a"
-    sha256 arm64_sequoia:     "2589fbcdf3002d51ecbd4962939192faec73329488de84b0884e9be8f26202f3"
-    sha256 arm64_linux:       "3fdaccba57db4008ce9a87d516eb904711934d6e3f69e12512d1a7a97b7e39a7"
-    sha256 x86_64_linux:      "9beb80c85840ccf791db772736ad66bc69e7e8a033ac824bac132da6ec2dfe99"
+    manifest_sha256 "e962389c3fea85998bd82c30dc62f1f9b210dd49b99b014ac58dfdfce79e839f"
+    sha256 arm64_golden_gate: "8f1deed8943d11029fb018624efa96a20c0c97fc7359a837535c40be98c96805"
+    sha256 arm64_tahoe:       "c03b75c9cdc1e023cf10f863b3c00504ee1850a4e6938a86b5b0de1faeb774d5"
+    sha256 arm64_sequoia:     "67d8c16231876ae1a8c568b14282ab1544168cdadd0ef3c646e5c9242416d720"
+    sha256 arm64_linux:       "12db69b8136064b53b40ec11aa564b76548688b1450ad180629a0eac76d03079"
+    sha256 x86_64_linux:      "a2ffab923b294e2a4ec527aa2fcc99ac33598f7c3fab8e279b989ad065f383f0"
   end
 
   head do

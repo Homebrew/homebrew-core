@@ -1,8 +1,8 @@
 class Proto < Formula
   desc "Pluggable multi-language version manager"
   homepage "https://moonrepo.dev/proto"
-  url "https://github.com/moonrepo/proto/archive/refs/tags/v0.64.2.tar.gz"
-  sha256 "1a10ca064995bcd7850c29dbb4d985e1ccbbfa7f8d8dc49f32aae4c046cd2291"
+  url "https://github.com/moonrepo/proto/archive/refs/tags/v0.65.2.tar.gz"
+  sha256 "feb76eea8e414743b5ece2cbe8c19ffc8b52dd592a018c91b5ea506cb4aec6c7"
   license "MIT"
   head "https://github.com/moonrepo/proto.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Proto < Formula
   end
 
   bottle do
-    manifest_sha256 "decb49606e1ee185e3d4beb100440d490598060a1e22905686596f2d63789aa8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab147ba5ed17bc8be5479ab47ee98224de1c36debbffd9f7b1a7f784371a52fe"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0181bc1abd3861deec1052d9fdc612af5917418f8b73db5fcb5ffdc5d9002cc5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ad5c43f7ef0f7be77f93ab8d7f4fd2c33cceca29947f2f2425552e6a0a6ebfb"
-    sha256 cellar: :any,                 arm64_linux:       "3e5056550c6bc733fc1fbf3d374d7ba402de52e0db15dec992c18ca1ba70cc30"
-    sha256 cellar: :any,                 x86_64_linux:      "c8ad6532530daedfeb9148d8c32b696a220ae36ae038b86e172d4d5d517c112e"
+    manifest_sha256 "adc943f92122dd90e087f196bd315806daec604b29bdf4597087ad7115064527"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b16ebfb7fa7951107b09aa6158992ffaede4f0960379ccd5d89d0d2f6b07d58f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5972990a18379597e5f654118776c28a9961a4f0645575333a4d699f5812157a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32aa06a1e3bbe77bc00555f80c05ce084ea54c7e6a64bd4e4225bda931246d2e"
+    sha256 cellar: :any,                 arm64_linux:       "8f6e3c81f229803b04bace1cf6a1369522383b32fd26cb3652b54d6d378333af"
+    sha256 cellar: :any,                 x86_64_linux:      "da6322986993fc3ee102286fca91cc3080845df0937444d865cca9cdcda8cfd2"
   end
 
   depends_on "pkgconf" => :build

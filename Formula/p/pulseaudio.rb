@@ -1,6 +1,6 @@
 class Pulseaudio < Formula
   desc "Sound system for POSIX OSes"
-  homepage "https://wiki.freedesktop.org/www/Software/PulseAudio/"
+  homepage "https://wiki.freedesktop.org/Software/PulseAudio/"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later", "BSD-3-Clause"]
   revision 1
   compatibility_version 1
@@ -26,7 +26,7 @@ class Pulseaudio < Formula
   end
 
   bottle do
-    manifest_sha256 "e0f6f39e76aa09d9ed2f27c1b12bfd4c67e9cd83e63a8eae97293384c6d1870c"
+    manifest_sha256 "9ef63ef09dd92dee85eed24aa67664ff0ad93a020476b9fcc958c7762d2a6adb"
     sha256 arm64_golden_gate: "76c4d4eea0d3f8a452577dd6083cb1961866fb4a2d3062c9bfbf415c70e681d0"
     sha256 arm64_tahoe:       "205b0d4e91803d44c893af002afd2d001f61edc426f7aa332b55994b86834a7a"
     sha256 arm64_sequoia:     "1a26b32a8d3e13d7d9c31b0ab2c0caef7846fcc2b148704254b555e1f8579e6d"
@@ -58,6 +58,8 @@ class Pulseaudio < Formula
     depends_on "dbus"
     depends_on "libcap"
   end
+
+  deny_network_access!
 
   def install
     enabled_on_linux = if OS.linux?

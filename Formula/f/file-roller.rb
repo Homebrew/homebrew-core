@@ -6,7 +6,7 @@ class FileRoller < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "052a0fd570620f2c6ab2a3ab71fc3541f7ec13ce57dc67df47234680e1fe3dc9"
+    manifest_sha256 "18c43b8c8cd1e3a501d4b5fe944bee75b84f52ec8f1d777805d112dc10c8a66e"
     sha256 arm64_golden_gate: "3c3dc6c47c4107cf489201e47eb5e2d69c4f56cdfbd58eda151d4bbd5de515f2"
     sha256 arm64_tahoe:       "709d9681bfe54f3605b9a5f14f15f8c40b998231f7aabc0179eb93463a43d60c"
     sha256 arm64_sequoia:     "a11745caeb911951a4103ad42640733644a0be448a3cb6583c2e013045156af5"

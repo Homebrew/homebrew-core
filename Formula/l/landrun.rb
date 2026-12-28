@@ -6,7 +6,7 @@ class Landrun < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3a4eb264306ee4bbcadb55be703abcc52d85b17fcf27ab32420b2e24a46c6851"
+    manifest_sha256 "e4164d5bb044b35bc811e262ec9d51423e28d79cad6545a6696a82b2ae8a27f1"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "b215d2a1e29f83981816d4c89c93dcdf929ed871f2c9bccf256954759c50179c"
     sha256 cellar: :any,                 x86_64_linux: "d873f13b8f0ac301014cfc2b51296e4cb063cfdbfa9c16f85b30a0cc5b5b8b86"
   end

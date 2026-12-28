@@ -4,15 +4,15 @@ class Spek < Formula
   url "https://github.com/alexkay/spek/releases/download/v0.8.5/spek-0.8.5.tar.xz"
   sha256 "1bccf85a14a01af8f2f30476cbad004e8bf6031f500e562bbe5bbd1e5eb16c59"
   license "GPL-3.0-or-later"
-  revision 9
+  revision 10
 
   bottle do
-    manifest_sha256 "120d481976382d35b873ea4685fb98c0f7e723bfbf0efe386de31ccf12e1ef6f"
-    sha256 cellar: :any, arm64_golden_gate: "3f0e7cded5b4704e46bce1108c65461c76e97766824a46dfc7beb70330eed901"
-    sha256 cellar: :any, arm64_tahoe:       "e3ae8fbdcf8f3717b1af580d81fe0c36ddb6580fccdeed44bf4eabd3eee2ac2a"
-    sha256 cellar: :any, arm64_sequoia:     "012a25c9e3020c610fb9dcc7484ea5abb3cb98dc8d7b9b11b44bbb42ff20b508"
-    sha256 cellar: :any, arm64_linux:       "98970918fb0a328830d52277406b89c3e7620629b8ee0b691dc7cefa75694b7f"
-    sha256 cellar: :any, x86_64_linux:      "1a99f729488bd0f0880d5bb561131d20c925b83e0b100b8f0c7d3aca8c1c7d2e"
+    manifest_sha256 "75e9a14f72bc00ae020adcf7f4966db51821165dbcf789a586e75d1ce629e496"
+    sha256 cellar: :any, arm64_golden_gate: "243b02b6434f676f6bfba559d23ea8f86bf0188225b194737b8c3c23be05a5f7"
+    sha256 cellar: :any, arm64_tahoe:       "2f14e4e575e8e26a56b51a58acbfb56fa58da488de5fcaf7366feb0afefb6835"
+    sha256 cellar: :any, arm64_sequoia:     "3538ce89e539ba00f23f155eef4029b730c22251e4cd8f9a5eea74298e254d56"
+    sha256 cellar: :any, arm64_linux:       "d0d2884fb700148120854250a9f737f0e833f22374f09533431193dc495e482c"
+    sha256 cellar: :any, x86_64_linux:      "dd276f94bc5f56df104d8e644653499dfb8af36ad11877ef1cf5aebf4c9e210e"
   end
 
   depends_on "gettext" => :build

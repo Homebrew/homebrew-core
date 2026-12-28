@@ -17,7 +17,7 @@ class Fetchmail < Formula
   end
 
   bottle do
-    manifest_sha256 "0be9d734bd938b9b0d6abe1c6db3167c55f23b70214722c3c04a8ea02b8a347e"
+    manifest_sha256 "01d302689aad8f580a3bf2e76169ce596537d1bb487111efa370e5e582f67ac0"
     sha256 cellar: :any, arm64_golden_gate: "ce723917e9a8c9b2a80b1e4afedcc6fec2b8c00508aec0083c3453d215ebda7a"
     sha256 cellar: :any, arm64_tahoe:       "239e8a9cb4f63a6a6047b9bfb91169074020342118113f1822797a169c1687a0"
     sha256 cellar: :any, arm64_sequoia:     "ceae391e272427f2a4ea9b81f261dacc3af1835d5639f61ed17bd8079261f535"

@@ -1,19 +1,18 @@
 class Passenger < Formula
   desc "Server for Ruby, Python, and Node.js apps via Apache/NGINX"
   homepage "https://www.phusionpassenger.com/"
-  url "https://github.com/phusion/passenger/releases/download/release-6.3.0/passenger-6.3.0.tar.gz"
-  sha256 "752c039907e9226da294807c7c2bb2c4937f57c8b39afa0d7ef571239e58304f"
+  url "https://github.com/phusion/passenger/releases/download/release-6.3.1/passenger-6.3.1.tar.gz"
+  sha256 "33d6246cf5155e03a1f6cc20ece5ec9a14df3cc2b23fcb5eebe31e12fd653d82"
   license "MIT"
-  revision 1
   head "https://github.com/phusion/passenger.git", branch: "stable-6.3"
 
   bottle do
-    manifest_sha256 "d0cedda93536a4f7eaffe6865256aa171d90a7282b616a5dac04126adfa23f62"
-    sha256 cellar: :any, arm64_golden_gate: "27fc2c2fd7173c7c6eb61471ca5a1497534878b0f7c60fe701b5a8d9552dceb0"
-    sha256 cellar: :any, arm64_tahoe:       "1040883dbfba5b44c0197af2ca95900ab2ea069382b80c63690b7010e12754dc"
-    sha256 cellar: :any, arm64_sequoia:     "cf78b03bc66e210433b5264165cbfaa4377fdcf8f4d933f3eae3a4a1dafb24eb"
-    sha256 cellar: :any, arm64_linux:       "a997f6ca7a54fa21c0962f26959b20afff4727cfcd6485d12abc8b7238af9a6d"
-    sha256 cellar: :any, x86_64_linux:      "4f44d4fd065c7fc3c31b30cd4beb178c1a34f0d137047d6caa884e2f4f4fac02"
+    manifest_sha256 "fc005ec073bf8b6d86c552a5893b982319d59647303f09027f3d1b8743465440"
+    sha256 cellar: :any, arm64_golden_gate: "4a3c1381c1e124798a38e32277c27982dc836f1ddd63e125033dc73262ec9bb0"
+    sha256 cellar: :any, arm64_tahoe:       "5a64dc6e93e87113df14c60fef4877d94bc1ce8d5bc1728f184193c208e39f0c"
+    sha256 cellar: :any, arm64_sequoia:     "729073b14edc7b4f3a26b7e2ba654868f65d776f32a13482bb7ff37fc413e642"
+    sha256 cellar: :any, arm64_linux:       "18441cbadb5bb3564841d3bf49dfd4c624ed90bda6a89846f6c12851c3792d07"
+    sha256 cellar: :any, x86_64_linux:      "b6766ca5d8c88c230527d45c03d77484b788c34d702eaef627cf608a5521b1cb"
   end
 
   depends_on "httpd" => :build # to build the apache2 module

@@ -1,18 +1,18 @@
 class Xfr < Formula
   desc "Modern network bandwidth testing with TUI"
   homepage "https://github.com/lance0/xfr"
-  url "https://github.com/lance0/xfr/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "7e7829ddcc08d5c023b805b5f5d1fcdf710b9092c5a97683b6e339d62ef0bfb2"
+  url "https://github.com/lance0/xfr/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "c849e97321dcf0538f3eebba04a275b95f7a70c35c6557f8cdb9d0f86481ea3b"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/lance0/xfr.git", branch: "master"
 
   bottle do
-    manifest_sha256 "600841877bb1ef51288a6c7d0a99655827cf64c5686c1dd721f9f277c4394a40"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93cfa69f6861be19832a87371e6e2e0a6b1bd4fc030a8ac901fa85a12b27ce08"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d9898d34a2d7f6a1c008177ab807e047d03ee374acc2df4e0c62b38c3038b95c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a1a8d1c528000312a0016f4309cba66006248d7ff18de0cca9b557fa70aada9b"
-    sha256 cellar: :any,                 arm64_linux:       "5f1e716b3fc567522cef519b4623be0e6c9f754f14da3e1c72b4f86bdb9802bc"
-    sha256 cellar: :any,                 x86_64_linux:      "e103b006d6821c0fec519f8d41c154fcd76f1a45c84678045396e97622724fcb"
+    manifest_sha256 "c6fba4b01777fa41f5eb02d2884ccfba76a45668d17dfb4cfc549644acb013fa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "676486036d365ec7964ab1bcbf213265dfa50ae3d88c35012ecab44367050ec0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "378472534b7f99971d02c70e2cd2343e3096e910960d760e4dac1549d9fb92e1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "410c7b937118e12bf0800a30e9e6226c469963bf13fb555e5560b41c837b69ab"
+    sha256 cellar: :any,                 arm64_linux:       "3ffef69ed1b3dd8fcd02b779f8fe9c84d6c4280cee522f78676a004026cc8ca7"
+    sha256 cellar: :any,                 x86_64_linux:      "f45aa761a72f9b4843e9be68bbbbf40b87d293dbe4a128acc129a062bb952b48"
   end
 
   depends_on "rust" => :build

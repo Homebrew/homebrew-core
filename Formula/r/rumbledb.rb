@@ -11,12 +11,14 @@ class Rumbledb < Formula
   end
 
   bottle do
-    manifest_sha256 "3a054b42f3d6d1853cddf635b06b2ed9b3895f72cbf2651d87e12cdb075968cc"
+    manifest_sha256 "d491a13d0df39c552c2896cb5647f64861eada9b465551cd8ac177effb7d9970"
     sha256 cellar: :any_skip_relocation, all: "c4170f03feb4049f38fa8493c01ec723bfbea79e798766932edc9fd5c3a24a32"
   end
 
   depends_on "apache-spark"
   depends_on "openjdk@21"
+
+  allow_network_access! :test
 
   def install
     libexec.install "jars"

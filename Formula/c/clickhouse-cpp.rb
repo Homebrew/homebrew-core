@@ -8,7 +8,7 @@ class ClickhouseCpp < Formula
   head "https://github.com/ClickHouse/clickhouse-cpp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "192ae6c1a768c457189597d9560e8ad63d16745a197b8246361cb57ae904073b"
+    manifest_sha256 "ef3ea86e71f618938dbef1351ea50f46add3374c3de7472af1dad72701fde25e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8e075d735f1f7a83a1e7df312171f1a30530bd741647a722bd0b552da4a06b5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc59c8e3812ac0243f69277819fb097c4b94edff75ec71eaf442d4fd08b87566"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ca145c9c1ae7a243e04cf0a778f4584c4bd94670856caf81a8cbaa1b12b1b19d"
@@ -23,6 +23,8 @@ class ClickhouseCpp < Formula
   depends_on "lz4"
   depends_on "openssl@4"
   depends_on "zstd"
+
+  allow_network_access! :test
 
   def install
     # We use the vendored version (1.0.2) of `cityhash` because newer versions

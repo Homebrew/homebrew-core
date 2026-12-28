@@ -1,10 +1,9 @@
 class Librsvg < Formula
   desc "Library to render SVG files using Cairo"
   homepage "https://wiki.gnome.org/Projects/LibRsvg"
-  url "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.4.tar.xz"
-  sha256 "31f07d9350dad3f8964fd613c31309ac160fdef13dfac59df6fd082de78d6e8f"
+  url "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.5.tar.xz"
+  sha256 "66c5f04477d5a7b12da2d14fc7d7f4773b43ad3db77746d97d5d4c53c9858b2d"
   license "LGPL-2.1-or-later"
-  revision 1
   compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/librsvg.git", branch: "main"
 
@@ -17,12 +16,12 @@ class Librsvg < Formula
   end
 
   bottle do
-    manifest_sha256 "0232065229508602c3812105b6516147c5dab59eaacf662cf9dffaadb840fbaa"
-    sha256 cellar: :any, arm64_golden_gate: "4bf727a10083f030348c98b94bd1589092527c42fc119efd9b622f37287b5e33"
-    sha256 cellar: :any, arm64_tahoe:       "9e66074a308d2245eb81886bc5648dc22acbb113d80a5076bf45dd5212034239"
-    sha256 cellar: :any, arm64_sequoia:     "7cec71ffb43c1515ab1407fbc4ebee727653d71f9e5b152aa752f3e3d7a4f226"
-    sha256 cellar: :any, arm64_linux:       "efc74b2e1998f5aec882fbd293a878ba19410159d0572392fa4401e7851db27e"
-    sha256 cellar: :any, x86_64_linux:      "f7d77a97b046c52717a3247fd23ec816a44da19b8f03e50453ba4b6d7ebbec6c"
+    manifest_sha256 "36f75e8740cb83909aa2353e4927f76d8b44ad4d3c8b978b31c586fc52010bbb"
+    sha256 cellar: :any, arm64_golden_gate: "e382db3a9f20903575ca1631583a430c76fdf85294c886e453985f69c4023324"
+    sha256 cellar: :any, arm64_tahoe:       "ecb88f33c2e88536dc8d980655270c42826df05273271a844c9ab866b6d86bd1"
+    sha256 cellar: :any, arm64_sequoia:     "56650ad19a086d9a6d4a6e0f5fb9ef08fe88de46832a48a4321a1b1a9ac6d3ec"
+    sha256 cellar: :any, arm64_linux:       "3870d808fc226f491285a7930789f0513c488a80d20c06d9133fc834c3d812d8"
+    sha256 cellar: :any, x86_64_linux:      "a898179652518e6f4837a40ff92daa24fa312b5f393fc67bd6309456d8222277"
   end
 
   depends_on "cargo-c" => :build

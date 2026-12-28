@@ -1,9 +1,9 @@
 class Xterm < Formula
   desc "Terminal emulator for the X Window System"
   homepage "https://invisible-island.net/xterm/"
-  url "https://invisible-mirror.net/archives/xterm/xterm-414.tgz"
-  mirror "https://deb.debian.org/debian/pool/main/x/xterm/xterm_414.orig.tar.gz"
-  sha256 "1c51b31fa05e07cc4d9f18d72b1ceb5cb7bebb6575118f99e6fe2539467ad2b4"
+  url "https://invisible-mirror.net/archives/xterm/xterm-415.tgz"
+  mirror "https://deb.debian.org/debian/pool/main/x/xterm/xterm_415.orig.tar.gz"
+  sha256 "e49e735169ce84f1f9e389f5e84862740f0cc98711bb81f6b9260e41990bd989"
   license all_of: ["X11", "HPND"]
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class Xterm < Formula
   end
 
   bottle do
-    manifest_sha256 "3329d826488036eba5287dd4fe0b2c921d2c60bbe15d66ec688f3a430b8f6dd0"
-    sha256 arm64_golden_gate: "06bf78079c92ab37a758ca20b6a2832e00637cc8f32359757e39d126f9b758df"
-    sha256 arm64_tahoe:       "65be2e6fbccb22a22337c2e49c6442828dbdd20b451290fc1b75cd2d0680131d"
-    sha256 arm64_sequoia:     "d9c21e314ac3af8b376016e4c1f0288918229c390e1764928ff4c2fc4819a93e"
-    sha256 arm64_linux:       "4593b3c546e4c24eef682917232cc02ea1ef85f914ae5dc2478a1513132c7ad3"
-    sha256 x86_64_linux:      "254ed411e47f06e435c9928a8d66d1ebae9e3b619ed3357b7ad4d233b42ef122"
+    manifest_sha256 "fac8f45a03d3e578a253d3ac1999b23125d3a78a7a67001fbaefe481d2805425"
+    sha256 arm64_golden_gate: "e2f2480b21a5e53c7ae8e1598d4dec49d9051f420d6c7f5f35d98f370d08ecfd"
+    sha256 arm64_tahoe:       "364d6e56d79fdc963b0ea0b29ead69bd5fac9ca964122b45a230285370d89e06"
+    sha256 arm64_sequoia:     "4ff2726a445ddb5fd1d5e2258a3f304b10c94e80db423dd7ea012adf4eaf1428"
+    sha256 arm64_linux:       "7669225169d17d92e0699023e0699a74a9ebc9366315b04b4a755d8bc080c8a4"
+    sha256 x86_64_linux:      "117fa67856a9d23d769ee315c83b4abdcf7c218f50f32df7456d2938fc277f14"
   end
 
   depends_on "pkgconf" => :build

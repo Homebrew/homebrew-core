@@ -7,7 +7,7 @@ class Sheldon < Formula
   head "https://github.com/rossmacarthur/sheldon.git", branch: "trunk"
 
   bottle do
-    manifest_sha256 "5ad7f7d6737b0fa7e0f995b6688b6c7253df913e1c29908f18334904325ccaad"
+    manifest_sha256 "945604340d0a3fc5db7bbd66effc11d850c6e992f89e5f422d2846d5217e6610"
     sha256 cellar: :any, arm64_golden_gate: "017709a7c956508c294ec350219f1011f36ec571f680a907a193d8121b21d41d"
     sha256 cellar: :any, arm64_tahoe:       "18ab771fc9e241497734d50929ee2efb44f3d7b432dcb053f7c858f8d90a2b7d"
     sha256 cellar: :any, arm64_sequoia:     "e6326b0108cb63f81ecb3ca6f763838101fc56f048538dbde7c4b7e694036a33"

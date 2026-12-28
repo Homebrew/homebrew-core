@@ -7,6 +7,7 @@ class Posting < Formula
   revision 1
 
   stable do
+    # TODO: remove build network access in 3.0.0
     url "https://github.com/darrenburns/posting/archive/refs/tags/2.11.2.tar.gz"
     sha256 "64f79be3b3d04c8a9653497dc03b9c04436a7db54098f14bb4c2daa1f6626e1f"
 
@@ -22,7 +23,7 @@ class Posting < Formula
   end
 
   bottle do
-    manifest_sha256 "c4e4f4291a715fb56afa1534810c268747b6980bcdbd978920022d88ac0c6d8d"
+    manifest_sha256 "a276e141a387ea8ebff0b1e21c67f8d6e81b70b2e73b397f5aa9e28999eeec4d"
     sha256 cellar: :any, arm64_golden_gate: "6c38c2876835e54b43bfc9a04afd9e0f1d5c2d88737d53dcc9244255db220e15"
     sha256 cellar: :any, arm64_tahoe:       "a15cd53648cfeccb72fbdab061b60865f6f3cad3bf10c89c37939af76813d578"
     sha256 cellar: :any, arm64_sequoia:     "3005489926ed6622294bdcbbfb7e6aafe1050bae6e6b10f63fafc7ca1adfe8d4"
@@ -236,6 +237,9 @@ class Posting < Formula
     url "https://files.pythonhosted.org/packages/ae/3b/4dc3f77ec9c5073467d95b9c9ded466cfba9a8b71a889096a01ac94b9b4e/xdg_base_dirs-6.0.3.tar.gz"
     sha256 "9e8274f6d2514b587d257bda21d7fcf758180343c4ad5a47be0b202548211ec2"
   end
+
+  # virtualenv_install_with_resources needs network access
+  allow_network_access! :build
 
   def install
     if build.head?

@@ -1,18 +1,18 @@
 class Zls < Formula
   desc "Language Server for Zig"
   homepage "https://zigtools.org/zls/"
-  url "https://github.com/zigtools/zls/archive/refs/tags/0.17.0.tar.gz"
-  sha256 "f77940720768daf67c01802ea3cf3029dfd8a74afd7b68b39676c4f814dd992e"
+  url "https://github.com/zigtools/zls/archive/refs/tags/0.17.1.tar.gz"
+  sha256 "59dc5e8846b12dfd4da7e768ea29192dad621f30057dd4074e1b1746aedf6066"
   license "MIT"
   head "https://github.com/zigtools/zls.git", branch: "master"
 
   bottle do
-    manifest_sha256 "890d061c4a6abf1ca442cdf71c871188d959eacfdf99127d5dbeb8d1ddb362f6"
-    sha256 arm64_golden_gate: "999e91008090c76179cd10f9a51300c4aee17c362b569f3b34dc0e13a6679823"
-    sha256 arm64_tahoe:       "d997a2712be7e252c15bdab97ec3508f4cf05cb8918e1fdcfa5874e36b3326cc"
-    sha256 arm64_sequoia:     "65246a8d4c16a17044328ba06466e4e1f6b9eec7e06691db96a6c9801b8ac018"
-    sha256 arm64_linux:       "7a76f669a2b4917028a6bef870a683b403e0b4e688ab136c55d82adf5f7ef48d"
-    sha256 x86_64_linux:      "d54feacbe9cd71284d5d907b3fc79e20ce65e01eddb3f0a837091e5dd4257908"
+    manifest_sha256 "1acbd5345f1cb190fadcf425d567d4dd99b2e8043c4a3f94967dfd83a364052c"
+    sha256 arm64_golden_gate: "4158a76afcbf4b847116ef83153dac87a2879991155949ed1c0bffe48b257e40"
+    sha256 arm64_tahoe:       "da14acabf6fa18128294a9e87d1fdf02ffe9b4b3cc1f89e8679fdd5304b3318c"
+    sha256 arm64_sequoia:     "bd11321fa09967597b5e8cccaf5cdba8cb84b745003f93f38c050308b36f5394"
+    sha256 arm64_linux:       "c44e2fb40e1f42a9f7c6c0cb26bd0ea78e30ef2213fb44f301094c6540d53e24"
+    sha256 x86_64_linux:      "466f9b83b3a168eb579f5410b8648e0487721407781d07f33e4bd520ddaa4e5a"
   end
 
   depends_on "zig"

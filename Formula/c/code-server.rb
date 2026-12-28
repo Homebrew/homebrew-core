@@ -11,7 +11,7 @@ class CodeServer < Formula
   end
 
   bottle do
-    manifest_sha256 "5d2105fe584986d6b7c3e7710b44d43141e8bc6d9a4e9384394e6a4587d462f6"
+    manifest_sha256 "75d7743d35742f2111a45d2737f31996829ea6883eb4d1dec7b88d25f39d6659"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bed9325e10dc948418c3a91263d5eedb5251a3088a9e36dbe8442577f85b6dda"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f7ac4b3e3fe166cc6d861b4135796fdb9d2d30fb1b29987b50418b4a4b34ff8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8487c2ddc85086993dca155ec5b946c8289592351ca6cc66ef607bc7be99c62"
@@ -24,8 +24,11 @@ class CodeServer < Formula
   # https://github.com/microsoft/vscode/commit/98f15b55eaa9ec24b60cad2905d53f721ad67357
   # https://github.com/github/copilot-cli/blob/main/LICENSE.md
   # https://github.com/github/copilot-cli/issues/19#issuecomment-3335871033
-  deprecate! date: "2026-04-11", because: "uses non-FOSS @github/copilot since 4.113.0"
-  disable! date: "2027-04-11", because: "uses non-FOSS @github/copilot since 4.113.0"
+  #
+  # Non-FOSS @github/copilot was used in 4.113.0, newer versions use non-FOSS @vscode/copilot-api and
+  # closed source @microsoft/copilot-sdk-* (private https://github.com/github/copilot-agent-runtime)
+  deprecate! date: "2026-04-11", because: "uses non-FOSS copilot packages since 4.113.0"
+  disable! date: "2027-04-11", because: "uses non-FOSS copilot packages since 4.113.0"
 
   depends_on "pkgconf" => :build
   depends_on "node@22"
@@ -37,6 +40,8 @@ class CodeServer < Formula
     depends_on "libx11"
     depends_on "libxkbfile"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     odie "Do not upgrade to 4.113.0 or newer!" if version >= "4.113.0"

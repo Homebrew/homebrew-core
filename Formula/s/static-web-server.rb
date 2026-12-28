@@ -1,18 +1,18 @@
 class StaticWebServer < Formula
   desc "High-performance and asynchronous web server for static files-serving"
   homepage "https://static-web-server.net"
-  url "https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.3.tar.gz"
-  sha256 "15b5dafb56e8d5ae01c6bd679d47e037637dad3cd70f0470c0d42282f782c79d"
+  url "https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.4.tar.gz"
+  sha256 "69b3532a808a6c06b0c0c83a17f0b810cc6a74c1da8d1ab3c3012399ccc424c6"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/static-web-server/static-web-server.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b82f86c56773df7b314beb0cfd7404960a06ffd67cedea5f9ddbc0bb3bfcfb75"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "892eced624496283bbeea0097e221e5853d1307238a246f8c0e2966c6cee2ee4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0ac2a928dd2b8c120b5a667c920b40f8e97220d61d877d7302060f8f132079ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f685d1f8ca530bf278a8aa059e89318330a08881293e188c4c10923af20b73e"
-    sha256 cellar: :any,                 arm64_linux:       "b786cf02423b8be7a0bff9f29f979fc5650aaee0680c7a456e877ebaa429502a"
-    sha256 cellar: :any,                 x86_64_linux:      "6af4037c82186654c5ddf9513fa95cc69b7d6d04dd792a64f4b0a55ed4f61f81"
+    manifest_sha256 "c15689b9a9322cfa1654f55b73efeed462720fb6ffdd06c56668c2afba907091"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71708b844c175c23f2a401e88fc65356605892dbe1ae6ecd652fdad3d1f2e383"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2080e30e25bf42488942064b880a944a61ac897669f2e2bb7270af8112bcf3b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f419ad52f3cdbffdd4b13fe64622d3734b9cd134167d92ecb1a7c7f14da1fc14"
+    sha256 cellar: :any,                 arm64_linux:       "4a4eb38f49caae10d20e5c3188ed0c99b0e114ae9091ea1204528bfe248a25ac"
+    sha256 cellar: :any,                 x86_64_linux:      "e2cd684b64b366fa3708572acdd74a393227ceb8fce16f5bc87f70c56822cdd7"
   end
 
   depends_on "rust" => :build

@@ -9,7 +9,7 @@ class Planoai < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "9c570dff5f25dee324f3b92d69b20e20363db556474c0b90e749014e5cde334d"
+    manifest_sha256 "48f1ad5fbd15d42cf615104dcd80141142ab021642cc88468f3b1969cc25fc32"
     sha256 cellar: :any, arm64_golden_gate: "7017a108d40ed68ee8a878a354b793789f4867a7d3bb3fa836e13c66855bfae8"
     sha256 cellar: :any, arm64_tahoe:       "46a92e7c5bcc2ccc3f8ec7146a1f49bee63051319968072fec2aa9280d5c4547"
     sha256 cellar: :any, arm64_sequoia:     "175e79a0c4fd3b9396953aceaa9c3e2490d57eaff8c8440e2ae131c68a7c2000"

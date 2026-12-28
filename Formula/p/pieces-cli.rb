@@ -11,7 +11,7 @@ class PiecesCli < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f0b50ccca33a1c86cc6b805bde19b22b0e9f2393c18de381a27e066e0896bd1f"
+    manifest_sha256 "7bb649bb40d99e47265dd5ef595b3c9f0d1c16420d552cf284e327530515bcb1"
     sha256 cellar: :any, arm64_golden_gate: "d732d50cb0e42b50905c404a67e026c626f2aa032ec4296280ad78697a68c0ef"
     sha256 cellar: :any, arm64_tahoe:       "c1fc9470bee9a712e33e6d78135eb0a28fdbb630e10af074853dc93dee67ed73"
     sha256 cellar: :any, arm64_sequoia:     "3b3d7545097d10b299408a49ee5fa51b32c515b79a15ffc0e63063eda82baa3c"
@@ -207,6 +207,8 @@ class PiecesCli < Formula
     url "https://files.pythonhosted.org/packages/d8/cb/a5abcc2891249f393827c650c6296660ce40374ac22d99ab9aea41f9d2a2/websocket_client-1.9.2.tar.gz"
     sha256 "0fcb57545848be86992e128218fd96dd87a6769ffdb1a968dff79632b85604d0"
   end
+
+  allow_network_access! :build
 
   def install
     # Allow Python 3.15

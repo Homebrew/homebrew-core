@@ -4,16 +4,16 @@ class OpentelemetryCpp < Formula
   url "https://github.com/open-telemetry/opentelemetry-cpp/archive/refs/tags/v1.30.0.tar.gz"
   sha256 "85aae7a42d7b71d17e510ddebc85db622d9078cc6d29cf9fb7373014b063859f"
   license "Apache-2.0"
-  revision 2
+  revision 4
   head "https://github.com/open-telemetry/opentelemetry-cpp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1fc7e8a72aade467163e8669c17d1375280d27abec134968772319a3fdc564b3"
-    sha256 cellar: :any, arm64_golden_gate: "d414f90cf530232a25973e00719e2bf39a83b5931dd0f5999e31ced1fbfaa1ac"
-    sha256 cellar: :any, arm64_tahoe:       "b9c89b59deb045146c9389f57e17a6d2e7868be14c6cd285310156fa0997e045"
-    sha256 cellar: :any, arm64_sequoia:     "3d8877ecdb4e0006f81a527614da8e326cf53b575c76164d6fc336d29078be1e"
-    sha256               arm64_linux:       "5007e70620c463d189a3fdef2e05c8a89c41927900f7e004d99d8f757669ae6c"
-    sha256               x86_64_linux:      "b3a5ac5dfdd0231e7346fcd3af4afc70eaa2901b56448c70983c464dd50cc8a3"
+    manifest_sha256 "cb148749cdb0c5eae5c36d35514780c11a2389489adf6979d92bb3a5051856c7"
+    sha256 cellar: :any, arm64_golden_gate: "c81ca946130450bf73b51443159c583882e764de9eb0396544be7ef6d4a0fbe2"
+    sha256 cellar: :any, arm64_tahoe:       "abc430431c594699c101356f5af4a8d2779c67ee54edcc57f757766e2c74675a"
+    sha256 cellar: :any, arm64_sequoia:     "6cf8298060c3e67eca005de2a020c32b617893618f9b47d3a30bec8b7ff36b83"
+    sha256               arm64_linux:       "cb66fe4a76f2e3a6c4909b6224ea898468f0fb868efb3668937da1178a711d87"
+    sha256               x86_64_linux:      "5133208e64d86c453fccf19e1a097022fb33ade562debd8dca538831831a6663"
   end
 
   depends_on "cmake" => :build
@@ -34,6 +34,8 @@ class OpentelemetryCpp < Formula
     url "https://github.com/open-telemetry/opentelemetry-proto/archive/refs/tags/v1.11.1.tar.gz"
     sha256 "c0bdd2ff083665e0504a6574923ebe53c60c086ea11836c5aa543683f55a6c32"
   end
+
+  deny_network_access!
 
   def install
     (buildpath/"opentelemetry-proto").install resource("opentelemetry-proto")

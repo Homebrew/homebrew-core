@@ -10,15 +10,16 @@ class Yamllint < Formula
   head "https://github.com/adrienverge/yamllint.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "d55eee36cc47b11ef33c042da6864185846d390b810e7bbefa73ba9f8b135763"
-    sha256 cellar: :any, arm64_golden_gate: "ede13336416c7c79617fa6aad7136a8fe3c8888b6c878917a34d5efe9d1e6160"
-    sha256 cellar: :any, arm64_tahoe:       "32b829bff17400cbfb651af60e2280241dbd4371122f264b3796fa7215a0ba00"
-    sha256 cellar: :any, arm64_sequoia:     "f75d86b93af557ec7d779000e25dee33e4c61478adaa587f2be617ca7d520bc4"
-    sha256 cellar: :any, arm64_linux:       "6ec37a0e9b7fe300fb4f4c28aca2a75b2bd547ee293b7842762d8a28357123a4"
-    sha256 cellar: :any, x86_64_linux:      "d50c0ff0022793c35ad5bcb96f2d1c64db57ca0cc901679151623b941d414f8e"
+    rebuild 2
+    manifest_sha256 "2e54c012464da2b0404152dc24a588bfee92aa5ed2453e79d398310ed4fb78b4"
+    sha256 cellar: :any, arm64_golden_gate: "23e5a8325433fa21c33748eb4c5cbf4515b62de8d2847654b567c369d6f25e99"
+    sha256 cellar: :any, arm64_tahoe:       "0db8c28663f14fa2f1a36ae657e16926f43b0423f2979779c2bec1b2236f1920"
+    sha256 cellar: :any, arm64_sequoia:     "a9cada2afc78d204fbd9cc7d25701b293652fb0396fbd6cdca2725e7505289b9"
+    sha256 cellar: :any, arm64_linux:       "6349677a638aa84a0340d8b8118715da957eb9ba97436dff8aadc057031503c0"
+    sha256 cellar: :any, x86_64_linux:      "23e4d8e8c92539cacdcbf689459bee3f119cd72784e2d977387a6839670ec784"
   end
 
+  depends_on "sphinx-doc" => :build
   depends_on "libyaml"
   depends_on "python@3.15"
 
@@ -36,6 +37,17 @@ class Yamllint < Formula
 
   def install
     virtualenv_install_with_resources
+
+    # Use default theme instead of `sphinx_rtd_theme`.
+    # Avoid adding `sphinx_rtd_theme` PyPI package as
+    # we don't need HTML docs
+    inreplace "docs/conf.py" do |s|
+      s.gsub! "html_theme = 'sphinx_rtd_theme'", "html_theme = 'default'"
+      s.gsub! "sphinx_rtd_theme", "sphinx.ext.autodoc"
+    end
+
+    system "make", "-C", "docs", "man", "SPHINXBUILD=#{formula_opt_bin("sphinx-doc")}/sphinx-build"
+    man1.install "docs/_build/man/yamllint.1"
   end
 
   test do

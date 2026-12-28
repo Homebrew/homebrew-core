@@ -1,8 +1,8 @@
 class Qemu < Formula
   desc "Generic machine emulator and virtualizer"
   homepage "https://www.qemu.org/"
-  url "https://download.qemu.org/qemu-11.1.4.tar.xz"
-  sha256 "2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458"
+  url "https://download.qemu.org/qemu-11.2.0.tar.xz"
+  sha256 "baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5"
   license "GPL-2.0-only"
   compatibility_version 1
   head "https://gitlab.com/qemu-project/qemu.git", branch: "master"
@@ -13,12 +13,12 @@ class Qemu < Formula
   end
 
   bottle do
-    manifest_sha256 "ea3365c7caec6bd0b84efdcdcb4e126e36602ed7fd1308aeacec28afae57851a"
-    sha256 arm64_golden_gate: "1c84ecc85c21c39d1b1a07b6afa5e2744cc03343bc035dc0ad6041ecde3a8089"
-    sha256 arm64_tahoe:       "f288c8a57e8e61489ac070239fa96c470c19c932c0f26c186bb9be6a29ec67ea"
-    sha256 arm64_sequoia:     "87487d98e2db411f29df544a4fd732df0f79faeba6b0e3ab12f58ce75a49573e"
-    sha256 arm64_linux:       "44adf06deff487307f8a9d3fdecfe1e4e3cae9d731a8ab9ce8cd15dc39daa778"
-    sha256 x86_64_linux:      "51d53b3b627b1b76972c067f642c6bdc6fe7c444e43137002e277763ff9b4442"
+    manifest_sha256 "52ecdb1983c14b37369a9d9be44ee9afbdb7947198df84ff7a589ece4484a75b"
+    sha256 arm64_golden_gate: "f021f1c5ffab0b7c6807167bfea9a8a40f1fc9ade54e41abb0f911d88af4432c"
+    sha256 arm64_tahoe:       "2c1c07d2a3e4fc2a5b65266fb890a64cd2590e34585a120624626ab17f8e5704"
+    sha256 arm64_sequoia:     "cbd58aa7589aff5d1427928de8edfe9944f62b688d2b61b619828438847c0059"
+    sha256 arm64_linux:       "f7c6e838860a171df0f0480bd9fe7bb852c142b21bf106549ba8e1b79221df20"
+    sha256 x86_64_linux:      "eefcddefeac8322c289842b7285702a0e8654fa0f939344f2011253574062154"
   end
 
   depends_on "bison" => :build # >= 3.0

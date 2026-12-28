@@ -4,8 +4,8 @@ class WhodbCli < Formula
   license "Apache-2.0"
 
   stable do
-    url "https://github.com/clidey/whodb/archive/refs/tags/0.142.0.tar.gz"
-    sha256 "5243a4fd7523a9a6ec03fa8fe293bb6029b6ff4cb05c3f992fe5ddebc0178f57"
+    url "https://github.com/clidey/whodb/archive/refs/tags/0.145.0.tar.gz"
+    sha256 "dace62cb549dbfff1a8eb2c0f5551ce9178a516662f03f7d45d759066040a7eb"
 
     resource "baml" do
       url "https://github.com/BoundaryML/baml/archive/refs/tags/0.226.3.tar.gz"
@@ -24,12 +24,12 @@ class WhodbCli < Formula
   end
 
   bottle do
-    manifest_sha256 "009bb593c478b3cc9d12b3ed6afbaa0b8fdc61916f658de1131b7b51c9487d80"
-    sha256 cellar: :any, arm64_golden_gate: "3c82c98737fa2fcc8f0ea596f037fe3f84693d1a102fe6478bfdc5222af66078"
-    sha256 cellar: :any, arm64_tahoe:       "3975a3c8b22ea7bea4efb50dd8ff5bef3d4156823712aed7b7aa07f9099efdbf"
-    sha256 cellar: :any, arm64_sequoia:     "e1fcd167cc4c1f8d83d6927ef3bab4526b51a3ca0957cb9eea7aaa0e34935e5b"
-    sha256 cellar: :any, arm64_linux:       "53a3baa48f09e6a1327168c9c77556a0d934a54caaea969295919e9d58c799c1"
-    sha256 cellar: :any, x86_64_linux:      "1203ac1b5e7c88b6859a93b313c32c48ee4dd4217879cd7b38cedd910ba2ee91"
+    manifest_sha256 "fc3d61397aa5da0c141c0b9112f9b48b6feba610f641af3bdb0201ffc13b8f46"
+    sha256 cellar: :any, arm64_golden_gate: "62821f2337981b6314829124b76a718776cc47c09df54138eb54b85e3e25e592"
+    sha256 cellar: :any, arm64_tahoe:       "5b139f687149a40b8f0b22dbbf570b6badfd62a8d386ff82e4a069042910b2bc"
+    sha256 cellar: :any, arm64_sequoia:     "2d35fb2a20f27cf7d6a7421de98e2e72317eb8d45009190ac27674ed695c0bcd"
+    sha256 cellar: :any, arm64_linux:       "b91f2e7416070a71f433c12fae94602c5abdd64f22e3b23f03377f2b0318df40"
+    sha256 cellar: :any, x86_64_linux:      "018404b70c6de21f8209f60e6d9149beb7f11e02011ab907cb3baf412b86d03f"
   end
 
   head do

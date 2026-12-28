@@ -1,8 +1,8 @@
 class Oxlint < Formula
   desc "High-performance linter for JavaScript and TypeScript written in Rust"
   homepage "https://oxc.rs/"
-  url "https://github.com/oxc-project/oxc/archive/refs/tags/oxlint_v1.97.0.tar.gz"
-  sha256 "f2e9f6481b096b977d4d0135af18a1ab8bcff3ae2b179ca6009a2a6b091ffc21"
+  url "https://github.com/oxc-project/oxc/archive/refs/tags/oxlint_v1.99.0.tar.gz"
+  sha256 "7068c91a6a0129511005908828db5bb0616019b078d7d74d3ed2c37a51885286"
   license "MIT"
   head "https://github.com/oxc-project/oxc.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Oxlint < Formula
   end
 
   bottle do
-    manifest_sha256 "b64b4f7fa0e69561484a3a27d7173221c89acb488f6b4cf5cb6227a3919cde53"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da199dab76959b6c522f1effb3f81022f9e76e7bd6dba2f609215c821adc676d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20cc99d11b3c8e0349c567f7bbfb6d228790f6615e711d9bd8d09a1254f5f8d0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac1c372fbe7d4d9bdc55689558540d12f84e58ad4e8ed4ae2c449eb80f4f0f04"
-    sha256 cellar: :any,                 arm64_linux:       "50d9ffa66d1474e96a071936288608f4ddc0299f836c2c618afa7fe89340644e"
-    sha256 cellar: :any,                 x86_64_linux:      "2e572c206223fd38212e1182e921267bb7508cf0c3a227485000989ba6ae176c"
+    manifest_sha256 "b976bafccd4a1356c9310c323fa139c39a157fc767f7422ea24740a9b507d775"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d556cd001f744e61753e33a38cc2a1d0e3f0ab173f0f458a10c460fdb7f3a833"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc3be02ca2523a952380dc5b0ef2c7a492c9268b531c9eb6aaf8e81141a2c717"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "87bab224e7a2c513d1c1ab72600869b61b875179da503959dfeb8400f729b717"
+    sha256 cellar: :any,                 arm64_linux:       "bfac3f699b4d0a3779a46218e30fa05d4420a82a14993f0ce9e886be2ed24f72"
+    sha256 cellar: :any,                 x86_64_linux:      "238822bf2cf043adf03853ca1df51773c54fa476fad478e90969f1fc533f5acd"
   end
 
   depends_on "rust" => :build

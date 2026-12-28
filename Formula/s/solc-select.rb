@@ -11,7 +11,7 @@ class SolcSelect < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "2d1c2d8b8cd957c12c77bb2826aec12ee983fa90694a5f652ad88cc04fc4ad3f"
+    manifest_sha256 "818c09021ae0f3affe32e4697f2061934cfb5750822e27909a7ca9a7ad21a2a1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b7cef9539199d0f0a25bf399c4ea51812b26cb52147d3e7acb0a3cedbd5b2d07"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab3a9c4f9f6f28ac2475bcbe064118220b57b459a3920b5a4521e365a9ea2252"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "961762be7ccd77e13ae0f980bf74d8321ae4f8b9f2b6adae63d8cab032536c8b"
@@ -55,6 +55,8 @@ class SolcSelect < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

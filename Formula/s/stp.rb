@@ -4,7 +4,7 @@ class Stp < Formula
   url "https://github.com/stp/stp/archive/refs/tags/2.4.1.tar.gz"
   sha256 "6f8bca3612e3d61868450dbf7771897b2a909f446e8de460bdf31f13a6cd0318"
   license "MIT"
-  revision 2
+  revision 4
   compatibility_version 1
   head "https://github.com/stp/stp.git", branch: "master"
 
@@ -14,13 +14,12 @@ class Stp < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "881473a855a1f61e68f8ed87b7e875c59c07972a60f70e0b2beae2db36914ed7"
-    sha256 cellar: :any, arm64_golden_gate: "41281347fbfeb8f59414020e6f13f462329814541a4c722ac272d1afc794fedb"
-    sha256 cellar: :any, arm64_tahoe:       "9ed629ee0192796326d57997ab3303864237546c5b786046e5e9148ed4a7373f"
-    sha256 cellar: :any, arm64_sequoia:     "9229f0e0d9b34120eba3cbcb35280dd1d9417a295d64e29790148f952473f584"
-    sha256 cellar: :any, arm64_linux:       "7f6f3e0d7e1f7a07411f2e597bb5e6155db424bf342e75de4569707a69f2b27c"
-    sha256 cellar: :any, x86_64_linux:      "beccd9007cedfa158ced9155d8531c198f516ce60bc2543efecd3d34fab4ec94"
+    manifest_sha256 "2f1e0d5373db5cedd765d5bf17c4af1765112ea9a7719b959aa772ba0e58a215"
+    sha256 cellar: :any, arm64_golden_gate: "a56ec6a0a44989a92a41f083fe556b317adea89026a5ff0ae1e6e5d1d5154932"
+    sha256 cellar: :any, arm64_tahoe:       "c05b57608942b0a63d802357e981087d84a3e3fe81749f9ab1d2575d7f330047"
+    sha256 cellar: :any, arm64_sequoia:     "c8bb60634a5ec551a576e5f402fdc9d7e290b078a4a587b667ee4bd926dcfdff"
+    sha256 cellar: :any, arm64_linux:       "f457091838cac2f8b56c33966a5fc8ee7510c8cfab614511ab5439d84f41e232"
+    sha256 cellar: :any, x86_64_linux:      "b83ac70d4e4ef26dc3b341e7d1c8f3079f592e3d33eb4c7b6c3fa074340f580f"
   end
 
   # stp refuses to build with system bison and flex

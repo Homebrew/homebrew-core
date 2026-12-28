@@ -6,7 +6,7 @@ class Jolie < Formula
   license "LGPL-2.1-only"
 
   bottle do
-    manifest_sha256 "4a72430f02a1e0b1889ea8f96bb72e0d44ce7acc65e8cb1c1823404d8d7e1776"
+    manifest_sha256 "eea6bf070d011ffed9b33d3929e39857ea0197c81d30fd8d85b2d2e323ad68f3"
     sha256 cellar: :any_skip_relocation, all: "22d036e00176a261eab692373493d226359f4bd044dfc7ace796c423f3e41a1e"
   end
 

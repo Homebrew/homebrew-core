@@ -3,18 +3,18 @@ class Borgmatic < Formula
 
   desc "Simple wrapper script for the Borg backup software"
   homepage "https://torsion.org/borgmatic/"
-  url "https://files.pythonhosted.org/packages/ed/1e/304ca85fa85c673293dfd7c078f8b955ad93ab90830d670d4d7093311687/borgmatic-2.2.2.tar.gz"
-  sha256 "dadeaa9f67e6490cbdf41ec5b4c0543b3490afedea417ded8101bd26d37a86e5"
+  url "https://files.pythonhosted.org/packages/2b/9c/a4de67591f1ca5c6a8c288024fd18b20318dbb126f5b447e6f584a828ed4/borgmatic-2.2.3.tar.gz"
+  sha256 "6e6eaa2ca42012e83443082c97526948de45f35822b69b2c113fa7437ae58763"
   license "GPL-3.0-or-later"
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0fdfe6d9db9f5fb40e85fabd115dfef824bf9e8a6723d12134b95a019f4e0f61"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "08aab2467a327fc55e893c2db62505a2c87fe2d0c37cfc390ce59c7d5e6cfc88"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a02c5e27b7de15e4924c4faca75b593385a989c8465eac22a8a8963330aa7e30"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0f9f700b5799b137c5df6b2b563c7b831fa3e3e48cf8bcdc29466f2395e58ab3"
-    sha256 cellar: :any,                 arm64_linux:       "3ad7e1e63ef674eb23fa4caf29b89c0818d425dbba667b3f2dc1f195d56482bb"
-    sha256 cellar: :any,                 x86_64_linux:      "2e2c512eb0d28bad2f95a5cfb4e3344b9d1ab3ab2e99f3b35e20c12478dd139c"
+    manifest_sha256 "f493af79fdd38f188a899b1fc70816b30bc90fbaeb9d66b9f3b9b9f43e607f37"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc68e7605dfe6c99bb08089be5357efde934f65baa160d9398409f9ec23e7c65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c51574fe2332a41bfe78c3e43183ee42c4b798a998088ded2bf890100207602"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2087e937c0320d647044cc293074aeadc2bfc63a313754c46189db0275d8f1d7"
+    sha256 cellar: :any,                 arm64_linux:       "743795115504e935263854e6b7667a4b8281effbabee417d3027b3fb0e20498c"
+    sha256 cellar: :any,                 x86_64_linux:      "a09200ef91ca5283a8c4d58ab03dd6a4e6be7c603391f09ee0c5c3b39ccaf91f"
   end
 
   depends_on "certifi" => :no_linkage
@@ -34,8 +34,8 @@ class Borgmatic < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jsonschema" do
@@ -74,13 +74,16 @@ class Borgmatic < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   allow_network_access! :build
 
   def install
+    # Avoid copying macOS file flags: https://projects.torsion.org/borgmatic-collective/borgmatic/issues/1413
+    inreplace "borgmatic/hooks/data_source/bootstrap.py", "shutil.copystat(", "shutil.copymode("
+
     virtualenv_install_with_resources
   end
 

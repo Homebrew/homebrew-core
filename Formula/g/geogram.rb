@@ -12,7 +12,7 @@ class Geogram < Formula
   end
 
   bottle do
-    manifest_sha256 "4cf270c4913a8174aff11297c6a3197c53a70fb88df15060bc516d7076af9b30"
+    manifest_sha256 "217e504236493a01869d6f7891ef6e644511e46d4efe5177fbad66773f8fa328"
     sha256 cellar: :any,                 arm64_golden_gate: "cd3acf5f984c03104700835b3a3976c7e876f06bfb989a2c533c801b6f7046df"
     sha256 cellar: :any,                 arm64_tahoe:       "9db602c57474ad864017b4ba87a50099457e52db648e2195d0ca8df63420fc9d"
     sha256 cellar: :any,                 arm64_sequoia:     "5d555eaa29afaa1bc7171923d276dca002d9206dd9563000cf1c579cbe95d7b9"

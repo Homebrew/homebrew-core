@@ -1,21 +1,19 @@
 class Gsasl < Formula
   desc "SASL library command-line interface"
   homepage "https://www.gnu.org/software/gsasl/"
-  url "https://ftpmirror.gnu.org/gsasl/gsasl-2.2.4.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/gsasl/gsasl-2.2.4.tar.gz"
-  sha256 "d32be15efd3a04cb19b232f721bdca02cc6ad7ab415df7d79fb2dd2c0da3e0be"
+  url "https://ftpmirror.gnu.org/gsasl/gsasl-2.2.5.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/gsasl/gsasl-2.2.5.tar.gz"
+  sha256 "df945124890583b92d7d3b9703f2cfa9a7ee6c48118352a4009b5165f6216dbe"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "2d76e51ad349856e0367a97e45f46df95dd88efd6bec8b8fd98d2c288e773a3f"
-    sha256 arm64_golden_gate: "a76cfcb3f46df1a7700d59fdf6b51c70614c9f4888deeeabb3fc23d7d4174009"
-    sha256 arm64_tahoe:       "86c631a0bf8ffaa3d5ba42389213f65d21ffc71f0e049feb848dc5052c2b27b0"
-    sha256 arm64_sequoia:     "9a25d22998eeba013f34cd1b50e53aa2c2931468c7dadf83d973a3e17423d2a4"
-    sha256 arm64_sonoma:      "107ece8328df9aeddfb928ee7fbf6b34606945392b2d6abbed06b37220c28f61"
-    sha256 sonoma:            "05a6b0cad1e9a800c8a195931492f877a3c7089cd603e3d0145439da3c80394d"
-    sha256 arm64_linux:       "ce1e2b689168efb31c32654f8c5e8339cf6f439ec4faf1aeb5655d1c4fbbc699"
-    sha256 x86_64_linux:      "eec4ac0d2d24e1d4ffb9934920b899bb2761b2b443215131663d4a50c13bffeb"
+    manifest_sha256 "05919274e986c49e8f4bdcf674449d399ee1ac538d1a80303ff5b38c7ba385d8"
+    sha256 arm64_golden_gate: "73aee4b7c18588563e665bf79d3e90feec5173c7ff7dbaea75ec6efe97928a39"
+    sha256 arm64_tahoe:       "1cc07cc5a0d2d4d31fabc044e76a1845b3b80e00acec1fb69ac1ecd74cf35322"
+    sha256 arm64_sequoia:     "05f0de7e87442ff533a74111cc46cf838b6bc97db98fb9cf6d1032a555577b67"
+    sha256 arm64_linux:       "62988eb6885e45c8d66c858e454c46bb31def18aa99b79f76a49b34d14b05a9e"
+    sha256 x86_64_linux:      "d588300c42f04d655b984d634f4f0138efd687375c7336cefaad03c2cee129a4"
   end
 
   depends_on "libgcrypt"

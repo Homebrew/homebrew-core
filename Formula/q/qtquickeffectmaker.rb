@@ -16,7 +16,7 @@ class Qtquickeffectmaker < Formula
   end
 
   bottle do
-    manifest_sha256 "c5afe1a717fa22e9db8a0e72c083a7abf8078508baf60835fbdc5fd8bbfbd823"
+    manifest_sha256 "f7965f1e6f240a45e4f823823c45f5d7a66d920058d9096a0a65d417748e2ad9"
     sha256 cellar: :any, arm64_golden_gate: "8defce3759d81f5f7359f9f1bc0f3b939f925d8496d1e50e3ca3dbb00af5d4e1"
     sha256 cellar: :any, arm64_tahoe:       "ef445d66b58c66143bef94c9ff4aaba2864b5a3dc4f452b941ff2b84e9336eab"
     sha256 cellar: :any, arm64_sequoia:     "37bcff9961895c6e9922988e24789d3cea236717ebdc4f33b43bc467553538e2"
@@ -31,6 +31,8 @@ class Qtquickeffectmaker < Formula
   depends_on "qtdeclarative"
   depends_on "qtquick3d"
   depends_on "qtshadertools"
+
+  deny_network_access!
 
   def install
     # FIXME: app bundle is broken as CFBundleExecutable doesn't match after rename

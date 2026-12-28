@@ -1,17 +1,17 @@
 class Concord < Formula
   desc "Terminal user interface client for Discord"
   homepage "https://github.com/chojs23/concord"
-  url "https://github.com/chojs23/concord/archive/refs/tags/v2.7.4.tar.gz"
-  sha256 "db2704b73e56d081f73444dc7e340601b8466740f872cf68c126168fb16119fb"
+  url "https://github.com/chojs23/concord/archive/refs/tags/v2.8.2.tar.gz"
+  sha256 "cae8c7cb3c0e427a17127ffdd5868f8e9298e242bee64ccc6f6042af5bc6cdc4"
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "1175240e5bd497e45c63d5f0b720c4cec016eb9ad625da7635d54d1df89fef2d"
-    sha256 cellar: :any, arm64_golden_gate: "c596d170af9616638aee78732a1b35e8451ab0226be1bdb99faab7d99d4c90ae"
-    sha256 cellar: :any, arm64_tahoe:       "1dfee1783cc76d7a264854d67064932ae81c77b67dd5756806d9fe16d271271a"
-    sha256 cellar: :any, arm64_sequoia:     "7d0f133387bf5b227a1a59799c0cc8ffcd57a21d1156ac87336c0d543a854609"
-    sha256 cellar: :any, arm64_linux:       "9c9d113fb07f048f0601b6e64b6c7f5b34efde5d3719f69ae8aceb8df9cee605"
-    sha256 cellar: :any, x86_64_linux:      "3b1ef0e269e5c8b97800b9b4f43d948299bf73e77ef4d252a3f4560c1ab93666"
+    manifest_sha256 "91975d6a602b5aee400db76d39aac7111e4b3fce2c7ea911ab25f9afdb27fef2"
+    sha256 cellar: :any, arm64_golden_gate: "41427bccfd2e4c03d368403496e4ec384414927ac2bf554f111068b4c9d758e7"
+    sha256 cellar: :any, arm64_tahoe:       "032b53003996e5f9538a957642fb15a4285be4028faea7173f7fe963c868da30"
+    sha256 cellar: :any, arm64_sequoia:     "c20f829ab820e27ca95ebab1b0381fa7a6fbaf4649f184748dc9fb3f6c7b2fe5"
+    sha256 cellar: :any, arm64_linux:       "fc2f4d9d623ab045385fee5fd97af815848dfebef5ef8bff4dc70848dc9300ad"
+    sha256 cellar: :any, x86_64_linux:      "292fcdaff8e5b04b62ff13e008f28d086468b58d192d73f68767b03e51e59a61"
   end
 
   depends_on "cmake" => :build

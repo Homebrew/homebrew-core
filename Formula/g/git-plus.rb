@@ -10,13 +10,15 @@ class GitPlus < Formula
 
   bottle do
     rebuild 6
-    manifest_sha256 "e223b3b6019c726f65a723213de0fbcbe83451af9366173daad0e0efdad0074a"
+    manifest_sha256 "b70aacda1df73952e21a51e88275ce9abeaab745ba647646f63837b23e11b06b"
     sha256 cellar: :any_skip_relocation, all: "347e8a37ad5550e55ab6735552ec501678fbdb92b4311db59df20d67c2a7ba73"
   end
 
   depends_on "python@3.15"
 
   conflicts_with "git-recent", because: "both install `git-recent` binaries"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

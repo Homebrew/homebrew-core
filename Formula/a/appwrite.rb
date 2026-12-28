@@ -1,17 +1,17 @@
 class Appwrite < Formula
   desc "Command-line tool for Appwrite"
   homepage "https://appwrite.io"
-  url "https://github.com/appwrite/sdk-for-cli/archive/refs/tags/29.0.0.tar.gz"
-  sha256 "5709acaea86e292886be18704564ef83573e151ffb2ed64cd7d5cc4d0b10cc38"
+  url "https://github.com/appwrite/sdk-for-cli/archive/refs/tags/29.0.1.tar.gz"
+  sha256 "2810555ca1411be96ccb5ea72442b2796bffe4e57fb76382763a1085d038367d"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "190037c1fe8ea0e10952da80c8936ec11e1cac60029c8bb34c0bd52131218c13"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bfaed5abd55223731f658760422117bd8e68c5f11dc6ba88443885dcf343e987"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfaed5abd55223731f658760422117bd8e68c5f11dc6ba88443885dcf343e987"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bfaed5abd55223731f658760422117bd8e68c5f11dc6ba88443885dcf343e987"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fef49de115b08e6656a08fac8fe52182ad9f33524e1f0826a1deb9f2010dc76e"
-    sha256 cellar: :any,                 x86_64_linux:      "8ca3f4f88640066048c7087c6443e3820353ab25fcf54923127346829bd7210d"
+    manifest_sha256 "fad7eedfbae3f9c555511e58c9a3d7fcc289e10ab26df18969644e0442625790"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "712447f4382310067323474864e93c3271db51490c2475939f49732edec3f0c1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "712447f4382310067323474864e93c3271db51490c2475939f49732edec3f0c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "712447f4382310067323474864e93c3271db51490c2475939f49732edec3f0c1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9f10100021ec6d7dd54f1c30d49f4d9c7bccd8df49a4e1cb1a07e6eed872f147"
+    sha256 cellar: :any,                 x86_64_linux:      "8366ce96c42acb6ea77e6bfc7e495d85883e999a8e0f94761371e1fec4230340"
   end
 
   depends_on "go" => :build

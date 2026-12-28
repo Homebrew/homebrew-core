@@ -46,7 +46,7 @@ class Pypy310 < Formula
     stable.url[/pypy(\d+\.\d+)/, 1]
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Avoid statically linking to libffi

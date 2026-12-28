@@ -6,7 +6,7 @@ class Uhd < Formula
   url "https://github.com/EttusResearch/uhd/archive/refs/tags/v4.11.0.0.tar.gz"
   sha256 "1e53faec13ea2be9dd8f765956157d1434f41fa0a124fac8f7b2340f8445b026"
   license all_of: ["GPL-3.0-or-later", "LGPL-3.0-or-later", "MIT", "BSD-3-Clause", "Apache-2.0"]
-  revision 5
+  revision 7
   compatibility_version 1
   head "https://github.com/EttusResearch/uhd.git", branch: "master"
 
@@ -16,12 +16,12 @@ class Uhd < Formula
   end
 
   bottle do
-    manifest_sha256 "c277007e2a8a24ce1aa382671136cb7088bb8d57b99ec0e4140ebfe4e0400287"
-    sha256 arm64_golden_gate: "7c30839c9813be49521d56416c3eba6cb5d41dede03d48e6b3b01746ca7d8aa9"
-    sha256 arm64_tahoe:       "64953d177754e3f6bd554e65f5613150d1f743ccdf9839f2826ab579ad697279"
-    sha256 arm64_sequoia:     "642dc7cd26ac02c3b5259396281626aff461d88decd3cbc0d70655ba723ec938"
-    sha256 arm64_linux:       "b96e8bdaafca1b29cc5dec1da97b1ad2232a56c1c3c14daefb42d47191d2226c"
-    sha256 x86_64_linux:      "b253df998f4ac9cf612e0969746b2f9f6e9b1b3e92d81f69aca730290b425d0b"
+    manifest_sha256 "aad8c380da9790a4720a305d71163f751e4e556b62e65e234ca1e3ae776a77d8"
+    sha256 arm64_golden_gate: "62cfd09283d4fafa9ebea769a8e7e1684681fd6ec27e2f35dfbe4ebd8ade7d24"
+    sha256 arm64_tahoe:       "f1166cbf4c24f11f71a4fb083b58f9ebcecc3851f41aa5b562196bfe4744d858"
+    sha256 arm64_sequoia:     "d2543b97522b37c3eaf56850765a8e2aea16db15a7cbcc5a363bbe4c7a72fd13"
+    sha256 arm64_linux:       "1a278084308fceffb8f4a93659b485856ee1667268466bc8cc209cec8eee0e30"
+    sha256 x86_64_linux:      "1b4c814b68a0ea199d9854efc0801bf97ef006a73a9196b7dfab6740d8335cd6"
   end
 
   depends_on "cmake" => :build
@@ -70,6 +70,7 @@ class Uhd < Formula
       -DPYTHON_EXECUTABLE=#{venv.root}/bin/python
       -DENABLE_DOXYGEN=OFF
       -DENABLE_MANUAL=OFF
+      -DENABLE_PYTHON_API=OFF
       -DENABLE_TESTS=OFF
       -DUHD_VERSION=#{version}
     ]

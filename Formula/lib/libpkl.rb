@@ -1,17 +1,17 @@
 class Libpkl < Formula
   desc "C library calling into Pkl's message passing API"
   homepage "https://pkl-lang.org/main/current/libpkl/index.html"
-  url "https://github.com/apple/pkl/archive/refs/tags/0.33.1.tar.gz"
-  sha256 "1e244cff4c27cacf800a7db5efeb3c2709364556e67e37bb8369705db49a7a1a"
+  url "https://github.com/apple/pkl/archive/refs/tags/0.33.2.tar.gz"
+  sha256 "5652c2ce609a1fb2ce3370ebd3efe95fd633685def24bcc1174dba9d550d31ef"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "ce5650ce540826279267d9b4b853cb7fea3d331810b01e4caea00ef7a31a44d1"
-    sha256 cellar: :any, arm64_golden_gate: "0fe1b982b9476c980a9ff6fcceb3e24e95a39248243aee363e50842652e090e9"
-    sha256 cellar: :any, arm64_tahoe:       "ba0219910d57f56a3170cdf0e1e01ce9f1262e6f3f891d48a5835a105d7ecef1"
-    sha256 cellar: :any, arm64_sequoia:     "3daaa3113dd6226cdf3135126aedba79152d396f5c8c64b3903b832651d77256"
-    sha256 cellar: :any, arm64_linux:       "a3022a874321edc84e0f0b968f34cf155639d32e232506863d637eb90f7fb921"
-    sha256 cellar: :any, x86_64_linux:      "ff811ee7d20eeb300eb244a74fd33427c4cd8003bc2b1c50481c91044d337e39"
+    manifest_sha256 "aea0f85e573f2417e9ed6a794598ff3601b52d78f04666336bb3c761df9ae4af"
+    sha256 cellar: :any, arm64_golden_gate: "277993bd9cee7fb6a46b5dae375d213aec82bf2d2ae025fd66b4ff1cc59ff5bb"
+    sha256 cellar: :any, arm64_tahoe:       "36f2ff6a4d3b4e136d7b3d1eb361df3e80fb31b4654f750ffbf14a6fef359f8a"
+    sha256 cellar: :any, arm64_sequoia:     "affae5e7a8aa991b6600c6bda8b4a6db41ed3d936724250ab6a542e188348f56"
+    sha256 cellar: :any, arm64_linux:       "a488e34772d091e06ae88feac95e41b3a2be102ebd65b5a9a1fa0a700d21f7ca"
+    sha256 cellar: :any, x86_64_linux:      "55bd82fc259a05c99408eba6ea079962ad8843aa73e0b8fcc558ab68ac70bfcf"
   end
 
   depends_on "gradle" => :build
@@ -25,6 +25,9 @@ class Libpkl < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! :build
 
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home

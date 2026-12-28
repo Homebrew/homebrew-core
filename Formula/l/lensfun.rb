@@ -24,7 +24,7 @@ class Lensfun < Formula
 
   bottle do
     rebuild 6
-    manifest_sha256 "efd60f4f6b3352297c2b2399f10559570d2f95a43838d4987359c73c61310198"
+    manifest_sha256 "7b470a8163672eef6f380d0cb4001e85150bc525311b059b68cf6aae4d050209"
     sha256 arm64_golden_gate: "0eaadc8c9a75308798d97b360663065c3b3d639a69f814459f6b95794d56a77e"
     sha256 arm64_tahoe:       "e973bb3a6d390dd73ad7b80aab57c8addb8dac68adfcefe4a37f91879ad8f56c"
     sha256 arm64_sequoia:     "994558434781a12b6bcb8a0c93aa4e92401ac2e189b00485b753f9c924acd463"
@@ -34,6 +34,7 @@ class Lensfun < Formula
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+  depends_on "python-setuptools" => :build
   depends_on "glib"
   depends_on "libpng"
   depends_on "python@3.15"
@@ -41,6 +42,8 @@ class Lensfun < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  allow_network_access! :test
 
   def install
     # Workaround to build with CMake 4
@@ -63,7 +66,7 @@ class Lensfun < Formula
     system "cmake", "--install", "build"
     rewrite_shebang detected_python_shebang, *bin.children
 
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "./build/apps"
+    system python3, "-m", "pip", "install", *std_pip_args, "./build/apps"
   end
 
   test do

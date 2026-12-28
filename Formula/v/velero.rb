@@ -11,7 +11,7 @@ class Velero < Formula
   end
 
   bottle do
-    manifest_sha256 "bf04c869cd8419cd13610384d62f8ff0ab80366e1047bbbac960a147ba4c2c15"
+    manifest_sha256 "33cad531e0fd89281f8bc7672634656408e8fb21ed2774a69f61244db9e674cc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7685fd2ced2e61d6e1bc092113e9deaa8b869a18406bdae576652d0d16df100c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "65c6c4398cb94ec0c32fd1254b580a1f8cb3233d8bdf559fa859bcc3f99d7e81"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2aaba1fc2ef71436e3ece456954244a91c3fae99a1afc067136731cb01345763"

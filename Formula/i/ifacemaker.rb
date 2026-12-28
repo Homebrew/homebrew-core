@@ -7,7 +7,7 @@ class Ifacemaker < Formula
   head "https://github.com/vburenin/ifacemaker.git", branch: "master"
 
   bottle do
-    manifest_sha256 "665723f51db70a0f38609941bdb7f0a5f90bae26c348c0ee661baecbf3dfd3f5"
+    manifest_sha256 "e0e1935fbc9e854b87c4e34919764b60183d75167c3e72c18138f9dca9ac53b0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "559fb93832e542351707abd4ffa96bea989e1f0bd3c750937e1703b7e273c21b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "559fb93832e542351707abd4ffa96bea989e1f0bd3c750937e1703b7e273c21b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "559fb93832e542351707abd4ffa96bea989e1f0bd3c750937e1703b7e273c21b"

@@ -1,16 +1,16 @@
 class Mactop < Formula
   desc "Apple Silicon Monitor Top written in Go Lang"
   homepage "https://github.com/metaspartan/mactop"
-  url "https://github.com/metaspartan/mactop/archive/refs/tags/v2.1.6.tar.gz"
-  sha256 "5dd47033c00a56859674c149a90118ce39c7a0c5e1e30cefa714b71f943dbf47"
+  url "https://github.com/metaspartan/mactop/archive/refs/tags/v2.1.8.tar.gz"
+  sha256 "9b833a4eb2c566031df781c079d63ebaaf0e7f97187ab1a283a791a5fd5683db"
   license "MIT"
   head "https://github.com/metaspartan/mactop.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5bdab58f70fb2b60bb26eab3d9ab179f4ffbe462fadc01195ecc959dca0e428e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7fee08638a11e9845ed401c8b4052fb008c4d6411b919dc40e9c392dc44508a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "022a630c6fc8b62bc628f3175a441880cf294947dcbf7627bdb7102b7448731f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "54e8c7ffde9b4211a22dc356607f298f6894a3627a67327f4482ed0a15b19a3e"
+    manifest_sha256 "5e44702f867f4b33823af60ad1908e8214050424851df482fef39e1fa9f310e4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5267198b373befe93d6662b745c09f47d351f74a40b2193ca9187606eb09d703"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d4f49f4ad9ebc80fc358a5a2bf212fb4f3febe0594160898affb21b43b5fd62d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6623afd7b760dd10f55360cb1afaf103659d40a1595e4bb778e47547b6b251fd"
   end
 
   depends_on "go" => :build

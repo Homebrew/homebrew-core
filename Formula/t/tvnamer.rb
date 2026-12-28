@@ -11,7 +11,7 @@ class Tvnamer < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d84feb5d2335b8acb7439ec8ca6c1770acfdb04a3f7407c9ee2d44e1d246da6f"
+    manifest_sha256 "307807cb1e25f95471954cde3fd013a930f5522abb570cb54fe0e00ef5c0eba0"
     sha256 cellar: :any_skip_relocation, all: "14af555342d269febac06261304c291cb99fad4507f7f6907d349c9d44799dc8"
   end
 
@@ -49,6 +49,8 @@ class Tvnamer < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

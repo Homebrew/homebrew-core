@@ -7,7 +7,7 @@ class Plumesign < Formula
   head "https://github.com/claration/impactor.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d25cfad92161824fc3393da359dcbf4bfa4ea7eb8741accbaad247a1de6badfa"
+    manifest_sha256 "00aa286fc8b7c4d958e3e79c673c7286c11bdc7f3078b60a474089c1288a1061"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "531f58ce16ea56d8cf8b898a40bdb6feea157bb00d66d48e3869924fd1decf60"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e838c1fe62bd222a571831d250549d647e4b05a3630fa995b1fc245137868c9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aecb03de41d224df227f73638efd8b1a29859efb3f4b946076eebd5c12914006"

@@ -3,18 +3,18 @@ class CfnLint < Formula
 
   desc "Validate CloudFormation templates against the CloudFormation spec"
   homepage "https://github.com/aws-cloudformation/cfn-lint/"
-  url "https://files.pythonhosted.org/packages/29/93/6ac7f160c2d77c3d9bda7d83a3330d0f1dfd2f20983d79a22a34afbf6fe1/cfn_lint-1.62.0.tar.gz"
-  sha256 "a64ce12a6cad8ede37b2a9c72bc4728a256e62065e5f943137357acfa8669a76"
+  url "https://files.pythonhosted.org/packages/02/4b/1ed7155794c2583061437f0119bb433ee8ca0107c61b11c1fa8386a99158/cfn_lint-1.64.0.tar.gz"
+  sha256 "1c49f688e1a890eaf85059abbe0ed06250a7271179e5d1a0a4c7aff654bf795f"
   license "MIT-0"
   head "https://github.com/aws-cloudformation/cfn-lint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a249b3d3bfcdeb2ef59da1fccfac115782ac53670d36470bef187739ae49c97a"
-    sha256 cellar: :any, arm64_golden_gate: "0a812eb8834ec9ab3d59595c710c05b03d5e5370a78a91311a609a161ee21379"
-    sha256 cellar: :any, arm64_tahoe:       "24aea33724ac785a1dfd4784859cc3f44683dc229292cc789e8a61a58c80677b"
-    sha256 cellar: :any, arm64_sequoia:     "4b8d42835192dc05e5cb252d1baf864cc02bf8c63b9cf89a8a2016a630956719"
-    sha256 cellar: :any, arm64_linux:       "1a27a4c155d4ecd4cd12b085e0ad93d3671c8dc1327ef8c822cb920f9e373c80"
-    sha256 cellar: :any, x86_64_linux:      "fcd54bb1472a6bd252d3a77f53b40ff94fbeb2a37b21fe14dd17ce28590f2374"
+    manifest_sha256 "84f7575a091cd5cbb794b69af05cca988218a75da914a07c82a65b0a50ff02a4"
+    sha256 cellar: :any, arm64_golden_gate: "fa5a85bfc4d1a392a9f0b3a36a03727f4aaed74a4312e31abbc4537865de8f99"
+    sha256 cellar: :any, arm64_tahoe:       "54e7ebd093bf58461a160f71717b7c7e5b792dd9ce676b5b858bd42e4bf32301"
+    sha256 cellar: :any, arm64_sequoia:     "9b4f96b45dfdb2fd0e09e128d3e798d2f5d716931fb64ba812f138761bea270b"
+    sha256 cellar: :any, arm64_linux:       "10fa7cb1b0e94476c9f5aac785668847800107924555bdf1ce2d391da04d9ae6"
+    sha256 cellar: :any, x86_64_linux:      "36ac43b7882189e5fb5e9e0ec9d67286685bcfe6626f27cc49f71ba53a292ca2"
   end
 
   depends_on "libyaml"
@@ -25,8 +25,8 @@ class CfnLint < Formula
   pypi_packages exclude_packages: %w[pydantic rpds-py]
 
   resource "jsonpatch" do
-    url "https://files.pythonhosted.org/packages/9c/b5/0236966b8a3d5b9bf147ea81932c0cd59358a77497bdb95d137e5ee3f080/jsonpatch-1.48.tar.gz"
-    sha256 "81e9a03754137a1201d9b534ddd599cc0eb5983fe941bce238dc8a76e442bb94"
+    url "https://files.pythonhosted.org/packages/39/ae/1d5af7d1a2ba1a9be989cada1bcf7789f5ddb7689899861c57518964e474/jsonpatch-1.49.tar.gz"
+    sha256 "6cda5c2a85f8be92056a05122e57aedfe5e7580ff9e0c62624071cd5f45465cb"
   end
 
   resource "jsonpointer" do
@@ -45,13 +45,13 @@ class CfnLint < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/c6/ce/00ee9dca7b505c0a7a75f887f45d85869d1f38c136ee6ef40c1da2939235/regex-2026.12.6.tar.gz"
-    sha256 "5844feca8f9f11013f4a518acfea6898a3407889fd66f830b7dc75e90456849c"
+    url "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz"
+    sha256 "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
   end
 
   resource "sympy" do

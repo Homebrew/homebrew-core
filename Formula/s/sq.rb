@@ -1,17 +1,17 @@
 class Sq < Formula
   desc "Data wrangler with jq-like query language"
   homepage "https://sq.io"
-  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.56.1.tar.gz"
-  sha256 "17e11b3de08f5f8fe6b0bdaaa33782e2a6ad64d5ac8c7df25506d47d27fa9165"
+  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.59.0.tar.gz"
+  sha256 "a8b924ac065b7fcc929947321b51e37ddde7f45d2a937417d8ccc4c43341265c"
   license "MIT"
 
   bottle do
-    manifest_sha256 "de324ae1735401040ec4df403c143e3090eb94d01166ce1b4d6d8cc10f05d2aa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6a55daa348d10e81e6ab3d1e2f982a1e0712ca138e75d91dc2abc951385c5181"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b52d8579df5c44158fe2cfa8e1182c1939ed94b19c8c486bd1461827c206966"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e4272386ecd8943b1dc8d272985c9cd1d4ea17f791bd643bf6c17505ef523937"
-    sha256 cellar: :any,                 arm64_linux:       "d79f71b6db937ec1f0ce9bbc308fdaa251a4b8e8cfc2f758d20403a6e5797a9e"
-    sha256 cellar: :any,                 x86_64_linux:      "12c7118785a2101739be7648da7bda3f0bb631c349fc886bcc3f68a3cb5cbbff"
+    manifest_sha256 "3109738996085c2ee6b3b473b260c263557e38153f7cf439d14411d35c95c86c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21c9e47489078d3d70d1820779bc4897b519938dea12a4e4c0473d52c296c4c2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b191a8cd2c7b298c0f2001aa672ab46aaf15e21ba701adc0809096332bcda3a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "127c817162edaa3bea5b3905429033e3edc52ac004513df8440f7b0dc8190f8a"
+    sha256 cellar: :any,                 arm64_linux:       "edd03518ecf239196ccc06d3e9f73543cb9e3e5f504bf97118eba35091255302"
+    sha256 cellar: :any,                 x86_64_linux:      "23cf3f0278a20b2cd0e4c81a3a2616573517eba2d9801c1950a5b96ba255ebb7"
   end
 
   depends_on "go" => :build
@@ -36,7 +36,7 @@ class Sq < Formula
       -X #{pkg}.Timestamp=#{time.iso8601}
     ]
     tags = %w[
-      netgo sqlite_vtable sqlite_stat4 sqlite_fts5 sqlite_introspect
+      sqlite_vtable sqlite_stat4 sqlite_fts5 sqlite_introspect
       sqlite_json sqlite_math_functions
     ]
     system "go", "build", *std_go_args(ldflags:, tags:)

@@ -4,8 +4,8 @@ class Foundry < Formula
   # `build.rs` in `common` crate requires `.git` repository
   # https://github.com/foundry-rs/foundry/blob/4072e48705af9d93e3c0f6e29e93b5e9a40caed8/crates/common/build.rs#L9-L12
   url "https://github.com/foundry-rs/foundry.git",
-      tag:      "v1.10.1",
-      revision: "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378"
+      tag:      "v1.11.0",
+      revision: "a85487150c92bfc121bd8e574288c60373253c0c"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/foundry-rs/foundry.git", branch: "master"
 
@@ -15,12 +15,12 @@ class Foundry < Formula
   end
 
   bottle do
-    manifest_sha256 "18d94d1259ae88217cd937a9b03ab49dfb20225820d62bef46f2b819fdd02a94"
-    sha256 cellar: :any, arm64_golden_gate: "cc34b617ea2474849d87b1f742489b15f98aeaad6bf754cb80ca068c66577f6e"
-    sha256 cellar: :any, arm64_tahoe:       "7a6041cc0546a7c416e4ede1810d0f7cd2675c10218231881f8ec23d72164467"
-    sha256 cellar: :any, arm64_sequoia:     "a8c2710de2fec57dfe62b377162f2e2e6c380e98af4d7d4c9d8eb160446a353b"
-    sha256 cellar: :any, arm64_linux:       "1a0f218adc55edb3dff6feb24f33fc8bd248a74805e6b38a0fba3a8ebf0c884c"
-    sha256 cellar: :any, x86_64_linux:      "1f8254e2311a6909f776778d633bceb632f45b15f6ef26b8afde796b6fd7c3fa"
+    manifest_sha256 "949f69bae80ff68281a366edd6564c07d55f1b1e0d9a5a9b8a94fc253e338775"
+    sha256 cellar: :any, arm64_golden_gate: "9e5d5f30de5644b68ef16e41ebc38fc46fcdd0334b4e0705edc57b615b837474"
+    sha256 cellar: :any, arm64_tahoe:       "31620de626bf83e67809896a760d33b0d4e8a606a411b1fc0bad01ad7dd58723"
+    sha256 cellar: :any, arm64_sequoia:     "764639c9ca55aadb21cb006517824a70164caa44355f6a6868f405a57e4a7c38"
+    sha256 cellar: :any, arm64_linux:       "f819e84da8831dfad416c60ca30f793d6cb3928148caa79a4096c6d725463138"
+    sha256 cellar: :any, x86_64_linux:      "615ed435b2b98367b53528676e4833f4aef9494df5c67305d9220837302b4af4"
   end
 
   depends_on "help2man" => :build

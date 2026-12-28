@@ -27,14 +27,13 @@ class CeresSolver < Formula
   end
 
   bottle do
-    manifest_sha256 "4525427b3792199dc2120dbbc5eb67da6a9663e122b5d63255adbe55d091f98f"
-    sha256 cellar: :any,                 arm64_golden_gate: "9d27f4a4963615280f74b88bfc54b46fc2245f39ed76822f6f6e5f27dc71001f"
-    sha256 cellar: :any,                 arm64_tahoe:       "8bca5dac2f24d423391151bf8fb69c53b119eb94e5ba899f95fe961cac036ee7"
-    sha256 cellar: :any,                 arm64_sequoia:     "05cf5a6bb6673ae173ed0832fdd1fa8fcfe5a7fd4db1947510f0f61501d94984"
-    sha256 cellar: :any,                 arm64_sonoma:      "bd3d4182288ca1689514d81fccb367151585e4a12acb015a59c2726831230cc7"
-    sha256 cellar: :any,                 sonoma:            "0f8775984f506622a7760a114108ea0623708e4657f4b0763f5fa2fd85d73aed"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7cff4740905f47653e817429811c68ed7d7f8615c988bac94778eefd49896c5a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9827d7d0b9acc123b2d2841d8755be3ff1e4761917740fcd35f4836006360101"
+    rebuild 1
+    manifest_sha256 "40264dd7ebf6931a4709f338ee750e01128673c6437a3e97549001553a890a0c"
+    sha256 cellar: :any, arm64_golden_gate: "b13c31db3aec6885b0badc4fd80eb1e87d166bd940686b71654b65d0d144ba78"
+    sha256 cellar: :any, arm64_tahoe:       "486ffab089749f5b096b3cfb52c1b10e3f0aaca5d3382cf4c521b6e61bf5f1ca"
+    sha256 cellar: :any, arm64_sequoia:     "bf8efb1c6f5a65f94c3f573e2744cc885d0cf554bfacb17708492b914cc101c1"
+    sha256 cellar: :any, arm64_linux:       "7bcb491ab98ea9e5b424415f8bcf211e6763b91ef0eb70cbbf87cfa2bb7f7f71"
+    sha256 cellar: :any, x86_64_linux:      "cab30a3afe9ab192d1ade565b72f3707ca6e1caade2f5944054babb5066089e1"
   end
 
   head do

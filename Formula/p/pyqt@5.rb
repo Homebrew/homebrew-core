@@ -8,7 +8,7 @@ class PyqtAT5 < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "8fa9f49535efe5d889d8df3f04734e404c843ce3e5feb576bd49022ec479b9a7"
+    manifest_sha256 "b56c472d8c0169c77d7276f66d558faa3ff6b85794a7ae60130c44d41c6b474d"
     sha256 cellar: :any, arm64_golden_gate: "0a5280ffc9e5ac25ad6088871564501c824f7d4bb62f36f55dbb43c8b972aa6c"
     sha256 cellar: :any, arm64_tahoe:       "1b044957bf70664e41eb77bf4486bfd416a53c5fff348964e60df09f51f76b54"
     sha256 cellar: :any, arm64_sequoia:     "3ef599ff47afa4f11570c7b6dc5b043e78d91c0ac9c419d8605f1c40b2a6a672"
@@ -20,6 +20,7 @@ class PyqtAT5 < Formula
   disable! date: "2027-05-19", because: "is for end-of-life Qt 5"
 
   depends_on "pyqt-builder" => :build
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
   depends_on "qt@5"
 
@@ -68,6 +69,8 @@ class PyqtAT5 < Formula
     resolves "https://bugs.debian.org/1144994"
   end
 
+  deny_network_access!
+
   def install
     sip_install = formula_opt_libexec("pyqt-builder")/"bin/sip-install"
     site_packages = prefix/Language::Python.site_packages(python3)
@@ -81,7 +84,7 @@ class PyqtAT5 < Formula
     system sip_install, *args
 
     resource("pyqt5-sip").stage do
-      system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+      system python3, "-m", "pip", "install", *std_pip_args, "."
     end
 
     resources.each do |r|

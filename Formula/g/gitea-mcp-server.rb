@@ -1,18 +1,18 @@
 class GiteaMcpServer < Formula
   desc "Interactive with Gitea instances with MCP"
   homepage "https://gitea.com/gitea/gitea-mcp"
-  url "https://gitea.com/gitea/gitea-mcp/archive/v1.13.0.tar.gz"
-  sha256 "7f4a2ba841673ae31c8e48003f1ef2d0a5034f8e5fb734e3e57d9dedc3bdda8c"
+  url "https://gitea.com/gitea/gitea-mcp/archive/v1.14.0.tar.gz"
+  sha256 "0199f4463be8d1507b44fe0a0c00e28ee3afd488762cf3a11103fa319e462496"
   license "MIT"
   head "https://gitea.com/gitea/gitea-mcp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4a568849ceade863df9130dd0539ebe7881d9567af0cc42a5e8151de420cf088"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a48c51c993e8588effcf9eb7f3bf32633173c6a7d53026751fa1aa9f8d201e9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8a48c51c993e8588effcf9eb7f3bf32633173c6a7d53026751fa1aa9f8d201e9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8a48c51c993e8588effcf9eb7f3bf32633173c6a7d53026751fa1aa9f8d201e9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "346c92ae014275047b4d3eb16919ba61acde34cec9c4bd9f390de7907e5227d0"
-    sha256 cellar: :any,                 x86_64_linux:      "067f5132687aebb97f73ab147bf864a1f2ff029bb91478fee039e05d1c56e74a"
+    manifest_sha256 "8f335709bc06f7d5518eaffa916f2dd58facbc9aab3c47f599b37b38bb987567"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "afb94f82403c4207fd5e5393683271177421894f17bf969c02b12078c168afa8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "afb94f82403c4207fd5e5393683271177421894f17bf969c02b12078c168afa8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "afb94f82403c4207fd5e5393683271177421894f17bf969c02b12078c168afa8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0fd45be50186a1cc4a4ef4e3802263e8a89fc7a1f1c414c436c9e90e89b65cf1"
+    sha256 cellar: :any,                 x86_64_linux:      "3bd7af52c94e4b14585661db271418468653fab247f34cfadc4b54ab2d12c029"
   end
 
   depends_on "go" => :build

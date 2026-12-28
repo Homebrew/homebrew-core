@@ -1,18 +1,18 @@
 class Protolint < Formula
   desc "Pluggable linter and fixer to enforce Protocol Buffer style and conventions"
   homepage "https://github.com/yoheimuta/protolint"
-  url "https://github.com/yoheimuta/protolint/archive/refs/tags/v0.59.1.tar.gz"
-  sha256 "dc8c48dc380f8ee362b7855c5677cc076995bcaf8633bf2b731add0f6052c0ff"
+  url "https://github.com/yoheimuta/protolint/archive/refs/tags/v0.60.0.tar.gz"
+  sha256 "2bac32cf2569b4f411f0525d5acf3d7c2b629aab81850ca28a297c9337fca59a"
   license "MIT"
   head "https://github.com/yoheimuta/protolint.git", branch: "master"
 
   bottle do
-    manifest_sha256 "dedb2169e51bcdaf4720726e66accdacd44e98535ba602dc8bf8d2cb736d66dd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39a8d3b7e7b125ffb3870f4128603dfb14e24dd0439b01ed3353adfa87dfcf30"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39a8d3b7e7b125ffb3870f4128603dfb14e24dd0439b01ed3353adfa87dfcf30"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39a8d3b7e7b125ffb3870f4128603dfb14e24dd0439b01ed3353adfa87dfcf30"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a3c454a878a2d4c5fad4330b635396241c4bcd21c05e0eea5dba83eddd2c921c"
-    sha256 cellar: :any,                 x86_64_linux:      "875ce1d63a62881f03139a1ad8f2c9404c6f7f8c0b5ea8a4eca7d1b79d1afdb8"
+    manifest_sha256 "8f009b98d8ed4b5f038e88d14423ee497be2ee65390e036dad19280fe5b96e95"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "57c835a13dd9ba35bd56ae0b09b2ad6fe43e4038a16e60f553c0d16954d9f575"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "57c835a13dd9ba35bd56ae0b09b2ad6fe43e4038a16e60f553c0d16954d9f575"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57c835a13dd9ba35bd56ae0b09b2ad6fe43e4038a16e60f553c0d16954d9f575"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9172e097364589d7817de10632719c77d3de0cdf006818aed46e6c025309cbb7"
+    sha256 cellar: :any,                 x86_64_linux:      "5176f8e4f6b5b2eb04d9ae39c1b41c4977f7030cc967e02e7ad4064e12521b07"
   end
 
   depends_on "go" => :build

@@ -1,8 +1,8 @@
 class Nextflow < Formula
   desc "Reproducible scientific workflows"
   homepage "https://nextflow.io"
-  url "https://github.com/nextflow-io/nextflow/archive/refs/tags/v26.10.7.tar.gz"
-  sha256 "2c81e696ed514642d6064ca38e1bb357829844e65db615faab1b07fda710f72b"
+  url "https://github.com/nextflow-io/nextflow/archive/refs/tags/v26.10.9.tar.gz"
+  sha256 "c178286d03af4d7433d80acecc1d3515d25efe1e9b2591d11c5dae46d375a4ef"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Nextflow < Formula
   end
 
   bottle do
-    manifest_sha256 "f8c2f0af2eddc4cc25fcd807e60d02e0cb9ad684df8e7a9572a5059ded182356"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9fd0b4c1dfc939d18d2fc84bd1796e44bf4998d4c6a56bfea62a8710889899fb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ce9e9f45ae5b495e18f1bab0f9e4aa565031f74bec313fe50636eb854fbe698"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b15871f801e0a7c3a39825e8840aa3337e3c4ad20f3a770baef02073b3225f9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "db42454c840ea47fc68b03d95a2257b1076b7edce5a5c66c8c08fb5fb197761b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "032d6b3fadeefa3cd7cbc5add19b028bdab04c70f646d73dbd70251cba7615af"
+    manifest_sha256 "a9c731e673fb405c1d115d568b2a5ce6972636c2162109a2923f38c9a571f13a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b8804a302eb828c1b25a9d30a34320ccb6173e16d9a888e51160f34d5baa821e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "341744d48d47918abc953a3eed55897bf23c8c3545b22bcea29d9af0ed915ed4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0f1effcd3f1b7b3b1aff4d193ce8adaa9cecbd959c0f1dd1e3bf17abc96b016"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6e83822db1cbd80b4229384371b5bcbc0ba25acc258927c63ce901b5090c4264"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "56bc8999691407ad68367497aed43a285a75deb92be2f49f44031ad13bf06028"
   end
 
   depends_on "gradle" => :build

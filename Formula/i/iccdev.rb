@@ -4,6 +4,7 @@ class Iccdev < Formula
   url "https://github.com/InternationalColorConsortium/iccDEV/archive/refs/tags/v2.4.2.6.tar.gz"
   sha256 "78b05fe86a3bdf2dbacf9453a20f81e9ccac8f278d767a6e3e38efbbe8a4bb1e"
   license "BSD-3-Clause"
+  revision 1
 
   # Skip `wasm-` tags
   livecheck do
@@ -12,12 +13,12 @@ class Iccdev < Formula
   end
 
   bottle do
-    manifest_sha256 "92133424cb84522ea32c708637ef7a9fee52d26d1741473cfcd6a6ea75f3c8d5"
-    sha256 cellar: :any, arm64_golden_gate: "896f7bb0936bd8bca5698a2ff348e042b55e98b64f98fda29a51be77f8f7fd24"
-    sha256 cellar: :any, arm64_tahoe:       "dc066f3caf74c0a80bca4173af88f163e0256bac7512403a41bfbfc906639a72"
-    sha256 cellar: :any, arm64_sequoia:     "e459f822eead20a77b2896e23fd5e01582a58f5c706b7ae728ec9e88ce2aef8f"
-    sha256 cellar: :any, arm64_linux:       "b4bc865d94cffcf69a14ddc82f11bcd143d7cd43592a154e1456d6b688049e0f"
-    sha256 cellar: :any, x86_64_linux:      "ca71f9635399e947ed1642490de7ea4f51736309b433c1d17bd71262ee2438af"
+    manifest_sha256 "12cee25a9fcf5c28459d94de682dfe9d241e7577d030e518daef7bea1e5ee899"
+    sha256 cellar: :any, arm64_golden_gate: "0c3e5ea801d3708720d2e5b059d6396b7c33dcbdd231dc3e7e8c1d7815faef51"
+    sha256 cellar: :any, arm64_tahoe:       "3eb4da64c7e2d4bb46c3d98de45dd3adf5eafdbd0c72fedd9ec327f24a9db022"
+    sha256 cellar: :any, arm64_sequoia:     "97a8e1224c02969886528a476853d61f9cb600e6e8d683d5ba1abb77c30eae56"
+    sha256 cellar: :any, arm64_linux:       "749bce4b5df9b5e5a18b68cf73e9508e3e02d7984740d0bac4243b75df7c9996"
+    sha256 cellar: :any, x86_64_linux:      "dbca7b36aeedf299fa435afd4b534f1530d4c731ecda4b2464a671fbc2f4b16c"
   end
 
   depends_on "cmake" => :build

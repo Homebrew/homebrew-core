@@ -1,18 +1,18 @@
 class Localai < Formula
   desc "OpenAI alternative"
   homepage "https://localai.io"
-  url "https://github.com/mudler/LocalAI/releases/download/v5.2.0/LocalAI-v5.2.0-source.tar.gz"
-  sha256 "70a69b7b03bb3176bff1e763363215905f0272a9ad762e2b0bc8280164add0f8"
+  url "https://github.com/mudler/LocalAI/releases/download/v5.3.1/LocalAI-v5.3.1-source.tar.gz"
+  sha256 "b2266858835d4ba3d58dd6bdd12dc958a1aa1a421ef9551406fc52fe972fae19"
   license "MIT"
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5b97457177d6047e994240f32e5e08bf959026c194c40b797531a2cbc35aec04"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84730d205868d650af8fbcf0c4a8d86865f3123de129be69cebdb2124b3f361b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa1c4e5205a1a9941b05c5f2c6d91f4a799e735c6135c6d30bec9ec795041de2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d6e01a53c18e53a1b9f694e86245c7afde6ea4fc89d19f2f7c941d135584e35a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "78d03dbfb71b5aab1c53dcc3acf867a5a0c34d61501f50f98670e6d0ca9619da"
-    sha256 cellar: :any,                 x86_64_linux:      "280d5c8741e23877935fda2b9a8b5951e8f384903441283a5e706ebf4d3d661e"
+    manifest_sha256 "5111417725b42da478d1f72838d207ba2a306f61bc0c0dbcef78f18a38a03a8f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d2c11d99714a859496a92a8baf02efdab8b4568b8c1023c56f5eae6dc56dbd3b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04f77730cca1b9a430f8f02ffc732d4621a13870c826147f2588e16e7ced4fcd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4371125dd36e6934af2eca22ffbc2831c63f5c1cf59fe47208ac37ab0f547945"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3f133bb2f0225e53eaff9078e05582878cb92a859abbef9e286ab56fe7a9f8e0"
+    sha256 cellar: :any,                 x86_64_linux:      "95fedf3ae9cf9483db501e59440abfb54bf368d8f16b33b01daf525b2ef40c91"
   end
 
   depends_on "go" => :build
@@ -21,14 +21,39 @@ class Localai < Formula
   depends_on "protoc-gen-go" => :build
   depends_on "protoc-gen-go-grpc" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    # Use local path as need to inject brew formulae paths later on
+    ENV["GOPATH"] = buildpath/"go"
+
+    system "go", "mod", "download"
+    cd "core/http/react-ui" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+  end
+
   def install
     ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
+    ENV["GOPATH"] = buildpath/"go"
 
-    system "make", "build", "VERSION=#{version}"
+    # Avoid `make install-go-tools` building protoc-gen-go*
+    touch "install-go-tools"
+    (buildpath/"go/bin").install_symlink formula_opt_bin("protoc-gen-go")/"protoc-gen-go"
+    (buildpath/"go/bin").install_symlink formula_opt_bin("protoc-gen-go-grpc")/"protoc-gen-go-grpc"
+
+    # Avoid `make protoc` downloading prebuilt protoc
+    buildpath.install_symlink formula_opt_bin("protobuf")/"protoc"
+
+    # Upstream only treats a `v`-prefixed version as a tagged release
+    args = ["VERSION=v#{version}"] if build.stable?
+    system "make", "build", *args
     bin.install "local-ai"
   end
 
   test do
+    assert_match "v#{version}", shell_output("#{bin}/local-ai --version")
+
     addr = "127.0.0.1:#{free_port}"
 
     # The add-on owner opens `/` at startup, which the Linux test sandbox denies

@@ -1,8 +1,8 @@
 class WiremockStandalone < Formula
   desc "Simulator for HTTP-based APIs"
   homepage "https://wiremock.org/docs/running-standalone/"
-  url "https://search.maven.org/remotecontent?filepath=org/wiremock/wiremock-standalone/3.13.2/wiremock-standalone-3.13.2.jar"
-  sha256 "d097b19bd483c5038479b13a5c71e9faf8f2f5106584f0c120a7770ab0bdb367"
+  url "https://search.maven.org/remotecontent?filepath=org/wiremock/wiremock-standalone/3.13.3/wiremock-standalone-3.13.3.jar"
+  sha256 "baf145ab716e450b541d29e991d15bd9d54a413ef443c526b0db1298cef6b5ac"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,8 @@ class WiremockStandalone < Formula
   end
 
   bottle do
-    manifest_sha256 "38d9b8eed7269e17ec62c7fe43ebadfb2fa86d3f1a3b8b89adc200deb45e64c2"
-    sha256 cellar: :any_skip_relocation, all: "038c521d40a77423d0e9b7c8ab50f19e05972835263eb0d00ca9a3d311c0541b"
+    manifest_sha256 "2214a9c0b53f162eef5ea4e2e5b9372373cce23025fe208c0fba1b01c30fb279"
+    sha256 cellar: :any_skip_relocation, all: "4cd8eb2ac6652bf407f14dd4f41f8616a8898162cf10fc8cbc108b60082b311f"
   end
 
   depends_on "openjdk"

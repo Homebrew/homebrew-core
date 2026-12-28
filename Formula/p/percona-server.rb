@@ -4,6 +4,7 @@ class PerconaServer < Formula
   url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/source/tarball/percona-server-9.7.4-4.tar.gz"
   sha256 "ff701158fdc707697f5af43865bcbfb9679dd5e5802c84d086e9adf0f2d13741"
   license "BSD-3-Clause"
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -22,12 +23,12 @@ class PerconaServer < Formula
   end
 
   bottle do
-    manifest_sha256 "d271dc2a0e4a333967aff976045f0891d22bcbbf91b34664b4bb3411643fb1b6"
-    sha256 arm64_golden_gate: "21efe1ec2478e108130c906b5336b214e47a54d4b1267a23c20f09c52a5a5ee9"
-    sha256 arm64_tahoe:       "9ed8565f305a814bf1c03e9cb7e29aeffbb22abc7c201c07ae203e0a1d2e985f"
-    sha256 arm64_sequoia:     "7716e61230b3aa26d3d2d47c928a1c5eb3ff706afdbfc549925cb5742ce92cae"
-    sha256 arm64_linux:       "c36604a6eea5a7667eb65651cf2ba5a30ca84a857afa237601b0cedd3eff5354"
-    sha256 x86_64_linux:      "52260cd6c7f0972f414d6a92c040c3c6d5a54d9bfb3538892cdee5894a8e9f63"
+    manifest_sha256 "bb4b680dce6901409086448c9e7ef344e9370b888c356bd592038b263e0abdec"
+    sha256 arm64_golden_gate: "eca686fd96b901e3b36a7b3043b636e173059633ad87c135cdf4fa55ab89b48f"
+    sha256 arm64_tahoe:       "07dacf3d7b171c86df560b2f0b7f748ec37d86842c8ea9fff04a014c32b8fd20"
+    sha256 arm64_sequoia:     "bb42ceb900f75a8061a428f1739dd30a01d33354d480a148bcf3480c3972dfc4"
+    sha256 arm64_linux:       "541854f92f9edb5dce7ba9978d76b0407072bec09e5bc333684103a3d1902f61"
+    sha256 x86_64_linux:      "73a90d6450e4360f9ff39629c0c7e45b54fb056d1f2311361f07c612d3e3c142"
   end
 
   depends_on "bison" => :build
@@ -75,6 +76,9 @@ class PerconaServer < Formula
     file "Patches/mysql/remove-boost-check.diff"
     type :unofficial
   end
+
+  # mysql-test-run: *** ERROR: Could not create testcase server port: Permission denied
+  allow_network_access! [:build, :test]
 
   def install
     # Remove bundled libraries other than explicitly allowed below.
@@ -175,7 +179,7 @@ class PerconaServer < Formula
 
   def caveats
     <<~EOS
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default

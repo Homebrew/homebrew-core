@@ -13,7 +13,7 @@ class Libpcap < Formula
   end
 
   bottle do
-    manifest_sha256 "defb78c7cc726546238be9872bf17f8cf0192dbb714d5a0858fda4790e360b72"
+    manifest_sha256 "1512c8251f5666d60a33737f42d35119029e903a404e9e6d2d318859c4708ca6"
     sha256 cellar: :any, arm64_golden_gate: "6b8ed6d22569377dceea80ac982aa73af4f22b3df209025126f5ff726a5861af"
     sha256 cellar: :any, arm64_tahoe:       "1caacb542aaa5a0206ad44c3485284756375a9b180c19bc7916f5f622c395874"
     sha256 cellar: :any, arm64_sequoia:     "08fecce605ad219eaf3c3193ec2f607964de79de782794d8efa3ee9d04068a74"

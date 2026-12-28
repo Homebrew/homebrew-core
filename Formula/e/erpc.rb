@@ -1,18 +1,18 @@
 class Erpc < Formula
   desc "Fault-tolerant RPC proxy with re-org-aware permanent caching"
   homepage "https://docs.erpc.cloud/"
-  url "https://github.com/erpc/erpc/archive/refs/tags/0.5.0.tar.gz"
-  sha256 "54c1776002ed22a93741296781fc7996a1bf64bf3f243da23545958b2f182138"
+  url "https://github.com/erpc/erpc/archive/refs/tags/0.7.0.tar.gz"
+  sha256 "af337d6041475544501bdc49530820524b35ba3b6b1bd0758b86da72927cbe75"
   license "Apache-2.0"
   head "https://github.com/erpc/erpc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cc7efa33e1092927b928d1c6482b51015468749f6e135ae501588bc0b0c77a62"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52ccb24f609f9b60eff127042d78536861effaae4181fe546046d7423f73ab55"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd3336e55bd122271381fd4b9a43e241aecb582a69c3d18e592be7a1f05f7726"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e595520a17bc8ee26a9309459a3e5d2fc453505bbf328644917fbac9a283328"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "411e70a577ce12b114b456f83b05ca214d48f661577e7129bde8081bc48d810a"
-    sha256 cellar: :any,                 x86_64_linux:      "8c7f6939cf296adca91f0d93b32ee1a48abe68095dfc3aedf6164253eb605599"
+    manifest_sha256 "ffd5be9165a27e05afcad1b762bd7cca54a65fde24a6d7dffaabd02d6599f364"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5a50a1543f6266658f9b5f4e05df8ae082e191bef6e730c192a11d2aac67bb3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f5a73e7b003398a5ec4c7b297eb233844e0c5a1992f90c6f67cb72b01cf76137"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c74cbeded03d5b9bf43334b02118365ef753053b0dc0c5c3631a32849b35bcc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e940a501bf577f8924de6c1cf110152f4a6416cebf79f99651a0fc9f62c6e73f"
+    sha256 cellar: :any,                 x86_64_linux:      "3df0a1cb515a4e974481904a1020b7cb174fd81704c6ac841461d99cb1289a32"
   end
 
   depends_on "go" => :build

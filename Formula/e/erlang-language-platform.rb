@@ -3,23 +3,23 @@ class ErlangLanguagePlatform < Formula
   homepage "https://whatsapp.github.io/erlang-language-platform/"
   # We require the submodules, so we fetch via git
   url "https://github.com/WhatsApp/erlang-language-platform.git",
-      tag:      "2026-11-30",
-      revision: "6399010a0a40c62962828bb5d2c683c09dafc985"
+      tag:      "2026-12-14",
+      revision: "69426e4913240e0a5d473d09ff4d40122816845a"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/WhatsApp/erlang-language-platform.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7517b078e637567bfcb3f02f7302ea7a41eec552511bca5241982b148e5efc9d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e13e28fab63a99c0fec4e98f5ea69ac1771a2d7dc8ea4f77d8de57dec88ceb73"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c991a0dc548e3f880f9c849434fde39866bab18d5bbb30c2f24077b77193f2e3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c98c1cc95d82898bb375c1998fec635f6f85075da5519c03ad7f30b85ac05417"
-    sha256 cellar: :any,                 arm64_linux:       "861dc1134480e9574b392436eddb4b19967b4e94f87bc8fce61d12454f8a85a8"
-    sha256 cellar: :any,                 x86_64_linux:      "ee66b99f472370acee992f6151ec12ab1e21c6c5db7906e418f584eca08920ba"
+    rebuild 1
+    manifest_sha256 "a39e35086ae91d35085b236b280f6e76c664a4a12e849e82a300611b30d87d8a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0a03308f9c0e53b17474ee3ab7f40c6488f7645430b64cb6e4b27da579c2a32"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f0c4422cbb1e9faf76e983b64590fa0e0155f0697928e965a67982532b447e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1c8808670db65ad1ae8b877f79ad74d7abf8fb27c323b67d182524d540535f1"
+    sha256 cellar: :any,                 arm64_linux:       "29e862998ce1a962554268ef032c2d0fd9fd0bab6203a5cd986b1513ac6746ec"
+    sha256 cellar: :any,                 x86_64_linux:      "c99d639e1166b04848a1d6075be52264c9b2cbef59cd6ac82fbf999576f87bee"
   end
 
   depends_on "rust" => :build
   depends_on "sbt" => :build
-  depends_on "scala" => :build
   depends_on "erlang"
   depends_on "openjdk"
   depends_on "rebar3"
@@ -41,12 +41,8 @@ class ErlangLanguagePlatform < Formula
     # Build ELP, using the generated artifacts
     ENV["ELP_EQWALIZER_PATH"] = buildpath/"eqwalizer.jar"
     ENV["EQWALIZER_DIR"] = "eqwalizer/eqwalizer_support"
-    # The manifest is a workspace manifest, there's nothing "installable"
-    build_args = ["build", "--release"]
-    system "cargo", *build_args, *std_cargo_args.reject { |arg| arg["--root"] || arg["--path"] }
-    bin.install "target/release/elp"
+    system "cargo", "install", *std_cargo_args(path: "crates/elp")
     generate_completions_from_executable(bin/"elp", "generate-completions")
-    bin.env_script_all_files libexec, PATH: "#{formula_opt_bin("erlang")}:${PATH}"
   end
 
   test do

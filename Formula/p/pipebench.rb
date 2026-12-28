@@ -13,7 +13,7 @@ class Pipebench < Formula
   end
 
   bottle do
-    manifest_sha256 "48cac957b3da3ce1aa29fda6d326222eb2f5f4a1cec99e8cf0504642df680fa5"
+    manifest_sha256 "3d6eeced481e7c4b1f35413ae3d2f1be32c39b3c0de4bdc0839463c2bc35f1fa"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2367e53c5c6bb43d15a95b04f7b274d535281954e410b66c7535d9d7bdcf1b9f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d072d62376b997ef53206ada73eb8eb22c9ad10b04f5c4c53ebbf77f92706b8a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4e0843adb8181028ccf82ae98d94804996f5ca6f13bb2499049748de186c454c"
@@ -28,6 +28,8 @@ class Pipebench < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "8f0404896dc102bec6f5934ed5f5cff1a9458b1afc182ebd0feab239bb0caa1c"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "2230dc11d838a89ac74db6c346dee27398a0d4fb7377c93ca9f27876f51a6591"
   end
+
+  deny_network_access!
 
   def install
     # Contacted the upstream author at https://www.habets.pp.se/synscan/contact.html on 2023-09-28

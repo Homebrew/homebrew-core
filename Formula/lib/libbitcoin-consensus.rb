@@ -6,7 +6,7 @@ class LibbitcoinConsensus < Formula
   license "AGPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "464fb5705273f8c2dac9c415463b0d3863e100be965a3cf12da961f500f255b1"
+    manifest_sha256 "7ba1c5fdd6f2c29e940f4f7e942bd5aba2445246d60e219091ad5dab458d6b81"
     sha256 cellar: :any,                 arm64_tahoe:    "a208eab2c355028b035129dac7a3f1316dff9cec8d84aeee74a0ffc66fc94ac4"
     sha256 cellar: :any,                 arm64_sequoia:  "0becb75eb0a0540a4cb6554887c3b345777278ec8ed8e5fafd76057722c755c6"
     sha256 cellar: :any,                 arm64_sonoma:   "12ab6ca60756919e7347031905778cf42151bc6d5294cf9826a7341a69c6b3dc"
@@ -35,6 +35,8 @@ class LibbitcoinConsensus < Formula
     url "https://github.com/libbitcoin/secp256k1/archive/refs/tags/v0.1.0.20.tar.gz"
     sha256 "61583939f1f25b92e6401e5b819e399da02562de663873df3056993b40148701"
   end
+
+  deny_network_access!
 
   def install
     ENV.cxx11

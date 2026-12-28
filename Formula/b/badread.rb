@@ -1,38 +1,30 @@
 class Badread < Formula
-  include Language::Python::Virtualenv
-
   desc "Long read simulator that can imitate many types of read problems"
   homepage "https://github.com/rrwick/Badread"
-  url "https://github.com/rrwick/Badread/archive/refs/tags/v0.4.2.tar.gz"
-  sha256 "488ee2c4b87c064904e2ea1ef24ef833c2f5932aa4c1f03e361e2e4061692baf"
+  url "https://github.com/rrwick/Badread/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "1efbab73ef5da64beeff0bca2f61853f9406c8fe1e6abb0bcf4276c09081e352"
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "3ca7d30522b2948d6f388d9ed9b74447212b366266dc6a143f458bef186ba3c5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7cdb0f92903f07557ac3a79fdaf9d4217c1bb7f763f48e769a4a7a0d54914dd5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2bb8d984f5980457f37533b08732fc31f63a65b909c09eea43ff2fb518402ff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "512e9b1c4cab516ccdb1771482c57ae3f9c9204e126c818984cda1d15d0ef5cd"
-    sha256 cellar: :any,                 arm64_linux:       "0f545a3c8ea2aa4f5c5abd37cc5acb4bf7ad11e941448a9866002ea5a64cd273"
-    sha256 cellar: :any,                 x86_64_linux:      "e8ddd468f896d5b1620a3be1c5212fe60ddb28df631cc105196ffcfcad4a5e30"
+    manifest_sha256 "afcbb31c7348da56ba824fa6335d8acceb8ef5def42daddf0a7a0b4c13796751"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e61bbfb362f34563599192e3da5bf65094ab0605cd80d69b631e1044dbaa6b2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "731c4528014c5a8f751c48242cfac019dbb6e8be31d72d2ef2c0dcaaa1496149"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "92461228bfcaad8d4a5abd9cd3a33b1583bf8469a510b239e738d065f28ab183"
+    sha256 cellar: :any,                 arm64_linux:       "c1044d08a6cf514161de74b7225e62bb9952dc4b3666564bb511bc1bd3e88314"
+    sha256 cellar: :any,                 x86_64_linux:      "55c711eca56f0df71fb919f0c235fd53590fed1bbedd9db1e8cbb79c588ea1c3"
   end
 
-  depends_on "numpy"
-  depends_on "python@3.15"
-  depends_on "scipy" => :no_linkage
+  depends_on "rust" => :build
 
-  pypi_packages exclude_packages: ["numpy", "scipy"]
+  deny_network_access!
 
-  resource "edlib" do
-    url "https://files.pythonhosted.org/packages/0c/dd/caa71ef15b46375e01581812e52ec8e3f4da0686f370e8b9179eb5f748fb/edlib-1.3.9.post1.tar.gz"
-    sha256 "b0fb6e85882cab02208ccd6daa46f80cb9ff1d05764e91bf22920a01d7a6fbfa"
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
-
-  allow_network_access! :build
 
   def install
-    virtualenv_install_with_resources
-    pkgshare.install "test"
+    system "cargo", "install", *std_cargo_args
+    (pkgshare/"test").install Dir["tests/data/*"]
   end
 
   test do

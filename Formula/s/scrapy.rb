@@ -244,6 +244,8 @@ class Scrapy < Formula
     sha256 "0b47b62e8d0d99b24bcdd32f4f2120425e5019c3bee2ad69a0e1d75737487a96"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

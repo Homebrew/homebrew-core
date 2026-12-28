@@ -5,6 +5,11 @@ class Amy < Formula
   sha256 "3790fd20cd36a6f9774eadd41921d0579689106cedfd6d438fec5c3530a576b7"
   license "MIT"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "c7b452616d0ed2d5b078498337f03f2382d21172de3472d755f967de3336d520"
     sha256 cellar: :any_skip_relocation, all: "025b67386c6c6fc4836f1fb076066b309b9254fa68cecb449e3794b6588dd15a"

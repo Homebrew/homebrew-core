@@ -1,17 +1,17 @@
 class Lla < Formula
   desc "High-performance, extensible alternative to ls"
   homepage "https://github.com/chaqchase/lla"
-  url "https://github.com/chaqchase/lla/archive/refs/tags/v0.9.2.tar.gz"
-  sha256 "866e8d177b4c6e15dc988c49f6b074ce9b4c68fb75e5d3a56486c12626363b1a"
+  url "https://github.com/chaqchase/lla/archive/refs/tags/v0.9.3.tar.gz"
+  sha256 "2347660783f1d64068e7f1be7257173f5cd80e8a507d9db26fe9e907b9d39751"
   license "MIT"
 
   bottle do
-    manifest_sha256 "35311523788458323240a03c47d209338cf0954415b215c5e774221856641178"
-    sha256 cellar: :any, arm64_golden_gate: "69c5385ffa755e553e721669f709dff5b896a3506ea2516c1661ddd8783ee0b3"
-    sha256 cellar: :any, arm64_tahoe:       "3c2d360707a02f8dae46830a55e640798c0d3fa03df50e6300cb2a47a394ab23"
-    sha256 cellar: :any, arm64_sequoia:     "1c7b12332f8b801d062fafe4b37340a72fdb2dd67040a08bd243f918d894e0af"
-    sha256 cellar: :any, arm64_linux:       "651bfae1c5fc925f0fb068d48e86fc765918cd88528a8caea2ff97c8aa582218"
-    sha256 cellar: :any, x86_64_linux:      "7d8a171d7b21bdff4cbb67814960ec344a5de281e227755d2b7b285250904df0"
+    manifest_sha256 "83196f87c2d87db05ac3a34323a84187414cd15edf5fe149e0dd5da49ab84544"
+    sha256 cellar: :any, arm64_golden_gate: "c31a9e1fd3e29cdb45147f9e1334be8bdfefcb440f6f4409cbbee8d5290ae7fb"
+    sha256 cellar: :any, arm64_tahoe:       "d8222c6e299057a0c13649393ea15bec9a00eb05326842384fc2b3363400ad88"
+    sha256 cellar: :any, arm64_sequoia:     "b9c831bc5a963315a04e9f197035480d7d7a7cf4b3ca3fcab789b0f10f803206"
+    sha256 cellar: :any, arm64_linux:       "4e6534bcf89827bdd6cc0a2b01a80ca3b9204f812b86eb06a8d97a97f79d45d0"
+    sha256 cellar: :any, x86_64_linux:      "644e961fb7e7139229f41e86c34d0333fabd157f7fc98bfea4bf06533129b8c6"
   end
 
   depends_on "protobuf" => :build

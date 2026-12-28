@@ -1,8 +1,8 @@
 class Libselinux < Formula
   desc "SELinux library and simple utilities"
   homepage "https://github.com/SELinuxProject/selinux"
-  url "https://github.com/SELinuxProject/selinux/releases/download/v3.12/libselinux-3.12.tar.gz"
-  sha256 "ba3734aca752ddb6cd53cd9f666e7582ee2f55ba8163a09c2c493d0377ac1b49"
+  url "https://github.com/SELinuxProject/selinux/releases/download/v3.12.1/libselinux-3.12.1.tar.gz"
+  sha256 "a486a071e7bac9034a0c406d7b50940b2f7f51ebea95a875fbed8a18ac1c1adc"
   license :public_domain
   compatibility_version 1
 
@@ -12,9 +12,9 @@ class Libselinux < Formula
   end
 
   bottle do
-    manifest_sha256 "884192043d1387bceff23ac17b9fc5e99f85fb42cd4412c04afa60a356f442ab"
-    sha256 cellar: :any, arm64_linux:  "a165a6c231336b054c0cbbc6d507460d4a8d4fff57864e02b0e75bec7326febe"
-    sha256 cellar: :any, x86_64_linux: "d3f773abeac642b13ffa74d8741d8be25bda57523467309bbb619d54ae528a12"
+    manifest_sha256 "f5dbc4bc60502879625745e6f3befb2cd9bdc180c94122e809ec16ca55f7c48b"
+    sha256 cellar: :any, arm64_linux:  "5561b8cbfee71b7d8e802af5a88d44084837ab1017e326e40c671bcb635be194"
+    sha256 cellar: :any, x86_64_linux: "fa6c7f492d7c24cfded111f80f8fc639ff93a2030aa89e1e3cf6c9c7924e88a7"
   end
 
   depends_on "pkgconf" => :build

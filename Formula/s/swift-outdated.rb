@@ -7,7 +7,7 @@ class SwiftOutdated < Formula
   head "https://github.com/kiliankoe/swift-outdated.git", branch: "main"
 
   bottle do
-    manifest_sha256 "16f13f2993240dd3c2170f9ebe874b84206c06fb7123554cca16693861414372"
+    manifest_sha256 "24e3129b0d8d9c629cbb0fd4b18814a0a2ab539138f77196e24434f98f92c2e2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f9f7651a92287bc8eebc7dfa513ff3f3f9416e45b5e22e9a5ced9872a4f197a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19959cded6d835f1dd5a383a838e6f74f6eebb8f36a68cff4ecbb7cc671beba3"
     sha256 cellar: :any,                 arm64_sequoia:     "1a1a83f7efeacb7a082d9d8b95f0850a91813672daaa8079ce9298620e0ca846"
@@ -20,10 +20,21 @@ class SwiftOutdated < Formula
   uses_from_macos "swift" => :build, since: :tahoe # swift 6.2+
   uses_from_macos "curl"
 
-  def install
+  deny_network_access!
+
+  def fetch
     inreplace "Sources/SwiftOutdated/SwiftOutdated.swift", "dev", version.to_s
 
-    system "swift", "build", *std_swift_args
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
+  def install
+    # FIXME: need to update brew as Swift 6.4.0+ doesn't use ld shim anymore
+    if OS.linux?
+      args = ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
+             ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
+    end
+    system "swift", "build", *args, *std_swift_args
     bin.install ".build/release/swift-outdated"
     generate_completions_from_executable(bin/"swift-outdated", "--generate-completion-script")
   end

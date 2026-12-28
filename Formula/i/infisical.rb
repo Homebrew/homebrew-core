@@ -1,18 +1,18 @@
 class Infisical < Formula
   desc "CLI for Infisical"
   homepage "https://infisical.com/docs/cli/overview"
-  url "https://github.com/Infisical/cli/archive/refs/tags/v0.45.19.tar.gz"
-  sha256 "073b33346fc4bdbebffc9105dc4e1bf3edc0630f227f34d31dade47ee554639f"
+  url "https://github.com/Infisical/cli/archive/refs/tags/v0.46.4.tar.gz"
+  sha256 "f641e35860b71de96f39aaa212d478d35844869b51d43a1dd2b30e9e8265bc95"
   license "MIT"
   head "https://github.com/Infisical/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "db85f3844d81af3eab0a27e283708d0bcf7cbfd2d914a73e962212217e59a933"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "156167940c42661b24ee0470bd9a46731c72ddf26d8b1c1ab34a2fa5f8347e77"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "156167940c42661b24ee0470bd9a46731c72ddf26d8b1c1ab34a2fa5f8347e77"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "156167940c42661b24ee0470bd9a46731c72ddf26d8b1c1ab34a2fa5f8347e77"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e55b0d6add7ffc18f9d06e780494ec66778d3bd957b963998ac5c6f953d6c014"
-    sha256 cellar: :any,                 x86_64_linux:      "da1f87ea090064e40d464c408f20f068bf98c61be2693f23824120c29c93b26f"
+    manifest_sha256 "dfd83beb47c894f9a8119fb2a08bbc48bd935501ea9a4e93e573688b59e41e05"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5eee1e87407dc292e672f6e4769627519b49ec4b5cc5a97f0eccf608dc60e1e1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5eee1e87407dc292e672f6e4769627519b49ec4b5cc5a97f0eccf608dc60e1e1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5eee1e87407dc292e672f6e4769627519b49ec4b5cc5a97f0eccf608dc60e1e1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f73673aa9d6667cd40028074de144a63bae71f6725e105ee451796b5fce3a113"
+    sha256 cellar: :any,                 x86_64_linux:      "88bbc530beba9fd9cc4a23ea362222fbc71eb5a6f294684272422983cb87977b"
   end
 
   depends_on "go" => :build

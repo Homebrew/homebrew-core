@@ -11,7 +11,7 @@ class Jetty < Formula
   end
 
   bottle do
-    manifest_sha256 "ee193548c6dac7eb5417d44f4981efce8c1a841f711ff67b37bf55c220e4cc41"
+    manifest_sha256 "fe3a51492282d71f2c5a66c0e05c8908862e02e92dbe84895d12647fa4924161"
     sha256 cellar: :any_skip_relocation, all: "3338b081260a5db83095d3803fa2128dfde17105485115e15b865c12ae171e04"
   end
 

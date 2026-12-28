@@ -1,8 +1,8 @@
 class GithubMcpServer < Formula
   desc "GitHub Model Context Protocol server for AI tools"
   homepage "https://github.com/github/github-mcp-server"
-  url "https://github.com/github/github-mcp-server/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "a2b31bd783c497f41913705945b5f0e253748e5ff27b464731eae19d1c657489"
+  url "https://github.com/github/github-mcp-server/archive/refs/tags/v2.4.2.tar.gz"
+  sha256 "8290d3fd7979024726480730edc2fc753e08fd398645307c54ddd427b0c84885"
   license "MIT"
   head "https://github.com/github/github-mcp-server.git", branch: "main"
 
@@ -12,12 +12,12 @@ class GithubMcpServer < Formula
   end
 
   bottle do
-    manifest_sha256 "52ca86992248021e7b6896f855b0730bd22c8a6ba33c21a97705effce27bc10c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fc08e9b66b2a91ff10e6e7fd64ece90f27fbed66acadea7e26e1e0eb4ae7a21f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc08e9b66b2a91ff10e6e7fd64ece90f27fbed66acadea7e26e1e0eb4ae7a21f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc08e9b66b2a91ff10e6e7fd64ece90f27fbed66acadea7e26e1e0eb4ae7a21f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2e61d08551c976258840b971017408c2539f1b4c89538dcfc746bf93c405dd61"
-    sha256 cellar: :any,                 x86_64_linux:      "28b410faffa7f23120e33822faf748b9ca0fddd9764ce06714d501bad0008a66"
+    manifest_sha256 "23b2a4bd58e6003d3c78ba5b184228cbfb4f7af764e8de98dd183ad9fba5216f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b59c7ae250715260d44a9513e30cdcea35f2b95a417f5c78ff2be6f9d872c7a1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b59c7ae250715260d44a9513e30cdcea35f2b95a417f5c78ff2be6f9d872c7a1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b59c7ae250715260d44a9513e30cdcea35f2b95a417f5c78ff2be6f9d872c7a1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "47ca8e0da1a0ce6d228fc07f183feec56b2a890cf3bb854be590622a2a7de69b"
+    sha256 cellar: :any,                 x86_64_linux:      "8db1eb3eb72d740ba226d8709b7c5f545130912a49e8f54df6ea424d71ad00bb"
   end
 
   depends_on "go" => :build

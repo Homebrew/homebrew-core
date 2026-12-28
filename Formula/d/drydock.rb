@@ -1,18 +1,18 @@
 class Drydock < Formula
   desc "Dashboard for a fleet of Git repositories"
   homepage "https://github.com/yetidevworks/drydock"
-  url "https://github.com/yetidevworks/drydock/archive/refs/tags/v1.4.2.tar.gz"
-  sha256 "5ee0696186293ae613de662a5d88bfa863b2f32f6be333c2a38fe4c902add2e9"
+  url "https://github.com/yetidevworks/drydock/archive/refs/tags/v1.4.3.tar.gz"
+  sha256 "06a716f95e0f0a33674088e8bc6a5c94d96ede7386d231fe42a4426ddbdb3f53"
   license "MIT"
   head "https://github.com/yetidevworks/drydock.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8e4d467d1ff67dfd970a6b24e3e799e61d8d5bc4f242ecef4f3f08730cc1e295"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0d1798e3069c9461389bf2a563c5fc258e8cd8114e9052e2e1544d39a44bc79"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9c67a8b2691a87dd5e414596acc90b20a9d70f2770f4cf864975379c9fa6997a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3a709a16a56982044f283a498774a916a87de010fd92b236cc3759d4f9231e98"
-    sha256 cellar: :any,                 arm64_linux:       "ece85bf33d97faa44aa60cfc96e4b42513b0b8ad0e90ec2234371d31422313da"
-    sha256 cellar: :any,                 x86_64_linux:      "f666eb225569ebba71ea5807719bb38d86bf7814d76ea5be61a904f409da1ba5"
+    manifest_sha256 "a437ead253aa22fd8a099cfc5573dfe1d8a937db80e147db6e58618b00216733"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cfbdb4145d1d1978bfa40d4f8529a06f7092deb4c3639c4152e13fdf72a072a5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "03227d7a92e7f9b614addf8f61aa931b9c09e7b6f35a6af5de7f7b4c15633e7c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9fcd6eb79cf157a307a113c1313618f0ba9f28e2b8a566dc6a7bcbf6a7e46029"
+    sha256 cellar: :any,                 arm64_linux:       "36ad33c028ea4afed06bbe22a916f50fcfb65acd2f83754ce6070d65591e6ccd"
+    sha256 cellar: :any,                 x86_64_linux:      "cd5f384c53a79903e4df88992e6827effdb6762681dab4e03f36d99c7bc5b2dd"
   end
 
   depends_on "rust" => :build

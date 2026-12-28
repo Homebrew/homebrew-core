@@ -6,7 +6,7 @@ class Lune < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "00b4c4bd2ded082bea74b4f1a89f2cd8e9040e61f599a6414217d95997ba3850"
+    manifest_sha256 "fa873654f955e2b4d38876d37f42eb81e9be3b97a34b2deff655384ccc66ea0f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c975360f958927a1a1784deb068b2630466e736d9f29e6e633abb528debb739c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7ab71518876c8f06068daa8ed74cb94858de786592a55593d9e8097aa8279cbe"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d2a3f040732e8bebd11bf592721142299b552411546a3b0f7ecc319123cbc43"

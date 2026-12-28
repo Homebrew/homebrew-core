@@ -56,7 +56,7 @@ class Vineyard < Formula
     resolves "https://github.com/v6d-io/v6d/pull/2066"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Workaround for older libstdc++
