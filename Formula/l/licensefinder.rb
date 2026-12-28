@@ -4,6 +4,7 @@ class Licensefinder < Formula
   url "https://rubygems.org/downloads/license_finder-7.2.3.gem"
   sha256 "93e56f5cc1e2fbb2eb6da8d70415f706b580854ecf065a0f46f7f88b71de7c93"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "97e73ac911a1648e86be9c63674e3410c9cb18b512906dabb3175c6c9c0ea239"
