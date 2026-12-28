@@ -1,10 +1,10 @@
 class Libhubbub < Formula
   desc "HTML parser library"
   homepage "https://www.netsurf-browser.org/projects/hubbub/"
-  url "https://download.netsurf-browser.org/libs/releases/libhubbub-0.3.8-src.tar.gz"
-  sha256 "8ac1e6f5f3d48c05141d59391719534290c59cd029efc249eb4fdbac102cd5a5"
+  url "https://download.netsurf-browser.org/libs/releases/libhubbub-0.4.0-src.tar.gz"
+  sha256 "1bb21d0941a34f7502629a50d57cc273a0f2e7ee2a32b8329d4efa980d25d598"
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
   head "git://git.netsurf-browser.org/libhubbub.git", branch: "master"
 
   livecheck do
