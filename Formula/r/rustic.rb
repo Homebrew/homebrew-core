@@ -1,8 +1,8 @@
 class Rustic < Formula
   desc "Fast, encrypted, and deduplicated backups powered by Rust"
   homepage "https://rustic.cli.rs"
-  url "https://github.com/rustic-rs/rustic/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "41c496bee7dcfad0922d4d9e760be19f713ffaaa55fe92716943ca3ecc62d26e"
+  url "https://github.com/rustic-rs/rustic/archive/refs/tags/v0.12.1.tar.gz"
+  sha256 "acf94079c95436066ebbb2a2626c1535aa6470cbc32c2f7ec82c44de70fa616b"
   license "Apache-2.0"
   head "https://github.com/rustic-rs/rustic.git", branch: "main"
 
