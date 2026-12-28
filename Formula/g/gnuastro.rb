@@ -4,7 +4,7 @@ class Gnuastro < Formula
   url "https://ftpmirror.gnu.org/gnuastro/gnuastro-0.24.tar.gz"
   sha256 "c4e6401eee5d81619b82d8d18a6447851b36e0754118ebf5bdfac7a03194f981"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "f7b7356de5d2acde617e1ad5b9f57c1d4082a1f5aa4143661b6f89ed672668e4"
