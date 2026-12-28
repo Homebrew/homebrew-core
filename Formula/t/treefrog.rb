@@ -1,8 +1,8 @@
 class Treefrog < Formula
   desc "High-speed C++ MVC Framework for Web Application"
   homepage "https://www.treefrogframework.org/"
-  url "https://github.com/treefrogframework/treefrog-framework/archive/refs/tags/v2.12.1.tar.gz"
-  sha256 "4b6fd5ab77ef375b0e39329eb052da971e97d0c46e7043d3eaca76ae4884f286"
+  url "https://github.com/treefrogframework/treefrog-framework/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "413271152b96b77504e75852ab0fbb487f440aa1eaca988e6d25f333f3975710"
   license "BSD-3-Clause"
   head "https://github.com/treefrogframework/treefrog-framework.git", branch: "master"
 
@@ -28,6 +28,7 @@ class Treefrog < Formula
   depends_on "mongo-c-driver"
   depends_on "qtbase"
   depends_on "qtdeclarative"
+  depends_on "xxhash"
 
   on_linux do
     depends_on "liburing"
