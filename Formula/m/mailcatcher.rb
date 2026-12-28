@@ -4,7 +4,7 @@ class Mailcatcher < Formula
   url "https://github.com/sj26/mailcatcher/archive/refs/tags/v0.11.0.tar.gz"
   sha256 "d8b704a7699bca68ac89f99ca40234120099683d58eb0646d1ab16bf06c7c593"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "48da57da7cf0e58c9b571c3b832dc07648fcdf498eb5557bbf39e3bd9d7563d3"
@@ -18,7 +18,7 @@ class Mailcatcher < Formula
   depends_on "pkgconf" => :build
   depends_on "libyaml"
   depends_on "openssl@4"
-  depends_on "ruby"
+  depends_on "ruby@4.0" # eventmachine does not build with Ruby 4.1
 
   uses_from_macos "libedit"
   uses_from_macos "libffi"
