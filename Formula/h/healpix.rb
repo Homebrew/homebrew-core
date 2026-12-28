@@ -5,20 +5,18 @@ class Healpix < Formula
   version "3.83"
   sha256 "8876c18efc596fd706b2a004ac15f2fb60b795f2db6fbabea9d8ccf549531dda"
   license "GPL-2.0-or-later"
-  revision 2
+  revision 3
   compatibility_version 1
 
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "1bb05e0926aa170ecc8dd26d76015455ac3f24ebdb100473105a5d5aa8c19382"
-    sha256 cellar: :any,                 arm64_golden_gate: "233886d55fa346f726d4996592c5071a2266d912c2a71b6c0027279af6a6e78a"
-    sha256 cellar: :any,                 arm64_tahoe:       "2cd47768112373cf69d551358a450576de47148b04927854453825f6f4d7ea34"
-    sha256 cellar: :any,                 arm64_sequoia:     "0497504cbe071a0de19f56a2c2091c28d796141f7aecb37e8ab3473cf7d6c401"
-    sha256 cellar: :any,                 arm64_sonoma:      "8589afbe8752f4d93b15e68173266298dccc286e15d8b131021dc6913f433790"
-    sha256 cellar: :any,                 sonoma:            "95a5b5a8fa81458c51480629f45133744ae06bedd47c89c9b6ec37b846caed2c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2192382257e157d5c43c23f0ceb74e2ceb6616e286d21f1918d914a1afa7eef1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2e564d3d9c546315968321c06b82468e6f6120b873dfb9422c4316bd13d3e238"
+    manifest_sha256 "5df86091a56fa37035443a31cefeab208c910c29855dc33c88e1dc3d7c668a63"
+    sha256 cellar: :any, arm64_golden_gate: "afeb51efbd07680c80d68ff731e2ccb41ef2ea2df606acf0a69b53cf27655302"
+    sha256 cellar: :any, arm64_tahoe:       "d098c3c45e65990e523ac486a4c7ecdde4b59ebceca425ed95502ca19598d609"
+    sha256 cellar: :any, arm64_sequoia:     "5cac39e3ee0adaff5301f44d7bdb02b2e8cd837a9307f26f9c512d8eb174b96c"
+    sha256 cellar: :any, arm64_linux:       "8625c57b9d61e4dcd90ba52c19895f3f9781f6bf66771ebb3d80fd730f2d078a"
+    sha256 cellar: :any, x86_64_linux:      "f6e6c646b8e87c3bec77052b2d21b1da36c727194aa44b5318387d1a75704600"
   end
 
   depends_on "autoconf" => :build

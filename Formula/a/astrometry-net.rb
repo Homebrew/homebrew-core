@@ -6,7 +6,7 @@ class AstrometryNet < Formula
   url "https://github.com/dstndstn/astrometry.net/releases/download/0.97/astrometry.net-0.97.tar.gz"
   sha256 "e4eef1b658ba5ad462282b661c0ca3a5c538ba1716e853f7970b7b9fa4a33459"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
 
   livecheck do
     url :stable
@@ -14,12 +14,12 @@ class AstrometryNet < Formula
   end
 
   bottle do
-    manifest_sha256 "19f4fb7a3ddaeffcf0f29efbdf150e2965781ca7adc769e675ce357f62c95030"
-    sha256 cellar: :any, arm64_golden_gate: "46bfc0a2f53fe5874800a68344de95c1414e27751705e4dcb4c175e6c4aec2d6"
-    sha256 cellar: :any, arm64_tahoe:       "f54631a7c5d08be6c5c5e537afe3bd0a3fb44c4b7429a92615b1b43b3bf26810"
-    sha256 cellar: :any, arm64_sequoia:     "f349d1a6c482db7ce372ed3500ee0879e9f4354e34b7b5b9b05b1425a4db9e14"
-    sha256 cellar: :any, arm64_linux:       "131874437054f0f1d4efcf4319984814edf5bfd3637df83befd7eb32fd2690c6"
-    sha256 cellar: :any, x86_64_linux:      "6c34882b97cba749132013da4db732c9ac0fff77016bf3e95fac367190a627a3"
+    manifest_sha256 "4e562446760ec77699587a2ef0242471820c8c75bc505f8ba4c22821607ed997"
+    sha256 cellar: :any, arm64_golden_gate: "46632ed0ea819f2a6720b847ddfa47883b48ff45c0c47d6353a1171fc0ce14e8"
+    sha256 cellar: :any, arm64_tahoe:       "dd95b793a25ff0e8f935ba7715723d845dafddc4102f927c0df10aff2e7ddfd7"
+    sha256 cellar: :any, arm64_sequoia:     "54bb6e2f5135d8cb8d1547417ac96fa0efb1c30a82712e33a7bc720a1dfb1e77"
+    sha256 cellar: :any, arm64_linux:       "e2701ffe8d7324627c1fc2dc47f83c65401ddf073fbcbc165df6ce6c38cc62c9"
+    sha256 cellar: :any, x86_64_linux:      "b4383b6f7ad48297bf1c7f6fc5bdd66dacdd774f95f26282de3d7bce29de6394"
   end
 
   depends_on "pkgconf" => :build

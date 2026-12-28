@@ -4,6 +4,7 @@ class Wcslib < Formula
   url "https://www.atnf.csiro.au/computing/software/wcs/wcslib-releases/wcslib-8.10.tar.bz2"
   sha256 "b394d3306da9a52410f056136911496e599b5c48f1cff2f221563697077bbd8d"
   license "LGPL-3.0-or-later"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,13 +13,12 @@ class Wcslib < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "827fdbc3baa04b1ed74903bfc525b6aba5c3e949723e98966f3596ec5636e022"
-    sha256 cellar: :any, arm64_golden_gate: "fa72142ed8a39935ed2170a823ccddd940241be9e5dfdc717ef9c930c3535f28"
-    sha256 cellar: :any, arm64_tahoe:       "715b466955be6fd5621af3d96f2bb4fcba918216fdb1d9e4c3965bd3d9d7581d"
-    sha256 cellar: :any, arm64_sequoia:     "f0e5fd72f4d0833aa3dc588c487e64761295df5b5ff75f20a29448176a5f7eaf"
-    sha256 cellar: :any, arm64_linux:       "473c39be7cb4c476c8ae2a623f1e66276d9ad42a7af6678518e7736a65c72ba0"
-    sha256 cellar: :any, x86_64_linux:      "5cb262a74465ddc71d85bc14686da3324dc3d0c5f52e7990acfa2cccaf5ff57b"
+    manifest_sha256 "2654f73e4dcc8c82aeb8f118ef20ccae4359fbc8c23630e9ca23dd78dba366b7"
+    sha256 cellar: :any, arm64_golden_gate: "32e805377e407454ccac3320db40b99d5616e1257b1213dfcb5edf9f277e1b08"
+    sha256 cellar: :any, arm64_tahoe:       "31cd8b1c229d336f088796df96eda15348c3832464103ee4b8b48863990bf27c"
+    sha256 cellar: :any, arm64_sequoia:     "9bf56fd9ea75798c3229d30701b60604c5e98f410f94cc26e1e6d41dd966edd5"
+    sha256 cellar: :any, arm64_linux:       "fe787f890081798da3d99442754b34fdb1426157134d529ea660824337f4caf9"
+    sha256 cellar: :any, x86_64_linux:      "99d397a190716d23121857a0f0b8d2cd229af3dd9ea57d961a12a71691fca46a"
   end
 
   depends_on "cfitsio"

@@ -4,17 +4,15 @@ class Gnuastro < Formula
   url "https://ftpmirror.gnu.org/gnuastro/gnuastro-0.24.tar.gz"
   sha256 "c4e6401eee5d81619b82d8d18a6447851b36e0754118ebf5bdfac7a03194f981"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "34a7831df3ad2cc29da08248a00308ae9bdfa53fafba7beaf100761d9a21272c"
-    sha256 arm64_golden_gate: "2a78487271fe0e52121f127ab3047b1551f0b04875ba3b779408bd9af11fa551"
-    sha256 arm64_tahoe:       "0ea7f7c21d2c2cb5bfe5e28bc5c713a054eaee0dc0a9332bbd6fd35513f786a8"
-    sha256 arm64_sequoia:     "bdecce536f87dfd5990e32a7ba2fc20eae8e454bbe5d78a54636205f53317a8e"
-    sha256 arm64_sonoma:      "e8fa06180cc7280f1d8b36efcae5107e4bbbd5f3426ec3feafe6e43780b429f7"
-    sha256 sonoma:            "c259c00499eed3141ee5487b88156d000351b918ded15c5761115b8820f797f6"
-    sha256 arm64_linux:       "497105abef07079083f746d51e72b217b124df950d28369fc3b4887321d1325f"
-    sha256 x86_64_linux:      "950a234cf681d54c30ebff2c2444684bf3785a679dbceee9220f1cc860bedf6c"
+    manifest_sha256 "f7b7356de5d2acde617e1ad5b9f57c1d4082a1f5aa4143661b6f89ed672668e4"
+    sha256 arm64_golden_gate: "439e557f29a7bae6a832bdb8e684097a923b1a086b86204800ba0d3a58819c37"
+    sha256 arm64_tahoe:       "9e8a3131e7fabb5847f675db02e94c6d5ada98fadd09fde53b9f2a1fd291e3b1"
+    sha256 arm64_sequoia:     "782195b74a97d81d080583ffa2d970cf6e8bafb25b948afa589004598bf1619e"
+    sha256 arm64_linux:       "811b23555e41ad03f0dbe69cda030f3fa710cee4dd78eaf31f5bf501ecb26180"
+    sha256 x86_64_linux:      "bcb7872588055a1939d4ca8025c20df5b2dbf1467c5c703de3e26a878a7f2245"
   end
 
   depends_on "pkgconf" => :build

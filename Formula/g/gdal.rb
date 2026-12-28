@@ -4,7 +4,7 @@ class Gdal < Formula
   url "https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.gz"
   sha256 "5322358853bffd5d62f1123cfffb54197cfef71fb750fc5b5d549ad795f005ca"
   license "MIT"
-  revision 1
+  revision 2
   compatibility_version 2
 
   livecheck do
@@ -13,12 +13,12 @@ class Gdal < Formula
   end
 
   bottle do
-    manifest_sha256 "68a8146cc7e203a731bbd1b04f44efa86cea704a19a76eb56283e08314c14466"
-    sha256 arm64_golden_gate: "3a72b1cd222133ede83f7ee40c8084a1d501b0f0ec3c501882ee5b4027b86603"
-    sha256 arm64_tahoe:       "bca3f6a18f4af56583b2c3738f878fb4279411b85ecbf4d4b68db7663db81993"
-    sha256 arm64_sequoia:     "c233139bd69bb16ac985bb759d2036c7a113102835097601f8325e7ef788121d"
-    sha256 arm64_linux:       "00b5e563a84a426400cd9b083b0b31e74ca4952c353caa8d9048a2034fa56fd3"
-    sha256 x86_64_linux:      "be209186571743d6324d05709e59e435580aa477c05c74c65427d179e33f0cd1"
+    manifest_sha256 "651bbb13852a005771dcf34c7c874fc0cc91558729c4734e9221f67db1bf77fe"
+    sha256 arm64_golden_gate: "aac17d99b26e8ece03b78f1e77f42f70085986583af15914719a78ea9e86fd5b"
+    sha256 arm64_tahoe:       "1832a2c94f3eb939967b6a0d83fc88c900d6d2b0d94898ae7aad69607d0008c8"
+    sha256 arm64_sequoia:     "49f0512a350bc537f3fc96a14394c5ce9679bbf51186b23a4c923d437ca43bcd"
+    sha256 arm64_linux:       "a429cc463b01587440d2421e2b91eccbcdfc5d8746df6ae852847c4b8fa6c620"
+    sha256 x86_64_linux:      "55a99ef5bde4dc9f4a11e2c53fecda178dee7a05d393e6e2c2ac309a080b8f3d"
   end
 
   head do

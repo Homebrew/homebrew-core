@@ -4,6 +4,7 @@ class Root < Formula
   url "https://github.com/root-project/root/releases/download/v6-42-00/root_v6.42.00.source.tar.gz"
   sha256 "9649ad16d5773bd05199eb5e3cca1580847a30c959e3e68c3717b471c154c4b2"
   license "LGPL-2.1-or-later"
+  revision 1
   head "https://github.com/root-project/root.git", branch: "master"
 
   livecheck do
@@ -15,12 +16,12 @@ class Root < Formula
   end
 
   bottle do
-    manifest_sha256 "dc77c6e2e9f475e317640787ee191203a46f5be090d9e0eb2a6d8d051b640bff"
-    sha256 arm64_golden_gate: "8dcb60d86809f034627b260032a735e0901b8b7eb4b6265827aaad9119e10a85"
-    sha256 arm64_tahoe:       "c87d87a1b5ffb2b8e9d95ca297a92237081ee10a0ba5703d218b658813d82369"
-    sha256 arm64_sequoia:     "f4faf5924b0fb03c02f58189517a11f2f890ab0b8ae3f9ce0633f25c96baa7ce"
-    sha256 arm64_linux:       "dc154a6b99100dcf87525b6802e15c35ef640ede13e637e522a4a23506449951"
-    sha256 x86_64_linux:      "807c5d6b81129a019af5817207b525d3b1494a619c37db05d2a5f7ea8f690f32"
+    manifest_sha256 "528dcb392db7aeb0e87d31625f3ea2ba0f7e75c89e3dfebfba0c6423c9c08448"
+    sha256 arm64_golden_gate: "1f7c04a6a20a7b8ad8ac5e85bb06db8cdcf0fa978882e4c6cce4c4262c6f5a45"
+    sha256 arm64_tahoe:       "653251f2a2c8855a272c470715d1872d059176b4c76b85d75bffc85cfd323210"
+    sha256 arm64_sequoia:     "9b06977133ec74bdc484139eb355fc06b6648c3776fa379af0a0523fcab6f1fe"
+    sha256 arm64_linux:       "eff5ac67ec6be45ea4bd44f7150244504af1718cb26d24c695827bfed5ebf421"
+    sha256 x86_64_linux:      "093be58089cd3b15ba965fdc04ec6cc51078da5b430466cbb205c01c95756c57"
   end
 
   depends_on "cmake" => :build
