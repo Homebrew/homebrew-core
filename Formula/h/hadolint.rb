@@ -1,17 +1,17 @@
 class Hadolint < Formula
   desc "Smarter Dockerfile linter to validate best practices"
   homepage "https://github.com/hadolint/hadolint"
-  url "https://hackage.haskell.org/package/hadolint-2.17.0/hadolint-2.17.0.tar.gz"
-  sha256 "23e340e26453b48ab086946ff917a8243ccb9a5e78e2b8483534a00a36317601"
+  url "https://hackage.haskell.org/package/hadolint-2.18.0/hadolint-2.18.0.tar.gz"
+  sha256 "a2af02a2233897ff637048a2ce95e34b22acd48951c6ed0aed3acf5ea3de544d"
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "96c5fed60ccf4618cae4ae91f711c5f6e0a070475dc8d95cd001ffb3b99d6117"
-    sha256 cellar: :any, arm64_golden_gate: "944c293a6ee2e1d2b391c861639821a67258fc79c0cc5835c34f42d3c54c4378"
-    sha256 cellar: :any, arm64_tahoe:       "910a3245ad8ecf462b6ac7d0cd481b5950574e7925b07568c7d6c16ca12e8608"
-    sha256 cellar: :any, arm64_sequoia:     "345a3f1aabeb48a8e26840b6ba5682e0a02d2d68dd79e44b846417ce2943d681"
-    sha256 cellar: :any, arm64_linux:       "eb08eea7612436c09ba504319ca69932bdfa6ac47d94858ff0a449ee53cb5974"
-    sha256 cellar: :any, x86_64_linux:      "a4e4c24c8cf41a5584c0c5d58fd8a4ee81eb66d73f206cc23783ff8fda824c66"
+    manifest_sha256 "b31d34f829073514af4240086d6f521fdbf570f8b05058136965e685fdf4c599"
+    sha256 cellar: :any, arm64_golden_gate: "140a0cb19aafd1811a6ffa1a3b0c8e7b18534b9db469e5fa54543bd3a5017efe"
+    sha256 cellar: :any, arm64_tahoe:       "37fe50895af3b6dea9d68a82828319eed466981a9cb53b62f2b23ec472624534"
+    sha256 cellar: :any, arm64_sequoia:     "c24af198a064c17f5f74217302577a49a8c8ba8fdd96c7f383c77c25354e9561"
+    sha256 cellar: :any, arm64_linux:       "be6563b7c8121d9a1467e225fa20b7b69e453105e459275a502bf406843c23c3"
+    sha256 cellar: :any, x86_64_linux:      "1d0053f4bf9a9fa93b135ff7d0d80113a597a9766c20a2b5f8b9c55c7329da52"
   end
 
   depends_on "cabal-install" => :build
