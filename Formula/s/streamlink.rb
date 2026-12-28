@@ -9,12 +9,12 @@ class Streamlink < Formula
   head "https://github.com/streamlink/streamlink.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9b77b5ef0a6e5b4a8d969e4c9a6bce006c9ffd423f7956634f3516e15fdc8cce"
-    sha256 cellar: :any, arm64_golden_gate: "93d25ff08f3e2d6fd46c68612205d2357aaf04a02b13acdaea1a02bf3198777f"
-    sha256 cellar: :any, arm64_tahoe:       "fbb6ba30505c741a2a95172796b2fa71034fc3357c802eada00a9c49488cd500"
-    sha256 cellar: :any, arm64_sequoia:     "46337dffcf2fbbdf0834fffad000b92d67d600597ab2e380b909bebec0da7f75"
-    sha256 cellar: :any, arm64_linux:       "d73da9a08c769d896718c8046d84a5aafa50f1f928548995e0abb697ac3f4cc4"
-    sha256 cellar: :any, x86_64_linux:      "dd068cb2d22ea4de476f4f65288d5879a1b8ea12297aef174bc0f71c3887910e"
+    manifest_sha256 "8fe7863a92ad6f62bfdc7db65ddd398cf619730846df83f5d4b89f3972a8f4fb"
+    sha256 cellar: :any, arm64_golden_gate: "4a64cfdc7693310665ffe8f2b256c304fd6e48e76acb5539252d18b175de892d"
+    sha256 cellar: :any, arm64_tahoe:       "ceac5ce629b5afad0ff7a0600da48d8c48960707791592a702a72a65b680e33a"
+    sha256 cellar: :any, arm64_sequoia:     "407ef769f39947450d1b288a4cc7ddc74c7b96782763f21cfbf8edbc2887f43c"
+    sha256 cellar: :any, arm64_linux:       "134d8401375f6034cad0af7ac5409eaf52df46e946ed19d1d9fac4efb34d23e9"
+    sha256 cellar: :any, x86_64_linux:      "a65a62aaf829ef38d4c61297b0cdef04a8fd7a1df34e1844f35c315afc9c1407"
   end
 
   depends_on "pkgconf" => :build
