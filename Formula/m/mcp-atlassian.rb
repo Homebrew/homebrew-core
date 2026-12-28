@@ -3,18 +3,18 @@ class McpAtlassian < Formula
 
   desc "MCP server for Atlassian tools (Confluence, Jira)"
   homepage "https://github.com/sooperset/mcp-atlassian"
-  url "https://files.pythonhosted.org/packages/68/3c/b81b3e6c34d9f4e9e105584c723a3876a6f154fd3e93a374ea1ef8531efa/mcp_atlassian-0.25.0.tar.gz"
-  sha256 "a55d4ac062d18ffb99ba83bb7f8a7f53d679b7e1e153fccce7f47d5921a8cc2e"
+  url "https://files.pythonhosted.org/packages/5e/22/26435cad2ec46456f0756bb9850a08bf6a9c96dc48a8543a573c20cb071f/mcp_atlassian-0.25.1.tar.gz"
+  sha256 "91b3d0efbe68834065c7c5a797c502cd479ac96a3658680af192acfeff65f780"
   license "MIT"
   head "https://github.com/sooperset/mcp-atlassian.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ff7af07ac3db5c595f07a91e11c7c238053d6b362a69288749462fc93f1dc6f9"
-    sha256 cellar: :any, arm64_golden_gate: "f951b572a3ab74dce6d554b5fa3e2e70088843645009ac459bf929fa3ba96e30"
-    sha256 cellar: :any, arm64_tahoe:       "ba328cd96c63fbdd62d46f4822e0a0995a12b78a612c4274c01eb8ea9698a153"
-    sha256 cellar: :any, arm64_sequoia:     "d453c31235366af3c0cc3da98c23253519cae4930a334787f410ea9e94afc264"
-    sha256 cellar: :any, arm64_linux:       "7fb2e1881fe1d4ab0b902700539652d4b01cf52e294f1468ed4ad09962dd59b3"
-    sha256 cellar: :any, x86_64_linux:      "b0e354665a3706509992fcc2a2a36a9585e64c23074f20d8d85f6d0b8fe00f28"
+    manifest_sha256 "b3959ea9525e9e20bb6c358f35489f72a591b4166903edbe597384e0850a3771"
+    sha256 cellar: :any, arm64_golden_gate: "36942a092fc078f8a9f3f97b1c959ed24e9cf9a4eee1e2815bdae77eb98ce209"
+    sha256 cellar: :any, arm64_tahoe:       "ae33b33b2efaf63188c249c00e3baa17698be4f7d889a6203ff0e273940a6ebe"
+    sha256 cellar: :any, arm64_sequoia:     "14a8387aa38217cf51f69cdc480a9a7fb4c06c075337cd0dea5119886eb09f47"
+    sha256 cellar: :any, arm64_linux:       "90255e6d35c8c68ad416829bb1c56507c8c07a213f097d8a8ac1b13cff1b476c"
+    sha256 cellar: :any, x86_64_linux:      "272be64bd2b1b1958a09a2848237061d16f9540bd92f32d9476f9d2331f53250"
   end
 
   depends_on "pkgconf" => :build
