@@ -6,12 +6,12 @@ class OhMyAgent < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f0c50fd63dc65e12431463666fe4f9e924432dcefd682d607d52f8e8a036dd89"
-    sha256 cellar: :any, arm64_golden_gate: "b7c44024502c550ab67fe0c5a03ea60790896faf870092085ed808a9d8a86662"
-    sha256 cellar: :any, arm64_tahoe:       "33c17793c3e51cecebe13b3e4c49ea11013edd989cb70bc6b70833d97d5c01a4"
-    sha256 cellar: :any, arm64_sequoia:     "23cbb553116126e7bf1b6cf4e541469686528d9e5d8d47352f1b526341d87d14"
-    sha256 cellar: :any, arm64_linux:       "73abaac7153618ed4e9ee9ff8da4d8e14b1a4ef6acc82798071ed9392773576c"
-    sha256 cellar: :any, x86_64_linux:      "e1b3363e06917a5dc748dc9128c10e6ae7f27ec9fef5343d5765cdbe4ef757cc"
+    manifest_sha256 "421808d6ff53ce0bdc1b63e4057a3ccd651cec8c7efd5028605f40f99d4842ab"
+    sha256 cellar: :any, arm64_golden_gate: "ba171d9bf90fcf56051016e2f58ddf00e21a224cea21ea2a7a0189bf5e64812f"
+    sha256 cellar: :any, arm64_tahoe:       "9dcb887ad263c4048d80d26f7098a228374dff3d7ac4cc4d636ca1381c372809"
+    sha256 cellar: :any, arm64_sequoia:     "955acd09614c9a615c8ccf053dd4640dca1672bc7987b94196db649fed1fe75f"
+    sha256 cellar: :any, arm64_linux:       "4d411cc2e2f5df371b0d04a30bdf899141b60ddf8f3feb001acb08a25a00be43"
+    sha256 cellar: :any, x86_64_linux:      "c145e46634c5371ed5f658d58741754ddadb3f6567332305ce206088993415df"
   end
 
   depends_on "node"
