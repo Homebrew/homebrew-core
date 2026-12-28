@@ -14,12 +14,13 @@ class Pinact < Formula
   end
 
   bottle do
-    manifest_sha256 "9060c5cb8ef0d2e20ab658fcdadaf2fb4c76cfb5162e06318fed0f16ff5dab83"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ff38858510913e93caeb1d84b0a8bbc5677b133fe857132ad6fcf6d30b9011ec"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ff38858510913e93caeb1d84b0a8bbc5677b133fe857132ad6fcf6d30b9011ec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ff38858510913e93caeb1d84b0a8bbc5677b133fe857132ad6fcf6d30b9011ec"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "135a5f78670cc87fb4f7932240b2d2f44f77f8db16b41169da0fb20f3af2d8b0"
-    sha256 cellar: :any,                 x86_64_linux:      "22f439ee8611cd6eef077610ffbcdc945eb1de209e27daa41b69d0f6df74bed2"
+    rebuild 1
+    manifest_sha256 "d6fe8cac6b0697ce516fbb9c0c06121daeab08b052cba4c75a991cecdb7f1840"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c84c01a9477aaacd2425d22f304265f1aceb94ec6c4b0896b7f5b14d28883dd5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c84c01a9477aaacd2425d22f304265f1aceb94ec6c4b0896b7f5b14d28883dd5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c84c01a9477aaacd2425d22f304265f1aceb94ec6c4b0896b7f5b14d28883dd5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9abe09f492a7d3bba53ed6b992e779deea29879d961f5bd9a7e36d1c36837d03"
+    sha256 cellar: :any,                 x86_64_linux:      "9ad6b4a29b3b857049522253dc7cd637ff10f6e5a4203e4c96b5944d34a05b63"
   end
 
   depends_on "go" => :build
@@ -32,6 +33,7 @@ class Pinact < Formula
 
   def install
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/pinact"
+    generate_completions_from_executable(bin/"pinact", shell_parameter_format: :cobra)
   end
 
   test do
