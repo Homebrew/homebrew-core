@@ -38,11 +38,11 @@ class ZlibNgCompat < Formula
     sha256 "e79717cefd20043fb78d730fd3b9d9cdf8f4642307fc001879dc82ddb468509f"
   end
 
-  # Uses a test resource
-  allow_network_access! :test
+  deny_network_access!
 
   def install
     ENV.runtime_cpu_detection
+
     args = %w[
       -DZLIB_COMPAT=ON
       -DWITH_NEW_STRATEGIES=OFF
