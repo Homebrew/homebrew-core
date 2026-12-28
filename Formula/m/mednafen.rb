@@ -27,7 +27,6 @@ class Mednafen < Formula
   depends_on "pkgconf" => :build
 
   depends_on "flac"
-  depends_on "libsndfile"
   depends_on "lzo"
   depends_on "musepack"
   depends_on "sdl2-compat"
@@ -39,7 +38,6 @@ class Mednafen < Formula
 
   on_linux do
     depends_on "alsa-lib"
-    depends_on "mesa"
     depends_on "zlib-ng-compat"
   end
 
