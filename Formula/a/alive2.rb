@@ -1,31 +1,11 @@
 class Alive2 < Formula
   desc "Automatic verification of LLVM optimizations"
   homepage "https://github.com/AliveToolkit/alive2"
+  url "https://github.com/AliveToolkit/alive2.git",
+      tag:      "v23.0",
+      revision: "a68009c9e81575bdcc249d3cc534514a76112221"
   license "MIT"
-  revision 11
   head "https://github.com/AliveToolkit/alive2.git", branch: "master"
-
-  stable do
-    url "https://github.com/AliveToolkit/alive2.git",
-        tag:      "v21.0",
-        revision: "913e1556032ee70a9ebf147b5a0c7e10086b7490"
-
-    # Backport fix for LLVM 22
-    patch do
-      url "https://github.com/AliveToolkit/alive2/commit/a86aaa0ea44c5671ce3e998ec6d422feaa95b236.patch?full_index=1"
-      sha256 "6645b59d29e7a4bbe45e91f57391cf9d4e5dbc27ba99a93c89ad13b14d57a7c4"
-      type :backport
-      resolves "https://github.com/AliveToolkit/alive2/pull/1265"
-    end
-
-    # Backport commit for LLVM 23
-    patch do
-      url "https://github.com/AliveToolkit/alive2/commit/155386f37536a8f64d78c0ef7d52f7d3f1926cd1.patch?full_index=1"
-      sha256 "01b319ccbfdb2a8c2a98bd2d5fc2e5b9564511f2738afae1b8d125d014af1678"
-      type :backport
-      resolves "https://github.com/AliveToolkit/alive2/pull/1309"
-    end
-  end
 
   bottle do
     manifest_sha256 "841932c41fe8a2b200ae314a5681be8bd198a023f1ff17c9106f4ad57a181dc3"
