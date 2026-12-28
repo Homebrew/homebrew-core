@@ -2,8 +2,8 @@ class RustAnalyzer < Formula
   desc "Experimental Rust compiler front-end for IDEs"
   homepage "https://rust-analyzer.github.io/"
   url "https://github.com/rust-lang/rust-analyzer.git",
-      tag:      "2026-12-21",
-      revision: "93f48034d8e96a3428438ad77da548025550bf84"
+      tag:      "2026-12-28",
+      revision: "28ea28964d5e8630bceedf6edb1bc86b325add4a"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
 
