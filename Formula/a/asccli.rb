@@ -1,8 +1,8 @@
 class Asccli < Formula
   desc "App Store Connect CLI to manage apps, versions, and screenshots"
   homepage "https://github.com/tddworks/asc-cli"
-  url "https://github.com/tddworks/asc-cli/archive/refs/tags/v0.19.3.tar.gz"
-  sha256 "d1e756fbbf012ef37de817effbb958f5e7f9d0c8e020aa0ccc057e939e1c8465"
+  url "https://github.com/tddworks/asc-cli/archive/refs/tags/v0.19.4.tar.gz"
+  sha256 "ad01186a47ace7577da7c6e8c2dd4b2ae4976677c23a5755d5504c2ef29b5f1b"
   license "Apache-2.0"
 
   bottle do
