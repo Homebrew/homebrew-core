@@ -22,10 +22,6 @@ class Envio < Formula
   depends_on "gpgme"
   depends_on "libgpg-error"
 
-  on_linux do
-    depends_on "dbus"
-  end
-
   deny_network_access!
 
   def fetch
