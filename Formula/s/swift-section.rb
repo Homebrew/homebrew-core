@@ -31,8 +31,7 @@ class SwiftSection < Formula
   end
 
   def install
-    # Swift Build bypasses our compiler and linker shims, so use the native build system.
-    system "swift", "build", "--build-system", "native", "--product", "swift-section", *std_swift_args
+    system "swift", "build", "--product", "swift-section", *std_swift_args
     bin.install ".build/release/swift-section"
     generate_completions_from_executable(bin/"swift-section", "--generate-completion-script")
   end
