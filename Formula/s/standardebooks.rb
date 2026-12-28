@@ -9,12 +9,12 @@ class Standardebooks < Formula
   head "https://github.com/standardebooks/tools.git", branch: "master"
 
   bottle do
-    manifest_sha256 "91585f622d58600bff1a2e82202bc92769bc67ab181bcaa51b1cbca30adc1f14"
-    sha256 cellar: :any, arm64_golden_gate: "9f75a1e99fdd2726a17248c72a8c84959396ffbb4fad934e9c17682dec77070b"
-    sha256 cellar: :any, arm64_tahoe:       "edefda55668e84cf907defc9bb875a1504b6f47bdb47852472bb7974e7884b73"
-    sha256 cellar: :any, arm64_sequoia:     "7fff9b832c4969f19c9b99348dbde48d87ae0c21e4c490d6c31852493e4477a6"
-    sha256 cellar: :any, arm64_linux:       "25d51515630459803317bf48dec17b2ea193bbd7945c7632e730b7934b74c8af"
-    sha256 cellar: :any, x86_64_linux:      "0ee541cbd26941f1b0ba01693c5873986752947d5845eea3a5324e1f30d07ed8"
+    manifest_sha256 "ca6cf4b557c4e40c871f5e25d318a85e83c62c4e3a10d80b8d76f3f3e682f6ab"
+    sha256 cellar: :any, arm64_golden_gate: "91fc8b6ff91d0cb74cd7c7859d007fa813d5eb2666185efd245d66411081f737"
+    sha256 cellar: :any, arm64_tahoe:       "52d7101534c7ed720d347051085bdacf2619b9f048c1e83eed7b8852e017af91"
+    sha256 cellar: :any, arm64_sequoia:     "144f6527950ba6b608639fe4ffabef67c9842f9e2071be5b8eeb4f2068f7e423"
+    sha256 cellar: :any, arm64_linux:       "c79fb80cb1c825ce31901a5a8aa15f2618a0d125b739c1f5aed843373c13b3ef"
+    sha256 cellar: :any, x86_64_linux:      "76760d1b5b3240ae94d0e41bd5af1eeca97251b1fa7595431b39091aa9e21337"
   end
 
   depends_on "rust" => :build # for selenium
