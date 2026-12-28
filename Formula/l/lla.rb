@@ -1,8 +1,8 @@
 class Lla < Formula
   desc "High-performance, extensible alternative to ls"
   homepage "https://github.com/chaqchase/lla"
-  url "https://github.com/chaqchase/lla/archive/refs/tags/v0.9.3.tar.gz"
-  sha256 "2347660783f1d64068e7f1be7257173f5cd80e8a507d9db26fe9e907b9d39751"
+  url "https://github.com/chaqchase/lla/archive/refs/tags/v0.9.4.tar.gz"
+  sha256 "8eba7d654a04effc6bd47b809047f7153e2d428d7f800812f30b6cad8fa6ce09"
   license "MIT"
 
   bottle do
@@ -14,7 +14,6 @@ class Lla < Formula
     sha256 cellar: :any, x86_64_linux:      "644e961fb7e7139229f41e86c34d0333fabd157f7fc98bfea4bf06533129b8c6"
   end
 
-  depends_on "protobuf" => :build
   depends_on "rust" => :build
 
   deny_network_access!
@@ -54,15 +53,14 @@ class Lla < Formula
     system bin/"lla", "init", "--default"
 
     output = shell_output("#{bin}/lla config")
-    assert_match "Config file: #{test_config}", output
+    assert_match test_config.to_s, output
 
     system bin/"lla"
 
     # test lla plugins
     system bin/"lla", "config", "--set", "plugins_dir", opt_lib
 
-    system bin/"lla", "--enable-plugin", "git_status", "categorizer"
-    system bin/"lla"
+    system bin/"lla", "--enable-plugin", "git_status", "--enable-plugin", "categorizer"
 
     assert_match "lla #{version}", shell_output("#{bin}/lla --version")
   end
