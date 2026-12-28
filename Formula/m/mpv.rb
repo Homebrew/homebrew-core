@@ -43,6 +43,7 @@ class Mpv < Formula
 
   on_linux do
     depends_on "alsa-lib"
+    depends_on "libglvnd"
     depends_on "libva"
     depends_on "libvdpau"
     depends_on "libx11"
@@ -53,7 +54,6 @@ class Mpv < Formula
     depends_on "libxrandr"
     depends_on "libxscrnsaver"
     depends_on "libxv"
-    depends_on "mesa"
     depends_on "pipewire"
     depends_on "pulseaudio"
     depends_on "wayland"
