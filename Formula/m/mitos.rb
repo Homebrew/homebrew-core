@@ -1,8 +1,8 @@
 class Mitos < Formula
   desc "Fast and minimal text editor"
   homepage "https://mitos.computer"
-  url "https://github.com/mitos-editor/mitos/releases/download/v0.3.0/mitos-v0.3.0-source.tar.xz"
-  sha256 "7f9d5fc64bc3a1ed7843353ea930dd6b1032485b4f75d6f10304963107e7d1be"
+  url "https://github.com/mitos-editor/mitos/releases/download/v0.4.0/mitos-v0.4.0-source.tar.xz"
+  sha256 "8a9526d5241fb2d377027a3def7968bfbdfc1b301f24f3e418335067ac9bfdfd"
   license "MPL-2.0"
   head "https://github.com/mitos-editor/mitos.git", branch: "main"
 
