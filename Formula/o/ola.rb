@@ -26,12 +26,13 @@ class Ola < Formula
   end
 
   bottle do
-    manifest_sha256 "bc9c17b4f0e690535ff1ec3e15228f06af8e401971654f3c77bbf0385c7171fd"
-    sha256 arm64_golden_gate: "7a2c482935681b6f4f147d2402ed6357221bdb4fab9d9546f21c560268ac4c15"
-    sha256 arm64_tahoe:       "f89bb69b0cbc2a5d7047b13eb82f5c5f4892275b832e11a17537d678e7e62b73"
-    sha256 arm64_sequoia:     "6b0c88218b9612dd4c0327cffbdf46133e5e0f2a2f59bc5f123fff6c679515e3"
-    sha256 arm64_linux:       "61ff641dead5cfc6fdfa4d7c9fb7fcb1120652306afee9b72200a908cc15f2ec"
-    sha256 x86_64_linux:      "add3f1b0b5a8f29ec9f0e9a3a230a3a098df4e8c30c1ea7bc1ecca8ce6228d0b"
+    rebuild 1
+    manifest_sha256 "65863b63d39c99d914014fd198d420cc91b80487799ae87485cacde77edee6e0"
+    sha256 arm64_golden_gate: "66313d8dfc47c606c7cafd5664d5e6e6ae2cf3f71ee0f9ad7e232ae03c36b3ad"
+    sha256 arm64_tahoe:       "94a5be0395de1fb38b6f1c82959c33dbffc125fbfb4dd43bc97b3345372c91b6"
+    sha256 arm64_sequoia:     "d1a84463f98726844af710fa3104c6d13c9f52a9ba8310731c3f07a357d44d3e"
+    sha256 arm64_linux:       "eec975ee1f93c5c61b7a28088b710adb8d5405c1426bdf0619391b47c74f01a6"
+    sha256 x86_64_linux:      "8d38fc933107814e640e5b4f385a8ca7eb357aa7ac8e5c57077f6802b9a0cda8"
   end
 
   depends_on "autoconf" => :build
@@ -44,7 +45,7 @@ class Ola < Formula
   depends_on "liblo"
   depends_on "libmicrohttpd"
   depends_on "libusb"
-  depends_on "numpy"
+  depends_on "numpy" => :no_linkage
   depends_on "protobuf"
 
   uses_from_macos "bison" => :build
@@ -58,7 +59,7 @@ class Ola < Formula
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   # Apply open PR to support Protobuf 22+ API

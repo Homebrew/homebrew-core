@@ -12,6 +12,7 @@ class UtilLinux < Formula
     "LGPL-2.1-or-later",
     :public_domain,
   ]
+  revision 1
   compatibility_version 1
 
   # The directory listing where the `stable` archive is found uses major/minor
@@ -25,17 +26,21 @@ class UtilLinux < Formula
   end
 
   bottle do
-    manifest_sha256 "6c70c3694fd0cc7b9b038752357beb07762f24d50912fbc90d7576e95e3bef49"
-    sha256 arm64_golden_gate: "fbc4e7669248f29d3ec91b3724b4a1fc0383c624d4f6e09ae643703e879f8e0a"
-    sha256 arm64_tahoe:       "aba531ed615bc666cee842fbda966f2aa513e9801c73974f758e4a1b15aea602"
-    sha256 arm64_sequoia:     "46746bd46db509001b062ffe3d13b3428e7bf274884afbadd25e44bb400b4025"
-    sha256 arm64_linux:       "98d4c3f1afb746272ba0b5b134c5717df6e1796b50103f9072abe34083a7d43d"
-    sha256 x86_64_linux:      "a2f2f02b1a397f4bbda2832fc1403c55daff00e3c52c6a8c970d0c98fff95139"
+    manifest_sha256 "aa8701a13570cae1a0239f67734084b247b7c42967fb6dca8be14cd254995921"
+    sha256 arm64_golden_gate: "68c67c84f8418842b9edeafc3519b06113a5e2215016d0ebdc01c210da7aa01b"
+    sha256 arm64_tahoe:       "02a8757b272a5a9e49e26521da8e5598ba63d2a928e6de25cc08fefc241bbf2b"
+    sha256 arm64_sequoia:     "1f5effbfa3011b1ef199f551d10c0d2c523f4107537f3d5d86fc83a8d4260c26"
+    sha256 arm64_linux:       "b3b99c8e52dcfd0de75d151c8ec320f1b4b851bdd975cb82a775d39d28e10ae7"
+    sha256 x86_64_linux:      "c6ec74b210921a9d2dccc0ad99b99e2759783cc14f2fdb3efeed384f9cde5d48"
   end
 
-  keg_only :shadowed_by_macos, "macOS provides the uuid.h header"
+  keg_only :shadowed_by_macos, "macOS provides BSD utilities"
 
+  depends_on "autoconf" => :build
+  depends_on "automake" => :build
+  depends_on "libtool" => :build
   depends_on "pkgconf" => :build
+  depends_on "libuuid"
 
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
@@ -58,6 +63,17 @@ class UtilLinux < Formula
   deny_network_access!
 
   def install
+    # Homebrew-specific workaround to avoid building another `libuuid`.
+    # `--disable-libuuid` should not be used as that will disable utilities too.
+    # This workaround can be avoided if Homebrew supports split/subpackage
+    inreplace_libadd_files = %w[
+      disk-utils/Makemodule.am
+      libfdisk/src/Makemodule.am
+      misc-utils/Makemodule.am
+    ]
+    inreplace inreplace_libadd_files, /\blibuuid\.la\b/, "-luuid"
+    inreplace "Makefile.am", %r{^include libuuid/Makemodule.am}, "# \\0"
+
     args = %W[--disable-silent-rules --disable-asciidoc --with-bashcompletiondir=#{bash_completion}]
 
     if OS.mac?
@@ -71,7 +87,6 @@ class UtilLinux < Formula
       args << "--disable-wall" # already comes with macOS
       args << "--disable-liblastlog2" # does not build on macOS
       args << "--disable-libmount" # does not build on macOS
-      args << "--enable-libuuid" # conflicts with ossp-uuid
     else
       args << "--disable-use-tty-group" # Fix chgrp: changing group of 'wall': Operation not permitted
       args << "--disable-kill" # Conflicts with coreutils.
@@ -85,11 +100,9 @@ class UtilLinux < Formula
       args << "--without-python"
     end
 
+    system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", *args, *std_configure_args
-
-    install_args = []
-    install_args << "LDFLAGS=-lm" if OS.linux?
-    system "make", "install", *install_args
+    system "make", "install"
   end
 
   def caveats

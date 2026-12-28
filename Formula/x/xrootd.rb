@@ -8,12 +8,13 @@ class Xrootd < Formula
   head "https://github.com/xrootd/xrootd.git", branch: "master"
 
   bottle do
-    manifest_sha256 "676cff58dfebe9dbf0148e64dc9c2c6e3fc98fd455255a692e4736e0db373e3d"
-    sha256 cellar: :any, arm64_golden_gate: "549fa5481c13b5e5fa8259d3866b0e13a9667c8b77474d240d6baaa0231f0f47"
-    sha256 cellar: :any, arm64_tahoe:       "bbc6e9d65bbfa639f5d3e1dadedac401bd2ac62137089f86508c381e12f32461"
-    sha256 cellar: :any, arm64_sequoia:     "9ce144169c253fc2579d0c82ac1b88d9c660371fa3673f210aab876226be9eee"
-    sha256 cellar: :any, arm64_linux:       "6cef98583bc1a5ce7f9083cc7f1e454976302ae654e988b0881ae826d1f94da6"
-    sha256 cellar: :any, x86_64_linux:      "812831ca586ce3d0d05ead18c90de60ea4d986efe4741879e74800ce77559e48"
+    rebuild 1
+    manifest_sha256 "01605871738641c1f42138ac440e63593365066ee9b34510a6ba9f1391925aae"
+    sha256 cellar: :any, arm64_golden_gate: "725cedc583543ecf406fbf13b99cdef80e32ca944ce8d7a83b970352e8f69023"
+    sha256 cellar: :any, arm64_tahoe:       "8d076938766a7a0ae9effb0f14f11dd0ee308d6b04f33f0730a03a21c0bdeb41"
+    sha256 cellar: :any, arm64_sequoia:     "d3a6e37343015045cf1e35f0fce09daa004df00b31b6b8546bd5e8103c055584"
+    sha256 cellar: :any, arm64_linux:       "3ef1304164ce65661908f4c7918829de989453a594ba5749f5d63055194cd262"
+    sha256 cellar: :any, x86_64_linux:      "262834ab4e830be232fbd3fe916c485e83a79bef1dda3a4734709c83119b3947"
   end
 
   depends_on "cmake" => :build
@@ -31,7 +32,7 @@ class Xrootd < Formula
   uses_from_macos "libxml2"
 
   on_linux do
-    depends_on "util-linux" # for libuuid
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
   end
 

@@ -16,12 +16,13 @@ class Freeswitch < Formula
   end
 
   bottle do
-    manifest_sha256 "57b9c9b93dbdaecaf72e54a33c8d693ed14be5738a689c44dcf79aefb06445f8"
-    sha256 arm64_golden_gate: "853f1ca344b86ff7e14863528b5a2491745ec2db5927e865330ec9eeb4ee7bec"
-    sha256 arm64_tahoe:       "f08f90ae46db89c4dfe8af0866d9674ea00167933099fe4bbadf07a750d7a88f"
-    sha256 arm64_sequoia:     "ad2a5148f384f029e4a602f4296f287b94996b165e4d5255552701c7429d2ade"
-    sha256 arm64_linux:       "d71c7e6cd5b51894d2b89d0ceedb06d223f1a1446765333d1c3aba7dcbb7a307"
-    sha256 x86_64_linux:      "1c8554fd6625c00820fb8a4b1eebe27e7a6028eac5bf1f2453950937f00eb8a3"
+    rebuild 1
+    manifest_sha256 "6ec94aeb11484623971bb8d557c65e995690a1eb1db38cd19ced228170ff23ad"
+    sha256 arm64_golden_gate: "82419876e7ab509f1d9c5c0239fb05472a3eb4742158ed88d467dcc77cfc0568"
+    sha256 arm64_tahoe:       "8ac4ec5861fc12431159f555e76200bf38386dff8612a5b93c5647d06a62807b"
+    sha256 arm64_sequoia:     "c254f563ca4a985c51447c32d07e8974089790779bd163ed45bae50819c5b50b"
+    sha256 arm64_linux:       "cf95f00dd0b61bb16400c2671ae82db77ab91b7708a7020b357c773ac625f995"
+    sha256 x86_64_linux:      "ab21c8594b2c5d68ad6a7bdf84744435ae11caf03e532a786ac49d6f98c3ced7"
   end
 
   depends_on "autoconf" => :build # for `spandsp`
@@ -55,7 +56,7 @@ class Freeswitch < Formula
   uses_from_macos "libedit"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   on_intel do

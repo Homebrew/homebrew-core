@@ -15,9 +15,10 @@ class BtrfsProgs < Formula
   end
 
   bottle do
-    manifest_sha256 "a490f1e17eada4ad0fc84fa5f050e2c63256e49650ccfe258fbfc99686a8d9bc"
-    sha256 cellar: :any, arm64_linux:  "a5557e547355e0963e61f3b4c2b28b38c05005b13a4d6cba866f3d1a7d124951"
-    sha256 cellar: :any, x86_64_linux: "1a7019dd517711c172e5cfae574ac33c8ffb4c513ec0cebcec6c2425f87ec05b"
+    rebuild 1
+    manifest_sha256 "8c9924d5cec8dc141799ded2074c5e944de1be1157ffbf0779e5c2162f9b7d81"
+    sha256 cellar: :any, arm64_linux:  "68a69293096d19e68115ecb983bf41b6c9f23fd0ab174e38c7f3b362df02ca58"
+    sha256 cellar: :any, x86_64_linux: "7550dc2e1d12791ebcf4956c88b1efe06b591e718c55a33bcfbbcf2418eb2183"
   end
 
   depends_on "pkgconf" => :build
@@ -25,10 +26,11 @@ class BtrfsProgs < Formula
   depends_on "python@3.15" => [:build, :test]
   depends_on "sphinx-doc" => :build
   depends_on "e2fsprogs"
+  depends_on "libuuid"
   depends_on :linux
   depends_on "lzo"
   depends_on "systemd" # for libudev
-  depends_on "util-linux"
+  depends_on "util-linux" # for libblkid
   depends_on "zlib-ng-compat"
   depends_on "zstd"
 

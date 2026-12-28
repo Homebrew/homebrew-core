@@ -13,12 +13,13 @@ class Task < Formula
   end
 
   bottle do
-    manifest_sha256 "3ff1d9d8e581614574c046d8be686b0cf2b39a74e852b909bbea922acd15e73a"
-    sha256 arm64_golden_gate: "f4468b0306e1c9d46b866f2e17d7aa52c1a23862052a7bce8ff8f7e734cec4c4"
-    sha256 arm64_tahoe:       "a421f78fdbc6aa60fd93478e05d43d611b58fcfc5a21b701bb3867a91ef3ef7a"
-    sha256 arm64_sequoia:     "088c6c5d85755ff6356726ba2400b72e20c0bc27dd8d46ff20f082397dff2010"
-    sha256 arm64_linux:       "4c5c98cb80620e466dc2190ed9ca10d0131546976b190adc6822c7748fcc5d23"
-    sha256 x86_64_linux:      "6121a4b57df4034801e45b6bcc2ccfcf8a987e8f143054fa0b2008ed0c9b585a"
+    rebuild 1
+    manifest_sha256 "a92b3bcfd2efc5764d5fd9f3a77e68dae122ef3a80727b1bc85ca4e49bd9f932"
+    sha256 arm64_golden_gate: "0fbb2b6427fe61df013cdbd2cba638c372f418690f294e1839ab277d60f16e9e"
+    sha256 arm64_tahoe:       "d7e35e6764dfa1aefbc8ee26c97b35f0dbe7a4c254c87d241f904f9071b1d958"
+    sha256 arm64_sequoia:     "8eb7bef9f8caa0a71a72bef9931d34d6d3b0e7eefe4eb305ab4ce4eedcfd532a"
+    sha256 arm64_linux:       "83e2c7cfe0837da60eb7d8d1d1c798c226ccb4d3d7e5e2887bef928759d646d6"
+    sha256 x86_64_linux:      "64deb385d9039f04ef190e8d56b0d41cf17907b9fff3e9a20b5dd240be12390d"
   end
 
   depends_on "cmake" => :build
@@ -26,8 +27,7 @@ class Task < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "readline"
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   conflicts_with "go-task", because: "both install `task` binaries"

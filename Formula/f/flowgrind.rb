@@ -13,14 +13,13 @@ class Flowgrind < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "d63d10ce8ef014f19a3347ea6afeb58022cc1884e1a25df08169c0ca77f8bd6d"
-    sha256 cellar: :any, arm64_golden_gate: "048fca783fbf50d8a1bb73d9724edb37f83ecc82cae12dbb952d1b12c6f52d39"
-    sha256 cellar: :any, arm64_tahoe:       "4b48fbd91d33f54b410c4449281b3517bedf8a42174cbd0351209e84443751e2"
-    sha256 cellar: :any, arm64_sequoia:     "ba20919ba3b0427735800935ccf724f606c00aca71c5d4d1a04b36d532702ccd"
-    sha256 cellar: :any, arm64_sonoma:      "7ad19fb73c9ccbaec00c142d276d4e142c7a6678076a7d421f556d608aadc70f"
-    sha256 cellar: :any, arm64_linux:       "f582fd23857e8add6ed2bcae767f7fe48c748af41f41f4a22b16a757f05caca8"
-    sha256 cellar: :any, x86_64_linux:      "f56a800f9c2db032bf1cb714bcdd91d15761c4c744542cc8709ad5385995f100"
+    rebuild 2
+    manifest_sha256 "f251d33e7dd97eea4dc78d37ef8a69282925978c359508daf576851fbdfa3198"
+    sha256 cellar: :any, arm64_golden_gate: "2f3c9e5d4ce704d0ea76eb2acdac96454e494df16f9c7097ccda77d043134565"
+    sha256 cellar: :any, arm64_tahoe:       "c44479340db6207f6fe0c10330b224cbf011ddaa9f09297203bf0e8692858609"
+    sha256 cellar: :any, arm64_sequoia:     "95490bc2488dcdaebb233b23ad7c3d7e1eddaa49ea97094017064c85fad7af3f"
+    sha256 cellar: :any, arm64_linux:       "bc911347bcd5b42a921658e8880b1de27800453c074b4cd5133b358d28da8b10"
+    sha256 cellar: :any, x86_64_linux:      "a9cb4ed1523ca57e717f6495a54fd8ab769272af9776962a0dbedb6da89b5403"
   end
 
   head do
@@ -36,14 +35,14 @@ class Flowgrind < Formula
   uses_from_macos "libpcap"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
-    system "./configure", *std_configure_args, "--disable-silent-rules"
+    system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
 

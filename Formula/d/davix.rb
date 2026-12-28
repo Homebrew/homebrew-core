@@ -17,12 +17,13 @@ class Davix < Formula
   end
 
   bottle do
-    manifest_sha256 "2bc40251c997a385ed286ab17ca3278a9d076274e9600dde5f2bb1043ad909b2"
-    sha256 cellar: :any, arm64_golden_gate: "d4d7f8c10dbc10d91414afc02a67cc8d6e26accce634872cc51af610f58ca8d4"
-    sha256 cellar: :any, arm64_tahoe:       "7b741a287cb9064e54af4f07d8c6a6377733b1bb2222fc0a4e1160b4a76d73f7"
-    sha256 cellar: :any, arm64_sequoia:     "8e75f4bbfa7dc97c3f389dcc417000fa4f1bf55a282e4825ffc4817f9615dc9d"
-    sha256 cellar: :any, arm64_linux:       "f547ec51dcb73fe92bb17f5b3bd87a5fb8830059885f2313f9e554853a39d4d6"
-    sha256 cellar: :any, x86_64_linux:      "b138417ed53c63ac93f20c822309d482ad4d584da210cb45228f9277c5d02f41"
+    rebuild 1
+    manifest_sha256 "4ab1697e54f37ea829ac539d000bfaa6368fda3bd3298b25d0426ada534ff3ca"
+    sha256 cellar: :any, arm64_golden_gate: "bcbe0db58719571c5aff317fc5b058e2056cf1f4f2c51cc62fa006b076b6320b"
+    sha256 cellar: :any, arm64_tahoe:       "8ffec7b7637b0a563f5761c43943a574ff838d1179f9e63c30f12df4f807ae61"
+    sha256 cellar: :any, arm64_sequoia:     "abe66cdbd605ed10a86d7a587ffdde954fc53c70b9d46fcdf3a544deb274513f"
+    sha256 cellar: :any, arm64_linux:       "de2d6e88930a263ee922dd079064bb7c519a337d0d506406c5ad55688d53dba7"
+    sha256 cellar: :any, x86_64_linux:      "0380e89d581e90b1d64d31fea32e4b286aac69d633a237573c5093647cc4e813"
   end
 
   depends_on "cmake" => :build
@@ -34,7 +35,7 @@ class Davix < Formula
   uses_from_macos "libxml2"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   # Apply open PR from Fedora to support OpenSSL 4

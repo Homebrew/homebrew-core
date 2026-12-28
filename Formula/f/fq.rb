@@ -7,13 +7,13 @@ class Fq < Formula
   head "https://github.com/circonus-labs/fq.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "320fe526494f3fc1006fc980e308f1b2cc91182915622162d01227c2484da435"
-    sha256 arm64_golden_gate: "0ee4f40eee6d68ea8e39759b2bdb59036eb03863b435c0ca11d21243e2b3a26c"
-    sha256 arm64_tahoe:       "af9f15d2ab89561c12e797f7e709e1b26e47cce0759823f5c6d0478a003b6198"
-    sha256 arm64_sequoia:     "9bb54081fd33ccff3f7cbef0361a7cd1744ba09cbb67f41e779a1dda1b4cd251"
-    sha256 arm64_linux:       "0d08e1ca55ac0b75b522c204cb0aca4bd0044e1f287088858bb84a6cfe9d04a9"
-    sha256 x86_64_linux:      "2c21025a440f8167559fb2daf944f4fbc138b23a472aa0b4f792bc69e0bff46b"
+    rebuild 2
+    manifest_sha256 "d39f021b8faf8383ae1ff6e828f4f10945c819c7d7f93a1f9ddfaaedbb45303a"
+    sha256 arm64_golden_gate: "11bf8210652d607ffc390a25027710e50fcfd1bbfc7ecc1ec864d20420f5a48b"
+    sha256 arm64_tahoe:       "bb501b2fcb1a23213210f5a7fca20c37653371ee003627355a138414b685c6f6"
+    sha256 arm64_sequoia:     "1ddd4ac230f5fca010535bfc145ecde0fc54bddf42542399faeb03a3fcc5f4c0"
+    sha256 arm64_linux:       "bf1e5e9af89bf903a30f41910d407c251c4d610c59815135be788d9c73db7472"
+    sha256 x86_64_linux:      "a0dccbc87cf5294a144bb0d62cbd292a0a10ad1b8d4746031582f52e427b4898"
   end
 
   depends_on "concurrencykit"
@@ -23,8 +23,8 @@ class Fq < Formula
 
   on_linux do
     depends_on "bind" => :test # for `dig`
+    depends_on "libuuid"
     depends_on "openssl@4"
-    depends_on "util-linux"
   end
 
   allow_network_access! :test

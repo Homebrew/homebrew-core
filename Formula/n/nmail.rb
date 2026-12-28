@@ -7,12 +7,13 @@ class Nmail < Formula
   head "https://github.com/d99kris/nmail.git", branch: "master"
 
   bottle do
-    manifest_sha256 "220b44ff491dccbbaf0b479fdb3b0b5f2a8fe2f1883e97695be233c7293c2b32"
-    sha256 cellar: :any, arm64_golden_gate: "ce978cdc424db1ac1f1e3a6cf80c247b8b39b96d8987c676bda83767229dbdba"
-    sha256 cellar: :any, arm64_tahoe:       "e3467b918386a7ef759fe6674a315399f8a2314da4c2c4699021a97f6fef608b"
-    sha256 cellar: :any, arm64_sequoia:     "d545e262cf1ac2b04a5aa1733e98db666157d59ca97bbd5f0edb82ae162f4979"
-    sha256 cellar: :any, arm64_linux:       "ac7641af00f8ca42d8d024b2b96c7fce61c32dfa17e04e5d8f45ae30fc701f39"
-    sha256 cellar: :any, x86_64_linux:      "eff3aa22aaf50253237d9684a7d34c15a3becd4fd26bab04aaaf565eb43512bb"
+    rebuild 1
+    manifest_sha256 "b64701263700ad83fe58087c20bf3b5d3bcacd0886129b6eac9e0b7d6db67907"
+    sha256 cellar: :any, arm64_golden_gate: "68ce1c40659d7e96d2841ffebaf6f3431b8efcf83ec7de5c157647e3c6ca1fdc"
+    sha256 cellar: :any, arm64_tahoe:       "9bbae769a3446acbba99f165900d88708e5474aa4167f6507f03d369239fb361"
+    sha256 cellar: :any, arm64_sequoia:     "67e0a7724a467aa4cc452c27937cb5fa7736f93dde19d8c4be218b0b9bf09915"
+    sha256 cellar: :any, arm64_linux:       "f9b66f5f0762f44fd7ea676987f1c5719dafc7899ea68551270661d77a228898"
+    sha256 cellar: :any, x86_64_linux:      "cce1df0528ccf8f7443e7cdeeef9de7cb66ecf1df18bcf4dc2e2b744f188d7cb"
   end
 
   depends_on "cmake" => :build
@@ -27,7 +28,7 @@ class Nmail < Formula
   uses_from_macos "sqlite"
 
   on_linux do
-    depends_on "util-linux" # for libuuid
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
   end
 

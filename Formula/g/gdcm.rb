@@ -13,13 +13,13 @@ class Gdcm < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8636d408c11f21b12c8284e43e21fe9559ffbe38bed6aa015a79071f35b32566"
-    sha256 arm64_golden_gate: "99b7e963bb2c5d1130f510467cab8b281ee944dd499c25046fe11accb9aafce5"
-    sha256 arm64_tahoe:       "4f418fe7041cd0575970c66fb70504b1244a1ef0c66ee27a84cfe670b789fcbe"
-    sha256 arm64_sequoia:     "69de185dd736947607d0862a9c0ce03a17d72b28a888e18ea3ab7f5ef8db129f"
-    sha256 arm64_linux:       "193d94dc1ff0e45394c72938335fdbc858da901496dd67a2906ebfc98d2e5eae"
-    sha256 x86_64_linux:      "3ac46a9e66373c0898640a60ef5f93d30d6be52cfd3481d73fe7151436093008"
+    rebuild 2
+    manifest_sha256 "911e47c7d0aca8a1f62cf9f2d385c7a0bedde8b482258a051a9aa8fdeed90bc9"
+    sha256 arm64_golden_gate: "ffdae99c370e012ba126c3b1d853ffb28f1de02d0ab1d6710d5e0cf01f4b0862"
+    sha256 arm64_tahoe:       "1b53f66f2829a105d92187d3f6542c9e537e32cde176ca2a743fe5ca9c0c75b8"
+    sha256 arm64_sequoia:     "50c16d773f98ca2b4c5677a89c17c12ddbe0e9549367dfb0a62ff9ae9611bae7"
+    sha256 arm64_linux:       "1e27b716e2b8163cf14180837e7d38a8742fefe1a5daf74b5e1fe7a0d0210318"
+    sha256 x86_64_linux:      "338b4c1a3af3b0293f51e872c417b6b12bd51a2aa326099a0883dd0b5bbe4091"
   end
 
   depends_on "cmake" => :build
@@ -36,8 +36,8 @@ class Gdcm < Formula
   uses_from_macos "libxml2"
 
   on_linux do
+    depends_on "libuuid"
     depends_on "python@3.15"
-    depends_on "util-linux" # for libuuid
     depends_on "zlib-ng-compat"
   end
 

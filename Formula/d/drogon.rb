@@ -9,12 +9,13 @@ class Drogon < Formula
   head "https://github.com/drogonframework/drogon.git", branch: "master"
 
   bottle do
-    manifest_sha256 "20699bdb22e137247160d642d07a0169a15bcd41cb629623a0187091493efb85"
-    sha256 cellar: :any, arm64_golden_gate: "9a87aa794ec1b8fcefa96a03b41aafb03211f4271cbca7a784fcd2add0b7f15d"
-    sha256 cellar: :any, arm64_tahoe:       "dda5b31078f592a8856318c8c526961effd0e1e9e41dc04a7ad617ac59120b2c"
-    sha256 cellar: :any, arm64_sequoia:     "a682a4681c8999f5404f7d0086a4ac303df23fc53e91e66fc4b1e496622da836"
-    sha256 cellar: :any, arm64_linux:       "12c49819b5aeefeb7cc6cbb9ca1d3609fe23cb22af3b42d05f1036ac90d0be07"
-    sha256 cellar: :any, x86_64_linux:      "741ac3d98fa34e79878f408b17f1ecde11b089b9d9778d9d8a62a3ceb2325fcd"
+    rebuild 1
+    manifest_sha256 "3c7638eb738ac554ce2469df04f2f7e25549ebedb551251c0ac3dad677b603e3"
+    sha256 cellar: :any, arm64_golden_gate: "ac33dbe89960150697697e9390f870abe4849fa4862affb6aaf6736efb81f1de"
+    sha256 cellar: :any, arm64_tahoe:       "05e4f3016aecc9f38dffe5c1de96c8a744cfd114928b7f025ffac692c9c88b02"
+    sha256 cellar: :any, arm64_sequoia:     "dfe0ce261f245242b483a569111b8c78f5d732c0c7dcb255e2b1c10bfdebaff8"
+    sha256 cellar: :any, arm64_linux:       "49f8fdebd3982ad6c00d3b5ea34a1d986cc2f9726a992928168cc3de145ad979"
+    sha256 cellar: :any, x86_64_linux:      "626c0147da15f0128862091456ff21faee6c5e19fb1895047a185033923399be"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -26,7 +27,7 @@ class Drogon < Formula
   uses_from_macos "sqlite"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
   end
 
@@ -34,7 +35,7 @@ class Drogon < Formula
 
   def install
     args = ["-DBUILD_SHARED_LIBS=ON", "-DCMAKE_INSTALL_RPATH=#{rpath}"]
-    args << "-DUUID_DIR=#{formula_opt_prefix("util-linux")}" if OS.linux?
+    args << "-DUUID_DIR=#{formula_opt_prefix("libuuid")}" if OS.linux?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

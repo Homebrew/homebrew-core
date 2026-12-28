@@ -131,5 +131,6 @@
   ["technitium-dns", "technitium-library"],
   ["tmuxinator", "tmuxinator-completion"],
   ["tree-sitter", "tree-sitter-cli"],
+  ["util-linux", "libuuid"],
   ["wp-cli", "wp-cli-completion"]
 ]
