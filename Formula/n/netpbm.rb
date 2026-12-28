@@ -5,6 +5,7 @@ class Netpbm < Formula
   url "https://downloads.sourceforge.net/project/netpbm/super_stable/10.86.51/netpbm-10.86.51.tgz"
   sha256 "17d41387e7343da10925690b813ba91c6bd901b417e51500ba4272556a4e5302"
   license "GPL-3.0-or-later"
+  revision 1
   version_scheme 2
   compatibility_version 2
   head "https://svn.code.sf.net/p/netpbm/code/trunk"
