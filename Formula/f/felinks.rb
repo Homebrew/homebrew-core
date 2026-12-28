@@ -4,15 +4,16 @@ class Felinks < Formula
   url "https://github.com/rkd77/elinks/releases/download/v0.20.1.1/elinks-0.20.1.1.tar.xz"
   sha256 "ea41cf073277ca2870e1f078a28dded7d45b52f67833dc38b4fef134e3f64860"
   license "GPL-2.0-only"
+  revision 1
   head "https://github.com/rkd77/elinks.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f6cad3737280abb25db155d6665303b5f9b3e2f5aab54b7572bc049a5d520771"
-    sha256 cellar: :any, arm64_golden_gate: "99a4f86cfaedc8336dd8cdd9c2d77527567e5c1ab69d96306c71db341361ba84"
-    sha256 cellar: :any, arm64_tahoe:       "047a8aa8376c9f8c15fbcee04671be1ebd88bf086848b91f9f357170446d3592"
-    sha256 cellar: :any, arm64_sequoia:     "505f971a72b609359d31b04aac790f8db2671bf789b3bc6c2038817bff9512f3"
-    sha256 cellar: :any, arm64_linux:       "7699e94f8b337277bad6e5e9dcff03169649f1f0cc237d12eac101491ec7eab3"
-    sha256 cellar: :any, x86_64_linux:      "61e5466b810258d642cd628976f0f5eb5e3575de0b297b639243d046d770ecba"
+    manifest_sha256 "8f983ec05aa9790dc7319a00c6523b178c555a42f1c799830de70ae26a82af4a"
+    sha256 cellar: :any, arm64_golden_gate: "de29c813ceb30a077559a3bafc4f8383f32b0c24cb49e42c7d35aa49d048cf08"
+    sha256 cellar: :any, arm64_tahoe:       "da6a0bc47168aa7d180e3c0ddbdace41d87608fa785fd305f6675b182400f2d1"
+    sha256 cellar: :any, arm64_sequoia:     "108ff5ca231d0b9e21fcd7acf52b8e61ea1308158591637786444f3ae8020c95"
+    sha256 cellar: :any, arm64_linux:       "ae3cd5f5bdec52c702e3db8beb8e82e395b33c1c9e5d2e012a0d29f776cc6d52"
+    sha256 cellar: :any, x86_64_linux:      "06b8bb4da7e457fd9997b04811dbc6f4ddc57c9d6616ed38e0a04da5e51268e9"
   end
 
   depends_on "meson" => :build

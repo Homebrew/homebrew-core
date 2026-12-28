@@ -1,10 +1,10 @@
 class Libhubbub < Formula
   desc "HTML parser library"
   homepage "https://www.netsurf-browser.org/projects/hubbub/"
-  url "https://download.netsurf-browser.org/libs/releases/libhubbub-0.3.8-src.tar.gz"
-  sha256 "8ac1e6f5f3d48c05141d59391719534290c59cd029efc249eb4fdbac102cd5a5"
+  url "https://download.netsurf-browser.org/libs/releases/libhubbub-0.4.0-src.tar.gz"
+  sha256 "1bb21d0941a34f7502629a50d57cc273a0f2e7ee2a32b8329d4efa980d25d598"
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
   head "git://git.netsurf-browser.org/libhubbub.git", branch: "master"
 
   livecheck do
@@ -13,16 +13,12 @@ class Libhubbub < Formula
   end
 
   bottle do
-    manifest_sha256 "2511c43661001bc84fdc8a5b0245e35bacb2ff3bcfd9d191b0a231540085d427"
-    sha256 cellar: :any,                 arm64_golden_gate: "8d67783182fd6b6da4f06e89b037ed92737a3ef0de816f41b34838fcb3f7afa5"
-    sha256 cellar: :any,                 arm64_tahoe:       "ab526b580a4df9a91bf5c6fb81f8c6af820367dbb28347b47de2fc743d46fe45"
-    sha256 cellar: :any,                 arm64_sequoia:     "508f0ebd9f00da4d05a4d477c55c9cae35ecd8b2b80ae83871623ae11c67ef9b"
-    sha256 cellar: :any,                 arm64_sonoma:      "e024f9c815850423b7eed9a0cb5c9d3f0a83e980f6a5aced31b006c9f43fd6f8"
-    sha256 cellar: :any,                 arm64_ventura:     "81e8aa3aae89f339efbf14d216270d1c57729e525b20c7d977dfa539f71012b0"
-    sha256 cellar: :any,                 sonoma:            "015c9012d635556347bf3a0e1f5d003b81a5834f2a91c717ebe9929e5fd8a232"
-    sha256 cellar: :any,                 ventura:           "0544ada9a05f3db96da5338b41f0251e265fb784b1109ec0e688ffeb942f568b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e72a8faff6cd381e00d0104392fea04a18cdea7254e62620b0738b8cdd4c569b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1156a785370dd503db4817f034028986f1c6eea21d79c0c59a2a66f6ca07391c"
+    manifest_sha256 "50ef98b5d45474bf9527fa82c6467cf4754db0aa5a95f31626f784320cceb59f"
+    sha256 cellar: :any, arm64_golden_gate: "b03a147050373b8c83c8964c6e720035427112f5015c71938c44721fba80aa69"
+    sha256 cellar: :any, arm64_tahoe:       "7c70faa615f1cf13647073601abdf4e29630276a95a1996bc6d564563e065cce"
+    sha256 cellar: :any, arm64_sequoia:     "3e59ca22590e44e79c03a409d077c2e32a835b026c9385bd01792ee1ec465903"
+    sha256 cellar: :any, arm64_linux:       "386489c3b5c6584b557cb598f26263967d50a6b5d79da23737f4a3923bf41688"
+    sha256 cellar: :any, x86_64_linux:      "45b5c092b8bb8e1b45f655420d3657a74480f5ed76ac51644a0b8ecd2389df77"
   end
 
   depends_on "netsurf-buildsystem" => :build
