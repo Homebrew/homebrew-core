@@ -1,0 +1,14 @@
+Formula/t/threatdeck.rb
+  h_9df9c32c3f321d 20-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac99d7d9c4d66be8992b9e8acc77dc0477e3ff49",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
