@@ -38,6 +38,7 @@ class ContainerStructureTest < Formula
       -X #{project}/pkg/version.buildDate=#{time.iso8601}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/container-structure-test"
+    generate_completions_from_executable(bin/"container-structure-test", shell_parameter_format: :cobra)
   end
 
   test do
