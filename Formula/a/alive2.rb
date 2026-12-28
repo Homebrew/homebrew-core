@@ -8,12 +8,12 @@ class Alive2 < Formula
   head "https://github.com/AliveToolkit/alive2.git", branch: "master"
 
   bottle do
-    manifest_sha256 "841932c41fe8a2b200ae314a5681be8bd198a023f1ff17c9106f4ad57a181dc3"
-    sha256 cellar: :any, arm64_golden_gate: "06f9d69f98930c3bf0d2bb9d5c3ea3adbda0b7e66aa9de44ecdda7e3db0f6ef7"
-    sha256 cellar: :any, arm64_tahoe:       "81ec8a38475c2de7b2403ee0c57e804efd8109c77dcf9f55a94a1ff9747e563f"
-    sha256 cellar: :any, arm64_sequoia:     "9660f9abb3a09268cbc957a0d2c4f0c22cee8b920fc0a00633ab3d285f020761"
-    sha256 cellar: :any, arm64_linux:       "fc435d817d80bda343a3a0fb8d37aa66e20c190fc5d851accf4247063b765da8"
-    sha256 cellar: :any, x86_64_linux:      "54420aafcd96fac0ab17e0b43bef456fba8fc1efe0a0a751509b5ac0af562a06"
+    manifest_sha256 "a6931f5db23c917690a9754a9ab3ad844dfa0a22ff7c8e2252de8cb712ad026f"
+    sha256 cellar: :any, arm64_golden_gate: "98a3d9f8bb89b0a89c9cc9f83b2558c121cb275dcf3af664850fcffe4324a6d6"
+    sha256 cellar: :any, arm64_tahoe:       "6869ceeb7dc7d0dfab15ff7a055cca37d250d886e30ad15e60bceec15cd74f0d"
+    sha256 cellar: :any, arm64_sequoia:     "55b213b0231591e4851284c734cfec70184b44acc59a3fdeb944c3eead457864"
+    sha256 cellar: :any, arm64_linux:       "a8ce40fdf861c18a6ad91504d86411a04d46cc5e62b3892eb4acfb8a7499af5d"
+    sha256 cellar: :any, x86_64_linux:      "307ee2dd4a8b91b75c11fe330c08e3bcadbaee960a9b54a878182664125739af"
   end
 
   depends_on "cmake" => :build
