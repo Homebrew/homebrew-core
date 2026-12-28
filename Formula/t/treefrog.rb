@@ -1,8 +1,8 @@
 class Treefrog < Formula
   desc "High-speed C++ MVC Framework for Web Application"
   homepage "https://www.treefrogframework.org/"
-  url "https://github.com/treefrogframework/treefrog-framework/archive/refs/tags/v2.12.1.tar.gz"
-  sha256 "4b6fd5ab77ef375b0e39329eb052da971e97d0c46e7043d3eaca76ae4884f286"
+  url "https://github.com/treefrogframework/treefrog-framework/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "413271152b96b77504e75852ab0fbb487f440aa1eaca988e6d25f333f3975710"
   license "BSD-3-Clause"
   head "https://github.com/treefrogframework/treefrog-framework.git", branch: "master"
 
@@ -12,14 +12,12 @@ class Treefrog < Formula
   end
 
   bottle do
-    manifest_sha256 "3510d5fab7a27d35edb62423a92e39b03f42bd53790d9e97a776b05bf679c4fa"
-    sha256 arm64_golden_gate: "1b01b98db7849758db5b429f3026df9fff32e82189157e0c1680495efd61f0c2"
-    sha256 arm64_tahoe:       "04efdcd8ca8589c1ac601e2ece09d5c280eeadafe2c41112f6022065f1f6ce4f"
-    sha256 arm64_sequoia:     "80c20b2962f0ede687fb148b4aeda8ae4bab8d6eae56077b43fef5a2ce3841bb"
-    sha256 arm64_sonoma:      "bde60d299c6692f46bb878489aa8f6ad49847cb6afa2a830591c67a6e9e577da"
-    sha256 sonoma:            "bd3da0bd20900a621ee743fb2d57156eb7bb4fa0f40bfa9858a21ac21f82fb9a"
-    sha256 arm64_linux:       "6b8c616d68b837de41beba329bb232b884658cc08a1b3e7c7f0e8459367915ee"
-    sha256 x86_64_linux:      "e6e2685fcefce98c7d60a6607f11512ae8e93e636a5bd6edbc7e841538950229"
+    manifest_sha256 "b9c60f0d49f25d93280230cd8f54f8771e8d43ba6059f50f1af39c6388639351"
+    sha256 arm64_golden_gate: "fc7f592c49f9c7315300811568b8b7f54618f1d1c25ce28b83d04a6af0750669"
+    sha256 arm64_tahoe:       "fc7f592c49f9c7315300811568b8b7f54618f1d1c25ce28b83d04a6af0750669"
+    sha256 arm64_sequoia:     "10d2a30ba4deeaee2392fc1110bb37109ceac8dceec89bdd0e6829e0c8356033"
+    sha256 arm64_linux:       "e9c886651fe5cbde0483999e4eee83edafa2f6d81b63366a117547c750c8e624"
+    sha256 x86_64_linux:      "c408ba85440e8a5d6c55dcdc1e0290feadf18cc9347a90428e7fb31f67c9a0b5"
   end
 
   depends_on "pkgconf" => :build
@@ -28,6 +26,7 @@ class Treefrog < Formula
   depends_on "mongo-c-driver"
   depends_on "qtbase"
   depends_on "qtdeclarative"
+  depends_on "xxhash"
 
   on_linux do
     depends_on "liburing"
