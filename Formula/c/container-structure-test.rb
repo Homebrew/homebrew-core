@@ -7,14 +7,13 @@ class ContainerStructureTest < Formula
   head "https://github.com/GoogleContainerTools/container-structure-test.git", branch: "main"
 
   bottle do
-    manifest_sha256 "63a1c106a247ddc14b499e64e4ba5d4d2b678464ed95dbb0371258c48a34b5b7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47c584593bb21e5a1022d14efe8e66202ad5272ba705135e6246825b6b5ccb86"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ffadb4b8e066a730a44df161a8994706c19299d4b2016e1f6446c4b87f4300d7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ffadb4b8e066a730a44df161a8994706c19299d4b2016e1f6446c4b87f4300d7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ffadb4b8e066a730a44df161a8994706c19299d4b2016e1f6446c4b87f4300d7"
-    sha256 cellar: :any_skip_relocation, sonoma:            "9e1bbe8f1cf6043c62b4108fca2107d9e967138b2bc064bb39a23a4f4762f607"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dcac556f58434bb4a0886090be35ee58c844b20507704c679a30043680c36cce"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0a5370012785c55e9fec1d69ccc950b88e84a36d4f6de86f322ba9a3919c3099"
+    rebuild 1
+    manifest_sha256 "cf09558e41273f78e1b59030bfdec656e23651761032dea0f3a5ca3cd9c63ec4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1d11212eb7fec9eff92e7c7da36079185920fca256e4d1a7c85e10de94ebe8b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1d11212eb7fec9eff92e7c7da36079185920fca256e4d1a7c85e10de94ebe8b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1d11212eb7fec9eff92e7c7da36079185920fca256e4d1a7c85e10de94ebe8b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6db35f8a25f2f17c325c3b9d7b9d23187a0ecaf1e266781a69cc9046f2e0d387"
+    sha256 cellar: :any,                 x86_64_linux:      "6efc23a6891d0519454037033430f0ddbf096b6e884336c2af4340021d52fef5"
   end
 
   depends_on "go" => :build
@@ -38,6 +37,7 @@ class ContainerStructureTest < Formula
       -X #{project}/pkg/version.buildDate=#{time.iso8601}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/container-structure-test"
+    generate_completions_from_executable(bin/"container-structure-test", shell_parameter_format: :cobra)
   end
 
   test do
