@@ -20,6 +20,12 @@ class Aider < Formula
     sha256 cellar: :any, x86_64_linux:      "d282defa36fe25801d7500704a69276f10e978d32037d1815052b3d1173cd3d5"
   end
 
+  # The last release was more than a year ago, it's major Python version is 3
+  # version behind the latest one, and `brew-pip-audit` fails to bump PyPI
+  # packages with known vulnerabilities
+  deprecate! date: "2026-12-28", because: :unmaintained
+  disable! date: "2027-12-28", because: :unmaintained
+
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build # for hf-ext, meteorjson, pydantic_core, watchfiles
