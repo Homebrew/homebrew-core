@@ -26,11 +26,9 @@ class ElanInit < Formula
   depends_on "gmp"
   depends_on "openssl@4"
 
-  uses_from_macos "bzip2"
   uses_from_macos "curl"
 
   on_linux do
-    depends_on "xz"
     depends_on "zlib-ng-compat"
   end
 
