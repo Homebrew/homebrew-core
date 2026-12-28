@@ -4,6 +4,7 @@ class Bashly < Formula
   url "https://github.com/bashly-framework/bashly/archive/refs/tags/v2.0.0.tar.gz"
   sha256 "952d4c49e7c55c967a05701075b44d31edbafda23098aabc93d235f3aae92110"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "6e13b9be9f1c3a379e5be6918f387f61027d3d470485100e02c836f36a467a15"
