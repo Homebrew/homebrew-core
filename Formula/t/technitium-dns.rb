@@ -47,7 +47,7 @@ class TechnitiumDns < Formula
 
     inreplace Dir.glob("**/*.csproj"),
               "..\\..\\TechnitiumLibrary\\bin",
-              Formula["technitium-library"].libexec.to_s.tr("/", "\\"),
+              formula_opt_libexec("technitium-library").to_s.tr("/", "\\"),
               audit_result: false
     system "dotnet", "publish", "DnsServerApp/DnsServerApp.csproj", *args
 
