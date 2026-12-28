@@ -1,0 +1,14 @@
+Formula/t/text-embeddings-inference.rb
+  h_9df9c32c3f321d 27-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6a02be57637b671b7bcb70a40d5d2d00b6483861",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
