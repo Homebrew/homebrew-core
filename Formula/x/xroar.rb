@@ -30,7 +30,7 @@ class Xroar < Formula
 
   on_linux do
     depends_on "alsa-lib"
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "pulseaudio"
     depends_on "zlib-ng-compat"
   end
@@ -38,9 +38,6 @@ class Xroar < Formula
   deny_network_access!
 
   def install
-    # Fix compile with newer Clang
-    ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
-
     system "./autogen.sh" if build.head?
     # Keep SDL3 from being selected through sdl2-compat's transitive dependency.
     system "./configure", "--disable-silent-rules", "--without-x", "--with-sdl2", *std_configure_args
