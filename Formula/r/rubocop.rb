@@ -4,6 +4,7 @@ class Rubocop < Formula
   url "https://github.com/rubocop/rubocop/archive/refs/tags/v1.93.0.tar.gz"
   sha256 "5dd0af9f9540e536dc4c35a87481b573d414b8c9b3491aec1c30f22c3c3f00cd"
   license "MIT"
+  revision 1
   head "https://github.com/rubocop/rubocop.git", branch: "master"
 
   bottle do
