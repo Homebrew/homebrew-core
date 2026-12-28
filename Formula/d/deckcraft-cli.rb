@@ -1,8 +1,8 @@
 class DeckcraftCli < Formula
   desc "Headless DeckCraft CLI and MCP server to convert and script presentations"
   homepage "https://getartcraft.com/apps/deckcraft"
-  url "https://github.com/storytold/deckcraft/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "3eeca5e71c3ee75d050a4e6f9017921bcb59e1a643c775eabc7e33b3b54f2436"
+  url "https://github.com/storytold/deckcraft/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "059190a8972cf7f4954cec6d0903422e571fb7ea71717fe2ca426d18fdd6b124"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/deckcraft.git", branch: "main"
 
