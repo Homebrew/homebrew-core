@@ -1,8 +1,8 @@
 class GoenvAT2 < Formula
   desc "Go version management"
   homepage "https://github.com/go-nv/goenv"
-  url "https://github.com/go-nv/goenv/archive/refs/tags/2.2.49.tar.gz"
-  sha256 "0a0f05086d066e1054d02ac35bd497c94a0274753d0810259d7b7cab413a3221"
+  url "https://github.com/go-nv/goenv/archive/refs/tags/2.2.50.tar.gz"
+  sha256 "8eef1d95bcc4f15f88058fa12c677caf26d0477353526191b761fe151ae54679"
   license "MIT"
 
   livecheck do
@@ -11,8 +11,8 @@ class GoenvAT2 < Formula
   end
 
   bottle do
-    manifest_sha256 "66663c5d681456c4b45d833718e0521cb28943ca2e6ab994db5e7409487ebd59"
-    sha256 cellar: :any_skip_relocation, all: "bf68f9afc10eae62576fa07957fbb28cbd2f2e1162056e8a29191e6ddee4c1a5"
+    manifest_sha256 "9f957673bbbcea8a84aaad327b35ea9681f8019ed91e7ea2be1b5c10b4955006"
+    sha256 cellar: :any_skip_relocation, all: "dd59ce9bd62ce5e6f16724f8c1502b5894a1247feaf18522a99b82887694427f"
   end
 
   keg_only :versioned_formula
