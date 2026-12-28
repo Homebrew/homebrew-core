@@ -6,12 +6,13 @@ class ViSql < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "4c00223300d428215e2f94c3b1a832e50071faa4e6288b93bd3ff97f4a89b12c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e19456d678a3c2e82ccd2298bda8bb6241638b8aac4e1d411dea8539369821b2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e19456d678a3c2e82ccd2298bda8bb6241638b8aac4e1d411dea8539369821b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e19456d678a3c2e82ccd2298bda8bb6241638b8aac4e1d411dea8539369821b2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "99e420e0fc4e56a87c9d01cee176970ca3d1ebec10e70df86147a6cf9c8717a9"
-    sha256 cellar: :any,                 x86_64_linux:      "58b5818f06d46990add2fd2be44346d605d64cef4d48ea1fd399de6f5f9e63e3"
+    rebuild 1
+    manifest_sha256 "145442aa44ec9c28ed92e46229051ebc3c68842aae697c7acfb729208c77cf2b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86ffb1fb8d46af86c9fe19b797a369a3753ad2416bbe2b214bc09799dec2521f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "86ffb1fb8d46af86c9fe19b797a369a3753ad2416bbe2b214bc09799dec2521f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "86ffb1fb8d46af86c9fe19b797a369a3753ad2416bbe2b214bc09799dec2521f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3fe3fee463703ba47eb4b9aff26240b166a746cae58f4fbdf0be8565bacd2b2c"
+    sha256 cellar: :any,                 x86_64_linux:      "1c9761dedcec58a9b050ebb4a54c71f2cb3fae5d1287ab3e5aeb4d2c26dacdb4"
   end
 
   depends_on "go" => :build
@@ -26,6 +27,7 @@ class ViSql < Formula
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X github.com/kopecmaciej/vi-sql/internal/build.Version=#{version}")
+    generate_completions_from_executable(bin/"vi-sql", shell_parameter_format: :cobra)
   end
 
   test do
