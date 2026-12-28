@@ -3,8 +3,8 @@ class Checkov < Formula
 
   desc "Prevent cloud misconfigurations during build-time for IaC tools"
   homepage "https://www.checkov.io/"
-  url "https://files.pythonhosted.org/packages/ec/bf/b1dcbe0990a55525f6734328c9a2c786300492ade165a504fd72aad922ef/checkov-3.4.17.tar.gz"
-  sha256 "793be88122d96ef67c3f143aa0659bdf6e81c4371ec69fbd93f65fd1253378d2"
+  url "https://files.pythonhosted.org/packages/10/9a/8179228691967788296c3c5a484d804b4584ab33982992fd576d3b03ad75/checkov-3.4.18.tar.gz"
+  sha256 "b19600ced73e9767d088ec9af895daa316df5e6c9e15fc64c7c85f9d926938bc"
   license "Apache-2.0"
 
   livecheck do
@@ -367,8 +367,8 @@ class Checkov < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/ea/c3/93184f4accc22cb9d081fc298483da4d2d8be22c546933b423d806fef0e5/regex-2026.12.25.tar.gz"
-    sha256 "2a8f5a70259819ff8c10f2065eb28219e9ae30b2faffd85282203d331636bc4f"
+    url "https://files.pythonhosted.org/packages/45/5d/783e6da8ba6a5b944434423fd853e1eef4ab5bcd645dc8b14db6e2d45ec5/regex-2026.12.28.tar.gz"
+    sha256 "41f106140bdecc9b7bda70c0cfd6ea45e3295ce283e45ca1e4b80788836841cf"
   end
 
   resource "requests" do
