@@ -1,8 +1,8 @@
 class Checkstyle < Formula
   desc "Check Java source against a coding standard"
   homepage "https://checkstyle.sourceforge.io/"
-  url "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.5.0/checkstyle-14.5.0-all.jar"
-  sha256 "7c0244e749b5265b0ee0c5af17b9eedfe89cb67224b7b25403953d0fa98f2b01"
+  url "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.6.0/checkstyle-14.6.0-all.jar"
+  sha256 "4d412c8a0e3f20bd050ff7fa9e402ec18465daf7d67de5c466ddd9591e910891"
   license "LGPL-2.1-or-later"
 
   livecheck do
@@ -11,8 +11,8 @@ class Checkstyle < Formula
   end
 
   bottle do
-    manifest_sha256 "bd542da6f0d5c72c15e0b2da65d1eb8bae7840af538340d61a30b055c10cddf3"
-    sha256 cellar: :any_skip_relocation, all: "8fd10c68d711a7f5af5ae8023f5321c81a0ab606dce6a0dd15d08b7c2542c306"
+    manifest_sha256 "53a5ef6796faf812676dbfee5010cf9b905cbd3e2a74087d7cc8daa2beee643e"
+    sha256 cellar: :any_skip_relocation, all: "32884759a27a49e726b13c2d3a6fe6a72e6a16f80df8600d91f8a6994f36e572"
   end
 
   depends_on "openjdk"
