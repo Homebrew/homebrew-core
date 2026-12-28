@@ -1,0 +1,14 @@
+Formula/t/tdf.rb
+  h_9df9c32c3f321d 22-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c8c149023d81211301632370549fbff3d00620ee",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
