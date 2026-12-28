@@ -39,7 +39,7 @@ class Qtquick3d < Formula
   depends_on "qtshadertools"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "zlib-ng-compat"
   end
 
