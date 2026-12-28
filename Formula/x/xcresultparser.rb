@@ -1,8 +1,8 @@
 class Xcresultparser < Formula
   desc "Parse binary .xcresult bundles from Xcode builds and test runs"
   homepage "https://github.com/a7ex/xcresultparser"
-  url "https://github.com/a7ex/xcresultparser/archive/refs/tags/3.0.0.tar.gz"
-  sha256 "bd68629dddbbd71da01be69266bed0987eac973d1f2b497349282fa89b7b96c3"
+  url "https://github.com/a7ex/xcresultparser/archive/refs/tags/3.0.1.tar.gz"
+  sha256 "e8b3e7492f74eaacd062bd18f98b928244981d236c37d536954b5ae33887da48"
   license "MIT"
   head "https://github.com/a7ex/xcresultparser.git", branch: "main"
 
