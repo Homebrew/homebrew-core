@@ -58,6 +58,10 @@ class Libglvnd < Formula
   deny_network_access!
 
   def install
+    # Add system vendor directories to default search path
+    system_dirs = ["/etc/glvnd/egl_vendor.d", "/usr/share/glvnd/egl_vendor.d"].join(":")
+    inreplace "src/EGL/meson.build", /(-DDEFAULT_EGL_VENDOR_CONFIG_DIRS="@0@)"/, "\\1:#{system_dirs}\""
+
     system "meson", "setup", "build", "-Dsysconfdir=#{etc}", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
@@ -70,6 +74,10 @@ class Libglvnd < Formula
     # Workaround to allow brew to record binary_relocation_files as directory needs to exist
     (prefix/"etc/glvnd/egl_vendor.d").mkpath
     touch prefix/"etc/glvnd/egl_vendor.d/.keepme"
+  end
+
+  def caveats
+    "If your system lacks EGL or GLX, then you may want to `brew install mesa`"
   end
 
   test do
