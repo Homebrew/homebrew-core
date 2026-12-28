@@ -19,7 +19,6 @@ class Fakecloud < Formula
   depends_on "rust" => :build
 
   uses_from_macos "bzip2"
-  uses_from_macos "xz"
 
   on_linux do
     depends_on "openssl@4"
