@@ -16,6 +16,14 @@ class Allegro < Formula
       type :backport
       resolves "https://github.com/liballeg/allegro5/pull/1779"
     end
+
+    # Remove unwanted buildpath to fix CMake configuration file
+    patch do
+      url "https://github.com/liballeg/allegro5/commit/97fd5fcc920587aa7ae40ea75987d7a4187c9442.patch?full_index=1"
+      sha256 "6577c00d1c5157b74a46553381a429320a1541c1e3407f5a337fc0e61e302abb"
+      type :backport
+      resolves "https://github.com/liballeg/allegro5/pull/1695"
+    end
   end
 
   livecheck do
