@@ -9,12 +9,12 @@ class Dvc < Formula
   head "https://github.com/treeverse/dvc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "caf6e3cdce935eba51b5f4a5463a283195a0ea8f499f257431ef509f904684c1"
-    sha256 cellar: :any, arm64_golden_gate: "62912b32f2219cdf302c38978a900b280096c5c7cb22c2ea7f4ccb09cf28a5e7"
-    sha256 cellar: :any, arm64_tahoe:       "e1d4849b3a737a2ffec63013ec6e2d3db8fdc988fe18dbed4bc0f807a15a0e1e"
-    sha256 cellar: :any, arm64_sequoia:     "092e4b72c08311d0ff884793b45caddc7a38c9a7f3ed7385382cb3c38a3a0b43"
-    sha256 cellar: :any, arm64_linux:       "bab6e65f15cd561cbbe2da35db18e9353aa8fe46c1854c2bd4c0a29b28a26bc3"
-    sha256 cellar: :any, x86_64_linux:      "fe3be447846c177bec22040ffd29a65ef1c687cbc5af5daf28ea824407310dc6"
+    manifest_sha256 "bea671e0d4dad69be4ba9ef06db5c5d958d157bd6e482e0b080ec776df8594d5"
+    sha256 cellar: :any, arm64_golden_gate: "0949943f293b537e0b0b33218478f21f31d9cb4170f652f7c87cc43b39091246"
+    sha256 cellar: :any, arm64_tahoe:       "6074418a921ecef7fe37e31b0f79f8fcfeaf8fd45363ff21ac01abfe5420c521"
+    sha256 cellar: :any, arm64_sequoia:     "940afa82e435de273d29b482e458b31d24fe5b7a808ba50d4a63c2d57cf656ae"
+    sha256 cellar: :any, arm64_linux:       "52054ca591b4534bb03e14f9d45dcf72158bb6cafbee8b580dd858d1dea6daff"
+    sha256 cellar: :any, x86_64_linux:      "3bec201869340f7c993a2fef7a106e4097af8c93a66964f7552670fd33084a8a"
   end
 
   # `pkgconf` and `rust` are for bcrypt
