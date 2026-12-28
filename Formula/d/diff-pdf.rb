@@ -1,10 +1,9 @@
 class DiffPdf < Formula
   desc "Visually compare two PDF files"
   homepage "https://vslavik.github.io/diff-pdf/"
-  url "https://github.com/vslavik/diff-pdf/releases/download/v0.5.3/diff-pdf-0.5.3.tar.gz"
-  sha256 "dc4004fe1199eebf381b5e0f2a60b6b59ff73434730e4f0aae1e0d02fa171b98"
+  url "https://github.com/vslavik/diff-pdf/releases/download/v0.6.0/diff-pdf-0.6.0.tar.gz"
+  sha256 "a4e74e45bbf810951a2a7a7eeb853241e12f6c4a16945d55d216a869426900da"
   license "GPL-2.0-or-later"
-  revision 2
 
   # Releases are created as GitHub pre-releases and promoted later
   livecheck do
