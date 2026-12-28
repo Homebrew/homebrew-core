@@ -1,8 +1,8 @@
 class Yaz < Formula
   desc "Toolkit for Z39.50/SRW/SRU clients/servers"
   homepage "https://www.indexdata.com/resources/software/yaz/"
-  url "https://ftp.indexdata.com/pub/yaz/yaz-5.39.0.tar.gz"
-  sha256 "d87cc0e44d1bdbecc7c21105cc566a8477655a5eeeff79cbf58302c2d8c9426f"
+  url "https://ftp.indexdata.com/pub/yaz/yaz-5.39.1.tar.gz"
+  sha256 "f6d4a426caa02bb35a4fc5ecda3890f9d1fc70c58dc777446ef2353387fe49e4"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -42,7 +42,7 @@ class Yaz < Formula
   uses_from_macos "libxslt"
 
   on_linux do
-    depends_on "readline" # Possible opportunistic linkage. TODO: Check if this can be removed.
+    depends_on "readline"
   end
 
   deny_network_access!
