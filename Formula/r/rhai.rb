@@ -1,19 +1,18 @@
 class Rhai < Formula
   desc "Embedded scripting language for Rust"
   homepage "https://rhai.rs/"
-  url "https://static.crates.io/crates/rhai/rhai-1.27.0.crate"
-  sha256 "c3925b784c0bee6542637e425ed7511a63257bf11b7ecf51ffd845e2d24d9163"
+  url "https://static.crates.io/crates/rhai/rhai-1.28.0.crate"
+  sha256 "3aa4688994398e7e4728b71be5b0f419b0e98c44fcf62316968268047cc8156d"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/rhaiscript/rhai.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "1c1ea6e11a5c5f44b8912734eb2706dd79c4eea8871e67eb60dc86a85d07ec1e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1abe4b3a611f6bd5dc408739b0e71d13263f3f7b1327e4e8a4f54b7da59c8a0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "337684035438f1c490b7ac949ba0644676dad3da2bf91873087bce302beea1cb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72f34da687a7bb61775dc4376e89e6e1813e9218688d9b942d06a758314e6788"
-    sha256 cellar: :any,                 arm64_linux:       "7b8df198f6dab96c331bbbf021e9a74be8d4829d4560fbe906f23736a85fb422"
-    sha256 cellar: :any,                 x86_64_linux:      "0013ac592d128ecac47ab28ddcb46414d0240f8aa180fb8e41accb3c02553598"
+    manifest_sha256 "65f8477259f70965c8e52c61d348dd1f829e24796a271270bb1083275359036a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f31a4556434756806c03dac450e39cdadd5fdc5eb1484a5d6f0e01ffe546fd5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "07f7f06ca37280c021c174bb3ede452912df21cb5b0f2ca469015ba116572902"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4aae2bc6084beb135ba915664b5bbb85de89b68b4be054ed7ee35d7e293fd450"
+    sha256 cellar: :any,                 arm64_linux:       "52b5fbeccb3c115a67085f8a1cbf06584a00fa90fa4955581b08d284f7b37d8f"
+    sha256 cellar: :any,                 x86_64_linux:      "7c11f1e4dda2ad87f100b287c9e32d9e5c447413cb1a75d351639fcc5752c6a6"
   end
 
   depends_on "rust" => :build
