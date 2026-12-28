@@ -1,8 +1,8 @@
 class Arping < Formula
   desc "Utility to check whether MAC addresses are already taken on a LAN"
   homepage "https://github.com/ThomasHabets/arping"
-  url "https://github.com/ThomasHabets/arping/archive/refs/tags/arping-2.29.tar.gz"
-  sha256 "387955d6ba8eedcf242bb3784bebf8e40fad39703117e21e02cec12820990a5c"
+  url "https://github.com/ThomasHabets/arping/archive/refs/tags/arping-2.30.tar.gz"
+  sha256 "b231d82ae6b8fb6f518621d8e0f34e66f1810784ddd0e354a1a05de76b21f32d"
   license "GPL-2.0-or-later"
 
   bottle do
