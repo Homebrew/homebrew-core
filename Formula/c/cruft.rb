@@ -9,12 +9,12 @@ class Cruft < Formula
   head "https://github.com/cruft/cruft.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bc7fa05e30fc5248e7a7b9aff160025194c703e975a83edcace2a468586150c0"
-    sha256 cellar: :any, arm64_golden_gate: "9a191f8bc568b4650903c106808cc5d21db9e430b7d2a907a551851846e05242"
-    sha256 cellar: :any, arm64_tahoe:       "5f2571b5d4a8d137056e0f2afd4010aac6210a19989a13acbfea5e64e3f543d2"
-    sha256 cellar: :any, arm64_sequoia:     "f76451d0ed87d8002ef8ff764a943959c04e59b66d4ca9341863480ad3a2967b"
-    sha256 cellar: :any, arm64_linux:       "1f314f0adbfab89bce64a6a841065922d532612dad2c4ef0c53d46315d355583"
-    sha256 cellar: :any, x86_64_linux:      "92f31d4089692c60ffe3c656b11e6fd76d4c37f3458c946b678310b5491283c1"
+    manifest_sha256 "aecff7e33414313c1ab24c46f2f11113783b7c060484e7503be8c48db496a70b"
+    sha256 cellar: :any, arm64_golden_gate: "9f249c6d302d741f09a889f1a0575f769f60cdd162b4c211c05bcdea17a93dd2"
+    sha256 cellar: :any, arm64_tahoe:       "4be7228417910b4f011c45a50fd92c7e29424d8c4dd612f2f75cc55a83b66449"
+    sha256 cellar: :any, arm64_sequoia:     "00de3e9ccd45446d3edc47b5a45c3594e7f1c815731d91c2a9cd6a0b62ad2dd6"
+    sha256 cellar: :any, arm64_linux:       "2198c0caddcd2f73ebd28a75c5b3c6d527d57a8cd6e7bdf367c8d851411d9dd2"
+    sha256 cellar: :any, x86_64_linux:      "88062c803fb0036d5b0717b844d401601f93fe7ecd4e84edb794532205da048e"
   end
 
   depends_on "certifi" => :no_linkage
