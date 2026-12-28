@@ -6,6 +6,7 @@ class Macvim < Formula
   version "9.2.1252"
   sha256 "af1467e2d4c360bb8934815ac31259918f25f32b4787aaf9955443f14dc58bbd"
   license "Vim"
+  revision 1
   head "https://github.com/macvim-dev/macvim.git", branch: "master"
 
   # The stable Git tags use a `release-123` format and it's necessary to check
@@ -52,6 +53,13 @@ class Macvim < Formula
     # We don't want the deployment target to include the minor version on Big Sur and newer.
     # https://github.com/Homebrew/homebrew-core/issues/111693
     ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version
+
+    # Backport the `configure` fix for detecting libsodium 1.0.23. The upstream commit
+    # isn't used as a patch because it also changes the version that MacVim reports.
+    # https://github.com/vim/vim/commit/95c7a7e8ba2ce2133f7c7ed0345e38eb2cd809ed
+    if build.stable?
+      inreplace "src/auto/configure", 'printf("%d", sodium_init());', "return sodium_init() == -1 ? 1 : 0;"
+    end
 
     system "./configure", "--with-features=huge",
                           "--enable-multibyte",
