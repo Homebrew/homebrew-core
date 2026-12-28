@@ -7,15 +7,12 @@ class Lychee < Formula
   head "https://github.com/lycheeverse/lychee.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ec98c2fcd88558bdd9b16e63bff4e0804880fc1014a218dfb8444670be87e912"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d1557a4b78c08a9c1873cfafc89e8eb93bd65717adb15461cf87b068b7357420"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8128df40ab0e154013827ac8b157d319f4dbe848a6413888f69ca08306e8e753"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "22d012cc8ad34dd603d9a65b2e4b06820bcd241368ab1c58f3e7d1523221a22f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "678784041262bf50259e1e115702226f43fc9e848706cdf77ca80492e8100e34"
-    sha256 cellar: :any_skip_relocation, sonoma:            "8dedc67ad89a74da8142eb1a17c8011fbb1d409aab891e253ec1551b1834fd23"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b6d69c7053d9aa12044829fca11747afaee2bcbee83344357851f715504bd82f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a2384d234e01ecef101eefa3485dcf88f5b33d1796a8638e5d3fcc38afcca6f1"
+    manifest_sha256 "4c96f2b2d6a64e8010a7c24fe341b472f891fa87620a46a2f14cb98e7df20158"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e6c5b7088d9b0d6d47d0e57c1f1b03af54399e781772f7d5917aaa472297164"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5d9320c4e049d94db82b4737cc7d1b40f015567b9b0ab05e0e4d898a400cbe2f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4336b80e6ce7e153a4a4a02eaf604a5c1850d417fe52a226e3192bce30cccc41"
+    sha256 cellar: :any,                 arm64_linux:       "047ca3560b61000bed6c2af3a914e7c347ca590c6c5aecb6a17fb0305826bc9f"
+    sha256 cellar: :any,                 x86_64_linux:      "aa90c3d638f9f1027e7a9b742fe691f3ff8fec136d2c1d061feb5ed14bc8ddf6"
   end
 
   depends_on "pkgconf" => :build
