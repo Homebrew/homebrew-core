@@ -1,8 +1,8 @@
 class GoenvAT2 < Formula
   desc "Go version management"
   homepage "https://github.com/go-nv/goenv"
-  url "https://github.com/go-nv/goenv/archive/refs/tags/2.2.49.tar.gz"
-  sha256 "0a0f05086d066e1054d02ac35bd497c94a0274753d0810259d7b7cab413a3221"
+  url "https://github.com/go-nv/goenv/archive/refs/tags/2.2.50.tar.gz"
+  sha256 "8eef1d95bcc4f15f88058fa12c677caf26d0477353526191b761fe151ae54679"
   license "MIT"
 
   livecheck do
