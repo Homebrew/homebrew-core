@@ -30,9 +30,9 @@ class Qtwayland < Formula
   depends_on "ninja" => :build
   depends_on "vulkan-headers" => :build
 
+  depends_on "libglvnd"
   depends_on "libxkbcommon"
   depends_on :linux
-  depends_on "mesa"
   depends_on "qtbase"
   depends_on "qtdeclarative"
   depends_on "qtsvg"
