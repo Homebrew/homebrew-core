@@ -18,10 +18,6 @@ class Anchor < Formula
   depends_on "node" => :test
   depends_on "rust"
 
-  on_linux do
-    depends_on "systemd" # for `libudev`
-  end
-
   allow_network_access! :test
 
   def anchor_workspace_toml

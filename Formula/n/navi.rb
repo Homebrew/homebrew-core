@@ -20,10 +20,6 @@ class Navi < Formula
   depends_on "rust" => :build
   depends_on "fzf"
 
-  on_linux do
-    depends_on "zlib-ng-compat"
-  end
-
   deny_network_access!
 
   def fetch

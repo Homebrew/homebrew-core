@@ -22,7 +22,6 @@ class SequoiaSq < Formula
   depends_on "openssl@4"
 
   uses_from_macos "llvm" => :build
-  uses_from_macos "bzip2"
   uses_from_macos "sqlite"
 
   conflicts_with "sq", "squirrel-lang", because: "both install `sq` binaries"
