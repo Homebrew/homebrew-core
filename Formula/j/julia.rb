@@ -2,10 +2,9 @@ class Julia < Formula
   desc "Fast, Dynamic Programming Language"
   homepage "https://julialang.org/"
   # Use the `-full` tarball to avoid having to download during the build.
-  url "https://github.com/JuliaLang/julia/releases/download/v1.13.5/julia-1.13.5-full.tar.gz"
-  sha256 "bb3b574b1641c2889600863ee0182c31d2888eec27901471725090f08b1fd98e"
+  url "https://github.com/JuliaLang/julia/releases/download/v1.13.6/julia-1.13.6-full.tar.gz"
+  sha256 "19e3f584f0f4f5c35bd1af0d72cfbe6b32a015a9def582d777e0ee1379ad33a7"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0", "BSL-1.0"]
-  revision 1
   compatibility_version 1
   head "https://github.com/JuliaLang/julia.git", branch: "master"
 
