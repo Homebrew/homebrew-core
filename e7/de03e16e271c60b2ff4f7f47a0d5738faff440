@@ -1,0 +1,17 @@
+Formula/h/haskell-language-server.rb
+  h_9df9c32c3f321d 7
+  h_9df9c32c3f321d 39-45
+Patches/haskell-language-server/ghc-9.14.2.patch
+  h_9df9c32c3f321d 1-529
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e7de03e16e271c60b2ff4f7f47a0d5738faff440",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}

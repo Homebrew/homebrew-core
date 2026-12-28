@@ -1,0 +1,14 @@
+Formula/a/agda.rb
+  h_9df9c32c3f321d 7,33,41,46,50-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cf7436322c0a4caa630789a1c26db797a7819a1e",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
