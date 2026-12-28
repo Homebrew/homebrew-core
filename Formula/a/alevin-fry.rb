@@ -6,12 +6,12 @@ class AlevinFry < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "dcc34d935d54b22de99ef36540598b0c5ff2600cc2ebd4ea9c787d49a1e30391"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bdd125d9e4fdbdd07da62dd1f4b260dd8bb8c8437ef24cc17c40871e92c5875b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a4aa678a08d76b5832982cafb5206132786eb90c64f9cf2b1b4a01c42bac8fd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d730479bd86f3bf944a218f98b043cc7830fa4b8d34f9f1e6c44eda378cf997"
-    sha256 cellar: :any,                 arm64_linux:       "abdcd17bc8b75fdc94a302ffb4b78ea1341871c4a1aa8e5a82d70049cc16d621"
-    sha256 cellar: :any,                 x86_64_linux:      "eacff331fd05658c864c067597e634d94b09775c05523f41d776cce6eeb21c83"
+    manifest_sha256 "82b6c5823fcd6c491e1b66afc6498deac5b14758257841f90fcf477fb0202871"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "caa8908decaa0ed0be10694f65987e626378866fa2329fa9fb4e616e1cedc2db"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "532227f34eefefceebc50b9e1efee1872134effe6a78ab673d7991f9db513687"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d26c5a9e40b46cd14571d1ed574e2e27d0e55557b91c4b8b45ca6b4876a9a63b"
+    sha256 cellar: :any,                 arm64_linux:       "70f95f9b03a71087d0bd9ec29cef3a22f405ca03d01a54a19cf89505fb5c2cda"
+    sha256 cellar: :any,                 x86_64_linux:      "452986d7ba38afa23c9c4cb174a9580dc61190fc66a49c02bde4328c04122ec7"
   end
 
   depends_on "cmake" => :build
