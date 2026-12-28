@@ -1,8 +1,8 @@
 class AlevinFry < Formula
   desc "Efficient and flexible tool for processing single-cell sequencing data"
   homepage "https://github.com/COMBINE-lab/alevin-fry"
-  url "https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "7f1f4a6c9b4d8093c2bc6f7c499a75ef67916f4601b76d140cc5eed79830db69"
+  url "https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.21.1.tar.gz"
+  sha256 "3d525126322837d8e26ff377521e4eccc146fb441e9e847f516caddbf47a138f"
   license "BSD-3-Clause"
 
   bottle do
