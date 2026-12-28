@@ -1,8 +1,8 @@
 class LanOrangutan < Formula
   desc "Self-hosted network scanner and device inventory with a web dashboard"
   homepage "https://github.com/291-Group/LAN-Orangutan"
-  url "https://github.com/291-Group/LAN-Orangutan/archive/refs/tags/v4.0.0.tar.gz"
-  sha256 "cf6a2ab8fe1363f08d153f32acbcf25b6addb1f2fa16888cab686a4c5fd09bc5"
+  url "https://github.com/291-Group/LAN-Orangutan/archive/refs/tags/v4.0.1.tar.gz"
+  sha256 "b778e476c463217ef95fbf0049b8ac6769dbc942af6e8844aa5737d2b3a0be54"
   license "MIT"
 
   bottle do
