@@ -7,9 +7,9 @@ class Fcft < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "706c2f507d812ea0342f71b439ec5b03a0b22f90cd79f1b2ad12363d5c7ff14f"
-    sha256 cellar: :any, arm64_linux:  "52c80297433001f291d71f424c62f5dd2f8ef2e03a5e7e2b29d76d6c89adb36e"
-    sha256 cellar: :any, x86_64_linux: "becc89d389e00085a6de31d67dac87f434eaba0d082660fcdb34e8f3d1174ee4"
+    manifest_sha256 "a8224516d890e64cb24a7f82a44278298b9cd95953b05aba78b34ebf7f9b88b0"
+    sha256 cellar: :any, arm64_linux:  "f3883850c1c0121bc3b07e632354000a4df77d760613e27b2295a26be771dcb0"
+    sha256 cellar: :any, x86_64_linux: "15dbc1e7af576d85327c43bbf0acd6b9cbabc7c7f73602ea03ceed07517b17a3"
   end
 
   depends_on "meson" => :build
