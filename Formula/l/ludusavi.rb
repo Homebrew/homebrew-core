@@ -17,8 +17,6 @@ class Ludusavi < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  uses_from_macos "bzip2"
-
   on_linux do
     depends_on "glib"
     depends_on "gtk+3"
