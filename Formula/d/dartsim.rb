@@ -38,7 +38,7 @@ class Dartsim < Formula
   uses_from_macos "python" => :build
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
   end
 
   # Keep DART's bundled ImGui compatibility patches without downloading during CMake.
