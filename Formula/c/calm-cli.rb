@@ -1,8 +1,8 @@
 class CalmCli < Formula
   desc "CLI allows you to interact with the Common Architecture Language Model (CALM)"
   homepage "https://github.com/finos/architecture-as-code/tree/main/cli"
-  url "https://registry.npmjs.org/@finos/calm-cli/-/calm-cli-1.77.2.tgz"
-  sha256 "5608f4870f1f39794ed38af946fb59224766b3673986022de60021ac6c1fa3a6"
+  url "https://registry.npmjs.org/@finos/calm-cli/-/calm-cli-1.78.0.tgz"
+  sha256 "0e483bfd0cb824c0116bb7a7b5c9325e384d19386339989764604d2fde836ab2"
   license "Apache-2.0"
 
   bottle do
