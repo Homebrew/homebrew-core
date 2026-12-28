@@ -1,8 +1,8 @@
 class Libsvgtiny < Formula
   desc "Implementation of SVG Tiny"
   homepage "https://www.netsurf-browser.org/projects/libsvgtiny/"
-  url "https://download.netsurf-browser.org/libs/releases/libsvgtiny-0.1.8-src.tar.gz"
-  sha256 "c357227f02e83fb2a76b12b901191a082229db1f007362e8f31c754510c2a01c"
+  url "https://download.netsurf-browser.org/libs/releases/libsvgtiny-0.1.9-src.tar.gz"
+  sha256 "0d2ccaed79d65c7eb593f5f11ea905ccb765510b3dfbcba4cfe78152b5f813e6"
   license "MIT"
 
   livecheck do
