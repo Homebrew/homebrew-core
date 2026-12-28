@@ -1,20 +1,18 @@
 class Medusa < Formula
   desc "Solidity smart contract fuzzer powered by go-ethereum"
   homepage "https://secure-contracts.com/program-analysis/medusa/docs/src/"
-  url "https://github.com/crytic/medusa/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "075c080a52cd27f3efae4146ac2e1bb38c8acf7a58891dacef610d29e91d93be"
+  url "https://github.com/crytic/medusa/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "bd3d9245b66c49829442a34ea439c90b4f88523bcbc3de96da24c27048895147"
   license "AGPL-3.0-only"
   head "https://github.com/crytic/medusa.git", branch: "master"
 
   bottle do
-    manifest_sha256 "965a2a47631fd0e245e639e6725cb912dbe6605c9f831fb4d94d51e979ea0799"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92ba04b222523c6a42263e67dec07116cb72315fa1f0e0759227b6f2071386a2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "171577dd8a1423ffcb8e8322e3f6ff7372f06aadb500e5fa947e01856c046df6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e74b21070cf3a32810e5729a12625eb5aaeb308b56fe40157a5d4b2ec3de1053"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "90b9bf4570c49a9860f61627fca1ec1fd9500469df3cb049a7e8fd45f6337ae0"
-    sha256 cellar: :any_skip_relocation, sonoma:            "4475b58792b0a2cb28549b69cc11fa8b6cebb19e14fadb06f240053a310f771a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "65f2808967ea59f2651dbfd5315ca052d004b18989a46c5a96dd4483e58e7503"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "602048de2af9385120c31cc1846b48c56c88f3236b12dca86ff389ebb04961d3"
+    manifest_sha256 "848690d1fe7e4c52607aab99170e3714904d8496489ad641485b3f6961723c28"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3af9c5d9f2094b9ee5fad0d11e0027c131d2259e40821ea3409b8b0bfefff9c7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e2e1f4ca1bc5b20c610b7be874795779b32b9fd1e351a954c5ce801525dd0b2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "90d214202fa7865d805f3d89224f40ebe88c85b688e809a690c9ae91d9e5672b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9965db743a67cd0cf00c9320bb8075228125d95e707360e9db00282ac2738b58"
+    sha256 cellar: :any,                 x86_64_linux:      "1c0f86fd917030a76ad2c8c8344bcc1ee21e068a65a58393f92946e69fcbc304"
   end
 
   depends_on "go" => :build
