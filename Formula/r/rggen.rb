@@ -2,6 +2,7 @@ class Rggen < Formula
   desc "Code generation tool for control and status registers"
   homepage "https://rggen.github.io/rggen-webui/"
   license "MIT"
+  revision 1
 
   stable do
     # Using gem as repo does not have Gemfile.lock and needs git checkout due to `git ls-files`
