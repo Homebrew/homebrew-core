@@ -1,8 +1,8 @@
 class Libparserutils < Formula
   desc "Library for building efficient parsers"
   homepage "https://www.netsurf-browser.org/projects/libparserutils/"
-  url "https://download.netsurf-browser.org/libs/releases/libparserutils-0.2.5-src.tar.gz"
-  sha256 "317ed5c718f17927b5721974bae5de32c3fd6d055db131ad31b4312a032ed139"
+  url "https://download.netsurf-browser.org/libs/releases/libparserutils-0.2.6-src.tar.gz"
+  sha256 "8882a893ed9c330e9c50fc9506b0acd79c261cde30a0a060f26643c5505e83da"
   license "MIT"
   compatibility_version 1
   head "git://git.netsurf-browser.org/libparserutils.git", branch: "master"
@@ -13,16 +13,12 @@ class Libparserutils < Formula
   end
 
   bottle do
-    manifest_sha256 "9f6af292461e71d6857e1144aeda14fdef5e9421ecb6931a10cb99c875855c84"
-    sha256 cellar: :any,                 arm64_golden_gate: "b73523be106c5dcab6cf602d5a163a16776ee47ba36a944dead58a6b05180a4a"
-    sha256 cellar: :any,                 arm64_tahoe:       "f611219c6ad2fa78766ef8c18c4518dedb5f4c271266107cdac37b35100e8a48"
-    sha256 cellar: :any,                 arm64_sequoia:     "e35b156576ddb9a5048e030e4bade56807a40b535d424c2d80fdbd9a322b761b"
-    sha256 cellar: :any,                 arm64_sonoma:      "05df8ce204b79a682be32434c7e6a6e917cff35e1960ee23de39984722878f24"
-    sha256 cellar: :any,                 arm64_ventura:     "6399bff8eeb1132f74e99f92c4795152ad7cc247039e90e7b56bcee7789506ca"
-    sha256 cellar: :any,                 sonoma:            "24f00f6da2bc5e10f716aee6e32847f42dcacd22babda850c2cd654c05181c7f"
-    sha256 cellar: :any,                 ventura:           "03f0248e3f07e65085701e82621d7a12807560f60a040111c07d867b14d1ddd3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "32ad8bbb44e2b6f06027e1117d02dced9c41c8961bc1a40aeefa8dd7c778a486"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1f36934cb62bb14686eb7383c94055e3e965295aad1c1338357940527eab90e3"
+    manifest_sha256 "df721334718757b157a3978cf2efc01cd9e7f41075626d0abf13ef5a817cc894"
+    sha256 cellar: :any, arm64_golden_gate: "fca446e4cab16e7443a3b633f223052c48230b1e0559986133e3f8bae0a27627"
+    sha256 cellar: :any, arm64_tahoe:       "6e89c846e56199fe8f1d8360cb7ad73455e290655702d648efdf03117e54f662"
+    sha256 cellar: :any, arm64_sequoia:     "9220c7a1fbc99fceab4983d6b6f9e800c3bef6d7e7574b108bc6ede497146f5c"
+    sha256 cellar: :any, arm64_linux:       "98514429973852990f50ddcaa0ddfcf87ea660460aadf974b70f2db87d8ac94e"
+    sha256 cellar: :any, x86_64_linux:      "26ffff51607584993c06f149a5b9357df91db2bdefe2cf1c7f4cc24e4394c5d9"
   end
 
   depends_on "netsurf-buildsystem" => :build
