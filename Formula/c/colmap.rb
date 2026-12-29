@@ -42,7 +42,7 @@ class Colmap < Formula
   end
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
   end
 
   # TODO: Restore the poselib dependency when a release includes the required solvers.
