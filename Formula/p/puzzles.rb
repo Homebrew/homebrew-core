@@ -2,8 +2,9 @@ class Puzzles < Formula
   desc "Collection of one-player puzzle games"
   homepage "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
   # Extract https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles.tar.gz to get the version number
-  url "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-20261129.8291b01.tar.gz"
-  sha256 "6692bd2f089c92a7fa912c5c6de32a595d20eafe422cc130f027c0349192b7e1"
+  url "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-20261229.0cc7c85.tar.gz"
+  version "20261229.0cc7c85"
+  sha256 "1ea99e7404dde7de8261f8532f1af53233946b8d06deed25a6bfbef42b1448a8"
   license "MIT"
   head "https://git.tartarus.org/simon/puzzles.git", branch: "main"
 
