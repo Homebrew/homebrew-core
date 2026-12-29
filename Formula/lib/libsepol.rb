@@ -1,8 +1,8 @@
 class Libsepol < Formula
   desc "SELinux binary policy manipulation library"
   homepage "https://github.com/SELinuxProject/selinux"
-  url "https://github.com/SELinuxProject/selinux/releases/download/v3.12.1/libsepol-3.12.1.tar.gz"
-  sha256 "cbbbf484ae5f1f8c7ece2b044bf0122e9502684eb4a061f52a8ca2b49e402e63"
+  url "https://github.com/SELinuxProject/selinux/releases/download/v3.12.2/libsepol-3.12.2.tar.gz"
+  sha256 "42c93c36dec41acd72061b4fe39671076e4388378af2ec50017065e9fefdfbce"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
