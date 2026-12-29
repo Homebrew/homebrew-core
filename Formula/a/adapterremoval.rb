@@ -12,8 +12,8 @@ class Adapterremoval < Formula
     sha256 cellar: :any, arm64_sequoia:     "5c00a2d2b507a17d9d569eb247a2dfdef49b5c3ac3b073f920c23abaaf05ea34"
     sha256 cellar: :any, arm64_sonoma:      "0808fd52d51e7b1ef9664120fbdf203f7910de67279b1c7c45e50c4a49e0aa2d"
     sha256 cellar: :any, sonoma:            "06ca0d1c4b56b3a8f5ee607926a151e261f0e92bb77265640bb5bf4e8fec5d1b"
-    sha256               arm64_linux:       "c9d06e27db10962db51126eddcd4254d40181564f6cda562cf1196ac4f6a881f"
-    sha256               x86_64_linux:      "9457322cda074f23c4965f72e6f3d51ab42767c47df8fa35d4bdf62b2de955df"
+    sha256 cellar: :any, arm64_linux:       "c9d06e27db10962db51126eddcd4254d40181564f6cda562cf1196ac4f6a881f"
+    sha256 cellar: :any, x86_64_linux:      "9457322cda074f23c4965f72e6f3d51ab42767c47df8fa35d4bdf62b2de955df"
   end
 
   depends_on "meson" => :build
