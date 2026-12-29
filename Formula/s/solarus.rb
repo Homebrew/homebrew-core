@@ -13,13 +13,13 @@ class Solarus < Formula
   end
 
   bottle do
-    manifest_sha256 "8a88ed07d55ac35c0b8f209973b2b1f8a967b7997c4542e79f3fa5a151053189"
-    sha256               arm64_golden_gate: "e12c6b7fee97bb3cf9d461cff5b8640d4ff2f5fca027730b01a78f1dbae232cc"
-    sha256               arm64_tahoe:       "1e8bd6f576c087d18c85dcd04a55423fa95d3dfa846b6d9311331b05f09d2983"
-    sha256               arm64_sequoia:     "599a192269446b6ce0e392b90ff05017d8fb0a403e0fc9ce0f09075e29d25007"
-    sha256               arm64_sonoma:      "904bd50a929085bdb11ebfcd7cb805a9f43be43cfb8875107b75925989943c69"
-    sha256               arm64_linux:       "c4badd41b0328f4737f7e20fc3c74f946d58e8d663301f40956c60c57e29c89c"
-    sha256 cellar: :any, x86_64_linux:      "94e23528ca5a411cdeb47695c23b74b1db8a9b39def7c3a5b1f47b3dc3982d60"
+    rebuild 1
+    manifest_sha256 "1c817bfafd0f529f629165a6032b4c8f591bca60931d38924e5fa12291076de6"
+    sha256               arm64_golden_gate: "c06930813bffb2f5bc7b0c1042ac73b4a6fea2258345e659fa06494040812a83"
+    sha256               arm64_tahoe:       "bc24b44e0d524bb44681802ba84aee1998a72d8b61a3a7093329fd7e4234ca34"
+    sha256               arm64_sequoia:     "9bee1edfb8a5fe088764b87f3b2ee9760d4b176109935b3dff11edbd65b9049d"
+    sha256               arm64_linux:       "ee5cbed56f02ffc39ebabb92d2bd813779116b7e81e45d225c6bac7a382b52b2"
+    sha256 cellar: :any, x86_64_linux:      "62240598cf5e7fbe8659ef4fdfcc3cf354f4c62524871384192c0016105f97f0"
   end
 
   depends_on "cmake" => :build
@@ -37,7 +37,7 @@ class Solarus < Formula
   depends_on "sdl2_ttf"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd" => :no_linkage # dlopen by glad
   end
 
   deny_network_access!
