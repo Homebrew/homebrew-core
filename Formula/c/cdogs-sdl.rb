@@ -23,16 +23,14 @@ class CdogsSdl < Formula
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
+  depends_on "enet"
   depends_on "sdl2-compat"
-  depends_on "sdl2_image"
   depends_on "sdl2_mixer"
 
-  uses_from_macos "python"
+  uses_from_macos "python" => :build
 
   on_linux do
-    depends_on "glib"
-    depends_on "gtk+3"
-    depends_on "mesa"
+    depends_on "libglvnd"
   end
 
   deny_network_access!
@@ -40,7 +38,7 @@ class CdogsSdl < Formula
   def install
     system "cmake", "-S", ".", "-B", "build",
                     "-DCDOGS_DATA_DIR=#{pkgshare}/",
-                    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+                    "-DUSE_SHARED_ENET=ON",
                     *std_cmake_args
     system "cmake", "--build", "build"
 
