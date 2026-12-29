@@ -1,8 +1,8 @@
 class Rakudo < Formula
   desc "Mature, production-ready implementation of the Raku language"
   homepage "https://rakudo.org"
-  url "https://github.com/rakudo/rakudo/releases/download/2026.11/rakudo-2026.11.tar.gz"
-  sha256 "02f71c340e943163de524ed4ea3c872143ca03a907a11326d54f2d150789ab43"
+  url "https://github.com/rakudo/rakudo/archive/refs/tags/2026.12.tar.gz"
+  sha256 "5799f2be8bea94cb1318bb3524a646d4b304bfe6a4a5d7902f30ee0709dba5da"
   license "Artistic-2.0"
 
   livecheck do
@@ -26,9 +26,26 @@ class Rakudo < Formula
 
   conflicts_with "rakudo-star"
 
+  resource "nqp-configure" do
+    url "https://github.com/Raku/nqp-configure/archive/566ca585735e9dc5abe0f0cf40e1f9912b69c693.tar.gz"
+    version "566ca585735e9dc5abe0f0cf40e1f9912b69c693"
+    sha256 "8c31ba59d1cec4799c48426934377771609dacd69f169268b40e29776f36c4fd"
+
+    livecheck do
+      url "https://api.github.com/repos/rakudo/rakudo/contents/3rdparty/nqp-configure?ref=#{LATEST_VERSION}"
+      strategy :json do |json|
+        json["sha"]
+      end
+    end
+  end
+
   deny_network_access!
 
   def install
+    resources.each do |r|
+      (buildpath/"3rdparty"/r.name).install r
+    end
+
     system "perl", "Configure.pl",
                    "--backends=moar",
                    "--prefix=#{prefix}",
