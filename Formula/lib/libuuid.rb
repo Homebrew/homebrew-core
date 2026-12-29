@@ -24,7 +24,7 @@ class Libuuid < Formula
 
   keg_only :shadowed_by_macos, "macOS provides libuuid in libSystem and the uuid.h header"
 
-  # TODO: conflicts_with "ossp-uuid", because: "both install `libuuid.a`"
+  conflicts_with "ossp-uuid", because: "both install `libuuid.a`"
 
   link_overwrite "include/uuid/uuid.h", "lib/libuuid.*", "lib/pkgconfig/uuid.pc", "share/man/man3/uuid*.3"
 
