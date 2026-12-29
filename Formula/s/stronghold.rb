@@ -7,6 +7,13 @@ class Stronghold < Formula
   sha256 "7b9e8c45464d27ebbeb42c75fa084e85c15e668de35e93025c64ee92b414a4cd"
   license "MIT"
 
+  bottle do
+    manifest_sha256 "6a06833177a2e3d9d7b83b69ee1efc29e3e7b2fe01894259ec6491de82765b9f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "66bd20c71cab2afb044ea3cd6e753490809bb0fd272e0c1709b1141b289b34de"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ce8c170d13c602fb557671e8a5bee521b2176d6876adfc9ac5719b5fd366684"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7db3019a7b04c28b9eb05677d5d90ad0b028df5b0c4f08e5f39fc86064db12f0"
+  end
+
   depends_on "rust" => :build # for uv_build > maturin
   depends_on :macos
   depends_on "python@3.15"
