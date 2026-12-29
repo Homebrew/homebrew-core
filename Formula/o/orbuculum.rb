@@ -20,8 +20,8 @@ class Orbuculum < Formula
     sha256 cellar: :any, arm64_ventura:     "c66bb8358fc5fd4e83f23da5748cfad5b57446783c4adce427e1c1d2c51b864e"
     sha256 cellar: :any, sonoma:            "188b4f0e858841b75414119a8c799da7c5fba2c3f83d584c4b94c1d6e0286d13"
     sha256 cellar: :any, ventura:           "cb18bac79798cffe77da5e4d05a14fcb1bc4f09fdda488d3f24eb482e740b33d"
-    sha256               arm64_linux:       "f08fbd65255af3b5ab905a393e2dbd29407f39caabd94c07ca2d07df556af439"
-    sha256               x86_64_linux:      "83fd1219323905730efd83508f2c67500ce83392b478b7b2a1f376a98addf3d5"
+    sha256 cellar: :any, arm64_linux:       "f08fbd65255af3b5ab905a393e2dbd29407f39caabd94c07ca2d07df556af439"
+    sha256 cellar: :any, x86_64_linux:      "83fd1219323905730efd83508f2c67500ce83392b478b7b2a1f376a98addf3d5"
   end
 
   depends_on "meson" => :build
