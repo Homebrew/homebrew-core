@@ -1,8 +1,8 @@
 class Libgr < Formula
   desc "GR framework: a graphics library for visualisation applications"
   homepage "https://gr-framework.org/"
-  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.30.tar.gz"
-  sha256 "1e9e6419ec4dbde543716f6ba9b13d711a22bc57ad8c6ae246fd2bcba7e18ebb"
+  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.31.tar.gz"
+  sha256 "98d04a6ae98798921685fa2dfe7c480d31d122df586de52a675f46d1c2d25ed5"
   license "MIT"
 
   bottle do
@@ -28,9 +28,9 @@ class Libgr < Formula
   depends_on "zeromq"
 
   on_linux do
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "libxt"
-    depends_on "mesa"
     depends_on "zlib-ng-compat"
   end
 
