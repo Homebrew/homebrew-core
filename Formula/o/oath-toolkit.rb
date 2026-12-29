@@ -5,6 +5,7 @@ class OathToolkit < Formula
   mirror "https://download-mirror.savannah.gnu.org/releases/oath-toolkit/oath-toolkit-2.6.16.tar.gz"
   sha256 "d43ec8f97e6eb1b43bc07e0a6ae62f355c52eb2d4433f3321d7631bfb457b8f7"
   license all_of: ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
+  revision 1
   compatibility_version 1
 
   livecheck do
