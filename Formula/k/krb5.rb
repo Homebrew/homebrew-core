@@ -25,7 +25,8 @@ class Krb5 < Formula
     "OpenVision",
     any_of: ["BSD-2-Clause", "GPL-2.0-or-later"],
   ]
-  compatibility_version 1
+  revision 1
+  compatibility_version 2
 
   livecheck do
     url :homepage
@@ -48,23 +49,23 @@ class Krb5 < Formula
   uses_from_macos "bison" => :build
 
   on_linux do
+    depends_on "pkgconf" => :build
+    depends_on "e2fsprogs"
     depends_on "keyutils"
   end
 
   deny_network_access!
 
   def install
-    cd "src" do
-      # OpenSSL 4.1 returns const pointers from X509_get_ext() and X509_get_subject_name().
-      inreplace "plugins/tls/k5tls/openssl.c" do |s|
-        s.sub! "    X509_EXTENSION *san_ext;", "    const X509_EXTENSION *san_ext;"
-        s.sub! "    X509_NAME *name;", "    const X509_NAME *name;"
-      end
+    args = %w[
+      --disable-nls
+      --disable-silent-rules
+      --without-system-verto
+    ]
+    args += %w[--with-system-et --with-system-ss] if OS.linux?
 
-      system "./configure", "--disable-nls",
-                            "--disable-silent-rules",
-                            "--without-system-verto",
-                            *std_configure_args
+    cd "src" do
+      system "./configure", *args, *std_configure_args
       system "make"
       system "make", "install"
     end
