@@ -3,8 +3,8 @@ class Checkov < Formula
 
   desc "Prevent cloud misconfigurations during build-time for IaC tools"
   homepage "https://www.checkov.io/"
-  url "https://files.pythonhosted.org/packages/10/9a/8179228691967788296c3c5a484d804b4584ab33982992fd576d3b03ad75/checkov-3.4.18.tar.gz"
-  sha256 "b19600ced73e9767d088ec9af895daa316df5e6c9e15fc64c7c85f9d926938bc"
+  url "https://files.pythonhosted.org/packages/c2/cf/2334d4e936bc62b039944f3d85acbe2f9d38f59dd556e6b2e4f3179afdad/checkov-3.4.20.tar.gz"
+  sha256 "f3dfad6688837fb79eefe670509ed46e8172f76024673b993a79a5278f87a599"
   license "Apache-2.0"
 
   livecheck do
@@ -12,12 +12,12 @@ class Checkov < Formula
   end
 
   bottle do
-    manifest_sha256 "8debb37f0fbd1509d40d9d08b8a40b9863165736bb9f77ea56a7c017710fdd4a"
-    sha256 cellar: :any, arm64_golden_gate: "1c303d80b796633496454da085e06d46cd2efb2a129d6d8776cf87dfba6e689b"
-    sha256 cellar: :any, arm64_tahoe:       "f8b7613ef91e0d299df547095ba42fd6ff3f715e431d8401f6f905f5e093a453"
-    sha256 cellar: :any, arm64_sequoia:     "ae3edf353bc4fdff9857409383abf8b868a3f4446b2709fc078d6aee1d765ecd"
-    sha256 cellar: :any, arm64_linux:       "bdefa51e0a521dcb3aaa04611568000b4f533e76ebe6409e46cd3c5b1fc99036"
-    sha256 cellar: :any, x86_64_linux:      "debc52562701df04f22e5a3fc88d7df2cb9a397a5b7210e496c0d53e8bef3fd4"
+    manifest_sha256 "a1dbdc6c325e8a8be8aa1cd98a0998fb3ae23ef023dc9863b314bcf9ed788b22"
+    sha256 cellar: :any, arm64_golden_gate: "0651a1eae1a26116cb8342f54601892178fffc4187fde8006b28b3e6c8196052"
+    sha256 cellar: :any, arm64_tahoe:       "7b86130718efe056b6d1b5cd48691a541f667e190706fd40b517596970d2f21d"
+    sha256 cellar: :any, arm64_sequoia:     "ddb3267dbbe9237a399c7e1c21be47076c10a5fafd1f58695745e5b76fd3e266"
+    sha256 cellar: :any, arm64_linux:       "17a5c1c65b4c476649d375da5bec4f023b28d1620b3f476d88cd5cfa7b0e7080"
+    sha256 cellar: :any, x86_64_linux:      "f23e55903b5e7bb9130b8619c852e5803c80c70e0d2239740c7fb2af1573b937"
   end
 
   depends_on "cmake" => :build # for igraph
@@ -367,8 +367,8 @@ class Checkov < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/45/5d/783e6da8ba6a5b944434423fd853e1eef4ab5bcd645dc8b14db6e2d45ec5/regex-2026.12.28.tar.gz"
-    sha256 "41f106140bdecc9b7bda70c0cfd6ea45e3295ce283e45ca1e4b80788836841cf"
+    url "https://files.pythonhosted.org/packages/be/04/1620d9acec2b464f5d717e317d08536d5066dc925f674cefeec1d537bc63/regex-2026.12.31.tar.gz"
+    sha256 "b6ff5c559a38a51b30680c00c267e80c79ab358ab81efb012ed6f58d4ae6e8a4"
   end
 
   resource "requests" do
