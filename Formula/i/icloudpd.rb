@@ -5,8 +5,8 @@ class Icloudpd < Formula
   homepage "https://github.com/icloud-photos-downloader/icloud_photos_downloader"
   # We use a git checkout as scripts/patch_version runs git commands to update SHA
   url "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git",
-      tag:      "v1.37.0",
-      revision: "3801d2676c32f8c173c92e64026a8ce4e97cb677"
+      tag:      "v1.37.1",
+      revision: "fe65bc4d62053e95157395453b33d0193de45e1f"
   license "MIT"
   head "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git", branch: "master"
 
