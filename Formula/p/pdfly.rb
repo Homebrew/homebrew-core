@@ -8,12 +8,12 @@ class Pdfly < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "2d3cba71256f4df115d29a9f48c623769de20b86f5504c6cf3fa1a06f963c847"
-    sha256 cellar: :any, arm64_golden_gate: "89e6e6aa25dfc220d6fae577a974049bca4a26e9b8818df29f961bbe3615eb65"
-    sha256 cellar: :any, arm64_tahoe:       "a602cb20e35319bf14a6e8acd92f4023f4e9a80c4984a3ac1cd8b2fc12b1c8ee"
-    sha256 cellar: :any, arm64_sequoia:     "0818467690aa5d945a38df437d1ecf6f456b80a00e49706d187dc0c21bc5cc00"
-    sha256 cellar: :any, arm64_linux:       "ce50cf49cfa2dc82c05b14d3d98501c3170ee2c1fd427094c64cb89d15f67107"
-    sha256 cellar: :any, x86_64_linux:      "d779f36bf83699e2eeb3c5cf3e20b64526f3d85f35d72f436d490ab4dabf5505"
+    manifest_sha256 "cd9681fc447a594b897344df88974f73fd1f9b452108eb6b8d462f98471489d0"
+    sha256 cellar: :any, arm64_golden_gate: "d7fa06ad535e042c541dd84fa7d6bfb253ea9967f1068c15ad819a477c0170b2"
+    sha256 cellar: :any, arm64_tahoe:       "d0e84756db7650fc4c4134411c1d3a769cab3a5a0672aa27f0f6689853593dff"
+    sha256 cellar: :any, arm64_sequoia:     "f8fa806dcaf0432b1c314965d48eb308540bbfef8306a925fb2f2e0b9cf748ef"
+    sha256 cellar: :any, arm64_linux:       "128632b92827df43a4c02698571ab1a157781374bd69a28d222e15d44eb8cb7b"
+    sha256 cellar: :any, x86_64_linux:      "e188327f5591a7c5e30ce6f17dd793ba007dcd65947144e09f9f34360a281a66"
   end
 
   # `pkgconf` and `rust` are for bcrypt
