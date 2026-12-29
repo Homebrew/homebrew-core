@@ -6,6 +6,7 @@ class Trinity < Formula
   url "https://github.com/trinityrnaseq/trinityrnaseq/releases/download/Trinity-v2.16.5/trinityrnaseq-v2.16.5.FULL.tar.gz"
   sha256 "a58b2f9a0c74f6a6b904e7eedbb1ab23302156782c7f54a319d67a5a1c234a5c"
   license "BSD-3-Clause"
+  head "https://github.com/trinityrnaseq/trinityrnaseq.git", branch: "master"
 
   livecheck do
     url :stable
@@ -14,13 +15,13 @@ class Trinity < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "c366ae79b1a3e3f8772d765f66e5a8cd9e836ef6079d9c349b7a26002e5ab301"
-    sha256 cellar: :any, arm64_golden_gate: "0b5cc6b730660fd1abe3250192f29d1861e785ba55e6bfa6d65b9f727184f30d"
-    sha256 cellar: :any, arm64_tahoe:       "f1e499e7ac852fb0dbb1410ac1633e3f6e3102ade371d263fc6cce5a2f3a6654"
-    sha256 cellar: :any, arm64_sequoia:     "88821fb150ad44f8c0685438e30c38f040d1509bfefb9402c0b4d5032f517f42"
-    sha256 cellar: :any, arm64_linux:       "1f894f3f2a6361fc1ebb2799267fe6057c128e59bc7739c957912ff102e04c2e"
-    sha256 cellar: :any, x86_64_linux:      "1bd782609fb602104660194063707040fd82c99c1ea4f41ab654e73f8a663a5f"
+    rebuild 2
+    manifest_sha256 "10dbbc1d006cbbe67b81b5b0c652f48134a989cb93f9c47c232b57f0c97e0bd8"
+    sha256 cellar: :any, arm64_golden_gate: "c6fb257b5627b97e7ef0d3b37db781df4dedda56695dc7a52b0b3f37ec588b63"
+    sha256 cellar: :any, arm64_tahoe:       "0621cfbce7952ed0b2c8d078ae166a72d5e6f58669987b253d3bada40b28d908"
+    sha256 cellar: :any, arm64_sequoia:     "942bde91f24d92ee09b7434fb3ab3aa4b91037ecdea9013d65212d00e74420a1"
+    sha256 cellar: :any, arm64_linux:       "59735c80578decbe694ecf21936bdb3c820bb102edab12c0c4c4129512006859"
+    sha256 cellar: :any, x86_64_linux:      "8f32b825ec7c3caeca9e72b2ebd2ecfd808f54a180aea651db511f43848bbc82"
   end
 
   depends_on "cmake" => :build
@@ -29,7 +30,7 @@ class Trinity < Formula
   depends_on "jellyfish"
   depends_on "numpy"
   depends_on "openjdk"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "salmon"
   depends_on "samtools"
   depends_on "trimmomatic"
