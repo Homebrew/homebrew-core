@@ -6,8 +6,8 @@ class Czg < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "2d498a387a1304d19df5ffdfe0dc2871eef01b6821550e6bc746b05a2c3d5c7d"
-    sha256 cellar: :any_skip_relocation, all: "8bcefc796ea2697f029cbbf4292d08021862b3d65f3b9bf6cc692b835ef436ed"
+    manifest_sha256 "b8c6293471d617d3bd4bf8ba834505bbebb462ac7a338ba2c9193a33ae347a07"
+    sha256 cellar: :any_skip_relocation, all: "fad763bfde4a54238b723d68f1e8175c1d8d802296d8a97791d191972e172d13"
   end
 
   depends_on "node"
