@@ -1,0 +1,529 @@
+diff --git a/cabal.project b/cabal.project
+index fd110195cc431f3e12c2a1190cd07d266f399672..d57976a466baeed9a448d27de2d3f2b6c989142b 100644
+--- a/cabal.project
++++ b/cabal.project
+@@ -6,7 +6,7 @@ packages:
+          ./hls-plugin-api
+          ./hls-test-utils
+ 
+-index-state: 2026-08-26T00:00:00Z
++index-state: 2026-12-14T00:00:00Z
+ 
+ tests: True
+ test-show-details: direct
+@@ -83,4 +83,4 @@ if impl(ghc >= 9.14)
+     time-compat:base,
+     time-compat:time,
+     uuid-types:template-haskell,
+-    websockets:containers,
++    websockets:containers
+diff --git a/ghcide/ghcide.cabal b/ghcide/ghcide.cabal
+index 60febd61feaf9f540b5049053691185bea0e8cf7..6ca80834107b8c213e9ed7ae63b4b03a2f1352b3 100644
+--- a/ghcide/ghcide.cabal
++++ b/ghcide/ghcide.cabal
+@@ -74,7 +74,7 @@ library
+     , Glob
+     , haddock-library              >=1.8      && <1.12
+     , hashable
+-    , hie-bios                     ^>= 0.21.0
++    , hie-bios
+     , hiedb                        ^>= 0.8.0.0
+     , hls-graph                    == 2.15.0.0
+     , hls-plugin-api               == 2.15.0.0
+@@ -153,6 +153,7 @@ library
+     Development.IDE.GHC.Compat.Env
+     Development.IDE.GHC.Compat.Error
+     Development.IDE.GHC.Compat.Iface
++    Development.IDE.GHC.Compat.Index
+     Development.IDE.GHC.Compat.Logger
+     Development.IDE.GHC.Compat.Outputable
+     Development.IDE.GHC.Compat.Parser
+diff --git a/ghcide/session-loader/Development/IDE/Session.hs b/ghcide/session-loader/Development/IDE/Session.hs
+index 34b968a08b6979ce9e2a5803b9f4121bd899f504..9f82a6237b523eda26bcce3c12fcd48b271707ae 100644
+--- a/ghcide/session-loader/Development/IDE/Session.hs
++++ b/ghcide/session-loader/Development/IDE/Session.hs
+@@ -113,6 +113,7 @@ import qualified Development.IDE.Session.Ghc         as Ghc
+ import qualified Development.IDE.Session.OrderedSet  as S
+ import qualified Focus
+ import qualified StmContainers.Map                   as STM
++import Development.IDE.GHC.Compat.Index (UnitIndexCache)
+ 
+ data Log
+   = LogSettingInitialDynFlags
+@@ -674,7 +675,7 @@ loadSessionWithOptions recorder SessionLoadingOptions{..} rootDir que = do
+ 
+   return $ do
+     clientConfig <- getClientConfigAction
+-    extras@ShakeExtras{ideNc, knownTargetsVar
++    extras@ShakeExtras{ideNc, ideUic, knownTargetsVar
+                       } <- getShakeExtras
+     let invalidateShakeCache = do
+             void $ incrementVersion sessionState
+@@ -703,6 +704,7 @@ loadSessionWithOptions recorder SessionLoadingOptions{..} rootDir que = do
+               , sessionPendingBarrier = pendingBarrier
+               , sessionClientConfig = clientConfig
+               , sessionSharedNameCache = ideNc
++              , sessionSharedUnitIndexCache = ideUic
+               , sessionLoadingOptions = newSessionLoadingOptions
+               }
+ 
+@@ -765,13 +767,14 @@ data SessionShake = SessionShake
+ 
+ -- | Read-only data that the initialisation logic needs access to.
+ data SessionEnv = SessionEnv
+-  { sessionLspContext      :: Maybe (LanguageContextEnv Config)
+-  , sessionRootDir         :: FilePath
+-  , sessionIdeOptions      :: IdeOptions
+-  , sessionPendingBarrier  :: TVar (Maybe Int)
+-  , sessionClientConfig    :: Config
+-  , sessionSharedNameCache :: NameCache
+-  , sessionLoadingOptions  :: SessionLoadingOptions
++  { sessionLspContext           :: Maybe (LanguageContextEnv Config)
++  , sessionRootDir              :: FilePath
++  , sessionIdeOptions           :: IdeOptions
++  , sessionPendingBarrier       :: TVar (Maybe Int)
++  , sessionClientConfig         :: Config
++  , sessionSharedNameCache      :: NameCache
++  , sessionSharedUnitIndexCache :: UnitIndexCache
++  , sessionLoadingOptions       :: SessionLoadingOptions
+   }
+ 
+ type SessionM = ReaderT SessionEnv IO
+@@ -1158,7 +1161,8 @@ cradleToOptsAndLibDir recorder loadConfig cradle file old_fps = do
+ emptyHscEnvM :: FilePath -> SessionM HscEnv
+ emptyHscEnvM libDir = do
+   nc <- asks sessionSharedNameCache
+-  liftIO $ Ghc.emptyHscEnv nc libDir
++  uic <- asks sessionSharedUnitIndexCache
++  liftIO $ Ghc.emptyHscEnv nc uic libDir
+ 
+ toFlagsMap :: TargetDetails -> [(NormalizedFilePath, (IdeResult HscEnvEq, DependencyInfo))]
+ toFlagsMap TargetDetails{..} =
+diff --git a/ghcide/session-loader/Development/IDE/Session/Ghc.hs b/ghcide/session-loader/Development/IDE/Session/Ghc.hs
+index d5b1146726bbe99402ab20413c02d0ea76fe7ace..64d20f54ab55c9f81ef4be3abfed3a83116c80f8 100644
+--- a/ghcide/session-loader/Development/IDE/Session/Ghc.hs
++++ b/ghcide/session-loader/Development/IDE/Session/Ghc.hs
+@@ -18,12 +18,14 @@ import qualified Data.Text                          as T
+ import           Development.IDE.Core.Shake         hiding (Log, knownTargets,
+                                                      withHieDb)
+ import qualified Development.IDE.GHC.Compat         as Compat
++
+ import           Development.IDE.GHC.Compat.CmdLine
+ import           Development.IDE.GHC.Compat.Core    hiding (Target, TargetFile,
+                                                      TargetModule, Var, Warning,
+                                                      getOptions)
+ import qualified Development.IDE.GHC.Compat.Core    as GHC
+ import           Development.IDE.GHC.Compat.Env     hiding (Logger)
++import           Development.IDE.GHC.Compat.Index
+ import           Development.IDE.GHC.Compat.Units   (UnitId)
+ import           Development.IDE.GHC.Util
+ import           Development.IDE.Types.Diagnostics
+@@ -31,7 +33,7 @@ import           Development.IDE.Types.HscEnvEq     (HscEnvEq, newHscEnvEq)
+ import           Development.IDE.Types.Location
+ import           GHC.ResponseFile
+ import qualified HIE.Bios.Cradle.Utils              as HieBios
+-import           HIE.Bios.Environment               hiding (getCacheDir)
++import           HIE.Bios.Environment
+ import           HIE.Bios.Types                     hiding (Log)
+ import           Ide.Logger                         (Pretty (pretty),
+                                                      Priority (Debug, Error, Info),
+@@ -58,7 +60,6 @@ import           GHC.Types.Error                    (errMsgDiagnostic,
+                                                      singleMessage)
+ import           GHC.Unit.State
+ 
+-
+ #if MIN_VERSION_ghc(9,13,0)
+ import           GHC.Driver.Make                    (checkHomeUnitsClosed)
+ #endif
+@@ -491,13 +492,13 @@ setNameCache nc hsc = hsc { hsc_NC = nc }
+ cacheDir :: String
+ cacheDir = "ghcide"
+ 
+-emptyHscEnv :: NameCache -> FilePath -> IO HscEnv
+-emptyHscEnv nc libDir = do
++emptyHscEnv :: NameCache -> UnitIndexCache -> FilePath -> IO HscEnv
++emptyHscEnv nc uic libDir = do
+     -- We call setSessionDynFlags so that the loader is initialised
+     -- We need to do this before we call initUnits.
+     env <- liftIO $ runGhc (Just libDir) $
+       getSessionDynFlags >>= setSessionDynFlags >> getSession
+-    pure $ setNameCache nc (hscSetFlags ((hsc_dflags env){useUnicode = True }) env)
++    pure $ setHscUIC uic (setNameCache nc (hscSetFlags ((hsc_dflags env){useUnicode = True }) env))
+ 
+ -- ----------------------------------------------------------------------------
+ -- Target Details
+diff --git a/ghcide/src/Development/IDE/Core/Shake.hs b/ghcide/src/Development/IDE/Core/Shake.hs
+index 3f63d9cdc70693c967e8734f603e4aeb16fdab7e..be83f29087bb2d8576a5db1d3ae9ad2dea58d694 100644
+--- a/ghcide/src/Development/IDE/Core/Shake.hs
++++ b/ghcide/src/Development/IDE/Core/Shake.hs
+@@ -149,6 +149,7 @@ import           Development.IDE.GHC.Compat             (NameCache,
+                                                          initNameCache,
+                                                          knownKeyNames)
+ #endif
++import qualified Development.IDE.GHC.Compat.Index       as Index
+ import           Development.IDE.GHC.Orphans            ()
+ import           Development.IDE.Graph                  hiding (ShakeValue,
+                                                          action)
+@@ -323,6 +324,7 @@ data ShakeExtras = ShakeExtras
+         -> IO [Key]
+         -> IO ()
+     ,ideNc :: NameCache
++    ,ideUic :: Index.UnitIndexCache
+     -- | A mapping of module name to known target (or candidate targets, if missing)
+     ,knownTargetsVar :: TVar (Hashed KnownTargets)
+     -- | A mapping of exported identifiers for local modules. Updated on kick
+@@ -710,6 +712,7 @@ shakeOpen recorder lspEnv defaultConfig idePlugins debouncer
+ #else
+     ideNc <- initNameCache 'r' knownKeyNames
+ #endif
++    ideUic <- Index.initUnitIndexCache
+     shakeExtras <- do
+         globals <- newTVarIO HMap.empty
+         state <- STM.newIO
+diff --git a/ghcide/src/Development/IDE/GHC/Compat/Core.hs b/ghcide/src/Development/IDE/GHC/Compat/Core.hs
+index 13e97a54e631f143fb241f5d553c6186e07e527e..fc1ce8954ffab735507e259608185292700ed7a4 100644
+--- a/ghcide/src/Development/IDE/GHC/Compat/Core.hs
++++ b/ghcide/src/Development/IDE/GHC/Compat/Core.hs
+@@ -743,8 +743,12 @@ makeSimpleDetails hsc_env =
+               (hsc_logger hsc_env)
+ 
+ mkIfaceTc :: HscEnv -> GHC.SafeHaskellMode -> ModDetails -> ModSummary -> Maybe CoreProgram -> TcGblEnv -> IO ModIface
+-mkIfaceTc hscEnv shm md _ms _mcp =
+-  GHC.mkIfaceTc hscEnv shm md _ms _mcp -- mcp::Maybe CoreProgram is only used in GHC >= 9.6
++mkIfaceTc hscEnv shm md ms mcp =
++#if MIN_VERSION_ghc(9, 14, 2)
++  GHC.mkIfaceTc hscEnv shm md ms mcp Nothing
++#else
++  GHC.mkIfaceTc hscEnv shm md ms mcp
++#endif
+ 
+ mkBootModDetailsTc :: HscEnv -> TcGblEnv -> IO ModDetails
+ mkBootModDetailsTc session = GHC.mkBootModDetailsTc
+diff --git a/ghcide/src/Development/IDE/GHC/Compat/Index.hs b/ghcide/src/Development/IDE/GHC/Compat/Index.hs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4247b80ea9e588ec1512fee34a6615a7df19d03c
+--- /dev/null
++++ b/ghcide/src/Development/IDE/GHC/Compat/Index.hs
+@@ -0,0 +1,36 @@
++{-# LANGUAGE CPP #-}
++module Development.IDE.GHC.Compat.Index
++    ( UnitIndexCache
++    , initUnitIndexCache
++    , hscUIC
++    , setHscUIC
++    )
++    where
++
++import           GHC.Driver.Env
++
++#if MIN_VERSION_ghc(9, 14, 2)
++import           Development.IDE.GHC.Compat.Core (UnitEnv (ue_uic))
++import           GHC.Unit.External.Index         (UnitIndexCache,
++                                                  initUnitIndexCache)
++#endif
++
++#if !MIN_VERSION_ghc(9, 14, 2)
++data UnitIndexCache = UnitIndexCache
++
++hscUIC :: HscEnv -> IO UnitIndexCache
++hscUIC _hsc_env = pure UnitIndexCache
++#endif
++
++setHscUIC :: UnitIndexCache -> HscEnv -> HscEnv
++setHscUIC _uic hsc_env =
++#if MIN_VERSION_ghc(9, 14, 2)
++    hsc_env { hsc_unit_env = (hsc_unit_env hsc_env) { ue_uic = _uic } }
++#else
++    hsc_env
++#endif
++
++#if !MIN_VERSION_ghc(9, 14, 2)
++initUnitIndexCache :: IO UnitIndexCache
++initUnitIndexCache = pure UnitIndexCache
++#endif
+diff --git a/ghcide/src/Development/IDE/GHC/Compat/Units.hs b/ghcide/src/Development/IDE/GHC/Compat/Units.hs
+index 752e32d8120b3320b4d783f4c40da3755036d775..9f15150b913245cb5d1e8e57f865ed4ab960e1af 100644
+--- a/ghcide/src/Development/IDE/GHC/Compat/Units.hs
++++ b/ghcide/src/Development/IDE/GHC/Compat/Units.hs
+@@ -9,6 +9,7 @@ module Development.IDE.GHC.Compat.Units (
+     getUnitName,
+     explicitUnits,
+     preloadClosureUs,
++    homeUnitDependencies,
+     listVisibleModuleNames,
+     LookupResult(..),
+     lookupModuleWithSuggestions,
+@@ -67,14 +68,17 @@ import qualified GHC.Unit.Info                         as UnitInfo
+ import           GHC.Unit.State                        (LookupResult, UnitInfo,
+                                                         UnitInfoMap,
+                                                         UnitState (unitInfoMap),
+-                                                        lookupUnit', mkUnit,
+-                                                        unitDepends,
++                                                        mkUnit, unitDepends,
+                                                         unitExposedModules,
+                                                         unitPackageNameString,
+                                                         unitPackageVersion)
+ import qualified GHC.Unit.State                        as State
+ import           GHC.Unit.Types
+ 
++#if MIN_VERSION_ghc(9,14,2)
++import           Development.IDE.GHC.Compat.Index
++#endif
++
+ #if MIN_VERSION_ghc(9,13,0)
+ import qualified Data.Set                              as Set
+ import           GHC.Unit.Home.Graph
+@@ -82,7 +86,6 @@ import           GHC.Unit.Home.PackageTable            (emptyHomePackageTable)
+ import           GHC.Unit.Module.Graph                 (emptyMG)
+ #endif
+ 
+-
+ type PreloadUnitClosure = UniqSet UnitId
+ 
+ unitState :: HscEnv -> UnitState
+@@ -93,8 +96,15 @@ createUnitEnvFromFlags unitDflags = do
+ #if MIN_VERSION_ghc(9,13,0)
+   let mkEntry dflags = do
+         hpt <- emptyHomePackageTable
+-        let us = State.emptyUnitState -- placeholder UnitState
+-        pure (homeUnitId_ dflags, mkHomeUnitEnv us Nothing dflags hpt Nothing)
++        let
++            us = State.emptyUnitState -- placeholder UnitState
++            hue =
++                mkHomeUnitEnv us
++#if !MIN_VERSION_ghc(9,14,2)
++                    Nothing
++#endif
++                    dflags hpt Nothing
++        pure (homeUnitId_ dflags, hue)
+   unitEnvList <- mapM mkEntry (NE.toList unitDflags)
+   pure $ unitEnv_new (Map.fromList unitEnvList)
+ #else
+@@ -110,19 +120,31 @@ initUnits unitDflags env = do
+   initial_home_graph <- createUnitEnvFromFlags (dflags0 NE.:| unitDflags)
+   let home_units = unitEnv_keys initial_home_graph
+   home_unit_graph <- forM initial_home_graph $ \homeUnitEnv -> do
+-    let cached_unit_dbs = homeUnitEnv_unit_dbs homeUnitEnv
++    let
+         dflags = homeUnitEnv_dflags homeUnitEnv
+         old_hpt = homeUnitEnv_hpt homeUnitEnv
+ 
+-    (dbs,unit_state,home_unit,mconstants) <- State.initUnits (hsc_logger env) dflags cached_unit_dbs home_units
++    (
++#if !MIN_VERSION_ghc(9, 14, 2)
++        dbs,
++#endif
++        unit_state,home_unit,mconstants) <- State.initUnits (hsc_logger env) dflags
++#if MIN_VERSION_ghc(9, 14, 2)
++            (hscUIC env)
++#else
++            Nothing
++#endif
++            home_units
+ 
+     updated_dflags <- DynFlags.updatePlatformConstants dflags mconstants
+     pure HomeUnitEnv
+       { homeUnitEnv_units = unit_state
+-      , homeUnitEnv_unit_dbs = Just dbs
+       , homeUnitEnv_dflags = updated_dflags
+       , homeUnitEnv_hpt = old_hpt
+       , homeUnitEnv_home_unit = Just home_unit
++#if !MIN_VERSION_ghc(9, 14, 2)
++      , homeUnitEnv_unit_dbs = Just dbs
++#endif
+       }
+ 
+   let dflags1 = homeUnitEnv_dflags $ unitEnv_lookup (homeUnitId_ dflags0) home_unit_graph
+@@ -134,11 +156,22 @@ initUnits unitDflags env = do
+         , ue_eps             = ue_eps (hsc_unit_env env)
+ #if MIN_VERSION_ghc(9,13,0)
+         , ue_module_graph    = emptyMG
++#endif
++#if MIN_VERSION_ghc(9,14,2)
++        , ue_uic = hscUIC env
+ #endif
+         }
+   pure $ hscSetFlags dflags1 $ hscSetUnitEnv unit_env env
+ 
+ 
++lookupUnit' :: Bool -> UnitState -> Unit -> Maybe UnitInfo
++lookupUnit' b us u =
++#if MIN_VERSION_ghc(9,14,2)
++    State.lookupUnit' b (unitInfoMap us) u
++#else
++    State.lookupUnit' b (unitInfoMap us) (State.preloadClosure us) u
++#endif
++
+ explicitUnits :: UnitState -> [Unit]
+ explicitUnits ue =
+   map fst $ State.explicitUnits ue
+@@ -167,7 +200,8 @@ lookupUnit :: HscEnv -> Unit -> Maybe UnitInfo
+ lookupUnit env pid = State.lookupUnit (unitState env) pid
+ 
+ preloadClosureUs :: HscEnv -> PreloadUnitClosure
+-preloadClosureUs = State.preloadClosure . unitState
++-- See: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/16108
++preloadClosureUs = const emptyUniqSet
+ 
+ unitHaddockInterfaces :: UnitInfo -> [FilePath]
+ unitHaddockInterfaces =
+@@ -177,6 +211,14 @@ unitHaddockInterfaces =
+ -- Backwards Compatible UnitState
+ -- ------------------------------------------------------------------
+ 
++homeUnitDependencies :: UnitState -> [UnitId]
++homeUnitDependencies =
++#if MIN_VERSION_ghc(9, 14, 2)
++    Set.toList . State.homeUnitDepends
++#else
++    State.homeUnitDepends
++#endif
++
+ -- ------------------------------------------------------------------
+ -- Patterns and helpful definitions
+ -- ------------------------------------------------------------------
+diff --git a/ghcide/src/Development/IDE/GHC/Orphans.hs b/ghcide/src/Development/IDE/GHC/Orphans.hs
+index b3b59f5c1af8321bbd05d125ea574db925ad83a8..4baa3bcbeb4a40214337cc15160219dd3b2dedc3 100644
+--- a/ghcide/src/Development/IDE/GHC/Orphans.hs
++++ b/ghcide/src/Development/IDE/GHC/Orphans.hs
+@@ -73,7 +73,9 @@ instance NFData Unlinked where
+ #endif
+ 
+ instance NFData WholeCoreBindings where
+-#if MIN_VERSION_ghc(9,11,0)
++#if MIN_VERSION_ghc(9,14,2)
++  rnf (WholeCoreBindings bs m ml f x) = rnf bs `seq` rnf m `seq` rnf ml `seq` rnf f `seq` rnf x
++#elif MIN_VERSION_ghc(9,11,0)
+   rnf (WholeCoreBindings bs m ml f) = rnf bs `seq` rnf m `seq` rnf ml `seq` rnf f
+ #else
+   rnf (WholeCoreBindings bs m ml) = rnf bs `seq` rnf m `seq` rnf ml
+diff --git a/ghcide/src/Development/IDE/GHC/Util.hs b/ghcide/src/Development/IDE/GHC/Util.hs
+index 309fff02953fc734ff4175265833fc67aa0ccd92..8b615dd3978863e7f1c4cd6d8be8c1804f8e80f0 100644
+--- a/ghcide/src/Development/IDE/GHC/Util.hs
++++ b/ghcide/src/Development/IDE/GHC/Util.hs
+@@ -87,11 +87,7 @@ modifyDynFlags f = do
+ -- | Given a 'Unit' try and find the associated 'PackageConfig' in the environment.
+ lookupPackageConfig :: Unit -> HscEnv -> Maybe GHC.UnitInfo
+ lookupPackageConfig unit env =
+-    Compat.lookupUnit' False unitState prClsre unit
+-    where
+-        unitState = Compat.getUnitInfoMap env
+-        prClsre = preloadClosureUs env
+-
++  Compat.lookupUnit' False (Compat.unitState env) unit
+ 
+ -- | Convert from the @text@ package to the @GHC@ 'StringBuffer'.
+ --   Currently implemented somewhat inefficiently (if it ever comes up in a profile).
+diff --git a/ghcide/src/Development/IDE/Import/FindImports.hs b/ghcide/src/Development/IDE/Import/FindImports.hs
+index 4d4e0e7e200f0e88ab533927ab8f9e7679970bcf..0c561ceb3683b4a1396061a4b4c3ef2b67e121c2 100644
+--- a/ghcide/src/Development/IDE/Import/FindImports.hs
++++ b/ghcide/src/Development/IDE/Import/FindImports.hs
+@@ -34,7 +34,10 @@ import           Development.IDE.Types.Location
+ import           GHC.Fingerprint
+ import           GHC.Generics
+ import           GHC.Types.PkgQual
+-import           GHC.Unit
++
++#if MIN_VERSION_ghc(9,14,1)
++import qualified GHC.Types.Unique.Set              as UniqSet
++#endif
+ 
+ 
+ #if MIN_VERSION_ghc(9,11,0)
+@@ -129,9 +132,24 @@ data UnitVisibility = UnitVisibility
+   { uvReexports :: Map ModuleName ModuleName
+     -- ^ The name we import it under, and the name it has in the unit it is
+     -- reexported from
+-  , uvHidden    :: S.Set ModuleName
++  , uvHidden    :: HiddenModuleNames
+   }
+ 
++type HiddenModuleNames =
++#if MIN_VERSION_ghc(9,14,2)
++  UniqSet.UniqSet ModuleName
++#else
++  S.Set ModuleName
++#endif
++
++isModuleNameHidden :: ModuleName -> HiddenModuleNames -> Bool
++isModuleNameHidden =
++#if MIN_VERSION_ghc(9,14,2)
++  UniqSet.elementOfUniqSet
++#else
++  S.member
++#endif
++
+ -- | What a home unit exposes, from its flags.
+ mkUnitVisibility :: (UnitId, DynFlags) -> (UnitId, UnitVisibility)
+ mkUnitVisibility (i, flags) = (i, UnitVisibility reexports (hiddenModules flags))
+@@ -167,7 +185,7 @@ locateModuleFile ModuleToFilenames{moduleMap} modName = go
+       , Just realName <- Map.lookup modName (uvReexports vis)
+       = LocateFoundReexport uid realName
+       | Just vis <- mbVisibility
+-      , modName `S.member` uvHidden vis
++      , modName `isModuleNameHidden` uvHidden vis
+       = go units
+       | Just file <- lookup uid providers
+       = LocateFoundFile uid file
+@@ -229,13 +247,17 @@ locateModule moduleMaps env unit_visibility modName mbPkgName isSource = do
+     -- several provide the module.
+     -- The current unit's own reexports and hidden modules do not apply to it,
+     -- which also stops the reexport search from looping.
++
++    -- TODO: here we convert a set into a list and then do n lookup (in
++    -- log(k), hence nlog(k).). However we may be able to do something smarter with
++    -- "restrictKeys" which runs in nlog(n/k + 1).
+     searchUnits = (homeUnitId_ dflags, Nothing) :
+       [ (uid, Map.lookup uid unit_visibility) | uid <- hpt_deps ]
+ 
+     ue = hsc_unit_env env
+     units = homeUnitEnv_units $ ue_findHomeUnitEnv (homeUnitId_ dflags) ue
+     hpt_deps :: [UnitId]
+-    hpt_deps = homeUnitDepends units
++    hpt_deps = homeUnitDependencies units
+ 
+     toModLocation uid file = liftIO $ do
+         loc <- mkHomeModLocation dflags (unLoc modName) (fromNormalizedFilePath file)
+@@ -265,7 +287,12 @@ notFoundErr env modName reason =
+         LookupMultiple rs -> FoundMultiple rs
+         LookupHidden pkg_hiddens mod_hiddens ->
+           notFound
+-             { fr_pkgs_hidden = map (moduleUnit . fst) pkg_hiddens
++             { fr_pkgs_hidden =
++#if MIN_VERSION_ghc(9,14,2)
++                    pkg_hiddens
++#else
++                    map (moduleUnit . fst) pkg_hiddens
++#endif
+              , fr_mods_hidden = map (moduleUnit . fst) mod_hiddens
+              }
+         LookupUnusable unusable ->
+diff --git a/haskell-language-server.cabal b/haskell-language-server.cabal
+index fc6753829175d84539281890af26bfb021a3e54b..98d534ae049856e23d134f6989ed01480dd6223f 100644
+--- a/haskell-language-server.cabal
++++ b/haskell-language-server.cabal
+@@ -1484,13 +1484,13 @@ flag ormolu
+   manual:      True
+ 
+ common ormolu
+-  if flag(ormolu)
++  if flag(ormolu) && impl(ghc <9.14.2)
+     build-depends: haskell-language-server:hls-ormolu-plugin
+     cpp-options: -Dhls_ormolu
+ 
+ library hls-ormolu-plugin
+   import:           defaults, pedantic, warnings
+-  if !flag(ormolu)
++  if !flag(ormolu) || impl(ghc >=9.14.2)
+     buildable: False
+   exposed-modules:  Ide.Plugin.Ormolu
+   hs-source-dirs:   plugins/hls-ormolu-plugin/src
+@@ -1510,7 +1510,7 @@ library hls-ormolu-plugin
+ 
+ test-suite hls-ormolu-plugin-tests
+   import:           defaults, pedantic, test-defaults, warnings
+-  if !flag(ormolu)
++  if !flag(ormolu) || impl(ghc >=9.14.2)
+     buildable: False
+   type:             exitcode-stdio-1.0
+   hs-source-dirs:   plugins/hls-ormolu-plugin/test
