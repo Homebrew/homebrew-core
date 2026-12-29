@@ -20,7 +20,7 @@ class Supermodel < Formula
   depends_on "sdl2_net"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "mesa-glu"
     depends_on "zlib-ng-compat"
   end
