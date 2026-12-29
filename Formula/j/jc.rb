@@ -3,8 +3,8 @@ class Jc < Formula
 
   desc "Serializes the output of command-line tools to structured JSON output"
   homepage "https://github.com/kellyjonbrazil/jc"
-  url "https://files.pythonhosted.org/packages/2d/b7/bd8f93aecfff2cf7b24200b28cc50c565a34e16ace1583749308105c7ed8/jc-1.27.0.tar.gz"
-  sha256 "6645a322672d4b8811f9b8ad09665b9463b6f388d5e916e2a2d9fc4b43ba3ec0"
+  url "https://files.pythonhosted.org/packages/01/1a/79bcea2e5b71cf2314e90fb43e9e480af8bd86a80b44873bb404c84235c5/jc-1.27.1.tar.gz"
+  sha256 "889d207c5a85315bde1839435b762d297746f571787609b908c289b03c3180e1"
   license "MIT"
 
   bottle do
