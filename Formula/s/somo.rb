@@ -1,8 +1,8 @@
 class Somo < Formula
   desc "Human-friendly alternative to netstat for socket and port monitoring"
   homepage "https://github.com/theopfr/somo"
-  url "https://github.com/theopfr/somo/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "b084d1617055f39f17e3ae08fe1fdba023b43f8f928c8edf53af0f8ce8a2b14a"
+  url "https://github.com/theopfr/somo/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "f9774698b28e6b1ce3d403108c17e7f77165dedbec57304eb285225ba495a648"
   license "MIT"
 
   bottle do
