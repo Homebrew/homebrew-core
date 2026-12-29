@@ -60,12 +60,12 @@ class Agda < Formula
   end
 
   bottle do
-    manifest_sha256 "e962389c3fea85998bd82c30dc62f1f9b210dd49b99b014ac58dfdfce79e839f"
-    sha256 arm64_golden_gate: "8f1deed8943d11029fb018624efa96a20c0c97fc7359a837535c40be98c96805"
-    sha256 arm64_tahoe:       "c03b75c9cdc1e023cf10f863b3c00504ee1850a4e6938a86b5b0de1faeb774d5"
-    sha256 arm64_sequoia:     "67d8c16231876ae1a8c568b14282ab1544168cdadd0ef3c646e5c9242416d720"
-    sha256 arm64_linux:       "12db69b8136064b53b40ec11aa564b76548688b1450ad180629a0eac76d03079"
-    sha256 x86_64_linux:      "a2ffab923b294e2a4ec527aa2fcc99ac33598f7c3fab8e279b989ad065f383f0"
+    manifest_sha256 "9261f4937958b34cd7fc7ddd4d2a3ad0271031576fb8b4261e7f4e4bdac3bdb9"
+    sha256 arm64_golden_gate: "864cb17e5a9c4662d86e5c9b681778a55f3174cd809d7cb143c2f9e1e16a35a4"
+    sha256 arm64_tahoe:       "9dd2308d53aad453c115a1de0a99721012861a9a00a459c0147a518faf826148"
+    sha256 arm64_sequoia:     "a6d07e1d706e99cdcc58a37470142447707cea877d1608caebfa1422a30d0cc5"
+    sha256 arm64_linux:       "e650d8fabdff7596897530a87cd46dd0b32eecb0f847b8d0b777b71d93ced900"
+    sha256 x86_64_linux:      "6ebec352552df7285bb0d350bc2716b9ba717b4a9bbb735281dba2249b155b9d"
   end
 
   head do
