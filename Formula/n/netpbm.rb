@@ -2,21 +2,20 @@ class Netpbm < Formula
   desc "Image manipulation"
   homepage "https://netpbm.sourceforge.net/"
   # We track "super stable" release series as subversion checkouts are not allowed for stable url
-  url "https://downloads.sourceforge.net/project/netpbm/super_stable/10.86.51/netpbm-10.86.51.tgz"
-  sha256 "17d41387e7343da10925690b813ba91c6bd901b417e51500ba4272556a4e5302"
+  url "https://downloads.sourceforge.net/project/netpbm/super_stable/10.86.52/netpbm-10.86.52.tgz"
+  sha256 "71a7a72ff121327d4de4dea96c6b20a8a6f784aee1d235eb71eb2d16cdbbf65a"
   license "GPL-3.0-or-later"
-  revision 1
   version_scheme 2
   compatibility_version 2
   head "https://svn.code.sf.net/p/netpbm/code/trunk"
 
   bottle do
-    manifest_sha256 "19bda1e1a7914bdb0ad90e8491ead99c343aafe8f13a8f469e37c6f971d69e78"
-    sha256 arm64_golden_gate: "881af3148ad0736d47ddbf19a70f9b59d0ce3dc1018fd77726f63df0b33b8114"
-    sha256 arm64_tahoe:       "8d981218ac2490da898ff0e85d87296a01900e0e04eeae04a0b39f74940f4e70"
-    sha256 arm64_sequoia:     "59e2b50c2193718d945574959f54906e47045cef70f7a57b58728da60eeae19a"
-    sha256 arm64_linux:       "12e100b6f2db9141edb4fcaae55dee86834c45e8b55933bf52cf33656f21a104"
-    sha256 x86_64_linux:      "ec7ccd3635db4c179d4fd6ab590947cad545d2c2fec72e459de744ff9007f01e"
+    manifest_sha256 "a53c420b386d96e933ef9eb84fb87c293edda7107141fe9ef46f777f619c7e3f"
+    sha256 arm64_golden_gate: "dd17c9e3bc6b2e22e2cd3afd1a07478c8970c326b160820bb6f2d0b54ffc73e2"
+    sha256 arm64_tahoe:       "a876703e55cf4b70101a02bd5bdffd52ae6bebf96c0337717b315174e2eccd31"
+    sha256 arm64_sequoia:     "ec36f4929b3e3374ccaf9b08fafaf6dcc98d7b1a04f2545c2715103fee4ffb60"
+    sha256 arm64_linux:       "a0a7d963e0e781dcc77c8fae0d0a39f50fdb1b960379647d0c9f4dd9d9da2a7b"
+    sha256 x86_64_linux:      "53e82732fe375e030bcaa36f4663f826e40b4a59dc46566654fe7c2dc3e4148a"
   end
 
   depends_on "pkgconf" => :build
