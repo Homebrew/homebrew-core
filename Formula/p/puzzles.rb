@@ -18,12 +18,12 @@ class Puzzles < Formula
   end
 
   bottle do
-    manifest_sha256 "5f3fe097c673d85f2e8ce2ab537a7c84c86663133d62dac84cc6405dd217cbbe"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4bdb4545d4ffe349da92f17373baeb590fe8615c929e45ce6dbdc0e385747a31"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2098f3eec2142d1dcb2a4e50476fc61175f53d7d18fd41c44818fbe2df7cb911"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e965828f415d5cbcb428a87020187fe528b9933f2bf167c2ad3b03819a20875c"
-    sha256                               arm64_linux:       "451b5ba87113f54927d9f7a0618cd9e19e4c6dc6e6c8c749629185ed794b3d14"
-    sha256                               x86_64_linux:      "ab440b68d2d4e26d09ed346d99e4697e7966e1334ff833a2a255e01542d212e3"
+    manifest_sha256 "641f7db0d81c91f219bdc564a124d6864336c0b91ee307c4944675b60b29f9ae"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "accef57269202f88d542d87ff380090ce3bb3207a9a5baf2ffbdedb8efe96440"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dbf4266d7a27963424d36648869fd6e61d00ddb3a689046629c11fb20176c71c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c273a759b51be2f1a69791152b162895fc1f28db63bd9aea48e523b59df0c3f9"
+    sha256                               arm64_linux:       "eb09860fafb6721f12fe489cae9732e0306bb088f1276bb3b56b324cf3ba75d0"
+    sha256                               x86_64_linux:      "350e136053c99f8c354eabb571c0f51b4bf2297aea7585d68816e0b0c129313e"
   end
 
   depends_on "cmake" => :build
