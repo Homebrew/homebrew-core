@@ -13,13 +13,12 @@ class Ronn < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "27f7b4d2234f120abf765275b0083bcb4402f4f1e188df5a3d6c7d35e79db7ee"
-    sha256 cellar: :any, arm64_golden_gate: "7bbbc25fd93a9db62d4c4ec18214794af9a813a1e9eaa857615a731386ac8504"
-    sha256 cellar: :any, arm64_tahoe:       "df8bdc402191fd97f7d91350424ab9fc2c8a7bc76edd431346994414c0772cd2"
-    sha256 cellar: :any, arm64_sequoia:     "e77cc877f74108f8a1e5d86e0ce31e9523957899e43d24df9bea38d287116798"
-    sha256 cellar: :any, arm64_linux:       "7c1ce8633ba715d883ede2bcc5dc3a1914b361edc4ea7775e8622718e32c6582"
-    sha256 cellar: :any, x86_64_linux:      "1dbe9a83a670cdd3485e188a52a7a09a743939b22a642834811ce630cf3385b3"
+    manifest_sha256 "41110aa6b3a64857f170c271987fc4be5f8c776a3e3509b0d1bfda44164b858c"
+    sha256 cellar: :any, arm64_golden_gate: "9512eee8f72f5e74f73252f4b2923d825dfe13dbd464dc1c2dc82b8385137e10"
+    sha256 cellar: :any, arm64_tahoe:       "f5383328f6b97089153ece8584b0b2a2486f2ff1112985fc59b059df9682f1c0"
+    sha256 cellar: :any, arm64_sequoia:     "97479dbb0159f495e2ebc69c38ec28b4766180188043c1bbcf37559ea4a876f2"
+    sha256 cellar: :any, arm64_linux:       "05d0c254d5a6412e4e3dbc4f06cd1126b7fb25ca8de95a2ad617f734807d3e27"
+    sha256 cellar: :any, x86_64_linux:      "95f817af862cbcdb4b7008127b0d1094837bae8de04cd73d728ac73264f3bf7a"
   end
 
   depends_on "groff" => :test
