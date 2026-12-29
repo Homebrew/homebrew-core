@@ -1,8 +1,8 @@
 class LibatomicOps < Formula
   desc "Implementations for atomic memory update operations"
   homepage "https://github.com/bdwgc/libatomic_ops/"
-  url "https://github.com/bdwgc/libatomic_ops/releases/download/v7.10.0/libatomic_ops-7.10.0.tar.gz"
-  sha256 "0db3ebff755db170f65e74a64ec4511812e9ee3185c232eeffeacd274190dfb0"
+  url "https://github.com/bdwgc/libatomic_ops/releases/download/v7.10.2/libatomic_ops-7.10.2.tar.gz"
+  sha256 "f42f07e6ebe9ae10d36ba234bfa233c9f8d46f54b0298956ee373b42baaac6e8"
   license all_of: [
     "MIT",
     "Boehm-GC",         # include/atomic_ops/sysdeps/gcc/
