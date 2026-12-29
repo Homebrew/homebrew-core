@@ -3,8 +3,8 @@ class Bittensor < Formula
 
   desc "SDK and command-line tool for the Bittensor network"
   homepage "https://subtensor.vercel.app/"
-  url "https://files.pythonhosted.org/packages/c9/11/b2c5f6a5beb027936700737828245e18f4ed58e7480310f75e8ca0cd8b00/bittensor-11.3.17.tar.gz"
-  sha256 "e8e29a44fd729ab54dfd0b5173a4ba673968f7c0b4076c93e99dff149eae6fe0"
+  url "https://files.pythonhosted.org/packages/89/cd/e23e06d2d19de27c9acb02a72d7cf37eb5277f1a2a7bf4d5b4b519cae77a/bittensor-11.3.18.tar.gz"
+  sha256 "cc038b1633cec9af6e5fa865c88dd78b9ebdfe3f89ae647609599773cdbb83f5"
   license "Apache-2.0"
 
   bottle do
@@ -37,8 +37,8 @@ class Bittensor < Formula
   end
 
   resource "bittensor-core" do
-    url "https://files.pythonhosted.org/packages/5e/4a/30f8ee942eb55bef410ab010b5f09ce711d19c7a7337c340a1f94dfd5b49/bittensor_core-0.1.24.tar.gz"
-    sha256 "586db32039dbe46b49be81b56086d3d402b3c7793bd07a713ab45def88e623c3"
+    url "https://files.pythonhosted.org/packages/6d/76/23e7dceb49f1e1c669ca82ba1daa8413b18a1de091058f4fe2674d3f6cfb/bittensor_core-0.1.25.tar.gz"
+    sha256 "0504a203343eb8553a55fc49672010e2edd765734c2b31ff832f02a22995fc34"
   end
 
   resource "ckzg" do
@@ -132,8 +132,8 @@ class Bittensor < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/d9/ba/c90ca0c8ab62bd547a9d200c2402c19147c2247f5deb4e21701474398be0/regex-2026.12.19.tar.gz"
-    sha256 "a37cc60c211acc3964e62acea22188636f90c6d4a017e0b1adf171219f7ae724"
+    url "https://files.pythonhosted.org/packages/be/04/1620d9acec2b464f5d717e317d08536d5066dc925f674cefeec1d537bc63/regex-2026.12.31.tar.gz"
+    sha256 "b6ff5c559a38a51b30680c00c267e80c79ab358ab81efb012ed6f58d4ae6e8a4"
   end
 
   resource "rich" do
@@ -157,8 +157,8 @@ class Bittensor < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
-    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
+    url "https://files.pythonhosted.org/packages/18/51/023fa24a8cae06262fa95852a55cf91f243b32cc353af74fe23b2cfb770a/typer-0.30.1.tar.gz"
+    sha256 "bd3dc915be19531d07f0414cef6b93353168238b323a310b48175d1c11aaedb0"
   end
 
   resource "websockets" do
