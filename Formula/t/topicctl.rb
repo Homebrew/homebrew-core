@@ -7,14 +7,13 @@ class Topicctl < Formula
   head "https://github.com/segmentio/topicctl.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4d34cfed9c4ae32062292d49c6287356c782330c03c83846995db342a916b88f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4b38e3fad75bfd63d8bbbe876e4ffcb28aee17de682e7c815a066a36c98e954f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a0f833e3ff25e07ca3d19276f3ab81af1510ea96b000f3245904a7ba8eb48471"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a0f833e3ff25e07ca3d19276f3ab81af1510ea96b000f3245904a7ba8eb48471"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "a0f833e3ff25e07ca3d19276f3ab81af1510ea96b000f3245904a7ba8eb48471"
-    sha256 cellar: :any_skip_relocation, sonoma:            "d17132aaaf3c3cfb8e9e90b9daa34622d53af4a6545cce47a4c28a71a7bac4b0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "81ce8ff37b015a67bef328e2fa8eb62344d526a2c7b3559126025d642ed6812e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "60bef3b8fa1cf53ef4e87016c5e475649eb67430985b36657be306a6b5e4780f"
+    rebuild 1
+    manifest_sha256 "338a5aafafa372dd722dc2b0df1be04e25d528d25c504cbac0817526848988e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5cf0e02b11ed617ae011168ae188bd69dbff2b52de59c11eb1c855aba3984a28"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5cf0e02b11ed617ae011168ae188bd69dbff2b52de59c11eb1c855aba3984a28"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5cf0e02b11ed617ae011168ae188bd69dbff2b52de59c11eb1c855aba3984a28"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e53781d90eaffd6583bb67d3764dfcd49b34bc22d1b47198b5417c4aa1b3b63f"
+    sha256 cellar: :any,                 x86_64_linux:      "4847bd389687789b404708520b19def5b5f43aeedb797d3c8c8dc51863094d6b"
   end
 
   depends_on "go" => :build
@@ -28,6 +27,7 @@ class Topicctl < Formula
   def install
     ldflags = "-X main.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/topicctl"
+    generate_completions_from_executable(bin/"topicctl", shell_parameter_format: :cobra)
   end
 
   test do
