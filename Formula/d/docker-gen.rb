@@ -7,12 +7,12 @@ class DockerGen < Formula
   head "https://github.com/nginx-proxy/docker-gen.git", branch: "main"
 
   bottle do
-    manifest_sha256 "616de425dc0c1663790a66cf19dfedd61084e158d3a433e9e86d6b5964a90cd6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1243e74a4c9fe25bbc65db3c6b399db299661706e6830ab6076a8d76c7911139"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1243e74a4c9fe25bbc65db3c6b399db299661706e6830ab6076a8d76c7911139"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1243e74a4c9fe25bbc65db3c6b399db299661706e6830ab6076a8d76c7911139"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "604b075422f454b9ffe757fc5d6e693e3fff07a792040ff16d68a7c165916920"
-    sha256 cellar: :any,                 x86_64_linux:      "b59005ef2f517ea5f822fd44e2c7cecfb3b14e8c48656645b591ce537047b268"
+    manifest_sha256 "d7c0d5fbd5dc1d60a7c8d82c8b219e26dcd939ff631b065594a700e73f7ef07e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "356e06b61593665a7532b3f16733dbe52c9c3d6e9eb965e6329647485e493f58"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "356e06b61593665a7532b3f16733dbe52c9c3d6e9eb965e6329647485e493f58"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "356e06b61593665a7532b3f16733dbe52c9c3d6e9eb965e6329647485e493f58"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3ce84a8f4b99d68cfa353e76d7dbb964c7316f7c17da09cc1996dc23cf3de579"
+    sha256 cellar: :any,                 x86_64_linux:      "9a6aa2ee18d5c25842ca2e74a85574ccf43bfe4fadc56d535cc13390c659adf7"
   end
 
   depends_on "go" => :build
