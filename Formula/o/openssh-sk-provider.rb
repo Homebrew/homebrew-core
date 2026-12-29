@@ -1,9 +1,9 @@
 class OpensshSkProvider < Formula
   desc "Standalone FIDO2 SecurityKeyProvider (sk-libfido2) for the system OpenSSH"
   homepage "https://www.openssh.com/"
-  url "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p1.tar.gz"
-  mirror "https://cloudflare.cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p1.tar.gz"
-  version "10.7p1"
+  url "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p2.tar.gz"
+  mirror "https://cloudflare.cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p2.tar.gz"
+  version "10.7p2"
   sha256 "16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460"
   license "SSH-OpenSSH"
 
@@ -12,10 +12,10 @@ class OpensshSkProvider < Formula
   end
 
   bottle do
-    manifest_sha256 "29d2f0898c2fb7d976ceae42bf724eee1974fa77592bf41cb121a8cefdb5b1d2"
-    sha256 cellar: :any, arm64_golden_gate: "de4ede9d9c8773f4ff7ba2edffb5e09ee98bf16f686995fbb2f10da5149adf2a"
-    sha256 cellar: :any, arm64_tahoe:       "2159b20993620da73092bdb8469137bae2be2c8b7a3f9132c9aec7fe8eaffcc5"
-    sha256 cellar: :any, arm64_sequoia:     "7fe7bbe825a2b4a9f289251c07edbd53450b12c29d324f62c62bf02f523dae89"
+    manifest_sha256 "fe850a62768079c4e3912d1256677b2b78ca9ffb1910875a4e16465102ffa31f"
+    sha256 cellar: :any, arm64_golden_gate: "fd3dc96d2deeac7acd393ae1d449893d4f7e2a12b603b6026ea9cb349956b0a1"
+    sha256 cellar: :any, arm64_tahoe:       "e37bae52a8eddf1e2ddfc10908355fdb821b8248d590dbccbff1efe306926564"
+    sha256 cellar: :any, arm64_sequoia:     "66ccc45fb6ca6afe486ee27e901bf37239d860c7d62e3a011ca965cd162cf9c1"
   end
 
   head do
