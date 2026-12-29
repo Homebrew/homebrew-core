@@ -25,14 +25,12 @@ class Hub < Formula
 
   depends_on "go" => :build
 
-  uses_from_macos "ruby" => :build
-
   on_system :linux, macos: :ventura_or_newer do
     depends_on "groff" => :build
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "util-linux" => :build # for col
   end
 
   deny_network_access!
