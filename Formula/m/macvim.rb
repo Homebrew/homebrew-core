@@ -46,6 +46,14 @@ class Macvim < Formula
   conflicts_with "ex-vi", because: "both install `vi` and `view` binaries"
   conflicts_with "vim", "vim-classic", because: "both install vi* binaries"
 
+  # Fix libsodium detection
+  patch do
+    url "https://github.com/vim/vim/commit/95c7a7e8ba2ce2133f7c7ed0345e38eb2cd809ed.patch?full_index=1"
+    sha256 "7bb087d0eade3a60d145e72975e01793181da59bec3637153c9a96d95889f75e"
+    type :backport
+    resolves "https://github.com/vim/vim/pull/22103"
+  end
+
   deny_network_access!
 
   def install
