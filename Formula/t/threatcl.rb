@@ -1,8 +1,8 @@
 class Threatcl < Formula
   desc "Documenting your Threat Models with HCL"
   homepage "https://github.com/threatcl/threatcl"
-  url "https://github.com/threatcl/threatcl/archive/refs/tags/v0.6.15.tar.gz"
-  sha256 "4aec160fbfc0a1360230ebf7bd4f275bdef47b08db8711c7449139fbb00935a8"
+  url "https://github.com/threatcl/threatcl/archive/refs/tags/v0.6.16.tar.gz"
+  sha256 "dd6675704ecff339aa8521d1071df5601dbffb200297c07eefa5bc37e2e151ad"
   license "MIT"
   head "https://github.com/threatcl/threatcl.git", branch: "main"
 
