@@ -2,10 +2,9 @@ class Netpbm < Formula
   desc "Image manipulation"
   homepage "https://netpbm.sourceforge.net/"
   # We track "super stable" release series as subversion checkouts are not allowed for stable url
-  url "https://downloads.sourceforge.net/project/netpbm/super_stable/10.86.51/netpbm-10.86.51.tgz"
-  sha256 "17d41387e7343da10925690b813ba91c6bd901b417e51500ba4272556a4e5302"
+  url "https://downloads.sourceforge.net/project/netpbm/super_stable/10.86.52/netpbm-10.86.52.tgz"
+  sha256 "71a7a72ff121327d4de4dea96c6b20a8a6f784aee1d235eb71eb2d16cdbbf65a"
   license "GPL-3.0-or-later"
-  revision 1
   version_scheme 2
   compatibility_version 2
   head "https://svn.code.sf.net/p/netpbm/code/trunk"
