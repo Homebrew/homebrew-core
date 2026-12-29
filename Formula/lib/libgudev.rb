@@ -7,8 +7,8 @@ class Libgudev < Formula
 
   bottle do
     manifest_sha256 "af4d22fe0a7fbf169a8af0d6d7bc549e04269db5ca73ab6aedac36e9a2f83325"
-    sha256 arm64_linux:  "87a74706d570f25e40cec26c3ab07258b0b7e1b99950927d14083310f6998869"
-    sha256 x86_64_linux: "c1e3053f6df286a07df2a34c82054fabb56af45680102943a5e459d12cc94cad"
+    sha256 cellar: :any, arm64_linux:  "87a74706d570f25e40cec26c3ab07258b0b7e1b99950927d14083310f6998869"
+    sha256 cellar: :any, x86_64_linux: "c1e3053f6df286a07df2a34c82054fabb56af45680102943a5e459d12cc94cad"
   end
 
   depends_on "gobject-introspection" => :build
