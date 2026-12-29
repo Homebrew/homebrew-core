@@ -27,7 +27,7 @@ class Rmlint < Formula
 
   on_linux do
     depends_on "elfutils"
-    depends_on "util-linux"
+    depends_on "util-linux" # for libblkid
   end
 
   deny_network_access!
