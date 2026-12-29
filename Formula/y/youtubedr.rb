@@ -1,17 +1,17 @@
 class Youtubedr < Formula
   desc "Download Youtube Video in Golang"
   homepage "https://github.com/kkdai/youtube"
-  url "https://github.com/kkdai/youtube/archive/refs/tags/v2.11.1.tar.gz"
-  sha256 "07cc036234d684a7906e579394fc6d2c7ea690bc5c567421bf68cd91cfac6d61"
+  url "https://github.com/kkdai/youtube/archive/refs/tags/v2.12.0.tar.gz"
+  sha256 "55f607a708052e3df8e2df5f190574ee75e0dc51656c8e3dd3791ab84f91517d"
   license "MIT"
 
   bottle do
-    manifest_sha256 "799abb8445b655f1185853ca8d0634e24dacc7c460f0328ecfbfb1578496d1ab"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df54ef6041343546323a2203bfe2a74b12d102429ce3ae0ac41ae3bb34e4a132"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "df54ef6041343546323a2203bfe2a74b12d102429ce3ae0ac41ae3bb34e4a132"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df54ef6041343546323a2203bfe2a74b12d102429ce3ae0ac41ae3bb34e4a132"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "56d187c021c3d3d03cf7c5ab3b5942ce1e140bab8a4500fffc83554e24a21247"
-    sha256 cellar: :any,                 x86_64_linux:      "859c6b7f7b903f6de0875ae5d600438697161fe505ef96b443e73b0a3c7d2b03"
+    manifest_sha256 "6c00e753c09936ce2b347365ba5f3ff67013b934b4a17b42581fa37fa2571a8e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b05f22ccdd0b1366c7dbe5f1119d327c699508b5729adb7c75dbd9ac1617c3ec"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b05f22ccdd0b1366c7dbe5f1119d327c699508b5729adb7c75dbd9ac1617c3ec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b05f22ccdd0b1366c7dbe5f1119d327c699508b5729adb7c75dbd9ac1617c3ec"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c630ce12efdb4141fbbefe8388f3e5801b846a8b5904fe447d98c5852b7d06d0"
+    sha256 cellar: :any,                 x86_64_linux:      "503b400fb29dc5d1a37b2f364303f0c455fbd5ab5f22c80d4d535c043837b127"
   end
 
   depends_on "go" => :build
