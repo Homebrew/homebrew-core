@@ -24,8 +24,7 @@ class Libgig < Formula
   depends_on "libsndfile"
 
   on_linux do
-    depends_on "e2fsprogs"
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!
