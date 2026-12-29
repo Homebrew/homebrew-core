@@ -21,6 +21,10 @@ class Shadcn < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Build an `:all` bottle
+    inreplace libexec/"lib/node_modules/shadcn/node_modules/systeminformation/lib/osinfo.js",
+              "/opt/homebrew", HOMEBREW_PREFIX
   end
 
   test do
