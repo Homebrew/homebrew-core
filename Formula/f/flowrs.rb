@@ -1,8 +1,8 @@
 class Flowrs < Formula
   desc "TUI application for Apache Airflow"
   homepage "https://github.com/jvanbuel/flowrs"
-  url "https://github.com/jvanbuel/flowrs/archive/refs/tags/flowrs-tui-v0.18.11.tar.gz"
-  sha256 "f50278d9790106c5430583e10d03ed5b3525292d863594eb9c06754db073f296"
+  url "https://github.com/jvanbuel/flowrs/archive/refs/tags/flowrs-tui-v0.19.0.tar.gz"
+  sha256 "9cbfbe24178fee35f9f81cc34161f0bb382f688ab6b5eb4cefb3a818c6712ffc"
   license "MIT"
   head "https://github.com/jvanbuel/flowrs.git", branch: "main"
 
