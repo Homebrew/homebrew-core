@@ -1,0 +1,14 @@
+Formula/p/packmol.rb
+  h_9df9c32c3f321d 7,44-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a035f2d6f7ec83039e55ff3ef7d6cd7aaad6ee2",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
