@@ -6,12 +6,12 @@ class Officecli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "9d0cb6c150b3ae179698a19cdbb47491785a32057810423cfff0a17ab98adec3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a669202947f906a4c99ffdbd49544c6593fa4bdb178436d59c59ee5aee146f3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "def8795b0dd80f3c64c0ade3c75493a4f2ba440df2684c9bfdc2038b4ab94b57"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f52d14d6d9c8c32fb8f1dc97209ab6e7c7fb2b6ffaea3d6825cb316f9e32bcb2"
-    sha256 cellar: :any,                 arm64_linux:       "f33a5d8760902c4d2a94274a8363745d2737208b696fba6c3d140bc2fb0bd526"
-    sha256 cellar: :any,                 x86_64_linux:      "900d38fe58f1450bb0599233a300eb3415234b67ca697df3509c7024969dffbd"
+    manifest_sha256 "39740e36d8ea1ffa12121723c857f122c9dbac98441832b39f01a085409f9880"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "880c572bceac3b68db2e98806d58603713011fc7c3ebe45a557687f698862681"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f6dcd809edd8d825e7e1d89936a2eaed508865ec8f3089e03b5d3af88f505a3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "40e2c7a4fc8e5c538886fbdd9bad9cafc28e24671f5a62ab1e21512248fcd81c"
+    sha256 cellar: :any,                 arm64_linux:       "4e96007dc40980e3e3e4e91643009bab36af917ba36f19f6978bd08e82d167e8"
+    sha256 cellar: :any,                 x86_64_linux:      "e78ee6da2cb59669145d52da25674f265a5bf24f03b1062a9ecc1e8aa89cc9a5"
   end
 
   depends_on "dotnet@10"
