@@ -7,13 +7,12 @@ class Cocoapods < Formula
   revision 2
 
   bottle do
-    rebuild 1
-    manifest_sha256 "65fd6c0665eb64202c5b5e83a290f0f89d703a2b974d96023d55e2077d13b744"
-    sha256 cellar: :any, arm64_golden_gate: "f53ef24bdb092dd1bd376a955546894a3c79e587f2970b80bdf191421485f068"
-    sha256 cellar: :any, arm64_tahoe:       "4fb15c20f996666efed29de8d89be15c07383ea2aaea5510aced961aa3fc74b6"
-    sha256 cellar: :any, arm64_sequoia:     "40999c561b5dddac31a70cbba7f680413de62684936b2b1e52aca78af9afb9dd"
-    sha256 cellar: :any, arm64_linux:       "2bd8c6c805e86500941c8430c206e8b925841db1d027e2440eafe7e5f68a275d"
-    sha256 cellar: :any, x86_64_linux:      "af499cf9aaf02cdf4a286ef07eb6b78269206f60e6392fd9b5ade54479f72143"
+    manifest_sha256 "430cf232ae99f5684f0cb7b553928dbc4b488d677d5234af8f7bab94d6db5410"
+    sha256 cellar: :any, arm64_golden_gate: "c21e5dea2e9b3fa8f0bbc47d48bd028c681054af7ad58a4b2b406025a0a99516"
+    sha256 cellar: :any, arm64_tahoe:       "a857c0d853bb32b57d0efd14a42fb34129be0c1a5866b5936948c4467c48d0e5"
+    sha256 cellar: :any, arm64_sequoia:     "0d59f036b7503942e4058fb7d63cb987e926bcc8cc719363b48bd7ada8b567f8"
+    sha256 cellar: :any, arm64_linux:       "4df2609a429ea25a7612aa468509e8fab49aa826f74986a6d4b93ceefb6aaf10"
+    sha256 cellar: :any, x86_64_linux:      "390de577be32a3a80f51da1d70ad50f049d89ac2bd91d57398a9b23cd49d4637"
   end
 
   depends_on "pkgconf" => :build
