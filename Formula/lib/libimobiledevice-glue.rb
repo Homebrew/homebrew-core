@@ -8,12 +8,12 @@ class LibimobiledeviceGlue < Formula
   head "https://github.com/libimobiledevice/libimobiledevice-glue.git", branch: "master"
 
   bottle do
-    manifest_sha256 "861fe254d7bc95436004e43f41b428cf8277493b2727a516fe0c38786dbc0d42"
-    sha256 cellar: :any, arm64_golden_gate: "dc5369924a2c6a2a72fa0272ad2e555368d9202b5d277128ec9015ce118a4d38"
-    sha256 cellar: :any, arm64_tahoe:       "771ea125dd999af5879f39529abd5faa2cb1bff83a52f87c95e842d4c0cba942"
-    sha256 cellar: :any, arm64_sequoia:     "8b529b79effd76fac07f8a85e1596a3e7b6b0c18f06f07c1579b5b5c45b0110e"
-    sha256 cellar: :any, arm64_linux:       "09c546bf5ba30af4019a0e43d5bdc2a4e0a8b5f027d51407be7f430c7f380819"
-    sha256 cellar: :any, x86_64_linux:      "4ef415035d620334870921e36e0f6d4dd973af3507c9d20d464b3648647f008a"
+    manifest_sha256 "d2849e83a9b13ad92162157669fbf9333e23d76bd84756fa5029e0b2f364b73a"
+    sha256 cellar: :any, arm64_golden_gate: "0af6c04a3487181833e5abbe9f07d41d1fbcedc8cdb164bae2060752667a003c"
+    sha256 cellar: :any, arm64_tahoe:       "722e52d8cab17f72272c7cec533ad2fe73b45770112ffdc4170dc538d12b4b92"
+    sha256 cellar: :any, arm64_sequoia:     "e887ee00853a776716df0ac65ec97e2e8a63a3c29e245bd86210f960694c29f2"
+    sha256 cellar: :any, arm64_linux:       "e25956604bcef4556bc81eb49c7c3b9f644ca0fbb2e7483722bdca5a454b4a1f"
+    sha256 cellar: :any, x86_64_linux:      "54404455520b5d4fff44e094cae7c1eb14454985fb3a586af8105309c79ace84"
   end
 
   depends_on "autoconf" => :build
