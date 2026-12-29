@@ -7,8 +7,8 @@ class Nvimpager < Formula
   head "https://github.com/lucc/nvimpager.git", branch: "main"
 
   bottle do
-    manifest_sha256 "40d660632a2bab813b15b899d4efda705a427340d8d4736135f5a67c28cdce28"
-    sha256 cellar: :any_skip_relocation, all: "32a91a8517cf1e7653aae356da102e227e4507166e77e14bf06d7071de612998"
+    manifest_sha256 "57adc0034e4bd97f09345c8bfbb2d44a145b81c303d97b679f98f93c9af27284"
+    sha256 cellar: :any_skip_relocation, all: "20a451d5e8d2e2c5fae14b92aa5ad612120e7d9ecb092e348da98855e1499e3e"
   end
 
   depends_on "scdoc" => :build
