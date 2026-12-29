@@ -1,18 +1,18 @@
 class Html2text < Formula
   desc "Advanced HTML-to-text converter"
   homepage "https://gitlab.com/grobian/html2text"
-  url "https://gitlab.com/grobian/html2text/-/archive/v2.5.0/html2text-v2.5.0.tar.gz"
-  sha256 "763b55c5a10cba36e2fefb47f6e88acb214ef942b983e56ad6bd9ca50ed46d2b"
+  url "https://gitlab.com/grobian/html2text/-/archive/v2.5.1/html2text-v2.5.1.tar.gz"
+  sha256 "1085a283489895245e6e9692d5c72b41088783e0efde35a7e25b480ef09ee477"
   license "GPL-2.0-or-later"
   head "https://gitlab.com/grobian/html2text.git", branch: "master"
 
   bottle do
-    manifest_sha256 "23a9ce7c5ac7c7688e1789a47fd97797318ccd67561a3ca55541c4c7156ae6f6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da10ffabe286331d901aaf3c413c67b20e5ea52b86a3415fe9aba1f25fa85daf"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c0a634cb2c44ec4a607edaba805a933916b8984f8d6a8b83196f55a6aeba4d5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4b20944a6f57b3452be2410a0efcc91ff76205c0b29131b58b4b3fc4fd608a6b"
-    sha256 cellar: :any,                 arm64_linux:       "38cf48562115203069dbb5a1feee12ca7296b5ba4c95bd9e84753bfd7d382772"
-    sha256 cellar: :any,                 x86_64_linux:      "21ba97079c1db2afad3e4d323e8033964b1524a72359de031df444d32c352399"
+    manifest_sha256 "4d4bb88170ddb039ca952d78c13dfb14b276a19496c79114ce1bc7f82602f301"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a5a749ad2fe794329f3c51013b8744b1f469a07272ab34cb66fa00e672d15170"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91083cdf47b8b4c806e83c0bd2e5700a00403c6b817658986c2951570afbf9d9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53404ed91bb1bdae0ca1c0089c181563f08a35975a710c041aa676db51661f39"
+    sha256 cellar: :any,                 arm64_linux:       "c2f18812168edb8ea587b00f9de70569ee4ca401ff5641ee6ec7ee8a1bd4bb2c"
+    sha256 cellar: :any,                 x86_64_linux:      "4dca63198296584989707f8a08f1d4ef10d5aa2f2fc37677c2f7239e3e492247"
   end
 
   depends_on "bison" => :build # System's bison is too old
