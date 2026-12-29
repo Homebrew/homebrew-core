@@ -18,8 +18,8 @@ class ValaLanguageServer < Formula
     sha256 cellar: :any, ventura:           "5c3225a7fd5a42ae0b78713fe57ed1840ec4b090393e8e1cf53c1d250a392641"
     sha256 cellar: :any, monterey:          "0b7304461e6e427f1ed2ebad4dcb6d66589c0bb5f77c6cf921207359461e5e46"
     sha256 cellar: :any, big_sur:           "237b5e936501fb0d96ca3304947f4224113d39bb4a218a1b25d0702959a1fe81"
-    sha256               arm64_linux:       "f7bde32833468a8a783f9992ed2aad1dda845285a650bb7f1c69e8ad2fc24b8e"
-    sha256               x86_64_linux:      "063a6451f6da46ce3112e2de698c723b69867fb4890a97b5ae78b16dc85ef23d"
+    sha256 cellar: :any, arm64_linux:       "f7bde32833468a8a783f9992ed2aad1dda845285a650bb7f1c69e8ad2fc24b8e"
+    sha256 cellar: :any, x86_64_linux:      "063a6451f6da46ce3112e2de698c723b69867fb4890a97b5ae78b16dc85ef23d"
   end
 
   depends_on "meson" => :build
