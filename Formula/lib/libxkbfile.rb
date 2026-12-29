@@ -13,8 +13,8 @@ class Libxkbfile < Formula
     sha256 cellar: :any, arm64_sequoia:     "30c6f2323590d8bdeed7bdac55b00f1f9de960ec490d2421cb6789277f375462"
     sha256 cellar: :any, arm64_sonoma:      "9937dda8394a342f512b09d64194d346da94495bccd947b2410ade55ba01d359"
     sha256 cellar: :any, sonoma:            "d8ef47a92bf49fa2bc0e6e9716b8ffea0bb76d658492a6c9f4ec915780a2b8d6"
-    sha256               arm64_linux:       "f6b64ee60afd0f86b821e1d61d6d8dedfb1f36feca8c95fcfb2f93745c494b57"
-    sha256               x86_64_linux:      "72f1360f77a0daced0f3259762db1cc220369f8d7913af25246d8ddee7ef9d8d"
+    sha256 cellar: :any, arm64_linux:       "f6b64ee60afd0f86b821e1d61d6d8dedfb1f36feca8c95fcfb2f93745c494b57"
+    sha256 cellar: :any, x86_64_linux:      "72f1360f77a0daced0f3259762db1cc220369f8d7913af25246d8ddee7ef9d8d"
   end
 
   depends_on "meson" => :build

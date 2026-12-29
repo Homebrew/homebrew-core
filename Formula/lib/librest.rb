@@ -20,8 +20,8 @@ class Librest < Formula
     sha256 cellar: :any, arm64_sequoia:     "22bd743bb1c8dd2453fd90278636395f2cafb6fe2adb734e67f1cfc2e7ac4333"
     sha256 cellar: :any, arm64_sonoma:      "0a87dcb8ffcc161c718f36342ba14c14ed6f82bd4b4a54be4b0d54f0df3f1966"
     sha256 cellar: :any, sonoma:            "f3019e4787530901ecbddda6775b47cedd8c44f1b7d7441e458675bc8ae31500"
-    sha256               arm64_linux:       "a2ed194719ac2d8318a309c63da0506d345c83691d1481ca4545579b874b40ef"
-    sha256               x86_64_linux:      "44ba6aff805854a906f060100e335f0d608618ceda53249ecd9c6b0d8b0df58d"
+    sha256 cellar: :any, arm64_linux:       "a2ed194719ac2d8318a309c63da0506d345c83691d1481ca4545579b874b40ef"
+    sha256 cellar: :any, x86_64_linux:      "44ba6aff805854a906f060100e335f0d608618ceda53249ecd9c6b0d8b0df58d"
   end
 
   depends_on "gobject-introspection" => :build

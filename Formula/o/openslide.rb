@@ -13,8 +13,8 @@ class Openslide < Formula
     sha256 cellar: :any, arm64_sequoia:     "5e0356dda9487bdfe10b972bee283fb9d1782a2ae54c5f236480d0a8079ec4cf"
     sha256 cellar: :any, arm64_sonoma:      "f4985abacc0fb2b99181346b7f49577408f0a06a571dc7c59de52bf5cb151fc6"
     sha256 cellar: :any, sonoma:            "cc2bf4262eb1da4400faa1e2173aef99d87af8527d84547e0ffdaec1db001a14"
-    sha256               arm64_linux:       "428a3d9e8721f0ac29021f3ac77c9184c2762baff69d2c64d327fa99fb309607"
-    sha256               x86_64_linux:      "ccaaaedae76fbb10acea27da04acde8a2a1583f781ee8f137942a974de4cced3"
+    sha256 cellar: :any, arm64_linux:       "428a3d9e8721f0ac29021f3ac77c9184c2762baff69d2c64d327fa99fb309607"
+    sha256 cellar: :any, x86_64_linux:      "ccaaaedae76fbb10acea27da04acde8a2a1583f781ee8f137942a974de4cced3"
   end
 
   depends_on "meson" => :build

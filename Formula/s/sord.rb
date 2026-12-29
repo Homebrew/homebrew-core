@@ -18,8 +18,8 @@ class Sord < Formula
     sha256 cellar: :any, arm64_sequoia:     "b5d34d39cee51b1ea2da94aa693aebc8b5413f109f20dd31469bc8f3d9da96ae"
     sha256 cellar: :any, arm64_sonoma:      "5a6e268d98524a5a65f754ed4382931114224c6e36d2454381cb15025a7f77c3"
     sha256 cellar: :any, sonoma:            "ff7a7bc3b353a1dfe56144056aba13239bfda5a1158797cd90648db36a8a4e52"
-    sha256               arm64_linux:       "f806b8548ac19ca37c21be5c746ba5619cb02b5369eefa5cbe5b4c5f0a034581"
-    sha256               x86_64_linux:      "97a9b803c95513489075f33ec9575553ad37960e74db859606fcef1f48a0662a"
+    sha256 cellar: :any, arm64_linux:       "f806b8548ac19ca37c21be5c746ba5619cb02b5369eefa5cbe5b4c5f0a034581"
+    sha256 cellar: :any, x86_64_linux:      "97a9b803c95513489075f33ec9575553ad37960e74db859606fcef1f48a0662a"
   end
 
   depends_on "meson" => :build

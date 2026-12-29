@@ -17,8 +17,8 @@ class LibxmlxxAT3 < Formula
     sha256 cellar: :any, arm64_sequoia:     "0e7b5d18b0c3aed586b4db1de668457b3f29b248b712ee800d9c38e09db0e8a4"
     sha256 cellar: :any, arm64_sonoma:      "e6238e8c4625b9669b5c99f519850e22316871e57acc853f08f09bbdc096d6ae"
     sha256 cellar: :any, sonoma:            "71a3cdcf9eeb59436cadef520056386d1baf4dcb31135319f9cceaaf327ff543"
-    sha256               arm64_linux:       "cef54a566a50d67deea2fbe51eba5a4ba24db2b8ccf073752f12e1bbbbe09cd1"
-    sha256               x86_64_linux:      "f1d3efefe7035eae3c17c7d080629b6a4a5ac77e2f4c81ea8a096221a3f21bc2"
+    sha256 cellar: :any, arm64_linux:       "cef54a566a50d67deea2fbe51eba5a4ba24db2b8ccf073752f12e1bbbbe09cd1"
+    sha256 cellar: :any, x86_64_linux:      "f1d3efefe7035eae3c17c7d080629b6a4a5ac77e2f4c81ea8a096221a3f21bc2"
   end
 
   depends_on "meson" => :build

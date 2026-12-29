@@ -21,8 +21,8 @@ class Rubberband < Formula
     sha256 cellar: :any, arm64_ventura:     "066c9310bb2eb10817aa44bc17eb1a3ce20f47b4c66e4381b097c8625caef7ff"
     sha256 cellar: :any, sonoma:            "3bcd1310c98256b7a382f3b5bbdf1e22a060bb41989fab028122e0b5cd87e6af"
     sha256 cellar: :any, ventura:           "d2b9fac38088ef6014be7d725f07b5d16aa92e22b1dc56046aa2390005379194"
-    sha256               arm64_linux:       "a39402bd21e74bcd13aace129f59aa365409a63b26112d4bc782bef838d11aa8"
-    sha256               x86_64_linux:      "982c2036c3528e0ae338680ba6baff4e8a0cd5ee16a2bafe4673e9cdea4d9e05"
+    sha256 cellar: :any, arm64_linux:       "a39402bd21e74bcd13aace129f59aa365409a63b26112d4bc782bef838d11aa8"
+    sha256 cellar: :any, x86_64_linux:      "982c2036c3528e0ae338680ba6baff4e8a0cd5ee16a2bafe4673e9cdea4d9e05"
   end
 
   depends_on "meson" => :build

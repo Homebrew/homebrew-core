@@ -18,8 +18,8 @@ class PangommAT246 < Formula
     sha256 cellar: :any, arm64_sequoia:     "7237ca0532ff36e67b2bd882cc4dcb5dd5b3daa86fd33764295b557c40ee1828"
     sha256 cellar: :any, arm64_sonoma:      "d1ad5d059163fc285bc1c9be2a98bca3e3474a2e26e19febed16bdbef6f6600d"
     sha256 cellar: :any, sonoma:            "dee92f8cbb8b553307504ed88fe7234b122db575e7cb0eae09a0b2dfe0918b9e"
-    sha256               arm64_linux:       "55247160eaf3c67fbf5300c3dabc20b03487f679aa787966938bd544d1e26111"
-    sha256               x86_64_linux:      "55d97cd5b3cb3e3545e40c212ca896f6a3af724b0119b402a6027256b395c8f1"
+    sha256 cellar: :any, arm64_linux:       "55247160eaf3c67fbf5300c3dabc20b03487f679aa787966938bd544d1e26111"
+    sha256 cellar: :any, x86_64_linux:      "55d97cd5b3cb3e3545e40c212ca896f6a3af724b0119b402a6027256b395c8f1"
   end
 
   depends_on "meson" => :build
