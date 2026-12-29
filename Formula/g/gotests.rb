@@ -1,8 +1,8 @@
 class Gotests < Formula
   desc "Automatically generate Go test boilerplate from your source code"
   homepage "https://github.com/cweill/gotests"
-  url "https://github.com/cweill/gotests/archive/refs/tags/v1.10.1.tar.gz"
-  sha256 "ba8a77103902a6272a39be1be261e730f78001083dd99a2b137e70a75d473f63"
+  url "https://github.com/cweill/gotests/archive/refs/tags/v1.10.2.tar.gz"
+  sha256 "3ac0f77f8048c6c4bf7cd936cf0c8ebf637b12ac5a9259f02191568d5636d8e2"
   license "Apache-2.0"
   head "https://github.com/cweill/gotests.git", branch: "develop"
 
