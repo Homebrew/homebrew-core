@@ -12,12 +12,12 @@ class Moarvm < Formula
   end
 
   bottle do
-    manifest_sha256 "76d0e23b3e69b9e0cd60eabb036f5460434a094a6e9f720a7fce9f6c4b1692cb"
-    sha256 arm64_golden_gate: "67b458811eafd8b591b4e453485db99ebda781210c68f9280e8d9ed050df749d"
-    sha256 arm64_tahoe:       "7c745a7aa6c4e637ae74ed2f9a920ad83047f0049b4727801a8969605095689c"
-    sha256 arm64_sequoia:     "8828a9bbea189206c61fc38c5afeca18489df9aaf76efaf1e53545eb227c66d8"
-    sha256 arm64_linux:       "59692298507854d661a9d0f73a6ff61bf54f781358c14e86bececf6fc647a0c0"
-    sha256 x86_64_linux:      "09e48ca379307ee147ac5ee33c07a53751c9df03ed5a5fc403b7a88b1f99be9c"
+    manifest_sha256 "1a53f881bacc4840d58bc0e3295c0ba03730bef8613486a00bd04c0e8c8dfd0e"
+    sha256 arm64_golden_gate: "1dbb1cfc3bf9802ab504e31a9e80eee5a6d0909a6374ef824d3795a81186153f"
+    sha256 arm64_tahoe:       "d1c51c9bf2df2943d75b98d882b8dafc8926f4f8d80675f3134f3f52aab2838f"
+    sha256 arm64_sequoia:     "84c8e844ad28ea9a4f55fdeb34807fd2fd6c7db99a614f09ec83cbc998ef886b"
+    sha256 arm64_linux:       "04e817c15e48ea35aff8306eadab2bc48412627380d45f4a087ed50d7ab5f9b2"
+    sha256 x86_64_linux:      "463ab8ae51abec7726b8bd289a79fa2bace559f931e83d7bf6bd038e4adc25e0"
   end
 
   depends_on "pkgconf" => :build
