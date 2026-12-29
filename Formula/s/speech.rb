@@ -1,16 +1,16 @@
 class Speech < Formula
   desc "On-device speech toolkit for Apple Silicon: ASR, TTS, VAD, diarization"
   homepage "https://soniqo.audio"
-  url "https://github.com/soniqo/speech-swift/archive/refs/tags/v0.0.30.tar.gz"
-  sha256 "be18d1046ffd048ad3546022a6350d6cd5696237e2e5e5470749d7b150d10978"
+  url "https://github.com/soniqo/speech-swift/archive/refs/tags/v0.0.31.tar.gz"
+  sha256 "f977020053847e998ce18faead2f019625f0456153794519ab23df534ea90861"
   license "Apache-2.0"
   head "https://github.com/soniqo/speech-swift.git", branch: "main"
 
   bottle do
-    manifest_sha256 "65e68572cd144420032415a85da22cc908e5697aa465a4dc98c787d40e5e736d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a995af6939be012f4841a5c421e893eea168b0b2d7517415bb01151d15dc0742"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ab090ed3c7969c9ebce1b9f5ad314bbfcd82b81abc2a20a52850d5a7d773f0d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a311c559e0cc1ab390b0c70f3fb7dfcd2c9173d3c34cc328291b2a4d0ae71397"
+    manifest_sha256 "32e32ef4f93487580fb367dc0d70f5b9f29735b41c527be07e172424002e6db2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe9fe262bcaacc6327ff9ecf30ae9ee202ac2da81e8105dbb2e93e33f9af942f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a789d56c81a8a8b3c26184d415f83b1e4e8ffe2016ee70509517b1a10db81ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f17ef69614a9ee1049d935ac266fa6bf2eb7c8abce2c181d3a0ff4343486ae4e"
   end
 
   depends_on xcode: ["16.3", :build]
