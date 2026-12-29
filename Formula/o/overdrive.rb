@@ -12,11 +12,11 @@ class Overdrive < Formula
     sha256 cellar: :any_skip_relocation, all: "ab5d25c52a5f1232a16850e14242e3eb762fc026ac72fa4e4687e63ad954e138"
   end
 
-  uses_from_macos "libxml2" # for xmllint
-  uses_from_macos "openssl" # for openssl (non keg-only)
+  uses_from_macos "libxml2" => :no_linkage # for xmllint
+  uses_from_macos "openssl" => :no_linkage # for openssl (non keg-only)
 
   on_linux do
-    depends_on "util-linux" # for uuidgen
+    depends_on "util-linux" => :no_linkage # for uuidgen
   end
 
   deny_network_access!
