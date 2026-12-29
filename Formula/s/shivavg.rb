@@ -27,9 +27,9 @@ class Shivavg < Formula
   depends_on "libtool" => :build
 
   on_linux do
-    depends_on "freeglut"
-    depends_on "mesa"
-    depends_on "mesa-glu"
+    depends_on "freeglut" => :build
+    depends_on "libglvnd" => [:build, :test]
+    depends_on "mesa-glu" => [:build, :test]
   end
 
   # Apply upstream commit to fix build on Linux. Remove with next release.
@@ -96,7 +96,7 @@ class Shivavg < Formula
       %w[-framework OpenGL -Wno-deprecated-declarations]
     else
       %W[
-        -I#{formula_opt_include("mesa")} -L#{formula_opt_lib("mesa")}
+        -I#{formula_opt_include("libglvnd")} -L#{formula_opt_lib("libglvnd")}
         -L#{formula_opt_lib("mesa-glu")} -lEGL -lGLU -lGL
       ]
     end
