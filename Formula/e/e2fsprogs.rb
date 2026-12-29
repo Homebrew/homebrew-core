@@ -46,30 +46,29 @@ class E2fsprogs < Formula
   deny_network_access!
 
   def install
-    # Enforce MKDIR_P to work around a configure bug
-    # see https://github.com/Homebrew/homebrew-core/pull/35339
-    # and https://sourceforge.net/p/e2fsprogs/discussion/7053/thread/edec6de279/
-    args = [
-      "--prefix=#{prefix}",
-      "--sysconfdir=#{etc}",
-      "--disable-e2initrd-helper",
-      "MKDIR_P=mkdir -p",
+    rm_r("lib/uuid")
+
+    args = %W[
+      --sysconfdir=#{etc}
+      --disable-e2initrd-helper
+      --disable-libuuid
     ]
     args += if OS.linux?
       %w[
         --enable-elf-shlibs
         --disable-fsck
         --disable-uuidd
-        --disable-libuuid
         --disable-libblkid
         --without-crond-dir
       ]
     else
+      # Bypass looking for -luuid to use Apple's libSystem
+      ENV["ac_cv_lib_uuid_uuid_generate"] = "yes"
+
       ["--enable-bsd-shlibs"]
     end
 
-    system "./configure", *args
-
+    system "./configure", *args, *std_configure_args
     system "make"
 
     # Fix: lib/libcom_err.1.1.dylib: No such file or directory
@@ -80,7 +79,6 @@ class E2fsprogs < Formula
   end
 
   test do
-    assert_equal 36, shell_output("#{bin}/uuidgen").strip.length if OS.mac?
     system bin/"lsattr", "-al"
   end
 end
