@@ -28,6 +28,7 @@ class Topicctl < Formula
   def install
     ldflags = "-X main.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/topicctl"
+    generate_completions_from_executable(bin/"topicctl", shell_parameter_format: :cobra)
   end
 
   test do
