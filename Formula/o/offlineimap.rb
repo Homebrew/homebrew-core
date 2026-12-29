@@ -76,7 +76,11 @@ class Offlineimap < Formula
   allow_network_access! :build
 
   def install
-    virtualenv_install_with_resources
+    # Build an `:all` bottle
+    inreplace "offlineimap/utils/distro_utils.py", "/opt/homebrew", HOMEBREW_PREFIX
+
+    venv = virtualenv_install_with_resources
+    inreplace venv.site_packages.glob("keyring-*.dist-info/METADATA"), "/opt/homebrew", HOMEBREW_PREFIX
 
     etc.install "offlineimap.conf", "offlineimap.conf.minimal"
   end
