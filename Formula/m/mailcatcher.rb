@@ -7,12 +7,12 @@ class Mailcatcher < Formula
   revision 2
 
   bottle do
-    manifest_sha256 "48da57da7cf0e58c9b571c3b832dc07648fcdf498eb5557bbf39e3bd9d7563d3"
-    sha256 cellar: :any, arm64_golden_gate: "ea74ae070fccad891c9fd20f08bf085e2ea95d8dea5a840f7db8eabb1379acf9"
-    sha256 cellar: :any, arm64_tahoe:       "374eb24bc9b4bb16f262b72bdc74ad38aa486ebdf44dc2876ef9c058d4e1aa1c"
-    sha256 cellar: :any, arm64_sequoia:     "f161cba4425310c55c772cfdd4e19275fb0053165003ac73bd9c0081c49105d8"
-    sha256 cellar: :any, arm64_linux:       "4a005a007476ac29563930739c6fc602ad4f4c5a65c85663a60b494e24ca8981"
-    sha256 cellar: :any, x86_64_linux:      "4514cfc9256532af98dca1fb3b3a885d854e65a97c76533f8e2b90af2e583e70"
+    manifest_sha256 "a4579f87cda41446d0e09791cc5d0392525d77d75ef069b120b7531b69348468"
+    sha256 cellar: :any, arm64_golden_gate: "d8497bdfa294edf98b84b97420c876899c06148addd610561914856fb04beb57"
+    sha256 cellar: :any, arm64_tahoe:       "10ce2a3af5eb13b69f31b248287960fd194ac35d2933f4eabf83b3f84d869690"
+    sha256 cellar: :any, arm64_sequoia:     "851329c07bc54b6742a7f4ea366fc93924f776f4de4791df8e8655dce7274f20"
+    sha256 cellar: :any, arm64_linux:       "8d5db865bb6250abb750c61db9a2bd95077cc803cc7ae240a88643d8f470de8d"
+    sha256 cellar: :any, x86_64_linux:      "2ad35deacb88e42324ae4f20609b3015515594824788862cb38256c2c3e58f51"
   end
 
   depends_on "pkgconf" => :build
