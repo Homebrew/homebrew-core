@@ -15,12 +15,12 @@ class HermesAgent < Formula
   end
 
   bottle do
-    manifest_sha256 "335468360c6fb94f71e48719ea68d2c625ba5b23979f2f3ca4d2d5824163b4fb"
-    sha256 cellar: :any, arm64_golden_gate: "30a8960ce7bb452756f1c16ad729f563b4d1ec1ecec2dbb91dcf362164121e68"
-    sha256 cellar: :any, arm64_tahoe:       "cfdbdbff73901691faf881622ed3d220704f18f500c9241299ddd302640f4382"
-    sha256 cellar: :any, arm64_sequoia:     "1208d615b4d0776eca38b6e272b8ebefc34bda098bfd88a15f5436e765ffafcd"
-    sha256 cellar: :any, arm64_linux:       "23c6d81744a6b3dd2bbbb123940cab485b436c88aca83a11bf512a1632ccb5d4"
-    sha256 cellar: :any, x86_64_linux:      "4448b7d8e69193c91aeb34a153f47b96252d3b002c2da5cc3fb8ab498ac2ebcb"
+    manifest_sha256 "4f826502fcfbbf1035c9c3b0b573642d56f71479b62075e93b9902063591f4be"
+    sha256 cellar: :any, arm64_golden_gate: "d9378b4ea91d1e1d95045ab5d8211b328ed3f5e771f636a9aa74046c0a8e2d20"
+    sha256 cellar: :any, arm64_tahoe:       "2548fedefbd8a4ce294e9c434ae84af3bb8cf5d58fe464e8f249538e316afb79"
+    sha256 cellar: :any, arm64_sequoia:     "20257291c7f034fa429300882c8eb1aea8947a277f702cf36591715bbecfc957"
+    sha256 cellar: :any, arm64_linux:       "4f40e1e59cc7fe17fba3b4bbc08a4e6b11ca668b4715736c3668b61f5121d11f"
+    sha256 cellar: :any, x86_64_linux:      "f9bd60976ee6af21b5bbe4f39f95b469bf6c935b03579f5b3041568a70a4f07b"
   end
 
   depends_on "buf" => :build # for nemo-relay
