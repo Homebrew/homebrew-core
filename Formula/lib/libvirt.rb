@@ -46,9 +46,9 @@ class Libvirt < Formula
 
   on_linux do
     depends_on "acl"
+    depends_on "libblkid"
     depends_on "libnl"
     depends_on "libtirpc"
-    depends_on "util-linux" # for libblkid
   end
 
   deny_network_access!
