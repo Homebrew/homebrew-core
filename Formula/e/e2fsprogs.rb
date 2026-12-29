@@ -9,7 +9,8 @@ class E2fsprogs < Formula
     "LGPL-2.0-only",     # lib/e2p
     "MIT",               # lib/et, lib/ss
   ]
-  compatibility_version 1
+  revision 1
+  compatibility_version 2
   head "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git", branch: "master"
 
   livecheck do
@@ -37,9 +38,9 @@ class E2fsprogs < Formula
     depends_on "gettext"
   end
 
-  on_linux do
-    keg_only "it conflicts with the bundled copy in `krb5`"
-  end
+  # These used to also be provided by the `krb5` formula
+  link_overwrite "bin/compile_et", "include/com_err.h", "lib/libcom_err.so"
+  link_overwrite "share/et/et_c.awk", "share/et/et_h.awk", "share/man/man1/compile_et.1"
 
   deny_network_access!
 
