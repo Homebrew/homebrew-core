@@ -12,7 +12,7 @@ class UtilLinux < Formula
     "LGPL-2.1-or-later",
     :public_domain,
   ]
-  revision 1
+  revision 2
   compatibility_version 1
 
   # The directory listing where the `stable` archive is found uses major/minor
@@ -40,6 +40,7 @@ class UtilLinux < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
+  depends_on "libblkid"
   depends_on "libuuid"
 
   uses_from_macos "libxcrypt"
@@ -62,16 +63,18 @@ class UtilLinux < Formula
   deny_network_access!
 
   def install
-    # Homebrew-specific workaround to avoid building another `libuuid`.
+    # Homebrew-specific workaround to avoid building another libblkid and libuuid.
     # `--disable-libuuid` should not be used as that will disable utilities too.
     # This workaround can be avoided if Homebrew supports split/subpackage
     inreplace_libadd_files = %w[
       disk-utils/Makemodule.am
       libfdisk/src/Makemodule.am
+      libmount/src/Makemodule.am
       misc-utils/Makemodule.am
+      sys-utils/Makemodule.am
     ]
-    inreplace inreplace_libadd_files, /\blibuuid\.la\b/, "-luuid"
-    inreplace "Makefile.am", %r{^include libuuid/Makemodule.am}, "# \\0"
+    inreplace inreplace_libadd_files, /\blib(blkid|uuid)\.la\b/, "-l\\1"
+    inreplace "Makefile.am", %r{^include lib(blkid|uuid)/Makemodule.am}, "# \\0"
 
     args = %W[--disable-silent-rules --disable-asciidoc --with-bashcompletiondir=#{bash_completion}]
 
