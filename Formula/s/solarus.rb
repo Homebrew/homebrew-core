@@ -37,7 +37,7 @@ class Solarus < Formula
   depends_on "sdl2_ttf"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd" => :no_linkage # dlopen by glad
   end
 
   deny_network_access!
