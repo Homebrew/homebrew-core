@@ -1,19 +1,18 @@
 class Fnox < Formula
   desc "Fort Knox for your secrets - flexible secret management tool"
   homepage "https://fnox.jdx.dev/"
-  url "https://github.com/jdx/fnox/archive/refs/tags/v1.55.0.tar.gz"
-  sha256 "85096848a651303cbbb2ce224068607575e190f876e6928b0492bb3a3efd1c7d"
+  url "https://github.com/jdx/fnox/archive/refs/tags/v1.56.0.tar.gz"
+  sha256 "2f911338ef60ca9b64e714652fc4ba11a19ad434cd9e6967e55d7ed2f36777f3"
   license "MIT"
-  revision 1
   head "https://github.com/jdx/fnox.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d2e06a5835487842e6836ae2dea9b76f5993433aae085083c59b53b4b7ec9203"
-    sha256 cellar: :any, arm64_golden_gate: "47827252a3725345284589ee437a13c846113c615707eb3283c2b72b6b9b38df"
-    sha256 cellar: :any, arm64_tahoe:       "9398f20d4cf5f163b152d48054ff8d85738a8d6a1a77f5d23f7f76f290aa5404"
-    sha256 cellar: :any, arm64_sequoia:     "417757e7c30383dfe74baa4a83a18d283fd8aff02899f85c83a64dfe64b8a248"
-    sha256 cellar: :any, arm64_linux:       "dd51772221a56433dc3036db245cbf7c5859e8e91d932abe9de401b1c2459fb0"
-    sha256 cellar: :any, x86_64_linux:      "6225aff5ac4db6dd6a83e8d332ccdca533824a4e306764d0c0a45e337e2bdc78"
+    manifest_sha256 "0b23d5a52ef3d3a6cb1ee63e231463adac7f581ebf1cd4b3ab7d28a652135c28"
+    sha256 cellar: :any, arm64_golden_gate: "005c0347107373e11c65e28afa2bc27694c64e97d7d5c90e2555f865cd8bb426"
+    sha256 cellar: :any, arm64_tahoe:       "2f8992b9be729e5e017d5e6101642b0d43fa2b080ae93255adad15c402941dcb"
+    sha256 cellar: :any, arm64_sequoia:     "ff4743f9c0fa9fb792cee7afe701ee7a8e4393564731c2acb0c6820f949b3247"
+    sha256 cellar: :any, arm64_linux:       "62635d15882b01103eaf133e15ff554d0257b1072a19ab4e37e61c7dd22f071c"
+    sha256 cellar: :any, x86_64_linux:      "f80f1f19cc0f1fc3dbbfc228b65c38e466f4dd504153dca80a5ad998b641ec11"
   end
 
   depends_on "pkgconf" => :build
