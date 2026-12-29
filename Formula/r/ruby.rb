@@ -28,12 +28,13 @@ class Ruby < Formula
   end
 
   bottle do
-    manifest_sha256 "000a719a7369ddabb0dba1ef2568fb10d088367eac15472dc9f42a103f7f38fb"
-    sha256 arm64_golden_gate: "d8204a78ac0dc4ded3a082cdf722f8fdd9777bd068a4d58f6cbde5867ea41a1c"
-    sha256 arm64_tahoe:       "a6724bc3e951d9250889bd882f5c883ff51c6fbd6234c00810b47a41d5b858bf"
-    sha256 arm64_sequoia:     "12a6534fd5abfdc1c31bec3251b844daa80c548bd47279132f5b7c08eee9075c"
-    sha256 arm64_linux:       "761df0fc12ee912cab97053196c7e00f26d7a579f7925a3ac6625cfa8ec743db"
-    sha256 x86_64_linux:      "4a3e7a19747a501829a9d9eff0c5a8ddd32d0770584e94f160a02a72c1fb2a40"
+    rebuild 1
+    manifest_sha256 "c640abf7a2878f2106898eb49d3335c797c416e81a4ddd7ce00f9ed706623444"
+    sha256 arm64_golden_gate: "3800b0d59143225aa48916078777ce72b5ac3c35be28c7ca330db3854073b89e"
+    sha256 arm64_tahoe:       "b5f4c81c85d4abdf0e889f3a3cf6b631342744f52e457530cbac222c06d59e3a"
+    sha256 arm64_sequoia:     "e25884ac0dbdeb3a4f3b52fe97e3f9f94c921c245ffaaf86d9ee0e1aff0b57ae"
+    sha256 arm64_linux:       "9e314d0bc2c18252090e251172d21120495dec824fabdc1e786d85b99d1f1220"
+    sha256 x86_64_linux:      "4c56524e7e6620fe16eb809a6749aaca430c0728d0e1265e31cb24fd8ed27a32"
   end
 
   head do
@@ -165,6 +166,7 @@ class Ruby < Formula
           alias :old_default_bindir :default_bindir
           alias :old_ruby :ruby
           alias :old_default_specifications_dir :default_specifications_dir
+          alias :old_default_user_install :default_user_install
         end
 
         def self.default_user_install
