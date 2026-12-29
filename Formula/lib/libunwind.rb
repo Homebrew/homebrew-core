@@ -1,10 +1,10 @@
 class Libunwind < Formula
   desc "C API for determining the call-chain of a program"
   homepage "https://www.nongnu.org/libunwind/"
-  url "https://github.com/libunwind/libunwind/releases/download/v1.8.3/libunwind-1.8.3.tar.gz"
-  sha256 "be30d910e67f58d82e753231f1357f326a1a088acf126b21ff77e60aab19b90b"
+  url "https://github.com/libunwind/libunwind/releases/download/v1.10.0/libunwind-1.10.0.tar.gz"
+  sha256 "ba20d855c85615a61be2a9372cac3ffd271900804ad372c38b7b34e0c2a07ee4"
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url :stable
