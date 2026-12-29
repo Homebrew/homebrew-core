@@ -12,20 +12,20 @@ class Libgig < Formula
   end
 
   bottle do
-    manifest_sha256 "1d731245da293266f981f9f2edf1f949e75f6778d9ebdf905672a7f3e0f2af48"
-    sha256 cellar: :any, arm64_golden_gate: "22aceba70b09b0e590d38c37c54f5da80507300be4a83e6ca103a65dd5905b25"
-    sha256 cellar: :any, arm64_tahoe:       "709c6f82737e01325335fe8b829b363041dcdcaefd339f70938d6db33cebcc36"
-    sha256 cellar: :any, arm64_sequoia:     "2c8e798f84258ce101d047efd34db83e9aa338b86bbdf6e86caee48ea295e4fe"
-    sha256 cellar: :any, arm64_linux:       "a873eef5a88f386782c649476c20ed0fa2b1a42c044d77add8c712f50ec404ed"
-    sha256 cellar: :any, x86_64_linux:      "717e49655ec1d9eb1398307ad5a5c66d12a901a26cb02b2f7a057531ec0fdaee"
+    rebuild 1
+    manifest_sha256 "05ed33a5415602e1f2aa39158a734fb59a0178540d5519c3ea0b7d50b1786435"
+    sha256 cellar: :any, arm64_golden_gate: "29bdf9681c009966017bd02a6ac72f1554df235635a6bd76854cbec50a158724"
+    sha256 cellar: :any, arm64_tahoe:       "0b7d4f88a268a3f560eeb56ba138ad0d512f660f8b684ad97c5f626fee3b2841"
+    sha256 cellar: :any, arm64_sequoia:     "d63f61466a1c47ef3c0c1dcf32be445d176304480f6f4a52678327640d9547d1"
+    sha256 cellar: :any, arm64_linux:       "bf63f1985dc50760709db566c5eed4decdee5c6ee66fd8dcfdbc9583dc753f22"
+    sha256 cellar: :any, x86_64_linux:      "d8764aa52991b026364fb49466a683588e28ba8442cae182ebc1f46f69df8a8b"
   end
 
   depends_on "pkgconf" => :build
   depends_on "libsndfile"
 
   on_linux do
-    depends_on "e2fsprogs"
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!
