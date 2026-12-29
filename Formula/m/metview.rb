@@ -12,27 +12,28 @@ class Metview < Formula
   end
 
   bottle do
-    manifest_sha256 "a0d8620c2b5676e6545615f0a1e1bd92764174aad3da38b4dfd962c02152e0f7"
-    sha256 cellar: :any, arm64_golden_gate: "dfb282b1c5507e99fb619cde5a4c87802b82888db63dbfb8e4eed976e4a9ed9a"
-    sha256 cellar: :any, arm64_tahoe:       "4dee35909fa7bc6d88967a6912e0353ae2ecabb62d94d662fb0c5a4bc98d4a13"
-    sha256 cellar: :any, arm64_sequoia:     "2a203d99f7c6c5925331c1ff4bba1ed94657b65b23e1bdb326c079b2ec81da21"
-    sha256 cellar: :any, arm64_linux:       "580d042ccf9f5fb138a2e926881164f2322efd899c0ba15df093fcb3d87663cf"
-    sha256 cellar: :any, x86_64_linux:      "ea204f35e438b8a3d66bcdf364019603d48a22426c640f65d15bd38c722e2d7a"
+    rebuild 1
+    manifest_sha256 "b18030668f3d6105085f95ed8d6b6b665425ee9e4115dfdcbf68e382f4730b27"
+    sha256 cellar: :any, arm64_golden_gate: "b8373a55eaa5fe6f603b5af8fca4237aa9e4d3c481a7a0fc51594990092a3edb"
+    sha256 cellar: :any, arm64_tahoe:       "41745e808f0f20ad717d2ade8986687a9fdeced83692afdfe4275068c35b0566"
+    sha256 cellar: :any, arm64_sequoia:     "3dc777b37a5dd81209e5d28c5dd14870ff4bb21abf138cd01474fa704f854941"
+    sha256 cellar: :any, arm64_linux:       "bd2a50abfa8d0942abfdfc64594634378ea23e9d80d643dfb9a0b859703c5caf"
+    sha256 cellar: :any, x86_64_linux:      "7703a7e3148f1bad9dee0bc5ed2e1fc8c88ea072192cedcb7b670cd87df6a4ac"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
-  depends_on "cairo"
   depends_on "eccodes"
   depends_on "eigen" => :no_linkage
   depends_on "fftw"
+  depends_on "gcc" # for gfortran
   depends_on "gdbm"
-  depends_on "glib"
   depends_on "libaec"
   depends_on "lz4"
   depends_on "magics"
   depends_on "netcdf"
   depends_on "netcdf-cxx"
+  depends_on "openblas"
   depends_on "pango"
   depends_on "qt5compat"
   depends_on "qtbase"
@@ -45,16 +46,12 @@ class Metview < Formula
   uses_from_macos "curl"
 
   on_macos do
-    depends_on "gcc" # for gfortran
-    depends_on "gettext"
-    depends_on "harfbuzz"
     depends_on "libomp"
   end
 
   on_linux do
     depends_on "libtirpc"
-    depends_on "openblas"
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   allow_network_access! :test
@@ -74,6 +71,8 @@ class Metview < Formula
         -DRPC_PATH=#{formula_opt_prefix("libtirpc")}
         -DRPC_INCLUDE_DIR=#{formula_opt_include("libtirpc")}/tirpc
       ]
+    else
+      args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs"
     end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
