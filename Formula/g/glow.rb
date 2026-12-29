@@ -1,8 +1,8 @@
 class Glow < Formula
   desc "Render markdown on the CLI"
   homepage "https://github.com/charmbracelet/glow"
-  url "https://github.com/charmbracelet/glow/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "84e681f919fdbc0d004d4b8bf04bf9ea270de849763f324220264f97ce98e4d6"
+  url "https://github.com/charmbracelet/glow/archive/refs/tags/v3.1.1.tar.gz"
+  sha256 "fd911d7b81962914c8ee47d0a861a3b99bd246a4acfec523b4a6169f89d92499"
   license "MIT"
   compatibility_version 1
 
