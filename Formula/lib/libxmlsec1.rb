@@ -15,12 +15,12 @@ class Libxmlsec1 < Formula
   end
 
   bottle do
-    manifest_sha256 "014b0e8bbfb5a7ff9d42866733029cecd2afa0c88e4496a18eb62c508f33655c"
-    sha256 cellar: :any, arm64_golden_gate: "291e4edfb032ad38b4990cdf504175c2d5c70dbfacdcf50f03f7804ecf86f444"
-    sha256 cellar: :any, arm64_tahoe:       "514ba1e09ca108ffd3fb6f1b08b71960943524e2f086b232e9c4ec0870288e81"
-    sha256 cellar: :any, arm64_sequoia:     "d832a71f46f7c8c8e9b63b1cc1620daf30a7993d0fb7475c89251e53b4d168b8"
-    sha256 cellar: :any, arm64_linux:       "92ae5b98d8a7c680de56508a76dd02ca8ed457619f500a2029fcaf2f0ac1deca"
-    sha256 cellar: :any, x86_64_linux:      "494b438bb6f2fbebe55c6a6e0d76bc3cca381d423f3e2e0714065325a895f8a4"
+    manifest_sha256 "fdbf9aed8c6c392bcb6937350c786c68e890c4d793622b915dae1b8ced9c6782"
+    sha256 cellar: :any, arm64_golden_gate: "dbbe37337a128e437235e033ac740f03141e72cf1e940cf354ae05e6f9ebeb87"
+    sha256 cellar: :any, arm64_tahoe:       "716a49541621892f377d7762bfea9e2ed2542a0f3a51aef04ce95104d02d8792"
+    sha256 cellar: :any, arm64_sequoia:     "19e30ad107097e1f018bb1f821534ea0081975d09d827ed3f73e07deb87ca7f1"
+    sha256 cellar: :any, arm64_linux:       "73190d0428784d0fd69c395b4dbde7891e342c46f94eda0e4f5dd48bb4c211b1"
+    sha256 cellar: :any, x86_64_linux:      "6744a73858ebed6973f6f1bb381c866e8132eb1272096f6aa06d129c3b20655f"
   end
 
   depends_on "pkgconf" => :build
