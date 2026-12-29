@@ -23,18 +23,15 @@ class Tmpreaper < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "2c0688fa5f46502a1b12339adaf4d7af1a746046dea9f400729968265944f1fe"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
-
   on_linux do
-    depends_on "e2fsprogs"
-    depends_on "util-linux"
+    depends_on "e2fsprogs" => :build
+    depends_on "util-linux" # for libmount
   end
 
   deny_network_access!
 
   def install
-    system "./configure", "--prefix=#{prefix}", "--sysconfdir=#{etc}"
+    system "./configure", "--sysconfdir=#{etc}", *std_configure_args
     system "make", "install"
   end
 
