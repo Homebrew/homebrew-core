@@ -1,10 +1,9 @@
 class ScIm < Formula
   desc "Spreadsheet program for the terminal, using ncurses"
   homepage "https://github.com/andmarti1424/sc-im"
-  url "https://github.com/andmarti1424/sc-im/archive/refs/tags/v0.8.5.tar.gz"
-  sha256 "49adb76fc55bc3e6ea8ee414f41428db4aef947e247718d9210be8d14a6524bd"
+  url "https://github.com/andmarti1424/sc-im/archive/refs/tags/v0.8.6.tar.gz"
+  sha256 "7f1247b6163744223cb4b5cff226ce4a4b0fe50f270db95a5161600a16291fb0"
   license "BSD-4-Clause"
-  revision 5
   head "https://github.com/andmarti1424/sc-im.git", branch: "main"
 
   bottle do
