@@ -1,8 +1,8 @@
 class Kubecm < Formula
   desc "KubeConfig Manager"
   homepage "https://kubecm.cloud"
-  url "https://github.com/sunny0826/kubecm/archive/refs/tags/v0.36.1.tar.gz"
-  sha256 "49647814efd10e35f061e53a0d254c93c5aa32d67f893afa88e83ee9624304c4"
+  url "https://github.com/sunny0826/kubecm/archive/refs/tags/v0.36.2.tar.gz"
+  sha256 "c4d2dcf6b5f40a4dc2442f54d1b7613871edfcddca0de0a71bad044904277f76"
   license "Apache-2.0"
   head "https://github.com/sunny0826/kubecm.git", branch: "master"
 
