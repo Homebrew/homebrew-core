@@ -19,8 +19,8 @@ class GlibmmAT266 < Formula
     sha256 cellar: :any, arm64_sequoia:     "bce012b3a12e40f864a36c45d90cf6adbc6c344855c8d62cd7b49f2394a0be01"
     sha256 cellar: :any, arm64_sonoma:      "fe0d6c585d84e7fb5e3953fba3a03b69a949af81261d7b6370c410235f1cb11a"
     sha256 cellar: :any, sonoma:            "ccadfbceda2c029d7ed9dd6b8e623b2c9a2cc6d18fde9240059b444278c3b0ec"
-    sha256               arm64_linux:       "64f9176e60b0055149f76946c91b4b2bdea8c77424835806d769a373a68daede"
-    sha256               x86_64_linux:      "30e40aa643a9b494331eba01176b710361ad4479434b9aa56ff2ba4c04478648"
+    sha256 cellar: :any, arm64_linux:       "64f9176e60b0055149f76946c91b4b2bdea8c77424835806d769a373a68daede"
+    sha256 cellar: :any, x86_64_linux:      "30e40aa643a9b494331eba01176b710361ad4479434b9aa56ff2ba4c04478648"
   end
 
   depends_on "meson" => :build
