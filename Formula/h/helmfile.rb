@@ -8,12 +8,12 @@ class Helmfile < Formula
   head "https://github.com/helmfile/helmfile.git", branch: "main"
 
   bottle do
-    manifest_sha256 "21bdcbaf52dea26e9cd8145daa684f191165ef46094865ac5fa5880b7d94ad5b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aba710ce36690d91a26721c6885722ea5644dbbf6d6ee75a59b31456ba87ca47"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8ccc8e339ff70cb2152700c5db0003b31d92a5466dfb35ed4932b5b9a8bcbbd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4f4bfd233b228cd704af29422904b4c752a48a8f6e9d9db9a2c67b12413d6385"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dd1b806aa6828cf77d7c870c42737127d32e7a4ee67c69a82e68b1df80c61df2"
-    sha256 cellar: :any,                 x86_64_linux:      "752fa018cff19ef1f5e9ba816522b3737467f0c39a5b14fa6b2568281f01ddde"
+    manifest_sha256 "cae355fab0357e24a3954833641e1fa521d63ec760f17166df0ebcd67516f8f9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "869cb2d936bc32a2ce0a2cbe74dcee6e21709a0c4f2d06cdcb9202897ea81c62"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "def9214f487560ff83828301449feb27c64d9627f17e8a4e44a9e315023a4417"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19786f472446cfb7ebec8285debee5c048adcd6769aca6ce8afb11c60202b57b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fc067125b4bb22eaaac962b1d32b644af7782d97745f0a387f56ebbcf68c2cac"
+    sha256 cellar: :any,                 x86_64_linux:      "c2fcc9a79daf5be86acc0114bc661cb6d0bd9dc7d0a09e6068b532eceb47e4dc"
   end
 
   depends_on "go" => :build
