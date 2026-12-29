@@ -24,24 +24,24 @@ class Babl < Formula
     sha256 x86_64_linux:      "2a3b46660626a3fa045698091d52ebf8b4633a59e8058b5b231f9561d1a38612"
   end
 
-  depends_on "glib" => :build # to add to PKG_CONFIG_PATH for gobject-introspection
   depends_on "gobject-introspection" => [:build, :test]
   depends_on "meson" => :build
   depends_on "ninja" => :build
-  depends_on "pcre2" => :build # to add to PKG_CONFIG_PATH for glib
   depends_on "pkgconf" => :build
   depends_on "vala" => :build
   depends_on "little-cms2"
 
-  uses_from_macos "libffi" => :build # to add to PKG_CONFIG_PATH for glib
-
-  on_linux do
-    depends_on "util-linux" => :build # to add to PKG_CONFIG_PATH for glib
-  end
-
   deny_network_access!
 
   def install
+    # Help find `gobject-introspection` as superenv doesn't add dependencies of build dependencies
+    Formula["gobject-introspection"].runtime_dependencies.each do |dep|
+      dep_f = dep.to_formula
+      ENV.append_path "PKG_CONFIG_PATH", dep_f.opt_lib/"pkgconfig" if (dep_f.opt_lib/"pkgconfig").exist?
+      ENV.append_path "PKG_CONFIG_PATH", dep_f.opt_share/"pkgconfig" if (dep_f.opt_share/"pkgconfig").exist?
+      ENV.append "HOMEBREW_DEPENDENCIES", dep_f.name, ","
+    end
+
     system "meson", "setup", "build", "-Dwith-docs=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
