@@ -1,8 +1,8 @@
 class Txr < Formula
   desc "Lisp-like programming language for convenient data munging"
   homepage "https://www.nongnu.org/txr/"
-  url "https://www.kylheku.com/cgit/txr/snapshot/txr-306.tar.bz2"
-  sha256 "367597601ff5e26b8469d64dcaf098dbabaf2078385c0fe84f24ab4441b3d145"
+  url "https://www.kylheku.com/cgit/txr/snapshot/txr-307.tar.bz2"
+  sha256 "9af46e280080397365c5b90057cac5693e03d0d186d33581df636462d2320f84"
   license "BSD-2-Clause"
 
   livecheck do
