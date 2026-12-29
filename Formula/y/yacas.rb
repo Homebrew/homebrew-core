@@ -1,8 +1,8 @@
 class Yacas < Formula
   desc "General purpose computer algebra system"
   homepage "https://www.yacas.org/"
-  url "https://github.com/grzegorzmazur/yacas/archive/refs/tags/v1.9.1.tar.gz"
-  sha256 "36333e9627a0ed27def7a3d14628ecaab25df350036e274b37f7af1d1ff7ef5b"
+  url "https://github.com/grzegorzmazur/yacas/archive/refs/tags/v26.12.0.tar.gz"
+  sha256 "d96bd30c73ed6dae222adc436714db85da69d1fb032db4d24d29a99469c407f6"
   license "LGPL-2.1-or-later"
 
   bottle do
