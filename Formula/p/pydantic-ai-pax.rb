@@ -8,12 +8,12 @@ class PydanticAiPax < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3626dc214cfe513c7c826d5628a0a9649488ed0aaaed99c6e2043742e436c8b6"
-    sha256 cellar: :any, arm64_golden_gate: "4b7ddf4715b1380425e1a63e12f2e53dad786e4c6888cea4a60ff443693483cc"
-    sha256 cellar: :any, arm64_tahoe:       "e94ba5117fe367afdb7f79d69ccbf360ab61548eec00c21ea793c73b8861dc5d"
-    sha256 cellar: :any, arm64_sequoia:     "2ca3f6699f2978076c62d3efd582fd5e80117888fd6dc8742a7436e4a66ca5a5"
-    sha256 cellar: :any, arm64_linux:       "447d93351e7989609e96c0e909b3559ab402f30cd320b4302d04be477032ae24"
-    sha256 cellar: :any, x86_64_linux:      "86040501e09919f5a8bdbbe02f4eb0a60dc721b8ab5480dbccce367642f4afe5"
+    manifest_sha256 "51aebb119286fb57b443c821ac7cbd233d74eaddcaa7abcd955e9feffe1e9fad"
+    sha256 cellar: :any, arm64_golden_gate: "3f9c7425702f5b87863c32f31177b3c287dc9c190043ec4a077cd8f84a15de87"
+    sha256 cellar: :any, arm64_tahoe:       "87a52461ce594e862a418e1931b3262402277c63a2dd73eb4c6f2273a406e1c9"
+    sha256 cellar: :any, arm64_sequoia:     "b8701ca1ef4fbe4bf6a5f5fb38c57b54c2ae52fe38af0630b5d9c9300c619eeb"
+    sha256 cellar: :any, arm64_linux:       "580c0c367cd85424e8879c76d55a6e760a0da4c6db5e2fa61837deb2d174a0df"
+    sha256 cellar: :any, x86_64_linux:      "eafc08255d1a302427488b1df57286dcc9f212a94ba580c5ec0e4e30d645014b"
   end
 
   depends_on "pkgconf" => :build
