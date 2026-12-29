@@ -29,6 +29,7 @@ class Vfkit < Formula
     version_ldflags = "-X github.com/crc-org/vfkit/pkg/cmdline.gitVersion=#{version}"
     system "make", "out/vfkit-#{arch}", "VERSION_LDFLAGS=#{version_ldflags}"
     bin.install "out/vfkit-#{arch}" => "vfkit"
+    generate_completions_from_executable(bin/"vfkit", shell_parameter_format: :cobra)
   end
 
   test do
