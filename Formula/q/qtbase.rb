@@ -21,12 +21,13 @@ class Qtbase < Formula
   end
 
   bottle do
-    manifest_sha256 "acb2d059f8e4bbc2b16f8b1b04e97518bebf84801836d1778f933745725a5063"
-    sha256 cellar: :any, arm64_golden_gate: "1a8b070a26e708f0dacc7bf8c19203d2d132c7717eaa99069620ec658a96932a"
-    sha256 cellar: :any, arm64_tahoe:       "7c144b7c6c835d6a1ba804abe7766b78a3ebeb3f731c66b0a261882f60619da7"
-    sha256 cellar: :any, arm64_sequoia:     "76d09020ac3fd8353fd7e11f01cfa5a5d22ab0a6c0cfb3680c43fd285682e8ec"
-    sha256 cellar: :any, arm64_linux:       "d2bbf40b5acc4ae2c9ab6995ede531bd5af74eaee624e086ef46caff620716b1"
-    sha256 cellar: :any, x86_64_linux:      "0bc01f8222b4e8bca6f8bcbcaa012b3947ef9aeaa7f7528894f5ad603732fbd5"
+    rebuild 1
+    manifest_sha256 "b12b712a3239e23c09ab082b206f0b5208ed6a773512fe618b7bef93654d2e94"
+    sha256 cellar: :any, arm64_golden_gate: "f6ce8aa0c5db8dec38588aa0199db23ecbdf8827eb518b3057caeecf9e2839f4"
+    sha256 cellar: :any, arm64_tahoe:       "00c981fecaedeebea1da54d0b9eb2735cd564f5407c09d62ed950e890ece5d40"
+    sha256 cellar: :any, arm64_sequoia:     "8c7567ffe101556f39427392fb08d6dfefab382f5b35b8a32ba8a0749904215e"
+    sha256               arm64_linux:       "3dc0349d44e29d72d2f775ab8252513190f49e7784069886c7b6964300301631"
+    sha256               x86_64_linux:      "60b583f1413bf75ea894ce7739df3ab36bf1ceb3a0a5e773b7159b88a97283e0"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -62,12 +63,12 @@ class Qtbase < Formula
     depends_on "gdk-pixbuf"
     depends_on "gtk+3"
     depends_on "libdrm"
+    depends_on "libglvnd"
     depends_on "libice"
     depends_on "libsm"
     depends_on "libx11"
     depends_on "libxcb"
     depends_on "libxkbcommon"
-    depends_on "mesa"
     depends_on "pango"
     depends_on "systemd"
     depends_on "wayland"
