@@ -1,8 +1,8 @@
 class SSearch < Formula
   desc "Web search from the terminal"
   homepage "https://github.com/zquestz/s"
-  url "https://github.com/zquestz/s/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "9dd80e19b2287abf2689b8f9fd424fdfad9abdc51b69e3a550579db69d6c8f6f"
+  url "https://github.com/zquestz/s/archive/refs/tags/v0.8.2.tar.gz"
+  sha256 "11c0566d9162cea0e20415a5205291c3397a04f75830e7c43d9344277cf2667d"
   license "MIT"
   head "https://github.com/zquestz/s.git", branch: "master"
 
