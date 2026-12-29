@@ -7,12 +7,12 @@ class Fnox < Formula
   head "https://github.com/jdx/fnox.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ee36eadce16fcde97f04fb9420b7d91bb5b3dc805d10ec933915bc7338e91a8c"
-    sha256 cellar: :any, arm64_golden_gate: "bd1eb313a6bccb14b914f3fab96c9b521958394a740e0ad34a123d1e4745a919"
-    sha256 cellar: :any, arm64_tahoe:       "9807caf94ea08984c87464f933de1668bd446b5fec53add898eeb760a390278c"
-    sha256 cellar: :any, arm64_sequoia:     "dc98c10f5f95ebf7d1d12ef530b7921d5271b2cef23427f3dcb169c2b42aad8b"
-    sha256 cellar: :any, arm64_linux:       "a85ad268f6d2bab0580a26b48ef51f2419a36974a7dbc2623f4d8ef97d5f3941"
-    sha256 cellar: :any, x86_64_linux:      "836e65e686b059f783d4e0bcdb9faa001d409744802847c25c938b57772ab738"
+    manifest_sha256 "3227a0325afad6de43803d77dad5ee66984b903d9f40312973cfd6afb4768561"
+    sha256 cellar: :any, arm64_golden_gate: "7fe3e97ec2800b7a852fe8153428e273b770dd46667ac5409a7b2a4f18427c04"
+    sha256 cellar: :any, arm64_tahoe:       "45e614927c934b46d97936ef5aff9aeed7315a1843f6e58b4d53642079257069"
+    sha256 cellar: :any, arm64_sequoia:     "1d91cff9df76ab508456f0b08477447ca89c686703823f3bf8f0f9d349cd0687"
+    sha256 cellar: :any, arm64_linux:       "59cb98038f9e66f9e56299e329711ec25ea0a7a67eec5db3109b4c682498ac8c"
+    sha256 cellar: :any, x86_64_linux:      "d87aa3b3fecf4a143939a5d96a7d55414fafd748259a515eab6a51817829c6a9"
   end
 
   depends_on "pkgconf" => :build
