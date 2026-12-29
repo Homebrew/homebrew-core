@@ -13,12 +13,13 @@ class Libks < Formula
   head "https://github.com/signalwire/libks.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1219cfc4a8178c19e4dd8f0b467fbe7a50867877988bc7fe9b879eb73f2ae9e4"
-    sha256 cellar: :any, arm64_golden_gate: "e6ec7fe5f3b2dadc28ce2a8a50046bc44b9b374dc2761e9381a85aaec2d17a19"
-    sha256 cellar: :any, arm64_tahoe:       "d1c025f775f354fec28248f5914c60314aff5386fb5d17b0be33e76f6778f42a"
-    sha256 cellar: :any, arm64_sequoia:     "ef945160828fb68f5f5f8ac60a7980d04ef94df56293d99521e8af01ff78b781"
-    sha256 cellar: :any, arm64_linux:       "c3ea4fd2749ae15fc3f816b955d849a676fda40cf1b5a223c650312d3617c1f2"
-    sha256 cellar: :any, x86_64_linux:      "a5d9d6d6a7f61c329701adc2e44fa40f136de80c64cf944adf34d3d288ab5ca6"
+    rebuild 1
+    manifest_sha256 "ea770878e9f8de6f90ba8fe6532b0f5b409a7450dc3c7f5b0f6122578e997b9f"
+    sha256 cellar: :any, arm64_golden_gate: "870c27b97e0ac3a5f39302626b9a2baf3a46797c7a941b1729bf5153243856cd"
+    sha256 cellar: :any, arm64_tahoe:       "53dacb9317391d6e56d0232e88c535e974f555a1670e60ef28d483b98dc6d7bd"
+    sha256 cellar: :any, arm64_sequoia:     "d71afd5b25fc34c108a4e514fa351dfa320ccd83785708ccd659820cd8c7e24e"
+    sha256 cellar: :any, arm64_linux:       "74667ce1c8b7edd3d0c2713262aa419e2dccf5731feb82c06b5e586096c34299"
+    sha256 cellar: :any, x86_64_linux:      "758d72047f553ae1ebe489814f95dc15fdde7869e348c434ddbc9a687d12841a"
   end
 
   depends_on "cmake" => :build
@@ -26,7 +27,7 @@ class Libks < Formula
   depends_on "openssl@4"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!
