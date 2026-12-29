@@ -5,6 +5,11 @@ class GitQuickStats < Formula
   sha256 "7f522e604849a1c645d1379bca8e69d14382df3f1a29cb4a7cf1421c514f5562"
   license "MIT"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "0ece7ce699f477ac524733c96e46e4d5b65ffc76392dd708d31134008afdf9d0"
     sha256 cellar: :any_skip_relocation, all: "6bb238ebbd9da536e555fa05c674a1266d898e3904e34d337f9d193857aa75df"
