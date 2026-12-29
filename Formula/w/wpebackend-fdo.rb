@@ -25,7 +25,6 @@ class WpebackendFdo < Formula
   depends_on "libepoxy"
   depends_on "libwpe"
   depends_on :linux
-  depends_on "mesa"
   depends_on "wayland"
 
   deny_network_access!
