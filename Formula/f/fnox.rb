@@ -1,10 +1,9 @@
 class Fnox < Formula
   desc "Fort Knox for your secrets - flexible secret management tool"
   homepage "https://fnox.jdx.dev/"
-  url "https://github.com/jdx/fnox/archive/refs/tags/v1.55.0.tar.gz"
-  sha256 "85096848a651303cbbb2ce224068607575e190f876e6928b0492bb3a3efd1c7d"
+  url "https://github.com/jdx/fnox/archive/refs/tags/v1.56.0.tar.gz"
+  sha256 "2f911338ef60ca9b64e714652fc4ba11a19ad434cd9e6967e55d7ed2f36777f3"
   license "MIT"
-  revision 1
   head "https://github.com/jdx/fnox.git", branch: "main"
 
   bottle do
