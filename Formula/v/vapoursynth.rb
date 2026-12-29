@@ -3,19 +3,19 @@ class Vapoursynth < Formula
 
   desc "Video processing framework with simplicity in mind"
   homepage "https://www.vapoursynth.com"
-  url "https://files.pythonhosted.org/packages/25/2e/1a5cb192ce26077c5afe9056a11b3a2d936c4e413b4fec5eee74d45bdb01/vapoursynth-82.tar.gz"
-  sha256 "1128316620890ba8e5b69c924a665f98001b2ba4230dadead0f296446ea71843"
+  url "https://files.pythonhosted.org/packages/e4/9d/b6cd6efdcb337aacd3a18726a9f9dd2b82c58434caf50826378de81960da/vapoursynth-83.tar.gz"
+  sha256 "f3aa83bb4497893f3183b69393edb2ebd2fa904696e11f0f2341ba3b9d87f365"
   license "LGPL-2.1-or-later"
   compatibility_version 2
   head "https://github.com/vapoursynth/vapoursynth.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0e7f445401ec9e29324dc43a7371e0be154b5ad0cf6bd55ed02f9925c85824be"
-    sha256               arm64_golden_gate: "fee835809ce89b8ff1cf486615d206ec93b0b2b91504517573d2618e4cdeb9d4"
-    sha256               arm64_tahoe:       "6952c3a03ef5548f12e72588add3bf3818ba0d87c0ebf55c0223a88ef67c6139"
-    sha256               arm64_sequoia:     "498f5462de067440786390f281c8be2470adc1957cf89ae25cd6692ec5201a3a"
-    sha256 cellar: :any, arm64_linux:       "b9072b49c97a2eed0aee2279877414f321c3ed07d08dad2214fb338e52b9bcc3"
-    sha256 cellar: :any, x86_64_linux:      "e8968416e2e813e265d15bdb6bb9b27c7eafe061e40cfdf310530644552b034e"
+    manifest_sha256 "3008dac0bf235549935d1c5a2bfda01bc1391dc9303b19fd4bce45c2a51e6d85"
+    sha256               arm64_golden_gate: "0fd4d993dd31a14a2b90084c0fbe4f66cbc8cffd9c61ae131d9bc1c2b6b367da"
+    sha256               arm64_tahoe:       "e6f2b067cefa89a7d3791cc06be03f89ed0aced430ab54ec1764905462b57923"
+    sha256               arm64_sequoia:     "931c39eb45fb30900637f1f08cccec753225b1f82322907eb34f33070cb4f386"
+    sha256 cellar: :any, arm64_linux:       "8facb76efb8134f813c7e541b6499c93d31596fd2eeab428142c14aeead1d5fa"
+    sha256 cellar: :any, x86_64_linux:      "f05dfebd2cc4bc0ca8f05820e850420d63340853dbd684a0a324177b9059f57e"
   end
 
   depends_on "ninja" => :build
@@ -38,8 +38,8 @@ class Vapoursynth < Formula
 
   # Upstream pins the shader compiler to keep the accepted GLSL dialect stable.
   resource "glslang" do
-    url "https://github.com/KhronosGroup/glslang/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-    sha256 "cda24ec765e6d2845d106b7caa593f34127195a88524cf87821ff0088fb6edec"
+    url "https://github.com/KhronosGroup/glslang/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+    sha256 "c0e4fff6c3399ef024b01c26153763e31ac82306709c5fb02da43f37407d1e4c"
 
     livecheck do
       url :url
