@@ -1,18 +1,18 @@
 class Overtls < Formula
   desc "Simple proxy tunnel for bypassing the GFW"
   homepage "https://github.com/ShadowsocksR-Live/overtls"
-  url "https://static.crates.io/crates/overtls/overtls-0.3.18.crate"
-  sha256 "eff87b0b843290b3dfbc436277a22d34359c5e66a857f907c8167bc86e102283"
+  url "https://static.crates.io/crates/overtls/overtls-0.3.19.crate"
+  sha256 "df7d20f74b0092595a222cc6d8de368deb8cb210dc059f9fef10b7192a754dee"
   license "MIT"
   head "https://github.com/ShadowsocksR-Live/overtls.git", branch: "master"
 
   bottle do
-    manifest_sha256 "dd62eddb1da1f57acf229863afb757e8b4cc694cdb1a3ec8b4bf17f10edb2703"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "529c00ddb993d9df2dc95e5c4accc4fad9f6e79301f8cc0b5f38fe05d5a2df3f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60ce4798e126c89e669fad554156bc8bf6603fce5399d3ec8f5bfa24b2112304"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "41583aa1a086ca885cb142ad97f65036189c6ffaed6a315556f5aad889c765d3"
-    sha256 cellar: :any,                 arm64_linux:       "0e0f1841be51be11945c3363361cd985c4677d55d29069c3e0a2f9a33a6ac805"
-    sha256 cellar: :any,                 x86_64_linux:      "f2ab1d97096fab66491a321eeeb6e3ab831284436381f9e66579e53be4480250"
+    manifest_sha256 "331443e156dc0461b86d1cbe38f1c37722f293e120d0d8509538175da23e7020"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "79ab294954f5eb7971cb3bdf9680dba76e80062d6ef190a169811c1849e3246c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e140081107887a892ca86daf718a9a599ddb696fc247215ca687b1b01531441d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "00f806f6e8880e075286b901799ccb8ce3b9398962479a0942523fc0a9bcde74"
+    sha256 cellar: :any,                 arm64_linux:       "51eb349361594e186d98012d3d31f6f3d8086e8b7f5801412c1b8081af0bde3d"
+    sha256 cellar: :any,                 x86_64_linux:      "ea165807b7f4e66d8f13485ce526034da7b31f823b449813e2369e5c73905c7e"
   end
 
   depends_on "rust" => :build
