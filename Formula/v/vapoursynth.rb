@@ -10,12 +10,12 @@ class Vapoursynth < Formula
   head "https://github.com/vapoursynth/vapoursynth.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0e7f445401ec9e29324dc43a7371e0be154b5ad0cf6bd55ed02f9925c85824be"
-    sha256               arm64_golden_gate: "fee835809ce89b8ff1cf486615d206ec93b0b2b91504517573d2618e4cdeb9d4"
-    sha256               arm64_tahoe:       "6952c3a03ef5548f12e72588add3bf3818ba0d87c0ebf55c0223a88ef67c6139"
-    sha256               arm64_sequoia:     "498f5462de067440786390f281c8be2470adc1957cf89ae25cd6692ec5201a3a"
-    sha256 cellar: :any, arm64_linux:       "b9072b49c97a2eed0aee2279877414f321c3ed07d08dad2214fb338e52b9bcc3"
-    sha256 cellar: :any, x86_64_linux:      "e8968416e2e813e265d15bdb6bb9b27c7eafe061e40cfdf310530644552b034e"
+    manifest_sha256 "3008dac0bf235549935d1c5a2bfda01bc1391dc9303b19fd4bce45c2a51e6d85"
+    sha256               arm64_golden_gate: "0fd4d993dd31a14a2b90084c0fbe4f66cbc8cffd9c61ae131d9bc1c2b6b367da"
+    sha256               arm64_tahoe:       "e6f2b067cefa89a7d3791cc06be03f89ed0aced430ab54ec1764905462b57923"
+    sha256               arm64_sequoia:     "931c39eb45fb30900637f1f08cccec753225b1f82322907eb34f33070cb4f386"
+    sha256 cellar: :any, arm64_linux:       "8facb76efb8134f813c7e541b6499c93d31596fd2eeab428142c14aeead1d5fa"
+    sha256 cellar: :any, x86_64_linux:      "f05dfebd2cc4bc0ca8f05820e850420d63340853dbd684a0a324177b9059f57e"
   end
 
   depends_on "ninja" => :build
