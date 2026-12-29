@@ -20,15 +20,15 @@ class Xinit < Formula
   depends_on "xorg-server" => :test
 
   depends_on "libx11"
-  depends_on "xauth"
-  depends_on "xmodmap"
-  depends_on "xrdb"
-  depends_on "xterm"
+  depends_on "xauth" => :no_linkage
+  depends_on "xmodmap" => :no_linkage
+  depends_on "xrdb" => :no_linkage
+  depends_on "xterm" => :no_linkage
 
   on_macos do
-    depends_on "lndir"
-    depends_on "mkfontscale"
-    depends_on "quartz-wm"
+    depends_on "lndir" => :no_linkage
+    depends_on "mkfontscale" => :no_linkage
+    depends_on "quartz-wm" => :no_linkage
 
     resource "xquartz" do
       url "https://github.com/XQuartz/XQuartz/archive/refs/tags/XQuartz-2.8.5.tar.gz"
@@ -37,8 +37,8 @@ class Xinit < Formula
   end
 
   on_linux do
-    depends_on "twm"
-    depends_on "util-linux"
+    depends_on "twm" => :no_linkage
+    depends_on "util-linux" => :no_linkage # for mcookie
   end
 
   allow_network_access! :test
