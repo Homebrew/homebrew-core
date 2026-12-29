@@ -1,8 +1,8 @@
 class Remind < Formula
   desc "Sophisticated calendar and alarm"
   homepage "https://dianne.skoll.ca/projects/remind/"
-  url "https://dianne.skoll.ca/projects/remind/download/remind-06.03.09.tar.gz"
-  sha256 "a26c028458fefe6bd3927d95d9673389847eb44ff9bc810e3f35dcc82b442433"
+  url "https://dianne.skoll.ca/projects/remind/download/remind-06.03.10.tar.gz"
+  sha256 "92378bb7cf6bf3fbcadb619ba34393ebb5b8f9bc71f804384db88a026a8ebc0d"
   license "GPL-2.0-only"
   head "https://git.skoll.ca/Skollsoft-Public/Remind.git", branch: "master"
 
