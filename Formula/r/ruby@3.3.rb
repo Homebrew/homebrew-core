@@ -22,6 +22,10 @@ class RubyAT33 < Formula
 
   keg_only :versioned_formula
 
+  # https://www.ruby-lang.org/en/downloads/branches/#ruby-33
+  deprecate! date: "2027-03-31", because: :unsupported
+  disable! date: "2028-03-31", because: :unsupported
+
   depends_on "autoconf" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
