@@ -18,12 +18,12 @@ class Libwpe < Formula
     sha256 cellar: :any, x86_64_linux: "e9adaa0604d9498c7fe4401bc9d8c482f4840155f5d107e04e8014c2249289ab"
   end
 
+  depends_on "libglvnd" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "libxkbcommon"
   depends_on :linux
-  depends_on "mesa"
 
   deny_network_access!
 
