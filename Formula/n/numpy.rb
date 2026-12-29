@@ -1,8 +1,8 @@
 class Numpy < Formula
   desc "Package for scientific computing with Python"
   homepage "https://www.numpy.org/"
-  url "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz"
-  sha256 "5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf"
+  url "https://files.pythonhosted.org/packages/fd/66/434d5e79011b6858131da5fe68ec436187e4524c5448d8b070ecfa4b7088/numpy-2.6.0.tar.gz"
+  sha256 "6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f"
   # TODO: Remove Zlib from license when release includes
   # https://github.com/numpy/numpy/commit/3d065710eee404a34788deb8f05f977a88879b20
   license all_of: ["BSD-3-Clause", "0BSD", "MIT", "Zlib", "CC0-1.0"]
@@ -10,12 +10,12 @@ class Numpy < Formula
   head "https://github.com/numpy/numpy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c9a66c7264b3b88f6f53dff5cc59eed84bd562dc6a7f9abba8f62a5aeeb72c2d"
-    sha256 cellar: :any, arm64_golden_gate: "6f53fade9bf1192c76dc8461b02e13970f072880482dafc5e41cdca44863624d"
-    sha256 cellar: :any, arm64_tahoe:       "835a77ddb8ad8ef0f6029203951a38664da57570fb1f8be5105c38b025ab7cbc"
-    sha256 cellar: :any, arm64_sequoia:     "5e93cdbb12d3d14625f0d519d30e4c410c0b5beea23f7990a7e36903288da393"
-    sha256 cellar: :any, arm64_linux:       "d1e2d88eef6964c8005ebf3b8f6aa702817ec18ed19c4b42eda12d36f473ce71"
-    sha256 cellar: :any, x86_64_linux:      "7df9055692026393f34536a385f5b03b57a0a3604bcf14b73a1589351f499841"
+    manifest_sha256 "df126c3d756ef12df49b8b0dcf49ce47c640ec4969823c20163bc6776a5cde46"
+    sha256 cellar: :any, arm64_golden_gate: "d9296ff6dfb6ac98829ef8485938811ae3145179746a6f9776437d8ad24bbb69"
+    sha256 cellar: :any, arm64_tahoe:       "1fdb059f8ebb376d55df1ee2c2696fae3ebbb1bf002ae2adcd195c722046353d"
+    sha256 cellar: :any, arm64_sequoia:     "52b54175c816e1791f22ecbaeaac8c75d8803014f0da5bce9c6dfb6c84aa43a3"
+    sha256 cellar: :any, arm64_linux:       "a6fb2da542889e012f01391e757732e87d36ad0a9ad35c77567d7f8188b4a0c2"
+    sha256 cellar: :any, x86_64_linux:      "1fe74ad5c06f4f170a8bf3694d0ad7b1cecb58381b19ff66433b1850c9d0f353"
   end
 
   depends_on "gcc" => :build # for gfortran
