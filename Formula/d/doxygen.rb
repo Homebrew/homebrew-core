@@ -1,9 +1,9 @@
 class Doxygen < Formula
   desc "Generate documentation for several programming languages"
   homepage "https://www.doxygen.nl/"
-  url "https://doxygen.nl/files/doxygen-1.18.0.src.tar.gz"
-  mirror "https://downloads.sourceforge.net/project/doxygen/rel-1.18.0/doxygen-1.18.0.src.tar.gz"
-  sha256 "a1deed70a6785bbec95a2b2a9e419dc7f7b223a9d74a8644ae611c8e2dcdd354"
+  url "https://doxygen.nl/files/doxygen-1.19.0.src.tar.gz"
+  mirror "https://downloads.sourceforge.net/project/doxygen/rel-1.19.0/doxygen-1.19.0.src.tar.gz"
+  sha256 "cc251f5cb22e567494d4438d4974fed676b89233bcbd1bcedc75fd5aff2a7f21"
   license "GPL-2.0-only"
   compatibility_version 1
   head "https://github.com/doxygen/doxygen.git", branch: "master"
