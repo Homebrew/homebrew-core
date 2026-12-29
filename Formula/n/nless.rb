@@ -7,12 +7,12 @@ class Nless < Formula
   head "https://github.com/mpryor/nless.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1f3697256ea9fc0ce1a41504bcf13323e1cf526de915357820b5a4be7f3e886c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37f790aa45a83e7d02362f44e20f6b90e485f1f3e372e790b987e08ae2c17a9a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f9f89f05e331b78c21c70ffaad23c15f28340ce97234b4d280547fbbd00148b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72945e88e8b5489d7decbfc755d861f3c17ca88d8762400b82da19a3133e82b2"
-    sha256 cellar: :any,                 arm64_linux:       "bb73d115a18a0b2ac6c9f918c7e9626f2bb08ce2acee21537465a838b4c58c59"
-    sha256 cellar: :any,                 x86_64_linux:      "fa05907ed9542efd06b28a35d98727e060f2f0fa76f08abef4add1147eb21987"
+    manifest_sha256 "97173fff0f6cf91a60aa6d1013c86a7dbe0e5cf9fc28341367b1269d16023f43"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6d47f2d16557fb2fc315b96972c30c33f2f977664ca7c7ff0a670a16cc8809c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "45d5bc9b8277059cdfb52ee6ddabf12094531232d3917d9752fb958c9dd19daa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb874341ecc69a1a8a132aad800531edb3ad1bc8cbd31498f53b7cfce9470b34"
+    sha256 cellar: :any,                 arm64_linux:       "b22ee4859a55cdcb69fa70abcda4820926a96a534a566e8991578e6b62194483"
+    sha256 cellar: :any,                 x86_64_linux:      "adfeea9de00b5bd7d8e305d2b808bb13e15a9248907576d435ea9aad1cd242cb"
   end
 
   depends_on "rust" => :build
