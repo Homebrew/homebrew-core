@@ -3,8 +3,8 @@ class Djlint < Formula
 
   desc "Lint & Format HTML Templates"
   homepage "https://djlint.com"
-  url "https://files.pythonhosted.org/packages/28/1a/6ed65467026ef516b1eec664bed9f78b5565290120ba49cf7ced90c0ade0/djlint-1.54.20.tar.gz"
-  sha256 "43bab4d2413050c914b70820b8d6623299516becdcb5549879aa5bbe9f47bb00"
+  url "https://files.pythonhosted.org/packages/bd/f5/30a1fa5b8311f277c0880f121df8a2a9616df8dda60c22d3e708a81a81df/djlint-1.54.21.tar.gz"
+  sha256 "5200bac356f1cbdfc6ac1c1dca4a7ea8942248299a99592faf525b191652692e"
   license "GPL-3.0-or-later"
   head "https://github.com/djlint/djLint.git", branch: "master"
 
@@ -56,8 +56,8 @@ class Djlint < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/45/5d/783e6da8ba6a5b944434423fd853e1eef4ab5bcd645dc8b14db6e2d45ec5/regex-2026.12.28.tar.gz"
-    sha256 "41f106140bdecc9b7bda70c0cfd6ea45e3295ce283e45ca1e4b80788836841cf"
+    url "https://files.pythonhosted.org/packages/be/04/1620d9acec2b464f5d717e317d08536d5066dc925f674cefeec1d537bc63/regex-2026.12.31.tar.gz"
+    sha256 "b6ff5c559a38a51b30680c00c267e80c79ab358ab81efb012ed6f58d4ae6e8a4"
   end
 
   allow_network_access! :build
