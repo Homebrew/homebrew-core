@@ -1,8 +1,8 @@
 class GitGraph < Formula
   desc "Command-line tool to show clear git graphs arranged for your branching model"
   homepage "https://github.com/git-bahn/git-graph"
-  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "11a3e73f778e1553082937035f4ddcf8c354eaafdff34d59a7f17d65f681d266"
+  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "852f255d7ff45bc29b552ac206c95660a406a510d7be51df1f5558b8f8743093"
   license "MIT"
   head "https://github.com/git-bahn/git-graph.git", branch: "master"
 
@@ -12,12 +12,12 @@ class GitGraph < Formula
   end
 
   bottle do
-    manifest_sha256 "0a966e72426fe3fac3c900a21890d07a4730181ec00308403aa52b187b8087b3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7310340300988ea1e941426ab9e71d8d5748e6c927df7cbb0dd6f95d91196bf7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8bb33755d58ff0e138198e5309ebfc20bd23a535b26e59973043fe0c7a01733"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "416c84dc0e8f0cf20c6eb242c885099db0d3fc8e469f58166899244a3d421f47"
-    sha256 cellar: :any,                 arm64_linux:       "ce0b850b7e0ed2d84bafd39396dba5235a2d6689a9b093e2d1288a435834d217"
-    sha256 cellar: :any,                 x86_64_linux:      "2931a698ff71b437f818bdd4ddfd7d00ef6756d16afc65d0598bbf54b4fa4566"
+    manifest_sha256 "9d2a0520eceebb86550970f2235563a3c5812985bec596d8fe37cc00bb52fd1a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "209172450caca79e09352968fc48da86e39c28726a2268647884c327f8ff06b8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be2f603051e8078a1ae29c747af171811846236e6ef5c6ef1eefd2a93aeef715"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3470905361fe5dde069248b59d78d3581255efeaf68b5fd6800bad3c0aa6f6f7"
+    sha256 cellar: :any,                 arm64_linux:       "e1c3961cc9b187003248b16f73c71e852989e9c2a15ae8133f9a95bec1888a59"
+    sha256 cellar: :any,                 x86_64_linux:      "728c63fb3bc4fac6428011d596d614192f2008dd88cd58a970b3bf8b6bead4e0"
   end
 
   depends_on "rust" => :build
