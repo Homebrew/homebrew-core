@@ -4,17 +4,15 @@ class Pgsync < Formula
   url "https://github.com/ankane/pgsync/archive/refs/tags/v0.8.1.tar.gz"
   sha256 "485c38e4c5bfec943bf8781f8c8ca4b773011c5767fb30be44d373566f40d5dc"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
-    manifest_sha256 "7ae9029ccbee2cb793343b6406f696522da1efbc24b395617bb08024b5411b0f"
-    sha256 cellar: :any,                 arm64_golden_gate: "2d38d1feccf21c210433244a2c13680879c0b2e42f4981ab734a71cde6689aea"
-    sha256 cellar: :any,                 arm64_tahoe:       "fe769a833d393d4a1a2d14e5ec710ce30ba26100f26c7de7afe3070772f92406"
-    sha256 cellar: :any,                 arm64_sequoia:     "5799a23728b227d10d0b8502f3e16d911d77da00466cc5e70acfc53b51822cd8"
-    sha256 cellar: :any,                 arm64_sonoma:      "59dfc0e99d2e655745377685522d88f6fbe0f49e0c8646ae17377d4c0255bc29"
-    sha256 cellar: :any,                 sonoma:            "892cb4b2ca7209d33bf1c80d44e71c4b5e6c91000ff3bd719612dbb281bd6fd9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9596851af03225d8b7b43404b9cca41330948a7db7eb79601f4bde1c4a5f72ca"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "57b9865d679544372d9bd0dabbb86025790c1a8f401e00a9251352f0b4a8a004"
+    manifest_sha256 "6d71a5e4cfd5839099796d0b0c113a3e20bbfd943c08211c75efc16d23097b14"
+    sha256 cellar: :any, arm64_golden_gate: "b918ba0026ca0cec7d68391ff0f5e42d7235243ee650d261f0a4ee3310fd07cd"
+    sha256 cellar: :any, arm64_tahoe:       "77ef0518a56ecc56ffbdc0967e5d2a87c248ec75f5447beccf2bb3ac312a2719"
+    sha256 cellar: :any, arm64_sequoia:     "1a1b459b6a5845261766f93b8fb5fcac0a999e1fbbeefb72f4fa65f8247c69b1"
+    sha256 cellar: :any, arm64_linux:       "b6d383f1ab5e1f9f1f3d988159e241f8e52e8acafa0b03937bf4662089d12c04"
+    sha256 cellar: :any, x86_64_linux:      "c64aa9e84a9a7ed01e19915490a600ab17dc7a315cbc5d75093b10cfa9f36dca"
   end
 
   depends_on "libpq"

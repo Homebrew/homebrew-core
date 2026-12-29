@@ -4,14 +4,15 @@ class Bashly < Formula
   url "https://github.com/bashly-framework/bashly/archive/refs/tags/v2.0.0.tar.gz"
   sha256 "952d4c49e7c55c967a05701075b44d31edbafda23098aabc93d235f3aae92110"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "6e13b9be9f1c3a379e5be6918f387f61027d3d470485100e02c836f36a467a15"
-    sha256 cellar: :any, arm64_golden_gate: "05e59758ed36f5e127e1d43ff80d417f16ff9db6543a8e6912f95e8919b4cc24"
-    sha256 cellar: :any, arm64_tahoe:       "5a474247920f82e0ad014cd4658bebdf6b0d10da3efe3c64428d6a0f9d01adb1"
-    sha256 cellar: :any, arm64_sequoia:     "137c334c11161df0ea0298628fe29868aca7fb284b038d92821972cf8f5bb460"
-    sha256 cellar: :any, arm64_linux:       "3ac4978372cee2d7803f383840117e24f087c1aa113770553fe5724c5c6873ad"
-    sha256 cellar: :any, x86_64_linux:      "1f4438ca4f6a917fa116c937b2894a5dc95f9729a5075a7cd08830c6649736cc"
+    manifest_sha256 "33e9272421d56b0b2767bc10a3de264319d6ebc83900b3be9587486f94575c2a"
+    sha256 cellar: :any, arm64_golden_gate: "4c03237611ae0e28f0821606c2a12d714b94e88ebca6f17cfaf401668c185a0b"
+    sha256 cellar: :any, arm64_tahoe:       "3f0dc3313fae5618515b1a1beee312db3770cb988d726821af3d9b98d0d75932"
+    sha256 cellar: :any, arm64_sequoia:     "42b7a8a3823ba28001d5e7ede97425c6bd89a75a8079b2ffd72f41ceaed2ef89"
+    sha256 cellar: :any, arm64_linux:       "28d7cd20c706232971b1ef072fe4a7c4acf8b989ea9277a003c37cc9d139cad2"
+    sha256 cellar: :any, x86_64_linux:      "688fad40b4a876377d2a501e38fa1d5e0650888d50f7d315beae0bed28f8ce44"
   end
 
   depends_on "ruby"

@@ -4,15 +4,16 @@ class Rubocop < Formula
   url "https://github.com/rubocop/rubocop/archive/refs/tags/v1.93.0.tar.gz"
   sha256 "5dd0af9f9540e536dc4c35a87481b573d414b8c9b3491aec1c30f22c3c3f00cd"
   license "MIT"
+  revision 1
   head "https://github.com/rubocop/rubocop.git", branch: "master"
 
   bottle do
-    manifest_sha256 "98ae5644bc36e16f27c4a1351758152763bd99ea34e8af0838a5fbb3987b6089"
-    sha256 cellar: :any, arm64_golden_gate: "58192266dfd8e5fce07fdee54280ab9606d657486b567f186438f5b85a2659f4"
-    sha256 cellar: :any, arm64_tahoe:       "57d88a6e3ffc9aa98b50d1851aefef73bc18941bf0256f0a9ee154d5e61541cf"
-    sha256 cellar: :any, arm64_sequoia:     "5229406fe2b067484b0d556b7d699dc7271181de859199a0781ac6fbfc50b33e"
-    sha256 cellar: :any, arm64_linux:       "25a731075f80fa74bb7c4903105008ad877844bf1f869ef12e6061cc1a2d7c9b"
-    sha256 cellar: :any, x86_64_linux:      "ca17a00f5033f4148215bbb8644f74726c45fddbc3079aed5576fa63f3c9684d"
+    manifest_sha256 "2c7b45eafe1ff35cc83e159dfff7014a4497926fafe41a90c4a4c664d3ce8107"
+    sha256 cellar: :any, arm64_golden_gate: "117dce71c912e59efa9cab924511266abcb25548f3dae3736c8065e6c1103169"
+    sha256 cellar: :any, arm64_tahoe:       "0316708519f0ccb8a931cc9a300ce7fe05ccacf59103f147cdbb0a778aa20172"
+    sha256 cellar: :any, arm64_sequoia:     "b9ef21cd675dce378deddf112e3428c27e0deb5b57a7a93ead282a0b607c33b1"
+    sha256 cellar: :any, arm64_linux:       "3a26d82620d667b0c50ff2bbfb53782c0663bc4609ee96faf2e5c00114fd4513"
+    sha256 cellar: :any, x86_64_linux:      "9eaefd26f4bd7b962eecdfbccb91022eab8f01032caf8075df11694458259d69"
   end
 
   depends_on "ruby"

@@ -6,14 +6,15 @@ class Solargraph < Formula
       tag:      "v0.63.0",
       revision: "841781eb554d69608c998567c51b8bd87a640d8c"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "d8969d71b9610b8b92d0367c370bb994024202fbc6166e3e38ec76f3c66295ce"
-    sha256 cellar: :any, arm64_golden_gate: "a09f77ec4d2fca1fa16f15145db2ccbdb84190cc10fa198526e60cdb78f85f2d"
-    sha256 cellar: :any, arm64_tahoe:       "fe7d11bb959e4d4cb8ee1590ed5fbb2e0cb6c3f0129ecc852d032b7b0eb0fb91"
-    sha256 cellar: :any, arm64_sequoia:     "984a98a7d377aa2a35a59e6380b3a804a4d2c3df1155f0d1338dc1d10f0e68a8"
-    sha256 cellar: :any, arm64_linux:       "15de64bd780a78ae8c41958b9b15a6425f52010c00970c402953d10cebca3d6b"
-    sha256 cellar: :any, x86_64_linux:      "a322fb20a632f4f64527612c3c0749e6e75f38da28495a747f69da47d3ae1ecd"
+    manifest_sha256 "89fa352f23c25c86999453c6c08b04b44ca7e4ae06a72595ff61526caa00bb87"
+    sha256 cellar: :any, arm64_golden_gate: "9aa5c9650881258fdc58f08a7e1b149ca40f174da40777fefcaaa1274e218b9c"
+    sha256 cellar: :any, arm64_tahoe:       "c12ee44b5e891fe81a5fe459ebac6e89c54df2e7b4ac79b43ba05e27888d5dc9"
+    sha256 cellar: :any, arm64_sequoia:     "f4dd09e85d3427a4f12a1dd4377a1449e9cfb2cd797f207cef44a27ef9030930"
+    sha256 cellar: :any, arm64_linux:       "b4c31f664a8f25d5da147c1bc131c5779e9dc7b6d38e1b9877a906cedcce952f"
+    sha256 cellar: :any, x86_64_linux:      "31eac4c48b9f004880d29b3784b5543c2b87625cad52c0ecb3d81b21956325ad"
   end
 
   depends_on "pkgconf" => :build

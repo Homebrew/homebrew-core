@@ -4,20 +4,19 @@ class Haiti < Formula
   url "https://github.com/noraj/haiti/archive/refs/tags/v4.0.0.tar.gz"
   sha256 "505ae91562ad8c21e31874b77c0000fc8bf649aaf031a05b15aaa92124f2ddf2"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "6ee977adffbe6e3e5915bd93d16c6177d6cb7082fae7d013c1e6159a4c0a0c69"
-    sha256 cellar: :any,                 arm64_golden_gate: "9068f1f94723a6bb1ff4e9731db0554a6c219329948b0167ac136303418afec5"
-    sha256 cellar: :any,                 arm64_tahoe:       "ef09a5e3923e7e0ba00693183a5668851a36f8e47e768f13a5180132800568c9"
-    sha256 cellar: :any,                 arm64_sequoia:     "c09ce65d5cd612629fe4ff0b7649fc42a72c0ac3d3b1e4a2941581a068d04551"
-    sha256 cellar: :any,                 arm64_sonoma:      "fae6b77a4120e87608d8f8b348b911909f6add74b33de49c5f0588e65579597d"
-    sha256 cellar: :any,                 sonoma:            "2da2d09fcb8c96f0c3d84a39a8fc828203e78f7481ae0d5b13ef6092fa90ffba"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "067e1f33aede4a03ec15b5eed62e99079e842deca55926c36671efd0286c11fc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ca7559ce9ec6e944ce9516dfc68d0c9b19d01ad85b10604df164080ab280ba9a"
+    manifest_sha256 "6952c79b923782ac865663e38e636756bc4e16d88438793277a3e18e2dc8c845"
+    sha256 cellar: :any, arm64_golden_gate: "924f02c77fa9b21f14399b57ec4945b3e7afac379633fdfe4dd1694976f241cf"
+    sha256 cellar: :any, arm64_tahoe:       "992bf0dd4248e0bd7f3e2fe4425fe9bc50392c9bf12acdf66f6e764f0c906968"
+    sha256 cellar: :any, arm64_sequoia:     "1b859ca1df468b813010763d3a082e7d229855139c95610c2fe9ea0083e2373a"
+    sha256 cellar: :any, arm64_linux:       "adf44a71f8234ad28247c4783a7e4befd40b50b00ca776124d3282b0a6f66a85"
+    sha256 cellar: :any, x86_64_linux:      "b300f153a49d1cbcec5807d3631d33b7efe6ffb638c612007542d6aaa52c0043"
   end
 
   depends_on "rust" => :build # for commonmarker
-  depends_on "ruby"
+  depends_on "ruby@4.0" # commonmarker 2.10.0 does not build with Ruby 4.1
 
   uses_from_macos "llvm" # for libclang
 

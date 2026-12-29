@@ -4,18 +4,15 @@ class Braid < Formula
   url "https://github.com/cristibalan/braid/archive/refs/tags/v1.1.10.tar.gz"
   sha256 "b0b7193f4d5ea58abafe1522047973680881115e933286d6556b9e78304626c7"
   license "MIT"
-  revision 2
+  revision 3
 
   bottle do
-    rebuild 1
-    manifest_sha256 "98592114d427bb3cc1dc29c3d70e09bad002a6a6ba42cccbaa656fcfa476a12b"
-    sha256 cellar: :any,                 arm64_golden_gate: "c05c65188edbc49cbe9a91b140b58838c33eaa3f4cd05ed6cfd7d769584772fc"
-    sha256 cellar: :any,                 arm64_tahoe:       "595da34cfddb9113bd28b7cc30eb1902a21fb869cb403866101d446cc89c33e2"
-    sha256 cellar: :any,                 arm64_sequoia:     "b1543df0eeeb51fb4d0bbf8db358cc41066098070c70978601154ab444598efd"
-    sha256 cellar: :any,                 arm64_sonoma:      "9901ab7b30f4ddee1b980cffd069793c705bd693edc2fa7ffb69fc556dd2ea0e"
-    sha256 cellar: :any,                 sonoma:            "c895e76a6dc11de45e9c306e72ada141d5a0a18ccb143d6454acfb932f4914e1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f2ecddacae1d63c92959d5a9c0f4023eb5921f057d6579c4ec2865fa41cef16d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d32a5e8c8532b23f3609d5f8557d73bcd60db26f85c3d8bf81f50385017e6836"
+    manifest_sha256 "ec57f5108d3aea8c78950c2eb5fe6eaa469e03451fe13b9bff2553bede198ee6"
+    sha256 cellar: :any, arm64_golden_gate: "47643aee90f50055078f209cc9388a6da0119f466626b13dccbcdbb42d92b08f"
+    sha256 cellar: :any, arm64_tahoe:       "482849f1a51db3a5b70698618326dc44efdeee44aa7bac9e04bbd7226a9d9b76"
+    sha256 cellar: :any, arm64_sequoia:     "4be5ba223ed1d5d110f9e539cb5754a866c0db8ef3966b514585bb86eed24c30"
+    sha256 cellar: :any, arm64_linux:       "90401f14288ce2a4756e93aecc6d5887243e461916e4431a3f6bceaccb4e8239"
+    sha256 cellar: :any, x86_64_linux:      "934b7c3ca09c51c2ff46d459daba9cb86042825300885d3fff824a1a83b22eef"
   end
 
   depends_on "ruby"

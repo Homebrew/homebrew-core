@@ -4,14 +4,15 @@ class Classifier < Formula
   url "https://github.com/cardmagic/classifier/archive/refs/tags/v3.3.0.tar.gz"
   sha256 "6ec68841e4c45a3d275c76c292e70ee5bd279b649a44642a0f1de547123e58ee"
   license "LGPL-2.1-or-later"
+  revision 1
 
   bottle do
-    manifest_sha256 "2a829b21d6f0cab02ed65da1b8c0677675ccbe6ca92d1725091534378894c9fc"
-    sha256 cellar: :any, arm64_golden_gate: "386fcfaa3bd47a8d6da3d461154dbc066fa1759fa8a6adef188220e586327743"
-    sha256 cellar: :any, arm64_tahoe:       "56b0a60aece82009200f48cec6e91f32d17bfd89038d9d2d2945ef215e28a11a"
-    sha256 cellar: :any, arm64_sequoia:     "4365b7604c1745afa286b2dcfcfcebaa4e85a2d7dd5dc812e27abf39e1231e13"
-    sha256 cellar: :any, arm64_linux:       "526c152a6159c1ff0a64407b89a8080b6f61c9049f804e459ac3e56c18da01f3"
-    sha256 cellar: :any, x86_64_linux:      "9e4224ff9ecda99d2faa743ad033565ef049e8286d8520111512cbc5a89a0aa5"
+    manifest_sha256 "2408a032cd8a031173cb135e3214419bb013dded812d8a425c06ee2d6b6af3b6"
+    sha256 cellar: :any, arm64_golden_gate: "fd3467637c07524e4b7f4d23471e22fab339aae579b1795220f1c31eb999a313"
+    sha256 cellar: :any, arm64_tahoe:       "4c7522b8f566d99dce05eda5ac22a37ea8f4267e182ef303ac8fb1c5bab0d6da"
+    sha256 cellar: :any, arm64_sequoia:     "2cc96b624c49812578eaf92948d6b8393714028bbedba6fc4aadc2d48b7c9472"
+    sha256 cellar: :any, arm64_linux:       "b0c37606dbebe666e1467938a4addc4a15b70de318e97d03a0b0b53d92c44f5c"
+    sha256 cellar: :any, x86_64_linux:      "0fd0d3e9793fbaac2bcf7ed2d793825af61846ddf0e125af33229a308587c45c"
   end
 
   depends_on "ruby"

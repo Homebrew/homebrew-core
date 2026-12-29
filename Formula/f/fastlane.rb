@@ -4,6 +4,7 @@ class Fastlane < Formula
   url "https://github.com/fastlane/fastlane/archive/refs/tags/2.243.0.tar.gz"
   sha256 "77e1b10dd94e3aa1e6ab4bf8cf0774a541b98c63eb9c7ff4493835fd665926b9"
   license "MIT"
+  revision 1
   head "https://github.com/fastlane/fastlane.git", branch: "master"
 
   livecheck do
@@ -12,13 +13,12 @@ class Fastlane < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "5a54ffb1242b9bdbc5713a0d06cd2e6ac45664718ff1ce999f22699860cc2262"
-    sha256 cellar: :any, arm64_golden_gate: "fe1a212353ec74ae9a24caa9cf793414a1f3b2a161311146a4631db3f09892cf"
-    sha256 cellar: :any, arm64_tahoe:       "42ff0e1364ce3d9cb17460dff9dff20164cc33540438cf521739bf2d1bde587a"
-    sha256 cellar: :any, arm64_sequoia:     "a1dc0541d85caa3a3c25169617eeb9b68dda7ebb1bb92b84ca1ab2fd4b1177b7"
-    sha256 cellar: :any, arm64_linux:       "c75c23fa2e28ea0d2d5f0ec6385f37b8bb91f7c1529d5d40dd06042696b55b7d"
-    sha256 cellar: :any, x86_64_linux:      "e1b25aee7acd910a641bd131ca834101f1a4d4fe3cda00cab0a0e364df116d17"
+    manifest_sha256 "b35967c83a2cad73f2bac55604c8a31e58ffa549b42e8de65f5ab0592da91347"
+    sha256 cellar: :any, arm64_golden_gate: "a8c563bbd14473c73136a57468f34eb5b91da02a00f598fe15f112b2980619d4"
+    sha256 cellar: :any, arm64_tahoe:       "3c783f43c932431d8aa23946c5619c5e3bed975c1e1f46d1bc486a474065adf3"
+    sha256 cellar: :any, arm64_sequoia:     "2b5ffe6fb66c951feb144a118ff3b71125b26331d34b20a99783d9cbefd497ee"
+    sha256 cellar: :any, arm64_linux:       "ad6268ff978c875a0ad50a7604c9b5ef5fdcae39b6310bc301da3be474950347"
+    sha256 cellar: :any, x86_64_linux:      "df19012eebe5e92718a4284858c1303cb4927c57a19b1112b1d15ac5b0a2242a"
   end
 
   depends_on "openssl@4"

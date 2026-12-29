@@ -4,15 +4,16 @@ class Passenger < Formula
   url "https://github.com/phusion/passenger/releases/download/release-6.3.1/passenger-6.3.1.tar.gz"
   sha256 "33d6246cf5155e03a1f6cc20ece5ec9a14df3cc2b23fcb5eebe31e12fd653d82"
   license "MIT"
+  revision 1
   head "https://github.com/phusion/passenger.git", branch: "stable-6.3"
 
   bottle do
-    manifest_sha256 "fc005ec073bf8b6d86c552a5893b982319d59647303f09027f3d1b8743465440"
-    sha256 cellar: :any, arm64_golden_gate: "4a3c1381c1e124798a38e32277c27982dc836f1ddd63e125033dc73262ec9bb0"
-    sha256 cellar: :any, arm64_tahoe:       "5a64dc6e93e87113df14c60fef4877d94bc1ce8d5bc1728f184193c208e39f0c"
-    sha256 cellar: :any, arm64_sequoia:     "729073b14edc7b4f3a26b7e2ba654868f65d776f32a13482bb7ff37fc413e642"
-    sha256 cellar: :any, arm64_linux:       "18441cbadb5bb3564841d3bf49dfd4c624ed90bda6a89846f6c12851c3792d07"
-    sha256 cellar: :any, x86_64_linux:      "b6766ca5d8c88c230527d45c03d77484b788c34d702eaef627cf608a5521b1cb"
+    manifest_sha256 "6bbdfa8722ffbc2ae13235a65714783bcb6853522af0d4d0f6e41caa12c328a1"
+    sha256 cellar: :any, arm64_golden_gate: "3d1a60e41698b7478b25603e394dca865c0ec5adcc2294d92530cc2c4e0495d5"
+    sha256 cellar: :any, arm64_tahoe:       "d8f62f2ad7ad1b04cb388ecd18d3ea54370e4460550800eab5ecd3c88287471f"
+    sha256 cellar: :any, arm64_sequoia:     "d924707004c8a10cf831a93b06abc3a7345a5845a922ed5c09a011896e03868b"
+    sha256 cellar: :any, arm64_linux:       "2d44cbbfe8f67cae003168ea39f6832ee49ebaa70acab10a5b2d95622f163bf6"
+    sha256 cellar: :any, x86_64_linux:      "08ddf563ad927c807c772681fe9b32cf1d73f0ba1044ddeef427c9dda2871a0f"
   end
 
   depends_on "httpd" => :build # to build the apache2 module

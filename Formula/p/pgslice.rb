@@ -4,16 +4,15 @@ class Pgslice < Formula
   url "https://github.com/ankane/pgslice/archive/refs/tags/v0.7.2.tar.gz"
   sha256 "8c028497e33be976c7431fbd7d4f5b2318422ffd99625f7aa5c8dcf664179d51"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "6d3dc4b4be45d97de9e10c4050446f4462a250ad10b8734412eb456a128435d6"
-    sha256 cellar: :any,                 arm64_golden_gate: "94d04e1bf056a172dd0386bdc0cd13d2abce8079fbc7b01a56aa5dec0f5c6796"
-    sha256 cellar: :any,                 arm64_tahoe:       "11819b8c5a090be57c1d7122e5fc3462159fb7190e1ca5610f7e7eb637f7bebe"
-    sha256 cellar: :any,                 arm64_sequoia:     "8f8dba8973d4a01f2fe35dec6df26d676f87078d7ca8ea3d709a3c2166eedcf2"
-    sha256 cellar: :any,                 arm64_sonoma:      "35e77ea0148bd8ffd8f0d5116af8fb842dd20a2178f95e45ca01e0b2c7724217"
-    sha256 cellar: :any,                 sonoma:            "9fb2970a1336b2488378de8c6e291a5c63d7468b7c4635895ba96d89e8a6e6be"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "78b9262b02cb4a3124062fa362d07bbadfb86110c4c00a7b081a20d43a2f070d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8416b778ccc3f5aa00631ddfc2f76957efd54b39fc22273edadf9c461a9892c5"
+    manifest_sha256 "e5ef988945b1568db4a1a79dc126f50a5fe43769fed723a0287b1d5ffabcdd93"
+    sha256 cellar: :any, arm64_golden_gate: "e5d2926615db7584b6839da22e7d84b5419d60f2fdfeccb93eb7032ff25aeb20"
+    sha256 cellar: :any, arm64_tahoe:       "3518de9f6d3d1d62c4d82717103ee2e812552fce55eb2b875500e980e6214562"
+    sha256 cellar: :any, arm64_sequoia:     "abb3f7a81faa957d49dd9077ace34d0eef3b1229eb53bf6018974985c01e6254"
+    sha256 cellar: :any, arm64_linux:       "841c0f484d3c7f534b16b34891e3f7fa6d04a7d15426192d5e9a356112295db9"
+    sha256 cellar: :any, x86_64_linux:      "be345cad42e55e2d8d08f6a9d1ff448032c78507f3533bb8b7a70f9781df66c9"
   end
 
   depends_on "postgresql@19" => :test

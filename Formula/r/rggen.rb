@@ -2,6 +2,7 @@ class Rggen < Formula
   desc "Code generation tool for control and status registers"
   homepage "https://rggen.github.io/rggen-webui/"
   license "MIT"
+  revision 1
 
   stable do
     # Using gem as repo does not have Gemfile.lock and needs git checkout due to `git ls-files`
@@ -126,13 +127,12 @@ class Rggen < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "64cfd89610cdfb850ffb6ac5a79f85e4645e56ed13369a7cb8b16e29cdee4b33"
-    sha256 cellar: :any, arm64_golden_gate: "3f7019334c1d6e194d5145e71f6fd079f19821bbd1545aee69fa02452098227b"
-    sha256 cellar: :any, arm64_tahoe:       "40c01ffbf2b1c2a3bb1ff4441bcfe93246432e8466b806909224fd426b182728"
-    sha256 cellar: :any, arm64_sequoia:     "1da72cc7875b059dca71d4e3d2c92ebcc9fe7a496905b355159895cbc71d1c8c"
-    sha256 cellar: :any, arm64_linux:       "7b6d29e01966ab31f6feb5b994a114485f5e442bfa5c4da8ee8b98f4c3aea164"
-    sha256 cellar: :any, x86_64_linux:      "8b316bc833b2aa31d0212dc3051ff875dc5f803b55a11be8765488d79993662e"
+    manifest_sha256 "09a1a15b5702da2007c5ba257d6fb7cc0337ea1a8f6a07e4b8f36bd4327780f5"
+    sha256 cellar: :any, arm64_golden_gate: "58b7c725822dba13ac0ecb980b54a717b527a33f8f2a943986d1ba134a798010"
+    sha256 cellar: :any, arm64_tahoe:       "c34e76a8b072fe7839c8cdddb2864286bd8fa4f2b037956dda7bf2d913a9bea4"
+    sha256 cellar: :any, arm64_sequoia:     "9dfb8cfaa16441a6b7d3af0e9ab65c53ea374711e4da09f746678c4e892c54c0"
+    sha256 cellar: :any, arm64_linux:       "1d660e44b8f484ecc0948297e7295c8bbcf391f9eb321f20e19d165fde1b687c"
+    sha256 cellar: :any, x86_64_linux:      "0c9fd13db21d34b43e1a6d68a0295b58cbaafcdd333fa24b0d97c52709006e08"
   end
 
   head do

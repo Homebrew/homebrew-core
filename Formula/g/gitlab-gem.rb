@@ -4,17 +4,15 @@ class GitlabGem < Formula
   url "https://github.com/NARKOZ/gitlab/archive/refs/tags/v6.1.0.tar.gz"
   sha256 "a1a0d2885994d15ef432818bdcaf1421c98a95c364d66284d46be432e115569d"
   license "BSD-2-Clause"
-  revision 1
+  revision 2
 
   bottle do
-    manifest_sha256 "99fa4141702f41befb9af2ecdf167b74eb3fc6ba2b6daef5013581956776797e"
-    sha256 cellar: :any,                 arm64_golden_gate: "a33716cc84b230aa9ccbb009ac6a48956979174bf7e60819528d37ee690ca4e6"
-    sha256 cellar: :any,                 arm64_tahoe:       "28a634a10d64dd6205d560f27a925cf90f44a9dc65df22e4a3459f73a3f2a2a9"
-    sha256 cellar: :any,                 arm64_sequoia:     "e1a7e8d12754a76599ab213a19a4b493d129a5b789f6a6f0e148c46deee4c893"
-    sha256 cellar: :any,                 arm64_sonoma:      "f9e0340a1aee2683d9f00299793417315ca61a41f022e8f0a3efc88fab1cbba6"
-    sha256 cellar: :any,                 sonoma:            "9bbddff38c9c1ba7e7c93a2a5ae77193074cd7155bac3f7ec79662656eeece6f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3e20a0f8c40e295b45801ddb73894a99f30a3bee85b0838444047f15a0aae3bb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "213d74835f53b03be09a324f70c292a457df7eb83c89d4aec419a37bf428805d"
+    manifest_sha256 "a31202b38ba0a5722f83141052cae44871d42a740e545bbb4ea62b4dbc984cef"
+    sha256 cellar: :any, arm64_golden_gate: "e26c944790b5031415f60e4eb44ff7d838983084aa15781c4007122e7460b76b"
+    sha256 cellar: :any, arm64_tahoe:       "bf630cf474098909da9cebb12afac3173a0eabf2b5921e5cff9340d76576cb92"
+    sha256 cellar: :any, arm64_sequoia:     "25058f4fdd0d2e552877b020d4a720e0040d7875ab711fb6d6336a5c58d424e8"
+    sha256 cellar: :any, arm64_linux:       "dbca5dd35a79f83622d9064897cfbdb9334f8809d05fdb384bde336f14f0a26e"
+    sha256 cellar: :any, x86_64_linux:      "62447ea85f9c9db01f4bd78a28d528687b75342e911de4197c0c2f00aba20324"
   end
 
   depends_on "ruby"

@@ -6,15 +6,16 @@ class Licensee < Formula
       tag:      "v10.1.0",
       revision: "fb924e7b69b81488092ddbc183afa5ebe45abf1a"
   license "MIT"
+  revision 1
   head "https://github.com/licensee/licensee.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d643e25696c1c9d038d5844aaa5856fe8088e9b79be0ae9eff90326ce781bfb7"
-    sha256 cellar: :any, arm64_golden_gate: "795ab47b71b96b3e0a29d9775aee1ddb786bc468dab747c0cffe91e1f6006e69"
-    sha256 cellar: :any, arm64_tahoe:       "bacf988b99ae3158b2ece6936b6f51a64098b08201dd117d860683b0e532e0d6"
-    sha256 cellar: :any, arm64_sequoia:     "a21a560dbbb44a499515ba8d9855e76b02b7f564d4bd578e64b965316c284822"
-    sha256 cellar: :any, arm64_linux:       "3fb77ed96223ef5ffecb544954bd33d4ceb8a29f2ba540d3262ccdf4cbc966be"
-    sha256 cellar: :any, x86_64_linux:      "44b80fe940da793cabc81bd8c0bc2924bc7f9653fce84f702659db569cf04524"
+    manifest_sha256 "e0187cc9aab04cc0119e25c8155eecb55c64289cd0454612f270c8edeff6c419"
+    sha256 cellar: :any, arm64_golden_gate: "f8fe4dd2a8f32b982a194eb3483b37c5f2fe6e16b29721c46a126e902f7cd9c2"
+    sha256 cellar: :any, arm64_tahoe:       "073315aabdd1bd969db323cdfee904735742c85f672039de6ef8409bcaed88b0"
+    sha256 cellar: :any, arm64_sequoia:     "ee3f8d7de27139ebcb42c7d232818910d95c8a9a8c9079f575cc583bae3cb065"
+    sha256 cellar: :any, arm64_linux:       "80ec19c781209cc4f793330c37a8eef6311c225e02896c55d61ac79d342729f4"
+    sha256 cellar: :any, x86_64_linux:      "a120dd9f71512b4e1da977569a6222c37e34ce5862986f75cfff49c4b19ae5d1"
   end
 
   depends_on "pkgconf" => :build

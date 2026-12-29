@@ -5,18 +5,16 @@ class Opal < Formula
       tag:      "v1.8.3",
       revision: "54a8bbbf582458b66ab3b52e68bbf2b73281751a"
   license "MIT"
+  revision 1
   head "https://github.com/opal/opal.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "228265764f78f8f8f5fa8b4414edd765274ba12a2445b4dad67e21be463a1cd6"
-    sha256 cellar: :any, arm64_golden_gate: "ac84229ba7fab6a0571c4ac9ebffad7c16002eda42b60f41328df311752c4179"
-    sha256 cellar: :any, arm64_tahoe:       "40b8c2cfd5220e86a52258ba5bead37074662a0858fe98befcf418493216a525"
-    sha256 cellar: :any, arm64_sequoia:     "6d4ad65707a9a88d762b97d2cdf1da579993e75eb9cfd6e45776ff47042ad695"
-    sha256 cellar: :any, arm64_sonoma:      "8a882605b9340565a631f3f18a9ceea850881ac2a114f3ea97c2a3b3f1ca9d56"
-    sha256 cellar: :any, sonoma:            "d6a1fdb07b465f696848972ddbc9b33e1b902d8a0029730bd70610011381341c"
-    sha256 cellar: :any, arm64_linux:       "dbd7bac3537bbf25849dcb9136d8b94982a94521a6a1a584a152e15a0aeed012"
-    sha256 cellar: :any, x86_64_linux:      "0420aaf659871f8472cd3c44cbde5d7a449c247cda5a2b33064b684c46960ed2"
+    manifest_sha256 "8fac80f9dd71e274abe797279fe008c598f696ac7d882d60b12a9c35e5184813"
+    sha256 cellar: :any, arm64_golden_gate: "5418a896a255bf61f135dc5bc828d34b9e7c9705077f1dbbc6b2478cd994499e"
+    sha256 cellar: :any, arm64_tahoe:       "37a8bca74cdeb46c472c00dda5c998e3df1cc30ef990c0094416c7bedb7b12b8"
+    sha256 cellar: :any, arm64_sequoia:     "d34d518a5275cae01a66289085e8a94514fefb62d5763eb3b7e221a6685b7c5d"
+    sha256 cellar: :any, arm64_linux:       "5db307207b2c2b390f386433e8c673d066f131301dffd6f4910a6e17f08c32d4"
+    sha256 cellar: :any, x86_64_linux:      "e22fb59ab167117cfce97a9a20273727ac8bcb5b6a7ba10f236c0bd17b1a797f"
   end
 
   depends_on "quickjs" => :test

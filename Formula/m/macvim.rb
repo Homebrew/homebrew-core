@@ -6,6 +6,7 @@ class Macvim < Formula
   version "9.2.1252"
   sha256 "af1467e2d4c360bb8934815ac31259918f25f32b4787aaf9955443f14dc58bbd"
   license "Vim"
+  revision 1
   head "https://github.com/macvim-dev/macvim.git", branch: "master"
 
   # The stable Git tags use a `release-123` format and it's necessary to check
@@ -25,11 +26,10 @@ class Macvim < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    rebuild 1
-    manifest_sha256 "5c119afc71ad5ab3698f12c5aacc5788d8d384af818f3769cad2354b4fb3f6e9"
-    sha256 cellar: :any, arm64_golden_gate: "f2f13a2bb108ffe8e8281820d2e2b9ac641489a8aded2352d9f892cf536185ab"
-    sha256 cellar: :any, arm64_tahoe:       "16a84d9edbeedbf55e50b12d90223a1fad4c22409efca5343b445774a578b94a"
-    sha256 cellar: :any, arm64_sequoia:     "a93738f621fd00bea932038d17aed2acbfeb34a8d2f078e5c2e456590de630bd"
+    manifest_sha256 "856f686dd470bf36c21ae713524a12dcab8062a48b12f7f6580ea8eab1d7bbfd"
+    sha256 cellar: :any, arm64_golden_gate: "df63c5832eca44927f8e535a0993feb075cb8832095efebfc66bf89985259ddf"
+    sha256 cellar: :any, arm64_tahoe:       "68f31793e206594c13cea13ca4c6a735d8e323875b951dfc49a0f54dce482cfc"
+    sha256 cellar: :any, arm64_sequoia:     "632324f9c37cad8cf3cd56e199bd54d08e7001044995735fce223fd649f7f0d7"
   end
 
   depends_on "gettext" => :build
@@ -52,6 +52,13 @@ class Macvim < Formula
     # We don't want the deployment target to include the minor version on Big Sur and newer.
     # https://github.com/Homebrew/homebrew-core/issues/111693
     ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version
+
+    # Backport the `configure` fix for detecting libsodium 1.0.23. The upstream commit
+    # isn't used as a patch because it also changes the version that MacVim reports.
+    # https://github.com/vim/vim/commit/95c7a7e8ba2ce2133f7c7ed0345e38eb2cd809ed
+    if build.stable?
+      inreplace "src/auto/configure", 'printf("%d", sodium_init());', "return sodium_init() == -1 ? 1 : 0;"
+    end
 
     system "./configure", "--with-features=huge",
                           "--enable-multibyte",

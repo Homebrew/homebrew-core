@@ -4,6 +4,7 @@ class CucumberRuby < Formula
   url "https://github.com/cucumber/cucumber-ruby/archive/refs/tags/v12.0.1.tar.gz"
   sha256 "ebac70bfd680cff836f93586d9ced050197a71f7e67638a9401ccf41f5be2ce9"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,12 +12,12 @@ class CucumberRuby < Formula
   end
 
   bottle do
-    manifest_sha256 "b42aaa9acd49d2bc29a0cb9396f4b173fc0c9d4c5f9020936dfd7e26a1fa92a6"
-    sha256 cellar: :any, arm64_golden_gate: "fc788a838ad9447aad98d1639bc48dd8aa3eeb4463567eb09f595c6534e046a5"
-    sha256 cellar: :any, arm64_tahoe:       "2d281de5a8d2f8454befe3278ecb6c3e6c9a39b47189c8928868a6093eb0f45e"
-    sha256 cellar: :any, arm64_sequoia:     "390e6851c3ce0de5c71dc8a9de6b1954b0911a3475cdeaac58fc26a3af6bba95"
-    sha256 cellar: :any, arm64_linux:       "21db96e9ae8c4755e0a2366359b599099d46846a97cea4ae944701ec27031741"
-    sha256 cellar: :any, x86_64_linux:      "46747f29255e9662fe9f4318a78a0f1192aa9f4887ec1d00514d799aea25c0f9"
+    manifest_sha256 "e92d956ed1afba826322dc5c38ed68760000bf64ea32dd5c283c56464347facb"
+    sha256 cellar: :any, arm64_golden_gate: "62e86a4f95a5ff64143fb5db683ce48dbc760ce9ee05922635ac3d8597dbdc5f"
+    sha256 cellar: :any, arm64_tahoe:       "f9f2324165901e771492a4c3a885c417dbc96cce3ba82dd38c0555c958f04ee3"
+    sha256 cellar: :any, arm64_sequoia:     "0a4fbae1051742ae70f3c62bfdd3f08b7eef02cc92c0fb17fed79fd70c017b63"
+    sha256 cellar: :any, arm64_linux:       "a3881bd80aa0b8e54f2fa2d1145f3e77cd66efff4b6e50e9bcda716953fd6550"
+    sha256 cellar: :any, x86_64_linux:      "24f84d98c8fd5bee0258469783c2e8b4ad3a257a21ce3219ce6fd924e5f8d14a"
   end
 
   depends_on "pkgconf" => :build
