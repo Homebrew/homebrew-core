@@ -1,8 +1,8 @@
 class Rtp2httpd < Formula
   desc "Multicast RTP/RTSP-to-HTTP converter with web player and status dashboard"
   homepage "https://rtp2httpd.com"
-  url "https://github.com/stackia/rtp2httpd/archive/refs/tags/v3.18.1.tar.gz"
-  sha256 "2902c9409dec7c547f2b4f6d384ad3f91fb8eef559306d63a21fd7e63f560d87"
+  url "https://github.com/stackia/rtp2httpd/archive/refs/tags/v3.18.2.tar.gz"
+  sha256 "50417dce29a8975e7f89451fb4a5336c6184745456f302f76001a6c5b8e06523"
   license "GPL-2.0-only"
   head "https://github.com/stackia/rtp2httpd.git", branch: "main"
 
