@@ -1,18 +1,18 @@
 class Ada < Formula
   desc "Headless coding agent for editors, shells and CI"
   homepage "https://ada.agi.li/"
-  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.0.1.tar.gz"
-  sha256 "a36e42422c305484c7e96f9141bcb783288bb674af3ef4788a55229fb0084d04"
+  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "60c3a8a3497915603595a52a1bb9624baa1baf64bd8b50fbabac964700fdc2f8"
   license "MIT"
-  head "https://github.com/miantiao-me/ada.git", branch: "master"
+  head "https://github.com/miantiao-me/ada.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b00606bebe93e18c513547395c12d03aab88008bd068a73d044f2fc66ed5002f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a41235015dd26a20354689db124281ee3353697744b7ca425c31503ebc9be5a0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a41235015dd26a20354689db124281ee3353697744b7ca425c31503ebc9be5a0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a41235015dd26a20354689db124281ee3353697744b7ca425c31503ebc9be5a0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f0387c84bedbbf477713a733e4a9d70569d3a497fd829bed6ce0fb75496a7e7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9cf46e3f852473a016ed3f779640c64b414e7a3811552038c989b21442fd9c1f"
+    manifest_sha256 "637c872404cae1f24b92126ca82f28c769f6ffd72b1b86b9c6dba77084462823"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "07e39bebb084c3a072e07b68c0be2268d7a01b03cc7c1fc8dd34dd18b0f0b25e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de61c5fddc308bc418691e1ebc84da8523cfa5dfb6648b6493900fe797d992d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7bf3cc4acb9cdee9758f4ee25edbd83e06e93febd1b2574f715aa1fa4b0aeb0f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6d140904f413f12417c5087e28c83c93013dc6b93c67d2bc0c3e5b5512bcf5a8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7c538cdd81d047a02166b46c0cec49b53d3bbe2114bc620bc6c056836ad194dd"
   end
 
   depends_on "go" => :build
@@ -24,10 +24,7 @@ class Ada < Formula
   end
 
   def install
-    system "make", "prepare"
-    ENV["CGO_ENABLED"] = "0"
-    ldflags = "-X github.com/miantiao-me/ada/src.Version=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "-modfile=build/ada.mod", "./cmd/ada"
+    system "make", "build", "VERSION=#{version}", "OUTPUT=#{bin}/ada"
   end
 
   test do
