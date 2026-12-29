@@ -15,8 +15,8 @@ class JsonrpcGlib < Formula
     sha256 cellar: :any, arm64_ventura:     "83622b0cf9c7770f9a75b884360930c60f7feed45436e7c8c93e8a2d352e60b1"
     sha256 cellar: :any, sonoma:            "5cb416c215c9ef0cbfa8016c2b3efb37e700665c66ef542d1c5ad20e6bd2aa0a"
     sha256 cellar: :any, ventura:           "d4912dbad1101dbc693b6527036882352656aa302eb44980c704c130690d8e5e"
-    sha256               arm64_linux:       "51c4cad81b4331c702366726a8473ca4eab2d8e67d6efb0c06802df66f59f4ef"
-    sha256               x86_64_linux:      "2e416c81917d0ef9bd855800e61975500b2ace8ca7d224067359a138180d6eb6"
+    sha256 cellar: :any, arm64_linux:       "51c4cad81b4331c702366726a8473ca4eab2d8e67d6efb0c06802df66f59f4ef"
+    sha256 cellar: :any, x86_64_linux:      "2e416c81917d0ef9bd855800e61975500b2ace8ca7d224067359a138180d6eb6"
   end
 
   depends_on "gobject-introspection" => :build
