@@ -55,7 +55,7 @@ class Unnethack < Formula
   uses_from_macos "ncurses"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "util-linux" => :build # for col
   end
 
   # directory for temporary level data of running games
