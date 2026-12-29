@@ -1,8 +1,8 @@
 class Minify < Formula
   desc "Minifier for HTML, CSS, JS, JSON, SVG, and XML"
   homepage "https://go.tacodewolff.nl/minify"
-  url "https://github.com/tdewolff/minify/archive/refs/tags/v2.25.0.tar.gz"
-  sha256 "aa66127cd3dbc6cdda731ef7b39533671b0ef346631ddbf33ba6b56eea527088"
+  url "https://github.com/tdewolff/minify/archive/refs/tags/v2.25.1.tar.gz"
+  sha256 "990df92b60cc7587342587829fff925fdc836063f93b89b78d3d18443cd468bf"
   license "MIT"
   head "https://github.com/tdewolff/minify.git", branch: "master"
 
