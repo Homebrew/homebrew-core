@@ -1,8 +1,8 @@
 class Officecli < Formula
   desc "Read, edit, and automate Office documents (.docx, .xlsx, .pptx)"
   homepage "https://github.com/iOfficeAI/OfficeCLI"
-  url "https://github.com/iOfficeAI/OfficeCLI/archive/refs/tags/v1.0.167.tar.gz"
-  sha256 "5fc0bb433114888faf138afa286efb2d2f0233dd9a05b9e4f47fc9b9a298eb23"
+  url "https://github.com/iOfficeAI/OfficeCLI/archive/refs/tags/v1.0.168.tar.gz"
+  sha256 "3269fbdc3c19298bb3b01f74af6a1ceefb76fd76c85c516508c9d9ee01eef6ac"
   license "Apache-2.0"
 
   bottle do
