@@ -17,12 +17,13 @@ class Supertux < Formula
   end
 
   bottle do
-    manifest_sha256 "048899df7df80b9148422c28f09cdd1777cc6c51b714261b4fc21f363fba7be4"
-    sha256 cellar: :any, arm64_golden_gate: "adbd10311e415e487c45af03cf2603d4b514c0ba534d225d4575ae040e18cfe4"
-    sha256 cellar: :any, arm64_tahoe:       "5104dbb3c15805361140cb21c2b7711b820673b86ae5a99dac6082673174dc46"
-    sha256 cellar: :any, arm64_sequoia:     "d0d9a86edcc56293a2d7e8e4b836880ffbd9137efbf3aff8851a562fd725a4b0"
-    sha256 cellar: :any, arm64_linux:       "efd4ae6d6d671e8c91e484f8f9f56defe15d63bf3df334d8b7092861af30b14d"
-    sha256 cellar: :any, x86_64_linux:      "d29d4802cf0dd5541afdcc05e8b91d485b437d23e05d1ca01748c4b693460ad4"
+    rebuild 1
+    manifest_sha256 "a388ac949826d3611e1fbf152f334468495e6d81d3941b7f589ce84e7d3e6ba8"
+    sha256 cellar: :any, arm64_golden_gate: "2536770b327df22b14a57e504448da8d54eed2194852ee8b4e1470adad891ffb"
+    sha256 cellar: :any, arm64_tahoe:       "8aa9858fbd6fa5387e1e1ea6b14ffd1f32b6c00f78441e7a3c6a3d23abe8a82e"
+    sha256 cellar: :any, arm64_sequoia:     "56b6831d908f9948519edc9ca52c6505500528b41215f358d8f5b9ae95b78a81"
+    sha256 cellar: :any, arm64_linux:       "668491e67979d9c12d6221465212eb64efb71672f5b62b7c18873a3e059155f8"
+    sha256 cellar: :any, x86_64_linux:      "31094f0f277168bcdbdbc25c243603eb682d6249becb4e1be3b0dc0856900911"
   end
 
   head do
@@ -48,7 +49,7 @@ class Supertux < Formula
   uses_from_macos "curl"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "zlib-ng-compat"
   end
 
