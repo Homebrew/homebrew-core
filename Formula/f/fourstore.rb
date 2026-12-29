@@ -26,7 +26,6 @@ class Fourstore < Formula
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "dbus"
   depends_on "glib"
   depends_on "pcre" # https://github.com/4store/4store/issues/167
   depends_on "raptor"
@@ -38,7 +37,7 @@ class Fourstore < Formula
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
   end
 
