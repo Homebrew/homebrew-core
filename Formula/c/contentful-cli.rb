@@ -16,14 +16,18 @@ class ContentfulCli < Formula
 
   depends_on "node"
 
-  allow_network_access! :build
+  deny_network_access!
 
-  def install
+  def fetch
     # The npm release is already transpiled; do not install its native build-only compiler.
     package_json = JSON.parse((buildpath/"package.json").read)
     package_json.fetch("dependencies").delete("typescript")
     (buildpath/"package.json").atomic_write(JSON.generate(package_json))
 
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
+
+  def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
   end
