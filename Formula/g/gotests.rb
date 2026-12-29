@@ -1,18 +1,18 @@
 class Gotests < Formula
   desc "Automatically generate Go test boilerplate from your source code"
   homepage "https://github.com/cweill/gotests"
-  url "https://github.com/cweill/gotests/archive/refs/tags/v1.10.1.tar.gz"
-  sha256 "ba8a77103902a6272a39be1be261e730f78001083dd99a2b137e70a75d473f63"
+  url "https://github.com/cweill/gotests/archive/refs/tags/v1.10.2.tar.gz"
+  sha256 "3ac0f77f8048c6c4bf7cd936cf0c8ebf637b12ac5a9259f02191568d5636d8e2"
   license "Apache-2.0"
   head "https://github.com/cweill/gotests.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "ff34d8f4131fd31e7ee0514ca38c75e29e691ad38bf811dbd54a944bdd749ae3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ec8c01c7e4bd60c257e4aa5f209d11f7dd0337b36b1a71d7c4378aceab98f963"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec8c01c7e4bd60c257e4aa5f209d11f7dd0337b36b1a71d7c4378aceab98f963"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec8c01c7e4bd60c257e4aa5f209d11f7dd0337b36b1a71d7c4378aceab98f963"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5fc0738e3300352b40d77d220459264a9bc530bc1e8a7ef06ab984352ed9c094"
-    sha256 cellar: :any,                 x86_64_linux:      "984868e662908aca6b8054522eb6a8c7d67825a5ae56d2b73896d6a34b6c241f"
+    manifest_sha256 "e1153ed788d7c950d1e521f491ffa92d663442b1ca9eb86c05a4c005d37d8f59"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "198a240909abe072ff073ff2fca286f939149f1139d21fe05bcfb48cca3d038b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "198a240909abe072ff073ff2fca286f939149f1139d21fe05bcfb48cca3d038b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "198a240909abe072ff073ff2fca286f939149f1139d21fe05bcfb48cca3d038b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "74713ec3230472a332c79d058df7496acfb6259869075261013146667f2e66fa"
+    sha256 cellar: :any,                 x86_64_linux:      "1368cda26ffa979c646f6c907b043811c586bd1865517be10d145412883750d5"
   end
 
   depends_on "go" => [:build, :test]
