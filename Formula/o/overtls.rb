@@ -1,8 +1,8 @@
 class Overtls < Formula
   desc "Simple proxy tunnel for bypassing the GFW"
   homepage "https://github.com/ShadowsocksR-Live/overtls"
-  url "https://static.crates.io/crates/overtls/overtls-0.3.18.crate"
-  sha256 "eff87b0b843290b3dfbc436277a22d34359c5e66a857f907c8167bc86e102283"
+  url "https://static.crates.io/crates/overtls/overtls-0.3.19.crate"
+  sha256 "df7d20f74b0092595a222cc6d8de368deb8cb210dc059f9fef10b7192a754dee"
   license "MIT"
   head "https://github.com/ShadowsocksR-Live/overtls.git", branch: "master"
 
