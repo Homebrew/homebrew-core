@@ -23,6 +23,9 @@ class XCmd < Formula
   deny_network_access!
 
   def install
+    # Build an `:all` bottle
+    inreplace %w[mod/brew/lib/snap mod/mac/lib/sb/lib.sb mod/x-cmd/lib/bin/x], "/opt/homebrew", HOMEBREW_PREFIX
+
     prefix.install Dir.glob("*")
     prefix.install Dir.glob(".x-cmd")
     inreplace prefix/"mod/x-cmd/lib/bin/x-cmd", "/opt/homebrew/Cellar/x-cmd/latest", prefix.to_s
