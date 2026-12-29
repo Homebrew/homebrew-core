@@ -1,8 +1,8 @@
 class Emeraldian < Formula
   desc "Terminal UI for Obsidian vaults, with a graph and an assistant"
   homepage "https://github.com/iamrohithrnair/emeraldian"
-  url "https://github.com/iamrohithrnair/emeraldian/archive/refs/tags/v0.10.4.tar.gz"
-  sha256 "4ab6f4e5b1ec371b66371a20c4b65f4879d9d7d88c5450dc7e7a19351912f6cf"
+  url "https://github.com/iamrohithrnair/emeraldian/archive/refs/tags/v0.10.6.tar.gz"
+  sha256 "e506b337864da1ab12003d986b2b8989ea95aacb56e193a195049e2709d8203f"
   license "GPL-3.0-or-later"
   head "https://github.com/iamrohithrnair/emeraldian.git", branch: "main"
 
