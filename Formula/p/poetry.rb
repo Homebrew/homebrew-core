@@ -3,18 +3,18 @@ class Poetry < Formula
 
   desc "Python package management tool"
   homepage "https://python-poetry.org/"
-  url "https://files.pythonhosted.org/packages/26/3e/f559134c8945bf22593ef76947faab4c279c51024a6f52a4ac98dd504c5f/poetry-2.5.3.tar.gz"
-  sha256 "8c8d5c7031bc1953d04b310152e72ad3ee2dae17bcc979a16dae4aecf38f2ee9"
+  url "https://files.pythonhosted.org/packages/60/c8/76fdae8b75b9b2596c8e768d2036e8c1a6613aff8a29ca2003bb5adc0fd5/poetry-2.5.4.tar.gz"
+  sha256 "67e8fabef22de00dfaaeed1f1dcabf90c6229f7d548ab03f2e818be64077c62f"
   license "MIT"
   head "https://github.com/python-poetry/poetry.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ac3c68c438d92ac01473c9c987ad5fa21b5f1d919a884b0fcdded7aedabd2b59"
-    sha256 cellar: :any, arm64_golden_gate: "293e63dc4d3c95172f9abc607a9ca55d84e1d07047a061104086fe1cc0eaa007"
-    sha256 cellar: :any, arm64_tahoe:       "fac62b2ce3e9166583670faf0199c7199e25ffe6349ef84dabf2d060706c44f0"
-    sha256 cellar: :any, arm64_sequoia:     "b4b13486e1486799d0648c7d647d4d94ab7e585588aca00042eef839bbcbe5da"
-    sha256 cellar: :any, arm64_linux:       "8aedc374c8c541d25359bbed50289058c4b11f5fe959bd9356ea90d221ade897"
-    sha256 cellar: :any, x86_64_linux:      "5195d79c417e6dc67e7148fe639adf792b8a6b99a58bc85dac9ee5e128454729"
+    manifest_sha256 "61679134ce6d95e8280c71999557fc476bfc2307a16981e34d1c9b90c2db9acd"
+    sha256 cellar: :any, arm64_golden_gate: "7f9a5fc5f650761a7aef8fc7031555a4370b107ba875c616812a6b5832eb7538"
+    sha256 cellar: :any, arm64_tahoe:       "b72c642d728a66bfa134e9370b071bf1807fc2398d61eb92189d3a73b5b0fd60"
+    sha256 cellar: :any, arm64_sequoia:     "ef31bcaebc36981819932e945ddbe64ff62ed6fd52b6a3a1c98a50f8af40aae2"
+    sha256 cellar: :any, arm64_linux:       "7d34840825b983c8266f00f59934d7dd28f4655a49dabfdd625cf25bcd211df7"
+    sha256 cellar: :any, x86_64_linux:      "74bb196568bff85d07484b6c5dd648712ffffc901e65529a9fc2f68ab4412fb8"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
@@ -64,8 +64,8 @@ class Poetry < Formula
   end
 
   resource "distlib" do
-    url "https://files.pythonhosted.org/packages/68/bc/d36966de7304047a1001a7559fbf266c464bb5d8cc85464536ef8c9bcc32/distlib-0.4.4.tar.gz"
-    sha256 "ca4175b4ac7f71223cc30ed7248c45d2b38c2439d8ee6e498ab67ed63cf3508d"
+    url "https://files.pythonhosted.org/packages/45/30/f92307340139a1313826cf048b116353d3d188b2df690f4c67cfbcfd23e2/distlib-0.4.5.tar.gz"
+    sha256 "0e40821787eb8831fad1a5a240bc1492f4b206dac47b2f6307576109a6539020"
   end
 
   resource "dulwich" do
@@ -79,8 +79,8 @@ class Poetry < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
-    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
+    url "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz"
+    sha256 "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"
   end
 
   resource "findpython" do
@@ -94,18 +94,18 @@ class Poetry < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
-    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
+    url "https://files.pythonhosted.org/packages/da/9a/50587607177dc0b4e9dbbae00aa0d91d5a5cbbe6a8e3b1c07e83c6f63592/httpcore2-2.18.3.tar.gz"
+    sha256 "2858fe01d639a391f488c05ae5b25bf1dbda68a61ae334ec39eada14c47a16b4"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
-    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
+    url "https://files.pythonhosted.org/packages/a3/e2/f52fcca84fc1aa4d298ab59933cd1de05ec31554d13a6a1d16b1f232056b/httpx2-2.18.3.tar.gz"
+    sha256 "be9122026a4477fca06babfa5f6f328e8c65049b40b3bd8544cf2b9cf7d3c1a0"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "installer" do
@@ -154,8 +154,8 @@ class Poetry < Formula
   end
 
   resource "pbs-installer" do
-    url "https://files.pythonhosted.org/packages/6e/65/41a5308db656e14504ad261650f5b93280e4e174929dbbb77fb1390cbbe0/pbs_installer-2026.12.1.tar.gz"
-    sha256 "501faf7a4bfc7bdbe535fa8090e355eca8bc884cd457021b863645c62fa2dbd4"
+    url "https://files.pythonhosted.org/packages/b1/e7/1df043931f1a318f5ce0e78f2e71153d49adf01f876a3ba4d34a040d8948/pbs_installer-2026.12.15.tar.gz"
+    sha256 "80403e0ee9d76c52fe5fba254e97a3e222a11e5f5a10042d3316f3cc78e29e53"
   end
 
   resource "pkginfo" do
@@ -164,8 +164,8 @@ class Poetry < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "poetry-core" do
@@ -179,8 +179,8 @@ class Poetry < Formula
   end
 
   resource "python-discovery" do
-    url "https://files.pythonhosted.org/packages/ff/70/524200ff00d059fc41c264af018c275bbd7619ddf01698655acc50e989ee/python_discovery-1.9.10.tar.gz"
-    sha256 "048422aae4cada8777488c9925f653e6831130016fa0809d6e07fa2c87df5dd1"
+    url "https://files.pythonhosted.org/packages/f2/a7/fd55dee5ed8ba34c112bb3a166e75ff20a1176781bd32af3d412bd92e7d6/python_discovery-1.9.16.tar.gz"
+    sha256 "e47994a5ee081f7e59bd697f239a786720db74728989c6c5c42ffa17d145712f"
   end
 
   resource "rapidfuzz" do
@@ -224,13 +224,13 @@ class Poetry < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "virtualenv" do
-    url "https://files.pythonhosted.org/packages/9e/6c/e31a792707522130d4952a6a02c685514a31aee339bb88537badb39b021b/virtualenv-21.16.0.tar.gz"
-    sha256 "7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc"
+    url "https://files.pythonhosted.org/packages/d8/fe/7ffc0db3b7c8b7e0dcfbfd5e4299022eaf6d49dcb826fd7fb3e614bce2ba/virtualenv-21.19.0.tar.gz"
+    sha256 "123b198e16bd4700b02c01513d1c3c4e97fb0efb19cdb76c434bb1a3585e9d05"
   end
 
   resource "xattr" do
