@@ -3,8 +3,8 @@ class Remarshal < Formula
 
   desc "Convert between TOML, YAML and JSON"
   homepage "https://github.com/remarshal-project/remarshal"
-  url "https://files.pythonhosted.org/packages/4b/7d/bac195ebe0464907c75f81b69f03c3c8e10ba6af5791dac7c337f12ee7b2/remarshal-2.1.5.tar.gz"
-  sha256 "4e1283b7f8be4a6ea76cae078c4096c1c66b4feacae91d6b7ac7e1563965c935"
+  url "https://files.pythonhosted.org/packages/f3/dc/6932bc2eeaa1434972cf79e86bdc49f4ab7df905277cc438dd707c133625/remarshal-2.2.0.tar.gz"
+  sha256 "44e6c8d6bde2867de24d0fc2dfde8ad2afd7d1d6c9f073d42b21004032968ff4"
   license "MIT"
   head "https://github.com/remarshal-project/remarshal.git", branch: "master"
 
