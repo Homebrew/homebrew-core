@@ -1,18 +1,18 @@
 class Ghostunnel < Formula
   desc "Simple SSL/TLS proxy with mutual authentication"
   homepage "https://ghostunnel.dev/"
-  url "https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "10689c101dcbfc2acafac87754aa3fabfdc10ae68db97689826690ce4396b391"
+  url "https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.12.1.tar.gz"
+  sha256 "a1631efe837b47192c6a2c82a2bbecefc75d16ea44da942310b68270351432c7"
   license "Apache-2.0"
   head "https://github.com/ghostunnel/ghostunnel.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bdd64b4acc3553c4a917165ca2c5d85d2f24009c5820f3ef9fb7e2a218e94c3e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c37637c761e4b9558f44fd309b883af3b192e91fb112579f4b422e6725cb3df6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f481ca7fc51300a636e77d26fb3965a143cbc47263db11e9ff4c175629253b93"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68ffb175c7145cb6213168f6a5e465104b0f3dd574396546fe6930e4a533a23c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b84c2f275a9a1d90cc0fba82d6d68ea090d3632b34be0e862703a9237ec6a59"
-    sha256 cellar: :any,                 x86_64_linux:      "2d1d2cb46b86513afbecc8417effc96001b9c7d32c138c470e9c6148904b5f72"
+    manifest_sha256 "91316c1c536cfd2c06a6bcfe95b7303f5ec84115dde0a530e279a57bd6447a02"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba8dd5abcbae276c2fc427aaeeff55a1a226bda79ae7ca61f7478039ffa228ab"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "55d7c0e0df79541105a52be583cd08137b5141d1b6283a103278d031f33c1ff0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3a82b925a01a8cb576a6d00a9a1f7178591fc3e3687cdbfa5f1d39f4a73d919e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "be86567fda46112768bee15c4fe6bb2178b5936303d118028ffc6b05af43950b"
+    sha256 cellar: :any,                 x86_64_linux:      "754f4c746bae60a7e49ccdfc6fc971a0bd009c4e27bbbfa4a87e736aee73625d"
   end
 
   depends_on "go" => :build
