@@ -1,8 +1,8 @@
 class Html2text < Formula
   desc "Advanced HTML-to-text converter"
   homepage "https://gitlab.com/grobian/html2text"
-  url "https://gitlab.com/grobian/html2text/-/archive/v2.5.0/html2text-v2.5.0.tar.gz"
-  sha256 "763b55c5a10cba36e2fefb47f6e88acb214ef942b983e56ad6bd9ca50ed46d2b"
+  url "https://gitlab.com/grobian/html2text/-/archive/v2.5.1/html2text-v2.5.1.tar.gz"
+  sha256 "1085a283489895245e6e9692d5c72b41088783e0efde35a7e25b480ef09ee477"
   license "GPL-2.0-or-later"
   head "https://gitlab.com/grobian/html2text.git", branch: "master"
 
