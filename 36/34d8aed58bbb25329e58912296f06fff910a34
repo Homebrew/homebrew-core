@@ -1,0 +1,18 @@
+Formula/g/gittype.rb
+  h_9df9c32c3f321d 30-53,67-72,89-102
+Patches/gittype/shaku.patch
+  h_9df9c32c3f321d 1-15
+Patches/gittype/shaku_derive.patch
+  h_9df9c32c3f321d 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3634d8aed58bbb25329e58912296f06fff910a34",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
