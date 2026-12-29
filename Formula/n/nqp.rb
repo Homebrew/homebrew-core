@@ -12,12 +12,12 @@ class Nqp < Formula
   end
 
   bottle do
-    manifest_sha256 "1004736b83bcf0e5404ef761da6c09cc06378b2a6df244d040c2b11f6d162a37"
-    sha256 arm64_golden_gate: "f45754adaa4d1a2e2a5692daab29a8a1c3dbe94c57428d21265b790ad462cf61"
-    sha256 arm64_tahoe:       "e88e49cce4da7327d2067501fe2e5e1baa8fea4de36aa9a5d7e9d21421dfa153"
-    sha256 arm64_sequoia:     "d72e3debf93630b768a810b370469fc4bfe17fdcb4c0bf271fc7baee561b77a4"
-    sha256 arm64_linux:       "8966b68c78302ce1edadfafff4c2512a08a0f0b4b32adc68b21acd3c5ae6944d"
-    sha256 x86_64_linux:      "526109e54edd30bd95a032d0f247f58bd84d5577ff63cbf29f72f47da49a4876"
+    manifest_sha256 "53b260e2769d30687ea22fe16555a1bc927e9c38e0cebd0e7938246cd94c632b"
+    sha256 arm64_golden_gate: "4e225cfa19069d791bd310917271cdf1d38967ea86f3a358ac36c8370d22a614"
+    sha256 arm64_tahoe:       "2a92bdb5cf584bc63a03c5c11bcc0484fa782d6aa2fb05c1e3f463ff3218b998"
+    sha256 arm64_sequoia:     "7048b658212488b10ec9a3dced52fbfb9919643efaea14cd1f99c2ed5231febf"
+    sha256 arm64_linux:       "3b96f9c970d8d7f676a94331eb624ac02257e9d11029d7231dce666dc0ff0bac"
+    sha256 x86_64_linux:      "8499f7bd46cf96ec4b850660f2404a0935f9bbcc1aa9cf93101eeb447dbc0135"
   end
 
   depends_on "moarvm"
