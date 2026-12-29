@@ -1,8 +1,8 @@
 class Jaq < Formula
   desc "JQ clone focussed on correctness, speed, and simplicity"
   homepage "https://github.com/01mf02/jaq"
-  url "https://github.com/01mf02/jaq/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "5478dd880f98abe4fdf13e7c38289aaa98b25e063ba40e8b9e69b22e2dc64ce7"
+  url "https://github.com/01mf02/jaq/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "f2a6168b05da2bf512d3da51f64cf6f087acbfbed00ca968bc80b908e4a88259"
   license "MIT"
   head "https://github.com/01mf02/jaq.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Jaq < Formula
   end
 
   bottle do
-    manifest_sha256 "24215b112fb60d10a892289f978c0272f8b4ad0aa0c27a7e013b9b9b3ba46569"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3582ed3de6504b8c3c77878761ffc2fcf81cac7c4e2db8c4767674a0dca14906"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "894e0dec12bfe5fd8f69e630e3eb0540d5e3f35ae23cc5731b81d10c9669212d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63370d88f77df893070c6a1637aaf42d24452da22768013c58af2bc750ed26a0"
-    sha256 cellar: :any,                 arm64_linux:       "4ddaeca1db11f9320b14cedc8c7a7bbd7d4f2c984b422f8737574786031ab0df"
-    sha256 cellar: :any,                 x86_64_linux:      "756ffd9ae4d58d96abc75b4ceaafa036836fee2ec050ff09b8caebc0844ade51"
+    manifest_sha256 "b30a0f3dd42e1d6a766bfadf1128221a0a49b9d0152865cf7854d07b24ca1a9b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2545f0e56390e99c18bf0b1a3248eb056ffa693a5787c4ff3022beadf23d2e5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "58a5337ec8efcc5e9fb79d3f69c1c431358e0b3187fb1fdde2fc1652f178b898"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a97d35c0d3fec998311763ac9fa1f7c803243cb3f89558fbc952912193e5f4c2"
+    sha256 cellar: :any,                 arm64_linux:       "c20f424f44db2369429ce450ec33f5ee0af446ee55dd2b2d83d65cd35fef1145"
+    sha256 cellar: :any,                 x86_64_linux:      "3695d00c1d1108843fd6a130f3b61b947b423dbc3d0c390606a4168dd4514a3f"
   end
 
   depends_on "rust" => :build
