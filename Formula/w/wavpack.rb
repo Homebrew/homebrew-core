@@ -1,17 +1,10 @@
 class Wavpack < Formula
   desc "Hybrid lossless audio compression"
   homepage "https://www.wavpack.com/"
-  url "https://www.wavpack.com/wavpack-5.9.0.tar.bz2"
-  sha256 "b0038f515d322042aaa6bd352d437729c6f5f904363cc85bbc9b0d8bd4a81927"
+  url "https://github.com/dbry/WavPack/releases/download/5.9.0/wavpack-5.9.0.tar.xz"
+  sha256 "b5291bc4e6d69ebbd3da3800c5bf4a70f19bb92679b23e09b3b612c1e648d1ff"
   license "BSD-3-Clause"
   compatibility_version 1
-
-  # The first-party download page also links to `xmms-wavpack` releases, so
-  # we have to avoid those versions.
-  livecheck do
-    url "https://www.wavpack.com/downloads.html"
-    regex(%r{href=(?:["']/?|.*?/)wavpack[._-]v?(\d+(?:\.\d+)+)\.t}i)
-  end
 
   bottle do
     manifest_sha256 "7b193be5b54fc95ba9ffb0598bb93a355c1b81da6829affe12d57cc439cfb56c"
