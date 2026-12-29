@@ -7,12 +7,12 @@ class Ada < Formula
   head "https://github.com/miantiao-me/ada.git", branch: "main"
 
   bottle do
-    manifest_sha256 "264769f9b5c869e6f17c168acd91cf7d0320e0b490cda4f84187fbecf3a6c2de"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ca407e7565610a1d505fe0bcfdb631ae1b1de72117584f04ac023bd9933ed40"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50827a21a7a33e918c531e81e5d0a32239fba29ca012d4ff71ca07ed2bb99ae6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "432e7006cac40b09c7abd25f71a000b680d8e392b75a44b9ae3841be75881b2e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "54f34872d7eb5979e487a759a5684b95e58b87153e014801b17f898eda36ad7b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8387ff505c14804ded9eead0605947f04f8923916d5616e71df68c642c0549c8"
+    manifest_sha256 "b9bd4a1146283c65ea640b8d0da325030ca1dfdac3e5a72e49a8b6607cfd2e36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27e77b940e83f8ed080eb721cd4472aa0fa0fad1317e5b965b2ee68626ff2256"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c7cbdd761acfcf0ee70b034c71fad82863187a9fc2ed5b3eb89f164b6cbcd2d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1007af594f6e13caaefa0d62e2c9798bbe1143697f9830882ae46dc307ec553c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4d255e8f699a3a404c9dce762aef7d9907469eb9b4fadc2d2b4bc0ffbdfa4ec"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ff3b1f6ffb9e02052e3392091ba95e37cc17a62f0613d3b67c1279652df022cb"
   end
 
   depends_on "go" => :build
