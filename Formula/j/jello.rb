@@ -3,20 +3,20 @@ class Jello < Formula
 
   desc "Filter JSON and JSON Lines data with Python syntax"
   homepage "https://github.com/kellyjonbrazil/jello"
-  url "https://files.pythonhosted.org/packages/be/2a/e4a7db1c795ec7e3f85de817c7dd2cacbaddc907101c7ef523a34510bea9/jello-2.1.0.tar.gz"
-  sha256 "62913fa88a5a30029bf5ba518d0734b4fdb58549651e78cff39bb2152a8e010e"
+  url "https://files.pythonhosted.org/packages/db/e9/fd075c107913f27f9222e97f7ada16db860680050d02755c6b45a06a6cae/jello-2.2.0.tar.gz"
+  sha256 "18cc1831d56304d283deb7332af54e40cbdb47649147d1b55d932f21d22dccbb"
   license "MIT"
 
   bottle do
-    manifest_sha256 "f1b2fbd43bda5ab5858b0a106f611de4141fa9c39855efa4fe8006eac692ce19"
-    sha256 cellar: :any_skip_relocation, all: "120bf1143c4cef7cf63409c6f9edc779e51bde195c763ddcfa869ea3bbd95b27"
+    manifest_sha256 "f43ef86ca6f045feb0d09901ff566501844141e91838643f7c3295cea93c7978"
+    sha256 cellar: :any_skip_relocation, all: "d5177821aaa0783830660fe02e79efecf064fc60f30f29b45bd6550da29f5e08"
   end
 
   depends_on "python@3.15"
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   allow_network_access! :build
