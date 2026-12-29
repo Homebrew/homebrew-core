@@ -7,12 +7,12 @@ class Minify < Formula
   head "https://github.com/tdewolff/minify.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e8d10108421b2119607b30f6972b0a598d3a1c7cdf3f8804d245bc9c994bf957"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7225dc0aa1da97d5094630980d732b24351b1e151e239192f714e117d217f33d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7225dc0aa1da97d5094630980d732b24351b1e151e239192f714e117d217f33d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7225dc0aa1da97d5094630980d732b24351b1e151e239192f714e117d217f33d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a9b897c206ea7242023106fd5ae4955c988783064d3c26b4809fd436ac1cc2a5"
-    sha256 cellar: :any,                 x86_64_linux:      "fc3c05df71fd0525c846e78fa47148cc51ce998848895b0646162461b6e4b4ff"
+    manifest_sha256 "9a17c4cfec71ad2aa613e6fbacf69febd83a6166f7b9ac959cc2d371e7a409c0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82372b225810dda54aadb6ef522f445533fbffce445d83bae40bdf401fe39542"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82372b225810dda54aadb6ef522f445533fbffce445d83bae40bdf401fe39542"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82372b225810dda54aadb6ef522f445533fbffce445d83bae40bdf401fe39542"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "874c1ecfe95cd35b56b6b1b934bc68978f5af99a2b8de30be542da416458e9e4"
+    sha256 cellar: :any,                 x86_64_linux:      "aad248ffa8881a66c167f3e41dca26d2364e2fa19eab92dbaded3633e9e8b3a9"
   end
 
   depends_on "go" => :build
