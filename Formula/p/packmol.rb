@@ -4,6 +4,7 @@ class Packmol < Formula
   url "https://github.com/m3g/Packmol.jl/archive/refs/tags/v100.4.0.tar.gz"
   sha256 "bd5c2b5703eefad30ce382de348957aa335e77938912f8aee079e073e28f18cb"
   license "MIT"
+  revision 1
   head "https://github.com/m3g/Packmol.jl.git", branch: "main"
 
   livecheck do
@@ -39,6 +40,9 @@ class Packmol < Formula
       s.gsub! 'rpath="@bundle",', ""
       s.gsub! "bundle_products(bundle)", ""
     end
+
+    # Find `libjulia-internal` after `julia` revision bumps, as its default rpath is in the Cellar
+    ENV.append_path "HOMEBREW_RPATH_PATHS", formula_opt_lib("julia")/"julia" if OS.linux?
 
     system "julia", "--project=juliac", "-e", "using Pkg; Pkg.instantiate()"
     system "julia", "--project=juliac", "juliac/build.jl", "build"
