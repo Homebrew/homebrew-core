@@ -24,10 +24,6 @@ class Ronn < Formula
   depends_on "groff" => :test
   depends_on "ruby@4.0" # hpricot does not build with Ruby 4.1
 
-  on_linux do
-    depends_on "util-linux" => :test # for `col`
-  end
-
   conflicts_with "ronn-ng", because: "both install `ronn` binaries"
 
   # List with `gem install --cooldown 1 --explain ronn -v #{version}"
@@ -93,11 +89,12 @@ class Ronn < Formula
       This document is created by ronn.
     MARKDOWN
     system bin/"ronn", "--date", "1970-01-01", "test.ronn"
-    rendered = pipe_output("col -bx", shell_output("groff -t -man -Tascii -P -c test.7"))
-    assert_match "SIMPLE(7)", rendered
-    assert_match "simple - a simple ronn example", rendered
-    assert_match "This document is created by ronn.", rendered
-    assert_match "January 1970", rendered
+    assert_path_exists testpath/"test.7"
+
+    contents = (testpath/"test.7").read
+    assert_match '.TH "SIMPLE" "7" "January 1970"', contents
+    assert_match '\fBsimple\fR \- a simple ronn example', contents
+    assert_match "This document is created by ronn", contents
   end
 end
 
