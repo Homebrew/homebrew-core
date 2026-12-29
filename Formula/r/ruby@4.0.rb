@@ -11,6 +11,15 @@ class RubyAT40 < Formula
     regex(/href=.*?ruby[._-]v?(4\.0(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    manifest_sha256 "f323b6f68063a9a0018b606601c456c45ff4a50afa17ad4cbe706d4fc79180e2"
+    sha256 arm64_golden_gate: "9c3e2a3bf749e864fbd50258c8f9f035c4664479c20fafea6fb6e4c9a7ee1145"
+    sha256 arm64_tahoe:       "61158fb200b1f1672cc2063221129ff131f5207cb7fb3356e135203e32bbe6a5"
+    sha256 arm64_sequoia:     "c560104403c1b99f923e5daed5d3d4c3453997d986bf4bc6791700394e079364"
+    sha256 arm64_linux:       "60bcf095bbc91b82a748704c46387c6854e605aea8cd042ca305110d1918f9d0"
+    sha256 x86_64_linux:      "01bf39b1950511ff657aaff42a34399e26f81050782403c632ef2b85b9704d1c"
+  end
+
   keg_only :versioned_formula
 
   depends_on "pkgconf" => :build
