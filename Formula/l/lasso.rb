@@ -4,7 +4,7 @@ class Lasso < Formula
   url "https://dev.entrouvert.org/releases/lasso/lasso-2.9.0.tar.gz"
   sha256 "63816c8219df48cdefeccb1acb35e04014ca6395b5263c70aacd5470ea95c351"
   license "GPL-2.0-or-later"
-  revision 6
+  revision 7
 
   livecheck do
     url :homepage
@@ -12,12 +12,12 @@ class Lasso < Formula
   end
 
   bottle do
-    manifest_sha256 "6fc408fb6abf83c6312dc55d98500ec152b163d6280c2be86b33307bb2505ad9"
-    sha256 cellar: :any, arm64_golden_gate: "2460b841e99e74b56f148d5498462c6dd292e62f2ec7a936a757a26a3bb9ddad"
-    sha256 cellar: :any, arm64_tahoe:       "5c90bdcc116af154ca039840c09f8526036a0ef73ab9991aeeaae2eb2a45b4c6"
-    sha256 cellar: :any, arm64_sequoia:     "ef3d34a0280d0175e3cc51611f57927352daa82cac7351b8ff5cece114c2f1d3"
-    sha256 cellar: :any, arm64_linux:       "52dfe1e370a346cad5e957f298be6aadf232a0ab4fc7d99ee995902df4586228"
-    sha256 cellar: :any, x86_64_linux:      "6cbf1e41b57170765e65e1cf8a224ad29c123ccc50b9e6313946a841a80dd750"
+    manifest_sha256 "ea327e6d1e45f78d4e802da64ebf73bb24389f9b66f3b71c775566e67fc1a61f"
+    sha256 cellar: :any, arm64_golden_gate: "8950d06080259236f1ff9403e64f151604528ee347a3cc456c9278ce79035bfa"
+    sha256 cellar: :any, arm64_tahoe:       "4d5dc8ae4dbb0eda8fa7974ae1ed42d09e13d042072af4efe1a14a9da2b42db2"
+    sha256 cellar: :any, arm64_sequoia:     "4ac1a2cfc5bfb22d67533e1502e86c0b83c0bd1fede662d8b357fa802976f4f4"
+    sha256 cellar: :any, arm64_linux:       "1f5078d0ebf95f35a70253ca9964e91bfb3a8120c993581b9808b90c7ca5556a"
+    sha256 cellar: :any, x86_64_linux:      "428ba73ddbfc0f34865f8e373d8fe100ae09efda1f51c3e36ab828e20f5e3ae0"
   end
 
   depends_on "pkgconf" => :build
