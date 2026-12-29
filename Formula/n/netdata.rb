@@ -1,10 +1,9 @@
 class Netdata < Formula
   desc "Diagnose infrastructure problems with metrics, visualizations & alarms"
   homepage "https://www.netdata.cloud/"
-  url "https://github.com/netdata/netdata/releases/download/v2.13.1/netdata-v2.13.1.tar.gz"
-  sha256 "324f459aca8e9d7112c13c17aa8621d7b8f68d68016cf2840c13d3468859d869"
+  url "https://github.com/netdata/netdata/releases/download/v2.13.2/netdata-v2.13.2.tar.gz"
+  sha256 "4316c6d093f29b867e91756bb1296c8ca5a64d9f95f122f5a2d813125453514e"
   license "GPL-3.0-or-later"
-  revision 2
 
   livecheck do
     url :stable
