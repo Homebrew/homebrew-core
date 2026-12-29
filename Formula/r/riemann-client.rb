@@ -3,10 +3,9 @@ class RiemannClient < Formula
   homepage "https://git.madhouse-project.org/algernon/riemann-c-client"
   # Using git checkout to avoid Forgejo upgrades impacting git archive tarballs.
   url "https://git.madhouse-project.org/algernon/riemann-c-client.git",
-      tag:      "riemann-c-client-2.2.2",
-      revision: "36cf5cde0648c8ae953f7636bedbf6fab02d58ef"
+      tag:      "riemann-c-client-2.2.3",
+      revision: "623eba154c09da2149eeb5ffbfa8b4eda49249f0"
   license "EUPL-1.2"
-  revision 1
   compatibility_version 1
   head "https://git.madhouse-project.org/algernon/riemann-c-client.git", branch: "main"
 
