@@ -4,16 +4,16 @@ class Buildapp < Formula
   url "https://github.com/xach/buildapp/archive/refs/tags/release-1.5.6.tar.gz"
   sha256 "d77fb6c151605da660b909af058206f7fe7d9faf972e2c30876d42cb03d6a3ed"
   license "BSD-2-Clause"
-  revision 8
+  revision 9
   head "https://github.com/xach/buildapp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "17564e9899f5e362006043ca01fcc6df7f63d987fdaeaf758cd6b978f8bec005"
-    sha256               arm64_golden_gate: "d0e1979e97575ec9a8424f7fc470b16751957accb1d6e5975e7ede5b4c98de00"
-    sha256               arm64_tahoe:       "0d9c0ca6de78c19abe72228d5e2d6d99ce3f254e10d1bc98d119159e5cafbea1"
-    sha256               arm64_sequoia:     "eac8a81872f14a5d798d9026ae9dfa55afbca961e577b5de151e5570de8e86f8"
-    sha256 cellar: :any, arm64_linux:       "ef3cb341bc9462a229c4e0d9951c59a45b5968b73930b0d9231ceeab7a28c9e5"
-    sha256 cellar: :any, x86_64_linux:      "d31814eb74d0890d76c116103d8d9c436c848de3032b3c3d7ece56b8ab0b6cea"
+    manifest_sha256 "4d685216ae3033e97560db6e4e51a1d497ee4b7992e13074c3a3e85f51cea59f"
+    sha256               arm64_golden_gate: "5b6718bd5c374f3427cbdf3f5a46abd47dbddcbf5dfc04a8d6e7ececbecc5f20"
+    sha256               arm64_tahoe:       "1cd3489d26e1f7ed88388cd1da344bedacc56a4fb666c01c71074d977d25eb05"
+    sha256               arm64_sequoia:     "062e4fcc1abfdb65549674ef83050163f078168465d10df1fcc3566ee00e3ead"
+    sha256 cellar: :any, arm64_linux:       "45967f268bcc216e39fe8b2ec3e9688d022a721252323c91ba6f713933f6ba3e"
+    sha256 cellar: :any, x86_64_linux:      "0bbbaeb433e8c262f48378e1aeb13d3fa31a0a755003bb59748212b772517de2"
   end
 
   depends_on "sbcl"

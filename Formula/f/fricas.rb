@@ -4,15 +4,15 @@ class Fricas < Formula
   url "https://github.com/fricas/fricas/releases/download/1.4.0/fricas-1.4.0-full.tar.bz2"
   sha256 "e113c721aaba673226d0806076a12ec82c07562c2954479443047d4264172514"
   license "BSD-3-Clause"
-  revision 2
+  revision 3
 
   bottle do
-    manifest_sha256 "b6a150bf011020cf9109ec78fb65d7b8818e74a30ab6bfbd6f02bd0c049362d1"
-    sha256 cellar: :any, arm64_golden_gate: "3190bd494c72564670997fb5e8dbcc3a45b52ed3703784281320e8d7ece637e6"
-    sha256 cellar: :any, arm64_tahoe:       "1ee180fd59d71d3e580ff9c68e0a05c43b7aaaf72b89fd66c52a53b3a18c2088"
-    sha256 cellar: :any, arm64_sequoia:     "e5c2e0224d9cbb1a7262ab3ccf67b4596e85b2bec6cf7bbe1a79e826a14fcf6c"
-    sha256 cellar: :any, arm64_linux:       "14b68ae072a6d578b24ea0b089a8767af725e43c9eeafaa42cf108d4f753c65a"
-    sha256 cellar: :any, x86_64_linux:      "712f6c222ba2096e94e153a3d99b7c5e4435180b0352e1084e6adb47bb39bf81"
+    manifest_sha256 "e51c39e57d90c56752b7bccd7c2981824a3d05c72baa3d7b4840168eb0a92fad"
+    sha256 cellar: :any, arm64_golden_gate: "5eb94167ee0575a8d12f530ca7810103095872fab75a12ba88ccce1641ee68cf"
+    sha256 cellar: :any, arm64_tahoe:       "ecdceef3168fc6bbb03d9a8bc112738b4d86ab1b6c361e5c6208f505dbeaa68d"
+    sha256 cellar: :any, arm64_sequoia:     "31db579155682153da5694322d0180a34bbfed3d4322f8125561770c4e0970d3"
+    sha256 cellar: :any, arm64_linux:       "2cda881b6d8bcea0f7029d96e7472065be1491cf5871a0935bd20626e6be49da"
+    sha256 cellar: :any, x86_64_linux:      "6716109280276ce62d16e793c941c6eb3883850e2250765e0a32a0948e7a47d3"
   end
 
   depends_on "gmp"

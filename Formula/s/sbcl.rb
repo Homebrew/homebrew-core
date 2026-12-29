@@ -1,10 +1,10 @@
 class Sbcl < Formula
   desc "Steel Bank Common Lisp system"
   homepage "https://www.sbcl.org/"
-  url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.11/sbcl-2.6.11-source.tar.bz2"
-  sha256 "198009fd584aa45e4a580d3f73957d50f549c4e9d98f51b08709d407ebbe634f"
+  url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.7.0/sbcl-2.7.0-source.tar.bz2"
+  sha256 "e53a19dae911fd4071368b68701766cda4891c013fcbc1cc6ae0e72bc75a0d88"
   license all_of: [:public_domain, "MIT", "Xerox", "BSD-3-Clause"]
-  compatibility_version 10
+  compatibility_version 11
   head "https://git.code.sf.net/p/sbcl/sbcl.git", branch: "master"
 
   livecheck do
@@ -12,12 +12,12 @@ class Sbcl < Formula
   end
 
   bottle do
-    manifest_sha256 "eadf8069a8a7f847a9509601e1c91c5ba236f355027a028af407f4de808f936b"
-    sha256 cellar: :any, arm64_golden_gate: "13af7a02f322968c178fe0f7121c4e55464f5f68d0c9173cf4a9ce1c2565b14e"
-    sha256 cellar: :any, arm64_tahoe:       "6c30caa5845495ff504772c986a0b5181e3523cd7c0e2c3c6557501bd5d5fa3d"
-    sha256 cellar: :any, arm64_sequoia:     "5042c055b7aeac27ff16432482e703bb2851694fa388b2cbb413ed5ba0321e52"
-    sha256 cellar: :any, arm64_linux:       "439bbf8a65a5130f8f481da8d939652f362fda15e5d889329bc33a1f6e2d5edf"
-    sha256 cellar: :any, x86_64_linux:      "a8e53abc4328dbab833a05391453d7a5345c1d94d0f28c13dadbc9da493243b9"
+    manifest_sha256 "55193a077bb675f887c1669eccda2ae772e406eb5ccf1d75910fd9c66779ebc3"
+    sha256 cellar: :any, arm64_golden_gate: "6c184a3e20a5311d57bcbd3e8a0f297d2eef1cfc1b10c0a12bd37f3a1913c9c3"
+    sha256 cellar: :any, arm64_tahoe:       "71db9c275c9a604aa3278f44ae7606569bbed4e814dfb76528c9ac219e567e7e"
+    sha256 cellar: :any, arm64_sequoia:     "3d4fd7b26b397ca842d9a66f1995d1b48e8265e26dd8ac05f3a72c3666de7589"
+    sha256 cellar: :any, arm64_linux:       "ef47dec09b47559bdec7cf471d951a20151f2dced233f958945357ecb590c704"
+    sha256 cellar: :any, x86_64_linux:      "f0207cbd137bc2277b1d43b9400a3a4fe30aaf318dd4ba313fdc29372d6d72b3"
   end
 
   depends_on "ecl" => :build
