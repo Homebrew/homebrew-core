@@ -1,18 +1,18 @@
 class Zizmor < Formula
   desc "Find security issues in GitHub Actions setups"
   homepage "https://docs.zizmor.sh/"
-  url "https://github.com/zizmorcore/zizmor/archive/refs/tags/v1.33.1.tar.gz"
-  sha256 "a31b5fe6252d58fac123731de4690bad14740ef61fc98689c4e9c91ce87b5a2c"
+  url "https://github.com/zizmorcore/zizmor/archive/refs/tags/v1.34.0.tar.gz"
+  sha256 "a16f2567ba12c71a730156e49dd6dbe33093db69414e66640dee309c421c7c00"
   license "MIT"
   head "https://github.com/zizmorcore/zizmor.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f1a72380f2b387d16204dd0e3740565fc763cc9a09f2085436f6abfae4a12040"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db9cb37b917bf0a4fed5852e7b7464fe63c52c67373fd489a9644eddb276dd00"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83d66f8050f7ab8e72c482cb3bccacc152c931a6d93af71cfaa1d7695eac15e5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f3135d526c7d556972674bb5ea8985dacb90511768c6a3142e4cf0263a4c961b"
-    sha256 cellar: :any,                 arm64_linux:       "7069e03547c9456224751fb6a5d127cb4bf995399ac9679e47279bdd6588777d"
-    sha256 cellar: :any,                 x86_64_linux:      "19b5fe138d5359603d2f0d210fd8848ddf497043fb0098f60aa09a621323f8e7"
+    manifest_sha256 "1cab8b399c19b028a9ef8166e4f7488fc0521fc3271e7379605b42bcc1c92e29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9eeb74df06680c6126fab1fbaba2dfef6121fa4ec7a4910508a0a890bd9810d5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a724f33081fa261f12378c42b397039ca047d5a818391e68f1f07d6eb9c9402"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5f239ca5b5b982d340d2149f2a215ae850aba8b0a3fc5e5e081c36853e9765d"
+    sha256 cellar: :any,                 arm64_linux:       "bddade1e0c85617cb94c7f8bf6d4d2724271aa8b36bf947ffa285e499fb7c1b3"
+    sha256 cellar: :any,                 x86_64_linux:      "24da8b423bdad3b384257f9238359de0b87d7dda5d4d46e783bae5b616861b88"
   end
 
   depends_on "pkgconf" => :build
