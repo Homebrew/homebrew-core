@@ -33,7 +33,7 @@ class Logstalgia < Formula
   depends_on "sdl2_image"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "mesa-glu"
   end
 
