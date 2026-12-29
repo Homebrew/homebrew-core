@@ -3,8 +3,8 @@ class Djlint < Formula
 
   desc "Lint & Format HTML Templates"
   homepage "https://djlint.com"
-  url "https://files.pythonhosted.org/packages/c6/f4/5027ef1d037939c6817efd70d9c6c9a7a23f5a5f43c09cff0e80005c35af/djlint-1.54.22.tar.gz"
-  sha256 "4b46b69d42a32bb914edc15e4c5258e52c27d73ceab9404dc95e409dfffd6965"
+  url "https://files.pythonhosted.org/packages/81/a4/f403cb36a8f1301ff50a06419f4de09f9888766c45bd09f19f915803ce4a/djlint-1.55.0.tar.gz"
+  sha256 "46b8c8ee6f7fd7d1c9afe747d02089401772f22b3797266642a87a15e10526de"
   license "GPL-3.0-or-later"
   head "https://github.com/djlint/djLint.git", branch: "master"
 
@@ -41,8 +41,8 @@ class Djlint < Formula
   end
 
   resource "json5" do
-    url "https://files.pythonhosted.org/packages/16/1f/58a4d7ee466f81bc3c7337036380fc6d49de3afb7855d74f8121b1e89b32/json5-0.17.3.tar.gz"
-    sha256 "8d0278ad34ebaa9c3af76d9519274811830224a2d1cd5af156dbd067f461b8a4"
+    url "https://files.pythonhosted.org/packages/54/af/74d109006eee914656c52f2525a999d1b258376faafc469934b8b9ca05ca/json5-0.18.0.tar.gz"
+    sha256 "56bce625b9ca9d43e11ca661161e0ef692103e8eb777dba1afb4779d951bad3c"
   end
 
   resource "pathspec" do
