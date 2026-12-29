@@ -1,8 +1,8 @@
 class Pianod < Formula
   desc "Pandora client with multiple control interfaces"
   homepage "https://deviousfish.com/pianod/"
-  url "https://deviousfish.com/Downloads/pianod2/pianod2-421.tar.gz"
-  sha256 "760d2f013f6a8bf10993813f61a7929119470861351ba74d7add754e35c57d28"
+  url "https://deviousfish.com/Downloads/pianod2/pianod2-425.tar.gz"
+  sha256 "9d31efcc0b62649c473ca60462106ee76ab76fa4f070739972c95607f647a066"
   license "MIT"
 
   livecheck do
