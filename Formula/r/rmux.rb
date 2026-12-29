@@ -1,17 +1,17 @@
 class Rmux < Formula
   desc "Terminal multiplexer with a tmux-style CLI and daemon runtime"
   homepage "https://rmux.io"
-  url "https://static.crates.io/crates/rmux/rmux-0.11.0.crate"
-  sha256 "a4a2adb4cf6cfcf925edd66c99ec3fedec9d10342261b25418cc4f0d7c670900"
+  url "https://static.crates.io/crates/rmux/rmux-0.11.1.crate"
+  sha256 "e25067f7ccb5a51f0cc3fb813bfb5d1aec9bc7186e5163f4352b8b6e4902f7ee"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    manifest_sha256 "6ee5f47a6b925b10b32212e9df9c9ee0e22a7a4c944f7745d09ef3f131e15e8d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4aa7d0f7d60a772a562ff43c4a9c07c0ef4d21549f6b594d09d15bc9031776cd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5774bf42c0e4e54f5ae5bf21ac0cc49f8c222afd700c4479f0cfe3365daadf8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30472c9ba7cafa08c4e8f468a7b2c7d4377c722721385aa1295e6d42a5c7c2d9"
-    sha256 cellar: :any,                 arm64_linux:       "0abb5a840f7dc8108a5e0198b9e770bdeff1de02b24985f6bb43d6591b6da16f"
-    sha256 cellar: :any,                 x86_64_linux:      "bf26d253d59d2eec48273fee2cf8361ab48620c14b5854a3df88bf95d93892e0"
+    manifest_sha256 "363c5e91e1cbaa08f17e34ab486e1f8e235b4210f0793e5e2859e5f1d025344a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75ddef8afba88d06e1c76323a0252a4fe872e10e2cbd9d8ad91afe5d2849a259"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e06fd641321c7486ef2ea58931b8bb0d377b23f8dee7ccb313ea00f60cdc691e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73a06a84f57b9e367a10dff4370a0923902b8c9b6dccb747f0c289e7178b20f3"
+    sha256 cellar: :any,                 arm64_linux:       "c164c6bac880c0f6c3088148e85deb35f41d535a0d08e62ea6929be128d2e4bb"
+    sha256 cellar: :any,                 x86_64_linux:      "082c9471c7c652c983dbed5d2b1a1b4f6e6c1c54a825de3cbd8692fd849a81bb"
   end
 
   depends_on "rust" => :build
