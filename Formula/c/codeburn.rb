@@ -21,6 +21,9 @@ class Codeburn < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink Dir["#{libexec}/bin/*"]
+
+    # Build an `:all` bottle
+    inreplace libexec.glob("lib/node_modules/codeburn/dist/main.js{,.map}"), "/opt/homebrew", HOMEBREW_PREFIX
   end
 
   test do
