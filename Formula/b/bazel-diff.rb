@@ -1,8 +1,8 @@
 class BazelDiff < Formula
   desc "Performs Bazel Target Diffing between two revisions in Git"
   homepage "https://github.com/Tinder/bazel-diff/"
-  url "https://github.com/Tinder/bazel-diff/archive/refs/tags/v87.0.0.tar.gz"
-  sha256 "b1e4d22002be0a5f166b76e68ce3a25681fa9d77bcac9e993c786409d3b9068f"
+  url "https://github.com/Tinder/bazel-diff/archive/refs/tags/v88.0.0.tar.gz"
+  sha256 "e9a139316c2b9eaf29ca1608342232d3882c097642965344ad504c214625eedd"
   license "BSD-3-Clause"
 
   bottle do
