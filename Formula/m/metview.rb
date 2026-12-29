@@ -22,17 +22,17 @@ class Metview < Formula
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
-  depends_on "cairo"
   depends_on "eccodes"
   depends_on "eigen" => :no_linkage
   depends_on "fftw"
+  depends_on "gcc" # for gfortran
   depends_on "gdbm"
-  depends_on "glib"
   depends_on "libaec"
   depends_on "lz4"
   depends_on "magics"
   depends_on "netcdf"
   depends_on "netcdf-cxx"
+  depends_on "openblas"
   depends_on "pango"
   depends_on "qt5compat"
   depends_on "qtbase"
@@ -45,16 +45,12 @@ class Metview < Formula
   uses_from_macos "curl"
 
   on_macos do
-    depends_on "gcc" # for gfortran
-    depends_on "gettext"
-    depends_on "harfbuzz"
     depends_on "libomp"
   end
 
   on_linux do
     depends_on "libtirpc"
-    depends_on "openblas"
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   allow_network_access! :test
@@ -74,6 +70,8 @@ class Metview < Formula
         -DRPC_PATH=#{formula_opt_prefix("libtirpc")}
         -DRPC_INCLUDE_DIR=#{formula_opt_include("libtirpc")}/tirpc
       ]
+    else
+      args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs"
     end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
