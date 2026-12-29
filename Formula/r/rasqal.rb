@@ -32,7 +32,7 @@ class Rasqal < Formula
   depends_on "raptor"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   # Fix -flat_namespace being used on Big Sur and later.
