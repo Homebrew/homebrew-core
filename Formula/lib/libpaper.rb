@@ -1,8 +1,8 @@
 class Libpaper < Formula
   desc "Library for handling paper characteristics"
   homepage "https://github.com/rrthomas/libpaper"
-  url "https://github.com/rrthomas/libpaper/releases/download/v2.2.8/libpaper-2.2.8.tar.gz"
-  sha256 "1e330571690191874eca415ec76889dd11bab9887a2302d6a3665cd081c4d77b"
+  url "https://github.com/rrthomas/libpaper/releases/download/v2.3.1/libpaper-2.3.1.tar.gz"
+  sha256 "4620df57f6c9f1c95f80da63c556cb01ffbb57a77ee123f744cf97cd65f5aa84"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -12,14 +12,12 @@ class Libpaper < Formula
   end
 
   bottle do
-    manifest_sha256 "f91bd3497337c64b04e79dec02605f43cf3bccaa89786c802f9eb06b7bf7f6ba"
-    sha256               arm64_golden_gate: "e78dadbb9f11d60cf3820c0a6ad8c6a7f0a6ea5964f2117930f80d78ff6c7fb4"
-    sha256               arm64_tahoe:       "e6500bd1b2096cc88b3289610bd7a651a2ec40e1749b549e09e8f74ca20cc125"
-    sha256               arm64_sequoia:     "39b2f9ec39466dbc44bec4b7dad83c5c2f83f1aa9689a23e3b2f92f119daba94"
-    sha256               arm64_sonoma:      "9cdf695868346e48cadfcf919bde607c247abc89ffa536fe4fc8b68ceeac8c45"
-    sha256 cellar: :any, sonoma:            "24d77cb51ff26f143c4f8dcafb5df6fa825ee6b12dde52a82770577475b23716"
-    sha256               arm64_linux:       "27009b7f07bd076b9b1f1f100b6753e205cb25f6e8b81dddb9449c6a4481a42d"
-    sha256               x86_64_linux:      "a4c43ea9adcaf5da52727b419385b518ef9c8d16e7a4203435eeea3bef874dea"
+    manifest_sha256 "3f0d3843005d351993821b7b070005d960af9aca1e663ad35b4a753003aafb46"
+    sha256 arm64_golden_gate: "695e663294b5fa28087b66dd6c096160f7d2b71c135baa04b3cdbff4e3fa0879"
+    sha256 arm64_tahoe:       "67f29890fb7c3c6ad6f6c9b8a8324922646164c802395dfbe3de8a9e59ea8304"
+    sha256 arm64_sequoia:     "afd25648301a64cc5e999d5dd7e1fe95eba3d5a4f965682ba9756b615db231f0"
+    sha256 arm64_linux:       "ac0b1d7b0c2c3373d9bc02bd756156d5760034ba90c30bb39da6b65779bcc4de"
+    sha256 x86_64_linux:      "f689dcbb90c8186eba8e6a9d2c3d8251be031096ae0a382eda03dbe38eb35d59"
   end
 
   depends_on "help2man" => :build
