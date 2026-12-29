@@ -3,18 +3,18 @@ class Dstack < Formula
 
   desc "ML workflow orchestration system designed for reproducibility and collaboration"
   homepage "https://dstack.ai/"
-  url "https://files.pythonhosted.org/packages/35/49/4c6db1fe87c944de44332166a684f3977775f59787a87241661acb2b9647/dstack-0.22.13.tar.gz"
-  sha256 "1f3354957d22883b9c0e13c8a9a320e47a089e6501fcba9384114d4a23e469f3"
+  url "https://files.pythonhosted.org/packages/89/18/ccd68ccffdffa28dc0128a7a168fe40388eb9e2b35618c8aa4f00092e88c/dstack-0.22.14.tar.gz"
+  sha256 "3a2e1c14b4a0f312d5cb0a2a692cd82b8ed0ada6b60b524617404e594b40df54"
   license "MPL-2.0"
   head "https://github.com/dstackai/dstack.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c75bd247f4490c17111de24b565e8fa4c006c3d6481a1e3072234b751e7305d7"
-    sha256 cellar: :any, arm64_golden_gate: "bd59db23bb44febdcbe24959347291cc053ecd1c67a8e08677adfb91401b54da"
-    sha256 cellar: :any, arm64_tahoe:       "2c3eec7d5284abd746590225ee2aed925418c0d1f0c0380fb4454048eeaceda0"
-    sha256 cellar: :any, arm64_sequoia:     "2a94d57f97c20a5d3b59d548ba98c4079361262df800cf6b5637e241ae142e8e"
-    sha256 cellar: :any, arm64_linux:       "b2dfd082ea76cd31f03c7c30353c2632783f61b67ab788a337b6c77b6264cd00"
-    sha256 cellar: :any, x86_64_linux:      "c1bdd400f14f05a196ecd2931252103c38dbeff87a58d368be231afd03fc55d9"
+    manifest_sha256 "c0d71b717cd9ecf47dab549678f4ffc8dabd1518caac0537033049553fc72c27"
+    sha256 cellar: :any, arm64_golden_gate: "8e047b3b64be223f1447d45446e13bb63e2eba10c2500d3dea22987c1242aa26"
+    sha256 cellar: :any, arm64_tahoe:       "d9c4d786204c098c8f31843dedbd9f1def61cbd3b4576e7839c53d719e7da665"
+    sha256 cellar: :any, arm64_sequoia:     "e8fa92882ccb98dcba17ec660b859b948e089d48e762fb01d61e06f05fd11ac5"
+    sha256 cellar: :any, arm64_linux:       "592b3107bd5e3633521a7a09f8b7b006850070c8e27ac71d27930d2f13a9b43f"
+    sha256 cellar: :any, x86_64_linux:      "c3c122e8fb4e6be2c664c99fe65d7d5adf59457559eb674cd17d245255af94fb"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -157,8 +157,8 @@ class Dstack < Formula
   end
 
   resource "fastapi" do
-    url "https://files.pythonhosted.org/packages/22/6c/d99381b3fdd5762e1bde4242d4a1e104be4c5914f0f1d2acd841febc50ab/fastapi-0.168.4.tar.gz"
-    sha256 "20f79c987662b83fffef28c71b4893335f5019638e05ab99d9da7c836bed107a"
+    url "https://files.pythonhosted.org/packages/de/0b/2233c6688697f55de2e1f2db264b63b2e04b0f7674e58a0712681f1f307f/fastapi-0.169.1.tar.gz"
+    sha256 "2c3bdf812f96a5c4da374312e888acf53616422f1bd37245ad012d8fd8fb1538"
   end
 
   resource "filelock" do
@@ -282,8 +282,8 @@ class Dstack < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
-    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
+    url "https://files.pythonhosted.org/packages/da/9a/50587607177dc0b4e9dbbae00aa0d91d5a5cbbe6a8e3b1c07e83c6f63592/httpcore2-2.18.3.tar.gz"
+    sha256 "2858fe01d639a391f488c05ae5b25bf1dbda68a61ae334ec39eada14c47a16b4"
   end
 
   resource "httplib2" do
@@ -297,8 +297,8 @@ class Dstack < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
-    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
+    url "https://files.pythonhosted.org/packages/a3/e2/f52fcca84fc1aa4d298ab59933cd1de05ec31554d13a6a1d16b1f232056b/httpx2-2.18.3.tar.gz"
+    sha256 "be9122026a4477fca06babfa5f6f328e8c65049b40b3bd8544cf2b9cf7d3c1a0"
   end
 
   resource "idna" do
@@ -447,8 +447,8 @@ class Dstack < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "python-dxf" do
