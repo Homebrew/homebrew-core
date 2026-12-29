@@ -7,14 +7,12 @@ class Abricate < Formula
   head "https://github.com/tseemann/abricate.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fd56cbb26ee39d7abaffb2a8e2427512dc17e24be7b3142a1b6b43bb0cc1aa7b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1eef5c438e80be125abc851ee95f69ece83f458dc909453be814c2449858ae90"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8865efc326adeb8042031f617df6ad9ef1cb1b24dc878dd10e17f26be5a70ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8865efc326adeb8042031f617df6ad9ef1cb1b24dc878dd10e17f26be5a70ef"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d8865efc326adeb8042031f617df6ad9ef1cb1b24dc878dd10e17f26be5a70ef"
-    sha256 cellar: :any_skip_relocation, sonoma:            "d8865efc326adeb8042031f617df6ad9ef1cb1b24dc878dd10e17f26be5a70ef"
-    sha256 cellar: :any,                 arm64_linux:       "20e3a4d90a3dbd67e6b4fe3548218676fce7741f01e982713fec6513656264ff"
-    sha256 cellar: :any,                 x86_64_linux:      "b4ef819c120ab370abff0153d18f5c4d8e8a2f6d9df63d5e69dd2ac0000161db"
+    manifest_sha256 "961a080063b9641547c0c59edde7babb3755a9109aaf5bf959393e68a2e03cef"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b4beda43b31e4c6274cba3a7881793017b2fe166352832245a30891fed96d3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b4beda43b31e4c6274cba3a7881793017b2fe166352832245a30891fed96d3f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b4beda43b31e4c6274cba3a7881793017b2fe166352832245a30891fed96d3f"
+    sha256 cellar: :any,                 arm64_linux:       "62c753dffcbe08c05d54562657ae1c907663c4702c16ded630ff08e4a673db60"
+    sha256 cellar: :any,                 x86_64_linux:      "3ff1d746824f560b51b0d361e0545f2c0881cd77c90e89159265ff2bf0ab0dc4"
   end
 
   deprecate! date: "2027-03-31", because: "needs deprecated `blast` which needs EOL `mbedtls@3`"
