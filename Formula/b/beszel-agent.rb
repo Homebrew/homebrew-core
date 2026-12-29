@@ -2,8 +2,8 @@ class BeszelAgent < Formula
   desc "Agent for the Beszel lightweight server monitoring platform"
   homepage "https://beszel.dev"
   url "https://github.com/henrygd/beszel.git",
-      tag:      "v0.21.2",
-      revision: "c97759f0ca4badc824ab0ff43f1571cc3c8f3a72"
+      tag:      "v0.22.0",
+      revision: "53cedefe2a58fa75c79c97155a6103a0b5e5f172"
   license "MIT"
   head "https://github.com/henrygd/beszel.git", branch: "main"
 
