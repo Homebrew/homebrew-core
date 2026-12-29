@@ -53,7 +53,7 @@ class Pymol < Formula
   uses_from_macos "libxml2"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
   end
 
   resource "mmtf-cpp" do
