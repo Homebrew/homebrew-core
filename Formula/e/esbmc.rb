@@ -12,12 +12,12 @@ class Esbmc < Formula
   end
 
   bottle do
-    manifest_sha256 "7cafc2d01f268ab0410c91c32beffc73bcbd7f57ccd991f7e8c22dd75b5ca18e"
-    sha256 cellar: :any, arm64_golden_gate: "37fb6efa1675ac3555ffdc932b46e5930161b0da2b0d0509d1e78cf754a90d8f"
-    sha256 cellar: :any, arm64_tahoe:       "7b7d928e6a3b27dd7f85089d9a55a1a46471184062a0396c55125577b62233c9"
-    sha256 cellar: :any, arm64_sequoia:     "55810fd998298f9070f5f28bd78f24b77797e70dcf12ca4b5e94a7478a687f1d"
-    sha256 cellar: :any, arm64_linux:       "c57ea4fb729acd93230570094fc3f1c7079fce6b86d73379859e1cfe9c1f3252"
-    sha256 cellar: :any, x86_64_linux:      "2624cda3706403ceb43394f08e04cf19e25af265254becea041952cfc1125562"
+    manifest_sha256 "1bc248e12344a74b4a0428a001843998f3eb6f484e7c78717b713a10c2dd0428"
+    sha256 cellar: :any, arm64_golden_gate: "2904fd88303fc2c567777cb783dbc55f1fdfd5086a712491fc55baa2d65e9a4a"
+    sha256 cellar: :any, arm64_tahoe:       "c2a1d5abfc7a95fecddf1e997ced8cb63226c20abd6c30dede1af580b5acf0e1"
+    sha256 cellar: :any, arm64_sequoia:     "168848a26617e56abb2f66ec2b06994eccfd360b2c5b584ad8889f9073816e85"
+    sha256 cellar: :any, arm64_linux:       "d1d11e42a05460ee5cab8aa09300402f48e698afb4f5fd859b5d78e026e7a996"
+    sha256 cellar: :any, x86_64_linux:      "29b2ddb0260c69154ae32f85905e2b4c408f8e9d2967834226bb8a29e4f02a45"
   end
 
   depends_on "bison" => :build # macOS ships 2.3; esbmc requires >= 2.6.1
