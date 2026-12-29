@@ -26,7 +26,7 @@ class Libks < Formula
   depends_on "openssl@4"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!
