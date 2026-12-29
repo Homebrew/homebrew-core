@@ -7,12 +7,12 @@ class DdnsGo < Formula
   head "https://github.com/jeessy2/ddns-go.git", branch: "master"
 
   bottle do
-    manifest_sha256 "235b9d5b03ee18cb1fb37c5481d7c215ee18cb1be7fe8b46af7b8c54cd1c44c0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d078b9a2eba1b87073696ad341bed1005f7143f0af42d1ce37938a70fc93692"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d078b9a2eba1b87073696ad341bed1005f7143f0af42d1ce37938a70fc93692"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8d078b9a2eba1b87073696ad341bed1005f7143f0af42d1ce37938a70fc93692"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4611c1c8c4b54cc7a8213193326dd0a82956c935de597b3150bf1733e542079c"
-    sha256 cellar: :any,                 x86_64_linux:      "fb0264c28b3351145e29f21a9adeddca88b0af9e5616b1be182f8387e6cbffb8"
+    manifest_sha256 "fa3cf9d9c642ab773a340d626744c99158ab7eab52cbe4493279d7c844ef661a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "439b4aeb44baf62a1ce1f49cb86789be574dca35ab8635b413d0a7e529d39040"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "439b4aeb44baf62a1ce1f49cb86789be574dca35ab8635b413d0a7e529d39040"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "439b4aeb44baf62a1ce1f49cb86789be574dca35ab8635b413d0a7e529d39040"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8c7a8514d6d1937dbbd4d4bd60ef93e0a735f5ab919e17814a19ba7daa2d86ec"
+    sha256 cellar: :any,                 x86_64_linux:      "d76f144cf5981521789b799fe5fca22dc579dbbf60ffd80d2204e1cfb4903aa8"
   end
 
   depends_on "go" => :build
