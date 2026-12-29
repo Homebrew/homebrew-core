@@ -1,8 +1,8 @@
 class Mado < Formula
   desc "Fast Markdown linter written in Rust"
   homepage "https://github.com/akiomik/mado"
-  url "https://github.com/akiomik/mado/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "55e3c611a5096f7085e9d439c4ba91b8a8d749de6cd313ba09771d84f484607a"
+  url "https://github.com/akiomik/mado/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "2f660041caaa0e91365a4c5332b14ffb64f1930b5395a611cbb1cdf6f3991829"
   license "Apache-2.0"
   head "https://github.com/akiomik/mado.git", branch: "main"
 
