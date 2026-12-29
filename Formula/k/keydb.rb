@@ -7,12 +7,13 @@ class Keydb < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "8afa25179fc5e412f24d89674f07b088431e110ada00c45bb8d627666574c7e8"
-    sha256 cellar: :any, arm64_golden_gate: "dbd7a7d4d5dd931fb2fa335d9ffe8ac973599524b3035138cfeed494ba8f0737"
-    sha256 cellar: :any, arm64_tahoe:       "76057a065995260cf2e4d9e6fd9b6d7e133920f0d996e700028b718c0cddf02d"
-    sha256 cellar: :any, arm64_sequoia:     "5de0dcfd335e9541513acc7e34ebff337877cdc7b6bff9c31728550d227f7028"
-    sha256 cellar: :any, arm64_linux:       "92811aa9754106ca67d3d9788523205d858b5e31b99e48b6d4a3a1e08b06cc16"
-    sha256 cellar: :any, x86_64_linux:      "ea3a83d006ebfbf56149cfcb5b78ec59b4cec3e4a1c9c239ecb1490992ccc52c"
+    rebuild 1
+    manifest_sha256 "4dd38c2bd9f388229eeb435d6d38612ce292977c5c567d5a1f3cd163d5234254"
+    sha256 cellar: :any, arm64_golden_gate: "f40eed28030c8d4e524828a254cb49e1ee3fd0dc40d130981b2eca7e98ffe29e"
+    sha256 cellar: :any, arm64_tahoe:       "1cc57197a4807f7802367fb61805589216abd294a1d5b3d40829174229245382"
+    sha256 cellar: :any, arm64_sequoia:     "7b190b44b0a66ce97ec07bcde6a81b28f3ff0062002fd0614a2d7595cbd07c23"
+    sha256 cellar: :any, arm64_linux:       "d6c3e5f5f7caaff2ced1085b0efdb70d88c868b1a2c1ceb0436f6b1af27e5bb9"
+    sha256 cellar: :any, x86_64_linux:      "376090894c7940a40257edb02bb1a2ba8776ddeabdcc3851e4edb8af4cb1be76"
   end
 
   # Last release on 2023-10-30 and last activity on 2024-04-04.
@@ -26,7 +27,7 @@ class Keydb < Formula
   uses_from_macos "curl"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   # Backport fixes for ARM Sonoma
