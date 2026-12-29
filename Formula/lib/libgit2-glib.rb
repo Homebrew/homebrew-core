@@ -16,8 +16,8 @@ class Libgit2Glib < Formula
     sha256 cellar: :any, arm64_ventura:     "e4b0903ca8b7080e5b2b18e30154d4f4d77fdc1fa78d1851401e0814f79f0cc9"
     sha256 cellar: :any, sonoma:            "a08109665a8ba8789748dfdf2ba84b08bc8013e7cd59eaae676bd06d80382b9a"
     sha256 cellar: :any, ventura:           "56b91a0d776f8c8fe39cf89e02553075d64df05217b809291d7c0d34f6a29302"
-    sha256               arm64_linux:       "7cccaa7fcd0b32e36b3b6ada4cd7a289664b16e6575d5369b70741c464613040"
-    sha256               x86_64_linux:      "9720677ca97a144f7d851f9068e8fe5304968f6bc627f8af4a6fac30705f6029"
+    sha256 cellar: :any, arm64_linux:       "7cccaa7fcd0b32e36b3b6ada4cd7a289664b16e6575d5369b70741c464613040"
+    sha256 cellar: :any, x86_64_linux:      "9720677ca97a144f7d851f9068e8fe5304968f6bc627f8af4a6fac30705f6029"
   end
 
   depends_on "gobject-introspection" => :build
