@@ -1,21 +1,18 @@
 class Abricate < Formula
   desc "Find antimicrobial resistance and virulence genes in contigs"
   homepage "https://github.com/tseemann/abricate"
-  url "https://github.com/tseemann/abricate/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "cbafe0efbdb7a0ac3d3bcd3cb2ca4a0152474d20b68c5f98da5a4c7cc25676eb"
+  url "https://github.com/tseemann/abricate/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "289047ffd8384b84ee553f85438690fde4e38efcae440730da9e13173896566b"
   license "GPL-2.0-only"
-  revision 1
   head "https://github.com/tseemann/abricate.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fd56cbb26ee39d7abaffb2a8e2427512dc17e24be7b3142a1b6b43bb0cc1aa7b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1eef5c438e80be125abc851ee95f69ece83f458dc909453be814c2449858ae90"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8865efc326adeb8042031f617df6ad9ef1cb1b24dc878dd10e17f26be5a70ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8865efc326adeb8042031f617df6ad9ef1cb1b24dc878dd10e17f26be5a70ef"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d8865efc326adeb8042031f617df6ad9ef1cb1b24dc878dd10e17f26be5a70ef"
-    sha256 cellar: :any_skip_relocation, sonoma:            "d8865efc326adeb8042031f617df6ad9ef1cb1b24dc878dd10e17f26be5a70ef"
-    sha256 cellar: :any,                 arm64_linux:       "20e3a4d90a3dbd67e6b4fe3548218676fce7741f01e982713fec6513656264ff"
-    sha256 cellar: :any,                 x86_64_linux:      "b4ef819c120ab370abff0153d18f5c4d8e8a2f6d9df63d5e69dd2ac0000161db"
+    manifest_sha256 "961a080063b9641547c0c59edde7babb3755a9109aaf5bf959393e68a2e03cef"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b4beda43b31e4c6274cba3a7881793017b2fe166352832245a30891fed96d3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b4beda43b31e4c6274cba3a7881793017b2fe166352832245a30891fed96d3f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b4beda43b31e4c6274cba3a7881793017b2fe166352832245a30891fed96d3f"
+    sha256 cellar: :any,                 arm64_linux:       "62c753dffcbe08c05d54562657ae1c907663c4702c16ded630ff08e4a673db60"
+    sha256 cellar: :any,                 x86_64_linux:      "3ff1d746824f560b51b0d361e0545f2c0881cd77c90e89159265ff2bf0ab0dc4"
   end
 
   deprecate! date: "2027-03-31", because: "needs deprecated `blast` which needs EOL `mbedtls@3`"
@@ -32,13 +29,13 @@ class Abricate < Formula
   # These are already installed in macOS perl.
   on_linux do
     resource "JSON" do
-      url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/JSON-4.10.tar.gz"
-      sha256 "df8b5143d9a7de99c47b55f1a170bd1f69f711935c186a6dc0ab56dd05758e35"
+      url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/JSON-4.12.tar.gz"
+      sha256 "9a91c1ce0920c141c932bea0ed1dc7e9230e3a443b0da1c315b8086f1b3092cc"
     end
 
     resource "Path::Tiny" do
-      url "https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/Path-Tiny-0.150.tar.gz"
-      sha256 "ff20713d1a14d257af9c78209001f40dc177e4b9d1496115cbd8726d577946c7"
+      url "https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/Path-Tiny-0.152.tar.gz"
+      sha256 "7a4f44d4ba238fea57064558a8615317f02795733bcd082a894d47d2ece0a080"
     end
 
     resource "List::MoreUtils::XS" do
@@ -47,8 +44,8 @@ class Abricate < Formula
     end
 
     resource "Exporter::Tiny" do
-      url "https://cpan.metacpan.org/authors/id/T/TO/TOBYINK/Exporter-Tiny-1.006002.tar.gz"
-      sha256 "6f295e2cbffb1dbc15bdb9dadc341671c1e0cd2bdf2d312b17526273c322638d"
+      url "https://cpan.metacpan.org/authors/id/T/TO/TOBYINK/Exporter-Tiny-1.006003.tar.gz"
+      sha256 "6499f09a6432cf87b133fb9580a8a9a9a6c566821346b1fdee95f7b64c0317b1"
     end
 
     resource "List::MoreUtils" do
@@ -57,13 +54,13 @@ class Abricate < Formula
     end
 
     resource "URI" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.34.tar.gz"
-      sha256 "de64c779a212ff1821896c5ca2bb69e74767d2674cee411e777deea7a22604a8"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.40.tar.gz"
+      sha256 "ef5d2ef099a1a24a6e83ffe543de73337805d3d39c00b84fa205d725ad1a1b63"
     end
 
     resource "LWP::MediaTypes" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/LWP-MediaTypes-6.04.tar.gz"
-      sha256 "8f1bca12dab16a1c2a7c03a49c5e58cce41a6fec9519f0aadfba8dad997919d9"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/LWP-MediaTypes-6.05.tar.gz"
+      sha256 "abb2dcfbf069317fe65b098e3b2ad58c5eb33e9a839b9190cce6d371f8966cc1"
     end
 
     resource "Encode::Locale" do
@@ -72,13 +69,13 @@ class Abricate < Formula
     end
 
     resource "Time::Zone" do
-      url "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.33.tar.gz"
-      sha256 "c0b69c4b039de6f501b0d9f13ec58c86b040c1f7e9b27ef249651c143d605eb2"
+      url "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.40.tar.gz"
+      sha256 "c896ea5f201836334cb426eb1dcc15c3285829f921add6c76795b8b8405eab1f"
     end
 
     resource "HTTP::Date" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Date-6.06.tar.gz"
-      sha256 "7b685191c6acc3e773d1fc02c95ee1f9fae94f77783175f5e78c181cc92d2b52"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Date-6.08.tar.gz"
+      sha256 "b57d80ca6d821c6949ca48b27467d45aba7a9c77346562306facca781a003e44"
     end
 
     resource "IO::HTML" do
@@ -87,8 +84,8 @@ class Abricate < Formula
     end
 
     resource "HTTP::Request" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Message-7.01.tar.gz"
-      sha256 "82b79ce680251045c244ee059626fecbf98270bed1467f0175ff5ea91071437e"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Message-7.04.tar.gz"
+      sha256 "699f3350dbb7bd8fdc9f3b013b0c91b7c059783708443e39bc395fa33352f006"
     end
 
     resource "HTML::Tagset" do
@@ -97,8 +94,8 @@ class Abricate < Formula
     end
 
     resource "HTML::HeadParser" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTML-Parser-3.83.tar.gz"
-      sha256 "7278ce9791256132b26a71a5719451844704bb9674b58302c3486df43584f8c0"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTML-Parser-3.87.tar.gz"
+      sha256 "04342b30b3b1675041b28cfecb693a3d3a0c051587cc40b746a7f9a72a7e3b8a"
     end
 
     resource "Try::Tiny" do
@@ -107,8 +104,8 @@ class Abricate < Formula
     end
 
     resource "HTTP::Cookies" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Cookies-6.11.tar.gz"
-      sha256 "8c9a541a4a39f6c0c7e3d0b700b05dfdb830bd490a1b1942a7dedd1b50d9a8c8"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Cookies-6.12.tar.gz"
+      sha256 "4e460c4bae76285bfc726f641349402fc9038fcd9ca0f33346bec036d73876b8"
     end
 
     resource "File::Listing" do
@@ -117,8 +114,8 @@ class Abricate < Formula
     end
 
     resource "WWW::RobotRules" do
-      url "https://cpan.metacpan.org/authors/id/G/GA/GAAS/WWW-RobotRules-6.02.tar.gz"
-      sha256 "46b502e7a288d559429891eeb5d979461dd3ecc6a5c491ead85d165b6e03a51e"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/WWW-RobotRules-6.03.tar.gz"
+      sha256 "8522b532935a11bfa688c2e113bac66729df4851be50c2c26d4b06f45fade472"
     end
 
     resource "HTTP::Negotiate" do
@@ -132,13 +129,13 @@ class Abricate < Formula
     end
 
     resource "LWP::Simple" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.81.tar.gz"
-      sha256 "ab30552f194e8b5ae3ac0885132fd1d4ea04c4c7fe6555765b98f01af70c1736"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.83.tar.gz"
+      sha256 "e75f0fa9d3c6f0daf5a5a72fa9f8b1c9c0d23e3a84a8522ccb4f835232b95505"
     end
 
     resource "Clone" do
-      url "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.47.tar.gz"
-      sha256 "4c2c0cb9a483efbf970cb1a75b2ca75b0e18cb84bcb5c09624f86e26b09c211d"
+      url "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.53.tar.gz"
+      sha256 "2ca900d6806fa5df15d3a90cfe4c3551378cc6789fb272d51a8e5d527c89ea26"
     end
   end
 
