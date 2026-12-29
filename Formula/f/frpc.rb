@@ -8,12 +8,12 @@ class Frpc < Formula
   head "https://github.com/fatedier/frp.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "20f5c815aa7aadce4e4c41d778881183c9138dafc1be9299c3add556f49636ca"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24a0547c95d4878884fbeb6e6108dba7ce31149ad89e0d8ddd8fa68c8b5aa811"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24a0547c95d4878884fbeb6e6108dba7ce31149ad89e0d8ddd8fa68c8b5aa811"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24a0547c95d4878884fbeb6e6108dba7ce31149ad89e0d8ddd8fa68c8b5aa811"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c51fe2f43cb38f4df83e1e2069a81f90ca1727921c08ee216f497e0877c00bf1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3c494a787f80f915414103a9d42c3326e81de622f94a8997a989b958de746001"
+    manifest_sha256 "67bb899de27bbcd39259b47fbbc031991f09982b8068fd1c5d3729f2e4eaf2be"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6b1b9f25a9dba78133acd39801a2a6e29577cd6ac23b35ef8db60e993a623f3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6b1b9f25a9dba78133acd39801a2a6e29577cd6ac23b35ef8db60e993a623f3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6b1b9f25a9dba78133acd39801a2a6e29577cd6ac23b35ef8db60e993a623f3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e71527c7e93a346bc335c7675a7ad929dea9c4f6c3352bc6d4beac894a2e9c48"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "845fc6cb0f9115c34ae38176cc417da166796edc634879001fd27204fe1e77a3"
   end
 
   depends_on "go" => :build
