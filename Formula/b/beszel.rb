@@ -1,8 +1,8 @@
 class Beszel < Formula
   desc "Lightweight server monitoring with historical data, Docker stats, and alerts"
   homepage "https://beszel.dev"
-  url "https://github.com/henrygd/beszel/archive/refs/tags/v0.21.2.tar.gz"
-  sha256 "8613c593fd447b4602644a73f1ec26d5d8233fa91109192c05a2406e22316c34"
+  url "https://github.com/henrygd/beszel/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "ce0e946c40782b742d3268a1e91a460c5dd851750f416d951268d9fc77d88d01"
   license "MIT"
   head "https://github.com/henrygd/beszel.git", branch: "main"
 
