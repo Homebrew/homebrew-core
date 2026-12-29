@@ -1,8 +1,8 @@
 class Enchant < Formula
   desc "Spellchecker wrapping library"
   homepage "https://rrthomas.github.io/enchant/"
-  url "https://github.com/rrthomas/enchant/releases/download/v2.8.22/enchant-2.8.22.tar.gz"
-  sha256 "f3e79415f72d9a164093fda774f38744549ce7ce8203e644e3034d858204b32d"
+  url "https://github.com/rrthomas/enchant/releases/download/v2.8.23/enchant-2.8.23.tar.gz"
+  sha256 "aa9a4947d0eba335424ac8ea8710c233dd72de0c4c8bceaec59de2a12389e7fc"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
