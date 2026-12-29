@@ -3,17 +3,17 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/de/0b/2233c6688697f55de2e1f2db264b63b2e04b0f7674e58a0712681f1f307f/fastapi-0.169.1.tar.gz"
-  sha256 "2c3bdf812f96a5c4da374312e888acf53616422f1bd37245ad012d8fd8fb1538"
+  url "https://files.pythonhosted.org/packages/35/89/33e23bac180967ee06c8e160149ca753f8850057a3b1a3b49f5bd7962ffc/fastapi-0.170.1.tar.gz"
+  sha256 "b193cbcdd04fb9ceaab462039042ac651277c4bd9d03f9ad60b909f9c56607c9"
   license "MIT"
 
   bottle do
-    manifest_sha256 "7bca011885ce74346a3c4648be1228c539e8bbb5dd51e2000915166e83e712ce"
-    sha256 cellar: :any, arm64_golden_gate: "80f863ba1e7a563d815b170dc15f9ddece107c93520cbd5781e66e3387f09a08"
-    sha256 cellar: :any, arm64_tahoe:       "a8e5a0449ca30949729fd55865de4cb3ed9091d3654f2ee73d7c2e2a6510738b"
-    sha256 cellar: :any, arm64_sequoia:     "4cc964b5c295924aae2ff1192e4f245d8d89e64c42f7d1e8dae8ed4518348685"
-    sha256 cellar: :any, arm64_linux:       "c85a6c53f1f8fffdd95dedae937dc95a92e32aa9259110e2d9ac4bf86a105b45"
-    sha256 cellar: :any, x86_64_linux:      "c9af2d1b126e13a4cdd8188b1898515720a8af87132f42b8902b7823bc1b657c"
+    manifest_sha256 "943267a356e24431904b6ce344a0737cf64be1640f576dc99dc36bc97477e4ce"
+    sha256 cellar: :any, arm64_golden_gate: "fe1f3c93587c5ca4e4fe84c14f58fca63761bf8e4076dd94fc6011269fc5644c"
+    sha256 cellar: :any, arm64_tahoe:       "e9f88b8a6a23637d3ee1180ef76dd794521f3d039e05bd909b66a13db7bc8ae1"
+    sha256 cellar: :any, arm64_sequoia:     "a1c3d6182645903c075645db654d40056efebb8520784fecaf27c0322d2a9d18"
+    sha256 cellar: :any, arm64_linux:       "45b08bf265cddeebf73fb5ff6916297a234c204855e06a9b1f4889b6fe384b67"
+    sha256 cellar: :any, x86_64_linux:      "d0134be396d15ae58893839167961469bb5bd5acbfd383207798a87f9b9c6f4f"
   end
 
   depends_on "rust" => :build # for annotated-doc
@@ -96,8 +96,8 @@ class Fastapi < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
-    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
+    url "https://files.pythonhosted.org/packages/ee/c4/98a56d2345696b70ce89f794e630dffbeb5629e2aa0387f6ee8974c52f0b/httpcore2-2.18.4.tar.gz"
+    sha256 "f8f285fb4c43aa6225502cedc15e12f0f92f1e1db336299f0e2992df9a925458"
   end
 
   resource "httptools" do
@@ -111,8 +111,8 @@ class Fastapi < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
-    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
+    url "https://files.pythonhosted.org/packages/11/98/fa05686ed01cbdae6f85d6bc92448f8c432821096a525763716713825c5a/httpx2-2.18.4.tar.gz"
+    sha256 "7004a5b106745b48a99065df79d62b7718a5ae8808e50ed2dfc11b0609972e19"
   end
 
   resource "idna" do
@@ -256,8 +256,8 @@ class Fastapi < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/18/51/023fa24a8cae06262fa95852a55cf91f243b32cc353af74fe23b2cfb770a/typer-0.30.1.tar.gz"
-    sha256 "bd3dc915be19531d07f0414cef6b93353168238b323a310b48175d1c11aaedb0"
+    url "https://files.pythonhosted.org/packages/a7/94/0e9517ecedb99adc937b0515ee254aecc60015166a7067d47c65c3da9f51/typer-0.30.3.tar.gz"
+    sha256 "fff2bdd2c6e32764c61227ce9c3a631a94af0d049e8a4f01fef528ab5314b9b4"
   end
 
   resource "urllib3" do
