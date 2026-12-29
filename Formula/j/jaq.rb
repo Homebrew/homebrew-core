@@ -1,8 +1,8 @@
 class Jaq < Formula
   desc "JQ clone focussed on correctness, speed, and simplicity"
   homepage "https://github.com/01mf02/jaq"
-  url "https://github.com/01mf02/jaq/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "5478dd880f98abe4fdf13e7c38289aaa98b25e063ba40e8b9e69b22e2dc64ce7"
+  url "https://github.com/01mf02/jaq/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "f2a6168b05da2bf512d3da51f64cf6f087acbfbed00ca968bc80b908e4a88259"
   license "MIT"
   head "https://github.com/01mf02/jaq.git", branch: "main"
 
