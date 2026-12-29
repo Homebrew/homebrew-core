@@ -21,6 +21,9 @@ class ClaudeCarbon < Formula
   deny_network_access!
 
   def install
+    # Build an `:all` bottle
+    inreplace "scripts/generate-report.sh", "/opt/homebrew", HOMEBREW_PREFIX
+
     libexec.install ".claude-plugin", "data", "hooks", "scripts", "skills", "templates", "types"
     (libexec/"INSTALL_METHOD").write "homebrew\n"
     bin.write_exec_script libexec/"scripts/claude-carbon"
