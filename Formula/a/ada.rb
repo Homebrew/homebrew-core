@@ -1,10 +1,10 @@
 class Ada < Formula
   desc "Headless coding agent for editors, shells and CI"
   homepage "https://ada.agi.li/"
-  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.0.1.tar.gz"
-  sha256 "a36e42422c305484c7e96f9141bcb783288bb674af3ef4788a55229fb0084d04"
+  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "60c3a8a3497915603595a52a1bb9624baa1baf64bd8b50fbabac964700fdc2f8"
   license "MIT"
-  head "https://github.com/miantiao-me/ada.git", branch: "master"
+  head "https://github.com/miantiao-me/ada.git", branch: "main"
 
   bottle do
     manifest_sha256 "b00606bebe93e18c513547395c12d03aab88008bd068a73d044f2fc66ed5002f"
@@ -24,10 +24,7 @@ class Ada < Formula
   end
 
   def install
-    system "make", "prepare"
-    ENV["CGO_ENABLED"] = "0"
-    ldflags = "-X github.com/miantiao-me/ada/src.Version=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "-modfile=build/ada.mod", "./cmd/ada"
+    system "make", "build", "VERSION=#{version}", "OUTPUT=#{bin}/ada"
   end
 
   test do
