@@ -54,9 +54,9 @@ class Glibc < Formula
   end
 
   bottle do
-    manifest_sha256 "845b48317ddb46b6a594a07b474a4b3c407b29494f4bd864f34419384f7cfb89"
-    sha256 arm64_linux:  "33833fc43846b77959cfa9cb2877a4c8a3433615be9a8c1a0bc08971cac8a71b"
-    sha256 x86_64_linux: "064894039ef74fc2f847f8a9112e4fbc68f889eba219d09acf986542562ba096"
+    manifest_sha256 "cedcd50a37c70f0250b35d51f08b09549479782e2e31b39f5dfe9f542e89adbb"
+    sha256 arm64_linux:  "5332e2f1e23b352f691abe85df17e9ab803e408453d71c98587ce9787a109f7e"
+    sha256 x86_64_linux: "a57694c63ba96a18a99cb36b89230dba095702983dbbcc2247e3275d31cbb97b"
   end
 
   keg_only "it can shadow system glibc if linked"
