@@ -1,17 +1,17 @@
 class OhMyAgent < Formula
   desc "Portable multi-agent harness for .agents-based skills and workflows"
   homepage "https://firstfluke.com/oh-my-agent/"
-  url "https://registry.npmjs.org/oh-my-agent/-/oh-my-agent-29.17.1.tgz"
-  sha256 "b9e6cc1001bac4434fb4a59f3d0d055fd79913d7d4f310d9b2db1fcccff3d424"
+  url "https://registry.npmjs.org/oh-my-agent/-/oh-my-agent-29.19.0.tgz"
+  sha256 "bb2f2afc84af759f138f1a8b8b9a17488847911338dda4c1ae91eff0719f1e11"
   license "MIT"
 
   bottle do
-    manifest_sha256 "a81f510a8f17c4e947818425383f8c687bc764c3abefcbd3884d0bc603e8f0fb"
-    sha256 cellar: :any, arm64_golden_gate: "0c19c840e3024877e8dc190e88faa64c1afd10f84b0ddecaf30311e01410d27c"
-    sha256 cellar: :any, arm64_tahoe:       "583e88a7ab9c19486fba4a808991941fde648c857eee64a1464a87f7eaff011d"
-    sha256 cellar: :any, arm64_sequoia:     "737974202b4e4027377d3bde05d4880da7c42d2ebc2ab3bd99467f5a497c8bae"
-    sha256 cellar: :any, arm64_linux:       "530b1ef68f582e9eb42740ac0aeda87929352bd9462a7b826c217f1701f0b389"
-    sha256 cellar: :any, x86_64_linux:      "798408ca199528a2fe3841e963203751f731b7a4416d91424cd84761465b0bba"
+    manifest_sha256 "9ca019fc11c331f88c71b3868d6f6f04f6ee527873baebf2592ef8bea51ddc35"
+    sha256 cellar: :any, arm64_golden_gate: "7ec3b0f27e8be66e353730c2c946acb071757fe55cbf2b3219dbe2add7d54c94"
+    sha256 cellar: :any, arm64_tahoe:       "651db35aac1ed27db3070fa3b32e5a1c634efbf5c6e34615cdaf325f4be5a515"
+    sha256 cellar: :any, arm64_sequoia:     "eac2871230ada4b87390cd949fb2728709dde37659b70f69b8f84e26adbfb9df"
+    sha256 cellar: :any, arm64_linux:       "427a7172956ccf299c4df93661fddcf843a9c4013c492418badcfac67a7e8057"
+    sha256 cellar: :any, x86_64_linux:      "bd7c334fb3f78c01a5b462e50b121c78ec8932e864dbd183f7e36e6eeb3d3c0f"
   end
 
   depends_on "node"
