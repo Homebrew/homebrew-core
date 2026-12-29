@@ -52,7 +52,7 @@ class Swift < Formula
 
   on_linux do
     depends_on "lld" => :build
-    depends_on "util-linux"
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
 
     # Doesn't have to be in sync but does need to be no older than X.(Y - 1).0
