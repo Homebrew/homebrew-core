@@ -6,12 +6,12 @@ class Youtubedr < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "799abb8445b655f1185853ca8d0634e24dacc7c460f0328ecfbfb1578496d1ab"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df54ef6041343546323a2203bfe2a74b12d102429ce3ae0ac41ae3bb34e4a132"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "df54ef6041343546323a2203bfe2a74b12d102429ce3ae0ac41ae3bb34e4a132"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df54ef6041343546323a2203bfe2a74b12d102429ce3ae0ac41ae3bb34e4a132"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "56d187c021c3d3d03cf7c5ab3b5942ce1e140bab8a4500fffc83554e24a21247"
-    sha256 cellar: :any,                 x86_64_linux:      "859c6b7f7b903f6de0875ae5d600438697161fe505ef96b443e73b0a3c7d2b03"
+    manifest_sha256 "6c00e753c09936ce2b347365ba5f3ff67013b934b4a17b42581fa37fa2571a8e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b05f22ccdd0b1366c7dbe5f1119d327c699508b5729adb7c75dbd9ac1617c3ec"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b05f22ccdd0b1366c7dbe5f1119d327c699508b5729adb7c75dbd9ac1617c3ec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b05f22ccdd0b1366c7dbe5f1119d327c699508b5729adb7c75dbd9ac1617c3ec"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c630ce12efdb4141fbbefe8388f3e5801b846a8b5904fe447d98c5852b7d06d0"
+    sha256 cellar: :any,                 x86_64_linux:      "503b400fb29dc5d1a37b2f364303f0c455fbd5ab5f22c80d4d535c043837b127"
   end
 
   depends_on "go" => :build
