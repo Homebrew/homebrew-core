@@ -2,8 +2,8 @@ class Liburing < Formula
   desc "Helpers to setup and teardown io_uring instances"
   homepage "https://github.com/axboe/liburing"
   # not need to check github releases, as tags are sufficient, see https://github.com/axboe/liburing/issues/1008
-  url "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz"
-  sha256 "8d052f2622dcb3678cbaee5ff582a87572672a6c0a56533cdda5b65cb636120a"
+  url "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.16.tar.gz"
+  sha256 "6120bdc3e5ee45ac05a55016355524c2532c3de9f62b945132b723ddf0d7604a"
   license any_of: ["MIT", "LGPL-2.1-only"]
   compatibility_version 1
   head "https://github.com/axboe/liburing.git", branch: "master"
