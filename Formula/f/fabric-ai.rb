@@ -7,12 +7,12 @@ class FabricAi < Formula
   head "https://github.com/danielmiessler/fabric.git", branch: "main"
 
   bottle do
-    manifest_sha256 "629c041c3848d5e108c86dcaeca505fd02a22d7f6eaa0d4013cad3867da9735f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9f5cdb6e47ea05b285507508faed6aff92c10735119c06d0708cd7ab4cc66ef4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f5cdb6e47ea05b285507508faed6aff92c10735119c06d0708cd7ab4cc66ef4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9f5cdb6e47ea05b285507508faed6aff92c10735119c06d0708cd7ab4cc66ef4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3403f1752d81f2eedd4b9a06ac45aa19abcd2026a1c2cdb4b23314314cac65fe"
-    sha256 cellar: :any,                 x86_64_linux:      "6cbc2624cbb526c5684ece2a50fc7e8908580c4a4fdaab2c4ec6e1e40c02e8bc"
+    manifest_sha256 "d8138086be1898a93963b49ba20c91dd851099f43bdb92bc0a536d115d9167b0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e0d1db9f43e64c7b4f6a692358a3b17b9469d0132a352ddd8b5aed22aba8332"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e0d1db9f43e64c7b4f6a692358a3b17b9469d0132a352ddd8b5aed22aba8332"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e0d1db9f43e64c7b4f6a692358a3b17b9469d0132a352ddd8b5aed22aba8332"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c8b7250c696e9331fb3de95f3b25c0a780fa8291548d290df47a7d24edf17cbf"
+    sha256 cellar: :any,                 x86_64_linux:      "1c445a2d4866b4a6ed6a87c65c76876d73a06c4c688d9071eb0df57974fad7ec"
   end
 
   depends_on "go" => :build
