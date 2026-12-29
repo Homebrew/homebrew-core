@@ -1,13 +1,13 @@
 class CeresSolver < Formula
   desc "C++ library for large-scale optimization"
-  homepage "https://ceres-solver.org/"
+  homepage "https://ceres-solver.github.io/ceres-solver/"
   license "BSD-3-Clause"
   revision 6
   compatibility_version 1
 
   stable do
-    url "https://ceres-solver.org/ceres-solver-2.2.0.tar.gz"
-    sha256 "48b2302a7986ece172898477c3bcd6deb8fb5cf19b3327bc49969aad4cede82d"
+    url "https://github.com/ceres-solver/ceres-solver/archive/refs/tags/2.2.0.tar.gz"
+    sha256 "12efacfadbfdc1bbfa203c236e96f4d3c210bed96994288b3ff0c8e7c6f350d4"
 
     depends_on "gflags"
     depends_on "glog"
@@ -22,8 +22,8 @@ class CeresSolver < Formula
   end
 
   livecheck do
-    url "https://ceres-solver.org/installation.html"
-    regex(/href=.*?ceres-solver[._-]v?(\d+(?:\.\d+)+)\.t/i)
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
