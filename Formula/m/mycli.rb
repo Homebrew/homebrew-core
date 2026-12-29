@@ -3,8 +3,8 @@ class Mycli < Formula
 
   desc "CLI for MySQL with auto-completion and syntax highlighting"
   homepage "https://www.mycli.net/"
-  url "https://files.pythonhosted.org/packages/61/06/7e3dbd842d98f7db4937bdbe5aa33a80a7ba9bcdef89575b6811fb847a81/mycli-2.35.0.tar.gz"
-  sha256 "df35a132ecff6bde96528f3f4ee0eaed9793af010cf88a57b27488b6a3a193c9"
+  url "https://files.pythonhosted.org/packages/e2/57/bb30fba1f96339af7d1102a1390f0673cebd9618438b974ebb89a64236b2/mycli-2.36.0.tar.gz"
+  sha256 "72205c83c7039b072b01f457b953c4c3c93f3504646ac9ce50ea9bf31ab4880e"
   license "BSD-3-Clause"
 
   bottle do
@@ -87,13 +87,13 @@ class Mycli < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
-    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
+    url "https://files.pythonhosted.org/packages/da/9a/50587607177dc0b4e9dbbae00aa0d91d5a5cbbe6a8e3b1c07e83c6f63592/httpcore2-2.18.3.tar.gz"
+    sha256 "2858fe01d639a391f488c05ae5b25bf1dbda68a61ae334ec39eada14c47a16b4"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
-    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
+    url "https://files.pythonhosted.org/packages/a3/e2/f52fcca84fc1aa4d298ab59933cd1de05ec31554d13a6a1d16b1f232056b/httpx2-2.18.3.tar.gz"
+    sha256 "be9122026a4477fca06babfa5f6f328e8c65049b40b3bd8544cf2b9cf7d3c1a0"
   end
 
   resource "idna" do
