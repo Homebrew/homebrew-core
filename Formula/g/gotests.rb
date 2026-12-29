@@ -7,12 +7,12 @@ class Gotests < Formula
   head "https://github.com/cweill/gotests.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "0a3346b6b98290f22f4d65002fcf4b942cfb49e63e45f992978021abe1a323b3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d6763f50ae384e7857d6c32b6d7d5ac18063c39457aa5d2dd2c00898328441d0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d6763f50ae384e7857d6c32b6d7d5ac18063c39457aa5d2dd2c00898328441d0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d6763f50ae384e7857d6c32b6d7d5ac18063c39457aa5d2dd2c00898328441d0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "df0855fd02c736b190a03a0654fe935aefd627efb36d705fcdf153ccf7e3912d"
-    sha256 cellar: :any,                 x86_64_linux:      "13c8eab06b4412c833fbaa45cf950fe79207848d8af88dfe8c835db504b5bf2c"
+    manifest_sha256 "ff34d8f4131fd31e7ee0514ca38c75e29e691ad38bf811dbd54a944bdd749ae3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ec8c01c7e4bd60c257e4aa5f209d11f7dd0337b36b1a71d7c4378aceab98f963"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec8c01c7e4bd60c257e4aa5f209d11f7dd0337b36b1a71d7c4378aceab98f963"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec8c01c7e4bd60c257e4aa5f209d11f7dd0337b36b1a71d7c4378aceab98f963"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5fc0738e3300352b40d77d220459264a9bc530bc1e8a7ef06ab984352ed9c094"
+    sha256 cellar: :any,                 x86_64_linux:      "984868e662908aca6b8054522eb6a8c7d67825a5ae56d2b73896d6a34b6c241f"
   end
 
   depends_on "go" => [:build, :test]
