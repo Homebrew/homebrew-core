@@ -59,7 +59,7 @@ class RubyAT40 < Formula
   end
 
   def install
-    paths = %w[libyaml openssl@4].map { |f| formula_opt_prefix(f) }
+    paths = %w[libyaml openssl].map { |f| dep(f).opt_prefix }
 
     args = %W[
       --prefix=#{prefix}
