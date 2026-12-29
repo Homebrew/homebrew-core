@@ -1,7 +1,9 @@
 class ErofsUtils < Formula
   desc "Utilities for Enhanced Read-Only File System"
   homepage "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git"
-  url "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-1.9.4.tar.gz"
+  # TODO: see if original url can be restored. It was returning 200 code with empty contents.
+  url "https://deb.debian.org/debian/pool/main/e/erofs-utils/erofs-utils_1.9.4.orig.tar.gz"
+  mirror "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-1.9.4.tar.gz"
   sha256 "7d135aa2550326a5acf20f53c518aea5a8900015ce50700044e40f818c31dd80"
   license "GPL-2.0-or-later"
   head "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git", branch: "master"
@@ -31,7 +33,7 @@ class ErofsUtils < Formula
 
   on_linux do
     depends_on "libfuse"
-    depends_on "util-linux" # for libuuid
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
   end
 
@@ -74,8 +76,5 @@ class ErofsUtils < Formula
     #   (Also tests that `lzma` support is properly linked.)
     system bin/"mkfs.erofs", "--quiet", "-zlzma", "test.lzma.erofs", "in"
     assert_path_exists testpath/"test.lzma.erofs"
-
-    # Unfortunately, fsck.erofs doesn't support extraction for now, and
-    # erofsfuse doesn't officially work on MacOS
   end
 end
