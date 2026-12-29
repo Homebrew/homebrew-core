@@ -1,8 +1,8 @@
 class Gensio < Formula
   desc "Stream I/O Library"
   homepage "https://github.com/cminyard/gensio"
-  url "https://github.com/cminyard/gensio/releases/download/v3.0.5/gensio-3.0.5.tar.gz"
-  sha256 "8e25f62e7fe3873daad8f81dd9a3e2a73dc6fb5337e17716b57f3bc3323d999e"
+  url "https://github.com/cminyard/gensio/releases/download/v3.0.6/gensio-3.0.6.tar.gz"
+  sha256 "1a7db1e1182ccef44dd04fe0cc9ef333bedcdb64256262b245d7337dfe1a1a67"
   license all_of: ["LGPL-2.1-only", "GPL-2.0-only", "Apache-2.0"]
   compatibility_version 1
 
