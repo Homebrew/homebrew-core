@@ -1,8 +1,8 @@
 class Cloudquery < Formula
   desc "Data movement tool to sync data from any source to any destination"
   homepage "https://www.cloudquery.io"
-  url "https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.52.1.tar.gz"
-  sha256 "13fc1c37a0c7483ee15390c704377a05d0bcf9f7719586be599f741c00d71dc8"
+  url "https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.52.2.tar.gz"
+  sha256 "ec33771321ab609d5150a111ab2b8935f20b283988d592ee8831563f6d50a468"
   license "MPL-2.0"
   head "https://github.com/cloudquery/cloudquery.git", branch: "main"
 
