@@ -1,8 +1,8 @@
 class Aoe < Formula
   desc "Terminal session manager for AI coding agents"
   homepage "https://github.com/agent-of-empires/agent-of-empires"
-  url "https://github.com/agent-of-empires/agent-of-empires/archive/refs/tags/v1.31.0.tar.gz"
-  sha256 "8ab18693f004c6562d2bd80181169510cccd7b6e6a15bbfdd8cd7ccd49042791"
+  url "https://github.com/agent-of-empires/agent-of-empires/archive/refs/tags/v1.32.0.tar.gz"
+  sha256 "b8aa3c0e832b2b1ac59f8cf38d542aab2e986d6fb2b9ef0758e28df50dc92cce"
   license "MIT"
   head "https://github.com/agent-of-empires/agent-of-empires.git", branch: "main"
 
@@ -46,6 +46,11 @@ class Aoe < Formula
   end
 
   def install
+    # Work around SIGKILL on arm64 linux runner from fat LTO
+    github_arm64_linux = OS.linux? && Hardware::CPU.arm? &&
+                         ENV["HOMEBREW_GITHUB_ACTIONS"].present? &&
+                         ENV["GITHUB_ACTIONS_HOMEBREW_SELF_HOSTED"].blank?
+    ENV["CARGO_PROFILE_RELEASE_LTO"] = "thin" if github_arm64_linux
     ENV["AWS_LC_SYS_USE_SYSTEM"] = "1" if OS.linux?
     ENV["LIBGIT2_NO_VENDOR"] = "1"
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
