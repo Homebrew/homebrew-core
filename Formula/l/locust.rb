@@ -8,12 +8,12 @@ class Locust < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b8ae6be908e0d06f7e1fbe205060a9428c9218b16ca27a78702b3bffa11d0d13"
-    sha256 cellar: :any, arm64_golden_gate: "8700a5fa816b86f376d9008151aadd19a217a98c3c92fab4930157809d8cacc4"
-    sha256 cellar: :any, arm64_tahoe:       "5a975d81e89fb3254d46406ee2c6bb7c89b15b137c4e59bb9e66a9ef29549137"
-    sha256 cellar: :any, arm64_sequoia:     "7d53567ee9e9380c177ce763141795b07bfa5412184882e3dd235ac6b5e828de"
-    sha256 cellar: :any, arm64_linux:       "8754d6bbdb7ea4563b8da74e02e797eb2eb55ee37b0cddee9351e459837309ee"
-    sha256 cellar: :any, x86_64_linux:      "b38b80221496cab8ee9d0d8bcbcb1cc015a5219e2542c9915f966f54281ee6ff"
+    manifest_sha256 "348059a5a025d383eb11fde3fee2009220a4aa1ab32c5739a36b64f7dd1ac87f"
+    sha256 cellar: :any, arm64_golden_gate: "85fc493cc674fc2b1c980f7930e8a07b16de0643a3003cbb8228e81539a7885b"
+    sha256 cellar: :any, arm64_tahoe:       "0460a34d9ce1f70861cbf0bd6ddb6a5d9d6d62a8bf54bb64dbb2189d44f19712"
+    sha256 cellar: :any, arm64_sequoia:     "79b66eb34eba391843e2855d60b4a2ec2ef2009a9877db5ceddc056fe37bd7b5"
+    sha256 cellar: :any, arm64_linux:       "b3de89e8213bc0098813d23dfd6fd5ece5b3db80830b6542576453cdded57ac7"
+    sha256 cellar: :any, x86_64_linux:      "e7d1851a6da746e3e2fb1b666c2507916ab3cf1da10b6940209e6085eee7d87d"
   end
 
   depends_on "cmake" => :build # for pyzmq
