@@ -1,8 +1,8 @@
 class Libjuice < Formula
   desc "UDP Interactive Connectivity Establishment (ICE) library"
   homepage "https://github.com/paullouisageneau/libjuice"
-  url "https://github.com/paullouisageneau/libjuice/archive/refs/tags/v1.7.6.tar.gz"
-  sha256 "eeff67ebd5c163e219d93dc1957ec0c60bf9d9e3df5fcf4e7560fdd71d4db062"
+  url "https://github.com/paullouisageneau/libjuice/archive/refs/tags/v1.7.7.tar.gz"
+  sha256 "dd14e73b6d308d9101e56c5cea7444f8b002621a28465faa5c14d09ae0c4351a"
   license "MPL-2.0"
 
   bottle do
