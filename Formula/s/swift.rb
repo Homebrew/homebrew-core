@@ -18,12 +18,13 @@ class Swift < Formula
   end
 
   bottle do
-    manifest_sha256 "5e9afa0de9b46f41e7d292099515bb8632ff39cd4308ec92d9e72d6ec0323b8e"
-    sha256 arm64_golden_gate: "b0a565799bccf90b1490debb5929138f40c02909b196eadbc20b75e17ce3f169"
-    sha256 arm64_tahoe:       "20cd37ccd61212e69ce9206f1e3ac8093f9269e349c8976d09d141c7853bd00c"
-    sha256 arm64_sequoia:     "13cea0aa16da1c2af4671a2c7548062c338cec28f78c688c588e83b620ce8039"
-    sha256 arm64_linux:       "20f2881f1201aad44e2516bda16a50f9718d1f55b48d9e8feb0ec7463be2e541"
-    sha256 x86_64_linux:      "c112dbd8f4546b8fabe3c6a91a1cf1579a06a97814ba6b305fd4a8710ec5db72"
+    rebuild 1
+    manifest_sha256 "fb3a4e7aadbd48e7d16ae9bc2028e44d0779e9baad0e57b2ee2f352d28105d47"
+    sha256 arm64_golden_gate: "3663803cd1de4e002cea805a6c5fb407eaccda1644319b86145c07fcdd994047"
+    sha256 arm64_tahoe:       "89946e2bef6627c0a01c2c5fb899cda7f254cdeaa9db001b0824e33719d24e4f"
+    sha256 arm64_sequoia:     "38c0a2a3fdc397e5883daef33b0d2ec044d5d07c992ff9103e0f897c9d6c017c"
+    sha256 arm64_linux:       "acad3fd9459ca2b5cac0d5fd063caa6e94f4759811aa485180e8b18cba74f2d8"
+    sha256 x86_64_linux:      "dd4245226112054fdc99df5e88f9aa90c1aa3d3312594e6ec74a9863280fdb01"
   end
 
   keg_only :provided_by_macos
@@ -52,7 +53,7 @@ class Swift < Formula
 
   on_linux do
     depends_on "lld" => :build
-    depends_on "util-linux"
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
 
     # Doesn't have to be in sync but does need to be no older than X.(Y - 1).0
