@@ -1,8 +1,8 @@
 class FernApi < Formula
   desc "Stripe-level SDKs and Docs for your API"
   homepage "https://buildwithfern.com/"
-  url "https://registry.npmjs.org/fern-api/-/fern-api-5.258.0.tgz"
-  sha256 "87706795bfa596511679738261fa5d4689e2514ef5aac07fbc9dacccf878499c"
+  url "https://registry.npmjs.org/fern-api/-/fern-api-5.258.1.tgz"
+  sha256 "1b63b4f1d59dafddeb455893c6148a1da836cf4f2e1009541fd1bc62dfa8968c"
   license "Apache-2.0"
 
   livecheck do
