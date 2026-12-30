@@ -1,18 +1,18 @@
 class Unshield < Formula
   desc "Extract files from InstallShield cabinet files"
   homepage "https://github.com/twogood/unshield"
-  url "https://github.com/twogood/unshield/archive/refs/tags/1.7.0.tar.gz"
-  sha256 "50add1dd2a8889ff14fd56c2669e3ae3c7e51a10be64dfd086f375eae20600d2"
+  url "https://github.com/twogood/unshield/archive/refs/tags/1.8.0.tar.gz"
+  sha256 "09de2a5ce990ea3df2f654e40c01420d043a5fab1c41abda0098d238b244c22b"
   license "MIT"
   head "https://github.com/twogood/unshield.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e23d91343a5509beac905685faa6f687268157fa6f73ffd11485155f44cdfdf6"
-    sha256 cellar: :any, arm64_golden_gate: "c7a94bbfcf55967d0ad8e8d3b8aaab245fb42e0b17fe2d287e727116880f3d32"
-    sha256 cellar: :any, arm64_tahoe:       "935f69c499496806541d513c2e43050c4703669f9c1e58426c42c05cf54f767d"
-    sha256 cellar: :any, arm64_sequoia:     "6af883eeb95ad7dedbb0eda2af35303725fbfc2ed0a050756b2af4479a209d74"
-    sha256 cellar: :any, arm64_linux:       "984fbea250478f6c5a2664a3ee533b4b86f2cbebb2b6d4726626aa5a2d989d41"
-    sha256 cellar: :any, x86_64_linux:      "b159e3a3f91dbd98ecfff300b2ea725bf16729027a2005894f5742bba0e43f27"
+    manifest_sha256 "4ae853a118c75b0b241c11be453ee29f73478c20fa63ae7e71022856b3a3877b"
+    sha256 cellar: :any, arm64_golden_gate: "e099107956623edb5433d569eca300e3e71bd78967744b4282b328d3e90eaf8b"
+    sha256 cellar: :any, arm64_tahoe:       "28b0348ae06f3917a67055fef8c3488536892823ebe63ba134354311ec0d5a8e"
+    sha256 cellar: :any, arm64_sequoia:     "c34a0300f58fb55458eda25f3d61f928dc3c88dde6976c6684652a26cc65f8b0"
+    sha256 cellar: :any, arm64_linux:       "dd9ea1d8c176da6f3c4c7483e4c1cf5885ca685b5dd2654c8a3043ea1a7dbea1"
+    sha256 cellar: :any, x86_64_linux:      "da956551623a1cabf9e801ee4e2bed7acc4cce63a8396dd6fcc741cd5f18b72b"
   end
 
   depends_on "cmake" => :build
