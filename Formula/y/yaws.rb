@@ -1,8 +1,8 @@
 class Yaws < Formula
   desc "Webserver for dynamic content (written in Erlang)"
   homepage "https://erlyaws.github.io/"
-  url "https://github.com/erlyaws/yaws/archive/refs/tags/yaws-2.4.0.tar.gz"
-  sha256 "d83c0554956393425ebcdbb70134badf1e13cc1adcb5d9e9c7064427812270fc"
+  url "https://github.com/erlyaws/yaws/archive/refs/tags/yaws-2.4.1.tar.gz"
+  sha256 "ba93c556fd78e7b02c6f52c6a6a547ad169d252c2cdcc89e7688aad101e1f5d1"
   license "BSD-3-Clause"
   head "https://github.com/erlyaws/yaws.git", branch: "master"
 
