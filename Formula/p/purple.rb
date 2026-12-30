@@ -7,12 +7,12 @@ class Purple < Formula
   head "https://github.com/erickochen/purple.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e2bf15404f2b746a3dfd4488cf433e496a89b32aaa3950bc8bfb86c91b654df3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6f03a503fb42ccc22e79ec4ba04dbbf093725a7bdfc5121e9c3f4d2d6a5e050"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0d5ce107bc892217927bc77262012f7e60804cedf3e830af90cd80dd9e700eee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93d22f2c8dff08e4ffaa5b35f7065be7c237dfe72dde2f56303aa0b7fbb025b4"
-    sha256 cellar: :any,                 arm64_linux:       "7d36e4c19e45638c889728bb7aab8b6e9d52ad7a2bc8a222af3664dcf3c5273f"
-    sha256 cellar: :any,                 x86_64_linux:      "41f9eb884065363d42a68249c947c3603fa40ca1ad170e12944aea9575e2e346"
+    manifest_sha256 "008505e5adfeb6fd4ab7054fc861b92775a5fb8401d2d5c285f0549b1c56c829"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fac528396de52813687cbdea2d4a67f79c0a748ebe9b008f65b9f94ba2c96651"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d863c53daa515205bef72deb02467cb59590c0e41e0606c35048d3b288fb0f3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "412214472bd604dafb9b7b2179a141b5436fc8a33ebcaf588b6d18751e1f5f92"
+    sha256 cellar: :any,                 arm64_linux:       "8d9d1ca96931cef2365f393e17cb3444b4bfc387175cdc19a9d912a927c2e956"
+    sha256 cellar: :any,                 x86_64_linux:      "0eff8ece8cefc87de57fd271d137cda232a985f283a165574c6485b23a8d67af"
   end
 
   depends_on "rust" => :build
