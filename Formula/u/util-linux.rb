@@ -26,12 +26,12 @@ class UtilLinux < Formula
   end
 
   bottle do
-    manifest_sha256 "aa8701a13570cae1a0239f67734084b247b7c42967fb6dca8be14cd254995921"
-    sha256 arm64_golden_gate: "68c67c84f8418842b9edeafc3519b06113a5e2215016d0ebdc01c210da7aa01b"
-    sha256 arm64_tahoe:       "02a8757b272a5a9e49e26521da8e5598ba63d2a928e6de25cc08fefc241bbf2b"
-    sha256 arm64_sequoia:     "1f5effbfa3011b1ef199f551d10c0d2c523f4107537f3d5d86fc83a8d4260c26"
-    sha256 arm64_linux:       "b3b99c8e52dcfd0de75d151c8ec320f1b4b851bdd975cb82a775d39d28e10ae7"
-    sha256 x86_64_linux:      "c6ec74b210921a9d2dccc0ad99b99e2759783cc14f2fdb3efeed384f9cde5d48"
+    manifest_sha256 "7dcabb9e245b296132ad5b752c7233475b79b185694e4af04a1ba97e2f7f6f73"
+    sha256 arm64_golden_gate: "8d1dc78c5a2cffaac47c2f5cf78d6918bd15024081f0ac459e41afc5362e233b"
+    sha256 arm64_tahoe:       "6721891a3b0668060444d6cb8ca3d503397fea0de270c3d73f442b7f15ee1f46"
+    sha256 arm64_sequoia:     "deb172226a9081fcf6b2262cc660ce9661046a1c18df0687d261421bc84d8dae"
+    sha256 arm64_linux:       "043c42e32f0f1c80baa5b2a3f9562f3ac3a63abf4556e4b26b3c89dfebacc9e7"
+    sha256 x86_64_linux:      "e5c8931cfb2fb1d4cc53bb8fbbcec56dc3c6be9b4ba28b6059064887ee41c303"
   end
 
   keg_only :shadowed_by_macos, "macOS provides BSD utilities"
