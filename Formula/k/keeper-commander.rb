@@ -3,8 +3,8 @@ class KeeperCommander < Formula
 
   desc "Command-line and SDK interface to Keeper Password Manager"
   homepage "https://docs.keeper.io/en/privileged-access-manager/commander-cli/overview"
-  url "https://files.pythonhosted.org/packages/08/a6/4bf175408edd56b399088de73ad35795f247b84db4d5ea1edc96f8dc673e/keepercommander-18.2.1.tar.gz"
-  sha256 "93e72ba26f8a756da04f972df7bac59282cce0503d7932ba45ef511d4b092ff8"
+  url "https://files.pythonhosted.org/packages/2a/86/e44c3b3cb2f00e095cedacf1b3a63bb0f4b19de3b6b13678433e257258cd/keepercommander-18.2.2.tar.gz"
+  sha256 "a494f7bc2305234af6338df48a4a609dbf636bb59c2b3cd3236424c4100e44c9"
   license "MIT"
   head "https://github.com/Keeper-Security/Commander.git", branch: "master"
 
@@ -262,8 +262,8 @@ class KeeperCommander < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "pyyaml" do
