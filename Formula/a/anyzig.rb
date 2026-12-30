@@ -1,8 +1,8 @@
 class Anyzig < Formula
   desc "Universal zig executable that runs any version of zig"
   homepage "https://github.com/marler8997/anyzig"
-  url "https://github.com/marler8997/anyzig/archive/refs/tags/v2026_11_12.tar.gz"
-  sha256 "5403be7549905990e98f036f920536cbf5948008a818cfb1587e408029333133"
+  url "https://github.com/marler8997/anyzig/archive/refs/tags/v2026_12_29.tar.gz"
+  sha256 "796b721992e418a61679b116eb2a4e3d26fed51a9e87fb25a320a138a20d76f7"
   license "MIT"
 
   livecheck do
