@@ -1,10 +1,9 @@
 class Msitools < Formula
   desc "Windows installer (.MSI) tool"
   homepage "https://wiki.gnome.org/msitools"
-  url "https://download.gnome.org/sources/msitools/0.106/msitools-0.106.tar.xz"
-  sha256 "1ed34279cf8080f14f1b8f10e649474125492a089912e7ca70e59dfa2e5a659b"
+  url "https://download.gnome.org/sources/msitools/0.107/msitools-0.107.tar.xz"
+  sha256 "c20fb97000cc35051731e914a9bb22942bd9cc8a335bfc3651a8f8234c8022fe"
   license "LGPL-2.1-or-later"
-  revision 1
 
   # msitools doesn't seem to use the GNOME version scheme, so we have to
   # loosen the default `Gnome` strategy regex to match the latest version.
@@ -14,14 +13,12 @@ class Msitools < Formula
   end
 
   bottle do
-    manifest_sha256 "f56297853d4a0d4806e8a42d1f8c50f8c194ab41a84bf108c32fad7bb6a182b9"
-    sha256 arm64_golden_gate: "266d6ea0cdccccb591c1cd3ffd2c5db2e0ed01a072a842828f5b045c1111f6c8"
-    sha256 arm64_tahoe:       "9184769d09209b3400d048bd93277ce6cdd0402cba3dfea7737522387162080a"
-    sha256 arm64_sequoia:     "6c3299c0e9abfac5e3dc049380e2affab3504bbe00f397009165ceab06e96be5"
-    sha256 arm64_sonoma:      "82abccc8bfde0251209cb2aaa6f9de5d00a36d53a00ca49367408b306320d71e"
-    sha256 sonoma:            "26e11c16e3bc190016c67cd0f92e28e6602ee7ae4b27b1f50521a151220aff68"
-    sha256 arm64_linux:       "197a202f269b1c6afbefc10e748e3ef6ae8f33c85831d7baf0b2350ae3b808b8"
-    sha256 x86_64_linux:      "20b6f97f44977fe47f6f56d2a58bb7fb1575fdce52855c03e0dfdfa41575e500"
+    manifest_sha256 "1ab202a072bd1a349ba06cb340eb920cc169fa83c751a19563cb89dd0f9e9538"
+    sha256 arm64_golden_gate: "a491d79c51ae42a42222f3b09bd44f56edb835e13a5feffc3770d83f146673f9"
+    sha256 arm64_tahoe:       "a64923f420d5e688ec5991c5d88ec4f3cacc7a6473bb7915d24060c9d5364dec"
+    sha256 arm64_sequoia:     "0ab2f551b58f92f606efe39d262cb6b9a2111b4423058a47879ede8e073d469c"
+    sha256 arm64_linux:       "cbf02d1ff324950fa01b6b299640882517ef038903957dc86bf66151b3831386"
+    sha256 x86_64_linux:      "5b41795605908b69b9f7f3c04af239b310c29d65fb0b9ab079b29f8d97357a0b"
   end
 
   depends_on "bison" => :build
