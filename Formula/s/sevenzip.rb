@@ -1,20 +1,19 @@
 class Sevenzip < Formula
   desc "7-Zip is a file archiver with a high compression ratio"
   homepage "https://7-zip.org"
-  url "https://github.com/ip7z/7zip/archive/refs/tags/26.06.tar.gz"
-  sha256 "63bbf0ede83e4286ec8a2905ed732a12acc36dd4771984d870b054240ce761fa"
+  url "https://github.com/ip7z/7zip/archive/refs/tags/26.07.tar.gz"
+  sha256 "6e0abc1da308f547ffeb832d349de41b37c4f853e516d6fb19e7d6b5d368fa25"
   license all_of: ["LGPL-2.1-or-later", "BSD-3-Clause", "BSD-2-Clause", :public_domain]
-  revision 1
   compatibility_version 2
   head "https://github.com/ip7z/7zip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "111606d752597a3da42508badd516af4a994346bbf7484dd4a45bd5b50811812"
-    sha256 cellar: :any, arm64_golden_gate: "320340a333293aa54d18ba5fc0d572e60cc271a57c49db2635aacc83481b1733"
-    sha256 cellar: :any, arm64_tahoe:       "634f2c2ddeb348c0ed2780aa584ac3ee8d95b587f8abcc47ec5adec4860b733a"
-    sha256 cellar: :any, arm64_sequoia:     "fa89c774500f79f27c4d50c5808f5c71b35343100781a0bceb8229c1f5097398"
-    sha256 cellar: :any, arm64_linux:       "34ed5a7eec4ba655e0940ccff6fa020237e2ab77b18876dc1d61d3dbef6d9383"
-    sha256 cellar: :any, x86_64_linux:      "b49a68c8dff486fd2f15b863c5cccfb3f1a28e38cc314defd6e0d2501c4b4ed3"
+    manifest_sha256 "10308f6f25336ef755e3952c7cc3767873b9b5666995d04bae16d3cc081b8cc4"
+    sha256 cellar: :any, arm64_golden_gate: "708b75bf7f2c877ad731e6e0a2400a7cbe116d2f6021b29174b1f8820c1fa7ed"
+    sha256 cellar: :any, arm64_tahoe:       "e7759001740afe1189ab03e5d9aea6ac639dd88307bf196f8c0aa35faa07dc20"
+    sha256 cellar: :any, arm64_sequoia:     "3a2a15637dae1f174a5c843e573dc2205b376937e89d112d5475c39aa16f6d0c"
+    sha256 cellar: :any, arm64_linux:       "df94496b1f88b70c2bbbf2c5a760277e372f5bda9a4630c6d4b37e32b7c33512"
+    sha256 cellar: :any, x86_64_linux:      "caf6fa546aa9f654151dbed690bbeab1b79ea5bdfaa1f8ad5b9dc2d7237bcbca"
   end
 
   # TODO: remove after p7zip is replaced by sevenzip
