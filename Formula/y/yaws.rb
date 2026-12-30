@@ -1,8 +1,8 @@
 class Yaws < Formula
   desc "Webserver for dynamic content (written in Erlang)"
   homepage "https://erlyaws.github.io/"
-  url "https://github.com/erlyaws/yaws/archive/refs/tags/yaws-2.4.0.tar.gz"
-  sha256 "d83c0554956393425ebcdbb70134badf1e13cc1adcb5d9e9c7064427812270fc"
+  url "https://github.com/erlyaws/yaws/archive/refs/tags/yaws-2.4.1.tar.gz"
+  sha256 "ba93c556fd78e7b02c6f52c6a6a547ad169d252c2cdcc89e7688aad101e1f5d1"
   license "BSD-3-Clause"
   head "https://github.com/erlyaws/yaws.git", branch: "master"
 
@@ -13,12 +13,12 @@ class Yaws < Formula
   end
 
   bottle do
-    manifest_sha256 "a7ab0ec0b04d909a4e8d93cef5319d6873928196f2573568f3e034f19b5661d0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e287c227fd920e14e8e4b627310a988bfad4e45c2ea37e2c74f15c99588c063a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6eb791803a2a990fa15400e1b84f9dd98b683b7221a6ab7d9e0b5321538a206e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae19aa55026f7efe0bc074bbbdf2147aded4a3e5ebd62f5ca7f37f6f0d2a87d0"
-    sha256 cellar: :any,                 arm64_linux:       "db7ee6f397e172b06d2eb0198501df8e2fc6875b2cff0f02cc1dcc8861c03219"
-    sha256 cellar: :any,                 x86_64_linux:      "b946c79bda43f0943d0440a70f336de630e10a76be0d62ef8b41ce1cc5f5feb1"
+    manifest_sha256 "a81ee6943d62f0515aedb7c32d15bbbeeefb060610c6235ccbf7be2ca6f92937"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0bfab8e216076c95bdb7bff862a6a6725787c20479c80f384af8ce48b44834e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "81e904f451f7e334142f247106cb7118d358656de5f324bbbbdcb8ba09addcd4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b0b665d51ac517b4baafb0bc6f43442aee5871025d72804cea47cde6cb343f4"
+    sha256 cellar: :any,                 arm64_linux:       "38011e7a689ed20c24a0fdfde173b80aa6626033b42f0627db7669eb59ce3690"
+    sha256 cellar: :any,                 x86_64_linux:      "ace02bdcd253cb210e3e2048c0088305979abdca2fbd8858da180d2465235c71"
   end
 
   depends_on "autoconf" => :build
