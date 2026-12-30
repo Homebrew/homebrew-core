@@ -12,12 +12,12 @@ class Worktrunk < Formula
   end
 
   bottle do
-    manifest_sha256 "f185964385dd0f0cfe0e377faa9d2ad5b846868151754f0cff0eeec5ba90d83b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "76ca1d54ddcde9caaa9545ea26f20e4134b2a7d59027f6f1c1d335df39a2c625"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0d6da04fd07b54f30a529701d21b0897f4cb4ee80b3ca212ad7edcdaefec8ad6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "524cf6ee5282da7413e96b3fab6ea5dcc8a0df4661c76abca5205aa84b20bd1e"
-    sha256 cellar: :any,                 arm64_linux:       "f35e459f05ee46f5ff00d832b84c19a28cf64fc3bdfd1a9e5771b38aede4e727"
-    sha256 cellar: :any,                 x86_64_linux:      "c599d46a83c7cc267168278247ee724d04840966620129c437339439ba237f3e"
+    manifest_sha256 "a2b5e30fc97e75e3dd775a94acef7e00583806a686073953407a749580a5f7d4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d49037391f27b0cf1bfa1f587c950c3d500c7d993299b0da15340a337096bfd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9c4403abb6ed04d17c7c5b5bf964067c5d3e56959bb1fd716f8a50e8dbe410fa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82190091f35cfa0ebd5bedf5ec37db11d17d59a9329ac82a0e95f07bc71b5af8"
+    sha256 cellar: :any,                 arm64_linux:       "f74077368ce3ecc5a990404242f97abdb63c08a4d2c058d61f61cf418abb4eca"
+    sha256 cellar: :any,                 x86_64_linux:      "def67648e13b096582fb249e62e43dff98588feb1a3029c52d762f67e6b6f691"
   end
 
   depends_on "rust" => :build
