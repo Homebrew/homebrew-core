@@ -50,11 +50,11 @@ class Qtmultimedia < Formula
     depends_on "ffmpeg"
     depends_on "glib"
     depends_on "gstreamer"
+    depends_on "libglvnd"
     depends_on "libva"
     depends_on "libx11"
     depends_on "libxext"
     depends_on "libxrandr"
-    depends_on "mesa"
     depends_on "pipewire"
     depends_on "pulseaudio"
   end
