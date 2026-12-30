@@ -1,8 +1,8 @@
 class Gtree < Formula
   desc "Generate directory trees and directories using Markdown or programmatically"
   homepage "https://ddddddo.github.io/gtree/"
-  url "https://github.com/ddddddO/gtree/archive/refs/tags/v1.14.9.tar.gz"
-  sha256 "fbedb935bacd045e67a2d91402fa441da0824ff67941bfb5903a653db817e623"
+  url "https://github.com/ddddddO/gtree/archive/refs/tags/v1.14.10.tar.gz"
+  sha256 "0da78a547d41313a6580bf0c3d36992683eb041e669f6cd848ca015a789f862b"
   license "BSD-2-Clause"
   head "https://github.com/ddddddO/gtree.git", branch: "master"
 
