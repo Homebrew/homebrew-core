@@ -1,18 +1,18 @@
 class Bkcrack < Formula
   desc "Crack legacy zip encryption with Biham and Kocher's known plaintext attack"
   homepage "https://github.com/kimci86/bkcrack"
-  url "https://github.com/kimci86/bkcrack/archive/refs/tags/v1.8.2.tar.gz"
-  sha256 "1fc10f3795c5728172d2a9e5b1a77d6b109e7160ec57210951325d0433a6878f"
+  url "https://github.com/kimci86/bkcrack/archive/refs/tags/v1.8.3.tar.gz"
+  sha256 "f43f6f85a79b5f450970084d3bcaf45ee3bebd092c86ae54f2f8c00692b88cbe"
   license "Zlib"
   head "https://github.com/kimci86/bkcrack.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6df35898dd09acaac16c76b7fd7ca219795dfd2ca2baf1e3428db9ab6b25f0c1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7616c0e335cba1fbe6a14e8fd4be43837bb444fa936470a4a3f181ccb9d1b8a8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92d0971e3089965e24069a9e1348141a3b4092155bd34e5e6bcd439168d3a005"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33914655bf14f8f1f6d40a6818c407ec37c2ab41be11b862fa368fd0e480c2dc"
-    sha256 cellar: :any,                 arm64_linux:       "168a5ad4272b19a9d45b3fa94a523821a54db3c679badd1658a17b82b6a69725"
-    sha256 cellar: :any,                 x86_64_linux:      "10d072bb4ded0128eb1d97245c7cf22f382cb2689baf752dbe4f772a48dcf6ce"
+    manifest_sha256 "f33afefaddb97b0e4b40c6f34e86ba097a11bba43736cb676b1e8ee46d1f73c5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "55d36d347fc9a3386beb97224eeeb00fb5a3b45b1ab65bf25575d567d2ece46d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f0f204ab7d484eb75b8a72cca987773be232f226e885c350a87a6953f9696948"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30612cc76e30a8713b3f857973659e504a05793a37fbe3ec0c2eb0b20a36627f"
+    sha256 cellar: :any,                 arm64_linux:       "98b35ca1b6412904a97e0e39d6b4be2321cd968d831b7ef5f21a10cb7dc5c00d"
+    sha256 cellar: :any,                 x86_64_linux:      "4ad92f1c6f65065d1ee25b71d01b479639a2de008c95f9dabb26dad1212c66f6"
   end
 
   depends_on "cmake" => :build
