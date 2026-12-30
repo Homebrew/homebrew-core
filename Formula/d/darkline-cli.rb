@@ -1,14 +1,15 @@
 class DarklineCli < Formula
   desc "Command-line tools for PDFs"
   homepage "https://anoma.ly/darkline/"
-  url "https://github.com/anomalyco/darkline/archive/refs/tags/v1.9.10.tar.gz"
-  sha256 "bed7a347f6e4846ae4fb2e1a563da0e9cc883df2bbcf55a06a30b1e499e034d2"
+  url "https://github.com/anomalyco/darkline/archive/refs/tags/v1.9.11.tar.gz"
+  sha256 "c02ff3755b9fca72e21619066316225c3f728bccd0df2d09d1e5a64313af0328"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/anomalyco/darkline.git", branch: "dev"
 
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)+)$/i)
+    throttle days: 1
   end
 
   bottle do
