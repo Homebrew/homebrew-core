@@ -2,8 +2,8 @@ class Pulumi < Formula
   desc "Cloud native development platform"
   homepage "https://www.pulumi.com/"
   url "https://github.com/pulumi/pulumi.git",
-      tag:      "v3.283.0",
-      revision: "7642fa4892ea3fea59d47b1d54c40b87c85d41e2"
+      tag:      "v3.284.0",
+      revision: "e10640860d0d8467493599757fc419ef48b5915a"
   license "Apache-2.0"
   head "https://github.com/pulumi/pulumi.git", branch: "master"
 
