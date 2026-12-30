@@ -1,8 +1,8 @@
 class Appium < Formula
   desc "Automation for Apps"
   homepage "https://appium.io/"
-  url "https://registry.npmjs.org/appium/-/appium-4.1.0.tgz"
-  sha256 "98119ec34582ecc17fd3f139f643f392b2401300949fbc4e6d8baca0b6096aa4"
+  url "https://registry.npmjs.org/appium/-/appium-4.2.0.tgz"
+  sha256 "71e4bebf8deda290e3a70a5cda6f37dd7d157b86fc26548ff36fe82d44468122"
   license "Apache-2.0"
   head "https://github.com/appium/appium.git", branch: "master"
 
