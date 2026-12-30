@@ -6,12 +6,12 @@ class GphotosUploaderCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "45f2a7c62d9833a33b22601b41f0c92c075a67cdba892eb348ef47eab28d246c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c23351fe1a3a15f1619e7d3673191e04c588ba8a710b3f2f001c0591ca66026"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6df1ca0bee16f4a08e1b7b496e7abb8bc0315158dd3cd6203c41467417f09c6f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c721cd99a4ede123a59eb987d186b758a99a56594b6ba3c1ffd7371b1f6fc4f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d14928daae187c279643068f15f9e75e22eaa6eadea0920d83603aa3c34595f8"
-    sha256 cellar: :any,                 x86_64_linux:      "ab35dd2c359515de0fc5aaf76b6fd3844849fcb52d5b29670eae0dacd797b8ad"
+    manifest_sha256 "b2b4392538d5adf49ca6b7e6d470f7cc4d58f9121cdf067c19046bdfc616d14e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3907df2e51070935f56245fea8c709a1666cfb3c94aff86a3db03f13548fa617"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d1e35f6ea5b30305c1b5ec23dfa77fb7f8a7ddd527f5144150d341f82e6ac7b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5885db1e775d73cd8c2f5498feeaa2075b3dd27d5717ec8d65b5deda3e9955a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "db4001b438c14f595b4665528acb0d4c087e55c997698e25fbc365678fc932fb"
+    sha256 cellar: :any,                 x86_64_linux:      "7446c7d9dd2926095ded76befd8499c7e1130b2748f044d8c28ed5e9316bf275"
   end
 
   depends_on "go" => :build
