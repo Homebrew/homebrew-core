@@ -6,8 +6,8 @@ class AwsCdk < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "67730764064b91b48aea6b126b4b6ac330e688c14fbfe722632d33fe75831b14"
-    sha256 cellar: :any_skip_relocation, all: "175cab222b565b325fd6673c0f4bc341a1542a8305b5dfb394fc074cceb81b16"
+    manifest_sha256 "64fbd852d10718de7441a5052e27d34e7ae503e8df36bc539afa7dc88ccdb5fa"
+    sha256 cellar: :any_skip_relocation, all: "5aed30ae362e486d4cbb44d4e4dc12814e3029a67f2f51af05b317967228facf"
   end
 
   depends_on "node"
