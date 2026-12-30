@@ -1,8 +1,8 @@
 class Abricate < Formula
   desc "Find antimicrobial resistance and virulence genes in contigs"
   homepage "https://github.com/tseemann/abricate"
-  url "https://github.com/tseemann/abricate/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "289047ffd8384b84ee553f85438690fde4e38efcae440730da9e13173896566b"
+  url "https://github.com/tseemann/abricate/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "a9189275e143c64225ed0cb89b9eb271bed3a9a98d7b85cb92edab8cd8034e98"
   license "GPL-2.0-only"
   head "https://github.com/tseemann/abricate.git", branch: "master"
 
