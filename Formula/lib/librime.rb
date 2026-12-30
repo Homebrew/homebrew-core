@@ -1,8 +1,8 @@
 class Librime < Formula
   desc "Rime Input Method Engine"
   homepage "https://rime.im"
-  url "https://github.com/rime/librime/archive/refs/tags/1.19.0.tar.gz"
-  sha256 "33c4c23139bcd3abe67bdd1c1ca42e82762ab63e0c8a40a4b1338ed03ab1810d"
+  url "https://github.com/rime/librime/archive/refs/tags/1.19.1.tar.gz"
+  sha256 "50358ceab6400d8371af18bf84d0c2c27553d72787eeb83a713694e5f21feafe"
   license "BSD-3-Clause"
 
   bottle do
@@ -28,23 +28,55 @@ class Librime < Formula
   depends_on "yaml-cpp"
 
   resource "lua" do
-    url "https://github.com/hchunhui/librime-lua/archive/40a921789af817afbd8691a2f2a08b63812f1cc0.tar.gz"
-    sha256 "1b44cffcb1770d476089b0aa57a8d564f8bb7f67bfcffd14c17898276de5aee3"
+    url "https://github.com/hchunhui/librime-lua/archive/bebfd62163b108f697b8da9fff39194c5c8892a6.tar.gz"
+    version "bebfd62163b108f697b8da9fff39194c5c8892a6"
+    sha256 "e7f3548ff92a7b4b0effd78899f4b8e38b5561b94343f3a320c73997cdd059b2"
+
+    livecheck do
+      url "https://api.github.com/repos/hchunhui/librime-lua/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
   end
 
   resource "octagram" do
     url "https://github.com/lotem/librime-octagram/archive/57d18b9f58e5284bd891d559f6bdd16cf60341e9.tar.gz"
+    version "57d18b9f58e5284bd891d559f6bdd16cf60341e9"
     sha256 "7b9c77bcf17566b64204791b72cdb1b4471e22efec5eef9b79ca764ab99a1576"
+
+    livecheck do
+      url "https://api.github.com/repos/lotem/librime-octagram/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
   end
 
   resource "predict" do
     url "https://github.com/rime/librime-predict/archive/920bd41ebf6f9bf6855d14fbe80212e54e749791.tar.gz"
+    version "920bd41ebf6f9bf6855d14fbe80212e54e749791"
     sha256 "38b2f32254e1a35ac04dba376bc8999915c8fbdb35be489bffdf09079983400c"
+
+    livecheck do
+      url "https://api.github.com/repos/rime/librime-predict/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
   end
 
   resource "proto" do
     url "https://github.com/lotem/librime-proto/archive/657a923cd4c333e681dc943e6894e6f6d42d25b4.tar.gz"
+    version "657a923cd4c333e681dc943e6894e6f6d42d25b4"
     sha256 "69af91b1941781be6eeceb2dbdc6c0860e279c4cf8ab76509802abbc5c0eb7b3"
+
+    livecheck do
+      url "https://api.github.com/repos/lotem/librime-proto/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
   end
 
   deny_network_access!
