@@ -1,8 +1,8 @@
 class BasisUniversal < Formula
   desc "Basis Universal GPU texture codec command-line compression tool"
   homepage "https://github.com/BinomialLLC/basis_universal"
-  url "https://github.com/BinomialLLC/basis_universal/archive/refs/tags/v2_50.tar.gz"
-  sha256 "216e49e1f4213d4bfa4afaa07527e16bac28533dddd444197d3aa19230ac130c"
+  url "https://github.com/BinomialLLC/basis_universal/archive/refs/tags/v3_0.tar.gz"
+  sha256 "4c5fa42898d1c9bea74de6379fc900ce361b1122b96b0fc983b4a0bc22d18c22"
   license "Apache-2.0"
   head "https://github.com/BinomialLLC/basis_universal.git", branch: "master"
 
