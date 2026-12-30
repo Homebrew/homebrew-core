@@ -1,19 +1,18 @@
 class Fabio < Formula
   desc "Zero-conf load balancing HTTP(S) router"
   homepage "https://fabiolb.net"
-  url "https://github.com/fabiolb/fabio/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "2de8fc98a9b67f6a6832e25dfc739d0f6b83e7d5e5cd47464e35d431c59c5f66"
+  url "https://github.com/fabiolb/fabio/archive/refs/tags/v1.8.1.tar.gz"
+  sha256 "283360b0746eca25cfdf4c7131d2d74f0b4d8ceb94341003890dbfb3d6c076ff"
   license "MIT"
   head "https://github.com/fabiolb/fabio.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e043f0b322201a4a8357bb0aafb4ddcdfa54460666d85d30ff965249788638ba"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75a5f708981a966b190d40f1ab801ec9323d23b3a768396294644d2b04636036"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "305f60df381058cb7b8290a6568a5f626e6c6859a183c0246c1f2b69c8a6ac11"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c7c202047c451df468c9fae9232447d54e15ed786cd5ab286b4456b4952b712"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "e375db48b86144d5beb802cc508de623336fdeb9a3241546c5dc537b5d9fc1e8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b315d2d497dd093ca98b5c23ca7645f766bc61e3441e9fe3fa859800429e8ce2"
-    sha256 cellar: :any,                 x86_64_linux:      "6e6e50f2e26a61136eee38547f4be6b668fa9aee6a1af890b7a083a4cccdddda"
+    manifest_sha256 "ebb38667ea07453d5068e9c346c22bf4271c9f50f2b0417f034b5793a87964e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "14e6f1166660f68673946cd2cf78f242f03d7bb21e1d588558ba45e0f708ede8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04c0ef7a87667aa9f3a9f9d6f0876bbb59efa6d269aec59a8a59b007c97e37b9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64dc9c8161812b84744dc91a38afbff4717e02c4642c4bb374b0a0d0aa3a3fec"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "aac8720a9c19b27204e1d7f6a7f8c8378cd6ce741a3cae597ceea8b51a67e246"
+    sha256 cellar: :any,                 x86_64_linux:      "877330a29444e04bdaf98a3ee2292203562aace1fff29719ae3d25dfc29b384d"
   end
 
   depends_on "go" => :build
