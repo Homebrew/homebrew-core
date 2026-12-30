@@ -1,8 +1,8 @@
 class Lazymake < Formula
   desc "Modern TUI for Makefiles"
   homepage "https://lazymake.vercel.app/"
-  url "https://github.com/rshelekhov/lazymake/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "b141ede0499a7ec41c21782d41ebc08a87a95074e9c8c8efc7007d2ebf5e8f9e"
+  url "https://github.com/rshelekhov/lazymake/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "485d3ec8d1cbe0804615e1df706ca2e31ba0866642e1b02d9e4b9a12faac569f"
   license "MIT"
 
   bottle do
