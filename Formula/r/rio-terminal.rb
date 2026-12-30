@@ -13,10 +13,10 @@ class RioTerminal < Formula
   end
 
   bottle do
-    manifest_sha256 "056524019cbcede27de15ece8ffef1d5091716ccc5402fb96cc1fb75f6535abf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1310bb7fbc6a6a16920a1011005acc85592f00f4d205bbf1a3058e1c4b23565f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a919f80a7f73a20c6f5a743f23335722b06b3dc2f703910f1dee242232cfc838"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9d7ad8fc5871a82447eb532cddc27c808f5f1dbabb30791c5359edfdf3aa86f"
+    manifest_sha256 "320c9ab527dddcf4d1067cfa37e2c57368c3d23ac57f37b16179398c82aa75d7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ff7e818e385b4ffc43c24ccd36ff8e50493bf27bccd9d74ffbab3a1b74d80dae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "65ccf8b67a0a7e26ce5ea69178ee4831139d914aa39bc66c8ea0e749b77f2027"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d1afd6be54019395a12a6009e46c59a99d33fd01fd72e1388b1c40842f9ee833"
   end
 
   depends_on "rust" => :build
