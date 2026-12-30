@@ -12,12 +12,12 @@ class Mise < Formula
   end
 
   bottle do
-    manifest_sha256 "d198745013fbe74028bdc637f6a5b7e60a4da2da85cbdf95c7ff05455dfb79da"
-    sha256               arm64_golden_gate: "7acc309c5ba2bce1bd3dcbe515fbb33629c70ee9c22d8908e05d5997d54d833c"
-    sha256               arm64_tahoe:       "f14cbac52b2e525a5f8e807257d54a120bf5ac22c6a1dd798b4127189c1be012"
-    sha256               arm64_sequoia:     "3f3ebd0632d219a8a4c86da90c1d5d774b67db5fc6fca6e1fa643ff7047ec57d"
-    sha256 cellar: :any, arm64_linux:       "848682a0b921fae4f9c6aa071b3b2283fb356c4c4b9337ceb2444a948ae8d8af"
-    sha256 cellar: :any, x86_64_linux:      "01e07d973076afc5a86589be033d59d45aa2e154b824994895d329c0341cb1ef"
+    manifest_sha256 "3c98a31f1eed2c13e6f43674d4c6ea1d7eec898836da93576d9e7ec56a8ff422"
+    sha256               arm64_golden_gate: "aba5b24eae19879627816cbcdec8b250d8db516f54aa5332f3d0d0bd1ca88277"
+    sha256               arm64_tahoe:       "92e574ce5a8357c7b00f486c91bdec11cec24834e55f21c06dac4ece3c083265"
+    sha256               arm64_sequoia:     "e3195adb75f64d35f6509dd32511c4ea1b3ae6aa0bd8f7ca8eea40f03cde1d4d"
+    sha256 cellar: :any, arm64_linux:       "9b4eb97c246c253b77de2123e1df2b1e2b168c3606a9ba0a97a0f991b5f96830"
+    sha256 cellar: :any, x86_64_linux:      "a559a2d1b66d739fe90a6ec4ff92cd4fccbc777eeb9cf73ae947a949624c1302"
   end
 
   depends_on "cmake" => :build
