@@ -4,6 +4,7 @@ class Gfold < Formula
   url "https://github.com/nickgerace/gfold/archive/refs/tags/2026.9.0.tar.gz"
   sha256 "d5bc582d8cd9c2f05097f6e7669f166ded64a0108373e75bbd864e3f6e63997b"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/nickgerace/gfold.git", branch: "main"
 
   livecheck do
@@ -12,17 +13,17 @@ class Gfold < Formula
   end
 
   bottle do
-    manifest_sha256 "8f1ae7b089b47599cfe59c41c63fee3e513b4fbdd21d8f936ea595571944eba6"
-    sha256 cellar: :any, arm64_golden_gate: "72fb93ab699ddb00c33ac819e0e36e382fafd0889994732aaf27f11d98a18ccc"
-    sha256 cellar: :any, arm64_tahoe:       "0362e3af27dd1b571e1b14d12941fb320ccebad49f8dc97f1ef43c8267e21476"
-    sha256 cellar: :any, arm64_sequoia:     "75f8f681479f82cdd5456e704049a12cff6757d13e01113b9a3586729685644c"
-    sha256 cellar: :any, arm64_linux:       "d39aa66963eefff24fb652de6baaf8c1e0753ca4523c3aaed972beb901d88e77"
-    sha256 cellar: :any, x86_64_linux:      "99bbea5976d834dbad56ffc5aa7ca56381b3048da5887d8d95251107aa24c91b"
+    manifest_sha256 "31efe0e3bd3d907841fde9470bbc561454514e9fe6c95df16086f59344a69d59"
+    sha256 cellar: :any, arm64_golden_gate: "8a3e14c9eee4b2fa166c4d6aef2fa4546d1397c0127d1a9068588d12469c3f89"
+    sha256 cellar: :any, arm64_tahoe:       "4311cbc7cc33274841d4af2ff6de5d72f9021193b16aaa74e0f7fae4568ee4f9"
+    sha256 cellar: :any, arm64_sequoia:     "7b2c18b2dbad2f8e9084163514e7602e53f0b3ce34fa539967de480db8b1f6c0"
+    sha256 cellar: :any, arm64_linux:       "fe9d445afb6f6f9a6e94b38d9dcab0a0d2d87cd0a162950565b3b9f9ff773b23"
+    sha256 cellar: :any, x86_64_linux:      "304a578d9e55e84b9c4309da8baadd86702e84b73fb39068e7cee3bb9836d7f4"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/nickgerace/gfold/pull/311
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -58,7 +59,7 @@ class Gfold < Formula
     # libgit2 linkage test to avoid using vendored one
     # https://github.com/Homebrew/homebrew-core/pull/125393#issuecomment-1465250076
     require "utils/linkage"
-    library = formula_opt_lib("libgit2")/shared_library("libgit2")
+    library = dep("libgit2").opt_lib/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"gfold", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end

@@ -4,21 +4,22 @@ class CargoOutdated < Formula
   url "https://github.com/kbknapp/cargo-outdated/archive/refs/tags/v0.20.0.tar.gz"
   sha256 "dca410981933dff2021e4c7606c6a8aeb13bf67ed9efed6068cb8d6befab3b69"
   license "MIT"
+  revision 1
   head "https://github.com/kbknapp/cargo-outdated.git", branch: "master"
 
   bottle do
-    manifest_sha256 "68fb7b95498505a780c20f8c0561762569f12ff1473cb41b8c74a98f2f915f43"
-    sha256 cellar: :any, arm64_golden_gate: "b0233d4cc8999d145797766b25ffac154766fd73febcdf97454a8e2071234745"
-    sha256 cellar: :any, arm64_tahoe:       "a4ecbf8d0b8c87daf3f8918f81ed9b0e743a4149ff984eff2e77c04444bdbefa"
-    sha256 cellar: :any, arm64_sequoia:     "793a94c7c6a093a98deb1ccfcd636ced789122e545980793637f66308c2872ec"
-    sha256 cellar: :any, arm64_linux:       "45fcd509c78705e1340d100860492fdb75d06caaf78281241550ac6f75b6d192"
-    sha256 cellar: :any, x86_64_linux:      "b2ee2cf3ae25bcd82db4c8f44d368cd4ba8614c71d5d9604277750c3a24b5d85"
+    manifest_sha256 "d0087a42ef253cc27c0eb8e8c6ef3453fd8c8450c2584304370859b9cfedfe11"
+    sha256 cellar: :any, arm64_golden_gate: "8f4374206404c0b9a8bb7ce3c2d5780b412fdedd562d4237590f1d2a037c3351"
+    sha256 cellar: :any, arm64_tahoe:       "d706830c6ef9a248e27b4393bcbea7b9f2e1fc721067c9f62ca07b00e50b08ed"
+    sha256 cellar: :any, arm64_sequoia:     "038b1aa0b1363de9544b82b73ece2c3885053d853af9e2e5f8c0d6b346e71ec5"
+    sha256 cellar: :any, arm64_linux:       "d19f13d0807cad17b525e688583b21d9d5d5fd36b3e39cf944ff1fe7e0075107"
+    sha256 cellar: :any, x86_64_linux:      "a85e69618dc2de39847900e09713f47bec28bb46cd854caec7b17999821f4749"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/rust-lang/rust/issues/167894
   depends_on "openssl@4"
 
   on_linux do
@@ -69,7 +70,7 @@ class CargoOutdated < Formula
     end
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
       dep("openssl").opt_lib/shared_library("libssl"),
       dep("openssl").opt_lib/shared_library("libcrypto"),
     ].each do |library|

@@ -4,20 +4,21 @@ class SemCli < Formula
   url "https://github.com/Ataraxy-Labs/sem/archive/refs/tags/v0.30.1.tar.gz"
   sha256 "6222e5f74b6694c16154f2585b8bd9964010befabf1ee916d55af8a459b31dfe"
   license any_of: ["MIT", "Apache-2.0"]
+  revision 1
   head "https://github.com/Ataraxy-Labs/sem.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9ecc06f2cb1adeeed6372ef05c39e67f7ec7e2e618afba86d08ab4f0efd2d344"
-    sha256 cellar: :any, arm64_golden_gate: "62651cbb4bdfabfa1c6cfb56f960b320147c526b8aeba15ac34e7613b4715ca6"
-    sha256 cellar: :any, arm64_tahoe:       "6aae75a425c7620dd5e65bb9d7aef5b2dffd5705535d4387a0ceb207cfcc050c"
-    sha256 cellar: :any, arm64_sequoia:     "008e20fc9b4e30613b67a8cd0d9625a149c725e5560e9d660f5a56b5bb148886"
-    sha256 cellar: :any, arm64_linux:       "d9832f16d0c8e49acff67643fad7cc341c2e8440b8a9e6ae567455e0bde76f6b"
-    sha256 cellar: :any, x86_64_linux:      "0408dff5b8913a2b929a382e40a52b6730f2f0e9ca5f901e80d23287a110ad35"
+    manifest_sha256 "cf1037b4eb9570c315ce00bc074bc7dad7788bd6ecd380c2f25b8118b9e7e856"
+    sha256 cellar: :any, arm64_golden_gate: "890b21bbe2aa3797a609bf64aa7f7b8501fa89daa35da39bf111c0b83fc67dd8"
+    sha256 cellar: :any, arm64_tahoe:       "757bfade421817c5e5862c3a7cadb838931e676763c9050610b582730bcfd319"
+    sha256 cellar: :any, arm64_sequoia:     "e1882a17095057fe8ce77b4376fe63a31fc70f0d2ee3e57bedad961f8ad2b16b"
+    sha256 cellar: :any, arm64_linux:       "2af83868fac4f92950e805ecd5aa352e8c19f9dbbe97e920001f73797fc284dd"
+    sha256 cellar: :any, x86_64_linux:      "ddc3d45e42b20a4d49a9d6d832cbc9f9079959617502a275304fffbc695c08b8"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/Ataraxy-Labs/sem/pull/559
   depends_on "openssl@4"
 
   on_linux do

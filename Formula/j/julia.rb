@@ -5,6 +5,7 @@ class Julia < Formula
   url "https://github.com/JuliaLang/julia/releases/download/v1.13.5/julia-1.13.5-full.tar.gz"
   sha256 "bb3b574b1641c2889600863ee0182c31d2888eec27901471725090f08b1fd98e"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0", "BSL-1.0"]
+  revision 1
   compatibility_version 1
   head "https://github.com/JuliaLang/julia.git", branch: "master"
 
@@ -18,13 +19,12 @@ class Julia < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "03a47ce61ea45320354ca905c9f1463b4ac4d517d985ca6e6bab5b849ade9d31"
-    sha256 cellar: :any, arm64_golden_gate: "da3c3b539b1664b9d9efd4c6639ba889118530dcc167a3f11594ed4ece068479"
-    sha256 cellar: :any, arm64_tahoe:       "af6cc4ce658291f867a599d445c612dcf9d60bf95918f6e69fbdb8cd414b4187"
-    sha256 cellar: :any, arm64_sequoia:     "7afbada57b1df3ca2224893428cb11bc5360f772ca43c76c50790984d60b7067"
-    sha256 cellar: :any, arm64_linux:       "361bcb14d2af09e6b47c428313ae6c10dfeba5abc44a01ce9544266345c95972"
-    sha256 cellar: :any, x86_64_linux:      "6409ac1951dcf679b4a4729b4f41d62e179ab767ea456c0ccc5c2b56c77af19c"
+    manifest_sha256 "54707484072ac8a46b9b92e8914a18eb92b47345b9bc1fe24d0b35a1b4a71e28"
+    sha256 cellar: :any, arm64_golden_gate: "c02b3bad6afb643869160a5f50b558f27866be192489b9b78f0088980401c51c"
+    sha256 cellar: :any, arm64_tahoe:       "f177f50ded6c842e67e194be5fa614c22a26c88914f271c19911eef2de425de6"
+    sha256 cellar: :any, arm64_sequoia:     "1d417736e996d8a31d84d5312655c0b62e15a4b22294081be9eb8b5b30bc26ac"
+    sha256 cellar: :any, arm64_linux:       "ccb6dcdd7ccb7b4675812d32d6b8fb37c0996277dc842884c8616e177bcf22e9"
+    sha256 cellar: :any, x86_64_linux:      "8e6011f34f68194ec0ec148b204d8d7615afcc41ab8bb6ac95c1adc6fffa9e3e"
   end
 
   depends_on "cmake" => :build # Needed to build LLVM
@@ -34,7 +34,7 @@ class Julia < Formula
   depends_on "gcc" # for gfortran
   depends_on "gmp" => :no_linkage
   depends_on "libblastrampoline" => :no_linkage
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/JuliaLang/julia/issues/66210
   depends_on "libnghttp2" => :no_linkage
   depends_on "libssh2" => :no_linkage
   depends_on "mpfr" => :no_linkage

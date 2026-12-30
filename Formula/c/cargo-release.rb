@@ -4,21 +4,22 @@ class CargoRelease < Formula
   url "https://github.com/crate-ci/cargo-release/archive/refs/tags/v1.1.7.tar.gz"
   sha256 "7ab7319bc32972954e1c71314ce32f4b475d4819df26aac9a829b36aebf54f84"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/crate-ci/cargo-release.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b0cc4cb54d3b959cbc09b497de2ca9b75967912226ad79141b5486919934d099"
-    sha256 cellar: :any, arm64_golden_gate: "af056fcde5d30e8ccc9102e83d828197adcc6ac289af857f1e12494d1148e6a3"
-    sha256 cellar: :any, arm64_tahoe:       "bffa531c2bba6bc31234cef9f58c8cfa42503828f4d076fea3cf2d38908ebef6"
-    sha256 cellar: :any, arm64_sequoia:     "1082d9b1e57b001cffecc70bcdbb8635450b735920b83337e60a20d0127a69ec"
-    sha256 cellar: :any, arm64_linux:       "a525563f4d5c180bbb50be7b1d5075060fb91459c026c49a388cfb674587c4b9"
-    sha256 cellar: :any, x86_64_linux:      "3363223d8728f33cb394c3c726620593dee5f1c491b751790f49b862c8470b58"
+    manifest_sha256 "d8cc31680d620bde36950540118bb4a7be35517a24f28fcf62b8b0296806a288"
+    sha256 cellar: :any, arm64_golden_gate: "303db670fe449cddd3693a0267a73a976369cecbacc3057095b8221341717f6b"
+    sha256 cellar: :any, arm64_tahoe:       "f091f42b3ec3a842ea1336e630f98b68d7910edceab588de761c3edc4163dc57"
+    sha256 cellar: :any, arm64_sequoia:     "16e4f1d27262d127a89882ea81eae87c378547d6154a385d7c26db4b5c7ccb2d"
+    sha256 cellar: :any, arm64_linux:       "44db67178c00d11754166432ea451fe50882fb06fbd3c96163c024e5a605dcdb"
+    sha256 cellar: :any, x86_64_linux:      "070449119c65391da668fe0c6aa0b5bd17c6f41de348be31551a7a9cd38df09c"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/rust-lang/rust/issues/167894
 
   allow_network_access! :test
 
@@ -47,7 +48,7 @@ class CargoRelease < Formula
     end
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"cargo-release", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."

@@ -4,6 +4,7 @@ class Gitg < Formula
   url "https://download.gnome.org/sources/gitg/50/gitg-50.tar.xz"
   sha256 "331216a86920cd4e8ab9b0036e63cecb3e1a1d1162c61aa31bd6924e985a8154"
   license "GPL-2.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,15 +12,12 @@ class Gitg < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8e4640f28a3439836c9c9a5563b31293c0ce25ca828d532820814163480fb391"
-    sha256 arm64_golden_gate: "cf8bbcbdcf258286243965dea44f4ce5e049f5366f4b4373420ecc75909c749e"
-    sha256 arm64_tahoe:       "758cebd9f9840d9442de01e5a2bc5e81578a8c64e138f58b239059e886554328"
-    sha256 arm64_sequoia:     "08f44f87de55735b7c2fc3d1b746f5665424272c989ff4ee36daf7687a6d9d4d"
-    sha256 arm64_sonoma:      "a0ff5c6d15c3888ed58cb2e48e0596991ea7935174d89038c7b5dff4931654a3"
-    sha256 sonoma:            "225d5ac61e02754ebcac9aac3fd1791dcea6722a287fd0bb5a869249b6e43190"
-    sha256 arm64_linux:       "70ebb27ddc945b5bcdb1f016383363dc190deaf90f5445e9b0aa44ae5ba1e49a"
-    sha256 x86_64_linux:      "915657a8a8e1ce9b86adfd7b8397ccf41e915166c5180d6b28b794b3028173e9"
+    manifest_sha256 "cd56f7de1a22ae1c93ff42090a781114c67198aec554988eb4be60c760756f31"
+    sha256 arm64_golden_gate: "81b795411f52f6988880ebda2c850e2955d3e2716f27abbf57e88b7909249105"
+    sha256 arm64_tahoe:       "3231b75dfc04340b23b79e0db22dd4f72921fe9f6d3e21a268d96d20223e04c1"
+    sha256 arm64_sequoia:     "28ecd3e12d6a9cfbb297b4854f6b9fcc8bea36b84443d33e47420ccda1ff10b8"
+    sha256 arm64_linux:       "956336beca2c9f2b95929c8117eceda38930d908940a52f0691119acb73a1f35"
+    sha256 x86_64_linux:      "dc28acb82b852472dff3fe31f810c79d8d48c25a9e5d07f292e81355a043109c"
   end
 
   depends_on "gettext" => :build # for `msgfmt`
@@ -41,8 +39,8 @@ class Gitg < Formula
   depends_on "json-glib"
   depends_on "libdazzle"
   depends_on "libgee"
-  depends_on "libgit2"
   depends_on "libgit2-glib"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://gitlab.gnome.org/GNOME/libgit2-glib/-/work_items/90
   depends_on "libhandy"
   depends_on "libpeas@1"
   depends_on "libsecret"
@@ -98,7 +96,7 @@ class Gitg < Formula
       }
     C
 
-    ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("libgit2")/"pkgconfig"
+    ENV.prepend_path "PKG_CONFIG_PATH", dep("libgit2").opt_lib/"pkgconfig"
     flags = shell_output("pkgconf --cflags --libs libgitg-1.0").chomp.split
     system ENV.cc, "test.c", "-o", "test", *flags
     system "./test"

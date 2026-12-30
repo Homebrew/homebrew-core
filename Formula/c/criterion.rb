@@ -4,16 +4,16 @@ class Criterion < Formula
   url "https://github.com/Snaipe/Criterion/releases/download/v2.5.0/criterion-2.5.0.tar.xz"
   sha256 "740d5a9c00ca6f58f59dc20ba1ebecb3505d28287a8fe4ea3029c7f8a1906496"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/Snaipe/Criterion.git", branch: "bleeding"
 
   bottle do
-    manifest_sha256 "74733436dddaff292ac7b28b74e1c7679a28dfe9daf4b2f117d9a429868f4512"
-    sha256 cellar: :any, arm64_golden_gate: "ab6001c80380e5a71112354992f9bad277cc26869b6aee3a0138f59356ac7dda"
-    sha256 cellar: :any, arm64_tahoe:       "6d7692b7bccedbd41434ef540d4612d08dbef0fb9113fd98da47f1826d1eb56a"
-    sha256 cellar: :any, arm64_sequoia:     "b8467413f3e3ed2491d1af160ffca6b9d368e8f73678f6148c8de9f2a8677f9c"
-    sha256 cellar: :any, arm64_linux:       "a3bb3c10344400a9ac431d94e9494ef21df2a978b52971574829df880b271654"
-    sha256 cellar: :any, x86_64_linux:      "8b0ef5dc1012de37395c058e2aaf5f033be10d140e15e9dd1e5ce776fa19c903"
+    manifest_sha256 "7218561c7dbbe06f873c0b1b1afc3b5a4bdd3bc9f7d77418e8d1c8de0c45915e"
+    sha256 cellar: :any, arm64_golden_gate: "7d7e84afe4e943eec9231bb02548a01dd315af7d1dd26618d87b47736d909f22"
+    sha256 cellar: :any, arm64_tahoe:       "686d0b97d53b63306d25b25fb1f83f21f07dbecebc3351176ba562c4cd1a9535"
+    sha256 cellar: :any, arm64_sequoia:     "581a10f7aa557ecc8e3f1ed6065b4ecc339ecb645891e3877a33a999a49b3b5b"
+    sha256 cellar: :any, arm64_linux:       "a9b162e8a5d039be5e5af4250bd72c34e91c3d6ef9c39459b09c709b1a4e73eb"
+    sha256 cellar: :any, x86_64_linux:      "e3d11ce495bfe8dab94f9591220aef27f450ad164d0fd3c2ddcdc30852433ca0"
   end
 
   depends_on "cmake" => :build
@@ -35,7 +35,11 @@ class Criterion < Formula
   end
 
   def install
-    system "meson", "setup", "build", "--force-fallback-for=#{subprojects.join(",")}", *std_meson_args
+    args = ["--force-fallback-for=#{subprojects.join(",")}"]
+    # Avoid linking to `gettext` when it happens to be installed
+    args << "-Di18n=disabled" if OS.mac?
+
+    system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build"
     system "meson", "install", "--skip-subprojects", "-C", "build"
   end

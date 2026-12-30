@@ -4,6 +4,7 @@ class Packmol < Formula
   url "https://github.com/m3g/Packmol.jl/archive/refs/tags/v100.4.0.tar.gz"
   sha256 "bd5c2b5703eefad30ce382de348957aa335e77938912f8aee079e073e28f18cb"
   license "MIT"
+  revision 1
   head "https://github.com/m3g/Packmol.jl.git", branch: "main"
 
   livecheck do
@@ -12,12 +13,12 @@ class Packmol < Formula
   end
 
   bottle do
-    manifest_sha256 "39efd291e6dc1289745494681b989d5c698c6d28b8776facbac613cf8d82c5b8"
-    sha256 cellar: :any, arm64_golden_gate: "31254e3c5b3058476852fce9baed19ba4088368f20a9f864c7510fcbf195b3cb"
-    sha256 cellar: :any, arm64_tahoe:       "12b8120903c37435076b696abfdd7e8f3ddd28aac1c402d942ea88cec93736b0"
-    sha256 cellar: :any, arm64_sequoia:     "dbe0ebd73ae83913390a6c8c4fc7df245d909dab5826ecca4e1b0f6043177f47"
-    sha256               arm64_linux:       "f485338262ac4c19d95186cc0bd273d36c78ec9a6c25803a723b7ed29dc3dddc"
-    sha256               x86_64_linux:      "5e7cb93b4bb434981cdaaa3858048fbe7a63c6696211e6140c140beef82b6362"
+    manifest_sha256 "26ea62da154efd8b188a3d1cf75beeb11342fe25621be6dcbc3607a3db7d8510"
+    sha256 cellar: :any, arm64_golden_gate: "515adbf3dd96691946deaca17f930d7f97b898b84aa2690f6f4ec7d5479c655b"
+    sha256 cellar: :any, arm64_tahoe:       "0e5348febd45789e8bad791a4798c678a9b1bb1898e3259c5942076875da95c8"
+    sha256 cellar: :any, arm64_sequoia:     "490a2da7f9d2d18b79c7064e12991103357cc2d0501941686548ba7d7def3def"
+    sha256               arm64_linux:       "5e108f3397ccfe9d444bd0c6d036988497fee346f8711deaea024e58b6d20474"
+    sha256               x86_64_linux:      "16c1323e2d27a295c9b22ab654f56fcda03cfc436a154869ee51bd57bfd053aa"
   end
 
   depends_on "julia"
@@ -39,6 +40,9 @@ class Packmol < Formula
       s.gsub! 'rpath="@bundle",', ""
       s.gsub! "bundle_products(bundle)", ""
     end
+
+    # Find `libjulia-internal` after `julia` revision bumps, as its default rpath is in the Cellar
+    ENV.append_path "HOMEBREW_RPATH_PATHS", formula_opt_lib("julia")/"julia" if OS.linux?
 
     system "julia", "--project=juliac", "-e", "using Pkg; Pkg.instantiate()"
     system "julia", "--project=juliac", "juliac/build.jl", "build"

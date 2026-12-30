@@ -4,23 +4,23 @@ class Gitui < Formula
   url "https://github.com/gitui-org/gitui/archive/refs/tags/v0.28.1.tar.gz"
   sha256 "0400cbf59605490b5fb8779f9af41fa4d7a1bb748093ca0e13156a5dff31c7aa"
   license "MIT"
+  revision 1
   head "https://github.com/gitui-org/gitui.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7c7d0445eb6d72efe4b02e458075e5163aa76930ebbe6fc0246da18c8b128c08"
-    sha256 cellar: :any, arm64_golden_gate: "ff655d56ccaba70f91c1f39cb9d9f6079996a1a1662dca8e9c3a15001d23b301"
-    sha256 cellar: :any, arm64_tahoe:       "03b806fe1fb1cdbcf4c4c48336c4c9ee42a2730c1704b4d301d14798d9f2d0f8"
-    sha256 cellar: :any, arm64_sequoia:     "bd0885766dec6b2e63098b1792bd1a534a29e955f1c0305ee14cb72a164897f6"
-    sha256 cellar: :any, arm64_linux:       "f7ba6917232ad2e0751491b7d409c59d46407f5acb0d7f7ad57d7a3998a126db"
-    sha256 cellar: :any, x86_64_linux:      "04114993bd07bb6a696c3f3e145935398a29eb398ef7fd42e64db60ad147152f"
+    manifest_sha256 "9e273e2991bfca3801770bbe928315619dacee562e4610fcacf015d0d259d389"
+    sha256 cellar: :any, arm64_golden_gate: "c4bb169b7cdc973f5f0ee86f9200f18a08f975b6dda1ea52d879db47d579a372"
+    sha256 cellar: :any, arm64_tahoe:       "91317ae5e786227becc82be1a6b9f29119fc2d449a6bfb0e6d67c063278e42f5"
+    sha256 cellar: :any, arm64_sequoia:     "d01d0522e7ee751e18347feed84d697fd2b9f3999cd460b05bfc8b04917f949a"
+    sha256 cellar: :any, arm64_linux:       "886b1325eff92e9161c30942e180ef944a39bccd686b4222f4e1bc55b8646c73"
+    sha256 cellar: :any, x86_64_linux:      "bc07cd04937d304ca68f9b7f2013af8152c0158ad24d8ee742f3ba00e5f0f4e3"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/gitui-org/gitui/pull/3087
   depends_on "libssh2"
   depends_on "openssl@4"
 
@@ -90,8 +90,8 @@ class Gitui < Formula
     assert_match "Sha: 9c2a31846c417d8775a346ceaf38e77b710d3aab", screenlog
 
     linked_libraries = [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
       formula_opt_lib("libssh2")/shared_library("libssh2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
       dep("openssl").opt_lib/shared_library("libssl"),
     ]
     linked_libraries.each do |library|

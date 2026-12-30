@@ -4,7 +4,7 @@ class GitInteractiveRebaseTool < Formula
   url "https://github.com/MitMaro/git-interactive-rebase-tool/archive/refs/tags/2.4.1.tar.gz"
   sha256 "0b1ba68a1ba1548f44209ce1228d17d6d5768d72ffa991909771df8e9d42d70d"
   license "GPL-3.0-or-later"
-  revision 4
+  revision 5
 
   livecheck do
     url :stable
@@ -12,20 +12,17 @@ class GitInteractiveRebaseTool < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8c039d4344d606ca166d8865a4a4a5e542f8b195b8ba9459e18d47fdf603d4b1"
-    sha256 cellar: :any,                 arm64_golden_gate: "0925eeb2d879f097e6d43b341f664f95d7c66881e4aadf0a3a9a87d28f2b0818"
-    sha256 cellar: :any,                 arm64_tahoe:       "6deb4776ef5eb24799282fc8b4489e643c97c8d56303287763626f350ed79cd1"
-    sha256 cellar: :any,                 arm64_sequoia:     "835c61bf47166e53349a684b49dffc494a454da85ac7f246cc86274490614219"
-    sha256 cellar: :any,                 arm64_sonoma:      "84dc9fc37498504ad7d7d1e9ddb032acbedd7402f97dfbbc02856753815b6ee1"
-    sha256 cellar: :any,                 sonoma:            "39e883fcac9342280b03218a663e61ce29ca8854e036c270a2e7dc1702d84d74"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dc6bb58f3af6b57b89d172f05cc6c16c8c3f21d295a3912a6068013906b82afd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "60f1a23c2048c4581dfd226e3bc7bbeb83f0a54d33cff7e1c0d3847fc2e2b729"
+    manifest_sha256 "60dc9e2ef2aecefd11af429acf5eddfc9deb6f0c42f03fd75d7806e062f4803c"
+    sha256 cellar: :any, arm64_golden_gate: "b6718621c779ad09366fa8b31191aab58a57c19d9abbcc86562d716065c162e5"
+    sha256 cellar: :any, arm64_tahoe:       "9a1ced6b21fae2b4609359caefe9697d82ecdfc5c1cfdb9c28b71a711895181d"
+    sha256 cellar: :any, arm64_sequoia:     "ed0dea6aa5bfd752dcb4f3cf54b451b5c14725d0603f35f309cd4ad500dfa526"
+    sha256 cellar: :any, arm64_linux:       "d320927a3133de27d18bb2a0aaca79772c91bb16763426fcf3de1c9abeffb5f2"
+    sha256 cellar: :any, x86_64_linux:      "b79ddff4ae4afe5fa234936d36e927a0e43784abb0d424169eaf2e90e70dd14c"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/MitMaro/git-interactive-rebase-tool/pull/991
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -79,7 +76,7 @@ class GitInteractiveRebaseTool < Formula
     assert_equal expected_git_rebase_todo, todo_file.read
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"interactive-rebase-tool", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."

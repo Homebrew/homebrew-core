@@ -4,23 +4,22 @@ class GitAbsorb < Formula
   url "https://github.com/tummychow/git-absorb/archive/refs/tags/0.9.0.tar.gz"
   sha256 "a0f74e6306d7fbd746d2b4a6856621d46a7f82e3e88b6bb8b6fc0480cf811f53"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/tummychow/git-absorb.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4ea2ee566a5f4b9a75a77aa85f3974e151a1982bca1c0ce2c86a333ca3d683f8"
-    sha256 cellar: :any,                 arm64_golden_gate: "404eecd2935fce59be5589600c3deaa0438591aa3dedea249798bdc8ffa575c5"
-    sha256 cellar: :any,                 arm64_tahoe:       "15d25d50f77a146d40e0d2d71fa977f77687bb290e1e42f680edee5c332683b9"
-    sha256 cellar: :any,                 arm64_sequoia:     "3705ab0482910af6744073aa1eafd7aa0010c02d77249b2419ef356538653dcb"
-    sha256 cellar: :any,                 arm64_sonoma:      "e408a461a67c6334533ef540f82caea09c31714aca72d404c9be97325754af4f"
-    sha256 cellar: :any,                 sonoma:            "ad387b6822e19ed2cc5d0947ab764639fcf7557660383d57e4e0fc17353731fe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0b0717a00ef65e265f27f90fbb989ce12df1449dc51854166d9be02f09f87adc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4fcd6d7cfdce2f15b53389137242a03e7cef8c6bb8927640527db2375a006b20"
+    manifest_sha256 "210b8f6c8de93a756d6ecb7d245bc76b5f87845d97bdb2fdcd6fe2fef38eddfd"
+    sha256 cellar: :any, arm64_golden_gate: "88730fef8351af5a6eaf76636c2c2bbad2ef139abb4e99dbaa8de702ef0e4ed4"
+    sha256 cellar: :any, arm64_tahoe:       "7cdf5f8078ed831c820551dbd3aa2078d926a629f4dc1d55a0ef9ea3ee44c67d"
+    sha256 cellar: :any, arm64_sequoia:     "2e8cd7345c9042b3af7a50de36f388a4fe2493c1edc77e8fda06ff623343c322"
+    sha256 cellar: :any, arm64_linux:       "653a95f7f86e4124acc90c1b9228d6009ba33a0adacf7c9ac43ebdd4093ad65b"
+    sha256 cellar: :any, x86_64_linux:      "a4c87eec40ddaba9b46210268aefe2c795f767595676c9e5ffc114e3638f8192"
   end
 
   depends_on "asciidoctor" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/tummychow/git-absorb/pull/221
 
   deny_network_access!
 
@@ -52,7 +51,7 @@ class GitAbsorb < Formula
     system "git", "absorb"
 
     require "utils/linkage"
-    library = formula_opt_lib("libgit2")/shared_library("libgit2")
+    library = dep("libgit2").opt_lib/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"git-absorb", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end

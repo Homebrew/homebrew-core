@@ -1,8 +1,8 @@
 class Fw < Formula
   desc "Workspace productivity booster"
   homepage "https://github.com/brocode/fw"
-  url "https://github.com/brocode/fw/archive/refs/tags/v2.21.0.tar.gz"
-  sha256 "9a8b3b1f483118597e07de9561c0fac3412b896aa950243726ef553a705561ac"
+  url "https://github.com/brocode/fw/archive/refs/tags/v2.22.0.tar.gz"
+  sha256 "9ef42ab17fc18022b352c45d96b10471fa2f03b8cbc87c519e6d0b48fbca1641"
   license "WTFPL"
 
   # This repository also contains version tags for other tools (e.g., `v4.4.0`
@@ -15,13 +15,12 @@ class Fw < Formula
   end
 
   bottle do
-    rebuild 2
-    manifest_sha256 "5a2ff7bb944953a5c870781f411b20697a02391f6d01f8e1c9dc1cafc465586f"
-    sha256 cellar: :any, arm64_golden_gate: "dc4c1ec645f55270517cdf132ff267beb18bc35a156b91b3e9690e17e6bb227a"
-    sha256 cellar: :any, arm64_tahoe:       "1fb2b437ff237ac4fa943a4d9adb5cc7f05e61f1edb233e7b2bafedf386c5c23"
-    sha256 cellar: :any, arm64_sequoia:     "d7f33f20be35a9b61b687cbb6473d10b1273f03a384f2b37953843689a935f4d"
-    sha256 cellar: :any, arm64_linux:       "0bf676395e4e6334aac5d4953a303cac406c728ae261e471b9ec59e38f7c59ea"
-    sha256 cellar: :any, x86_64_linux:      "6a5c1d47ac5c682c646770e836aca13973ffd07e2720f7051da523abe82dc28a"
+    manifest_sha256 "33a6d6317cc7a682ee97a3451cb3872cc6af35d498c7dfe9b67737ec4bd780b6"
+    sha256 cellar: :any, arm64_golden_gate: "92412474d3edabc5045ae34ed089093eadfb9af5fdedc2dff3020450daf5c9d6"
+    sha256 cellar: :any, arm64_tahoe:       "df67eabc757b8db9fbc773f274d3163ee064a66bf8cec8f4ba7b874bd2eb67e8"
+    sha256 cellar: :any, arm64_sequoia:     "24ad3e45dfd0087fd19e622623484de7a3c2f05bce16bae5e6b4ca32d5776566"
+    sha256 cellar: :any, arm64_linux:       "15227cef5572d5fca9e2090c505310cb79b250f6303260daa6d1a929068bb086"
+    sha256 cellar: :any, x86_64_linux:      "543084d46eee1c5f01123a9735dcb91839fc96d45505a2dc9494b33735a7e3d0"
   end
 
   depends_on "pkgconf" => :build
@@ -31,16 +30,13 @@ class Fw < Formula
   depends_on "openssl@4"
 
   resource "fw.1" do
-    url "https://github.com/brocode/fw/releases/download/v2.21.0/fw.1"
+    url "https://github.com/brocode/fw/releases/download/v2.22.0/fw.1"
     sha256 "2c27213d3c5dea906000ccb363ca70f167da0f67e74c243a890a935a102b3972"
 
     livecheck do
       formula :parent
     end
   end
-
-  # Backport https://github.com/brocode/fw/commit/de58a9ec7ecef5d1c5dbb0112a948222d4984732
-  patch :DATA
 
   deny_network_access!
 
@@ -63,33 +59,3 @@ class Fw < Formula
     assert_match "fw #{version}", shell_output("#{bin}/fw --version")
   end
 end
-
-__END__
-diff --git a/Cargo.lock b/Cargo.lock
-index 6997124..930ebe1 100644
---- a/Cargo.lock
-+++ b/Cargo.lock
-@@ -958,9 +958,9 @@ checksum = "a4895175b425cb1f87721b59f0f286c2092bd4af812243672510e1ac53e2e0ad"
- 
- [[package]]
- name = "openssl"
--version = "0.10.72"
-+version = "0.10.78"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fedfea7d58a1f73118430a55da6a286e7b044961736ce96a16a17068ea25e5da"
-+checksum = "f38c4372413cdaaf3cc79dd92d29d7d9f5ab09b51b10dded508fb90bb70b9222"
- dependencies = [
-  "bitflags",
-  "cfg-if",
-@@ -999,9 +999,9 @@ dependencies = [
- 
- [[package]]
- name = "openssl-sys"
--version = "0.9.108"
-+version = "0.9.114"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e145e1651e858e820e4860f7b9c5e169bc1d8ce1c86043be79fa7b7634821847"
-+checksum = "13ce1245cd07fcc4cfdb438f7507b0c7e4f3849a69fd84d52374c66d83741bb6"
- dependencies = [
-  "cc",
-  "libc",

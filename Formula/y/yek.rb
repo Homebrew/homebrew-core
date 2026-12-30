@@ -4,6 +4,7 @@ class Yek < Formula
   url "https://github.com/mohsen1/yek/archive/refs/tags/v0.26.0.tar.gz"
   sha256 "1010f804ac6e535e0b626d6e4d947dde707d0d972398ab200e966c7f922378f4"
   license "MIT"
+  revision 1
   head "https://github.com/mohsen1/yek.git", branch: "main"
 
   livecheck do
@@ -12,17 +13,17 @@ class Yek < Formula
   end
 
   bottle do
-    manifest_sha256 "889f1808182466a0d6e88908724642e6e5709112851ad5073b020434c7829e26"
-    sha256 cellar: :any, arm64_golden_gate: "6d25e43b54e733dfacd3fe1ec12cd82aa4a6a607de1ec58be23aa8c9e2adcbf7"
-    sha256 cellar: :any, arm64_tahoe:       "9e22a2a0ff0e0fefd30d4c3f7e3c1c2776b763c11e8ed4c992beba350eb01eb5"
-    sha256 cellar: :any, arm64_sequoia:     "9e168e801f4a5c2ed746f965ec1f08145c286c2563e4d0bd8a6ceef65c2c2ab7"
-    sha256 cellar: :any, arm64_linux:       "9c863fc47070b448bb779a822bfc502a4d40890c934280f67ba5890beb896080"
-    sha256 cellar: :any, x86_64_linux:      "a930f21cb19c8ccba39e24a73fc395348dc42a4f3cd81e8f47d63784584d3c31"
+    manifest_sha256 "cfb1d2a940b72038a567446ecaecf84a63366872cd3a8dc7354b35c3dbdb94f8"
+    sha256 cellar: :any, arm64_golden_gate: "11fe60efc5c4353ea4412057d76ef60e2eb43cdfc9137f0bc244140538587acd"
+    sha256 cellar: :any, arm64_tahoe:       "3946ed714bb89c18104ff05a26ed48a6791bbfe454abc007ce3880d6c597bd3b"
+    sha256 cellar: :any, arm64_sequoia:     "a1bb536614b2ca91a1b69bdcbb4a17d2f66aebb99188f9699fe2f058f57575cc"
+    sha256 cellar: :any, arm64_linux:       "6da92fc5f85618cfc25bdf6f1b6fb805ea977ecbe4fb5bf01421abf40aa2eb47"
+    sha256 cellar: :any, x86_64_linux:      "bb61b0755b1310f8a623695ecc69b0f81db81d2f9742e84320dfa4d3e47eca59"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/prooflinedev/yek/pull/281
   depends_on "libssh2"
   depends_on "openssl@4"
 

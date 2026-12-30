@@ -4,27 +4,33 @@ class Projectable < Formula
   url "https://github.com/dzfrias/projectable/archive/refs/tags/1.3.2.tar.gz"
   sha256 "8677aa186b50e28ae1addaa9178b65de9e07b3fcd54056fd92464b49c9f71312"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/dzfrias/projectable.git", branch: "main"
 
   bottle do
-    manifest_sha256 "116766106b2336ca92d5c280eb05e7fbd1db4d0a3135b6a31a6a1803fab21c6d"
-    sha256 cellar: :any, arm64_golden_gate: "aaf45d45edce5efdc573b17493aae3943ab8e8a959c081e27b21c847a42110de"
-    sha256 cellar: :any, arm64_tahoe:       "1fc0fd148e1805b5db5e69d6cf9757665e78b7578ee06683e3ab6386a4bfef03"
-    sha256 cellar: :any, arm64_sequoia:     "f211a3a7a50e3ffcb895616a213093f1855dcaa14fc7f42ce2ebc3fa055bd0cf"
-    sha256 cellar: :any, arm64_linux:       "68d9c1a9cc62a5e936d1c50ec461f8d8b00472d8617696d0461a77de4e81cff7"
-    sha256 cellar: :any, x86_64_linux:      "3cc373c1a6ac9ba3bcd3c4fdb61a3771817f9b16ec52b3f3e5265c25e2906834"
+    manifest_sha256 "3425632e426a7a53c8a61d105b05cc274d7e1e2c2209b47f91ab4c0841ac118b"
+    sha256 cellar: :any, arm64_golden_gate: "9908bba9d9fbb950770da0be6feb8730379ec12b8ac720b874728e189d5347ad"
+    sha256 cellar: :any, arm64_tahoe:       "9d734b2dc056bd5ea9494558cb233c6803778809911c7a3bdbdf3d625135d3e8"
+    sha256 cellar: :any, arm64_sequoia:     "ce18ceb088be65ea6f06b19cd7bcc3ef5b1f8cbafdcec587f188556bfafc0828"
+    sha256 cellar: :any, arm64_linux:       "27f846646154b1849736159df34983ca65b96d08f0a028bdc65f8e6f12bdccf0"
+    sha256 cellar: :any, x86_64_linux:      "e1985e0f80f8649186099cf80b5b494c43a387d087f37dceb2caf0366445d4ba"
   end
 
+  depends_on "openssl@4" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
   depends_on "libgit2"
-  depends_on "libssh2"
-  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/dzfrias/projectable/commit/25c12df5d63f32e315b17973abdd6ee3be05c9c0.patch?full_index=1"
+    sha256 "31d8dfe79a04f8dfdd35a62246bf538f695d80820a7cd0ac88ccbeb850cd5fcc"
+    type :unofficial
+    resolves "https://github.com/dzfrias/projectable/pull/37"
   end
 
   # `cargo update --precise 0.9.114 openssl-sys` for minimum needed to use OpenSSL 4
@@ -38,7 +44,6 @@ class Projectable < Formula
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
-    ENV["LIBSSH2_SYS_USE_PKG_CONFIG"] = "1"
     # Ensure that the `openssl` crate picks up the intended library.
     ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
 
@@ -65,16 +70,9 @@ class Projectable < Formula
       Process.wait(pid)
     end
 
-    openssl_lib = dep("openssl").opt_lib
-    [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
-      formula_opt_lib("libssh2")/shared_library("libssh2"),
-      openssl_lib/shared_library("libcrypto"),
-      openssl_lib/shared_library("libssl"),
-    ].each do |library|
-      assert Utils.binary_linked_to_library?(bin/"prj", library),
-             "No linkage with #{library.basename}! Cargo is likely using a vendored version."
-    end
+    library = dep("libgit2").opt_lib/shared_library("libgit2")
+    assert Utils.binary_linked_to_library?(bin/"prj", library),
+           "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
 end
 
@@ -95,12 +93,3 @@ index a02e66d..d33692c 100644
  dependencies = [
   "cc",
   "libc",
-@@ -1545,7 +1545,7 @@ dependencies = [
- 
- [[package]]
- name = "projectable"
--version = "1.3.1"
-+version = "1.3.2"
- dependencies = [
-  "ansi-to-tui",
-  "anyhow",

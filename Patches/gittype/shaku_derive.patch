@@ -1,0 +1,24 @@
+--- a/src/macros/component.rs
++++ b/src/macros/component.rs
+@@ -61,6 +61,10 @@
+             }
+         }
+ 
++        impl<M, #generic_impls_no_parens> ::shaku::ComponentInterface<M> for #component_name #generic_tys #generic_where {
++            type Interface = dyn #interface;
++        }
++
+         #[doc = #parameters_doc]
+         #visibility struct #parameters_name #generic_impls #generic_where {
+             #(#parameters_properties),*
+--- a/src/macros/module.rs
++++ b/src/macros/module.rs
+@@ -423,7 +423,7 @@
+ /// Get the interface type of a component via projection
+ fn interface_from_component(component_ty: &Type) -> TokenStream {
+     quote! {
+-        <#component_ty as ::shaku::Component<Self>>::Interface
++        <#component_ty as ::shaku::ComponentInterface<Self>>::Interface
+     }
+ }
+ 

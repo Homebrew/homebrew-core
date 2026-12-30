@@ -2,7 +2,7 @@ class CargoClone < Formula
   desc "Cargo subcommand to fetch the source code of a Rust crate"
   homepage "https://github.com/JanLikar/cargo-clone"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 1
+  revision 2
   head "https://github.com/JanLikar/cargo-clone.git", branch: "master"
 
   stable do
@@ -14,19 +14,19 @@ class CargoClone < Formula
   end
 
   bottle do
-    manifest_sha256 "74bbfd9eda156c1217c6147bd0f416eac32b9bc24ab60671352d9f3de7049d77"
-    sha256 cellar: :any, arm64_golden_gate: "4656087b15aae68a6771c3ce4c1782fda2d5e7c7b6f01108e1b38b974c2c6698"
-    sha256 cellar: :any, arm64_tahoe:       "e60d4bc33ebf7b22b8a9bd79b8cc2fe0369ef3c5c2d2c6da9f2ad584b5b5eaae"
-    sha256 cellar: :any, arm64_sequoia:     "d9aab0bcd25722d20597ae86a349c57013ba81f13deb238b39abf068a151d6bb"
-    sha256 cellar: :any, arm64_linux:       "46e04b52c9bc55dc6d5c0d4a0a78712c05cda3a2285e2643a391d11a04f12995"
-    sha256 cellar: :any, x86_64_linux:      "3f3e7b1397224bbcaa9071aaa6dc105f6b98c40e15fd3b8bf1d0e10fe09e57df"
+    manifest_sha256 "5b46edffe354ffe8ef2efff4315b8ca761340a0a65f01437e56432f594039c0f"
+    sha256 cellar: :any, arm64_golden_gate: "2b643dd33e7267de54c3e903bc8f0f5062f0c926f8c1e3dee3188d57370907aa"
+    sha256 cellar: :any, arm64_tahoe:       "42ef557a7dd3fecf428a324f00caa6da1b8d94100578bd4171db52c91282c52d"
+    sha256 cellar: :any, arm64_sequoia:     "743103b00ff09b360e3542f87173c3d493cbf004e8ffa556297d429138bdbdf8"
+    sha256 cellar: :any, arm64_linux:       "0a62020c82ff4a07bde941e981a3182a878080d4e40a138b8f207eab93359fc1"
+    sha256 cellar: :any, x86_64_linux:      "1890ac4d2dff06dedb08bef8a0f0b5996e60655a4ff70db8bb22931ec66a2cce"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/rust-lang/rust/issues/167894
   depends_on "libssh2"
   depends_on "openssl@4"
 
@@ -66,6 +66,7 @@ class CargoClone < Formula
     assert_path_exists "git2/Cargo.lock"
 
     dylibs = [
+      dep("libgit2").opt_lib/shared_library("libgit2"),
       dep("openssl").opt_lib/shared_library("libcrypto"),
       dep("openssl").opt_lib/shared_library("libssl"),
     ]

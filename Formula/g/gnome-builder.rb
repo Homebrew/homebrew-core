@@ -4,18 +4,16 @@ class GnomeBuilder < Formula
   url "https://download.gnome.org/sources/gnome-builder/50/gnome-builder-50.0.tar.xz"
   sha256 "46d54fd13f4f4bdb6eed7d004b499d0b6d9a76a6fafc68ad16c389953fd92f46"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://gitlab.gnome.org/GNOME/gnome-builder.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "01fcaed2890b1ae05dce334af0a09fddeb99661aeea582c8d749213f4db99fe5"
-    sha256 arm64_golden_gate: "555c22b9b54b91bbe0dfa54315d3db399de78a27156e79783c31e1b782fa6c24"
-    sha256 arm64_tahoe:       "82adf89ed4bc89f83e846a4c12a47f3f99bf21ed637b6cc73686dea62a860b42"
-    sha256 arm64_sequoia:     "119151b397a7577f8726b6f0fc6fde53c59416e2b0d4fba2692b9c23b375618a"
-    sha256 arm64_sonoma:      "d01b7896e6b8aadfe27f4d4b867a58341b02f5fac7dccecc1fd2e900a68cff76"
-    sha256 sonoma:            "fb653d68e57b0faff070eec61216cec2184d43cd7d0e5b6da67378b4c39fd4ca"
-    sha256 arm64_linux:       "61cc2bbf19babe959024f950b4d222ac6741a55a71e1673fdf1f717b311ae196"
-    sha256 x86_64_linux:      "76704c6bea1bf2317ff332733759cbf8b72235b3d0f55794abb9fa477a6e447c"
+    manifest_sha256 "7557815f25b792a0d69fcc5407e874873748153fc65b7cfca78dc6c6bf02a5f1"
+    sha256 arm64_golden_gate: "cefdf2aade8e41c420aa7c41dc27e47421eff853984eb83af58e62643c02ab2f"
+    sha256 arm64_tahoe:       "2fc66bcf0ba04ccc673f3c2393451f051f4e6751ce0fe30f4b03ac61c83a9235"
+    sha256 arm64_sequoia:     "e87159d97ad386a0c58bf4799582e113858c7d3f1264c07d6e24eafc79133461"
+    sha256 arm64_linux:       "a6f04e9800ae9fd9a02118c69590ee12b60c4b98755fade74da542383dad6e6a"
+    sha256 x86_64_linux:      "bb1ced53fbaf36a662bd358db3100d42bcef82ab9f504d8a178155ba5003fa23"
   end
 
   depends_on "desktop-file-utils" => :build
@@ -34,8 +32,8 @@ class GnomeBuilder < Formula
   depends_on "jsonrpc-glib"
   depends_on "libadwaita"
   depends_on "libdex"
-  depends_on "libgit2"
   depends_on "libgit2-glib"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://gitlab.gnome.org/GNOME/libgit2-glib/-/work_items/90
   depends_on "libpanel"
   depends_on "libpeas"
   depends_on "libspelling"
