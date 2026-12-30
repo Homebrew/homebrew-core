@@ -1,8 +1,8 @@
 class FfcH < Formula
   desc "Single-header C99 accelerated float/double parsing"
   homepage "https://github.com/kolemannix/ffc.h"
-  url "https://github.com/kolemannix/ffc.h/archive/refs/tags/v26.09.01.tar.gz"
-  sha256 "ad5c2fa0dd980aa40eb1cb78bad333387d4b8f14f6300d66063c533430faa618"
+  url "https://github.com/kolemannix/ffc.h/archive/refs/tags/v26.12.01.tar.gz"
+  sha256 "93803fa8fda41a0b1f180b6e33452a4acde60891dcc8920c1cd7b97fbb06285d"
   license "Apache-2.0"
   head "https://github.com/kolemannix/ffc.h.git", branch: "main"
 
