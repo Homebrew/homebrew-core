@@ -31,9 +31,9 @@ class Idris2 < Formula
     system "make", "bootstrap", "SCHEME=#{scheme}", "PREFIX=#{libexec}"
     system "make", "install", "PREFIX=#{libexec}"
     system "make", "install-with-src-libs", "PREFIX=#{libexec}"
-    ENV.prepend_path "PATH", "#{libexec}/bin"
-    system "make", "install-with-src-api", "PREFIX=#{libexec}"
-    bin.install_symlink libexec/"bin/idris2"
+    (bin/"idris2").write_env_script libexec/"bin/idris2", IDRIS2_PREFIX: "${IDRIS2_PREFIX:-#{libexec}}"
+    # Keep the build prefix out of the serialised IdrisPaths module.
+    system "make", "install-with-src-api", "IDRIS2_PREFIX=", "IDRIS2_BOOT=#{bin}/idris2"
     lib.install_symlink Dir[libexec/"lib"/shared_library("*")]
     generate_completions_from_executable(libexec/"bin/idris2", "--bash-completion-script", "idris2",
                                          shells: [:bash], shell_parameter_format: :none)
