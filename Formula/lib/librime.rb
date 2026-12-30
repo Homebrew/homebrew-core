@@ -1,17 +1,17 @@
 class Librime < Formula
   desc "Rime Input Method Engine"
   homepage "https://rime.im"
-  url "https://github.com/rime/librime/archive/refs/tags/1.19.0.tar.gz"
-  sha256 "33c4c23139bcd3abe67bdd1c1ca42e82762ab63e0c8a40a4b1338ed03ab1810d"
+  url "https://github.com/rime/librime/archive/refs/tags/1.19.1.tar.gz"
+  sha256 "50358ceab6400d8371af18bf84d0c2c27553d72787eeb83a713694e5f21feafe"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "5debd599bd6f9997a5143365507e2ad3fc1ae60f576e5f3ff2dbfada0bec6647"
-    sha256 cellar: :any, arm64_golden_gate: "d73891a549fb029310e169a5fb073a8ce41ebbd833223c696663671aaa8da9f7"
-    sha256 cellar: :any, arm64_tahoe:       "1d75f727a62f250576b3aed742729d3c758a468dc387fb654bd4321cdadcbbf9"
-    sha256 cellar: :any, arm64_sequoia:     "058bb39687b65c19b15ec245b10296b99f5e4a9802e63b679c88ead36510dfb8"
-    sha256 cellar: :any, arm64_linux:       "e93d68b34d659705f56d26f29e15ad9ffc9b7b7a9359b27de7d7d9e6f932c9d8"
-    sha256 cellar: :any, x86_64_linux:      "cc09d2e2043dee9804784e27d0778b38babc86502513fb3788ef1cf1e76d2628"
+    manifest_sha256 "947935cea3519382e57027168174cd5d7432a88da1055c6a1670d52740660d88"
+    sha256 cellar: :any, arm64_golden_gate: "1347576f10e1d08652016d41e1200fdc90c1ce92ea489822d7281767734eb194"
+    sha256 cellar: :any, arm64_tahoe:       "184170ffa509e39ac9c4ae033e5c3fa561e5e5f18856ef7f1971ba14a9d7b806"
+    sha256 cellar: :any, arm64_sequoia:     "ecc2ed5d6ecd7719f46377511dd5578eaea32206171eb511f705b34bc7f8a742"
+    sha256 cellar: :any, arm64_linux:       "e97b0c5ab617c5bb282675f421799f9f6b870719f11dc2d6668368b5ed09dddc"
+    sha256 cellar: :any, x86_64_linux:      "adf26b6e74810122290e5e51804a7de7b74828c3b58443b3026ad5fe6f21339b"
   end
 
   depends_on "boost" => :build
@@ -28,23 +28,55 @@ class Librime < Formula
   depends_on "yaml-cpp"
 
   resource "lua" do
-    url "https://github.com/hchunhui/librime-lua/archive/40a921789af817afbd8691a2f2a08b63812f1cc0.tar.gz"
-    sha256 "1b44cffcb1770d476089b0aa57a8d564f8bb7f67bfcffd14c17898276de5aee3"
+    url "https://github.com/hchunhui/librime-lua/archive/bebfd62163b108f697b8da9fff39194c5c8892a6.tar.gz"
+    version "bebfd62163b108f697b8da9fff39194c5c8892a6"
+    sha256 "e7f3548ff92a7b4b0effd78899f4b8e38b5561b94343f3a320c73997cdd059b2"
+
+    livecheck do
+      url "https://api.github.com/repos/hchunhui/librime-lua/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
   end
 
   resource "octagram" do
     url "https://github.com/lotem/librime-octagram/archive/57d18b9f58e5284bd891d559f6bdd16cf60341e9.tar.gz"
+    version "57d18b9f58e5284bd891d559f6bdd16cf60341e9"
     sha256 "7b9c77bcf17566b64204791b72cdb1b4471e22efec5eef9b79ca764ab99a1576"
+
+    livecheck do
+      url "https://api.github.com/repos/lotem/librime-octagram/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
   end
 
   resource "predict" do
     url "https://github.com/rime/librime-predict/archive/920bd41ebf6f9bf6855d14fbe80212e54e749791.tar.gz"
+    version "920bd41ebf6f9bf6855d14fbe80212e54e749791"
     sha256 "38b2f32254e1a35ac04dba376bc8999915c8fbdb35be489bffdf09079983400c"
+
+    livecheck do
+      url "https://api.github.com/repos/rime/librime-predict/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
   end
 
   resource "proto" do
     url "https://github.com/lotem/librime-proto/archive/657a923cd4c333e681dc943e6894e6f6d42d25b4.tar.gz"
+    version "657a923cd4c333e681dc943e6894e6f6d42d25b4"
     sha256 "69af91b1941781be6eeceb2dbdc6c0860e279c4cf8ab76509802abbc5c0eb7b3"
+
+    livecheck do
+      url "https://api.github.com/repos/lotem/librime-proto/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
   end
 
   deny_network_access!
