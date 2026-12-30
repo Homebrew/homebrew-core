@@ -6,12 +6,12 @@ class Nvtop < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "a22253772295be67593f5a0825ab19663f3e91ab9313b1cb728939845bce1dec"
-    sha256 cellar: :any, arm64_golden_gate: "7ffd1a85edac4c6bc579428979a1137f2de05ac46e2f8b07bb11f7d97828b0ac"
-    sha256 cellar: :any, arm64_tahoe:       "b4d0debe62742c06fb4db7b5eea7e1051e9664419b0d21cd830c3a7c745fc395"
-    sha256 cellar: :any, arm64_sequoia:     "fc0d35ed5ea95567c77b50c7c551d3301649fbeb7426bb8fc5d02e68627e6f3d"
-    sha256 cellar: :any, arm64_linux:       "03c0da3974bc081907d75f92b490b61287255b710350e0ead11b9b4ccb5d4390"
-    sha256 cellar: :any, x86_64_linux:      "c997a587db2fa6920bb8530dee04104dd8ce8acad86667d3d77bc37870a330f2"
+    manifest_sha256 "0f58bfa95e3424cbbbe6c3f64d98754111adcaf6534593d80bd6279ef1d5f77a"
+    sha256 cellar: :any, arm64_golden_gate: "68c2d71289071010e356b28549522e29a3450b887e77909a1387f7581ddc8cfe"
+    sha256 cellar: :any, arm64_tahoe:       "df6ae68feb405c2be0e67d117b8483be2fab07a718b2e30f3478000f7f8a49b4"
+    sha256 cellar: :any, arm64_sequoia:     "11b62838733ba86c3dd2621e83eb445eb07aa069d7f07d351e2dce5cb6eb10ed"
+    sha256 cellar: :any, arm64_linux:       "a64f06be8083ee6c872aec958da6bb7fce74adbae966af7d8acd11b1d2d8353c"
+    sha256 cellar: :any, x86_64_linux:      "5d5efc5add8fc1901acb8ad97858c17ba1de2f606f689f4670356eca49441ce4"
   end
 
   depends_on "cmake" => :build
