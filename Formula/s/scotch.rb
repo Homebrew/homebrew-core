@@ -12,12 +12,12 @@ class Scotch < Formula
   end
 
   bottle do
-    manifest_sha256 "22907ee08fd25a4dd07bd4b6605edf2a7459993d9b1f26541bf4f837af868b35"
-    sha256 cellar: :any, arm64_golden_gate: "5580ae66da57907858ea5f2682ea2552b218880cfaf3e7a8ad31b7fd3013fa87"
-    sha256 cellar: :any, arm64_tahoe:       "282c686e36b3320a9247fdcce54a03599aff3a1164b2eebae89f825a54bcebd1"
-    sha256 cellar: :any, arm64_sequoia:     "5648b0f4aaefdb81b1661c139489d09452ad65927e4248d5b5b1025df5e441da"
-    sha256 cellar: :any, arm64_linux:       "1d3cf82689aaba48d3cb287e696318015ba4aebda10a330d3ede3992e240bd77"
-    sha256 cellar: :any, x86_64_linux:      "e3c0a680cb5c00cee88d5d9e962423a6bca93fc0b696722cba224c99d4e9c85e"
+    manifest_sha256 "d3f2c5f5329e9d75a59bb913bbde06cbb4a10b8037cc4b467249149469903758"
+    sha256 cellar: :any, arm64_golden_gate: "a0a62fe5be38359e8f05a9892ede5e63496dadd2219c8ce86a01cf3e4f801bb5"
+    sha256 cellar: :any, arm64_tahoe:       "371c6cd222f13f8358d26470ac66394861dad47fcc419fa7edfa4eca5584f11d"
+    sha256 cellar: :any, arm64_sequoia:     "a91798aa3687f0110e53c821b9abea0311c84ccbd52ef10c460868e0ea2108c4"
+    sha256 cellar: :any, arm64_linux:       "7a148e2db2a7f91ed9c10ab8655a288ed1c6997b183b31dd988d103e3b2185b1"
+    sha256 cellar: :any, x86_64_linux:      "e311c6c8dea60fe0097f288f18fe651f9c5239f0a3ee9a39a0ea2bed5a794f17"
   end
 
   depends_on "bison" => :build
