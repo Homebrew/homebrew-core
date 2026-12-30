@@ -1,20 +1,18 @@
 class Hwatch < Formula
   desc "Modern alternative to the watch command"
   homepage "https://github.com/blacknon/hwatch"
-  url "https://github.com/blacknon/hwatch/archive/refs/tags/0.4.2.tar.gz"
-  sha256 "b13a492ac1fded05ee072c904f61f227a1a5119c6767c2dbed03eb2e7c261a1f"
+  url "https://github.com/blacknon/hwatch/archive/refs/tags/0.4.3.tar.gz"
+  sha256 "380b3f7b37a595d553e5cd30846418fe8a098dcdaeecc9b2120afecabe970bd4"
   license "MIT"
   head "https://github.com/blacknon/hwatch.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ebe8ece48da2dcfbf365cc1522ef21a3d4688faea18fd25d09d401d0a164b199"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "462bd37ecf4d6c6ab3d3a1ef0c53a04c0c30aa633032bf42f2d03fe469aaa539"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71dff6498d09e57195888320ddb66176ff6b57f9dde0d174b8cb52998f60bfd9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4de6b83445b84c2267a981d19631fde94aaba0de0db94bc9c23e1682e5c6e02e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "fcf0c8b524fcf6fc356b54237f6597a22c26de26f113c0440cb98e70e0c8255a"
-    sha256 cellar: :any_skip_relocation, sonoma:            "e225e2a5749cd5e10446d95bdde53f4f9d5ede375d00a2abb798e0521dca504e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9a8e899013ab815d0ec3e578a67661f9155e73c5ca2619d1c727f3116180e525"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "89005a5387b3134b32dc3125c3d98c8c43e3c144def53e8b3299b4311b1b509c"
+    manifest_sha256 "faeae26e555f4b41d5abeab0aebdd71ba5d3b15ae66c59dfa801c43451b53ad6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "608e6d8676b433abbb5e3829087988769a986a054a9ba947c6da1d46fd54a9f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2542bdc09da550a34b0a130e9eba6aaa82e1d93b561df02b4bf1cc2bf4aa3506"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "90bb0b98345e22b338792fa752ab26d39584a73fbc6ce935bcbae84e54556321"
+    sha256 cellar: :any,                 arm64_linux:       "13b98444a2664b405969ec19660271a6ba6fd66a35eceec3ec2931c502d7e154"
+    sha256 cellar: :any,                 x86_64_linux:      "6f317312dd7ddcd34b2d34a9178273ecbc0813eaff0257d61c9b036e999e0e80"
   end
 
   depends_on "rust" => :build
