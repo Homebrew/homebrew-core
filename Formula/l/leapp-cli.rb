@@ -1,18 +1,17 @@
 class LeappCli < Formula
   desc "Cloud credentials manager cli"
   homepage "https://www.leapp.cloud/"
-  url "https://registry.npmjs.org/@noovolari/leapp-cli/-/leapp-cli-0.1.65.tgz"
-  sha256 "a770256e2ce62f08c17650a30e785e46f92e7acb03e2bcbdec949054467b711c"
+  url "https://registry.npmjs.org/@noovolari/leapp-cli/-/leapp-cli-0.1.66.tgz"
+  sha256 "d472ce5c04e9362f306fe63bb651512bd080eac200ddb398931da9f01d9a3875"
   license "MPL-2.0"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "de912ea982823d5a85a34710e1ba73274558b3dc0fb4ed76adc4ab011c1a08ae"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ecc6de45eedbb13cdfd6657b15eeeb24ef368d4424c70ee3537d659cdc401c61"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc1e7ec357d22e8c68abcb8f5b2621df647bd6a08e1c4bbc5a728ffee04c0c3b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "94ed65f571e7a93cafbdfd13e3c48a5d2f8124775e4362267391f181099d66f9"
-    sha256 cellar: :any,                 arm64_linux:       "a199c8d0df81843247b1bf519763fdde8c7d061465ba43492ee7271ef75b960d"
-    sha256 cellar: :any,                 x86_64_linux:      "70795892174769c47f4fcf3bb8a44682054f626800df115138492b7c51d12f02"
+    manifest_sha256 "cbe5e0c1a73c52db611f1c2340240dd127d5e0ae4a20db75506ed6d822946cc9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b9827ae0aacea9b9c1887f9e4f438ebed83224eef381e81ef37f0f6ff7bb9d5d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7badcc1c6a06009609a64d82d0f2b7c290910b67b6df05b8bc91ef295bd55d33"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c6bcb715cb65364861deeb9aaa39f4d77339ee26cd4d250ee65c987e524fe492"
+    sha256 cellar: :any,                 arm64_linux:       "9ae38f692c22e70127a0dfc3bd1e4faa65e8816b6f219d2ffc7d3111f6bdd3f5"
+    sha256 cellar: :any,                 x86_64_linux:      "16b33d7958364da4f7b8507a1b67d46af06e043ab974ba802f19edd4bbd04fea"
   end
 
   depends_on "pkgconf" => :build
