@@ -8,12 +8,13 @@ class ConfluenceMarkdownExporter < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "c71de581f2b17fe44b953db0c0fa28076ab5505d469683cd10df75c01358b8cd"
-    sha256 cellar: :any, arm64_golden_gate: "6a62340e51b9bab8b6e6e9d8d014d216ff6e47de773fb22a90ae066f1fe796b8"
-    sha256 cellar: :any, arm64_tahoe:       "53912b5af69e9280ef5e8f26acb140406b43ec9f8008369cb0d6a267a28b08ad"
-    sha256 cellar: :any, arm64_sequoia:     "8027749131e8f3b690a5e9df4aba27945bcef0c8da75bce14d758aabe3cb756d"
-    sha256 cellar: :any, arm64_linux:       "132119106df49aae5ad5120e808976b48f352c8664588bf26b245302c363b71a"
-    sha256 cellar: :any, x86_64_linux:      "a979c3bda1ab1bc3fc13fe2c0352cb4ecb97a88ef5d365b1661fefd34f2e4383"
+    rebuild 1
+    manifest_sha256 "96c8e92db514d6934aa7ecab7e698d2a12e5a3835a96b995cbfc65639823b5e5"
+    sha256 cellar: :any, arm64_golden_gate: "54f24ff87ca043a7891c7c1a7a59fe8763ede0ee35166e71767bd94a7861c64c"
+    sha256 cellar: :any, arm64_tahoe:       "8e82ae60a0a9a884225881de79d10ae4ab255dc4d696c2df1f07ff9303c24b4c"
+    sha256 cellar: :any, arm64_sequoia:     "1f0deb311f1e59edfb76020d759523cf7984aab98b3217811763dc93e229ccda"
+    sha256 cellar: :any, arm64_linux:       "03f0897313ff5f8c9b707cd58ca7be16afe366a11b8047b89ef09584cb7299bf"
+    sha256 cellar: :any, x86_64_linux:      "505617f8ad8ed433c5b96a9bf5b759cba5d445e348de760ddb090ebdba62161c"
   end
 
   depends_on "certifi" => :no_linkage
@@ -180,6 +181,9 @@ class ConfluenceMarkdownExporter < Formula
 
   def install
     virtualenv_install_with_resources
+
+    generate_completions_from_executable(bin/"cme", shell_parameter_format: :typer)
+    generate_completions_from_executable(bin/"confluence-markdown-exporter", shell_parameter_format: :typer)
   end
 
   test do
