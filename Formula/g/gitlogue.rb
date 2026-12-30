@@ -8,12 +8,12 @@ class Gitlogue < Formula
   head "https://github.com/unhappychoice/gitlogue.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3998d4d60b917eeb41f9c843dec95d1bf8498dbeaf9037e816401201107db0f3"
-    sha256 cellar: :any, arm64_golden_gate: "692a588d8605083d3cad577dcc6e83b89fb27ae196456c106bf99fbf24af2e85"
-    sha256 cellar: :any, arm64_tahoe:       "1c9d94b648a8bd4984bd582a307acd341772a9e64d1ef826ff1c2d830068220e"
-    sha256 cellar: :any, arm64_sequoia:     "03fc6f50e4e7374bec95db10e79f42b7e6131fd238899e2322ea45b3597d5c32"
-    sha256 cellar: :any, arm64_linux:       "93b991c8510567f82f7188f589e4dfe9eabbf73cf8216b42497d78f85a63d059"
-    sha256 cellar: :any, x86_64_linux:      "36e03fcce3e1ef9f016787ea20e2ea49ff49e2b7d270455b83c4ee1e1bb3749c"
+    manifest_sha256 "7b69397288eb2037de57afe0f80b80054521da194e18b4d0f92f8a4e34be3470"
+    sha256 cellar: :any, arm64_golden_gate: "03498ebd4592582905a3707d494ece9602cebbae611a9f219da42b277129ecb8"
+    sha256 cellar: :any, arm64_tahoe:       "f0865ba1170aa48640fdd9e1c205d6c7e9ee4e8e561974e6a92f28098254689a"
+    sha256 cellar: :any, arm64_sequoia:     "3759592e95ac2446071f7b27349e441a8ed86a9e48327ea87c5bd08e7af9e832"
+    sha256 cellar: :any, arm64_linux:       "9d7f4fe69978898dd3df44366414217f0b44a359098af1888c33b2c310229fde"
+    sha256 cellar: :any, x86_64_linux:      "20e447e6dd7daef69c5ea6ec4877964016e9a869bc19a44688477f9ed2b691fe"
   end
 
   depends_on "openssl@4" => :build
