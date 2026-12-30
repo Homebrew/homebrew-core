@@ -3,8 +3,8 @@ class GitCola < Formula
 
   desc "Highly caffeinated git GUI"
   homepage "https://git-cola.github.io/"
-  url "https://files.pythonhosted.org/packages/b8/c1/d12324a3c35588aefe82fcf1e77a936ecab8c60c42a31b691be3e432563b/git_cola-4.20.1.tar.gz"
-  sha256 "f221f5d4be5fae19cdf413de502d381ff5ad5cea843bdf20da24ed8bf66296f4"
+  url "https://files.pythonhosted.org/packages/21/75/495aebfc9adb937c29e9f3947491adeac6f50cd98fa647446864b63b34e7/git_cola-4.21.0.tar.gz"
+  sha256 "165ece686af6e223d0902eb4ed97ed56d68d3855039a453d1f57816369de5f45"
   license "GPL-2.0-or-later"
   head "https://github.com/git-cola/git-cola.git", branch: "main"
 
