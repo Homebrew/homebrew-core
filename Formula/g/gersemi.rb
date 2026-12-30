@@ -3,8 +3,8 @@ class Gersemi < Formula
 
   desc "Formatter to make your CMake code the real treasure"
   homepage "https://github.com/BlankSpruce/gersemi"
-  url "https://files.pythonhosted.org/packages/9a/3e/ad6c3149119a30d4b219c8697fd2c237428c7669f6a69a0ed757fae14ad6/gersemi-0.30.1.tar.gz"
-  sha256 "0f9b4b9e68048e94c1f349fdb0fcc7433026b8125a1ad227dacbe1c0fb9951d5"
+  url "https://files.pythonhosted.org/packages/53/a9/da700bc5f9c3fe01c7d10f259642295f79bf208f35fd66f068c30fe38abf/gersemi-0.30.2.tar.gz"
+  sha256 "37a58f677e2dbade11fb8a3bea9c78f30e930b28db03ff93702caed2ded3cb21"
   license "MPL-2.0"
 
   bottle do
