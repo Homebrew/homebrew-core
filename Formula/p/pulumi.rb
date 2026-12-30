@@ -2,20 +2,20 @@ class Pulumi < Formula
   desc "Cloud native development platform"
   homepage "https://www.pulumi.com/"
   url "https://github.com/pulumi/pulumi.git",
-      tag:      "v3.283.0",
-      revision: "7642fa4892ea3fea59d47b1d54c40b87c85d41e2"
+      tag:      "v3.284.0",
+      revision: "e10640860d0d8467493599757fc419ef48b5915a"
   license "Apache-2.0"
   head "https://github.com/pulumi/pulumi.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "1f43719f18fe5382de4d54691a1d789bd8604db00dd0c92e00b8a406e602eb67"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbbf9cd1a5f22bc6b7d181e652f16fe41d841b79ba8461fcffb2fccb744803b6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b6473ec2364f771bf8bf65724491da5cf877a202553da87d63a373426e34a889"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "95bccfa1b79761a1bfb6afc26ebfbd2b8e7f71eb638418217408f1c5b96b09e4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a40637208ee6e897a0ca6eb288a427e8ff7107e6a1b7076fb0b2be55d69f3e40"
-    sha256 cellar: :any,                 x86_64_linux:      "2e176eb5e4b19189b3e9e8b76b72ca10ab74a3e5edbb9818819d9355708abf0b"
+    manifest_sha256 "f42cdb7d116e165264dcfc9ed4023dde5a98fe89c826ebaac4279cfd8a73c69d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "febd956c907e455e2d04bb87d17a31a979d4b303c232cd29a47c33ecd6392129"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5463a28dc2a75ad71c907d7d4fd7447232363bec5ce6cd1d1177a2080c77f285"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "efec8b84fb0477b1c798fc897a2acfec4aa26f08a72513b3adde1d6bfa6a0d9e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0bed78338bcadc3749b29e8c7b7fb71bf8028c29644def09ff5dc54d284e69f7"
+    sha256 cellar: :any,                 x86_64_linux:      "6fefd45755a4d9f94784cb45bba565ce748f6b935879f1d738b61ead980fe1d7"
   end
 
   depends_on "go" => :build
