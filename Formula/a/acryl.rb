@@ -6,12 +6,9 @@ class Acryl < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "59f6a5938686b514f3ca630b99194088a9cf0d706c2caa2caf24e796e0da76a0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "09be6cb8fa653e952d3950625340f152c993f4512d60cec0f11240e84dc10f2c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "09be6cb8fa653e952d3950625340f152c993f4512d60cec0f11240e84dc10f2c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "09be6cb8fa653e952d3950625340f152c993f4512d60cec0f11240e84dc10f2c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a6df0ab4e9a147f441c884cce545d49c13930b2bc72852c809f6a50cee673d9a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a6df0ab4e9a147f441c884cce545d49c13930b2bc72852c809f6a50cee673d9a"
+    rebuild 1
+    manifest_sha256 "ec252989317ba543f1da3f20d44ef1dd2d248a089dc117a574f63b7564f12ca0"
+    sha256 cellar: :any_skip_relocation, all: "4bd82c3397250df5296b637f7b7bd45b21837cd740052bcfe887dfe08df4b7ad"
   end
 
   depends_on "node"
@@ -21,6 +18,9 @@ class Acryl < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Build an `:all` bottle
+    inreplace libexec/"lib/node_modules/acryl/launcher.js", "/opt/homebrew", HOMEBREW_PREFIX
   end
 
   test do
