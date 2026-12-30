@@ -1,13 +1,13 @@
 class Skills < Formula
   desc "Open agent skills ecosystem"
   homepage "https://skills.sh"
-  url "https://registry.npmjs.org/skills/-/skills-1.13.0.tgz"
-  sha256 "3f3c83f724a8fb27df194d8ada9d4ff45126a161356531e4446a17f6eb6364b9"
+  url "https://registry.npmjs.org/skills/-/skills-1.13.1.tgz"
+  sha256 "b18818a543e48f9c6beb51e9417335cbefb2e4ba268bd7ceacf7fe0d3848a554"
   license "MIT"
 
   bottle do
-    manifest_sha256 "3886b2cf55ab66afaa432edcc82dbff751ec5d49d35e65566a5921853b158ad0"
-    sha256 cellar: :any_skip_relocation, all: "376eb56781fe0d3fb7d8a15b66def95a7eba0ee4cd3beff56a34553e67ab3117"
+    manifest_sha256 "04ed380350f07ef4a49fd82f238b2ea24a9411599f5295872438b6adad71d7dd"
+    sha256 cellar: :any_skip_relocation, all: "16e0dbd57c4bd64b71379b01ad9f623cec79192d731de47ea92971a03508469d"
   end
 
   depends_on "node"
