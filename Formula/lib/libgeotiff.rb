@@ -1,19 +1,10 @@
 class Libgeotiff < Formula
   desc "Library and tools for dealing with GeoTIFF"
   homepage "https://github.com/OSGeo/libgeotiff"
+  url "https://github.com/OSGeo/libgeotiff/releases/download/1.7.5/libgeotiff-1.7.5.tar.gz"
+  sha256 "8307854bb4fe49ae40889229e4648552385b027779d904a0bf9957ba562185ec"
   license "MIT"
-
   compatibility_version 1
-
-  stable do
-    url "https://github.com/OSGeo/libgeotiff/releases/download/1.7.4/libgeotiff-1.7.4.tar.gz"
-    sha256 "c598d04fdf2ba25c4352844dafa81dde3f7fd968daa7ad131228cd91e9d3dc47"
-
-    # Fix -flat_namespace being used on Big Sur and later.
-    patch do
-      file "Patches/libtool/configure-big_sur.diff"
-    end
-  end
 
   livecheck do
     url :stable
