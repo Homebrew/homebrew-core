@@ -50,6 +50,8 @@ class Chisel < Formula
   end
 
   test do
+    system "/usr/bin/codesign", "--verify", lib/"Chisel.framework"
+
     ENV["PYTHONPATH"] = Utils.safe_popen_read("/usr/bin/lldb", "--python-path").chomp
     # This *must* be `/usr/bin/python3`. `fbchisellldb.py` does `import lldb`,
     # which will segfault if imported with a Python that does not match `/usr/bin/lldb`.
