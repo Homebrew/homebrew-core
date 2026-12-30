@@ -6,13 +6,12 @@ class RushParallel < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "60e809306e64c5236cfec5135dd91c90d1f93aa921b7550fe2822cef8d8d2145"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ef36a242003edda3c94f614eb5a099d9b0ee4f1f3d89f419256c1c6ca7d8db8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "179ebdefcf1e5ad4cd8ef8eee61bd13aa889adc9e72d124b1807e01f78f5e6ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb5756c2392cea2b8dcbda597c8d6e397138b71d653888b81d382e5483e99bcf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d6cca3d32cfa82089dfb94dcff71f5230655be217979f00135e086d1e3992f2c"
-    sha256 cellar: :any,                 x86_64_linux:      "68b09cb6deebe4ba8d3a5bd348a06d84115b300f823ae5ba3a8cda0c9f39be6c"
+    manifest_sha256 "3b2daf3a39ea420f85ab7c9d44842cd07d749e41c48de2a44f542941b65cb3a4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dd4537ea6dfd49cb5943c817d728d15630556caef6e217860701356e562340e5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a93e3e7426d00a1c79b8ced53251cdedd138b4df1f0c2dac10b34568f4745cb2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f872336b9b93cea782e3da5a835d107a10612d53b0e425bb627c99a0666e64d0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "342215c7b9fca07c5a95f7f953c1fecdaa14f5798e0860fb054c043c5206a543"
+    sha256 cellar: :any,                 x86_64_linux:      "d778f8078417633acb2cb683225e8ad81d1549868c59023233a087ea7b440d70"
   end
 
   depends_on "go" => :build
