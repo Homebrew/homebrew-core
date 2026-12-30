@@ -1,8 +1,8 @@
 class Hebcal < Formula
   desc "Perpetual Jewish calendar for the command-line"
   homepage "https://hebcal.github.io/"
-  url "https://github.com/hebcal/hebcal/archive/refs/tags/v5.20.1.tar.gz"
-  sha256 "b2d0f232be50e7b71e7ef8114ce95f6f1ffafd39faa0971846421312e7c92573"
+  url "https://github.com/hebcal/hebcal/archive/refs/tags/v5.20.2.tar.gz"
+  sha256 "2b5751bf70f61a99c5c0c7cf45dc07347b4f32c30098cea940979a22a3abbeef"
   license "GPL-2.0-or-later"
   head "https://github.com/hebcal/hebcal.git", branch: "main"
 
@@ -16,13 +16,6 @@ class Hebcal < Formula
   end
 
   depends_on "go" => :build
-
-  # Add missing vendored file, remove in next release
-  patch do
-    url "https://github.com/hebcal/hebcal/commit/d7e9a1e1061f09b742c4e63436f1382589c530e7.patch?full_index=1"
-    sha256 "28ff881224ae77e5ff1f9d83d525c4a50b739aa4033bc4b73b23389a300d0a74"
-    type :backport
-  end
 
   deny_network_access!
 
