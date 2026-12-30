@@ -1,8 +1,8 @@
 class Code2prompt < Formula
   desc "CLI tool to convert your codebase into a single LLM prompt"
   homepage "https://code2prompt.dev/"
-  url "https://static.crates.io/crates/code2prompt/code2prompt-4.4.0.crate"
-  sha256 "b0dbadfe844ad3b9e27958f67d295edb9763a1fe9e5856cd9371ed5df8623076"
+  url "https://static.crates.io/crates/code2prompt/code2prompt-5.0.0.crate"
+  sha256 "3de17eb5193008155fde1b67c0790d212c75067cf521393a9ff840ab6e5d331b"
   license "MIT"
   head "https://github.com/mufeedvh/code2prompt.git", branch: "main"
 
