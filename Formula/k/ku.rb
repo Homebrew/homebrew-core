@@ -1,8 +1,8 @@
 class Ku < Formula
   desc "Keyboard-driven Kubernetes terminal interface"
   homepage "https://github.com/bjarneo/ku"
-  url "https://github.com/bjarneo/ku/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "8ee6560203f5a2aebea6cd22b1349ac22745899cd37dbe76ddc611c4ecb1c075"
+  url "https://github.com/bjarneo/ku/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "fab9e53c186b7fb7c0623bcc37395113ec1226040b9a2282c6bf6d4ad578551b"
   license "MIT"
   head "https://github.com/bjarneo/ku.git", branch: "main"
 
