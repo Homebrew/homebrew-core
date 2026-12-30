@@ -5,6 +5,11 @@ class Sculta < Formula
   sha256 "5a4a1e26ab1d940b0669640267af9a309e609f224088186809f4f267afc90206"
   license "MIT"
 
+  bottle do
+    manifest_sha256 "cdbaa8e86798be66fc5a8bc8260bc2583216f0030489ccad2dcd417e634a7a43"
+    sha256 cellar: :any_skip_relocation, all: "dd57d3ff1c688df1a57063996b2a0c1f0aa599968b152a0128011a3420f71724"
+  end
+
   depends_on "node"
 
   deny_network_access!
