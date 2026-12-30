@@ -1,8 +1,8 @@
 class Hwatch < Formula
   desc "Modern alternative to the watch command"
   homepage "https://github.com/blacknon/hwatch"
-  url "https://github.com/blacknon/hwatch/archive/refs/tags/0.4.2.tar.gz"
-  sha256 "b13a492ac1fded05ee072c904f61f227a1a5119c6767c2dbed03eb2e7c261a1f"
+  url "https://github.com/blacknon/hwatch/archive/refs/tags/0.4.3.tar.gz"
+  sha256 "380b3f7b37a595d553e5cd30846418fe8a098dcdaeecc9b2120afecabe970bd4"
   license "MIT"
   head "https://github.com/blacknon/hwatch.git", branch: "master"
 
