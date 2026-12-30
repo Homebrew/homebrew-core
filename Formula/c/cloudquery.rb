@@ -1,8 +1,8 @@
 class Cloudquery < Formula
   desc "Data movement tool to sync data from any source to any destination"
   homepage "https://www.cloudquery.io"
-  url "https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.52.1.tar.gz"
-  sha256 "13fc1c37a0c7483ee15390c704377a05d0bcf9f7719586be599f741c00d71dc8"
+  url "https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.52.2.tar.gz"
+  sha256 "ec33771321ab609d5150a111ab2b8935f20b283988d592ee8831563f6d50a468"
   license "MPL-2.0"
   head "https://github.com/cloudquery/cloudquery.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Cloudquery < Formula
   end
 
   bottle do
-    manifest_sha256 "cd5ad00d94dd89afd3620ce7a176277d7185b9e44b39e4e9eb3956a34c3c1898"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1d4233e8132d8834d47dbb1e37fe92ae9bcfcf503cf650ff9f9bb15e1efbea4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c1d4233e8132d8834d47dbb1e37fe92ae9bcfcf503cf650ff9f9bb15e1efbea4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c1d4233e8132d8834d47dbb1e37fe92ae9bcfcf503cf650ff9f9bb15e1efbea4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f94dca7ae637a6ee2e6c59aabdd3e2d9700f08302177c45897d86bb27793cdf"
-    sha256 cellar: :any,                 x86_64_linux:      "80e22e07a2c2647cb946f825a0ad7247b08075a6f750f398ed932a75936fc030"
+    manifest_sha256 "51e3324f62bee9ae27edc73e89bfd913b08f56deb2ba02b37ac4a8fe53a3453c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4761eb28a2d6bbedc85a71d8f7bcc74c3fbfb6c4a729eb8fc2347d18267408e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4761eb28a2d6bbedc85a71d8f7bcc74c3fbfb6c4a729eb8fc2347d18267408e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4761eb28a2d6bbedc85a71d8f7bcc74c3fbfb6c4a729eb8fc2347d18267408e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9a2b940c58bf9d9525e931d2572060a684c600d567754e9adacd9aceb5255bc1"
+    sha256 cellar: :any,                 x86_64_linux:      "26583291c17c2c1ee5c32715b3aa34f21af8019a7ebbcef04576e1d8a1489395"
   end
 
   depends_on "go" => :build
