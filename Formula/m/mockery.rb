@@ -15,12 +15,12 @@ class Mockery < Formula
   end
 
   bottle do
-    manifest_sha256 "3db3516b03bb81a1b260762aabaed1bc059930bb135a0ddd448b7d072efacbbf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "566e8a24e0e7eff784bb6b17ff5b64c904ad298702e991cb13f54c3c5609b2b7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "566e8a24e0e7eff784bb6b17ff5b64c904ad298702e991cb13f54c3c5609b2b7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "566e8a24e0e7eff784bb6b17ff5b64c904ad298702e991cb13f54c3c5609b2b7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "516a8cc9fc06d7f55430ad40c6b5efc87ff7e4f4e45fc31733098885605dad32"
-    sha256 cellar: :any,                 x86_64_linux:      "0f188cb1646cb7f58e4e154091e7f809b3ebf00fab370bba9d2bb5e0c14abf31"
+    manifest_sha256 "2f253586b10e29490018fb151466cefbc3280352a5b3a4c0459f1168b171c45b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7dcdfaba291aaa8744bb7348bdc6542c14ca9d5be40be7564496d00997af4d58"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7dcdfaba291aaa8744bb7348bdc6542c14ca9d5be40be7564496d00997af4d58"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7dcdfaba291aaa8744bb7348bdc6542c14ca9d5be40be7564496d00997af4d58"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9c2dfedb1fd3e63e0b0e2a7b47c66d967c1c86dc7fb5e7e9432cced6bd38e7d0"
+    sha256 cellar: :any,                 x86_64_linux:      "f167b795dad3a278defa73cddc554b350246f4f57086bdd90935bd81bac1f34e"
   end
 
   depends_on "go" => :build
