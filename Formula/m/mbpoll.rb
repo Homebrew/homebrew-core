@@ -1,8 +1,8 @@
 class Mbpoll < Formula
   desc "Command-line utility to communicate with ModBus slave (RTU or TCP)"
   homepage "https://epsilonrt.fr"
-  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.6.tar.gz"
-  sha256 "ee2565a7036eff3f18bf69a5494548e6f1c98aff5811965487c6985009e8f61d"
+  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.7.tar.gz"
+  sha256 "772d8c4017ba783707cd3bf4eaf12b6442f71f7c7931a528393ffcdccba1243e"
   license "GPL-3.0-only"
   head "https://github.com/epsilonrt/mbpoll.git", branch: "master"
 
@@ -28,9 +28,7 @@ class Mbpoll < Formula
   end
 
   test do
-    # NOTE: using "1.0-0" and not "1.5.2"
-    # upstream fix pr: https://github.com/epsilonrt/mbpoll/pull/58
-    assert_match "1.0-0", shell_output("#{bin}/mbpoll -V")
+    assert_match version.to_s, shell_output("#{bin}/mbpoll -V").tr("-", ".")
 
     assert_match "Connection failed", shell_output("#{bin}/mbpoll -1 -o 0.01 -q -m tcp invalid.host 2>&1", 1)
   end
