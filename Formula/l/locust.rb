@@ -3,17 +3,17 @@ class Locust < Formula
 
   desc "Scalable user load testing tool written in Python"
   homepage "https://locust.io/"
-  url "https://files.pythonhosted.org/packages/93/af/f17cd418481f03a617a3291d0d0b8648fb6598fa90fa0b79439495e963e5/locust-2.48.0.tar.gz"
-  sha256 "04e97a9c691834c5203c12e9f3c6e91a1b64cd073809b7f238eace3bdd317ce2"
+  url "https://files.pythonhosted.org/packages/3b/2c/76393dbef8f01fe19c39f5f8b0c9505a76f46b81cf79510dfb2d5797a5c0/locust-2.49.0.tar.gz"
+  sha256 "5dc0d86902126346663a917798c54534b732700cc1b075a3b17f03bfd2ee1f9a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "b8ae6be908e0d06f7e1fbe205060a9428c9218b16ca27a78702b3bffa11d0d13"
-    sha256 cellar: :any, arm64_golden_gate: "8700a5fa816b86f376d9008151aadd19a217a98c3c92fab4930157809d8cacc4"
-    sha256 cellar: :any, arm64_tahoe:       "5a975d81e89fb3254d46406ee2c6bb7c89b15b137c4e59bb9e66a9ef29549137"
-    sha256 cellar: :any, arm64_sequoia:     "7d53567ee9e9380c177ce763141795b07bfa5412184882e3dd235ac6b5e828de"
-    sha256 cellar: :any, arm64_linux:       "8754d6bbdb7ea4563b8da74e02e797eb2eb55ee37b0cddee9351e459837309ee"
-    sha256 cellar: :any, x86_64_linux:      "b38b80221496cab8ee9d0d8bcbcb1cc015a5219e2542c9915f966f54281ee6ff"
+    manifest_sha256 "348059a5a025d383eb11fde3fee2009220a4aa1ab32c5739a36b64f7dd1ac87f"
+    sha256 cellar: :any, arm64_golden_gate: "85fc493cc674fc2b1c980f7930e8a07b16de0643a3003cbb8228e81539a7885b"
+    sha256 cellar: :any, arm64_tahoe:       "0460a34d9ce1f70861cbf0bd6ddb6a5d9d6d62a8bf54bb64dbb2189d44f19712"
+    sha256 cellar: :any, arm64_sequoia:     "79b66eb34eba391843e2855d60b4a2ec2ef2009a9877db5ceddc056fe37bd7b5"
+    sha256 cellar: :any, arm64_linux:       "b3de89e8213bc0098813d23dfd6fd5ece5b3db80830b6542576453cdded57ac7"
+    sha256 cellar: :any, x86_64_linux:      "e7d1851a6da746e3e2fb1b666c2507916ab3cf1da10b6940209e6085eee7d87d"
   end
 
   depends_on "cmake" => :build # for pyzmq
@@ -61,8 +61,8 @@ class Locust < Formula
   end
 
   resource "flask-cors" do
-    url "https://files.pythonhosted.org/packages/47/03/4e464a50860f9adf08b5c1d3479cb8ea1f12af2aa69535c7042c6e628135/flask_cors-6.0.5.tar.gz"
-    sha256 "30c5031552cd59f620ac0c8211dac45b345d3b2df310e7721879e4f46ef9c601"
+    url "https://files.pythonhosted.org/packages/86/9c/1dc3b4b6735788f5b43c968f9238c8c6808e8068a6c2e3a4f86befe8708f/flask_cors-6.1.0.tar.gz"
+    sha256 "ee82b4c1578274ab82f63c26dbf0235165514128f8a61bd4da79ecf79c618e06"
   end
 
   resource "flask-login" do
@@ -76,8 +76,8 @@ class Locust < Formula
   end
 
   resource "geventhttpclient" do
-    url "https://files.pythonhosted.org/packages/d6/8d/dfcda61e254e27c0a94bb85e3769457fc0c267fa3a53996411ef5cfc3b33/geventhttpclient-2.6.2.tar.gz"
-    sha256 "f5692e990ca5e0596e8808aec1ae3b27ed758bfda509355a851968052658e1e6"
+    url "https://files.pythonhosted.org/packages/f8/f5/b351cf91e145b0945464da08faedb567b75dd1b1f358776ddcfcf27799f8/geventhttpclient-2.7.1.tar.gz"
+    sha256 "6bdaf64662ec32fe687e4c427214b9bb2d705858e9aa148559c1044650983844"
   end
 
   resource "greenlet" do
@@ -91,8 +91,8 @@ class Locust < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "iniconfig" do
@@ -136,8 +136,8 @@ class Locust < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pytest" do
@@ -146,13 +146,13 @@ class Locust < Formula
   end
 
   resource "python-engineio" do
-    url "https://files.pythonhosted.org/packages/dd/91/b565807fa922620ed575b412bf978d032e4c5d79558b400fdbfe1008c95a/python_engineio-4.15.1.tar.gz"
-    sha256 "1a412e798a90c64fabe7b20798939ae6d4a03f34da8a33d5a21a25a8bbbc3612"
+    url "https://files.pythonhosted.org/packages/df/8d/9c6494b50d5e8c0175fd48739919caa59b59aefe767626756efa1085b67c/python_engineio-4.16.1.tar.gz"
+    sha256 "e660612f445d0a7dc379f7191c010ba0e8eba0536d6cd5f062b71a0471b3f0de"
   end
 
   resource "python-socketio" do
-    url "https://files.pythonhosted.org/packages/71/b9/4ab083267c1f8ece9a9e019808412af7c7a03321411a1263cd863321baa2/python_socketio-5.18.1.tar.gz"
-    sha256 "07ab0e7c94a52833a67af1dc05958ad6fb0de69adc87de9198a61b22588c40d4"
+    url "https://files.pythonhosted.org/packages/76/32/d21f690e28c97805b2aff6696793487640b63d20170b927558cf8908dc08/python_socketio-5.20.0.tar.gz"
+    sha256 "095733dc7d6812ca26befdcaba3972c54c882675fd2bfc428cc6e66bbbe38194"
   end
 
   resource "pyzmq" do
@@ -166,13 +166,13 @@ class Locust < Formula
   end
 
   resource "simple-websocket" do
-    url "https://files.pythonhosted.org/packages/b0/d4/bfa032f961103eba93de583b161f0e6a5b63cebb8f2c7d0c6e6efe1e3d2e/simple_websocket-1.1.0.tar.gz"
-    sha256 "7939234e7aa067c534abdab3a9ed933ec9ce4691b0713c78acb195560aa52ae4"
+    url "https://files.pythonhosted.org/packages/af/df/76433782c3a01353f80d834a45b403d63cffdcaf6330636099b4e32a6c99/simple_websocket-1.3.1.tar.gz"
+    sha256 "2677e5cb6046e77772aa4b286a6fafb05cadbcf62f260b9115d62990ee866682"
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "websocket-client" do
