@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.57.05.tar.gz"
-  sha256 "ea9e1ad1972bd89d1cf6e6437e7f000b1e71c3a53a498a9e24a362a7d28385db"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.57.06.tar.gz"
+  sha256 "085a155ee8c45192bd183ff5c64beb4d165591722466950a52d8c52a301fcbb8"
   license "Apache-2.0"
 
   livecheck do
@@ -66,8 +66,8 @@ class Gam < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/95/a2/adc9a21c8f6de30a0851a76d169b1a46e0abf98decb4866fb23a8a742fd1/filelock-4.5.3.tar.gz"
-    sha256 "d61a1ef06e7eb38e07eff592fc365bbb57e1811fc3f916cd571518a1f2743f60"
+    url "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz"
+    sha256 "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
   end
 
   resource "google-api-core" do
@@ -81,8 +81,8 @@ class Gam < Formula
   end
 
   resource "google-auth" do
-    url "https://files.pythonhosted.org/packages/46/31/daba05bec1f2de2961d2e6d8450c403366f2db802c061e8bcff7abdf25a1/google_auth-2.63.5.tar.gz"
-    sha256 "bfe8f0e09f8e58e8e4c84cb05852a6ec7cfc41f843700b5ff79f3fd77e06914f"
+    url "https://files.pythonhosted.org/packages/2b/68/436cd7aa8693c7847ed6a1ba005646d515f0d953952a1a452e5d5c40b6b0/google_auth-2.63.6.tar.gz"
+    sha256 "726e51026e783101621746efabc8331ab2bf5551dd752e18f9f3af5f7e1a694f"
   end
 
   resource "google-auth-httplib2" do
@@ -166,8 +166,8 @@ class Gam < Formula
   end
 
   resource "modern-httplib2" do
-    url "https://files.pythonhosted.org/packages/76/69/d5b7ef0c721b33700ea39eed641ea9355e6a50f9d3560806672ff3dc64a8/modern_httplib2-1.32.1.post3.tar.gz"
-    sha256 "e198eb360ced700948fd9fdccdf0da8f1c5849fb14410669aad2beb72ae76796"
+    url "https://files.pythonhosted.org/packages/0c/5c/5985f676950c536677db2c1b9c306aee936b5cced95ae07d240d8c584a28/modern_httplib2-1.32.1.post4.tar.gz"
+    sha256 "a9658f964985c9b704b1c90fe3237a4f8e6e63e2838b567e45e22e77e8bb7644"
   end
 
   resource "more-itertools" do
