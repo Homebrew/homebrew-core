@@ -8,12 +8,12 @@ class Prr < Formula
   head "https://github.com/danobi/prr.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2df38e8935fd4a9e163d61d3275128582101c92ee2c8107686fbb5373f940864"
-    sha256 cellar: :any, arm64_golden_gate: "24efacbb035270ba41aefb9298868d351f09c11589f430527c5b21e5258e3a36"
-    sha256 cellar: :any, arm64_tahoe:       "f1d54ebcee2b12a89ebdcdcab4f3a9a1a0ae1f215e1b51185164572c7570886a"
-    sha256 cellar: :any, arm64_sequoia:     "53b7727e39b3fbec7ef98c7297990de92cd34f6ca2f25d63a4b8c475fdcc0fa4"
-    sha256 cellar: :any, arm64_linux:       "493458c91ad74ad40dd7a5644c72fa6e084ee24fd94a8d1fa64b0534522c4d54"
-    sha256 cellar: :any, x86_64_linux:      "48c6aa69c09011532fbd22b4030e94a2007f5ed3108ab6b1292a5759d1f7b264"
+    manifest_sha256 "2f8441fd95980695988291c26cc9e09514b8bdce364ab02b5fa2d72ea7e3d2ef"
+    sha256 cellar: :any, arm64_golden_gate: "33ebaf474fbe15fe58f212ebfd665143b1e9f0e0206fa163f94d2d034332944a"
+    sha256 cellar: :any, arm64_tahoe:       "f617a5b2c66edeb0ec30113b37daa15bb9e958c02e572375d6f9063aaa8184bf"
+    sha256 cellar: :any, arm64_sequoia:     "d9a77cb08161e0d7edfb917eca8f5f45c1d73915eb70e0155962d8994187480d"
+    sha256 cellar: :any, arm64_linux:       "5d3e98070a4c95652ee2f3737ad9acc12bb23f654d226e8f8ac90a6cf2f83051"
+    sha256 cellar: :any, x86_64_linux:      "74c0a196759ef98a3f8c0d540c8f91dfb276a2675f103d560fd64ed8b07419c0"
   end
 
   depends_on "pkgconf" => :build
