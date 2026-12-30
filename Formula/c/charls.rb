@@ -1,8 +1,8 @@
 class Charls < Formula
   desc "C++ JPEG-LS library implementation"
   homepage "https://github.com/team-charls/charls"
-  url "https://github.com/team-charls/charls/archive/refs/tags/2.4.6.tar.gz"
-  sha256 "f82844f82d533e555791c703033a27386224b6a515fda720deb7b3dc3d7738ad"
+  url "https://github.com/team-charls/charls/archive/refs/tags/2.4.7.tar.gz"
+  sha256 "0906f59fef01efadb1dcb6d0bcbca0a6a747e27674df6adb24190065f8b36b6a"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/team-charls/charls.git", branch: "main"
