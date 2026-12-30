@@ -1,9 +1,9 @@
 class Parallel < Formula
   desc "Shell command parallelization utility"
   homepage "https://savannah.gnu.org/projects/parallel/"
-  url "https://ftpmirror.gnu.org/parallel/parallel-20261122.tar.bz2"
-  mirror "https://ftp.gnu.org/gnu/parallel/parallel-20261122.tar.bz2"
-  sha256 "95d3f68a482561c68fbc1a136b7e10098b7068493451b53380b322388403aa6f"
+  url "https://ftpmirror.gnu.org/parallel/parallel-20261222.tar.bz2"
+  mirror "https://ftp.gnu.org/gnu/parallel/parallel-20261222.tar.bz2"
+  sha256 "12fff24f1e78d0d7c8ae68897905162226098723c0e5e58faacbec060ea84d7f"
   license "GPL-3.0-or-later"
   version_scheme 1
   head "https://git.savannah.gnu.org/git/parallel.git", branch: "master"
@@ -14,8 +14,8 @@ class Parallel < Formula
   end
 
   bottle do
-    manifest_sha256 "da25f3081d779c4dcee54ca1dfb768dd940a0b6804169d030d6789071d142b1d"
-    sha256 cellar: :any_skip_relocation, all: "225c44427b24ac8ae6d3b6f2964fa5f84e277a3b7fd868a0024b8f9a28388ec5"
+    manifest_sha256 "bc30afa6f738e1f2f8ea762185d322a987316c08c8fbe3d811e751f77b24147c"
+    sha256 cellar: :any_skip_relocation, all: "53fe17d8c1df47f6e1c1e193b65d59135a340dda80c9b105b585630a1b79957f"
   end
 
   conflicts_with "moreutils", because: "both install a `parallel` executable"
