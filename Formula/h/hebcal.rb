@@ -7,12 +7,12 @@ class Hebcal < Formula
   head "https://github.com/hebcal/hebcal.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d98d1786e81aa338618e9e6ad678335252f1000cfa2ceaa94af5ba2190fa7d58"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ef40d0577ff2b413d3fc6b5255bb829d03ebc43ebae86e5bc16c8b31f049957"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ef40d0577ff2b413d3fc6b5255bb829d03ebc43ebae86e5bc16c8b31f049957"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8ef40d0577ff2b413d3fc6b5255bb829d03ebc43ebae86e5bc16c8b31f049957"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9c6a69f51f403b6a499d003e876754d1a54bc147b13e48b141cfe0a5db06f1ba"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d09a9b057174fe0091d05bb8ab535de5550349ceef5aa000670784d4248b0ff4"
+    manifest_sha256 "b2395608391adc00c4e1c63fee4ed02cd807f2bc636dd7b10381eba881a1d338"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "50685b14c58717947b208e0b7a09973b71da42065b920f6346552b8be70de267"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50685b14c58717947b208e0b7a09973b71da42065b920f6346552b8be70de267"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50685b14c58717947b208e0b7a09973b71da42065b920f6346552b8be70de267"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "25cb4ecea5da4f70786140867dfc79c4cee2ce10b7d195a87f86c8ecee96b7e0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e0e4a43b83ae752e3ff4ba40687f63a8e6bc54f7c531a1695a48689773f0fe90"
   end
 
   depends_on "go" => :build
