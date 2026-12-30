@@ -1,17 +1,17 @@
 class Basti < Formula
   desc "Securely connect to RDS, Elasticache, and other AWS resources in VPCs"
   homepage "https://www.basti.app"
-  url "https://registry.npmjs.org/basti/-/basti-1.8.1.tgz"
-  sha256 "cfcda8ebe4f095a5b891a471174787d7ea07c5ea6c06fdd02e44803d42d5e358"
+  url "https://registry.npmjs.org/basti/-/basti-1.8.2.tgz"
+  sha256 "029b6f0ec91e10f121582061ded0c836174520b10ead0e30a9555dfa0f03655c"
   license "MIT"
 
   bottle do
-    manifest_sha256 "484e340f823a69f2e642b1e9fc78394cf552adf1c4da7407ce972259875ca898"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59fc015b7eddf0fbbee6f2958303dc5783db3b5a08e34bda33f561e3300eb4c8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "59fc015b7eddf0fbbee6f2958303dc5783db3b5a08e34bda33f561e3300eb4c8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "59fc015b7eddf0fbbee6f2958303dc5783db3b5a08e34bda33f561e3300eb4c8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f8a98b169a32f582d666126efc0407ab6e30acb567cd8343ec2ebae8bd755c8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e510536da45e982b9387c062e5a18a1e2db89ac8c0f93145ceed8907e2ec2a8f"
+    manifest_sha256 "ade6870210f663ab577012c992741df1285de77a522e477f266d41bba486086c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53d6027469728be49c4321cee4ad1f900bcfcdf0fa4202ebad0a6b5dc1466aeb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53d6027469728be49c4321cee4ad1f900bcfcdf0fa4202ebad0a6b5dc1466aeb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53d6027469728be49c4321cee4ad1f900bcfcdf0fa4202ebad0a6b5dc1466aeb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b0ccff4374ec10ed7fd4eef34b09c3eb480d113b87dbc0a346f85ae70b096932"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c73e76c6d7a0fd237a6028c8657e6adcc21dfb6bf26adec91a4cb0b0bcf90398"
   end
 
   depends_on "node"
