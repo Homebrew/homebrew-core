@@ -64,9 +64,9 @@ class Qmmp < Formula
 
   on_linux do
     depends_on "alsa-lib"
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "libxcb"
-    depends_on "mesa"
     depends_on "pipewire"
   end
 
