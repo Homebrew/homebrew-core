@@ -7,12 +7,12 @@ class Doggo < Formula
   head "https://github.com/mr-karan/doggo.git", branch: "main"
 
   bottle do
-    manifest_sha256 "13a9d734b2718b9cf3c59522f644bc91065f25adc94fb7b1754a7e099d236760"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "387c8f4239e97341180dd31a8733ce9a498da487afef45873a41a469876c28f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "387c8f4239e97341180dd31a8733ce9a498da487afef45873a41a469876c28f5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "387c8f4239e97341180dd31a8733ce9a498da487afef45873a41a469876c28f5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5d1c5b0fbcb1fc13b02db2b23798862e3e8858bf6eb89ab3baf26243a40107f7"
-    sha256 cellar: :any,                 x86_64_linux:      "0381d0b0f9b10fd2534008241a1787b8ee192af5e89efe2f7b1b66fe7ea3e22b"
+    manifest_sha256 "72e4814c2cf8f4c20322931bb45ca03f0870d6e3da99c10673b952956fdc6bc1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89a4215df988b3ec0b73133b00220792751d971c48976ab2251c3f98a9672dfc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "89a4215df988b3ec0b73133b00220792751d971c48976ab2251c3f98a9672dfc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "89a4215df988b3ec0b73133b00220792751d971c48976ab2251c3f98a9672dfc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e50d4d45e9da4a559a0efc8336e24511b5082c2f45fc0bc412dc28d94ddfb27"
+    sha256 cellar: :any,                 x86_64_linux:      "7cc45e18accaec12f5822d3c3cbced7588a2e9ab3ed8639b1c22c3ee4df23409"
   end
 
   depends_on "go" => :build
