@@ -8,12 +8,12 @@ class Projectable < Formula
   head "https://github.com/dzfrias/projectable.git", branch: "main"
 
   bottle do
-    manifest_sha256 "116766106b2336ca92d5c280eb05e7fbd1db4d0a3135b6a31a6a1803fab21c6d"
-    sha256 cellar: :any, arm64_golden_gate: "aaf45d45edce5efdc573b17493aae3943ab8e8a959c081e27b21c847a42110de"
-    sha256 cellar: :any, arm64_tahoe:       "1fc0fd148e1805b5db5e69d6cf9757665e78b7578ee06683e3ab6386a4bfef03"
-    sha256 cellar: :any, arm64_sequoia:     "f211a3a7a50e3ffcb895616a213093f1855dcaa14fc7f42ce2ebc3fa055bd0cf"
-    sha256 cellar: :any, arm64_linux:       "68d9c1a9cc62a5e936d1c50ec461f8d8b00472d8617696d0461a77de4e81cff7"
-    sha256 cellar: :any, x86_64_linux:      "3cc373c1a6ac9ba3bcd3c4fdb61a3771817f9b16ec52b3f3e5265c25e2906834"
+    manifest_sha256 "3425632e426a7a53c8a61d105b05cc274d7e1e2c2209b47f91ab4c0841ac118b"
+    sha256 cellar: :any, arm64_golden_gate: "9908bba9d9fbb950770da0be6feb8730379ec12b8ac720b874728e189d5347ad"
+    sha256 cellar: :any, arm64_tahoe:       "9d734b2dc056bd5ea9494558cb233c6803778809911c7a3bdbdf3d625135d3e8"
+    sha256 cellar: :any, arm64_sequoia:     "ce18ceb088be65ea6f06b19cd7bcc3ef5b1f8cbafdcec587f188556bfafc0828"
+    sha256 cellar: :any, arm64_linux:       "27f846646154b1849736159df34983ca65b96d08f0a028bdc65f8e6f12bdccf0"
+    sha256 cellar: :any, x86_64_linux:      "e1985e0f80f8649186099cf80b5b494c43a387d087f37dceb2caf0366445d4ba"
   end
 
   depends_on "openssl@4" => :build
