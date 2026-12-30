@@ -7,12 +7,12 @@ class Mbpoll < Formula
   head "https://github.com/epsilonrt/mbpoll.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f0a0032b99ba2873c6c3d3d622a66c3b0a6235575dece549f4974bdfb55926a0"
-    sha256 cellar: :any, arm64_golden_gate: "cceb7e5e50061565ff1cd2815959fcc3adcc7a424cd489ced9bbdd64270cd1cb"
-    sha256 cellar: :any, arm64_tahoe:       "a4fd859e717503a75270bdf9fe6993dcaa30be1f3d98acf895b45f980d47421e"
-    sha256 cellar: :any, arm64_sequoia:     "97e0c8427ed0d21843dff7b29bd07c6e6bce508e9433ca922c60bcffc49a6271"
-    sha256 cellar: :any, arm64_linux:       "d252543b01f72123585ac21044876e0add1511635aba9b2d614fec53dd8e5381"
-    sha256 cellar: :any, x86_64_linux:      "e61766b90417b31ad3b9eac1d4d056294938e7d6dc4b286c55540d8247b70aaf"
+    manifest_sha256 "b83e8c0a81f6ddfe7abfe6800e4351fa938c8b60bf886273a0bf41ae84c62f34"
+    sha256 cellar: :any, arm64_golden_gate: "c39db4cd0d13ce9415081af70ea240cde7109fa4d73376a285d25c5549ad89eb"
+    sha256 cellar: :any, arm64_tahoe:       "7e4ad894b3123c019466c0ac4e8674af22312fe873d409aead9fbc7ec0b5c8e7"
+    sha256 cellar: :any, arm64_sequoia:     "59495924e80a1fddf530355110dde037496d1bab51c3614eddcf2fd4d3b0a0b8"
+    sha256 cellar: :any, arm64_linux:       "afa761ab4b1db7be9407cd34a90b17d40c43332c69e716a0a3840fb2c60d1907"
+    sha256 cellar: :any, x86_64_linux:      "c3961b242064cb43b2011eb3adb6e3c04621f0088b567dbeff82d4763fe2fec3"
   end
 
   depends_on "cmake" => :build
