@@ -1,8 +1,8 @@
 class Radicle < Formula
   desc "Sovereign code forge built on Git"
   homepage "https://radicle.xyz"
-  url "https://files.radicle.xyz/releases/latest/heartwood-1.11.0.tar.gz"
-  sha256 "0691f4b0f2596e6ad4e821096d32bbabaf2b0a9ab462527a57f0f73de0b6fa3d"
+  url "https://files.radicle.xyz/releases/latest/heartwood-1.12.0.tar.gz"
+  sha256 "787dd5b6831d45ab4743ccb002ee11fe86bc801ed1679be739744931851edc20"
   license all_of: ["MIT", "Apache-2.0"]
 
   livecheck do
