@@ -6,8 +6,8 @@ class AirtableMcpServer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "5c4fe918ff2da2fc81cae676d6e498132ccca3d3b739401843582112604c1456"
-    sha256 cellar: :any_skip_relocation, all: "0324d5f1e36a92f10add9cc10bfae6b1295322b71580ef470abfe6844983adfb"
+    manifest_sha256 "453bc3e33729416580d5e4b139e86ebd4f8095e9f14f9004593dea8e41e40064"
+    sha256 cellar: :any_skip_relocation, all: "d24971371d2915ac0d500ef66270013a71c1ae57e63501aa449335931e20fe2a"
   end
 
   depends_on "node"
