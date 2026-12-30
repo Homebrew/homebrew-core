@@ -1,8 +1,8 @@
 class Sk < Formula
   desc "Fuzzy Finder in rust!"
   homepage "https://github.com/skim-rs/skim"
-  url "https://github.com/skim-rs/skim/archive/refs/tags/v5.9.0.tar.gz"
-  sha256 "ef0a254a8bdf5ffc52dd5ebf909e7ed0498976b445dfadb8c412c29c1279baed"
+  url "https://github.com/skim-rs/skim/archive/refs/tags/v6.0.0.tar.gz"
+  sha256 "36db89c1689bfe2dfc328a8d3b895e5718387b0e12dd0ba6525945cba1f2eb6d"
   license "MIT"
   head "https://github.com/skim-rs/skim.git", branch: "master"
 
@@ -36,7 +36,6 @@ class Sk < Formula
     fish_completion.install "shell/key-bindings.fish" => "skim.fish"
     zsh_completion.install "shell/key-bindings.zsh"
     man1.install buildpath.glob("man/man1/*.1")
-    bin.install "bin/sk-tmux"
   end
 
   test do
