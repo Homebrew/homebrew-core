@@ -1,18 +1,18 @@
 class GoAir < Formula
   desc "Live reload for Go apps"
   homepage "https://github.com/air-verse/air"
-  url "https://github.com/air-verse/air/archive/refs/tags/v1.68.0.tar.gz"
-  sha256 "aa1d7d3b83e88efa9150adb3f60a5c9b11fed6d5d7932dc4dc488f970642858d"
+  url "https://github.com/air-verse/air/archive/refs/tags/v1.69.0.tar.gz"
+  sha256 "0066735431d6c39e6e9d328dcc8004f58e2bc8fb06d89bbcd0b6ccf8772827c9"
   license "GPL-3.0-or-later"
   head "https://github.com/air-verse/air.git", branch: "master"
 
   bottle do
-    manifest_sha256 "70224560473f2750da74a33a74649e5f91b435b67f211059e23568e412ed5573"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ab4f70c1a9266a78cb1350773b4cb78fcdea445ae19765fdbf32167b19072ca"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ab4f70c1a9266a78cb1350773b4cb78fcdea445ae19765fdbf32167b19072ca"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1ab4f70c1a9266a78cb1350773b4cb78fcdea445ae19765fdbf32167b19072ca"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "308e2de043312e3ebc023e938ad4f9603c122ff42952f523408adac4dddedd35"
-    sha256 cellar: :any,                 x86_64_linux:      "4383ad2e4242412c89f526f36f741976c68583d6aae6cd7744a518a535922333"
+    manifest_sha256 "76956487a7042e3ddc8d94189b3d091b61cb961f778e23651902e9856e962428"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3af3985e6e66d483af4a8c90e7016015eea1f94b26e8bef98694cc5629ee44bb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3af3985e6e66d483af4a8c90e7016015eea1f94b26e8bef98694cc5629ee44bb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3af3985e6e66d483af4a8c90e7016015eea1f94b26e8bef98694cc5629ee44bb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e0fe050c92aa57163348e8a6c69ddd7a74464848b501ba315e7013202ae3e232"
+    sha256 cellar: :any,                 x86_64_linux:      "aca0db82e123bffb1a0ede60aded1beb088e2242ec9d8910a3ac63cff0449c19"
   end
 
   depends_on "go"
