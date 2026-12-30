@@ -7,12 +7,12 @@ class Dblab < Formula
   head "https://github.com/danvergara/dblab.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7e3f1b946f717f53861963fb1da4097a68956c651e7651309864f89103693c9a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f73d33946449b02585508189738b5f2afb0e957475aed12664876d61dfb4ef6c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f73d33946449b02585508189738b5f2afb0e957475aed12664876d61dfb4ef6c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f73d33946449b02585508189738b5f2afb0e957475aed12664876d61dfb4ef6c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4f9dcfe160dc04ed82edca7e8bf51e93f9b049c75c20ddd3ace912313a7f801c"
-    sha256 cellar: :any,                 x86_64_linux:      "55047ce2f5ef5f9b07a64ce37026ef536b8464c10b73e113931c8628da97351c"
+    manifest_sha256 "35a3fb85f6cc536fd36e1dd784a46e285a686bef699eb67828eac863f401c5ee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2134209fd30621866bcc25a3d2bb1a3b287d7f166c2c4568618074150dbb98bd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2134209fd30621866bcc25a3d2bb1a3b287d7f166c2c4568618074150dbb98bd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2134209fd30621866bcc25a3d2bb1a3b287d7f166c2c4568618074150dbb98bd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "18c80a039c25f99743b6bd3ea9e8f185409516058502f6601f5bd5159900428a"
+    sha256 cellar: :any,                 x86_64_linux:      "b8ee99fb26a08c3fb88264bc992be30a21659c2ca78e769422f20e3ce213e0ca"
   end
 
   depends_on "go" => :build
