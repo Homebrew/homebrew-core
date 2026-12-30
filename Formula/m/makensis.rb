@@ -41,8 +41,7 @@ class Makensis < Formula
     args = [
       "CC=#{ENV.cc}",
       "CXX=#{ENV.cxx}",
-      "PREFIX=#{prefix}",
-      "PREFIX_DOC=#{share}/nsis/Docs",
+      "NSIS_CONFIG_CONST_DATA_PATH=no",
       # Don't build precompiled binaries
       "SKIPMISC=all",
       "SKIPPLUGINS=all",
@@ -57,8 +56,10 @@ class Makensis < Formula
     ]
 
     system "scons", "makensis", *args
-    bin.install "build/urelease/makensis/makensis"
     (share/"nsis").install resource("nsis")
+    (share/"nsis/Bin").install "build/urelease/makensis/makensis"
+    # Use the real path to locate the stubs even when called through a symlink on macOS.
+    bin.write_exec_script share/"nsis/Bin/makensis"
   end
 
   test do
