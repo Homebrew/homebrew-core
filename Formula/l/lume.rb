@@ -1,8 +1,8 @@
 class Lume < Formula
   desc "Create and manage Apple Silicon-native virtual machines"
   homepage "https://cua.ai"
-  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.11.22.tar.gz"
-  sha256 "8e4b6eea0c509422d659508ce6fc774ac3b7d8b488bec18f53c9ddde44d8c3dd"
+  url "https://github.com/trycua/cua/archive/refs/tags/lume-v0.11.23.tar.gz"
+  sha256 "e4c66be47bf90bda370da1f230c52a6a1cd69cabb7e339aa7638c9b8c4345411"
   license "MIT"
   version_scheme 2
   head "https://github.com/trycua/cua.git", branch: "main"
@@ -17,10 +17,10 @@ class Lume < Formula
   end
 
   bottle do
-    manifest_sha256 "06f3ee2fce3e90e630dd29033aa2a67c6962e69cb3fa09646b9ae6d882ece11d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d197b85f8e413fd65ac7e5064495ff1875f9a526868f71fa414e6da9e6498af2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "78b43ab99bd2ed249ba6ad15743389356a26f4987248a303e6cb8693774ebda4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e91e33ff4bea5d75225f0981e1689df4724ed47456368bf46b381cd57bf098d"
+    manifest_sha256 "acbff59b028b9023fddde34da16321e9b1227bb37f571dae6a235d46cef22576"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b91e9efee43d50e772d37d0ed6a7f0863337a468a70c5ce719b9472d8c40de87"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "120e6381c8e11cae2c472533b6be003a0641c6ba1fb21f3b1936ef9f15456bc8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c21b15ab607371f3996a7ee8b7f675cf30edb796fd789fd78a87d4b0c14471fe"
   end
 
   depends_on xcode: ["16.0", :build]
