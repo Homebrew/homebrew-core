@@ -8,12 +8,12 @@ class Memray < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "a043445e596fe6baa1cfea25a2aa960436256d0edd170cdad3d3b8f2333ae8c1"
-    sha256 cellar: :any, arm64_golden_gate: "835fb5ebeec7e9bd83edc3d12d77b389d4f224e3bd96aed1823d907e92288f4d"
-    sha256 cellar: :any, arm64_tahoe:       "edd7a81097f43af4e90183d0117aad97ba20e8a929a468318df950b5e38ae15d"
-    sha256 cellar: :any, arm64_sequoia:     "a1de88f591c4a14a73e5ba24e22e602e580f63705f0aab09aff72cdb78f69b3b"
-    sha256 cellar: :any, arm64_linux:       "ec29066af9ada074cc8c2bff04e7ad159882f1078404d072478b7154cc36825b"
-    sha256 cellar: :any, x86_64_linux:      "e0d27884f613287a84379d5abfc8969caf794cf74d46861a068174c05d6dd901"
+    manifest_sha256 "c21d65846673414e612cd1145d187692c14932ac7b7375c550490f8e36c1f58f"
+    sha256 cellar: :any, arm64_golden_gate: "f4026a153582231f660cb2c5174df4c50ff574c99a18eb6e21861a996a5d7667"
+    sha256 cellar: :any, arm64_tahoe:       "09ce600d2d31ab549fdf3d8c64c647ed5ea0e00b54bb8d7f79179ab414bde8e1"
+    sha256 cellar: :any, arm64_sequoia:     "fee865601e5d10255fbaa51e8259ed896c12eb685477ededb97af4ec5c7443a3"
+    sha256 cellar: :any, arm64_linux:       "0d5ca0ef5861a31b97cdc3ca6a1d649225b492c4588cd64f9f9c15fedcaf8883"
+    sha256 cellar: :any, x86_64_linux:      "05482a3e0a3c0ee2dc5cbb63831a62d34c054db13dcf0e7b5c53b468844bbd4d"
   end
 
   depends_on "cmake" => :build
