@@ -1,8 +1,8 @@
 class Harper < Formula
   desc "Grammar Checker for Developers"
   homepage "https://writewithharper.com"
-  url "https://github.com/Automattic/harper/archive/refs/tags/v3.4.0.tar.gz"
-  sha256 "6f2a3cf305ddeced71b560e2bf9611e03c4d8f3bed40b62e95124d3a95692fc5"
+  url "https://github.com/Automattic/harper/archive/refs/tags/v3.5.0.tar.gz"
+  sha256 "8c6c39bbc291c22eb4f905985d840f0d603cf8c6c1b21c9f9757a7e9e95310a9"
   license "Apache-2.0"
   head "https://github.com/Automattic/harper.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Harper < Formula
   end
 
   bottle do
-    manifest_sha256 "869f40f4fa53d53abdeb81375ad9a64753dfc97bd1aa0736ec554ab69787a3e9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3e245a69c46c40b4878f424037cc10d75f37ba029ac7d59610228abe9d8b1e7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a52e6406b9c261e7392b2f9bcaf537104e55c792a29ef02a8839dfab5f30000a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "777fbfb24f9cbd946781b7ea4b043d4ae8c880e749ccde42618046fbc9a7f9eb"
-    sha256 cellar: :any,                 arm64_linux:       "e4af5f677ea04eb459513201d68dca330e6a33404f4ae895dde5aa670fbdc9e9"
-    sha256 cellar: :any,                 x86_64_linux:      "83f83d00fb9d84d1100551208cc77e95a64b72890363960d4995871ae959ac61"
+    manifest_sha256 "ef5879bc546045dc2bbf557bdac55d1c3d2edd983221832787faa4febc823eab"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb6a0f0e95926f08902c689492234a1089410936723deb16c4d2db04c79d2744"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f59c632f5c49b71a504dd516dc2487326adf2e2a12551e0bee6e418dad7c7e89"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50c44421e138f070c6b43cff5438d9c0fb1948d4a0a9af29d5e2d07ce9bcdaef"
+    sha256 cellar: :any,                 arm64_linux:       "ee24fb2b9d0821cce708aa4b3ebd66eac945bf6bcd79050e93b7361910bb1158"
+    sha256 cellar: :any,                 x86_64_linux:      "7320ed557657094700bb755ed3c75c260c1f5f53e91d8b869bfde4cb0767a8e2"
   end
 
   depends_on "rust" => :build
