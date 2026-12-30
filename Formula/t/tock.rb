@@ -1,8 +1,8 @@
 class Tock < Formula
   desc "Powerful time tracking tool for the command-line"
   homepage "https://github.com/kriuchkov/tock"
-  url "https://github.com/kriuchkov/tock/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "e1bcdf6cc2a1b642b6acc3084902ab33cc32334f7bd20207f2ef0dc06ae94586"
+  url "https://github.com/kriuchkov/tock/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "727bfb7123cdfbe4e0d0dcb31fcf90acd80f80f6d65dfdcd1991bd63cbb43b0c"
   license "GPL-3.0-or-later"
   head "https://github.com/kriuchkov/tock.git", branch: "master"
 
