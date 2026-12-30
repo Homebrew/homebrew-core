@@ -53,7 +53,8 @@ class Projectm < Formula
   depends_on "sdl2-compat"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "mesa" => :test
+    depends_on "libglvnd"
   end
 
   deny_network_access!
