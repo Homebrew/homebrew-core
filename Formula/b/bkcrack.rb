@@ -1,8 +1,8 @@
 class Bkcrack < Formula
   desc "Crack legacy zip encryption with Biham and Kocher's known plaintext attack"
   homepage "https://github.com/kimci86/bkcrack"
-  url "https://github.com/kimci86/bkcrack/archive/refs/tags/v1.8.2.tar.gz"
-  sha256 "1fc10f3795c5728172d2a9e5b1a77d6b109e7160ec57210951325d0433a6878f"
+  url "https://github.com/kimci86/bkcrack/archive/refs/tags/v1.8.3.tar.gz"
+  sha256 "f43f6f85a79b5f450970084d3bcaf45ee3bebd092c86ae54f2f8c00692b88cbe"
   license "Zlib"
   head "https://github.com/kimci86/bkcrack.git", branch: "master"
 
