@@ -2,18 +2,18 @@ class BeszelAgent < Formula
   desc "Agent for the Beszel lightweight server monitoring platform"
   homepage "https://beszel.dev"
   url "https://github.com/henrygd/beszel.git",
-      tag:      "v0.21.2",
-      revision: "c97759f0ca4badc824ab0ff43f1571cc3c8f3a72"
+      tag:      "v0.22.0",
+      revision: "53cedefe2a58fa75c79c97155a6103a0b5e5f172"
   license "MIT"
   head "https://github.com/henrygd/beszel.git", branch: "main"
 
   bottle do
-    manifest_sha256 "aa921c84426ad6ad41388928c9ce8eb52c059a5ebd4dc654bef0a1c09861d042"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe9c5eecad2bad92924633afa7cbb90af81314d54b57dbfa4b9572d039b71162"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fe9c5eecad2bad92924633afa7cbb90af81314d54b57dbfa4b9572d039b71162"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fe9c5eecad2bad92924633afa7cbb90af81314d54b57dbfa4b9572d039b71162"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a30085320ce5eebbdf48b48515675e5eeb14d4e2eb9f3220e74c7581f307d097"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "771087efd4334dd66ae60284b2f0a64db884ea81c0bcac11175655cc5223d5d0"
+    manifest_sha256 "7262db6b3d90fd5cf56d0eaaffba1219aa06d881aa85ac0be0433412c6a153e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bbb95d62356361ca94a00a6029f6028af497501cfd6f5c2882194f6801df02ef"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bbb95d62356361ca94a00a6029f6028af497501cfd6f5c2882194f6801df02ef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bbb95d62356361ca94a00a6029f6028af497501cfd6f5c2882194f6801df02ef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "854c787293d55b539d8c6e4cb13f84b5722c86c61177a1aeaca9681523a06983"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9dfe897addfe0c45d14858e58bb9dfe541a2e1e12536ec50ad4a44c1eff6a2ed"
   end
 
   depends_on "go" => :build

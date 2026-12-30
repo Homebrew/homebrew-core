@@ -14,14 +14,13 @@ class QtAT5 < Formula
   end
 
   bottle do
-    manifest_sha256 "e5f86afd62f5e1745f83600dbec55dd7613a7e4e4ab10508367bac729ebb57b6"
-    sha256 cellar: :any,                 arm64_golden_gate: "56ed6fe1d7e2911537eb1b2c1cdacb7e102c1f2c020d9b77242f49672fd056b6"
-    sha256 cellar: :any,                 arm64_tahoe:       "649b3d8494ceb7a957a2806451b7fc6661ea2a9fbbdd63e1174a853b4f932226"
-    sha256 cellar: :any,                 arm64_sequoia:     "f9981c2cffae3a70a3e9c09e2b581c74566a2dd9294c6dee6e01ff6facf7935f"
-    sha256 cellar: :any,                 arm64_sonoma:      "06e23a0b11dae387d4267b7f497cf57d64373094a876fdfefe1672b935976c58"
-    sha256 cellar: :any,                 sonoma:            "0811fdc7dce91d28f6c031079ec24e85f1f3bfbccbc66415e98aef7581d44e96"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "63a1e7642ed0f95ef9bde80e6620ffe648970a3f04b49180e5a6096db4c71d37"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1ea2a794903c1c9e82c6b65d1d30d58aaa19cf6e638f23ae135d9e6bf5b37ad4"
+    rebuild 1
+    manifest_sha256 "afaecd41b67461672b47d4b0e5111d594103dd9f286ead37e8b23350e0ecd8a4"
+    sha256 cellar: :any, arm64_golden_gate: "d3a60f4cb4d168efc82fece0b2e3cb1e96ef0cd8b477301cd2091fc66c4f6021"
+    sha256 cellar: :any, arm64_tahoe:       "d212e2c0a2148dfc587c6219d2b66d350a433b228d6fac83bc48e75299f782cf"
+    sha256 cellar: :any, arm64_sequoia:     "8d2525407d508127c66491633369ca3ba1412b6253f1cd464800f467f77ece7e"
+    sha256               arm64_linux:       "d384abbe3ebaf34cad4be27b846bae8649636c2f8b5454676c0387cd50736b37"
+    sha256               x86_64_linux:      "97c160d96740a8e9336a5e2641ce344bfc02b17fd0cd6e0e3d5c3f7b4efb1f22"
   end
 
   keg_only :versioned_formula
@@ -72,13 +71,13 @@ class QtAT5 < Formula
     depends_on "harfbuzz"
     depends_on "icu4c@78"
     depends_on "libdrm"
+    depends_on "libglvnd"
     depends_on "libice"
     depends_on "libsm"
     depends_on "libx11"
     depends_on "libxcb"
     depends_on "libxcomposite"
     depends_on "libxkbcommon"
-    depends_on "mesa"
     depends_on "pulseaudio"
     depends_on "sdl2-compat"
     depends_on "systemd"

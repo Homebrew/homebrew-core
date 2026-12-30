@@ -1,8 +1,8 @@
 class Llamastash < Formula
   desc "Terminal-native local LLM orchestrator and proxy"
   homepage "https://github.com/llamastash/llamastash"
-  url "https://github.com/llamastash/llamastash/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "62668a7feb4ef361f4754de8bf951b32e78bbe45dec501d07640a97216c68b04"
+  url "https://github.com/llamastash/llamastash/archive/refs/tags/v0.12.2.tar.gz"
+  sha256 "364d2cb5153253e5b9546ec4f701a579b2efda27a965add545c7275e0920b63e"
   license "MIT"
   head "https://github.com/llamastash/llamastash.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Llamastash < Formula
   end
 
   bottle do
-    manifest_sha256 "1895cad999db57a373922b2ac604155ec7ead30d0e40584a9b0147a67549973b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a5d70fce706189f96a7dc36bbf8b0a7b5d2a973e7e1a07debe588a89e52a5beb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6037f9ff7a8a98fee33c9db2e20036d2a64fa84a762f7eafd8bf3f78260d89dc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a36b93299b65fb1bb6d5462b4cde1be57ca2a76703cb5fd6e3fe3b12f2cd7c7f"
-    sha256 cellar: :any,                 arm64_linux:       "7cfc49a765ba723ee00be9146745dfd4ac482cae83acc9979a4e1f564f3e2b69"
-    sha256 cellar: :any,                 x86_64_linux:      "e6b055ab96f55012a0e4d6af2ea7e9209f2c07d8db4789b802f9a29d937caa20"
+    manifest_sha256 "4ed051eed97d6688a0abc9fb1d8ed6138fa0246fe685040be33623426b0b47a4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b94948110fc1264f1a8a88abab7341486b41b796467d9a19294f8d7373be373b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c1e85e7109c7c9eeb2bfdd3151182af97bcfd66fba9c505928f21f41e70d60b8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "888db9f0e664015c61a89f7b12ffe87f0ef87778193404fccb793656b7101bcc"
+    sha256 cellar: :any,                 arm64_linux:       "bac7da538d714f63f6fece25ee482d46096bf53ddb5f2570dc3be4e624669ffc"
+    sha256 cellar: :any,                 x86_64_linux:      "b91d9703465189c5e743e26b68b66d1d5dfe16245dee68897db0f4d7aabba726"
   end
 
   depends_on "pkgconf" => :build

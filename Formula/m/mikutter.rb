@@ -4,16 +4,16 @@ class Mikutter < Formula
   url "https://mikutter.hachune.net/bin/mikutter-5.1.2.tar.gz"
   sha256 "ac5d5cc386dd03d544d34a2fd2e5c73e38985eb2fcbe98e7137931de04bb6433"
   license "MIT"
+  revision 1
   head "git://mikutter.hachune.net/mikutter.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "1520ba91e0211d69e97a6f09428c630fc545c2fdb43ec3a4d4be6aa7cfcbb506"
-    sha256 cellar: :any, arm64_golden_gate: "afda4b960351f54b82d5e8479f816bc572da5a9441f5d2a7e3e97e18fd377777"
-    sha256 cellar: :any, arm64_tahoe:       "48ad1a4d269c44b5502f47489d19fdf0d76290587acefd54f1ef9fd20cf99cc9"
-    sha256 cellar: :any, arm64_sequoia:     "cb73645d3c84fb1582ac65b531c6eb93c643a794dd1f7c2baba1bead7e46ca34"
-    sha256 cellar: :any, arm64_linux:       "07af8a73126699d818c020304e5cc2653f53d54318a90264f88021cc78f953cd"
-    sha256 cellar: :any, x86_64_linux:      "ab952a6ffcb37dc769343a0f8ac4aa28cbc7a12ef37ee67b90318c034507baa3"
+    manifest_sha256 "759c1934e0d1d4d31897dd51ef7e897e9551e70b3f7d85d401587848ee3ed740"
+    sha256 cellar: :any, arm64_golden_gate: "fe961db82271bf60d9c9acee5dcce013d742c2a708969fb98a5f88dbc878f6e5"
+    sha256 cellar: :any, arm64_tahoe:       "0a4e3220d84a97232e8d3830c8e3c9aeed2b19f56218376ce8e02c37f09267f8"
+    sha256 cellar: :any, arm64_sequoia:     "08728dc775d2542eb13c2431dd470ee93a312fb38f2c1ae1ca6bfbd0efa50b87"
+    sha256 cellar: :any, arm64_linux:       "6c7bb946f676966e2d5c01329b234732c36ef7eac453089281ea3beacdd28731"
+    sha256 cellar: :any, x86_64_linux:      "25baa702b16b5fdaf52fdb110b62f72f87b11e0730c78c7124d259e67b9c0c10"
   end
 
   depends_on "at-spi2-core"

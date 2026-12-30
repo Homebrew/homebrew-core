@@ -1,8 +1,8 @@
 class Graphqlite < Formula
   desc "SQLite graph database extension"
   homepage "https://colliery-io.github.io/graphqlite/"
-  url "https://github.com/colliery-io/graphqlite/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "528e730aad5c398e56280237d6a1fe6ed880235b8e82b67d1063fc3ac325966e"
+  url "https://github.com/colliery-io/graphqlite/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "6aa18b87051c9d74a216ed0b8441edbd76d334817597262495cab1c89c15a0d6"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Graphqlite < Formula
   end
 
   bottle do
-    manifest_sha256 "9646174d5762ec89a6c58e74e4ec425daa43fcb47ad11698cf2ff0a1f2dde649"
-    sha256 cellar: :any, arm64_golden_gate: "5404cb86426c77d02184619a6fec55a0aff49f54bd0dbd8a64a701b24d4be8f9"
-    sha256 cellar: :any, arm64_tahoe:       "6d643c8d993361fc3909d981420020d533a12904103c64fc2abb83baa5b4bb18"
-    sha256 cellar: :any, arm64_sequoia:     "938fa7fdd1832ca7cb039d867cbc2121374f315c86a2f952ac1b87538991779e"
-    sha256 cellar: :any, arm64_linux:       "8cfc695d26369ec9a0c462a47cae504a0dc75a4c72f2b8cd0903a5b807966404"
-    sha256 cellar: :any, x86_64_linux:      "fe7b204ead898d9f79a16993da9a7fde13b1febcfc0b931ab9f1a128bdac6540"
+    manifest_sha256 "c36692bc40234779514060d7eddf0310463a17b8a1eec5a7f160574cb762a7a1"
+    sha256 cellar: :any, arm64_golden_gate: "62d45131cdee1fe7a36cb412ed10ee76ea42c6a76f8470f57fe995d7aa2bf3b7"
+    sha256 cellar: :any, arm64_tahoe:       "ecc639afb9e97ff535dedd2613b965ff9a6b988cdfcbd7176ba5190634942aec"
+    sha256 cellar: :any, arm64_sequoia:     "7e9bc464cde8ad66190e158292ed7d92615b019d0fbf87f99c276ad248fe937f"
+    sha256 cellar: :any, arm64_linux:       "070887a364aadd740fb266ad5a0ef211a7ea9bc436f787da00c050b5908efe38"
+    sha256 cellar: :any, x86_64_linux:      "1bb3fa601fe0801b28e8b347dd565ca0e216f44b5bed2296e0c79b601c2469ef"
   end
 
   depends_on "bison" => :build # macOS bison is too old

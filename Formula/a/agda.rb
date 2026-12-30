@@ -4,7 +4,7 @@ class Agda < Formula
   # agda2hs.cabal specifies BSD-3-Clause but it installs an MIT LICENSE file.
   # Everything else specifies MIT license and installs corresponding file.
   license all_of: ["MIT", "BSD-3-Clause"]
-  revision 1
+  revision 2
   compatibility_version 1
 
   stable do
@@ -30,7 +30,7 @@ class Agda < Formula
       url "https://github.com/agda/cubical.git",
           # Current commit as of the release of Agda 2.9.0 support; replace this revision with an
           # actually tagged one as soon as a suitably compatible released version of the library exists
-          revision: "8f0a71b3b3c2435cd1f579328314ae10233b1308"
+          revision: "374ed7622f9f22181c4dd7e4baa3cd0396d5c83e"
     end
 
     resource "categories" do
@@ -38,17 +38,17 @@ class Agda < Formula
       url "https://github.com/agda/agda-categories.git",
           # Current commit as of the release of Agda 2.9.0 support; replace this revision with an
           # actually tagged one as soon as a suitably compatible released version of the library exists
-          revision: "ade267a5a02688fb97ec9d6e03ab6192be94439e"
+          revision: "968e10b124e61e90750ce32661830e3edbbd4046"
     end
 
     resource "agda2hs" do
       url "https://github.com/agda/agda2hs/archive/refs/tags/v1.5.tar.gz"
-      sha256 "800c8035e24bb33dcd71986f22f79ce6853130d4d3bd1e0d0de627b5bdd1f1a7"
+      sha256 "0348f39fd089c15112aa8824fbd39763daeaa0f04c5768dbe8c1372ba15e24ff"
     end
 
     resource "agda-language-server" do
-      url "https://github.com/agda/agda-language-server/archive/refs/tags/v11.tar.gz"
-      sha256 "df653578bfcd7b8ce46a60dc56cbbd66ac929d8d00c7aaabf8cc8a9b17e4855e"
+      url "https://github.com/agda/agda-language-server/archive/refs/tags/v12.tar.gz"
+      sha256 "3e1d33485ccd2c1a5211a261e90e54ef4ae02d88a649a3cc7bab9d80e74660fe"
     end
   end
 
@@ -60,12 +60,12 @@ class Agda < Formula
   end
 
   bottle do
-    manifest_sha256 "e962389c3fea85998bd82c30dc62f1f9b210dd49b99b014ac58dfdfce79e839f"
-    sha256 arm64_golden_gate: "8f1deed8943d11029fb018624efa96a20c0c97fc7359a837535c40be98c96805"
-    sha256 arm64_tahoe:       "c03b75c9cdc1e023cf10f863b3c00504ee1850a4e6938a86b5b0de1faeb774d5"
-    sha256 arm64_sequoia:     "67d8c16231876ae1a8c568b14282ab1544168cdadd0ef3c646e5c9242416d720"
-    sha256 arm64_linux:       "12db69b8136064b53b40ec11aa564b76548688b1450ad180629a0eac76d03079"
-    sha256 x86_64_linux:      "a2ffab923b294e2a4ec527aa2fcc99ac33598f7c3fab8e279b989ad065f383f0"
+    manifest_sha256 "9261f4937958b34cd7fc7ddd4d2a3ad0271031576fb8b4261e7f4e4bdac3bdb9"
+    sha256 arm64_golden_gate: "864cb17e5a9c4662d86e5c9b681778a55f3174cd809d7cb143c2f9e1e16a35a4"
+    sha256 arm64_tahoe:       "9dd2308d53aad453c115a1de0a99721012861a9a00a459c0147a518faf826148"
+    sha256 arm64_sequoia:     "a6d07e1d706e99cdcc58a37470142447707cea877d1608caebfa1422a30d0cc5"
+    sha256 arm64_linux:       "e650d8fabdff7596897530a87cd46dd0b32eecb0f847b8d0b777b71d93ced900"
+    sha256 x86_64_linux:      "6ebec352552df7285bb0d350bc2716b9ba717b4a9bbb735281dba2249b155b9d"
   end
 
   head do

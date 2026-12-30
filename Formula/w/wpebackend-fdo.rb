@@ -14,8 +14,8 @@ class WpebackendFdo < Formula
 
   bottle do
     manifest_sha256 "437faf42c55a9fd6b146e1c8c613d49fe702f8128515c59a583d637ab9d3620e"
-    sha256 arm64_linux:  "63c3c956e611654f413b1c23cabe4e64f8edbc474ae29349d35a387dd1a04b51"
-    sha256 x86_64_linux: "c1c3f8381976eb45978e833e328d7842669846b98ebe7721f56ce2a7e46a29f7"
+    sha256 cellar: :any, arm64_linux:  "63c3c956e611654f413b1c23cabe4e64f8edbc474ae29349d35a387dd1a04b51"
+    sha256 cellar: :any, x86_64_linux: "c1c3f8381976eb45978e833e328d7842669846b98ebe7721f56ce2a7e46a29f7"
   end
 
   depends_on "meson" => :build
@@ -25,7 +25,6 @@ class WpebackendFdo < Formula
   depends_on "libepoxy"
   depends_on "libwpe"
   depends_on :linux
-  depends_on "mesa"
   depends_on "wayland"
 
   deny_network_access!

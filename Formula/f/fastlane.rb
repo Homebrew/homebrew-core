@@ -1,8 +1,8 @@
 class Fastlane < Formula
   desc "Easiest way to build and release mobile apps"
   homepage "https://fastlane.tools"
-  url "https://github.com/fastlane/fastlane/archive/refs/tags/2.243.0.tar.gz"
-  sha256 "77e1b10dd94e3aa1e6ab4bf8cf0774a541b98c63eb9c7ff4493835fd665926b9"
+  url "https://github.com/fastlane/fastlane/archive/refs/tags/2.243.1.tar.gz"
+  sha256 "5599239ac649ab51cd7d07f5944be204f26f3041ffa9208303721266385d1ae2"
   license "MIT"
   head "https://github.com/fastlane/fastlane.git", branch: "master"
 
@@ -12,13 +12,12 @@ class Fastlane < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "5a54ffb1242b9bdbc5713a0d06cd2e6ac45664718ff1ce999f22699860cc2262"
-    sha256 cellar: :any, arm64_golden_gate: "fe1a212353ec74ae9a24caa9cf793414a1f3b2a161311146a4631db3f09892cf"
-    sha256 cellar: :any, arm64_tahoe:       "42ff0e1364ce3d9cb17460dff9dff20164cc33540438cf521739bf2d1bde587a"
-    sha256 cellar: :any, arm64_sequoia:     "a1dc0541d85caa3a3c25169617eeb9b68dda7ebb1bb92b84ca1ab2fd4b1177b7"
-    sha256 cellar: :any, arm64_linux:       "c75c23fa2e28ea0d2d5f0ec6385f37b8bb91f7c1529d5d40dd06042696b55b7d"
-    sha256 cellar: :any, x86_64_linux:      "e1b25aee7acd910a641bd131ca834101f1a4d4fe3cda00cab0a0e364df116d17"
+    manifest_sha256 "40845e262e832710c37f4361abb6048778725853d1d435e26ff39bb5a6613d45"
+    sha256 cellar: :any, arm64_golden_gate: "b508b271107396f4fda5695a7c6fdd314df30fba3b40ed68013b67f7b7916ee9"
+    sha256 cellar: :any, arm64_tahoe:       "50d19cf3ba8dfc6d3583041d18416d55ac03f078c9319baaa0b66f4cd035be74"
+    sha256 cellar: :any, arm64_sequoia:     "aea53de8fc1d8038d4e509bd064f7599346a3620b91a86d9f8301809cb65a091"
+    sha256 cellar: :any, arm64_linux:       "7d4e0de2388d66a7d05b78500c4875930c83cee38edda41037f3cb14fb221f06"
+    sha256 cellar: :any, x86_64_linux:      "e53ff6f94ad37121de954eec686403fdfa16c302ae52cd506134a53cc2cadf08"
   end
 
   depends_on "openssl@4"

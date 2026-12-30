@@ -21,18 +21,19 @@ class Qtwayland < Formula
   end
 
   bottle do
-    manifest_sha256 "20cb3943959de862ae5b2fc2d2e7bf3d5b204ce3c335fd519449eef62f0cf019"
-    sha256 cellar: :any, arm64_linux:  "e025e86c70c0b2d4063084ae3f26b05b8fe0efb60d91af542aa44fc2c7186a36"
-    sha256 cellar: :any, x86_64_linux: "0e6d00a5cb7a9e788a480811f2406d803ccca8e7330bf1a3cea655601563895e"
+    rebuild 1
+    manifest_sha256 "4b8a0a7f02b1c1066e46bb569381759c4d5d014f66fd0bd11ebe2d2cfbae967f"
+    sha256 cellar: :any, arm64_linux:  "89d483b17b52ca0d202b3a92939e8365981a39746aaacea79d288b141ff47a2f"
+    sha256 cellar: :any, x86_64_linux: "a9dc0a3621580c270c936e495d018f3f8c1ababf52c2482907cb8ce124bb52df"
   end
 
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "vulkan-headers" => :build
 
+  depends_on "libglvnd"
   depends_on "libxkbcommon"
   depends_on :linux
-  depends_on "mesa"
   depends_on "qtbase"
   depends_on "qtdeclarative"
   depends_on "qtsvg"

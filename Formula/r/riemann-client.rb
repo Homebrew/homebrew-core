@@ -3,20 +3,19 @@ class RiemannClient < Formula
   homepage "https://git.madhouse-project.org/algernon/riemann-c-client"
   # Using git checkout to avoid Forgejo upgrades impacting git archive tarballs.
   url "https://git.madhouse-project.org/algernon/riemann-c-client.git",
-      tag:      "riemann-c-client-2.2.2",
-      revision: "36cf5cde0648c8ae953f7636bedbf6fab02d58ef"
+      tag:      "riemann-c-client-2.2.3",
+      revision: "623eba154c09da2149eeb5ffbfa8b4eda49249f0"
   license "EUPL-1.2"
-  revision 1
   compatibility_version 1
   head "https://git.madhouse-project.org/algernon/riemann-c-client.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4328e7c249fedc161230a9f5bdc4f20d0180ec58cb2abe7df541a05934c4cb0b"
-    sha256 cellar: :any, arm64_golden_gate: "2e70c2d1cf344a868f00c4becb77522d02cefbd29f26065bb13d0262728e08b1"
-    sha256 cellar: :any, arm64_tahoe:       "08a1843e189bd5d712a548acb00fbd65ed8a3b5860cfc97450bc6f83468072a0"
-    sha256 cellar: :any, arm64_sequoia:     "a86f02ef998ec3675abcffb7d34b6d5e9a9322d0b2c2d440b4dbac689233a5b2"
-    sha256 cellar: :any, arm64_linux:       "0c2b3e6d998e21a01c99e69b2b2ff5f67bc272ee85cd505a02973c7d2f51fa7b"
-    sha256 cellar: :any, x86_64_linux:      "a66c25c2c783bf2a638d99da67945f98811d26e55540401a0ec775c28621a6eb"
+    manifest_sha256 "5a238cbdcabab38dd39205f66a1c149e3a525f369db620991cf371743bdd75da"
+    sha256 cellar: :any, arm64_golden_gate: "2277e064c5e386986e88f205a2386caa54675062dfdabeeda279706986c05dd5"
+    sha256 cellar: :any, arm64_tahoe:       "9ca49a121685709aa1aac32430bb3f645b2835d8a6012d8d5a5de2173c30765b"
+    sha256 cellar: :any, arm64_sequoia:     "60b9b9feca0dfe9a69fa56b7cb5562ceff144ca37e6af984f6ef063c41486e26"
+    sha256 cellar: :any, arm64_linux:       "6e1e0e50845f5dc013be056febd9b6b25b4e79a3b71d503264fe5900c8c7f9f6"
+    sha256 cellar: :any, x86_64_linux:      "e274e392aa708cf4c85a98e6d2b96adc72225068663683a32619ff679f2972d6"
   end
 
   depends_on "autoconf" => :build

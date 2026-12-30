@@ -1,8 +1,8 @@
 class KosliCli < Formula
   desc "CLI for managing Kosli"
   homepage "https://docs.kosli.com"
-  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.66.0.tar.gz"
-  sha256 "e9603282ef252f69a7ec10c99d82b932ee7a2d6a6990a56589405b224766d2f0"
+  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.67.0.tar.gz"
+  sha256 "863278331bc7472830ffd50db698f8530619aca89161fae87c4931b0b84052df"
   license "MIT"
   head "https://github.com/kosli-dev/cli.git", branch: "main"
 
@@ -12,12 +12,12 @@ class KosliCli < Formula
   end
 
   bottle do
-    manifest_sha256 "ad1b29bab1d24180543a855c2a460d23ef5178e88b73b8421d6443a0a64ebc3b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5748e4d7c3951f2b11df3fa28d5e93f1d5e2b38cdbea7d1b84f641195b82b0fd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93f03d27ff9f1954e87476815526117dea1dd3b9143a6a495b254f170f4e1324"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d122ce9929c5783bfdadef588ed498b6a349168c000074c04849c809a10286d1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "39afef2d95636115ca07567d5ea853fa060b369ee5c8edcdb4b1d252c37be3aa"
-    sha256 cellar: :any,                 x86_64_linux:      "35344fc0c3fe40583240d993e39824b53a1b349830adf38478ed832511c5e8ce"
+    manifest_sha256 "e4cc081e7a9c1a2a0523254923a38284f83a9850bc29bc51352c39768359e709"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "154abb6ab8922b7060914196c1f37116285ccb921581c8e73fd05662dc1c61d0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "004f2ab60bc751fef54e1cb018a7e5906beec487c1763ce8c3a1ca4d3eb70b9a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15157f1f28a01ea71a9eb911dcede18918fca3393de3bbac5ee4fe25d394c400"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bec880f32734768a1e8f8a9d3b8b8849ae41549217c3d6ad699fabe717e064a9"
+    sha256 cellar: :any,                 x86_64_linux:      "c3dc37d881571af4f7addb47a58a88672f5e0b476b1c46bbe06eab57c3a2ecad"
   end
 
   depends_on "go" => :build

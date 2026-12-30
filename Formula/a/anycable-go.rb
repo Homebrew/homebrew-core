@@ -1,8 +1,8 @@
 class AnycableGo < Formula
   desc "WebSocket server with action cable protocol"
   homepage "https://anycable.io"
-  url "https://github.com/anycable/anycable/archive/refs/tags/v1.6.23.tar.gz"
-  sha256 "35de0b0f73398c62466bcfd9d13d0c1c931d77eb7fae3ac8559f7c80d17a2d21"
+  url "https://github.com/anycable/anycable/archive/refs/tags/v1.6.24.tar.gz"
+  sha256 "8be04a1363b7db51b348956e5ec2d895ccdd9e68474a575c64bcf8e95d7f378d"
   license "MIT"
   head "https://github.com/anycable/anycable.git", branch: "main"
 
@@ -12,12 +12,12 @@ class AnycableGo < Formula
   end
 
   bottle do
-    manifest_sha256 "a3b116e09cd181c1a05460974473f98098cb8abf47d6fc1c6e8b853f11385e79"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7266915c9463675bd95964caab6c341054cc9cf9864e896e8590c523094c6028"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7266915c9463675bd95964caab6c341054cc9cf9864e896e8590c523094c6028"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7266915c9463675bd95964caab6c341054cc9cf9864e896e8590c523094c6028"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "29c0e9507767f4fb12869ea31e9c4de344b70647296c3bbcc47830e4c8d22acf"
-    sha256 cellar: :any,                 x86_64_linux:      "87ab1a0a2ca26ca2121c9c9640492fa10b77164b9f907c9e47b6a6dd37598dfe"
+    manifest_sha256 "888d50277abf6cd4cf0f3f442b2904cf945545a93eb011d055b7d2fbe66f9619"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e93cefc57c9c1dc91a7953e4ca1b0c0716333fafabd4607b0e20e804135d64f1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e93cefc57c9c1dc91a7953e4ca1b0c0716333fafabd4607b0e20e804135d64f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e93cefc57c9c1dc91a7953e4ca1b0c0716333fafabd4607b0e20e804135d64f1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb3bee9261342956c66cd677ee9f91e94e7d2a44aa3d353376e3a746940ce403"
+    sha256 cellar: :any,                 x86_64_linux:      "386a3cc76e3c9a7cefa396127c52ad9a623321a20b029790de69b98ce19ec195"
   end
 
   depends_on "go" => :build

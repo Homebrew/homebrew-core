@@ -18,6 +18,7 @@ class Detox < Formula
   end
 
   deprecate! date: "2026-07-28", because: :unmaintained
+  disable! date: "2027-07-28", because: :unmaintained
 
   depends_on "pkgconf" => :build
 

@@ -3,13 +3,13 @@ class Httpx2 < Formula
 
   desc "HTTP client library for Python"
   homepage "https://httpx2.pydantic.dev"
-  url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
-  sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
+  url "https://files.pythonhosted.org/packages/11/98/fa05686ed01cbdae6f85d6bc92448f8c432821096a525763716713825c5a/httpx2-2.18.4.tar.gz"
+  sha256 "7004a5b106745b48a99065df79d62b7718a5ae8808e50ed2dfc11b0609972e19"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "c65c992101b64ff979df29e783872405494e2a895d72974513c4e710d32e3774"
-    sha256 cellar: :any_skip_relocation, all: "aee6598b00702e55076794e5141577f330cb933ea639bd7f54e09176913a0969"
+    manifest_sha256 "e52dfa63c3d9404de50252479cc47ccb8e753a6ba74c3b10dc5eedc89eeca39e"
+    sha256 cellar: :any_skip_relocation, all: "206b035c9539aaaeabc06b365adc713930a02c6549e46a3de7c8c83c34a057a5"
   end
 
   depends_on "python@3.15"
@@ -42,8 +42,8 @@ class Httpx2 < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
-    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
+    url "https://files.pythonhosted.org/packages/ee/c4/98a56d2345696b70ce89f794e630dffbeb5629e2aa0387f6ee8974c52f0b/httpcore2-2.18.4.tar.gz"
+    sha256 "f8f285fb4c43aa6225502cedc15e12f0f92f1e1db336299f0e2992df9a925458"
   end
 
   resource "hyperframe" do

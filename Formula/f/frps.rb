@@ -1,18 +1,18 @@
 class Frps < Formula
   desc "Server app of fast reverse proxy to expose a local server to the internet"
   homepage "https://github.com/fatedier/frp"
-  url "https://github.com/fatedier/frp/archive/refs/tags/v0.72.1.tar.gz"
-  sha256 "9fcf620b4c56e2e6d5249ac771aa663cd41008c0de0dc63dbc24a3f891a48de1"
+  url "https://github.com/fatedier/frp/archive/refs/tags/v0.73.0.tar.gz"
+  sha256 "3ddbe2aadc56d43004a5ac140829731648e14de2fb7e443a00b3e6b3a69060fd"
   license "Apache-2.0"
   head "https://github.com/fatedier/frp.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "2b3c740905f622cf16bf01ae7abac6920ef268b0db5ff71a8faad6d6a5d104d5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaff67b3a3cac3dc445f3a683774229c54efcb39a2a8decd31e7eff410bb964e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eaff67b3a3cac3dc445f3a683774229c54efcb39a2a8decd31e7eff410bb964e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eaff67b3a3cac3dc445f3a683774229c54efcb39a2a8decd31e7eff410bb964e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3765ee155418931d75b4c27fac1b7da9842c37a88701c189dea89f2487530f30"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6782714b10fa5699351fa5276b269d878d54322debc12f5040412f03ea500f2f"
+    manifest_sha256 "8e4741016ccd3fa5a50bd5f4beac0ffe66ad227bcfd68add393b7af212a293dd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f19ac187fc8e25780bb9d83f643658b3cbbc124d2d0978149539961b27ac298d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f19ac187fc8e25780bb9d83f643658b3cbbc124d2d0978149539961b27ac298d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f19ac187fc8e25780bb9d83f643658b3cbbc124d2d0978149539961b27ac298d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c132a98cedc34754ddb342d06b5881c88c490b78833bf89faeb3a98812196f2b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b47df885ac1ed5c1a7edc571ce745e9ea2b1b6ffa561cbec49111803aae2a32c"
   end
 
   depends_on "go" => :build

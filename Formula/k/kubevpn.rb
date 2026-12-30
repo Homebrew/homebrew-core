@@ -1,18 +1,18 @@
 class Kubevpn < Formula
   desc "Offers a Cloud-Native Dev Environment that connects to your K8s cluster network"
   homepage "https://www.kubevpn.dev"
-  url "https://github.com/kubenetworks/kubevpn/archive/refs/tags/v2.14.1.tar.gz"
-  sha256 "78f8942e080a63cf9aaaa8756b125b858f48b692178266acc8bfb3466642860e"
+  url "https://github.com/kubenetworks/kubevpn/archive/refs/tags/v2.14.2.tar.gz"
+  sha256 "51f31c9ca08ac477bd78574e90871bd918239293aa7eacf51ec6fc1064b18a2e"
   license "MIT"
   head "https://github.com/kubenetworks/kubevpn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ecfbba463efc88da299645a2546e14fcef8dbb8f9d7a46b7e1f7577fdf6beb9b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da85dadfce670a19217b369dbfbecc72c548b41ead88ba4847a55333613e0967"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0067706046ef5ca8df59bf925a45573f79429fe51476e35b2239b7270a12f125"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c2547540e4c840a91ccbf7ba470af8a65137165324ee029b63678d2e5badd7c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2613f738f1298f406e63b8816757dffa41647afce54132cae7d38a0665f63b48"
-    sha256 cellar: :any,                 x86_64_linux:      "69df159de78e604c504951ce572e0f24097c2131a88865e9b1c4d32fb1685ecd"
+    manifest_sha256 "4046905274693d0e977b676d74eac3175bbce1c0f7218f4f4469ab616d341860"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9fd5169b8cbf73cef7c47ac0252c657853e18c13529ffd3c62940df6e0186bf6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41f6b47184a854fc67746567deaf95368739cc1bb6f52c47504ba1bf9a1fafe9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a01acdc59170faee6f73454f0185b4c9ebfa1d6ae1cff8a944eebd0a0f22c4be"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3bac1409200a1ce667748017584498ee3e8653bb910985c2271d1c9f092407bf"
+    sha256 cellar: :any,                 x86_64_linux:      "9e087190a37830cbb93c3393b4f62916364e9411793cba6ccc748d26e38c190d"
   end
 
   depends_on "go" => :build

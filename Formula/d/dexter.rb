@@ -4,17 +4,15 @@ class Dexter < Formula
   url "https://github.com/ankane/dexter/archive/refs/tags/v0.6.3.tar.gz"
   sha256 "5aca9fcb671170bda6ae8a9b6d563a4813237412a658f614bb48c8caf6067f78"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
-    manifest_sha256 "df5628fb805368de0d692f1c8eb2a2f13acd59fb764fd911201a1764a0ea8ec2"
-    sha256 cellar: :any,                 arm64_golden_gate: "6bc2c747d5a6963b6faf8834ef423ea17f0ea7ac0dcb9708d283eb22d694eefa"
-    sha256 cellar: :any,                 arm64_tahoe:       "2b592f0c8333110a04e3c57a72faf10ea3936ac4fe2595a7ca6a3389c6ae66d0"
-    sha256 cellar: :any,                 arm64_sequoia:     "652ee45577f15e820fe6d52107b2a4353871261bbbf88393b6e1c81c36dea5d6"
-    sha256 cellar: :any,                 arm64_sonoma:      "c8330052136307a381187aa5cba1691d17ecbba9ee9b8349d8246147386c5b00"
-    sha256 cellar: :any,                 sonoma:            "129ab1c754862ceab9958091546556d6460dddb4c5229bf8a225222de6852874"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a5b3e2ac62a51478d848a006cb2a09560f00f576636e1bd5d384376030cf97d8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b9b849261c597104bf285a9db07d30ef8ddf757061faf429e8b374d3247136b4"
+    manifest_sha256 "bb3451602c62cf36eb76c7a765e31cf04d9bca80888b73ad4373bba55620a77f"
+    sha256 cellar: :any, arm64_golden_gate: "9bb9a60041654ea1ef0829ba801d5cced308c2a453ad6d4773e1a5c345401423"
+    sha256 cellar: :any, arm64_tahoe:       "af1c43ccf5fd70b4dabf6737aa476611b795bfb81d4ade01dc10dc26c5c4e2ad"
+    sha256 cellar: :any, arm64_sequoia:     "df445025b4cbaaf570719faa38a1c3769847b34740d665c9887c5a9efda15e1e"
+    sha256 cellar: :any, arm64_linux:       "51cfc62cde7e7a2b890dbc527a982807bfcdf0fa5f8a8d76417487562dde25c5"
+    sha256 cellar: :any, x86_64_linux:      "57ca9326eed4358af70aa0ffe1f0c6f645ff7d51d97368be01796148121e4a9f"
   end
 
   depends_on "postgresql@19" => :test

@@ -12,17 +12,17 @@ class XCmd < Formula
   end
 
   bottle do
-    manifest_sha256 "f02fce7d2d207b59fc6ec61a95cd2170538b233a235b6388ac67c0ca06a2ff2b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6fd3ba5ee7824f294de186bb31246686c7ac6009b3b75eb61c3e7be20381515"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6fd3ba5ee7824f294de186bb31246686c7ac6009b3b75eb61c3e7be20381515"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6fd3ba5ee7824f294de186bb31246686c7ac6009b3b75eb61c3e7be20381515"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e3fe69f6681173f8c18c69c97d06f66dfcc5426bf104bbdbdd6ec987e7cf84b4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e3fe69f6681173f8c18c69c97d06f66dfcc5426bf104bbdbdd6ec987e7cf84b4"
+    rebuild 1
+    manifest_sha256 "02479a9dba7ee1a84eac91e7823907124d0796949cb589e9d3706f9be841c0d3"
+    sha256 cellar: :any_skip_relocation, all: "a54f4020d4e83463f7daed6e1eb7c38756e704568dc3a292f88efd33ad311c74"
   end
 
   deny_network_access!
 
   def install
+    # Build an `:all` bottle
+    inreplace %w[mod/brew/lib/snap mod/mac/lib/sb/lib.sb mod/x-cmd/lib/bin/x], "/opt/homebrew", HOMEBREW_PREFIX
+
     prefix.install Dir.glob("*")
     prefix.install Dir.glob(".x-cmd")
     inreplace prefix/"mod/x-cmd/lib/bin/x-cmd", "/opt/homebrew/Cellar/x-cmd/latest", prefix.to_s

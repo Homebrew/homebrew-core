@@ -4,15 +4,15 @@ class Krane < Formula
   url "https://rubygems.org/downloads/krane-3.9.2.gem"
   sha256 "64da5d6b80b25e401e1b9a9c4966f2045002948ca56b567df3b2ceb7a237d4d1"
   license "MIT"
+  revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "78e8c410623d969986493f0dce0cc34657659960e4c48203678d1cb79e146e91"
-    sha256 cellar: :any, arm64_golden_gate: "68770b52508cd5d881ba05ef66fa99dd0cd99308d89928721e6187d9505b5bfd"
-    sha256 cellar: :any, arm64_tahoe:       "e0343a8c209c591bee63f76f3bc49227c91773aac569dc06736e9cf674b01758"
-    sha256 cellar: :any, arm64_sequoia:     "30eca8e4a6f7b391b0af3f4c7bea3e5265245ca87559b4b8ccee96702ce761c3"
-    sha256 cellar: :any, arm64_linux:       "b5e97365820c67c4f9d862157f546a62971ab1418f2926b90cb5ab321113430c"
-    sha256 cellar: :any, x86_64_linux:      "04dab0da0e90f5663a8230ea15b0ad82822e79b5229940dfcfcd5ba75604d7e4"
+    manifest_sha256 "ac5f6ca492d488901736b2d377f127d9d90331f6f981ee27280daa6e8a62930c"
+    sha256 cellar: :any, arm64_golden_gate: "6e072d5c936d354622ae7eea2ffe1760746fc7c90e40489a6a8c91c295d6bbef"
+    sha256 cellar: :any, arm64_tahoe:       "97e667b992b738877e7cc821ff21f928e06329e04a3b41d444362f914e50ed70"
+    sha256 cellar: :any, arm64_sequoia:     "313205403a022530a6da0d019ee56ac3c13061183a125febb2b2fcf24f74fb73"
+    sha256 cellar: :any, arm64_linux:       "68d448ba670629a51033d705c03232d87057cf6164a24f34fceaa057a1d09502"
+    sha256 cellar: :any, x86_64_linux:      "ca47de0d572537690e8bd12aee2ed437a800172e542bdf4818aac0e0924e1068"
   end
 
   depends_on "ejson"

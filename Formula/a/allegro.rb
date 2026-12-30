@@ -16,6 +16,14 @@ class Allegro < Formula
       type :backport
       resolves "https://github.com/liballeg/allegro5/pull/1779"
     end
+
+    # Remove unwanted buildpath to fix CMake configuration file
+    patch do
+      url "https://github.com/liballeg/allegro5/commit/97fd5fcc920587aa7ae40ea75987d7a4187c9442.patch?full_index=1"
+      sha256 "6577c00d1c5157b74a46553381a429320a1541c1e3407f5a337fc0e61e302abb"
+      type :backport
+      resolves "https://github.com/liballeg/allegro5/pull/1695"
+    end
   end
 
   livecheck do
@@ -24,13 +32,13 @@ class Allegro < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "938f402caba7b7052074076f793357372034c4a592d6362d4fe86e276f7c2c37"
-    sha256 cellar: :any, arm64_golden_gate: "4c76e2e8842a6e99a5b884a734d9d5d4ebf8d66aadab4d75c8a862c561b48302"
-    sha256 cellar: :any, arm64_tahoe:       "c316cf5504d6355dd198d82c8707b63b2a5968237443d8615f7f5873aff7d48c"
-    sha256 cellar: :any, arm64_sequoia:     "6c8d43362884e865f3d7f7d3c770e66721398069c6b49113f3ee74830a50094e"
-    sha256 cellar: :any, arm64_linux:       "fbcf82741d65cdf9ef9e40dc3f910f266877e4ef0d46eb949091612a3f30f018"
-    sha256 cellar: :any, x86_64_linux:      "023ca0485c27b11e3386dbc1eec1dd57072cee0574fb9d1e3bff624e2dc0dfd3"
+    rebuild 2
+    manifest_sha256 "1e232a14b792122de6ef238a30860680d4357c259396ccb96305417b0ca8aeaf"
+    sha256 cellar: :any, arm64_golden_gate: "5e55a0e94b7c7832b72bdc2e3140d0ee085d72ee8508066f572f992e61a1bed0"
+    sha256 cellar: :any, arm64_tahoe:       "01540fc9e79ed6802ad43a80f790b958f4f66cf02770d41650be2630c0ded5f4"
+    sha256 cellar: :any, arm64_sequoia:     "0c960b86f718cccbb419f141947faf255cae2e55df5bbfe88567ee2824a4e844"
+    sha256 cellar: :any, arm64_linux:       "52159b30a4434daa7664a7f8dc46a8f335a369df79e41384ce756188214621b3"
+    sha256 cellar: :any, x86_64_linux:      "b5eb604ef8bba00fbd95102937203fe88043ea18e112c449d87bb87ee1ae30b8"
   end
 
   depends_on "cmake" => :build

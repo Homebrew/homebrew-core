@@ -29,7 +29,17 @@ module.exports = async ({github, context, core}, testing_formulae, dependent_tes
     core.setOutput('linux-self-hosted', label_names.includes(`CI-linux-self-hosted${deps_suffix}`))
 
     if (dependent_testing) {
+      // Dependent matrix jobs never cancel each other. The label only controls
+      // whether they start after a failure in the `tests` job.
       core.setOutput('fail-fast', false)
+
+      if (label_names.includes('CI-no-fail-fast-deps')) {
+        console.log('CI-no-fail-fast-deps label found. Testing dependents even if the tests job fails.')
+        core.setOutput('test-dependents-after-failure', true)
+      } else {
+        console.log('No CI-no-fail-fast-deps label found. Testing dependents only if the tests job succeeds.')
+        core.setOutput('test-dependents-after-failure', false)
+      }
     } else if (label_names.includes(`CI-no-fail-fast${deps_suffix}`)) {
       console.log(`CI-no-fail-fast${deps_suffix} label found. Continuing tests despite failing matrix builds.`)
       core.setOutput('fail-fast', false)

@@ -1,8 +1,8 @@
 class Coinutils < Formula
   desc "COIN-OR utilities"
   homepage "https://github.com/coin-or/CoinUtils"
-  url "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.11.13.tar.gz"
-  sha256 "ddfea48e10209215748bc9f90a8c04abbb912b662c1aefaf280018d0a181ef79"
+  url "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.11.14.tar.gz"
+  sha256 "251daad730afaeadba20d6a4abca7cd162ae88b06f70d6b877ebb67a1bca95c6"
   license "EPL-2.0"
   compatibility_version 1
   head "https://github.com/coin-or/CoinUtils.git", branch: "master"
@@ -13,14 +13,12 @@ class Coinutils < Formula
   end
 
   bottle do
-    manifest_sha256 "dee749bffd87c616be91cde545578f1fbc06326e1eaf602ecdf549be45ac1ec3"
-    sha256 cellar: :any,                 arm64_golden_gate: "c7f6bda15134f8643b41f0210c4f4601914eaaec629fd3788672a7e4118dac8a"
-    sha256 cellar: :any,                 arm64_tahoe:       "ad87df5a27c8e124b3260c1e983fa5da10ed53d7163b57c73019cb86149ed093"
-    sha256 cellar: :any,                 arm64_sequoia:     "0e1eabc6d0990ce5351eee3e3449735467426875d78468024bc0f0f6f7e0da3a"
-    sha256 cellar: :any,                 arm64_sonoma:      "1e1a816bf97f985c52f40c2938c4838634937f721893fb5a13d69cdac5a69769"
-    sha256 cellar: :any,                 sonoma:            "b7c552ecc7d2953871f7ed4f0d7a4b38d5bd1cf7d7616597479944df06762817"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c99bd8b45aefa801e5c7f942da9e533a0eaf2fab3d071afb05bddac7f468886"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ce972d87938a492c24644cecc6a5f91cacfd09acd7f2a2b873c1650f30e3b892"
+    manifest_sha256 "daee72861dd2a2507721976e2d1fc1df72f39a9bb952dfb5a628dc3f958fa463"
+    sha256 cellar: :any, arm64_golden_gate: "7b4a08394fca0678d97256b3fe68b00af7a8b92d0041dea9fe3ec0bb095c764f"
+    sha256 cellar: :any, arm64_tahoe:       "de1ea6c353f8e23c3619af818bb134626230bda4c011bd7e2c666001058b19fd"
+    sha256 cellar: :any, arm64_sequoia:     "a3eaa2a5ec1ae3cc0bf09515f87fc9d624968e2c3ec1698104e765014b8a677e"
+    sha256 cellar: :any, arm64_linux:       "f3eec3b362f96351ba530e64c78729f97f641f14c06f438b2eac3ebfa6562cfe"
+    sha256 cellar: :any, x86_64_linux:      "73e516358df14152e1cbc39707eac8e42fc488e70d9fab463dd044b7e1ac8834"
   end
 
   depends_on "pkgconf" => :build

@@ -1,8 +1,8 @@
 class Prestd < Formula
   desc "Simplify and accelerate development on any Postgres application, existing or new"
   homepage "https://github.com/prest/prest"
-  url "https://github.com/prest/prest/archive/refs/tags/v2.8.1.tar.gz"
-  sha256 "69f05016b34463de9e094d59256d2e8840d9b868b2f590adc46efc39ea3ec66c"
+  url "https://github.com/prest/prest/archive/refs/tags/v2.8.2.tar.gz"
+  sha256 "14c2474ffb634be19fb2dbf03fd97da5cf28871e8457e989a22a73ec5337fca8"
   license "MIT"
   head "https://github.com/prest/prest.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Prestd < Formula
   end
 
   bottle do
-    manifest_sha256 "b33666b11b649265a646228cf220a0b7b326a7201307227c3b961af7973ae6fc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "66ad240d0b981bd60d83059e3836386ff5ea8fd8ef72f5f95380f911ab769e56"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "77b1c6f79214b58cd6051cbba4d54228ba2c171fc4532228b89d5027f47519a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae1dd6f4cc74b41219c1dda27e94ae4980783e814645f33ef635519811b1f26b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5a342ad64f048e6c719ee5a04e7c46761ce14df626a2335f73a01d848701f16b"
-    sha256 cellar: :any,                 x86_64_linux:      "e128fae7f8273ed60b9273ceb0d992a73c846ea0a4212bbb19e44b2022b9d2fe"
+    manifest_sha256 "f36e04e5a0e17d93fea8fc09d7ec2f3f6e57279ddd1cc3485c9c28abb93f6a7b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8392f0552db3caec09c03f279028989d0580630d711e0a28a4feffc8f2b35f41"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf34194669b83bba913909a8e56d14e085b5c49722d318f9a6dec2badb37acb6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32bcb5999f97be8fb6dafd0cfe5ec3d9694039cb147267f397da7d1c047c3ce6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7cb8d4d71c04702e0583af1fc67935d55ece67e3521476192dc70f709892bcb8"
+    sha256 cellar: :any,                 x86_64_linux:      "2083190718915e5d3464f3f434acfbafeef98cde2e7916057f6e57ebd16ee4c8"
   end
 
   depends_on "go" => :build

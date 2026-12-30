@@ -12,12 +12,13 @@ class Libpng < Formula
   end
 
   bottle do
-    manifest_sha256 "641b40f5c40c8e538f2571ddab492b96a2472a13f9c6ceed4b14553d200fefbf"
-    sha256 cellar: :any, arm64_golden_gate: "7e04225ac0bc048d2b12c603f678e5fa36459909812f2f1306dbd97af337cdec"
-    sha256 cellar: :any, arm64_tahoe:       "de1c24778cb63a442682c1e6a391560662046a68c2f0c207ecb4abbc81e98cff"
-    sha256 cellar: :any, arm64_sequoia:     "6461c4dde6a693b559c531357b32126bd649ab67f53db5a5b70c25a5c12de4f1"
-    sha256 cellar: :any, arm64_linux:       "51e66ffc9fe346bc8a42733a5c0ef451d85a7a83192e57e313cc945ed788f210"
-    sha256 cellar: :any, x86_64_linux:      "8955801e64761d8552a9cc206195694a438ab0b87cfe69f9ddbe9c29f69cfc50"
+    rebuild 1
+    manifest_sha256 "e6f72dd432fa25e2cd06b8e37d4ef52e7580eab7f4bda651b4a8644cb66e35bd"
+    sha256 cellar: :any, arm64_golden_gate: "6ce75fd1640eb87dd7c73e749900c2c29f48ad9b6e8d671d1c7ee8273749c8f4"
+    sha256 cellar: :any, arm64_tahoe:       "bf1792d7a60f267ef890b2e21d4b6275b076341db258b62ae6ff7d122d4fbdfe"
+    sha256 cellar: :any, arm64_sequoia:     "4a19305bc04b5f483175715848091471f7b710e941c2c8c8f38ad15187758be8"
+    sha256 cellar: :any, arm64_linux:       "7a84c6755ea6c5b4df7844e2ed8e8296da3048b32d49c0adb3aba1812064fb6a"
+    sha256 cellar: :any, x86_64_linux:      "91ac62d63202e23c5ed584ff81bdabc7c6a8272fc225c94df6f08b1fb7bce866"
   end
 
   head do
@@ -49,7 +50,7 @@ class Libpng < Formula
     system "make", "install"
 
     # Avoid rebuilds of dependants that hardcode this path.
-    inreplace lib/"pkgconfig/libpng.pc", prefix, opt_prefix
+    inreplace [bin/"libpng-config", lib/"pkgconfig/libpng.pc"].map(&:realpath), prefix, opt_prefix
   end
 
   test do

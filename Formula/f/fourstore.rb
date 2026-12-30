@@ -6,15 +6,13 @@ class Fourstore < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "a0a2486a675f23a663a163393c79be4168e43cfe597edbe04fb29a21f7661bab"
-    sha256 arm64_golden_gate: "d996ce164477edbadcb7c106ded0ad77bd030ee31ffbf4d89c7d67e1a7b02ced"
-    sha256 arm64_tahoe:       "b5bfc32e285c9053a23c919b79ac99292f2a32f398b0df4f5170958980c51c74"
-    sha256 arm64_sequoia:     "c92babcce0a867b6e4f2de75872cde122080806cb9c3e25617bbdf1e315949db"
-    sha256 arm64_sonoma:      "75dd61e3fd948f8333871e6d754cbcbf165cbe1cf3de532c468249e90173431b"
-    sha256 sonoma:            "e545cbc9634a29e02332ae7cb504d78cbb484f0d15570a419a768a134f523b33"
-    sha256 arm64_linux:       "b59ab5aab501077629783f0222cbfcfb0a5ae19b67305b65a698a072b60b3af1"
-    sha256 x86_64_linux:      "a62ef47eb3830f72cb11136f3806c4aaa712564825bd91bf31e2f02362e8b05e"
+    rebuild 3
+    manifest_sha256 "2481296c6c26989860611deb246defa3901b816bec436f43cb6bd16fb7edfc94"
+    sha256 arm64_golden_gate: "d82ee27844540be029a668e4dc65833833f084821e7a72ea05b12c1b5f348b9c"
+    sha256 arm64_tahoe:       "bb03f3ec1dbefae433d13dd8e4cf457eb79b6e7ed5546cd5f8785667d9119c58"
+    sha256 arm64_sequoia:     "144b7b1025c177ddddf6bbe9c0cbd7e70290706a8fd69eb78a44d0120037f926"
+    sha256 arm64_linux:       "03c7a46303f10c3328c0b562645e632e758b576637a153001747c536ca6d47b6"
+    sha256 x86_64_linux:      "6ab3fdd155d0953194f31a7e64591329cd9bd728bc9e71559ff115da6931bab6"
   end
 
   # Last release on 2024-05-10 and needs EOL `pcre`
@@ -26,7 +24,6 @@ class Fourstore < Formula
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "dbus"
   depends_on "glib"
   depends_on "pcre" # https://github.com/4store/4store/issues/167
   depends_on "raptor"
@@ -38,7 +35,7 @@ class Fourstore < Formula
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
   end
 

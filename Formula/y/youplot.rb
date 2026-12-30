@@ -4,14 +4,15 @@ class Youplot < Formula
   url "https://github.com/red-data-tools/YouPlot/archive/refs/tags/v0.5.1.tar.gz"
   sha256 "fc03eb077f77405d4a9a834b1f5ab526a67ab3dc57e37684a10b3a971ca21397"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "37818e4c68fc9f34a353a20006960263eec89b64d20cec9e257d4b94fab41d06"
-    sha256 cellar: :any, arm64_golden_gate: "f49c2f1b4061e5bd85c0c5a770442abbd726aab248ca178d16e6acce3d47882a"
-    sha256 cellar: :any, arm64_tahoe:       "63e239994b87af2456b4bb9b922b2abdf2a2995580a8ea95c28c8c3b7e63df6b"
-    sha256 cellar: :any, arm64_sequoia:     "dbbc4dfd6c02ff3d47f9cf0a7224bd4f9308758c6a80e33af58f316d938278c6"
-    sha256 cellar: :any, arm64_linux:       "3e56d7766fd50706ded5d16eb459968954c25163e9193cc222c16f7debb3519f"
-    sha256 cellar: :any, x86_64_linux:      "55b1ac5e305535803500babe6fe79c01095da37a56411d960946860d4f4d5959"
+    manifest_sha256 "a1ce9eac02edbe97c874c86860a8a223d2f870ed2bfd41faf4a0cfea7f1897c3"
+    sha256 cellar: :any, arm64_golden_gate: "64bdc6201e3e1ba7b38fa7330daea02355e167e0ee36fe25ce98bd2e6e400f40"
+    sha256 cellar: :any, arm64_tahoe:       "0e6afd60b58e9b52171bd7006bebbfa0a811b0c105d61bb4798f4481c4745d79"
+    sha256 cellar: :any, arm64_sequoia:     "ba0061a02d1e4b42dc8772f108c162c911a74a408158722bd94690685f56f596"
+    sha256 cellar: :any, arm64_linux:       "39d1ee5382f1d53b6d09d69ddaea41d24805f34a75310bf132f0ae1d8563813e"
+    sha256 cellar: :any, x86_64_linux:      "0d74ede745e7553bf24ade44757368d556f8c7358ee15c0fdcec67b01fe911e0"
   end
 
   depends_on "ruby"

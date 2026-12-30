@@ -1,8 +1,8 @@
 class Gitea < Formula
   desc "Painless self-hosted all-in-one software development service"
   homepage "https://about.gitea.com/"
-  url "https://dl.gitea.com/gitea/28.5.0/gitea-src-28.5.0.tar.gz"
-  sha256 "a607b4d3d08913d5e2000e646b0310edc1d62934a181d5443907aac4164cab9a"
+  url "https://dl.gitea.com/gitea/29.0.0/gitea-src-29.0.0.tar.gz"
+  sha256 "dd12c9ac166cccab15d21149967bec696505477a43b1140fe0af7521d0566834"
   license "MIT"
 
   livecheck do
@@ -13,12 +13,12 @@ class Gitea < Formula
   end
 
   bottle do
-    manifest_sha256 "d1ad9cbd39bfc7ee40ac50fa95b49abc268fd0edafac5990bd79a04809fd5259"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bca4ae13d99db61ace89e9b5390524d0fa092437c2e10034a17af6fef97cd7eb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5071fbfc8fc07233a333f936a652e297c4957d59ed1389fe8af8923fc05c397f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d7a1e2ed82d3f60f6a9c78ff3f0a69db0c29cb53563a512aa0ec18e547e12303"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "90554ea095c4d20ea282042f1c4c5547c69f8c929bb0daf699f0d7f5fa9d068a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3a042bfbfcc7398cb31afafa9e2755686ecf24bcee4a6dac5eb93af334ef27d8"
+    manifest_sha256 "49feeda8bf2487fd201fa5b9c17343503669107bd6ff867efa23c3af7111800e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c121d8bdb5a2bc1696fbaeba1998261f5369e8ae4d0cffb8f2319ec1c603d43e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca759789fd5c018e0ed4f7654f3dc18732e5bedc0378cad0a6037f02462dbe21"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0c991010df16d1d25c721f9447dcfd0d132d2d0c15990053ee32a5a61dae4d5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7985f1d2e4ef3560761af14e3379ffcc7806777e56f2111289df4f060749ca5b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dfaeb616954e598e59abc2fcf2bf539b6a8cb9b27e3809e1b64acd58296fe3e4"
   end
 
   head do

@@ -1,17 +1,17 @@
 class Somo < Formula
   desc "Human-friendly alternative to netstat for socket and port monitoring"
   homepage "https://github.com/theopfr/somo"
-  url "https://github.com/theopfr/somo/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "b084d1617055f39f17e3ae08fe1fdba023b43f8f928c8edf53af0f8ce8a2b14a"
+  url "https://github.com/theopfr/somo/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "f9774698b28e6b1ce3d403108c17e7f77165dedbec57304eb285225ba495a648"
   license "MIT"
 
   bottle do
-    manifest_sha256 "32d95724891e2d0dc3ad367bd3ca721bbc380c62030323457a878c10526fd0a9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8826ef546d774f92e50abe497ebb76c2e43540523e3f01d4174fd9f6789bd353"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "146bafc46a5f5f0a5bb07d27125b058d791b704bb60a53ab124b01e820b2e84c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68702415cd111e77cfec890ff7d5b43a9d31f8cde891780f7976337f3d574013"
-    sha256 cellar: :any,                 arm64_linux:       "dfdd0700a294c6a63d425abb579f9fb7c7d905f39276cdda938cb3bf809eac37"
-    sha256 cellar: :any,                 x86_64_linux:      "4b27bdc8f7a688a694eb3b736ac0a27da9dda1d48288ea12ee862516e72620cc"
+    manifest_sha256 "6f3b1428c6555f1367c0de5daa7a79d74e8b01b2a4ddf16e0a8b508b396f7957"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad46b12dc0a1f43c008e984e80f2f45e1a1e60e4e7210530583d8ea5c40fca85"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "14d9dc6756a63e6cf0d8ce52edc7b19c9a5babee261b51bead9a7df5a0ec4d71"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4fa23ee2f9ed8192b8822ffedabda35394ad434a382b101816dd996d5b64e774"
+    sha256 cellar: :any,                 arm64_linux:       "257d9540c96b45708bf0605834160acdfd530733e62c15366c9d6fd3c23913f4"
+    sha256 cellar: :any,                 x86_64_linux:      "52cc972fc5d6f29fad613079886a95712bd56118c3c7c6f4561a33a60ca828a9"
   end
 
   depends_on "rust" => :build

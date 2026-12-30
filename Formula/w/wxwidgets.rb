@@ -14,12 +14,13 @@ class Wxwidgets < Formula
   end
 
   bottle do
-    manifest_sha256 "0b8f8d48ea0f9fd597ea75c271b4c1e1fc7083d59fbc041c5cabdbd57a720fe8"
-    sha256 cellar: :any, arm64_golden_gate: "837c92c94e565ff96b322b60eec40ce74690aff38da18f3dae095f49f45f3db5"
-    sha256 cellar: :any, arm64_tahoe:       "e78734afee36f716624c656930e2ea48427c55709c406e29b25cb0aca0d27945"
-    sha256 cellar: :any, arm64_sequoia:     "bb32f3bc9b44c293cf550699f747af012d26f8a5e14c2ef6101cd798d9ce8779"
-    sha256 cellar: :any, arm64_linux:       "c0c826deb91ad0405adfbdd3bd0bc543568d2f93de6f4b2d97760bb185639d20"
-    sha256 cellar: :any, x86_64_linux:      "f4ec178b71fd2ac6d4a7c2698467a80fc7c57e195884152ce60b3e1a44eeba2e"
+    rebuild 1
+    manifest_sha256 "6e1045963c87f02e918c6342fd8f602345c14fab3541df81ce105b41273f0206"
+    sha256 cellar: :any, arm64_golden_gate: "4f9443b09e254350ee068f32343cdbea8639c00dec460a6c90381f17c3f15a9c"
+    sha256 cellar: :any, arm64_tahoe:       "5293e4ccbc24bb664485ae3cd80be5cfd24fab5ddf2c4f0a8bccd2afc0393969"
+    sha256 cellar: :any, arm64_sequoia:     "498cf07e8968063538e3746ea0b63d9c6f12d49a7afc846b2126b566fd56a5c8"
+    sha256 cellar: :any, arm64_linux:       "d84e9fa9b75f629398562393dc6ae77f6b996c4ac374acb477ac9bdec04df710"
+    sha256 cellar: :any, x86_64_linux:      "02b2647298dee7083ff791ed45b3632874ffdc549dba3658789f8aa404a584d6"
   end
 
   depends_on "pkgconf" => :build
@@ -38,13 +39,12 @@ class Wxwidgets < Formula
     depends_on "gdk-pixbuf"
     depends_on "glib"
     depends_on "gtk+3"
+    depends_on "libglvnd"
     depends_on "libsm"
     depends_on "libx11"
     depends_on "libxkbcommon"
     depends_on "libxtst"
     depends_on "libxxf86vm"
-    depends_on "mesa"
-    depends_on "mesa-glu"
     depends_on "pango"
     depends_on "wayland"
     depends_on "zlib-ng-compat"

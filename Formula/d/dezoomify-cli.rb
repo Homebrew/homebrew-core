@@ -19,7 +19,10 @@ class DezoomifyCli < Formula
   depends_on "pkgconf" => :build
   depends_on "pnpm" => :build
   depends_on "rust" => :build
-  depends_on "openssl@4"
+
+  on_linux do
+    depends_on "openssl@4" # Uses Secure Transport on macOS
+  end
 
   on_intel do
     depends_on "nasm" => :build

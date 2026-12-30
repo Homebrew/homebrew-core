@@ -1,18 +1,18 @@
 class Nless < Formula
   desc "TUI pager for exploring and analyzing tabular data"
   homepage "https://github.com/mpryor/nless"
-  url "https://github.com/mpryor/nless/archive/refs/tags/2.2.0.tar.gz"
-  sha256 "8c6c58e446c2d6e35b195c1edff7ce7a908fc91ab3a87bd07286fe9841074627"
+  url "https://github.com/mpryor/nless/archive/refs/tags/2.4.0.tar.gz"
+  sha256 "39877d5838d3d0fb61cbc7c369fb4455dbc0a164bc899d11270ea32c2fe52f90"
   license "MIT"
   head "https://github.com/mpryor/nless.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3cef4d6a847e7eaa8399f22735864cacc0c6a57cdce21d67b51b82fd08f5e5f0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "949e17f2d6d9390e65710ac3fb734a3480d27dbf8a4e5e0753e75490d38aefda"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "54f4b3e2744dcb6ef51682ddd2a583fb0e9c1ef0bc31b0e22e466267028a9d7f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73ad62cd6f1be8356ec3b840f094c1bbe955b596ce016cdd8c6af79ecf44dba7"
-    sha256 cellar: :any,                 arm64_linux:       "4a2c956eddd73601e987d9fc20ec536b43b54e00efed1338e2270d8da855aa82"
-    sha256 cellar: :any,                 x86_64_linux:      "39de99d5526f4e5ae0395fa1cf52876c9e20649cf228a02213612b847e11469e"
+    manifest_sha256 "97173fff0f6cf91a60aa6d1013c86a7dbe0e5cf9fc28341367b1269d16023f43"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6d47f2d16557fb2fc315b96972c30c33f2f977664ca7c7ff0a670a16cc8809c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "45d5bc9b8277059cdfb52ee6ddabf12094531232d3917d9752fb958c9dd19daa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb874341ecc69a1a8a132aad800531edb3ad1bc8cbd31498f53b7cfce9470b34"
+    sha256 cellar: :any,                 arm64_linux:       "b22ee4859a55cdcb69fa70abcda4820926a96a534a566e8991578e6b62194483"
+    sha256 cellar: :any,                 x86_64_linux:      "adfeea9de00b5bd7d8e305d2b808bb13e15a9248907576d435ea9aad1cd242cb"
   end
 
   depends_on "rust" => :build

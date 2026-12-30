@@ -17,7 +17,10 @@ class Threatdeck < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@4"
+
+  on_linux do
+    depends_on "openssl@4" # Uses Secure Transport on macOS
+  end
 
   deny_network_access!
 

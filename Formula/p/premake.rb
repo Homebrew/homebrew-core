@@ -8,16 +8,17 @@ class Premake < Formula
   head "https://github.com/premake/premake-core.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d4d77b3203f687b8f29107638b23d92cc868f9a2db62e7601e4bb8d0a180a3bf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb3a10cd4d06c6a765e9420c9e96093328401a9e3396d443942931b55f78ce5d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab86f4550238dccd1dc4bf648add5bb9e8115f326306bf30058e015f165c409d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72788f973fac2ecec163b6489253ff21c990d4aa710f1cd272c6a94f6b968af2"
-    sha256 cellar: :any,                 arm64_linux:       "11eefadb7a7d317a294614c48374a2c02c635202439d147622f250d87f77b1da"
-    sha256 cellar: :any,                 x86_64_linux:      "09b1c4d00cab87ccda6448c3665d06314914a9a24038343f32ba2d33c008e60c"
+    rebuild 1
+    manifest_sha256 "417e109266ad56b0fc9da894a2ee8be619e40284e88b890e7a62890f33703f55"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "788618e906dabd22edd001b9b07d59d578cc89bf76e7b54c8691a84de030ef8c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42378504eb63f6a1c7661e88ce2e85c5c8f426f30642babfd4bea6d1fb2ea7c8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f289497e3e783cf88a420d6ba28bb349502dec472dae2dc331fc5a05d22337db"
+    sha256 cellar: :any,                 arm64_linux:       "d110409054a8b8f63142eb2668d5b2140598b693bd5e262c5e9e5a1960ea9380"
+    sha256 cellar: :any,                 x86_64_linux:      "54813a07a26527567ec10d904b765ca2e588a421cb90eade219d6c799fafeaf8"
   end
 
   on_linux do
-    depends_on "util-linux" # for uuid
+    depends_on "libuuid"
   end
 
   deny_network_access!

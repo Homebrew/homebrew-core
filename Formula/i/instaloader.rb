@@ -3,13 +3,13 @@ class Instaloader < Formula
 
   desc "Download media from Instagram"
   homepage "https://instaloader.github.io/"
-  url "https://files.pythonhosted.org/packages/d0/61/c05ba30457c2c125980a8953cc32324087b49f7cc482731afa4e9acecca6/instaloader-4.16.1.tar.gz"
-  sha256 "5613cbe1bf1f24c19c955e3fd063ada9809ec442da76e9b4753bb1bf817d21ac"
+  url "https://files.pythonhosted.org/packages/f4/6c/30f98557df18b2d54309682e0619b684749f927575fc8a0ee208c66c619c/instaloader-4.16.2.tar.gz"
+  sha256 "cf1ac032b063a2033a78919ac511bf750d43274150a6f65753d21573704f0886"
   license "MIT"
 
   bottle do
-    manifest_sha256 "c0494792869691017d4d29b05b981c89b5b2735102bf1f61254248458b41ff37"
-    sha256 cellar: :any_skip_relocation, all: "263ab64552bad3e400149b07fe9726996c94bf32130ceb73c5bebc5cbae36818"
+    manifest_sha256 "a2d25ce2fc3fb5aa11a6da2df311453aa5396227fb83e27fccf9e63c77fc8831"
+    sha256 cellar: :any_skip_relocation, all: "775ce6deded863e946115f8a83127e0a4039bfe22c999e53a78013b9772a6eda"
   end
 
   depends_on "certifi" => :no_linkage
@@ -23,8 +23,8 @@ class Instaloader < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "requests" do
@@ -33,8 +33,8 @@ class Instaloader < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   allow_network_access! [:build, :test]

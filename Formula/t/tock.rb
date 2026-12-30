@@ -1,18 +1,18 @@
 class Tock < Formula
   desc "Powerful time tracking tool for the command-line"
   homepage "https://github.com/kriuchkov/tock"
-  url "https://github.com/kriuchkov/tock/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "e1bcdf6cc2a1b642b6acc3084902ab33cc32334f7bd20207f2ef0dc06ae94586"
+  url "https://github.com/kriuchkov/tock/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "727bfb7123cdfbe4e0d0dcb31fcf90acd80f80f6d65dfdcd1991bd63cbb43b0c"
   license "GPL-3.0-or-later"
   head "https://github.com/kriuchkov/tock.git", branch: "master"
 
   bottle do
-    manifest_sha256 "67cfaabcb0d63d150e63ef2058eb480840926deac53f629da13b435e95248546"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "221b7a774affdeb83d48d9764682510cb263352c10b510ffd54a9362104ba4be"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8fb4f04413e5fe7ef9dece8ec53cbdfbf417e4abfc1e594765626a3e982b26c0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dacf74c3cde7240790338a27a3c4b86756e926f7d8e9f5584012226d25ede002"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3cd7eba92ef846229117c6e7d1eef685b935c90e13bc37b7a42a5d184b071ba0"
-    sha256 cellar: :any,                 x86_64_linux:      "60c13d6e0defd365e51d58ab4fd5d8db7f9f8ebaad073a1bcc8db89f584b5fe6"
+    manifest_sha256 "ce14a295c500754c90f81fc298a67fb1e75fb67a5a65132af51f846d755a2c04"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dd6961d29baf1d780954d2266b0c12b6504e5abc073eed8c556ed26d0c95436e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "77fb863802e11ae3e63811c67d4774fa137f076f055d80021b47dd38f1e55088"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "13fae29399270005e8d3481d105a532262815b0008f9b50a9c27421e7e1baca0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "029698f80c8dc66c1eaad938b2f0f9c23a514f685858ac688b029dc03e6ae938"
+    sha256 cellar: :any,                 x86_64_linux:      "7bf68b871f65c28d303f6ddb1da2a617e5c915533061afbbfa2e502d18e773ea"
   end
 
   depends_on "go" => :build

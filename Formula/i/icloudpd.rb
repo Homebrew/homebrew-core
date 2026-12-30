@@ -5,18 +5,18 @@ class Icloudpd < Formula
   homepage "https://github.com/icloud-photos-downloader/icloud_photos_downloader"
   # We use a git checkout as scripts/patch_version runs git commands to update SHA
   url "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git",
-      tag:      "v1.37.0",
-      revision: "3801d2676c32f8c173c92e64026a8ce4e97cb677"
+      tag:      "v1.37.1",
+      revision: "fe65bc4d62053e95157395453b33d0193de45e1f"
   license "MIT"
   head "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9d1da4056604192e87e491c89d96d99751e527f15c6718e50e40f016471a004b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d2672e4678872d31613d8e137d068fc929645b47f3e4b6d0d5c51dd4eddfc3d7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d7e33d7512381ede8d230f3cce100de65ea47fd447eb6f25da21ee8f60cc7865"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4aec1c206cd5d93f814db70e1b3e5f6f7c26bfab9c1f97947fb15158c50ef5de"
-    sha256 cellar: :any,                 arm64_linux:       "735e4ed504429c82520b440525706c896f2d94748fac2ace3b085cf1e7bf557b"
-    sha256 cellar: :any,                 x86_64_linux:      "012d7c89326dbd8e0f99ba872f1eb497d5bc79fde349f89358e522c0ba0d12bc"
+    manifest_sha256 "05288ca4b9957e42046c800ec26ce4fe0a09f3a794f5792263a4f5bbbf71fd94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1566c033f5d1bec079a21ebebd26a46ee7a2d36f0cb51f00c2b3797591872095"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a37355921e018832793be624341f7015c2660ee4c540c4058deb10589a5f9c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7275724a9c751e290e6ba8b130eae3cd1c968e546529c3b982c1a167a34acff"
+    sha256 cellar: :any,                 arm64_linux:       "2e2c1efba3f16e9109002fe8cfc9176a03e99d846bd3afb3c082b7bfe6d8e778"
+    sha256 cellar: :any,                 x86_64_linux:      "198eba8a7160e2c65cc163ecc2732fb452721815fd1d3c005459c5d63506ddff"
   end
 
   depends_on "certifi" => :no_linkage

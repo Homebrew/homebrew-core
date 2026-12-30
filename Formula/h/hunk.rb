@@ -1,8 +1,8 @@
 class Hunk < Formula
   desc "Review-first terminal diff viewer for agent-authored changesets"
   homepage "https://hunk.dev/"
-  url "https://github.com/modem-dev/hunk/archive/refs/tags/v0.26.0.tar.gz"
-  sha256 "d8348c4ccbf4f71d520decfd7e8e9c4432bb5702c73ea8f8f7e869e654520a99"
+  url "https://github.com/modem-dev/hunk/archive/refs/tags/v0.27.0.tar.gz"
+  sha256 "176ac726d22637d17d037738bcf73d53ed2091d416448f4581e50f179a8e55eb"
   license "MIT"
   head "https://github.com/modem-dev/hunk.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Hunk < Formula
   end
 
   bottle do
-    manifest_sha256 "89db6446d80c4834fa6f5145c5f1ee76b92214379b1309b2e248b14bdbf61380"
-    sha256 arm64_golden_gate: "0052db833dbbda928f9f42a663bf4bdd2f76a321a74f97e6ff21e4b5b0f6db10"
-    sha256 arm64_tahoe:       "f52902c4679c2382b9bf0d868336bf2761f8afdd4448ff41031ad11641ca369a"
-    sha256 arm64_sequoia:     "177bd3f0d9e677c3c175d6dd8bb6216ae415221c4291e8dd6c7d6dfaa54c5874"
-    sha256 arm64_linux:       "0e33f5b4f4fce53d76eb6827b0d9ea7a0dee6129a0f5c7be4913dab9eba1096d"
-    sha256 x86_64_linux:      "95eb03153f0d38eab894232a8e9eed19e71f85c05fc6d29817c62de76d321fa2"
+    manifest_sha256 "0ac42d3c5e9cd241adc68c74f344dc0c9ffecd0d4ae2065d2e0d1e67a9af64f6"
+    sha256 arm64_golden_gate: "a7cefb1189b6f26e2a24b1a180b0e2b6d5c7b5baf1a7e366b03c1355ebd94e4e"
+    sha256 arm64_tahoe:       "d76c32dec29599cfaee2cb7dce9542fa8c38a7d135eb19fca9f50395ae4249aa"
+    sha256 arm64_sequoia:     "3dfe5284cf6191c0d7e2e6389dfa76f2e3d6725a842875407df95a9149bc83c6"
+    sha256 arm64_linux:       "1f8671b1cb777b865c38fdd7cec89f847951f9848f3377bb9193f3dfdf560fcc"
+    sha256 x86_64_linux:      "9bf4ce079d8fbec42b176435297076cd0296bc3dfefa573c692d7910c5f4597c"
   end
 
   depends_on "bun" => :build

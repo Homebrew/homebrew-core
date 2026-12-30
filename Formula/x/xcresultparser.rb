@@ -1,16 +1,16 @@
 class Xcresultparser < Formula
   desc "Parse binary .xcresult bundles from Xcode builds and test runs"
   homepage "https://github.com/a7ex/xcresultparser"
-  url "https://github.com/a7ex/xcresultparser/archive/refs/tags/3.0.0.tar.gz"
-  sha256 "bd68629dddbbd71da01be69266bed0987eac973d1f2b497349282fa89b7b96c3"
+  url "https://github.com/a7ex/xcresultparser/archive/refs/tags/3.0.1.tar.gz"
+  sha256 "e8b3e7492f74eaacd062bd18f98b928244981d236c37d536954b5ae33887da48"
   license "MIT"
   head "https://github.com/a7ex/xcresultparser.git", branch: "main"
 
   bottle do
-    manifest_sha256 "87547e1bf8f7973c343986b40a2faf58e57ddf33438a655a14548abdd644f2b5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99b7df49ee3b582e1b3266a33050615f6e11d1cbc96a7d04f462cb2e45daa342"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bae2567a29616506108afb55136cbf7fbcd16d3578d15a6297aac13811f4bc6e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b554b904b42e42b01509fb770131375a4829edb54ae84b1656b044fc076a1f91"
+    manifest_sha256 "83c6e17f3ec12e4a7428bff3f133d416f95ca8b870980d02db43d3c2eae08325"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bcf887cc53ce66049e3d2f8091f187d40fba9b48f63912501e671e196194d96a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0e21d7045459f714539deaa90362ac0ededd7dbaa00b6bf254b97426682048fb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f93391ba19ae6e1bd6a377f756ee8beca6d6b6a05a529603a64745320da97269"
   end
 
   depends_on xcode: ["15.0", :build]

@@ -6,12 +6,13 @@ class Xroar < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "7b52841968de023d05133b4b70af347c1ba3d3b1b904ef8e0d2fee0b2ba5beec"
-    sha256 cellar: :any, arm64_golden_gate: "907102152aca4756e8de67a34cad2c3680bed7114a922811bbd8cc99ab99402a"
-    sha256 cellar: :any, arm64_tahoe:       "9311a78f485ab94417bff88fece1997147012afefe0b913c85d92cdbda06756f"
-    sha256 cellar: :any, arm64_sequoia:     "8a6aeaf56d22e4428a8cbe54046a1753f731a4b9c874eb3410d940d16884ae56"
-    sha256 cellar: :any, arm64_linux:       "4c651acfa66e4d6c4905f3f5c1c599444781528cc206e1f021db070941a81951"
-    sha256 cellar: :any, x86_64_linux:      "6ef152807a40a61029abfc231808fcfe3c07372ef32923430823ff1eb199b8b0"
+    rebuild 1
+    manifest_sha256 "3c3e76075a76222727c2af2131c5a8f24d865486009b44fa51dc078d13765b37"
+    sha256 cellar: :any, arm64_golden_gate: "563d45c6389d3d04b11ab59026582c2647a409f47508aa2966b9245e261d3d68"
+    sha256 cellar: :any, arm64_tahoe:       "660b4e2af1a393d2087da5924fa627c07447c96178f3391612eea758eb375fc1"
+    sha256 cellar: :any, arm64_sequoia:     "fba2495a5384abeae463ae551da020247082b01d46dca2101704ebce290596d2"
+    sha256 cellar: :any, arm64_linux:       "40b6fa97b25b83c5fe19937794874ea82c3ca0b202369a748c316412ae387510"
+    sha256 cellar: :any, x86_64_linux:      "fabe25d5bb333ca2fff97b2378b43171f9eccbdbc381b47d25417b4fc6f5fcf8"
   end
 
   head do
@@ -30,7 +31,7 @@ class Xroar < Formula
 
   on_linux do
     depends_on "alsa-lib"
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "pulseaudio"
     depends_on "zlib-ng-compat"
   end
@@ -38,9 +39,6 @@ class Xroar < Formula
   deny_network_access!
 
   def install
-    # Fix compile with newer Clang
-    ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
-
     system "./autogen.sh" if build.head?
     # Keep SDL3 from being selected through sdl2-compat's transitive dependency.
     system "./configure", "--disable-silent-rules", "--without-x", "--with-sdl2", *std_configure_args

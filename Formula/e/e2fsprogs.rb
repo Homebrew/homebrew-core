@@ -7,7 +7,6 @@ class E2fsprogs < Formula
     "GPL-2.0-or-later",
     "LGPL-2.0-or-later", # lib/ex2fs
     "LGPL-2.0-only",     # lib/e2p
-    "BSD-3-Clause",      # lib/uuid
     "MIT",               # lib/et, lib/ss
   ]
   compatibility_version 1
@@ -19,19 +18,20 @@ class E2fsprogs < Formula
   end
 
   bottle do
-    manifest_sha256 "d151bc1c590672faaa332a080f21ea4cc54a35e7bfc4a4d870f3ad408abdc377"
-    sha256 arm64_golden_gate: "0973c1fb0fbc8a20d7890376c52e992ba79433ee7e3fd79a43639f318bf35ee2"
-    sha256 arm64_tahoe:       "f8024861ae8b5a645374d7960a5b5e3c41576c792712925d55deb186a74a1d06"
-    sha256 arm64_sequoia:     "753c95aef34725e1bc3a4778a6c3073596b8b3a2b32bb18ec4f361fce747813b"
-    sha256 arm64_sonoma:      "c2c812d2da0ef0aa70a6f4962c832fd6636efad99344941ce0654173e7c8a297"
-    sha256 sonoma:            "5985432543778c6ebd6358ecaa2f9fb508c1a9cc6393117597d505b489d8a7a3"
-    sha256 arm64_linux:       "7dc8e4683b77882347b8dcd2cc2b82f2943fca8c30db51795bf33d2f260fd7f5"
-    sha256 x86_64_linux:      "28c57ec49ba06d7c371755737e6ab04a23fa733ef82a83b05a9da2871e8f8215"
+    rebuild 2
+    manifest_sha256 "1cc30632afb6055222a272c7f44b1e7492eb30b30a2de853c50a422f39a3bf9f"
+    sha256 arm64_golden_gate: "1bbd36b69630917262035b9b55371b1c330aa8b6165e161015cea9d55c1ee86b"
+    sha256 arm64_tahoe:       "560e241def6cb6766b929057f0a916e329cc08ba691325f1a5d3c64b3675ea20"
+    sha256 arm64_sequoia:     "a4b29476c1ffca5a81a19ba12de1d2551dda9857effdcb134fc0a6705e6a99a1"
+    sha256 arm64_linux:       "af8dd1d3d11baa177ef6a1930bcbe0e5f29c87323b87d8cc686bc626dce2b61c"
+    sha256 x86_64_linux:      "e7c4c169143f7c9ac9e52892868b90a0a559d3b34bcb15157c1663261f2ac067"
   end
 
   keg_only :shadowed_by_macos
 
   depends_on "pkgconf" => :build
+  depends_on "libblkid"
+  depends_on "libuuid"
 
   on_macos do
     depends_on "gettext"
@@ -39,37 +39,31 @@ class E2fsprogs < Formula
 
   on_linux do
     keg_only "it conflicts with the bundled copy in `krb5`"
-
-    depends_on "util-linux"
   end
 
   deny_network_access!
 
   def install
-    # Enforce MKDIR_P to work around a configure bug
-    # see https://github.com/Homebrew/homebrew-core/pull/35339
-    # and https://sourceforge.net/p/e2fsprogs/discussion/7053/thread/edec6de279/
-    args = [
-      "--prefix=#{prefix}",
-      "--sysconfdir=#{etc}",
-      "--disable-e2initrd-helper",
-      "MKDIR_P=mkdir -p",
+    rm_r(["lib/blkid", "lib/uuid"])
+
+    args = %W[
+      --sysconfdir=#{etc}
+      --disable-e2initrd-helper
+      --disable-libblkid
+      --disable-libuuid
     ]
     args += if OS.linux?
       %w[
         --enable-elf-shlibs
         --disable-fsck
         --disable-uuidd
-        --disable-libuuid
-        --disable-libblkid
         --without-crond-dir
       ]
     else
       ["--enable-bsd-shlibs"]
     end
 
-    system "./configure", *args
-
+    system "./configure", *args, *std_configure_args
     system "make"
 
     # Fix: lib/libcom_err.1.1.dylib: No such file or directory
@@ -80,7 +74,6 @@ class E2fsprogs < Formula
   end
 
   test do
-    assert_equal 36, shell_output("#{bin}/uuidgen").strip.length if OS.mac?
     system bin/"lsattr", "-al"
   end
 end

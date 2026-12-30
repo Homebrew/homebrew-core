@@ -13,12 +13,13 @@ class Widelands < Formula
   end
 
   bottle do
-    manifest_sha256 "a337007f71043fe7380aec98ac74ded66a62660fe9960c359af9c1ae2c1f6bc2"
-    sha256 arm64_golden_gate: "63bb9b78af798e5415ed7679770a2c95c83eaa4218da323c12a8fc3c393b94ec"
-    sha256 arm64_tahoe:       "fea3246a6ba975edd1ec470f45d44e468088404448672b8128bb3c63dcffee7a"
-    sha256 arm64_sequoia:     "3ddc7c9038201cc9be0502efedce21028c32929ca18bf865f8a7e425f69df4df"
-    sha256 arm64_linux:       "917d581731a5db0710ae57f03c5baec1ec24714e0ca91c98359e0dbb73d539ee"
-    sha256 x86_64_linux:      "aa01863ac085aa98ab9f449980e5a58cc6325ac8adac6b3e567a5c0b6aee535f"
+    rebuild 1
+    manifest_sha256 "c0fd90a4ae3eed403af9724ac699e4e03f7f34dc1fb4c93b44d0bea77ae7eb21"
+    sha256 arm64_golden_gate: "9618324e24c08d53d760bc98295948c2d2b9e88937dfe544844e7c37941a1f79"
+    sha256 arm64_tahoe:       "506d2aa46a82866df054b9f7ba4c06892fea0e5235b64e0e386483d1e83176b1"
+    sha256 arm64_sequoia:     "4a2aec97858c047355bae549e0a6f506857aa7f5bce3339512bd333db2bd4ba7"
+    sha256 arm64_linux:       "c1f957d64474552bf8275e0f82feebdca01af0e5741f12310f00b7e758970fe8"
+    sha256 x86_64_linux:      "fe121f77596898c0e53bc4873edaecaee6191a8136eb2aadac61709d2c5e5213"
   end
 
   depends_on "asio" => :build
@@ -44,8 +45,8 @@ class Widelands < Formula
   end
 
   on_linux do
-    depends_on "mesa"
-    depends_on "zlib-ng-compat"
+    depends_on "zlib-ng-compat" => :build
+    depends_on "libglvnd"
   end
 
   deny_network_access!

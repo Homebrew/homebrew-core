@@ -13,8 +13,8 @@ class Libraqm < Formula
     sha256 cellar: :any, arm64_sequoia:     "562eae89ec18a9e0fe45e3c3337e029802fe59263acf4fb4da8509c8a6986a43"
     sha256 cellar: :any, arm64_sonoma:      "4b8a1afeeb2e0a26d645fa7af7f141df7b72f62ce0be71b68d0b7b81e36b8fb6"
     sha256 cellar: :any, sonoma:            "d97d2ceadd75f4d04d4dcec710e804acf7c7843e975f2a89d19314807101c172"
-    sha256               arm64_linux:       "06e46b668a296337559f390e852f76677dc4b31c9ac691d95fab45d19f4c623c"
-    sha256               x86_64_linux:      "fd5e6f285625d73d32d5869a0d364479c2251a7a7e53ecdbc477444631cf8603"
+    sha256 cellar: :any, arm64_linux:       "06e46b668a296337559f390e852f76677dc4b31c9ac691d95fab45d19f4c623c"
+    sha256 cellar: :any, x86_64_linux:      "fd5e6f285625d73d32d5869a0d364479c2251a7a7e53ecdbc477444631cf8603"
   end
 
   depends_on "meson" => :build

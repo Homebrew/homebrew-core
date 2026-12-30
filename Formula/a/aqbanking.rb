@@ -4,7 +4,7 @@ class Aqbanking < Formula
   url "https://www.aquamaniac.de/rdm/attachments/download/654/aqbanking-6.9.2.tar.gz"
   sha256 "244b5f7a139f829928f5cdc3f5f7488517b3e8aa63625a92741c3efc1892bb3f"
   license "GPL-2.0-or-later"
-  revision 3
+  revision 4
 
   livecheck do
     url "https://www.aquamaniac.de/rdm/projects/aqbanking/files"
@@ -14,12 +14,12 @@ class Aqbanking < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "b7d3b5e58a99c9dfd7e63ca1c15a337f7476ae2ed3de6ef52b31c5e8add0489c"
-    sha256 arm64_golden_gate: "629e8f3ee5692f3f5538cfb704ff8f23ee3a4cb38bee5fc8ec2fc8c5c8d77782"
-    sha256 arm64_tahoe:       "0df5c83604300fc1b70b8549c0559841496a02e0f1ba5a6f103c59f17aaaf6b4"
-    sha256 arm64_sequoia:     "4fc0da60ea3cf71d31af15da9fa781f36f5a9278fa43a125127b4705f33b972e"
-    sha256 arm64_linux:       "93f030d976154906be9e6751ee680b37a4f29c07dd152eee759f5de18ee35103"
-    sha256 x86_64_linux:      "7fcefd526dc83eac4bdf3733e311bdbe094e5a1cb12f7d41f30e6356de68c907"
+    manifest_sha256 "e0df21abf84a9831dbfc56a4ee5cc06c728b091226cbe808a9c50b66c38ed72f"
+    sha256 arm64_golden_gate: "06cfbde378a5ee4352c069c06c527e71c201f4767a78e3bc21eda9b7d9ae118f"
+    sha256 arm64_tahoe:       "777f8209b00abbdb77d66f5f56ad68bac8ec5b5acdc4656e6edc2a75d157bc1c"
+    sha256 arm64_sequoia:     "be4c757e2474aa88fd185c62e016e7e841c082cff56c2261833e7266a3c551ed"
+    sha256 arm64_linux:       "95d69436c7ca3d05fe63a752da44a36d18aabfe86c51f0c3f11f2136627dbf49"
+    sha256 x86_64_linux:      "07790c431996493c05b6a41cd850d1ae5ad76bd2c983f52eaf3c92964573f0de"
   end
 
   depends_on "gmp"

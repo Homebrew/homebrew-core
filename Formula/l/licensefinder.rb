@@ -4,14 +4,15 @@ class Licensefinder < Formula
   url "https://rubygems.org/downloads/license_finder-7.2.3.gem"
   sha256 "93e56f5cc1e2fbb2eb6da8d70415f706b580854ecf065a0f46f7f88b71de7c93"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "97e73ac911a1648e86be9c63674e3410c9cb18b512906dabb3175c6c9c0ea239"
-    sha256 cellar: :any, arm64_golden_gate: "dc83a0231473d7ae7841e320dddf37609e3c843643ef04c349cdb74a6975d4c5"
-    sha256 cellar: :any, arm64_tahoe:       "ab9bb89d42796ef6ac405933274e73bed8f8e40c911139beb6dadf2409a06feb"
-    sha256 cellar: :any, arm64_sequoia:     "a1ad1231441e41703d9aa34d3202878b24847193afe0bd8cda70fe57e353292a"
-    sha256 cellar: :any, arm64_linux:       "47e02d4a403f26c0187205dee41ed1e04135c2d5bedb97222a48289cb33a8379"
-    sha256 cellar: :any, x86_64_linux:      "8f9c85c384816ea8cbbde1489d0f4e5db1e9110f6a8822043097e2fbc7ef34bd"
+    manifest_sha256 "f89520ecdd6e5965b7fbc8d06d65abe8f3c6a9116e756dcea6c09ba003b393b6"
+    sha256 cellar: :any, arm64_golden_gate: "1f6fd98412872c3e280cdf3e52b71565412c64e95953df1da84129b405088ab2"
+    sha256 cellar: :any, arm64_tahoe:       "c07482c3f4949d5b35b2f2b5a164e13be31784e4e7fb0a023c4fc33331aefb85"
+    sha256 cellar: :any, arm64_sequoia:     "d139c6bf4c1ef8b79c8646973639126f242f07a31ff03d1e9ced5ae676ffdd86"
+    sha256 cellar: :any, arm64_linux:       "6aa76f856fa545b43296bce9f5cb341af6c63f4f699b8758b55340ed67c3c617"
+    sha256 cellar: :any, x86_64_linux:      "4a7b407e817d630cc8150e2d7140bb6eb72e64a90dcfc5812390b8d3ec0599f0"
   end
 
   depends_on "ruby"

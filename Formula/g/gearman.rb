@@ -6,12 +6,13 @@ class Gearman < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "9b31d5904c612ae35dd7a8e735c8c89d608b901547f65845d9f7cc28c2051609"
-    sha256 cellar: :any, arm64_golden_gate: "da498d8e5e0e1fa3fba4f9b80abbd7a16813a9927d9af78cb477d8f1a2bb0378"
-    sha256 cellar: :any, arm64_tahoe:       "032a27a02aa3dc453fbc8e53d63bb0e96fba75d3fab28c975b92f28ef09b99e4"
-    sha256 cellar: :any, arm64_sequoia:     "07bf9cfe00b8256dbef7c2675f0bf2ca775867020337163df1b0cf5abc355e54"
-    sha256 cellar: :any, arm64_linux:       "57aca997c644dbe6efabd1419d580d291e799bfd38919ea6bac498f8dbf5d486"
-    sha256 cellar: :any, x86_64_linux:      "6dbcf92bf03e5c9f8a58a644574d226a48311be20bccb3218ca80b5aa0ed27eb"
+    rebuild 1
+    manifest_sha256 "78f834fd2fe041c2ba27c1dddec675286e684e38c0ca562ba7b39652a34aa064"
+    sha256 cellar: :any, arm64_golden_gate: "8dd6a745a19c2fb4cdb865fab69b804c3d870863e8f521cb0c088211bc701611"
+    sha256 cellar: :any, arm64_tahoe:       "35fdab6d4d21d818bff9d15fb67152659d612b1ef0d78ae4cac5f2455934a857"
+    sha256 cellar: :any, arm64_sequoia:     "f504190a44b9d63a8ecb261645555a39bb4ba2d987fabb2007fe85cdc298a146"
+    sha256 cellar: :any, arm64_linux:       "a9a9b2c565f205355591072bbf1b9e72714b5c3fa80cd5c12dabb43a88864f0d"
+    sha256 cellar: :any, x86_64_linux:      "d663e5aa32987c740d98e51fcc1f238dfb0d62c84ba209880d6edda0ca2b16d3"
   end
 
   depends_on "pkgconf" => :build
@@ -24,7 +25,7 @@ class Gearman < Formula
   uses_from_macos "sqlite"
 
   on_linux do
-    depends_on "util-linux" # for libuuid
+    depends_on "libuuid"
   end
 
   deny_network_access!

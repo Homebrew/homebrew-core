@@ -1,18 +1,18 @@
 class Beszel < Formula
   desc "Lightweight server monitoring with historical data, Docker stats, and alerts"
   homepage "https://beszel.dev"
-  url "https://github.com/henrygd/beszel/archive/refs/tags/v0.21.2.tar.gz"
-  sha256 "8613c593fd447b4602644a73f1ec26d5d8233fa91109192c05a2406e22316c34"
+  url "https://github.com/henrygd/beszel/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "ce0e946c40782b742d3268a1e91a460c5dd851750f416d951268d9fc77d88d01"
   license "MIT"
   head "https://github.com/henrygd/beszel.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dbff64020dc4ff45098eb7ebbdef9c0191bba0d68242ef13637311dc4ac80e9a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d66754e3c8b09f85aae67d2bd4367bef82e1d746e01383379495a09f6b1ff00e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d66754e3c8b09f85aae67d2bd4367bef82e1d746e01383379495a09f6b1ff00e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d66754e3c8b09f85aae67d2bd4367bef82e1d746e01383379495a09f6b1ff00e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a7f2d8aab5d05a6f63fa467beb2f8152362de8e535f5b404827d8a6d64c57e9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c5e572d3aedd8239762a01719d177579acca28126e349850061cfe869dedb14a"
+    manifest_sha256 "90af371ea61b1a41987cea4befca162edf78b801cfd1aa9d0b06100058b32822"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c62856f040ad0086e342d200b67ce460bc4fb552a2aea90e3aefb3fa08ca5f22"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c62856f040ad0086e342d200b67ce460bc4fb552a2aea90e3aefb3fa08ca5f22"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c62856f040ad0086e342d200b67ce460bc4fb552a2aea90e3aefb3fa08ca5f22"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "53b155f1421a4a44bd3cd046caf2af458a229f361412e628bb3e620bc594ff17"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ca6988bc3cceab4bc1cb2999edb35f6f5e65ad980bb8e3de539e083f5f1f84b0"
   end
 
   depends_on "go" => :build

@@ -11,11 +11,11 @@ class Testssl < Formula
     sha256 cellar: :any_skip_relocation, all: "160c21907a8cf6415c74f2ecc97b4315825a71445fff4a167a880e5a74988217"
   end
 
-  depends_on "openssl@4"
+  depends_on "openssl@4" => :no_linkage
 
   on_linux do
     depends_on "bind" => :test # can also use `drill` or `ldns`
-    depends_on "util-linux" # for `hexdump`
+    depends_on "util-linux" => :no_linkage # for `hexdump`
   end
 
   deny_network_access!

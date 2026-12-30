@@ -11,20 +11,13 @@ class Openmama < Formula
   end
 
   bottle do
-    manifest_sha256 "a8f18771a6e057aa19d5f41664203d661fb0e2c622b01615563924ab9cf2438f"
-    sha256 cellar: :any,                 arm64_golden_gate: "cb70e6a5d81c608f9ab3d58946261ddf62c521c3f7f273b53e3820ce1d65eb5e"
-    sha256 cellar: :any,                 arm64_tahoe:       "5702a64103b3c429d8d1499aedd50c032b572b3ba6c748f185cf2566a3fdf390"
-    sha256 cellar: :any,                 arm64_sequoia:     "786b187f472ddd357f105cffc281cf4f8382b46ae31c5b428a5f1d8038c812ae"
-    sha256 cellar: :any,                 arm64_sonoma:      "7b9ff5f5a5bacec5396c90a71d3f473c917aa5bf33cd403cc6f5eb4259f5f8b5"
-    sha256 cellar: :any,                 arm64_ventura:     "6de6d6508390baa3544fa1995f827b8bf9cd6e043d167b97411e4fdf1a82c2d5"
-    sha256 cellar: :any,                 arm64_monterey:    "01798a8ef79a4568217feef635bf6c19a611df734fca69ca1d056a15ff6c8708"
-    sha256 cellar: :any,                 arm64_big_sur:     "035ce67cd9725c533fd499fb06cb71bde602a6fa166ebd5ee1d4895e39dd9c09"
-    sha256 cellar: :any,                 sonoma:            "d42d95ddea2a041378fa8394830624d124c4703c371a6957da3f837676f27562"
-    sha256 cellar: :any,                 ventura:           "31d87546029420927fd22a57abb347c9e90886cdc3d1b53d835658100fd3f302"
-    sha256 cellar: :any,                 monterey:          "411572b9bbc3d14e3ed1fa4037fd1a8cce714111b8557a2771f810408e263170"
-    sha256 cellar: :any,                 big_sur:           "b0484f0ae2366f8c6170164c8067f42dd0f94a9e0afaefe3dc68924c4a57cbe0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a4ecfe08949d2b93113900c434389b2e662998c0dad4a23e76150dac15a53f97"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "62da575388fea1bf4abd1799475004e328344c01351504d33c61aac0de464e46"
+    rebuild 1
+    manifest_sha256 "cf282ef35ca823a661bb170285a7c0cbc87e73e9c14742e324e10c061486e0c2"
+    sha256 cellar: :any, arm64_golden_gate: "d2dba1a51b687d8b44c4b0cbc20f1a3d59014cb595135011e16c5f9bbca797a9"
+    sha256 cellar: :any, arm64_tahoe:       "89393ac4886d54db020fde4528a946d3e6e7dcbf8eed839c161a92239450f50e"
+    sha256 cellar: :any, arm64_sequoia:     "1eabb509c7da32f5b658fdfb158a6fb7ca4dcdc4a53df1468813bb59fc019ffd"
+    sha256 cellar: :any, arm64_linux:       "50afa6b07175d971e5c81f7206d1c3bbf2786dc4b6b4ad423a91f51130d2c222"
+    sha256 cellar: :any, x86_64_linux:      "4339391f03a065035fee2d1dccabafa60290cc79f3aa9f9c309ca4e467039450"
   end
 
   depends_on "cmake" => :build
@@ -36,9 +29,8 @@ class Openmama < Formula
   uses_from_macos "flex" => :build
   uses_from_macos "ncurses"
 
-  # UUID is provided by util-linux on Linux.
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!

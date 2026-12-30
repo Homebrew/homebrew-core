@@ -3,17 +3,17 @@ class Gersemi < Formula
 
   desc "Formatter to make your CMake code the real treasure"
   homepage "https://github.com/BlankSpruce/gersemi"
-  url "https://files.pythonhosted.org/packages/53/28/0197d74d3a353171bf3b0bb1bf445f89109180266e07b34d49d2c5711a89/gersemi-0.30.0.tar.gz"
-  sha256 "394524b29533061bb5e85ca568027a15565262c7b8512d6af7330d2d77f036c2"
+  url "https://files.pythonhosted.org/packages/9a/3e/ad6c3149119a30d4b219c8697fd2c237428c7669f6a69a0ed757fae14ad6/gersemi-0.30.1.tar.gz"
+  sha256 "0f9b4b9e68048e94c1f349fdb0fcc7433026b8125a1ad227dacbe1c0fb9951d5"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "78c3b193bcb923848db3be62fcd0ef0dd5b665552df0fac2994e7b03d38bd16c"
-    sha256 cellar: :any, arm64_golden_gate: "19400303f5556dff99a9bb95018d95e7773a4eaed9e8b4704ae182950e827f47"
-    sha256 cellar: :any, arm64_tahoe:       "076550190cc7af6e15082f1618d93d5d7701dacd295f4c054cc0c2793e7b8aa2"
-    sha256 cellar: :any, arm64_sequoia:     "fbc64c92fdaae31f41de6d6c742103b63c53ab20d4395a7f6b8ffbb839138fc8"
-    sha256 cellar: :any, arm64_linux:       "83fd2ade77af60647bb3ae04d3dd4c632c9db0985d0b4ab9748fe6f13b92539c"
-    sha256 cellar: :any, x86_64_linux:      "04b4c34dbd1bba327cc9020d201458b37fac0ab815958e2279de78fa3307fa69"
+    manifest_sha256 "85317acb95448a53da93edd2133446aa4d94c71fb453299784fe62ed922554a3"
+    sha256 cellar: :any, arm64_golden_gate: "1c2f9194ec763d08207b7922e68449da879cb40995dabeada1a15fee72c7d485"
+    sha256 cellar: :any, arm64_tahoe:       "6f6cb7b6d7c1af25dc8f771db74c424c57e4f49288eeb20e7d56ec4523fec41c"
+    sha256 cellar: :any, arm64_sequoia:     "8451f387bb39ebf3513089cc35dab961d50f9a5e1450fc8a6a62117cf45035e1"
+    sha256 cellar: :any, arm64_linux:       "c8973c5195515805e1b688d6c3dbb8519ddb6c3a072b73985a1d8783554b6b5a"
+    sha256 cellar: :any, x86_64_linux:      "0be4141476dd547e5156703b12493dd84f82647ff35d7bf073bd09357d570124"
   end
 
   depends_on "rust" => :build
@@ -21,8 +21,8 @@ class Gersemi < Formula
   depends_on "python@3.15"
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   allow_network_access! :build

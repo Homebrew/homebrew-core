@@ -9,12 +9,13 @@ class Fwupd < Formula
   head "https://github.com/fwupd/fwupd.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4332c817cb68e931a8c24554133ac0a61747b9b485aa48add36d9a3a4425d9d8"
-    sha256 arm64_golden_gate: "e4fd71b1c53999fdeb720ecc39a6c6d06da841691e41f09e06b9e8a6616c77bc"
-    sha256 arm64_tahoe:       "470ab3b92d3c0c6c6b8ff277b46822bcae2c84ce714a6c4176c253d2dd43656f"
-    sha256 arm64_sequoia:     "8a99217b06ab51d145bcb532bfeb3374b67d2f519600d87f9f461991f569db2d"
-    sha256 arm64_linux:       "2184942e0f6903c60ebfd088c6802b3bd09e6b76c204a9c23bc37149c64506ca"
-    sha256 x86_64_linux:      "603caafbe0b2addf42a46d63cb5a8156fb43f0ae3ed9e9f94b7180c3459e6e17"
+    rebuild 1
+    manifest_sha256 "4cec52e06ac9d3b3205f3a3ce763bbaa62e69486319024a63e45789251345f7e"
+    sha256 arm64_golden_gate: "961e01644ac72a8f044f5b61d349c4a10968b8ebcdea53888765fc09209606f6"
+    sha256 arm64_tahoe:       "1e3a3696431d28c9da83c3c7e7dc760e4a2a6f0a9e614025ca93e897507ac9dc"
+    sha256 arm64_sequoia:     "7f9c8aa2eb227ebec5d1c68d14d59faec4387719342cd536dbe23907f6e45b3a"
+    sha256 arm64_linux:       "12c78b9f0b40405eb09031688ff10f1057c3cce9b58ccaf659946e6e35cf41ad"
+    sha256 x86_64_linux:      "4d960285ae90974fae2b32be023b7fffbcba45ef5e7fc105b1b56b6033142cbc"
   end
 
   depends_on "gettext" => :build # for msgfmt
@@ -27,13 +28,11 @@ class Fwupd < Formula
 
   depends_on "glib"
   depends_on "gnutls"
-  depends_on "libcbor"
-  depends_on "libjcat"
   depends_on "libusb"
   depends_on "libxmlb"
   depends_on "readline"
   depends_on "sqlite"
-  depends_on "usb.ids"
+  depends_on "usb.ids" => :no_linkage
   depends_on "xz"
 
   uses_from_macos "curl"
@@ -43,7 +42,7 @@ class Fwupd < Formula
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libblkid"
     depends_on "zlib-ng-compat"
   end
 

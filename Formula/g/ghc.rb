@@ -2,23 +2,16 @@ class Ghc < Formula
   desc "Glorious Glasgow Haskell Compilation System"
   homepage "https://haskell.org/ghc/"
   license "BSD-3-Clause"
-  compatibility_version 1
+  compatibility_version 2
 
   stable do
-    url "https://downloads.haskell.org/~ghc/9.14.1/ghc-9.14.1-src.tar.xz"
-    sha256 "2a83779c9af86554a3289f2787a38d6aa83d00d136aa9f920361dd693c101e77"
-
-    on_linux do
-      on_arm do
-        # TODO: try removing in 9.14.2+, https://gitlab.haskell.org/ghc/ghc/-/work_items/26994
-        depends_on "binutils" => :build
-      end
-    end
+    url "https://downloads.haskell.org/~ghc/9.14.2/ghc-9.14.2-src.tar.xz"
+    sha256 "1cefc8d44479043590e2a1d6d7693f71ba6a77fa99df0e0530717a0fe370c7b4"
 
     resource "hadrian-bootstrap-sources" do
-      url "https://downloads.haskell.org/~ghc/9.14.1/hadrian-bootstrap-sources/hadrian-bootstrap-sources-9.12.2.tar.gz", using: :nounzip
-      version "9.14.1"
-      sha256 "dc17594bdbad3d1a2d9e88e0d8c9c07bbac2437ca879d7da6d76fd1529275f87"
+      url "https://downloads.haskell.org/~ghc/9.14.2/hadrian-bootstrap-sources/hadrian-bootstrap-sources-9.12.2.tar.gz", using: :nounzip
+      version "9.14.2"
+      sha256 "321ee70ec6b3af7b53abb027ce9781e00b9827f55f13305fdc3bbbfe74456d77"
 
       livecheck do
         formula :parent
@@ -35,13 +28,12 @@ class Ghc < Formula
   end
 
   bottle do
-    rebuild 2
-    manifest_sha256 "9f1e51a388101053b6b4b4dcab87abce8419ed1717c1747e01ac1175a224cf7b"
-    sha256 cellar: :any, arm64_golden_gate: "565e34ed6aaf94070fcf84defa03abf37620c607723ea3e0006c6cebe0ec0b9f"
-    sha256 cellar: :any, arm64_tahoe:       "afad614e81870036199afea206de2a130b8893d06080a1bcd28195ec6133f0d9"
-    sha256 cellar: :any, arm64_sequoia:     "689105ca6a343e2bab6fe1176897b89df71ade2cc7d34477cd87d0b15a55fae7"
-    sha256               arm64_linux:       "8960b5ec839b7dbd686066e64419d067e8bbc89c71df58d665d9d7ffaeeae96e"
-    sha256               x86_64_linux:      "a91f67625b2e2af67b1bb931b7cf7544630b086aa63ca9a4031d33c8cda80a75"
+    manifest_sha256 "1d00ee1c4a9de3ddec22d48b575d01f702809bd030ed901ef6fa8ca2bf9d1560"
+    sha256 cellar: :any, arm64_golden_gate: "8c0b9f25669e2af51e3a8807c719744ec1402dff2e89a77dd7ee9609ace54470"
+    sha256 cellar: :any, arm64_tahoe:       "e650555921421a1ec79c62fe8f2965a36ed945b71f9593ea58ba863b41cb2d45"
+    sha256 cellar: :any, arm64_sequoia:     "2d4c26af2d062768b810b2e58d510a50b298140938d9d097062b6a4305253fd0"
+    sha256               arm64_linux:       "a05459691feb559603ea9db48290863a50a3a837fdb4115e148335fe28b1bce0"
+    sha256               x86_64_linux:      "2b32f0420126b41f2a79779642a6b8f4bd114aa97691b4e4d3a827579b6ed42d"
   end
 
   head do

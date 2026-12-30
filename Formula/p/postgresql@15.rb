@@ -11,12 +11,13 @@ class PostgresqlAT15 < Formula
   end
 
   bottle do
-    manifest_sha256 "0c0969ae49ce05a613566ade30617a5861ddffe9797b286c6e2754848e538f61"
-    sha256 arm64_golden_gate: "50f9d3526b91adc9adc45ad0c4ad896c37d78431e7c99598d4000de7a5639055"
-    sha256 arm64_tahoe:       "f7178d45418e85ecc8eca0f39597bc59541e7c5977afaa5b226a344098ee48eb"
-    sha256 arm64_sequoia:     "58fee85fb50d9c4c6eb997619977ab63a73a61c4d090e6f3e088cb65756dfae8"
-    sha256 arm64_linux:       "bd60977174e42ab65f212059850997a4c49e41ffaffbdea4da625372f8be43cd"
-    sha256 x86_64_linux:      "62ed4b034d6e877d28e39c6acd868cc3e537c915caa4969f376762c0b9e98ff2"
+    rebuild 1
+    manifest_sha256 "e329e76331a15e012b660392179eefa887eb635fb22184ad9bd792001b0fcaed"
+    sha256 arm64_golden_gate: "780d8313d071d4c80c9363d06cc6bb367fbb98a17677d4b02de05fae65c4cf70"
+    sha256 arm64_tahoe:       "f370cce03609cb1fb09d2970b7fa007a00c4ea986240b25c58552a4ada10b331"
+    sha256 arm64_sequoia:     "adc673e6baa88860ad4f47956e9ac50eaaa1b86cfac34a04fc401831c4bb329a"
+    sha256 arm64_linux:       "f221ee88568f533785d96fae16bdd72c99ceeb59138f7f9353b0a57f7bc55149"
+    sha256 x86_64_linux:      "28e789ebb3a66416daf6b7dc0811961eb1d11b89db4126e947053b7150760e8a"
   end
 
   keg_only :versioned_formula
@@ -48,8 +49,8 @@ class PostgresqlAT15 < Formula
   end
 
   on_linux do
+    depends_on "libuuid"
     depends_on "linux-pam"
-    depends_on "util-linux"
     depends_on "zlib-ng-compat"
   end
 

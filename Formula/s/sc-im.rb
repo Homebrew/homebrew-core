@@ -1,19 +1,18 @@
 class ScIm < Formula
   desc "Spreadsheet program for the terminal, using ncurses"
   homepage "https://github.com/andmarti1424/sc-im"
-  url "https://github.com/andmarti1424/sc-im/archive/refs/tags/v0.8.5.tar.gz"
-  sha256 "49adb76fc55bc3e6ea8ee414f41428db4aef947e247718d9210be8d14a6524bd"
+  url "https://github.com/andmarti1424/sc-im/archive/refs/tags/v0.8.6.tar.gz"
+  sha256 "7f1247b6163744223cb4b5cff226ce4a4b0fe50f270db95a5161600a16291fb0"
   license "BSD-4-Clause"
-  revision 5
   head "https://github.com/andmarti1424/sc-im.git", branch: "main"
 
   bottle do
-    manifest_sha256 "534db19ce1fd142bcb33d9aed7f4b9bc615781b5ca50ebb1c1d662e2f3cc517d"
-    sha256 arm64_golden_gate: "4efbb68594acdb1bf6aae1bdf801188915118b1751a2ef78e1cc02defd072461"
-    sha256 arm64_tahoe:       "21b2e372ffd18e6b1201f6f8e26d7f9f87f01bf5f410bf5b4c7758109afe479c"
-    sha256 arm64_sequoia:     "4d1764c6deaeaf5235ea0049dddae62713a11db2ec2bdf33ba57f7fe02f58b78"
-    sha256 arm64_linux:       "0b28980ae331b2557ee353aa0c59c0de36f4c39fb7f35befab1892c2c9c89029"
-    sha256 x86_64_linux:      "c1c60cae8e4541eeac4f5b87dc583484e59976fc743edb766529b34aabf7a76b"
+    manifest_sha256 "432e96984d4df54661f4dc1cc4b08f40000a6c58fa4c3ffc25732aaa890996d1"
+    sha256 arm64_golden_gate: "f8b26fdc898504f41cca5b4c9bffe2496ac717a7fe4deee737535fd75ea6ea06"
+    sha256 arm64_tahoe:       "bf14baed4bfa6c8e558b729749623214c86a635097ee97e4d027e50c3a418fba"
+    sha256 arm64_sequoia:     "21adf8c721ab74df4e35b0c0af94476c0e677b31ae00a239966ce5ee95596e96"
+    sha256 arm64_linux:       "badf37dffb71099f75963c7ea97e61532e3b595331bc1968ee1422814b899191"
+    sha256 x86_64_linux:      "bb3856f578d1e653f7cb94de4056b9a191b5b883ca096cbbaa6168e4b92641fb"
   end
 
   depends_on "pkgconf" => :build

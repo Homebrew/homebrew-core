@@ -47,16 +47,16 @@ class Glibc < Formula
   mirror "https://ftp.gnu.org/gnu/glibc/glibc-2.39.tar.gz"
   sha256 "97f84f3b7588cd54093a6f6389b0c1a81e70d99708d74963a2e3eab7c7dc942d"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 2
+  revision 3
 
   livecheck do
     skip "glibc is pinned to the version present in Homebrew CI"
   end
 
   bottle do
-    manifest_sha256 "845b48317ddb46b6a594a07b474a4b3c407b29494f4bd864f34419384f7cfb89"
-    sha256 arm64_linux:  "33833fc43846b77959cfa9cb2877a4c8a3433615be9a8c1a0bc08971cac8a71b"
-    sha256 x86_64_linux: "064894039ef74fc2f847f8a9112e4fbc68f889eba219d09acf986542562ba096"
+    manifest_sha256 "cedcd50a37c70f0250b35d51f08b09549479782e2e31b39f5dfe9f542e89adbb"
+    sha256 arm64_linux:  "5332e2f1e23b352f691abe85df17e9ab803e408453d71c98587ce9787a109f7e"
+    sha256 x86_64_linux: "a57694c63ba96a18a99cb36b89230dba095702983dbbcc2247e3275d31cbb97b"
   end
 
   keg_only "it can shadow system glibc if linked"
@@ -145,9 +145,9 @@ class Glibc < Formula
 
   # Apply CVE patches from Ubuntu
   patch do
-    url "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39-0ubuntu8.12.debian.tar.xz"
-    mirror "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/glibc/2.39-0ubuntu8.12/glibc_2.39-0ubuntu8.12.debian.tar.xz"
-    sha256 "cc7cf38a3060a282011e83c946b6cec1aebe9b04e21e133449abe28340a710f6"
+    url "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39-0ubuntu8.14.debian.tar.xz"
+    mirror "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/glibc/2.39-0ubuntu8.14/glibc_2.39-0ubuntu8.14.debian.tar.xz"
+    sha256 "fa738c986c5d63cfa82f3f184f52e9b779dff5c914d26bf3af58bd79077b9b3c"
     type :backport
     resolves "CVE-2024-2961",  "CVE-2024-33599", "CVE-2024-33600", "CVE-2024-33601", "CVE-2024-33602",
              "CVE-2025-0395",  "CVE-2025-5702",  "CVE-2025-8058",  "CVE-2025-15281", "CVE-2026-0861",
@@ -155,7 +155,8 @@ class Glibc < Formula
              "CVE-2026-5450",  "CVE-2026-5928",  "CVE-2026-6238",  "CVE-2026-6368",  "CVE-2026-6791",
              "CVE-2026-8674",  "CVE-2026-18374", "CVE-2026-19499", "CVE-2026-19542", "CVE-2026-77117",
              "CVE-2026-80489", "CVE-2026-84243", "CVE-2026-86805", "CVE-2026-89092", "CVE-2026-95818",
-             "CVE-2026-97399"
+             "CVE-2026-97399", "CVE-2026-100290", "CVE-2026-115819", "CVE-2026-121758", "CVE-2026-124024",
+             "CVE-2026-126765", "CVE-2026-136270", "CVE-2026-146837", "CVE-2026-146838", "CVE-2026-148716"
     apply "patches/any/CVE-2024-2961.patch",
           "patches/any/CVE-2024-33599.patch",
           "patches/any/CVE-2024-33600_1.patch",
@@ -192,7 +193,18 @@ class Glibc < Formula
           "patches/CVE-2026-86805_95818.patch",
           "patches/CVE-2026-89092.patch",
           "patches/CVE-2026-97399.patch",
-          "patches/CVE-2026-84243.patch"
+          "patches/CVE-2026-84243.patch",
+          "patches/CVE-2026-100290.patch",
+          "patches/CVE-2026-115819.patch",
+          "patches/CVE-2026-121758.patch",
+          "patches/CVE-2026-124024.patch",
+          "patches/CVE-2026-126765.patch",
+          "patches/CVE-2026-136270-pre1.patch",
+          "patches/CVE-2026-136270-1.patch",
+          "patches/CVE-2026-136270-2.patch",
+          "patches/CVE-2026-148716.patch",
+          "patches/CVE-2026-146838.patch",
+          "patches/CVE-2026-146837.patch"
   end
 
   # Backport of various test suite fixes

@@ -3,17 +3,17 @@ class Mycli < Formula
 
   desc "CLI for MySQL with auto-completion and syntax highlighting"
   homepage "https://www.mycli.net/"
-  url "https://files.pythonhosted.org/packages/61/06/7e3dbd842d98f7db4937bdbe5aa33a80a7ba9bcdef89575b6811fb847a81/mycli-2.35.0.tar.gz"
-  sha256 "df35a132ecff6bde96528f3f4ee0eaed9793af010cf88a57b27488b6a3a193c9"
+  url "https://files.pythonhosted.org/packages/e2/57/bb30fba1f96339af7d1102a1390f0673cebd9618438b974ebb89a64236b2/mycli-2.36.0.tar.gz"
+  sha256 "72205c83c7039b072b01f457b953c4c3c93f3504646ac9ce50ea9bf31ab4880e"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "2a4cbbf92c8277f0535e528cf77e2d1f83a8a2beb71f91d945d3b9b9e5199a50"
-    sha256 cellar: :any, arm64_golden_gate: "f90ff488f2f5e5fea54ece0bd531e8b67140d08f6f849d3063945ebec7bf8cf8"
-    sha256 cellar: :any, arm64_tahoe:       "305e14f1a8d77fcc702c29c0cc5e7578d34a7c575e2e22e5cda4e203b420e588"
-    sha256 cellar: :any, arm64_sequoia:     "3dd04e59bf4e423527a3a3557de9b91853205d884fc0f00834ee5b43d9ef9d2f"
-    sha256 cellar: :any, arm64_linux:       "dc46d53b42931e4d4f3f10b81717e0512d719a168537455135495008080486f7"
-    sha256 cellar: :any, x86_64_linux:      "7d8b9b6bc30bbd0b6320a77e097acac722e665c9528cce074420a36bb928c3ce"
+    manifest_sha256 "15818a243080dbcd399d3c2c453cc3e900b86880580d013a42f4f99954823264"
+    sha256 cellar: :any, arm64_golden_gate: "2cf909cc3b6eb16acd7431cbf20e7b176a8ccddd8f6fe1980d5369fa22e79663"
+    sha256 cellar: :any, arm64_tahoe:       "402da5b632f7eb9679bff8c1b7b13a301da4fd9b30b319fc8f058698c9bd14eb"
+    sha256 cellar: :any, arm64_sequoia:     "b7e85585ef5b33179ce553ff90f3581459b3435ac3ddbeca1777f89c8b228c0a"
+    sha256 cellar: :any, arm64_linux:       "ed22aa8d79ff9c9b923766432513abda3d663e510a161ef555852332cf218aa3"
+    sha256 cellar: :any, x86_64_linux:      "f8c55b285c5a2eb2b256b4d35396c021df72be99e8e06e4c0cc5136b770f92b3"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
@@ -87,13 +87,13 @@ class Mycli < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
-    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
+    url "https://files.pythonhosted.org/packages/da/9a/50587607177dc0b4e9dbbae00aa0d91d5a5cbbe6a8e3b1c07e83c6f63592/httpcore2-2.18.3.tar.gz"
+    sha256 "2858fe01d639a391f488c05ae5b25bf1dbda68a61ae334ec39eada14c47a16b4"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
-    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
+    url "https://files.pythonhosted.org/packages/a3/e2/f52fcca84fc1aa4d298ab59933cd1de05ec31554d13a6a1d16b1f232056b/httpx2-2.18.3.tar.gz"
+    sha256 "be9122026a4477fca06babfa5f6f328e8c65049b40b3bd8544cf2b9cf7d3c1a0"
   end
 
   resource "idna" do

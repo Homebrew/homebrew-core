@@ -13,12 +13,13 @@ class Libvirt < Formula
   end
 
   bottle do
-    manifest_sha256 "f37fcefdf859778e94796255758175d0c3b1732bfbbe9595b3e90c78b5d5ee10"
-    sha256 arm64_golden_gate: "3b3beb9d52e9c881e2c46fd8c926be742b9d1c8c18b9b3b181616c6ec52a691c"
-    sha256 arm64_tahoe:       "0c5daa608d6c878ef9806822a814483e456b0e99500d0594a45f568ea07ae8bb"
-    sha256 arm64_sequoia:     "3d8ec21506618e6d7006e95655b1205aed199a5c0116e2951ec8c741fd69b4e9"
-    sha256 arm64_linux:       "24b6a241d7b182742c17c5fbe76205d30be25c846effccfcf3e7e2101008ece8"
-    sha256 x86_64_linux:      "7f3349157bbbd2ac726072d54e61d1b73c6eeb41c5942948d1e9bba3eef97887"
+    rebuild 1
+    manifest_sha256 "fa3c145f8a0776fb22d57dd17c1e4ad271c6d2c97c0ac15ce97b87f37f5f7a2b"
+    sha256 arm64_golden_gate: "d3383804bd643829f9151113ae436e00093293d116cd20335bfd42137ba94d8b"
+    sha256 arm64_tahoe:       "d6dabd557713d61d540f71ba1d5cea7b8be53118cddd622d5dd827c1a7b0a84e"
+    sha256 arm64_sequoia:     "156f2735408212b3f42ff991b12d923ba297fa8a76c97a6187711600be4ddea5"
+    sha256 arm64_linux:       "70b6974112022894f03eeda75b6fa7ac9f2c070d303537f79c9a4288863d9693"
+    sha256 x86_64_linux:      "51cc5d0599f283ad8ffbf92b318e5b8e0415cec111be54f2ddcaff38a761c0eb"
   end
 
   depends_on "docutils" => :build
@@ -46,9 +47,9 @@ class Libvirt < Formula
 
   on_linux do
     depends_on "acl"
+    depends_on "libblkid"
     depends_on "libnl"
     depends_on "libtirpc"
-    depends_on "util-linux"
   end
 
   deny_network_access!

@@ -14,8 +14,8 @@ class ProtobufAT33 < Formula
   bottle do
     manifest_sha256 "78078c6c8db7b937fd6bb9c00b9eaf16c0e458879248097d1eb830228d3762f0"
     sha256 cellar: :any, arm64_golden_gate: "0be585aa12be507a2fcac056440c8822a94e7fc525566b75d26bc5cc1714fcd5"
-    sha256               arm64_tahoe:       "2d64f84300b7821b7037d5d2d04cb2d03beb2bfafadd9a053547c3d1161f664f"
-    sha256               arm64_sequoia:     "3fe2e1c32a10b77f9feb9c558d5e6e0269ec3c9895665b38b392af58e3bd32e3"
+    sha256 cellar: :any, arm64_tahoe:       "2d64f84300b7821b7037d5d2d04cb2d03beb2bfafadd9a053547c3d1161f664f"
+    sha256 cellar: :any, arm64_sequoia:     "3fe2e1c32a10b77f9feb9c558d5e6e0269ec3c9895665b38b392af58e3bd32e3"
     sha256               arm64_sonoma:      "1fddb3b34488bc4a4dc9a3f605d4073f83eeb895c691a4c5bf7d847340894361"
     sha256 cellar: :any, sonoma:            "2b704a0acab895ebbcf8abe9393964bd987b5013ad3b533cd542273dc1394ace"
     sha256               arm64_linux:       "ff49075ad9620ce0fac8074ce86067449b31c20098655160138222acf5adacd2"

@@ -6,23 +6,19 @@ class Guichan < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "7ed352bc0a3e1f82ae41f4841d65e23a99d237bcfd79ab6aa8b8375ae7e1d861"
-    sha256 cellar: :any,                 arm64_golden_gate: "c5e3a88c9c68f5bcccfae0ce1a744538c5fc7aa56e77fc637a270958a4580b3f"
-    sha256 cellar: :any,                 arm64_tahoe:       "2468a859fd2e4f902e76f3ace98dfc55a117ec1a4ed6fe3a114c63020d5743e5"
-    sha256 cellar: :any,                 arm64_sequoia:     "a0d1e15669f361e19d404bdbb8b311443da4c4a775fdcb1d8d17a4fe03034e5f"
-    sha256 cellar: :any,                 arm64_sonoma:      "b9f1f1aba6da5d653df4d082c3048724e14d221ef5fa9f3c1368413b5e703fcf"
-    sha256 cellar: :any,                 arm64_ventura:     "6b923b087914799d905e9fc2676231bc115dc5dca4dbc446e72fc7cabb943f21"
-    sha256 cellar: :any,                 sonoma:            "642fc80010772295bbc9c393340137b0afaf4f51f3df6079a46103701ddde137"
-    sha256 cellar: :any,                 ventura:           "8d8a76daa74d299ef906b105b25c98b62b5fbb3f6a7efa37ba7af5bba316f916"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d7a38413bdaf4f6c00720814ae66ca072ee9b860d174bd3b5d144fe01e90a039"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "41d93c438a1966464eb85c1bc4f9d9743e9015502a06d90105e2f5b438c2df56"
+    rebuild 1
+    manifest_sha256 "cc3d9bb78c0e6ce0fd3df7fb6d1aa0481ce5aa013fb987ff9e0686e49ca537f3"
+    sha256 cellar: :any, arm64_golden_gate: "42e9d4eb5cdc71c2cd41e19d08cb70bb5da1fdcb851727bcb4486e7cedae32e4"
+    sha256 cellar: :any, arm64_tahoe:       "b58f0759a2b96128821d09b2a103f0998d4136b068cc573c093c68c1be924b28"
+    sha256 cellar: :any, arm64_sequoia:     "f5b8cd27a199ed1a572f3547b43e34d158cea65d4ffc53a24d8b0dd1b357d11e"
+    sha256 cellar: :any, arm64_linux:       "7c99769472e7c8b174dc42a5c1afda1b56cbb82384edde34da90d44ee6aa8be8"
+    sha256 cellar: :any, x86_64_linux:      "ceb397d5eb3d8e47679442b4a64d8625e78600e440105c8e1f5284722155570e"
   end
 
   depends_on "pkgconf" => :test
 
   on_linux do
-    depends_on "mesa"
-    depends_on "mesa-glu"
+    depends_on "libglvnd"
   end
 
   deny_network_access!

@@ -1,8 +1,8 @@
 class Pianod < Formula
   desc "Pandora client with multiple control interfaces"
   homepage "https://deviousfish.com/pianod/"
-  url "https://deviousfish.com/Downloads/pianod2/pianod2-421.tar.gz"
-  sha256 "760d2f013f6a8bf10993813f61a7929119470861351ba74d7add754e35c57d28"
+  url "https://deviousfish.com/Downloads/pianod2/pianod2-425.tar.gz"
+  sha256 "9d31efcc0b62649c473ca60462106ee76ab76fa4f070739972c95607f647a066"
   license "MIT"
 
   livecheck do
@@ -11,14 +11,12 @@ class Pianod < Formula
   end
 
   bottle do
-    manifest_sha256 "152f23254216adeafd4e0508a1c0e3671e8601869594854690c418a32074d903"
-    sha256 arm64_golden_gate: "478af63f2a4611f3c8c922a5085fa7511a18f87fd1ac442f24ed5bfc07764090"
-    sha256 arm64_tahoe:       "dce8f5d16200cfc55895051aa6b2a569e2766d781422ca2d3c257419f561b4d2"
-    sha256 arm64_sequoia:     "b587d434a5e1e0e7d3f1faf1858d8473dcf121dae6dd3a1f7142f0b0007f4854"
-    sha256 arm64_sonoma:      "a68dc0e9431dafce94b251e12659d1e0eaf9f2a3617b5e752b92de8359310945"
-    sha256 sonoma:            "fa9f904cabe5608b02357ac352f5926dd26bff5b58f4604ffc1e9244613005c4"
-    sha256 arm64_linux:       "a6af473d6469828ed1426f869ebe6c82c8b1eee0156c76c4abdc35058c80fa66"
-    sha256 x86_64_linux:      "28f080f5a6107f662ac30db93416586a5fb4bb881a847af2884e779896583c47"
+    manifest_sha256 "6802709c9eacc54906a45eab2fc76676f2c0cb008fc3d78b487d41c26218ba0c"
+    sha256 arm64_golden_gate: "569087956bc33a63b2a0577315734c679534c39ea1e959b536dbf8e14488ad06"
+    sha256 arm64_tahoe:       "17f7e59d68df5840098fbfaa12893fa2dae252363cb881da02a77b1ca3b06e3f"
+    sha256 arm64_sequoia:     "47cd9800e3174d6b28a4561da26b9bbf07eb653af8de3b11adbbada1f209f3f4"
+    sha256 arm64_linux:       "491ccd4aacdd44b180a225de193a0fd0b9dedd235012eb11ce71fd4fd2fa6305"
+    sha256 x86_64_linux:      "bc4af7f6d5b1f51dd0c25d92da7425cfc4de388ea78e42abc348b96366fc9c8b"
   end
 
   depends_on "pkgconf" => :build

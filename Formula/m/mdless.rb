@@ -4,14 +4,15 @@ class Mdless < Formula
   url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.72.tar.gz"
   sha256 "508cf7632c158abcaa85cd22f7cbee3119e3624a436ded8ac4a0f4fd8ebb9df7"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "bdbf6b843ba38cfb6cfeff63c8977d15409a40fdc6df1831ed9f8ff997edf7a6"
-    sha256 cellar: :any, arm64_golden_gate: "b7c42d8eaef3e1546d8550cd82124441d0ff7ea122d9f4121f72a76bb8397d4c"
-    sha256 cellar: :any, arm64_tahoe:       "7b341625ee188aa2ada2a84645a60fbc6a8bcec0be67e0473edc2d59a1cd8ec4"
-    sha256 cellar: :any, arm64_sequoia:     "48a5c1b89b0073c41b53d61e80da4aae1f93361c1088f13a3cd33bff6dacf725"
-    sha256 cellar: :any, arm64_linux:       "9282b82e8860681232a7f0720f55e07068aa2be748b44bf5e453c0813436d9e7"
-    sha256 cellar: :any, x86_64_linux:      "73f30c7e581a01415bc6ef487e3c2e544c4320f0bc3cc05a858f4eabca60f30b"
+    manifest_sha256 "d120a725f2f35f25adcd702d66dcf3eecca9a66fa21159bcfbd864b3634d6681"
+    sha256 cellar: :any, arm64_golden_gate: "c5cfadd428f7b0506c43dc247a94fd6382f366c3b9303fa6921ad700fc805991"
+    sha256 cellar: :any, arm64_tahoe:       "bc8c8e43f95a818b11a1fff5e2ba79d4f0510f3b317d0334266e7c9a0b57a35f"
+    sha256 cellar: :any, arm64_sequoia:     "e95949d0a5b94804d09042ca5b768a76da342c7ae2aa0d4b2f233582628a510e"
+    sha256 cellar: :any, arm64_linux:       "959514330fb468d034655843ae8f45b12910a68e41d12959c2818b04ae07d79b"
+    sha256 cellar: :any, x86_64_linux:      "772d360c037c38dddee254e0d654f0e484a9b91e4f2982d246633ee175788d2b"
   end
 
   depends_on "ruby"

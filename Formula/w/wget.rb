@@ -19,12 +19,13 @@ class Wget < Formula
   end
 
   bottle do
-    manifest_sha256 "86645106ea591ef6135b4bef31035e26f0d51c077510538ebcec87515139b7a7"
-    sha256 arm64_golden_gate: "d89ea78fbc8ec79a80d52c7dcaa28e50c2bb435acd1470ee2cae4ef7646eff7e"
-    sha256 arm64_tahoe:       "38024004cafd418d1ce2e2cd6b11ecf8a5e6a24d2641ba624dd016bb650d2240"
-    sha256 arm64_sequoia:     "899cfc98a094aa22f54d7b46762f2e9529dfa621bc2103d2612747ad251c633c"
-    sha256 arm64_linux:       "ba2ac22093f8e594a55574c7bf86a488dfe0a539faf5370d20fab3a3872d4254"
-    sha256 x86_64_linux:      "32d971ac2d28eb31c50812004d459c597fbdd6691db82129e244b5e80c06f952"
+    rebuild 1
+    manifest_sha256 "27ed88f751c8a3b33774df4cb91a2b367a59bc3d6bb91f7cb324ed0f60f139b4"
+    sha256 arm64_golden_gate: "f97f84994f7db0ac2578551da3ac6bbbe6f0f91a12885bd04c6051edd0fe9498"
+    sha256 arm64_tahoe:       "eed6934ec2771c37869fd4875e2a58d2a40aa296106abaff08e6a2d023f14c54"
+    sha256 arm64_sequoia:     "5a1ace49e1a5797b41fc2a882d0f7997d697fd7617f46cf15f9647ed68d7e2e3"
+    sha256 arm64_linux:       "3180d66c2128c9b8e34ecff51ba5367a73bf994ae2dc812b7f8d2724cce28ead"
+    sha256 x86_64_linux:      "0924fe2f12189e59601a9295f6097edeaab78e026ac94ee4af4a1e2a42e06ffc"
   end
 
   head do
@@ -46,7 +47,7 @@ class Wget < Formula
   end
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
     depends_on "zlib-ng-compat"
   end
 

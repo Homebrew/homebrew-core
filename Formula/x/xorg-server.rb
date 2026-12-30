@@ -36,7 +36,7 @@ class XorgServer < Formula
   depends_on "libxext"
   depends_on "libxfixes"
   depends_on "libxfont2"
-  depends_on "mesa"
+  depends_on "mesa" # for libgbm on Linux
   depends_on "pixman"
   depends_on "xauth"
   depends_on "xcb-util"
@@ -71,6 +71,7 @@ class XorgServer < Formula
     depends_on "dbus"
     depends_on "libdrm"
     depends_on "libepoxy"
+    depends_on "libglvnd"
     depends_on "libpciaccess"
     depends_on "libxcvt"
     depends_on "libxshmfence"

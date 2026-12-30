@@ -1,8 +1,8 @@
 class CargoNextest < Formula
   desc "Next-generation test runner for Rust"
   homepage "https://nexte.st"
-  url "https://github.com/nextest-rs/nextest/archive/refs/tags/cargo-nextest-0.9.154.tar.gz"
-  sha256 "a28b89f691c23ad41b0181598be87863878dc1b2be4a8e24716abbe39c6e6205"
+  url "https://github.com/nextest-rs/nextest/archive/refs/tags/cargo-nextest-0.9.155.tar.gz"
+  sha256 "48e9549c07610870653bd32a2034200998adaf2566a86b2cd4d45869ea72070c"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class CargoNextest < Formula
   end
 
   bottle do
-    manifest_sha256 "802a1a550490668ffa3f1d87923a19c9239ee25917ae57063d66b643edade523"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d304b0e6eb1a66021a8fd9e5bc9f1f8f9b5388f76374f54f64c171621f0e3106"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b28081193f2a461bae4d01822342b440240e5d1ed9d80409cfd53506b0fa80c0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "522e8c24135928b800bba4aa6d7aeb7271851521f6b31bf20203e92539908f50"
-    sha256 cellar: :any,                 arm64_linux:       "d8dfb66721d7a4d83ad27e20968fe9f1dc09f5a6e137fc6e83508c01eff8fcf9"
-    sha256 cellar: :any,                 x86_64_linux:      "dff9120cf9aeb5f5733a58a4848ea398c64dd760904c53acde386fca75d8dbc3"
+    manifest_sha256 "4feaadb6c6d04dcb2a1e54fb06283513a52a9a2f45ab12ac23ac0f69edc2c6cd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0d056ce2a5781e301c033f5affe8687b6470e366073c889560490eabe1fad75"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4f5f98e1cf690fc555011ab316bdfe93b02dfd35298484acd5cca0c2dc49e416"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f12af2f9130671b19dcc389caff168cd11b1c09df22e65a68e6f0cfe3cc4aa3"
+    sha256 cellar: :any,                 arm64_linux:       "dd38f4146bcaf2d9a34da95ec23db530993c69311b7963bbbff91438c06e3fb8"
+    sha256 cellar: :any,                 x86_64_linux:      "64364397a91e66b262993729b0608d0761f488e8d57f9ca4aa10a1da0a63b08f"
   end
 
   depends_on "rust" => :build

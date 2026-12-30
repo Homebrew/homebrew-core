@@ -6,15 +6,15 @@ class Backgroundremover < Formula
   url "https://files.pythonhosted.org/packages/01/23/b6db66a9a7ad24e34581bae7910e77e16fce103fd9658bd5b6aef4e5effd/backgroundremover-0.4.5.tar.gz"
   sha256 "b9fe5ebaa234d43bfae02a2f28734e589ee895a861e55c02f6f1a41518587852"
   license "MIT"
-  revision 4
+  revision 5
 
   bottle do
-    manifest_sha256 "f022e4be2535856625066ab69348333c9ab0524995681658bedea02173972b13"
-    sha256 cellar: :any, arm64_golden_gate: "a26ef5bca955eb326b10a13a53cdaab2d32d47bc73047802ef688ede9b01597e"
-    sha256 cellar: :any, arm64_tahoe:       "2d1938ad6c8eb93a23170fe70908dc5b8cf12cc1d809b60cef2e28b8869b07e0"
-    sha256 cellar: :any, arm64_sequoia:     "85131a161fad1bad623cbf952621ddcc475ac2e942a9e9aebb166bcf9936e9b3"
-    sha256 cellar: :any, arm64_linux:       "e14dde55c1a06643187090cc7fb93feb08fc94661069e4f7c8e64b81550f6248"
-    sha256 cellar: :any, x86_64_linux:      "156629bb1ebbcdc6d8a40c043ebf12d09c29081cab734510bdefebe2dd9881d7"
+    manifest_sha256 "375ce2e7e07b65bc01f1847858ea3fc8176109ff7547f2d034e0f34dbf996a60"
+    sha256 cellar: :any, arm64_golden_gate: "894c2969eff4b1a0214ffe4e4f2a2ef3afe4e308cf1d28b81e47c100448bbd02"
+    sha256 cellar: :any, arm64_tahoe:       "ccc0a3724728ea5ac852f05876bfe4e44d7cbefc1f4684c6005dddbd331032a0"
+    sha256 cellar: :any, arm64_sequoia:     "941a90321ef2f767274e415ea02062741775e0aabc9e648632bfbde799728a80"
+    sha256 cellar: :any, arm64_linux:       "5dfc209fdce309493831e89139ca5a78217eb2601592bd68144480f87e99da5c"
+    sha256 cellar: :any, x86_64_linux:      "44bfb90e126abee174ddb78f9843817d7f93373bf121a1bfedef7113b25beb21"
   end
 
   depends_on "cmake" => :build
@@ -24,7 +24,6 @@ class Backgroundremover < Formula
   depends_on "ffmpeg"
   depends_on "libheif"
   depends_on "llvm@22"
-  depends_on "numpy" => :no_linkage
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
   depends_on "pytorch" => :no_linkage
@@ -36,7 +35,8 @@ class Backgroundremover < Formula
     depends_on "openblas"
   end
 
-  pypi_packages exclude_packages: %w[certifi numpy pillow scipy torch torchvision],
+  # numba 0.68 needs numpy < 2.6, so vendor it as a resource
+  pypi_packages exclude_packages: %w[certifi pillow scipy torch torchvision],
                 extra_packages:   %w[setuptools] # for distutils
 
   resource "blinker" do
@@ -132,6 +132,11 @@ class Backgroundremover < Formula
   resource "numba" do
     url "https://files.pythonhosted.org/packages/4e/cd/e8280f9ffa30fea9fabc5341223701231fcc5d53a31f51419d42d4bec3a6/numba-0.68.0.tar.gz"
     sha256 "8a781de54b980b98f43bff7f1093701b5f07c80d031c7cfa8a87493d8bf73f2d"
+  end
+
+  resource "numpy" do
+    url "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz"
+    sha256 "5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf"
   end
 
   resource "packaging" do

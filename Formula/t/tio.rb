@@ -14,8 +14,8 @@ class Tio < Formula
     sha256 cellar: :any, arm64_sequoia:     "bac206b4c14cd4070ea893cfcd4ceba2e103c7031ce31223221441462fc326f5"
     sha256 cellar: :any, arm64_sonoma:      "a69f119bcd8f576264bd7de362f0d9f949272b885fa5d6dbff88b91c9ab8a1e9"
     sha256 cellar: :any, sonoma:            "6205aa635e36060d9dda5af20f21cbd293c496be2039bfc340849aacc10cbb13"
-    sha256               arm64_linux:       "5f92757b91dc466fa689ba967a097e24d0eb0a5357b84e7fae59095b803dba30"
-    sha256               x86_64_linux:      "f659369b4ff6e0d857a677d8d8ec08bdacaba3dc1a81c7894f5667c7889e1072"
+    sha256 cellar: :any, arm64_linux:       "5f92757b91dc466fa689ba967a097e24d0eb0a5357b84e7fae59095b803dba30"
+    sha256 cellar: :any, x86_64_linux:      "f659369b4ff6e0d857a677d8d8ec08bdacaba3dc1a81c7894f5667c7889e1072"
   end
 
   depends_on "meson" => :build

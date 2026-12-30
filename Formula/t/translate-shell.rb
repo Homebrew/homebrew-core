@@ -12,12 +12,12 @@ class TranslateShell < Formula
     sha256 cellar: :any_skip_relocation, all: "58078d2c0655645aa195c91dc972beb161c90a4085a58bced9d2a9d9830c7b92"
   end
 
-  depends_on "fribidi"
-  depends_on "gawk"
-  depends_on "rlwrap"
+  depends_on "fribidi" => :no_linkage
+  depends_on "gawk" => :no_linkage
+  depends_on "rlwrap" => :no_linkage
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "util-linux" => :no_linkage # for hexdump
   end
 
   allow_network_access! :test
@@ -29,12 +29,14 @@ class TranslateShell < Formula
   end
 
   def caveats
-    <<~EOS
-      By default, text-to-speech functionality is provided by macOS's builtin
-      `say' command. This functionality may be improved in certain cases by
-      installing one of mplayer, mpv, or mpg123, all of which are available
-      through `brew install'.
-    EOS
+    on_macos do
+      <<~EOS
+        By default, text-to-speech functionality is provided by macOS's builtin
+        `say' command. This functionality may be improved in certain cases by
+        installing one of mplayer, mpv, or mpg123, all of which are available
+        through `brew install'.
+      EOS
+    end
   end
 
   test do

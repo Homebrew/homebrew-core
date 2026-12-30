@@ -19,8 +19,8 @@ class Libbluray < Formula
     sha256 cellar: :any, arm64_sequoia:     "90d5839c5058c8fc7a1b5504a75c350bdd4ee65617a47c02c80d992fd3bba70c"
     sha256 cellar: :any, arm64_sonoma:      "ae06908b74795cee1c6f8a948fdd0e41cc3a9dad4130185a06960dec4851664b"
     sha256 cellar: :any, sonoma:            "eb3a8a82adba66a8c1d367a3165223069c66918b35876754c218bde0469c6887"
-    sha256               arm64_linux:       "d817085614cd670762e86abb19cbded82790c5b2f32fe643b380c8a14f148593"
-    sha256               x86_64_linux:      "8d08e2d914953f2b0737539958d5932ee1b22e7a67da4621df358913ada5ecb7"
+    sha256 cellar: :any, arm64_linux:       "d817085614cd670762e86abb19cbded82790c5b2f32fe643b380c8a14f148593"
+    sha256 cellar: :any, x86_64_linux:      "8d08e2d914953f2b0737539958d5932ee1b22e7a67da4621df358913ada5ecb7"
   end
 
   depends_on "meson" => :build

@@ -1,18 +1,18 @@
 class Threatcl < Formula
   desc "Documenting your Threat Models with HCL"
   homepage "https://github.com/threatcl/threatcl"
-  url "https://github.com/threatcl/threatcl/archive/refs/tags/v0.6.15.tar.gz"
-  sha256 "4aec160fbfc0a1360230ebf7bd4f275bdef47b08db8711c7449139fbb00935a8"
+  url "https://github.com/threatcl/threatcl/archive/refs/tags/v0.6.16.tar.gz"
+  sha256 "dd6675704ecff339aa8521d1071df5601dbffb200297c07eefa5bc37e2e151ad"
   license "MIT"
   head "https://github.com/threatcl/threatcl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e8d7482f81396af8538e56e89d7e48507a27515b1e56ecd115a477dbfe40678f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b38e4e9639979af878e5451c6b5f97613a35ef98cb55b178a86762e9c10cf25b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b38e4e9639979af878e5451c6b5f97613a35ef98cb55b178a86762e9c10cf25b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b38e4e9639979af878e5451c6b5f97613a35ef98cb55b178a86762e9c10cf25b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e1bcbacf1d3c155cfafd375ce381fee7586eaef96db4211a94f0cc53d3ab629"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "efc368dc445fbb0c1005d0e1ca00ac0451019108eff526a239090c70bf1a73e0"
+    manifest_sha256 "212e78cfad42a33a6dd5feb88d3570f79d232f6c75f99f3888b11b94a5b91aab"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d5f3165368b71fe10bf20c96184f59efb6bc7ed319afef0cf269b3c5100afd9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0d5f3165368b71fe10bf20c96184f59efb6bc7ed319afef0cf269b3c5100afd9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d5f3165368b71fe10bf20c96184f59efb6bc7ed319afef0cf269b3c5100afd9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "60c83e88007a8c0835108d570f37e07bcb1128cb3b6b9c53718c06bd95b964f6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "38990142e0e6a5fb60656d5e3b8f3640fdb6b1c9f513792f9b6605213110aa6e"
   end
 
   depends_on "go" => :build

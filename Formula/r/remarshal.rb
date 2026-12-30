@@ -3,18 +3,18 @@ class Remarshal < Formula
 
   desc "Convert between TOML, YAML and JSON"
   homepage "https://github.com/remarshal-project/remarshal"
-  url "https://files.pythonhosted.org/packages/4b/7d/bac195ebe0464907c75f81b69f03c3c8e10ba6af5791dac7c337f12ee7b2/remarshal-2.1.5.tar.gz"
-  sha256 "4e1283b7f8be4a6ea76cae078c4096c1c66b4feacae91d6b7ac7e1563965c935"
+  url "https://files.pythonhosted.org/packages/f3/dc/6932bc2eeaa1434972cf79e86bdc49f4ab7df905277cc438dd707c133625/remarshal-2.2.0.tar.gz"
+  sha256 "44e6c8d6bde2867de24d0fc2dfde8ad2afd7d1d6c9f073d42b21004032968ff4"
   license "MIT"
   head "https://github.com/remarshal-project/remarshal.git", branch: "master"
 
   bottle do
-    manifest_sha256 "629e067469dbd9c6ca38a1919c05000731937c4070abb6cc484be2cfd56da826"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9e6e900865b1a4abf0b255ede93d7318cdd4fa4628dab68b4fd674e8f22d2b62"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a4171db706130210b8c3cd1b763b0f4e77890a2f13a1692f13e22968683801d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6840c191c8dad1ed4c056937faa97a3f548e7074183bf1c36d95447f9d428bbc"
-    sha256 cellar: :any,                 arm64_linux:       "eaba6f35d6625d3ba63f095137bb590bd3a02779adfa71a1adda43e660f5b119"
-    sha256 cellar: :any,                 x86_64_linux:      "d174b77260b8188f7b9c684b14bd4b648073eedfe4425b2b44475f4a0d32329c"
+    manifest_sha256 "559cbd9067b6a38e699ab9e40ee415540ad47df27bf3369c4bfd31c2cec8c581"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31565577d517e967a718961601f74c97f86b5d3ce010adf892c645d434685f3d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e70d2e5098293665b310f13fb39549589a4c5bbb7de93c686d2c19923b75f6ef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e70d8236c448326c1361f0cda0b6470bb3731bae1ca2bc26c02fcb832ba5142"
+    sha256 cellar: :any,                 arm64_linux:       "4ac3b47a05f93b00c41987d9ee1f7dff9cedaf4b835a4e6478398c95e8f3d499"
+    sha256 cellar: :any,                 x86_64_linux:      "fa222d5bd39a2b30744098a6e1a5736b9d82a486530852f68bb7d4bd7d590a2e"
   end
 
   depends_on "python@3.15"

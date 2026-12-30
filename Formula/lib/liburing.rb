@@ -2,16 +2,16 @@ class Liburing < Formula
   desc "Helpers to setup and teardown io_uring instances"
   homepage "https://github.com/axboe/liburing"
   # not need to check github releases, as tags are sufficient, see https://github.com/axboe/liburing/issues/1008
-  url "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz"
-  sha256 "8d052f2622dcb3678cbaee5ff582a87572672a6c0a56533cdda5b65cb636120a"
+  url "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.16.tar.gz"
+  sha256 "6120bdc3e5ee45ac05a55016355524c2532c3de9f62b945132b723ddf0d7604a"
   license any_of: ["MIT", "LGPL-2.1-only"]
   compatibility_version 1
   head "https://github.com/axboe/liburing.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0e43dc651529b5549284887e16f5360f944d994bba268adf714061020f94b22e"
-    sha256 cellar: :any, arm64_linux:  "5c14e93ed3fef11f661c7a2c57683d4c6aae389719b00464c7669769bd25a483"
-    sha256 cellar: :any, x86_64_linux: "fd4d058f57bb17d59ad2ed868146a48b857b9a7caeb38917d7555fccf2562e15"
+    manifest_sha256 "e71e9b5768628dac657e91b52492d808aeba02ded54520c06f95b7900867fbeb"
+    sha256 cellar: :any, arm64_linux:  "b93b97c6c37618c1d967cc45c133d53f68029b543cd234288056d8bae47025ed"
+    sha256 cellar: :any, x86_64_linux: "66b1f09f573f1e08770a4c0992585bae478051d3d853f96e51e3da77907cd14c"
   end
 
   depends_on :linux

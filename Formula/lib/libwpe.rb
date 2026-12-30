@@ -14,16 +14,16 @@ class Libwpe < Formula
 
   bottle do
     manifest_sha256 "0f97352c09cfd2bd13ced01289dc07e2c1898e6cac6a031408ee23efeb409bdc"
-    sha256 arm64_linux:  "509848541dbc05034cdce7e67cb1d06105ee409094296f46a98d286def80ffbb"
-    sha256 x86_64_linux: "e9adaa0604d9498c7fe4401bc9d8c482f4840155f5d107e04e8014c2249289ab"
+    sha256 cellar: :any, arm64_linux:  "509848541dbc05034cdce7e67cb1d06105ee409094296f46a98d286def80ffbb"
+    sha256 cellar: :any, x86_64_linux: "e9adaa0604d9498c7fe4401bc9d8c482f4840155f5d107e04e8014c2249289ab"
   end
 
+  depends_on "libglvnd" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "libxkbcommon"
   depends_on :linux
-  depends_on "mesa"
 
   deny_network_access!
 

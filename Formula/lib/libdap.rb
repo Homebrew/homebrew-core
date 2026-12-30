@@ -12,14 +12,13 @@ class Libdap < Formula
   end
 
   bottle do
-    manifest_sha256 "5ea3ae8afec2b28b82d899127fe52ae6be91d2cece3cdf44baf951e1081acdb2"
-    sha256 arm64_golden_gate: "12d754a6f6cc52950c75b75985c865e6734a2e672d43b6464d4dcce281afa6b1"
-    sha256 arm64_tahoe:       "d959fe3f680cc759bc8e6b5fc9ce3df87a0ba407fd8c121c7c0007b18a7391ed"
-    sha256 arm64_sequoia:     "d4b73f03f75990e67798f996eed66c02b42066d37c43c6970ed1345838ea6e3c"
-    sha256 arm64_sonoma:      "c56bc527efd1a40a897de31f6f41876b6a4ca45ca6f642c2c1cfad52b92db9e2"
-    sha256 sonoma:            "7bf3eb33efc70d4ef302c32eb64031d193004aee353d7d14c66afc69185eb90f"
-    sha256 arm64_linux:       "b28520612f2942489d5fa1eb14051528d444558c63e3d04b4c14b028193577a3"
-    sha256 x86_64_linux:      "037920375d831bc140fd1bb65563045b7105abdcf57f6d3882b2e0680df18140"
+    rebuild 1
+    manifest_sha256 "6730e8018fcc802701b3a859235a708933bb4d2c2907b7d5eb32345d870a8fd8"
+    sha256 arm64_golden_gate: "1a2293de71dcf84c6b1b618637e2e210f7e5c5621d3278e2f30c59a2bd6c2085"
+    sha256 arm64_tahoe:       "82368534c339eb58f01941a0c293dcdad8c96697469480e96d77234a66b200e4"
+    sha256 arm64_sequoia:     "f22de514c1d3d5fd17cd84630398eab528609734937a3940e1e46283167f8ed6"
+    sha256 arm64_linux:       "f3f77dab00cb546f1a5dee79f3caee31ea0b3ad05adda3105f399cea5278e9fd"
+    sha256 x86_64_linux:      "f15c36f8785c306d580bfa8437571db96260dbd890381c2a52c8aece087ac7b6"
   end
 
   head do
@@ -38,8 +37,9 @@ class Libdap < Formula
   uses_from_macos "curl"
 
   on_linux do
+    depends_on "util-linux" => :build # for col
     depends_on "libtirpc"
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!

@@ -6,18 +6,13 @@ class Gptfdisk < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "13d83c39a51510bd4f31105080bacb8c41deb1455df396eea23d131b5e78e1b8"
-    sha256 cellar: :any,                 arm64_golden_gate: "7452eb3ea072c6b6fc8c541ba68c86773b21514e5f6f8a6c01743cb6a6087142"
-    sha256 cellar: :any,                 arm64_tahoe:       "54e5ae58037ac6fac2b63fd42b7f477699b2c42fb1b38d050950de551d670c76"
-    sha256 cellar: :any,                 arm64_sequoia:     "ba4643273f140cbd13365868699724cf632eb57dd3e5557d416437f84462b0c1"
-    sha256 cellar: :any,                 arm64_sonoma:      "09a2999c7d63ed2b2b1d1653b8b0eefc58e6a34f44deea18621b8c0137fc3382"
-    sha256 cellar: :any,                 arm64_ventura:     "f3950162cf89ae6ea39989311535d838e8c2d7989ccddadcfcafd90733056c14"
-    sha256 cellar: :any,                 arm64_monterey:    "51ac0f2d9d070772afbe428ea9ed3dc424e2b9b9eea017d78cc43c62d5ed9836"
-    sha256 cellar: :any,                 sonoma:            "0f866a7fa08045f6cb0ccec6da7daa2f97f6160f3d1cbbfda57e3f5efa3f1547"
-    sha256 cellar: :any,                 ventura:           "a991ae67bc6d77886ba9fdcac791531c8557d093e385c74d34c5252e8ac62039"
-    sha256 cellar: :any,                 monterey:          "8b3365f6c8abda6ce8a8a4ee7b0fc0d7760cb69002b8710cef9c35413dfbdee7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4fa3e95ed08561ff4010db7de68898854716dfacfd248bf1a4263aec35dc484e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "28c7afa4c318fb486bcaa3dec28ca8a349fd98135d68435f69ec56917fb9d2ff"
+    rebuild 1
+    manifest_sha256 "c823fa88aecc9133a58a723340fcd997046ba8cd0e14fb168cbde902fda0cb34"
+    sha256 cellar: :any, arm64_golden_gate: "5ffa75e534a068bbc63dc89b0759bec33c8b77e93106c3fb54ea2cbde08b501c"
+    sha256 cellar: :any, arm64_tahoe:       "482b0f0fe709a84285eb99e2362bfc9720a4dc399ba7ab287ddf1468adcd652a"
+    sha256 cellar: :any, arm64_sequoia:     "23abcb83a43d503ebad6cf67f8dee24b164411b27abf0a08dd2198d935466412"
+    sha256 cellar: :any, arm64_linux:       "4c5425a5b0f8b1069c0d0a99d599ca31cf057e6b84deaeb764b0710c7382fcd2"
+    sha256 cellar: :any, x86_64_linux:      "1763524b3d1d50ebf3808c09d8d319ead73099a28d1ea79a32d2812dd9e1c7dd"
   end
 
   depends_on "popt"
@@ -25,7 +20,7 @@ class Gptfdisk < Formula
   uses_from_macos "ncurses"
 
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!
@@ -39,11 +34,6 @@ class Gptfdisk < Formula
 
       system "make", "-f", "Makefile.mac"
     else
-      %w[ncurses popt util-linux].each do |dep|
-        ENV.append_to_cflags "-I#{formula_opt_include(dep)}"
-        ENV.append "LDFLAGS", "-L#{formula_opt_lib(dep)}"
-      end
-
       system "make", "-f", "Makefile"
     end
 

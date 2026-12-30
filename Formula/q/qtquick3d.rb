@@ -19,12 +19,13 @@ class Qtquick3d < Formula
   end
 
   bottle do
-    manifest_sha256 "667a891fdd7034176e650fb790357b45ed78d3f5982a543262228bcf5385edd4"
-    sha256 cellar: :any, arm64_golden_gate: "4606c484e87e12384ef17c2faa8d48277419f4964327d2742a1584b2de146f07"
-    sha256 cellar: :any, arm64_tahoe:       "44196ca9ebf51e9362d76806611ab6682b008e1c0a9af6f6180355bcadd60d19"
-    sha256 cellar: :any, arm64_sequoia:     "ee2ffdf2884cece69d33f6895adce03bb18365c72700d9ae65e635e713540a6d"
-    sha256 cellar: :any, arm64_linux:       "e504fbc85c419a21ae6781084f9c7f6abe57df067bbdbb8b0c0e7c3fa73f0bf0"
-    sha256 cellar: :any, x86_64_linux:      "182eb55166f6d246877401bd4ecc3087d670471e2b9e50a9a0801a974cf38a3d"
+    rebuild 1
+    manifest_sha256 "6e05820960bc9ec498807f27dde649e4151b129b170d5831e2baa343e8a67eca"
+    sha256 cellar: :any, arm64_golden_gate: "e7382b0ae2bb2f7a5d01ef21709b705bd9efe84d82d7d0e2ed2fa948824c8ccd"
+    sha256 cellar: :any, arm64_tahoe:       "45edcd68a95bb74718d642d914b5173f7fdd848560a58d08016e3a283ebdb2e2"
+    sha256 cellar: :any, arm64_sequoia:     "899c58648634ed99df1b3cc67ad11f84c11dd111a3ea95d95277b6a08ed0ab57"
+    sha256 cellar: :any, arm64_linux:       "cc7301ac8f8d2c09ac25c44371b4887958f797b86deb49b46a7b1016b8f38ec8"
+    sha256 cellar: :any, x86_64_linux:      "4c6d77d343bb598f887e935dc98e13514f6797baadc7074704beb97f0e104ca8"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -39,7 +40,7 @@ class Qtquick3d < Formula
   depends_on "qtshadertools"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "zlib-ng-compat"
   end
 

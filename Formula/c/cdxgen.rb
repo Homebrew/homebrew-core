@@ -4,14 +4,15 @@ class Cdxgen < Formula
   url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.12.0.tgz"
   sha256 "524d7502ac9c3eca18063073deec6761c4d06082ce75323fc85cb01fc51bbedf"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    manifest_sha256 "fd18e641b5ca59a75958bd56b421271b7521bddd6a2e5d5d9c7313657b0a7e86"
-    sha256               arm64_golden_gate: "b616c8cfd8db2f6ca8b24ef5fd183502f3dbf5cf91ad6785b82a69988c0dcaf3"
-    sha256               arm64_tahoe:       "fd3b1849fc057adfadb8f416ecfb67d0c0c91a843a47185e9573d2f2ebc79f16"
-    sha256               arm64_sequoia:     "0034d3893ebf94fdb6592d54f87ec939049f83f9a001f745416fb5ef5dca5479"
-    sha256 cellar: :any, arm64_linux:       "6ec0758b42fe7d27613c4ede9162094a5727c410fd0669acfae87e0f41348b42"
-    sha256 cellar: :any, x86_64_linux:      "f4cf074815ae44de20b772c9e267e9192dff776ca3dc3f986cf16d514eb89e7f"
+    manifest_sha256 "b7d78489fbf0f1770a47194446aa14f0148be6e3b4f8f203dca071f3bbf02abd"
+    sha256               arm64_golden_gate: "bd4f57a06f6094f4da506bab687f6d4d18e82f39f26e8ba5838d78ccfcfd5ab9"
+    sha256               arm64_tahoe:       "6cdfd6d27286504f5a6c431582ddc02aafda8b8994e739a3a205259cf9de912b"
+    sha256               arm64_sequoia:     "5a40c91e5160bf222580a7d530ee246a1ef27783bcaa46696c8e390b5b882eaf"
+    sha256 cellar: :any, arm64_linux:       "667391b42d4f9284f4054ae601f739c33bb4af9322b179557057498653ef792a"
+    sha256 cellar: :any, x86_64_linux:      "5d8823608575c4c0407a8f68fa8af54828c7139b22d7be7c4147974cafceeb38"
   end
 
   depends_on "dotnet" # for dosai

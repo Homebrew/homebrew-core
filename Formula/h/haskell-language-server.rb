@@ -4,7 +4,7 @@ class HaskellLanguageServer < Formula
   url "https://github.com/haskell/haskell-language-server/releases/download/2.15.0.0/haskell-language-server-2.15.0.0-src.tar.gz"
   sha256 "a6ecf9eeac802dfa358f151d4309803ca082671ed18195d1db0d60771a2159e2"
   license "Apache-2.0"
-  revision 2
+  revision 3
   head "https://github.com/haskell/haskell-language-server.git", branch: "master"
 
   # we need :github_latest here because otherwise
@@ -15,12 +15,12 @@ class HaskellLanguageServer < Formula
   end
 
   bottle do
-    manifest_sha256 "47a33c5f4d9ebbf32e9403530fb4cd26dc4e2bc93a48e483a3df4d9330bb2467"
-    sha256 cellar: :any, arm64_golden_gate: "b2f930507dbcc3a08ebd191f87f9a97de420f825d3a04943c0990613c7e611d8"
-    sha256 cellar: :any, arm64_tahoe:       "8c8671fe33d587a20c4dddd32dae6a6a0cdaf13d757ebab21b7ae92582ba245b"
-    sha256 cellar: :any, arm64_sequoia:     "30a00922790467a9cfc3c1a2688b6c8836b55e0c0cd3587a8b6982c77b0a0ee5"
-    sha256 cellar: :any, arm64_linux:       "1b8ece4c3573e4a49873648bc6bc6bde06829d8d2b82315a28367492f7d017d5"
-    sha256 cellar: :any, x86_64_linux:      "20b0adf968d7dea0a6276b821643200c872a0b57f02dea96406f99337e45d6f8"
+    manifest_sha256 "556b3b218523dd5a9cdb67c34e961ddbb7de6163f38e71944a20b7c171e2beae"
+    sha256 cellar: :any, arm64_golden_gate: "25435e9388c55825880615db701337ef67f54f587158cfdd175fd0e1e68346da"
+    sha256 cellar: :any, arm64_tahoe:       "6af5aa3d9d12ef8b72e3cf26efcc18c937b826d1a96c2fcb41144054bafccb0d"
+    sha256 cellar: :any, arm64_sequoia:     "1e78fc421a0ea49af25ed9f8eac5f13e000d877882524f03e35ee802d54d8a0d"
+    sha256 cellar: :any, arm64_linux:       "02508bfbf12201398fef4f71a8690bdeb72028e57a175a838da13981c4d098f2"
+    sha256 cellar: :any, x86_64_linux:      "e6feabfeb01933fdee95a9466948bebf98d328d60c8cc98b88a48e7b6dfea9a3"
   end
 
   depends_on "cabal-install" => [:build, :test]
@@ -34,6 +34,13 @@ class HaskellLanguageServer < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Backport support for GHC 9.14.2, remove in the next release
+  patch do
+    file "Patches/haskell-language-server/ghc-9.14.2.patch"
+    type :backport
+    resolves "https://github.com/haskell/haskell-language-server/pull/5045"
   end
 
   deny_network_access!

@@ -2,22 +2,20 @@ class ThorsAnvil < Formula
   desc "Set of modern C++20 libraries for writing interactive Web-Services"
   homepage "https://github.com/Loki-Astari/ThorsAnvil"
   url "https://github.com/Loki-Astari/ThorsAnvil.git",
-      tag:      "11.1.0",
-      revision: "679f2c1136293f0275a87f7a718c161aa085ee20"
+      tag:      "14.0.2",
+      revision: "165b82f14e70dee5dc2152f81c2bff613ef1fcf2"
   license "MIT"
-  revision 1
 
   bottle do
-    manifest_sha256 "1a098912a6f3a55210ba20e6bd96487f9b81c074a956caac80f2a09cd3e3bc56"
-    sha256 cellar: :any, arm64_golden_gate: "0871d946f7696f334fa8d6426616e3e3e8c063ad4c4df771ad4aec7fdf6821c1"
-    sha256 cellar: :any, arm64_tahoe:       "2544b7aa94ce443da0d0ae863a181e29ac0c6fba861c9eabca8fb341181a05c2"
-    sha256 cellar: :any, arm64_sequoia:     "a5751ffc5b5c81c242e4c34f5e0f7120a5e67dcc0b66c9e54dcc50bf30d15a0d"
-    sha256 cellar: :any, arm64_sonoma:      "78b1dada91506f410ed24d7e8e3fdeda40e9a42853a033d2590faec265c1d84e"
-    sha256 cellar: :any, sonoma:            "7d8bb0fd63ab2d0f8d733c1f1166faa39fd2ed0aabe922300b5ad23e02147b6c"
-    sha256 cellar: :any, arm64_linux:       "2bb706d4679b692f40111dd490c55d99aeaf64cadd63fba352fdbea47ccdfea1"
-    sha256 cellar: :any, x86_64_linux:      "b5fcf673d47240a619240294336cf441c4aed32fb7635b6f3b0ec543b3e4465d"
+    manifest_sha256 "6d021e761fea1ba9d94c18a1664c845e4a9e439978586ebba61bf70db2ef9cad"
+    sha256 cellar: :any, arm64_golden_gate: "b8f830dad77ee2cfdce406fdc409daa6605ce655e51f2bbd8b8bdf76f79b0113"
+    sha256 cellar: :any, arm64_tahoe:       "274d23ac915fef50464218eff342547974875fa2ea5743ff2a4a3bbb3197c2a6"
+    sha256 cellar: :any, arm64_sequoia:     "060b80613c4471ab987ca4754c1ff310ca5fba87ac090d8702daf56b08c699c5"
+    sha256 cellar: :any, arm64_linux:       "ef760711f21ef12c52800917557664924c9f4edb6f54cad475c0d6d6414992a5"
+    sha256 cellar: :any, x86_64_linux:      "744bf4b76ad390bbd0171c4549247c918b308e5b86dbd06946ea4a6939350d7d"
   end
 
+  depends_on "bc" => :build
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "libevent"

@@ -1,17 +1,17 @@
 class Flyline < Formula
   desc "Supercharged Bash plugin replacement for readline"
   homepage "https://github.com/HalFrgrd/flyline"
-  url "https://github.com/HalFrgrd/flyline/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "c805d6227252d51e1863a9901a34f6b6b157b243cc0ca18651da11aa13f1da7b"
+  url "https://github.com/HalFrgrd/flyline/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "8b14afc1f271e0032f326689cc3e9556333cab647ef98f98f099b7c47b410990"
   license any_of: ["GPL-3.0-only", "MIT"]
 
   bottle do
-    manifest_sha256 "01b7b0026f4f5d03781dc01907a838fd6e4751ffb767e87c1183f34b9b6f81a1"
-    sha256 cellar: :any, arm64_golden_gate: "710c2860779eed5789e3c8b39ab83a38ff709d516043f508b3e5225997d038f6"
-    sha256 cellar: :any, arm64_tahoe:       "ad6eeffce9118e252380f866a4badded648bc54c3f5f1becae77789b2774eedc"
-    sha256 cellar: :any, arm64_sequoia:     "a4300e8a536adacec8223ecfcf98f432e3795ddadc076c4eae654b585a20e549"
-    sha256 cellar: :any, arm64_linux:       "79f2142d4f45e1c614118d1d327615cc69d55717c9ae8d6ca750b77601b9998c"
-    sha256 cellar: :any, x86_64_linux:      "45d99b85669f5821070cd902aa7e8e7d130e27896b4504cd6df9c93ce0c898e2"
+    manifest_sha256 "6e37fb5ded3ce005c92efd65c18613d17d2ae1aa2b3afb1be139034f0da52201"
+    sha256 cellar: :any, arm64_golden_gate: "02420c21561f96f841e5dec22b1ffd9a73f7eaa6aafedc46e07c9aa8282d82b4"
+    sha256 cellar: :any, arm64_tahoe:       "066b5055b5c393e46e847d01185489ae16a6911e0d748b806d598fde34a34b28"
+    sha256 cellar: :any, arm64_sequoia:     "25ee705e0af5d8c14a65cb4220c8ba7b6647bdcca6204b90cc2406d29da94005"
+    sha256 cellar: :any, arm64_linux:       "f77d6047c7ee96f2b912a11f15baa8d58ff56a96ef8d4a9a101491add6490722"
+    sha256 cellar: :any, x86_64_linux:      "a0d666b4a277a652ca43ac1bc0b296af4ac7fe0f340ef2a65d3cb1cc14b942c9"
   end
 
   depends_on "rust" => :build

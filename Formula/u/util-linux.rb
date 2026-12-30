@@ -12,6 +12,7 @@ class UtilLinux < Formula
     "LGPL-2.1-or-later",
     :public_domain,
   ]
+  revision 2
   compatibility_version 1
 
   # The directory listing where the `stable` archive is found uses major/minor
@@ -25,17 +26,22 @@ class UtilLinux < Formula
   end
 
   bottle do
-    manifest_sha256 "6c70c3694fd0cc7b9b038752357beb07762f24d50912fbc90d7576e95e3bef49"
-    sha256 arm64_golden_gate: "fbc4e7669248f29d3ec91b3724b4a1fc0383c624d4f6e09ae643703e879f8e0a"
-    sha256 arm64_tahoe:       "aba531ed615bc666cee842fbda966f2aa513e9801c73974f758e4a1b15aea602"
-    sha256 arm64_sequoia:     "46746bd46db509001b062ffe3d13b3428e7bf274884afbadd25e44bb400b4025"
-    sha256 arm64_linux:       "98d4c3f1afb746272ba0b5b134c5717df6e1796b50103f9072abe34083a7d43d"
-    sha256 x86_64_linux:      "a2f2f02b1a397f4bbda2832fc1403c55daff00e3c52c6a8c970d0c98fff95139"
+    manifest_sha256 "7dcabb9e245b296132ad5b752c7233475b79b185694e4af04a1ba97e2f7f6f73"
+    sha256 arm64_golden_gate: "8d1dc78c5a2cffaac47c2f5cf78d6918bd15024081f0ac459e41afc5362e233b"
+    sha256 arm64_tahoe:       "6721891a3b0668060444d6cb8ca3d503397fea0de270c3d73f442b7f15ee1f46"
+    sha256 arm64_sequoia:     "deb172226a9081fcf6b2262cc660ce9661046a1c18df0687d261421bc84d8dae"
+    sha256 arm64_linux:       "043c42e32f0f1c80baa5b2a3f9562f3ac3a63abf4556e4b26b3c89dfebacc9e7"
+    sha256 x86_64_linux:      "e5c8931cfb2fb1d4cc53bb8fbbcec56dc3c6be9b4ba28b6059064887ee41c303"
   end
 
-  keg_only :shadowed_by_macos, "macOS provides the uuid.h header"
+  keg_only :shadowed_by_macos, "macOS provides BSD utilities"
 
+  depends_on "autoconf" => :build
+  depends_on "automake" => :build
+  depends_on "libtool" => :build
   depends_on "pkgconf" => :build
+  depends_on "libblkid"
+  depends_on "libuuid"
 
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
@@ -51,13 +57,25 @@ class UtilLinux < Formula
 
     conflicts_with "bash-completion", because: "both install `mount`, `rfkill`, and `rtcwake` completions"
     conflicts_with "flock", because: "both install `flock` binaries"
-    conflicts_with "ossp-uuid", because: "both install `uuid.3` file"
     conflicts_with "rename", because: "both install `rename` binaries"
   end
 
   deny_network_access!
 
   def install
+    # Homebrew-specific workaround to avoid building another libblkid and libuuid.
+    # `--disable-libuuid` should not be used as that will disable utilities too.
+    # This workaround can be avoided if Homebrew supports split/subpackage
+    inreplace_libadd_files = %w[
+      disk-utils/Makemodule.am
+      libfdisk/src/Makemodule.am
+      libmount/src/Makemodule.am
+      misc-utils/Makemodule.am
+      sys-utils/Makemodule.am
+    ]
+    inreplace inreplace_libadd_files, /\blib(blkid|uuid)\.la\b/, "-l\\1"
+    inreplace "Makefile.am", %r{^include lib(blkid|uuid)/Makemodule.am}, "# \\0"
+
     args = %W[--disable-silent-rules --disable-asciidoc --with-bashcompletiondir=#{bash_completion}]
 
     if OS.mac?
@@ -71,7 +89,6 @@ class UtilLinux < Formula
       args << "--disable-wall" # already comes with macOS
       args << "--disable-liblastlog2" # does not build on macOS
       args << "--disable-libmount" # does not build on macOS
-      args << "--enable-libuuid" # conflicts with ossp-uuid
     else
       args << "--disable-use-tty-group" # Fix chgrp: changing group of 'wall': Operation not permitted
       args << "--disable-kill" # Conflicts with coreutils.
@@ -85,11 +102,9 @@ class UtilLinux < Formula
       args << "--without-python"
     end
 
+    system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", *args, *std_configure_args
-
-    install_args = []
-    install_args << "LDFLAGS=-lm" if OS.linux?
-    system "make", "install", *install_args
+    system "make", "install"
   end
 
   def caveats

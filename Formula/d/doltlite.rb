@@ -1,18 +1,18 @@
 class Doltlite < Formula
   desc "SQLite fork with Git-style version control via prolly trees"
   homepage "https://github.com/dolthub/doltlite"
-  url "https://github.com/dolthub/doltlite/releases/download/v0.51.20/doltlite-autoconf-0.51.20.tar.gz"
-  sha256 "9131e383334f77826360ee1d13754e67bb1bb849c12d5e66ba5b31782dfd54a7"
+  url "https://github.com/dolthub/doltlite/releases/download/v0.51.21/doltlite-autoconf-0.51.21.tar.gz"
+  sha256 "de22977edcc9253ae67d09be839cb4071c9a9855b61e211c466f047cb3b69aac"
   license all_of: ["Apache-2.0", "blessing"]
   head "https://github.com/dolthub/doltlite.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8fc59c665cdd254b217cffbe568c6b8328172d4cc75ab06227183639e84415a2"
-    sha256 cellar: :any, arm64_golden_gate: "0bff57a46f599a640fd032233e6e3c36c6fa115bc70330b16cde0dbccd64b58a"
-    sha256 cellar: :any, arm64_tahoe:       "4967bb15522109f121ab85e98f39f9677c10801f48102c28884e70f3b192f45a"
-    sha256 cellar: :any, arm64_sequoia:     "d997b82c08c75090ed0cd88c4da372f7f29f1b3e925f68d3b6519e554a311753"
-    sha256 cellar: :any, arm64_linux:       "c4702eb9ab2f2d9fe89ac7431b395807087845fcf68e58367a2436fbef30f9cd"
-    sha256 cellar: :any, x86_64_linux:      "5249ae86d31ff505b035d2ce7cf812607bab20055e4fc91f05c97e66e5bec3bc"
+    manifest_sha256 "0858fdb88e7d5a0daf7ce6fac51663f9e2899c6d0a18b7f6a55933f5f8e97c44"
+    sha256 cellar: :any, arm64_golden_gate: "3f7a4fed6582dc69fb6bbe8e53281d5c2240cbf4be7cca732701fc925749f94a"
+    sha256 cellar: :any, arm64_tahoe:       "eb62efe9d76129cd0caadb934d27416e4fac81145a6867369905cfdb4aafd5b3"
+    sha256 cellar: :any, arm64_sequoia:     "714a44d2d0864054c1fc9c5b1fc39fdcaf2bc04930ebe0db69a4fffd3e005109"
+    sha256 cellar: :any, arm64_linux:       "d7507e1c637bfa0f9aafb81cdd3fb3bfdba481de026d1fc3f867857d2609343b"
+    sha256 cellar: :any, x86_64_linux:      "c9bc2335f7a67198ecc0f548b914f1208b20e78217c757632d2689b2fd1c6631"
   end
 
   on_linux do
