@@ -6,8 +6,8 @@ class Context7Mcp < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f010b1098de86eddf161a395b2056ff287762d435f650481703ea13e3a5c75e6"
-    sha256 cellar: :any_skip_relocation, all: "6d1ddbfe58931ffa80dff539622dc8861ff2720bc280de25e37e79d193f3cc3c"
+    manifest_sha256 "17d486d088a1f71780cf9dcad3bcdf94d9255e2d8b7dde97ad94a6a7f59e99b1"
+    sha256 cellar: :any_skip_relocation, all: "02b290b052e5fb495759ae027403dbfe153dde7e7d3ca00d4f239b66cfbdae2c"
   end
 
   depends_on "node"
