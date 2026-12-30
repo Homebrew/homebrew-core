@@ -1,8 +1,8 @@
 class KubePs1 < Formula
   desc "Kubernetes prompt info for bash and zsh"
   homepage "https://github.com/jonmosco/kube-ps1"
-  url "https://github.com/jonmosco/kube-ps1/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "7162147ffd552ba494459073765d8bc9930d5286dec752112fbb6c2a7fb7af1b"
+  url "https://github.com/jonmosco/kube-ps1/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "2886da774beb8a60ecec2c7ea4bfeece95a5c9ba502a27f361053cd3e3176d32"
   license "Apache-2.0"
   head "https://github.com/jonmosco/kube-ps1.git", branch: "master"
 
