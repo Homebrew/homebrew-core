@@ -27,14 +27,12 @@ class Lemon < Formula
   deny_network_access!
 
   def install
-    pkgshare.install "tool/lempar.c"
-
-    # patch the parser generator to look for the 'lempar.c' template file where we've installed it
-    inreplace "tool/lemon.c", "lempar.c", "#{pkgshare}/lempar.c"
-
     system ENV.cc, "-o", "lemon", "tool/lemon.c"
-    bin.install "lemon"
 
+    # Lemon searches beside the executable for its default parser template.
+    libexec.install "lemon", "tool/lempar.c"
+    bin.write_exec_script libexec/"lemon"
+    pkgshare.install_symlink libexec/"lempar.c"
     pkgshare.install "test/lemon-test01.y"
     doc.install "doc/lemon.html"
   end
