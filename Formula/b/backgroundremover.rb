@@ -9,12 +9,12 @@ class Backgroundremover < Formula
   revision 5
 
   bottle do
-    manifest_sha256 "f022e4be2535856625066ab69348333c9ab0524995681658bedea02173972b13"
-    sha256 cellar: :any, arm64_golden_gate: "a26ef5bca955eb326b10a13a53cdaab2d32d47bc73047802ef688ede9b01597e"
-    sha256 cellar: :any, arm64_tahoe:       "2d1938ad6c8eb93a23170fe70908dc5b8cf12cc1d809b60cef2e28b8869b07e0"
-    sha256 cellar: :any, arm64_sequoia:     "85131a161fad1bad623cbf952621ddcc475ac2e942a9e9aebb166bcf9936e9b3"
-    sha256 cellar: :any, arm64_linux:       "e14dde55c1a06643187090cc7fb93feb08fc94661069e4f7c8e64b81550f6248"
-    sha256 cellar: :any, x86_64_linux:      "156629bb1ebbcdc6d8a40c043ebf12d09c29081cab734510bdefebe2dd9881d7"
+    manifest_sha256 "375ce2e7e07b65bc01f1847858ea3fc8176109ff7547f2d034e0f34dbf996a60"
+    sha256 cellar: :any, arm64_golden_gate: "894c2969eff4b1a0214ffe4e4f2a2ef3afe4e308cf1d28b81e47c100448bbd02"
+    sha256 cellar: :any, arm64_tahoe:       "ccc0a3724728ea5ac852f05876bfe4e44d7cbefc1f4684c6005dddbd331032a0"
+    sha256 cellar: :any, arm64_sequoia:     "941a90321ef2f767274e415ea02062741775e0aabc9e648632bfbde799728a80"
+    sha256 cellar: :any, arm64_linux:       "5dfc209fdce309493831e89139ca5a78217eb2601592bd68144480f87e99da5c"
+    sha256 cellar: :any, x86_64_linux:      "44bfb90e126abee174ddb78f9843817d7f93373bf121a1bfedef7113b25beb21"
   end
 
   depends_on "cmake" => :build
