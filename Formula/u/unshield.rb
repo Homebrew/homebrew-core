@@ -1,8 +1,8 @@
 class Unshield < Formula
   desc "Extract files from InstallShield cabinet files"
   homepage "https://github.com/twogood/unshield"
-  url "https://github.com/twogood/unshield/archive/refs/tags/1.7.0.tar.gz"
-  sha256 "50add1dd2a8889ff14fd56c2669e3ae3c7e51a10be64dfd086f375eae20600d2"
+  url "https://github.com/twogood/unshield/archive/refs/tags/1.8.0.tar.gz"
+  sha256 "09de2a5ce990ea3df2f654e40c01420d043a5fab1c41abda0098d238b244c22b"
   license "MIT"
   head "https://github.com/twogood/unshield.git", branch: "main"
 
