@@ -1,10 +1,9 @@
 class Msitools < Formula
   desc "Windows installer (.MSI) tool"
   homepage "https://wiki.gnome.org/msitools"
-  url "https://download.gnome.org/sources/msitools/0.106/msitools-0.106.tar.xz"
-  sha256 "1ed34279cf8080f14f1b8f10e649474125492a089912e7ca70e59dfa2e5a659b"
+  url "https://download.gnome.org/sources/msitools/0.107/msitools-0.107.tar.xz"
+  sha256 "c20fb97000cc35051731e914a9bb22942bd9cc8a335bfc3651a8f8234c8022fe"
   license "LGPL-2.1-or-later"
-  revision 1
 
   # msitools doesn't seem to use the GNOME version scheme, so we have to
   # loosen the default `Gnome` strategy regex to match the latest version.
