@@ -1,8 +1,8 @@
 class Yaz < Formula
   desc "Toolkit for Z39.50/SRW/SRU clients/servers"
   homepage "https://www.indexdata.com/resources/software/yaz/"
-  url "https://ftp.indexdata.com/pub/yaz/yaz-5.39.1.tar.gz"
-  sha256 "f6d4a426caa02bb35a4fc5ecda3890f9d1fc70c58dc777446ef2353387fe49e4"
+  url "https://ftp.indexdata.com/pub/yaz/yaz-5.39.2.tar.gz"
+  sha256 "8a34e70fafe0becec2e8de83e2f14178a97e18b366239bd3f052029d15569735"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -14,12 +14,12 @@ class Yaz < Formula
   end
 
   bottle do
-    manifest_sha256 "a2f343e3941a5563431215cff829c3fd0164c8a763630fc3ce669e6c5f693445"
-    sha256 cellar: :any, arm64_golden_gate: "cc63cbd8d0d094263830638ee64c3880b81ae8f7afcf5c9f0da72604bc1b0c32"
-    sha256 cellar: :any, arm64_tahoe:       "e7eaa0e86a30c93671baca143b1e505eaffced11bca0b8ccfa0b7cca3efadab9"
-    sha256 cellar: :any, arm64_sequoia:     "c72880766c37f573775b5099caf93626444e878f1ebb6cdbb29803877e619525"
-    sha256 cellar: :any, arm64_linux:       "5b41ba41e712f697943b46a3957fec1d0885701c0503ffb87ef34a128ecb6ec9"
-    sha256 cellar: :any, x86_64_linux:      "ff5f5ab77d945653cef548f6fad1210a2967c87475d876ff19baa18a39cfe8a8"
+    manifest_sha256 "ae56b843051782c735491f5bba39efdb443ceb4f3452d5367922556595ae85c7"
+    sha256 cellar: :any, arm64_golden_gate: "ff9d15248263ea9363c20a5edd46c9ee236c77dc52b8c9db8686bc3c822e5567"
+    sha256 cellar: :any, arm64_tahoe:       "2415061347b6733a1fadc013c22607ba32f8252908c5ddc425813e8ad379e350"
+    sha256 cellar: :any, arm64_sequoia:     "4a53ff773cd0e90039dc3405e4fffc983676357969b1f7d0f2904bc5bd23c7a6"
+    sha256 cellar: :any, arm64_linux:       "87c26b397703ce342b9b006502fc8f65bd7a34a4566c19c4ca9de9a54ea19d7a"
+    sha256 cellar: :any, x86_64_linux:      "04b3f31be06d01b649f74b65aed57ffb78f42a3441cc5f0a7f14a7db7427025a"
   end
 
   head do
