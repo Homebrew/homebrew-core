@@ -1,0 +1,14 @@
+Formula/l/lux-cli.rb
+  h_9df9c32c3f321d 4-5,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "767b19803d149b11595b842d2c8c6390e436154d",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
