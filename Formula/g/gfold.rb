@@ -1,10 +1,9 @@
 class Gfold < Formula
   desc "Help keep track of your Git repositories, written in Rust"
   homepage "https://github.com/nickgerace/gfold"
-  url "https://github.com/nickgerace/gfold/archive/refs/tags/2026.9.0.tar.gz"
-  sha256 "d5bc582d8cd9c2f05097f6e7669f166ded64a0108373e75bbd864e3f6e63997b"
+  url "https://github.com/nickgerace/gfold/archive/refs/tags/2026.12.1.tar.gz"
+  sha256 "77dfa643499725595802e758ca36541e4f5ca2d63966926b3c70e62705ca8cdb"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/nickgerace/gfold.git", branch: "main"
 
   livecheck do
@@ -13,17 +12,17 @@ class Gfold < Formula
   end
 
   bottle do
-    manifest_sha256 "31efe0e3bd3d907841fde9470bbc561454514e9fe6c95df16086f59344a69d59"
-    sha256 cellar: :any, arm64_golden_gate: "8a3e14c9eee4b2fa166c4d6aef2fa4546d1397c0127d1a9068588d12469c3f89"
-    sha256 cellar: :any, arm64_tahoe:       "4311cbc7cc33274841d4af2ff6de5d72f9021193b16aaa74e0f7fae4568ee4f9"
-    sha256 cellar: :any, arm64_sequoia:     "7b2c18b2dbad2f8e9084163514e7602e53f0b3ce34fa539967de480db8b1f6c0"
-    sha256 cellar: :any, arm64_linux:       "fe9d445afb6f6f9a6e94b38d9dcab0a0d2d87cd0a162950565b3b9f9ff773b23"
-    sha256 cellar: :any, x86_64_linux:      "304a578d9e55e84b9c4309da8baadd86702e84b73fb39068e7cee3bb9836d7f4"
+    manifest_sha256 "18f637a827dbd12f0704d8f3c3625d4f20f494908e24de52773e7bf21ef0ffdf"
+    sha256 cellar: :any, arm64_golden_gate: "4434007180c40353564ad090ddad98f055837d69556ce1f1cbcbda346e3959ac"
+    sha256 cellar: :any, arm64_tahoe:       "af2f8f0aaf9554441ac61fdbb7cabaaaaba8a32d3a6577f86f76fb850d0b7506"
+    sha256 cellar: :any, arm64_sequoia:     "e6a6837ad9c7fa023a1a93590f44b3ca156bb22af15d693fcd83cf998088c2ce"
+    sha256 cellar: :any, arm64_linux:       "d01b110221d8b1d25f2f1761e088c2f78e8acf01f3064827f6f8bfd61dda75d2"
+    sha256 cellar: :any, x86_64_linux:      "a026c326a0f6a1a56eeb9831d35e858ea8f0fcf80b1d07f882a738d35e376af1"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/nickgerace/gfold/pull/311
+  depends_on "libgit2"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -42,7 +41,7 @@ class Gfold < Formula
 
     ENV["LIBGIT2_NO_VENDOR"] = "1"
 
-    system "cargo", "install", *std_cargo_args
+    system "cargo", "install", *std_cargo_args(path: "gfold")
   end
 
   test do
