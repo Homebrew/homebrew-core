@@ -180,6 +180,9 @@ class ConfluenceMarkdownExporter < Formula
 
   def install
     virtualenv_install_with_resources
+
+    generate_completions_from_executable(bin/"cme", shell_parameter_format: :typer)
+    generate_completions_from_executable(bin/"confluence-markdown-exporter", shell_parameter_format: :typer)
   end
 
   test do
