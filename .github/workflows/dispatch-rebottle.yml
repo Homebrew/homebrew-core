@@ -63,6 +63,7 @@ jobs:
       image: ghcr.io/homebrew/brew:main
     outputs:
       runners: ${{steps.determine-runners.outputs.runners}}
+      release_cooldown_now: ${{steps.release-cooldown.outputs.now}}
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
@@ -70,6 +71,11 @@ jobs:
         with:
           core: true
           cask: false
+
+      # Share one time between all jobs so every bottle resolves the same dependency versions.
+      - name: Pin release cooldown time
+        id: release-cooldown
+        run: echo "now=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
       - name: Determine runners
         id: determine-runners
@@ -93,6 +99,7 @@ jobs:
     env:
       GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
       BOTTLES_DIR: ${{ matrix.workdir || github.workspace }}/bottles
+      HOMEBREW_RELEASE_COOLDOWN_NOW: ${{needs.setup.outputs.release_cooldown_now}}
     steps:
       - name: ${{inputs.formula}}
         id: print_details
