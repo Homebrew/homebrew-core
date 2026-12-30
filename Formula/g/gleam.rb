@@ -1,8 +1,8 @@
 class Gleam < Formula
   desc "Statically typed language for the Erlang VM"
   homepage "https://gleam.run"
-  url "https://github.com/gleam-lang/gleam/archive/refs/tags/v1.19.2.tar.gz"
-  sha256 "d8796325dad02802dccc91568a90a00e43247cad1d87ddbd9779a99d3c435d61"
+  url "https://github.com/gleam-lang/gleam/archive/refs/tags/v1.20.0.tar.gz"
+  sha256 "cf0478f158bf724638497f04bc1fe533793f67b7c799d9f39f683263b4b91a39"
   license "Apache-2.0"
   head "https://github.com/gleam-lang/gleam.git", branch: "main"
 
