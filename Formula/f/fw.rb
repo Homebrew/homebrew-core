@@ -15,13 +15,12 @@ class Fw < Formula
   end
 
   bottle do
-    rebuild 2
-    manifest_sha256 "5a2ff7bb944953a5c870781f411b20697a02391f6d01f8e1c9dc1cafc465586f"
-    sha256 cellar: :any, arm64_golden_gate: "dc4c1ec645f55270517cdf132ff267beb18bc35a156b91b3e9690e17e6bb227a"
-    sha256 cellar: :any, arm64_tahoe:       "1fb2b437ff237ac4fa943a4d9adb5cc7f05e61f1edb233e7b2bafedf386c5c23"
-    sha256 cellar: :any, arm64_sequoia:     "d7f33f20be35a9b61b687cbb6473d10b1273f03a384f2b37953843689a935f4d"
-    sha256 cellar: :any, arm64_linux:       "0bf676395e4e6334aac5d4953a303cac406c728ae261e471b9ec59e38f7c59ea"
-    sha256 cellar: :any, x86_64_linux:      "6a5c1d47ac5c682c646770e836aca13973ffd07e2720f7051da523abe82dc28a"
+    manifest_sha256 "33a6d6317cc7a682ee97a3451cb3872cc6af35d498c7dfe9b67737ec4bd780b6"
+    sha256 cellar: :any, arm64_golden_gate: "92412474d3edabc5045ae34ed089093eadfb9af5fdedc2dff3020450daf5c9d6"
+    sha256 cellar: :any, arm64_tahoe:       "df67eabc757b8db9fbc773f274d3163ee064a66bf8cec8f4ba7b874bd2eb67e8"
+    sha256 cellar: :any, arm64_sequoia:     "24ad3e45dfd0087fd19e622623484de7a3c2f05bce16bae5e6b4ca32d5776566"
+    sha256 cellar: :any, arm64_linux:       "15227cef5572d5fca9e2090c505310cb79b250f6303260daa6d1a929068bb086"
+    sha256 cellar: :any, x86_64_linux:      "543084d46eee1c5f01123a9735dcb91839fc96d45505a2dc9494b33735a7e3d0"
   end
 
   depends_on "pkgconf" => :build
