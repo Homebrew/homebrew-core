@@ -1,8 +1,8 @@
 class Basti < Formula
   desc "Securely connect to RDS, Elasticache, and other AWS resources in VPCs"
   homepage "https://www.basti.app"
-  url "https://registry.npmjs.org/basti/-/basti-1.8.1.tgz"
-  sha256 "cfcda8ebe4f095a5b891a471174787d7ea07c5ea6c06fdd02e44803d42d5e358"
+  url "https://registry.npmjs.org/basti/-/basti-1.8.2.tgz"
+  sha256 "029b6f0ec91e10f121582061ded0c836174520b10ead0e30a9555dfa0f03655c"
   license "MIT"
 
   bottle do
