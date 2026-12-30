@@ -8,12 +8,12 @@ class Gersemi < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "78c3b193bcb923848db3be62fcd0ef0dd5b665552df0fac2994e7b03d38bd16c"
-    sha256 cellar: :any, arm64_golden_gate: "19400303f5556dff99a9bb95018d95e7773a4eaed9e8b4704ae182950e827f47"
-    sha256 cellar: :any, arm64_tahoe:       "076550190cc7af6e15082f1618d93d5d7701dacd295f4c054cc0c2793e7b8aa2"
-    sha256 cellar: :any, arm64_sequoia:     "fbc64c92fdaae31f41de6d6c742103b63c53ab20d4395a7f6b8ffbb839138fc8"
-    sha256 cellar: :any, arm64_linux:       "83fd2ade77af60647bb3ae04d3dd4c632c9db0985d0b4ab9748fe6f13b92539c"
-    sha256 cellar: :any, x86_64_linux:      "04b4c34dbd1bba327cc9020d201458b37fac0ab815958e2279de78fa3307fa69"
+    manifest_sha256 "85317acb95448a53da93edd2133446aa4d94c71fb453299784fe62ed922554a3"
+    sha256 cellar: :any, arm64_golden_gate: "1c2f9194ec763d08207b7922e68449da879cb40995dabeada1a15fee72c7d485"
+    sha256 cellar: :any, arm64_tahoe:       "6f6cb7b6d7c1af25dc8f771db74c424c57e4f49288eeb20e7d56ec4523fec41c"
+    sha256 cellar: :any, arm64_sequoia:     "8451f387bb39ebf3513089cc35dab961d50f9a5e1450fc8a6a62117cf45035e1"
+    sha256 cellar: :any, arm64_linux:       "c8973c5195515805e1b688d6c3dbb8519ddb6c3a072b73985a1d8783554b6b5a"
+    sha256 cellar: :any, x86_64_linux:      "0be4141476dd547e5156703b12493dd84f82647ff35d7bf073bd09357d570124"
   end
 
   depends_on "rust" => :build
