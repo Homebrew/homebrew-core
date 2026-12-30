@@ -1,8 +1,8 @@
 class Html2markdown < Formula
   desc "Convert HTML to Markdown"
   homepage "https://html-to-markdown.com"
-  url "https://github.com/JohannesKaufmann/html-to-markdown/archive/refs/tags/v2.5.3.tar.gz"
-  sha256 "25ba7389886b85605a948faab8f982070e667f8974903973bda50c19c71dbb09"
+  url "https://github.com/JohannesKaufmann/html-to-markdown/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "1b8ab6ab4ca0dbc092db0ad9b1fac0b34b5e8d1d21016a7ff05bc7bfbadde42d"
   license "MIT"
   head "https://github.com/JohannesKaufmann/html-to-markdown.git", branch: "main"
 
