@@ -3,18 +3,18 @@ class Pdm < Formula
 
   desc "Modern Python package and dependency manager supporting the latest PEP standards"
   homepage "https://pdm-project.org"
-  url "https://files.pythonhosted.org/packages/33/d5/b96c179814221a68994e538ff49f79186fad9b8c4346259dd9e9b5f61784/pdm-2.30.0.tar.gz"
-  sha256 "e3639ffb7c3ea60fffc165fa942efecfdc9ff190e50b1d33d2435c9e9cdcbe85"
+  url "https://files.pythonhosted.org/packages/12/ef/ab94c654b4bf4a96a9090348393b95e049705cfa00af79161df43b2a1e6f/pdm-2.30.1.tar.gz"
+  sha256 "4dde46ea7d011fc038497e3cdec1d7d0b52aafd150107621a7bd886f782ffb99"
   license "MIT"
   head "https://github.com/pdm-project/pdm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "aac9b26c90a529c86086f57e1314d4d8898707e3a8c32c56c4ace58b5c81cd07"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "94c6945c00284f53b2c000e45cfb77d6b86b918fdfe30fb8233dd5107e057bb0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad0766af47c121539734bc6847fc5f2a743e913e723f6b20951f1b0d8216c34a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc164e1fc3fb45bfb891dd1ef2468aeb963c2cba1ed30bfcd3d0f5b984f6ede4"
-    sha256 cellar: :any,                 arm64_linux:       "ce310df4a268f83a55e7c825be72e54d1de5e23c2ac204473524ab67b1ffb6f0"
-    sha256 cellar: :any,                 x86_64_linux:      "33bef0dac19b418eda39d942b5d2d2b506eb97dd52a2a72d649ebdf7e10a482c"
+    manifest_sha256 "0f841c6fbb0c899bf28047d27e10e0c8ec4c6d60d42b156d16d58b45f030248c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a109914a34834dcad31a8d7717303b08a007beacdf20bc953ad8d377c191cb26"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8f797291ef1c3ae398a81bfa5ac9ff825e505cf26f75ebf06b09380b0f1ff93"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0157bffaedbc378816f21e9e25e2a2c06da7a8620dd4ab93d55653be925d3cf2"
+    sha256 cellar: :any,                 arm64_linux:       "8c0c4f17f59e87f816c7d98a308c6e6111936d5de5685d860033990e550aa7b6"
+    sha256 cellar: :any,                 x86_64_linux:      "c5a188565a0430a5bc1776fdaba966a6993111952c51edaeba519536240009c9"
   end
 
   depends_on "certifi" => :no_linkage
@@ -43,8 +43,8 @@ class Pdm < Formula
   end
 
   resource "dep-logic" do
-    url "https://files.pythonhosted.org/packages/d8/ab/599798616831b8a04708c3d96eb70fd8847aeacd8c45cb11daa31221c88c/dep_logic-0.8.1.tar.gz"
-    sha256 "9ef9525860653240750981bb0eb4859fd16c91fa10e1ad763a050dcec99c605f"
+    url "https://files.pythonhosted.org/packages/f2/b0/c248187cb1da1d0511abd07bf03df1cba6e3078465393afe08d769cae121/dep_logic-0.9.0.tar.gz"
+    sha256 "b51f883d23824ddf7a4a26d40a3a8e9961d60beec363677d4069bf21e477c47c"
   end
 
   resource "distlib" do
@@ -73,13 +73,13 @@ class Pdm < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
-    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
+    url "https://files.pythonhosted.org/packages/ee/c4/98a56d2345696b70ce89f794e630dffbeb5629e2aa0387f6ee8974c52f0b/httpcore2-2.18.4.tar.gz"
+    sha256 "f8f285fb4c43aa6225502cedc15e12f0f92f1e1db336299f0e2992df9a925458"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
-    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
+    url "https://files.pythonhosted.org/packages/11/98/fa05686ed01cbdae6f85d6bc92448f8c432821096a525763716713825c5a/httpx2-2.18.4.tar.gz"
+    sha256 "7004a5b106745b48a99065df79d62b7718a5ae8808e50ed2dfc11b0609972e19"
   end
 
   resource "id" do
@@ -128,8 +128,8 @@ class Pdm < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyproject-hooks" do
@@ -138,13 +138,13 @@ class Pdm < Formula
   end
 
   resource "python-discovery" do
-    url "https://files.pythonhosted.org/packages/bb/5b/1d6f44ff97f88e99aa3aded23f86bf39b31344f5264624075d9e460a780c/python_discovery-1.9.15.tar.gz"
-    sha256 "8d15f34d9132be6d6c9aa3293f46a793341172c5f12aeefd591daa3adcc61d12"
+    url "https://files.pythonhosted.org/packages/f2/a7/fd55dee5ed8ba34c112bb3a166e75ff20a1176781bd32af3d412bd92e7d6/python_discovery-1.9.16.tar.gz"
+    sha256 "e47994a5ee081f7e59bd697f239a786720db74728989c6c5c42ffa17d145712f"
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "resolvelib" do
