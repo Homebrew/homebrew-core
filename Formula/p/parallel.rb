@@ -1,9 +1,9 @@
 class Parallel < Formula
   desc "Shell command parallelization utility"
   homepage "https://savannah.gnu.org/projects/parallel/"
-  url "https://ftpmirror.gnu.org/parallel/parallel-20261122.tar.bz2"
-  mirror "https://ftp.gnu.org/gnu/parallel/parallel-20261122.tar.bz2"
-  sha256 "95d3f68a482561c68fbc1a136b7e10098b7068493451b53380b322388403aa6f"
+  url "https://ftpmirror.gnu.org/parallel/parallel-20261222.tar.bz2"
+  mirror "https://ftp.gnu.org/gnu/parallel/parallel-20261222.tar.bz2"
+  sha256 "12fff24f1e78d0d7c8ae68897905162226098723c0e5e58faacbec060ea84d7f"
   license "GPL-3.0-or-later"
   version_scheme 1
   head "https://git.savannah.gnu.org/git/parallel.git", branch: "master"
