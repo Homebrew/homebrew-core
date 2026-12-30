@@ -7,12 +7,12 @@ class AutoEditor < Formula
   head "https://github.com/WyattBlue/auto-editor.git", branch: "master"
 
   bottle do
-    manifest_sha256 "66d2d8347609e813337934207ba206fe185665dbde3d710e8ae1820d03517eb2"
-    sha256 cellar: :any, arm64_golden_gate: "29abd0c6395fa05deb4de35eb4316a970a06190416768fbed9ebdb6415aab7d7"
-    sha256 cellar: :any, arm64_tahoe:       "ebdb33c4e467cfef2f816333c66a2c070bcd97dc55e76cdf05faf47e6d2486b0"
-    sha256 cellar: :any, arm64_sequoia:     "ed84b7a57a524576d6c994c81d428fb0ca8ecb4e616a71b591b9ec3f744a6b9c"
-    sha256 cellar: :any, arm64_linux:       "2d559edb557852c60e228315632262c32f7ab62c33322c23555bf9b4f3642155"
-    sha256 cellar: :any, x86_64_linux:      "34708c6a0fde8176d2d3017669e3576e8747080141ced3b4faffb834212aa1c6"
+    manifest_sha256 "bcbbf681d695231a16fbf1bd379aeb9204f8501704787ae0b64af9194273c9d6"
+    sha256 cellar: :any, arm64_golden_gate: "618ee5ea54f66d0e45e103351de2f9c1cf98b9ab8b86bc049572d8d3cb0113fc"
+    sha256 cellar: :any, arm64_tahoe:       "e0e69b1532916cb4dc25d21d18583e01dadcbb2857145da5a6d07f848200362f"
+    sha256 cellar: :any, arm64_sequoia:     "73db7b4f99f8e44fa4bca1fd6d36500bfcab0f2ef687350b4f19a0fb2f32e7af"
+    sha256 cellar: :any, arm64_linux:       "20e0ec3b0bea84a301d4a01d310d91d7bc1331c18d4ebed1249868587ab24ae0"
+    sha256 cellar: :any, x86_64_linux:      "4708d6a5076ecd3983f1a65a00dd890c3a0b8a888e635401df780ecbc69e0a04"
   end
 
   depends_on "nim" => :build
