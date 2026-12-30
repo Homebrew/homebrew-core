@@ -35,7 +35,7 @@ class Libblkid < Formula
                           "--disable-silent-rules",
                           "--enable-libblkid",
                           *std_configure_args
-    system "make", "install"
+    system "make", "install-strip"
 
     # Install the correct license and avoid duplicating/conflicting `util-linux` files
     prefix.install "libblkid/COPYING", "Documentation/licenses/COPYING.LGPL-2.1-or-later"
