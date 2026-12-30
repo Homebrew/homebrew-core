@@ -9,7 +9,7 @@ class Carla < Formula
     sha256 "ae2835b12081f7271a6b0b25d34b87d36b022c40370028ca4a10f90fcedfa661"
 
     # TODO: Use `pyqt` and `qt` from HEAD in 2.6.0
-    depends_on "pyqt@5"
+    depends_on "pyqt@5" => :no_linkage
     depends_on "qt@5"
   end
 
@@ -30,7 +30,7 @@ class Carla < Formula
   head do
     url "https://github.com/falkTX/Carla.git", branch: "main"
 
-    depends_on "pyqt"
+    depends_on "pyqt" => :no_linkage
     depends_on "qtbase"
     depends_on "qtsvg"
   end
@@ -45,13 +45,13 @@ class Carla < Formula
   depends_on "liblo"
   depends_on "libmagic"
   depends_on "libsndfile"
-  depends_on "python@3.15"
+  depends_on "python@3.15" => :no_linkage
 
   on_linux do
     depends_on "alsa-lib"
     depends_on "freetype"
+    depends_on "libglvnd"
     depends_on "libx11"
-    depends_on "mesa"
     depends_on "pulseaudio"
     depends_on "sdl2-compat"
   end
