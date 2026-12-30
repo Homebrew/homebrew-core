@@ -1,17 +1,17 @@
 class Dopewars < Formula
   desc 'Free rewrite of a game originally based on "Drug Wars"'
   homepage "https://dopewars.sourceforge.io"
-  url "https://downloads.sourceforge.net/project/dopewars/dopewars/1.7.0/dopewars-1.7.0.tar.gz"
-  sha256 "106dfea6a019b00b69a26044c82d6977296c0c7c684c0c9c256a04ed8adfb20f"
+  url "https://downloads.sourceforge.net/project/dopewars/dopewars/1.7.1/dopewars-1.7.1.tar.gz"
+  sha256 "4dc2c018b59de2c4f3ed57241e92732511df0752b5bd08ce9ce2ab9ed29f821d"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "1c6102391e604a1aee4ade2911895583bd899311a04f8fef169a5d5493e6d260"
-    sha256 arm64_golden_gate: "9124b36e81ce76fead891d1ef8e21b4a72909286e66000a8d16083418d7b0c10"
-    sha256 arm64_tahoe:       "32b1b72f03015a87d1f859a9f739ca8cb9918f8cfae668d1de4317cbef5bc626"
-    sha256 arm64_sequoia:     "8aeafadcc264e12349d8a85fd5f4524a2345b5802397878b5e8c8f83fe7b4692"
-    sha256 arm64_linux:       "1a76b9b191b543f432b549f9aa3182bfdbf67039c683b9c445050cea53752ff5"
-    sha256 x86_64_linux:      "cb1cc09dd5cefd70012cb61dbb6020331dcd627fd23f15ea03c145a84e7f303d"
+    manifest_sha256 "993adf6c54e5fb9b37461835f2c51224ef450dfc856547324643f566ce72891d"
+    sha256 arm64_golden_gate: "7d054aaa0b5b3860bc8df6cb2f5248eb3fc49ff83d12439c96539baf923c47d3"
+    sha256 arm64_tahoe:       "67b4f7f5bb399e585b112265f0515d5e4f91ada625c76d7e357f3f0d7afe641e"
+    sha256 arm64_sequoia:     "41fea020e5f3ab7ec88bf5afe69658ce3a044dde73a2243aa51637921675f360"
+    sha256 arm64_linux:       "1c3e190b046ee9cc1ac885d99ffe79e02c9bd3dfa3f0be82b0603009cd462c45"
+    sha256 x86_64_linux:      "8fc9fe74ca2655db7b378310039264c8d6ac0477c4352325e243a47fde028554"
   end
 
   depends_on "pkgconf" => :build
