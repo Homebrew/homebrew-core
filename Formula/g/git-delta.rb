@@ -9,12 +9,12 @@ class GitDelta < Formula
   head "https://github.com/dandavison/delta.git", branch: "main"
 
   bottle do
-    manifest_sha256 "94d8a171fb5114a8ef6571f21ee3a0f54702e3a0d888e57984a2da1f460ad0b0"
-    sha256 cellar: :any, arm64_golden_gate: "7aaa032a604821f09b845887d25869cb165fdc0868cb814d9ac66fc1e3a00b30"
-    sha256 cellar: :any, arm64_tahoe:       "11922582a4380916165e6fa484ecddbdbb3b2b68b7b19ec71134f9e6c13fe404"
-    sha256 cellar: :any, arm64_sequoia:     "343170ca116020cca70e8472f8330c0bd0ffe274ae928f3a78839e84d5d3d852"
-    sha256 cellar: :any, arm64_linux:       "a478f6aeb3b968098f0fa6ea313a45e6ae48f858d4b0606c2b88ecc112395424"
-    sha256 cellar: :any, x86_64_linux:      "81c67d1cffb5d893312b6874be338e064ed2edc0d8385b1f185a1a704076be43"
+    manifest_sha256 "78723da9f16d7c2a8769a4357fcc68f7bda96267778aafd2a76c30667147e5e7"
+    sha256 cellar: :any, arm64_golden_gate: "e12b87266fa99ae6f266519401fb1bf41324b9d4c20ac8bc2b1b93478767bd22"
+    sha256 cellar: :any, arm64_tahoe:       "14b36a4ca4684ad2e4b22cbe8b6a7eeb9afee870759500f6ebeb12129e27ed71"
+    sha256 cellar: :any, arm64_sequoia:     "5673fb59d763492e8c646278d643c6a32adf51a5c7f2ded5a0e6ef794e018ee9"
+    sha256 cellar: :any, arm64_linux:       "37a2b7b449141471e8862535d0fdb8953632bb621c7bc00f30d294267a6662de"
+    sha256 cellar: :any, x86_64_linux:      "06f80fc08c7e966b938d494f92907479539e0f1dc2c860feaf4db0089748ddd9"
   end
 
   depends_on "pkgconf" => :build
