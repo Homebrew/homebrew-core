@@ -1,18 +1,18 @@
 class Html2markdown < Formula
   desc "Convert HTML to Markdown"
   homepage "https://html-to-markdown.com"
-  url "https://github.com/JohannesKaufmann/html-to-markdown/archive/refs/tags/v2.5.3.tar.gz"
-  sha256 "25ba7389886b85605a948faab8f982070e667f8974903973bda50c19c71dbb09"
+  url "https://github.com/JohannesKaufmann/html-to-markdown/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "1b8ab6ab4ca0dbc092db0ad9b1fac0b34b5e8d1d21016a7ff05bc7bfbadde42d"
   license "MIT"
   head "https://github.com/JohannesKaufmann/html-to-markdown.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9e805ed32988fb8c20917d56b4f80ecc4c3129ecfbebd98e75dadc26014dc215"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "304e0124166cb0898ee4d9c4b1e4ad16baae76896eac573dfe6c70af70ffbb4a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "304e0124166cb0898ee4d9c4b1e4ad16baae76896eac573dfe6c70af70ffbb4a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "304e0124166cb0898ee4d9c4b1e4ad16baae76896eac573dfe6c70af70ffbb4a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "17523b638b1231ef3467f6f6b08e6ab7e9988049a24f63423e0505de48338cec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "00bba8150502895335ab6c58551de3ce81994de0121c42030099827564152a52"
+    manifest_sha256 "116338f2c195d52bcfc0ffc005a987ab5e44ddd850b3112d219c10381ce5e01c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6fe4edb08cb42c4da81fdf614a027c472f81b0d5b55d9094c8cc418b19ba31ca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6fe4edb08cb42c4da81fdf614a027c472f81b0d5b55d9094c8cc418b19ba31ca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6fe4edb08cb42c4da81fdf614a027c472f81b0d5b55d9094c8cc418b19ba31ca"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e41d2c9fce4e798f2962c628f1eecbe6c0460973b8c1a941645ea704bdb19f1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2a8656f916b00a15c37c759d16a140e39eeb8e72a468b90990a128941bebe54a"
   end
 
   depends_on "go" => :build
