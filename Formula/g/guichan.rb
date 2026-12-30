@@ -21,8 +21,7 @@ class Guichan < Formula
   depends_on "pkgconf" => :test
 
   on_linux do
-    depends_on "mesa"
-    depends_on "mesa-glu"
+    depends_on "libglvnd"
   end
 
   deny_network_access!
