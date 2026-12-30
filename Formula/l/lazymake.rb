@@ -1,17 +1,17 @@
 class Lazymake < Formula
   desc "Modern TUI for Makefiles"
   homepage "https://lazymake.vercel.app/"
-  url "https://github.com/rshelekhov/lazymake/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "b141ede0499a7ec41c21782d41ebc08a87a95074e9c8c8efc7007d2ebf5e8f9e"
+  url "https://github.com/rshelekhov/lazymake/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "485d3ec8d1cbe0804615e1df706ca2e31ba0866642e1b02d9e4b9a12faac569f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "96073bb3056fca3dd06714ec6378bee80bf336faff5ddb7f68afcb28220bbc8c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75d04df33a570496571f15b9ac3394f24760a43e4160f277ac283d24fe849ba7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75d04df33a570496571f15b9ac3394f24760a43e4160f277ac283d24fe849ba7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75d04df33a570496571f15b9ac3394f24760a43e4160f277ac283d24fe849ba7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fab224b41654c30a3286dbbda57b8966e6d1da11f3c1df921c0908317f3e92f3"
-    sha256 cellar: :any,                 x86_64_linux:      "ff0a3b5fd6a625e1c9cfe86d4fbd47f6bf2deaea25fe361ec13e4e4c6c3ed479"
+    manifest_sha256 "31ea8a64b6e1abaac47ab73e7c770fe2abdbd6f1db631f20fc65b1b1fa429cd6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a9c29d1b207a303a2ab3e3109fc36968709ab078fcece48ff0cb569d12d15946"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a9c29d1b207a303a2ab3e3109fc36968709ab078fcece48ff0cb569d12d15946"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a9c29d1b207a303a2ab3e3109fc36968709ab078fcece48ff0cb569d12d15946"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a452ee5f2780fa7c6b8ba34da7252f57df6bc20e418654fae4d77828ea3c2d9a"
+    sha256 cellar: :any,                 x86_64_linux:      "12093ae41ddbede51062488a751f699468f3f05f1b88eea425ed6f2ff1b93136"
   end
 
   depends_on "go" => :build
