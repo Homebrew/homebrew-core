@@ -7,12 +7,12 @@ class Fselect < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "db78f917d6c6d828fde8e0af72a31aa2d10f75fdb0877957cedf241b33260a9d"
-    sha256 cellar: :any, arm64_golden_gate: "1bfad5d0640c8760c4e27d26cb5ae66adb409c247bf6c1c6a2368dda4296d54d"
-    sha256 cellar: :any, arm64_tahoe:       "beddeaac5bc349000df136589a7686cb5b5a5bf887f6ae7dd5f6d597161407a9"
-    sha256 cellar: :any, arm64_sequoia:     "17435c290a8102af499173983babf15aa9450058077fecf62ec82fdf2a720424"
-    sha256 cellar: :any, arm64_linux:       "08eca9e8a00474985fb1b22cdc47065f6f35d0d4419207eaa423ccff5f2eface"
-    sha256 cellar: :any, x86_64_linux:      "87b8b9ebc6b981757090a259a101dd7e090a0d57c03cf588594ef1f85352a0ff"
+    manifest_sha256 "3cad59b2e3d4820cb63c7e33749a0571305c4f27bcb4a9216d393f408aaf87f8"
+    sha256 cellar: :any, arm64_golden_gate: "4ed2d718eca433311bed9f0358996edc7525f6fda3294c1f02a6863de28f3434"
+    sha256 cellar: :any, arm64_tahoe:       "71d733cfad6f5d61a175ca37bac9d1e655ecb4a2eb9ae800c1e04625fab76218"
+    sha256 cellar: :any, arm64_sequoia:     "7be6958fec0660c66619aa640b55bed5678aa4ec0d006ee0c95d4ce7bea8b09a"
+    sha256 cellar: :any, arm64_linux:       "5a1a62ddd900189f40cf0bb48f8deb91fbbb6c0b8f14d77d523df91dcc239ea1"
+    sha256 cellar: :any, x86_64_linux:      "57b8957327454747a5d4a6a14c4b72978f115de01e28f540088da80bfa1587f0"
   end
 
   depends_on "cmake" => :build # for libz-ng-sys
