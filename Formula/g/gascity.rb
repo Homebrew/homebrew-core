@@ -1,8 +1,8 @@
 class Gascity < Formula
   desc "Orchestration-builder SDK for multi-agent coding workflows"
   homepage "https://github.com/gastownhall/gascity"
-  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.5.3.tar.gz"
-  sha256 "0a89d242d2bdf55628788f875b4b449a2bbf3127d7ba319070357df0e9ec5660"
+  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "4b7e11de9f238edfa80b1661c5d00b832a87b64417e77ef3a18b3bd3679b933b"
   license "MIT"
   head "https://github.com/gastownhall/gascity.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Gascity < Formula
   end
 
   bottle do
-    manifest_sha256 "d9b2d7d66db54a184f9c8fa08515b2cbe105b97882defe15368d9504ee37582c"
-    sha256                               arm64_golden_gate: "432024ded78cfe8976a882db6bae000790faadcfe14f7b18647fbe5cf5090847"
-    sha256                               arm64_tahoe:       "7903468326f2fb1b8bab9e11b1cab234189b54b235c7dfdd6a4d21977b0f2826"
-    sha256                               arm64_sequoia:     "8d85b38d830543b83c818dc97ebc9be3aabd7ce7dd4ec70ca1edf4ee9d05d604"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "79aa862dd4d8cdf12ee11c05f5e564b0dc0794a1f75cdcd5ccfd12b8f4945097"
-    sha256 cellar: :any,                 x86_64_linux:      "5d63002141ef8014ea3b6e2987bf3493fe976ea743eeffef0bbf60190191da18"
+    manifest_sha256 "7686b581cb7e4f1fef34971bf28c864a79b90c4571405bf8ec5ed3fce3e5abe1"
+    sha256                               arm64_golden_gate: "96a7ef79098a7fefceddbc4b7f4ca582e3241a9c5d7d825c6cf85980b99e1ba3"
+    sha256                               arm64_tahoe:       "c9dd800127264ec3c7a062c7d61bf1f9ab2fab5d24792a8750192f8da8e32808"
+    sha256                               arm64_sequoia:     "8dbdb5f09b10306458019b144ebabbad526ca732d9018f5967f8b4655df4c2d1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd4974620fcf17001eb6079897f64a9db3d5954db43a85550e54197e90a0047a"
+    sha256 cellar: :any,                 x86_64_linux:      "eabf703ddd9b7da75207e2ff8b086605cf7645858d6fb5e4aa80de9845c32a7f"
   end
 
   depends_on "go" => :build
