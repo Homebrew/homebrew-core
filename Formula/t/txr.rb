@@ -1,8 +1,8 @@
 class Txr < Formula
   desc "Lisp-like programming language for convenient data munging"
   homepage "https://www.nongnu.org/txr/"
-  url "https://www.kylheku.com/cgit/txr/snapshot/txr-306.tar.bz2"
-  sha256 "367597601ff5e26b8469d64dcaf098dbabaf2078385c0fe84f24ab4441b3d145"
+  url "https://www.kylheku.com/cgit/txr/snapshot/txr-307.tar.bz2"
+  sha256 "9af46e280080397365c5b90057cac5693e03d0d186d33581df636462d2320f84"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class Txr < Formula
   end
 
   bottle do
-    manifest_sha256 "754f2889c2b6ef5ea4f08b4f4b49c37c283e7e51a6496ef357698a1f6763c1c4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f01ccc583f3f4bc43f5ce4554e7c2abdbd033dd11b36b83ff8753b8f2b6cce28"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "720960cdb11147c498419d14dd52ff0b806cb4557c7f5464dc96797ef9fc2ce8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a96a2634ab1a5e38478e3c56653c52dca71b980dbdca27587554c5dc0ad5bd0"
-    sha256 cellar: :any,                 arm64_linux:       "c9fa9badaebedf85112795beb31901f29f5d3194d14ca7dc5d85dc5d812946cf"
-    sha256 cellar: :any,                 x86_64_linux:      "31e88794008aad07e07d0ca9112ead0e2b1a759dacdfd99b09c2de8f625c44d3"
+    manifest_sha256 "24a9071020d0516bcebb55c4c35cd6e432335b4f68d9ddcc8af1a9466a21720a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a7a25b9c4a786b762166dac809b0715a257c831719bf7447be5f4d897a036c84"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4adc50727efd0f0c40bda0839673d580392bd8b6d62d2bb6ba20df776461291e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2dc07ee6deda3455c8be90d66702e3178db2025a90106a257cee7fe1a3a950b6"
+    sha256 cellar: :any,                 arm64_linux:       "2e1c99ddd5e4d9a6e5a2e9ffe9cb3cd6aead4707d820ba9cb8a4f7f544215d9d"
+    sha256 cellar: :any,                 x86_64_linux:      "e9b74449dd769a04f848e4e59302693d209446e4854fe2f9739c76fc9aec2fb1"
   end
 
   depends_on "pkgconf" => :build
