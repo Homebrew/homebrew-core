@@ -7,8 +7,8 @@ class FfcH < Formula
   head "https://github.com/kolemannix/ffc.h.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7add57c0b72c60a7786bf7e8e6790434251961726b54b8ee07e2d02e1172d28e"
-    sha256 cellar: :any_skip_relocation, all: "1f1690dcf82b6729b44e933db4aeb0b75a119d4726b35965c16c66ac6849cf10"
+    manifest_sha256 "d3db2aaac4d76257515b5f5d985d9f856a92a03a5ad2496fe3f84d423a0fa3c9"
+    sha256 cellar: :any_skip_relocation, all: "b36020fa6c65db97b5a322ffa2e9bda877ccb89009172ee4d15f57abbe7c62de"
   end
 
   depends_on "cmake" => [:build, :test]
