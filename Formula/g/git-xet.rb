@@ -12,13 +12,12 @@ class GitXet < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "6577d3c420c10c3164c5cd0377db2311f34f424e922dc408f5d12b0216ce7f4d"
-    sha256 cellar: :any, arm64_golden_gate: "00a4ff72f704f5acdf38b43eb14501d5bb7383f33523f582582a262a617220ef"
-    sha256 cellar: :any, arm64_tahoe:       "91b3c6e5e9ba6482d854737066467323555636a7604a7efb0653ea5cb28adfc1"
-    sha256 cellar: :any, arm64_sequoia:     "fd965e43ac38be4e2a6a5c11ef44ad2a825b4194336f4e2f64337a7996564049"
-    sha256 cellar: :any, arm64_linux:       "1e82e7d933142b32f569609d66d80f0d7500b781175a7b91dca9a4970889cecc"
-    sha256 cellar: :any, x86_64_linux:      "472b4c171be575980c172078675a14ebd2c440599e51659a18cec2b17d4ea90d"
+    manifest_sha256 "df2ad354f4a83cd6859b64ec5d417937655b20bc50d93b868301c1e67f5e9fc2"
+    sha256 cellar: :any, arm64_golden_gate: "2d619d0b60499e6f2df60374c91b8185b69cf1cd7820f7ba6820e7c48f6594cb"
+    sha256 cellar: :any, arm64_tahoe:       "fa811945b2b56af7488946fd751167249e704086b1242fa4f979839aa1f980e8"
+    sha256 cellar: :any, arm64_sequoia:     "49a696f8c92fd4a80afb0199041d0e9785e76dff492d7f7e885bd7d187f0d9d8"
+    sha256 cellar: :any, arm64_linux:       "3b3833484cd4e123746a52ea88f84189249677fe3de47f9c357d67d4a9c4e600"
+    sha256 cellar: :any, x86_64_linux:      "ae14e1918b156faba092258c3fd3010433085a95248ec34674d448cb84d33100"
   end
 
   depends_on "pkgconf" => :build
