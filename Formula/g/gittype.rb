@@ -8,12 +8,12 @@ class Gittype < Formula
   head "https://github.com/unhappychoice/gittype.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2c6857f7b4337bc6698124317c76971b72ab7af40fb0d84aef0ae6190ceecfed"
-    sha256 cellar: :any, arm64_golden_gate: "89922368ce1ef83ed2ab4d2dfe7b3d2618cca7b5dda8ab77e9776d9eb57535fa"
-    sha256 cellar: :any, arm64_tahoe:       "b9a103273fe5663b62199f59d4a4c41329956a19e92361d9e84c6a4ea8506963"
-    sha256 cellar: :any, arm64_sequoia:     "9ed4f94ecd9b5ef3a847d757bdd70f4e2933aa6e9675fc2bb58dddb39132bae0"
-    sha256 cellar: :any, arm64_linux:       "f24ee11818f9291fb1d0d9ce1e980bbce51b7e61e5b2af119521641c071aae30"
-    sha256 cellar: :any, x86_64_linux:      "39493aa25c19b9d436927449b838b04959a0b69dfce4ee16caeab39109c70f38"
+    manifest_sha256 "4a454591e9d9d106dd0b61236e22af3309fc571e5beb713b0152a8d790179757"
+    sha256 cellar: :any, arm64_golden_gate: "dd640f33b217b3a60253ee39c2ffa06462a1d09017b054695b0420ac10a3a87f"
+    sha256 cellar: :any, arm64_tahoe:       "ce7fd6ae77f4bf046233a51a137cb360d8d4664414686fceab02e3e6d08d6dda"
+    sha256 cellar: :any, arm64_sequoia:     "227aea7b31e95ab1c3824f47d05fea268aa2da1c14952a9b9855c6bcc7ce21aa"
+    sha256 cellar: :any, arm64_linux:       "a280a9877bc1be948a53a3f33198c8fb0282905a0ec9c0135bd84129755fda04"
+    sha256 cellar: :any, x86_64_linux:      "f21d006de2bedbfeb23fa2cd368a79eeb6c7b1931431da4bf5c4e73f0ee0a012"
   end
 
   depends_on "openssl@4" => :build
