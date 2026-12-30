@@ -29,12 +29,13 @@ class Pymol < Formula
   end
 
   bottle do
-    manifest_sha256 "c8ec6d16c368cbecb61fa34577a5e2a5dc964f499f961f691d3b271e2694581b"
-    sha256 cellar: :any, arm64_golden_gate: "1f0b702c9a12588bfd196a002a63608e2eda0067288777b47c3c87d3d2ea244a"
-    sha256 cellar: :any, arm64_tahoe:       "a953b68a2aa0853934d60ddf01f9b75767249eeb61bd86af61d7ee3464a42aa5"
-    sha256 cellar: :any, arm64_sequoia:     "93af8d6fb3d4935c5705cf63477016fd55c2203b793d0053abacb9dc856ae912"
-    sha256 cellar: :any, arm64_linux:       "8d0711e57cd2a42eae33d8e5d4ad72af7ccb97d7c1e7e5fec05c404b7bc33229"
-    sha256 cellar: :any, x86_64_linux:      "8734eff661f17509979f54b41325acff16d9732888cdd96cdac44e12e21088bb"
+    rebuild 1
+    manifest_sha256 "db7cb14979aa3c7496be9a7c36867d8cbca65859993f29749ffa1a5817161f4f"
+    sha256 cellar: :any, arm64_golden_gate: "e75886fc4f7b67d3e5ec388944fbafa80ed66f2ec583874f66963ed6c2569080"
+    sha256 cellar: :any, arm64_tahoe:       "ca9ac9ae0f7fa38d33ff3e7889a3864f70aac1d9daa5095f6875e7a08bb0f1db"
+    sha256 cellar: :any, arm64_sequoia:     "e20ebbe4ed13181090b3a2197d307eceaa1bc429a474643e6858541b780d5c6a"
+    sha256 cellar: :any, arm64_linux:       "5e0187814920c3f092e8019b5c3269bcd5f233213102fe6e9bdcb9b085ad7e36"
+    sha256 cellar: :any, x86_64_linux:      "b3c99d23398af52ccad8ca6a97928ccd14a33cce9ba60d384d74200911444ae1"
   end
 
   depends_on "cmake" => :build
@@ -53,7 +54,7 @@ class Pymol < Formula
   uses_from_macos "libxml2"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
   end
 
   resource "mmtf-cpp" do
