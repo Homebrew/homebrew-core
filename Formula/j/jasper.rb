@@ -12,12 +12,12 @@ class Jasper < Formula
   end
 
   bottle do
-    manifest_sha256 "d3b0c7e270bc75796820b7669a813d32ef20d8c27a950836f11730ea57b09347"
-    sha256 cellar: :any, arm64_golden_gate: "3e5b142ffec9bd0ae37b48adbbf6a6e955047d451f1f9095bfcbbf9817851539"
-    sha256 cellar: :any, arm64_tahoe:       "f60c5a56011967e6bc96896a6f432357ea6b9c4fce4a49e7b563d02d0e4b8468"
-    sha256 cellar: :any, arm64_sequoia:     "8a8255a7467d044946206419356303e09d4139f26fd3434f0add10fdad89f4c0"
-    sha256 cellar: :any, arm64_linux:       "abde09855d4e79672ec4a0a27e6092a9dd5cedae661ef0329595eb0f43e12dd6"
-    sha256 cellar: :any, x86_64_linux:      "7dafa899c70ceca6437f3dfe06f11c08719746c98a27ab7d9cd7c1b3c4d4fa5c"
+    manifest_sha256 "bbe9a46301919e6c354742651628f11b5bb476b466d8a6decafcf63228b3d145"
+    sha256 cellar: :any, arm64_golden_gate: "9c0087941c221df7231f28d9ba18ec802d43300d88f7be6b42cd400488539e22"
+    sha256 cellar: :any, arm64_tahoe:       "d0f42e9680dadcff05f88611248ced26fc1ff5b44629090c90b25f09a6c33226"
+    sha256 cellar: :any, arm64_sequoia:     "c246020287b5f21b0c2465aa5e8eaa71d37592cfa4d1c2deb88b19e024ad206e"
+    sha256 cellar: :any, arm64_linux:       "b6fceded8c450828ae2c6309e100fc5de4f89f5773cf86063ee03b08db9d27c0"
+    sha256 cellar: :any, x86_64_linux:      "ef70b0bfe69f231dab882c1b7046072a00c09e67c3349dc429a7c8e42ec98126"
   end
 
   depends_on "cmake" => :build
