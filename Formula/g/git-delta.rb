@@ -1,10 +1,9 @@
 class GitDelta < Formula
   desc "Syntax-highlighting pager for git and diff output"
   homepage "https://dandavison.github.io/delta/"
-  url "https://github.com/dandavison/delta/archive/refs/tags/0.25.0.tar.gz"
-  sha256 "01039e7f14e2a42c79498b188291f8a739153848fd2b8a0e1613102cb4a940fe"
+  url "https://github.com/dandavison/delta/archive/refs/tags/0.26.3.tar.gz"
+  sha256 "a0b441d967d0bd1e67bad6ee392ada33d33a9d51ec28fda843e5db83a06e665a"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "https://github.com/dandavison/delta.git", branch: "main"
 
@@ -19,7 +18,7 @@ class GitDelta < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/dandavison/delta/issues/2498
+  depends_on "libgit2"
   depends_on "oniguruma"
 
   on_linux do
