@@ -1,8 +1,8 @@
 class Yaz < Formula
   desc "Toolkit for Z39.50/SRW/SRU clients/servers"
   homepage "https://www.indexdata.com/resources/software/yaz/"
-  url "https://ftp.indexdata.com/pub/yaz/yaz-5.39.1.tar.gz"
-  sha256 "f6d4a426caa02bb35a4fc5ecda3890f9d1fc70c58dc777446ef2353387fe49e4"
+  url "https://ftp.indexdata.com/pub/yaz/yaz-5.39.2.tar.gz"
+  sha256 "8a34e70fafe0becec2e8de83e2f14178a97e18b366239bd3f052029d15569735"
   license "BSD-3-Clause"
   compatibility_version 1
 
