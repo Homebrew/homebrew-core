@@ -1,8 +1,8 @@
 class Envv < Formula
   desc "Shell-independent handling of environment variables"
   homepage "https://github.com/jakewendt/envv"
-  url "https://github.com/jakewendt/envv/archive/refs/tags/v1.8.tar.gz"
-  sha256 "23968812eee318783eacec92f3f3ff07d788d0f72a1a282ddadd1bc5d57c8cd1"
+  url "https://github.com/jakewendt/envv/archive/refs/tags/v1.9.tar.gz"
+  sha256 "45c975b7f1a41cb2052046cb96aef9c8982026b647830348c3740134a1d87e6a"
   license "MIT"
 
   bottle do
