@@ -7,8 +7,8 @@ class Appium < Formula
   head "https://github.com/appium/appium.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4ca104e1dd3464bc90a19e0c6391dda979d93c0a2c1cfe7fea0c01f91cdf5adc"
-    sha256 cellar: :any_skip_relocation, all: "775a69fc8e6f8cbce686e675194782ee45340cf6d0c74bb93b5f1b0ab2fe7545"
+    manifest_sha256 "4d0a23e9607dc5f73fa7af6dac064fbdca44c2a200efc2ad562455ce831cd4fe"
+    sha256 cellar: :any_skip_relocation, all: "78910b2ae0540a3d43e91787e16835c6728ac6c6aae9dc19aac7ba03cbef8312"
   end
 
   depends_on "node"
