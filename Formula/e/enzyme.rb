@@ -1,8 +1,8 @@
 class Enzyme < Formula
   desc "High-performance automatic differentiation of LLVM"
   homepage "https://enzyme.mit.edu", browsed: "2026-12-19"
-  url "https://github.com/EnzymeAD/Enzyme/archive/refs/tags/v0.0.323.tar.gz"
-  sha256 "27f74325fead616b15fce2c390570338d0cbef55c4ba936f6b0302dd1fd43bc4"
+  url "https://github.com/EnzymeAD/Enzyme/archive/refs/tags/v0.0.324.tar.gz"
+  sha256 "736833c3731fa147758524f02b3ddaa0b4cd6bd30bedd144f85873da9a2d32d7"
   license "Apache-2.0" => { with: "LLVM-exception" }
   head "https://github.com/EnzymeAD/Enzyme.git", branch: "main"
 
