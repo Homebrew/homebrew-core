@@ -16,6 +16,15 @@ class Libblkid < Formula
     formula "util-linux"
   end
 
+  bottle do
+    manifest_sha256 "03d279eb79712fec50afd7ddf0bae637a8841d993a4f5d03a056d3c7d7dbf98b"
+    sha256 cellar: :any, arm64_golden_gate: "fd632d59428fd79790ae54124c474b8f94de5fd1e4cade99121be13a83d118b3"
+    sha256 cellar: :any, arm64_tahoe:       "dcfd4a0d04aea0fb6bfd5060fc53459507f48e29afb3b2573e5a8ec009abe6f4"
+    sha256 cellar: :any, arm64_sequoia:     "df2709e676e4854af5616c19a7718ea42d338147e7fe95f9f8fe7748cdc502b0"
+    sha256 cellar: :any, arm64_linux:       "075d69bdac865c51bf126f57574320faf6c414ddad053fe41d3395aeb4d8b999"
+    sha256 cellar: :any, x86_64_linux:      "e8e73817769c77e1e9f5972687f07845b36901c1312700e41ff192859256e974"
+  end
+
   link_overwrite "include/blkid/blkid.h", "lib/libblkid.*", "lib/pkgconfig/blkid.pc", "share/man/man3/libblkid.3"
 
   deny_network_access!
