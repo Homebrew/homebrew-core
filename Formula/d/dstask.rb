@@ -7,12 +7,12 @@ class Dstask < Formula
   head "https://github.com/naggie/dstask.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5fc34e472f33bfaa013f3de922f1c3e5bd703978058c99fa854cdb6d7f14db85"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bc92ac9067439dabd7c9c97377490014d400d025255bc27105e157b6dcf7572e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc92ac9067439dabd7c9c97377490014d400d025255bc27105e157b6dcf7572e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc92ac9067439dabd7c9c97377490014d400d025255bc27105e157b6dcf7572e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4f278c6e727afc099cf21683c0c2eab45273334a009883fb27144189ca9b7168"
-    sha256 cellar: :any,                 x86_64_linux:      "00c068265ef14ce55a3fcbb15e6f2cab2925eddbb3a95494ec09d1e66d79aee1"
+    manifest_sha256 "ec316d961889eb0bca51ef9ea7ee51fe5e40a79cef9d23e5a28803b17bd50ef4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fc796550eb87b2d07127ac5beb43f853b6ed2ede1781e9cacb20f8db91ab7bfb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc796550eb87b2d07127ac5beb43f853b6ed2ede1781e9cacb20f8db91ab7bfb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc796550eb87b2d07127ac5beb43f853b6ed2ede1781e9cacb20f8db91ab7bfb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "52cb9789a6f8066f34face3d5df810e51bbbb34212fdcb864a25feaa0d816e1c"
+    sha256 cellar: :any,                 x86_64_linux:      "5aed7477ff16726f34f0a6a30038df86019e46204910c824a03f7c2e8716a528"
   end
 
   depends_on "go" => :build
