@@ -1,17 +1,17 @@
 class Nco < Formula
   desc "Command-line operators for netCDF and HDF files"
   homepage "https://nco.sourceforge.net/"
-  url "https://github.com/nco/nco/archive/refs/tags/5.4.2.tar.gz"
-  sha256 "082a483ec08a8afe91a645cc2fcabae01c2070ae0cec9218c4ad43760dae4e5c"
+  url "https://github.com/nco/nco/archive/refs/tags/5.4.3.tar.gz"
+  sha256 "0b10cd8aca283765b657442020304fd356002b1170139895ceb672b58a976448"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "f6cb7807d72223379583f45152c61191ed6317379ecabd0d369d602de6889d05"
-    sha256 cellar: :any, arm64_golden_gate: "fd26c8c8c15b786adb7588e0f323aefc577a8fbac765b0d4ebf01d4839c431b2"
-    sha256 cellar: :any, arm64_tahoe:       "40ae870583aab298536760e056df85fb26fe72ac0fec431bc48b293433f9a708"
-    sha256 cellar: :any, arm64_sequoia:     "b750d736ffa12aca36030f65b6080b28eacc949f99631728c8a0376beb227094"
-    sha256 cellar: :any, arm64_linux:       "213f8cf7f409ff34df9888875807c9f54d15e6185fecc6503e4efb1b3d68b13d"
-    sha256 cellar: :any, x86_64_linux:      "6a583b2ce403b92c7eef3cd00fd9d0ccbefedaa7480d441f25c0c2a3ed678ab6"
+    manifest_sha256 "c88b7c55224a9a5958b456db17b461631be274818962e28855298f012053da79"
+    sha256 cellar: :any, arm64_golden_gate: "ee0b6d3028b957168ece3aa8417ca6d6b73877bef929bbc5667ee263f2a02b98"
+    sha256 cellar: :any, arm64_tahoe:       "b5a1568cdc432666ba1a566f70430f8cf02ef940514f3d83b959582968a56172"
+    sha256 cellar: :any, arm64_sequoia:     "97901d602ad5bc37ec552643ddbd48a2f089b419282e8a5ed8f9249a705774c1"
+    sha256 cellar: :any, arm64_linux:       "8f44d0d70af0baf63b5b076359a59e217bfb4554f63b6162d4b4d9a050f825b8"
+    sha256 cellar: :any, x86_64_linux:      "af14f92b86c83edb4c18d26fd37bdcf96339775babf233596463ed5d5e0c0d1c"
   end
 
   head do
