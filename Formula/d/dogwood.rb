@@ -1,8 +1,8 @@
 class Dogwood < Formula
   desc "Check, format, and replay Dogwood policies"
   homepage "https://github.com/dogwood-policy/dogwood"
-  url "https://static.crates.io/crates/dogwood-cli/dogwood-cli-1.2.1.crate"
-  sha256 "a493b57d2c72d66ae72c84ba2bc818aa69c5032f852647046c8ca7b22a7ee6b4"
+  url "https://static.crates.io/crates/dogwood-cli/dogwood-cli-1.3.0.crate"
+  sha256 "e8261922a412f0e0d8b79a8aa323bb4f1dddf4d9c2e8149dd9b63a4688d67542"
   license "Apache-2.0"
 
   bottle do
