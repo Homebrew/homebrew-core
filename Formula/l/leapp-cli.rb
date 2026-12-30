@@ -1,8 +1,8 @@
 class LeappCli < Formula
   desc "Cloud credentials manager cli"
   homepage "https://www.leapp.cloud/"
-  url "https://registry.npmjs.org/@noovolari/leapp-cli/-/leapp-cli-0.1.65.tgz"
-  sha256 "a770256e2ce62f08c17650a30e785e46f92e7acb03e2bcbdec949054467b711c"
+  url "https://registry.npmjs.org/@noovolari/leapp-cli/-/leapp-cli-0.1.66.tgz"
+  sha256 "d472ce5c04e9362f306fe63bb651512bd080eac200ddb398931da9f01d9a3875"
   license "MPL-2.0"
 
   bottle do
