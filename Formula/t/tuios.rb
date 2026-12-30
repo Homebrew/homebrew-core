@@ -7,12 +7,12 @@ class Tuios < Formula
   head "https://github.com/Gaurav-Gosain/tuios.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0fae788368ddb5efbfdafbd0a0f75ffcb21faad33a60442e73990483b1ce6a92"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f5c4ce89d00e42edf78401fcd6bc0fcd6ea6f7b8c423b864e429618cd603615"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "beffbd548dfc11b0e5ebbb420db9e5c720bf1367bdcf1656a6ea928e5dbd91ba"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f76cf206b307791d48638769e1b468839d03211249b65bedb4b8c11b0195f34b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b19265ef329dc75acb570d1a787cfec726cc4ccfaeaf0ac87bc49767784aa49b"
-    sha256 cellar: :any,                 x86_64_linux:      "105966aea7918bab73553ebb162e2e5ea630739cfcd0be7a2b747b3138320a6a"
+    manifest_sha256 "3bfb7d4b45f084f20f96d6cbd48542cb02cf1772fa81c838d25f076e1ec52c35"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2faa3dfe06a29ecb1c5357471ce1ebac01f17112aae16cf80778ab8524799eca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4f3c299a8fdcbfd9949c7c6794b7f049b9446c9d9746c9d12631f5b9f02e2ab3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02edd1fdc122ced72d92664f5a837d5237a6e6e6e37ec772c8d5130e7e399a34"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3b6b796093dc424189312a1b5646bde966903b7acf9d2161a92c5d09104d65b1"
+    sha256 cellar: :any,                 x86_64_linux:      "0be5c0e95eab55f36f1f36c64837eaf2f615b61c5bc2651047aea5f5f5149024"
   end
 
   depends_on "go" => :build
