@@ -1,8 +1,8 @@
 class Zpaqfranz < Formula
   desc "Deduplicating command-line archiver and backup tool"
   homepage "https://github.com/fcorbelli/zpaqfranz"
-  url "https://github.com/fcorbelli/zpaqfranz/archive/refs/tags/66.8.tar.gz"
-  sha256 "ae3dee9dfa8e590fd7ebf65060c376fb446700b705591fb645f0dd5997820be1"
+  url "https://github.com/fcorbelli/zpaqfranz/archive/refs/tags/67.1.tar.gz"
+  sha256 "abe6d6e2e75adfb8af8e5c1ddd34c3c80f6471eaf49dce800c181c628018fc4e"
   license all_of: [:public_domain, "MIT", "Zlib", "Unlicense", "BSD-2-Clause", "Apache-2.0"]
   head "https://github.com/fcorbelli/zpaqfranz.git", branch: "main"
 
