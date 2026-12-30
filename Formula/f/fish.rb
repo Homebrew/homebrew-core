@@ -33,15 +33,19 @@ class Fish < Formula
   end
 
   def install
+    # Fish embeds its search paths in the executable.
+    relative_share = (HOMEBREW_PREFIX/"share/fish").relative_path_from(bin)
+    vendor = "(path normalize $__fish_bin_dir/#{relative_share})"
     args = %W[
-      -DCMAKE_INSTALL_SYSCONFDIR=#{etc}
       -DWITH_DOCS=ON
-      -Dextra_functionsdir=#{HOMEBREW_PREFIX}/share/fish/vendor_functions.d
-      -Dextra_completionsdir=#{HOMEBREW_PREFIX}/share/fish/vendor_completions.d
-      -Dextra_confdir=#{HOMEBREW_PREFIX}/share/fish/vendor_conf.d
+      -Dextra_functionsdir=#{vendor}/vendor_functions.d
+      -Dextra_completionsdir=#{vendor}/vendor_completions.d
+      -Dextra_confdir=#{vendor}/vendor_conf.d
     ]
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
+    (etc/"fish").mkpath
+    (prefix/"etc").install_symlink etc/"fish"
     system "cmake", "--install", "build"
   end
 
