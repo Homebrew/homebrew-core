@@ -1,8 +1,8 @@
 class Zerolang < Formula
   desc "AI-native machine-code development system"
   homepage "https://zerolang.ai/"
-  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "c7ecf9ff9b8f9f0ab4702ba2b31dcab5936beda79c32faa21660f828a441ff94"
+  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "b447b395cb4443f892c5a426362a4347d16bc6e601d5f041f463ada837726713"
   license "Apache-2.0"
   head "https://github.com/vercel-labs/zerolang.git", branch: "main"
 
@@ -21,6 +21,9 @@ class Zerolang < Formula
   end
 
   depends_on "node"
+
+  # Fix `_Static_assert` on arm64 Linux, where the page size is only known at runtime
+  patch :DATA
 
   deny_network_access!
 
@@ -49,3 +52,18 @@ class Zerolang < Formula
     assert_equal "verified", JSON.parse(shell_output("#{bin}/zero receipt --project demo"))["code"]
   end
 end
+
+__END__
+diff --git a/native/guest-exec.c b/native/guest-exec.c
+--- a/native/guest-exec.c
++++ b/native/guest-exec.c
+@@ -1311,7 +1311,8 @@
+   volatile int canary_slot_count;
+   volatile canary_slot canary_slots[MAX_CANARY_SLOTS];
+ } shared_page;
+-_Static_assert(sizeof(shared_page) <= PAGE, "shared_page must fit in one PAGE");
++/* PAGE is a runtime value on arm64; 4096 is the smallest page size on every target. */
++_Static_assert(sizeof(shared_page) <= 4096, "shared_page must fit in one PAGE");
+ enum { OUT_RETURNED, OUT_EXITED, OUT_TRAP, OUT_FAULT, OUT_SECCOMP, OUT_TIMEOUT, OUT_CPU_LIMIT,
+        OUT_STEP_LIMIT, OUT_RSS_LIMIT, OUT_THREAD_LIMIT, OUT_SETUP, OUT_NONE };
+ /* offset, rax, rdi, rsi, rcx, rdx, r8, r9, r10, r11, rflags */
