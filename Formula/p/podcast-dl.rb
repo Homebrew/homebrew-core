@@ -7,8 +7,8 @@ class PodcastDl < Formula
   head "https://github.com/lightpohl/podcast-dl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "04c96cb1414f1ea34a0c8b28564899713d510ed50e75c61ceb3d870b7c862624"
-    sha256 cellar: :any_skip_relocation, all: "4538f3cba30f95fd2a88558baf181404cbce0e2622335d1ff64df0ff1129e0f5"
+    manifest_sha256 "e98f81d78ba040f9e898a1e00317765ed8a143a37e17a90d7b2ef5706a063a37"
+    sha256 cellar: :any_skip_relocation, all: "249d6b0306aa5dc3e801bd701a9ed6dc28673f9c2644295653e78f210046f797"
   end
 
   depends_on "node"
