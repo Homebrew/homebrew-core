@@ -6,12 +6,9 @@ class Shadcn < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3fabee8659266db64c8fb8c8f313f29fc90d0f61019a9bf2d46c06abbc6f18ec"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2af6e8c42b178ca91ba7869b1e63f26755c03dea36f51e8bd4fd8ba1ea06f535"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2af6e8c42b178ca91ba7869b1e63f26755c03dea36f51e8bd4fd8ba1ea06f535"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2af6e8c42b178ca91ba7869b1e63f26755c03dea36f51e8bd4fd8ba1ea06f535"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "012b3052cfd8cfd5071abf5996077e25f09d503f0625e4d38523b9d902d9a23b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "012b3052cfd8cfd5071abf5996077e25f09d503f0625e4d38523b9d902d9a23b"
+    rebuild 1
+    manifest_sha256 "d4dd88cfc0a3d2056a51e5f98a37fd80e52ed153c09da872af76deb8d7813037"
+    sha256 cellar: :any_skip_relocation, all: "1e195d777890216c453aa8a7a9af0473176bccc580477b6a5de370556f87be5e"
   end
 
   depends_on "node"
@@ -21,6 +18,10 @@ class Shadcn < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Build an `:all` bottle
+    inreplace libexec/"lib/node_modules/shadcn/node_modules/systeminformation/lib/osinfo.js",
+              "/opt/homebrew", HOMEBREW_PREFIX
   end
 
   test do
