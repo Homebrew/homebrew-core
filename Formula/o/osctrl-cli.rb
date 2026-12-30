@@ -1,8 +1,8 @@
 class OsctrlCli < Formula
   desc "Fast and efficient osquery management"
   homepage "https://osctrl.net"
-  url "https://github.com/jmpsec/osctrl/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "9deeff1b36eec10719f7c076ece917e1cfbd50bbe8043a3aa73b0534821005cf"
+  url "https://github.com/jmpsec/osctrl/archive/refs/tags/v0.7.3.tar.gz"
+  sha256 "f430000a2570912231b16cd6bcdd3495c300d735d5b273124bc639dc6177f5eb"
   license "MIT"
   head "https://github.com/jmpsec/osctrl.git", branch: "develop"
 
