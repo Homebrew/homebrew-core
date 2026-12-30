@@ -1,8 +1,8 @@
 class Dblab < Formula
   desc "Database client every command-line junkie deserves"
   homepage "https://dblab.app/"
-  url "https://github.com/danvergara/dblab/archive/refs/tags/v0.55.3.tar.gz"
-  sha256 "525bbfa80bf3a19584bb3850ba1cbd6ab13c89a3e893b3f760e04b9e5ee385ba"
+  url "https://github.com/danvergara/dblab/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "cdc2c4afbc8cb4d93d0e4f56c78a70faf58833179cc1f8c9a2dc244f97585644"
   license "MIT"
   head "https://github.com/danvergara/dblab.git", branch: "main"
 
