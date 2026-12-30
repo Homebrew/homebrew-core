@@ -12,12 +12,12 @@ class Mavsdk < Formula
   end
 
   bottle do
-    manifest_sha256 "22785db0ca0a0ff88d683c496de1bda78a62c7a41c0f336c8573ab69e1572905"
-    sha256 cellar: :any, arm64_golden_gate: "f1bc782412b520ff81928a80e739a8a80affee5597fcb7a05268e3bce23953be"
-    sha256 cellar: :any, arm64_tahoe:       "7ba320dbdb15bea72f6e4d627c89a2fad86602cbc04a3581473b14c4e240544f"
-    sha256 cellar: :any, arm64_sequoia:     "08ce79a8c3f65c9b81a9e8313e7de7ed5131d88a213109fac7d6f753268f47b3"
-    sha256               arm64_linux:       "b8033094f71bb217f422f8e1bad51b68d43c169587348ea2b8652d846651f93c"
-    sha256               x86_64_linux:      "d3e9811ce8bb80f18509402a2e88f0cb9ddf31d0bad806ae50eb620b03244593"
+    manifest_sha256 "caaabdc18d1e4d78264185b195bac6d8cdb70615a7eb53cfff2238d4d208de74"
+    sha256 cellar: :any, arm64_golden_gate: "d1c736373a76a55e6db3390f85e82e95eb8f48773dafdf12ce42d5e8009c039f"
+    sha256 cellar: :any, arm64_tahoe:       "0d0c40c780c3a22e0c4cbc9a8f7dc3754f9b160b391f914e5ba51e14ffba894e"
+    sha256 cellar: :any, arm64_sequoia:     "9fc7ee91ccf1e1cfce005a2861ec9ea419d57a33ab68ab5d12a1f4a7f7604684"
+    sha256               arm64_linux:       "a664d2e295647c22008bee508bf59ea827bc15103fc42b68cca7e724816fa1a5"
+    sha256               x86_64_linux:      "4bdd2d79de1113375d8f50defc080c787f5ee27efef9981bab8866d08a2f7892"
   end
 
   depends_on "asio" => :build
