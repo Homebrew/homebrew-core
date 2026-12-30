@@ -8,12 +8,12 @@ class Fastapi < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "dd3f7e0f4caeefcf608e17202d9fcbd51ca7081d015eaec301e1ab32978804c5"
-    sha256 cellar: :any, arm64_golden_gate: "5e4c7cd2a60e4c24902f73c6788ab12f19c3ef2fe5641d0db7e2404bbacd382b"
-    sha256 cellar: :any, arm64_tahoe:       "25be30a65bce6bfda9c4b10343681c29833bd7b36e4f0f1a405ef689e1a839de"
-    sha256 cellar: :any, arm64_sequoia:     "a5ec1567655b631ebc61b1b96fbba92e3f654a22f0f7a99163c7dec236b5655b"
-    sha256 cellar: :any, arm64_linux:       "8e0f2834673b4ca38799982ad11a6d9040d27d8a68c450d49231dd4c23ad3dab"
-    sha256 cellar: :any, x86_64_linux:      "49427be39d14bd7c9925d056e3af08386ad66961c14f7695a15dd965936d1fe2"
+    manifest_sha256 "1280b603eb43929ddabb831ade58f4498c736638d29ffab2b706a18d00c9ca60"
+    sha256 cellar: :any, arm64_golden_gate: "12772910566b6a97c2732175a9acb3cbf8cc86248e3c0d9386454933a8ec8fcb"
+    sha256 cellar: :any, arm64_tahoe:       "3c98bc61f0de2d25c60efcd3db4507f02a6f25f797be4f0f80db0148f0442343"
+    sha256 cellar: :any, arm64_sequoia:     "bb31f992cef0b14b816f11e19f700be97cb9c3a3f8ce4970cfc9df1e73e6e3f1"
+    sha256 cellar: :any, arm64_linux:       "7b02b63e17ac38e43f7c1d7974b11c550100415ec35a8b52b88b088fa6d91429"
+    sha256 cellar: :any, x86_64_linux:      "3416d24f4e86a7e2a5d5b20811c546644825b0703a50118c60abeb4eb10a1823"
   end
 
   depends_on "rust" => :build # for annotated-doc
