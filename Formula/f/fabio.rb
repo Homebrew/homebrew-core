@@ -1,8 +1,8 @@
 class Fabio < Formula
   desc "Zero-conf load balancing HTTP(S) router"
   homepage "https://fabiolb.net"
-  url "https://github.com/fabiolb/fabio/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "2de8fc98a9b67f6a6832e25dfc739d0f6b83e7d5e5cd47464e35d431c59c5f66"
+  url "https://github.com/fabiolb/fabio/archive/refs/tags/v1.8.1.tar.gz"
+  sha256 "283360b0746eca25cfdf4c7131d2d74f0b4d8ceb94341003890dbfb3d6c076ff"
   license "MIT"
   head "https://github.com/fabiolb/fabio.git", branch: "master"
 
