@@ -1,8 +1,8 @@
 class Droast < Formula
   desc "Opinionated Dockerfile linter"
   homepage "https://github.com/immanuwell/dockerfile-roast"
-  url "https://github.com/immanuwell/dockerfile-roast/archive/refs/tags/1.11.0.tar.gz"
-  sha256 "d2a4d04a6b991b6bc0339da0702aaa1da1fb02cd27817ab05128b5d0eef95b03"
+  url "https://github.com/immanuwell/dockerfile-roast/archive/refs/tags/1.12.0.tar.gz"
+  sha256 "7af2e2d8c926201f10a45eddc7bab55639e8ecfc7586be0b9eacffb9f93fc8cf"
   license "MIT"
 
   bottle do
