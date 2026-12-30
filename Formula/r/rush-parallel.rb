@@ -1,8 +1,8 @@
 class RushParallel < Formula
   desc "Cross-platform command-line tool for executing jobs in parallel"
   homepage "https://github.com/shenwei356/rush"
-  url "https://github.com/shenwei356/rush/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "834bb6495e645b1983c48076c42eff3b0c6f769a7bbf6084b0de2ab711e861cc"
+  url "https://github.com/shenwei356/rush/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "1969f195dfd981f342ce3bf263263c1194ebafc46279218e3d2a8ea317a56a84"
   license "MIT"
 
   bottle do
