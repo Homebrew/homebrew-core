@@ -3,17 +3,17 @@ class Memray < Formula
 
   desc "Memory profiler for Python applications"
   homepage "https://bloomberg.github.io/memray/"
-  url "https://files.pythonhosted.org/packages/3a/06/f176068d51dd3eafc557f64d87444e6c015d3327257fa62aa806d9c221d3/memray-1.21.0.tar.gz"
-  sha256 "cd8f6bb76f35b40242e64f69353880d3b6da772f82f715ef218c706534af46da"
+  url "https://files.pythonhosted.org/packages/6e/e2/2536dba911c85a3c7aacf152f4a88c432517f9df9fd4cf50ac85b392b37a/memray-1.21.1.tar.gz"
+  sha256 "33dc678db4a9b56c36c8b772336bf18f32ac4e7a72fe04b5baec289e25261fc4"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "a043445e596fe6baa1cfea25a2aa960436256d0edd170cdad3d3b8f2333ae8c1"
-    sha256 cellar: :any, arm64_golden_gate: "835fb5ebeec7e9bd83edc3d12d77b389d4f224e3bd96aed1823d907e92288f4d"
-    sha256 cellar: :any, arm64_tahoe:       "edd7a81097f43af4e90183d0117aad97ba20e8a929a468318df950b5e38ae15d"
-    sha256 cellar: :any, arm64_sequoia:     "a1de88f591c4a14a73e5ba24e22e602e580f63705f0aab09aff72cdb78f69b3b"
-    sha256 cellar: :any, arm64_linux:       "ec29066af9ada074cc8c2bff04e7ad159882f1078404d072478b7154cc36825b"
-    sha256 cellar: :any, x86_64_linux:      "e0d27884f613287a84379d5abfc8969caf794cf74d46861a068174c05d6dd901"
+    manifest_sha256 "c21d65846673414e612cd1145d187692c14932ac7b7375c550490f8e36c1f58f"
+    sha256 cellar: :any, arm64_golden_gate: "f4026a153582231f660cb2c5174df4c50ff574c99a18eb6e21861a996a5d7667"
+    sha256 cellar: :any, arm64_tahoe:       "09ce600d2d31ab549fdf3d8c64c647ed5ea0e00b54bb8d7f79179ab414bde8e1"
+    sha256 cellar: :any, arm64_sequoia:     "fee865601e5d10255fbaa51e8259ed896c12eb685477ededb97af4ec5c7443a3"
+    sha256 cellar: :any, arm64_linux:       "0d5ca0ef5861a31b97cdc3ca6a1d649225b492c4588cd64f9f9c15fedcaf8883"
+    sha256 cellar: :any, x86_64_linux:      "05482a3e0a3c0ee2dc5cbb63831a62d34c054db13dcf0e7b5c53b468844bbd4d"
   end
 
   depends_on "cmake" => :build
@@ -45,13 +45,13 @@ class Memray < Formula
   end
 
   resource "linkify-it-py" do
-    url "https://files.pythonhosted.org/packages/45/98/7a1a5f31fd5c7ba93e963b168e244b8e3dd705b3d2a718e3c3307583bf57/linkify_it_py-2.2.0.tar.gz"
-    sha256 "907acd2d17ac1fbb9ddb62c8957ccbd6158cac602231a15c3b0cd1e215f03cee"
+    url "https://files.pythonhosted.org/packages/eb/8a/96f4a7347bf753e2b383d4b6234ad3a913549015472884c85ff3705b6663/linkify_it_py-2.2.3.tar.gz"
+    sha256 "a0b0f5a80780d0898e414976c3f1aebba64247f2cdcefaa3f9565a8e1af7a767"
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "markupsafe" do
@@ -60,8 +60,8 @@ class Memray < Formula
   end
 
   resource "mdit-py-plugins" do
-    url "https://files.pythonhosted.org/packages/ad/a4/77a4e1be19fd9b08993c76d5e54979ac836b327754f1f5fecfed1b56cc67/mdit_py_plugins-0.7.0.tar.gz"
-    sha256 "26d2179227aaf4d1dc7acffe7a738cbd15cade6b5a61cff0a2cbf9fed93efede"
+    url "https://files.pythonhosted.org/packages/29/89/fdbd5e6b47375564709eacb00d1c546e5f707d2a4e834e40ba8e7f77460d/mdit_py_plugins-0.8.0.tar.gz"
+    sha256 "7a6e8cfb7e01906ea60ac6d81b2375090a06e32484fcf2f6aa55dd56b00c3c26"
   end
 
   resource "mdurl" do
@@ -70,13 +70,13 @@ class Memray < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "rich" do
