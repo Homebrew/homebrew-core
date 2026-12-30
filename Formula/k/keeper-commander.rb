@@ -3,20 +3,20 @@ class KeeperCommander < Formula
 
   desc "Command-line and SDK interface to Keeper Password Manager"
   homepage "https://docs.keeper.io/en/privileged-access-manager/commander-cli/overview"
-  url "https://files.pythonhosted.org/packages/08/a6/4bf175408edd56b399088de73ad35795f247b84db4d5ea1edc96f8dc673e/keepercommander-18.2.1.tar.gz"
-  sha256 "93e72ba26f8a756da04f972df7bac59282cce0503d7932ba45ef511d4b092ff8"
+  url "https://files.pythonhosted.org/packages/2a/86/e44c3b3cb2f00e095cedacf1b3a63bb0f4b19de3b6b13678433e257258cd/keepercommander-18.2.2.tar.gz"
+  sha256 "a494f7bc2305234af6338df48a4a609dbf636bb59c2b3cd3236424c4100e44c9"
   license "MIT"
   head "https://github.com/Keeper-Security/Commander.git", branch: "master"
 
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "445382c68ca0f9ebf158221c45a6b3b6c69cfa129e62693ed35eb740896ae436"
-    sha256 cellar: :any, arm64_golden_gate: "1d2237e6b9c4d3e1de183c9a41a51bcffa1b4e0256963523fd130897bcf23773"
-    sha256 cellar: :any, arm64_tahoe:       "d4d60b538356cf7a7cdacdd8d6f3bf9efff6bf6bb24a5ee5fdc6200c1601716c"
-    sha256 cellar: :any, arm64_sequoia:     "1231fbd3f25f7160bd4b3c4107af01b15aa55564fe61410fb1f09a00306752c6"
-    sha256 cellar: :any, arm64_linux:       "cee7eac322b129409baefb0415a782375a3c0557c1c8447224847bf13fc559ae"
-    sha256 cellar: :any, x86_64_linux:      "bbe0a7ac27c5ac5e3b8fc2a24685667c65fd02fb920cafd90f5df71d2b8c6c7f"
+    manifest_sha256 "e3bf413696a220c41d7ce68e4cf9a3db26a82ae32f898994e3a52a7c9b57d291"
+    sha256 cellar: :any, arm64_golden_gate: "f31148bf9d606fc1bf0e72d3f44305f04f045cdedc4cbd0f3bad640580c0bfe8"
+    sha256 cellar: :any, arm64_tahoe:       "e3a5bd87d6321db636ed997a5555c2f7696dd1f0335fb63d551cee0f283ad343"
+    sha256 cellar: :any, arm64_sequoia:     "192ecc3e450ada3dfb9fee94b28834d0e235034a852818125632b03f81489ff7"
+    sha256 cellar: :any, arm64_linux:       "6190a99c433b9fae7ce02d1f2981afbcae8444240a0d9cfb1d6fb8edac79c147"
+    sha256 cellar: :any, x86_64_linux:      "22ee147faeaf7e758606502dc6860c8783eb74959335e0f659bd44a963883e43"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -262,8 +262,8 @@ class KeeperCommander < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "pyyaml" do
