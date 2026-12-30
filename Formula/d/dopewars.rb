@@ -1,8 +1,8 @@
 class Dopewars < Formula
   desc 'Free rewrite of a game originally based on "Drug Wars"'
   homepage "https://dopewars.sourceforge.io"
-  url "https://downloads.sourceforge.net/project/dopewars/dopewars/1.7.0/dopewars-1.7.0.tar.gz"
-  sha256 "106dfea6a019b00b69a26044c82d6977296c0c7c684c0c9c256a04ed8adfb20f"
+  url "https://downloads.sourceforge.net/project/dopewars/dopewars/1.7.1/dopewars-1.7.1.tar.gz"
+  sha256 "4dc2c018b59de2c4f3ed57241e92732511df0752b5bd08ce9ce2ab9ed29f821d"
   license "GPL-2.0-or-later"
 
   bottle do
