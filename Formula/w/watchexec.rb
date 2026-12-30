@@ -6,9 +6,11 @@ class Watchexec < Formula
   license "Apache-2.0"
   head "https://github.com/watchexec/watchexec.git", branch: "main"
 
+  # The repository has stray tags from the merged `notify` history (e.g. `v4.0.1`),
+  # so check GitHub releases instead of Git tags.
   livecheck do
     url :stable
-    regex(/^(?:cli[._-])?v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_latest
   end
 
   bottle do
