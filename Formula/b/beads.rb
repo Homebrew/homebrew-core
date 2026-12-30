@@ -1,8 +1,8 @@
 class Beads < Formula
   desc "Memory upgrade for your coding agent"
   homepage "https://github.com/gastownhall/beads"
-  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.4.2.tar.gz"
-  sha256 "4db31daa984c3cb5c8f7ef35b29439d1f7b002f778948cf1fc278b18f8db938f"
+  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "1cd90e342d1f59ba122199276e16d75ab7b4efc29c7dbe9427d32efcc559e41e"
   license "MIT"
   compatibility_version 1
   head "https://github.com/gastownhall/beads.git", branch: "main"
