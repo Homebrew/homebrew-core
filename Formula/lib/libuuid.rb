@@ -37,12 +37,15 @@ class Libuuid < Formula
                           "--enable-libuuid",
                           "--localstatedir=#{var}",
                           *std_configure_args
-    system "make", "install"
+    system "make", "install-strip"
 
     # Install the correct license and avoid duplicating/conflicting `util-linux` files
     prefix.install "libuuid/COPYING", "Documentation/licenses/COPYING.BSD-3-Clause"
     rm(buildpath.children.select(&:file?))
     rm(man5/"terminal-colors.d.5")
+
+    # TODO: Automatically compress manpages in brew
+    Utils::Gzip.compress(*man3.glob("*.3"))
   end
 
   test do
