@@ -10,12 +10,13 @@ class Qmmp < Formula
   end
 
   bottle do
-    manifest_sha256 "8ce32a90b9e7e25abb8a7196230cab7f8f5ab0f1602a4fa9108e4125ff551b46"
-    sha256 cellar: :any, arm64_golden_gate: "15490ff8e399f16a3f3ad7947405d7ebda80390499ca033d046168136ab0c4b8"
-    sha256 cellar: :any, arm64_tahoe:       "5718bac95f840e5995bc6160476d1d32be56f1fdd10dc1d078450b30c0890836"
-    sha256 cellar: :any, arm64_sequoia:     "6af1a831444b75b57dec7ec7c0e6f93a0143e63ef6b614f88e56dbd6affd81ae"
-    sha256 cellar: :any, arm64_linux:       "f25e57d5dbb1784eed1ff054836b75c1a545323f87046eef7d23a57cf94bde6b"
-    sha256 cellar: :any, x86_64_linux:      "79bcd1a8fe529ac79deaf2cb0f5cf7e07f7402c68e9afdcf7f3969d63720be93"
+    rebuild 1
+    manifest_sha256 "e4ca38d01f186c55bca05ed24c628a81d9c372c45148fcfa370fde138f801224"
+    sha256 cellar: :any, arm64_golden_gate: "d945be43712153e27af1bd2054ab4c3a1cf91da95b7f8823bf954e9c40fea5c8"
+    sha256 cellar: :any, arm64_tahoe:       "783182ced3ae20cbb4d629db50008121e520e6a5237d0a8db9c50055baeb1063"
+    sha256 cellar: :any, arm64_sequoia:     "18cde90c021b6c495381ee9ffa641df0484b76de314c5c5cec3d1110118032d6"
+    sha256 cellar: :any, arm64_linux:       "29cd4930a6adc3adacca4f360410067935db5575ce20ebf56a846d9f0cce8d0b"
+    sha256 cellar: :any, x86_64_linux:      "4e5bbecc417a3477a0ee20ba8da610ca8cfc3feafd6156ce14ad2ccd8353e6c6"
   end
 
   depends_on "cmake" => :build
@@ -64,9 +65,9 @@ class Qmmp < Formula
 
   on_linux do
     depends_on "alsa-lib"
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "libxcb"
-    depends_on "mesa"
     depends_on "pipewire"
   end
 
