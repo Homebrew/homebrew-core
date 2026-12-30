@@ -9,12 +9,12 @@ class B4 < Formula
   revision 3
 
   bottle do
-    manifest_sha256 "2e8ac844e9bf18704feae8950799372680a2a7770146fce10b581f9deb55c5aa"
-    sha256 cellar: :any, arm64_golden_gate: "dd072156124bc9c700880f10eb01623d9cc9b3c040712ae113cb53e7eea36a58"
-    sha256 cellar: :any, arm64_tahoe:       "c6853f7e1dd8a4ab8f80a129abdde3d4e0f6d1b6b4285d24d39adaa58e7a30cb"
-    sha256 cellar: :any, arm64_sequoia:     "38cd88716b99493139c95595682ed5b4d1701e251cdb1f2acd7d25b1756122af"
-    sha256 cellar: :any, arm64_linux:       "661b9bc7807292dcbbdf600ecd706a120a9006fee87b7310c1262f5d041fd12e"
-    sha256 cellar: :any, x86_64_linux:      "8aa1956af8a553cbbb53909017493e898b654908384fd0bfbf6d0c4095b79ca2"
+    manifest_sha256 "b6a40c8ce11cf69b7f4e016dacab292c87ba163f70b7be7b337e3fabcd87c40e"
+    sha256 cellar: :any, arm64_golden_gate: "b487d6f6aca5f79924b69b052f222707f8e26e0bd0342b326211421972a99c58"
+    sha256 cellar: :any, arm64_tahoe:       "a524294dbbf3be52cd0ee480a07b55cb2b2cf113776f8d51f613d20fa6f773c7"
+    sha256 cellar: :any, arm64_sequoia:     "1b6b35bc63b85b4f06cf51598522fa5486c42e00379187d136a780cb15848a84"
+    sha256 cellar: :any, arm64_linux:       "6fdd23639c1d10e5f5fd427c12f8a414ff7dfe7dd29c4a26026a74914a27646d"
+    sha256 cellar: :any, x86_64_linux:      "d5108753c420bf99f90812e468ac13420993c65422bbe0e5b74b92b66d85af95"
   end
 
   depends_on "rust" => :build # for `dnspython`
