@@ -13,12 +13,12 @@ class Tmux < Formula
   end
 
   bottle do
-    manifest_sha256 "05ff7272c5bc8599d64be284375bf4d26bfa46c3ecaf95916fea81f982ec2770"
-    sha256 cellar: :any, arm64_golden_gate: "84dd587577f472fe616f8d1c8ddb275aa1c3faeb47bb4cc2dd0dd2872d69207f"
-    sha256 cellar: :any, arm64_tahoe:       "34d1e91979cb773a1dec834d13cc0a5af22e9748504d340bb55a10a2c832c6ef"
-    sha256 cellar: :any, arm64_sequoia:     "1094f24ca51c4f4cf659a57c065fdd4b38042173067719083873977d4cdf36fd"
-    sha256 cellar: :any, arm64_linux:       "557ddc0e13d3e41b4e24525dfc66467ae9013487cae2a9f4d12ecaa64302633c"
-    sha256 cellar: :any, x86_64_linux:      "f3086aac8e9bbcea175bee386c62485cf1e6d8c3a2b280328514ab2a3480c965"
+    manifest_sha256 "5785930ac493fffb5baea82ba823be48a208e751c5827f165d555018dc5be1b2"
+    sha256 cellar: :any, arm64_golden_gate: "0194ae20398865b7d91e5344d7feb1f7f9c05e0d69232f9761b47d6f3bf62793"
+    sha256 cellar: :any, arm64_tahoe:       "b9f0857e8023ea2d34de67dcae1f0a48945ecfb69cf8855a392f6b8cdea60b48"
+    sha256 cellar: :any, arm64_sequoia:     "6e6f603edf07247cb5a476e814eb74f525b6a3febc4f6508769cfa2dbc932c7b"
+    sha256 cellar: :any, arm64_linux:       "8acc6866668be6d0668ffd20a78838c0b5182b86edcde618501ae1a0d55adcb7"
+    sha256 cellar: :any, x86_64_linux:      "a78319ca5814c7600115798896a418716a378f3ae9cd17f81986fda086892c9d"
   end
 
   head do
