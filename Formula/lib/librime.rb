@@ -6,12 +6,12 @@ class Librime < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "5debd599bd6f9997a5143365507e2ad3fc1ae60f576e5f3ff2dbfada0bec6647"
-    sha256 cellar: :any, arm64_golden_gate: "d73891a549fb029310e169a5fb073a8ce41ebbd833223c696663671aaa8da9f7"
-    sha256 cellar: :any, arm64_tahoe:       "1d75f727a62f250576b3aed742729d3c758a468dc387fb654bd4321cdadcbbf9"
-    sha256 cellar: :any, arm64_sequoia:     "058bb39687b65c19b15ec245b10296b99f5e4a9802e63b679c88ead36510dfb8"
-    sha256 cellar: :any, arm64_linux:       "e93d68b34d659705f56d26f29e15ad9ffc9b7b7a9359b27de7d7d9e6f932c9d8"
-    sha256 cellar: :any, x86_64_linux:      "cc09d2e2043dee9804784e27d0778b38babc86502513fb3788ef1cf1e76d2628"
+    manifest_sha256 "947935cea3519382e57027168174cd5d7432a88da1055c6a1670d52740660d88"
+    sha256 cellar: :any, arm64_golden_gate: "1347576f10e1d08652016d41e1200fdc90c1ce92ea489822d7281767734eb194"
+    sha256 cellar: :any, arm64_tahoe:       "184170ffa509e39ac9c4ae033e5c3fa561e5e5f18856ef7f1971ba14a9d7b806"
+    sha256 cellar: :any, arm64_sequoia:     "ecc2ed5d6ecd7719f46377511dd5578eaea32206171eb511f705b34bc7f8a742"
+    sha256 cellar: :any, arm64_linux:       "e97b0c5ab617c5bb282675f421799f9f6b870719f11dc2d6668368b5ed09dddc"
+    sha256 cellar: :any, x86_64_linux:      "adf26b6e74810122290e5e51804a7de7b74828c3b58443b3026ad5fe6f21339b"
   end
 
   depends_on "boost" => :build
