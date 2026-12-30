@@ -4,6 +4,7 @@ class I2p < Formula
   url "https://github.com/i2p/i2p.i2p/archive/refs/tags/i2p-2.14.1.tar.gz"
   sha256 "3db7a3fea2103fd79caf074d7608dfe83c5a026dff746282892805ad51ab7eaf"
   license :cannot_represent
+  revision 1
 
   livecheck do
     url :stable
@@ -69,6 +70,9 @@ class I2p < Formula
   end
 
   test do
+    # i2psvc is a copy, so it goes stale unless i2p is rebuilt after a wrapper update.
+    wrapper = formula_opt_libexec("java-service-wrapper")/"bin/wrapper"
+    assert_equal shell_output("#{wrapper} --version"), shell_output("#{libexec}/i2psvc --version")
     assert_match "I2P Service is not running.", shell_output("#{bin}/i2prouter status", 1)
   end
 end
