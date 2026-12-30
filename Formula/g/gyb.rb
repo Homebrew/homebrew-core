@@ -1,13 +1,10 @@
 class Gyb < Formula
-  include Language::Python::Shebang
   include Language::Python::Virtualenv
 
   desc "CLI for backing up and restoring Gmail messages"
   homepage "https://github.com/GAM-team/got-your-back/"
-  # Check gyb.py imports for any changes. Update `pypi_packages` (if necessary)
-  # and then run `brew update-python-resources gyb`.
-  url "https://github.com/GAM-team/got-your-back/archive/refs/tags/v1.98.tar.gz"
-  sha256 "4603747219a6555ca32eec31cf3fce9e015109f59b43b24c3139f81d6174692e"
+  url "https://github.com/GAM-team/got-your-back/archive/refs/tags/v2.2026.1230.0232.tar.gz"
+  sha256 "bbe3fb2f9e75c8ed83690aac543ed9457ce5d4ae8490d7920610e867213f8bb5"
   license "Apache-2.0"
   head "https://github.com/GAM-team/got-your-back.git", branch: "main"
 
@@ -19,26 +16,28 @@ class Gyb < Formula
   end
 
   bottle do
-    manifest_sha256 "715a4bcf285992c0b1e045b5fc2cf472a1277bf39ba90aa778156ed85384502d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "15475e6f994c57a320279449f2d46ab40e90d7049b9623273bc052cee12bb8e4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d14fec65b1b2fea04518458c5992bdc2e8fb6d255f36680e1d515cc2c2a8a3c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b63b6debe69c07729b30b5525369a5e0a20afc77c1e840b64439f253b2d0612"
-    sha256 cellar: :any,                 arm64_linux:       "9d9d8a1a4fc5a69dc5f41a1bb7a078bf539ee1fe63e060e51e587e6922a8d2c5"
-    sha256 cellar: :any,                 x86_64_linux:      "24bd1b3930addcb36e67dae954259fff7b300503f80c5df53bbd150a23890fbd"
+    manifest_sha256 "a7028e45cab3c094b4fb247aff5eae720ab1ae09be935980d89181b732ed21c5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "625d3a311810a0b43e1383576f4b6dfbcd5751ab39b0df62d797817be2a845c9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e20fcf73b1bf85743f09a023c1c68312b67ef4a182139f54b354aa3fee983d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8044a62a2455fe38d8aa9b66ae983330300a8d6773f829a89acfcb6d7ba4c0b8"
+    sha256 cellar: :any,                 arm64_linux:       "4c49d610d5fc4150632d89913e284dca60b53a87ef09d1afe34c7ca7601c2a99"
+    sha256 cellar: :any,                 x86_64_linux:      "ee69f1cada58e64be03563811376fbbd6c0b5fc0f7bd8d2c11a8775d37ee26fe"
   end
 
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "python@3.15"
 
-  pypi_packages package_name:     "",
-                exclude_packages: %w[certifi cryptography],
-                extra_packages:   %w[google-api-python-client google-auth google-auth-httplib2
-                                     google-auth-oauthlib httplib2]
+  pypi_packages exclude_packages: %w[certifi cryptography]
 
   resource "charset-normalizer" do
     url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
     sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
+  end
+
+  resource "click" do
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "google-api-core" do
@@ -52,8 +51,8 @@ class Gyb < Formula
   end
 
   resource "google-auth" do
-    url "https://files.pythonhosted.org/packages/26/2b/92aed12f9db3d91370db1d0b6245f13a98154a1606080fdf97c6cdca41dc/google_auth-2.63.7.tar.gz"
-    sha256 "98b2b03bdd951e643512e34d3da528c1a7af85d4d2fead61512c3f5a89a3b944"
+    url "https://files.pythonhosted.org/packages/46/31/daba05bec1f2de2961d2e6d8450c403366f2db802c061e8bcff7abdf25a1/google_auth-2.63.5.tar.gz"
+    sha256 "bfe8f0e09f8e58e8e4c84cb05852a6ec7cfc41f843700b5ff79f3fd77e06914f"
   end
 
   resource "google-auth-httplib2" do
@@ -61,14 +60,29 @@ class Gyb < Formula
     sha256 "b931de392c20cfaa351cd789274922bd8cdc001e0e9e96de31b39d71347f8e16"
   end
 
-  resource "google-auth-oauthlib" do
-    url "https://files.pythonhosted.org/packages/fc/57/8955d928f3279af1d66e064130ae401b986f93e592fb19144c321fe3533a/google_auth_oauthlib-1.6.0.tar.gz"
-    sha256 "654fa95d015fd3968167fcb10251759b2becf07afde10f4c5fd33f09661e66b3"
-  end
-
   resource "googleapis-common-protos" do
     url "https://files.pythonhosted.org/packages/62/b6/bc095b23a3e0d978e75c8c18cabe4c11f791837410670e4486f0d539bfba/googleapis_common_protos-1.76.0.tar.gz"
     sha256 "71db0e44a1d4c2dd024ebad44ca67129cc1e2892e4861df466764749d5ef8642"
+  end
+
+  resource "h11" do
+    url "https://files.pythonhosted.org/packages/01/ee/02a2c011bdab74c6fb3c75474d40b3052059d95df7e73351460c8588d963/h11-0.16.0.tar.gz"
+    sha256 "4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1"
+  end
+
+  resource "h2" do
+    url "https://files.pythonhosted.org/packages/e7/85/7c366e69d84c17bb778fe41419e1fbcce3033d5b7ce29bbffff0a98b859f/h2-4.4.1.tar.gz"
+    sha256 "4e866ffb1a869ae14dd9b5e6beb5c24a13da0495ad72b65925ded182521c1516"
+  end
+
+  resource "hpack" do
+    url "https://files.pythonhosted.org/packages/26/5b/fcabf6028144a8723726318b07a32c2f3314acdff6265743cf08a344b18e/hpack-4.2.0.tar.gz"
+    sha256 "0895cfa3b5531fc65fe439c05eb65144f123bf7a394fcaa56aa423548d8e45c0"
+  end
+
+  resource "httpcore" do
+    url "https://files.pythonhosted.org/packages/06/94/82699a10bca87a5556c9c59b5963f2d039dbd239f25bc2a63907a05a14cb/httpcore-1.0.9.tar.gz"
+    sha256 "6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8"
   end
 
   resource "httplib2" do
@@ -76,14 +90,19 @@ class Gyb < Formula
     sha256 "37900eb8a74576bd99fc39ae1dc8409f95f965d45b56cbcb2194bb55f58a90e1"
   end
 
+  resource "hyperframe" do
+    url "https://files.pythonhosted.org/packages/e1/6c/ff793f5b8bc5e8548f83a26ef776df7490610cd7a6d0678319b3d6aa4e7b/hyperframe-6.2.1.tar.gz"
+    sha256 "658cb6ca4f0e58c48650f696e47f77cb4245c717f0ecb26b07eb6adabdc6f12f"
+  end
+
   resource "idna" do
     url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
     sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
-  resource "oauthlib" do
-    url "https://files.pythonhosted.org/packages/33/17/2bb072de0b990303c985f26869fd47bb179024a051f47e7f9d208eb92f8e/oauthlib-4.0.1.tar.gz"
-    sha256 "3d73febdb6faa00f277c81fb04be7b7586fb96fc3b7f0b9c772dada69a25ede7"
+  resource "modern-httplib2" do
+    url "https://files.pythonhosted.org/packages/0c/5c/5985f676950c536677db2c1b9c306aee936b5cced95ae07d240d8c584a28/modern_httplib2-1.32.1.post4.tar.gz"
+    sha256 "a9658f964985c9b704b1c90fe3237a4f8e6e63e2838b567e45e22e77e8bb7644"
   end
 
   resource "opentelemetry-api" do
@@ -116,14 +135,14 @@ class Gyb < Formula
     sha256 "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
   end
 
+  resource "pysocks" do
+    url "https://files.pythonhosted.org/packages/bd/11/293dd436aea955d45fc4e8a35b6ae7270f5b8e00b53cf6c024c83b657a11/PySocks-1.7.1.tar.gz"
+    sha256 "3f8804571ebe159c380ac6de37643bb4685970655d3bba243530d6558b799aa0"
+  end
+
   resource "requests" do
     url "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz"
     sha256 "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed"
-  end
-
-  resource "requests-oauthlib" do
-    url "https://files.pythonhosted.org/packages/42/f2/05f29bc3913aea15eb670be136045bf5c5bbf4b99ecb839da9b422bb2c85/requests-oauthlib-2.0.0.tar.gz"
-    sha256 "b3dffaebd884d8cd778494369603a9e7b58d29111bf6b41bdc2dcd87203af4e9"
   end
 
   resource "typing-extensions" do
@@ -141,22 +160,16 @@ class Gyb < Formula
     sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
-  allow_network_access! [:build, :test]
+  allow_network_access! :build
 
   def install
-    # change user config location from default of executable own path
-    inreplace "gyb.py", "default=getProgPath()",
-                        "default='#{pkgetc}'"
+    # Upstream only sets the release version when building its own binaries
+    inreplace "src/gyb/__init__.py", /^__version__ = .*$/, "__version__ = \"#{version}\"" if build.stable?
 
     venv = virtualenv_create(libexec, python3)
     venv.pip_install resources
-
-    rw_info = python_shebang_rewrite_info(venv.root/"bin/python")
-    rewrite_shebang rw_info, "gyb.py"
-    # Keep upstream's CA bundle beside the script.
-    libexec.install "cacerts.pem", "gyb.py" => "gyb"
-    bin.install_symlink libexec/"gyb"
-    venv.site_packages.install buildpath.glob("*.py")
+    venv.pip_install buildpath
+    (bin/"gyb").write_env_script libexec/"bin/gyb", GYB_CONFIG_DIR: "${GYB_CONFIG_DIR:-#{pkgetc}}"
     pkgetc.mkpath
   end
 
@@ -165,10 +178,19 @@ class Gyb < Formula
   end
 
   test do
-    assert_match version.to_s, pipe_output("#{bin}/gyb --version 2>&1")
-    # Below throws a bad exit code but we can check it actually is failing
-    # for the right reasons by asserting. --version never fails even if
-    # resources are missing or outdated/too new/etc.
-    assert_match "ERROR: --email is required.", shell_output(bin/"gyb", 1)
+    assert_match version.to_s, shell_output("#{bin}/gyb --short-version")
+
+    (testpath/"backup/test.eml").write <<~EOS
+      From: brew@example.com
+      To: test@example.com
+      Subject: Homebrew test
+      Date: Wed, 30 Dec 2026 00:00:00 +0000
+      Message-ID: <test@example.com>
+
+      Hello from Homebrew
+    EOS
+    system bin/"gyb", "reindex", "--folder", "backup", "--no-update-check"
+    system bin/"gyb", "export-mbox", "--folder", "backup", "--output", "test.mbox", "--no-update-check"
+    assert_match "Hello from Homebrew", (testpath/"test.mbox").read
   end
 end
