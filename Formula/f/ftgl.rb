@@ -34,7 +34,7 @@ class Ftgl < Formula
   depends_on "freetype"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "mesa-glu"
   end
 
