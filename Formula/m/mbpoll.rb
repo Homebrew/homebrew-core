@@ -1,8 +1,8 @@
 class Mbpoll < Formula
   desc "Command-line utility to communicate with ModBus slave (RTU or TCP)"
   homepage "https://epsilonrt.fr"
-  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.7.tar.gz"
-  sha256 "772d8c4017ba783707cd3bf4eaf12b6442f71f7c7931a528393ffcdccba1243e"
+  url "https://github.com/epsilonrt/mbpoll/archive/refs/tags/v1.5.9.tar.gz"
+  sha256 "728893fcad85654a546e47abecfc9fff5c4a52802e1ce34e214396c652b33da5"
   license "GPL-3.0-only"
   head "https://github.com/epsilonrt/mbpoll.git", branch: "master"
 
