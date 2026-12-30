@@ -2,10 +2,9 @@ class ThorsAnvil < Formula
   desc "Set of modern C++20 libraries for writing interactive Web-Services"
   homepage "https://github.com/Loki-Astari/ThorsAnvil"
   url "https://github.com/Loki-Astari/ThorsAnvil.git",
-      tag:      "11.1.0",
-      revision: "679f2c1136293f0275a87f7a718c161aa085ee20"
+      tag:      "14.0.2",
+      revision: "165b82f14e70dee5dc2152f81c2bff613ef1fcf2"
   license "MIT"
-  revision 1
 
   bottle do
     manifest_sha256 "1a098912a6f3a55210ba20e6bd96487f9b81c074a956caac80f2a09cd3e3bc56"
@@ -18,6 +17,7 @@ class ThorsAnvil < Formula
     sha256 cellar: :any, x86_64_linux:      "b5fcf673d47240a619240294336cf441c4aed32fb7635b6f3b0ec543b3e4465d"
   end
 
+  depends_on "bc" => :build
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "libevent"
