@@ -8,15 +8,13 @@ class Licensed < Formula
   revision 1
 
   bottle do
-    rebuild 2
-    manifest_sha256 "293b0cae9b2793caa45083043467dee459e83576cfb887d1af0e8e7fd58768ce"
-    sha256 cellar: :any, arm64_golden_gate: "52d3bed78b31dff0f55443fd320aa473637ca9cf153a51d38705b7ee1dcf7b38"
-    sha256 cellar: :any, arm64_tahoe:       "bf458db419e1e6824d7a37a817cb1f8c7c81ee308d799b83985699f7004249f8"
-    sha256 cellar: :any, arm64_sequoia:     "7e3c06e73f0ce734a57fbef409a23925b27d772f9004a3919b4b7888ac833a1a"
-    sha256 cellar: :any, arm64_sonoma:      "efb54e532db76b99df76c3f9c74514429f4e7b0dbf51f44983b5519c7c082eb6"
-    sha256 cellar: :any, sonoma:            "77f6ca7ced25d6cb48b645e7968f4899e0820eeb3fa5547953eb92110ba30578"
-    sha256 cellar: :any, arm64_linux:       "7e50eee9470029e114665010af6c006a504eed6c429223ebcd36de38ed60a857"
-    sha256 cellar: :any, x86_64_linux:      "14a2b4ea61f0503c58770ae2f041a87b63ad56b63429f721999b9818ce23a1c3"
+    rebuild 1
+    manifest_sha256 "311cbc09f703daaec39c57060e90f01d2db0447c5c1c7dd52927db85fef1e25a"
+    sha256 cellar: :any, arm64_golden_gate: "e2eeac5b7eb717261290df59dedaa37a3bb5c67153cac4c302426d070e356b1e"
+    sha256 cellar: :any, arm64_tahoe:       "64c0cebfc6e18b08300eebb00595a68dee80e0b3d41dde4becea134692e31b9e"
+    sha256 cellar: :any, arm64_sequoia:     "b4c436be7573d702f040a1c79c6793a4e9453f534d5430986650b4e5fb1275d1"
+    sha256 cellar: :any, arm64_linux:       "92d8d409c4125ee462c6a647c25f09a9b3b03cb5f22c30bdf2fbff1d3264e041"
+    sha256 cellar: :any, x86_64_linux:      "4fadf47fd07268288943edd83f306e18bb34ed1985f56f509ab721c1cc702ee2"
   end
 
   depends_on "cmake" => :build
