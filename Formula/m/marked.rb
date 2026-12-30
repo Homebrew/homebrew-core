@@ -6,8 +6,8 @@ class Marked < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3553e511ce17fe53e4a20c48c25547526db4e5df0506fc27ec4bb323ad8e5d1f"
-    sha256 cellar: :any_skip_relocation, all: "bf4e773e4de0056d4b7a144a296d3eb3bea82ad1601860ef4e9f59f0222b6af8"
+    manifest_sha256 "cd34a249eff02d256ab72ff595e99b71f831b89f788af9a9c48bcf1c23f865b1"
+    sha256 cellar: :any_skip_relocation, all: "0b3425d48d4512c362184afef941b732ee28f6aaacbe1693ea1c24d83722b7c4"
   end
 
   depends_on "node"
