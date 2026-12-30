@@ -25,7 +25,13 @@ class Repo < Formula
   def install
     bin.install "repo"
     doc.install (buildpath/"docs").children
-    bash_completion.install "completion.bash" => "repo" if OS.linux? # needs GNU sed
+
+    # Use portable sed syntax so Bash completion works on both macOS and Linux.
+    inreplace "completion.bash" do |s|
+      s.gsub! "\\+", "\\{1,\\}"
+      s.gsub! ";p}", ";p;}"
+    end
+    bash_completion.install "completion.bash" => "repo"
     zsh_completion.install "completion.zsh" => "_repo"
     man1.install Utils::Gzip.compress(*Dir["man/*.1"])
 
