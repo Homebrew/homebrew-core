@@ -1,8 +1,8 @@
 class Cpm < Formula
   desc "Fast CPAN module installer"
   homepage "https://metacpan.org/pod/CPM"
-  url "https://cpan.metacpan.org/authors/id/S/SK/SKAJI/App-cpm-v1.1.7.tar.gz"
-  sha256 "34e4809ad6726a1aa32ce66ec5209d6d7319c4ea46ac24e4b3a5d221478c30cd"
+  url "https://cpan.metacpan.org/authors/id/S/SK/SKAJI/App-cpm-v1.1.8.tar.gz"
+  sha256 "e1bea0c0dec4ff79830fc6d219b09bb98f51c6465bf415dcf958389e521ee257"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
   head "https://github.com/skaji/cpm.git", branch: "main"
 
@@ -72,8 +72,8 @@ class Cpm < Formula
   end
 
   resource "ExtUtils::MakeMaker::CPANfile" do
-    url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/ExtUtils-MakeMaker-CPANfile-0.11.tar.gz"
-    sha256 "87467857ca7a624cb64e5dee706eafc6a0bfeed773646c9d6d2f042ed72fb13e"
+    url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/ExtUtils-MakeMaker-CPANfile-0.12.tar.gz"
+    sha256 "4d3f2fb7aecc2c4d270c72fb59627ff2bb4271a41e690935a026974b02b5c7d6"
   end
 
   resource "File::Copy::Recursive" do
@@ -92,8 +92,8 @@ class Cpm < Formula
   end
 
   resource "HTTP::Tinyish" do
-    url "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/HTTP-Tinyish-0.20.tar.gz"
-    sha256 "c60e714186f81c815690ca5d475f3e6eac8617c50b146ae668ae4dd5d86a5ed7"
+    url "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/HTTP-Tinyish-0.21.tar.gz"
+    sha256 "2242e54b1542b9c80ea960441f80e39ccbeb440699bf7af4ce95f5fe192cd00b"
   end
 
   resource "IPC::Run3" do
@@ -107,8 +107,8 @@ class Cpm < Formula
   end
 
   resource "Menlo::Legacy" do
-    url "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Menlo-Legacy-1.9022.tar.gz"
-    sha256 "a6acac3fee318a804b439de54acbc7c27f0b44cfdad8551bbc9cd45986abc201"
+    url "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Menlo-Legacy-1.9023.tar.gz"
+    sha256 "376316c3be7466b9bd7112462378ad8a0e5cd257187824e8fa4dd7e5d51dbabf"
   end
 
   resource "Module::CPANfile" do
