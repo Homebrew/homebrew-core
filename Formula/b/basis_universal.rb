@@ -1,8 +1,8 @@
 class BasisUniversal < Formula
   desc "Basis Universal GPU texture codec command-line compression tool"
   homepage "https://github.com/BinomialLLC/basis_universal"
-  url "https://github.com/BinomialLLC/basis_universal/archive/refs/tags/v2_50.tar.gz"
-  sha256 "216e49e1f4213d4bfa4afaa07527e16bac28533dddd444197d3aa19230ac130c"
+  url "https://github.com/BinomialLLC/basis_universal/archive/refs/tags/v3_0.tar.gz"
+  sha256 "4c5fa42898d1c9bea74de6379fc900ce361b1122b96b0fc983b4a0bc22d18c22"
   license "Apache-2.0"
   head "https://github.com/BinomialLLC/basis_universal.git", branch: "master"
 
@@ -15,14 +15,12 @@ class BasisUniversal < Formula
   end
 
   bottle do
-    manifest_sha256 "3e5173dd8c262c7189441f6081fdbf80ecf901aeaa855f31567ccd309d8560ed"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cba8fdd666d4756d1fb31e867e67091d80c4401dc61df41597a405b6eaf6e229"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca0e7381aecf90e837c290607cbde040524b9d7be5588b2495dd5bb1115a1b82"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cd539cf6c63cff492c5a697ac2110d232842338bcda7fe94c8b1e561ceb2820"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "c878ae8466c61825b4ce69d2919afd22c99ffc216f061cbbfb1f4681e19d022b"
-    sha256 cellar: :any_skip_relocation, sonoma:            "120a5489794e9efc6cb76d825cb62efedd342fb19a0b9154fc3a3fb38901663f"
-    sha256 cellar: :any,                 arm64_linux:       "78d3a5e266102c3d8a44c24fffbda6da2ee8681a8c7ced000a100893b0859251"
-    sha256 cellar: :any,                 x86_64_linux:      "73594c3161ef65b170a21add6063a3a0cdb721c0f9b2abd236e3c7e5ea8b8dff"
+    manifest_sha256 "ecd914b1d90ab611adf7abc26cf056c76c570805f2e4977d550159053760733f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "38c3b7eecdef9f19be8148afc3179e9db4b7eded3bf336011771de8a0cacc57a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8bfd03511f7110d89626e854a831ba803288545f710a7a5e4db009f09082e08e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4f4c3c63ae1ee676ad24d6a536c76bfc8e515fd68970ed5dfc265702554a2b60"
+    sha256 cellar: :any,                 arm64_linux:       "d8e39cbb89535a96f31c171942b24911fb985ac8f787350b50693be96a1d0d1e"
+    sha256 cellar: :any,                 x86_64_linux:      "6bbfcaa770999ce13684f1fca5ad140b9b12f4c166113b158ea497822ad77bed"
   end
 
   depends_on "cmake" => :build
