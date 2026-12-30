@@ -1,8 +1,8 @@
 class Openshell < Formula
   desc "Safe, private runtime for autonomous AI agents"
   homepage "https://docs.nvidia.com/openshell/latest/"
-  url "https://github.com/NVIDIA/OpenShell/archive/refs/tags/v0.1.13.tar.gz"
-  sha256 "d749fd9d94821f21f5bc30143b357e6ec8315d4007aaedbe862b52744b688d37"
+  url "https://github.com/NVIDIA/OpenShell/archive/refs/tags/v0.1.15.tar.gz"
+  sha256 "0f752b2ec6b5c779d0c12a3174dcf240e0461c7fecd154b63435862af1266b6f"
   license "Apache-2.0"
   head "https://github.com/NVIDIA/OpenShell.git", branch: "main"
 
