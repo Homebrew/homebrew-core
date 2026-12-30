@@ -1,9 +1,9 @@
 class Freeipmi < Formula
   desc "In-band and out-of-band IPMI (v1.5/2.0) software"
   homepage "https://www.gnu.org/software/freeipmi/"
-  url "https://ftpmirror.gnu.org/freeipmi/freeipmi-1.6.20.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/freeipmi/freeipmi-1.6.20.tar.gz"
-  sha256 "9cc644530ee629ffb94d6fd209e7cb4a8b8ae6677f89d2dc461efed9b2e709f2"
+  url "https://ftpmirror.gnu.org/freeipmi/freeipmi-1.7.1.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/freeipmi/freeipmi-1.7.1.tar.gz"
+  sha256 "638da0b2f2c0f4332e2e47bcfb5662609b5a1a1e59891891e906feded05c4535"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
