@@ -1,8 +1,8 @@
 class MailtrapLocal < Formula
   desc "Local email sandbox with SMTP server, web UI, and JSON API"
   homepage "https://github.com/mailtrap/mailtrap-local"
-  url "https://github.com/mailtrap/mailtrap-local/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "15fc6a2ef722fd3d97bebd36dee91d72ea2c9e2d54b04f580d276c0ae15ebe90"
+  url "https://github.com/mailtrap/mailtrap-local/archive/refs/tags/v0.5.2.tar.gz"
+  sha256 "aff423fc82349d7fa92b0a50a77a20edfe7bbc650743855bb8c06344a298e9b0"
   license "MIT"
 
   bottle do
