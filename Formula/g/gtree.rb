@@ -1,20 +1,18 @@
 class Gtree < Formula
   desc "Generate directory trees and directories using Markdown or programmatically"
   homepage "https://ddddddo.github.io/gtree/"
-  url "https://github.com/ddddddO/gtree/archive/refs/tags/v1.14.9.tar.gz"
-  sha256 "fbedb935bacd045e67a2d91402fa441da0824ff67941bfb5903a653db817e623"
+  url "https://github.com/ddddddO/gtree/archive/refs/tags/v1.14.10.tar.gz"
+  sha256 "0da78a547d41313a6580bf0c3d36992683eb041e669f6cd848ca015a789f862b"
   license "BSD-2-Clause"
   head "https://github.com/ddddddO/gtree.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5792662ad6cd2fd00ac1482df732dd41fcad1ddbb321aff9365ea4a001328603"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53ff18f5c2d5da5b880e14c6bb95809c18b3ce92cf2854fa495812825a67ce6c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf657ac4061ee824d1e261b650ce900b1381b7a8fbab824c7d84eec2876d8a62"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf657ac4061ee824d1e261b650ce900b1381b7a8fbab824c7d84eec2876d8a62"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "bf657ac4061ee824d1e261b650ce900b1381b7a8fbab824c7d84eec2876d8a62"
-    sha256 cellar: :any_skip_relocation, sonoma:            "051f88324c026087969ee7411b1887a906c3760dea39ca26dd378e53df69cf24"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2db7280129a5ade6bfa0b1676904bbd38effe03c787c59e552ac899137b8133a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "649344a16805fc4b1ace32624df9e75ffd7e0a7dab33c6495baff1e53d9fe2f1"
+    manifest_sha256 "66fe5feafd58f8848e6e70d5899a80377c39d33bcbadf270dff0a56e5145fd67"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d56e098c2e608a5cc38b012d4ab5b0d2ebe630912dcb47570150f47790784083"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d56e098c2e608a5cc38b012d4ab5b0d2ebe630912dcb47570150f47790784083"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d56e098c2e608a5cc38b012d4ab5b0d2ebe630912dcb47570150f47790784083"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fca03ebaf9c1d1f1d17347e30645eda2ec9efea875f7d079a6f8a5ab81533927"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3954fbbbbeed9f97228d1d92ea0080ba4c3251fc412058e638358aa314853c80"
   end
 
   depends_on "go" => :build
