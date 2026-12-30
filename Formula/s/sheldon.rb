@@ -8,12 +8,12 @@ class Sheldon < Formula
   head "https://github.com/rossmacarthur/sheldon.git", branch: "trunk"
 
   bottle do
-    manifest_sha256 "945604340d0a3fc5db7bbd66effc11d850c6e992f89e5f422d2846d5217e6610"
-    sha256 cellar: :any, arm64_golden_gate: "017709a7c956508c294ec350219f1011f36ec571f680a907a193d8121b21d41d"
-    sha256 cellar: :any, arm64_tahoe:       "18ab771fc9e241497734d50929ee2efb44f3d7b432dcb053f7c858f8d90a2b7d"
-    sha256 cellar: :any, arm64_sequoia:     "e6326b0108cb63f81ecb3ca6f763838101fc56f048538dbde7c4b7e694036a33"
-    sha256 cellar: :any, arm64_linux:       "982e0013f722a38d1808f95b548901040fa85931acb00e96b6c8f6c3e5f6ca1b"
-    sha256 cellar: :any, x86_64_linux:      "fcb2197587bc82de863e61763bc478a8d6053f824f75b8494642949488557fb3"
+    manifest_sha256 "c21196d550f0e6f596d8fc34f3a1a0d5f62505bd899e58d379452fdff3e9d338"
+    sha256 cellar: :any, arm64_golden_gate: "8658755eca7c108ffb28d4a8e4e797cb329a387addf3e6d441d43ba01852468b"
+    sha256 cellar: :any, arm64_tahoe:       "12ae645beac7f8618790f003876723f3d3ab3863e5af2f7099c066db7f937ed4"
+    sha256 cellar: :any, arm64_sequoia:     "e92f02542632b64779bd62452a6ba94108bdb151f42d10ec98e760be996710d9"
+    sha256 cellar: :any, arm64_linux:       "7ad0366e84e2fb66578643f103d6b671a527060beb439203ecc9d7d219a44614"
+    sha256 cellar: :any, x86_64_linux:      "3442b750e1ead6b32a7a93c74925f27e773337145a5239245991e970d9ef0fc4"
   end
 
   depends_on "pkgconf" => :build
