@@ -1,15 +1,14 @@
 class PcscLite < Formula
   desc "Middleware to access a smart card using SCard API"
   homepage "https://pcsclite.apdu.fr/"
-  url "https://pcsclite.apdu.fr/files/pcsc-lite-2.5.5.tar.xz"
-  sha256 "388142b5908763afacbe8fff25f50f025c30a45697e1314e0a113f2e7e6eee4d"
+  url "https://pcsclite.apdu.fr/files/pcsc-lite-2.5.6.tar.xz"
+  sha256 "4ad7f7a59008f3fc1b9aa13e258794835c0b0f24427e33a93d02b45e4f76a71a"
   license all_of: [
     "BSD-3-Clause",
     "BSD-2-Clause",     # src/auth.*
     "GPL-3.0-or-later", # src/spy/ (libpcscspy, pcsc-spy)
     "ISC",              # src/simclist.*
   ]
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -18,12 +17,12 @@ class PcscLite < Formula
   end
 
   bottle do
-    manifest_sha256 "86da7672cbe9c4c4fb29deb2e8830896210c84a4a5bc9a2412f3f595c6ceb256"
-    sha256 cellar: :any, arm64_golden_gate: "44bf30bde9aeebeb8d0ff9d61236eb41b7aa881fbbf002e2b7a5d9117f51d94c"
-    sha256 cellar: :any, arm64_tahoe:       "c0f6abb917c0794017c4fd56cec5c684824fda65618d5103df3e179dd387ce6b"
-    sha256 cellar: :any, arm64_sequoia:     "f4427cc52bbf96a724ebc45c999b916330d7df0ef28462d3549281fc1ab367b3"
-    sha256 cellar: :any, arm64_linux:       "c8d6011cf8b2137415169c578b5b568e87a49444b440bfcae607a597c8521938"
-    sha256 cellar: :any, x86_64_linux:      "cf3673dbc7ed31f70735970967292d2b8970f9a6fa6df23a7bb9f19af703a17f"
+    manifest_sha256 "ae8b90d780863e1c9e6dd16020917863db8c0dbfe517a18acf0379c1a0e98c82"
+    sha256               arm64_golden_gate: "b26ef1ad350bd1d0a3b71d86a3bce6695f9c618e400e55da69c525eb931b3d90"
+    sha256               arm64_tahoe:       "6b3a0cd881026ac3c4c78eb7d78d4eadc613b42b439c8defaa28dee0dd0c8425"
+    sha256               arm64_sequoia:     "581022a16ff9f5b019533a88a9cf7399319183738daecc4180613f9ef408ab60"
+    sha256 cellar: :any, arm64_linux:       "3ae18fa488d9584d3f0a584d16b77c5e573a211951f9f963b32a3cc8c9ea65f5"
+    sha256 cellar: :any, x86_64_linux:      "59bfcf209b88508e169927c68c79486cae8f17041286e27d6776dab7060d406b"
   end
 
   keg_only :shadowed_by_macos, "macOS provides PCSC.framework"
