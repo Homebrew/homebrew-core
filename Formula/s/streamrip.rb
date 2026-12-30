@@ -10,12 +10,13 @@ class Streamrip < Formula
   head "https://github.com/nathom/streamrip.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "483792ecabd343e4af6ecde596c9c6bdd393b920f2a13ff4ff0dce47412f524a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a6615144922f18822aff2ab2ad3de62f196d3bd185461afcd11fa2a5cade61a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f12de47b8857aa9fc99178607f80cd3b1c5d23a9b5b143e15c214a1bd04d16c8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd1990c7fa67a2384d1559f6005bf435c642061e5ab468b03452d87c9837add2"
-    sha256 cellar: :any,                 arm64_linux:       "d7e8318d15f57f7d3949f691f3cc757de70981de24740059d05e744f77fcb2bf"
-    sha256 cellar: :any,                 x86_64_linux:      "4bd789ba246e5070d77d0d68f30a2babe4199007d5ff64a3f06576e4acd0e146"
+    rebuild 1
+    manifest_sha256 "71aea1e1a23099940f6e183743349e86853cd2bfe7b8e3038987bcdb353cd34c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a41c1e9605abbe8b86f68c68f4f09d9d63b1e3112b087232ef3691ea50d3b56c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "355bf6e2fb46ad6b9288b53654d233545861ffbe749a43a6436400a4f796acb8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6291563fbc072aa3a868d80db1c3dbdd6d1e8851edc0d2389dae51a88b2822de"
+    sha256 cellar: :any,                 arm64_linux:       "effd2c21ef037845984ec7c9364bc7c8a7123408b6ba115f7dbef9a8d99b6bb7"
+    sha256 cellar: :any,                 x86_64_linux:      "d0702cf6b11ec616d7e93af95517b76b9bf5c0e94562da74d18ee78cc1ee3503"
   end
 
   depends_on "certifi" => :no_linkage
