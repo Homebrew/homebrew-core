@@ -7,9 +7,8 @@ class Cpm < Formula
   head "https://github.com/skaji/cpm.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "23c17a1d805489bb1f7c1c5e7bfa969b9bf4bf355984dbd5d6ae84857e5ea99d"
-    sha256 cellar: :any_skip_relocation, all: "63abd5e0e20e2f9bddf53ac0d0031b166d118c1f14ecdf402cf75fec9026b0c7"
+    manifest_sha256 "f40e2aa5a4262d912f8b06b5c366b25fa3e842c8b2f34bfc6e0297fb6482b55d"
+    sha256 cellar: :any_skip_relocation, all: "bc1f38a121a8cbbde836750c51f88eec2d9eadde44d7346a8ea168280563c66d"
   end
 
   depends_on "perl"
