@@ -1,8 +1,8 @@
 class Worktrunk < Formula
   desc "CLI for Git worktree management, designed for parallel AI agent workflows"
   homepage "https://worktrunk.dev"
-  url "https://github.com/max-sixty/worktrunk/archive/refs/tags/v0.85.1.tar.gz"
-  sha256 "d3a855a669218e4d838df7ebf9435067248b26a980a7d713e5a1112a4d20a813"
+  url "https://github.com/max-sixty/worktrunk/archive/refs/tags/v0.86.0.tar.gz"
+  sha256 "2e7c99d9ac58771404f7e9d576be6df72062850787f301bd05fc64197441202b"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/max-sixty/worktrunk.git", branch: "main"
 
