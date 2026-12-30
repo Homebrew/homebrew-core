@@ -6,12 +6,12 @@ class Dogwood < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "a7aadf633129a6925f37ba14075372654ae24225e34d201a6ab2ac8f7f6fb1ba"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "992224a71f4c19b0f813745fc04a08374c74446a988d938c080e2c1d88d2d779"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50e029a17018fa9853a74e55cb45732399ca5baf7bc23cf81003a617e3aba01f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99da2330231cc19499f4bcc5515380636353b30a8b6e8c573174a8a7e2757b38"
-    sha256 cellar: :any,                 arm64_linux:       "acfe1d4c9a7f7164e297f3fa75ed08b59ba9f0f2c8ba8040ba6d8f6c681bd9e4"
-    sha256 cellar: :any,                 x86_64_linux:      "c2eb417717eff1891d33bf210431bf11e1e0fda234a7b072f7dd5311c0bd89d6"
+    manifest_sha256 "0a7cfc42d42202a18295c0c4794da8fb579803c02c3a59d038a7d143ffb9f8b5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49250fb990fb896b5b65ef7d4233ac8b83cb031487f3eeb5e5980dac8cc2a140"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e0c47a1509d2dd0dc9c1bc2ebbc3e02ed341833137c4bbda57a00ef4298418a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b2fe959942a21769fc0b5824425c46d74230b9e3c8defa7198d61b8809f2206"
+    sha256 cellar: :any,                 arm64_linux:       "ae149308ab9781917ad263768f587ecdd9a68c7118a7c48c5db0e037e6b0c157"
+    sha256 cellar: :any,                 x86_64_linux:      "16ad4b0fb00bd7019aa0feb435832fcb1a795ed62facc77523a5735c325d9c9e"
   end
 
   depends_on "rust" => :build
