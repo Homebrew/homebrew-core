@@ -2,8 +2,8 @@ class Flyctl < Formula
   desc "Command-line tools for fly.io services"
   homepage "https://fly.io"
   url "https://github.com/superfly/flyctl.git",
-      tag:      "v0.5.44",
-      revision: "729871bd9c87e877b26b5906ad3d2af08267666f"
+      tag:      "v0.5.45",
+      revision: "aa4bc11040cdf91a957914a6c1d682edcbadedf0"
   license "Apache-2.0"
   head "https://github.com/superfly/flyctl.git", branch: "master"
 
