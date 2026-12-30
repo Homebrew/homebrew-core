@@ -2,8 +2,8 @@ class Mavsdk < Formula
   desc "API and library for MAVLink compatible systems written in C++17"
   homepage "https://mavsdk.mavlink.io/main/en/index.html"
   url "https://github.com/mavlink/MAVSDK.git",
-      tag:      "v4.7.0",
-      revision: "f58565492ef8fe1e0080e1101d40f775919204d5"
+      tag:      "v4.8.0",
+      revision: "2076240462ec9540fe6aebcf3a4bd230fa28da7e"
   license "BSD-3-Clause"
 
   livecheck do
@@ -22,6 +22,7 @@ class Mavsdk < Formula
 
   depends_on "asio" => :build
   depends_on "cmake" => :build
+  depends_on "python@3.15" => :build
   depends_on "rust" => :build
   depends_on "abseil"
   depends_on "curl"
@@ -32,8 +33,6 @@ class Mavsdk < Formula
   depends_on "tinyxml2"
   depends_on "xz"
 
-  uses_from_macos "python" => :build
-
   on_macos do
     # `cpp/tools/generate_from_protos.sh` uses `mapfile`, which needs Bash 4
     depends_on "bash" => :build
@@ -42,8 +41,8 @@ class Mavsdk < Formula
   # Git is required to fetch submodules
   resource "mavlink" do
     url "https://github.com/mavlink/mavlink.git",
-        revision: "87da370c02e40f6f9a2eacf1b162d7f07e640467"
-    version "87da370c02e40f6f9a2eacf1b162d7f07e640467"
+        revision: "7f40b8ce41941cd35f0b58075f7d5121e637dfb0"
+    version "7f40b8ce41941cd35f0b58075f7d5121e637dfb0"
 
     livecheck do
       url "https://raw.githubusercontent.com/mavlink/MAVSDK/refs/tags/v#{LATEST_VERSION}/cpp/third_party/CMakeLists.txt"
