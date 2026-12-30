@@ -16,12 +16,12 @@ class Gyb < Formula
   end
 
   bottle do
-    manifest_sha256 "715a4bcf285992c0b1e045b5fc2cf472a1277bf39ba90aa778156ed85384502d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "15475e6f994c57a320279449f2d46ab40e90d7049b9623273bc052cee12bb8e4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d14fec65b1b2fea04518458c5992bdc2e8fb6d255f36680e1d515cc2c2a8a3c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b63b6debe69c07729b30b5525369a5e0a20afc77c1e840b64439f253b2d0612"
-    sha256 cellar: :any,                 arm64_linux:       "9d9d8a1a4fc5a69dc5f41a1bb7a078bf539ee1fe63e060e51e587e6922a8d2c5"
-    sha256 cellar: :any,                 x86_64_linux:      "24bd1b3930addcb36e67dae954259fff7b300503f80c5df53bbd150a23890fbd"
+    manifest_sha256 "a7028e45cab3c094b4fb247aff5eae720ab1ae09be935980d89181b732ed21c5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "625d3a311810a0b43e1383576f4b6dfbcd5751ab39b0df62d797817be2a845c9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e20fcf73b1bf85743f09a023c1c68312b67ef4a182139f54b354aa3fee983d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8044a62a2455fe38d8aa9b66ae983330300a8d6773f829a89acfcb6d7ba4c0b8"
+    sha256 cellar: :any,                 arm64_linux:       "4c49d610d5fc4150632d89913e284dca60b53a87ef09d1afe34c7ca7601c2a99"
+    sha256 cellar: :any,                 x86_64_linux:      "ee69f1cada58e64be03563811376fbbd6c0b5fc0f7bd8d2c11a8775d37ee26fe"
   end
 
   depends_on "certifi" => :no_linkage
