@@ -3,17 +3,17 @@ class Ocrmypdf < Formula
 
   desc "Adds an OCR text layer to scanned PDF files"
   homepage "https://ocrmypdf.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/cf/95/aea25b0b0909df1a6218646920addddbdbd1feac232ade88ad0bc5028e40/ocrmypdf-17.16.0.tar.gz"
-  sha256 "a9ee18f78b3a6f31888c6d003462cf6c4d0ee9174a333b9120d3bfd1c7ace3d4"
+  url "https://files.pythonhosted.org/packages/60/f1/863048a77d6b2bbf8e70e9f6ea98a9c2a530e13b4e05a01b9939f008e3d8/ocrmypdf-17.16.1.tar.gz"
+  sha256 "e486ea75e3c510bc7ee40dc6bf1f1c88248f413e3956c7ceeabb11ad3ff81e5a"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "38117cf39f2d149ce1f7f1f281efc739d894339ceaa7a8256c9416e04b75074a"
-    sha256 cellar: :any, arm64_golden_gate: "7522bab1ecf2716aa2969c7fd26990f63d49bb43b93c2017e453539b23b8414e"
-    sha256 cellar: :any, arm64_tahoe:       "5014cbcc1cf8caf574c290447f929ad552c941f4762a5f0c8ac856ca1dcfdd1b"
-    sha256 cellar: :any, arm64_sequoia:     "b9653b65f91393f4b107300411945c88b985e3eb5ec6ad1f7eed4af3ad3d5f37"
-    sha256 cellar: :any, arm64_linux:       "2be3f341736f551625414fb097cb24935f15079e1ceef25c86624d10e0087635"
-    sha256 cellar: :any, x86_64_linux:      "ef899e9a747ee951dd6d56e98769e53eb8c82be43db5a16eee715af047b02f0e"
+    manifest_sha256 "7e5da48d524b4c2dbd71f26bb6f5c332dd9ad819d9763868873522fceaa1cbf5"
+    sha256 cellar: :any, arm64_golden_gate: "814f10f2bc03600785ef54c05b48917a10a000b00f6e791bdf6f662ceb0a56fa"
+    sha256 cellar: :any, arm64_tahoe:       "00944f8c94d02f5cac82ca9776189e99c64fa8353dd3e2572af3e185f3325965"
+    sha256 cellar: :any, arm64_sequoia:     "71a94302e6c10bbe0e7c173d37e38d2c529dccd1d2654c86b6d19d3bb294bf66"
+    sha256 cellar: :any, arm64_linux:       "d8c90ab524c748a2be05f307c5649244c7320d7c1c6b604ba1bf84642f69511a"
+    sha256 cellar: :any, x86_64_linux:      "063d7b76d5bb4319cdace15a79fb12345b4e46f48f138b161581371b0f12dfe9"
   end
 
   depends_on "cmake" => :build # for pikepdf
@@ -102,8 +102,8 @@ class Ocrmypdf < Formula
   end
 
   resource "pikepdf" do
-    url "https://files.pythonhosted.org/packages/75/e6/6b0b11e55ac6f3bbbc9a05590c9c5e9deb28381907a3399cd838098cc070/pikepdf-10.19.0.tar.gz"
-    sha256 "9d280439b616c3044b5713c52c2fce2fed6ed7768a578348d62b2ac3829ed4e7"
+    url "https://files.pythonhosted.org/packages/33/4b/ab3cf198f2d2cdf186336715b0c14f5851f8646df92cc0c492546198e509/pikepdf-10.20.0.tar.gz"
+    sha256 "35110dac7f5eb46454de5199eb29533b334fb59f2b3cfa642870a9ba3da97f71"
   end
 
   resource "pluggy" do
@@ -117,8 +117,8 @@ class Ocrmypdf < Formula
   end
 
   resource "pypdfium2" do
-    url "https://files.pythonhosted.org/packages/32/c7/d6829c326d4a39841ed471db6747a1f826f05e1c5a9705a86137dc3e5334/pypdfium2-5.16.0.tar.gz"
-    sha256 "01e75d8135831372b9dbce0ca35800d9782771a1197778f74ccbc72a9084c552"
+    url "https://files.pythonhosted.org/packages/30/3d/0075a2e881a2b34b3eda9a433abc3dbdbc198ec6a5b50b7486ca0cc515a4/pypdfium2-5.16.1.tar.gz"
+    sha256 "d0fb82bc5746fffd19943b2b71a0d982f73d833926a52a607a5bbb83c81b200a"
   end
 
   resource "referencing" do
