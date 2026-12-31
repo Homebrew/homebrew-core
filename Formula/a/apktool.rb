@@ -6,8 +6,8 @@ class Apktool < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "4ee8ac6b2ab9e24de76fc701311a3ddb0828976422051f45ea6bdc63dc333287"
-    sha256 cellar: :any_skip_relocation, all: "9a376927a5c810db5be63363485bfe4fb51cd0d6774a617b5ae37522a4d55300"
+    manifest_sha256 "5720da4a20717a91bbbefb923d0e32bcc594cd1c5bf3626b1955f4e56ee5a786"
+    sha256 cellar: :any_skip_relocation, all: "91b51690e6406cf1e501e102f46fffed086b0eedab3ca0182308687a2dab11b8"
   end
 
   depends_on "openjdk"
