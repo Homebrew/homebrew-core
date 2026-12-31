@@ -1,18 +1,18 @@
 class Ada < Formula
   desc "Headless coding agent for editors, shells and CI"
   homepage "https://ada.agi.li/"
-  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "1bfd9caf7461005605653d5e419380d08d10d6e0f4011cc6de8f54e141868825"
+  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.3.3.tar.gz"
+  sha256 "4057c2ae3c8d3492af05addcf0c3a3396e9ef5805ff1fc28c5ca6f16d8acfd19"
   license "MIT"
   head "https://github.com/miantiao-me/ada.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b9bd4a1146283c65ea640b8d0da325030ca1dfdac3e5a72e49a8b6607cfd2e36"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27e77b940e83f8ed080eb721cd4472aa0fa0fad1317e5b965b2ee68626ff2256"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c7cbdd761acfcf0ee70b034c71fad82863187a9fc2ed5b3eb89f164b6cbcd2d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1007af594f6e13caaefa0d62e2c9798bbe1143697f9830882ae46dc307ec553c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4d255e8f699a3a404c9dce762aef7d9907469eb9b4fadc2d2b4bc0ffbdfa4ec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ff3b1f6ffb9e02052e3392091ba95e37cc17a62f0613d3b67c1279652df022cb"
+    manifest_sha256 "bf562ad600195324c9799e328d88467402e719f3bada6b4520216a92026dcec3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "284609f375c8dd60c1b9f3c257468ca39c4837ceb582b8b98cebac6194d71f93"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b0bbb4dc5716de3c6fceddee6858b94f353a1d011fee0569db249466a0b41a3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "855d7f1274781726dc7b07f2d7dd14e1f4153a1f3b9bbac1e91bbd59752bd76b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "db476d7946b2f3ea229ef55d284d733171574eb318314bb627d65e3567fe4ccd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1a75ff704fd8434d08b5a826ad28ee37e3e6d4c413d24f5edeecdc7ee20458f9"
   end
 
   depends_on "go" => :build
