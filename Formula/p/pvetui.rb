@@ -30,6 +30,7 @@ class Pvetui < Formula
       -X github.com/devnullvoid/pvetui/internal/version.buildDate=#{time.iso8601}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/pvetui"
+    generate_completions_from_executable(bin/"pvetui", shell_parameter_format: :cobra)
   end
 
   test do
