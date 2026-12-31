@@ -7,12 +7,12 @@ class D2 < Formula
   head "https://github.com/d2lang/d2.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a44fb4d9d6f2ddff939da0d69c8ef804e3c1d3935ccbfa8bf71ba1af8730e711"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "94af50a05b6cb8282db822e1e595f10dfc6ca415d98ecae65546eebcce7792e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94af50a05b6cb8282db822e1e595f10dfc6ca415d98ecae65546eebcce7792e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "94af50a05b6cb8282db822e1e595f10dfc6ca415d98ecae65546eebcce7792e0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fa49d7935d3a14cef69dba5b2b7a53a9f55167b302e0db0f4410f984cbfdbd3c"
-    sha256 cellar: :any,                 x86_64_linux:      "1789ca0b9cf73ade624cee61642c2f4b248613ec37895bf0fe59128bc17dee9d"
+    manifest_sha256 "f71f56b0376a4bd8815c96d1cac75f14ff9dfd19b434780a6f6d067c523c8e28"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28006a38632d6bf4ef0a6791526a30cf6889bc0c40ecbc3b32d2fc101ea0d080"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "28006a38632d6bf4ef0a6791526a30cf6889bc0c40ecbc3b32d2fc101ea0d080"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "28006a38632d6bf4ef0a6791526a30cf6889bc0c40ecbc3b32d2fc101ea0d080"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "36c0b2c5bb8c1c69713c03dc8ee4ff261a3fdd78fe40d916ca8e95914d33838a"
+    sha256 cellar: :any,                 x86_64_linux:      "585be3c44383139ccea8f1dd0065f84e3078c1bf040f07e04b13dad45c0df5b8"
   end
 
   depends_on "go" => :build
