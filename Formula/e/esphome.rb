@@ -3,8 +3,8 @@ class Esphome < Formula
 
   desc "Make creating custom firmwares for ESP32/ESP8266 super easy"
   homepage "https://esphome.io/"
-  url "https://files.pythonhosted.org/packages/61/a1/46ce3a9503c0ad0b2c4954fed618ad5e92ea6efca62b67ee9439d2b3ac1d/esphome-2026.12.2.tar.gz"
-  sha256 "eb00d233fc189f7a878e6327e09a8d49b0d0678eba7b58f0f32794e79c0b9808"
+  url "https://files.pythonhosted.org/packages/8b/b8/846d191573ede66b94c6e90c0ecea348f74e21c1a84c5525a043f131be3e/esphome-2026.12.3.tar.gz"
+  sha256 "fdb31d7ffec2b6a149a5de61dce978c8474fdbcc18795ad214cd2cdb45ac4b29"
   license "MIT"
   head "https://github.com/esphome/esphome.git", branch: "dev"
 
@@ -57,8 +57,8 @@ class Esphome < Formula
   end
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "argcomplete" do
@@ -167,8 +167,8 @@ class Esphome < Formula
   end
 
   resource "inflate64" do
-    url "https://files.pythonhosted.org/packages/3e/f3/41bb2901543abe7aad0b0b0284ae5854bb75f848cf406bf8a046bf525f67/inflate64-1.0.4.tar.gz"
-    sha256 "b398c686960c029777afc0ed281a86f66adb956cfc3fbf6667cc6453f7b407ce"
+    url "https://files.pythonhosted.org/packages/33/b8/647185beb51a0f508325ec173016a32e0e56ec3c5239a8449bde23a00964/inflate64-1.1.1.tar.gz"
+    sha256 "cad470c94419125685272faff1916dfea5b08fb3955ca3ffe04bfcd7f84e4d6e"
   end
 
   resource "intelhex" do
@@ -267,8 +267,8 @@ class Esphome < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyobjc-core" do
@@ -372,8 +372,8 @@ class Esphome < Formula
   end
 
   resource "texttable" do
-    url "https://files.pythonhosted.org/packages/ba/5a/14653a5a28c66a984bce5bdceae61543b92c8d656e85b073ce3d38f6ee5f/texttable-1.7.5.tar.gz"
-    sha256 "e6f02c0b32912b8537f64a7e12cf49cd6c32b98751e952f49f842260d0792ed9"
+    url "https://files.pythonhosted.org/packages/66/48/6a3b4ca252e4efef6d907a71d04481bd5141eb1ae019386dcdce0146d0b8/texttable-1.7.8.tar.gz"
+    sha256 "bfd1c41b70b793c994ac987a7b2a89628f7b3f8f1bfae5f125d8303d0e73521d"
   end
 
   resource "tzdata" do
