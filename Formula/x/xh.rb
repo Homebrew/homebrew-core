@@ -1,18 +1,18 @@
 class Xh < Formula
   desc "Friendly and fast tool for sending HTTP requests"
   homepage "https://github.com/ducaale/xh"
-  url "https://github.com/ducaale/xh/archive/refs/tags/v0.26.3.tar.gz"
-  sha256 "8c54c7e8e878600d1a322151e0158c4fa6e6793283a45e355d0c1f87ca6d5640"
+  url "https://github.com/ducaale/xh/archive/refs/tags/v0.26.4.tar.gz"
+  sha256 "b4c19f8d4928161da8a04bd9036e1531b2f1193759058370c481192598bdf4be"
   license "MIT"
   head "https://github.com/ducaale/xh.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fcbb18b5a5635851c1ba7df6eb5d29e35097bf3a7267136f4c56517124e4345b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cdfe778ca3c14fe721f7d7d16e23fb2608fd2128983ef9c4a6ffce613001dca4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e757a2ef860ddea72a59c353923a50176a73eff3fba4078b9fa92d9a50e8f78"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36e4112dd55f49239d99b491acda4a0a0f764d00deef64d3c12adaef6f97d054"
-    sha256 cellar: :any,                 arm64_linux:       "a6333eae3cb87c763c1f41cd3aa688f220403671acd39aacceb637fc9b4d3152"
-    sha256 cellar: :any,                 x86_64_linux:      "61b30b810b3bcc4a9e428a57ea18522cb821ad9537c686ae2312267420aeb3a1"
+    manifest_sha256 "2b67960f5d0273d9914f34ea94781c816f56efb876f5499d015485e876448c3e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac0c1b41c968bf176773b062eaa398fc1ea82a1b40a0777e11184a3e928f8735"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3643b0c1d477d840ea6b9ab897cb7d77b1382d4ba95ba88e8a1fd9696b8597b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa1b4aab070fcde4b5dfbc383c0f3e517b55263b72ec3e90260e961287975ade"
+    sha256 cellar: :any,                 arm64_linux:       "1ea49a82222ba46fb97475bd5d25065508e34dbb077056a425ddbdc57fed696a"
+    sha256 cellar: :any,                 x86_64_linux:      "106eef3cc7517d021f1ae3ee3b52dc7e174415321445eb025276d7937543d5f5"
   end
 
   depends_on "rust" => :build
