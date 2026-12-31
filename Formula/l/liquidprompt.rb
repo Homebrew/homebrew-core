@@ -1,8 +1,8 @@
 class Liquidprompt < Formula
   desc "Adaptive prompt for bash and zsh shells"
   homepage "https://liquidprompt.readthedocs.io/en/stable/"
-  url "https://github.com/liquidprompt/liquidprompt/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "47e4af3211cad2c775eb5520926466c37ffc0a50ce7990be5b16f7dd291ef720"
+  url "https://github.com/liquidprompt/liquidprompt/archive/refs/tags/v2.3.1.tar.gz"
+  sha256 "0d3361bfd5abfbe4ba0b1214c03d7798c09a9570683cccd342d59646b921e498"
   license "AGPL-3.0-or-later"
   head "https://github.com/liquidprompt/liquidprompt.git", branch: "master"
 
