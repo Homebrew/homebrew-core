@@ -7,12 +7,12 @@ class Ghorg < Formula
   head "https://github.com/gabrie30/ghorg.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3ea69c38e4a8701dcc41541bc682d295c5da77e9dd338a120debd7dc5ef9ec8e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c09c4878ed9efa5aa6a76c3548cf7a9f5d3ac79735d31981f25089dcb0650eb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c09c4878ed9efa5aa6a76c3548cf7a9f5d3ac79735d31981f25089dcb0650eb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c09c4878ed9efa5aa6a76c3548cf7a9f5d3ac79735d31981f25089dcb0650eb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "002c16da69fa97c66e96e6aa6b499c7e8863106b51902ab427a2670e34d8c01d"
-    sha256 cellar: :any,                 x86_64_linux:      "6025a491f68aa2fff1273a2ed300a9351566d6db4a439f0479a9f6f96e3cb7fe"
+    manifest_sha256 "e612b59541c7a66b583d3bda0e25abb5cd77e5214d9d49f5a197a4fc6b326f84"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "415fbf52bfc47c22a33b87293f7be00800232e188cbec3d78866aab8a26b5fc2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "415fbf52bfc47c22a33b87293f7be00800232e188cbec3d78866aab8a26b5fc2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "415fbf52bfc47c22a33b87293f7be00800232e188cbec3d78866aab8a26b5fc2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "48319467edd92fd398680697991b43305ac7587471fd09e052f9d25345563bcb"
+    sha256 cellar: :any,                 x86_64_linux:      "320ad6670933d707d801228367a82af804be0919325a969489be0aa79042568e"
   end
 
   depends_on "go" => :build
