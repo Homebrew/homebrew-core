@@ -6,8 +6,8 @@ class Seam < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "8b1f1f061f63f40b75f1c29c5c7bc979213a65198873fc54a7a71d3a972cc27d"
-    sha256 cellar: :any_skip_relocation, all: "2b064db2f853e921aa84f0723d2cd38b519bc13c07ffd99c4488e605f63437f6"
+    manifest_sha256 "00d3c177d76c71772d861ac5091b846462b12647e1f8bfaf7d4384b6d7a53fdf"
+    sha256 cellar: :any_skip_relocation, all: "93f159b4b456cdb5c0b8ea7e3e9b57242951d26484db9242abcc560ebe505e53"
   end
 
   depends_on "node"
