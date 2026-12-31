@@ -1,8 +1,8 @@
 class Xray < Formula
   desc "Platform for building proxies to bypass network restrictions"
   homepage "https://xtls.github.io/"
-  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.12.22.tar.gz"
-  sha256 "afc60fed6a42fe60e9206ebf29a3137a84367ab7df68c9e99dee5acbd8e9152f"
+  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.12.31.tar.gz"
+  sha256 "f6f3d5d896a5f7bd393b7ef6883232d16b44cc3a52fbc4432809c5952119d3a9"
   license all_of: ["MPL-2.0", "CC-BY-SA-4.0"]
   head "https://github.com/XTLS/Xray-core.git", branch: "main"
 
@@ -12,20 +12,20 @@ class Xray < Formula
   end
 
   bottle do
-    manifest_sha256 "7cadbb4085e25a455fef7ce30359ea8b124dab1c1017e9cd55edd5502ef6817c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e4b3bf8b60a312b0026db233bb5483f7a8b02f7802081e9d15e10f306dc3cf81"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e4b3bf8b60a312b0026db233bb5483f7a8b02f7802081e9d15e10f306dc3cf81"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e4b3bf8b60a312b0026db233bb5483f7a8b02f7802081e9d15e10f306dc3cf81"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "20579adb6c9fdf8d22a9de45eace1e6c1ac8a5f0d19c4f7b78a60654fcfb1d80"
-    sha256 cellar: :any,                 x86_64_linux:      "95cfe61865a8d58df68a9daf41ef5c5bff22ddd1403ca06800f6aadc5c0cc4be"
+    manifest_sha256 "8bfdc0d449cf1bb4b2c580fe8c8509a43d1516a02d121a3f57442e708eb7ceec"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "102f3ba48997fe8224dd87310cc22011a83f9451a78d64c8d911cc7760847cae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "102f3ba48997fe8224dd87310cc22011a83f9451a78d64c8d911cc7760847cae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "102f3ba48997fe8224dd87310cc22011a83f9451a78d64c8d911cc7760847cae"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e2e4de28afd8aa64113ce1ecfd8a1c30d8f747312790f6b1c4b9082b13803f71"
+    sha256 cellar: :any,                 x86_64_linux:      "9ffd9f6c4c16101399109aee3923ab8f6fcf7313ae82117e58b5ac81151f75a3"
   end
 
   depends_on "go" => :build
 
   resource "geoip" do
-    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261222001533/geoip-lite.dat"
-    version "20261222001533"
-    sha256 "0e5380f9386523be10408024796895cf020c723f5983beb16776ea6db697ed6a"
+    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261230232635/geoip-lite.dat"
+    version "20261230232635"
+    sha256 "f8a878c3a74a6331f1887f4fa96cd0743ba1e94452453683a1cb1df9bd8545a3"
 
     livecheck do
       url :url
@@ -33,9 +33,9 @@ class Xray < Formula
   end
 
   resource "geosite" do
-    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261222001533/geosite.dat"
-    version "20261222001533"
-    sha256 "4abb2103fb786456108124e82271ea99ca6f9dd109937f33e7181da614f295ba"
+    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261230232635/geosite.dat"
+    version "20261230232635"
+    sha256 "e7008b1fbbda6005716429556c9331afa119d282af093b4bc906c8666ca6ae46"
 
     livecheck do
       url :url
