@@ -6,8 +6,8 @@ class Tokedex < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "588ba79df54be087430721b997926d2549f6ad8842d56cbdec453d47d83c2ba0"
-    sha256 cellar: :any_skip_relocation, all: "6ea41b465d665775d459e9b1f3d36f59b9f623f1dbbf83ba015b1660690d8efc"
+    manifest_sha256 "d211d579b7cf5f46b85aac529fc5853555329eb8f6a56acf6b61a06b664ba64f"
+    sha256 cellar: :any_skip_relocation, all: "93a487c94d7f567c1b2c1a9bb646c9f9a88e777ea2d62e75bc3b41d77ef0a85e"
   end
 
   depends_on "node"
