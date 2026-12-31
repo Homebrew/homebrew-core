@@ -12,12 +12,12 @@ class Esphome < Formula
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "1e8d4f83d43d242dfbd3d1f37d4f6caea8f8f674d73996985e0b8f58dd3bbf8d"
-    sha256 cellar: :any, arm64_golden_gate: "59b39d6ec780c0462477cd32c6e0dc5139da7857944a25cb86815f36340f83df"
-    sha256 cellar: :any, arm64_tahoe:       "65e2d1b2f1ee3ffe07651f589ab9b4bf13d17f53ce69d2c8d9cb29ec66073100"
-    sha256 cellar: :any, arm64_sequoia:     "84e5b1b9f3f6bc7319fd5b68779db81d56fb266901a376d13ae53c2eff33029a"
-    sha256 cellar: :any, arm64_linux:       "beacffdce6f5460d9326b036fcb44c95f079d45c97e9e5ca64de3d4da11bccf8"
-    sha256 cellar: :any, x86_64_linux:      "709b3cd46e2e2f494e5c570ec9ed598a64756e67ef627e40c8442d81549fb942"
+    manifest_sha256 "a0aa4ffa26961239627a95cdd42e52ebd05d7c1b69113efaa9a1aab54a9d787c"
+    sha256 cellar: :any, arm64_golden_gate: "483556a8af55aae84f1001c9a651aa57d5ad697a0ae217acaa75bcfad2ae2571"
+    sha256 cellar: :any, arm64_tahoe:       "96b043d8fc1e933dce0c49e9c137a63017bd20835252cf31e5cd0a24891d7498"
+    sha256 cellar: :any, arm64_sequoia:     "86c75d97ea02ab85256db935a4759f649b38cfba47a0c54ae6f184bd2765e3d3"
+    sha256 cellar: :any, arm64_linux:       "9ceabe9024c7deb5a4c80100e70a02e6b00949da4ed5fd941e17f94dc1ecf936"
+    sha256 cellar: :any, x86_64_linux:      "317e57ba697fde72a1e721572a3c9c723030f04a251f1a634b34cf02bbbd5c5a"
   end
 
   depends_on "cmake" => :build
