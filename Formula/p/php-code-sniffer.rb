@@ -1,8 +1,8 @@
 class PhpCodeSniffer < Formula
   desc "Check coding standards in PHP, JavaScript and CSS"
   homepage "https://github.com/PHPCSStandards/PHP_CodeSniffer"
-  url "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/download/4.0.4/phpcs.phar"
-  sha256 "4b010cd21d8bc8a17e2504792e3c77ef8259126f24caf7eafe7eddef1fa871e9"
+  url "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/download/4.0.5/phpcs.phar"
+  sha256 "62a6ee148ff820f40102d3d0b8ba1696541dd92a5d3ea1b075c455dc91553266"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,15 +11,15 @@ class PhpCodeSniffer < Formula
   end
 
   bottle do
-    manifest_sha256 "20d9171c424ce510b6febcac5938d2422b7bf871cdb0738ff8545fdc85a7d1cc"
-    sha256 cellar: :any_skip_relocation, all: "a31c6cbe534d07e4f55743870286fff4374d73dee107f7d912e257a3cbdb1424"
+    manifest_sha256 "e076aa71476d660b0439728ab6f111b2a74a7c5e15bdaa3965d8570ec0c869b9"
+    sha256 cellar: :any_skip_relocation, all: "fa72fa3877fe1d982cb1ca9bfce91a1b5fc251bddc61f71832c8a7ef81421b58"
   end
 
   depends_on "php"
 
   resource "phpcbf.phar" do
-    url "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/download/4.0.4/phpcbf.phar"
-    sha256 "0b3b8c5571543e94452f6edec0d7e924b287a64c13b73d8dcf3d25f0ee004948"
+    url "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/download/4.0.5/phpcbf.phar"
+    sha256 "017e27fa6eae3f4e227069f6928483b5d56d349f625cc870a2ce16a572787cfa"
 
     livecheck do
       formula :parent
