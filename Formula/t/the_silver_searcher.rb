@@ -1,21 +1,18 @@
 class TheSilverSearcher < Formula
   desc "Code-search similar to ack"
   homepage "https://geoff.greer.fm/ag/"
-  url "https://github.com/ggreer/the_silver_searcher/archive/refs/tags/2.2.0.tar.gz"
-  sha256 "6a0a19ca5e73b2bef9481c29a508d2413ca1a0a9a5a6b1bd9bbd695a7626cbf9"
+  url "https://github.com/ggreer/the_silver_searcher/archive/refs/tags/3.0.0.tar.gz"
+  sha256 "50febb843ebba736713e040a928089223dca49999d6b7bbbc9fecb90babac6ec"
   license "Apache-2.0"
   head "https://github.com/ggreer/the_silver_searcher.git", branch: "master"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "caef7f727e7501a820f2aabcf9b09c2c7106766b97755c2221fd87639c758ecd"
-    sha256 cellar: :any,                 arm64_golden_gate: "f9e7332efd1236d215a74b0e36542a33ec1f1c3b12cc2cf86a0497f62822cfb8"
-    sha256 cellar: :any,                 arm64_tahoe:       "9e15a76d577686e2f6157918b498668861690527fb40186768b91ed2a6e423e5"
-    sha256 cellar: :any,                 arm64_sequoia:     "ce0f3d875b0d467b70050499f70e718e299bea7757798828bfa724c33de78cf3"
-    sha256 cellar: :any,                 arm64_sonoma:      "14860b37f0568a9b254a20823c6a72bfcde847440a6c0d5243459aaa5afab980"
-    sha256 cellar: :any,                 sonoma:            "1dd806566cbca47602b78add31578b9a9aa79b175d9a210a5d260e210e44529d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c6bd4a0bc3759bf49f2fc549dc9143c8488632199d7c193cfe0e5bf4d67f62fe"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6905dec85c2cbb898f1d77a46524da036ac3935e5c192d2331dae88403604b9e"
+    manifest_sha256 "c0c82b94c4fa1632aa4bcd3fd7e06236b14c991a344a6bdadd90d0515030a367"
+    sha256 cellar: :any, arm64_golden_gate: "6646ac5fa43ca63c185b8a5219b5a6597a96164be4168e3672f20a80d25a64b9"
+    sha256 cellar: :any, arm64_tahoe:       "34d4f82ff23223d29f411080fa08d46d7939f96a6673c4e6cfe04a7f06662514"
+    sha256 cellar: :any, arm64_sequoia:     "5da662ea429563fa0e32b970cc21b70cfdd9c40e9e0ff42201c4f7a977bb9d41"
+    sha256 cellar: :any, arm64_linux:       "999123491327e6ad2aeedd834c37899e2c6493a94e1e2ae48c143775b5ff42cd"
+    sha256 cellar: :any, x86_64_linux:      "1c6ebeb0af29cfe894dfba86f34b8dbf461a17ca825c7630d0020f4b2dfb7f6a"
   end
 
   depends_on "autoconf" => :build
@@ -26,13 +23,6 @@ class TheSilverSearcher < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
-  end
-
-  # Apply Debian patch to port from pcre to pcre2.
-  patch do
-    url "https://sources.debian.org/data/main/s/silversearcher-ag/2.2.0%2Bgit20200805-1.2/debian/patches/enable_pcre2_support.patch"
-    sha256 "86b4758595d96e6d049dca70b160ae4f60ea1198daa713a058628a749ab1be75"
-    type :unofficial
   end
 
   deny_network_access!
