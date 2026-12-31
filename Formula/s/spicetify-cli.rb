@@ -7,12 +7,12 @@ class SpicetifyCli < Formula
   head "https://github.com/spicetify/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9534d21380217c09ca81836cecbbaad1289adfeddf4efe384e8b702b60e4bb4d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "15bd0484c3df698312d90bba9185060f9a745cc2ce996a58033e5d36f09864bb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "15bd0484c3df698312d90bba9185060f9a745cc2ce996a58033e5d36f09864bb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15bd0484c3df698312d90bba9185060f9a745cc2ce996a58033e5d36f09864bb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "43b9b939cc41c48aa6d5b9e09a8c0d83835a325cfb6ad91f60fb0d0675eae682"
-    sha256 cellar: :any,                 x86_64_linux:      "22e57d09702b9c11983f9f776cccd4cd0b540ae93b9685bca4b3283e5dc3ee40"
+    manifest_sha256 "c4ee097597469d89994c70b1d4999fab60715df9988a38308ca1e8fbdc60dd98"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "879e92929ae29d0471fa21a1f7c1f99628314190e45e9f5d56acbbdf3f8093e3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "879e92929ae29d0471fa21a1f7c1f99628314190e45e9f5d56acbbdf3f8093e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "879e92929ae29d0471fa21a1f7c1f99628314190e45e9f5d56acbbdf3f8093e3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a48662f56f11e55492071cd67fbb2b5a4b61019d0da683d468e3c037f13fc7ba"
+    sha256 cellar: :any,                 x86_64_linux:      "a53d401676be3c052c5b240cc0816f986e715cb47998f3681b265135f24104d4"
   end
 
   depends_on "go" => :build
