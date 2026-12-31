@@ -1,8 +1,8 @@
 class Immudb < Formula
   desc "Lightweight, high-speed immutable database"
   homepage "https://immudb.io/"
-  url "https://github.com/codenotary/immudb/archive/refs/tags/v1.12.5.tar.gz"
-  sha256 "fd480c7533fbc3871ca0e3707c903bfde9b654a23f610178251e9f984f646bf1"
+  url "https://github.com/codenotary/immudb/archive/refs/tags/v1.12.6.tar.gz"
+  sha256 "d7e41fae89f7700d32084eb313fb6554e5e3fe91d6f602cbd1acf69e2f678d27"
   license "Apache-2.0"
   head "https://github.com/codenotary/immudb.git", branch: "master"
 
