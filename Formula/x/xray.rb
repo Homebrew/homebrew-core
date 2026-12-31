@@ -1,8 +1,8 @@
 class Xray < Formula
   desc "Platform for building proxies to bypass network restrictions"
   homepage "https://xtls.github.io/"
-  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.12.22.tar.gz"
-  sha256 "afc60fed6a42fe60e9206ebf29a3137a84367ab7df68c9e99dee5acbd8e9152f"
+  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.12.31.tar.gz"
+  sha256 "f6f3d5d896a5f7bd393b7ef6883232d16b44cc3a52fbc4432809c5952119d3a9"
   license all_of: ["MPL-2.0", "CC-BY-SA-4.0"]
   head "https://github.com/XTLS/Xray-core.git", branch: "main"
 
@@ -23,9 +23,9 @@ class Xray < Formula
   depends_on "go" => :build
 
   resource "geoip" do
-    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261222001533/geoip-lite.dat"
-    version "20261222001533"
-    sha256 "0e5380f9386523be10408024796895cf020c723f5983beb16776ea6db697ed6a"
+    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261230232635/geoip-lite.dat"
+    version "20261230232635"
+    sha256 "f8a878c3a74a6331f1887f4fa96cd0743ba1e94452453683a1cb1df9bd8545a3"
 
     livecheck do
       url :url
@@ -33,9 +33,9 @@ class Xray < Formula
   end
 
   resource "geosite" do
-    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261222001533/geosite.dat"
-    version "20261222001533"
-    sha256 "4abb2103fb786456108124e82271ea99ca6f9dd109937f33e7181da614f295ba"
+    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261230232635/geosite.dat"
+    version "20261230232635"
+    sha256 "e7008b1fbbda6005716429556c9331afa119d282af093b4bc906c8666ca6ae46"
 
     livecheck do
       url :url
