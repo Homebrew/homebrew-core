@@ -9,7 +9,7 @@ class Carla < Formula
     sha256 "ae2835b12081f7271a6b0b25d34b87d36b022c40370028ca4a10f90fcedfa661"
 
     # TODO: Use `pyqt` and `qt` from HEAD in 2.6.0
-    depends_on "pyqt@5"
+    depends_on "pyqt@5" => :no_linkage
     depends_on "qt@5"
   end
 
@@ -19,18 +19,19 @@ class Carla < Formula
   end
 
   bottle do
-    manifest_sha256 "224e39cb4e11f6fe749a7c22f6daa704cd1563a91ca86f3af07ac85045332a3e"
-    sha256 cellar: :any, arm64_golden_gate: "4a0fe53de856ed1a441aee00f23b4840ef3720f28c86b1abd94987af208fe433"
-    sha256 cellar: :any, arm64_tahoe:       "7c6944ecc1096faf5c51f9bb9f41a31c3bcfb362e9edea0c1df4528f7996eb1a"
-    sha256 cellar: :any, arm64_sequoia:     "01149e89a89f7070948b8dabba8e7fe4892546af144c1cef6dcbd35c3dc09372"
-    sha256 cellar: :any, arm64_linux:       "b3dc82d2bc26349ee3d8d6352c17ac00b59e49b19a8f8bfd5616a441e7f767f7"
-    sha256 cellar: :any, x86_64_linux:      "b6f49167bc561e17f1245d6fde03358bcd1af24d5261cdfafc4a674da71fbb61"
+    rebuild 1
+    manifest_sha256 "d0f22fd930c1a55427c09290d0d294e1774b3988423d0cd8e8473bc40bd1e32a"
+    sha256 cellar: :any, arm64_golden_gate: "203eca7436ac5e6749c38c6ddc74e9abe3eb0b003428580b02275d65b451316e"
+    sha256 cellar: :any, arm64_tahoe:       "2786417815729e042c77c1d830b7c3d021b7eb39b38da809340e481d8738b537"
+    sha256 cellar: :any, arm64_sequoia:     "496356f2feb6523dbae1942d004940a58f97133a88f729f52725ef91948b9100"
+    sha256 cellar: :any, arm64_linux:       "bfe9614a17eba7b173cffe9d729d9ba44b8f81575960e0279f9c689165fc0b47"
+    sha256 cellar: :any, x86_64_linux:      "66e8a5971d5cb20a73744c066c81e93fbd4496c1395f887b6956bc0baf62f1be"
   end
 
   head do
     url "https://github.com/falkTX/Carla.git", branch: "main"
 
-    depends_on "pyqt"
+    depends_on "pyqt" => :no_linkage
     depends_on "qtbase"
     depends_on "qtsvg"
   end
@@ -45,13 +46,13 @@ class Carla < Formula
   depends_on "liblo"
   depends_on "libmagic"
   depends_on "libsndfile"
-  depends_on "python@3.15"
+  depends_on "python@3.15" => :no_linkage
 
   on_linux do
     depends_on "alsa-lib"
     depends_on "freetype"
+    depends_on "libglvnd"
     depends_on "libx11"
-    depends_on "mesa"
     depends_on "pulseaudio"
     depends_on "sdl2-compat"
   end
