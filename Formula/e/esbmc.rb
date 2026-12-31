@@ -1,10 +1,9 @@
 class Esbmc < Formula
   desc "Efficient SMT-based context-bounded model checker for C, C++, and Python"
   homepage "https://esbmc.github.io/"
-  url "https://github.com/esbmc/esbmc/archive/refs/tags/v9.0.2.tar.gz"
-  sha256 "4db1da6839c1c5cfab132b83694533fe34e0882b4afd329de614dddce55ab0e8"
+  url "https://github.com/esbmc/esbmc/archive/refs/tags/v9.0.3.tar.gz"
+  sha256 "2130167bef1f0f7628961b4a89c15b0315a78f25b2bb0e8d155163d79df5c72a"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/esbmc/esbmc.git", branch: "master"
 
   livecheck do
