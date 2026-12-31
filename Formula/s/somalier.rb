@@ -1,8 +1,8 @@
 class Somalier < Formula
   desc "Relatedness, QC and ancestry checks from BAM/CRAM/VCF"
   homepage "https://github.com/brentp/somalier"
-  url "https://github.com/brentp/somalier/archive/refs/tags/v0.3.7.tar.gz"
-  sha256 "d04c1a7f4fe3483664a6e4fa5403ca81e8cbbe7d8d5d75fa5633df8b0ac83fd6"
+  url "https://github.com/brentp/somalier/archive/refs/tags/v0.3.8.tar.gz"
+  sha256 "a5702599e3f57be92187f29c105c827c05252261310a1b1a21bf0f56dc3c4630"
   license "MIT"
   head "https://github.com/brentp/somalier.git", branch: "master"
 
