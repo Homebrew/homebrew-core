@@ -1,8 +1,8 @@
 class KimiCode < Formula
   desc "AI coding agent for your terminal"
   homepage "https://moonshotai.github.io/kimi-code/"
-  url "https://registry.npmjs.org/@moonshot-ai/kimi-code/-/kimi-code-2.11.1.tgz"
-  sha256 "7ca2bb7e694a01565705215dbc473837dd879780d4d78899f2d61f5e59045465"
+  url "https://registry.npmjs.org/@moonshot-ai/kimi-code/-/kimi-code-2.12.0.tgz"
+  sha256 "fbe99ca4097f0559e803e1b8d8a2ce302a4d2a221285e804f26e3d9bc988ffb7"
   license "MIT"
 
   bottle do
