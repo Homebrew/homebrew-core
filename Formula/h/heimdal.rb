@@ -1,8 +1,8 @@
 class Heimdal < Formula
   desc "Free Kerberos 5 implementation"
   homepage "https://github.com/heimdal/heimdal"
-  url "https://github.com/heimdal/heimdal/archive/refs/tags/heimdal-7.9.0.tar.gz"
-  sha256 "ed356c4525c6734b4f60df25d39188e96a8a8948066852effef1795219c3a66d"
+  url "https://github.com/heimdal/heimdal/archive/refs/tags/heimdal-8.0.tar.gz"
+  sha256 "cec960e958b67492cfe763c9c08a22fb72920dc968a28369134a11bea2e7b6af"
   license all_of: [
     "BSD-3-Clause",
     "BSD-2-Clause",    # lib/gssapi/mech/
@@ -39,23 +39,20 @@ class Heimdal < Formula
   uses_from_macos "flex" => :build
   uses_from_macos "perl" => :build
   uses_from_macos "python" => :build
+  uses_from_macos "libedit"
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
 
-  # Use core `JSON::PP` Perl module instead of `JSON`
-  patch do
-    url "https://github.com/heimdal/heimdal/commit/f62e2f278437ff6c03d2d09bd628381c795bba78.patch?full_index=1"
-    sha256 "28be5cc9ca78650b993039f28a4df117096285a48b919e9f68334426ad3a6cef"
-    type :backport
-    resolves "https://github.com/heimdal/heimdal/pull/1176"
+  on_linux do
+    depends_on "keyutils"
   end
 
-  # Fix configure checks with autoconf 2.72+ and newer compilers
+  # Fix build with OpenLDAP
   patch do
-    url "https://github.com/heimdal/heimdal/commit/71dce9481846b272273e4cd9217f40f82a715cdf.patch?full_index=1"
-    sha256 "f0fdc336fd98227296ff64793f330e83ddfc3d30d2b85028efa1e719bd1c14ac"
-    type :backport
-    resolves "https://github.com/heimdal/heimdal/pull/1480"
+    url "https://github.com/heimdal/heimdal/commit/920de528b0a4ad3606cf86d94c982df3f15ac740.patch?full_index=1"
+    sha256 "287a1ac5f62ba69e3155eb98bc6f043952dd63b444aa9fb0f39c37683c578d86"
+    type :unofficial
+    resolves "https://github.com/heimdal/heimdal/pull/1486"
   end
 
   deny_network_access!
@@ -70,7 +67,6 @@ class Heimdal < Formula
     args = %W[
       --without-x
       --enable-pthread-support
-      --disable-afs-support
       --disable-ndbm-db
       --disable-heimdal-documentation
       --disable-otp
@@ -78,8 +74,8 @@ class Heimdal < Formula
       --disable-static
       --with-openldap=#{formula_opt_prefix("openldap")}
       --with-openssl=#{openssl_prefix}
-      --with-hcrypto-default-backend=ossl
       --without-berkeley-db
+      --without-readline
     ]
 
     system "./configure", *args, *std_configure_args
