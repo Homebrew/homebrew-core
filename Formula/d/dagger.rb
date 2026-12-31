@@ -1,8 +1,8 @@
 class Dagger < Formula
   desc "Portable devkit for CI/CD pipelines"
   homepage "https://dagger.io"
-  url "https://github.com/dagger/dagger/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "f2f8e98d026cde83928ffd872ee221ef9453043625e392c308649365912fdc8d"
+  url "https://github.com/dagger/dagger/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "7a218a1a239db70169d70ab8cbba74e4c4da5fedab3cb0f9912ffa72c46096b1"
   license "Apache-2.0"
   head "https://github.com/dagger/dagger.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Dagger < Formula
   end
 
   bottle do
-    manifest_sha256 "bb7fd26dc213ec6bce3d5370ec5ee3490f86ba41ff28f631862847886c76465a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "73d2b7eff93025125c92a465cdb23e09e08dce3fe5754ebcce04a9d21f675dc5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73d2b7eff93025125c92a465cdb23e09e08dce3fe5754ebcce04a9d21f675dc5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73d2b7eff93025125c92a465cdb23e09e08dce3fe5754ebcce04a9d21f675dc5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "73744bf68d8da148bb0dcc0c6613a979ae8f13ee64a2ce2656263c36cef40338"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "63fd2284dab480f4a27e9e6c3370d716a135e07d90fe1d7421c65e7637920fc2"
+    manifest_sha256 "4e7b332852d3571c766256bda1075750920cd4addd13e243fc9d1099675cd348"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f1cc3dda1fd888ae6b47d52f032973531713af138cd3a556d663813d62dbdca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f1cc3dda1fd888ae6b47d52f032973531713af138cd3a556d663813d62dbdca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f1cc3dda1fd888ae6b47d52f032973531713af138cd3a556d663813d62dbdca"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8c3270d50e64ae547ff6e0b7f067aa6a62550ebaaed7275964f53f2e3c3ea90c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7af61b904fc171d4758219c7d9d8a03e60ba76b1b293b20cc9b22fc2ae1fc8ab"
   end
 
   depends_on "go" => :build
