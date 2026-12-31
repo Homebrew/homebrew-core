@@ -1,8 +1,8 @@
 class Silicon < Formula
   desc "Create beautiful image of your source code"
   homepage "https://github.com/Aloxaf/silicon/"
-  url "https://github.com/Aloxaf/silicon/archive/refs/tags/v0.5.3.tar.gz"
-  sha256 "56e7f3be4118320b64e37a174cc2294484e27b019c59908c0a96680a5ae3ad58"
+  url "https://github.com/Aloxaf/silicon/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "265912240fd2a75cfea1538f711c844cf27b7dfe673e5b287d7aab9852702f7d"
   license "MIT"
 
   bottle do
@@ -18,14 +18,9 @@ class Silicon < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "afe03c08e0975b4d4b1a90fdbfdf9c82767bd7b85becc71e72b4e63ed59b3074"
   end
 
-  depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "fontconfig"
-  depends_on "freetype"
-  depends_on "harfbuzz"
 
   on_linux do
-    depends_on "libxcb"
     depends_on "xclip"
   end
 
@@ -55,7 +50,7 @@ class Silicon < Formula
 
     system bin/"silicon", "-o", "output.png", "test.rs"
     assert_path_exists testpath/"output.png"
-    expected_size = [894, 630]
+    expected_size = [881, 640]
     assert_equal expected_size, File.read("output.png")[0x10..0x18].unpack("NN")
   end
 end
