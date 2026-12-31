@@ -7,12 +7,13 @@ class Pvetui < Formula
   head "https://github.com/devnullvoid/pvetui.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ce586c507fde9c4ff11869227edcf06bed8c6d98e79c4a97531e33c8fc2f1cf7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "876cee0844bfa460591fb7ea24281f4038ed66e7177f972e81512911c2b4c3e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "876cee0844bfa460591fb7ea24281f4038ed66e7177f972e81512911c2b4c3e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "876cee0844bfa460591fb7ea24281f4038ed66e7177f972e81512911c2b4c3e0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b8e5d5f27d7ad5f59c376f304768be6ef03599b0abc22670e6bef81f8a630673"
-    sha256 cellar: :any,                 x86_64_linux:      "488cd78f5c5fb5bc0a351ac20e3e60ebd463c231b11c06accc52ead0a5d63c2c"
+    rebuild 1
+    manifest_sha256 "932f2d069b363a0e87fdc0b66c738d6765f06f30d8b23c0a5da0ddaf8133c85a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ac4e571860aaa78c4ab07062e488dfd865568bc3037d0f4027ee9be45a30f2c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9ac4e571860aaa78c4ab07062e488dfd865568bc3037d0f4027ee9be45a30f2c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9ac4e571860aaa78c4ab07062e488dfd865568bc3037d0f4027ee9be45a30f2c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c70dfa0606418a01fe0bc172dd9a7714336f68345e1316c3d05143531c0f10b4"
+    sha256 cellar: :any,                 x86_64_linux:      "b9343e2050ea2c07e531b5bf6aad08a980b5ac3a461bcae447cdcb8cb04a2833"
   end
 
   depends_on "go" => :build
@@ -30,6 +31,7 @@ class Pvetui < Formula
       -X github.com/devnullvoid/pvetui/internal/version.buildDate=#{time.iso8601}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/pvetui"
+    generate_completions_from_executable(bin/"pvetui", shell_parameter_format: :cobra)
   end
 
   test do
