@@ -1,8 +1,8 @@
 class Glaze < Formula
   desc "Extremely fast, in-memory JSON and interface library for modern C++"
   homepage "https://stephenberry.github.io/glaze/"
-  url "https://github.com/stephenberry/glaze/archive/refs/tags/v9.1.0.tar.gz"
-  sha256 "55f8a675397c505f9bee6c160e1c26b0085868f185d04d7a7727531fdbff4bd4"
+  url "https://github.com/stephenberry/glaze/archive/refs/tags/v10.0.0.tar.gz"
+  sha256 "f97b9cded54ac8f3b25b77e8c338b16bb731332345a8ca8c456755df1286e77f"
   license "MIT"
 
   bottle do
