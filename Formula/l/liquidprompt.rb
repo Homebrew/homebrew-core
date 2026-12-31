@@ -7,8 +7,8 @@ class Liquidprompt < Formula
   head "https://github.com/liquidprompt/liquidprompt.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e72a8d300fd5ff0c48507adb2afa3e9326887b846a89fcd623a6810500b35ade"
-    sha256 cellar: :any_skip_relocation, all: "9d8b913cfb66a0e7470cc5696cc9d3afcf93d0143f714dbaeea9d408eb402e26"
+    manifest_sha256 "13b61a48a097d1b3b7f70b40d71a4bcaef4f758e950def8f735710ae4783a616"
+    sha256 cellar: :any_skip_relocation, all: "e59271996d1f1a42080d7e1f083d3a6a2bf0b681ccef86c71ef91e53749472f8"
   end
 
   deny_network_access!
