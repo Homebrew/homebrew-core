@@ -1,8 +1,8 @@
 class Oasdiff < Formula
   desc "OpenAPI Diff and Breaking Changes"
   homepage "https://www.oasdiff.com/"
-  url "https://github.com/oasdiff/oasdiff/archive/refs/tags/v1.46.0.tar.gz"
-  sha256 "2fc28f728da8984cad4deb89d0a7a153417f99afa18db11cbd5c77342dacf46b"
+  url "https://github.com/oasdiff/oasdiff/archive/refs/tags/v1.47.0.tar.gz"
+  sha256 "4a0bb0b992c9e3bd77948d505d9fbfdac9368aacf2a836f9d6098aa1b4cdab58"
   license "Apache-2.0"
   head "https://github.com/oasdiff/oasdiff.git", branch: "main"
 
