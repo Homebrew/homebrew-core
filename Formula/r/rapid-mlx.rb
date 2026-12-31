@@ -3,17 +3,17 @@ class RapidMlx < Formula
 
   desc "Fast local AI engine for Apple Silicon with an OpenAI-compatible API"
   homepage "https://github.com/raullenchai/Rapid-MLX"
-  url "https://files.pythonhosted.org/packages/e7/30/49724c4e7f15c8c0cb15bb1786d96f83e81c726af6f2ab576d9552180795/rapid_mlx-1.2.6.tar.gz"
-  sha256 "487dad73dba9454643ff114b73b7d229c227ac8ec52177dafb8f1d2bc7c28ea3"
+  url "https://files.pythonhosted.org/packages/be/97/965bba8e9a79ac3275e7ffdcd227c6087043ad4e4bbea333caf78c60e8b4/rapid_mlx-1.2.7.tar.gz"
+  sha256 "bafc09f69a4ae658706a100c056499cdadbcc8873353803f9cb70891947c5370"
   license "Apache-2.0"
 
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "cfa6cc9d5baca454dc087e876d1ae36d8d1b6bd9d0cabd4124ae71fecf4d7c34"
-    sha256 cellar: :any, arm64_golden_gate: "1963f47184e1c0a913ead9ac6f4dc1caebefe9f3abda027f300592faa8994a8d"
-    sha256 cellar: :any, arm64_tahoe:       "7e4a6c9c1dc02386be4d3db1961ae44ef4674fdcc73640c1e320afbca8f313b0"
-    sha256 cellar: :any, arm64_sequoia:     "83a624216440b295cb2478e904cd40ca17662eede4cd0369f71834d8af048a93"
+    manifest_sha256 "d6407c9dee2deb6be76d17f76443289c66555eae5da451c56e7b342116376ace"
+    sha256 cellar: :any, arm64_golden_gate: "8e8e92df124a946bbdde70e35231e260c97522af24bf1dd93bbee4fc7ba1822f"
+    sha256 cellar: :any, arm64_tahoe:       "324c5d4d29da62d1fffd9cade6a4e6d8a52d103b7412f13387c03984f248ca4b"
+    sha256 cellar: :any, arm64_sequoia:     "476ac436389a703eefac5af24db7a0c8ca4755449288caf2222adabb90573f60"
   end
 
   depends_on "cmake" => :build
@@ -355,8 +355,8 @@ class RapidMlx < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/78/4b/365ff3ce41d855993c3d8df8e1f1961810464cc68716a322408f39777b92/sse_starlette-5.0.0.tar.gz"
-    sha256 "de880ef8eb8e4385ef5eac4f45a6a017096635e50a18853d4b14cbf8de205695"
+    url "https://files.pythonhosted.org/packages/36/52/46ebdd901cbd91ff03a000a10ab632d2b97a57aff59c712e981f23f24ee8/sse_starlette-5.0.1.tar.gz"
+    sha256 "78e5b6f2924cc1a2879421048b418fad44e67ed3a099f27154a2ba3628976990"
   end
 
   resource "starlette" do
@@ -405,8 +405,8 @@ class RapidMlx < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/f3/2c/11da05a5406c622bf10b220824d1ed1ab7bb71c354d7db32ecdd30629d61/typer-0.31.1.tar.gz"
-    sha256 "522f4f38e1ce9cc6a64a0b101e8cba74f24b474c31d9c499fcd5949ace805685"
+    url "https://files.pythonhosted.org/packages/f3/46/5ead6e38b6db53bc6624babc33d599a1823e2f8176bc65bac179a91d0130/typer-0.34.0.tar.gz"
+    sha256 "61cb083a192423e053bdf341f0d52b65112bf057681fffec5874fc4a301d19b9"
   end
 
   resource "urllib3" do
