@@ -1,8 +1,8 @@
 class Jreleaser < Formula
   desc "Release projects quickly and easily with JReleaser"
   homepage "https://jreleaser.org/"
-  url "https://github.com/jreleaser/jreleaser/releases/download/v1.27.0/jreleaser-1.27.0.zip"
-  sha256 "3e9b9131ad4e8445b007c234d219ea09482f59aaeb891b12bfec4e16c7cdfa44"
+  url "https://github.com/jreleaser/jreleaser/releases/download/v1.28.0/jreleaser-1.28.0.zip"
+  sha256 "789d8db116b61e72f60d90daf9843497d0d17358be0c9349ae6b035196bc7563"
   license "Apache-2.0"
 
   livecheck do
