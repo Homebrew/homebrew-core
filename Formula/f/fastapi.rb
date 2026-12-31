@@ -3,8 +3,8 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/8c/26/7bcf60315d9705340d4313565f3ca730a41fa5aef322602f92137eeb46e3/fastapi-0.170.6.tar.gz"
-  sha256 "4e13cb03347e26fa480586cc5c88c7f5af56ac2bf0191246c589750b8d01309a"
+  url "https://files.pythonhosted.org/packages/c3/31/de524802da09362eaabda1399df94193a42a979301bd19b5ecf011fc65e7/fastapi-0.170.7.tar.gz"
+  sha256 "c11e6777b6a4ea8ce7e5b0c7d726f1a4094a6338dd8199f541639053e8f69f93"
   license "MIT"
 
   bottle do
