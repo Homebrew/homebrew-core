@@ -1,8 +1,8 @@
 class Mighttpd2 < Formula
   desc "HTTP server"
   homepage "https://kazu-yamamoto.github.io/mighttpd2/"
-  url "https://hackage.haskell.org/package/mighttpd2-4.0.12/mighttpd2-4.0.12.tar.gz"
-  sha256 "958f4f097a889dd128d53951c9dd351f85a88ab8180c3d0be8811eb34060230b"
+  url "https://hackage.haskell.org/package/mighttpd2-4.0.13/mighttpd2-4.0.13.tar.gz"
+  sha256 "15e43016f70bf9f40b6b96a597ef09cfbe74b6fc69b0b9015213e18901da3e71"
   license "BSD-3-Clause"
 
   bottle do
