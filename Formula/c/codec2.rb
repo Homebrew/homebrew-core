@@ -20,12 +20,12 @@ class Codec2 < Formula
   end
 
   bottle do
-    manifest_sha256 "c1fbe20af379fc4fdd5c484704e356e2689208c6bbba4c5be8a6cde5d76c83cb"
-    sha256 cellar: :any, arm64_golden_gate: "f739fdf54c7f1a3adf7a4623599accb87ed194b988731be44075c986ab946f48"
-    sha256 cellar: :any, arm64_tahoe:       "4a74efedadacfa5c9c0f7d2ae4f577e5ecf7862bb3bfe4ba4c8457c9cdcfcd1c"
-    sha256 cellar: :any, arm64_sequoia:     "037c356b1e854a635677179604b842167065aae86e8a68be5a82193f30562834"
-    sha256 cellar: :any, arm64_linux:       "f4c9d1f195db4a2fdec9f1c9612dbb648a13f08541b31f2fd5a99a60bce54fe7"
-    sha256 cellar: :any, x86_64_linux:      "18634a9dc84adb208b3d45a70b4ea080bd654acfb7db94a3c3822c05ff93c32a"
+    manifest_sha256 "7640912d7b664aa663e6673bc151bf8e4b60aface524ca07dea1bd0affa3f474"
+    sha256 cellar: :any, arm64_golden_gate: "0fecb27a16ee75f7f7db1d42f6cb89542250e3663e84284df381999d1b2fce15"
+    sha256 cellar: :any, arm64_tahoe:       "aace0cf28e372c112a137bd87b0dba1a941a890115c40b1509ab36cca2235559"
+    sha256 cellar: :any, arm64_sequoia:     "0dfdb994e5b63cabe9bf643fe728007286ea6c0d0f35c72cb433cc3324e17aa4"
+    sha256 cellar: :any, arm64_linux:       "e48105c0965cb4991cd8de05e8253f9902fb430568016343a700f4e3a7c0dc70"
+    sha256 cellar: :any, x86_64_linux:      "00d9470052edea3077ea681b4029647bf531c17182cc9a8fdfafa9e3153abd73"
   end
 
   depends_on "cmake" => :build
