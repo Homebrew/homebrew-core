@@ -7,12 +7,12 @@ class Atuin < Formula
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5df784fc6a541d7714e691074ecfef8228ea159554f0974ea9992baa8230c8f8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5656f8b3e10ab715ffb28afa7aef493e5b60eb0290e6511c54c3a3160a2e3a1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6a30d2f2f6ebcad63798496bc4ae7bfd3d1d47684ae40e6160538acdcab10522"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "499e60b126d5e8c281e619af6fa5a6916eb9787318e914648a2e8da3e4e54f10"
-    sha256 cellar: :any,                 arm64_linux:       "d6ca06b7d7e854deed7894024d3d5e17c24ec6a48190f02aa22e0acf5f375c9b"
-    sha256 cellar: :any,                 x86_64_linux:      "f73f3ad1d3e7e7f050e028da0aeafcf95eade4d97a7f5a117fd51fe3d1b8b715"
+    manifest_sha256 "daf47c53f842e221909096d5cc284373b2bf3c12a141ac5c21f16d2f96b970da"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0bec8aa4dcfae9b98cb1ed0c5381334e0344d3ba0c8261a9a7f6e30e5ba5afff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1bfe3d6e95dd33a92eae327872f0b5c20d89b44bb0a3021de497958b67afc19e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82919730e1d0e208c6f430288c3c579151eb9d6f58659ca164d85769794c9109"
+    sha256 cellar: :any,                 arm64_linux:       "7a6d8e4ec99e4b077828ac3fe7a26365ca6f0ae6fa7b69d27f23cc773f75337a"
+    sha256 cellar: :any,                 x86_64_linux:      "54614fa0e1ca26530a5b7552eefbed71eca61f1036c310ec73fbcf9c61d29325"
   end
 
   depends_on "pkgconf" => :build
