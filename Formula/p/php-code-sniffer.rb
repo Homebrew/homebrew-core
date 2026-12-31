@@ -11,8 +11,8 @@ class PhpCodeSniffer < Formula
   end
 
   bottle do
-    manifest_sha256 "20d9171c424ce510b6febcac5938d2422b7bf871cdb0738ff8545fdc85a7d1cc"
-    sha256 cellar: :any_skip_relocation, all: "a31c6cbe534d07e4f55743870286fff4374d73dee107f7d912e257a3cbdb1424"
+    manifest_sha256 "e076aa71476d660b0439728ab6f111b2a74a7c5e15bdaa3965d8570ec0c869b9"
+    sha256 cellar: :any_skip_relocation, all: "fa72fa3877fe1d982cb1ca9bfce91a1b5fc251bddc61f71832c8a7ef81421b58"
   end
 
   depends_on "php"
