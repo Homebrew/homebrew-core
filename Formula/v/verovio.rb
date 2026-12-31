@@ -17,14 +17,6 @@ class Verovio < Formula
 
   depends_on "cmake" => :build
 
-  on_sequoia :or_older do
-    depends_on "llvm"
-
-    fails_with :clang do
-      cause "floating-point `std::from_chars` requires macOS 26 libc++"
-    end
-  end
-
   fails_with :gcc do
     version "13"
     cause "Requires C++23 consteval propagation (P2564) for `std::format_string` in `std::map`"
@@ -35,16 +27,10 @@ class Verovio < Formula
     sha256 "79e6e062f7f0300e8f0f4364c4661835a0baffc3c1468504a555a5b3f9777cc9"
   end
 
-  allow_network_access! :test
+  deny_network_access!
 
   def install
-    if OS.mac? && MacOS.version <= :sequoia
-      # Link LLVM's libc++ as the system one lacks floating-point `std::from_chars` before macOS 26
-      ENV.prepend_path "HOMEBREW_LIBRARY_PATHS", formula_opt_lib("llvm")/"c++"
-      ENV.append_to_cflags "-D_LIBCPP_DISABLE_AVAILABILITY"
-    end
-
-    system "cmake", "-S", "./cmake", "-B", "tools", *std_cmake_args
+    system "cmake", "-S", "cmake", "-B", "tools", *std_cmake_args
     system "cmake", "--build", "tools"
     system "cmake", "--install", "tools"
   end
