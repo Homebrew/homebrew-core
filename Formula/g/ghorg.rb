@@ -1,8 +1,8 @@
 class Ghorg < Formula
   desc "Quickly clone an entire org's or user's repositories into one directory"
   homepage "https://github.com/gabrie30/ghorg"
-  url "https://github.com/gabrie30/ghorg/archive/refs/tags/v1.11.19.tar.gz"
-  sha256 "80b561caf21e29f780756fa8c79800740c9fe0a2f4e8345cc0538ca2a8dfc725"
+  url "https://github.com/gabrie30/ghorg/archive/refs/tags/v1.11.21.tar.gz"
+  sha256 "5a3b499dd5e63b2012ebdb756c49ba82c3001302247134fb0a54bd63fac69151"
   license "Apache-2.0"
   head "https://github.com/gabrie30/ghorg.git", branch: "master"
 
