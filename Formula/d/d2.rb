@@ -1,8 +1,8 @@
 class D2 < Formula
   desc "Modern diagram scripting language that turns text to diagrams"
   homepage "https://d2lang.com/"
-  url "https://github.com/d2lang/d2/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "adce18e2ed3e86152ef17a0b512e0fe4bd059fff5231368bfbd9fb9f9b5c5abe"
+  url "https://github.com/d2lang/d2/archive/refs/tags/v0.12.2.tar.gz"
+  sha256 "fe53ade74d734b121811e3916209dfd77d9bf9091ca0ede9d7098692ccdd25be"
   license "MPL-2.0"
   head "https://github.com/d2lang/d2.git", branch: "master"
 
