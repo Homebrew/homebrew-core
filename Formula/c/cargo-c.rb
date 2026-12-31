@@ -12,12 +12,12 @@ class CargoC < Formula
   end
 
   bottle do
-    manifest_sha256 "4aebee6e9962c28038b08dd363ef8f9d5889bacc7aa64a081f32c2178f20a33a"
-    sha256 cellar: :any, arm64_golden_gate: "642dc4d30d902662ee8d4f5a90a4d98061e386823a25f5fca411e3fd70ddb41f"
-    sha256 cellar: :any, arm64_tahoe:       "2aee3bf9e8a00ddcf39784ca37fdda4925fdfbaa61cf6243085993af97e4d941"
-    sha256 cellar: :any, arm64_sequoia:     "d84e89f7b470edf3dc4f39266e7eb320560da5a7bfa0ca87c80b8447c92bf78c"
-    sha256 cellar: :any, arm64_linux:       "b2c1955e29236c4ee746081e334237fc28f2ea45398777c48b75b4d4f412bcaa"
-    sha256 cellar: :any, x86_64_linux:      "f4abf024af5d341b52381e898c80bb94703124ea62cdb5cf8ce257dc3aaeb5ce"
+    manifest_sha256 "6f3bca38e340f148aa0c5e136a850db4a22453c5c92379c601c579af6d691f87"
+    sha256 cellar: :any, arm64_golden_gate: "514fed14f5dd240a9bf80ccf221b8bb814bb302552fe10bb21e14f14bc60210c"
+    sha256 cellar: :any, arm64_tahoe:       "11d7a5af1ccc88cf8a3298f72c953aca6b5bc3d26973893807772ff1c844b87e"
+    sha256 cellar: :any, arm64_sequoia:     "eb66348ce7753a6c994ba90adfecd9c93ebc989d52a3fde851bdea7fc22a0bbb"
+    sha256 cellar: :any, arm64_linux:       "794aa0a6f26f3201af9b622dba6dfee7258538edad452ca2ec73364426f2f4f2"
+    sha256 cellar: :any, x86_64_linux:      "8ecba119bff845fd8dcc24565cf543024d6c9245005e489f9ce839dad7e0639d"
   end
 
   depends_on "pkgconf" => :build
