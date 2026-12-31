@@ -1,8 +1,8 @@
 class Efl < Formula
   desc "Enlightenment Foundation Libraries"
   homepage "https://www.enlightenment.org"
-  url "https://download.enlightenment.org/rel/libs/efl/efl-1.29.0.tar.xz"
-  sha256 "248bc76141f2b8b006ccba9e0bb2cb46cbcb1be4181a1cf2728187f778853654"
+  url "https://download.enlightenment.org/rel/libs/efl/efl-1.29.1.tar.xz"
+  sha256 "e0d06d2cea776d44b21b19213f8ceaad2c6947f9aa67046f7838d9d8803c49ab"
   license all_of: ["GPL-2.0-only", "LGPL-2.1-only", "BSD-2-Clause", "FTL", "zlib-acknowledgement"]
 
   livecheck do
@@ -55,7 +55,7 @@ class Efl < Formula
   end
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "zlib-ng-compat"
   end
 
