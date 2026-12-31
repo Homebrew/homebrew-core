@@ -1,8 +1,8 @@
 class Wavemon < Formula
   desc "Ncurses-based monitoring application for wireless network devices on Linux"
   homepage "https://github.com/uoaerg/wavemon"
-  url "https://github.com/uoaerg/wavemon/archive/refs/tags/v0.9.7.tar.gz"
-  sha256 "768d7c580fcc592efcacac924dcfd2ebe131608f5c8ac67d36e35731e1ac683a"
+  url "https://github.com/uoaerg/wavemon/archive/refs/tags/v0.9.8.tar.gz"
+  sha256 "d5b59396d899b48ff0c27f11b8a2ca8158c379b156b545a40524eb490cc4bdb5"
   license all_of: ["GPL-3.0-or-later", "ISC"]
 
   bottle do
