@@ -1,8 +1,8 @@
 class Dnsglobe < Formula
   desc "Global DNS propagation checker TUI"
   homepage "https://github.com/514-labs/dnsglobe"
-  url "https://github.com/514-labs/dnsglobe/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "07702c476d0c959cc4a925809aab021dd6706333c8c4e807b4a8eec86e0e5d41"
+  url "https://github.com/514-labs/dnsglobe/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "78ab8033b3d2c2e6edfd56fe772499b160ba427e829e8e8122c599144c217123"
   license "MIT"
   head "https://github.com/514-labs/dnsglobe.git", branch: "main"
 
