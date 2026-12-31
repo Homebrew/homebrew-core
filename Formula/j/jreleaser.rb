@@ -1,8 +1,8 @@
 class Jreleaser < Formula
   desc "Release projects quickly and easily with JReleaser"
   homepage "https://jreleaser.org/"
-  url "https://github.com/jreleaser/jreleaser/releases/download/v1.27.0/jreleaser-1.27.0.zip"
-  sha256 "3e9b9131ad4e8445b007c234d219ea09482f59aaeb891b12bfec4e16c7cdfa44"
+  url "https://github.com/jreleaser/jreleaser/releases/download/v1.28.0/jreleaser-1.28.0.zip"
+  sha256 "789d8db116b61e72f60d90daf9843497d0d17358be0c9349ae6b035196bc7563"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,8 @@ class Jreleaser < Formula
   end
 
   bottle do
-    manifest_sha256 "1ceac858c332113c46ee8be9216d746d48075fb163dd2bae50fc4f034f3bf9e6"
-    sha256 cellar: :any_skip_relocation, all: "c3b7eba99eb1e27608a48b092004a7f3a6ddda5344d096a41729a422ee7caa6a"
+    manifest_sha256 "2ae022d8df91217160622b5494d81679f689b851c72421eed42766490a246dc6"
+    sha256 cellar: :any_skip_relocation, all: "7e14d9bae4c65b30368993a9d0decf1701d29bc176d3f594e86b667bf0cb0086"
   end
 
   depends_on "openjdk"
