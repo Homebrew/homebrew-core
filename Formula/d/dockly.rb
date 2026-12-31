@@ -6,12 +6,12 @@ class Dockly < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "bfad3abc8cbdfef607060bf546d690f591406b6945b8f606bea5e87fc6d33207"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "653e38b6f26732b4285baf114f43a8ed0cd43a703135f033b4b8b3949b04ef74"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "653e38b6f26732b4285baf114f43a8ed0cd43a703135f033b4b8b3949b04ef74"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "653e38b6f26732b4285baf114f43a8ed0cd43a703135f033b4b8b3949b04ef74"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0a0587ea6a61da26542c9493ea65683f2c520a67b56641ed7151d03688f7f7fe"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0a0587ea6a61da26542c9493ea65683f2c520a67b56641ed7151d03688f7f7fe"
+    manifest_sha256 "9e94c84c88e31874f1c572aea8ff3cb128bf1c57b68379b9352bc09e63b9dc77"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26b098cbebb80cdf636acd244d89b2d88df4fe5842cfe14c11834511f28f65dd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26b098cbebb80cdf636acd244d89b2d88df4fe5842cfe14c11834511f28f65dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26b098cbebb80cdf636acd244d89b2d88df4fe5842cfe14c11834511f28f65dd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cfc0980b4cd7470f42daa3d150defc9c7fe81c5969d70815e12f5e4429614ec3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cfc0980b4cd7470f42daa3d150defc9c7fe81c5969d70815e12f5e4429614ec3"
   end
 
   depends_on "node"
