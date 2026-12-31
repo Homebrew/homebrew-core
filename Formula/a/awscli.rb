@@ -10,12 +10,12 @@ class Awscli < Formula
   head "https://github.com/aws/aws-cli.git", branch: "v2"
 
   bottle do
-    manifest_sha256 "b70127569213bc28ce88e9262b3f9b5dc88636e4a0a7bdc9437326592c1c16a0"
-    sha256 cellar: :any, arm64_golden_gate: "8cd7ac51283010fef23e290b55dc13073738ad398b6b949c04ff2cc3ce20b93f"
-    sha256 cellar: :any, arm64_tahoe:       "ae931935c00058eac1efcdc182b8456c50b46c0c952c9d8d762d596106d2147d"
-    sha256 cellar: :any, arm64_sequoia:     "0986f1cff82e1fca2407cd6767384c6c151795a45fc64b35028fdd57e1bf3c3a"
-    sha256 cellar: :any, arm64_linux:       "6455183a6e49bbc12d5c712033fd8155ca8fbb78467deb37fb0fb4f68dc8a451"
-    sha256 cellar: :any, x86_64_linux:      "37852e99c8167901265136f26685c20ecfbc3963198e216199b60ce11c362018"
+    manifest_sha256 "c5e7279e2c13e0bf11c53c41025eb60643cec66977cf7d856bda42acd4fc49a4"
+    sha256 cellar: :any, arm64_golden_gate: "a4fe2d9618c37d0322abb7d63ba94fe21a8be787320ea74771618ce458801ef1"
+    sha256 cellar: :any, arm64_tahoe:       "289862fad52e537eb32f33ef56c08cc46b422cc60eab1f50ceb19daaeb84bdb3"
+    sha256 cellar: :any, arm64_sequoia:     "83d0167af6a9622aa3c447ae62ae6919d8cb0bb62cbfe520c22b7864cf99d6b6"
+    sha256 cellar: :any, arm64_linux:       "9b6ca8032f3c4a682bdb38aa19d29ce308680d43f204b609650caa6e1b106761"
+    sha256 cellar: :any, x86_64_linux:      "150c947397789d24ef049334b75b1579eaa2b7c4e36f1919838beb4c55226d3e"
   end
 
   depends_on "aws-c-auth"
