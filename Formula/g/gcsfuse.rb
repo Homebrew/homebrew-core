@@ -1,8 +1,8 @@
 class Gcsfuse < Formula
   desc "User-space file system for interacting with Google Cloud"
   homepage "https://github.com/googlecloudplatform/gcsfuse"
-  url "https://github.com/GoogleCloudPlatform/gcsfuse/archive/refs/tags/v4.2.1.tar.gz"
-  sha256 "8ff59b01a55f5bf9989fb18f17cd90708bab88f6ee184a29ae148bf96a1932fb"
+  url "https://github.com/GoogleCloudPlatform/gcsfuse/archive/refs/tags/v4.2.2.tar.gz"
+  sha256 "69ccabb6b4a1c71dccb4a08c13534a3a1830c4d5b8fe11585dc7a23558353a96"
   license "Apache-2.0"
   head "https://github.com/GoogleCloudPlatform/gcsfuse.git", branch: "master"
 
