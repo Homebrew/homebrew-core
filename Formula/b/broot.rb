@@ -7,12 +7,12 @@ class Broot < Formula
   head "https://github.com/Canop/broot.git", branch: "main"
 
   bottle do
-    manifest_sha256 "160cb4abe20ab94ec4208ab060401c8ee15df1bf0eede10880e8fba4a77d7820"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a1b873f65c37f99d98352d37fb37dc6b1b064ff1885718437bb8eaf80c6603fc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5458f3bf86249c7d2b4c46b6904a97b11101ade789eff756d5b70ae1a7936d78"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "336b65d8d0b57b262158e75d15f7549063cfd89b9d6047e80d75d7a5a0a8d0f9"
-    sha256 cellar: :any,                 arm64_linux:       "10b3d34583b907880b373d1522a55f85261e05f66bc6a222e15e0043a2d209f5"
-    sha256 cellar: :any,                 x86_64_linux:      "668bf5560ab70f5bc6dc7ed862d3f0016dd140cb6c35b204c6ee01914e611cea"
+    manifest_sha256 "969bbb278a71b676b98b0b6f209e9f04ad669e8014ad52f12741f153ee1058f0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d0f9b25be2b5da314b5e89db69e7c61bc58ac823f23ff0cdf184eddcfadd2515"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02b8ee5c379510feda45837d35cf8fded53e655ec44ed04c20e7e2a1fa565246"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c425c6f7238e0f865e05e9dc1115be1f664c8633560aed596108ee91ab11ca1"
+    sha256 cellar: :any,                 arm64_linux:       "9b1ca6b94171c96671900463f1a4a6a2024c1152a1441e983824da6b351a1e9f"
+    sha256 cellar: :any,                 x86_64_linux:      "603979201d7f2c748a04695ce9db581edfe8a08e9ad314e942abccc763e3d2c9"
   end
 
   depends_on "rust" => :build
