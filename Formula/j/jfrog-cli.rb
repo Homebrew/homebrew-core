@@ -1,8 +1,8 @@
 class JfrogCli < Formula
   desc "Command-line interface for JFrog products"
   homepage "https://docs.jfrog.com/integrations/docs/jfrog-cli"
-  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.139.0.tar.gz"
-  sha256 "dc9b768818c0032f80749f521e504587d48e2c9b7be07495c9b821b272f734ad"
+  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.140.0.tar.gz"
+  sha256 "21b7fcacf49fa72724d62ef0e0206dc2e78da998d17e83f1d0b16712c2b5d23f"
   license "Apache-2.0"
   head "https://github.com/jfrog/jfrog-cli.git", branch: "master"
 
