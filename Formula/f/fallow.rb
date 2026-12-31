@@ -1,8 +1,8 @@
 class Fallow < Formula
   desc "Codebase intelligence for TypeScript and JavaScript"
   homepage "https://docs.fallow.tools"
-  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v4.1.0.tar.gz"
-  sha256 "87e9fe7bb81b5f38a0678fd311ec5501a76534c7d1dc6842759fb184d847689d"
+  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v4.2.0.tar.gz"
+  sha256 "ed99dd5dad42e758cdef7405abc33106449b960582a1614b400694ad3ded67b9"
   license "MIT"
   head "https://github.com/fallow-rs/fallow.git", branch: "main"
 
@@ -13,12 +13,12 @@ class Fallow < Formula
   end
 
   bottle do
-    manifest_sha256 "b0d9711c430d5928f9fe985f867a1bb6a046f1ef087a637628ce94c67dc2b09f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c198aa26648a9d22830460383cb986d80dbdeec85e01ea9a5004ed700b7bbc39"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a4c9ac982dd0a9781c93666d86a8ad9a0c0cb88390d751da3d739bfdf07920f8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e5a7be342e78707642d2250121cb7b260cc7cfc90350f6084c95d81105bade58"
-    sha256 cellar: :any,                 arm64_linux:       "fbcb43ce21fa14010f8a3bc1cc39911686bd0a78c62a4652d20dcc0a6f7d9bb8"
-    sha256 cellar: :any,                 x86_64_linux:      "0a39110ed3187f57483b0b6556ff977a2f63bd43f96673377e802c6c01583e6d"
+    manifest_sha256 "6990a3451379eb2d28dd387c142560c2ef143d7acff560f8bd6a7ee8d04352b2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "761e5afc047a71b07760158f531618e96f45e4df5e72ed1dddef557f2315bb62"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cf546429df874ec54118cb4136e25a8a471d6cafa15a7a5f1e93998187fe65e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0305681c9ac2c706e605a69fdba60de96ed108e9295aa484a5ad5bf44ac912a"
+    sha256 cellar: :any,                 arm64_linux:       "8de0e33e28ccce570b734e8d77539ced0c25e148be1de8410e4e77c1fd8cbf07"
+    sha256 cellar: :any,                 x86_64_linux:      "3bf3edb9c6ce397d6a9f81feb937852cb6e9a34f19e5206cfc016be16ae2ce20"
   end
 
   depends_on "rust" => :build
