@@ -1,10 +1,9 @@
 class Weechat < Formula
   desc "Extensible IRC client"
   homepage "https://weechat.org/"
-  url "https://weechat.org/files/src/weechat-4.10.6.tar.xz"
-  sha256 "914263792e669252e0c0be0f4d671a182934efc2be4ab71576e5ad753cbc4a09"
+  url "https://weechat.org/files/src/weechat-4.10.7.tar.xz"
+  sha256 "777462cd46fe0cf22ee9af60a943a19ec9855b2f37c24e5d6da67769225103b6"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/weechat/weechat.git", branch: "main"
 
   bottle do
