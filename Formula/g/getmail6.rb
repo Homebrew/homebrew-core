@@ -3,8 +3,8 @@ class Getmail6 < Formula
 
   desc "Extensible mail retrieval system with POP3, IMAP4, SSL support"
   homepage "https://getmail6.org/"
-  url "https://github.com/getmail6/getmail6/archive/refs/tags/v6.21.04.tar.gz"
-  sha256 "3ae51b64c48d935eea6e26163407ef0be481bab852e98191f765321ddf225695"
+  url "https://github.com/getmail6/getmail6/archive/refs/tags/v6.22.00.tar.gz"
+  sha256 "b98152b0156e3071c4aa5aae408e9d2287d16c55bc583368452dc1abdcc131ed"
   license "GPL-2.0-only"
 
   # Upstream uses GitHub releases to indicate that a version is released
