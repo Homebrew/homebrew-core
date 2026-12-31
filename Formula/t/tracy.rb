@@ -40,8 +40,8 @@ class Tracy < Formula
   on_linux do
     depends_on "wayland-protocols" => :build
     depends_on "dbus"
+    depends_on "libglvnd"
     depends_on "libxkbcommon"
-    depends_on "mesa"
     depends_on "tbb"
     depends_on "wayland"
   end
