@@ -1,18 +1,18 @@
 class Engram < Formula
   desc "Persistent memory system for AI coding agents"
   homepage "https://engram.gentlemanprogramming.com/"
-  url "https://github.com/Gentleman-Programming/engram/archive/refs/tags/v3.9.0.tar.gz"
-  sha256 "c51d5a1bfd2873d05c1f632914c9c382c0e62b583b738f1aa61060256693ee97"
+  url "https://github.com/Gentleman-Programming/engram/archive/refs/tags/v3.9.1.tar.gz"
+  sha256 "09e4713ea22a1503930ac37ce2ff4f2fd436e60d99e6d1ffbcaac13862b69e69"
   license "MIT"
   head "https://github.com/Gentleman-Programming/engram.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8b5c1e361e272b6f2eae41588a7598a5dce2862b16c5636e365a35ef35f5874a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9f25fd2ca49403ffb78260491b7d57aee102613b620c4f58c846e2e70c20a1d2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f25fd2ca49403ffb78260491b7d57aee102613b620c4f58c846e2e70c20a1d2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9f25fd2ca49403ffb78260491b7d57aee102613b620c4f58c846e2e70c20a1d2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4579466f4f6ee554d554faa1c2efd5afb36bc15183412ceed48e73ae23867c7f"
-    sha256 cellar: :any,                 x86_64_linux:      "14b38284c795ea75570f1e6e36b02ba2ee3a1f56c544dc00fdaa5c84f1116832"
+    manifest_sha256 "d6ccf0b15b0210b9ff785d0f97311467859da38a1642aa2d4452d36d9bfc683d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eae45e6903806f93915c0cf98c8cac4833824614438aca841d50d42b7d2503fb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eae45e6903806f93915c0cf98c8cac4833824614438aca841d50d42b7d2503fb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eae45e6903806f93915c0cf98c8cac4833824614438aca841d50d42b7d2503fb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e83f42597039b1287910e59ef1a50ab993981a4e9359de2a0ef487838d783af0"
+    sha256 cellar: :any,                 x86_64_linux:      "ef24404b953650b35509f3ad6392b681ae46e3fc9517e2de00a9848ea868b710"
   end
 
   depends_on "go" => :build
