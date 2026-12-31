@@ -9,13 +9,9 @@ class Offlineimap < Formula
   head "https://github.com/OfflineIMAP/offlineimap3.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "1072263ffd5e72a92a51baf39f9d3303edcd36bdabe4ad9a8c7b185247e39d65"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d0d3d932cae022ceb4e9f25f4d3d71e79710779e9a7fcb12bfdbc68aa8a21877"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0d3d932cae022ceb4e9f25f4d3d71e79710779e9a7fcb12bfdbc68aa8a21877"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0d3d932cae022ceb4e9f25f4d3d71e79710779e9a7fcb12bfdbc68aa8a21877"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e59c45f8903ca8df1220d2080f5a245c7144426a25f46114fea4ef6e5feb9550"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e59c45f8903ca8df1220d2080f5a245c7144426a25f46114fea4ef6e5feb9550"
+    rebuild 2
+    manifest_sha256 "8adaf25d02a449a0abf24466f940779ab5cebc76bf0049f6025704282b23ec9d"
+    sha256 cellar: :any_skip_relocation, all: "e9af41096ef1ee6ac44f2bd5a180bf41ff9e6ba5dbea3666c1270eacfe2803c1"
   end
 
   depends_on "certifi"
@@ -76,7 +72,11 @@ class Offlineimap < Formula
   allow_network_access! :build
 
   def install
-    virtualenv_install_with_resources
+    # Build an `:all` bottle
+    inreplace "offlineimap/utils/distro_utils.py", "/opt/homebrew", HOMEBREW_PREFIX
+
+    venv = virtualenv_install_with_resources
+    inreplace venv.site_packages.glob("keyring-*.dist-info/METADATA"), "/opt/homebrew", HOMEBREW_PREFIX
 
     etc.install "offlineimap.conf", "offlineimap.conf.minimal"
   end
