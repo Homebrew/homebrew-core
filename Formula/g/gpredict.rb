@@ -1,8 +1,8 @@
 class Gpredict < Formula
   desc "Real-time satellite tracking/prediction application"
   homepage "https://oz9aec.dk/gpredict/"
-  url "https://github.com/csete/gpredict/releases/download/v2.7/gpredict-2.7.tar.bz2"
-  sha256 "1d58b0fc4f13173cde6f64277a8b2e36e84cf0f2a27d8b8d0e48b76780b1236c"
+  url "https://github.com/csete/gpredict/releases/download/v2.8/gpredict-2.8.tar.bz2"
+  sha256 "8acc7b852ae537826149dc5373c2d836d216c5a524cc2f1e5e14fdc4a2d27920"
   license "GPL-2.0-or-later"
 
   livecheck do
