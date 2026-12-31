@@ -1,8 +1,8 @@
 class Bqlog < Formula
   desc "Cross-language logging library"
   homepage "https://github.com/Tencent/BqLog"
-  url "https://github.com/Tencent/BqLog/archive/refs/tags/Release_2.8.5.tar.gz"
-  sha256 "e3f615f803454b75029034f414fce71d1f3150c9f41a292a4e0fb7637a2370ef"
+  url "https://github.com/Tencent/BqLog/archive/refs/tags/Release_2.8.6.tar.gz"
+  sha256 "dd4ea3f42bb191c83d89f50ab581da455b4c8b21ca52440a59079932f620dbfb"
   license "Apache-2.0"
   head "https://github.com/Tencent/BqLog.git", branch: "main"
 
