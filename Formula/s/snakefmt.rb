@@ -9,12 +9,12 @@ class Snakefmt < Formula
   head "https://github.com/snakemake/snakefmt.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e480f7caec258f29dd0b28ce8d8004d00c5a989bcd8aa954df6d9a458707d383"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be1f21b2dbfd1271308e6dc896933688b3b909425b2bab3b03f4e99a74182d03"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7a392d60581176f40d37cf3a31377062d016979bf3104862756b2fdd6d704a9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e1a705f2da37750ff66289060dfa507b17ae145dea2f892c0c0c81f6b0f1763"
-    sha256 cellar: :any,                 arm64_linux:       "d4f27a4b89016b9d898ea03e76c06531f69848cdf1e2c461ad84654cdba679be"
-    sha256 cellar: :any,                 x86_64_linux:      "1ec7dce9c8325bdba7a9d27e368a7af7704db3c5bbc5e4d03a18965cfb468d9b"
+    manifest_sha256 "9928e6004ce9dbbf74baec6c9133e97f8f13a41a165b7d297570a438ea14e368"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e017512905992ae58333270d50a6a14e8d166bd35edab93170b8f296f5fdd97"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aa48d330e8e7299cf5c68fc4b78f900c56704471b505485807e26e40844677d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73b74a2654dc94078d03b5a78b8be128d17eb79529233d4c5a6ebe40db9941a5"
+    sha256 cellar: :any,                 arm64_linux:       "325e5cd0b485fae67efa3ced7e784c56f6276aee97d3eefe1a10feeb6ae9f8d9"
+    sha256 cellar: :any,                 x86_64_linux:      "25894152624a99382865825a2cedfcf80fd6ca9c5d3c41811230d650001ad7a8"
   end
 
   depends_on "rust" => :build # pytokens -> mypy -> ast-serialize
