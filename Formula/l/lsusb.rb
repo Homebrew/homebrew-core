@@ -6,9 +6,8 @@ class Lsusb < Formula
   license "MIT"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "9e16e13babb17ba56bf8e5dfe7dd9a6700d4ed5f7756b2c70d02e69e8f7ae73f"
-    sha256 cellar: :any_skip_relocation, all: "2bb1064f475b6066dde9e1ad55789b66bbc7335765f22ccd7e5961d20af59508"
+    manifest_sha256 "d10ff55eb495fbf28ace1dc1139dce4eb535d663321cfeb560d60efe1d3b485f"
+    sha256 cellar: :any_skip_relocation, all: "2b6182ad4cd3eb92e3fe6d5e361a57fed507f8623546d4853cbfff1baebc739a"
   end
 
   depends_on :macos
