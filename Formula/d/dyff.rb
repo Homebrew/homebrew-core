@@ -7,12 +7,12 @@ class Dyff < Formula
   head "https://github.com/homeport/dyff.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fae00b8c838ceb4c5be424994908cc008562195a650841e6187a01328330ea1d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e53ee80d8b701ce3a671dd61437d8ee3a7482f112b361b4e4d998de4f1d00fd0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e53ee80d8b701ce3a671dd61437d8ee3a7482f112b361b4e4d998de4f1d00fd0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e53ee80d8b701ce3a671dd61437d8ee3a7482f112b361b4e4d998de4f1d00fd0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f8b41546675f9ff78ee420dedf7d82716c5e7a49afdc266dae37fd8a011319ca"
-    sha256 cellar: :any,                 x86_64_linux:      "995c0e29d9d57b33ecfcd7d55e3a9f887ce2ec9a3d571006f62a1f38feb352f9"
+    manifest_sha256 "4a456caca81c580e02e543504c0000d050f4b2a253fb9c4222838bf24c95c1c0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fff1665e4059719e604bb6255a357c14cc1f7eac315df93a647fa968c217881b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fff1665e4059719e604bb6255a357c14cc1f7eac315df93a647fa968c217881b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fff1665e4059719e604bb6255a357c14cc1f7eac315df93a647fa968c217881b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ead3dc7d05a054fb96ed4f3378b70bd8c2a59e2e9a689fe08c8e755d60447202"
+    sha256 cellar: :any,                 x86_64_linux:      "325838f0415fb9bbabc57e34e9623f6537357b24c052ff6c325fdcae19f75bd0"
   end
 
   depends_on "go" => :build
