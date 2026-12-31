@@ -13,7 +13,6 @@ class Distrobox < Formula
   end
 
   depends_on "go" => :build
-  depends_on :linux
 
   # Keep containers and desktop entries working after upgrades by not using the Cellar path.
   patch do
