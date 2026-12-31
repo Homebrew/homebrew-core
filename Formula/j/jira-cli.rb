@@ -1,8 +1,8 @@
 class JiraCli < Formula
   desc "Feature-rich interactive Jira CLI"
   homepage "https://github.com/ankitpokhrel/jira-cli"
-  url "https://github.com/ankitpokhrel/jira-cli/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "6b1ecbd2228626cdc987548d8d83faae074c7a167cef737a9ac9180a03767154"
+  url "https://github.com/ankitpokhrel/jira-cli/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "04b5f913da7a9bd4006da80084a4172e8aefebae3b54600fe53f8eb1267eae9e"
   license "MIT"
   head "https://github.com/ankitpokhrel/jira-cli.git", branch: "main"
 
