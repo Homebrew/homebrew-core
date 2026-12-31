@@ -3,8 +3,8 @@ class Gyb < Formula
 
   desc "CLI for backing up and restoring Gmail messages"
   homepage "https://github.com/GAM-team/got-your-back/"
-  url "https://github.com/GAM-team/got-your-back/archive/refs/tags/v2.2026.1231.0112.tar.gz"
-  sha256 "ad2c7bce00bfecb1a54f5e16b04f56de70737233fc520437653412f7bb95b4d4"
+  url "https://github.com/GAM-team/got-your-back/archive/refs/tags/v2.2026.1231.1257.tar.gz"
+  sha256 "9c4c8ae1f8a25bd03ec8c79927c2e4ca19732b088834d8ca3fbb297dc87c9724"
   license "Apache-2.0"
   head "https://github.com/GAM-team/got-your-back.git", branch: "main"
 
@@ -16,12 +16,12 @@ class Gyb < Formula
   end
 
   bottle do
-    manifest_sha256 "e1b8a49e7f350ac45c53d9e0edfd95bf8d8b7014f16c495cda5217d884dcf2c1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c911068580659dffb61f6262480925277703a383118d42454ae82a8f575a1d14"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9428d9ffc5678771e557364a7915aa70db8b91c2e8782fefe841e916e3e4eb8b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fdcd911afebba79ffcd4ffff106605fb082acb00f0b1d7842be7eb07ad1c9b37"
-    sha256 cellar: :any,                 arm64_linux:       "2dc4e01aa26186ca5eef6bddaef1b28b0136f821a072d77cf16b735f93c51841"
-    sha256 cellar: :any,                 x86_64_linux:      "1d96a36f772b2dcc662ae84e6d2ab7ebc2ed9f10dbd2181e136268b6bcea100d"
+    manifest_sha256 "3071c0807fd90e6b1020666254526bab650d9d6293a0e74f82d2292922122d53"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1230d187c7273117e4bd0f7fb4d788a29ac7a772d257960628e2bd1cbf6a21ed"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "67322ea8728193381f608f52b3e122e0b948868fe6c5c8ffcc32e5448ef2bfd8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f9819bff4464e3637b4b6c7c975b3966e7d9a28f435c580e5fef74fb939cd860"
+    sha256 cellar: :any,                 arm64_linux:       "4ba7cb6a3fdeb81ca2809aa43c507892ff7f11909f8e6e9e9cf6d589ba2c1d14"
+    sha256 cellar: :any,                 x86_64_linux:      "4a6c986bf3182220bb8e45cc35d3463f13d637b57046ddf5715bd3a9499dab07"
   end
 
   depends_on "certifi" => :no_linkage
