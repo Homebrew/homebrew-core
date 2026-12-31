@@ -1,18 +1,18 @@
 class Karmadactl < Formula
   desc "CLI for Karmada control plane"
   homepage "https://karmada.io/"
-  url "https://github.com/karmada-io/karmada/archive/refs/tags/v1.19.2.tar.gz"
-  sha256 "047d6190b5a610e797e4e89555e2278c0e449fa2e960db61336fe839bd74e296"
+  url "https://github.com/karmada-io/karmada/archive/refs/tags/v1.19.3.tar.gz"
+  sha256 "24c82d531bd58e303b2bf2d79e49e390c50ebd4e3c7bea0964b7567e8acd96f0"
   license "Apache-2.0"
   head "https://github.com/karmada-io/karmada.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a00182c5e6dbb7abd526ca60c7b7b00c4c992f8af3277f6dd50f0b6f85defeb4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "014cfd896b928f211f31d587e69b1651744c44ab3892fb9473f14e07451320e3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "55bcf51c9ca73f250598fc79cf882a6a9a1b16020efa08eed67c5e92cac1fa4a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad96670520a82bb131c01be9f2186ec5c0ae24b41828dd6c4ec583424d91c738"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2db70ce2c2c824e74d967f05696ab30fac84a742f76beefb7dfb65065cc8580b"
-    sha256 cellar: :any,                 x86_64_linux:      "1329d38520d4038d7c8eaa516d26cc0b5d149d65d26e23b067cdb33b1e9b69dc"
+    manifest_sha256 "dea7c7090cb077ea391fd3a8a35c35d619efc0632ea67813b838bb6cf424c207"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "747bd7664f5ca29b2ae6fe781d1fe9c0f0430da1db3b6cc5cefd3ddc3947a92e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a4299cdcb138cecfb841f15017c8c9e18e92c25abe5cf6be9433dbd6c9728629"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53156591c9981babd87d4410f4cb1a27d49555b15c51b35a1013abb87a3ae8ae"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5e231d53e89ee178a0c83ebb370a0bb214425600c3bac2a7730dfd5aaac5af7d"
+    sha256 cellar: :any,                 x86_64_linux:      "8625f54a49acfa0e9b4525c10c1752487f68fe36f74e3705bc0f427867525a50"
   end
 
   depends_on "go" => :build
