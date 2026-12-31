@@ -1,8 +1,8 @@
 class Gpredict < Formula
   desc "Real-time satellite tracking/prediction application"
   homepage "https://oz9aec.dk/gpredict/"
-  url "https://github.com/csete/gpredict/releases/download/v2.7/gpredict-2.7.tar.bz2"
-  sha256 "1d58b0fc4f13173cde6f64277a8b2e36e84cf0f2a27d8b8d0e48b76780b1236c"
+  url "https://github.com/csete/gpredict/releases/download/v2.8/gpredict-2.8.tar.bz2"
+  sha256 "8acc7b852ae537826149dc5373c2d836d216c5a524cc2f1e5e14fdc4a2d27920"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,12 +11,12 @@ class Gpredict < Formula
   end
 
   bottle do
-    manifest_sha256 "5b1b0b93b47632655cae8a1a4da53b9622e60e829882cf4ed0c9e8269960490b"
-    sha256 arm64_golden_gate: "853ff92e19db578d2daab8f38e1b836ef37b62db6d5ccc98085a25225cc17a8b"
-    sha256 arm64_tahoe:       "ca08f60f1d77d7d11636c8a866792e03d6035bbc94eaf4b0bc686fef0e8bd443"
-    sha256 arm64_sequoia:     "36d1de6214f153295991fe9be7e4fa8cc61fb433d01c9f305932f53719b6f97d"
-    sha256 arm64_linux:       "d8d2cebac568a0361b3fe44c262ca858e3172da6fe425ebf0959cba4ede27cfe"
-    sha256 x86_64_linux:      "9e0d73f9c585f31f5ce74f0b9820e09ff1cde0f7289e634bed0b3f868fe587f0"
+    manifest_sha256 "e4df56addf83bb6eb81ea7b66acb4183f96db6ab4cbc49dda8ce474dc80f22d4"
+    sha256 arm64_golden_gate: "31b7fece347d401ec1c83460103309858092eb2c76f42a53dbf3f2251229a26d"
+    sha256 arm64_tahoe:       "7e1d0d44d18f357b73a85a198def7df762046c016ea964f3dd8774b12e019d8f"
+    sha256 arm64_sequoia:     "9b30b1d882c04bac530864f9663f891f93a27fef60aaa429f16d447f719f4b61"
+    sha256 arm64_linux:       "3a6b8dfa9c21f97e1059031e3c71bda550ac6286ecbac8188265b314b5718a46"
+    sha256 x86_64_linux:      "e35decae3460b0528cb927fe682ff92b23da473365d3849b3e7a0d410e8bca70"
   end
 
   head do
