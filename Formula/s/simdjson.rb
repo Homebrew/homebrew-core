@@ -1,8 +1,8 @@
 class Simdjson < Formula
   desc "SIMD-accelerated C++ JSON parser"
   homepage "https://simdjson.org"
-  url "https://github.com/simdjson/simdjson/archive/refs/tags/v5.6.0.tar.gz"
-  sha256 "c06a2f5a9d06affb1e6025203eb0b3fd7312ff7d69ab0cbd784cf1630a7b5c95"
+  url "https://github.com/simdjson/simdjson/archive/refs/tags/v5.6.1.tar.gz"
+  sha256 "376812f4f80689f085514720f69196fb22a8db839eb64e77c6b8f1e5bd63e742"
   license "Apache-2.0"
   compatibility_version 7
   head "https://github.com/simdjson/simdjson.git", branch: "master"
