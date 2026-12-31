@@ -1,17 +1,17 @@
 class Envv < Formula
   desc "Shell-independent handling of environment variables"
   homepage "https://github.com/jakewendt/envv"
-  url "https://github.com/jakewendt/envv/archive/refs/tags/v1.8.tar.gz"
-  sha256 "23968812eee318783eacec92f3f3ff07d788d0f72a1a282ddadd1bc5d57c8cd1"
+  url "https://github.com/jakewendt/envv/archive/refs/tags/v1.9.tar.gz"
+  sha256 "45c975b7f1a41cb2052046cb96aef9c8982026b647830348c3740134a1d87e6a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "237893031456274ec129f230c5c4528c4330423deb6944ace5897a146893d897"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb3ae3c3b2445c6928f7a3530591afa3f33f3e1102e1a48f83ef637630a7827b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5fce392c5fc11481b532323e2e433a992cefaac1550c602b294012fe1df00c8a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8962339027b683568bafdf5df3aa1ec92011947b2c47d64a8537888501ee322d"
-    sha256 cellar: :any,                 arm64_linux:       "99c62002674b8ad2cc43437b661493aaa0e8c586b8a299ba2730eb9ceaed2aa4"
-    sha256 cellar: :any,                 x86_64_linux:      "902f586377ba76a2501c186df8fb3a102a3dfad757617a4071e8656a8dc9c0d6"
+    manifest_sha256 "2e33967875cc5e1229fed4ca60ccd712d3963b2d616f7e13d37112ca2461e708"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "afc0115ed4754e553bd30c2821ec3189d46c528c64d46abeef2ee0d5c9e0098b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca938a7b4bdd2c078622efa8e6f82c03dc316e474d5147b0e0016c768b9d7158"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "55e0a12746e3917eb4ac837adf9d2a117e3ead0b6bce6ef08e1c632390e0cc4a"
+    sha256 cellar: :any,                 arm64_linux:       "e03259cfce87a6beca35974941b50cb6178a7868c4696df19ce55d71188cddad"
+    sha256 cellar: :any,                 x86_64_linux:      "1cbab83e446924986fbca059afc2f6c634db75d15ccdab4d6c365e5b296ae7bd"
   end
 
   deny_network_access!
