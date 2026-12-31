@@ -1,8 +1,8 @@
 class Broot < Formula
   desc "New way to see and navigate directory trees"
   homepage "https://dystroy.org/broot/"
-  url "https://github.com/Canop/broot/archive/refs/tags/v1.63.0.tar.gz"
-  sha256 "e3543b9946ec281a30168ff8e5781775b9d5a7be38741ea56bd5edf2a7f2480a"
+  url "https://github.com/Canop/broot/archive/refs/tags/v1.64.0.tar.gz"
+  sha256 "bbe18883071cdef0e227768e89ff1c797450cd97449e02b007aab322ad3d9f44"
   license "MIT"
   head "https://github.com/Canop/broot.git", branch: "main"
 
