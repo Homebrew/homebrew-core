@@ -1,8 +1,8 @@
 class Meow < Formula
   desc "High-performance, rule-based tunneling proxy kernel"
   homepage "https://meow-rs.github.io/meow-rs/"
-  url "https://github.com/meow-rs/meow-rs/archive/refs/tags/v0.34.1.tar.gz"
-  sha256 "cfd9e67671ae54da1c89af481ad52d02cc9cf934e01278ea611cc699755d4e9d"
+  url "https://github.com/meow-rs/meow-rs/archive/refs/tags/v0.34.2.tar.gz"
+  sha256 "da85c37a98fb5baf05651a38d1574b611817ff317320f3e90c3b35887bf509cd"
   license "MIT"
   head "https://github.com/meow-rs/meow-rs.git", branch: "main"
 
