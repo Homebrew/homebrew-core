@@ -1,8 +1,8 @@
 class Seqkit < Formula
   desc "Cross-platform and ultrafast toolkit for FASTA/Q file manipulation in Golang"
   homepage "https://bioinf.shenwei.me/seqkit"
-  url "https://github.com/shenwei356/seqkit/archive/refs/tags/v2.14.0.tar.gz"
-  sha256 "7df95904ce438c1a1a7b1fc06f20479a169e69209ac59abae8e80c60a1e65d60"
+  url "https://github.com/shenwei356/seqkit/archive/refs/tags/v2.15.0.tar.gz"
+  sha256 "a4f9535f6629cc690659f52818a2789a018a17043fed09332ba12a81589292d8"
   license "MIT"
   head "https://github.com/shenwei356/seqkit.git", branch: "master"
 
