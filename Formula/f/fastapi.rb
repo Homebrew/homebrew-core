@@ -3,8 +3,8 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/cf/7c/c719560473f2e90e456420b3e971311dcc69e1aad701a8296cceb5fc5542/fastapi-0.170.4.tar.gz"
-  sha256 "76f7a726ad6cfebdf7bee17c546533c9af961db5b24beef91238f221bfdfe5ee"
+  url "https://files.pythonhosted.org/packages/a4/15/095901a85766cb2ea965ac18739ebe09949e3daaee9c37245f0da88e0611/fastapi-0.170.5.tar.gz"
+  sha256 "56be5afd3ba7e95434e310d590d3478247d17266815142535082f4f81171a83f"
   license "MIT"
 
   bottle do
@@ -256,8 +256,8 @@ class Fastapi < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/f3/2c/11da05a5406c622bf10b220824d1ed1ab7bb71c354d7db32ecdd30629d61/typer-0.31.1.tar.gz"
-    sha256 "522f4f38e1ce9cc6a64a0b101e8cba74f24b474c31d9c499fcd5949ace805685"
+    url "https://files.pythonhosted.org/packages/db/3b/e883abe2e756762a2ba92de4e9f469d350c58889be5403ed33c701d1a78c/typer-0.32.0.tar.gz"
+    sha256 "67415ea9f7c270938ffd3957b026845e4b98127537d731d78f6a71f84f4417a4"
   end
 
   resource "urllib3" do
