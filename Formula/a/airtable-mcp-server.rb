@@ -1,13 +1,13 @@
 class AirtableMcpServer < Formula
   desc "MCP Server for Airtable"
   homepage "https://github.com/domdomegg/airtable-mcp-server"
-  url "https://registry.npmjs.org/airtable-mcp-server/-/airtable-mcp-server-2.1.1.tgz"
-  sha256 "c587d3b7aaf8c87a0664749cb96656dfb5d14e78a243ae1e25a5a92688e04492"
+  url "https://registry.npmjs.org/airtable-mcp-server/-/airtable-mcp-server-2.1.2.tgz"
+  sha256 "e9000aa3d1f7d8524a38d30a2f33a88a3e241ffefb9402745e1c086c406a6d87"
   license "MIT"
 
   bottle do
-    manifest_sha256 "453bc3e33729416580d5e4b139e86ebd4f8095e9f14f9004593dea8e41e40064"
-    sha256 cellar: :any_skip_relocation, all: "d24971371d2915ac0d500ef66270013a71c1ae57e63501aa449335931e20fe2a"
+    manifest_sha256 "7eb5c28f6d9673d3d6f81a2ac317c2ab50f8e8cb87284f1b7dc1273d7b018d2b"
+    sha256 cellar: :any_skip_relocation, all: "326b8a278f40c6292c3e4dcb467f90f7e548868771dd3665fee61bf6cc737720"
   end
 
   depends_on "node"
