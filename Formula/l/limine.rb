@@ -1,8 +1,8 @@
 class Limine < Formula
   desc "Modern, secure, portable, multiprotocol bootloader and boot manager"
   homepage "https://github.com/Limine-Bootloader/Limine"
-  url "https://github.com/Limine-Bootloader/Limine/releases/download/v12.12.0/limine-12.12.0.tar.gz"
-  sha256 "8c231fc8de9b7e89fce9ba0b9876af0d0000b82b4183662676e4c6189ea6aa23"
+  url "https://github.com/Limine-Bootloader/Limine/releases/download/v12.13.0/limine-12.13.0.tar.gz"
+  sha256 "c8ae51b8721322f3e798df001f6e9f545135f226d5a28d35f780eee81c7bd95a"
   license "BSD-2-Clause"
 
   livecheck do
