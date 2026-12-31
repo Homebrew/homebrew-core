@@ -12,12 +12,12 @@ class LuxCli < Formula
   end
 
   bottle do
-    manifest_sha256 "f5fe230b9f71cf34087dc2f886cadb391e54fee78298ddb09ab35f76c3cda39f"
-    sha256 cellar: :any, arm64_golden_gate: "bf12510f71c1f91029bfd446cf3c785feae6761d729d71a99be040cae4a1dabb"
-    sha256 cellar: :any, arm64_tahoe:       "d91b8b1d10f20d88ac11a3bfce3dd7901e84de931869b6ead3b57b69b28bbef2"
-    sha256 cellar: :any, arm64_sequoia:     "573e187f99d61ace81aca8d426b4161c35b25c4ef66042f6540d142134984910"
-    sha256 cellar: :any, arm64_linux:       "f66aedaa633b55fb05db83e4968481c94a9ef74ec844b31964154ba12dbca2a5"
-    sha256 cellar: :any, x86_64_linux:      "5b59d8e5be5ef55a4f71492d9800abb1515c1c0ccde2b13953c6602d8d35c030"
+    manifest_sha256 "e94c1a147b5653422539b8a1c51714c9d6236ba1e83e220e19395eb4be110c87"
+    sha256 cellar: :any, arm64_golden_gate: "a30c3d9b892eaed326d621bf1035ceab12fc6c0c9c8f17088cbe638cbe748016"
+    sha256 cellar: :any, arm64_tahoe:       "aaa33e97a63733afcf268909ea67db0226c2a995ea394afaba7e5f0e9b5167bb"
+    sha256 cellar: :any, arm64_sequoia:     "e5637636c5660f890f27fb3dde1b3878f2110fc1a50ee9f32e50f3bf16f2502a"
+    sha256 cellar: :any, arm64_linux:       "25e0a84200126854e19a9c0003b4be37f24c4fc22ebdebbad4c038c367c65501"
+    sha256 cellar: :any, x86_64_linux:      "cbcaacddb991305dac925fa8621ced355c667c190c78279be6627fd72c20484c"
   end
 
   depends_on "pkgconf" => :build
