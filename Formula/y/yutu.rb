@@ -12,12 +12,12 @@ class Yutu < Formula
   end
 
   bottle do
-    manifest_sha256 "ed921f44a56bc76ce7a9a17a3821eff7d5b098a5d6241a9971df2899b10e657a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f992925f5f1b861ded6b6f84c0250ed31102ef625ac022a00412082f3d469dad"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f992925f5f1b861ded6b6f84c0250ed31102ef625ac022a00412082f3d469dad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f992925f5f1b861ded6b6f84c0250ed31102ef625ac022a00412082f3d469dad"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ac89c2f3ecd3d4a5b6b8003e7f980c4ff5bf1cca8eca47e2cbc959c943d2374e"
-    sha256 cellar: :any,                 x86_64_linux:      "40d6d7fb0f26dfb7f6fee6f5c7748bc8c691abd7ba7b98cd73bf749521fc735e"
+    manifest_sha256 "55460b2f07f9cb769c1473d64275e07690d2a45dbe9f8f792dfb406c32d99d2c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "535fafe929d24cd26e6ec1fb77d347f128db69086dfb065cd36758efce27b6d1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "535fafe929d24cd26e6ec1fb77d347f128db69086dfb065cd36758efce27b6d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "535fafe929d24cd26e6ec1fb77d347f128db69086dfb065cd36758efce27b6d1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ce02eab960ff434c20951b36af93bcbf062b9cde5971463cd467ab76aff2f259"
+    sha256 cellar: :any,                 x86_64_linux:      "61fb14189b3aa71a2f19add88f377b6a98db40631643b3dcaffc7d4b87a910a9"
   end
 
   depends_on "go" => :build
