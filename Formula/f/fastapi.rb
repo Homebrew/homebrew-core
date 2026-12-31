@@ -3,8 +3,8 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/94/91/a3fd65972b31254ee279dc4c1c42d58444ea38deee46c0a23fc7caf108ef/fastapi-0.170.3.tar.gz"
-  sha256 "cf1487c3dd14e500d41cf15b3ffe0f926f31a167954941ebd3f4406f2a5c22c0"
+  url "https://files.pythonhosted.org/packages/cf/7c/c719560473f2e90e456420b3e971311dcc69e1aad701a8296cceb5fc5542/fastapi-0.170.4.tar.gz"
+  sha256 "76f7a726ad6cfebdf7bee17c546533c9af961db5b24beef91238f221bfdfe5ee"
   license "MIT"
 
   bottle do
@@ -36,8 +36,8 @@ class Fastapi < Formula
   end
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "charset-normalizer" do
@@ -256,8 +256,8 @@ class Fastapi < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/38/03/30a93a44bdb210960b829f15dc72d0d1bfc0622f714836c72cedc5f517ad/typer-0.31.0.tar.gz"
-    sha256 "5ed6a7257c9486c9e0cbb9336550c675588d2c8f10e87283b86ec81f9eb84804"
+    url "https://files.pythonhosted.org/packages/f3/2c/11da05a5406c622bf10b220824d1ed1ab7bb71c354d7db32ecdd30629d61/typer-0.31.1.tar.gz"
+    sha256 "522f4f38e1ce9cc6a64a0b101e8cba74f24b474c31d9c499fcd5949ace805685"
   end
 
   resource "urllib3" do
