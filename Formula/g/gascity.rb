@@ -1,8 +1,8 @@
 class Gascity < Formula
   desc "Orchestration-builder SDK for multi-agent coding workflows"
   homepage "https://github.com/gastownhall/gascity"
-  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "4b7e11de9f238edfa80b1661c5d00b832a87b64417e77ef3a18b3bd3679b933b"
+  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "cc518ecabadf9f3ffbb8c7844d84d7098f2e84ab790e0f3dc1134866b7f27178"
   license "MIT"
   head "https://github.com/gastownhall/gascity.git", branch: "main"
 
