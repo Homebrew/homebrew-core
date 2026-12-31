@@ -26,20 +26,21 @@ class Libb2 < Formula
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
     file "Patches/libtool/configure-big_sur.diff"
+    type :unofficial
   end
 
   deny_network_access!
 
   def install
+    args = %w[
+      --disable-native
+      --disable-silent-rules
+    ]
     # SSE detection is broken on arm64 macos
     # https://github.com/BLAKE2/libb2/issues/36
-    extra_args = []
-    extra_args << "--enable-fat" unless Hardware::CPU.arm?
+    args << "--enable-fat" unless Hardware::CPU.arm?
 
-    system "./configure", "--disable-dependency-tracking",
-                          "--disable-silent-rules",
-                          "--prefix=#{prefix}",
-                          *extra_args
+    system "./configure", *args, *std_configure_args
     system "make", "install"
   end
 
