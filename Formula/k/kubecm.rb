@@ -1,18 +1,18 @@
 class Kubecm < Formula
   desc "KubeConfig Manager"
   homepage "https://kubecm.cloud"
-  url "https://github.com/sunny0826/kubecm/archive/refs/tags/v0.36.4.tar.gz"
-  sha256 "ef7cb618bfbca821b91e58c59f4a6ad1d62726eb3153d0322a7257e5165dcbf0"
+  url "https://github.com/sunny0826/kubecm/archive/refs/tags/v0.36.5.tar.gz"
+  sha256 "6f0c36255bf03011e627661105c1ac59fb94dfbfe99828f5413cf7174ef036d1"
   license "Apache-2.0"
   head "https://github.com/sunny0826/kubecm.git", branch: "master"
 
   bottle do
-    manifest_sha256 "98672809d9f85086c64f43cafbd2e0481763f60e7d3ead61d0eb14403ee84d92"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9788348e4c80db89d365bbb405d7752c3584929e901c5859717c887d84352944"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9788348e4c80db89d365bbb405d7752c3584929e901c5859717c887d84352944"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9788348e4c80db89d365bbb405d7752c3584929e901c5859717c887d84352944"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a2bfc1e4c48531d2c7d705eb43a022407f8a0dfe498be93f0906079b3fb4f4a7"
-    sha256 cellar: :any,                 x86_64_linux:      "717e4df3b17aea8aec8f0107acaf567625f8861ce46db0a5d50aa3ead431b979"
+    manifest_sha256 "d2e20455e6a122e9e37a82331cc47dc5e5ddf2162afb63386c47ed76debf0e98"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2697dfb2882630eaaea6299459c68356076bfe6039add61a2e6522b410e2fa2b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2697dfb2882630eaaea6299459c68356076bfe6039add61a2e6522b410e2fa2b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2697dfb2882630eaaea6299459c68356076bfe6039add61a2e6522b410e2fa2b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "229f81c621c97838b02fa1808604922f994e27c24f4628a6b6e83b27f5749bc0"
+    sha256 cellar: :any,                 x86_64_linux:      "8122672092a7779b3bc5a1af87340327073a8ede4072dbf627a5d2ccb39815a2"
   end
 
   depends_on "go" => :build
