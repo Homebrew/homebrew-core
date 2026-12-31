@@ -1,8 +1,8 @@
 class Dagger < Formula
   desc "Portable devkit for CI/CD pipelines"
   homepage "https://dagger.io"
-  url "https://github.com/dagger/dagger/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "f2f8e98d026cde83928ffd872ee221ef9453043625e392c308649365912fdc8d"
+  url "https://github.com/dagger/dagger/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "7a218a1a239db70169d70ab8cbba74e4c4da5fedab3cb0f9912ffa72c46096b1"
   license "Apache-2.0"
   head "https://github.com/dagger/dagger.git", branch: "main"
 
