@@ -7,8 +7,8 @@ class ZshViMode < Formula
   head "https://github.com/jeffreytse/zsh-vi-mode.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7a33c1b426b4737cf1b5d2882a8167c646bec4c5da46bf2b8abe4e2639d00eae"
-    sha256 cellar: :any_skip_relocation, all: "c58b9f5d2ab325135326316e0ccb5b3f975d4cb1094efcbd569ce1a85ae1e9dd"
+    manifest_sha256 "409e4fa17ac4b5bc45007121e6204070f14bf15b99f7ebd61c379ad13c3863ee"
+    sha256 cellar: :any_skip_relocation, all: "50b99e269de360067e2e4d07f5074e80df5927302c53f3127d9b69c7fd3471f3"
   end
 
   uses_from_macos "zsh"
