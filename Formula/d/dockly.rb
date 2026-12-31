@@ -1,17 +1,17 @@
 class Dockly < Formula
   desc "Immersive terminal interface for managing docker containers and services"
   homepage "https://lirantal.github.io/dockly/"
-  url "https://registry.npmjs.org/dockly/-/dockly-3.24.10.tgz"
-  sha256 "03871edd0d419e819b9ed97409100c64d1f983dc310ff35a9b42324bd58a54eb"
+  url "https://registry.npmjs.org/dockly/-/dockly-3.24.12.tgz"
+  sha256 "898b503e44774f8e617f3b2181476afe426a523bd7f3788862ded96d8cfc22da"
   license "MIT"
 
   bottle do
-    manifest_sha256 "9e94c84c88e31874f1c572aea8ff3cb128bf1c57b68379b9352bc09e63b9dc77"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26b098cbebb80cdf636acd244d89b2d88df4fe5842cfe14c11834511f28f65dd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26b098cbebb80cdf636acd244d89b2d88df4fe5842cfe14c11834511f28f65dd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26b098cbebb80cdf636acd244d89b2d88df4fe5842cfe14c11834511f28f65dd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cfc0980b4cd7470f42daa3d150defc9c7fe81c5969d70815e12f5e4429614ec3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cfc0980b4cd7470f42daa3d150defc9c7fe81c5969d70815e12f5e4429614ec3"
+    manifest_sha256 "03e0dd87e1c08321802f7ed04e66861b45b914ea8b503cd9beaae61e00ceed26"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52293361e5334c66fdd0836654dc05bb478e1e9356c7cb61775062a4fc9efe2a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52293361e5334c66fdd0836654dc05bb478e1e9356c7cb61775062a4fc9efe2a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52293361e5334c66fdd0836654dc05bb478e1e9356c7cb61775062a4fc9efe2a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3ec05420b6948996ee231b3b60f0127f60ae80d20205347a7a9cffb6be883713"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3ec05420b6948996ee231b3b60f0127f60ae80d20205347a7a9cffb6be883713"
   end
 
   depends_on "node"
