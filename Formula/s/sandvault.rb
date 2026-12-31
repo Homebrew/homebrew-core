@@ -1,8 +1,8 @@
 class Sandvault < Formula
   desc "Run AI agents isolated in a sandboxed macOS user account"
   homepage "https://sandvault.codeofhonor.com"
-  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "233005f88f12a5805b3d604bb822e70bac16634143fc310ee0c0a77864ad2da9"
+  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "4909c969ced47395ff3464d5c1b6ff6bff2a78804b6eb489d556fb3d54b3f3da"
   license "Apache-2.0"
 
   bottle do
@@ -34,6 +34,8 @@ class Sandvault < Formula
       system "cargo", "install", *std_cargo_args(path: "sv2/crates/cli")
       system "cargo", "install", *std_cargo_args(root: buildpath/"helper", path: "sv2/crates/helper")
       libexec.install buildpath/"helper/bin/sv2-helper"
+      # git runs sv2 under this name to reach repositories in a sandbox
+      bin.install_symlink "sv2" => "git-remote-sv2"
       (share/"sandvault2").install "sv2/agents", "sv2/browsers"
       generate_completions_from_executable(bin/"sv2", "host", "completions")
     end
@@ -51,8 +53,12 @@ class Sandvault < Formula
       assert_match(/^AGENTS\n.*\bclaude\b/, help)
       assert_match(/^BROWSERS\n.*\bchrome\b/, help)
       assert_match "#compdef sv2", shell_output("#{bin}/sv2 host completions zsh")
+      # git-remote-sv2 answers git's first question without starting a session.
+      assert_equal "connect\n\n",
+        pipe_output("#{bin}/git-remote-sv2 test sv2::default/test", "capabilities\n\n", 0)
     else
       refute_path_exists bin/"sv2"
+      refute_path_exists bin/"git-remote-sv2"
     end
   end
 end
