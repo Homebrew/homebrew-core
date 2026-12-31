@@ -1,8 +1,8 @@
 class JsBeautify < Formula
   desc "JavaScript, CSS and HTML unobfuscator and beautifier"
   homepage "https://beautifier.io"
-  url "https://registry.npmjs.org/js-beautify/-/js-beautify-2.0.3.tgz"
-  sha256 "f687b307188ea030cf65f49cc56b036dd6344eb6fd9592907453d3f1a083ca6b"
+  url "https://registry.npmjs.org/js-beautify/-/js-beautify-2.1.0.tgz"
+  sha256 "e706f0efbdc4eb72e029ced72825151a552627ea4b7e8886ca1723bfd3643905"
   license "MIT"
 
   bottle do
