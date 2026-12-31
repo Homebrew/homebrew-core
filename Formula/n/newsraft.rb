@@ -1,8 +1,8 @@
 class Newsraft < Formula
   desc "Terminal feed reader"
   homepage "https://codeberg.org/newsraft/newsraft"
-  url "https://codeberg.org/newsraft/newsraft/archive/newsraft-0.38.tar.gz"
-  sha256 "60da202448e104687c429a6d7b227ec7d038f7b906001dda594c78847efcc378"
+  url "https://codeberg.org/newsraft/newsraft/archive/newsraft-0.39.tar.gz"
+  sha256 "6ab5b44cb4cce4fd06b5ab4633a49e3d815a4102895a1f15b68d8e8895dcdf5b"
   license "ISC"
 
   bottle do
