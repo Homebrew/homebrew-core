@@ -1,8 +1,8 @@
 class RalphOrchestrator < Formula
   desc "Multi-agent orchestration framework for autonomous AI task completion"
   homepage "https://github.com/mikeyobrien/ralph-orchestrator"
-  url "https://github.com/mikeyobrien/ralph-orchestrator/archive/refs/tags/v2.13.0.tar.gz"
-  sha256 "3604dbf36466c4be86dacefe87cf476281192670787b1ea22fc309f11a64ee60"
+  url "https://github.com/mikeyobrien/ralph-orchestrator/archive/refs/tags/v2.14.1.tar.gz"
+  sha256 "e7081eab46038864e3680186c01456ccc8a0ca89c3412ef295e4237942d288b1"
   license "MIT"
   head "https://github.com/mikeyobrien/ralph-orchestrator.git", branch: "main"
 
