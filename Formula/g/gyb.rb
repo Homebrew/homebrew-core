@@ -3,8 +3,8 @@ class Gyb < Formula
 
   desc "CLI for backing up and restoring Gmail messages"
   homepage "https://github.com/GAM-team/got-your-back/"
-  url "https://github.com/GAM-team/got-your-back/archive/refs/tags/v2.2026.1231.1257.tar.gz"
-  sha256 "9c4c8ae1f8a25bd03ec8c79927c2e4ca19732b088834d8ca3fbb297dc87c9724"
+  url "https://github.com/GAM-team/got-your-back/archive/refs/tags/v2.2026.1231.1456.tar.gz"
+  sha256 "a856a2dad8f83487e968f7a11532cf675fc0e152ead9b946b9b6d0f247f11e25"
   license "Apache-2.0"
   head "https://github.com/GAM-team/got-your-back.git", branch: "main"
 
