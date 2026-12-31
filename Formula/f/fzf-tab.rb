@@ -1,13 +1,13 @@
 class FzfTab < Formula
   desc "Replace zsh completion selection menu with fzf"
   homepage "https://github.com/Aloxaf/fzf-tab"
-  url "https://github.com/Aloxaf/fzf-tab/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "d75ac08c2c8af5a6a0478787b0f11fabbe24951973b7841ae963431e2070ee9a"
+  url "https://github.com/Aloxaf/fzf-tab/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "7dfc3f2f01909424a2a646a6e95dbb3ee8fd4ab2171fcf706cb55c1c55d70453"
   license "MIT"
 
   bottle do
-    manifest_sha256 "f9f3315efd65e4e24355ded9a761d7a276edafab1c76f896f95df1efad497b27"
-    sha256 cellar: :any_skip_relocation, all: "070b819cece9212109f22a5f0c8dc93aedf3e2e5d58378a8d4f945a81a0f99b0"
+    manifest_sha256 "a1d3b8604d576635e28475db3a0bf7651b5c2dcce7074c83e23aaa75728da7a8"
+    sha256 cellar: :any_skip_relocation, all: "ed2a22fe381053aaa12721015f9a4d0a95a9e063fca93a9d6aa6fc411c52d185"
   end
 
   uses_from_macos "zsh"
