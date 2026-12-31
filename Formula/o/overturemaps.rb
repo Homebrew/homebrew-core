@@ -3,10 +3,9 @@ class Overturemaps < Formula
 
   desc "Python tools for interacting with Overture Maps data"
   homepage "https://overturemaps.org"
-  url "https://files.pythonhosted.org/packages/e1/45/79528a598f8937e790b94563db5d5d5d8d94c84a3c7f5c61467badbdbae0/overturemaps-2.2.0.tar.gz"
-  sha256 "c490f1a64d9761286119575d47cdceb847f0d6794d97dbd561f9cdb87ea4826c"
+  url "https://files.pythonhosted.org/packages/0b/fd/d7b534c2facfdbacb996d5312576254445f1b6e9173ce89a65c038ac40da/overturemaps-2.2.1.tar.gz"
+  sha256 "ecc79dc157d3115de1fd890ac778097db087ddc3f21425854fd053c5417f9cc4"
   license "MIT"
-  revision 1
   head "https://github.com/OvertureMaps/overturemaps-py.git", branch: "main"
 
   bottle do
@@ -48,8 +47,8 @@ class Overturemaps < Formula
   end
 
   resource "pyarrow" do
-    url "https://files.pythonhosted.org/packages/bc/5e/9cb2a56d5e293aab4e2fbecc5b0620d93227d66b8d5a63c554c31e1f80fe/pyarrow-26.0.1.tar.gz"
-    sha256 "93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72"
+    url "https://files.pythonhosted.org/packages/11/9a/a023d0eb0160adc7f84df95a81fc262a22dd59e07baaa2aa5e295dfd158b/pyarrow-27.0.0.tar.gz"
+    sha256 "5566bb16fb1806a440641c263b24cbd1c64fcda29f5f0d4ee625aee3201c27e1"
   end
 
   resource "pyfiglet" do
