@@ -3,18 +3,17 @@ class Jinja2Cli < Formula
 
   desc "CLI for the Jinja2 templating language"
   homepage "https://github.com/mattrobenolt/jinja2-cli"
-  url "https://files.pythonhosted.org/packages/91/b3/19afd8cfe9b6664fcc200befbc71a393cbbe343bb76a6acbeff1709d0c83/jinja2_cli-1.0.1.tar.gz"
-  sha256 "cca3e59494558640af52add7b8636cfa82eba72871a21cbbdc0a6f2000a4e5b7"
+  url "https://files.pythonhosted.org/packages/e5/6e/6868b6b41c3d4255e5a782d83757690c9a8707379897270a67ab55ad960a/jinja2_cli-1.1.0.tar.gz"
+  sha256 "07f59525f530f89e1e9c0f6578f6546089837630ccc3fcb0337d9d0ca22e0a48"
   license "BSD-2-Clause"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "a53a035739d3cb0ecd9fc091becbc39740efe4c179692c84020a125e79e35a01"
-    sha256 cellar: :any, arm64_golden_gate: "e3a373d7f7fb80aec73ec26a334e742b179a7fbe5ad4ca5c300ea59168000824"
-    sha256 cellar: :any, arm64_tahoe:       "0e9f93450d68abc7749d8f680a2c30e39c6cbc7f56654626e3927d58ed502848"
-    sha256 cellar: :any, arm64_sequoia:     "04fee8f85a04a7dcaf3e7be7a92d6e5aac69984a5e687e83417afd51217861d5"
-    sha256 cellar: :any, arm64_linux:       "f311cd7eda501eb59b74ffdff9cfaaff5739ffd9ba52c0c5ce6e8583647bd32c"
-    sha256 cellar: :any, x86_64_linux:      "3435220927986ad31d224f97c098c71e4f13dd073c0b4ad40c1e83de4bdfacfd"
+    manifest_sha256 "e8517e404e061b157e7bcd6d77234e32ba09ba630ced55f4dfccf28cd10dfd99"
+    sha256 cellar: :any, arm64_golden_gate: "3418c5c5a86df44d46e03acd21e1ba57c1960d63c9d80f1c4ed2c4fecb739179"
+    sha256 cellar: :any, arm64_tahoe:       "0407687b76ef7fe33098dc23e159062b3dbdc8d06e580c2dcb13b4b523eefdbc"
+    sha256 cellar: :any, arm64_sequoia:     "63e88c7ca56631980cb724c8e3fecbc7730ebb68527a5049e455e6c57063925c"
+    sha256 cellar: :any, arm64_linux:       "4e3da4d9ae5a7101e57680ee7cf59c4bd8844324d4e3ffbbd37b19b59dee5c5a"
+    sha256 cellar: :any, x86_64_linux:      "28554a911aba53a229a75ca1c2f594c3516803cc27c71a60936af082ef157af4"
   end
 
   depends_on "rust" => :build
@@ -34,13 +33,13 @@ class Jinja2Cli < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "xmltodict" do
-    url "https://files.pythonhosted.org/packages/19/70/80f3b7c10d2630aa66414bf23d210386700aa390547278c789afa994fd7e/xmltodict-1.0.4.tar.gz"
-    sha256 "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
+    url "https://files.pythonhosted.org/packages/54/61/b6c2324063fb38759ba39902b4e534ed56aae81f19adc5a8c2cfe41dac86/xmltodict-1.1.1.tar.gz"
+    sha256 "3a039b00d42d599c1d558cfde30e53b803f3cb4328631b56cd2b154f86998445"
   end
 
   allow_network_access! :build
