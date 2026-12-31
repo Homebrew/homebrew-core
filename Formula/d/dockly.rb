@@ -1,8 +1,8 @@
 class Dockly < Formula
   desc "Immersive terminal interface for managing docker containers and services"
   homepage "https://lirantal.github.io/dockly/"
-  url "https://registry.npmjs.org/dockly/-/dockly-3.24.10.tgz"
-  sha256 "03871edd0d419e819b9ed97409100c64d1f983dc310ff35a9b42324bd58a54eb"
+  url "https://registry.npmjs.org/dockly/-/dockly-3.24.12.tgz"
+  sha256 "898b503e44774f8e617f3b2181476afe426a523bd7f3788862ded96d8cfc22da"
   license "MIT"
 
   bottle do
