@@ -1,8 +1,8 @@
 class Yutu < Formula
   desc "CLI, MCP server, and AI agent to automate YouTube workflows"
   homepage "https://yutu.ifor.dev"
-  url "https://github.com/eat-pray-ai/yutu/archive/refs/tags/v0.11.2.tar.gz"
-  sha256 "2c1088514bc5944ad7803a8bdc92734a85c493daddc9e5d4986954e0768de80e"
+  url "https://github.com/eat-pray-ai/yutu/archive/refs/tags/v0.11.3.tar.gz"
+  sha256 "5054b7d882cb48a89aaddc7e796eb5aad07d26c0b99c893114ac90d693694ec5"
   license "Apache-2.0"
   head "https://github.com/eat-pray-ai/yutu.git", branch: "main"
 
@@ -46,6 +46,6 @@ class Yutu < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/yutu version 2>&1")
 
-    assert_match "failed to parse client secret", shell_output("#{bin}/yutu auth 2>&1", 1)
+    assert_match "Error: read client secret: file does not exist", shell_output("#{bin}/yutu auth login 2>&1", 1)
   end
 end
