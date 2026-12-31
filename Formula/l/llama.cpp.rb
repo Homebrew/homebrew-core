@@ -3,8 +3,8 @@ class LlamaCpp < Formula
   homepage "https://llama.app"
   # CMake uses Git to generate version information.
   url "https://github.com/ggml-org/llama.cpp.git",
-      tag:      "v1.2.0",
-      revision: "7b923e60af99239b876f33c192b736623ab573cf"
+      tag:      "v1.3.0",
+      revision: "f1abd29bce8675f9c57a8d970e8a520b37f87b2a"
   license "MIT"
   version_scheme 1
   compatibility_version 2
@@ -55,7 +55,7 @@ class LlamaCpp < Formula
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
-    pkgshare.install "tests/test-sampling.cpp"
+    pkgshare.install "examples/test-cmake/test-cmake.cpp"
   end
 
   test do
@@ -64,13 +64,13 @@ class LlamaCpp < Formula
       project(test LANGUAGES CXX)
       set(CMAKE_CXX_STANDARD 17)
       find_package(llama REQUIRED)
-      add_executable(test-sampling #{pkgshare}/test-sampling.cpp)
-      target_link_libraries(test-sampling PRIVATE llama)
+      add_executable(test-cmake #{pkgshare}/test-cmake.cpp)
+      target_link_libraries(test-cmake PRIVATE llama)
     CMAKE
 
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
-    system "./build/test-sampling"
+    system "./build/test-cmake"
 
     assert_match "Available commands", shell_output("#{bin}/llama 2>&1")
 
