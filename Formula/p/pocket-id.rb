@@ -1,18 +1,18 @@
 class PocketId < Formula
   desc "Open-source identity provider for secure user authentication"
   homepage "https://pocket-id.org"
-  url "https://github.com/pocket-id/pocket-id/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "89463d296a3eb7293b4d3f70259bf7c925fe0bb2b01cdda56eaedaa178f78137"
+  url "https://github.com/pocket-id/pocket-id/archive/refs/tags/v3.6.0.tar.gz"
+  sha256 "3684980cb491dfc4ac1c958b810842989e222a6769bfbe68f859cec9f853a576"
   license "BSD-2-Clause"
   head "https://github.com/pocket-id/pocket-id.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3a6f3930093dbf63da32cb1a2840f6d894a781d6b67eccbe8d2897d588903ccb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "831e7d08afd4fc50375d9162b1aa423326c84c289c6fe75e9e74528df3226ce0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c3aefd6d3e5a8fd5c892f4ca4fc5b7afb53a93489a7326dc38367d63d5757db"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9c088f388a738b8eaba33bd0d00e6d9e7b8fcd6a9f668c81113e183c1bbbf1b7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8cf5e13d44954bf929551758d5a9b1271d04748c4050e020175bd2ccad8fa02a"
-    sha256 cellar: :any,                 x86_64_linux:      "1e73759d22f8fdf343af5752fc783b62eff6496c8f30b65bbc68c58d1ce8318f"
+    manifest_sha256 "30c26ecf072518dad3325c79c3f0a8136ec926bfe5dd72df6012b54a2356ee45"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6523560a7de3fad48d151ffe4ab4335429548e0fb66a6434fc0778220d77af1f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "588ee2cf63d107da457cc7f4b9427bdacf7c022b650e5f09fbd24c8379dcd0cf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6cf72d0b9692fec07d4312ab62949dce4fc5d1cf89b8f689c69c19a42928a2d4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4bd957ad38ee37326d97d0a9942128b93389f35ed3b30b5b5293090d586959b7"
+    sha256 cellar: :any,                 x86_64_linux:      "77657e1f7234ffacd264fbed1c1d94c446f752ad9715b43cd1f5398b9027e797"
   end
 
   depends_on "go" => :build
