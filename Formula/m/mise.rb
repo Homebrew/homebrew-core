@@ -1,8 +1,8 @@
 class Mise < Formula
   desc "Polyglot runtime manager (asdf rust clone)"
   homepage "https://mise.jdx.dev/"
-  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.22.tar.gz"
-  sha256 "db5dc32963eb48505682770ebf8d2acaa1d098a9312d31ac9f34d49b384bbd51"
+  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.23.tar.gz"
+  sha256 "d9ba1c97031d1b2683a898c931d406e040dfebb465ed4c6254d384dcfb769611"
   license "MIT"
   head "https://github.com/jdx/mise.git", branch: "main"
 
@@ -24,8 +24,6 @@ class Mise < Formula
   depends_on "llvm" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  uses_from_macos "bzip2"
 
   on_linux do
     depends_on "openssl@4"
