@@ -26,13 +26,13 @@ class Gstreamer < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "93988509249f5738bec267363ff04baefa24ec330f1043344fb4343b9641be6d"
-    sha256 arm64_golden_gate: "8f58522e2c417debe8daa3b583a424c0a5fd3bb44c013461aa1b29cd2dbdc681"
-    sha256 arm64_tahoe:       "efbe3552b37a63885a777bd886d022572e24dbacaf999a52c2ba57d7486d2b76"
-    sha256 arm64_sequoia:     "ecad726cf3e1c4813d7e3e66c79d8aeddccdee34e7869e8fae12bec0a40101ef"
-    sha256 arm64_linux:       "6d820ac64d0cca75b667097753628e979d44c0c173eff1b929af1fe8d175e013"
-    sha256 x86_64_linux:      "fe77c785b8254d5dc1b21d6c6878559f5fa8cab0d94288b510b5ea108a8d5a2b"
+    rebuild 2
+    manifest_sha256 "774d29e181ea13e103ec8d8df8fa99785c24b04dd52249724363b9da75517c56"
+    sha256 arm64_golden_gate: "519829df12d2444b04bba155dc2f79554a06dc21b8196d6a2378390ba0255f17"
+    sha256 arm64_tahoe:       "fbcf073a7d5a801234297fdf850ebee6520ba5a1b8714ef1e3bc021348516164"
+    sha256 arm64_sequoia:     "892eacaef27e9319d3a20935b804ee8e64220dcce9f27b6ddbdfd85886c26d24"
+    sha256 arm64_linux:       "7d5126d8344874c5d8bb50eb9cbb9c9e70b7c4d0046b6481a156abd79931ee0e"
+    sha256 x86_64_linux:      "08a8dd5357901042838ee206d033802ed1f330f06def7da79c56e86274f9c782"
   end
 
   head do
@@ -136,10 +136,10 @@ class Gstreamer < Formula
     depends_on "freetype"
     depends_on "icu4c@79" # for skia
     depends_on "libdrm"
+    depends_on "libglvnd"
     depends_on "libva"
     depends_on "libxdamage"
     depends_on "libxv"
-    depends_on "mesa"
     depends_on "pulseaudio"
     depends_on "wayland"
     depends_on "zlib-ng-compat"
@@ -250,6 +250,8 @@ class Gstreamer < Formula
     ENV["FORCE_SKIA_BUILD"] = "1" # avoid pre-built `skia`
     ENV["SKIA_GN_COMMAND"] = buildpath/"gn"
     ENV["SKIA_SOURCE_DIR"] = buildpath/"skia"
+    # Make `skia-bindings` use the same SDK as superenv rather than the newer Xcode one
+    ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
     # On macOS, `skia-bindings` crate only allows building `skia` with bundled libraries
     if OS.linux?
       ENV["SKIA_USE_SYSTEM_LIBRARIES"] = "1"
