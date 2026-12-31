@@ -1,8 +1,8 @@
 class Scotch < Formula
   desc "Package for graph partitioning, graph clustering, and sparse matrix ordering"
   homepage "https://gitlab.inria.fr/scotch/scotch"
-  url "https://gitlab.inria.fr/scotch/scotch/-/archive/v7.0.19/scotch-v7.0.19.tar.bz2"
-  sha256 "35bd824e09c5f9dd4a026fd61778331628a3da04aad2f944add356e07873820e"
+  url "https://gitlab.inria.fr/scotch/scotch/-/archive/v7.1.0/scotch-v7.1.0.tar.bz2"
+  sha256 "f07933ce7fdeec7040830b7cd43b9cdef950ab289fa505b2c7d19bd102cbeb4e"
   license "CECILL-C"
   head "https://gitlab.inria.fr/scotch/scotch.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Scotch < Formula
   end
 
   bottle do
-    manifest_sha256 "d3f2c5f5329e9d75a59bb913bbde06cbb4a10b8037cc4b467249149469903758"
-    sha256 cellar: :any, arm64_golden_gate: "a0a62fe5be38359e8f05a9892ede5e63496dadd2219c8ce86a01cf3e4f801bb5"
-    sha256 cellar: :any, arm64_tahoe:       "371c6cd222f13f8358d26470ac66394861dad47fcc419fa7edfa4eca5584f11d"
-    sha256 cellar: :any, arm64_sequoia:     "a91798aa3687f0110e53c821b9abea0311c84ccbd52ef10c460868e0ea2108c4"
-    sha256 cellar: :any, arm64_linux:       "7a148e2db2a7f91ed9c10ab8655a288ed1c6997b183b31dd988d103e3b2185b1"
-    sha256 cellar: :any, x86_64_linux:      "e311c6c8dea60fe0097f288f18fe651f9c5239f0a3ee9a39a0ea2bed5a794f17"
+    manifest_sha256 "e50461da5c26c15ece5cc005ce5f2ea5c17d5e48f107173a5a779fb427abf88e"
+    sha256 cellar: :any, arm64_golden_gate: "420838ef170ec3be4abbc0c81bf8c45ee8e218898348374ba54c6e24797362b2"
+    sha256 cellar: :any, arm64_tahoe:       "5005222097c575fea997e13fddc36b157a30279b9007daa1df244da64ab9c9c6"
+    sha256 cellar: :any, arm64_sequoia:     "ac77e312faf5c9e1a77d3cc1716c122b32dc0af9c0d3cfc8de82390e870097fa"
+    sha256 cellar: :any, arm64_linux:       "851767d2e0f12e7716829278277926b71aae1988a03485994ffca965fa57bd89"
+    sha256 cellar: :any, x86_64_linux:      "2ba9127020a35e0e91d130ede77898c8c92400b48ba116b49b04c1758d01b5d3"
   end
 
   depends_on "bison" => :build
