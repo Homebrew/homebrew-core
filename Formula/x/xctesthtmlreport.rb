@@ -1,8 +1,8 @@
 class Xctesthtmlreport < Formula
   desc "Xcode-like HTML report for Unit and UI Tests"
   homepage "https://github.com/XCTestHTMLReport/XCTestHTMLReport"
-  url "https://github.com/XCTestHTMLReport/XCTestHTMLReport/archive/refs/tags/v4.0.1.tar.gz"
-  sha256 "24cabfdb34107f4fc0a0ea3829129fd297f126fde7697a079e2b95fc427cf25b"
+  url "https://github.com/XCTestHTMLReport/XCTestHTMLReport/archive/refs/tags/v4.1.0.tar.gz"
+  sha256 "b4ac181bb736656c440bfbef092f4809b709310b9e614740fd31067378009cd4"
   license "MIT"
   head "https://github.com/XCTestHTMLReport/XCTestHTMLReport.git", branch: "main"
 
