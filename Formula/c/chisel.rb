@@ -7,11 +7,11 @@ class Chisel < Formula
   head "https://github.com/meta/chisel.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "12f8f900d54f9aa0634ef31d3b7187a175b6564fdfd5010ecfde85069943db47"
-    sha256 cellar: :any, arm64_golden_gate: "e08544b4aeb29c969ff159278ada6409af23b3ae9539d507e2926e08cbe1cf5e"
-    sha256 cellar: :any, arm64_tahoe:       "077677ceec6cb1ffb4894e5db11e46e3668ea3ac438c63662e0de6aa5aeea590"
-    sha256 cellar: :any, arm64_sequoia:     "d4afda45323f2c83fd95744680fd3c925b3a1fa4a6dd003e70daf27610b17e1d"
+    rebuild 2
+    manifest_sha256 "9fcc4f49b6d9f392634b2c6edc60edba80ccae934a3d250b4ec904460eb0f4b9"
+    sha256 cellar: :any, arm64_golden_gate: "93f0c47abd4d8c7c8cce7f4a7e0f91d79d1bbc441350089f5d73002fb7003de9"
+    sha256 cellar: :any, arm64_tahoe:       "fe510b035d336a54f0b758250acac436a339ac82383c244edc9d540c7b061de4"
+    sha256 cellar: :any, arm64_sequoia:     "d38be4b9a657e9fec9156b979a866329ab712fc14926b6527bd73c307afc2f3f"
   end
 
   depends_on xcode: :build
@@ -50,6 +50,8 @@ class Chisel < Formula
   end
 
   test do
+    system "/usr/bin/codesign", "--verify", lib/"Chisel.framework"
+
     ENV["PYTHONPATH"] = Utils.safe_popen_read("/usr/bin/lldb", "--python-path").chomp
     # This *must* be `/usr/bin/python3`. `fbchisellldb.py` does `import lldb`,
     # which will segfault if imported with a Python that does not match `/usr/bin/lldb`.

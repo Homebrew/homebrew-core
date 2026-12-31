@@ -13,12 +13,13 @@ class Lemon < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "fea327d7ec19341db69fa65fdc4749cf1aaa4f7c9795088aa5c37514fc2a9f23"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0661f74c1a47e6e59b6ef1b9d96843cee2df2ab55d164975de9a74e3a4925182"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d6b7ae654b81a50218213283a77b1c76b0c5f59c95dc71d46ce30769536ab8da"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a85e2634ec360c592ea0395957a1cd2ab58a79227bf1444572ad1ccc41b1582b"
-    sha256 cellar: :any,                 arm64_linux:       "11c9f6935bc29834a716d58a2a2235762474edd4efec4f8151e27b9fd921ff99"
-    sha256 cellar: :any,                 x86_64_linux:      "a90dde2ee3c21dd52d8502806d7eb5c79dbec59b75c6ec2b205dfa9c973a6fe5"
+    rebuild 1
+    manifest_sha256 "b34c00ca4622a5f500e290f2286771a897fe3b86158acabdd900a458fb4e173a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "74e906376de49ad9998069aed9b429fa67006816e771be7fea68389c8746469f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d6d07ce41d8812ae5ae72daf801f825c17d05d54c68375e3a41555d42caebab"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dfb9537593dad8c7db102eb8dbae81ee858da62de1e37181449496d7c1f10b3a"
+    sha256 cellar: :any,                 arm64_linux:       "7bd9a57d859850e5fc94fd69e0b0eb93736a5ed26b86b1b2d41f2c9bce28dfc2"
+    sha256 cellar: :any,                 x86_64_linux:      "66c835d86fb13255bb15d50fac9e5366ff4b086ef0375b95d336eb2a348cf9aa"
   end
 
   # Submitted the patch via email to the upstream
@@ -27,14 +28,12 @@ class Lemon < Formula
   deny_network_access!
 
   def install
-    pkgshare.install "tool/lempar.c"
-
-    # patch the parser generator to look for the 'lempar.c' template file where we've installed it
-    inreplace "tool/lemon.c", "lempar.c", "#{pkgshare}/lempar.c"
-
     system ENV.cc, "-o", "lemon", "tool/lemon.c"
-    bin.install "lemon"
 
+    # Lemon searches beside the executable for its default parser template.
+    libexec.install "lemon", "tool/lempar.c"
+    bin.write_exec_script libexec/"lemon"
+    pkgshare.install_symlink libexec/"lempar.c"
     pkgshare.install "test/lemon-test01.y"
     doc.install "doc/lemon.html"
   end
