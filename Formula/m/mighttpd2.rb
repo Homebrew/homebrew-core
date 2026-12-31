@@ -6,12 +6,12 @@ class Mighttpd2 < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "b41a69dcd6859b90c30f351d5ee76f01d565bb555a23ef61c17d326f33b6f80d"
-    sha256 cellar: :any, arm64_golden_gate: "6b0d0e75877ffb3e1465da94b8f9c72541484cc2ab4552b4135a32552383db5b"
-    sha256 cellar: :any, arm64_tahoe:       "b692e19ae6f1885dbee3e5f44309796d7bfbfbfc3f1944db350900ff682f67c4"
-    sha256 cellar: :any, arm64_sequoia:     "9207c53381f154bcb2de9e77aa7e84df98f6cc1f014a003c399b4b6751a32c23"
-    sha256 cellar: :any, arm64_linux:       "fe69e86f4065086ae71df1f877945321c69f0821107346564b561859b8a9279f"
-    sha256 cellar: :any, x86_64_linux:      "1fd699f0de46a38aedf4441e092136e745e41d186331937ea46fe356206e36bc"
+    manifest_sha256 "c5921c7fd0f4977e1ee1a46eba312482f6e198e052d287e1695c4fa7bf7c99e4"
+    sha256 cellar: :any, arm64_golden_gate: "473b1d9c91cdc29de7af5ee77ea99213c79d1d4055785615e53e9479588df46e"
+    sha256 cellar: :any, arm64_tahoe:       "1d1e5f5550d2e5239b2d89085c0903292f476c3a2a598df3924a5d6cd26eab7b"
+    sha256 cellar: :any, arm64_sequoia:     "cf9c6e0aafecacb13924fe126cb6bb085a21a01d10c6c1a039c3d1d5f815bb71"
+    sha256 cellar: :any, arm64_linux:       "8c6c094bff1b41638201e8fbe46cfd410be2847bb4cfde7815bcec9772f640e5"
+    sha256 cellar: :any, x86_64_linux:      "af022289b25a7d94a96e43011cf69d5228180ca85a063b6cf19fc17399b160a8"
   end
 
   depends_on "cabal-install" => :build
