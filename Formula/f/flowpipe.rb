@@ -1,8 +1,8 @@
 class Flowpipe < Formula
   desc "Cloud scripting engine"
   homepage "https://flowpipe.io"
-  url "https://github.com/turbot/flowpipe/archive/refs/tags/v1.2.4.tar.gz"
-  sha256 "7a73d678bcf32c3694ce01916f9154c07f189705338d9194b5e47a2858fa52df"
+  url "https://github.com/turbot/flowpipe/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "dc93f67012416d71be17b39546a4ee95ce961a3ca0aff17b8f1588033897d323"
   license "AGPL-3.0-only"
   head "https://github.com/turbot/flowpipe.git", branch: "develop"
 
