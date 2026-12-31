@@ -3,8 +3,8 @@ class Uhdm < Formula
 
   desc "Universal Hardware Data Model, modeling of the SystemVerilog Object Model"
   homepage "https://github.com/chipsalliance/UHDM"
-  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v2.3.tar.gz"
-  sha256 "bd3087227193df0508cbf3cce14b8de167b82dc469c8c540d723388bb16bd542"
+  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v2.4.tar.gz"
+  sha256 "1533d1911313c3dc171527ce3296d7beabaf48d04b02a77e69d2fb42cf8fbe6b"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/chipsalliance/UHDM.git", branch: "master"
