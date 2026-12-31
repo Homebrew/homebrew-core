@@ -6,8 +6,8 @@ class Json2ts < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3e52fac2f96f84096952636736a2180e5f0540e21f8025e4f777af0f30ef5fc4"
-    sha256 cellar: :any_skip_relocation, all: "968119e0a60b756c8b8d1d0fe2493978e30b71680910c8898d317fa7201e3a0c"
+    manifest_sha256 "2a1f05d97aed2ed317078502b0f4d7a77c8ad7dcdd7b8d82eb77200e4919c846"
+    sha256 cellar: :any_skip_relocation, all: "83fa52887cb4c2277e50b4b27b6adfece25bc3b506d7961cb6942aa564c60dd8"
   end
 
   depends_on "node"
