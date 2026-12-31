@@ -43,14 +43,6 @@ class Podofo < Formula
 
   uses_from_macos "libxml2"
 
-  on_ventura :or_older do
-    depends_on "llvm"
-
-    fails_with :clang do
-      cause "error: 'to_chars' is unavailable: introduced in macOS 13.3"
-    end
-  end
-
   on_linux do
     depends_on "zlib-ng-compat"
   end
@@ -58,14 +50,6 @@ class Podofo < Formula
   deny_network_access!
 
   def install
-    if OS.mac? && MacOS.version <= :ventura
-      # When using Homebrew's superenv shims, we need to use HOMEBREW_LIBRARY_PATHS
-      # rather than LDFLAGS for libc++ in order to correctly link to LLVM's libc++.
-      ENV.prepend_path "HOMEBREW_LIBRARY_PATHS", formula_opt_lib("llvm")/"c++"
-      # Workaround for error: call to 'from_chars' is ambiguous
-      inreplace "src/podofo/private/charconv_compat.h", "#define WANT_FROM_CHARS", ""
-    end
-
     args = %W[
       -DCMAKE_INSTALL_NAME_DIR=#{opt_lib}
       -DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON
