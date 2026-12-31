@@ -1,8 +1,8 @@
 class FzfTab < Formula
   desc "Replace zsh completion selection menu with fzf"
   homepage "https://github.com/Aloxaf/fzf-tab"
-  url "https://github.com/Aloxaf/fzf-tab/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "d75ac08c2c8af5a6a0478787b0f11fabbe24951973b7841ae963431e2070ee9a"
+  url "https://github.com/Aloxaf/fzf-tab/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "7dfc3f2f01909424a2a646a6e95dbb3ee8fd4ab2171fcf706cb55c1c55d70453"
   license "MIT"
 
   bottle do
