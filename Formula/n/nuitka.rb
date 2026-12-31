@@ -3,8 +3,8 @@ class Nuitka < Formula
 
   desc "Python compiler written in Python"
   homepage "https://nuitka.net"
-  url "https://files.pythonhosted.org/packages/f2/00/b1b9661c006976e88b393032a6b6e8a21ec564222eefb7cf8b875fc63c28/nuitka-4.4.4.tar.gz"
-  sha256 "9bd3f93943d96f2688a25a23879560c4aa0b95c9c4b8033f88f718669273c4e5"
+  url "https://files.pythonhosted.org/packages/fc/62/5798949a1cc29496153db5e978233684dd92423420006fb4cd2c2da9f492/nuitka-4.5.tar.gz"
+  sha256 "b4c5c72fb3ab225d206882e8eb4daebe851e301a95b0d0762a8e0b39959e9c1e"
   license "AGPL-3.0-only"
   head "https://github.com/Nuitka/Nuitka.git", branch: "develop"
 
