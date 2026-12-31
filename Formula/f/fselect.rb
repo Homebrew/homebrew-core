@@ -20,8 +20,6 @@ class Fselect < Formula
   depends_on "rust" => :build
   depends_on "libgit2"
 
-  uses_from_macos "bzip2"
-
   # Support libgit2 2.0
   patch do
     url "https://github.com/jhspetersson/fselect/commit/b3f7834deb61eec92a811a9ff73646097df467d9.patch?full_index=1"
