@@ -1,8 +1,8 @@
 class Qo < Formula
   desc "Interactive minimalist TUI to query JSON, CSV, and TSV using SQL"
   homepage "https://github.com/kiki-ki/go-qo"
-  url "https://github.com/kiki-ki/go-qo/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "6045bb0b800cadb4c3a10f46a3dc8c5581a5a5dc69b3638699d3b3ad0e7f6c70"
+  url "https://github.com/kiki-ki/go-qo/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "e458f5619a627bc31f18ce2c20c23796b619f236c0ff9d933c4d804297ebe3dc"
   license "MIT"
 
   bottle do
