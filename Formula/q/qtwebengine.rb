@@ -88,6 +88,7 @@ class Qtwebengine < Formula
     depends_on "jpeg-turbo"
     depends_on "libdrm"
     depends_on "libevent"
+    depends_on "libglvnd"
     depends_on "libtiff"
     depends_on "libx11"
     depends_on "libxcb"
