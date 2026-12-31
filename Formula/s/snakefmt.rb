@@ -3,8 +3,8 @@ class Snakefmt < Formula
 
   desc "Snakemake code formatter"
   homepage "https://github.com/snakemake/snakefmt/"
-  url "https://files.pythonhosted.org/packages/21/a1/2cc3d786de034da1070cfdb38e80ef0d408119796185c264a88fab8bd0ac/snakefmt-2.1.2.tar.gz"
-  sha256 "aecc7261f03ef765f212d70c16a3568efed251f72373dd693fd31528e5178f47"
+  url "https://files.pythonhosted.org/packages/a1/90/471ec7ad47e1b1bb5ee73c52f8cdd92ad12a8cc62f211f9213e2d3ff0744/snakefmt-2.1.3.tar.gz"
+  sha256 "60781855d652e09eb0fa17c7ef56cc60702f130f9f2b5ffe0824cbf31542fa81"
   license "MIT"
   head "https://github.com/snakemake/snakefmt.git", branch: "master"
 
