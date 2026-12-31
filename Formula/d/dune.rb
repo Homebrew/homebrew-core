@@ -1,8 +1,8 @@
 class Dune < Formula
   desc "Composable build system for OCaml"
   homepage "https://dune.build/"
-  url "https://github.com/ocaml/dune/releases/download/3.25.0/dune-3.25.0.tbz"
-  sha256 "1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b"
+  url "https://github.com/ocaml/dune/releases/download/3.26.0/dune-3.26.0.tbz"
+  sha256 "f842dbd9df5378f4b901de4ee9893a1d293eac32f06d1c674f90808ef990cd69"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ocaml/dune.git", branch: "main"
