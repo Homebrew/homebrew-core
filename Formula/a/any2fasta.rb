@@ -1,8 +1,8 @@
 class Any2fasta < Formula
   desc "Convert various sequence formats to FASTA"
   homepage "https://github.com/tseemann/any2fasta"
-  url "https://github.com/tseemann/any2fasta/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "e696f36e6c74ec55a3ef38ac7a7513c436f76548b62548b81145ef4722d1b725"
+  url "https://github.com/tseemann/any2fasta/archive/refs/tags/v1.0.7.tar.gz"
+  sha256 "13d96aa1a3096048d2bce5b10a95d7c14a67aac01490bfb49b9eaf1d7bc32901"
   license "GPL-3.0-only"
   compatibility_version 1
 
