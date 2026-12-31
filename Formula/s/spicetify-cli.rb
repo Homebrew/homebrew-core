@@ -1,8 +1,8 @@
 class SpicetifyCli < Formula
   desc "Command-line tool to customize Spotify client"
   homepage "https://spicetify.app/"
-  url "https://github.com/spicetify/cli/archive/refs/tags/v2.46.7/v2.46.7.tar.gz"
-  sha256 "b6609b1f62cd2ee6bd8a6c4512d010f9ef041a219ae615cfa1d2c0904bb74729"
+  url "https://github.com/spicetify/cli/archive/refs/tags/v2.47.0/v2.47.0.tar.gz"
+  sha256 "35863369febfcf8bde5f880fecd5c58e8ccb42e9466206e11e25bc65059f3d40"
   license "LGPL-2.1-only"
   head "https://github.com/spicetify/cli.git", branch: "main"
 
