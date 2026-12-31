@@ -1,18 +1,18 @@
 class SingBox < Formula
   desc "Universal proxy platform"
   homepage "https://sing-box.sagernet.org"
-  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.12.tar.gz"
-  sha256 "ea288734cd179247ddf340053c51f67b3cab3fec9ef0cd5cc7a4ab16d81f2c12"
+  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.13.tar.gz"
+  sha256 "d41e966e1ecad40539ce64df99e86f29e93dd15c09d95b491a805750ccbb4ce6"
   license "GPL-3.0-or-later"
   head "https://github.com/SagerNet/sing-box.git", branch: "testing"
 
   bottle do
-    manifest_sha256 "202c465ff38d67ddf1851869a18f6622d38e0c3769d8b8ed2390fb5cd4f6d040"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b37ba8246429cc6e1e49d79aec95d4437a25b9f50a426fc9750f4137df0b08b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "55f286e20393db91e0721d0defc6be5492efa27c4b9dc199894c614a1492da6a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c28d51a3bd72c62fc8c5523071f949aa94bb38b3b73f046dc09473a372a7898e"
-    sha256 cellar: :any,                 arm64_linux:       "578fc51785ae9684b596b809b89bb91d533efbc42da61877ac0bdd68de9ca191"
-    sha256 cellar: :any,                 x86_64_linux:      "fca2def9743e03297dbdfaffa2693935e517cda72063d15d4097cae7c76c5f67"
+    manifest_sha256 "a19304f7dd8e23f4feb7b6d605c25baec789daa9151a8b4bc83c18652b90ca13"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "516295f0763a856affb76cb6eec07f4585e7b36aa0bf7b3d94a2d6b8b2af7940"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e98cb66f5116033744539ba9b7a4fdec51e5cf9784861ef7e6bc82a27bcffcf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1aa219f32cc30c624452b5894e4f0f5971b6e7abebbd4f81eb5032f639edd7ca"
+    sha256 cellar: :any,                 arm64_linux:       "5f1cda9ef81f4db00a5398636549468010f6dcebaea264e1b31e198511170f5d"
+    sha256 cellar: :any,                 x86_64_linux:      "e47cd0283b04192cb2edd761fd694482b99ead710bc063cd910d7ddf7e50e25d"
   end
 
   # TODO: unpin go@1.26 when sing-box supports go 1.27
