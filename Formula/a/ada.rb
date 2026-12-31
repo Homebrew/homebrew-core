@@ -1,5 +1,5 @@
 class Ada < Formula
-  desc "Headless coding agent for editors, shells and CI"
+  desc "Headless agent for terminals, editors and CI"
   homepage "https://ada.agi.li/"
   url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.3.3.tar.gz"
   sha256 "4057c2ae3c8d3492af05addcf0c3a3396e9ef5805ff1fc28c5ca6f16d8acfd19"
