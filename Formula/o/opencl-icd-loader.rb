@@ -27,25 +27,24 @@ class OpenclIcdLoader < Formula
 
   def install
     inreplace "loader/icd_platform.h", "\"/etc/", "\"#{etc}/"
+
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
+
     pkgshare.install "test/loader_test"
     (pkgshare/"loader_test").install "test/inc/platform", "test/log/icd_test_log.c"
+    (etc/"OpenCL/vendors").mkpath # record in binary_relocation_files
   end
 
   def caveats
-    s = "The default vendors directory is #{etc}/OpenCL/vendors\n"
-    on_linux do
-      s += <<~EOS
-        No OpenCL implementation is pre-installed, so all dependents will require either
-        installing a compatible formula or creating an ".icd" file mapping to an externally
-        installed implementation. Any ".icd" files copied or symlinked into
-        `#{etc}/OpenCL/vendors` will automatically be detected by `opencl-icd-loader`.
-        A portable OpenCL implementation is available via the `pocl` formula.
-      EOS
-    end
-    s
+    <<~EOS
+      The default vendors directory is #{etc}/OpenCL/vendors
+
+      No OpenCL ICD is provided by this formula, so usage will require either
+      installing a compatible formula (e.g. `pocl`, `mesa`) or creating an ".icd"
+      file in the vendor directory for an externally installed implementation.
+    EOS
   end
 
   test do
