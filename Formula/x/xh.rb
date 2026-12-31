@@ -1,8 +1,8 @@
 class Xh < Formula
   desc "Friendly and fast tool for sending HTTP requests"
   homepage "https://github.com/ducaale/xh"
-  url "https://github.com/ducaale/xh/archive/refs/tags/v0.26.3.tar.gz"
-  sha256 "8c54c7e8e878600d1a322151e0158c4fa6e6793283a45e355d0c1f87ca6d5640"
+  url "https://github.com/ducaale/xh/archive/refs/tags/v0.26.4.tar.gz"
+  sha256 "b4c19f8d4928161da8a04bd9036e1531b2f1193759058370c481192598bdf4be"
   license "MIT"
   head "https://github.com/ducaale/xh.git", branch: "master"
 
