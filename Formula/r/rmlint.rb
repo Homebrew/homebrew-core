@@ -6,12 +6,13 @@ class Rmlint < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "2c594b1271ec8c1824c16ec563988747809a2290edc17830862e92c5344b93e2"
-    sha256 cellar: :any, arm64_golden_gate: "331ef960fb7ed5264bd9d46e6fe842e55954fcb3041070dcb66d26fa8a901a55"
-    sha256 cellar: :any, arm64_tahoe:       "07f50ddbf1af0b241e62ec1e6c30015d1c795dcb57ea611f6fe7dbe1169e8112"
-    sha256 cellar: :any, arm64_sequoia:     "db7662a9bb848c8d6d188fc2ef83f542647d26e35f77d942798303638b548b12"
-    sha256 cellar: :any, arm64_linux:       "d0870c56ae57abb9f574ff7d1942bebfd496b8e50c0f742dfe152dde92f0162c"
-    sha256 cellar: :any, x86_64_linux:      "1b168c4c73c3ee1ce1f35494e8f8d8f7d47f36a35c8b65959f2d77a4162cbf79"
+    rebuild 1
+    manifest_sha256 "44806284b16e19449ef3b81e756f3e40063b80e3685ffcdaaba89776873ff12e"
+    sha256 cellar: :any, arm64_golden_gate: "a05053ad84a91fca2c1c314f5e63c31b823bf37fb0731c46aa3054770f4e6d73"
+    sha256 cellar: :any, arm64_tahoe:       "2b29f2fbb6e94fa34bfcf65c8df78b4b54e190737aebf40187ed4265606e7658"
+    sha256 cellar: :any, arm64_sequoia:     "9244f6b4b4de8f44f04bafff8b560f172cdd609f49aa8c7ac813c6d8b9433402"
+    sha256 cellar: :any, arm64_linux:       "8c30e145ce25aba8af75a235c83ea496166e3f1e1a4291905adfd88bf707be64"
+    sha256 cellar: :any, x86_64_linux:      "3ad9a87298b557f7ec901cddbe6af326b661d4607de8977c748a81f852753392"
   end
 
   depends_on "gettext" => :build
@@ -27,7 +28,7 @@ class Rmlint < Formula
 
   on_linux do
     depends_on "elfutils"
-    depends_on "util-linux" # for libblkid
+    depends_on "libblkid"
   end
 
   deny_network_access!
