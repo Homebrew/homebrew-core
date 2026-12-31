@@ -3,17 +3,17 @@ class Gersemi < Formula
 
   desc "Formatter to make your CMake code the real treasure"
   homepage "https://github.com/BlankSpruce/gersemi"
-  url "https://files.pythonhosted.org/packages/53/a9/da700bc5f9c3fe01c7d10f259642295f79bf208f35fd66f068c30fe38abf/gersemi-0.30.2.tar.gz"
-  sha256 "37a58f677e2dbade11fb8a3bea9c78f30e930b28db03ff93702caed2ded3cb21"
+  url "https://files.pythonhosted.org/packages/75/63/e82f9cfdb3c00f78b05cc8b0f3f12e36a2ec0f01e23d4fa0c42b2ec7a91f/gersemi-0.30.3.tar.gz"
+  sha256 "46a08c9042bc330eba52bb2caa2696ea62e60df2f44afa503bfa04898e9ad94d"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "efecb6fd94246889e20c61b80859075f3a8a469b6ff660704e2fa4ebec74bec8"
-    sha256 cellar: :any, arm64_golden_gate: "08555c18d41d7bfab0143ea6a76aa0b7865acd3ba7609503eed1ae46c85150e5"
-    sha256 cellar: :any, arm64_tahoe:       "565330815289116f839ffd67bb231edba3fdf552de18ff78b77095b770494694"
-    sha256 cellar: :any, arm64_sequoia:     "23dd673a5f73c27a5d070fa78852d7c64a826e651aa1811743c3c4b75658bde8"
-    sha256 cellar: :any, arm64_linux:       "dc4e8157314b2a5fda495c3c1e16332527a589391dacd6f2511a2a10774589a6"
-    sha256 cellar: :any, x86_64_linux:      "0149f2d33f8a56a46d937c1566979358baae5a05eaae36c72ffcc0fc32ebe8c6"
+    manifest_sha256 "6a72b4671624b41a37fc4bffb5a0844a0073301dd264df73b6ef5a79455e8e3a"
+    sha256 cellar: :any, arm64_golden_gate: "7ddd40b60e32996b787cd88c3008521d2194d513ea1982e6e909ed49558cdd33"
+    sha256 cellar: :any, arm64_tahoe:       "088eb41dc8fe9dcb6f171812e85686824071e5b2550166becd474b1c09926295"
+    sha256 cellar: :any, arm64_sequoia:     "7cb1bf343e8d9a737538c7d3b36f7d397445f0faa8e77d208314d550741f6f4a"
+    sha256 cellar: :any, arm64_linux:       "b9ed7468f838ae4f41ad3160d81216029fa6e42dc765d406f2a4b9bf46ff5228"
+    sha256 cellar: :any, x86_64_linux:      "d721d1673a51aa6dba914562c0d77dbd1919d1ff435de458d741929bf5c6c60b"
   end
 
   depends_on "rust" => :build
