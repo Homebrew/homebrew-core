@@ -1,8 +1,8 @@
 class Scw < Formula
   desc "Command-line Interface for Scaleway"
   homepage "https://www.scaleway.com/en/cli/"
-  url "https://github.com/scaleway/scaleway-cli/archive/refs/tags/v2.69.0.tar.gz"
-  sha256 "d20cc210488603147f7b1c1f5aec79e6ae56ef7533df88330d774f249c995f34"
+  url "https://github.com/scaleway/scaleway-cli/archive/refs/tags/v2.70.0.tar.gz"
+  sha256 "d9b8b0925a0018fd1ef1f377d3a2641d2216150bdc5ac02adf1dd2cfdb783569"
   license "Apache-2.0"
 
   livecheck do
