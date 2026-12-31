@@ -6,8 +6,8 @@ class Cdk8s < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8cc544f8cd441af916df427f48fa45f3e0040485436969b0f64d8e5857f7a57e"
-    sha256 cellar: :any_skip_relocation, all: "d69af04dd25c5da279e57fd4411a1593eea65dfd52114cac8bdb39d9a51ff8ae"
+    manifest_sha256 "d35c64d8f68852f16ca7d2be815b79b3b40ed22ecb57456a48440449913430ad"
+    sha256 cellar: :any_skip_relocation, all: "8983b166ef389f0743b60a068896e365961b70cd4b6c5057d16621f05c9665eb"
   end
 
   depends_on "node"
