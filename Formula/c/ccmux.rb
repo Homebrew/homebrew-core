@@ -1,8 +1,8 @@
 class Ccmux < Formula
   desc "Run all your AI coding agents in tmux"
   homepage "https://github.com/epilande/ccmux"
-  url "https://github.com/epilande/ccmux/archive/refs/tags/v1.4.8.tar.gz"
-  sha256 "70735ea6561415e1c10fc3fa190d7f9860904d8d690a04447e02d7ff0c00c687"
+  url "https://github.com/epilande/ccmux/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "67a477286a7c4260cb7328d96c166c42d1f77ae73a7112258cca28663325bae0"
   license "MIT"
 
   bottle do
