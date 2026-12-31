@@ -24,12 +24,9 @@ class Vapoursynth < Formula
   depends_on "python@3.15"
   depends_on "zimg"
 
-  # std::to_chars requires at least MACOSX_DEPLOYMENT_TARGET=13.3
-  # so it is possible to avoid LLVM dependency on Ventura but the
-  # bottle would have issues if system was on macOS 13.2 or older.
-  on_ventura :or_older do
-    depends_on "llvm"
-    fails_with :clang
+  on_macos do
+    # std::to_chars requires macOS >= 13.3
+    depends_on macos: :ventura
   end
 
   on_linux do
@@ -51,7 +48,7 @@ class Vapoursynth < Formula
 
   def install
     ENV.runtime_cpu_detection
-    ENV.prepend "LDFLAGS", "-L#{formula_opt_lib("llvm")}/c++" if OS.mac? && MacOS.version <= :ventura
+    ENV["MACOSX_DEPLOYMENT_TARGET"] = "13.3" if OS.mac? && MacOS.version == :ventura
 
     resource("glslang").stage("subprojects/glslang")
     cp_r Dir["subprojects/packagefiles/glslang/*"], "subprojects/glslang"
