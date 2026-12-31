@@ -1,8 +1,8 @@
 class Riff < Formula
   desc "Diff filter highlighting which line parts have changed"
   homepage "https://github.com/walles/riff"
-  url "https://github.com/walles/riff/archive/refs/tags/3.7.0.tar.gz"
-  sha256 "996d3037788c971fde859720557a04b6910e68b887e058df037a868fddad726b"
+  url "https://github.com/walles/riff/archive/refs/tags/3.7.1.tar.gz"
+  sha256 "9e3ed3eb02d39d677ed5e5871ce3dc3ba865f2f961dba532d8cfbe9862c9bf60"
   license "MIT"
 
   bottle do
