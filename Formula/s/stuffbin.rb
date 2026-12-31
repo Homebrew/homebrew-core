@@ -1,8 +1,8 @@
 class Stuffbin < Formula
   desc "Compress and embed static files and assets into Go binaries"
   homepage "https://github.com/knadh/stuffbin"
-  url "https://github.com/knadh/stuffbin/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "10de8bdec2997299beaff857cd5a4c74b3951c9e4dab97b68f7b97af8d564ac3"
+  url "https://github.com/knadh/stuffbin/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "2b38ef2b57f9bc1d4ea8fb0c1dc32da1cb941147dd33d8bfea3d9e1f78a071a8"
   license "MIT"
   head "https://github.com/knadh/stuffbin.git", branch: "master"
 
