@@ -73,8 +73,7 @@ class Libglvnd < Formula
     (share/"glvnd").install_symlink HOMEBREW_PREFIX/"share/glvnd/egl_vendor.d"
 
     # Workaround to allow brew to record binary_relocation_files as directory needs to exist
-    (prefix/"etc/glvnd/egl_vendor.d").mkpath
-    touch prefix/"etc/glvnd/egl_vendor.d/.keepme"
+    (etc/"glvnd/egl_vendor.d").mkpath
   end
 
   def caveats
