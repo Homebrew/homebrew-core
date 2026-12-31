@@ -8,13 +8,12 @@ class Abi3audit < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7914e2cc02457cd6f9f0cabb70c03cb1a9d786a849164865b1da253920ae5015"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7696e30c03be5fb8ce445ab25e823fe6e2bec1692d7addebab505b89060bfe69"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7696e30c03be5fb8ce445ab25e823fe6e2bec1692d7addebab505b89060bfe69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7696e30c03be5fb8ce445ab25e823fe6e2bec1692d7addebab505b89060bfe69"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "685aca2a84f158cb28563f6c845ee1d671b44c70f88ddfcebaf91e46eb647056"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "685aca2a84f158cb28563f6c845ee1d671b44c70f88ddfcebaf91e46eb647056"
+    manifest_sha256 "2ab5a208ea528ea34e50f431def6a4b05887cde0bfc40fc7ad8d0879d0fedf08"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d69848c8e9921fd9a7559bf5ed449268c4d3931b411988ed8e8b01e29ef99e3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d69848c8e9921fd9a7559bf5ed449268c4d3931b411988ed8e8b01e29ef99e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8d69848c8e9921fd9a7559bf5ed449268c4d3931b411988ed8e8b01e29ef99e3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0ec66d7261a6448d07a5d8c2f6d63f78b9ad39595861440a2723998e4c5c0b23"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0ec66d7261a6448d07a5d8c2f6d63f78b9ad39595861440a2723998e4c5c0b23"
   end
 
   depends_on "cmake" => :build
