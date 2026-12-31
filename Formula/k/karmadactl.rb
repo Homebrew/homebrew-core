@@ -1,8 +1,8 @@
 class Karmadactl < Formula
   desc "CLI for Karmada control plane"
   homepage "https://karmada.io/"
-  url "https://github.com/karmada-io/karmada/archive/refs/tags/v1.19.3.tar.gz"
-  sha256 "24c82d531bd58e303b2bf2d79e49e390c50ebd4e3c7bea0964b7567e8acd96f0"
+  url "https://github.com/karmada-io/karmada/archive/refs/tags/v1.20.0.tar.gz"
+  sha256 "1f4f52198972b89073c4e8d21678afb35b74fe49c28e185f6690e4c61351a99f"
   license "Apache-2.0"
   head "https://github.com/karmada-io/karmada.git", branch: "master"
 
