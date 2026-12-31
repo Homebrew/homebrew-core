@@ -1,8 +1,8 @@
 class Scotch < Formula
   desc "Package for graph partitioning, graph clustering, and sparse matrix ordering"
   homepage "https://gitlab.inria.fr/scotch/scotch"
-  url "https://gitlab.inria.fr/scotch/scotch/-/archive/v7.0.19/scotch-v7.0.19.tar.bz2"
-  sha256 "35bd824e09c5f9dd4a026fd61778331628a3da04aad2f944add356e07873820e"
+  url "https://gitlab.inria.fr/scotch/scotch/-/archive/v7.1.0/scotch-v7.1.0.tar.bz2"
+  sha256 "f07933ce7fdeec7040830b7cd43b9cdef950ab289fa505b2c7d19bd102cbeb4e"
   license "CECILL-C"
   head "https://gitlab.inria.fr/scotch/scotch.git", branch: "master"
 
