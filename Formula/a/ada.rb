@@ -1,8 +1,8 @@
 class Ada < Formula
   desc "Headless agent for terminals, editors and CI"
   homepage "https://ada.agi.li/"
-  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.3.3.tar.gz"
-  sha256 "4057c2ae3c8d3492af05addcf0c3a3396e9ef5805ff1fc28c5ca6f16d8acfd19"
+  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.3.4.tar.gz"
+  sha256 "4bac5318661e94dc6ea2eb0c92cf11001d26dd61e46c31828edca569101e8944"
   license "MIT"
   head "https://github.com/miantiao-me/ada.git", branch: "main"
 
