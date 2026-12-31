@@ -7,12 +7,12 @@ class TronbytServer < Formula
   head "https://github.com/tronbyt/server.git", branch: "main"
 
   bottle do
-    manifest_sha256 "027cbd0af9d676adc941ad7035ea11795e13751827911bc71d709e5a19f6c527"
-    sha256 cellar: :any, arm64_golden_gate: "92c5189018cf28cab29f942dd7cd8bfaa53ea6d8d0ab6f25a28d1dab6c98ba66"
-    sha256 cellar: :any, arm64_tahoe:       "f20b438dadfd61ebb853356ce29d9826aba05ab4ed340368534683f442b1e192"
-    sha256 cellar: :any, arm64_sequoia:     "ae43383af64f60372a0dc2b4f296e1d3cb039f7a1f291a09d8576389eeeb6952"
-    sha256 cellar: :any, arm64_linux:       "14aa41fc851cd0678803546840a9c50fb67af97826303c57c0287edd2195368f"
-    sha256 cellar: :any, x86_64_linux:      "827f0f991f388b7ba997623dfa4172e534785c587e60bcabe0331c299516a627"
+    manifest_sha256 "6f050697373802ecb15a06ade393495fa9220f90ee244e665646ca823f801b09"
+    sha256 cellar: :any, arm64_golden_gate: "16ffacdddaa0f437b80daa2b10f496663f5ab528fde64dcd458eba8097ec6003"
+    sha256 cellar: :any, arm64_tahoe:       "a074a730e8a5a8b1c0f092cf65129fab3c5547f6057bfee70012d955f7dfc3b1"
+    sha256 cellar: :any, arm64_sequoia:     "7924c8d61352a02e80a589bfd2f826e4dc9a6379eb3017a0d52fd70deb2951f9"
+    sha256 cellar: :any, arm64_linux:       "49ad6f8143a03e60df35fb04b5b8b60bf6ed5dc507cdb7f59e0bcb5dd318c76f"
+    sha256 cellar: :any, x86_64_linux:      "4eaf637c43f087e35df138dacd80029c587c042bbc4599bed43cb466e9828e12"
   end
 
   depends_on "go" => :build
