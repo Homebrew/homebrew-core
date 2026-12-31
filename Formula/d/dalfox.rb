@@ -1,18 +1,18 @@
 class Dalfox < Formula
   desc "XSS scanner and utility focused on automation"
   homepage "https://dalfox.hahwul.com"
-  url "https://github.com/hahwul/dalfox/archive/refs/tags/v3.4.0.tar.gz"
-  sha256 "52403695812c933e4f266e18fe41a76ff587ad8d432a5d893abbd8d8242d8fcd"
+  url "https://github.com/hahwul/dalfox/archive/refs/tags/v3.4.1.tar.gz"
+  sha256 "435e734e40ddff5d853b8633eb07d8ebc30eabb7d577e3501cb63eb510f9b28d"
   license "MIT"
   head "https://github.com/hahwul/dalfox.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b19a7ca89ee8bbfaebf5831eefae161ccb9a17c7b07dc29fe44ab8c7f620b015"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5845f538a60c48c5ff45c5e414cda832add3faec56da408445b1556c57a53546"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e6dfa4ad2d88bc201fb43adfa899c1fd451f568cef2dc5019be8d176d84f14ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f5235ee374bac00cad1d1aaa8f054e2e2aa357fdad3901166049202a043cdec7"
-    sha256 cellar: :any,                 arm64_linux:       "25c83e82f0dea411abaa449650d4d1ce3890c5d4bdab14b23d10b7c4f2d035b7"
-    sha256 cellar: :any,                 x86_64_linux:      "aa5f659ead14a403694b49ed362a8f7060a24e1982af81bd134c665c53481090"
+    manifest_sha256 "c83331b81018852c175816c1789476b4226fd2816b70108e43c28a6b5ab622ec"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "469e284737cec7c7140c801ea05e98651cf73b430adce1ff17962a078e21bf84"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cba4976747e27d7c111ddd169d72e5ccaf360ca9cd5568d799ed38071a95508e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a397c578c26978147887a9a558b23642283f11ab9fdfbf72842514f922c7cda7"
+    sha256 cellar: :any,                 arm64_linux:       "9ea62ce864c9f0c32c319392b9580bc7336b9bc74413b8c9ff146c3de18edaed"
+    sha256 cellar: :any,                 x86_64_linux:      "3073f085c3771e542392b47d07f7881d1eab8ac59e809e9800083aec8ba18492"
   end
 
   depends_on "rust" => :build
