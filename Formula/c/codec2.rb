@@ -2,8 +2,8 @@ class Codec2 < Formula
   desc "Open source speech codec"
   homepage "https://github.com/drowe67/codec2"
   # Linked from https://freedv.org/
-  url "https://github.com/drowe67/codec2/archive/refs/tags/1.3.0.tar.gz"
-  sha256 "dce41072b0ae047c2037bdbeb5237e9ca7a7ac2738723a20f8f872f052123ff5"
+  url "https://github.com/drowe67/codec2/archive/refs/tags/2.0.0.tar.gz"
+  sha256 "c2e7d9904bb1be4916ca551b61da615fc20c326116749e219962829c16e31c70"
   license "LGPL-2.1-only"
 
   livecheck do
