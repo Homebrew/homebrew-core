@@ -1,18 +1,14 @@
 class Tmuxinator < Formula
   desc "Manage complex tmux sessions easily"
   homepage "https://github.com/tmuxinator/tmuxinator"
-  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "86d0e8f9362c462bc28963a7598a7a2806eb827822c1637e02c953064ff5cf88"
+  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.6.0.tar.gz"
+  sha256 "3718bab230ce1b69077f75357043d9ac5c7391c2b630dfad00899481b4f5281d"
   license "MIT"
   head "https://github.com/tmuxinator/tmuxinator.git", branch: "master"
 
   bottle do
-    manifest_sha256 "15f748fdfee1729d47786e2a53755175c4c6ee9b02f1b4da8dd371faceeeba40"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b85374ea83ab3d7108add8b66c861eadb2ca98ae2bf997e8ef0d2a7f12a12ec4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b85374ea83ab3d7108add8b66c861eadb2ca98ae2bf997e8ef0d2a7f12a12ec4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b85374ea83ab3d7108add8b66c861eadb2ca98ae2bf997e8ef0d2a7f12a12ec4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d47c9ae1235249688aae01368dc4261d5e1874cab155e1259beb90164bbc1104"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d47c9ae1235249688aae01368dc4261d5e1874cab155e1259beb90164bbc1104"
+    manifest_sha256 "fd8043e4b2ad5689dd6f8224dc482cacb1b15a0387491a737e6eb2b8bc557c97"
+    sha256 cellar: :any_skip_relocation, all: "e63ff365d0aed5278b0dc7f0f2bded5b68603da3bdc183a43847db0339445dff"
   end
 
   depends_on "ruby"
@@ -20,8 +16,8 @@ class Tmuxinator < Formula
   depends_on "tmuxinator-completion"
 
   resource "thor" do
-    url "https://rubygems.org/downloads/thor-1.4.0.gem"
-    sha256 "8763e822ccb0f1d7bee88cde131b19a65606657b847cc7b7b4b82e772bcd8a3d"
+    url "https://rubygems.org/downloads/thor-1.5.0.gem"
+    sha256 "e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73"
   end
 
   resource "erubi" do
