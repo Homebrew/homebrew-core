@@ -7,12 +7,8 @@ class Tmuxinator < Formula
   head "https://github.com/tmuxinator/tmuxinator.git", branch: "master"
 
   bottle do
-    manifest_sha256 "15f748fdfee1729d47786e2a53755175c4c6ee9b02f1b4da8dd371faceeeba40"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b85374ea83ab3d7108add8b66c861eadb2ca98ae2bf997e8ef0d2a7f12a12ec4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b85374ea83ab3d7108add8b66c861eadb2ca98ae2bf997e8ef0d2a7f12a12ec4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b85374ea83ab3d7108add8b66c861eadb2ca98ae2bf997e8ef0d2a7f12a12ec4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d47c9ae1235249688aae01368dc4261d5e1874cab155e1259beb90164bbc1104"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d47c9ae1235249688aae01368dc4261d5e1874cab155e1259beb90164bbc1104"
+    manifest_sha256 "fd8043e4b2ad5689dd6f8224dc482cacb1b15a0387491a737e6eb2b8bc557c97"
+    sha256 cellar: :any_skip_relocation, all: "e63ff365d0aed5278b0dc7f0f2bded5b68603da3bdc183a43847db0339445dff"
   end
 
   depends_on "ruby"
