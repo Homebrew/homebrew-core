@@ -1,8 +1,8 @@
 class Atari800 < Formula
   desc "Atari 8-bit machine emulator"
   homepage "https://atari800.github.io/"
-  url "https://github.com/atari800/atari800/releases/download/ATARI800_7_3_2/atari800-7.3.2-src.tgz"
-  sha256 "e85dacd435fef64e608975fa3e5ec1128b767353b80f0fa24f80fb16373ce85c"
+  url "https://github.com/atari800/atari800/releases/download/ATARI800_7_3_3/atari800-7.3.3-src.tgz"
+  sha256 "c88cd104ac6895db0879c27a3c2a61278c8c3d2a54a52b405f4e57f501be8f86"
   license "GPL-2.0-or-later"
 
   livecheck do
