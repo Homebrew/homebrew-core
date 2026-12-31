@@ -2,8 +2,8 @@ class Ejdb < Formula
   desc "Embeddable JSON Database engine C11 library"
   homepage "https://ejdb.org"
   url "https://github.com/Softmotions/ejdb.git",
-      tag:      "v2.102",
-      revision: "5f261b70f6b7f96b4ff207d05f44c7f150d47876"
+      tag:      "v2.103",
+      revision: "9e3bff6dc92a530c8eee16732a72edfa46d1d1b9"
   license "MIT"
   head "https://github.com/Softmotions/ejdb.git", branch: "master"
 
@@ -27,8 +27,8 @@ class Ejdb < Formula
   end
 
   resource "iwnet" do
-    url "https://github.com/Softmotions/iwnet/archive/refs/tags/v1.8.0.tar.gz"
-    sha256 "f24d94a10542ef1a8cdf6780fca75c3376398321f041698d2a33b33627b2f4fc"
+    url "https://github.com/Softmotions/iwnet/archive/refs/tags/v1.8.2.tar.gz"
+    sha256 "279be0e9f08fd77b52b797b25e51f320dbaea9aeebb29183a4f1b3149f8e8cad"
 
     livecheck do
       url "https://raw.githubusercontent.com/Softmotions/ejdb/refs/tags/v#{LATEST_VERSION}/Autark"
@@ -38,8 +38,8 @@ class Ejdb < Formula
 
   # iowow is pinned by iwnet rather than ejdb, so follow iwnet's default branch
   resource "iowow" do
-    url "https://github.com/Softmotions/iowow/archive/refs/tags/v1.7.3.tar.gz"
-    sha256 "ede6541dcad267801482c169f484afc7128a0ca899943af001fab76c1ffb2583"
+    url "https://github.com/Softmotions/iowow/archive/refs/tags/v1.7.4.tar.gz"
+    sha256 "169c7b78508819483999627a60f8d73e0cdee8facef883e46908c9a2ef039fed"
 
     livecheck do
       url "https://raw.githubusercontent.com/Softmotions/iwnet/refs/heads/master/iowow.autark"
