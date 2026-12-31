@@ -7,12 +7,12 @@ class AstBro < Formula
   head "https://github.com/aeroxy/ast-bro.git", branch: "main"
 
   bottle do
-    manifest_sha256 "96ed5ab49a43fafa0f10a29462c469f5763e48aec20e068542296a867a2f2575"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de1b4b37ec74d1ba84511ef29d1ac926651a6fdf171b1c0f25b5cd3ae2f9e476"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4ffccc195e381ad1d65857eae8fef3ac9a24369a81edd6a40927980b46a0aff2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f0a630583f29ad554ff5f46d0590375a3252be99b9238cb81b91d7353492da5b"
-    sha256 cellar: :any,                 arm64_linux:       "b75955e5fdb7525d00066bf9c429d1ebabad79f3495a302cd91397cf237d8fa4"
-    sha256 cellar: :any,                 x86_64_linux:      "2e14571f704d1563226acdfe8364c7d9385719d13516f0b23536b4b8da9edd34"
+    manifest_sha256 "c1491b73022c34ac0f4dc2f4b92ac2d4a1b18cfe09fa1d6f36aeb23527f0b1e3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f074b921a796261330eacf234ce173502288039f96a52afe9cb04c1ee4af864b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05dee8ef3170b80ec99b05a47863d0afcddadf5b4bafa3bbb30525b28da16af8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dcd778df8f7b85393b7c5d8d052f70deb5f749a12c8afa0ef75eaad6de44ff5a"
+    sha256 cellar: :any,                 arm64_linux:       "0dd572245d390c9deb62b8beb8b0fd987a99ae9f3d06ef26da3bb9b65b00df35"
+    sha256 cellar: :any,                 x86_64_linux:      "7330da168c4e120de951fb9ef5a822034dd10c21a2b9b99cc151d9643d59595e"
   end
 
   depends_on "rust" => :build
