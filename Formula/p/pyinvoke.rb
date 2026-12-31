@@ -9,9 +9,8 @@ class Pyinvoke < Formula
   head "https://github.com/pyinvoke/invoke.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "0b5abdb1c7bbae0a5e02077680bb38498cfbc52474cb3d30b2b77902059452f6"
-    sha256 cellar: :any_skip_relocation, all: "d235da7eec7c59bbed91f9313386cf2bb18bdbec988cda9b229b28f373097974"
+    manifest_sha256 "876a78c1ca08743218a86f0f6f90d075e4f87884b8f63f856bc449b1f10c7513"
+    sha256 cellar: :any_skip_relocation, all: "96178d110ae7f65bbd1a58993ac3cc7ed0df2562dcb896f0a8cb6f9e5e8b59db"
   end
 
   depends_on "python@3.15" # Do not remove runtime dependency https://github.com/Homebrew/homebrew-core/issues/151248
