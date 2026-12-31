@@ -7,8 +7,8 @@ class Any2fasta < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "ae0cb847b84f7c283eac31d16950d7db0a60939c105be1dfc4026d7623abcd43"
-    sha256 cellar: :any_skip_relocation, all: "e247df201ccba1a0a0e8fbba60a48d6fcf7af50d5505628d67c6e134efd07719"
+    manifest_sha256 "2dbcfac43a527b6a41914cd5ef3152d18f56f3bcffd7a89707ae3155c328550d"
+    sha256 cellar: :any_skip_relocation, all: "db17e6f7beba6ef175b09bb5ff7bb96a94b939e9162887c51cd6e7d931623c51"
   end
 
   uses_from_macos "perl"
