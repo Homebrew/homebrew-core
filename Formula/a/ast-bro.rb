@@ -1,8 +1,8 @@
 class AstBro < Formula
   desc "Fast AST-based code navigation, search, rewrite, and log squeezing"
   homepage "https://github.com/aeroxy/ast-bro"
-  url "https://github.com/aeroxy/ast-bro/archive/refs/tags/4.14.1.tar.gz"
-  sha256 "629ffd06d698940ebf4f7e8533f8403adf863ae6e57a3f338c7e51ad5a625c37"
+  url "https://github.com/aeroxy/ast-bro/archive/refs/tags/4.14.2.tar.gz"
+  sha256 "5c2707abc59d6f3f731a501e052206021704c08f3cf7fd5b5e1c20dbd33d4192"
   license "MIT"
   head "https://github.com/aeroxy/ast-bro.git", branch: "main"
 
