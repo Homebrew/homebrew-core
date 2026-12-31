@@ -1,8 +1,8 @@
 class Dyff < Formula
   desc "Diff tool for YAML files, and sometimes JSON"
   homepage "https://github.com/homeport/dyff"
-  url "https://github.com/homeport/dyff/archive/refs/tags/v1.13.0.tar.gz"
-  sha256 "c384d74899860968039f8cabcbaf5b57f819a4b998a5e38abe65a9fb6e547027"
+  url "https://github.com/homeport/dyff/archive/refs/tags/v1.13.1.tar.gz"
+  sha256 "3ed6ae6dc2ce446d4d639e48d21598bd9ac6caf8570fea264e68433506f5431c"
   license "MIT"
   head "https://github.com/homeport/dyff.git", branch: "main"
 
