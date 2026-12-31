@@ -1,8 +1,8 @@
 class Atari800 < Formula
   desc "Atari 8-bit machine emulator"
   homepage "https://atari800.github.io/"
-  url "https://github.com/atari800/atari800/releases/download/ATARI800_7_3_2/atari800-7.3.2-src.tgz"
-  sha256 "e85dacd435fef64e608975fa3e5ec1128b767353b80f0fa24f80fb16373ce85c"
+  url "https://github.com/atari800/atari800/releases/download/ATARI800_7_3_3/atari800-7.3.3-src.tgz"
+  sha256 "c88cd104ac6895db0879c27a3c2a61278c8c3d2a54a52b405f4e57f501be8f86"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -14,12 +14,12 @@ class Atari800 < Formula
   end
 
   bottle do
-    manifest_sha256 "089ef5812c3b9dfb380a93a482687d2868a7622d9a32a53f7795e8e4af6dcefe"
-    sha256 cellar: :any, arm64_golden_gate: "74e525a91b4c00d45a58f8e295e8c34a57da9f67b147f6d85e5f981f1887a9a3"
-    sha256 cellar: :any, arm64_tahoe:       "584534b8556c8e9d21b903739873c4b526a1d25c1baf4138e5b07a3d40518f7b"
-    sha256 cellar: :any, arm64_sequoia:     "8a6f3223ba050ce3f0168ec88cacaaa319cbb761a1495693ea5ffc0e29536215"
-    sha256 cellar: :any, arm64_linux:       "93478e8bdb62b042215cc1d32dfa762a9e79654949ee98b35202c614d2c20b55"
-    sha256 cellar: :any, x86_64_linux:      "2eb5834c41fa382f04a590b29a84bccd5e5c6bc2f979254b0ae21f5ff83f7c18"
+    manifest_sha256 "5fd5180c164d2fec2fb3ccc296705fbc42344437f4ea29f78e8072127f0c1655"
+    sha256 cellar: :any, arm64_golden_gate: "e7713b6c99d6295159bc888b8a854153527bc16308efb5824f67eda6defdd256"
+    sha256 cellar: :any, arm64_tahoe:       "d132132c4d8bfefd989be035a710270dcffc0a5f012654cd7b65d3ddbee516c2"
+    sha256 cellar: :any, arm64_sequoia:     "8e1dda878351d202c8f1ae162a88cad7d0143d14d9ed9c0f73fc57b3311c4d59"
+    sha256 cellar: :any, arm64_linux:       "59f57ac665761630aaa64144e6d2c2fbd8db13726095fcafca4d2a465598147b"
+    sha256 cellar: :any, x86_64_linux:      "bcaeee3adebda2a5de602b032b0fb9875ce24a2344369f55560d846bd2b19493"
   end
 
   head do
