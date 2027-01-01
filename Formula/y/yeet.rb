@@ -7,12 +7,12 @@ class Yeet < Formula
   head "https://github.com/TecharoHQ/yeet.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d1005ee314ca3d67e7b7cf4fb457c3821443f9527744e6a4beec839dc63802c0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "63c943185b4700d8b33baef89e766abb1ffbd8f2211cf110e63f66e60aacf872"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "63c943185b4700d8b33baef89e766abb1ffbd8f2211cf110e63f66e60aacf872"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63c943185b4700d8b33baef89e766abb1ffbd8f2211cf110e63f66e60aacf872"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d5c93125592f8c11a8e7279ddcb183f0dc6f924326c4f2e4e066bdabe4ab79a9"
-    sha256 cellar: :any,                 x86_64_linux:      "70ed5223d1ff1aeb0d6f4c9a7d74572798eb9a233bfe426c9204d0beb6a3689a"
+    manifest_sha256 "329ad83cff54717352b38ad6c6b8e6f39c790ef078763f2e19c480b4558f9f96"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c9745ec0aea20751273b8dd58fb179d5501403b17a1ae67446d0608bd8311eb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c9745ec0aea20751273b8dd58fb179d5501403b17a1ae67446d0608bd8311eb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1c9745ec0aea20751273b8dd58fb179d5501403b17a1ae67446d0608bd8311eb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e62e8ff76657cdcfc79d4d4a550cf867a552ec0335801b786a960b8e9b0bd64e"
+    sha256 cellar: :any,                 x86_64_linux:      "3c96de08f975d63383d34503a83c7868ee8110e55ac319300efcf8b4e36d1888"
   end
 
   depends_on "go" => :build
