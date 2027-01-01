@@ -1,8 +1,8 @@
 class Cgl < Formula
   desc "Cut Generation Library"
   homepage "https://github.com/coin-or/Cgl"
-  url "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.60.10.tar.gz"
-  sha256 "41b7ac9402db883d9c487eb7101e59eb513cefd726e6e7a669dc94664d9385e6"
+  url "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.60.11.tar.gz"
+  sha256 "2d57d139c6b777724d7ce7022f58274a8ea7deac8c68973f0ca10a2c78b537c0"
   license "EPL-2.0"
   compatibility_version 1
 
@@ -12,14 +12,12 @@ class Cgl < Formula
   end
 
   bottle do
-    manifest_sha256 "9f5a500671aa2529680ccf86a7c9187c7d9174aed7541355eee2dbdcf9b43702"
-    sha256 cellar: :any,                 arm64_golden_gate: "27adb6672d03327142c37a6bd6f0ade5e14a2075b0045d5277962551e14dbe84"
-    sha256 cellar: :any,                 arm64_tahoe:       "9ea3fb77acf4c37b612b9b679d107a72816e5b649252d6e81e3257041a2d08e5"
-    sha256 cellar: :any,                 arm64_sequoia:     "e33e192a6cb3365113015774ee902ddb2a720088eea8ed1a798a1a1fbaac4fa1"
-    sha256 cellar: :any,                 arm64_sonoma:      "968fb4202fc8df229fe86cdbab0b410a42df20a4435f0ed6ea2fd35d55d63ce9"
-    sha256 cellar: :any,                 sonoma:            "1a63ce22fdd51c336c7d4ba64240b29f6fa5e548bc007f28186b9f62345d8dac"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ee2ddfbd7c3f9e85937d596e6a3fc526718178c10303e4438fd292828e4211ba"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0aaa762baad6596687a1ee66a677e5c6346bb94b6b48ecc95b6f8cb8352c03c8"
+    manifest_sha256 "89f40a7d30341c4945dc795915a2cbea58bcf13991b430ee387f4ec6db0becbf"
+    sha256 cellar: :any, arm64_golden_gate: "2789a5d8fb428f02de10516fa5526e747cbe6b8ff2c99546fe9a52fdbd3fb913"
+    sha256 cellar: :any, arm64_tahoe:       "73418eaaba23209a24443324cdcd6b12c42bb28db9f99bcfc76aee10c894d5b8"
+    sha256 cellar: :any, arm64_sequoia:     "0308bdaaf8e37309b15f32552f92fb4875aad63e421d3d3b5ccf80669a26d73d"
+    sha256 cellar: :any, arm64_linux:       "fc60108af9d98ef59557bc4a1361ba64aed1c572f77f928716afcc4080cedae0"
+    sha256 cellar: :any, x86_64_linux:      "bc2b0d6045bfa89e11e12816194dcafd460779fe75e8c0065d67625956ab609d"
   end
 
   depends_on "pkgconf" => [:build, :test]
