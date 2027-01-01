@@ -33,11 +33,21 @@ class Ospray < Formula
   resource "rkcommon" do
     url "https://github.com/RenderKit/rkcommon/archive/refs/tags/v1.14.0.tar.gz"
     sha256 "5aef75afc8d4fccf9e70df4cbdf29a1b28b39ee51b5588b94b83a14c6a166d83"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/RenderKit/ospray/refs/tags/v#{LATEST_VERSION}/scripts/superbuild/CMakeLists.txt"
+      regex(/set\(RKCOMMON_VERSION\s+"v?(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "openvkl" do
     url "https://github.com/RenderKit/openvkl/archive/refs/tags/v2.0.1.tar.gz"
     sha256 "0c7faa9582a93e93767afdb15a6c9c9ba154af7ee83a6b553705797be5f8af62"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/RenderKit/ospray/refs/tags/v#{LATEST_VERSION}/scripts/superbuild/CMakeLists.txt"
+      regex(/set\(OPENVKL_VERSION\s+"v?(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   deny_network_access!
