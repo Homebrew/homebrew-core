@@ -13,12 +13,12 @@ class Tesseract < Formula
   end
 
   bottle do
-    manifest_sha256 "ec6f8cc6ebab0d18949399cbe0c660eeec73835afcc27194557f8244b3a3a5eb"
-    sha256 arm64_golden_gate: "f0fb49f19686335a34cfdb07e5604d5f4e47f5929f1867c779a3e72140a1a523"
-    sha256 arm64_tahoe:       "91875bf7e225e6b4ff7edd1ff5453728275e9f8bc7fbfb3476d8daee743da23d"
-    sha256 arm64_sequoia:     "381c605ebb95dceebbdaf75e889b71d96f479c5cf37bf59ca9e6a6239239dbc9"
-    sha256 arm64_linux:       "031591eaaa7b6923fee6223692098522dd101f1662c35737f8bc27bb2459efb0"
-    sha256 x86_64_linux:      "19f8497ea71396415cee6d2679d35a9af781923c6e44e98814e921120c6ae7e8"
+    manifest_sha256 "181cac2bf315ed5405bdd707a75177a5f7e5e04918d9a2bf172b3fece98569b9"
+    sha256 arm64_golden_gate: "2ac237bdebf92276f31cbb1c8eff4c4519e4fd39ef55a2d08c7013efc4447563"
+    sha256 arm64_tahoe:       "d7c30ff904314b24226831e4f3e38fc7a7ddbc2bdfd2c06d31693f9925ad5a0c"
+    sha256 arm64_sequoia:     "1101ff9782db80a11ad59a2532cf66668c52050f80a146922d0c5908b7edbcd3"
+    sha256 arm64_linux:       "87f39b2c09e06065dfe6e3028cad20f72b06e8cc3d7cbf69486409bde6357ef6"
+    sha256 x86_64_linux:      "edb6ea73c5d089e1dd82b62fd605f73380b93ec94718d8829932ff3aeb4f9281"
   end
 
   depends_on "autoconf" => :build
