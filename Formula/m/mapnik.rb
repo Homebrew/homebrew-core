@@ -13,12 +13,12 @@ class Mapnik < Formula
   end
 
   bottle do
-    manifest_sha256 "3db6b32ceb2823a71334c9e0313f39fb9fb8e6aa4ba682508e1948f06a8a165c"
-    sha256 cellar: :any, arm64_golden_gate: "55f7ae87eb48214cc12635c7d99a9ed9052b9b92dd54cb8ae5e3b71c6a8da379"
-    sha256 cellar: :any, arm64_tahoe:       "fc436f9a8b4087c25f6821556c167cfea515c54b44d72fc8829a2f50243e58cd"
-    sha256 cellar: :any, arm64_sequoia:     "eaf18f21f130e0a06839b1863648615571c405d59ad60ef1beb9182a850a83c4"
-    sha256 cellar: :any, arm64_linux:       "71b0b182b25d8849051a22abba504765fbba5a08f39ec6ea8c15dd0cffc2f072"
-    sha256 cellar: :any, x86_64_linux:      "20344dddb40707cdb13d4d2ac09d41134724954e99e7579feac7122948bac672"
+    manifest_sha256 "f31088fd6f5e13e0c5f1f311b6af76ec6038829026fb7608ae2a30d1d83c8966"
+    sha256 cellar: :any, arm64_golden_gate: "6a8dbba62136dae8ca317e9d6f86a11cb4f47c3ec5845051c3d4e59e41b2aae7"
+    sha256 cellar: :any, arm64_tahoe:       "70a25ff44d09c7434aa086a651fe61625b66cc065b72be53085a68ffcaa5b493"
+    sha256 cellar: :any, arm64_sequoia:     "fbe23ec626212b355e3d68dd259201e5847138993a4717f1a305248fb8313715"
+    sha256 cellar: :any, arm64_linux:       "1b0730edcecb8efda4df3dbdcbae4d5718dbeab4ddb9d303f5b690333598a277"
+    sha256 cellar: :any, x86_64_linux:      "a4149f460649e3ca7360971074a34d2d6254ef141b88601d6900ec8ba0dc5eb3"
   end
 
   depends_on "cmake" => :build
