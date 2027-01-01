@@ -1,8 +1,8 @@
 class Treemd < Formula
   desc "TUI and CLI dual pane markdown viewer"
   homepage "https://github.com/epistates/treemd"
-  url "https://github.com/Epistates/treemd/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "61e04bb0cc0bd730299f569772da84f9801f82612cbafd1b17ed37da132b0609"
+  url "https://github.com/Epistates/treemd/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "bddef86abda0d28a915621708fb58dff7380708e49d760ea07188ffd22887386"
   license "MIT"
   head "https://github.com/epistates/treemd.git", branch: "main"
 
