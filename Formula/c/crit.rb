@@ -1,18 +1,18 @@
 class Crit < Formula
   desc "Your feedback loop with the agent: review plans and code locally"
   homepage "https://crit.md/"
-  url "https://github.com/tomasz-tomczyk/crit/archive/refs/tags/v0.25.1.tar.gz"
-  sha256 "414873976f1d91f4ef6041fae9030ca652d38f77a38acc09f90e81c1481cce4f"
+  url "https://github.com/tomasz-tomczyk/crit/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "54dbfb34de413abfa654949c6c9574b5cd5962ea09174adaff430f565c38c414"
   license "MIT"
   head "https://github.com/tomasz-tomczyk/crit.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1c24482a24fee1c49c8e9c3f0d2ec8ae3e57c6ab6f923a03066f9fe4e7047698"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d98fba03bc943231f5a208a8a65ec85797a00c94a8b9ab46bc3912def40492d2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d98fba03bc943231f5a208a8a65ec85797a00c94a8b9ab46bc3912def40492d2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d98fba03bc943231f5a208a8a65ec85797a00c94a8b9ab46bc3912def40492d2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b44319c3084f01dfe1216d29dc49c1f9bfc6b767a948418a3eae080014d9e74"
-    sha256 cellar: :any,                 x86_64_linux:      "cc6d7f107364ac413cf9e66cf7d596aaf0b81c93054fe90d914aa6ae3aa971c0"
+    manifest_sha256 "04be1c5af52272bdbae2f3189631d76a92552be414932e5763c9fd7ac0855d96"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "97162efbad25f267e04c284c944ff0ad461695f03c8c6cd85b6daf03b21e2728"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "97162efbad25f267e04c284c944ff0ad461695f03c8c6cd85b6daf03b21e2728"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97162efbad25f267e04c284c944ff0ad461695f03c8c6cd85b6daf03b21e2728"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "83071395e7b86855d3a0b8c9683fed32f66c1ea1d1220ca69d9d68d6806d3416"
+    sha256 cellar: :any,                 x86_64_linux:      "5652d5c4badfdf59e934f6db3a76d3efa7cad2cf627327af68fe54456f9795f5"
   end
 
   depends_on "go" => :build
