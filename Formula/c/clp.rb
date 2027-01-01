@@ -1,8 +1,8 @@
 class Clp < Formula
   desc "Linear programming solver"
   homepage "https://github.com/coin-or/Clp"
-  url "https://github.com/coin-or/Clp/archive/refs/tags/releases/1.17.11.tar.gz"
-  sha256 "2c078e174dc1a7a308e091b6256fb34b4017897fc140ea707ba207b2913ea46d"
+  url "https://github.com/coin-or/Clp/archive/refs/tags/releases/1.17.12.tar.gz"
+  sha256 "a518e72619d547ec201939605abf07a6161fcb8b942c9420475d097f32fe90e7"
   license "EPL-2.0"
   compatibility_version 1
 
@@ -28,7 +28,7 @@ class Clp < Formula
   depends_on "osi"
 
   resource "coin-or-tools-data-sample-p0033-mps", :test do
-    url "https://raw.githubusercontent.com/coin-or-tools/Data-Sample/releases/1.2.12/p0033.mps"
+    url "https://raw.githubusercontent.com/coin-or-tools/Data-Sample/releases/1.2.13/p0033.mps"
     sha256 "8ccff819023237c79ef32e238a5da9348725ce9a4425d48888baf3a0b3b42628"
   end
 
