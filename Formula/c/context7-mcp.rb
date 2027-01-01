@@ -1,8 +1,8 @@
 class Context7Mcp < Formula
   desc "Up-to-date code documentation for LLMs and AI code editors"
   homepage "https://context7.com"
-  url "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.21.tgz"
-  sha256 "4a67d69491a1ab3f368ca4ee580e4a4a0603ef97dc461588aa964a276a208d5c"
+  url "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.22.tgz"
+  sha256 "93383d2caf58f1c9a2156361b2486bbd186ddd6d4080dcbc5667e950a8bbcf40"
   license "MIT"
 
   bottle do
