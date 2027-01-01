@@ -12,13 +12,13 @@ class ArxLibertatis < Formula
   end
 
   bottle do
-    rebuild 2
-    manifest_sha256 "486bb7106c9e9c86ebf088fc9b24c8d7cb886179d97dfff869d61b16cfcea21a"
-    sha256 arm64_golden_gate: "e9e3ba7512696c5734388ec8401086029cff865f417e251b89f3ac63f73b02c1"
-    sha256 arm64_tahoe:       "75fff5f90379f2579818f529144c817b0a07de9f4e3937fc4046287271042b14"
-    sha256 arm64_sequoia:     "0b1d9d0b4667e89fbefa27c6028933704c1b1c1d16cc806310b0ddfb6d508a0a"
-    sha256 arm64_linux:       "6e499f620fbe0a637308dbd24489a16ee74ccb30173807deec8c1d8cfaecfdaa"
-    sha256 x86_64_linux:      "635e03240035ca0966038f70efeee5aeeb0549db9db04cf656c8e3d7613447b5"
+    rebuild 3
+    manifest_sha256 "87337613c153da5522728c29b527583c918dcf354cd19a3f421ebc36c9d2667c"
+    sha256 arm64_golden_gate: "c8b7ed8c9344bc5404b2274d536f699f8ad3661c5f86cc17a8d712df206fca15"
+    sha256 arm64_tahoe:       "22643113ca45d33786467ecb22474e5f0c5c385ab75bde1aa3bce79bdf5409a8"
+    sha256 arm64_sequoia:     "e4cec5df251e7778a903566c290c3bd5d48412371feca59b1d8f5a26654f9384"
+    sha256 arm64_linux:       "23130a9bb4097f505cf0ad26d07351ad34f897951eaa6aa78dae29fc8896f6a1"
+    sha256 x86_64_linux:      "60c9653f757548e455a972e0e048808bdbcebedac98f1819de135443f5c58434"
   end
 
   head do
@@ -33,12 +33,12 @@ class ArxLibertatis < Formula
   depends_on "cmake" => :build
   depends_on "glm" => :build
   depends_on "freetype"
-  depends_on "glew"
   depends_on "innoextract"
+  depends_on "libepoxy"
   depends_on "sdl2-compat"
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "openal-soft"
     depends_on "zlib-ng-compat"
   end
@@ -51,7 +51,7 @@ class ArxLibertatis < Formula
     args = %w[
       -DBUILD_CRASHREPORTER=OFF
       -DSTRICT_USE=ON
-      -DWITH_OPENGL=glew
+      -DWITH_OPENGL=epoxy
       -DWITH_SDL=2
     ]
     # Install PNG icons: generating the `.icns` needs `iconutil`, which the build sandbox's mach-lookup policy breaks
