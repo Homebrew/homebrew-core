@@ -1,10 +1,9 @@
 class Tuicr < Formula
   desc "Code review TUI with vim keybindings"
   homepage "https://tuicr.dev/"
-  url "https://github.com/agavra/tuicr/archive/refs/tags/v0.31.0.tar.gz"
-  sha256 "5f0e9873d950d749ef6e5ac01a64736f81642d1fbd36a2c4d40941885a5621e0"
+  url "https://github.com/agavra/tuicr/archive/refs/tags/v0.32.0.tar.gz"
+  sha256 "d8ba51948683638128f2b41cf68ae6706d271a8a6def574bb183218356ae44f8"
   license "MIT"
-  revision 1
   head "https://github.com/agavra/tuicr.git", branch: "main"
 
   bottle do
@@ -18,15 +17,7 @@ class Tuicr < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
-
-  # Support libgit2 2.0
-  patch do
-    url "https://github.com/agavra/tuicr/commit/80dab2f9c296bd56db2ce38a537f31f9662adda8.patch?full_index=1"
-    sha256 "77c0dbc8fe8fb78a15ceb6ef475d55811cf48d7a44ef25fc55c80514527c3830"
-    type :unofficial
-    resolves "https://github.com/agavra/tuicr/pull/1121"
-  end
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/agavra/tuicr/pull/1121
 
   deny_network_access!
 
@@ -35,6 +26,8 @@ class Tuicr < Formula
   end
 
   def install
+    ENV["LIBGIT2_NO_VENDOR"] = "1"
+
     system "cargo", "install", *std_cargo_args
   end
 
@@ -47,5 +40,16 @@ class Tuicr < Formula
     system "git", "commit", "-m", "Initial commit"
 
     assert_equal "[]\n", shell_output("#{bin}/tuicr review list --all")
+
+    require "utils/linkage"
+
+    libraries = [
+      dep("libgit2").opt_lib/shared_library("libgit2"),
+    ]
+
+    libraries.each do |library|
+      assert Utils.binary_linked_to_library?(bin/"tuicr", library),
+             "No linkage with #{library.basename}! Cargo is likely using a vendored version."
+    end
   end
 end
