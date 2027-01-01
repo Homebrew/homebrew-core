@@ -25,7 +25,7 @@ class Shimmy < Formula
 
   uses_from_macos "llvm" => :build # for libclang
 
-  resource "test-gguf", :test do
+  resource "homebrew-test-gguf", :test do
     url "https://huggingface.co/ChristianAzinn/gte-small-gguf/resolve/main/gte-small.Q2_K.gguf?download=true"
     sha256 "71bc9beaecd0a3c5f075b8959f84c4cdf6c27dbc39930b0ab4d7c443b9373bc6"
   end
