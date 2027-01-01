@@ -1,8 +1,8 @@
 class Latex2html < Formula
   desc "LaTeX-to-HTML translator"
   homepage "https://www.latex2html.org"
-  url "https://github.com/latex2html/latex2html/archive/refs/tags/v2026.tar.gz"
-  sha256 "f91c0c9bc8dbcadbba883f912f9d1cd2382b563fd754456488a95c120f24331e"
+  url "https://github.com/latex2html/latex2html/archive/refs/tags/v2027.tar.gz"
+  sha256 "9534a923529c4aa445491fdbefff0c53ea0d79aac547b04a0abd2a3d2e503b53"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -34,11 +34,6 @@ class Latex2html < Formula
                             "--without-mktexlsr",
                             "--with-texpath=#{share}/texmf/tex/latex/html"
     end
-
-    # Avoid writing non-reproducible buildpath to installed files
-    inreplace "cfgcache.pm",
-              "$cfg{'srcdir'} = q'#{buildpath}';",
-              "$cfg{'srcdir'} = q'.';"
 
     system "make", "install"
   end
