@@ -1,11 +1,11 @@
 class Openrtsp < Formula
   desc "Command-line RTSP client"
   homepage "http://www.live555.com/openRTSP"
-  url "https://download.live555.com/live.2026.12.29.tar.gz"
-  mirror "https://download.videolan.org/pub/videolan/testing/contrib/live555/live.2026.12.29.tar.gz"
-  mirror "https://pkg.freebsd.org/ports-distfiles/live.2026.12.29.tar.gz"
+  url "https://download.live555.com/live.2027.01.01.tar.gz"
+  mirror "https://download.videolan.org/pub/videolan/testing/contrib/live555/live.2027.01.01.tar.gz"
+  mirror "https://pkg.freebsd.org/ports-distfiles/live.2027.01.01.tar.gz"
   # Keep a mirror as upstream tarballs are removed after each version
-  sha256 "be952cbae8c7dc50eb31487ddccc122fb8acfc5dc5039e404f2a0bdf3495cb16"
+  sha256 "066899ac559966d89289693250d417f781da509d73cf120601dd26f903b1d0f5"
   license "LGPL-3.0-or-later"
 
   livecheck do
