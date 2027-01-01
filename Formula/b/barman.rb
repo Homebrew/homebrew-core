@@ -3,8 +3,8 @@ class Barman < Formula
 
   desc "Backup and Recovery Manager for PostgreSQL"
   homepage "https://pgbarman.org/"
-  url "https://files.pythonhosted.org/packages/41/3c/738de855112d6d6b305aaa235ec6bb1059d968a0f6c49792a3a91019db6e/barman-3.21.0.tar.gz"
-  sha256 "962108f674177f3a457d8f73cc7d545d4a1db1de5c5b135e1104ef12e1217275"
+  url "https://files.pythonhosted.org/packages/3a/1b/b16a799af8c27de8097896871753777f66cec29783a6b4a96b6c8a7bf02c/barman-3.21.1.tar.gz"
+  sha256 "781c019457a5ba82e274be6ddf002ac879d9f3c49662985e14dc687c5941190a"
   license "GPL-3.0-or-later"
   head "https://github.com/EnterpriseDB/barman.git", branch: "REL_3_X_master"
 
