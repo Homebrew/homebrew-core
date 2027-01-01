@@ -1,8 +1,8 @@
 class Sk < Formula
   desc "Fuzzy Finder in rust!"
   homepage "https://github.com/skim-rs/skim"
-  url "https://github.com/skim-rs/skim/archive/refs/tags/v6.0.1.tar.gz"
-  sha256 "986430ee1f5fc2302ce9f63e8ed839670693252a697ade95bad162d62be77a5a"
+  url "https://github.com/skim-rs/skim/archive/refs/tags/v6.1.0.tar.gz"
+  sha256 "bd83ebeb0e8e707dd0e0f777aa3b4dd2556c49286c23addaf198d6ffe19adce0"
   license "MIT"
   head "https://github.com/skim-rs/skim.git", branch: "master"
 
