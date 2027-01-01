@@ -6,6 +6,7 @@ class PortableRuby < PortableFormula
   url "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz"
   sha256 "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1"
   license "Ruby"
+  revision 1
 
   # Skip X.Y.0 to avoid regressions in the first release of a new Ruby series.
   livecheck do
