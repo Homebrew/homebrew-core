@@ -1,8 +1,8 @@
 class MarpCli < Formula
   desc "Easily convert Marp Markdown files into static HTML/CSS, PDF, PPT and images"
   homepage "https://github.com/marp-team/marp-cli"
-  url "https://registry.npmjs.org/@marp-team/marp-cli/-/marp-cli-4.5.1.tgz"
-  sha256 "d7702c0cc55af571cc8085c1948fb21d67f57f547a6b3f2793e27a73e677dce9"
+  url "https://registry.npmjs.org/@marp-team/marp-cli/-/marp-cli-4.5.2.tgz"
+  sha256 "4a256ccf0155ebc28310338a1df298e308d0ff68998897bacdcd80cf689fd855"
   license "MIT"
 
   bottle do
