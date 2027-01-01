@@ -2,8 +2,8 @@ class Ejdb < Formula
   desc "Embeddable JSON Database engine C11 library"
   homepage "https://ejdb.org"
   url "https://github.com/Softmotions/ejdb.git",
-      tag:      "v2.103",
-      revision: "9e3bff6dc92a530c8eee16732a72edfa46d1d1b9"
+      tag:      "v2.105",
+      revision: "7a79d706ae43b2605b53ddab7caa548a590e2cae"
   license "MIT"
   head "https://github.com/Softmotions/ejdb.git", branch: "master"
 
@@ -27,19 +27,27 @@ class Ejdb < Formula
   end
 
   resource "iwnet" do
-    url "https://github.com/Softmotions/iwnet/archive/refs/tags/v1.8.2.tar.gz"
-    sha256 "279be0e9f08fd77b52b797b25e51f320dbaea9aeebb29183a4f1b3149f8e8cad"
+    url "https://github.com/Softmotions/iwnet/archive/refs/tags/v1.8.4.tar.gz"
+    sha256 "00265ef1a018d808ca88a6ce9a2bb3607c8c252ec4a46419037515f044923315"
 
     livecheck do
       url "https://raw.githubusercontent.com/Softmotions/ejdb/refs/tags/v#{LATEST_VERSION}/Autark"
       regex(%r{/iwnet/archive/refs/tags/v?(\d+(?:\.\d+)+)\.zip}i)
     end
+
+    # Fix build without `BUILD_TYPE` and missing `pthread_barrier_t` on macOS
+    patch do
+      url "https://github.com/Softmotions/iwnet/commit/293986942052750f7fb9fbf64c88e58a14bc25d2.patch?full_index=1"
+      sha256 "df5897dce558bcb4f1f3165a117526d09fb94366578e2a3076200679ff12f897"
+      type :unofficial
+      resolves "https://github.com/Softmotions/iwnet/pull/12"
+    end
   end
 
   # iowow is pinned by iwnet rather than ejdb, so follow iwnet's default branch
   resource "iowow" do
-    url "https://github.com/Softmotions/iowow/archive/refs/tags/v1.7.4.tar.gz"
-    sha256 "169c7b78508819483999627a60f8d73e0cdee8facef883e46908c9a2ef039fed"
+    url "https://github.com/Softmotions/iowow/archive/refs/tags/v1.8.2.tar.gz"
+    sha256 "73233bd90bfd83449fd4412758af9e9b49335e3f2ec063ca124bd69c13bfb8ee"
 
     livecheck do
       url "https://raw.githubusercontent.com/Softmotions/iwnet/refs/heads/master/iowow.autark"
@@ -55,7 +63,7 @@ class Ejdb < Formula
     end
 
     # Keep dependency libraries in Homebrew's lib directory on Linux too.
-    inreplace ["iwnet.autark", "iwnet/iowow.autark"], "--prefix", "--libdir=lib --prefix"
+    inreplace ["iwnet.autark", "iwnet/.autark/iowow_build.sh"], "--prefix", "--libdir=lib --prefix"
 
     # Use the staged resource instead of downloading it.
     inreplace "iwnet/iowow.autark",
