@@ -8,12 +8,12 @@ class LizardAnalyzer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "de943c212c538e99f3f399d697c57aa58c6a0ba032b44e2eab6b83645d02839b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47b36b848d6a58df9407651927299dc644586ed2edf860bd513b1f7ae0b83da8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b28db89180f8c454521320b262801861418a26ec220a7c2673fa9e36a5b8fc62"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "117d9f4a69a05e409e4311ef63ff37165f63e5055cf28080aec7e352370cc6ec"
-    sha256 cellar: :any,                 arm64_linux:       "8b0c364e24a23685f35d157687159d4813177a00238d844db9bb5a37598f7a1a"
-    sha256 cellar: :any,                 x86_64_linux:      "c380abf944146d0dff636d0f24411fc458de8b323505e491afd29ee8e7c5773e"
+    manifest_sha256 "ad5ce80c0178445682e845a652c25ab66e79534c9fc064618949231ec662806f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c502efd5d9530941a9db06d3937c7626d03b4fa53c30b83cbbf624027c4083f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a9e6316055d6f68e958fca49d68ff4535608dae235e72e25f940263952077ffe"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03e36f10525a4faebb9874acba78bc9c6ac2beec8609ec790d6b1452e6a5dd07"
+    sha256 cellar: :any,                 arm64_linux:       "f0ed39297ccb49e7bf4ed59b684bcef8ca411515d8bb9e1af0477d0b7ec9b575"
+    sha256 cellar: :any,                 x86_64_linux:      "9d13173962a29c4a2729356b390bbb31b91db66e1ca74baeb7fbaa206698cd56"
   end
 
   depends_on "python@3.15"
