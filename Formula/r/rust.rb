@@ -13,6 +13,11 @@ class Rust < Formula
     # From https://github.com/rust-lang/rust/blob/#{version}/src/stage0
     # HEAD does not use these as it needs a nightly rust
     resource "rustc-bootstrap" do
+      livecheck do
+        url "https://raw.githubusercontent.com/rust-lang/rust/refs/tags/#{LATEST_VERSION}/src/stage0"
+        regex(/^compiler_version=v?(\d+(?:\.\d+)+)$/i)
+      end
+
       on_macos do
         on_arm do
           url "https://static.rust-lang.org/dist/2026-11-12/rustc-1.100.0-aarch64-apple-darwin.tar.xz", using: :nounzip
@@ -37,6 +42,11 @@ class Rust < Formula
 
     # From https://github.com/rust-lang/rust/blob/#{version}/src/stage0
     resource "cargo-bootstrap" do
+      livecheck do
+        url "https://raw.githubusercontent.com/rust-lang/rust/refs/tags/#{LATEST_VERSION}/src/stage0"
+        regex(/^compiler_version=v?(\d+(?:\.\d+)+)$/i)
+      end
+
       on_macos do
         on_arm do
           url "https://static.rust-lang.org/dist/2026-11-12/cargo-1.100.0-aarch64-apple-darwin.tar.xz", using: :nounzip
@@ -61,6 +71,11 @@ class Rust < Formula
 
     # From https://github.com/rust-lang/rust/blob/#{version}/src/stage0
     resource "rust-std-bootstrap" do
+      livecheck do
+        url "https://raw.githubusercontent.com/rust-lang/rust/refs/tags/#{LATEST_VERSION}/src/stage0"
+        regex(/^compiler_version=v?(\d+(?:\.\d+)+)$/i)
+      end
+
       on_macos do
         on_arm do
           url "https://static.rust-lang.org/dist/2026-11-12/rust-std-1.100.0-aarch64-apple-darwin.tar.xz", using: :nounzip
