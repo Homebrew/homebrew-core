@@ -6,12 +6,12 @@ class Witr < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "d3af35edef3f673a3db14d0d78b82328dee1851a1b430af96e2e870e6875c9ce"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acdfe84477cce4ee90be7e41e945a776b7524aa326643db2cf716223a4502bef"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "acdfe84477cce4ee90be7e41e945a776b7524aa326643db2cf716223a4502bef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "acdfe84477cce4ee90be7e41e945a776b7524aa326643db2cf716223a4502bef"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a2477d25d758ea9a872248a36f107fd4bbda66c528ad548f3a71793dddcc5aad"
-    sha256 cellar: :any,                 x86_64_linux:      "3c9b3e59d491691bc877d5e550c6e7ea5044c027a3ffa71972e4eccd17f24a61"
+    manifest_sha256 "233aeeac390add1dcd9dd016c823d46503be84fb26c13aa260ffcd246ecb9bc6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30dab383d50aac8416c03fa61f6d004653caffce5fb0cb36b2e575b5f74c6bfa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30dab383d50aac8416c03fa61f6d004653caffce5fb0cb36b2e575b5f74c6bfa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30dab383d50aac8416c03fa61f6d004653caffce5fb0cb36b2e575b5f74c6bfa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9e275d3d120102cbc08b63661e73376655051eadd4c9c9c7f3ffd400e1745b0b"
+    sha256 cellar: :any,                 x86_64_linux:      "691c5bd19ad657e5455e3b7263d52b141ff1abae19a1488a416ee6a70d4f1395"
   end
 
   depends_on "go" => :build
