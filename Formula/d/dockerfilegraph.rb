@@ -1,18 +1,18 @@
 class Dockerfilegraph < Formula
   desc "Visualize your multi-stage Dockerfiles"
   homepage "https://github.com/patrickhoefler/dockerfilegraph"
-  url "https://github.com/patrickhoefler/dockerfilegraph/archive/refs/tags/v0.21.1.tar.gz"
-  sha256 "01734253f29eacdd6a94247452e6997b7aa47fe5559f6d31f01f739e06c0dd1c"
+  url "https://github.com/patrickhoefler/dockerfilegraph/archive/refs/tags/v0.21.2.tar.gz"
+  sha256 "f68cc994d094f398fbb6a3deceba46eb00563974ff5fff48ef3cc3d7d086eb9c"
   license "MIT"
   head "https://github.com/patrickhoefler/dockerfilegraph.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e1414809e7c1bb1bf1b80f889521849a04bba8066e98b1c583588f38f511a015"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af88c5a7400d1b84e60361479b2e0e5ba4723ee49816571b9ccc4f1cfc830c08"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "af88c5a7400d1b84e60361479b2e0e5ba4723ee49816571b9ccc4f1cfc830c08"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "af88c5a7400d1b84e60361479b2e0e5ba4723ee49816571b9ccc4f1cfc830c08"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6f62633bff3430d4d807d0ccee171e2334d1c8fb109fc50e586ad040331c17ae"
-    sha256 cellar: :any,                 x86_64_linux:      "b05149c411796a9e61b677d4cc0f5bc31f18dababa379f5c43aa99e780b7993e"
+    manifest_sha256 "1416bd0726b301903fcddf43ddb99ed3451475478e49d88bc1941c7028ea1227"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f973e32f3046d1412f1d404b17a11522852117f6254a1613985c9503e3f44abf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f973e32f3046d1412f1d404b17a11522852117f6254a1613985c9503e3f44abf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f973e32f3046d1412f1d404b17a11522852117f6254a1613985c9503e3f44abf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b9094f9410756074dd4d4625e2f711d1059805ffc229f188b1fbe0ca01caf43a"
+    sha256 cellar: :any,                 x86_64_linux:      "d35d5dc695ae5f85cc089d7254edbedb5ba39b03811a13730b16ee5d795a0548"
   end
 
   depends_on "go" => :build
