@@ -3,18 +3,18 @@ class Blint < Formula
 
   desc "Security linter and SBOM generator for binaries"
   homepage "https://github.com/owasp-dep-scan/blint"
-  url "https://files.pythonhosted.org/packages/2a/e6/3a4584d6fafc14d2a5e483e5d68d753b2446854eb869c9f6b5f49a3e516d/blint-4.2.2.tar.gz"
-  sha256 "003484cdd14842d221ed50db71893bd056a68e883d14a53940e0c024c371357c"
+  url "https://files.pythonhosted.org/packages/fd/6b/6535188cc390a5b94856f1ebb56a67cf741756d1e53b723961de6e478618/blint-4.2.3.tar.gz"
+  sha256 "2910bc557a9ef064a21ada157ac9e92c37d5a05715fb30ef8f92c6d614a6e8f3"
   license "MIT"
   head "https://github.com/owasp-dep-scan/blint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c7b8a2c8c8c3848354423f13d0028114dada61b65ba9bdf0b4739fe6e2ce0458"
-    sha256 cellar: :any, arm64_golden_gate: "62a54141005bfbf264d8134058894de86d48ef75704d21e745688c45b6f98248"
-    sha256 cellar: :any, arm64_tahoe:       "d533c41895e1cc89aa2eba1b76f1342d8a5343b6121df0002b2fb1509b0faf20"
-    sha256 cellar: :any, arm64_sequoia:     "703d8b4b622f210968a8507fe5893612b4f22d7e71d4274d558282670632ac6e"
-    sha256 cellar: :any, arm64_linux:       "0c3b96eabd3cbe1ec0e9c0299b6523ca610ffd9d66bb691953729ae051c8b0ce"
-    sha256 cellar: :any, x86_64_linux:      "2cd0c0d8a4eeb86fda4a206ac6f40918dd6b06ad534cb8bbdafc587214f8ecf5"
+    manifest_sha256 "5099c0e39513485ba13b49d47fb8045afa4d0311637d2d71b4115c5ad1636775"
+    sha256 cellar: :any, arm64_golden_gate: "878324e7a52adbaccc630a2902402bd286bd1dd362039abd796accac42673c71"
+    sha256 cellar: :any, arm64_tahoe:       "7d2553efdf0f59d6f36b38b3393bf1d4eed7b532bdcad35ad685923ef0e18a0d"
+    sha256 cellar: :any, arm64_sequoia:     "ca56f95118de3071694d6af0159d9008b7e129115cad0651d3552ccdbdf3624e"
+    sha256 cellar: :any, arm64_linux:       "047ef452536c856bf480b3572ae54dee794b66abaa93772aec45d11722e529bd"
+    sha256 cellar: :any, x86_64_linux:      "58f01923f16cfe130fa2817af31cd5836908af7c84cc502a48c6e91d976a5efe"
   end
 
   depends_on "cmake" => :build # for lief
@@ -197,8 +197,8 @@ class Blint < Formula
   end
 
   resource "wasm-tools" do
-    url "https://files.pythonhosted.org/packages/dc/dc/cab147acaa95ce52570eddfb8a3bd5d2cbe984ef16ef75f33dfd4679e5f2/wasm_tools-2.2.0.tar.gz"
-    sha256 "2453fbae76a802b4b7198991e862cdd5b87d34dc565d7e84b84bf4a143a513d3"
+    url "https://files.pythonhosted.org/packages/4f/c2/b81a54d705ca9d52cc46bd5649afcdae1e05d056658aa40e86c1f9053bd8/wasm_tools-2.3.0.tar.gz"
+    sha256 "2830bcaf0f320e2b860558153865468c415e06a957d00e3922f596866a7dd6b3"
   end
 
   # Python bindings for the `lief` formula, so keep both at the same version
