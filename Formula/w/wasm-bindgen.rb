@@ -1,18 +1,18 @@
 class WasmBindgen < Formula
   desc "Facilitating high-level interactions between Wasm modules and JavaScript"
   homepage "https://wasm-bindgen.github.io/wasm-bindgen/"
-  url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.131.crate"
-  sha256 "cc6df67c66b7f5a9a0194f1568fae92b9f74c6e405e2da12c083616d4f13a6fc"
+  url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.132.crate"
+  sha256 "75da47e7b32e4886c53c0eb1e468e7d7b268590e0d96c8a9c3a714e0618156c9"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/wasm-bindgen/wasm-bindgen.git", branch: "main"
 
   bottle do
-    manifest_sha256 "22739cb3388a0e15ef5e09b50913f08e0398e4c5d0379e0fe0470940d6ceab59"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e976fd8a79c0c16772ff7def6458055f45d3543810ea57cbbd6f3b0c5406465c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c2424ca200e5410daa729507493f96fad26a789a56411505b73dfc0b79dff626"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "510761151aa4f02e5f4145cf97a20b1d8a94ef0f252f96aa1ae0104d845d5a8b"
-    sha256 cellar: :any,                 arm64_linux:       "2988664392c394c299e72ab0214c98e4ecf68c7d21711e95af9bbb95d0145882"
-    sha256 cellar: :any,                 x86_64_linux:      "c036da0c4a91d7543e28abbea6784e4da7b491639c7e53ecccb01e1a7e333937"
+    manifest_sha256 "80ebd2b7183efff5e619e8ed6226b478de183f64f862159adebda56a3f74aaf7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "44e2d29509f13c2bcda2a1905865d2f638943c4b5f6c9e7605a1de59cf40c042"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "49991736b3a5cf4e0dd6f52af5ae59f67ee608c9155f4e048d6b457e496571e1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "638ff704bb797904e35fd110ffd6a7c55236ba140868b2f5bdc4bebd1ae02a6c"
+    sha256 cellar: :any,                 arm64_linux:       "15e6a5bd9a992b5dd9a7e91c18d8590caf2794fda7f96407f1231eb7f3130c19"
+    sha256 cellar: :any,                 x86_64_linux:      "4931ead75d418e87cd01abc898835a5505cde8c9bd3d8636a4b600e6e2c1db30"
   end
 
   depends_on "rust" => :build
