@@ -31,6 +31,7 @@
   "quassel": "homebrew/cask",
   "schismtracker": "homebrew/cask/schism-tracker",
   "sentry-cli": "homebrew/cask",
+  "tart": "homebrew/cask",
   "transmission-remote-gtk": "homebrew/cask/transmission-remote-gui",
   "truetree": "homebrew/cask",
   "vercel": "homebrew/cask",
