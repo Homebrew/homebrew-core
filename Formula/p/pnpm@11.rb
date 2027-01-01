@@ -1,8 +1,8 @@
 class PnpmAT11 < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://registry.npmjs.org/pnpm/-/pnpm-11.29.1.tgz"
-  sha256 "80db3c56a93e915268e9e0f44cf98df41be811a0014bc01bbb9c1a732fc211cf"
+  url "https://registry.npmjs.org/pnpm/-/pnpm-11.29.2.tgz"
+  sha256 "41748743a3604ad17861bb7571e730fc85c8ffa8e3bacce66525b78385522113"
   license "MIT"
   compatibility_version 1
 
@@ -14,12 +14,12 @@ class PnpmAT11 < Formula
   end
 
   bottle do
-    manifest_sha256 "59e590880c29255e913aaeb36b1c910f8d653f1c9eb2ecd2effe52db652494ed"
-    sha256 cellar: :any,                 arm64_golden_gate: "f7502379423f21e21f4502f64243f0227e5f6ac08b25396c856d13dd7381a6d9"
-    sha256 cellar: :any,                 arm64_tahoe:       "f7502379423f21e21f4502f64243f0227e5f6ac08b25396c856d13dd7381a6d9"
-    sha256 cellar: :any,                 arm64_sequoia:     "f7502379423f21e21f4502f64243f0227e5f6ac08b25396c856d13dd7381a6d9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "673352c5c6b6247573eb376cf430eeb2b70c713782ccb14c8654097c3f5259b5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "673352c5c6b6247573eb376cf430eeb2b70c713782ccb14c8654097c3f5259b5"
+    manifest_sha256 "0822dd86dde9d7aaa8b52e484813b8401799abce8ca914d545e5ad81e20affa2"
+    sha256 cellar: :any,                 arm64_golden_gate: "ddc8bc0a8e046c09ab2fabf69d3734a5005e46469c490a632b81ff603720a396"
+    sha256 cellar: :any,                 arm64_tahoe:       "ddc8bc0a8e046c09ab2fabf69d3734a5005e46469c490a632b81ff603720a396"
+    sha256 cellar: :any,                 arm64_sequoia:     "ddc8bc0a8e046c09ab2fabf69d3734a5005e46469c490a632b81ff603720a396"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e55cea3a27c4140e8d980cf0808f5636ee3d003b156dc1f9c33fcf5aedbd8d8c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e55cea3a27c4140e8d980cf0808f5636ee3d003b156dc1f9c33fcf5aedbd8d8c"
   end
 
   keg_only :versioned_formula
