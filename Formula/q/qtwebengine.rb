@@ -35,12 +35,13 @@ class Qtwebengine < Formula
   end
 
   bottle do
-    manifest_sha256 "e10426264fa7d1f40d1c0369efe0df515e4aa6d566234409fda6dbaac87e9874"
-    sha256 cellar: :any, arm64_golden_gate: "37a61b325bc6e5fa1e9c9773520154b8070b328e395f14b4654df6f9388a9dac"
-    sha256 cellar: :any, arm64_tahoe:       "7abd587c217e417ebfb71f9f8fe6cb19e6222eae05b8e3b5a988ce6f1ff0820f"
-    sha256 cellar: :any, arm64_sequoia:     "cc5384e1eaa3d61a654eb6b11272af0a02f2a10ee5f2dbc3668311dac799fa67"
-    sha256 cellar: :any, arm64_linux:       "087a79cacf40f1844968dfcfcef4816fd3d7a10dd3dccb6c1e6c3fcaf5e8d966"
-    sha256 cellar: :any, x86_64_linux:      "23839d606fb860f1214b55fbeb2e0fde961d1d3eeb8cb893dd2365306150e44e"
+    rebuild 1
+    manifest_sha256 "635e4456aaefcba8a0d283799575b250ae6508755280e9ed844cbaeff35f9f8c"
+    sha256 cellar: :any, arm64_golden_gate: "34947e3d66bef6a5868677347fa72733b6eacf5302059c82e49be21505d4af5e"
+    sha256 cellar: :any, arm64_tahoe:       "120cd185c901cb314c8ab1b4dad33f653bd20231ff805e7204c59dd52a7cc6e7"
+    sha256 cellar: :any, arm64_sequoia:     "75cb2f697b0ad360d3e2e7884a7ffece4f28d111194f9034c6b12df16d17ff71"
+    sha256 cellar: :any, arm64_linux:       "f5ece2f1d7c3918e195b358d4b980a5c6b60d29dce75307e8359c98e83240cf0"
+    sha256 cellar: :any, x86_64_linux:      "9c2cd7d215181167dfca96277d4f2827a8ed91a3d80fe533553d9366b01c44b6"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -88,6 +89,7 @@ class Qtwebengine < Formula
     depends_on "jpeg-turbo"
     depends_on "libdrm"
     depends_on "libevent"
+    depends_on "libglvnd"
     depends_on "libtiff"
     depends_on "libx11"
     depends_on "libxcb"
