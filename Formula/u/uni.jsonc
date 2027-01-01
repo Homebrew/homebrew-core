@@ -1,0 +1,34 @@
+{
+  "name": "uni",
+  "desc": "Unicode database query tool for the command-line",
+  "homepage": "https://github.com/arp242/uni",
+  "url": "https://github.com/arp242/uni/archive/refs/tags/v2.10.0.tar.gz",
+  "version": "2.10.0",
+  "sha256": "e9208bc0028d239f9cfbb701d98b14e93eddd138ac6433c6f2f5718244ffa5bf",
+  "license": "MIT",
+
+  "bottle": {
+    "rebuild": 0,
+    "root_url": "https://ghcr.io/v2/homebrew/core",
+    "manifest_sha256": "20a07418b3a11d42891ffe68863ff25d7a0b7b9465adc7afe0b80ac7abece541",
+    "files": {
+      "arm64_golden_gate": { "cellar": "any_skip_relocation", "sha256": "5a9b47963c51754df65c9c0c9b2ea8839aac66acd891a7136707a31816caf649" },
+      "arm64_tahoe": { "cellar": "any_skip_relocation", "sha256": "5a9b47963c51754df65c9c0c9b2ea8839aac66acd891a7136707a31816caf649" },
+      "arm64_sequoia": { "cellar": "any_skip_relocation", "sha256": "5a9b47963c51754df65c9c0c9b2ea8839aac66acd891a7136707a31816caf649" },
+      "arm64_linux": { "cellar": "any_skip_relocation", "sha256": "04f779299b15c4da69397098d59e624fe52a748300911107eb43f5cb01c746b5" },
+      "x86_64_linux": { "cellar": "any_skip_relocation", "sha256": "845dc34ee981ad03feff7afde2c246f3e791ee1842806551b55832b54d00beab" },
+    },
+  },
+
+  "depends_on": { "go": "build" },
+
+  "install": ["go build"],
+
+  "test": [
+    {
+      "run": "bin/uni",
+      "args": ["identify", "🍻"],
+      "output": "CLINKING BEER MUGS",
+    },
+  ],
+}
