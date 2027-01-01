@@ -13,12 +13,12 @@ class Lgogdownloader < Formula
   end
 
   bottle do
-    manifest_sha256 "196b1175ebd86b89922a334828b5027231f0c8a3b09a0ae0133b745bae1ac8ef"
-    sha256 cellar: :any, arm64_golden_gate: "c8e72d0fa6d02ca9974679511e777dc4e6c5d8fecd586057be00a92e5cab65ed"
-    sha256 cellar: :any, arm64_tahoe:       "44b94829fdbff94a2ffb314a795c24baaed2de66e8cdf893d20f4762b70d6185"
-    sha256 cellar: :any, arm64_sequoia:     "0d3e63d80b3e28194d44ad1da44d2d062ee7be83a5777ad47900a9d1bda1e029"
-    sha256 cellar: :any, arm64_linux:       "060ed2e99b9a12881500b33568e393e1d05ed3ef5f0ce9247785b5e3e1bc6612"
-    sha256 cellar: :any, x86_64_linux:      "7c80a75d5dd10bbcca86d8eda448c01c4aba12af9defc4febec495aeb53d43b0"
+    manifest_sha256 "06b9c82bd4aa2506191f25142bb7fe62d5c3b80531e97fcd6d7d3450e77d6b57"
+    sha256 cellar: :any, arm64_golden_gate: "95c7811f161b5f673c937aa447f4ce7503fb1a25c33b5634625e38f3a6fd3d08"
+    sha256 cellar: :any, arm64_tahoe:       "3cc1c530e540fff50b57b483e1917b0ddb18fd6d127a7078763e8c01809364b5"
+    sha256 cellar: :any, arm64_sequoia:     "e57f9576e107ca76aabd1931c2f5d24271b5d356f0750a4cc8c9870bbc539604"
+    sha256 cellar: :any, arm64_linux:       "8a3c27d306249fddb90ddc5f38e449ddebde3d658d9a431b52b313fa66b3f1e1"
+    sha256 cellar: :any, x86_64_linux:      "bf5816ae908d9fa1648d3b1a4d1541b16a0fce21eebffd6876969fb00e970048"
   end
 
   depends_on "cmake" => :build
