@@ -1,8 +1,8 @@
 class PnpmAT10 < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://registry.npmjs.org/pnpm/-/pnpm-10.34.10.tgz"
-  sha256 "e1e379211d52c551571212c14ec5def5de6634ca3833e522088ae0ef9b796bc9"
+  url "https://registry.npmjs.org/pnpm/-/pnpm-10.34.11.tgz"
+  sha256 "e7971f0cd4bedfe1f481d2ed9653b63c812de100422277ecc81b012af3e11797"
   license "MIT"
   compatibility_version 1
 
