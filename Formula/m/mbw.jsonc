@@ -1,0 +1,43 @@
+{
+  "name": "mbw",
+  "desc": "Memory Bandwidth Benchmark",
+  "homepage": "https://github.com/raas/mbw/",
+  "url": "https://github.com/raas/mbw/archive/refs/tags/v2.0.tar.gz",
+  "version": "2.0",
+  "sha256": "557f670e13ff663086fe239e4184d8ca6154b004bd5fde2b0a748e5aa543c87f",
+  "license": "GPL-3.0-or-later",
+
+  "bottle": {
+    "rebuild": 0,
+    "root_url": "https://ghcr.io/v2/homebrew/core",
+    "manifest_sha256": "5b0659da566e1a7e5e9f9ecf866491a9cb76f89d5ea1b2f37504c3876edc191d",
+    "files": {
+      "arm64_golden_gate": { "cellar": "any_skip_relocation", "sha256": "f395582c9e801c022957806361cea8ef61a3e6ab1a5f99a7e9c8133f9e6eeeb9" },
+      "arm64_tahoe": { "cellar": "any_skip_relocation", "sha256": "1c8c88e772ba5c6cc57af7b79c0520750566523f94d643c00f5355333d176836" },
+      "arm64_sequoia": { "cellar": "any_skip_relocation", "sha256": "5d07a9cad29f80e14aa0abab7e8b5519729e401d876e84b59b400f5413a85a3a" },
+      "arm64_sonoma": { "cellar": "any_skip_relocation", "sha256": "43bba75f10ec5e1d0dead83ec5b9549e9c5afaec052c3b5684fe8dbebd485819" },
+      "arm64_ventura": { "cellar": "any_skip_relocation", "sha256": "8d8c490ebba8f65126392a3a5c15ecbd7531217b5f87a7e7f4c3de239d794c34" },
+      "arm64_monterey": { "cellar": "any_skip_relocation", "sha256": "c508f7394113b7bbfa8d128c8a67321a8539e212cca8384f63d16688a98c52dd" },
+      "arm64_big_sur": { "cellar": "any_skip_relocation", "sha256": "15ee30ee71405b25533e14618bd3541da3f13e310754e39278cef4a1f06eb6d9" },
+      "sonoma": { "cellar": "any_skip_relocation", "sha256": "e0d410a21a09a4a2da43b61128be02c0c4ff95381376036b7ae6ebb4f44e4cca" },
+      "ventura": { "cellar": "any_skip_relocation", "sha256": "0e7ba7c958e2386d613322712c44a50c3f3aaf22ec663fb550c84b3d2537ce09" },
+      "monterey": { "cellar": "any_skip_relocation", "sha256": "356d3527bf46cd56f25f2f8ed5e6150115fb3ec175100493c98ffbbafefa1344" },
+      "big_sur": { "cellar": "any_skip_relocation", "sha256": "63a8ba9a5eb2ffaf44f1535b8c3bcac2bd3ebc912a6daceae2ee01df6c89b13b" },
+      "arm64_linux": { "cellar": "any_skip_relocation", "sha256": "59fb54c3415e043a4eb29261d56613411126d676837894f159f6cb54d438ee0d" },
+      "x86_64_linux": { "cellar": "any_skip_relocation", "sha256": "07ba5ff41d1031bc549c646c8d7bfc9082ce02b0572d437cb0c840855814ebf0" },
+    },
+  },
+
+  "depends_on": { "cmake": "build" },
+
+  "install": ["cmake", "cmake --build", "cmake --install"],
+
+  "test": [
+    {
+      "run": "bin/mbw",
+      "args": ["8"],
+      "stdin": "0",
+      "output": "AVG\tMethod: MEMCPY\tElapsed",
+    },
+  ],
+}
