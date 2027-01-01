@@ -9,12 +9,12 @@ class Jiratui < Formula
   head "https://github.com/whyisdifficult/jiratui.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f744e944580ee0170bdc77a62b210f4a4e12f4fa448ebc98ffdd990449ab45b1"
-    sha256 cellar: :any, arm64_golden_gate: "a557edae09e873ff8f1b59688d3ad4cbebc70a8f8a91e25db13e592de3b4043e"
-    sha256 cellar: :any, arm64_tahoe:       "c94d446d001b46126aca0a156552a667efa5beca5fbffd1d949e00096becf227"
-    sha256 cellar: :any, arm64_sequoia:     "9b74696b8b41fe3e09f1c342d6a04fd28c23c54bf4605dbac170f717f2e711da"
-    sha256 cellar: :any, arm64_linux:       "5242bd56cf3c4d6a3a78ac4ee2ea89420b466f0877e8796079c4b11e008fe0b3"
-    sha256 cellar: :any, x86_64_linux:      "dd775b9e8d34ab04a67806c8e7609bda852a595b3a12347d791de2dab1f3864b"
+    manifest_sha256 "004f805bcb1acec9fb82e760908d19aca89c8c13f44bfc70f626605aea48d4d8"
+    sha256 cellar: :any, arm64_golden_gate: "652765734b5b626470b8cfdb12a9d17acb7ec8cdacb59675f5527b362513b9ce"
+    sha256 cellar: :any, arm64_tahoe:       "d8d5cd65777a3cbb2e8a9407669405ba973f611e0a1c549b15e8588d86c9a9e4"
+    sha256 cellar: :any, arm64_sequoia:     "3e41f0ca2628265fe69d540ce6d1a551bf3f5da6cd3b17d030eb56cfa65c11e9"
+    sha256 cellar: :any, arm64_linux:       "aea38f603da50256a7f3a182b1f56964730a13310e5c0c216da2a6cbc523d8d1"
+    sha256 cellar: :any, x86_64_linux:      "bf00464ed2b6b5b5f0fa4cf9b791cd7fb7b33091fa2812a92bcc9506f663b5cb"
   end
 
   depends_on "rust" => :build
