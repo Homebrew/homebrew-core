@@ -21,6 +21,11 @@ class Gowall < Formula
   resource "go-fitz" do
     url "https://github.com/gen2brain/go-fitz/archive/refs/tags/v1.24.15.tar.gz"
     sha256 "086b656bbb00c314083b7097b1d295f98034f4d75ffddf4fc706a5f1c3c5cf6b"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/Achno/gowall/refs/tags/v#{LATEST_VERSION}/go.mod"
+      regex(%r{github\.com/gen2brain/go-fitz\s+v?(\d+(?:\.\d+)+)}i)
+    end
   end
 
   deny_network_access!
