@@ -1,8 +1,8 @@
 class Hyx < Formula
   desc "Powerful hex editor for the console"
   homepage "https://yx7.cc/code/"
-  url "https://yx7.cc/code/hyx/hyx-2026.01.11.tar.xz"
-  sha256 "550863c9e6a2c0e2618c16a562c8ee995e88c1d30e62abfdf4ecb819b3c4df54"
+  url "https://yx7.cc/code/hyx/hyx-2027.01.01.tar.xz"
+  sha256 "b0cc9333e266568c8cfbc1f83e8c3435103b278cdeea747abe79f3ee883c5e9a"
   license "MIT"
 
   livecheck do
@@ -11,14 +11,12 @@ class Hyx < Formula
   end
 
   bottle do
-    manifest_sha256 "d283a0f5f7f21b0af7bd465c52cd5cd364650caad4644d7faafb9e10eccf9235"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2a3e356693c245261897ee631dd7651c789a8604931c1fb1abdba2576464f79"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02dc7c7794bf71ba86674791229d5a5a128e3b65a29e45a277138f488ecb0b7d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c036ff1df80bd3f6775c65cc746cef1b78de719338b2cec813183e4e18a1bd83"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "331d208afd17f67c2d297451462f66394d729c8260ed95fbe3b6f8baa7ad9da0"
-    sha256 cellar: :any_skip_relocation, sonoma:            "551a6a0ff4d2e4511f8d9992905f1ba983c2b30badfba6f5be0cffa62b83240b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0185c1cc5db86b21db59e9519419e65b7f70d118d627f363a7318aafbf2ce69"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "66f76d65ed139e22da8c4425dae64c28ed56c5ede6de83d57288d5e4dce5045f"
+    manifest_sha256 "1c72d9bb29bbfdfd2eb69eefd7ce3fc25f9bdd26f72fe90f618ff1f66f5602ae"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8f0279ca4f42ac45e3fe28b1348efd622aa1e175943a84e932ff8d0a0aa36b8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c429a64c8975ba597a7bfe62f7c2f35e8783262b0f6f46230fa3bd3d33f9464"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fefa177eebe33f500410d4639a2754dcfb63a0122bc9856f2435d404ada1b1cf"
+    sha256 cellar: :any,                 arm64_linux:       "bf0586565204f5a7a9ce0dd554d885bd1f014a753594ccad5990ea9415ee95cd"
+    sha256 cellar: :any,                 x86_64_linux:      "2e34ba1ead392c557e6664ba1b10d24dc47dfb346840ecc88550ff1608680bb3"
   end
 
   deny_network_access!
