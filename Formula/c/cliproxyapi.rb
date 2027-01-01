@@ -1,8 +1,8 @@
 class Cliproxyapi < Formula
   desc "Wrap Gemini CLI, Codex, Claude Code, Qwen Code as an API service"
   homepage "https://github.com/router-for-me/CLIProxyAPI"
-  url "https://github.com/router-for-me/CLIProxyAPI/archive/refs/tags/v8.1.42.tar.gz"
-  sha256 "6cec34e524c89df9a9b0aa7a1e3bdb9f26c9591afbb086d156aaf73e50f8a740"
+  url "https://github.com/router-for-me/CLIProxyAPI/archive/refs/tags/v8.2.0.tar.gz"
+  sha256 "ff54193ac3badf61e0153a5eeed88f6f8753054a6e06039dc404b9113c7a588a"
   license "MIT"
   head "https://github.com/router-for-me/CLIProxyAPI.git", branch: "main"
 
@@ -13,12 +13,12 @@ class Cliproxyapi < Formula
   end
 
   bottle do
-    manifest_sha256 "296f011b918fa20d41444b8e333509da9111f07cdb0cb1923b21c2165cc93298"
-    sha256 arm64_golden_gate: "8ac5ccfb08454b1f52be3fc966f409a67c1cb2ae928861a7b813c366dbe46a62"
-    sha256 arm64_tahoe:       "5d89fe143519704f4dd091788fc62dc49ef33fa391a65d9988f7efa8b4802496"
-    sha256 arm64_sequoia:     "dff98d62f690db1ae249cda117f6208de101703396d2d01f9bdf1dfbfda23a07"
-    sha256 arm64_linux:       "e6d86aaf42d09eb72f095bb3b108f2977da01416221afbb8b3268a612cc9a2d3"
-    sha256 x86_64_linux:      "8eca1ce578cbf07ce9ab58d91a30d5f4d4e12f19713298270ac074752328a680"
+    manifest_sha256 "17bf1cfa96dab603c4f43ffffe6ad64e1cd3d8105d1f703962536bbdb7b4886f"
+    sha256 arm64_golden_gate: "16b0557262f4e12ae4338f9325fa5d23c177950ac1f2f8d7fa55cb13dc3ef157"
+    sha256 arm64_tahoe:       "ce4ef697a6876f0d2a860afe9de3bdca9b95d1249b0c5ba8974a934bcdc0bfde"
+    sha256 arm64_sequoia:     "c188b8d4a6a0730134fc865b0bfb424fb8d1ba34536cfb0b248ebe75596500bb"
+    sha256 arm64_linux:       "2168b090c4cb256a6426b5da766c2e412d0424a68d5b57757840882f94d170b4"
+    sha256 x86_64_linux:      "6df9551871000d1bed7522b456349d08cca6a5984ba4593a774c4b428cf7d3b5"
   end
 
   depends_on "go" => :build
