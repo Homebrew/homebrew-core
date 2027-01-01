@@ -1,8 +1,8 @@
 class Faudio < Formula
   desc "Accuracy-focused XAudio reimplementation for open platforms"
   homepage "https://fna-xna.github.io/"
-  url "https://github.com/FNA-XNA/FAudio/archive/refs/tags/26.12.tar.gz"
-  sha256 "34686965d6bcf0199c96bff25a17b00513bb032d6340aaf9b81d74f12e4f14dc"
+  url "https://github.com/FNA-XNA/FAudio/archive/refs/tags/27.01.tar.gz"
+  sha256 "5f3e597d6df6738da06d1bf4b3166a5ee085608e9c9bb4b6e8a9bea3f82cdfa9"
   license "Zlib"
   head "https://github.com/FNA-XNA/FAudio.git", branch: "master"
 
