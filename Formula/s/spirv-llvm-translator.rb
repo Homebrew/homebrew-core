@@ -7,12 +7,12 @@ class SpirvLlvmTranslator < Formula
   compatibility_version 2
 
   bottle do
-    manifest_sha256 "01ef047914aa19ef893a5ccf49cfed56a5240aa745e58505794cafa4574c06b5"
-    sha256 cellar: :any, arm64_golden_gate: "4f0336bbc9310cf2e946dea1c72394d3b8e4f199d9ed13803be394b1156cc719"
-    sha256 cellar: :any, arm64_tahoe:       "8f16f9f5d8151bdad0a0e90350e4baf18bfb1cbafb39625d15be72a4edc36926"
-    sha256 cellar: :any, arm64_sequoia:     "a53a4771b179f1ddec63266286959ac6eb48f314563fd9f327e54e38115ee9b1"
-    sha256 cellar: :any, arm64_linux:       "a0d863161b72ceeb95a7483a3167c814cf02ec3b56d71f473862d3a959a29d02"
-    sha256 cellar: :any, x86_64_linux:      "e391c370c6f60a18086e1023ef3f99528972bb6d6d0cdd06bd1747f9f52ff31f"
+    manifest_sha256 "4a08278e47c441ea131c941e021d3dc631d749cdd397acf8cbabf2898caf401c"
+    sha256 cellar: :any, arm64_golden_gate: "f8f8d2d4bc688a275328619519c68d2c75562dea89998f9d0b47e197ac893310"
+    sha256 cellar: :any, arm64_tahoe:       "2663297ede18b9251edde6777af9cf1f314a59db30232274084c90f5c9c19efc"
+    sha256 cellar: :any, arm64_sequoia:     "a2fb692eb87fc7a87d0350334c0e3fc8239c48f1451acae53c532c804ce3cec4"
+    sha256 cellar: :any, arm64_linux:       "2cb2fe7db42b5aaa205091ddf42759b22472e0107bd21a7422a4fbb842f3fdc0"
+    sha256 cellar: :any, x86_64_linux:      "60bc1ba8f087f28b9a665b46ef4c8d2fe37e39aae1dafd4a825da53451ca2beb"
   end
 
   depends_on "cmake" => :build
