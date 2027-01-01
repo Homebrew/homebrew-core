@@ -1,8 +1,8 @@
 class Litra < Formula
   desc "Control Logitech Litra lights from the command-line"
   homepage "https://github.com/timrogers/litra-rs"
-  url "https://github.com/timrogers/litra-rs/archive/refs/tags/v3.4.0.tar.gz"
-  sha256 "e38b4e012ca3de7a4c67fa4a6c84c9d83b5a9b7b9a32793ac7711794c5da6bbc"
+  url "https://github.com/timrogers/litra-rs/archive/refs/tags/v3.4.1.tar.gz"
+  sha256 "5cd85d73b42d6304f3697396257051964d63ce460751dd731b98f942363907b8"
   license "MIT"
   head "https://github.com/timrogers/litra-rs.git", branch: "main"
 
