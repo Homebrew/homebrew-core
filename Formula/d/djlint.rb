@@ -3,18 +3,18 @@ class Djlint < Formula
 
   desc "Lint & Format HTML Templates"
   homepage "https://djlint.com"
-  url "https://files.pythonhosted.org/packages/39/69/b6ea34786be975ff4687f04b7488991779bffef487a7aadb41dda8af3a41/djlint-1.55.3.tar.gz"
-  sha256 "88e027758a6a006a07ae29ae452f060549b0ad7f74e23625247a7a7d9e213861"
+  url "https://files.pythonhosted.org/packages/4f/6d/aa06a219af002789ac44923feb9195e25050e9d437af932761313c23f974/djlint-1.55.6.tar.gz"
+  sha256 "20f2c5ae3c7c1b83a0ecfe042605fd98d10338e4baa1918dc3862e8f790b77d5"
   license "GPL-3.0-or-later"
   head "https://github.com/djlint/djLint.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2ca236367525a86a3434f5f0f41e2892c921345d627a9d842b71c0ab65073983"
-    sha256 cellar: :any, arm64_golden_gate: "b21943ff55b66c7267ecd3240e2ffac2c0b8a75a935db32561a8d4be215c35c7"
-    sha256 cellar: :any, arm64_tahoe:       "2e64f19b4190d12d28eef14e376446b4b47d2a18c3b6770a77fb1f7232749ca0"
-    sha256 cellar: :any, arm64_sequoia:     "15967e04effe60b45364f44daf0aa685f113a8e760a8be2c408ce2108151e477"
-    sha256 cellar: :any, arm64_linux:       "463111de2fc96632a975b8fdbbdbb52a160c581e04ffc99c18a44fa78e7d11f2"
-    sha256 cellar: :any, x86_64_linux:      "0e88f3f4d498f0ff90ad6c2ceed878125415136700cbff72d6dc6f1cf135271f"
+    manifest_sha256 "63a601a9569993a927589bdd280d3afc6798a861da335fc7226af537ee2f0b4a"
+    sha256 cellar: :any, arm64_golden_gate: "fc0d3963537eb4c21d37f2ea04d54ea25ddd89c500391dd1372d5e02d82bff1c"
+    sha256 cellar: :any, arm64_tahoe:       "b36e53321e24e4243a6caee9796acd5eb96582a93e9e71bc7a9d5526b63939c4"
+    sha256 cellar: :any, arm64_sequoia:     "4c8bcd88ae1666c2704327f8bb484e9be0dda8ef8df241e4c0f47ba226bfdc43"
+    sha256 cellar: :any, arm64_linux:       "9ea672ef19bed7619e7125f62ff60959b0b011d241d9f257b6aa94adfa8e6d6d"
+    sha256 cellar: :any, x86_64_linux:      "c42ce37cef9ca2aed564a219abab870487b162d89f49c794e9b00add186293a2"
   end
 
   depends_on "libyaml"
@@ -26,8 +26,8 @@ class Djlint < Formula
   end
 
   resource "cssbeautifier" do
-    url "https://files.pythonhosted.org/packages/8f/b2/ed2890f0862fea7b79bb5224e22b2393376fdcd8f4b4e24dbbf1e9256d23/cssbeautifier-2.0.3.tar.gz"
-    sha256 "2c2fd129342561029de86b1744efa231c9fafe26023dbc988a1deb0ca0f5c845"
+    url "https://files.pythonhosted.org/packages/43/12/d68b3ff67f52bcba2b55cc8ac681ffa4d092039f232cf74742b80d9140c0/cssbeautifier-2.1.0.tar.gz"
+    sha256 "35c239c67c1f82d3ff82803198ae895a1480fc026ad15aa902f794f0e514488b"
   end
 
   resource "editorconfig" do
@@ -36,8 +36,8 @@ class Djlint < Formula
   end
 
   resource "jsbeautifier" do
-    url "https://files.pythonhosted.org/packages/2e/81/e0e11e305caa89831a0c8e555638d588c28b426d1105e734e113b00efd5d/jsbeautifier-2.0.3.tar.gz"
-    sha256 "9579d4e9dbaa00383f3efdff4c98c8140bb85ba319398e8b97cdaba27abd6ba3"
+    url "https://files.pythonhosted.org/packages/bd/77/324f444e23c672ac5fd3853cebebc81a4f3c279085c774b6d0ed37a4d835/jsbeautifier-2.1.0.tar.gz"
+    sha256 "4efabe5c228f4c97f5ee6ca0a9c5699cc8bbf46e0858954621621ac43ac472ff"
   end
 
   resource "json5" do
