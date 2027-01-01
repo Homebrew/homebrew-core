@@ -1,8 +1,8 @@
 class LeafMarkdownViewer < Formula
   desc "Terminal Markdown previewer with a GUI-like experience"
   homepage "https://leaf.rivolink.mg/"
-  url "https://github.com/RivoLink/leaf/archive/refs/tags/1.29.4.tar.gz"
-  sha256 "b212851d2c1e7528bf7d4ea03ddf8e16dea1530e485e35512dcf66ab35bf8c8f"
+  url "https://github.com/RivoLink/leaf/archive/refs/tags/1.29.5.tar.gz"
+  sha256 "cad5ad5060dc5a1b3f33c8997337a196ae031bd1bec87c2aeb31ccf39f1c652f"
   license "MIT"
   head "https://github.com/RivoLink/leaf.git", branch: "main"
 
