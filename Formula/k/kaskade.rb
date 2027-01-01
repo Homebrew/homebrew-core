@@ -235,6 +235,11 @@ class Kaskade < Formula
   resource "tree-sitter-json" do
     url "https://github.com/tree-sitter/tree-sitter-json/archive/refs/tags/v0.24.8.tar.gz"
     sha256 "acf6e8362457e819ed8b613f2ad9a0e1b621a77556c296f3abea58f7880a9213"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/sauljabin/kaskade/refs/tags/v#{LATEST_VERSION}/uv.lock"
+      regex(/name = "tree-sitter-json"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "truststore" do
