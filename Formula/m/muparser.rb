@@ -1,12 +1,11 @@
 class Muparser < Formula
   desc "C++ math expression parser library"
   homepage "https://github.com/beltoforion/muparser"
-  url "https://github.com/beltoforion/muparser/archive/refs/tags/v2.3.5.tar.gz"
-  sha256 "20b43cc68c655665db83711906f01b20c51909368973116dfc8d7b3c4ddb5dd4"
+  url "https://github.com/beltoforion/muparser/archive/refs/tags/v2.4.0.tar.gz"
+  sha256 "efe2cbb20e7beb9ecb6c236ebe99277d2afed751fbb49d8785856a8e02bb3e25"
   license "BSD-2-Clause"
-  revision 2
-  compatibility_version 1
-  head "https://github.com/beltoforion/muparser.git", branch: "master"
+  compatibility_version 2
+  head "https://github.com/beltoforion/muparser.git", branch: "main"
 
   bottle do
     rebuild 1
