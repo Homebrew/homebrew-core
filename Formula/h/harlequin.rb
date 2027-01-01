@@ -215,11 +215,21 @@ class Harlequin < Formula
   resource "tree-sitter-html" do
     url "https://github.com/tree-sitter/tree-sitter-html/archive/refs/tags/v0.23.2.tar.gz"
     sha256 "21fa4f2d4dcb890ef12d09f4979a0007814f67f1c7294a9b17b0108a09e45ef7"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tconbeer/harlequin/refs/tags/v#{LATEST_VERSION}/uv.lock"
+      regex(/name = "tree-sitter-html"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "tree-sitter-java" do
     url "https://github.com/tree-sitter/tree-sitter-java/archive/refs/tags/v0.23.5.tar.gz"
     sha256 "cb199e0faae4b2c08425f88cbb51c1a9319612e7b96315a174a624db9bf3d9f0"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tconbeer/harlequin/refs/tags/v#{LATEST_VERSION}/uv.lock"
+      regex(/name = "tree-sitter-java"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "tree-sitter-javascript" do
@@ -230,6 +240,11 @@ class Harlequin < Formula
   resource "tree-sitter-json" do
     url "https://github.com/tree-sitter/tree-sitter-json/archive/refs/tags/v0.24.8.tar.gz"
     sha256 "acf6e8362457e819ed8b613f2ad9a0e1b621a77556c296f3abea58f7880a9213"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tconbeer/harlequin/refs/tags/v#{LATEST_VERSION}/uv.lock"
+      regex(/name = "tree-sitter-json"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "tree-sitter-markdown" do
@@ -250,21 +265,41 @@ class Harlequin < Formula
   resource "tree-sitter-rust" do
     url "https://github.com/tree-sitter/tree-sitter-rust/archive/refs/tags/v0.24.2.tar.gz"
     sha256 "061e90a539a55a6aa65dceb0ad6425c50ab1a6e3e6d4ba430e2795ed4550f10e"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tconbeer/harlequin/refs/tags/v#{LATEST_VERSION}/uv.lock"
+      regex(/name = "tree-sitter-rust"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "tree-sitter-sql" do
     url "https://github.com/DerekStride/tree-sitter-sql/releases/download/v0.3.13/tree-sitter-sql-v0.3.13.tar.gz"
     sha256 "4c1c0317d44eaea101f37e15f32f4ce49fe06185642558fba4cec56b7c4c6f7a"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tconbeer/harlequin/refs/tags/v#{LATEST_VERSION}/uv.lock"
+      regex(/name = "tree-sitter-sql"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "tree-sitter-toml" do
     url "https://github.com/tree-sitter-grammars/tree-sitter-toml/archive/refs/tags/v0.7.0.tar.gz"
     sha256 "7d52a7d4884f307aabc872867c69084d94456d8afcdc63b0a73031a8b29036dc"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tconbeer/harlequin/refs/tags/v#{LATEST_VERSION}/uv.lock"
+      regex(/name = "tree-sitter-toml"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "tree-sitter-xml" do
     url "https://github.com/tree-sitter-grammars/tree-sitter-xml/archive/refs/tags/v0.7.0.tar.gz"
     sha256 "4330a6b3685c2f66d108e1df0448eb40c468518c3a66f2c1607a924c262a3eb9"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tconbeer/harlequin/refs/tags/v#{LATEST_VERSION}/uv.lock"
+      regex(/name = "tree-sitter-xml"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "tree-sitter-yaml" do
