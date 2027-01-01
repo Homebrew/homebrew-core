@@ -4,6 +4,7 @@ class SevenKingdomsAmbition < Formula
   url "https://downloads.sourceforge.net/seven-kingdoms-ambition/v3.2.16/seven-kingdoms-ambition-code-v3.2.16.zip"
   sha256 "b3988f28591b4b186597b66bafb6bd38f35fa18a8d3b10b0e447bcb1a342fe83"
   license "GPL-2.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
