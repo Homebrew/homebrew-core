@@ -3,8 +3,8 @@ class Hk < Formula
   homepage "https://hk.jdx.dev"
   # pull from git tag to get submodules
   url "https://github.com/jdx/hk.git",
-      tag:      "v2.19.0",
-      revision: "da0db6ea832c22d4b58781be0bcc01e359a7bfed"
+      tag:      "v2.20.0",
+      revision: "65d4c322deb6d3b2767ff846c8cbfb4768bf53ea"
   license "MIT"
   head "https://github.com/jdx/hk.git", branch: "main"
 
