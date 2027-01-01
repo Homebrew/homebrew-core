@@ -28,12 +28,12 @@ class Rdkit < Formula
   end
 
   bottle do
-    manifest_sha256 "e27682971ddd118672eae5647b494b4224eb045858dc10b407d188dd3dae60e2"
-    sha256 cellar: :any, arm64_golden_gate: "e86c1140eede5ff97d878ced120e48b78b215003101c77f5dfeff84ea6dd98a4"
-    sha256 cellar: :any, arm64_tahoe:       "f155149a33d4ffcd46cb23fb429ed1382d403997027a4fb062996196686dfa48"
-    sha256 cellar: :any, arm64_sequoia:     "1068408ad61215dd68ee717333707eaa3c616f4f7fe4cfe0b4f54d32d50777b5"
-    sha256 cellar: :any, arm64_linux:       "0b98c8e1b0382c34dcd42a1e64701097f3b8248a368d815adf360c311e2ded25"
-    sha256 cellar: :any, x86_64_linux:      "ae53d2b11a8029eb366033e7ed93eea26e2f976f493cad78395b62afc0b8788d"
+    manifest_sha256 "a055ada32168d5ccd217fd5604930fbbc97990ac70a826eecca53dbc4777fe23"
+    sha256 cellar: :any, arm64_golden_gate: "d970ee7b2322e439513e8f8821fffd0dffc80b3c0b120f74d0a494cabb49c9af"
+    sha256 cellar: :any, arm64_tahoe:       "be4397c2c61ee021d7c743699abfcb16dea9aa116f459b353c02d5bbe6de5c6f"
+    sha256 cellar: :any, arm64_sequoia:     "7d0bd699791fd182948b57e702d31e33bda98c8521315bf68f06f2b06fcd0692"
+    sha256 cellar: :any, arm64_linux:       "0c54733a823c0715afd5907cd3802b2e989cbf2ecaa711613fcd88870a191a96"
+    sha256 cellar: :any, x86_64_linux:      "d2c91c0fe640edb05bf14cd6f66efd2ad80536353f9fc5855b4b498fef13023e"
   end
 
   depends_on "catch2" => :build
