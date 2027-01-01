@@ -62,7 +62,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           core: true
           cask: false
@@ -114,7 +114,7 @@ jobs:
           echo upload="${DISPATCH_BUILD_BOTTLE_UPLOAD}"
 
       - name: Pre-test steps
-        uses: Homebrew/actions/pre-build@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/pre-build@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           bottles-directory: ${{ env.BOTTLES_DIR }}
           cleanup: ${{ matrix.cleanup }}
@@ -131,7 +131,7 @@ jobs:
 
       - name: Post-build steps
         if: always()
-        uses: Homebrew/actions/post-build@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/post-build@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           runner: ${{ matrix.runner }}
           cleanup: ${{ matrix.cleanup }}
@@ -160,7 +160,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           core: true
           cask: false
@@ -174,12 +174,12 @@ jobs:
 
       - name: Configure Git user
         id: git-user-config
-        uses: Homebrew/actions/git-user-config@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/git-user-config@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           username: ${{ case(github.actor == 'github-actions[bot]', 'BrewTestBot', github.actor) }}
 
       - name: Set up commit signing
-        uses: Homebrew/actions/setup-commit-signing@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/setup-commit-signing@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           signing_key: ${{ secrets.BREWTESTBOT_SSH_SIGNING_KEY }}
 
@@ -212,7 +212,7 @@ jobs:
           echo "head_sha=$(git -C "$HOMEBREW_CORE_PATH" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Push commits
-        uses: Homebrew/actions/git-try-push@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/git-try-push@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           # A rerun may push to an open PR, which needs to trigger CI.
           token: ${{ case(github.run_attempt == '1', github.token, secrets.HOMEBREW_GITHUB_PUBLIC_REPO_TOKEN) }}
@@ -224,7 +224,7 @@ jobs:
 
       - name: Open PR with bottle commit
         id: create-pr
-        uses: Homebrew/actions/create-pull-request@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/create-pull-request@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           token: ${{secrets.HOMEBREW_GITHUB_PUBLIC_REPO_TOKEN}}
           base: ${{github.ref}}
@@ -302,7 +302,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - name: Post comment on failure
-        uses: Homebrew/actions/post-comment@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/post-comment@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           token: ${{secrets.GITHUB_TOKEN}}
           issue: ${{inputs.issue}}
