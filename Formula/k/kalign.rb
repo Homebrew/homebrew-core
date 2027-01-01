@@ -1,17 +1,17 @@
 class Kalign < Formula
   desc "Fast multiple sequence alignment program for biological sequences"
   homepage "https://github.com/TimoLassmann/kalign"
-  url "https://github.com/TimoLassmann/kalign/archive/refs/tags/v4.0.1.tar.gz"
-  sha256 "336703918b3ccb20d976940aca302887604e97b5dcfaf1bf0fbef80cc33be671"
+  url "https://github.com/TimoLassmann/kalign/archive/refs/tags/v4.0.2.tar.gz"
+  sha256 "461fa9dde5902b6a5bbb46a13a34e569af161bc679e6ed46924829f74e356bae"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "4262b2cf1a73417b17bdf7992c92f563ccf15e74574586724018876b987b3768"
-    sha256 cellar: :any, arm64_golden_gate: "af9805725ac69dddf6d0d07ca50d43cc5866064ec6dba08c67f497dad4f10392"
-    sha256 cellar: :any, arm64_tahoe:       "3830afb12800e4fb620d6539a83b7d9e26560bbcc2036ee9b754e36a31fed601"
-    sha256 cellar: :any, arm64_sequoia:     "10a02d5d1e335150902169210e5c6907510a95c53bf28d14f69dc0e43682aad8"
-    sha256 cellar: :any, arm64_linux:       "d901052afe62cc5990680fc4713a1b90f7cbaa642a4ccdaa7c21f2271bbd52ae"
-    sha256 cellar: :any, x86_64_linux:      "4bb44f52635ece95283560812cd5c897c2614e5a2faadeff11696e1ea2d0228d"
+    manifest_sha256 "efe32c9858e7331864ee332e81288b1c82aa23b89f888650ecf0597ae38f23a2"
+    sha256 cellar: :any, arm64_golden_gate: "aa24058a1afcb77c63941a7074482b385d2207c720969746122a084b31c22586"
+    sha256 cellar: :any, arm64_tahoe:       "e906f1e3fbe50f9596c0b056560a23724665bc9a99bede089e47ab443fb8d47f"
+    sha256 cellar: :any, arm64_sequoia:     "68c45916cd24dff0d9b750a41e830fd82454056e9f3490c8e3236a390c1af451"
+    sha256 cellar: :any, arm64_linux:       "0a53631e9f1ab2412810ad1c6b3f6c728087f3914befd038d3a3ee7e60b731e9"
+    sha256 cellar: :any, x86_64_linux:      "e5235edaec4c2c352e1595b65f5dda0f26a63334d9d56294b2ac31719be83a16"
   end
 
   depends_on "cmake" => :build
