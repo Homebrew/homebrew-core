@@ -1,8 +1,8 @@
 class Cimg < Formula
   desc "C++ toolkit for image processing"
   homepage "https://cimg.eu/"
-  url "https://cimg.eu/files/CImg_4.1.1.zip"
-  sha256 "8205d7c4dbb859cdc88bfcfb99d740f1bccc447cd2bc925a49b00a52790c3944"
+  url "https://cimg.eu/files/CImg_4.1.2.zip"
+  sha256 "1563349cb435e555d953d27fbfdef6bc859e770c988c6f8e743b68c672c1f5db"
   license "CECILL-2.0"
   compatibility_version 1
 
