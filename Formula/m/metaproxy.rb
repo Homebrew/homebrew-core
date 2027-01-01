@@ -14,12 +14,12 @@ class Metaproxy < Formula
   end
 
   bottle do
-    manifest_sha256 "bec06986b4af15edf16afa6e3277240286a5b4cc2c82af0e48f4fa9d8671d454"
-    sha256 cellar: :any, arm64_golden_gate: "7b7ffac27f4debb6ec058d8ccc61d926d31f91fea947288e0d52d88333c73181"
-    sha256 cellar: :any, arm64_tahoe:       "8ac183c93dc78f2066868915f72f858db157008ce58d80b82d446b9938f0da3a"
-    sha256 cellar: :any, arm64_sequoia:     "c51b6a1cc99a63089279a967cda7bcec632910dd1214ecc18fd0356e38b26dfd"
-    sha256 cellar: :any, arm64_linux:       "3fe38cbfdcb23552df7f3747b62f53b6b801ca917aa321116ecc11b7e51c250a"
-    sha256 cellar: :any, x86_64_linux:      "c30268d5d2aedd798c9d03d8aa283d602ac8ea04ffe08c9da20a7683b04bef1e"
+    manifest_sha256 "e8fcd67ad37798596fcbab341d2c04d61918158d889fac31ccb15cc6d6f83b9e"
+    sha256 cellar: :any, arm64_golden_gate: "a51b2ac12e32eb25f7093fa94e3bcd91c7ac81ffba1d0a30203b2b628a6e8c18"
+    sha256 cellar: :any, arm64_tahoe:       "1a0e5a8e7fbf220dcdeb68298ba80d9059c142e8990e5c4983dc205c4685454e"
+    sha256 cellar: :any, arm64_sequoia:     "25db3b196ff8281e9b9fed9de019bc73107a9f2ddf42fd02c3a95d2becca74f1"
+    sha256 cellar: :any, arm64_linux:       "b8975f7b0df774cef0f6aab556574f5bf0665f77f7cf07dfe328904ce6544ba0"
+    sha256 cellar: :any, x86_64_linux:      "9a6de64d45062709986571768813c990b097a184d0ac216d7e3002c89093d426"
   end
 
   depends_on "pkgconf" => :build
