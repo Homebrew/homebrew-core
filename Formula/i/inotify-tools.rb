@@ -7,9 +7,9 @@ class InotifyTools < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e8eef45eb8aa0e4b4e77f1e2f513fdc1816269b61a6cb9c80d70ac6151cda439"
-    sha256 cellar: :any, arm64_linux:  "593a933e11e03eec04d6a3db9f92edb073728297a4d50319c0ca5df391bd70be"
-    sha256 cellar: :any, x86_64_linux: "3d57975a02f8cd5685aa77cd0e8ab9d3f65275350b189e32663264f1cf423717"
+    manifest_sha256 "baeb8dd045934633e4257a060e53ed3c7c3000522dcd59cfea0496f7699d831c"
+    sha256 cellar: :any, arm64_linux:  "2672d23d3431d6dfc81849679cd3badac505bc341968103b1d83d1abab3c48bc"
+    sha256 cellar: :any, x86_64_linux: "59d4c68161991d08bd693ec42c3d307ba0feffd62312ee8436f1d1b7d10d58f0"
   end
 
   depends_on "rust" => :build
