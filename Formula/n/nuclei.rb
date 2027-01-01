@@ -7,14 +7,12 @@ class Nuclei < Formula
   head "https://github.com/projectdiscovery/nuclei.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "0822312341101269fa8043c8be698614a4637431f4d94daa9968dd85baa585cd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "686718dd4f273fffc30a9e7af1aadf0723bbd9d0032d812c1a06457035477054"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8d0c64e09343f95f1afd89c84ad73051931de9ec28648e6a2f0baa492bd65fc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06fb27168c496a8b99dc97450369e7c044ac44833b62413bceebcb8bf96e1ebe"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "eedf87c6e5efcc42bd5f7b06fa2141cd3df9572376da9a28b4e58bed66717508"
-    sha256 cellar: :any_skip_relocation, sonoma:            "d1ab57416a2c71a5d940593f8a55d3bfe13cdd918bb93c3db1eb246fb9f6c214"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fbe81d5ddca4a68e4255f317d0f8f2e1d92898b534ac97175249a840e6e28ee6"
-    sha256 cellar: :any,                 x86_64_linux:      "3856a91aa7ff88a791f7c1f16e1feac256c6ed9a967d1ce461a2bd5a0cb67742"
+    manifest_sha256 "633e4dd31aade254532ca2ac4f1916d919cf5a1513cf40866e790638d1fb74f7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "09fa1840dacce5e006ad4c87cbf8d5f1fe207dc60466b03e9f980e8004e300eb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7af3f233f46b42a48ffbd60d7dc1ac8449a73921a58ef4cabfdc2e386d4a9216"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "133d5173713f26f91957a589faab26070927db5c26d5343e51d14174b4c141be"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ae47f2917cd0fff082f672fc3b0138a5d0b5b9864011ce108e8306f9abdcee55"
+    sha256 cellar: :any,                 x86_64_linux:      "51da9002e3d15c1f09a520ecd602ff04e20ac1f3c61f3a6cba772e1cb9961184"
   end
 
   depends_on "go" => :build
