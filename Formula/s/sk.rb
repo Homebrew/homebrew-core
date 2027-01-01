@@ -12,12 +12,12 @@ class Sk < Formula
   end
 
   bottle do
-    manifest_sha256 "4ada5d17da2989568aceb9322b9a275331eb6c0ae352c5fbd327b1c559857760"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33be2742276023fddf10e232c4eb755b2dcb6167b8fd16a37d07f5e5cab72761"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dcf7c6692de00f237d8ea726e9e8d37f3c50b54b55b52e62fb6ff1f0b6513802"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "55092cf36752f22d26ebd3485043dd78a7fa9c5e28d88c3a33d61f88f19f9be9"
-    sha256 cellar: :any,                 arm64_linux:       "fa28079d1d314fac1880fa87b6e8ed945dc7fa0c3c8469efaf14d7581076df59"
-    sha256 cellar: :any,                 x86_64_linux:      "7ef102e1abc1a92af8e837bbb0e3be2ae8da51ed3ecaf0c2f557c0a26e35f379"
+    manifest_sha256 "01219ff95f92423e438bf019d8f23d357ba4e70d4fdda0f6fa4bfbd769eaa47e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "465ba72192edea3c5cf6810a3664861e6f5d4ad3f0d82b6c238480809af954b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7e2850a1dc6dff4701aa9e13532b139feecc35cae7b5c84a75e42880b5440cec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e84da605f949a2204a081b6cf22096fef63bc943e3f7b49ee70bc0e1bdad9950"
+    sha256 cellar: :any,                 arm64_linux:       "98da15a837aef24d5cbf7dee2c271e1ceb37efeb350a0765c322b93bb124831b"
+    sha256 cellar: :any,                 x86_64_linux:      "cc8c92afa53660cb1b724dfd0abe643d1adcc628551c5fc045ac65bea180c097"
   end
 
   depends_on "rust" => :build
