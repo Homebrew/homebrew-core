@@ -1,10 +1,30 @@
 class Enigma < Formula
   desc "Puzzle game inspired by Oxyd and Rock'n'Roll"
   homepage "https://www.nongnu.org/enigma/"
-  url "https://github.com/Enigma-Game/Enigma/releases/download/1.30/Enigma-1.30-src.tar.gz"
-  sha256 "ae64b91fbc2b10970071d0d78ed5b4ede9ee3868de2e6e9569546fc58437f8af"
   license "GPL-2.0-or-later"
-  revision 1
+  revision 2
+
+  stable do
+    url "https://github.com/Enigma-Game/Enigma/releases/download/1.30/Enigma-1.30-src.tar.gz"
+    sha256 "ae64b91fbc2b10970071d0d78ed5b4ede9ee3868de2e6e9569546fc58437f8af"
+
+    # Fix saving of corrupted score files, which stop Enigma from starting again.
+    # Whether this happens depends on the compiler. Remove with the next release.
+    # https://github.com/Enigma-Game/Enigma/issues/87
+    patch do
+      url "https://github.com/Enigma-Game/Enigma/commit/70662889358bd1cc0a4bd47de0cc507e8123e63b.patch?full_index=1"
+      sha256 "91c1868a3df7b180fe2883c416b85c0e5c7dd7fb52efdd8bcab81dd05acace23"
+      type :backport
+      resolves "https://github.com/Enigma-Game/Enigma/issues/87"
+    end
+
+    # Add an include that the patch above needs to build with GCC
+    patch do
+      url "https://github.com/Enigma-Game/Enigma/commit/ab9967a7c7440ce5d3908c8b6eb63cb5a22cfef1.patch?full_index=1"
+      sha256 "301a76d419388918bc2560bb6887c8cc5e9700f5d169f42b8bf6eb1bd0a25566"
+      type :backport
+    end
+  end
 
   livecheck do
     url :stable
