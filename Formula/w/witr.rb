@@ -1,8 +1,8 @@
 class Witr < Formula
   desc "Why is this running?"
   homepage "https://github.com/pranshuparmar/witr"
-  url "https://github.com/pranshuparmar/witr/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "cca75c768d15d535302ddfb7caaf2932a06f2a791718b0c126468844f9635ef5"
+  url "https://github.com/pranshuparmar/witr/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "e4ad5586977cdf6889b6c6ca8f6e4277619be259babad64529820a795f6a7329"
   license "Apache-2.0"
 
   bottle do
