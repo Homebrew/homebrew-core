@@ -9,12 +9,12 @@ class Eigenpy < Formula
   head "https://github.com/stack-of-tasks/eigenpy.git", branch: "devel"
 
   bottle do
-    manifest_sha256 "fefd77bfcbb69037a598849babea95cdbbe3ae62f7189f46514da91cd29bd6a4"
-    sha256 cellar: :any, arm64_golden_gate: "6455685317389b3e90ea7f95116ffe001b2e51f6221b41c8a7b46419a0cb5014"
-    sha256 cellar: :any, arm64_tahoe:       "fa2f7a30be9d9f01463a3b1a769ab051fb3f61bbfa109f82550d21e3ae97b99d"
-    sha256 cellar: :any, arm64_sequoia:     "c27d6da72b344032ddbf9913e7913ef4cabac66f86ed3494f47768542585744e"
-    sha256 cellar: :any, arm64_linux:       "c324797f90dd3d1e8b2fc7044d1da484714e6ab5f1ef06de3d66779f1bb2890c"
-    sha256 cellar: :any, x86_64_linux:      "8a10b46039b574035e36159b36bf8a6a7aadd1220b539faa2217470392969ac4"
+    manifest_sha256 "cc2a601f52174ecfe9da6c5fd4ba44348e7d08a519d1a999d698798bca10e2d7"
+    sha256 cellar: :any, arm64_golden_gate: "6521aa4f8e66f3455f1676d3e8a72328bbf5eb0f94972328b6a79fd203a49f9b"
+    sha256 cellar: :any, arm64_tahoe:       "8e6b45a03b759bda1a33e92300d9286bab1b3e69cc96a176aae497a51325f1f0"
+    sha256 cellar: :any, arm64_sequoia:     "81ec4f19a54c7a218342f2a18de5f41ebebd2e09ec958f6ebd7712f72cc8c58f"
+    sha256 cellar: :any, arm64_linux:       "3fdc44f00843f7b6207b335a7e0456f0962443e247831c8ba9dcc167ecb89859"
+    sha256 cellar: :any, x86_64_linux:      "7f44e954d06aadf91e05e1c71d10749a8f18fef3bed5d7c9d1c017534ae998a5"
   end
 
   depends_on "boost" => :build
