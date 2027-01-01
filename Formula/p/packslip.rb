@@ -1,8 +1,8 @@
 class Packslip < Formula
   desc "Signed release manifest for vendor binaries"
   homepage "https://packslip.dev"
-  url "https://github.com/jdx/packslip/archive/refs/tags/v1.13.0.tar.gz"
-  sha256 "fb1707c39186adf1cd7a929f2d05e26f5d94d1a0eb9db357d38ba684c03fc79e"
+  url "https://github.com/jdx/packslip/archive/refs/tags/v1.13.1.tar.gz"
+  sha256 "de36715cf9896182fc6dd2baaef4e56c2226ada1dc0cc6762a461acc298e52da"
   license "MIT"
   head "https://github.com/jdx/packslip.git", branch: "main"
 
