@@ -19,12 +19,12 @@ class NextpnrIce40 < Formula
   end
 
   bottle do
-    manifest_sha256 "8f7f02fff1089613c9e48994e2cf543deeafa10c9f843780f6c243ccc0a02737"
-    sha256 cellar: :any, arm64_golden_gate: "d97901ecf10487fd92f7f34a193e1e0698499ca040003f9841ce676d42bc5f7a"
-    sha256 cellar: :any, arm64_tahoe:       "7f02efbd0f4bc7f93ffe34d0c640b59fc0cf942de0831832e39a880f6fe11e11"
-    sha256 cellar: :any, arm64_sequoia:     "3b43f3393502055f80869b1f9a4da0dfd12ea09e26dcfc334e03ed3eddf79ab0"
-    sha256 cellar: :any, arm64_linux:       "84f4dc9f9b0703b535b08fbd277702e0ae7528521bfb0f749df49bcaff0c844a"
-    sha256 cellar: :any, x86_64_linux:      "1d081f85065dc8535c8e9fb85ee16b99a2cc6f04be83d4ad4aaaa3daa9906fc7"
+    manifest_sha256 "52514a6fc10a0e23c5e88a01f81f9f90c373958545dbecba4e57a5f67a3f5c60"
+    sha256 cellar: :any, arm64_golden_gate: "04728b56a72faeaac05f64e33a29b6fe04148feee85c66484f82ac375e372be0"
+    sha256 cellar: :any, arm64_tahoe:       "cbdfe82d61ce0f6684efa100705d15c47da3c21ab999ce58ec96d8c439423b74"
+    sha256 cellar: :any, arm64_sequoia:     "3d753e22ad6051cc5031d268b883f6c974f5215060232b61f344180886af104d"
+    sha256 cellar: :any, arm64_linux:       "8c5a27de9ecaf72e6509a77a9597ff4509ec941b43d5a7d2d73846d4bb1d912a"
+    sha256 cellar: :any, x86_64_linux:      "b2a24eb38533c9fcdf8b21fb4b84f91ee8c713d0de548002f586ba76880815dd"
   end
 
   depends_on "cmake" => :build
