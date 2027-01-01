@@ -9,8 +9,8 @@ class Sqlmap < Formula
   head "https://github.com/sqlmapproject/sqlmap.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cd6cc219d3e0df18d9ed45de0eafcf3d0074f6b973270805ce0c11bd244eb58c"
-    sha256 cellar: :any_skip_relocation, all: "b8d85f4872088b8e9cbcc7b2cd633e823136734876eb04567b2aa9ae320586b5"
+    manifest_sha256 "9d86d5af3b8c935675c3fc7962ac13376cbf32ad42e07be83099a57109751ed7"
+    sha256 cellar: :any_skip_relocation, all: "cd9bbb1f711a0623a93cd10195a2c9efe026ebeb8c916727eab8629cc3342934"
   end
 
   uses_from_macos "sqlite" => :test
