@@ -3,8 +3,8 @@ class LizardAnalyzer < Formula
 
   desc "Extensible Cyclomatic Complexity Analyzer"
   homepage "https://github.com/terryyin/lizard"
-  url "https://files.pythonhosted.org/packages/eb/b8/6ec0dedb2db677b7457d6503b57883da1056f79714e4c36822053c147f5c/lizard-1.26.2.tar.gz"
-  sha256 "1ad9ea298b72957748e9bd866acabbe96a39341f16b60f3bcba71d8269777cc7"
+  url "https://files.pythonhosted.org/packages/92/89/902514b4c0b1f214ae8c52eaadca345d980ae3c524af0fb5e9cdaca438fb/lizard-1.26.3.tar.gz"
+  sha256 "c7f0e18273806235c49d5646512267c1e0c5ecc8b96c9057d345badfec143bc0"
   license "MIT"
 
   bottle do
@@ -32,14 +32,9 @@ class LizardAnalyzer < Formula
     sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
-  resource "pathspec" do
-    url "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz"
-    sha256 "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a"
-  end
-
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   allow_network_access! :build
