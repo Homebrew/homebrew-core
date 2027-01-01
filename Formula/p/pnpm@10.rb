@@ -14,12 +14,12 @@ class PnpmAT10 < Formula
   end
 
   bottle do
-    manifest_sha256 "d82af5366adf1d48aa1f8cea6aba59dc548190e0e9a718886337165c179053cc"
-    sha256 cellar: :any,                 arm64_golden_gate: "2b4687314cbb697c76c69819b6d801b1fdaa3e1382cd22a61c7fea0f8154ab1c"
-    sha256 cellar: :any,                 arm64_tahoe:       "2b4687314cbb697c76c69819b6d801b1fdaa3e1382cd22a61c7fea0f8154ab1c"
-    sha256 cellar: :any,                 arm64_sequoia:     "2b4687314cbb697c76c69819b6d801b1fdaa3e1382cd22a61c7fea0f8154ab1c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0d74a57ab818e41d9c9acd1dd33d07efe6488c845f7ea503d5edfe9932cb53c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c0d74a57ab818e41d9c9acd1dd33d07efe6488c845f7ea503d5edfe9932cb53c"
+    manifest_sha256 "e23e2e76e9d8310f2eccedbabaf72c86bafe989e2d8e7a28d6c3e93ca66ec2a6"
+    sha256 cellar: :any,                 arm64_golden_gate: "fccc15f136492733e74d396725943a48f14f8933d47e45cd57d84654a0063441"
+    sha256 cellar: :any,                 arm64_tahoe:       "fccc15f136492733e74d396725943a48f14f8933d47e45cd57d84654a0063441"
+    sha256 cellar: :any,                 arm64_sequoia:     "fccc15f136492733e74d396725943a48f14f8933d47e45cd57d84654a0063441"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6fe22c2679ba54484d7d2ac9a9c5e4b07ba5ca296f269fc7e58c2966ece1549"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f6fe22c2679ba54484d7d2ac9a9c5e4b07ba5ca296f269fc7e58c2966ece1549"
   end
 
   keg_only :versioned_formula
