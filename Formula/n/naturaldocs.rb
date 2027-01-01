@@ -36,6 +36,12 @@ class Naturaldocs < Formula
     regex(/^Version_(\d+\.\d+(?:\.\d+)?)$/i)
   end
 
+  bottle do
+    rebuild 1
+    manifest_sha256 "b24f70f965b5369113299917e5e404fa5e99a30b0daf33ad1e38fa68e92b89f6"
+    sha256 cellar: :any_skip_relocation, all: "a439b159358c64b91076716aa62efc0f80cd08938a4a35daa35dd397817a474a"
+  end
+
   head do
     url "https://github.com/NaturalDocs/NaturalDocs.git", branch: "main"
     depends_on "dotnet@10"
