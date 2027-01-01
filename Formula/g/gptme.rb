@@ -3,18 +3,18 @@ class Gptme < Formula
 
   desc "AI assistant in your terminal"
   homepage "https://gptme.org/docs/"
-  url "https://files.pythonhosted.org/packages/7b/d2/04ee65ae608bce6d60678e16f5face922de2e05c16c670f7cd27d48ce445/gptme-0.41.2.tar.gz"
-  sha256 "996d7e688a3e7b60e4842464100fc301ae221ae60f537aeee205ee6cf0bd6639"
+  url "https://files.pythonhosted.org/packages/0a/f6/99383db526337423c6430288218cc55659e2f8be6e494468f18eb331808c/gptme-0.41.3.tar.gz"
+  sha256 "36d4721f17ec843591191fb4eb3e4d91e4d64af3df613cbfc76d6ddf7173298b"
   license "MIT"
   head "https://github.com/ErikBjare/gptme.git", branch: "master"
 
   bottle do
-    manifest_sha256 "432b62154e99ad2b4d9a07e5325e69204ffca1a4af0feda6f89f5e3ee1019cfc"
-    sha256 cellar: :any, arm64_golden_gate: "1015e11c0f17050dc1ed548a399347bdc5a989b949d10f9fc6cdb984d132f089"
-    sha256 cellar: :any, arm64_tahoe:       "9b2d0a0ed156a7703eea13b344c642e9c798128b45a7dccd91f174a1b5370bcf"
-    sha256 cellar: :any, arm64_sequoia:     "92148b45ed26314654a06296629aede1f603ee70391efa3bce1044b82644c84f"
-    sha256 cellar: :any, arm64_linux:       "435daededb571c585c7635d12c7df2c92609a1cc1e818268cfedf27f71dbdf04"
-    sha256 cellar: :any, x86_64_linux:      "0c9b99202b41f439dbda047fef4ca23f838bc54c14d24ce304335270ed23bcb3"
+    manifest_sha256 "356c891d7f2e172a4f1058f360ff9b56c565523f980fbfa6de3fc37c7fafcc00"
+    sha256 cellar: :any, arm64_golden_gate: "6a85004783f28d8403734802f8893656097d9c88b265f54126946a89d6c7913b"
+    sha256 cellar: :any, arm64_tahoe:       "0d4bcf493cb99d7dcf9a7dc9d829818afa175075b5ebf03fab9d0c3ebc2677b4"
+    sha256 cellar: :any, arm64_sequoia:     "74efd609e64fde974f74a56435718808478537c106313863912700d597a15ab8"
+    sha256 cellar: :any, arm64_linux:       "910432b1d5a3ad12092461fce892376a918b46b9978ab5bda12132ed8d91d98c"
+    sha256 cellar: :any, x86_64_linux:      "e2928f8681b069173df31a14f21b70c89134105101e935198ad6d9fad588601c"
   end
 
   depends_on "rust" => :build # for jitter
@@ -37,8 +37,8 @@ class Gptme < Formula
   end
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "asttokens" do
@@ -167,8 +167,8 @@ class Gptme < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/b5/6e/ef3676470109552dd10d01c767ac68cb1cdcf8cef4c0ec08509b9920d43c/openai-3.76.1.tar.gz"
-    sha256 "04d08c01d7ed55cee7adb92476b4832f17f153e361acd8c7beb7f719cde89201"
+    url "https://files.pythonhosted.org/packages/67/5f/46570282996421bcfb641077943d1c8cb5b39abf9afe4d9a7ae792ae91af/openai-3.77.0.tar.gz"
+    sha256 "d3fe37f9ccab4603a33baa5e488223c18291def8bf9cd7ee37aa8c7524504cf5"
   end
 
   resource "packaging" do
@@ -242,8 +242,8 @@ class Gptme < Formula
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz"
-    sha256 "37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
   end
 
   resource "python-dotenv" do
@@ -272,8 +272,8 @@ class Gptme < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/be/04/1620d9acec2b464f5d717e317d08536d5066dc925f674cefeec1d537bc63/regex-2026.12.31.tar.gz"
-    sha256 "b6ff5c559a38a51b30680c00c267e80c79ab358ab81efb012ed6f58d4ae6e8a4"
+    url "https://files.pythonhosted.org/packages/8a/28/dc7ff121ba8bd1735a0f812d084a2dc39fcb58c4b1b5ddb485b7c5b52a8a/regex-2026.12.32.tar.gz"
+    sha256 "cfbc5e9c225da35b048d3db929e2ab554489b734e481310fe60df1b56b91ab86"
   end
 
   resource "requests" do
@@ -284,11 +284,6 @@ class Gptme < Formula
   resource "rich" do
     url "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz"
     sha256 "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36"
-  end
-
-  resource "six" do
-    url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
-    sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
 
   resource "sniffio" do
@@ -318,8 +313,8 @@ class Gptme < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/78/4b/365ff3ce41d855993c3d8df8e1f1961810464cc68716a322408f39777b92/sse_starlette-5.0.0.tar.gz"
-    sha256 "de880ef8eb8e4385ef5eac4f45a6a017096635e50a18853d4b14cbf8de205695"
+    url "https://files.pythonhosted.org/packages/36/52/46ebdd901cbd91ff03a000a10ab632d2b97a57aff59c712e981f23f24ee8/sse_starlette-5.0.1.tar.gz"
+    sha256 "78e5b6f2924cc1a2879421048b418fad44e67ed3a099f27154a2ba3628976990"
   end
 
   resource "stack-data" do
@@ -372,6 +367,11 @@ class Gptme < Formula
     sha256 "30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd"
   end
 
+  resource "tzdata" do
+    url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
+    sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
+  end
+
   resource "urllib3" do
     url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
     sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
@@ -383,8 +383,8 @@ class Gptme < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
-    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
+    url "https://files.pythonhosted.org/packages/43/a6/114e50f93bd51e33ab779669147a48df337a1f3e7baf03a4e20000a5ce36/wcwidth-0.9.7.tar.gz"
+    sha256 "162be8bf3bde0e5400e0bac6de3ae27a2b817d9fe6c64f31586b1c6a3cf7d17a"
   end
 
   allow_network_access! [:build, :test]
