@@ -1,18 +1,17 @@
 class Newsraft < Formula
   desc "Terminal feed reader"
   homepage "https://codeberg.org/newsraft/newsraft"
-  url "https://codeberg.org/newsraft/newsraft/archive/newsraft-0.38.tar.gz"
-  sha256 "60da202448e104687c429a6d7b227ec7d038f7b906001dda594c78847efcc378"
+  url "https://codeberg.org/newsraft/newsraft/archive/newsraft-0.39.tar.gz"
+  sha256 "6ab5b44cb4cce4fd06b5ab4633a49e3d815a4102895a1f15b68d8e8895dcdf5b"
   license "ISC"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "cce91d787e6f89d65015d8c6cfcc67ffd1db5499339d24449e9bcdcf824f426b"
-    sha256 cellar: :any, arm64_golden_gate: "439f6a32b802e819a793c6527b696a8b6acea958f375d6965a28f2ff3f9b81b9"
-    sha256 cellar: :any, arm64_tahoe:       "50a1d1e0a9b550eacc3217e18b09ce3bbadd8f79b287dd4bd3a1a6b6662e71a2"
-    sha256 cellar: :any, arm64_sequoia:     "e6ea6e3ff50c294750d26c43eeec6f53249f69ef66923c27dcf38fc83e7cfa90"
-    sha256 cellar: :any, arm64_linux:       "acac3d159d460d70e9e0fdf7f221641caecf70fb54f31a44033a8eff38d94c9f"
-    sha256 cellar: :any, x86_64_linux:      "6d9a9449e232052f208023ace8c7830f6bf60b3330bd3f121fce0b24d2b25700"
+    manifest_sha256 "88b9b3025b69c396aac9920abed5cec7d553fab1e29fa446e6f4b095440f76d9"
+    sha256 cellar: :any, arm64_golden_gate: "db4452da4645c9dc1c202cfee25bac4c59116bda4da87069e5bf19c0d3a323c2"
+    sha256 cellar: :any, arm64_tahoe:       "3242a2601b74b2ffb7162932daa53549e646d4977e264f8469400200f29a3bec"
+    sha256 cellar: :any, arm64_sequoia:     "14a101ec403e6e54e49be865ce0b492eb41b2fa5ded7ba8c5f40d29195380d39"
+    sha256 cellar: :any, arm64_linux:       "ec50ab7fe85ea9fd9c5fbfc64f61b84a056bb7b3e17ea838428cffd1a1c9e41e"
+    sha256 cellar: :any, x86_64_linux:      "867b18a017e6ceeea149ce56070f812b000259a30c8e7a6669a264dfc2946f49"
   end
 
   depends_on "gumbo-parser"
