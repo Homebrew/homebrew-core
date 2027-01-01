@@ -7,6 +7,7 @@ class Samba < Formula
   url "https://download.samba.org/pub/samba/stable/samba-4.25.4.tar.gz"
   sha256 "1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355"
   license "GPL-3.0-or-later"
+  revision 1
   compatibility_version 2
 
   livecheck do
