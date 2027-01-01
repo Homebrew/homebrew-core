@@ -1,8 +1,8 @@
 class SpirvLlvmTranslator < Formula
   desc "Tool and a library for bi-directional translation between SPIR-V and LLVM IR"
   homepage "https://github.com/KhronosGroup/SPIRV-LLVM-Translator"
-  url "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v23.1.4.tar.gz"
-  sha256 "8fdf6e9f1991b883af31e7592bb535f7191a1f24438ad8b833099a0989725e86"
+  url "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v23.1.5.tar.gz"
+  sha256 "0cc0713460a560a8a3504a54eeb50c2816c8a75e4d267357c4411d52f9f12612"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 2
 
