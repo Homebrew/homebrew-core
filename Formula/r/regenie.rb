@@ -4,6 +4,7 @@ class Regenie < Formula
   url "https://github.com/rgcgithub/regenie/archive/refs/tags/v4.1.3.1.tar.gz"
   sha256 "8dacc5b854f73544de0f53219397be92ae85cc5649dd80b1573df9357c3b8bf5"
   license "MIT"
+  revision 1
   head "https://github.com/rgcgithub/regenie.git", branch: "master"
 
   livecheck do
@@ -12,13 +13,12 @@ class Regenie < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "5a13d1aa69e7530869f34ed697503463e9498c2e19fa153d1932902d7c478cd2"
-    sha256 cellar: :any, arm64_golden_gate: "13876d8c5fcb0eb688ff8a6f49d15f876c5e8555654bbc5530ceae757d654f65"
-    sha256 cellar: :any, arm64_tahoe:       "fd63d66177575c7fdb73945ec9ef1a5682a0351a46e70a04338f2e3e55d8b1a4"
-    sha256 cellar: :any, arm64_sequoia:     "c56d6f0f780ebae11db4b612a539d76f7de035c8035f1954dbad67222e9eba20"
-    sha256 cellar: :any, arm64_linux:       "c3c4f1567a8f38670cba925360c1983816279401984c962c66a6fe1a00886c27"
-    sha256 cellar: :any, x86_64_linux:      "f235c6c0fbd6630aaf2f8d740a498d4676ff6a772d308e499a2708877d2d0314"
+    manifest_sha256 "401390c34dc41c6a03c6637791ac7eb825bebdb1d5e47a8fee595c4283b2b945"
+    sha256 cellar: :any, arm64_golden_gate: "43638a61c1df16d880a65f6327debb75d018b6e8b0ae0572bb5ea926093d2f9c"
+    sha256 cellar: :any, arm64_tahoe:       "ad7a8c03485810912412586e53fe428d06f971c04e09d2466bd85749bafbf0a0"
+    sha256 cellar: :any, arm64_sequoia:     "f262a57d76c8c8695951e32864c53c74d4caccdd92ebb598bad99dcec6305371"
+    sha256 cellar: :any, arm64_linux:       "8cdeb953f39f8c62e2821d9f3dd08f5d8de92e00b72577ea0c26f2a52fa5c42d"
+    sha256 cellar: :any, x86_64_linux:      "6d5c029b2b3e1b61643d61db7c7972dd02fe31a3ecf43e0a4f5be7e80b2aa5e6"
   end
 
   depends_on "cmake" => :build

@@ -1,8 +1,8 @@
 class BoostMpi < Formula
   desc "C++ library for C++/MPI interoperability"
   homepage "https://www.boost.org/"
-  url "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"
-  sha256 "ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411"
+  url "https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz"
+  sha256 "1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f"
   license "BSL-1.0"
   head "https://github.com/boostorg/boost.git", branch: "master"
 
@@ -11,14 +11,12 @@ class BoostMpi < Formula
   end
 
   bottle do
-    manifest_sha256 "28f19f0f063959fd3a9718712670782b08342f5b66b21aa6606dc6033a469a4b"
-    sha256               arm64_golden_gate: "9d9bc83db8101a23834a590c4d8a54bed51fdf3801b69b97161657cd98372031"
-    sha256               arm64_tahoe:       "208ac9d44a3220926166fed43f27d407cb0023a6b4f1159e5d895cb6adf825f8"
-    sha256               arm64_sequoia:     "f1008f6aaf5637dfc69aff90d7844832b0bb9002eee6dfddfeb3eff0452985f9"
-    sha256               arm64_sonoma:      "8a416b4c548e567b59c5cb4edcb3abf59fda39b87918493ea6fb4ef57de726f1"
-    sha256               sonoma:            "f94cae364c7af23d40b95a5ee9caf252fe2e6c2d9c2fb8278115d7686f6abe5b"
-    sha256 cellar: :any, arm64_linux:       "49afd023cb9d1d579cda5bfc3584b3902e94e13c6bfe081d47f31dc231b236f3"
-    sha256 cellar: :any, x86_64_linux:      "b9f501a5513bbc63411482fedaaa57a0814967545ec588391e4e27dd3b987c13"
+    manifest_sha256 "f3ff54a6b529c8aecc0370ac809c88b155901940b2493525d970fa43b0aa6387"
+    sha256               arm64_golden_gate: "772f573aeba277b5fb4c07c3d3cdec30893ebd317e61dd551e90b4344be35dd4"
+    sha256               arm64_tahoe:       "f426514c738a03c9153d51eef34c073bce2be2afbfe3beab1afb0ddb86e052b2"
+    sha256               arm64_sequoia:     "ac0ca0a1ffd925f4b636a6bc2d0b22f20eafaa58d1f1b7d9bb7cfbb098a4bb5a"
+    sha256 cellar: :any, arm64_linux:       "66a9120835c120e69011702100cf7cd0dce7e13315df6c43d8b4010f9dff656a"
+    sha256 cellar: :any, x86_64_linux:      "a8c47c2cb9f64c9d8381a09bf19f98608c1cb0262c75b84aae2d8da8b6399405"
   end
 
   # Test with cmake to avoid issues like:

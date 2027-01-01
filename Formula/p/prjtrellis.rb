@@ -4,15 +4,15 @@ class Prjtrellis < Formula
   url "https://github.com/YosysHQ/prjtrellis/archive/refs/tags/1.4.tar.gz"
   sha256 "46fe9d98676953e0cccf1d6332755d217a0861e420f1a12dabfda74d81ccc147"
   license all_of: ["ISC", "MIT"]
-  revision 10
+  revision 11
 
   bottle do
-    manifest_sha256 "eca5bd17565169472a61dad134dd3e3bc2677233f85dc4953f3385d3a765a459"
-    sha256 cellar: :any, arm64_golden_gate: "6430f4541d908c19834b67477da8d756230469e040d0b66d5ebfaf4a90c30bc3"
-    sha256 cellar: :any, arm64_tahoe:       "57266af60eccbcdad436dbd72412e267fca9694936a0cf039e2a6d88e879f673"
-    sha256 cellar: :any, arm64_sequoia:     "a431c3b257ba19d73d658611309c74b3a83189a9d44478f3168fd0be3ac7a88c"
-    sha256 cellar: :any, arm64_linux:       "bc230beabaf50eed71be3f6f5f152e0f7c41c805f608af9e8342916ec8ecd3b7"
-    sha256 cellar: :any, x86_64_linux:      "b0f8c2c083a4fb6ebfc23ed1c93918436af4917f6d0af9a9c5ee7e755250047e"
+    manifest_sha256 "a903b1f6444aa73a39baad6fb57ba39382dd4f913abc0e852e8dbef9a901af0b"
+    sha256 cellar: :any, arm64_golden_gate: "974c66a87e6a5fba1107f82b07a6658ff0f5dd7cec6d0463ab8eff0d105ef2b6"
+    sha256 cellar: :any, arm64_tahoe:       "5fec6e8cac7f92ccc50e62d578b87f332e5dceab1403db2a0f09e6f2700f41b6"
+    sha256 cellar: :any, arm64_sequoia:     "2b5af516e896d3083637fae1b10450075e64a382cc0bab2fa42d5da5172c3535"
+    sha256 cellar: :any, arm64_linux:       "5c4f5209381b72cce14751cfaf09a06ed31ac368e4d2c072a6bb20b462cb9fee"
+    sha256 cellar: :any, x86_64_linux:      "bd44c07ee229be13e090e41d5efa512ed486948eb56fc0cb4a543968c14bc20c"
   end
 
   depends_on "cmake" => :build

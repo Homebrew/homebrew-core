@@ -1,11 +1,23 @@
 class Rdkit < Formula
   desc "Open-source chemoinformatics library"
   homepage "https://rdkit.org/"
-  # NOTE: Make sure to update RPATHs if any "@rpath-referenced libraries" show up in `brew linkage`
-  url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_09_3.tar.gz"
-  sha256 "3c7c113ccd3e9196f7914d895839e23a3c937da1228b9e0c1c4b50558fe17d75"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/rdkit/rdkit.git", branch: "master"
+
+  stable do
+    # NOTE: Make sure to update RPATHs if any "@rpath-referenced libraries" show up in `brew linkage`
+    url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_09_3.tar.gz"
+    sha256 "3c7c113ccd3e9196f7914d895839e23a3c937da1228b9e0c1c4b50558fe17d75"
+
+    # Backport for ChemDraw repo update
+    patch do
+      url "https://github.com/rdkit/rdkit/commit/a1fef4de7b288ac50d37ea9acab93ce976681c39.patch?full_index=1"
+      sha256 "6d03fdd8be75b12b35b6614d31ef902a90a9a9a3e51a1918aad1b0f85ae55f60"
+      type :backport
+      resolves "https://github.com/rdkit/rdkit/pull/10098"
+    end
+  end
 
   livecheck do
     url :stable
@@ -16,12 +28,12 @@ class Rdkit < Formula
   end
 
   bottle do
-    manifest_sha256 "e27682971ddd118672eae5647b494b4224eb045858dc10b407d188dd3dae60e2"
-    sha256 cellar: :any, arm64_golden_gate: "e86c1140eede5ff97d878ced120e48b78b215003101c77f5dfeff84ea6dd98a4"
-    sha256 cellar: :any, arm64_tahoe:       "f155149a33d4ffcd46cb23fb429ed1382d403997027a4fb062996196686dfa48"
-    sha256 cellar: :any, arm64_sequoia:     "1068408ad61215dd68ee717333707eaa3c616f4f7fe4cfe0b4f54d32d50777b5"
-    sha256 cellar: :any, arm64_linux:       "0b98c8e1b0382c34dcd42a1e64701097f3b8248a368d815adf360c311e2ded25"
-    sha256 cellar: :any, x86_64_linux:      "ae53d2b11a8029eb366033e7ed93eea26e2f976f493cad78395b62afc0b8788d"
+    manifest_sha256 "a055ada32168d5ccd217fd5604930fbbc97990ac70a826eecca53dbc4777fe23"
+    sha256 cellar: :any, arm64_golden_gate: "d970ee7b2322e439513e8f8821fffd0dffc80b3c0b120f74d0a494cabb49c9af"
+    sha256 cellar: :any, arm64_tahoe:       "be4397c2c61ee021d7c743699abfcb16dea9aa116f459b353c02d5bbe6de5c6f"
+    sha256 cellar: :any, arm64_sequoia:     "7d0bd699791fd182948b57e702d31e33bda98c8521315bf68f06f2b06fcd0692"
+    sha256 cellar: :any, arm64_linux:       "0c54733a823c0715afd5907cd3802b2e989cbf2ecaa711613fcd88870a191a96"
+    sha256 cellar: :any, x86_64_linux:      "d2c91c0fe640edb05bf14cd6f66efd2ad80536353f9fc5855b4b498fef13023e"
   end
 
   depends_on "catch2" => :build
@@ -48,17 +60,17 @@ class Rdkit < Formula
     sha256 "1b1597f0aa5452b971a94ab13d8de3b59cce17d9c43c8081aa62f42b3376df96"
   end
 
+  # Workaround for Boost.JSON 1.93.0 which no longer supports header-only
+  # TODO: check on https://github.com/boostorg/json/issues/1233
+  patch :DATA
+
   allow_network_access! :test
 
   def postgresqls = deps("postgresql").map(&:to_formula).sort_by(&:version)
 
   def cmake_args
-    python_rpath = rpath(source: lib/Language::Python.site_packages(python3))
-    python_rpaths = [python_rpath, "#{python_rpath}/..", "#{python_rpath}/../.."]
-    rpath_flags = python_rpaths.map { |path| "-Wl,-rpath,#{path}" }.join(" ")
-    %W[
+    args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
-      -DCMAKE_MODULE_LINKER_FLAGS=#{rpath_flags}
       -DCMAKE_PREFIX_PATH='#{formula_opt_lib("maeparser")};#{formula_opt_lib("coordgen")}'
       -DCMAKE_REQUIRE_FIND_PACKAGE_coordgen=ON
       -DCMAKE_REQUIRE_FIND_PACKAGE_maeparser=ON
@@ -77,6 +89,14 @@ class Rdkit < Formula
       -DRDK_BUILD_FREESASA_SUPPORT=ON
       -DPython3_EXECUTABLE=#{python3}
     ]
+    on_macos do
+      python_rpath = rpath(source: lib/Language::Python.site_packages(python3))
+      python_rpaths = [python_rpath, "#{python_rpath}/..", "#{python_rpath}/../.."]
+      rpath_flag = python_rpaths.map { |path| "-Wl,-rpath,#{path}" }.join(" ")
+      args << "-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-dead_strip_dylibs #{rpath_flag}"
+      args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs"
+    end
+    args
   end
 
   def fetch
@@ -161,3 +181,56 @@ class Rdkit < Formula
     end
   end
 end
+
+__END__
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index bed98c16b..3f06e1dd2 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -460,7 +460,7 @@ if(RDK_BUILD_BOOST_PYTHON_WRAPPERS)
+   target_link_libraries(rdkit_py_base INTERFACE Python::Module)
+ 
+ 
+-  find_package(Boost ${RDK_BOOST_VERSION} COMPONENTS "python${Python_VERSION_MAJOR}${Python_VERSION_MINOR}" "numpy${Python_VERSION_MAJOR}${Python_VERSION_MINOR}" REQUIRED CONFIG)
++  find_package(Boost ${RDK_BOOST_VERSION} COMPONENTS json "python${Python_VERSION_MAJOR}${Python_VERSION_MINOR}" "numpy${Python_VERSION_MAJOR}${Python_VERSION_MINOR}" REQUIRED CONFIG)
+ 
+   target_link_libraries(rdkit_py_base INTERFACE "Boost::python${Python_VERSION_MAJOR}${Python_VERSION_MINOR}" "Boost::numpy${Python_VERSION_MAJOR}${Python_VERSION_MINOR}")
+ 
+diff --git a/Code/GraphMol/MolInterchange/CMakeLists.txt b/Code/GraphMol/MolInterchange/CMakeLists.txt
+index 335935543..b41fb4dfd 100644
+--- a/Code/GraphMol/MolInterchange/CMakeLists.txt
++++ b/Code/GraphMol/MolInterchange/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ 
+ rdkit_library(MolInterchange
+               Parser.cpp Writer.cpp
+-              LINK_LIBRARIES GraphMol)
++              LINK_LIBRARIES GraphMol Boost::json)
+ target_compile_definitions(MolInterchange PRIVATE RDKIT_MOLINTERCHANGE_BUILD)
+ target_compile_definitions(MolInterchange PRIVATE BOOST_JSON_STATIC_LINK)
+ 
+diff --git a/Code/GraphMol/MolInterchange/Parser.cpp b/Code/GraphMol/MolInterchange/Parser.cpp
+index e0ca47a84..d2be2be60 100644
+--- a/Code/GraphMol/MolInterchange/Parser.cpp
++++ b/Code/GraphMol/MolInterchange/Parser.cpp
+@@ -39,7 +39,6 @@ using namespace Queries;
+ #define BOOST_CONTAINER_NO_LIB
+ #endif
+ #include <boost/json.hpp>
+-#include <boost/json/src.hpp>  // only include this once in the project!
+ #include <RDGeneral/BoostEndInclude.h>
+ namespace bj = boost::json;
+ 
+diff --git a/rdkit-config.cmake.in b/rdkit-config.cmake.in
+index 0e716fcf4..c0a4fbb75 100644
+--- a/rdkit-config.cmake.in
++++ b/rdkit-config.cmake.in
+@@ -23,7 +23,7 @@ set(RDKit_HAS_STRUCTCHECKER_SUPPORT @RDK_BUILD_STRUCTCHECKER_SUPPORT@)
+ set(RDKit_USE_OPTIMIZED_POPCNT @RDK_OPTIMIZE_POPCNT@)
+ set(RDKit_USE_STRICT_ROTOR_DEFINITION @RDK_USE_STRICT_ROTOR_DEFINITION@)
+ set(RDKit_USE_BOOST_VERSION @Boost_VERSION_STRING@)
+-set(RDKit_USE_BOOST_COMPONENTS headers)
++set(RDKit_USE_BOOST_COMPONENTS headers json)
+ set(RDKit_USE_BOOST_IOSTREAMS @RDK_USE_BOOST_IOSTREAMS@)
+ if (RDKit_USE_BOOST_IOSTREAMS)
+     set(RDKit_USE_BOOST_COMPONENTS ${RDKit_USE_BOOST_COMPONENTS} iostreams)

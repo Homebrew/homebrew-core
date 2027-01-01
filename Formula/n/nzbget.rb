@@ -2,6 +2,7 @@ class Nzbget < Formula
   desc "Binary newsgrabber for nzb files"
   homepage "https://nzbget.com"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/nzbgetcom/nzbget.git", branch: "develop"
 
   stable do
@@ -27,13 +28,12 @@ class Nzbget < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "e41e6a25a0001be9b4e54b84a8a0d5440856e1c5fe126d372ce19cce18374870"
-    sha256 cellar: :any, arm64_golden_gate: "d6cd2be80c4eed77d5eedaaa2749fadca1255e924def4ac12507e0664b1ecf94"
-    sha256 cellar: :any, arm64_tahoe:       "928e9f4486cf45d1806ef6dee8a99d6de7f38c656217c5c9b51ed7ca8e3b8d3a"
-    sha256 cellar: :any, arm64_sequoia:     "2e962f0bf0eefbcf4dd5e914b14a38f884cee57fa283903276e4310c6cea12f9"
-    sha256 cellar: :any, arm64_linux:       "635e164164e9a637190c8ccec96ce07d7c603c724355451edf5abe2e71ee31fa"
-    sha256 cellar: :any, x86_64_linux:      "e6e92c83062f465de2123529aecac0e28c691b15310d262a31e514994cefac32"
+    manifest_sha256 "85880603ab3719de1064747e02b67156f84e437f52c240fa36170b0aea62c4fe"
+    sha256 cellar: :any, arm64_golden_gate: "869cb79aab3bc3bfa23c7b1d0dd113efa15f5eee797549bb0f5405b9b5af7a14"
+    sha256 cellar: :any, arm64_tahoe:       "e7b94e39ca2ef378fe77929a7689aa77affadf512a0b6f1066195af957b06941"
+    sha256 cellar: :any, arm64_sequoia:     "987ada819994b1994a91f6240814395dfef1193ac5e9d5c6bf852bdc102f5b3c"
+    sha256 cellar: :any, arm64_linux:       "480b012c5ce95e910ad821155f4cb69c410f2cf8182ba0831cd65c3bbd02feff"
+    sha256 cellar: :any, x86_64_linux:      "c26b9e91cb7dbb3c6fbcffe8c8dcfefc5e25a01102a569750a3dc3b3a9f315be"
   end
 
   depends_on "cmake" => :build

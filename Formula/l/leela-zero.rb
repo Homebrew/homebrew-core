@@ -6,17 +6,15 @@ class LeelaZero < Formula
       tag:      "v0.17",
       revision: "3f297889563bcbec671982c655996ccff63fa253"
   license "GPL-3.0-or-later"
-  revision 13
+  revision 14
 
   bottle do
-    manifest_sha256 "0a4a7154c3c13663787b814bad5a890b0aa4a03b843fa095a0daced2d87f954e"
-    sha256 cellar: :any, arm64_golden_gate: "882441564f2223a249724c627e5de3baa8c49fb949e056e83fe5c64925899575"
-    sha256 cellar: :any, arm64_tahoe:       "ebcec12f4bf9ac5f08ca649e1f5c747ac6ed9fd566191a6f923a2a508008eab7"
-    sha256 cellar: :any, arm64_sequoia:     "85999bd9485c5c3618a012f08e3158a9d47b26d51feeb771bfb97f101c250d9f"
-    sha256 cellar: :any, arm64_sonoma:      "a70f5e723931265b9e002844bbed6c5ffd59c6899a64c2500a2433eefd700219"
-    sha256 cellar: :any, sonoma:            "751ba35825b65bcfac431f9ecd3436a721839c4036049c5933107f7dda4974a0"
-    sha256 cellar: :any, arm64_linux:       "3ae95483113aeee4955c35c7caa73d751ca9187aee9415f9c4f1d0a074de779b"
-    sha256 cellar: :any, x86_64_linux:      "d77992e2eb3982eb5026ca9987202627af13e2ceb3b490d1aece28cd8d6409ff"
+    manifest_sha256 "8ff96ff6282198528af31eef952735a4158250c14dbd1aaa222a0b3df6d76053"
+    sha256 cellar: :any, arm64_golden_gate: "0fbc4d92f2dc6f6266f1b34a2bc7c73f4418781ab65f047af6921e71f219fbe3"
+    sha256 cellar: :any, arm64_tahoe:       "ceb3f5318e1f847c0fa29a8e36be6dcc9b7833c412b283862f2d44637e40cad5"
+    sha256 cellar: :any, arm64_sequoia:     "2552b62f91c0a13b26647806ca9d0dd5169547008a067ee490d5b2c24738f493"
+    sha256 cellar: :any, arm64_linux:       "d75ced905401bfb74bd16c1a4ea63649ff59d8070782ec387a9ebea94d421eca"
+    sha256 cellar: :any, x86_64_linux:      "e6ebe74e44c7cc8789aaf9cc5be21ca088a8887c6e2656b4b250e6cce155000e"
   end
 
   depends_on "cmake" => :build

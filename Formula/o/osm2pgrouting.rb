@@ -4,15 +4,16 @@ class Osm2pgrouting < Formula
   url "https://github.com/pgRouting/osm2pgrouting/archive/refs/tags/v3.0.1.tar.gz"
   sha256 "cb65b8f917efb91033e9121414d962527ec5cb2eafc2a6d18a9aee221f7362f6"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/pgRouting/osm2pgrouting.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "b3b71aeea31eb75899f3dbe1d41c42a1714cd033a1e97c5740f75e1ae5c52297"
-    sha256 cellar: :any, arm64_golden_gate: "6ca58b4846a485feda696f83796d46c61284e857ac75f74db926883bf6a7dc6f"
-    sha256 cellar: :any, arm64_tahoe:       "607ff9184758d6b8509f264bb5c84423d34fbf5bed5a4fc94763453d5e847109"
-    sha256 cellar: :any, arm64_sequoia:     "4a528e48f84db794ff22f9b6183abe4f0fd4417bafaf78d533f70740cb69448f"
-    sha256 cellar: :any, arm64_linux:       "feb11fc96a7375ad8ab5ac3d4106c498f139fd7f36aa5259e4162067b159e3ad"
-    sha256 cellar: :any, x86_64_linux:      "8655d622afc3deb31a6a3408a23cbaa09477900ec0f05463df18498e7156395b"
+    manifest_sha256 "68f9c9aeae86e6fd418344cf242a59aab69ef420ecf44ea069b210db878989f7"
+    sha256 cellar: :any, arm64_golden_gate: "122288737648f92984ae19e158448ac1eb17e5e6075d198c8e14696b30fd6385"
+    sha256 cellar: :any, arm64_tahoe:       "c1ecf2d350275e48154864cc2743fa60e6855e6ed2b6eecf7d50e3d43690cdbc"
+    sha256 cellar: :any, arm64_sequoia:     "4af67645ed5bad410526a975162d79e40efd52c62781403e14d718910c66c5c7"
+    sha256 cellar: :any, arm64_linux:       "56240ddf56392ec7d3f198a130ddd7963a29be0de1ab0daa0457bd27c1abf1df"
+    sha256 cellar: :any, x86_64_linux:      "bbbf283610e5dabdad5d0a584ce98dfbb9525f2f0c55060b91fda381e5e67b1f"
   end
 
   depends_on "cmake" => :build

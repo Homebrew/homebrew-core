@@ -4,18 +4,16 @@ class ClangIncludeGraph < Formula
   url "https://github.com/bkryza/clang-include-graph/archive/refs/tags/0.2.0.tar.gz"
   sha256 "174bbf961a2426030102bcf444eb2ca4ac10c05cfd5b993fef24bf4d492c420c"
   license "Apache-2.0"
-  revision 3
+  revision 4
   head "https://github.com/bkryza/clang-include-graph.git", branch: "main"
 
   bottle do
-    manifest_sha256 "867076da984e600973e58a8195f23af5dd632a418dfc570c95bbcf374d384094"
-    sha256 cellar: :any, arm64_golden_gate: "cade024359640ca79eb2ab000aa00ba8c5fd6a21c928fbeab39ea8bed24932ec"
-    sha256 cellar: :any, arm64_tahoe:       "c423cbe1c07f46fec7da9366441926e5432b1397cf4089c73eb5f0c8b02b3c35"
-    sha256 cellar: :any, arm64_sequoia:     "6d72273c3217f8a0bb4a2ed452022f589e0f04f9b916012441e481e28df609ab"
-    sha256 cellar: :any, arm64_sonoma:      "9bf1beab39649328eb15ce500637316d62e4a0490c3106b451154b7428efff1f"
-    sha256 cellar: :any, sonoma:            "e9c4fb65b8be86416e8d654754423612f82a7842eb1f7d31b4c9433b8bc1bccf"
-    sha256 cellar: :any, arm64_linux:       "50dfe4ed236421e9cb31a1c918af2c3ca1d6f8e9b84ed5422e0f9ff35295833c"
-    sha256 cellar: :any, x86_64_linux:      "7e8b46b1abc48211e97c88b05a752e5971b01f1ac01d21ff1272133df5c6329e"
+    manifest_sha256 "8a9e49fc33114db439cdfaa1d175d9f5ae178ef24be79d88fb9700e3a726fb00"
+    sha256 cellar: :any, arm64_golden_gate: "3f3758ec010919f8f0a3c03b76e6bb820066af1043879259f1ec30d223ef2fea"
+    sha256 cellar: :any, arm64_tahoe:       "4ba95b30e5f97ba5888850dc4899e6afb8f617970fed5ff4cc30baebf38ee78d"
+    sha256 cellar: :any, arm64_sequoia:     "bad82103ebb9d82302a48ad0f13604a8eff7197f1ca84721cc1cd5f9fe94af7b"
+    sha256 cellar: :any, arm64_linux:       "0befe0345808e031b3ebc5ec83db6bd01f6d655beeb4fb6fbb275aa1ea60c8a3"
+    sha256 cellar: :any, x86_64_linux:      "c6afbcdef3a6a8a7627203f0ef494807b8ce146e76d30248945e018ef9b5879d"
   end
 
   depends_on "cmake" => [:build, :test]

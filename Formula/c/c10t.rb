@@ -4,17 +4,15 @@ class C10t < Formula
   url "https://github.com/udoprog/c10t/archive/refs/tags/1.7.tar.gz"
   sha256 "0e5779d517105bfdd14944c849a395e1a8670bedba5bdab281a0165c3eb077dc"
   license "BSD-3-Clause"
-  revision 14
+  revision 15
 
   bottle do
-    manifest_sha256 "fb04f6539f044c62bd39496ee6e061fd2d4939d68193c0bac26c893d5778e1cb"
-    sha256 cellar: :any, arm64_golden_gate: "200a2abf48358245151bcd72ef04d3c634d9056c9bb98379a2f14cd5d2346f8b"
-    sha256 cellar: :any, arm64_tahoe:       "5ca341f82db975b0e1c4acee78df074d57c6e65d2b6be401dd57eb2afc0525fa"
-    sha256 cellar: :any, arm64_sequoia:     "07ccefb123d13aa7214e2dc0cfd452fe30e50085614192e608abc4c7f8fc5002"
-    sha256 cellar: :any, arm64_sonoma:      "1bf373157b77d6b31fffe5572dcad5efe6c0c14362d6086ffffdcc30b4f454a5"
-    sha256 cellar: :any, sonoma:            "1b12e4d2a0d7f702dd0b67e71128a7ed98b59c0b1ae2f1976a6a8167e5e4d52e"
-    sha256 cellar: :any, arm64_linux:       "7b389137fda756cdeef2f8e3d8ca17694d60908681494369b97f31c2233f1021"
-    sha256 cellar: :any, x86_64_linux:      "13bbf9c09f97add49cfbf9c0baef95139d5e19d6e759ad4538899260e5206f96"
+    manifest_sha256 "fe7997fc6301642e675562f8e2463cff83371f7bb19196a8b42641bb49802c26"
+    sha256 cellar: :any, arm64_golden_gate: "d6e5e73ceeee962222c8e6beb474bc17e02c8ef54180a87e79bc7b5b086344f7"
+    sha256 cellar: :any, arm64_tahoe:       "0674b31eda8c5f58c3403627ffb4073637d2ebe1b3e780b16a2ae8c9703bc8a2"
+    sha256 cellar: :any, arm64_sequoia:     "646bf2b244602a8ac688766fca7e5a03659400995e4337290e1241d5f0ac2ed6"
+    sha256 cellar: :any, arm64_linux:       "193ed5bb4758f4efa6dd1c20a6b301e89c6042c3f8a9e9c94ebed961dcaaa22b"
+    sha256 cellar: :any, x86_64_linux:      "6e617bb9ca0196765b0577c30ff415e01fb16132c66ae91b65e156c62d7af269"
   end
 
   depends_on "cmake" => :build

@@ -4,7 +4,7 @@ class Coal < Formula
   url "https://github.com/coal-library/coal/releases/download/v3.0.4/coal-3.0.4.tar.gz"
   sha256 "0a9091aa281f51b9513f11aae39758a6188bca63010524f36b3bdc566381ca4a"
   license "BSD-2-Clause"
-  revision 3
+  revision 4
   compatibility_version 2
   head "https://github.com/coal-library/coal.git", branch: "devel"
 
@@ -14,12 +14,12 @@ class Coal < Formula
   end
 
   bottle do
-    manifest_sha256 "114655778dbc94d75d5de75876548deecb80a85d37ff4a20757df7bb70985096"
-    sha256 cellar: :any, arm64_golden_gate: "f1dade4205910ef0486c65613a4ac4a0a65e7559d02320c9b6ca9ab1545c77ee"
-    sha256 cellar: :any, arm64_tahoe:       "e896f2db34c07fd5e8068da02275b5061c2b032e3572dc4d7177f6621fbb9309"
-    sha256 cellar: :any, arm64_sequoia:     "d90ba638503e0e7bfc50030347a89bcd6b12902a6f0efe4383b6868f6c5794e2"
-    sha256 cellar: :any, arm64_linux:       "c836308dafbd3414427034cd132d65f3127688e85be95f176e39bb50e6238e71"
-    sha256 cellar: :any, x86_64_linux:      "aebe31571367eabb9855167eada5a173d875f39eb3e84b04871607d4cd852fb1"
+    manifest_sha256 "08cc84dc3e8d81a399a94a14dbb5cdc0fe6ebfa09ce881e16a1c8f081015f091"
+    sha256 cellar: :any, arm64_golden_gate: "69da27482b81aaac54e11aa910affd9c3ca41b6d610c3463161e8ff936469d92"
+    sha256 cellar: :any, arm64_tahoe:       "b47c16a3673c34ab20d7aa0903d5392e4e7bf35623a71117e744ca67aeb0a45a"
+    sha256 cellar: :any, arm64_sequoia:     "9cd5ec2a569978d75ca3af655a861f69add70e9ca7ea53fcafbd66613d1f942c"
+    sha256 cellar: :any, arm64_linux:       "692b7edb2ffb820987e4eab841e26c689275f67e2d5b4cfa0c8c33f77486a1af"
+    sha256 cellar: :any, x86_64_linux:      "7df5cd3a9711dfcba24a8638220750253b7e167da42098604255200850910811"
   end
 
   depends_on "cmake" => :build

@@ -2,7 +2,7 @@ class Pcl < Formula
   desc "Library for 2D/3D image and point cloud processing"
   homepage "https://pointclouds.org/"
   license "BSD-3-Clause"
-  revision 9
+  revision 10
   compatibility_version 1
 
   stable do
@@ -47,12 +47,12 @@ class Pcl < Formula
   end
 
   bottle do
-    manifest_sha256 "36a4ce545c11e92b29642d574b7d1aa505618540466064b59bdb860a78a2f413"
-    sha256 cellar: :any, arm64_golden_gate: "f4b3b97dce4aef0957ef117f93235e26da2c8408b6fe55deb9d655614c3f7c19"
-    sha256 cellar: :any, arm64_tahoe:       "baffacea051a9e1bbda7e787bbcc6963a8573d48b85416eda951e941ebc9efe0"
-    sha256 cellar: :any, arm64_sequoia:     "82f943253cd648c34533bbc6397e89af5d5cbcb366a7a657da18a92ebd563e94"
-    sha256 cellar: :any, arm64_linux:       "9d14eb4b1bb1837705ace40bb914301956ac28318dd5df624d05a6c7c3d32e65"
-    sha256 cellar: :any, x86_64_linux:      "e6a6a7091e2f30420a06a77f695aa4797a728903b0f68e12d068dbd764a76786"
+    manifest_sha256 "81f17b3ebec27650475baca897e9ed74f9b21edcebd2a4a5a73bd9b84fa21941"
+    sha256 cellar: :any, arm64_golden_gate: "2bd3b616641454424ebde86592bd350dce99cfd258e970e811346331eab2ebe1"
+    sha256 cellar: :any, arm64_tahoe:       "c3184d636f319d812a6628a75f61d62694e1e8df953c6b905ba1a6bd0b109eac"
+    sha256 cellar: :any, arm64_sequoia:     "5e9de09dea75b6519add0c838d4402e9f0ab9caead69fe28a1b45a8dc9a1ba1c"
+    sha256 cellar: :any, arm64_linux:       "02065274e9662c384c81ee7b952bf56f8d427cd2fb3da294d2c4ff3b4da6c8b5"
+    sha256 cellar: :any, x86_64_linux:      "04e68fe38f797fe868e3f4d9fbc299b90dba154ae3f992dce47c1558a2960c27"
   end
 
   head do
@@ -81,8 +81,8 @@ class Pcl < Formula
 
   on_linux do
     depends_on "freeglut"
+    depends_on "libglvnd"
     depends_on "libx11"
-    depends_on "mesa"
     depends_on "mesa-glu"
   end
 

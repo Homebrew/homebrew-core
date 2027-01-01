@@ -4,6 +4,7 @@ class Dwarfs < Formula
   url "https://github.com/mhx/dwarfs/releases/download/v0.15.10/dwarfs-0.15.10.tar.xz"
   sha256 "036109bc210b5afa593a005f798918aacdd412a3d9dbf703bed2e70477454027"
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
@@ -12,12 +13,12 @@ class Dwarfs < Formula
   end
 
   bottle do
-    manifest_sha256 "434b906c662850d294346e91a8f9fa1bc5f8e2f487d80d82049a003ca67dec0e"
-    sha256 cellar: :any, arm64_golden_gate: "5e05181690b5a7811e445cb5787654a8c89afce6afbaa4ed7ef77f9b907c027b"
-    sha256 cellar: :any, arm64_tahoe:       "c6144bd876c57ab6f34ed5624ac9a5f7f05d49d672d5d7d1f905901c5bc97923"
-    sha256 cellar: :any, arm64_sequoia:     "7eea38c0156f1e1e550a9cfbb3e0eccb728ec12f1bbd8e6551a86509826e9af6"
-    sha256 cellar: :any, arm64_linux:       "ca85e61ee50e4a2242c64e941705e704c11b3efbf46bfef9ee6dc794154dc876"
-    sha256 cellar: :any, x86_64_linux:      "3aec23fcf8b88f99a86af1927b4cd7076d7df2366d6f898ea4ef9ec5aaded565"
+    manifest_sha256 "82465680984c65abccaa67befeff1bc33702b1a3da93f5fa9296e47f376ca412"
+    sha256 cellar: :any, arm64_golden_gate: "d9a760ef278c0945c847b584441a8eb2bc0aa041915a9ef4a47e48ba6164c5f6"
+    sha256 cellar: :any, arm64_tahoe:       "56e4b0d7a56340e034d8a8623407214077b7f1bf5718e5cd66a074e68d20042a"
+    sha256 cellar: :any, arm64_sequoia:     "56d207d34e3e899645916815bfd88e31da516f9e60338f6fcf2952b1b80dd001"
+    sha256 cellar: :any, arm64_linux:       "146064feee37d66641d60b3022412feae4226fe87bbe51c99045617fa3d28c85"
+    sha256 cellar: :any, x86_64_linux:      "e324e3d5d517f57f6481e587ace2ab5ab87cee49cc5dfd98b706f6d99e450ef5"
   end
 
   depends_on "cmake" => :build

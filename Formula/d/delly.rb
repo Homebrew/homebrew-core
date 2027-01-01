@@ -4,15 +4,16 @@ class Delly < Formula
   url "https://github.com/dellytools/delly/archive/refs/tags/v2.8.5.tar.gz"
   sha256 "0a810127b4766d2b19b5a096bfdca037303a7363c38489c42e50225d505510a9"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/dellytools/delly.git", branch: "main"
 
   bottle do
-    manifest_sha256 "485b6b35087e0cb7aeac4700e508d548c3b6776c2f302f8efdf1f6cb1046cddd"
-    sha256 cellar: :any, arm64_golden_gate: "e66601569bc26eeaf4714a81e654dbc6a156354e55f88dcdbecdcea1c1ef38d9"
-    sha256 cellar: :any, arm64_tahoe:       "1c9de1620c13c8737e9abf42f4a82053fa5957a53d2871e412a174581c0ee08b"
-    sha256 cellar: :any, arm64_sequoia:     "769da9cd9ca408755e14d8f1df1c544f3172ed536429e81d57ea56714b2a34dd"
-    sha256 cellar: :any, arm64_linux:       "6c41f4fe82c4a13159c0155ee0f4d1b6f6b03a6983ada0a5abb80aa2690be9b1"
-    sha256 cellar: :any, x86_64_linux:      "f68ab47a66b4bd77445cc4f232faedd05af1d8d25cc21ddd699d1f3033aed654"
+    manifest_sha256 "9c2b0ea60f8f4f432dfbb90ab9db7f6b3cdc04ec1d561247016bc57470c44519"
+    sha256 cellar: :any, arm64_golden_gate: "bd7515f7eb6716bf667bfcca4a156d44cad964edce7f38f56bd587928f555a21"
+    sha256 cellar: :any, arm64_tahoe:       "a70aedbd3bafbb5675ad025667b9d43b2523799b6c38ff74f6f439b52239321c"
+    sha256 cellar: :any, arm64_sequoia:     "7dd22606d9280cbbb46f60ab7a27d96397fe9a9b5026c457017582309d335e65"
+    sha256 cellar: :any, arm64_linux:       "1ac6f71b295b51667f81c6e833faa55dd85f215004e8147843ff046fb5723723"
+    sha256 cellar: :any, x86_64_linux:      "be19b7e4886adf2cc70466561413fd74dc7711f625c5b91049a9995ac0fec77a"
   end
 
   depends_on "boost"

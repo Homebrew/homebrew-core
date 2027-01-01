@@ -3,7 +3,7 @@ class Standardese < Formula
   homepage "https://standardese.github.io"
   # TODO: use resource blocks for vendored deps
   license "MIT"
-  revision 25
+  revision 26
   head "https://github.com/standardese/standardese.git", branch: "master"
 
   # Remove stable block when patch is no longer needed.
@@ -38,12 +38,12 @@ class Standardese < Formula
   end
 
   bottle do
-    manifest_sha256 "cb43ed2edca32ddee38f67090e7716289c29c906c297b4d1759590ca8c51b265"
-    sha256               arm64_golden_gate: "b08295fabbe51894b8122229f9e3c57bf2eded24960c2566da08e826c04e4d18"
-    sha256               arm64_tahoe:       "af60907f8dc7197d4571bc34eb016c23de51f8981b73c83f5754e5aa01778893"
-    sha256               arm64_sequoia:     "d04fb151ca1608e9fd5e7fc8601aea6c1699b9c15c7aca714ae2169cf737b308"
-    sha256               arm64_linux:       "ea0f203a7bdf21e2f03e17414b2f29d2d4ec0f0874093a79d68a166ca0871e15"
-    sha256 cellar: :any, x86_64_linux:      "7790155d4ff1c554e5bcefdffaf1b5b2d7201ca5b76dea0f9b964233d7f88b09"
+    manifest_sha256 "7e27028caae39eedea02939ff95842fe419777a2b8452e9fa2336ce00bca49de"
+    sha256 arm64_golden_gate: "9d0da8fac0a94460702efed5072fa709424e16ec590328973d92ab6bb2fe5f8d"
+    sha256 arm64_tahoe:       "e80d608cec3b86e3068bfb8c9f05cce12692913a5cf2cb11450f997e19e39c74"
+    sha256 arm64_sequoia:     "33a59062f97fa2299a9efc9110ebc6bf5ea9bd2d95d9fdb5ec10a531c4a99652"
+    sha256 arm64_linux:       "10b76807f52ec49d33384e9210ea64fb6888fccc01b91b624e5f906a9d04b32d"
+    sha256 x86_64_linux:      "73f029d4a166e171e9fd55ce0bf962ad2f9e5458edd2bc0844144213a7a7282f"
   end
 
   depends_on "cmake" => :build

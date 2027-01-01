@@ -1,11 +1,10 @@
 class BoostPython3 < Formula
   desc "C++ library for C++/Python3 interoperability"
   homepage "https://www.boost.org/"
-  url "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"
-  sha256 "ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411"
+  url "https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz"
+  sha256 "1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f"
   license "BSL-1.0"
-  revision 1
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/boostorg/boost.git", branch: "master"
 
   livecheck do
@@ -13,12 +12,12 @@ class BoostPython3 < Formula
   end
 
   bottle do
-    manifest_sha256 "e2a9e1e6f94cd2490b8d0b5cc93ce1061c041d962a21f0040d95f34fbf9f6e39"
-    sha256 cellar: :any, arm64_golden_gate: "6bb5059ac4bb4e34957bfd6f2a02670c2dd4fe25ffea6987992f2b8fdb0b2c30"
-    sha256 cellar: :any, arm64_tahoe:       "56e49a5b7ee435ec5379b9a3f73567e0d1724661433eaffea2e44ca7a2189184"
-    sha256 cellar: :any, arm64_sequoia:     "ed6d7e52dec067bcc3df8fe9efa5b9117f55359fe38b1bafae3a0c769cfb69b8"
-    sha256 cellar: :any, arm64_linux:       "dc07bad4ecb7765b37bb06418da7a6a091fc0c2f85bcabddd758edd7c6fc35c4"
-    sha256 cellar: :any, x86_64_linux:      "f612d076520472eab0d01f610e4122637c1c48469ea781f509faa54216a0a124"
+    manifest_sha256 "70b3886a777348a9bdfe5a8cd18c58d74802d9b5e58977c7deac8860eb74479e"
+    sha256 cellar: :any, arm64_golden_gate: "22ef744071c44ba0fdd9af3b21e460375ef7865745a43161e9ff8a0cd574ada4"
+    sha256 cellar: :any, arm64_tahoe:       "c0d170f72eb34ec2b880626be172015e4f9873ca1df1b5722f708e0634cece13"
+    sha256 cellar: :any, arm64_sequoia:     "67b34a42f8ce3f9df3226c2bad929c7df5ffaf2a0c662179012d97663231b09b"
+    sha256 cellar: :any, arm64_linux:       "e1fbb6f798d5db6773d734b177f0516a401d8d5b02d95136480400d81388009e"
+    sha256 cellar: :any, x86_64_linux:      "d38f096ededb297638ca293816aa60b5b3a9f57cd3003a0388ad4e770fc3e35a"
   end
 
   depends_on "numpy" => :build

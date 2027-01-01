@@ -4,15 +4,16 @@ class Pagmo < Formula
   url "https://github.com/esa/pagmo2/archive/refs/tags/v2.20.0.tar.gz"
   sha256 "8d684e9a3667dcccc844489083906c35aba7610594c5fce0f4eccce9c2264f4d"
   license any_of: ["LGPL-3.0-or-later", "GPL-3.0-or-later"]
+  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "53b2eb4b9d7578c707969721905dd39fee31808f1c5e79bab665f888b5ca6f9f"
-    sha256 cellar: :any, arm64_golden_gate: "09411ccb768026f9cde2978003397d0ab70917d0b56111a37390584045b3d359"
-    sha256 cellar: :any, arm64_tahoe:       "f5785dbbc6f6b93ee9cc435f8b7f737866e49da979aa332c15773b457180474b"
-    sha256 cellar: :any, arm64_sequoia:     "ff4fe138739435578d77b6c1624fcb93e775977c82505d18741eac6ce98bbad0"
-    sha256 cellar: :any, arm64_linux:       "6595489ac203b33e97d12632e9189aae09d791d6942508f236f7d6495e92bfd5"
-    sha256 cellar: :any, x86_64_linux:      "13e7b286b3646603147045aad598c73cdaaec5d67ff9875f7c7780bc4a010abd"
+    manifest_sha256 "643b32b773de4470370dbc56ca81fee6ccbecfaed08a15e2de8cc6039735c823"
+    sha256 cellar: :any, arm64_golden_gate: "ad76dcd22e3eb3ca712b9b4a01a7b4d19ea50955d9ac5ab32b949aa33e7211fc"
+    sha256 cellar: :any, arm64_tahoe:       "2027c7f78f5d9b9bd6345f2165780420846c47e8193303a69f0f00cd112f9155"
+    sha256 cellar: :any, arm64_sequoia:     "d6334b16f4e17f23de2d163e562e78fdda7ad21b83898be7cfc3a0b37a757fff"
+    sha256 cellar: :any, arm64_linux:       "e5f38219c26b630b25b8841ab382f75e172f4070a7574fb6603dd53df9e362fa"
+    sha256 cellar: :any, x86_64_linux:      "03dc8755e57d603a47a3a15d358ed5e0389e11338f7efb9b9e48c62b08e2e03f"
   end
 
   depends_on "cmake" => :build

@@ -4,17 +4,15 @@ class Bastet < Formula
   url "https://github.com/fph/bastet/archive/refs/tags/0.43.2.tar.gz"
   sha256 "f219510afc1d83e4651fbffd5921b1e0b926d5311da4f8fa7df103dc7f2c403f"
   license "GPL-3.0-or-later"
-  revision 14
+  revision 15
 
   bottle do
-    manifest_sha256 "8aeb3b48fbc457123d68517bdfefddd8476a1cb1fe7ce2ea1b3c644b325ea632"
-    sha256               arm64_golden_gate: "277d52ce5cb7de406bfb4c613f2548abcdaa3e953be551414c845a6e4a4ab3b3"
-    sha256               arm64_tahoe:       "73941341ccf91830b8dd0cd64bcb8c2aab15cd1ef32082e28434088a0d300d21"
-    sha256               arm64_sequoia:     "904d583b0e0e6441912a33af22a41e57ca88200d29eac2f7a9006210cc8b6c4c"
-    sha256               arm64_sonoma:      "94e82566f4497c546592c4afef16fbfacd51e150376307158b19d5a40039c258"
-    sha256 cellar: :any, sonoma:            "374aa3798365f71800439427f00124d0751ae02df4d6e193885485fd0c05815d"
-    sha256               arm64_linux:       "1fe8c247c28b51fbcff914df7f6260303ed3f1cf642e49c9399171fd3f3c9d3b"
-    sha256               x86_64_linux:      "25f3108f2e4a33beef995c0e5ce2ff06c82a48b801cb71b6f238215a1b146b5e"
+    manifest_sha256 "899e7e4a8c239e77a428f279d8b7cc660f45fb46da732cafcd4137871f0b077b"
+    sha256 arm64_golden_gate: "88612357ae703d0c9c4a1b2aae9fe103b1152a770426b85d10c252e90b005e13"
+    sha256 arm64_tahoe:       "d8d7f2394ee3c35fb31953158060e9f8634c35b8b5a5af037ea2a11284cf8516"
+    sha256 arm64_sequoia:     "919e83d5b5bdd08d7384e55ac3effcfa1dfa721f74b70f91a8bfb23bf568de0d"
+    sha256 arm64_linux:       "84f7fb28b276054c0df93fabf62cf791bde2bd3cde43465bd1a1d15f1fc90d77"
+    sha256 x86_64_linux:      "ab0c7c1243fb4aac2c2d81a482df04907d113a1179f1bc5dc95d0e56de1aac43"
   end
 
   depends_on "boost"

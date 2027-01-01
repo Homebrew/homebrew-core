@@ -5,16 +5,16 @@ class Ncmpcpp < Formula
   url "https://github.com/ncmpcpp/ncmpcpp/archive/refs/tags/0.10.1.tar.gz"
   sha256 "ddc89da86595d272282ae8726cc7913867b9517eec6e765e66e6da860b58e2f9"
   license "GPL-2.0-or-later"
-  revision 9
+  revision 10
   head "https://github.com/ncmpcpp/ncmpcpp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e8e8670ece067b482c643dd9b8668bb35b3dec04b8c2f821f135f6c2e291bb92"
-    sha256 cellar: :any, arm64_golden_gate: "75eec2ab98bd4833d1f6214d12a03f24cfa1fd57da1d3d1b455bddd3d718ef03"
-    sha256 cellar: :any, arm64_tahoe:       "87c0fe37740293ca7628552c644e43abe0bf7ef5caa1ea812f9b70b67fcd2558"
-    sha256 cellar: :any, arm64_sequoia:     "2d2fcafad24da0ef0a1f1f52bb8003465030d5d75a99aa8a747fea859a995917"
-    sha256 cellar: :any, arm64_linux:       "20fc1a29de208f3c6a3ae035210546bf84ebdd0d3a9b673b2edd7f84d0a14e3a"
-    sha256 cellar: :any, x86_64_linux:      "51b1d129653c09f2c65845dc143dc4424588306e62b05ef7791552db552c7cdc"
+    manifest_sha256 "e7676ac839c7d09f288e011b5a2619c1d2b3f5e38854295b28550f72d770ee2e"
+    sha256 cellar: :any, arm64_golden_gate: "3d79b73a2140f30d8decf768029b3d95389ee33358d01d8612ef2275db9ad00e"
+    sha256 cellar: :any, arm64_tahoe:       "5970b8361606eb1549f0aaf8103c3005f3946ca51ca0310156ea80cf8c5bc6da"
+    sha256 cellar: :any, arm64_sequoia:     "dfb2a82aa1fe9b0afc57588d90b57d5260b3f479dc59ceea4fc9699a5f26f293"
+    sha256 cellar: :any, arm64_linux:       "8864c7382cf39362ed167c839c6c9143aad09655615c8be776f40430c76a6b10"
+    sha256 cellar: :any, x86_64_linux:      "a3dd7c010675cafc9f5574012ea64799ebd9f8c7e681d06ed6b405db28d8b176"
   end
 
   depends_on "autoconf" => :build

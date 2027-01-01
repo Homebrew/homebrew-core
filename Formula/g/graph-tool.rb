@@ -6,6 +6,7 @@ class GraphTool < Formula
   url "https://downloads.skewed.de/graph-tool/graph-tool-4.7.tar.bz2"
   sha256 "5cc761c997424a5c79cad1f04c23c82ec5b1359de3559aae879e00d4c6e24d39"
   license "LGPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url "https://downloads.skewed.de/graph-tool/"
@@ -13,12 +14,12 @@ class GraphTool < Formula
   end
 
   bottle do
-    manifest_sha256 "0634462665fd1c2b1598a38ac9f09da805676716bde5a48b5fd59ed22364605c"
-    sha256 arm64_golden_gate: "28a225f56d2e9d653ed010fab86fb35aab4766af39379b32b4d07a71a9ce1961"
-    sha256 arm64_tahoe:       "efae29d2a8d96047d592d91f66ad98f891931bfc8ea81e2ae0321042d234a444"
-    sha256 arm64_sequoia:     "c1bfaf466b54acc31c6dbba29b2e0a8a104028624b4c2aa3f585bd37d9ff6378"
-    sha256 arm64_linux:       "e0049df5430181a9d833bd1b2babfaeec308ae3cd7d319254a0d5b698999fce7"
-    sha256 x86_64_linux:      "81084c9d8e33469acb1997bc83eb6a942e20065b21a007e27ee922e7086a0f11"
+    manifest_sha256 "43eacc4085d8ad2ecbb023fd39d5434fc7e54017657f63a181f168da589f7c5d"
+    sha256 arm64_golden_gate: "868344b04130b896404ae080c96fb2ead6df61ce6bafd45cf369a893a37be98c"
+    sha256 arm64_tahoe:       "e237a542253f84c3a46fb163f7fe3880c1935c28ce94df6941f6c74cd077a258"
+    sha256 arm64_sequoia:     "07c24c7af1495488a7a92ca31c7d17ef0f4b302f68ab9908b58c327bae7a2a88"
+    sha256 arm64_linux:       "dcbfd44b701612eeafdabc3ce7d95a15ec4e16465a4acdfea9ae77213a8ed33f"
+    sha256 x86_64_linux:      "e5118fce6028a7e8731321cf804b5f969344d5e33fb940b459d2d1196377d356"
   end
 
   depends_on "cgal" => :build

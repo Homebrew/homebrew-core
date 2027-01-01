@@ -5,6 +5,7 @@ class Mkvtoolnix < Formula
   mirror "https://fossies.org/linux/misc/mkvtoolnix-104.0.tar.xz"
   sha256 "8f07b39d6cea1aad029f253e0e6e6a54c0e0f3ba91bfc3b2157915630d48a62b"
   license "GPL-2.0-or-later"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,12 +14,12 @@ class Mkvtoolnix < Formula
   end
 
   bottle do
-    manifest_sha256 "3bf67725e92cac466417619cdd2aa22f67baf882f1f9d98bfbfb6a2764c196fa"
-    sha256 cellar: :any, arm64_golden_gate: "ea821b71369fee9a9998aafddd5ea40d880fcd30785effd5483b647fd85b67b6"
-    sha256 cellar: :any, arm64_tahoe:       "c77489e8a4c7f14b0605fd63a6027447c9ea9f320596905e78b08d19a04f88c6"
-    sha256 cellar: :any, arm64_sequoia:     "9a8119d0aacce247a2a7329477c270eb5dc8f8d521e05f2890c865df49db732a"
-    sha256               arm64_linux:       "387914e1da192c76d4026c015462e3dbaa131f08502e96b9f1cd1b4ff67ecee6"
-    sha256               x86_64_linux:      "e370490eaff1b0d05376a170367306a35c9109254faf4ab2590345fe417609be"
+    manifest_sha256 "fb63c6e2c517990eb0a0de0116186c0f81b0f391319649d15c304ed45b7e080e"
+    sha256 cellar: :any, arm64_golden_gate: "dd9d337cb8a39607c56400c241788bdce79987a4e2686c4d109b5eb47baf4be3"
+    sha256 cellar: :any, arm64_tahoe:       "6ed1652517f2b2a6e5af7a46bbb9a27ade76f5a7d88bb21f8ae30159e508ab01"
+    sha256 cellar: :any, arm64_sequoia:     "00730ff2c76969a00b541d3c6f8409f4d9a0c6f80b6e024a82a89cca2588529b"
+    sha256               arm64_linux:       "b58d6925fb374846e25545251022acfb6ebc71b645fb8b28a808d67e28f9bc25"
+    sha256               x86_64_linux:      "814a4e5aa69f29889e3408aa723851e5542fd70ce4344bfde49ba451f43a802e"
   end
 
   head do

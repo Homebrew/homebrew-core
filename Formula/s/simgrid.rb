@@ -6,7 +6,7 @@ class Simgrid < Formula
   url "https://gitlab.inria.fr/simgrid/simgrid/-/archive/v4.1/simgrid-v4.1.tar.bz2"
   sha256 "a3d02f52cfb9c2e341c380cd8e3b43da4b4885161d8e96f4b033e0d3cc8af611"
   license "LGPL-2.1-only"
-  revision 3
+  revision 4
 
   livecheck do
     url :homepage
@@ -14,13 +14,12 @@ class Simgrid < Formula
   end
 
   bottle do
-    manifest_sha256 "6188b923e1b568923941360723b48af47cceb1fb94ae7ea4b4ea954f7bdce73c"
-    sha256 arm64_golden_gate: "44fe3117ec46b9c25d779eb7989bdfe0821d6ce9e8e47ed34802bded67aac15f"
-    sha256 arm64_tahoe:       "bcf91f84735c132eb5b5cf75be878af982f1b73c1a56f3699963cbf800240843"
-    sha256 arm64_sequoia:     "e5b23d1ca8ab7b0967063337ebf71a8378564474f3450dc818f4dae4aa67d960"
-    sha256 arm64_sonoma:      "73ef5cfd0c535ebe25f8cc95de5524343c20783c826f9b5c3f024615b90f5b06"
-    sha256 arm64_linux:       "df8857e84e37534b8e13991d46a2ab0257333acb8473e4ededecb8ff0c86b17b"
-    sha256 x86_64_linux:      "5cb1d4a3f4863eea1fbe27fc12de1ca68ce4511c815cb3b36bd0e29a721e5c8f"
+    manifest_sha256 "d6f5473ccfb2fbde3fa3e8096b26a05872a88d6e859189bbd51ef71d67a7d617"
+    sha256 arm64_golden_gate: "3206d4a5f221817ea71273b0ae6f24cb8860d147990d752bb5fee33f77f068a3"
+    sha256 arm64_tahoe:       "e52eb3762043a8763cd5290ead5276a9be4cc2462ec175d9c046b1ea1f63124d"
+    sha256 arm64_sequoia:     "f3a85ac88a5e945b98c7b431f4374ad7b7fcad431e764491b43ddfc1f6670c5b"
+    sha256 arm64_linux:       "32af11874ee3f901900aef82d6938aa37c7195f8346473cf79a45fa44f32a151"
+    sha256 x86_64_linux:      "d9ff94f5d0e57c75c68dff5a476c65c36f688f3b7a3fa97c43bf231035fc75e1"
   end
 
   depends_on "cmake" => :build

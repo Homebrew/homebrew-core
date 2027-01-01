@@ -4,6 +4,7 @@ class Pinocchio < Formula
   url "https://github.com/stack-of-tasks/pinocchio/releases/download/v4.2.0/pinocchio-4.2.0.tar.gz"
   sha256 "2c365a54e800238c8696fd95a7f9a336dd409f1fb418e16817add7842e0b7afe"
   license "BSD-2-Clause"
+  revision 1
   head "https://github.com/stack-of-tasks/pinocchio.git", branch: "devel"
 
   livecheck do
@@ -12,12 +13,12 @@ class Pinocchio < Formula
   end
 
   bottle do
-    manifest_sha256 "2b0daf77b41b5659eb68dad6148404cadf7a2cd14a25681d7a2c891901703df0"
-    sha256 cellar: :any, arm64_golden_gate: "ae19d29f29caa714b412744f5ae695bfa0fd310ff98183aa00209a29590f9724"
-    sha256 cellar: :any, arm64_tahoe:       "00ac42f1c4282eef52cf31b224607ce745f8fac13b9ab609dc1e15c1b2e16c52"
-    sha256 cellar: :any, arm64_sequoia:     "acd40374929a6444623533dc38f89b8eed0c5684b1091594c3a6d747cbe1929f"
-    sha256 cellar: :any, arm64_linux:       "25e32502176cff32a6b780cac7627df2daf9587077d355a684345ad5540025c5"
-    sha256 cellar: :any, x86_64_linux:      "c5e96640dc17bbfde110dafd63a18f549c848305a8aa7754e03666b3f7feb36f"
+    manifest_sha256 "de8200be9a50f2e3e88636ce22d81ce8398f83c7b7e6b65f404a1053ea5e990c"
+    sha256 cellar: :any, arm64_golden_gate: "fbe0dc15960c44590ef134eddd8e430f9060ce933481c5b5352cba535c0e5424"
+    sha256 cellar: :any, arm64_tahoe:       "b4695c51a73a9b74ffbf6a444761ad811cdb504331018f718ffa2f6226d8f591"
+    sha256 cellar: :any, arm64_sequoia:     "a9493291ce7b50c825d2b64b39038778a0ff25d166875dcfa59ca0f016d4898d"
+    sha256 cellar: :any, arm64_linux:       "73e4d6ad36d36872a77add21db7aac616543ab7359360a4a28c9c0378c32ee4c"
+    sha256 cellar: :any, x86_64_linux:      "3b19a831d983968ab8eae780054eeb7f2753bd517069f1a887582c574fe1be4e"
   end
 
   depends_on "cmake" => :build

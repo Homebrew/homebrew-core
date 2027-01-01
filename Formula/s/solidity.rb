@@ -4,6 +4,7 @@ class Solidity < Formula
   url "https://github.com/argotorg/solidity/releases/download/v0.9.0/solidity_0.9.0.tar.gz"
   sha256 "88afe9f87369a8c2608bbe558e3193363eb79efa24a66a3283de8501e816aea3"
   license all_of: ["GPL-3.0-or-later", "MIT", "BSD-3-Clause", "Apache-2.0", "CC0-1.0"]
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,12 +13,12 @@ class Solidity < Formula
   end
 
   bottle do
-    manifest_sha256 "e8c44a4f5208af73338ce6041bbafd2c7041185565b8e710d9f286baa017740f"
-    sha256 cellar: :any, arm64_golden_gate: "61d6261ea0af44d11f7131f3d789f4630c94f076ac46140c271ff1bdda93bc37"
-    sha256 cellar: :any, arm64_tahoe:       "044ca4604fa2fd1ebd534ad2ff6a67ca74210b470db996e6f85ced4bca65756c"
-    sha256 cellar: :any, arm64_sequoia:     "d1a0b03e07cbf993f4204d972ddd37e06631cb0ebbf411aa54fab594147887ff"
-    sha256 cellar: :any, arm64_linux:       "b218819349e2fd7c121ccd3f652f9a35191f88167e1f15c1b17d28546432224a"
-    sha256 cellar: :any, x86_64_linux:      "3642c3f14132f9993178efa74ac898cc7c9d3121090435b5983924f5b1c4b9dd"
+    manifest_sha256 "7350a8b872ebf579f57c7687751755dbe427c3f212b0645ba79e870da27a29f1"
+    sha256 cellar: :any, arm64_golden_gate: "2b87b614ba011648dc04c00daecbefe4e26f742e19a31952b778d55bbad1a497"
+    sha256 cellar: :any, arm64_tahoe:       "ac8a2a4ec15eb47231062fde280bcfd50da7f9d568670ac1e49db7d95c2f498c"
+    sha256 cellar: :any, arm64_sequoia:     "786294cd1f14f6e4754a058d57fd79eec8ff8a35f8b4a3d3f8b8191a6eb5bb57"
+    sha256 cellar: :any, arm64_linux:       "b59cce44e3a242dd611569858323893cd4dc70ff7ed9eba0b66256992447e88a"
+    sha256 cellar: :any, x86_64_linux:      "cdb814ea2af646b3f90e3350186e082bf72888ff2de783d638ad29257691a95a"
   end
 
   depends_on "cmake" => :build

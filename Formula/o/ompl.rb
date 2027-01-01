@@ -4,6 +4,7 @@ class Ompl < Formula
   url "https://github.com/ompl/ompl/archive/refs/tags/2.0.3.tar.gz"
   sha256 "be51aa2c5ffaeab48be713eb90f3fa399fa2dc8f9b5fe1681cce22722cd64ea4"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/ompl/ompl.git", branch: "main"
 
   # We check the first-party download page because the "latest" GitHub release
@@ -14,12 +15,12 @@ class Ompl < Formula
   end
 
   bottle do
-    manifest_sha256 "a0113cb50ebf32f2855248d1097661dab1abb0639e208f494dd04a5d236e99ea"
-    sha256 cellar: :any, arm64_golden_gate: "fc71a6dc01dfd24196a49cf0d7f03845b6ed20da58f23ee2b7762e686ac9d8e7"
-    sha256 cellar: :any, arm64_tahoe:       "b1581a1040d84e7148917f3279baef09fdf6bac6ee8982df8bbe7f695c8c6e9e"
-    sha256 cellar: :any, arm64_sequoia:     "356b5fe35cd1b75a7c2ed35546cc56f0da27c611c6b0d1655adb38044177b9b1"
-    sha256 cellar: :any, arm64_linux:       "15fd95b67d073a386570e03b5e0803efcd0a49ad47f1eb2c02ace4715a66c464"
-    sha256 cellar: :any, x86_64_linux:      "59657b7691b3b994cbe149b0a86f17566ab83b12264a41c801d7d59f32c3743c"
+    manifest_sha256 "1ad34f81a9babbf0471a884a6aee159865f82f1c9ba0b78f34dacf12045399f6"
+    sha256 cellar: :any, arm64_golden_gate: "9236fcc18d895b29b8dc04c8829d01727e966f9c4973f120ee3e8968de536a82"
+    sha256 cellar: :any, arm64_tahoe:       "b4186bebd6c1c55ee5291a72801315367ffc04458d8f78dfade5c2b742de4218"
+    sha256 cellar: :any, arm64_sequoia:     "6e5f995030cdce74c2bcad516f02898ff02881bb706c34ce32026c34d9c16f4f"
+    sha256 cellar: :any, arm64_linux:       "044e09cca3755a4680b302ff14370d57b2be857b012df4985b426e3729cd4763"
+    sha256 cellar: :any, x86_64_linux:      "12d05033edaee85a4d9b22436c97fc480a1fad3b6094e83373675a790d397e78"
   end
 
   depends_on "cmake" => :build

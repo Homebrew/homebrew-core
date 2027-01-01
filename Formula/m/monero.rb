@@ -4,6 +4,7 @@ class Monero < Formula
   url "https://downloads.getmonero.org/cli/monero-source-v0.18.5.5.tar.bz2"
   sha256 "8f50ff05ec98187168c21d938beedf284a75e5bf12edd33b12e71e4eb4195fc4"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url "https://downloads.getmonero.org/cli/source"
@@ -11,12 +12,12 @@ class Monero < Formula
   end
 
   bottle do
-    manifest_sha256 "deed907be5d44be6b7cfbe61eb409855b9c0dbe6cd31f209f499eaba8114d530"
-    sha256 cellar: :any, arm64_golden_gate: "2cadb3eaf5a0e9bf14900a66806db6fdd60a8b737445ec28169e9d8503540d61"
-    sha256 cellar: :any, arm64_tahoe:       "c327e0f65bdf25951bc63cefa57147cd5e479e5b05f693d9578b6f90a335c8ed"
-    sha256 cellar: :any, arm64_sequoia:     "4ba42a24571b2ec7d449551addd4f8c3bce28dc6b13d19ae560b6066b1528157"
-    sha256 cellar: :any, arm64_linux:       "a35ee7d54cbbb4e971f5235e7c700bbf5810bad40a4027f7c64690a85bc7afcd"
-    sha256 cellar: :any, x86_64_linux:      "5795c68ad24490dd8f990136598e468a373f571a25f5944c22f36303208dfc2c"
+    manifest_sha256 "cf8a6ab3e2b30aec40994bf846cccaae7d344941f6a6a466459e9fb0da72be7a"
+    sha256 cellar: :any, arm64_golden_gate: "b878f8422fdaac544241ccbfe779ea69f8e696ab6fb13363ba2585cc3d30b420"
+    sha256 cellar: :any, arm64_tahoe:       "ecdd42e0d48693995cc051205e07886de6766cf8a3292c4273ca887b603daad3"
+    sha256 cellar: :any, arm64_sequoia:     "306163eda0e03df316464b17fcde6629f044cc429f46f020caa146e5c92e21f9"
+    sha256 cellar: :any, arm64_linux:       "bc70dff2d597abfe8c83c42ebfc805eefe48160a3ba9a41489e7d95cd3445d26"
+    sha256 cellar: :any, x86_64_linux:      "87cb54405327db62a2a80d30becafb38f672630e428fb1514e89f6022483b09f"
   end
 
   head do

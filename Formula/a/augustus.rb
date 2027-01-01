@@ -4,15 +4,16 @@ class Augustus < Formula
   url "https://github.com/Gaius-Augustus/Augustus/archive/refs/tags/v3.6.0.tar.gz"
   sha256 "d1c50bb2b2f79c86c1dfa4ef52a5a082d9f4f24cf28f9a3e181207e80eac8757"
   license "Artistic-1.0"
+  revision 1
   head "https://github.com/Gaius-Augustus/Augustus.git", branch: "master"
 
   bottle do
-    manifest_sha256 "aca7c5dc7b750b6646b0711fa23579c7dcc51c699bd1559cad78899109f760ae"
-    sha256 cellar: :any, arm64_golden_gate: "2dd181a79f6f0af2b0836755afb5a79c954c6938fa1535af1cc0250afa73433f"
-    sha256 cellar: :any, arm64_tahoe:       "75324760db2d914e46f9654049058c52358f9aeeefae8267c6e13e3d306cf217"
-    sha256 cellar: :any, arm64_sequoia:     "5465884bcde83930007dbdb4f3d45e09b8263565c63038203c18f3e5bca333ab"
-    sha256 cellar: :any, arm64_linux:       "f0ac15b24639df0e511780eed8cd6db5e4c47d52de5ff45d62e53096045cc29d"
-    sha256 cellar: :any, x86_64_linux:      "161db464540e4b59aab078eee715d35fbbd6917b1c5e556e5786ef1c979b8c05"
+    manifest_sha256 "9e2a6bd71867b986a5eed60e7556fe9fc7ee1e70591b5b9f3809fe7292992559"
+    sha256 cellar: :any, arm64_golden_gate: "49212cf96eacd905b1b05f4d414ddc46b007ac7d955fe9ed9449f43eb274230a"
+    sha256 cellar: :any, arm64_tahoe:       "e8b5637282efe30eedc60ca38a1b007b9dd82a699cd36694e5c274254d4dca58"
+    sha256 cellar: :any, arm64_sequoia:     "3b87cdf755e844ee03ec462483c9464c8f094325f0979208ec4471d625f46689"
+    sha256 cellar: :any, arm64_linux:       "c2295f75976435e4527ca66fe77d92cc81d261fc88c0ff97a825c5f34985da84"
+    sha256 cellar: :any, x86_64_linux:      "65db73f94c1db9283730cbbe89aa591f5dc5c9e0c346bf2431881c5814be127c"
   end
 
   depends_on "bamtools"

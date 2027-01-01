@@ -1,8 +1,8 @@
 class BoostBcp < Formula
   desc "Utility for extracting subsets of the Boost library"
   homepage "https://github.com/boostorg/bcp"
-  url "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"
-  sha256 "ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411"
+  url "https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz"
+  sha256 "1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f"
   license "BSL-1.0"
   head "https://github.com/boostorg/boost.git", branch: "master"
 
@@ -11,14 +11,12 @@ class BoostBcp < Formula
   end
 
   bottle do
-    manifest_sha256 "b76163961e3c387640ba3124b0c09c6e6f811ef6e11e5cfce5fb8f90817c961f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17d9719f4a156b875cd2e484cfb1fd37a2bf4c419e92e6380ad3d3f008cd96e2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7ea6b398808c21bfb0c98f87e25e6ee64a3820e947322727112696c272e86538"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4956a7bc6ec623d3cd103f32aa4e4eb0833948af9c0c2aced13cd5a10ad4e1c5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d01b55c209b539665cf0e2393bc4643bc09d140b39e3c32f7365f769e6a4461d"
-    sha256 cellar: :any_skip_relocation, sonoma:            "6eb9d943d97884a68344b7c41c6bd6e96b9243d1613cd5b8317728f2c5eed2b6"
-    sha256 cellar: :any,                 arm64_linux:       "1700a6d4c5deff179d80d0de61162db954be82fcbdcd297ea08816987a8cf6bd"
-    sha256 cellar: :any,                 x86_64_linux:      "ddbda05f62de75ff6918aa3726c299881b557010b61f1cfea91c47a97315a693"
+    manifest_sha256 "8162541a90b24cd327ebcabebbb26da6abfc463ae6831eeb44e6823e8b9ea805"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1b4ef98c98396c12fbe34e78be4f0d4cabb1ed5eb0ba079ca619642671231b27"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a2f1b7c990729eb5b05f55ae8506207c9fa2f1a6903b94e91e17761781e9b91"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81efb0ffd46db49d1b4673ff2bd3e3601c2f8b063de876b6ad312965def85524"
+    sha256 cellar: :any,                 arm64_linux:       "fc944393cb4f724ecaba29e3e85d4f76a0132d139f8b78611c08f111fbe6dc6a"
+    sha256 cellar: :any,                 x86_64_linux:      "7532bfd6a0206771c4c3f4cd1f31ed28b49d1e8bc637fbe2c144d46002f2a596"
   end
 
   depends_on "boost-build" => :build

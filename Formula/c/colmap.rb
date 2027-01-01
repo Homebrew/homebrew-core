@@ -4,16 +4,15 @@ class Colmap < Formula
   url "https://github.com/colmap/colmap/archive/refs/tags/4.2.1.tar.gz"
   sha256 "15fb9e333541676e4ee9bc5d8ab95a3ed6e549a20eb13fc5aafd04ca06c76c88"
   license "BSD-3-Clause"
-  revision 5
+  revision 6
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ea1494bcfb6a1c1fdd8863f68e01378a4fb22fd4f0801b23f65bae8d93bdd74e"
-    sha256 cellar: :any, arm64_golden_gate: "340fc97242573de454faf9d5e68804d9a27283c98505002095f81b3c86568afa"
-    sha256 cellar: :any, arm64_tahoe:       "98d9378258718e654ce5d3e34c47ebc45aa733a93b22531a2d0d2e5d81b3743b"
-    sha256 cellar: :any, arm64_sequoia:     "7bb4396740e9f9edb080be0e0d47b45eb96ca8e570e5f6050c8df4e4a8eb788b"
-    sha256 cellar: :any, arm64_linux:       "c073bcab01ed5a38c1deca0286435cca42a8ddea6cdffc76cadbb56edf9862c9"
-    sha256 cellar: :any, x86_64_linux:      "6af4880114537b15aa6f080ba9369d82bc873103388ebb539e4b96f48574e18d"
+    manifest_sha256 "a8bfe5ac9dbe00da13dc7a7493a159b26e41451180740bb861816d97fe52b0d7"
+    sha256 cellar: :any, arm64_golden_gate: "0125283e734acb966c19e844a54ebae3b3f826c758162552a66612e77e05fe45"
+    sha256 cellar: :any, arm64_tahoe:       "6588bbfc793e8820539c2bb191dadfaeb73c122cae4e88d67db70eb61d2bd25a"
+    sha256 cellar: :any, arm64_sequoia:     "bdfd84d7c8af1756be0ee8b8237c4e7de0fcae4aa5407a83e4116460b0bd53b6"
+    sha256 cellar: :any, arm64_linux:       "4e11696faa255ab75acbe207169687568b1324428e61e259b101b074566c285d"
+    sha256 cellar: :any, x86_64_linux:      "7964db85d81be4952c9ebfd68c34fba38e54cf10f59958819168d5cea32b43d1"
   end
 
   depends_on "cgal" => :build

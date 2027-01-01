@@ -7,16 +7,16 @@ class Redex < Formula
   url "https://github.com/meta/redex/archive/refs/tags/v2026.09.09.tar.gz"
   sha256 "9bea5953cd1e06f6c32ec913c79c11893624caf621a62f3b4d065a6c77e0988e"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/meta/redex.git", branch: "main"
 
   bottle do
-    manifest_sha256 "066e32d9fe78841a73aa4edb6f850a259fca7cdb345d71f5858a1f217c1ca9b0"
-    sha256 cellar: :any, arm64_golden_gate: "20a063c4644e2531248458e23c1b6a3001de8fef0e2873f2ee3699210bad3dd1"
-    sha256 cellar: :any, arm64_tahoe:       "35d57c0731d2e992dcf7239194a2cdebc2ebf72bb071bd694ad0086593a7633b"
-    sha256 cellar: :any, arm64_sequoia:     "12cb20a278dea9becf6315273bf333ddb0f671513db1752d4b1424c19cd54c2a"
-    sha256 cellar: :any, arm64_linux:       "d94f1c627bca1a8e875fcca1a31b796531684943a263bd37d7ec2680a58f1525"
-    sha256 cellar: :any, x86_64_linux:      "6ae288548ccd9ba4fc9a148cd6599a55278810aaaf703338ba82f5c2a159a73b"
+    manifest_sha256 "e451a067d00544831921a8c61d4b8d07d2fdb2ac636a83769a9479e564e7a4b8"
+    sha256 cellar: :any, arm64_golden_gate: "104d71e81966e385b1f91b1a68f8ebe19c737de9da9028d5edcaf23897c79f47"
+    sha256 cellar: :any, arm64_tahoe:       "1fb1547e5c1587a622c66a45d386389da1688faac9b1d32151b86b6bf3782d99"
+    sha256 cellar: :any, arm64_sequoia:     "9dce871f2bb6429080be5fe920d7723099e954e0036f8824c7ca4c5f69e0e233"
+    sha256 cellar: :any, arm64_linux:       "22b2e7df4a27697d0a2e7a7b24474db419e988603616b8fdac9371a22efd4a31"
+    sha256 cellar: :any, x86_64_linux:      "b909929dc6bdb47ec4c420560133fa14e76c8cc047688a7745b6e68546c2c69a"
   end
 
   depends_on "cmake" => :build
@@ -84,6 +84,8 @@ class Redex < Formula
       -DBUILD_SHARED_LIBS=ON
       -DZLIB_HOME=#{zlib_home}
     ]
+    # Reduce overlinking to xz and zstd
+    args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

@@ -4,7 +4,7 @@ class ScummvmTools < Formula
   url "https://downloads.scummvm.org/frs/scummvm-tools/2.9.0/scummvm-tools-2.9.0.tar.xz"
   sha256 "1b4bbd7a7ccf4584bfc2c0142b7c1b4e5db97c39d8d214757c72d50e0905b71d"
   license "GPL-3.0-or-later"
-  revision 11
+  revision 12
   head "https://github.com/scummvm/scummvm-tools.git", branch: "master"
 
   livecheck do
@@ -13,12 +13,12 @@ class ScummvmTools < Formula
   end
 
   bottle do
-    manifest_sha256 "66c9db2eb41d13af4e9627b5a20734740d182d687d3f613c4cb9c92279c3ff0a"
-    sha256 cellar: :any, arm64_golden_gate: "998b5331b64485e40b2f92ca9a6a156179572f2df13ee28679439e419e437e99"
-    sha256 cellar: :any, arm64_tahoe:       "8bdee5ce284a78f3a7191b19b3b50a8e2dda3f19f7325e71a0d1c910dd8a3771"
-    sha256 cellar: :any, arm64_sequoia:     "178495baaf61c9cefa64cb9ee4d96a6096b335558b5b61902b1e8abc8b657450"
-    sha256 cellar: :any, arm64_linux:       "e76f4ed4b0bc38513ad9a3b8f8b6bc5982773c08cdd11b46bb525f31f85d8a15"
-    sha256 cellar: :any, x86_64_linux:      "6cba0154e97d266a30b14af935a0841d38de82c124ba16216fb4eabb12386b43"
+    manifest_sha256 "27f5c5072a7268a5b7cb74281d049624672af2a5fa82cf71058c871a53f6fc72"
+    sha256 cellar: :any, arm64_golden_gate: "38fcb981eaca97bc1b0d4d57a7cbadf9fcc543c2471663eace7395989ab34738"
+    sha256 cellar: :any, arm64_tahoe:       "429818093b5757d966018f88febc9585b4746a2591855e86ac52f230ceafe881"
+    sha256 cellar: :any, arm64_sequoia:     "237efd3c9573e81cddff3dad51be982ff7a06a261dd511dc931f0f533911a311"
+    sha256 cellar: :any, arm64_linux:       "e220ac4bfab7ba79ef526f297694b8a7dd643487e80cedc105cbee8a9e6965dd"
+    sha256 cellar: :any, x86_64_linux:      "7f142d48291c1a5f02d4c5bddc7590603bba9a445b32ad16b4312efc3abb3843"
   end
 
   depends_on "boost"
@@ -41,10 +41,14 @@ class ScummvmTools < Formula
     # so let's make sure the install method keeps working even when
     # the wxwidgets dependency version changes
     wxwidgets = dep("wxwidgets").to_formula
-
-    # The configure script needs a little help finding our wx-config
     wxconfig = "wx-config-#{wxwidgets.version.major_minor}"
-    inreplace "configure", /^_wxconfig=wx-config$/, "_wxconfig=#{wxconfig}"
+
+    inreplace "configure" do |s|
+      # The configure script needs a little help finding our wx-config
+      s.gsub!(/^_wxconfig=wx-config$/, "_wxconfig=#{wxconfig}")
+      # Building with brew Boost (since 1.93.0) needs newer C++ standard
+      s.gsub! "-std=c++11", "-std=c++14"
+    end
 
     system "./configure", "--enable-verbose-build", *std_configure_args
     system "make", "install"

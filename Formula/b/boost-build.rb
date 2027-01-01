@@ -1,8 +1,8 @@
 class BoostBuild < Formula
   desc "C++ build system"
   homepage "https://www.boost.org/build/"
-  url "https://github.com/boostorg/build/archive/refs/tags/boost-1.92.0.tar.gz"
-  sha256 "bf2d9efb60cded0eca0c0be37e5c8a9fda7a3977a5c675b353aefced66ff3444"
+  url "https://github.com/boostorg/build/archive/refs/tags/boost-1.93.0.tar.gz"
+  sha256 "3eb731395625bcfb9df38ab4f4ec6051f2dab57a8a187999ea2fc62b37a82420"
   license "BSL-1.0"
   version_scheme 1
   compatibility_version 1
@@ -14,14 +14,12 @@ class BoostBuild < Formula
   end
 
   bottle do
-    manifest_sha256 "4dd53260d96dbc09266e65ab7bb75c7df1952713692801acb0a0a6df3753dbea"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "56f9fc99807ad473fd5e400630e5e1d7a18963b461a6a457e308d751218e7b9c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2aed344e5ed6b849e9d0bdecbe42feda27c6c90752ebdf8f14893932f15a2067"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e353ad980db044f229a0c6e41e4e06a83fb7fb6e0a42e29a34a3ca0237b4a8b7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b6aa8232f8cf7b0dca31aa11ec14a395d5a8562a3bc45b44f732b1bde8b0e83b"
-    sha256 cellar: :any_skip_relocation, sonoma:            "973e1b848621fff7c5485172620fd275d8db0097ffee67f96d019f90c380fcd0"
-    sha256 cellar: :any,                 arm64_linux:       "9d0c6352265769f19c508fa9eea9cf8cbe02f62c752cd1bc020ee89e3259f152"
-    sha256 cellar: :any,                 x86_64_linux:      "c439aa502e36515675f58085efca7998249801195bd74819fdfdebe121631277"
+    manifest_sha256 "f374bc1b658ea24e789d3568497c838a3eae0ea986a9c096669727fe07d1d978"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "870c5cb5caca2d05951fccea10b07cf01d5ae3acf6b734c2830a3a8bdcaf8fbf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d31db3903cd26a8e19c02c071eb74f9f74ecda838ada5d76dff9801c2436e054"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "95d501c34c2bbc0edd60eb383691b2e4eddbe378c23ca964cc1ce14c8af35dbd"
+    sha256 cellar: :any,                 arm64_linux:       "27b9f9651ad51e4767116fa4daa9571412f97f5c7bfe01184809ef72b18cdbaa"
+    sha256 cellar: :any,                 x86_64_linux:      "ae28b599c45bdd1755d3c003095bafa76ccff6dfb27e6e980820d3552b3d55b2"
   end
 
   conflicts_with "b2-tools", because: "both install `b2` binaries"

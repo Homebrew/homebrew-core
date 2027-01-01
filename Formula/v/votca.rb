@@ -4,16 +4,15 @@ class Votca < Formula
   url "https://github.com/votca/votca/archive/refs/tags/v2026.tar.gz"
   sha256 "bf5827e93aecdfd040131ef8427f49efac4ea87d30882c2eb83fea16a054fbc8"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   bottle do
-    rebuild 1
-    manifest_sha256 "fa84568034b5fdb29fbcf0815e0da159866a0c4d9909fc021b2419e41602982e"
-    sha256 cellar: :any, arm64_golden_gate: "8843069deb25ea8cbb65f1bd99f8e8528f4fd71a421aef90d0ca0ab872677e18"
-    sha256 cellar: :any, arm64_tahoe:       "f264b49374e4e87cf2ee83d9dc9b7c83558da3de7376d6e3a26f834240efa98e"
-    sha256 cellar: :any, arm64_sequoia:     "e2bd52073625eae2a3900b6228909ab1a165d7b0536faaf282277ad789f7bac9"
-    sha256 cellar: :any, arm64_linux:       "9bc7d4f514f657d4188e9abcc350e96870060bac14d7561893d4851164eb0209"
-    sha256 cellar: :any, x86_64_linux:      "f8b83cffcc8124261fc5c82df40412950f87d1f8766d542c2ff063d81abc89d9"
+    manifest_sha256 "ccf2b9d5e30ca29ab37b24510dab4fcc4cb5974430b239b0ec910e9be3a2c556"
+    sha256 cellar: :any, arm64_golden_gate: "a2e2c7fe3430e25ec5529d3d2a290cbcc4af35af1de22be0d531a5ca9c817553"
+    sha256 cellar: :any, arm64_tahoe:       "c4a641fd19c1663012e194ce3d1aa147bd2e5a8f3ba4a4c7ead4dd9a35def422"
+    sha256 cellar: :any, arm64_sequoia:     "6b209b74c5c8716893dcd2f7b6c2f1f4a912ec2d8015bcd325bdc4fb5d299a07"
+    sha256 cellar: :any, arm64_linux:       "cdf732a8be900818fcc5d46c2f388d3262444e885a8aad5fe4d7488f1b602bfe"
+    sha256 cellar: :any, x86_64_linux:      "ede6550c43bc19c0697c60fdfc52d584ff4fed50ceca597754c268e7309b8163"
   end
 
   depends_on "cmake" => :build

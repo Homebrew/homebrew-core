@@ -4,19 +4,17 @@ class Maeparser < Formula
   url "https://github.com/schrodinger/maeparser/archive/refs/tags/v1.3.3.tar.gz"
   sha256 "78e7571a779ea4952e752ecef57c62fb26463947e29ef7f4b31b11988d88ca07"
   license "MIT"
-  revision 3
+  revision 4
   compatibility_version 1
   head "https://github.com/schrodinger/maeparser.git", branch: "master"
 
   bottle do
-    manifest_sha256 "172da63cac996039892afad05113aa3d44f165f542f5ccf1b2f5ed36904e0d91"
-    sha256 cellar: :any, arm64_golden_gate: "271e39ceac157ecc3000f4df42a594c56f50d45dd139e00d83f7d04748879acc"
-    sha256 cellar: :any, arm64_tahoe:       "9016cea0792cb1dac70619b30aa6f00ddd5e698a54e55e628d77b2395bb63457"
-    sha256 cellar: :any, arm64_sequoia:     "559fa0910133740fab4e00c566397636da7c801f7dec9c49df04f93ac89ccfcc"
-    sha256 cellar: :any, arm64_sonoma:      "4c64742f5685ca7108f58144fce791b3084fea5ffda72c4daddb4c8653e2b5e7"
-    sha256 cellar: :any, sonoma:            "97f849072e73cfac704cbf41a790e2a7008602d42c016458012568ad9efe5f86"
-    sha256 cellar: :any, arm64_linux:       "bcb3ac9183f0bcc919674f10f866cd68e9a4327493ce5997a6911b92e486d4cb"
-    sha256 cellar: :any, x86_64_linux:      "0a371a7ed3253e9a11fa3b7f0037c8b432ab2809e0a127a8309f0a90ac41c622"
+    manifest_sha256 "4f98bf7ae19370e2012c5ffedc8117d600ac6e56d0bd286ee3359e22f8eb9e11"
+    sha256 cellar: :any, arm64_golden_gate: "760b060a7252219bc1cdc6f4a2c944c191b9fbdda8df783747940c84c083dbc3"
+    sha256 cellar: :any, arm64_tahoe:       "1212e98f74af4a14e9495fbbb69f60f5ea83cc5c77599ab73dd93242c4748b7c"
+    sha256 cellar: :any, arm64_sequoia:     "9902db9b576b1f941c29ee5d9153e78d0de9bfb6d65969ca66415ef33bb74076"
+    sha256 cellar: :any, arm64_linux:       "4c22d22c6bd952de15234d3976a2666ff5be3935fd7ba8d9e07a3dec534cda4e"
+    sha256 cellar: :any, x86_64_linux:      "c8feaefa93a2dceffbe6365741a9831db5a1ae9a2a97e4904a0ff03bb996beed"
   end
 
   depends_on "cmake" => :build
@@ -25,7 +23,10 @@ class Maeparser < Formula
   deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", "-DMAEPARSER_BUILD_TESTS=OFF", *std_cmake_args
+    args = ["-DMAEPARSER_BUILD_TESTS=OFF"]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac? # Reduce overlinking to xz and zstd
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
     pkgshare.install "test/MainTestSuite.cpp", "test/UsageDemo.cpp", "test/test2.maegz"

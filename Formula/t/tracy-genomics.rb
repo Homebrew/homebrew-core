@@ -4,15 +4,16 @@ class TracyGenomics < Formula
   url "https://github.com/gear-genomics/tracy/archive/refs/tags/v0.10.2.tar.gz"
   sha256 "d25aadc957fe37433d5f4e14e8ae87399a849991da78602ae425fb67b1e5cc90"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/gear-genomics/tracy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9766f8a0aa39f43f74e3c5117b553d0242a31ed0561847c74f0f66064ce444d5"
-    sha256 cellar: :any, arm64_golden_gate: "1ff2dd8be09d65adc50eed3743064f6fe836c62bf4ada2ea3f75905764dceef6"
-    sha256 cellar: :any, arm64_tahoe:       "6110d0350c81c838fd938cc86174710525c22305b369320724b9ce6b0664976f"
-    sha256 cellar: :any, arm64_sequoia:     "172cca0b2d9581d85b14ee3b4e512f5d95f0880d0c04942ab39c3c67c15e1c39"
-    sha256 cellar: :any, arm64_linux:       "10cdd25d8598f041d4edb4b599f418f63597665dd9a97af857f04659051330e7"
-    sha256 cellar: :any, x86_64_linux:      "31f9973087ab7510b35f93e45f3f40120a09e6a4b26c8b8aaabb4e4634ba4552"
+    manifest_sha256 "7976aa87475cdbb95e61cb69f086b8424bca68b0ff4d987808d6478ca7138306"
+    sha256 cellar: :any, arm64_golden_gate: "d06bf30c95edf31af9edb8ea3a769bfa72e6fdf59e774497e40cc07e2303ef38"
+    sha256 cellar: :any, arm64_tahoe:       "b232026465c6b97a481ee695d9b0589a1babdfd596d9b4864b601002814c47d3"
+    sha256 cellar: :any, arm64_sequoia:     "53c127881f1718efa772e5763a94c9239df8b77860ea41a49d5571501f875ef5"
+    sha256 cellar: :any, arm64_linux:       "812c45965aafe48518b9566be32ad06f2a028124caefd144447f1713e3b65832"
+    sha256 cellar: :any, x86_64_linux:      "e99cc07c33b1b7415a43fa9aa6c8c66b5dbb717396775b63b69f90c072939db1"
   end
 
   depends_on "boost"

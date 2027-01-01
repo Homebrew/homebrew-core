@@ -4,17 +4,15 @@ class Pokerstove < Formula
   url "https://github.com/andrewprock/pokerstove/archive/refs/tags/v1.1.tar.gz"
   sha256 "ee263f579846b95df51cf3a4b6beeb2ea5ea0450ce7f1c8d87ed6dd77b377220"
   license "BSD-3-Clause"
-  revision 8
+  revision 9
 
   bottle do
-    manifest_sha256 "9e46e9a76b16afb5ceac750cb1a2cabdc9e1b44130aa2fbc780fa59e8ef949a2"
-    sha256 cellar: :any, arm64_golden_gate: "89d1ff0270d75f504bd07700222fb265dcfc81cdabfdd2ddc41a25e8c8a9f28c"
-    sha256 cellar: :any, arm64_tahoe:       "657cfd5f80138b60153e00a80f29083bfe533354e8bb59d01ea05f05e12e473d"
-    sha256 cellar: :any, arm64_sequoia:     "f53dc63b9fb78d0ec507f40e790822eb151177bc78363f0ce9edbe09bb784380"
-    sha256 cellar: :any, arm64_sonoma:      "0969644a32bc7ab0b013c266915d15799fd61827016099c25582bf89b7a2b6ad"
-    sha256 cellar: :any, sonoma:            "1f1a681481f881041d11a65af1053cf9bb92bc9d6631de73be1d5c454bff59d9"
-    sha256 cellar: :any, arm64_linux:       "b59ef4fcdad2d4e2e0e8618fcd4bc655dfe5774ab9af18c4a3b79f900d6eb210"
-    sha256 cellar: :any, x86_64_linux:      "7583766bf3fb8b7bc9290ae0b66214d79d019a33e07080736e9c655c3d27e22b"
+    manifest_sha256 "02e6ffed2307804c556b446c212704ad0697de1fc925e7329065b2770ac423b9"
+    sha256 cellar: :any, arm64_golden_gate: "a7422cbdd823cc32092bbc394fee58665b3b0ed7dde1e0df969b875acbb0659b"
+    sha256 cellar: :any, arm64_tahoe:       "774529b3f62f7f9edda8c62bbe0205b4f7459716c2dd9350db0a17a99eefc334"
+    sha256 cellar: :any, arm64_sequoia:     "76c23d04cf2c9c3d40065761d6179d7fdd4ad4d342d7c9389ea4a65276430e6b"
+    sha256 cellar: :any, arm64_linux:       "2184562718f4978d74dcb6838dbbb167b205bccc6747a2911209d83bf13f5493"
+    sha256 cellar: :any, x86_64_linux:      "5aeeae48eb0a373f9b2ee91fce864ca6e8e6fd7a52ef678329989421058ecd48"
   end
 
   depends_on "cmake" => :build

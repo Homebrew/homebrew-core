@@ -4,6 +4,7 @@ class OsrmBackend < Formula
   url "https://github.com/Project-OSRM/osrm-backend/archive/refs/tags/v26.11.0.tar.gz"
   sha256 "d08387e3cb2faad4acdcfaca6ebdacc7faab16e73662c2a6a9558b7450908372"
   license "BSD-2-Clause"
+  revision 1
   head "https://github.com/Project-OSRM/osrm-backend.git", branch: "master"
 
   livecheck do
@@ -12,12 +13,12 @@ class OsrmBackend < Formula
   end
 
   bottle do
-    manifest_sha256 "57926efed2629ef3cb66bb75e8fefbe660e4166f3c0145ae94b0e3fa398153dd"
-    sha256 cellar: :any, arm64_golden_gate: "72996859df84d1d93356de2792bf1c773a3c9d7c5da8a339606edc97440975dd"
-    sha256 cellar: :any, arm64_tahoe:       "40105351ada732b8ee2441b5be853d66e33b9b183185e4b3204aa389db644099"
-    sha256 cellar: :any, arm64_sequoia:     "bc3a080fe2faa416ab6ef2fa87dc751889d2b30f2b82cd2036f197da3cc0976d"
-    sha256 cellar: :any, arm64_linux:       "2d844ba89138280c591d6874db45fbf1afc29105473be9fbfcc81c4e00140769"
-    sha256 cellar: :any, x86_64_linux:      "fab80cc25b98fb7e20188d3d9eb59b1f1afb23e62bd0f30b4c68a14f22def4fd"
+    manifest_sha256 "31f4118fac9f3a7731ffce8995c43ccdc360bfe0093122eeb29d201342c7c37b"
+    sha256 cellar: :any, arm64_golden_gate: "3229fabe69f0f6462ec81df828218ec4fb3147baa0f5b45b606700f4e26e2bd0"
+    sha256 cellar: :any, arm64_tahoe:       "2adbf6079bd1bb8191697a250813a257493159c2e463531db5bc2f864bda5549"
+    sha256 cellar: :any, arm64_sequoia:     "503b80639a1e5883de55569eb710bc985b61a53772851df1cdc6ef83fd6f6413"
+    sha256 cellar: :any, arm64_linux:       "7ee3320218809460fc2f5bf3530cf8924fa123ada2d180d2ed45dfcf553d025b"
+    sha256 cellar: :any, x86_64_linux:      "1bb8deb9f2df755168b831fc4006989a2bf48f06504d33f9d3c25e8067f66626"
   end
 
   depends_on "cmake" => :build
@@ -74,25 +75,32 @@ class OsrmBackend < Formula
 
   def install
     resource("gauche").stage do
-      system "cmake", "-S", "cpp", "-B", "build", *std_cmake_args(install_prefix: libexec/"gauche"),
-                      "-DBUILD_SHARED_LIBS=OFF", "-DGAUCHE_BUILD_EXAMPLES=OFF"
+      system "cmake", "-S", "cpp", "-B", "build",
+                      "-DBUILD_SHARED_LIBS=OFF",
+                      "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
+                      "-DGAUCHE_BUILD_EXAMPLES=OFF",
+                      *std_cmake_args(install_prefix: buildpath/"gauche")
       system "cmake", "--build", "build"
       system "cmake", "--install", "build"
-      (libexec/"gauche").install "LICENSE"
     end
 
     lua = Formula["lua"]
     luaversion = lua.version.major_minor
-
     lua_library = lua.opt_lib/shared_library("liblua", luaversion.to_s)
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DENABLE_CCACHE:BOOL=OFF",
-                    "-DLUA_INCLUDE_DIR=#{lua.opt_include}/lua#{luaversion}",
-                    "-DLUA_LIBRARY=#{lua_library}",
-                    "-DENABLE_GOLD_LINKER=OFF",
-                    "-Dgauche_DIR=#{libexec}/gauche/lib/cmake/gauche",
-                    "-DCMAKE_CXX_FLAGS=-I#{libexec}/gauche/include",
-                    *std_cmake_args
+
+    args = %W[
+      -DBUILD_SHARED_LIBS=ON
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DENABLE_CCACHE=OFF
+      -DLUA_INCLUDE_DIR=#{lua.opt_include}/lua#{luaversion}
+      -DLUA_LIBRARY=#{lua_library}
+      -Dgauche_DIR=#{buildpath}/gauche/lib/cmake/gauche
+      -DCMAKE_CXX_FLAGS=-I#{buildpath}/gauche/include
+    ]
+    # Reduce overlinking to xz and zstd
+    args += %w[EXE SHARED].map { |type| "-DCMAKE_#{type}_LINKER_FLAGS=-Wl,-dead_strip_dylibs" } if OS.mac?
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 

@@ -7,16 +7,16 @@ class Pachi < Formula
     "GPL-2.0-only",
     "BSD-2-Clause", # `caffe`
   ]
-  revision 8
+  revision 9
   head "https://github.com/pasky/pachi.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c25b0f7023ccc62aad2ff5a36cb2fb60abeaf6f97e0a3269222fe5b5d00b165f"
-    sha256 arm64_golden_gate: "28fdad96b5e8d0c8ac28a6fdf7b0e12a431932e9f4c1678081511aa3fc72fc10"
-    sha256 arm64_tahoe:       "02db29e059860760428ec8ff839ae7ab1a83ae2124eebe604701d6d9da9ad502"
-    sha256 arm64_sequoia:     "3cd4dbbc25aec97501beca28265d7ed15aae0713c5e3312ce92cdb19a1d7935f"
-    sha256 arm64_linux:       "16b7bacde4286e6695599dd355d0f7a8f4111de00c7a7cc14f91ec76026f5559"
-    sha256 x86_64_linux:      "958010768beea1b1f703dca601398b19479d0e1d5c7a1a8ff7f8230762b5fef5"
+    manifest_sha256 "337703f4a4fe66c34dda07bbe25ddd8588587cd44a26f156b75fe0f68955e045"
+    sha256 arm64_golden_gate: "ce6c4f1717f9ca14d2d2bf71cc877aa03b95516867447af5f3aab565f516a291"
+    sha256 arm64_tahoe:       "5ee82a31fa761a20c0673da8451d8fa703dbadc7711ef98c4455b3700efbfec3"
+    sha256 arm64_sequoia:     "5fb4e21fa4cab47747485e5d34e27a1ee2bf4a63709a281829ff982cc428b8e1"
+    sha256 arm64_linux:       "b3edc3c295b6f33e343ffafebe68119584bc5c7a0914f2ce8dc225d34e4d8eaa"
+    sha256 x86_64_linux:      "9c4e22abe54f588eef068153a0b3c5e00a78359e22046ac3cd73e372b84fed0b"
   end
 
   depends_on "cmake" => :build

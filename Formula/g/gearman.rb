@@ -4,15 +4,15 @@ class Gearman < Formula
   url "https://github.com/gearman/gearmand/releases/download/2.2.0/gearmand-2.2.0.tar.gz"
   sha256 "fec69ec0e893147a9eb8bfa203e173cc5598adc372e307fea12d587d13071d75"
   license "BSD-3-Clause"
+  revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "78f834fd2fe041c2ba27c1dddec675286e684e38c0ca562ba7b39652a34aa064"
-    sha256 cellar: :any, arm64_golden_gate: "8dd6a745a19c2fb4cdb865fab69b804c3d870863e8f521cb0c088211bc701611"
-    sha256 cellar: :any, arm64_tahoe:       "35fdab6d4d21d818bff9d15fb67152659d612b1ef0d78ae4cac5f2455934a857"
-    sha256 cellar: :any, arm64_sequoia:     "f504190a44b9d63a8ecb261645555a39bb4ba2d987fabb2007fe85cdc298a146"
-    sha256 cellar: :any, arm64_linux:       "a9a9b2c565f205355591072bbf1b9e72714b5c3fa80cd5c12dabb43a88864f0d"
-    sha256 cellar: :any, x86_64_linux:      "d663e5aa32987c740d98e51fcc1f238dfb0d62c84ba209880d6edda0ca2b16d3"
+    manifest_sha256 "8a8fd19f111a75c884d55ffa659813b4ab25f27df4b6cc9fdd646477c1e10d2e"
+    sha256 cellar: :any, arm64_golden_gate: "bc63fb5d1d3376fb11728d74b1836fa94e0f3f5ca974b0feca4e4df8ba16dc1f"
+    sha256 cellar: :any, arm64_tahoe:       "ab42889a6b05783de808400003ae4c75958f7733732ec520d4746fef75dba0bf"
+    sha256 cellar: :any, arm64_sequoia:     "2713902ed48ba6305f3471d42ed4ca4895830580dac9e1f6b098d1d3a41e6e9f"
+    sha256               arm64_linux:       "8a575f0e59e46bf1b397bf261171f638b156599fedb59c659b0910c91853d6de"
+    sha256               x86_64_linux:      "606ff6e3381f269b88e55efe9bfa76d2bd35786397f3345f67e67adcd9276f23"
   end
 
   depends_on "pkgconf" => :build

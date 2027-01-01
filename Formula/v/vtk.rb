@@ -4,6 +4,7 @@ class Vtk < Formula
   url "https://www.vtk.org/files/release/9.7/VTK-9.7.3.tar.gz"
   sha256 "2077156a0464382b36e88cf105e8ac82117ac65ea7dc317c05e70480a28df27d"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 5
   head "https://gitlab.kitware.com/vtk/vtk.git", branch: "master"
 
@@ -13,12 +14,12 @@ class Vtk < Formula
   end
 
   bottle do
-    manifest_sha256 "72a6c3f7da7ca24334874a1dc84bc54d673e97114c7c0eacb2a9a79512fb0e92"
-    sha256 cellar: :any, arm64_golden_gate: "cbb96f14a1c3cc8f374c8b9d8fad9f17bc30a85351676fc2ed792184e7b998af"
-    sha256 cellar: :any, arm64_tahoe:       "0bd7525d23ead34293100ddd7edf4b41158f37de468833c267b6cd0881bde83a"
-    sha256 cellar: :any, arm64_sequoia:     "6b713a715dc6f8e636821e58b6e4e24cd7ef4d6e3cb1e96c9db545308ae658fe"
-    sha256 cellar: :any, arm64_linux:       "ed10d32af5a592052b15cb44a1e887bc95b0a61c7a6b3d226bee858b8595f58e"
-    sha256 cellar: :any, x86_64_linux:      "e7e0d944496643b57c5de114f2f549e495e79cec521c6c2de2c5f2db7254678f"
+    manifest_sha256 "5e483142e444e182ad2479e06504c64c63884c85648311f1632ef4c315cda8e1"
+    sha256 cellar: :any, arm64_golden_gate: "dfd0490d8438892c79d1908c64cc93bd0ff05a7838d55d7b451832ff696283db"
+    sha256 cellar: :any, arm64_tahoe:       "f2a653478a5a05950732f5b355bfee7419e6501a029a41d2e1e3b2f4d3e5d4aa"
+    sha256 cellar: :any, arm64_sequoia:     "164f04287c8a112efd99eced5012bafdae31108bc92a29b86d1aecf650d8edad"
+    sha256 cellar: :any, arm64_linux:       "908c7ddbc46626c86aef239bd64f2fe2771ececc0f9f02fc3c6e457e0fa6f06e"
+    sha256 cellar: :any, x86_64_linux:      "c44f5c4da98059220e081f8ea8db7f7135ccb90bb66776faea0cd8a1a858a040"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -57,9 +58,9 @@ class Vtk < Formula
   uses_from_macos "libxml2"
 
   on_linux do
+    depends_on "libglvnd"
     depends_on "libx11" => :no_linkage # dlopen by vtkX11Functions
     depends_on "libxcursor" => :no_linkage # dlopen by vtkX11Functions
-    depends_on "mesa" => :no_linkage # dlopen by vtkglad
     depends_on "zlib-ng-compat"
   end
 

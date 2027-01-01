@@ -4,17 +4,16 @@ class Logstalgia < Formula
   url "https://github.com/acaudwell/Logstalgia/releases/download/logstalgia-1.1.5/logstalgia-1.1.5.tar.gz"
   sha256 "028936e9f663c877d6969ad25f145c7b420797e9a3e01c6c184815ed8309f481"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
   head "https://github.com/acaudwell/Logstalgia.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "6947666f4f38e410b75811df8deeb101f60f26fd8fb7eda118c3f11805d0488c"
-    sha256 arm64_golden_gate: "1b3d381ba0d20580a0df1a5946c640922495599b485860a98f414317b8eb6bef"
-    sha256 arm64_tahoe:       "42563b2750ce0c128f5b711eec54cfbe36be74c540da62bf41805bdef8d40980"
-    sha256 arm64_sequoia:     "4c4e4000d38618b6ce7443b8c72234f81e6706cfbde3386fedfaf7e2f5be2dfc"
-    sha256 arm64_linux:       "cc3517efd63996d394a13cedaa03bf983efd52b568c80a46f3e87658e50e8f08"
-    sha256 x86_64_linux:      "cf1229933771c81c8a4dff51e4cbac3788cce5978d75e4be39d4dd03a21541bd"
+    manifest_sha256 "38e866dfeafaa0cf185934d8c89d7983fe5ce01036b6dc085bc004e1410b39a8"
+    sha256 arm64_golden_gate: "4c01975e289d8d9d6214f8f9e9823df96f5678c3e2f5017d4717571cfc1c9134"
+    sha256 arm64_tahoe:       "95bf0cf439f586545cee924180d9d4ee9ebb7e33e466953aa13e4d2dc186b8f8"
+    sha256 arm64_sequoia:     "2af12f41abe1be7e848a8af6b0835f880514d984d73d3d871edac3f7ba369aa3"
+    sha256 arm64_linux:       "46a3c0885ffcfbf35a611ed173b74296ba3c42c4f0b28b9b67b9f511cac16669"
+    sha256 x86_64_linux:      "6283a5f6b6cd2fc753c318660c8d181335c0a742cf28c1d3cb123a0790d36045"
   end
 
   depends_on "autoconf" => :build

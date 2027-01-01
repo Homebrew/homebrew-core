@@ -5,14 +5,15 @@ class ThorsAnvil < Formula
       tag:      "14.0.2",
       revision: "165b82f14e70dee5dc2152f81c2bff613ef1fcf2"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "6d021e761fea1ba9d94c18a1664c845e4a9e439978586ebba61bf70db2ef9cad"
-    sha256 cellar: :any, arm64_golden_gate: "b8f830dad77ee2cfdce406fdc409daa6605ce655e51f2bbd8b8bdf76f79b0113"
-    sha256 cellar: :any, arm64_tahoe:       "274d23ac915fef50464218eff342547974875fa2ea5743ff2a4a3bbb3197c2a6"
-    sha256 cellar: :any, arm64_sequoia:     "060b80613c4471ab987ca4754c1ff310ca5fba87ac090d8702daf56b08c699c5"
-    sha256 cellar: :any, arm64_linux:       "ef760711f21ef12c52800917557664924c9f4edb6f54cad475c0d6d6414992a5"
-    sha256 cellar: :any, x86_64_linux:      "744bf4b76ad390bbd0171c4549247c918b308e5b86dbd06946ea4a6939350d7d"
+    manifest_sha256 "c147bdb58d252d9f7fb4ab2b104acfb5e2986d2115f36f590afcc448462c8f2e"
+    sha256 cellar: :any, arm64_golden_gate: "e978e55542aa9e6ad58537a9020719969c0295010baad58034444c96af711ef5"
+    sha256 cellar: :any, arm64_tahoe:       "9aebf697f82121a6eb4c0e07ffea8ceb879bf0abe09d7b5ca2c849ef9817bdfc"
+    sha256 cellar: :any, arm64_sequoia:     "d81951d5533338998851aab5f8ad370b3c6fbcf7211fb53efefcec0e17d88ed9"
+    sha256 cellar: :any, arm64_linux:       "1e7102bf42d64a4150bfdf2d793bc57c5e01c93536d332a52f826e84eb6c8d88"
+    sha256 cellar: :any, x86_64_linux:      "0cafa7879ed63ec724ccd54f7ec2352a6270268b0f949d3922d28204eb1ff905"
   end
 
   depends_on "bc" => :build

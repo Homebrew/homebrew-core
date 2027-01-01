@@ -4,15 +4,16 @@ class Sfcgal < Formula
   url "https://gitlab.com/sfcgal/SFCGAL/-/archive/v2.3.1/SFCGAL-v2.3.1.tar.gz"
   sha256 "b71cff531cf3a500e56e90d7102cb6c60c940952d7de9a5fbd6b813d16584389"
   license "LGPL-2.0-or-later"
+  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "2f691fd795714632c56e3435a8c14646d8fcc89c95ce8734dafb009fd8dc4f95"
-    sha256 cellar: :any, arm64_golden_gate: "07c6e98fc3f88ecc7a5d3ca566d3a15c0a3a09a90903e02bc9cebf603d3eeaff"
-    sha256 cellar: :any, arm64_tahoe:       "bffcf652d672f94ec23122eb279b8e7714a2d4be1c2871d785bac7544e8e3b32"
-    sha256 cellar: :any, arm64_sequoia:     "4c8149263e76b819a0bac1e70830d8becc6a8edbba77cbe3f49937712ec75238"
-    sha256 cellar: :any, arm64_linux:       "bf4a91b39d49e4a7361933f2f992fde65e911fd9e4e5c838b9a0e87fe51c8e28"
-    sha256 cellar: :any, x86_64_linux:      "3f4aa9be158a4aa5a31e3332a290bb9b3b3a100025b504c27fb9429d1e16d813"
+    manifest_sha256 "fada0023b812e9e71d524d2be108779667d7d08014d6e8d688d08f130419b46e"
+    sha256 cellar: :any, arm64_golden_gate: "48a33032eb4c6496022c84006b871f06e2fb854574c89acfc49f9c371b486440"
+    sha256 cellar: :any, arm64_tahoe:       "689648c4d3b1498e7edd571aa2e64b42f87ab791a99de094b980dd359ea81fd2"
+    sha256 cellar: :any, arm64_sequoia:     "4b152521344ed735ee4cd5259462324d21262fc06467af8fb8a1b6dde06ba1f8"
+    sha256 cellar: :any, arm64_linux:       "1a83d546f17308c8d8b93c478def2cd7e72e48378fa5878cd69521df904be214"
+    sha256 cellar: :any, x86_64_linux:      "a7fe5d71afa367f8062b981ccbdf9ad1756cd7cfae85cb48ba6f65842317cb86"
   end
 
   depends_on "cmake" => :build

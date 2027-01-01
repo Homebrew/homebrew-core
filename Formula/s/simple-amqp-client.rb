@@ -2,7 +2,7 @@ class SimpleAmqpClient < Formula
   desc "C++ interface to rabbitmq-c"
   homepage "https://github.com/alanxz/SimpleAmqpClient"
   license "MIT"
-  revision 14
+  revision 15
   head "https://github.com/alanxz/SimpleAmqpClient.git", branch: "master"
 
   stable do
@@ -27,14 +27,12 @@ class SimpleAmqpClient < Formula
   end
 
   bottle do
-    manifest_sha256 "271f32bf5efd5b93ba715e3148f77408028966dabe6c5d4010d64cf89821088f"
-    sha256 cellar: :any, arm64_golden_gate: "f423f874fc4c51303d756f478eedb9fc192e0497b6235c0d996d83d487ead3ca"
-    sha256 cellar: :any, arm64_tahoe:       "db26e0a40c159daa4680c3b23a6a53ced0bf4fd240cf181c897c92cd0851d255"
-    sha256 cellar: :any, arm64_sequoia:     "2010ef5df3e2d1e685739897f2f7ff55f510c406803e16e60853a54299638260"
-    sha256 cellar: :any, arm64_sonoma:      "61aa82ec66b12476d11ebbfd6c51183eb6d66f0ecc021ea2eda1c9dfa4efeb3d"
-    sha256 cellar: :any, sonoma:            "74ea0b00190bea3b99f3f652402b81a9b0786e64fa6e1cd31a1bf124086d3017"
-    sha256 cellar: :any, arm64_linux:       "4a6373da70659b19a24922cc54a37e7ce7b55ea0307d3b5c9f5c11866303e931"
-    sha256 cellar: :any, x86_64_linux:      "2cdfe62960ec9f7f73f87fb90fb2b29a78767a794a5bd20cb3730392b683f4a6"
+    manifest_sha256 "d07574039ba7ce196404c3874571ba48f0f980e003291b1dd9941a98d63fb806"
+    sha256 cellar: :any, arm64_golden_gate: "ba5fbad2b234fb79af6fb7cfdd404ab9051e3aeafdc0dbfe9393e2a39a0ef4b1"
+    sha256 cellar: :any, arm64_tahoe:       "7889223fc47927532a9d9fd23aee2fb7178124476f2adea7966ae4a1fb29c95f"
+    sha256 cellar: :any, arm64_sequoia:     "c28d693cb957ad34d0e80c0768d778a64e778c3addc5705b76323f89cd668984"
+    sha256 cellar: :any, arm64_linux:       "44ef410873e74a3ef6d47fa89bd938c55a577e07b3d790e263dfa580f754dee1"
+    sha256 cellar: :any, x86_64_linux:      "a0aa1b6533922d4a7ed594155f6f7798c1119eae9f9cf6a9453405b6e21133f6"
   end
 
   depends_on "cmake" => :build
