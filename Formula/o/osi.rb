@@ -1,8 +1,8 @@
 class Osi < Formula
   desc "Open Solver Interface"
   homepage "https://github.com/coin-or/Osi"
-  url "https://github.com/coin-or/Osi/archive/refs/tags/releases/0.108.12.tar.gz"
-  sha256 "1d80d0b4275f2e1ceefc6dda66b8616e3a8c8b07a926ef4456db4a0d55249333"
+  url "https://github.com/coin-or/Osi/archive/refs/tags/releases/0.108.13.tar.gz"
+  sha256 "1c50b4693ca1eeb0f377770f81ea30d587a909f5a295da6782b60f5ecaee5b8d"
   license "EPL-2.0"
   compatibility_version 1
 
@@ -12,14 +12,12 @@ class Osi < Formula
   end
 
   bottle do
-    manifest_sha256 "e01a18f580e167a6301a1dfc38ef126601497e7aa1eff7ff7c143dc7526cf854"
-    sha256 cellar: :any,                 arm64_golden_gate: "d846cd377bd18110bb68127914b6bd13346ca5a15463cd04b07f1903eff38972"
-    sha256 cellar: :any,                 arm64_tahoe:       "0d215e7ad0f3a078c75cce63ecb8251cf894f48277c6f13c0ccc743f4ade0916"
-    sha256 cellar: :any,                 arm64_sequoia:     "f5abb88e0d063c5cfe7eef120ff21afc5e12716a52298fd6f66df79328bdb27d"
-    sha256 cellar: :any,                 arm64_sonoma:      "fe7f58a5520c9a7b283ec86dffff13eebb97fa4e9f703b37bf39a79fe883091d"
-    sha256 cellar: :any,                 sonoma:            "7378c5f7af3af543edac9c323582ac7fc7ec55faa793ea1c03d432a8c15aa27f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3bf910c306aabca83e0e51bd03b0de37eddd2ab47d86a8512326c4e1121db0dc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "51a5f1fa24bde3164a6fbb181b77a2a5a34391aac49c7619499bfd946e0e7dd2"
+    manifest_sha256 "7fffb45a6630309c7fc51314aef81d7a42fceecc43162236179b408827302fb7"
+    sha256 cellar: :any, arm64_golden_gate: "c693963183db8c3245ddfbfdbaf98875095cfde99bb38c0c12f1721d60861105"
+    sha256 cellar: :any, arm64_tahoe:       "e3af1f60d38a2a5042c9c0045bde0799043c7b8c63de61595f3e4430a7e06479"
+    sha256 cellar: :any, arm64_sequoia:     "481ef36afab724e250830458b96d728ba64e78873acc7bf9e3e9c810957463d4"
+    sha256 cellar: :any, arm64_linux:       "8a03dde34b77b5e98bc82057d652e3fbbdc1c9956381a0909c051f5c2708d4ed"
+    sha256 cellar: :any, x86_64_linux:      "7d3de80d9e8ccdd6a3b87184f94eb1492cfd09e1c299f686cd9c6f24e6b9ccfe"
   end
 
   depends_on "pkgconf" => :build
