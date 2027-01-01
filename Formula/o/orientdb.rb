@@ -1,8 +1,8 @@
 class Orientdb < Formula
   desc "Graph database"
   homepage "https://orientdb.dev"
-  url "https://search.maven.org/remotecontent?filepath=com/orientechnologies/orientdb-community/3.2.58/orientdb-community-3.2.58.zip"
-  sha256 "1be8bb574ea2ad54e9f2bed378445178a9be5f921f5292d3a4aadc7f5d667b39"
+  url "https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-community/3.2.59/orientdb-community-3.2.59.zip"
+  sha256 "a7d9f39d0046fc95ce0f3499248b3be245963c30857eaecdbda1c8c9285a3905"
   license "Apache-2.0"
 
   livecheck do
