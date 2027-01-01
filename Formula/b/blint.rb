@@ -3,18 +3,18 @@ class Blint < Formula
 
   desc "Security linter and SBOM generator for binaries"
   homepage "https://github.com/owasp-dep-scan/blint"
-  url "https://files.pythonhosted.org/packages/fd/6b/6535188cc390a5b94856f1ebb56a67cf741756d1e53b723961de6e478618/blint-4.2.3.tar.gz"
-  sha256 "2910bc557a9ef064a21ada157ac9e92c37d5a05715fb30ef8f92c6d614a6e8f3"
+  url "https://files.pythonhosted.org/packages/ee/2b/1224652ec9a7bf26e9bda9371707e254eee47f7f1759ad4aa018334245b3/blint-4.2.4.tar.gz"
+  sha256 "648a818a4b8181e5baef6c01caf71f08748ed7bceb0f0b86bca06267b09adcd4"
   license "MIT"
   head "https://github.com/owasp-dep-scan/blint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5099c0e39513485ba13b49d47fb8045afa4d0311637d2d71b4115c5ad1636775"
-    sha256 cellar: :any, arm64_golden_gate: "878324e7a52adbaccc630a2902402bd286bd1dd362039abd796accac42673c71"
-    sha256 cellar: :any, arm64_tahoe:       "7d2553efdf0f59d6f36b38b3393bf1d4eed7b532bdcad35ad685923ef0e18a0d"
-    sha256 cellar: :any, arm64_sequoia:     "ca56f95118de3071694d6af0159d9008b7e129115cad0651d3552ccdbdf3624e"
-    sha256 cellar: :any, arm64_linux:       "047ef452536c856bf480b3572ae54dee794b66abaa93772aec45d11722e529bd"
-    sha256 cellar: :any, x86_64_linux:      "58f01923f16cfe130fa2817af31cd5836908af7c84cc502a48c6e91d976a5efe"
+    manifest_sha256 "eba96e26655a3ef0d5755f93c1b6220426f66246d901f530996442ae6e6bc88c"
+    sha256 cellar: :any, arm64_golden_gate: "0e58fb0980ce0e06ba7149faf00c9eb81c0f0309f6fc96cba01dec748b2da111"
+    sha256 cellar: :any, arm64_tahoe:       "e2583f893041a1293f20f3536ac27c891e226d26b684f826e92b38bb996b84db"
+    sha256 cellar: :any, arm64_sequoia:     "0475f5bbbf39e899179f03584781bb735e94bf4d1bc05ca699279fd34a16a06a"
+    sha256 cellar: :any, arm64_linux:       "f44a22a075e8c53c452cf4041e17f3788056a108e91fd7193b67a184ce9a876a"
+    sha256 cellar: :any, x86_64_linux:      "0a596e7a0d416181028f592c29b7bd537c8ef95ac3e29f279e108b3822c3fbcc"
   end
 
   depends_on "cmake" => :build # for lief
@@ -57,8 +57,8 @@ class Blint < Formula
   end
 
   resource "attrs" do
-    url "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz"
-    sha256 "d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32"
+    url "https://files.pythonhosted.org/packages/66/87/815d4a9039fe91f01dfdc85910dd6abf5ff54b2c31b81b90f7f68c8a0566/attrs-26.2.0.tar.gz"
+    sha256 "6e19876ece1d8bd5020d0b66478b4142e1e24ba33a98e56124f3fec104b5fcb2"
   end
 
   resource "charset-normalizer" do
