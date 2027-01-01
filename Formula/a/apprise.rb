@@ -8,13 +8,12 @@ class Apprise < Formula
   license "BSD-3-Clause"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "90e3361fb6c65fd7fc82b9b068365f3c42a50f24badc245d26c4403f47107985"
-    sha256 cellar: :any, arm64_golden_gate: "fc6a6d55d5292c9db9737cd61c10ffc530e12bd6911dee156fa347e8fa087dcc"
-    sha256 cellar: :any, arm64_tahoe:       "98f72bcc32cf9e7eacc549fd9fe7d1e2ee5977ad3b1fff2aae31a0aa40f32674"
-    sha256 cellar: :any, arm64_sequoia:     "8fd80b8d365a644f39632ff80502553623c6115c987602d17dc5f507731b15f2"
-    sha256 cellar: :any, arm64_linux:       "abec28e115f75019fa42111f475f302d216325beeb2100c49114109511005b92"
-    sha256 cellar: :any, x86_64_linux:      "ed2e2c28ec126afba7317bc89291a16f7495ce946767d18fc8b2964eb2acf6c0"
+    manifest_sha256 "8f47517b8ee838f04d65bfc079267a7fcb5c60d5f14bcdef92e52222e4328cc2"
+    sha256 cellar: :any, arm64_golden_gate: "1017d020d1443f8441ee546a3e0b7ec2d9e76c45d68e8d8c0a87d0d4cc3fbf96"
+    sha256 cellar: :any, arm64_tahoe:       "cb83c1dad657d919868039aabf50230926b0aecd08235a7bf9c893771f718ff6"
+    sha256 cellar: :any, arm64_sequoia:     "9fe44f8ce197087bfb70aa810b10e539a662244f7f3756732bdb512d34a0f9f9"
+    sha256 cellar: :any, arm64_linux:       "482f6b92b2a3e8634c044663c5023ea17ba9279cb1c998522a4b7e7ce90c66d4"
+    sha256 cellar: :any, x86_64_linux:      "21b7ffaf5d3e94e499e55cd7faee6d81e54b839d2f761a49def538d49a437f22"
   end
 
   depends_on "pkgconf" => :build
