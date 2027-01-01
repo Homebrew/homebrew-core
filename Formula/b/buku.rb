@@ -3,36 +3,25 @@ class Buku < Formula
 
   desc "Powerful command-line bookmark manager"
   homepage "https://github.com/jarun/buku"
-  # TODO: Revert back to PyPI url on next version bump and remove livecheck
-  url "https://github.com/jarun/buku/archive/refs/tags/v5.1.tar.gz"
-  sha256 "0f1a3e15f882fe9a0f8e550abae7388d3cb81d4718a1b4309dcf4363633cb7b1"
+  url "https://files.pythonhosted.org/packages/45/20/f61676723c74875a4b41755000646ffec41135d77465306029027f878030/buku-5.2.tar.gz"
+  sha256 "16b7cf136b8c3c34f00020418b276d662782adb039ab0fedbced7a9279182c44"
   license "GPL-3.0-or-later"
-  revision 9
   head "https://github.com/jarun/buku.git", branch: "master"
 
-  livecheck do
-    url "https://pypi.org/pypi/buku/json"
-    strategy :json do |json|
-      json.dig("info", "version")
-    end
-  end
-
   bottle do
-    manifest_sha256 "69e8e7cce28b2877a175594c201594c32103ca46c2f5bbd8525e218840f81991"
-    sha256 cellar: :any, arm64_golden_gate: "9222efd0015ac3b4328f27cfa5ea67fb893de249cbc1d2313dea64b2a002591a"
-    sha256 cellar: :any, arm64_tahoe:       "4bd16839a2a544e81bb730bcc72c0742ec7eaa645d3b9f5968f52a45b8b17508"
-    sha256 cellar: :any, arm64_sequoia:     "3d48780bd81ffa0d72aae2db3c3c0515e01dd6ee923af2081a31c72ace297c5a"
-    sha256 cellar: :any, arm64_linux:       "187c3c9f39e3ded17f1a0a1c0982c9381b07a3b7bb5f15ff3c1e686921ee1cf1"
-    sha256 cellar: :any, x86_64_linux:      "d5b0ea0b7449c17083f83bf03ebc5d9185a8dbc5fe79ce013f0416030a759a44"
+    manifest_sha256 "3564b66b41c69561605240731cb2a797beb0cff6bbfd1e03e9ea1318b988ac9f"
+    sha256 cellar: :any, arm64_golden_gate: "e37133af9ad03895fd3ad5c4f4793b62ba5118acb5e4c32c3a0d7f4722c3d042"
+    sha256 cellar: :any, arm64_tahoe:       "66e318c3ae11f8cb186611fff6eb9b1182690bd4e3f843552bd91dbeeadc85c0"
+    sha256 cellar: :any, arm64_sequoia:     "d2e6126cd19693d40a6956f1a32738f69fc2d6bb7d820ae8fe199270d8923fc8"
+    sha256 cellar: :any, arm64_linux:       "1b2c396ab7c94c638554c9e383dae5b49dd9c4d49fe28410ceb97c02bd08a8b7"
+    sha256 cellar: :any, x86_64_linux:      "5c2aa50b86cac50c87a01d1556faebc212d02e8216d934dfa789958cddd0c9c4"
   end
 
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
-  depends_on "rpds-py"
-
-  uses_from_macos "libffi"
+  depends_on "rpds-py" => :no_linkage
 
   pypi_packages package_name:     "buku[server]",
                 exclude_packages: ["certifi", "cryptography", "rpds-py"]
@@ -43,8 +32,8 @@ class Buku < Formula
   end
 
   resource "attrs" do
-    url "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz"
-    sha256 "d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32"
+    url "https://files.pythonhosted.org/packages/66/87/815d4a9039fe91f01dfdc85910dd6abf5ff54b2c31b81b90f7f68c8a0566/attrs-26.2.0.tar.gz"
+    sha256 "6e19876ece1d8bd5020d0b66478b4142e1e24ba33a98e56124f3fec104b5fcb2"
   end
 
   resource "beautifulsoup4" do
@@ -73,8 +62,8 @@ class Buku < Formula
   end
 
   resource "flask-admin" do
-    url "https://files.pythonhosted.org/packages/08/86/92b2f706fa49a06a546381e809d84a082f70fe782f6f2d50a72e185422ae/flask_admin-2.2.1.tar.gz"
-    sha256 "08b4b6b63d2100598add70c1dc9a695f484e3c16c894c09ac70af26acb26a87d"
+    url "https://files.pythonhosted.org/packages/4f/d6/7a310df0571b71d7e80a320195a3a7e575ee7097898479f8a4f6b2d16a0c/flask_admin-2.2.2.tar.gz"
+    sha256 "37f2b165dfc1c8864a43a56ef94c710e595a21fd46a37181a68c9cf3d29c60fb"
   end
 
   resource "flask-paginate" do
@@ -98,6 +87,14 @@ class Buku < Formula
       sha256 "779f8bab52308792b7ac2f01c3cd61335587640f98812c88cb074dce9fe8162d"
       type :unofficial
       resolves "https://github.com/html5lib/html5lib-python/issues/588"
+    end
+
+    # Python 3.14 with setuptools 81+ compatibility (`pkg_resources` removal)
+    patch do
+      url "https://github.com/html5lib/html5lib-python/commit/1dbc19cd6db72cb919885827bc4883423e0cb647.patch?full_index=1"
+      sha256 "5951b823f353dd70806ad6e163ab8f46899496c1e8bb53970c99abe8d1df1a78"
+      type :unofficial
+      resolves "https://github.com/html5lib/html5lib-python/pull/592"
     end
   end
 
@@ -132,8 +129,8 @@ class Buku < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "python-dateutil" do
@@ -142,8 +139,8 @@ class Buku < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "referencing" do
@@ -157,8 +154,8 @@ class Buku < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/95/48/21a393ff731b8f928fa4f8176f9a7ceba2252ee60a5149f25b45c292aa5c/soupsieve-4.1.tar.gz"
-    sha256 "ca9abf7126667010d8f6e9b39bfc1bc3b23c8aed9bcb0f54a754dde969bb8aab"
+    url "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz"
+    sha256 "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290"
   end
 
   resource "typing-extensions" do
@@ -172,8 +169,8 @@ class Buku < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "webencodings" do
@@ -191,22 +188,9 @@ class Buku < Formula
     sha256 "49bb51d10b7832d497e758736da4d56f7d129a015db24756f36f28992f175404"
   end
 
-  # Fix type error and missing apidocs
-  patch do
-    url "https://github.com/jarun/buku/commit/8ea88ad2685c57700861c65c16f200324a7f09b0.patch?full_index=1"
-    sha256 "0fb66c7b239e787c57d9a374769d3339c002609404c3ddd192e26cb982cdafe0"
-    type :backport
-    resolves "https://github.com/jarun/buku/pull/883"
-  end
-
   allow_network_access! [:build, :test]
 
   def install
-    # Workaround for https://github.com/html5lib/html5lib-python/issues/593
-    odie "Check if setuptools workaround can be removed!" if resource("html5lib").version > "1.1.0"
-    (buildpath/"build-constraints.txt").write "setuptools<82\n"
-    ENV["PIP_BUILD_CONSTRAINT"] = buildpath/"build-constraints.txt"
-
     virtualenv_install_with_resources
     bash_completion.install "auto-completion/bash/buku-completion.bash" => "buku"
     fish_completion.install "auto-completion/fish/buku.fish"
@@ -215,7 +199,6 @@ class Buku < Formula
 
   test do
     ENV["LC_ALL"] = "en_US.UTF-8"
-    ENV["XDG_DATA_HOME"] = "#{testpath}/.local/share"
 
     # Firefox exported bookmarks file
     (testpath/"bookmarks.html").write <<~HTML
@@ -239,55 +222,11 @@ class Buku < Formula
          > https://github.com/Homebrew/brew
     EOS
 
-    # Test online components -- fetch titles
+    # Test online components, crypto, database search, bukuserver
     assert_match "Index 1: updated", shell_output("#{bin}/buku --nostdin --nc --update")
-
-    # Test crypto functionality
-    require "expect"
-    require "pty"
-    timeout = 5
-    PTY.spawn(bin/"buku", "--lock") do |r, w, pid|
-      # Lock bookmark database
-      refute_nil r.expect("Password: ", timeout), "Expected password input"
-      w.write "password\r"
-      refute_nil r.expect("Password: ", timeout), "Expected password confirmation input"
-      w.write "password\r"
-      output = ""
-      begin
-        r.each { |line| output += line }
-      rescue Errno::EIO
-        # GNU/Linux raises EIO when read is done on closed pty
-      end
-      refute_match "ERROR", output
-      assert_match "File encrypted", output
-    ensure
-      r.close
-      w.close
-      Process.wait pid
-    end
-    PTY.spawn(bin/"buku", "--unlock") do |r, w, pid|
-      # Unlock bookmark database
-      refute_nil r.expect("Password: ", timeout), "Expected password input"
-      w.write "password\r"
-      output = ""
-      begin
-        r.each { |line| output += line }
-      rescue Errno::EIO
-        # GNU/Linux raises EIO when read is done on closed pty
-      end
-      refute_match "ERROR", output
-      assert_match "File decrypted", output
-    ensure
-      r.close
-      w.close
-      Process.wait pid
-    end
-
-    # Test database content and search
-    result = shell_output("#{bin}/buku --np --sany Homebrew")
-    assert_match "https://github.com/Homebrew/brew", result
-
-    # Test bukuserver
+    assert_match "File encrypted", pipe_output("#{bin}/buku --nostdin --lock", "password\npassword\n", 0)
+    assert_match "File decrypted", pipe_output("#{bin}/buku --nostdin --unlock", "password\n", 0)
+    assert_match "https://github.com/Homebrew/brew", shell_output("#{bin}/buku --np --sany Homebrew")
     assert_match version.to_s, shell_output("#{bin}/bukuserver --version")
 
     port = free_port.to_s
