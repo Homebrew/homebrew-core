@@ -1,8 +1,8 @@
 class PnpmAT11 < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://registry.npmjs.org/pnpm/-/pnpm-11.29.1.tgz"
-  sha256 "80db3c56a93e915268e9e0f44cf98df41be811a0014bc01bbb9c1a732fc211cf"
+  url "https://registry.npmjs.org/pnpm/-/pnpm-11.29.2.tgz"
+  sha256 "41748743a3604ad17861bb7571e730fc85c8ffa8e3bacce66525b78385522113"
   license "MIT"
   compatibility_version 1
 
