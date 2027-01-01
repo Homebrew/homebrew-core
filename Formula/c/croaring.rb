@@ -8,12 +8,12 @@ class Croaring < Formula
   head "https://github.com/RoaringBitmap/CRoaring.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0362b499c4a3a37bbea2773b1f62260b750af7ada35ad9b14a58924a551ec823"
-    sha256 cellar: :any, arm64_golden_gate: "9f6a5e711c2daa6b330d1ddf1ae665c0a1b70d6209fbd05534b5be677280e642"
-    sha256 cellar: :any, arm64_tahoe:       "90fc78e8fb9e4663d41409f09a2949fcd15f8427bda4c9ece23705e4619ccd45"
-    sha256 cellar: :any, arm64_sequoia:     "d24d70ab678b8d4b8cf5b0fa5c86791b09ee8e75d13f71890bf81044b10c698b"
-    sha256 cellar: :any, arm64_linux:       "ba885cceb24e3e0cfcd0a83dd71339ad5756e2e5ba51541a95e1da0aa159dced"
-    sha256 cellar: :any, x86_64_linux:      "45233ce6c183a54206c0dc9ef765bbf263e8e3a9510d6c1636c8027ef8ce1da6"
+    manifest_sha256 "1e1589941553da88c9d5e17f954eaa7c2fb9915e6d5806efe05d0da11c337781"
+    sha256 cellar: :any, arm64_golden_gate: "4294c95bbe0cbcb470d7fb12ff15e2e1520f7ecc4399ed3d366315459f073475"
+    sha256 cellar: :any, arm64_tahoe:       "d4063abe3b2e6b2ebefb5665759ee0825646db1671b1ca6eea58e6c277d5eaf0"
+    sha256 cellar: :any, arm64_sequoia:     "a26b27c7a3ecfc4db447f8e36facc46511903f6fe0de574f2ba2020a8eb32979"
+    sha256 cellar: :any, arm64_linux:       "7eaeb2f60e6ab4b5df44165bac409cd7f63cc005fd897604fcfdec5aa23830ad"
+    sha256 cellar: :any, x86_64_linux:      "cfcd63c6ed93caabe5f5cbb655d8fca3564ba99f98c8be6ebabc704f2acd1e7b"
   end
 
   depends_on "cmake" => :build
