@@ -1,8 +1,8 @@
 class Dispenso < Formula
   desc "High-performance C++ library for parallel programming"
   homepage "https://github.com/facebookincubator/dispenso"
-  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "06314caad6db1ff7aebb64c6435c79f6968b71b3af80d4d843c88c8536cb0fdc"
+  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "53a5581b2d852de2c5684c677efd1484295670f3224ae58b7dfc55aaa845a793"
   license "MIT"
 
   bottle do
