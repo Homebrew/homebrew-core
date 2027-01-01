@@ -2,18 +2,18 @@ class Gojq < Formula
   desc "Pure Go implementation of jq"
   homepage "https://github.com/itchyny/gojq"
   url "https://github.com/itchyny/gojq.git",
-      tag:      "v0.12.21",
-      revision: "d12562d5df5ce08fad7b6389861dd3fd9d50d5db"
+      tag:      "v0.12.22",
+      revision: "013eb81a1d901576cb5ce86ac729bdbc9d18516a"
   license "MIT"
   head "https://github.com/itchyny/gojq.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7a430962178f3bba026a96821352e447f442f7065142c3ac49d39224f0452837"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7cadc5f6990fc3686a95aaec657a658565b47e34d828410b5a31c96bdc5474f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7cadc5f6990fc3686a95aaec657a658565b47e34d828410b5a31c96bdc5474f5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cadc5f6990fc3686a95aaec657a658565b47e34d828410b5a31c96bdc5474f5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e7d4ee033fe3fbc972dd34310062a62cfd529090b7ebb89440a395ac6482c65f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8726f9adec2f9c3d31dd6ac159ae75069309c38fe4df0faca24615d224c317b8"
+    manifest_sha256 "e2ff6c43e8ee2d540dfc0f4261640494e619862f4ff1344d848fd56667c9f564"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "776c30c378c28ae147a3aabb13015f11c24ccda67d2dda29961e483a352cc9e1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "776c30c378c28ae147a3aabb13015f11c24ccda67d2dda29961e483a352cc9e1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "776c30c378c28ae147a3aabb13015f11c24ccda67d2dda29961e483a352cc9e1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4b778bb5656460efbb02d1541d88d0f88368b5cb174a722b4a30c6a1dc3ae8ac"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5e427eded5613292803212d2b1a15b1efeb0002b9321e8f94682b9546999a5cf"
   end
 
   depends_on "go" => :build
