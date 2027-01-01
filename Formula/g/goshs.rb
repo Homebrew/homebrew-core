@@ -1,18 +1,18 @@
 class Goshs < Formula
   desc "Simple, yet feature-rich web server written in Go"
   homepage "https://goshs.de"
-  url "https://github.com/goshs-labs/goshs/archive/refs/tags/v2.1.9.tar.gz"
-  sha256 "081b47c3f5dbe8bc06633e3ad2ea3d9faef7b89cb9abbce0c6cf060b0de58e20"
+  url "https://github.com/goshs-labs/goshs/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "9c12722584c5f0189d48e4230566ccc861af882bb0a28885e93380a432530e6d"
   license "MIT"
   head "https://github.com/goshs-labs/goshs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cecd83f3ddc82c606b23a1a1719921828c5cee3b1293184d2b05641b279b4d7a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2263fb80e2c911359d28b7b57e022054c990c25611a755ac2691eaa140491fa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a2263fb80e2c911359d28b7b57e022054c990c25611a755ac2691eaa140491fa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a2263fb80e2c911359d28b7b57e022054c990c25611a755ac2691eaa140491fa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "48a624e45222e25599d8999ec334b5050c5c74eec18682d4516b5d1247d56037"
-    sha256 cellar: :any,                 x86_64_linux:      "51b18d0aacc8110646de3f4fd37b628d9a43e00a105afbacf9fd60a400f82792"
+    manifest_sha256 "fd5689035ccae6454f6d8c61aaa5e31b33e1e4078cc634599e610993e6152894"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "452b1a8ce0d0ff0c589a48237b2ac2568020099e0f28a9d366ca241786832a3e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "452b1a8ce0d0ff0c589a48237b2ac2568020099e0f28a9d366ca241786832a3e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "452b1a8ce0d0ff0c589a48237b2ac2568020099e0f28a9d366ca241786832a3e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "043c35433b9d8144822e27bcb0e581054a83fd44b775c58f922f7ce2e371b36b"
+    sha256 cellar: :any,                 x86_64_linux:      "71e947af46c8bab4d10ae03f1696cd9d2ad460c5396f35f7d56bb593f40d8ede"
   end
 
   depends_on "go" => :build
