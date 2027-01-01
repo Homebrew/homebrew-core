@@ -21,8 +21,9 @@ class BazelAT7 < Formula
 
   keg_only :versioned_formula
 
-  # https://bazel.build/release#support-matrix
-  deprecate! date: "2027-01-01", because: :unsupported
+  # Support ended on 2026-12-31 (https://bazel.build/release#support-matrix), but we are
+  # giving an extra 6 months for `libtensorflow` to migrate to `bazel@8`
+  deprecate! date: "2027-07-01", because: :unsupported
   disable! date: "2028-01-01", because: :unsupported
 
   depends_on "openjdk@21"
