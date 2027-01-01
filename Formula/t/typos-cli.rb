@@ -11,12 +11,12 @@ class TyposCli < Formula
   end
 
   bottle do
-    manifest_sha256 "630682d1ae01bdd59bb8e4e7ded337d31392a6bdb716762658e55e63a038b0bf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a59b4b8b506f79ee20162d651db2f4c71aa53e20818d935f6f9d8b6dc5a173ef"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec466231ff8e95f0efd66f90b1aee285c7eac7d2221f832db9f65aa993cdbe27"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed4063f8e15ff1310fc899a607b020cf6c6088097fd9373c9051bcb7c8406d68"
-    sha256 cellar: :any,                 arm64_linux:       "2bc286dce5eda62eae31d17e00e82af5511a1ebd067c1626632d25de06da1621"
-    sha256 cellar: :any,                 x86_64_linux:      "5d7741624fdec92afdfc71f6f361e1b8ed2c7e46c3ecd103bb74b835363b2e4c"
+    manifest_sha256 "48b48dc565870b6908e1f643aafa02c3ee534a6d345253fbf106508c0e170fa6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "95c0b03f8447db7a205fdae0312827db3a3c70d83072d1b7d176794c7c8b7cc8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad5475718aa8097c729819bde9ed903fc46792163158041abe6769f54ca26e48"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b8f4f407660bcb0ac4eb883ccbbb65b1a59148154178ee6cb9f545dc15352d72"
+    sha256 cellar: :any,                 arm64_linux:       "d45e82b49ab02c40049f158d2442b69eab90cc49db0b5b009dacf81ded5abd1c"
+    sha256 cellar: :any,                 x86_64_linux:      "d42b733ce20b99866d5722cf8d96b3b52d0f6d3b031327221d4d61b3a202c442"
   end
 
   depends_on "rust" => :build
