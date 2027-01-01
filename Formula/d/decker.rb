@@ -1,8 +1,8 @@
 class Decker < Formula
   desc "HyperCard-like multimedia sketchpad"
   homepage "https://beyondloom.com/decker/"
-  url "https://github.com/JohnEarnest/Decker/archive/refs/tags/v1.73.tar.gz"
-  sha256 "5d5792f61fa5783133d9893e353c02ee40c345bb8e16a4b43e0a80886f924c01"
+  url "https://github.com/JohnEarnest/Decker/archive/refs/tags/v1.74.tar.gz"
+  sha256 "3100898629867ba6ec194a1284af8f50f09e2112e333e8a6662aac6025425897"
   license "MIT"
 
   bottle do
