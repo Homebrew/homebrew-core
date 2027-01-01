@@ -88,7 +88,6 @@ class Rust < Formula
     manifest_sha256 "81de348a8cbe21a73044eabad52efa7eede007949d6bfa67d7c8583cd1f21a05"
     sha256 cellar: :any, arm64_golden_gate: "5997f8919df23dfc35031e4fdef9a370aa4c4e840ef27626da446f3c93e72761"
     sha256 cellar: :any, arm64_tahoe:       "8e98b48a26224c0e455ce3e224e5ddb8b05623833d59da13d1a91dcff153f55a"
-    sha256 cellar: :any, arm64_sequoia:     "856765eee357f7f2ba8f7926702a6bb3f3f008ea6fd7500684a2e53711abe628"
     sha256 cellar: :any, arm64_linux:       "58b1954f469268fe8f0ae816fd6cfbec6368877cbc80bff7e5bc459ed803404f"
     sha256 cellar: :any, x86_64_linux:      "c5893721adef6a4bc77d78915dc5805990030f0ea48162cd3c0bec677690eb60"
   end

@@ -45,8 +45,8 @@ defaults:
   run:
     shell: bash -xeuo pipefail {0}
 
-# Intentionally the same as dispatch-rebottle
-concurrency: bottle-${{ github.event.inputs.formula }}
+# Nothing is uploaded, so runs don't wait for each other or for a real bottle build.
+concurrency: bottle-ec2-${{ github.run_id }}
 
 permissions:
   contents: read
@@ -88,7 +88,7 @@ jobs:
     strategy:
       matrix:
         include: ${{fromJson(needs.prepare.outputs.runners)}}
-    runs-on: ${{matrix.runner}}
+    runs-on: 15-arm64-${{ github.run_id }}-ec2
     container: ${{matrix.container}}
     timeout-minutes: ${{fromJson(github.event.inputs.timeout)}}
     permissions:
@@ -138,6 +138,22 @@ jobs:
           bottles-directory: ${{ env.BOTTLES_DIR }}
           logs-directory: ${{ env.BOTTLES_DIR }}/logs
 
+      # A bad read in the VM shows up as a file that differs from a fresh download.
+      - name: Check Portable Ruby files
+        if: always()
+        working-directory: ${{ runner.temp }}
+        run: |
+          vendor="$(brew --repository)/Library/Homebrew/vendor"
+          ruby="portable-ruby/$(<"$vendor/portable-ruby-version")"
+          source "$vendor/portable-ruby-arm64-darwin"
+          curl --fail --silent --show-error --location --retry 3 \
+            --header "Authorization: Bearer QQ==" --output portable-ruby.tar.gz \
+            "https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:$ruby_SHA"
+          echo "$ruby_SHA  portable-ruby.tar.gz" | shasum -a 256 -c -
+          tar -xzf portable-ruby.tar.gz
+          diff -r "$ruby" "$vendor/$ruby"
+          echo "$(find "$ruby" -type f | wc -l) files match"
+
   upload:
     permissions:
       contents: write # for Homebrew/actions/git-try-push
@@ -147,7 +163,7 @@ jobs:
       id-token: write # for actions/attest
     runs-on: ubuntu-latest
     needs: bottle
-    if: inputs.upload
+    if: false # The trial never publishes.
     container:
       image: ghcr.io/homebrew/brew:main
     env:
