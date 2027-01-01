@@ -31,7 +31,7 @@ class Go < Formula
   end
 
   on_macos do
-    depends_on macos: :monterey
+    depends_on macos: :ventura
   end
 
   # Don't update this unless this version cannot bootstrap the new version.
