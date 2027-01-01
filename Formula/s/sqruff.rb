@@ -1,8 +1,8 @@
 class Sqruff < Formula
   desc "Fast SQL formatter/linter"
   homepage "https://github.com/quarylabs/sqruff"
-  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.45.0.tar.gz"
-  sha256 "d29ca7297214b937a8b0722b5236aef19d46a296876c61bbfd91daad32641e34"
+  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.46.0.tar.gz"
+  sha256 "8a9d2f025c43eed3fa8d0c2181e3c796c76d88968caf9eb42d09acdff3b41e6c"
   license "Apache-2.0"
   head "https://github.com/quarylabs/sqruff.git", branch: "main"
 
