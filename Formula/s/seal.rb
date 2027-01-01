@@ -29,6 +29,11 @@ class Seal < Formula
   resource "hexl" do
     url "https://github.com/IntelLabs/hexl/archive/refs/tags/v1.2.6.tar.gz"
     sha256 "5035cedff6984060c10e2ce7587dab83483787ea2010e1b60d18d19bb3538f3b"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/microsoft/SEAL/refs/tags/v#{LATEST_VERSION}/cmake/ExternalIntelHEXL.cmake"
+      regex(/GIT_TAG\s+\h+\s*# v?(\d+(?:\.\d+)+)/i)
+    end
   end
 
   deny_network_access!
