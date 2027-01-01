@@ -1,8 +1,8 @@
 class Wartremover < Formula
   desc "Flexible Scala code linting tool"
   homepage "https://www.wartremover.org/"
-  url "https://github.com/wartremover/wartremover/archive/refs/tags/v3.6.3.tar.gz"
-  sha256 "5e59bdf52b921ff0292d11ef41518046729a491f4b515510ff0d70562a75ab20"
+  url "https://github.com/wartremover/wartremover/archive/refs/tags/v3.7.0.tar.gz"
+  sha256 "645c9f091781bdcdec7dbfe0f3e08c4d4cc47ad4dae40c62a9794362c008940f"
   license "Apache-2.0"
   head "https://github.com/wartremover/wartremover.git", branch: "master"
 
