@@ -1,8 +1,8 @@
 class TreallaProlog < Formula
   desc "Compact and efficient ISO Prolog interpreter written in plain old C"
   homepage "https://github.com/trealla-prolog/trealla-prolog"
-  url "https://github.com/trealla-prolog/trealla-prolog/archive/refs/tags/v4.2.18.tar.gz"
-  sha256 "773b591044c11923e93f31d9cf4e4ee926af556f013e1814db366003b8ca4623"
+  url "https://github.com/trealla-prolog/trealla-prolog/archive/refs/tags/v4.2.20.tar.gz"
+  sha256 "00b34e8b515693f5ed293a7f71e59b76ce5c3215213f1fc6075892c66beb3683"
   license "MIT"
   head "https://github.com/trealla-prolog/trealla-prolog.git", branch: "main"
 
@@ -11,12 +11,12 @@ class TreallaProlog < Formula
   end
 
   bottle do
-    manifest_sha256 "58ea7e8290a11885814f65bdad77090a9d6a186912b0327504750be36696d69b"
-    sha256 arm64_golden_gate: "bd253b535293e385f01196a04cabebdf9735547db4c9799d7bb50efe52a66b5a"
-    sha256 arm64_tahoe:       "386e3e1d3effc7baf2cd8f42476a5a5f79348990d5bed492cb47a9d345bd08ea"
-    sha256 arm64_sequoia:     "f4d6e87253d75c0b99b757f69d3315d67f19b3bc906bc9dd5b0637b01550b3e6"
-    sha256 arm64_linux:       "ba4d43460d1c2f075343841a7a019549bd747b5589cf4072ccb7ba64d21f8fd5"
-    sha256 x86_64_linux:      "6901c90f9b2c31278455e68bb29c18c823e8c59bc9626b339b48a89b6743fc13"
+    manifest_sha256 "34ffc8c084502d9ae0dabedba8bd66b85168153c58aae093cd69dab8a3261a5b"
+    sha256 arm64_golden_gate: "7a0f1c06f8a7e64a4cedf6cc5ade377e877b9731c4fbcef24265be02f9ea0413"
+    sha256 arm64_tahoe:       "fae4e862367978b9301f16d64077658ca10f4d1d77cb4fb54120e50d005e752b"
+    sha256 arm64_sequoia:     "3f89ccf944994907e589c6382d20596ce71a5b66d18e179bac00c812654dc275"
+    sha256 arm64_linux:       "367c882f5b2486672c1399a47e99195940037547a0e53d0369b25ea16b41df39"
+    sha256 x86_64_linux:      "18b212cb611a7a729c1c85b3c12ae2f2bce75ce7bd3b95a062bf9916ac4cc0f8"
   end
 
   depends_on "openssl@4"
