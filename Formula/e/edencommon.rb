@@ -9,12 +9,12 @@ class Edencommon < Formula
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cd676ceb3435723d2ebd32aeceede6f86f7b5a8e7a85b7a421bc3885f8f46a2b"
-    sha256 cellar: :any, arm64_golden_gate: "8696a6ab151b119179051fc3be34b78a95f2f8ee3833547be777fba29f688776"
-    sha256 cellar: :any, arm64_tahoe:       "920843eb1b6fd69c1dbe662f1aa419322b4c344097e8c788a25573186a901b3a"
-    sha256 cellar: :any, arm64_sequoia:     "4c17561ffc846046ec52f8097a04e2d9e0a1fe670764b68e40de48e8799953ff"
-    sha256 cellar: :any, arm64_linux:       "4c8c3b9b2ae38bb248e3ee1918d7273aae07ff4a3f524788401740ac2847994e"
-    sha256 cellar: :any, x86_64_linux:      "a0369de1606ea22cd3bb31962ebc0d776d199e637586b2b39f253157e84d0a94"
+    manifest_sha256 "22356a6df65adb95c153ae7e70fa5d4866c65fc214ce3ebb1fd0ff9a26d40569"
+    sha256 cellar: :any, arm64_golden_gate: "d7c83445b386e832a470bd9562fafa56f36637ce083a2f7189730c9d16735fa8"
+    sha256 cellar: :any, arm64_tahoe:       "6dddf1148267014a70d9bfa278ca0999691010d302749fb0340a5084a6c54623"
+    sha256 cellar: :any, arm64_sequoia:     "97e82d16245663c147a9b4d186e32bee829a839deebf460bc58cb4c3cf70213b"
+    sha256 cellar: :any, arm64_linux:       "b56a1bf96770acc4dee14dd66f6d586554b2cb38fe6cad21b58aa3da6dbcb333"
+    sha256 cellar: :any, x86_64_linux:      "e88d06626b245d9c77aaac8a6bcf7ce7385fafd7996186387fec0c48763ef2b4"
   end
 
   depends_on "cmake" => :build
