@@ -1,8 +1,8 @@
 class FluentBit < Formula
   desc "Fast and Lightweight Logs and Metrics processor"
   homepage "https://fluentbit.io"
-  url "https://github.com/fluent/fluent-bit/archive/refs/tags/v5.2.2.tar.gz"
-  sha256 "197b4a9ed7a0ca75ad7aa3cf19f376b3b1191b8d1d8ff215f85f6ebcbec411c2"
+  url "https://github.com/fluent/fluent-bit/archive/refs/tags/v5.2.3.tar.gz"
+  sha256 "e438e79e84ade3d421379c23bb25f32b82af56728d02640855cb686033345595"
   license "Apache-2.0"
   head "https://github.com/fluent/fluent-bit.git", branch: "master"
 
