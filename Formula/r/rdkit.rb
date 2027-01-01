@@ -1,23 +1,11 @@
 class Rdkit < Formula
   desc "Open-source chemoinformatics library"
   homepage "https://rdkit.org/"
+  # NOTE: Make sure to update RPATHs if any "@rpath-referenced libraries" show up in `brew linkage`
+  url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_09_4.tar.gz"
+  sha256 "0e583656a559d9d3e53dec6de3a8bf3c5a066e86d3347fa1dc4a2a8dd4a7be8c"
   license "BSD-3-Clause"
-  revision 1
   head "https://github.com/rdkit/rdkit.git", branch: "master"
-
-  stable do
-    # NOTE: Make sure to update RPATHs if any "@rpath-referenced libraries" show up in `brew linkage`
-    url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_09_3.tar.gz"
-    sha256 "3c7c113ccd3e9196f7914d895839e23a3c937da1228b9e0c1c4b50558fe17d75"
-
-    # Backport for ChemDraw repo update
-    patch do
-      url "https://github.com/rdkit/rdkit/commit/a1fef4de7b288ac50d37ea9acab93ce976681c39.patch?full_index=1"
-      sha256 "6d03fdd8be75b12b35b6614d31ef902a90a9a9a3e51a1918aad1b0f85ae55f60"
-      type :backport
-      resolves "https://github.com/rdkit/rdkit/pull/10098"
-    end
-  end
 
   livecheck do
     url :stable
