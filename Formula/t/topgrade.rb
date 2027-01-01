@@ -1,8 +1,8 @@
 class Topgrade < Formula
   desc "Upgrade all the things"
   homepage "https://github.com/topgrade-rs/topgrade"
-  url "https://github.com/topgrade-rs/topgrade/archive/refs/tags/v18.0.0.tar.gz"
-  sha256 "402d297a44b72b7d55e095df159386ece843751ff60168e141d839679c1de11e"
+  url "https://github.com/topgrade-rs/topgrade/archive/refs/tags/v18.1.1.tar.gz"
+  sha256 "b0837ee1053b3733a78d65036dd3ebd0745054b90c8a1322544459d180410a34"
   license "GPL-3.0-or-later"
   head "https://github.com/topgrade-rs/topgrade.git", branch: "main"
 
@@ -14,12 +14,12 @@ class Topgrade < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "c160b2be9bae6eebf4a02436921533ed752c28cec352f6a8359bdfe94d192c18"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "749aaf4b3e8b7110c5f11a10b0419cb689fa6ed4bf7e68febc9d3a01ff74d56d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b075aca6decdce2c17c6940e9b39a2192da724f29ed5cfc1bb879b5c561eb229"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f39608881ded6b79a59ad6a51d05c00277cddafb9bfae693eda8e58042252906"
-    sha256 cellar: :any,                 arm64_linux:       "ce31018a316b6b24f3e69df85488f0d69d93dc2397923e121ab04696268c2674"
-    sha256 cellar: :any,                 x86_64_linux:      "5c4f609dc09e34c931a6f400f63f7810ca4ec7e0c597760f89851788d345472a"
+    manifest_sha256 "c6814070a860964d3d1ee47d4b261871d506c8fa7b7149223de97ae422c0cf3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a5e54e87175f3076b12e518f3bbc4dbf9f16996db9d3cdfc43669e4e6529768"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb14eaaba2276163c36cf065af47c5015b1e5b8f02c5e3635efb04d736c3e291"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad1e6e3d3706648ef6e9666404745d6fb19229ef519a993f5f75fe8ad9be369d"
+    sha256 cellar: :any,                 arm64_linux:       "05dfcb129b3d0b46f824283c8626a48927c824e81b769133e21b59056228c386"
+    sha256 cellar: :any,                 x86_64_linux:      "156a4b78ae791a0a92e32814ea417ad53622a8cc4b540d97806ab711b3dbfaf0"
   end
 
   depends_on "rust" => :build
