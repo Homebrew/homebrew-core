@@ -1,8 +1,8 @@
 class TyposCli < Formula
   desc "Source code spell checker"
   homepage "https://github.com/crate-ci/typos"
-  url "https://github.com/crate-ci/typos/archive/refs/tags/v1.53.0.tar.gz"
-  sha256 "ff47281e0ca32edd8489910d5e34c74236b65ccb271acc5f92c7d32eff8012a4"
+  url "https://github.com/crate-ci/typos/archive/refs/tags/v1.54.0.tar.gz"
+  sha256 "c0545235ac78ab94a74b5ac3fe41b0b75e0075d4859fd23d31837bd0e5935d0c"
   license any_of: ["Apache-2.0", "MIT"]
 
   livecheck do
