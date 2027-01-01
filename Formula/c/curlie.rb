@@ -1,8 +1,8 @@
 class Curlie < Formula
   desc "Power of curl, ease of use of httpie"
   homepage "https://rs.github.io/curlie/"
-  url "https://github.com/rs/curlie/archive/refs/tags/v1.8.2.tar.gz"
-  sha256 "846ca3c5f2cca60c15eaef24949cf49607f09bdd68cbe9d81a2a026e434fa715"
+  url "https://github.com/rs/curlie/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "dcddb62f4dcc4664e0f39fbb35e138dc41cc4235f80bac0868b6dea82cea675f"
   license "MIT"
 
   bottle do
