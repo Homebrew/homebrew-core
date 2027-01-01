@@ -6,12 +6,13 @@ class Makensis < Formula
   license "Zlib"
 
   bottle do
-    manifest_sha256 "b9b01b76b498b775fc869e9637d267870836c2f925976f8833adecde49662e7e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb902fdc6f21f2d0dee4f78d6a1350263901624217ed2ae591b94d107e665a38"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e7c507dc02c50a630db44948fc68ff4dea7c2bae64592d96d134952c2624ddc1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02605964f5fb05003331867c10cf89dbfa0bf4eeeca7ee397787a4d8084837ac"
-    sha256 cellar: :any,                 arm64_linux:       "4b830b3abe54cacaa0f575d8f15d92d59316629252105f30abf59f5f38e2ded8"
-    sha256 cellar: :any,                 x86_64_linux:      "ffa86d93e3affc4cb033d75d66c7cc4369664850928ccf518c665e6669a0ad6a"
+    rebuild 1
+    manifest_sha256 "f561f9fdbc4da641730c2672e8dc4f807d1bd9aa69b0f5fedadce3e2686d8377"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92380b7c280213f558d6070b891a5645dc7856102efdc69e28d6a752e530db3c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f959093dbe4757492b1b96c8086f76937dda370570e83abd6e8cdd812cad5bfd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f2c84f8850c67d3a4a4b592af45cd359137fb58b161820e6af53f407a85b62ee"
+    sha256 cellar: :any,                 arm64_linux:       "133df9b6474ea83eb2e13af561b40f9b48e672d1c5e773802c2fb7426b530cb5"
+    sha256 cellar: :any,                 x86_64_linux:      "5e986e97f762cbb39a05169a1b0e3a8c0ac89c5e9331f061ff209089e9d79c1f"
   end
 
   depends_on "mingw-w64" => :build
@@ -41,8 +42,7 @@ class Makensis < Formula
     args = [
       "CC=#{ENV.cc}",
       "CXX=#{ENV.cxx}",
-      "PREFIX=#{prefix}",
-      "PREFIX_DOC=#{share}/nsis/Docs",
+      "NSIS_CONFIG_CONST_DATA_PATH=no",
       # Don't build precompiled binaries
       "SKIPMISC=all",
       "SKIPPLUGINS=all",
@@ -57,8 +57,10 @@ class Makensis < Formula
     ]
 
     system "scons", "makensis", *args
-    bin.install "build/urelease/makensis/makensis"
     (share/"nsis").install resource("nsis")
+    (share/"nsis/Bin").install "build/urelease/makensis/makensis"
+    # Use the real path to locate the stubs even when called through a symlink on macOS.
+    bin.write_exec_script share/"nsis/Bin/makensis"
   end
 
   test do

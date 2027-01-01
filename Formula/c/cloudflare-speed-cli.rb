@@ -1,18 +1,18 @@
 class CloudflareSpeedCli < Formula
   desc "Cloudflare-based speed test with optional TUI"
   homepage "https://github.com/kavehtehrani/cloudflare-speed-cli"
-  url "https://github.com/kavehtehrani/cloudflare-speed-cli/archive/refs/tags/1.1.0.tar.gz"
-  sha256 "6bbcb55520e6b9137e4902382960e14e52014d7bd61db34c752ed78ab2d33a8c"
+  url "https://github.com/kavehtehrani/cloudflare-speed-cli/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "35955e9952e0b25f9333653e1e761b3a48f5f7d3a59a1c2c0c172da662346420"
   license "GPL-3.0-only"
   head "https://github.com/kavehtehrani/cloudflare-speed-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9a5808745105e9a4c37669eebf05c36c7f55a5744e6f79d7c4a708e8fc116ef0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac12875781a56f61abc475aa96cc9a5dd34654fcb64caedfe19558e7a1f0760e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "695ae97106db1183e5f18cd8d614e1b21d1f786123c625340d8a3e1b24822648"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26efeb9343ddc29f1fc6bc123a1044ea0f495b46f45ab4600c59e58c1f0db899"
-    sha256 cellar: :any,                 arm64_linux:       "777008fcac470706344d8a850eadf5c4e8f078907da610c1af5a28570cad47c7"
-    sha256 cellar: :any,                 x86_64_linux:      "f1c9fc12d84c0b457f4083f4055409d27aa91c267238871b0ca5645068061c6d"
+    manifest_sha256 "851317fb6831e10316f12489b37e177a1ea1da5c32543fd72afcaec5574b1ed9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c8a02063343317ec1fd81b4582a4926f3a0599c68bd179f146633b223c51ce8b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3fbf70c6b3eb6a72749cc1701f78f9f4fde07be0b4345aa99746df9a4fa5c8e1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "908298ca68b05c00cc65f3d7bae0c79d1cf95d2e0a2f2fb1d4c72b35ffbd4b92"
+    sha256 cellar: :any,                 arm64_linux:       "9415508eec39b71d669221b73d952b934c6dbfc8456525b7a194d7a59c08fc36"
+    sha256 cellar: :any,                 x86_64_linux:      "d95a2a8660e5ca2c9c1f268f2841c2a176a74b57698e69b972b9e53b1f894178"
   end
 
   depends_on "rust" => :build

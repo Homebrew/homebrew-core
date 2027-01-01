@@ -78,9 +78,6 @@ class Qtbase < Formula
     depends_on "xcb-util-renderutil"
     depends_on "xcb-util-wm"
     depends_on "zlib-ng-compat"
-
-    # https://github.com/orgs/Homebrew/discussions/6468#discussioncomment-14687372
-    pour_bottle? only_if: :default_prefix
   end
 
   conflicts_with "qt@5", because: "both link conflicting binaries"

@@ -1,8 +1,8 @@
 class Efl < Formula
   desc "Enlightenment Foundation Libraries"
   homepage "https://www.enlightenment.org"
-  url "https://download.enlightenment.org/rel/libs/efl/efl-1.29.0.tar.xz"
-  sha256 "248bc76141f2b8b006ccba9e0bb2cb46cbcb1be4181a1cf2728187f778853654"
+  url "https://download.enlightenment.org/rel/libs/efl/efl-1.29.1.tar.xz"
+  sha256 "e0d06d2cea776d44b21b19213f8ceaad2c6947f9aa67046f7838d9d8803c49ab"
   license all_of: ["GPL-2.0-only", "LGPL-2.1-only", "BSD-2-Clause", "FTL", "zlib-acknowledgement"]
 
   livecheck do
@@ -11,12 +11,12 @@ class Efl < Formula
   end
 
   bottle do
-    manifest_sha256 "da4c9f516da50a67a90f1bd4d520e41a95b0e58dd3a90243945f096087325d83"
-    sha256 arm64_golden_gate: "dc4103c6c07e0aa7d98a760407124148c7e11573db0bab26b14f64655425a1f7"
-    sha256 arm64_tahoe:       "02b4765b2d84f0b9c921c86754140ddc204d1fbdbabe32bade328d3a283661a3"
-    sha256 arm64_sequoia:     "fb7e94400484464d6258c55231fe7ee188de9fbf710fa68a9f0b483fa9d5ed65"
-    sha256 arm64_linux:       "3cd90d3cd15576fb436f2553a025a4c1b4abd84c915847fd358438a7f71206e0"
-    sha256 x86_64_linux:      "32cd21c2d78fd8fbf118b1ce96a846508fd931b2f25b30e9a55c1fcfa18e9291"
+    manifest_sha256 "ff137867941d7f2b3ae12ad57f895d2a6860474579dddaaad441609179a33434"
+    sha256 arm64_golden_gate: "12e481fde4fd8fc56d93dcaf9215987333a8c7d77ed3e7d7e503405f2cc3afdd"
+    sha256 arm64_tahoe:       "5455abdb15f5f3ff9d1f5180087cfdb5df04f6b67f011756fbec7d92660aabc6"
+    sha256 arm64_sequoia:     "af32dd102844748ce5e988771600d8231dda47388c10780ed9c183d58cb37311"
+    sha256 arm64_linux:       "b56b7daf4543efd952ec3c258de5f6b9219c8641df4627edc475e90d2be55805"
+    sha256 x86_64_linux:      "61fc88c73cdff0ab2c57a3ebc2d2a7b90cea8eaf2d810efed83cfafe3f25341e"
   end
 
   depends_on "meson" => :build
@@ -55,7 +55,7 @@ class Efl < Formula
   end
 
   on_linux do
-    depends_on "mesa"
+    depends_on "libglvnd"
     depends_on "zlib-ng-compat"
   end
 

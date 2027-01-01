@@ -1,18 +1,18 @@
 class Seqkit < Formula
   desc "Cross-platform and ultrafast toolkit for FASTA/Q file manipulation in Golang"
   homepage "https://bioinf.shenwei.me/seqkit"
-  url "https://github.com/shenwei356/seqkit/archive/refs/tags/v2.14.0.tar.gz"
-  sha256 "7df95904ce438c1a1a7b1fc06f20479a169e69209ac59abae8e80c60a1e65d60"
+  url "https://github.com/shenwei356/seqkit/archive/refs/tags/v2.15.0.tar.gz"
+  sha256 "a4f9535f6629cc690659f52818a2789a018a17043fed09332ba12a81589292d8"
   license "MIT"
   head "https://github.com/shenwei356/seqkit.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1b1eac54320cf92fa2423124f136970a2f43ac26071dafc80315e7081afcc1d9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "761d0952bff55f68df26a8137bf23e713d55a6068c7d3c241a5cf618b445dd0b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "761d0952bff55f68df26a8137bf23e713d55a6068c7d3c241a5cf618b445dd0b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "761d0952bff55f68df26a8137bf23e713d55a6068c7d3c241a5cf618b445dd0b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cc07ee5d9c53a1ae5ec93ced9d47e32f02321261a01e5b0fa82230e7687af32e"
-    sha256 cellar: :any,                 x86_64_linux:      "db1685f908a4639df6da238e9b5718ad408291e1d3c3469e5e0ce285bacef63a"
+    manifest_sha256 "648aae851330ba530a798339a8581bd603d19863a5fd5ce194edcb0748ad1ccd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c01da9ba63b0dec4be0958d113c50d9443c833bdc8d9631593b41ca22a5cfb7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c01da9ba63b0dec4be0958d113c50d9443c833bdc8d9631593b41ca22a5cfb7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7c01da9ba63b0dec4be0958d113c50d9443c833bdc8d9631593b41ca22a5cfb7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "38ed9a3df52093c0b2834be97d2ec4286ea3afa968f333a327d673b8689241f8"
+    sha256 cellar: :any,                 x86_64_linux:      "c8e42cf1c8c34b86455948bcdd97bea1ef510951221d2d8bc548b81a2a2176bc"
   end
 
   depends_on "go" => :build

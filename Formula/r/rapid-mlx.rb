@@ -3,17 +3,17 @@ class RapidMlx < Formula
 
   desc "Fast local AI engine for Apple Silicon with an OpenAI-compatible API"
   homepage "https://github.com/raullenchai/Rapid-MLX"
-  url "https://files.pythonhosted.org/packages/eb/12/0db5bd8e83c170bd4263959f5029e65b8091433c797c3f9c912f217a5f40/rapid_mlx-1.2.4.tar.gz"
-  sha256 "b7516ec6acb4ad20bc0473778d32b2e827010c6a6d13788dd4d0585a33c580cb"
+  url "https://files.pythonhosted.org/packages/be/97/965bba8e9a79ac3275e7ffdcd227c6087043ad4e4bbea333caf78c60e8b4/rapid_mlx-1.2.7.tar.gz"
+  sha256 "bafc09f69a4ae658706a100c056499cdadbcc8873353803f9cb70891947c5370"
   license "Apache-2.0"
 
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "58e16b8dcde77eee33421ccf320edfa79fb9030754b15f6e80c4118ac36dd9ce"
-    sha256 cellar: :any, arm64_golden_gate: "7cffe3fb2648a75fb3a4a696653354986eb0e00e8a0ae83029a4538eb808623e"
-    sha256 cellar: :any, arm64_tahoe:       "0b33c3afb3be731ebefa733fc62e026010b46f537ed5ce22efef21b14ac81478"
-    sha256 cellar: :any, arm64_sequoia:     "18992d2d43ff32b115b470e711f67ece4b98fb9ddde619ecb07eedddd3309094"
+    manifest_sha256 "d6407c9dee2deb6be76d17f76443289c66555eae5da451c56e7b342116376ace"
+    sha256 cellar: :any, arm64_golden_gate: "8e8e92df124a946bbdde70e35231e260c97522af24bf1dd93bbee4fc7ba1822f"
+    sha256 cellar: :any, arm64_tahoe:       "324c5d4d29da62d1fffd9cade6a4e6d8a52d103b7412f13387c03984f248ca4b"
+    sha256 cellar: :any, arm64_sequoia:     "476ac436389a703eefac5af24db7a0c8ca4755449288caf2222adabb90573f60"
   end
 
   depends_on "cmake" => :build
@@ -55,8 +55,8 @@ class RapidMlx < Formula
   end
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "argcomplete" do
@@ -85,8 +85,8 @@ class RapidMlx < Formula
   end
 
   resource "genai-prices" do
-    url "https://files.pythonhosted.org/packages/2b/f5/0eff10cc379be35940b1ff315521f82d079577b0274a0431c52e70f1f78e/genai_prices-0.4.1.tar.gz"
-    sha256 "e4e439fce1134014e2737fd0d56d9db77a7c4978248fc75ce711921d40d480ba"
+    url "https://files.pythonhosted.org/packages/bb/1f/c57708b87f6d3d888cb326042cc6fcf03bb3994633595db3b3f1840f35a5/genai_prices-0.4.2.tar.gz"
+    sha256 "0005d6a69593074e0d280c0522f8ca001d704ffe9260cead26e12d33458d4881"
   end
 
   resource "griffelib" do
@@ -110,8 +110,8 @@ class RapidMlx < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
-    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
+    url "https://files.pythonhosted.org/packages/ee/c4/98a56d2345696b70ce89f794e630dffbeb5629e2aa0387f6ee8974c52f0b/httpcore2-2.18.4.tar.gz"
+    sha256 "f8f285fb4c43aa6225502cedc15e12f0f92f1e1db336299f0e2992df9a925458"
   end
 
   resource "httpx" do
@@ -125,8 +125,8 @@ class RapidMlx < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
-    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
+    url "https://files.pythonhosted.org/packages/11/98/fa05686ed01cbdae6f85d6bc92448f8c432821096a525763716713825c5a/httpx2-2.18.4.tar.gz"
+    sha256 "7004a5b106745b48a99065df79d62b7718a5ae8808e50ed2dfc11b0609972e19"
   end
 
   resource "huggingface-hub" do
@@ -295,8 +295,8 @@ class RapidMlx < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "python-multipart" do
@@ -315,8 +315,8 @@ class RapidMlx < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/07/c4/4f9c38260e34c1c27d95a58e3a9df2e8a5718aa97a9d909e9bedcb134219/regex-2026.12.23.tar.gz"
-    sha256 "eb23d2a9bb8380da2fd1020325c225f4d1131e748e965fce793b84b6b002fbbd"
+    url "https://files.pythonhosted.org/packages/8a/28/dc7ff121ba8bd1735a0f812d084a2dc39fcb58c4b1b5ddb485b7c5b52a8a/regex-2026.12.32.tar.gz"
+    sha256 "cfbc5e9c225da35b048d3db929e2ab554489b734e481310fe60df1b56b91ab86"
   end
 
   resource "requests" do
@@ -355,8 +355,8 @@ class RapidMlx < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/e5/74/65d52700401033bd2a0f230f92d909c66e08057a8adbe910acf5ad77bce0/sse_starlette-4.0.1.tar.gz"
-    sha256 "9c17694696fc98f91a5bf2b358c9e2d6c9269e44ad452f4f8feb5c124dcc9e38"
+    url "https://files.pythonhosted.org/packages/36/52/46ebdd901cbd91ff03a000a10ab632d2b97a57aff59c712e981f23f24ee8/sse_starlette-5.0.1.tar.gz"
+    sha256 "78e5b6f2924cc1a2879421048b418fad44e67ed3a099f27154a2ba3628976990"
   end
 
   resource "starlette" do
@@ -405,8 +405,8 @@ class RapidMlx < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
-    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
+    url "https://files.pythonhosted.org/packages/f3/46/5ead6e38b6db53bc6624babc33d599a1823e2f8176bc65bac179a91d0130/typer-0.34.0.tar.gz"
+    sha256 "61cb083a192423e053bdf341f0d52b65112bf057681fffec5874fc4a301d19b9"
   end
 
   resource "urllib3" do

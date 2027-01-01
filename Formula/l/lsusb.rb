@@ -1,14 +1,13 @@
 class Lsusb < Formula
   desc "List USB devices, just like the Linux lsusb command"
   homepage "https://github.com/jlhonora/lsusb"
-  url "https://github.com/jlhonora/lsusb/releases/download/1.0/lsusb-1.0.tar.gz"
-  sha256 "68cfa4a820360ecf3bbd2a24a58f287d41f66c62ada99468c36d5bf33f9a3b94"
+  url "https://github.com/jlhonora/lsusb/releases/download/1.1/lsusb-1.1.tar.gz"
+  sha256 "34cfbbc0f532f00345c19aa28063cb8f959c205a9eaf18c6e1f166442f3b0586"
   license "MIT"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "9e16e13babb17ba56bf8e5dfe7dd9a6700d4ed5f7756b2c70d02e69e8f7ae73f"
-    sha256 cellar: :any_skip_relocation, all: "2bb1064f475b6066dde9e1ad55789b66bbc7335765f22ccd7e5961d20af59508"
+    manifest_sha256 "d10ff55eb495fbf28ace1dc1139dce4eb535d663321cfeb560d60efe1d3b485f"
+    sha256 cellar: :any_skip_relocation, all: "2b6182ad4cd3eb92e3fe6d5e361a57fed507f8623546d4853cbfff1baebc739a"
   end
 
   depends_on :macos

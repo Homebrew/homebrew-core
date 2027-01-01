@@ -2,8 +2,8 @@ class Codec2 < Formula
   desc "Open source speech codec"
   homepage "https://github.com/drowe67/codec2"
   # Linked from https://freedv.org/
-  url "https://github.com/drowe67/codec2/archive/refs/tags/1.3.0.tar.gz"
-  sha256 "dce41072b0ae047c2037bdbeb5237e9ca7a7ac2738723a20f8f872f052123ff5"
+  url "https://github.com/drowe67/codec2/archive/refs/tags/2.0.0.tar.gz"
+  sha256 "c2e7d9904bb1be4916ca551b61da615fc20c326116749e219962829c16e31c70"
   license "LGPL-2.1-only"
 
   livecheck do
@@ -20,12 +20,12 @@ class Codec2 < Formula
   end
 
   bottle do
-    manifest_sha256 "c1fbe20af379fc4fdd5c484704e356e2689208c6bbba4c5be8a6cde5d76c83cb"
-    sha256 cellar: :any, arm64_golden_gate: "f739fdf54c7f1a3adf7a4623599accb87ed194b988731be44075c986ab946f48"
-    sha256 cellar: :any, arm64_tahoe:       "4a74efedadacfa5c9c0f7d2ae4f577e5ecf7862bb3bfe4ba4c8457c9cdcfcd1c"
-    sha256 cellar: :any, arm64_sequoia:     "037c356b1e854a635677179604b842167065aae86e8a68be5a82193f30562834"
-    sha256 cellar: :any, arm64_linux:       "f4c9d1f195db4a2fdec9f1c9612dbb648a13f08541b31f2fd5a99a60bce54fe7"
-    sha256 cellar: :any, x86_64_linux:      "18634a9dc84adb208b3d45a70b4ea080bd654acfb7db94a3c3822c05ff93c32a"
+    manifest_sha256 "7640912d7b664aa663e6673bc151bf8e4b60aface524ca07dea1bd0affa3f474"
+    sha256 cellar: :any, arm64_golden_gate: "0fecb27a16ee75f7f7db1d42f6cb89542250e3663e84284df381999d1b2fce15"
+    sha256 cellar: :any, arm64_tahoe:       "aace0cf28e372c112a137bd87b0dba1a941a890115c40b1509ab36cca2235559"
+    sha256 cellar: :any, arm64_sequoia:     "0dfdb994e5b63cabe9bf643fe728007286ea6c0d0f35c72cb433cc3324e17aa4"
+    sha256 cellar: :any, arm64_linux:       "e48105c0965cb4991cd8de05e8253f9902fb430568016343a700f4e3a7c0dc70"
+    sha256 cellar: :any, x86_64_linux:      "00d9470052edea3077ea681b4029647bf531c17182cc9a8fdfafa9e3153abd73"
   end
 
   depends_on "cmake" => :build

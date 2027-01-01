@@ -1,14 +1,14 @@
 class Any2fasta < Formula
   desc "Convert various sequence formats to FASTA"
   homepage "https://github.com/tseemann/any2fasta"
-  url "https://github.com/tseemann/any2fasta/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "e696f36e6c74ec55a3ef38ac7a7513c436f76548b62548b81145ef4722d1b725"
+  url "https://github.com/tseemann/any2fasta/archive/refs/tags/v1.0.21.tar.gz"
+  sha256 "13b8d606a250aa7a1e22edd42eae01417846a9bce61e61c478db89ac56e6250e"
   license "GPL-3.0-only"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "ae0cb847b84f7c283eac31d16950d7db0a60939c105be1dfc4026d7623abcd43"
-    sha256 cellar: :any_skip_relocation, all: "e247df201ccba1a0a0e8fbba60a48d6fcf7af50d5505628d67c6e134efd07719"
+    manifest_sha256 "482622f561105c67d20be510e8e858511ad783cc2654b14636ab1bd5236a2d06"
+    sha256 cellar: :any_skip_relocation, all: "7d4e7f7a96c23f3d2600c57a33e3ff198bc85f0dfe8a703667076490b7c663fc"
   end
 
   uses_from_macos "perl"

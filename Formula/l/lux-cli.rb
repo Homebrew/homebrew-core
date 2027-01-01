@@ -1,10 +1,9 @@
 class LuxCli < Formula
   desc "Luxurious package manager for Lua and Luau"
   homepage "https://lux.lumen-labs.org"
-  url "https://github.com/lumen-oss/lux/archive/refs/tags/v0.55.12.tar.gz"
-  sha256 "c8e5b2a0d053b2ab9d94db6755aaa037fff787cf6dd880d2c2f35c69753cd778"
+  url "https://github.com/lumen-oss/lux/archive/refs/tags/v0.55.13.tar.gz"
+  sha256 "3fdf1942608569fd2a872696051582f17181738eab5de4065514b5a261debc4b"
   license "LGPL-3.0-or-later"
-  revision 1
   head "https://github.com/lumen-oss/lux.git", branch: "main"
 
   livecheck do
@@ -13,18 +12,18 @@ class LuxCli < Formula
   end
 
   bottle do
-    manifest_sha256 "f5fe230b9f71cf34087dc2f886cadb391e54fee78298ddb09ab35f76c3cda39f"
-    sha256 cellar: :any, arm64_golden_gate: "bf12510f71c1f91029bfd446cf3c785feae6761d729d71a99be040cae4a1dabb"
-    sha256 cellar: :any, arm64_tahoe:       "d91b8b1d10f20d88ac11a3bfce3dd7901e84de931869b6ead3b57b69b28bbef2"
-    sha256 cellar: :any, arm64_sequoia:     "573e187f99d61ace81aca8d426b4161c35b25c4ef66042f6540d142134984910"
-    sha256 cellar: :any, arm64_linux:       "f66aedaa633b55fb05db83e4968481c94a9ef74ec844b31964154ba12dbca2a5"
-    sha256 cellar: :any, x86_64_linux:      "5b59d8e5be5ef55a4f71492d9800abb1515c1c0ccde2b13953c6602d8d35c030"
+    manifest_sha256 "e94c1a147b5653422539b8a1c51714c9d6236ba1e83e220e19395eb4be110c87"
+    sha256 cellar: :any, arm64_golden_gate: "a30c3d9b892eaed326d621bf1035ceab12fc6c0c9c8f17088cbe638cbe748016"
+    sha256 cellar: :any, arm64_tahoe:       "aaa33e97a63733afcf268909ea67db0226c2a995ea394afaba7e5f0e9b5167bb"
+    sha256 cellar: :any, arm64_sequoia:     "e5637636c5660f890f27fb3dde1b3878f2110fc1a50ee9f32e50f3bf16f2502a"
+    sha256 cellar: :any, arm64_linux:       "25e0a84200126854e19a9c0003b4be37f24c4fc22ebdebbad4c038c367c65501"
+    sha256 cellar: :any, x86_64_linux:      "cbcaacddb991305dac925fa8621ced355c667c190c78279be6627fd72c20484c"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "gpgme"
-  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/lumen-oss/lux/issues/2350
+  depends_on "libgit2"
   depends_on "libgpg-error"
   depends_on "libssh2"
   depends_on "openssl@4"

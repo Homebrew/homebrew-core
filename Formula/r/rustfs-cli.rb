@@ -1,18 +1,18 @@
 class RustfsCli < Formula
   desc "S3-compatible command-line client written in Rust"
   homepage "https://github.com/rustfs/cli"
-  url "https://github.com/rustfs/cli/archive/refs/tags/v0.1.40.tar.gz"
-  sha256 "a91c461bcb48e0d47c004004e500c35a1940ef5136c6d083c62b893105e505b7"
+  url "https://github.com/rustfs/cli/archive/refs/tags/v0.1.41.tar.gz"
+  sha256 "fefeee81cd022fabdcf83f17bc665f7aa00ec2bc0c5e8782b81d80e6f69fda11"
   license "Apache-2.0"
   head "https://github.com/rustfs/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bfa0755bc3c1304286d84b72abd9059e69094830c5be61e9e8a812a88b5f0b9b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e409715587c20cc21cd9fddd187dc536c65eb38cb4ba27b8cc6d0681cb86426"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2dd9d50d93cd951e714e7b560161fbe41dab65fa804479226f2da690418afb66"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4da87a48a35e3e24ed934c8e5983520772984222ade6c26eb412e109b22eb48e"
-    sha256 cellar: :any,                 arm64_linux:       "ef18473d098d1a26fb77e5121ea30c27049b32b32e3c168fce49ac7f12c19778"
-    sha256 cellar: :any,                 x86_64_linux:      "1b95db96ee31667e0f71f079d6314b5bbe425992965aca3ff2b150e3942e3282"
+    manifest_sha256 "2844cacdbe40a1b8719943fcb35aabd5a26910336ce9be6c985f95f1b29bfe9c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f9247a7985f6eddf4fe22ed410585cf40cab7b4377fbb9f6cc0d04f61d1260d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c3c6021fb71531a23eba165e35334f3e22d3ffdce93483fb26b47348361ca003"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a3e1d7f25f3aa50a5de709dbad46144dd85c839c6e864e38386843c3be888db"
+    sha256 cellar: :any,                 arm64_linux:       "73c549b1a0ac4dbd24797b38b6d72c1824c227da150b59241e4a4516899ca0a1"
+    sha256 cellar: :any,                 x86_64_linux:      "6e0e9b4669e8440bf5b408d12018269477fe8a02b270db2a63882632569ea3e9"
   end
 
   depends_on "rust" => :build

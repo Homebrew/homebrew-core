@@ -3,19 +3,18 @@ class Overturemaps < Formula
 
   desc "Python tools for interacting with Overture Maps data"
   homepage "https://overturemaps.org"
-  url "https://files.pythonhosted.org/packages/e1/45/79528a598f8937e790b94563db5d5d5d8d94c84a3c7f5c61467badbdbae0/overturemaps-2.2.0.tar.gz"
-  sha256 "c490f1a64d9761286119575d47cdceb847f0d6794d97dbd561f9cdb87ea4826c"
+  url "https://files.pythonhosted.org/packages/0b/fd/d7b534c2facfdbacb996d5312576254445f1b6e9173ce89a65c038ac40da/overturemaps-2.2.1.tar.gz"
+  sha256 "ecc79dc157d3115de1fd890ac778097db087ddc3f21425854fd053c5417f9cc4"
   license "MIT"
-  revision 1
   head "https://github.com/OvertureMaps/overturemaps-py.git", branch: "main"
 
   bottle do
-    manifest_sha256 "12d636b3be04586fbd3e16320cf8434a32fcc544a74481017b9ff675e24b54ef"
-    sha256 cellar: :any, arm64_golden_gate: "6d96dad68ddd824a239320684b6e67e6ba825633fd166d344d0bf808cfa5ec24"
-    sha256 cellar: :any, arm64_tahoe:       "bb01f0926abf9b7fb65d970f35eefc5ea7bcdd4ea798237e1e97556003336fd7"
-    sha256 cellar: :any, arm64_sequoia:     "f11fbece682ca963b48c18d60c3af29fc75be2476b76ee3eceeafa907ac3732c"
-    sha256 cellar: :any, arm64_linux:       "b291f8047a5c0df687887462906e83422612b4a622aceab0e7abb07d706e411c"
-    sha256 cellar: :any, x86_64_linux:      "dc1bd81aa027910e93985cd543e5876631a96d85e021384bf9f8f2282e47348d"
+    manifest_sha256 "2852fc4e067b5481852e6f5dd826c3825246d3f9471e38235f8c8921e6f10058"
+    sha256 cellar: :any, arm64_golden_gate: "f6f5f03aec9b92acfbe54927a1f72547e46a5fbabad93e495207c6d44c04d8cb"
+    sha256 cellar: :any, arm64_tahoe:       "0a7e15bfb98e5c4050fd4279791aaed5d2bd800e3b8ff86161283f92ee316dbf"
+    sha256 cellar: :any, arm64_sequoia:     "7f29cfcd0e147e3e37b8972d6cc27c1fa560fa36c4b1f4a5ea49f4c91c447393"
+    sha256 cellar: :any, arm64_linux:       "e97f90bf4521d10e8ae11e006364ad48cae69ba881c8335d47c86e15b3e7d2ff"
+    sha256 cellar: :any, x86_64_linux:      "394ede98845a040dd44b19bf49f785ec20d5b1e884a1a78a7cf68ca775f354da"
   end
 
   depends_on "cmake" => :build  # for pyarrow
@@ -48,8 +47,8 @@ class Overturemaps < Formula
   end
 
   resource "pyarrow" do
-    url "https://files.pythonhosted.org/packages/bc/5e/9cb2a56d5e293aab4e2fbecc5b0620d93227d66b8d5a63c554c31e1f80fe/pyarrow-26.0.1.tar.gz"
-    sha256 "93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72"
+    url "https://files.pythonhosted.org/packages/11/9a/a023d0eb0160adc7f84df95a81fc262a22dd59e07baaa2aa5e295dfd158b/pyarrow-27.0.0.tar.gz"
+    sha256 "5566bb16fb1806a440641c263b24cbd1c64fcda29f5f0d4ee625aee3201c27e1"
   end
 
   resource "pyfiglet" do

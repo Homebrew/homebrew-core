@@ -1,13 +1,13 @@
 class Seam < Formula
   desc "Command-line interface (CLI) for interacting and developing with the Seam API"
   homepage "https://github.com/seamapi/cli"
-  url "https://registry.npmjs.org/@seamapi/cli/-/cli-0.73.1.tgz"
-  sha256 "23ff1bf0e2f545111458168b9418218d40d88e3a4814a67daca18b367b32dd34"
+  url "https://registry.npmjs.org/@seamapi/cli/-/cli-0.75.0.tgz"
+  sha256 "62aed2ad9394e5bdbd8b96798359a465ce7d3dc8c2d72ba06eb8d3637306ba8a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "8b1f1f061f63f40b75f1c29c5c7bc979213a65198873fc54a7a71d3a972cc27d"
-    sha256 cellar: :any_skip_relocation, all: "2b064db2f853e921aa84f0723d2cd38b519bc13c07ffd99c4488e605f63437f6"
+    manifest_sha256 "00d3c177d76c71772d861ac5091b846462b12647e1f8bfaf7d4384b6d7a53fdf"
+    sha256 cellar: :any_skip_relocation, all: "93f159b4b456cdb5c0b8ea7e3e9b57242951d26484db9242abcc560ebe505e53"
   end
 
   depends_on "node"

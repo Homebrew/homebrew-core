@@ -1,18 +1,18 @@
 class Rtp2httpd < Formula
   desc "Multicast RTP/RTSP-to-HTTP converter with web player and status dashboard"
   homepage "https://rtp2httpd.com"
-  url "https://github.com/stackia/rtp2httpd/archive/refs/tags/v3.18.2.tar.gz"
-  sha256 "50417dce29a8975e7f89451fb4a5336c6184745456f302f76001a6c5b8e06523"
+  url "https://github.com/stackia/rtp2httpd/archive/refs/tags/v3.19.0.tar.gz"
+  sha256 "51617455a74daa6a404417c4f6b21d0c2873486e711ac76bf2db029e394a77e9"
   license "GPL-2.0-only"
   head "https://github.com/stackia/rtp2httpd.git", branch: "main"
 
   bottle do
-    manifest_sha256 "50467c676fdd6ea1c9e36f2d1a328538a8d39f32ba62b751a6bec7774a17ea21"
-    sha256 arm64_golden_gate: "bfaaa29ab3ac999742a5ccb5d9580bccc5e4a4369fb8a946d3bcef750f5adfb7"
-    sha256 arm64_tahoe:       "b47ec31a6ce99b08736fc1f53266416dd291baaa7ce57e96df7dca9fe0e107a3"
-    sha256 arm64_sequoia:     "1d2df1324308004d986e65637c90908b2ee390b23a7bf3e3a5ba0144bd3f6e1e"
-    sha256 arm64_linux:       "68f7a3ecc842fb733b5bbb64009f5771be5eaa734c4761f657ce7fa4b53e6e6c"
-    sha256 x86_64_linux:      "41007351cc64111e202bc6ecb93a2f0c9f406f13998b3c5857f4d8ecfb0a0622"
+    manifest_sha256 "0b3a6a59a90bc10ed2e3162622a176ddcba9a6a2d4f17a6324faba6d6099f81c"
+    sha256 arm64_golden_gate: "0ae159165d5faab3c01eec209e63c81e6db7855fdc9f11f042102044a68e6b19"
+    sha256 arm64_tahoe:       "bcc5ba2bc83772fb71b6a1dfd5e6b3119ff3dacd16677adb535e55eda7e50098"
+    sha256 arm64_sequoia:     "a5591b4c9e7bd8c59e9f3aea5c7a1ea96cd65895e443a2b72070b31fb1df8ca0"
+    sha256 arm64_linux:       "b60057dd9fcbe0e2982ead076a66c979f256bca240b623c6748d5a134839de16"
+    sha256 x86_64_linux:      "2bcd38c126f6fc8a8ea2f5b3bef37f26cb15a5d2a05c3533a6018885556c748d"
   end
 
   depends_on "cmake" => :build

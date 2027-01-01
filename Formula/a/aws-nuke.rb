@@ -1,18 +1,18 @@
 class AwsNuke < Formula
   desc "Nuke a whole AWS account and delete all its resources"
   homepage "https://aws-nuke.ekristen.dev"
-  url "https://github.com/ekristen/aws-nuke/archive/refs/tags/v3.69.1.tar.gz"
-  sha256 "6b616a95c6e0fd9335e59b618c89501e900a42c1210f9f0b080b90ce1cbbfc1d"
+  url "https://github.com/ekristen/aws-nuke/archive/refs/tags/v3.70.0.tar.gz"
+  sha256 "2c6cd2d730a0d81a318aa10959fdc837e8c3d32f095d99f41f3b5351dbd9f400"
   license "MIT"
   head "https://github.com/ekristen/aws-nuke.git", branch: "main"
 
   bottle do
-    manifest_sha256 "eaef29fc8bc05fb4317569b6e4d78b49bdc4f1aa27e055855a9e84b8e3dcca79"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "923dc2bec65ef0e2b026293f36cee27ca5135ce6b43cdaf4c31d81d565231743"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "923dc2bec65ef0e2b026293f36cee27ca5135ce6b43cdaf4c31d81d565231743"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "923dc2bec65ef0e2b026293f36cee27ca5135ce6b43cdaf4c31d81d565231743"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a6f45343b130e616e3753a8fa59247b77e0f0910a92da99e6de3211c2b93726f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5c643acf251c6e154327a802b489a23e0bab587a8d310e0d9c544a80bade1d8d"
+    manifest_sha256 "76a17b3b43c7074dc7ec26be143f4db505d44c1bf9f7d0474003d45fc61d7bf9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "76abb86f969e0f95d8f41ba0e141311e8e3565c2ed7dd9307d32d24021e56356"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "76abb86f969e0f95d8f41ba0e141311e8e3565c2ed7dd9307d32d24021e56356"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "76abb86f969e0f95d8f41ba0e141311e8e3565c2ed7dd9307d32d24021e56356"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7278adf97ba1436ae374be99513c761037b8f5bf406b135d1c219674a6cfde86"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7dfba750750be227e5e532a97c5d801429ff83c117c719fb90abecb04cf4dbf6"
   end
 
   depends_on "go" => :build

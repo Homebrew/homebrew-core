@@ -3,16 +3,16 @@ class Xdot < Formula
 
   desc "Interactive viewer for graphs written in Graphviz's dot language"
   homepage "https://github.com/jrfonseca/xdot.py"
-  url "https://files.pythonhosted.org/packages/4b/5e/a8b3c13f87ebd57ceca126453798cc6eeb5765ef724df8a784949c8b451a/xdot-1.7.tar.gz"
-  sha256 "831773ed85962552e0b8946049856564c46ee5ca0f86e3e1529b11978b6051ac"
+  url "https://files.pythonhosted.org/packages/f9/3e/18bdabb217893a29c126c79d7bb84df6ca8ecca8b60d588e7d2f4a327da6/xdot-2.0.tar.gz"
+  sha256 "5945559ea11d97f2cd754bbbfaf65767e9d697fc9b56b20410c62a55590df3a8"
   license "LGPL-3.0-or-later"
   head "https://github.com/jrfonseca/xdot.py.git", branch: "main"
 
   no_autobump! because: "`update-python-resources` cannot determine dependencies"
 
   bottle do
-    manifest_sha256 "4e686f0a13aef4187e7f0439b69c8cb01202a796fc26335940a17277201c8649"
-    sha256 cellar: :any_skip_relocation, all: "82683783259cdc79cf52faa4408241c81fb7f5ade6c60d643e6f1a98fd152926"
+    manifest_sha256 "96bfce713b09ccc2fd74bacf2acccf08ac5cdc80384d8187507b833f8c53bb83"
+    sha256 cellar: :any_skip_relocation, all: "6d714c659f10b85f510b46d063a4161674f18e6db1e3c01ef3936e7f702e801f"
   end
 
   depends_on "adwaita-icon-theme"

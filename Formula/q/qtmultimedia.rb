@@ -20,12 +20,13 @@ class Qtmultimedia < Formula
   end
 
   bottle do
-    manifest_sha256 "564241d1d04f6d879c755a72bd37a6d1c31c075d53db89c3b73c279521b069a6"
-    sha256 cellar: :any, arm64_golden_gate: "240ed7ba11b0ef80f8498ceaf454d6903f8322bae11668572aa99019c1e692a9"
-    sha256 cellar: :any, arm64_tahoe:       "354e06210450fc51b9ad868bb2054df2d76ed2dfd74cfe31e7d2f2f174f9f629"
-    sha256 cellar: :any, arm64_sequoia:     "612a7c5165c986796fcd1d2699fc6636b15ffb641b59225a48c7dc2fdd99df3b"
-    sha256 cellar: :any, arm64_linux:       "b7e40b9eb7bfcdafa7e634fec96e5c32bbb8037bafe3ec4d930cf857aa7c3ab5"
-    sha256 cellar: :any, x86_64_linux:      "be80c06f6a34997e409b6df2e835e226d550886674a3a4c603521ec5541e3c42"
+    rebuild 1
+    manifest_sha256 "7b01c1903363bb14a20934507bd358a2ac5a11b0237989990760d7234abd79b4"
+    sha256 cellar: :any, arm64_golden_gate: "2542a9368f4c59ce2db63844e14f99df10834558d67387728a792faacd7978be"
+    sha256 cellar: :any, arm64_tahoe:       "ddfd79c043a2f10cb3415a2f49d189bd8ba4eee4f8f31e85906665273edf5e21"
+    sha256 cellar: :any, arm64_sequoia:     "c7361dbd3beb38a0efca31dc441d096f09002fb19506d267b4dd5fc03d5b970b"
+    sha256 cellar: :any, arm64_linux:       "f8bd9680a6aa0bf4d41edcf792d649260e98d92402bcd812f02637f84b83fb3c"
+    sha256 cellar: :any, x86_64_linux:      "98bf9ef45db7863fcbdc53db13ae0306d0038273c10eb58bc6963d8fc813951f"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -50,11 +51,11 @@ class Qtmultimedia < Formula
     depends_on "ffmpeg"
     depends_on "glib"
     depends_on "gstreamer"
+    depends_on "libglvnd"
     depends_on "libva"
     depends_on "libx11"
     depends_on "libxext"
     depends_on "libxrandr"
-    depends_on "mesa"
     depends_on "pipewire"
     depends_on "pulseaudio"
   end

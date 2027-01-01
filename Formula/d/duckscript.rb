@@ -1,18 +1,18 @@
 class Duckscript < Formula
   desc "Simple, extendable and embeddable scripting language"
   homepage "https://sagiegurari.github.io/duckscript"
-  url "https://github.com/sagiegurari/duckscript/archive/refs/tags/0.13.1.tar.gz"
-  sha256 "322b3798bd7e2b729328cbd0798b44fdef0e630a2c76deba433609e836eda2e6"
+  url "https://github.com/sagiegurari/duckscript/archive/refs/tags/0.14.0.tar.gz"
+  sha256 "616f28ed7d608074e96940707249241677100b61c838cffb37636620184a6c96"
   license "Apache-2.0"
   head "https://github.com/sagiegurari/duckscript.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c18791a120e7cf483d6bfc33e0638d1eb3c6e81c8e4f55c986d3b7bef9678614"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "79b33d77fdafd7201b52b8b7e837f9f27e41234759e05e98da23bd2f2ef07970"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4ed37d2fb09cfb893e64011d3c9f653890ba5c07fcc1f2b9dcdb31a81aa9e3ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80c557ef67687acdd61213e51f6e9e46025b3c3a0c93ab019cc294238cc89a18"
-    sha256 cellar: :any,                 arm64_linux:       "f486a51c2cf63b9422a4c5f372d53181554a6d8375ae36d673a97e4e6f2204c2"
-    sha256 cellar: :any,                 x86_64_linux:      "b81ad832ea0142a09dd8b50d3f00480c9153485dde03416d6b68ca96d779236b"
+    manifest_sha256 "e167bcb8bb93173c23142b61773b3b244710dbb1c2904f34699704aaf7531b35"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "130999b91ecb19c9ab10ba9a1176d8a7ad424f3df25e3f1b7e06b86762535974"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb7271b23e8a866f14d96f351f7c15a66def10a6d9e018fd8294ccf747735799"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3d6cca3e5dee46944ee579d35fe169ffc4cb61266f0ed0317e6fb0b7c9b98d3"
+    sha256 cellar: :any,                 arm64_linux:       "63a2c3cce7b9bc772667506590f8718aa3ff1b2f4aaaac5f2840ae9220d9368c"
+    sha256 cellar: :any,                 x86_64_linux:      "cc46581685d7dd6dca4ceabd6defb6dff92cb97ff445dea386bd9dff323cbbea"
   end
 
   depends_on "pkgconf" => :build

@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/b7/dc/7b9bb30b525f7845c1aff6e7fe64f141a981a9d47a3e2d27903be741b6cb/flexget-3.23.0.tar.gz"
-  sha256 "a710603479e76fc7510ebea539ad4bdd3a39ce7da9a80ec817018108c39b676d"
+  url "https://files.pythonhosted.org/packages/7e/f8/1312b792dc2790ef6f36ec08081349ae65a2eb1fbd5efbdb9e14b8ef48ab/flexget-3.25.0.tar.gz"
+  sha256 "5e3f4a5b6dbe0c4cc2dcb2dea2c9fcbcf12b13365e9620b392df65165e9573a6"
   license "MIT"
 
   bottle do
-    manifest_sha256 "11a31830d4d82244f98637f199455e675d57eb17806b9224d5a05c90809145d0"
-    sha256 cellar: :any, arm64_golden_gate: "97c560143d26bf6c12c4244eb8812135aaaf36e6420421307ad4c9303b3b3535"
-    sha256 cellar: :any, arm64_tahoe:       "09811ae32ca1afa0cd31083a2c76cfab1588b970e767dd3e900e31573a06e94f"
-    sha256 cellar: :any, arm64_sequoia:     "ea215477472facccbf36dc1edc8e0fda704048bad98df2d0f723740568abeff7"
-    sha256 cellar: :any, arm64_linux:       "ab21cf74ed359b5c8a8b098b1409a3d0b88785df5dcbc8f65cf61d06991783f3"
-    sha256 cellar: :any, x86_64_linux:      "de30ee4efba43a70877408c0653b1a1037e16b5c00d6f97afe94b5c5abc3214b"
+    manifest_sha256 "a3dfbe0f456feab33df49a3186c4d5fda972b5b11a2574b2868c82c8bcd03fc8"
+    sha256 cellar: :any, arm64_golden_gate: "4b8e12ca1ea10a2005f4a0e1b2c35ae238f679a36f5b52456cc0b6f746b2f886"
+    sha256 cellar: :any, arm64_tahoe:       "72ce22e0f9a7b20f16296cf4b77396996210bdf29fe5858a6cd910717cb7294e"
+    sha256 cellar: :any, arm64_sequoia:     "ef0baad75383abfac70b4209667fa3be70efc233c191febd091e62b6aa19762f"
+    sha256 cellar: :any, arm64_linux:       "8f7c0a02f38a8ec60e3c2ce1e49d3d176a35e40ee66bf2a96efa8369ad93c2d2"
+    sha256 cellar: :any, x86_64_linux:      "b2ad189cf5e5ab9c7e6c0f141735dcfb9d10948586e2a4acc67cdac162508a3b"
   end
 
   depends_on "rust" => :build
@@ -39,8 +39,8 @@ class Flexget < Formula
   end
 
   resource "annotated-types" do
-    url "https://files.pythonhosted.org/packages/5f/56/a8120250d128bed162cd73c76d45f6ef9991f3e068f62a8ee060afa3104a/annotated_types-0.8.0.tar.gz"
-    sha256 "13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7"
+    url "https://files.pythonhosted.org/packages/e6/03/54b10bdbc876e04212438dcc5701ed3f5baa5c4ad0ab0af981ffb2479754/annotated_types-0.9.0.tar.gz"
+    sha256 "11f17b0eb9a5cfd57c449c85cc6e642cd0f741ed77b0f9edd66b90d1b693aeb4"
   end
 
   resource "apscheduler" do
@@ -94,8 +94,8 @@ class Flexget < Formula
   end
 
   resource "curl-cffi" do
-    url "https://files.pythonhosted.org/packages/f9/9f/6768cb0e1d4925ae3e6414d55bbe0292d8bdbf48168f49da79c8a0b36d83/curl_cffi-0.17.1.tar.gz"
-    sha256 "ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254"
+    url "https://files.pythonhosted.org/packages/1d/99/37ac7e01ac6daeb14401e16fe8ca28cef9fbec103e98a7e7912a13a48d28/curl_cffi-0.18.0.tar.gz"
+    sha256 "d36a8547aa595d36da1c4b6ae1403060c0fc88483a37d2624c3e6c686da89574"
   end
 
   resource "feedparser" do
@@ -119,8 +119,8 @@ class Flexget < Formula
   end
 
   resource "flask-cors" do
-    url "https://files.pythonhosted.org/packages/47/03/4e464a50860f9adf08b5c1d3479cb8ea1f12af2aa69535c7042c6e628135/flask_cors-6.0.5.tar.gz"
-    sha256 "30c5031552cd59f620ac0c8211dac45b345d3b2df310e7721879e4f46ef9c601"
+    url "https://files.pythonhosted.org/packages/86/9c/1dc3b4b6735788f5b43c968f9238c8c6808e8068a6c2e3a4f86befe8708f/flask_cors-6.1.0.tar.gz"
+    sha256 "ee82b4c1578274ab82f63c26dbf0235165514128f8a61bd4da79ecf79c618e06"
   end
 
   resource "flask-login" do
@@ -305,8 +305,8 @@ class Flexget < Formula
   end
 
   resource "rebulk" do
-    url "https://files.pythonhosted.org/packages/d8/ef/0a2ba5c0d233fcdf6d451cfe3b84b65bdf239d987745c602f4b8df5a5a3a/rebulk-6.1.0.tar.gz"
-    sha256 "4247c6287e5e1a60c90f5914993e46177593d9ebb036ab9998ffbdfad4cb411e"
+    url "https://files.pythonhosted.org/packages/f4/d5/57d64b4d06a7aeb05bd337b84bc3ee3cbdcee72ab985b37695e52a4073b3/rebulk-6.1.2.tar.gz"
+    sha256 "5b81272b8e24a0eaec8ce3da2c57e200780061114797a85ed9c41fd28f63ec59"
   end
 
   resource "referencing" do
@@ -365,8 +365,8 @@ class Flexget < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/18/51/023fa24a8cae06262fa95852a55cf91f243b32cc353af74fe23b2cfb770a/typer-0.30.1.tar.gz"
-    sha256 "bd3dc915be19531d07f0414cef6b93353168238b323a310b48175d1c11aaedb0"
+    url "https://files.pythonhosted.org/packages/f3/46/5ead6e38b6db53bc6624babc33d599a1823e2f8176bc65bac179a91d0130/typer-0.34.0.tar.gz"
+    sha256 "61cb083a192423e053bdf341f0d52b65112bf057681fffec5874fc4a301d19b9"
   end
 
   resource "typer-slim" do

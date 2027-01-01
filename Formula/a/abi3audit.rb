@@ -3,35 +3,30 @@ class Abi3audit < Formula
 
   desc "Scans Python packages for abi3 violations and inconsistencies"
   homepage "https://github.com/pypa/abi3audit"
-  url "https://files.pythonhosted.org/packages/99/2d/fa16448d36021e36caa71acda36e25be8f6315b9c740b1be8bdae5c76257/abi3audit-0.0.26.tar.gz"
-  sha256 "44b5fa5ddc8acdfdbd221f400d48b8a205df519e8f4c6d57a349837ac88d0ff8"
+  url "https://files.pythonhosted.org/packages/1d/f7/dd6c9a760571a8c689d36b2e6984eed760626544566331146d108a590c00/abi3audit-0.0.27.tar.gz"
+  sha256 "9a8e60035adaaeb3ea9b3e53bd782ab7a85a4ff8852abd80bd37818c34d1de0c"
   license "MIT"
-  revision 5
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7914e2cc02457cd6f9f0cabb70c03cb1a9d786a849164865b1da253920ae5015"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7696e30c03be5fb8ce445ab25e823fe6e2bec1692d7addebab505b89060bfe69"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7696e30c03be5fb8ce445ab25e823fe6e2bec1692d7addebab505b89060bfe69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7696e30c03be5fb8ce445ab25e823fe6e2bec1692d7addebab505b89060bfe69"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "685aca2a84f158cb28563f6c845ee1d671b44c70f88ddfcebaf91e46eb647056"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "685aca2a84f158cb28563f6c845ee1d671b44c70f88ddfcebaf91e46eb647056"
+    manifest_sha256 "2ab5a208ea528ea34e50f431def6a4b05887cde0bfc40fc7ad8d0879d0fedf08"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d69848c8e9921fd9a7559bf5ed449268c4d3931b411988ed8e8b01e29ef99e3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d69848c8e9921fd9a7559bf5ed449268c4d3931b411988ed8e8b01e29ef99e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8d69848c8e9921fd9a7559bf5ed449268c4d3931b411988ed8e8b01e29ef99e3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0ec66d7261a6448d07a5d8c2f6d63f78b9ad39595861440a2723998e4c5c0b23"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0ec66d7261a6448d07a5d8c2f6d63f78b9ad39595861440a2723998e4c5c0b23"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+  depends_on "rust" => :build # for uv_build > maturin
   depends_on "certifi"
   depends_on "python@3.15"
-
-  on_linux do
-    depends_on "rust" => :build
-  end
 
   pypi_packages exclude_packages: "certifi"
 
   resource "abi3info" do
-    url "https://files.pythonhosted.org/packages/79/69/e297e349b9ce7190f24acb38d8417ef90cb202899faf7fe66d21b257b750/abi3info-2026.9.25.tar.gz"
-    sha256 "bfca7d2845517c15cee1ae5c4be0d4803070ac6837e9b0c4da1317b72b64dbc9"
+    url "https://files.pythonhosted.org/packages/d5/3b/7485c16570cf5296a9f12083336da94b8893a9b9cfd4ea9e8d39fb15b847/abi3info-2026.12.29.tar.gz"
+    sha256 "c1bf3ac16eb7e2aacb120c0f7618599ccd26b625c64e4dd034dddd3a81bf06c3"
   end
 
   resource "attrs" do
@@ -45,13 +40,13 @@ class Abi3audit < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "kaitaistruct" do
@@ -60,8 +55,8 @@ class Abi3audit < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz"
-    sha256 "04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
@@ -70,8 +65,8 @@ class Abi3audit < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pefile" do
@@ -80,8 +75,8 @@ class Abi3audit < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/90/a1/d5f9002a70298c64a789779077d8dd90c10aa1f47fe40c86802df874f2a6/platformdirs-4.12.4.tar.gz"
-    sha256 "63743c02414e755de4e31b8f68125c1407495b86c5a006e203c01ff8b9924250"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pyelftools" do
@@ -90,8 +85,8 @@ class Abi3audit < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "requests" do
@@ -100,8 +95,8 @@ class Abi3audit < Formula
   end
 
   resource "requests-cache" do
-    url "https://files.pythonhosted.org/packages/32/ab/a340c7f529646f16e5656a8ba1424ed0de406203e4554868491786628730/requests_cache-1.3.3.tar.gz"
-    sha256 "79b72d5ac5143992d1836ad78f4d8e65666061dd44e220548caab3723089826b"
+    url "https://files.pythonhosted.org/packages/3a/4a/dd4e250e3d3179e31acb407642f5d36ebbd9b9805cf5d6144e91c48f4db4/requests_cache-1.4.0.tar.gz"
+    sha256 "7d79041362dbe07d407ea467f7a5429181a1a6dc31c14dc12c7db0734d9f12bb"
   end
 
   resource "rich" do
@@ -115,13 +110,13 @@ class Abi3audit < Formula
   end
 
   resource "url-normalize" do
-    url "https://files.pythonhosted.org/packages/33/26/b60cce0211e94bb130e88dbcba87583f61c6ddf386fa6adc10a167461f6a/url_normalize-3.0.1.tar.gz"
-    sha256 "1655cd214159d9d47dc37aa6ce993c2149da44fa35cac6bafd90036a4eda3ac3"
+    url "https://files.pythonhosted.org/packages/34/31/a861ee3307827bdc21a530d9038344e0cc23c901a436ab2307b482807872/url_normalize-4.1.0.tar.gz"
+    sha256 "3e689a0a37ca780e60c119b8d17b104780da207f05e4dbb3aaffaab8cf9de2ba"
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   # Although the virtualenv_install_with_resources uses the package resources listed above,

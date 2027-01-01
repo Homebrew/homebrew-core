@@ -1,8 +1,8 @@
 class Anyzig < Formula
   desc "Universal zig executable that runs any version of zig"
   homepage "https://github.com/marler8997/anyzig"
-  url "https://github.com/marler8997/anyzig/archive/refs/tags/v2026_11_12.tar.gz"
-  sha256 "5403be7549905990e98f036f920536cbf5948008a818cfb1587e408029333133"
+  url "https://github.com/marler8997/anyzig/archive/refs/tags/v2026_12_29.tar.gz"
+  sha256 "796b721992e418a61679b116eb2a4e3d26fed51a9e87fb25a320a138a20d76f7"
   license "MIT"
 
   livecheck do
@@ -14,12 +14,12 @@ class Anyzig < Formula
   end
 
   bottle do
-    manifest_sha256 "2be93c04f9e6b5d62c60ad9fe1e1abc5a0e0c5ec16230e06ac6a6cafcf054250"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6004e78570797f615903092c18a3f5e8ba15ef1894514f0ebc2b528418179880"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c85a54f13e90b84484c214ad3413723c828c414aabbf41f08a7103c6db9cbe6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63a2f299e178d499dbce83ae53551ec92de8926585fd0f29ce8987d97813c306"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb9566d6579255093365e7e67c4c70081299ba9c92e2daca1a8ee22a439640af"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a65799eb719b1d60b83dfe63ade4ed967dce2979687f86c9c7bf1143ca407f98"
+    manifest_sha256 "87d6443c56565f39ae1d48dcb9eb176f0b852d64f2bb9ba52907ab7e921e18de"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a20407d2264df6aea63351cdef0abe80071203b4994e14a0415f97b64f88ccc5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99dc344358e61da748bee33f3ad0f1b2f9e6cff02cef9c169b84ec5126227798"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ca28f8dfa4400640ed1b286311e0264284f41137955e6e34b8cfe571cb569138"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2fccd873be1687fbf1101c407dd69f3d0f8255d16a3feba39a8a185d1d7b2e76"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c6a43df1feec40c0ffbf8dc8feb0141f36b76977cb0c52119549077f435df0a2"
   end
 
   keg_only "it conflicts with zig"

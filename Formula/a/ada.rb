@@ -1,18 +1,18 @@
 class Ada < Formula
-  desc "Headless coding agent for editors, shells and CI"
+  desc "Headless agent for terminals, editors and CI"
   homepage "https://ada.agi.li/"
-  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "1bfd9caf7461005605653d5e419380d08d10d6e0f4011cc6de8f54e141868825"
+  url "https://github.com/miantiao-me/ada/archive/refs/tags/v2.3.4.tar.gz"
+  sha256 "4bac5318661e94dc6ea2eb0c92cf11001d26dd61e46c31828edca569101e8944"
   license "MIT"
   head "https://github.com/miantiao-me/ada.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b9bd4a1146283c65ea640b8d0da325030ca1dfdac3e5a72e49a8b6607cfd2e36"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27e77b940e83f8ed080eb721cd4472aa0fa0fad1317e5b965b2ee68626ff2256"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c7cbdd761acfcf0ee70b034c71fad82863187a9fc2ed5b3eb89f164b6cbcd2d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1007af594f6e13caaefa0d62e2c9798bbe1143697f9830882ae46dc307ec553c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4d255e8f699a3a404c9dce762aef7d9907469eb9b4fadc2d2b4bc0ffbdfa4ec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ff3b1f6ffb9e02052e3392091ba95e37cc17a62f0613d3b67c1279652df022cb"
+    manifest_sha256 "57ede9b40fb0f1532e5efba6cb0dabf0ee1f82ea69a71c8b3bb897f434116df6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a92db40b027807b5fdcb1396767b95abed46509134fb0244d7d96c4de169ec22"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d001e641f90924aa33a587348cd66917be40c1a6f98e4904af62f20d5d771763"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57556c688abbccc5881db6d85e112fece39cd5695bc556e80727e7866f7dc4c8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1ea854c6b67da11342c2a9c8f8e261b364ca90cacc40622960cb2463320e13a8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "770467ccf7abefdefd99b0ea363bbf2154e37d61c338f2e2b9c5bc7f57d5eee4"
   end
 
   depends_on "go" => :build

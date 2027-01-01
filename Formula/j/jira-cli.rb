@@ -1,21 +1,18 @@
 class JiraCli < Formula
   desc "Feature-rich interactive Jira CLI"
   homepage "https://github.com/ankitpokhrel/jira-cli"
-  url "https://github.com/ankitpokhrel/jira-cli/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "6b1ecbd2228626cdc987548d8d83faae074c7a167cef737a9ac9180a03767154"
+  url "https://github.com/ankitpokhrel/jira-cli/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "04b5f913da7a9bd4006da80084a4172e8aefebae3b54600fe53f8eb1267eae9e"
   license "MIT"
   head "https://github.com/ankitpokhrel/jira-cli.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "696ec89aad37655a504be1dff6858d85d00f4b175e8229ea4cbb23d41a30113e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a71337a0ac787ea86414d2b54603fc4dd0bca705b72e3661d63fcaea1140c367"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83bde3e196ac3281f1a71331661523f60660a8a0b701f7d0560fd81d74fdafb9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2091e947050eba96546cfde048c686b091d3328caa65afca1a9b7de37214f3bc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d9d1e532994bcfd60fa12afe7d83ec71dde725dd18cd940bedb6fbfbb38c27b3"
-    sha256 cellar: :any_skip_relocation, sonoma:            "7d7b5290b6d360703c1a6826dff5475c4de3e753e0557e0a99096aabb34be985"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "81792d7e9c0f92c7dcb173d5b1b27dfa33bb601eaf7141b465ee448ccf5f2f78"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c8e64de223d45f2f26f426531e6625ce7a375e6b9a7754a9803d79de32bf7298"
+    manifest_sha256 "5c8426ae004fb9e9c6bbeee2f8c91fad6b4d18bf5e7f0ef52e0d9794bd1dff6f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48a3a317aa764bf37641b9fae5be6f154853510b290a31ea7be431b8858fda59"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60a15d8fba1eb9bd5a4b4ca1ce86cfac5a1ff1a3b1eef77d8304086260e90fa0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cdd6ad4abb2845bd46c0c62364b6a42bdb1381875d1c38a7f7d52324493a3e64"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7cdc5d57541cf624771432331884e5bf66ae44411ae1411830da19482f95cf3c"
+    sha256 cellar: :any,                 x86_64_linux:      "192792520bfeedbb074c8609fa37262707c3243635c02218f0e256c956900fc1"
   end
 
   depends_on "go" => :build

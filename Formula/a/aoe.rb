@@ -1,8 +1,8 @@
 class Aoe < Formula
   desc "Terminal session manager for AI coding agents"
   homepage "https://github.com/agent-of-empires/agent-of-empires"
-  url "https://github.com/agent-of-empires/agent-of-empires/archive/refs/tags/v1.31.0.tar.gz"
-  sha256 "8ab18693f004c6562d2bd80181169510cccd7b6e6a15bbfdd8cd7ccd49042791"
+  url "https://github.com/agent-of-empires/agent-of-empires/archive/refs/tags/v1.32.0.tar.gz"
+  sha256 "b8aa3c0e832b2b1ac59f8cf38d542aab2e986d6fb2b9ef0758e28df50dc92cce"
   license "MIT"
   head "https://github.com/agent-of-empires/agent-of-empires.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Aoe < Formula
   end
 
   bottle do
-    manifest_sha256 "1dee2fc505f58f7d211ec10f0b5ac27f0e4ee8e11e2ad1a1b76dc1b9bd8397ba"
-    sha256 cellar: :any, arm64_golden_gate: "bc3af540ab81615647980975c875ab75b3fb8fb8f30f04af9a43b7a8b1fa575d"
-    sha256 cellar: :any, arm64_tahoe:       "2ffffe1f1b6d37cc3d18101d233646e55ba5179440fc14f01eb9a506dad68152"
-    sha256 cellar: :any, arm64_sequoia:     "1b2ca2cb1b4823e7b28bb8ccb15fda75478229dcd271fce006f6a44956e2fb2e"
-    sha256 cellar: :any, arm64_linux:       "7eb1d7cbe5dcbf12a1bdb3f6454967385467951adfbfae209bcf25ddff70a6d3"
-    sha256 cellar: :any, x86_64_linux:      "79dcd67628e76c10f7c8e0e69bcdb529f994850576e0b880e8b50f0ec3179112"
+    manifest_sha256 "d5863951b382ffa2b2d9402a4857506e2721ea188df9da4a94800d6c7b0cbd92"
+    sha256 cellar: :any, arm64_golden_gate: "10f1fae2d7af7e8ef6f75935d5240388991fce6af5e4d524ceea94594c1b60e3"
+    sha256 cellar: :any, arm64_tahoe:       "f48497655320aad8f72e5740631507b00419ea47bc3146bd228aaf87a6df7092"
+    sha256 cellar: :any, arm64_sequoia:     "9fbde77a0257d404b9404eadb77f1389a58e289b49770dc70eb5d7e85297abb6"
+    sha256 cellar: :any, arm64_linux:       "90269bcd52e1b5a9aeec6cd801d22edd5c826dafeed96c8712d9e9b61f56c30d"
+    sha256 cellar: :any, x86_64_linux:      "22ff32eb481c6e437e6edcd1b72a521c3bfb770a19bed98c30c1bbd5d6c8e929"
   end
 
   depends_on "node" => :build
@@ -46,6 +46,11 @@ class Aoe < Formula
   end
 
   def install
+    # Work around SIGKILL on arm64 linux runner from fat LTO
+    github_arm64_linux = OS.linux? && Hardware::CPU.arm? &&
+                         ENV["HOMEBREW_GITHUB_ACTIONS"].present? &&
+                         ENV["GITHUB_ACTIONS_HOMEBREW_SELF_HOSTED"].blank?
+    ENV["CARGO_PROFILE_RELEASE_LTO"] = "thin" if github_arm64_linux
     ENV["AWS_LC_SYS_USE_SYSTEM"] = "1" if OS.linux?
     ENV["LIBGIT2_NO_VENDOR"] = "1"
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"

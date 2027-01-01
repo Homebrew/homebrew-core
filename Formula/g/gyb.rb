@@ -3,8 +3,8 @@ class Gyb < Formula
 
   desc "CLI for backing up and restoring Gmail messages"
   homepage "https://github.com/GAM-team/got-your-back/"
-  url "https://github.com/GAM-team/got-your-back/archive/refs/tags/v2.2026.1230.0232.tar.gz"
-  sha256 "bbe3fb2f9e75c8ed83690aac543ed9457ce5d4ae8490d7920610e867213f8bb5"
+  url "https://github.com/GAM-team/got-your-back/archive/refs/tags/v2.2026.1231.1456.tar.gz"
+  sha256 "a856a2dad8f83487e968f7a11532cf675fc0e152ead9b946b9b6d0f247f11e25"
   license "Apache-2.0"
   head "https://github.com/GAM-team/got-your-back.git", branch: "main"
 
@@ -16,12 +16,12 @@ class Gyb < Formula
   end
 
   bottle do
-    manifest_sha256 "a7028e45cab3c094b4fb247aff5eae720ab1ae09be935980d89181b732ed21c5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "625d3a311810a0b43e1383576f4b6dfbcd5751ab39b0df62d797817be2a845c9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e20fcf73b1bf85743f09a023c1c68312b67ef4a182139f54b354aa3fee983d2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8044a62a2455fe38d8aa9b66ae983330300a8d6773f829a89acfcb6d7ba4c0b8"
-    sha256 cellar: :any,                 arm64_linux:       "4c49d610d5fc4150632d89913e284dca60b53a87ef09d1afe34c7ca7601c2a99"
-    sha256 cellar: :any,                 x86_64_linux:      "ee69f1cada58e64be03563811376fbbd6c0b5fc0f7bd8d2c11a8775d37ee26fe"
+    manifest_sha256 "53c8cb65c29a7efbc5907f45eb51973b43f94623851bbc149492ec466a5fe796"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2cd39f41520e89cffb58e7c82cc8c61f0e06f7c0bf55eff9f7b530d38bd0102"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4315a75015809f10d5941095d782c2a2a4bbae6d93e3ee6b8e5700dfde6c788e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e187ce8f63e79cc677f6996f500cc2f1c332ab8d7f7c7b64086d4176454d5dcf"
+    sha256 cellar: :any,                 arm64_linux:       "f9440d0331858ccb8e18e73e106c67f362e70d674df91e7e1fdf2f3532ba2e55"
+    sha256 cellar: :any,                 x86_64_linux:      "ed2d7aa38821086ba20ec8704f08d56efb5384f4b3c81f3b279f0bb782f4a68c"
   end
 
   depends_on "certifi" => :no_linkage
@@ -51,8 +51,8 @@ class Gyb < Formula
   end
 
   resource "google-auth" do
-    url "https://files.pythonhosted.org/packages/46/31/daba05bec1f2de2961d2e6d8450c403366f2db802c061e8bcff7abdf25a1/google_auth-2.63.5.tar.gz"
-    sha256 "bfe8f0e09f8e58e8e4c84cb05852a6ec7cfc41f843700b5ff79f3fd77e06914f"
+    url "https://files.pythonhosted.org/packages/26/2b/92aed12f9db3d91370db1d0b6245f13a98154a1606080fdf97c6cdca41dc/google_auth-2.63.7.tar.gz"
+    sha256 "98b2b03bdd951e643512e34d3da528c1a7af85d4d2fead61512c3f5a89a3b944"
   end
 
   resource "google-auth-httplib2" do
@@ -101,8 +101,8 @@ class Gyb < Formula
   end
 
   resource "modern-httplib2" do
-    url "https://files.pythonhosted.org/packages/0c/5c/5985f676950c536677db2c1b9c306aee936b5cced95ae07d240d8c584a28/modern_httplib2-1.32.1.post4.tar.gz"
-    sha256 "a9658f964985c9b704b1c90fe3237a4f8e6e63e2838b567e45e22e77e8bb7644"
+    url "https://files.pythonhosted.org/packages/57/75/d0091578f411ee1db1c4ea74f5f7d7a0789c39f3dc47182b3e0cc2bb207d/modern_httplib2-1.32.1.post5.tar.gz"
+    sha256 "8e27f0a27b8a6a97d6946e462cd0700d8784f97e76ad6315f14448b61add0b1d"
   end
 
   resource "opentelemetry-api" do

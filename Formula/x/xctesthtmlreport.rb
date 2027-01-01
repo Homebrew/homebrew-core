@@ -1,16 +1,16 @@
 class Xctesthtmlreport < Formula
   desc "Xcode-like HTML report for Unit and UI Tests"
   homepage "https://github.com/XCTestHTMLReport/XCTestHTMLReport"
-  url "https://github.com/XCTestHTMLReport/XCTestHTMLReport/archive/refs/tags/v4.0.1.tar.gz"
-  sha256 "24cabfdb34107f4fc0a0ea3829129fd297f126fde7697a079e2b95fc427cf25b"
+  url "https://github.com/XCTestHTMLReport/XCTestHTMLReport/archive/refs/tags/v4.1.0.tar.gz"
+  sha256 "b4ac181bb736656c440bfbef092f4809b709310b9e614740fd31067378009cd4"
   license "MIT"
   head "https://github.com/XCTestHTMLReport/XCTestHTMLReport.git", branch: "main"
 
   bottle do
-    manifest_sha256 "846849c27b1eea055c74937cd20075e4fa9ed0eabc7f6091e16a6dd8339d6203"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b3015180b049bcbe34c742fe3cca7efb4e4535daecbf314f6f30027d583d8ebb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3511e0946705b099d5a88b5d525ae661ddbd5febb6695bdcaae48e0f1af097f9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "207c0263c41462e99c73b3446f20ce5e62a0663f3d24be60aa281e5c039c98c3"
+    manifest_sha256 "f38adeb5d475e9f5f51e846997d5839cd9d1505207bd6ba79eb06586c59dcb9e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8550dd1bba8846bd89e19101ea20cf9aef309a047f3a950cd80820576fcedec"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "846a02844123f33120292eebd476a94385f08eed7d33e618c3cd278fd31b0ab3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "55e2ac027f11ab5db5b0bc3da9d22fb1c94cd6b1f67d247faa7cb160ab37db76"
   end
 
   depends_on :macos
