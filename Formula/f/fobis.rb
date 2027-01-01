@@ -8,8 +8,8 @@ class Fobis < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "f52a69a3e2ff2cdd41528039454ede36ff9326f1fd687c3bf01a2457c35b900f"
-    sha256 cellar: :any_skip_relocation, all: "7485916eed6500ab93aa68bc21fff1f434dda3679d872b1488fe4753006cbdd1"
+    manifest_sha256 "5f075a833c1a81511604f0ba769ea77706721679bdce09fced9056278a55ab47"
+    sha256 cellar: :any_skip_relocation, all: "2d37c2e1e0e8eb8f5c05649f8f6947f0b9077be31e9b8067f992ab08b1069373"
   end
 
   depends_on "gcc" # for gfortran
