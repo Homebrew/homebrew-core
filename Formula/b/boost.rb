@@ -16,12 +16,12 @@ class Boost < Formula
   end
 
   bottle do
-    manifest_sha256 "8965ccdacc54866374e7242f7046b360a11e081cea8c4d96fb7e8d61a9f4e408"
-    sha256               arm64_golden_gate: "007333f4d5d919653b401a0aed4da917ca9004da4b01f7ae5c1d9bfaaffb902f"
-    sha256               arm64_tahoe:       "4f6a8e1e42e5d7f53b0c1458e571d0368ad79fd88eba171b9944541a64156734"
-    sha256               arm64_sequoia:     "bc88ce997d845e2aac0a1cebc6c89447ae4c31489064f000744fa5c3683c48a6"
-    sha256 cellar: :any, arm64_linux:       "039557b2aebfd808349f902889e36fc34edc8b432b6c01898874145342d78db5"
-    sha256 cellar: :any, x86_64_linux:      "ea658fd6375ac6702e1295ceb1c6ba31a795389968a771a78577cd5c864396cb"
+    manifest_sha256 "156607f94f751cfd5bcbd6a4577a1f500967b94fbc8836b94636a9abd93361c5"
+    sha256               arm64_golden_gate: "4f58d0255f027ab805c2358873ef467f547456639c55f21b302aca0e6f552f8d"
+    sha256               arm64_tahoe:       "5ca9d5bccc9c2ad91053759bc713ead662fc2e4cc1a7fabde546a0bb21d61474"
+    sha256               arm64_sequoia:     "49145a721e03f6c6b2d6d14a3088931506f6f0384da5a6c47d58890b0e0b79d6"
+    sha256 cellar: :any, arm64_linux:       "3e12f46bad186aa8aab7406a3d7fff32dabce10f71f5b7c29d45be5fdae19638"
+    sha256 cellar: :any, x86_64_linux:      "fa4f6bf22b24d597abe79b95cba5e43ea09f06330ea5957bfd504775e1d964d3"
   end
 
   depends_on "icu4c@79"
