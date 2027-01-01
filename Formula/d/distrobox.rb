@@ -1,8 +1,8 @@
 class Distrobox < Formula
   desc "Use any Linux distribution inside your terminal"
   homepage "https://distrobox.it/"
-  url "https://github.com/89luca89/distrobox/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "8961851ab75f760dd64486f474d192758922ba6087bc3abf57b6cc7e356fd75a"
+  url "https://github.com/89luca89/distrobox/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "5ada51420b326985bc16f99a1f3c6bd887a03f20ba203d7cb12d9baca3b8dbff"
   license "GPL-3.0-only"
   head "https://github.com/89luca89/distrobox.git", branch: "main"
 
@@ -14,14 +14,6 @@ class Distrobox < Formula
 
   depends_on "go" => :build
   depends_on :linux
-
-  # Keep containers and desktop entries working after upgrades by not using the Cellar path.
-  patch do
-    url "https://github.com/89luca89/distrobox/commit/57c304de50a94638971c0474eb80581cd077823d.patch?full_index=1"
-    sha256 "5f2ff3d7f772fd49b869d4982279d2c8a2f9e5f9a13ede3f769fae0fc66b284f"
-    type :unofficial
-    resolves "https://github.com/89luca89/distrobox/pull/2305"
-  end
 
   deny_network_access!
 
