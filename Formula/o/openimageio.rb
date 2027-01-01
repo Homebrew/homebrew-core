@@ -14,12 +14,12 @@ class Openimageio < Formula
   end
 
   bottle do
-    manifest_sha256 "bef504fe651b722a5eafa81de4c7fcc6557a2d44797ca40cb0b67c5c8eb51e9c"
-    sha256 cellar: :any, arm64_golden_gate: "2dda99e3e0ed9a5830e5d7deff57cadad5cf2c7d6d85aa0a7172df00ca995cd5"
-    sha256 cellar: :any, arm64_tahoe:       "47532d60bdfdd913d7d58cc2d095efba50966da16bdb91b55756ea99acfa1623"
-    sha256 cellar: :any, arm64_sequoia:     "be5b75f3a463949a1ab091d6d63d12d4758fdde25a206dfec6d1dc716597c174"
-    sha256 cellar: :any, arm64_linux:       "0e9a3108b58b1a41f06ba9025b82d3e0ee13bd4bfb3fa219c2b1d57de77248ae"
-    sha256 cellar: :any, x86_64_linux:      "7c7b969786b99f0a503676d97795eab5c09a04e79623be4cf5e994309b3f518a"
+    manifest_sha256 "6b3b40c327c2f2d351bba642d97c98a58a1cf3ae0a60eb88cd62b0e9966e0139"
+    sha256 cellar: :any, arm64_golden_gate: "998a8f1eb911a03be315dbd4a46210c73c4a1ba8e06cd1972942ef9713a904ea"
+    sha256 cellar: :any, arm64_tahoe:       "79dd845f7f82adea14914c29840fe7049a61f6f54e5c3814a276c543c9cc7be9"
+    sha256 cellar: :any, arm64_sequoia:     "7e507f7d3346ca09bc58967a8951e1d3d583f9150cb2240c950eaed16cc36c20"
+    sha256 cellar: :any, arm64_linux:       "34ffe74d2fac4e27e72b195792b8ca17035e391e710716c6866a0717d8eb04b2"
+    sha256 cellar: :any, x86_64_linux:      "80d1fe9fbd27fd63f00a18f90596c12d25aa22304058c389d61ccccfea2111df"
   end
 
   depends_on "cmake" => :build
