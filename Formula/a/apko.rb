@@ -1,8 +1,8 @@
 class Apko < Formula
   desc "Build OCI images from APK packages directly without Dockerfile"
   homepage "https://github.com/chainguard-dev/apko"
-  url "https://github.com/chainguard-dev/apko/archive/refs/tags/v1.5.32.tar.gz"
-  sha256 "d61a17fd61d689a3396aed992065890ecacdd6f93db04326be0aba8fd11b3805"
+  url "https://github.com/chainguard-dev/apko/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "9f0e1f6355973842282b79bca4dbf8824e069ff974c9c4ce4439664a66e3fa07"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/apko.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Apko < Formula
   end
 
   bottle do
-    manifest_sha256 "0f680c402054ed523768d67b40973574740625f57099c41d0e0f9d7244ad23ee"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f69f470817c465be822f9f1799434ec5c5c95d5e7aa0816272bc0439b9a49f25"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb9620324f2670a722cd12ff3d9e2fd5719d5400efca06138f403329c904d53b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d7fc319fb2b123104d25bf914ab0fde674e462bd1ab026937f27d72006a49ab9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0edcd1a9de4191a2e9d04fc4a50162e8ae9958df9863793c9fb9910ea18191c9"
-    sha256 cellar: :any,                 x86_64_linux:      "26300e9c5ecd444b8a513abde0ce6766d88a26c70a8f50fb33ed7178d89a5a56"
+    manifest_sha256 "e0ee89e2d23d8fa058ec8e03c9a7590004d10cb10997764ffffe0b15dc524d0f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f5e13032ffec3ab3c256e183dcfae9bf2ee30305e27dc2dbbfb1e135df8b8350"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74860f7c8252d3ff1e7c5a2c6195c781639468fe395b67977e81e2e4745fd764"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "725693ca45189fc3222c19d9b0be498af6f6a6506378ff2b555e9604c1b11a6b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "663527e8d20565e8f6c273da7a71024b84283fed20ffd1a77fe2e1257ff5ea51"
+    sha256 cellar: :any,                 x86_64_linux:      "7ad21d2ba670a1fe61304836619e0ccae61a269bcdcd3ad58d02d69981535a55"
   end
 
   depends_on "go" => :build
