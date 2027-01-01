@@ -1,8 +1,8 @@
 class Advancecomp < Formula
   desc "Recompression utilities for .PNG, .MNG, .ZIP, and .GZ files"
   homepage "https://www.advancemame.it/comp-readme.html"
-  url "https://github.com/amadvance/advancecomp/releases/download/v2.6/advancecomp-2.6.tar.gz"
-  sha256 "b07d77735540409771cbe1b6df165b5151c11bb9c3d8f01290be0ec88ec3498f"
+  url "https://github.com/amadvance/advancecomp/releases/download/v3.0/advancecomp-3.0.tar.gz"
+  sha256 "b06c27c39ab1c0fc76cee9bea68eaf125d904a20acafcd47dd0be837ea43f89c"
   license "GPL-3.0-only"
 
   bottle do
