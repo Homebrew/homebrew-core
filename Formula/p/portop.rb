@@ -1,8 +1,8 @@
 class Portop < Formula
   desc "Terminal UI showing which processes are using TCP and UDP ports"
   homepage "https://github.com/padovanl/portop"
-  url "https://github.com/padovanl/portop/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "8f4704988d3c3a5e7febfebe898b49ba81a6604c1fafbff060e761789bc9dae5"
+  url "https://github.com/padovanl/portop/archive/refs/tags/v0.4.2.tar.gz"
+  sha256 "a31e58d0bf0368f2aa27c144de8d19a4b94add6818bc95546c8a2e78f34ca02c"
   license "MIT"
   head "https://github.com/padovanl/portop.git", branch: "main"
 
