@@ -7,12 +7,12 @@ class Flex < Formula
   compatibility_version 2
 
   bottle do
-    manifest_sha256 "274f9958c51fa1d8ceaffd018260cec75fc5eeffc6f08886412e3d7568e5ffc6"
-    sha256 cellar: :any, arm64_golden_gate: "91d4eecb39fe65e098aa30c24433eaba0c24596fa74dd0de52f4bdd76bab0323"
-    sha256 cellar: :any, arm64_tahoe:       "322b10600ab1bdf074ac923d40b6f1940f8d64848b2252511bee53cbad405119"
-    sha256 cellar: :any, arm64_sequoia:     "e9fadfbc3b777151a9040a9ead412399098fc921455142addf347844df317304"
-    sha256               arm64_linux:       "73b363d2a228892dbf881518c6f2939cbf75b5d48506371bf46bf7cf714f2477"
-    sha256               x86_64_linux:      "3cd2287da4d12e056164275d1c707dd39a9431aca1ecd43a9f108d478ff7c4f3"
+    manifest_sha256 "b7db38ea4822804708e876eafbcb836788936ed7e132283e42c02ad9764816c8"
+    sha256 cellar: :any, arm64_golden_gate: "bd7ef358b8d2bc39138580516b18f0f2077845dc716824fd8d3abae09d8cebce"
+    sha256 cellar: :any, arm64_tahoe:       "2c0a21dd4b4500e8b146d8b26ac91ba4d22d531b2ab8538874200cebe4750fcc"
+    sha256 cellar: :any, arm64_sequoia:     "45a4e5e8e16a77db884dd652c477d7532b57331080f2a34322bfc16847937f5b"
+    sha256               arm64_linux:       "dd6cab4f16d20a3103fb8cb52ab16c5652980d2e931c561e6cf336a7f8ce472f"
+    sha256               x86_64_linux:      "b48a60bb3bf8fd307157fb529254e0aebb9d1f94c194b4488a44ac4b21c43f56"
   end
 
   head do
