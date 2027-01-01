@@ -1,13 +1,13 @@
 class JsBeautify < Formula
   desc "JavaScript, CSS and HTML unobfuscator and beautifier"
   homepage "https://beautifier.io"
-  url "https://registry.npmjs.org/js-beautify/-/js-beautify-2.0.3.tgz"
-  sha256 "f687b307188ea030cf65f49cc56b036dd6344eb6fd9592907453d3f1a083ca6b"
+  url "https://registry.npmjs.org/js-beautify/-/js-beautify-2.1.0.tgz"
+  sha256 "e706f0efbdc4eb72e029ced72825151a552627ea4b7e8886ca1723bfd3643905"
   license "MIT"
 
   bottle do
-    manifest_sha256 "7f1048e656f33e75cb237625e4b05342b6701193d750efdeff8f010c1ab2fe2c"
-    sha256 cellar: :any_skip_relocation, all: "8adba2fdcfb98d4216b4d052f5dc6a76e86a0ef64f4cf685a09f10bb577a26e9"
+    manifest_sha256 "39575bf0aca7a6cbfe49dccb2a5568b837b059052c553847640c4dc841c73ab2"
+    sha256 cellar: :any_skip_relocation, all: "02a66b67bb41a1406b519068bc1f9d47beb4f9efcb69990f0174e71c36d267d5"
   end
 
   depends_on "node"
