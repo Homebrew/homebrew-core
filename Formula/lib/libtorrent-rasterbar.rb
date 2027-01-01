@@ -14,12 +14,12 @@ class LibtorrentRasterbar < Formula
   end
 
   bottle do
-    manifest_sha256 "9b75e7667666c9141621efbf98423df919686043a43efaf16b5885f41ca1210c"
-    sha256 cellar: :any, arm64_golden_gate: "b8c5d2a81f2282d0286623d97d5840225fb33f9f22a6f72b51695577dce03d1b"
-    sha256 cellar: :any, arm64_tahoe:       "c2250c992f63e20bb6464dfa4e6f001c982d4fa264bd57c0da3b0a616b9b644e"
-    sha256 cellar: :any, arm64_sequoia:     "dbe631a93891dfa71f2aef3bbd4b9f017834993d0107e398c7bf7447c59a3978"
-    sha256 cellar: :any, arm64_linux:       "89ce8c76a6b70d777cb820f13908ef0b2577242c4d50e63e69594b477cf47bc1"
-    sha256 cellar: :any, x86_64_linux:      "5d851afb01d68b912484172ceb5d677db5f981dd02813526a6e244129d49a9ac"
+    manifest_sha256 "17c878c774b65e63c83478d5cbd0f095683578045c4e621b6458ea2c115b9740"
+    sha256 cellar: :any, arm64_golden_gate: "e32cd418933a0e6d7516950e9924102a8ab7fcee08459e3bfbb74f41f1d928bd"
+    sha256 cellar: :any, arm64_tahoe:       "cfed1ae28986e2cb8ea6fe01e3f78731fc48a48ac59460a0f663c2a5107cfaac"
+    sha256 cellar: :any, arm64_sequoia:     "64359c1567d0c596398a375a3377cd05fb003a6c5a41c10d93ef58e02e557873"
+    sha256 cellar: :any, arm64_linux:       "49b68d20b0c9422c9d6fdc61f77dc98883aa82b93d1a564a7ee3de3ebcd16058"
+    sha256 cellar: :any, x86_64_linux:      "934fd1bb78d8fb8c6e31ff3d8c9f15e19f47dd85e27e2113d3cddd1fc67dba6e"
   end
 
   depends_on "cmake" => :build
