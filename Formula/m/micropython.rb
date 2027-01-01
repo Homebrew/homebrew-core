@@ -1,8 +1,8 @@
 class Micropython < Formula
   desc "Python implementation for microcontrollers and constrained systems"
   homepage "https://www.micropython.org/"
-  url "https://github.com/micropython/micropython/releases/download/v1.29.0/micropython-1.29.0.tar.xz"
-  sha256 "d925a7c664e79a2bdf3dfcb285ba5e2237041cc35a0bd4ee573b6c5711efeca0"
+  url "https://github.com/micropython/micropython/releases/download/v1.30.0/micropython-1.30.0.tar.xz"
+  sha256 "5f84c305971effb112b0588818d3d99bcbbce3f20179ba85f481e50672ae8ff4"
   license "MIT"
 
   bottle do
