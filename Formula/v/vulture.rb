@@ -9,9 +9,8 @@ class Vulture < Formula
   head "https://github.com/jendrikseipp/vulture.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "04b6c3a4d5f1242bf6de63bb8d4aa2194030585cadc63dd7e6907ac6de1772dc"
-    sha256 cellar: :any_skip_relocation, all: "10233601603d20d892777d91a98452adfe1490f02c89464af1edeb3354f749a7"
+    manifest_sha256 "2c5581e2be261db24e93732f3585a36ff6b2ecf57721b0fb9e8c87e09bf5d9ea"
+    sha256 cellar: :any_skip_relocation, all: "daccc5d16e94c2d86223c5a379db26989dbc48ac68d63e6dde65eb4214a15cc0"
   end
 
   depends_on "python-setuptools" => :build
