@@ -9,12 +9,12 @@ class Buku < Formula
   head "https://github.com/jarun/buku.git", branch: "master"
 
   bottle do
-    manifest_sha256 "69e8e7cce28b2877a175594c201594c32103ca46c2f5bbd8525e218840f81991"
-    sha256 cellar: :any, arm64_golden_gate: "9222efd0015ac3b4328f27cfa5ea67fb893de249cbc1d2313dea64b2a002591a"
-    sha256 cellar: :any, arm64_tahoe:       "4bd16839a2a544e81bb730bcc72c0742ec7eaa645d3b9f5968f52a45b8b17508"
-    sha256 cellar: :any, arm64_sequoia:     "3d48780bd81ffa0d72aae2db3c3c0515e01dd6ee923af2081a31c72ace297c5a"
-    sha256 cellar: :any, arm64_linux:       "187c3c9f39e3ded17f1a0a1c0982c9381b07a3b7bb5f15ff3c1e686921ee1cf1"
-    sha256 cellar: :any, x86_64_linux:      "d5b0ea0b7449c17083f83bf03ebc5d9185a8dbc5fe79ce013f0416030a759a44"
+    manifest_sha256 "3564b66b41c69561605240731cb2a797beb0cff6bbfd1e03e9ea1318b988ac9f"
+    sha256 cellar: :any, arm64_golden_gate: "e37133af9ad03895fd3ad5c4f4793b62ba5118acb5e4c32c3a0d7f4722c3d042"
+    sha256 cellar: :any, arm64_tahoe:       "66e318c3ae11f8cb186611fff6eb9b1182690bd4e3f843552bd91dbeeadc85c0"
+    sha256 cellar: :any, arm64_sequoia:     "d2e6126cd19693d40a6956f1a32738f69fc2d6bb7d820ae8fe199270d8923fc8"
+    sha256 cellar: :any, arm64_linux:       "1b2c396ab7c94c638554c9e383dae5b49dd9c4d49fe28410ceb97c02bd08a8b7"
+    sha256 cellar: :any, x86_64_linux:      "5c2aa50b86cac50c87a01d1556faebc212d02e8216d934dfa789958cddd0c9c4"
   end
 
   depends_on "certifi" => :no_linkage
