@@ -1,18 +1,18 @@
 class Mcat < Formula
   desc "Terminal image, video, directory, and Markdown viewer"
   homepage "https://github.com/Skardyy/mcat"
-  url "https://github.com/Skardyy/mcat/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "8a891bf49cbbfb5b1476d633841bbe2821936d8165591bd7d2d612b5122e90ae"
+  url "https://github.com/Skardyy/mcat/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "6e8f859205cdb4aab962f9514a438a63b23c2f2ac6aa141cdb10a7e6bf95900c"
   license "MIT"
   head "https://github.com/Skardyy/mcat.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1f3446a0282965ea74005b968bd83d7487a4fea35b113e5564c03cc0ecc2c8b9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be628a47faf9840647e6d14227077e8721779d393c6113b23651ce53b4a52a38"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e37c24d21d1dbc89e0528239fe545098c7ad6ecc101eafc8ff3d239c43c7062e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c08537bf20e5366c24dcc01e52d128af00ed8901f4ee9aee9d0b1622e32608c3"
-    sha256 cellar: :any,                 arm64_linux:       "6218bb8ee5f78ff1cf51cf8d9eb34a48891197ab877bf33e12121567f24f985c"
-    sha256 cellar: :any,                 x86_64_linux:      "3d069d38e60848d55b8712a200100a1fcda07793f1e84934ca3dca4e481b1adb"
+    manifest_sha256 "4c86fa550f2d230c6499dd2183bd711904a70329eb811fc52ab77cc46d5c0616"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "57577022b6b371175c1d7efa61c93c13d03dca2dc33293e9547de8df393efcb6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c5f6e43b2c6379043757bae125aec8ce78f6ab581a1e99c429973a3fa1d8d5f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "20063cea8896ea2597fb2c50d5555a8a2e1bf84f858920f579ef227863842b62"
+    sha256 cellar: :any,                 arm64_linux:       "a2bc892dec5bca168a699b0c23ad2cb266e5ac475dd9e871500c6d20ee390fbe"
+    sha256 cellar: :any,                 x86_64_linux:      "6a077334dedfb87e8a57aac74e554a540473224e6ec5da4eed0aadde244b31fa"
   end
 
   depends_on "rust" => :build
