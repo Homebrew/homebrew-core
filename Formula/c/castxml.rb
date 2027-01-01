@@ -1,8 +1,8 @@
 class Castxml < Formula
   desc "C-family Abstract Syntax Tree XML Output"
   homepage "https://github.com/CastXML/CastXML"
-  url "https://github.com/CastXML/CastXML/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "fbc9ed3e77563ca2e2980526dab0bd846406d0fbd533cfe8c024fe668f2d3cb2"
+  url "https://github.com/CastXML/CastXML/archive/refs/tags/v0.9.2.tar.gz"
+  sha256 "0519eca3c73c2abf174e967d27811f1a19e8cac535edf628617860b84020be13"
   license "Apache-2.0"
   head "https://github.com/CastXML/castxml.git", branch: "master"
 
