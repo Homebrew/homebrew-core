@@ -3,8 +3,8 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/06/18/31ea0833b4646b87c0d8baea2a9891f86b9ed1af7971aaf43274ce39f7c7/pipenv-2026.20.3.tar.gz"
-  sha256 "54295d942ff9af6911f2868bf890dd8770818eb77c9d8843b4cf35311b6299d1"
+  url "https://files.pythonhosted.org/packages/cf/8b/1e76b979508fae4213ad16ecd73cfef797e33628e4677aeee3717ce35a2e/pipenv-2027.0.0.tar.gz"
+  sha256 "a0186bd8f16806a8cdb716c9eb9619377807ab1b687609434773173da0bc49c0"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
@@ -107,9 +107,9 @@ class Pipenv < Formula
     system bin/"pipenv", "--python", python3
     system bin/"pipenv", "install", "requests"
     system bin/"pipenv", "install", "boto3"
-    assert_path_exists testpath/"Pipfile"
-    assert_path_exists testpath/"Pipfile.lock"
-    assert_match "requests", (testpath/"Pipfile").read
-    assert_match "boto3", (testpath/"Pipfile").read
+    assert_path_exists testpath/"pyproject.toml"
+    assert_path_exists testpath/"pylock.toml"
+    assert_match "requests", (testpath/"pyproject.toml").read
+    assert_match "boto3", (testpath/"pyproject.toml").read
   end
 end
