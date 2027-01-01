@@ -1,8 +1,8 @@
 class Confuse < Formula
   desc "Configuration file parser library written in C"
   homepage "https://www.nongnu.org/confuse/manual/"
-  url "https://github.com/libconfuse/libconfuse/releases/download/v3.4/confuse-3.4.tar.xz"
-  sha256 "36bfa3928f9c323914c7c8317e8722cb22f41db69d7c9d4c24b4689fa955445d"
+  url "https://github.com/libconfuse/libconfuse/releases/download/v3.5/confuse-3.5.tar.xz"
+  sha256 "ff77758ff92298295b4db155d495d832735f53ac7bd2aecb7f0765829a579cce"
   license "ISC"
   compatibility_version 1
 
