@@ -1,0 +1,34 @@
+{
+  "name": "wgo",
+  "desc": "Watch arbitrary files and respond with arbitrary commands",
+  "homepage": "https://github.com/bokwoon95/wgo",
+  "url": "https://github.com/bokwoon95/wgo/archive/refs/tags/v0.7.2.tar.gz",
+  "version": "0.7.2",
+  "sha256": "71fe38b652f2a9f89f8ba18dbdd5381b35b8f5d3f7dd7eb5c382908a69ff6f93",
+  "license": "MIT",
+
+  "bottle": {
+    "rebuild": 0,
+    "root_url": "https://ghcr.io/v2/homebrew/core",
+    "manifest_sha256": "359af0454e5113adc6252204de47f7fd3314e8476eca5b467d84fc11f1f10c79",
+    "files": {
+      "arm64_golden_gate": { "cellar": "any_skip_relocation", "sha256": "7a93f927cfd13cfdaa471ef6989099940680c8c58d1a01d7358811db79f1be9c" },
+      "arm64_tahoe": { "cellar": "any_skip_relocation", "sha256": "7a93f927cfd13cfdaa471ef6989099940680c8c58d1a01d7358811db79f1be9c" },
+      "arm64_sequoia": { "cellar": "any_skip_relocation", "sha256": "7a93f927cfd13cfdaa471ef6989099940680c8c58d1a01d7358811db79f1be9c" },
+      "arm64_linux": { "cellar": "any_skip_relocation", "sha256": "f3399976abf61c70d48bee31aa034c64c2b9087943f6e67e94b0f78d116c7d56" },
+      "x86_64_linux": { "cellar": "any_skip_relocation", "sha256": "daa8ca5f9db9c64005b810862bf7c1327959261febf7068a80409d3517938dfd" },
+    },
+  },
+
+  "depends_on": { "go": "build" },
+
+  "install": ["go build"],
+
+  "test": [
+    {
+      "run": "bin/wgo",
+      "args": ["-exit", "echo", "testing"],
+      "output": "testing",
+    },
+  ],
+}
