@@ -1,8 +1,8 @@
 class Seqtk < Formula
   desc "Toolkit for processing sequences in FASTA/Q formats"
   homepage "https://github.com/lh3/seqtk"
-  url "https://github.com/lh3/seqtk/archive/refs/tags/v1.5.tar.gz"
-  sha256 "384aa1e3cecf4f70403839d586cbb29d469b7c6f773a64bc5af48a6e4b8220a6"
+  url "https://github.com/lh3/seqtk/archive/refs/tags/v1.6.tar.gz"
+  sha256 "f6283dfa0ede6deb2709c211e9e1f46ac2617e01f6bb85417896044a363184ba"
   license "MIT"
 
   bottle do
