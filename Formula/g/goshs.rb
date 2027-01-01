@@ -1,8 +1,8 @@
 class Goshs < Formula
   desc "Simple, yet feature-rich web server written in Go"
   homepage "https://goshs.de"
-  url "https://github.com/goshs-labs/goshs/archive/refs/tags/v2.1.9.tar.gz"
-  sha256 "081b47c3f5dbe8bc06633e3ad2ea3d9faef7b89cb9abbce0c6cf060b0de58e20"
+  url "https://github.com/goshs-labs/goshs/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "9c12722584c5f0189d48e4230566ccc861af882bb0a28885e93380a432530e6d"
   license "MIT"
   head "https://github.com/goshs-labs/goshs.git", branch: "main"
 
