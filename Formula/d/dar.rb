@@ -1,8 +1,8 @@
 class Dar < Formula
   desc "Backup directory tree and files"
   homepage "http://dar.linux.free.fr/doc/index.html"
-  url "https://downloads.sourceforge.net/project/dar/dar/2.8.6/dar-2.8.6.tar.gz"
-  sha256 "d56caeb6c86f751cb454d8fef45f3daecc508f208290d9f51e8c75bba5dc46c5"
+  url "https://downloads.sourceforge.net/project/dar/dar/2.8.7/dar-2.8.7.tar.gz"
+  sha256 "acac1e9eb6b316464fe005b97f00e1aa3a62602223d27ac300e2647402706404"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,14 +11,12 @@ class Dar < Formula
   end
 
   bottle do
-    manifest_sha256 "a622952e3f13f9815a51d76cbc54d8d349b655475abed9813eea7c7741127efa"
-    sha256 arm64_golden_gate: "97ee70f02b438b66c7e7eaba54063d449f1c325cb09f9452187b5f6a499ca0e9"
-    sha256 arm64_tahoe:       "dbda0b52b4e634a5c7ab4c7d03c816d19d89b46b994089a498c6342e2d326ef2"
-    sha256 arm64_sequoia:     "dee1f6da3622811ddbeaf46fcd0e327b3f58676579549c85145ab65d91222bd1"
-    sha256 arm64_sonoma:      "4d4ea89405b9eec241449fcd77cd350cda7002cbf3b11a7ac94f9ea495888a10"
-    sha256 sonoma:            "a0e0b327460a4ee0e164e9ee9f37d8fb695cd9fc4705636385a11a388dd7d225"
-    sha256 arm64_linux:       "ff4b96492d26596fd722dc7e66018e48d1b74e4b98956540a25469747d0c0a14"
-    sha256 x86_64_linux:      "901c5795260fa37b2b9304baa8d0962f196635f142767694dc34d34d02f17b5a"
+    manifest_sha256 "07a6950e68ad1f5a395d3ab95f024f10d58848d8c8a410de3beac3c436c01819"
+    sha256 arm64_golden_gate: "0f454460c86761c23a3151bbc19264c4d7a70e24404c3adb835a0e5a17f6b775"
+    sha256 arm64_tahoe:       "e81661dd80c4cf7d4f9e36e639d7324bb23f0447c1291c47262acd89a371993b"
+    sha256 arm64_sequoia:     "8a75995d1757208e5580184e64acc92f11b2e9f7570f53515085921747cfdebd"
+    sha256 arm64_linux:       "6baa3debeb87f3f5b288c9099813d769edf075208ea6e84be57ddbc4a52b81f0"
+    sha256 x86_64_linux:      "280ba40d99e6e1cb4b093fd9a6f86da61d9cc732bfe52491569e190fb0b1fd5c"
   end
 
   depends_on "argon2"
