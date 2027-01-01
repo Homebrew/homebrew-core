@@ -1,18 +1,18 @@
 class Dyff < Formula
   desc "Diff tool for YAML files, and sometimes JSON"
   homepage "https://github.com/homeport/dyff"
-  url "https://github.com/homeport/dyff/archive/refs/tags/v1.13.1.tar.gz"
-  sha256 "3ed6ae6dc2ce446d4d639e48d21598bd9ac6caf8570fea264e68433506f5431c"
+  url "https://github.com/homeport/dyff/archive/refs/tags/v1.14.0.tar.gz"
+  sha256 "0ce25c8c64bd7b94191cd5c91185f2c2401b85d1a887999958f1fe639edfd78a"
   license "MIT"
   head "https://github.com/homeport/dyff.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4a456caca81c580e02e543504c0000d050f4b2a253fb9c4222838bf24c95c1c0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fff1665e4059719e604bb6255a357c14cc1f7eac315df93a647fa968c217881b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fff1665e4059719e604bb6255a357c14cc1f7eac315df93a647fa968c217881b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fff1665e4059719e604bb6255a357c14cc1f7eac315df93a647fa968c217881b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ead3dc7d05a054fb96ed4f3378b70bd8c2a59e2e9a689fe08c8e755d60447202"
-    sha256 cellar: :any,                 x86_64_linux:      "325838f0415fb9bbabc57e34e9623f6537357b24c052ff6c325fdcae19f75bd0"
+    manifest_sha256 "cb1fe0aa9820ecb7494f3399b8ffed64b6473badc7de88937a09700eadacc464"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9a4cb140717ee60fea1a3a2dabc3e2a2d78e5ed18125a6d297c5418fabfc32d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9a4cb140717ee60fea1a3a2dabc3e2a2d78e5ed18125a6d297c5418fabfc32d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c9a4cb140717ee60fea1a3a2dabc3e2a2d78e5ed18125a6d297c5418fabfc32d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1933d5894253384975c5d4d72f8aa4a84b8e25afd98751cceb0b231fd924c9ef"
+    sha256 cellar: :any,                 x86_64_linux:      "802cc9662b024dd571e08556e2c44744897fce4d2b01569111607bdc1985d063"
   end
 
   depends_on "go" => :build
