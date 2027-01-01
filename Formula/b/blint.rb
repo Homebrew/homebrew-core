@@ -9,12 +9,12 @@ class Blint < Formula
   head "https://github.com/owasp-dep-scan/blint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c7b8a2c8c8c3848354423f13d0028114dada61b65ba9bdf0b4739fe6e2ce0458"
-    sha256 cellar: :any, arm64_golden_gate: "62a54141005bfbf264d8134058894de86d48ef75704d21e745688c45b6f98248"
-    sha256 cellar: :any, arm64_tahoe:       "d533c41895e1cc89aa2eba1b76f1342d8a5343b6121df0002b2fb1509b0faf20"
-    sha256 cellar: :any, arm64_sequoia:     "703d8b4b622f210968a8507fe5893612b4f22d7e71d4274d558282670632ac6e"
-    sha256 cellar: :any, arm64_linux:       "0c3b96eabd3cbe1ec0e9c0299b6523ca610ffd9d66bb691953729ae051c8b0ce"
-    sha256 cellar: :any, x86_64_linux:      "2cd0c0d8a4eeb86fda4a206ac6f40918dd6b06ad534cb8bbdafc587214f8ecf5"
+    manifest_sha256 "5099c0e39513485ba13b49d47fb8045afa4d0311637d2d71b4115c5ad1636775"
+    sha256 cellar: :any, arm64_golden_gate: "878324e7a52adbaccc630a2902402bd286bd1dd362039abd796accac42673c71"
+    sha256 cellar: :any, arm64_tahoe:       "7d2553efdf0f59d6f36b38b3393bf1d4eed7b532bdcad35ad685923ef0e18a0d"
+    sha256 cellar: :any, arm64_sequoia:     "ca56f95118de3071694d6af0159d9008b7e129115cad0651d3552ccdbdf3624e"
+    sha256 cellar: :any, arm64_linux:       "047ef452536c856bf480b3572ae54dee794b66abaa93772aec45d11722e529bd"
+    sha256 cellar: :any, x86_64_linux:      "58f01923f16cfe130fa2817af31cd5836908af7c84cc502a48c6e91d976a5efe"
   end
 
   depends_on "cmake" => :build # for lief
