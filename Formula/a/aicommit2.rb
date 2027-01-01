@@ -1,13 +1,13 @@
 class Aicommit2 < Formula
   desc "Reactive CLI that generates commit messages for Git and Jujutsu with AI"
   homepage "https://github.com/tak-bro/aicommit2"
-  url "https://registry.npmjs.org/aicommit2/-/aicommit2-2.17.3.tgz"
-  sha256 "db64ef5112310aa42d0456ff8d010c713d3ca4142f8da83f04ad1d320a3d6ede"
+  url "https://registry.npmjs.org/aicommit2/-/aicommit2-2.17.4.tgz"
+  sha256 "6a9060a75f2b4492f9d8a65e9ab08148368a3875b41106410eb829f3e6435844"
   license "MIT"
 
   bottle do
-    manifest_sha256 "4b195875c06c8d99449bc98c04f5a65c5f4904501aa7235b56fedab7b490ff24"
-    sha256 cellar: :any_skip_relocation, all: "a6087a9ebe516cfb022b4b6b28d8c1d5d9a1ba823cd2e3c07f32032d175c9079"
+    manifest_sha256 "cf28a721420b0b7aedd952452a726d657e5a47f0a523c382a9656180c292bd30"
+    sha256 cellar: :any_skip_relocation, all: "7862c93df0daa8a745fdabbb60d2f580a37b4eeaa128656d27046f8fd06f9716"
   end
 
   depends_on "node"
