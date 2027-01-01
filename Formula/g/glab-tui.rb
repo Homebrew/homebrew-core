@@ -1,8 +1,8 @@
 class GlabTui < Formula
   desc "Terminal user interface for GitLab and GitHub"
   homepage "https://github.com/rcieri/glab-tui"
-  url "https://github.com/rcieri/glab-tui/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "f4b8825f78920a676004fbd91680a9d8985cba121c25cd9063ecea372234bcdf"
+  url "https://github.com/rcieri/glab-tui/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "05cbee1c813add5b59425e2d3c927bfc29153f961b43b1739cc7550d11e3f593"
   license "MIT"
   head "https://github.com/rcieri/glab-tui.git", branch: "main"
 
