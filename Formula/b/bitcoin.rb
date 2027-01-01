@@ -1,14 +1,13 @@
 class Bitcoin < Formula
   desc "Decentralized, peer to peer payment network"
   homepage "https://bitcoincore.org/"
-  url "https://bitcoincore.org/bin/bitcoin-core-32.1/bitcoin-32.1.tar.gz"
-  sha256 "a5f2f61e32cf7f790641c9ec306a3c88ca7b5a556946956b1f35ffd7e27813f9"
+  url "https://bitcoincore.org/bin/bitcoin-core-32.2/bitcoin-32.2.tar.gz"
+  sha256 "690b67bddadc5e86f12b375b23524f55d33608d39278d0d0e5391af59d19bc6b"
   license all_of: [
     "MIT",
     "BSD-3-Clause", # src/crc32c, src/leveldb
     "BSL-1.0", # src/tinyformat.h
   ]
-  revision 2
   compatibility_version 1
   head "https://github.com/bitcoin/bitcoin.git", branch: "master"
 
