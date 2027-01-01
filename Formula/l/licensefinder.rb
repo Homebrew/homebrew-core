@@ -1,10 +1,9 @@
 class Licensefinder < Formula
   desc "Find licenses for your project's dependencies"
   homepage "https://github.com/sparklemotion/license_finder"
-  url "https://rubygems.org/downloads/license_finder-7.2.3.gem"
-  sha256 "93e56f5cc1e2fbb2eb6da8d70415f706b580854ecf065a0f46f7f88b71de7c93"
+  url "https://rubygems.org/downloads/license_finder-8.0.0.gem"
+  sha256 "02f2872dba8bd14bb36790fb9464335e99585864daa95a1cb92658d412b43c29"
   license "MIT"
-  revision 1
 
   bottle do
     manifest_sha256 "f89520ecdd6e5965b7fbc8d06d65abe8f3c6a9116e756dcea6c09ba003b393b6"
