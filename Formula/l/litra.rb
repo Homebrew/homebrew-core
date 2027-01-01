@@ -1,18 +1,18 @@
 class Litra < Formula
   desc "Control Logitech Litra lights from the command-line"
   homepage "https://github.com/timrogers/litra-rs"
-  url "https://github.com/timrogers/litra-rs/archive/refs/tags/v3.4.0.tar.gz"
-  sha256 "e38b4e012ca3de7a4c67fa4a6c84c9d83b5a9b7b9a32793ac7711794c5da6bbc"
+  url "https://github.com/timrogers/litra-rs/archive/refs/tags/v3.4.1.tar.gz"
+  sha256 "5cd85d73b42d6304f3697396257051964d63ce460751dd731b98f942363907b8"
   license "MIT"
   head "https://github.com/timrogers/litra-rs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "be6f1e121e2896f4f5280337933a3743e04e34238858c7080a678d99e93f3aef"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d9ce65afd94fda7a9d5c1cb84118aa0d1296c2e13ea1079053a828748b27fb4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e609f94f196dcbec7383582f376d26bb90f43936335508fab5ac271d4cf49065"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04fe4301899409cc4c7ad20391c317c1f2bac534f4b2bff44a53e24e744e5324"
-    sha256 cellar: :any,                 arm64_linux:       "d1d77c9fb197a7037c950a7894df8f389c7c85cfe1bdbd08c763ba22a41f67fe"
-    sha256 cellar: :any,                 x86_64_linux:      "53e4a76687fad23b7d6101ec098494f2b277522c13a851478fffedbedbeffdb7"
+    manifest_sha256 "082002f2b27db067cb26477ae975774bfe302cc2edd6e1afcfc48700523266fb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0fd95052c71083983a27e9e9ba5a983535eac1126deab6754d88eb6fb6cc5051"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "554c66d40fe8379fedcf19a246a03bf71fb371e0700d960047c9c2b381295e60"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71fa7b42fa2494ab3867100883304790cf132a4bf4a85fdb45d01f19f8dae992"
+    sha256 cellar: :any,                 arm64_linux:       "1ef3087e7ea89cfe0aa1dbc3c8334282520d6d1aee337bb03a557f27bc5235bb"
+    sha256 cellar: :any,                 x86_64_linux:      "25d7b9e0e60f1d8770b6edf6fd608ccaebfc5d3a2bb1e2251e64263b021f880f"
   end
 
   depends_on "pkgconf" => :build
