@@ -1,8 +1,8 @@
 class Gopeed < Formula
   desc "Multi protocol download manager"
   homepage "https://gopeed.com"
-  url "https://github.com/GopeedLab/gopeed/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "76b15f02749276b212f9d0305e6e073de64ce078b62894202141ab0b078cb160"
+  url "https://github.com/GopeedLab/gopeed/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "21968dcfaf24441e1c26300bfb04b7f6e71d79e691f1a0d1549dcba27a1d3202"
   license "GPL-3.0-or-later"
   head "https://github.com/GopeedLab/gopeed.git", branch: "main"
 
