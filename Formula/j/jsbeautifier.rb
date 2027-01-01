@@ -8,9 +8,8 @@ class Jsbeautifier < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "f60fc02552fe8ec53d230c7aae895310ac11d64d477cdf4e868467e29d28c79f"
-    sha256 cellar: :any_skip_relocation, all: "cfb7f587cfe2ee456f8f27a32d269fdc17fdaf6d889cc563a66a14a75ffd7b57"
+    manifest_sha256 "36462aad521105609009955da3acd42c2370edd52376dd72e33cee8004be81cb"
+    sha256 cellar: :any_skip_relocation, all: "95354c07fc5cdd8b6f89b97ada5f246e624cfaf2dd930ea1475de8f81f57c458"
   end
 
   depends_on "python@3.15"
