@@ -1,8 +1,8 @@
 class Nuclei < Formula
   desc "HTTP/DNS scanner configurable via YAML templates"
   homepage "https://docs.projectdiscovery.io/tools/nuclei/overview"
-  url "https://github.com/projectdiscovery/nuclei/archive/refs/tags/v3.11.1.tar.gz"
-  sha256 "64c6e21eb8cd141d39cbb0241228fb40fd4370dbe39dc9f13e1069c718b711f9"
+  url "https://github.com/projectdiscovery/nuclei/archive/refs/tags/v3.12.0.tar.gz"
+  sha256 "5407ae8b0b2e797edecb915561a5e9dfea223f2d6461586edec52970b6894412"
   license "MIT"
   head "https://github.com/projectdiscovery/nuclei.git", branch: "dev"
 
