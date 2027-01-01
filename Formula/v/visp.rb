@@ -4,7 +4,7 @@ class Visp < Formula
   url "https://visp-doc.inria.fr/download/releases/visp-3.7.0.tar.gz"
   sha256 "997f247f3702c83f0a8a6dc2f72ff98cfe3a5dcbd82f7c9f01d37ccd3b8ea97a"
   license "GPL-2.0-or-later"
-  revision 12
+  revision 13
 
   livecheck do
     url "https://visp.inria.fr/download/"
@@ -12,12 +12,12 @@ class Visp < Formula
   end
 
   bottle do
-    manifest_sha256 "391da577d44f0f349df1f25f35a94b4280ad92fa8912aa153aa18b24f555764a"
-    sha256 cellar: :any, arm64_golden_gate: "2dfb5d4acb5a18002ce37035a1576ca45375edc4b72d45d3345cde0d1b91ed5d"
-    sha256 cellar: :any, arm64_tahoe:       "27b6593dad57393f1aca07fbde2b317e06b03c2fecaff784753c3c2ebf3e6731"
-    sha256 cellar: :any, arm64_sequoia:     "bbde8ffa7c1f0698f170601255e599eb228d53761e48fb1c1944f589cdd68e61"
-    sha256 cellar: :any, arm64_linux:       "9ea3429de393b1db40148c089e973e1abe4563d8da37a7eee357ca18e72663ca"
-    sha256 cellar: :any, x86_64_linux:      "e16d61712a9c375d900c2a99e967ce4c7d3a10c787c2a1a338106e134082431f"
+    manifest_sha256 "8c80ad62f8a04a657c40dae79cc6931a3a68d23308aecca6dfd60976e2167af0"
+    sha256 arm64_golden_gate: "ea881cea8b6edbde6788d6092c9a325ad4a1ac7c4ce04200d631f81d78cd8332"
+    sha256 arm64_tahoe:       "4a4532eea5a975b8efb95b1297e68bcdbdb347f08f013b44ee29484f33de6bdc"
+    sha256 arm64_sequoia:     "a74399236df360bbcb14b8d525f4c490f940e27f3eeb709165377e0d8020d8f4"
+    sha256 arm64_linux:       "5593f8bb256eef48ac38770594ca7b64b02c1baaa8105ba40aa74d453b370006"
+    sha256 x86_64_linux:      "0d18ba8e12a57a0c8ec4a9d3d39c7a40644e091a5bba5b821c83e1b78d9070ef"
   end
 
   depends_on "cmake" => [:build, :test]

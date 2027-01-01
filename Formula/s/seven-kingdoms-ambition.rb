@@ -4,6 +4,7 @@ class SevenKingdomsAmbition < Formula
   url "https://downloads.sourceforge.net/seven-kingdoms-ambition/v3.2.16/seven-kingdoms-ambition-code-v3.2.16.zip"
   sha256 "b3988f28591b4b186597b66bafb6bd38f35fa18a8d3b10b0e447bcb1a342fe83"
   license "GPL-2.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,12 +12,12 @@ class SevenKingdomsAmbition < Formula
   end
 
   bottle do
-    manifest_sha256 "1f1903b44e0be3e5f2fcb168ed83edf263663307cf35b4650a14bfd961f66872"
-    sha256 arm64_golden_gate: "15f024a764c9e428805e764217ecdb9b45f9b8a329e15c47a2892ed396657d6c"
-    sha256 arm64_tahoe:       "24c8dcc29ae53ebfcf31de954b3092d075f0eb1fc9e18a58fa6c3128b7e05679"
-    sha256 arm64_sequoia:     "93d9201ee294bd74dbd958f11697a8eb3f2d6049a97f441a120f2e5d0b03d8d1"
-    sha256 arm64_linux:       "5ebd67e0137d0c13bc84f66190a171a5fe42252cd89b1fdafbe276895ca3d30e"
-    sha256 x86_64_linux:      "bf989d046b694764e1fe8e1787d0109c2931114fb9e878dbc9fec5a187d2d9bf"
+    manifest_sha256 "111d69bb323e97552eccb60cb99b2fa413ede6a60d5b3d898b8e70193e57ba44"
+    sha256 arm64_golden_gate: "d2ce5a115d7bde80fee288ded07483f1582db468fae521646b766ba4b6a34784"
+    sha256 arm64_tahoe:       "0b8c9ea0a07ca7d8878b8b5832f5c13a315a1f183f5aee1f5c90cbfffc8a5d67"
+    sha256 arm64_sequoia:     "39f10567789855bc3daf59e94935b3a147bb63433c05e8127201495d646b1b51"
+    sha256 arm64_linux:       "863b4d1f009e7c805623f1b1fc66f079460d735f409583358ccc528efd6b44cc"
+    sha256 x86_64_linux:      "f472427aa6d78435ded53814665447b95a658a2b06b9485a627b09780994de2e"
   end
 
   depends_on "autoconf" => :build
