@@ -3,17 +3,17 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/c3/31/de524802da09362eaabda1399df94193a42a979301bd19b5ecf011fc65e7/fastapi-0.170.7.tar.gz"
-  sha256 "c11e6777b6a4ea8ce7e5b0c7d726f1a4094a6338dd8199f541639053e8f69f93"
+  url "https://files.pythonhosted.org/packages/87/01/d06ed80b4faf9952d904eb62c8624bc2dfa0e26fbaa102794e5935afeb65/fastapi-0.170.8.tar.gz"
+  sha256 "f73dcb3d193a2ad9bdeb811e12498bf874ca686e38443d6c674a69f423abd677"
   license "MIT"
 
   bottle do
-    manifest_sha256 "ad4c36afb15b693cc7495a744cff33b541def9c4eff86f77df30025af3707939"
-    sha256 cellar: :any, arm64_golden_gate: "576fad92d9c4041fa3afc81cfcaac1a1327b54353de71ea1db431750f663fa0b"
-    sha256 cellar: :any, arm64_tahoe:       "3ef5e8ebf3de6752f5ac5042168e75e7cf6191e20b3e6766fbc38c97159537bc"
-    sha256 cellar: :any, arm64_sequoia:     "3e5a2046b805fae6f8334d85b7f69d3537c3fceacc1674bbd67a223495f595bc"
-    sha256 cellar: :any, arm64_linux:       "721085f59b9979172241ac8ade2d7c64d51eb01e81ecbd3b1d5595b0b8145794"
-    sha256 cellar: :any, x86_64_linux:      "6eec4e2b6ece5a8afbab608df058b559a706ff4e212826719cf3fa6bd11d9dac"
+    manifest_sha256 "aef2f6171b55d9167b51e71b9c3416ebedb57ff16e8a6c4cc0fd94c82e0f6e65"
+    sha256 cellar: :any, arm64_golden_gate: "1a4636f02a580e73561f679cfcd5a9fa2bdf9642a2812e93c0bd53d07427f5ff"
+    sha256 cellar: :any, arm64_tahoe:       "5f74a17bcfc29d8815d03222e6f7944a6a6776f05e21dc12634e8f0b432a8d23"
+    sha256 cellar: :any, arm64_sequoia:     "0e773d8598129d3ee1a92388c418d5436fadb5a9e0b1af8a258775dd39f117bf"
+    sha256 cellar: :any, arm64_linux:       "1f54d2b6fa4edcc96843730970c0fc7ee27b7cc9b5f869608b1c91d3ac9bd128"
+    sha256 cellar: :any, x86_64_linux:      "a8960c49becb81765e91bcbb122db5edb6760d057803948eb20a2a15db162119"
   end
 
   depends_on "rust" => :build # for annotated-doc
@@ -256,8 +256,8 @@ class Fastapi < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/6a/eb/6d22c1ff20748ec08bc77d92c6b02307448ca382d32c53f11cf898dce6c9/typer-0.33.0.tar.gz"
-    sha256 "efef0de082a72f37737f68075b41218c9445c7271b79be0f177a7195e7ffc37b"
+    url "https://files.pythonhosted.org/packages/f3/46/5ead6e38b6db53bc6624babc33d599a1823e2f8176bc65bac179a91d0130/typer-0.34.0.tar.gz"
+    sha256 "61cb083a192423e053bdf341f0d52b65112bf057681fffec5874fc4a301d19b9"
   end
 
   resource "urllib3" do
