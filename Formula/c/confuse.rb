@@ -1,20 +1,18 @@
 class Confuse < Formula
   desc "Configuration file parser library written in C"
   homepage "https://www.nongnu.org/confuse/manual/"
-  url "https://github.com/libconfuse/libconfuse/releases/download/v3.4/confuse-3.4.tar.xz"
-  sha256 "36bfa3928f9c323914c7c8317e8722cb22f41db69d7c9d4c24b4689fa955445d"
+  url "https://github.com/libconfuse/libconfuse/releases/download/v3.5/confuse-3.5.tar.xz"
+  sha256 "ff77758ff92298295b4db155d495d832735f53ac7bd2aecb7f0765829a579cce"
   license "ISC"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "b89c14935a6b774760399b10de9c72eb96188e336edda8720ecef69455c5b097"
-    sha256 cellar: :any, arm64_golden_gate: "17c2bb81226f8236bc3000edcd76f48e430c7a44536b69badaf6f547b1ea0e47"
-    sha256 cellar: :any, arm64_tahoe:       "9587a497f55f655fc94c7a357b9d8f6d407def51af0dbf35f18f2defe57941e9"
-    sha256 cellar: :any, arm64_sequoia:     "324a29d5b8b347ba4d9fbbe1b6ef51eb73ed617ca4431f7a062f700f88844849"
-    sha256 cellar: :any, arm64_sonoma:      "16010e11c9d699f59e95ca4015d1b172ef73e2b3079b6ecf79c9906f3a518e7b"
-    sha256 cellar: :any, sonoma:            "a4c60fe46c2aaf8b9438c59d937e05b2556a192a6af8bae78837831517b86845"
-    sha256               arm64_linux:       "0711b0b1f3835647a373caecdc3fd8fd78f053762bbefe120f9c111f62eabb01"
-    sha256               x86_64_linux:      "4ab3a2a1553f0668be4ac29102476e58dcba2d1945c24bbcb1050f09bce1649e"
+    manifest_sha256 "489d7655f379a8a33561644af630f4445e5d16cb2b397ddb81007f0a8cb69723"
+    sha256 cellar: :any, arm64_golden_gate: "bdba8645a128dfaf36c9000cbe5900bfbac2633b5d0ed932bb80f95297861e4b"
+    sha256 cellar: :any, arm64_tahoe:       "e934364adc45a254b20846499efafe9bfde9c3dd2d6d56fef44695c5cbc26899"
+    sha256 cellar: :any, arm64_sequoia:     "4b354f6faf0bd4d7c3305986a34161ad60fe9b6060833ccb17b6c677a697ab9a"
+    sha256               arm64_linux:       "45ca1caca0f5d260ef4c1d95ac1efeec85468c79271eb7e630fcf0e2b1a0186f"
+    sha256               x86_64_linux:      "accb3ee595b13a0c0e6725918804313300a66b7969594415447370932fb79862"
   end
 
   depends_on "pkgconf" => :build
