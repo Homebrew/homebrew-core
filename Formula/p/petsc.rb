@@ -1,8 +1,8 @@
 class Petsc < Formula
   desc "Portable, Extensible Toolkit for Scientific Computation (real)"
   homepage "https://petsc.org/"
-  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.26.2.tar.gz"
-  sha256 "991dfb273ffa2c31d0730c5066ef1a733ffb6bd8c865474ca8bf107caf1d34ca"
+  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.26.3.tar.gz"
+  sha256 "9b172988baf7c66ed05365528c45f872265a1ca7a0ee1cffa5e7e9c9afacf260"
   license "BSD-2-Clause"
   compatibility_version 3
 
@@ -12,12 +12,12 @@ class Petsc < Formula
   end
 
   bottle do
-    manifest_sha256 "2b2bb52e62f13c36e2f89bb0daec924124126e700d5b6eede4bc5b4e9aeabf89"
-    sha256 arm64_golden_gate: "852c686ae2adf6c1d2b0e4b826cbdcd7dafec0f0e31d42b92af96f5e9518918b"
-    sha256 arm64_tahoe:       "a9d1d70741be15329df21d255b9d80e5ed7e1ab753cee2d897d1c1e22e235d0d"
-    sha256 arm64_sequoia:     "b22e397875be2c74751dd307088bf5bf4e674ccdd1f1836bf2bc76139ffb6947"
-    sha256 arm64_linux:       "6964fec7d4698b9d20ee3cb019cdfc65c68953f19fe6fa4c08ce41f067e008f4"
-    sha256 x86_64_linux:      "b2ffc251cbd4825d4b05b6422bcf652e7f69b07be5dc4552e87086ccc1cc7472"
+    manifest_sha256 "b3ad9c949c3d19472da902b678ccb97c617ea1b6eef9332fca3bda7c26e600f9"
+    sha256 arm64_golden_gate: "7139e2feccb6855b6b65960584150f7f07ec954529feae560f9db7b2000ca590"
+    sha256 arm64_tahoe:       "8de49e5d338d17a62ebe4a73bf055d793061daf818263a01e787aef152bdbe23"
+    sha256 arm64_sequoia:     "afe3384a38cad949fb0c11998848066c3f0d0dd394c4f5b6b6150d580c71af43"
+    sha256 arm64_linux:       "fd5bbf670a6401afba0f968b1786256d73537ed4a6fa7b2226cdf44d17febad7"
+    sha256 x86_64_linux:      "574140381938f4e41cef0a0523dd169d3c62a92daad8dd504e9540cd21fadda6"
   end
 
   depends_on "fftw"
