@@ -14,12 +14,12 @@ class Pkgconf < Formula
   end
 
   bottle do
-    manifest_sha256 "a35104386c4bcfeb76972cad38a16c9db69e94b31daaa029e9b1fd6e4c2c87df"
-    sha256 arm64_golden_gate: "f5da9ea7e060cd8a7d06e31bdb76dbf74e5d46d77b6657d0573ba1d548216d33"
-    sha256 arm64_tahoe:       "84d9b76f2382bca438590bb86a0e1d464147ec70d0bc9a20c25b665c29535aa3"
-    sha256 arm64_sequoia:     "984325551072d74b5c32e4c0a48464250612eaf835c39f8b23425fbaf7d3cbc1"
-    sha256 arm64_linux:       "1d8dc2d266572d5491b094de900891372681eb9a58b58d1dc4871fe6da145010"
-    sha256 x86_64_linux:      "4657c8c704d846d6b2a0b7e3a7d44513c7f9fe22721debe1a6292b02226f7c62"
+    manifest_sha256 "e144694bdf6544690e9c2008b8171da2c4183d5f7ad1465746b6d9820ab24580"
+    sha256 arm64_golden_gate: "2b631e666e6f46b4f7cb94ccca3979356aa6b15c1dc4cfea20c2ed33290b0dd8"
+    sha256 arm64_tahoe:       "232473374f766507330d4abf1dd16e8bdeaab92dbf38369287508bf1ca468378"
+    sha256 arm64_sequoia:     "94658da85dad1f0bc01bcb8f2399c3e2af4f39a1fe0b75362d90af70ae458606"
+    sha256 arm64_linux:       "bd1c626cdc9b8178c3e0baec5664dbf2f8a4bbedba39ecc47f9809d7b1bec1b3"
+    sha256 x86_64_linux:      "2423eaf97bed25baa35b5a84d594447293d2f8ad610ca74dd96ec79f6df6682b"
   end
 
   head do
