@@ -1,8 +1,8 @@
 class Flowpipe < Formula
   desc "Cloud scripting engine"
   homepage "https://flowpipe.io"
-  url "https://github.com/turbot/flowpipe/archive/refs/tags/v1.2.4.tar.gz"
-  sha256 "7a73d678bcf32c3694ce01916f9154c07f189705338d9194b5e47a2858fa52df"
+  url "https://github.com/turbot/flowpipe/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "dc93f67012416d71be17b39546a4ee95ce961a3ca0aff17b8f1588033897d323"
   license "AGPL-3.0-only"
   head "https://github.com/turbot/flowpipe.git", branch: "develop"
 
@@ -15,12 +15,12 @@ class Flowpipe < Formula
   end
 
   bottle do
-    manifest_sha256 "80a90fb5a1e00a621027e456ddc92e84b9d49f52f89171b3c35571b5ae4f6ed9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a32ee434dcf9b4b6c83f7c15ae659baf8ea65d5f8be8d3294b2ff5117d9e9ac3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70bc6f8f2afa61fed554fe1bdd2e0efb9ba4fdca432611e137f86b39e3353dad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bba8cb3add69179292bd283a3cfd9a7e46b4bb9f76a63c2b3bb6f1534d03ddd4"
-    sha256 cellar: :any,                 arm64_linux:       "ae5891e2ab186b0d29bff4ecfbbf732f9b4a16be548ecc9681e6d5cbfadf2119"
-    sha256 cellar: :any,                 x86_64_linux:      "bd6e9080c0183600e96c5464810c826a792b81849cb926aec81bcdfd62e371d6"
+    manifest_sha256 "95fa4007821ecda64536c1380767916359a7f72d0b98dcf78dedf8d49800fc77"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92fb7caba66bf08e6c37a4cec85fefe2f0f8f187072b465d67d423460f4c017a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f95957799fe750b34a278ff111e3cab3a96cfe8ed5b69e024e7bf9bd3fb1db03"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c52d873a772c14f6fb8c0d33370e2b0adebc6c324f3661ac78e721181538ea55"
+    sha256 cellar: :any,                 arm64_linux:       "e5b9525ac5c0a684c5672a297da233f382a11341a7112e7ea96a28796379108d"
+    sha256 cellar: :any,                 x86_64_linux:      "3f49bd46596a360f0dd15cdc69c0a4bee804598edb8d99eee127575103a760c0"
   end
 
   depends_on "corepack" => :build # for newer yarn
