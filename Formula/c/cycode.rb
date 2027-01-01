@@ -9,12 +9,12 @@ class Cycode < Formula
   head "https://github.com/cycodehq/cycode-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4cd679eb1dbf39fa7b6fff8423e50059401b7f0e97c1869ebfce7fbaee3cd285"
-    sha256 cellar: :any, arm64_golden_gate: "f5d0cf82711e70b0a00adcdb1beb78b065a497b949472f60b45cb82ca5b6ac67"
-    sha256 cellar: :any, arm64_tahoe:       "aa2cfbdeab3539255b56ee74083faa8328243a4882d0cc358a45cdbe4ab91f25"
-    sha256 cellar: :any, arm64_sequoia:     "de9d895bb94fdb7337ee8fdac77fa6c0ee14054bc5f5f3aaf5b754d6cd3a142c"
-    sha256 cellar: :any, arm64_linux:       "c36053dd0921b1e5a36638cc0763716b908eb476ac0876d8e1888df359a69269"
-    sha256 cellar: :any, x86_64_linux:      "a08b969cf99586084c0b4d82c8fe3f9a5aa16d32749895d9fa8d14936e1312d1"
+    manifest_sha256 "f84d6814986d54aa49cc930c36fac5da0700963fc21650e7e60e5734d8d50a8e"
+    sha256 cellar: :any, arm64_golden_gate: "115a306019d14ccfcb416799281085d332f246fb885bf8cd6c1cc372231404cd"
+    sha256 cellar: :any, arm64_tahoe:       "4591c3531b09847b85eb1e12f8ca9dcde84d152b25f0d8806dcec498546a8e83"
+    sha256 cellar: :any, arm64_sequoia:     "986e5059cfe368d2bba130312542c02cce5695aa479e94a9123c2ba03cfb4902"
+    sha256 cellar: :any, arm64_linux:       "cd28a620053c7ea168c4f379cb0421340010b9c445ef7a5011b149dd7463dbc2"
+    sha256 cellar: :any, x86_64_linux:      "c9ccfa545ad3c5ff75ec52ec5cb555eac4e6ff9849589ca075dc6879badb3c92"
   end
 
   depends_on "certifi" => :no_linkage
