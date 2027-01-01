@@ -1,8 +1,8 @@
 class Dar < Formula
   desc "Backup directory tree and files"
   homepage "http://dar.linux.free.fr/doc/index.html"
-  url "https://downloads.sourceforge.net/project/dar/dar/2.8.6/dar-2.8.6.tar.gz"
-  sha256 "d56caeb6c86f751cb454d8fef45f3daecc508f208290d9f51e8c75bba5dc46c5"
+  url "https://downloads.sourceforge.net/project/dar/dar/2.8.7/dar-2.8.7.tar.gz"
+  sha256 "acac1e9eb6b316464fe005b97f00e1aa3a62602223d27ac300e2647402706404"
   license "GPL-2.0-or-later"
 
   livecheck do
