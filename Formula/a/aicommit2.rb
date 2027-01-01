@@ -1,8 +1,8 @@
 class Aicommit2 < Formula
   desc "Reactive CLI that generates commit messages for Git and Jujutsu with AI"
   homepage "https://github.com/tak-bro/aicommit2"
-  url "https://registry.npmjs.org/aicommit2/-/aicommit2-2.17.3.tgz"
-  sha256 "db64ef5112310aa42d0456ff8d010c713d3ca4142f8da83f04ad1d320a3d6ede"
+  url "https://registry.npmjs.org/aicommit2/-/aicommit2-2.17.4.tgz"
+  sha256 "6a9060a75f2b4492f9d8a65e9ab08148368a3875b41106410eb829f3e6435844"
   license "MIT"
 
   bottle do
