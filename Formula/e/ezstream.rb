@@ -1,9 +1,9 @@
 class Ezstream < Formula
   desc "Client for Icecast streaming servers"
   homepage "https://icecast.org/ezstream/"
-  url "https://ftp.osuosl.org/pub/xiph/releases/ezstream/ezstream-1.1.0.tar.gz"
-  mirror "https://mirror.csclub.uwaterloo.ca/xiph/releases/ezstream/ezstream-1.1.0.tar.gz"
-  sha256 "3b6b2292339a4857ce2db6586f15b1f62875f862a43ad5400c53766578b8c10c"
+  url "https://ftp.osuosl.org/pub/xiph/releases/ezstream/ezstream-1.1.1.tar.gz"
+  mirror "https://mirror.csclub.uwaterloo.ca/xiph/releases/ezstream/ezstream-1.1.1.tar.gz"
+  sha256 "ed113c424d809d7be3a0ae885ea03fb32e64f40db74ed6145c86693a2656d556"
   license "GPL-2.0-only"
 
   livecheck do
