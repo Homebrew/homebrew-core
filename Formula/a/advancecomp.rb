@@ -1,20 +1,17 @@
 class Advancecomp < Formula
   desc "Recompression utilities for .PNG, .MNG, .ZIP, and .GZ files"
   homepage "https://www.advancemame.it/comp-readme.html"
-  url "https://github.com/amadvance/advancecomp/releases/download/v2.6/advancecomp-2.6.tar.gz"
-  sha256 "b07d77735540409771cbe1b6df165b5151c11bb9c3d8f01290be0ec88ec3498f"
+  url "https://github.com/amadvance/advancecomp/releases/download/v3.0/advancecomp-3.0.tar.gz"
+  sha256 "b06c27c39ab1c0fc76cee9bea68eaf125d904a20acafcd47dd0be837ea43f89c"
   license "GPL-3.0-only"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "6b62f808581d193aae378881acd1e0447ff9a36c0f5c6b21939de4283dd88d4a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "274716e34c405e16be861b08d6c81b16a2c648d22b3d52a009e1756e8cd42d16"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "645f12c923d703bc3ebe073a81ae42f37f057a80f5be2e47def6e0c42455617e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3df6813916f0d8c24a7a17b68fc3cf37eaca1d9cd239dd9614541205a1ad5fd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b1016a9d95dd57c4ea8521b53050211875d11c5b3528bde755c532c22c210d76"
-    sha256 cellar: :any_skip_relocation, sonoma:            "e39bf043068c5ffb9dd0452ea3d6293f9bacd291c4364c05115f8539e2703b74"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0fe07baf766ba36840dbde997efba699f819afca12354bc8ec2f5ccd2c163c1a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e1795b527eb952aaa3e1300a6e76c0af53a612421f05245f207ee8b7bedb5a7f"
+    manifest_sha256 "bef838f28b0549d0cea181de36bac8c75024f843b777e2e851611297693c3c9c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4145c748ffbe39fd3953880d910ea1ac60458913e47627791833cc086c92c446"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a7158751be806254f2271a2375e92257a51bcb647b03ee1b0e1b60811c75ec2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1a986d79338db9a5c6efb0a11b9bb2c6a04780f1c12a947f328e2fb935fe15c1"
+    sha256 cellar: :any,                 arm64_linux:       "17884a0e22403c5df8da639d4bf91285cee5800ee73c719107c94a3974bbc078"
+    sha256 cellar: :any,                 x86_64_linux:      "7b0f8ee2f668fafb8b472db1f6817d2be75c87cd355d67211056d744d2067b54"
   end
 
   depends_on "autoconf" => :build
