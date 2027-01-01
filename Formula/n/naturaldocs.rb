@@ -45,8 +45,14 @@ class Naturaldocs < Formula
   deny_network_access!
 
   def platform
-    os = OS.mac? ? "macOS" : "Linux"
-    arch = Hardware::CPU.arm? ? "ARM64" : "x64"
+    os = nil
+    arch = nil
+
+    on_macos { os = "macOS" }
+    on_linux { os = "Linux" }
+    on_arm   { arch = "ARM64" }
+    on_intel { arch = "x64" }
+
     "#{os}_#{arch}"
   end
 
