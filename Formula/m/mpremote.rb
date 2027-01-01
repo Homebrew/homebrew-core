@@ -8,13 +8,12 @@ class Mpremote < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "057057b158b66eaf674ef6284be52cc5d1e6100dea5ea8073258e954ccfbf371"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "473071f1fc70e954d08258b295f52826843cbdafed173d79bc4c3d269d0a2491"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "473071f1fc70e954d08258b295f52826843cbdafed173d79bc4c3d269d0a2491"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "473071f1fc70e954d08258b295f52826843cbdafed173d79bc4c3d269d0a2491"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ad6d2c1b14903730c6aa412b5e27732c08b265d4ac39b6d7761719e6966df255"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ad6d2c1b14903730c6aa412b5e27732c08b265d4ac39b6d7761719e6966df255"
+    manifest_sha256 "a7965df73480f2b100ca1fe145aa84970bd5ccfc9d31e3dab4ea1eeeb2192bad"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b5cd47625de357be22451ec3ae16f47492b95b113594c8c87ef3cd5c38bc0e7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b5cd47625de357be22451ec3ae16f47492b95b113594c8c87ef3cd5c38bc0e7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b5cd47625de357be22451ec3ae16f47492b95b113594c8c87ef3cd5c38bc0e7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b1fecaca365d651744deaf90772d5afe2160aaf97c35cedc9951f53e73a43d54"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b1fecaca365d651744deaf90772d5afe2160aaf97c35cedc9951f53e73a43d54"
   end
 
   depends_on "python@3.15"
