@@ -3,17 +3,17 @@ class Diffoscope < Formula
 
   desc "In-depth comparison of files, archives, and directories"
   homepage "https://diffoscope.org"
-  url "https://files.pythonhosted.org/packages/de/ee/6e475340059cbe5fb20608935ecac421999c316ef940b57f4bfb777ebac3/diffoscope-343.tar.gz"
-  sha256 "0def06f8082d945c3247dff9bffda592e1c754dbda4ed4e40090aa6be6afcddd"
+  url "https://files.pythonhosted.org/packages/71/a1/017d1fea10b163209babea31408773779b31c32e52915180cf0c0f0a692a/diffoscope-344.tar.gz"
+  sha256 "37e2191e5ea565e2feacfb8caa9e8761963224ec6008b1b4383f672bb6a5a4de"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "169dc70a54f2d2ebb0b18cc916fee550f0030a82b0389cc816d41db1fef5c65e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7781f2cb775ac8abe4358ac540ceb6cd119c4e95135bebf749169294bc7e0ab1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7781f2cb775ac8abe4358ac540ceb6cd119c4e95135bebf749169294bc7e0ab1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7781f2cb775ac8abe4358ac540ceb6cd119c4e95135bebf749169294bc7e0ab1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "30c3968b034951f4e97667c3095ef4bc407cd2a253d456291d7bfd50e640c713"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "30c3968b034951f4e97667c3095ef4bc407cd2a253d456291d7bfd50e640c713"
+    manifest_sha256 "46345dffe12c7b8fc748e1ea197db52926b1d25bfa671456acc6b2ce626fc247"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93fb782945df11c858fca1cf9fb01e26e7995cbf05ebd7c852b97edc99615cef"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93fb782945df11c858fca1cf9fb01e26e7995cbf05ebd7c852b97edc99615cef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93fb782945df11c858fca1cf9fb01e26e7995cbf05ebd7c852b97edc99615cef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea4ef1aec1471cfa27912031e6ba9cd5b6b76e8c8fd676b381e137c971a71436"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "496d02c1ff53f2e66d947ba13f1bab640537a06915820885366f93ac70f27c46"
   end
 
   depends_on "libarchive"
@@ -23,8 +23,8 @@ class Diffoscope < Formula
   pypi_packages package_name: "diffoscope[cmdline]"
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
-    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
+    url "https://files.pythonhosted.org/packages/81/49/ed5eda857def796df933e7f09e44af15f585408f5baa80fe0415197ff751/argcomplete-3.9.3.tar.gz"
+    sha256 "4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"
   end
 
   resource "libarchive-c" do
