@@ -3,13 +3,13 @@ class Fobis < Formula
 
   desc "KISS build tool for automatically building modern Fortran projects"
   homepage "https://github.com/szaghi/FoBiS"
-  url "https://files.pythonhosted.org/packages/f5/7e/5384c652415b08a621f5f341c914fff5b7fd70b573f45a083e8e70c06f1a/fobis_py-4.0.4.tar.gz"
-  sha256 "505414943fa893b29d8b0819a72b01e5b7a82a6d4f9e471d48c7342d6a8466df"
+  url "https://files.pythonhosted.org/packages/ca/46/95b22560c475ed9cd1f75eb0ab50cf8c665d888c102ccc4e41cbfd862e8e/fobis_py-4.0.5.tar.gz"
+  sha256 "c12ab85aa07c74e30fc373b1650d3adca98f2d8dba8c537a4bb0603eeac77bd0"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "f52a69a3e2ff2cdd41528039454ede36ff9326f1fd687c3bf01a2457c35b900f"
-    sha256 cellar: :any_skip_relocation, all: "7485916eed6500ab93aa68bc21fff1f434dda3679d872b1488fe4753006cbdd1"
+    manifest_sha256 "5f075a833c1a81511604f0ba769ea77706721679bdce09fced9056278a55ab47"
+    sha256 cellar: :any_skip_relocation, all: "2d37c2e1e0e8eb8f5c05649f8f6947f0b9077be31e9b8067f992ab08b1069373"
   end
 
   depends_on "gcc" # for gfortran
@@ -35,8 +35,8 @@ class Fobis < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "rich" do
@@ -50,8 +50,8 @@ class Fobis < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
-    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
+    url "https://files.pythonhosted.org/packages/f3/46/5ead6e38b6db53bc6624babc33d599a1823e2f8176bc65bac179a91d0130/typer-0.34.0.tar.gz"
+    sha256 "61cb083a192423e053bdf341f0d52b65112bf057681fffec5874fc4a301d19b9"
   end
 
   allow_network_access! :build
