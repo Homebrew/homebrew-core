@@ -3,8 +3,8 @@ class RobotFrameworkRobocop < Formula
 
   desc "Static code analysis tool (linter) and code formatter for Robot Framework"
   homepage "https://robocop.dev"
-  url "https://files.pythonhosted.org/packages/57/e9/f0484541b85e8f59551699780736e287ad7657903c6071eabfecf6fd63fb/robotframework_robocop-9.6.0.tar.gz"
-  sha256 "3adb7073abd5b1e05a142817f78bd5fbe2acb6a4ecf737b3d39dfc48669ea29f"
+  url "https://files.pythonhosted.org/packages/1f/4f/516e9f2f92798f2ed4258c7e725d38f0823dcc28830261e7227aac75468e/robotframework_robocop-9.6.1.tar.gz"
+  sha256 "e8af7af978592f1040b875aeddecfca91fb2beb0369fc966c520c762dccc73fa"
   license "Apache-2.0"
 
   bottle do
@@ -87,8 +87,8 @@ class RobotFrameworkRobocop < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/6a/eb/6d22c1ff20748ec08bc77d92c6b02307448ca382d32c53f11cf898dce6c9/typer-0.33.0.tar.gz"
-    sha256 "efef0de082a72f37737f68075b41218c9445c7271b79be0f177a7195e7ffc37b"
+    url "https://files.pythonhosted.org/packages/0e/4e/d076a521b10ef43deaaeb1ad9a8e43e426bfe5d1afe7d9034d2803ee647d/typer-0.35.0.tar.gz"
+    sha256 "05d30e1894cb77b5df7f29c62daa427e9135d4e926e836eac1a50fca8cb915d1"
   end
 
   allow_network_access! :build
