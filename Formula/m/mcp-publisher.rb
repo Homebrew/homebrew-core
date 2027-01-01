@@ -11,12 +11,12 @@ class McpPublisher < Formula
   end
 
   bottle do
-    manifest_sha256 "0a63ed58c06a5d1abb5b3b1ceff47fb40ca2f7ce81d4f74f67fb67fb45802d21"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "719f287aec5a8f605c13344cd48aadc9f78a32ce774d0ce5cfda329e0631433a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "719f287aec5a8f605c13344cd48aadc9f78a32ce774d0ce5cfda329e0631433a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "719f287aec5a8f605c13344cd48aadc9f78a32ce774d0ce5cfda329e0631433a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "96362e67bb78a66480c159721b8225b9c211a9abe2013d87c7e3238584b23f73"
-    sha256 cellar: :any,                 x86_64_linux:      "eeb51611d219ee1193f4adaa75669fd345e27e344452b8082ba2f07b6e239c18"
+    manifest_sha256 "9b5afb170571fc67f212d601f021b21b7e109d73b987c2a1614fecfc0f63b2cb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "567684cbb061cf88341bfeca955e9131def2900cf1b97830bb5bc7d954cc866b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "567684cbb061cf88341bfeca955e9131def2900cf1b97830bb5bc7d954cc866b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "567684cbb061cf88341bfeca955e9131def2900cf1b97830bb5bc7d954cc866b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e806571bc7cd61bc4eda554d3007a24bcc2c263beffcd5b293e0130c5d6a739"
+    sha256 cellar: :any,                 x86_64_linux:      "b65cd0fcfb5e0f742e8afc876eaf0982ecf27882034b9792b87f1ee75ac71673"
   end
 
   depends_on "go" => :build
