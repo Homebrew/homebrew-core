@@ -9,12 +9,12 @@ class Maigret < Formula
   head "https://github.com/soxoj/maigret.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ff0fa8eac06c356ce8c022b4fed5213e1fda005ae958a7c1a28504eb3e916bb8"
-    sha256 cellar: :any, arm64_golden_gate: "7fe617df0aeedd2a13108c17d4850b8ff007f57f6c38741b8e4124a306de0a04"
-    sha256 cellar: :any, arm64_tahoe:       "ba7a8884620c673eada9a001913c8ab61af7e6064812fb7d29de03c4ff7dfcc1"
-    sha256 cellar: :any, arm64_sequoia:     "7d40adf881d6fa87a71b0e281cad38b376ecc2f1fcd1776e67fe890828994b09"
-    sha256 cellar: :any, arm64_linux:       "db4c7110ff113cd6578a795bcb30b17ad47328fb202d01b6002634d84356ce9d"
-    sha256 cellar: :any, x86_64_linux:      "a5244b3c0b965ecac1009d81ef175fe8b3c7af8b4682b60801b52608fa8d32f5"
+    manifest_sha256 "30e1c8f4d30a0d04bcfe581ee99a5ee41e6b368e0b4cbc31b5a541e5386178d4"
+    sha256 cellar: :any, arm64_golden_gate: "950632ccaa0121e387f150e7462e43a5e51f34cfe782081398fbf5b90e76f2e4"
+    sha256 cellar: :any, arm64_tahoe:       "24c75a4a5ef627e4d3d17f7898d008e5a1afa93a262bded94fc0ee1aabf8a562"
+    sha256 cellar: :any, arm64_sequoia:     "3a3a33940cf561eddf516cf11555b1dfee56fdfca9f045e7548f4d14f2be9ff2"
+    sha256 cellar: :any, arm64_linux:       "0f245cc348a7e9d5b4b5c8d38503aecc98184c504ac3c487272d57b7a2c2a669"
+    sha256 cellar: :any, x86_64_linux:      "0e7d61d85592b2a54aef67e8664ec98411da1c62ddd5ab4e70f19648979691cc"
   end
 
   depends_on "cmake" => :build # for pycares
