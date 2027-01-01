@@ -1,8 +1,8 @@
 class Hyx < Formula
   desc "Powerful hex editor for the console"
   homepage "https://yx7.cc/code/"
-  url "https://yx7.cc/code/hyx/hyx-2026.01.11.tar.xz"
-  sha256 "550863c9e6a2c0e2618c16a562c8ee995e88c1d30e62abfdf4ecb819b3c4df54"
+  url "https://yx7.cc/code/hyx/hyx-2027.01.01.tar.xz"
+  sha256 "b0cc9333e266568c8cfbc1f83e8c3435103b278cdeea747abe79f3ee883c5e9a"
   license "MIT"
 
   livecheck do
