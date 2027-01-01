@@ -1,8 +1,8 @@
 class Gmic < Formula
   desc "Full-Featured Open-Source Framework for Image Processing"
   homepage "https://gmic.eu/"
-  url "https://gmic.eu/get_file.php?file=source/gmic_4.1.1.tar.gz"
-  sha256 "75edac80b2ea682612fb59f746f27a699e63ea478a0ab4cc35548922508a53cc"
+  url "https://gmic.eu/get_file.php?file=source/gmic_4.1.2.tar.gz"
+  sha256 "9075280d46a768c8416adb5273533e836de6a824d219a32d0bb7f03112c709ee"
   license "CECILL-2.1"
   head "https://github.com/GreycLab/gmic.git", branch: "master"
 
