@@ -1,10 +1,9 @@
 class Prr < Formula
   desc "Mailing list style code reviews for github"
   homepage "https://github.com/danobi/prr"
-  url "https://github.com/danobi/prr/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "891d8b2bc0397027e909750ac7891ca3d6e215acab59a48d5b2da35e60b45b8c"
+  url "https://github.com/danobi/prr/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "fe69ddf90509c5ac87275605697f9d1c7c7262c462e0e19bea3c44cb8b4b4709"
   license "GPL-2.0-or-later"
-  revision 2
   head "https://github.com/danobi/prr.git", branch: "master"
 
   bottle do
@@ -22,14 +21,6 @@ class Prr < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
-  end
-
-  # Support libgit2 2.0
-  patch do
-    url "https://github.com/danobi/prr/commit/45fc537466a359a6fd1502eac6a2808b9d72050b.patch?full_index=1"
-    sha256 "bc46ab8e33dd9a0f29e01aeaf1a3aadb063408704c7361c03903b6706c19a74c"
-    type :unofficial
-    resolves "https://github.com/danobi/prr/pull/84"
   end
 
   deny_network_access!
