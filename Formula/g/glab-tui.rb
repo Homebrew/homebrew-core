@@ -1,18 +1,18 @@
 class GlabTui < Formula
   desc "Terminal user interface for GitLab and GitHub"
   homepage "https://github.com/rcieri/glab-tui"
-  url "https://github.com/rcieri/glab-tui/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "f4b8825f78920a676004fbd91680a9d8985cba121c25cd9063ecea372234bcdf"
+  url "https://github.com/rcieri/glab-tui/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "05cbee1c813add5b59425e2d3c927bfc29153f961b43b1739cc7550d11e3f593"
   license "MIT"
   head "https://github.com/rcieri/glab-tui.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6cf3e32572846040f314827e6087e173333a7f6c6318790064794d2f68383e08"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b96cd7fb3fff11e0b4a8ac8248df787aabd39d58cfb5b872cd991055e5a57a0e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a2ce5868f0022868ef3b6cbcd6f9ff11c06bef6662b0c5a0c91492dde7b920e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d20c3c14b45af2d493af18c4c2528567c9b6d90cda7fcf6386145f3b2c7dcbd"
-    sha256 cellar: :any,                 arm64_linux:       "0d300df2ad70b2b7a4056e643f6d6bff0f824c9ca0e4963acf1e4fb1dd7b6c5d"
-    sha256 cellar: :any,                 x86_64_linux:      "b90839e234afb4953ca547c306c35cb416c6afb99a76cbd9376295545e64f00a"
+    manifest_sha256 "e70fbdfd5cbafd82696e6ec6a1f023c3b9348dba89a8759ab3feda50041645b7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3800c598b11a14099081b91dd14eb8d1e208132024df617fe1cd0126b9ab3ea6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37308d298a328a5963cbe6fccafdb8cece0d90f041ebdfbc7001689491aea7e9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6871219d662675a234a5ab36c9660aca72d598d1e4ca394cb5bc0d6c2152e4a1"
+    sha256 cellar: :any,                 arm64_linux:       "ed35de5d7967e4610026cdbb7653518335993344a89f3ff3d8bb3d5099740dce"
+    sha256 cellar: :any,                 x86_64_linux:      "5c5c6b9b1d4cb21783115bd00094e9fe0a8659415892fc6a2924165dd343224c"
   end
 
   depends_on "rust" => :build
