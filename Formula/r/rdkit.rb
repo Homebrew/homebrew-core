@@ -1,23 +1,11 @@
 class Rdkit < Formula
   desc "Open-source chemoinformatics library"
   homepage "https://rdkit.org/"
+  # NOTE: Make sure to update RPATHs if any "@rpath-referenced libraries" show up in `brew linkage`
+  url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_09_4.tar.gz"
+  sha256 "0e583656a559d9d3e53dec6de3a8bf3c5a066e86d3347fa1dc4a2a8dd4a7be8c"
   license "BSD-3-Clause"
-  revision 1
   head "https://github.com/rdkit/rdkit.git", branch: "master"
-
-  stable do
-    # NOTE: Make sure to update RPATHs if any "@rpath-referenced libraries" show up in `brew linkage`
-    url "https://github.com/rdkit/rdkit/archive/refs/tags/Release_2026_09_3.tar.gz"
-    sha256 "3c7c113ccd3e9196f7914d895839e23a3c937da1228b9e0c1c4b50558fe17d75"
-
-    # Backport for ChemDraw repo update
-    patch do
-      url "https://github.com/rdkit/rdkit/commit/a1fef4de7b288ac50d37ea9acab93ce976681c39.patch?full_index=1"
-      sha256 "6d03fdd8be75b12b35b6614d31ef902a90a9a9a3e51a1918aad1b0f85ae55f60"
-      type :backport
-      resolves "https://github.com/rdkit/rdkit/pull/10098"
-    end
-  end
 
   livecheck do
     url :stable
@@ -28,12 +16,12 @@ class Rdkit < Formula
   end
 
   bottle do
-    manifest_sha256 "a055ada32168d5ccd217fd5604930fbbc97990ac70a826eecca53dbc4777fe23"
-    sha256 cellar: :any, arm64_golden_gate: "d970ee7b2322e439513e8f8821fffd0dffc80b3c0b120f74d0a494cabb49c9af"
-    sha256 cellar: :any, arm64_tahoe:       "be4397c2c61ee021d7c743699abfcb16dea9aa116f459b353c02d5bbe6de5c6f"
-    sha256 cellar: :any, arm64_sequoia:     "7d0bd699791fd182948b57e702d31e33bda98c8521315bf68f06f2b06fcd0692"
-    sha256 cellar: :any, arm64_linux:       "0c54733a823c0715afd5907cd3802b2e989cbf2ecaa711613fcd88870a191a96"
-    sha256 cellar: :any, x86_64_linux:      "d2c91c0fe640edb05bf14cd6f66efd2ad80536353f9fc5855b4b498fef13023e"
+    manifest_sha256 "3f0a86bcd3aae4ad72047cb093ea97b7428ff398fc53ebf8ff173b8527518a3a"
+    sha256 cellar: :any, arm64_golden_gate: "f492060511cc59619e72c7a9bde2b10257172693a2d717f729ec1b31be01c76d"
+    sha256 cellar: :any, arm64_tahoe:       "2b51d081ef94656781236f67c1840be616f2ab13d67cf7d26715ef0520b1aeff"
+    sha256 cellar: :any, arm64_sequoia:     "5156953d169b2e5e52c88c27e2226ff7dae72b387364a0dcbbcb496ad7a3520c"
+    sha256 cellar: :any, arm64_linux:       "973c03e17c903aba0a9a13b3bf0243d1e6c3e03df1a4f0932562f69326246a74"
+    sha256 cellar: :any, x86_64_linux:      "e834bfc5d3eba01a39cab84a3f2f7ff02e81a4517d7f7e0b8eb91f95189bcbc6"
   end
 
   depends_on "catch2" => :build
