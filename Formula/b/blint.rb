@@ -3,8 +3,8 @@ class Blint < Formula
 
   desc "Security linter and SBOM generator for binaries"
   homepage "https://github.com/owasp-dep-scan/blint"
-  url "https://files.pythonhosted.org/packages/fd/6b/6535188cc390a5b94856f1ebb56a67cf741756d1e53b723961de6e478618/blint-4.2.3.tar.gz"
-  sha256 "2910bc557a9ef064a21ada157ac9e92c37d5a05715fb30ef8f92c6d614a6e8f3"
+  url "https://files.pythonhosted.org/packages/ee/2b/1224652ec9a7bf26e9bda9371707e254eee47f7f1759ad4aa018334245b3/blint-4.2.4.tar.gz"
+  sha256 "648a818a4b8181e5baef6c01caf71f08748ed7bceb0f0b86bca06267b09adcd4"
   license "MIT"
   head "https://github.com/owasp-dep-scan/blint.git", branch: "main"
 
@@ -57,8 +57,8 @@ class Blint < Formula
   end
 
   resource "attrs" do
-    url "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz"
-    sha256 "d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32"
+    url "https://files.pythonhosted.org/packages/66/87/815d4a9039fe91f01dfdc85910dd6abf5ff54b2c31b81b90f7f68c8a0566/attrs-26.2.0.tar.gz"
+    sha256 "6e19876ece1d8bd5020d0b66478b4142e1e24ba33a98e56124f3fec104b5fcb2"
   end
 
   resource "charset-normalizer" do
