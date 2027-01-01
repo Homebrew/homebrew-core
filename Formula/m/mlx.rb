@@ -40,12 +40,23 @@ class Mlx < Formula
   resource "metal-cpp" do
     url "https://developer.apple.com/metal/cpp/files/metal-cpp_26.zip"
     sha256 "4df3c078b9aadcb516212e9cb03004cbc5ce9a3e9c068fa3144d021db585a3a4"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/ml-explore/mlx/refs/tags/v#{LATEST_VERSION}/CMakeLists.txt"
+      regex(/metal-cpp[._-]v?(\d+(?:\.\d+)*)\.zip/i)
+    end
   end
 
   # Update to GIT_TAG at https://github.com/ml-explore/mlx/blob/v#{version}/mlx/io/CMakeLists.txt
   resource "gguflib" do
     url "https://github.com/antirez/gguf-tools/archive/8fa6eb65236618e28fd7710a0fba565f7faa1848.tar.gz"
+    version "8fa6eb65236618e28fd7710a0fba565f7faa1848"
     sha256 "9e30bc1eb82cc2231150d39ce37dcdd6f844d6994fba18da83fc537a487ba86f"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/ml-explore/mlx/refs/tags/v#{LATEST_VERSION}/mlx/io/CMakeLists.txt"
+      regex(/GIT_TAG\s+(\h{40})/i)
+    end
   end
 
   deny_network_access!
