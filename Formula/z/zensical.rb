@@ -6,6 +6,7 @@ class Zensical < Formula
   url "https://files.pythonhosted.org/packages/2e/46/0dd91a949c23b23002b4cc5fc9fc886b40229a49613dac8c3a35dab7b527/zensical-0.1.8.tar.gz"
   sha256 "6fe2fd4ec62ee6bfd318cb16714aa7657a8b658155d655c0891c5a236c1ea0f8"
   license "MIT"
+  compatibility_version 1
 
   bottle do
     manifest_sha256 "620b75d6c1c2ed33bf7993a8907002ca517e29fdfa12f3075d8d631b73388ba7"

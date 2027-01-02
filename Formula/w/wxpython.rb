@@ -4,6 +4,7 @@ class Wxpython < Formula
   url "https://files.pythonhosted.org/packages/1d/2c/d37d8283387cf3a288300b7c5e2e84e754e4c6a91b6ff221591b5497baac/wxpython-4.4.0.tar.gz"
   sha256 "0495b4b2cbcf575c3e623ad8953118521a8df7a4e277111055936a331b0a5983"
   license "LGPL-2.0-or-later" => { with: "WxWindows-exception-3.1" }
+  compatibility_version 1
 
   bottle do
     manifest_sha256 "e4552ae796eac0a07a849e5164e3ea22a7fc2b0b091cc5b0918690e334b16ffd"
