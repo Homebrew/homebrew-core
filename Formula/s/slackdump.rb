@@ -1,18 +1,18 @@
 class Slackdump < Formula
   desc "Export Slack data without admin privileges"
   homepage "https://github.com/rusq/slackdump"
-  url "https://github.com/rusq/slackdump/archive/refs/tags/v4.6.1.tar.gz"
-  sha256 "2f6b5973443aec86f151806c0cb3cbfedea4a83b77567e7c19b2b3ba36eb817c"
+  url "https://github.com/rusq/slackdump/archive/refs/tags/v4.6.2.tar.gz"
+  sha256 "50f84e4c1ef51534e54a58c88a4f1637b1aede676ef6a523c94fdfea8b446aec"
   license "AGPL-3.0-only"
   head "https://github.com/rusq/slackdump.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bb354a6626b2302e4e37218edf27ae0e461e50ede363d3042af067a56b06ce0f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "034d538117d39c042cade1b8f638fdf54d901e9918490315b2883c047533aa59"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "034d538117d39c042cade1b8f638fdf54d901e9918490315b2883c047533aa59"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "034d538117d39c042cade1b8f638fdf54d901e9918490315b2883c047533aa59"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea84f7dca0c23596d658cc433ce19ff65cac95fe6529157500a42fc30bdff545"
-    sha256 cellar: :any,                 x86_64_linux:      "be4018e0db34772b59df182ef1604eeff35ef908fd12def673123f2df964926c"
+    manifest_sha256 "779d4983eca144ebdad6f5990145ca235872d154ed0031b1fc013277cb6b32f4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "095dc64eda05b5c1c4195c128e60f92f645163909faca721cf066c4ee8019dfb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "095dc64eda05b5c1c4195c128e60f92f645163909faca721cf066c4ee8019dfb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "095dc64eda05b5c1c4195c128e60f92f645163909faca721cf066c4ee8019dfb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3281a04c01702368a1104cdca34b460f3eea08af277f062bad88f170edc4f199"
+    sha256 cellar: :any,                 x86_64_linux:      "42ed58e0c907af5e3b51105c7bd6c3cb3b7d9fbae0081e58da006de72fb41f1c"
   end
 
   depends_on "go" => :build
