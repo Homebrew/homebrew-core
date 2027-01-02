@@ -8,12 +8,12 @@ class Jinja2Cli < Formula
   license "BSD-2-Clause"
 
   bottle do
-    manifest_sha256 "e8517e404e061b157e7bcd6d77234e32ba09ba630ced55f4dfccf28cd10dfd99"
-    sha256 cellar: :any, arm64_golden_gate: "3418c5c5a86df44d46e03acd21e1ba57c1960d63c9d80f1c4ed2c4fecb739179"
-    sha256 cellar: :any, arm64_tahoe:       "0407687b76ef7fe33098dc23e159062b3dbdc8d06e580c2dcb13b4b523eefdbc"
-    sha256 cellar: :any, arm64_sequoia:     "63e88c7ca56631980cb724c8e3fecbc7730ebb68527a5049e455e6c57063925c"
-    sha256 cellar: :any, arm64_linux:       "4e3da4d9ae5a7101e57680ee7cf59c4bd8844324d4e3ffbbd37b19b59dee5c5a"
-    sha256 cellar: :any, x86_64_linux:      "28554a911aba53a229a75ca1c2f594c3516803cc27c71a60936af082ef157af4"
+    manifest_sha256 "f66b5bb4a5c19b886fb3caeeee62a5bc1df1d330b00014cf3bb0be27c75b41e0"
+    sha256 cellar: :any, arm64_golden_gate: "ce2848810baa74e151d2b5ac07c65635f0047485e2f97ad68702983d7556334f"
+    sha256 cellar: :any, arm64_tahoe:       "fe3b81c65a8649c0d36601ae4b2b64134f49a6c56dfa351f57b590eb47341517"
+    sha256 cellar: :any, arm64_sequoia:     "671a26774d42b15baec7d2cfd5f7e751aa995eb7084f11dcecc13b08967e2212"
+    sha256 cellar: :any, arm64_linux:       "4e21e1443aa79227390721ff8e03010b9df429124c099df84a3673ad44d8dfba"
+    sha256 cellar: :any, x86_64_linux:      "3a5565aaa0846d546ed49e6c502784068429405c3ba829b39bf380c31ad8c7db"
   end
 
   depends_on "rust" => :build
