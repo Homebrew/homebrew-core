@@ -1,8 +1,8 @@
 class Pgformatter < Formula
   desc "PostgreSQL syntax beautifier"
   homepage "https://sqlformat.darold.net/"
-  url "https://github.com/darold/pgFormatter/archive/refs/tags/v5.11.tar.gz"
-  sha256 "563619e13294b3db55d7a98a761786024ea3609d007fa94654a69a7346b8fd67"
+  url "https://github.com/darold/pgFormatter/archive/refs/tags/v6.0.tar.gz"
+  sha256 "9f826f8226629eddb4f66841a9a48d6c2ee651408597eeb1cd04032e9282cea4"
   license "PostgreSQL"
 
   bottle do
