@@ -44,6 +44,13 @@ class Dpp < Formula
   resource "sumtype" do
     url "https://code.dlang.org/packages/sumtype/1.2.8.zip"
     sha256 "fd273e5b4f97ef6b6f08f9873f7d1dd11da3b9f0596293ba901be7caac05747f"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/atilaneves/dpp/refs/tags/v#{LATEST_VERSION}/dub.selections.json"
+      strategy :json do |json|
+        json.dig("versions", "sumtype")
+      end
+    end
   end
 
   resource "unit-threaded" do
