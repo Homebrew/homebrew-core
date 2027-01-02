@@ -4,6 +4,7 @@ class Merve < Formula
   url "https://github.com/nodejs/merve/archive/refs/tags/v1.2.4.tar.gz"
   sha256 "b1658109e8b8163f49ce2a334f5f825f42d5a3f4ad9b4b356bb0ec4c9f98807d"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
 
   bottle do
