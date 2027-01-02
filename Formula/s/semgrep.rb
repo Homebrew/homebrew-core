@@ -8,6 +8,7 @@ class Semgrep < Formula
       tag:      "v1.190.0",
       revision: "59a2f3607a3f960ceec6f7e7f1d2b48292d15e68"
   license "LGPL-2.1-only"
+  revision 1
   head "https://github.com/semgrep/semgrep.git", branch: "develop"
 
   livecheck do
