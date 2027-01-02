@@ -4,6 +4,7 @@ class SwiProlog < Formula
   url "https://www.swi-prolog.org/download/stable/src/swipl-11.0.4.tar.gz"
   sha256 "d25db049f58846c5c3faed19501c0c004d13c568ac5b6e1798357efac6690bb6"
   license "BSD-2-Clause"
+  revision 1
   head "https://github.com/SWI-Prolog/swipl-devel.git", branch: "master"
 
   livecheck do
@@ -23,11 +24,16 @@ class SwiProlog < Formula
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "berkeley-db@5" # keep berkeley-db < 6 to avoid AGPL incompatibility
+  depends_on "cairo"
+  depends_on "glib"
   depends_on "gmp"
   depends_on "libarchive"
   depends_on "libyaml"
   depends_on "openssl@4"
+  depends_on "pango"
   depends_on "pcre2"
+  depends_on "sdl3"
+  depends_on "sdl3_image"
   depends_on "unixodbc"
   depends_on "utf8proc"
 
@@ -45,9 +51,11 @@ class SwiProlog < Formula
     # Remove bundled libraries
     rm_r("packages/libedit/libedit")
 
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
+
     args = %W[
-      -DSWIPL_PACKAGES_GUI=OFF
       -DSWIPL_PACKAGES_JAVA=OFF
+      -DSWIPL_PACKAGES_PYTHON=OFF
       -DCMAKE_INSTALL_RPATH=#{loader_path}
       -DSWIPL_CC=#{ENV.cc}
       -DSWIPL_CXX=#{ENV.cxx}
