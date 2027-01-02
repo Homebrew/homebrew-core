@@ -3,8 +3,8 @@ class Iproute2mac < Formula
 
   desc "CLI wrapper for basic network utilities on macOS - ip command"
   homepage "https://github.com/brona/iproute2mac"
-  url "https://github.com/brona/iproute2mac/releases/download/v1.7.7/iproute2mac-1.7.7.tar.gz"
-  sha256 "dcbad9b9d6d26e9683c0bbad5a21477558e4df4df8810ddba79005fdca84a67e"
+  url "https://github.com/brona/iproute2mac/releases/download/v1.8.0/iproute2mac-1.8.0.tar.gz"
+  sha256 "663e08f067582a56f36c2fbff9a66692b7f3e9578d6f41f11d0d40152aae7fd3"
   license "MIT"
 
   bottle do
@@ -22,8 +22,17 @@ class Iproute2mac < Formula
     libexec.install "src/ip.py" => "ip"
     libexec.install "src/bridge.py" => "bridge"
     libexec.install "src/ss.py" => "ss"
-    rewrite_shebang detected_python_shebang, libexec/"ip", libexec/"bridge", libexec/"iproute2mac.py", libexec/"ss"
-    bin.write_exec_script (libexec/"ip"), (libexec/"bridge"), (libexec/"ss")
+    libexec.install "src/tc.py" => "tc"
+    rewrite_shebang detected_python_shebang,
+                    libexec/"ip",
+                    libexec/"bridge",
+                    libexec/"iproute2mac.py",
+                    libexec/"ss",
+                    libexec/"tc"
+    bin.write_exec_script (libexec/"ip"),
+                          (libexec/"bridge"),
+                          (libexec/"ss"),
+                          (libexec/"tc")
   end
 
   test do
@@ -33,5 +42,6 @@ class Iproute2mac < Formula
     system bin/"ip", "neigh"
     system bin/"bridge", "link"
     system bin/"ss"
+    system bin/"tc", "qdisc", "show"
   end
 end
