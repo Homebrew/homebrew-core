@@ -11,6 +11,15 @@ class Blood < Formula
     "Apache-2.0" => { with: "LLVM-exception" }, # Dragonbox
   ]
 
+  bottle do
+    manifest_sha256 "79daf40cd28cc242bd7ecbf0096ddc1d68114e7c00c69eb5326beacf7efe9281"
+    sha256 arm64_golden_gate: "564ff1c87c5b2631b67976108026375a49da01f945d6ff6fb09b3bd164582538"
+    sha256 arm64_tahoe:       "72319b73b2a750db0cce9e614577238d6f5c9cb786c5802b88a2339ef7d2798a"
+    sha256 arm64_sequoia:     "6968995f0827caf4b20549b85c3115c04a01ee920d85bb37b4b4686a7371c2e7"
+    sha256 arm64_linux:       "7d3a02694dcdf024c1ca8f6a3ff7cfb73092d4a1ac202db8a5d12de047243478"
+    sha256 x86_64_linux:      "a006e04cc35e778fea2fa6390685d627841bc4339a72391e3c9270cf44c5c8a7"
+  end
+
   uses_from_macos "llvm" # Clang compiles and links everything `blood` builds
 
   on_macos do
