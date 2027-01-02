@@ -9,12 +9,12 @@ class Sqlite3ToMysql < Formula
   head "https://github.com/techouse/sqlite3-to-mysql.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e78d2797c060179327a81dfe4bd94a6d150e442b11aeaf9d5523dfef2f397e73"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c6e3d9dd0a5b5d29186a3d7a6ef0b63fa0617fccc5400d4f5834323f200b383"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab9ddc4b241fdcf85cb8ecab90b5763b8e50c3bd9a5452070ef1f7375937f7af"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bfb76d90a33d94b314f2145f6900248db3881969ed36d60be66cc5d4d7d3e145"
-    sha256 cellar: :any,                 arm64_linux:       "4959d2adfcc7cde4e4fa975659a1098663efd59f1781baeacd12bbe0a0c379eb"
-    sha256 cellar: :any,                 x86_64_linux:      "67b447c420e1624523a24be6b39bce422a8b6b62c65790dc33c1882e1238c504"
+    manifest_sha256 "c109962ef662b8bff1198a12c1805f18c56b680e37b5e741dd4cdadf7141b3f4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8cfe63dd941b62438dbaba1fcaa5844802dd4a2a2d22b5877f58dfa774f3d949"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "46bc47dee3d44b1f2e5a66ce313cdd195714916861b1da12b641924a583a33b8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "79cd07445fb57674b32f808e0016ad373dcb408035c05c1e24b16795b6ca66b8"
+    sha256 cellar: :any,                 arm64_linux:       "418f06ac495815f72d4c5d3916d5413d35b779c70ed7102a7db961d789edd757"
+    sha256 cellar: :any,                 x86_64_linux:      "cb55a577f5fa20dadc560a2e07b5faf1fe582bb0c992c634adfc5a0cc4d2a532"
   end
 
   depends_on "python@3.15"
