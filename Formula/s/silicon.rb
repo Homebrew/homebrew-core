@@ -6,16 +6,12 @@ class Silicon < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3aa5c39ba1df8fd40aad5cb8ccb2002cd2c15b51f242225de383c25cd05a0e1b"
-    sha256 cellar: :any,                 arm64_golden_gate: "112e391f010513d12ad5dcae83fa3eb7428eeb5a1d2a7d9ccf3f413280ac23ca"
-    sha256 cellar: :any,                 arm64_tahoe:       "8c4f89277fc20079a76958b8b4f6fe533cb555ecdea671f3c852ea2bbc530627"
-    sha256 cellar: :any,                 arm64_sequoia:     "3344abcb48d22efadadc415e5beff9ba197e3309e813549a3afdd459a99324f3"
-    sha256 cellar: :any,                 arm64_sonoma:      "27d8515dce15d3bef3d394794192c6b8b6b33786152c6df4ef524ca6de112126"
-    sha256 cellar: :any,                 arm64_ventura:     "8e64e4602354dff22bd4b5a7ca430842491c3b18ada1c63fc7f5cbb2ed9da945"
-    sha256 cellar: :any,                 sonoma:            "6dddd3c3a90fcbf06dfade35bc46e276bbe6027d74326b8315fe9307a0d98146"
-    sha256 cellar: :any,                 ventura:           "7fb5ed4ce9e2e6ed6ed44ad1e115090161852f129cb444a352547aca3c7b4002"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ace34668e40622982946b0611cb2abceae9f9c2bcf5168c1a33bb338793d2176"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "afe03c08e0975b4d4b1a90fdbfdf9c82767bd7b85becc71e72b4e63ed59b3074"
+    manifest_sha256 "e1c6513fa2841b2447855e5fe08b6e9c12359fcc51c931fe4dbd7c731ba9340b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8500e4d3c773afb1c06ae49ff18824d99c61d6387761690e9f9121e193698d9a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "207e347075c676c8e5b9ebd87ee09af553802fa9ba2acc6f3c58c03169c1f306"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "55239b485ad81348e53d8238a45a193e838ddbeb08d21494fcb35453ec04436d"
+    sha256 cellar: :any,                 arm64_linux:       "ad13b82327bfbf1b4d25625652c7794e5f47b782e87b14c111a894be8ef7f21d"
+    sha256 cellar: :any,                 x86_64_linux:      "039e9880ead1ef10649bd9e7094a44689218b8545e76f2f19b55c215f2165c6d"
   end
 
   depends_on "rust" => :build
