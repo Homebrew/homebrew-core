@@ -7,12 +7,12 @@ class LeafMarkdownViewer < Formula
   head "https://github.com/RivoLink/leaf.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0330ee5c3b3c866979b82552107db6c102ddf1fe133bcb6fc24e74fb21b55e00"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a240125d1770e479542b97962bd044e644a0f0c97d71cb792db9500df20220a6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c22bebb1ffb7e30ce6b76cf07d652d85218ee63f39cb5a3a440b51916cd46a60"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec6c92ad2f51cea56daf374f911454253af9c5f140d6fc93e94fe51a99735777"
-    sha256 cellar: :any,                 arm64_linux:       "b2dbaecdcbdf2432ebce423052a1ae5a4b10f58cb0a4002cdc052553289ff1eb"
-    sha256 cellar: :any,                 x86_64_linux:      "0dde592b70681f9daf94504133d3253cc103dc3cbd6320908fc17573b5924805"
+    manifest_sha256 "fd83c5542b08ffcde4ee6c37ff49a13270adec064a773d80c0de87c188247a6a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "143833eb8e20fbde575b7462a245c91b012ce184273d61b614bccd1521a64b67"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "664216b774a627ef1d0bf62c860c10563d4bc7730b7b70de2ec77990cb51045e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f43898e23ff7303947c020448dc6e45ff282a9e6319acfaa45d08594bd75e3ca"
+    sha256 cellar: :any,                 arm64_linux:       "b9f87f6c1d8f1275a1d316c3c18fc729fe67fbef4a1e13dd5e46ba61623ffabc"
+    sha256 cellar: :any,                 x86_64_linux:      "602a01d55a992baba7fd551760fee05939dadc97ad59247c1a7647d821de3ba8"
   end
 
   depends_on "rust" => :build
