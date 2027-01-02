@@ -4,6 +4,7 @@ class Gperftools < Formula
   url "https://github.com/gperftools/gperftools/releases/download/gperftools-2.19.3/gperftools-2.19.3.tar.gz"
   sha256 "7c8112efa6f7afb51d3ef0f4d5f307f16e8acd670bc63a88abf8260775d3eead"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
 
   livecheck do
