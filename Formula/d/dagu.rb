@@ -7,12 +7,12 @@ class Dagu < Formula
   head "https://github.com/dagucloud/dagu.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b1b51375921598871a5d9df7ce18acaeb2d7ef9be3330d5a4db107cd6a378788"
-    sha256                               arm64_golden_gate: "e70c11344c6aa549879f774a1bf009c08c4c589a069da1d7abe1ce4f774c9343"
-    sha256                               arm64_tahoe:       "57dd30ded40541f7d2a30dd43fc97bf52c3a9a613f78774d73130dcec871d248"
-    sha256                               arm64_sequoia:     "ae6038811a7b7d8dd968adb1747aa1d3a851c3f2e2add42272a47d94aca6d895"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "da63bb92c5c011d791c431539e5e65dd8df0d169777d223eb947f0f85687fbf2"
-    sha256 cellar: :any,                 x86_64_linux:      "59044ae2c886f578e7f2b3fb50860d7367edeec664ff0cb8189dacdf9b9889d1"
+    manifest_sha256 "361dcfed0c82de8f2b7a9a21b9301e4986800f05510e9ab4c3537e5d262dd9a7"
+    sha256                               arm64_golden_gate: "0e2e8f2f2a19960b01c21672213dcba2fc69ff7809b9ed289482cb2f68682b35"
+    sha256                               arm64_tahoe:       "5b0eb95fa17c139462def6bfaf0909ee507e4a3ad22c27d3b4148e85b16704be"
+    sha256                               arm64_sequoia:     "ce10be7b187bfa25e589d20e95d1694886aa756f1b54947f3446526523b43f03"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fcefd8dfcee7725400bd19b282025cbd0855320709f0a6642d5ac086ce321e5e"
+    sha256 cellar: :any,                 x86_64_linux:      "add7f8de8e8e4ab12df919bd39f1f221266528395961424add078064e369d9ec"
   end
 
   depends_on "go" => :build
