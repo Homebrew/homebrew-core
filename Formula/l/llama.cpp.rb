@@ -16,12 +16,12 @@ class LlamaCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "71fdf7b6b963f4d8afe28f1d17acd85d7539c1a7b0c8946fab81366b70d410df"
-    sha256 cellar: :any, arm64_golden_gate: "99f5074549c5cba199774e45a98534ef2e0382e171877e754e998d5ded320db2"
-    sha256 cellar: :any, arm64_tahoe:       "3be9bc82d27393b10e7486bd95ac32fd4f81a99e4dbb91c17ac7f26ba65b9684"
-    sha256 cellar: :any, arm64_sequoia:     "bf7370553a69a70bf0d550345177b322c2ca77f1253ac39513df37a509b2d095"
-    sha256 cellar: :any, arm64_linux:       "dd0468e2850b920bd280b959330dffee49561d71718e4d3d5a6806c1b0bd9627"
-    sha256 cellar: :any, x86_64_linux:      "a35caf1529cd1d12c06a39b9093b5af760946236b5d3d325ad9367184184eb79"
+    manifest_sha256 "9bdcfd0555cc56594bebea49df7da741cd94a63f30c3a83b8c76d5d1c77a2d6d"
+    sha256 cellar: :any, arm64_golden_gate: "1b77e2804ab678f0f4d1dbae5ce1bd392d165e27b857eacbe81ca3621d0ed6eb"
+    sha256 cellar: :any, arm64_tahoe:       "933774d8ede83b900f9003e6a540b18a0bda8c89a7d4e02ba2aff55ada9ae565"
+    sha256 cellar: :any, arm64_sequoia:     "1942abbd9863e504a4554f73fa1593932baecb54116f14705813946823d0fa63"
+    sha256 cellar: :any, arm64_linux:       "696bfb212db8a2ef99e5b6947f78541bf5f7b75b9b4dc1cc389022345c151a65"
+    sha256 cellar: :any, x86_64_linux:      "8b5c7e140928a8bf596f36a6a3bad55c8fe22827392ef144a388c22ea7968bc7"
   end
 
   depends_on "cmake" => [:build, :test]
