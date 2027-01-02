@@ -12,12 +12,12 @@ class Shimmy < Formula
   end
 
   bottle do
-    manifest_sha256 "2fcd4169890fa0a3de615624cc937f18df67e38705f54a95a04b73d940b4082d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "51273bcd9a00c8401944454a61c7b827e0ce3fc6256eaea8d74a509753941d9a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3dd6dcfc3207ec1dbe4ed6f3e44dda977baf2ec140b1ca1b04b283a9c8dc44bd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c44536f870a14ef9e0d66b42820c25e90204e926991640b50e04e221e185c11e"
-    sha256 cellar: :any,                 arm64_linux:       "211c03c94acbe0087d31f0d463c78669499406a9a57aa1609fa3ebd404c0b2f5"
-    sha256 cellar: :any,                 x86_64_linux:      "c8c75421e751ec3995e97142a94eee5db5b74cea4018a149274f0ccd0d1e583b"
+    manifest_sha256 "de18bea0cff2985cff5467f40a771f29544978a0972a760baaf6bd5de02b2f76"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06355ca2f4dfdef14049723561a8166049b251f7ed70025941d3ffcf78800711"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04c04adcdff62c70c25b57efebb44f9dce90abcfbb91e61c18a88d9aefee5a5e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7681a80c4ec112f9453c20ebd7bb181532d16d63c4cb4ce22950ab194b1f69ca"
+    sha256 cellar: :any,                 arm64_linux:       "6f0e35df4746d6184883dafc83fe95725666b70b73db79724de1780e889ee422"
+    sha256 cellar: :any,                 x86_64_linux:      "b8b242df57910393e9070a43cdcc457c8b8cabeb66a4f533994a48c5c38d792f"
   end
 
   depends_on "cmake" => :build # for llama-cpp-sys-2
