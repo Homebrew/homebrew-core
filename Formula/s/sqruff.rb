@@ -1,18 +1,18 @@
 class Sqruff < Formula
   desc "Fast SQL formatter/linter"
   homepage "https://github.com/quarylabs/sqruff"
-  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.45.0.tar.gz"
-  sha256 "d29ca7297214b937a8b0722b5236aef19d46a296876c61bbfd91daad32641e34"
+  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.46.0.tar.gz"
+  sha256 "8a9d2f025c43eed3fa8d0c2181e3c796c76d88968caf9eb42d09acdff3b41e6c"
   license "Apache-2.0"
   head "https://github.com/quarylabs/sqruff.git", branch: "main"
 
   bottle do
-    manifest_sha256 "88351b35ba193ba4dd85603e5296ecde6fe72bc63beeaa411010cddc6ae8e927"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b778ce29e4b1291df552b8ffb5968ee9eee530d3aacb75c45d3427c2eb48aa6c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cfcfdd4b28aa18fcd159bd60eed81aaea4e70a12eb92d910bee16b965a97b88"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ecbdbaa474e2276788bd8d90c9b668a4e4e32e9e25456c7ac75c475bf73e27b"
-    sha256 cellar: :any,                 arm64_linux:       "9853495d653562ef200b71ae02af5fc01f24aa0dc99f601e92934e142b612b53"
-    sha256 cellar: :any,                 x86_64_linux:      "5b7906678e3a867fed237d5816f8a2f1400526d91a70b947816dd10309eb1928"
+    manifest_sha256 "88268d3b8de42acb5db251d1ce13091ddd9b02377501d61a43bb83d285c5fc97"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "501a8fe8a0c2af1f5a2eff737b3d903d3c43019e3dc8164ff36e4885018d313a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a29ca92e2abd32a9f25f513fa3acf9af561a4d879d7e4e22d8a62ae9eee5d3c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "96e1f82e03bbffb540eee376ba5a50dcc884bbc45ab6f91cde053ef296037c38"
+    sha256 cellar: :any,                 arm64_linux:       "acc73cf9a1377ed8d8d9c0d8a5e9ed4dbc652e33ec7d439377eb93ceb4adf668"
+    sha256 cellar: :any,                 x86_64_linux:      "472036b8d0e1e4c74a07332673346fc2361a05b33e15a319bdcc073c536c4810"
   end
 
   depends_on "rust" => :build
