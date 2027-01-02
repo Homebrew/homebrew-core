@@ -5,6 +5,7 @@ class DotnetAT9 < Formula
   url "https://github.com/dotnet/dotnet/archive/refs/tags/v9.0.124.tar.gz"
   sha256 "fd055e20d087763e500538af70742f8f9d4c61395b38eca5c0ebf76722232a9c"
   license "MIT"
+  revision 1
   compatibility_version 1
 
   livecheck do
