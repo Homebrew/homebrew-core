@@ -1,19 +1,18 @@
 class Prr < Formula
   desc "Mailing list style code reviews for github"
   homepage "https://github.com/danobi/prr"
-  url "https://github.com/danobi/prr/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "891d8b2bc0397027e909750ac7891ca3d6e215acab59a48d5b2da35e60b45b8c"
+  url "https://github.com/danobi/prr/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "fe69ddf90509c5ac87275605697f9d1c7c7262c462e0e19bea3c44cb8b4b4709"
   license "GPL-2.0-or-later"
-  revision 2
   head "https://github.com/danobi/prr.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2f8441fd95980695988291c26cc9e09514b8bdce364ab02b5fa2d72ea7e3d2ef"
-    sha256 cellar: :any, arm64_golden_gate: "33ebaf474fbe15fe58f212ebfd665143b1e9f0e0206fa163f94d2d034332944a"
-    sha256 cellar: :any, arm64_tahoe:       "f617a5b2c66edeb0ec30113b37daa15bb9e958c02e572375d6f9063aaa8184bf"
-    sha256 cellar: :any, arm64_sequoia:     "d9a77cb08161e0d7edfb917eca8f5f45c1d73915eb70e0155962d8994187480d"
-    sha256 cellar: :any, arm64_linux:       "5d3e98070a4c95652ee2f3737ad9acc12bb23f654d226e8f8ac90a6cf2f83051"
-    sha256 cellar: :any, x86_64_linux:      "74c0a196759ef98a3f8c0d540c8f91dfb276a2675f103d560fd64ed8b07419c0"
+    manifest_sha256 "e4aa9817f5838dd88091feb8546aadb160f1e56603854e5caa2da40abea9b29b"
+    sha256 cellar: :any, arm64_golden_gate: "1386e711bb3b8fe2786b27bdf3d7e73ce1b88d1c9c562cc1199d5f8b23413cef"
+    sha256 cellar: :any, arm64_tahoe:       "4cd9752e8532618a77c723475129faab621f94a8609cb727e35d6f440f9742a2"
+    sha256 cellar: :any, arm64_sequoia:     "198cee6f1441df75914331cc52167ece42c68fc67f333afd0daa5059c6df2d3c"
+    sha256 cellar: :any, arm64_linux:       "0951d4ee1e6b7228578f27d03f4f8fa02b9ddd10c0f8b9983b50814273b99d6a"
+    sha256 cellar: :any, x86_64_linux:      "fc6014bb95bfd7774d7a34f22cc0da577783eb7b7ef639acd723925089f1fb46"
   end
 
   depends_on "pkgconf" => :build
@@ -22,14 +21,6 @@ class Prr < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
-  end
-
-  # Support libgit2 2.0
-  patch do
-    url "https://github.com/danobi/prr/commit/45fc537466a359a6fd1502eac6a2808b9d72050b.patch?full_index=1"
-    sha256 "bc46ab8e33dd9a0f29e01aeaf1a3aadb063408704c7361c03903b6706c19a74c"
-    type :unofficial
-    resolves "https://github.com/danobi/prr/pull/84"
   end
 
   deny_network_access!
