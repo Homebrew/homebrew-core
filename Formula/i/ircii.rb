@@ -1,9 +1,9 @@
 class Ircii < Formula
   desc "IRC and ICB client"
   homepage "http://www.eterna23.net/ircii/"
-  url "https://ircii.warped.com/ircii-20260115.tar.bz2"
-  mirror "https://deb.debian.org/debian/pool/main/i/ircii/ircii_20260115.orig.tar.bz2"
-  sha256 "a42749250a5eee0a57db3b72fe709bd6b8b81ec76c04c4f89f0878ef899168eb"
+  url "https://ircii.warped.com/ircii-20261231.tar.bz2"
+  mirror "https://deb.debian.org/debian/pool/main/i/ircii/ircii_20261231.orig.tar.bz2"
+  sha256 "cc62e234da60deac974fae3a40ab33c5c7c411b7bba8782613f87a02fbf15c94"
   license all_of: [
     "BSD-3-Clause",
     "BSD-2-Clause",
