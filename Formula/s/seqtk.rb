@@ -6,12 +6,12 @@ class Seqtk < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7279ef3848b2229cf2e6baed90ee4c4077c1274b99dc500a72f0c0eb6393e5e0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d8e1dfd53710a82aa9326729c125b0da014d875db7f00d804b95b4d37d4fa14"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5d9c364ea31761c3bfbcfa0eed513f83da99e73a371edb25b16b8dec46ad9b45"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f7f134374a41269bd192dccce435186393124fb41d2c3368f8075f8aa37a2f38"
-    sha256 cellar: :any,                 arm64_linux:       "6a28f16d27210826f62c7377b5d040d7a7260acb85074fcf822b51ee0e643c15"
-    sha256 cellar: :any,                 x86_64_linux:      "ff7d6e293ab1a0ac091f8ea9fdc08ae74cb71e189c85518bc0580666035e6884"
+    manifest_sha256 "d0599a6081c13eec89b30f4f6cd8ce19cd36a079aa740191774db95b13906de5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3aee0d4a974623511f2854c72b461e049235fe6c0b96c381b2717191edb97a85"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82ac50b0db6a217ea916cded8cef51d8b6d3c840fb519a7668015787b5214cc4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8372402e380161ba634b9ce43712ea8ea978fea761baed98edf37b82fcbe66a"
+    sha256 cellar: :any,                 arm64_linux:       "b4b37a7edefa29cbe056dad7ec9ce92bcdc0c96f28c3a848d0b337b72682866f"
+    sha256 cellar: :any,                 x86_64_linux:      "6263bd6bd4e1d0f7f45dafb0cb13d7e18af11474d54d0cf600e04c2f374f085a"
   end
 
   on_linux do
