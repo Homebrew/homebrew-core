@@ -6,12 +6,12 @@ class Sq < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "da304149272287569954b41ccfd1aedc66e0d4b09a14fe2e776b0fba63cca635"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0950220b656177d9fa9d5d0156f5a45e694a5c63b4ab8a22485e83f52593ed7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3086c691f2cf05512e30cfc1e96419f9fa7ac2a1ac63565c9fc786743c2262ab"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3faf8066badc09f900afeb59f55be56aae7e00da4448a328837ca765546adca0"
-    sha256 cellar: :any,                 arm64_linux:       "32d20271eeb11fbaf52c87ae31a0b5e1c6edbd01a6411f3f7cfae9eac1f14b44"
-    sha256 cellar: :any,                 x86_64_linux:      "1b4405328bb751caaa2ae08a08d517de304ef8bb14139b1a3dcf343fa08c0ce6"
+    manifest_sha256 "d86c0977461973640f768a2c04be0f02d6b5818a8b7b239152d257559d2b8839"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "83f88bb0a45712dff469d8cb38418463e366037947483081c9b2ea651666f542"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cb1659e06afdad564040636d348360f05c673ef779f2540af4feeb2653ce529a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bd599e0dcde009f33fedbac8fabc55d44eff1e5adb4b22b1b9c140b81f0e4d6c"
+    sha256 cellar: :any,                 arm64_linux:       "810474d41f9f62834b9b79cfb15272ffe460cec7e065d216cf2f05962f716739"
+    sha256 cellar: :any,                 x86_64_linux:      "2a5fb460ba7e002b4c73a567cb45997ab6aa17c3897fff9082adbeb246ad380f"
   end
 
   depends_on "go" => :build
