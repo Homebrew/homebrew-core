@@ -1,13 +1,13 @@
 class PhpCsFixer < Formula
   desc "Tool to automatically fix PHP coding standards issues"
   homepage "https://cs.symfony.com/"
-  url "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/download/v3.95.33/php-cs-fixer.phar"
-  sha256 "b5250585d52f38ab769a53af0be737ae8723aaf67e2f195ebdbae8a086e7a5f0"
+  url "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/download/v3.96.2/php-cs-fixer.phar"
+  sha256 "acee56c9c4ccba8fec46ed4cda372390ea3e140aa009f501ca43ee93024b0f43"
   license "MIT"
 
   bottle do
-    manifest_sha256 "247d3bd4cdbb98a5ffe28c211b14355c933bb1744ce13a3d6b0e442ba31ce59b"
-    sha256 cellar: :any_skip_relocation, all: "4618a45c171e401bef8cd712156fbc906bfd3f4c8b92d8e38e5535f6442d3cf7"
+    manifest_sha256 "72865014990696b828b85528b7e8c7e16689685a87ba89437791e8109598bf3d"
+    sha256 cellar: :any_skip_relocation, all: "e1102b9d9e8bc067b621ef6a054d968ce728a0c19cf881eeec18cbb95d9aaee5"
   end
 
   # TODO: switch to unversioned php
