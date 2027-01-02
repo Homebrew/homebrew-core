@@ -10,7 +10,7 @@ class AircrackNg < Formula
     "GPL-2.0-or-later",
     "GPL-2.0-or-later" => { with: "cryptsetup-OpenSSL-exception" },
   ]
-  revision 2
+  revision 3
 
   bottle do
     manifest_sha256 "8d11d976297f903d64d8b5e4ab3fcd09c75383cd34f273ba60e5a9f724f5a516"
@@ -52,6 +52,13 @@ class AircrackNg < Formula
     url "https://github.com/aircrack-ng/aircrack-ng/commit/f7d65bdbdd83ba8ae4ea0f145939da7a5a2fb0d1.patch?full_index=1"
     sha256 "98a675f0bca1fc7a8e85b8ac67f1a0e554aae824679b849b0e41f77d2d84a69f"
     type :backport
+  end
+
+  # Fix airodump-ng mutex initialization on macOS, upstream PR ref, https://github.com/aircrack-ng/aircrack-ng/pull/2742
+  patch do
+    url "https://github.com/aircrack-ng/aircrack-ng/commit/ed4297c6cb7fe35939f5c8fdfa8f20a09116bd34.patch?full_index=1"
+    sha256 "455d3858685c3f78136ee842c97e4f447eae783b9a627af03d50810af78a519e"
+    type :unofficial
   end
 
   # Remove root requirement from OUI update script. See:
