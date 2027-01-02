@@ -1,8 +1,8 @@
 class Workerd < Formula
   desc "JavaScript and WebAssembly runtime for Cloudflare Workers"
   homepage "https://github.com/cloudflare/workerd"
-  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261223.1.tar.gz"
-  sha256 "cf61a2b79fd908035c3607c7d978a2c9b96f69b9efbfcaf5783bf2a25a236752"
+  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261229.1.tar.gz"
+  sha256 "e19a99a41d4928fb7b25033b10e84bc1ed766f55976225ed5127e70527da5e92"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/cloudflare/workerd.git", branch: "main"
@@ -13,11 +13,11 @@ class Workerd < Formula
   end
 
   bottle do
-    manifest_sha256 "ef8780fd5a6cbf9034f9628e5571a138a44fd2aac00f31c21bd1d8dbff981efe"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b15bb823feb13089d9334ae9492b6d7a8903e49ffa8b6d33c162726fd1ab09fb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b15bb823feb13089d9334ae9492b6d7a8903e49ffa8b6d33c162726fd1ab09fb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "61f5a7640e06fe2bb52c46035fe65797478b88861f4fb96ec2000f7901a4e2d7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3a6cb319954364f71bc4300345408f8426ca91460488f017a1d2cec32603811e"
+    manifest_sha256 "1982be06ee6fa7a4222f62ab1692b001441c5b09c427061bea4394dd62a60794"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4f6e0dc7422b6471301fe45e64a03e3f432e4f6af61f25a8fa329213846d1f65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4f6e0dc7422b6471301fe45e64a03e3f432e4f6af61f25a8fa329213846d1f65"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "aa181c806928ca398da34764389008664c198038aa09e1a293cfb51c40ec7358"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "266bd9766c961d4e37321b0d4aee96b6b51244d50b0cc4ab1b41021dc8852715"
   end
 
   depends_on "bazel" => :build
@@ -66,6 +66,7 @@ class Workerd < Formula
         s.gsub!(/^    "(?:llvm|sysroot)_linux_\w+",\n/, "")
         s.gsub! '"BORING_BSSL_NO_LINK": "1",', <<~STARLARK.chomp
           "BORING_BSSL_NO_LINK": "1",
+                  "BINDGEN_EXTRA_CLANG_ARGS": "-DBORINGSSL_PREFIX=bssl_bzl",
                   "LIBCLANG_PATH": "#{formula_opt_lib("llvm")}",
         STARLARK
       end
