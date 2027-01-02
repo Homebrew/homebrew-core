@@ -30,16 +30,43 @@ class Tailwindcss < Formula
   resource "@tailwindcss/aspect-ratio" do
     url "https://registry.npmjs.org/@tailwindcss/aspect-ratio/-/aspect-ratio-0.4.2.tgz"
     sha256 "858df3d82234e12e59e6f8bd5d272d1e6c65aefcb4263dac84d0331f5ef00455"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tailwindlabs/tailwindcss/refs/tags/v#{LATEST_VERSION}/pnpm-lock.yaml"
+      regex(/^v?(\d+(?:\.\d+)+)/i)
+      strategy :yaml do |yaml, regex|
+        dependencies = yaml.dig("importers", "packages/@tailwindcss-standalone", "dependencies")
+        dependencies&.dig("@tailwindcss/aspect-ratio", "version")&.[](regex, 1)
+      end
+    end
   end
 
   resource "@tailwindcss/forms" do
     url "https://registry.npmjs.org/@tailwindcss/forms/-/forms-0.5.11.tgz"
     sha256 "6180fcab09668a498d17c89ca11b54825c5ee6b6fc6d1343ad6fa558d9828c50"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tailwindlabs/tailwindcss/refs/tags/v#{LATEST_VERSION}/pnpm-lock.yaml"
+      regex(/^v?(\d+(?:\.\d+)+)/i)
+      strategy :yaml do |yaml, regex|
+        dependencies = yaml.dig("importers", "packages/@tailwindcss-standalone", "dependencies")
+        dependencies&.dig("@tailwindcss/forms", "version")&.[](regex, 1)
+      end
+    end
   end
 
   resource "@tailwindcss/typography" do
     url "https://registry.npmjs.org/@tailwindcss/typography/-/typography-0.5.20.tgz"
     sha256 "a4744ab51d0e2bdbb84a0c7e3af7163f38e567efc2bb2c56a039e45c6643b7c4"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/tailwindlabs/tailwindcss/refs/tags/v#{LATEST_VERSION}/pnpm-lock.yaml"
+      regex(/^v?(\d+(?:\.\d+)+)/i)
+      strategy :yaml do |yaml, regex|
+        dependencies = yaml.dig("importers", "packages/@tailwindcss-standalone", "dependencies")
+        dependencies&.dig("@tailwindcss/typography", "version")&.[](regex, 1)
+      end
+    end
   end
 
   allow_network_access! :build
