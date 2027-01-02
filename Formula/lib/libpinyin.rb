@@ -56,7 +56,13 @@ class Libpinyin < Formula
   # To update this resource block, the URL can be found in data/Makefile.am.
   resource "model" do
     url "https://downloads.sourceforge.net/libpinyin/models/model20.text.tar.gz"
+    version "20"
     sha256 "59c68e89d43ff85f5a309489499cbcde282d2b04bd91888734884b7defcb1155"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/libpinyin/libpinyin/refs/tags/#{LATEST_VERSION}/data/Makefile.am"
+      regex(/model[._-]?v?(\d+(?:\.\d+)*)\.text\.t/i)
+    end
   end
 
   deny_network_access!
