@@ -1,15 +1,27 @@
 class Metis < Formula
   desc "Programs that partition graphs and order matrices"
-  homepage "https://papers.karypis.org/glaros/software/metis/overview.html"
-  url "https://papers.karypis.org/glaros/files/sw/metis/metis-5.1.0.tar.gz"
-  mirror "https://ftp.mcs.anl.gov/pub/pdetools/spack-pkgs/metis-5.1.0.tar.gz"
-  sha256 "76faebe03f6c963127dbb73c13eab58c9a3faeae48779f049066a21c087c5db2"
+  homepage "https://github.com/KarypisLab/METIS"
   license "Apache-2.0"
   compatibility_version 1
+  head "https://github.com/KarypisLab/METIS.git", branch: "master"
 
-  livecheck do
-    url :homepage
-    regex(%r{href=.*?/metis[._-]v?(\d+(?:\.\d+)+)\.t}i)
+  stable do
+    url "https://github.com/KarypisLab/METIS/archive/refs/tags/v5.2.1.tar.gz"
+    sha256 "1a4665b2cd07edc2f734e30d7460afb19c1217c2547c2ac7bf6e1848d50aff7a"
+
+    # Backport to build with latest CMake
+    patch do
+      url "https://github.com/KarypisLab/METIS/commit/350931887dfc00c2e3cb7551c5abf30e0297126a.patch?full_index=1"
+      sha256 "1cda50eacbe5b43051f5115a9ce4d08b39e2380a1253a018356169ba617394d8"
+      type :backport
+    end
+
+    # Backport to fix shared library build
+    patch do
+      url "https://github.com/KarypisLab/METIS/commit/d35827857a71f0579b1d46e4c15935af3e4f8927.patch?full_index=1"
+      sha256 "adedf2fdbb3234e0bda41627b31777b2c4975987cb7eaacbe99d89e6d4075c38"
+      type :backport
+    end
   end
 
   bottle do
@@ -30,17 +42,14 @@ class Metis < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "gklib"
 
   deny_network_access!
 
   def install
-    # Fix build with CMake 4.0+.
-    inreplace "CMakeLists.txt",
-              "cmake_minimum_required(VERSION 2.8)",
-              "cmake_minimum_required(VERSION 3.10)"
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}"
 
-    system "make", "config", "prefix=#{prefix}", "shared=1"
+    system "make", "config", "prefix=#{prefix}", "shared=1", "gklib_path=#{formula_opt_prefix("gklib")}"
     system "make", "install"
 
     pkgshare.install "graphs"
