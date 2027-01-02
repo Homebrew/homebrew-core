@@ -5,6 +5,7 @@ class DotnetAT8 < Formula
   url "https://github.com/dotnet/dotnet/archive/refs/tags/v8.0.134.tar.gz"
   sha256 "31a554bc7b0bb1e069748a4e55aafa2b44397911bcde53a304960ac60ba1ca9a"
   license "MIT"
+  revision 1
   compatibility_version 1
 
   livecheck do
