@@ -4,6 +4,7 @@ class Kagent < Formula
   url "https://github.com/kagent-dev/kagent/archive/refs/tags/v1.1.1.tar.gz"
   sha256 "8c839ba748983477bd35ecc078f9f17f947288cb362b797f0c65d861ed58a71e"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/kagent-dev/kagent.git", branch: "main"
 
   bottle do
@@ -26,10 +27,14 @@ class Kagent < Formula
 
   def install
     cd "go" do
+      # `kagent install` needs the Substrate chart version pinned in go.mod.
+      substrate_version = File.read("go.mod")[%r{=> github\.com/kagent-dev/substrate v(\S+)}, 1]
+
       ldflags = %W[
         -X github.com/kagent-dev/kagent/go/core/internal/version.Version=#{version}
         -X github.com/kagent-dev/kagent/go/core/internal/version.GitCommit=#{tap.user}
         -X github.com/kagent-dev/kagent/go/core/internal/version.BuildDate=#{time.strftime("%Y-%m-%d")}
+        -X github.com/kagent-dev/kagent/go/core/internal/version.SubstrateVersion=#{substrate_version}
       ]
       system "go", "build", *std_go_args(ldflags:), "./core/cli/cmd/kagent"
     end
@@ -49,5 +54,19 @@ class Kagent < Formula
 
     assert_match 'unknown field "kagent_url"',
       shell_output("#{bin}/kagent config validate --config config.yaml 2>&1", 1)
+
+    # `install` must know its chart versions before it first calls helm.
+    (testpath/"stub/helm").write <<~SH
+      #!/bin/sh
+      touch "#{testpath}/helm-called"
+      exit 1
+    SH
+    chmod 0755, testpath/"stub/helm"
+
+    with_env(PATH: "#{testpath}/stub:#{ENV["PATH"]}") do
+      output = shell_output("#{bin}/kagent install --provider Ollama --dry-run 2>&1", 1)
+      refute_match "requires an explicit released version", output
+    end
+    assert_path_exists testpath/"helm-called"
   end
 end
