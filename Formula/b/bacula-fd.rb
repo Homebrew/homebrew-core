@@ -35,9 +35,9 @@ class BaculaFd < Formula
     type :unofficial
   end
 
-  # Apply Ubuntu patch to support OpenSSL 4. Used by Fedora too.
+  # Apply Debian patch to support OpenSSL 4.
   patch do
-    url "https://git.launchpad.net/ubuntu/+source/bacula/plain/debian/patches/ubuntu/openssl-4-ftbfs.patch?id=0ff2f2f11dee0bbdfb5059d35379088fbe7ae5ab"
+    url "https://salsa.debian.org/bacula-team/bacula/-/raw/e01b0ead276d1a9c1dfe7fd51ad1c03779102788/debian/patches/upstream/006-compatibility_patch_for_openssl4"
     sha256 "841443a121aa2d61c8156a7e9029113ea659cc24d2d610c2d93a498655272ab8"
     type :unofficial
     resolves "https://gitlab.bacula.org/bacula-community-edition/bacula-community/-/work_items/2771"
