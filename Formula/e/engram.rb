@@ -7,12 +7,12 @@ class Engram < Formula
   head "https://github.com/Gentleman-Programming/engram.git", branch: "main"
 
   bottle do
-    manifest_sha256 "333461cd009866b0bf751ef82e582fb582d84d62f8c61e4b3d3824668fd71868"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3d4b32aaef7443b3f146030e03cbbbc19c864b4a0755315132cd671b1e9df57"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3d4b32aaef7443b3f146030e03cbbbc19c864b4a0755315132cd671b1e9df57"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a3d4b32aaef7443b3f146030e03cbbbc19c864b4a0755315132cd671b1e9df57"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ccce6e7f83304af3312ccbd5294f65f9c37e4ca088bbbfbafc82e50f9ddb50fc"
-    sha256 cellar: :any,                 x86_64_linux:      "9fff20246115926bf8873b9adf8372f72a9f1d08407330dda94b43d2a859f846"
+    manifest_sha256 "6b29fb5ff2d0bf6c28a5fdcea88696e26fe7f8793223d13c7f077b40cde3da8e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6c5356d151931b4576c306896781923f05802f486c17b4308863917c0c3407b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6c5356d151931b4576c306896781923f05802f486c17b4308863917c0c3407b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c6c5356d151931b4576c306896781923f05802f486c17b4308863917c0c3407b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6d7dc9819f1e37c56217c410f5c8530ce9c338dff098e3d6e7c095d1b90207eb"
+    sha256 cellar: :any,                 x86_64_linux:      "9a8aea8d7d225fe15e7dc6fc6b22a325601a47e7278316551ee081028a8517e1"
   end
 
   depends_on "go" => :build
