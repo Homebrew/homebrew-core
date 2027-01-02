@@ -6,12 +6,12 @@ class Morphe < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "f652c0602f070c44fd2c2ed139cd6accac268150fb84aede0bb590653827f92f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "697a2cc25c7703797fea87aef0d8222297211b0cc3ac7a96bb0ce4a5ac500f93"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "697a2cc25c7703797fea87aef0d8222297211b0cc3ac7a96bb0ce4a5ac500f93"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "697a2cc25c7703797fea87aef0d8222297211b0cc3ac7a96bb0ce4a5ac500f93"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5437695a4e05165b0dcdaff1da297625d8c31cf04bfd289186ada1f6216c052c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5437695a4e05165b0dcdaff1da297625d8c31cf04bfd289186ada1f6216c052c"
+    manifest_sha256 "d2ecfaa5f26240a421d37c756184f9acdcb1417cb8db494141ba452293729a9c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaa119f25d1e928e18243e85ef941b9b58349af4a9c3567c1443fb02deb9529e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eaa119f25d1e928e18243e85ef941b9b58349af4a9c3567c1443fb02deb9529e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eaa119f25d1e928e18243e85ef941b9b58349af4a9c3567c1443fb02deb9529e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "516e23cf91e5fdcdadd7163f4294c6e493f2c2ce8eba0465e462b52d70e37aa5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "516e23cf91e5fdcdadd7163f4294c6e493f2c2ce8eba0465e462b52d70e37aa5"
   end
 
   depends_on "gradle" => :build
