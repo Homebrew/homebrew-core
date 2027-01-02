@@ -9,12 +9,12 @@ class Libspiro < Formula
   head "https://github.com/fontforge/libspiro.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a3a250f8a912c1e652434f4c4aee96bbd6a08f0bf8fa019e1170595bcd5f195a"
-    sha256 cellar: :any, arm64_golden_gate: "41c783e42e734683e2cea915948b21c2ea709337b9ee50a74483995fd1af2b5e"
-    sha256 cellar: :any, arm64_tahoe:       "385cd095ca848cd3ee2eed331da91a284ea09e1b9beb8662a0a4fb3c05779e3b"
-    sha256 cellar: :any, arm64_sequoia:     "079e3568e855bcc6bd2f145ad5f172f458c9fc9eb86777a2b493ff512e3880bc"
-    sha256 cellar: :any, arm64_linux:       "61131e98a444a0adb43de3e1d7ddfed26c75f3145e4888ebffe57fe305a559c7"
-    sha256 cellar: :any, x86_64_linux:      "2c91bc8a92f9297ef4342454eac99398d3661b2bd25b7d7922c98c9b08a3df6c"
+    manifest_sha256 "d12e35be8910856746f80760d42d92d53bd1458d74d3e1466e143a6bc7cb033d"
+    sha256 cellar: :any, arm64_golden_gate: "b17cee05417bc1a7e64293f019c78953c034bbb902091ca9d7255ed946b90c66"
+    sha256 cellar: :any, arm64_tahoe:       "f4437fa684d9057c491dcea64b14651f00dcbd1974477829a79690e5f63bb9f3"
+    sha256 cellar: :any, arm64_sequoia:     "c611482a46b00616ff1af6bb31a1a5d0ee783b211cbbca5e8c229fd3fb40a710"
+    sha256 cellar: :any, arm64_linux:       "c65b032e7c8ff3dbf9483f07576c909430538dd40f33d0f88a91e9d4f7bb6196"
+    sha256 cellar: :any, x86_64_linux:      "c434374538178e7cf088c952ae2707b3770637406ec01702e88255b945da1de4"
   end
 
   depends_on "autoconf" => :build
