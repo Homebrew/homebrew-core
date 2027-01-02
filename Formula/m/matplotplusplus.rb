@@ -6,15 +6,12 @@ class Matplotplusplus < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "a501f52fd3e88678efc058d62edad8b2fa12849813744ce86a71269c089537f2"
-    sha256 cellar: :any,                 arm64_golden_gate: "012cb300c56c28610b787224b53685e7a4cc50f861e37c45fc42f6691b58b720"
-    sha256 cellar: :any,                 arm64_tahoe:       "12afe3a93bd74cc8c1039cfe96eec69e9ad490de007b89dd2dee691848fc4a94"
-    sha256 cellar: :any,                 arm64_sequoia:     "b5c2fff54b01a15975ab60daf1b38908c0bd5772be34b07417e4e3e55c8d500e"
-    sha256 cellar: :any,                 arm64_sonoma:      "7c5bbc02ddef5de8311d9635b53c8abb40fea9619beffe32b656a9e3aff9b06e"
-    sha256 cellar: :any,                 sonoma:            "ef278a8c8acbad0e5cb1984fc4eae897beb79d698552ef7f1d051679305448e5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b53553604ff956b056570d08fa562c43cd7f5d54160ad02bf654dbb03807dcec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4221d3f2856320db0988a6661bdf045fd82b62145fc51b46e87e822752249eb3"
+    manifest_sha256 "bb9be2ef02f5c6426e5e99085a1aeade612686022420e3c5f281f9517e47648f"
+    sha256               arm64_golden_gate: "34ef205b9f7272871fa4d4855a8f9ae9b19fd031f70db609c975a8b92df11bf6"
+    sha256               arm64_tahoe:       "48f850cbf18798adf5086e8bcc91336bad2dc752533e0f021c5ef899f6a75333"
+    sha256               arm64_sequoia:     "0961ec84e0957b0a2975d3a874e5750fbab0588ad6268b70a24cb513a2648017"
+    sha256 cellar: :any, arm64_linux:       "af420f908b7f3534b4466a5b874fc1b39a0a2c32695a1e93154d85c58777d98f"
+    sha256 cellar: :any, x86_64_linux:      "6cb478db8bb035aaae45a58499be0999472aa9c7c49486a08a86b869ce65a00c"
   end
 
   depends_on "cmake" => :build
