@@ -12,12 +12,12 @@ class I2p < Formula
   end
 
   bottle do
-    manifest_sha256 "f801da3a99fe0405c7a0fda9c33e8ab5a15075f0b7bf443ca10f36d5f2bbf6b4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "793e798ff3a1ecb9b8ed8614db769b2e81f5c938c2f065dc161d6d3d202a1ae8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "00794a527eacd50af812e3b7eca0843a11e00559e950137cf87c767e56af1560"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1a2cca3beb80acd9de2ae5f4a3e1f4e2ba13b836d3876890bfee19068059c3d9"
-    sha256 cellar: :any,                 arm64_linux:       "83a09bc79380d3d7663575489ae2edbedff410481ebf8c9b0476a48b23eff9f1"
-    sha256 cellar: :any,                 x86_64_linux:      "a0d2fdc73661c8a47636b7750f22434eed69c06170160934c9d67a324794db09"
+    manifest_sha256 "b5c4534483aae2f570a2b99bc53a23c7944e124b1bf2788177fd23cdcfd813ae"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f14b3c88e5bba2549623c7da407255ac882fbb67d56a8cd392fbc83f44ab027f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ffb19fb1a65d07e7c9f04ac971f5ebac626640629c93f8bb1be964c01bf83ee2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbadb546ad976cb656022609bc0c728d2adede2fa5add0e7beb3352972cd69d2"
+    sha256 cellar: :any,                 arm64_linux:       "5e6adc04306b62deccacd674e5f5955b9b5ca01f9fcbddf0cbfd59e4d6156ce6"
+    sha256 cellar: :any,                 x86_64_linux:      "1b32e3c795f4d7e217b8fc483f91da3bb00eaab53e3fdf1432bd5a909a20e008"
   end
 
   depends_on "ant" => :build
