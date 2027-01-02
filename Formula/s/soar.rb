@@ -1,8 +1,8 @@
 class Soar < Formula
   desc "Fast, modern package manager for Static Binaries, Portable Formats and more"
   homepage "https://soar.qaidvoid.dev"
-  url "https://github.com/pkgforge/soar/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "942e9aa9e34dbe696c11ace35ca35859a73560b3cf3c155155fc233ca19699ff"
+  url "https://github.com/pkgforge/soar/archive/refs/tags/v0.15.1.tar.gz"
+  sha256 "d930a1a8dd6120ca7805eccc415d6f837f03cc0008cb3153a98a0ff5f83f0444"
   license "MIT"
   head "https://github.com/pkgforge/soar.git", branch: "main"
 
