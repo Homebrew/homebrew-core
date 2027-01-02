@@ -31,6 +31,10 @@ class Zsv < Formula
       --ncurses-dynamic
     ]
 
+    # Define PREFIX="" for INI config on *nix systems
+    # For more detaiils, see comment in app/cli_ini.c
+    ENV.append_to_cflags '-DPREFIX=\"\"'
+
     system "./configure", *args, *std_configure_args
     system "make", "install", "VERSION=#{version}", "PCRE2_STATIC="
   end
