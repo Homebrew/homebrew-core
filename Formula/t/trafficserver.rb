@@ -5,6 +5,7 @@ class Trafficserver < Formula
   mirror "https://archive.apache.org/dist/trafficserver/trafficserver-10.2.2.tar.bz2"
   sha256 "f4be2b5cd49d50414d520e64b4aa6695a1d5be3ab9f1c115d1bc88c78afabe9d"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/apache/trafficserver.git", branch: "master"
 
   bottle do

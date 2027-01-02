@@ -4,6 +4,7 @@ class Tarantool < Formula
   url "https://hb.bizmrg.com/tarantool_repo/sources/tarantool-3.10.0.tar.gz"
   sha256 "64fd4dc2289f56cc9176d88495798d6c408b3dc657f107518cbc6d3b09331f2a"
   license "BSD-2-Clause"
+  revision 1
   version_scheme 1
   head "https://github.com/tarantool/tarantool.git", branch: "master"
 

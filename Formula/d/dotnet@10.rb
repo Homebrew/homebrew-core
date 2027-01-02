@@ -5,6 +5,7 @@ class DotnetAT10 < Formula
   url "https://github.com/dotnet/dotnet/releases/download/v10.0.405/release.json"
   sha256 "3b0d0733c53ac2c95cf5ffeea39c776c54f4c26e9c1ab1d450ab1ac516b908fd"
   license "MIT"
+  revision 1
   compatibility_version 1
 
   livecheck do

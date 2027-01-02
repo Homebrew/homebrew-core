@@ -4,7 +4,7 @@ class Gnuradio < Formula
   desc "SDK for signal processing blocks to implement software radios"
   homepage "https://www.gnuradio.org/"
   license "GPL-3.0-or-later"
-  revision 13
+  revision 14
 
   stable do
     url "https://github.com/gnuradio/gnuradio/archive/refs/tags/v3.10.12.0.tar.gz"

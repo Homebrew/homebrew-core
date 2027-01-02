@@ -6,6 +6,7 @@ class Memray < Formula
   url "https://files.pythonhosted.org/packages/6e/e2/2536dba911c85a3c7aacf152f4a88c432517f9df9fd4cf50ac85b392b37a/memray-1.21.1.tar.gz"
   sha256 "33dc678db4a9b56c36c8b772336bf18f32ac4e7a72fe04b5baec289e25261fc4"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     manifest_sha256 "c21d65846673414e612cd1145d187692c14932ac7b7375c550490f8e36c1f58f"
