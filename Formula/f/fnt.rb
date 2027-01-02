@@ -1,8 +1,8 @@
 class Fnt < Formula
   desc "Apt for fonts, the missing font manager for macOS/linux"
   homepage "https://github.com/alexmyczko/fnt"
-  url "https://github.com/alexmyczko/fnt/archive/refs/tags/1.9.2.tar.gz"
-  sha256 "a3c4c17bb891d773dbf6cccb9479d8d436bb83d4c3d57d7e333a8db8cb9f11b4"
+  url "https://github.com/alexmyczko/fnt/archive/refs/tags/2.0.tar.gz"
+  sha256 "8ae88d99ae33ca3bb5066bcc6787b6305e40a136b7816c6797d1749b0369befc"
   license "MIT"
 
   bottle do
