@@ -1,18 +1,17 @@
 class Pgformatter < Formula
   desc "PostgreSQL syntax beautifier"
   homepage "https://sqlformat.darold.net/"
-  url "https://github.com/darold/pgFormatter/archive/refs/tags/v5.11.tar.gz"
-  sha256 "563619e13294b3db55d7a98a761786024ea3609d007fa94654a69a7346b8fd67"
+  url "https://github.com/darold/pgFormatter/archive/refs/tags/v6.0.tar.gz"
+  sha256 "9f826f8226629eddb4f66841a9a48d6c2ee651408597eeb1cd04032e9282cea4"
   license "PostgreSQL"
 
   bottle do
-    manifest_sha256 "45bd03147e8f0934af707173fd1cbcb281437e254a70fb16cc6908eb906517bd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba1843b9849b308a16ac7aa0b6ab7f3ffe983614ce231fd02910a420a5b861e1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba1843b9849b308a16ac7aa0b6ab7f3ffe983614ce231fd02910a420a5b861e1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba1843b9849b308a16ac7aa0b6ab7f3ffe983614ce231fd02910a420a5b861e1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ba1843b9849b308a16ac7aa0b6ab7f3ffe983614ce231fd02910a420a5b861e1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "50dd65fd169020261191e953a65ffdf4df70565c65808b65a8ea7e78ab8d8bc0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "50dd65fd169020261191e953a65ffdf4df70565c65808b65a8ea7e78ab8d8bc0"
+    manifest_sha256 "b670f2bab416a68445c24df37535ea8c47627bdc5365b3801003ed3e1f61b132"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e327d4c7781ca81bd3aef38c245e00d4b306e69678b881a3a7cf7debd7926bda"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e327d4c7781ca81bd3aef38c245e00d4b306e69678b881a3a7cf7debd7926bda"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e327d4c7781ca81bd3aef38c245e00d4b306e69678b881a3a7cf7debd7926bda"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "31384f7dceb2308d2bf563196b3dea10d9767bc30173d03b512f37f373082329"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "31384f7dceb2308d2bf563196b3dea10d9767bc30173d03b512f37f373082329"
   end
 
   deny_network_access!
