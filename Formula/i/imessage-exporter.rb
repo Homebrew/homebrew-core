@@ -6,12 +6,12 @@ class ImessageExporter < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "c7d04a6d99d335065a65b63d8765cab7f730ab56e58170385a63eb40c54db799"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c387d20eb047a541f114dcbc23bec32f7cf846b62b2d5bc803df3a745a5634fc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bca89660d3df455c6eddc0f2ca0a70f4b40cb2b7a5aeeaf22273be47c6ed6d71"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cfde0edfde7c933affebd47d94440092197ce2aa068606ca50a1738b112fcdbc"
-    sha256 cellar: :any,                 arm64_linux:       "01fe1303be39b21abb45e86ff2f1f1cc0c71035ec9e2406474dc19df2f1a2b8d"
-    sha256 cellar: :any,                 x86_64_linux:      "74dc16d6785c5924ae83e2d15a028d757c32b223b78a3452b9688edc69560e4d"
+    manifest_sha256 "008205ce3a020d045d87fb6650e6956edc9c5b6a8abd34a8432aede66e85041a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f92560d21b4de1cde3afa3d4799fba0a0865624dc90cb110d6da58f4dd346040"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a22ae86ffa7d3ac9b4e32883848ad55e5ca2010896e8d96325916cd0330b1acb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f7fce955219efb5fb2f649eea82992eb204b19a63e2c0d4ff2ed561cfa32f814"
+    sha256 cellar: :any,                 arm64_linux:       "42f56a3b7b8b47d63533eb0d30de52bf0215c2d68fd22765fe2500d5476ef797"
+    sha256 cellar: :any,                 x86_64_linux:      "f2dc48d340fcb5d483c1064a589e7fdbe65baebeb65bfbb6e83ec472ab6bfecf"
   end
 
   depends_on "rust" => :build
