@@ -4,15 +4,15 @@ class Naturaldocs < Formula
   license "AGPL-3.0-only"
 
   stable do
-    url "https://downloads.sourceforge.net/project/naturaldocs/Stable%20Releases/2.3.1/Natural_Docs_2.3.1.zip"
-    mirror "https://naturaldocs.org/download/natural_docs/2.3.1/Natural_Docs_2.3.1.zip"
-    sha256 "92144e2deb1ff2606d29343cfea203ea890549ad2f77c03df1cea2d8014972cb"
-    depends_on "mono"
+    version "2.4"
+    url "https://github.com/NaturalDocs/NaturalDocs/archive/refs/tags/Version_2.4a.tar.gz"
+    sha256 "ddb22c67576a7864c6f37090a71ffa66002e8b3391c0ed53974ea8f230defba3"
+    depends_on "dotnet@10" => :build
   end
 
   livecheck do
-    url :stable
-    regex(%r{url=.*?/Natural.?Docs[._-]v?(\d+(?:\.\d+)+)\.(?:t|zip)}i)
+    url :head
+    regex(/^Version_(\d+\.\d+(?:\.\d+)?)$/i)
   end
 
   bottle do
@@ -23,55 +23,53 @@ class Naturaldocs < Formula
 
   head do
     url "https://github.com/NaturalDocs/NaturalDocs.git", branch: "main"
-    depends_on "dotnet@10"
+    depends_on "dotnet@10" => :build
   end
 
+  preserve_rpath
   deny_network_access!
 
-  def fetch
-    return unless build.head?
+  def platform
+    os = nil
+    arch = nil
 
-    system "dotnet", "restore", "CLI/CLI.csproj", "--use-current-runtime"
+    on_macos { os = "macOS" }
+    on_linux { os = "Linux" }
+    on_arm { arch = "ARM64" }
+    on_intel { arch = "x64" }
+
+    "#{os}_#{arch}"
+  end
+
+  def fetch
+    system "dotnet", "restore", "CLI/CLI.csproj",
+      "-p:Configuration=Release",
+      "-p:Platform=#{platform}",
+      "-p:PublishProfile=#{platform}"
   end
 
   def install
-    if build.head?
-      os = OS.mac? ? "macOS" : "Linux"
-      arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s.upcase
-      dotnet = dep("dotnet").to_formula
-      args = %W[
-        --configuration Release
-        --framework net#{dotnet.version.major_minor}
-        --output #{libexec}
-        --no-restore
-        --no-self-contained
-        --use-current-runtime
-        -p:AppHostRelativeDotNet=#{dotnet.opt_libexec.relative_path_from(libexec)}
-        -p:Platform=#{os}_#{arch}
-      ]
+    args = %W[
+      --output #{libexec}
+      --no-restore
+      -p:Configuration=Release
+      -p:Platform=#{platform}
+      -p:PublishProfile=#{platform}
+    ]
 
-      system "dotnet", "publish", "CLI/CLI.csproj", *args
-      bin.install_symlink libexec/"NaturalDocs" => "naturaldocs"
-    else
-      os = OS.mac? ? "Mac" : "Linux"
-      arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
+    system "dotnet", "publish", "CLI/CLI.csproj", *args
 
-      libexec.install Dir["*"]
-      (bin/"naturaldocs").write <<~BASH
-        #!/bin/bash
-        mono #{libexec}/NaturalDocs.exe "$@"
-      BASH
+    rm libexec.glob("**/*.pdb")
+    rm libexec.glob("**/*.dbg")
+    rm_r libexec.glob("**/*.dSYM")
 
-      libexec.install_symlink etc/"naturaldocs" => "Config"
-
-      libexec.glob("libSQLite.*").each do |f|
-        rm f if f.basename.to_s != "libSQLite.#{os}.#{arch}"
-      end
-    end
+    bin.install_symlink libexec/"naturaldocs"
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/naturaldocs -v")
+    unless build.head?
+      assert_match version.to_s, shell_output("#{bin}/naturaldocs -v")
+    end
 
     output = shell_output("#{bin}/naturaldocs --list-encodings")
     assert_match "Unicode (UTF-8)", output
