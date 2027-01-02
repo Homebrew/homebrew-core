@@ -1,8 +1,8 @@
 class ImessageExporter < Formula
   desc "Command-line tool to export and inspect local iMessage database"
   homepage "https://github.com/ReagentX/imessage-exporter"
-  url "https://github.com/ReagentX/imessage-exporter/archive/refs/tags/5.0.1.tar.gz"
-  sha256 "4c1f3ce78b36547c68196a5d4557b1bdf6864e3cc542930b523938d71985a1a7"
+  url "https://github.com/ReagentX/imessage-exporter/archive/refs/tags/6.0.0.tar.gz"
+  sha256 "ab2468722816b1e395c99adc09c5e020cc917f2fa69a660a64730dc8c38b0b0a"
   license "GPL-3.0-only"
 
   bottle do
