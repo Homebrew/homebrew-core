@@ -6,12 +6,12 @@ class NetworkDoctor < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "a46043d32b70c3062f57273ac786e580fc84d14d9d7194da346a50b529b150a1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5ce87ae8e5794fa8dea5d198226fa0d19c9a15c1c70ce299afbf340af3f5af49"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5ce87ae8e5794fa8dea5d198226fa0d19c9a15c1c70ce299afbf340af3f5af49"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5ce87ae8e5794fa8dea5d198226fa0d19c9a15c1c70ce299afbf340af3f5af49"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ed7b6863114dbb95b2886ba2f8227113bbab1d9cfeb83afed5a9610595bc720e"
-    sha256 cellar: :any,                 x86_64_linux:      "10cc7b64eeb7a2ee5a76ecfeaa49385bbbc9ac2a76f3a06e42a0b6ff8f3ad773"
+    manifest_sha256 "77ce7684d0a3609456deee89e1cc7251cc00894bf027c49b6469ce179847fe24"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc60eabc5058c5bbb1bfadf66a189a40e4a85741a2e2f742dac3172a824ad723"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc60eabc5058c5bbb1bfadf66a189a40e4a85741a2e2f742dac3172a824ad723"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc60eabc5058c5bbb1bfadf66a189a40e4a85741a2e2f742dac3172a824ad723"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb09c4f9a2e91ff76c73a91f38d2e50f4e186ff674a459e9fd9f30541e22f98c"
+    sha256 cellar: :any,                 x86_64_linux:      "8be151d4d7f325cd0f1d2e990ea2400b6672c0bed22771b5117c2eeb479388d0"
   end
 
   depends_on "go" => :build
