@@ -2,7 +2,7 @@ class Biber < Formula
   desc "Backend processor for BibLaTeX"
   homepage "https://sourceforge.net/projects/biblatex-biber/"
   url "https://github.com/plk/biber/archive/refs/tags/v2.24.tar.gz"
-  sha256 "c6c9f8e5341b95b6ab288f856fced24688a72cd8c176c73ea5cd68557eeb9982"
+  sha256 "f9be547f73385868bcf190ebcf7186d6cb6ff98d20e1c84fea3fc71410971d58"
   license "Artistic-2.0"
 
   bottle do
