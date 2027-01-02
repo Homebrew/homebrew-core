@@ -11,6 +11,18 @@ class Crystal < Formula
     resource "shards" do
       url "https://github.com/crystal-lang/shards/archive/refs/tags/v0.20.0.tar.gz"
       sha256 "8655b87761016409e4411056e350b24e7fe79eae3f227b3354b181a03f14d5da"
+
+      livecheck do
+        url "https://raw.githubusercontent.com/crystal-lang/crystal/refs/tags/#{LATEST_VERSION}/.circleci/config.yml"
+        regex(/^SHARDS_VERSION\s*=\s*v?(\d+(?:\.\d+)+)/i)
+        strategy :page_match do |page, regex|
+          scripts_commit = page[/distribution-scripts-version:.*?default:\s*"(\h{40})"/im, 1]
+          next if scripts_commit.blank?
+
+          url = "https://raw.githubusercontent.com/crystal-lang/distribution-scripts/#{scripts_commit}/linux/Makefile"
+          Homebrew::Livecheck::Strategy.page_content(url)[:content]&.[](regex, 1)
+        end
+      end
     end
   end
 
