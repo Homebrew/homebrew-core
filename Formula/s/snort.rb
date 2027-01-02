@@ -4,6 +4,7 @@ class Snort < Formula
   url "https://github.com/snort3/snort3/archive/refs/tags/3.13.3.0.tar.gz"
   sha256 "4fd9c7a7b5c9a705d6026c9819f18d51220ed9b72debb3e1dd6163c805b3c992"
   license "GPL-2.0-only"
+  revision 1
   head "https://github.com/snort3/snort3.git", branch: "master"
 
   # There can be a notable gap between when a version is tagged and a
