@@ -1,18 +1,18 @@
 class Goffice < Formula
   desc "Gnumeric spreadsheet program"
   homepage "https://gitlab.gnome.org/GNOME/goffice"
-  url "https://download.gnome.org/sources/goffice/0.10/goffice-0.10.63.tar.xz"
-  sha256 "ccadf51f861084571c2d3507a0d0ece45a399bfeae4a6cad8201ee1c0ebf2cce"
+  url "https://download.gnome.org/sources/goffice/0.10/goffice-0.10.64.tar.xz"
+  sha256 "1c85098864d3a7b44d021fcd4d8d9c6af04416d2df82dd3e20603013309f4d53"
   license any_of: ["GPL-3.0-only", "GPL-2.0-only"]
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "49a50c97fc0033d59ac11d7d3cd65f993ca5ac9fdce946a063b375bb90fc643d"
-    sha256 arm64_golden_gate: "06386735dfc4ccb1d4328e5e5fe051f79cc2fb9b8ba7081ed18f4af0191cc77a"
-    sha256 arm64_tahoe:       "c143378d173609f7b662a7e00fd3cd4e686c7eed1f23bda154f077dc91a30724"
-    sha256 arm64_sequoia:     "15c44562bdd18d8bdd4fdf7bb8c78936c0de00ea5c1e853496fb9ec4fa1b237f"
-    sha256 arm64_linux:       "9ccd09212156799386b4046b92e635f01d42e13bb16920f22645d28ff636c3a9"
-    sha256 x86_64_linux:      "44978a872cc9a4ad3835999bb51d5a41b9d9f4e2e51e77b9a829f470dc852801"
+    manifest_sha256 "2afe834ae2d731b839f36ba26bd999cd4f2bec0b75f9bde4c867f6d8a542aad9"
+    sha256 arm64_golden_gate: "18f152109861765ead10732ab3368263acc9ac442e8676fb4d43d1b06c9c57b8"
+    sha256 arm64_tahoe:       "e4618ea0599dc007b6fb2d69a9db5fe5d9aba3603284bae0b4bdeb7dd2fd57d1"
+    sha256 arm64_sequoia:     "0de569b582ea3d9612ec2c8f905b08e325fa14af62360059cc243c813af97dc3"
+    sha256 arm64_linux:       "c54573e89e14013c568adca2d6f84c3a2012d2df9407b0e76960b724f260cc00"
+    sha256 x86_64_linux:      "c21e2fc5678659eab66267f5360aa970f1fb5c4b4e628898e494ab16f1326349"
   end
 
   head do
