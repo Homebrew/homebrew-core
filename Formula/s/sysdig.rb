@@ -51,6 +51,11 @@ class Sysdig < Formula
   resource "falcosecurity-libs" do
     url "https://github.com/falcosecurity/libs/archive/refs/tags/0.21.0.tar.gz"
     sha256 "9e977001dd42586df42a5dc7e7a948c297124865a233402e44bdec68839d322a"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/draios/sysdig/refs/tags/#{LATEST_VERSION}/cmake/modules/falcosecurity-libs.cmake"
+      regex(/set\(FALCOSECURITY_LIBS_VERSION\s+"v?(\d+(?:\.\d+)+)"\)/i)
+    end
   end
 
   # More info on https://gist.github.com/juniorz/9986999
