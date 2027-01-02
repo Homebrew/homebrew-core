@@ -1,18 +1,18 @@
 class TryRs < Formula
   desc "Temporary workspace manager for fast experimentation in the terminal"
   homepage "https://try-rs.org/"
-  url "https://github.com/tassiovirginio/try-rs/archive/refs/tags/v1.7.17.tar.gz"
-  sha256 "67574410ebbb1f6dd8a2cc7426c387d45df35da1df9670873ce999dc6f71315d"
+  url "https://github.com/tassiovirginio/try-rs/archive/refs/tags/v1.7.18.tar.gz"
+  sha256 "9dabb31f8119927816c5b3953930dc350729e2797d33348d70d52611f752874f"
   license "MIT"
   head "https://github.com/tassiovirginio/try-rs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b5bbf270fdac7b68e3f0f1ed7c4064d10615ee5b4fd6fca1b658543e94243f6f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2a8c5028ba10d362346c850e852c9e91743faafabd7b686b1fcc5955f1003461"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10ed064e3e890c1d4b1b2d390ced3fca55dc91108f0bf232487269c0d728937f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb99258ed3bea096fadcb2f028094483f5acdf621e60d9b319150a53f507260d"
-    sha256 cellar: :any,                 arm64_linux:       "a66f52ca356dd725676cb3996840eba0dfbe517fb13a57f8a3cb72414f920c20"
-    sha256 cellar: :any,                 x86_64_linux:      "24c5ea626d9e0a274cffb598deb190bbbdb204cdadd521bbb6c2b1e5a065b12a"
+    manifest_sha256 "7fa0c03bb095cb5003f68d2e36c72ba286fb536f6b0905f978182a1af68a79e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ae67080ff80ea565e40eb2d0551693e38991213af02ba07dfbea88fc3385a0b4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "361e0fcc04ba485391aa933aab8c886b1c9eaacc8c6bd9a80dae04a763fe3dad"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3f2d00203f8d716bd622bb8e8742af352870297506b79fe3b0593b295dd94d8"
+    sha256 cellar: :any,                 arm64_linux:       "2cb3da5c73a1fdf98285af607caf345152a381519baf8508e1c597765f5cae23"
+    sha256 cellar: :any,                 x86_64_linux:      "1db1868c1fa797f19bf452fe5180fe388ff6254c35a3eac29d431e3f6f6e9f1c"
   end
 
   depends_on "rust" => :build
