@@ -6,8 +6,8 @@ class Rulesync < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "19e22a30908b354e916fdb1ad647ae8870087c213cea39c052859146f520e0fc"
-    sha256 cellar: :any_skip_relocation, all: "962fc049aae1850d96db11d371659ac2286454d4aa328d114132956134587291"
+    manifest_sha256 "c0730ff1a77b7b7c95ae7bed9e3acdb64c7903bd0575d8e639e93062f57ee064"
+    sha256 cellar: :any_skip_relocation, all: "5c0c0ddb6bf39998cce20467ca0734a242a295ddbfff98ae62f7c79bb01ce4a9"
   end
 
   depends_on "node"
