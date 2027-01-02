@@ -1,8 +1,8 @@
 class BatExtras < Formula
   desc "Bash scripts that integrate bat with various command-line tools"
   homepage "https://github.com/eth-p/bat-extras"
-  url "https://github.com/eth-p/bat-extras/archive/refs/tags/v2024.08.24.tar.gz"
-  sha256 "2ff1b9104134f10721ef36580150365e94546e5b41b9a2a6eaa4851c5959b487"
+  url "https://github.com/eth-p/bat-extras/archive/refs/tags/v2027.01.02.tar.gz"
+  sha256 "7a367389ee3fd708fe8693acb78317ae35187f8838ea425660b52e982a6acf43"
   license "MIT"
 
   livecheck do
