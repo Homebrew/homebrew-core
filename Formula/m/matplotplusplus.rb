@@ -1,8 +1,8 @@
 class Matplotplusplus < Formula
   desc "C++ Graphics Library for Data Visualization"
   homepage "https://alandefreitas.github.io/matplotplusplus/"
-  url "https://github.com/alandefreitas/matplotplusplus/archive/refs/tags/v1.2.2.tar.gz"
-  sha256 "c7434b4fea0d0cc3508fd7104fafbb2fa7c824b1d2ccc51c52eaee26fc55a9a0"
+  url "https://github.com/alandefreitas/matplotplusplus/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "b108e9d69c29092d1f38c8274f5206a7a80628a84ddfc22651025d3782dd3c5a"
   license "MIT"
 
   bottle do
@@ -24,7 +24,6 @@ class Matplotplusplus < Formula
   depends_on "jpeg-turbo"
   depends_on "libpng"
   depends_on "libtiff"
-  depends_on "openexr"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -45,7 +44,7 @@ class Matplotplusplus < Formula
   test do
     # Set QT_QTP_PLATFORM to "minimal" for headless/sandboxed testing
     ENV["QT_QPA_PLATFORM"] = "minimal"
-    cp pkgshare/"examples/exporting/save/save_1.cpp", testpath/"test.cpp"
+    cp pkgshare/"examples/gallery/exporting/save/save_1.cpp", testpath/"test.cpp"
     system ENV.cxx, "-std=c++17", "test.cpp", "-L#{lib}", "-lmatplot", "-o", "test"
     system "./test"
     assert_path_exists testpath/"img/barchart.svg"
