@@ -8,12 +8,12 @@ class Merve < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "b4acc7d141639ff1b3b334ca931c84976180fdaf19c5d425302dd7adbd30a1d7"
-    sha256 cellar: :any, arm64_golden_gate: "ec25ee909d540cebbb79363d602b242786303c29dc372058890bbe451048c93c"
-    sha256 cellar: :any, arm64_tahoe:       "dc4edb4b471f41a0541c31f8fada6e2170e60043b19413b3f7a85bb7323cbf1c"
-    sha256 cellar: :any, arm64_sequoia:     "00e271ca57183de3cbf6fadc871a9201311721546df6168056a4984821f75c2e"
-    sha256 cellar: :any, arm64_linux:       "dc35d56abac09bd8e4912412f5078f101d0dd2b5c8104fca2eea0ade8a6a85e5"
-    sha256 cellar: :any, x86_64_linux:      "fa65e5ddd0932721c90381884bd47002821f07e2c6a03ab48d3fda823ca2f907"
+    manifest_sha256 "5b7a7e7d1cf90960aec5640d11cd88ceff9a0bc90efe256146f7266fc96cca8f"
+    sha256 cellar: :any, arm64_golden_gate: "d5baa26c5c34842efbb2a38e4fc1c70d96f801ebd1c90da3d7855c4bfb9ab438"
+    sha256 cellar: :any, arm64_tahoe:       "38dea9de605ef53b65401c2c922c67a4ec38297eb9c5f80cd748e0bc378b4846"
+    sha256 cellar: :any, arm64_sequoia:     "05be77f695b7a595e840439ae9c74b5fef12261c59b19a941879a797cafbfe53"
+    sha256 cellar: :any, arm64_linux:       "b4b3879c8e5726cea4da7e08a96990ce5ba12a1a55c9c809b5c6cadda78f85d9"
+    sha256 cellar: :any, x86_64_linux:      "200b44db8bc3c7ea7b7ff6fbda52bb815a8afdea377ca7c7ba26bcfa384fd2b2"
   end
 
   depends_on "cmake" => :build
