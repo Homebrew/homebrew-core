@@ -1,8 +1,8 @@
 class Nmail < Formula
   desc "Terminal-based email client for Linux and macOS"
   homepage "https://github.com/d99kris/nmail"
-  url "https://github.com/d99kris/nmail/archive/refs/tags/v5.18.25.tar.gz"
-  sha256 "178b9fbc134778fb233871d79a2e4891437a8cb9ba902b309b534e5e57d16b9b"
+  url "https://github.com/d99kris/nmail/archive/refs/tags/v5.19.2.tar.gz"
+  sha256 "fe1a8b7ea46552541b85e5c756060bab9ac3bbb3204cc1e5d585f342f3b30356"
   license "MIT"
   head "https://github.com/d99kris/nmail.git", branch: "master"
 
