@@ -3,8 +3,8 @@ class Jinja2Cli < Formula
 
   desc "CLI for the Jinja2 templating language"
   homepage "https://github.com/mattrobenolt/jinja2-cli"
-  url "https://files.pythonhosted.org/packages/e5/6e/6868b6b41c3d4255e5a782d83757690c9a8707379897270a67ab55ad960a/jinja2_cli-1.1.0.tar.gz"
-  sha256 "07f59525f530f89e1e9c0f6578f6546089837630ccc3fcb0337d9d0ca22e0a48"
+  url "https://files.pythonhosted.org/packages/3c/49/060b8e72f04fdd8477b5a9b3ccf275b9a7edfaebe529817d0b1c6c0ea823/jinja2_cli-1.1.1.tar.gz"
+  sha256 "1faf8c4d8dd11a391f5e76002ec4ca5c986e49dac28a6984c05a563e82ee45f1"
   license "BSD-2-Clause"
 
   bottle do
