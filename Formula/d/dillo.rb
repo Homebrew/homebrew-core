@@ -27,7 +27,7 @@ class Dillo < Formula
   end
 
   # TODO: Switch to unversioned `fltk` when possible.
-  # https://github.com/dillo-browser/dillo/issues/246
+  # https://bug.dillo-browser.org/439/
   depends_on "fltk@1.3"
   depends_on "jpeg-turbo"
   depends_on "libpng"
