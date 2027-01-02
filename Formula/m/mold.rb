@@ -1,8 +1,8 @@
 class Mold < Formula
   desc "Modern Linker"
   homepage "https://github.com/rui314/mold"
-  url "https://github.com/rui314/mold/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "316190e9f5cb3d022f530fd745da2f969d6fcbdc922c7fbd25416f0e608fb399"
+  url "https://github.com/rui314/mold/archive/refs/tags/v3.2.0.tar.gz"
+  sha256 "8e1e64313d2fbb1f300de9e44ff5ca0dacf5891b31b052354008c454f458c8c2"
   license "MIT"
   head "https://github.com/rui314/mold.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Mold < Formula
   end
 
   bottle do
-    manifest_sha256 "862764d6f5f47c3631bc7c8bf0d696735a5e8145ac7a014ef88acfaa8656bf7d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af6ce7a0c87d684dc7974b84a7a814cc137254b52d441383bca7d8227faf1a30"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b120d45cc992a80f2aa69b0b4263dbcdc84305da40cf58541ee87702bdce30e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8abedcc3d6ae3e415508e296b3f2025789e17dbe3b95bad79f7c6becb816b2f"
-    sha256 cellar: :any,                 arm64_linux:       "285bebddb6e5aefebe1dd7fcedd95d65a199850eec457b1be8045bdaf0a4db46"
-    sha256 cellar: :any,                 x86_64_linux:      "2edebafd292ea0d8f6f7efbf4f861c3ad2c3e8204ef3978dd043c35649e91fdb"
+    manifest_sha256 "bbb7658877eafbd4110a7d1d9e961d574e74f9e2eb253c9e0d94efe900da07c7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e029c07389210b6d5f7e9d8e605b606036504115b788b2e65de74ebc18230d07"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a1ba4897467801aee0f4a62f697d233258171b03e0eaffedfcd4b6f8bd104b7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "177c0d959d0e667b4ea041853eaed9b472eb588085f0df4176a59238924bd313"
+    sha256                               arm64_linux:       "8d6aeb69088005d5a1b0bb052dd058ad66f903a8e17d40d25528c65df89114f8"
+    sha256                               x86_64_linux:      "4c749e7264399999cd29e00f31f613981c868a3ab805d2d3778eaf7650adf118"
   end
 
   on_macos do
