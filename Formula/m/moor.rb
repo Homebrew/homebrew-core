@@ -7,12 +7,12 @@ class Moor < Formula
   head "https://github.com/walles/moor.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d8814742e5388111604b97c9973f27fcd5d7e5272e645dd1dc985c8ad7f55211"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d41c5b5f4c20d1bfb5d8bc5bca5fbf08bf50695caf9539641e9df6f3d89dc213"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d41c5b5f4c20d1bfb5d8bc5bca5fbf08bf50695caf9539641e9df6f3d89dc213"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d41c5b5f4c20d1bfb5d8bc5bca5fbf08bf50695caf9539641e9df6f3d89dc213"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b293d6e67f2d5b6b55b26da9a3568c4abfe062f9bc9bbc7ca8ef44f74ff15a87"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "40fa4c3ea79a4472be257ce4779ddeeefa9bab8b914ced3bae47f31fc5de3e00"
+    manifest_sha256 "416b9626365660db40d0d2937fa72a17d3fbb9d31b2522e1c97a266e95f7245d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4aedea6ba08a4e9001c3ee7c8ca6d4fa4a93e7bf87032a2ab0867edc3065aef8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4aedea6ba08a4e9001c3ee7c8ca6d4fa4a93e7bf87032a2ab0867edc3065aef8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4aedea6ba08a4e9001c3ee7c8ca6d4fa4a93e7bf87032a2ab0867edc3065aef8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d85133c99b6daea08ca03805b45c853990d8ba8eb197a62b9c4da2e55a4909da"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "163c0f39c7f1cbf5bce47900c3a3e65350533d30e4962b0f28a3bd27e0087ba9"
   end
 
   depends_on "go" => :build
