@@ -1,18 +1,18 @@
 class Hysteria < Formula
   desc "Feature-packed proxy & relay tool optimized for lossy, unstable connections"
   homepage "https://hysteria.network/"
-  url "https://github.com/apernet/hysteria/archive/refs/tags/app/v2.14.1.tar.gz"
-  sha256 "c95abb8102b8830ea94ddb0f3c50479bfbb00bf167190b646dcfb08fd5f4f8e3"
+  url "https://github.com/apernet/hysteria/archive/refs/tags/app/v2.14.2.tar.gz"
+  sha256 "2f9b2305d9820120b26d81d9af2a77b98aff632be74df6796f8701975a57ed2b"
   license "MIT"
   head "https://github.com/apernet/hysteria.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e639ebeca899d9960eef4ff69492aaef981cce5dff9ecac4385e068ef5dfaf9d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ffd798be3fac2dd5d8f63f0bf0c92e3f673f23e537e91d02ef3c7bd15114a0e5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eed5c961cb79937947de9f6be8b2781cdcdf2ffc57f7d3df61f00471912904a6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a84267ec7aa00f926ecdf9dc357210da9969c93f1089811e1f1abb78b204bbe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0feb782a3800de3a44da1419a74d99daba9793c4f834f1e3f8dbc23e74178dc1"
-    sha256 cellar: :any,                 x86_64_linux:      "f1640f54e28fdc228cb1a7af145261c6d2dc752b1a430c476b2501238e3e6c26"
+    manifest_sha256 "52f0e825635dd6b2958192c11e64ef6d222994176e79df2eb13bf23e00c83b8e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46ef20c40679462273eefc82aaa901a18193bc98159b379fc0d41c7a11c2d967"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c648f96498ccb89ddd6d47b9c6ea2fe3635a858ea4660516d05bb0f4f8e5da9b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b13889ab8e11f2a858a5a6eb89c7bd034fa5a5da05bf6617a60cc6eda6f557fd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "546712f17c4e6d2dffa501078e8c05fd8252a7912583e20b4b2c1e228b7f8e9f"
+    sha256 cellar: :any,                 x86_64_linux:      "f609924135adb83040a0b5c09b29a1a0385b7f208e6d264897f42ac721cea534"
   end
 
   depends_on "go" => :build
