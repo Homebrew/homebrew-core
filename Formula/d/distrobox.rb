@@ -1,27 +1,19 @@
 class Distrobox < Formula
   desc "Use any Linux distribution inside your terminal"
   homepage "https://distrobox.it/"
-  url "https://github.com/89luca89/distrobox/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "8961851ab75f760dd64486f474d192758922ba6087bc3abf57b6cc7e356fd75a"
+  url "https://github.com/89luca89/distrobox/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "5ada51420b326985bc16f99a1f3c6bd887a03f20ba203d7cb12d9baca3b8dbff"
   license "GPL-3.0-only"
   head "https://github.com/89luca89/distrobox.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5784dfc1c3f45ffc1af5c9d74ebe194a99f13534439635c4023cd064c13aa377"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "4e2a0f315e3ae6c299e8e2fa2e1958c336265e2f288d65e16ca9fe9234b8d543"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "5b6363bc8ba5ab818c58ba95c745d078641571b0d0120832184bc40f53c45cc9"
+    manifest_sha256 "37acae3045f253ed7c9fec85715a6cb01add180433a3851aa0504a4e0d1368a7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "c07f9b997e16148785073c95e904cfdc870d3607fc05ff6974b2a4889a43dc28"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "9148f9e9028e57e46612199398817b378f73ce6dfee7679419f2e92720e68e76"
   end
 
   depends_on "go" => :build
   depends_on :linux
-
-  # Keep containers and desktop entries working after upgrades by not using the Cellar path.
-  patch do
-    url "https://github.com/89luca89/distrobox/commit/57c304de50a94638971c0474eb80581cd077823d.patch?full_index=1"
-    sha256 "5f2ff3d7f772fd49b869d4982279d2c8a2f9e5f9a13ede3f769fae0fc66b284f"
-    type :unofficial
-    resolves "https://github.com/89luca89/distrobox/pull/2305"
-  end
 
   deny_network_access!
 
