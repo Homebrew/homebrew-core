@@ -1,8 +1,8 @@
 class Gitoxide < Formula
   desc "Idiomatic, lean, fast & safe pure Rust implementation of Git"
   homepage "https://github.com/GitoxideLabs/gitoxide"
-  url "https://github.com/GitoxideLabs/gitoxide/archive/refs/tags/v0.62.0.tar.gz"
-  sha256 "7cd2a69315402cfec90b9ab36624645ed595c7cede95fe4e0f295624ea736383"
+  url "https://github.com/GitoxideLabs/gitoxide/archive/refs/tags/v0.63.0.tar.gz"
+  sha256 "397ff265b256fd9b0a41e3037c1d1e3c85ecda1fc58dd2ca419106797cd7c98d"
   license "Apache-2.0"
   head "https://github.com/GitoxideLabs/gitoxide.git", branch: "main"
 
