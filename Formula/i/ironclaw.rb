@@ -20,9 +20,9 @@ class Ironclaw < Formula
     sha256 cellar: :any,                 x86_64_linux:      "6f99580a43764b09798878ae3b2b2fd69d9cbf8f8eddb5fd0d2e2caca0a424b3"
   end
 
-  depends_on "corepack" => :build # ironclaw_webui build.rs runs `corepack pnpm`
   depends_on "node" => :build
   depends_on "pkgconf" => :build
+  depends_on "pnpm@11" => :build
   depends_on "rust" => :build
 
   uses_from_macos "python" => :build
@@ -30,15 +30,22 @@ class Ironclaw < Formula
   deny_network_access!
 
   def fetch
-    ENV["COREPACK_ENABLE_DOWNLOAD_PROMPT"] = "0"
-
     system "cargo", "fetch", *std_cargo_fetch_args
     cd "crates/product/ironclaw_webui/frontend" do
-      system "pnpm", "fetch"
+      system "pnpm", "with", "current", "fetch"
     end
   end
 
   def install
+    # Create fake corepack since crates/product/ironclaw_webui/build.rs runs `corepack pnpm`
+    (buildpath/"brew/corepack").write <<~SH
+      #!/bin/bash
+      [[ "$1" == "pnpm" ]] && exec "$@"
+    SH
+    chmod "+x", buildpath/"brew/corepack"
+    ENV.prepend_path "PATH", buildpath/"brew"
+    ENV["pnpm_config_pm_on_fail"] = "ignore"
+
     system "cargo", "install", *std_cargo_args(path: "crates/app/ironclaw_cli")
   end
 
