@@ -103,7 +103,15 @@ class Ffmpeg < Formula
 
     # Build and install additional FFmpeg tools
     system "make", "alltools"
-    bin.install (buildpath/"tools").children.select { |f| f.file? && f.executable? }
+
+    media_scripts = %w[dvd2concat loudnorm.rb make_chlayout_test normalize.py plotframes zmqshell.py]
+    bin.install media_scripts.map { |name| "tools/#{name}" }
+
+    # The remaining scripts are for FFmpeg development.
+    tools = (buildpath/"tools").children.select { |f| f.file? && f.executable? }
+    scripts, binaries = tools.partition { |f| f.binread(2) == "#!" }
+    bin.install binaries
+    (libexec/"tools").install scripts
     pkgshare.install buildpath/"tools/python"
   end
 
