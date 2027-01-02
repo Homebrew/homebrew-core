@@ -11,18 +11,12 @@ class BatExtras < Formula
   end
 
   bottle do
-    manifest_sha256 "4a90e72e99071f4d1d03da698a54590cf104d5f7c22319a5e46925b5ff9e960e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d3254574c4a3ea14e592433e6091920b4925e47534bf316d08be54aa6e577bc0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7695a2dcd409140a509215697b685659f50cf73d177b981fb8b3ab081ceeb38b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88a1916fda3f274a6572ab61bc490a502d219ebfc0d8c6a876be3508f2512250"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "3f77d56bf671e40f980d54be6fe95db9b75b4846544d1551366a7c952972d864"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "6ffbc0b06365560c945e7ba27da1e9416e2b28ee1dbc719d63672f797293668c"
-    sha256 cellar: :any_skip_relocation, arm64_monterey:    "2887dfd67a998d9fc5e9631463074f2361dea63e878bb1b8f6cafda07c1cada4"
-    sha256 cellar: :any_skip_relocation, sonoma:            "ad0c1049cd4c49a98517ab67a2bf6f9e5b4304ff26e2b930216e3badb069a054"
-    sha256 cellar: :any_skip_relocation, ventura:           "eba7f97907ba5dc853dcbbcaa038d5e6f77e1929e50088c715ba51476de51855"
-    sha256 cellar: :any_skip_relocation, monterey:          "cb838dc35e747b7510d75e919449059858f676d31265acaa5445d234e759902f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "474398e0365c6378393ee7eaa78eb8e453ffa325f3082e6f7a304180bddbcf06"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "493e6115711432e8e2cc3527b3660bb47762a7e609d16dbdc19cbe8d6fb61307"
+    manifest_sha256 "70e360bcc2c403534196c2adfdd95c9029e6dfb80d980fca4818b877c90e8bde"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d08e66ca247c07904994deaaf22364b48dd0c2e4fd5934538316dc82323bcb4d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "57db40d0986bec6d48ff763dd06224dae5462a5ef71ceb37ddf4a87042ff1d09"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8d8cfccea86778ec69c15c6e9c4d7a39986865133b4f2f5c7a8ce5a710a772f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1c5b1d88aacae09c588f11c7e9d0f9be0dfb03c3039fc50c6f49838285716ce7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1c5b1d88aacae09c588f11c7e9d0f9be0dfb03c3039fc50c6f49838285716ce7"
   end
 
   depends_on "bat" => [:build, :test]
