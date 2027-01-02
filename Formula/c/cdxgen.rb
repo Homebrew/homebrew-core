@@ -1,10 +1,9 @@
 class Cdxgen < Formula
   desc "Creates CycloneDX Software Bill-of-Materials (SBOM) for projects"
   homepage "https://github.com/cdxgen/cdxgen"
-  url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.12.0.tgz"
-  sha256 "524d7502ac9c3eca18063073deec6761c4d06082ce75323fc85cb01fc51bbedf"
+  url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.12.1.tgz"
+  sha256 "1f274e913349669393186dff0b71b36564110af202ed0149f8e7d3131d490643"
   license "Apache-2.0"
-  revision 1
 
   bottle do
     manifest_sha256 "b7d78489fbf0f1770a47194446aa14f0148be6e3b4f8f203dca071f3bbf02abd"
