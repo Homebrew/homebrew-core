@@ -1,18 +1,17 @@
 class Cdxgen < Formula
   desc "Creates CycloneDX Software Bill-of-Materials (SBOM) for projects"
   homepage "https://github.com/cdxgen/cdxgen"
-  url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.12.0.tgz"
-  sha256 "524d7502ac9c3eca18063073deec6761c4d06082ce75323fc85cb01fc51bbedf"
+  url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.12.1.tgz"
+  sha256 "1f274e913349669393186dff0b71b36564110af202ed0149f8e7d3131d490643"
   license "Apache-2.0"
-  revision 1
 
   bottle do
-    manifest_sha256 "b7d78489fbf0f1770a47194446aa14f0148be6e3b4f8f203dca071f3bbf02abd"
-    sha256               arm64_golden_gate: "bd4f57a06f6094f4da506bab687f6d4d18e82f39f26e8ba5838d78ccfcfd5ab9"
-    sha256               arm64_tahoe:       "6cdfd6d27286504f5a6c431582ddc02aafda8b8994e739a3a205259cf9de912b"
-    sha256               arm64_sequoia:     "5a40c91e5160bf222580a7d530ee246a1ef27783bcaa46696c8e390b5b882eaf"
-    sha256 cellar: :any, arm64_linux:       "667391b42d4f9284f4054ae601f739c33bb4af9322b179557057498653ef792a"
-    sha256 cellar: :any, x86_64_linux:      "5d8823608575c4c0407a8f68fa8af54828c7139b22d7be7c4147974cafceeb38"
+    manifest_sha256 "7b6d601bea3ed43b7fb25fa5b5e6377bcc5ef92827dbf06604ab2e95bf95fa41"
+    sha256               arm64_golden_gate: "c46e3a7f115bd9d0c84dfb17062ae4ccd1fd7045cd0aedbaac7075a61848b905"
+    sha256               arm64_tahoe:       "234d72552b0b860c4b1217b5dac9674a566861110e809b21ec4913f9e85651de"
+    sha256               arm64_sequoia:     "a7728520e785cb3e8697a11386d0f5072ab563f703967c22f1d900b07ea544e1"
+    sha256 cellar: :any, arm64_linux:       "1fe977c342d2361c9ef6af3973d6a573d96f01901e2f892bdd8a9267643435d8"
+    sha256 cellar: :any, x86_64_linux:      "f5886721b7623e56d6be3037a1b747044c61b0ede15ee1d3f0e661bb7f585611"
   end
 
   depends_on "dotnet" # for dosai
