@@ -52,6 +52,7 @@ class Powershell < Formula
       --disable-build-servers
       --use-current-runtime
       --nologo
+      --property:PublishReadyToRun=true
       --property:WarningsNotAsErrors=NU1903
     ]
 
@@ -85,7 +86,7 @@ class Powershell < Formula
       --nologo
       --no-self-contained
       --use-current-runtime
-      --property:PublishReadyToRun=false
+      --property:PublishReadyToRun=true
       --property:GenerateFullPaths=true
       --property:ErrorOnDuplicatePublishOutputFiles=false
       --property:IsWindows=false
