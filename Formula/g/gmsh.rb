@@ -13,12 +13,13 @@ class Gmsh < Formula
   end
 
   bottle do
-    manifest_sha256 "47b762304231385ae81efd2013b6e2a2cd33fa57b4feec93486519b228bde6b3"
-    sha256 cellar: :any, arm64_golden_gate: "78e376d7d946a40d0e6bc0f296cbccffc98c6265f3fb41b701d452d00cfe2d62"
-    sha256 cellar: :any, arm64_tahoe:       "4eaad1d2f2b0ecb33842248879d85f502dcfae7e1e1cf2de61e9661e192cf655"
-    sha256 cellar: :any, arm64_sequoia:     "14aa85717a8d0e8e7fbf5eed79fdd904478ba604c49a5d3e9e64c6c0cf64b5de"
-    sha256 cellar: :any, arm64_linux:       "dd2418463bf81ab98d438a1e8a3404b470c04ae97dc652b503dcf36f17afb28e"
-    sha256 cellar: :any, x86_64_linux:      "feaa55f37b3c6b71957e1f436f130098149757fb18664e0ef98b1863f02238d5"
+    rebuild 1
+    manifest_sha256 "6f9f3c7f57b4db2e5f4162df4a3b3c558f9022325b564259838576a53c52f94d"
+    sha256 cellar: :any, arm64_golden_gate: "e968111c2154480cb358cf7f62943a01bc2ad705ee97a360418e463b4f926315"
+    sha256 cellar: :any, arm64_tahoe:       "629e83f4bc58f95d872f0823c6e1bcfac22d06764397ab9b9aee91eea72d3723"
+    sha256 cellar: :any, arm64_sequoia:     "02a7f336990e5787915546004a68b15682a167bade39f7eb68e50c01dd27129f"
+    sha256 cellar: :any, arm64_linux:       "9fc8d284066767d9a8121c011aa3480b0afca3452bfd3f2efeb3b07eb45cce24"
+    sha256 cellar: :any, x86_64_linux:      "956d6098dddd0fa3f8e2f8f4ce6ddf3552567c1552b091620bf58ceee4099788"
   end
 
   depends_on "cmake" => :build
@@ -37,9 +38,8 @@ class Gmsh < Formula
   end
 
   on_linux do
+    depends_on "libglvnd"
     depends_on "libx11"
-    depends_on "mesa"
-    depends_on "mesa-glu"
     depends_on "zlib-ng-compat"
   end
 
