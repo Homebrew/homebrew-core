@@ -8,6 +8,7 @@ class Naturaldocs < Formula
     url "https://github.com/NaturalDocs/NaturalDocs/archive/refs/tags/Version_2.4a.tar.gz"
     sha256 "ddb22c67576a7864c6f37090a71ffa66002e8b3391c0ed53974ea8f230defba3"
     depends_on "dotnet@10" => :build
+    uses_from_macos "icu4c"
   end
 
   livecheck do
@@ -24,6 +25,7 @@ class Naturaldocs < Formula
   head do
     url "https://github.com/NaturalDocs/NaturalDocs.git", branch: "main"
     depends_on "dotnet@10" => :build
+    uses_from_macos "icu4c"
   end
 
   preserve_rpath
@@ -71,6 +73,11 @@ class Naturaldocs < Formula
       assert_match version.to_s, shell_output("#{bin}/naturaldocs -v")
     end
 
+    # Will fail if the executable is unable to access the SQLite library
+    output = shell_output("#{bin}/naturaldocs -vs")
+    assert_match(/SQLite \d+\.\d+/, output)
+
+    # Will fail if UTF-8 doesn't show up in the list of supported encodings
     output = shell_output("#{bin}/naturaldocs --list-encodings")
     assert_match "Unicode (UTF-8)", output
   end
