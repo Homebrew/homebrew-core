@@ -9,9 +9,8 @@ class Recoverpy < Formula
   head "https://github.com/PabloLec/recoverpy.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "06bd6243658d95023dde13742b850ad66b492bf62bef9c5b5dc9be5999a4f2cb"
-    sha256 cellar: :any_skip_relocation, all: "e62a1f3d777266392635e2ee6fcd5392da05ee8f1ff5384e2b2dff79536521b9"
+    manifest_sha256 "48bc27020943d0a1325794c442478b9fd1d086f75a9fd35aacc85ebfee8f2705"
+    sha256 cellar: :any_skip_relocation, all: "6116dd2cfdd9fd530917cbafe0634cdea49f6de3698816ce70135a7c3fe4ca11"
   end
 
   depends_on :linux
