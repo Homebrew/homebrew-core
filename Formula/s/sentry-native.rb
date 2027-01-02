@@ -4,6 +4,7 @@ class SentryNative < Formula
   url "https://github.com/getsentry/sentry-native/releases/download/0.17.8/sentry-native.zip"
   sha256 "3040e052b657edbb69401b00b21b31d381d7fbfce33576bd22f3e32f58d89401"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "c05c251db69a18a638918b80070bac817c423d16a1d57328d2453e35ba475dac"
