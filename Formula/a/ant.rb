@@ -19,12 +19,22 @@ class Ant < Formula
     url "https://www.apache.org/dyn/closer.lua?path=ant/ivy/2.5.3/apache-ivy-2.5.3-bin.tar.gz"
     mirror "https://archive.apache.org/dist/ant/ivy/2.5.3/apache-ivy-2.5.3-bin.tar.gz"
     sha256 "3d41e45021b84089e37329ede433e3ca20943cb1be0235390b6ddf4a919a85af"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/apache/ant/refs/tags/rel/#{LATEST_VERSION}/lib/libraries.properties"
+      regex(/^ivy\.version=v?(\d+(?:\.\d+)+)$/i)
+    end
   end
 
   resource "bcel" do
     url "https://www.apache.org/dyn/closer.lua?path=commons/bcel/binaries/bcel-6.12.0-bin.tar.gz"
     mirror "https://archive.apache.org/dist/commons/bcel/binaries/bcel-6.12.0-bin.tar.gz"
     sha256 "e9d838da3fc4c20c4891de35e87f0fe0f7fd69b79053202338ee14402cd697bd"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/apache/ant/refs/tags/rel/#{LATEST_VERSION}/lib/libraries.properties"
+      regex(/^bcel\.version=v?(\d+(?:\.\d+)+)$/i)
+    end
   end
 
   deny_network_access!
