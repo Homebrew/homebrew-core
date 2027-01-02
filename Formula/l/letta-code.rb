@@ -1,8 +1,8 @@
 class LettaCode < Formula
   desc "Memory-first coding agent"
   homepage "https://docs.letta.com/letta-code"
-  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.139.tgz"
-  sha256 "acbf24337fba4d6e8a299d3babe771fb1cdf5df9a09c077b4d007dd8b4419189"
+  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.140.tgz"
+  sha256 "2f989c4342ad851ee90270d130ef58e381e4c69fb4447d484c70ddd984b3734a"
   license "Apache-2.0"
 
   bottle do
