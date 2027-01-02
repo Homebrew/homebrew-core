@@ -1,8 +1,8 @@
 class Gitoxide < Formula
   desc "Idiomatic, lean, fast & safe pure Rust implementation of Git"
   homepage "https://github.com/GitoxideLabs/gitoxide"
-  url "https://github.com/GitoxideLabs/gitoxide/archive/refs/tags/v0.62.0.tar.gz"
-  sha256 "7cd2a69315402cfec90b9ab36624645ed595c7cede95fe4e0f295624ea736383"
+  url "https://github.com/GitoxideLabs/gitoxide/archive/refs/tags/v0.63.0.tar.gz"
+  sha256 "397ff265b256fd9b0a41e3037c1d1e3c85ecda1fc58dd2ca419106797cd7c98d"
   license "Apache-2.0"
   head "https://github.com/GitoxideLabs/gitoxide.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Gitoxide < Formula
   end
 
   bottle do
-    manifest_sha256 "efbc283d21e523c32152e43ca5175a530cc751cdf77c316b38b84edec0c6d2f7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49996c142cc7ace070d08f488ade2823a37dae49b7c0d6a332c0c23700bb21a7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29c3ce60f807218418fcd6c2dd9fb9083d19f4508a86c8ad99d44ac7b1c37477"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3e169cc1d2f33f7e3da002fdac1a537bf1ec7e3e1f624355004d57f2258ab78"
-    sha256 cellar: :any,                 arm64_linux:       "6722e23f6c5d4fb42b57fc4e5e07d01058690d8cc641112b00a43c5a0868bd28"
-    sha256 cellar: :any,                 x86_64_linux:      "e381b535cd2230393384a394aa5cedce88db8f11aa5c8ab7965777ecfb696329"
+    manifest_sha256 "3b8607b6caa905208795ff85dd8328ee43ead77ee627591c76fa566a15dfd40e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2c2207f3a214fa64622301d31c8babe12b2929a69e655f792285265bfa0c2b8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f4d81cc84261dafecf6d9548e973ce3778451c284daa6dc9e264fd6f67db576e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08fe8f699801081887f8bb9167e7ac26105737da6201a99a05e94bc33585754a"
+    sha256 cellar: :any,                 arm64_linux:       "80910205672b4e19a839dacfc1c7c5f5161876e9d56cee61aeb8632b6f6814c8"
+    sha256 cellar: :any,                 x86_64_linux:      "498c75d2f41033a4cb277160d3c00742d598e55ef77e8a6fb3779a13c011d966"
   end
 
   depends_on "pkgconf" => :build
