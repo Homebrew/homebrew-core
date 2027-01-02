@@ -1,8 +1,8 @@
 class Shimmy < Formula
   desc "Small local inference server with OpenAI-compatible GGUF endpoints"
   homepage "https://github.com/Michael-A-Kuykendall/shimmy"
-  url "https://github.com/Michael-A-Kuykendall/shimmy/archive/refs/tags/v2.7.1.tar.gz"
-  sha256 "344de523798b7a904e937cb36e70bfb180eeb4c495f66bffa54523b29f33bae2"
+  url "https://github.com/Michael-A-Kuykendall/shimmy/archive/refs/tags/v2.7.2.tar.gz"
+  sha256 "53894ea608384a28cbd10e9c6a2f00b24ffd1effd5ce84fb8f71df05d39d38e4"
   license "Apache-2.0"
   head "https://github.com/Michael-A-Kuykendall/shimmy.git", branch: "main"
 
