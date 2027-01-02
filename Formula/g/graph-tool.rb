@@ -11,12 +11,11 @@ class GraphTool < Formula
   end
 
   bottle do
-    manifest_sha256 "43eacc4085d8ad2ecbb023fd39d5434fc7e54017657f63a181f168da589f7c5d"
-    sha256 arm64_golden_gate: "868344b04130b896404ae080c96fb2ead6df61ce6bafd45cf369a893a37be98c"
-    sha256 arm64_tahoe:       "e237a542253f84c3a46fb163f7fe3880c1935c28ce94df6941f6c74cd077a258"
-    sha256 arm64_sequoia:     "07c24c7af1495488a7a92ca31c7d17ef0f4b302f68ab9908b58c327bae7a2a88"
-    sha256 arm64_linux:       "dcbfd44b701612eeafdabc3ce7d95a15ec4e16465a4acdfea9ae77213a8ed33f"
-    sha256 x86_64_linux:      "e5118fce6028a7e8731321cf804b5f969344d5e33fb940b459d2d1196377d356"
+    manifest_sha256 "d12a19b8f91533dbc7c9b1c5bd7fb8655dff8403307c27789a270f99e44d924b"
+    sha256 arm64_golden_gate: "69828a1f3ca6eae637425645c42885f625a06d570214c7cefaf5426e57646104"
+    sha256 arm64_tahoe:       "8114bbc79df14ac0772d811b6dc4a70d3af909bb71640c5478fb937e443ff0ed"
+    sha256 arm64_linux:       "5032573c2821a18a282932c33ce083982d26df902868801f9bd3c0f43b4ca0ac"
+    sha256 x86_64_linux:      "4d92487d6c8a390b47034967d356015a3069bda4d81dfb4ddf55c04a66da6113"
   end
 
   depends_on "cgal" => :build
