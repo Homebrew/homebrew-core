@@ -3,9 +3,11 @@ class Checkov < Formula
 
   desc "Prevent cloud misconfigurations during build-time for IaC tools"
   homepage "https://www.checkov.io/"
-  url "https://files.pythonhosted.org/packages/c2/cf/2334d4e936bc62b039944f3d85acbe2f9d38f59dd556e6b2e4f3179afdad/checkov-3.4.20.tar.gz"
-  sha256 "f3dfad6688837fb79eefe670509ed46e8172f76024673b993a79a5278f87a599"
+  # The PyPI sdist omits the graph check definitions: https://github.com/bridgecrewio/checkov/issues/7724
+  url "https://github.com/bridgecrewio/checkov/archive/refs/tags/3.4.20.tar.gz"
+  sha256 "ddc15d839dae7167702292c165cb212f6fbd699d7bff7a34998c7e5d8578965f"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     throttle days: 1
@@ -500,8 +502,10 @@ class Checkov < Formula
       }
     HCL
 
-    output = shell_output("#{bin}/checkov -f #{testpath}/test.tf 2>&1")
-    assert_match "Passed checks: 1, Failed checks: 0, Skipped checks: 0", output
+    # Graph checks, loaded from definition files rather than Python modules
+    checks = "CKV_AWS_20,CKV2_AWS_6"
+    output = shell_output("#{bin}/checkov -f #{testpath}/test.tf --check #{checks} 2>&1", 1)
+    assert_match "Passed checks: 0, Failed checks: 2, Skipped checks: 0", output
 
     (testpath/"test2.tf").write <<~HCL
       resource "aws_s3_bucket" "foo-bucket" {
@@ -517,7 +521,7 @@ class Checkov < Formula
         }
       }
     HCL
-    output = shell_output("#{bin}/checkov -f #{testpath}/test2.tf 2>&1")
-    assert_match "Passed checks: 1, Failed checks: 0, Skipped checks: 0", output
+    output = shell_output("#{bin}/checkov -f #{testpath}/test2.tf --check #{checks} 2>&1", 1)
+    assert_match "Passed checks: 0, Failed checks: 1, Skipped checks: 1", output
   end
 end
