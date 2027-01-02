@@ -8,12 +8,12 @@ class Freeipmi < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "94e00358060d13c2b0038dd5a4ee7416b04f2376be28252ba0c10b615ac20fe1"
-    sha256 arm64_golden_gate: "347bfaa6be50d30ca86a51aaf3b1dd7b5d7e467b8526ca9640b99b8a9a99ecc4"
-    sha256 arm64_tahoe:       "df9e2b1b93b118953d354f84b58b6bb4b6171cdab1dc17e9639f2241479e3e7a"
-    sha256 arm64_sequoia:     "35ffe138e00f0c9898de00644d3a69308ee163a7e479c45d703e83e7240b9772"
-    sha256 arm64_linux:       "0493c24b85ab162f0438af4f24d4e1c970d894e134c96380114c417e633a128d"
-    sha256 x86_64_linux:      "4a7e7ac968c87020c61ec7e22de57d99a692e617a11a0b135d201e30e0b13bbb"
+    manifest_sha256 "c4ff92c442762c8fb3f832888dd35ac88cff63909e066d3a650d8557e26e7a37"
+    sha256 arm64_golden_gate: "80c1134058a6edeb738d537976b71f92342e383e13abc7cd2426759c32ae8cff"
+    sha256 arm64_tahoe:       "c2e2819ec8511989f7bd1663c1ab499e58f911bbd6459af7c4f4d73a9acdc2c9"
+    sha256 arm64_sequoia:     "bde38fb78c15d7827a2cd976a98284e23ae95d58476494f5c44d7416291b9218"
+    sha256 arm64_linux:       "2d7a0f22cfd7c89268d485800aec5c4bcb11631ec0c64987129733fbb445e165"
+    sha256 x86_64_linux:      "25185884a0d771ce3bc79927bfa3672406708aa12556355a09442b322b523305"
   end
 
   depends_on "texinfo" => :build
