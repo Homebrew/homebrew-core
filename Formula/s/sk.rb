@@ -1,8 +1,8 @@
 class Sk < Formula
   desc "Fuzzy Finder in rust!"
   homepage "https://github.com/skim-rs/skim"
-  url "https://github.com/skim-rs/skim/archive/refs/tags/v6.1.0.tar.gz"
-  sha256 "bd83ebeb0e8e707dd0e0f777aa3b4dd2556c49286c23addaf198d6ffe19adce0"
+  url "https://github.com/skim-rs/skim/archive/refs/tags/v6.1.1.tar.gz"
+  sha256 "4626d56e875d0b59da75e8e8e32eced4bd72b7684e3f50fc821c376668d90d5a"
   license "MIT"
   head "https://github.com/skim-rs/skim.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Sk < Formula
   end
 
   bottle do
-    manifest_sha256 "01219ff95f92423e438bf019d8f23d357ba4e70d4fdda0f6fa4bfbd769eaa47e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "465ba72192edea3c5cf6810a3664861e6f5d4ad3f0d82b6c238480809af954b5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7e2850a1dc6dff4701aa9e13532b139feecc35cae7b5c84a75e42880b5440cec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e84da605f949a2204a081b6cf22096fef63bc943e3f7b49ee70bc0e1bdad9950"
-    sha256 cellar: :any,                 arm64_linux:       "98da15a837aef24d5cbf7dee2c271e1ceb37efeb350a0765c322b93bb124831b"
-    sha256 cellar: :any,                 x86_64_linux:      "cc8c92afa53660cb1b724dfd0abe643d1adcc628551c5fc045ac65bea180c097"
+    manifest_sha256 "fb47079e400dc267abc0e58661783cdac007b3c10219dd167e3b7fcd883a6761"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aec505429b16806422a6ad8f90def80ef6ac2aec3ba74aeb909f28f4bc735411"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a29c90776fb76e970840654c0e52d17346f524fb5d2de1b1b962f9e573c5407"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3286b99521c7205077bfaccefb283a813f675c06c9c57170f921c6ce6faf49b8"
+    sha256 cellar: :any,                 arm64_linux:       "bdc620b2d21fde310b853bf3dce42191d5aa547422064a793a3a56d23165ad9a"
+    sha256 cellar: :any,                 x86_64_linux:      "42e95f398fbdfa3c62dbb56151fb57bf7fb766aa3b87e662a23ada2ba53bb298"
   end
 
   depends_on "rust" => :build
