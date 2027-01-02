@@ -13,12 +13,13 @@ class Powershell < Formula
   end
 
   bottle do
-    manifest_sha256 "8847325d779961740164f7f09e6f3278d436429ba0813a5a729604602e1a6a07"
-    sha256 cellar: :any, arm64_golden_gate: "5caccffbf2d6785744c9a76387ca0b373fb7394edda998a79ab44bbde05bfed7"
-    sha256 cellar: :any, arm64_tahoe:       "64efa35ef7434c3c599a7581a24e89c7ef26b14ba5902e58c0053a768ad71905"
-    sha256 cellar: :any, arm64_sequoia:     "58a66106f51913cccf46233684ceb7dcecdbacf96bfe5e37b45a7eb8abb81a2e"
-    sha256 cellar: :any, arm64_linux:       "8f256be6dc79cec2f678a05fe9c9a6c411f9210c256ce591ad896acb9e0f83d3"
-    sha256 cellar: :any, x86_64_linux:      "393943dc4fb536a25c3da16d04b616d887b691f8db4c6e2ddbac9bdfcd899e22"
+    rebuild 1
+    manifest_sha256 "259639f9232dea534609d0c89ab7308cadc7403ddfc47be5448e2b1930d2af1e"
+    sha256 cellar: :any, arm64_golden_gate: "096d259959b930ae76a96e3c447d5e16a6e2ab0a6a73c9106e29715c61d20eca"
+    sha256 cellar: :any, arm64_tahoe:       "fa696d7fd049f1a13262ee766425ad93ad9adcb113eb6d7d6e90dc1cb37009be"
+    sha256 cellar: :any, arm64_sequoia:     "012b5aaf760e2e268dceab410e0aa53ade8569c179d969be96270fb1f2cba274"
+    sha256 cellar: :any, arm64_linux:       "8b9e95139956aaa28591a689de405f2f2aac20df23424d061bd6ae0458cbab53"
+    sha256 cellar: :any, x86_64_linux:      "dd75d762e44fceb8a349bee7f4a5d9f4d0c132d00e61dec59559b068844a2da5"
   end
 
   depends_on "dotnet"
