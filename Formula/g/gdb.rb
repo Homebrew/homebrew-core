@@ -43,6 +43,8 @@ class Gdb < Formula
     resolves "https://github.com/Homebrew/homebrew-core/issues/224294"
   end
 
+  allow_network_access! :build
+
   def install
     # Fix `error: use of undeclared identifier 'startup_with_shell'`
     inreplace "gdb/darwin-nat.c", "#include \"inferior.h\"",
