@@ -14,12 +14,12 @@ class Jcode < Formula
   end
 
   bottle do
-    manifest_sha256 "3c891910ec01f4fba48eb59f1471864a3c6f30594a0ffeb0bd22e42bad942171"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ccd7032df8dbae30d89ce3184ac85cef9fd8a10c6cf1c52dcbba8c8323a21d2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a68a2c4ca07b6c954423afe2d28fd85ba31d78f80b875284dff5f792ed55f857"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "415965fd629e15e527708e8e461a02d11a97b10f35d1ba0458283c89eeae9ffc"
-    sha256 cellar: :any,                 arm64_linux:       "49b5f8d21ef9a697b0439e6799e5df330cd9290feb36f919c6a14b937e0cddbb"
-    sha256 cellar: :any,                 x86_64_linux:      "09a62bdf221b297c926093cfbca8bbcf18c884a8535153ff899985b0e5e831e1"
+    manifest_sha256 "dba65febbec65942c3a77befad3713de73ee584eed94b1f34e5b42f549dd3fd6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "473861cc770ccf828c9a68789ac2df1af2894cc943aac6fd85f04e0391eb43f1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "56083b751bc9821786345aafadb68bb4b438838a75c80ad8330d0b29547e1a61"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "073278e087a2c90d7964ee07355d636a82cbd53c8e9e32cbe36e178c46a5a23b"
+    sha256 cellar: :any,                 arm64_linux:       "b9c26638f0dd900867326ca189e0794426920a1b30b93c850cd33f583ac1f8cd"
+    sha256 cellar: :any,                 x86_64_linux:      "f1d1ae988e39fbf03692a212f678c0bd53a7798c4c422ba59dc847cc169c3bea"
   end
 
   depends_on "cmake" => :build
