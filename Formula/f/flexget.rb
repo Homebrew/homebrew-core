@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/7e/f8/1312b792dc2790ef6f36ec08081349ae65a2eb1fbd5efbdb9e14b8ef48ab/flexget-3.25.0.tar.gz"
-  sha256 "5e3f4a5b6dbe0c4cc2dcb2dea2c9fcbcf12b13365e9620b392df65165e9573a6"
+  url "https://files.pythonhosted.org/packages/d5/65/be541047e29a866d36f205396aac2478aa8d43915ce8efefc987326a89fd/flexget-3.25.1.tar.gz"
+  sha256 "1563fafb002db509dc28865447d9b6739b59e41758f1b9d26d756688cca28032"
   license "MIT"
 
   bottle do
-    manifest_sha256 "a3dfbe0f456feab33df49a3186c4d5fda972b5b11a2574b2868c82c8bcd03fc8"
-    sha256 cellar: :any, arm64_golden_gate: "4b8e12ca1ea10a2005f4a0e1b2c35ae238f679a36f5b52456cc0b6f746b2f886"
-    sha256 cellar: :any, arm64_tahoe:       "72ce22e0f9a7b20f16296cf4b77396996210bdf29fe5858a6cd910717cb7294e"
-    sha256 cellar: :any, arm64_sequoia:     "ef0baad75383abfac70b4209667fa3be70efc233c191febd091e62b6aa19762f"
-    sha256 cellar: :any, arm64_linux:       "8f7c0a02f38a8ec60e3c2ce1e49d3d176a35e40ee66bf2a96efa8369ad93c2d2"
-    sha256 cellar: :any, x86_64_linux:      "b2ad189cf5e5ab9c7e6c0f141735dcfb9d10948586e2a4acc67cdac162508a3b"
+    manifest_sha256 "5ca517e721f2adfef552d166577a5d58e0faaeed43c31f264b3948eea0817605"
+    sha256 cellar: :any, arm64_golden_gate: "08a8db8e260bf7a17dce446be5b248ee99419ea460fda43f80ba37efdba3733a"
+    sha256 cellar: :any, arm64_tahoe:       "ea901488aee9d07f9e545f4f03d9bddf22b81efe87751ed177a1849ed0a293e9"
+    sha256 cellar: :any, arm64_sequoia:     "3f55867300434c5c06d5b87692586c43fb0a9ff370b81eb990b2ffb43a4a35d7"
+    sha256 cellar: :any, arm64_linux:       "af8bff65d2d51c47354b3bcafb65c09b519a56ed4e5173a2ebc9d87b60793f48"
+    sha256 cellar: :any, x86_64_linux:      "543b884dd772e4d3e00af0b83a9665ed1601e7d0a9d7c54a03990f533dcb3ea4"
   end
 
   depends_on "rust" => :build
@@ -49,8 +49,8 @@ class Flexget < Formula
   end
 
   resource "attrs" do
-    url "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz"
-    sha256 "d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32"
+    url "https://files.pythonhosted.org/packages/66/87/815d4a9039fe91f01dfdc85910dd6abf5ff54b2c31b81b90f7f68c8a0566/attrs-26.2.0.tar.gz"
+    sha256 "6e19876ece1d8bd5020d0b66478b4142e1e24ba33a98e56124f3fec104b5fcb2"
   end
 
   resource "babelfish" do
@@ -365,8 +365,8 @@ class Flexget < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/f3/46/5ead6e38b6db53bc6624babc33d599a1823e2f8176bc65bac179a91d0130/typer-0.34.0.tar.gz"
-    sha256 "61cb083a192423e053bdf341f0d52b65112bf057681fffec5874fc4a301d19b9"
+    url "https://files.pythonhosted.org/packages/0e/4e/d076a521b10ef43deaaeb1ad9a8e43e426bfe5d1afe7d9034d2803ee647d/typer-0.35.0.tar.gz"
+    sha256 "05d30e1894cb77b5df7f29c62daa427e9135d4e926e836eac1a50fca8cb915d1"
   end
 
   resource "typer-slim" do
