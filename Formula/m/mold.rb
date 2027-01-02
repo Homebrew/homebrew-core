@@ -1,8 +1,8 @@
 class Mold < Formula
   desc "Modern Linker"
   homepage "https://github.com/rui314/mold"
-  url "https://github.com/rui314/mold/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "316190e9f5cb3d022f530fd745da2f969d6fcbdc922c7fbd25416f0e608fb399"
+  url "https://github.com/rui314/mold/archive/refs/tags/v3.2.0.tar.gz"
+  sha256 "8e1e64313d2fbb1f300de9e44ff5ca0dacf5891b31b052354008c454f458c8c2"
   license "MIT"
   head "https://github.com/rui314/mold.git", branch: "main"
 
