@@ -12,12 +12,12 @@ class Enzyme < Formula
   end
 
   bottle do
-    manifest_sha256 "0f0bf2791fbfe57690976782e93663f7316656f9a69e1681e6acb9c004e07dd1"
-    sha256 cellar: :any, arm64_golden_gate: "b3fdf4235203426e4c61e94c19cacb1e0e08c020a7dcbab83a3612fbb8db4fe2"
-    sha256 cellar: :any, arm64_tahoe:       "4d53806d75d4089cb1ee9e767975ac099840e442da6e5dde75ef93c51ca504e9"
-    sha256 cellar: :any, arm64_sequoia:     "e35cecc2155da15678bef8ae6fcf95143194ee0f593dd251855ed8e97bb3533f"
-    sha256 cellar: :any, arm64_linux:       "9dda2e75523f89cd44e04e7bfbfd5cebd8df0187ab49e7ac73c88c61e5b378ef"
-    sha256 cellar: :any, x86_64_linux:      "7b0868298b04cf833baf33587a3da501c2b73bf0d3d5f2d2411c0fb47f8ea7e5"
+    manifest_sha256 "d917a9892203fdb9780f6afe68bfc6447ac2254415b5e0ba01dce5d9c3bc1098"
+    sha256 cellar: :any, arm64_golden_gate: "246582b4654d73f25e9a093a68eb6257905a88a264fecc92e0497825913290cc"
+    sha256 cellar: :any, arm64_tahoe:       "671399a7ccca6f4f4002b826b1bc8fc1247b841062e0bce1607d7a85bed94092"
+    sha256 cellar: :any, arm64_sequoia:     "e3198d563b5d7754a1bcaabe7b1f039b646e5dc94cc2799e5b44dd1dde35b56c"
+    sha256 cellar: :any, arm64_linux:       "81956f33bd4a492f9e829de4cc24f1b255f575bf31f72b71a23a60c810bc83f8"
+    sha256 cellar: :any, x86_64_linux:      "03f33ff82125b85098d7df3f8547b1f7e21128056b1af7d8729fba82d10c1b68"
   end
 
   depends_on "cmake" => :build
