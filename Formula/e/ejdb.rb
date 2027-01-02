@@ -8,12 +8,12 @@ class Ejdb < Formula
   head "https://github.com/Softmotions/ejdb.git", branch: "master"
 
   bottle do
-    manifest_sha256 "46049735184be6d306b5c8c10d141766208903c0f3202494beb636ed3ff31656"
-    sha256 cellar: :any, arm64_golden_gate: "647c44795e7d9120c20f5cb7d129716b57bf7adc957c286749ea473bfc7cd287"
-    sha256 cellar: :any, arm64_tahoe:       "68ed845b1c94a0c7ef08b5195008a3bad0edb1ddec1fc0536f59e02f655b00e2"
-    sha256 cellar: :any, arm64_sequoia:     "6114aacc4c31ea36c3a3dabe11f57fee5b4f0bbc09277be3b6bad2994effff78"
-    sha256 cellar: :any, arm64_linux:       "85ad3b32ed661e75c3ac0d7da41904b798fbd11aa399553607609d7d018be778"
-    sha256 cellar: :any, x86_64_linux:      "670dc864cd62fe7a89a7e9b6de973593c2ebd0291d1276d194d2c5dc69fd4403"
+    manifest_sha256 "225212f49c6292ce2c688c848326f6c170aef19fcb4492dcbe13ceb4f3afadef"
+    sha256 cellar: :any, arm64_golden_gate: "e8f06630f9fd18a2fc129741ebcafad33f4468bdbb5051ff808a1ed833bce6bc"
+    sha256 cellar: :any, arm64_tahoe:       "61c5bd6a91bb31f6b2702fac85ad929b1325264e84af4e3a5d63eb62e28fba91"
+    sha256 cellar: :any, arm64_sequoia:     "31da14ebde14002e3d97435151c14449cb9f264bd1b104af8f47d7c9c0da781b"
+    sha256 cellar: :any, arm64_linux:       "9e898e57e72824aef19ea29f3834544c94f788ef736ddcbcc350ac3f2cf8def3"
+    sha256 cellar: :any, x86_64_linux:      "c002b26816e80ed30e8816c069a37c8d7d350a30296ddb39dc92b0b7c31d359c"
   end
 
   depends_on "pkgconf" => :build
