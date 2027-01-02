@@ -314,6 +314,11 @@ class Skillspector < Formula
   resource "tree-sitter-typescript" do
     url "https://github.com/tree-sitter/tree-sitter-typescript/releases/download/v0.23.2/tree-sitter-typescript.tar.xz"
     sha256 "2d324af0616a692cc6fcaea35442a816decb2ef0d05242953cb1feb15a5dc72d"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/NVIDIA/SkillSpector/refs/tags/v#{LATEST_VERSION}/uv.lock"
+      regex(/name = "tree-sitter-typescript"\nversion = "(\d+(?:\.\d+)+)"/i)
+    end
   end
 
   resource "truststore" do
