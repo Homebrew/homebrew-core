@@ -1,8 +1,8 @@
 class Vnu < Formula
   desc "Nu Markup Checker: command-line and server HTML validator"
   homepage "https://validator.github.io/validator/"
-  url "https://registry.npmjs.org/vnu-jar/-/vnu-jar-26.12.22.tgz"
-  sha256 "1350f94d396a5efef624a887a7292737e37eb9b68fcdb4e09fcd32eec4ee984f"
+  url "https://registry.npmjs.org/vnu-jar/-/vnu-jar-27.1.1.tgz"
+  sha256 "d510d806455e767bcb674dffec1105eb3064721fb6e412f2e4950d44cdd77f75"
   license "MIT"
   version_scheme 1
 
