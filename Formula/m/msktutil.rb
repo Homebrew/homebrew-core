@@ -4,6 +4,7 @@ class Msktutil < Formula
   url "https://github.com/msktutil/msktutil/releases/download/2.0.0/msktutil-2.0.0.tar.bz2"
   sha256 "1e1d036bc21598adb8bd22c2d1077ec63606dffeafc897f38dbbd482847ac494"
   license "GPL-2.0-or-later"
+  revision 1
 
   bottle do
     manifest_sha256 "fae55c7ce3eb352ec091857c747f8db42a8e625bdf5d354bac4017a1838b8193"

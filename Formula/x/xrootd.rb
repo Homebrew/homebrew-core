@@ -4,6 +4,7 @@ class Xrootd < Formula
   url "https://github.com/xrootd/xrootd/releases/download/v6.2.3/xrootd-6.2.3.tar.gz"
   sha256 "72451cc978e40c1c91c43b900b46d15d685211a3d84c61476e737bb8a416258d"
   license "LGPL-3.0-or-later"
+  revision 1
   compatibility_version 1
   head "https://github.com/xrootd/xrootd.git", branch: "master"
 

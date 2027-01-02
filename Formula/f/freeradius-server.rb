@@ -4,6 +4,7 @@ class FreeradiusServer < Formula
   url "https://github.com/FreeRADIUS/freeradius-server/releases/download/release_3_2_11/freeradius-server-3.2.11.tar.gz"
   sha256 "6cc6be535ca33ad13080b7d4114b75f810a946f11ae0788f54557a271066b114"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+  revision 1
   head "https://github.com/FreeRADIUS/freeradius-server.git", branch: "master"
 
   livecheck do

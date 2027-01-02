@@ -6,6 +6,7 @@ class Ansible < Formula
   url "https://files.pythonhosted.org/packages/b9/b2/68c7d61794180ea5970855605e076b1091a3755e34bdca58fc091464a6a8/ansible-15.1.0.tar.gz"
   sha256 "17d608b6d4e6f6425f0cd1f53dd055fd24f2ea5928e405cf32dcf4b922902fbf"
   license "GPL-3.0-or-later"
+  revision 1
   compatibility_version 9
   head "https://github.com/ansible/ansible.git", branch: "devel"
 
