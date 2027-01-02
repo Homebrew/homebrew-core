@@ -6,8 +6,8 @@ class PhpCsFixer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "247d3bd4cdbb98a5ffe28c211b14355c933bb1744ce13a3d6b0e442ba31ce59b"
-    sha256 cellar: :any_skip_relocation, all: "4618a45c171e401bef8cd712156fbc906bfd3f4c8b92d8e38e5535f6442d3cf7"
+    manifest_sha256 "72865014990696b828b85528b7e8c7e16689685a87ba89437791e8109598bf3d"
+    sha256 cellar: :any_skip_relocation, all: "e1102b9d9e8bc067b621ef6a054d968ce728a0c19cf881eeec18cbb95d9aaee5"
   end
 
   # TODO: switch to unversioned php
