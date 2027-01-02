@@ -8,6 +8,13 @@ class Naturaldocs < Formula
     url "https://github.com/NaturalDocs/NaturalDocs/archive/refs/tags/Version_2.4a.tar.gz"
     sha256 "ddb22c67576a7864c6f37090a71ffa66002e8b3391c0ed53974ea8f230defba3"
     depends_on "dotnet@10" => :build
+
+    # Building with Homebrew's dotnet@10 causes OpenSSL and Brotli dependencies to get added to the final binaries.
+    # They aren't actually used by Natural Docs but not including them here will cause the test block to fail.  See
+    # https://github.com/orgs/Homebrew/discussions/6991 and related links.
+    depends_on "brotli"
+    depends_on "openssl@4"
+
     uses_from_macos "icu4c"
   end
 
@@ -25,6 +32,11 @@ class Naturaldocs < Formula
   head do
     url "https://github.com/NaturalDocs/NaturalDocs.git", branch: "main"
     depends_on "dotnet@10" => :build
+
+    # See note on stable block
+    depends_on "brotli"
+    depends_on "openssl@4"
+
     uses_from_macos "icu4c"
   end
 
@@ -51,15 +63,12 @@ class Naturaldocs < Formula
   end
 
   def install
-    args = %W[
-      --output #{libexec}
-      --no-restore
-      -p:Configuration=Release
-      -p:Platform=#{platform}
-      -p:PublishProfile=#{platform}
-    ]
-
-    system "dotnet", "publish", "CLI/CLI.csproj", *args
+    system "dotnet", "publish", "CLI/CLI.csproj",
+      "--output", libexec,
+      "--no-restore",
+      "-p:Configuration=Release",
+      "-p:Platform=#{platform}",
+      "-p:PublishProfile=#{platform}"
 
     rm libexec.glob("**/*.pdb")
     rm libexec.glob("**/*.dbg")
