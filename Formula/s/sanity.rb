@@ -6,12 +6,12 @@ class Sanity < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "2ed71f00d93bf5f9ed45797168da7ff8cbf998a0ca1fde82367c767ef5303a3e"
-    sha256 cellar: :any, arm64_golden_gate: "cced70f478994548a512ee86ebc498839e90719c93f749b49ddc9d4d32efe6d1"
-    sha256 cellar: :any, arm64_tahoe:       "cced70f478994548a512ee86ebc498839e90719c93f749b49ddc9d4d32efe6d1"
-    sha256 cellar: :any, arm64_sequoia:     "cced70f478994548a512ee86ebc498839e90719c93f749b49ddc9d4d32efe6d1"
-    sha256 cellar: :any, arm64_linux:       "5127a310abde1bb31a8880a30efe7a246098886ec08630df8954c303c96ca86a"
-    sha256 cellar: :any, x86_64_linux:      "c920c85763fca58bccae68eee637c1a889cd06982452ea9f0bbfc82bda3a5980"
+    manifest_sha256 "dd9d723af146b24144689cfeff2f7e255a60962d31bdf2e71246246b855e3694"
+    sha256 cellar: :any, arm64_golden_gate: "caabcd8259b4e355475bbc1a5aed12dc9761df2bf929d102af6449f65c88637a"
+    sha256 cellar: :any, arm64_tahoe:       "caabcd8259b4e355475bbc1a5aed12dc9761df2bf929d102af6449f65c88637a"
+    sha256 cellar: :any, arm64_sequoia:     "caabcd8259b4e355475bbc1a5aed12dc9761df2bf929d102af6449f65c88637a"
+    sha256 cellar: :any, arm64_linux:       "38bf06ceebe59a6b49f7fb453bfccf2730d80242bb3865f35a19dadeac1bd2f1"
+    sha256 cellar: :any, x86_64_linux:      "1c3a76c13492139133ddfa6d031314da34ad5a6f231a376fbfa309f9872d4222"
   end
 
   depends_on "node"
