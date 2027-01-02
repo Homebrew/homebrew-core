@@ -53,7 +53,7 @@ class Ocp < Formula
     sha256 "f287cffb26e22723aa36e6684869b0f3ff3bfb822c4b01008bd847911ec1b631"
 
     livecheck do
-      url "https://raw.githubusercontent.com/mywave82/opencubicplayer/refs/heads/master/mingw/versionsconf.sh"
+      url "https://raw.githubusercontent.com/mywave82/opencubicplayer/refs/tags/v#{LATEST_VERSION}/mingw/versionsconf.sh"
       regex(/^UNIFONT_VERSION="(\d+(?:\.\d+)+)"$/i)
     end
   end
