@@ -6,6 +6,7 @@ class Osc < Formula
   url "https://files.pythonhosted.org/packages/a8/42/d26e8cac936012d07780f32274219c160a1c27eb8a75ff8fb44ee5471930/osc-1.28.0.tar.gz"
   sha256 "f2500db68c0a58282cb9bfc7f48f833a18b7fa7df7cb25db32b14dd278f56af8"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/openSUSE/osc.git", branch: "master"
 
   bottle do
@@ -38,6 +39,8 @@ class Osc < Formula
 
   def install
     virtualenv_install_with_resources
+    rm(bin/"osc")
+    (bin/"osc").write_env_script libexec/"bin/osc", PATH: "#{formula_opt_bin("rpm")}:$PATH"
   end
 
   test do

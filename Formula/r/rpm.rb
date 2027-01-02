@@ -54,6 +54,8 @@ class Rpm < Formula
   end
 
   on_linux do
+    keg_only "it conflicts with system rpm"
+
     depends_on "elfutils"
     depends_on "zlib-ng-compat"
   end
@@ -203,6 +205,7 @@ class Rpm < Formula
     files = shell_output("#{bin}/rpm --query --list --package #{testpath}/rpmbuild/RPMS/noarch/test-1.0-1.noarch.rpm")
     assert_match (HOMEBREW_PREFIX/"share/doc/test").to_s, files
 
+    ENV.prepend_path "PYTHONPATH", prefix/Language::Python.site_packages(python3)
     system python3, "-c", "import rpm"
   end
 end
