@@ -14,12 +14,12 @@ class Node < Formula
   end
 
   bottle do
-    manifest_sha256 "0e207befb9ca2bbec0900bb1f1ef62b2f29a438ec47e30715b0ca7a020557d7f"
-    sha256 arm64_golden_gate: "d419a73e31c4484ece35795dbf3d5c1fd983d36f0da14eab092298712e54dc04"
-    sha256 arm64_tahoe:       "e41291163ab2000af16a4699573f148ee66f2aa901fa72b0607c5222d23a06e8"
-    sha256 arm64_sequoia:     "cf4cae0c721cfe3c475fd53c0ee1563ff77540683d87bcaa49b3e4f9b2e46e07"
-    sha256 arm64_linux:       "866479fc3a8a51c30e59bde064d4160f29022f82e4a3fc5106ad9a9d78cdea96"
-    sha256 x86_64_linux:      "b0af37fa6fc8d9d35b6d4e2e3d96ba3c44bb270b1576c68abcc45b6f32392c1f"
+    manifest_sha256 "d6ed7a6da937458fe67cde473bd8723d18b07f57bf494e3482f445f0e051072e"
+    sha256 arm64_golden_gate: "e8d5bf18e1a8af43fe976892290cefb27a703a6a3a97ec24356709bedef51d17"
+    sha256 arm64_tahoe:       "304a7cc59dc8f79e97badd09b3df7c58434dfde7a451dfbf95c4de21b9ff0f6e"
+    sha256 arm64_sequoia:     "6d16f4a8b88bd1d91fbb85ca28b06ebb37fa082eae7fcf39a0b572f8196f698d"
+    sha256 arm64_linux:       "ca361e1d65cf628583d2e09cd263bec0f293b8417c3c559c45d511a719e7864c"
+    sha256 x86_64_linux:      "ba9734934d9d71188ef1eaf99fd30a1d1dc74d7b83dc1470d9e9dc76f517c225"
   end
 
   depends_on "highway" => :build
