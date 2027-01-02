@@ -1,8 +1,8 @@
 class TryRs < Formula
   desc "Temporary workspace manager for fast experimentation in the terminal"
   homepage "https://try-rs.org/"
-  url "https://github.com/tassiovirginio/try-rs/archive/refs/tags/v1.7.17.tar.gz"
-  sha256 "67574410ebbb1f6dd8a2cc7426c387d45df35da1df9670873ce999dc6f71315d"
+  url "https://github.com/tassiovirginio/try-rs/archive/refs/tags/v1.7.18.tar.gz"
+  sha256 "9dabb31f8119927816c5b3953930dc350729e2797d33348d70d52611f752874f"
   license "MIT"
   head "https://github.com/tassiovirginio/try-rs.git", branch: "main"
 
