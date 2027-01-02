@@ -1,9 +1,9 @@
 class Ircii < Formula
   desc "IRC and ICB client"
   homepage "http://www.eterna23.net/ircii/"
-  url "https://ircii.warped.com/ircii-20261231.tar.bz2"
-  mirror "https://deb.debian.org/debian/pool/main/i/ircii/ircii_20261231.orig.tar.bz2"
-  sha256 "cc62e234da60deac974fae3a40ab33c5c7c411b7bba8782613f87a02fbf15c94"
+  url "https://ircii.warped.com/ircii-20270101.tar.bz2"
+  mirror "https://deb.debian.org/debian/pool/main/i/ircii/ircii_20270101.orig.tar.bz2"
+  sha256 "2852e6c0665b6d1b1a4d8a7091f0e727bc730539e2e019c9a2a1ec7a81bb03bd"
   license all_of: [
     "BSD-3-Clause",
     "BSD-2-Clause",
@@ -18,12 +18,12 @@ class Ircii < Formula
   end
 
   bottle do
-    manifest_sha256 "ecc1729692937cb9f91722cda5dff5253d14ca62e1ba3b97733d6b45e0374cd0"
-    sha256 arm64_golden_gate: "5e3b082a94a6e48bbe75b729d69b5678849a5e2071f21d76709ad147d36c996b"
-    sha256 arm64_tahoe:       "e60f77e316e74c39e712f7d9bf5a9af1108437bfb334291e74a6f1ff583ceb99"
-    sha256 arm64_sequoia:     "dcda180b6c4061bef8492c1371d9f29de33706677677d936d6f33e095c3bfbda"
-    sha256 arm64_linux:       "ef26cff65c1e3cf3932cb19560bc3170a94f8da9e916c8a78f7e5b5f2cee96f2"
-    sha256 x86_64_linux:      "11f3480d0832e73563eeb8039884ffba545466a622a8944f97f3ea9035e14e8d"
+    manifest_sha256 "f5d8846d334599aa0a7c1522769207b4bc2af91abd520a1b473a8c8112014dd3"
+    sha256 arm64_golden_gate: "08aeb9071a44950c12c90c8f3a0a76dbf7386f73e9a3a1d546cc75dcfcf7bece"
+    sha256 arm64_tahoe:       "99c5cfc8334d83094b1aa80dad39a006d1f05610006fe84cdcadc3c97577b874"
+    sha256 arm64_sequoia:     "887e325faaa5a9ef03f764444ff982854f7c83d1e8e16891848aaa0d85c9d4b0"
+    sha256 arm64_linux:       "39173d689015000dd4f5e67d33c099cca5f5b0e653c8d25ca02a17e706163016"
+    sha256 x86_64_linux:      "b8b8984f815fca6ac2613eaefc726bf7efb8a6bdefce7ee8fbb18cb6193b0e92"
   end
 
   depends_on "openssl@4"
