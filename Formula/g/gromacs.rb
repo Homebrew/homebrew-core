@@ -4,6 +4,7 @@ class Gromacs < Formula
   url "https://ftp.gromacs.org/pub/gromacs/gromacs-2026.4.tar.gz"
   sha256 "58eda60979b124fcf9dff8b1b63cedfbc72fdb36d99e921dc1bdc310571098b6"
   license "LGPL-2.1-or-later"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,12 +13,12 @@ class Gromacs < Formula
   end
 
   bottle do
-    manifest_sha256 "299feae3e563128fb1fcf3a8e555d5a41c93e928dc73f8e409b9d15e9e271d6f"
-    sha256               arm64_golden_gate: "5affba3979351ffa97c3ddf146a80674cf4291cefbf66937ab5d4fca9e8ec352"
-    sha256               arm64_tahoe:       "dcec9b86ecc7c34bdc5692506283e9edfc6517611e2e1b3dcad8c70cb30e8fdb"
-    sha256               arm64_sequoia:     "d836f7818ebbb58f8ac48c8f37087a7a60bf8a7e620ff9eb9d7b59015bea8fb5"
-    sha256               arm64_linux:       "cfda23ff93f5a6bd6238e4cee31dae4c236f85e965911dac94bfd9b9d3cbe635"
-    sha256 cellar: :any, x86_64_linux:      "8709ec05de0f35d03dda35872516eb0db384abc024d514223514b5beefbd02fb"
+    manifest_sha256 "585565eed3afae85a61fea97467a55caf3e12fe06622b29e4e13539520aff039"
+    sha256 arm64_golden_gate: "266d77bfc025d4d42bbd6052c3d5f232908677abcbbc1ed9d6a191fe318f6f3a"
+    sha256 arm64_tahoe:       "f22edd68957c5404be461e7ec8a7847d26df0b0c0af1d43b0ec300d61d7bb863"
+    sha256 arm64_sequoia:     "fceb12bd7b98355cb9ce1e7b8b69b677191077dcc65e8c330f42ece0e66e84d7"
+    sha256 arm64_linux:       "dea85f76aacee2056f1b2dd7a2b0c9e7cf2edf9462671decfed80e4f8e433c21"
+    sha256 x86_64_linux:      "4f8d9c6d471e29cb812d3a75cdef1a51a4f7a731756b8066d22ce6b15c788d47"
   end
 
   depends_on "cmake" => :build
