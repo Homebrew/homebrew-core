@@ -1,8 +1,8 @@
 class Carton < Formula
   desc "Perl module dependency manager (aka Bundler for Perl)"
   homepage "https://metacpan.org/pod/Carton"
-  url "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Carton-v1.0.35.tar.gz"
-  sha256 "9c4558ca97cd08b69fdfb52b28c3ddc2043ef52f0627b90e53d05a4087344175"
+  url "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/Carton-v1.0.36.tar.gz"
+  sha256 "bb3b2727b24149b9fcd9de4e5d38d6ebe06d81aca1dd56bba2cefad78e814252"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
   head "https://github.com/perl-carton/carton.git", branch: "master"
 
