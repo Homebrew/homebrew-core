@@ -1,8 +1,8 @@
 class Esbmc < Formula
   desc "Efficient SMT-based context-bounded model checker for C, C++, and Python"
   homepage "https://esbmc.github.io/"
-  url "https://github.com/esbmc/esbmc/archive/refs/tags/v9.0.3.tar.gz"
-  sha256 "2130167bef1f0f7628961b4a89c15b0315a78f25b2bb0e8d155163d79df5c72a"
+  url "https://github.com/esbmc/esbmc/archive/refs/tags/v9.0.4.tar.gz"
+  sha256 "9056b6da9ca019822aaf843af5ddbecfb0ad66201128006d475f7a49024c04ae"
   license "Apache-2.0"
   head "https://github.com/esbmc/esbmc.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Esbmc < Formula
   end
 
   bottle do
-    manifest_sha256 "daa84c91cfc84f0aa344240bf82dec88d5ff428ce48662dc57d7f86a20395405"
-    sha256 cellar: :any, arm64_golden_gate: "d53d6fdd7375d1418ec92479547fdf83051281f854cc32e45ea8d210a1968cf0"
-    sha256 cellar: :any, arm64_tahoe:       "2487c778b7b32f27d300ac06b6a877af93b2c00b337de1918021accf2bfe63c8"
-    sha256 cellar: :any, arm64_sequoia:     "4c7ddbe4e0461640435ac3064a1102b073d3d4d00124314b7f778e6cf6a441fe"
-    sha256 cellar: :any, arm64_linux:       "1097398c34fd2d0d619a88c9e3a7d72d73b613b4d3191ea94c99029d030466d7"
-    sha256 cellar: :any, x86_64_linux:      "376f01d905f929ffa956cd8c3211d92c4168fb71debee976f77feacb2c69bcc2"
+    manifest_sha256 "b40a998fe2a2fc9b04efd4c3cf4fa8bf8e8659f25e5197ff1d9db53ab4727c96"
+    sha256 cellar: :any, arm64_golden_gate: "087d8bd5caced3e2f6768593c5a09239b67e7195cefa9601f46cac1ada34175a"
+    sha256 cellar: :any, arm64_tahoe:       "0de318317153956286129bbf343640cc4a06e643bf1b815a78061dc320bc11fe"
+    sha256 cellar: :any, arm64_sequoia:     "f651ee416d339c79888dab21e825543157054921c7545c51cf7e2ad2d6a8d707"
+    sha256 cellar: :any, arm64_linux:       "79226b6f0526ac5ea05d7b98022c68cc389edd38d1c45d1a377828ee28464501"
+    sha256 cellar: :any, x86_64_linux:      "f89127ab16c6a4c6a85d1cf1cf73ebf83e62e489c3206de706439ef925a4d94a"
   end
 
   depends_on "bison" => :build # macOS ships 2.3; esbmc requires >= 2.6.1
