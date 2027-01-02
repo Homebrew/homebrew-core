@@ -3,18 +3,18 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/06/18/31ea0833b4646b87c0d8baea2a9891f86b9ed1af7971aaf43274ce39f7c7/pipenv-2026.20.3.tar.gz"
-  sha256 "54295d942ff9af6911f2868bf890dd8770818eb77c9d8843b4cf35311b6299d1"
+  url "https://files.pythonhosted.org/packages/cf/8b/1e76b979508fae4213ad16ecd73cfef797e33628e4677aeee3717ce35a2e/pipenv-2027.0.0.tar.gz"
+  sha256 "a0186bd8f16806a8cdb716c9eb9619377807ab1b687609434773173da0bc49c0"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "93c19671bebd1d3797ee8465e22103cc1d20080d6dc135d83219e43a97923170"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "011e1d7fffb721d1e6904c8c64ef84f48bc67075d1055025fea9c34a4b66f8cb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "011e1d7fffb721d1e6904c8c64ef84f48bc67075d1055025fea9c34a4b66f8cb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "011e1d7fffb721d1e6904c8c64ef84f48bc67075d1055025fea9c34a4b66f8cb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c618cb7151a0153d224675461ea0b940a8a8c2839a549b74d8ccc412be406dcd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c618cb7151a0153d224675461ea0b940a8a8c2839a549b74d8ccc412be406dcd"
+    manifest_sha256 "14e4baa44d5f90d05a6c5bc6c5675fc09d6e63471bf8bf4e49bd5dead0ff38b5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85ec3090f680498d2e35d7b10c05b17af4c8d7e3515b4a564b9f4ea0e48c8549"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "85ec3090f680498d2e35d7b10c05b17af4c8d7e3515b4a564b9f4ea0e48c8549"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "85ec3090f680498d2e35d7b10c05b17af4c8d7e3515b4a564b9f4ea0e48c8549"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ede2382e64ee4ccaac237617a933208b886b901e7f2ec4964c35140f1e2fe3ba"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ede2382e64ee4ccaac237617a933208b886b901e7f2ec4964c35140f1e2fe3ba"
   end
 
   depends_on "rust" => :build # for filelock
@@ -107,9 +107,9 @@ class Pipenv < Formula
     system bin/"pipenv", "--python", python3
     system bin/"pipenv", "install", "requests"
     system bin/"pipenv", "install", "boto3"
-    assert_path_exists testpath/"Pipfile"
-    assert_path_exists testpath/"Pipfile.lock"
-    assert_match "requests", (testpath/"Pipfile").read
-    assert_match "boto3", (testpath/"Pipfile").read
+    assert_path_exists testpath/"pyproject.toml"
+    assert_path_exists testpath/"pylock.toml"
+    assert_match "requests", (testpath/"pyproject.toml").read
+    assert_match "boto3", (testpath/"pyproject.toml").read
   end
 end
