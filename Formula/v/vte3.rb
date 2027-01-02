@@ -8,12 +8,12 @@ class Vte3 < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "76a3e4d66bc473b23214815deb84f3323ea61857e5f80f0bf61f3ed001713c43"
-    sha256 arm64_golden_gate: "85cb1c4f27577cbe1b06643275c7a527115af87a7692aa84abd17e9c30e54c60"
-    sha256 arm64_tahoe:       "0efc6fe179ebffd0808fd8b4dd08e9e1b214a5a9ffb47d3561da7cc57d90b9c8"
-    sha256 arm64_sequoia:     "7ce429bd534279a14084498f8c231761bda26a6a3768c70a55e70c53a33ddca6"
-    sha256 arm64_linux:       "c74b370d7623bb0df6fc2133fc9ade82cc1ecd5d233f830dc872da73ec55a537"
-    sha256 x86_64_linux:      "e06ed7092ea450beaa9d4d2bc5c6eeaaa5eb122ee5b5496748961374cf51f040"
+    manifest_sha256 "f090b59dc14f3b34dc9b8c36a7ce2284784d80427f8852acaf03f7c1847c1179"
+    sha256 arm64_golden_gate: "f508d371cc0b6760fa1de02362b3f02089c2fe7815eead30e9c1635ee5c46091"
+    sha256 arm64_tahoe:       "f7b0ae96a11069f4cae524a1493fa9151a2c18296ecb0ecefd038daddaef7352"
+    sha256 arm64_sequoia:     "ed7fceef67a64d666a7a2805ede4988010f99aed077442cb0a62873ec03b6b19"
+    sha256 arm64_linux:       "d0887abc78375c280f1e8b3c3c730911215fe84c87deb9a899fe25d71fdabb2f"
+    sha256 x86_64_linux:      "f8fc5afc7c9315fd43adbe47a6c5438f89d628d3067cbb67ea5d3926d7b36108"
   end
 
   depends_on "fast_float" => :build
