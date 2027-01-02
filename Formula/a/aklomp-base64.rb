@@ -7,12 +7,12 @@ class AklompBase64 < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "1c3f218fd48205cc6dfb17e0ab0f81369cfd86b683e2197f36324dbf5214df0d"
-    sha256 cellar: :any, arm64_golden_gate: "d0a284f863fec303d8691f8a57d5230276894a1ac0c63f9cdef94c8832f11457"
-    sha256 cellar: :any, arm64_tahoe:       "7624b815fffd4826bb7cb0d7a56b2b17bf935f1c902a93a7560443eae20ddfbf"
-    sha256 cellar: :any, arm64_sequoia:     "90b9e0fe74badbdf26542fbbfc35d315b13be7a07c04c0de1f749bdabbf9487c"
-    sha256 cellar: :any, arm64_linux:       "8091b7963ea7e8a475094ff6433a5341740151a532b6daf113e607ac8fb27d68"
-    sha256 cellar: :any, x86_64_linux:      "e36f864601af6129a0779567a5493a191e15067c6a4ef08959286d03600c0b64"
+    manifest_sha256 "0d2f8794d9b270d740a76b933f1d5b2289d512e47c7ac4078f5bddb4dc816bd3"
+    sha256 cellar: :any, arm64_golden_gate: "b4af0188c449541a5584963a8522c89e5387e813f1b2afc06840d9e66344578c"
+    sha256 cellar: :any, arm64_tahoe:       "754787fcf3e3462ea9ce4e6186957c866ebea6408e8354e9fb5024d46d3cc2fa"
+    sha256 cellar: :any, arm64_sequoia:     "06dcaf8789a444da78413294cbfc5f908fd344d76b4397f01475b6a2245ff5d3"
+    sha256 cellar: :any, arm64_linux:       "37ed2bd58b934de69f98ce5d18274d7914b1494c7de5e1da5ee34ccbf83aee39"
+    sha256 cellar: :any, x86_64_linux:      "04472a4363ee733b7fa440a5331d50d3952d1680a21ba2021b188d3e01899b36"
   end
 
   depends_on "cmake" => :build
