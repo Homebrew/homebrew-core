@@ -11,13 +11,12 @@ class Latex2html < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8df864fcafbeab247a19d527598aa4b90055ec7a3cacfc0fb87c4c503e187924"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33bf609e0332a7c2e7a7f6fb25177999f8c63a2e80246484d0b2be4e3cba46f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33bf609e0332a7c2e7a7f6fb25177999f8c63a2e80246484d0b2be4e3cba46f5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33bf609e0332a7c2e7a7f6fb25177999f8c63a2e80246484d0b2be4e3cba46f5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6ca8cd0fc2131226578986fb462cf8c4c4889d6990d6467fe1056c846e92926f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6ca8cd0fc2131226578986fb462cf8c4c4889d6990d6467fe1056c846e92926f"
+    manifest_sha256 "be6f78a1979b52b9930f96c405869e447e6f8a92c5f5e777b2c3be233c467fbb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c5f98be9623c45276b781aba9899c81097a099e7d387cd9e087c7f40cb18e48"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c5f98be9623c45276b781aba9899c81097a099e7d387cd9e087c7f40cb18e48"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c5f98be9623c45276b781aba9899c81097a099e7d387cd9e087c7f40cb18e48"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d538d7bebdd19cef94c743c88ded0843e2b4c0f4fb26dded7eef8d6eaf6b112d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d538d7bebdd19cef94c743c88ded0843e2b4c0f4fb26dded7eef8d6eaf6b112d"
   end
 
   depends_on "ghostscript"
